@@ -124,8 +124,16 @@ expected).
 | G.20 | `DISFact.CutGraph.IsDIS` | `DISFact/Graphs/CutGraph.lean` | structure | def | DIS cut graph |
 | G.21 | `DISFact.CutGraph.IsPDF` | `DISFact/Graphs/CutGraph.lean` | structure | def | PDF cut graph for parton `a` |
 | G.22 | `DISFact.CutGraph.targetVertex` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
-| G.23 | `DISFact.finite_disGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | sorry | (TODO) Finitely many DIS cut graphs at each order |
-| G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | sorry | (TODO) Finitely many PDF cut graphs at each order |
+| G.22a | `DISFact.VertexKind.encode` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
+| G.22b | `DISFact.VertexKind.encode_injective` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.22c | `DISFact.VertexKind.finite_gPower_le` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.22d | `DISFact.CutGraph.Code` | `DISFact/Graphs/CutGraph.lean` | abbrev | def |  |
+| G.22e | `DISFact.CutGraph.encode` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
+| G.22f | `DISFact.CutGraph.encode_injective` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.22g | `DISFact.CutGraph.finite_bounded` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.22h | `DISFact.CutGraph.mem_bounded_of` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.23 | `DISFact.finite_disGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many DIS cut graphs at each order |
+| G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many PDF cut graphs at each order |
 | G.25 | `DISFact.disGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.26 | `DISFact.pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.27 | `DISFact.FieldKind.spinIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Dirac/Lorentz label of a target leg |
@@ -157,9 +165,14 @@ expected).
 | G.14 | `DISFact.FGraph.Connected` | `DISFact/Graphs/Graph.lean` | def | def | Connectedness |
 | G.15 | `DISFact.FGraph.loops` | `DISFact/Graphs/Graph.lean` | def | def | Number of loops |
 | G.16 | `DISFact.FGraph.WellFormed` | `DISFact/Graphs/Graph.lean` | structure | def | Local well-formedness |
+| G.16a | `DISFact.FGraph.gPower_kind_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
+| G.16b | `DISFact.FGraph.nV_le_card_zero_add_gPower` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
+| G.7a | `DISFact.VertexKind.signature_card_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
+| G.16c | `DISFact.FGraph.WellFormed.card_halfEdgesAt_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
+| G.16d | `DISFact.FGraph.WellFormed.nH_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
-| G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | sorry | (TODO) |
+| G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
 | P5.F | `DISFact.dis_factorization_feynmanGauge` | `DISFact/Main.lean` | theorem | sorry | Milestone: `dis_factorization` in Feynman gauge |
 | P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | sorry | First milestone: one loop, Feynman gauge |
 | P5 | `DISFact.dis_factorization` | `DISFact/Main.lean` | theorem | sorry | Leading-twist factorization of inclusive DIS |
@@ -168,6 +181,31 @@ expected).
 | RG.13 | `DISFact.regionTerm` | `DISFact/Regions/Approximator.lean` | def | def | Subtraction terms of a DIS cut graph |
 | RG.14 | `DISFact.regionBefore` | `DISFact/Regions/Approximator.lean` | def | def |  |
 | RG.15 | `DISFact.regionRemainder` | `DISFact/Regions/Approximator.lean` | def | def | Remainder of a DIS cut graph |
+| G.42a | `DISFact.FGraph.adj_symm` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.42b | `DISFact.FGraph.connected_of_root` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.42c | `DISFact.FGraph.inducedConnected_of_root` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.43 | `DISFact.handbag` | `DISFact/Regions/Examples.lean` | abbrev | def | Tree-level handbag graph |
+| G.43a | `DISFact.handbag_isDIS` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.43b | `DISFact.handbag_order` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.43c | `DISFact.handbag_loops` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.43d | `DISFact.handbag_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved | Non-vacuity of [G.25] at order 0 |
+| G.44 | `DISFact.realEmission` | `DISFact/Regions/Examples.lean` | abbrev | def | One-loop real-emission graph |
+| G.44a | `DISFact.realEmission_isDIS` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.44b | `DISFact.realEmission_order` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.44c | `DISFact.realEmission_loops` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.44d | `DISFact.realEmission_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved | Non-vacuity of [G.25] at order 1 |
+| G.43e | `DISFact.handbagFlip` | `DISFact/Regions/Examples.lean` | abbrev | def |  |
+| G.43f | `DISFact.handbagFlip_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved | Double counting in [G.25] |
+| RG.ex2a | `DISFact.realEmission_isRegion_hard` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| RG.ex2b | `DISFact.realEmission_isRegion_left` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| RG.ex2c | `DISFact.realEmission_isRegion_coll` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| RG.ex2 | `DISFact.realEmission_not_topMin` | `DISFact/Regions/Examples.lean` | theorem | proved | RG.17 fails at order 1 |
+| RG.ex3a | `DISFact.handbag_isRegion` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| RG.ex3 | `DISFact.handbag_region_unique` | `DISFact/Regions/Examples.lean` | theorem | proved | RG.17 holds for the handbag graph |
+| G.45 | `DISFact.catEars` | `DISFact/Regions/Examples.lean` | abbrev | def | "Cat's ears" graph |
+| G.45a | `DISFact.catEars_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| RG.ex1 | `DISFact.catEars_isEmpty_region` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| RG.ex4 | `DISFact.regions_oneLoop_counterexamples` | `DISFact/Regions/Examples.lean` | theorem | proved | The statement of RG.17 (`regions_oneLoop`) fails for every theory with a quark flavor |
 | H4.d1 | `DISFact.powerScale` | `DISFact/Regions/Hypotheses.lean` | def | def |  |
 | H4.d2 | `DISFact.accuracyWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Accuracy weight |
 | H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions and power counting |
@@ -181,7 +219,7 @@ expected).
 | RG.6 | `DISFact.Region` | `DISFact/Regions/Region.lean` | def | def | Region |
 | RG.7 | `DISFact.Region.A` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.8 | `(instance)` | `DISFact/Regions/Region.lean` | instance | def | Region order |
-| RG.9 | `DISFact.Region.le_iff` | `DISFact/Regions/Region.lean` | theorem | sorry | (TODO) |
+| RG.9 | `DISFact.Region.le_iff` | `DISFact/Regions/Region.lean` | theorem | proved |  |
 | RG.10 | `(instance)` | `DISFact/Regions/Region.lean` | instance | def |  |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
