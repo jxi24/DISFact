@@ -156,7 +156,7 @@ the unadopted multiplicative form `IsMSbarPole` were removed. Pole-part uniquene
 clauses is [R.4] applied to the two pure poles `c` (agreement near `0` of `c` with an analytic
 difference).
 
-## B10 — H3 decay is too weak: tree-level PDFs can diverge, making H2 unsatisfiable (PARTLY RESOLVED 2026-12-02)
+## B10 — H3 decay is too weak: tree-level PDFs can diverge, making H2 unsatisfiable (RESOLVED 2026-12-02)
 
 *Found in review, 2026-12-02. Affects:* `TargetSubgraph.CollinearScaling` (H3), `Valid.pdf_finite`,
 `ApproximatorBounds.integrable` (both quantify over **all** H3 targets).
@@ -185,17 +185,21 @@ conservation in the hadron's infinite-momentum frame, where spectators carry non
 momentum, so `k⁺ ≤ P⁺` for a parton and `−k⁺ ≤ P⁺` for an antiparton (Jaffe 1983 support `|x| ≤ 1`).
 The left-total condition `0 < ∑_left k⁺ ≤ P⁺` is kept.
 
-*Still open:* the decay power. Options discussed 2026-12-02 with an eye to pp colliders: `N > 1`
-(two-leg PDF), `N > 2` (each leg alone, needed for multi-leg blobs: Glauber legs, double parton
-scattering), or faster than any power (covers power corrections to any order and TMD/q_T work;
-caveat for Soper: perturbative power-law tails at large `k_T` must then sit outside the blob).
-Also open: moving `dis_finite`/`pdf_finite` out of `Valid`.
+*Decay and finiteness (project lead, 2026-12-02):* H3 `decay` now requires falloff faster than any
+power: for every `N` there is `C` with `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻|P⁺ + kⱼ_T²)/m²)^{−N}`. Chosen so H3
+carries over to pp (multi-leg blobs, power corrections to any order, q_T moments). Caveat for
+Soper (Q11): perturbative power-law tails at large `k_T` must sit in the explicit graphs outside the
+blob. `dis_finite`/`pdf_finite` moved out of `Valid` into the per-target hypothesis [H1.fin]
+`MSbarScheme.FiniteFor T`, which the main theorems (and R.13, R.15, P4) now take next to H3.
+
+*Remaining, related:* H4 `envelope_bound` and H5 still quantify over every H3 target, so a target
+violating them would still falsify H4/H5 for everyone. With the strengthened H3 this is less likely,
+but the same per-target restructuring could be applied there (not done; needs a decision).
 
 *Checked in Lean (2026-12-02):* [H3.1] `exists_collinearScaling_nontrivial` is proved with the witness
-[H3.1.d1] `bumpTarget` (`P⁺ = m = 1`, amplitude `∏ⱼ (1 + |kⱼ⁻| + |kⱼ_T|²)^{−3}` times the indicator of
-the left-total support, per-leg support and momentum conservation), so the revised H3 is satisfiable.
-[H3.1.c] `bumpTarget_strengthened`: it decays with `N = 3`, above both fixed-`N` candidates (a
-"faster than any power" H3 would need a Gaussian witness instead). Both axiom-clean.
+[H3.1.d1] `gaussTarget` (`P⁺ = m = 1`, amplitude `∏ⱼ exp(−(|kⱼ⁻|P⁺ + kⱼ_T²)/m²)` times the indicator of
+the left-total support, per-leg support and momentum conservation), using [H3.1.a]
+`e^{−u} ≤ e·⌈N⌉!·(1+u)^{−N}`. So the revised H3 is satisfiable. Axiom-clean.
 
 ## B11 — H1 does not determine any graph value (admissible class too small)
 

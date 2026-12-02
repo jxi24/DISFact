@@ -73,7 +73,7 @@ noncomputable def P : LC := ⟨T.Pplus, T.m ^ 2 / (2 * T.Pplus), 0⟩
 (boost covariance: not needed at one loop, since the decay variable is boost invariant and `P⁺`
 is fixed as `Q → ∞`; `NOTES/questions.md` Q11); the amplitude vanishes unless
 the total plus momentum leaving on the left of the cut is a fraction in `(0, 1]` of `P⁺`
-(support); and it is bounded by a power of the leg
+(support); and it falls off faster than any power of the leg
 virtualities measured in units of `m`, uniformly in `P⁺`, so that `k⁻ ~ m²/P⁺` and `k_T ~ m`
 (collinear scaling).
 
@@ -82,7 +82,12 @@ blob conserves momentum (what leaves on the left of the cut returns on the right
 has `|k⁺| ≤ P⁺`. Physically this is momentum conservation in the hadron's infinite-momentum frame:
 the spectator system carries non-negative plus momentum, so no parton carries more than `P⁺`
 (`k⁺ ≤ P⁺`), and likewise for an antiparton (`−k⁺ ≤ P⁺`, i.e. `x ≥ −1`; Jaffe 1983 support
-`|x| ≤ 1` of light-cone correlators). -/
+`|x| ≤ 1` of light-cone correlators).
+
+Decay faster than any power (decision of the project lead, 2026-12-02, B10), chosen so that H3
+also serves later pp work: it covers multi-leg blobs (each leg's integral converges), power
+corrections to any order and transverse-momentum moments. Perturbative power-law tails at large
+`k_T` are part of the explicit graphs outside `T`, not of `T` (question for Soper, Q11). -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
@@ -102,9 +107,10 @@ structure CollinearScaling : Prop where
         ∑ j with (legs.get j).2 = false, (ks j).minus ∧
       (∑ j with (legs.get j).2 = true, (ks j).perp) =
         ∑ j with (legs.get j).2 = false, (ks j).perp
-  /-- decay in `k⁻` and `k_T` on the collinear scale: for each leg configuration there is a power
-  `N` with `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` -/
-  decay : ∀ legs spins colors, ∃ C N : ℝ, 0 < N ∧ ∀ ks,
+  /-- decay in `k⁻` and `k_T` on the collinear scale, faster than any power (decision of the
+  project lead, 2026-12-02, B10): for each leg configuration and **every** `N` there is `C` with
+  `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` -/
+  decay : ∀ legs spins colors, ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
     ‖T.amp legs ks spins colors‖ ≤
       C * ∏ j, (1 + (|(ks j).minus| * T.Pplus + ‖(ks j).perp‖ ^ 2) / T.m ^ 2) ^ (-N)
 

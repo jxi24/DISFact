@@ -101,7 +101,9 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   k⁻-analyticity (no contour deformation at one loop). For Soper: needed at higher orders?
   **Update (project lead, 2026-12-02, B10):** H3 also requires momentum conservation across the
   cut and `|k⁺| ≤ P⁺` for every leg (`leg_support`, `conservation`), both from momentum conservation
-  in the hadron's infinite-momentum frame. The decay power remains open (B10).
+  in the hadron's infinite-momentum frame. Decay is faster than any power (decision 2026-12-02, with
+  pp in mind). For Soper: is that acceptable, given that perturbative power-law tails at large k_T
+  are then assigned to the graphs outside the blob?
 - **Q12 — Region order. PROVISIONAL (one loop): confirmed** `R ≤ R'` iff `A(R') ⊆ A(R)`;
   collinear < hard (Collins §10.1.3–4).
 - **Q13 — Approximators. PROVISIONAL (one loop).** `T_c`: project momenta entering H onto k⁺,

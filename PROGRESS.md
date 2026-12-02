@@ -20,7 +20,7 @@ Axiom-clean beyond Lean's three standard axioms (checked with `#print axioms`, 2
 abstract P3 **[P3.A]** `Subtraction.remainder_isBigO_abstract` (`remainder_bound` is derived from it
 and shows `sorryAx` only through the TODO-defs in its statement), and the B9 certificate
 **[H2.v3]**, **[H2.v9]**; non-vacuity of the fixed H2 clauses **[H2.v10]**, **[H2.v11]**; the Laurent
-expansion of `Γ` at `0` **[R.18]**; H3 non-vacuity **[H3.1]** and the strengthened-H3 check **[H3.1.c]**.
+expansion of `Γ` at `0` **[R.18]**; H3 non-vacuity **[H3.1]** (Gaussian witness, satisfies the revised H3).
 
 Axiom check: `lake env lean scripts/check_axioms.lean` (currently fails on `sorryAx`, as
 expected).
@@ -347,11 +347,10 @@ expected).
 | H4.d2 | `DISFact.accuracyWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Accuracy weight |
 | H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions and power counting |
 | H5 | `DISFact.ApproximatorBounds` | `DISFact/Regions/Hypotheses.lean` | structure | def | Approximator accuracy |
-| H3.1.d1 | `DISFact.bumpTarget` | `DISFact/Regions/Hypotheses.lean` | def | def | Witness target for H3.1 |
-| H3.1.a | `DISFact.decayFactor_pos` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
-| H3.1.a1 | `DISFact.bumpTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
-| H3.1.b | `DISFact.bumpTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
-| H3.1.c | `DISFact.bumpTarget_strengthened` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Faster decay than H3 requires |
+| H3.1.d1 | `DISFact.gaussTarget` | `DISFact/Regions/Hypotheses.lean` | def | def | Witness target for H3.1 |
+| H3.1.a | `DISFact.exp_neg_le_mul_rpow` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | A Gaussian falls faster than any power |
+| H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
 | RG.1 | `DISFact.FGraph.InducedConnected` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.2 | `DISFact.CutGraph.attachments` | `DISFact/Regions/Region.lean` | def | def |  |
@@ -369,6 +368,7 @@ expected).
 | H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def. Re-expansion of the coupling |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
+| H1.fin | `DISFact.MSbarScheme.FiniteFor` | `DISFact/Renorm/Hypotheses.lean` | structure | def | Finiteness after renormalization, for one target |
 | R.16 | `DISFact.msbarFactor_eq_zero_iff` | `DISFact/Renorm/Laurent.lean` | theorem | proved | Zeros of the MS-bar factor |
 | R.17 | `DISFact.msbarFactor_ne_zero_near` | `DISFact/Renorm/Laurent.lean` | theorem | proved | `S_ε ≠ 0` near `ε = 0` |
 | R.18 | `DISFact.Gamma_laurent_zero` | `DISFact/Renorm/Laurent.lean` | theorem | proved | Laurent expansion of `Γ` at `0` |
