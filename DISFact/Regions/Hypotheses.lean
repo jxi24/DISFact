@@ -101,8 +101,9 @@ structure ApproximatorBounds (ren : MSbarScheme th D) (hLR : LeadingRegions.Incl
 
 /-- **[H3.1.d1] Witness target for H3.1:** `P⁺ = m = 1`, and for every leg list the amplitude
 `∏ⱼ (1 + |kⱼ⁻| + |kⱼ_T|²)^{−3}` (a smooth bump in `k⁻`, `k_T` on the collinear scale), times the
-indicator that the total left plus momentum is in `(0, P⁺]` and every leg has `|kⱼ⁺| ≤ P⁺`
-(the per-leg support proposed in `NOTES/blockers.md` B10). Spin and color labels are ignored. -/
+indicator that the total left plus momentum is in `(0, P⁺]`, every leg has `|kⱼ⁺| ≤ P⁺`, and
+momentum is conserved across the cut (left total = right total, componentwise). Spin and color
+labels are ignored. -/
 noncomputable def bumpTarget (nf : ℕ) : TargetSubgraph nf where
   Pplus := 1
   Pplus_pos := one_pos
@@ -111,7 +112,13 @@ noncomputable def bumpTarget (nf : ℕ) : TargetSubgraph nf where
   amp legs ks _ _ :=
     open Classical in
     if 0 < ∑ j with (legs.get j).2 = true, (ks j).plus ∧
-        ∑ j with (legs.get j).2 = true, (ks j).plus ≤ 1 ∧ ∀ j, |(ks j).plus| ≤ 1 then
+        ∑ j with (legs.get j).2 = true, (ks j).plus ≤ 1 ∧ (∀ j, |(ks j).plus| ≤ 1) ∧
+        ((∑ j with (legs.get j).2 = true, (ks j).plus) =
+            ∑ j with (legs.get j).2 = false, (ks j).plus ∧
+          (∑ j with (legs.get j).2 = true, (ks j).minus) =
+            ∑ j with (legs.get j).2 = false, (ks j).minus ∧
+          (∑ j with (legs.get j).2 = true, (ks j).perp) =
+            ∑ j with (legs.get j).2 = false, (ks j).perp) then
       ((∏ j, (1 + (|(ks j).minus| * 1 + ‖(ks j).perp‖ ^ 2) / 1 ^ 2) ^ (-(3 : ℝ)) : ℝ) : ℂ)
     else 0
 
@@ -147,33 +154,37 @@ theorem bumpTarget_collinearScaling (nf : ℕ) : (bumpTarget nf).CollinearScalin
     split_ifs at h with hc
     · exact ⟨by simpa using hc.1, by simpa using hc.2.1⟩
     · exact absurd rfl h
+  leg_support legs ks spins colors h := by
+    simp only [bumpTarget] at h ⊢
+    split_ifs at h with hc
+    · exact hc.2.2.1
+    · exact absurd rfl h
+  conservation legs ks spins colors h := by
+    simp only [bumpTarget] at h ⊢
+    split_ifs at h with hc
+    · exact hc.2.2.2
+    · exact absurd rfl h
   decay legs spins colors :=
     ⟨1, 3, by norm_num, fun ks => bumpTarget_norm_amp_le nf legs ks spins colors⟩
 
-/-- **[H3.1.c] `bumpTarget` also obeys the strengthened H3 proposed in B10:** for every leg list,
-`|amp| ≤ ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` with `N = 3 > 1`, and every leg of a nonzero
-amplitude has `|kⱼ⁺| ≤ P⁺`. -/
+/-- **[H3.1.c] Faster decay than H3 requires:** `bumpTarget` obeys the decay bound with `N = 3`,
+which exceeds both candidate thresholds for strengthening H3's decay (`N > 1` for the two-leg PDF
+integral, `N > 2` for each leg's integral alone; `NOTES/blockers.md` B10, still open). -/
 theorem bumpTarget_strengthened (nf : ℕ) :
-    (∀ legs spins colors, ∃ C N : ℝ, 1 < N ∧ ∀ ks,
+    ∀ legs spins colors, ∃ C N : ℝ, 2 < N ∧ ∀ ks,
       ‖(bumpTarget nf).amp legs ks spins colors‖ ≤
         C * ∏ j, (1 + (|(ks j).minus| * (bumpTarget nf).Pplus + ‖(ks j).perp‖ ^ 2) /
-          (bumpTarget nf).m ^ 2) ^ (-N)) ∧
-    ∀ legs ks spins colors, (bumpTarget nf).amp legs ks spins colors ≠ 0 →
-      ∀ j, |(ks j).plus| ≤ (bumpTarget nf).Pplus := by
-  refine ⟨fun legs spins colors => ?_, fun legs ks spins colors h => ?_⟩
-  · exact ⟨1, 3, by norm_num, fun ks => bumpTarget_norm_amp_le nf legs ks spins colors⟩
-  · simp only [bumpTarget] at h ⊢
-    split_ifs at h with hc
-    · exact hc.2.2
-    · exact absurd rfl h
+          (bumpTarget nf).m ^ 2) ^ (-N) :=
+  fun legs spins colors =>
+    ⟨1, 3, by norm_num, fun ks => bumpTarget_norm_amp_le nf legs ks spins colors⟩
 
 /-- **[H3.1] H3 is not vacuous:** some target subgraph with a nonzero two-quark amplitude
-satisfies collinear scaling (witness [H3.1.d1] `bumpTarget`, which also satisfies the
-strengthened H3 of B10, [H3.1.c]). -/
+satisfies collinear scaling, including per-leg support and momentum conservation (witness
+[H3.1.d1] `bumpTarget`, which also decays faster than H3 requires, [H3.1.c]). -/
 theorem exists_collinearScaling_nontrivial (nf : ℕ) (f : Fin nf) :
     ∃ T : TargetSubgraph nf, T.CollinearScaling ∧
       ∃ ks spins colors, T.amp [(.quark f, true), (.antiquark f, false)] ks spins colors ≠ 0 := by
-  refine ⟨bumpTarget nf, bumpTarget_collinearScaling nf, ![⟨1, 0, 0⟩, ⟨0, 0, 0⟩],
+  refine ⟨bumpTarget nf, bumpTarget_collinearScaling nf, ![⟨1, 0, 0⟩, ⟨1, 0, 0⟩],
     Fin.cons (0 : Fin 4) (Fin.cons (0 : Fin 4) finZeroElim),
     Fin.cons (0 : Fin 3) (Fin.cons (0 : Fin 3) finZeroElim), ?_⟩
   have hpos : ∀ k : LC, 0 < (1 + (|k.minus| * 1 + ‖k.perp‖ ^ 2) / 1 ^ 2) ^ (-(3 : ℝ)) :=

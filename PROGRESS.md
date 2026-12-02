@@ -351,7 +351,7 @@ expected).
 | H3.1.a | `DISFact.decayFactor_pos` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.a1 | `DISFact.bumpTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.b | `DISFact.bumpTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
-| H3.1.c | `DISFact.bumpTarget_strengthened` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | `bumpTarget` also obeys the strengthened H3 proposed in B10 |
+| H3.1.c | `DISFact.bumpTarget_strengthened` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Faster decay than H3 requires |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
 | RG.1 | `DISFact.FGraph.InducedConnected` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.2 | `DISFact.CutGraph.attachments` | `DISFact/Regions/Region.lean` | def | def |  |

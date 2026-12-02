@@ -75,13 +75,33 @@ is fixed as `Q → ∞`; `NOTES/questions.md` Q11); the amplitude vanishes unles
 the total plus momentum leaving on the left of the cut is a fraction in `(0, 1]` of `P⁺`
 (support); and it is bounded by a power of the leg
 virtualities measured in units of `m`, uniformly in `P⁺`, so that `k⁻ ~ m²/P⁺` and `k_T ~ m`
-(collinear scaling). -/
+(collinear scaling).
+
+Per-leg support and momentum conservation (decision of the project lead, 2026-12-02, B10): the
+blob conserves momentum (what leaves on the left of the cut returns on the right), and every leg
+has `|k⁺| ≤ P⁺`. Physically this is momentum conservation in the hadron's infinite-momentum frame:
+the spectator system carries non-negative plus momentum, so no parton carries more than `P⁺`
+(`k⁺ ≤ P⁺`), and likewise for an antiparton (`−k⁺ ≤ P⁺`, i.e. `x ≥ −1`; Jaffe 1983 support
+`|x| ≤ 1` of light-cone correlators). -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
   support : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
     0 < (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ∧
       (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1
+  /-- per-leg support: every leg of a nonzero amplitude has `|k⁺| ≤ P⁺` (momentum conservation
+  in the infinite-momentum frame; decision 2026-12-02, B10) -/
+  leg_support : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    ∀ j, |(ks j).plus| ≤ T.Pplus
+  /-- momentum conservation: the total momentum leaving `T` on the left of the cut equals the total
+  momentum entering `T` on the right (componentwise; decision 2026-12-02, B10) -/
+  conservation : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    (∑ j with (legs.get j).2 = true, (ks j).plus) =
+        ∑ j with (legs.get j).2 = false, (ks j).plus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).minus) =
+        ∑ j with (legs.get j).2 = false, (ks j).minus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).perp) =
+        ∑ j with (legs.get j).2 = false, (ks j).perp
   /-- decay in `k⁻` and `k_T` on the collinear scale: for each leg configuration there is a power
   `N` with `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` -/
   decay : ∀ legs spins colors, ∃ C N : ℝ, 0 < N ∧ ∀ ks,

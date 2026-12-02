@@ -99,6 +99,9 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
 - **Q11 — H3. PROVISIONAL for one loop (project lead, 2026-12-02).** Keep support + decay; no boost
   covariance (decay variable `|k⁻|P⁺ + k_T²` is boost invariant, P⁺ fixed as Q → ∞); no
   k⁻-analyticity (no contour deformation at one loop). For Soper: needed at higher orders?
+  **Update (project lead, 2026-12-02, B10):** H3 also requires momentum conservation across the
+  cut and `|k⁺| ≤ P⁺` for every leg (`leg_support`, `conservation`), both from momentum conservation
+  in the hadron's infinite-momentum frame. The decay power remains open (B10).
 - **Q12 — Region order. PROVISIONAL (one loop): confirmed** `R ≤ R'` iff `A(R') ⊆ A(R)`;
   collinear < hard (Collins §10.1.3–4).
 - **Q13 — Approximators. PROVISIONAL (one loop).** `T_c`: project momenta entering H onto k⁺,
