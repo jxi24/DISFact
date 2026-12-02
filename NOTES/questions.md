@@ -57,8 +57,14 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   The `(4π e^{−γ_E})^ε` convention gives identical renormalized results at ε = 0 to all orders
   (ratio is 1 + O(ε²), equivalent to an ε-dependent scale shift that vanishes at ε = 0); see
   `docs/paper-notes/scheme-conversion.md`. (`msbarFactor`, `MSbarScheme.Valid`)
-- **Q9 — DIS frame and projectors.** Is `q⁺ = −xP⁺` exact, or with target-mass (Nachtmann) terms?
-  What is the F₁/F₂ normalization (x vs 1)? Are the projectors contracted in d or in 4 dimensions?
+- **Q9 — DIS frame and projectors. DECIDED (project lead, 2026-12-02).**
+  * Exact kinematics, q_T = 0: `P = (P⁺, m²/2P⁺, 0_T)`, `q⁺ = −x_N P⁺`, `q⁻ = Q²/(2 x_N P⁺)`,
+    `x_N = 2x/(1 + √(1 + 4x²m²/Q²))` (Nachtmann), so `q² = −Q²`, `P·q = Q²/2x` exactly.
+  * Standard hadronic tensor (Collins): `W^{μν} = (1/4π) ∫ d⁴z e^{iq·z} ⟨P|j^μ(z) j^ν(0)|P⟩`
+    (spin-averaged), `W^{μν} = (−g^{μν} + q^μq^ν/q²) F₁ + (P^μ − q^μ P·q/q²)(P^ν − q^ν P·q/q²) F₂/(P·q)`;
+    LO `F₂ = x Σ e_q² (f_q + f_q̄)`, `F₁ = F₂/2x`.
+  * d-dimensional projectors (inverse of the decomposition in d = 4 − 2ε, built from `−g_{μν}` and
+    `P_μP_ν`).
   (`disGraphValue`, `approx`)
 - **Q15 — Coefficient-function space.** Is `c δ(1−z) + [g]₊ + h` with locally integrable g, h enough
   at every order? Higher orders need `[log^k(1−z)/(1−z)]₊`, which has this form. (`CoeffFn`, `conv`)
