@@ -18,8 +18,19 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
 - **Q3 — Meaning of "order n". DECIDED (project lead, 2026-12-02).** Order n is the coefficient of
   `a_s(μ_r)^n` with `a_s = α_s/(4π)`. Bare coupling `g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ)`
   (Collins). Conversions: `docs/paper-notes/scheme-conversion.md`.
-- **Q4 — Feynman-rule factors.** The sign of g, factors of i, and the propagator numerators (Collins
-  2011 App. A?). (`disGraphValue`, `disIntegrand`)
+- **Q4 — Feynman-rule factors. DECIDED (project lead, 2026-12-02).** Source: the FeynRules SM
+  model `~/.Wolfram/Applications/feynrules-new/Models/SM/SM.fr` (v1.4.7; identical to the copy in
+  `feynrules-current`) and its UFO `SM_NLO/`, tree-level QCD + photon vertices only, all quark
+  masses zero. Conventions: `D_μ = ∂_μ − i g_s T^a G^a_μ`, `g_s = 2√(π α_s)`; qq̄g `+i g_s γ^μ T^a`;
+  qq̄γ `+i e Q_q γ^μ`; ggg `−g_s f^{abc}`·VVV2; gggg `i g_s²`·(f f metric); ghost `−g_s f^{abc}`·UUV1
+  (`L_gh = −c̄ ∂^μ D_μ c`); quark propagator `i(p̸+m)/(p²−m²)`.
+  * The UFO NLO counterterms (`CT_couplings.py`: R2, on-shell b/t masses) are NOT used; QCD
+    counterterms come from H2 (MS-bar).
+  * Wilson line sign matched to the Lagrangian: `W = P exp(+i g_s ∫ n·A^a T^a)`; eikonal rules
+    derived from it (Q7) and checked against the one-gluon Ward identity.
+  * Standard additions: `+i0` in every denominator; `∫ d^dk/(2π)^d` per loop; −1 per closed
+    fermion loop; symmetry factors; cut lines `2π δ⁺(k²)` with `−g^{μν}` polarization sum;
+    complex-conjugate rules right of the cut.
 - **Q5 — Gauge.** Is the covariant gauge parameter ξ general or fixed to Feynman gauge? (`QCDTheory.gaugeParam`)
   The blueprint's light-cone-gauge question is separate.
 - **Q6 — Cut species.** In covariant gauge with the −g^{μν} polarization sum, should ghosts be allowed
