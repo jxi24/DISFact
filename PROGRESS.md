@@ -377,6 +377,15 @@ expected).
 | R.12 | `DISFact.F` | `DISFact/Renorm/PDF.lean` | def | def | Structure function at `g_s` power `k` |
 | R.13 | `DISFact.tendsto_pdfRenEps` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Renormalized PDFs have the convolution form `Z ⊗ f` |
 | R.14 | `DISFact.pdf_zero` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) The `g_s^0` PDF is the bare tree-level PDF |
+| H2.v1 | `DISFact.msbarFactor_eq_zero_iff` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Zeros of the MS-bar factor |
+| H2.v2 | `DISFact.msbarFactor_natCast` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
+| H2.v3 | `DISFact.eq_zero_of_isPurePole_div_msbarFactor_pow` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The pure-pole-quotient form forces the numerator to vanish |
+| H2.v4 | `DISFact.MSbarScheme.Valid.ct_eq_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Under the current H2, every counterterm of order `≥ 1` vanishes |
+| H2.v5 | `DISFact.MSbarScheme.Valid.Z_eq_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Under the current H2, every `Z^{(j)}` with `j ≥ 1` vanishes |
+| H2.v6 | `DISFact.IsMSbarPole` | `DISFact/Renorm/Vacuity.lean` | def | def | Proposed multiplicative MS-bar form |
+| H2.v7 | `DISFact.isMSbarPole_one_msbarFactor_mul_inv` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Non-vacuity of the proposed form |
+| H2.v8 | `DISFact.msbarFactor_mul_inv_neg_one_ne_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
+| H2.v9 | `DISFact.not_isPurePole_msbarFactor_mul_inv_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The current H2 form rejects it |
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |
 | P2.d3 | `DISFact.Subtraction.remainder` | `DISFact/Subtraction/Identity.lean` | def | def | Remainder |

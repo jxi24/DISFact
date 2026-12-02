@@ -143,6 +143,13 @@ and the same for the three `Z_msbar` components. (Alternative: keep the quotient
 identity only `∀ᶠ ε in 𝓝[≠] 0`.) Add a non-vacuity lemma: `ct := fun ε => msbarFactor ε * ε⁻¹`
 satisfies the order-1 clause (it fails under the current statement, which would have caught this).
 
+*Certified in Lean (2026-12-02), `DISFact/Renorm/Vacuity.lean`:* [H2.v1] `msbarFactor_eq_zero_iff`
+(`S_ε = 0 ↔ ε ∈ {1, 2, …}`); [H2.v3] `eq_zero_of_isPurePole_div_msbarFactor_pow` (axiom-clean);
+[H2.v4]/[H2.v5] `Valid.ct_eq_zero`/`Valid.Z_eq_zero` (every order-≥1 counterterm and `Z^{(j≥1)}`
+vanishes off `{1, 2, …}`; these show `sorryAx` only because the type of `Valid` unfolds through the
+TODO-def `couplingPow`); [H2.v6]–[H2.v9]: the proposed form `IsMSbarPole` admits the nonzero `S_ε/ε`,
+which the current `ct_msbar` rejects (axiom-clean).
+
 ## B10 — H3 decay is too weak: tree-level PDFs can diverge, making H2 unsatisfiable (vacuity risk)
 
 *Found in review, 2026-12-02. Affects:* `TargetSubgraph.CollinearScaling` (H3), `Valid.pdf_finite`,

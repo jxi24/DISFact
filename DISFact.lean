@@ -12,6 +12,7 @@ import DISFact.Graphs.WilsonLine
 import DISFact.Subtraction.Identity
 import DISFact.Renorm.MSbar
 import DISFact.Renorm.Hypotheses
+import DISFact.Renorm.Vacuity
 import DISFact.Renorm.PDF
 import DISFact.Regions.Region
 import DISFact.Regions.Examples
