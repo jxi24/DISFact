@@ -12,7 +12,9 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   `v^± = (v⁰ ± v³)/√2`, `p·q = p⁺q⁻ + p⁻q⁺ − p_T·q_T`; target along +z (P⁺ large, P_T = 0);
   PDF Wilson line along `n = (0, 1, 0_T)` so `n·k = k⁺`. The DIS frame (q⁺, q⁻) is left to Q9.
   (`Mink.dot`, `LC.ofMink`, `LC.dot`, `TargetSubgraph.P`, `wilsonDir`)
-- **Q2 — Dirac trace normalization in d dims.** `tr 1 = 4`. (`DiracTraceRules.tr_one`)
+- **Q2 — Dirac algebra in d dims. DECIDED (project lead, 2026-12-02).** `{γ^μ,γ^ν} = 2g^{μν}`,
+  `g^μ_μ = γ^μγ_μ = d`, `tr 1 = 4` for all d, cyclic trace, odd traces vanish, no γ₅ (unpolarized,
+  photon exchange only). (`DiracTraceRules`)
 - **Q3 — Meaning of "order n".** Is it the coefficient of `α_s(μ)^n`, `(α_s/π)^n` or `(α_s/4π)^n`? And
   what is the `μ^{2ε}` convention for the bare coupling? (`disGraphValue`, `pdfGraphValue`, `F`, `pdf`)
 - **Q4 — Feynman-rule factors.** The sign of g, factors of i, and the propagator numerators (Collins
