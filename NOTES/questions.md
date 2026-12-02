@@ -136,3 +136,7 @@ Recorded in `NOTES/design-qd.md` and `NOTES/design-dimreg.md`.
 **Note (Agent B, R.4):** `IsPurePole.eq_of_sub_analyticAt` concludes equality everywhere only
 because Lean sets `0^(negative) = 0`. If `IsPurePole` is ever restricted to a punctured
 neighbourhood, R.4 must conclude equality on that neighbourhood.
+
+**Decision (project lead, 2026-12-02, B9):** H2's pure-pole clauses are local, [R.1a]
+`IsPurePoleNear` (agreement with a global `IsPurePole` on a punctured neighbourhood of 0).
+`IsPurePole` itself and R.4 are unchanged.

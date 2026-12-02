@@ -120,7 +120,7 @@ derived (Agent B). Decision: add the d-dimensional contraction identities and tr
 fields, following Peskin & Schroeder App. A.3–A.4, with no γ⁵ (`NOTES/design-dimreg.md` §2(d)).
 In progress (Agent F).
 
-## B9 — H2 `ct_msbar` / `Z_msbar` force every counterterm and every Z^{(j≥1)} to vanish (CRITICAL: vacuity)
+## B9 — H2 `ct_msbar` / `Z_msbar` force every counterterm and every Z^{(j≥1)} to vanish (RESOLVED 2026-12-02)
 
 *Found in review, 2026-12-02. Affects:* `MSbarScheme.Valid` (H2), hence every theorem taking `hren`.
 
@@ -143,12 +143,18 @@ and the same for the three `Z_msbar` components. (Alternative: keep the quotient
 identity only `∀ᶠ ε in 𝓝[≠] 0`.) Add a non-vacuity lemma: `ct := fun ε => msbarFactor ε * ε⁻¹`
 satisfies the order-1 clause (it fails under the current statement, which would have caught this).
 
-*Certified in Lean (2026-12-02), `DISFact/Renorm/Vacuity.lean`:* [H2.v1] `msbarFactor_eq_zero_iff`
-(`S_ε = 0 ↔ ε ∈ {1, 2, …}`); [H2.v3] `eq_zero_of_isPurePole_div_msbarFactor_pow` (axiom-clean);
-[H2.v4]/[H2.v5] `Valid.ct_eq_zero`/`Valid.Z_eq_zero` (every order-≥1 counterterm and `Z^{(j≥1)}`
-vanishes off `{1, 2, …}`; these show `sorryAx` only because the type of `Valid` unfolds through the
-TODO-def `couplingPow`); [H2.v6]–[H2.v9]: the proposed form `IsMSbarPole` admits the nonzero `S_ε/ε`,
-which the current `ct_msbar` rejects (axiom-clean).
+*Resolution (project lead, 2026-12-02): local form.* New [R.1a] `IsPurePoleNear g :=
+∃ c, IsPurePole c ∧ ∀ᶠ ε in 𝓝[≠] 0, g ε = c ε`; `ct_msbar` and the three `Z_msbar` clauses now use
+`IsPurePoleNear` in place of `IsPurePole` (quotient by `S_ε ^ j` kept). This matches the textbook
+procedure (Laurent-expand at `ε → 0`, keep the poles; Peskin App. A) and says nothing at the zeros
+of `S_ε`. In Lean (`DISFact/Renorm/Laurent.lean`, `DISFact/Renorm/Vacuity.lean`, all axiom-clean):
+[R.16] `S_ε = 0 ↔ ε ∈ {1, 2, …}`; [R.17] `S_ε ≠ 0` for `|ε| < 1`; [R.18] `Γ(ε) = ε⁻¹ + h(ε)` with `h`
+analytic, `h(0) = −γ_E`; [H2.v3] the old global form forces order-≥1 numerators to vanish; [H2.v9]
+the old form rejects `S_ε/ε`; [H2.v10] every `S_ε^j × pure pole` satisfies the new clauses;
+[H2.v11] in particular `S_ε/ε` does. The earlier corollaries `Valid.ct_eq_zero`/`Valid.Z_eq_zero` and
+the unadopted multiplicative form `IsMSbarPole` were removed. Pole-part uniqueness for the new
+clauses is [R.4] applied to the two pure poles `c` (agreement near `0` of `c` with an analytic
+difference).
 
 ## B10 — H3 decay is too weak: tree-level PDFs can diverge, making H2 unsatisfiable (vacuity risk)
 

@@ -13,6 +13,7 @@ import DISFact.Subtraction.Identity
 import DISFact.Subtraction.RemainderAbstract
 import DISFact.Renorm.MSbar
 import DISFact.Renorm.Hypotheses
+import DISFact.Renorm.Laurent
 import DISFact.Renorm.Vacuity
 import DISFact.Renorm.PDF
 import DISFact.Regions.Region

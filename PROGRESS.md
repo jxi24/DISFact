@@ -19,7 +19,8 @@ Statements not yet written (they depend on TODO-defs):
 Axiom-clean beyond Lean's three standard axioms (checked with `#print axioms`, 2026-12-02): the
 abstract P3 **[P3.A]** `Subtraction.remainder_isBigO_abstract` (`remainder_bound` is derived from it
 and shows `sorryAx` only through the TODO-defs in its statement), and the B9 certificate
-**[H2.v3]**, **[H2.v7]**–**[H2.v9]**; H3 non-vacuity **[H3.1]** and the strengthened-H3 check **[H3.1.c]**.
+**[H2.v3]**, **[H2.v9]**; non-vacuity of the fixed H2 clauses **[H2.v10]**, **[H2.v11]**; the Laurent
+expansion of `Γ` at `0` **[R.18]**; H3 non-vacuity **[H3.1]** and the strengthened-H3 check **[H3.1.c]**.
 
 Axiom check: `lake env lean scripts/check_axioms.lean` (currently fails on `sorryAx`, as
 expected).
@@ -368,7 +369,11 @@ expected).
 | H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def. Re-expansion of the coupling |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
+| R.16 | `DISFact.msbarFactor_eq_zero_iff` | `DISFact/Renorm/Laurent.lean` | theorem | proved | Zeros of the MS-bar factor |
+| R.17 | `DISFact.msbarFactor_ne_zero_near` | `DISFact/Renorm/Laurent.lean` | theorem | proved | `S_ε ≠ 0` near `ε = 0` |
+| R.18 | `DISFact.Gamma_laurent_zero` | `DISFact/Renorm/Laurent.lean` | theorem | proved | Laurent expansion of `Γ` at `0` |
 | R.1 | `DISFact.IsPurePole` | `DISFact/Renorm/MSbar.lean` | def | def | Pure pole in `ε` |
+| R.1a | `DISFact.IsPurePoleNear` | `DISFact/Renorm/MSbar.lean` | def | def | Pure pole near `ε = 0` |
 | R.2 | `DISFact.msbarFactor` | `DISFact/Renorm/MSbar.lean` | def | def | MS-bar factor |
 | R.3.aux | `DISFact.exists_polePart_aux` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
 | R.3 | `DISFact.exists_polePart` | `DISFact/Renorm/MSbar.lean` | theorem | proved | Existence of the pole part |
@@ -387,15 +392,12 @@ expected).
 | R.12 | `DISFact.F` | `DISFact/Renorm/PDF.lean` | def | def | Structure function at `g_s` power `k` |
 | R.13 | `DISFact.tendsto_pdfRenEps` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Renormalized PDFs have the convolution form `Z ⊗ f` |
 | R.14 | `DISFact.pdf_zero` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) The `g_s^0` PDF is the bare tree-level PDF |
-| H2.v1 | `DISFact.msbarFactor_eq_zero_iff` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Zeros of the MS-bar factor |
 | H2.v2 | `DISFact.msbarFactor_natCast` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
-| H2.v3 | `DISFact.eq_zero_of_isPurePole_div_msbarFactor_pow` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The pure-pole-quotient form forces the numerator to vanish |
-| H2.v4 | `DISFact.MSbarScheme.Valid.ct_eq_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Under the current H2, every counterterm of order `≥ 1` vanishes |
-| H2.v5 | `DISFact.MSbarScheme.Valid.Z_eq_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Under the current H2, every `Z^{(j)}` with `j ≥ 1` vanishes |
-| H2.v6 | `DISFact.IsMSbarPole` | `DISFact/Renorm/Vacuity.lean` | def | def | Proposed multiplicative MS-bar form |
-| H2.v7 | `DISFact.isMSbarPole_one_msbarFactor_mul_inv` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Non-vacuity of the proposed form |
+| H2.v3 | `DISFact.eq_zero_of_isPurePole_div_msbarFactor_pow` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The global pure-pole-quotient form forces the numerator to vanish |
 | H2.v8 | `DISFact.msbarFactor_mul_inv_neg_one_ne_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
-| H2.v9 | `DISFact.not_isPurePole_msbarFactor_mul_inv_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The current H2 form rejects it |
+| H2.v9 | `DISFact.not_isPurePole_msbarFactor_mul_inv_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The pre-fix global form rejects `S_ε / ε` |
+| H2.v10 | `DISFact.isPurePoleNear_div_msbarFactor_pow` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Non-vacuity of the H2 clauses |
+| H2.v11 | `DISFact.isPurePoleNear_msbarFactor_mul_inv_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |
 | P2.d3 | `DISFact.Subtraction.remainder` | `DISFact/Subtraction/Identity.lean` | def | def | Remainder |

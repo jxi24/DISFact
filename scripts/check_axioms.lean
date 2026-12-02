@@ -8,7 +8,7 @@ Run with `lake env lean scripts/check_axioms.lean`.
 * `#assert_standard_axioms` fails (non-zero exit) if anything other than `propext`,
   `Classical.choice` or `Quot.sound` appears. Used for `dis_factorization` (fails while any
   `sorry` (`sorryAx`) remains in its dependency cone) and for results that must already be
-  axiom-clean: the abstract P3 [P3.A], the B9 certificate [H2.v3], [H2.v7]–[H2.v9], and the
+  axiom-clean: the abstract P3 [P3.A], the B9 certificate and fix [H2.v3], [H2.v9]–[H2.v11], [R.18], and the
   non-vacuity of H3 [H3.1], [H3.1.c].
 * `#report_axioms` only reports (a warning if non-standard axioms appear, never an error). Used
   for the current proof target `dis_factorization_oneLoop`, expected to show `sorryAx` until its
@@ -42,7 +42,9 @@ elab "#report_axioms " id:ident : command => do
 -- Must already be axiom-clean.
 #assert_standard_axioms DISFact.Subtraction.remainder_isBigO_abstract
 #assert_standard_axioms DISFact.eq_zero_of_isPurePole_div_msbarFactor_pow
-#assert_standard_axioms DISFact.isMSbarPole_one_msbarFactor_mul_inv
+#assert_standard_axioms DISFact.isPurePoleNear_div_msbarFactor_pow
+#assert_standard_axioms DISFact.isPurePoleNear_msbarFactor_mul_inv_div
+#assert_standard_axioms DISFact.Gamma_laurent_zero
 #assert_standard_axioms DISFact.not_isPurePole_msbarFactor_mul_inv_div
 #assert_standard_axioms DISFact.exists_collinearScaling_nontrivial
 #assert_standard_axioms DISFact.bumpTarget_strengthened

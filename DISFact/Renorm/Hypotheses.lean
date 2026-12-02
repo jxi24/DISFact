@@ -70,16 +70,20 @@ noncomputable def pdfRenEps (T : TargetSubgraph th.nf) (k : ℕ) (a : Parton th.
 * `Z^{(0)}_{ab} = δ_{ab} δ(1 − z)`, and for `j ≥ 1` every component of `Z^{(j)}_{ab}` is `S_ε^j`
   times a pure pole (uniformly in `z`: pointwise in `z`); here `Z^{(j)}` is the coefficient of
   `a_s(μ_f)^j`, the scheme's own coupling (decision Q16/(A));
+* "pure pole" means near `ε = 0` ([R.1a] `IsPurePoleNear`, decision on B9, project lead,
+  2026-12-02): the earlier for-all-`ε` form forced every order-`≥ 1` counterterm and `Z` to vanish,
+  because `S_ε = 0` at `ε = 1, 2, …` in Mathlib (`Renorm.Vacuity`);
 * for every target obeying H3 and every `g_s` power `k` (decision Q-D6, 2026-12-02), the DIS
   graph sum and the renormalized PDF have finite limits as `ε → 0`. -/
 structure Valid : Prop where
   ct_none : ∀ k, k.ctOrder = none → ren.ct k = 0
-  ct_msbar : ∀ k j, k.ctOrder = some j → IsPurePole fun ε => ren.ct k ε / msbarFactor ε ^ j
+  ct_msbar : ∀ k j, k.ctOrder = some j →
+    IsPurePoleNear fun ε => ren.ct k ε / msbarFactor ε ^ j
   Z_zero : ∀ a b ε, ren.Z 0 a b ε = if a = b then CoeffFn.deltaOne else 0
   Z_msbar : ∀ j, 1 ≤ j → ∀ a b,
-    IsPurePole (fun ε => (ren.Z j a b ε).delta / msbarFactor ε ^ j) ∧
-    (∀ z, IsPurePole fun ε => (ren.Z j a b ε).plus z / msbarFactor ε ^ j) ∧
-    (∀ z, IsPurePole fun ε => (ren.Z j a b ε).reg z / msbarFactor ε ^ j)
+    IsPurePoleNear (fun ε => (ren.Z j a b ε).delta / msbarFactor ε ^ j) ∧
+    (∀ z, IsPurePoleNear fun ε => (ren.Z j a b ε).plus z / msbarFactor ε ^ j) ∧
+    (∀ z, IsPurePoleNear fun ε => (ren.Z j a b ε).reg z / msbarFactor ε ^ j)
   dis_finite : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ k i (x Q μr : ℝ),
     0 < x → x < 1 → 0 < Q → 0 < μr →
       ∃ L, Tendsto (ren.disSum T k i x Q μr) (𝓝[≠] 0) (𝓝 L)

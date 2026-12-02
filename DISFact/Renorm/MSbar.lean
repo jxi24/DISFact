@@ -21,6 +21,14 @@ open Complex Filter Topology
 def IsPurePole (g : ℂ → ℂ) : Prop :=
   ∃ K : ℕ, ∃ a : Fin K → ℂ, ∀ ε, g ε = ∑ j, a j * ε ^ (-((j : ℤ) + 1))
 
+/-- **[R.1a] Pure pole near `ε = 0`** (decision on B9, project lead, 2026-12-02): `g` agrees with
+a pure pole on a punctured neighbourhood of `0`. This is the local statement of textbook
+dimensional regularization (Laurent-expand at `ε → 0`, keep the poles): it says nothing about `g`
+far from `0`, in particular not at the poles of `Γ`, where Mathlib's junk value `Γ = 0` made the
+global form vacuous (`NOTES/blockers.md` B9). -/
+def IsPurePoleNear (g : ℂ → ℂ) : Prop :=
+  ∃ c, IsPurePole c ∧ ∀ᶠ ε in 𝓝[≠] (0 : ℂ), g ε = c ε
+
 /-- **[R.2] MS-bar factor** `S_ε = (4π)^ε / Γ(1 − ε)` (Collins 2011; decided, Q8). Conversion to
 `(4π e^{−γ_E})^ε`: `docs/paper-notes/scheme-conversion.md`. -/
 noncomputable def msbarFactor (ε : ℂ) : ℂ := (4 * Real.pi : ℂ) ^ ε / Gamma (1 - ε)
