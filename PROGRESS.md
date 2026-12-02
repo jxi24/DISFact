@@ -176,6 +176,7 @@ expected).
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
 | H2.d3 | `DISFact.MSbarScheme.pdfBare` | `DISFact/Renorm/Hypotheses.lean` | def | def | Bare PDF at order `n` |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def. Re-expansion of the coupling |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
 | R.1 | `DISFact.IsPurePole` | `DISFact/Renorm/MSbar.lean` | def | def | Pure pole in `ε` |

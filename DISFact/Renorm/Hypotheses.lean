@@ -29,27 +29,41 @@ variable {th : QCDTheory} {D : DimReg} (ren : MSbarScheme th D)
 
 /-- **[H2.d2]** Sum of the regulated values of all order-`n` DIS cut graphs (with counterterm
 vertices) at `d = 4 − 2ε`. -/
-noncomputable def disSum (T : TargetSubgraph th.nf) (n : ℕ) (i : StructFn) (x Q μ : ℝ)
+noncomputable def disSum (T : TargetSubgraph th.nf) (n : ℕ) (i : StructFn) (x Q μr : ℝ)
     (ε : ℂ) : ℂ :=
-  ∑ Γ ∈ disGraphs th.nf n, disGraphValue th D ren.ct T Γ i x Q μ ε
+  ∑ Γ ∈ disGraphs th.nf n, disGraphValue th D ren.ct T Γ i x Q μr ε
 
 /-- **[H2.d3] Bare PDF at order `n`:** sum of the regulated values of all order-`n` PDF cut
-graphs for parton `a`. -/
-noncomputable def pdfBare (T : TargetSubgraph th.nf) (n : ℕ) (a : Parton th.nf) (μ : ℝ)
+graphs for parton `a`, i.e. the coefficient of `α_s(μ_r)^n` with the QCD vertices renormalized at
+the renormalization scale `μr`. -/
+noncomputable def pdfBare (T : TargetSubgraph th.nf) (n : ℕ) (a : Parton th.nf) (μr : ℝ)
     (ε : ℂ) (ξ : ℝ) : ℂ :=
-  ∑ Γ ∈ pdfGraphs th.nf a n, pdfGraphValue th D ren.ct T a Γ ξ μ ε
+  ∑ Γ ∈ pdfGraphs th.nf a n, pdfGraphValue th D ren.ct T a Γ ξ μr ε
 
-/-- **[H2.d4] Renormalized PDF at `ε ≠ 0`** (order `n`):
-`∑_{j ≤ n} ∑_b Z^{(j)}_{ab} ⊗ f^{(n−j), bare}_b`. -/
-noncomputable def pdfRenEps (T : TargetSubgraph th.nf) (n : ℕ) (a : Parton th.nf) (μ : ℝ)
+/-- **[H2.d5] TODO-def. Re-expansion of the coupling** (decision Q16/(A)). `couplingPow j m ε ρ`
+is the coefficient of `α_s(μ_r)^m` in `α_s(μ_f)^j` at `d = 4 − 2ε`, where `ρ = μ_f / μ_r`. It
+comes from the `d`-dimensional relation between the renormalized couplings at the two scales,
+fixed by the bare coupling `g₀ = μ^ε Z_g(α_s(μ), ε) g(μ)` with `Z_g` built from the coupling
+counterterms in `ct`; it carries factors `ρ^{−2ε}` and is not a pure pole. It vanishes for
+`m < j`. Needs the coupling and `μ^{2ε}` conventions (`NOTES/questions.md` Q3, Q8). -/
+noncomputable def couplingPow (_ren : MSbarScheme th D) (j m : ℕ) (ε : ℂ) (ρ : ℝ) : ℂ :=
+  sorry
+
+/-- **[H2.d4] Renormalized PDF at `ε ≠ 0`** at factorization scale `μf`, as the coefficient of
+`α_s(μ_r)^n`. The MS-bar kernel `Z = ∑_j Z^{(j)} α_s(μ_f)^j` is re-expanded in `α_s(μ_r)` with
+`couplingPow`:
+`∑_{m ≤ n} ∑_{j ≤ m} ∑_b [α_s(μ_f)^j]_{α_s(μ_r)^m} · Z^{(j)}_{ab} ⊗ f^{(n−m), bare}_b(μ_r)`. -/
+noncomputable def pdfRenEps (T : TargetSubgraph th.nf) (n : ℕ) (a : Parton th.nf) (μf μr : ℝ)
     (ε : ℂ) (ξ : ℝ) : ℂ :=
-  ∑ j ∈ Finset.range (n + 1), ∑ b, conv (ren.Z j a b ε) (ren.pdfBare T (n - j) b μ ε) ξ
+  ∑ m ∈ Finset.range (n + 1), ∑ j ∈ Finset.range (m + 1), ∑ b,
+    ren.couplingPow j m ε (μf / μr) * conv (ren.Z j a b ε) (ren.pdfBare T (n - m) b μr ε) ξ
 
 /-- **[H2] MS-bar renormalization is valid** (with the finiteness half of **[H1]**):
 * counterterms vanish on non-counterterm vertex kinds, and an order-`j` counterterm is
   `S_ε^j` times a pure pole;
 * `Z^{(0)}_{ab} = δ_{ab} δ(1 − z)`, and for `j ≥ 1` every component of `Z^{(j)}_{ab}` is `S_ε^j`
-  times a pure pole (uniformly in `z`: pointwise in `z`);
+  times a pure pole (uniformly in `z`: pointwise in `z`); here `Z^{(j)}` is the coefficient of
+  `α_s(μ_f)^j`, the scheme's own coupling (decision Q16/(A));
 * for every target obeying H3, the order-`n` DIS graph sum and the renormalized PDF have finite
   limits as `ε → 0`. -/
 structure Valid : Prop where
@@ -60,12 +74,12 @@ structure Valid : Prop where
     IsPurePole (fun ε => (ren.Z j a b ε).delta / msbarFactor ε ^ j) ∧
     (∀ z, IsPurePole fun ε => (ren.Z j a b ε).plus z / msbarFactor ε ^ j) ∧
     (∀ z, IsPurePole fun ε => (ren.Z j a b ε).reg z / msbarFactor ε ^ j)
-  dis_finite : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ n i (x Q μ : ℝ),
-    0 < x → x < 1 → 0 < Q → 0 < μ →
-      ∃ L, Tendsto (ren.disSum T n i x Q μ) (𝓝[≠] 0) (𝓝 L)
-  pdf_finite : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ n a (μ ξ : ℝ),
-    0 < ξ → ξ ≤ 1 → 0 < μ →
-      ∃ L, Tendsto (fun ε => ren.pdfRenEps T n a μ ε ξ) (𝓝[≠] 0) (𝓝 L)
+  dis_finite : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ n i (x Q μr : ℝ),
+    0 < x → x < 1 → 0 < Q → 0 < μr →
+      ∃ L, Tendsto (ren.disSum T n i x Q μr) (𝓝[≠] 0) (𝓝 L)
+  pdf_finite : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ n a (μf μr ξ : ℝ),
+    0 < ξ → ξ ≤ 1 → 0 < μf → 0 < μr →
+      ∃ L, Tendsto (fun ε => ren.pdfRenEps T n a μf μr ε ξ) (𝓝[≠] 0) (𝓝 L)
 
 end MSbarScheme
 

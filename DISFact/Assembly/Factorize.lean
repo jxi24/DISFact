@@ -20,10 +20,10 @@ integrated subtraction terms equals the order-`n` term of the Cauchy product of 
 PDFs, for all large `Q`. -/
 theorem sum_regionTerms_eq_conv (ren : MSbarScheme th D) (hD : D.WilsonAxioms)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (n : ℕ)
-    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μ : ℝ} (hμ : 0 < μ) :
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
     ∀ᶠ Q in atTop,
-      ∑ Γ ∈ disGraphs th.nf n, ∑ R : Region Γ, ∫ ℓ, regionTerm th ren.ct T Γ i x Q μ R ℓ =
+      ∑ Γ ∈ disGraphs th.nf n, ∑ R : Region Γ, ∫ ℓ, regionTerm th ren.ct T Γ i x Q μr R ℓ =
         ∑ j ∈ Finset.range (n + 1), ∑ a : Parton th.nf,
-          conv (coeff ren j i a (μ / Q)) (pdf ren T (n - j) a μ) x := by sorry
+          conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (n - j) a μf μr) x := by sorry
 
 end DISFact

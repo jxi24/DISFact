@@ -35,23 +35,23 @@ noncomputable def regionNbhd (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Reg
 /-- **[RG.13] Subtraction terms of a DIS cut graph:** `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)` applied
 to the integrand of `Γ` ([P2.d1] specialized to the region poset of `Γ`). -/
 noncomputable def regionTerm (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) (R : Region Γ) :
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (R : Region Γ) :
     Integrand Γ :=
   Subtraction.subtractionTerm (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (disIntegrand th ct T Γ i x Q μ) R
+    (disIntegrand th ct T Γ i x Q μr) R
 
 /-- **[RG.14]** What remains of `Γ` before `R` is subtracted: `Γ − ∑_{R'<R} C_{R'} Γ`. -/
 noncomputable def regionBefore (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) (R : Region Γ) :
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (R : Region Γ) :
     Integrand Γ :=
   Subtraction.beforeRegion (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (disIntegrand th ct T Γ i x Q μ) R
+    (disIntegrand th ct T Γ i x Q μr) R
 
 /-- **[RG.15] Remainder of a DIS cut graph:** `Γ − ∑_R C_R Γ`. -/
 noncomputable def regionRemainder (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) :
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
     Integrand Γ :=
   Subtraction.remainder (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (disIntegrand th ct T Γ i x Q μ)
+    (disIntegrand th ct T Γ i x Q μr)
 
 end DISFact

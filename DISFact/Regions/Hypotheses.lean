@@ -28,15 +28,15 @@ variable {th : QCDTheory} {D : DimReg}
 noncomputable def powerScale (m p : ℝ) (k : ℕ) (Q : ℝ) : ℝ := (m / Q) ^ p * Real.log (Q / m) ^ k
 
 /-- **[H4] Leading regions of inclusive DIS** (DRAFT). For every target obeying H3, order `n`,
-structure function `i`, `x ∈ (0,1)` and `μ`, there is a neighborhood size `κ` such that, summed
+structure function `i`, `x ∈ (0,1)` and `μr`, there is a neighborhood size `κ` such that, summed
 over all order-`n` DIS cut graphs (hence over all final-state cuts), the integral over the
 complement of the union of the H–A region neighborhoods is power suppressed. -/
 structure LeadingRegions.InclusiveDIS (ren : MSbarScheme th D) : Prop where
   cover : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ (n : ℕ) (i : StructFn)
-    (x : Ioo (0 : ℝ) 1) (μ : ℝ), ∃ κ > (0 : ℝ), ∃ p > (0 : ℝ), ∃ k : ℕ,
+    (x : Ioo (0 : ℝ) 1) (μr : ℝ), ∃ κ > (0 : ℝ), ∃ p > (0 : ℝ), ∃ k : ℕ,
       (fun Q => ∑ Γ ∈ disGraphs th.nf n,
           ∫ ℓ in (⋃ R : Region Γ, regionNbhd T Γ R κ x Q)ᶜ,
-            disIntegrand th ren.ct T Γ i x Q μ ℓ)
+            disIntegrand th ren.ct T Γ i x Q μr ℓ)
         =O[atTop] powerScale T.m p k
 
 /-- **[H5] Approximator bounds** (DRAFT). For every target obeying H3 and every neighborhood size
@@ -47,26 +47,26 @@ structure LeadingRegions.InclusiveDIS (ren : MSbarScheme th D) : Prop where
 * `outside`: `∫` over the complement of all neighborhoods of `|C_{R'}Γ|` is power suppressed. -/
 structure ApproximatorBounds (ren : MSbarScheme th D) : Prop where
   integrable : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ (n : ℕ) (i : StructFn)
-    (x : Ioo (0 : ℝ) 1) (μ : ℝ), ∀ Γ ∈ disGraphs th.nf n, ∀ᶠ Q in atTop,
-      Integrable (disIntegrand th ren.ct T Γ i x Q μ) ∧
-      ∀ R : Region Γ, Integrable (regionTerm th ren.ct T Γ i x Q μ R)
+    (x : Ioo (0 : ℝ) 1) (μr : ℝ), ∀ Γ ∈ disGraphs th.nf n, ∀ᶠ Q in atTop,
+      Integrable (disIntegrand th ren.ct T Γ i x Q μr) ∧
+      ∀ R : Region Γ, Integrable (regionTerm th ren.ct T Γ i x Q μr R)
   local_ : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ (n : ℕ) (i : StructFn)
-    (x : Ioo (0 : ℝ) 1) (μ κ : ℝ), 0 < κ → ∀ Γ ∈ disGraphs th.nf n, ∀ R : Region Γ,
+    (x : Ioo (0 : ℝ) 1) (μr κ : ℝ), 0 < κ → ∀ Γ ∈ disGraphs th.nf n, ∀ R : Region Γ,
       ∃ p > (0 : ℝ), ∃ k : ℕ,
         (fun Q => ∫ ℓ in regionNbhd T Γ R κ x Q,
-            ‖regionBefore th ren.ct T Γ i x Q μ R ℓ -
-              approx T Γ R x Q (regionBefore th ren.ct T Γ i x Q μ R) ℓ‖)
+            ‖regionBefore th ren.ct T Γ i x Q μr R ℓ -
+              approx T Γ R x Q (regionBefore th ren.ct T Γ i x Q μr R) ℓ‖)
           =O[atTop] powerScale T.m p k
   nonnested : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ (n : ℕ) (i : StructFn)
-    (x : Ioo (0 : ℝ) 1) (μ κ : ℝ), 0 < κ → ∀ Γ ∈ disGraphs th.nf n, ∀ R R' : Region Γ,
+    (x : Ioo (0 : ℝ) 1) (μr κ : ℝ), 0 < κ → ∀ Γ ∈ disGraphs th.nf n, ∀ R R' : Region Γ,
       ¬ R' ≤ R → ∃ p > (0 : ℝ), ∃ k : ℕ,
-        (fun Q => ∫ ℓ in regionNbhd T Γ R κ x Q, ‖regionTerm th ren.ct T Γ i x Q μ R' ℓ‖)
+        (fun Q => ∫ ℓ in regionNbhd T Γ R κ x Q, ‖regionTerm th ren.ct T Γ i x Q μr R' ℓ‖)
           =O[atTop] powerScale T.m p k
   outside : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ (n : ℕ) (i : StructFn)
-    (x : Ioo (0 : ℝ) 1) (μ κ : ℝ), 0 < κ → ∀ Γ ∈ disGraphs th.nf n, ∀ R' : Region Γ,
+    (x : Ioo (0 : ℝ) 1) (μr κ : ℝ), 0 < κ → ∀ Γ ∈ disGraphs th.nf n, ∀ R' : Region Γ,
       ∃ p > (0 : ℝ), ∃ k : ℕ,
         (fun Q => ∫ ℓ in (⋃ R : Region Γ, regionNbhd T Γ R κ x Q)ᶜ,
-            ‖regionTerm th ren.ct T Γ i x Q μ R' ℓ‖)
+            ‖regionTerm th ren.ct T Γ i x Q μr R' ℓ‖)
           =O[atTop] powerScale T.m p k
 
 /-- **[H3.1] (TODO) H3 is not vacuous:** some target subgraph with a nonzero two-quark amplitude

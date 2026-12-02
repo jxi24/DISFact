@@ -18,7 +18,7 @@ theorem holds vacuously. Options:
     prove they reproduce MS-bar up to a finite, target-independent renormalization;
 (c) another formulation from D. Soper. → `NOTES/questions.md` Q10.
 
-## B2 — main theorem at μ ≤ 0
+## B2 — main theorem at μ ≤ 0 — RESOLVED (Q16: `0 < μr`, `0 < μf` added)
 
 *Affects:* `dis_factorization` [P5].
 
@@ -41,8 +41,8 @@ rescaled Gaussians and propagator products), where each has a nonempty convergen
 scaleless (value 0). Extend linearly, and prove well-definedness. Or continue in the full radius
 |k| rather than |k_⊥|. The r = 0 case (all one-loop tadpole-type integrals) is not affected.
 
-## B4 — status: the main theorem's content waits on 8 TODO-defs
+## B4 — status: the main theorem's content waits on 9 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
 meaning: `disGraphValue`, `disIntegrand`, `pdfGraphValue`, `partonicDISValue`,
-`partonicPDFValue`, `approx`, `regionNbhd`, `coeff`. Each needs the conventions in `NOTES/questions.md`.
+`partonicPDFValue`, `approx`, `regionNbhd`, `coeff`, `couplingPow`. Each needs the conventions in `NOTES/questions.md`.

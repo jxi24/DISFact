@@ -24,18 +24,18 @@ theorem measurableSet_regionNbhd {nf : ℕ} (T : TargetSubgraph nf) (Γ : CutGra
 
 /-- **[P3.2] (TODO) Specialized subtraction identity:** `Γ = ∑_R C_R Γ + remainder`. -/
 theorem disIntegrand_eq_sum_add_remainder (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) :
-    disIntegrand th ct T Γ i x Q μ =
-      ∑ R : Region Γ, regionTerm th ct T Γ i x Q μ R + regionRemainder th ct T Γ i x Q μ := by
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
+    disIntegrand th ct T Γ i x Q μr =
+      ∑ R : Region Γ, regionTerm th ct T Γ i x Q μr R + regionRemainder th ct T Γ i x Q μr := by
   sorry
 
 /-- **[P3] (TODO) Remainder bound:** summed over order-`n` DIS cut graphs, the integral of the
 remainder is `O((m/Q)^p log^k(Q/m))` as `Q → ∞`. -/
 theorem remainder_bound (ren : MSbarScheme th D) (hLR : LeadingRegions.InclusiveDIS ren)
     (hPC : ApproximatorBounds ren) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (n : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μ : ℝ) :
+    (n : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ) :
     ∃ p > (0 : ℝ), ∃ k : ℕ,
-      (fun Q => ∑ Γ ∈ disGraphs th.nf n, ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μ ℓ)
+      (fun Q => ∑ Γ ∈ disGraphs th.nf n, ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ)
         =O[atTop] powerScale T.m p k := by sorry
 
 end DISFact

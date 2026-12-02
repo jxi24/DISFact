@@ -29,11 +29,15 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   (`disGraphValue`, `approx`)
 - **Q15 — Coefficient-function space.** Is `c δ(1−z) + [g]₊ + h` with locally integrable g, h enough
   at every order? Higher orders need `[log^k(1−z)/(1−z)]₊`, which has this form. (`CoeffFn`, `conv`)
-- **Q16 — Main theorem shape.** These differ from the blueprint sketch:
-  (i) `F` takes μ, because the order-n coefficient in α_s(μ) depends on μ;
-  (ii) the hypothesis `0 < μ` is missing (B2) — may it be added?
-  (iii) the theory data `th : QCDTheory` (n_f, quark charges, ξ) is a parameter;
-  (iv) `C j i a : ℝ → CoeffFn` takes μ/Q.
+- **Q16 — Main theorem shape. DECIDED (project lead, 2026-12-02).**
+  (i) Separate scales: `F ren T n i x Q μr` is the coefficient of `α_s(μ_r)^n`; the PDF
+      `pdf ren T m a μf μr` is renormalized at the factorization scale `μ_f` and expanded in
+      `α_s(μ_r)`, so the factorized sum is a Cauchy product in one coupling.
+  (ii) Hypotheses `0 < μr` and `0 < μf` added (resolves B2).
+  (iii) `th : QCDTheory` stays a parameter.
+  (iv) `C j i a (μr/Q) (μf/Q)`, type `ℕ → StructFn → Parton → ℝ → ℝ → CoeffFn`.
+  Option (A): H2 states `Z^{(j)}` as MS-bar pure poles in its own coupling `α_s(μ_f)`;
+  `pdfRenEps` re-expands in `α_s(μ_r)` with the new TODO-def `couplingPow` (from `Z_g` in `ct`).
 - **Q17 — Target amplitude indices.** Spin/Lorentz labels are `ℕ` (to allow d-dimensional components)
   and color labels are `Fin 8`. Acceptable? (`TargetSubgraph.amp`)
 
