@@ -11,8 +11,9 @@
 #   swap, so if it overflows the kernel kills only this build, not the desktop.
 # - Fallback when there is no systemd user session (containers, cloud sessions,
 #   SSH without lingering: "Failed to connect to bus"): a watchdog sums the
-#   resident memory of the lake process group once a second and kills the whole
-#   group when it exceeds the cap. It is coarser than a cgroup (a spike shorter
+#   private resident memory (RssAnon + RssShmem; shared mmapped .olean pages are
+#   not counted) of the lake session once a second and kills the whole session
+#   when it exceeds the cap. It is coarser than a cgroup (a spike shorter
 #   than the polling interval can get through), but it needs nothing beyond
 #   procps.
 # Override the cap with LAKE_MEM_MAX (default 8G; suffix K, M, G or T).
@@ -69,9 +70,15 @@ PID=$!
 trap 'kill -TERM -- -"$PID" 2>/dev/null || true' INT TERM HUP
 
 while kill -0 "$PID" 2>/dev/null; do
-  RSS_KB="$(ps -o rss= -s "$PID" 2>/dev/null | awk '{s += $1} END {print s + 0}')"
+  # Private memory only (RssAnon + RssShmem). Plain RSS counts the Mathlib .olean files, which
+  # every Lean worker mmaps, once per process; those pages are shared, reclaimable page cache.
+  RSS_KB=0
+  for p in $(ps -o pid= -s "$PID" 2>/dev/null); do
+    kb="$(awk '/^(RssAnon|RssShmem):/ {s += $2} END {print s + 0}' "/proc/$p/status" 2>/dev/null || echo 0)"
+    RSS_KB=$((RSS_KB + ${kb:-0}))
+  done
   if (( RSS_KB > LIMIT_KB )); then
-    echo "lake-capped: memory cap $MEM exceeded (${RSS_KB} kB resident); killing build" >&2
+    echo "lake-capped: memory cap $MEM exceeded (${RSS_KB} kB private resident); killing build" >&2
     kill -KILL -- -"$PID" 2>/dev/null || true
     wait "$PID" 2>/dev/null || true
     exit 137
