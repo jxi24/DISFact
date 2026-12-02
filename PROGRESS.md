@@ -164,13 +164,14 @@ expected).
 | P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | sorry | First milestone: one loop, Feynman gauge |
 | P5 | `DISFact.dis_factorization` | `DISFact/Main.lean` | theorem | sorry | Leading-twist factorization of inclusive DIS |
 | RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Approximator |
-| RG.12 | `DISFact.regionNbhd` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Neighborhood of the pinch surface of `R` |
+| RG.12 | `DISFact.regionScale` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Region scale |
 | RG.13 | `DISFact.regionTerm` | `DISFact/Regions/Approximator.lean` | def | def | Subtraction terms of a DIS cut graph |
 | RG.14 | `DISFact.regionBefore` | `DISFact/Regions/Approximator.lean` | def | def |  |
 | RG.15 | `DISFact.regionRemainder` | `DISFact/Regions/Approximator.lean` | def | def | Remainder of a DIS cut graph |
 | H4.d1 | `DISFact.powerScale` | `DISFact/Regions/Hypotheses.lean` | def | def |  |
-| H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions of inclusive DIS |
-| H5 | `DISFact.ApproximatorBounds` | `DISFact/Regions/Hypotheses.lean` | structure | def | Approximator bounds |
+| H4.d2 | `DISFact.accuracyWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Accuracy weight |
+| H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions and power counting |
+| H5 | `DISFact.ApproximatorBounds` | `DISFact/Regions/Hypotheses.lean` | structure | def | Approximator accuracy |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | sorry | (TODO) H3 is not vacuous |
 | RG.1 | `DISFact.FGraph.InducedConnected` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.2 | `DISFact.CutGraph.attachments` | `DISFact/Regions/Region.lean` | def | def |  |
@@ -216,7 +217,7 @@ expected).
 | P2.4 | `DISFact.Subtraction.subtractionTerm_eq_chainSum` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) Chain (forest) expansion of the subtraction terms |
 | P2.5 | `DISFact.Subtraction.remainder_eq_prod_of_linear` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) Product form on a chain |
 | P2.6 | `DISFact.Subtraction.remainder_eq_zero_of_id` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) Exactness for exact approximators |
-| P3.1 | `DISFact.measurableSet_regionNbhd` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) |
+| RG.17 | `DISFact.regions_oneLoop` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) Regions of one-loop graphs |
 | P3.2 | `DISFact.disIntegrand_eq_sum_add_remainder` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) Specialized subtraction identity |
 | P3 | `DISFact.remainder_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) Remainder bound |
 | P1a.1 | `DISFact.DiracTraceRules.slash_eq_sub` | `DISFact/Ward/Eikonal.lean` | theorem | sorry | (TODO) |

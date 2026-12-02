@@ -36,7 +36,7 @@ theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1
     (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
     (ren : MSbarScheme th DR) (hren : ren.Valid) -- H2
     (hLR : LeadingRegions.InclusiveDIS ren) -- H4
-    (hPC : ApproximatorBounds ren) : -- H5
+    (hPC : ApproximatorBounds ren hLR) : -- H5
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
@@ -56,7 +56,7 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
     (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
     (ren : MSbarScheme th DR) (hren : ren.Valid) -- H2
     (hLR : LeadingRegions.InclusiveDIS ren) -- H4
-    (hPC : ApproximatorBounds ren) : -- H5
+    (hPC : ApproximatorBounds ren hLR) : -- H5
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
@@ -82,7 +82,7 @@ theorem dis_factorization {th : QCDTheory}
     (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
     (ren : MSbarScheme th DR) (hren : ren.Valid) -- H2
     (hLR : LeadingRegions.InclusiveDIS ren) -- H4
-    (hPC : ApproximatorBounds ren) : -- H5
+    (hPC : ApproximatorBounds ren hLR) : -- H5
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3

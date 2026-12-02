@@ -10,9 +10,8 @@ onto the plus direction (`k ↦ (k⁺, 0, 0_T)`, [F1.14]), projects the spinor s
 `γ⁺γ⁻/4` (and its gluon analogue), and applies the Grammer–Yennie (K-gluon) replacement
 `g^{μν} → k^μ n^ν/(k·n)`-type to the `A⁺` gluons.
 
-**TODO-def.** `approx` and `regionNbhd` act on the integrands of [G.35] and need the same
-convention decisions (frame, `γ⁺γ⁻/4` normalization, K-gluon form: `NOTES/questions.md` Q5, Q9,
-Q13). The size of the neighborhoods is the parameter `κ` (Collins's power-counting scale).
+**TODO-def.** `approx` and `regionScale` act on the integrands of [G.35] (conventions:
+`NOTES/questions.md` Q5, Q9, Q13; one-loop answers provisional).
 -/
 
 namespace DISFact
@@ -25,11 +24,12 @@ noncomputable def approx (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region 
     Integrand Γ →ₗ[ℂ] Integrand Γ :=
   sorry
 
-/-- **[RG.12] TODO-def. Neighborhood of the pinch surface of `R`** of size `κ`: loop momenta for
-which every line of `A(R)` is target-collinear (`|k⁻| ≲ κ m²/P⁺`, `|k_T| ≲ κ m`) and every line of
-`H(R)` is hard (all components `≳ Q/κ`). -/
-noncomputable def regionNbhd (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ)
-    (κ x Q : ℝ) : Set (LoopMomenta Γ) :=
+/-- **[RG.12] TODO-def. Region scale** `λ(ℓ)` (one loop, `NOTES/questions.md` Q13 provisional):
+`λ = √(|k⁻| P⁺ + k_T²)` of the collinear loop line of `Γ` (zero for graphs without a QCD loop
+line, where it is the scale of the target legs). The collinear approximator is accurate for
+`λ ≪ Q`, the hard approximator for `λ ≫ m`. Replaces the region neighborhoods `U_R(κ)` of the
+earlier draft, which is exact for a total order of regions. -/
+noncomputable def regionScale (T : TargetSubgraph nf) (Γ : CutGraph nf) : LoopMomenta Γ → ℝ :=
   sorry
 
 /-- **[RG.13] Subtraction terms of a DIS cut graph:** `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)` applied

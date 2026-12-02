@@ -63,7 +63,8 @@ noncomputable def P : LC := ⟨T.Pplus, T.m ^ 2 / (2 * T.Pplus), 0⟩
 
 /-- **[H3] Collinear scaling of the target subgraph** (DRAFT, for review). Under the boost
 `k ↦ (λk⁺, k⁻/λ, k_T)` of all legs together with `P⁺ ↦ λP⁺` the amplitude is invariant
-(boost covariance, not yet encoded: see `NOTES/questions.md` Q11); the amplitude vanishes unless
+(boost covariance: not needed at one loop, since the decay variable is boost invariant and `P⁺`
+is fixed as `Q → ∞`; `NOTES/questions.md` Q11); the amplitude vanishes unless
 the total plus momentum leaving on the left of the cut is a fraction in `(0, 1]` of `P⁺`
 (support); and it is bounded by a power of the leg
 virtualities measured in units of `m`, uniformly in `P⁺`, so that `k⁻ ~ m²/P⁺` and `k_T ~ m`

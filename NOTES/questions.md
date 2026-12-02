@@ -96,18 +96,20 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   ε = 0. How should region-local bounds (on neighborhoods `U_R`) be stated for renormalized dim-reg
   quantities beyond one loop: integrand-level UV subtraction (BPHZ-style forests, Collins §9.5
   generalized) or bounds at ε ≠ 0 uniform as ε → 0 (option (a))?
-- **Q11 — H3.** It currently has support (total left-side k⁺ ∈ (0, P⁺]) and decay in `|k⁻|P⁺ + k_T²`
-  on the scale m². Should boost covariance be added? Is analyticity in k⁻ needed (blueprint
-  question)?
-- **Q12 — Region order.** Is `R ≤ R'` iff `A(R') ⊆ A(R)` right? Larger collinear subgraphs mean
-  smaller pinch surfaces, which are subtracted first.
-- **Q13 — Neighborhoods and approximator.** What is the precise definition of `U_R(κ)` (collinear:
-  |k⁻| ≲ κm²/P⁺, |k_T| ≲ κm; hard: ≳ Q/κ)? And the exact K-gluon (Grammer–Yennie) form?
-  (`regionNbhd`, `approx`)
-- **Q14 — H5 clauses.** Does Collins's argument need exactly these three bounds: `local_` (|(1−T_R)(…)|
-  small on U_R), `nonnested` (C_{R'} small on U_R for R' ≰ R) and `outside` (C_{R'} small off all
-  neighborhoods)? Should they hold for every κ > 0, or only for small κ? Are these weak enough to be
-  standard and strong enough that P3 follows?
+- **Q11 — H3. PROVISIONAL for one loop (project lead, 2026-12-02).** Keep support + decay; no boost
+  covariance (decay variable `|k⁻|P⁺ + k_T²` is boost invariant, P⁺ fixed as Q → ∞); no
+  k⁻-analyticity (no contour deformation at one loop). For Soper: needed at higher orders?
+- **Q12 — Region order. PROVISIONAL (one loop): confirmed** `R ≤ R'` iff `A(R') ⊆ A(R)`;
+  collinear < hard (Collins §10.1.3–4).
+- **Q13 — Approximators. PROVISIONAL (one loop).** `T_c`: project momenta entering H onto k⁺,
+  `γ⁺γ⁻/4` spinor projection, one-gluon K-gluon form `g^{μν} → k^μ n^ν/(k·n)`. `T_H`: massless,
+  on-shell target partons. Neighborhoods `U_R(κ)` replaced by a single scale
+  `λ = √(|k⁻|P⁺ + k_T²)` of the collinear loop line (`regionScale`). For Soper: multi-scale version.
+- **Q14 — H5 clauses. PROVISIONAL (one loop).** Replaced by pointwise accuracy bounds (a.e., large Q)
+  relative to an envelope E: collinear `|(1−T_c)Γ|, |T_H(1−T_c)Γ| ≤ C(λ/Q)^a E`; hard
+  `|(1−T_H)(Γ − C_cΓ)| ≤ C(m/λ)^b E`; H4 = `∫ min((λ/Q)^a,(m/λ)^b) E` power suppressed. The earlier
+  neighborhood draft was false at one loop (log(Q/m) from `κm ≲ λ ≲ Q/κ`). For Soper: all-order
+  form (nested chains, overlapping regions).
 - **Q18 — K gluons in QCD (B5).** Collins §11.3.2: the graph-level Ward-identity extraction of K
   gluons leaves a non-zero leading-power remainder in the non-abelian case (Collins–Rogers 2008);
   his QCD proof uses BRST invariance of off-shell Green functions instead. For the all-order

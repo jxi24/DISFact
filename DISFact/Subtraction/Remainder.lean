@@ -6,10 +6,12 @@ import DISFact.Regions.Hypotheses
 Specialization of the subtraction identity to the region poset of each DIS cut graph, and the
 power-suppression bound on the remainder, from H4 and H5.
 
-Proof plan: split loop-momentum space into the complement of `⋃_R U_R` (H4 for `Γ`, H5 `outside`
-for the `C_R Γ`) and the neighborhoods `U_R`, on which the local form of the remainder [P2.2]
-is bounded by H5 `local_` and `nonnested`. Finitely many graphs and regions, so the exponents
-can be taken uniform.
+Proof plan (one loop): by [RG.17] the region poset of a graph of order `≤ 1` has a top `R_H`,
+and every other region is minimal. By [P2.2] at `R_H` (nothing is `≰ R_H`) the remainder is
+`(1 − T_{R_H})(Γ − ∑_{R<R_H} C_RΓ)`. H5 `hard` bounds it by `C (m/λ)^b E`; writing it instead as
+`(1 − T_c)Γ − T_{R_H}(1 − T_c)Γ`, H5 `collinear` bounds it by `2C (λ/Q)^a E`. So
+`|r| ≤ 2C · accuracyWeight · E` a.e., and H4 `envelope_bound` integrates this. Finitely many
+graphs, so the exponents can be taken uniform.
 -/
 
 namespace DISFact
@@ -18,9 +20,10 @@ open Filter Asymptotics MeasureTheory Set
 
 variable {th : QCDTheory} {D : DimReg}
 
-/-- **[P3.1] (TODO)** Region neighborhoods are measurable. -/
-theorem measurableSet_regionNbhd {nf : ℕ} (T : TargetSubgraph nf) (Γ : CutGraph nf)
-    (R : Region Γ) (κ x Q : ℝ) : MeasurableSet (regionNbhd T Γ R κ x Q) := by sorry
+/-- **[RG.17] (TODO) Regions of one-loop graphs.** For a DIS cut graph of order `n ≤ 1` the region
+poset has a greatest element (the hard region) and every other region is minimal. -/
+theorem regions_oneLoop {n : ℕ} (hn : n ≤ 1) (Γ : CutGraph th.nf) (hΓ : Γ ∈ disGraphs th.nf n) :
+    ∃ top : Region Γ, IsTop top ∧ ∀ R : Region Γ, R ≠ top → IsMin R := by sorry
 
 /-- **[P3.2] (TODO) Specialized subtraction identity:** `Γ = ∑_R C_R Γ + remainder`. -/
 theorem disIntegrand_eq_sum_add_remainder (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
@@ -29,11 +32,11 @@ theorem disIntegrand_eq_sum_add_remainder (ct : CounterTerms th.nf) (T : TargetS
       ∑ R : Region Γ, regionTerm th ct T Γ i x Q μr R + regionRemainder th ct T Γ i x Q μr := by
   sorry
 
-/-- **[P3] (TODO) Remainder bound:** summed over order-`n` DIS cut graphs, the integral of the
-remainder is `O((m/Q)^p log^k(Q/m))` as `Q → ∞`. -/
+/-- **[P3] (TODO) Remainder bound** (one loop): summed over order-`n` DIS cut graphs, `n ≤ 1`, the
+integral of the remainder is `O((m/Q)^p log^k(Q/m))` as `Q → ∞`. -/
 theorem remainder_bound (ren : MSbarScheme th D) (hLR : LeadingRegions.InclusiveDIS ren)
-    (hPC : ApproximatorBounds ren) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (n : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ) :
+    (hPC : ApproximatorBounds ren hLR) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    {n : ℕ} (hn : n ≤ 1) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ p > (0 : ℝ), ∃ k : ℕ,
       (fun Q => ∑ Γ ∈ disGraphs th.nf n, ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ)
         =O[atTop] powerScale T.m p k := by sorry

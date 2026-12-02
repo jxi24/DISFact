@@ -84,3 +84,12 @@ fully established); (b) prove the abelian case first (Collins §11.3.1, complete
 *Decision (project lead, 2026-12-02):* not needed for the one-loop milestone (abelian-type Ward
 identity suffices at O(α_s)); all-order route (BRST vs. Labastida–Sterman diagrammatics) → D. Soper
 (Q18).
+
+## B6 — `dis_factorization_feynmanGauge` [P5.F] and `dis_factorization` [P5] are unprovable for now
+
+*Affects:* P5.F, P5.
+
+Since 2026-12-02, H4 and H5 are stated for `n ≤ 1` only (one-loop milestone). They say nothing about
+`n ≥ 2`, so the all-order theorems do not follow from them. This is not vacuity: the hypotheses
+are weaker than needed, not false. P5.1 (`dis_factorization_oneLoop`) is the current target. P5.F
+and P5 wait on the all-order H4/H5 (Q10, Q14) and the K-gluon route (B5, Q18).
