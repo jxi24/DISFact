@@ -1,0 +1,35 @@
+# DISFact — working rules
+
+Lean 4 + Mathlib formalization of leading-twist collinear factorization for inclusive DIS
+(Collins–Soper–Sterman; Collins, *Foundations of Perturbative QCD*, 2011).
+Specification: `docs/blueprint.md`. Progress tracker: `PROGRESS.md`. Blockers: `NOTES/blockers.md`.
+Open physics/convention questions: `NOTES/questions.md`.
+
+## Ground rules
+
+- The blueprint is the source of truth. Never change the statement of a hypothesis (H1–H5),
+  the main theorem `dis_factorization`, or any definition the project lead has approved without
+  asking first. Never make a statement weaker, more special or vacuous just to get a proof
+  through. If a statement looks false or unprovable as written, stop work on it and write the
+  reason in `NOTES/blockers.md`.
+- Never use `axiom`, `admit`, `native_decide` or `implemented_by`. Hypotheses are `structure`s
+  passed as arguments. `sorry` is allowed only in lemmas marked TODO in `PROGRESS.md`.
+- `lake build` must pass before every commit. Commit small and often, with messages that name the
+  blueprint lemma (e.g. "P0a: radial integral agrees with Lebesgue at integer dimension").
+- Find Mathlib lemmas with `exact?`, `apply?`, `rw?`, and by grepping `.lake/packages/mathlib`.
+  Never invent lemma names. Check them by compiling.
+- After 3 failed approaches to one lemma, record what you tried in `NOTES/blockers.md`, leave the
+  `sorry`, and move on.
+- Keep `PROGRESS.md` current: one row per blueprint item with columns Lean name, file, status
+  (stated / sorry / proved), and notes.
+- Don't guess at physics: if a definition depends on a convention (normalizations, signs,
+  light-cone conventions), ask and record the question in `NOTES/questions.md`.
+
+## Project conventions
+
+- Every declaration has a docstring that starts with its blueprint ID in bold, e.g. `**[P0a]**`.
+- Definitions marked **TODO-def** in their docstring have a `sorry` body because they depend on an
+  unresolved convention question. They are listed in `PROGRESS.md` and must be filled before the
+  statement freeze is meaningful.
+- Axiom check: `lake env lean scripts/check_axioms.lean` (fails while any `sorry` remains).
+- Pinned toolchain: Lean / Mathlib `v4.36.0`.
