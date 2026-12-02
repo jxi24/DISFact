@@ -85,3 +85,30 @@ and IR continued separately.**
 ## 3. P0.5 (approved 2026-12-02)
 Drop the unused hypotheses `s ∉ poles` from P0.5 `radialDR_indep_expansion`, which strengthens it.
 Agent A's `radialDR_indep_expansion'` already proves it.
+
+## 4. Amendment (project lead, 2026-12-02, after Agent F's counterexample)
+
+**B3 — split at every singular point.** The §2(c) rule fails for a translated massless propagator
+`1/((v+p)² + k_⊥²)^b` with `|p| > ρ₀`: the singular point `v = −p` lies in the "UV" region, so that
+piece converges for no `s` (Agent F, `NOTES/agent-F.md`). Decision:
+- "IR" pieces are neighbourhoods of **each** point where the integrand is singular: the origin and
+  each `−p_i` of a massless propagator. Each is continued from `Re s` large.
+- The "UV" piece is the region outside a radius beyond all of them. It is continued from `Re s`
+  small.
+- The value is the sum of the continuations. It must be proved independent of the radii.
+- The scaleless cancellation (P0.B3a, proved) is unchanged.
+
+The work is a local continuation around each singular point (Agent A's radial machinery,
+translated). It is off the one-loop critical path and is scheduled with roadmap step 1
+(`NOTES/design-hypotheses-roadmap.md`).
+
+**Concrete computations use the radial construction.** The Wilson axioms do not fix the value of a
+massive propagator integral (it needs a Schwinger-parameter exchange of limits). So the master
+formulas P0.M4–M6 hold for `radialDimReg`, not for an arbitrary `DimReg`. Decision:
+- the main theorems stay general (any `DimReg` satisfying the Wilson axioms);
+- concrete one-loop checks (one-loop H2, the textbook coefficient function) are stated for
+  `radialDimReg`, through a corollary specialized to it (roadmap step 1);
+- no extra axiom is added.
+
+**P0.M7 (symmetric integration):** deferred to the Feynman-rule wave, where the tensor integrals
+the graphs need are known.

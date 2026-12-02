@@ -41,6 +41,23 @@ Open physics/convention questions: `NOTES/questions.md`.
   (jobs use the per-job `$TMPDIR`). One-time setup: `scripts/icer/remote.sh setup` (needs the
   user's go-ahead; it uses their ICER account).
 
+## Git workflow: pull requests (project lead, 2026-12-02)
+
+The project lead works from several agent sessions at once, so all changes reach `main` through
+GitHub pull requests on `jxi24/DISFact`:
+- Work on a branch named for the task (e.g. `agent-g-lightfront`, `lead/<topic>`), never
+  directly on `main`. Start from the current `origin/main`.
+- Before opening or updating a PR, the full build must pass (ICER, see above). GitHub CI also
+  builds every PR.
+- Push the branch and open the PR with `gh pr create`. In the PR description, list:
+  - the blueprint IDs touched and their status (proved / sorry / TODO-def);
+  - every statement or definition changed, old → new, with the decision that approved it;
+  - anything that needs the project lead's decision.
+- Do not merge your own PR. The lead reviews it. The lead merges after review and a green build,
+  unless the project lead says otherwise.
+- Never force-push to `main`. Rebase or merge `origin/main` into your branch to resolve conflicts.
+- After a PR merges, regenerate `PROGRESS.md` in a follow-up commit (the lead does this).
+
 ## Project conventions
 
 - Every declaration has a docstring that starts with its blueprint ID in bold, e.g. `**[P0a]**`.

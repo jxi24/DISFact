@@ -145,12 +145,30 @@ expected).
 | P0.13j | `DISFact.DR.radialDR_propagator_recursion` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
 | P0.13k | `DISFact.DR.radialDR_propagator_aux` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
 | P0.13 | `DISFact.DR.radialDR_propagator` | `DISFact/DimReg/Continuation.lean` | theorem | proved | The continuation of the propagator class is the closed form |
+| P0.F1a | `DISFact.DR.feynDen` | `DISFact/DimReg/FeynmanParam.lean` | def | def | Feynman-parameter denominator |
+| P0.F1b | `DISFact.DR.feynDen_re_pos` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
+| P0.F1c | `DISFact.DR.feynDen_ne_zero` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
+| P0.F1d | `DISFact.DR.hasDerivAt_feynDen` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
+| P0.F1e | `DISFact.DR.hasDerivAt_feynPrim` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
+| P0.F1f | `DISFact.DR.continuousOn_feynIntegrand` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
+| P0.F1 | `DISFact.DR.feynman_two` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved | Two-denominator Feynman parametrization |
 | P0.M0a | `DISFact.DR.volume_real_univ_fin_zero` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
 | P0.M0b | `DISFact.DR.analyticAt_sphereArea` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
 | P0.M0c | `DISFact.DR.gamma_ne_zero_codiscrete` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
 | P0.M1 | `DISFact.DR.tadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Massive tadpole |
 | P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | sorry | (TODO) Massless bubble |
 | P0.M3 | `DISFact.DR.masslessTadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Massless tadpole vanishes |
+| P0.M4a | `DISFact.DR.radialDimReg_zero` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Radial dim reg with no parallel dimensions |
+| P0.M0d | `DISFact.DR.gamma_ne_zero_codiscrete_shift` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
+| P0.M4b | `DISFact.DR.powerPropagator_zero` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Radial dim reg of `k^a (k² + M²)^{−n}` with no parallel dimensions |
+| P0.M4c | `DISFact.DR.radialDRAny_congr` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
+| P0.M4d | `DISFact.DR.radialDimReg_zero_congr` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
+| P0.M4e | `DISFact.DR.sqrt_cpow_two_mul` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
+| P0.M4f | `DISFact.DR.pow_propagator_eqOn` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
+| P0.M4 | `DISFact.DR.euclidean_scalar` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Euclidean scalar master formula |
+| P0.M5 | `DISFact.DR.euclidean_l2` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Euclidean master formula with an `ℓ_E²` numerator |
+| P0.M6 | `DISFact.DR.euclidean_l4` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Euclidean master formula with an `(ℓ_E²)²` numerator |
+| P0.M8 | `DISFact.DR.DimReg.WilsonAxioms.shift_propagator` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Completing the square |
 | P0.d1 | `DISFact.DR.sphereArea` | `DISFact/DimReg/Radial.lean` | def | def | Area of the unit sphere in complex dimension `s` |
 | P0.d2 | `DISFact.DR.radialIntegral` | `DISFact/DimReg/Radial.lean` | def | def | Radial integral |
 | P0.d3 | `DISFact.DR.propagatorClosedForm` | `DISFact/DimReg/Radial.lean` | def | def | Closed form of the propagator radial integral |
@@ -184,6 +202,8 @@ expected).
 | P0.d24 | `DISFact.DR.radialDRAny_eq` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved |  |
 | P0.d25 | `DISFact.DR.merContinuation_eventuallyEq` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Identity theorem for `merContinuation` |
 | P0.d26 | `DISFact.DR.merContinuation_zero` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved |  |
+| P0.d25a | `DISFact.DR.merContinuation_eventuallyEq_of_eqOn` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Identity theorem for `merContinuation`, general form |
+| P0.B3a | `DISFact.DR.scaleless_split_cancel` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Scaleless example of design-dimreg §2(c): IR and UV poles cancel |
 | P0 | `DISFact.radialDimReg` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | The radial-continuation dim-reg functional |
 | P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) The radial construction obeys Wilson's axioms |
 | P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) Agreement with Lebesgue integration at integer dimension |
@@ -216,7 +236,8 @@ expected).
 | F1.C10.aux | `DISFact.exists_normalized_family` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C10.aux | `DISFact.finrank_tracelessHerm` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C10 | `DISFact.sunGenerators_nonempty` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
-| F1.D1 | `DISFact.DiracTraceRules` | `DISFact/Foundations/Dirac.lean` | structure | def | Dirac trace rules in `d` dimensions |
+| F1.D1a | `DISFact.DiracTraceRules.sandwich` | `DISFact/Foundations/Dirac.lean` | def | def | Sandwich bilinear map |
+| F1.D1a | `DISFact.DiracTraceRules` | `DISFact/Foundations/Dirac.lean` | structure | def |  |
 | F1.D2 | `DISFact.DiracTraceRules.slash_mul_self` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.D4.aux1 | `DISFact.DiracTraceRules.slash_mul_slash` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.D3.aux | `DISFact.DiracTraceRules.tr_algebraMap_mul` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
@@ -232,6 +253,21 @@ expected).
 | F1.D5.aux | `DISFact.DiracModel4.γ5_mul_self` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.D5.aux | `DISFact.DiracModel4.prod_mul_γ5` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.D5.aux | `DISFact.DiracModel4.contract` | `DISFact/Foundations/Dirac.lean` | def | def |  |
+| F1.D5.aux | `DISFact.DiracModel4.trace_prod_odd` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.sum_η_g_single` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.contract_sandwich` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.contract_sandwich_slash_mul` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.slash_mul_self` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.contract_sandwich_one'` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.slash_swap` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.contract_sandwich_slash` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.contract_sandwich_slash_two` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.contract_sandwich_slash_three` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.C` | `DISFact/Foundations/Dirac.lean` | def | def |  |
+| F1.D5.aux | `DISFact.DiracModel4.C_mul_neg_C` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.neg_C_mul_C` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.slash_transpose` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.prod_transpose` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.D5 | `DISFact.diracTraceRules_four_nonempty` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.7 | `DISFact.LC` | `DISFact/Foundations/LightCone.lean` | structure | def | Light-cone vector |
 | F1.8 | `DISFact.LC.dot` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone form of the Minkowski product |
