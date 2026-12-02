@@ -38,6 +38,7 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   (iv) `C j i a (μr/Q) (μf/Q)`, type `ℕ → StructFn → Parton → ℝ → ℝ → CoeffFn`.
   Option (A): H2 states `Z^{(j)}` as MS-bar pure poles in its own coupling `α_s(μ_f)`;
   `pdfRenEps` re-expands in `α_s(μ_r)` with the new TODO-def `couplingPow` (from `Z_g` in `ct`).
+  Reference for that expansion: appendix of https://d.lib.msu.edu/etd/6889 (project lead's thesis).
 - **Q17 — Target amplitude indices.** Spin/Lorentz labels are `ℕ` (to allow d-dimensional components)
   and color labels are `Fin 8`. Acceptable? (`TargetSubgraph.amp`)
 

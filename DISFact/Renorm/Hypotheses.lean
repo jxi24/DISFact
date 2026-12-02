@@ -45,7 +45,9 @@ is the coefficient of `α_s(μ_r)^m` in `α_s(μ_f)^j` at `d = 4 − 2ε`, where
 comes from the `d`-dimensional relation between the renormalized couplings at the two scales,
 fixed by the bare coupling `g₀ = μ^ε Z_g(α_s(μ), ε) g(μ)` with `Z_g` built from the coupling
 counterterms in `ct`; it carries factors `ρ^{−2ε}` and is not a pure pole. It vanishes for
-`m < j`. Needs the coupling and `μ^{2ε}` conventions (`NOTES/questions.md` Q3, Q8). -/
+`m < j`. Needs the coupling and `μ^{2ε}` conventions (`NOTES/questions.md` Q3, Q8).
+Reference for the expansion of the PDF at `μ_f` with the `μ_r` dependence: appendix of the
+project lead's thesis, https://d.lib.msu.edu/etd/6889. -/
 noncomputable def couplingPow (_ren : MSbarScheme th D) (j m : ℕ) (ε : ℂ) (ρ : ℝ) : ℂ :=
   sorry
 
