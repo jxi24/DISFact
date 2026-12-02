@@ -116,3 +116,23 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   theorem, which route should be formalized: Collins's BRST argument (needs the operator
   classification for non-local operators), the Labastida–Sterman diagrammatic route (§11.9), or
   another?
+
+## Decided 2026-12-02 (from the wave-1 agent reports)
+
+- **Q-D1 (cut lines):** integrate against an on-shell cut measure `cutMeasure Γ` (TODO-def) in H4,
+  H5, R.15 and P3.
+- **Q-D1b (double counting):** `target_side` in `IsDIS`/`IsPDF`.
+- **Q-D2:** labelling factor `1/(nV!·nH!)` in graph values.
+- **Q-D3:** `attach_not_cut`: no A–H line is a cut line.
+- **Q-D4 / Q-RG17:** multi-scale H4/H5 (B7).
+- **Q-D5:** partonic values are `CoeffFn`-valued.
+- **Q-D6:** orders count powers of `g_s/(4π)`. The one-loop milestone is `k ≤ 2`.
+- **Q-A1 (B3):** separate UV/IR continuation.
+- **Numerator algebra:** Peskin App. A.3–A.4 (B8).
+- **P0.5:** the unused pole hypotheses are dropped.
+
+Recorded in `NOTES/design-qd.md` and `NOTES/design-dimreg.md`.
+
+**Note (Agent B, R.4):** `IsPurePole.eq_of_sub_analyticAt` concludes equality everywhere only
+because Lean sets `0^(negative) = 0`. If `IsPurePole` is ever restricted to a punctured
+neighbourhood, R.4 must conclude equality on that neighbourhood.
