@@ -31,6 +31,10 @@ Open physics/convention questions: `NOTES/questions.md`.
   build`. It serializes lake runs across all worktrees and caps memory (default 8 GB, override
   with `LAKE_MEM_MAX`); exit code 137 means the cap was hit.
 - Iterate with the lean-lsp MCP tools; do not use the MCP `lean_build` tool.
+- Heavy runs (full builds, the axiom check, profiling) can go to the ICER cluster:
+  `scripts/icer/remote.sh build` (or any lake args). It syncs the worktree to scratch, runs lake
+  through SLURM (16 cores, 48 GB) and returns the log and exit status. One-time setup:
+  `scripts/icer/remote.sh setup` (needs the user's go-ahead; it uses their ICER account).
 
 ## Project conventions
 
