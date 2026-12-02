@@ -935,23 +935,19 @@ theorem uvPart_indep {f : ℝ → ℂ} (hf : ContinuousOn f (Ioi 0)) (E E' : UVE
   simp only [uvPart]
   linear_combination hsub + hint
 
-/-- **[P0.5] Independence of the expansions.** (The pole hypotheses are not needed.) -/
+/-- **[P0.5] Independence of the expansions**, at every `s` (the former hypotheses `s ∉ A.poles`,
+`s ∉ A'.poles` were unused and are dropped: design-dimreg §3, approved 2026-12-02). -/
 theorem radialDR_indep_expansion {f : ℝ → ℂ} (A A' : RadialAdmissible f) {ρ₀ : ℝ}
-    (h₀ : 0 < ρ₀) {s : ℂ} (hs : s ∉ A.poles) (hs' : s ∉ A'.poles) :
-    radialDR A ρ₀ s = radialDR A' ρ₀ s := by
+    (h₀ : 0 < ρ₀) {s : ℂ} : radialDR A ρ₀ s = radialDR A' ρ₀ s := by
   obtain ⟨hE, hF⟩ := A.order_bounds s
   obtain ⟨hE', hF'⟩ := A'.order_bounds s
   simp only [radialDR]
   rw [irPart_indep A.cont _ _ hE hE' h₀, uvPart_indep A.cont _ _ hF hF' h₀]
 
-/-- **[P0.5c]** Independence of the expansions with no condition on `s` (the pole hypotheses of
-P0.5 are not needed). -/
+/-- **[P0.5c]** [P0.5] with `s` explicit. -/
 theorem radialDR_indep_expansion' {f : ℝ → ℂ} (A A' : RadialAdmissible f) {ρ₀ : ℝ}
-    (h₀ : 0 < ρ₀) (s : ℂ) : radialDR A ρ₀ s = radialDR A' ρ₀ s := by
-  obtain ⟨hE, hF⟩ := A.order_bounds s
-  obtain ⟨hE', hF'⟩ := A'.order_bounds s
-  simp only [radialDR]
-  rw [irPart_indep A.cont _ _ hE hE' h₀, uvPart_indep A.cont _ _ hF hF' h₀]
+    (h₀ : 0 < ρ₀) (s : ℂ) : radialDR A ρ₀ s = radialDR A' ρ₀ s :=
+  radialDR_indep_expansion A A' h₀
 
 /-- **[P0.5d]** Transport of admissibility data along equality on `(0, ∞)`. -/
 def RadialAdmissible.congr {f g : ℝ → ℂ} (A : RadialAdmissible f) (h : EqOn f g (Ioi 0)) :

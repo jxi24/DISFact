@@ -150,6 +150,74 @@ theorem merContinuation_zero (U : Set ℂ) :
     rw [dif_neg hex]
     exact EventuallyEq.rfl
 
+/-- **[P0.d25a] Identity theorem for `merContinuation`, general form.** If `G` is meromorphic on
+`ℂ` and agrees with `g` on a nonempty open `U`, the continuation of `g` from `U` agrees with `G`
+off a discrete set. -/
+theorem merContinuation_eventuallyEq_of_eqOn {g G : ℂ → ℂ} {U : Set ℂ}
+    (hG : MeromorphicOn G univ) (hU : IsOpen U) (hne : U.Nonempty) (hGg : EqOn G g U) :
+    merContinuation g U =ᶠ[codiscrete ℂ] G := by
+  have hex : ∃ G : ℂ → ℂ, MeromorphicOn G univ ∧ IsOpen U ∧ U.Nonempty ∧ EqOn G g U :=
+    ⟨G, hG, hU, hne, hGg⟩
+  unfold merContinuation
+  rw [dif_pos hex]
+  obtain ⟨hH, -, -, hHg⟩ := hex.choose_spec
+  set H := hex.choose
+  obtain ⟨x₀, hx₀⟩ := hne
+  have hh : MeromorphicOn (H - G) univ := hH.sub hG
+  have htop : meromorphicOrderAt (H - G) x₀ = ⊤ := by
+    rw [meromorphicOrderAt_eq_top_iff]
+    filter_upwards [nhdsWithin_le_nhds (hU.mem_nhds hx₀)] with z hz
+    simp [hHg hz, hGg hz]
+  have hall : ∀ y, ∀ᶠ z in 𝓝[≠] y, H z = G z := fun y => by
+    have := hh.meromorphicOrderAt_eq_top_of_isPreconnected isPreconnected_univ (mem_univ x₀)
+      (mem_univ y) htop
+    rw [meromorphicOrderAt_eq_top_iff] at this
+    filter_upwards [this] with z hz
+    simpa [sub_eq_zero] using hz
+  have hHG : H =ᶠ[codiscrete ℂ] G := mem_codiscrete_iff_forall_mem_nhdsNE.mpr hall
+  have hNF : H =ᶠ[codiscrete ℂ] toMeromorphicNFOn H univ := toMeromorphicNFOn_eqOn_codiscrete hH
+  exact hNF.symm.trans hHG
+
+/-- **[P0.B3a] Scaleless example of design-dimreg §2(c): IR and UV poles cancel.** For the
+scaleless radial integrand `v^{s−1−2b}` split at `ρ₀ > 0`, the IR piece `∫₀^{ρ₀}` continued from
+its half-plane `Re s > 2 Re b` is `ρ₀^{s−2b}/(s−2b)`, the UV piece `∫_{ρ₀}^∞` continued from
+`Re s < 2 Re b` is `−ρ₀^{s−2b}/(s−2b)`, and their sum vanishes off a discrete set. -/
+theorem scaleless_split_cancel (b : ℂ) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀) :
+    (fun s => merContinuation (fun s => ∫ v in (0 : ℝ)..ρ₀, (v : ℂ) ^ (s - 1 - 2 * b))
+        {s | 2 * b.re < s.re} s +
+      merContinuation (fun s => ∫ v in Ioi ρ₀, (v : ℂ) ^ (s - 1 - 2 * b))
+        {s | s.re < 2 * b.re} s) =ᶠ[codiscrete ℂ] fun _ => 0 := by
+  set G : ℂ → ℂ := fun s => 1 * (ρ₀ : ℂ) ^ (s + -(2 * b)) / (s + -(2 * b))
+  have hG : MeromorphicOn G univ := fun s _ =>
+    (analyticAt_cpow_term 1 (-(2 * b)) hρ₀ s).meromorphicAt.div
+      (analyticAt_id.add analyticAt_const).meromorphicAt
+  have hGneg : MeromorphicOn (fun s => -G s) univ := hG.neg
+  have hexp : ∀ s : ℂ, s - 1 - 2 * b = s + -(2 * b) - 1 := fun s => by ring
+  have hre : ∀ s : ℂ, (s + -(2 * b)).re = s.re - 2 * b.re := fun s => by simp; ring
+  have hIR : EqOn G (fun s => ∫ v in (0 : ℝ)..ρ₀, (v : ℂ) ^ (s - 1 - 2 * b))
+      {s | 2 * b.re < s.re} := fun s hs => by
+    have h := integral_cpow_term (s := s) (β := -(2 * b)) (by rw [hre]; simp at hs; linarith)
+      hρ₀ 1
+    simp only [one_mul] at h
+    simp only [G, one_mul, hexp, h]
+  have hUV : EqOn (fun s => -G s) (fun s => ∫ v in Ioi ρ₀, (v : ℂ) ^ (s - 1 - 2 * b))
+      {s | s.re < 2 * b.re} := fun s hs => by
+    have h := integral_Ioi_cpow_term (s := s) (β := -(2 * b)) (by rw [hre]; simp at hs; linarith)
+      hρ₀ 1
+    simp only [one_mul] at h
+    simp only [G, one_mul, hexp, h, neg_div]
+  have hoIR : IsOpen {s : ℂ | 2 * b.re < s.re} :=
+    isOpen_lt continuous_const Complex.continuous_re
+  have hoUV : IsOpen {s : ℂ | s.re < 2 * b.re} :=
+    isOpen_lt Complex.continuous_re continuous_const
+  have hneIR : ({s : ℂ | 2 * b.re < s.re}).Nonempty :=
+    ⟨(2 * b.re + 1 : ℝ), by simp⟩
+  have hneUV : ({s : ℂ | s.re < 2 * b.re}).Nonempty :=
+    ⟨(2 * b.re - 1 : ℝ), by simp⟩
+  filter_upwards [merContinuation_eventuallyEq_of_eqOn hG hoIR hneIR hIR,
+    merContinuation_eventuallyEq_of_eqOn hGneg hoUV hneUV hUV] with s h1 h2
+  rw [h1, h2]; ring
+
 end DR
 
 /-- **[P0] The radial-continuation dim-reg functional.** Its value is the meromorphic continuation,
