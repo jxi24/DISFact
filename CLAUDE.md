@@ -29,7 +29,8 @@ Open physics/convention questions: `NOTES/questions.md`.
 
 - Never run plain `lake build` (or `lake env lean …`) on the laptop: use `scripts/lake-capped.sh
   build`. It serializes lake runs across all worktrees and caps memory (default 8 GB, override
-  with `LAKE_MEM_MAX`); exit code 137 means the cap was hit.
+  with `LAKE_MEM_MAX`); exit code 137 means the cap was hit. Without a systemd user session (containers,
+  cloud sessions) it falls back to an RSS watchdog on the lake process group.
 - Iterate with the lean-lsp MCP tools; do not use the MCP `lean_build` tool.
 - Full builds (including the one before every commit), the axiom check and profiling go to the
   ICER cluster by default: `scripts/icer/remote.sh build` (or any lake args), run from the
