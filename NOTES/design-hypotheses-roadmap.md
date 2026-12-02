@@ -54,8 +54,10 @@ the real contour. Proposal, following Collins: do the `k⁻` integral by residue
 form). The integrand is then a genuine function of real `k⁺` and `k_T`, and the remaining
 singularities are pinches or endpoints.
 
-This is a definition decision for `disIntegrand` [G.35] and `cutMeasure` [G.31a]. **The project
-lead decides, preferably before the one-loop Feynman-rule wave.**
+This is a definition decision for `disIntegrand` [G.35] and `cutMeasure` [G.31a].
+**DECIDED (project lead, 2026-12-02): do the `k⁻` integrals first (light-front form).** Design:
+`NOTES/design-lightfront.md`. Because it is a prerequisite for the one-loop Feynman-rule wave, it
+moves ahead of the post-one-loop steps.
 
 ### 5. A more primitive H5 at all orders: Collins §10.7 induction
 Today H5 bounds composite subtracted integrands: the collinear-subtracted integrand, the
