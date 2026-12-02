@@ -77,6 +77,12 @@ mostly at `r = 0`, but loops through the target blob (integrated target-leg `k_T
 `r ≥ 1`; (ii) without Wick rotation a massless propagator has transverse mass
 `M² = −2k⁺k⁻ ≠ 0`, so "massless" here means scaleless in the transverse integral.
 
+**Audit (2026-12-02, `NOTES/audit-b3-one-loop.md`):** the one-loop massless check does not need
+B3. The partonic check is at `r = 0` throughout. With a real H3 target the hard loop is at `r = 1`,
+but at fixed `l^±` the transverse masses are generically nonzero, so no summand is scaleless. What
+blocks the real-target case is B11 work item 2 (`M² < 0` with `i0`, cut deltas, target-amplitude
+factors) together with O1 of `design-lightfront.md`.
+
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
