@@ -1,0 +1,36 @@
+import DISFact.Ward.Eikonal
+
+/-!
+# Chapter 6 — Ward identity: many gluons on one line (P1b) and the graphical identity (P1)
+
+**P1b** iterates the one-gluon identity along a single fermion line with `n` longitudinal gluon
+insertions. In the abelian (color-stripped) form, summing over the orderings of the insertions
+telescopes. The two-gluon case is stated here; the `n`-gluon statement (by induction, with
+color matrices) is added with the second wave.
+
+**P1 (graph level) — STATEMENT TODO.** The graphical Ward identity — summed over attachments, the
+`A⁺` gluons leaving `A` and attaching to `H` equal attachments to an eikonal (Wilson) line, with
+ghost terms handled explicitly — is a statement about the Feynman-rule integrands [G.35] and the
+approximator [RG.11], both TODO-defs. It is written once those are defined (see `PROGRESS.md`).
+-/
+
+namespace DISFact.DiracTraceRules
+
+variable {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Algebra ℂ A]
+  (D : DiracTraceRules d V A)
+
+/-- **[P1b] (TODO) Two longitudinal gluons on an on-shell line, abelian form.** With
+`N₁₂ = (p̸+k̸₁+k̸₂) k̸₂ (p̸+k̸₁) k̸₁ p̸` (insert `k₁` first) and `N₂₁` (insert `k₂` first), for
+`p² = 0`:
+`(p+k₂)² N₁₂ + (p+k₁)² N₂₁ = (p+k₁)² (p+k₂)² (p+k₁+k₂)² p̸`,
+i.e. `N₁₂/((p+k₁)²(p+k₁+k₂)²) + N₂₁/((p+k₂)²(p+k₁+k₂)²) = p̸`: the sum over insertion orders
+collapses (denominator-cleared form, no conditions on `k₁, k₂`). -/
+theorem ward_two_gluons_onShell (p k₁ k₂ : V) (hp : D.g p p = 0) :
+    D.g (p + k₂) (p + k₂) •
+        (D.γ (p + k₁ + k₂) * D.γ k₂ * D.γ (p + k₁) * D.γ k₁ * D.γ p) +
+      D.g (p + k₁) (p + k₁) •
+        (D.γ (p + k₁ + k₂) * D.γ k₁ * D.γ (p + k₂) * D.γ k₂ * D.γ p) =
+      (D.g (p + k₁) (p + k₁) * D.g (p + k₂) (p + k₂) * D.g (p + k₁ + k₂) (p + k₁ + k₂)) •
+        D.γ p := by sorry
+
+end DISFact.DiracTraceRules

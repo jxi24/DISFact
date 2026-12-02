@@ -1,0 +1,55 @@
+# Open physics and convention questions
+
+Each question names the Lean declarations it affects. Nothing marked "pending" is frozen.
+
+## Conventions (project lead)
+
+- **Q0 — Real or complex dimension.** The blueprint fixes `d : ℂ`. The project lead noted that the
+  dimension is real after Wick rotation. Current plan: keep `d : ℂ` in the construction, because the
+  continuation and its uniqueness are complex-analytic (`MeromorphicOn`, identity theorem). Option:
+  take the physical ε → 0 limits (`F`, `pdf`, `MSbarScheme.Valid`) along real ε only. They currently
+  use `𝓝[≠] (0 : ℂ)`. Which do you want?
+- **Q1 — Metric and light-cone coordinates.** (+,−,−,−); `v^± = (v⁰ ± v³)/√2`; target along +z.
+  (`Mink.dot`, `LC.ofMink`)
+- **Q2 — Dirac trace normalization in d dims.** `tr 1 = 4`. (`DiracTraceRules.tr_one`)
+- **Q3 — Meaning of "order n".** Is it the coefficient of `α_s(μ)^n`, `(α_s/π)^n` or `(α_s/4π)^n`? And
+  what is the `μ^{2ε}` convention for the bare coupling? (`disGraphValue`, `pdfGraphValue`, `F`, `pdf`)
+- **Q4 — Feynman-rule factors.** The sign of g, factors of i, and the propagator numerators (Collins
+  2011 App. A?). (`disGraphValue`, `disIntegrand`)
+- **Q5 — Gauge.** Is the covariant gauge parameter ξ general or fixed to Feynman gauge? (`QCDTheory.gaugeParam`)
+  The blueprint's light-cone-gauge question is separate.
+- **Q6 — Cut species.** In covariant gauge with the −g^{μν} polarization sum, should ghosts be allowed
+  as cut lines? They are allowed now. (`CutGraph.cutSpeciesOK`)
+- **Q7 — Wilson-line rules.** What are the eikonal vertex and propagator factors, and is +i0 kept as a
+  limit? (`eikonalDenom`, `pdfGraphValue`)
+- **Q8 — MS-bar factor.** Is it `S_ε = (4π)^ε/Γ(1−ε)` or `(4π e^{−γ_E})^ε`? And is an order-j
+  counterterm `S_ε^j` × pure pole? (`msbarFactor`, `MSbarScheme.Valid`)
+- **Q9 — DIS frame and projectors.** Is `q⁺ = −xP⁺` exact, or with target-mass (Nachtmann) terms?
+  What is the F₁/F₂ normalization (x vs 1)? Are the projectors contracted in d or in 4 dimensions?
+  (`disGraphValue`, `approx`)
+- **Q15 — Coefficient-function space.** Is `c δ(1−z) + [g]₊ + h` with locally integrable g, h enough
+  at every order? Higher orders need `[log^k(1−z)/(1−z)]₊`, which has this form. (`CoeffFn`, `conv`)
+- **Q16 — Main theorem shape.** These differ from the blueprint sketch:
+  (i) `F` takes μ, because the order-n coefficient in α_s(μ) depends on μ;
+  (ii) the hypothesis `0 < μ` is missing (B2) — may it be added?
+  (iii) the theory data `th : QCDTheory` (n_f, quark charges, ξ) is a parameter;
+  (iv) `C j i a : ℝ → CoeffFn` takes μ/Q.
+- **Q17 — Target amplitude indices.** Spin/Lorentz labels are `ℕ` (to allow d-dimensional components)
+  and color labels are `Fin 8`. Acceptable? (`TargetSubgraph.amp`)
+
+## For D. Soper (statement freeze)
+
+- **Q10 — At what level do H4/H5 live?** The choices are 4-dimensional UV-renormalized integrands (now)
+  or ε-regulated values (see B1). This decides whether H5 can be satisfied at all.
+- **Q11 — H3.** It currently has support (total left-side k⁺ ∈ (0, P⁺]) and decay in `|k⁻|P⁺ + k_T²`
+  on the scale m². Should boost covariance be added? Is analyticity in k⁻ needed (blueprint
+  question)?
+- **Q12 — Region order.** Is `R ≤ R'` iff `A(R') ⊆ A(R)` right? Larger collinear subgraphs mean
+  smaller pinch surfaces, which are subtracted first.
+- **Q13 — Neighborhoods and approximator.** What is the precise definition of `U_R(κ)` (collinear:
+  |k⁻| ≲ κm²/P⁺, |k_T| ≲ κm; hard: ≳ Q/κ)? And the exact K-gluon (Grammer–Yennie) form?
+  (`regionNbhd`, `approx`)
+- **Q14 — H5 clauses.** Does Collins's argument need exactly these three bounds: `local_` (|(1−T_R)(…)|
+  small on U_R), `nonnested` (C_{R'} small on U_R for R' ≰ R) and `outside` (C_{R'} small off all
+  neighborhoods)? Should they hold for every κ > 0, or only for small κ? Are these weak enough to be
+  standard and strong enough that P3 follows?

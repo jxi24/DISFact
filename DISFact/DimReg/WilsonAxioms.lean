@@ -110,7 +110,9 @@ end DR
 
 /-- **[P0] The radial-continuation dim-reg functional.** Its value is the meromorphic continuation,
 from the region where the parallel-space integral converges, of the radially continued integral.
-Admissible integrands: the span of Gaussians, propagator products and their rescalings. -/
+Admissible integrands: the span of Gaussians, propagator products and their rescalings.
+**Known defect (`NOTES/blockers.md` B3):** for `r ≥ 1` this violates linearity when a summand is
+scaleless; to be redesigned in wave 1 (the statement of P0b stays). -/
 noncomputable def radialDimReg : DimReg where
   integral s r f := DR.merContinuation (DR.splitIntegral · r f) (DR.splitConvergence r f) s
   admissible r := Submodule.span ℂ
