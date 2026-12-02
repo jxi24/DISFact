@@ -41,8 +41,17 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   `−g^{μν}` polarization sum, for DIS and PDF graphs (`CutGraph.cutSpeciesOK`). Follow-up after the
   first proof: a variant with the physical polarization sum (reference vector `n̄`) and no ghost
   cuts, plus a lemma that the two cut-graph totals agree.
-- **Q7 — Wilson-line rules.** What are the eikonal vertex and propagator factors, and is +i0 kept as a
-  limit? (`eikonalDenom`, `pdfGraphValue`)
+- **Q7 — Wilson-line rules. DECIDED (project lead, 2026-12-02).** Derived from
+  `D_μ = ∂_μ − i g_s T^a A^a_μ` (Q4): `W(y,x) = P exp(+i g_s ∫_x^y dz·A^a T^a)`.
+  * Future-pointing lines (to +∞ along `n = (0,1,0_T)`).
+  * Left of cut: eikonal vertex `+i g_s T^a n^μ`, propagator `i/(n·p + i0)` (p flows along the line
+    toward ∞). Right of cut: vertex `−i g_s T^a n^μ`, propagator `−i/(n·p − i0)`.
+  * `+i0` kept as the limit δ → 0⁺ of `n·p + iδ` (`eikonalDenom`).
+  * Operator normalization (Collins): quark `∫ dw⁻/(2π) e^{−iξP⁺w⁻} ⟨P|ψ̄(w) (γ⁺/2) W ψ(0)|P⟩`;
+    antiquark by charge conjugation; gluon `Σ_j ∫ dw⁻/(2π ξP⁺) e^{−iξP⁺w⁻} ⟨P|G^{+j}(w) W_adj
+    G^{+j}(0)|P⟩` (j over the d−2 transverse directions). Tree level: `f^{(0)}_{a/b} = δ_ab δ(1−ξ)`.
+  * Scheme: CDR MS-bar; partonic gluon targets are averaged over d−2 = 2(1−ε) polarizations
+    (quarks over 2 spins); colors averaged over N_c / N_c²−1.
 - **Q8 — MS-bar factor. DECIDED (project lead, 2026-12-02): follow Collins.**
   `S_ε = (4π)^ε/Γ(1−ε)`; an order-j counterterm (and `Z^{(j)}`) is `S_ε^j` × pure pole.
   The `(4π e^{−γ_E})^ε` convention gives identical renormalized results at ε = 0 to all orders

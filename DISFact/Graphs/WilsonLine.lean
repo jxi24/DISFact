@@ -8,9 +8,11 @@ The PDF operator contains a light-like Wilson line `W` along the minus direction
 eikonal–gluon vertices (`VertexKind.eikonalG`), running from the operator vertex on one side
 of the cut, through the cut at infinity, to the operator vertex on the other side.
 
-**Convention (pending, `NOTES/questions.md` Q7):** signs and `i`'s of the eikonal Feynman rules
-(Collins (2011) §7.?, vertex `−i g t^a n^μ`, propagator `i/(n·k + i0)`), and whether the `+i0`
-is kept as a limit or as a principal-value/delta decomposition.
+**Convention (decided, `NOTES/questions.md` Q7):** future-pointing lines; with the FeynRules
+convention `D_μ = ∂_μ − i g_s T^a A^a_μ` (Q4), `W(y,x) = P exp(+i g_s ∫_x^y dz·A^a T^a)`. Left of
+the cut the eikonal vertex is `+i g_s T^a n^μ` and the propagator `i/(n·p + i0)`, with `p` flowing
+along the line toward `∞`; right of the cut, the complex conjugates. The `+i0` is the limit
+`δ → 0⁺` of `eikonalDenom`.
 -/
 
 namespace DISFact
