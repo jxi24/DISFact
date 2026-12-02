@@ -25,6 +25,13 @@ Open physics/convention questions: `NOTES/questions.md`.
 - Don't guess at physics: if a definition depends on a convention (normalizations, signs,
   light-cone conventions), ask and record the question in `NOTES/questions.md`.
 
+## Memory safety (laptop)
+
+- Never run plain `lake build` (or `lake env lean …`) on the laptop: use `scripts/lake-capped.sh
+  build`. It serializes lake runs across all worktrees and caps memory (default 8 GB, override
+  with `LAKE_MEM_MAX`); exit code 137 means the cap was hit.
+- Iterate with the lean-lsp MCP tools; do not use the MCP `lean_build` tool.
+
 ## Project conventions
 
 - Every declaration has a docstring that starts with its blueprint ID in bold, e.g. `**[P0a]**`.
