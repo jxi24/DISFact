@@ -69,12 +69,11 @@ The expansion parameter is `g_s/(4π) = √a_s`, so `(g_s/4π)^{2j} = a_s^j`.
 - `coeff_zero_gluon`, R.13/R.14 and P4 are updated to the new indexing. Statements otherwise
   keep their meaning; proved lemmas stay proved.
 
-## 7. Q-RG17 + D4: multi-scale H4/H5 (decided: option 1; statement drafted for review)
+## 7. Q-RG17 + D4: multi-scale H4/H5 (decided: option 1; statement in the appendix, approved)
 RG.17 `regions_oneLoop` is false and is deleted. Agent D's counterexamples stay as RG.ex*.
-The draft is in this file's appendix (written by the lead) and is not committed to Lean until the
-project lead has reviewed it.
+The statement is in the appendix, approved 2026-12-02.
 
-## Appendix: draft multi-scale H4/H5 (for project-lead review; not yet in Lean)
+## Appendix: multi-scale H4/H5 (approved by the project lead 2026-12-02 "good for now")
 
 **Scales.** `regionScale T Γ R ℓ` [RG.12, TODO-def, now one per region] is the radial variable
 `λ_R` of region `R`:
