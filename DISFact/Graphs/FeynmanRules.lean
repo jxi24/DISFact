@@ -19,6 +19,16 @@ decisions listed in `NOTES/questions.md` (Q3–Q9: normalization of `α_s` power
 and `i`'s, gauge-parameter treatment, the DIS frame, `F_i` projector normalization, the target
 amplitude's index conventions).
 
+**Dimensional regularization in graph values** (decision of the project lead, 2026-12-02, B11):
+no Wick rotation. The light-cone components `k⁺, k⁻` of each loop momentum stay ordinary real
+integrals, with Feynman `+i0` propagators; only the transverse integral is continued to
+`d − 2 = 2 − 2ε` dimensions, by the functional `D`. The main theorems use the project's own
+construction `D = radialDimReg` ([P0]), not an arbitrary functional obeying Wilson's axioms, so
+these values are determined by the definitions. Defining them needs the radial construction on
+transverse integrands containing target-amplitude factors and propagators with complex mass
+`M² − i0`, `M² = m² − 2k⁺k⁻` of either sign (`NOTES/blockers.md` B11). The 4-dimensional integrand
+[G.35] is formed with the `k⁻` integrals done first (`NOTES/design-lightfront.md`).
+
 **Normalization of graph values** (decisions Q-D2 and Q-D6, 2026-12-02):
 * every graph value carries the labelling factor `1/(nV! · nH!)`; summed over the labellings of
   one isomorphism class this gives the symmetry factor `1/|Aut|`;

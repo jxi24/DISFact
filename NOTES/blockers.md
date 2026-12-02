@@ -44,7 +44,7 @@ The ε → 0 limits in `F` and `pdf` (`limUnder`) need not exist, so both sides 
 statement is probably unprovable. A hypothesis `0 < μ` would fix this. It changes the approved shape,
 so it needs approval → Q16.
 
-## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02, scheduled with roadmap step 1
+## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; on the one-loop critical path since B11 (2026-12-02)
 
 *Affects:* `radialDimReg` [P0], `radialDimReg_wilsonAxioms` [P0b].
 
@@ -209,7 +209,7 @@ longer needs H3. No hypothesis now quantifies over all targets.
 the left-total support, per-leg support and momentum conservation), using [H3.1.a]
 `e^{−u} ≤ e·⌈N⌉!·(1+u)^{−N}`. So the revised H3 is satisfiable. Axiom-clean.
 
-## B11 — H1 does not determine any graph value (admissible class too small)
+## B11 — H1 does not determine any graph value (admissible class too small) — DECIDED 2026-12-02, work open
 
 *Found in review, 2026-12-02. Affects:* `DimReg.WilsonAxioms` (H1), TODO-defs G.34–G.38, P4.d1,
 R.15, P5.1.
@@ -238,6 +238,25 @@ by bounded integrable functions of the uncontinued variables (to admit `T.amp`),
 propagators with `i0`, plus a consistency field "agrees with the Lebesgue integral as `s` → the
 integer dimension for absolutely integrable integrands". Option (b) needs a model (P0b analogue)
 to stay non-vacuous.
+
+*Decision (project lead, 2026-12-02): option (a), no Wick rotation.* The main theorems
+(`dis_factorization*`) no longer take an abstract `DimReg` with `WilsonAxioms`; they use the
+project's construction `radialDimReg` (`MSbarScheme th radialDimReg`). R.15 and P4 likewise. Wilson's
+axioms are now a property of the construction (P0b), not a hypothesis. Graph values keep `k⁺, k⁻` as
+real integrals with Feynman `+i0` propagators; only the transverse integral is continued (docstring
+of `Graphs/FeynmanRules.lean`; `NOTES/design-dimreg.md` §2(b)). This supersedes the bullet "the main
+theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of roadmap step 1.
+
+*Work this creates (open):*
+1. **B3 is now on the one-loop critical path:** `radialDimReg` must be repaired (split at every
+   singular point, `design-dimreg.md` §4) before the main theorem's statement has its intended
+   meaning.
+2. **Extend the construction to the DIS integrand class:** transverse integrands that contain
+   target-amplitude factors (functions of the uncontinued `k⁺, k⁻` times rapidly falling functions of
+   `k_T`, by H3) and propagators with complex mass `M² − i0`, `M² = m² − 2k⁺k⁻` of either sign. Then
+   the `k⁻` integration with `i0` (light-front form, `NOTES/design-lightfront.md`).
+3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
+   tie the dim-reg graph value to the 4-dimensional integrand.
 
 ## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated
 

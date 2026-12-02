@@ -145,3 +145,13 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 **Decision (project lead, 2026-12-02, B9):** H2's pure-pole clauses are local, [R.1a]
 `IsPurePoleNear` (agreement with a global `IsPurePole` on a punctured neighbourhood of 0).
 `IsPurePole` itself and R.4 are unchanged.
+
+## Decision on B11 (project lead, 2026-12-02)
+
+- **Dim reg in the main theorem:** option (a). The main theorems use the construction
+  `radialDimReg`, not an arbitrary `DimReg` obeying Wilson's axioms (the axioms do not determine
+  graph values containing the target amplitude or Minkowski propagators). Supersedes
+  `NOTES/design-dimreg.md` §4 "the main theorems stay general".
+- **Wick rotation:** none. `k⁺, k⁻` stay real integrals with `+i0` propagators; only the transverse
+  integral is continued (consistent with the blueprint's dim-reg step 5 and with the `k⁻`-first
+  light-front form of `NOTES/design-lightfront.md`).

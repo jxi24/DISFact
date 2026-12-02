@@ -41,8 +41,11 @@ and `d = 4 − 2ε`, each formula holds for any `D` satisfying the Wilson axioms
   numerators vanish, and that `v_i v_j → δ_ij v²/s` within the continued part.
 - [P0.M8] completing the square, `ℓ → ℓ + xp`: translation invariance, already a Wilson axiom.
 
-The `(2π)^{−d}` and `i` factors of the Minkowski table (A.44–A.48) are restored by the Wick
-rotation in the graph-value definitions (TODO-defs G.34–G.38), not inside `DimReg`.
+The `(2π)^{−d}` and `i` factors of the Minkowski table (A.44–A.48) are put in by the graph-value
+definitions (TODO-defs G.34–G.38), not inside `DimReg`. **No Wick rotation** (decision of the
+project lead, 2026-12-02, B11): `k⁺, k⁻` stay real integrals with `+i0` propagators and only the
+transverse integral is continued, so these Euclidean formulas apply to the transverse integral
+(effective mass `M² − i0`).
 
 **(c) Repair of the construction, B3 (Q-A1; method decided by the project lead 2026-12-02): UV
 and IR continued separately.**
@@ -99,15 +102,19 @@ piece converges for no `s` (Agent F, `NOTES/agent-F.md`). Decision:
 - The scaleless cancellation (P0.B3a, proved) is unchanged.
 
 The work is a local continuation around each singular point (Agent A's radial machinery,
-translated). It is off the one-loop critical path and is scheduled with roadmap step 1
+translated). Since the main theorems now use `radialDimReg` (B11, 2026-12-02), this repair is **on
+the one-loop critical path**; it was scheduled with roadmap step 1
 (`NOTES/design-hypotheses-roadmap.md`).
 
 **Concrete computations use the radial construction.** The Wilson axioms do not fix the value of a
 massive propagator integral (it needs a Schwinger-parameter exchange of limits). So the master
 formulas P0.M4–M6 hold for `radialDimReg`, not for an arbitrary `DimReg`. Decision:
-- the main theorems stay general (any `DimReg` satisfying the Wilson axioms);
+- ~~the main theorems stay general (any `DimReg` satisfying the Wilson axioms)~~ **superseded
+  (project lead, 2026-12-02, B11):** the main theorems use `radialDimReg` itself, because the Wilson
+  axioms do not determine graph values containing the target amplitude or Minkowski propagators,
+  so a general-`DimReg` main theorem is unprovable;
 - concrete one-loop checks (one-loop H2, the textbook coefficient function) are stated for
-  `radialDimReg`, through a corollary specialized to it (roadmap step 1);
+  `radialDimReg` (now directly, no corollary needed);
 - no extra axiom is added.
 
 **P0.M7 (symmetric integration):** deferred to the Feynman-rule wave, where the tensor integrals

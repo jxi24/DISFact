@@ -4,7 +4,8 @@ import DISFact.Assembly.Factorize
 # Chapter 9 — Main theorem (P5)
 
 Leading-twist collinear factorization of the inclusive DIS structure functions, order by order
-in `g_s/(4π) = √a_s`, conditional on H1–H5.
+in `g_s/(4π) = √a_s`, conditional on H2–H5 and per-target finiteness (the remaining part of H1; dim reg itself is
+constructed, decision of the project lead, 2026-12-02, B11).
 
 Quantifier order: the coefficients `C` are chosen **before** the target (`∃ C, ∀ T`), which is
 what universality means.
@@ -23,6 +24,11 @@ Q16):
   `(0, 1]`;
 * the conclusion also asserts `CoeffFn.Regular` for every `C j i a rr rf` (approved, Q15), so `C`
   is a genuine distribution and `conv` a genuine integral (no junk values);
+* there is no abstract dim-reg functional: graph values use the project's own construction
+  `radialDimReg` ([P0], radial continuation of the transverse integral; Wilson's axioms are the
+  theorem [P0b], not a hypothesis), with no Wick rotation: `k⁺, k⁻` stay real integrals with
+  Feynman `+i0` propagators (decision of the project lead, 2026-12-02, B11). The remaining part of
+  H1 is per-target finiteness;
 * `T.CollinearScaling` (H3) is bound with `∀`, as in the sketch;
 * finiteness after renormalization (the finiteness half of H1) is a per-target hypothesis
   `ren.FiniteFor T`, bound with `∀` next to H3, instead of a clause of H2 quantified over all
@@ -41,8 +47,7 @@ open Filter Asymptotics Set
 first, then general covariant gauge). This is the first proof target; the general theorem below
 replaces it once the proof is extended to all `ξ`. -/
 theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1)
-    (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
-    (ren : MSbarScheme th DR) (hren : ren.Valid) : -- H2
+    (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) : -- H2
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) -- H3
@@ -64,8 +69,7 @@ order the remainder is a
 4-dimensional integrand and the abelian Ward-identity argument suffices, so blockers B1 (all-order
 level of H4/H5) and B5 (non-abelian K gluons) do not arise (`NOTES/blockers.md`). -/
 theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
-    (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
-    (ren : MSbarScheme th DR) (hren : ren.Valid) : -- H2
+    (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) : -- H2
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) -- H3
@@ -81,8 +85,9 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
 
-/-- **[P5] Leading-twist factorization of inclusive DIS** (`dis_factorization`). Given a dim-reg
-functional obeying Wilson's axioms (H1) and a valid MS-bar scheme (H2), there are
+/-- **[P5] Leading-twist factorization of inclusive DIS** (`dis_factorization`). With dimensional
+regularization by the radial-continuation construction `radialDimReg` ([P0]) and given a valid
+MS-bar scheme (H2), there are
 target-independent coefficient functions `C`, each a regular distribution
 `c δ(1−z) + [g]₊ + h` (`CoeffFn.Regular`), such that for every target subgraph with collinear
 scaling (H3) whose renormalized graph sums are finite (H1 finiteness, `ren.FiniteFor T`) and
@@ -94,8 +99,7 @@ of `g_s/(4π)`, structure function `i`, `x ∈ (0, 1)` and positive renormalizat
 coefficient of `a_s^j`; decision Q-D6, 2026-12-02) is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`, for
 some `p > 0` and `N`. -/
 theorem dis_factorization {th : QCDTheory}
-    (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
-    (ren : MSbarScheme th DR) (hren : ren.Valid) : -- H2
+    (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) : -- H2
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) -- H3

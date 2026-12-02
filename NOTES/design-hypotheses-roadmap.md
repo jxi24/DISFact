@@ -20,7 +20,9 @@ on the definition of the target class (H3).
 ### 1. H1: a concrete dim reg satisfies Wilson's axioms
 P0b `radialDimReg_wilsonAxioms`, with the IR/UV split at every singular point
 (`NOTES/design-dimreg.md` §4, decided 2026-12-02).
-Add a corollary of the main theorem specialized to `radialDimReg` (decided 2026-12-02). Concrete
+~~Add a corollary of the main theorem specialized to `radialDimReg`~~ Superseded (project lead,
+2026-12-02, B11): the main theorems themselves use `radialDimReg`, so P0b is a property of the
+construction rather than a hypothesis, and B3 is on the one-loop critical path. Concrete
 one-loop checks, such as step 3 and the textbook coefficient function, are stated for it, because
 the Wilson axioms alone do not fix massive-propagator values.
 

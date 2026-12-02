@@ -65,7 +65,7 @@ The Lean theorem says there exist target-independent coefficient functions such 
 
 | ID | Content | Standard source | Plan |
 | --- | --- | --- | --- |
-| H1 | A dim-reg functional exists obeying Wilson's axioms, and graph integrals with UV counterterms are finite at ε → 0 (finiteness assumed per target, `ren.FiniteFor T`, decision 2026-12-02) | Wilson 1973; Collins 1984 | Construct by radial continuation (below); assume only finiteness after counterterms |
+| H1 | A dim-reg functional exists obeying Wilson's axioms, and graph integrals with UV counterterms are finite at ε → 0 (finiteness assumed per target, `ren.FiniteFor T`, decision 2026-12-02) | Wilson 1973; Collins 1984 | Construct by radial continuation (below); the main theorem uses this construction itself, not an arbitrary functional obeying the axioms (decision 2026-12-02, B11); assume only finiteness after counterterms, per target |
 | H2 | MS-bar renormalization of QCD and of the PDF operator: counterterms exist and are local, and the renormalized operator is multiplicatively renormalizable in the convolution sense | Collins 1984; BPHZ/Zimmermann | Assume; check combinatorics against the forest formula |
 | H3 | Target subgraph T has collinear scaling: its legs carry momenta with k⁻, k\_T suppressed relative to k⁺, with support 0 < k⁺/P⁺ ≤ 1 for the total left plus momentum and \|k⁺\| ≤ P⁺ for every leg; momentum is conserved across the cut (decision 2026-12-02: momentum conservation in the hadron's infinite-momentum frame); the amplitude falls off faster than any power of the leg virtualities in units of m (decision 2026-12-02, chosen to carry over to pp) | Collins 2011, target-jet properties | Assume |
 | H4 | Leading regions and power counting: an envelope E ≥ 0 for each graph such that ∫ min((λ\*/Q)^a, (m/λ\*)^b) E dμ\_cut is power suppressed. Here λ\* is the collinear scale, the smallest radial variable λ\_R over the non-maximal regions R (or Q if there are none). Stated through one loop (k ≤ 2) Stated per target and assumed for each target obeying H3 (decision 2026-12-02) | Libby–Sterman 1978; Collins 2011 §10.7 | Assume; this is the main analytic input |
@@ -99,9 +99,8 @@ H1's functional is built, not assumed: write the integral in spherical coordinat
 ### Main theorem (Lean sketch)
 
 ```lean
-theorem dis_factorization
-    (DR : DimReg) (hDR : DR.WilsonAxioms)          -- H1
-    (ren : MSbarScheme DR) (hren : ren.Valid) :    -- H2
+theorem dis_factorization                       -- dim reg: the construction radialDimReg (H1)
+    (ren : MSbarScheme radialDimReg) (hren : ren.Valid) :  -- H2
     ∃ C : ℕ → StructFn → Parton → ℝ → ℝ → CoeffFn,   -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧
     ∀ (T : TargetSubgraph) (hT : T.CollinearScaling)   -- H3
