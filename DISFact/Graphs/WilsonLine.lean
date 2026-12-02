@@ -24,7 +24,8 @@ def wilsonDir : LC := ⟨0, 1, 0⟩
 limit `δ → 0⁺`). -/
 noncomputable def eikonalDenom (n k : LC) (δ : ℝ) : ℂ := (n.dot k : ℂ) + Complex.I * δ
 
-/-- **[G.41] (TODO)** `n·k` for `n = wilsonDir` picks out the plus component. -/
-theorem dot_wilsonDir (k : LC) : wilsonDir.dot k = k.plus := by sorry
+/-- **[G.41]** `n·k` for `n = wilsonDir` picks out the plus component. -/
+theorem dot_wilsonDir (k : LC) : wilsonDir.dot k = k.plus := by
+  simp [wilsonDir, LC.dot]
 
 end DISFact

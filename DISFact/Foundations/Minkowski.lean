@@ -23,14 +23,17 @@ def dot (p q : Mink) : ℝ := p 0 * q 0 - p 1 * q 1 - p 2 * q 2 - p 3 * q 3
 /-- **[F1.3] Minkowski square** `p² = p·p`. -/
 def sq (p : Mink) : ℝ := dot p p
 
-/-- **[F1.4] (TODO)** The Minkowski product is symmetric. -/
-theorem dot_comm (p q : Mink) : dot p q = dot q p := by sorry
+/-- **[F1.4]** The Minkowski product is symmetric. -/
+theorem dot_comm (p q : Mink) : dot p q = dot q p := by
+  simp only [dot]; ring
 
-/-- **[F1.5] (TODO)** The Minkowski product is additive in its first argument. -/
-theorem dot_add_left (p p' q : Mink) : dot (p + p') q = dot p q + dot p' q := by sorry
+/-- **[F1.5]** The Minkowski product is additive in its first argument. -/
+theorem dot_add_left (p p' q : Mink) : dot (p + p') q = dot p q + dot p' q := by
+  simp only [dot, Pi.add_apply]; ring
 
-/-- **[F1.6] (TODO)** The Minkowski product is homogeneous in its first argument. -/
-theorem dot_smul_left (c : ℝ) (p q : Mink) : dot (c • p) q = c * dot p q := by sorry
+/-- **[F1.6]** The Minkowski product is homogeneous in its first argument. -/
+theorem dot_smul_left (c : ℝ) (p q : Mink) : dot (c • p) q = c * dot p q := by
+  simp only [dot, Pi.smul_apply, smul_eq_mul]; ring
 
 end Mink
 

@@ -34,26 +34,43 @@ noncomputable def ofMink (v : Mink) : LC :=
 noncomputable def toMink (k : LC) : Mink :=
   ![(k.plus + k.minus) / √2, k.perp 0, k.perp 1, (k.plus - k.minus) / √2]
 
-/-- **[F1.11] (TODO)** `toMink` inverts `ofMink`. -/
-theorem toMink_ofMink (v : Mink) : toMink (ofMink v) = v := by sorry
+/-- **[F1.11]** `toMink` inverts `ofMink`. -/
+theorem toMink_ofMink (v : Mink) : toMink (ofMink v) = v := by
+  have h : (√2 : ℝ) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h0 : (√2 : ℝ) ≠ 0 := by positivity
+  ext i
+  fin_cases i <;> simp [toMink, ofMink] <;> field_simp <;> simp only [h] <;> ring
 
-/-- **[F1.12] (TODO)** `ofMink` inverts `toMink`. -/
-theorem ofMink_toMink (k : LC) : ofMink (toMink k) = k := by sorry
+/-- **[F1.12]** `ofMink` inverts `toMink`. -/
+theorem ofMink_toMink (k : LC) : ofMink (toMink k) = k := by
+  have h : (√2 : ℝ) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h0 : (√2 : ℝ) ≠ 0 := by positivity
+  obtain ⟨a, b, c⟩ := k
+  simp only [ofMink, toMink, LC.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩
+  · simp; field_simp; simp only [h]; ring
+  · simp; field_simp; simp only [h]; ring
+  · ext i; fin_cases i <;> simp
 
-/-- **[F1.13] (TODO)** The light-cone product equals the Minkowski product. -/
-theorem dot_ofMink (p q : Mink) : dot (ofMink p) (ofMink q) = Mink.dot p q := by sorry
+/-- **[F1.13]** The light-cone product equals the Minkowski product. -/
+theorem dot_ofMink (p q : Mink) : dot (ofMink p) (ofMink q) = Mink.dot p q := by
+  have h : (√2 : ℝ) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h0 : (√2 : ℝ) ≠ 0 := by positivity
+  simp only [dot, ofMink, Mink.dot]
+  simp [Fin.sum_univ_two, dotProduct, EuclideanSpace.inner_eq_star_dotProduct]
+  field_simp
+  simp only [h]; ring
 
 /-- **[F1.14] Collinear projection** `k ↦ (k⁺, 0, 0_T)`, the momentum projection used by the
 approximator `T_R`. -/
 def collinearProj (k : LC) : LC := ⟨k.plus, 0, 0⟩
 
-/-- **[F1.15] (TODO)** The collinear projection is idempotent. -/
-theorem collinearProj_idem (k : LC) : collinearProj (collinearProj k) = collinearProj k := by
-  sorry
+/-- **[F1.15]** The collinear projection is idempotent. -/
+theorem collinearProj_idem (k : LC) : collinearProj (collinearProj k) = collinearProj k := rfl
 
-/-- **[F1.16] (TODO)** A collinear-projected momentum is light-like. -/
+/-- **[F1.16]** A collinear-projected momentum is light-like. -/
 theorem dot_collinearProj_self (k : LC) : dot (collinearProj k) (collinearProj k) = 0 := by
-  sorry
+  simp [dot, collinearProj]
 
 end LC
 
