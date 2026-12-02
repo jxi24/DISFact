@@ -19,6 +19,8 @@ Q16):
   explicit parameter and `Parton` is `Parton th.nf`;
 * `C j i a : ℝ → ℝ → CoeffFn` is a function of `μ_r/Q` and `μ_f/Q` valued in distributions on
   `(0, 1]`;
+* the conclusion also asserts `CoeffFn.Regular` for every `C j i a rr rf` (approved, Q15), so `C`
+  is a genuine distribution and `conv` a genuine integral (no junk values);
 * `T.CollinearScaling` (H3) is bound with `∀`, as in the sketch.
 -/
 
@@ -36,6 +38,7 @@ theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1
     (hLR : LeadingRegions.InclusiveDIS ren) -- H4
     (hPC : ApproximatorBounds ren) : -- H5
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
+    (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
     ∀ (n : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
     ∃ (p : ℝ) (_ : 0 < p) (k : ℕ),
@@ -48,7 +51,8 @@ theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1
 /-- **[P5] Leading-twist factorization of inclusive DIS** (`dis_factorization`). Given a dim-reg
 functional obeying Wilson's axioms (H1), a valid MS-bar scheme (H2), the leading-region
 hypothesis (H4) and the approximator bounds (H5), there are target-independent coefficient
-functions `C` such that for every target subgraph with collinear scaling (H3), every order `n`,
+functions `C`, each a regular distribution `c δ(1−z) + [g]₊ + h` (`CoeffFn.Regular`), such that
+for every target subgraph with collinear scaling (H3), every order `n`,
 structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization scales
 `μ_r`, `μ_f`, the order-`n` structure function (coefficient of `α_s(μ_r)^n`) minus the order-`n`
 factorized sum `∑_{j ≤ n} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(n−j)}_a(μ_f; μ_r)` at `x` is
@@ -59,6 +63,7 @@ theorem dis_factorization {th : QCDTheory}
     (hLR : LeadingRegions.InclusiveDIS ren) -- H4
     (hPC : ApproximatorBounds ren) : -- H5
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
+    (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
     ∀ (n : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
     ∃ (p : ℝ) (_ : 0 < p) (k : ℕ),

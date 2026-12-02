@@ -24,6 +24,10 @@ noncomputable def coeff (ren : MSbarScheme th D) (j : ℕ) (i : StructFn) (a : P
     (rr rf : ℝ) : CoeffFn :=
   sorry
 
+/-- **[A.3] (TODO) The coefficient functions are regular** (`CoeffFn.Regular`, Q15). -/
+theorem coeff_regular (ren : MSbarScheme th D) (hren : ren.Valid) (j : ℕ) (i : StructFn)
+    (a : Parton th.nf) (rr rf : ℝ) : (coeff ren j i a rr rf).Regular := by sorry
+
 /-- **[A.2] (TODO)** At tree level there is no gluon coefficient: `C^{(0)}_{i,g} = 0`. -/
 theorem coeff_zero_gluon (ren : MSbarScheme th D) (hren : ren.Valid) (i : StructFn)
     (rr rf : ℝ) :

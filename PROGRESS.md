@@ -18,6 +18,7 @@ expected).
 | ID | Lean name | File | Kind | Status | Notes |
 |---|---|---|---|---|---|
 | A.1 | `DISFact.coeff` | `DISFact/Assembly/Coefficient.lean` | def | TODO-def | TODO-def. Coefficient function |
+| A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) |
 | P4 | `DISFact.sum_regionTerms_eq_conv` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P0.d4 | `DISFact.DR.powerSum` | `DISFact/DimReg/Continuation.lean` | def | def | Finite power sum |
@@ -187,6 +188,9 @@ expected).
 | R.5 | `DISFact.CoeffFn` | `DISFact/Renorm/MSbar.lean` | structure | def | Coefficient function |
 | R.6 | `(instance)` | `DISFact/Renorm/MSbar.lean` | instance | def |  |
 | R.7 | `DISFact.CoeffFn.deltaOne` | `DISFact/Renorm/MSbar.lean` | def | def |  |
+| R.5a | `DISFact.CoeffFn.Regular` | `DISFact/Renorm/MSbar.lean` | structure | def | Regular coefficient function |
+| R.5b | `DISFact.CoeffFn.regular_zero` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
+| R.5c | `DISFact.CoeffFn.regular_deltaOne` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
 | R.8 | `DISFact.conv` | `DISFact/Renorm/MSbar.lean` | def | def | Mellin convolution |
 | R.9 | `DISFact.conv_deltaOne` | `DISFact/Renorm/MSbar.lean` | theorem | sorry | (TODO) |
 | R.10 | `DISFact.conv_zero` | `DISFact/Renorm/MSbar.lean` | theorem | sorry | (TODO) |

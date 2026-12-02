@@ -55,6 +55,28 @@ instance : Zero CoeffFn := ⟨⟨0, 0, 0⟩⟩
 /-- **[R.7]** The identity of the convolution algebra, `δ(1 − z)`. -/
 def deltaOne : CoeffFn := ⟨1, 0, 0⟩
 
+/-- **[R.5a] Regular coefficient function** (decision Q15). The function `g` under the plus
+prescription is singular only at `z = 1`: it is integrable on `(0, 1 − δ]` for every `δ`, and
+`(1 − z) g(z)` is integrable on `(0, 1]` (this allows `[log^k(1−z)/(1−z)]₊`). The regular part `h`
+is integrable on `[δ, 1]` for every `δ > 0` (small-`z` terms such as `1/z` belong here). With this,
+every integral in `conv` is a genuine integral for `x ∈ (0, 1)` and Hölder-continuous `f`. -/
+structure Regular (C : CoeffFn) : Prop where
+  plus_int : ∀ δ ∈ Set.Ioo (0 : ℝ) 1, MeasureTheory.IntegrableOn C.plus (Set.Ioc 0 (1 - δ))
+  plus_weighted : MeasureTheory.IntegrableOn (fun z : ℝ => ((1 - z : ℝ) : ℂ) * C.plus z) (Set.Ioc 0 1)
+  reg_int : ∀ δ ∈ Set.Ioo (0 : ℝ) 1, MeasureTheory.IntegrableOn C.reg (Set.Icc δ 1)
+
+/-- **[R.5b]** The zero coefficient function is regular. -/
+theorem regular_zero : (0 : CoeffFn).Regular where
+  plus_int _ _ := MeasureTheory.integrableOn_zero
+  plus_weighted := by simp [show (0 : CoeffFn).plus = 0 from rfl]
+  reg_int _ _ := MeasureTheory.integrableOn_zero
+
+/-- **[R.5c]** `δ(1 − z)` is regular. -/
+theorem regular_deltaOne : deltaOne.Regular where
+  plus_int _ _ := MeasureTheory.integrableOn_zero
+  plus_weighted := by simp [deltaOne]
+  reg_int _ _ := MeasureTheory.integrableOn_zero
+
 end CoeffFn
 
 /-- **[R.8] Mellin convolution** `(C ⊗ f)(x) = ∫_x^1 (dz/z) C(z) f(x/z)`, with the plus

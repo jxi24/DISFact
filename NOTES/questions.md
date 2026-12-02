@@ -66,8 +66,12 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   * d-dimensional projectors (inverse of the decomposition in d = 4 − 2ε, built from `−g_{μν}` and
     `P_μP_ν`).
   (`disGraphValue`, `approx`)
-- **Q15 — Coefficient-function space.** Is `c δ(1−z) + [g]₊ + h` with locally integrable g, h enough
-  at every order? Higher orders need `[log^k(1−z)/(1−z)]₊`, which has this form. (`CoeffFn`, `conv`)
+- **Q15 — Coefficient-function space. DECIDED (project lead, 2026-12-02).** `c δ(1−z) + [g]₊ + h`
+  suffices at all known orders (δ, `[log^k(1−z)/(1−z)]₊`, regular functions incl. 1/z in h; no δ′).
+  Added `CoeffFn.Regular` [R.5a] (g integrable on (0,1−δ], (1−z)g integrable on (0,1], h integrable
+  on [δ,1]) and the conjunct `∀ j i a rr rf, (C j i a rr rf).Regular` in the conclusion of
+  `dis_factorization` and `dis_factorization_feynmanGauge` (strengthening). Proof obligation:
+  `coeff_regular` [A.3].
 - **Q16 — Main theorem shape. DECIDED (project lead, 2026-12-02).**
   (i) Separate scales: `F ren T n i x Q μr` is the coefficient of `α_s(μ_r)^n`; the PDF
       `pdf ren T m a μf μr` is renormalized at the factorization scale `μ_f` and expanded in
