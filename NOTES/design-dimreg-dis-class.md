@@ -21,7 +21,7 @@ lead on 2026-12-02. The definition changes listed in §6 need approval before an
 - At one loop (gPower ≤ 2) each graph has at most one hard loop or one emitted parton. Only
   single regulated integrals occur.
 
-## 2. Order of integration (proposal)
+## 2. Order of integration: DECIDED (project lead, 2026-12-02)
 For each hard integration:
 1. **`l⁻` first**, by residues for a virtual loop (G.35b) or by the cut `δ⁺` for an emitted
    parton. This is the same light-front step as for the 4-dimensional integrand
@@ -35,6 +35,16 @@ With this order every UV divergence sits in the transverse integral, which is wh
 The alternative is `l_T` innermost at fixed `(l⁺, l⁻)`. There, part of the UV divergence lands in
 the `l^±` integral and has to be continued in `s` there, and the transverse masses
 `M² = −2l⁺l⁻` sweep through zero. Not recommended.
+
+**Decisions (project lead, 2026-12-02):**
+- **(a)** G.34 and G.36 use the order `l⁻ → l_T → l⁺` above. This is standard dim reg written in
+  light-cone coordinates (`d^d l = dl⁺ dl⁻ d^{d−2}l_T`), so the scheme is ordinary MS-bar.
+- **(b)** R1 (zero modes) is handled by splitting off the instantaneous term. Write the
+  numerator as the on-shell spinor sum plus `γ⁺/(2l⁺)` times the denominator; the second piece
+  cancels a propagator and is treated separately. Before definitions are written, Agent G checks
+  at one loop, together with O1, every numerator whose `l⁻` integrand decays only like `1/l⁻`.
+- **(c)** New agreement lemma: where the integral converges absolutely in a strip of `ε`, this
+  order gives the covariant dim-reg value (Fubini plus residue lemma G.35b).
 
 ## 3. Extensions of the admissible class
 - **E1. Complex masses.** Propagators `((v + p)² + ρ² + μ)^{−b}` with `μ ∈ ℂ ∖ (−∞, 0]`.
@@ -71,7 +81,7 @@ Lebesgue integral over `ℝ^r × ℝ^{2−r}`. This is P0a.4 extended to E1–E4
 to `disIntegrand` on the R.15 path.
 
 ## 5. Risks (to settle before the definitions)
-- **R1. Convergence of the `l⁻` integral (zero modes).** Feynman-gauge numerators that are linear
+- **R1. Convergence of the `l⁻` integral (zero modes): DECIDED, fix (b) of §2.** Feynman-gauge numerators that are linear
   in `l⁻` (for example the quark self-energy) leave an `l⁻` integral that decays only like
   `1/l⁻`. That gives an `l⁺ = 0` zero-mode contribution (Yan 1973), which transverse continuation
   does not regulate. Check at one loop together with O1. Possible fixes: separate the
