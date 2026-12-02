@@ -46,23 +46,180 @@ namespace DiracTraceRules
 variable {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Algebra ℂ A]
   (D : DiracTraceRules d V A)
 
-/-- **[F1.D2] (TODO)** `v̸ v̸ = v²`. -/
-theorem slash_mul_self (v : V) : D.γ v * D.γ v = algebraMap ℂ A (D.g v v) := by sorry
+/-- **[F1.D2]** `v̸ v̸ = v²`. -/
+theorem slash_mul_self (v : V) : D.γ v * D.γ v = algebraMap ℂ A (D.g v v) := by
+  have h := D.anticomm v v
+  have h2 : (2 : ℂ) • (D.γ v * D.γ v) = (2 : ℂ) • algebraMap ℂ A (D.g v v) := by
+    rw [two_smul, h, map_mul, Algebra.smul_def, map_ofNat]
+  exact smul_right_injective A (two_ne_zero : (2 : ℂ) ≠ 0) h2
 
-/-- **[F1.D3] (TODO)** Two-gamma trace `tr(a̸ b̸) = 4 a·b`. -/
-theorem tr_two (a b : V) : D.tr (D.γ a * D.γ b) = 4 * D.g a b := by sorry
+/-- **[F1.D4.aux1]** Anticommutation in the form used to move a slashed vector to the right:
+`a̸ b̸ = 2 a·b − b̸ a̸`. -/
+theorem slash_mul_slash (a b : V) :
+    D.γ a * D.γ b = algebraMap ℂ A (2 * D.g a b) - D.γ b * D.γ a := by
+  rw [← D.anticomm a b]; abel
 
-/-- **[F1.D4] (TODO)** Four-gamma trace
+/-- **[F1.D3.aux]** Trace of a scalar times an algebra element. -/
+theorem tr_algebraMap_mul (c : ℂ) (x : A) : D.tr (algebraMap ℂ A c * x) = c * D.tr x := by
+  rw [← Algebra.smul_def, map_smul, smul_eq_mul]
+
+/-- **[F1.D3]** Two-gamma trace `tr(a̸ b̸) = 4 a·b`. -/
+theorem tr_two (a b : V) : D.tr (D.γ a * D.γ b) = 4 * D.g a b := by
+  have h := congrArg D.tr (D.anticomm a b)
+  rw [map_add, D.tr_mul_comm (D.γ b), ← mul_one (algebraMap ℂ A _), D.tr_algebraMap_mul,
+    D.tr_one] at h
+  linear_combination h / 2
+
+/-- **[F1.D4]** Four-gamma trace
 `tr(a̸ b̸ c̸ e̸) = 4 (a·b c·e − a·c b·e + a·e b·c)`. -/
 theorem tr_four (a b c e : V) :
     D.tr (D.γ a * D.γ b * D.γ c * D.γ e) =
-      4 * (D.g a b * D.g c e - D.g a c * D.g b e + D.g a e * D.g b c) := by sorry
+      4 * (D.g a b * D.g c e - D.g a c * D.g b e + D.g a e * D.g b c) := by
+  have key : D.γ a * D.γ b * D.γ c * D.γ e =
+      algebraMap ℂ A (2 * D.g a b) * (D.γ c * D.γ e)
+        - algebraMap ℂ A (2 * D.g a c) * (D.γ b * D.γ e)
+        + algebraMap ℂ A (2 * D.g a e) * (D.γ b * D.γ c)
+        - D.γ b * D.γ c * D.γ e * D.γ a := by
+    have h1 := D.slash_mul_slash a b
+    have h2 := D.slash_mul_slash a c
+    have h3 := D.slash_mul_slash a e
+    calc D.γ a * D.γ b * D.γ c * D.γ e
+        = (D.γ a * D.γ b) * D.γ c * D.γ e := rfl
+      _ = algebraMap ℂ A (2 * D.g a b) * (D.γ c * D.γ e)
+            - D.γ b * (D.γ a * D.γ c) * D.γ e := by
+          rw [h1]
+          simp only [Algebra.algebraMap_eq_smul_one, sub_mul, smul_mul_assoc, one_mul,
+            mul_assoc]
+      _ = algebraMap ℂ A (2 * D.g a b) * (D.γ c * D.γ e)
+            - algebraMap ℂ A (2 * D.g a c) * (D.γ b * D.γ e)
+            + D.γ b * D.γ c * (D.γ a * D.γ e) := by
+          rw [h2]
+          simp only [Algebra.algebraMap_eq_smul_one, mul_sub, sub_mul, smul_mul_assoc,
+            mul_smul_comm, one_mul, mul_one, mul_assoc]
+          abel
+      _ = _ := by
+          rw [h3]
+          simp only [Algebra.algebraMap_eq_smul_one, mul_sub, smul_mul_assoc,
+            mul_smul_comm, one_mul, mul_one, mul_assoc]
+          abel
+  have hcyc : D.tr (D.γ b * D.γ c * D.γ e * D.γ a) = D.tr (D.γ a * D.γ b * D.γ c * D.γ e) := by
+    rw [D.tr_mul_comm]; simp only [mul_assoc]
+  have h := congrArg D.tr key
+  simp only [map_add, map_sub, D.tr_algebraMap_mul, D.tr_two, hcyc] at h
+  linear_combination h / 2
 
 end DiracTraceRules
 
-/-- **[F1.D5] (TODO)** Consistency: the trace rules are realized at `d = 4` by `4 × 4` complex
+/-! ### An explicit model at `d = 4` (Dirac representation) -/
+
+namespace DiracModel4
+
+open Matrix Complex
+
+/-- **[F1.D5.aux]** Metric signs `η = diag(1, −1, −1, −1)`. -/
+def η (μ : Fin 4) : ℂ := if μ = 0 then 1 else -1
+
+/-- **[F1.D5.aux]** The Minkowski metric `g(v, w) = v⁰w⁰ − v¹w¹ − v²w² − v³w³` on `ℂ⁴`. -/
+noncomputable def g : LinearMap.BilinForm ℂ (Fin 4 → ℂ) :=
+  LinearMap.mk₂ ℂ (fun v w => v 0 * w 0 - v 1 * w 1 - v 2 * w 2 - v 3 * w 3)
+    (by intros; simp only [Pi.add_apply]; ring)
+    (by intros; simp only [Pi.smul_apply, smul_eq_mul]; ring)
+    (by intros; simp only [Pi.add_apply]; ring)
+    (by intros; simp only [Pi.smul_apply, smul_eq_mul]; ring)
+
+/-- **[F1.D5.aux]** `v̸ = v_μ γ^μ` in the Dirac representation,
+`γ⁰ = diag(1, 1, −1, −1)`, `γᵏ = ((0, σᵏ), (−σᵏ, 0))`. -/
+def slashM (v : Fin 4 → ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  !![v 0, 0, v 3, v 1 - I * v 2;
+     0, v 0, v 1 + I * v 2, -v 3;
+     -v 3, -v 1 + I * v 2, -v 0, 0;
+     -v 1 - I * v 2, v 3, 0, -v 0]
+
+/-- **[F1.D5.aux]** `v ↦ v̸` as a linear map. -/
+def γ : (Fin 4 → ℂ) →ₗ[ℂ] Matrix (Fin 4) (Fin 4) ℂ where
+  toFun := slashM
+  map_add' v w := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [slashM] <;> ring
+  map_smul' c v := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [slashM] <;> ring
+
+/-- **[F1.D5.aux]** `γ₅ = ((0, 1), (1, 0))` in the Dirac representation. -/
+def γ5 : Matrix (Fin 4) (Fin 4) ℂ :=
+  !![0, 0, 1, 0;
+     0, 0, 0, 1;
+     1, 0, 0, 0;
+     0, 1, 0, 0]
+
+/-- **[F1.D5.aux]** Clifford relation for the model. -/
+theorem anticomm (v w : Fin 4 → ℂ) :
+    γ v * γ w + γ w * γ v = algebraMap ℂ (Matrix (Fin 4) (Fin 4) ℂ) (2 * g v w) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [γ, slashM, g, Matrix.algebraMap_matrix_apply] <;>
+    ring_nf <;> simp only [I_sq] <;> ring
+
+/-- **[F1.D5.aux]** `γ₅` anticommutes with every `v̸`. -/
+theorem slash_mul_γ5 (v : Fin 4 → ℂ) : γ v * γ5 = -(γ5 * γ v) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [γ, slashM, γ5, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
+
+/-- **[F1.D5.aux]** `γ₅² = 1`. -/
+theorem γ5_mul_self : γ5 * γ5 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [γ5, Matrix.mul_apply, Fin.sum_univ_four]
+
+/-- **[F1.D5.aux]** Moving `γ₅` through a product of `n` slashed vectors gives `(−1)ⁿ`. -/
+theorem prod_mul_γ5 (l : List (Fin 4 → ℂ)) :
+    (l.map γ).prod * γ5 = (-1 : ℂ) ^ l.length • (γ5 * (l.map γ).prod) := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    rw [List.map_cons, List.prod_cons, mul_assoc, ih, mul_smul_comm, ← mul_assoc, slash_mul_γ5,
+      List.length_cons, pow_succ, mul_comm _ (-1 : ℂ), ← smul_smul, neg_mul, neg_one_smul,
+      smul_neg, ← mul_assoc]
+
+/-- **[F1.D5.aux]** Index contraction `X^μ_μ = ∑_μ η_μμ X(e_μ, e_μ)`. -/
+def contract :
+    ((Fin 4 → ℂ) →ₗ[ℂ] (Fin 4 → ℂ) →ₗ[ℂ] Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ]
+      Matrix (Fin 4) (Fin 4) ℂ where
+  toFun B := ∑ μ, η μ • B (Pi.single μ 1) (Pi.single μ 1)
+  map_add' B B' := by simp [Finset.sum_add_distrib]
+  map_smul' c B := by simp [Finset.smul_sum, smul_smul, mul_comm]
+
+end DiracModel4
+
+/-- **[F1.D5]** Consistency: the trace rules are realized at `d = 4` by `4 × 4` complex
 matrices (so the structure is not vacuous). -/
 theorem diracTraceRules_four_nonempty :
-    Nonempty (DiracTraceRules 4 (Fin 4 → ℂ) (Matrix (Fin 4) (Fin 4) ℂ)) := by sorry
+    Nonempty (DiracTraceRules 4 (Fin 4 → ℂ) (Matrix (Fin 4) (Fin 4) ℂ)) := by
+  open DiracModel4 in
+  refine ⟨{
+    g := g
+    g_symm := fun v w => by simp [g]; ring
+    γ := γ
+    tr := Matrix.traceLinearMap (Fin 4) ℂ ℂ
+    anticomm := anticomm
+    tr_one := by simp
+    tr_mul_comm := fun a b => Matrix.trace_mul_comm a b
+    tr_odd := fun l hl => ?_
+    contract := contract
+    contract_metric := ?_
+    contract_gamma := ?_ }⟩
+  · set P := (l.map γ).prod
+    have h := prod_mul_γ5 l
+    rw [hl.neg_one_pow, neg_one_smul] at h
+    have h1 : Matrix.trace P = Matrix.trace (P * γ5 * γ5) := by rw [mul_assoc, γ5_mul_self, mul_one]
+    have h2 : Matrix.trace (P * γ5 * γ5) = -Matrix.trace P := by
+      rw [h, neg_mul, Matrix.trace_neg, mul_assoc, Matrix.trace_mul_comm, mul_assoc,
+        γ5_mul_self, mul_one]
+    simp only [Matrix.traceLinearMap_apply]
+    linear_combination (h1.trans h2) / 2
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [contract, g, η, Fin.sum_univ_four, Matrix.algebraMap_matrix_apply] <;> norm_num
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [contract, γ, slashM, η, Fin.sum_univ_four, Matrix.algebraMap_matrix_apply] <;>
+      norm_num
 
 end DISFact

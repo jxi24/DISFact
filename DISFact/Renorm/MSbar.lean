@@ -25,17 +25,77 @@ def IsPurePole (g : ℂ → ℂ) : Prop :=
 `(4π e^{−γ_E})^ε`: `docs/paper-notes/scheme-conversion.md`. -/
 noncomputable def msbarFactor (ε : ℂ) : ℂ := (4 * Real.pi : ℂ) ^ ε / Gamma (1 - ε)
 
-/-- **[R.3] (TODO) Existence of the pole part.** A function meromorphic at `ε = 0` is a pure pole
+/-- **[R.3.aux]** Peeling off `n` Taylor coefficients: for `g` analytic at `0`,
+`z^{−n} g(z) = ∑_{j<n} a_j z^{−(j+1)} + h(z)` for `z ≠ 0`, with `h` analytic at `0`. -/
+theorem exists_polePart_aux (n : ℕ) (g : ℂ → ℂ) (hg : AnalyticAt ℂ g 0) :
+    ∃ a : Fin n → ℂ, ∃ h : ℂ → ℂ, AnalyticAt ℂ h 0 ∧
+      ∀ z, z ≠ 0 → (z ^ n)⁻¹ * g z = (∑ j, a j * z ^ (-((j : ℤ) + 1))) + h z := by
+  induction n with
+  | zero => exact ⟨Fin.elim0, g, hg, fun z _ => by simp⟩
+  | succ n ih =>
+    obtain ⟨a, h, hh, hz⟩ := ih
+    refine ⟨Fin.cons (h 0) a, dslope h 0, hh.dslope 0, fun z hz0 => ?_⟩
+    have hd : h z = h 0 + z * dslope h 0 z := by
+      have := sub_smul_dslope h 0 z
+      rw [sub_zero, smul_eq_mul] at this
+      rw [this]; ring
+    rw [Fin.sum_univ_succ, pow_succ, mul_inv, mul_comm (z ^ n)⁻¹, mul_assoc, hz z hz0, hd]
+    simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, Fin.val_succ]
+    have hzp : ∀ j : ℕ, z⁻¹ * z ^ (-((j : ℤ) + 1)) = z ^ (-(((j + 1 : ℕ) : ℤ) + 1)) := by
+      intro j
+      rw [← zpow_neg_one, ← zpow_add₀ hz0]
+      congr 1; push_cast; ring
+    rw [mul_add, Finset.mul_sum]
+    simp only [mul_left_comm z⁻¹, hzp]
+    push_cast
+    field_simp
+    ring
+
+/-- **[R.3] Existence of the pole part.** A function meromorphic at `ε = 0` is a pure pole
 plus a function analytic at `0`. -/
 theorem exists_polePart (f : ℂ → ℂ) (hf : MeromorphicAt f 0) :
     ∃ c, IsPurePole c ∧ ∃ h : ℂ → ℂ, AnalyticAt ℂ h 0 ∧ ∀ᶠ ε in 𝓝[≠] 0, f ε = c ε + h ε := by
-  sorry
+  obtain ⟨n, hn⟩ := hf
+  obtain ⟨a, h, hh, hz⟩ := exists_polePart_aux n _ hn
+  refine ⟨fun ε => ∑ j, a j * ε ^ (-((j : ℤ) + 1)), ⟨n, a, fun _ => rfl⟩, h, hh,
+    eventually_nhdsWithin_of_forall fun z (hz0 : z ≠ 0) => ?_⟩
+  rw [← hz z hz0, sub_zero, smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero _ hz0),
+    one_mul]
 
-/-- **[R.4] (TODO) Uniqueness of the pole part** (hence of MS-bar counterterms): two pure poles
+/-- **[R.4.aux]** A pure pole is a polynomial without constant term in `1/ε`. -/
+theorem IsPurePole.exists_poly {c : ℂ → ℂ} (hc : IsPurePole c) :
+    ∃ P : Polynomial ℂ, P.eval 0 = 0 ∧ ∀ ε, c ε = P.eval ε⁻¹ := by
+  obtain ⟨K, a, ha⟩ := hc
+  refine ⟨∑ j : Fin K, Polynomial.C (a j) * Polynomial.X ^ ((j : ℕ) + 1), ?_, fun ε => ?_⟩
+  · simp [Polynomial.eval_finsetSum]
+  · rw [ha, Polynomial.eval_finsetSum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
+    rw [zpow_neg, inv_pow, ← zpow_natCast]
+    push_cast; rfl
+
+/-- **[R.4] Uniqueness of the pole part** (hence of MS-bar counterterms): two pure poles
 differing by a function analytic at `0` are equal. -/
 theorem IsPurePole.eq_of_sub_analyticAt {c c' : ℂ → ℂ} (hc : IsPurePole c) (hc' : IsPurePole c')
     {h : ℂ → ℂ} (hh : AnalyticAt ℂ h 0) (heq : ∀ᶠ ε in 𝓝[≠] 0, c ε - c' ε = h ε) : c = c' := by
-  sorry
+  obtain ⟨P, hP0, hP⟩ := hc.exists_poly
+  obtain ⟨Q, hQ0, hQ⟩ := hc'.exists_poly
+  suffices hPQ : P - Q = 0 by
+    funext ε
+    rw [hP, hQ, sub_eq_zero.1 hPQ]
+  by_contra hne
+  have hdeg : 0 < (P - Q).degree := by
+    by_contra hle
+    refine hne ?_
+    rw [Polynomial.eq_C_of_degree_le_zero (not_lt.1 hle), Polynomial.coeff_zero_eq_eval_zero,
+      Polynomial.eval_sub, hP0, hQ0, sub_zero, map_zero]
+  have hinf : Tendsto (fun ε : ℂ => ‖(P - Q).eval ε⁻¹‖) (𝓝[≠] 0) atTop :=
+    (P - Q).tendsto_norm_atTop hdeg tendsto_norm_inv_nhdsNE_zero_atTop
+  have hfin : Tendsto (fun ε : ℂ => ‖(P - Q).eval ε⁻¹‖) (𝓝[≠] 0) (𝓝 ‖h 0‖) := by
+    refine (hh.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).norm.congr' ?_
+    filter_upwards [heq] with ε hε
+    rw [← hε, hP, hQ, Polynomial.eval_sub]
+  exact not_tendsto_atTop_of_tendsto_nhds hfin hinf
 
 /-- **[R.5] Coefficient function** on `(0, 1]` as a distribution:
 `C(z) = c δ(1 − z) + [g(z)]₊ + h(z)`, where `∫₀¹ [g]₊ φ = ∫₀¹ g(z)(φ(z) − φ(1)) dz`. -/
