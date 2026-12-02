@@ -119,3 +119,111 @@ project lead (`NOTES/design-qd.md`, appendix). P3 `remainder_bound` is now prove
 derived (Agent B). Decision: add the d-dimensional contraction identities and trace reversal as
 fields, following Peskin & Schroeder App. A.3–A.4, with no γ⁵ (`NOTES/design-dimreg.md` §2(d)).
 In progress (Agent F).
+
+## B9 — H2 `ct_msbar` / `Z_msbar` force every counterterm and every Z^{(j≥1)} to vanish (CRITICAL: vacuity)
+
+*Found in review, 2026-12-02. Affects:* `MSbarScheme.Valid` (H2), hence every theorem taking `hren`.
+
+`IsPurePole g` is `∀ ε, g ε = ∑ a_j ε^{−(j+1)}`, i.e. for **all** `ε`. The clauses apply it to
+`ε ↦ ct k ε / msbarFactor ε ^ j`. But `msbarFactor ε = (4π)^ε / Γ(1 − ε)`, and Mathlib sets
+`Complex.Gamma_zero : Gamma 0 = 0` and `Complex.Gamma_neg_nat_eq_zero : Gamma (−n) = 0` (checked in
+Mathlib source at the pinned rev). So `msbarFactor n = 0` for every `n = 1, 2, 3, …`, and for
+`j ≥ 1` the quotient is `ct / 0 = 0` there. The pure pole must then vanish at `ε = 1, 2, 3, …`:
+`P(1/n) = 0` for the polynomial `P(t) = ∑ a_j t^{j+1}`, which has infinitely many roots, so all
+`a_j = 0`. Hence `ct k ε = 0` for every `ε ∉ {1, 2, …}`, and likewise `Z^{(j)} = 0` for `j ≥ 1`.
+`Valid` therefore says "no UV counterterms and no PDF renormalization". With faithful graph values,
+`pdf_finite` then fails at `k = 2` for any target with a nonzero tree-level PDF (the one-loop
+`−(1/ε) P_qq ⊗ f^{(0)}` pole is not cancelled), so `Valid` is unsatisfiable and the main theorems
+would hold vacuously once the TODO-defs are filled.
+
+*Proposed fix (needs project-lead approval, H2 statement):* multiplicative form, which is exactly
+"`S_ε^j` times a pure pole" and is harmless at the zeros of `S_ε`:
+`ct_msbar : ∀ k j, k.ctOrder = some j → ∃ c, IsPurePole c ∧ ∀ ε, ren.ct k ε = msbarFactor ε ^ j * c ε`
+and the same for the three `Z_msbar` components. (Alternative: keep the quotient but require the
+identity only `∀ᶠ ε in 𝓝[≠] 0`.) Add a non-vacuity lemma: `ct := fun ε => msbarFactor ε * ε⁻¹`
+satisfies the order-1 clause (it fails under the current statement, which would have caught this).
+
+## B10 — H3 decay is too weak: tree-level PDFs can diverge, making H2 unsatisfiable (vacuity risk)
+
+*Found in review, 2026-12-02. Affects:* `TargetSubgraph.CollinearScaling` (H3), `Valid.pdf_finite`,
+`ApproximatorBounds.integrable` (both quantify over **all** H3 targets).
+
+`decay` only asks for *some* `N > 0` in `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻|P⁺ + kⱼ_T²)/m²)^{−N}`. For the
+two-leg (handbag/PDF) amplitude both legs carry the same `k`, so the bound is `(…)^{−2N}`, and the
+tree-level PDF `∫ dk⁻ d²k_T amp` (scaling `k⁻ ~ Λ²`, `k_T ~ Λ`: measure `Λ⁴`, integrand `Λ^{−4N}`)
+converges only for `N > 1`. An amplitude saturating the bound with `N = 1` gives a `1/ε` pole in
+`f^{(0)}` that `Z^{(0)} = δ` cannot cancel, so `pdf_finite` fails for that target, hence `Valid`
+is false for every scheme (vacuous main theorem). For `N < 1` the dim-reg PDF is finite but the
+4-d handbag grows like `Q^{2−2N}`: factorization is genuinely false for such targets.
+Second gap: `support` bounds only the *sum* of left-leg plus momenta. For targets with ≥ 3 legs
+the relative plus momenta are unconstrained (no decay in `k⁺` either), so loop integrals through
+`T` may diverge; and nothing imposes momentum conservation (∑ left = ∑ right).
+
+*Proposed fix (needs approval, H3 statement):* `1 < N` (or "the bound is integrable in every
+independent leg momentum"), plus per-leg support `|kⱼ⁺| ≤ P⁺` (light-cone support of each parton
+field; Jaffe 1983). `exists_collinearScaling_nontrivial` [H3.1] stays provable (a Gaussian bump).
+Also consider moving the per-target finiteness clauses out of `Valid` (H2 should be a property of
+the scheme, not quantify over targets): a single bad target currently falsifies H2 for everyone.
+
+## B11 — H1 does not determine any graph value (admissible class too small)
+
+*Found in review, 2026-12-02. Affects:* `DimReg.WilsonAxioms` (H1), TODO-defs G.34–G.38, P4.d1,
+R.15, P5.1.
+
+The main theorems quantify over **every** `D` obeying `WilsonAxioms`. The axioms constrain
+`D.integral` only on the admissible submodule, which must contain Gaussians and Euclidean
+propagator products with `M² ≥ 0`; outside it `D.integral` is arbitrary. But
+* every DIS/PDF graph integrand contains the target amplitude `T.amp` (an arbitrary function
+  obeying H3), which is not in that class; and
+* with only the transverse directions continued and `k⁺, k⁻` kept as real integrals (blueprint
+  "DimReg" step 5, module docstring of `WilsonAxioms.lean`), a Minkowski propagator becomes
+  `(k_T² − 2k⁺k⁻ + m² − i0)^{−1}`: effective mass² `m² − 2k⁺k⁻` of either sign, with an `i0`.
+  `propagatorIntegrand` takes a real `M` (so `M² ≥ 0`) and no `i0`.
+So `F`, `pdf` and `regionTermValue` are unconstrained by H1, two Wilson-axiom functionals can
+give different `F`, and R.15 (which ties `F` to 4-d Lebesgue integrals) cannot be proved for a
+general `D`. P0a.4 (agreement with Lebesgue) is only about `radialDimReg`, not about the abstract
+`D`. There is also an inconsistency between docs: the blueprint says "no Wick rotation", while
+`NOTES/design-dimreg.md` §2(b) restores the Wick rotation "in the graph-value definitions" —
+which is unavailable for loops through `T` (no analyticity in `k⁻`; blueprint open question on
+H3).
+
+*Options (need approval, H1):* (a) drop the abstract `D` from the main theorem and use the
+concrete construction (`radialDimReg`, repaired per B3) extended to the integrand class actually
+used, proving the properties needed; (b) enlarge H1: admissible class closed under multiplication
+by bounded integrable functions of the uncontinued variables (to admit `T.amp`), Minkowski
+propagators with `i0`, plus a consistency field "agrees with the Lebesgue integral as `s` → the
+integer dimension for absolutely integrable integrands". Option (b) needs a model (P0b analogue)
+to stay non-vacuous.
+
+## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated
+
+*Found in review, 2026-12-02. Affects:* R.15, P5.1.
+
+1. It has no integrability hypothesis and holds for all `Q > 0`, but `∫ regionRemainder` is
+   Lebesgue's junk `0` when the remainder is not integrable. Integrability is only available from
+   H5 `integrable`, and only eventually in `Q`. Proposed statement: add `hLR`, `hPC` and conclude
+   `∀ᶠ Q in atTop, F … = …` (enough for P5.1).
+2. Scheme mismatch: `F` uses the MS-bar counterterms `ren.ct` in dim reg, while `disIntegrand`
+   [G.35] uses integrand-level subtractions that, per its own docstring, "differ from MS-bar by a
+   finite renormalization". Then `F − ∑∫(4-d integrand)` is a finite constant times lower-order
+   graphs (e.g. `δZ₂ ×` handbag at `k = 2`), and R.15 fails unless (i) `regionTermValue` uses the
+   same integrand-level subtraction and `F` is restated accordingly, or (ii) the finite
+   differences cancel in the graph sum (Ward identity `Z₁ = Z₂` for the EM vertex) — which must
+   then be a stated and proved lemma, and depends on how G.35 subtracts massless self-energies
+   (zero-momentum subtraction is IR divergent for massless lines).
+
+## B13 — minor: junk values in `accuracyWeight` at `λ* = 0`
+
+`accuracyWeight m a b 0 Q = min (0^a) ((m/0)^b) = 0`, because Lean sets `m / 0 = 0`; physically
+`(m/λ*)^b → ∞` there. H5 `hard` therefore demands `regionRemainder = 0` on `{λ* = 0}`. Harmless iff
+that set is `cutMeasure`-null, which depends on the TODO-defs `regionScale` and `cutMeasure`.
+Suggest either a lemma "`{λ* = 0}` is null" once those are filled, or define the weight with an
+explicit `if λ = 0 then 1`-style convention.
+
+## B14 — `DiracTraceRules` has a model only at `d = 4`
+
+Graph values are evaluated at `d = 4 − 2ε`, but the only model is `DiracModel4`. As B8 adds
+d-dimensional contraction fields, the structure could become inconsistent at non-integer `d`
+without anyone noticing (vacuous `ε ≠ 0` graph values). Suggest a model for every `d ∈ ℂ`
+(e.g. the standard construction with an infinite-dimensional `V` and a formal trace), or at least
+a consistency check of the new fields against the trace rules.
