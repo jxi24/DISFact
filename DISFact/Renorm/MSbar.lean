@@ -89,10 +89,12 @@ noncomputable def conv (C : CoeffFn) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
     - f x * (∫ z in (0 : ℝ)..x, C.plus z)
     + ∫ z in x..1, C.reg z * f (x / z) / z
 
-/-- **[R.9] (TODO)** `δ(1 − z)` is the identity for convolution. -/
-theorem conv_deltaOne (f : ℝ → ℂ) (x : ℝ) : conv CoeffFn.deltaOne f x = f x := by sorry
+/-- **[R.9]** `δ(1 − z)` is the identity for convolution. -/
+theorem conv_deltaOne (f : ℝ → ℂ) (x : ℝ) : conv CoeffFn.deltaOne f x = f x := by
+  simp [conv, CoeffFn.deltaOne]
 
-/-- **[R.10] (TODO)** Convolution with the zero coefficient vanishes. -/
-theorem conv_zero (f : ℝ → ℂ) (x : ℝ) : conv 0 f x = 0 := by sorry
+/-- **[R.10]** Convolution with the zero coefficient vanishes. -/
+theorem conv_zero (f : ℝ → ℂ) (x : ℝ) : conv 0 f x = 0 := by
+  simp [conv, show (0 : CoeffFn) = ⟨0, 0, 0⟩ from rfl]
 
 end DISFact
