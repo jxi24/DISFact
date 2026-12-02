@@ -78,13 +78,143 @@ noncomputable def targetVertex (h : (Γ.verticesOfKind .target).card = 1) : Fin 
 
 end CutGraph
 
-/-- **[G.23] (TODO) Finitely many DIS cut graphs at each order.** -/
-theorem finite_disGraphs (nf n : ℕ) :
-    {Γ : CutGraph nf | Γ.IsDIS ∧ Γ.g.order = n}.Finite := by sorry
+/-- **[G.22a]** Encoding of a vertex kind by a tag, its flavor, its parton and its counterterm
+order (used to prove that vertex kinds of bounded `g_s` power are finitely many). -/
+def VertexKind.encode {nf : ℕ} : VertexKind nf → ℕ × Option (Fin nf) × Option (Parton nf) × ℕ
+  | .qqg f => (0, some f, none, 0)
+  | .ggg => (1, none, none, 0)
+  | .gggg => (2, none, none, 0)
+  | .ghost => (3, none, none, 0)
+  | .current f => (4, some f, none, 0)
+  | .ctQuark f j => (5, some f, none, j)
+  | .ctGluon j => (6, none, none, j)
+  | .ctGhost j => (7, none, none, j)
+  | .ctQQG f j => (8, some f, none, j)
+  | .ctGGG j => (9, none, none, j)
+  | .ctGGGG j => (10, none, none, j)
+  | .ctGhostG j => (11, none, none, j)
+  | .eikonalG => (12, none, none, 0)
+  | .pdfOp a => (13, none, some a, 0)
+  | .target => (14, none, none, 0)
 
-/-- **[G.24] (TODO) Finitely many PDF cut graphs at each order.** -/
+/-- **[G.22b]** The encoding of vertex kinds is injective. -/
+theorem VertexKind.encode_injective {nf : ℕ} :
+    Function.Injective (VertexKind.encode (nf := nf)) := by
+  intro a b h
+  cases a <;> cases b <;> simp_all [VertexKind.encode]
+
+/-- **[G.22c]** Finitely many vertex kinds carry at most `B` powers of `g_s`. -/
+theorem VertexKind.finite_gPower_le (nf B : ℕ) : {k : VertexKind nf | k.gPower ≤ B}.Finite := by
+  apply Set.Finite.of_finite_image _ VertexKind.encode_injective.injOn
+  apply ((Set.finite_Iic 14).prod (Set.finite_univ.prod (Set.finite_univ.prod
+    (Set.finite_Iic B)))).subset
+  rintro _ ⟨k, hk, rfl⟩
+  simp only [Set.mem_ofPred_eq] at hk
+  cases k <;> simp_all [VertexKind.encode, VertexKind.gPower] <;> omega
+
+namespace CutGraph
+
+/-- **[G.22d]** Codomain of the encoding of a cut graph: sizes, then incidence, vertex kinds,
+pairing, species and sides. -/
+abbrev Code (nf : ℕ) : Type :=
+  Σ p : ℕ × ℕ, (Fin p.2 → Fin p.1) × (Fin p.1 → VertexKind nf) × (Fin p.2 → Fin p.2) ×
+    (Fin p.2 → FieldKind nf) × (Fin p.1 → Bool)
+
+/-- **[G.22e]** Encoding of a cut graph by its data. -/
+def encode {nf : ℕ} (Γ : CutGraph nf) : Code nf :=
+  ⟨(Γ.g.nV, Γ.g.nH), Γ.g.vtx, Γ.g.kind, Γ.g.pair, Γ.g.field, Γ.side⟩
+
+/-- **[G.22f]** A cut graph is determined by its data. -/
+theorem encode_injective {nf : ℕ} : Function.Injective (encode (nf := nf)) := by
+  rintro ⟨⟨nV, nH, vtx, kind, pair, inv, field⟩, side⟩
+    ⟨⟨nV', nH', vtx', kind', pair', inv', field'⟩, side'⟩ h
+  simp only [encode, Sigma.mk.inj_iff, Prod.mk.injEq] at h
+  obtain ⟨⟨rfl, rfl⟩, h⟩ := h
+  simp only [heq_eq_eq, Prod.mk.injEq] at h
+  obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h
+  rfl
+
+/-- **[G.22g]** Finitely many cut graphs have at most `B` vertices, at most `B` half-edges and
+vertices carrying at most `B` powers of `g_s` each. -/
+theorem finite_bounded (nf B : ℕ) :
+    {Γ : CutGraph nf | Γ.g.nV ≤ B ∧ Γ.g.nH ≤ B ∧ ∀ v, (Γ.g.kind v).gPower ≤ B}.Finite := by
+  apply Set.Finite.of_finite_image _ encode_injective.injOn
+  have hK := VertexKind.finite_gPower_le nf B
+  let S : ℕ × ℕ → Set (Code nf) := fun p => Sigma.mk p ''
+    (Set.univ ×ˢ (Set.univ.pi fun _ => {k : VertexKind nf | k.gPower ≤ B}) ×ˢ Set.univ ×ˢ
+      Set.univ ×ˢ Set.univ)
+  have hS : ∀ p, (S p).Finite := fun p =>
+    (Set.finite_univ.prod ((Set.Finite.pi fun _ => hK).prod (Set.finite_univ.prod
+      (Set.finite_univ.prod Set.finite_univ)))).image _
+  apply (((Set.finite_Iic B).prod (Set.finite_Iic B)).biUnion fun p _ => hS p).subset
+  rintro _ ⟨Γ, ⟨h1, h2, h3⟩, rfl⟩
+  simp only [Set.mem_iUnion]
+  refine ⟨(Γ.g.nV, Γ.g.nH), ⟨h1, h2⟩, ?_⟩
+  exact ⟨_, ⟨Set.mem_univ _, fun v _ => h3 v, Set.mem_univ _, Set.mem_univ _, Set.mem_univ _⟩,
+    rfl⟩
+
+/-- **[G.22h]** A well-formed cut graph whose `g_s`-free vertices number at most `z` and whose total
+`g_s` power is at most `B` lies in the bounded class of [G.22g] with bound `8 (z + B)`. -/
+theorem mem_bounded_of {nf : ℕ} (Γ : CutGraph nf) (hwf : Γ.g.WellFormed) (z B : ℕ)
+    (hz : (Finset.univ.filter fun v => (Γ.g.kind v).gPower = 0).card ≤ z)
+    (hB : Γ.g.gPower ≤ B) :
+    Γ.g.nV ≤ 8 * (z + B) ∧ Γ.g.nH ≤ 8 * (z + B) ∧
+      ∀ v, (Γ.g.kind v).gPower ≤ 8 * (z + B) := by
+  have hV := Γ.g.nV_le_card_zero_add_gPower
+  have hH := hwf.nH_le
+  refine ⟨by omega, by omega, fun v => ?_⟩
+  have := Γ.g.gPower_kind_le v
+  omega
+
+end CutGraph
+
+/-- **[G.23] Finitely many DIS cut graphs at each order.** The only vertices without a power of
+`g_s` are the target blob and the two currents, so an order-`n` DIS graph has at most `2n + 4`
+vertices, and at most eight half-edges per vertex ([G.16d]). -/
+theorem finite_disGraphs (nf n : ℕ) :
+    {Γ : CutGraph nf | Γ.IsDIS ∧ Γ.g.order = n}.Finite := by
+  classical
+  apply (CutGraph.finite_bounded nf (8 * (3 + (2 * n + 1)))).subset
+  rintro Γ ⟨hΓ, hn⟩
+  apply Γ.mem_bounded_of hΓ.wf 3 (2 * n + 1) _ (by simp only [FGraph.order] at hn; omega)
+  obtain ⟨f, f', v, w, -, hv, hw, -, -, huniq⟩ := hΓ.currents
+  calc (Finset.univ.filter fun u => (Γ.g.kind u).gPower = 0).card
+      ≤ (Γ.verticesOfKind .target ∪ {v, w}).card := by
+        apply Finset.card_le_card
+        intro u hu
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu
+        simp only [Finset.mem_union, CutGraph.verticesOfKind, Finset.mem_filter,
+          Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
+        have hct := hΓ.wf.ct_pos u
+        have heik := hΓ.no_eikonal u
+        have hpdf := hΓ.no_pdfOp u
+        cases hk : Γ.g.kind u <;> simp_all [VertexKind.gPower, VertexKind.ctOrder]
+    _ ≤ (Γ.verticesOfKind .target).card + ({v, w} : Finset _).card := Finset.card_union_le _ _
+    _ ≤ 1 + 2 := by rw [hΓ.one_target]; gcongr; exact Finset.card_le_two
+    _ = 3 := rfl
+
+/-- **[G.24] Finitely many PDF cut graphs at each order.** The only vertices without a power of
+`g_s` are the target blob and the two operator vertices. -/
 theorem finite_pdfGraphs (nf : ℕ) (a : Parton nf) (n : ℕ) :
-    {Γ : CutGraph nf | Γ.IsPDF a ∧ Γ.g.order = n}.Finite := by sorry
+    {Γ : CutGraph nf | Γ.IsPDF a ∧ Γ.g.order = n}.Finite := by
+  classical
+  apply (CutGraph.finite_bounded nf (8 * (3 + (2 * n + 1)))).subset
+  rintro Γ ⟨hΓ, hn⟩
+  apply Γ.mem_bounded_of hΓ.wf 3 (2 * n + 1) _ (by simp only [FGraph.order] at hn; omega)
+  obtain ⟨v, w, -, hv, hw, -, -, huniq⟩ := hΓ.ops
+  calc (Finset.univ.filter fun u => (Γ.g.kind u).gPower = 0).card
+      ≤ (Γ.verticesOfKind .target ∪ {v, w}).card := by
+        apply Finset.card_le_card
+        intro u hu
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu
+        simp only [Finset.mem_union, CutGraph.verticesOfKind, Finset.mem_filter,
+          Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
+        have hct := hΓ.wf.ct_pos u
+        have hcur := hΓ.no_current u
+        cases hk : Γ.g.kind u <;> simp_all [VertexKind.gPower, VertexKind.ctOrder]
+    _ ≤ (Γ.verticesOfKind .target).card + ({v, w} : Finset _).card := Finset.card_union_le _ _
+    _ ≤ 1 + 2 := by rw [hΓ.one_target]; gcongr; exact Finset.card_le_two
+    _ = 3 := rfl
 
 /-- **[G.25]** The finite set of order-`n` DIS cut graphs. -/
 noncomputable def disGraphs (nf n : ℕ) : Finset (CutGraph nf) := (finite_disGraphs nf n).toFinset
