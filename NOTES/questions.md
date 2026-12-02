@@ -37,8 +37,10 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   propagator `−i[g^{μν} − (1−ξ)k^μk^ν/k²]/(k²+i0)` (FeynRules UFO `V2` at ξ = 1). Unitary gauge
   (ξ → ∞) is undefined for massless gluons; FeynRules' `FeynmanGauge = False` only affects W/Z.
   Light-cone gauge stays a separate blueprint question.
-- **Q6 — Cut species.** In covariant gauge with the −g^{μν} polarization sum, should ghosts be allowed
-  as cut lines? They are allowed now. (`CutGraph.cutSpeciesOK`)
+- **Q6 — Cut species. DECIDED (project lead, 2026-12-02): keep ghost/antighost cuts** with the
+  `−g^{μν}` polarization sum, for DIS and PDF graphs (`CutGraph.cutSpeciesOK`). Follow-up after the
+  first proof: a variant with the physical polarization sum (reference vector `n̄`) and no ghost
+  cuts, plus a lemma that the two cut-graph totals agree.
 - **Q7 — Wilson-line rules.** What are the eikonal vertex and propagator factors, and is +i0 kept as a
   limit? (`eikonalDenom`, `pdfGraphValue`)
 - **Q8 — MS-bar factor. DECIDED (project lead, 2026-12-02): follow Collins.**
