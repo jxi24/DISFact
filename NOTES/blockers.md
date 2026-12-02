@@ -44,7 +44,7 @@ The ε → 0 limits in `F` and `pdf` (`limUnder`) need not exist, so both sides 
 statement is probably unprovable. A hypothesis `0 < μ` would fix this. It changes the approved shape,
 so it needs approval → Q16.
 
-## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; on the one-loop critical path since B11 (2026-12-02)
+## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; off the critical path, scheduled after the massless case
 
 *Affects:* `radialDimReg` [P0], `radialDimReg_wilsonAxioms` [P0b].
 
@@ -68,6 +68,14 @@ critical path, since the proofs use only the Wilson axioms.
 massless propagator whose singular point lies in the UV region. Decision: split at **every**
 singular point (IR pieces around the origin and each `−p_i`; UV outside all of them),
 `NOTES/design-dimreg.md` §4. The scaleless cancellation is proved (P0.B3a).
+
+**Scheduling (project lead, 2026-12-02):** B3 stays off the critical path. The defect needs a massive summand next
+to a scaleless one (or, for the amended spec, a translated propagator), so it is done after the
+massless one-loop case works. Caveats to check then: (i) the defect is only at `r ≥ 1` parallel
+dimensions; one-loop DIS transverse integrals have zero external transverse momentum and are
+mostly at `r = 0`, but loops through the target blob (integrated target-leg `k_T`) can have
+`r ≥ 1`; (ii) without Wick rotation a massless propagator has transverse mass
+`M² = −2k⁺k⁻ ≠ 0`, so "massless" here means scaleless in the transverse integral.
 
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
@@ -248,9 +256,9 @@ of `Graphs/FeynmanRules.lean`; `NOTES/design-dimreg.md` §2(b)). This supersedes
 theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of roadmap step 1.
 
 *Work this creates (open):*
-1. **B3 is now on the one-loop critical path:** `radialDimReg` must be repaired (split at every
-   singular point, `design-dimreg.md` §4) before the main theorem's statement has its intended
-   meaning.
+1. **B3 repair, after the massless case** (project lead, 2026-12-02): `radialDimReg` must be repaired (split at
+   every singular point, `design-dimreg.md` §4) for the statement to have its intended meaning
+   with massive particles. It is off the critical path; see the scheduling note under B3.
 2. **Extend the construction to the DIS integrand class:** transverse integrands that contain
    target-amplitude factors (functions of the uncontinued `k⁺, k⁻` times rapidly falling functions of
    `k_T`, by H3) and propagators with complex mass `M² − i0`, `M² = m² − 2k⁺k⁻` of either sign. Then

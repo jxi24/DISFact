@@ -67,8 +67,9 @@ and IR continued separately.**
   (`RadialAdmissible`, P0.8–P0.12). Independence of `ρ₀` is P0.4.
 - This changes `radialDimReg` / `splitIntegral` / `splitConvergence` (P0.d*), as directed by the
   lead. It replaces Agent A's design D2 (auxiliary regulator), which is no longer needed.
-- It is off the one-loop critical path: the proofs use only the Wilson axioms. P0b shows that H1 is
-  not vacuous.
+- It is off the critical path: it is done after the massless one-loop case works, since the defect
+  needs massive summands (project lead, 2026-12-02; the earlier reason, that the proofs use only the
+  Wilson axioms, lapsed with B11).
 
 **(d) Numerator algebra (A.27–A.30, plus their d-dimensional versions in A.4).**
 - `DiracTraceRules d` gains contraction fields valid in `d` dimensions, with `g^μ_μ = d`:
@@ -102,9 +103,9 @@ piece converges for no `s` (Agent F, `NOTES/agent-F.md`). Decision:
 - The scaleless cancellation (P0.B3a, proved) is unchanged.
 
 The work is a local continuation around each singular point (Agent A's radial machinery,
-translated). Since the main theorems now use `radialDimReg` (B11, 2026-12-02), this repair is **on
-the one-loop critical path**; it was scheduled with roadmap step 1
-(`NOTES/design-hypotheses-roadmap.md`).
+translated). The main theorems now use `radialDimReg` (B11, 2026-12-02), but this repair stays **off the
+critical path** (project lead, 2026-12-02): the defect needs massive summands, so it is done after the massless
+one-loop case works (scheduling note under B3 in `NOTES/blockers.md`).
 
 **Concrete computations use the radial construction.** The Wilson axioms do not fix the value of a
 massive propagator integral (it needs a Schwinger-parameter exchange of limits). So the master

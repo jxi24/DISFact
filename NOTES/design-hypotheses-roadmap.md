@@ -22,7 +22,7 @@ P0b `radialDimReg_wilsonAxioms`, with the IR/UV split at every singular point
 (`NOTES/design-dimreg.md` §4, decided 2026-12-02).
 ~~Add a corollary of the main theorem specialized to `radialDimReg`~~ Superseded (project lead,
 2026-12-02, B11): the main theorems themselves use `radialDimReg`, so P0b is a property of the
-construction rather than a hypothesis, and B3 is on the one-loop critical path. Concrete
+construction rather than a hypothesis, and B3 is done after the massless case works (off the critical path, project lead, 2026-12-02). Concrete
 one-loop checks, such as step 3 and the textbook coefficient function, are stated for it, because
 the Wilson axioms alone do not fix massive-propagator values.
 
