@@ -1,0 +1,119 @@
+import DISFact.Graphs.CutGraph
+import DISFact.Foundations.LightCone
+import DISFact.DimReg.WilsonAxioms
+
+/-!
+# Chapter 3 — Feynman graphs: target subgraph and Feynman-rule values
+
+The target enters as a generic **target subgraph** `T` (blueprint "What perturbative means
+here"): an abstract amplitude attached to the rest of the graph by parton legs, not built from
+Feynman rules, and constrained only by hypothesis H3 (`TargetSubgraph.CollinearScaling`).
+
+Graph values are defined from QCD Feynman rules in covariant gauge with ghosts, with the
+`F_i` projectors and Dirac/color traces taken before integrating, so that integrands are
+`ℂ`-valued (blueprint design choice "scalar integrands early").
+
+**TODO-def.** The value maps below have `sorry` bodies: writing them requires the convention
+decisions listed in `NOTES/questions.md` (Q3–Q9: normalization of `α_s` powers, vertex factors
+and `i`'s, gauge-parameter treatment, the DIS frame, `F_i` projector normalization, the target
+amplitude's index conventions, symmetry factors).
+-/
+
+namespace DISFact
+
+open MeasureTheory
+
+/-- **[G.27]** Abstract Dirac/Lorentz component label of a target leg (`ℕ` leaves room for the
+`d`-dimensional components). -/
+abbrev SpinIdx : Type := ℕ
+
+/-- **[G.28]** Color label of a target leg (fundamental labels use `0, 1, 2`). -/
+abbrev ColorIdx : Type := Fin 8
+
+/-- **[G.29] Target subgraph.** A target of momentum `P = (P⁺, m²/(2P⁺), 0_T)` and mass scale
+`m`, with an amplitude for every list of parton legs. Each leg is a species and a side of the cut
+(`true` = left). Leg momenta flow out of `T` on the left and into `T` on the right; the amplitude
+maps leg momenta, spin and color labels to `ℂ`. -/
+structure TargetSubgraph (nf : ℕ) where
+  /-- the target's plus momentum -/
+  Pplus : ℝ
+  Pplus_pos : 0 < Pplus
+  /-- the target's mass scale -/
+  m : ℝ
+  m_pos : 0 < m
+  /-- the amplitude -/
+  amp : (legs : List (FieldKind nf × Bool)) → (Fin legs.length → LC) →
+    (Fin legs.length → SpinIdx) → (Fin legs.length → ColorIdx) → ℂ
+
+namespace TargetSubgraph
+
+variable {nf : ℕ} (T : TargetSubgraph nf)
+
+/-- **[G.30]** The target momentum `P = (P⁺, m²/(2P⁺), 0_T)`. -/
+noncomputable def P : LC := ⟨T.Pplus, T.m ^ 2 / (2 * T.Pplus), 0⟩
+
+/-- **[H3] Collinear scaling of the target subgraph** (DRAFT, for review). Under the boost
+`k ↦ (λk⁺, k⁻/λ, k_T)` of all legs together with `P⁺ ↦ λP⁺` the amplitude is invariant
+(boost covariance, not yet encoded: see `NOTES/questions.md` Q11); the amplitude vanishes unless
+the total plus momentum leaving on the left of the cut is a fraction in `(0, 1]` of `P⁺`
+(support); and it is bounded by a power of the leg
+virtualities measured in units of `m`, uniformly in `P⁺`, so that `k⁻ ~ m²/P⁺` and `k_T ~ m`
+(collinear scaling). -/
+structure CollinearScaling : Prop where
+  /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
+  `(0, 1]` of `P⁺` -/
+  support : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    0 < (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1
+  /-- decay in `k⁻` and `k_T` on the collinear scale: for each leg configuration there is a power
+  `N` with `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` -/
+  decay : ∀ legs spins colors, ∃ C N : ℝ, 0 < N ∧ ∀ ks,
+    ‖T.amp legs ks spins colors‖ ≤
+      C * ∏ j, (1 + (|(ks j).minus| * T.Pplus + ‖(ks j).perp‖ ^ 2) / T.m ^ 2) ^ (-N)
+
+end TargetSubgraph
+
+/-- **[G.31] Loop momenta** of a cut graph (real, 4-dimensional). -/
+abbrev LoopMomenta {nf : ℕ} (Γ : CutGraph nf) : Type := Fin Γ.g.loops → Mink
+
+/-- **[G.32] Integrands** on the loop-momentum space of a cut graph. -/
+abbrev Integrand {nf : ℕ} (Γ : CutGraph nf) : Type := LoopMomenta Γ → ℂ
+
+/-- **[G.33] Counterterm values:** the coefficient of each counterterm vertex kind, as a function
+of `ε` (supplied by a renormalization scheme). -/
+abbrev CounterTerms (nf : ℕ) : Type := VertexKind nf → ℂ → ℂ
+
+/-- **[G.34] TODO-def. Regulated value of a DIS cut graph:** the order-`n` contribution of `Γ`
+to `F_i(x, Q²)` at `d = 4 − 2ε` (projector applied, traces taken, loop integrals done with `D`,
+counterterm vertices valued by `ct`, renormalization scale `μ`). -/
+noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) : ℂ :=
+  sorry
+
+/-- **[G.35] TODO-def. Four-dimensional integrand of a DIS cut graph** (projected and traced),
+UV-renormalized at integrand level, as used in the region analysis (H4, H5). See
+`NOTES/questions.md` Q10 on the level at which H4/H5 are stated. -/
+noncomputable def disIntegrand (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) : Integrand Γ :=
+  sorry
+
+/-- **[G.36] TODO-def. Regulated value of a PDF cut graph** for parton `a` at momentum fraction
+`ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]). -/
+noncomputable def pdfGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (a : Parton th.nf) (Γ : CutGraph th.nf) (ξ μ : ℝ) (ε : ℂ) : ℂ :=
+  sorry
+
+/-- **[G.37] TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic
+target** `a` (the target blob replaced by external parton `a` states, spin and color averaged),
+used to define the coefficient functions. -/
+noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (z Q μ : ℝ) (ε : ℂ) : ℂ :=
+  sorry
+
+/-- **[G.38] TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target
+`a`.** -/
+noncomputable def partonicPDFValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (a b : Parton th.nf) (Γ : CutGraph th.nf) (z μ : ℝ) (ε : ℂ) : ℂ :=
+  sorry
+
+end DISFact

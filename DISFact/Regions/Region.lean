@@ -1,0 +1,85 @@
+import DISFact.Graphs.CutGraph
+
+/-!
+# Chapter 5 — Regions: regions of a DIS cut graph and their order
+
+A region `R` of a DIS cut graph splits the vertices into a target-collinear subgraph `A`
+(containing the target blob) and a hard subgraph `H` (the rest, containing both currents),
+each connected. On each side of the cut, the propagators joining `A` to `H` are one physically
+polarized parton (quark, antiquark or gluon) plus any number of gluons that the approximator
+treats as longitudinally polarized (`A⁺`) gluons. Topologically: on each side at least one
+`A`–`H` propagator, all of them quarks/antiquarks/gluons, at most one of them a quark/antiquark.
+
+**Order (pending, `NOTES/questions.md` Q12):** `R ≤ R'` iff `A(R') ⊆ A(R)`: a region with a
+larger collinear subgraph has a smaller pinch surface and is subtracted first.
+-/
+
+namespace DISFact
+
+variable {nf : ℕ}
+
+namespace FGraph
+
+/-- **[RG.1]** The vertex set `S` induces a connected subgraph. -/
+def InducedConnected (G : FGraph nf) (S : Finset (Fin G.nV)) : Prop :=
+  ∀ v ∈ S, ∀ w ∈ S, Relation.ReflTransGen
+    (fun a b => a ∈ S ∧ b ∈ S ∧ ∃ h, G.vtx h = a ∧ G.vtx (G.pair h) = b) v w
+
+end FGraph
+
+namespace CutGraph
+
+variable (Γ : CutGraph nf)
+
+/-- **[RG.2]** Half-edges on the `A` end of `A`–`H` propagators whose `H` end is on side `s` of
+the cut. -/
+def attachments (A : Finset (Fin Γ.g.nV)) (s : Bool) : Finset (Fin Γ.g.nH) :=
+  Finset.univ.filter fun h =>
+    Γ.g.vtx h ∈ A ∧ Γ.g.vtx (Γ.g.pair h) ∉ A ∧ Γ.side (Γ.g.vtx (Γ.g.pair h)) = s
+
+/-- **[RG.3]** A species is a parton (quark, antiquark or gluon). -/
+def isParton : FieldKind nf → Prop
+  | .quark _ | .antiquark _ | .gluon => True
+  | _ => False
+
+/-- **[RG.4]** A species is a quark or antiquark. -/
+def isQuarkLike : FieldKind nf → Prop
+  | .quark _ | .antiquark _ => True
+  | _ => False
+
+/-- **[RG.5] Region condition** on the collinear vertex set `A`. -/
+structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
+  target_mem : ∀ v, Γ.g.kind v = .target → v ∈ A
+  current_not_mem : ∀ v f, Γ.g.kind v = .current f → v ∉ A
+  A_connected : Γ.g.InducedConnected A
+  H_connected : Γ.g.InducedConnected Aᶜ
+  attach_nonempty : ∀ s, (Γ.attachments A s).Nonempty
+  attach_parton : ∀ s, ∀ h ∈ Γ.attachments A s, isParton (Γ.g.field h)
+  attach_one_quark : ∀ s, ∀ h ∈ Γ.attachments A s, ∀ h' ∈ Γ.attachments A s,
+    isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h'
+
+end CutGraph
+
+/-- **[RG.6] Region** of a cut graph: a collinear vertex set satisfying the region condition. -/
+def Region {nf : ℕ} (Γ : CutGraph nf) : Type := {A : Finset (Fin Γ.g.nV) // Γ.IsRegion A}
+
+namespace Region
+
+variable {Γ : CutGraph nf}
+
+/-- **[RG.7]** The collinear subgraph `A(R)`. -/
+def A (R : Region Γ) : Finset (Fin Γ.g.nV) := R.1
+
+/-- **[RG.8] Region order:** `R ≤ R'` iff `A(R') ⊆ A(R)`. -/
+instance : PartialOrder (Region Γ) :=
+  PartialOrder.lift (fun R => OrderDual.toDual R.1) fun _ _ h => Subtype.ext h
+
+/-- **[RG.9] (TODO)** Unfolding the region order. -/
+theorem le_iff (R R' : Region Γ) : R ≤ R' ↔ R'.A ⊆ R.A := by sorry
+
+/-- **[RG.10]** Finitely many regions. -/
+noncomputable instance : Fintype (Region Γ) := by unfold Region; exact Fintype.ofFinite _
+
+end Region
+
+end DISFact

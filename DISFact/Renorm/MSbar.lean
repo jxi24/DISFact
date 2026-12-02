@@ -1,0 +1,74 @@
+import Mathlib
+
+/-!
+# Chapter 4 — Renormalization: MS-bar pole parts and the convolution algebra
+
+* Pure poles in `ε` and the MS-bar factor `S_ε`.
+* Coefficient functions as distributions on `(0, 1]`: a `δ(1 − z)` part, a plus-distribution
+  part `[g(z)]₊` and a regular part. This class contains every massless MS-bar DIS coefficient.
+* The Mellin convolution `(C ⊗ f)(x) = ∫_x^1 dz/z C(z) f(x/z)`.
+
+**Convention (pending, `NOTES/questions.md` Q8):** `S_ε = (4π)^ε / Γ(1 − ε)` (Collins 2011
+eq. (3.?)); the alternative `(4π e^{−γ_E})^ε` differs at `O(ε²)` and does not change MS-bar
+counterterms at one loop but does at higher orders.
+-/
+
+namespace DISFact
+
+open Complex Filter Topology
+
+/-- **[R.1] Pure pole in `ε`:** `g(ε) = ∑_{j=1}^{K} a_j ε^{−j}`. -/
+def IsPurePole (g : ℂ → ℂ) : Prop :=
+  ∃ K : ℕ, ∃ a : Fin K → ℂ, ∀ ε, g ε = ∑ j, a j * ε ^ (-((j : ℤ) + 1))
+
+/-- **[R.2] MS-bar factor** `S_ε = (4π)^ε / Γ(1 − ε)` (convention pending). -/
+noncomputable def msbarFactor (ε : ℂ) : ℂ := (4 * Real.pi : ℂ) ^ ε / Gamma (1 - ε)
+
+/-- **[R.3] (TODO) Existence of the pole part.** A function meromorphic at `ε = 0` is a pure pole
+plus a function analytic at `0`. -/
+theorem exists_polePart (f : ℂ → ℂ) (hf : MeromorphicAt f 0) :
+    ∃ c, IsPurePole c ∧ ∃ h : ℂ → ℂ, AnalyticAt ℂ h 0 ∧ ∀ᶠ ε in 𝓝[≠] 0, f ε = c ε + h ε := by
+  sorry
+
+/-- **[R.4] (TODO) Uniqueness of the pole part** (hence of MS-bar counterterms): two pure poles
+differing by a function analytic at `0` are equal. -/
+theorem IsPurePole.eq_of_sub_analyticAt {c c' : ℂ → ℂ} (hc : IsPurePole c) (hc' : IsPurePole c')
+    {h : ℂ → ℂ} (hh : AnalyticAt ℂ h 0) (heq : ∀ᶠ ε in 𝓝[≠] 0, c ε - c' ε = h ε) : c = c' := by
+  sorry
+
+/-- **[R.5] Coefficient function** on `(0, 1]` as a distribution:
+`C(z) = c δ(1 − z) + [g(z)]₊ + h(z)`, where `∫₀¹ [g]₊ φ = ∫₀¹ g(z)(φ(z) − φ(1)) dz`. -/
+structure CoeffFn where
+  /-- coefficient of `δ(1 − z)` -/
+  delta : ℂ
+  /-- the function under the plus prescription -/
+  plus : ℝ → ℂ
+  /-- the regular part -/
+  reg : ℝ → ℂ
+
+namespace CoeffFn
+
+/-- **[R.6]** The zero coefficient function. -/
+instance : Zero CoeffFn := ⟨⟨0, 0, 0⟩⟩
+
+/-- **[R.7]** The identity of the convolution algebra, `δ(1 − z)`. -/
+def deltaOne : CoeffFn := ⟨1, 0, 0⟩
+
+end CoeffFn
+
+/-- **[R.8] Mellin convolution** `(C ⊗ f)(x) = ∫_x^1 (dz/z) C(z) f(x/z)`, with the plus
+prescription written out:
+`c f(x) + ∫_x^1 g(z)(f(x/z)/z − f(x)) dz − f(x) ∫_0^x g(z) dz + ∫_x^1 h(z) f(x/z) dz/z`. -/
+noncomputable def conv (C : CoeffFn) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
+  C.delta * f x
+    + (∫ z in x..1, C.plus z * (f (x / z) / z - f x))
+    - f x * (∫ z in (0 : ℝ)..x, C.plus z)
+    + ∫ z in x..1, C.reg z * f (x / z) / z
+
+/-- **[R.9] (TODO)** `δ(1 − z)` is the identity for convolution. -/
+theorem conv_deltaOne (f : ℝ → ℂ) (x : ℝ) : conv CoeffFn.deltaOne f x = f x := by sorry
+
+/-- **[R.10] (TODO)** Convolution with the zero coefficient vanishes. -/
+theorem conv_zero (f : ℝ → ℂ) (x : ℝ) : conv 0 f x = 0 := by sorry
+
+end DISFact
