@@ -5,7 +5,9 @@ import DISFact.Graphs.Graph
 
 A cut graph is a half-edge graph with an assignment of each vertex to the left (amplitude) or
 right (conjugate amplitude) of the final-state cut. The target subgraph straddles the cut, so its
-side is irrelevant. A propagator whose ends lie on opposite sides is *cut* (a final-state line).
+side is physically irrelevant; DIS and PDF graphs fix it to `true` (`target_side`, decision Q-D1b,
+2026-12-02), so that no graph is counted twice. A propagator whose ends lie on opposite sides and
+neither of whose ends is the target is *cut* (a final-state line).
 
 Two classes of cut graphs are used:
 * **DIS graphs** (forward virtual Compton amplitude, cut): exactly one target blob, one current
@@ -13,8 +15,11 @@ Two classes of cut graphs are used:
 * **PDF graphs** for parton `a`: exactly one target blob, one `pdfOp a` vertex on each side,
   no current vertices.
 
-Graphs are labelled (vertices and half-edges are `Fin`-indexed); symmetry factors are part of
-the graph's value. Each order has finitely many graphs ([G.20], [G.21]), so all sums are finite.
+Graphs are labelled (vertices and half-edges are `Fin`-indexed). Each graph value carries the
+labelling factor `1/(nV! · nH!)`, so that the sum over labellings of one isomorphism class gives
+the standard symmetry factor `1/|Aut|` (decision Q-D2, 2026-12-02). Graphs are indexed by their
+total power `k` of `g_s` (decision Q-D6, 2026-12-02); each `k` has finitely many graphs
+([G.23], [G.24]), so all sums are finite.
 
 **Convention (pending, `NOTES/questions.md` Q6):** which species may be cut. In covariant gauge
 with the `−g^{μν}` polarization sum, ghost/antighost final states are included here.
@@ -50,7 +55,9 @@ def verticesOfKind (k : VertexKind nf) : Finset (Fin Γ.g.nV) :=
   Finset.univ.filter fun v => Γ.g.kind v = k
 
 /-- **[G.20] DIS cut graph:** well-formed, one target blob, one current vertex on each side of the
-cut, no Wilson-line or operator vertices, admissible cut species. -/
+cut, no Wilson-line or operator vertices, admissible cut species, and the target blob is assigned
+the left side (`target_side`, decision Q-D1b, 2026-12-02: the target's side is free data that
+would otherwise count every graph twice). -/
 structure IsDIS : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
@@ -60,9 +67,11 @@ structure IsDIS : Prop where
   no_eikonal : ∀ v, Γ.g.kind v ≠ .eikonalG
   no_pdfOp : ∀ v a, Γ.g.kind v ≠ .pdfOp a
   cut_ok : ∀ h, Γ.IsCut h → cutSpeciesOK false (Γ.g.field h)
+  target_side : ∀ v, Γ.g.kind v = .target → Γ.side v = true
 
 /-- **[G.21] PDF cut graph for parton `a`:** well-formed, one target blob, one `pdfOp a` vertex
-on each side, no current vertices, admissible cut species. -/
+on each side, no current vertices, admissible cut species, and the target blob is assigned the
+left side (`target_side`, decision Q-D1b, 2026-12-02). -/
 structure IsPDF (a : Parton nf) : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
@@ -71,6 +80,7 @@ structure IsPDF (a : Parton nf) : Prop where
     ∀ u b, Γ.g.kind u = .pdfOp b → u = v ∨ u = w
   no_current : ∀ v f, Γ.g.kind v ≠ .current f
   cut_ok : ∀ h, Γ.IsCut h → cutSpeciesOK true (Γ.g.field h)
+  target_side : ∀ v, Γ.g.kind v = .target → Γ.side v = true
 
 /-- **[G.22]** The target vertex of a graph with exactly one target blob. -/
 noncomputable def targetVertex (h : (Γ.verticesOfKind .target).card = 1) : Fin Γ.g.nV :=
@@ -168,15 +178,16 @@ theorem mem_bounded_of {nf : ℕ} (Γ : CutGraph nf) (hwf : Γ.g.WellFormed) (z 
 
 end CutGraph
 
-/-- **[G.23] Finitely many DIS cut graphs at each order.** The only vertices without a power of
-`g_s` are the target blob and the two currents, so an order-`n` DIS graph has at most `2n + 4`
-vertices, and at most eight half-edges per vertex ([G.16d]). -/
-theorem finite_disGraphs (nf n : ℕ) :
-    {Γ : CutGraph nf | Γ.IsDIS ∧ Γ.g.order = n}.Finite := by
+/-- **[G.23] Finitely many DIS cut graphs at each power of `g_s`.** The only vertices without a
+power of `g_s` are the target blob and the two currents, so a DIS graph with `g_s^k` has at most
+`k + 3` vertices, and at most eight half-edges per vertex ([G.16d]). Indexed by the power of
+`g_s` (decision Q-D6, 2026-12-02). -/
+theorem finite_disGraphs (nf k : ℕ) :
+    {Γ : CutGraph nf | Γ.IsDIS ∧ Γ.g.gPower = k}.Finite := by
   classical
-  apply (CutGraph.finite_bounded nf (8 * (3 + (2 * n + 1)))).subset
-  rintro Γ ⟨hΓ, hn⟩
-  apply Γ.mem_bounded_of hΓ.wf 3 (2 * n + 1) _ (by simp only [FGraph.order] at hn; omega)
+  apply (CutGraph.finite_bounded nf (8 * (3 + k))).subset
+  rintro Γ ⟨hΓ, hk⟩
+  apply Γ.mem_bounded_of hΓ.wf 3 k _ hk.le
   obtain ⟨f, f', v, w, -, hv, hw, -, -, huniq⟩ := hΓ.currents
   calc (Finset.univ.filter fun u => (Γ.g.kind u).gPower = 0).card
       ≤ (Γ.verticesOfKind .target ∪ {v, w}).card := by
@@ -193,14 +204,15 @@ theorem finite_disGraphs (nf n : ℕ) :
     _ ≤ 1 + 2 := by rw [hΓ.one_target]; gcongr; exact Finset.card_le_two
     _ = 3 := rfl
 
-/-- **[G.24] Finitely many PDF cut graphs at each order.** The only vertices without a power of
-`g_s` are the target blob and the two operator vertices. -/
-theorem finite_pdfGraphs (nf : ℕ) (a : Parton nf) (n : ℕ) :
-    {Γ : CutGraph nf | Γ.IsPDF a ∧ Γ.g.order = n}.Finite := by
+/-- **[G.24] Finitely many PDF cut graphs at each power of `g_s`.** The only vertices without a
+power of `g_s` are the target blob and the two operator vertices. Indexed by the power of `g_s`
+(decision Q-D6, 2026-12-02). -/
+theorem finite_pdfGraphs (nf : ℕ) (a : Parton nf) (k : ℕ) :
+    {Γ : CutGraph nf | Γ.IsPDF a ∧ Γ.g.gPower = k}.Finite := by
   classical
-  apply (CutGraph.finite_bounded nf (8 * (3 + (2 * n + 1)))).subset
-  rintro Γ ⟨hΓ, hn⟩
-  apply Γ.mem_bounded_of hΓ.wf 3 (2 * n + 1) _ (by simp only [FGraph.order] at hn; omega)
+  apply (CutGraph.finite_bounded nf (8 * (3 + k))).subset
+  rintro Γ ⟨hΓ, hk⟩
+  apply Γ.mem_bounded_of hΓ.wf 3 k _ hk.le
   obtain ⟨v, w, -, hv, hw, -, -, huniq⟩ := hΓ.ops
   calc (Finset.univ.filter fun u => (Γ.g.kind u).gPower = 0).card
       ≤ (Γ.verticesOfKind .target ∪ {v, w}).card := by
@@ -216,11 +228,13 @@ theorem finite_pdfGraphs (nf : ℕ) (a : Parton nf) (n : ℕ) :
     _ ≤ 1 + 2 := by rw [hΓ.one_target]; gcongr; exact Finset.card_le_two
     _ = 3 := rfl
 
-/-- **[G.25]** The finite set of order-`n` DIS cut graphs. -/
-noncomputable def disGraphs (nf n : ℕ) : Finset (CutGraph nf) := (finite_disGraphs nf n).toFinset
+/-- **[G.25]** The finite set of DIS cut graphs with total `g_s` power `k` (decision Q-D6,
+2026-12-02: graphs are indexed by powers of `g_s/(4π) = √a_s`; `k = 2j` is order `a_s^j`). -/
+noncomputable def disGraphs (nf k : ℕ) : Finset (CutGraph nf) := (finite_disGraphs nf k).toFinset
 
-/-- **[G.26]** The finite set of order-`n` PDF cut graphs for parton `a`. -/
-noncomputable def pdfGraphs (nf : ℕ) (a : Parton nf) (n : ℕ) : Finset (CutGraph nf) :=
-  (finite_pdfGraphs nf a n).toFinset
+/-- **[G.26]** The finite set of PDF cut graphs for parton `a` with total `g_s` power `k`
+(decision Q-D6, 2026-12-02). -/
+noncomputable def pdfGraphs (nf : ℕ) (a : Parton nf) (k : ℕ) : Finset (CutGraph nf) :=
+  (finite_pdfGraphs nf a k).toFinset
 
 end DISFact

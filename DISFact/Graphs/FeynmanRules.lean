@@ -1,6 +1,7 @@
 import DISFact.Graphs.CutGraph
 import DISFact.Foundations.LightCone
 import DISFact.DimReg.WilsonAxioms
+import DISFact.Renorm.MSbar
 
 /-!
 # Chapter 3 — Feynman graphs: target subgraph and Feynman-rule values
@@ -16,7 +17,13 @@ Graph values are defined from QCD Feynman rules in covariant gauge with ghosts, 
 **TODO-def.** The value maps below have `sorry` bodies: writing them requires the convention
 decisions listed in `NOTES/questions.md` (Q3–Q9: normalization of `α_s` powers, vertex factors
 and `i`'s, gauge-parameter treatment, the DIS frame, `F_i` projector normalization, the target
-amplitude's index conventions, symmetry factors).
+amplitude's index conventions).
+
+**Normalization of graph values** (decisions Q-D2 and Q-D6, 2026-12-02):
+* every graph value carries the labelling factor `1/(nV! · nH!)`; summed over the labellings of
+  one isomorphism class this gives the symmetry factor `1/|Aut|`;
+* the coupling factor `(g_s/4π)^{gPower}` is stripped off, so the value of a graph with
+  `gPower = k` is its coefficient of `(g_s/4π)^k = a_s(μ_r)^{k/2}` (`NOTES/questions.md` Q3, Q8).
 -/
 
 namespace DISFact
@@ -89,43 +96,64 @@ abbrev LoopMomenta {nf : ℕ} (Γ : CutGraph nf) : Type := Fin Γ.g.loops → Mi
 /-- **[G.32] Integrands** on the loop-momentum space of a cut graph. -/
 abbrev Integrand {nf : ℕ} (Γ : CutGraph nf) : Type := LoopMomenta Γ → ℂ
 
+/-- **[G.31a] TODO-def. Cut measure** of a cut graph (decision Q-D1, option B, 2026-12-02): the
+loop-momentum measure (Lebesgue on `LoopMomenta Γ`) with a factor `2π δ⁺(k²)` (positive energy,
+on shell, massless) for every cut propagator. Cut-graph integrands ([G.35]) are integrated, and
+bounded almost everywhere, with respect to this measure (H4, H5, [R.15], [P3]). Needs a momentum
+routing in which the cut-line momenta are coordinates (`NOTES/agent-D.md` §4.0–4.1). -/
+noncomputable def cutMeasure {nf : ℕ} (Γ : CutGraph nf) : Measure (LoopMomenta Γ) :=
+  sorry
+
 /-- **[G.33] Counterterm values:** the coefficient of each counterterm vertex kind, as a function
 of `ε` (supplied by a renormalization scheme). -/
 abbrev CounterTerms (nf : ℕ) : Type := VertexKind nf → ℂ → ℂ
 
-/-- **[G.34] TODO-def. Regulated value of a DIS cut graph:** the order-`n` contribution of `Γ`
-to `F_i(x, Q²)` at `d = 4 − 2ε` (projector applied, traces taken, loop integrals done with `D`,
-counterterm vertices valued by `ct`, renormalization scale `μ`). -/
+/-- **[G.34] TODO-def. Regulated value of a DIS cut graph:** the contribution of `Γ` to
+`F_i(x, Q²)` at `d = 4 − 2ε` (projector applied, traces taken, loop integrals done with `D`,
+counterterm vertices valued by `ct`, renormalization scale `μ`), as the coefficient of
+`(g_s/4π)^{gPower Γ} = a_s(μ)^{gPower Γ / 2}` (decision Q-D6, 2026-12-02), including the
+labelling factor `1/(nV! · nH!)` (decision Q-D2, 2026-12-02). -/
 noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) : ℂ :=
   sorry
 
 /-- **[G.35] TODO-def. Four-dimensional integrand of a DIS cut graph** (projected and traced),
-UV-renormalized at integrand level, as used in the region analysis (H4, H5). At order `n ≤ 1`
+UV-renormalized at integrand level, as used in the region analysis (H4, H5); it is integrated
+against `cutMeasure Γ` ([G.31a]). For `gPower ≤ 2` (decision Q-D6, 2026-12-02)
 the UV counterterms are integrand-level subtractions of the large-momentum asymptote (Collins
 §9.5), which differ from MS-bar by a finite renormalization; beyond one loop the 4-dimensional
-renormalized integrand is not available in this form (`NOTES/blockers.md` B1). -/
+renormalized integrand is not available in this form (`NOTES/blockers.md` B1). Normalization as
+for [G.34]: coefficient of `(g_s/4π)^{gPower Γ}`, labelling factor `1/(nV! · nH!)` (decisions
+Q-D2 and Q-D6, 2026-12-02). -/
 noncomputable def disIntegrand (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) : Integrand Γ :=
   sorry
 
 /-- **[G.36] TODO-def. Regulated value of a PDF cut graph** for parton `a` at momentum fraction
-`ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]). -/
+`ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]); coefficient of
+`(g_s/4π)^{gPower Γ}`, with the labelling factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6,
+2026-12-02). -/
 noncomputable def pdfGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (a : Parton th.nf) (Γ : CutGraph th.nf) (ξ μ : ℝ) (ε : ℂ) : ℂ :=
   sorry
 
 /-- **[G.37] TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic
 target** `a` (the target blob replaced by external parton `a` states, spin and color averaged),
-used to define the coefficient functions. -/
+used to define the coefficient functions. It is a distribution in the momentum fraction `z`
+(`δ(1 − z)`, plus-distributions and a regular part), hence `CoeffFn`-valued, with no `z`
+argument (decision Q-D5, 2026-12-02). Coefficient of `(g_s/4π)^{gPower Γ}`, with the labelling
+factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6, 2026-12-02). -/
 noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
-    (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (z Q μ : ℝ) (ε : ℂ) : ℂ :=
+    (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) : CoeffFn :=
   sorry
 
 /-- **[G.38] TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target
-`a`.** -/
+`a`**, a distribution in the momentum fraction `z`, hence `CoeffFn`-valued with no `z` argument
+(decision Q-D5, 2026-12-02; the tree-level value is `δ(1 − z)`). Coefficient of
+`(g_s/4π)^{gPower Γ}`, with the labelling factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6,
+2026-12-02). -/
 noncomputable def partonicPDFValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
-    (a b : Parton th.nf) (Γ : CutGraph th.nf) (z μ : ℝ) (ε : ℂ) : ℂ :=
+    (a b : Parton th.nf) (Γ : CutGraph th.nf) (μ : ℝ) (ε : ℂ) : CoeffFn :=
   sorry
 
 end DISFact
