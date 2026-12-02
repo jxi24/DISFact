@@ -10,6 +10,9 @@ if ! command -v elan > /dev/null; then
   bash /tmp/elan-init.$$.sh -y --default-toolchain none --no-modify-path && rm -f /tmp/elan-init.$$.sh
 fi
 cd "$1"
-mkdir -p .lake && { [ -L .lake/packages ] || ln -s "$DISFACT_ROOT/packages" .lake/packages; }
+# (build jobs repoint this link at their node-local copy, so always reset it here)
+mkdir -p .lake && ln -sfn "$DISFACT_ROOT/packages" .lake/packages
 lake exe cache get
+# the packages may have changed: drop the archive that build jobs unpack (they rebuild it)
+rm -f "$DISFACT_ROOT/packages.tar.zst"
 echo "setup done: $(lean --version)"
