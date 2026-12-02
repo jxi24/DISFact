@@ -14,6 +14,17 @@ contraction realising `g^μ_μ = d` and `γ^μ γ_μ = d`.
 
 namespace DISFact
 
+/-- **[F1.D1a] Sandwich bilinear map** `(x, y) ↦ x̸ X y̸`. Its index contraction is `γ^μ X γ_μ`
+(design-dimreg §2(d), approved 2026-12-02). -/
+def DiracTraceRules.sandwich {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A]
+    [Algebra ℂ A] (γ : V →ₗ[ℂ] A) (X : A) : V →ₗ[ℂ] V →ₗ[ℂ] A :=
+  (LinearMap.mul ℂ A).compl₁₂ ((LinearMap.mulRight ℂ X).comp γ) γ
+
+/-- **[F1.D1a]** `sandwich γ X x y = x̸ X y̸`. -/
+@[simp] theorem DiracTraceRules.sandwich_apply {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {A : Type*} [Ring A] [Algebra ℂ A] (γ : V →ₗ[ℂ] A) (X : A) (x y : V) :
+    DiracTraceRules.sandwich γ X x y = γ x * X * γ y := rfl
+
 /-- **[F1.D1] Dirac trace rules in `d` dimensions** (axiomatic; no `γ₅`).
 `slash v = γ v` is `v̸`. -/
 structure DiracTraceRules (d : ℂ) (V : Type*) [AddCommGroup V] [Module ℂ V]
@@ -40,6 +51,19 @@ structure DiracTraceRules (d : ℂ) (V : Type*) [AddCommGroup V] [Module ℂ V]
   contract_metric : contract (g.compr₂ (Algebra.linearMap ℂ A)) = algebraMap ℂ A d
   /-- `γ^μ γ_μ = d` -/
   contract_gamma : contract ((LinearMap.mul ℂ A).compl₁₂ γ γ) = algebraMap ℂ A d
+  /-- `γ^μ a̸ γ_μ = −(d−2) a̸` (Peskin–Schroeder (A.29) continued to `d` dimensions; design-dimreg
+  §2(d), approved 2026-12-02) -/
+  contract_sandwich_one : ∀ a, contract (DiracTraceRules.sandwich γ (γ a)) = (-(d - 2)) • γ a
+  /-- `γ^μ a̸ b̸ γ_μ = 4 a·b − (4−d) a̸ b̸` (design-dimreg §2(d), approved 2026-12-02) -/
+  contract_sandwich_two : ∀ a b, contract (DiracTraceRules.sandwich γ (γ a * γ b)) =
+    algebraMap ℂ A (4 * g a b) - (4 - d) • (γ a * γ b)
+  /-- `γ^μ a̸ b̸ c̸ γ_μ = −2 c̸ b̸ a̸ + (4−d) a̸ b̸ c̸` (design-dimreg §2(d), approved
+  2026-12-02) -/
+  contract_sandwich_three : ∀ a b c, contract (DiracTraceRules.sandwich γ (γ a * γ b * γ c)) =
+    (-2 : ℂ) • (γ c * γ b * γ a) + (4 - d) • (γ a * γ b * γ c)
+  /-- trace reversal `tr(a̸₁ ⋯ a̸ₙ) = tr(a̸ₙ ⋯ a̸₁)` (Peskin–Schroeder (A.28); design-dimreg §2(d),
+  approved 2026-12-02) -/
+  tr_reverse : ∀ l : List V, tr (l.map γ).prod = tr (l.reverse.map γ).prod
 
 namespace DiracTraceRules
 
@@ -186,6 +210,141 @@ def contract :
   map_add' B B' := by simp [Finset.sum_add_distrib]
   map_smul' c B := by simp [Finset.smul_sum, smul_smul, mul_comm]
 
+/-- **[F1.D5.aux]** Traces of odd products of slashed vectors vanish in the model. -/
+theorem trace_prod_odd (l : List (Fin 4 → ℂ)) (hl : Odd l.length) :
+    Matrix.trace (l.map γ).prod = 0 := by
+  set P := (l.map γ).prod
+  have h := prod_mul_γ5 l
+  rw [hl.neg_one_pow, neg_one_smul] at h
+  have h1 : Matrix.trace P = Matrix.trace (P * γ5 * γ5) := by rw [mul_assoc, γ5_mul_self, mul_one]
+  have h2 : Matrix.trace (P * γ5 * γ5) = -Matrix.trace P := by
+    rw [h, neg_mul, Matrix.trace_neg, mul_assoc, Matrix.trace_mul_comm, mul_assoc,
+      γ5_mul_self, mul_one]
+  linear_combination (h1.trans h2) / 2
+
+/-- **[F1.D5.aux]** Completeness of the basis: `∑_μ η_μμ g(e_μ, a) e_μ = a`. -/
+theorem sum_η_g_single (a : Fin 4 → ℂ) :
+    ∑ μ, (η μ * g (Pi.single μ 1) a) • (Pi.single μ 1 : Fin 4 → ℂ) = a := by
+  funext i
+  fin_cases i <;> simp [g, η, Fin.sum_univ_four, Pi.single_apply]
+
+/-- **[F1.D5.aux]** The model contraction of a sandwich: `γ^μ X γ_μ = ∑_μ η_μμ γ_μ X γ_μ`. -/
+theorem contract_sandwich (X : Matrix (Fin 4) (Fin 4) ℂ) :
+    contract (DiracTraceRules.sandwich γ X) =
+      ∑ μ, η μ • (γ (Pi.single μ 1) * X * γ (Pi.single μ 1)) := rfl
+
+/-- **[F1.D5.aux]** Sandwich recursion in the model: `γ^μ a̸ Y γ_μ = 2 Y a̸ − a̸ (γ^μ Y γ_μ)`. -/
+theorem contract_sandwich_slash_mul (a : Fin 4 → ℂ) (Y : Matrix (Fin 4) (Fin 4) ℂ) :
+    contract (DiracTraceRules.sandwich γ (γ a * Y)) =
+      (2 : ℂ) • (Y * γ a) - γ a * contract (DiracTraceRules.sandwich γ Y) := by
+  rw [contract_sandwich, contract_sandwich]
+  have h : ∀ μ : Fin 4, γ (Pi.single μ 1) * (γ a * Y) * γ (Pi.single μ 1) =
+      (2 * g (Pi.single μ 1) a) • (Y * γ (Pi.single μ 1)) -
+        γ a * (γ (Pi.single μ 1) * Y * γ (Pi.single μ 1)) := by
+    intro μ
+    have hc : γ (Pi.single μ 1) * γ a =
+        algebraMap ℂ _ (2 * g (Pi.single μ 1) a) - γ a * γ (Pi.single μ 1) := by
+      rw [← anticomm]; abel
+    rw [← mul_assoc, hc]
+    simp only [Algebra.algebraMap_eq_smul_one, sub_mul, smul_mul_assoc, one_mul, mul_assoc]
+  have hsum : ∑ μ : Fin 4, η μ • ((2 * g (Pi.single μ 1) a) • (Y * γ (Pi.single μ 1))) =
+      (2 : ℂ) • (Y * γ a) := by
+    conv_rhs => rw [← sum_η_g_single a]
+    rw [map_sum, Finset.mul_sum, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun μ _ => ?_
+    rw [map_smul, mul_smul_comm, smul_smul, smul_smul]
+    ring_nf
+  simp_rw [h, smul_sub, Finset.sum_sub_distrib, hsum, Finset.mul_sum, mul_smul_comm]
+
+/-- **[F1.D5.aux]** `v̸ v̸ = v²` in the model. -/
+theorem slash_mul_self (v : Fin 4 → ℂ) :
+    γ v * γ v = (g v v) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  have h := anticomm v v
+  have h2 : (2 : ℂ) • (γ v * γ v) = (2 : ℂ) • ((g v v) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) := by
+    rw [two_smul, h, Algebra.algebraMap_eq_smul_one, mul_smul]
+  exact smul_right_injective _ (two_ne_zero : (2 : ℂ) ≠ 0) h2
+
+/-- **[F1.D5.aux]** `γ^μ γ_μ = 4` in the model, as a sandwich of `1`. -/
+theorem contract_sandwich_one' :
+    contract (DiracTraceRules.sandwich γ 1) = (4 : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  rw [contract_sandwich]
+  simp only [mul_one, slash_mul_self, smul_smul, ← Finset.sum_smul]
+  congr 1
+  simp [g, η, Fin.sum_univ_four]
+  norm_num
+
+/-- **[F1.D5.aux]** `a̸ b̸ = 2 a·b − b̸ a̸` in the model (written for `b̸ a̸`). -/
+theorem slash_swap (a b : Fin 4 → ℂ) :
+    γ b * γ a = (2 * g a b) • (1 : Matrix (Fin 4) (Fin 4) ℂ) - γ a * γ b := by
+  have h := anticomm b a
+  have hs : g b a = g a b := by simp [g]; ring
+  rw [Algebra.algebraMap_eq_smul_one, hs] at h
+  rw [← h]; abel
+
+/-- **[F1.D5.aux]** `γ^μ a̸ γ_μ = −2 a̸` in the model. -/
+theorem contract_sandwich_slash (a : Fin 4 → ℂ) :
+    contract (DiracTraceRules.sandwich γ (γ a)) = (-2 : ℂ) • γ a := by
+  have h := contract_sandwich_slash_mul a 1
+  rw [mul_one, one_mul, contract_sandwich_one'] at h
+  rw [h, mul_smul_comm, mul_one]
+  module
+
+/-- **[F1.D5.aux]** `γ^μ a̸ b̸ γ_μ = 4 a·b` in the model. -/
+theorem contract_sandwich_slash_two (a b : Fin 4 → ℂ) :
+    contract (DiracTraceRules.sandwich γ (γ a * γ b)) =
+      (4 * g a b) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  rw [contract_sandwich_slash_mul, contract_sandwich_slash, slash_swap, mul_smul_comm]
+  module
+
+/-- **[F1.D5.aux]** `γ^μ a̸ b̸ c̸ γ_μ = −2 c̸ b̸ a̸` in the model. -/
+theorem contract_sandwich_slash_three (a b c : Fin 4 → ℂ) :
+    contract (DiracTraceRules.sandwich γ (γ a * γ b * γ c)) = (-2 : ℂ) • (γ c * γ b * γ a) := by
+  rw [mul_assoc, contract_sandwich_slash_mul, contract_sandwich_slash_two, mul_smul_comm,
+    mul_one, slash_swap c b]
+  simp only [sub_mul, smul_mul_assoc, one_mul]
+  have hs : g c b = g b c := by simp [g]; ring
+  rw [hs]
+  module
+
+/-- **[F1.D5.aux]** Charge conjugation `C = i γ² γ⁰` in the Dirac representation. -/
+def C : Matrix (Fin 4) (Fin 4) ℂ :=
+  !![0, 0, 0, -1;
+     0, 0, 1, 0;
+     0, -1, 0, 0;
+     1, 0, 0, 0]
+
+/-- **[F1.D5.aux]** `C⁻¹ = −C`, i.e. `C (−C) = 1`. -/
+theorem C_mul_neg_C : C * (-C) = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [C, Matrix.mul_apply, Fin.sum_univ_four]
+
+/-- **[F1.D5.aux]** `(−C) C = 1`. -/
+theorem neg_C_mul_C : -C * C = 1 := by
+  rw [neg_mul, ← mul_neg, C_mul_neg_C]
+
+/-- **[F1.D5.aux]** `v̸ᵀ = −C v̸ C⁻¹`, i.e. `v̸ᵀ = C v̸ C` (as `C⁻¹ = −C`). -/
+theorem slash_transpose (v : Fin 4 → ℂ) : (γ v)ᵀ = C * γ v * C := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [γ, slashM, C, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
+
+/-- **[F1.D5.aux]** Transpose of a product of slashed vectors:
+`(a̸₁ ⋯ a̸ₙ)ᵀ = (−1)ⁿ C (a̸ₙ ⋯ a̸₁) (−C)`. -/
+theorem prod_transpose (l : List (Fin 4 → ℂ)) :
+    ((l.map γ).prod)ᵀ = (-1 : ℂ) ^ l.length • (C * (l.reverse.map γ).prod * (-C)) := by
+  induction l with
+  | nil => simpa [mul_neg] using C_mul_neg_C.symm
+  | cons a l ih =>
+    set R := (l.reverse.map γ).prod
+    have key : C * R * (-C) * (C * γ a * C) = -(C * (R * γ a) * (-C)) := by
+      calc C * R * (-C) * (C * γ a * C) = C * R * (-C * C) * γ a * C := by
+            simp only [mul_assoc]
+        _ = _ := by rw [neg_C_mul_C]; simp only [mul_one, mul_neg, neg_neg, mul_assoc]
+    rw [List.map_cons, List.prod_cons, Matrix.transpose_mul, ih, slash_transpose, smul_mul_assoc,
+      key, List.reverse_cons, List.map_append, List.prod_append, List.length_cons, pow_succ]
+    simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, mul_neg_one,
+      neg_smul, smul_neg, R]
+
 end DiracModel4
 
 /-- **[F1.D5]** Consistency: the trace rules are realized at `d = 4` by `4 × 4` complex
@@ -204,16 +363,12 @@ theorem diracTraceRules_four_nonempty :
     tr_odd := fun l hl => ?_
     contract := contract
     contract_metric := ?_
-    contract_gamma := ?_ }⟩
-  · set P := (l.map γ).prod
-    have h := prod_mul_γ5 l
-    rw [hl.neg_one_pow, neg_one_smul] at h
-    have h1 : Matrix.trace P = Matrix.trace (P * γ5 * γ5) := by rw [mul_assoc, γ5_mul_self, mul_one]
-    have h2 : Matrix.trace (P * γ5 * γ5) = -Matrix.trace P := by
-      rw [h, neg_mul, Matrix.trace_neg, mul_assoc, Matrix.trace_mul_comm, mul_assoc,
-        γ5_mul_self, mul_one]
-    simp only [Matrix.traceLinearMap_apply]
-    linear_combination (h1.trans h2) / 2
+    contract_gamma := ?_
+    contract_sandwich_one := fun a => ?_
+    contract_sandwich_two := fun a b => ?_
+    contract_sandwich_three := fun a b c => ?_
+    tr_reverse := fun l => ?_ }⟩
+  · exact trace_prod_odd l hl
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [contract, g, η, Fin.sum_univ_four, Matrix.algebraMap_matrix_apply] <;> norm_num
@@ -221,5 +376,15 @@ theorem diracTraceRules_four_nonempty :
     fin_cases i <;> fin_cases j <;>
       simp [contract, γ, slashM, η, Fin.sum_univ_four, Matrix.algebraMap_matrix_apply] <;>
       norm_num
+  · rw [contract_sandwich_slash]; norm_num
+  · rw [contract_sandwich_slash_two, Algebra.algebraMap_eq_smul_one]; simp
+  · rw [contract_sandwich_slash_three]; simp
+  · have h := congrArg Matrix.trace (prod_transpose l)
+    rw [Matrix.trace_transpose, Matrix.trace_smul, mul_assoc, Matrix.trace_mul_comm,
+      mul_assoc, neg_C_mul_C, mul_one] at h
+    simp only [Matrix.traceLinearMap_apply]
+    rcases Nat.even_or_odd l.length with he | ho
+    · rw [h, he.neg_one_pow, one_smul]
+    · rw [trace_prod_odd l ho, trace_prod_odd l.reverse (by rwa [List.length_reverse])]
 
 end DISFact
