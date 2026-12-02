@@ -31,10 +31,15 @@ Open physics/convention questions: `NOTES/questions.md`.
   build`. It serializes lake runs across all worktrees and caps memory (default 8 GB, override
   with `LAKE_MEM_MAX`); exit code 137 means the cap was hit.
 - Iterate with the lean-lsp MCP tools; do not use the MCP `lean_build` tool.
-- Heavy runs (full builds, the axiom check, profiling) can go to the ICER cluster:
-  `scripts/icer/remote.sh build` (or any lake args). It syncs the worktree to scratch, runs lake
-  through SLURM (16 cores, 48 GB) and returns the log and exit status. One-time setup:
-  `scripts/icer/remote.sh setup` (needs the user's go-ahead; it uses their ICER account).
+- Full builds (including the one before every commit), the axiom check and profiling go to the
+  ICER cluster by default: `scripts/icer/remote.sh build` (or any lake args), run from the
+  worktree root. It syncs the worktree to scratch, runs lake through SLURM (8 cores, 16 GB, one
+  of our jobs at a time) and returns the log and exit status. A full build takes about a minute
+  plus queue wait. Use the local capped build only if ICER is unavailable.
+- Be a good ICER user: don't change the resource request or run anything else on the cluster
+  without asking, don't run compute on the dev nodes, and leave nothing behind on compute nodes
+  (jobs use the per-job `$TMPDIR`). One-time setup: `scripts/icer/remote.sh setup` (needs the
+  user's go-ahead; it uses their ICER account).
 
 ## Project conventions
 
