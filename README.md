@@ -148,8 +148,8 @@ Every declaration has a docstring that starts with its blueprint ID in bold, e.g
 ## Status and roadmap
 
 As of this writing, `PROGRESS.md` tracks:
-- **216 theorems and lemmas proved**, and **13 stated with `sorry`**;
-- **142 complete definitions**, and **11 definitions with a `sorry` body** (marked **TODO-def**):
+- **249 theorems and lemmas proved**, and **13 stated with `sorry`**;
+- **145 complete definitions**, and **11 definitions with a `sorry` body** (marked **TODO-def**):
   the Feynman-rule graph values, the integrand, the cut measure, the approximators, the region
   scales, the coefficient functions and the coupling re-expansion.
 
@@ -175,11 +175,11 @@ Done so far:
 - **Foundations:** light-cone kinematics, Minkowski identities, the convolution algebra.
 
 Next steps:
-1. Dimensional regularization following Peskin & Schroeder App. A.3–A.4 (in progress):
-   - separate UV/IR continuation, so scaleless integrals cancel as 1/ε_IR − 1/ε_UV;
-   - Wilson's axioms;
-   - Feynman parameters and the remaining master formulas;
-   - d-dimensional numerator algebra.
+1. Dimensional regularization following Peskin & Schroeder App. A.3–A.4. Done: d-dimensional
+   numerator algebra, Feynman parameters (A.40), the Euclidean master formulas, and the scaleless
+   1/ε_IR − 1/ε_UV cancellation. Remaining: Wilson's axioms for the concrete construction (IR/UV
+   split at every singular point), scheduled with the roadmap in
+   `NOTES/design-hypotheses-roadmap.md`.
 2. Fill in the one-loop Feynman-rule definitions (graph values, integrand, cut measure,
    approximators). Prove the Ward identity for one gluon.
 3. The renormalized-PDF limit (R.13/R.14) and assembly into C ⊗ f (R.15, P4).

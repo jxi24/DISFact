@@ -44,7 +44,7 @@ The ε → 0 limits in `F` and `pdf` (`limUnder`) need not exist, so both sides 
 statement is probably unprovable. A hypothesis `0 < μ` would fix this. It changes the approved shape,
 so it needs approval → Q16.
 
-## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN APPROVED 2026-12-02, in progress (Agent F)
+## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02, scheduled with roadmap step 1
 
 *Affects:* `radialDimReg` [P0], `radialDimReg_wilsonAxioms` [P0b].
 
@@ -63,6 +63,11 @@ integral separately, each from its own half-plane, and add. A scaleless integral
 1/ε_IR − 1/ε_UV = 0, and linearity holds because the IR pieces of a sum share a right
 half-plane and the UV pieces share a left one. Spec: `NOTES/design-dimreg.md`. Off the one-loop
 critical path, since the proofs use only the Wilson axioms.
+
+**Amendment (2026-12-02):** Agent F showed that the single-origin split fails for a translated
+massless propagator whose singular point lies in the UV region. Decision: split at **every**
+singular point (IR pieces around the origin and each `−p_i`; UV outside all of them),
+`NOTES/design-dimreg.md` §4. The scaleless cancellation is proved (P0.B3a).
 
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
@@ -111,11 +116,12 @@ cut, the regions form a diamond. Agent C gave a counter-model showing the old si
 not imply P3 when there are two minimal regions. Resolved by the multi-scale H4/H5 approved by the
 project lead (`NOTES/design-qd.md`, appendix). P3 `remainder_bound` is now proved from it (Agent E).
 
-## B8 — `DiracTraceRules` too weak for d-dimensional numerator algebra — DESIGN APPROVED 2026-12-02
+## B8 — `DiracTraceRules` too weak for d-dimensional numerator algebra — RESOLVED 2026-12-02
 
 *Affects:* graph values (TODO-defs G.34–G.38).
 
 `contract` is pinned only on two bilinear maps, so identities like `γ^μ a̸ γ_μ = −(d−2) a̸` cannot be
 derived (Agent B). Decision: add the d-dimensional contraction identities and trace reversal as
 fields, following Peskin & Schroeder App. A.3–A.4, with no γ⁵ (`NOTES/design-dimreg.md` §2(d)).
-In progress (Agent F).
+Done (Agent F, 2026-12-02): `contract_sandwich_one/two/three`, `tr_reverse`; `DiracModel4`
+satisfies them.
