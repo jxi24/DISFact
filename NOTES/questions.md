@@ -82,8 +82,11 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   Option (A): H2 states `Z^{(j)}` as MS-bar pure poles in its own coupling `α_s(μ_f)`;
   `pdfRenEps` re-expands in `α_s(μ_r)` with the new TODO-def `couplingPow` (from `Z_g` in `ct`).
   Reference for that expansion: appendix of https://d.lib.msu.edu/etd/6889 (project lead's thesis).
-- **Q17 — Target amplitude indices.** Spin/Lorentz labels are `ℕ` (to allow d-dimensional components)
-  and color labels are `Fin 8`. Acceptable? (`TargetSubgraph.amp`)
+- **Q17 — Target amplitude indices. DECIDED (project lead, 2026-12-02).** Index types depend on
+  the leg's species (`FieldKind.spinIdx`, `FieldKind.colorIdx`): quark/antiquark `Fin 4` Dirac,
+  `Fin 3` color; gluon `Fin 4` Lorentz, `Fin 8` color; ghost `Unit`, `Fin 8`; eikonal `Unit`, `Unit`.
+  Gauge group SU(3) now, generalize to SU(N_c) later. Four-dimensional indices now; revisit with
+  Q10/B1. (`TargetSubgraph.amp`)
 
 ## For D. Soper (statement freeze)
 

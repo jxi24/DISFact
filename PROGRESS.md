@@ -122,8 +122,8 @@ expected).
 | G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | sorry | (TODO) Finitely many PDF cut graphs at each order |
 | G.25 | `DISFact.disGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.26 | `DISFact.pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
-| G.27 | `DISFact.SpinIdx` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def |  |
-| G.28 | `DISFact.ColorIdx` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def |  |
+| G.27 | `DISFact.FieldKind.spinIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Dirac/Lorentz label of a target leg |
+| G.28 | `DISFact.FieldKind.colorIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Color label of a target leg |
 | G.29 | `DISFact.TargetSubgraph` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Target subgraph |
 | G.30 | `DISFact.TargetSubgraph.P` | `DISFact/Graphs/FeynmanRules.lean` | def | def |  |
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
