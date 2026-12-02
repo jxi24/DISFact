@@ -14,6 +14,7 @@ import DISFact.Renorm.MSbar
 import DISFact.Renorm.Hypotheses
 import DISFact.Renorm.PDF
 import DISFact.Regions.Region
+import DISFact.Regions.Examples
 import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
 import DISFact.Ward.Eikonal
