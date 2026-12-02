@@ -99,11 +99,88 @@ structure ApproximatorBounds (ren : MSbarScheme th D) (hLR : LeadingRegions.Incl
         ‖regionRemainder th ren.ct T Γ i x Q μr ℓ‖ ≤
           C * (T.m / collinearScale T Γ Q ℓ) ^ hLR.b * hLR.envelope T i x μr Γ Q ℓ
 
-/-- **[H3.1] (TODO) H3 is not vacuous:** some target subgraph with a nonzero two-quark amplitude
-satisfies collinear scaling. -/
+/-- **[H3.1.d1] Witness target for H3.1:** `P⁺ = m = 1`, and for every leg list the amplitude
+`∏ⱼ (1 + |kⱼ⁻| + |kⱼ_T|²)^{−3}` (a smooth bump in `k⁻`, `k_T` on the collinear scale), times the
+indicator that the total left plus momentum is in `(0, P⁺]` and every leg has `|kⱼ⁺| ≤ P⁺`
+(the per-leg support proposed in `NOTES/blockers.md` B10). Spin and color labels are ignored. -/
+noncomputable def bumpTarget (nf : ℕ) : TargetSubgraph nf where
+  Pplus := 1
+  Pplus_pos := one_pos
+  m := 1
+  m_pos := one_pos
+  amp legs ks _ _ :=
+    open Classical in
+    if 0 < ∑ j with (legs.get j).2 = true, (ks j).plus ∧
+        ∑ j with (legs.get j).2 = true, (ks j).plus ≤ 1 ∧ ∀ j, |(ks j).plus| ≤ 1 then
+      ((∏ j, (1 + (|(ks j).minus| * 1 + ‖(ks j).perp‖ ^ 2) / 1 ^ 2) ^ (-(3 : ℝ)) : ℝ) : ℂ)
+    else 0
+
+/-- **[H3.1.a]** The decay factor `(1 + (|k⁻| P⁺ + |k_T|²)/m²)^{−N}` is positive. -/
+theorem decayFactor_pos {nf : ℕ} (T : TargetSubgraph nf) (k : LC) (N : ℝ) :
+    0 < (1 + (|k.minus| * T.Pplus + ‖k.perp‖ ^ 2) / T.m ^ 2) ^ (-N) := by
+  have := T.Pplus_pos
+  have := T.m_pos
+  apply Real.rpow_pos_of_pos
+  positivity
+
+/-- **[H3.1.a1]** Pointwise bound of `bumpTarget`:
+`|amp| ≤ 1 · ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−3}`. -/
+theorem bumpTarget_norm_amp_le (nf : ℕ) (legs : List (FieldKind nf × Bool))
+    (ks : Fin legs.length → LC) (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
+    (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx) :
+    ‖(bumpTarget nf).amp legs ks spins colors‖ ≤
+      1 * ∏ j, (1 + (|(ks j).minus| * (bumpTarget nf).Pplus + ‖(ks j).perp‖ ^ 2) /
+        (bumpTarget nf).m ^ 2) ^ (-(3 : ℝ)) := by
+  have hpos : ∀ j, 0 < (1 + (|(ks j).minus| * (bumpTarget nf).Pplus + ‖(ks j).perp‖ ^ 2) /
+      (bumpTarget nf).m ^ 2) ^ (-(3 : ℝ)) := fun j => decayFactor_pos _ _ _
+  simp only [bumpTarget] at hpos ⊢
+  split_ifs
+  · rw [Complex.norm_real, Real.norm_of_nonneg (Finset.prod_nonneg fun j _ => (hpos j).le),
+      one_mul]
+  · rw [norm_zero, one_mul]
+    exact Finset.prod_nonneg fun j _ => (hpos j).le
+
+/-- **[H3.1.b]** `bumpTarget` obeys H3 (`CollinearScaling`), with decay exponent `N = 3`. -/
+theorem bumpTarget_collinearScaling (nf : ℕ) : (bumpTarget nf).CollinearScaling where
+  support legs ks spins colors h := by
+    simp only [bumpTarget] at h ⊢
+    split_ifs at h with hc
+    · exact ⟨by simpa using hc.1, by simpa using hc.2.1⟩
+    · exact absurd rfl h
+  decay legs spins colors :=
+    ⟨1, 3, by norm_num, fun ks => bumpTarget_norm_amp_le nf legs ks spins colors⟩
+
+/-- **[H3.1.c] `bumpTarget` also obeys the strengthened H3 proposed in B10:** for every leg list,
+`|amp| ≤ ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` with `N = 3 > 1`, and every leg of a nonzero
+amplitude has `|kⱼ⁺| ≤ P⁺`. -/
+theorem bumpTarget_strengthened (nf : ℕ) :
+    (∀ legs spins colors, ∃ C N : ℝ, 1 < N ∧ ∀ ks,
+      ‖(bumpTarget nf).amp legs ks spins colors‖ ≤
+        C * ∏ j, (1 + (|(ks j).minus| * (bumpTarget nf).Pplus + ‖(ks j).perp‖ ^ 2) /
+          (bumpTarget nf).m ^ 2) ^ (-N)) ∧
+    ∀ legs ks spins colors, (bumpTarget nf).amp legs ks spins colors ≠ 0 →
+      ∀ j, |(ks j).plus| ≤ (bumpTarget nf).Pplus := by
+  refine ⟨fun legs spins colors => ?_, fun legs ks spins colors h => ?_⟩
+  · exact ⟨1, 3, by norm_num, fun ks => bumpTarget_norm_amp_le nf legs ks spins colors⟩
+  · simp only [bumpTarget] at h ⊢
+    split_ifs at h with hc
+    · exact hc.2.2
+    · exact absurd rfl h
+
+/-- **[H3.1] H3 is not vacuous:** some target subgraph with a nonzero two-quark amplitude
+satisfies collinear scaling (witness [H3.1.d1] `bumpTarget`, which also satisfies the
+strengthened H3 of B10, [H3.1.c]). -/
 theorem exists_collinearScaling_nontrivial (nf : ℕ) (f : Fin nf) :
     ∃ T : TargetSubgraph nf, T.CollinearScaling ∧
       ∃ ks spins colors, T.amp [(.quark f, true), (.antiquark f, false)] ks spins colors ≠ 0 := by
-  sorry
+  refine ⟨bumpTarget nf, bumpTarget_collinearScaling nf, ![⟨1, 0, 0⟩, ⟨0, 0, 0⟩],
+    Fin.cons (0 : Fin 4) (Fin.cons (0 : Fin 4) finZeroElim),
+    Fin.cons (0 : Fin 3) (Fin.cons (0 : Fin 3) finZeroElim), ?_⟩
+  have hpos : ∀ k : LC, 0 < (1 + (|k.minus| * 1 + ‖k.perp‖ ^ 2) / 1 ^ 2) ^ (-(3 : ℝ)) :=
+    fun k => decayFactor_pos (bumpTarget nf) k 3
+  simp only [bumpTarget]
+  split_ifs with hc
+  · exact Complex.ofReal_ne_zero.2 (Finset.prod_pos fun j _ => hpos _).ne'
+  · exact absurd (by simp [Finset.sum_filter, Fin.sum_univ_two, Fin.forall_fin_two]) hc
 
 end DISFact

@@ -172,6 +172,13 @@ field; Jaffe 1983). `exists_collinearScaling_nontrivial` [H3.1] stays provable (
 Also consider moving the per-target finiteness clauses out of `Valid` (H2 should be a property of
 the scheme, not quantify over targets): a single bad target currently falsifies H2 for everyone.
 
+*Checked in Lean (2026-12-02):* [H3.1] `exists_collinearScaling_nontrivial` is proved with the witness
+[H3.1.d1] `bumpTarget` (`P⁺ = m = 1`, amplitude `∏ⱼ (1 + |kⱼ⁻| + |kⱼ_T|²)^{−3}` times the indicator of
+`0 < ∑_left k⁺ ≤ P⁺` and `|kⱼ⁺| ≤ P⁺` for every leg). [H3.1.c] `bumpTarget_strengthened` proves it
+also satisfies the proposed strengthening (decay with `N = 3 > 1`, per-leg support). `N = 3` also
+makes a single leg's `dk⁻ d²k_T` integral converge (that needs `N > 2`), in case the strengthening is
+stated per leg. Both are axiom-clean.
+
 ## B11 — H1 does not determine any graph value (admissible class too small)
 
 *Found in review, 2026-12-02. Affects:* `DimReg.WilsonAxioms` (H1), TODO-defs G.34–G.38, P4.d1,

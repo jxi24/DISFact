@@ -19,7 +19,7 @@ Statements not yet written (they depend on TODO-defs):
 Axiom-clean beyond Lean's three standard axioms (checked with `#print axioms`, 2026-12-02): the
 abstract P3 **[P3.A]** `Subtraction.remainder_isBigO_abstract` (`remainder_bound` is derived from it
 and shows `sorryAx` only through the TODO-defs in its statement), and the B9 certificate
-**[H2.v3]**, **[H2.v7]**–**[H2.v9]**.
+**[H2.v3]**, **[H2.v7]**–**[H2.v9]**; H3 non-vacuity **[H3.1]** and the strengthened-H3 check **[H3.1.c]**.
 
 Axiom check: `lake env lean scripts/check_axioms.lean` (currently fails on `sorryAx`, as
 expected).
@@ -346,7 +346,12 @@ expected).
 | H4.d2 | `DISFact.accuracyWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Accuracy weight |
 | H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions and power counting |
 | H5 | `DISFact.ApproximatorBounds` | `DISFact/Regions/Hypotheses.lean` | structure | def | Approximator accuracy |
-| H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | sorry | (TODO) H3 is not vacuous |
+| H3.1.d1 | `DISFact.bumpTarget` | `DISFact/Regions/Hypotheses.lean` | def | def | Witness target for H3.1 |
+| H3.1.a | `DISFact.decayFactor_pos` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.a1 | `DISFact.bumpTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.b | `DISFact.bumpTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c | `DISFact.bumpTarget_strengthened` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | `bumpTarget` also obeys the strengthened H3 proposed in B10 |
+| H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
 | RG.1 | `DISFact.FGraph.InducedConnected` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.2 | `DISFact.CutGraph.attachments` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.3 | `DISFact.CutGraph.isParton` | `DISFact/Regions/Region.lean` | def | def |  |
