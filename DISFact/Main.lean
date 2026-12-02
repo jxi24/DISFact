@@ -4,16 +4,18 @@ import DISFact.Assembly.Factorize
 # Chapter 9 — Main theorem (P5)
 
 Leading-twist collinear factorization of the inclusive DIS structure functions, order by order
-in `α_s`, conditional on H1–H5.
+in `g_s/(4π) = √a_s`, conditional on H1–H5.
 
 Quantifier order: the coefficients `C` are chosen **before** the target (`∃ C, ∀ T`), which is
 what universality means.
 
 Differences from the blueprint's Lean sketch (approved by the project lead, `NOTES/questions.md`
 Q16):
-* `F` takes the renormalization scale `μr` (order `n` = coefficient of `α_s(μ_r)^n`, which
-  depends on `μ_r`); the PDFs are renormalized at a separate factorization scale `μf` and
-  expanded in `α_s(μ_r)`;
+* `F` takes the renormalization scale `μr` (index `k` = coefficient of
+  `(g_s(μ_r)/4π)^k = a_s(μ_r)^{k/2}`, which depends on `μ_r`; decision Q-D6, 2026-12-02: odd `k`
+  allowed); the PDFs are renormalized at a separate factorization scale `μf` and expanded in
+  `g_s(μ_r)/(4π)`; the coefficients `C j` stay indexed by powers of `a_s`, so the factorized sum
+  at `g_s` power `k` is `∑_{j ≤ k/2} C^{(j)} ⊗ f^{(k−2j)}`;
 * `μr` and `μf` are assumed positive (B2);
 * the theory data `th : QCDTheory` (number of flavors, quark charges, gauge parameter) is an
   explicit parameter and `Parton` is `Parton th.nf`;
@@ -40,16 +42,18 @@ theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
-    ∀ (n : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
-    ∃ (p : ℝ) (_ : 0 < p) (k : ℕ),
-      (fun Q => F ren T n i x Q μr
-          - ∑ j ∈ Finset.range (n + 1), ∑ a : Parton th.nf,
-              conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (n - j) a μf μr) x)
-        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ k) := by
+    ∀ (k : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
+    ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
+      (fun Q => F ren T k i x Q μr
+          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+              conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
+        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
 
 /-- **[P5.1] First milestone: one loop, Feynman gauge.** The statement of
-`dis_factorization_feynmanGauge` for orders `n ≤ 1` only. At this order the remainder is a
+`dis_factorization_feynmanGauge` for `g_s` powers `k ≤ 2` only (decision Q-D6, 2026-12-02: the
+handbag at `k = 0`, O(g) target-gluon graphs at `k = 1`, one-loop graphs at `k = 2`). At this
+order the remainder is a
 4-dimensional integrand and the abelian Ward-identity argument suffices, so blockers B1 (all-order
 level of H4/H5) and B5 (non-abelian K gluons) do not arise (`NOTES/blockers.md`). -/
 theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
@@ -60,24 +64,26 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
-    ∀ (n : ℕ) (hn : n ≤ 1) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr)
+    ∀ (k : ℕ) (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr)
       (hμf : 0 < μf),
-    ∃ (p : ℝ) (_ : 0 < p) (k : ℕ),
-      (fun Q => F ren T n i x Q μr
-          - ∑ j ∈ Finset.range (n + 1), ∑ a : Parton th.nf,
-              conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (n - j) a μf μr) x)
-        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ k) := by
+    ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
+      (fun Q => F ren T k i x Q μr
+          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+              conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
+        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
 
 /-- **[P5] Leading-twist factorization of inclusive DIS** (`dis_factorization`). Given a dim-reg
 functional obeying Wilson's axioms (H1), a valid MS-bar scheme (H2), the leading-region
 hypothesis (H4) and the approximator bounds (H5), there are target-independent coefficient
 functions `C`, each a regular distribution `c δ(1−z) + [g]₊ + h` (`CoeffFn.Regular`), such that
-for every target subgraph with collinear scaling (H3), every order `n`,
+for every target subgraph with collinear scaling (H3), every power `k` of `g_s/(4π)`,
 structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization scales
-`μ_r`, `μ_f`, the order-`n` structure function (coefficient of `α_s(μ_r)^n`) minus the order-`n`
-factorized sum `∑_{j ≤ n} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(n−j)}_a(μ_f; μ_r)` at `x` is
-`O((m/Q)^p log^k(Q/m))` as `Q → ∞`, for some `p > 0` and `k`. -/
+`μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
+`(g_s(μ_r)/4π)^k = a_s(μ_r)^{k/2}`) minus the factorized sum
+`∑_{j ≤ k/2} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(k−2j)}_a(μ_f; μ_r)` at `x` (with `C^{(j)}` the
+coefficient of `a_s^j`; decision Q-D6, 2026-12-02) is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`, for
+some `p > 0` and `N`. -/
 theorem dis_factorization {th : QCDTheory}
     (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
     (ren : MSbarScheme th DR) (hren : ren.Valid) -- H2
@@ -86,12 +92,12 @@ theorem dis_factorization {th : QCDTheory}
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
-    ∀ (n : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
-    ∃ (p : ℝ) (_ : 0 < p) (k : ℕ),
-      (fun Q => F ren T n i x Q μr
-          - ∑ j ∈ Finset.range (n + 1), ∑ a : Parton th.nf,
-              conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (n - j) a μf μr) x)
-        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ k) := by
+    ∀ (k : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
+    ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
+      (fun Q => F ren T k i x Q μr
+          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+              conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
+        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
 
 end DISFact

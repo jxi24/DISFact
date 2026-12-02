@@ -4,16 +4,15 @@ import DISFact.Regions.Hypotheses
 # Chapter 7 — Subtractions: the remainder bound (P3)
 
 Specialization of the subtraction identity to the region poset of each DIS cut graph, and the
-power-suppression bound on the remainder, from H4 and H5.
+power-suppression bound on the remainder, from H4 and H5 (multi-scale form, decision Q-RG17/D4
+option 1, 2026-12-02).
 
-Proof plan (one loop): by [RG.17] the region poset of a graph of order `≤ 1` has a top `R_H`,
-and every other region is minimal. By [P2.2] at `R_H` (nothing is `≰ R_H`) the remainder is
-`(1 − T_{R_H})(Γ − ∑_{R<R_H} C_RΓ)`. H5 `hard` bounds it by `C (m/λ)^b E`; writing it instead as
-`(1 − T_c)Γ − T_{R_H}(1 − T_c)Γ`, H5 `collinear` bounds it by `2C (λ/Q)^a E`. So
-`|r| ≤ 2C · accuracyWeight · E` a.e., and H4 `envelope_bound` integrates this. Finitely many
-graphs, so the exponents can be taken uniform ([P3.b]). The proof is done in [P3.e]/[P3.f] under the
-extra assumption that a one-loop graph has at most one region besides the top one: with two
-minimal regions `c₁, c₂ < R_H` the hypotheses do not control `T_{c₂}Γ` (`NOTES/agent-C.md`).
+Proof (one loop, `gPower ≤ 2`): the remainder is the collinear-subtracted integrand minus the
+maximal-region terms ([RG.15c]), so H5 `collinear` bounds it by `2C_c (λ*/Q)^a E`; H5 `hard`
+bounds it by `C_h (m/λ*)^b E`. Hence `|r| ≤ K σ · min((λ*/Q)^a, (m/λ*)^b) · E` a.e. with respect
+to `cutMeasure Γ` ([P3.d]), and H4 integrates this ([P3.c], [P3.e]). Finitely many graphs, so the
+exponents can be taken uniform ([P3.b]). No assumption on the shape of the region poset is needed;
+the false [RG.17] `regions_oneLoop` (decision Q-RG17, 2026-12-02) has been deleted.
 -/
 
 namespace DISFact
@@ -22,10 +21,6 @@ open Filter Asymptotics MeasureTheory Set
 
 variable {th : QCDTheory} {D : DimReg}
 
-/-- **[RG.17] (TODO) Regions of one-loop graphs.** For a DIS cut graph of order `n ≤ 1` the region
-poset has a greatest element (the hard region) and every other region is minimal. -/
-theorem regions_oneLoop {n : ℕ} (hn : n ≤ 1) (Γ : CutGraph th.nf) (hΓ : Γ ∈ disGraphs th.nf n) :
-    ∃ top : Region Γ, IsTop top ∧ ∀ R : Region Γ, R ≠ top → IsMin R := by sorry
 
 /-- **[P3.2] Specialized subtraction identity:** `Γ = ∑_R C_R Γ + remainder`. -/
 theorem disIntegrand_eq_sum_add_remainder (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
@@ -88,7 +83,7 @@ theorem norm_integral_le_of_signed_bound {α : Type*} [MeasurableSpace α] {μ :
           _ ≤ 1 * |∫ ℓ, g ℓ ∂μ| := mul_le_mul_of_nonneg_right hσ (abs_nonneg _)
           _ = _ := one_mul _
 
-/-- **[P3.d] Pointwise combination, two regions** `c < R_H`: from `n ≤ 2 C_c A E` (collinear) and
+/-- **[P3.d] Pointwise combination** of the two H5 bounds: from `n ≤ 2 C_c A E` (collinear) and
 `n ≤ C_h B E` (hard), with `E ≥ 0`, get `n ≤ K σ min(A, B) E` for constants `K ≥ 0`, `|σ| ≤ 1`
 depending only on `C_c, C_h`. No sign of `A, B, C_c, C_h` is assumed. -/
 theorem pointwise_two (Cc Ch : ℝ) : ∃ K σ : ℝ, 0 ≤ K ∧ |σ| ≤ 1 ∧
@@ -109,112 +104,41 @@ theorem pointwise_two (Cc Ch : ℝ) : ∃ K σ : ℝ, 0 ≤ K ∧ |σ| ≤ 1 ∧
   rw [one_mul, min_mul_of_nonneg _ _ hE, mul_min_of_nonneg _ _ (by linarith)]
   exact le_min (by nlinarith) (by nlinarith)
 
-/-- **[P3.e] Remainder bound for one graph**, under an assumption on the region poset that [RG.17]
-does not provide (`NOTES/agent-C.md`): the graph has a top region and at most one other region.
-Then a.e. `|r| ≤ K σ · accuracyWeight · E` and H4 integrates this. -/
+/-- **[P3.e] Remainder bound for one graph** (multi-scale H4/H5, decision Q-RG17/D4 option 1,
+2026-12-02): for a DIS graph with `gPower ≤ 2`, a.e. `|r| ≤ K σ · accuracyWeight · E`, and H4
+integrates this against `cutMeasure Γ`. -/
 theorem remainder_isBigO_of_graph (ren : MSbarScheme th D) (hLR : LeadingRegions.InclusiveDIS ren)
     (hPC : ApproximatorBounds ren hLR) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    {n : ℕ} (hn : n ≤ 1) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr)
-    (Γ : CutGraph th.nf) (hΓ : Γ ∈ disGraphs th.nf n)
-    (hreg : ∃ top : Region Γ, IsTop top ∧ ∀ R R' : Region Γ, R ≠ top → R' ≠ top → R = R') :
-    ∃ p > (0 : ℝ), ∃ k : ℕ,
-      (fun Q => ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ) =O[atTop] powerScale T.m p k := by
-  obtain ⟨hint, p, hp, k, hO⟩ := hLR.envelope_bound T hT n hn i x μr hμr Γ hΓ
-  obtain ⟨Cc, hCc⟩ := hPC.collinear T hT n hn i x μr hμr Γ hΓ
-  obtain ⟨Ch, hCh⟩ := hPC.hard T hT n hn i x μr hμr Γ hΓ
-  obtain ⟨top, htop, huniq⟩ := hreg
-  refine ⟨p, hp, k, IsBigO.trans ?_ hO⟩
-  suffices H : ∃ K σ : ℝ, 0 ≤ K ∧ |σ| ≤ 1 ∧ ∀ᶠ Q in atTop, ∀ᵐ ℓ,
-      ‖regionRemainder th ren.ct T Γ i x Q μr ℓ‖ ≤
-        K * (σ * (accuracyWeight Γ T.m hLR.a hLR.b (regionScale T Γ ℓ) Q *
-          hLR.envelope T i x μr Γ Q ℓ)) by
-    obtain ⟨K, σ, hK, hσ, hpt⟩ := H
-    refine IsBigO.of_bound K ?_
-    filter_upwards [hpt, hint] with Q hQ hiQ
-    exact norm_integral_le_of_signed_bound hK hσ hiQ hQ
-  have hr : ∀ Q, regionRemainder th ren.ct T Γ i x Q μr =
-      regionBefore th ren.ct T Γ i x Q μr top -
-        approx T Γ top x Q (regionBefore th ren.ct T Γ i x Q μr top) := fun Q =>
-    Subtraction.remainder_eq_of_isTop _ _ htop
-  by_cases hex : ∃ R : Region Γ, ¬ IsMin R
-  · -- a collinear region `c < top` and the hard region `top`
-    have htopnm : ¬ IsMin top := by
-      intro hmin
-      obtain ⟨R, hR⟩ := hex
-      exact hR fun b _ => by
-        rw [le_antisymm (htop b) (hmin (htop b)), le_antisymm (htop R) (hmin (htop R))]
-    obtain ⟨c, hc_ne⟩ : ∃ c, c ≠ top := by
-      by_contra! h
-      exact htopnm fun b _ => (h b).symm ▸ le_rfl
-    have hall : ∀ R', R' = top ∨ R' = c := fun R' => by
-      by_cases h : R' = top
-      · exact Or.inl h
-      · exact Or.inr (huniq R' c h hc_ne)
-    have hcmin : IsMin c := by
-      intro b hb
-      rcases hall b with rfl | rfl
-      · exact absurd (le_antisymm (htop c) hb) hc_ne
-      · exact le_rfl
-    have hct : c < top := lt_of_le_of_ne (htop c) hc_ne
-    obtain ⟨K, σ, hK, hσ, hb⟩ := pointwise_two Cc Ch
-    refine ⟨K, σ, hK, hσ, ?_⟩
-    filter_upwards [hCc, hCh] with Q hc hh
-    have hX : regionBefore th ren.ct T Γ i x Q μr top =
-        regionBefore th ren.ct T Γ i x Q μr c -
-          approx T Γ c x Q (regionBefore th ren.ct T Γ i x Q μr c) := by
-      have h1 := Subtraction.beforeRegion_eq_of_two
-        (fun R' => (approx T Γ R' x Q).toAddMonoidHom) (disIntegrand th ren.ct T Γ i x Q μr)
-        htop hc_ne hall
-      have h2 := Subtraction.beforeRegion_eq_of_isMin
-        (fun R' => (approx T Γ R' x Q).toAddMonoidHom) (disIntegrand th ren.ct T Γ i x Q μr)
-        hcmin
-      simp only [regionBefore, h1, h2, LinearMap.toAddMonoidHom_coe]
-    filter_upwards [hc c hcmin, hh top htopnm] with ℓ h1 h2
-    rw [accuracyWeight, ite_eq_left_of_eq_true _ _ (eq_true hex)]
-    refine hb _ _ _ _ (norm_nonneg _) (hLR.envelope_nonneg T i x μr Γ Q ℓ) ?_ ?_
-    · rw [hr, hX, Pi.sub_apply]
-      have h1' := h1.1
-      rw [← Pi.sub_apply] at h1'
-      have h3 := h1.2 top hct
-      linarith [norm_sub_le
-        ((regionBefore th ren.ct T Γ i x Q μr c -
-          approx T Γ c x Q (regionBefore th ren.ct T Γ i x Q μr c)) ℓ)
-        (approx T Γ top x Q (regionBefore th ren.ct T Γ i x Q μr c -
-          approx T Γ c x Q (regionBefore th ren.ct T Γ i x Q μr c)) ℓ)]
-    · rw [hr]; exact h2
-  · -- only the collinear region `top` (tree level): `|r| ≤ C_c A E`
-    push Not at hex
-    refine ⟨|Cc|, SignType.sign Cc, abs_nonneg _, ?_, ?_⟩
-    · rcases lt_trichotomy Cc 0 with h | h | h <;> simp [h]
-    filter_upwards [hCc] with Q hc
-    filter_upwards [hc top (hex top)] with ℓ h1
-    rw [accuracyWeight, ite_eq_right_of_eq_false _ _ (eq_false (by push Not; exact hex)), hr]
-    calc _ ≤ Cc * (regionScale T Γ ℓ / Q) ^ hLR.a * hLR.envelope T i x μr Γ Q ℓ := h1.1
-      _ = _ := by rw [← mul_assoc, abs_mul_sign, mul_assoc]
+    {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr)
+    (Γ : CutGraph th.nf) (hΓ : Γ ∈ disGraphs th.nf k) :
+    ∃ p > (0 : ℝ), ∃ N : ℕ,
+      (fun Q => ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ ∂cutMeasure Γ)
+        =O[atTop] powerScale T.m p N := by
+  obtain ⟨hint, p, hp, N, hO⟩ := hLR.envelope_bound T hT k hk i x μr hμr Γ hΓ
+  obtain ⟨Cc, hCc⟩ := hPC.collinear T hT k hk i x μr hμr Γ hΓ
+  obtain ⟨Ch, hCh⟩ := hPC.hard T hT k hk i x μr hμr Γ hΓ
+  obtain ⟨K, σ, hK, hσ, hb⟩ := pointwise_two Cc Ch
+  refine ⟨p, hp, N, IsBigO.trans ?_ hO⟩
+  refine IsBigO.of_bound K ?_
+  filter_upwards [hCc, hCh, hint] with Q hc hh hiQ
+  refine norm_integral_le_of_signed_bound hK hσ hiQ ?_
+  filter_upwards [hc, hh] with ℓ h1 h2
+  refine hb _ _ _ _ (norm_nonneg _) (hLR.envelope_nonneg T i x μr Γ Q ℓ) ?_ h2
+  rw [regionRemainder_eq_sub, Pi.sub_apply]
+  linarith [norm_sub_le (collinearSubtracted th ren.ct T Γ i x Q μr ℓ)
+    (maximalTerms th ren.ct T Γ i x Q μr ℓ), h1.1, h1.2]
 
-/-- **[P3.f] Remainder bound, conditional form:** P3 holds as soon as every order-`n` DIS graph
-has a top region and at most one other region. -/
-theorem remainder_bound_of_regions (ren : MSbarScheme th D)
-    (hLR : LeadingRegions.InclusiveDIS ren)
-    (hPC : ApproximatorBounds ren hLR) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    {n : ℕ} (hn : n ≤ 1) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr)
-    (hreg : ∀ Γ ∈ disGraphs th.nf n,
-      ∃ top : Region Γ, IsTop top ∧ ∀ R R' : Region Γ, R ≠ top → R' ≠ top → R = R') :
-    ∃ p > (0 : ℝ), ∃ k : ℕ,
-      (fun Q => ∑ Γ ∈ disGraphs th.nf n, ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ)
-        =O[atTop] powerScale T.m p k :=
-  sum_isBigO_powerScale T.m_pos _ _ fun Γ hΓ =>
-    remainder_isBigO_of_graph ren hLR hPC T hT hn i x hμr Γ hΓ (hreg Γ hΓ)
-
-/-- **[P3] (TODO) Remainder bound** (one loop): summed over order-`n` DIS cut graphs, `n ≤ 1`, the
-integral of the remainder is `O((m/Q)^p log^k(Q/m))` as `Q → ∞`. Reduced to [P3.f]; the missing
-input is that one-loop graphs have at most one region besides the top one, which [RG.17] as
-stated does not give and without which H4 + H5 do not imply the bound (`NOTES/agent-C.md`). -/
+/-- **[P3] Remainder bound** (one loop; decisions Q-D1, Q-D6 and Q-RG17/D4 option 1, 2026-12-02):
+summed over the DIS cut graphs with `gPower = k ≤ 2`, the integral of the remainder against the
+cut measure is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`. -/
 theorem remainder_bound (ren : MSbarScheme th D) (hLR : LeadingRegions.InclusiveDIS ren)
     (hPC : ApproximatorBounds ren hLR) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    {n : ℕ} (hn : n ≤ 1) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∃ p > (0 : ℝ), ∃ k : ℕ,
-      (fun Q => ∑ Γ ∈ disGraphs th.nf n, ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ)
-        =O[atTop] powerScale T.m p k := by sorry
+    {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∃ p > (0 : ℝ), ∃ N : ℕ,
+      (fun Q => ∑ Γ ∈ disGraphs th.nf k,
+          ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ ∂cutMeasure Γ)
+        =O[atTop] powerScale T.m p N :=
+  sum_isBigO_powerScale T.m_pos _ _ fun Γ hΓ =>
+    remainder_isBigO_of_graph ren hLR hPC T hT hk i x hμr Γ hΓ
 
 end DISFact

@@ -6,11 +6,15 @@ import DISFact.Regions.Region
 Concrete DIS cut graphs, used to check that the definitions [G.16], [G.20] and [G.25] are not
 vacuous:
 * `handbag f`: the tree-level handbag graph (target → quark `f` → photon vertex → cut quark →
-  photon vertex → target), order 0;
+  photon vertex → target), `gPower = 0`; its only region is `{T}`;
 * `realEmission f`: the one-loop initial-state real-emission graph (the incoming quark emits a cut
-  gluon on each side of the cut before absorbing the photon), order 1;
-* `catEars f`: an order-0 graph in which both quark lines of each current vertex run into the
-  target blob (four target legs); it is a DIS graph with no region ([RG.ex1]).
+  gluon on each side of the cut before absorbing the photon), `gPower = 2`; its regions are exactly
+  `{T}` and `{T, a, b}` (decision Q-D3, 2026-12-02: `{T, a}` and `{T, b}` are not regions,
+  because the cut gluon would be an `A`–`H` line);
+* `catEars f`: a `gPower = 0` graph in which both quark lines of each current vertex run into the
+  target blob (four target legs); it is a DIS graph with no region ([RG.ex1]);
+* `handbagFlip f`: the handbag with the target blob on the right of the cut; it is not a DIS graph
+  (decision Q-D1b, 2026-12-02), so the double counting of [G.25] is gone.
 
 Vertex `0` is always the target blob.
 -/
@@ -88,7 +92,6 @@ theorem handbag_isDIS (f : Fin nf) : (handbag f).IsDIS where
         intro v sig hsig
         fin_cases v <;> cases hsig <;> rfl
       ct_pos := by intro v j; fin_cases v <;> simp [handbag, VertexKind.ctOrder]
-      even := by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]
       connected := FGraph.connected_of_root _ 0 fun v => by
         fin_cases v
         · rfl
@@ -101,18 +104,21 @@ theorem handbag_isDIS (f : Fin nf) : (handbag f).IsDIS where
   no_eikonal := by intro v; fin_cases v <;> simp [handbag]
   no_pdfOp := by intro v a; fin_cases v <;> simp [handbag]
   cut_ok := by intro h _; fin_cases h <;> trivial
+  target_side := by intro v hv; fin_cases v <;> simp_all
 
-/-- **[G.43b]** The handbag graph has order 0. -/
-theorem handbag_order (f : Fin nf) : (handbag f).g.order = 0 := by
-  simp [FGraph.order, FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]
+/-- **[G.43b]** The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02: graphs are indexed
+by their power of `g_s`). -/
+theorem handbag_gPower (f : Fin nf) : (handbag f).g.gPower = 0 := by
+  simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]
 
 /-- **[G.43c]** The handbag graph has one loop (the momentum of the target's quark legs). -/
 theorem handbag_loops (f : Fin nf) : (handbag f).g.loops = 1 := by simp [FGraph.loops]
 
-/-- **[G.43d] Non-vacuity of [G.25] at order 0:** the handbag graph is an order-0 DIS graph. -/
+/-- **[G.43d] Non-vacuity of [G.25] at `k = 0`:** the handbag graph is a DIS graph with
+`gPower = 0`. -/
 theorem handbag_mem_disGraphs (f : Fin nf) : handbag f ∈ disGraphs nf 0 := by
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  exact ⟨handbag_isDIS f, handbag_order f⟩
+  exact ⟨handbag_isDIS f, handbag_gPower f⟩
 
 /-- **[G.44] One-loop real-emission graph** for quark flavor `f`. Vertices: `0` target, `1`
 current (left), `2` current (right), `3` quark–gluon vertex (left), `4` quark–gluon vertex
@@ -139,8 +145,6 @@ theorem realEmission_isDIS (f : Fin nf) : (realEmission f).IsDIS where
       no_target_selfloop := by intro h; fin_cases h <;> simp
       signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> rfl
       ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
-      even := by
-        simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]
       connected := FGraph.connected_of_root _ 0 fun v => by
         fin_cases v
         · rfl
@@ -155,41 +159,35 @@ theorem realEmission_isDIS (f : Fin nf) : (realEmission f).IsDIS where
   no_eikonal := by intro v; fin_cases v <;> simp
   no_pdfOp := by intro v a; fin_cases v <;> simp
   cut_ok := by intro h _; fin_cases h <;> trivial
+  target_side := by intro v hv; fin_cases v <;> simp_all
 
-/-- **[G.44b]** The real-emission graph has order 1. -/
-theorem realEmission_order (f : Fin nf) : (realEmission f).g.order = 1 := by
-  simp [FGraph.order, FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]
+/-- **[G.44b]** The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02). -/
+theorem realEmission_gPower (f : Fin nf) : (realEmission f).g.gPower = 2 := by
+  simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]
 
 /-- **[G.44c]** The real-emission graph has two loops (target-leg momentum and gluon momentum). -/
 theorem realEmission_loops (f : Fin nf) : (realEmission f).g.loops = 2 := by simp [FGraph.loops]
 
-/-- **[G.44d] Non-vacuity of [G.25] at order 1:** the real-emission graph is an order-1 DIS
-graph. -/
-theorem realEmission_mem_disGraphs (f : Fin nf) : realEmission f ∈ disGraphs nf 1 := by
+/-- **[G.44d] Non-vacuity of [G.25] at `k = 2`:** the real-emission graph is a DIS graph with
+`gPower = 2` (decision Q-D6, 2026-12-02). -/
+theorem realEmission_mem_disGraphs (f : Fin nf) : realEmission f ∈ disGraphs nf 2 := by
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  exact ⟨realEmission_isDIS f, realEmission_order f⟩
+  exact ⟨realEmission_isDIS f, realEmission_gPower f⟩
 
 /-- **[G.43e]** The handbag graph with the (physically irrelevant) side of the target blob
-flipped. -/
+flipped; excluded from `disGraphs` by `target_side` (decision Q-D1b, 2026-12-02). -/
 abbrev handbagFlip (f : Fin nf) : CutGraph nf := ⟨(handbag f).g, ![false, true, false]⟩
 
-/-- **[G.43f] Double counting in [G.25]:** the side of the target blob is free data of a
-`CutGraph`, so every DIS cut graph appears twice in `disGraphs` (here: the handbag graph). The
-graph values must include a factor `1/2`, or `IsDIS` must fix the side of the target. -/
-theorem handbagFlip_mem_disGraphs (f : Fin nf) :
-    handbagFlip f ∈ disGraphs nf 0 ∧ handbagFlip f ≠ handbag f := by
-  refine ⟨?_, fun h => ?_⟩
-  swap
-  · have key : ∀ Γ : CutGraph nf, Γ = handbagFlip f →
-        ∃ v, Γ.g.kind v = .target ∧ Γ.side v = false := by
-      rintro _ rfl; exact ⟨0, rfl, rfl⟩
-    obtain ⟨v, hv, hs⟩ := key (handbag f) h.symm
-    fin_cases v <;> simp_all
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  have H := handbag_isDIS f
-  exact ⟨⟨H.wf, H.one_target, ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
-    intro u f'' hu; fin_cases u <;> simp_all⟩, H.no_eikonal, H.no_pdfOp,
-    by intro h _; fin_cases h <;> trivial⟩, handbag_order f⟩
+/-- **[G.43f] No double counting in [G.25]** (decision Q-D1b, 2026-12-02): the handbag graph
+with the target blob on the right of the cut is not a DIS graph (`target_side`). -/
+theorem handbagFlip_not_isDIS (f : Fin nf) : ¬ (handbagFlip f).IsDIS := fun h => by
+  have := h.target_side 0 rfl
+  simp at this
+
+/-- **[G.43g]** The flipped handbag graph is not in `disGraphs nf 0`. -/
+theorem handbagFlip_not_mem_disGraphs (f : Fin nf) : handbagFlip f ∉ disGraphs nf 0 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_and]
+  exact fun h => absurd h (handbagFlip_not_isDIS f)
 
 /-! ### Regions of the real-emission graph -/
 
@@ -218,39 +216,23 @@ theorem realEmission_isRegion_hard (f : Fin nf) :
         trivial
     attach_one_quark := by
       intro s h hh h' hh' _ _
-      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh'] }
-
-/-- **[RG.ex2b]** The region `A = {target, left quark–gluon vertex}` of the real-emission graph:
-the cut gluon runs from `A` (left) to `H` (right). -/
-theorem realEmission_isRegion_left (f : Fin nf) :
-    (realEmission f).IsRegion ({0, 3} : Finset (Fin 5)) := by
-  have hT : (realEmission f).attachments ({0, 3} : Finset (Fin 5)) true = {6} := by
-    ext h; fin_cases h <;> simp [CutGraph.attachments]
-  have hF : (realEmission f).attachments ({0, 3} : Finset (Fin 5)) false = {1, 8} := by
-    ext h; fin_cases h <;> simp [CutGraph.attachments]
-  exact
-  { target_mem := by intro v hv; fin_cases v <;> simp_all
-    current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
-    A_connected := FGraph.inducedConnected_of_root _ _ 0 fun v hv => by
-      fin_cases v <;> simp at hv
-      · rfl
-      · exact .single ⟨by simp, by simp, 0, rfl, rfl⟩
-    H_connected := FGraph.inducedConnected_of_root _ _ 1 fun v hv => by
-      fin_cases v <;> simp at hv
-      · rfl
-      · exact .single ⟨by simp, by simp, 2, rfl, rfl⟩
-      · exact Relation.ReflTransGen.tail (.single ⟨by simp, by simp, 2, rfl, rfl⟩)
-          ⟨by simp, by simp, 4, rfl, rfl⟩
-    attach_nonempty := by intro s; cases s <;> simp [hT, hF]
-    attach_parton := by
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    attach_not_cut := by
       intro s h hh
-      cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
-        rcases hh with rfl | rfl <;> trivial
-    attach_one_quark := by
-      intro s h hh h' hh' hq hq'
-      cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh hh' <;>
-        rcases hh with rfl | rfl <;> rcases hh' with rfl | rfl <;>
-        first | rfl | exact absurd hq id | exact absurd hq' id }
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.IsCut] }
+
+/-- **[RG.ex2b] `{T, a}` is not a region** of the real-emission graph (decision Q-D3,
+2026-12-02): the cut gluon would run from `A` (left) to `H` (right), and `attach_not_cut` forbids
+cut `A`–`H` lines. -/
+theorem realEmission_not_isRegion_left (f : Fin nf) :
+    ¬ (realEmission f).IsRegion ({0, 3} : Finset (Fin 5)) := fun hA =>
+  hA.attach_not_cut false 8 (by simp [CutGraph.attachments]) (by simp [CutGraph.IsCut])
+
+/-- **[RG.ex2b']** Symmetrically, `{T, b}` is not a region of the real-emission graph. -/
+theorem realEmission_not_isRegion_right (f : Fin nf) :
+    ¬ (realEmission f).IsRegion ({0, 4} : Finset (Fin 5)) := fun hA =>
+  hA.attach_not_cut true 11 (by simp [CutGraph.attachments]) (by simp [CutGraph.IsCut])
 
 /-- **[RG.ex2c]** The collinear region `A = {target, both quark–gluon vertices}` of the
 real-emission graph. -/
@@ -278,31 +260,30 @@ theorem realEmission_isRegion_coll (f : Fin nf) :
         trivial
     attach_one_quark := by
       intro s h hh h' hh' _ _
-      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh'] }
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    attach_not_cut := by
+      intro s h hh
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.IsCut] }
 
-/-- **[RG.ex2] RG.17 fails at order 1.** The region poset of the one-loop real-emission graph
-contains the chain `{T, a, b} < {T, a} < {T}` (with `a`, `b` its quark–gluon vertices), so it is
-not of the form "a top element and minimal elements". -/
-theorem realEmission_not_topMin (f : Fin nf) :
-    ¬ ∃ top : Region (realEmission f), IsTop top ∧ ∀ R : Region (realEmission f), R ≠ top →
-      IsMin R := by
-  rintro ⟨top, htop, hmin⟩
-  let R0 : Region (realEmission f) := ⟨{0}, realEmission_isRegion_hard f⟩
-  let R1 : Region (realEmission f) := ⟨{0, 3}, realEmission_isRegion_left f⟩
-  let R2 : Region (realEmission f) := ⟨{0, 3, 4}, realEmission_isRegion_coll f⟩
-  have h21 : R2 ≤ R1 := (Region.le_iff R2 R1).mpr (by
-    intro v hv; simp only [R1, R2, Region.A, Finset.mem_insert, Finset.mem_singleton] at hv ⊢
-    omega)
-  have hne : R2 ≠ R1 := by
-    intro h
-    have := congrArg (fun R : Region (realEmission f) => (4 : Fin 5) ∈ R.A) h
-    simp [R1, R2, Region.A] at this
-  have hR1 : R1 = top := by
-    by_contra h
-    exact ((hmin R1 h).not_lt (lt_of_le_of_ne h21 hne)).elim
-  have h01 : R0 ≤ R1 := hR1 ▸ htop R0
-  have := (Region.le_iff R0 R1).mp h01 (by simp [R1, Region.A] : (3 : Fin 5) ∈ R1.A)
-  simp [R0, Region.A] at this
+/-- **[RG.ex2] Regions of the real-emission graph** (decision Q-D3, 2026-12-02): every region is
+`{T}` or `{T, a, b}`. -/
+theorem realEmission_regions (f : Fin nf) (R : Region (realEmission f)) :
+    R.A = {0} ∨ R.A = {0, 3, 4} := by
+  obtain ⟨A, hA⟩ := R
+  change A = {0} ∨ A = {0, 3, 4}
+  have h0 : (0 : Fin 5) ∈ A := hA.target_mem 0 rfl
+  have h1 : (1 : Fin 5) ∉ A := hA.current_not_mem 1 f rfl
+  have h2 : (2 : Fin 5) ∉ A := hA.current_not_mem 2 f rfl
+  by_cases h3 : (3 : Fin 5) ∈ A <;> by_cases h4 : (4 : Fin 5) ∈ A
+  · right; ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
+  · exfalso
+    have : A = {0, 3} := by ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
+    exact realEmission_not_isRegion_left f (this ▸ hA)
+  · exfalso
+    have : A = {0, 4} := by ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
+    exact realEmission_not_isRegion_right f (this ▸ hA)
+  · left; ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
 
 /-! ### The handbag graph has exactly one region -/
 
@@ -327,9 +308,13 @@ theorem handbag_isRegion (f : Fin nf) : (handbag f).IsRegion ({0} : Finset (Fin 
         trivial
     attach_one_quark := by
       intro s h hh h' hh' _ _
-      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh'] }
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    attach_not_cut := by
+      intro s h hh
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.IsCut] }
 
-/-- **[RG.ex3] RG.17 holds for the handbag graph:** its only region is `A = {target}`. -/
+/-- **[RG.ex3]** The handbag graph has exactly one region, `A = {target}`. -/
 theorem handbag_region_unique (f : Fin nf) (R : Region (handbag f)) :
     R = ⟨{0}, handbag_isRegion f⟩ := by
   obtain ⟨A, hA⟩ := R
@@ -341,7 +326,7 @@ theorem handbag_region_unique (f : Fin nf) (R : Region (handbag f)) :
   · simpa using hA.current_not_mem 1 f rfl
   · simpa using hA.current_not_mem 2 f rfl
 
-/-! ### An order-0 DIS graph with no region -/
+/-! ### A `gPower = 0` DIS graph with no region -/
 
 /-- **[G.45] "Cat's ears" graph** for flavor `f`: both quark lines of each current vertex run
 into the target blob (four target legs). Vertices: `0` target, `1` current (left), `2` current
@@ -359,10 +344,10 @@ abbrev catEars (f : Fin nf) : CutGraph nf where
         .quark f, .antiquark f] }
   side := ![true, true, false]
 
-/-- **[G.45a]** The cat's-ears graph is an order-0 DIS cut graph. -/
+/-- **[G.45a]** The cat's-ears graph is a DIS cut graph with `gPower = 0`. -/
 theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  refine ⟨?_, by simp [FGraph.order, FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
   exact
   { wf :=
       { no_external := by intro h; fin_cases h <;> simp
@@ -370,7 +355,6 @@ theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
         no_target_selfloop := by intro h; fin_cases h <;> simp
         signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> rfl
         ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
-        even := by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]
         connected := FGraph.connected_of_root _ 0 fun v => by
           fin_cases v
           · rfl
@@ -382,7 +366,8 @@ theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
       intro u f'' hu; fin_cases u <;> simp_all⟩
     no_eikonal := by intro v; fin_cases v <;> simp
     no_pdfOp := by intro v a; fin_cases v <;> simp
-    cut_ok := by intro h _; fin_cases h <;> trivial }
+    cut_ok := by intro h _; fin_cases h <;> trivial
+    target_side := by intro v hv; fin_cases v <;> simp_all }
 
 /-- **[RG.ex1]** The cat's-ears graph has no region: on the left of the cut both legs of the
 current vertex attach to `A ∋ target`, and both are quark-like. -/
@@ -397,16 +382,13 @@ theorem catEars_isEmpty_region (f : Fin nf) : IsEmpty (Region (catEars f)) := by
     simp [CutGraph.attachments, h0, h1]
   exact absurd (hA.attach_one_quark true 0 m0 1 m1 trivial trivial) (by simp)
 
-/-- **[RG.ex4] The statement of RG.17 (`regions_oneLoop`) fails for every theory with a quark
-flavor**, at order 0 (cat's-ears graph: no region, so no top) and at order 1 (real-emission
-graph: a three-element chain of regions). -/
-theorem regions_oneLoop_counterexamples (th : QCDTheory) (f : Fin th.nf) :
-    (∃ Γ ∈ disGraphs th.nf 0, ¬ ∃ top : Region Γ, IsTop top ∧ ∀ R : Region Γ, R ≠ top →
-      IsMin R) ∧
-    (∃ Γ ∈ disGraphs th.nf 1, ¬ ∃ top : Region Γ, IsTop top ∧ ∀ R : Region Γ, R ≠ top →
-      IsMin R) := by
-  refine ⟨⟨catEars f, catEars_mem_disGraphs f, ?_⟩,
-    ⟨realEmission f, realEmission_mem_disGraphs f, realEmission_not_topMin f⟩⟩
+/-- **[RG.ex4] A DIS graph without a top region** (formerly the RG.17 counterexamples; RG.17 was
+deleted, decision Q-RG17, 2026-12-02): for every theory with a quark flavor, the cat's-ears graph
+in `disGraphs th.nf 0` has no region, hence no greatest one. H4/H5 cover it with `λ* = Q`. -/
+theorem exists_disGraph_without_topRegion (th : QCDTheory) (f : Fin th.nf) :
+    ∃ Γ ∈ disGraphs th.nf 0, ¬ ∃ top : Region Γ, IsTop top ∧ ∀ R : Region Γ, R ≠ top →
+      IsMin R := by
+  refine ⟨catEars f, catEars_mem_disGraphs f, ?_⟩
   rintro ⟨top, -⟩
   exact (catEars_isEmpty_region f).false top
 

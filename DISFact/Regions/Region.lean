@@ -8,7 +8,8 @@ A region `R` of a DIS cut graph splits the vertices into a target-collinear subg
 each connected. On each side of the cut, the propagators joining `A` to `H` are one physically
 polarized parton (quark, antiquark or gluon) plus any number of gluons that the approximator
 treats as longitudinally polarized (`A⁺`) gluons. Topologically: on each side at least one
-`A`–`H` propagator, all of them quarks/antiquarks/gluons, at most one of them a quark/antiquark.
+`A`–`H` propagator, all of them quarks/antiquarks/gluons, at most one of them a quark/antiquark,
+and none of them a cut line (decision Q-D3, 2026-12-02).
 
 **Order (pending, `NOTES/questions.md` Q12):** `R ≤ R'` iff `A(R') ⊆ A(R)`: a region with a
 larger collinear subgraph has a smaller pinch surface and is subtracted first.
@@ -47,7 +48,10 @@ def isQuarkLike : FieldKind nf → Prop
   | .quark _ | .antiquark _ => True
   | _ => False
 
-/-- **[RG.5] Region condition** on the collinear vertex set `A`. -/
+/-- **[RG.5] Region condition** on the collinear vertex set `A`. The clause `attach_not_cut`
+(decision Q-D3, 2026-12-02) says that no `A`–`H` propagator is a cut line. It is not stated as a
+side equality, because the target blob is one vertex straddling the cut, so its side carries no
+information; `IsCut` already excludes lines ending on the target. -/
 structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
   target_mem : ∀ v, Γ.g.kind v = .target → v ∈ A
   current_not_mem : ∀ v f, Γ.g.kind v = .current f → v ∉ A
@@ -57,6 +61,7 @@ structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
   attach_parton : ∀ s, ∀ h ∈ Γ.attachments A s, isParton (Γ.g.field h)
   attach_one_quark : ∀ s, ∀ h ∈ Γ.attachments A s, ∀ h' ∈ Γ.attachments A s,
     isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h'
+  attach_not_cut : ∀ s, ∀ h ∈ Γ.attachments A s, ¬ Γ.IsCut h
 
 end CutGraph
 
