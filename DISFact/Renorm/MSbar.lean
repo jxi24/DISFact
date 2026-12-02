@@ -62,7 +62,8 @@ is integrable on `[δ, 1]` for every `δ > 0` (small-`z` terms such as `1/z` bel
 every integral in `conv` is a genuine integral for `x ∈ (0, 1)` and Hölder-continuous `f`. -/
 structure Regular (C : CoeffFn) : Prop where
   plus_int : ∀ δ ∈ Set.Ioo (0 : ℝ) 1, MeasureTheory.IntegrableOn C.plus (Set.Ioc 0 (1 - δ))
-  plus_weighted : MeasureTheory.IntegrableOn (fun z : ℝ => ((1 - z : ℝ) : ℂ) * C.plus z) (Set.Ioc 0 1)
+  plus_weighted :
+    MeasureTheory.IntegrableOn (fun z : ℝ => ((1 - z : ℝ) : ℂ) * C.plus z) (Set.Ioc 0 1)
   reg_int : ∀ δ ∈ Set.Ioo (0 : ℝ) 1, MeasureTheory.IntegrableOn C.reg (Set.Icc δ 1)
 
 /-- **[R.5b]** The zero coefficient function is regular. -/

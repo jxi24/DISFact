@@ -100,8 +100,10 @@ noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms
   sorry
 
 /-- **[G.35] TODO-def. Four-dimensional integrand of a DIS cut graph** (projected and traced),
-UV-renormalized at integrand level, as used in the region analysis (H4, H5). See
-`NOTES/questions.md` Q10 on the level at which H4/H5 are stated. -/
+UV-renormalized at integrand level, as used in the region analysis (H4, H5). At order `n ≤ 1`
+the UV counterterms are integrand-level subtractions of the large-momentum asymptote (Collins
+§9.5), which differ from MS-bar by a finite renormalization; beyond one loop the 4-dimensional
+renormalized integrand is not available in this form (`NOTES/blockers.md` B1). -/
 noncomputable def disIntegrand (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) : Integrand Γ :=
   sorry

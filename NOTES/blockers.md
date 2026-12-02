@@ -5,7 +5,7 @@ Each must be resolved (by the project lead, or by an approved redesign) before i
 
 ## B1 — H5 `integrable` may be unsatisfiable at d = 4 (risk: vacuous main theorem)
 
-*Affects:* `ApproximatorBounds.integrable` (H5), `F_eq_sum_integral` [R.15], `sum_regionTerms_eq_conv` [P4].
+*Affects:* `ApproximatorBounds.integrable` (H5), `F_eq_remainder_add_regionTerms` [R.15], `tendsto_sum_regionTermValue` [P4].
 
 H4/H5 are stated on 4-dimensional integrands (`disIntegrand`, [G.35]). But the collinear-approximated
 terms `C_R Γ` contain the k_T integral of the PDF-like factor, which is UV divergent at d = 4.
@@ -26,7 +26,14 @@ renormalization." A cutoff is the stated alternative (§8.3.1), rejected beyond 
 counting is done "close to ε = 0, ignoring changes in exponents of order ε" (§10.1.2). So the
 Collins-faithful version is: region terms include MS-bar PDF counterterms, live at ε ≠ 0, and the
 remainder estimate is on the renormalized remainder as ε → 0. The proposed mixed formulation
-(4-d remainder) is not what Collins does beyond one loop. Decision pending.
+(4-d remainder) is not what Collins does beyond one loop.
+
+*Decision (project lead, 2026-12-02):* first milestone `dis_factorization_oneLoop` [P5.1] (n ≤ 1,
+Feynman gauge) with the mixed formulation, which is exact at one loop: H5 `integrable` now asks
+for the integrand and the remainder only (not individual region terms); region terms are
+integrated in dim reg with MS-bar PDF renormalization (`regionTermValue` [P4.d1]); R.15 is the
+split `F = ∑∫ remainder + lim_ε ∑ regionTermValue` for n ≤ 1; P4 is the ε → 0 limit of the
+dim-reg region terms. All-order formulation of H4/H5 → D. Soper (Q10).
 
 ## B2 — main theorem at μ ≤ 0 — RESOLVED (Q16: `0 < μr`, `0 < μf` added)
 
@@ -51,11 +58,11 @@ rescaled Gaussians and propagator products), where each has a nonempty convergen
 scaleless (value 0). Extend linearly, and prove well-definedness. Or continue in the full radius
 |k| rather than |k_⊥|. The r = 0 case (all one-loop tadpole-type integrals) is not affected.
 
-## B4 — status: the main theorem's content waits on 9 TODO-defs
+## B4 — status: the main theorem's content waits on 10 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
 meaning: `disGraphValue`, `disIntegrand`, `pdfGraphValue`, `partonicDISValue`,
-`partonicPDFValue`, `approx`, `regionNbhd`, `coeff`, `couplingPow`. Each needs the conventions in `NOTES/questions.md`.
+`partonicPDFValue`, `approx`, `regionNbhd`, `coeff`, `couplingPow`, `regionTermValue`. Each needs the conventions in `NOTES/questions.md`.
 
 ## B5 — the graph-level Ward identity route (P1) is incomplete in QCD, per Collins
 
@@ -74,4 +81,6 @@ Consequence: P1/P4 as planned (graph-by-graph Ward identities ⇒ Wilson lines) 
 stated for the non-abelian gluon terms. Options: (a) follow Collins's BRST route (needs BRST
 formalism and the Joglekar–Lee classification for non-local operators, which Collins notes is not
 fully established); (b) prove the abelian case first (Collins §11.3.1, complete); (c) Soper's view.
-Decision pending; ask the project lead and D. Soper.
+*Decision (project lead, 2026-12-02):* not needed for the one-loop milestone (abelian-type Ward
+identity suffices at O(α_s)); all-order route (BRST vs. Labastida–Sterman diagrammatics) → D. Soper
+(Q18).

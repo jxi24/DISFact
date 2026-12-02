@@ -48,6 +48,27 @@ theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ k) := by
   sorry
 
+/-- **[P5.1] First milestone: one loop, Feynman gauge.** The statement of
+`dis_factorization_feynmanGauge` for orders `n ≤ 1` only. At this order the remainder is a
+4-dimensional integrand and the abelian Ward-identity argument suffices, so blockers B1 (all-order
+level of H4/H5) and B5 (non-abelian K gluons) do not arise (`NOTES/blockers.md`). -/
+theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
+    (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
+    (ren : MSbarScheme th DR) (hren : ren.Valid) -- H2
+    (hLR : LeadingRegions.InclusiveDIS ren) -- H4
+    (hPC : ApproximatorBounds ren) : -- H5
+    ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
+    (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
+    ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
+    ∀ (n : ℕ) (hn : n ≤ 1) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr)
+      (hμf : 0 < μf),
+    ∃ (p : ℝ) (_ : 0 < p) (k : ℕ),
+      (fun Q => F ren T n i x Q μr
+          - ∑ j ∈ Finset.range (n + 1), ∑ a : Parton th.nf,
+              conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (n - j) a μf μr) x)
+        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ k) := by
+  sorry
+
 /-- **[P5] Leading-twist factorization of inclusive DIS** (`dis_factorization`). Given a dim-reg
 functional obeying Wilson's axioms (H1), a valid MS-bar scheme (H2), the leading-region
 hypothesis (H4) and the approximator bounds (H5), there are target-independent coefficient

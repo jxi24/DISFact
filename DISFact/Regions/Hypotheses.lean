@@ -41,7 +41,10 @@ structure LeadingRegions.InclusiveDIS (ren : MSbarScheme th D) : Prop where
 
 /-- **[H5] Approximator bounds** (DRAFT). For every target obeying H3 and every neighborhood size
 `κ > 0`, for each order-`n` DIS cut graph `Γ` and region `R`:
-* `integrable`: the integrand and all subtraction terms are integrable (for large `Q`);
+* `integrable`: the integrand and the remainder `Γ − ∑_R C_R Γ` are integrable (for large `Q`).
+  Individual subtraction terms are *not* integrable in 4 dimensions: the collinear terms have a
+  UV-divergent `k_T` integral, removed by PDF renormalization in dim reg (Collins §10.1.4;
+  `NOTES/blockers.md` B1). They are integrated in dim reg instead (`regionTermValue`);
 * `local_`: `∫_{U_R} |(1 − T_R)(Γ − ∑_{R'<R} C_{R'}Γ)|` is power suppressed;
 * `nonnested`: for `R' ≰ R`, `∫_{U_R} |C_{R'}Γ|` is power suppressed;
 * `outside`: `∫` over the complement of all neighborhoods of `|C_{R'}Γ|` is power suppressed. -/
@@ -49,7 +52,7 @@ structure ApproximatorBounds (ren : MSbarScheme th D) : Prop where
   integrable : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ (n : ℕ) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr : ℝ), ∀ Γ ∈ disGraphs th.nf n, ∀ᶠ Q in atTop,
       Integrable (disIntegrand th ren.ct T Γ i x Q μr) ∧
-      ∀ R : Region Γ, Integrable (regionTerm th ren.ct T Γ i x Q μr R)
+      Integrable (regionRemainder th ren.ct T Γ i x Q μr)
   local_ : ∀ T : TargetSubgraph th.nf, T.CollinearScaling → ∀ (n : ℕ) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr κ : ℝ), 0 < κ → ∀ Γ ∈ disGraphs th.nf n, ∀ R : Region Γ,
       ∃ p > (0 : ℝ), ∃ k : ℕ,

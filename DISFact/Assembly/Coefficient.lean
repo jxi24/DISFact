@@ -5,7 +5,8 @@ import DISFact.Renorm.PDF
 
 The hard coefficients `C^{(j)}_{i,a}(z; μ_r/Q, μ_f/Q)` (coefficient of `α_s(μ_r)^j`, PDFs
 renormalized at `μ_f`) are defined from on-shell partonic targets with subtractions: at `ε ≠ 0`,
-`C^{(j)}_{i,a} = F^{(j)}_{i, partonic a}(μ_r) − ∑_{l<j} ∑_b C^{(l)}_{i,b} ⊗ f^{(j−l)}_{b/a}(μ_f; μ_r)`,
+`C^{(j)}_{i,a} = F^{(j)}_{i, partonic a}(μ_r)
+  − ∑_{l<j} ∑_b C^{(l)}_{i,b} ⊗ f^{(j−l)}_{b/a}(μ_f; μ_r)`,
 then `ε → 0`. They do not depend on the target, by construction (the type of `coeff` has no
 target argument); P4 shows they are the right ones for every target.
 

@@ -43,14 +43,4 @@ theorem pdf_zero (ren : MSbarScheme th D) (hren : ren.Valid) (T : TargetSubgraph
     pdf ren T 0 a μf μr ξ = limUnder (𝓝[≠] (0 : ℂ)) fun ε => ren.pdfBare T 0 a μr ε ξ := by
   sorry
 
-/-- **[R.15] (TODO) Regulated and four-dimensional pictures agree.** Under H1–H2, the order-`n`
-structure function equals the sum over order-`n` DIS cut graphs of the 4-dimensional integral
-of the renormalized integrand. (Depends on the TODO-defs [G.34], [G.35]; see `NOTES/blockers.md`
-B1.) -/
-theorem F_eq_sum_integral (ren : MSbarScheme th D) (hD : D.WilsonAxioms) (hren : ren.Valid)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (n : ℕ) (i : StructFn) {x Q μr : ℝ}
-    (hx₀ : 0 < x) (hx₁ : x < 1) (hQ : 0 < Q) (hμr : 0 < μr) :
-    F ren T n i x Q μr =
-      ∑ Γ ∈ disGraphs th.nf n, ∫ ℓ, disIntegrand th ren.ct T Γ i x Q μr ℓ := by sorry
-
 end DISFact

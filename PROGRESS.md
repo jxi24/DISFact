@@ -8,6 +8,10 @@ Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with 
 pending a convention decision (`NOTES/questions.md`); **sorry** = statement stated, proof TODO
 (every `sorry` theorem below is TODO); **proved** = no `sorry`.
 
+Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (n ≤ 1, Feynman gauge) →
+**P5.F** `dis_factorization_feynmanGauge` (all n; needs B1/Q10 and B5/Q18) → **P5**
+`dis_factorization` (general ξ).
+
 Statements not yet written (they depend on TODO-defs):
 * **P1 (graph-level Ward identity)**, `DISFact/Ward/WardIdentity.lean`: needs [G.35] and [RG.11].
 * **P1b, n gluons with color**: only the two-gluon abelian case is stated so far.
@@ -20,7 +24,9 @@ expected).
 | A.1 | `DISFact.coeff` | `DISFact/Assembly/Coefficient.lean` | def | TODO-def | TODO-def. Coefficient function |
 | A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) |
-| P4 | `DISFact.sum_regionTerms_eq_conv` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
+| P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/Factorize.lean` | def | TODO-def | TODO-def. Dim-reg value of a subtraction term |
+| R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Split of the structure function at one loop |
+| P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P0.d4 | `DISFact.DR.powerSum` | `DISFact/DimReg/Continuation.lean` | def | def | Finite power sum |
 | P0.d5 | `DISFact.DR.powerSumIntegral` | `DISFact/DimReg/Continuation.lean` | def | def | Closed-form IR integral of a power sum |
 | P0.d6 | `DISFact.DR.IRExpansion` | `DISFact/DimReg/Continuation.lean` | structure | def | IR (small-`r`) asymptotic expansion |
@@ -155,6 +161,7 @@ expected).
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | sorry | (TODO) |
 | P5.F | `DISFact.dis_factorization_feynmanGauge` | `DISFact/Main.lean` | theorem | sorry | Milestone: `dis_factorization` in Feynman gauge |
+| P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | sorry | First milestone: one loop, Feynman gauge |
 | P5 | `DISFact.dis_factorization` | `DISFact/Main.lean` | theorem | sorry | Leading-twist factorization of inclusive DIS |
 | RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Approximator |
 | RG.12 | `DISFact.regionNbhd` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Neighborhood of the pinch surface of `R` |
@@ -198,7 +205,6 @@ expected).
 | R.12 | `DISFact.F` | `DISFact/Renorm/PDF.lean` | def | def | Structure function at order `n` |
 | R.13 | `DISFact.tendsto_pdfRenEps` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Renormalized PDFs have the convolution form `Z ⊗ f` |
 | R.14 | `DISFact.pdf_zero` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Order-zero PDF is the bare tree-level PDF |
-| R.15 | `DISFact.F_eq_sum_integral` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Regulated and four-dimensional pictures agree |
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |
 | P2.d3 | `DISFact.Subtraction.remainder` | `DISFact/Subtraction/Identity.lean` | def | def | Remainder |

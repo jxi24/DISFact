@@ -90,8 +90,12 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
 
 ## For D. Soper (statement freeze)
 
-- **Q10 — At what level do H4/H5 live?** The choices are 4-dimensional UV-renormalized integrands (now)
-  or ε-regulated values (see B1). This decides whether H5 can be satisfied at all.
+- **Q10 — At what level do H4/H5 live (all orders)?** One loop is settled (mixed formulation,
+  milestone P5.1; B1). Collins (§10.1.4) puts the PDF renormalization inside the approximator, so
+  region terms and the remainder are renormalized dim-reg objects, and power counting is done near
+  ε = 0. How should region-local bounds (on neighborhoods `U_R`) be stated for renormalized dim-reg
+  quantities beyond one loop: integrand-level UV subtraction (BPHZ-style forests, Collins §9.5
+  generalized) or bounds at ε ≠ 0 uniform as ε → 0 (option (a))?
 - **Q11 — H3.** It currently has support (total left-side k⁺ ∈ (0, P⁺]) and decay in `|k⁻|P⁺ + k_T²`
   on the scale m². Should boost covariance be added? Is analyticity in k⁻ needed (blueprint
   question)?
@@ -104,3 +108,9 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   small on U_R), `nonnested` (C_{R'} small on U_R for R' ≰ R) and `outside` (C_{R'} small off all
   neighborhoods)? Should they hold for every κ > 0, or only for small κ? Are these weak enough to be
   standard and strong enough that P3 follows?
+- **Q18 — K gluons in QCD (B5).** Collins §11.3.2: the graph-level Ward-identity extraction of K
+  gluons leaves a non-zero leading-power remainder in the non-abelian case (Collins–Rogers 2008);
+  his QCD proof uses BRST invariance of off-shell Green functions instead. For the all-order
+  theorem, which route should be formalized: Collins's BRST argument (needs the operator
+  classification for non-local operators), the Labastida–Sterman diagrammatic route (§11.9), or
+  another?
