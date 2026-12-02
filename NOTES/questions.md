@@ -8,8 +8,10 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   and the limits `𝓝[≠] (0 : ℂ)` in `F`, `pdf`, `MSbarScheme.Valid`. Under H1 the regulated sums are
   meromorphic in ε, so the real and complex limits exist together and agree; real d is a special
   case.
-- **Q1 — Metric and light-cone coordinates.** (+,−,−,−); `v^± = (v⁰ ± v³)/√2`; target along +z.
-  (`Mink.dot`, `LC.ofMink`)
+- **Q1 — Metric and light-cone coordinates. DECIDED (project lead, 2026-12-02).** (+,−,−,−);
+  `v^± = (v⁰ ± v³)/√2`, `p·q = p⁺q⁻ + p⁻q⁺ − p_T·q_T`; target along +z (P⁺ large, P_T = 0);
+  PDF Wilson line along `n = (0, 1, 0_T)` so `n·k = k⁺`. The DIS frame (q⁺, q⁻) is left to Q9.
+  (`Mink.dot`, `LC.ofMink`, `LC.dot`, `TargetSubgraph.P`, `wilsonDir`)
 - **Q2 — Dirac trace normalization in d dims.** `tr 1 = 4`. (`DiracTraceRules.tr_one`)
 - **Q3 — Meaning of "order n".** Is it the coefficient of `α_s(μ)^n`, `(α_s/π)^n` or `(α_s/4π)^n`? And
   what is the `μ^{2ε}` convention for the bare coupling? (`disGraphValue`, `pdfGraphValue`, `F`, `pdf`)
