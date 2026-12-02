@@ -31,8 +31,12 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   * Standard additions: `+i0` in every denominator; `∫ d^dk/(2π)^d` per loop; −1 per closed
     fermion loop; symmetry factors; cut lines `2π δ⁺(k²)` with `−g^{μν}` polarization sum;
     complex-conjugate rules right of the cut.
-- **Q5 — Gauge.** Is the covariant gauge parameter ξ general or fixed to Feynman gauge? (`QCDTheory.gaugeParam`)
-  The blueprint's light-cone-gauge question is separate.
+- **Q5 — Gauge. DECIDED (project lead, 2026-12-02): Feynman gauge first, then general ξ.**
+  `QCDTheory.gaugeParam` stays a field. Milestone theorem `dis_factorization_feynmanGauge` [P5.F]
+  = `dis_factorization` + `th.gaugeParam = 1`; the general theorem is the final target. Gluon
+  propagator `−i[g^{μν} − (1−ξ)k^μk^ν/k²]/(k²+i0)` (FeynRules UFO `V2` at ξ = 1). Unitary gauge
+  (ξ → ∞) is undefined for massless gluons; FeynRules' `FeynmanGauge = False` only affects W/Z.
+  Light-cone gauge stays a separate blueprint question.
 - **Q6 — Cut species.** In covariant gauge with the −g^{μν} polarization sum, should ghosts be allowed
   as cut lines? They are allowed now. (`CutGraph.cutSpeciesOK`)
 - **Q7 — Wilson-line rules.** What are the eikonal vertex and propagator factors, and is +i0 kept as a

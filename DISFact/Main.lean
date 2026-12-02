@@ -26,6 +26,25 @@ namespace DISFact
 
 open Filter Asymptotics Set
 
+/-- **[P5.F] Milestone: `dis_factorization` in Feynman gauge.** The statement of
+`dis_factorization` with the extra hypothesis `ξ = 1` (`NOTES/questions.md` Q5: Feynman gauge
+first, then general covariant gauge). This is the first proof target; the general theorem below
+replaces it once the proof is extended to all `ξ`. -/
+theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1)
+    (DR : DimReg) (hDR : DR.WilsonAxioms) -- H1
+    (ren : MSbarScheme th DR) (hren : ren.Valid) -- H2
+    (hLR : LeadingRegions.InclusiveDIS ren) -- H4
+    (hPC : ApproximatorBounds ren) : -- H5
+    ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
+    ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling), -- H3
+    ∀ (n : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
+    ∃ (p : ℝ) (_ : 0 < p) (k : ℕ),
+      (fun Q => F ren T n i x Q μr
+          - ∑ j ∈ Finset.range (n + 1), ∑ a : Parton th.nf,
+              conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (n - j) a μf μr) x)
+        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ k) := by
+  sorry
+
 /-- **[P5] Leading-twist factorization of inclusive DIS** (`dis_factorization`). Given a dim-reg
 functional obeying Wilson's axioms (H1), a valid MS-bar scheme (H2), the leading-region
 hypothesis (H4) and the approximator bounds (H5), there are target-independent coefficient
