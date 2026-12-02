@@ -4,11 +4,10 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
 
 ## Conventions (project lead)
 
-- **Q0 — Real or complex dimension.** The blueprint fixes `d : ℂ`. The project lead noted that the
-  dimension is real after Wick rotation. Current plan: keep `d : ℂ` in the construction, because the
-  continuation and its uniqueness are complex-analytic (`MeromorphicOn`, identity theorem). Option:
-  take the physical ε → 0 limits (`F`, `pdf`, `MSbarScheme.Valid`) along real ε only. They currently
-  use `𝓝[≠] (0 : ℂ)`. Which do you want?
+- **Q0 — Real or complex dimension. DECIDED (project lead, 2026-12-02): complex.** Keep `d : ℂ`
+  and the limits `𝓝[≠] (0 : ℂ)` in `F`, `pdf`, `MSbarScheme.Valid`. Under H1 the regulated sums are
+  meromorphic in ε, so the real and complex limits exist together and agree; real d is a special
+  case.
 - **Q1 — Metric and light-cone coordinates.** (+,−,−,−); `v^± = (v⁰ ± v³)/√2`; target along +z.
   (`Mink.dot`, `LC.ofMink`)
 - **Q2 — Dirac trace normalization in d dims.** `tr 1 = 4`. (`DiracTraceRules.tr_one`)
