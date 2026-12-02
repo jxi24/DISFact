@@ -1,0 +1,196 @@
+# Lean Formalization of DIS Factorization — Statement & Blueprint
+
+Dec 1, 2026 · @Someone
+
+## Purpose and scope
+
+We aim to prove, in Lean 4, leading-twist collinear factorization of the inclusive DIS hadronic tensor order by order in perturbation theory. The proof is conditional on a short, explicit list of analytic hypotheses about leading regions. The deliverable is a proof that the combinatorial and algebraic heart of the Collins–Soper–Sterman argument is correct, with every unproved physics input named as a hypothesis.
+
+Inclusive DIS is the right first target. It involves one hadron, no measured final-state hadrons and no Glauber problem: soft exchanges between target remnants and the final state cancel in the sum over X by unitarity.
+
+|  | In scope (v1) | Out of scope (v1) |
+| --- | --- | --- |
+| Process | e + h → e + X, one-photon exchange, unpolarized target | Weak currents, polarized DIS, SIDIS, Drell–Yan |
+| Observable | Hadronic tensor W^{μν}, structure functions F1, F2 | Cross sections with QED corrections |
+| Accuracy | Leading power in m/Q; each fixed order in α\_s | Higher twist, resummation, all-orders convergence |
+| Theory | Massless quarks, MS-bar, covariant gauge | Heavy-quark schemes, axial gauge variants |
+| Proved | Region subtractions → factorized form; Ward-identity decoupling of longitudinal gluons; convolution algebra; scheme consistency | Leading-region classification, power counting, contour deformation (taken as hypotheses) |
+
+The success test: a theorem `dis_factorization` that compiles with no `sorry`, and whose hypotheses a QCD expert agrees are exactly the standard analytic inputs.
+
+## Informal statement
+
+The structure functions equal a sum over parton flavors of hard coefficients convolved with renormalized parton densities, up to power-suppressed corrections. Conventions follow Collins, *Foundations of Perturbative QCD* (2011), chapters 6–8; check normalizations against the book before freezing the Lean statement.
+
+**Hadronic tensor.** With target momentum P, photon momentum q, Q² = −q² and x = Q²/(2P·q):
+
+```latex
+W^{\mu\nu}(P,q) = \frac{1}{4\pi}\int d^4z\, e^{iq\cdot z}\,\langle P|\, j^\mu(z)\, j^\nu(0)\,|P\rangle
+```
+
+```latex
+W^{\mu\nu} = \Big(-g^{\mu\nu} + \frac{q^\mu q^\nu}{q^2}\Big) F_1(x,Q^2) + \frac{\big(P^\mu - q^\mu \tfrac{P\cdot q}{q^2}\big)\big(P^\nu - q^\nu \tfrac{P\cdot q}{q^2}\big)}{P\cdot q}\, F_2(x,Q^2)
+```
+
+**Parton density** (quark; the gluon is analogous with field strengths and an adjoint Wilson line). W is the light-like Wilson line along the minus direction:
+
+```latex
+f_{q/h}(\xi,\mu) = \int \frac{dw^-}{4\pi}\, e^{-i\xi P^+ w^-}\,\langle P|\, \bar\psi(0,w^-,\mathbf{0}_T)\, \gamma^+\, W[w^-,0]\, \psi(0)\,|P\rangle_{\overline{\rm MS},\,\mu}
+```
+
+**Theorem (leading-twist factorization).** For i = 1, 2:
+
+```latex
+F_i(x,Q^2) = \sum_{a} \int_x^1 \frac{d\xi}{\xi}\; C_{i,a}\!\Big(\frac{x}{\xi}, \frac{\mu}{Q}, \alpha_s(\mu)\Big)\, f_{a/h}(\xi,\mu) \;+\; O\!\Big(\big(\tfrac{m}{Q}\big)^{p}\Big)
+```
+
+Here a runs over quarks, antiquarks and the gluon. C is infrared-safe and computable order by order, and the error is power suppressed, with p = 2 at twist four. Normalization factors such as x versus 1 between F\_1 and F\_2 are left to the definitions chapter.
+
+**What "perturbative" means here.** Lean cannot talk about a real proton. Following Collins, the target enters as a generic target subgraph: an arbitrary amplitude with assumed support and collinear-scaling properties, coupled to the rest by parton lines. The theorem then holds graph by graph, at each order in α\_s, for every target subgraph obeying those properties. The error term means a bound of the form C·(m/Q)^p·log^k(Q/m) as Q → ∞ at fixed x.
+
+## Formal statement
+
+The Lean theorem says there exist target-independent coefficient functions such that, for every admissible target subgraph and every order n, the order-n structure function minus the order-n factorized sum is O((m/Q)^p log^k(Q/m)) as Q → ∞. The order of the quantifiers carries the physics: C is chosen before the target, which is what universality means.
+
+### Objects
+
+- **Cut graph** Γ: a QCD Feynman graph for the forward virtual Compton amplitude with a final-state cut, built from a finite set of vertices and propagators with QCD Feynman rules (covariant gauge, ghosts). Order n means n powers of α\_s outside the target subgraph.
+- **Target subgraph** T: an abstract amplitude with two (or more) parton legs. It is not built from Feynman rules, only constrained by hypothesis H3.
+- **Regulated integral**: dimensional regularization, constructed by radial continuation (subsection below) and proved to obey Wilson's axioms (linearity, translation invariance, scaling, normalization).
+- **Region** R of Γ: a split into a hard subgraph H, which contains both currents, and a target-collinear subgraph A, joined by one physically polarized parton on each side of the cut plus any number of longitudinally polarized (A⁺) collinear gluons.
+- **Approximator** T\_R: the collinear approximation for region R. It projects parton momenta entering H onto the plus direction and spinors with γ⁺γ⁻/4, and applies the Grammer–Yennie (K-gluon) replacement to the A⁺ gluons.
+- **PDF graphs**: graphs of the light-cone operator in the informal statement, with Wilson-line Feynman rules, renormalized in MS-bar.
+
+### Hypotheses (assumed, stated as Lean structures)
+
+| ID | Content | Standard source | Plan |
+| --- | --- | --- | --- |
+| H1 | A dim-reg functional exists obeying Wilson's axioms, and graph integrals with UV counterterms are finite at ε → 0 | Wilson 1973; Collins 1984 | Construct by radial continuation (below); assume only finiteness after counterterms |
+| H2 | MS-bar renormalization of QCD and of the PDF operator: counterterms exist and are local, and the renormalized operator is multiplicatively renormalizable in the convolution sense | Collins 1984; BPHZ/Zimmermann | Assume; check combinatorics against the forest formula |
+| H3 | Target subgraph T has collinear scaling: its legs carry momenta with k⁻, k\_T suppressed relative to k⁺, with support 0 < k⁺/P⁺ ≤ 1 | Collins 2011, target-jet properties | Assume |
+| H4 | Leading regions: after summing over final-state cuts, the only regions contributing at leading power in inclusive DIS are the H–A regions above (no soft subgraph, no final-state jet pinch) | Libby–Sterman 1978; Collins 2011 | Assume; this is the main analytic input |
+| H5 | Approximator bounds: on a neighborhood of each region R, the integrand minus T\_R(integrand) is suppressed by a power of m/Q, and the nested subtraction terms are integrable | Collins 2011, subtraction method | Assume; isolate the exact estimate Collins uses |
+
+### Dimensional regularization by radial continuation
+
+H1's functional is built, not assumed: write the integral in spherical coordinates, do the angular integral in closed form, and continue the radial integral analytically in d.
+
+1. **Split the space.** Let V be the span of the external momenta (integer dimension r). On the orthogonal complement the integrand depends only on |k⊥|. In collinear factorization the complement is essentially the transverse space, so the continued integral is the k\_T integral in d − 2 dimensions.
+2. **Angular part.** Use the area of the unit sphere for complex dimension s = d − r:
+
+```latex
+\int d^{s}k_\perp\, f(|k_\perp|) \;:=\; \frac{2\pi^{s/2}}{\Gamma(s/2)} \int_0^\infty dr\; r^{s-1} f(r)
+```
+
+3. **Radial part.** Split the radial integral at r = λ. The UV piece converges for Re s below some bound and the IR piece above another; continue each meromorphically and add. The result does not depend on λ, and scaleless integrals vanish.
+4. **Consistency.** Prove that at integer s inside the convergence domain the definition agrees with Lebesgue integration. Mathlib has polar decomposition of volume on ℝⁿ (unit sphere × radius) and the complex Gamma function. Then prove Wilson's axioms. Uniqueness comes from the definition and the axioms, not from the integer values, since those alone do not fix a continuation.
+5. **Minkowski signature.** Continue only the Euclidean transverse directions. The light-cone components k⁺, k⁻ stay as ordinary integrals, so no Wick rotation is needed.
+
+### To be proved
+
+| ID | Statement | Depends on |
+| --- | --- | --- |
+| P1 | Graphical Ward identity: summed over attachments, A⁺ gluons leaving A and attaching to H equal attachments to an eikonal (Wilson) line | Feynman rules, BRST/Slavnov–Taylor at graph level |
+| P2 | Subtraction identity: with C\_R Γ = T\_R(Γ − Σ\_{R' < R} C\_{R'} Γ), the sum over regions reproduces Γ up to a remainder | Region poset only (pure combinatorics) |
+| P3 | Remainder bound: the remainder in P2 is power suppressed | P2, H4, H5 |
+| P4 | Assembly: after P1, the sum of C\_R terms over all graphs reorganizes into C ⊗ f, with C target-independent and f the MS-bar PDF | P1, P2, H2, H3 |
+| P5 | Main theorem | P3, P4 |
+
+### Main theorem (Lean sketch)
+
+```lean
+theorem dis_factorization
+    (DR : DimReg) (hDR : DR.WilsonAxioms)          -- H1
+    (ren : MSbarScheme DR) (hren : ren.Valid)      -- H2
+    (hLR : LeadingRegions.InclusiveDIS ren)       -- H4
+    (hPC : ApproximatorBounds ren) :              -- H5
+    ∃ C : ℕ → StructFn → Parton → CoeffFn,     -- chosen before the target
+    ∀ (T : TargetSubgraph) (hT : T.CollinearScaling),  -- H3
+    ∀ (n : ℕ) (i : StructFn) (x : Ioo (0:ℝ) 1) (μ : ℝ),
+    ∃ (p : ℝ) (_ : 0 < p) (k : ℕ),
+      (fun Q => F ren T n i x Q
+          - ∑ j ∈ Finset.range (n+1), ∑ a : Parton,
+              conv (C j i a (μ / Q)) (pdf ren T (n - j) a μ) x)
+        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ k)
+```
+
+The sketch uses Mathlib's `Asymptotics.IsBigO` (`=O[atTop]`). `F ren T n i` is the order-n contribution to structure function i, and `pdf ... (n - j)` is the order-(n−j) PDF of the same target. The sum over j is the Cauchy product of the two series. The hypotheses are bundled as structures rather than declared with Lean's `axiom`, so the theorem is visibly conditional and cannot introduce an inconsistency.
+
+## Blueprint outline
+
+The blueprint has nine chapters. Physics assumptions enter only in chapter 4 (renormalization) and chapter 5 (regions), so every other chapter is fully proved in Lean.
+
+&#91;embedded content: blueprint dependency graph · 9 chapters\]
+
+Arrows point from a chapter to the chapters that use it. Each chapter becomes one LaTeX blueprint chapter and one Lean namespace, with every definition and lemma tagged to its Lean name.
+
+1. **Foundations.** Minkowski space and light-cone coordinates; the Dirac algebra in d dimensions with trace rules stated axiomatically (no γ5 is needed for unpolarized photon DIS); SU(3) color factors C\_F, C\_A, T\_F. Builds on Mathlib's `CliffordAlgebra` and Lie algebra libraries.
+2. **Dimensional regularization.** The radial-continuation definition (P0), agreement with Lebesgue integration at integer dimension (P0a), Wilson's axioms (P0b), and vanishing of scaleless integrals (P0c). One-loop master integrals serve as a sanity test.
+3. **Feynman graphs.** Cut graphs, QCD Feynman rules in covariant gauge with ghosts, and Wilson-line vertices. Includes the lemma that each order has finitely many graphs, so all sums are finite.
+4. **Renormalization.** Statements of H1 and H2. Definitions: the MS-bar counterterm as the pole part in ε, and the renormalized PDF. Lemma: renormalized PDFs have the convolution form Z ⊗ f.
+5. **Regions and approximators.** Definitions of a region, the containment order on regions, and the approximator T\_R. Statements of H3, H4 and H5.
+6. **Ward identity.** P1, starting from the one-gluon eikonal identity k̸ = (p̸ + k̸) − p̸ and proceeding by induction on the number of attachments, with ghost terms handled explicitly.
+7. **Subtractions.** Definition of C\_R. P2 is a telescoping identity over the region order (pure combinatorics). P3 is the remainder bound.
+8. **PDFs and coefficient functions.** Definition of C from partonic targets with subtractions; the lemma that C is target-independent; P4, the assembly into C ⊗ f.
+9. **Main theorem.** P5, `dis_factorization`. Corollaries: the one-loop quark coefficient for F2 must match the textbook result (a check on the definitions), and later, independence of μ and DGLAP evolution.
+
+## Lean project architecture
+
+The project is a single Lean 4 package, `DISFact`, pinned to one Mathlib release, with one folder per blueprint chapter and a `leanblueprint` LaTeX source alongside it.
+
+```text
+DISFact/
+  Foundations/   Minkowski, LightCone, Dirac, Color
+  DimReg/        Radial, Continuation, WilsonAxioms, MasterIntegrals
+  Graphs/        Graph, CutGraph, FeynmanRules, WilsonLine
+  Renorm/        Hypotheses, MSbar, PDF
+  Regions/       Region, Approximator, Hypotheses
+  Ward/          Eikonal, WardIdentity
+  Subtraction/   Identity, Remainder
+  Assembly/      Coefficient, Factorize
+  Main.lean      dis_factorization
+blueprint/       LaTeX source, dependency graph, Lean links
+```
+
+**Design choices**
+
+- **Hypotheses are structures, not axioms.** H1–H5 are `structure`s passed as arguments to the main theorem. Continuous integration runs `#print axioms dis_factorization` and fails if anything beyond Lean's three standard axioms appears.
+- **Perturbation theory without convergence.** Every quantity is a sequence indexed by the order n, and products are Cauchy products. The series in α\_s is never summed, so no convergence question arises.
+- **Scalar integrands early.** Contract W^{μν} with the F1 and F2 projectors and take Dirac and color traces before integrating. Regulated integrals then act on ℂ-valued functions, which keeps the dim-reg chapter simple.
+- **Custom graph type.** Mathlib's `SimpleGraph` lacks multi-edges, external legs and self-loops. We define graphs by half-edges and check whether PhysLean's Feynman-diagram structures can be reused.
+- **The dimension is a complex number.** It is d : ℂ throughout, with ε defined by d = 4 − 2ε.
+
+**Mathlib pieces we expect to use**
+
+| Need | Mathlib area |
+| --- | --- |
+| Polar decomposition of volume on ℝⁿ | Measure theory: unit-sphere × radius homeomorphism, `Measure.toSphere` |
+| Unit-sphere area, Γ function | `Complex.Gamma`, volume of balls in inner-product spaces |
+| Meromorphic continuation, identity theorem | Complex analysis: analytic functions, `MeromorphicAt` |
+| Error terms | `Asymptotics.IsBigO`, `Filter.atTop` |
+| Dirac algebra, SU(3) | `CliffordAlgebra`, Lie algebras, matrices |
+| Convolutions on (0, 1\] | Interval integrals, Mellin transform |
+
+The exact Mathlib declaration names change between releases, so we confirm them against the pinned version when the project is set up.
+
+## Open questions and milestones
+
+The most important question for Soper is whether H4 and H5 are stated at the right strength: weak enough to be accepted as standard, and strong enough that P3 follows.
+
+**Questions for Soper**
+
+- [ ] **H4, leading regions.** For inclusive DIS, is "no soft subgraph and no final-state jet pinch after summing cuts" the right statement? Or should we work with the uncut forward Compton amplitude and deform contours there?
+- [ ] **H5, the approximator estimate.** What is the minimal bound on T\_R that makes the nested subtractions work? Are there known gaps in the published argument?
+- [ ] **Regions or OPE?** For DIS specifically, the operator product expansion gives factorization of moments, with Zimmermann's normal products as a rigorous base. Is it worth formalizing that route first, or should we go straight to the region argument that generalizes to Drell–Yan?
+- [ ] **H3, the target subgraph.** Is collinear scaling with support in 0 < ξ ≤ 1 enough, or do we also need analyticity of the target amplitude in k⁻ for contour arguments?
+- [ ] **Gauge choice.** Covariant gauge needs P1 with ghosts. Light-cone gauge removes the A⁺ gluons but brings spurious 1/k⁺ singularities. Which is the better first formalization?
+- [ ] **Dim reg.** Is continuing only the transverse dimensions, as in the radial construction, compatible with every step of Collins's treatment of PDF renormalization?
+
+**Milestones** (in order; each ends with `lake build` passing)
+
+1. **Statement frozen.** Skeleton compiles with `sorry` everywhere except definitions; Soper and you sign off on H1–H5 and the main theorem.
+2. **Dim reg done.** Chapters 1–2 proved with no `sorry`, including P0 and the one-loop master integrals.
+3. **Graphs and Ward identity.** Chapters 3 and 6, including P1 with ghosts.
+4. **Subtractions.** Chapter 7: P2 (combinatorics) and P3 (from H4, H5).
+5. **Main theorem.** Chapters 8–9: P4 and P5 proved, with no `sorry` anywhere, and `#print axioms` clean.
+6. **Sanity checks.** The one-loop quark coefficient for F2 from the Lean definitions matches the textbook MS-bar result; the DGLAP corollary follows.
