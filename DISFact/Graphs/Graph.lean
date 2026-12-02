@@ -191,6 +191,99 @@ structure WellFormed : Prop where
   even : Even G.gPower
   connected : G.Connected
 
+/-- **[G.16a]** A single vertex carries at most the total `g_s` power of the graph. -/
+theorem gPower_kind_le (v : Fin G.nV) : (G.kind v).gPower ≤ G.gPower :=
+  Finset.single_le_sum (f := fun v => (G.kind v).gPower) (fun _ _ => Nat.zero_le _)
+    (Finset.mem_univ v)
+
+/-- **[G.16b]** The number of vertices is at most the number of vertices carrying no power of
+`g_s`, plus the total power of `g_s`. -/
+theorem nV_le_card_zero_add_gPower :
+    G.nV ≤ (Finset.univ.filter fun v => (G.kind v).gPower = 0).card + G.gPower := by
+  classical
+  have h1 := Finset.card_filter_add_card_filter_not
+    (s := (Finset.univ : Finset (Fin G.nV))) (fun v => (G.kind v).gPower = 0)
+  have h2 : (Finset.univ.filter fun v => ¬ (G.kind v).gPower = 0).card ≤ G.gPower := by
+    calc (Finset.univ.filter fun v => ¬ (G.kind v).gPower = 0).card
+        = ∑ v ∈ Finset.univ.filter (fun v => ¬ (G.kind v).gPower = 0), 1 := by simp
+      _ ≤ ∑ v ∈ Finset.univ.filter (fun v => ¬ (G.kind v).gPower = 0), (G.kind v).gPower := by
+          apply Finset.sum_le_sum
+          intro v hv
+          have := (Finset.mem_filter.mp hv).2
+          omega
+      _ ≤ G.gPower := Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+          (fun _ _ _ => Nat.zero_le _)
+  simp only [Finset.card_univ, Fintype.card_fin] at h1
+  omega
+
+end FGraph
+
+/-- **[G.7a]** Every vertex kind other than the target blob has at most four legs. -/
+theorem VertexKind.signature_card_le {nf : ℕ} (k : VertexKind nf) (hk : k ≠ .target) :
+    ∃ sig, k.signature = some sig ∧ Multiset.card sig ≤ 4 := by
+  cases k with
+  | pdfOp a => cases a <;> simp [VertexKind.signature]
+  | target => exact absurd rfl hk
+  | _ => simp [VertexKind.signature]
+
+namespace FGraph
+
+variable {nf : ℕ} (G : FGraph nf)
+
+/-- **[G.16c]** In a well-formed graph each non-target vertex has at most four half-edges. -/
+theorem WellFormed.card_halfEdgesAt_le {G : FGraph nf} (hG : G.WellFormed) (v : Fin G.nV)
+    (hv : G.kind v ≠ .target) : (G.halfEdgesAt v).card ≤ 4 := by
+  obtain ⟨sig, hsig, hcard⟩ := (G.kind v).signature_card_le hv
+  have := congrArg Multiset.card (hG.signature v sig hsig)
+  simp only [Multiset.card_map] at this
+  rw [Finset.card_def, this]
+  exact hcard
+
+/-- **[G.16d]** A well-formed graph has at most eight half-edges per vertex: non-target vertices
+have at most four, and the target's half-edges are paired injectively with non-target ones. -/
+theorem WellFormed.nH_le {G : FGraph nf} (hG : G.WellFormed) : G.nH ≤ 8 * G.nV := by
+  classical
+  set NT : Finset (Fin G.nH) := Finset.univ.filter fun h => G.kind (G.vtx h) ≠ .target
+  set TT : Finset (Fin G.nH) := Finset.univ.filter fun h => ¬ G.kind (G.vtx h) ≠ .target
+  have hsplit : NT.card + TT.card = G.nH := by
+    have := Finset.card_filter_add_card_filter_not
+      (s := (Finset.univ : Finset (Fin G.nH))) (fun h => G.kind (G.vtx h) ≠ .target)
+    simpa only [Finset.card_univ, Fintype.card_fin] using this
+  -- non-target half-edges
+  have hNT : NT.card ≤ 4 * G.nV := by
+    rw [Finset.card_eq_sum_card_fiberwise (f := G.vtx) (t := Finset.univ)
+      (fun _ _ => Finset.mem_univ _)]
+    calc ∑ v, (NT.filter fun h => G.vtx h = v).card ≤ ∑ _v : Fin G.nV, 4 := by
+          apply Finset.sum_le_sum
+          intro v _
+          by_cases hv : G.kind v = .target
+          · have : NT.filter (fun h => G.vtx h = v) = ∅ := by
+              ext h
+              simp only [NT, Finset.mem_filter, Finset.mem_univ, true_and,
+                Finset.notMem_empty, iff_false, not_and]
+              intro h1 h2
+              exact absurd (h2 ▸ hv) h1
+            rw [this]; simp
+          · calc (NT.filter fun h => G.vtx h = v).card ≤ (G.halfEdgesAt v).card := by
+                  apply Finset.card_le_card
+                  intro h hh
+                  simp only [NT, Finset.mem_filter, Finset.mem_univ, true_and] at hh
+                  simp [halfEdgesAt, hh.2]
+              _ ≤ 4 := hG.card_halfEdgesAt_le v hv
+      _ = 4 * G.nV := by simp [mul_comm]
+  -- target half-edges inject into non-target ones via `pair`
+  have hTT : TT.card ≤ NT.card := by
+    apply Finset.card_le_card_of_injOn G.pair
+    · intro h hh
+      simp only [TT, Finset.coe_filter, Finset.mem_univ, true_and, not_not,
+        Set.mem_ofPred_eq] at hh
+      simp only [NT, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq]
+      exact hG.no_target_selfloop h hh
+    · intro a _ b _ hab
+      have := congrArg G.pair hab
+      rwa [G.pair_invol, G.pair_invol] at this
+  omega
+
 end FGraph
 
 end DISFact

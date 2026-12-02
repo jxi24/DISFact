@@ -74,8 +74,8 @@ def A (R : Region Γ) : Finset (Fin Γ.g.nV) := R.1
 instance : PartialOrder (Region Γ) :=
   PartialOrder.lift (fun R => OrderDual.toDual R.1) fun _ _ h => Subtype.ext h
 
-/-- **[RG.9] (TODO)** Unfolding the region order. -/
-theorem le_iff (R R' : Region Γ) : R ≤ R' ↔ R'.A ⊆ R.A := by sorry
+/-- **[RG.9]** Unfolding the region order. -/
+theorem le_iff (R R' : Region Γ) : R ≤ R' ↔ R'.A ⊆ R.A := Iff.rfl
 
 /-- **[RG.10]** Finitely many regions. -/
 noncomputable instance : Fintype (Region Γ) := by unfold Region; exact Fintype.ofFinite _
