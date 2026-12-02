@@ -71,35 +71,35 @@ theorem sum_isBigO_powerScale {α : Type*} {m : ℝ} (hm : 0 < m) (s : Finset α
 /-- **[P3.e] Remainder bound for one graph** (multi-scale H4/H5, decision Q-RG17/D4 option 1,
 2026-12-02): for a DIS graph with `gPower ≤ 2`, a.e. `|r| ≤ K σ · accuracyWeight · E`, and H4
 integrates this against `cutMeasure Γ`. -/
-theorem remainder_isBigO_of_graph (ren : MSbarScheme th D) (hLR : LeadingRegions.InclusiveDIS ren)
-    (hPC : ApproximatorBounds ren hLR) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+theorem remainder_isBigO_of_graph (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (hLR : LeadingRegions.InclusiveDIS ren T) (hPC : ApproximatorBounds ren T hLR)
     {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr)
     (Γ : CutGraph th.nf) (hΓ : Γ ∈ disGraphs th.nf k) :
     ∃ p > (0 : ℝ), ∃ N : ℕ,
       (fun Q => ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ ∂cutMeasure Γ)
         =O[atTop] powerScale T.m p N := by
   classical
-  obtain ⟨hint, p, hp, N, hO⟩ := hLR.envelope_bound T hT k hk i x μr hμr Γ hΓ
+  obtain ⟨hint, p, hp, N, hO⟩ := hLR.envelope_bound k hk i x μr hμr Γ hΓ
   refine ⟨p, hp, N, ?_⟩
-  have hcol := hPC.collinear T hT k hk i x μr hμr Γ hΓ
-  have hhard := hPC.hard T hT k hk i x μr hμr Γ hΓ
+  have hcol := hPC.collinear k hk i x μr hμr Γ hΓ
+  have hhard := hPC.hard k hk i x μr hμr Γ hΓ
   simp only [collinearSubtracted, maximalTerms, regionTerm] at hcol
   exact Subtraction.remainder_isBigO_abstract (cutMeasure Γ)
     (fun Q R' => (approx T Γ R' x Q).toAddMonoidHom) (fun Q => disIntegrand th ren.ct T Γ i x Q μr)
-    (collinearScale T Γ) (hLR.envelope T i x μr Γ) T.m hLR.a hLR.b _
-    (hLR.envelope_nonneg T i x μr Γ) hint hO hcol hhard
+    (collinearScale T Γ) (hLR.envelope i x μr Γ) T.m hLR.a hLR.b _
+    (hLR.envelope_nonneg i x μr Γ) hint hO hcol hhard
 
 /-- **[P3] Remainder bound** (one loop; decisions Q-D1, Q-D6 and Q-RG17/D4 option 1, 2026-12-02):
 summed over the DIS cut graphs with `gPower = k ≤ 2`, the integral of the remainder against the
 cut measure is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`. -/
-theorem remainder_bound (ren : MSbarScheme th D) (hLR : LeadingRegions.InclusiveDIS ren)
-    (hPC : ApproximatorBounds ren hLR) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+theorem remainder_bound (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (hLR : LeadingRegions.InclusiveDIS ren T) (hPC : ApproximatorBounds ren T hLR)
     {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∃ p > (0 : ℝ), ∃ N : ℕ,
       (fun Q => ∑ Γ ∈ disGraphs th.nf k,
           ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ ∂cutMeasure Γ)
         =O[atTop] powerScale T.m p N :=
   sum_isBigO_powerScale T.m_pos _ _ fun Γ hΓ =>
-    remainder_isBigO_of_graph ren hLR hPC T hT hk i x hμr Γ hΓ
+    remainder_isBigO_of_graph ren T hLR hPC hk i x hμr Γ hΓ
 
 end DISFact

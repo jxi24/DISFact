@@ -192,9 +192,11 @@ Soper (Q11): perturbative power-law tails at large `k_T` must sit in the explici
 blob. `dis_finite`/`pdf_finite` moved out of `Valid` into the per-target hypothesis [H1.fin]
 `MSbarScheme.FiniteFor T`, which the main theorems (and R.13, R.15, P4) now take next to H3.
 
-*Remaining, related:* H4 `envelope_bound` and H5 still quantify over every H3 target, so a target
-violating them would still falsify H4/H5 for everyone. With the strengthened H3 this is less likely,
-but the same per-target restructuring could be applied there (not done; needs a decision).
+*H4/H5 per target (project lead, 2026-12-02):* `LeadingRegions.InclusiveDIS ren T` and
+`ApproximatorBounds ren T hLR` are now stated for one target (exponents `a, b` and the envelope may
+depend on `T`) and bound in the main theorems after `T`, next to H3 and `FiniteFor`; `C` is still
+chosen before `T`. P3 (`remainder_isBigO_of_graph`, `remainder_bound`) takes them per target and no
+longer needs H3. No hypothesis now quantifies over all targets.
 
 *Checked in Lean (2026-12-02):* [H3.1] `exists_collinearScaling_nontrivial` is proved with the witness
 [H3.1.d1] `gaussTarget` (`P⁺ = m = 1`, amplitude `∏ⱼ exp(−(|kⱼ⁻|P⁺ + kⱼ_T²)/m²)` times the indicator of

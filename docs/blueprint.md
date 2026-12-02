@@ -68,8 +68,8 @@ The Lean theorem says there exist target-independent coefficient functions such 
 | H1 | A dim-reg functional exists obeying Wilson's axioms, and graph integrals with UV counterterms are finite at ε → 0 (finiteness assumed per target, `ren.FiniteFor T`, decision 2026-12-02) | Wilson 1973; Collins 1984 | Construct by radial continuation (below); assume only finiteness after counterterms |
 | H2 | MS-bar renormalization of QCD and of the PDF operator: counterterms exist and are local, and the renormalized operator is multiplicatively renormalizable in the convolution sense | Collins 1984; BPHZ/Zimmermann | Assume; check combinatorics against the forest formula |
 | H3 | Target subgraph T has collinear scaling: its legs carry momenta with k⁻, k\_T suppressed relative to k⁺, with support 0 < k⁺/P⁺ ≤ 1 for the total left plus momentum and \|k⁺\| ≤ P⁺ for every leg; momentum is conserved across the cut (decision 2026-12-02: momentum conservation in the hadron's infinite-momentum frame); the amplitude falls off faster than any power of the leg virtualities in units of m (decision 2026-12-02, chosen to carry over to pp) | Collins 2011, target-jet properties | Assume |
-| H4 | Leading regions and power counting: an envelope E ≥ 0 for each graph such that ∫ min((λ\*/Q)^a, (m/λ\*)^b) E dμ\_cut is power suppressed. Here λ\* is the collinear scale, the smallest radial variable λ\_R over the non-maximal regions R (or Q if there are none). Stated through one loop (k ≤ 2) | Libby–Sterman 1978; Collins 2011 §10.7 | Assume; this is the main analytic input |
-| H5 | Approximator accuracy relative to E, almost everywhere: (collinear) once the non-maximal regions are subtracted, the integrand is ≤ C (λ\*/Q)^a E, and so are the maximal-region terms; (hard) the remainder is ≤ C (m/λ\*)^b E; the integrand and remainder are integrable. Stated through one loop. This replaces the single-scale version, because one-loop region posets need not be chains | Collins 2011 §§10.1, 10.7 | Assume; all-order form open (Q10) |
+| H4 | Leading regions and power counting: an envelope E ≥ 0 for each graph such that ∫ min((λ\*/Q)^a, (m/λ\*)^b) E dμ\_cut is power suppressed. Here λ\* is the collinear scale, the smallest radial variable λ\_R over the non-maximal regions R (or Q if there are none). Stated through one loop (k ≤ 2) Stated per target and assumed for each target obeying H3 (decision 2026-12-02) | Libby–Sterman 1978; Collins 2011 §10.7 | Assume; this is the main analytic input |
+| H5 | Approximator accuracy relative to E, almost everywhere: (collinear) once the non-maximal regions are subtracted, the integrand is ≤ C (λ\*/Q)^a E, and so are the maximal-region terms; (hard) the remainder is ≤ C (m/λ\*)^b E; the integrand and remainder are integrable. Stated through one loop. This replaces the single-scale version, because one-loop region posets need not be chains. Stated per target (decision 2026-12-02) | Collins 2011 §§10.1, 10.7 | Assume; all-order form open (Q10) |
 
 ### Dimensional regularization by radial continuation
 
@@ -101,13 +101,13 @@ H1's functional is built, not assumed: write the integral in spherical coordinat
 ```lean
 theorem dis_factorization
     (DR : DimReg) (hDR : DR.WilsonAxioms)          -- H1
-    (ren : MSbarScheme DR) (hren : ren.Valid)      -- H2
-    (hLR : LeadingRegions.InclusiveDIS ren)       -- H4
-    (hPC : ApproximatorBounds ren hLR) :          -- H5
+    (ren : MSbarScheme DR) (hren : ren.Valid) :    -- H2
     ∃ C : ℕ → StructFn → Parton → ℝ → ℝ → CoeffFn,   -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧
     ∀ (T : TargetSubgraph) (hT : T.CollinearScaling)   -- H3
-      (hfin : ren.FiniteFor T),                        -- H1 finiteness, per target
+      (hfin : ren.FiniteFor T)                         -- H1 finiteness, per target
+      (hLR : LeadingRegions.InclusiveDIS ren T)        -- H4, per target
+      (hPC : ApproximatorBounds ren T hLR),            -- H5, per target
     ∀ (k : ℕ) (i : StructFn) (x : Ioo (0:ℝ) 1) (μr μf : ℝ), 0 < μr → 0 < μf →
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
       (fun Q => F ren T k i x Q μr
