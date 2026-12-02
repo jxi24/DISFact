@@ -12,6 +12,10 @@ onto the plus direction (`k ↦ (k⁺, 0, 0_T)`, [F1.14]), projects the spinor s
 
 **TODO-def.** `approx` and `regionScale` act on the integrands of [G.35] (conventions:
 `NOTES/questions.md` Q5, Q9, Q13; one-loop answers provisional).
+
+**Scales** (multi-scale H4/H5, decision Q-RG17/D4 option 1, 2026-12-02): each region `R` has its
+own radial variable `λ_R` ([RG.12]); the collinear scale of the graph is
+`λ* = min_{R not maximal} λ_R`, or `Q` if every region is maximal or there is none ([RG.12a]).
 -/
 
 namespace DISFact
@@ -24,13 +28,24 @@ noncomputable def approx (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region 
     Integrand Γ →ₗ[ℂ] Integrand Γ :=
   sorry
 
-/-- **[RG.12] TODO-def. Region scale** `λ(ℓ)` (one loop, `NOTES/questions.md` Q13 provisional):
-`λ = √(|k⁻| P⁺ + k_T²)` of the collinear loop line of `Γ` (zero for graphs without a QCD loop
-line, where it is the scale of the target legs). The collinear approximator is accurate for
-`λ ≪ Q`, the hard approximator for `λ ≫ m`. Replaces the region neighborhoods `U_R(κ)` of the
-earlier draft, which is exact for a total order of regions. -/
-noncomputable def regionScale (T : TargetSubgraph nf) (Γ : CutGraph nf) : LoopMomenta Γ → ℝ :=
+/-- **[RG.12] TODO-def. Region scale** `λ_R(ℓ)`, one per region (decision Q-RG17/D4 option 1,
+2026-12-02; `NOTES/design-qd.md` appendix): the maximum of `√(|k⁻| P⁺ + k_T²)` over the
+propagators of `Γ` with an end in `A(R)`, target legs excluded (H3 controls them), and `0` if
+there are no such propagators. Since `A(R) ⊇ A(R')` for `R ≤ R'`, `λ_R ≥ λ_{R'}`; a maximal
+region whose `A` is only the target has `λ = 0` (Collins's all-hard region). -/
+noncomputable def regionScale (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) :
+    LoopMomenta Γ → ℝ :=
   sorry
+
+/-- **[RG.12a] Collinear scale** `λ*(ℓ)` of a graph (decision Q-RG17/D4 option 1, 2026-12-02):
+the minimum of `λ_R(ℓ)` over the regions `R` that are not maximal, or `Q` if every region is
+maximal or there is no region. -/
+noncomputable def collinearScale (T : TargetSubgraph nf) (Γ : CutGraph nf) (Q : ℝ)
+    (ℓ : LoopMomenta Γ) : ℝ :=
+  open Classical in
+  if h : (Finset.univ.filter fun R : Region Γ => ¬ IsMax R).Nonempty then
+    (Finset.univ.filter fun R : Region Γ => ¬ IsMax R).inf' h fun R => regionScale T Γ R ℓ
+  else Q
 
 /-- **[RG.13] Subtraction terms of a DIS cut graph:** `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)` applied
 to the integrand of `Γ` ([P2.d1] specialized to the region poset of `Γ`). -/
@@ -53,5 +68,34 @@ noncomputable def regionRemainder (th : QCDTheory) (ct : CounterTerms th.nf)
     Integrand Γ :=
   Subtraction.remainder (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
     (disIntegrand th ct T Γ i x Q μr)
+
+/-- **[RG.15a] Collinear-subtracted integrand** `Γ − ∑_{R not maximal} C_R Γ` (multi-scale H5,
+decision Q-RG17/D4 option 1, 2026-12-02). -/
+noncomputable def collinearSubtracted (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
+    Integrand Γ :=
+  open Classical in
+  disIntegrand th ct T Γ i x Q μr -
+    ∑ R ∈ Finset.univ.filter (fun R : Region Γ => ¬ IsMax R), regionTerm th ct T Γ i x Q μr R
+
+/-- **[RG.15b] Maximal-region terms** `∑_{R maximal} C_R Γ` (multi-scale H5, decision
+Q-RG17/D4 option 1, 2026-12-02). -/
+noncomputable def maximalTerms (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
+    Integrand Γ :=
+  open Classical in
+  ∑ R ∈ Finset.univ.filter (fun R : Region Γ => IsMax R), regionTerm th ct T Γ i x Q μr R
+
+/-- **[RG.15c]** The remainder is the collinear-subtracted integrand minus the maximal-region
+terms. -/
+theorem regionRemainder_eq_sub (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
+    regionRemainder th ct T Γ i x Q μr =
+      collinearSubtracted th ct T Γ i x Q μr - maximalTerms th ct T Γ i x Q μr := by
+  classical
+  rw [regionRemainder, Subtraction.remainder, collinearSubtracted, maximalTerms,
+    ← Finset.sum_filter_add_sum_filter_not Finset.univ (fun R : Region Γ => IsMax R)]
+  simp only [regionTerm]
+  abel
 
 end DISFact

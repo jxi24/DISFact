@@ -13,7 +13,9 @@ standard inputs.
 > **Status (December 2026): work in progress.**
 > - All statements are written and `lake build` passes.
 > - The algebraic core is proved: the subtraction identity for an arbitrary finite poset of
->   regions, the light-cone kinematics, the convolution algebra, and finiteness of the graph sets.
+>   regions, the **remainder bound (P3) from the one-loop hypotheses H4/H5**, radial dimensional
+>   regularization and the one-propagator master integrals, Dirac traces, SU(N) Casimirs, abelian
+>   Ward identities, light-cone kinematics and the convolution algebra.
 > - The current proof target is the **one-loop milestone** (`dis_factorization_oneLoop`, Feynman
 >   gauge). The main theorem itself still depends on `sorry`.
 > - See [`PROGRESS.md`](PROGRESS.md) for the item-by-item status.
@@ -53,7 +55,10 @@ Here:
 - `f_a` is the MS-bar renormalized parton density at factorization scale `μ_f`, expanded in
   `α_s(μ_r)`;
 - `⊗` is the Mellin convolution `∫_x^1 dξ/ξ`;
-- the sum over `j` is the Cauchy product of the perturbative expansions.
+- the sum over `j` is the Cauchy product of the perturbative expansions. `F` and `f` are expanded
+  in powers `k` of `g_s/(4π) = √a_s`, so graphs with an odd number of extra gluons from the target
+  are included. `C^(j)` is the coefficient of `a_s^j`, and the order-`k` sum is
+  `Σ_{j ≤ k/2} C^(j) ⊗ f^[k−2j]`.
 
 The coefficient functions are distributions in `z`: a δ(1−z) part, plus-distributions, and a
 regular part.
@@ -143,33 +148,41 @@ Every declaration has a docstring that starts with its blueprint ID in bold, e.g
 ## Status and roadmap
 
 As of this writing, `PROGRESS.md` tracks:
-- **64 theorems proved** and **53 stated with `sorry`**;
-- **124 complete definitions** and **10 definitions with a `sorry` body** (Feynman-rule values,
-  approximators, the cut measure and similar). These are marked **TODO-def**.
+- **216 theorems and lemmas proved**, and **13 stated with `sorry`**;
+- **142 complete definitions**, and **11 definitions with a `sorry` body** (marked **TODO-def**):
+  the Feynman-rule graph values, the integrand, the cut measure, the approximators, the region
+  scales, the coefficient functions and the coupling re-expansion.
 
 Done so far:
-- **Subtraction identity** (Collins §10.1), proved for an arbitrary finite poset of regions with
-  additive approximators:
-  - unfolding of the recursion;
-  - the local form of the remainder at each region;
-  - the chain (forest) expansion;
-  - the product form on a chain;
-  - exactness.
-- **Graph combinatorics**:
+- **Subtraction method** (Collins §10.1, §10.7):
+  - the subtraction identity for an arbitrary finite poset of regions with additive approximators
+    (recursion, local form, chain expansion, product form, exactness);
+  - the **remainder bound P3** from the multi-scale one-loop H4/H5.
+- **Graph combinatorics:**
   - finitely many DIS and PDF cut graphs at each order;
-  - explicit handbag and one-loop real-emission graphs, proved to belong to the graph sets, which
-    shows the definitions are not vacuous.
-- **Foundations**: light-cone kinematics, Minkowski identities, trivial convolutions,
-  coefficient-function regularity lemmas.
+  - explicit handbag, one-loop real-emission and "cat's ears" graphs, with their regions computed
+    in Lean. These show the definitions are not vacuous and that each graph is counted once.
+- **Dimensional regularization:**
+  - the radial construction and its analytic continuation;
+  - the propagator closed form for every exponent;
+  - scaleless integrals vanish (from Wilson's axioms);
+  - massive and massless tadpoles.
+- **Algebra:**
+  - Dirac traces, with an explicit 4×4 model;
+  - SU(N) Casimirs `C_F`, `C_A` and existence of generators, for every N ≥ 2;
+  - abelian Ward identities for one and two gluons;
+  - MS-bar pole parts (existence and uniqueness).
+- **Foundations:** light-cone kinematics, Minkowski identities, the convolution algebra.
 
 Next steps:
-1. Finish the statement revision now in progress:
-   - orders counted in powers of `g_s/(4π)`;
-   - an explicit on-shell cut measure;
-   - multi-scale H4/H5;
-   - double-counting fixes.
-2. Prove the remainder bound P3 from H4/H5.
-3. Fill in the one-loop Feynman-rule definitions and prove the Ward identity for one gluon.
+1. Dimensional regularization following Peskin & Schroeder App. A.3–A.4 (in progress):
+   - separate UV/IR continuation, so scaleless integrals cancel as 1/ε_IR − 1/ε_UV;
+   - Wilson's axioms;
+   - Feynman parameters and the remaining master formulas;
+   - d-dimensional numerator algebra.
+2. Fill in the one-loop Feynman-rule definitions (graph values, integrand, cut measure,
+   approximators). Prove the Ward identity for one gluon.
+3. The renormalized-PDF limit (R.13/R.14) and assembly into C ⊗ f (R.15, P4).
 4. Assemble `dis_factorization_oneLoop`.
 5. All-order H4/H5 and the QCD Ward/BRST argument (Collins §11.3).
 

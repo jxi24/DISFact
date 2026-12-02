@@ -8,7 +8,7 @@ Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with 
 pending a convention decision (`NOTES/questions.md`); **sorry** = statement stated, proof TODO
 (every `sorry` theorem below is TODO); **proved** = no `sorry`.
 
-Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (n ≤ 1, Feynman gauge) →
+Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge; orders in powers of g_s/(4π)) →
 **P5.F** `dis_factorization_feynmanGauge` (all n; needs B1/Q10 and B5/Q18) → **P5**
 `dis_factorization` (general ξ).
 
@@ -38,39 +38,131 @@ expected).
 | P0 | `DISFact.DR.radialDR` | `DISFact/DimReg/Continuation.lean` | def | def | Radial continuation |
 | P0.d12 | `DISFact.DR.RadialAdmissible.exponents` | `DISFact/DimReg/Continuation.lean` | def | def |  |
 | P0.d13 | `DISFact.DR.RadialAdmissible.poles` | `DISFact/DimReg/Continuation.lean` | def | def |  |
-| P0.3 | `DISFact.DR.radialDR_eq_radialIntegral` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) Agreement with the convergent integral |
-| P0.4 | `DISFact.DR.radialDR_indep_split` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) Independence of the split point |
-| P0.5 | `DISFact.DR.radialDR_indep_expansion` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) Independence of the expansions |
-| P0.6 | `DISFact.DR.analyticAt_radialDR` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) Analyticity off the poles |
-| P0.7 | `DISFact.DR.meromorphicOn_radialDR` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) Meromorphy |
-| P0c.1 | `DISFact.DR.scaleless_ir_bound` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) |
-| P0c.2 | `DISFact.DR.scaleless_uv_bound` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) |
-| P0c.3 | `DISFact.DR.continuousOn_rpow_complex` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) |
+| P0.d4a | `DISFact.DR.continuousOn_powerSum` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.c2 | `DISFact.DR.continuousOn_remainder` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.c3 | `DISFact.DR.cpow_mul_const_isBigO` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.c4 | `DISFact.DR.integrableAtFilter_ir` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.c5 | `DISFact.DR.integrableAtFilter_uv` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.c6 | `DISFact.DR.intervalIntegrable_ir` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.c7 | `DISFact.DR.integrableOn_uv` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.c8 | `DISFact.DR.integral_powerSum` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.u1 | `DISFact.DR.cpow_isBigO_nhdsGT_zero` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.u2 | `DISFact.DR.ofReal_mul_cpow` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.u3 | `DISFact.DR.exists_separating_scale` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.u4 | `DISFact.DR.cpowSum_isBigO_nhdsGT_zero` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Uniqueness of power asymptotics at `0⁺` |
+| P0.u5 | `DISFact.DR.cpowSum_unique` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Uniqueness of power sums, abstract form |
+| P0.u6 | `DISFact.DR.cpowSum_integrable_zero` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.u7 | `DISFact.DR.cpowSum_integrable_atTop_zero` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g1 | `DISFact.DR.coefOf` | `DISFact/DimReg/Continuation.lean` | def | def |  |
+| P0.g2 | `DISFact.DR.sum_map_eq_sum_coefOf` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g3 | `DISFact.DR.powerSum_eq_sum_coefOf` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g4 | `DISFact.DR.powerSumIntegral_eq_sum_coefOf` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g5 | `DISFact.DR.integral_cpow_term` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g6 | `DISFact.DR.cpow_isBigO_of_le` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g7 | `DISFact.DR.coefOf_eq_zero_of_isBigO` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g8a | `DISFact.DR.cpow_mul_powerSum_eq` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g8b | `DISFact.DR.integral_powerSum_ir_of_coef` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g8 | `DISFact.DR.integral_powerSum_ir` | `DISFact/DimReg/Continuation.lean` | theorem | proved | IR integral of a small power sum |
+| P0.g8c | `DISFact.DR.coefOf_eq_zero_of_integrable` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g9 | `DISFact.DR.negExp` | `DISFact/DimReg/Continuation.lean` | def | def |  |
+| P0.g10 | `DISFact.DR.coefOf_negExp` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g11 | `DISFact.DR.powerSum_negExp` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g12 | `DISFact.DR.coefOf_eq_zero_of_isBigO_atTop` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g13 | `DISFact.DR.integral_Ioi_cpow_term` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g14a | `DISFact.DR.integral_powerSum_uv_of_coef` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g14 | `DISFact.DR.integral_powerSum_uv` | `DISFact/DimReg/Continuation.lean` | theorem | proved | UV integral of a small power sum |
+| P0.g14b | `DISFact.DR.coefOf_eq_zero_of_integrableOn_Ioi` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g15 | `DISFact.DR.diffTerms` | `DISFact/DimReg/Continuation.lean` | def | def |  |
+| P0.g15a | `DISFact.DR.list_sum_map_neg` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g16 | `DISFact.DR.powerSum_diffTerms` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g17 | `DISFact.DR.powerSumIntegral_diffTerms` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g18 | `DISFact.DR.rpow_isBigO_nhdsGT_of_le` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.g19 | `DISFact.DR.rpow_neg_isBigO_atTop_of_le` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.d11a | `DISFact.DR.abs_re_lt_cutoffOrder` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.3 | `DISFact.DR.radialDR_eq_radialIntegral` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Agreement with the convergent integral |
+| P0.4a | `DISFact.DR.RadialAdmissible.order_bounds` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.4b | `DISFact.DR.RadialAdmissible.ne_of_not_mem_poles` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.4c | `DISFact.DR.intervalIntegrable_remainder` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.4d | `DISFact.DR.intervalIntegrable_powerSum` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.4 | `DISFact.DR.radialDR_indep_split` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Independence of the split point |
+| P0.5a | `DISFact.DR.irPart_indep` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.5b | `DISFact.DR.uvPart_indep` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.5 | `DISFact.DR.radialDR_indep_expansion` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Independence of the expansions |
+| P0.5c | `DISFact.DR.radialDR_indep_expansion'` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.5d | `DISFact.DR.RadialAdmissible.congr` | `DISFact/DimReg/Continuation.lean` | def | def |  |
+| P0.5e | `DISFact.DR.radialDR_congr` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.5f | `DISFact.DR.radialDR_eq_of_eqOn` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.5g | `DISFact.DR.RadialAdmissible.addSmul` | `DISFact/DimReg/Continuation.lean` | def | def |  |
+| P0.5l | `DISFact.DR.radialDR_addSmul` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Linearity of the continuation |
+| P0.6a | `DISFact.DR.locallyIntegrableOn_indicator` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6b | `DISFact.DR.analyticAt_irIntegral` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6c | `DISFact.DR.analyticAt_uvIntegral` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6d0 | `DISFact.DR.powerSumIntegral_cons_fun` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6d1 | `DISFact.DR.analyticAt_cpow_term` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6d2 | `DISFact.DR.powerSumIntegral_nil_fun` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6d | `DISFact.DR.analyticAt_powerSumIntegral` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6e | `DISFact.DR.meromorphicAt_powerSumIntegral` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6f | `DISFact.DR.radialDR_eventuallyEq` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.6 | `DISFact.DR.analyticAt_radialDR` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Analyticity off the poles |
+| P0.7 | `DISFact.DR.meromorphicOn_radialDR` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Meromorphy |
+| P0c.1 | `DISFact.DR.scaleless_ir_bound` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0c.2 | `DISFact.DR.scaleless_uv_bound` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0c.3 | `DISFact.DR.continuousOn_rpow_complex` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
 | P0c.d1 | `DISFact.DR.scalelessAdmissible` | `DISFact/DimReg/Continuation.lean` | def | def | Admissibility data of the scaleless integrand `r^α` |
-| P0c | `DISFact.DR.radialDR_scaleless` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) Scaleless integrals vanish |
+| P0c | `DISFact.DR.radialDR_scaleless` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Scaleless integrals vanish |
 | P0.d14 | `DISFact.DR.binomC` | `DISFact/DimReg/Continuation.lean` | def | def | Generalized binomial coefficient |
 | P0.d15 | `DISFact.DR.propagatorIRTerms` | `DISFact/DimReg/Continuation.lean` | def | def |  |
 | P0.d16 | `DISFact.DR.propagatorUVTerms` | `DISFact/DimReg/Continuation.lean` | def | def |  |
 | P0.d17 | `DISFact.DR.propagatorIRCount` | `DISFact/DimReg/Continuation.lean` | def | def |  |
 | P0.d18 | `DISFact.DR.propagatorUVCount` | `DISFact/DimReg/Continuation.lean` | def | def |  |
-| P0.8 | `DISFact.DR.propagator_ir_bound` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) |
-| P0.9 | `DISFact.DR.propagator_uv_bound` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) |
-| P0.10 | `DISFact.DR.continuousOn_propagatorRadial` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) |
-| P0.11 | `DISFact.DR.propagatorIRCount_order` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) |
-| P0.12 | `DISFact.DR.propagatorUVCount_order` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) |
+| P0.8a | `DISFact.DR.binomC_eq_choose` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.8b | `DISFact.DR.binom_remainder` | `DISFact/DimReg/Continuation.lean` | theorem | proved | Binomial remainder |
+| P0.8c | `DISFact.DR.powerSum_range` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.8d | `DISFact.DR.sq_cpow_ofReal` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.8e | `DISFact.DR.propagator_ir_pointwise` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.8 | `DISFact.DR.propagator_ir_bound` | `DISFact/DimReg/Continuation.lean` | theorem | proved | IR remainder bound |
+| P0.9a | `DISFact.DR.propagator_uv_pointwise` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.9 | `DISFact.DR.propagator_uv_bound` | `DISFact/DimReg/Continuation.lean` | theorem | proved | UV remainder bound |
+| P0.10 | `DISFact.DR.continuousOn_propagatorRadial` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.11 | `DISFact.DR.propagatorIRCount_order` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.12 | `DISFact.DR.propagatorUVCount_order` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
 | P0.d19 | `DISFact.DR.propagatorAdmissible` | `DISFact/DimReg/Continuation.lean` | def | def | Admissibility data of `r^a (r² + M²)^{−b}` |
-| P0.13 | `DISFact.DR.radialDR_propagator` | `DISFact/DimReg/Continuation.lean` | theorem | sorry | (TODO) The continuation of the propagator class is the closed form |
-| P0.M1 | `DISFact.DR.tadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | sorry | (TODO) Massive tadpole |
+| P0.13a | `DISFact.DR.propagatorPoles` | `DISFact/DimReg/Continuation.lean` | def | def |  |
+| P0.13b | `DISFact.DR.isClosed_propagatorPoles` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13c | `DISFact.DR.countable_propagatorPoles` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13d | `DISFact.DR.poles_propagatorAdmissible_subset` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13e | `DISFact.DR.analyticAt_Gamma_comp` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13f | `DISFact.DR.analyticAt_propagatorClosedForm` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13g | `DISFact.DR.radialDR_propagator_of_re_pos` | `DISFact/DimReg/Continuation.lean` | theorem | proved | P0.13 for `Re b > 0` |
+| P0.13h | `DISFact.DR.propagatorRadial_recursion` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13i | `DISFact.DR.propagatorClosedForm_recursion` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13j | `DISFact.DR.radialDR_propagator_recursion` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13k | `DISFact.DR.radialDR_propagator_aux` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
+| P0.13 | `DISFact.DR.radialDR_propagator` | `DISFact/DimReg/Continuation.lean` | theorem | proved | The continuation of the propagator class is the closed form |
+| P0.M0a | `DISFact.DR.volume_real_univ_fin_zero` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
+| P0.M0b | `DISFact.DR.analyticAt_sphereArea` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
+| P0.M0c | `DISFact.DR.gamma_ne_zero_codiscrete` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
+| P0.M1 | `DISFact.DR.tadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Massive tadpole |
 | P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | sorry | (TODO) Massless bubble |
-| P0.M3 | `DISFact.DR.masslessTadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | sorry | (TODO) Massless tadpole vanishes |
+| P0.M3 | `DISFact.DR.masslessTadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Massless tadpole vanishes |
 | P0.d1 | `DISFact.DR.sphereArea` | `DISFact/DimReg/Radial.lean` | def | def | Area of the unit sphere in complex dimension `s` |
 | P0.d2 | `DISFact.DR.radialIntegral` | `DISFact/DimReg/Radial.lean` | def | def | Radial integral |
 | P0.d3 | `DISFact.DR.propagatorClosedForm` | `DISFact/DimReg/Radial.lean` | def | def | Closed form of the propagator radial integral |
-| P0.1 | `DISFact.DR.integrableOn_propagator` | `DISFact/DimReg/Radial.lean` | theorem | sorry | (TODO) Convergence of the propagator radial integral |
-| P0.2 | `DISFact.DR.radialIntegral_propagator` | `DISFact/DimReg/Radial.lean` | theorem | sorry | (TODO) Closed form of the propagator radial integral |
-| P0a.1 | `DISFact.DR.sphereArea_natCast` | `DISFact/DimReg/Radial.lean` | theorem | sorry | (TODO) Sphere area at integer dimension |
-| P0a.2 | `DISFact.DR.integral_fun_norm_eq` | `DISFact/DimReg/Radial.lean` | theorem | sorry | (TODO) Polar decomposition |
-| P0a.3 | `DISFact.DR.integral_propagator_euclidean` | `DISFact/DimReg/Radial.lean` | theorem | sorry | (TODO) The Euclidean propagator integral at integer dimension |
+| P0.2a | `DISFact.DR.image_div_one_sub` | `DISFact/DimReg/Radial.lean` | theorem | proved |  |
+| P0.2a | `DISFact.DR.hasDerivWithinAt_div_one_sub` | `DISFact/DimReg/Radial.lean` | theorem | proved |  |
+| P0.2a | `DISFact.DR.injOn_div_one_sub` | `DISFact/DimReg/Radial.lean` | theorem | proved |  |
+| P0.2a | `DISFact.DR.beta_pointwise` | `DISFact/DimReg/Radial.lean` | theorem | proved |  |
+| P0.2a | `DISFact.DR.beta_Ioi` | `DISFact/DimReg/Radial.lean` | theorem | proved | Beta integral on the half-line |
+| P0.2b | `DISFact.DR.unit_pointwise` | `DISFact/DimReg/Radial.lean` | theorem | proved |  |
+| P0.2b | `DISFact.DR.unit_radial` | `DISFact/DimReg/Radial.lean` | theorem | proved | Unit-mass radial integral |
+| P0.2c | `DISFact.DR.scale_pointwise` | `DISFact/DimReg/Radial.lean` | theorem | proved |  |
+| P0.2c | `DISFact.DR.radial_core` | `DISFact/DimReg/Radial.lean` | theorem | proved | Propagator radial integral, `a = 0` |
+| P0.2d | `DISFact.DR.propagator_pointwise` | `DISFact/DimReg/Radial.lean` | theorem | proved |  |
+| P0.1 | `DISFact.DR.integrableOn_propagator` | `DISFact/DimReg/Radial.lean` | theorem | proved | Convergence of the propagator radial integral |
+| P0.2 | `DISFact.DR.radialIntegral_propagator` | `DISFact/DimReg/Radial.lean` | theorem | proved | Closed form of the propagator radial integral |
+| P0a.1 | `DISFact.DR.sphereArea_natCast` | `DISFact/DimReg/Radial.lean` | theorem | proved | Sphere area at integer dimension |
+| P0a.2 | `DISFact.DR.integral_fun_norm_eq` | `DISFact/DimReg/Radial.lean` | theorem | proved | Polar decomposition |
+| P0a.3 | `DISFact.DR.integral_propagator_euclidean` | `DISFact/DimReg/Radial.lean` | theorem | proved | The Euclidean propagator integral at integer dimension |
 | H1.d1 | `DISFact.DRIntegrand` | `DISFact/DimReg/WilsonAxioms.lean` | abbrev | def | Integrand of one regulated integration |
 | H1.d2 | `DISFact.DimReg` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | A dimensional-regularization functional |
 | H1.d3 | `DISFact.DR.gaussian` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Gaussian |
@@ -83,25 +175,58 @@ expected).
 | P0.d21 | `DISFact.DR.radialDRAny` | `DISFact/DimReg/WilsonAxioms.lean` | def | def |  |
 | P0.d22 | `DISFact.DR.splitIntegral` | `DISFact/DimReg/WilsonAxioms.lean` | def | def |  |
 | P0.d23 | `DISFact.DR.splitConvergence` | `DISFact/DimReg/WilsonAxioms.lean` | def | def |  |
+| P0.d24 | `DISFact.DR.radialDRAny_eq` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved |  |
+| P0.d25 | `DISFact.DR.merContinuation_eventuallyEq` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Identity theorem for `merContinuation` |
+| P0.d26 | `DISFact.DR.merContinuation_zero` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved |  |
 | P0 | `DISFact.radialDimReg` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | The radial-continuation dim-reg functional |
 | P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) The radial construction obeys Wilson's axioms |
 | P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) Agreement with Lebesgue integration at integer dimension |
-| P0c.4 | `DISFact.DimReg.WilsonAxioms.scaleless` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) Scaleless integrals vanish, from the axioms alone |
+| P0c.4 | `DISFact.DimReg.WilsonAxioms.scaleless` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Scaleless integrals vanish, from the axioms alone |
 | F1.C1 | `DISFact.colorCF` | `DISFact/Foundations/Color.lean` | def | def |  |
 | F1.C2 | `DISFact.colorCA` | `DISFact/Foundations/Color.lean` | def | def |  |
 | F1.C3 | `DISFact.colorTF` | `DISFact/Foundations/Color.lean` | def | def |  |
-| F1.C4 | `DISFact.colorCF_three` | `DISFact/Foundations/Color.lean` | theorem | sorry | (TODO) |
-| F1.C5 | `DISFact.colorCA_three` | `DISFact/Foundations/Color.lean` | theorem | sorry | (TODO) |
+| F1.C4 | `DISFact.colorCF_three` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C5 | `DISFact.colorCA_three` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C6 | `DISFact.SUNGenerators` | `DISFact/Foundations/Color.lean` | structure | def | Normalized generators of `su(N)` in the fundamental representation |
+| F1.C8.aux | `DISFact.withOne` | `DISFact/Foundations/Color.lean` | def | def |  |
+| F1.C8.aux | `DISFact.gramWeight` | `DISFact/Foundations/Color.lean` | def | def |  |
+| F1.C8.aux | `DISFact.gramWeight_ne_zero` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C8.aux | `DISFact.withOne_gram` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C8.aux | `DISFact.withOne_linearIndependent` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C8.aux | `DISFact.expand_of_normalized` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C8.aux | `DISFact.SUNGenerators.expand` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C8.aux | `DISFact.SUNGenerators.sum_trace_mul_trace` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C8.aux | `DISFact.SUNGenerators.fierz` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C8.aux | `DISFact.SUNGenerators.sum_mul_mul` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C7 | `DISFact.SUNGenerators.structConst` | `DISFact/Foundations/Color.lean` | def | def | Structure constants |
-| F1.C8 | `DISFact.SUNGenerators.casimir_fundamental` | `DISFact/Foundations/Color.lean` | theorem | sorry | (TODO) |
-| F1.C9 | `DISFact.SUNGenerators.casimir_adjoint` | `DISFact/Foundations/Color.lean` | theorem | sorry | (TODO) |
-| F1.C10 | `DISFact.sunGenerators_nonempty` | `DISFact/Foundations/Color.lean` | theorem | sorry | (TODO) |
+| F1.C8 | `DISFact.SUNGenerators.casimir_fundamental` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C9.aux | `DISFact.SUNGenerators.sum_trace_comm_mul_comm` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C9 | `DISFact.SUNGenerators.casimir_adjoint` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C10.aux | `DISFact.tracelessHerm` | `DISFact/Foundations/Color.lean` | def | def |  |
+| F1.C10.aux | `DISFact.trace_mul_im_eq_zero` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C10.aux | `DISFact.trace_mul_eq_re` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C10.aux | `DISFact.traceForm` | `DISFact/Foundations/Color.lean` | def | def |  |
+| F1.C10.aux | `DISFact.traceForm_pos` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C10.aux | `DISFact.exists_normalized_family` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C10.aux | `DISFact.finrank_tracelessHerm` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F1.C10 | `DISFact.sunGenerators_nonempty` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.D1 | `DISFact.DiracTraceRules` | `DISFact/Foundations/Dirac.lean` | structure | def | Dirac trace rules in `d` dimensions |
-| F1.D2 | `DISFact.DiracTraceRules.slash_mul_self` | `DISFact/Foundations/Dirac.lean` | theorem | sorry | (TODO) |
-| F1.D3 | `DISFact.DiracTraceRules.tr_two` | `DISFact/Foundations/Dirac.lean` | theorem | sorry | (TODO) |
-| F1.D4 | `DISFact.DiracTraceRules.tr_four` | `DISFact/Foundations/Dirac.lean` | theorem | sorry | (TODO) |
-| F1.D5 | `DISFact.diracTraceRules_four_nonempty` | `DISFact/Foundations/Dirac.lean` | theorem | sorry | (TODO) |
+| F1.D2 | `DISFact.DiracTraceRules.slash_mul_self` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D4.aux1 | `DISFact.DiracTraceRules.slash_mul_slash` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D3.aux | `DISFact.DiracTraceRules.tr_algebraMap_mul` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D3 | `DISFact.DiracTraceRules.tr_two` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D4 | `DISFact.DiracTraceRules.tr_four` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.η` | `DISFact/Foundations/Dirac.lean` | def | def |  |
+| F1.D5.aux | `DISFact.DiracModel4.g` | `DISFact/Foundations/Dirac.lean` | def | def |  |
+| F1.D5.aux | `DISFact.DiracModel4.slashM` | `DISFact/Foundations/Dirac.lean` | def | def |  |
+| F1.D5.aux | `DISFact.DiracModel4.γ` | `DISFact/Foundations/Dirac.lean` | def | def |  |
+| F1.D5.aux | `DISFact.DiracModel4.γ5` | `DISFact/Foundations/Dirac.lean` | def | def |  |
+| F1.D5.aux | `DISFact.DiracModel4.anticomm` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.slash_mul_γ5` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.γ5_mul_self` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.prod_mul_γ5` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.D5.aux | `DISFact.DiracModel4.contract` | `DISFact/Foundations/Dirac.lean` | def | def |  |
+| F1.D5 | `DISFact.diracTraceRules_four_nonempty` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.7 | `DISFact.LC` | `DISFact/Foundations/LightCone.lean` | structure | def | Light-cone vector |
 | F1.8 | `DISFact.LC.dot` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone form of the Minkowski product |
 | F1.9 | `DISFact.LC.ofMink` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone components of a Minkowski vector |
@@ -132,8 +257,8 @@ expected).
 | G.22f | `DISFact.CutGraph.encode_injective` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
 | G.22g | `DISFact.CutGraph.finite_bounded` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
 | G.22h | `DISFact.CutGraph.mem_bounded_of` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
-| G.23 | `DISFact.finite_disGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many DIS cut graphs at each order |
-| G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many PDF cut graphs at each order |
+| G.23 | `DISFact.finite_disGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many DIS cut graphs at each power of `g_s` |
+| G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many PDF cut graphs at each power of `g_s` |
 | G.25 | `DISFact.disGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.26 | `DISFact.pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.27 | `DISFact.FieldKind.spinIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Dirac/Lorentz label of a target leg |
@@ -143,6 +268,7 @@ expected).
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
 | G.31 | `DISFact.LoopMomenta` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Loop momenta |
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
+| G.31a | `DISFact.cutMeasure` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Cut measure |
 | G.33 | `DISFact.CounterTerms` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Counterterm values |
 | G.34 | `DISFact.disGraphValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph |
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Four-dimensional integrand of a DIS cut graph |
@@ -161,7 +287,6 @@ expected).
 | G.10 | `DISFact.FGraph` | `DISFact/Graphs/Graph.lean` | structure | def | Half-edge graph |
 | G.11 | `DISFact.FGraph.halfEdgesAt` | `DISFact/Graphs/Graph.lean` | def | def |  |
 | G.12 | `DISFact.FGraph.gPower` | `DISFact/Graphs/Graph.lean` | def | def |  |
-| G.13 | `DISFact.FGraph.order` | `DISFact/Graphs/Graph.lean` | def | def | Order in `α_s` |
 | G.14 | `DISFact.FGraph.Connected` | `DISFact/Graphs/Graph.lean` | def | def | Connectedness |
 | G.15 | `DISFact.FGraph.loops` | `DISFact/Graphs/Graph.lean` | def | def | Number of loops |
 | G.16 | `DISFact.FGraph.WellFormed` | `DISFact/Graphs/Graph.lean` | structure | def | Local well-formedness |
@@ -178,34 +303,40 @@ expected).
 | P5 | `DISFact.dis_factorization` | `DISFact/Main.lean` | theorem | sorry | Leading-twist factorization of inclusive DIS |
 | RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Approximator |
 | RG.12 | `DISFact.regionScale` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Region scale |
+| RG.12a | `DISFact.collinearScale` | `DISFact/Regions/Approximator.lean` | def | def | Collinear scale |
 | RG.13 | `DISFact.regionTerm` | `DISFact/Regions/Approximator.lean` | def | def | Subtraction terms of a DIS cut graph |
 | RG.14 | `DISFact.regionBefore` | `DISFact/Regions/Approximator.lean` | def | def |  |
 | RG.15 | `DISFact.regionRemainder` | `DISFact/Regions/Approximator.lean` | def | def | Remainder of a DIS cut graph |
+| RG.15a | `DISFact.collinearSubtracted` | `DISFact/Regions/Approximator.lean` | def | def | Collinear-subtracted integrand |
+| RG.15b | `DISFact.maximalTerms` | `DISFact/Regions/Approximator.lean` | def | def | Maximal-region terms |
+| RG.15c | `DISFact.regionRemainder_eq_sub` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | G.42a | `DISFact.FGraph.adj_symm` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.42b | `DISFact.FGraph.connected_of_root` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.42c | `DISFact.FGraph.inducedConnected_of_root` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.43 | `DISFact.handbag` | `DISFact/Regions/Examples.lean` | abbrev | def | Tree-level handbag graph |
 | G.43a | `DISFact.handbag_isDIS` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
-| G.43b | `DISFact.handbag_order` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.43b | `DISFact.handbag_gPower` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.43c | `DISFact.handbag_loops` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
-| G.43d | `DISFact.handbag_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved | Non-vacuity of [G.25] at order 0 |
+| G.43d | `DISFact.handbag_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved | Non-vacuity of [G.25] at `k = 0` |
 | G.44 | `DISFact.realEmission` | `DISFact/Regions/Examples.lean` | abbrev | def | One-loop real-emission graph |
 | G.44a | `DISFact.realEmission_isDIS` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
-| G.44b | `DISFact.realEmission_order` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| G.44b | `DISFact.realEmission_gPower` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.44c | `DISFact.realEmission_loops` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
-| G.44d | `DISFact.realEmission_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved | Non-vacuity of [G.25] at order 1 |
+| G.44d | `DISFact.realEmission_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved | Non-vacuity of [G.25] at `k = 2` |
 | G.43e | `DISFact.handbagFlip` | `DISFact/Regions/Examples.lean` | abbrev | def |  |
-| G.43f | `DISFact.handbagFlip_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved | Double counting in [G.25] |
+| G.43f | `DISFact.handbagFlip_not_isDIS` | `DISFact/Regions/Examples.lean` | theorem | proved | No double counting in [G.25] |
+| G.43g | `DISFact.handbagFlip_not_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | RG.ex2a | `DISFact.realEmission_isRegion_hard` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
-| RG.ex2b | `DISFact.realEmission_isRegion_left` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
+| RG.ex2b | `DISFact.realEmission_not_isRegion_left` | `DISFact/Regions/Examples.lean` | theorem | proved | `{T, a}` is not a region |
+| RG.ex2b' | `DISFact.realEmission_not_isRegion_right` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | RG.ex2c | `DISFact.realEmission_isRegion_coll` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
-| RG.ex2 | `DISFact.realEmission_not_topMin` | `DISFact/Regions/Examples.lean` | theorem | proved | RG.17 fails at order 1 |
+| RG.ex2 | `DISFact.realEmission_regions` | `DISFact/Regions/Examples.lean` | theorem | proved | Regions of the real-emission graph |
 | RG.ex3a | `DISFact.handbag_isRegion` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
-| RG.ex3 | `DISFact.handbag_region_unique` | `DISFact/Regions/Examples.lean` | theorem | proved | RG.17 holds for the handbag graph |
+| RG.ex3 | `DISFact.handbag_region_unique` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | G.45 | `DISFact.catEars` | `DISFact/Regions/Examples.lean` | abbrev | def | "Cat's ears" graph |
 | G.45a | `DISFact.catEars_mem_disGraphs` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
 | RG.ex1 | `DISFact.catEars_isEmpty_region` | `DISFact/Regions/Examples.lean` | theorem | proved |  |
-| RG.ex4 | `DISFact.regions_oneLoop_counterexamples` | `DISFact/Regions/Examples.lean` | theorem | proved | The statement of RG.17 (`regions_oneLoop`) fails for every theory with a quark flavor |
+| RG.ex4 | `DISFact.exists_disGraph_without_topRegion` | `DISFact/Regions/Examples.lean` | theorem | proved | A DIS graph without a top region |
 | H4.d1 | `DISFact.powerScale` | `DISFact/Regions/Hypotheses.lean` | def | def |  |
 | H4.d2 | `DISFact.accuracyWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Accuracy weight |
 | H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions and power counting |
@@ -223,14 +354,16 @@ expected).
 | RG.10 | `(instance)` | `DISFact/Regions/Region.lean` | instance | def |  |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
-| H2.d3 | `DISFact.MSbarScheme.pdfBare` | `DISFact/Renorm/Hypotheses.lean` | def | def | Bare PDF at order `n` |
+| H2.d3 | `DISFact.MSbarScheme.pdfBare` | `DISFact/Renorm/Hypotheses.lean` | def | def | Bare PDF at `g_s` power `k` |
 | H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def. Re-expansion of the coupling |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
 | R.1 | `DISFact.IsPurePole` | `DISFact/Renorm/MSbar.lean` | def | def | Pure pole in `ε` |
 | R.2 | `DISFact.msbarFactor` | `DISFact/Renorm/MSbar.lean` | def | def | MS-bar factor |
-| R.3 | `DISFact.exists_polePart` | `DISFact/Renorm/MSbar.lean` | theorem | sorry | (TODO) Existence of the pole part |
-| R.4 | `DISFact.IsPurePole.eq_of_sub_analyticAt` | `DISFact/Renorm/MSbar.lean` | theorem | sorry | (TODO) Uniqueness of the pole part |
+| R.3.aux | `DISFact.exists_polePart_aux` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
+| R.3 | `DISFact.exists_polePart` | `DISFact/Renorm/MSbar.lean` | theorem | proved | Existence of the pole part |
+| R.4.aux | `DISFact.IsPurePole.exists_poly` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
+| R.4 | `DISFact.IsPurePole.eq_of_sub_analyticAt` | `DISFact/Renorm/MSbar.lean` | theorem | proved | Uniqueness of the pole part |
 | R.5 | `DISFact.CoeffFn` | `DISFact/Renorm/MSbar.lean` | structure | def | Coefficient function |
 | R.6 | `(instance)` | `DISFact/Renorm/MSbar.lean` | instance | def |  |
 | R.7 | `DISFact.CoeffFn.deltaOne` | `DISFact/Renorm/MSbar.lean` | def | def |  |
@@ -240,10 +373,10 @@ expected).
 | R.8 | `DISFact.conv` | `DISFact/Renorm/MSbar.lean` | def | def | Mellin convolution |
 | R.9 | `DISFact.conv_deltaOne` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
 | R.10 | `DISFact.conv_zero` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
-| R.11 | `DISFact.pdf` | `DISFact/Renorm/PDF.lean` | def | def | Renormalized PDF at order `n` |
-| R.12 | `DISFact.F` | `DISFact/Renorm/PDF.lean` | def | def | Structure function at order `n` |
+| R.11 | `DISFact.pdf` | `DISFact/Renorm/PDF.lean` | def | def | Renormalized PDF at `g_s` power `k` |
+| R.12 | `DISFact.F` | `DISFact/Renorm/PDF.lean` | def | def | Structure function at `g_s` power `k` |
 | R.13 | `DISFact.tendsto_pdfRenEps` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Renormalized PDFs have the convolution form `Z ⊗ f` |
-| R.14 | `DISFact.pdf_zero` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Order-zero PDF is the bare tree-level PDF |
+| R.14 | `DISFact.pdf_zero` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) The `g_s^0` PDF is the bare tree-level PDF |
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |
 | P2.d3 | `DISFact.Subtraction.remainder` | `DISFact/Subtraction/Identity.lean` | def | def | Remainder |
@@ -259,16 +392,14 @@ expected).
 | P2.7 | `DISFact.Subtraction.remainder_eq_of_isTop` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Remainder at a top region |
 | P2.8 | `DISFact.Subtraction.beforeRegion_eq_of_isMin` | `DISFact/Subtraction/Identity.lean` | theorem | proved |  |
 | P2.9 | `DISFact.Subtraction.beforeRegion_eq_of_two` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Two regions `c < R` |
-| RG.17 | `DISFact.regions_oneLoop` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) Regions of one-loop graphs |
 | P3.2 | `DISFact.disIntegrand_eq_sum_add_remainder` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Specialized subtraction identity |
 | P3.a | `DISFact.powerScale_isBigO_of_lt` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
 | P3.b | `DISFact.sum_isBigO_powerScale` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
 | P3.c | `DISFact.norm_integral_le_of_signed_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Integrating a signed pointwise bound |
-| P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Pointwise combination, two regions |
+| P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Pointwise combination |
 | P3.e | `DISFact.remainder_isBigO_of_graph` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound for one graph |
-| P3.f | `DISFact.remainder_bound_of_regions` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound, conditional form |
-| P3 | `DISFact.remainder_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) Remainder bound |
-| P1a.1 | `DISFact.DiracTraceRules.slash_eq_sub` | `DISFact/Ward/Eikonal.lean` | theorem | sorry | (TODO) |
-| P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | sorry | (TODO) One-gluon eikonal (Ward) identity, propagator form |
-| P1a.2 | `DISFact.DiracTraceRules.ward_one_gluon_onShell` | `DISFact/Ward/Eikonal.lean` | theorem | sorry | (TODO) Eikonal limit on an on-shell line |
-| P1b | `DISFact.DiracTraceRules.ward_two_gluons_onShell` | `DISFact/Ward/WardIdentity.lean` | theorem | sorry | (TODO) Two longitudinal gluons on an on-shell line, abelian form |
+| P3 | `DISFact.remainder_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound |
+| P1a.1 | `DISFact.DiracTraceRules.slash_eq_sub` | `DISFact/Ward/Eikonal.lean` | theorem | proved |  |
+| P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | proved | One-gluon eikonal (Ward) identity, propagator form |
+| P1a.2 | `DISFact.DiracTraceRules.ward_one_gluon_onShell` | `DISFact/Ward/Eikonal.lean` | theorem | proved | Eikonal limit on an on-shell line |
+| P1b | `DISFact.DiracTraceRules.ward_two_gluons_onShell` | `DISFact/Ward/WardIdentity.lean` | theorem | proved | Two longitudinal gluons on an on-shell line, abelian form |

@@ -44,7 +44,7 @@ The ε → 0 limits in `F` and `pdf` (`limUnder`) need not exist, so both sides 
 statement is probably unprovable. A hypothesis `0 < μ` would fix this. It changes the approved shape,
 so it needs approval → Q16.
 
-## B3 — `radialDimReg` violates linearity for r ≥ 1 (definition to redesign; P0b statement unchanged)
+## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN APPROVED 2026-12-02, in progress (Agent F)
 
 *Affects:* `radialDimReg` [P0], `radialDimReg_wilsonAxioms` [P0b].
 
@@ -58,11 +58,18 @@ rescaled Gaussians and propagator products), where each has a nonempty convergen
 scaleless (value 0). Extend linearly, and prove well-definedness. Or continue in the full radius
 |k| rather than |k_⊥|. The r = 0 case (all one-loop tadpole-type integrals) is not affected.
 
+**Decision (project lead, 2026-12-02):** continue the IR piece and the UV piece of the split radial
+integral separately, each from its own half-plane, and add. A scaleless integral is then
+1/ε_IR − 1/ε_UV = 0, and linearity holds because the IR pieces of a sum share a right
+half-plane and the UV pieces share a left one. Spec: `NOTES/design-dimreg.md`. Off the one-loop
+critical path, since the proofs use only the Wilson axioms.
+
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
 meaning: `disGraphValue`, `disIntegrand`, `pdfGraphValue`, `partonicDISValue`,
-`partonicPDFValue`, `approx`, `regionNbhd`, `coeff`, `couplingPow`, `regionTermValue`. Each needs the conventions in `NOTES/questions.md`.
+`partonicPDFValue`, `approx`, `regionScale` (now one per region), `coeff`, `couplingPow`,
+`regionTermValue`, and since 2026-12-02 `cutMeasure` (on-shell measure for cut lines, Q-D1). Each needs the conventions in `NOTES/questions.md`.
 
 ## B5 — the graph-level Ward identity route (P1) is incomplete in QCD, per Collins
 
@@ -89,7 +96,26 @@ identity suffices at O(α_s)); all-order route (BRST vs. Labastida–Sterman dia
 
 *Affects:* P5.F, P5.
 
-Since 2026-12-02, H4 and H5 are stated for `n ≤ 1` only (one-loop milestone). They say nothing about
-`n ≥ 2`, so the all-order theorems do not follow from them. This is not vacuity: the hypotheses
+Since 2026-12-02, H4 and H5 are stated for `k ≤ 2` only, with orders counted in powers of g_s/(4π)
+(one-loop milestone). They say nothing about `k ≥ 3`, so the all-order theorems do not follow from them. This is not vacuity: the hypotheses
 are weaker than needed, not false. P5.1 (`dis_factorization_oneLoop`) is the current target. P5.F
 and P5 wait on the all-order H4/H5 (Q10, Q14) and the K-gluon route (B5, Q18).
+
+## B7 — region posets at one loop are not chains — RESOLVED 2026-12-02
+
+*Affects:* RG.17 (deleted), P3.
+
+Agent D found that RG.17 `regions_oneLoop` ("a top region, and every other region minimal") is
+false. Cat's ears has no region at all. With a 4-leg target carrying K-gluons on both sides of the
+cut, the regions form a diamond. Agent C gave a counter-model showing the old single-scale H5 does
+not imply P3 when there are two minimal regions. Resolved by the multi-scale H4/H5 approved by the
+project lead (`NOTES/design-qd.md`, appendix). P3 `remainder_bound` is now proved from it (Agent E).
+
+## B8 — `DiracTraceRules` too weak for d-dimensional numerator algebra — DESIGN APPROVED 2026-12-02
+
+*Affects:* graph values (TODO-defs G.34–G.38).
+
+`contract` is pinned only on two bilinear maps, so identities like `γ^μ a̸ γ_μ = −(d−2) a̸` cannot be
+derived (Agent B). Decision: add the d-dimensional contraction identities and trace reversal as
+fields, following Peskin & Schroeder App. A.3–A.4, with no γ⁵ (`NOTES/design-dimreg.md` §2(d)).
+In progress (Agent F).
