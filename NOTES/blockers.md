@@ -18,6 +18,16 @@ theorem holds vacuously. Options:
     prove they reproduce MS-bar up to a finite, target-independent renormalization;
 (c) another formulation from D. Soper. → `NOTES/questions.md` Q10.
 
+*Collins (2011), checked 2026-12-02 (`refs/collins-foundations-pqcd.pdf`):* §10.1.4 (p. 317):
+"a natural definition of the approximator can lead to extra UV divergences, which are to be removed
+by renormalization of parton densities … Therefore we define the approximator to include such
+renormalization." A cutoff is the stated alternative (§8.3.1), rejected beyond LO. The remainder
+(10.5) `r(Γ) = Γ − Σ_R C_R Γ` is therefore built from renormalized (dim-reg) objects, and power
+counting is done "close to ε = 0, ignoring changes in exponents of order ε" (§10.1.2). So the
+Collins-faithful version is: region terms include MS-bar PDF counterterms, live at ε ≠ 0, and the
+remainder estimate is on the renormalized remainder as ε → 0. The proposed mixed formulation
+(4-d remainder) is not what Collins does beyond one loop. Decision pending.
+
 ## B2 — main theorem at μ ≤ 0 — RESOLVED (Q16: `0 < μr`, `0 < μf` added)
 
 *Affects:* `dis_factorization` [P5].
@@ -46,3 +56,22 @@ scaleless (value 0). Extend linearly, and prove well-definedness. Or continue in
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
 meaning: `disGraphValue`, `disIntegrand`, `pdfGraphValue`, `partonicDISValue`,
 `partonicPDFValue`, `approx`, `regionNbhd`, `coeff`, `couplingPow`. Each needs the conventions in `NOTES/questions.md`.
+
+## B5 — the graph-level Ward identity route (P1) is incomplete in QCD, per Collins
+
+*Affects:* P1 (graph-level Ward identity), P4 (assembly into `C ⊗ f`), blueprint chapter "Ward".
+
+Collins (2011) §11.3.2 (pp. 407–408): the diagrammatic Ward-identity extraction of K gluons into
+Wilson lines (§11.9, Labastida–Sterman 1985) "only applies in the strictly collinear limit. Since
+individual contributing graphs are super-leading, this leaves open the possibility that there is a
+non-zero remainder of leading power … Collins and Rogers (2008) recently found … that the remainder
+is actually non-zero; the pure K-gluon terms contribute to the gluon density, unlike the case in an
+abelian gauge theory. So more powerful methods are needed." Collins's QCD proof instead factorizes
+the off-shell Green function `T^{μν}_{off-shell}` into a sum over (possibly multilocal) operators
+(11.12) and uses BRST invariance (11.13)–(11.17) to restrict them to gauge-invariant ones (plus
+BRST-exact and EOM-vanishing operators with zero physical matrix elements, (11.20)).
+Consequence: P1/P4 as planned (graph-by-graph Ward identities ⇒ Wilson lines) cannot be proved as
+stated for the non-abelian gluon terms. Options: (a) follow Collins's BRST route (needs BRST
+formalism and the Joglekar–Lee classification for non-local operators, which Collins notes is not
+fully established); (b) prove the abelian case first (Collins §11.3.1, complete); (c) Soper's view.
+Decision pending; ask the project lead and D. Soper.
