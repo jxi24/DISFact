@@ -75,7 +75,7 @@ B11 work item 2, and it blocks case B before B3 could:
   original B3 scenario.
 - Two-loop and LHC (`pp`) kinematics with nonzero external transverse momenta.
 
-## Recommendation
+## Recommendation (accepted by the project lead, 2026-12-02: item 2 moved forward, blob legs kept 2D)
 - Keep B3 after the massless case.
 - Move **B11 item 2** forward, together with O1 and the decision on blob-leg integrals. It sits
   directly on the path to the one-loop theorem with a real target.

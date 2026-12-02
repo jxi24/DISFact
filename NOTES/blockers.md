@@ -265,10 +265,13 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
 1. **B3 repair, after the massless case** (project lead, 2026-12-02): `radialDimReg` must be repaired (split at
    every singular point, `design-dimreg.md` §4) for the statement to have its intended meaning
    with massive particles. It is off the critical path; see the scheduling note under B3.
-2. **Extend the construction to the DIS integrand class:** transverse integrands that contain
-   target-amplitude factors (functions of the uncontinued `k⁺, k⁻` times rapidly falling functions of
-   `k_T`, by H3) and propagators with complex mass `M² − i0`, `M² = m² − 2k⁺k⁻` of either sign. Then
-   the `k⁻` integration with `i0` (light-front form, `NOTES/design-lightfront.md`).
+2. **Extend the construction to the DIS integrand class: MOVED FORWARD, ahead of B3** (project lead,
+   2026-12-02, after `NOTES/audit-b3-one-loop.md`). This covers propagators with complex mass
+   `M² − i0` of either sign, the emission phase space after the cut deltas, and the `k⁻`
+   integration with `i0` (light-front form). **Target-amplitude factors are out of scope:** the
+   blob-leg integrals stay 2-dimensional transverse, i.e. ordinary 4-dimensional Lebesgue
+   integrals that are not continued (project lead, 2026-12-02). Only the hard loops and the
+   emitted partons are continued, at `r ≤ 2`. Design draft: `NOTES/design-dimreg-dis-class.md`.
 3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
    tie the dim-reg graph value to the 4-dimensional integrand.
 

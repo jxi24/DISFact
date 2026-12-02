@@ -1,0 +1,106 @@
+# Design: extending `radialDimReg` to the DIS integrand class (B11 work item 2)
+
+Status: DRAFT for project-lead review (2026-12-02). Item 2 was moved ahead of B3 by the project
+lead on 2026-12-02. The definition changes listed in §6 need approval before any Lean change.
+
+## Decisions this builds on (project lead, 2026-12-02)
+- B11 option (a): graph values use `radialDimReg`. There is no Wick rotation; only the transverse
+  integral is continued.
+- B3 stays after the massless case (`NOTES/audit-b3-one-loop.md`).
+- **Blob legs stay 2-dimensional.** The integrals over the target-leg momenta,
+  `∫ dk⁺ dk⁻ d²k_T` against `T.amp`, are ordinary 4-dimensional Lebesgue integrals and are not
+  continued. They are UV-finite by H3 decay, and `T.amp` is defined only on `ℝ²` transverse
+  momenta. Only the hard loops and the phase space of emitted partons are continued.
+
+## 1. What remains to be regulated
+- The hard part is evaluated at fixed target-leg momenta `k_j`. Its loop and emission integrals
+  are the only `D`-integrals.
+- The external transverse momenta of a hard integration are the `k_{j,T} ∈ ℝ²` (`P_T = q_T = 0`).
+  So **`r ≤ 2`**: the parallel space is the plane of the target legs, and the complement has
+  dimension `d − 2 − r`.
+- At one loop (gPower ≤ 2) each graph has at most one hard loop or one emitted parton. Only
+  single regulated integrals occur.
+
+## 2. Order of integration (proposal)
+For each hard integration:
+1. **`l⁻` first**, by residues for a virtual loop (G.35b) or by the cut `δ⁺` for an emitted
+   parton. This is the same light-front step as for the 4-dimensional integrand
+   (`design-lightfront.md`), so `disIntegrand` and `disGraphValue` share it.
+2. **`l_T` by `radialDimReg`** at fixed `l⁺`, at `r ≤ 2`.
+3. **`l⁺`** as an ordinary integral. It has bounded support (light-front support property).
+
+With this order every UV divergence sits in the transverse integral, which is where `D` acts.
+`k⁺, k⁻` remain real integrals, as B11 requires: `l⁻` is integrated exactly, by residues.
+
+The alternative is `l_T` innermost at fixed `(l⁺, l⁻)`. There, part of the UV divergence lands in
+the `l^±` integral and has to be continued in `s` there, and the transverse masses
+`M² = −2l⁺l⁻` sweep through zero. Not recommended.
+
+## 3. Extensions of the admissible class
+- **E1. Complex masses.** Propagators `((v + p)² + ρ² + μ)^{−b}` with `μ ∈ ℂ ∖ (−∞, 0]`.
+  - The denominator does not vanish on the real contour, so the radial construction
+    (continuity, power expansions at `0` and `∞`) goes through unchanged.
+  - The Feynman prescription is the boundary value `μ = M² − i0`: the limit of `μ = M² − iη` as
+    `η → 0⁺`.
+  - Lemma to prove: the regulated value is analytic in `μ` on the slit plane, and the boundary
+    value exists for every real `M² ≠ 0` off the poles in `s`. For example, the tadpole gives
+    `(M² − i0)^{s/2 − b}`.
+  - After the `l⁻` residues, the light-front energy denominators have the form `A(l_T − c)² + B`
+    with `A > 0` and `B` real. So E1 covers them, including the vanishing denominators of O1,
+    provided the `i0` is kept.
+- **E2. Emission phase space.** After the cut deltas, the transverse integrand is a step function
+  of a bounded region, times a smooth function, times powers at the singular points. Needed:
+  - "compact support, locally integrable, power expansion at each singular point" as an
+    admissible type;
+  - the UV piece is then trivially entire, and the IR piece is continued as now;
+  - `RadialAdmissible.cont` (continuity on `(0, ∞)`) is too strong for the support edge and must
+    be relaxed to piecewise continuity.
+- **E3. One singular point per integral.**
+  - With a massive (off-shell) target leg, the initial-state collinear point is not singular. The
+    final-state collinear point is at `l_T = z k_T`.
+  - Translate it to the origin (translation invariance). Then the single-origin split applies and
+    B3 does not arise.
+  - Two distinct massless singular points in one integral (on-shell leg, massive quarks) is B3
+    territory.
+- **E4. Numerators.** Polynomials in `v` and `ρ²` times the above, from the Dirac traces (B8).
+  Admissible already, provided products with E1 and E2 are allowed.
+
+## 4. Agreement with ordinary integrals (item 3)
+At the integer dimension, for integrands that converge absolutely, `radialDimReg` equals the
+Lebesgue integral over `ℝ^r × ℝ^{2−r}`. This is P0a.4 extended to E1–E4. It ties `disGraphValue`
+to `disIntegrand` on the R.15 path.
+
+## 5. Risks (to settle before the definitions)
+- **R1. Convergence of the `l⁻` integral (zero modes).** Feynman-gauge numerators that are linear
+  in `l⁻` (for example the quark self-energy) leave an `l⁻` integral that decays only like
+  `1/l⁻`. That gives an `l⁺ = 0` zero-mode contribution (Yan 1973), which transverse continuation
+  does not regulate. Check at one loop together with O1. Possible fixes: separate the
+  instantaneous term, or integrate symmetrically in `l⁻`.
+- **R2. Rapidity divergences in PDF graphs.**
+  - The light-like Wilson line gives `1/(1 − ξ)` and `δ(1 − ξ) ∫ dz/(1 − z)` terms that
+    transverse dim reg does not regulate. They cancel only between the real and virtual graphs,
+    as distributions in `ξ`.
+  - `pdfGraphValue` and `pdfRenEps` are pointwise in `ξ ∈ (0, 1]`.
+  - Decision needed: combine real and virtual Wilson-line graphs at integrand level (plus
+    prescription), or make the PDF values `CoeffFn`-valued like the partonic coefficients (G.37).
+- **R3. Integrability of the outer 4-dimensional blob-leg integral.** The hard part has
+  singularities where a target leg goes on shell (`k² → 0`, logarithms at one loop). These should
+  be integrable against `T.amp`. This needs a lemma, or an addition to H3 if the logarithms are
+  worse than expected.
+
+## 6. Definition changes requiring approval
+1. [H1.d4] `propagatorIntegrand`: `M : ℝ` (mass `M²`) → `μ : ℂ` with `μ ∉ (−∞, 0]`, or a new
+   definition next to it. The Wilson axioms (H1) refer to `propagatorProduct`, so the admissible
+   class of [P0] `radialDimReg` grows.
+2. [P0.d8] `RadialAdmissible.cont`: continuity → piecewise continuity (E2).
+3. [P0] `radialDimReg.admissible`: add E1 and E2 generators, and the `i0` boundary-value
+   functional.
+4. G.34 and G.36 bodies (still TODO-defs): the order of §2, and blob legs in 4 dimensions.
+
+## 7. Wave plan (after approval)
+- **Agent J:** E1 in Lean.
+  - The slit-plane mass and the analyticity in `μ`.
+  - The boundary-value lemma.
+  - The tadpole and bubble with complex mass at `r = 0` (extending P0.M4–M6).
+- **Agent K (after G's O1 report):** settle R1 at one loop, then E2 and E3.
+- **R2:** goes to the lead as a question before `pdfGraphValue` is written.

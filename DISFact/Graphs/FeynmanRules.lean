@@ -28,6 +28,10 @@ these values are determined by the definitions. Defining them needs the radial c
 transverse integrands containing target-amplitude factors and propagators with complex mass
 `M² − i0`, `M² = m² − 2k⁺k⁻` of either sign (`NOTES/blockers.md` B11). The 4-dimensional integrand
 [G.35] is formed with the `k⁻` integrals done first (`NOTES/design-lightfront.md`).
+Integrals over the target-leg momenta stay 2-dimensional transverse: they are ordinary
+4-dimensional Lebesgue integrals against `T.amp` and are not continued. Only hard loops and emitted
+partons are regulated by `D` (decision of the project lead, 2026-12-02;
+`NOTES/design-dimreg-dis-class.md`).
 
 **Normalization of graph values** (decisions Q-D2 and Q-D6, 2026-12-02):
 * every graph value carries the labelling factor `1/(nV! · nH!)`; summed over the labellings of
@@ -146,7 +150,8 @@ abbrev CounterTerms (nf : ℕ) : Type := VertexKind nf → ℂ → ℂ
 
 /-- **[G.34] TODO-def. Regulated value of a DIS cut graph:** the contribution of `Γ` to
 `F_i(x, Q²)` at `d = 4 − 2ε` (projector applied, traces taken, loop integrals done with `D`,
-counterterm vertices valued by `ct`, renormalization scale `μ`), as the coefficient of
+counterterm vertices valued by `ct`, renormalization scale `μ`; target-leg momenta integrated in
+4 dimensions, not continued: decision of 2026-12-02), as the coefficient of
 `(g_s/4π)^{gPower Γ} = a_s(μ)^{gPower Γ / 2}` (decision Q-D6, 2026-12-02), including the
 labelling factor `1/(nV! · nH!)` (decision Q-D2, 2026-12-02). -/
 noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
@@ -166,7 +171,8 @@ noncomputable def disIntegrand (th : QCDTheory) (ct : CounterTerms th.nf)
   sorry
 
 /-- **[G.36] TODO-def. Regulated value of a PDF cut graph** for parton `a` at momentum fraction
-`ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]); coefficient of
+`ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]); target-leg momenta integrated in
+4 dimensions, not continued (decision of 2026-12-02); coefficient of
 `(g_s/4π)^{gPower Γ}`, with the labelling factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6,
 2026-12-02). -/
 noncomputable def pdfGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)

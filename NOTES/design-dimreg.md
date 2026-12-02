@@ -46,6 +46,9 @@ definitions (TODO-defs G.34–G.38), not inside `DimReg`. **No Wick rotation** (
 project lead, 2026-12-02, B11): `k⁺, k⁻` stay real integrals with `+i0` propagators and only the
 transverse integral is continued, so these Euclidean formulas apply to the transverse integral
 (effective mass `M² − i0`).
+Target-leg (blob) integrals are not continued; they stay 4-dimensional (project lead, 2026-12-02).
+The extension to complex masses and emission phase space is B11 item 2, moved ahead of B3:
+`NOTES/design-dimreg-dis-class.md`.
 
 **(c) Repair of the construction, B3 (Q-A1; method decided by the project lead 2026-12-02): UV
 and IR continued separately.**
