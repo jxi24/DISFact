@@ -15,8 +15,9 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
 - **Q2 — Dirac algebra in d dims. DECIDED (project lead, 2026-12-02).** `{γ^μ,γ^ν} = 2g^{μν}`,
   `g^μ_μ = γ^μγ_μ = d`, `tr 1 = 4` for all d, cyclic trace, odd traces vanish, no γ₅ (unpolarized,
   photon exchange only). (`DiracTraceRules`)
-- **Q3 — Meaning of "order n".** Is it the coefficient of `α_s(μ)^n`, `(α_s/π)^n` or `(α_s/4π)^n`? And
-  what is the `μ^{2ε}` convention for the bare coupling? (`disGraphValue`, `pdfGraphValue`, `F`, `pdf`)
+- **Q3 — Meaning of "order n". DECIDED (project lead, 2026-12-02).** Order n is the coefficient of
+  `a_s(μ_r)^n` with `a_s = α_s/(4π)`. Bare coupling `g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ)`
+  (Collins). Conversions: `docs/paper-notes/scheme-conversion.md`.
 - **Q4 — Feynman-rule factors.** The sign of g, factors of i, and the propagator numerators (Collins
   2011 App. A?). (`disGraphValue`, `disIntegrand`)
 - **Q5 — Gauge.** Is the covariant gauge parameter ξ general or fixed to Feynman gauge? (`QCDTheory.gaugeParam`)
@@ -25,8 +26,11 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   as cut lines? They are allowed now. (`CutGraph.cutSpeciesOK`)
 - **Q7 — Wilson-line rules.** What are the eikonal vertex and propagator factors, and is +i0 kept as a
   limit? (`eikonalDenom`, `pdfGraphValue`)
-- **Q8 — MS-bar factor.** Is it `S_ε = (4π)^ε/Γ(1−ε)` or `(4π e^{−γ_E})^ε`? And is an order-j
-  counterterm `S_ε^j` × pure pole? (`msbarFactor`, `MSbarScheme.Valid`)
+- **Q8 — MS-bar factor. DECIDED (project lead, 2026-12-02): follow Collins.**
+  `S_ε = (4π)^ε/Γ(1−ε)`; an order-j counterterm (and `Z^{(j)}`) is `S_ε^j` × pure pole.
+  The `(4π e^{−γ_E})^ε` convention gives identical renormalized results at ε = 0 to all orders
+  (ratio is 1 + O(ε²), equivalent to an ε-dependent scale shift that vanishes at ε = 0); see
+  `docs/paper-notes/scheme-conversion.md`. (`msbarFactor`, `MSbarScheme.Valid`)
 - **Q9 — DIS frame and projectors.** Is `q⁺ = −xP⁺` exact, or with target-mass (Nachtmann) terms?
   What is the F₁/F₂ normalization (x vs 1)? Are the projectors contracted in d or in 4 dimensions?
   (`disGraphValue`, `approx`)

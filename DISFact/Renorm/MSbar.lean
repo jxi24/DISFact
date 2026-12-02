@@ -21,7 +21,8 @@ open Complex Filter Topology
 def IsPurePole (g : ℂ → ℂ) : Prop :=
   ∃ K : ℕ, ∃ a : Fin K → ℂ, ∀ ε, g ε = ∑ j, a j * ε ^ (-((j : ℤ) + 1))
 
-/-- **[R.2] MS-bar factor** `S_ε = (4π)^ε / Γ(1 − ε)` (convention pending). -/
+/-- **[R.2] MS-bar factor** `S_ε = (4π)^ε / Γ(1 − ε)` (Collins 2011; decided, Q8). Conversion to
+`(4π e^{−γ_E})^ε`: `docs/paper-notes/scheme-conversion.md`. -/
 noncomputable def msbarFactor (ε : ℂ) : ℂ := (4 * Real.pi : ℂ) ^ ε / Gamma (1 - ε)
 
 /-- **[R.3] (TODO) Existence of the pole part.** A function meromorphic at `ε = 0` is a pure pole

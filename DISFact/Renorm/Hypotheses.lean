@@ -43,7 +43,8 @@ noncomputable def pdfBare (T : TargetSubgraph th.nf) (n : ℕ) (a : Parton th.nf
 /-- **[H2.d5] TODO-def. Re-expansion of the coupling** (decision Q16/(A)). `couplingPow j m ε ρ`
 is the coefficient of `α_s(μ_r)^m` in `α_s(μ_f)^j` at `d = 4 − 2ε`, where `ρ = μ_f / μ_r`. It
 comes from the `d`-dimensional relation between the renormalized couplings at the two scales,
-fixed by the bare coupling `g₀ = μ^ε Z_g(α_s(μ), ε) g(μ)` with `Z_g` built from the coupling
+fixed by the bare coupling `g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ)`, `a_s = α_s/(4π)` (Q3, Q8),
+with `Z_g` built from the coupling
 counterterms in `ct`; it carries factors `ρ^{−2ε}` and is not a pure pole. It vanishes for
 `m < j`. Needs the coupling and `μ^{2ε}` conventions (`NOTES/questions.md` Q3, Q8).
 Reference for the expansion of the PDF at `μ_f` with the `μ_r` dependence: appendix of the
