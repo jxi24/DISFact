@@ -13,7 +13,8 @@
 # ResBos2 ICER scripts (env.sh + sbatch on scratch).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-REPO=$(git -C "$HERE" rev-parse --show-toplevel)
+# The worktree to sync is the one you run from (so agents can call this script by absolute path).
+REPO=$(git rev-parse --show-toplevel)
 BRANCH=$(git -C "$REPO" rev-parse --abbrev-ref HEAD | tr '/' '-')
 NAME="$(basename "$REPO")-$BRANCH"
 RUSER=$(ssh hpcc-rsync 'echo $USER')
