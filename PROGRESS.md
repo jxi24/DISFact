@@ -106,18 +106,18 @@ expected).
 | F1.8 | `DISFact.LC.dot` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone form of the Minkowski product |
 | F1.9 | `DISFact.LC.ofMink` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone components of a Minkowski vector |
 | F1.10 | `DISFact.LC.toMink` | `DISFact/Foundations/LightCone.lean` | def | def | Minkowski components of a light-cone vector |
-| F1.11 | `DISFact.LC.toMink_ofMink` | `DISFact/Foundations/LightCone.lean` | theorem | sorry | (TODO) |
-| F1.12 | `DISFact.LC.ofMink_toMink` | `DISFact/Foundations/LightCone.lean` | theorem | sorry | (TODO) |
-| F1.13 | `DISFact.LC.dot_ofMink` | `DISFact/Foundations/LightCone.lean` | theorem | sorry | (TODO) |
+| F1.11 | `DISFact.LC.toMink_ofMink` | `DISFact/Foundations/LightCone.lean` | theorem | proved |  |
+| F1.12 | `DISFact.LC.ofMink_toMink` | `DISFact/Foundations/LightCone.lean` | theorem | proved |  |
+| F1.13 | `DISFact.LC.dot_ofMink` | `DISFact/Foundations/LightCone.lean` | theorem | proved |  |
 | F1.14 | `DISFact.LC.collinearProj` | `DISFact/Foundations/LightCone.lean` | def | def | Collinear projection |
-| F1.15 | `DISFact.LC.collinearProj_idem` | `DISFact/Foundations/LightCone.lean` | theorem | sorry | (TODO) |
-| F1.16 | `DISFact.LC.dot_collinearProj_self` | `DISFact/Foundations/LightCone.lean` | theorem | sorry | (TODO) |
+| F1.15 | `DISFact.LC.collinearProj_idem` | `DISFact/Foundations/LightCone.lean` | theorem | proved |  |
+| F1.16 | `DISFact.LC.dot_collinearProj_self` | `DISFact/Foundations/LightCone.lean` | theorem | proved |  |
 | F1.1 | `DISFact.Mink` | `DISFact/Foundations/Minkowski.lean` | abbrev | def | Minkowski four-vector |
 | F1.2 | `DISFact.Mink.dot` | `DISFact/Foundations/Minkowski.lean` | def | def | Minkowski product |
 | F1.3 | `DISFact.Mink.sq` | `DISFact/Foundations/Minkowski.lean` | def | def | Minkowski square |
-| F1.4 | `DISFact.Mink.dot_comm` | `DISFact/Foundations/Minkowski.lean` | theorem | sorry | (TODO) |
-| F1.5 | `DISFact.Mink.dot_add_left` | `DISFact/Foundations/Minkowski.lean` | theorem | sorry | (TODO) |
-| F1.6 | `DISFact.Mink.dot_smul_left` | `DISFact/Foundations/Minkowski.lean` | theorem | sorry | (TODO) |
+| F1.4 | `DISFact.Mink.dot_comm` | `DISFact/Foundations/Minkowski.lean` | theorem | proved |  |
+| F1.5 | `DISFact.Mink.dot_add_left` | `DISFact/Foundations/Minkowski.lean` | theorem | proved |  |
+| F1.6 | `DISFact.Mink.dot_smul_left` | `DISFact/Foundations/Minkowski.lean` | theorem | proved |  |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
@@ -238,8 +238,8 @@ expected).
 | R.5b | `DISFact.CoeffFn.regular_zero` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
 | R.5c | `DISFact.CoeffFn.regular_deltaOne` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
 | R.8 | `DISFact.conv` | `DISFact/Renorm/MSbar.lean` | def | def | Mellin convolution |
-| R.9 | `DISFact.conv_deltaOne` | `DISFact/Renorm/MSbar.lean` | theorem | sorry | (TODO) |
-| R.10 | `DISFact.conv_zero` | `DISFact/Renorm/MSbar.lean` | theorem | sorry | (TODO) |
+| R.9 | `DISFact.conv_deltaOne` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
+| R.10 | `DISFact.conv_zero` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
 | R.11 | `DISFact.pdf` | `DISFact/Renorm/PDF.lean` | def | def | Renormalized PDF at order `n` |
 | R.12 | `DISFact.F` | `DISFact/Renorm/PDF.lean` | def | def | Structure function at order `n` |
 | R.13 | `DISFact.tendsto_pdfRenEps` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Renormalized PDFs have the convolution form `Z ⊗ f` |
@@ -247,16 +247,26 @@ expected).
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |
 | P2.d3 | `DISFact.Subtraction.remainder` | `DISFact/Subtraction/Identity.lean` | def | def | Remainder |
-| P2.1 | `DISFact.Subtraction.subtractionTerm_eq` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) Unfolding the recursion |
-| P2.2 | `DISFact.Subtraction.remainder_eq_local` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) Local form of the remainder |
+| P2.1 | `DISFact.Subtraction.subtractionTerm_eq` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Unfolding the recursion |
+| P2.2 | `DISFact.Subtraction.remainder_eq_local` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Local form of the remainder |
 | P2.d4 | `DISFact.Subtraction.chainsTo` | `DISFact/Subtraction/Identity.lean` | def | def | Strict chains ending at `R` |
-| P2.3 | `DISFact.Subtraction.chainsTo_finite` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) |
+| P2.3 | `DISFact.Subtraction.chainsTo_finite` | `DISFact/Subtraction/Identity.lean` | theorem | proved |  |
+| P2.4a | `DISFact.Subtraction.mem_chainsTo_iff` | `DISFact/Subtraction/Identity.lean` | theorem | proved |  |
 | P2.d5 | `DISFact.Subtraction.applyChain` | `DISFact/Subtraction/Identity.lean` | def | def |  |
-| P2.4 | `DISFact.Subtraction.subtractionTerm_eq_chainSum` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) Chain (forest) expansion of the subtraction terms |
-| P2.5 | `DISFact.Subtraction.remainder_eq_prod_of_linear` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) Product form on a chain |
-| P2.6 | `DISFact.Subtraction.remainder_eq_zero_of_id` | `DISFact/Subtraction/Identity.lean` | theorem | sorry | (TODO) Exactness for exact approximators |
+| P2.4 | `DISFact.Subtraction.subtractionTerm_eq_chainSum` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Chain (forest) expansion of the subtraction terms |
+| P2.5 | `DISFact.Subtraction.remainder_eq_prod_of_linear` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Product form on a chain |
+| P2.6 | `DISFact.Subtraction.remainder_eq_zero_of_id` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Exactness for exact approximators |
+| P2.7 | `DISFact.Subtraction.remainder_eq_of_isTop` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Remainder at a top region |
+| P2.8 | `DISFact.Subtraction.beforeRegion_eq_of_isMin` | `DISFact/Subtraction/Identity.lean` | theorem | proved |  |
+| P2.9 | `DISFact.Subtraction.beforeRegion_eq_of_two` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Two regions `c < R` |
 | RG.17 | `DISFact.regions_oneLoop` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) Regions of one-loop graphs |
-| P3.2 | `DISFact.disIntegrand_eq_sum_add_remainder` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) Specialized subtraction identity |
+| P3.2 | `DISFact.disIntegrand_eq_sum_add_remainder` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Specialized subtraction identity |
+| P3.a | `DISFact.powerScale_isBigO_of_lt` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
+| P3.b | `DISFact.sum_isBigO_powerScale` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
+| P3.c | `DISFact.norm_integral_le_of_signed_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Integrating a signed pointwise bound |
+| P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Pointwise combination, two regions |
+| P3.e | `DISFact.remainder_isBigO_of_graph` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound for one graph |
+| P3.f | `DISFact.remainder_bound_of_regions` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound, conditional form |
 | P3 | `DISFact.remainder_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | sorry | (TODO) Remainder bound |
 | P1a.1 | `DISFact.DiracTraceRules.slash_eq_sub` | `DISFact/Ward/Eikonal.lean` | theorem | sorry | (TODO) |
 | P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | sorry | (TODO) One-gluon eikonal (Ward) identity, propagator form |
