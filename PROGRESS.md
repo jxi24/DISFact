@@ -16,6 +16,11 @@ Statements not yet written (they depend on TODO-defs):
 * **P1 (graph-level Ward identity)**, `DISFact/Ward/WardIdentity.lean`: needs [G.35] and [RG.11].
 * **P1b, n gluons with color**: only the two-gluon abelian case is stated so far.
 
+Axiom-clean beyond Lean's three standard axioms (checked with `#print axioms`, 2026-12-02): the
+abstract P3 **[P3.A]** `Subtraction.remainder_isBigO_abstract` (`remainder_bound` is derived from it
+and shows `sorryAx` only through the TODO-defs in its statement), and the B9 certificate
+**[H2.v3]**, **[H2.v7]**–**[H2.v9]**.
+
 Axiom check: `lake env lean scripts/check_axioms.lean` (currently fails on `sorryAx`, as
 expected).
 
@@ -404,10 +409,15 @@ expected).
 | P3.2 | `DISFact.disIntegrand_eq_sum_add_remainder` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Specialized subtraction identity |
 | P3.a | `DISFact.powerScale_isBigO_of_lt` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
 | P3.b | `DISFact.sum_isBigO_powerScale` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
-| P3.c | `DISFact.norm_integral_le_of_signed_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Integrating a signed pointwise bound |
-| P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Pointwise combination |
 | P3.e | `DISFact.remainder_isBigO_of_graph` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound for one graph |
 | P3 | `DISFact.remainder_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound |
+| P3.c | `DISFact.norm_integral_le_of_signed_bound` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Integrating a signed pointwise bound |
+| P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Pointwise combination |
+| P3.A.d1 | `DISFact.Subtraction.collinearPart` | `DISFact/Subtraction/RemainderAbstract.lean` | def | def | Collinear-subtracted term |
+| P3.A.d2 | `DISFact.Subtraction.maximalPart` | `DISFact/Subtraction/RemainderAbstract.lean` | def | def | Maximal-region terms |
+| P3.A.3 | `DISFact.Subtraction.remainder_eq_collinearPart_sub_maximalPart` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved |  |
+| P3.A.1 | `DISFact.Subtraction.remainder_isBigO_of_weights` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Abstract remainder bound, weight form |
+| P3.A | `DISFact.Subtraction.remainder_isBigO_abstract` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Abstract remainder bound |
 | P1a.1 | `DISFact.DiracTraceRules.slash_eq_sub` | `DISFact/Ward/Eikonal.lean` | theorem | proved |  |
 | P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | proved | One-gluon eikonal (Ward) identity, propagator form |
 | P1a.2 | `DISFact.DiracTraceRules.ward_one_gluon_onShell` | `DISFact/Ward/Eikonal.lean` | theorem | proved | Eikonal limit on an on-shell line |
