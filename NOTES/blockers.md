@@ -277,7 +277,7 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
 3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
    tie the dim-reg graph value to the 4-dimensional integrand.
 
-## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated
+## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated — DECIDED 2026-12-03, restated
 
 *Found in review, 2026-12-02. Affects:* R.15, P5.1.
 
@@ -300,6 +300,14 @@ Lean ([B12.v3]). Item 2 confirmed: vertex vs. internal self-energy cancels by Wa
 Ward-compatible subtractions, and a finite field renormalization of the target legs (`−c_Σ H`)
 remains inside R.15 unless the subtraction is tuned to MS-bar (recommended option (iii)). Found
 B16 (missing current counterterm), which blocks every option.
+
+*Decision (project lead, 2026-12-03): fixed R.15 approved, option (iii).* Done: R.15 restated
+(`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`, `Tendsto` form); G.35 docstring specifies the tuned
+fixed-`l⁺` transverse subtractions (instantaneous terms dropped, counterterm graphs `↦ 0`); P4.d1
+docstring says `regionTermValue` is built from the same integrand. [B12.v4] proves the per-instance
+P5.1 bound from R.15 and P4. Still open: the closed-form constants `B_γ/A_γ` (vertex, quark
+self-energy), Q-M3, the scheme lemma `∑_Γ (disGraphValue − DR[disIntegrand]) → 0` (needs G.34,
+G.35 and their `d`-dimensional extension), and B12.5 (cut-line convention, H5 per sum of cuts).
 
 ## B16 — no counterterm for the EM current: `FiniteFor` fails at k = 2 with MS-bar `ctQuark` — DECIDED 2026-12-03 (F1), done
 

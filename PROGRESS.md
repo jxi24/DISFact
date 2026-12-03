@@ -31,11 +31,12 @@ expected).
 | A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) |
 | P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/Factorize.lean` | def | TODO-def | TODO-def. Dim-reg value of a subtraction term |
-| R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Split of the structure function at one loop |
+| R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Split of the structure function at one loop; restated 2026-12-03 (B12) |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | B12.v1 | `DISFact.B12_v1_inv_junk` | `DISFact/Assembly/B12.lean` | theorem | proved | The junk integral is a real obstruction |
 | B12.v2 | `DISFact.B12_v2_assemble` | `DISFact/Assembly/B12.lean` | theorem | proved | Abstract assembly with eventual identities |
 | B12.v3 | `DISFact.B12_v3_oneLoop_of_split` | `DISFact/Assembly/B12.lean` | theorem | proved | P5.1 from the fixed [R.15] |
+| B12.v4 | `DISFact.B12_v4_oneLoop_bound` | `DISFact/Assembly/B12.lean` | theorem | proved | P5.1 for one instance, from [R.15] and [P4]; proof complete, depends on the TODOs R.15, P4 |
 | W.0 | `DISFact.tendsto_msbarFactor_zero` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | `S_ε → 1` as `ε → 0` |
 | W.1a | `DISFact.eventually_eq_zero_of_poly_of_tendsto` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | A pure pole (times `S_ε^j`) with a finite limit vanishes near `0` |
 | W.1b | `DISFact.disSum_two_eq_wardPole` | `DISFact/Ward/CurrentWard.lean` | theorem | sorry | (TODO, needs [G.34]) Pole structure of the `k = 2` DIS sum |

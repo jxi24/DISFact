@@ -167,10 +167,17 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   Options: (F1) new vertex kind `ctCurrent f j`, pinned to `δ₂` by `FiniteFor` and R.4, with a
   one-loop Ward lemma; (F2) a factor `Z₂` at each current vertex in G.34; (F3) bare fields
   throughout (changes H2). Recommendation: F1. (`VertexKind`, `IsDIS`, G.34, H2)
-- **Q-M2 — integrand-level UV subtraction in G.35 (B12.2).** Which subtraction does
+- **Q-M2 — integrand-level UV subtraction in G.35 (B12.2). DECIDED (lead 2026-12-03): option
+  (iii)**, tuned subtractions; recorded in the G.35 docstring. The cut-line and H5-per-cuts parts
+  stay open (phase T). Which subtraction does
   `disIntegrand` use? Recommendation (option (iii) of the report): fixed-`l⁺` transverse
   asymptote with an IR mass tuned per subgraph type so that its dim-reg value equals the MS-bar
   counterterm at one loop; instantaneous terms dropped (as Q-G2 for `disGraphValue`);
   counterterm graphs `↦ 0`; `regionTermValue` built from the same integrand. Also: the
   real-target cut-line self-energy convention (analogue of Q-G1) and whether H5 `integrable`
   is stated per graph or per sum of cuts (report §2.4, B12.5). (G.35, P4.d1, R.15, H5)
+- **Q-M3 — Dirac algebra of the G.35 subtraction terms.** The tuned IR mass `μ_γ` of option (iii)
+  depends on whether the subtraction term's numerator uses `d`-dimensional or 4-dimensional Dirac
+  algebra (an `ε · 1/ε` effect). Proposal: `d`-dimensional, as in [G.34] (B8), so that the
+  subtraction term and the graph share one numerator and only the transverse integrand differs.
+  (G.35)

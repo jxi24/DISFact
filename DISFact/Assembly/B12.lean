@@ -3,7 +3,7 @@ import DISFact.Assembly.Factorize
 /-!
 # B12 report lemmas (Agent M, 2026-12-03)
 
-Small lemmas for `NOTES/report-agent-M-B12.md`. They change no statement.
+Small lemmas for `NOTES/report-agent-M-B12.md`. They change no statement themselves.
 
 * **[B12.v1]** Lebesgue's junk value: a positive, non-integrable function has Bochner integral `0`.
   This is what `∫ ℓ, regionRemainder … ∂cutMeasure Γ` returns in [R.15] at a `Q` where the
@@ -11,6 +11,8 @@ Small lemmas for `NOTES/report-agent-M-B12.md`. They change no statement.
   eventually in `Q`).
 * **[B12.v2]**, **[B12.v3]**: the P5.1 proof plan goes through with the proposed fixed form of
   [R.15] (conclusion `∀ᶠ Q in atTop`), using [P3] `remainder_bound` and the conclusion of [P4].
+* **[B12.v4]**: the per-instance P5.1 bound from the restated [R.15] (decision of the project
+  lead, 2026-12-03) and [P4] themselves.
 -/
 
 namespace DISFact
@@ -63,5 +65,27 @@ theorem B12_v3_oneLoop_of_split {th : QCDTheory} (ren : MSbarScheme th radialDim
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   obtain ⟨p, hp, N, hO⟩ := remainder_bound ren T hLR hPC hk i x hμr
   exact ⟨p, hp, N, B12_v2_assemble hsplit hO (hP4.mono fun Q h => h.limUnder_eq)⟩
+
+/-- **[B12.v4] P5.1 for one instance, from [R.15] and [P4].** For one target obeying H3, H1
+finiteness, H4 and H5, one `k ≤ 2`, `i`, `x` and positive scales, the structure function minus
+`∑_j ∑_a coeff ⊗ pdf` is `O((m/Q)^p log^N(Q/m))`. The two `ε`-limits ([R.15] restated,
+decision of the project lead, 2026-12-03, and [P4]) agree by uniqueness of limits, and [P3]
+bounds the remainder. What P5.1 adds on top: the choice `C := coeff ren` before the target, and
+`CoeffFn.Regular`. -/
+theorem B12_v4_oneLoop_bound {th : QCDTheory} (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
+    ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
+      (fun Q => F ren T k i x Q μr
+          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+              conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
+        =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
+  obtain ⟨p, hp, N, hO⟩ := remainder_bound ren T hLR hPC hk i x hμr
+  refine ⟨p, hp, N, hO.congr' ?_ (EventuallyEq.refl _ _)⟩
+  filter_upwards [F_eq_remainder_add_regionTerms ren hren T hT hfin hLR hPC hk i x hμr hμf,
+    tendsto_sum_regionTermValue ren hren T hT hfin k i x hμr hμf] with Q h1 h2
+  linear_combination -(tendsto_nhds_unique h1 h2)
 
 end DISFact

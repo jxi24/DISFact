@@ -20,26 +20,41 @@ variable {th : QCDTheory} {D : DimReg}
 `C_R Γ` integrated with the dim-reg functional `D`, with the approximator including the MS-bar
 renormalization of the parton densities at the factorization scale `μf` (Collins (2011)
 §10.1.4: "we define the approximator to include such renormalization"). Needs a `d`-dimensional
-extension of the integrands of [G.35] (`NOTES/blockers.md` B1). -/
+extension of the integrands of [G.35] (`NOTES/blockers.md` B1).
+
+`C_R Γ` is built from the same integrand as the remainder: the `d`-dimensional extension of
+`disIntegrand` [G.35] with its integrand-level UV subtractions (decision of the project lead,
+2026-12-03, B12 option (iii)). So `∑_R regionTermValue + DR[remainder] = DR[disIntegrand]`, and
+the PDF counterterms cancel in the sum over the regions of each graph. -/
 noncomputable def regionTermValue (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) : ℂ :=
   sorry
 
-/-- **[R.15] (TODO) Split of the structure function at one loop.** For `k ≤ 2` (decision Q-D6,
-2026-12-02) the structure function at `g_s` power `k` is the 4-dimensional integral of the
-remainders against the cut measure (decision Q-D1, 2026-12-02) plus the `ε → 0` limit of the
-dim-reg subtraction terms. (The PDF counterterms in the region terms cancel in the sum over the
+/-- **[R.15] (TODO) Split of the structure function at one loop.** For a target obeying H3, H1
+finiteness, H4 and H5, `k ≤ 2` (decision Q-D6, 2026-12-02) and all large `Q`: the dim-reg
+subtraction terms, summed over graphs and regions, converge as `ε → 0` to the structure function
+at `g_s` power `k` minus the 4-dimensional integrals of the remainders against the cut measure
+(decision Q-D1, 2026-12-02). (The PDF counterterms in the region terms cancel in the sum over the
 regions of each graph, and the remainder is a 4-dimensional integrand; beyond one loop see
-`NOTES/blockers.md` B1.) -/
+`NOTES/blockers.md` B1.)
+
+Restated (decision of the project lead, 2026-12-03, B12; `NOTES/report-agent-M-B12.md` §1.2):
+H4 and H5 are hypotheses, `x : Ioo 0 1`, the split holds `∀ᶠ Q in atTop` (H5 gives integrability
+of the remainder only for large `Q`; at a `Q` where it is not integrable `∫` is Lebesgue's junk
+`0`, [B12.v1]), and the existence of the `ε`-limit is asserted (`Tendsto` instead of
+`limUnder`). The UV subtractions of `disIntegrand` [G.35] reproduce the MS-bar counterterms at
+one loop (option (iii) of B12, same decision), so no finite-renormalization term appears. -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T) {k : ℕ} (hk : k ≤ 2)
-    (i : StructFn) {x Q μr μf : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1) (hQ : 0 < Q) (hμr : 0 < μr)
-    (hμf : 0 < μf) :
-    F ren T k i x Q μr =
-      ∑ Γ ∈ disGraphs th.nf k, ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ ∂cutMeasure Γ +
-        limUnder (𝓝[≠] (0 : ℂ)) fun ε =>
-          ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε := by
+    (hfin : ren.FiniteFor T) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,
+          regionTermValue ren T Γ i x Q μr μf R ε) (𝓝[≠] 0)
+        (𝓝 (F ren T k i x Q μr -
+          ∑ Γ ∈ disGraphs th.nf k,
+            ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ ∂cutMeasure Γ)) := by
   sorry
 
 /-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the

@@ -176,7 +176,21 @@ noncomputable def quarkSelfEnergy (th : QCDTheory) (D : DimReg) (ct : CounterTer
 UV-renormalized at integrand level, as used in the region analysis (H4, H5); it is integrated
 against `cutMeasure Γ` ([G.31a]). For `gPower ≤ 2` (decision Q-D6, 2026-12-02)
 the UV counterterms are integrand-level subtractions of the large-momentum asymptote (Collins
-§9.5), which differ from MS-bar by a finite renormalization; beyond one loop the 4-dimensional
+§9.5), tuned to reproduce MS-bar at one loop (decision of the project lead, 2026-12-03, B12
+option (iii); `NOTES/report-agent-M-B12.md` §2–§3):
+* each one-loop UV-divergent subgraph `γ` (the current vertex, the quark self-energy) is
+  subtracted by its large-`l_T` asymptote at fixed `l⁺` (covariant zero-momentum subtractions are
+  pure zero modes in light-front variables), IR-regulated by a mass, `a_γ(l⁺)/(l_T² + μ_γ²)`;
+* `μ_γ` is fixed by requiring that the dim-reg value of the subtraction term equal the MS-bar
+  counterterm (`ctCurrent`, `ctQuark`, pinned by H1 finiteness) times the reduced graph, up to
+  `O(ε)`: `μ_γ² = μ² e^{B_γ/A_γ}` with `A_γ` the one-loop pole coefficient and `B_γ` the finite
+  part at `μ_γ = μ` (closed-form constants, TODO; which Dirac algebra the subtraction term uses is
+  `NOTES/questions.md` Q-M3);
+* instantaneous terms are dropped, as in [G.34] (decision Q-G2);
+* counterterm graphs (`ctQuark`, `ctCurrent`, …) have integrand `0`: their role is played by the
+  subtractions inside the parent graph.
+Then `∑_Γ (disGraphValue − DR[disIntegrand])` tends to `0` as `ε → 0` at `k ≤ 2`, which is what
+[R.15] needs. Beyond one loop the 4-dimensional
 renormalized integrand is not available in this form (`NOTES/blockers.md` B1). Normalization as
 for [G.34]: coefficient of `(g_s/4π)^{gPower Γ}`, labelling factor `1/(nV! · nH!)` (decisions
 Q-D2 and Q-D6, 2026-12-02). -/

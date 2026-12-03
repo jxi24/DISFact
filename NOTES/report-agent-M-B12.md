@@ -346,9 +346,9 @@ All options assume B16 is fixed (F1 or F2) and R.15 gets the B12.1 fix.
    (`ctCurrent f j` vertex kind, pinned to `δ₂` by `FiniteFor` + R.4; prove the one-loop Ward
    lemma). Without it, `FiniteFor` fails at `k = 2` for MS-bar counterterms and the main theorems
    are vacuous for every target with a quark handbag. *Decision needed: F1, F2 or F3 (Q-M1).*
-2. **B12.1:** approve the fixed R.15 of §1.2 (`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`,
+2. **B12.1: APPROVED (lead, 2026-12-03), implemented.** Original item: approve the fixed R.15 of §1.2 (`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`,
    `Tendsto` form). P5.1's plan is unaffected ([B12.v3]).
-3. **B12.2:** adopt option (iii): tuned fixed-`l⁺` transverse subtractions in G.35, instantaneous
+3. **B12.2: option (iii) ADOPTED (lead, 2026-12-03); G.35 and P4.d1 docstrings updated.** Original item: adopt option (iii): tuned fixed-`l⁺` transverse subtractions in G.35, instantaneous
    terms dropped in `disIntegrand` as in `disGraphValue` (closes the B12 part of Q-G2),
    counterterm graphs `↦ 0` in `disIntegrand`, `regionTermValue` built from the same integrand.
    *Decision needed: (iii) vs (ii)+(iv) vs (i).*
