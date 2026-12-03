@@ -192,6 +192,13 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   blob, so its legs' propagators are inside it, as H3's decay in the leg virtualities suggests. An
   amputated `T.amp` would put `1/(k² + i0)` on every leg line, which is singular at `k² = 0` inside
   the target-leg integration. (G.29 `TargetSubgraph.amp`, `GE.termEval`, `GE.termEvalD`)
+- **Q-G5 — overall normalization of the graph values (pending, Agent G, 2026-12-03).** The
+  four-dimensional evaluation [GE.14] uses: `1/(4π)` from the hadronic tensor of Q9; `(2π)^{−4}`
+  per loop, **including target-leg loops** (this assumes `T.amp` is normalized so that the target
+  legs are integrated with `d⁴k/(2π)⁴`); `2π δ⁺` per cut line; `e` stripped (the charges `Q_f`
+  kept); `g_s = 4π`, so the value is the coefficient of `(g_s/4π)^{gPower}`; and the d-dimensional
+  `F_i` projectors of Q9 inverted at `d = 4`. Proposal: fix all of these against the Born check
+  `F₂⁽⁰⁾ = x Σ e_q² f_q` (Agent H's per-topology checks). (GE.14, GE.15, G.34, G.35)
 - **Q-M1 — renormalization of the EM current (B16). DECIDED (lead 2026-12-03): F1**, a
   `ctCurrent f j` vertex kind (preparing for massive quarks and off-shell legs). The
   one-loop Ward identity [W.1] follows once H1 includes the finiteness of the off-shell quark

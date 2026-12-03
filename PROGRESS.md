@@ -970,7 +970,7 @@ expected).
 | GE.12b | `DISFact.GE.Term.vertexMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum seen by the vertex factor |
 | GE.12c | `DISFact.GE.Term.propMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum of the propagator |
 | GE.13 | `DISFact.GE.GraphExpr` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Graph expressions |
-| GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | TODO-def | TODO-def. Four-dimensional evaluation of one term |
+| GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Four-dimensional evaluation of one term |
 | GE.15 | `DISFact.GE.termEvalD` | `DISFact/Graphs/GraphExpr.lean` | def | TODO-def | TODO-def. Dim-reg evaluation of one term |
 | GE.16 | `DISFact.GE.eval` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional evaluation |
 | GE.17 | `DISFact.GE.evalD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg evaluation |
@@ -1008,3 +1008,40 @@ expected).
 | GE.7c'' | `DISFact.GE.Canon.qPathAux` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
 | GE.7c''' | `DISFact.GE.Canon.qPath` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
 | GE.24 | `DISFact.GE.canonicalRouting_realEmission_cut_coord` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.E1 | `DISFact.GE.spinFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1a | `DISFact.GE.spinDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1b | `DISFact.GE.colorFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1c | `DISFact.GE.colorDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E2 | `DISFact.GE.HIdx` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Label of a half-edge |
+| GE.E2a | `DISFact.GE.Assign` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Index assignment |
+| GE.E3 | `DISFact.GE.spin4` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E3a | `DISFact.GE.col3` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E3b | `DISFact.GE.adjOf` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E4 | `DISFact.GE.cvec` | `DISFact/Graphs/GraphExpr.lean` | def | def | Contravariant Minkowski components |
+| GE.E4a | `DISFact.GE.lcNeg` | `DISFact/Graphs/GraphExpr.lean` | def | def | Negation |
+| GE.E5 | `DISFact.GE.D4` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | The four-dimensional Dirac model |
+| GE.E6 | `DISFact.GE.hList` | `DISFact/Graphs/GraphExpr.lean` | def | def | Half-edges at a vertex |
+| GE.E6a | `DISFact.GE.findField` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E6b | `DISFact.GE.slotField` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slot matching |
+| GE.E6c | `DISFact.GE.slotHE` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E7 | `DISFact.GE.photonWeight` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon weight |
+| GE.E8 | `DISFact.GE.cutLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop classes |
+| GE.E8a | `DISFact.GE.tgtLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E8b | `DISFact.GE.onVirtualLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9 | `DISFact.GE.vertexFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Vertex factor |
+| GE.E10 | `DISFact.GE.lineFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line factor |
+| GE.E11a | `DISFact.GE.tLegs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target legs |
+| GE.E11b | `DISFact.GE.tLegs_length` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11c | `DISFact.GE.tLegs_get` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11 | `DISFact.GE.targetFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target factor |
+| GE.E12 | `DISFact.GE.nextQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark line |
+| GE.E12a | `DISFact.GE.walkQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of closed fermion loops |
+| GE.E13 | `DISFact.GE.preIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The pre-integrand |
+| GE.E14 | `DISFact.GE.cutMinus` | `DISFact/Graphs/GraphExpr.lean` | def | def | Minus component fixed by a cut coordinate |
+| GE.E14a | `DISFact.GE.cutJac` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut Jacobian |
+| GE.E14b | `DISFact.GE.FreeLoop` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Free loops |
+| GE.E14c | `DISFact.GE.assemble` | `DISFact/Graphs/GraphExpr.lean` | def | def | Full loop momenta |
+| GE.E14d | `DISFact.GE.allCutsCoord` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E14e | `DISFact.GE.hasCt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E15 | `DISFact.GE.termEvalAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d = 4` value at finite `i0 = η` |
