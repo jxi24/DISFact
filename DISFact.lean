@@ -6,6 +6,7 @@ import DISFact.DimReg.Radial
 import DISFact.DimReg.Continuation
 import DISFact.DimReg.MasterIntegrals
 import DISFact.DimReg.FeynmanParam
+import DISFact.DimReg.Sphere
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
 import DISFact.Graphs.FeynmanRules
