@@ -497,6 +497,14 @@ expected).
 | F2.6 | `DISFact.SUNGenerators.comm_eq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Commutator |
 | F2.6a | `DISFact.SUNGenerators.structConst_cyclic` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
 | F2.6b | `DISFact.SUNGenerators.structConst_swap` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.13 | `DISFact.SUNGenerators.adj` | `DISFact/Foundations/ColorSU3.lean` | def | def | Adjoint representation |
+| F2.14 | `DISFact.SUNGenerators.conj_gen` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Quark–gluon vertex is invariant |
+| F2.15.aux | `DISFact.SUNGenerators.fTri` | `DISFact/Foundations/ColorSU3.lean` | def | def |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_right` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_mid` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_left` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_conj` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15 | `DISFact.SUNGenerators.structConst_invariant` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | The structure constants are an invariant tensor |
 | F2.1 | `DISFact.SU3.gellMann` | `DISFact/Foundations/ColorSU3.lean` | def | def | The Gell-Mann matrices |
 | F2.2 | `DISFact.SU3.T` | `DISFact/Foundations/ColorSU3.lean` | def | def | The SU(3) generators |
 | F2.2.aux | `DISFact.SU3.sqrt3_sq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
@@ -837,6 +845,9 @@ expected).
 | N.K9 | `DISFact.Model.SM.gluonPropNum_feynman` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Feynman gauge |
 | N.K9 | `DISFact.Model.SM.gluonPropNum_left` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
 | N.K10 | `DISFact.Model.SM.ct_eval` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Counterterm vertices |
+| N.K11 | `DISFact.Model.SM.qqg_color_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the quark–gluon vertex |
+| N.K11 | `DISFact.Model.SM.ggg_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the three-gluon vertex |
+| N.K11 | `DISFact.Model.SM.ghost_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the ghost–gluon vertex |
 | G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
 | G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |

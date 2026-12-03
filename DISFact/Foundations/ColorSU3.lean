@@ -73,6 +73,91 @@ theorem structConst_swap (a b c : Fin (N ^ 2 - 1)) :
   rw [← neg_sub (G.t a * G.t b), Matrix.neg_mul, Matrix.trace_neg]
   ring
 
+/-! ### Colour invariance of the vertices (Q-H3-colour, lead review of PR #15) -/
+
+/-- **[F2.13] Adjoint representation** of a matrix `U`: `R(U)_{ab} = 2 tr(T^a U T^b U†)`, so that
+`U T^b U† = Σ_a R(U)_{ab} T^a` for unitary `U` ([F2.14]). -/
+noncomputable def adj (U : Matrix (Fin N) (Fin N) ℂ) (a b : Fin (N ^ 2 - 1)) : ℂ :=
+  2 * (G.t a * (U * G.t b * Uᴴ)).trace
+
+/-- **[F2.14] Quark–gluon vertex is invariant** (`ψ̄ T^a ψ A^a`): for unitary `U`,
+`U T^b U† = Σ_a R(U)_{ab} T^a`. The row index of `T` (the outgoing quark, slot `.quark f` in the
+all-outgoing convention, Q-UFO) transforms with `U` (**3**), the column index (the outgoing
+antiquark, `.antiquark f`) with `U†` (**3̄**), and the gluon label with `R(U)` (adjoint). -/
+theorem conj_gen (hN : 1 ≤ N) {U : Matrix (Fin N) (Fin N) ℂ} (hU : U * Uᴴ = 1)
+    (b : Fin (N ^ 2 - 1)) : U * G.t b * Uᴴ = ∑ a, G.adj U a b • G.t a := by
+  have hU' : Uᴴ * U = 1 := mul_eq_one_comm.1 hU
+  have h := G.expand hN (U * G.t b * Uᴴ)
+  have htr : (U * G.t b * Uᴴ).trace = 0 := by
+    rw [Matrix.trace_mul_comm, ← mul_assoc, hU', one_mul, G.traceless]
+  rw [htr, zero_div, zero_smul, add_zero] at h
+  rw [h]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [adj, Matrix.trace_mul_comm (G.t a)]
+
+/-- **[F2.15.aux]** The trilinear form `F(X, Y, Z) = −2i tr((XY − YX)Z)`, with
+`f^{abc} = F(T^a, T^b, T^c)`. -/
+noncomputable def fTri (X Y Z : Matrix (Fin N) (Fin N) ℂ) : ℂ :=
+  -2 * Complex.I * ((X * Y - Y * X) * Z).trace
+
+omit G in
+/-- **[F2.15.aux]** `F` is linear in its third argument. -/
+theorem fTri_sum_right (X Y : Matrix (Fin N) (Fin N) ℂ) (γ : Fin (N ^ 2 - 1) → ℂ)
+    (t : Fin (N ^ 2 - 1) → Matrix (Fin N) (Fin N) ℂ) :
+    ∑ c, γ c * fTri X Y (t c) = fTri X Y (∑ c, γ c • t c) := by
+  simp only [fTri, Finset.mul_sum, Matrix.trace_sum, mul_smul_comm, Matrix.trace_smul,
+    smul_eq_mul]
+  exact Finset.sum_congr rfl fun c _ => by ring
+
+omit G in
+/-- **[F2.15.aux]** `F` is linear in its second argument. -/
+theorem fTri_sum_mid (X Z : Matrix (Fin N) (Fin N) ℂ) (β : Fin (N ^ 2 - 1) → ℂ)
+    (t : Fin (N ^ 2 - 1) → Matrix (Fin N) (Fin N) ℂ) :
+    ∑ b, β b * fTri X (t b) Z = fTri X (∑ b, β b • t b) Z := by
+  simp only [fTri, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib, Matrix.trace_sum,
+    mul_smul_comm, smul_mul_assoc, ← smul_sub, Matrix.trace_smul, smul_eq_mul]
+  exact Finset.sum_congr rfl fun b _ => by ring
+
+omit G in
+/-- **[F2.15.aux]** `F` is linear in its first argument. -/
+theorem fTri_sum_left (Y Z : Matrix (Fin N) (Fin N) ℂ) (α : Fin (N ^ 2 - 1) → ℂ)
+    (t : Fin (N ^ 2 - 1) → Matrix (Fin N) (Fin N) ℂ) :
+    ∑ a, α a * fTri (t a) Y Z = fTri (∑ a, α a • t a) Y Z := by
+  simp only [fTri, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib, Matrix.trace_sum,
+    mul_smul_comm, smul_mul_assoc, ← smul_sub, Matrix.trace_smul, smul_eq_mul]
+  exact Finset.sum_congr rfl fun a _ => by ring
+
+omit G in
+/-- **[F2.15.aux]** `F` is invariant under conjugation by a unitary `U`. -/
+theorem fTri_conj {U : Matrix (Fin N) (Fin N) ℂ} (hU : U * Uᴴ = 1)
+    (X Y Z : Matrix (Fin N) (Fin N) ℂ) :
+    fTri (U * X * Uᴴ) (U * Y * Uᴴ) (U * Z * Uᴴ) = fTri X Y Z := by
+  have hU' : Uᴴ * U = 1 := mul_eq_one_comm.1 hU
+  have h : ∀ A B : Matrix (Fin N) (Fin N) ℂ, (U * A * Uᴴ) * (U * B * Uᴴ) = U * (A * B) * Uᴴ := by
+    intro A B
+    calc (U * A * Uᴴ) * (U * B * Uᴴ) = U * A * (Uᴴ * U) * B * Uᴴ := by simp only [mul_assoc]
+      _ = U * (A * B) * Uᴴ := by rw [hU', mul_one]; simp only [mul_assoc]
+  simp only [fTri, h, ← mul_sub, ← sub_mul]
+  rw [Matrix.trace_mul_comm, ← mul_assoc, ← mul_assoc, hU', one_mul]
+
+/-- **[F2.15] The structure constants are an invariant tensor** (three-gluon and ghost–gluon
+vertices, `f^{abc}`): for unitary `U`, `Σ R_{aa'} R_{bb'} R_{cc'} f^{abc} = f^{a'b'c'}`, all
+three labels in the adjoint. -/
+theorem structConst_invariant (hN : 1 ≤ N) {U : Matrix (Fin N) (Fin N) ℂ} (hU : U * Uᴴ = 1)
+    (a' b' c' : Fin (N ^ 2 - 1)) :
+    ∑ a, ∑ b, ∑ c, G.adj U a a' * G.adj U b b' * G.adj U c c' * G.structConst a b c =
+      G.structConst a' b' c' := by
+  have hf : ∀ a b c, G.structConst a b c = fTri (G.t a) (G.t b) (G.t c) := fun _ _ _ => rfl
+  calc ∑ a, ∑ b, ∑ c, G.adj U a a' * G.adj U b b' * G.adj U c c' * G.structConst a b c
+      = ∑ a, G.adj U a a' * ∑ b, G.adj U b b' *
+          ∑ c, G.adj U c c' * fTri (G.t a) (G.t b) (G.t c) := by
+        simp only [hf, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
+          Finset.sum_congr rfl fun c _ => by ring
+    _ = fTri (U * G.t a' * Uᴴ) (U * G.t b' * Uᴴ) (U * G.t c' * Uᴴ) := by
+        simp only [fTri_sum_right, fTri_sum_mid, fTri_sum_left, G.conj_gen hN hU]
+    _ = G.structConst a' b' c' := by rw [fTri_conj hU, hf]
+
 end SUNGenerators
 
 /-! ### The Gell-Mann matrices -/
