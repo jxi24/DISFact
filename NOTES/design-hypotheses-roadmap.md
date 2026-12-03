@@ -34,6 +34,8 @@ Collinear limit first (project lead, 2026-12-03). Phase C, with on-shell colline
 at `r = 0`, covers C⁽¹⁾, Z⁽¹⁾, the counterterms and the region-term hard parts. Phase T (real
 target, `k_T ≠ 0`) comes later.
 
+Current wave (phase C graph values, approximators, scheme constants): `NOTES/plan-wave3.md`.
+
 ### 2. H3.1: the target class is not empty
 Prove `exists_collinearScaling_nontrivial`:
 - give an explicit target amplitude with the right support (plus-momentum fraction in (0, 1]);

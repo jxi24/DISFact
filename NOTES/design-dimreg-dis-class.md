@@ -155,6 +155,8 @@ to `disIntegrand` on the R.15 path.
 4. G.34 and G.36 bodies (still TODO-defs): the order of §2, and blob legs in 4 dimensions.
 
 ## 7. Wave plan (after approval)
+Wave 3 (2026-12-03, after PRs #5–#10): `NOTES/plan-wave3.md`.
+
 - **Agent J:** E1 in Lean.
   - The slit-plane mass and the analyticity in `μ`.
   - The boundary-value lemma.
