@@ -118,3 +118,49 @@ contribute `0`.
 
 `Term.base` [GE.12a] is the unmodified term. `photonMom` [GE.3a] is the Q9 photon momentum, with
 `q² = −Q²` [GE.3b].
+
+## 7. Plan for the per-term evaluators GE.14 `termEval` and GE.15 `termEvalD`
+
+These hold the whole Feynman-rule engine for arbitrary cut graphs. The layers below are listed
+in build order; each can be its own PR.
+
+1. **Routing existence** (`GE.routing Γ ≠ none` for connected well-formed cut graphs): a spanning
+   tree, with the chords as coordinate lines. Cut lines should be chords wherever possible, so
+   that each cut `δ⁺` fixes one coordinate minus component ([LF.9]).
+2. **Pre-integrand (tensor network)** at full, possibly complex, loop momenta and finite `η`.
+   - Sum over index assignments (spin `Fin 4`, Lorentz `Fin 4`, colour `Fin 3`/`Fin 8`; Q17) of the
+     product of the vertex factors (Q4–Q7: `qqg`, `ggg`, `gggg`, ghost, current and counterterm
+     vertices, eikonal, `pdfOp`), the propagators `1/(p² + iη)` at `propMom`, the cut-line
+     numerators, `ins` and `gnum`, and `T.amp` on the target legs. The target legs come from the
+     target vertex's half-edges, with their side.
+   - Then the `F_i` projector (Q9), the labelling factor and the fermion-loop sign.
+   - In `d = 4` the Lorentz contraction is `DiracModel4.contract`. In `d = 4 − 2ε` it is
+     `DiracModelD.contract d`, which needs each gluon line's two ends in one Dirac string. That
+     holds for the one-loop graphs (a single fermion line through the hard part); the general
+     case is open.
+3. **Instantaneous terms dropped (Q-G2)** by construction: quark lines in virtual loops get the
+   on-shell numerator `p̸_on` (`p̸ = p̸_on + γ⁺p²/(2p⁺)`, report §4.2). The `l⁻` integrand then
+   decays like `|l⁻|^{−2}` for loops with at least two lines, and [LF.20] applies. For general
+   `ξ` the gauge term `k^μk^ν/k²` needs the same split (open; phase C is Feynman gauge).
+4. **Minus components:**
+   - cut coordinates are fixed by `δ⁺` (Jacobian [LF.10]);
+   - virtual loops: `limUnder (𝓝[>] 0)` of the Lebesgue `l⁻` integral at `η`, which equals the
+     residue sum by [LF.20];
+   - target loops with no `δ⁺`: Lebesgue (Q-G3).
+5. **Option (iii) subtractions:** the fixed-`l⁺` transverse asymptotes of the vertex and
+   self-energy subgraphs, with `μ_γ` from Agent M's closed forms.
+6. **B15 (b′) deformation:** per virtual loop, find the ring zeros of the residue-evaluated
+   denominators (`μ_ij < 0`, report §2). On the detour [LF.25] in `u = |l_T − c|²` with
+   `a, b, h ∝ |μ_ij|`, evaluate the layer-2 pre-integrand at the complex `l_T` and multiply by the
+   Jacobian. [LF.26] gives agreement with the `η → 0` value. **Open point:** a one-loop
+   integrand can have several rings with different centres `c_ij`. The single-variable detour of
+   the B15 decision covers one ring per loop, or several with a common centre, as in the DIS
+   vertex (one ring, `Δ = k`). For distinct centres the detours must be nested or separated in
+   `l_T`; this goes on the B15 REVISIT list.
+7. **`termEvalD`:** the same layers with `DiracModelD`, then `l_T` by `D` at `r = 0` and `l⁺`
+   by `endpointDR`. Phase C also needs the LSZ factors (Q-G1) and the struck-quark `δ(1 − z)`
+   weight [LF.12]; G.37/G.38 (Agent H) do this for partonic targets and should share layers 2–4.
+
+Rough size: layers 1–4 are the bulk (several hundred lines of definitions plus lemmas). Layers 5
+and 6 depend on M's constants and on the B15 REVISIT. A split between agents is worth
+considering: one agent on layers 1–2, G on layers 3–6.
