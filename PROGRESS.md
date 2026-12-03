@@ -432,6 +432,17 @@ expected).
 | P0.FP.E13 | `DISFact.DR.meromorphicOn_productClosedFormC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
 | P0.FP.E | `DISFact.DR.radialDimReg_radialProductC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | Propagator products at `r = 0` with E1 complex masses |
 | P0.FP.Ea | `DISFact.DR.radialDimReg_propagatorProductC_zero` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | [P0.FP.E] in terms of `propagatorProductC` |
+| P0.FP.E14 | `DISFact.DR.radialDimReg_numeratorC` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | Numerators `(l²)^k` with E1 masses |
+| P0.FP.E15 | `DISFact.DR.radialDimReg_masslessC` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | Massless lines with E1 masses |
+| P0.FP.E16a | `DISFact.DR.meromorphicNFOn_radialDimReg` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.E16b | `DISFact.DR.eq_of_codiscrete_of_analyticAt` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.E16 | `DISFact.DR.radialDimReg_radialProductC_apply` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | The E1 product formula pointwise |
+| P0.FP.Ed5 | `DISFact.DR.boundaryPow` | `DISFact/DimReg/FeynmanE1Limit.lean` | def | def | Boundary value from below |
+| P0.FP.E17a | `DISFact.DR.tendsto_cpow_boundaryPow` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.Ed6 | `DISFact.DR.feynMassIntegralBV` | `DISFact/DimReg/FeynmanE1Limit.lean` | def | def | Boundary-value Feynman-parameter integral |
+| P0.FP.E17b | `DISFact.DR.ae_abs_feynMass_mem_Icc` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.E17c | `DISFact.DR.norm_cpow_sub_mul_I_le` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.E18 | `DISFact.DR.tendsto_radialDimReg_radialProductC_boundary` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | The `i0` boundary value of E1 products |
 | H1.d6 | `DISFact.DR.translate` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Translation |
 | H1.d7 | `DISFact.DR.rescale` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Rescaling |
 | H1 | `DISFact.DimReg.WilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | Wilson's axioms |

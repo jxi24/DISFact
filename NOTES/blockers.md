@@ -309,3 +309,37 @@ d-dimensional contraction fields, the structure could become inconsistent at non
 without anyone noticing (vacuous `ε ≠ 0` graph values). Suggest a model for every `d ∈ ℂ`
 (e.g. the standard construction with an infinite-dimensional `V` and a formal trace), or at least
 a consistency check of the new fields against the trace rules.
+
+## B15 — `i0` limit of E1 products when the real parts `Bᵢ` have mixed signs (Agent J2, 2026-12-03)
+
+**Status:** open, not a statement problem. Nothing is `sorry`; the case is simply not stated.
+
+**What is proved** (`DISFact/DimReg/FeynmanE1Limit.lean`):
+- [P0.FP.E16]: at `r = 0`, for E1 masses (`Im μᵢ < 0` or `μᵢ > 0`), the product formula
+  `π^{s/2} Γ((s+a)/2)/Γ(s/2) · Γ(Σb − (s+a)/2)/∏Γ(bᵢ) · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢμᵢ)^{(s+a)/2−Σb}`
+  holds at every `s` off the poles of `Γ((s+a)/2)` and `Γ(Σb − (s+a)/2)`. This set does not
+  depend on the masses.
+- [P0.FP.E18]: the `i0` limit `μᵢ = Bᵢ − iη`, `η → 0⁺` (E1(b)) exists at every such `s` when all
+  `Bᵢ > 0` or all `Bᵢ < 0`. The value is the same formula with `(Σ xᵢBᵢ − i0)^w`.
+
+**What is missing:** mixed signs, for example a bubble below and above threshold with
+`B₀ < 0 < B₁`. Then `Δ(x) = Σ xᵢBᵢ` vanishes on a hyperplane inside the simplex, and the limit of
+`∫ w(x) (Δ(x) − iη)^W dx` is the distribution `(Δ − i0)^W` integrated against the weight. That
+distribution is entire in `W` (Gel'fand–Shilov), but
+- dominated convergence works only for `Re W > −1`, and even that needs integrability of
+  `|Δ|^{Re W}` near a hyperplane in the simplex, which is not yet formalized;
+- at the physical point `W` is typically `−1 − ε` (bubble: `W = s/2 − 2`, `s = 2 − 2ε`), so the
+  continuation in `W` is needed. Integration by parts along a direction in which `Δ` is linear
+  raises `W` by one, but it creates boundary terms on the simplex faces.
+
+**Possible routes:**
+1. One-dimensional first (the bubble): deform the `t`-contour of `∫₀¹ … (tB₀ + (1−t)B₁ − iη)^W dt`
+   away from the zero `t*`, then take uniform convergence. Mathlib has Cauchy's theorem for
+   rectangles, so use a rectangular detour around `t*`.
+2. Gel'fand–Shilov: write `(x − i0)^W` via `x_+^W` and `x_-^W` with `e^{−iπW}`, and continue
+   `x_±^W` in `W` with the endpoint machinery of P0.E2 (`endpointDR`), splitting the `t`-integral
+   at `t*`.
+
+**Question for the lead:** do the one-loop phase-C graphs (Agent G's O1 list) contain E1
+denominators whose real parts have mixed signs on the Feynman simplex? If they don't, B15 only
+matters for phase T.
