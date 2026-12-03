@@ -171,8 +171,8 @@ there are no such propagators. Since `A(R) ⊇ A(R')` for `R ≤ R'`, `λ_R ≥ 
 region whose `A` is only the target has `λ = 0` (Collins's all-hard region).
 
 **Body** (Agent I, 2026-12-03; `NOTES/design-lightfront.md` §5): line momenta from the routing
-[GE.7] ([RG.12.d1]), with `k⁻` the on-shell value `k_T²/(2k⁺)` on every line (choice recorded as
-`NOTES/questions.md` Q-I7); `0` if the graph has no routing. -/
+[GE.7] ([RG.12.d1]), with `k⁻` the on-shell value `k_T²/(2k⁺)` on every line (decision of the project lead,
+2026-12-03, `NOTES/questions.md` Q-I7); `0` if the graph has no routing. -/
 noncomputable def regionScale (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) :
     LoopMomenta Γ → ℝ :=
   fun ℓ => match GE.routing Γ with

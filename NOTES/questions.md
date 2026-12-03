@@ -287,10 +287,9 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   an `A`–`H` line momentum ([RG.11.d3]). This projects every inflow exactly when the routing
   carries no `q` on `A`–`H` lines, i.e. `q` flows only through vertices outside every region's `A`.
   Asked G for a routing with this property, or a lemma. (`inflowLoops`, `regionScale`)
-- **Q-I7 — `k⁻` in the region scale. CHOICE (Agent I, 2026-12-03; G left it to I).** [RG.12]
+- **Q-I7 — `k⁻` in the region scale. DECIDED (lead, 2026-12-03): on-shell `k⁻` approved.** Originally a choice by Agent I (G left it to I). [RG.12]
   uses the on-shell value `k_T²/(2k⁺)` ([LF.7]) for every line of `A(R)`, cut or virtual, instead
-  of a residue value (which depends on the term). It has the same collinear scaling. For the lead
-  to confirm. (`regionScale`)
+  of a residue value (which depends on the term). It has the same collinear scaling. (`regionScale`)
 - **Q-I8 — several gluons entering `H` on a side with no quark. DECIDED (lead, 2026-12-03): sum
   over the choices** of the physical gluon (Collins's K/G decomposition): the chosen gluon gets the
   transverse projection (Q-I5), the others the K-gluon replacement. Original question: The region
