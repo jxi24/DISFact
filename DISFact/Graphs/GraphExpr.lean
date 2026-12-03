@@ -394,6 +394,22 @@ inductive PairProj (Γ : CutGraph nf)
   | quark (hL hR : Fin Γ.g.nH)
   | gluon (hL hR : Fin Γ.g.nH)
 
+/-- **[GE.11e] Kind of a one-loop UV-divergent subgraph** with an option (iii) subtraction (B12,
+G.35 docstring; Agent M's spec on PR #14). -/
+inductive UVKind
+  | vertex
+  | selfEnergy
+
+/-- **[GE.11f] An option (iii) UV subtraction** on loop `loop`: the subgraph's large-`|v|`
+asymptote at fixed `l⁺` up to order `|v|⁻²`, with the `|v|⁻²` term IR-regulated by the tuned mass
+`μ_γ` (`DISFact/Graphs/SchemeConstants.lean`, [G.35s.3], [G.35s.4]). The subtraction term `s_γ`
+itself is Agent M's definition. -/
+structure UVSub (Γ : CutGraph nf) where
+  /-- the loop of the UV-divergent subgraph -/
+  loop : Fin Γ.g.loops
+  /-- its kind -/
+  kind : UVKind
+
 /-- **[GE.12] A factorized term** of a graph expression (B18, S1): kinematic data, a routing, a
 momentum substitution for each vertex factor (`vsub`) and for the propagator on the line of each
 half-edge (`lsub`; the two half-edges of a line should agree), a Dirac operator inserted on each
@@ -419,6 +435,13 @@ structure Term (Γ : CutGraph nf) where
   /-- collinear pair projections at `A`/`H` interfaces [GE.11d], all applied (they sit on disjoint
   half-edge pairs; nested approximators `T_R(C_{R'}Γ)` add one each, Agent I on PR #14) -/
   pairProj : List (PairProj Γ)
+  /-- option (iii) UV subtractions [GE.11f] (Agent M) -/
+  uvSub : List (UVSub Γ)
+  /-- B19 (A) final-state mapping: the target leg (its half-edge at the target vertex) whose
+  momentum in `T.amp`'s argument is mapped `k ↦ k̂` with `(k̂ + q)² = 0` [GE.E11d]. Only the
+  blob's argument moves; hard factors stay at `k` (Agent M, PR #14), so the mapping commutes with
+  the approximators. -/
+  blobMap : Option (Fin Γ.g.nH)
 
 /-- **[GE.12a] The unmodified term** of a cut graph: identity substitutions, no insertions,
 Feynman-gauge gluon numerators, no PDF counterterm. -/
@@ -431,6 +454,8 @@ def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ
   gnum := fun _ => .feynman
   pdfCt := none
   pairProj := []
+  uvSub := []
+  blobMap := none
 
 /-- **[GE.12b] Momentum seen by the vertex factor** at `vtx h` for its half-edge `h`. -/
 noncomputable def Term.vertexMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
@@ -819,16 +844,31 @@ theorem tLegs_get (vT : Fin Γ.g.nV) (j : Fin (tLegs vT).length) :
   simp [tLegs, List.get_eq_getElem]
   rfl
 
+/-- **[GE.E11d] B19 (A) final-state mapping** of a target-leg momentum: `k̂` has the minus and
+transverse components of `k` and the plus component fixed by `(k̂ + q)² = 0`,
+`k̂⁺ = k_T²/(2(k⁻ + q⁻)) − q⁺` (for `k⁻ + q⁻ ≠ 0`). -/
+noncomputable def blobMapMom (q k : LC) : LC :=
+  ⟨‖k.perp‖ ^ 2 / (2 * (k.minus + q.minus)) - q.plus, k.minus, k.perp⟩
+
+/-- **[GE.E11e]** `(k̂ + q)² = 0` when `k⁻ + q⁻ ≠ 0` and `q_T = 0`. -/
+theorem blobMapMom_onShell (q k : LC) (hq : q.perp = 0) (h : k.minus + q.minus ≠ 0) :
+    LC.dot (lcAdd (blobMapMom q k) q) (lcAdd (blobMapMom q k) q) = 0 := by
+  simp only [LC.dot, lcAdd, blobMapMom, hq, add_zero, real_inner_self_eq_norm_sq]
+  field_simp
+  ring
+
 /-- **[GE.E11] Target factor:** `T.amp` on the legs of the target vertex `vT`, with the leg
-momenta flowing out of `T` on the left of the cut and into `T` on the right (G.29), and the
-labels of the target's half-edges. -/
+momenta flowing out of `T` on the left of the cut and into `T` on the right (G.29), the leg
+marked by `blobMap` at its mapped momentum [GE.E11d] (B19 (A)), and the labels of the target's
+half-edges. -/
 noncomputable def targetFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV) :
     ℂ :=
   let hs := hList Γ vT
   t.kin.T.amp (tLegs vT)
     (fun j =>
       let h := hs.get (Fin.cast (tLegs_length vT) j)
-      if Γ.side (Γ.g.vtx (Γ.g.pair h)) then t.vertexMom h ℓ else lcNeg (t.vertexMom h ℓ))
+      let k := if Γ.side (Γ.g.vtx (Γ.g.pair h)) then t.vertexMom h ℓ else lcNeg (t.vertexMom h ℓ)
+      if t.blobMap = some h then blobMapMom t.kin.q k else k)
     (fun j => cast (congrArg FieldKind.spinIdx (tLegs_get vT j).symm)
       (σ (hs.get (Fin.cast (tLegs_length vT) j))).1)
     (fun j => cast (congrArg FieldKind.colorIdx (tLegs_get vT j).symm)
@@ -963,7 +1003,8 @@ PDF terms (`kin.pdf ≠ none`) give `0` here: PDF graph values are dim-reg value
 `evalD D pdfExpr`), and a four-dimensional PDF integrand would carry the cut eikonal line's
 `δ(k⁺ − ξP⁺)` in an integration variable; their rules (operator `γ⁺/2` [GE.E13a], eikonal vertices
 and lines [GE.E9], [GE.E10]) are in the shared factor layer for [GE.15].
-**Not yet included (hence still TODO-def):** the option (iii) fixed-`l⁺` transverse subtractions (G.35 docstring; needs Agent M's
+**Not yet included (hence still TODO-def):** the subtraction terms of `uvSub` [GE.11f] (Agent M
+writes `s_γ`); the option (iii) fixed-`l⁺` transverse subtractions (G.35 docstring; needs Agent M's
 constants); the B15 (b′) detour near non-pinch ring zeros ([LF.25], [LF.26]); the overall
 normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
 is to be fixed by the Born check (Agent H). -/

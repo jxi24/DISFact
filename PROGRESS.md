@@ -1095,3 +1095,7 @@ expected).
 | GE.E9d | `DISFact.GE.eikChain` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E9a | `DISFact.GE.eikNear` | `DISFact/Graphs/GraphExpr.lean` | def | def | Operator-side half-edges |
 | GE.E13a | `DISFact.GE.opFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | PDF operator factor |
+| GE.11e | `DISFact.GE.UVKind` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Kind of a one-loop UV-divergent subgraph |
+| GE.11f | `DISFact.GE.UVSub` | `DISFact/Graphs/GraphExpr.lean` | structure | def | An option (iii) UV subtraction |
+| GE.E11d | `DISFact.GE.blobMapMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | B19 (A) final-state mapping |
+| GE.E11e | `DISFact.GE.blobMapMom_onShell` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
