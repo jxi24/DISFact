@@ -512,7 +512,7 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    at `t*`.
 
 
-## B19 — real target: final-state singularities lie inside the target-leg integral — MOVED TO PHASE T (lead, 2026-12-03)
+## B19 — real target: final-state singularities lie inside the target-leg integral — DECIDED 2026-12-03: option (A), H3 Hölder clause (PR #18); REVISIT (B)
 
 *Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12-constants.md` §2.2). Affects:* G.34, G.35,
 H5 `integrable`, R.15 for real targets (phase T).
@@ -530,5 +530,15 @@ plus prescription), with H5 stated per sum of cuts — recommended; (B) Collins'
 amplitude with the final-state contour deformed (as B15 (b′)), `F` as a discontinuity;
 (C) defer real targets. Phase C (partonic) is unaffected.
 
-*Decision (project lead, 2026-12-03): moved to phase T.* Options (A), (B), (C) stay open until
-phase T starts.
+*Decision (project lead, 2026-12-03): option (A)* (`NOTES/questions.md` Q-B19; implemented in
+PR #18: `CollinearScaling.holder` with `decayWeight`, `collinearDist`, `InteriorConserving`;
+`gaussTarget` re-proved). It supersedes an earlier "moved to phase T". REVISIT (B): Collins's
+locally averaged statement (§11.2.1) on the uncut amplitude, for non-smooth targets and `x → 1`.
+
+*One exponent suffices at one loop (Agent M, 2026-12-03):* near `K² → 0` the summed cuts are at
+worst `[ln^m(K²)/K²]₊` (soft and collinear coincide: one pole times logs, no higher power). With
+`collinearDist` linear in `Δk⁺` and `K²` linear in `Δk⁺`, `holder` gives
+`|T(k) − T(k̂)| ≲ (K²)^α`, and `∫₀ t^{α−1}|ln t|^m dt < ∞` for every `α > 0`. The `ε`-continued
+target-leg integral (G.34) is analytic for `Re ε < α`, which contains `ε = 0`. The mapping
+`k → k̂` (change `k⁺` only, so that `K̂² = 0`) keeps momentum conservation and, for `x` in the
+interior, the margin of `InteriorConserving`.

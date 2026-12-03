@@ -167,12 +167,35 @@ collinear at `K² → 0` coincide there). That is the first item if (A) is chose
 - The lead's review of PR #8 already noted that per-sum-of-cuts does not fix B15 (timelike legs).
   B19 is a second, independent reason.
 
+### 2.5 After the decision on B19 (option (A), PR #18)
+- **One Hölder exponent suffices at one loop.** Near `K² → 0` the summed cuts are at worst
+  `[ln^m(K²)/K²]₊`. Soft and collinear coincide there, giving one pole times powers of logs and no
+  higher power. `collinearDist` is linear in `Δk⁺`, and so is `K²`, so `holder` gives
+  `|T(k) − T(k̂)| ≲ (K²)^α` (times decay weights). Then `∫₀ t^{α−1}|ln t|^m dt < ∞` for all
+  `α > 0`.
+- **G.34:** the target-leg integral is continued in `ε` by subtracting `T` at `K̂² = 0`,
+  `∫ (K²)^{−1−ε}(T(k) − T(k̂)) + T(k̂)·(continued power integral)`. It is analytic for
+  `Re ε < α`, a neighbourhood of `0`.
+- **Mapping:** `k → k̂` changes only `k⁺` (so `K̂² = 0`). It keeps momentum conservation across
+  the cut, and for `x` in the interior it keeps the margin of `InteriorConserving`.
+- **The R-cut rule (§2.1) is unchanged.** It is the LSZ convention on the cut line. With (A), the
+  virtual cut (`R δ⁺(K²)`, evaluated at `k̂`) and the real cut combine through the mapping.
+- **H5 per sum of cuts, adjusted.** The per-sum-of-cuts form now works, but only for the
+  *mapped* combination (real at `k` plus virtual at `k̂` with the plus prescription), not for a
+  plain sum at fixed variables. Proposal: G.35 forms this combined integrand for the final-state
+  cuts of each forward graph (in G's `disExpr`, PR #14), and H5 `integrable` is stated for it.
+  Whether that changes the statement of H5 depends on how G indexes `disIntegrand`:
+  - if the combined integrand is attached to one representative graph and the others get `0`, H5
+    keeps its form;
+  - otherwise H5 must quantify over forward graphs.
+  This needs the lead's decision once G's PR shows the indexing.
+
 ## 3. Decisions needed
 1. B12.5 cut-line rule (R-cut) for G.34: amputate cut-line self-energy and counterterm insertions
    (value `0`) and put the residue factor `R = 1 − ct(ctQuark f 1)` on cut massless lines.
    Coordinate with G (`agent-g-graph-values`).
-2. B19: option (A), (B) or (C). *Decision (lead, 2026-12-03): moved to phase T; the options stay
-   open until then.*
+2. B19: **DECIDED (lead, 2026-12-03): option (A)**, implemented in PR #18 (`CollinearScaling.holder`).
+   REVISIT (B). The earlier "moved to phase T" is superseded. See §2.5.
 3. Whether the vertex constant should be checked in phase-T kinematics (`k_T ≠ 0`) before G.35 is
    written for real targets.
 
