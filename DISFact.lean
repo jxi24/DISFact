@@ -24,6 +24,8 @@ import DISFact.Graphs.LightFront
 import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.WilsonLine
 import DISFact.Graphs.FermionChain
+import DISFact.Graphs.Model.SM
+import DISFact.Graphs.Model.SMChecks
 import DISFact.Subtraction.Identity
 import DISFact.Subtraction.RemainderAbstract
 import DISFact.Renorm.MSbar

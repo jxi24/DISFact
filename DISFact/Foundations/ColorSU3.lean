@@ -59,6 +59,20 @@ theorem comm_eq (hN : 1 ≤ N) (a b : Fin (N ^ 2 - 1)) :
   rw [I_sq]
   ring
 
+/-- **[F2.6a]** The structure constants are cyclic: `f^{abc} = f^{bca}`. -/
+theorem structConst_cyclic (a b c : Fin (N ^ 2 - 1)) :
+    G.structConst a b c = G.structConst b c a := by
+  simp only [structConst, sub_mul, Matrix.trace_sub]
+  rw [Matrix.trace_mul_cycle (G.t b) (G.t c) (G.t a),
+    Matrix.trace_mul_cycle (G.t c) (G.t b) (G.t a), Matrix.trace_mul_cycle (G.t a) (G.t c) (G.t b)]
+
+/-- **[F2.6b]** The structure constants are antisymmetric: `f^{bac} = −f^{abc}`. -/
+theorem structConst_swap (a b c : Fin (N ^ 2 - 1)) :
+    G.structConst b a c = -G.structConst a b c := by
+  simp only [structConst]
+  rw [← neg_sub (G.t a * G.t b), Matrix.neg_mul, Matrix.trace_neg]
+  ring
+
 end SUNGenerators
 
 /-! ### The Gell-Mann matrices -/
