@@ -390,6 +390,15 @@ expected).
 | P0.FP.6c | `DISFact.DR.feynMassIntegral_one` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
 | P0.FP.6 | `DISFact.DR.radialDimReg_bubble` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | The two-point bubble at `r = 0`, two massive lines |
 | P0.FP.6d | `DISFact.DR.radialDimReg_bubble_massless` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Both lines massless: scaleless |
+| P0.FP.7d | `DISFact.DR.rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | def | def | Right half plane |
+| P0.FP.7a | `DISFact.DR.isOpen_rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7b | `DISFact.DR.isPreconnected_rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7c | `DISFact.DR.frequently_ofReal_pos_nhdsNE_one` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7e | `DISFact.DR.feynTwoIntegrandC` | `DISFact/DimReg/FeynmanComplex.lean` | def | def | Complex two-factor integrand |
+| P0.FP.7f | `DISFact.DR.min_le_re_convex` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7g | `DISFact.DR.differentiableOn_feynTwo` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | Holomorphy of the two-factor integral in one mass |
+| P0.FP.7h | `DISFact.DR.differentiableOn_cpow_neg` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7 | `DISFact.DR.feynman_two_powC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | Two-factor Feynman parametrization with complex masses |
 | H1.d6 | `DISFact.DR.translate` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Translation |
 | H1.d7 | `DISFact.DR.rescale` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Rescaling |
 | H1 | `DISFact.DimReg.WilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | Wilson's axioms |
