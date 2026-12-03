@@ -24,6 +24,7 @@ import DISFact.Graphs.LightFront
 import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.SelfEnergy
+import DISFact.Graphs.PartonicVertex
 import DISFact.Graphs.WilsonLine
 import DISFact.Subtraction.Identity
 import DISFact.Subtraction.RemainderAbstract

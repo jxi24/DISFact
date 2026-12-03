@@ -676,6 +676,15 @@ expected).
 | LF.10a | `DISFact.LF.cutFactor_nonneg` | `DISFact/Graphs/LightFront.lean` | theorem | proved |  |
 | LF.11 | `DISFact.LF.struck_dot_self` | `DISFact/Graphs/LightFront.lean` | theorem | proved | Struck quark in phase C |
 | LF.12 | `DISFact.LF.struckCutWeight` | `DISFact/Graphs/LightFront.lean` | def | def | Weight of the struck-quark cut in phase C |
+| G.37.V1a | `DISFact.PartonicV.masslessMassive` | `DISFact/Graphs/PartonicVertex.lean` | def | def |  |
+| G.37.V1 | `DISFact.PartonicV.masslessMassive_apply` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | Massless × massive transverse integral, pointwise |
+| G.37.V2 | `DISFact.PartonicV.vertexXIntegrand` | `DISFact/Graphs/PartonicVertex.lean` | def | def | Light-front `x`-integrand of the one-loop vertex |
+| G.37.V3 | `DISFact.PartonicV.vertexXIntegrand_radialDimReg` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | The vertex `x`-integrand with `radialDimReg` |
+| G.37.V4 | `DISFact.PartonicV.endpointDR_vertexXIntegrand` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | The vertex `x`-integral with `radialDimReg`: Beta functions |
+| G.37.V5 | `DISFact.PartonicV.endpointDR_vertexXIntegrand_closed` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | The vertex `x`-integral in closed form |
+| H.7 | `DISFact.PartonicV.oneLoop_norm` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | One-loop normalization identity |
+| G.37.V6 | `DISFact.PartonicV.vertexFormFactor` | `DISFact/Graphs/PartonicVertex.lean` | def | def | One-loop vertex form factor |
+| G.37.V7 | `DISFact.PartonicV.vertexFormFactor_radialDimReg` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | The phase-C one-loop vertex form factor in closed form |
 | G.34a.0 | `DISFact.SE.radialDimReg_zero_congr_eq` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
 | G.34a.1 | `DISFact.SE.tadpole_apply` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | Transverse tadpole with positive mass, pointwise |
 | G.34a.2a | `DISFact.SE.rpow_le_two_pow_abs` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
