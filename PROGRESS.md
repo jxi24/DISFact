@@ -641,6 +641,25 @@ expected).
 | LF.10a | `DISFact.LF.cutFactor_nonneg` | `DISFact/Graphs/LightFront.lean` | theorem | proved |  |
 | LF.11 | `DISFact.LF.struck_dot_self` | `DISFact/Graphs/LightFront.lean` | theorem | proved | Struck quark in phase C |
 | LF.12 | `DISFact.LF.struckCutWeight` | `DISFact/Graphs/LightFront.lean` | def | def | Weight of the struck-quark cut in phase C |
+| G.34a.0 | `DISFact.SE.radialDimReg_zero_congr_eq` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.1 | `DISFact.SE.tadpole_apply` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | Transverse tadpole with positive mass, pointwise |
+| G.34a.2a | `DISFact.SE.rpow_le_two_pow_abs` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.2b | `DISFact.SE.beta_isBigO_zero` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.2c | `DISFact.SE.continuousOn_beta` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.2 | `DISFact.SE.endpointRegAny_beta` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | The `ε`-continued endpoint integral of a Beta integrand |
+| G.34a.2d | `DISFact.SE.Gamma_ne_zero_of_norm_lt_one` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.2e | `DISFact.SE.re_lt_one_of_norm_lt_one` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.2f | `DISFact.SE.seIntegrand_radialDimReg` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | The light-front integrand of [G.34a.d1] with `radialDimReg` |
+| G.34a.2g | `DISFact.SE.endpointDR_seIntegrand` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | The `l⁺` integral of [G.34a] with `radialDimReg` |
+| G.34a.3d | `DISFact.SE.Gamma_two'` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.3a | `DISFact.SE.seA` | `DISFact/Graphs/SelfEnergy.lean` | def | def | The prefactor `A(ε)` of the self-energy loop |
+| G.34a.3 | `DISFact.SE.quarkSelfEnergy_radialDimReg` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | Closed form of the self-energy with `radialDimReg` |
+| G.34a.3b | `DISFact.SE.analyticAt_seA` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.3c | `DISFact.SE.seA_zero` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.4a | `DISFact.SE.msbarDelta2` | `DISFact/Graphs/SelfEnergy.lean` | def | def | MS-bar one-loop quark field counterterm |
+| G.34a.4b | `DISFact.SE.tendsto_seLoop_sub_msbarDelta2` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
+| G.34a.4 | `DISFact.SE.quarkSelfEnergy_finite` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | `se_finite` holds for the MS-bar `δ₂` |
+| G.34a.5 | `DISFact.SE.ct_ctQuark_eq_msbarDelta2` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | The self-energy pins the one-loop quark field counterterm |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |

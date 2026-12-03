@@ -22,6 +22,7 @@ import DISFact.Graphs.CutGraph
 import DISFact.Graphs.LightFront
 import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.FeynmanRules
+import DISFact.Graphs.SelfEnergy
 import DISFact.Graphs.WilsonLine
 import DISFact.Subtraction.Identity
 import DISFact.Subtraction.RemainderAbstract
