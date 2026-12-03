@@ -8,6 +8,7 @@ import DISFact.DimReg.MasterIntegrals
 import DISFact.DimReg.FeynmanParam
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
+import DISFact.Graphs.LightFront
 import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.WilsonLine
 import DISFact.Subtraction.Identity
