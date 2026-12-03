@@ -247,6 +247,13 @@ theorem sum_map_mul_right' {ι : Type*} (l : List ι) (a : A) (f : ι → A) :
   | nil => simp
   | cons b l ih => simp [ih, add_mul]
 
+/-- **[N.D6.aux]** Sums of pointwise sums. -/
+theorem sum_map_add' {ι : Type*} (l : List ι) (f g : ι → A) :
+    (l.map fun i => f i + g i).sum = (l.map f).sum + (l.map g).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih => simp [ih]; abel
+
 /-- **[N.D6.aux]** Sum over a `flatMap`. -/
 theorem sum_map_flatMap {ι κ : Type*} (l : List ι) (h : ι → List κ) (F : κ → A) :
     ((l.flatMap h).map F).sum = (l.map fun i => ((h i).map F).sum).sum := by
@@ -331,6 +338,181 @@ theorem LWord.evalv_toPoly (l : V) (w : LWord V) (h : w.toPoly.ok = true) :
     abel
 
 end Exact
+
+/-! ### The transverse sandwich and the CDR reduction -/
+
+/-- **[N.D7] Transverse sandwich** `γ_T^i M γ_{T,i} = γ^μ M γ_μ − n̸ M n̸̄ − n̸̄ M n̸`, for a null pair
+`n`, `n̄` with `n·n̄ = 1` (`g^{μν} = n^μ n̄^ν + n̄^μ n^ν + g_T^{μν}`). -/
+def sandwichT {V : Type*} (n nb : V) (M : DiracWord V) : DiracWord V :=
+  .add (.sandwich M)
+    (.smul (-1) (.add (.mul (.mul (.slash n) M) (.slash nb)) (.mul (.mul (.slash nb) M) (.slash n))))
+
+/-- **[N.D9] CDR coefficient** `l_T²/(d − 2)` (`lsq = l_T·l_T = −|l_T|²`, metric (+,−,−,−)). -/
+noncomputable def cdrCoeff (lsq d : ℂ) : ℂ := lsq / (d - 2)
+
+/-- **[N.D9.aux]** The sum of a list of words (`0 · 1` for the empty list). -/
+def wsum {V : Type*} : List (DiracWord V) → DiracWord V
+  | [] => LPoly.zeroW
+  | w :: ws => .add w (wsum ws)
+
+/-- **[N.D9] The CDR-reduced word:** `w₀ + Σ_{(C, M)} C[κ · sandwichT(M)]` with
+`κ = cdrCoeff lsq d`; the degree-1 part averages to zero. -/
+def LPoly.cdr {V : Type*} (n nb : V) (κ : ℂ) (p : LPoly V) : DiracWord V :=
+  .add p.c0 (wsum (p.c2.map fun CM => CM.1.apply (.smul κ (sandwichT n nb CM.2))))
+
+/-- **[N.D9] CDR reduction of a word** with a symbolic `l̸_T` (`none` when the expansion is not
+`ok`): evaluate it with `DiracWord.eval (DiracModelD.rules d)` (Q-M3, Q-G6 (a)). -/
+noncomputable def LWord.cdr {V : Type*} (n nb : V) (lsq d : ℂ) (w : LWord V) :
+    Option (DiracWord V) :=
+  if w.toPoly.ok then some (w.toPoly.cdr n nb (cdrCoeff lsq d)) else none
+
+section Reduction
+
+variable {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Algebra ℂ A]
+  (D : DiracTraceRules d V A)
+
+/-- **[N.D9]** Value of a word sum. -/
+theorem eval_wsum (ws : List (DiracWord V)) : (wsum ws).eval D = (ws.map (eval D)).sum := by
+  induction ws with
+  | nil => simp [wsum, LPoly.zeroW]
+  | cons w ws ih => simp [wsum, ih]
+
+/-- **[N.D9]** Value of the CDR-reduced word. -/
+theorem eval_cdr (n nb : V) (κ : ℂ) (p : LPoly V) :
+    (p.cdr n nb κ).eval D =
+      p.c0.eval D + (p.c2.map fun CM => CM.1.lin D (κ • (sandwichT n nb CM.2).eval D)).sum := by
+  simp only [LPoly.cdr, eval_add, eval_wsum, List.map_map, Function.comp_def, Ctx.eval_apply,
+    eval_smul]
+
+/-- **[N.D8a] The transverse space has dimension `d − 2`:** `γ_T^i γ_{T,i} = d − 2`. -/
+theorem eval_sandwichT_one (n nb : V) (hn : D.g n nb = 1) :
+    (sandwichT n nb (.one : DiracWord V)).eval D = algebraMap ℂ A (d - 2) := by
+  have h := D.anticomm n nb
+  rw [hn] at h
+  simp only [sandwichT, eval_add, eval_sandwich_one, eval_smul, eval_mul, eval_slash, eval_one,
+    mul_one, h]
+  rw [map_sub, neg_one_smul, ← sub_eq_add_neg, map_ofNat]
+
+/-- **[N.D8b] A transverse vector:** `γ_T^i a̸ γ_{T,i} = −(d − 4) a̸` when `a·n = a·n̄ = 0`, as for
+`d − 2` transverse dimensions. -/
+theorem eval_sandwichT_slash (n nb a : V) (hn : D.g n nb = 1) (ha : D.g n a = 0)
+    (hb : D.g nb a = 0) :
+    (sandwichT n nb (.slash a)).eval D = (-(d - 4)) • D.γ a := by
+  have h := D.anticomm n nb
+  rw [hn, mul_one] at h
+  have h1 : D.γ n * D.γ a = -(D.γ a * D.γ n) := by
+    rw [D.slash_mul_slash, ha]; simp
+  have h2 : D.γ nb * D.γ a = -(D.γ a * D.γ nb) := by
+    rw [D.slash_mul_slash, hb]; simp
+  have hsum : D.γ n * D.γ a * D.γ nb + D.γ nb * D.γ a * D.γ n =
+      -(D.γ a * (D.γ n * D.γ nb + D.γ nb * D.γ n)) := by
+    rw [h1, h2]; noncomm_ring
+  simp only [sandwichT, eval_add, eval_sandwich_slash, eval_smul, eval_mul, eval_slash]
+  rw [hsum, h, ← Algebra.commutes, ← Algebra.smul_def]
+  module
+
+end Reduction
+
+/-! ### Justification at `d = 4`: CDR is the angular average -/
+
+namespace FourD
+
+open DiracModel4
+
+/-- **[N.D10.aux]** Light-cone pair `n = e₀ + e₃`, `n̄ = (e₀ − e₃)/2`: null, `n·n̄ = 1`. -/
+def nP : Fin 4 → ℂ := ![1, 0, 0, 1]
+
+/-- **[N.D10.aux]** `n̄ = (e₀ − e₃)/2`. -/
+noncomputable def nM : Fin 4 → ℂ := ![1 / 2, 0, 0, -1 / 2]
+
+/-- **[N.D10.aux]** Transverse unit vectors `e₁`, `e₂`. -/
+def e1 : Fin 4 → ℂ := ![0, 1, 0, 0]
+
+/-- **[N.D10.aux]** `e₂`. -/
+def e2 : Fin 4 → ℂ := ![0, 0, 1, 0]
+
+/-- **[N.D10.aux]** `n·n̄ = 1`. -/
+theorem g_nP_nM : DiracModel4.g nP nM = 1 := by
+  simp [DiracModel4.g, nP, nM]; norm_num
+
+/-- **[N.D10.aux]** In the four-dimensional model, `sandwichT M = −(γ₁ M γ₁ + γ₂ M γ₂)`. -/
+theorem eval_sandwichT (M : DiracWord (Fin 4 → ℂ)) :
+    (sandwichT nP nM M).eval (DiracModelD.rules 4) =
+      -(DiracModel4.γ e1 * M.eval (DiracModelD.rules 4) * DiracModel4.γ e1 +
+        DiracModel4.γ e2 * M.eval (DiracModelD.rules 4) * DiracModel4.γ e2) := by
+  set X := M.eval (DiracModelD.rules 4)
+  have hc : (DiracWord.sandwich M).eval (DiracModelD.rules 4) =
+      ∑ μ, η μ • (DiracModel4.γ (Pi.single μ 1) * X * DiracModel4.γ (Pi.single μ 1)) := by
+    change DiracModelD.contract 4 (DiracTraceRules.sandwich DiracModel4.γ X) = _
+    rw [DiracModelD.contract_four, DiracModel4.contract_sandwich]
+  have hn : nP = Pi.single 0 1 + Pi.single 3 1 := by
+    funext i; fin_cases i <;> simp [nP]
+  have hm : nM = (1 / 2 : ℂ) • (Pi.single 0 1 - Pi.single 3 1) := by
+    funext i; fin_cases i <;> simp [nM] <;> norm_num
+  have h1 : e1 = Pi.single 1 1 := by funext i; fin_cases i <;> simp [e1]
+  have h2 : e2 = Pi.single 2 1 := by funext i; fin_cases i <;> simp [e2]
+  simp only [sandwichT, eval_add, eval_smul, eval_mul, eval_slash, hc]
+  change _ + (-1 : ℂ) • (DiracModel4.γ nP * X * DiracModel4.γ nM +
+    DiracModel4.γ nM * X * DiracModel4.γ nP) = _
+  rw [hn, hm, h1, h2]
+  simp only [Fin.sum_univ_four, η, map_add, map_sub, map_smul]
+  simp only [Fin.isValue, ite_true, show (1 : Fin 4) ≠ 0 by decide, show (2 : Fin 4) ≠ 0 by decide,
+    show (3 : Fin 4) ≠ 0 by decide, ite_false, one_smul]
+  simp only [add_mul, mul_add, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, smul_add,
+    smul_sub, smul_smul]
+  module
+
+/-- **[N.D10] CDR is the angular average at `d = 4`.** For every expansion `p`, the average of
+its value over `l_T ∈ {±r e₁, ±r e₂}` (exact for the degree-≤ 2 numerators, hence equal to
+`(1/2π)∫ dθ` over the circle of radius `r`) is the CDR-reduced word evaluated in
+`DiracModelD.rules 4`, with `l_T² = −r²` and `d − 2 = 2`. With [N.D6] this applies to every word
+whose expansion is `ok`. -/
+theorem cdr_eq_average (p : LPoly (Fin 4 → ℂ)) (r : ℝ) :
+    (1 / 4 : ℂ) • (p.evalv (DiracModelD.rules 4) ((r : ℂ) • e1) +
+        p.evalv (DiracModelD.rules 4) (-((r : ℂ) • e1)) +
+        p.evalv (DiracModelD.rules 4) ((r : ℂ) • e2) +
+        p.evalv (DiracModelD.rules 4) (-((r : ℂ) • e2))) =
+      (p.cdr nP nM (cdrCoeff (-(r : ℂ) ^ 2) 4)).eval (DiracModelD.rules 4) := by
+  set D := DiracModelD.rules 4
+  rw [eval_cdr]
+  have hγ : ∀ v, D.γ v = DiracModel4.γ v := fun _ => rfl
+  -- the degree-1 terms cancel between `l` and `−l`
+  have hlin : ∀ v : Fin 4 → ℂ, (p.c1.map fun C => C.lin D (D.γ (-v))).sum =
+      -(p.c1.map fun C => C.lin D (D.γ v)).sum := by
+    intro v
+    rw [← neg_one_smul ℂ (List.sum _), ← sum_map_smul']
+    refine congrArg List.sum (List.map_congr_left fun C _ => ?_)
+    rw [map_neg, map_neg, neg_one_smul]
+  -- the degree-2 terms are even
+  have hq : ∀ v : Fin 4 → ℂ,
+      (p.c2.map fun CM => CM.1.lin D (D.γ (-v) * CM.2.eval D * D.γ (-v))).sum =
+        (p.c2.map fun CM => CM.1.lin D (D.γ v * CM.2.eval D * D.γ v)).sum := by
+    intro v
+    refine congrArg List.sum (List.map_congr_left fun CM _ => ?_)
+    rw [map_neg, neg_mul, mul_neg, neg_mul, neg_neg]
+  -- and quadratic in `r`
+  have hs : ∀ v : Fin 4 → ℂ,
+      (p.c2.map fun CM => CM.1.lin D (D.γ ((r : ℂ) • v) * CM.2.eval D * D.γ ((r : ℂ) • v))).sum =
+        ((r : ℂ) ^ 2) • (p.c2.map fun CM => CM.1.lin D (D.γ v * CM.2.eval D * D.γ v)).sum := by
+    intro v
+    rw [← sum_map_smul']
+    refine congrArg List.sum (List.map_congr_left fun CM _ => ?_)
+    rw [map_smul, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, map_smul, sq]
+  -- the reduced side
+  have hr : (p.c2.map fun CM => CM.1.lin D
+      (cdrCoeff (-(r : ℂ) ^ 2) 4 • (sandwichT nP nM CM.2).eval D)).sum =
+      (-cdrCoeff (-(r : ℂ) ^ 2) 4) •
+        ((p.c2.map fun CM => CM.1.lin D (D.γ e1 * CM.2.eval D * D.γ e1)).sum +
+          (p.c2.map fun CM => CM.1.lin D (D.γ e2 * CM.2.eval D * D.γ e2)).sum) := by
+    rw [← sum_map_add', ← sum_map_smul']
+    refine congrArg List.sum (List.map_congr_left fun CM _ => ?_)
+    rw [eval_sandwichT, map_smul, map_neg, map_add, hγ, hγ, smul_neg, neg_smul]
+  simp only [LPoly.evalv, hlin, hq, hs]
+  rw [hr]
+  simp only [cdrCoeff]
+  module
+
+end FourD
 
 end Chain
 

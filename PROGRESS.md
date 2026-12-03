@@ -617,9 +617,26 @@ expected).
 | N.D6.aux | `DISFact.Chain.sum_map_smul'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D6.aux | `DISFact.Chain.sum_map_mul_left'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D6.aux | `DISFact.Chain.sum_map_mul_right'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_add'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D6.aux | `DISFact.Chain.sum_map_flatMap` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D6.aux | `DISFact.Chain.sum_mul_sum` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D6 | `DISFact.Chain.LWord.evalv_toPoly` | `DISFact/Graphs/CDR.lean` | theorem | proved | The expansion is exact |
+| N.D7 | `DISFact.Chain.sandwichT` | `DISFact/Graphs/CDR.lean` | def | def | Transverse sandwich |
+| N.D9 | `DISFact.Chain.cdrCoeff` | `DISFact/Graphs/CDR.lean` | def | def | CDR coefficient |
+| N.D9.aux | `DISFact.Chain.wsum` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D9 | `DISFact.Chain.LPoly.cdr` | `DISFact/Graphs/CDR.lean` | def | def | The CDR-reduced word |
+| N.D9 | `DISFact.Chain.LWord.cdr` | `DISFact/Graphs/CDR.lean` | def | def | CDR reduction of a word |
+| N.D9 | `DISFact.Chain.eval_wsum` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D9 | `DISFact.Chain.eval_cdr` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D8a | `DISFact.Chain.eval_sandwichT_one` | `DISFact/Graphs/CDR.lean` | theorem | proved | The transverse space has dimension `d − 2` |
+| N.D8b | `DISFact.Chain.eval_sandwichT_slash` | `DISFact/Graphs/CDR.lean` | theorem | proved | A transverse vector |
+| N.D10.aux | `DISFact.Chain.FourD.nP` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.nM` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.e1` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.e2` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.g_nP_nM` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D10.aux | `DISFact.Chain.FourD.eval_sandwichT` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D10 | `DISFact.Chain.FourD.cdr_eq_average` | `DISFact/Graphs/CDR.lean` | theorem | proved | CDR is the angular average at `d = 4` |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
