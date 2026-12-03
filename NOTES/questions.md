@@ -218,3 +218,25 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   is defined on a contour deformed near the ring zeros, in the internal loop's transverse
   variable, on the side fixed by the Feynman `i0`. H3, H4, H5 and the main theorems are
   unchanged. Rationale and the revisit list: `NOTES/blockers.md` B15. (G.35, R.15)
+
+## From Agent N, model layer (2026-12-03, PR #15; all decided)
+
+- **Q-N1 — Counterterm coefficients right of the cut. DECIDED (project lead, 2026-12-03): approved,
+  `δ₁`, `δ₂` are not conjugated right of the cut.** Q4 says "complex-conjugate rules right
+  of the cut". For the Q-H1 counterterm vertices (`ctQuark` `+iδ₂p̸`, `ctCurrent` `+ieQδ₁γ^μ`)
+  the model layer conjugates the explicit `i` (and the real `e`, `Q`) but **not** `δ₂(ε)`,
+  `δ₁(ε)`: conjugating a function of complex `ε` would make the value non-meromorphic, and for
+  real `ε` the MS-bar coefficients are real, so the two agree there. Same for all other
+  `ε`-dependent factors right of the cut. Confirm? (`Model.SM.ctQuark`, `Model.SM.ctCurrent`,
+  [N.CT1], [N.CT2])
+- **Q-N2 — UFO source. DECIDED (project lead, 2026-12-03): use MadGraph5_aMC@NLO v3.6.0
+  `models/sm` (FeynRules 1.7.69, UFO 1.3), SHA-256 pinned in `scripts/ufo/mg5-3.6.0-sm.sha256`
+  and in the header of `Model/SM.lean`.** The FeynRules model database (`feynrules.irmp.ucl.ac.be`) resets the
+  connection from the cloud (no 403). `Model/SM.lean` is generated from MadGraph5_aMC@NLO v3.6.0
+  `models/sm` (FeynRules 1.7.69, UFO `__version__ = 1.3`, `scripts/ufo/fetch_mg5_sm.sh`, SHA-256
+  pinned), not from the lead's `SM_NLO` of SM v1.4.7. Its tree QCD+photon couplings and
+  structures are those Q4 lists (`Model/SMChecks.lean` proves the Q4 forms); Q4's name `VVV2`
+  for the three-gluon tensor is `VVV1` in this UFO (same tensor). Accept this source, or commit
+  `SM_NLO/` so the generator can be rerun on it?
+- **Q-N3 — Ghost propagator. DECIDED (project lead, 2026-12-03): approved, `i δ^{ab}/(p² + i0)`.** Q4 fixes `L_gh = −c̄ ∂^μ D_μ c` but no ghost propagator; the model
+  layer uses the one it implies, `i δ^{ab}/(p² + i0)` ([N.P3]). Confirm.
