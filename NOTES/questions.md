@@ -228,3 +228,28 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   construction. REVISIT: option (B), Collins's locally averaged statement on the uncut amplitude,
   as a later corollary for non-smooth targets and `x → 1`. (H3, G.34, G.35, H5)
 
+- **Q-H3-decay — condition 4 of H3, the decay variable. DECIDED (lead 2026-12-03): option (b);
+  REVISIT.** The old bound `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` forces every PDF of an
+  H3 target to stay bounded as `ξ → 0` and suppresses on-shell wee partons
+  (`k⁻ = k_T²/(2k⁺)` large). It is replaced by decay in the leg virtuality and `k_T`, with an
+  integrable growth at small `k⁺`: one `η ∈ (0, 1]` per target, and for every `N` a `C` with
+  `∏ⱼ |kⱼ⁺/P⁺|^{1−η} |amp| ≤ C ∏ⱼ (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}`. The `|k⁺|^{1−η}` factor
+  multiplies the left side, so nothing is forced at `k⁺ = 0`. Consequence for the Hölder clause
+  (B19): its interior [H3.d3] now also keeps each leg at `|kⱼ⁺| ≥ δP⁺`, since the amplitude may
+  be singular at `kⱼ⁺ = 0` (smoothness may fail at the boundaries: lead, 2026-12-03). `gaussTarget`
+  satisfies the new form with `η = 1` ([H3.1.c8]–[H3.1.c10]). REVISIT: each leg's `k⁻` integral
+  now gives a `1/|k⁺|`, so the multi-leg (K-gluon) analysis must control `k⁺ → 0`; this sits with
+  the B15 REVISIT item on the eikonal pole at `k₂⁺ = 0`. Question for Soper (Q11). (H3, H4, H5)
+
+- **Q-H3-colour — H3: the target is a colour singlet. DECIDED (lead 2026-12-03); implementation
+  after PR #15 (SU(3) model layer).** `amp` is invariant under every global `U ∈ SU(3)` acting on all
+  its colour indices at once, leg `j` in the representation fixed by its species: **3** (quark),
+  **3̄** (antiquark), adjoint (gluon, ghost, antighost), trivial (eikonal). This is global colour
+  invariance only. No Ward identities are imposed on `T`: gauge invariance of the results is kept
+  as a **check**, not an input (lead). Convention: which of quark/antiquark carries **3** vs **3̄**
+  is fixed by requiring every vertex of the model layer to be an invariant tensor
+  (`q̄qg ∝ Tᵃ`, `ggg ∝ f^{abc}`), proved as a consistency lemma. Hard vertices use the
+  **all-outgoing** convention (the UFO standard; lead 2026-12-03). The witness `gaussTarget` must
+  then carry an invariant colour factor (`δ_{c₁c₂}` on the `q q̄` leg pair, zero on other leg
+  lists), so that H3.1 stays proved. (H3, H3.1, G.29)
+

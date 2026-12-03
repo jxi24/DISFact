@@ -84,10 +84,12 @@ variable {nf : ℕ} (T : TargetSubgraph nf)
 noncomputable def P : LC := ⟨T.Pplus, T.m ^ 2 / (2 * T.Pplus), 0⟩
 
 /-- **[H3.d1] Decay weight** of a leg configuration at power `N`:
-`∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}`, the bound of H3 `decay`. -/
+`∏ⱼ (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}`, with `kⱼ² = 2kⱼ⁺kⱼ⁻ − |kⱼ_T|²` the leg virtuality: the bound
+of H3 `decay` and `holder` (decision of the project lead, 2026-12-03, condition 4 option (b);
+formerly `|kⱼ⁻| P⁺` in place of `|kⱼ²|`). -/
 noncomputable def decayWeight (N : ℝ) {legs : List (FieldKind nf × Bool)}
     (ks : Fin legs.length → LC) : ℝ :=
-  ∏ j, (1 + (|(ks j).minus| * T.Pplus + ‖(ks j).perp‖ ^ 2) / T.m ^ 2) ^ (-N)
+  ∏ j, (1 + (|LC.dot (ks j) (ks j)| + ‖(ks j).perp‖ ^ 2) / T.m ^ 2) ^ (-N)
 
 /-- **[H3.d2] Distance of two leg configurations in collinear units** (decision B19, option (A),
 project lead 2026-12-03): `Σⱼ |Δkⱼ⁺|/P⁺ + |Δkⱼ⁻| P⁺/m² + |Δkⱼ_T|/m`. Each term is invariant
@@ -99,12 +101,14 @@ noncomputable def collinearDist {legs : List (FieldKind nf × Bool)}
 
 /-- **[H3.d3] Interior, momentum-conserving leg configurations** at margin `δ` (decision B19,
 option (A), project lead 2026-12-03): momentum is conserved across the cut (componentwise), the
-total left plus fraction lies in `[δ, 1 − δ]`, and every leg has `|k⁺| ≤ (1 − δ) P⁺`. -/
+total left plus fraction lies in `[δ, 1 − δ]`, and every leg has `δ P⁺ ≤ |k⁺| ≤ (1 − δ) P⁺`. The
+lower bound keeps each leg away from `k⁺ = 0`, where `decay` (option (b), 2026-12-03) lets the
+amplitude grow like `|k⁺/P⁺|^{η−1}`. -/
 def InteriorConserving (δ : ℝ) (legs : List (FieldKind nf × Bool))
     (ks : Fin legs.length → LC) : Prop :=
   δ ≤ (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ∧
     (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1 - δ ∧
-    (∀ j, |(ks j).plus| ≤ (1 - δ) * T.Pplus) ∧
+    (∀ j, δ * T.Pplus ≤ |(ks j).plus| ∧ |(ks j).plus| ≤ (1 - δ) * T.Pplus) ∧
     (∑ j with (legs.get j).2 = true, (ks j).plus) =
         ∑ j with (legs.get j).2 = false, (ks j).plus ∧
       (∑ j with (legs.get j).2 = true, (ks j).minus) =
@@ -118,8 +122,8 @@ def InteriorConserving (δ : ℝ) (legs : List (FieldKind nf × Bool))
 is fixed as `Q → ∞`; `NOTES/questions.md` Q11); the amplitude vanishes unless
 the total plus momentum leaving on the left of the cut is a fraction in `(0, 1]` of `P⁺`
 (support); and it falls off faster than any power of the leg
-virtualities measured in units of `m`, uniformly in `P⁺`, so that `k⁻ ~ m²/P⁺` and `k_T ~ m`
-(collinear scaling).
+virtualities `|k²|` and of `k_T²` measured in units of `m²`, uniformly in `P⁺`, so that
+`k⁺k⁻ ~ m²` and `k_T ~ m` (collinear scaling).
 
 Per-leg support and momentum conservation (decision of the project lead, 2026-12-02, B10): the
 blob conserves momentum (what leaves on the left of the cut returns on the right), and every leg
@@ -132,6 +136,14 @@ Decay faster than any power (decision of the project lead, 2026-12-02, B10), cho
 also serves later pp work: it covers multi-leg blobs (each leg's integral converges), power
 corrections to any order and transverse-momentum moments. Perturbative power-law tails at large
 `k_T` are part of the explicit graphs outside `T`, not of `T` (question for Soper, Q11).
+
+Small `k⁺` (decision of the project lead, 2026-12-03, condition 4 option (b), REVISIT): the decay
+is in the virtuality `k² = 2k⁺k⁻ − k_T²` and in `k_T`, not in `k⁻` itself, and the amplitude may
+grow like `|k⁺/P⁺|^{η−1}`. So on-shell wee partons (`k⁻ = k_T²/(2k⁺)` large) are allowed, and the
+PDF may rise like a power as `ξ → 0`, as fitted sea and gluon PDFs do. The earlier form, decay in
+`|k⁻| P⁺ + k_T²`, forced every PDF to stay bounded as `ξ → 0`. The cost is a `1/|k⁺|` from each
+leg's `k⁻` integral, which the multi-leg (K-gluon) analysis must control near `k⁺ → 0`
+(`NOTES/blockers.md` B15, REVISIT list).
 
 Hölder continuity in the interior of the support (decision of the project lead, 2026-12-03, B19,
 option (A)): in the real target the final-state singularity `K² = (k + q)² → 0` lies inside the
@@ -160,12 +172,15 @@ structure CollinearScaling : Prop where
         ∑ j with (legs.get j).2 = false, (ks j).minus ∧
       (∑ j with (legs.get j).2 = true, (ks j).perp) =
         ∑ j with (legs.get j).2 = false, (ks j).perp
-  /-- decay in `k⁻` and `k_T` on the collinear scale, faster than any power (decision of the
-  project lead, 2026-12-02, B10): for each leg configuration and **every** `N` there is `C` with
-  `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` -/
-  decay : ∀ legs spins colors, ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
-    ‖T.amp legs ks spins colors‖ ≤
-      C * ∏ j, (1 + (|(ks j).minus| * T.Pplus + ‖(ks j).perp‖ ^ 2) / T.m ^ 2) ^ (-N)
+  /-- decay in the leg virtualities and `k_T` on the collinear scale, faster than any power
+  (decision of the project lead, 2026-12-02, B10), with an integrable growth at small `k⁺`
+  (decision of the project lead, 2026-12-03, condition 4 option (b), marked REVISIT): one exponent
+  `η ∈ (0, 1]`, and for each leg configuration and **every** `N` a constant `C` with
+  `∏ⱼ |kⱼ⁺/P⁺|^{1−η} · |amp| ≤ C ∏ⱼ (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}`, i.e.
+  `|amp| ≤ C ∏ⱼ |kⱼ⁺/P⁺|^{η−1} (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}` away from `kⱼ⁺ = 0` -/
+  decay : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ ∀ legs spins colors, ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
+    (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ ≤
+      C * T.decayWeight N ks
   /-- Hölder continuity in the interior of the support, in collinear units (decision of the
   project lead, 2026-12-03, B19, option (A); Collins §11.2.1): one exponent `α ∈ (0, 1]`, and for
   every margin `δ > 0` and power `N` a constant `C` with

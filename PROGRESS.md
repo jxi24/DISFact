@@ -693,6 +693,9 @@ expected).
 | H3.1.c5 | `DISFact.gauss_exponent_diff_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.c6 | `DISFact.gauss_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.c7 | `DISFact.gauss_holder_aux` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Lipschitz bound for a product of Gaussians |
+| H3.1.c8 | `DISFact.lc_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Old decay weight against the virtuality weight |
+| H3.1.c9 | `DISFact.lc_prod_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c10 | `DISFact.gaussTarget_leg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
