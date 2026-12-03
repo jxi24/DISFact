@@ -94,6 +94,37 @@ theorem endpointDR_realYIntegrand {z : ℝ} (hz : z ≠ 1) {ε : ℂ} (h0 : ε �
     DR.endpointRegAny_smul_betaGen hW3 hdom3 hp2 hp1 k3 (fun _ _ => rfl)]
   simp only [DR.affExp, k1, k2, k3, c]
   ring_nf
+/-- **[G.37.R3] The `y`-integrand of real emission, `p_μp_ν` projection** (oracle
+`scripts/oracle/real_qg.py`): `L_pp = −4y(ε − 1)/z`, times `(y(1 − y))^{−ε}`. It gives `F_L`. -/
+noncomputable def realYIntegrandPP (z : ℝ) (ε : ℂ) (y : ℝ) : ℂ :=
+  -4 * (y : ℂ) * (ε - 1) / (z : ℂ) * ((y * (1 - y) : ℝ) : ℂ) ^ (-ε)
+
+/-- **[G.37.R4] Its `y` integral:** `−4(ε − 1)/z · B(2 − ε, 1 − ε)` for `‖ε‖ < 1`. No pole: `F_L`
+is finite at one loop. -/
+theorem endpointDR_realYIntegrandPP (z : ℝ) {ε : ℂ} (h1 : ‖ε‖ < 1) :
+    DR.endpointDR (realYIntegrandPP z) 1 ε =
+      -4 * (ε - 1) / (z : ℂ) * (Gamma (2 - ε) * Gamma (1 - ε) / Gamma (3 - 2 * ε)) := by
+  have hre := SE.re_lt_one_of_norm_lt_one h1
+  have hne : ∀ a : ℂ, a.re ≠ 0 → a ≠ 0 := fun a h ha => h (by rw [ha]; rfl)
+  have hdom : ε ∈ DR.betaGenDomain 2 (-1) 1 (-1) := by
+    constructor <;> simp [DR.affExp] <;> linarith
+  have hp1 : DR.affExp 1 (-1) ε ≠ 0 := hne _ (by simp [DR.affExp]; linarith)
+  have hp2 : DR.affExp 2 (-1) ε ≠ 0 := hne _ (by simp [DR.affExp]; linarith)
+  have hW : ∃ ε', 0 < (DR.affExp 2 (-1) ε').re ∧ 0 < (DR.affExp 1 (-1) ε').re :=
+    ⟨0, by norm_num [DR.affExp], by norm_num [DR.affExp]⟩
+  rw [DR.endpointDR, DR.endpointRegAny_smul_betaGen hW hdom hp2 hp1 (-4 * (ε - 1) / (z : ℂ))
+    (fun y hy => ?_)]
+  · simp only [DR.affExp]; ring_nf
+  · have hy0 : 0 < y := hy.1
+    have h1y : 0 < 1 - y := by linarith [hy.2]
+    have hyne : (y : ℂ) ≠ 0 := by exact_mod_cast hy0.ne'
+    simp only [realYIntegrandPP, DR.betaGen, DR.affExp]
+    rw [ofReal_mul, mul_cpow_ofReal_nonneg hy0.le h1y.le,
+      show ((1 - y : ℝ) : ℂ) = 1 - (y : ℂ) by push_cast; ring,
+      show (2 : ℂ) + -1 * ε - 1 = -ε + 1 by ring, show (1 : ℂ) + -1 * ε - 1 = -ε by ring,
+      cpow_add _ _ hyne, cpow_one]
+    ring
+
 end PartonicR
 
 end DISFact
