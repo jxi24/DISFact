@@ -747,6 +747,9 @@ expected).
 | P2.7 | `DISFact.Subtraction.remainder_eq_of_isTop` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Remainder at a top region |
 | P2.8 | `DISFact.Subtraction.beforeRegion_eq_of_isMin` | `DISFact/Subtraction/Identity.lean` | theorem | proved |  |
 | P2.9 | `DISFact.Subtraction.beforeRegion_eq_of_two` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Two regions `c < R` |
+| I.1 | `DISFact.Subtraction.sum_map_subtractionTerm_add_map_remainder` | `DISFact/Subtraction/Linear.lean` | theorem | proved | Values of region terms and remainder add up (abstract P4.d1 identity) |
+| I.2 | `DISFact.Subtraction.sum_map_subtractionTerm_add_ct_add_map_remainder` | `DISFact/Subtraction/Linear.lean` | theorem | proved | Counterterms summing to 0 over the regions drop out |
+| I.3 | `DISFact.Subtraction.map_remainder_eq` | `DISFact/Subtraction/Linear.lean` | theorem | proved | Evaluated remainder (option S1 of B18) |
 | P3.2 | `DISFact.disIntegrand_eq_sum_add_remainder` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Specialized subtraction identity |
 | P3.a | `DISFact.powerScale_isBigO_of_lt` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
 | P3.b | `DISFact.sum_isBigO_powerScale` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |

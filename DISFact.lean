@@ -23,6 +23,7 @@ import DISFact.Graphs.LightFront
 import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.WilsonLine
 import DISFact.Subtraction.Identity
+import DISFact.Subtraction.Linear
 import DISFact.Subtraction.RemainderAbstract
 import DISFact.Renorm.MSbar
 import DISFact.Renorm.Hypotheses
