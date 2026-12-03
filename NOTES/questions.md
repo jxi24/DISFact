@@ -213,3 +213,18 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   is defined on a contour deformed near the ring zeros, in the internal loop's transverse
   variable, on the side fixed by the Feynman `i0`. H3, H4, H5 and the main theorems are
   unchanged. Rationale and the revisit list: `NOTES/blockers.md` B15. (G.35, R.15)
+
+- **Q-B19 — real target: final-state singularity inside the target-leg integral (B19). DECIDED
+  (lead 2026-12-03): option (A), a Hölder-continuity clause in H3.** Supersedes the earlier
+  "move to phase T". Collins §11.2.1: pointwise-in-`x` factorization holds only for smooth targets;
+  the general statement is for locally averaged structure functions. The pointwise P5.1 already
+  needs this implicitly, since `conv` [R.8] takes `∫ C.plus z (f(x/z)/z − f(x))`, which needs
+  `f` Hölder at `x`. New field `CollinearScaling.holder` with [H3.d1] `decayWeight`,
+  [H3.d2] `collinearDist` and [H3.d3] `InteriorConserving`. The witness `gaussTarget` satisfies it
+  with `α = 1` ([H3.1.c1]–[H3.1.c7], proved), so H3.1 still holds. Numerical check: CT14nnlo,
+  CT18NNLO, NNPDF3.0 (100 replicas) and NNPDF3.1 (central member only) on the raw LHAPDF grid knots,
+  `0.05 ≤ x ≤ 0.85`, `Q ≈ 10` and `100` GeV. No jumps or kinks at grid resolution; a finite grid
+  cannot decide Hölder continuity, but fitted PDFs are real-analytic on `0 < x < 1` by
+  construction. REVISIT: option (B), Collins's locally averaged statement on the uncut amplitude,
+  as a later corollary for non-smooth targets and `x → 1`. (H3, G.34, G.35, H5)
+
