@@ -511,3 +511,21 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    `x_±^W` in `W` with the endpoint machinery of P0.E2 (`endpointDR`), splitting the `t`-integral
    at `t*`.
 
+
+## B19 — real target: final-state singularities lie inside the target-leg integral — OPEN (lead decision)
+
+*Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12-constants.md` §2.2). Affects:* G.34, G.35,
+H5 `integrable`, R.15 for real targets (phase T).
+
+For a real target, `K = k + q` and the target-leg momentum `k` is integrated as an ordinary
+4-dimensional Lebesgue integral against `T.amp`. Born and virtual graphs sit on `δ⁺(K²)`; real
+emission has the final-state singularity `(K²)^{−1−ε}` at `K² → 0`, an interior point of the
+target-leg domain. Their sum is a plus distribution in the target-leg variable:
+- G.34 needs an `ε`-continuation of a target-leg integral, excluded by the 2026-12-02 decision,
+  and regularity of `T.amp` at `K² = 0`, which H3 does not give;
+- in 4 dimensions (G.35/H5) the sum is not a function; `integrable` fails per graph and also per
+  sum of cuts at fixed light-front variables (the cuts have different supports in `k`).
+Options: (A) a Hölder-regularity clause in H3 plus a final-state momentum mapping (integrand-level
+plus prescription), with H5 stated per sum of cuts — recommended; (B) Collins' uncut forward
+amplitude with the final-state contour deformed (as B15 (b′)), `F` as a discontinuity;
+(C) defer real targets. Phase C (partonic) is unaffected.

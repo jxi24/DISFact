@@ -1,0 +1,134 @@
+import DISFact.Ward.CurrentWard
+
+/-!
+# Chapter 3 — The tuned one-loop UV subtractions of `disIntegrand` (B12 option (iii))
+
+Decision of the project lead, 2026-12-03 (B12 option (iii), Q-M3): each one-loop UV-divergent
+subgraph `γ` of [G.35] is subtracted by its large-`l_T` asymptote at fixed `x = l⁺/k⁺`,
+`a_γ(x, ε)/(l_T² + μ_γ²)`, with `d`-dimensional Dirac algebra in `a_γ`, and the IR mass `μ_γ` is
+tuned so that the dim-reg value of the subtraction equals the MS-bar counterterm (times the
+reduced graph) up to `O(ε)`. This file gives the closed-form constants
+(`NOTES/report-agent-M-B12-constants.md`; check script `scripts/b12_dtrace.py`).
+
+**Mechanism.** At fixed `x` the transverse integral of the subtraction is the tadpole [P0.M1],
+`∫ dⁿl_T (l_T² + μ²)⁻¹ = π^{1−ε} Γ(ε) μ^{−2ε}` (`n = 2 − 2ε`). With the loop measure
+`dᵈl/(2π)ᵈ` and the coupling `g² μ_r^{2ε}`, the `ε`-dependent factors combine into
+`(4π)^ε Γ(ε) (μ_r²/μ²)^ε`. Write `ρ(ε) = ∫₀¹ a_γ(x, ε) dx / (counterterm structure)`
+`= ρ₀ + ρ₁ ε + O(ε²)`. Then the subtraction's value is a constant times
+`(4π)^ε Γ(ε) (μ_r²/μ²)^ε ρ(ε) = S_ε ρ₀/ε + (ρ₁ + ρ₀ ln(μ_r²/μ²)) + O(ε)`, and the finite part
+vanishes for `μ² = μ_r² e^{ρ₁/ρ₀}` ([G.35s.1]).
+
+**The constants** (Feynman gauge, massless quarks, phase C; normalized to the counterterm
+structure, i.e. to the `d`-dimensional reduced graph):
+* current vertex: `a_V(x, ε)/tree_d = 2(1 − x) + 2ε` ([G.35s.d2]), so `ρ = 1 + 2ε`,
+  `μ_V² = μ_r² e²` ([G.35s.3]);
+* quark self-energy: `a_Σ(x, ε) ∝ (d − 2)[(1 − x) k̸_on + x γ⁺ k²/(2k⁺)]`, whose `x`-integral is
+  `(1 − ε) k̸` up to an `ε`-independent factor ([G.35s.d3]), so `ρ = 1 − ε`, `μ_Σ² = μ_r² e^{−1}`
+  ([G.35s.4]).
+-/
+
+namespace DISFact
+
+open Filter Topology Complex
+
+/-- **[G.35s.d1] Tuned IR mass squared** of an option-(iii) subtraction:
+`μ_γ² = μ_r² e^{ρ₁/ρ₀}`, where `ρ₀ + ρ₁ ε` is the expansion of the `x`-integrated UV coefficient
+of the subtraction, normalized to the counterterm structure. -/
+noncomputable def tunedMassSq (μr ρ₀ ρ₁ : ℝ) : ℝ := μr ^ 2 * Real.exp (ρ₁ / ρ₀)
+
+/-- **[G.35s.d2] UV coefficient of the current vertex, phase C** (Feynman gauge, massless, `−g_{μν}`
+projection; the `P_μP_ν` projection vanishes in phase C because `P̸ ∝ k̸` and `k̸k̸ = 0`). The
+large-`l_T` coefficient at fixed `x = l⁺/k⁺` of the residue-evaluated, traced vertex graph, divided
+by the `d`-dimensional tree `4(d − 2) k·K`: `2(1 − x) + 2ε`. From the numerator
+`N = [8(d − 2) + 4(4 − d)(d − 2)/(1 − x)] l_T² + 16(1 − x)(d − 2)` (units `Q² = 2`, `k⁺ = 1`; at
+`d = 4` it is Agent G's `8Q²(l_T² + (1 − x)Q²)`) and the factor `(1 − x)` of the residue. Checked
+in exact arithmetic, also for an off-shell collinear target leg (`scripts/b12_dtrace.py`). -/
+def vertexUVRatio (ε : ℂ) (x : ℝ) : ℂ := 2 * (1 - (x : ℂ)) + 2 * ε
+
+/-- **[G.35s.d3] `x`-integrated UV coefficient of the quark self-energy**, normalized to the
+counterterm structure `k̸`: `1 − ε`. The residue-evaluated on-shell part (instantaneous term
+dropped, Q-G2) is `−(d − 2)(πi/k⁺)[(1 − x)k̸_on + γ⁺ v²/(2(1 − x)k⁺)]/(v² + M²)` with
+`v = l_T − x k_T`, `M² = −x(1 − x)k²`; its `1/v²` coefficient is
+`−(d − 2)(πi/k⁺)[(1 − x)k̸_on + x γ⁺ k²/(2k⁺)]`, whose `x`-integral is `−(1 − ε)(πi/k⁺) k̸`
+(`k̸ = k̸_on + γ⁺k²/(2k⁺)`). The constant (`v`-independent) and odd terms of the asymptote have
+dim-reg value `0`. -/
+def selfEnergyUVRatio (ε : ℂ) : ℂ := 1 - ε
+
+/-- **[G.35s.2]** `∫₀¹ (2(1 − x) + 2ε) dx = 1 + 2ε`. -/
+theorem integral_vertexUVRatio (ε : ℂ) :
+    ∫ x in (0 : ℝ)..1, vertexUVRatio ε x = 1 + 2 * ε := by
+  simp only [vertexUVRatio]
+  have h1 : IntervalIntegrable (fun x : ℝ => 2 * (1 - (x : ℂ))) MeasureTheory.volume 0 1 :=
+    (by fun_prop : Continuous fun x : ℝ => 2 * (1 - (x : ℂ))).intervalIntegrable 0 1
+  rw [intervalIntegral.integral_add h1 intervalIntegrable_const,
+    intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_sub intervalIntegrable_const
+      (Complex.continuous_ofReal.intervalIntegrable 0 1),
+    intervalIntegral.integral_const,
+    show (∫ x in (0 : ℝ)..1, (x : ℂ)) = ((∫ x in (0 : ℝ)..1, x : ℝ) : ℂ) from
+      intervalIntegral.integral_ofReal, integral_id, intervalIntegral.integral_const]
+  simp
+  ring
+
+/-- **[G.35s.1] Tuning kills the finite part.** For `ρ₀ ≠ 0`, with `c = ρ₁/ρ₀`,
+`(4π)^ε Γ(ε) e^{−cε}(ρ₀ + ρ₁ε) − S_ε ρ₀/ε → 0` as `ε → 0`. Here `e^{−cε} = (μ_r²/μ_γ²)^ε` for
+`μ_γ² = tunedMassSq μ_r ρ₀ ρ₁`, and `S_ε ρ₀/ε` is the MS-bar counterterm (pure pole times `S_ε`).
+So the dim-reg value of the tuned subtraction equals the MS-bar counterterm up to `O(ε)`. -/
+theorem tendsto_tuned_sub_msbar {ρ₀ ρ₁ : ℂ} (hρ₀ : ρ₀ ≠ 0) :
+    Tendsto (fun ε : ℂ => (4 * Real.pi : ℂ) ^ ε * Gamma ε * exp (-(ρ₁ / ρ₀) * ε) *
+        (ρ₀ + ρ₁ * ε) - msbarFactor ε * ρ₀ / ε) (𝓝[≠] 0) (𝓝 0) := by
+  set c := ρ₁ / ρ₀
+  set G : ℂ → ℂ := fun ε => Gamma (1 - ε) * Gamma (1 + ε) * exp (-c * ε) * (ρ₀ + ρ₁ * ε)
+  -- `G` is differentiable at `0` with derivative `0`
+  have hγ : HasDerivAt Gamma (-(Real.eulerMascheroniConstant : ℂ)) 1 := Complex.hasDerivAt_Gamma_one
+  have h1 : HasDerivAt (fun ε : ℂ => Gamma (1 - ε)) (Real.eulerMascheroniConstant : ℂ) 0 := by
+    have h := (show HasDerivAt Gamma (-(Real.eulerMascheroniConstant : ℂ)) (1 - 0) by
+      rwa [sub_zero]).comp (0 : ℂ) ((hasDerivAt_id (0 : ℂ)).const_sub 1)
+    exact h.congr_deriv (by ring)
+  have h2 : HasDerivAt (fun ε : ℂ => Gamma (1 + ε)) (-(Real.eulerMascheroniConstant : ℂ)) 0 := by
+    have h := (show HasDerivAt Gamma (-(Real.eulerMascheroniConstant : ℂ)) (1 + 0) by
+      rwa [add_zero]).comp (0 : ℂ) ((hasDerivAt_id (0 : ℂ)).const_add 1)
+    exact h.congr_deriv (by ring)
+  have h3 : HasDerivAt (fun ε : ℂ => exp (-c * ε)) (-c) 0 := by
+    have h := ((hasDerivAt_id (0 : ℂ)).const_mul (-c)).cexp
+    simpa using h
+  have h4 : HasDerivAt (fun ε : ℂ => ρ₀ + ρ₁ * ε) ρ₁ 0 := by
+    simpa using ((hasDerivAt_id (0 : ℂ)).const_mul ρ₁).const_add ρ₀
+  have hG : HasDerivAt G 0 0 := by
+    have h := ((h1.mul h2).mul h3).mul h4
+    refine h.congr_deriv ?_
+    simp only [Pi.mul_apply, sub_zero, add_zero, Complex.Gamma_one, mul_zero, exp_zero, mul_one,
+      one_mul, c]
+    field_simp
+    ring
+  have hslope := hasDerivAt_iff_tendsto_slope_zero.1 hG
+  have hG0 : G 0 = ρ₀ := by simp [G]
+  -- the expression equals `S_ε · ε⁻¹ (G(ε) − G(0))` near `0`
+  have hS : Tendsto msbarFactor (𝓝[≠] (0 : ℂ)) (𝓝 1) :=
+    tendsto_msbarFactor_zero.mono_left nhdsWithin_le_nhds
+  have hlim := hS.mul hslope
+  rw [mul_zero] at hlim
+  refine hlim.congr' ?_
+  have hne : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Gamma (1 - ε) ≠ 0 := by
+    have : ∀ᶠ ε in 𝓝 (0 : ℂ), 0 < (1 - ε).re := by
+      have hc : Continuous fun ε : ℂ => (1 - ε).re := by fun_prop
+      exact hc.continuousAt.eventually (lt_mem_nhds (by simp))
+    exact (this.filter_mono nhdsWithin_le_nhds).mono fun ε h => Gamma_ne_zero_of_re_pos h
+  filter_upwards [hne, self_mem_nhdsWithin] with ε hΓ (hε : ε ≠ 0)
+  simp only [zero_add, hG0, smul_eq_mul, G, msbarFactor]
+  have hΓε : Gamma (1 + ε) = ε * Gamma ε := by
+    rw [add_comm]; exact Complex.Gamma_add_one ε hε
+  rw [hΓε]
+  field_simp
+
+/-- **[G.35s.3] Tuned IR mass of the current vertex:** `μ_V² = μ_r² e²` (`ρ = 1 + 2ε`,
+[G.35s.2]). -/
+theorem tunedMassSq_vertex (μr : ℝ) : tunedMassSq μr 1 2 = μr ^ 2 * Real.exp 2 := by
+  simp [tunedMassSq]
+
+/-- **[G.35s.4] Tuned IR mass of the quark self-energy:** `μ_Σ² = μ_r² e^{−1}` (`ρ = 1 − ε`,
+[G.35s.d3]). -/
+theorem tunedMassSq_selfEnergy (μr : ℝ) : tunedMassSq μr 1 (-1) = μr ^ 2 * Real.exp (-1) := by
+  simp [tunedMassSq]
+
+end DISFact
