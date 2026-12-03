@@ -81,7 +81,9 @@ G O1), then J2, L, M and G checkpoint 2.
   - Q-I4: Collins's trace-form quark projector, A → (γ⁻/2)tr(γ⁺A/2); G adds a pair
     insertion to `Term`.
   - Q-I5: −g_T^{μν} over d−2 dimensions for gluon targets.
-  - Still open: confirming G.36 = `evalD pdfExpr`.
+  - B20 (S_ε counted twice), option (a): drop S_ε^{−1/2} from g₀ in Q3 (g₀ = μ^ε Z_g g); H2
+    and Q8 are unchanged.
+  - Still open: Q-H3 (sign of Z⁽¹⁾), G.36 = `evalD pdfExpr`, Q-N1–Q-N3, Q-I7, Q-I8.
 
 ## Phase C scope (unchanged)
 - On-shell collinear massless target partons, `k = (ξP⁺, 0, 0_T)`, all transverse integrals at
