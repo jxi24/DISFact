@@ -27,25 +27,30 @@ open Complex Filter Topology MeasureTheory Polynomial Finset
 noncomputable def residue {n : ℕ} (z : Fin n → ℂ) (P : ℂ[X]) (j : Fin n) : ℂ :=
   P.eval (z j) / ∏ k ∈ univ.erase j, (z j - z k)
 
-/-- The Lagrange-type polynomial `∑ⱼ cⱼ ∏_{k ≠ j}(X − z_k)`. -/
+/-- **[LF.17] Partial-fraction polynomial** `∑ⱼ cⱼ ∏_{k ≠ j}(X − z_k)`, with `cⱼ` the residues
+[LF.12a]. -/
 noncomputable def pfPoly {n : ℕ} (z : Fin n → ℂ) (P : ℂ[X]) : ℂ[X] :=
   ∑ j, C (residue z P j) * ∏ k ∈ univ.erase j, (X - C (z k))
 
+/-- **[LF.17a]** For distinct poles, `∏_{k ≠ j}(zⱼ − z_k) ≠ 0`. -/
 lemma prod_erase_ne_zero {n : ℕ} {z : Fin n → ℂ} (hz : Function.Injective z) (j : Fin n) :
     ∏ k ∈ univ.erase j, (z j - z k) ≠ 0 := by
   rw [prod_ne_zero_iff]
   intro k hk
   exact sub_ne_zero.mpr fun h => (mem_erase.mp hk).1 (hz h).symm
 
+/-- **[LF.17b]** `∏_{k ≠ j}(X − z_k)` is monic. -/
 lemma monic_prod_erase {n : ℕ} (z : Fin n → ℂ) (j : Fin n) :
     (∏ k ∈ univ.erase j, (X - C (z k))).Monic :=
   monic_prod_of_monic _ _ fun k _ => monic_X_sub_C (z k)
 
+/-- **[LF.17c]** `∏_{k ≠ j}(X − z_k)` has degree `n − 1`. -/
 lemma natDegree_prod_erase {n : ℕ} (z : Fin n → ℂ) (j : Fin n) :
     (∏ k ∈ univ.erase j, (X - C (z k))).natDegree = n - 1 := by
   rw [natDegree_prod_of_monic _ _ fun k _ => monic_X_sub_C (z k)]
   simp [card_erase_of_mem (mem_univ j)]
 
+/-- **[LF.17d]** The partial-fraction polynomial agrees with `P` at every pole. -/
 lemma eval_pfPoly {n : ℕ} {z : Fin n → ℂ} (hz : Function.Injective z) (P : ℂ[X]) (i : Fin n) :
     (pfPoly z P).eval (z i) = P.eval (z i) := by
   rw [pfPoly, eval_finsetSum, sum_eq_single i]
@@ -58,6 +63,7 @@ lemma eval_pfPoly {n : ℕ} {z : Fin n → ℂ} (hz : Function.Injective z) (P :
     rw [prod_eq_zero (mem_erase.mpr ⟨Ne.symm hji, mem_univ i⟩) (sub_self _), mul_zero]
   · simp
 
+/-- **[LF.17e]** The partial-fraction polynomial has degree at most `n − 1`. -/
 lemma natDegree_pfPoly_le {n : ℕ} (z : Fin n → ℂ) (P : ℂ[X]) :
     (pfPoly z P).natDegree ≤ n - 1 := by
   unfold pfPoly
@@ -113,17 +119,20 @@ theorem div_prod_eq_sum {n : ℕ} {z : Fin n → ℂ} (hz : Function.Injective z
 
 /-! ### Analytic part -/
 
+/-- **[LF.18]** `‖t − z‖² = (t − Re z)² + (Im z)²` for real `t`. -/
 lemma norm_ofReal_sub_sq (t : ℝ) (z : ℂ) : ‖(t : ℂ) - z‖ ^ 2 = (t - z.re) ^ 2 + z.im ^ 2 := by
   rw [Complex.sq_norm, normSq_apply]
   simp
   ring
 
+/-- **[LF.18a]** A real `t` is never a pole off the real axis: `t − z ≠ 0` if `Im z ≠ 0`. -/
 lemma ofReal_sub_ne_zero {z : ℂ} (hz : z.im ≠ 0) (t : ℝ) : (t : ℂ) - z ≠ 0 := by
   intro h
   apply hz
   have := congrArg Complex.im h
   simpa using this.symm
 
+/-- **[LF.18b]** `t ↦ 1/(t − z)` is continuous on `ℝ` if `Im z ≠ 0`. -/
 lemma continuous_inv_ofReal_sub {z : ℂ} (hz : z.im ≠ 0) :
     Continuous fun t : ℝ => 1 / ((t : ℂ) - z) := by
   have h : Continuous fun t : ℝ => ((t : ℂ) - z)⁻¹ :=
@@ -141,6 +150,7 @@ theorem integrable_inv_sq_add_sq (a b : ℝ) (hb : b ≠ 0) :
   field_simp
   ring
 
+/-- **[LF.18c]** `1/(uv) ≤ (u⁻² + v⁻²)/2` for real `u, v`. -/
 lemma inv_mul_le_half (u v : ℝ) :
     1 / (u * v) ≤ (u ^ 2)⁻¹ / 2 + (v ^ 2)⁻¹ / 2 := by
   have h := sq_nonneg (u⁻¹ - v⁻¹)
@@ -182,6 +192,7 @@ theorem integral_inv_ofReal_sub {z : ℂ} (hz : z.im ≠ 0) (a b : ℝ) :
     simpa using ((hasDerivAt_id x).ofReal_comp).sub_const z
   exact hd.clog_real hmem
 
+/-- **[LF.18d]** `log(σR − z) = log R + log(σ − z/R)` for `R > 0` (no branch crossing). -/
 lemma log_ofReal_sub_eq (z : ℂ) (σ : ℝ) {R : ℝ} (hR : 0 < R) (hne : (σ : ℂ) - z * (R : ℂ)⁻¹ ≠ 0) :
     log (((σ * R : ℝ) : ℂ) - z) = Real.log R + log ((σ : ℂ) - z * (R : ℂ)⁻¹) := by
   have hR' : (R : ℂ) ≠ 0 := ofReal_ne_zero.mpr hR.ne'
@@ -260,6 +271,57 @@ theorem tendsto_log_sub_log {z : ℂ} (hz : z.im ≠ 0) :
     rw [log_neg_one] at this
     convert this using 2
     ring
+
+/-- **[G.35b] Real-line integral of a rational function by residues.** Let `z₀, …, z_{n−1}` be
+distinct points off the real axis and `P` a polynomial with `deg P ≤ n − 2` (so the integrand
+decays like `|t|^{−2}`). Then
+`∫_ℝ P(t)/∏ⱼ(t − zⱼ) dt = 2πi ∑_{Im zⱼ > 0} P(zⱼ)/∏_{k ≠ j}(zⱼ − z_k)`,
+the sum of the residues in the upper half plane ([LF.12a]). This is the `k⁻` integral of a virtual
+light-front loop at finite `i0` (`NOTES/design-lightfront.md` §3). Proof: partial fractions
+([LF.13a]), the residues sum to zero ([LF.14]), so the integrand is integrable ([LF.15]); its
+symmetric integrals are sums of logarithms ([LF.16a]) with limit `iπ ∑ⱼ cⱼ sign(Im zⱼ)` ([LF.16]). -/
+theorem integral_rational_eq_residue_sum {n : ℕ} {z : Fin n → ℂ} (hz : Function.Injective z)
+    (him : ∀ j, (z j).im ≠ 0) (P : ℂ[X]) (hdeg : P.natDegree + 2 ≤ n) :
+    ∫ t : ℝ, P.eval (t : ℂ) / ∏ j, ((t : ℂ) - z j) =
+      2 * Real.pi * I * ∑ j ∈ univ.filter (fun j => 0 < (z j).im), residue z P j := by
+  set c := residue z P with hc
+  have hpt : ∀ t : ℝ, P.eval (t : ℂ) / ∏ j, ((t : ℂ) - z j) =
+      ∑ j, c j * (1 / ((t : ℂ) - z j)) := by
+    intro t
+    rw [div_prod_eq_sum hz P (by omega) _
+      (fun j h => ofReal_sub_ne_zero (him j) t (sub_eq_zero.mpr h))]
+    exact sum_congr rfl fun j _ => div_eq_mul_one_div _ _
+  have hsum0 : ∑ j, c j = 0 := sum_residue_eq_zero hz P hdeg
+  have hpt2 : ∀ t : ℝ, ∑ j, c j * (1 / ((t : ℂ) - z j)) =
+      ∑ j, c j * (1 / ((t : ℂ) - z j) - 1 / ((t : ℂ) - I)) := by
+    intro t
+    simp only [mul_sub, sum_sub_distrib, ← sum_mul, hsum0, zero_mul, sub_zero]
+  have hint : Integrable fun t : ℝ => P.eval (t : ℂ) / ∏ j, ((t : ℂ) - z j) := by
+    have h : Integrable fun t : ℝ => ∑ j, c j * (1 / ((t : ℂ) - z j) - 1 / ((t : ℂ) - I)) :=
+      integrable_finsetSum _ fun j _ =>
+        (integrable_inv_sub_sub_inv_sub_I (him j)).const_mul (c j)
+    refine h.congr (ae_of_all _ fun t => ?_)
+    simp only
+    rw [hpt, hpt2]
+  have hlim := intervalIntegral_tendsto_integral hint tendsto_neg_atTop_atBot tendsto_id
+  have hval : ∀ R : ℝ, ∫ t in (-R)..id R, P.eval (t : ℂ) / ∏ j, ((t : ℂ) - z j) =
+      ∑ j, c j * (log ((R : ℂ) - z j) - log (((-R : ℝ) : ℂ) - z j)) := by
+    intro R
+    simp only [id, hpt]
+    rw [intervalIntegral.integral_finsetSum fun j _ =>
+      ((continuous_inv_ofReal_sub (him j)).intervalIntegrable _ _).const_mul (c j)]
+    refine sum_congr rfl fun j _ => ?_
+    rw [intervalIntegral.integral_const_mul, integral_inv_ofReal_sub (him j)]
+  have hlim2 : Tendsto (fun R : ℝ => ∑ j, c j * (log ((R : ℂ) - z j) - log (((-R : ℝ) : ℂ) - z j)))
+      atTop (𝓝 (∑ j, c j * (Real.pi * I * if 0 < (z j).im then 1 else -1))) :=
+    tendsto_finsetSum _ fun j _ => (tendsto_log_sub_log (him j)).const_mul (c j)
+  rw [tendsto_nhds_unique (hlim.congr hval) hlim2]
+  have hj : ∀ j, c j * (Real.pi * I * if 0 < (z j).im then 1 else -1) =
+      Real.pi * I * (2 * (if 0 < (z j).im then c j else 0) - c j) := by
+    intro j
+    split_ifs <;> ring
+  rw [sum_congr rfl fun j _ => hj j, ← mul_sum, sum_sub_distrib, ← mul_sum, hsum0, ← sum_filter]
+  ring
 
 end LF
 
