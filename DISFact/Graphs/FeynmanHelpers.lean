@@ -16,7 +16,8 @@ kept in one place so that `disGraphValue` [G.34], `quarkSelfEnergy` [G.34a], `pd
 * `∫ dᵈl/(2π)ᵈ` per loop (Q4), with the coupling factor `(g_s/4π)²` stripped off (Q-D6): the
   measure contributes `(4π)²/(2π)^{4−2ε}` per loop ([H.2]);
 * the transverse dimension `d − 2 = 2 − 2ε` in which `D` acts ([H.3], decision B11);
-* the color group SU(3) (Q17): `C_F = 4/3` ([H.4]).
+* the color group SU(3) (Q17): `C_F = 4/3` ([H.4]);
+* the counterterm Feynman rules (Q-H1): [H.5], [H.6].
 -/
 
 namespace DISFact
@@ -47,6 +48,17 @@ noncomputable def CF : ℂ := ((colorCF 3 : ℚ) : ℂ)
 /-- **[H.4a]** `C_F = 4/3`. -/
 theorem CF_eq : CF = 4 / 3 := by
   rw [CF, colorCF_three]; push_cast; ring
+
+/-- **[H.5] Counterterm Feynman rules** (`NOTES/questions.md` Q-H1, decided by the project lead,
+2026-12-03), kept in one place. `ctQuark f j` is the vertex of `δ₂ ψ̄ i∂̸ ψ` with
+`δ₂ = ct (ctQuark f j)`: Feynman rule `+i δ₂ p̸`, so its contribution to the coefficient of `p̸` in
+`Σ` (with `−iΣ` = 1PI) is `−δ₂`. No `μ^{2ε}/S_ε` factor. -/
+def ctQuarkSigma (δ₂ : ℂ) : ℂ := -δ₂
+
+/-- **[H.6] Current counterterm vertex, relative to the tree current vertex** (Q-H1):
+`ctCurrent f j` has Feynman rule `+i e Q_f δ₁ γ^μ` with `δ₁ = ct (ctCurrent f j)`, i.e. `δ₁` times the tree vertex
+`+i e Q_f γ^μ` (Q4). No `μ^{2ε}/S_ε` factor. -/
+def ctCurrentFactor (δ₁ : ℂ) : ℂ := δ₁
 
 end FR
 

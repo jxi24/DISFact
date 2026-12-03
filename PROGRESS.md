@@ -628,6 +628,8 @@ expected).
 | H.3 | `DISFact.FR.transverseDim` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Transverse dimension |
 | H.4 | `DISFact.FR.CF` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Fundamental Casimir |
 | H.4a | `DISFact.FR.CF_eq` | `DISFact/Graphs/FeynmanHelpers.lean` | theorem | proved |  |
+| H.5 | `DISFact.FR.ctQuarkSigma` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Counterterm Feynman rules |
+| H.6 | `DISFact.FR.ctCurrentFactor` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Current counterterm vertex, relative to the tree current vertex |
 | G.27 | `DISFact.FieldKind.spinIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Dirac/Lorentz label of a target leg |
 | G.28 | `DISFact.FieldKind.colorIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Color label of a target leg |
 | G.29 | `DISFact.TargetSubgraph` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Target subgraph |

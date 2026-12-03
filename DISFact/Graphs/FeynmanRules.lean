@@ -202,20 +202,21 @@ Feynman gauge); `∫ dᵈl/(2π)ᵈ`; `γ^μ a̸ γ_μ = −(d − 2) a̸` (Q2);
   then `l⁺ = x p⁺` over `(0, 1)` as the `ε`-continued endpoint integral `DR.endpointDR` (E2(b)).
   This gives `Σ_V = −π g₀² C_F (d − 2)(2π)^{−d} ∫₀¹ dx (1 − x) D[(l_T² + x(1−x)(−p²))^{−1}]`.
 * **Coupling** (Q3): `g₀² = (4π)² (g_s/4π)² μ^{2ε}/S_ε` ([H.1], [H.2]).
-* **Counterterm** (`NOTES/questions.md` Q-H1, proposal): `ctQuark f 1` is the vertex of
-  `δ₂ ψ̄ i∂̸ ψ` with `δ₂ = ct (ctQuark f 1)`, Feynman rule `+i δ₂ p̸`, so it adds `−δ₂ p̸` to `Σ`.
+* **Counterterm** (`NOTES/questions.md` Q-H1, decided by the project lead, 2026-12-03): `ctQuark f 1` is the vertex of
+  `δ₂ ψ̄ i∂̸ ψ` with `δ₂ = ct (ctQuark f 1)`, Feynman rule `+i δ₂ p̸`, so it adds `−δ₂ p̸` to `Σ`
+  ([H.5] `FR.ctQuarkSigma`).
 * **Gauge parameter.** The light-front evaluation above is the Feynman-gauge (`ξ = 1`) loop. In a
   general covariant gauge the massless one-loop loop term is exactly `ξ` times its Feynman-gauge
   value in `d` dimensions: the longitudinal part `−(1−ξ) l̸(p̸ − l̸)l̸/(l⁴(p − l)²)` reduces, with
   `l̸(p̸ − l̸)l̸ = p² l̸ − (p − l)² l̸ − l² p̸`, a scaleless tadpole and
   `∫ 1/(l⁴(p − l)²) = −(d − 3)/p² ∫ 1/(l²(p − l)²)`, to `−(1 − ξ)` times the Feynman-gauge term
   (so it vanishes in Landau gauge). The body therefore multiplies the loop by `th.gaugeParam`
-  (phase C uses `ξ = 1`, Q5). -/
+  (phase C uses `ξ = 1`, Q5; Q-H2, approved by the project lead, 2026-12-03). -/
 noncomputable def quarkSelfEnergy (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (f : Fin th.nf) (p2 μ : ℝ) (ε : ℂ) : ℂ :=
   (th.gaugeParam : ℂ) * (-(Real.pi : ℂ) * FR.couplingSqFactor μ ε * FR.loopFactor ε * FR.CF *
-      FR.transverseDim ε * DR.endpointDR (seIntegrand D p2) 1 ε) -
-    ct (.ctQuark f 1) ε
+      FR.transverseDim ε * DR.endpointDR (seIntegrand D p2) 1 ε) +
+    FR.ctQuarkSigma (ct (.ctQuark f 1) ε)
 
 /-- **[G.35] TODO-def. Four-dimensional integrand of a DIS cut graph** (projected and traced),
 UV-renormalized at integrand level, as used in the region analysis (H4, H5); it is integrated

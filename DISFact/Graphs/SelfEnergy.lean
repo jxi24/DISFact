@@ -223,7 +223,7 @@ theorem quarkSelfEnergy_radialDimReg (th : QCDTheory) (ct : CounterTerms th.nf) 
   rw [quarkSelfEnergy, endpointDR_seIntegrand hp h0 h1,
     betaIntegral_eq_Gamma_mul_div _ _ (by rw [sub_re, one_re]; linarith)
       (by rw [sub_re, re_ofNat]; linarith),
-    show (1 - ε) + (2 - ε) = 3 - 2 * ε by ring, seA]
+    show (1 - ε) + (2 - ε) = 3 - 2 * ε by ring, seA, FR.ctQuarkSigma]
   ring
 
 /-- **[G.34a.3b]** `A` is analytic at `ε = 0` (for `μ > 0`, `p² < 0`). -/

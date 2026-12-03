@@ -216,8 +216,8 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 
 ## From Agent H, partonic one-loop values (2026-12-03)
 
-- **Q-H1 — Feynman rules of the counterterm vertices `ctQuark`, `ctCurrent`. PROPOSAL (used in
-  [G.34a]; needs the lead's confirmation, and G.34 must use the same).** Renormalized perturbation
+- **Q-H1 — Feynman rules of the counterterm vertices `ctQuark`, `ctCurrent`. DECIDED (project
+  lead, 2026-12-03): approved as proposed; G.34 uses the same rules.** Renormalized perturbation
   theory with `ψ₀ = √Z₂ ψ`, `Z₂ = 1 + δ₂`, `δ₂ = Σ_j ct (ctQuark f j) a_s^j`
   (Collins; Peskin–Schroeder §10.3): `ctQuark f j` is the vertex of `δ₂ ψ̄ i∂̸ ψ`, Feynman rule
   `+i ct(ctQuark f j) p̸` (p along the fermion flow), so it adds `−ct · p̸` to `Σ` (with
@@ -227,7 +227,7 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   of [G.34a] gives `ct (ctQuark f 1) = −ξ C_F S_ε/ε` (Feynman gauge: `−C_F S_ε/ε`), the familiar
   `Z₂ = 1 − a_s C_F ξ/ε`, and the Ward identity gives `ct (ctCurrent f 1) = ct (ctQuark f 1)`.
   (`quarkSelfEnergy`, `disGraphValue`, `partonicDISValue`)
-- **Q-H2 — gauge dependence of [G.34a]. NOTE (no decision needed unless the lead objects).** The
+- **Q-H2 — gauge dependence of [G.34a]. DECIDED (project lead, 2026-12-03): approved.** The
   body evaluates the Feynman-gauge loop on the light front and multiplies it by `th.gaugeParam`.
   This uses the exact `d`-dimensional identity `Σ_loop(ξ) = ξ Σ_loop(ξ = 1)` for the massless
   one-loop self-energy (derivation in the [G.34a] docstring: the longitudinal gluon term reduces to
