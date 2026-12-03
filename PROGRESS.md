@@ -693,6 +693,9 @@ expected).
 | G.28 | `DISFact.FieldKind.colorIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Color label of a target leg |
 | G.29 | `DISFact.TargetSubgraph` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Target subgraph |
 | G.30 | `DISFact.TargetSubgraph.P` | `DISFact/Graphs/FeynmanRules.lean` | def | def |  |
+| H3.d1 | `DISFact.TargetSubgraph.decayWeight` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Decay weight |
+| H3.d2 | `DISFact.TargetSubgraph.collinearDist` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Distance of two leg configurations in collinear units |
+| H3.d3 | `DISFact.TargetSubgraph.InteriorConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Interior, momentum-conserving leg configurations |
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
 | G.31 | `DISFact.LoopMomenta` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Loop momenta |
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
@@ -834,11 +837,19 @@ expected).
 | N.K9 | `DISFact.Model.SM.gluonPropNum_feynman` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Feynman gauge |
 | N.K9 | `DISFact.Model.SM.gluonPropNum_left` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
 | N.K10 | `DISFact.Model.SM.ct_eval` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Counterterm vertices |
+| G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
+| G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
+| G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |
+| G.35s.2 | `DISFact.integral_vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved |  |
+| G.35s.1 | `DISFact.tendsto_tuned_sub_msbar` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuning kills the finite part |
+| G.35s.3 | `DISFact.tunedMassSq_vertex` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the current vertex |
+| G.35s.4 | `DISFact.tunedMassSq_selfEnergy` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the quark self-energy |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
 | P5.F | `DISFact.dis_factorization_feynmanGauge` | `DISFact/Main.lean` | theorem | sorry | Milestone: `dis_factorization` in Feynman gauge |
 | P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | sorry | First milestone: one loop, Feynman gauge |
+| P5.V | `DISFact.oneLoop_hypotheses_nonvacuous` | `DISFact/Main.lean` | theorem | sorry | (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a nontrivial target |
 | P5 | `DISFact.dis_factorization` | `DISFact/Main.lean` | theorem | sorry | Leading-twist factorization of inclusive DIS |
 | RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Approximator |
 | RG.12 | `DISFact.regionScale` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Region scale |
@@ -882,9 +893,31 @@ expected).
 | H5 | `DISFact.ApproximatorBounds` | `DISFact/Regions/Hypotheses.lean` | structure | def | Approximator accuracy |
 | H3.1.d1 | `DISFact.gaussTarget` | `DISFact/Regions/Hypotheses.lean` | def | def | Witness target for H3.1 |
 | H3.1.a | `DISFact.exp_neg_le_mul_rpow` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | A Gaussian falls faster than any power |
+| H3.1.c1 | `DISFact.one_add_sum_le_prod_one_add` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c2 | `DISFact.exp_neg_sub_exp_neg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c3 | `DISFact.one_add_mul_exp_neg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c4 | `DISFact.sq_norm_sub_sq_norm_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c5 | `DISFact.gauss_exponent_diff_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c6 | `DISFact.gauss_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c7 | `DISFact.gauss_holder_aux` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Lipschitz bound for a product of Gaussians |
+| H3.1.c8 | `DISFact.lc_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Old decay weight against the virtuality weight |
+| H3.1.c9 | `DISFact.lc_prod_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c10 | `DISFact.gaussTarget_leg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
+| H3.d5 | `DISFact.gammaPlus` | `DISFact/Regions/Hypotheses.lean` | def | def | Light-cone Dirac matrices |
+| H3.d5a | `DISFact.gammaMinus` | `DISFact/Regions/Hypotheses.lean` | def | def |  |
+| H3.d4 | `DISFact.TargetSubgraph.treeQuarkDensity` | `DISFact/Regions/Hypotheses.lean` | def | def | Integrand of the tree-level quark density |
+| H3.d6 | `DISFact.TargetSubgraph.mulWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Target with a reweighted amplitude |
+| H3.2 | `DISFact.TargetSubgraph.CollinearScaling.mulWeight` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is preserved by a bounded momentum-independent weight |
+| H3.1.d2 | `DISFact.quarkPairWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Weight of the quark-only witness |
+| H3.1.c11 | `DISFact.norm_quarkPairWeight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.d3 | `DISFact.gaussQuarkTarget` | `DISFact/Regions/Hypotheses.lean` | def | def | Quark-only witness target |
+| H3.1.e | `DISFact.gaussQuarkTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c12 | `DISFact.trace_half_gammaPlus_mul_gammaMinus` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.f | `DISFact.gaussQuarkTarget_treeQuarkDensity` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | The witness has a nonzero tree-level quark density |
+| H3.1.g | `DISFact.exists_collinearScaling_quarkDensity_ne_zero` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Quark-only witness, summary |
 | RG.1 | `DISFact.FGraph.InducedConnected` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.2 | `DISFact.CutGraph.attachments` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.3 | `DISFact.CutGraph.isParton` | `DISFact/Regions/Region.lean` | def | def |  |
@@ -901,7 +934,7 @@ expected).
 | H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def. Re-expansion of the coupling |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
-| H1.fin | `DISFact.MSbarScheme.FiniteFor` | `DISFact/Renorm/Hypotheses.lean` | structure | def | Finiteness after renormalization, for one target |
+| H1.fin | `DISFact.MSbarScheme.FiniteFor` | `DISFact/Renorm/Hypotheses.lean` | structure | def | Finiteness after renormalization, for one target, through order `K` |
 | R.16 | `DISFact.msbarFactor_eq_zero_iff` | `DISFact/Renorm/Laurent.lean` | theorem | proved | Zeros of the MS-bar factor |
 | R.17 | `DISFact.msbarFactor_ne_zero_near` | `DISFact/Renorm/Laurent.lean` | theorem | proved | `S_ε ≠ 0` near `ε = 0` |
 | R.18 | `DISFact.Gamma_laurent_zero` | `DISFact/Renorm/Laurent.lean` | theorem | proved | Laurent expansion of `Γ` at `0` |
@@ -931,6 +964,11 @@ expected).
 | H2.v9 | `DISFact.not_isPurePole_msbarFactor_mul_inv_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The pre-fix global form rejects `S_ε / ε` |
 | H2.v10 | `DISFact.isPurePoleNear_div_msbarFactor_pow` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Non-vacuity of the H2 clauses |
 | H2.v11 | `DISFact.isPurePoleNear_msbarFactor_mul_inv_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
+| H2.v12 | `DISFact.isPurePoleNear_const_mul_msbar_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
+| H2.v13 | `DISFact.isPurePoleNear_zero_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
+| H2.d6 | `DISFact.MSbarScheme.oneLoop` | `DISFact/Renorm/Vacuity.lean` | def | def | One-loop MS-bar scheme from its pole coefficients |
+| H2.v14 | `DISFact.MSbarScheme.oneLoop_valid` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | H2 is not vacuous |
+| H2.v15 | `DISFact.MSbarScheme.exists_valid_ct_ne_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |
 | P2.d3 | `DISFact.Subtraction.remainder` | `DISFact/Subtraction/Identity.lean` | def | def | Remainder |

@@ -48,7 +48,7 @@ of the remainder only for large `Q`; at a `Q` where it is not integrable `∫` i
 one loop (option (iii) of B12, same decision), so no finite-renormalization term appears. -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
     ∀ᶠ Q in atTop,
@@ -65,7 +65,7 @@ renormalization at `μf`) tends, as `ε → 0`, to the `(g_s/4π)^k` term of the
 coefficients (powers of `a_s`) and PDFs (powers of `g_s/(4π)`), decision Q-D6, 2026-12-02. -/
 theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T) (k : ℕ)
+    {K : ℕ} (hfin : ren.FiniteFor T K) {k : ℕ} (hk : k ≤ K)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,
@@ -82,7 +82,7 @@ bounds the remainder. What P5.1 adds: the choice `C := coeff ren` before the tar
 `CoeffFn.Regular`. -/
 theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
-    (hfin : ren.FiniteFor T) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
@@ -93,7 +93,7 @@ theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
   obtain ⟨p, hp, N, hO⟩ := remainder_bound ren T hLR hPC hk i x hμr
   refine ⟨p, hp, N, hO.congr' ?_ (EventuallyEq.refl _ _)⟩
   filter_upwards [F_eq_remainder_add_regionTerms ren hren T hT hfin hLR hPC hk i x hμr hμf,
-    tendsto_sum_regionTermValue ren hren T hT hfin k i x hμr hμf] with Q h1 h2
+    tendsto_sum_regionTermValue ren hren T hT hfin hk i x hμr hμf] with Q h1 h2
   linear_combination -(tendsto_nhds_unique h1 h2)
 
 end DISFact

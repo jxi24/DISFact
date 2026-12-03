@@ -69,7 +69,7 @@ vertex UV pole and the target-leg self-energy UV pole cancel (`Λ^μ(p, p) = −
 and IR poles cancel once `ct (ctQuark f 1)` is the self-energy pole, and the current and
 quark-field counterterms are left in the combination shown (`NOTES/blockers.md` B16). -/
 theorem disSum_two_eq_wardPole (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
     (f : Fin th.nf)
     (hflav : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 → ∀ j (f' : Fin th.nf),
       ((legs.get j).1 = .quark f' ∨ (legs.get j).1 = .antiquark f') → f' = f) :
@@ -85,7 +85,7 @@ finiteness (including the quark self-energy) and a nonzero `g_s⁰` structure fu
 admissible point, the one-loop current counterterm equals the one-loop quark-field counterterm
 on a punctured neighbourhood of `ε = 0` (H2 constrains counterterms only there, [R.1a]). -/
 theorem ct_ctCurrent_eq_ctQuark (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
     (f : Fin th.nf)
     (hflav : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 → ∀ j (f' : Fin th.nf),
       ((legs.get j).1 = .quark f' ∨ (legs.get j).1 = .antiquark f') → f' = f)
@@ -94,7 +94,7 @@ theorem ct_ctCurrent_eq_ctQuark (ren : MSbarScheme th radialDimReg) (hren : ren.
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ren.ct (.ctCurrent f 1) ε = ren.ct (.ctQuark f 1) ε := by
   obtain ⟨κ, hκ, hdec⟩ := disSum_two_eq_wardPole ren hren T hT hfin f hflav
   obtain ⟨G, ⟨LG, hG⟩, heq⟩ := hdec i x Q μr hx₀ hx₁ hQ hμr
-  obtain ⟨LS, hS⟩ := hfin.dis_finite 2 i x Q μr hx₀ hx₁ hQ hμr
+  obtain ⟨LS, hS⟩ := hfin.dis_finite 2 le_rfl i x Q μr hx₀ hx₁ hQ hμr
   set Δ : ℂ → ℂ := fun ε => ren.ct (.ctCurrent f 1) ε - ren.ct (.ctQuark f 1) ε with hΔdef
   have hc : κ * F ren T 0 i x Q μr ≠ 0 := mul_ne_zero hκ hF0
   -- `Δ` has a limit
