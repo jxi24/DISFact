@@ -46,7 +46,8 @@ theorem qqaUp_coupling (G ee : ℝ) : GC_2 G ee = I * ee * (2 / 3 : ℝ) := by
 theorem qqa_color (a : Fin 3 → Adj) : qqaDown_color a = 1 ∧ qqaUp_color a = 1 := ⟨rfl, rfl⟩
 
 /-- **[N.K3] Three-gluon vertex** (Q4: `−g_s f^{abc}` times the UFO tensor `VVV1`), in the
-standard form `g^{μν}(p₁ − p₂)^ρ + g^{νρ}(p₂ − p₃)^μ + g^{ρμ}(p₃ − p₁)^ν`, all momenta incoming. -/
+standard form `g^{μν}(p₁ − p₂)^ρ + g^{νρ}(p₂ − p₃)^μ + g^{ρμ}(p₃ − p₁)^ν`, all momenta outgoing
+(Q-UFO). -/
 theorem ggg_eq (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (a : Fin 3 → Adj) (x p : Fin 3 → V) :
     ggg g G ee a x p = -(G : ℂ) * SU3.su3.structConst (a 0) (a 1) (a 2) *
       (g (x 0) (x 1) * g (x 2) (p 0 - p 1) + g (x 1) (x 2) * g (x 0) (p 1 - p 2) +
@@ -73,7 +74,7 @@ theorem gggg_eq (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (a : Fin 4 → Adj)
   ring
 
 /-- **[N.K5] Ghost–gluon vertex** (Q4: `−g_s f^{abc}` · UUV1 = `−g_s f^{abc}(p₂ + p₃)^μ`, particles
-(ghost, antighost, gluon), momenta incoming): with momentum conservation it is
+(ghost, antighost, gluon), momenta outgoing, Q-UFO): with momentum conservation it is
 `g_s f^{abc} p₁^μ`. -/
 theorem ghost_eq_of_conservation (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (a : Fin 3 → Adj)
     (x p : Fin 3 → V) (hp : p 0 + p 1 + p 2 = 0) :
