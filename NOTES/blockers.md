@@ -511,3 +511,47 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    `x_±^W` in `W` with the endpoint machinery of P0.E2 (`endpointDR`), splitting the `t`-integral
    at `t*`.
 
+
+## B20 — Q3 and Q8 double-count `S_ε`: MS-bar counterterms of the form `S_ε` × pole give non-MS-bar finite parts (Agent H, 2026-12-03) — OPEN, needs the lead
+
+*Found by Agent H while checking `C⁽¹⁾_{2,q}` against the textbook (oracle
+`scripts/oracle/real_qg.py`). Affects:* H2 `MSbarScheme.Valid` (`ct_msbar`, `Z_msbar`), Q3, Q8,
+[G.34a.4]/[G.34a.5] (the forced value of `ct (ctQuark f 1)`), the textbook checks of G.37/G.38,
+`docs/paper-notes/scheme-conversion.md` §1. No statement has been changed.
+
+**The issue.** Q3 puts `S_ε` into the bare coupling, `g₀² = μ^{2ε} S_ε^{−1} Z_α a_s(μ)`. Then every
+one-loop graph value carries `(4π)^ε/S_ε = Γ(1 − ε)`, and its poles come out as *pure* poles,
+`c/ε + finite` with no `ln 4π − γ_E` (e.g. [G.34a.3]: `A(ε)Γ(ε)` with `A(0) = −C_F`; [G.37.V7]).
+Q8 and H2 (`Valid.ct_msbar`, `Valid.Z_msbar`) then require every order-`j` counterterm and
+`Z^{(j)}` to be `S_ε^j` × pure pole, i.e. `c (1/ε + ln 4π − γ_E + O(ε))`. Finiteness still holds
+(the pole parts match), but the finite parts are shifted by `(ln 4π − γ_E)` × (pole coefficient):
+the scheme is MS-bar at a rescaled scale `μ² → μ² · 4π e^{−γ_E}`, not MS-bar. In the textbook
+convention one uses *either* `g₀ = μ^ε Z_g g` with counterterms `S_ε` × pole, *or*
+`g₀ = μ^ε S_ε^{−1/2} Z_g g` with pure-pole counterterms, not both. The claim in
+`scheme-conversion.md` §1 that the two forms are "equivalent" holds for the first pairing, not for
+the combination used here.
+
+**Evidence.**
+- [G.34a.5] (proved): under H2 and `se_finite`, `ct (ctQuark f 1) = −ξ C_F S_ε/ε` near `0`. The
+  renormalized self-energy then has finite part shifted by `ξ C_F (ln 4π − γ_E)` from standard
+  MS-bar.
+- Oracle `scripts/oracle/real_qg.py`, exact in `ε`, Mellin moments `N = 2, 3`:
+  - real `γ*q → qg` plus the virtual graphs (`2F_V`, Lean [G.37.V7]);
+  - poles cancel against `f⁽¹⁾ = −P_qq/ε` in both readings.
+  - With `Z⁽¹⁾ = S_ε × pole` (Q8 as decided), `C⁽¹⁾_{2,q}(N) − textbook(N) = (ln 4π − γ_E) P_qq(N)`,
+    checked to 15 digits.
+  - With pure-pole `Z⁽¹⁾`, `C⁽¹⁾_{2,q}` equals the textbook (ESW (4.80), `a_s` normalization) to
+    15 digits.
+
+**Options (for the lead).**
+- **(a)** Keep Q8 (`S_ε` × pole in H2) and drop `S_ε^{−1/2}` from the bare coupling in Q3:
+  `g₀ = μ^ε Z_g g`. The graph-value helper `FR.couplingSqFactor` becomes `μ^{2ε}` (one-line
+  change, [H.1]). H2 is unchanged.
+- **(b)** Keep Q3 and change H2 to pure poles (`ct k` itself `IsPurePoleNear`, no `S_ε^j`). This
+  changes an approved statement (`Valid`).
+- **(c)** Keep both and accept a non-MS-bar scheme: then the textbook checks must compare with
+  `C_text + (ln 4π − γ_E) P ⊗ C⁽⁰⁾`, and the scheme should not be called MS-bar.
+
+Recommendation: (a). It touches only the TODO-def graph-value normalization (my helper [H.1]), not
+an approved statement, and makes the Q8 docstrings literally true. G.34a's statements ([G.34a.4],
+[G.34a.5]) stay as they are, and the proofs only need `A(0) = −C_F` (unchanged) and `S_ε → 1`.
