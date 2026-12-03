@@ -13,9 +13,15 @@ statement is changed. Sources:
 | Item | Status in this PR |
 |---|---|
 | One-loop light-front `l⁻` kernel [LF.19–LF.21]: the residue sum in propagator form and the support property | proved |
-| B15 (b′) Cauchy lemma: the real-contour `η → 0` limit equals the rectangle-detour integral | proved (§4) |
-| Rectangle detour as a function of a real variable, with its Jacobian | §4 |
-| G.35, G.34 and G.36 **bodies** for arbitrary cut graphs | **wait on B18**: momentum routing and the factorized Feynman-rule expression (§1) |
+| B15 (b′) Cauchy lemma [LF.22–LF.24] and the detour in a real variable with its Jacobian [LF.25–LF.26] | proved |
+| **`GraphExpr` API** (B18 S1, owned by G), `DISFact/Graphs/GraphExpr.lean` [GE.1–GE.20]: `MomentumRouting`, `lineMomentum`, `Term`, `GraphExpr`, `eval`, `evalD`, `disExpr`, `pdfExpr` | landed; interface N1–N6 (§6) |
+| G.34, G.35 and G.36 bodies, moved to `DISFact/Graphs/GraphValues.lean` | `evalD D disExpr`, `eval disExpr`, `evalD D pdfExpr` |
+| Per-term evaluators [GE.14] `termEval` and [GE.15] `termEvalD` | **TODO-def** (specified in their docstrings): next step |
+| Existence of a momentum routing (spanning tree) | TODO |
+
+**Caution.** `PROGRESS.md` lists G.34–G.36 as `def`, because their bodies no longer contain
+`sorry`. Their content still sits in the TODO-defs [GE.14]/[GE.15], so they are not yet
+meaningful.
 
 ## 1. Architecture: why the bodies factor through a structured expression
 
@@ -96,3 +102,19 @@ contribute `0`.
   `DISFact/Graphs/FeynmanHelpers.lean`. Whoever lands first owns it.
 - **Agent M, B12.5:** the cut-line convention for the real target. It affects step 3 for cut
   lines with self-energy insertions.
+
+## 6. The `GraphExpr` API (B18 S1), against Agent I's interface request
+
+| Request | Provided |
+|---|---|
+| N1 free module | [GE.13] `GraphExpr Γ := Term Γ →₀ ℂ` |
+| N2 evaluations | [GE.16] `eval : GraphExpr Γ →ₗ[ℂ] Integrand Γ`; [GE.17] `evalD D : GraphExpr Γ →ₗ[ℂ] (ℂ → ℂ)`. `D` is a parameter, because G.34's signature takes `D`. Single-term lemmas [GE.17a], [GE.17b]. |
+| N3 graph expression | [GE.19] `disExpr th ct T Γ i x Q μ`; [GE.20] `pdfExpr`. `disIntegrand = eval disExpr`, `disGraphValue = evalD D disExpr`, `pdfGraphValue = evalD D pdfExpr`, all by definition. |
+| N4 (a) momentum substitution | `Term.vsub : Fin nV → MomSub Γ` (vertex factors) and `Term.lsub : Fin nH → MomSub Γ` (propagators). `MomSub Γ` is a componentwise-linear substitution of the loop momenta [GE.10], so the collinear projection is `CompScale.collinear` [GE.9b, GE.9c]. A collinear `H` takes the routing's coordinate lines [GE.6] for the `A → H` inflows. |
+| N4 (b) Dirac insertion | `Term.ins : Fin nH → Matrix (Fin 4) (Fin 4) ℂ`, inserted between the vertex factor and the line, `1` by default. |
+| N4 (c) K-gluon | `Term.gnum : Fin nH → GluonNum`, `.feynman` or `.kGluon` (`k^μ` at the vertex of the marked half-edge, `n = wilsonDir`). |
+| N5 PDF counterterm | `Term.pdfCt : Option (PdfCt Γ)` with `A` and `kernel ε z`. `eval` gives 0; `evalD` replaces `A`. |
+| N6 line momenta | [GE.8] `lineMomentum R q h ℓ` on full loop momenta [GE.1]. [GE.1a] `fullOf` assembles `(k⁺, k_T)` with chosen minus components; [GE.8a] coordinate lines. Which `k⁻` to use for `regionScale` (on-shell value [LF.7], or a residue value) is I's choice. |
+
+`Term.base` [GE.12a] is the unmodified term. `photonMom` [GE.3a] is the Q9 photon momentum, with
+`q² = −Q²` [GE.3b].

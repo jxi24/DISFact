@@ -599,10 +599,10 @@ expected).
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
 | G.31a | `DISFact.cutMeasure` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Cut measure |
 | G.33 | `DISFact.CounterTerms` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Counterterm values |
-| G.34 | `DISFact.disGraphValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph |
+| G.34 | `DISFact.disGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | Regulated value of a DIS cut graph |
 | G.34a | `DISFact.quarkSelfEnergy` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. One-loop renormalized off-shell quark self-energy |
-| G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Four-dimensional integrand of a DIS cut graph |
-| G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph |
+| G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/GraphValues.lean` | def | def | Four-dimensional integrand of a DIS cut graph |
+| G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | Regulated value of a PDF cut graph |
 | G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic target |
 | G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target `a` |
 | G.1 | `DISFact.QCDTheory` | `DISFact/Graphs/Graph.lean` | structure | def | QCD with photon couplings |
@@ -693,9 +693,9 @@ expected).
 | RG.5 | `DISFact.CutGraph.IsRegion` | `DISFact/Regions/Region.lean` | structure | def | Region condition |
 | RG.6 | `DISFact.Region` | `DISFact/Regions/Region.lean` | def | def | Region |
 | RG.7 | `DISFact.Region.A` | `DISFact/Regions/Region.lean` | def | def |  |
-| RG.8 | `(instance)` | `DISFact/Regions/Region.lean` | instance | def | Region order |
+| R.6 | `(instance)` | `DISFact/Renorm/MSbar.lean` | instance | def |  |
 | RG.9 | `DISFact.Region.le_iff` | `DISFact/Regions/Region.lean` | theorem | proved |  |
-| RG.10 | `(instance)` | `DISFact/Regions/Region.lean` | instance | def |  |
+| R.6 | `(instance)` | `DISFact/Renorm/MSbar.lean` | instance | def |  |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
 | H2.d3 | `DISFact.MSbarScheme.pdfBare` | `DISFact/Renorm/Hypotheses.lean` | def | def | Bare PDF at `g_s` power `k` |
@@ -783,3 +783,41 @@ expected).
 | LF.25b | `DISFact.LF.integral_comp_affine_mul` | `DISFact/Foundations/Contour.lean` | theorem | proved | Affine substitution |
 | LF.25c | `DISFact.LF.integral_detourPoint` | `DISFact/Foundations/Contour.lean` | theorem | proved | Real-variable form of the detour integral |
 | LF.26 | `DISFact.LF.tendsto_integral_detourPoint` | `DISFact/Foundations/Contour.lean` | theorem | proved | B15 (b′) in real variables |
+| GE.1 | `DISFact.GE.FullLoop` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Full loop momenta |
+| GE.1a | `DISFact.GE.fullOf` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.2 | `DISFact.GE.zlin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Integer combination of light-cone vectors |
+| GE.2a | `DISFact.GE.lcAdd` | `DISFact/Graphs/GraphExpr.lean` | def | def | Sum of two light-cone vectors |
+| GE.2b | `DISFact.GE.lcZsmul` | `DISFact/Graphs/GraphExpr.lean` | def | def | Integer multiple of a light-cone vector |
+| GE.3 | `DISFact.GE.xNachtmann` | `DISFact/Graphs/GraphExpr.lean` | def | def | Nachtmann variable |
+| GE.3a | `DISFact.GE.photonMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon momentum in the DIS frame |
+| GE.3b | `DISFact.GE.dot_photonMom_self` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.5 | `DISFact.GE.photonCharge` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon charge of a vertex |
+| GE.6 | `DISFact.GE.MomentumRouting` | `DISFact/Graphs/GraphExpr.lean` | structure | def | Momentum routing |
+| GE.7 | `DISFact.GE.routing` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing used by the graph values |
+| GE.8 | `DISFact.GE.lineMomentum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line momentum |
+| GE.8a | `DISFact.GE.lineMomentum_coord` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.9 | `DISFact.GE.CompScale` | `DISFact/Graphs/GraphExpr.lean` | structure | def | Componentwise-linear map |
+| GE.9a | `DISFact.GE.CompScale.apply` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.9b | `DISFact.GE.CompScale.collinear` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.9c | `DISFact.GE.CompScale.collinear_apply` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.10 | `DISFact.GE.MomSub` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Momentum substitution |
+| GE.10a | `DISFact.GE.MomSub.id` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.10b | `DISFact.GE.MomSub.apply` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.11 | `DISFact.GE.GluonNum` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Gluon numerator |
+| GE.11a | `DISFact.GE.Kin` | `DISFact/Graphs/GraphExpr.lean` | structure | def | Kinematic data of a graph value |
+| GE.11b | `DISFact.GE.Kin.q` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.11c | `DISFact.GE.PdfCt` | `DISFact/Graphs/GraphExpr.lean` | structure | def | MS-bar PDF-counterterm replacement |
+| GE.12 | `DISFact.GE.Term` | `DISFact/Graphs/GraphExpr.lean` | structure | def | A factorized term |
+| GE.12a | `DISFact.GE.Term.base` | `DISFact/Graphs/GraphExpr.lean` | def | def | The unmodified term |
+| GE.12b | `DISFact.GE.Term.vertexMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum seen by the vertex factor |
+| GE.12c | `DISFact.GE.Term.propMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum of the propagator |
+| GE.13 | `DISFact.GE.GraphExpr` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Graph expressions |
+| GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | TODO-def | TODO-def. Four-dimensional evaluation of one term |
+| GE.15 | `DISFact.GE.termEvalD` | `DISFact/Graphs/GraphExpr.lean` | def | TODO-def | TODO-def. Dim-reg evaluation of one term |
+| GE.16 | `DISFact.GE.eval` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional evaluation |
+| GE.17 | `DISFact.GE.evalD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg evaluation |
+| GE.17a | `DISFact.GE.eval_single` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.17b | `DISFact.GE.evalD_single` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.18 | `DISFact.GE.disKin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Kinematic data of a DIS graph value |
+| GE.19 | `DISFact.GE.disExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a DIS cut graph |
+| GE.20 | `DISFact.GE.pdfExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a PDF cut graph |
