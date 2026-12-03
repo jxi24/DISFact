@@ -234,7 +234,9 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   `−(1 − ξ)` times the Feynman-gauge term via a scaleless tadpole and
   `∫ 1/(l⁴(p − l)²) = −(d − 3)/p² ∫ 1/(l²(p − l)²)`). A direct light-front evaluation of the
   longitudinal term (double `l⁻` pole) is not written.
-- **Q-H3 — sign and normalization of `P⁽⁰⁾` in the check `Z⁽¹⁾ = P⁽⁰⁾/ε`. OPEN.** With
+- **Q-H3 — sign and normalization of `P⁽⁰⁾` in the check `Z⁽¹⁾ = P⁽⁰⁾/ε`. DECIDED (project lead,
+  2026-12-03): `Z⁽¹⁾_qq = −P⁽⁰⁾_qq/ε` (× `S_ε`, Q8), `P⁽⁰⁾_qq = 2C_F[(1+z²)/(1−z)]₊`, `a_s = α_s/4π`,
+  `d/d ln μ²` normalization, renormalized PDF = `Z ⊗ f_bare` (R.13).** With
   `f_ren = Z ⊗ f_bare` (`pdfRenEps`) and scaleless bare partonic PDFs, the oracle
   (`scripts/oracle/real_qg.py`) gives `Z⁽¹⁾_{qq} = −2C_F[(1+z²)/(1−z)]₊/ε` (times `S_ε` or not, B20).
   Here `2C_F[(1+z²)/(1−z)]₊` is the standard `a_s`-normalized kernel for `d f/d ln μ² = a_s P ⊗ f`.

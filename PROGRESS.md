@@ -709,6 +709,8 @@ expected).
 | G.34a.4b | `DISFact.SE.tendsto_seLoop_sub_msbarDelta2` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
 | G.34a.4 | `DISFact.SE.quarkSelfEnergy_finite` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | `se_finite` holds for the MS-bar `δ₂` |
 | G.34a.5 | `DISFact.SE.ct_ctQuark_eq_msbarDelta2` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | The self-energy pins the one-loop quark field counterterm |
+| H.P1 | `DISFact.FR.P0qq` | `DISFact/Graphs/Splitting.lean` | def | def | One-loop quark–quark splitting kernel |
+| H.P2 | `DISFact.FR.expectedZ1qq` | `DISFact/Graphs/Splitting.lean` | def | def | Expected MS-bar `Z⁽¹⁾_qq` |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |

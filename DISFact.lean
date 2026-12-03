@@ -26,6 +26,7 @@ import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.SelfEnergy
 import DISFact.Graphs.PartonicVertex
 import DISFact.Graphs.PartonicReal
+import DISFact.Graphs.Splitting
 import DISFact.Graphs.WilsonLine
 import DISFact.Subtraction.Identity
 import DISFact.Subtraction.RemainderAbstract
