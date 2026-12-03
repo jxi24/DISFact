@@ -306,8 +306,17 @@ B16 (missing current counterterm), which blocks every option.
 fixed-`l⁺` transverse subtractions (instantaneous terms dropped, counterterm graphs `↦ 0`); P4.d1
 docstring says `regionTermValue` is built from the same integrand. [B12.v4] proves the per-instance
 P5.1 bound from R.15 and P4. Still open: the closed-form constants `B_γ/A_γ` (vertex, quark
-self-energy), Q-M3, the scheme lemma `∑_Γ (disGraphValue − DR[disIntegrand]) → 0` (needs G.34,
+self-energy), the scheme lemma `∑_Γ (disGraphValue − DR[disIntegrand]) → 0` (needs G.34,
 G.35 and their `d`-dimensional extension), and B12.5 (cut-line convention, H5 per sum of cuts).
+Q-M3 decided (lead, 2026-12-03): `d`-dimensional Dirac algebra in the subtraction terms (a
+choice, marked in the G.35 docstring).
+
+*Plan for the next PR (project lead, 2026-12-03):* (1) the closed-form constants `B_γ/A_γ` in
+`d`-dimensional Dirac algebra; (2) the scheme lemma; (3) the proofs of R.15 and W.1b (after G.34,
+G.35); then (4) B12.5, moved forward from phase T: the real-target cut-line convention for G.34 and
+G.35 (self-energy and counterterm insertions on the cut quark line), and whether H5 `integrable` is
+stated per sum of cuts of each forward graph. W.1b depends on the cut-line convention, so it is
+settled together with (3) if needed.
 
 ## B16 — no counterterm for the EM current: `FiniteFor` fails at k = 2 with MS-bar `ctQuark` — DECIDED 2026-12-03 (F1), done
 

@@ -356,7 +356,8 @@ All options assume B16 is fixed (F1 or F2) and R.15 gets the B12.1 fix.
    real-target analogue of Q-G1) and `disIntegrand`; and whether H5 `integrable` should be stated
    for the sum over the cuts of one forward graph (O1 option (a)), since final-state collinear
    singularities of single virtual graphs are not integrable in 4 dimensions. Phase T, ties to
-   B15. *Decision needed (can be deferred with phase T).*
+   B15. *Decision (lead, 2026-12-03): moved forward from phase T; addressed in the next PR, after
+   the closed-form constants, the scheme lemma and the proofs of R.15 and W.1b.*
 
 Not checked here: the region posets of target-leg self-energy graphs (a hard approximator applied
 to a self-energy on the target leg puts `1/k̸̂` at `k̂² = 0`, so those self-energies must sit in

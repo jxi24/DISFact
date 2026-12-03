@@ -184,8 +184,9 @@ option (iii); `NOTES/report-agent-M-B12.md` §2–§3):
 * `μ_γ` is fixed by requiring that the dim-reg value of the subtraction term equal the MS-bar
   counterterm (`ctCurrent`, `ctQuark`, pinned by H1 finiteness) times the reduced graph, up to
   `O(ε)`: `μ_γ² = μ² e^{B_γ/A_γ}` with `A_γ` the one-loop pole coefficient and `B_γ` the finite
-  part at `μ_γ = μ` (closed-form constants, TODO; which Dirac algebra the subtraction term uses is
-  `NOTES/questions.md` Q-M3);
+  part at `μ_γ = μ` (closed-form constants, TODO). **Choice** (project lead, 2026-12-03, Q-M3): the
+  subtraction terms use `d`-dimensional Dirac algebra, like [G.34], so the subtraction term and
+  the graph share one numerator; `μ_γ` is computed in this convention;
 * instantaneous terms are dropped, as in [G.34] (decision Q-G2);
 * counterterm graphs (`ctQuark`, `ctCurrent`, …) have integrand `0`: their role is played by the
   subtractions inside the parent graph.
