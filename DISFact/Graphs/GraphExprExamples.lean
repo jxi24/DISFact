@@ -22,6 +22,12 @@ theorem canonicalRouting_realEmission_isSome :
     (canonicalRouting (realEmission (0 : Fin 1))).isSome = true := by
   decide
 
+/-- **[GE.23]** In the canonical routing of the real-emission graph, `q` avoids the collinear
+region `A = {target, both quark–gluon vertices}` ([RG.ex2c]; interface Q-I6). -/
+theorem canonicalRouting_realEmission_qAvoids :
+    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)), R.QAvoids ({0, 3, 4} : Finset (Fin 5)) := by
+  decide
+
 end GE
 
 end DISFact
