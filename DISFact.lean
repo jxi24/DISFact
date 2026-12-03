@@ -7,6 +7,7 @@ import DISFact.DimReg.Continuation
 import DISFact.DimReg.MasterIntegrals
 import DISFact.DimReg.ComplexMass
 import DISFact.DimReg.FeynmanParam
+import DISFact.DimReg.FeynmanGeneral
 import DISFact.DimReg.Sphere
 import DISFact.DimReg.Endpoint
 import DISFact.DimReg.EndpointBeta
