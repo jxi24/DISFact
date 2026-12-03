@@ -13,11 +13,11 @@ expressions of `DISFact/Graphs/GraphExpr.lean` (decision of the project lead, 20
 * the momenta entering `H(R)` from `A(R)` are replaced by their collinear projections
   `k ↦ (k⁺, 0, 0_T)` ([F1.14]) in the factors of `H(R)`, while `A(R)` keeps the exact momenta
   ([RG.11.d3]–[RG.11.d5]);
-* on a side of the cut where a quark or antiquark enters `H`, every gluon entering `H` gets the
-  K-gluon numerator `k^μ n^ν/(n·k)` (Grammer–Yennie, Q13) ([RG.11.d6]);
-* the spinor projection of the quark entering `H` (Q13: `γ⁺γ⁻/4`) and the projection of a
-  physically polarized gluon entering `H` are the TODO-def [RG.11.d7], pending the convention
-  questions Q-I4 and Q-I5.
+* the parton entering `H` gets its pair projection: Collins's trace form for a quark (Q-I4), the
+  transverse projection for the physically polarized gluon (Q-I5), summed over the choice of that
+  gluon when no quark enters (Q-I8); every other gluon entering `H` gets the K-gluon numerator
+  `k^μ n^ν/(n·k)` (Grammer–Yennie, Q13) ([RG.11.d6], [RG.11.d8]). Attaching the pair projection
+  to a term is the TODO-def [RG.11.d7], waiting for a list-valued `Term.pairProj`.
 
 The region terms [RG.13]–[RG.15] are the subtraction terms (P2) of the graph expression
 `disExpr` [GE.19], evaluated with `eval` [GE.16]; so they are integrands of the same type as
@@ -81,51 +81,58 @@ def momProj {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) : GE.
     lsub := fun h => if Γ.g.vtx h ∉ A ∧ Γ.g.vtx (Γ.g.pair h) ∉ A then
       (hardSub t.route A).comp (t.lsub h) else t.lsub h }
 
-/-- **[RG.11.d6] K-gluons of one term** (Q13): on each side of the cut on which a quark or
-antiquark enters `H` from `A`, every gluon entering `H` from `A` gets the K-gluon numerator,
-marked at its `H` end ([GE.11]). -/
-noncomputable def kGluons {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) : GE.Term Γ :=
+/-- **[RG.11.d6] K-gluons of one term** (Q13): every gluon entering `H` from `A`, except those
+whose `H`-end half-edge is in `S` (the physically polarized gluon, Q-I8), gets the K-gluon
+numerator, marked at its `H` end ([GE.11]). -/
+noncomputable def kGluonsExcept {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+    (S : Finset (Fin Γ.g.nH)) (t : GE.Term Γ) : GE.Term Γ :=
   open Classical in
   { t with
-    gnum := fun h =>
-      if h ∈ hardAttach Γ A ∧ Γ.g.field h = .gluon ∧
-          ∃ h' ∈ hardAttach Γ A, Γ.side (Γ.g.vtx h') = Γ.side (Γ.g.vtx h) ∧
-            CutGraph.isQuarkLike (Γ.g.field h') then .kGluon
+    gnum := fun h => if h ∈ hardAttach Γ A ∧ Γ.g.field h = .gluon ∧ h ∉ S then .kGluon
       else t.gnum h }
 
-/-- **[RG.11.d9] Collinear pair projection of `A`** ([GE.11d]; decisions Q-I4, Q-I5): on the
-`H` ends of the attachments of the parton entering `H`:
-* `quark hL hR` if each side of the cut has a quark or antiquark attachment (unique by
-  [RG.5] `attach_one_quark`), `hL` on the left, `hR` on the right;
-* `gluon hL hR` if each side has exactly one attachment, a gluon (the physically polarized gluon);
-* `none` otherwise: a side with no quark and several gluons is not covered (one physical gluon
-  and K-gluons, which one is physical is open, `NOTES/questions.md` Q-I8). -/
-noncomputable def pairOf (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) : Option (GE.PairProj Γ) :=
-  open Classical in
-  let q := fun s => ((Γ.attachments A s).filter fun h => CutGraph.isQuarkLike (Γ.g.field h)).toList
-  match q true, q false with
-  | [hl], [hr] => some (.quark (Γ.g.pair hl) (Γ.g.pair hr))
-  | _, _ =>
-    match (Γ.attachments A true).toList, (Γ.attachments A false).toList with
-    | [hl], [hr] => if Γ.g.field hl = .gluon ∧ Γ.g.field hr = .gluon then
-        some (.gluon (Γ.g.pair hl) (Γ.g.pair hr)) else none
-    | _, _ => none
-
-/-- **[RG.11.d7] TODO-def. Parton projections of one term** (Q13; decisions of the project lead,
-2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark; Q-I5: the transverse
-projection over `d − 2` dimensions for the physical gluon): add the pair projection [RG.11.d9]
-of `A` to the term's pair projections. Waits for [GE.12] `Term.pairProj` to hold several
-projections: the recursion applies `T_H` to `C_c Γ`, whose terms already carry the projection at
-the `A_c` attachments, and both must be kept (asked of Agent G on PR #14, 2026-12-03). -/
-noncomputable def partonProj {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
-    GE.Term Γ :=
+/-- **[RG.11.d7] TODO-def. Add a collinear pair projection to a term** ([GE.11d]; decisions of
+the project lead, 2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark;
+Q-I5: the transverse projection over `d − 2` dimensions for the physical gluon). The term must
+keep its earlier projections: the recursion applies `T_H` to `C_c Γ`, whose terms already carry
+the projection at the `A_c` attachments. Waits for [GE.12] `Term.pairProj` to hold a list of
+projections (asked of Agent G on PR #14, 2026-12-03); the body is then
+`{ t with pairProj := p :: t.pairProj }`. -/
+noncomputable def addPair {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) : GE.Term Γ :=
   sorry
 
-/-- **[RG.11.d8] Approximation of one term** for the collinear vertex set `A`: momentum
-projection [RG.11.d5], K-gluons [RG.11.d6], parton projections [RG.11.d7]. -/
+/-- **[RG.11.d9] Quark or antiquark attachments** of `A` on side `s` of the cut (`A` ends). -/
+noncomputable def quarkAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
+    Finset (Fin Γ.g.nH) :=
+  open Classical in
+  (Γ.attachments A s).filter fun h => CutGraph.isQuarkLike (Γ.g.field h)
+
+/-- **[RG.11.d10] Gluon attachments** of `A` on side `s` of the cut (`A` ends). -/
+noncomputable def gluonAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
+    Finset (Fin Γ.g.nH) :=
+  open Classical in
+  (Γ.attachments A s).filter fun h => Γ.g.field h = .gluon
+
+/-- **[RG.11.d8] Approximation of one term** for the collinear vertex set `A` (Q13; decisions
+Q-I4, Q-I5, Q-I8 of the project lead, 2026-12-03), after the momentum projection [RG.11.d5]:
+* if each side of the cut has a quark or antiquark attachment (unique by [RG.5]
+  `attach_one_quark`): the quark pair projection on their `H` ends, and every gluon attachment a
+  K-gluon;
+* if neither side has one: the sum over the choice of the physically polarized gluon, one
+  attachment on each side, with the gluon pair projection on their `H` ends and every other gluon
+  attachment a K-gluon (Collins's K/G decomposition, decision Q-I8);
+* otherwise (a quark on one side only, which fermion-number conservation through `A` excludes
+  for graphs with a nonzero value): every gluon attachment a K-gluon, no pair projection. -/
 noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
-    GE.Term Γ :=
-  partonProj A (kGluons A (momProj A t))
+    GE.GraphExpr Γ :=
+  let t₁ := momProj A t
+  match (quarkAttach Γ A true).toList, (quarkAttach Γ A false).toList with
+  | [hl], [hr] => Finsupp.single
+      (addPair (.quark (Γ.g.pair hl) (Γ.g.pair hr)) (kGluonsExcept A ∅ t₁)) 1
+  | [], [] => ∑ gl ∈ gluonAttach Γ A true, ∑ gr ∈ gluonAttach Γ A false, Finsupp.single
+      (addPair (.gluon (Γ.g.pair gl) (Γ.g.pair gr))
+        (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
+  | _, _ => Finsupp.single (kGluonsExcept A ∅ t₁) 1
 
 /-- **[RG.11] Approximator** `T_R` for region `R` of `Γ`, linear on graph expressions: the linear
 extension of [RG.11.d8] for `A(R)`. Type changed from `Integrand Γ →ₗ[ℂ] Integrand Γ` by the
@@ -134,12 +141,12 @@ acts on factorized terms, before contraction. The target and `(x, Q)` enter thro
 kinematic data [GE.11a]; the arguments are kept for the statement's shape. -/
 noncomputable def approx (_T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) (_x _Q : ℝ) :
     GE.GraphExpr Γ →ₗ[ℂ] GE.GraphExpr Γ :=
-  Finsupp.lmapDomain ℂ ℂ (approxTerm R.A)
+  Finsupp.linearCombination ℂ (approxTerm R.A)
 
 /-- **[RG.11.2]** The approximator on a single term. -/
 theorem approx_single (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) (x Q : ℝ)
     (t : GE.Term Γ) (c : ℂ) :
-    approx T Γ R x Q (Finsupp.single t c) = Finsupp.single (approxTerm R.A t) c := by
+    approx T Γ R x Q (Finsupp.single t c) = c • approxTerm R.A t := by
   simp [approx]
 
 /-- **[RG.12.d1] Light-front momentum of a line** of a cut graph with routing `ρ`, at light-front

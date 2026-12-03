@@ -469,7 +469,8 @@ Marked REVISIT.**
 
 **REVISIT (project lead, 2026-12-03).** Points to look at again:
 - whether a deformation exists that keeps the H5 bounds uniform as `k² → 0⁺`;
-- multi-leg blobs: the eikonal pole at `k₂⁺ = 0`;
+- multi-leg blobs: the eikonal pole at `k₂⁺ = 0`; together with the `1/|k⁺|` per target leg that
+  H3's decay allows since 2026-12-03 (condition 4 option (b), `NOTES/questions.md` Q-H3-decay);
 - phase T;
 - alternatively, (a): restrict H3 to legs with `k² ≤ 0` (needs a new witness in place of
   `gaussTarget`).
@@ -599,7 +600,7 @@ counterterm term; the one-loop subtraction identity follows from linearity of `e
 
 *Implemented (Agent I, 2026-12-03, branch `agent-i-approx`, on G's API from PR #14):* [RG.11]
 `approx` = linear extension of `approxTerm` (momentum projection on the inflow loops, K-gluons on
-sides with a quark, and the TODO-def `partonProj` for the Q-I4/Q-I5 projections, which waits for
+sides with a quark, and the TODO-def `partonProj` (now `addPair`, with the Q-I8 sum over choices in `approxTerm`) for the Q-I4/Q-I5 projections, which waits for
 G's pair insertion); [RG.12] `regionScale` from the routing, with on-shell `k⁻` (Q-I7);
 [RG.13]–[RG.15] through `eval`; RG.15c and P3 re-proved ([I.4]); [P4.d1] = `evalD (C_R)` minus
 the TODO-def `regionPdfCt`; the per-graph identity [P4.d1.3] is proved from [I.2] and the TODO

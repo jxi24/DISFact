@@ -148,6 +148,249 @@ theorem exp_neg_le_mul_rpow {u : ℝ} (hu : 0 ≤ u) (N : ℝ) :
         rw [Real.exp_add, Real.exp_neg]
         field_simp
 
+/-- **[H3.1.c1]** `1 + Σ xⱼ ≤ ∏ (1 + xⱼ)` for nonnegative `xⱼ`. -/
+theorem one_add_sum_le_prod_one_add {ι : Type*} (s : Finset ι) (x : ι → ℝ)
+    (hx : ∀ j ∈ s, 0 ≤ x j) : 1 + ∑ j ∈ s, x j ≤ ∏ j ∈ s, (1 + x j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.prod_insert ha]
+    have hxa : 0 ≤ x a := hx a (Finset.mem_insert_self a s)
+    have ih' := ih fun j hj => hx j (Finset.mem_insert_of_mem hj)
+    have hs : 0 ≤ ∑ j ∈ s, x j :=
+      Finset.sum_nonneg fun j hj => hx j (Finset.mem_insert_of_mem hj)
+    nlinarith
+
+/-- **[H3.1.c2]** `|e^{−U} − e^{−V}| ≤ (e^{−U} + e^{−V}) · min(|U − V|, 1)`. -/
+theorem exp_neg_sub_exp_neg_le (U V : ℝ) :
+    |Real.exp (-U) - Real.exp (-V)| ≤
+      (Real.exp (-U) + Real.exp (-V)) * min |U - V| 1 := by
+  have key : ∀ A B : ℝ, A ≤ B → |Real.exp (-A) - Real.exp (-B)| ≤
+      Real.exp (-A) * min |A - B| 1 := by
+    intro A B hAB
+    have hle : Real.exp (-B) ≤ Real.exp (-A) := Real.exp_le_exp.mpr (by linarith)
+    rw [abs_of_nonneg (by linarith), abs_sub_comm, abs_of_nonneg (by linarith)]
+    have hB : Real.exp (-B) = Real.exp (-A) * Real.exp (-(B - A)) := by
+      rw [← Real.exp_add]; ring_nf
+    have h1 : 1 - Real.exp (-(B - A)) ≤ B - A := by
+      have := Real.add_one_le_exp (-(B - A)); linarith
+    have h2 : 1 - Real.exp (-(B - A)) ≤ 1 := by
+      have := Real.exp_pos (-(B - A)); linarith
+    rw [hB]
+    have hpos := Real.exp_pos (-A)
+    have : Real.exp (-A) * (1 - Real.exp (-(B - A))) ≤ Real.exp (-A) * min (B - A) 1 :=
+      mul_le_mul_of_nonneg_left (le_min h1 h2) hpos.le
+    linarith
+  rcases le_total U V with h | h
+  · have := key U V h
+    have h0 : 0 ≤ Real.exp (-V) * min |U - V| 1 :=
+      mul_nonneg (Real.exp_pos _).le (le_min (abs_nonneg _) zero_le_one)
+    nlinarith
+  · have := key V U h
+    rw [abs_sub_comm, abs_sub_comm V U] at this
+    have h0 : 0 ≤ Real.exp (-U) * min |U - V| 1 :=
+      mul_nonneg (Real.exp_pos _).le (le_min (abs_nonneg _) zero_le_one)
+    nlinarith
+
+/-- **[H3.1.c3]** `(1 + u) e^{−u} ≤ e · ⌈N + 1⌉! · (1 + u)^{−N}` for `u ≥ 0` (from [H3.1.a]). -/
+theorem one_add_mul_exp_neg_le {u : ℝ} (hu : 0 ≤ u) (N : ℝ) :
+    (1 + u) * Real.exp (-u) ≤
+      (Real.exp 1 * (Nat.ceil (N + 1)).factorial) * (1 + u) ^ (-N) := by
+  have h := exp_neg_le_mul_rpow hu (N + 1)
+  have hx0 : 0 < 1 + u := by linarith
+  have hsplit : (1 + u) ^ (-N) = (1 + u) * (1 + u) ^ (-(N + 1)) := by
+    rw [show -N = 1 + (-(N + 1)) by ring, Real.rpow_add hx0, Real.rpow_one]
+  rw [hsplit]
+  calc (1 + u) * Real.exp (-u)
+      ≤ (1 + u) * ((Real.exp 1 * (Nat.ceil (N + 1)).factorial) * (1 + u) ^ (-(N + 1))) :=
+        mul_le_mul_of_nonneg_left h hx0.le
+    _ = _ := by ring
+
+/-- **[H3.1.c4]** `|‖p‖² − ‖q‖²| ≤ ‖p − q‖ (2‖p‖ + ‖p − q‖)`. -/
+theorem sq_norm_sub_sq_norm_le {E : Type*} [SeminormedAddCommGroup E] (p q : E) :
+    |‖p‖ ^ 2 - ‖q‖ ^ 2| ≤ ‖p - q‖ * (2 * ‖p‖ + ‖p - q‖) := by
+  have h1 : |‖p‖ - ‖q‖| ≤ ‖p - q‖ := abs_norm_sub_norm_le p q
+  have h2 : ‖q‖ ≤ ‖p‖ + ‖p - q‖ := by
+    have := norm_sub_norm_le q p; rw [norm_sub_rev q p] at this; linarith
+  have hp := norm_nonneg p; have hq := norm_nonneg q
+  rw [show ‖p‖ ^ 2 - ‖q‖ ^ 2 = (‖p‖ - ‖q‖) * (‖p‖ + ‖q‖) by ring, abs_mul,
+    abs_of_nonneg (by linarith : 0 ≤ ‖p‖ + ‖q‖)]
+  exact mul_le_mul h1 (by linarith) (by linarith) (norm_nonneg _)
+
+/-- **[H3.1.c5]** Change of the Gaussian exponent `U = Σⱼ (|aⱼ| + ‖pⱼ‖²)` between two
+configurations at distance `D ≥ Σⱼ (|aⱼ − bⱼ| + ‖pⱼ − qⱼ‖)`: `|U − V| ≤ D + D² + 2D Σⱼ ‖pⱼ‖`. -/
+theorem gauss_exponent_diff_le {n : ℕ} {E : Type*} [SeminormedAddCommGroup E]
+    (a b : Fin n → ℝ) (p q : Fin n → E) (D : ℝ)
+    (hD : ∑ j, (|a j - b j| + ‖p j - q j‖) ≤ D) :
+    |∑ j, (|a j| + ‖p j‖ ^ 2) - ∑ j, (|b j| + ‖q j‖ ^ 2)| ≤
+      D + D ^ 2 + 2 * D * ∑ j, ‖p j‖ := by
+  have hd : ∀ j, ‖p j - q j‖ ≤ D := fun j => by
+    have := Finset.single_le_sum (f := fun j => |a j - b j| + ‖p j - q j‖)
+      (fun i _ => add_nonneg (abs_nonneg _) (norm_nonneg _)) (Finset.mem_univ j)
+    linarith [abs_nonneg (a j - b j)]
+  have hsa : ∑ j, |a j - b j| ≤ D := le_trans (Finset.sum_le_sum fun j _ => by
+      simp only [le_add_iff_nonneg_right, norm_nonneg]) hD
+  have hsd : ∑ j, ‖p j - q j‖ ≤ D := le_trans (Finset.sum_le_sum fun j _ => by
+      simp only [le_add_iff_nonneg_left, abs_nonneg]) hD
+  have hD0 : 0 ≤ D := le_trans (Finset.sum_nonneg fun j _ => norm_nonneg _) hsd
+  rw [← Finset.sum_sub_distrib]
+  calc |∑ j, ((|a j| + ‖p j‖ ^ 2) - (|b j| + ‖q j‖ ^ 2))|
+      ≤ ∑ j, |(|a j| + ‖p j‖ ^ 2) - (|b j| + ‖q j‖ ^ 2)| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ j, (|a j - b j| + (D * ‖p j - q j‖ + 2 * D * ‖p j‖)) := by
+        refine Finset.sum_le_sum fun j _ => ?_
+        have h1 : |(|a j| + ‖p j‖ ^ 2) - (|b j| + ‖q j‖ ^ 2)| ≤
+            |(|a j| - |b j|)| + |‖p j‖ ^ 2 - ‖q j‖ ^ 2| := by
+          rw [show (|a j| + ‖p j‖ ^ 2) - (|b j| + ‖q j‖ ^ 2) =
+            (|a j| - |b j|) + (‖p j‖ ^ 2 - ‖q j‖ ^ 2) by ring]
+          exact abs_add_le _ _
+        have h2 := abs_abs_sub_abs_le_abs_sub (a j) (b j)
+        have h3 := sq_norm_sub_sq_norm_le (p j) (q j)
+        have h4 : ‖p j - q j‖ * (2 * ‖p j‖ + ‖p j - q j‖) ≤
+            D * ‖p j - q j‖ + 2 * D * ‖p j‖ := by
+          have := hd j; have := norm_nonneg (p j); have := norm_nonneg (p j - q j)
+          nlinarith
+        linarith
+    _ = ∑ j, |a j - b j| + D * ∑ j, ‖p j - q j‖ + 2 * D * ∑ j, ‖p j‖ := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+          ← Finset.mul_sum]; ring
+    _ ≤ D + D ^ 2 + 2 * D * ∑ j, ‖p j‖ := by
+        have := mul_le_mul_of_nonneg_left hsd hD0
+        nlinarith
+
+/-- **[H3.1.c6]** `(1 + Σⱼ ‖pⱼ‖) e^{−U} ≤ (2 e ⌈N + 1⌉!)ⁿ ∏ⱼ (1 + |aⱼ| + ‖pⱼ‖²)^{−N}`. -/
+theorem gauss_weight_le {n : ℕ} {E : Type*} [SeminormedAddCommGroup E] (a : Fin n → ℝ)
+    (p : Fin n → E) (N : ℝ) :
+    (1 + ∑ j, ‖p j‖) * Real.exp (-∑ j, (|a j| + ‖p j‖ ^ 2)) ≤
+      (2 * (Real.exp 1 * (Nat.ceil (N + 1)).factorial)) ^ n *
+        ∏ j, (1 + (|a j| + ‖p j‖ ^ 2)) ^ (-N) := by
+  set c := Real.exp 1 * (Nat.ceil (N + 1)).factorial
+  have h1 := one_add_sum_le_prod_one_add Finset.univ (fun j => ‖p j‖)
+    fun j _ => norm_nonneg _
+  rw [← Finset.sum_neg_distrib, Real.exp_sum]
+  have hc : (2 * c) ^ n = ∏ _j : Fin n, (2 * c) := by simp
+  rw [hc, ← Finset.prod_mul_distrib]
+  calc (1 + ∑ j, ‖p j‖) * ∏ j, Real.exp (-(|a j| + ‖p j‖ ^ 2))
+      ≤ (∏ j, (1 + ‖p j‖)) * ∏ j, Real.exp (-(|a j| + ‖p j‖ ^ 2)) :=
+        mul_le_mul_of_nonneg_right h1 (Finset.prod_nonneg fun j _ => (Real.exp_pos _).le)
+    _ = ∏ j, ((1 + ‖p j‖) * Real.exp (-(|a j| + ‖p j‖ ^ 2))) := by
+        rw [Finset.prod_mul_distrib]
+    _ ≤ ∏ j, (2 * c * (1 + (|a j| + ‖p j‖ ^ 2)) ^ (-N)) := by
+        refine Finset.prod_le_prod₀ (fun j _ => mul_nonneg
+          (add_nonneg zero_le_one (norm_nonneg _)) (Real.exp_pos _).le) fun j _ => ?_
+        have hu : 0 ≤ |a j| + ‖p j‖ ^ 2 := by positivity
+        have h2 := one_add_mul_exp_neg_le hu N
+        have h3 : 1 + ‖p j‖ ≤ 2 * (1 + (|a j| + ‖p j‖ ^ 2)) := by
+          nlinarith [abs_nonneg (a j), norm_nonneg (p j), sq_nonneg (‖p j‖ - 1)]
+        calc (1 + ‖p j‖) * Real.exp (-(|a j| + ‖p j‖ ^ 2))
+            ≤ 2 * (1 + (|a j| + ‖p j‖ ^ 2)) * Real.exp (-(|a j| + ‖p j‖ ^ 2)) :=
+              mul_le_mul_of_nonneg_right h3 (Real.exp_pos _).le
+          _ = 2 * ((1 + (|a j| + ‖p j‖ ^ 2)) * Real.exp (-(|a j| + ‖p j‖ ^ 2))) := by ring
+          _ ≤ 2 * (c * (1 + (|a j| + ‖p j‖ ^ 2)) ^ (-N)) := by linarith
+          _ = 2 * c * (1 + (|a j| + ‖p j‖ ^ 2)) ^ (-N) := by ring
+
+/-- **[H3.1.c7] Lipschitz bound for a product of Gaussians** in `aⱼ` and `pⱼ`, with constant
+`2 (2 e ⌈N + 1⌉!)ⁿ` and the decay weights of both configurations. -/
+theorem gauss_holder_aux {n : ℕ} {E : Type*} [SeminormedAddCommGroup E] (a b : Fin n → ℝ)
+    (p q : Fin n → E) (D N : ℝ) (hD : ∑ j, (|a j - b j| + ‖p j - q j‖) ≤ D) :
+    |Real.exp (-∑ j, (|a j| + ‖p j‖ ^ 2)) - Real.exp (-∑ j, (|b j| + ‖q j‖ ^ 2))| ≤
+      2 * (2 * (Real.exp 1 * (Nat.ceil (N + 1)).factorial)) ^ n * D *
+        (∏ j, (1 + (|a j| + ‖p j‖ ^ 2)) ^ (-N) + ∏ j, (1 + (|b j| + ‖q j‖ ^ 2)) ^ (-N)) := by
+  set U := ∑ j, (|a j| + ‖p j‖ ^ 2)
+  set V := ∑ j, (|b j| + ‖q j‖ ^ 2)
+  set K := (2 * (Real.exp 1 * (Nat.ceil (N + 1)).factorial)) ^ n
+  have hD0 : 0 ≤ D :=
+    le_trans (Finset.sum_nonneg fun j _ => add_nonneg (abs_nonneg _) (norm_nonneg _)) hD
+  have hD' : ∑ j, (|b j - a j| + ‖q j - p j‖) ≤ D := by
+    simpa only [abs_sub_comm, norm_sub_rev] using hD
+  have k1 := gauss_exponent_diff_le a b p q D hD
+  have k2 := gauss_exponent_diff_le b a q p D hD'
+  rw [abs_sub_comm] at k2
+  have hmin : ∀ S : ℝ, 0 ≤ S → |U - V| ≤ D + D ^ 2 + 2 * D * S →
+      min |U - V| 1 ≤ 2 * D * (1 + S) := by
+    intro S hS h
+    rcases le_total D 1 with hD1 | hD1
+    · have : D ^ 2 ≤ D := by nlinarith
+      exact le_trans (min_le_left _ _) (by nlinarith)
+    · exact le_trans (min_le_right _ _) (by nlinarith)
+  have hS : 0 ≤ ∑ j, ‖p j‖ := Finset.sum_nonneg fun j _ => norm_nonneg _
+  have hS' : 0 ≤ ∑ j, ‖q j‖ := Finset.sum_nonneg fun j _ => norm_nonneg _
+  have m1 := hmin _ hS k1
+  have m2 := hmin _ hS' k2
+  have w1 := gauss_weight_le a p N
+  have w2 := gauss_weight_le b q N
+  have e := exp_neg_sub_exp_neg_le U V
+  have eU := Real.exp_pos (-U); have eV := Real.exp_pos (-V)
+  calc |Real.exp (-U) - Real.exp (-V)|
+      ≤ (Real.exp (-U) + Real.exp (-V)) * min |U - V| 1 := e
+    _ = Real.exp (-U) * min |U - V| 1 + Real.exp (-V) * min |U - V| 1 := by ring
+    _ ≤ Real.exp (-U) * (2 * D * (1 + ∑ j, ‖p j‖)) +
+        Real.exp (-V) * (2 * D * (1 + ∑ j, ‖q j‖)) := by gcongr
+    _ = 2 * D * ((1 + ∑ j, ‖p j‖) * Real.exp (-U)) +
+        2 * D * ((1 + ∑ j, ‖q j‖) * Real.exp (-V)) := by ring
+    _ ≤ 2 * D * (K * ∏ j, (1 + (|a j| + ‖p j‖ ^ 2)) ^ (-N)) +
+        2 * D * (K * ∏ j, (1 + (|b j| + ‖q j‖ ^ 2)) ^ (-N)) := by gcongr
+    _ = _ := by ring
+
+/-- **[H3.1.c8] Old decay weight against the virtuality weight** (condition 4 option (b),
+2026-12-03): for a leg with `|k⁺| ≤ 1` and `M = max N 0`,
+`(1 + |k⁻| + |k_T|²)^{−M} ≤ 2^M (1 + |k²| + |k_T|²)^{−N}`, since
+`|k²| = |2k⁺k⁻ − |k_T|²| ≤ 2|k⁻| + |k_T|²`. -/
+theorem lc_weight_le (k : LC) (hk : |k.plus| ≤ 1) (N : ℝ) :
+    (1 + (|k.minus| + ‖k.perp‖ ^ 2)) ^ (-max N 0) ≤
+      2 ^ max N 0 * (1 + (|LC.dot k k| + ‖k.perp‖ ^ 2)) ^ (-N) := by
+  have hdot : LC.dot k k = 2 * k.plus * k.minus - ‖k.perp‖ ^ 2 := by
+    simp only [LC.dot, real_inner_self_eq_norm_sq]; ring
+  have hpm : |k.plus * k.minus| ≤ |k.minus| := by
+    rw [abs_mul]; exact mul_le_of_le_one_left (abs_nonneg _) hk
+  have habs : |LC.dot k k| ≤ 2 * |k.minus| + ‖k.perp‖ ^ 2 := by
+    rw [hdot]
+    calc |2 * k.plus * k.minus - ‖k.perp‖ ^ 2| ≤ |2 * k.plus * k.minus| + |‖k.perp‖ ^ 2| :=
+          abs_sub _ _
+      _ = 2 * |k.plus * k.minus| + ‖k.perp‖ ^ 2 := by
+          rw [mul_assoc, abs_mul, abs_two, abs_of_nonneg (sq_nonneg ‖k.perp‖)]
+      _ ≤ 2 * |k.minus| + ‖k.perp‖ ^ 2 := by linarith
+  have hB : 0 < 1 + (|k.minus| + ‖k.perp‖ ^ 2) := by positivity
+  have hA1 : 1 ≤ 1 + (|LC.dot k k| + ‖k.perp‖ ^ 2) := by
+    have := abs_nonneg (LC.dot k k); nlinarith [sq_nonneg ‖k.perp‖]
+  have hA : 1 + (|LC.dot k k| + ‖k.perp‖ ^ 2) ≤ 2 * (1 + (|k.minus| + ‖k.perp‖ ^ 2)) := by
+    linarith [sq_nonneg ‖k.perp‖]
+  rcases le_total 0 N with hN | hN
+  · rw [max_eq_left hN]
+    have h1 : (2 * (1 + (|k.minus| + ‖k.perp‖ ^ 2))) ^ (-N) ≤
+        (1 + (|LC.dot k k| + ‖k.perp‖ ^ 2)) ^ (-N) :=
+      Real.rpow_le_rpow_of_nonpos (by linarith) hA (by linarith)
+    rw [Real.mul_rpow (by norm_num) hB.le] at h1
+    have h2 : (2 : ℝ) ^ N * (2 : ℝ) ^ (-N) = 1 := by
+      rw [← Real.rpow_add (by norm_num), add_neg_cancel, Real.rpow_zero]
+    have h3 : (0 : ℝ) ≤ 2 ^ N := by positivity
+    calc (1 + (|k.minus| + ‖k.perp‖ ^ 2)) ^ (-N)
+        = 2 ^ N * (2 ^ (-N) * (1 + (|k.minus| + ‖k.perp‖ ^ 2)) ^ (-N)) := by
+          rw [← mul_assoc, h2, one_mul]
+      _ ≤ 2 ^ N * (1 + (|LC.dot k k| + ‖k.perp‖ ^ 2)) ^ (-N) := by gcongr
+  · rw [max_eq_right hN, neg_zero, Real.rpow_zero, Real.rpow_zero, one_mul]
+    exact Real.one_le_rpow hA1 (by linarith)
+
+/-- **[H3.1.c9]** Product form of [H3.1.c8]: if every leg has `|kⱼ⁺| ≤ 1`, then with
+`M = max N 0`, `∏ⱼ (1 + |kⱼ⁻| + |kⱼ_T|²)^{−M} ≤ (2^M)ⁿ ∏ⱼ (1 + |kⱼ²| + |kⱼ_T|²)^{−N}`. -/
+theorem lc_prod_weight_le {n : ℕ} (k : Fin n → LC) (hk : ∀ j, |(k j).plus| ≤ 1) (N : ℝ) :
+    ∏ j, (1 + (|(k j).minus| + ‖(k j).perp‖ ^ 2)) ^ (-max N 0) ≤
+      (2 ^ max N 0) ^ n * ∏ j, (1 + (|LC.dot (k j) (k j)| + ‖(k j).perp‖ ^ 2)) ^ (-N) := by
+  have hc : ((2 : ℝ) ^ max N 0) ^ n = ∏ _j : Fin n, (2 : ℝ) ^ max N 0 := by simp
+  rw [hc, ← Finset.prod_mul_distrib]
+  exact Finset.prod_le_prod₀ (fun j _ => Real.rpow_nonneg (by positivity) _)
+    fun j _ => lc_weight_le (k j) (hk j) N
+
+/-- **[H3.1.c10]** A nonzero `gaussTarget` amplitude has every leg with `|kⱼ⁺| ≤ P⁺ = 1`. -/
+theorem gaussTarget_leg_le (nf : ℕ) {legs : List (FieldKind nf × Bool)}
+    {ks : Fin legs.length → LC} {spins : (j : Fin legs.length) → (legs.get j).1.spinIdx}
+    {colors : (j : Fin legs.length) → (legs.get j).1.colorIdx}
+    (h : (gaussTarget nf).amp legs ks spins colors ≠ 0) : ∀ j, |(ks j).plus| ≤ 1 := by
+  simp only [gaussTarget] at h
+  split_ifs at h with hc
+  · exact hc.2.2.1
+  · exact absurd rfl h
+
 /-- **[H3.1.a1]** Pointwise bound of `gaussTarget`:
 `|amp| ≤ ∏ⱼ exp(−(|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)`. -/
 theorem gaussTarget_norm_amp_le (nf : ℕ) (legs : List (FieldKind nf × Bool))
@@ -163,7 +406,10 @@ theorem gaussTarget_norm_amp_le (nf : ℕ) (legs : List (FieldKind nf × Bool))
     exact Finset.prod_nonneg fun j _ => (Real.exp_pos _).le
 
 /-- **[H3.1.b]** `gaussTarget` obeys H3 (`CollinearScaling`): support, per-leg support, momentum
-conservation, and decay faster than any power (with `C = (e · ⌈N⌉!)^{#legs}`). -/
+conservation, decay faster than any power with `η = 1` and `C = (2^M e ⌈M⌉!)^{#legs}`,
+`M = max N 0` ([H3.1.c9]; condition 4 option (b), 2026-12-03), and Hölder continuity in the
+interior of the support with exponent `α = 1` and `C = 2 (2 e ⌈M + 1⌉!)^{#legs} (2^M)^{#legs}`
+([H3.1.c7]; decision B19, option (A), 2026-12-03). -/
 theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScaling where
   support legs ks spins colors h := by
     simp only [gaussTarget] at h ⊢
@@ -180,20 +426,91 @@ theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScal
     split_ifs at h with hc
     · exact hc.2.2.2
     · exact absurd rfl h
-  decay legs spins colors N := by
-    refine ⟨(Real.exp 1 * (Nat.ceil N).factorial) ^ legs.length, fun ks => ?_⟩
-    refine (gaussTarget_norm_amp_le nf legs ks spins colors).trans ?_
-    have hc : (Real.exp 1 * (Nat.ceil N).factorial) ^ legs.length =
-        ∏ _j : Fin legs.length, (Real.exp 1 * (Nat.ceil N).factorial) := by simp
-    rw [hc, ← Finset.prod_mul_distrib]
-    refine Finset.prod_le_prod₀ (fun j _ => (Real.exp_pos _).le) fun j _ => ?_
-    refine exp_neg_le_mul_rpow ?_ N
-    exact div_nonneg (add_nonneg (mul_nonneg (abs_nonneg _) (gaussTarget nf).Pplus_pos.le)
-      (sq_nonneg _)) (sq_nonneg _)
+  decay := by
+    refine ⟨1, one_pos, le_rfl, fun legs spins colors N =>
+      ⟨(Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length *
+        (2 ^ max N 0) ^ legs.length, fun ks => ?_⟩⟩
+    simp only [sub_self, Real.rpow_zero, Finset.prod_const_one, one_mul]
+    have hw : (gaussTarget nf).decayWeight N ks =
+        ∏ j, (1 + (|LC.dot (ks j) (ks j)| + ‖(ks j).perp‖ ^ 2)) ^ (-N) := by
+      simp only [TargetSubgraph.decayWeight, gaussTarget, div_one, one_pow]
+    rw [hw]
+    have hK : 0 ≤ (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length := by positivity
+    by_cases h0 : (gaussTarget nf).amp legs ks spins colors = 0
+    · rw [h0, norm_zero]
+      exact mul_nonneg (mul_nonneg hK (by positivity))
+        (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (by positivity) _)
+    have hle := gaussTarget_leg_le nf h0
+    have h1 : ‖(gaussTarget nf).amp legs ks spins colors‖ ≤
+        ∏ j, Real.exp (-(|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) :=
+      (gaussTarget_norm_amp_le nf legs ks spins colors).trans_eq
+        (Finset.prod_congr rfl fun j _ => by simp only [gaussTarget, mul_one, one_pow, div_one])
+    have h2 : ∏ j, Real.exp (-(|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) ≤
+        (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length *
+          ∏ j, (1 + (|(ks j).minus| + ‖(ks j).perp‖ ^ 2)) ^ (-max N 0) := by
+      have hc : (Real.exp 1 * (Nat.ceil (max N 0)).factorial) ^ legs.length =
+          ∏ _j : Fin legs.length, (Real.exp 1 * (Nat.ceil (max N 0)).factorial) := by simp
+      rw [hc, ← Finset.prod_mul_distrib]
+      exact Finset.prod_le_prod₀ (fun j _ => (Real.exp_pos _).le)
+        fun j _ => exp_neg_le_mul_rpow (by positivity) _
+    have h3 := lc_prod_weight_le ks hle N
+    calc ‖(gaussTarget nf).amp legs ks spins colors‖ ≤ _ := h1
+      _ ≤ _ := h2
+      _ ≤ _ := mul_le_mul_of_nonneg_left h3 hK
+      _ = _ := by ring
+  holder := by
+    refine ⟨1, one_pos, le_rfl, fun legs spins colors δ hδ N =>
+      ⟨2 * (2 * (Real.exp 1 * (Nat.ceil (max N 0 + 1)).factorial)) ^ legs.length *
+        (2 ^ max N 0) ^ legs.length, fun ks ks' h h' => ?_⟩⟩
+    have hle : ∀ k : Fin legs.length → LC, (gaussTarget nf).InteriorConserving δ legs k →
+        ∀ j, |(k j).plus| ≤ 1 := by
+      intro k hk j
+      have := (hk.2.2.1 j).2
+      simp only [gaussTarget, mul_one] at this
+      linarith
+    have hamp : ∀ k : Fin legs.length → LC, (gaussTarget nf).InteriorConserving δ legs k →
+        (gaussTarget nf).amp legs k spins colors =
+          ((Real.exp (-∑ j, (|(k j).minus| + ‖(k j).perp‖ ^ 2)) : ℝ) : ℂ) := by
+      intro k hk
+      obtain ⟨h1, h2, h3, h4⟩ := hk
+      simp only [gaussTarget, div_one] at h1 h2 h3 ⊢
+      split_ifs with hc
+      · simp only [one_pow, div_one, mul_one]
+        rw [← Real.exp_sum, Finset.sum_neg_distrib]
+      · exact absurd ⟨by linarith, by linarith, fun j => by linarith [(h3 j).2], h4⟩ hc
+    rw [hamp ks h, hamp ks' h', ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs,
+      Real.rpow_one]
+    have hD : ∑ j, (|(ks j).minus - (ks' j).minus| + ‖(ks j).perp - (ks' j).perp‖) ≤
+        (gaussTarget nf).collinearDist ks ks' := by
+      simp only [TargetSubgraph.collinearDist, gaussTarget, div_one, one_pow, mul_one]
+      exact Finset.sum_le_sum fun j _ => by linarith [abs_nonneg ((ks j).plus - (ks' j).plus)]
+    have hw : ∀ k : Fin legs.length → LC, (gaussTarget nf).decayWeight N k =
+        ∏ j, (1 + (|LC.dot (k j) (k j)| + ‖(k j).perp‖ ^ 2)) ^ (-N) := by
+      intro k
+      simp only [TargetSubgraph.decayWeight, gaussTarget, div_one, one_pow]
+    rw [hw ks, hw ks']
+    have g := gauss_holder_aux (fun j => (ks j).minus) (fun j => (ks' j).minus)
+      (fun j => (ks j).perp) (fun j => (ks' j).perp) _ (max N 0) hD
+    have w1 := lc_prod_weight_le ks (hle ks h) N
+    have w2 := lc_prod_weight_le ks' (hle ks' h') N
+    have hD0 : 0 ≤ (gaussTarget nf).collinearDist ks ks' :=
+      le_trans (Finset.sum_nonneg fun j _ => add_nonneg (abs_nonneg _) (norm_nonneg _)) hD
+    have hK : 0 ≤ 2 * (2 * (Real.exp 1 * (Nat.ceil (max N 0 + 1)).factorial)) ^ legs.length *
+        (gaussTarget nf).collinearDist ks ks' := by positivity
+    refine g.trans ?_
+    calc _ ≤ 2 * (2 * (Real.exp 1 * (Nat.ceil (max N 0 + 1)).factorial)) ^ legs.length *
+          (gaussTarget nf).collinearDist ks ks' *
+          ((2 ^ max N 0) ^ legs.length *
+              ∏ j, (1 + (|LC.dot (ks j) (ks j)| + ‖(ks j).perp‖ ^ 2)) ^ (-N) +
+            (2 ^ max N 0) ^ legs.length *
+              ∏ j, (1 + (|LC.dot (ks' j) (ks' j)| + ‖(ks' j).perp‖ ^ 2)) ^ (-N)) :=
+          mul_le_mul_of_nonneg_left (add_le_add w1 w2) hK
+      _ = _ := by ring
 
 /-- **[H3.1] H3 is not vacuous:** some target subgraph with a nonzero two-quark amplitude
 satisfies collinear scaling, including per-leg support, momentum conservation and decay faster
-than any power (witness [H3.1.d1] `gaussTarget`). -/
+than any power, and Hölder continuity in the interior of the support (witness [H3.1.d1]
+`gaussTarget`). -/
 theorem exists_collinearScaling_nontrivial (nf : ℕ) (f : Fin nf) :
     ∃ T : TargetSubgraph nf, T.CollinearScaling ∧
       ∃ ks spins colors, T.amp [(.quark f, true), (.antiquark f, false)] ks spins colors ≠ 0 := by
