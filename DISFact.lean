@@ -1,6 +1,7 @@
 import DISFact.Foundations.Minkowski
 import DISFact.Foundations.LightCone
 import DISFact.Foundations.Dirac
+import DISFact.Foundations.DiracModelD
 import DISFact.Foundations.Color
 import DISFact.Foundations.Residue
 import DISFact.DimReg.Radial

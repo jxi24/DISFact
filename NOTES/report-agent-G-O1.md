@@ -300,6 +300,11 @@ real-target integrand. Section 2 applies there with the full invariants:
 Conclusion: phase C is outcome (i). For the real-target `disIntegrand`, outcome (ii) occurs at one
 loop, and option (a) alone is not enough.
 
+**Consequence (project lead's review, 2026-12-03):** H4/H5 quantify over every `T` that satisfies H3,
+including targets with timelike legs, so as stated they are false for such `T`, and P5.1 is vacuous
+until this is resolved. The options to decide before P5.1 counts as done are in `NOTES/blockers.md`
+B15.
+
 ## 7. Decisions and questions for the project lead
 
 **DECIDED (project lead, 2026-12-03): the recommendations below are adopted.**

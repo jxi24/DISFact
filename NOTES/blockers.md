@@ -302,7 +302,7 @@ that set is `cutMeasure`-null, which depends on the TODO-defs `regionScale` and 
 Suggest either a lemma "`{λ* = 0}` is null" once those are filled, or define the weight with an
 explicit `if λ = 0 then 1`-style convention.
 
-## B14 — `DiracTraceRules` has a model only at `d = 4`
+## B14 — `DiracTraceRules` has a model only at `d = 4` — RESOLVED 2026-12-03
 
 Graph values are evaluated at `d = 4 − 2ε`, but the only model is `DiracModel4`. As B8 adds
 d-dimensional contraction fields, the structure could become inconsistent at non-integer `d`
@@ -310,7 +310,24 @@ without anyone noticing (vacuous `ε ≠ 0` graph values). Suggest a model for e
 (e.g. the standard construction with an infinite-dimensional `V` and a formal trace), or at least
 a consistency check of the new fields against the trace rules.
 
-## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — OPEN, phase T (decision deferred)
+*Resolution (Agent L, 2026-12-03):* `DISFact/Foundations/DiracModelD.lean`, IDs F1.M.*. For every
+`d : ℂ`, `DiracModelD.rules d : DiracTraceRules d (Fin 4 → ℂ) (Matrix (Fin 4) (Fin 4) ℂ)` is an
+explicit model (`diracTraceRules_nonempty`, `diracTraceRules_exists`). It keeps everything of
+`DiracModel4` (metric, Dirac matrices, matrix trace) and changes only the contraction:
+`contract_d B = ∑_μ η_μμ B(e_μ, e_μ) + (d − 4) γ₅ γ⁰ B(e₀, e₀) γ⁰ γ₅`. On a sandwich `x̸ X y̸` the
+extra term is `(d − 4) γ₅ X γ₅ = (d − 4)(−1)ᵏ X` for `k` slashed vectors in `X`: the contribution
+of `d − 4` extra directions whose Dirac matrices anticommute with the physical ones
+('t Hooft–Veltman split). No choice of complement is needed. At `d = 4` it is `DiracModel4.contract`
+(`contract_four`). So the fields of `DiracTraceRules` are consistent at every `d`, and
+hypotheses `D : DiracTraceRules (4 − 2ε) V A` are not vacuous.
+
+Remark: because `contract` is an abstract linear map, the dimension of `V` does not pin `d` (the
+model above has `dim V = 4`; a hand check, not formalized, shows that even `dim V = 1` admits a
+model for every `d`). Conversely, the model
+also satisfies four-dimensional identities that are not consequences of the fields (e.g. those
+involving `γ₅` or `ε^{μνρσ}`); results proved from the fields alone are unaffected.
+
+## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — OPEN: vacuity risk for P5.1; phase-T decision deferred
 
 *Found by Agent G, 2026-12-03 (`NOTES/report-agent-G-O1.md` §2, §6). Affects:* `design-lightfront.md`
 §4 (O1), [G.35] `disIntegrand`, H4/H5 in light-front form.
@@ -328,3 +345,26 @@ light-front `disIntegrand` to phase C until phase T starts. Nothing in phase C i
 **Decision (lead, 2026-12-03): phase C first.** The light-front `disIntegrand`/`disGraphValue`
 machinery is built for phase C (on-shell collinear target legs, `r = 0`). The choice between option
 (b) (finite `η`, uniform statements) and alternatives is deferred to the start of phase T.
+
+**Vacuity risk for P5.1 (project lead's review of PR #5, 2026-12-03).** H4 and H5
+(`LeadingRegions.InclusiveDIS`, `ApproximatorBounds`) quantify over **every** target `T` with
+`T.CollinearScaling` (H3). H3 allows timelike target legs (`k² > 0`). For such a `T`, the ring zeros
+above make `disIntegrand` behave like `1/t` across a hypersurface. That is not absolutely
+integrable, so the weighted envelope of H4/H5 cannot be integrable. **H4/H5 as stated are then
+false** for such `T`, and `dis_factorization_oneLoop` (P5.1), which assumes them, is vacuous, as
+in B1.
+
+Combining cuts does **not** remove these zeros. That is O1 option (a), now planned in PR #8 as
+B12.5. The zeros are target-side intermediate states (between the target blob and the photon
+vertex). The other cuts of the same forward graph that would contain them put both currents on
+one side of the cut, so they are not DIS cuts, and unitarity does not cancel them.
+
+**To decide before P5.1 counts as done:**
+- **(a)** restrict H3 for the milestone to on-shell collinear (phase-C) targets. This is a
+  statement change and needs the project lead's approval;
+- **(b)** the uniform-`η` version of H4/H5: keep `i0 = η > 0` in `disIntegrand`, state the bounds
+  uniformly in `η`, and take `η → 0` last, as in E1(b). This may need a regularity clause in H3 for
+  the `η → 0` limit against `T.amp`;
+- **(c)** another route.
+
+"Phase C first" remains the plan for building the machinery.
