@@ -306,6 +306,145 @@ expected).
 | P0.E1.1 | `DISFact.DR.propagatorIntegrandC_ofReal_sq` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | The real-mass propagator is the case `μ = M²` |
 | P0.E1.2 | `DISFact.DR.propagatorProductC_ofReal_sq` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | The real-mass propagator product is the case `μᵢ = Mᵢ²` |
 | P0.E1.3 | `DISFact.DR.ofReal_sq_mem_complexMassDomain` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved |  |
+| P0.FP.a1 | `DISFact.DR.cpow_ofReal_pos` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.a2 | `DISFact.DR.ofReal_pos_eq_exp` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.2d1 | `DISFact.DR.feynSub` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def | Substitution for the two-factor formula |
+| P0.FP.2a | `DISFact.DR.feynSub_den_pos` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.2b | `DISFact.DR.image_feynSub` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.2c | `DISFact.DR.hasDerivWithinAt_feynSub` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.2d | `DISFact.DR.injOn_feynSub` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.2e | `DISFact.DR.feynSub_pointwise` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.2d2 | `DISFact.DR.feynTwoIntegrand` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def | Two-factor Feynman integrand |
+| P0.FP.2 | `DISFact.DR.feynman_two_pow` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved | Two-factor Feynman parametrization with general powers |
+| P0.FP.d1 | `DISFact.DR.simplexSplit` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def | Splitting the last barycentric coordinate |
+| P0.FP.d2 | `DISFact.DR.simplexDensity` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def |  |
+| P0.FP.d3 | `DISFact.DR.simplexMeasure` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def | Measure on the standard simplex |
+| P0.FP.d3a | `DISFact.DR.sFinite_simplexMeasure` | `DISFact/DimReg/FeynmanGeneral.lean` | instance | def |  |
+| P0.FP.s1 | `DISFact.DR.measurable_simplexSplit` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s2 | `DISFact.DR.measurable_simplexDensity` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s3 | `DISFact.DR.measurableSet_simplexSupport` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s4 | `DISFact.DR.simplexSplit_pos` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s5 | `DISFact.DR.sum_simplexSplit` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s6 | `DISFact.DR.ae_simplexMeasure` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved | Support |
+| P0.FP.s7 | `DISFact.DR.lintegral_simplexMeasure_succ` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s8 | `DISFact.DR.integral_simplexMeasure_succ` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.d4 | `DISFact.DR.mergeLast` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def |  |
+| P0.FP.s9 | `DISFact.DR.simplexSplit_castSucc_castSucc` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s10 | `DISFact.DR.simplexSplit_last_castSucc` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s11 | `DISFact.DR.simplexSplit_last` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s12 | `DISFact.DR.dirichlet_pointwise_real` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s13 | `DISFact.DR.measurable_prod_rpow` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s14 | `DISFact.DR.beta_lintegral_lt_top` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s15 | `DISFact.DR.dirichlet_lintegral_lt_top` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved | Dirichlet integral is finite |
+| P0.FP.d5 | `DISFact.DR.feynWeight` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def | Feynman-parameter weight |
+| P0.FP.d6 | `DISFact.DR.feynIntegrand` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def | Feynman-parameter integrand |
+| P0.FP.s16 | `DISFact.DR.measurable_feynIntegrand` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s17 | `DISFact.DR.integrable_feynIntegrand` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.d7 | `DISFact.DR.mergeLastA` | `DISFact/DimReg/FeynmanGeneral.lean` | def | def |  |
+| P0.FP.s18 | `DISFact.DR.sum_mergeLast` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s19 | `DISFact.DR.sum_split_mul` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s20 | `DISFact.DR.feyn_pointwise` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.s21 | `DISFact.DR.prod_mergeLastA_cpow` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved |  |
+| P0.FP.1 | `DISFact.DR.integral_feynIntegrand` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved | General Feynman parametrization |
+| P0.FP.1a | `DISFact.DR.feynman_simplex` | `DISFact/DimReg/FeynmanGeneral.lean` | theorem | proved | General Feynman parametrization, standard form |
+| P0.FP.m1 | `DISFact.DR.mulTerms` | `DISFact/DimReg/RadialProduct.lean` | def | def | Terms of a product of power sums |
+| P0.FP.m2 | `DISFact.DR.powerSum_mulTerms` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.m3 | `DISFact.DR.rpow_isBigO_atTop_of_le` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.m4 | `DISFact.DR.powerSum_isBigO_nhdsGT` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.m5 | `DISFact.DR.powerSum_isBigO_atTop` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.m6 | `DISFact.DR.RadialAdmissible.exists_isBigO_nhdsGT` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.m7 | `DISFact.DR.RadialAdmissible.exists_isBigO_atTop` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.m8 | `DISFact.DR.mul_remainder_isBigO` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.m9 | `DISFact.DR.RadialAdmissible.mulIR` | `DISFact/DimReg/RadialProduct.lean` | def | def | IR expansion of a product |
+| P0.FP.m10 | `DISFact.DR.RadialAdmissible.mulUV` | `DISFact/DimReg/RadialProduct.lean` | def | def | UV expansion of a product |
+| P0.FP.m11 | `DISFact.DR.RadialAdmissible.mul` | `DISFact/DimReg/RadialProduct.lean` | def | def | Products of radially admissible integrands are radially admissible |
+| P0.FP.d8 | `DISFact.DR.radialProduct` | `DISFact/DimReg/RadialProduct.lean` | def | def | Radial integrand of a propagator product at `r = 0` |
+| P0.FP.d9 | `DISFact.DR.feynMass` | `DISFact/DimReg/RadialProduct.lean` | def | def | Feynman-parameter mass |
+| P0.FP.d10 | `DISFact.DR.feynMassIntegral` | `DISFact/DimReg/RadialProduct.lean` | def | def | Feynman-parameter integral of a product at `r = 0` |
+| P0.FP.r1 | `DISFact.DR.integrable_feynWeight` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.r2 | `DISFact.DR.le_feynMass` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.r3 | `DISFact.DR.radialProduct_feynman` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.r4 | `DISFact.DR.integrable_radialFeynman` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.2r | `DISFact.DR.radialIntegral_radialProduct` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Convergent radial integral of a propagator product at `r = 0` |
+| P0.FP.c1 | `DISFact.DR.nonempty_radialAdmissible_prod` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.c2 | `DISFact.DR.nonempty_radialAdmissible_factor` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.c3 | `DISFact.DR.nonempty_radialAdmissible_radialProduct` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Admissibility of the product integrand |
+| P0.FP.c4 | `DISFact.DR.integrableOn_radialProduct` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.c5 | `DISFact.DR.eventuallyEq_codiscrete_of_eqOn` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Identity theorem |
+| P0.FP.h1 | `DISFact.DR.differentiableAt_integral_of_holo` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Holomorphy of a parametric integral over a general measure |
+| P0.FP.h2 | `DISFact.DR.rpow_le_of_mem_Icc` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.h3 | `DISFact.DR.differentiable_feynMassIntegral` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | The Feynman-parameter integral is entire in `z` |
+| P0.FP.h4 | `DISFact.DR.meromorphicOn_productClosedForm` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.3 | `DISFact.DR.radialDimReg_radialProduct` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Propagator products at `r = 0`, all masses positive |
+| P0.FP.3a | `DISFact.DR.radialDimReg_propagatorProduct_zero` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Task 2 in terms of `propagatorProduct` |
+| P0.FP.4 | `DISFact.DR.radialDimReg_numerator` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Numerators `(l²)^k` at `r = 0` |
+| P0.FP.4a | `DISFact.DR.Gamma_add_one_div` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.4b | `DISFact.DR.radialDimReg_numerator_one` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | One power of `l²` |
+| P0.FP.4c | `DISFact.DR.radialDimReg_numerator_two` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Two powers of `l²` |
+| P0.FP.5 | `DISFact.DR.radialDimReg_massless` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Massless lines |
+| P0.FP.5a | `DISFact.DR.feynMassIntegral_zero` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.5b | `DISFact.DR.radialDimReg_massless_massive` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Two propagators, one massless |
+| P0.FP.5c | `DISFact.DR.feynman_massless_line` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.6a | `DISFact.DR.ae_feynMass_mem_Icc` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.6b | `DISFact.DR.integrable_feynMassIntegrand` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.6c | `DISFact.DR.feynMassIntegral_one` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved |  |
+| P0.FP.6 | `DISFact.DR.radialDimReg_bubble` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | The two-point bubble at `r = 0`, two massive lines |
+| P0.FP.6d | `DISFact.DR.radialDimReg_bubble_massless` | `DISFact/DimReg/RadialProduct.lean` | theorem | proved | Both lines massless: scaleless |
+| P0.FP.7d | `DISFact.DR.rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | def | def | Right half plane |
+| P0.FP.7a | `DISFact.DR.isOpen_rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7b | `DISFact.DR.isPreconnected_rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7c | `DISFact.DR.frequently_ofReal_pos_nhdsNE_one` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7e | `DISFact.DR.feynTwoIntegrandC` | `DISFact/DimReg/FeynmanComplex.lean` | def | def | Complex two-factor integrand |
+| P0.FP.7f | `DISFact.DR.min_le_re_convex` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7g | `DISFact.DR.differentiableOn_feynTwo` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | Holomorphy of the two-factor integral in one mass |
+| P0.FP.7h | `DISFact.DR.differentiableOn_cpow_neg` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.7 | `DISFact.DR.feynman_two_powC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | Two-factor Feynman parametrization with complex masses |
+| P0.FP.8d1 | `DISFact.DR.feynIntegrandC` | `DISFact/DimReg/FeynmanComplex.lean` | def | def | Feynman-parameter integrand with complex masses |
+| P0.FP.8d2 | `DISFact.DR.mergeLastAC` | `DISFact/DimReg/FeynmanComplex.lean` | def | def |  |
+| P0.FP.8a | `DISFact.DR.integrable_feynIntegrandC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.8b | `DISFact.DR.sum_split_mulC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.8c | `DISFact.DR.prod_mergeLastAC_cpow` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.8 | `DISFact.DR.integral_feynIntegrandC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | General Feynman parametrization with complex masses |
+| P0.FP.8e | `DISFact.DR.feynman_simplexC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | Standard form with complex masses |
+| P0.FP.Ed1 | `DISFact.DR.lowerSlit` | `DISFact/DimReg/FeynmanE1.lean` | def | def | E1 masses without zero |
+| P0.FP.E1a | `DISFact.DR.mem_lowerSlit_of_mem_complexMassDomain` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E1b | `DISFact.DR.mem_slitPlane_of_mem_lowerSlit` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E1c | `DISFact.DR.ne_zero_of_mem_lowerSlit` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E1d | `DISFact.DR.arg_nonpos_of_mem_lowerSlit` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E1e | `DISFact.DR.ofReal_add_mem_lowerSlit` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E1f | `DISFact.DR.sum_mem_lowerSlit` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E2 | `DISFact.DR.exists_rotation` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | Choice of the rotation |
+| P0.FP.E3 | `DISFact.DR.mul_cpow_of_mem_lowerSlit` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | No branch crossing under the rotation |
+| P0.FP.E4 | `DISFact.DR.prod_cpow_neg` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E5 | `DISFact.DR.feynman_simplexE1` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | Feynman parametrization for E1 masses |
+| P0.FP.Ed2 | `DISFact.DR.radialProductC` | `DISFact/DimReg/FeynmanE1.lean` | def | def | Radial integrand of an E1 propagator product |
+| P0.FP.Ed3 | `DISFact.DR.feynMassC` | `DISFact/DimReg/FeynmanE1.lean` | def | def | Complex Feynman-parameter mass |
+| P0.FP.Ed4 | `DISFact.DR.feynMassIntegralC` | `DISFact/DimReg/FeynmanE1.lean` | def | def | Feynman-parameter integral with E1 masses |
+| P0.FP.E6a | `DISFact.DR.re_mul_le_norm_mul` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E6b | `DISFact.DR.norm_sq_add_ge` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E6c | `DISFact.DR.le_re_mul_feynMassC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E7 | `DISFact.DR.radialProductC_feynman` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E8 | `DISFact.DR.integrable_radialFeynmanC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E9 | `DISFact.DR.radialIntegral_radialProductC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | Convergent radial integral of an E1 product at `r = 0` |
+| P0.FP.E10 | `DISFact.DR.nonempty_radialAdmissible_radialProductC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E11 | `DISFact.DR.integrableOn_radialProductC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E12 | `DISFact.DR.differentiable_feynMassIntegralC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | The E1 Feynman-parameter integral is entire in `z` |
+| P0.FP.E13 | `DISFact.DR.meromorphicOn_productClosedFormC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved |  |
+| P0.FP.E | `DISFact.DR.radialDimReg_radialProductC` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | Propagator products at `r = 0` with E1 complex masses |
+| P0.FP.Ea | `DISFact.DR.radialDimReg_propagatorProductC_zero` | `DISFact/DimReg/FeynmanE1.lean` | theorem | proved | [P0.FP.E] in terms of `propagatorProductC` |
+| P0.FP.E14 | `DISFact.DR.radialDimReg_numeratorC` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | Numerators `(l²)^k` with E1 masses |
+| P0.FP.E15 | `DISFact.DR.radialDimReg_masslessC` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | Massless lines with E1 masses |
+| P0.FP.E16a | `DISFact.DR.meromorphicNFOn_radialDimReg` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.E16b | `DISFact.DR.eq_of_codiscrete_of_analyticAt` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.E16 | `DISFact.DR.radialDimReg_radialProductC_apply` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | The E1 product formula pointwise |
+| P0.FP.Ed5 | `DISFact.DR.boundaryPow` | `DISFact/DimReg/FeynmanE1Limit.lean` | def | def | Boundary value from below |
+| P0.FP.E17a | `DISFact.DR.tendsto_cpow_boundaryPow` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.Ed6 | `DISFact.DR.feynMassIntegralBV` | `DISFact/DimReg/FeynmanE1Limit.lean` | def | def | Boundary-value Feynman-parameter integral |
+| P0.FP.E17b | `DISFact.DR.ae_abs_feynMass_mem_Icc` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.E17c | `DISFact.DR.norm_cpow_sub_mul_I_le` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
+| P0.FP.E18 | `DISFact.DR.tendsto_radialDimReg_radialProductC_boundary` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | The `i0` boundary value of E1 products |
+| P0.FP.E19 | `DISFact.DR.propagatorProductC_mem_admissible` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | E1 propagator products lie in the admissible span |
+| P0.FP.E20 | `DISFact.DR.propagatorProductC_zero_admissible` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | The integrands of [P0.FP.Ea] are admissible in both senses |
 | H1.d6 | `DISFact.DR.translate` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Translation |
 | H1.d7 | `DISFact.DR.rescale` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Rescaling |
 | H1 | `DISFact.DimReg.WilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | Wilson's axioms |
