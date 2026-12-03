@@ -1,0 +1,323 @@
+import DISFact.Graphs.FeynmanRules
+
+/-!
+# Chapter 3 — Structured graph expressions: `GraphExpr Γ`, `eval`, `evalD`, `MomentumRouting`
+
+Decision of the project lead, 2026-12-03 (`NOTES/blockers.md` B18, option S1; Agent G owns this
+API): graph values are built from **factorized** Feynman-rule terms, before index contraction and
+before the `k⁻` integrals, so that the collinear approximator [RG.11] can act on them. The design
+is in `NOTES/design-graph-values.md` §1; the interface requested by Agent I is
+`NOTES/interface-graphexpr.md` (N1–N6).
+
+* [GE.6] `MomentumRouting Γ`: every half-edge momentum is an integer combination of the loop
+  momenta plus an integer multiple of `q`, antisymmetric under `pair`, conserved at every vertex
+  (the photon vertices absorb `±q`), and every loop momentum is the momentum of some half-edge
+  (a coordinate line). [GE.8] `lineMomentum` gives the line momenta (N6).
+* [GE.12] `Term Γ`: the kinematic data, a routing, per-vertex and per-line momentum
+  substitutions (componentwise-linear, so collinear projections [F1.14] are expressible:
+  N4 (a)), a Dirac-operator insertion per half-edge (N4 (b)), a gluon-numerator choice per line
+  (Feynman `−g` or the K-gluon `k^μ n^ν/(n·k)`: N4 (c)), and an optional MS-bar PDF-counterterm
+  replacement of a collinear subgraph (N5).
+* [GE.13] `GraphExpr Γ := Term Γ →₀ ℂ`, a free `ℂ`-module on terms (N1).
+* [GE.16] `eval : GraphExpr Γ →ₗ[ℂ] Integrand Γ` and [GE.17] `evalD D : GraphExpr Γ →ₗ[ℂ] (ℂ → ℂ)`,
+  the linear extensions of the per-term evaluations [GE.14], [GE.15] (N2).
+* [GE.19] `disExpr`, [GE.20] `pdfExpr`: the expression of one cut graph (N3). The graph values
+  are `disIntegrand = eval disExpr` [G.35], `disGraphValue = evalD D disExpr` [G.34] and
+  `pdfGraphValue = evalD D pdfExpr` [G.36] (`DISFact/Graphs/GraphValues.lean`).
+-/
+
+namespace DISFact
+
+namespace GE
+
+open Finset
+
+variable {nf : ℕ}
+
+/-! ### Kinematics -/
+
+/-- **[GE.1] Full loop momenta** `(k⁺, k⁻, k_T)` of a cut graph, one per loop, before the `k⁻`
+integrals (the light-front variables of [G.31] plus the minus components). -/
+abbrev FullLoop (Γ : CutGraph nf) : Type := Fin Γ.g.loops → LC
+
+/-- **[GE.1a]** Assemble full loop momenta from light-front variables `(k⁺, k_T)` [G.31] and
+chosen minus components. -/
+def fullOf {Γ : CutGraph nf} (ℓ : LoopMomenta Γ) (m : Fin Γ.g.loops → ℝ) : FullLoop Γ :=
+  fun j => ⟨(ℓ j).1, m j, (ℓ j).2⟩
+
+/-- **[GE.2] Integer combination of light-cone vectors**, componentwise. -/
+noncomputable def zlin {n : ℕ} (c : Fin n → ℤ) (v : Fin n → LC) : LC :=
+  ⟨∑ j, (c j : ℝ) * (v j).plus, ∑ j, (c j : ℝ) * (v j).minus, ∑ j, (c j : ℝ) • (v j).perp⟩
+
+/-- **[GE.2a] Sum of two light-cone vectors**, componentwise. -/
+noncomputable def lcAdd (a b : LC) : LC := ⟨a.plus + b.plus, a.minus + b.minus, a.perp + b.perp⟩
+
+/-- **[GE.2b] Integer multiple of a light-cone vector.** -/
+noncomputable def lcZsmul (c : ℤ) (a : LC) : LC := ⟨c * a.plus, c * a.minus, (c : ℝ) • a.perp⟩
+
+/-- **[GE.3] Nachtmann variable** `x_N = 2x/(1 + √(1 + 4x²m²/Q²))` (decision Q9). -/
+noncomputable def xNachtmann (m x Q : ℝ) : ℝ := 2 * x / (1 + Real.sqrt (1 + 4 * x ^ 2 * m ^ 2 / Q ^ 2))
+
+/-- **[GE.3a] Photon momentum in the DIS frame** (decision Q9): `q = (−x_N P⁺, Q²/(2x_N P⁺), 0_T)`,
+so that `q² = −Q²`. -/
+noncomputable def photonMom (Pplus m x Q : ℝ) : LC :=
+  ⟨-(xNachtmann m x Q * Pplus), Q ^ 2 / (2 * xNachtmann m x Q * Pplus), 0⟩
+
+/-- **[GE.3b]** `q² = −Q²` whenever `x_N P⁺ ≠ 0`. -/
+theorem dot_photonMom_self (Pplus m x Q : ℝ) (h : xNachtmann m x Q * Pplus ≠ 0) :
+    LC.dot (photonMom Pplus m x Q) (photonMom Pplus m x Q) = -Q ^ 2 := by
+  obtain ⟨hx, hP⟩ := mul_ne_zero_iff.mp h
+  simp only [LC.dot, photonMom, inner_zero_left, sub_zero]
+  field_simp
+  ring
+
+/-! ### Momentum routing -/
+
+/-- **[GE.5] Photon charge of a vertex:** the multiple of `q` absorbed there, `+1` at the photon
+vertex (current or its counterterm, [G.9a]) left of the cut, `−1` at the one right of the cut,
+`0` elsewhere. -/
+def photonCharge (Γ : CutGraph nf) (v : Fin Γ.g.nV) : ℤ :=
+  if (Γ.g.kind v).photonFlavor.isSome then (if Γ.side v then 1 else -1) else 0
+
+/-- **[GE.6] Momentum routing** of a cut graph (`NOTES/agent-D.md` §4.1; B18 decision S1). The
+momentum flowing out of `vtx h` along the line of `h` is `∑ⱼ loopCoeff h j · ℓⱼ + qCoeff h · q`.
+It is antisymmetric under `pair`, conserved at every vertex (the outgoing momenta at a vertex add
+up to `photonCharge v · q`; at the target this is H3 conservation), and each loop momentum is the
+momentum of a coordinate half-edge `coord j`. -/
+structure MomentumRouting (Γ : CutGraph nf) where
+  /-- loop-momentum coefficients of each half-edge momentum -/
+  loopCoeff : Fin Γ.g.nH → Fin Γ.g.loops → ℤ
+  /-- coefficient of `q` -/
+  qCoeff : Fin Γ.g.nH → ℤ
+  pair_loop : ∀ h, loopCoeff (Γ.g.pair h) = -loopCoeff h
+  pair_q : ∀ h, qCoeff (Γ.g.pair h) = -qCoeff h
+  cons_loop : ∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, loopCoeff h = 0
+  cons_q : ∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff h = photonCharge Γ v
+  /-- the coordinate half-edge of each loop momentum -/
+  coord : Fin Γ.g.loops → Fin Γ.g.nH
+  coord_loop : ∀ j, loopCoeff (coord j) = Pi.single j 1
+  coord_q : ∀ j, qCoeff (coord j) = 0
+
+/-- **[GE.7] The routing used by the graph values:** a choice of routing, if one exists. (Existence
+for connected well-formed cut graphs is a spanning-tree argument, TODO.) -/
+noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
+  open Classical in
+  if h : Nonempty (MomentumRouting Γ) then some h.some else none
+
+/-- **[GE.8] Line momentum** (interface N6): the momentum flowing out of `vtx h` along the line of
+`h`, as a function of the full loop momenta and `q`. On a cut line or a virtual line the minus
+components of `ℓ` are those the evaluation fixes (cut `δ⁺` [LF.9], residue [LF.20]); with
+[GE.1a] they can be supplied explicitly. -/
+noncomputable def lineMomentum {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC)
+    (h : Fin Γ.g.nH) (ℓ : FullLoop Γ) : LC :=
+  lcAdd (zlin (R.loopCoeff h) ℓ) (lcZsmul (R.qCoeff h) q)
+
+/-- **[GE.8a]** A coordinate half-edge carries its loop momentum. -/
+theorem lineMomentum_coord {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC) (j : Fin Γ.g.loops)
+    (ℓ : FullLoop Γ) : lineMomentum R q (R.coord j) ℓ = ℓ j := by
+  simp only [lineMomentum, zlin, lcAdd, lcZsmul, R.coord_loop, R.coord_q]
+  cases h : ℓ j with
+  | mk p m t =>
+    simp [Pi.single_apply, h]
+
+/-! ### Terms -/
+
+/-- **[GE.9] Componentwise-linear map** of a light-cone vector, `k ↦ (a k⁺, b k⁻, c k_T)`. The
+identity is `(1, 1, 1)`, the collinear projection [F1.14] is `(1, 0, 0)`. -/
+structure CompScale where
+  /-- scale of `k⁺` -/
+  plus : ℝ
+  /-- scale of `k⁻` -/
+  minus : ℝ
+  /-- scale of `k_T` -/
+  perp : ℝ
+
+/-- **[GE.9a]** Action of a componentwise-linear map. -/
+def CompScale.apply (s : CompScale) (k : LC) : LC := ⟨s.plus * k.plus, s.minus * k.minus, s.perp • k.perp⟩
+
+/-- **[GE.9b]** The collinear projection `(1, 0, 0)`. -/
+def CompScale.collinear : CompScale := ⟨1, 0, 0⟩
+
+/-- **[GE.9c]** The componentwise collinear map is the collinear projection [F1.14]. -/
+theorem CompScale.collinear_apply (k : LC) : CompScale.collinear.apply k = LC.collinearProj k := by
+  cases k
+  simp [CompScale.apply, CompScale.collinear, LC.collinearProj]
+
+/-- **[GE.10] Momentum substitution** on the loop momenta: `ℓ'ⱼ = ∑ₖ σⱼₖ(ℓₖ)` with
+componentwise-linear `σⱼₖ` [GE.9]. Used by the approximator to evaluate the factors of a hard
+part at collinear-projected momenta (interface N4 (a)). -/
+abbrev MomSub (Γ : CutGraph nf) : Type := Fin Γ.g.loops → Fin Γ.g.loops → CompScale
+
+/-- **[GE.10a]** The identity substitution. -/
+def MomSub.id (Γ : CutGraph nf) : MomSub Γ :=
+  fun j k => if j = k then ⟨1, 1, 1⟩ else ⟨0, 0, 0⟩
+
+/-- **[GE.10b]** Action of a substitution on full loop momenta. -/
+noncomputable def MomSub.apply {Γ : CutGraph nf} (σ : MomSub Γ) (ℓ : FullLoop Γ) : FullLoop Γ :=
+  fun j => ⟨∑ k, ((σ j k).apply (ℓ k)).plus, ∑ k, ((σ j k).apply (ℓ k)).minus,
+    ∑ k, ((σ j k).apply (ℓ k)).perp⟩
+
+/-- **[GE.11] Gluon numerator** on a line: the Feynman-gauge `−g^{μν}` (times the gauge factor), or
+the K-gluon replacement `k^μ n^ν/(n·k)` of the collinear approximator (Q13, interface N4 (c)),
+with `k^μ` at the vertex of the marked half-edge (the hard-part end) and `n = wilsonDir`. -/
+inductive GluonNum
+  | feynman
+  | kGluon
+
+/-- **[GE.11a] Kinematic data of a graph value**: the theory's charges and gauge parameter, the
+counterterm values, the target, the structure function, `x`, `Q`, the renormalization scale `μ`,
+and, for a PDF graph, the parton and the momentum fraction `ξ` (`none` for a DIS graph). -/
+structure Kin (nf : ℕ) where
+  /-- quark charges -/
+  charge : Fin nf → ℝ
+  /-- gauge parameter -/
+  gaugeParam : ℝ
+  /-- counterterm values -/
+  ct : CounterTerms nf
+  /-- the target -/
+  T : TargetSubgraph nf
+  /-- the structure function (DIS graphs) -/
+  i : StructFn
+  /-- Bjorken `x` -/
+  x : ℝ
+  /-- `Q` -/
+  Q : ℝ
+  /-- renormalization scale -/
+  μ : ℝ
+  /-- PDF graphs: the parton and the momentum fraction `ξ` -/
+  pdf : Option (Parton nf × ℝ)
+
+/-- **[GE.11b]** The photon momentum of the kinematic data [GE.3a]. -/
+noncomputable def Kin.q (k : Kin nf) : LC := photonMom k.T.Pplus k.T.m k.x k.Q
+
+/-- **[GE.11c] MS-bar PDF-counterterm replacement** (Collins §10.1.4; interface N5): the
+collinear subgraph on the vertex set `A` is replaced by the kernel `kernel ε z`
+(`−Z⁽¹⁾_{ab}(ε)` at momentum fraction `z`) convolved with its tree-level value. -/
+structure PdfCt (Γ : CutGraph nf) where
+  /-- the vertices of the replaced collinear subgraph -/
+  A : Finset (Fin Γ.g.nV)
+  /-- the kernel, as a function of `ε` and the momentum fraction -/
+  kernel : ℂ → ℝ → ℂ
+
+/-- **[GE.12] A factorized term** of a graph expression (B18, S1): kinematic data, a routing, a
+momentum substitution for each vertex factor (`vsub`) and for the propagator on the line of each
+half-edge (`lsub`; the two half-edges of a line should agree), a Dirac operator inserted on each
+quark half-edge between its vertex factor and its line (`ins`, `1` by default; e.g. the projector
+`γ⁺γ⁻/4`), the numerator of each gluon line (`gnum`), and an optional PDF-counterterm
+replacement. -/
+structure Term (Γ : CutGraph nf) where
+  /-- kinematic data -/
+  kin : Kin nf
+  /-- momentum routing -/
+  route : MomentumRouting Γ
+  /-- substitution used by each vertex factor -/
+  vsub : Fin Γ.g.nV → MomSub Γ
+  /-- substitution used by the propagator on the line of each half-edge -/
+  lsub : Fin Γ.g.nH → MomSub Γ
+  /-- Dirac operator inserted at each half-edge -/
+  ins : Fin Γ.g.nH → Matrix (Fin 4) (Fin 4) ℂ
+  /-- gluon numerator on the line of each half-edge -/
+  gnum : Fin Γ.g.nH → GluonNum
+  /-- optional PDF-counterterm replacement -/
+  pdfCt : Option (PdfCt Γ)
+
+/-- **[GE.12a] The unmodified term** of a cut graph: identity substitutions, no insertions,
+Feynman-gauge gluon numerators, no PDF counterterm. -/
+def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ where
+  kin := k
+  route := R
+  vsub := fun _ => MomSub.id Γ
+  lsub := fun _ => MomSub.id Γ
+  ins := fun _ => 1
+  gnum := fun _ => .feynman
+  pdfCt := none
+
+/-- **[GE.12b] Momentum seen by the vertex factor** at `vtx h` for its half-edge `h`. -/
+noncomputable def Term.vertexMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
+    (ℓ : FullLoop Γ) : LC :=
+  lineMomentum t.route t.kin.q h ((t.vsub (Γ.g.vtx h)).apply ℓ)
+
+/-- **[GE.12c] Momentum of the propagator** on the line of `h` (out of `vtx h`). -/
+noncomputable def Term.propMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
+    (ℓ : FullLoop Γ) : LC :=
+  lineMomentum t.route t.kin.q h ((t.lsub h).apply ℓ)
+
+/-- **[GE.13] Graph expressions:** the free `ℂ`-module on factorized terms (interface N1). -/
+abbrev GraphExpr (Γ : CutGraph nf) : Type := Term Γ →₀ ℂ
+
+/-! ### Evaluation -/
+
+/-- **[GE.14] TODO-def. Four-dimensional evaluation of one term** (`NOTES/design-graph-values.md`
+§1–§4). At light-front loop variables `(k⁺, k_T)`:
+1. contract the open indices with the Feynman rules (Q4–Q7) in `d = 4` (`DiracModel4`): vertex
+   factors at `vertexMom`, propagators at `propMom` with `+i0`, cut lines `δ⁺` with `p̸` or
+   `−g^{μν}` numerators, `ins` and `gnum` as marked, `T.amp` on the target legs, the projector of
+   `kin.i` (Q9) and the labelling factor `1/(nV!·nH!)`; counterterm graphs give `0`;
+2. do each virtual loop's `l⁻` integral by residues ([LF.20]), dropping instantaneous terms
+   (Q-G2); fix each cut line's remaining component by `δ⁺` ([LF.9]–[LF.12]); integrate a
+   target-leg loop's `k⁻` with no `δ⁺` by Lebesgue (Q-G3, proposed);
+3. subtract the option (iii) fixed-`l⁺` transverse asymptotes of the one-loop UV subgraphs
+   (G.35 docstring);
+4. near non-pinch ring zeros, evaluate on the B15 (b′) detour in `u = |l_T − c|²` with its
+   Jacobian ([LF.25], [LF.26]).
+A PDF-counterterm term (`pdfCt ≠ none`) evaluates to `0` here (it enters only `evalD`). -/
+noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ :=
+  sorry
+
+/-- **[GE.15] TODO-def. Dim-reg evaluation of one term**, as a function of `ε`
+(`NOTES/design-graph-values.md` §1): numerators in `d = 4 − 2ε` with `DiracModelD.rules d`
+(Q-M3); `l⁻` by residues or the cut `δ⁺`; `l_T` by the functional `D` at `r = 0` (phase C; the
+transverse dimension [H.3]); `l⁺` by the `ε`-continued endpoint integral (E2); blob legs
+4-dimensional Lebesgue integrals; counterterm vertices valued by `kin.ct`; LSZ factors on
+external and cut lines (Q-G1); a PDF-counterterm term replaces its collinear subgraph `A` by
+`kernel ε` convolved with the tree-level value (interface N5). -/
+noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ :=
+  sorry
+
+/-- **[GE.16] Four-dimensional evaluation** of a graph expression: the linear extension of
+[GE.14] (interface N2). -/
+noncomputable def eval {Γ : CutGraph nf} : GraphExpr Γ →ₗ[ℂ] Integrand Γ :=
+  Finsupp.linearCombination ℂ termEval
+
+/-- **[GE.17] Dim-reg evaluation** of a graph expression with the functional `D`: the linear
+extension of [GE.15] (interface N2). -/
+noncomputable def evalD {Γ : CutGraph nf} (D : DimReg) : GraphExpr Γ →ₗ[ℂ] (ℂ → ℂ) :=
+  Finsupp.linearCombination ℂ (termEvalD D)
+
+/-- **[GE.17a]** `eval` of a single term. -/
+theorem eval_single {Γ : CutGraph nf} (t : Term Γ) (c : ℂ) :
+    eval (Finsupp.single t c) = c • termEval t := by
+  simp [eval]
+
+/-- **[GE.17b]** `evalD` of a single term. -/
+theorem evalD_single {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (c : ℂ) :
+    evalD D (Finsupp.single t c) = c • termEvalD D t := by
+  simp [evalD]
+
+/-! ### The expression of a cut graph -/
+
+/-- **[GE.18] Kinematic data of a DIS graph value.** -/
+def disKin (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (i : StructFn)
+    (x Q μ : ℝ) : Kin th.nf :=
+  ⟨th.charge, th.gaugeParam, ct, T, i, x, Q, μ, none⟩
+
+/-- **[GE.19] The expression of a DIS cut graph** (interface N3): its unmodified term with the
+chosen routing [GE.7], or `0` if the graph has no routing. -/
+noncomputable def disExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) : GraphExpr Γ :=
+  match routing Γ with
+  | some R => Finsupp.single (Term.base (disKin th ct T i x Q μ) R) 1
+  | none => 0
+
+/-- **[GE.20] The expression of a PDF cut graph** for parton `a` at momentum fraction `ξ`. The
+structure function, `x` and `Q` are unused for PDF graphs (set to `F₂`, `ξ`, `μ`). -/
+noncomputable def pdfExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (a : Parton th.nf) (Γ : CutGraph th.nf) (ξ μ : ℝ) : GraphExpr Γ :=
+  match routing Γ with
+  | some R => Finsupp.single
+      (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R) 1
+  | none => 0
+
+end GE
+
+end DISFact
