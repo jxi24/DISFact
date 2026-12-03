@@ -508,7 +508,7 @@ expected).
 | F2.2.aux | `DISFact.SU3.gellMann_trace_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
 | F2.2.aux | `DISFact.SU3.T_trace_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
 | F2.3 | `DISFact.SU3.su3` | `DISFact/Foundations/ColorSU3.lean` | def | def | The explicit SU(3) generators |
-| F2.3.aux | `(instance)` | `DISFact/Foundations/ColorSU3.lean` | instance | def |  |
+| R.6 | `(instance)` | `DISFact/Renorm/MSbar.lean` | instance | def |  |
 | F2.3 | `DISFact.SU3.structConst_123` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
 | F2.7 | `DISFact.SU3.structConst_147` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
 | F2.8 | `DISFact.SU3.casimir_fundamental` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^a T^a = C_F 1 = (4/3) 1` |
@@ -980,7 +980,7 @@ expected).
 | GE.19 | `DISFact.GE.disExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a DIS cut graph |
 | GE.20 | `DISFact.GE.pdfExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a PDF cut graph |
 | GE.7a | `DISFact.GE.Canon.bfsStep` | `DISFact/Graphs/GraphExpr.lean` | def | def | One breadth-first-search sweep |
-| GE.7b | `DISFact.GE.Canon.bfs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Breadth-first search |
+| GE.7b'' | `DISFact.GE.Canon.bfs` | `DISFact/Graphs/GraphExpr.lean` | def | def | The spanning-tree search |
 | GE.7c | `DISFact.GE.Canon.up` | `DISFact/Graphs/GraphExpr.lean` | def | def | Up half-edge |
 | GE.7d | `DISFact.GE.Canon.isTree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7e | `DISFact.GE.Canon.chords` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chords |
@@ -989,7 +989,6 @@ expected).
 | GE.7h | `DISFact.GE.Canon.inSubtree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7i | `DISFact.GE.Canon.chordCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chord coefficients |
 | GE.7j | `DISFact.GE.Canon.subLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Subtree flows |
-| GE.7k | `DISFact.GE.Canon.subQ` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7l | `DISFact.GE.Canon.loopCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate loop coefficients |
 | GE.7m | `DISFact.GE.Canon.qCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate `q` coefficients |
 | GE.7n | `DISFact.GE.Canon.coord` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate coordinates |
@@ -1002,3 +1001,10 @@ expected).
 | GE.7r | `DISFact.GE.MomentumRouting.QAvoids` | `DISFact/Graphs/GraphExpr.lean` | def | def | `q` avoids a vertex set |
 | GE.11d | `DISFact.GE.PairProj` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Collinear pair projection |
 | GE.23 | `DISFact.GE.canonicalRouting_realEmission_qAvoids` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.7a'' | `DISFact.GE.Canon.isCut` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut half-edge |
+| GE.7b | `DISFact.GE.Canon.bfsFrom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Breadth-first search |
+| GE.7b' | `DISFact.GE.Canon.rootInit` | `DISFact/Graphs/GraphExpr.lean` | def | def | The root alone |
+| GE.7c' | `DISFact.GE.Canon.qUp` | `DISFact/Graphs/GraphExpr.lean` | def | def | Shortest-path search for `q` |
+| GE.7c'' | `DISFact.GE.Canon.qPathAux` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
+| GE.7c''' | `DISFact.GE.Canon.qPath` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
+| GE.24 | `DISFact.GE.canonicalRouting_realEmission_cut_coord` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |

@@ -83,7 +83,9 @@ def photonCharge (Γ : CutGraph nf) (v : Fin Γ.g.nV) : ℤ :=
 momentum flowing out of `vtx h` along the line of `h` is `∑ⱼ loopCoeff h j · ℓⱼ + qCoeff h · q`.
 It is antisymmetric under `pair`, conserved at every vertex (the outgoing momenta at a vertex add
 up to `photonCharge v · q`; at the target this is H3 conservation), and each loop momentum is the
-momentum of a coordinate half-edge `coord j`. -/
+momentum of a coordinate half-edge `coord j`, up to a multiple of `q` (`ℓⱼ + qCoeff (coord j) · q`:
+`q` may flow along a coordinate line, e.g. the cut quark, which keeps `q` out of the target and of
+the collinear subgraphs, interface Q-I6). -/
 structure MomentumRouting (Γ : CutGraph nf) where
   /-- loop-momentum coefficients of each half-edge momentum -/
   loopCoeff : Fin Γ.g.nH → Fin Γ.g.loops → ℤ
@@ -96,7 +98,6 @@ structure MomentumRouting (Γ : CutGraph nf) where
   /-- the coordinate half-edge of each loop momentum -/
   coord : Fin Γ.g.loops → Fin Γ.g.nH
   coord_loop : ∀ j, loopCoeff (coord j) = Pi.single j 1
-  coord_q : ∀ j, qCoeff (coord j) = 0
 
 /-! ### Canonical routing (computable) -/
 
@@ -107,12 +108,19 @@ variable (Γ : CutGraph nf)
 /-- **[GE.7a] One breadth-first-search sweep:** every unvisited vertex reached from a visited one
 along a half-edge records that half-edge (its "up" half-edge, whose pair sits at the parent).
 `some none` marks the root. -/
-def bfsStep (vis : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))) :
+def bfsStep (allowed : Fin Γ.g.nH → Bool) (vis : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))) :
     Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
   (List.finRange Γ.g.nH).foldl (fun vis h =>
-    match vis (Γ.g.vtx h), vis (Γ.g.vtx (Γ.g.pair h)) with
-    | none, some _ => Function.update vis (Γ.g.vtx h) (some (some h))
-    | _, _ => vis) vis
+    if allowed h then
+      match vis (Γ.g.vtx h), vis (Γ.g.vtx (Γ.g.pair h)) with
+      | none, some _ => Function.update vis (Γ.g.vtx h) (some (some h))
+      | _, _ => vis
+    else vis) vis
+
+/-- **[GE.7a''] Cut half-edge** (computable form of [G.18] `CutGraph.IsCut`). -/
+def isCut (h : Fin Γ.g.nH) : Bool :=
+  Γ.g.kind (Γ.g.vtx h) != .target && Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
+    Γ.side (Γ.g.vtx h) != Γ.side (Γ.g.vtx (Γ.g.pair h))
 
 /-- **[GE.7a'] Root of the spanning tree:** the photon vertex left of the cut if there is one
 (so that `q` takes a shortest path between the photon vertices, away from the target where
@@ -122,13 +130,44 @@ def isRoot (v : Fin Γ.g.nV) : Bool :=
   | some r => v == r
   | none => v.val == 0
 
-/-- **[GE.7b] Breadth-first search** from the root [GE.7a'], `n` sweeps. -/
-def bfs : ℕ → Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))
-  | 0 => fun v => if isRoot Γ v then some none else none
-  | n + 1 => bfsStep Γ (bfs n)
+/-- **[GE.7b] Breadth-first search** from the root [GE.7a'] through the allowed half-edges,
+`n` sweeps on top of `init`. -/
+def bfsFrom (allowed : Fin Γ.g.nH → Bool) (init : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))) :
+    ℕ → Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))
+  | 0 => init
+  | n + 1 => bfsStep Γ allowed (bfsFrom allowed init n)
+
+/-- **[GE.7b'] The root alone.** -/
+def rootInit : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
+  fun v => if isRoot Γ v then some none else none
+
+/-- **[GE.7b''] The spanning-tree search:** first through uncut lines only (so that cut lines
+become chords, i.e. loop coordinates whose `δ⁺` fixes a minus component, [LF.9]), then through all
+lines (fallback). -/
+def bfs : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
+  bfsFrom Γ (fun _ => true) (bfsFrom Γ (fun h => !isCut Γ h) (rootInit Γ) Γ.g.nV) Γ.g.nV
 
 /-- **[GE.7c] Up half-edge** of a vertex in the spanning tree (`none` at the root). -/
-def up (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) := (bfs Γ Γ.g.nV v).bind id
+def up (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) := (bfs Γ v).bind id
+
+/-- **[GE.7c'] Shortest-path search for `q`** from the root (the left photon vertex) through all
+lines. -/
+def qUp (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) :=
+  (bfsFrom Γ (fun _ => true) (rootInit Γ) Γ.g.nV v).bind id
+
+/-- **[GE.7c''] The `q` path:** the up half-edges of the shortest path from the photon vertex right
+of the cut back to the root (empty if there is none). -/
+def qPathAux : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nH)
+  | 0, _ => []
+  | n + 1, v => match qUp Γ v with
+    | some h => h :: qPathAux n (Γ.g.vtx (Γ.g.pair h))
+    | none => []
+
+/-- **[GE.7c'''] The `q` path** from the right photon vertex. -/
+def qPath : List (Fin Γ.g.nH) :=
+  match (List.finRange Γ.g.nV).find? (fun u => photonCharge Γ u == -1) with
+  | some r => qPathAux Γ Γ.g.nV r
+  | none => []
 
 /-- **[GE.7d]** A half-edge lies on the spanning tree. -/
 def isTree (h : Fin Γ.g.nH) : Bool :=
@@ -166,20 +205,17 @@ vertex. -/
 def subLoop (hlen : (chords Γ).length = Γ.g.loops) (v : Fin Γ.g.nV) : Fin Γ.g.loops → ℤ :=
   fun j => ∑ u, if inSubtree Γ v u then -∑ h ∈ Γ.g.halfEdgesAt u, chordCoeff hlen h j else 0
 
-/-- **[GE.7k]** The `q` part of the subtree flow. -/
-def subQ (v : Fin Γ.g.nV) : ℤ := ∑ u, if inSubtree Γ v u then photonCharge Γ u else 0
-
 /-- **[GE.7l] Candidate loop coefficients** from the spanning tree and the chords. -/
 def loopCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin Γ.g.loops → ℤ :=
   if up Γ (Γ.g.vtx h) = some h then subLoop hlen (Γ.g.vtx h)
   else if up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then -subLoop hlen (Γ.g.vtx (Γ.g.pair h))
   else chordCoeff hlen h
 
-/-- **[GE.7m] Candidate `q` coefficients.** -/
+/-- **[GE.7m] Candidate `q` coefficients:** `q` flows along the shortest path [GE.7c'''] from
+the left photon vertex to the right one: `+1` out of each path vertex towards the right photon
+vertex, `−1` on the opposite half-edge, `0` elsewhere. -/
 def qCoeff (h : Fin Γ.g.nH) : ℤ :=
-  if up Γ (Γ.g.vtx h) = some h then subQ (Γ.g.vtx h)
-  else if up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then -subQ (Γ.g.vtx (Γ.g.pair h))
-  else 0
+  if (qPath Γ).contains h then -1 else if (qPath Γ).contains (Γ.g.pair h) then 1 else 0
 
 /-- **[GE.7n] Candidate coordinates:** the chord representatives. -/
 def coord (hlen : (chords Γ).length = Γ.g.loops) (j : Fin Γ.g.loops) : Fin Γ.g.nH :=
@@ -191,8 +227,7 @@ def Checks (hlen : (chords Γ).length = Γ.g.loops) : Prop :=
   (∀ h, qCoeff (Γ.g.pair h) = -qCoeff h) ∧
   (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, loopCoeff hlen h = 0) ∧
   (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff h = photonCharge Γ v) ∧
-  (∀ j, loopCoeff hlen (coord hlen j) = Pi.single j 1) ∧
-  (∀ j, qCoeff (coord hlen j) = 0)
+  (∀ j, loopCoeff hlen (coord hlen j) = Pi.single j 1)
 
 instance (hlen : (chords Γ).length = Γ.g.loops) : Decidable (Checks hlen) := by
   unfold Checks; infer_instance
@@ -205,7 +240,7 @@ def canonicalRouting (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
   if hlen : (Canon.chords Γ).length = Γ.g.loops then
     if hc : Canon.Checks hlen then
       some ⟨Canon.loopCoeff hlen, Canon.qCoeff, hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1,
-        Canon.coord hlen, hc.2.2.2.2.1, hc.2.2.2.2.2⟩
+        Canon.coord hlen, hc.2.2.2.2⟩
     else none
   else none
 
@@ -249,10 +284,12 @@ noncomputable def lineMomentum {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : 
     (h : Fin Γ.g.nH) (ℓ : FullLoop Γ) : LC :=
   lcAdd (zlin (R.loopCoeff h) ℓ) (lcZsmul (R.qCoeff h) q)
 
-/-- **[GE.8a]** A coordinate half-edge carries its loop momentum. -/
+/-- **[GE.8a]** A coordinate half-edge carries its loop momentum plus its multiple of `q`. -/
 theorem lineMomentum_coord {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC) (j : Fin Γ.g.loops)
-    (ℓ : FullLoop Γ) : lineMomentum R q (R.coord j) ℓ = ℓ j := by
-  simp only [lineMomentum, zlin, lcAdd, lcZsmul, R.coord_loop, R.coord_q]
+    (ℓ : FullLoop Γ) :
+    lineMomentum R q (R.coord j) ℓ = lcAdd (ℓ j) (lcZsmul (R.qCoeff (R.coord j)) q) := by
+  simp only [lineMomentum, zlin, R.coord_loop]
+  congr 1
   cases h : ℓ j with
   | mk p m t =>
     simp [Pi.single_apply, h]
