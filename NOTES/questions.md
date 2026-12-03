@@ -186,6 +186,19 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   loop can have no cut `δ⁺` left to fix its minus component, and `T.amp` is not analytic in `k⁻`
   (H3). Its `k⁻` integral is a Lebesgue integral inside `disIntegrand` [G.35]
   (`NOTES/design-graph-values.md` §2(c)). (`GE.termEval`, G.35)
+- **Q-G4 — does `T.amp` include its leg propagators? (pending, Agent G, 2026-12-03).** The
+  evaluator `GE.termEval` must decide whether a target-leg line (from the target blob to a hard
+  vertex) carries a propagator `1/(k² + i0)`. Proposal: no. `T.amp` is the full, unamputated
+  blob, so its legs' propagators are inside it, as H3's decay in the leg virtualities suggests. An
+  amputated `T.amp` would put `1/(k² + i0)` on every leg line, which is singular at `k² = 0` inside
+  the target-leg integration. (G.29 `TargetSubgraph.amp`, `GE.termEval`, `GE.termEvalD`)
+- **Q-G5 — overall normalization of the graph values (pending, Agent G, 2026-12-03).** The
+  four-dimensional evaluation [GE.14] uses: `1/(4π)` from the hadronic tensor of Q9; `(2π)^{−4}`
+  per loop, **including target-leg loops** (this assumes `T.amp` is normalized so that the target
+  legs are integrated with `d⁴k/(2π)⁴`); `2π δ⁺` per cut line; `e` stripped (the charges `Q_f`
+  kept); `g_s = 4π`, so the value is the coefficient of `(g_s/4π)^{gPower}`; and the d-dimensional
+  `F_i` projectors of Q9 inverted at `d = 4`. Proposal: fix all of these against the Born check
+  `F₂⁽⁰⁾ = x Σ e_q² f_q` (Agent H's per-topology checks). (GE.14, GE.15, G.34, G.35)
 - **Q-M1 — renormalization of the EM current (B16). DECIDED (lead 2026-12-03): F1**, a
   `ctCurrent f j` vertex kind (preparing for massive quarks and off-shell legs). The
   one-loop Ward identity [W.1] follows once H1 includes the finiteness of the off-shell quark
@@ -297,3 +310,25 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   (e.g. a gluon target with an extra `A⁺` gluon). Then one gluon is physically polarized
   (transverse projection, Q-I5) and the others are K-gluons. Which one is physical: a sum over the
   choices, or a rule? (`approxTerm`, `kGluonsExcept`)
+
+## From Agent N, model layer (2026-12-03, PR #15; all decided)
+
+- **Q-N1 — Counterterm coefficients right of the cut. DECIDED (project lead, 2026-12-03): approved,
+  `δ₁`, `δ₂` are not conjugated right of the cut.** Q4 says "complex-conjugate rules right
+  of the cut". For the Q-H1 counterterm vertices (`ctQuark` `+iδ₂p̸`, `ctCurrent` `+ieQδ₁γ^μ`)
+  the model layer conjugates the explicit `i` (and the real `e`, `Q`) but **not** `δ₂(ε)`,
+  `δ₁(ε)`: conjugating a function of complex `ε` would make the value non-meromorphic, and for
+  real `ε` the MS-bar coefficients are real, so the two agree there. Same for all other
+  `ε`-dependent factors right of the cut. Confirm? (`Model.SM.ctQuark`, `Model.SM.ctCurrent`,
+  [N.CT1], [N.CT2])
+- **Q-N2 — UFO source. DECIDED (project lead, 2026-12-03): use MadGraph5_aMC@NLO v3.6.0
+  `models/sm` (FeynRules 1.7.69, UFO 1.3), SHA-256 pinned in `scripts/ufo/mg5-3.6.0-sm.sha256`
+  and in the header of `Model/SM.lean`.** The FeynRules model database (`feynrules.irmp.ucl.ac.be`) resets the
+  connection from the cloud (no 403). `Model/SM.lean` is generated from MadGraph5_aMC@NLO v3.6.0
+  `models/sm` (FeynRules 1.7.69, UFO `__version__ = 1.3`, `scripts/ufo/fetch_mg5_sm.sh`, SHA-256
+  pinned), not from the lead's `SM_NLO` of SM v1.4.7. Its tree QCD+photon couplings and
+  structures are those Q4 lists (`Model/SMChecks.lean` proves the Q4 forms); Q4's name `VVV2`
+  for the three-gluon tensor is `VVV1` in this UFO (same tensor). Accept this source, or commit
+  `SM_NLO/` so the generator can be rerun on it?
+- **Q-N3 — Ghost propagator. DECIDED (project lead, 2026-12-03): approved, `i δ^{ab}/(p² + i0)`.** Q4 fixes `L_gh = −c̄ ∂^μ D_μ c` but no ghost propagator; the model
+  layer uses the one it implies, `i δ^{ab}/(p² + i0)` ([N.P3]). Confirm.

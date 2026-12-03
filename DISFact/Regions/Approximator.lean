@@ -16,8 +16,8 @@ expressions of `DISFact/Graphs/GraphExpr.lean` (decision of the project lead, 20
 * the parton entering `H` gets its pair projection: Collins's trace form for a quark (Q-I4), the
   transverse projection for the physically polarized gluon (Q-I5), summed over the choice of that
   gluon when no quark enters (Q-I8); every other gluon entering `H` gets the K-gluon numerator
-  `k^μ n^ν/(n·k)` (Grammer–Yennie, Q13) ([RG.11.d6], [RG.11.d8]). Attaching the pair projection
-  to a term is the TODO-def [RG.11.d7], waiting for a list-valued `Term.pairProj`.
+  `k^μ n^ν/(n·k)` (Grammer–Yennie, Q13) ([RG.11.d6], [RG.11.d8]). The pair projection is
+  added to the term's list of projections ([RG.11.d7]).
 
 The region terms [RG.13]–[RG.15] are the subtraction terms (P2) of the graph expression
 `disExpr` [GE.19], evaluated with `eval` [GE.16]; so they are integrands of the same type as
@@ -91,15 +91,13 @@ noncomputable def kGluonsExcept {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
     gnum := fun h => if h ∈ hardAttach Γ A ∧ Γ.g.field h = .gluon ∧ h ∉ S then .kGluon
       else t.gnum h }
 
-/-- **[RG.11.d7] TODO-def. Add a collinear pair projection to a term** ([GE.11d]; decisions of
-the project lead, 2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark;
-Q-I5: the transverse projection over `d − 2` dimensions for the physical gluon). The term must
-keep its earlier projections: the recursion applies `T_H` to `C_c Γ`, whose terms already carry
-the projection at the `A_c` attachments. Waits for [GE.12] `Term.pairProj` to hold a list of
-projections (asked of Agent G on PR #14, 2026-12-03); the body is then
-`{ t with pairProj := p :: t.pairProj }`. -/
-noncomputable def addPair {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) : GE.Term Γ :=
-  sorry
+/-- **[RG.11.d7] Add a collinear pair projection to a term** ([GE.11d]; decisions of the project
+lead, 2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark; Q-I5: the
+transverse projection over `d − 2` dimensions for the physical gluon). The term keeps its earlier
+projections: the recursion applies `T_H` to `C_c Γ`, whose terms already carry the projection at
+the `A_c` attachments. -/
+def addPair {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) : GE.Term Γ :=
+  { t with pairProj := p :: t.pairProj }
 
 /-- **[RG.11.d9] Quark or antiquark attachments** of `A` on side `s` of the cut (`A` ends). -/
 noncomputable def quarkAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
