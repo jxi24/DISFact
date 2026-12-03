@@ -302,10 +302,28 @@ that set is `cutMeasure`-null, which depends on the TODO-defs `regionScale` and 
 Suggest either a lemma "`{λ* = 0}` is null" once those are filled, or define the weight with an
 explicit `if λ = 0 then 1`-style convention.
 
-## B14 — `DiracTraceRules` has a model only at `d = 4`
+## B14 — `DiracTraceRules` has a model only at `d = 4` — RESOLVED 2026-12-03
 
 Graph values are evaluated at `d = 4 − 2ε`, but the only model is `DiracModel4`. As B8 adds
 d-dimensional contraction fields, the structure could become inconsistent at non-integer `d`
 without anyone noticing (vacuous `ε ≠ 0` graph values). Suggest a model for every `d ∈ ℂ`
 (e.g. the standard construction with an infinite-dimensional `V` and a formal trace), or at least
 a consistency check of the new fields against the trace rules.
+
+*Resolution (Agent L, 2026-12-03):* `DISFact/Foundations/DiracModelD.lean`, IDs F1.M.*. For every
+`d : ℂ`, `DiracModelD.rules d : DiracTraceRules d (Fin 4 → ℂ) (Matrix (Fin 4) (Fin 4) ℂ)` is an
+explicit model (`diracTraceRules_nonempty`, `diracTraceRules_exists`). It keeps everything of
+`DiracModel4` (metric, Dirac matrices, matrix trace) and changes only the contraction:
+`contract_d B = ∑_μ η_μμ B(e_μ, e_μ) + (d − 4) γ₅ γ⁰ B(e₀, e₀) γ⁰ γ₅`. On a sandwich `x̸ X y̸` the
+extra term is `(d − 4) γ₅ X γ₅ = (d − 4)(−1)ᵏ X` for `k` slashed vectors in `X`: the contribution
+of `d − 4` extra directions whose Dirac matrices anticommute with the physical ones
+('t Hooft–Veltman split). No choice of complement is needed. At `d = 4` it is `DiracModel4.contract`
+(`contract_four`). So the fields of `DiracTraceRules` are consistent at every `d`, and
+hypotheses `D : DiracTraceRules (4 − 2ε) V A` are not vacuous.
+
+Remark: because `contract` is an abstract linear map, the dimension of `V` does not pin `d` (the
+model above has `dim V = 4`; a hand check, not formalized, shows that even `dim V = 1` admits a
+model for every `d`). Conversely, the model
+also satisfies four-dimensional identities that are not consequences of the fields (e.g. those
+involving `γ₅` or `ε^{μνρσ}`); results proved from the fields alone are unaffected.
+
