@@ -36,6 +36,10 @@ expected).
 | B12.v1 | `DISFact.B12_v1_inv_junk` | `DISFact/Assembly/B12.lean` | theorem | proved | The junk integral is a real obstruction |
 | B12.v2 | `DISFact.B12_v2_assemble` | `DISFact/Assembly/B12.lean` | theorem | proved | Abstract assembly with eventual identities |
 | B12.v3 | `DISFact.B12_v3_oneLoop_of_split` | `DISFact/Assembly/B12.lean` | theorem | proved | P5.1 from the fixed [R.15] |
+| W.0 | `DISFact.tendsto_msbarFactor_zero` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | `S_ε → 1` as `ε → 0` |
+| W.1a | `DISFact.eventually_eq_zero_of_poly_of_tendsto` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | A pure pole (times `S_ε^j`) with a finite limit vanishes near `0` |
+| W.1b | `DISFact.disSum_two_eq_wardPole` | `DISFact/Ward/CurrentWard.lean` | theorem | sorry | (TODO, needs [G.34]) Pole structure of the `k = 2` DIS sum |
+| W.1 | `DISFact.ct_ctCurrent_eq_ctQuark` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | One-loop Ward identity for the electromagnetic current, `Z₁^γ = Z₂`; proof complete, depends on the TODO [W.1b] |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
@@ -430,6 +434,7 @@ expected).
 | G.31a | `DISFact.cutMeasure` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Cut measure |
 | G.33 | `DISFact.CounterTerms` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Counterterm values |
 | G.34 | `DISFact.disGraphValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph |
+| G.34a | `DISFact.quarkSelfEnergy` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. One-loop renormalized off-shell quark self-energy |
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Four-dimensional integrand of a DIS cut graph |
 | G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph |
 | G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic target |

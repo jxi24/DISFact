@@ -348,6 +348,15 @@ and the off-shell vertex, prove `Λ^μ(p, p) = −∂Σ/∂p_μ` at integrand le
 which needs H2 to say that `ren.ct` equals those pole parts. The same freedom also leaves
 `c` itself unpinned at one loop, so the B12 option (iii) tuning should be stated relative to `δ₂ᵗ`.
 
+*Decision (project lead, 2026-12-03): add the self-energy finiteness to H1.* Mass counterterm
+deferred. Done: [G.34a] `quarkSelfEnergy` (TODO-def: one-loop renormalized off-shell quark
+self-energy, coefficient of `p̸`, `p² < 0`); [H1.fin] `FiniteFor` gains `se_finite` (target
+independent); `DISFact/Ward/CurrentWard.lean`: [W.0] `S_ε → 1`, [W.1a] a pure pole with a finite
+limit vanishes near `0` (proved), [W.1b] `disSum_two_eq_wardPole` (TODO, needs G.34: the `k = 2`
+DIS sum of a flavor-`f` target is `κ (c_γ − c) F⁽⁰⁾` plus a part with a limit, `κ ≠ 0`), and
+[W.1] `ct_ctCurrent_eq_ctQuark` (proved from W.1a, W.1b and `dis_finite`; holds on a punctured
+neighbourhood of `0`, for a flavor-`f` target with `F⁽⁰⁾ ≠ 0` somewhere).
+
 ## B13 — minor: junk values in `accuracyWeight` at `λ* = 0`
 
 `accuracyWeight m a b 0 Q = min (0^a) ((m/0)^b) = 0`, because Lean sets `m / 0 = 0`; physically

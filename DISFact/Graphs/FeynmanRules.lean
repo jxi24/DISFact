@@ -159,6 +159,19 @@ noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) : ℂ :=
   sorry
 
+/-- **[G.34a] TODO-def. One-loop renormalized off-shell quark self-energy** of flavor `f`
+(decision of the project lead, 2026-12-03, B16): the coefficient of `p̸` in the one-loop
+self-energy `Σ(p)` plus the counterterm insertion valued by `ct (ctQuark f 1)`, at spacelike
+`p² = p2 < 0`, `d = 4 − 2ε`, loop integral done with `D`, renormalization scale `μ`; coefficient of
+`(g_s/4π)²` (decision Q-D6, 2026-12-02). Massless quarks: no `1`-coefficient (mass counterterm
+deferred, decision of the project lead, 2026-12-03). Its finiteness at `ε → 0` is part of H1
+([H1.fin] `se_finite`) and pins the one-loop quark field counterterm, so the one-loop Ward
+identity [W.1] follows from finiteness. Sign and normalization conventions as for [G.34]
+(`NOTES/questions.md` Q3–Q9). -/
+noncomputable def quarkSelfEnergy (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (f : Fin th.nf) (p2 μ : ℝ) (ε : ℂ) : ℂ :=
+  sorry
+
 /-- **[G.35] TODO-def. Four-dimensional integrand of a DIS cut graph** (projected and traced),
 UV-renormalized at integrand level, as used in the region analysis (H4, H5); it is integrated
 against `cutMeasure Γ` ([G.31a]). For `gPower ≤ 2` (decision Q-D6, 2026-12-02)
