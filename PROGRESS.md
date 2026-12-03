@@ -443,6 +443,7 @@ expected).
 | G.7 | `DISFact.VertexKind.signature` | `DISFact/Graphs/Graph.lean` | def | def | Field signature |
 | G.8 | `DISFact.VertexKind.gPower` | `DISFact/Graphs/Graph.lean` | def | def | Power of the strong coupling `g_s` |
 | G.9 | `DISFact.VertexKind.ctOrder` | `DISFact/Graphs/Graph.lean` | def | def |  |
+| G.9a | `DISFact.VertexKind.photonFlavor` | `DISFact/Graphs/Graph.lean` | def | def | Photon vertices: current or current counterterm (B16, 2026-12-03) |
 | G.10 | `DISFact.FGraph` | `DISFact/Graphs/Graph.lean` | structure | def | Half-edge graph |
 | G.11 | `DISFact.FGraph.halfEdgesAt` | `DISFact/Graphs/Graph.lean` | def | def |  |
 | G.12 | `DISFact.FGraph.gPower` | `DISFact/Graphs/Graph.lean` | def | def |  |

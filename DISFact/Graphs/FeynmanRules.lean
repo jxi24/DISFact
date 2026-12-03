@@ -150,7 +150,8 @@ abbrev CounterTerms (nf : ℕ) : Type := VertexKind nf → ℂ → ℂ
 
 /-- **[G.34] TODO-def. Regulated value of a DIS cut graph:** the contribution of `Γ` to
 `F_i(x, Q²)` at `d = 4 − 2ε` (projector applied, traces taken, loop integrals done with `D`,
-counterterm vertices valued by `ct`, renormalization scale `μ`; target-leg momenta integrated in
+counterterm vertices valued by `ct`, including the current counterterm `ctCurrent` (decision of
+the project lead, 2026-12-03, B16), renormalization scale `μ`; target-leg momenta integrated in
 4 dimensions, not continued: decision of 2026-12-02), as the coefficient of
 `(g_s/4π)^{gPower Γ} = a_s(μ)^{gPower Γ / 2}` (decision Q-D6, 2026-12-02), including the
 labelling factor `1/(nV! · nH!)` (decision Q-D2, 2026-12-02). -/

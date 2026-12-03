@@ -51,10 +51,11 @@ def isQuarkLike : FieldKind nf → Prop
 /-- **[RG.5] Region condition** on the collinear vertex set `A`. The clause `attach_not_cut`
 (decision Q-D3, 2026-12-02) says that no `A`–`H` propagator is a cut line. It is not stated as a
 side equality, because the target blob is one vertex straddling the cut, so its side carries no
-information; `IsCut` already excludes lines ending on the target. -/
+information; `IsCut` already excludes lines ending on the target. Photon vertices ([G.9a]: the
+current and its counterterm, decision of the project lead, 2026-12-03, B16) are never in `A`. -/
 structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
   target_mem : ∀ v, Γ.g.kind v = .target → v ∈ A
-  current_not_mem : ∀ v f, Γ.g.kind v = .current f → v ∉ A
+  current_not_mem : ∀ v f, (Γ.g.kind v).photonFlavor = some f → v ∉ A
   A_connected : Γ.g.InducedConnected A
   H_connected : Γ.g.InducedConnected Aᶜ
   attach_nonempty : ∀ s, (Γ.attachments A s).Nonempty

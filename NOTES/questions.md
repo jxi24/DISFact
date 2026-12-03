@@ -158,7 +158,8 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 
 ## Open from Agent M, B12 report (2026-12-03; `NOTES/report-agent-M-B12.md`)
 
-- **Q-M1 — renormalization of the EM current (B16).** In renormalized perturbation theory the
+- **Q-M1 — renormalization of the EM current (B16). DECIDED (lead 2026-12-03): F1**, a
+  `ctCurrent f j` vertex kind (preparing for massive quarks and off-shell legs). In renormalized perturbation theory the
   current vertex carries `δ₁^{EM} = δ₂` (`j = Z₂ ψ̄γψ`, Ward `Z₁ = Z₂`). [G.6] has `ctQuark` but no
   current counterterm, so with MS-bar `ctQuark` the `k = 2` DIS sum keeps the pole `−2δ₂ H`.
   Options: (F1) new vertex kind `ctCurrent f j`, pinned to `δ₂` by `FiniteFor` and R.4, with a

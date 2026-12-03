@@ -64,6 +64,10 @@ def FieldKind.dual {nf : ℕ} : FieldKind nf → FieldKind nf
 * `qqg f`, `ggg`, `gggg`, `ghost`: QCD vertices (quark–gluon, three- and four-gluon, ghost–gluon);
 * `current f`: the electromagnetic current `j^μ` acting on flavor `f` (the virtual photon is
   external, carrying momentum `q`);
+* `ctCurrent f j`: order-`α_s^j` counterterm of the electromagnetic current on flavor `f`
+  (`j ≥ 1`), `δ₁^γ ψ̄_f γ^μ ψ_f` with the virtual photon attached (decision of the project lead,
+  2026-12-03, B16: the current counterterm is kept explicitly, in preparation for massive quarks
+  and off-shell legs; for the conserved current the Ward identity gives `δ₁^γ = δ₂`);
 * `ctQuark f j`, `ctGluon j`, `ctGhost j`, `ctQQG f j`, `ctGGG j`, `ctGGGG j`, `ctGhostG j`:
   order-`α_s^j` UV counterterm insertions (`j ≥ 1`);
 * `eikonalG`: Wilson-line–gluon vertex;
@@ -75,6 +79,7 @@ inductive VertexKind (nf : ℕ) where
   | gggg
   | ghost
   | current (f : Fin nf)
+  | ctCurrent (f : Fin nf) (j : ℕ)
   | ctQuark (f : Fin nf) (j : ℕ)
   | ctGluon (j : ℕ)
   | ctGhost (j : ℕ)
@@ -100,6 +105,7 @@ def signature : VertexKind nf → Option (Multiset (FieldKind nf))
   | gggg => some {.gluon, .gluon, .gluon, .gluon}
   | ghost => some {.ghost, .antighost, .gluon}
   | current f => some {.quark f, .antiquark f}
+  | ctCurrent f _ => some {.quark f, .antiquark f}
   | ctQuark f _ => some {.quark f, .antiquark f}
   | ctGluon _ => some {.gluon, .gluon}
   | ctGhost _ => some {.ghost, .antighost}
@@ -121,6 +127,7 @@ def gPower : VertexKind nf → ℕ
   | gggg => 2
   | ghost => 1
   | current _ => 0
+  | ctCurrent _ j => 2 * j
   | ctQuark _ j => 2 * j
   | ctGluon j => 2 * j
   | ctGhost j => 2 * j
@@ -134,7 +141,15 @@ def gPower : VertexKind nf → ℕ
 
 /-- **[G.9]** Whether a vertex kind is a counterterm insertion; its order `j` must be `≥ 1`. -/
 def ctOrder : VertexKind nf → Option ℕ
-  | ctQuark _ j | ctGluon j | ctGhost j | ctQQG _ j | ctGGG j | ctGGGG j | ctGhostG j => some j
+  | ctCurrent _ j | ctQuark _ j | ctGluon j | ctGhost j | ctQQG _ j | ctGGG j | ctGGGG j
+  | ctGhostG j => some j
+  | _ => none
+
+/-- **[G.9a] Photon vertices:** the flavor `f` of a vertex where the virtual photon attaches, i.e.
+the current `current f` or its counterterm `ctCurrent f j` (decision of the project lead,
+2026-12-03, B16), and `none` for every other kind. -/
+@[simp] def photonFlavor : VertexKind nf → Option (Fin nf)
+  | current f | ctCurrent f _ => some f
   | _ => none
 
 end VertexKind

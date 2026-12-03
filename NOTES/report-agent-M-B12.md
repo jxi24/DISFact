@@ -20,9 +20,13 @@ Conventions in the computations: `a_s = g²/(4π)²`, Minkowski metric `(+,−,�
    `(T, k, i, x)` from the fixed R.15, P4's conclusion and P3 (proved, no `sorry`).
 2. **B12.2 (scheme mismatch): confirmed, and worse than B12 says.** Three separate effects at
    `k = 2` (quark-leg handbag family, real target):
-   - **(a) New finding: `F` has no counterterm for the EM current.** `VertexKind` has
-     `ctQuark` (field renormalization `δ₂`) but no current counterterm. With `ctQuark` at its
-     MS-bar value, the vertex UV pole `−δ₂ H` on each side is not cancelled. So `disSum` at
+   - **(a) New finding: `F` had no counterterm for the EM current.** `VertexKind` had
+     `ctQuark` (field renormalization `δ₂`) but no current counterterm `δ₁^γ = δ₂`. This is a
+     bookkeeping mismatch, not a physical divergence: in a massless on-shell calculation with
+     neither `δ₁^γ` nor `δ₂`, the vertex UV pole cancels against the scaleless leg self-energies
+     and only IR poles remain (`Z_j = Z₁/Z₂ = 1`). The project includes `δ₂` (MS-bar `ctQuark`,
+     the Q-G1 leg factor) without its partner, so one `−δ₂ H` per side is left over.
+     **Decided (lead, 2026-12-03): F1, done on this branch** (`ctCurrent f j`, [G.9a]). So `disSum` at
      `k = 2` has the pole `−2δ₂ H = +2 C_F a_s S_ε H/ε`, and `ren.FiniteFor T` is **false**
      for every target with a nonzero quark handbag (unless `ren.ct` is chosen non-MS-bar).
      The main theorems are then vacuous for those targets. Recorded as **B16** in
@@ -337,7 +341,8 @@ All options assume B16 is fixed (F1 or F2) and R.15 gets the B12.1 fix.
 
 ## 4. Recommendation and decisions needed
 
-1. **B16 (new, blocking all options):** add the EM current counterterm. Recommended F1
+1. **B16: DECIDED (lead, 2026-12-03), F1, implemented on this branch.** Remaining: the one-loop
+   Ward lemma once G.34 exists. Original item: add the EM current counterterm. Recommended F1
    (`ctCurrent f j` vertex kind, pinned to `δ₂` by `FiniteFor` + R.4; prove the one-loop Ward
    lemma). Without it, `FiniteFor` fails at `k = 2` for MS-bar counterterms and the main theorems
    are vacuous for every target with a quark handbag. *Decision needed: F1, F2 or F3 (Q-M1).*

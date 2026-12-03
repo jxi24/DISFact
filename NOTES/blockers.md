@@ -301,7 +301,7 @@ Ward-compatible subtractions, and a finite field renormalization of the target l
 remains inside R.15 unless the subtraction is tuned to MS-bar (recommended option (iii)). Found
 B16 (missing current counterterm), which blocks every option.
 
-## B16 — no counterterm for the EM current: `FiniteFor` fails at k = 2 with MS-bar `ctQuark` — OPEN
+## B16 — no counterterm for the EM current: `FiniteFor` fails at k = 2 with MS-bar `ctQuark` — DECIDED 2026-12-03 (F1), done
 
 *Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12.md` §2.2). Affects:* [G.6] `VertexKind`,
 [G.34], H1 `FiniteFor`, R.15, P5.1, P5.F, P5.
@@ -313,6 +313,19 @@ self-energy on the target leg `+δ₂ H`, `ctQuark` on that leg `−δ₂ H`: ne
 every target with a nonzero handbag. Other `ctQuark` values could repair `k = 2` but most likely not
 `k = 4` (not checked), so the main theorems are probably vacuous for such targets. Options (Q-M1):
 F1 `ctCurrent f j` vertex kind (recommended), F2 a `Z₂` factor in G.34, F3 bare fields.
+
+*Note (project lead, 2026-12-03):* in a massless on-shell calculation the one-loop QCD correction to
+the `qqγ` vertex has no UV divergence left: the vertex UV pole cancels against the scaleless
+external-leg self-energies, and neither `δ₁^γ` nor `δ₂` is included (`Z_j = Z₁/Z₂ = 1`). B16 is
+therefore a bookkeeping mismatch, not a physical divergence: the project includes `δ₂` (`ctQuark`,
+the Q-G1 leg factor) without its partner `δ₁^γ`.
+
+*Decision (project lead, 2026-12-03): F1*, to prepare for massive quarks and off-shell legs. Done:
+new vertex kind `ctCurrent f j` ([G.6]; signature `{quark f, antiquark f}`, `gPower = 2j`,
+`ctOrder = some j`), new [G.9a] `VertexKind.photonFlavor`; [G.20] `IsDIS.currents`, [G.21]
+`IsPDF.no_current` and [RG.5] `IsRegion.current_not_mem` now refer to photon vertices (current or
+its counterterm). H2 `Valid.ct_msbar` covers `ctCurrent` unchanged. Still open: the one-loop Ward
+lemma `ct (ctCurrent f 1) = ct (ctQuark f 1)` (from `FiniteFor` and R.4), once G.34 exists.
 
 ## B13 — minor: junk values in `accuracyWeight` at `λ* = 0`
 
