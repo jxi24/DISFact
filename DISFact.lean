@@ -47,6 +47,7 @@ import DISFact.Regions.Hypotheses
 import DISFact.Ward.Eikonal
 import DISFact.Ward.WardIdentity
 import DISFact.Ward.CurrentWard
+import DISFact.Graphs.SchemeConstants
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.Factorize
