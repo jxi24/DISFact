@@ -63,7 +63,19 @@ def FieldKind.colorIdx {nf : ℕ} : FieldKind nf → Type
 /-- **[G.29] Target subgraph.** A target of momentum `P = (P⁺, m²/(2P⁺), 0_T)` and mass scale
 `m`, with an amplitude for every list of parton legs. Each leg is a species and a side of the cut
 (`true` = left). Leg momenta flow out of `T` on the left and into `T` on the right; the amplitude
-maps leg momenta, spin and color labels to `ℂ`. -/
+maps leg momenta, spin and color labels to `ℂ`.
+
+Orientation and normalization (decision of the project lead, 2026-12-03, Q-G4 and Agent H's Born
+check Q-G5): `amp` is the full, **unamputated** blob, so target-leg lines carry no extra propagator.
+For the quark pair `[(.quark f, true), (.antiquark f, false)]` at leg momenta `(k, k)`, the entry
+with Dirac labels `(i, j)` and colour labels `(c, c')` is the quark correlator
+`Φ_{ic, jc'}(k) = ∫ d⁴z e^{ik·z} ⟨P| ψ̄_{jc'}(0) ψ_{ic}(z) |P⟩`, with row `i` the Dirac index of the
+quark leaving `T` on the left of the cut. With `(2π)^{−4}` in the loop measure,
+`f_q(ξ) = ∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) Σ_c tr[(γ⁺/2) Φ_{·c, ·c}(k)]`, which equals
+`∫ dw⁻/(2π) e^{−iξP⁺w⁻} ⟨P| ψ̄(0, w⁻, 0_T) (γ⁺/2) ψ(0) |P⟩`, Collins's preliminary definition
+(Collins 2011, eq. (6.31); its `ψ` field is the quark taken out on the left of the cut). The Wilson
+line of the gauge-invariant definition (§7.5) comes from the explicit eikonal lines of the PDF
+graphs, not from `T`. -/
 structure TargetSubgraph (nf : ℕ) where
   /-- the target's plus momentum -/
   Pplus : ℝ
