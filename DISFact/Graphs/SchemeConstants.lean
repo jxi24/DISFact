@@ -131,4 +131,53 @@ theorem tunedMassSq_vertex (μr : ℝ) : tunedMassSq μr 1 2 = μr ^ 2 * Real.ex
 theorem tunedMassSq_selfEnergy (μr : ℝ) : tunedMassSq μr 1 (-1) = μr ^ 2 * Real.exp (-1) := by
   simp [tunedMassSq]
 
+
+/-- **[G.35s.5] Generic finite compensator** (option (iii′), proposed by Agent M, 2026-12-03,
+`NOTES/report-agent-M-phaseT-vertex.md`). If the `x`-integrated UV coefficient of a subtraction is
+`ρ(ε)` with `ρ` differentiable at `0`, then subtracting at `μ = μ_r` and adding the finite term
+`−ρ′(0) · B(ε)`, where `B(ε) → 1` is the dim-reg value of a normalized bump, reproduces the
+MS-bar counterterm: `(4π)^ε Γ(ε) ρ(ε) − ρ′(0) B(ε) − S_ε ρ(0)/ε → 0`. It applies entrywise to
+matrix-valued coefficients, so it needs no proportionality to `γ^μ` (which fails at `O(ε)` in
+phase T for the vertex) and no closed form. With `ρ(ε) = e^{−cε}(ρ₀ + ρ₁ε)` and `c = ρ₁/ρ₀`, so
+that `ρ′(0) = 0`, it is the tuned-mass lemma [G.35s.1]. -/
+theorem tendsto_compensated_sub_msbar {ρ : ℂ → ℂ} {ρ₁ : ℂ} (hρ : HasDerivAt ρ ρ₁ 0)
+    {B : ℂ → ℂ} (hB : Tendsto B (𝓝[≠] 0) (𝓝 1)) :
+    Tendsto (fun ε : ℂ => (4 * Real.pi : ℂ) ^ ε * Gamma ε * ρ ε - ρ₁ * B ε -
+        msbarFactor ε * ρ 0 / ε) (𝓝[≠] 0) (𝓝 0) := by
+  set G : ℂ → ℂ := fun ε => Gamma (1 - ε) * Gamma (1 + ε) * ρ ε
+  have h1 : HasDerivAt (fun ε : ℂ => Gamma (1 - ε)) (Real.eulerMascheroniConstant : ℂ) 0 := by
+    have h := (show HasDerivAt Gamma (-(Real.eulerMascheroniConstant : ℂ)) (1 - 0) by
+      rw [sub_zero]; exact Complex.hasDerivAt_Gamma_one).comp (0 : ℂ)
+        ((hasDerivAt_id (0 : ℂ)).const_sub 1)
+    exact h.congr_deriv (by ring)
+  have h2 : HasDerivAt (fun ε : ℂ => Gamma (1 + ε)) (-(Real.eulerMascheroniConstant : ℂ)) 0 := by
+    have h := (show HasDerivAt Gamma (-(Real.eulerMascheroniConstant : ℂ)) (1 + 0) by
+      rw [add_zero]; exact Complex.hasDerivAt_Gamma_one).comp (0 : ℂ)
+        ((hasDerivAt_id (0 : ℂ)).const_add 1)
+    exact h.congr_deriv (by ring)
+  have hG : HasDerivAt G ρ₁ 0 := by
+    have h := (h1.mul h2).mul hρ
+    refine h.congr_deriv ?_
+    simp only [Pi.mul_apply, sub_zero, add_zero, Complex.Gamma_one]
+    ring
+  have hslope := hasDerivAt_iff_tendsto_slope_zero.1 hG
+  have hS : Tendsto msbarFactor (𝓝[≠] (0 : ℂ)) (𝓝 1) :=
+    tendsto_msbarFactor_zero.mono_left nhdsWithin_le_nhds
+  have hlim := (hS.mul hslope).sub (hB.const_mul ρ₁)
+  rw [one_mul, mul_one, sub_self] at hlim
+  refine hlim.congr' ?_
+  have hne : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Gamma (1 - ε) ≠ 0 := by
+    have : ∀ᶠ ε in 𝓝 (0 : ℂ), 0 < (1 - ε).re := by
+      have hc : Continuous fun ε : ℂ => (1 - ε).re := by fun_prop
+      exact hc.continuousAt.eventually (lt_mem_nhds (by simp))
+    exact (this.filter_mono nhdsWithin_le_nhds).mono fun ε h => Gamma_ne_zero_of_re_pos h
+  filter_upwards [hne, self_mem_nhdsWithin] with ε hΓ (hε : ε ≠ 0)
+  have hG0 : G 0 = ρ 0 := by simp [G]
+  simp only [zero_add, hG0, smul_eq_mul, G, msbarFactor]
+  have hΓε : Gamma (1 + ε) = ε * Gamma ε := by
+    rw [add_comm]; exact Complex.Gamma_add_one ε hε
+  rw [hΓε]
+  field_simp
+  ring
+
 end DISFact

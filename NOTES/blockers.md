@@ -513,6 +513,14 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    at `t*`.
 
 
+*Phase-T check of the vertex constant (#13 decision 3; Agent M, 2026-12-03,
+`NOTES/report-agent-M-phaseT-vertex.md`):* a single scalar `μ_V` fails for real targets. The
+`l⁺`-integrated UV coefficient is
+`½(1 − ε)γ^μ_∥ + ½(1 − 2ε)γ^μ_⊥ + ε(K⁻/k⁺)n̄^μγ⁺`, which is covariant at `ε = 0` only. Exact phase C
+(`K⁺ = 0`) misses a zero mode, so `μ_V² = μ_r² e²` applies only to that integrand. Proposed
+option (iii′): a generic finite compensator `−∂_ε ā_ε · b(l_T²)` at `μ = μ_r` ([G.35s.5], proved).
+It changes the G.35 docstring, so it needs the lead.
+
 ## B19 — real target: final-state singularities lie inside the target-leg integral — DECIDED 2026-12-03: option (A), H3 Hölder clause (PR #18); REVISIT (B)
 
 *Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12-constants.md` §2.2). Affects:* G.34, G.35,
