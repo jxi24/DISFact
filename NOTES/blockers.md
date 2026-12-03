@@ -88,7 +88,10 @@ factors) together with O1 of `design-lightfront.md`.
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
 meaning: `disGraphValue`, `disIntegrand`, `pdfGraphValue`, `partonicDISValue`,
 `partonicPDFValue`, `approx`, `regionScale` (now one per region), `coeff`, `couplingPow`,
-`regionTermValue`, and since 2026-12-02 `cutMeasure` (on-shell measure for cut lines, Q-D1). Each needs the conventions in `NOTES/questions.md`.
+`regionTermValue`, and since 2026-12-02 `cutMeasure` (on-shell measure for cut lines, Q-D1); since
+2026-12-03 also `quarkSelfEnergy` ([G.34a], the one-loop renormalized off-shell quark self-energy,
+on which H1 now depends through `FiniteFor.se_finite`, B16). Each needs the conventions in
+`NOTES/questions.md`.
 
 ## B5 — the graph-level Ward identity route (P1) is incomplete in QCD, per Collins
 
@@ -296,7 +299,7 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
 
 *Agent M report, 2026-12-03 (`NOTES/report-agent-M-B12.md`):* item 1 confirmed; fixed statement
 drafted (`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`, `Tendsto` form) and P5.1's plan checked in
-Lean ([B12.v3]). Item 2 confirmed: vertex vs. internal self-energy cancels by Ward only for
+Lean ([P5.1a] `oneLoop_bound_of_R15_P4_P3`). Item 2 confirmed: vertex vs. internal self-energy cancels by Ward only for
 Ward-compatible subtractions, and a finite field renormalization of the target legs (`−c_Σ H`)
 remains inside R.15 unless the subtraction is tuned to MS-bar (recommended option (iii)). Found
 B16 (missing current counterterm), which blocks every option.
@@ -304,7 +307,7 @@ B16 (missing current counterterm), which blocks every option.
 *Decision (project lead, 2026-12-03): fixed R.15 approved, option (iii).* Done: R.15 restated
 (`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`, `Tendsto` form); G.35 docstring specifies the tuned
 fixed-`l⁺` transverse subtractions (instantaneous terms dropped, counterterm graphs `↦ 0`); P4.d1
-docstring says `regionTermValue` is built from the same integrand. [B12.v4] proves the per-instance
+docstring says `regionTermValue` is built from the same integrand. [P5.1a] proves the per-instance
 P5.1 bound from R.15 and P4. Still open: the closed-form constants `B_γ/A_γ` (vertex, quark
 self-energy), the scheme lemma `∑_Γ (disGraphValue − DR[disIntegrand]) → 0` (needs G.34,
 G.35 and their `d`-dimensional extension), and B12.5 (cut-line convention, H5 per sum of cuts).

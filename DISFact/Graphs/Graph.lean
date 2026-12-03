@@ -148,9 +148,11 @@ def ctOrder : VertexKind nf → Option ℕ
 /-- **[G.9a] Photon vertices:** the flavor `f` of a vertex where the virtual photon attaches, i.e.
 the current `current f` or its counterterm `ctCurrent f j` (decision of the project lead,
 2026-12-03, B16), and `none` for every other kind. -/
-@[simp] def photonFlavor : VertexKind nf → Option (Fin nf)
+def photonFlavor : VertexKind nf → Option (Fin nf)
   | current f | ctCurrent f _ => some f
   | _ => none
+
+attribute [simp] photonFlavor
 
 end VertexKind
 

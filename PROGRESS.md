@@ -31,16 +31,9 @@ expected).
 | A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) |
 | P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/Factorize.lean` | def | TODO-def | TODO-def. Dim-reg value of a subtraction term |
-| R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Split of the structure function at one loop; restated 2026-12-03 (B12) |
+| R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Split of the structure function at one loop |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
-| B12.v1 | `DISFact.B12_v1_inv_junk` | `DISFact/Assembly/B12.lean` | theorem | proved | The junk integral is a real obstruction |
-| B12.v2 | `DISFact.B12_v2_assemble` | `DISFact/Assembly/B12.lean` | theorem | proved | Abstract assembly with eventual identities |
-| B12.v3 | `DISFact.B12_v3_oneLoop_of_split` | `DISFact/Assembly/B12.lean` | theorem | proved | P5.1 from the fixed [R.15] |
-| B12.v4 | `DISFact.B12_v4_oneLoop_bound` | `DISFact/Assembly/B12.lean` | theorem | proved | P5.1 for one instance, from [R.15] and [P4]; proof complete, depends on the TODOs R.15, P4 |
-| W.0 | `DISFact.tendsto_msbarFactor_zero` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | `S_ε → 1` as `ε → 0` |
-| W.1a | `DISFact.eventually_eq_zero_of_poly_of_tendsto` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | A pure pole (times `S_ε^j`) with a finite limit vanishes near `0` |
-| W.1b | `DISFact.disSum_two_eq_wardPole` | `DISFact/Ward/CurrentWard.lean` | theorem | sorry | (TODO, needs [G.34]) Pole structure of the `k = 2` DIS sum |
-| W.1 | `DISFact.ct_ctCurrent_eq_ctQuark` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | One-loop Ward identity for the electromagnetic current, `Z₁^γ = Z₂`; proof complete, depends on the TODO [W.1b] |
+| P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
@@ -330,6 +323,8 @@ expected).
 | P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) The radial construction obeys Wilson's axioms |
 | P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) Agreement with Lebesgue integration at integer dimension |
 | P0c.4 | `DISFact.DimReg.WilsonAxioms.scaleless` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Scaleless integrals vanish, from the axioms alone |
+| B12.v1 | `DISFact.B12Report.inv_junk` | `DISFact/Examples/B12Report.lean` | theorem | proved | The junk integral is a real obstruction |
+| B12.v2 | `DISFact.B12Report.assemble` | `DISFact/Examples/B12Report.lean` | theorem | proved | Abstract assembly with eventual identities |
 | F1.C1 | `DISFact.colorCF` | `DISFact/Foundations/Color.lean` | def | def |  |
 | F1.C2 | `DISFact.colorCA` | `DISFact/Foundations/Color.lean` | def | def |  |
 | F1.C3 | `DISFact.colorTF` | `DISFact/Foundations/Color.lean` | def | def |  |
@@ -393,16 +388,15 @@ expected).
 | F1.D5 | `DISFact.diracTraceRules_four_nonempty` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.M.1 | `DISFact.DiracModelD.e0` | `DISFact/Foundations/DiracModelD.lean` | def | def |  |
 | F1.M.1 | `DISFact.DiracModelD.γe0_mul_self` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
-| F1.M.2 | `DISFact.DiracModelD.hidden` | `DISFact/Foundations/DiracModelD.lean` | def | def | Extra-dimensional part of the contraction |
+| F1.M.2 | `DISFact.DiracModelD.hidden` | `DISFact/Foundations/DiracModelD.lean` | def | def | The extra-dimensional part of the contraction |
 | F1.M.2 | `DISFact.DiracModelD.hidden_sandwich` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
 | F1.M.3 | `DISFact.DiracModelD.γ5_conj_prod` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
-| F1.M.4 | `DISFact.DiracModelD.contract` | `DISFact/Foundations/DiracModelD.lean` | def | def | d-dimensional contraction (B14) |
-| F1.M.4 | `DISFact.DiracModelD.contract_four` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved | Agrees with DiracModel4 at d = 4 |
+| F1.M.4 | `DISFact.DiracModelD.contract` | `DISFact/Foundations/DiracModelD.lean` | def | def | The `d`-dimensional index contraction |
+| F1.M.4 | `DISFact.DiracModelD.contract_four` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
 | F1.M.4 | `DISFact.DiracModelD.contract_sandwich` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
-| F1.M.5 | `DISFact.DiracModelD.rules` | `DISFact/Foundations/DiracModelD.lean` | def | def | Model of DiracTraceRules d for every d (B14) |
-| F1.M.5 | `DISFact.DiracModelD.rules_contract` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
-| F1.M.6 | `DISFact.diracTraceRules_nonempty` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved | B14 |
-| F1.M.6 | `DISFact.diracTraceRules_exists` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved | B14 |
+| F1.M.5 | `DISFact.DiracModelD.rules` | `DISFact/Foundations/DiracModelD.lean` | def | def | The model of `DiracTraceRules d` for every `d ∈ ℂ` |
+| F1.M.5 | `DISFact.DiracModelD.diracTraceRules_nonempty` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
+| F1.M.6 | `DISFact.diracTraceRules_exists` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
 | F1.7 | `DISFact.LC` | `DISFact/Foundations/LightCone.lean` | structure | def | Light-cone vector |
 | F1.8 | `DISFact.LC.dot` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone form of the Minkowski product |
 | F1.9 | `DISFact.LC.ofMink` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone components of a Minkowski vector |
@@ -461,7 +455,7 @@ expected).
 | G.7 | `DISFact.VertexKind.signature` | `DISFact/Graphs/Graph.lean` | def | def | Field signature |
 | G.8 | `DISFact.VertexKind.gPower` | `DISFact/Graphs/Graph.lean` | def | def | Power of the strong coupling `g_s` |
 | G.9 | `DISFact.VertexKind.ctOrder` | `DISFact/Graphs/Graph.lean` | def | def |  |
-| G.9a | `DISFact.VertexKind.photonFlavor` | `DISFact/Graphs/Graph.lean` | def | def | Photon vertices: current or current counterterm (B16, 2026-12-03) |
+| G.9a | `DISFact.VertexKind.photonFlavor` | `DISFact/Graphs/Graph.lean` | def | def | Photon vertices |
 | G.10 | `DISFact.FGraph` | `DISFact/Graphs/Graph.lean` | structure | def | Half-edge graph |
 | G.11 | `DISFact.FGraph.halfEdgesAt` | `DISFact/Graphs/Graph.lean` | def | def |  |
 | G.12 | `DISFact.FGraph.gPower` | `DISFact/Graphs/Graph.lean` | def | def |  |
@@ -597,6 +591,10 @@ expected).
 | P3.A.3 | `DISFact.Subtraction.remainder_eq_collinearPart_sub_maximalPart` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved |  |
 | P3.A.1 | `DISFact.Subtraction.remainder_isBigO_of_weights` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Abstract remainder bound, weight form |
 | P3.A | `DISFact.Subtraction.remainder_isBigO_abstract` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Abstract remainder bound |
+| W.0 | `DISFact.tendsto_msbarFactor_zero` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | `S_ε → 1` as `ε → 0` |
+| W.1a | `DISFact.eventually_eq_zero_of_poly_of_tendsto` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | A pure pole (times `S_ε^j`) with a finite limit vanishes near `0` |
+| W.1b | `DISFact.disSum_two_eq_wardPole` | `DISFact/Ward/CurrentWard.lean` | theorem | sorry | (TODO, needs [G.34]) Pole structure of the `k = 2` DIS sum |
+| W.1 | `DISFact.ct_ctCurrent_eq_ctQuark` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | One-loop Ward identity for the electromagnetic current, `Z₁^γ = Z₂` |
 | P1a.1 | `DISFact.DiracTraceRules.slash_eq_sub` | `DISFact/Ward/Eikonal.lean` | theorem | proved |  |
 | P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | proved | One-gluon eikonal (Ward) identity, propagator form |
 | P1a.2 | `DISFact.DiracTraceRules.ward_one_gluon_onShell` | `DISFact/Ward/Eikonal.lean` | theorem | proved | Eikonal limit on an on-shell line |

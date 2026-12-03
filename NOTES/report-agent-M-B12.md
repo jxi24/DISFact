@@ -1,7 +1,7 @@
 # Agent M report: B12, is R.15 `F_eq_remainder_add_regionTerms` false as stated?
 
 Status: REPORT for the project lead (2026-12-03). **No statement or definition is changed.**
-New Lean file: `DISFact/Assembly/B12.lean` with three proved lemmas **[B12.v1]**–**[B12.v3]**
+Lean items: see §5 (moved and renamed after the lead's review, 2026-12-03)
 (no `sorry`). Scope: phase C / one loop (`k ≤ 2`), Feynman gauge, as in
 `NOTES/design-dimreg-dis-class.md` §0. Report items are labelled B12.1–B12.5.
 
@@ -16,7 +16,7 @@ Conventions in the computations: `a_s = g²/(4π)²`, Minkowski metric `(+,−,�
    at a `Q` where a remainder is not integrable, `∫ regionRemainder` is the junk value `0`
    (**[B12.v1]** shows the mechanism on `x⁻¹`), and nothing in R.15's hypotheses excludes this.
    Fix: add `hLR`, `hPC`, take `x : Ioo 0 1`, conclude `∀ᶠ Q in atTop`. P5.1's plan goes
-   through unchanged with the fixed form: **[B12.v3]** proves the P5.1 bound for one
+   through unchanged with the fixed form: **[P5.1a]** (formerly B12.v3/v4) proves the P5.1 bound for one
    `(T, k, i, x)` from the fixed R.15, P4's conclusion and P3 (proved, no `sorry`).
 2. **B12.2 (scheme mismatch): confirmed, and worse than B12 says.** Three separate effects at
    `k = 2` (quark-leg handbag family, real target):
@@ -68,7 +68,7 @@ for every such `Q`,
 - Nothing among the hypotheses mentions integrability. Integrability of `r_Γ` comes only from
   H5 `integrable`, and only `∀ᶠ Q in atTop`.
 - If `r_Γ` is not integrable at some `Q`, Mathlib's `∫` returns `0` (`integral_undef`).
-  **[B12.v1]** `B12_v1_inv_junk`: `x⁻¹` on `(0, 1]` is positive, not integrable, and has
+  **[B12.v1]** `B12Report.inv_junk`: `x⁻¹` on `(0, 1]` is positive, not integrable, and has
   integral `0`. R.15 then claims `F = (the other graphs) + (region terms)`, i.e. graph `Γ`'s
   remainder is dropped. At small `Q` (where the approximators are not accurate) there is no
   reason for that to hold.
@@ -110,9 +110,9 @@ Plan: given `T, hT, hfin, hLR, hPC, k ≤ 2, i, x, μr, μf`, take `C := coeff r
 - R.15 (fixed) and P4 both hold `∀ᶠ Q`. Their `ε`-limits agree (`Filter.Tendsto.limUnder_eq`,
   or uniqueness of limits for the `Tendsto` form), so `F − ∑ C ⊗ f = ∑_Γ ∫ r_Γ` eventually.
 - P3 `remainder_bound` bounds `∑_Γ ∫ r_Γ` by `powerScale`.
-- **[B12.v3]** `B12_v3_oneLoop_of_split` proves exactly this step in Lean (with the `limUnder`
+- **[P5.1a]** `oneLoop_bound_of_R15_P4_P3` (formerly `B12_v3`, `B12_v4`) proves exactly this step in Lean (originally with the `limUnder`
   form of the split as a hypothesis, and P4's conclusion for an arbitrary `C`), via
-  **[B12.v2]** `B12_v2_assemble`. No `sorry`; it uses only the proved P3.
+  **[B12.v2]** `B12Report.assemble`. No `sorry`; it uses only the proved P3.
 - What P5.1 additionally needs is unaffected: `CoeffFn.Regular` for `coeff`, and the choice of `C`
   before `T` (P4's `coeff ren` does not depend on `T`).
 
@@ -347,7 +347,7 @@ All options assume B16 is fixed (F1 or F2) and R.15 gets the B12.1 fix.
    lemma). Without it, `FiniteFor` fails at `k = 2` for MS-bar counterterms and the main theorems
    are vacuous for every target with a quark handbag. *Decision needed: F1, F2 or F3 (Q-M1).*
 2. **B12.1: APPROVED (lead, 2026-12-03), implemented.** Original item: approve the fixed R.15 of §1.2 (`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`,
-   `Tendsto` form). P5.1's plan is unaffected ([B12.v3]).
+   `Tendsto` form). P5.1's plan is unaffected ([P5.1a]).
 3. **B12.2: option (iii) ADOPTED (lead, 2026-12-03); G.35 and P4.d1 docstrings updated.** Original item: adopt option (iii): tuned fixed-`l⁺` transverse subtractions in G.35, instantaneous
    terms dropped in `disIntegrand` as in `disGraphValue` (closes the B12 part of Q-G2),
    counterterm graphs `↦ 0` in `disIntegrand`, `regionTermValue` built from the same integrand.
@@ -363,9 +363,14 @@ Not checked here: the region posets of target-leg self-energy graphs (a hard app
 to a self-energy on the target leg puts `1/k̸̂` at `k̂² = 0`, so those self-energies must sit in
 `A`); `k = 4` consequences of B16; the explicit light-front constants `c_V^{LF}`, `c_Σ^{LF}`.
 
-## 5. Lean items (`DISFact/Assembly/B12.lean`, all proved, no `sorry`)
-- **[B12.v1]** `B12_v1_inv_junk`: `x⁻¹` on `(0, 1]` is not integrable, has integral `0`, and is
-  positive.
-- **[B12.v2]** `B12_v2_assemble`: `F = A + B` and `B = C` eventually, `A = O(g)` ⇒ `F − C = O(g)`.
-- **[B12.v3]** `B12_v3_oneLoop_of_split`: the P5.1 bound for one `(T, k ≤ 2, i, x)` from the fixed
-  R.15 (as a hypothesis, `limUnder` form) and P4's conclusion, using P3 `remainder_bound`.
+## 5. Lean items (after the lead's review of PR #8, 2026-12-03)
+- Illustrations, moved out of the library into `DISFact/Examples/B12Report.lean`
+  (namespace `DISFact.B12Report`):
+  - **[B12.v1]** `inv_junk`: `x⁻¹` on `(0, 1]` is not integrable, has integral `0`, and is positive.
+  - **[B12.v2]** `assemble`: `F = A + B` and `B = C` eventually, `A = O(g)` ⇒ `F − C = O(g)`.
+- On the P5.1 path, in `DISFact/Assembly/Factorize.lean`: **[P5.1a]**
+  `oneLoop_bound_of_R15_P4_P3`, the P5.1 bound for one `(T, k ≤ 2, i, x)` from the restated R.15,
+  P4 and P3. Its proof is complete and depends on the TODOs R.15 and P4. It replaces the earlier
+  `B12_v3_oneLoop_of_split` (the `limUnder`-form variant, removed) and `B12_v4_oneLoop_bound`
+  (renamed).
+- Ward identity, `DISFact/Ward/CurrentWard.lean`: [W.0], [W.1a], [W.1] (proved), [W.1b] (TODO).
