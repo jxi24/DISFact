@@ -186,13 +186,17 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   loop can have no cut `δ⁺` left to fix its minus component, and `T.amp` is not analytic in `k⁻`
   (H3). Its `k⁻` integral is a Lebesgue integral inside `disIntegrand` [G.35]
   (`NOTES/design-graph-values.md` §2(c)). (`GE.termEval`, G.35)
-- **Q-G4 — does `T.amp` include its leg propagators? (pending, Agent G, 2026-12-03).** The
+- **Q-G4 — does `T.amp` include its leg propagators? DECIDED (project lead, 2026-12-03, relayed):
+  yes.** `T.amp` is the full, unamputated blob; target-leg lines carry no extra `1/(k² + i0)`.
+  Original question: The
   evaluator `GE.termEval` must decide whether a target-leg line (from the target blob to a hard
   vertex) carries a propagator `1/(k² + i0)`. Proposal: no. `T.amp` is the full, unamputated
   blob, so its legs' propagators are inside it, as H3's decay in the leg virtualities suggests. An
   amputated `T.amp` would put `1/(k² + i0)` on every leg line, which is singular at `k² = 0` inside
   the target-leg integration. (G.29 `TargetSubgraph.amp`, `GE.termEval`, `GE.termEvalD`)
-- **Q-G5 — overall normalization of the graph values (pending, Agent G, 2026-12-03).** The
+- **Q-G5 — overall normalization of the graph values. DECIDED (project lead, 2026-12-03, relayed):
+  approved.** Fixed against Agent H's Born check `F₂⁽⁰⁾ = x Σ e_q² f_q`, coordinated with H.
+  Original question: The
   four-dimensional evaluation [GE.14] uses: `1/(4π)` from the hadronic tensor of Q9; `(2π)^{−4}`
   per loop, **including target-leg loops** (this assumes `T.amp` is normalized so that the target
   legs are integrated with `d⁴k/(2π)⁴`); `2π δ⁺` per cut line; `e` stripped (the charges `Q_f`
