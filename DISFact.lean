@@ -4,6 +4,7 @@ import DISFact.Foundations.Dirac
 import DISFact.Foundations.DiracModelD
 import DISFact.Foundations.Color
 import DISFact.Foundations.Residue
+import DISFact.Foundations.Contour
 import DISFact.DimReg.Radial
 import DISFact.DimReg.Continuation
 import DISFact.DimReg.MasterIntegrals

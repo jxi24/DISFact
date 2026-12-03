@@ -773,3 +773,7 @@ expected).
 | LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
 | LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
 | LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
+| LF.22 | `DISFact.LF.rectDetour` | `DISFact/Foundations/Contour.lean` | def | def | Rectangle detour integral |
+| LF.22a | `DISFact.LF.tendsto_intervalIntegral_div_sub` | `DISFact/Foundations/Contour.lean` | theorem | proved | Dominated convergence for a shifted denominator |
+| LF.23 | `DISFact.LF.integral_eq_rectDetour` | `DISFact/Foundations/Contour.lean` | theorem | proved | Cauchy's theorem for the detour at fixed `η > 0` |
+| LF.24 | `DISFact.LF.tendsto_integral_rectDetour` | `DISFact/Foundations/Contour.lean` | theorem | proved | Cauchy lemma of B15 (b′) |
