@@ -512,7 +512,7 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    at `t*`.
 
 
-## B20 — Q3 and Q8 double-count `S_ε`: MS-bar counterterms of the form `S_ε` × pole give non-MS-bar finite parts (Agent H, 2026-12-03) — OPEN, needs the lead
+## B20 — Q3 and Q8 double-count `S_ε`: MS-bar counterterms of the form `S_ε` × pole give non-MS-bar finite parts (Agent H, 2026-12-03) — DECIDED 2026-12-03: option (a)
 
 *Found by Agent H while checking `C⁽¹⁾_{2,q}` against the textbook (oracle
 `scripts/oracle/real_qg.py`). Affects:* H2 `MSbarScheme.Valid` (`ct_msbar`, `Z_msbar`), Q3, Q8,
@@ -555,3 +555,10 @@ the combination used here.
 Recommendation: (a). It touches only the TODO-def graph-value normalization (my helper [H.1]), not
 an approved statement, and makes the Q8 docstrings literally true. G.34a's statements ([G.34a.4],
 [G.34a.5]) stay as they are, and the proofs only need `A(0) = −C_F` (unchanged) and `S_ε → 1`.
+
+*Decision (project lead, 2026-12-03): option (a).* The bare coupling is `g₀ = μ^ε Z_g(a_s(μ), ε) g(μ)`
+(Q3 amended); H2 and Q8 are unchanged (counterterms and `Z^{(j)}` are `S_ε^j` × pure pole). Done
+(Agent H, PR #12): [H.1] `FR.couplingSqFactor` is `μ^{2ε}` (was `μ^{2ε}/S_ε`); [H.7]
+`oneLoop_norm` and [G.37.V7] restated with `(4π)^ε` in place of `Γ(1 − ε)`; [G.34a.3]–[G.34a.5]
+statements unchanged. The oracle `scripts/oracle/real_qg.py` now gives `C⁽¹⁾_{2,q}` equal to the
+textbook with `Z⁽¹⁾ = S_ε` × pole.

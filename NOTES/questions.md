@@ -16,8 +16,8 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   `g^μ_μ = γ^μγ_μ = d`, `tr 1 = 4` for all d, cyclic trace, odd traces vanish, no γ₅ (unpolarized,
   photon exchange only). (`DiracTraceRules`)
 - **Q3 — Meaning of "order n". DECIDED (project lead, 2026-12-02).** Order n is the coefficient of
-  `a_s(μ_r)^n` with `a_s = α_s/(4π)`. Bare coupling `g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ)`
-  (Collins). Conversions: `docs/paper-notes/scheme-conversion.md`.
+  `a_s(μ_r)^n` with `a_s = α_s/(4π)`. Bare coupling `g₀ = μ^ε Z_g(a_s(μ), ε) g(μ)` (**amended 2026-12-03, B20 (a)**; was
+  `g₀ = μ^ε S_ε^{−1/2} Z_g g`, which with the `S_ε^j` × pole counterterms of Q8 counted `S_ε` twice). Conversions: `docs/paper-notes/scheme-conversion.md`.
 - **Q4 — Feynman-rule factors. DECIDED (project lead, 2026-12-02).** Source: the FeynRules SM
   model `~/.Wolfram/Applications/feynrules-new/Models/SM/SM.fr` (v1.4.7; identical to the copy in
   `feynrules-current`) and its UFO `SM_NLO/`, tree-level QCD + photon vertices only, all quark

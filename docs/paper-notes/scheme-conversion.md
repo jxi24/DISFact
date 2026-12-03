@@ -11,9 +11,11 @@ lemmas that would formalize them.
   `couplingPow`.
 - **Bare coupling.** In d = 4 − 2ε (Collins 2011, §3.2):
 
-  g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ), with S_ε = (4π)^ε / Γ(1 − ε).
+  g₀ = μ^ε Z_g(a_s(μ), ε) g(μ), with S_ε = (4π)^ε / Γ(1 − ε)
+  (amended 2026-12-03, `NOTES/blockers.md` B20 (a); the earlier form with an extra S_ε^{−1/2}
+  counted S_ε twice).
 
-  Here Z_g − 1 is a pure pole in ε, order by order in a_s. Equivalently, every order-j QCD
+  Here Z_g − 1 is S_ε times a pure pole in ε, order by order in a_s. Every order-j QCD
   counterterm is S_ε^j times a pure pole near ε = 0 (`msbarFactor`, `IsPurePoleNear`,
   `MSbarScheme.Valid.ct_msbar`; local form decided 2026-12-02, `NOTES/blockers.md` B9).
 - **PDF renormalization.** The kernel Z_{ab}(z; a_s(μ_f), ε) = Σ_j a_s(μ_f)^j Z^{(j)}_{ab}(z, ε) is

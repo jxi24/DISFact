@@ -11,8 +11,9 @@ kept in one place so that `disGraphValue` [G.34], `quarkSelfEnergy` [G.34a], `pd
 [G.36], `partonicDISValue` [G.37] and `partonicPDFValue` [G.38] use the same conventions
 (`NOTES/questions.md` Q3, Q4, Q8, Q-D6, Q17):
 
-* the bare coupling `g₀ = μ^ε S_ε^{−1/2} Z_g g(μ)` (Q3, Collins): each `g_s²` of a loop or of an
-  emission carries `μ^{2ε}/S_ε` ([H.1]); at one loop `Z_g = 1`;
+* the bare coupling `g₀ = μ^ε Z_g g(μ)` (Q3, amended 2026-12-03, B20 (a)): each `g_s²` of a loop
+  or of an emission carries `μ^{2ε}` ([H.1]); at one loop `Z_g = 1`; the MS-bar factor `S_ε` sits
+  in the counterterms and `Z^{(j)}` (Q8, H2);
 * `∫ dᵈl/(2π)ᵈ` per loop (Q4), with the coupling factor `(g_s/4π)²` stripped off (Q-D6): the
   measure contributes `(4π)²/(2π)^{4−2ε}` per loop ([H.2]);
 * the transverse dimension `d − 2 = 2 − 2ε` in which `D` acts ([H.3], decision B11);
@@ -26,11 +27,12 @@ namespace FR
 
 open Complex
 
-/-- **[H.1] Bare-coupling factor per `g_s²`** (`NOTES/questions.md` Q3, Q8): with
-`g₀ = μ^ε S_ε^{−1/2} Z_g g(μ)` and `Z_g = 1 + O(a_s)`, a one-loop `g₀²` is `g²(μ) μ^{2ε}/S_ε`.
-Counterterm vertices (field renormalization) carry no such factor. -/
+/-- **[H.1] Bare-coupling factor per `g_s²`** (`NOTES/questions.md` Q3, amended 2026-12-03,
+`NOTES/blockers.md` B20 (a)): with `g₀ = μ^ε Z_g g(μ)` and `Z_g = 1 + O(a_s)`, a one-loop `g₀²`
+is `g²(μ) μ^{2ε}`. (Old: `μ^{2ε}/S_ε`, from `g₀ = μ^ε S_ε^{−1/2} Z_g g`; with the `S_ε^j` × pole
+counterterms of Q8 that counted `S_ε` twice.) Counterterm vertices carry no such factor. -/
 noncomputable def couplingSqFactor (μ : ℝ) (ε : ℂ) : ℂ :=
-  (μ : ℂ) ^ (2 * ε) / msbarFactor ε
+  (μ : ℂ) ^ (2 * ε)
 
 /-- **[H.2] Loop-measure factor** `(4π)²/(2π)^{4−2ε}`: one `∫ dᵈl/(2π)ᵈ` (Q4) at `d = 4 − 2ε`,
 for the coefficient of `(g_s/4π)²` (decision Q-D6, 2026-12-02). -/

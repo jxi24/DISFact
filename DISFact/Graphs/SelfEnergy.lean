@@ -207,7 +207,7 @@ theorem Gamma_two' : Gamma (2 : ℂ) = 1 := by
 
 /-- **[G.34a.3a] The prefactor `A(ε)` of the self-energy loop:**
 `Σ_loop = ξ A(ε) Γ(ε)` with
-`A(ε) = −π (μ^{2ε}/S_ε) (4π)²/(2π)^{4−2ε} C_F (2 − 2ε) π^{1−ε} (−p²)^{−ε} Γ(1−ε)Γ(2−ε)/Γ(3−2ε)`. -/
+`A(ε) = −π μ^{2ε} (4π)²/(2π)^{4−2ε} C_F (2 − 2ε) π^{1−ε} (−p²)^{−ε} Γ(1−ε)Γ(2−ε)/Γ(3−2ε)`. -/
 noncomputable def seA (μ p2 : ℝ) (ε : ℂ) : ℂ :=
   -(Real.pi : ℂ) * FR.couplingSqFactor μ ε * FR.loopFactor ε * FR.CF * FR.transverseDim ε *
     ((Real.pi : ℂ) ^ (1 - ε) * ((-p2 : ℝ) : ℂ) ^ (-ε) *
@@ -229,23 +229,13 @@ theorem quarkSelfEnergy_radialDimReg (th : QCDTheory) (ct : CounterTerms th.nf) 
 /-- **[G.34a.3b]** `A` is analytic at `ε = 0` (for `μ > 0`, `p² < 0`). -/
 theorem analyticAt_seA {μ p2 : ℝ} (hμ : 0 < μ) (hp : p2 < 0) : AnalyticAt ℂ (seA μ p2) 0 := by
   have hpi : (Real.pi : ℂ) ∈ slitPlane := ofReal_mem_slitPlane.2 Real.pi_pos
-  have h4pi : (4 * Real.pi : ℂ) ∈ slitPlane := by
-    have : (4 * Real.pi : ℂ) = ((4 * Real.pi : ℝ) : ℂ) := by push_cast; ring
-    rw [this]; exact ofReal_mem_slitPlane.2 (by positivity)
   have h2pi : (2 * Real.pi : ℂ) ∈ slitPlane := by
     have : (2 * Real.pi : ℂ) = ((2 * Real.pi : ℝ) : ℂ) := by push_cast; ring
     rw [this]; exact ofReal_mem_slitPlane.2 (by positivity)
   have hμs : (μ : ℂ) ∈ slitPlane := ofReal_mem_slitPlane.2 hμ
   have hps : ((-p2 : ℝ) : ℂ) ∈ slitPlane := ofReal_mem_slitPlane.2 (by linarith)
-  have hS : AnalyticAt ℂ msbarFactor 0 := by
-    have e : msbarFactor = fun ε : ℂ => (4 * Real.pi : ℂ) ^ ε * (Gamma (1 - ε))⁻¹ := by
-      funext ε; simp [msbarFactor, div_eq_mul_inv]
-    rw [e]
-    exact (analyticAt_const.cpow analyticAt_id h4pi).mul
-      ((differentiable_one_div_Gamma.analyticAt _).comp (by fun_prop))
-  have hS0 : msbarFactor 0 ≠ 0 := by simp [msbarFactor]
   have hc : AnalyticAt ℂ (fun ε => FR.couplingSqFactor μ ε) 0 :=
-    (analyticAt_const.cpow (by fun_prop) hμs).div hS hS0
+    analyticAt_const.cpow (by fun_prop) hμs
   have hl : AnalyticAt ℂ FR.loopFactor 0 := by
     refine analyticAt_const.div (analyticAt_const.cpow (by fun_prop) h2pi) ?_
     exact (cpow_ne_zero_iff_of_exponent_ne_zero (by norm_num)).2
@@ -272,8 +262,7 @@ theorem seA_zero (μ p2 : ℝ) : seA μ p2 0 = -FR.CF := by
     rw [show (3 : ℂ) = 2 + 1 by norm_num, Gamma_add_one _ (by norm_num), Gamma_two']; norm_num
   simp only [seA, FR.couplingSqFactor, FR.loopFactor, FR.transverseDim, mul_zero, cpow_zero,
     sub_zero, neg_zero, cpow_one, Gamma_one, Gamma_two', hG3]
-  have hS : msbarFactor 0 = 1 := by simp [msbarFactor]
-  rw [hS, show (4 : ℂ) = ((4 : ℕ) : ℂ) by norm_num, cpow_natCast]
+  rw [show (4 : ℂ) = ((4 : ℕ) : ℂ) by norm_num, cpow_natCast]
   field_simp
   ring
 

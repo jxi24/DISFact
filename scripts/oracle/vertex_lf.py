@@ -8,12 +8,12 @@ Light-front evaluation (order l- -> l_T -> l+, decision (a) 2026-12-02):
   * l- by residues: close in the upper half plane on the (k-l)^2 pole (only pole there for 0<l+<k+);
   * l_T in n = d - 2 dimensions by the closed form of the radial products;
   * l+ = x k+ by Beta functions (the eps-continued endpoint integral, H.E2).
-Coupling: coefficient of a_s = (g_s/4pi)^2 with g0^2 = g^2 mu^{2eps}/S_eps (Q3, helpers H.1, H.2).
+Coupling: coefficient of a_s = (g_s/4pi)^2 with g0^2 = g^2 mu^{2eps} (Q3 amended, B20 (a); H.1, H.2).
 
 Prints the x-integrand after the transverse integral (the integrand used in the Lean library) and
 checks the result against the textbook massless form factor
-  F = -C_F Gamma(1-eps) (mu^2/Q^2)^eps Gamma(1+eps)Gamma(1-eps)^2/Gamma(1-2eps) (2/eps^2+3/eps+8+O(eps))
-(Ellis-Stirling-Webber (4.?) with (4pi)^eps/S_eps = Gamma(1-eps)).
+  F = -C_F (4pi mu^2/Q^2)^eps Gamma(1+eps)Gamma(1-eps)^2/Gamma(1-2eps) (2/eps^2+3/eps+8+O(eps))
+(Ellis-Stirling-Webber).
 """
 import sympy as sp
 from dirac_d import trace, dot, d
@@ -77,10 +77,10 @@ Pp = sp.Poly(P, x)
 J = pref * sum(c * sp.gamma(m[0] - eps) * sp.gamma(1 - eps) / sp.gamma(m[0] + 1 - 2 * eps)
                for m, c in Pp.terms())
 Seps = (4 * sp.pi) ** eps / sp.gamma(1 - eps)
-F = 2 * sp.pi * (4 * sp.pi) ** 2 * mu2 ** eps / Seps * CF * (2 * sp.pi) ** (-dd) * sp.I * J
+F = 2 * sp.pi * (4 * sp.pi) ** 2 * mu2 ** eps * CF * (2 * sp.pi) ** (-dd) * sp.I * J
 # the residue carries 2 pi i; F/a_s = -i g^2... see docstring: overall factor 2pi * i * (-i) = 2 pi
 F = sp.simplify(F / sp.I)
-Ftext = -CF * sp.gamma(1 - eps) * (mu2 / Q2) ** eps * sp.gamma(1 + eps) * sp.gamma(1 - eps) ** 2 \
+Ftext = -CF * (4 * sp.pi) ** eps * (mu2 / Q2) ** eps * sp.gamma(1 + eps) * sp.gamma(1 - eps) ** 2 \
     / sp.gamma(1 - 2 * eps) * (2 / eps ** 2 + 3 / eps + 8)
 vals = {CF: sp.Rational(4, 3), mu2: 1, Q2: 1}
 ser = sp.series((F - Ftext).subs(vals), eps, 0, 1).removeO()

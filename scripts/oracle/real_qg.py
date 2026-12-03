@@ -30,7 +30,7 @@ CF = sp.Rational(4, 3)
 dd = 4 - 2 * eps
 n = dd - 2
 Seps = (4 * sp.pi) ** eps / sp.gamma(1 - eps)
-g02 = (4 * sp.pi) ** 2 / Seps   # times a_s
+g02 = (4 * sp.pi) ** 2           # times a_s mu^{2eps} (Q3 amended, B20 (a))
 
 # --- traces ---------------------------------------------------------------------------
 P = {'K': 1, 'l': -1}        # final quark p' = K - l
@@ -136,7 +136,7 @@ def F2_over_z_moment(N):
 
 
 # virtual: 2 F_V delta(1-z)  -> moment 2 F_V
-FV = -CF * sp.gamma(1 - eps) ** 3 * sp.gamma(1 + eps) / sp.gamma(1 - 2 * eps) \
+FV = -CF * (4 * sp.pi) ** eps * sp.gamma(1 - eps) ** 2 * sp.gamma(1 + eps) / sp.gamma(1 - 2 * eps) \
     * (2 - eps + 2 * eps ** 2) / (eps ** 2 * (1 - 2 * eps))
 
 zeta2 = sp.pi ** 2 / 6
@@ -180,7 +180,6 @@ for N in (2, 3):
     diff = complex(res['S_eps x pole (Q8)'] - tb)
     expect = complex(sp.N((sp.log(4 * sp.pi) - sp.EulerGamma) * PN, 25))
     print(f'      (Q8 reading) - textbook = {diff.real:.15f};  (ln 4pi - gamma_E) P(N) = {expect.real:.15f}')
-    ok = ok and abs(complex(res['pure pole'] - tb)) < 1e-12 and abs(diff - expect) < 1e-12
+    ok = ok and abs(diff) < 1e-12   # Q3 amended (B20 (a)): S_eps x pole reproduces the textbook
 print('real-emission oracle', 'passed' if ok else 'FAILED')
-print('(pure-pole subtraction reproduces the textbook C2q; the Q3+Q8 combination differs by '
-      '(ln 4pi - gamma_E) P_qq, see NOTES/blockers.md B20)')
+print('(B20 (a): with g0 = mu^eps Z_g g and Z^(1) = S_eps x pole, C2q^(1) equals the textbook)')

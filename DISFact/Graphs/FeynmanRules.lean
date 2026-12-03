@@ -201,7 +201,7 @@ Feynman gauge); `∫ dᵈl/(2π)ᵈ`; `γ^μ a̸ γ_μ = −(d − 2) a̸` (Q2);
 * **Order of integration** (decision (a), 2026-12-02): `l⁻` by residues ([G.34a.d1]), `l_T` by `D`,
   then `l⁺ = x p⁺` over `(0, 1)` as the `ε`-continued endpoint integral `DR.endpointDR` (E2(b)).
   This gives `Σ_V = −π g₀² C_F (d − 2)(2π)^{−d} ∫₀¹ dx (1 − x) D[(l_T² + x(1−x)(−p²))^{−1}]`.
-* **Coupling** (Q3): `g₀² = (4π)² (g_s/4π)² μ^{2ε}/S_ε` ([H.1], [H.2]).
+* **Coupling** (Q3, amended 2026-12-03, B20 (a)): `g₀² = (4π)² (g_s/4π)² μ^{2ε}` ([H.1], [H.2]).
 * **Counterterm** (`NOTES/questions.md` Q-H1, decided by the project lead, 2026-12-03): `ctQuark f 1` is the vertex of
   `δ₂ ψ̄ i∂̸ ψ` with `δ₂ = ct (ctQuark f 1)`, Feynman rule `+i δ₂ p̸`, so it adds `−δ₂ p̸` to `Σ`
   ([H.5] `FR.ctQuarkSigma`).

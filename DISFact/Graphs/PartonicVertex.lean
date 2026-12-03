@@ -238,12 +238,12 @@ theorem endpointDR_vertexXIntegrand_closed {Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (
   ring
 
 /-- **[H.7] One-loop normalization identity:**
-`2π · (4π)²/(2π)^{4−2ε} · μ^{2ε}/S_ε · π^{1−ε} = 2 Γ(1 − ε) μ^{2ε}` (the `(4π)^ε` of `S_ε`, the
-`(2π)^{−d}` of the measure and the `π^{1−ε}` of the transverse integral combine). Requires
-`S_ε ≠ 0`, i.e. `Γ(1 − ε) ≠ 0`. -/
-theorem oneLoop_norm (μ : ℝ) {ε : ℂ} (hG : Gamma (1 - ε) ≠ 0) :
+`2π · (4π)²/(2π)^{4−2ε} · μ^{2ε} · π^{1−ε} = 2 (4π)^ε μ^{2ε}` (the `(2π)^{−d}` of the measure
+and the `π^{1−ε}` of the transverse integral combine; coupling of Q3 as amended 2026-12-03,
+B20 (a)). -/
+theorem oneLoop_norm (μ : ℝ) (ε : ℂ) :
     2 * (Real.pi : ℂ) * FR.loopFactor ε * FR.couplingSqFactor μ ε * (Real.pi : ℂ) ^ (1 - ε) =
-      2 * Gamma (1 - ε) * (μ : ℂ) ^ (2 * ε) := by
+      2 * (4 * Real.pi : ℂ) ^ ε * (μ : ℂ) ^ (2 * ε) := by
   have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_pos.ne'
   have h2 : (2 : ℂ) ≠ 0 := two_ne_zero
   have hA : (2 : ℂ) ^ ε ≠ 0 := cpow_ne_zero_iff.mpr (Or.inl h2)
@@ -262,13 +262,13 @@ theorem oneLoop_norm (μ : ℝ) {ε : ℂ} (hG : Gamma (1 - ε) ≠ 0) :
     rw [cpow_sub _ _ (mul_ne_zero h2 hπ), cpow_ofNat, cpow_ofNat_mul, e2π]
   have hp : (Real.pi : ℂ) ^ (1 - ε) = (Real.pi : ℂ) / (Real.pi : ℂ) ^ ε := by
     rw [cpow_sub _ _ hπ, cpow_one]
-  simp only [FR.loopFactor, FR.couplingSqFactor, msbarFactor]
+  simp only [FR.loopFactor, FR.couplingSqFactor]
   rw [hd, hp, e4π]
   field_simp
   ring
 
 /-- **[G.37.V6] One-loop vertex form factor** `F_V` in phase C, coefficient of `a_s = (g_s/4π)²`:
-`F_V = 2π · (4π)²/(2π)^{4−2ε} · μ^{2ε}/S_ε · C_F · ∫₀¹ dx (x-integrand [G.37.V2])`. The `2π`
+`F_V = 2π · (4π)²/(2π)^{4−2ε} · μ^{2ε} · C_F · ∫₀¹ dx (x-integrand [G.37.V2])`. The `2π`
 is `(−i) × 2πi` from `Λ^ρ = −i g₀² C_F …` and the `l⁻` residue; `k⁺` cancels against
 `dl⁺ = k⁺ dx`. The one-loop vertex graph left of the cut contributes `F_V` times the Born graph
 (and its mirror image `F_V^*`, here real, right of the cut). -/
@@ -278,18 +278,18 @@ noncomputable def vertexFormFactor (D : DimReg) (μ Q2 : ℝ) (ε : ℂ) : ℂ :
 
 /-- **[G.37.V7] The phase-C one-loop vertex form factor in closed form** (`D = radialDimReg`,
 `Q² > 0`, `0 < ‖ε‖ < 1/2`):
-`F_V = −C_F μ^{2ε}(Q²)^{−ε} Γ(1−ε)³Γ(1+ε)/Γ(1−2ε) · (2 − ε + 2ε²)/(ε²(1 − 2ε))`,
-i.e. `−C_F (μ²/Q²)^ε Γ(1−ε) Γ(1+ε)Γ(1−ε)²/Γ(1−2ε) (2/ε² + 3/ε + 8 + O(ε))`: the textbook massless
-quark form factor (MS-bar coupling normalization of Q3, `(4π)^ε/S_ε = Γ(1 − ε)`). -/
+`F_V = −C_F (4π)^ε μ^{2ε}(Q²)^{−ε} Γ(1−ε)²Γ(1+ε)/Γ(1−2ε) · (2 − ε + 2ε²)/(ε²(1 − 2ε))`,
+i.e. `−C_F (4πμ²/Q²)^ε Γ(1+ε)Γ(1−ε)²/Γ(1−2ε) (2/ε² + 3/ε + 8 + O(ε))`: the textbook massless
+quark form factor (Ellis–Stirling–Webber; coupling of Q3 as amended 2026-12-03, B20 (a)). -/
 theorem vertexFormFactor_radialDimReg (μ : ℝ) {Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (h0 : ε ≠ 0)
     (h1 : ‖ε‖ < 1 / 2) :
     vertexFormFactor radialDimReg μ Q2 ε =
-      -(FR.CF * (μ : ℂ) ^ (2 * ε) * (Q2 : ℂ) ^ (-ε) *
-        (Gamma (1 - ε) ^ 3 * Gamma (1 + ε) / Gamma (1 - 2 * ε)) *
+      -(FR.CF * (4 * Real.pi : ℂ) ^ ε * (μ : ℂ) ^ (2 * ε) * (Q2 : ℂ) ^ (-ε) *
+        (Gamma (1 - ε) ^ 2 * Gamma (1 + ε) / Gamma (1 - 2 * ε)) *
         ((2 - ε + 2 * ε ^ 2) / (ε ^ 2 * (1 - 2 * ε)))) := by
   have hre : ε.re < 1 / 2 := (re_le_norm ε).trans_lt h1
   have hG1 : Gamma (1 - ε) ≠ 0 := Gamma_ne_zero_of_re_pos (by simp; linarith)
-  have hn := oneLoop_norm μ hG1
+  have hn := oneLoop_norm μ ε
   rw [vertexFormFactor, endpointDR_vertexXIntegrand_closed hQ h0 h1]
   have e : 2 * (Real.pi : ℂ) * FR.loopFactor ε * FR.couplingSqFactor μ ε * FR.CF *
       -((Real.pi : ℂ) ^ (1 - ε) * Gamma ε * (Q2 : ℂ) ^ (-ε) *
