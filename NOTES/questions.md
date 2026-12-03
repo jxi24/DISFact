@@ -181,6 +181,11 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 
 ## Open from Agent M, B12 report (2026-12-03; `NOTES/report-agent-M-B12.md`)
 
+- **Q-G3 — `k⁻` of target-leg loops with no `δ⁺`. DECIDED (project lead, 2026-12-03, relayed by
+  the orchestrator): approved.** In graphs whose target blob has more than two legs, a target-leg
+  loop can have no cut `δ⁺` left to fix its minus component, and `T.amp` is not analytic in `k⁻`
+  (H3). Its `k⁻` integral is a Lebesgue integral inside `disIntegrand` [G.35]
+  (`NOTES/design-graph-values.md` §2(c)). (`GE.termEval`, G.35)
 - **Q-M1 — renormalization of the EM current (B16). DECIDED (lead 2026-12-03): F1**, a
   `ctCurrent f j` vertex kind (preparing for massive quarks and off-shell legs). The
   one-loop Ward identity [W.1] follows once H1 includes the finiteness of the off-shell quark

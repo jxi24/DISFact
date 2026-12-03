@@ -62,8 +62,8 @@ of three ways:
 - **(c) a target-leg loop with no `δ⁺` left** (multi-leg blobs, e.g. the 4-leg K-gluon graphs at
   gPower 2): `T.amp` is not analytic in `k⁻` (H3), so the `k⁻` integral cannot be done by
   residues. **Proposal:** do it by Lebesgue inside the integrand,
-  `disIntegrand(k⁺, k_T) := ∫ dk⁻ (…)`. This follows from the approved [G.31], but it is a
-  convention, so it is **for the lead** (question Q-G3).
+  `disIntegrand(k⁺, k_T) := ∫ dk⁻ (…)`. **DECIDED (project lead, 2026-12-03, relayed): Q-G3
+  approved.**
 
 ## 3. Option (iii) subtractions
 
@@ -95,7 +95,7 @@ contribute `0`.
   `ω · (external k_T)`. The square root is analytic on the rectangle because `Re z ≥ a > 0`.
 
 ## 5. Questions and coordination
-- **Q-G3** (§2(c)): the `k⁻` of target-leg loops with no `δ⁺` is integrated inside the integrand.
+- **Q-G3** (§2(c)): decided 2026-12-03. The `k⁻` of target-leg loops with no `δ⁺` is integrated by Lebesgue inside the integrand.
 - **B18:** who owns `GraphExpr` and `MomentumRouting`, and their final shape. G.35, G.34 and G.36
   are written as `eval`/`evalD` of `disExpr` as soon as that is decided.
 - **Shared helpers with H** (propagators, vertex factors, numerator traces): proposed file
