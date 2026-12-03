@@ -26,11 +26,13 @@ noncomputable def regionTermValue (ren : MSbarScheme th D) (T : TargetSubgraph t
   sorry
 
 /-- **[R.15] (TODO) Split of the structure function at one loop.** For `k ≤ 2` (decision Q-D6,
-2026-12-02) the structure function at `g_s` power `k` is the 4-dimensional integral of the
-remainders against the cut measure (decision Q-D1, 2026-12-02) plus the `ε → 0` limit of the
-dim-reg subtraction terms. (The PDF counterterms in the region terms cancel in the sum over the
-regions of each graph, and the remainder is a 4-dimensional integrand; beyond one loop see
-`NOTES/blockers.md` B1.) -/
+2026-12-02) the structure function at `g_s` power `k` is the integral of the remainders over the
+light-front loop variables `(k⁺, k_T)` ([G.31]) against the cut measure `cutMeasure Γ = volume`
+([G.31a]; decision Q-D1, 2026-12-02, and `NOTES/design-lightfront.md` §1–§2), with each loop's
+`k⁻` integral already done (by residues, [G.35b], or by the cut `δ⁺`, [LF.10]), plus the `ε → 0`
+limit of the dim-reg subtraction terms. (The PDF counterterms in the region terms cancel in the sum
+over the regions of each graph, and the remainder is an unregulated, `d = 4` integrand; beyond one
+loop see `NOTES/blockers.md` B1.) -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T) {k : ℕ} (hk : k ≤ 2)
