@@ -30,9 +30,17 @@ expected).
 | A.1 | `DISFact.coeff` | `DISFact/Assembly/Coefficient.lean` | def | TODO-def | TODO-def. Coefficient function |
 | A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) |
-| P4.d1.1 | `DISFact.regionPdfCt` | `DISFact/Assembly/Factorize.lean` | def | TODO-def | TODO-def. MS-bar PDF counterterm of a region term |
+| P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/Factorize.lean` | def | def | Parton of a field label |
+| P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
+| P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |
+| P4.d1.d6 | `DISFact.CoeffFn.scale` | `DISFact/Assembly/Factorize.lean` | def | def | Scaled kernel |
+| P4.d1.d7 | `DISFact.pdfCtTerm` | `DISFact/Assembly/Factorize.lean` | def | def | MS-bar PDF counterterm of one term |
+| P4.d1.d8 | `DISFact.pdfCtMap` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm map |
+| P4.d1.d9 | `DISFact.regionTermExprRen` | `DISFact/Assembly/Factorize.lean` | def | def | Region term with the renormalizing approximator |
+| P4.d1.1 | `DISFact.regionPdfCt` | `DISFact/Assembly/Factorize.lean` | def | def | MS-bar PDF counterterm of a region term |
 | P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of a subtraction term |
 | P4.d1.d2 | `DISFact.regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of the remainder |
+| P4.d1.4 | `DISFact.regionTermValue_eq_ren` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.d1.2 | `DISFact.sum_regionPdfCt_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The PDF counterterms cancel over the regions of a graph |
 | P4.d1.3 | `DISFact.sum_regionTermValue_add_remainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One-loop subtraction identity, per graph |
 | RG.11.d1 | `DISFact.GE.MomSub.comp` | `DISFact/Regions/Approximator.lean` | def | def | Composition of momentum substitutions |
@@ -42,6 +50,7 @@ expected).
 | RG.11.d4 | `DISFact.hardSub` | `DISFact/Regions/Approximator.lean` | def | def | Hard-part substitution |
 | RG.11.d5 | `DISFact.momProj` | `DISFact/Regions/Approximator.lean` | def | def | Momentum projection of one term |
 | RG.11.d6 | `DISFact.kGluons` | `DISFact/Regions/Approximator.lean` | def | def | K-gluons of one term |
+| RG.11.d9 | `DISFact.pairOf` | `DISFact/Regions/Approximator.lean` | def | def | Collinear pair projection of `A` |
 | RG.11.d7 | `DISFact.partonProj` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Parton projections of one term |
 | RG.11.d8 | `DISFact.approxTerm` | `DISFact/Regions/Approximator.lean` | def | def | Approximation of one term |
 | RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | def | Approximator |

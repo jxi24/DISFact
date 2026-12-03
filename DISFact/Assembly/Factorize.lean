@@ -16,18 +16,68 @@ open Filter Set Topology MeasureTheory Asymptotics
 
 variable {th : QCDTheory} {D : DimReg}
 
-/-- **[P4.d1.1] TODO-def. MS-bar PDF counterterm of a region term** at the factorization scale
-`μf` (Collins (2011) §10.1.4: the approximator includes the renormalization of the collinear
-factor). With `C_R` the region term built with `approx` [RG.13.d1] and `C_R^ren` the one built
-with the renormalizing approximator `T_R + K_R`, where `K_R` replaces, term by term, the collinear
-subgraph `A(R)` by `Z^{(j)}_{ab}(ε)` (`ren.Z`, re-expanded from `a_s(μf)` to `a_s(μr)` with
-`ren.couplingPow`) convolved with the tree-level `A_b` (interface N5, [GE.11c]), this is
-`evalD D (C_R − C_R^ren) ε`. It is `0` when `A(R)` has no QCD vertex (tree-level `A`). Needs the
-[GE.11c] kernel to be `CoeffFn`-valued with the tree parton `b` (asked of Agent G,
-2026-12-03). -/
+/-- **[P4.d1.d3] Parton of a field label** (quark and antiquark keep their flavor; every other
+species is mapped to the gluon). -/
+def partonOfField {nf : ℕ} : FieldKind nf → Parton nf
+  | .quark f => .quark f
+  | .antiquark f => .antiquark f
+  | _ => .gluon
+
+/-- **[P4.d1.d4] Parton entering `H` from `A`**: the species at the `A` end of a quark or
+antiquark attachment on the left of the cut, if there is one, else the gluon (field label read at
+the `A` end, convention to be matched with [GE.14], asked of Agent G on PR #14). -/
+noncomputable def partonIn (Γ : CutGraph th.nf) (A : Finset (Fin Γ.g.nV)) : Parton th.nf :=
+  open Classical in
+  match ((Γ.attachments A true).filter fun h => CutGraph.isQuarkLike (Γ.g.field h)).toList with
+  | h :: _ => partonOfField (Γ.g.field h)
+  | [] => .gluon
+
+/-- **[P4.d1.d5] Order of the collinear subgraph** in powers of `a_s`: half the `g_s` power of its
+vertices. -/
+def collinearOrder (Γ : CutGraph th.nf) (A : Finset (Fin Γ.g.nV)) : ℕ :=
+  (∑ v ∈ A, (Γ.g.kind v).gPower) / 2
+
+/-- **[P4.d1.d6] Scaled kernel** `c · Z` of a coefficient function. -/
+def CoeffFn.scale (c : ℂ) (Z : CoeffFn) : CoeffFn :=
+  ⟨c * Z.delta, fun z => c * Z.plus z, fun z => c * Z.reg z⟩
+
+/-- **[P4.d1.d7] MS-bar PDF counterterm of one term** for the collinear vertex set `A` at the
+factorization scale `μf` (Collins (2011) §10.1.4; [H2.d4] `pdfRenEps`): for `A` of order
+`m = collinearOrder A ≥ 1`, the sum over partons `b` of the term with `A` replaced by
+`[a_s(μf)^m]_{a_s(μr)^m} · Z^{(m)}_{ab}(ε)` convolved with the tree-level `A_b` ([GE.11c]); `a` is
+the parton entering `H` [P4.d1.d4]. `0` if `A` has no QCD vertex. The lower-order pieces
+`0 < j < m` of `pdfRenEps` do not occur at one loop (`m ≤ 1`). -/
+noncomputable def pdfCtTerm (ren : MSbarScheme th D) (Γ : CutGraph th.nf)
+    (A : Finset (Fin Γ.g.nV)) (μr μf : ℝ) (t : GE.Term Γ) : GE.GraphExpr Γ :=
+  if collinearOrder Γ A = 0 then 0 else
+    ∑ b : Parton th.nf, Finsupp.single
+      { t with pdfCt := some ⟨A, b, fun ε => CoeffFn.scale
+          (ren.couplingPow (collinearOrder Γ A) (collinearOrder Γ A) ε (μf / μr))
+          (ren.Z (collinearOrder Γ A) (partonIn Γ A) b ε)⟩ } 1
+
+/-- **[P4.d1.d8] PDF-counterterm map** `K_R` of region `R`: the linear extension of
+[P4.d1.d7] for `A(R)`. -/
+noncomputable def pdfCtMap (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
+    (μr μf : ℝ) : GE.GraphExpr Γ →ₗ[ℂ] GE.GraphExpr Γ :=
+  Finsupp.linearCombination ℂ (pdfCtTerm ren Γ R.A μr μf)
+
+/-- **[P4.d1.d9] Region term with the renormalizing approximator** `T_R + K_R` (Collins (2011)
+§10.1.4: "we define the approximator to include such renormalization"):
+`C_R^ren Γ = (T_R + K_R)(Γ − ∑_{R'<R} C_{R'}^ren Γ)`. -/
+noncomputable def regionTermExprRen (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) : GE.GraphExpr Γ :=
+  Subtraction.subtractionTerm
+    (fun R' => (approx T Γ R' x Q + pdfCtMap ren Γ R' μr μf).toAddMonoidHom)
+    (GE.disExpr th ren.ct T Γ i x Q μr) R
+
+/-- **[P4.d1.1] MS-bar PDF counterterm of a region term** at the factorization scale `μf`
+(Collins (2011) §10.1.4: the approximator includes the renormalization of the collinear factor):
+`evalD D (C_R − C_R^ren) ε`, with `C_R` built with `approx` [RG.13.d1] and `C_R^ren` with the
+renormalizing approximator `T_R + K_R` [P4.d1.d9]. So `regionTermValue = evalD D C_R^ren`. -/
 noncomputable def regionPdfCt (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) : ℂ :=
-  sorry
+  GE.evalD D (regionTermExpr th ren.ct T Γ i x Q μr R -
+    regionTermExprRen ren T Γ i x Q μr μf R) ε
 
 /-- **[P4.d1] Dim-reg value of a subtraction term.** The value at `d = 4 − 2ε` of
 `C_R Γ` integrated with the dim-reg functional `D`, with the approximator including the MS-bar
@@ -42,7 +92,8 @@ the PDF counterterms cancel in the sum over the regions of each graph.
 
 **Body** (decision of the project lead, 2026-12-03, B18 option S1): the dim-reg evaluation
 [GE.17] of the region term's graph expression [RG.13.d1], minus the PDF counterterm
-[P4.d1.1]. The identity above is [P4.d1.3]. -/
+[P4.d1.1]; equivalently the dim-reg value of the region term built with the renormalizing
+approximator ([P4.d1.4]). The identity above is [P4.d1.3]. -/
 noncomputable def regionTermValue (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) : ℂ :=
   GE.evalD D (regionTermExpr th ren.ct T Γ i x Q μr R) ε -
@@ -54,8 +105,18 @@ noncomputable def regionRemainderValue (ren : MSbarScheme th D) (T : TargetSubgr
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) : ℂ :=
   GE.evalD D (regionRemainderExpr th ren.ct T Γ i x Q μr) ε
 
+/-- **[P4.d1.4]** The region value is the dim-reg value of the region term built with the
+renormalizing approximator. -/
+theorem regionTermValue_eq_ren (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) :
+    regionTermValue ren T Γ i x Q μr μf R ε =
+      GE.evalD D (regionTermExprRen ren T Γ i x Q μr μf R) ε := by
+  simp [regionTermValue, regionPdfCt, map_sub]
+
 /-- **[P4.d1.2] (TODO) The PDF counterterms cancel over the regions of a graph** (P4.d1
-docstring; Collins §10.1.4). Needs the content of [GE.15] and of [P4.d1.1]. -/
+docstring; Collins §10.1.4): `∑_R evalD (C_R − C_R^ren) = 0`. Needs the content of [GE.15]
+(the approximator acts as the identity, after evaluation, on the hard part of a counterterm term
+that is already approximated). -/
 theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
     ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by

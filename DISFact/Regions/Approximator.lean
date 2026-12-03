@@ -93,12 +93,30 @@ noncomputable def kGluons {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.
             CutGraph.isQuarkLike (Γ.g.field h') then .kGluon
       else t.gnum h }
 
-/-- **[RG.11.d7] TODO-def. Parton projections of one term** (Q13; conventions pending,
-`NOTES/questions.md` Q-I4, Q-I5): the spinor projection of the quark or antiquark entering `H`
-from `A` on each side of the cut (Collins's `(γ⁻/2) tr(γ⁺ A/2)`, written `γ⁺γ⁻/4` in Q13), and
-the projection of the physically polarized gluon entering `H` on a side with no quark. Needs the
-answer to Q-I4 (trace form or half-projectors) and Q-I5, and possibly a pair insertion in
-[GE.12] (Agent G's API). -/
+/-- **[RG.11.d9] Collinear pair projection of `A`** ([GE.11d]; decisions Q-I4, Q-I5): on the
+`H` ends of the attachments of the parton entering `H`:
+* `quark hL hR` if each side of the cut has a quark or antiquark attachment (unique by
+  [RG.5] `attach_one_quark`), `hL` on the left, `hR` on the right;
+* `gluon hL hR` if each side has exactly one attachment, a gluon (the physically polarized gluon);
+* `none` otherwise: a side with no quark and several gluons is not covered (one physical gluon
+  and K-gluons, which one is physical is open, `NOTES/questions.md` Q-I8). -/
+noncomputable def pairOf (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) : Option (GE.PairProj Γ) :=
+  open Classical in
+  let q := fun s => ((Γ.attachments A s).filter fun h => CutGraph.isQuarkLike (Γ.g.field h)).toList
+  match q true, q false with
+  | [hl], [hr] => some (.quark (Γ.g.pair hl) (Γ.g.pair hr))
+  | _, _ =>
+    match (Γ.attachments A true).toList, (Γ.attachments A false).toList with
+    | [hl], [hr] => if Γ.g.field hl = .gluon ∧ Γ.g.field hr = .gluon then
+        some (.gluon (Γ.g.pair hl) (Γ.g.pair hr)) else none
+    | _, _ => none
+
+/-- **[RG.11.d7] TODO-def. Parton projections of one term** (Q13; decisions of the project lead,
+2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark; Q-I5: the transverse
+projection over `d − 2` dimensions for the physical gluon): add the pair projection [RG.11.d9]
+of `A` to the term's pair projections. Waits for [GE.12] `Term.pairProj` to hold several
+projections: the recursion applies `T_H` to `C_c Γ`, whose terms already carry the projection at
+the `A_c` attachments, and both must be kept (asked of Agent G on PR #14, 2026-12-03). -/
 noncomputable def partonProj {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
     GE.Term Γ :=
   sorry

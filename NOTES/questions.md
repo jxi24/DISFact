@@ -251,3 +251,9 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   uses the on-shell value `k_T²/(2k⁺)` ([LF.7]) for every line of `A(R)`, cut or virtual, instead
   of a residue value (which depends on the term). It has the same collinear scaling. For the lead
   to confirm. (`regionScale`)
+- **Q-I8 — several gluons entering `H` on a side with no quark. OPEN (lead).** The region
+  condition allows a side of the cut with no quark attachment and several gluon attachments
+  (e.g. a gluon target with an extra `A⁺` gluon). Then one gluon is physically polarized
+  (transverse projection, Q-I5) and the others are K-gluons. Which one is physical: a sum over the
+  choices, or a rule? For now [RG.11.d9] `pairOf` gives no projection and [RG.11.d6] `kGluons`
+  makes no K-gluon on such a side. (`pairOf`, `kGluons`)
