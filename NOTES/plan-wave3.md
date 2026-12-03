@@ -30,6 +30,19 @@ G O1), then J2, L, M and G checkpoint 2.
   - regions: RG.11 `approx`, RG.12 `regionScale`, P4.d1 `regionTermValue`;
   - other: H2.d5 `couplingPow`, A.1 `coeff`.
 
+## Decision during the wave
+- **B18 (Agent I, PR #11), decided by the project lead on 2026-12-03: S1, owned by G.**
+  - G adds:
+    - `GraphExpr Γ`: factorized Feynman-rule terms, before contraction and before the `k⁻`
+      integrals;
+    - `eval : GraphExpr Γ →ₗ Integrand Γ` and `evalD : GraphExpr Γ →ₗ (ℂ → ℂ)`;
+    - `MomentumRouting`.
+  - G.35 is `eval disExpr` and G.34 is `evalD disExpr` plus the ct graphs.
+  - I retypes RG.11 to `approx : GraphExpr Γ →ₗ GraphExpr Γ`.
+  - The RG.13–15b bodies become `eval (… approx disExpr)`.
+  - P4.d1 is `evalD(C_R)` minus the PDF-ct term.
+  - H4, H5, RG.15c and P3 are unchanged.
+
 ## Phase C scope (unchanged)
 - On-shell collinear massless target partons, `k = (ξP⁺, 0, 0_T)`, all transverse integrals at
   `r = 0`, Feynman gauge, massless quarks.
