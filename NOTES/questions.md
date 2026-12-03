@@ -281,3 +281,116 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   `SM_NLO/` so the generator can be rerun on it?
 - **Q-N3 — Ghost propagator. DECIDED (project lead, 2026-12-03): approved, `i δ^{ab}/(p² + i0)`.** Q4 fixes `L_gh = −c̄ ∂^μ D_μ c` but no ghost propagator; the model
   layer uses the one it implies, `i δ^{ab}/(p² + i0)` ([N.P3]). Confirm.
+
+- **Q-B19 — real target: final-state singularity inside the target-leg integral (B19). DECIDED
+  (lead 2026-12-03): option (A), a Hölder-continuity clause in H3.** Supersedes the earlier
+  "move to phase T". Collins §11.2.1: pointwise-in-`x` factorization holds only for smooth targets;
+  the general statement is for locally averaged structure functions. The pointwise P5.1 already
+  needs this implicitly, since `conv` [R.8] takes `∫ C.plus z (f(x/z)/z − f(x))`, which needs
+  `f` Hölder at `x`. New field `CollinearScaling.holder` with [H3.d1] `decayWeight`,
+  [H3.d2] `collinearDist` and [H3.d3] `InteriorConserving`. The witness `gaussTarget` satisfies it
+  with `α = 1` ([H3.1.c1]–[H3.1.c7], proved), so H3.1 still holds. Numerical check: CT14nnlo,
+  CT18NNLO, NNPDF3.0 (100 replicas) and NNPDF3.1 (central member only) on the raw LHAPDF grid knots,
+  `0.05 ≤ x ≤ 0.85`, `Q ≈ 10` and `100` GeV. No jumps or kinks at grid resolution; a finite grid
+  cannot decide Hölder continuity, but fitted PDFs are real-analytic on `0 < x < 1` by
+  construction. REVISIT: option (B), Collins's locally averaged statement on the uncut amplitude,
+  as a later corollary for non-smooth targets and `x → 1`. (H3, G.34, G.35, H5)
+
+- **Q-H3-decay — condition 4 of H3, the decay variable. DECIDED (lead 2026-12-03): option (b);
+  REVISIT.** The old bound `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` forces every PDF of an
+  H3 target to stay bounded as `ξ → 0` and suppresses on-shell wee partons
+  (`k⁻ = k_T²/(2k⁺)` large). It is replaced by decay in the leg virtuality and `k_T`, with an
+  integrable growth at small `k⁺`: one `η ∈ (0, 1]` per target, and for every `N` a `C` with
+  `∏ⱼ |kⱼ⁺/P⁺|^{1−η} |amp| ≤ C ∏ⱼ (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}`. The `|k⁺|^{1−η}` factor
+  multiplies the left side, so nothing is forced at `k⁺ = 0`. Consequence for the Hölder clause
+  (B19): its interior [H3.d3] now also keeps each leg at `|kⱼ⁺| ≥ δP⁺`, since the amplitude may
+  be singular at `kⱼ⁺ = 0` (smoothness may fail at the boundaries: lead, 2026-12-03). `gaussTarget`
+  satisfies the new form with `η = 1` ([H3.1.c8]–[H3.1.c10]). REVISIT: each leg's `k⁻` integral
+  now gives a `1/|k⁺|`, so the multi-leg (K-gluon) analysis must control `k⁺ → 0`; this sits with
+  the B15 REVISIT item on the eikonal pole at `k₂⁺ = 0`. Question for Soper (Q11). (H3, H4, H5)
+
+- **Q-H3-colour — H3: the target is a colour singlet. DECIDED (lead 2026-12-03); implementation
+  after PR #15 (SU(3) model layer).** `amp` is invariant under every global `U ∈ SU(3)` acting on all
+  its colour indices at once, leg `j` in the representation fixed by its species: **3** (quark),
+  **3̄** (antiquark), adjoint (gluon, ghost, antighost), trivial (eikonal). This is global colour
+  invariance only. No Ward identities are imposed on `T`: gauge invariance of the results is kept
+  as a **check**, not an input (lead). Convention: which of quark/antiquark carries **3** vs **3̄**
+  is fixed by requiring every vertex of the model layer to be an invariant tensor
+  (`q̄qg ∝ Tᵃ`, `ggg ∝ f^{abc}`), proved as a consistency lemma. Hard vertices use the
+  **all-outgoing** convention (the UFO standard; lead 2026-12-03). The witness `gaussTarget` must
+  then carry an invariant colour factor (`δ_{c₁c₂}` on the `q q̄` leg pair, zero on other leg
+  lists), so that H3.1 stays proved. (H3, H3.1, G.29)
+
+- **Q-UFO — orientation of the UFO vertex rules. DECIDED (lead 2026-12-03): all-outgoing; VERIFIED
+  (lead, 2026-12-03).** The model layer (Agent N, PR #15) reads the MadGraph 3.6.0 `models/sm` UFO.
+  - **Particles are outgoing.** UFO paper (Degrande et al. 2012, arXiv:1108.2040), Table 4: "By
+    convention, all particles are considered outgoing." UFO 2.0 (arXiv:2304.09883, the Vertex class) also says
+    "The list of particles outgoing from the vertex".
+  - **Spinor slots.** `FFV1 = Gamma(3,2,1) = (γ^{μ₃})_{s₂ s₁}`. The first spinor index contracts
+    with `ψ̄`, so particle 2 (`q`) is the `ψ̄` end: the quark **leaves** the vertex there.
+  - **Momenta are outgoing too.** UFO 2.0's Table 2 calls `P(μ, N)` the "incoming momentum". But
+    MadGraph's own SM vertices are gauge invariant only with `P(μ, N)` flowing **out** of the vertex,
+    given `q̄qg = +i G γ^μ Tᵃ` (`GC_11`) and `ggg = −G f(1,2,3) VVV1` (`GC_10`). This is checked by the
+    tree-level Ward identity for `q q̄ → g g`, `scripts/oracle/ufo_ward_qqgg.py`:
+    `k₁·M·ε₂ ≈ 3·10⁻¹⁷` for outgoing `P`, `0.11` for incoming `P`.
+  - **The colour reading is tied to the momentum direction:** quarks in **3** with `Tᵃ` in
+    fermion-line order (`ψ̄ Tᵃ ψ`) and outgoing momenta, or quarks in **3̄** (`Tᵀ`) with incoming
+    momenta. The script checks both (`--transpose`). The colour-singlet rule (Q-H3-colour) uses
+    the first: quark legs in **3**.
+  - **Consequence for the code.** With G's half-edge convention (`field h` = species leaving
+    `vtx h`, `vertexMom h` flowing out of `vtx h`):
+    - slots match half-edges by **equal species**;
+    - `p i = +vertexMom h`.
+
+    The committed `Rules.lean` (agent-n-model, 0efa607) uses `p i = −vertexMom h`, which flips the
+    sign of `ggg` and of the ghost vertex relative to `q̄qg`. One-loop DIS hides this: no graph has a
+    single `ggg` or ghost vertex, and in the gluon self-energy the sign squares away. It would be
+    visible beyond.
+  - **Check required in PR #15:** a Ward-identity test of the generated rules (this script, or a
+    Lean lemma), as well as the colour-invariance lemma. Colour invariance is checked vertex by
+    vertex, so it cannot see this relative sign. (G.6, N.R*, GE.14)
+
+- **Q-G29 — orientation and normalization of `T.amp`. DECIDED (lead 2026-12-03), as proposed by
+  Agent H (Q-G5 Born check).**
+  - `T.amp` is unamputated (Q-G4).
+  - For legs `[(.quark f, true), (.antiquark f, false)]` the `(i c, j c')` entry is
+    `Φ_{ic,jc'}(k) = ∫ d⁴z e^{ik·z} ⟨P|ψ̄_{jc'}(0) ψ_{ic}(z)|P⟩`, with row `i` the quark leaving `T`
+    on the left.
+  - Then `f_q(ξ) = ∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) Σ_c tr[(γ⁺/2) Φ_{·c,·c}]`, which is Collins (6.31).
+  - Recorded in the G.29 docstring; type unchanged. (G.29, G.36, GE.14)
+
+
+## Joint non-vacuity (project lead, 2026-12-03)
+
+- **Q-H1-order — order bound on H1 finiteness. DECIDED (lead 2026-12-03): bound by order.**
+  `FiniteFor T K` asks for finite `ε → 0` limits of `disSum T k` and `pdfRenEps T k` only for
+  `k ≤ K` (the self-energy clause is unchanged). [P5.1] assumes `FiniteFor T 2`. [P5.F] and [P5]
+  assume `∀ K, FiniteFor T K`, which is the old hypothesis. The old form made the one-loop theorem
+  assume finiteness at every order, i.e. all-order renormalizability, so its joint non-vacuity
+  could not be shown here. (H1.fin, P5.1, P5.F, P5, R.13, P4, R.15, W.1, W.1b)
+- **Q-H3-witness — witness target for the joint non-vacuity statement [P5.V]. DECIDED (lead
+  2026-12-03): quark-only Gaussian.**
+  - `gaussQuarkTarget nf f` is nonzero only on the leg pair `[(.quark f, true), (.antiquark f, false)]`.
+  - There its amplitude is `(γ⁻)_{ij} δ_{cc'} exp(−(|k⁻| + |k_T|²))` on the H3 support (`P⁺ = m = 1`).
+    This is the leading-twist Dirac structure and the colour singlet, so it will also satisfy the
+    colour-singlet clause of H3 once that is added (Q-H3-colour).
+  - Gluon-leg graphs vanish identically, so only the handbag and its one-loop corrections contribute.
+  - Proved: H3 [H3.1.e]; tree-level quark density `Σ_c tr[(γ⁺/2) Φ] = 6` at `k = (½, 0, 0)` [H3.1.f].
+  - The H2 witness is `MSbarScheme.oneLoop c P` (valid for every pole coefficient [H2.v14]). The
+    QCD values of `c` and `P` follow from finiteness and uniqueness [R.4], not from H2.
+  - Open: the finiteness, H4 and H5 clauses of [P5.V] need [G.34]–[G.36] and [A.1].
+- **Q-P5V-F0 — nontrivial conclusion in [P5.V]. DECIDED (lead 2026-12-03): accepted.** P5.V also
+  asks for `F ren T 0 i x Q μr ≠ 0` at some admissible point, so the conclusion of P5.1 is not
+  `0 − 0 = O(…)`.
+- **Q-H1-just — justification of H1 finiteness. DECIDED (lead 2026-12-03).**
+  - Keep finiteness as a hypothesis: all orders in P5.F and P5, `K = 2` in P5.1.
+  - Cite as justification, in [H1.fin], [P5] and the blueprint:
+    - UV: all-order renormalizability ('t Hooft 1971; 't Hooft–Veltman 1972; BRS 1976;
+      Breitenlohner–Maison 1977);
+    - IR poles of the DIS sum: KLN (Kinoshita 1962; Lee–Nauenberg 1964);
+    - PDF operator renormalization: Collins–Soper 1982.
+  - These results are not formalized and cannot discharge the hypothesis in Lean.
+  - A hypothesis "renormalizable at all orders" would cover only off-shell Green functions. Bridging
+    it to `FiniteFor` needs the KLN sum over cuts and the PDF operator results, and it must not
+    quantify over every H3 target (B10).
+  - For [P5.V], `FiniteFor T 2` is to be proved for the witness by direct one-loop calculation.

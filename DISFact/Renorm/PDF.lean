@@ -34,8 +34,8 @@ noncomputable def F (ren : MSbarScheme th D) (T : TargetSubgraph th.nf) (k : ℕ
 /-- **[R.13] (TODO) Renormalized PDFs have the convolution form `Z ⊗ f`:** under H2 the
 regulated renormalized PDF converges to `pdf`. -/
 theorem tendsto_pdfRenEps (ren : MSbarScheme th D) (hren : ren.Valid)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T) (k : ℕ)
-    (a : Parton th.nf)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) {K : ℕ} (hfin : ren.FiniteFor T K)
+    {k : ℕ} (hk : k ≤ K) (a : Parton th.nf)
     {μf μr ξ : ℝ} (hξ₀ : 0 < ξ) (hξ₁ : ξ ≤ 1) (hμf : 0 < μf) (hμr : 0 < μr) :
     Tendsto (fun ε => ren.pdfRenEps T k a μf μr ε ξ) (𝓝[≠] 0)
       (𝓝 (pdf ren T k a μf μr ξ)) := by sorry

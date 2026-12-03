@@ -9,8 +9,8 @@ An `MSbarScheme` supplies the UV counterterm coefficients of QCD (one per counte
 and order) and the PDF renormalization kernels `Z^{(j)}_{ab}(ε)`. `MSbarScheme.Valid` is the
 content of H2 (counterterms are MS-bar pure poles; `Z` is a pure-pole convolution kernel with
 `Z^{(0)} = δ`). The finiteness half of H1 (sums of graphs with counterterms have a finite limit
-as `ε → 0`) is `MSbarScheme.FiniteFor T`, assumed per target (decision of the project lead,
-2026-12-02, B10). Because pure-pole counterterms that make everything finite are unique ([R.4]),
+as `ε → 0`) is `MSbarScheme.FiniteFor T K` (through order `K`), assumed per target (decision of
+the project lead, 2026-12-02, B10). Because pure-pole counterterms that make everything finite are unique ([R.4]),
 `Valid` together with finiteness pins the counterterms down.
 -/
 
@@ -87,21 +87,42 @@ structure Valid : Prop where
     (∀ z, IsPurePoleNear fun ε => (ren.Z j a b ε).plus z / msbarFactor ε ^ j) ∧
     (∀ z, IsPurePoleNear fun ε => (ren.Z j a b ε).reg z / msbarFactor ε ^ j)
 
-/-- **[H1.fin] Finiteness after renormalization, for one target** (the finiteness half of
-**[H1]**): for every `g_s` power `k`, the DIS graph sum with UV counterterms and the renormalized
-PDF have finite limits as `ε → 0`. Stated per target and assumed for each target in the main
-theorems (decision of the project lead, 2026-12-02, B10). It used to be part of `Valid`,
-quantified over every H3 target, so a single pathological target made H2 false for every scheme.
+/-- **[H1.fin] Finiteness after renormalization, for one target, through order `K`** (the
+finiteness half of **[H1]**): for every `g_s` power `k ≤ K`, the DIS graph sum with UV
+counterterms and the renormalized PDF have finite limits as `ε → 0`. Stated per target and
+assumed for each target in the main theorems (decision of the project lead, 2026-12-02, B10). It
+used to be part of `Valid`, quantified over every H3 target, so a single pathological target made
+H2 false for every scheme.
+
+Bounded by the order `K` (decision of the project lead, 2026-12-03, Q-H1-order): the one-loop
+theorem [P5.1] assumes `FiniteFor T 2`, the all-order theorems [P5.F], [P5] assume it for every
+`K`. The earlier form (every `k`) made P5.1 assume all-order finiteness, i.e. all-order
+renormalizability, so its joint non-vacuity [P5.V] could not be shown in this project.
+
+Why it is a reasonable assumption (decision of the project lead, 2026-12-03, Q-H1-just). These
+results justify the hypothesis; none of them is formalized, and none discharges it in Lean.
+* UV, all orders: perturbative renormalizability of non-abelian gauge theories in dimensional
+  regularization: 't Hooft, Nucl. Phys. B33 (1971) 173; 't Hooft and Veltman, Nucl. Phys. B44
+  (1972) 189 and B50 (1972) 318. Rigorous treatments: Becchi, Rouet and Stora, Ann. Phys. 98
+  (1976) 287 (BRST); Breitenlohner and Maison, Commun. Math. Phys. 52 (1977) 11, 39, 55
+  (dimensional renormalization). These cover `se_finite` and the UV poles of `dis_finite`.
+* IR, `dis_finite`: the soft and final-state collinear poles cancel in the sum over final-state
+  cuts at fixed order, the Kinoshita–Lee–Nauenberg theorem: Kinoshita, J. Math. Phys. 3 (1962)
+  650; Lee and Nauenberg, Phys. Rev. 133 (1964) B1549 (Collins 2011, Sec. 4.4 for the
+  sum-over-cuts argument, Sec. 12.5.3 for its scope). The initial-state collinear region lies in
+  the target, whose amplitude obeys H3.
+* `pdf_finite`: UV renormalization of the light-ray quark and gluon operators with their Wilson
+  lines, Collins and Soper, Nucl. Phys. B194 (1982) 445; Collins 2011, Ch. 10.
 
 `se_finite` (decision of the project lead, 2026-12-03, B16): the one-loop renormalized off-shell
 quark self-energy [G.34a] is finite. It is target independent; it pins the one-loop quark field
 counterterm, which the DIS and PDF sums of a fixed target do not (they see only one combination of
 the field and current counterterms, `NOTES/blockers.md` B16), and so gives the one-loop Ward
 identity [W.1]. -/
-structure FiniteFor (T : TargetSubgraph th.nf) : Prop where
-  dis_finite : ∀ k i (x Q μr : ℝ), 0 < x → x < 1 → 0 < Q → 0 < μr →
+structure FiniteFor (T : TargetSubgraph th.nf) (K : ℕ) : Prop where
+  dis_finite : ∀ k, k ≤ K → ∀ i (x Q μr : ℝ), 0 < x → x < 1 → 0 < Q → 0 < μr →
     ∃ L, Tendsto (ren.disSum T k i x Q μr) (𝓝[≠] 0) (𝓝 L)
-  pdf_finite : ∀ k a (μf μr ξ : ℝ), 0 < ξ → ξ ≤ 1 → 0 < μf → 0 < μr →
+  pdf_finite : ∀ k, k ≤ K → ∀ a (μf μr ξ : ℝ), 0 < ξ → ξ ≤ 1 → 0 < μf → 0 < μr →
     ∃ L, Tendsto (fun ε => ren.pdfRenEps T k a μf μr ε ξ) (𝓝[≠] 0) (𝓝 L)
   se_finite : ∀ (f : Fin th.nf) (p2 μr : ℝ), p2 < 0 → 0 < μr →
     ∃ L, Tendsto (fun ε => quarkSelfEnergy th D ren.ct f p2 μr ε) (𝓝[≠] 0) (𝓝 L)
