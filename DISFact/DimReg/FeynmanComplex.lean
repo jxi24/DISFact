@@ -1,10 +1,14 @@
 import DISFact.DimReg.RadialProduct
 
 /-!
-# Chapter 2 — Dimensional regularization: two-factor Feynman formula with complex masses (P0.FP)
+# Chapter 2 — Dimensional regularization: Feynman parametrization with complex masses (P0.FP)
 
-[P0.FP.2] for complex `A, B` with `Re A, Re B > 0`, by the identity theorem in `A` and then in `B`
-from the real case.
+[P0.FP.7]: the two-factor formula [P0.FP.2] for complex `A, B` with `Re A, Re B > 0`, by the
+identity theorem in `A` and then in `B` from the real case. [P0.FP.8]: the `n + 1`-factor formula
+[P0.FP.1] for complex `Aᵢ` with `Re Aᵢ > 0`, by the same induction.
+
+A common half plane other than `Re > 0` (for example E1 masses with `Im μ < 0`, where `ρ² + μ` can
+have negative real part) is not covered: rotating the masses changes principal branches.
 -/
 
 namespace DISFact.DR
@@ -169,5 +173,150 @@ theorem feynman_two_powC {A B : ℂ} (hA : 0 < A.re) (hB : 0 < B.re) {a b : ℂ}
   have := hB' (show 0 < B.re from hB)
   simp only at this
   rw [← hcg, this]
+
+/-! ### `n + 1` factors with complex masses -/
+
+/-- **[P0.FP.8d1] Feynman-parameter integrand with complex masses**
+`∏ xᵢ^{bᵢ−1} (Σ xᵢ Aᵢ)^{−Σb}`. -/
+noncomputable def feynIntegrandC {n : ℕ} (A : Fin (n + 1) → ℂ) (b : Fin (n + 1) → ℂ)
+    (x : Fin (n + 1) → ℝ) : ℂ :=
+  feynWeight b x * (∑ i, (x i : ℂ) * A i) ^ (-(∑ i, b i))
+
+/-- **[P0.FP.8d2]** Merging the last two complex masses: `(A₀, …, t A_n + (1 − t) A_{n+1})`. -/
+noncomputable def mergeLastAC (n : ℕ) (A : Fin (n + 2) → ℂ) (t : ℝ) : Fin (n + 1) → ℂ :=
+  Fin.snoc (fun k : Fin n => A k.castSucc.castSucc)
+    ((t : ℂ) * A (Fin.last n).castSucc + (1 - (t : ℂ)) * A (Fin.last (n + 1)))
+
+/-- **[P0.FP.8a]** For `Re Aᵢ > 0` and `Re bᵢ > 0` the complex-mass integrand is integrable on
+the simplex. -/
+theorem integrable_feynIntegrandC {n : ℕ} {A : Fin (n + 1) → ℂ} {b : Fin (n + 1) → ℂ}
+    (hA : ∀ i, 0 < (A i).re) (hb : ∀ i, 0 < (b i).re) :
+    Integrable (feynIntegrandC A b) (simplexMeasure n) := by
+  obtain ⟨i₀, -, hi₀⟩ := Finset.exists_min_image Finset.univ (fun i => (A i).re)
+    ⟨0, Finset.mem_univ _⟩
+  set m := (A i₀).re
+  have hm : 0 < m := hA i₀
+  set B := ∑ i, b i
+  have hBre : 0 ≤ B.re := by
+    simp only [B, re_sum]; exact Finset.sum_nonneg fun i _ => (hb i).le
+  refine ((integrable_feynWeight hb).norm.mul_const
+    (m ^ (-B.re) * Real.exp (Real.pi * |B.im|))).mono' ?_ ?_
+  · refine Measurable.aestronglyMeasurable ?_
+    unfold feynIntegrandC feynWeight
+    fun_prop
+  · filter_upwards [ae_simplexMeasure n] with x hx
+    have hS : m ≤ (∑ i, (x i : ℂ) * A i).re := by
+      rw [re_sum]
+      calc m = ∑ i, x i * m := by rw [← Finset.sum_mul, hx.2, one_mul]
+        _ ≤ ∑ i, ((x i : ℂ) * A i).re := Finset.sum_le_sum fun i _ => by
+            rw [re_ofReal_mul]
+            exact mul_le_mul_of_nonneg_left (hi₀ i (Finset.mem_univ _)) (hx.1 i).le
+    rw [feynIntegrandC, norm_mul]
+    refine mul_le_mul_of_nonneg_left ((norm_cpow_neg_le _ _).trans ?_) (norm_nonneg _)
+    refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
+    exact Real.rpow_le_rpow_of_nonpos hm (hS.trans (re_le_norm _)) (by linarith)
+
+/-- **[P0.FP.8b]** `Σ xᵢ Aᵢ` after splitting equals `Σ yⱼ A′ⱼ` with merged complex masses. -/
+theorem sum_split_mulC (n : ℕ) (A : Fin (n + 2) → ℂ) (y : Fin (n + 1) → ℝ) (t : ℝ) :
+    ∑ i, (simplexSplit n y t i : ℂ) * A i = ∑ j, (y j : ℂ) * mergeLastAC n A t j := by
+  rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc,
+    Fin.sum_univ_castSucc (f := fun j => (y j : ℂ) * _)]
+  simp only [simplexSplit_castSucc_castSucc, simplexSplit_last_castSucc, simplexSplit_last,
+    mergeLastAC, Fin.snoc_castSucc, Fin.snoc_last]
+  push_cast
+  ring
+
+/-- **[P0.FP.8c]** The product of propagators with merged complex masses. -/
+theorem prod_mergeLastAC_cpow (n : ℕ) (A : Fin (n + 2) → ℂ) (b : Fin (n + 2) → ℂ) (t : ℝ) :
+    ∏ j, (mergeLastAC n A t j) ^ (-mergeLast n b j) =
+      (∏ k : Fin n, (A k.castSucc.castSucc) ^ (-b k.castSucc.castSucc)) *
+        ((t : ℂ) * A (Fin.last n).castSucc + (1 - (t : ℂ)) * A (Fin.last (n + 1))) ^
+          (-(b (Fin.last n).castSucc + b (Fin.last (n + 1)))) := by
+  rw [Fin.prod_univ_castSucc]
+  simp only [mergeLastAC, mergeLast, Fin.snoc_castSucc, Fin.snoc_last]
+
+/-- **[P0.FP.8] General Feynman parametrization with complex masses** (`n + 1` factors). For
+`Re Aᵢ > 0` and `Re bᵢ > 0`:
+`∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢ Aᵢ)^{−Σb} = ∏Γ(bᵢ)/Γ(Σb) · ∏ Aᵢ^{−bᵢ}` (principal branches).
+Same induction as [P0.FP.1], with [P0.FP.7] for the merge step. -/
+theorem integral_feynIntegrandC (n : ℕ) {A : Fin (n + 1) → ℂ} {b : Fin (n + 1) → ℂ}
+    (hA : ∀ i, 0 < (A i).re) (hb : ∀ i, 0 < (b i).re) :
+    ∫ x, feynIntegrandC A b x ∂simplexMeasure n =
+      (∏ i, Gamma (b i)) / Gamma (∑ i, b i) * ∏ i, (A i) ^ (-b i) := by
+  induction n with
+  | zero =>
+    simp only [simplexMeasure]
+    rw [integral_dirac]
+    simp only [feynIntegrandC, feynWeight, Nat.reduceAdd, Finset.univ_unique, Fin.default_eq_zero,
+      Fin.isValue, ofReal_one, one_cpow, Finset.prod_const_one, one_mul, Finset.sum_singleton,
+      Finset.prod_singleton]
+    rw [div_self (Gamma_ne_zero_of_re_pos (hb 0)), one_mul]
+  | succ n ih =>
+    rw [integral_simplexMeasure_succ n (integrable_feynIntegrandC hA hb)]
+    set c := b (Fin.last n).castSucc
+    set d := b (Fin.last (n + 1))
+    have hb' : ∀ j, 0 < (mergeLast n b j).re := by
+      intro j
+      refine Fin.lastCases ?_ (fun k => ?_) j
+      · simp only [mergeLast, Fin.snoc_last, add_re]
+        linarith [hb (Fin.last n).castSucc, hb (Fin.last (n + 1))]
+      · simp only [mergeLast, Fin.snoc_castSucc]; exact hb _
+    have hA' : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ j, 0 < (mergeLastAC n A t j).re := by
+      intro t ⟨h0, h1⟩ j
+      refine Fin.lastCases ?_ (fun k => ?_) j
+      · simp only [mergeLastAC, Fin.snoc_last, add_re, re_ofReal_mul]
+        have e : ((1 - (t : ℂ)) * A (Fin.last (n + 1))).re =
+            (1 - t) * (A (Fin.last (n + 1))).re := by
+          rw [show (1 - (t : ℂ)) = ((1 - t : ℝ) : ℂ) by push_cast; ring, re_ofReal_mul]
+        rw [e]
+        nlinarith [hA (Fin.last n).castSucc, hA (Fin.last (n + 1))]
+      · simp only [mergeLastAC, Fin.snoc_castSucc]; exact hA _
+    set K := (∏ j, Gamma (mergeLast n b j)) / Gamma (∑ j, mergeLast n b j) *
+      ∏ k : Fin n, (A k.castSucc.castSucc) ^ (-b k.castSucc.castSucc)
+    have key : ∀ t ∈ Ioo (0 : ℝ) 1,
+        ∫ y, (y (Fin.last n) : ℂ) * feynIntegrandC A b (simplexSplit n y t) ∂simplexMeasure n =
+          K * feynTwoIntegrandC (A (Fin.last n).castSucc) (A (Fin.last (n + 1))) c d (c + d) t := by
+      intro t ht
+      have h := ih (hA' t ht) hb'
+      have e : ∫ y, (y (Fin.last n) : ℂ) * feynIntegrandC A b (simplexSplit n y t)
+            ∂simplexMeasure n =
+          ((t : ℂ) ^ (c - 1) * ((1 - t : ℝ) : ℂ) ^ (d - 1)) *
+            ∫ y, feynIntegrandC (mergeLastAC n A t) (mergeLast n b) y ∂simplexMeasure n := by
+        rw [← integral_const_mul]
+        refine integral_congr_ae ?_
+        filter_upwards [ae_simplexMeasure n] with y hy
+        simp only [feynIntegrandC]
+        rw [← mul_assoc, feyn_pointwise n b hy.1 ht, sum_split_mulC, sum_mergeLast]
+        ring
+      rw [e, h, prod_mergeLastAC_cpow, sum_mergeLast]
+      simp only [K, feynTwoIntegrandC, sum_mergeLast]
+      ring
+    rw [setIntegral_congr_fun measurableSet_Ioo key, integral_const_mul,
+      feynman_two_powC (hA _) (hA _) (hb _) (hb _)]
+    have hcd : Gamma (c + d) ≠ 0 := Gamma_ne_zero_of_re_pos (by
+      rw [add_re]; linarith [hb (Fin.last n).castSucc, hb (Fin.last (n + 1))])
+    simp only [K, sum_mergeLast]
+    rw [Fin.prod_univ_castSucc (f := fun j => Gamma (mergeLast n b j))]
+    simp only [mergeLast, Fin.snoc_castSucc, Fin.snoc_last]
+    rw [Fin.prod_univ_castSucc (f := fun i => Gamma (b i)),
+      Fin.prod_univ_castSucc (f := fun i => Gamma (b (Fin.castSucc i))),
+      Fin.prod_univ_castSucc (f := fun i => (A i) ^ (-b i)),
+      Fin.prod_univ_castSucc (f := fun i => (A (Fin.castSucc i)) ^ (-b (Fin.castSucc i)))]
+    have hcd' : Gamma (b (Fin.last n).castSucc + b (Fin.last (n + 1))) ≠ 0 := hcd
+    field_simp
+
+/-- **[P0.FP.8e] Standard form with complex masses.** For `Re Aᵢ > 0`, `Re bᵢ > 0`:
+`∏ Aᵢ^{−bᵢ} = Γ(Σb)/∏Γ(bᵢ) · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢ Aᵢ)^{−Σb}`. -/
+theorem feynman_simplexC (n : ℕ) {A : Fin (n + 1) → ℂ} {b : Fin (n + 1) → ℂ}
+    (hA : ∀ i, 0 < (A i).re) (hb : ∀ i, 0 < (b i).re) :
+    ∏ i, (A i) ^ (-b i) =
+      Gamma (∑ i, b i) / (∏ i, Gamma (b i)) * ∫ x, feynIntegrandC A b x ∂simplexMeasure n := by
+  have hB : Gamma (∑ i, b i) ≠ 0 := Gamma_ne_zero_of_re_pos (by
+    rw [re_sum]
+    exact Finset.sum_pos (fun i _ => hb i) Finset.univ_nonempty)
+  have hP : ∏ i, Gamma (b i) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun i _ => Gamma_ne_zero_of_re_pos (hb i)
+  rw [integral_feynIntegrandC n hA hb]
+  field_simp
 
 end DISFact.DR

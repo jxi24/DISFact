@@ -399,6 +399,13 @@ expected).
 | P0.FP.7g | `DISFact.DR.differentiableOn_feynTwo` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | Holomorphy of the two-factor integral in one mass |
 | P0.FP.7h | `DISFact.DR.differentiableOn_cpow_neg` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
 | P0.FP.7 | `DISFact.DR.feynman_two_powC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | Two-factor Feynman parametrization with complex masses |
+| P0.FP.8d1 | `DISFact.DR.feynIntegrandC` | `DISFact/DimReg/FeynmanComplex.lean` | def | def | Feynman-parameter integrand with complex masses |
+| P0.FP.8d2 | `DISFact.DR.mergeLastAC` | `DISFact/DimReg/FeynmanComplex.lean` | def | def |  |
+| P0.FP.8a | `DISFact.DR.integrable_feynIntegrandC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.8b | `DISFact.DR.sum_split_mulC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.8c | `DISFact.DR.prod_mergeLastAC_cpow` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
+| P0.FP.8 | `DISFact.DR.integral_feynIntegrandC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | General Feynman parametrization with complex masses |
+| P0.FP.8e | `DISFact.DR.feynman_simplexC` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved | Standard form with complex masses |
 | H1.d6 | `DISFact.DR.translate` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Translation |
 | H1.d7 | `DISFact.DR.rescale` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Rescaling |
 | H1 | `DISFact.DimReg.WilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | Wilson's axioms |
