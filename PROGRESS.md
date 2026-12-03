@@ -193,6 +193,60 @@ expected).
 | P0.13j | `DISFact.DR.radialDR_propagator_recursion` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
 | P0.13k | `DISFact.DR.radialDR_propagator_aux` | `DISFact/DimReg/Continuation.lean` | theorem | proved |  |
 | P0.13 | `DISFact.DR.radialDR_propagator` | `DISFact/DimReg/Continuation.lean` | theorem | proved | The continuation of the propagator class is the closed form |
+| P0.E2.c1 | `DISFact.DR.IRExpansion.clamp` | `DISFact/DimReg/Endpoint.lean` | def | def |  |
+| P0.E2.c2 | `DISFact.DR.continuousOn_clamp` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.c3 | `DISFact.DR.irPart_clamp` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.c4 | `DISFact.DR.irPart_sub_irPart` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.c5 | `DISFact.DR.irPart_eq_integral` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.c6 | `DISFact.DR.cpow_one_sub_one` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.c7 | `DISFact.DR.irPart_indep_Ioo` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.c8 | `DISFact.DR.irPart_sub_irPart_Ioo` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.c9 | `DISFact.DR.irPart_eq_integral_Ioo` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.d2 | `DISFact.DR.EndpointData` | `DISFact/DimReg/Endpoint.lean` | structure | def | Endpoint data at fixed `ε` |
+| P0.E2.b0 | `DISFact.DR.continuousOn_reflect` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.d3 | `DISFact.DR.endpointReg` | `DISFact/DimReg/Endpoint.lean` | def | def | Regulated endpoint integral at fixed `ε` |
+| P0.E2.b2 | `DISFact.DR.endpointReg_indep` | `DISFact/DimReg/Endpoint.lean` | theorem | proved | Independence of the expansions |
+| P0.E2.b3 | `DISFact.DR.endpointReg_indep_split` | `DISFact/DimReg/Endpoint.lean` | theorem | proved | Independence of the split point |
+| P0.E2.b4 | `DISFact.DR.endpointReg_eq_integral` | `DISFact/DimReg/Endpoint.lean` | theorem | proved | Agreement with the Lebesgue integral |
+| P0.E2.d4 | `DISFact.DR.endpointRegAny` | `DISFact/DimReg/Endpoint.lean` | def | def | Regulated endpoint integral of `g` on `(0, L)` |
+| P0.E2.b5 | `DISFact.DR.endpointRegAny_eq` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.h1 | `DISFact.DR.differentiableAt_setIntegral_of_holo` | `DISFact/DimReg/Endpoint.lean` | theorem | proved | Holomorphy of a parametric integral |
+| P0.E2.h2 | `DISFact.DR.analyticAt_setIntegral_of_holo` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.d5 | `DISFact.DR.evalTerms` | `DISFact/DimReg/Endpoint.lean` | def | def |  |
+| P0.E2.d6 | `DISFact.DR.EndpointExpansion` | `DISFact/DimReg/Endpoint.lean` | structure | def | Endpoint expansions of a family, uniform on an open set `V` of `ε` |
+| P0.E2.d7 | `DISFact.DR.EndpointFamily` | `DISFact/DimReg/Endpoint.lean` | structure | def | Admissible family for the `ε`-continued endpoint integral |
+| P0.E2.d8 | `DISFact.DR.EndpointFamily.poles` | `DISFact/DimReg/Endpoint.lean` | def | def |  |
+| P0.E2.d9 | `DISFact.DR.endpointDR` | `DISFact/DimReg/Endpoint.lean` | def | def | The `ε`-continued endpoint integral |
+| P0.E2.b1a | `DISFact.DR.isBigO_of_bound_Ioc` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.b1b | `DISFact.DR.EndpointExpansion.dataAt` | `DISFact/DimReg/Endpoint.lean` | def | def |  |
+| P0.E2.d10 | `DISFact.DR.endPiece` | `DISFact/DimReg/Endpoint.lean` | def | def |  |
+| P0.E2.b1c | `DISFact.DR.irPart_half_eq` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.b1 | `DISFact.DR.endpointDR_eq_endPiece` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.b6 | `DISFact.DR.endpointDR_eq_integral` | `DISFact/DimReg/Endpoint.lean` | theorem | proved | Agreement with the Lebesgue integral |
+| P0.E2.b7a | `DISFact.DR.differentiableOn_powerSum_evalTerms` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.b7b | `DISFact.DR.analyticAt_powerSumIntegral_evalTerms` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.b7 | `DISFact.DR.endPiece_analytic` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.b8a | `DISFact.DR.EndpointFamily.endPieces_analytic` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.b8b | `DISFact.DR.EndpointFamily.endpointDR_eventuallyEq` | `DISFact/DimReg/Endpoint.lean` | theorem | proved |  |
+| P0.E2.b8 | `DISFact.DR.EndpointFamily.analyticAt_endpointDR` | `DISFact/DimReg/Endpoint.lean` | theorem | proved | Analyticity off the poles |
+| P0.E2.b9 | `DISFact.DR.EndpointFamily.meromorphicOn_endpointDR` | `DISFact/DimReg/Endpoint.lean` | theorem | proved | Meromorphy |
+| P0.E2.b10 | `DISFact.DR.EndpointFamily.endpointDR_eq_of_eqOn` | `DISFact/DimReg/Endpoint.lean` | theorem | proved | Uniqueness of the continuation |
+| P0.E2.m0 | `DISFact.DR.betaModel` | `DISFact/DimReg/EndpointBeta.lean` | def | def | Model `l⁺` integrand |
+| P0.E2.m1 | `DISFact.DR.exp_sub_one_le_mul_exp` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m2 | `DISFact.DR.norm_one_sub_cpow_sub_one_le` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m3 | `DISFact.DR.model_remainder_bound` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m4 | `DISFact.DR.betaModel_lo` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m5 | `DISFact.DR.betaModel_hi` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m6 | `DISFact.DR.betaDomain` | `DISFact/DimReg/EndpointBeta.lean` | def | def |  |
+| P0.E2.m7 | `DISFact.DR.betaRadius` | `DISFact/DimReg/EndpointBeta.lean` | def | def |  |
+| P0.E2.m8 | `DISFact.DR.betaBall_bounds` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m9 | `DISFact.DR.betaExpansion` | `DISFact/DimReg/EndpointBeta.lean` | def | def | Uniform endpoint expansions of the model |
+| P0.E2.m10 | `DISFact.DR.isOpen_betaDomain` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m11 | `DISFact.DR.betaFamily` | `DISFact/DimReg/EndpointBeta.lean` | def | def | The model is an admissible family |
+| P0.E2.m12 | `DISFact.DR.not_mem_betaFamily_poles` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m13 | `DISFact.DR.betaModel_integral` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved | The model integral where it converges |
+| P0.E2.m14 | `DISFact.DR.continuousAt_betaValue` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
+| P0.E2.m | `DISFact.DR.endpointDR_betaModel` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved | Model check of E2(b) |
 | P0.F1a | `DISFact.DR.feynDen` | `DISFact/DimReg/FeynmanParam.lean` | def | def | Feynman-parameter denominator |
 | P0.F1b | `DISFact.DR.feynDen_re_pos` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1c | `DISFact.DR.feynDen_ne_zero` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
@@ -235,6 +289,12 @@ expected).
 | P0a.1 | `DISFact.DR.sphereArea_natCast` | `DISFact/DimReg/Radial.lean` | theorem | proved | Sphere area at integer dimension |
 | P0a.2 | `DISFact.DR.integral_fun_norm_eq` | `DISFact/DimReg/Radial.lean` | theorem | proved | Polar decomposition |
 | P0a.3 | `DISFact.DR.integral_propagator_euclidean` | `DISFact/DimReg/Radial.lean` | theorem | proved | The Euclidean propagator integral at integer dimension |
+| P0.E2.d1 | `DISFact.DR.sphereIntegral` | `DISFact/DimReg/Sphere.lean` | def | def | Sphere integral |
+| P0.E2.a0 | `DISFact.DR.sphere_pointwise` | `DISFact/DimReg/Sphere.lean` | theorem | proved |  |
+| P0.E2.a1 | `DISFact.DR.sphereArea_mul_radialIntegral` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Sphere integral as the density of the radial convention, at every `s` |
+| P0.E2.a2 | `DISFact.DR.integral_sphereIntegral` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Agreement with the Lebesgue integral at integer dimension |
+| P0.E2.a3 | `DISFact.DR.analyticAt_sphereIntegral` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Analyticity in `s` |
+| P0.E2.a4 | `DISFact.DR.sphereArea_mul_radialDRAny` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Compatibility with the radial continuation |
 | H1.d1 | `DISFact.DRIntegrand` | `DISFact/DimReg/WilsonAxioms.lean` | abbrev | def | Integrand of one regulated integration |
 | H1.d2 | `DISFact.DimReg` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | A dimensional-regularization functional |
 | H1.d3 | `DISFact.DR.gaussian` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Gaussian |

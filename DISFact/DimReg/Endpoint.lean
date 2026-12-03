@@ -95,7 +95,7 @@ theorem irPart_eq_integral {f : ℝ → ℂ} (hf : ContinuousOn f (Ioi 0)) (E : 
   congr 1; funext r; ring
 
 /-- **[P0.E2.c6]** `r^{1−1} = 1`. -/
-@[simp] theorem cpow_one_sub_one (r : ℝ) : (r : ℂ) ^ ((1 : ℂ) - 1) = 1 := by
+theorem cpow_one_sub_one (r : ℝ) : (r : ℂ) ^ ((1 : ℂ) - 1) = 1 := by
   rw [sub_self, cpow_zero]
 
 /-- **[P0.E2.c7]** [P0.5a] at `s = 1` for `f` continuous on `(0, L)` only. -/
@@ -364,18 +364,18 @@ structure EndpointFamily (f : ℂ → ℝ → ℂ) (L : ℝ) (U : Set ℂ) where
   /-- the neighbourhoods -/
   nbhd : ℂ → Set ℂ
   /-- they are open -/
-  nbhd_open : ∀ ε, IsOpen (nbhd ε)
+  nbhd_open : ∀ ε ∈ U, IsOpen (nbhd ε)
   /-- they contain their point -/
   mem_nbhd : ∀ ε ∈ U, ε ∈ nbhd ε
   /-- they lie in `U` -/
-  nbhd_sub : ∀ ε, nbhd ε ⊆ U
+  nbhd_sub : ∀ ε ∈ U, nbhd ε ⊆ U
   /-- the uniform expansions -/
-  exp : ∀ ε, EndpointExpansion f L (nbhd ε)
+  exp : ∀ ε ∈ U, EndpointExpansion f L (nbhd ε)
 
 /-- **[P0.E2.d8]** Candidate poles: `ε ∈ U` where an exponent of the expansion at `ε` is `−1`. -/
 def EndpointFamily.poles {f : ℂ → ℝ → ℂ} {L : ℝ} {U : Set ℂ} (F : EndpointFamily f L U) :
     Set ℂ :=
-  {ε | ε ∈ U ∧ ∃ t ∈ (F.exp ε).lo ++ (F.exp ε).hi, 1 + t.2 ε = 0}
+  {ε | ∃ h : ε ∈ U, ∃ t ∈ (F.exp ε h).lo ++ (F.exp ε h).hi, 1 + t.2 ε = 0}
 
 /-- **[P0.E2.d9] The `ε`-continued endpoint integral** `∫₀ᴸ f(ε, x) dx` (E2(b)): the regulated
 endpoint integral of `f ε` at each `ε`. It depends only on `f` and `L`. For an admissible family it
@@ -435,7 +435,7 @@ theorem endpointDR_eq_integral {f : ℂ → ℝ → ℂ} {L : ℝ} {U : Set ℂ}
     {ε : ℂ} (hε : ε ∈ U) (hint : IntervalIntegrable (f ε) volume 0 L) :
     endpointDR f L ε = ∫ x in (0 : ℝ)..L, f ε x := by
   have hL := F.L_pos
-  rw [endpointDR, endpointRegAny_eq ((F.exp ε).dataAt hL (F.mem_nbhd ε hε) (F.cont ε hε)),
+  rw [endpointDR, endpointRegAny_eq ((F.exp ε hε).dataAt hL (F.mem_nbhd ε hε) (F.cont ε hε)),
     endpointReg_eq_integral _ ⟨by linarith, by linarith⟩ hint]
 
 /-- **[P0.E2.b7a]** A power sum with holomorphic terms is holomorphic in `ε` (at fixed `x > 0`). -/
@@ -501,42 +501,42 @@ theorem endPiece_analytic {k : ℂ → ℝ → ℂ} {l : List ((ℂ → ℂ) × 
 the poles. -/
 theorem EndpointFamily.endPieces_analytic {f : ℂ → ℝ → ℂ} {L : ℝ} {U : Set ℂ}
     (F : EndpointFamily f L U) {ε₀ : ℂ} (hε₀ : ε₀ ∈ U) :
-    (MeromorphicAt (endPiece f (F.exp ε₀).lo L) ε₀ ∧
-      ((∀ t ∈ (F.exp ε₀).lo, 1 + t.2 ε₀ ≠ 0) →
-        AnalyticAt ℂ (endPiece f (F.exp ε₀).lo L) ε₀)) ∧
-    (MeromorphicAt (endPiece (fun ε y => f ε (L - y)) (F.exp ε₀).hi L) ε₀ ∧
-      ((∀ t ∈ (F.exp ε₀).hi, 1 + t.2 ε₀ ≠ 0) →
-        AnalyticAt ℂ (endPiece (fun ε y => f ε (L - y)) (F.exp ε₀).hi L) ε₀)) := by
+    (MeromorphicAt (endPiece f (F.exp ε₀ hε₀).lo L) ε₀ ∧
+      ((∀ t ∈ (F.exp ε₀ hε₀).lo, 1 + t.2 ε₀ ≠ 0) →
+        AnalyticAt ℂ (endPiece f (F.exp ε₀ hε₀).lo L) ε₀)) ∧
+    (MeromorphicAt (endPiece (fun ε y => f ε (L - y)) (F.exp ε₀ hε₀).hi L) ε₀ ∧
+      ((∀ t ∈ (F.exp ε₀ hε₀).hi, 1 + t.2 ε₀ ≠ 0) →
+        AnalyticAt ℂ (endPiece (fun ε y => f ε (L - y)) (F.exp ε₀ hε₀).hi L) ε₀)) := by
   have hL := F.L_pos
   set V := F.nbhd ε₀
-  set E := F.exp ε₀
+  set E := F.exp ε₀ hε₀
   have hsub : ∀ x ∈ Ioc 0 (L / 2), x ∈ Ioo 0 L := fun x hx => ⟨hx.1, by linarith [hx.2]⟩
   have hsub' : ∀ x ∈ Ioc 0 (L / 2), L - x ∈ Ioo 0 L := fun x hx =>
     ⟨by linarith [hx.2], by linarith [hx.1]⟩
-  refine ⟨endPiece_analytic hL (F.nbhd_open ε₀) E.lo_diff
-      (fun x hx => (F.holo x (hsub x hx)).mono (F.nbhd_sub ε₀))
-      (fun ε hε => (F.cont ε (F.nbhd_sub ε₀ hε)).mono hsub) E.order_gt E.lo_bound
+  refine ⟨endPiece_analytic hL (F.nbhd_open ε₀ hε₀) E.lo_diff
+      (fun x hx => (F.holo x (hsub x hx)).mono (F.nbhd_sub ε₀ hε₀))
+      (fun ε hε => (F.cont ε (F.nbhd_sub ε₀ hε₀ hε)).mono hsub) E.order_gt E.lo_bound
       (F.mem_nbhd ε₀ hε₀),
-    endPiece_analytic hL (F.nbhd_open ε₀) E.hi_diff
-      (fun x hx => (F.holo (L - x) (hsub' x hx)).mono (F.nbhd_sub ε₀))
-      (fun ε hε => (continuousOn_reflect (F.cont ε (F.nbhd_sub ε₀ hε))).mono hsub)
+    endPiece_analytic hL (F.nbhd_open ε₀ hε₀) E.hi_diff
+      (fun x hx => (F.holo (L - x) (hsub' x hx)).mono (F.nbhd_sub ε₀ hε₀))
+      (fun ε hε => (continuousOn_reflect (F.cont ε (F.nbhd_sub ε₀ hε₀ hε))).mono hsub)
       E.order_gt E.hi_bound (F.mem_nbhd ε₀ hε₀)⟩
 
 /-- **[P0.E2.b8b]** Near `ε₀ ∈ U`, `endpointDR` is the sum of the end pieces of the expansion
 at `ε₀`. -/
 theorem EndpointFamily.endpointDR_eventuallyEq {f : ℂ → ℝ → ℂ} {L : ℝ} {U : Set ℂ}
     (F : EndpointFamily f L U) {ε₀ : ℂ} (hε₀ : ε₀ ∈ U) :
-    endpointDR f L =ᶠ[𝓝 ε₀] fun ε => endPiece f (F.exp ε₀).lo L ε +
-      endPiece (fun ε y => f ε (L - y)) (F.exp ε₀).hi L ε := by
-  filter_upwards [(F.nbhd_open ε₀).mem_nhds (F.mem_nbhd ε₀ hε₀)] with ε hε
-  exact endpointDR_eq_endPiece F (F.exp ε₀) (F.nbhd_sub ε₀) hε
+    endpointDR f L =ᶠ[𝓝 ε₀] fun ε => endPiece f (F.exp ε₀ hε₀).lo L ε +
+      endPiece (fun ε y => f ε (L - y)) (F.exp ε₀ hε₀).hi L ε := by
+  filter_upwards [(F.nbhd_open ε₀ hε₀).mem_nhds (F.mem_nbhd ε₀ hε₀)] with ε hε
+  exact endpointDR_eq_endPiece F (F.exp ε₀ hε₀) (F.nbhd_sub ε₀ hε₀) hε
 
 /-- **[P0.E2.b8] Analyticity off the poles.** -/
 theorem EndpointFamily.analyticAt_endpointDR {f : ℂ → ℝ → ℂ} {L : ℝ} {U : Set ℂ}
     (F : EndpointFamily f L U) {ε₀ : ℂ} (hε₀ : ε₀ ∈ U) (hp : ε₀ ∉ F.poles) :
     AnalyticAt ℂ (endpointDR f L) ε₀ := by
   obtain ⟨⟨-, hlo⟩, ⟨-, hhi⟩⟩ := F.endPieces_analytic hε₀
-  have hne : ∀ t ∈ (F.exp ε₀).lo ++ (F.exp ε₀).hi, 1 + t.2 ε₀ ≠ 0 := fun t ht h =>
+  have hne : ∀ t ∈ (F.exp ε₀ hε₀).lo ++ (F.exp ε₀ hε₀).hi, 1 + t.2 ε₀ ≠ 0 := fun t ht h =>
     hp ⟨hε₀, t, ht, h⟩
   refine AnalyticAt.congr ?_ (F.endpointDR_eventuallyEq hε₀).symm
   exact (hlo fun t ht => hne t (List.mem_append_left _ ht)).add
