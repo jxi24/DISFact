@@ -98,11 +98,119 @@ structure MomentumRouting (Γ : CutGraph nf) where
   coord_loop : ∀ j, loopCoeff (coord j) = Pi.single j 1
   coord_q : ∀ j, qCoeff (coord j) = 0
 
-/-- **[GE.7] The routing used by the graph values:** a choice of routing, if one exists. (Existence
-for connected well-formed cut graphs is a spanning-tree argument, TODO.) -/
+/-! ### Canonical routing (computable) -/
+
+namespace Canon
+
+variable (Γ : CutGraph nf)
+
+/-- **[GE.7a] One breadth-first-search sweep:** every unvisited vertex reached from a visited one
+along a half-edge records that half-edge (its "up" half-edge, whose pair sits at the parent).
+`some none` marks the root. -/
+def bfsStep (vis : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))) :
+    Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
+  (List.finRange Γ.g.nH).foldl (fun vis h =>
+    match vis (Γ.g.vtx h), vis (Γ.g.vtx (Γ.g.pair h)) with
+    | none, some _ => Function.update vis (Γ.g.vtx h) (some (some h))
+    | _, _ => vis) vis
+
+/-- **[GE.7b] Breadth-first search** from vertex `0`, `n` sweeps. -/
+def bfs : ℕ → Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))
+  | 0 => fun v => if v.val = 0 then some none else none
+  | n + 1 => bfsStep Γ (bfs n)
+
+/-- **[GE.7c] Up half-edge** of a vertex in the spanning tree (`none` at the root). -/
+def up (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) := (bfs Γ Γ.g.nV v).bind id
+
+/-- **[GE.7d]** A half-edge lies on the spanning tree. -/
+def isTree (h : Fin Γ.g.nH) : Bool :=
+  up Γ (Γ.g.vtx h) == some h || up Γ (Γ.g.vtx (Γ.g.pair h)) == some (Γ.g.pair h)
+
+/-- **[GE.7e] Chords:** one representative half-edge (the smaller index) of every line not on the
+spanning tree. Their momenta are the loop momenta. -/
+def chords : List (Fin Γ.g.nH) :=
+  (List.finRange Γ.g.nH).filter fun h => decide (h.val < (Γ.g.pair h).val) && !isTree Γ h
+
+/-- **[GE.7f] Parent** of a vertex in the spanning tree. -/
+def parent (v : Fin Γ.g.nV) : Option (Fin Γ.g.nV) := (up Γ v).map fun h => Γ.g.vtx (Γ.g.pair h)
+
+/-- **[GE.7g] Path to the root** (with `n` steps of fuel). -/
+def path : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nV)
+  | 0, u => [u]
+  | n + 1, u => u :: match parent Γ u with
+    | some p => path n p
+    | none => []
+
+/-- **[GE.7h]** `u` lies in the subtree of `v`. -/
+def inSubtree (v u : Fin Γ.g.nV) : Bool := (path Γ Γ.g.nV u).contains v
+
+variable {Γ}
+
+/-- **[GE.7i] Chord coefficients:** a chord representative carries `+ℓⱼ`, its pair `−ℓⱼ`. -/
+def chordCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin Γ.g.loops → ℤ :=
+  fun j =>
+    if (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩ = h then 1
+    else if (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩ = Γ.g.pair h then -1 else 0
+
+/-- **[GE.7j] Subtree flows:** the momentum leaving the subtree of `v` through its up half-edge,
+i.e. the sum over the subtree of the photon charges minus the chord momenta leaving each
+vertex. -/
+def subLoop (hlen : (chords Γ).length = Γ.g.loops) (v : Fin Γ.g.nV) : Fin Γ.g.loops → ℤ :=
+  fun j => ∑ u, if inSubtree Γ v u then -∑ h ∈ Γ.g.halfEdgesAt u, chordCoeff hlen h j else 0
+
+/-- **[GE.7k]** The `q` part of the subtree flow. -/
+def subQ (v : Fin Γ.g.nV) : ℤ := ∑ u, if inSubtree Γ v u then photonCharge Γ u else 0
+
+/-- **[GE.7l] Candidate loop coefficients** from the spanning tree and the chords. -/
+def loopCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin Γ.g.loops → ℤ :=
+  if up Γ (Γ.g.vtx h) = some h then subLoop hlen (Γ.g.vtx h)
+  else if up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then -subLoop hlen (Γ.g.vtx (Γ.g.pair h))
+  else chordCoeff hlen h
+
+/-- **[GE.7m] Candidate `q` coefficients.** -/
+def qCoeff (h : Fin Γ.g.nH) : ℤ :=
+  if up Γ (Γ.g.vtx h) = some h then subQ (Γ.g.vtx h)
+  else if up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then -subQ (Γ.g.vtx (Γ.g.pair h))
+  else 0
+
+/-- **[GE.7n] Candidate coordinates:** the chord representatives. -/
+def coord (hlen : (chords Γ).length = Γ.g.loops) (j : Fin Γ.g.loops) : Fin Γ.g.nH :=
+  (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩
+
+/-- **[GE.7o] The routing conditions** for the candidate, as a decidable proposition. -/
+def Checks (hlen : (chords Γ).length = Γ.g.loops) : Prop :=
+  (∀ h, loopCoeff hlen (Γ.g.pair h) = -loopCoeff hlen h) ∧
+  (∀ h, qCoeff (Γ.g.pair h) = -qCoeff h) ∧
+  (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, loopCoeff hlen h = 0) ∧
+  (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff h = photonCharge Γ v) ∧
+  (∀ j, loopCoeff hlen (coord hlen j) = Pi.single j 1) ∧
+  (∀ j, qCoeff (coord hlen j) = 0)
+
+instance (hlen : (chords Γ).length = Γ.g.loops) : Decidable (Checks hlen) := by
+  unfold Checks; infer_instance
+
+end Canon
+
+/-- **[GE.7p] Canonical routing** (computable): the spanning-tree routing [GE.7a]–[GE.7n] if it
+passes the checks [GE.7o], else `none`. For concrete graphs it evaluates by `decide`. -/
+def canonicalRouting (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
+  if hlen : (Canon.chords Γ).length = Γ.g.loops then
+    if hc : Canon.Checks hlen then
+      some ⟨Canon.loopCoeff hlen, Canon.qCoeff, hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1,
+        Canon.coord hlen, hc.2.2.2.2.1, hc.2.2.2.2.2⟩
+    else none
+  else none
+
+/-- **[GE.7] The routing used by the graph values:** the canonical routing [GE.7p] when it applies,
+else any routing (classical choice), else `none`. (That a routing exists for connected well-formed
+cut graphs with total photon charge `0`, and that the canonical one passes its checks, is a
+spanning-tree argument, TODO.) -/
 noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
-  open Classical in
-  if h : Nonempty (MomentumRouting Γ) then some h.some else none
+  match canonicalRouting Γ with
+  | some R => some R
+  | none =>
+    open Classical in
+    if h : Nonempty (MomentumRouting Γ) then some h.some else none
 
 /-- **[GE.8] Line momentum** (interface N6): the momentum flowing out of `vtx h` along the line of
 `h`, as a function of the full loop momenta and `q`. On a cut line or a virtual line the minus
