@@ -638,6 +638,11 @@ expected).
 | N.C7 | `DISFact.Chain.eval_exchange_feynman` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
 | N.C8 | `DISFact.Chain.tr_eval_prod_slash_odd` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Odd chains have zero trace |
 | N.C10 | `DISFact.Chain.tr_born` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Check: the `−g_{μν}`-contracted Born trace |
+| N.C11 | `DISFact.Chain.closeWith` | `DISFact/Graphs/FermionChain.lean` | def | def | Open-chain closure against target matrices |
+| N.C11 | `DISFact.Chain.closeWith_one` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C12 | `DISFact.Chain.basisSlot` | `DISFact/Graphs/FermionChain.lean` | def | def | Basis slot |
+| N.C12 | `DISFact.Chain.contract4` | `DISFact/Graphs/FermionChain.lean` | def | def | Four-dimensional contraction |
+| N.C12 | `DISFact.Chain.contract4_linear` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
 | N.C6 | `DISFact.Chain.trace_kronecker_dirac_color` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
 | N.C9.aux | `DISFact.Chain.DiracModel4Bar.γ0` | `DISFact/Graphs/FermionChain.lean` | def | def |  |
 | N.C9 | `DISFact.Chain.DiracModel4Bar.bar_slash` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Dirac conjugate of a slashed vector |
@@ -688,6 +693,14 @@ expected).
 | LF.10a | `DISFact.LF.cutFactor_nonneg` | `DISFact/Graphs/LightFront.lean` | theorem | proved |  |
 | LF.11 | `DISFact.LF.struck_dot_self` | `DISFact/Graphs/LightFront.lean` | theorem | proved | Struck quark in phase C |
 | LF.12 | `DISFact.LF.struckCutWeight` | `DISFact/Graphs/LightFront.lean` | def | def | Weight of the struck-quark cut in phase C |
+| N.R1 | `DISFact.Model.SM.slotKinds` | `DISFact/Graphs/Model/Rules.lean` | def | def | Slot species of a vertex kind |
+| N.R1 | `DISFact.Model.SM.slotKinds_signature` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R2 | `DISFact.Model.SM.lineRule` | `DISFact/Graphs/Model/Rules.lean` | def | def | Fermion-line vertex rules |
+| N.R3a | `DISFact.Model.SM.star_GC_10` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R3a | `DISFact.Model.SM.star_GC_12` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R3 | `DISFact.Model.SM.bosonRule` | `DISFact/Graphs/Model/Rules.lean` | def | def | Bosonic vertex rules |
+| N.R3 | `DISFact.Model.SM.bosonRule_gggg_right` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R4 | `DISFact.Model.SM.lineRule_current` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved | The current vertex agrees with the UFO photon vertex |
 | N.M0 | `DISFact.Model.SM.Adj` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
 | N.M1 | `DISFact.Model.SM.G_of_aS` | `DISFact/Graphs/Model/SM.lean` | def | def | Strong coupling from `α_s` |
 | N.GC.GC_1 | `DISFact.Model.SM.GC_1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |

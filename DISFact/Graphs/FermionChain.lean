@@ -244,7 +244,45 @@ theorem tr_born (p k : V) :
     map_smul, D.tr_two, smul_eq_mul]
   ring
 
+/-- **[N.C11] Open-chain closure against target matrices** (for fermion lines whose ends are
+target legs, Q17): `(−1)^{nLoops} · c · tr_D(chain · M) · tr_c(colour · M_c)`, with `M` (Dirac,
+`A = Matrix (Fin 4) (Fin 4) ℂ` in both concrete models) and `M_c` (colour) built from `T.amp`.
+`closeTrace` is the case `M = 1`, `M_c = 1`. -/
+noncomputable def closeWith (D : DiracTraceRules d V A) (nLoops : ℕ) (c : ℂ)
+    (l : List (LineElem V)) (M : A) (color Mc : Matrix (Fin 3) (Fin 3) ℂ) : ℂ :=
+  loopSign nLoops * c * D.tr ((chainWord l).eval D * M) * (color * Mc).trace
+
+/-- **[N.C11]** `closeTrace` is `closeWith` against identity matrices. -/
+theorem closeWith_one (nLoops : ℕ) (c : ℂ) (l : List (LineElem V))
+    (color : Matrix (Fin 3) (Fin 3) ℂ) :
+    closeWith D nLoops c l 1 color 1 = closeTrace D nLoops c l color := by
+  simp [closeWith, closeTrace]
+
 end Lemmas
+
+/-! ### Four-dimensional basis slots for target legs (Q17) -/
+
+/-- **[N.C12] Basis slot** `e_μ`, `μ : Fin 4`, for a Lorentz index that contracts with a target
+leg (`T.amp` has `Fin 4` Lorentz indices, Q17). Contractions with target legs are summed in four
+dimensions, `∑_μ η_μμ X(e_μ) Y^μ`, also in `evalD`; only loop-internal contractions are
+`d`-dimensional (`DiracWord.sandwich`). -/
+noncomputable def basisSlot (μ : Fin 4) : Fin 4 → ℂ := Pi.single μ 1
+
+/-- **[N.C12] Four-dimensional contraction** `∑_μ η_μμ X(e_μ) Y_μ` of a slot function `X` with
+the components `Y` of a target-leg index. -/
+noncomputable def contract4 (X : (Fin 4 → ℂ) → ℂ) (Y : Fin 4 → ℂ) : ℂ :=
+  ∑ μ, DiracModel4.η μ * X (basisSlot μ) * Y μ
+
+/-- **[N.C12]** For a linear slot function, `contract4 X Y = X(Ŷ)` with `Ŷ^μ = η_μμ Y_μ`, i.e.
+the basis sum reproduces contraction with the vector of lowered components. -/
+theorem contract4_linear (X : (Fin 4 → ℂ) →ₗ[ℂ] ℂ) (Y : Fin 4 → ℂ) :
+    contract4 X Y = X (fun μ => DiracModel4.η μ * Y μ) := by
+  have hv : (fun μ => DiracModel4.η μ * Y μ) =
+      ∑ μ, (DiracModel4.η μ * Y μ) • basisSlot μ := by
+    funext ν; simp [basisSlot, Finset.sum_apply, Pi.single_apply]
+  rw [hv, map_sum]
+  simp only [contract4, map_smul, smul_eq_mul]
+  refine Finset.sum_congr rfl fun μ _ => by ring
 
 /-! ### Dirac and colour traces factorize -/
 

@@ -1,0 +1,125 @@
+import DISFact.Graphs.Model.SMChecks
+import DISFact.Graphs.Graph
+
+/-!
+# Chapter 3 — Feynman rules keyed by vertex kind (Agent N, interface for G's `GraphExpr`)
+
+The rules of `DISFact/Graphs/Model/SM.lean` (generated from the UFO) and the Q-H1 counterterm
+rules, keyed by `VertexKind nf` for the evaluator `GE.termEval`/`GE.termEvalD` (Agent G, PR #14).
+
+**Slots.** A rule of kind `k` has its slots in the order `slotKinds k` (the UFO particle order).
+Slot `i` carries the Lorentz slot `x i`, the momentum `p i` and the adjoint label `a i`; the
+evaluator matches slots to half-edges by `Γ.g.field h` (for equal species, e.g. the gluons of
+`ggg`, any assignment may be used: the full vertex is Bose symmetric).
+* `.quark f` is the slot where the quark *enters* the vertex along the fermion flow (the `ψ`
+  slot, UFO particle `q`), `.antiquark f` the slot where it leaves (`ψ̄`, UFO `q~`).
+* **Momenta are incoming** (UFO convention): `p i` flows *into* the vertex. G's
+  `Term.vertexMom h` flows out of `vtx h`, so `p i = −vertexMom h`.
+* The photon of `current f` and `ctCurrent f j` is external (`VertexKind.signature`); its Lorentz
+  slot is the separate argument `xγ`.
+
+**Side of the cut** (`left = true` is left, as `CutGraph.side`). Right of the cut the coupling is
+complex conjugated (Q4). The Lorentz tensors are real for real momenta and slots, so they are
+unchanged; for the counterterms the coefficient `ct` is not conjugated (Q-N1).
+
+**Kinds without a rule here** (`none`): the counterterms other than `ctQuark`, `ctCurrent`
+(no decision yet), `eikonalG` (Wilson line: `eikonalVertex`, `eikonalColor`, `eikonalProp` in
+`Model/SM.lean`, colour along the Wilson line), `pdfOp`, `target`.
+-/
+
+namespace DISFact
+
+namespace Model.SM
+
+open Complex
+
+variable {V : Type*} [AddCommGroup V] [Module ℂ V]
+
+/-- **[N.R1] Slot species of a vertex kind**, in the order of the rule's slots (UFO particle
+order). -/
+def slotKinds {nf : ℕ} : VertexKind nf → Option (List (FieldKind nf))
+  | .qqg f => some [.antiquark f, .quark f, .gluon]
+  | .current f => some [.antiquark f, .quark f]
+  | .ctQuark f _ => some [.antiquark f, .quark f]
+  | .ctCurrent f _ => some [.antiquark f, .quark f]
+  | .ggg => some [.gluon, .gluon, .gluon]
+  | .gggg => some [.gluon, .gluon, .gluon, .gluon]
+  | .ghost => some [.ghost, .antighost, .gluon]
+  | _ => none
+
+/-- **[N.R1]** The slot species agree with the field signature of the vertex kind
+([G.7] `VertexKind.signature`). -/
+theorem slotKinds_signature {nf : ℕ} (k : VertexKind nf) (l : List (FieldKind nf))
+    (h : slotKinds k = some l) : k.signature = some (l : Multiset (FieldKind nf)) := by
+  cases k <;> simp only [slotKinds, reduceCtorEq, Option.some.injEq] at h <;> subst h <;>
+    simp only [VertexKind.signature, Multiset.insert_eq_cons, Option.some.injEq] <;>
+    first | rfl | exact Multiset.cons_swap _ _ _
+
+/-- **[N.R2] Fermion-line vertex rules**, keyed by vertex kind: the line element (vertex factor
+along the fermion flow) and its colour matrix as a function of the slots' adjoint labels.
+* `qqg f`: UFO `+i g_s γ^μ T^a` ([N.K1]), gluon slot `2`;
+* `current f`: `+i e Q_f γ^μ` (Q4, charge from the theory; agrees with the UFO photon vertex,
+  [N.R4]), photon slot `xγ`;
+* `ctQuark f j`: `+i ct p̸`, `p = p 1` the incoming quark momentum (along the fermion flow);
+* `ctCurrent f j`: `+i e Q_f ct γ^μ`, photon slot `xγ` (Q-H1; no `μ^{2ε}/S_ε`).
+`ct` is the counterterm coefficient (G's `Kin.ct`), `G = g_s`, `ee = e`. -/
+noncomputable def lineRule (th : QCDTheory) (G ee : ℝ) (ct : ℂ) (left : Bool)
+    (k : VertexKind th.nf) (x p : ℕ → V) (xγ : V) :
+    Option (Chain.LineElem V × ((ℕ → Adj) → Matrix (Fin 3) (Fin 3) ℂ)) :=
+  match k with
+  | .qqg _ => some (qqg left G ee (fun i => x i), fun a => qqg_color (fun i => a i))
+  | .current f => some (Chain.LineElem.vertex left (I * ee * th.charge f) xγ, fun _ => 1)
+  | .ctQuark _ _ => some (ctQuark left ct (p 1), fun _ => 1)
+  | .ctCurrent f _ => some (ctCurrent left ee (th.charge f) ct xγ, fun _ => 1)
+  | _ => none
+
+/-- **[N.R3a]** Right of the cut the bosonic couplings are conjugated (Q4): the `ggg` and ghost
+coupling `−g_s` is real, the `gggg` coupling `i g_s²` changes sign. -/
+theorem star_GC_10 (G ee : ℝ) : star (GC_10 G ee) = GC_10 G ee := by
+  simp [GC_10, conj_ofReal]
+
+/-- **[N.R3a]** `conj(i g_s²) = −i g_s²`. -/
+theorem star_GC_12 (G ee : ℝ) : star (GC_12 G ee) = -GC_12 G ee := by
+  simp [GC_12, conj_I, ← ofReal_pow, conj_ofReal]
+
+/-- **[N.R3] Bosonic vertex rules**, keyed by vertex kind: the generated UFO vertices
+([N.K3]–[N.K5]) with the coupling conjugated right of the cut ([N.R3a]): `ggg` and `ghost`
+unchanged, `gggg` with a sign. Slots `0, 1, 2(, 3)` in the order `slotKinds`. -/
+noncomputable def bosonRule (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (left : Bool) {nf : ℕ}
+    (k : VertexKind nf) (a : ℕ → Adj) (x p : ℕ → V) : Option ℂ :=
+  match k with
+  | .ggg => some (ggg g G ee (fun i => a i) (fun i => x i) (fun i => p i))
+  | .ghost => some (ghost g G ee (fun i => a i) (fun i => x i) (fun i => p i))
+  | .gggg => some ((if left then 1 else -1) *
+      gggg g G ee (fun i => a i) (fun i => x i) (fun i => p i))
+  | _ => none
+
+/-- **[N.R3]** Right of the cut `gggg` is the UFO vertex with `i g_s²` replaced by its conjugate
+`−i g_s²`. -/
+theorem bosonRule_gggg_right (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) {nf : ℕ} (a : ℕ → Adj)
+    (x p : ℕ → V) :
+    bosonRule g G ee false (VertexKind.gggg (nf := nf)) a x p =
+      some (gggg g G ee (fun i => a i) (fun i => x i) (fun i => p i) *
+        (star (GC_12 G ee) / GC_12 G ee)) ∨ G = 0 := by
+  by_cases hG : G = 0
+  · exact Or.inr hG
+  · left
+    have h : GC_12 G ee ≠ 0 := by simp [GC_12, hG]
+    rw [star_GC_12, neg_div, div_self h]
+    simp [bosonRule]
+
+/-- **[N.R4] The current vertex agrees with the UFO photon vertex**: for a flavour of charge
+`−1/3` (resp. `2/3`) the line element of `current f` is the UFO `d~ d a` (resp. `u~ u a`)
+vertex with the photon in slot `2`. -/
+theorem lineRule_current (th : QCDTheory) (G ee : ℝ) (ct : ℂ) (left : Bool) (f : Fin th.nf)
+    (x p : ℕ → V) (xγ : V) :
+    (th.charge f = -1 / 3 → (lineRule th G ee ct left (.current f) x p xγ).map Prod.fst =
+      some (qqaDown left G ee ![x 0, x 1, xγ])) ∧
+    (th.charge f = 2 / 3 → (lineRule th G ee ct left (.current f) x p xγ).map Prod.fst =
+      some (qqaUp left G ee ![x 0, x 1, xγ])) := by
+  constructor <;> intro hQ <;>
+    simp [lineRule, qqaDown, qqaUp, V_71, V_132, qqaDown_coupling, qqaUp_coupling, hQ]
+
+end Model.SM
+
+end DISFact
