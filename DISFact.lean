@@ -17,6 +17,7 @@ import DISFact.DimReg.FeynmanE1Limit
 import DISFact.DimReg.Sphere
 import DISFact.DimReg.Endpoint
 import DISFact.DimReg.EndpointBeta
+import DISFact.DimReg.EndpointBetaGen
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
 import DISFact.Graphs.LightFront

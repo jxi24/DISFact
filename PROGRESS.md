@@ -248,6 +248,39 @@ expected).
 | P0.E2.m13 | `DISFact.DR.betaModel_integral` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved | The model integral where it converges |
 | P0.E2.m14 | `DISFact.DR.continuousAt_betaValue` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved |  |
 | P0.E2.m | `DISFact.DR.endpointDR_betaModel` | `DISFact/DimReg/EndpointBeta.lean` | theorem | proved | Model check of E2(b) |
+| H.E3a | `DISFact.DR.intervalIntegral_congr_Ioc` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E3b | `DISFact.DR.EndpointData.congr` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def |  |
+| H.E3c | `DISFact.DR.endpointReg_congr` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E3 | `DISFact.DR.endpointRegAny_congr` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved | `endpointRegAny` only depends on the integrand on `(0, L)` |
+| H.E3d | `DISFact.DR.smulTerms` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def |  |
+| H.E3e | `DISFact.DR.powerSum_smulTerms` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E3f | `DISFact.DR.powerSumIntegral_smulTerms` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E3i | `DISFact.DR.EndpointData.smul` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def |  |
+| H.E3j | `DISFact.DR.endpointReg_smul` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E3k | `DISFact.DR.endpointRegAny_smul` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved | `endpointRegAny` commutes with constant factors |
+| H.E3l | `DISFact.DR.intervalIntegrable_remainder_Ioo` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E3m | `DISFact.DR.EndpointData.add` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def |  |
+| H.E3n | `DISFact.DR.endpointReg_add` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E3o | `DISFact.DR.endpointRegAny_add` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved | `endpointRegAny` is additive |
+| H.E1a | `DISFact.DR.affExp` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def | Affine exponent |
+| H.E1b | `DISFact.DR.betaGen` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def | Beta integrand |
+| H.E1c | `DISFact.DR.betaGenDomain` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def | Domain |
+| H.E1d | `DISFact.DR.continuous_re_affExp` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E1e | `DISFact.DR.isOpen_betaGenDomain` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E1f | `DISFact.DR.convex_betaGenDomain` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E1g | `DISFact.DR.betaGenRadius` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def | Radius |
+| H.E1h | `DISFact.DR.betaGenOrder` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def |  |
+| H.E1i | `DISFact.DR.betaGen_ball_re` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E1j | `DISFact.DR.betaGen_ball_norm` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E1k | `DISFact.DR.betaGen_lo` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E1l | `DISFact.DR.betaGen_hi` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E1m | `DISFact.DR.betaGenExpansion` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def |  |
+| H.E1 | `DISFact.DR.betaGenFamily` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def | The Beta family is an admissible endpoint family |
+| H.E2a | `DISFact.DR.differentiableAt_Gamma_of_re_gt` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E2b | `DISFact.DR.not_mem_betaGenFamily_poles` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved |  |
+| H.E2 | `DISFact.DR.endpointDR_betaGen` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved | The `ε`-continued Beta integral |
+| H.E2c | `DISFact.DR.betaGenData` | `DISFact/DimReg/EndpointBetaGen.lean` | def | def |  |
+| H.E2d | `DISFact.DR.endpointRegAny_smul_betaGen` | `DISFact/DimReg/EndpointBetaGen.lean` | theorem | proved | A scaled Beta term |
 | P0.FP.7d | `DISFact.DR.rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | def | def | Right half plane |
 | P0.FP.7a | `DISFact.DR.isOpen_rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
 | P0.FP.7b | `DISFact.DR.isPreconnected_rightHalfPlane` | `DISFact/DimReg/FeynmanComplex.lean` | theorem | proved |  |
