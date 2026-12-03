@@ -424,4 +424,238 @@ theorem eventuallyEq_codiscrete_of_eqOn {F G : ℂ → ℂ} (hF : MeromorphicOn 
     simpa [sub_eq_zero] using hz
   exact mem_codiscrete_iff_forall_mem_nhdsNE.mpr hall
 
+/-- **[P0.FP.h1] Holomorphy of a parametric integral over a general measure** (the argument of
+[P0.E2.h1], with `μ`-a.e. hypotheses). If `z ↦ F z x` is holomorphic on `B(z₀, R)` for a.e. `x`,
+with a bound uniform on the ball by an integrable function, the integral is complex
+differentiable at `z₀`. -/
+theorem differentiableAt_integral_of_holo {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {F : ℂ → α → ℂ} {z₀ : ℂ} {R : ℝ} (hR : 0 < R) {bound : α → ℝ} (hb : Integrable bound μ)
+    (hmeas : ∀ z ∈ Metric.ball z₀ R, AEStronglyMeasurable (F z) μ)
+    (hdiff : ∀ᵐ x ∂μ, DifferentiableOn ℂ (fun z => F z x) (Metric.ball z₀ R))
+    (hbd : ∀ᵐ x ∂μ, ∀ z ∈ Metric.ball z₀ R, ‖F z x‖ ≤ bound x) :
+    DifferentiableAt ℂ (fun z => ∫ x, F z x ∂μ) z₀ := by
+  set r := R / 4 with hr
+  have hr0 : 0 < r := by positivity
+  set F' : ℂ → α → ℂ := fun z x => deriv (fun w => F w x) z
+  have hball : ∀ z ∈ Metric.ball z₀ (R / 2), Metric.closedBall z r ⊆ Metric.ball z₀ R := by
+    intro z hz w hw
+    rw [Metric.mem_ball] at hz ⊢
+    rw [Metric.mem_closedBall] at hw
+    calc dist w z₀ ≤ dist w z + dist z z₀ := dist_triangle _ _ _
+      _ < R := by linarith
+  have hderiv : ∀ᵐ x ∂μ, ∀ z ∈ Metric.ball z₀ (R / 2),
+      HasDerivAt (fun w => F w x) (F' z x) z := by
+    filter_upwards [hdiff] with x hx z hz
+    exact (hx.differentiableAt (Metric.isOpen_ball.mem_nhds
+      (hball z hz (Metric.mem_closedBall_self hr0.le)))).hasDerivAt
+  have hF'bd : ∀ᵐ x ∂μ, ∀ z ∈ Metric.ball z₀ (R / 2), ‖F' z x‖ ≤ bound x / r := by
+    filter_upwards [hdiff, hbd] with x hx hxb z hz
+    apply Complex.norm_deriv_le_of_forall_mem_sphere_norm_le hr0
+    · refine DifferentiableOn.diffContOnCl ?_
+      rw [closure_ball z hr0.ne']
+      exact hx.mono (hball z hz)
+    · intro w hw
+      exact hxb w (hball z hz (Metric.sphere_subset_closedBall hw))
+  have hz₀ : z₀ ∈ Metric.ball z₀ (R / 2) := Metric.mem_ball_self (by positivity)
+  have hF'meas : AEStronglyMeasurable (F' z₀) μ := by
+    set δ : ℕ → ℂ := fun n => ((r / n : ℝ) : ℂ)
+    have hδR : ∀ n, z₀ + δ n ∈ Metric.ball z₀ R := fun n => by
+      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left]
+      simp only [δ, norm_real, Real.norm_eq_abs]
+      rcases Nat.eq_zero_or_pos n with h | h
+      · simp [h, hR]
+      · rw [abs_of_nonneg (by positivity), div_lt_iff₀ (by exact_mod_cast h)]
+        have : (1 : ℝ) ≤ n := by exact_mod_cast h
+        nlinarith
+    have hδlim : Tendsto δ atTop (𝓝[≠] 0) := by
+      refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+      · have := (continuous_ofReal.tendsto 0).comp (tendsto_const_div_atTop_nhds_zero_nat r)
+        simpa [δ, Function.comp_def] using this
+      · filter_upwards [eventually_gt_atTop 0] with n hn
+        simp only [δ, mem_compl_iff, mem_singleton_iff, ofReal_eq_zero]
+        exact (div_pos hr0 (by exact_mod_cast hn)).ne'
+    refine aestronglyMeasurable_of_tendsto_ae atTop
+      (f := fun n x => (δ n)⁻¹ • (F (z₀ + δ n) x - F z₀ x)) (fun n => ?_) ?_
+    · exact ((hmeas _ (hδR n)).sub (hmeas z₀ (Metric.mem_ball_self hR))).const_smul
+        ((δ n)⁻¹ : ℂ)
+    · filter_upwards [hderiv] with x hx
+      exact (hx z₀ hz₀).tendsto_slope_zero.comp hδlim
+  have hF_int : Integrable (F z₀) μ :=
+    hb.mono' (hmeas z₀ (Metric.mem_ball_self hR)) (by
+      filter_upwards [hbd] with x hx
+      exact hx z₀ (Metric.mem_ball_self hR))
+  obtain ⟨-, h⟩ := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := μ)
+    (F := F) (F' := F') (x₀ := z₀) (bound := fun x => bound x / r)
+    (Metric.ball_mem_nhds z₀ (by positivity : 0 < R / 2))
+    (Filter.eventually_of_mem (Metric.ball_mem_nhds z₀ hR) hmeas) hF_int hF'meas
+    hF'bd (hb.div_const r) hderiv
+  exact h.differentiableAt
+
+/-- **[P0.FP.h2]** For `Δ ∈ [m, M]`, `m > 0`, and `t ∈ [t₁, t₂]`:
+`Δ^t ≤ m^{t₁} + m^{t₂} + M^{t₁} + M^{t₂}`. -/
+theorem rpow_le_of_mem_Icc {m M Δ t t₁ t₂ : ℝ} (hm : 0 < m) (hΔ : Δ ∈ Icc m M)
+    (ht : t ∈ Icc t₁ t₂) : Δ ^ t ≤ m ^ t₁ + m ^ t₂ + M ^ t₁ + M ^ t₂ := by
+  obtain ⟨h1, h2⟩ := hΔ
+  have hM : 0 < M := hm.trans_le (h1.trans h2)
+  have pm1 := Real.rpow_nonneg hm.le t₁
+  have pm2 := Real.rpow_nonneg hm.le t₂
+  have pM1 := Real.rpow_nonneg hM.le t₁
+  have pM2 := Real.rpow_nonneg hM.le t₂
+  have key : ∀ c : ℝ, 0 < c → c ^ t ≤ c ^ t₁ + c ^ t₂ := by
+    intro c hc
+    rcases le_or_gt 1 c with hc1 | hc1
+    · have := Real.rpow_le_rpow_of_exponent_le hc1 ht.2
+      linarith [Real.rpow_nonneg hc.le t₁]
+    · have := Real.rpow_le_rpow_of_exponent_ge hc hc1.le ht.1
+      linarith [Real.rpow_nonneg hc.le t₂]
+  rcases le_or_gt 0 t with h0 | h0
+  · have := Real.rpow_le_rpow (hm.le.trans h1) h2 h0
+    linarith [key M hM]
+  · have := Real.rpow_le_rpow_of_nonpos hm h1 h0.le
+    linarith [key m hm]
+
+/-- **[P0.FP.h3] The Feynman-parameter integral is entire in `z`** (all `μᵢ > 0`, `Re bᵢ > 0`). -/
+theorem differentiable_feynMassIntegral {n : ℕ} {μ : Fin (n + 1) → ℝ} {b : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, 0 < μ i) (hb : ∀ i, 0 < (b i).re) :
+    Differentiable ℂ fun z => feynMassIntegral z μ b := by
+  intro z₀
+  set B := ∑ i, b i
+  obtain ⟨i₀, -, hi₀⟩ := Finset.exists_min_image Finset.univ μ ⟨0, Finset.mem_univ _⟩
+  obtain ⟨i₁, -, hi₁⟩ := Finset.exists_max_image Finset.univ μ ⟨0, Finset.mem_univ _⟩
+  set m := μ i₀
+  set M := μ i₁
+  have hm : 0 < m := hμ i₀
+  set t₁ := (z₀ / 2 - B).re - 1
+  set t₂ := (z₀ / 2 - B).re + 1
+  set C := m ^ t₁ + m ^ t₂ + M ^ t₁ + M ^ t₂
+  have hΔ : ∀ᵐ x ∂simplexMeasure n, feynMass μ x ∈ Icc m M := by
+    filter_upwards [ae_simplexMeasure n] with x hx
+    refine ⟨le_feynMass (fun i => hi₀ i (Finset.mem_univ _)) hx, ?_⟩
+    calc feynMass μ x ≤ ∑ i, x i * M := Finset.sum_le_sum fun i _ =>
+          mul_le_mul_of_nonneg_left (hi₁ i (Finset.mem_univ _)) (hx.1 i).le
+      _ = M := by rw [← Finset.sum_mul, hx.2, one_mul]
+  refine differentiableAt_integral_of_holo (R := 1) one_pos
+    (bound := fun x => ‖feynWeight b x‖ * C) ((integrable_feynWeight hb).norm.mul_const C)
+    (fun z _ => by
+      refine Measurable.aestronglyMeasurable ?_
+      unfold feynWeight feynMass
+      fun_prop) ?_ ?_
+  · filter_upwards [hΔ] with x hx
+    have hpos : 0 < feynMass μ x := hm.trans_le hx.1
+    intro z _
+    refine (DifferentiableAt.mul (differentiableAt_const _) ?_).differentiableWithinAt
+    exact ((differentiableAt_id.div_const 2).sub (differentiableAt_const _)).const_cpow
+      (Or.inl (by exact_mod_cast hpos.ne'))
+  · filter_upwards [hΔ] with x hx z hz
+    have hpos : 0 < feynMass μ x := hm.trans_le hx.1
+    rw [norm_mul, norm_cpow_eq_rpow_re_of_pos hpos]
+    refine mul_le_mul_of_nonneg_left (rpow_le_of_mem_Icc hm hx ?_) (norm_nonneg _)
+    have hd : ‖z - z₀‖ < 1 := by rwa [Metric.mem_ball, dist_eq_norm] at hz
+    have hre : |(z / 2 - B).re - (z₀ / 2 - B).re| ≤ ‖z - z₀‖ / 2 := by
+      have : (z / 2 - B).re - (z₀ / 2 - B).re = ((z - z₀) / 2).re := by simp; ring
+      rw [this]
+      calc |((z - z₀) / 2).re| ≤ ‖(z - z₀) / 2‖ := abs_re_le_norm _
+        _ = ‖z - z₀‖ / 2 := by rw [norm_div]; simp
+    constructor <;> [skip; skip] <;>
+      · have := abs_le.mp hre
+        simp only [t₁, t₂]
+        linarith [this.1, this.2]
+
+/-- **[P0.FP.h4]** The closed-form right side of [P0.FP.3] is meromorphic in `s`. -/
+theorem meromorphicOn_productClosedForm {n : ℕ} (a : ℂ) {μ : Fin (n + 1) → ℝ}
+    {b : Fin (n + 1) → ℂ} (hμ : ∀ i, 0 < μ i) (hb : ∀ i, 0 < (b i).re) :
+    MeromorphicOn (fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma ((s + a) / 2) / Gamma (s / 2) *
+      Gamma ((∑ i, b i) - (s + a) / 2) / (∏ i, Gamma (b i)) *
+        feynMassIntegral (s + a) μ b) univ := by
+  intro s _
+  have hpi : AnalyticAt ℂ (fun s : ℂ => (Real.pi : ℂ) ^ (s / 2)) s :=
+    analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr Real.pi_pos)
+  have hinv : AnalyticAt ℂ (fun s : ℂ => (Gamma (s / 2))⁻¹) s :=
+    (differentiable_one_div_Gamma.comp (f := fun s : ℂ => s / 2) (by fun_prop)).analyticAt s
+  have hF : AnalyticAt ℂ (fun s => feynMassIntegral (s + a) μ b) s :=
+    ((differentiable_feynMassIntegral hμ hb).comp (f := fun s : ℂ => s + a)
+      (by fun_prop)).analyticAt s
+  have hG1 : MeromorphicAt (fun s : ℂ => Gamma ((s + a) / 2)) s :=
+    (Meromorphic.Gamma _).comp_analyticAt (by fun_prop)
+  have hG2 : MeromorphicAt (fun s : ℂ => Gamma ((∑ i, b i) - (s + a) / 2)) s :=
+    (Meromorphic.Gamma _).comp_analyticAt (by fun_prop)
+  have e : (fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma ((s + a) / 2) / Gamma (s / 2) *
+      Gamma ((∑ i, b i) - (s + a) / 2) / (∏ i, Gamma (b i)) * feynMassIntegral (s + a) μ b) =
+      fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma ((s + a) / 2) * (Gamma (s / 2))⁻¹ *
+        Gamma ((∑ i, b i) - (s + a) / 2) * (∏ i, Gamma (b i))⁻¹ *
+          feynMassIntegral (s + a) μ b := by
+    funext s; simp only [div_eq_mul_inv]
+  rw [e]
+  exact ((((hpi.meromorphicAt.mul hG1).mul hinv.meromorphicAt).mul hG2).mul
+    (MeromorphicAt.const _ s)).mul hF.meromorphicAt
+
+/-- **[P0.FP.3] Propagator products at `r = 0`, all masses positive** (task 2, with a numerator
+power `ρ^a`). For `μᵢ > 0` and `Re bᵢ > 0`, off a discrete set of `s`:
+`∫ dˢl (l²)^{a/2} ∏ᵢ (l² + μᵢ)^{−bᵢ}
+  = π^{s/2} Γ((s+a)/2)/Γ(s/2) · Γ(Σb − (s+a)/2)/∏Γ(bᵢ)
+    · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢμᵢ)^{(s+a)/2 − Σb}`.
+For `a = 0` this is `π^{s/2} Γ(Σb − s/2)/∏Γ(bᵢ) · ∫_{Δ_n} …`. Proof: equality in the
+convergence strip `0 < Re(s + a) < 2 Re Σb` ([P0.FP.2r], [P0.3]), then the identity theorem; both
+sides are meromorphic ([P0.7], [P0.FP.h4]). -/
+theorem radialDimReg_radialProduct {n : ℕ} (a : ℂ) {μ : Fin (n + 1) → ℝ}
+    {b : Fin (n + 1) → ℂ} (hμ : ∀ i, 0 < μ i) (hb : ∀ i, 0 < (b i).re) :
+    (fun s => radialDimReg.integral s 0 (fun _ ρ => radialProduct a μ b ρ)) =ᶠ[codiscrete ℂ]
+      fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma ((s + a) / 2) / Gamma (s / 2) *
+        Gamma ((∑ i, b i) - (s + a) / 2) / (∏ i, Gamma (b i)) *
+          feynMassIntegral (s + a) μ b := by
+  obtain ⟨A⟩ := nonempty_radialAdmissible_radialProduct a hμ b
+  set B := ∑ i, b i
+  have hBre : 0 < B.re := by
+    simp only [B, re_sum]; exact Finset.sum_pos (fun i _ => hb i) Finset.univ_nonempty
+  set U := {s : ℂ | 0 < (s + a).re ∧ (s + a).re < 2 * B.re}
+  have hc : Continuous fun s : ℂ => (s + a).re := continuous_re.comp (continuous_id.add
+    continuous_const)
+  have hU : IsOpen U := by
+    rw [show U = {s : ℂ | 0 < (s + a).re} ∩ {s : ℂ | (s + a).re < 2 * B.re} from rfl]
+    exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
+  have hne : U.Nonempty := by
+    refine ⟨(B.re : ℂ) - a, ?_, ?_⟩ <;>
+      rw [show ((B.re : ℂ) - a + a).re = B.re by simp] <;> linarith
+  have hF : MeromorphicOn (fun s => sphereArea s * radialDR A 1 s) univ := fun s _ =>
+    (analyticAt_sphereArea s).meromorphicAt.mul (meromorphicOn_radialDR A one_pos s trivial)
+  have hEq : EqOn (fun s => sphereArea s * radialDR A 1 s)
+      (fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma ((s + a) / 2) / Gamma (s / 2) *
+        Gamma (B - (s + a) / 2) / (∏ i, Gamma (b i)) * feynMassIntegral (s + a) μ b) U := by
+    intro s ⟨h₁, h₂⟩
+    simp only
+    rw [radialDR_eq_radialIntegral A one_pos (integrableOn_radialProduct a hμ hb h₁ h₂),
+      radialIntegral_radialProduct a hμ hb h₁ h₂, sphereArea]
+    ring
+  filter_upwards [radialDimReg_zero (fun _ ρ => radialProduct a μ b ρ),
+    eventuallyEq_codiscrete_of_eqOn hF (meromorphicOn_productClosedForm a hμ hb) hU hne hEq]
+    with s h1 h2
+  rw [h1, radialDRAny_eq A]
+  exact h2
+
+/-- **[P0.FP.3a] Task 2 in terms of `propagatorProduct`.** For real masses `Mᵢ > 0`, the `r = 0`
+propagator product `∏ᵢ (l² + Mᵢ²)^{−bᵢ}` ([H1.d5]) has, off a discrete set of `s`, the regulated
+value `π^{s/2} Γ(Σb − s/2)/∏Γ(bᵢ) · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢ Mᵢ²)^{s/2 − Σb}`. -/
+theorem radialDimReg_propagatorProduct_zero {n : ℕ} {M : Fin (n + 1) → ℝ}
+    {b : Fin (n + 1) → ℂ} (hM : ∀ i, 0 < M i) (hb : ∀ i, 0 < (b i).re) :
+    (fun s => radialDimReg.integral s 0
+        (propagatorProduct 0 (List.ofFn fun i => (0, M i, b i)))) =ᶠ[codiscrete ℂ]
+      fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma ((∑ i, b i) - s / 2) / (∏ i, Gamma (b i)) *
+        feynMassIntegral s (fun i => M i ^ 2) b := by
+  have hcongr : EqOn (propagatorProduct 0 (List.ofFn fun i => (0, M i, b i)) 0)
+      ((fun _ ρ => radialProduct 0 (fun i => M i ^ 2) b ρ :
+        DRIntegrand 0) 0) (Ioi 0) := by
+    intro ρ _
+    simp [propagatorProduct, propagatorIntegrand, radialProduct, List.map_ofFn,
+      List.prod_ofFn]
+    exact (Fin.prod_univ_succ (fun x => ((ρ : ℂ) ^ 2 + (M x : ℂ) ^ 2) ^ (-b x))).symm
+  filter_upwards [radialDimReg_zero_congr
+      (f := propagatorProduct 0 (List.ofFn fun i => (0, M i, b i)))
+      (g := fun _ ρ => radialProduct 0 (fun i => M i ^ 2) b ρ) hcongr,
+    radialDimReg_radialProduct 0 (μ := fun i => M i ^ 2) (fun i => by have := hM i; positivity)
+      hb, gamma_ne_zero_codiscrete 0] with s h1 h2 h3
+  rw [h1, h2]
+  simp only [add_zero]
+  have := h3.1
+  field_simp
+
 end DISFact.DR
