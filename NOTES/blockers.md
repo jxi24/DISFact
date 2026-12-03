@@ -327,6 +327,27 @@ new vertex kind `ctCurrent f j` ([G.6]; signature `{quark f, antiquark f}`, `gPo
 its counterterm). H2 `Valid.ct_msbar` covers `ctCurrent` unchanged. Still open: the one-loop Ward
 lemma `ct (ctCurrent f 1) = ct (ctQuark f 1)` (from `FiniteFor` and R.4), once G.34 exists.
 
+*One-loop Ward lemma: not derivable from one-loop finiteness (Agent M, 2026-12-03; stopped, lead
+asked).* Write `c := ct (ctQuark f 1)`, `c_γ := ct (ctCurrent f 1)`, `δ₂ᵗ` the true MS-bar value.
+With renormalized-field LSZ on the cut line (residue `1 − c`, massless), the `ε`-poles of the
+`k = 2` quark-handbag sum, per flavor, are
+`[2(c_γ − c) − (c − δ₂ᵗ)] · H_f`:
+- the two current vertices with their counterterms give `2(c_γ − δ₂ᵗ)`;
+- the two target-leg self-energies with their `ctQuark` give `2(δ₂ᵗ − c)`;
+- the cut line gives `−c`, and the remaining IR poles (real emission, vertex IR) give `+δ₂ᵗ`.
+`FiniteFor` at `k = 2` therefore pins only the combination `2(c_γ − c) = c − δ₂ᵗ`, not
+`c_γ = c`. The free direction is exactly the field renormalization of the quark legs of `T`. The
+one-loop PDF finiteness does not help, because `Z⁽¹⁾` absorbs `c`. With other cut-line conventions
+the combination changes but stays a single equation. So `ct (ctCurrent f 1) = ct (ctQuark f 1)`
+follows only from higher-order finiteness (`k = 4`: internal self-energy subdivergences pin `c`;
+not checked) or from an added assumption. Options: (a) prove it from `FiniteFor` at `k = 4` (two
+loops, outside phase C); (b) add the Ward identity `ct (ctCurrent f j) = ct (ctQuark f j)` as a
+clause of H2 `Valid` (it is a theorem of the renormalized theory, assumed like the rest of H2);
+(c) define the one-loop counterterms intrinsically as pole parts of the off-shell quark self-energy
+and the off-shell vertex, prove `Λ^μ(p, p) = −∂Σ/∂p_μ` at integrand level, and conclude with R.4,
+which needs H2 to say that `ren.ct` equals those pole parts. The same freedom also leaves
+`c` itself unpinned at one loop, so the B12 option (iii) tuning should be stated relative to `δ₂ᵗ`.
+
 ## B13 — minor: junk values in `accuracyWeight` at `λ* = 0`
 
 `accuracyWeight m a b 0 Q = min (0^a) ((m/0)^b) = 0`, because Lean sets `m / 0 = 0`; physically
