@@ -332,8 +332,9 @@ structure Kin (nf : ℕ) where
 noncomputable def Kin.q (k : Kin nf) : LC := photonMom k.T.Pplus k.T.m k.x k.Q
 
 /-- **[GE.11c] MS-bar PDF-counterterm replacement** (Collins §10.1.4; interface N5): the
-collinear subgraph on the vertex set `A` is replaced by the kernel `kernel ε` (e.g.
-`−Z⁽¹⁾_{ab}(ε)`, a `CoeffFn` with `δ(1 − z)` and plus-distribution parts, Q15) convolved with the
+collinear subgraph on the vertex set `A` is replaced by the kernel `kernel ε`, read literally (no
+extra sign: the renormalized collinear factor is `A + kernel ⊗ A⁰_b`; e.g.
+`couplingPow · Z⁽¹⁾_{ab}(ε)`, a `CoeffFn` with `δ(1 − z)` and plus-distribution parts, Q15) convolved with the
 tree-level `A` for parton `b` (Agent I's request on PR #14: `b ≠ a` occurs, e.g. `Z_{qg}`). -/
 structure PdfCt (Γ : CutGraph nf) where
   /-- the vertices of the replaced collinear subgraph -/
@@ -358,8 +359,9 @@ inductive PairProj (Γ : CutGraph nf)
 momentum substitution for each vertex factor (`vsub`) and for the propagator on the line of each
 half-edge (`lsub`; the two half-edges of a line should agree), a Dirac operator inserted on each
 quark half-edge between its vertex factor and its line (`ins`, `1` by default), the numerator of
-each gluon line (`gnum`), an optional PDF-counterterm replacement, and an optional collinear pair
-projection [GE.11d] (the quark and physical-gluon projections act on a pair of attachments). -/
+each gluon line (`gnum`), an optional PDF-counterterm replacement, and a list of collinear pair
+projections [GE.11d] (the quark and physical-gluon projections act on a pair of attachments; all are
+applied). -/
 structure Term (Γ : CutGraph nf) where
   /-- kinematic data -/
   kin : Kin nf
@@ -375,8 +377,9 @@ structure Term (Γ : CutGraph nf) where
   gnum : Fin Γ.g.nH → GluonNum
   /-- optional PDF-counterterm replacement -/
   pdfCt : Option (PdfCt Γ)
-  /-- optional collinear pair projection at the `A`/`H` interface [GE.11d] -/
-  pairProj : Option (PairProj Γ)
+  /-- collinear pair projections at `A`/`H` interfaces [GE.11d], all applied (they sit on disjoint
+  half-edge pairs; nested approximators `T_R(C_{R'}Γ)` add one each, Agent I on PR #14) -/
+  pairProj : List (PairProj Γ)
 
 /-- **[GE.12a] The unmodified term** of a cut graph: identity substitutions, no insertions,
 Feynman-gauge gluon numerators, no PDF counterterm. -/
@@ -388,7 +391,7 @@ def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ
   ins := fun _ => 1
   gnum := fun _ => .feynman
   pdfCt := none
-  pairProj := none
+  pairProj := []
 
 /-- **[GE.12b] Momentum seen by the vertex factor** at `vtx h` for its half-edge `h`. -/
 noncomputable def Term.vertexMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
