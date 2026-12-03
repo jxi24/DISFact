@@ -61,7 +61,7 @@ along the fermion flow) and its colour matrix as a function of the slots' adjoin
 * `current f`: `+i e Q_f γ^μ` (Q4, charge from the theory; agrees with the UFO photon vertex,
   [N.R4]), photon slot `xγ`;
 * `ctQuark f j`: `+i ct p̸`, `p = p 1` the incoming quark momentum (along the fermion flow);
-* `ctCurrent f j`: `+i e Q_f ct γ^μ`, photon slot `xγ` (Q-H1; no `μ^{2ε}/S_ε`).
+* `ctCurrent f j`: `+i e Q_f ct γ^μ`, photon slot `xγ` (Q-H1; no bare-coupling factor `μ^{2ε}`, B20).
 `ct` is the counterterm coefficient (G's `Kin.ct`), `G = g_s`, `ee = e`. -/
 noncomputable def lineRule (th : QCDTheory) (G ee : ℝ) (ct : ℂ) (left : Bool)
     (k : VertexKind th.nf) (x p : ℕ → V) (xγ : V) :

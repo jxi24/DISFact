@@ -334,8 +334,9 @@ noncomputable def eikonalProp (left : Bool) (np δ : ℝ) : ℂ :=
 /-! ## Counterterm vertices (NOT from the UFO; decision Q-H1, project lead 2026-12-03)
 
 The UFO NLO counterterms are not used (Q4). The one-loop MS-bar counterterm vertices are
-`ctQuark`: `+i δ₂ p̸` and `ctCurrent`: `+i e Q δ₁ γ^μ`, with **no** `μ^{2ε}/S_ε` factor (the H2
-counterterms already include `S_ε`). Right of the cut the explicit `i`, `e`, `Q` are conjugated;
+`ctQuark`: `+i δ₂ p̸` and `ctCurrent`: `+i e Q δ₁ γ^μ`, with **no** bare-coupling factor (the
+per-`g²` factor is `μ^{2ε}` since B20, `g₀ = μ^ε Z_g g`; the H2 counterterms are `S_ε^j` × pure
+pole and carry their own normalization). Right of the cut the explicit `i`, `e`, `Q` are conjugated;
 the counterterm coefficients `δ₂(ε)`, `δ₁(ε)` are **not** conjugated, so that the value stays
 meromorphic in complex `ε` (convention question Q-N1, `NOTES/questions.md`). -/
 
