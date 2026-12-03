@@ -61,18 +61,24 @@ Their ratio is
 **Claim: the two schemes give identical renormalized quantities at ε = 0, to all orders.**
 
 *Argument.*
-1. Replacing S_ε by S_ε r(ε) in g₀² = μ^{2ε} S_ε^{−1} Z_α(a_s(μ), ε) a_s(μ) is the same as
-   evaluating the old scheme at the shifted scale μ' = μ r(ε)^{−1/(2ε)}.
+1. With g₀² = μ^{2ε} Z_α(a_s(μ), ε) a_s(μ) (Q3 as amended 2026-12-03, B20 (a)), the order-j term
+   of Z_α − 1 is a_s^j S_ε^j times a pure pole, so Z_α depends on a_s and S_ε only through
+   a_s S_ε (the same holds for every counterterm and for the PDF kernel Z). Replacing S_ε by
+   S_ε r(ε) in the counterterms therefore gives
+   g₀² = μ^{2ε} r^{−1} Z_α^{old}(r a_s') (r a_s') = (μ r^{−1/(2ε)})^{2ε} Z_α^{old}(r a_s') (r a_s'):
+   the new scheme at scale μ is the old scheme at the shifted scale μ' = μ r(ε)^{−1/(2ε)}, with
+   couplings related by r(ε) a_s'(μ) = a_s(μ').
 2. Write ln r(ε) = r₂ε² + O(ε³), where r₂ = −π²/12 for the case above. Then
 
    μ' = μ exp(−ln r / 2ε) = μ (1 − r₂ ε/2 + O(ε²)).
 
-3. Because Z_α is the same function of its arguments in both schemes, its pole part is
-   unchanged. So a_s'(μ) = a_s(μ') exactly, at every ε.
-4. Every renormalized quantity G'(μ, ε) equals G(μ', ε). Here G means a coupling, a
-   renormalized Green function, a PDF at μ_f, a coefficient C^{(j)}, or a Z kernel's effect.
-5. G is analytic at ε = 0 after renormalization, and μ' → μ as ε → 0. Therefore
-   G'(μ, 0) = G(μ, 0).
+3. So a_s'(μ) = a_s(μ')/r(ε) exactly, at every ε, and all renormalization factors of the new
+   scheme at μ equal those of the old scheme at μ'.
+4. Every renormalized quantity G'(μ, ε) equals G(μ', ε). Here G means a renormalized Green
+   function, a PDF at μ_f, a structure function or a Z kernel's effect. Its order-n coefficient
+   in a_s' is G'^{(n)}(μ, ε) = r(ε)^n G^{(n)}(μ', ε) (the coupling itself: a_s' = a_s(μ')/r).
+5. G^{(n)} is analytic at ε = 0 after renormalization, μ' → μ and r(ε) → 1 as ε → 0. Therefore
+   G'^{(n)}(μ, 0) = G^{(n)}(μ, 0).
 
 The same argument applies to the PDF kernel at μ_f.
 
@@ -97,7 +103,8 @@ at ε = 0.
 - The C^{(j)} and f^{(m)} differ between MS and MS-bar by the usual terms in L = ln(4π) − γ_E.
   These follow by re-expanding with the running coupling and the DGLAP evolution.
 
-**General rule.** Rescale S_ε by r(ε) with r(0) = 1.
+**General rule.** Rescale S_ε by r(ε), with r(0) = 1, in the counterterms and Z^{(j)} (where
+S_ε sits since B20 (a); g₀ = μ^ε Z_g g carries none).
 - If r'(0) = 0, the scheme is unchanged at ε = 0.
 - If r'(0) ≠ 0, it is equivalent to the rescaling μ² → μ² e^{−r'(0)} in both μ_r and μ_f.
 
