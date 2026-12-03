@@ -33,6 +33,9 @@ expected).
 | P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/Factorize.lean` | def | TODO-def | TODO-def. Dim-reg value of a subtraction term |
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Split of the structure function at one loop |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
+| B12.v1 | `DISFact.B12_v1_inv_junk` | `DISFact/Assembly/B12.lean` | theorem | proved | The junk integral is a real obstruction |
+| B12.v2 | `DISFact.B12_v2_assemble` | `DISFact/Assembly/B12.lean` | theorem | proved | Abstract assembly with eventual identities |
+| B12.v3 | `DISFact.B12_v3_oneLoop_of_split` | `DISFact/Assembly/B12.lean` | theorem | proved | P5.1 from the fixed [R.15] |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |

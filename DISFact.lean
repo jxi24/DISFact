@@ -30,4 +30,5 @@ import DISFact.Ward.WardIdentity
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.B12
 import DISFact.Main

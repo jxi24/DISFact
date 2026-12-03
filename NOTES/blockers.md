@@ -294,6 +294,26 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
    then be a stated and proved lemma, and depends on how G.35 subtracts massless self-energies
    (zero-momentum subtraction is IR divergent for massless lines).
 
+*Agent M report, 2026-12-03 (`NOTES/report-agent-M-B12.md`):* item 1 confirmed; fixed statement
+drafted (`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`, `Tendsto` form) and P5.1's plan checked in
+Lean ([B12.v3]). Item 2 confirmed: vertex vs. internal self-energy cancels by Ward only for
+Ward-compatible subtractions, and a finite field renormalization of the target legs (`−c_Σ H`)
+remains inside R.15 unless the subtraction is tuned to MS-bar (recommended option (iii)). Found
+B16 (missing current counterterm), which blocks every option.
+
+## B16 — no counterterm for the EM current: `FiniteFor` fails at k = 2 with MS-bar `ctQuark` — OPEN
+
+*Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12.md` §2.2). Affects:* [G.6] `VertexKind`,
+[G.34], H1 `FiniteFor`, R.15, P5.1, P5.F, P5.
+
+`j^μ = Z₂ ψ̄γ^μψ` in renormalized fields, so the current vertex needs the counterterm `δ₂` (Ward
+`Z₁ = Z₂`). No such vertex kind exists. Per side of the `k = 2` quark handbag: vertex UV `−δ₂ H`,
+self-energy on the target leg `+δ₂ H`, `ctQuark` on that leg `−δ₂ H`: net `−δ₂ H`. So `disSum` at
+`k = 2` has the pole `−2δ₂ H = 2C_F S_ε H/ε`, and `FiniteFor T` is false for MS-bar `ctQuark` and
+every target with a nonzero handbag. Other `ctQuark` values could repair `k = 2` but most likely not
+`k = 4` (not checked), so the main theorems are probably vacuous for such targets. Options (Q-M1):
+F1 `ctCurrent f j` vertex kind (recommended), F2 a `Z₂` factor in G.34, F3 bare fields.
+
 ## B13 — minor: junk values in `accuracyWeight` at `λ* = 0`
 
 `accuracyWeight m a b 0 Q = min (0^a) ((m/0)^b) = 0`, because Lean sets `m / 0 = 0`; physically

@@ -155,3 +155,19 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 - **Wick rotation:** none. `k⁺, k⁻` stay real integrals with `+i0` propagators; only the transverse
   integral is continued (consistent with the blueprint's dim-reg step 5 and with the `k⁻`-first
   light-front form of `NOTES/design-lightfront.md`).
+
+## Open from Agent M, B12 report (2026-12-03; `NOTES/report-agent-M-B12.md`)
+
+- **Q-M1 — renormalization of the EM current (B16).** In renormalized perturbation theory the
+  current vertex carries `δ₁^{EM} = δ₂` (`j = Z₂ ψ̄γψ`, Ward `Z₁ = Z₂`). [G.6] has `ctQuark` but no
+  current counterterm, so with MS-bar `ctQuark` the `k = 2` DIS sum keeps the pole `−2δ₂ H`.
+  Options: (F1) new vertex kind `ctCurrent f j`, pinned to `δ₂` by `FiniteFor` and R.4, with a
+  one-loop Ward lemma; (F2) a factor `Z₂` at each current vertex in G.34; (F3) bare fields
+  throughout (changes H2). Recommendation: F1. (`VertexKind`, `IsDIS`, G.34, H2)
+- **Q-M2 — integrand-level UV subtraction in G.35 (B12.2).** Which subtraction does
+  `disIntegrand` use? Recommendation (option (iii) of the report): fixed-`l⁺` transverse
+  asymptote with an IR mass tuned per subgraph type so that its dim-reg value equals the MS-bar
+  counterterm at one loop; instantaneous terms dropped (as Q-G2 for `disGraphValue`);
+  counterterm graphs `↦ 0`; `regionTermValue` built from the same integrand. Also: the
+  real-target cut-line self-energy convention (analogue of Q-G1) and whether H5 `integrable`
+  is stated per graph or per sum of cuts (report §2.4, B12.5). (G.35, P4.d1, R.15, H5)
