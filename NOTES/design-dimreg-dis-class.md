@@ -58,6 +58,18 @@ the `l^±` integral and has to be continued in `s` there, and the transverse mas
   - After the `l⁻` residues, the light-front energy denominators have the form `A(l_T − c)² + B`
     with `A > 0` and `B` real. So E1 covers them, including the vanishing denominators of O1,
     provided the `i0` is kept.
+  **Decisions on E1 (project lead, 2026-12-03):**
+  - **(a)** Allow complex `μ` in the open lower half plane, or `μ ≥ 0`. Add it through a new
+    `propagatorIntegrandC` (`μ : ℂ`); the real-`M` version is the special case `μ = M²`. The
+    admissible span of `radialDimReg` (P0) grows. The H1 statement does not change: Wilson's
+    axioms only require real masses, which is a lower bound on the class. With `μᵢ` in the lower
+    half plane, Feynman-parameter combinations stay there (the half plane is convex), so they
+    never reach the cut.
+  - **(b)** The `i0` is the limit `η → 0⁺` of `μᵢ = (Bᵢ − iη)/Aᵢ`, taken **last**: after the `l⁺`
+    and target-leg integrals, at each `ε` off the poles. Proof obligation: the limit exists.
+  - **(c)** Branch: principal, reached from below (`arg μ → −π`). Never evaluate at a negative real
+    `μ`. Mathlib's `cpow` takes `arg ∈ (−π, π]` and so returns the value from above there.
+    Record this in the docstring.
 - **E2. Emission phase space.** After the cut deltas, the transverse integrand is a step function
   of a bounded region, times a smooth function, times powers at the singular points. Needed:
   - "compact support, locally integrable, power expansion at each singular point" as an
