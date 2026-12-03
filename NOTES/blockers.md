@@ -272,6 +272,8 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
    blob-leg integrals stay 2-dimensional transverse, i.e. ordinary 4-dimensional Lebesgue
    integrals that are not continued (project lead, 2026-12-02). Only the hard loops and the
    emitted partons are continued, at `r ≤ 2`. Design draft: `NOTES/design-dimreg-dis-class.md`.
+   Collinear limit first (phase C, `r = 0`), with the real target (phase T) later (project lead,
+   2026-12-03).
 3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
    tie the dim-reg graph value to the 4-dimensional integrand.
 
