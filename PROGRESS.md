@@ -590,6 +590,11 @@ expected).
 | G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many PDF cut graphs at each power of `g_s` |
 | G.25 | `DISFact.disGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.26 | `DISFact.pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
+| H.1 | `DISFact.FR.couplingSqFactor` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Bare-coupling factor per `g_s²` |
+| H.2 | `DISFact.FR.loopFactor` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Loop-measure factor |
+| H.3 | `DISFact.FR.transverseDim` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Transverse dimension |
+| H.4 | `DISFact.FR.CF` | `DISFact/Graphs/FeynmanHelpers.lean` | def | def | Fundamental Casimir |
+| H.4a | `DISFact.FR.CF_eq` | `DISFact/Graphs/FeynmanHelpers.lean` | theorem | proved |  |
 | G.27 | `DISFact.FieldKind.spinIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Dirac/Lorentz label of a target leg |
 | G.28 | `DISFact.FieldKind.colorIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Color label of a target leg |
 | G.29 | `DISFact.TargetSubgraph` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Target subgraph |
@@ -600,7 +605,8 @@ expected).
 | G.31a | `DISFact.cutMeasure` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Cut measure |
 | G.33 | `DISFact.CounterTerms` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Counterterm values |
 | G.34 | `DISFact.disGraphValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph |
-| G.34a | `DISFact.quarkSelfEnergy` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. One-loop renormalized off-shell quark self-energy |
+| G.34a.d1 | `DISFact.seIntegrand` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Light-front integrand of the one-loop quark self-energy |
+| G.34a | `DISFact.quarkSelfEnergy` | `DISFact/Graphs/FeynmanRules.lean` | def | def | One-loop renormalized off-shell quark self-energy |
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Four-dimensional integrand of a DIS cut graph |
 | G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph |
 | G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic target |

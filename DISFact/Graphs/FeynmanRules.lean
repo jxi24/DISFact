@@ -3,6 +3,7 @@ import DISFact.Foundations.LightCone
 import DISFact.Graphs.LightFront
 import DISFact.DimReg.WilsonAxioms
 import DISFact.Renorm.MSbar
+import DISFact.Graphs.FeynmanHelpers
 
 /-!
 # Chapter 3 — Feynman graphs: target subgraph and Feynman-rule values
@@ -166,7 +167,19 @@ noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) : ℂ :=
   sorry
 
-/-- **[G.34a] TODO-def. One-loop renormalized off-shell quark self-energy** of flavor `f`
+/-- **[G.34a.d1] Light-front integrand of the one-loop quark self-energy** at fixed plus fraction
+`x = l⁺/p⁺` of the gluon: `(1 − x) · D[(l_T² + x(1 − x)(−p²))^{−1}]`, the transverse integral done
+by `D` in dimension `d − 2 = 2 − 2ε` ([H.3]). It is what is left of
+`∫ dl⁻ (p⁺ − l⁺) / ((l² + i0)((p − l)² + i0))` after the `l⁻` integral by residues, in the frame
+`p = (p⁺, p²/(2p⁺), 0_T)`: for `0 < l⁺ < p⁺` the gluon pole is the only one in the lower half
+plane, and there `(p − l)² = −(p⁺/l⁺)(l_T² + x(1 − x)(−p²))`, so the `l⁻` integral is
+`πi/(p⁺ (l_T² + x(1 − x)(−p²)))` (`NOTES/report-agent-G-O1.md` §2, `μ = x(1−x)(−p²) > 0` for
+`p² < 0`); outside `0 < l⁺ < p⁺` both poles lie on one side and the integral is `0`. -/
+noncomputable def seIntegrand (D : DimReg) (p2 : ℝ) (ε : ℂ) (x : ℝ) : ℂ :=
+  (1 - x) * D.integral (FR.transverseDim ε) 0
+    (DR.propagatorIntegrandC 0 0 ((x * (1 - x) * (-p2) : ℝ) : ℂ) 1)
+
+/-- **[G.34a] One-loop renormalized off-shell quark self-energy** of flavor `f`
 (decision of the project lead, 2026-12-03, B16): the coefficient of `p̸` in the one-loop
 self-energy `Σ(p)` plus the counterterm insertion valued by `ct (ctQuark f 1)`, at spacelike
 `p² = p2 < 0`, `d = 4 − 2ε`, loop integral done with `D`, renormalization scale `μ`; coefficient of
@@ -174,10 +187,35 @@ self-energy `Σ(p)` plus the counterterm insertion valued by `ct (ctQuark f 1)`,
 deferred, decision of the project lead, 2026-12-03). Its finiteness at `ε → 0` is part of H1
 ([H1.fin] `se_finite`) and pins the one-loop quark field counterterm, so the one-loop Ward
 identity [W.1] follows from finiteness. Sign and normalization conventions as for [G.34]
-(`NOTES/questions.md` Q3–Q9). -/
+(`NOTES/questions.md` Q3–Q9).
+
+**Body** (Agent H, 2026-12-03). Conventions: `Σ` is defined by `−iΣ(p)` = the amputated one-loop
+1PI two-point function, so the full propagator is `i/(p̸ − Σ)` (Peskin–Schroeder); Feynman rules
+Q4 (vertex `+i g_s γ^μ T^a`, quark propagator `i p̸/(p² + i0)`, gluon `−i g_{μν}/(l² + i0)` in
+Feynman gauge); `∫ dᵈl/(2π)ᵈ`; `γ^μ a̸ γ_μ = −(d − 2) a̸` (Q2); `C_F = 4/3` (Q17). Then
+`−iΣ(p) = g₀² C_F (d − 2) ∫ dᵈl/(2π)ᵈ (p̸ − l̸)/((l² + i0)((p − l)² + i0))`.
+* **Coefficient of `p̸`.** It is read off as `tr(γ⁺Σ)/(4p⁺)` in the frame `p_T = 0`
+  (`tr(γ⁺p̸) = 4p⁺`). The `γ⁺` projection removes the `γ⁺ l⁻` part of the numerator, so the
+  numerator `(p⁺ − l⁺)` has no `l⁻` dependence, the `l⁻` integrand decays like `|l⁻|^{−2}`, and
+  no instantaneous term arises (R1; consistent with Q-G2, which sets those terms to `0`).
+* **Order of integration** (decision (a), 2026-12-02): `l⁻` by residues ([G.34a.d1]), `l_T` by `D`,
+  then `l⁺ = x p⁺` over `(0, 1)` as the `ε`-continued endpoint integral `DR.endpointDR` (E2(b)).
+  This gives `Σ_V = −π g₀² C_F (d − 2)(2π)^{−d} ∫₀¹ dx (1 − x) D[(l_T² + x(1−x)(−p²))^{−1}]`.
+* **Coupling** (Q3): `g₀² = (4π)² (g_s/4π)² μ^{2ε}/S_ε` ([H.1], [H.2]).
+* **Counterterm** (`NOTES/questions.md` Q-H1, proposal): `ctQuark f 1` is the vertex of
+  `δ₂ ψ̄ i∂̸ ψ` with `δ₂ = ct (ctQuark f 1)`, Feynman rule `+i δ₂ p̸`, so it adds `−δ₂ p̸` to `Σ`.
+* **Gauge parameter.** The light-front evaluation above is the Feynman-gauge (`ξ = 1`) loop. In a
+  general covariant gauge the massless one-loop loop term is exactly `ξ` times its Feynman-gauge
+  value in `d` dimensions: the longitudinal part `−(1−ξ) l̸(p̸ − l̸)l̸/(l⁴(p − l)²)` reduces, with
+  `l̸(p̸ − l̸)l̸ = p² l̸ − (p − l)² l̸ − l² p̸`, a scaleless tadpole and
+  `∫ 1/(l⁴(p − l)²) = −(d − 3)/p² ∫ 1/(l²(p − l)²)`, to `−(1 − ξ)` times the Feynman-gauge term
+  (so it vanishes in Landau gauge). The body therefore multiplies the loop by `th.gaugeParam`
+  (phase C uses `ξ = 1`, Q5). -/
 noncomputable def quarkSelfEnergy (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (f : Fin th.nf) (p2 μ : ℝ) (ε : ℂ) : ℂ :=
-  sorry
+  (th.gaugeParam : ℂ) * (-(Real.pi : ℂ) * FR.couplingSqFactor μ ε * FR.loopFactor ε * FR.CF *
+      FR.transverseDim ε * DR.endpointDR (seIntegrand D p2) 1 ε) -
+    ct (.ctQuark f 1) ε
 
 /-- **[G.35] TODO-def. Four-dimensional integrand of a DIS cut graph** (projected and traced),
 UV-renormalized at integrand level, as used in the region analysis (H4, H5); it is integrated

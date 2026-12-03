@@ -213,3 +213,24 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   is defined on a contour deformed near the ring zeros, in the internal loop's transverse
   variable, on the side fixed by the Feynman `i0`. H3, H4, H5 and the main theorems are
   unchanged. Rationale and the revisit list: `NOTES/blockers.md` B15. (G.35, R.15)
+
+## From Agent H, partonic one-loop values (2026-12-03)
+
+- **Q-H1 — Feynman rules of the counterterm vertices `ctQuark`, `ctCurrent`. PROPOSAL (used in
+  [G.34a]; needs the lead's confirmation, and G.34 must use the same).** Renormalized perturbation
+  theory with `ψ₀ = √Z₂ ψ`, `Z₂ = 1 + δ₂`, `δ₂ = Σ_j ct (ctQuark f j) a_s^j`
+  (Collins; Peskin–Schroeder §10.3): `ctQuark f j` is the vertex of `δ₂ ψ̄ i∂̸ ψ`, Feynman rule
+  `+i ct(ctQuark f j) p̸` (p along the fermion flow), so it adds `−ct · p̸` to `Σ` (with
+  `−iΣ` = 1PI); `ctCurrent f j` is the vertex of `δ₁^γ e Q_f ψ̄ γ^μ ψ A_μ`, Feynman rule
+  `+i e Q_f ct(ctCurrent f j) γ^μ` (same sign as the tree vertex, Q4). Neither carries a
+  `μ^{2ε}/S_ε` factor (they renormalize fields, not the coupling). With these, MS-bar finiteness
+  of [G.34a] gives `ct (ctQuark f 1) = −ξ C_F S_ε/ε` (Feynman gauge: `−C_F S_ε/ε`), the familiar
+  `Z₂ = 1 − a_s C_F ξ/ε`, and the Ward identity gives `ct (ctCurrent f 1) = ct (ctQuark f 1)`.
+  (`quarkSelfEnergy`, `disGraphValue`, `partonicDISValue`)
+- **Q-H2 — gauge dependence of [G.34a]. NOTE (no decision needed unless the lead objects).** The
+  body evaluates the Feynman-gauge loop on the light front and multiplies it by `th.gaugeParam`.
+  This uses the exact `d`-dimensional identity `Σ_loop(ξ) = ξ Σ_loop(ξ = 1)` for the massless
+  one-loop self-energy (derivation in the [G.34a] docstring: the longitudinal gluon term reduces to
+  `−(1 − ξ)` times the Feynman-gauge term via a scaleless tadpole and
+  `∫ 1/(l⁴(p − l)²) = −(d − 3)/p² ∫ 1/(l²(p − l)²)`). A direct light-front evaluation of the
+  longitudinal term (double `l⁻` pole) is not written.
