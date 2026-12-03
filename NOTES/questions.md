@@ -155,3 +155,18 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 - **Wick rotation:** none. `k⁺, k⁻` stay real integrals with `+i0` propagators; only the transverse
   integral is continued (consistent with the blueprint's dim-reg step 5 and with the `k⁻`-first
   light-front form of `NOTES/design-lightfront.md`).
+
+## From Agent G, light-front O1/R1 report (2026-12-03, `NOTES/report-agent-G-O1.md`)
+
+- **Q-G1 — LSZ for on-shell external lines in phase C (pending).** Self-energy and counterterm
+  insertions on an on-shell massless external partonic line, and on the cut line next to the cut,
+  give a propagator `1/(p² + i0)` at `p² = 0` (on the cut line, times `δ⁺(p²)`). These are
+  ill-defined pointwise. Which convention do G.37/G.38 use? Proposal (standard massless MS-bar):
+  such graphs are amputated; the loop on the external line is replaced by the on-shell residue
+  factor (scaleless, 0 in dim reg), and each external line keeps half of its field counterterm.
+  (`partonicDISValue`, `partonicPDFValue`, `disGraphs`)
+- **Q-G2 — one-loop instantaneous terms (pending, report §4.3).** The `γ⁺p²/(2p⁺)` pieces of the
+  R1 split leave single-denominator terms whose `l⁻` integral still decays only like `1/l⁻`.
+  Proposal: define them as 0 in `disGraphValue` (their covariant dim-reg value: zero-mode
+  coefficient times the massless tadpole). Their treatment in the 4-dimensional `disIntegrand`
+  depends on its integrand-level UV subtraction (B12). (`disGraphValue`, `disIntegrand`)

@@ -309,3 +309,18 @@ d-dimensional contraction fields, the structure could become inconsistent at non
 without anyone noticing (vacuous `ε ≠ 0` graph values). Suggest a model for every `d ∈ ℂ`
 (e.g. the standard construction with an infinite-dimensional `V` and a formal trace), or at least
 a consistency check of the new fields against the trace rules.
+
+## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — OPEN, lead decision
+
+*Found by Agent G, 2026-12-03 (`NOTES/report-agent-G-O1.md` §2, §6). Affects:* `design-lightfront.md`
+§4 (O1), [G.35] `disIntegrand`, H4/H5 in light-front form.
+
+Phase C is clean (outcome (i)): every one-loop residue-evaluated denominator is
+`α(|l_T − c|² + μ − i0)` with `μ = x_i x_j Δ²/(Δ⁺)² ≥ 0`. But `μ < 0` (a non-pinch ring zero)
+occurs exactly when an external invariant `Δ²` of the loop is timelike. H3 allows target legs with
+`k² > 0`, so the real-target vertex and target-leg self-energy have such zeros. Across the ring
+the integrand behaves like `1/t`, which is not absolutely integrable, so pointwise H4/H5 bounds
+cannot hold in `L¹` there. Option (a) of O1 (combine cuts) does not cancel them: they are
+target-side intermediate states. Multi-leg blobs add the eikonal pole at `k₂⁺ = 0`. Options:
+(b) of O1 (`i0 = η > 0`, H4/H5 uniform in `η`), possibly with a regularity clause in H3; or keep the
+light-front `disIntegrand` to phase C until phase T starts. Nothing in phase C is blocked.
