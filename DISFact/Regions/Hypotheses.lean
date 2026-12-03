@@ -1,5 +1,6 @@
 import DISFact.Regions.Approximator
 import DISFact.Renorm.PDF
+import DISFact.Foundations.Dirac
 
 /-!
 # Chapter 5 — Regions: hypotheses H3, H4, H5
@@ -521,5 +522,176 @@ theorem exists_collinearScaling_nontrivial (nf : ℕ) (f : Fin nf) :
   split_ifs with hc
   · exact Complex.ofReal_ne_zero.2 (Finset.prod_pos fun j _ => Real.exp_pos _).ne'
   · exact absurd (by simp [Finset.sum_filter, Fin.sum_univ_two, Fin.forall_fin_two]) hc
+
+/-! ### Joint non-vacuity: a quark-only witness (decision of the project lead, 2026-12-03)
+
+The main theorems are non-vacuous only if one target satisfies H3, H1 finiteness, H4 and H5 at
+once, with one valid MS-bar scheme ([P5.V]), and the target is not trivial: the zero amplitude
+satisfies every hypothesis. The witness is the Gaussian restricted to one quark–antiquark leg
+pair with the leading-twist Dirac structure `γ⁻` and colour `δ_{cc'}`, so that its tree-level
+quark density is nonzero and gluon-leg graphs vanish identically. -/
+
+/-- **[H3.d5] Light-cone Dirac matrices** `γ^± = (γ⁰ ± γ³)/√2` (contravariant components, the
+light-cone convention of [F1.7]) in the explicit Dirac representation [F1.D5]. -/
+noncomputable def gammaPlus : Matrix (Fin 4) (Fin 4) ℂ :=
+  ((Real.sqrt 2 : ℂ))⁻¹ • DiracModel4.slashM ![1, 0, 0, 1]
+
+/-- **[H3.d5a]** `γ⁻ = (γ⁰ − γ³)/√2`. -/
+noncomputable def gammaMinus : Matrix (Fin 4) (Fin 4) ℂ :=
+  ((Real.sqrt 2 : ℂ))⁻¹ • DiracModel4.slashM ![1, 0, 0, -1]
+
+/-- **[H3.d4] Integrand of the tree-level quark density** of flavor `f` at leg momentum `k`:
+`Σ_c tr[(γ⁺/2) Φ_{·c,·c}(k)]` with `Φ` the quark-pair amplitude
+`T.amp [(.quark f, true), (.antiquark f, false)] (k, k)` (orientation and normalization Q-G29,
+decision of the project lead, 2026-12-03: row = Dirac index of the quark leaving `T` on the left).
+The tree-level PDF is `f_q(ξ) = ∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) treeQuarkDensity f k`. -/
+noncomputable def TargetSubgraph.treeQuarkDensity {nf : ℕ} (T : TargetSubgraph nf) (f : Fin nf)
+    (k : LC) : ℂ :=
+  ∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) j i *
+    T.amp [(.quark f, true), (.antiquark f, false)] ![k, k]
+      (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim))
+
+/-- **[H3.d6] Target with a reweighted amplitude:** the same `P⁺` and `m`, and the amplitude
+multiplied by a function `w` of the leg species, spins and colours (not of the momenta). -/
+def TargetSubgraph.mulWeight {nf : ℕ} (T : TargetSubgraph nf)
+    (w : (legs : List (FieldKind nf × Bool)) → ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
+      ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ) : TargetSubgraph nf :=
+  { T with amp := fun legs ks spins colors => w legs spins colors * T.amp legs ks spins colors }
+
+/-- **[H3.2] H3 is preserved by a bounded momentum-independent weight:** if `T` obeys H3 and
+`‖w‖ ≤ B`, then `T.mulWeight w` obeys H3, with the same exponents `η` and `α` and constants
+multiplied by `B`. -/
+theorem TargetSubgraph.CollinearScaling.mulWeight {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScaling)
+    (w : (legs : List (FieldKind nf × Bool)) → ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
+      ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ)
+    {B : ℝ} (hB0 : 0 ≤ B) (hB : ∀ legs spins colors, ‖w legs spins colors‖ ≤ B) :
+    (T.mulWeight w).CollinearScaling where
+  support legs ks spins colors h := hT.support legs ks spins colors (right_ne_zero_of_mul h)
+  leg_support legs ks spins colors h := hT.leg_support legs ks spins colors (right_ne_zero_of_mul h)
+  conservation legs ks spins colors h :=
+    hT.conservation legs ks spins colors (right_ne_zero_of_mul h)
+  decay := by
+    obtain ⟨η, hη0, hη1, hd⟩ := hT.decay
+    refine ⟨η, hη0, hη1, fun legs spins colors N => ?_⟩
+    obtain ⟨C, hC⟩ := hd legs spins colors N
+    refine ⟨B * C, fun ks => ?_⟩
+    have h1 := hC ks
+    have h0 : 0 ≤ (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖ :=
+      mul_nonneg (Finset.prod_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) _) (norm_nonneg _)
+    change (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
+        ‖w legs spins colors * T.amp legs ks spins colors‖ ≤ B * C * T.decayWeight N ks
+    rw [norm_mul]
+    calc (∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) *
+          (‖w legs spins colors‖ * ‖T.amp legs ks spins colors‖)
+        = ‖w legs spins colors‖ *
+            ((∏ j, |(ks j).plus / T.Pplus| ^ (1 - η)) * ‖T.amp legs ks spins colors‖) := by ring
+      _ ≤ B * (C * T.decayWeight N ks) :=
+          mul_le_mul (hB legs spins colors) h1 h0 hB0
+      _ = B * C * T.decayWeight N ks := by ring
+  holder := by
+    obtain ⟨α, hα0, hα1, hh⟩ := hT.holder
+    refine ⟨α, hα0, hα1, fun legs spins colors δ hδ N => ?_⟩
+    obtain ⟨C, hC⟩ := hh legs spins colors δ hδ N
+    refine ⟨B * C, fun ks ks' h h' => ?_⟩
+    have h1 := hC ks ks' h h'
+    change ‖w legs spins colors * T.amp legs ks spins colors -
+        w legs spins colors * T.amp legs ks' spins colors‖ ≤
+      B * C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+    rw [← mul_sub, norm_mul]
+    calc ‖w legs spins colors‖ * ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖
+        ≤ B * (C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')) :=
+          mul_le_mul (hB legs spins colors) h1 (norm_nonneg _) hB0
+      _ = B * C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks') := by
+          ring
+
+/-- **[H3.1.d2] Weight of the quark-only witness** for flavor `f`: on the leg pair
+`[(.quark f, true), (.antiquark f, false)]` it is `(γ⁻)_{ij} δ_{cc'}`, the leading-twist Dirac
+structure (`Φ ≈ ½ f(ξ) P⁺ γ⁻` with `P⁺ = 1`) and the colour singlet; on every other leg list it
+is `0`. -/
+noncomputable def quarkPairWeight {nf : ℕ} (f : Fin nf) :
+    (legs : List (FieldKind nf × Bool)) → ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
+      ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ
+  | [(.quark f₁, true), (.antiquark f₂, false)], spins, colors =>
+      open Classical in
+      if f₁ = f ∧ f₂ = f then
+        gammaMinus (spins 0 : Fin 4) (spins 1 : Fin 4) *
+          (if (colors 0 : Fin 3) = (colors 1 : Fin 3) then 1 else 0)
+      else 0
+  | _, _, _ => 0
+
+/-- **[H3.1.c11]** The quark-only weight is bounded by `Σᵢⱼ ‖(γ⁻)ᵢⱼ‖`. -/
+theorem norm_quarkPairWeight_le {nf : ℕ} (f : Fin nf) (legs : List (FieldKind nf × Bool))
+    (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
+    (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx) :
+    ‖quarkPairWeight f legs spins colors‖ ≤ ∑ i, ∑ j, ‖gammaMinus i j‖ := by
+  have hS : 0 ≤ ∑ i, ∑ j, ‖gammaMinus i j‖ :=
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => norm_nonneg _
+  have hle : ∀ a b : Fin 4, ‖gammaMinus a b‖ ≤ ∑ i, ∑ j, ‖gammaMinus i j‖ := fun a b =>
+    (Finset.single_le_sum (f := fun j => ‖gammaMinus a j‖) (fun j _ => norm_nonneg _)
+      (Finset.mem_univ b)).trans
+      (Finset.single_le_sum (f := fun i => ∑ j, ‖gammaMinus i j‖)
+        (fun i _ => Finset.sum_nonneg fun j _ => norm_nonneg _) (Finset.mem_univ a))
+  unfold quarkPairWeight
+  split
+  · split_ifs <;> simp only [norm_zero, mul_one, mul_zero] <;>
+      first | exact hS | exact hle _ _
+  · simpa using hS
+
+/-- **[H3.1.d3] Quark-only witness target** of flavor `f`: the Gaussian [H3.1.d1] times the
+weight [H3.1.d2]. Only the quark pair `[(.quark f, true), (.antiquark f, false)]` has a nonzero
+amplitude, `(γ⁻)_{ij} δ_{cc'} exp(−(|k⁻| + |k_T|²))` on the support. -/
+noncomputable def gaussQuarkTarget (nf : ℕ) (f : Fin nf) : TargetSubgraph nf :=
+  (gaussTarget nf).mulWeight (quarkPairWeight f)
+
+/-- **[H3.1.e]** The quark-only witness obeys H3 ([H3.2] with [H3.1.b] and [H3.1.c11]). -/
+theorem gaussQuarkTarget_collinearScaling (nf : ℕ) (f : Fin nf) :
+    (gaussQuarkTarget nf f).CollinearScaling :=
+  (gaussTarget_collinearScaling nf).mulWeight _
+    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
+    (norm_quarkPairWeight_le f)
+
+/-- **[H3.1.c12]** `tr[(γ⁺/2) γ⁻] = 2` (`tr(γ⁺γ⁻) = 4 g^{+−} = 4`). -/
+theorem trace_half_gammaPlus_mul_gammaMinus :
+    ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) j i * gammaMinus i j = 2 := by
+  have h2 : ((Real.sqrt 2 : ℂ))⁻¹ * ((Real.sqrt 2 : ℂ))⁻¹ = 1 / 2 := by
+    rw [← mul_inv, ← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]
+    norm_num
+  simp only [gammaPlus, gammaMinus, Matrix.smul_apply, smul_eq_mul, DiracModel4.slashM,
+    Fin.sum_univ_four, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.empty_val',
+    Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.tail_cons]
+  norm_num [Matrix.vecHead, Matrix.vecTail]
+  linear_combination (4 : ℂ) * h2
+
+/-- **[H3.1.f] The witness has a nonzero tree-level quark density:** at `k = (½, 0, 0_T)` the
+integrand [H3.d4] is `3 · tr[(γ⁺/2) γ⁻] = 6`. -/
+theorem gaussQuarkTarget_treeQuarkDensity (nf : ℕ) (f : Fin nf) :
+    (gaussQuarkTarget nf f).treeQuarkDensity f ⟨1 / 2, 0, 0⟩ = 6 := by
+  have hamp : ∀ (i j : Fin 4) (c : Fin 3),
+      (gaussQuarkTarget nf f).amp [(.quark f, true), (.antiquark f, false)]
+        ![⟨1 / 2, 0, 0⟩, ⟨1 / 2, 0, 0⟩] (Fin.cons i (Fin.cons j finZeroElim))
+        (Fin.cons c (Fin.cons c finZeroElim)) = gammaMinus i j := by
+    intro i j c
+    simp only [gaussQuarkTarget, TargetSubgraph.mulWeight, quarkPairWeight, gaussTarget, and_self,
+      ite_true]
+    split_ifs with hc hg
+    · simp [Fin.prod_univ_two]
+      rfl
+    · exact absurd (by simp [Finset.sum_filter, Fin.sum_univ_two, Fin.forall_fin_two]; norm_num)
+        hg
+    · exact absurd rfl hc
+    · exact absurd rfl hc
+  simp only [TargetSubgraph.treeQuarkDensity, hamp, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, trace_half_gammaPlus_mul_gammaMinus, nsmul_eq_mul]
+  norm_num
+
+/-- **[H3.1.g] Quark-only witness, summary:** for every flavor `f` there is a target obeying H3
+whose only nonzero amplitude is the flavor-`f` quark pair and whose tree-level quark density is
+nonzero. It is the intended witness of the joint statement [P5.V]. -/
+theorem exists_collinearScaling_quarkDensity_ne_zero (nf : ℕ) (f : Fin nf) :
+    ∃ T : TargetSubgraph nf, T.CollinearScaling ∧ ∃ k, T.treeQuarkDensity f k ≠ 0 :=
+  ⟨gaussQuarkTarget nf f, gaussQuarkTarget_collinearScaling nf f, ⟨1 / 2, 0, 0⟩, by
+    rw [gaussQuarkTarget_treeQuarkDensity]; norm_num⟩
 
 end DISFact
