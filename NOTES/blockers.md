@@ -44,7 +44,7 @@ The ε → 0 limits in `F` and `pdf` (`limUnder`) need not exist, so both sides 
 statement is probably unprovable. A hypothesis `0 < μ` would fix this. It changes the approved shape,
 so it needs approval → Q16.
 
-## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02, scheduled with roadmap step 1
+## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; off the critical path, scheduled after the massless case
 
 *Affects:* `radialDimReg` [P0], `radialDimReg_wilsonAxioms` [P0b].
 
@@ -68,6 +68,20 @@ critical path, since the proofs use only the Wilson axioms.
 massless propagator whose singular point lies in the UV region. Decision: split at **every**
 singular point (IR pieces around the origin and each `−p_i`; UV outside all of them),
 `NOTES/design-dimreg.md` §4. The scaleless cancellation is proved (P0.B3a).
+
+**Scheduling (project lead, 2026-12-02):** B3 stays off the critical path. The defect needs a massive summand next
+to a scaleless one (or, for the amended spec, a translated propagator), so it is done after the
+massless one-loop case works. Caveats to check then: (i) the defect is only at `r ≥ 1` parallel
+dimensions; one-loop DIS transverse integrals have zero external transverse momentum and are
+mostly at `r = 0`, but loops through the target blob (integrated target-leg `k_T`) can have
+`r ≥ 1`; (ii) without Wick rotation a massless propagator has transverse mass
+`M² = −2k⁺k⁻ ≠ 0`, so "massless" here means scaleless in the transverse integral.
+
+**Audit (2026-12-02, `NOTES/audit-b3-one-loop.md`):** the one-loop massless check does not need
+B3. The partonic check is at `r = 0` throughout. With a real H3 target the hard loop is at `r = 1`,
+but at fixed `l^±` the transverse masses are generically nonzero, so no summand is scaleless. What
+blocks the real-target case is B11 work item 2 (`M² < 0` with `i0`, cut deltas, target-amplitude
+factors) together with O1 of `design-lightfront.md`.
 
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
@@ -125,3 +139,173 @@ derived (Agent B). Decision: add the d-dimensional contraction identities and tr
 fields, following Peskin & Schroeder App. A.3–A.4, with no γ⁵ (`NOTES/design-dimreg.md` §2(d)).
 Done (Agent F, 2026-12-02): `contract_sandwich_one/two/three`, `tr_reverse`; `DiracModel4`
 satisfies them.
+
+## B9 — H2 `ct_msbar` / `Z_msbar` force every counterterm and every Z^{(j≥1)} to vanish (RESOLVED 2026-12-02)
+
+*Found in review, 2026-12-02. Affects:* `MSbarScheme.Valid` (H2), hence every theorem taking `hren`.
+
+`IsPurePole g` is `∀ ε, g ε = ∑ a_j ε^{−(j+1)}`, i.e. for **all** `ε`. The clauses apply it to
+`ε ↦ ct k ε / msbarFactor ε ^ j`. But `msbarFactor ε = (4π)^ε / Γ(1 − ε)`, and Mathlib sets
+`Complex.Gamma_zero : Gamma 0 = 0` and `Complex.Gamma_neg_nat_eq_zero : Gamma (−n) = 0` (checked in
+Mathlib source at the pinned rev). So `msbarFactor n = 0` for every `n = 1, 2, 3, …`, and for
+`j ≥ 1` the quotient is `ct / 0 = 0` there. The pure pole must then vanish at `ε = 1, 2, 3, …`:
+`P(1/n) = 0` for the polynomial `P(t) = ∑ a_j t^{j+1}`, which has infinitely many roots, so all
+`a_j = 0`. Hence `ct k ε = 0` for every `ε ∉ {1, 2, …}`, and likewise `Z^{(j)} = 0` for `j ≥ 1`.
+`Valid` therefore says "no UV counterterms and no PDF renormalization". With faithful graph values,
+`pdf_finite` then fails at `k = 2` for any target with a nonzero tree-level PDF (the one-loop
+`−(1/ε) P_qq ⊗ f^{(0)}` pole is not cancelled), so `Valid` is unsatisfiable and the main theorems
+would hold vacuously once the TODO-defs are filled.
+
+*Proposed fix (needs project-lead approval, H2 statement):* multiplicative form, which is exactly
+"`S_ε^j` times a pure pole" and is harmless at the zeros of `S_ε`:
+`ct_msbar : ∀ k j, k.ctOrder = some j → ∃ c, IsPurePole c ∧ ∀ ε, ren.ct k ε = msbarFactor ε ^ j * c ε`
+and the same for the three `Z_msbar` components. (Alternative: keep the quotient but require the
+identity only `∀ᶠ ε in 𝓝[≠] 0`.) Add a non-vacuity lemma: `ct := fun ε => msbarFactor ε * ε⁻¹`
+satisfies the order-1 clause (it fails under the current statement, which would have caught this).
+
+*Resolution (project lead, 2026-12-02): local form.* New [R.1a] `IsPurePoleNear g :=
+∃ c, IsPurePole c ∧ ∀ᶠ ε in 𝓝[≠] 0, g ε = c ε`; `ct_msbar` and the three `Z_msbar` clauses now use
+`IsPurePoleNear` in place of `IsPurePole` (quotient by `S_ε ^ j` kept). This matches the textbook
+procedure (Laurent-expand at `ε → 0`, keep the poles; Peskin App. A) and says nothing at the zeros
+of `S_ε`. In Lean (`DISFact/Renorm/Laurent.lean`, `DISFact/Renorm/Vacuity.lean`, all axiom-clean):
+[R.16] `S_ε = 0 ↔ ε ∈ {1, 2, …}`; [R.17] `S_ε ≠ 0` for `|ε| < 1`; [R.18] `Γ(ε) = ε⁻¹ + h(ε)` with `h`
+analytic, `h(0) = −γ_E`; [H2.v3] the old global form forces order-≥1 numerators to vanish; [H2.v9]
+the old form rejects `S_ε/ε`; [H2.v10] every `S_ε^j × pure pole` satisfies the new clauses;
+[H2.v11] in particular `S_ε/ε` does. The earlier corollaries `Valid.ct_eq_zero`/`Valid.Z_eq_zero` and
+the unadopted multiplicative form `IsMSbarPole` were removed. Pole-part uniqueness for the new
+clauses is [R.4] applied to the two pure poles `c` (agreement near `0` of `c` with an analytic
+difference).
+
+## B10 — H3 decay is too weak: tree-level PDFs can diverge, making H2 unsatisfiable (RESOLVED 2026-12-02)
+
+*Found in review, 2026-12-02. Affects:* `TargetSubgraph.CollinearScaling` (H3), `Valid.pdf_finite`,
+`ApproximatorBounds.integrable` (both quantify over **all** H3 targets).
+
+`decay` only asks for *some* `N > 0` in `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻|P⁺ + kⱼ_T²)/m²)^{−N}`. For the
+two-leg (handbag/PDF) amplitude both legs carry the same `k`, so the bound is `(…)^{−2N}`, and the
+tree-level PDF `∫ dk⁻ d²k_T amp` (scaling `k⁻ ~ Λ²`, `k_T ~ Λ`: measure `Λ⁴`, integrand `Λ^{−4N}`)
+converges only for `N > 1`. An amplitude saturating the bound with `N = 1` gives a `1/ε` pole in
+`f^{(0)}` that `Z^{(0)} = δ` cannot cancel, so `pdf_finite` fails for that target, hence `Valid`
+is false for every scheme (vacuous main theorem). For `N < 1` the dim-reg PDF is finite but the
+4-d handbag grows like `Q^{2−2N}`: factorization is genuinely false for such targets.
+Second gap: `support` bounds only the *sum* of left-leg plus momenta. For targets with ≥ 3 legs
+the relative plus momenta are unconstrained (no decay in `k⁺` either), so loop integrals through
+`T` may diverge; and nothing imposes momentum conservation (∑ left = ∑ right).
+
+*Proposed fix (needs approval, H3 statement):* `1 < N` (or "the bound is integrable in every
+independent leg momentum"), plus per-leg support `|kⱼ⁺| ≤ P⁺` (light-cone support of each parton
+field; Jaffe 1983). `exists_collinearScaling_nontrivial` [H3.1] stays provable (a Gaussian bump).
+Also consider moving the per-target finiteness clauses out of `Valid` (H2 should be a property of
+the scheme, not quantify over targets): a single bad target currently falsifies H2 for everyone.
+
+*Partial resolution (project lead, 2026-12-02):* H3 now has `leg_support` (`|kⱼ⁺| ≤ P⁺` for every
+leg of a nonzero amplitude) and `conservation` (total momentum leaving `T` on the left of the cut
+equals the total entering on the right, componentwise in `k⁺, k⁻, k_T`). Physical basis: momentum
+conservation in the hadron's infinite-momentum frame, where spectators carry non-negative plus
+momentum, so `k⁺ ≤ P⁺` for a parton and `−k⁺ ≤ P⁺` for an antiparton (Jaffe 1983 support `|x| ≤ 1`).
+The left-total condition `0 < ∑_left k⁺ ≤ P⁺` is kept.
+
+*Decay and finiteness (project lead, 2026-12-02):* H3 `decay` now requires falloff faster than any
+power: for every `N` there is `C` with `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻|P⁺ + kⱼ_T²)/m²)^{−N}`. Chosen so H3
+carries over to pp (multi-leg blobs, power corrections to any order, q_T moments). Caveat for
+Soper (Q11): perturbative power-law tails at large `k_T` must sit in the explicit graphs outside the
+blob. `dis_finite`/`pdf_finite` moved out of `Valid` into the per-target hypothesis [H1.fin]
+`MSbarScheme.FiniteFor T`, which the main theorems (and R.13, R.15, P4) now take next to H3.
+
+*H4/H5 per target (project lead, 2026-12-02):* `LeadingRegions.InclusiveDIS ren T` and
+`ApproximatorBounds ren T hLR` are now stated for one target (exponents `a, b` and the envelope may
+depend on `T`) and bound in the main theorems after `T`, next to H3 and `FiniteFor`; `C` is still
+chosen before `T`. P3 (`remainder_isBigO_of_graph`, `remainder_bound`) takes them per target and no
+longer needs H3. No hypothesis now quantifies over all targets.
+
+*Checked in Lean (2026-12-02):* [H3.1] `exists_collinearScaling_nontrivial` is proved with the witness
+[H3.1.d1] `gaussTarget` (`P⁺ = m = 1`, amplitude `∏ⱼ exp(−(|kⱼ⁻|P⁺ + kⱼ_T²)/m²)` times the indicator of
+the left-total support, per-leg support and momentum conservation), using [H3.1.a]
+`e^{−u} ≤ e·⌈N⌉!·(1+u)^{−N}`. So the revised H3 is satisfiable. Axiom-clean.
+
+## B11 — H1 does not determine any graph value (admissible class too small) — DECIDED 2026-12-02, work open
+
+*Found in review, 2026-12-02. Affects:* `DimReg.WilsonAxioms` (H1), TODO-defs G.34–G.38, P4.d1,
+R.15, P5.1.
+
+The main theorems quantify over **every** `D` obeying `WilsonAxioms`. The axioms constrain
+`D.integral` only on the admissible submodule, which must contain Gaussians and Euclidean
+propagator products with `M² ≥ 0`; outside it `D.integral` is arbitrary. But
+* every DIS/PDF graph integrand contains the target amplitude `T.amp` (an arbitrary function
+  obeying H3), which is not in that class; and
+* with only the transverse directions continued and `k⁺, k⁻` kept as real integrals (blueprint
+  "DimReg" step 5, module docstring of `WilsonAxioms.lean`), a Minkowski propagator becomes
+  `(k_T² − 2k⁺k⁻ + m² − i0)^{−1}`: effective mass² `m² − 2k⁺k⁻` of either sign, with an `i0`.
+  `propagatorIntegrand` takes a real `M` (so `M² ≥ 0`) and no `i0`.
+So `F`, `pdf` and `regionTermValue` are unconstrained by H1, two Wilson-axiom functionals can
+give different `F`, and R.15 (which ties `F` to 4-d Lebesgue integrals) cannot be proved for a
+general `D`. P0a.4 (agreement with Lebesgue) is only about `radialDimReg`, not about the abstract
+`D`. There is also an inconsistency between docs: the blueprint says "no Wick rotation", while
+`NOTES/design-dimreg.md` §2(b) restores the Wick rotation "in the graph-value definitions" —
+which is unavailable for loops through `T` (no analyticity in `k⁻`; blueprint open question on
+H3).
+
+*Options (need approval, H1):* (a) drop the abstract `D` from the main theorem and use the
+concrete construction (`radialDimReg`, repaired per B3) extended to the integrand class actually
+used, proving the properties needed; (b) enlarge H1: admissible class closed under multiplication
+by bounded integrable functions of the uncontinued variables (to admit `T.amp`), Minkowski
+propagators with `i0`, plus a consistency field "agrees with the Lebesgue integral as `s` → the
+integer dimension for absolutely integrable integrands". Option (b) needs a model (P0b analogue)
+to stay non-vacuous.
+
+*Decision (project lead, 2026-12-02): option (a), no Wick rotation.* The main theorems
+(`dis_factorization*`) no longer take an abstract `DimReg` with `WilsonAxioms`; they use the
+project's construction `radialDimReg` (`MSbarScheme th radialDimReg`). R.15 and P4 likewise. Wilson's
+axioms are now a property of the construction (P0b), not a hypothesis. Graph values keep `k⁺, k⁻` as
+real integrals with Feynman `+i0` propagators; only the transverse integral is continued (docstring
+of `Graphs/FeynmanRules.lean`; `NOTES/design-dimreg.md` §2(b)). This supersedes the bullet "the main
+theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of roadmap step 1.
+
+*Work this creates (open):*
+1. **B3 repair, after the massless case** (project lead, 2026-12-02): `radialDimReg` must be repaired (split at
+   every singular point, `design-dimreg.md` §4) for the statement to have its intended meaning
+   with massive particles. It is off the critical path; see the scheduling note under B3.
+2. **Extend the construction to the DIS integrand class: MOVED FORWARD, ahead of B3** (project lead,
+   2026-12-02, after `NOTES/audit-b3-one-loop.md`). This covers propagators with complex mass
+   `M² − i0` of either sign, the emission phase space after the cut deltas, and the `k⁻`
+   integration with `i0` (light-front form). **Target-amplitude factors are out of scope:** the
+   blob-leg integrals stay 2-dimensional transverse, i.e. ordinary 4-dimensional Lebesgue
+   integrals that are not continued (project lead, 2026-12-02). Only the hard loops and the
+   emitted partons are continued, at `r ≤ 2`. Design draft: `NOTES/design-dimreg-dis-class.md`.
+   Collinear limit first (phase C, `r = 0`), with the real target (phase T) later (project lead,
+   2026-12-03).
+3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
+   tie the dim-reg graph value to the 4-dimensional integrand.
+
+## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated
+
+*Found in review, 2026-12-02. Affects:* R.15, P5.1.
+
+1. It has no integrability hypothesis and holds for all `Q > 0`, but `∫ regionRemainder` is
+   Lebesgue's junk `0` when the remainder is not integrable. Integrability is only available from
+   H5 `integrable`, and only eventually in `Q`. Proposed statement: add `hLR`, `hPC` and conclude
+   `∀ᶠ Q in atTop, F … = …` (enough for P5.1).
+2. Scheme mismatch: `F` uses the MS-bar counterterms `ren.ct` in dim reg, while `disIntegrand`
+   [G.35] uses integrand-level subtractions that, per its own docstring, "differ from MS-bar by a
+   finite renormalization". Then `F − ∑∫(4-d integrand)` is a finite constant times lower-order
+   graphs (e.g. `δZ₂ ×` handbag at `k = 2`), and R.15 fails unless (i) `regionTermValue` uses the
+   same integrand-level subtraction and `F` is restated accordingly, or (ii) the finite
+   differences cancel in the graph sum (Ward identity `Z₁ = Z₂` for the EM vertex) — which must
+   then be a stated and proved lemma, and depends on how G.35 subtracts massless self-energies
+   (zero-momentum subtraction is IR divergent for massless lines).
+
+## B13 — minor: junk values in `accuracyWeight` at `λ* = 0`
+
+`accuracyWeight m a b 0 Q = min (0^a) ((m/0)^b) = 0`, because Lean sets `m / 0 = 0`; physically
+`(m/λ*)^b → ∞` there. H5 `hard` therefore demands `regionRemainder = 0` on `{λ* = 0}`. Harmless iff
+that set is `cutMeasure`-null, which depends on the TODO-defs `regionScale` and `cutMeasure`.
+Suggest either a lemma "`{λ* = 0}` is null" once those are filled, or define the weight with an
+explicit `if λ = 0 then 1`-style convention.
+
+## B14 — `DiracTraceRules` has a model only at `d = 4`
+
+Graph values are evaluated at `d = 4 − 2ε`, but the only model is `DiracModel4`. As B8 adds
+d-dimensional contraction fields, the structure could become inconsistent at non-integer `d`
+without anyone noticing (vacuous `ε ≠ 0` graph values). Suggest a model for every `d ∈ ℂ`
+(e.g. the standard construction with an infinite-dimensional `V` and a formal trace), or at least
+a consistency check of the new fields against the trace rules.

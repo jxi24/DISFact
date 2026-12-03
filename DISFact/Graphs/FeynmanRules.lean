@@ -19,6 +19,20 @@ decisions listed in `NOTES/questions.md` (Q3–Q9: normalization of `α_s` power
 and `i`'s, gauge-parameter treatment, the DIS frame, `F_i` projector normalization, the target
 amplitude's index conventions).
 
+**Dimensional regularization in graph values** (decision of the project lead, 2026-12-02, B11):
+no Wick rotation. The light-cone components `k⁺, k⁻` of each loop momentum stay ordinary real
+integrals, with Feynman `+i0` propagators; only the transverse integral is continued to
+`d − 2 = 2 − 2ε` dimensions, by the functional `D`. The main theorems use the project's own
+construction `D = radialDimReg` ([P0]), not an arbitrary functional obeying Wilson's axioms, so
+these values are determined by the definitions. Defining them needs the radial construction on
+transverse integrands containing target-amplitude factors and propagators with complex mass
+`M² − i0`, `M² = m² − 2k⁺k⁻` of either sign (`NOTES/blockers.md` B11). The 4-dimensional integrand
+[G.35] is formed with the `k⁻` integrals done first (`NOTES/design-lightfront.md`).
+Integrals over the target-leg momenta stay 2-dimensional transverse: they are ordinary
+4-dimensional Lebesgue integrals against `T.amp` and are not continued. Only hard loops and emitted
+partons are regulated by `D` (decision of the project lead, 2026-12-02;
+`NOTES/design-dimreg-dis-class.md`).
+
 **Normalization of graph values** (decisions Q-D2 and Q-D6, 2026-12-02):
 * every graph value carries the labelling factor `1/(nV! · nH!)`; summed over the labellings of
   one isomorphism class this gives the symmetry factor `1/|Aut|`;
@@ -73,18 +87,44 @@ noncomputable def P : LC := ⟨T.Pplus, T.m ^ 2 / (2 * T.Pplus), 0⟩
 (boost covariance: not needed at one loop, since the decay variable is boost invariant and `P⁺`
 is fixed as `Q → ∞`; `NOTES/questions.md` Q11); the amplitude vanishes unless
 the total plus momentum leaving on the left of the cut is a fraction in `(0, 1]` of `P⁺`
-(support); and it is bounded by a power of the leg
+(support); and it falls off faster than any power of the leg
 virtualities measured in units of `m`, uniformly in `P⁺`, so that `k⁻ ~ m²/P⁺` and `k_T ~ m`
-(collinear scaling). -/
+(collinear scaling).
+
+Per-leg support and momentum conservation (decision of the project lead, 2026-12-02, B10): the
+blob conserves momentum (what leaves on the left of the cut returns on the right), and every leg
+has `|k⁺| ≤ P⁺`. Physically this is momentum conservation in the hadron's infinite-momentum frame:
+the spectator system carries non-negative plus momentum, so no parton carries more than `P⁺`
+(`k⁺ ≤ P⁺`), and likewise for an antiparton (`−k⁺ ≤ P⁺`, i.e. `x ≥ −1`; Jaffe 1983 support
+`|x| ≤ 1` of light-cone correlators).
+
+Decay faster than any power (decision of the project lead, 2026-12-02, B10), chosen so that H3
+also serves later pp work: it covers multi-leg blobs (each leg's integral converges), power
+corrections to any order and transverse-momentum moments. Perturbative power-law tails at large
+`k_T` are part of the explicit graphs outside `T`, not of `T` (question for Soper, Q11). -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
   support : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
     0 < (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ∧
       (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1
-  /-- decay in `k⁻` and `k_T` on the collinear scale: for each leg configuration there is a power
-  `N` with `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` -/
-  decay : ∀ legs spins colors, ∃ C N : ℝ, 0 < N ∧ ∀ ks,
+  /-- per-leg support: every leg of a nonzero amplitude has `|k⁺| ≤ P⁺` (momentum conservation
+  in the infinite-momentum frame; decision 2026-12-02, B10) -/
+  leg_support : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    ∀ j, |(ks j).plus| ≤ T.Pplus
+  /-- momentum conservation: the total momentum leaving `T` on the left of the cut equals the total
+  momentum entering `T` on the right (componentwise; decision 2026-12-02, B10) -/
+  conservation : ∀ legs ks spins colors, T.amp legs ks spins colors ≠ 0 →
+    (∑ j with (legs.get j).2 = true, (ks j).plus) =
+        ∑ j with (legs.get j).2 = false, (ks j).plus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).minus) =
+        ∑ j with (legs.get j).2 = false, (ks j).minus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).perp) =
+        ∑ j with (legs.get j).2 = false, (ks j).perp
+  /-- decay in `k⁻` and `k_T` on the collinear scale, faster than any power (decision of the
+  project lead, 2026-12-02, B10): for each leg configuration and **every** `N` there is `C` with
+  `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` -/
+  decay : ∀ legs spins colors, ∀ N : ℝ, ∃ C : ℝ, ∀ ks,
     ‖T.amp legs ks spins colors‖ ≤
       C * ∏ j, (1 + (|(ks j).minus| * T.Pplus + ‖(ks j).perp‖ ^ 2) / T.m ^ 2) ^ (-N)
 
@@ -110,7 +150,8 @@ abbrev CounterTerms (nf : ℕ) : Type := VertexKind nf → ℂ → ℂ
 
 /-- **[G.34] TODO-def. Regulated value of a DIS cut graph:** the contribution of `Γ` to
 `F_i(x, Q²)` at `d = 4 − 2ε` (projector applied, traces taken, loop integrals done with `D`,
-counterterm vertices valued by `ct`, renormalization scale `μ`), as the coefficient of
+counterterm vertices valued by `ct`, renormalization scale `μ`; target-leg momenta integrated in
+4 dimensions, not continued: decision of 2026-12-02), as the coefficient of
 `(g_s/4π)^{gPower Γ} = a_s(μ)^{gPower Γ / 2}` (decision Q-D6, 2026-12-02), including the
 labelling factor `1/(nV! · nH!)` (decision Q-D2, 2026-12-02). -/
 noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
@@ -130,7 +171,8 @@ noncomputable def disIntegrand (th : QCDTheory) (ct : CounterTerms th.nf)
   sorry
 
 /-- **[G.36] TODO-def. Regulated value of a PDF cut graph** for parton `a` at momentum fraction
-`ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]); coefficient of
+`ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]); target-leg momenta integrated in
+4 dimensions, not continued (decision of 2026-12-02); coefficient of
 `(g_s/4π)^{gPower Γ}`, with the labelling factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6,
 2026-12-02). -/
 noncomputable def pdfGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)

@@ -20,9 +20,19 @@ on the definition of the target class (H3).
 ### 1. H1: a concrete dim reg satisfies Wilson's axioms
 P0b `radialDimReg_wilsonAxioms`, with the IR/UV split at every singular point
 (`NOTES/design-dimreg.md` §4, decided 2026-12-02).
-Add a corollary of the main theorem specialized to `radialDimReg` (decided 2026-12-02). Concrete
+~~Add a corollary of the main theorem specialized to `radialDimReg`~~ Superseded (project lead,
+2026-12-02, B11): the main theorems themselves use `radialDimReg`, so P0b is a property of the
+construction rather than a hypothesis, and B3 is done after the massless case works (off the critical path, project lead, 2026-12-02). Concrete
 one-loop checks, such as step 3 and the textbook coefficient function, are stated for it, because
 the Wilson axioms alone do not fix massive-propagator values.
+
+### 1b. B11 item 2: dim reg on the DIS integrand class (moved forward, 2026-12-02)
+Complex masses with `i0`, emission phase space, and blob legs kept 4-dimensional (decided by the
+project lead, 2026-12-02). Design: `NOTES/design-dimreg-dis-class.md`. It is a prerequisite for the
+one-loop graph values, so it comes before step 3.
+Collinear limit first (project lead, 2026-12-03). Phase C, with on-shell collinear target legs
+at `r = 0`, covers C⁽¹⁾, Z⁽¹⁾, the counterterms and the region-term hard parts. Phase T (real
+target, `k_T ≠ 0`) comes later.
 
 ### 2. H3.1: the target class is not empty
 Prove `exists_collinearScaling_nontrivial`:

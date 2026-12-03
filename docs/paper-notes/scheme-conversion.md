@@ -14,9 +14,10 @@ lemmas that would formalize them.
   g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ), with S_ε = (4π)^ε / Γ(1 − ε).
 
   Here Z_g − 1 is a pure pole in ε, order by order in a_s. Equivalently, every order-j QCD
-  counterterm is S_ε^j times a pure pole (`msbarFactor`, `MSbarScheme.Valid.ct_msbar`).
+  counterterm is S_ε^j times a pure pole near ε = 0 (`msbarFactor`, `IsPurePoleNear`,
+  `MSbarScheme.Valid.ct_msbar`; local form decided 2026-12-02, `NOTES/blockers.md` B9).
 - **PDF renormalization.** The kernel Z_{ab}(z; a_s(μ_f), ε) = Σ_j a_s(μ_f)^j Z^{(j)}_{ab}(z, ε) is
-  also MS-bar: Z^{(j)} is S_ε^j times a pure pole (`Valid.Z_msbar`). It is then re-expanded in
+  also MS-bar: Z^{(j)} is S_ε^j times a pure pole near ε = 0 (`Valid.Z_msbar`). It is then re-expanded in
   a_s(μ_r) with `couplingPow`. The source for that expansion is the appendix of
   https://d.lib.msu.edu/etd/6889.
 

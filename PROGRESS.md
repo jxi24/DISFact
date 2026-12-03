@@ -16,6 +16,12 @@ Statements not yet written (they depend on TODO-defs):
 * **P1 (graph-level Ward identity)**, `DISFact/Ward/WardIdentity.lean`: needs [G.35] and [RG.11].
 * **P1b, n gluons with color**: only the two-gluon abelian case is stated so far.
 
+Axiom-clean beyond Lean's three standard axioms (checked with `#print axioms`, 2026-12-02): the
+abstract P3 **[P3.A]** `Subtraction.remainder_isBigO_abstract` (`remainder_bound` is derived from it
+and shows `sorryAx` only through the TODO-defs in its statement), and the B9 certificate
+**[H2.v3]**, **[H2.v9]**; non-vacuity of the fixed H2 clauses **[H2.v10]**, **[H2.v11]**; the Laurent
+expansion of `Γ` at `0` **[R.18]**; H3 non-vacuity **[H3.1]** (Gaussian witness, satisfies the revised H3).
+
 Axiom check: `lake env lean scripts/check_axioms.lean` (currently fails on `sorryAx`, as
 expected).
 
@@ -377,7 +383,11 @@ expected).
 | H4.d2 | `DISFact.accuracyWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Accuracy weight |
 | H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions and power counting |
 | H5 | `DISFact.ApproximatorBounds` | `DISFact/Regions/Hypotheses.lean` | structure | def | Approximator accuracy |
-| H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | sorry | (TODO) H3 is not vacuous |
+| H3.1.d1 | `DISFact.gaussTarget` | `DISFact/Regions/Hypotheses.lean` | def | def | Witness target for H3.1 |
+| H3.1.a | `DISFact.exp_neg_le_mul_rpow` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | A Gaussian falls faster than any power |
+| H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
 | RG.1 | `DISFact.FGraph.InducedConnected` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.2 | `DISFact.CutGraph.attachments` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.3 | `DISFact.CutGraph.isParton` | `DISFact/Regions/Region.lean` | def | def |  |
@@ -394,7 +404,12 @@ expected).
 | H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def. Re-expansion of the coupling |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
+| H1.fin | `DISFact.MSbarScheme.FiniteFor` | `DISFact/Renorm/Hypotheses.lean` | structure | def | Finiteness after renormalization, for one target |
+| R.16 | `DISFact.msbarFactor_eq_zero_iff` | `DISFact/Renorm/Laurent.lean` | theorem | proved | Zeros of the MS-bar factor |
+| R.17 | `DISFact.msbarFactor_ne_zero_near` | `DISFact/Renorm/Laurent.lean` | theorem | proved | `S_ε ≠ 0` near `ε = 0` |
+| R.18 | `DISFact.Gamma_laurent_zero` | `DISFact/Renorm/Laurent.lean` | theorem | proved | Laurent expansion of `Γ` at `0` |
 | R.1 | `DISFact.IsPurePole` | `DISFact/Renorm/MSbar.lean` | def | def | Pure pole in `ε` |
+| R.1a | `DISFact.IsPurePoleNear` | `DISFact/Renorm/MSbar.lean` | def | def | Pure pole near `ε = 0` |
 | R.2 | `DISFact.msbarFactor` | `DISFact/Renorm/MSbar.lean` | def | def | MS-bar factor |
 | R.3.aux | `DISFact.exists_polePart_aux` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
 | R.3 | `DISFact.exists_polePart` | `DISFact/Renorm/MSbar.lean` | theorem | proved | Existence of the pole part |
@@ -413,6 +428,12 @@ expected).
 | R.12 | `DISFact.F` | `DISFact/Renorm/PDF.lean` | def | def | Structure function at `g_s` power `k` |
 | R.13 | `DISFact.tendsto_pdfRenEps` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Renormalized PDFs have the convolution form `Z ⊗ f` |
 | R.14 | `DISFact.pdf_zero` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) The `g_s^0` PDF is the bare tree-level PDF |
+| H2.v2 | `DISFact.msbarFactor_natCast` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
+| H2.v3 | `DISFact.eq_zero_of_isPurePole_div_msbarFactor_pow` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The global pure-pole-quotient form forces the numerator to vanish |
+| H2.v8 | `DISFact.msbarFactor_mul_inv_neg_one_ne_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
+| H2.v9 | `DISFact.not_isPurePole_msbarFactor_mul_inv_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The pre-fix global form rejects `S_ε / ε` |
+| H2.v10 | `DISFact.isPurePoleNear_div_msbarFactor_pow` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | Non-vacuity of the H2 clauses |
+| H2.v11 | `DISFact.isPurePoleNear_msbarFactor_mul_inv_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |
 | P2.d3 | `DISFact.Subtraction.remainder` | `DISFact/Subtraction/Identity.lean` | def | def | Remainder |
@@ -431,10 +452,15 @@ expected).
 | P3.2 | `DISFact.disIntegrand_eq_sum_add_remainder` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Specialized subtraction identity |
 | P3.a | `DISFact.powerScale_isBigO_of_lt` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
 | P3.b | `DISFact.sum_isBigO_powerScale` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
-| P3.c | `DISFact.norm_integral_le_of_signed_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Integrating a signed pointwise bound |
-| P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Pointwise combination |
 | P3.e | `DISFact.remainder_isBigO_of_graph` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound for one graph |
 | P3 | `DISFact.remainder_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound |
+| P3.c | `DISFact.norm_integral_le_of_signed_bound` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Integrating a signed pointwise bound |
+| P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Pointwise combination |
+| P3.A.d1 | `DISFact.Subtraction.collinearPart` | `DISFact/Subtraction/RemainderAbstract.lean` | def | def | Collinear-subtracted term |
+| P3.A.d2 | `DISFact.Subtraction.maximalPart` | `DISFact/Subtraction/RemainderAbstract.lean` | def | def | Maximal-region terms |
+| P3.A.3 | `DISFact.Subtraction.remainder_eq_collinearPart_sub_maximalPart` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved |  |
+| P3.A.1 | `DISFact.Subtraction.remainder_isBigO_of_weights` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Abstract remainder bound, weight form |
+| P3.A | `DISFact.Subtraction.remainder_isBigO_abstract` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Abstract remainder bound |
 | P1a.1 | `DISFact.DiracTraceRules.slash_eq_sub` | `DISFact/Ward/Eikonal.lean` | theorem | proved |  |
 | P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | proved | One-gluon eikonal (Ward) identity, propagator form |
 | P1a.2 | `DISFact.DiracTraceRules.ward_one_gluon_onShell` | `DISFact/Ward/Eikonal.lean` | theorem | proved | Eikonal limit on an on-shell line |

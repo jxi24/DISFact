@@ -31,8 +31,9 @@ remainders against the cut measure (decision Q-D1, 2026-12-02) plus the `ε → 
 dim-reg subtraction terms. (The PDF counterterms in the region terms cancel in the sum over the
 regions of each graph, and the remainder is a 4-dimensional integrand; beyond one loop see
 `NOTES/blockers.md` B1.) -/
-theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th D) (hD : D.WilsonAxioms)
-    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) {k : ℕ} (hk : k ≤ 2)
+theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) {x Q μr μf : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1) (hQ : 0 < Q) (hμr : 0 < μr)
     (hμf : 0 < μf) :
     F ren T k i x Q μr =
@@ -45,8 +46,9 @@ theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th D) (hD : D.WilsonAx
 sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar PDF
 renormalization at `μf`) tends, as `ε → 0`, to the `(g_s/4π)^k` term of the product of
 coefficients (powers of `a_s`) and PDFs (powers of `g_s/(4π)`), decision Q-D6, 2026-12-02. -/
-theorem tendsto_sum_regionTermValue (ren : MSbarScheme th D) (hD : D.WilsonAxioms)
-    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (k : ℕ)
+theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T) (k : ℕ)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,

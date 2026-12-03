@@ -99,6 +99,11 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
 - **Q11 — H3. PROVISIONAL for one loop (project lead, 2026-12-02).** Keep support + decay; no boost
   covariance (decay variable `|k⁻|P⁺ + k_T²` is boost invariant, P⁺ fixed as Q → ∞); no
   k⁻-analyticity (no contour deformation at one loop). For Soper: needed at higher orders?
+  **Update (project lead, 2026-12-02, B10):** H3 also requires momentum conservation across the
+  cut and `|k⁺| ≤ P⁺` for every leg (`leg_support`, `conservation`), both from momentum conservation
+  in the hadron's infinite-momentum frame. Decay is faster than any power (decision 2026-12-02, with
+  pp in mind). For Soper: is that acceptable, given that perturbative power-law tails at large k_T
+  are then assigned to the graphs outside the blob?
 - **Q12 — Region order. PROVISIONAL (one loop): confirmed** `R ≤ R'` iff `A(R') ⊆ A(R)`;
   collinear < hard (Collins §10.1.3–4).
 - **Q13 — Approximators. PROVISIONAL (one loop).** `T_c`: project momenta entering H onto k⁺,
@@ -136,3 +141,17 @@ Recorded in `NOTES/design-qd.md` and `NOTES/design-dimreg.md`.
 **Note (Agent B, R.4):** `IsPurePole.eq_of_sub_analyticAt` concludes equality everywhere only
 because Lean sets `0^(negative) = 0`. If `IsPurePole` is ever restricted to a punctured
 neighbourhood, R.4 must conclude equality on that neighbourhood.
+
+**Decision (project lead, 2026-12-02, B9):** H2's pure-pole clauses are local, [R.1a]
+`IsPurePoleNear` (agreement with a global `IsPurePole` on a punctured neighbourhood of 0).
+`IsPurePole` itself and R.4 are unchanged.
+
+## Decision on B11 (project lead, 2026-12-02)
+
+- **Dim reg in the main theorem:** option (a). The main theorems use the construction
+  `radialDimReg`, not an arbitrary `DimReg` obeying Wilson's axioms (the axioms do not determine
+  graph values containing the target amplitude or Minkowski propagators). Supersedes
+  `NOTES/design-dimreg.md` §4 "the main theorems stay general".
+- **Wick rotation:** none. `k⁺, k⁻` stay real integrals with `+i0` propagators; only the transverse
+  integral is continued (consistent with the blueprint's dim-reg step 5 and with the `k⁻`-first
+  light-front form of `NOTES/design-lightfront.md`).
