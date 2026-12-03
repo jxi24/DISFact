@@ -940,7 +940,7 @@ expected).
 | GE.E5 | `DISFact.GE.D4` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | The four-dimensional Dirac model |
 | GE.E6 | `DISFact.GE.hList` | `DISFact/Graphs/GraphExpr.lean` | def | def | Half-edges at a vertex |
 | GE.E6a | `DISFact.GE.findField` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E6b | `DISFact.GE.slotField` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slot matching |
+| GE.E6b | `DISFact.GE.slotField` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slot matching by equal species |
 | GE.E6c | `DISFact.GE.slotHE` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E7 | `DISFact.GE.photonWeight` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon weight |
 | GE.E8 | `DISFact.GE.cutLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop classes |
@@ -1086,3 +1086,12 @@ expected).
 | N.K9 | `DISFact.Model.SM.gluonPropNum_feynman` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Feynman gauge |
 | N.K9 | `DISFact.Model.SM.gluonPropNum_left` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
 | N.K10 | `DISFact.Model.SM.ct_eval` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Counterterm vertices |
+| GE.E1d | `DISFact.GE.evColor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Colour label used by the evaluator |
+| GE.E1e | `DISFact.GE.evColorFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1f | `DISFact.GE.evColorDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1g | `DISFact.GE.toColorIdx` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9b | `DISFact.GE.isPdfOp` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9c | `DISFact.GE.eikNext` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next half-edge of a Wilson line |
+| GE.E9d | `DISFact.GE.eikChain` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9a | `DISFact.GE.eikNear` | `DISFact/Graphs/GraphExpr.lean` | def | def | Operator-side half-edges |
+| GE.E13a | `DISFact.GE.opFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | PDF operator factor |

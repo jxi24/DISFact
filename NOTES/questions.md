@@ -203,8 +203,10 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   kept); `g_s = 4π`, so the value is the coefficient of `(g_s/4π)^{gPower}`; and the d-dimensional
   `F_i` projectors of Q9 inverted at `d = 4`. Proposal: fix all of these against the Born check
   `F₂⁽⁰⁾ = x Σ e_q² f_q` (Agent H's per-topology checks). (GE.14, GE.15, G.34, G.35)
-- **Q-G6 — how `evalD` [GE.15] realizes `d`-dimensional numerators (pending, Agent G,
-  2026-12-03).** `termEval` (`d = 4`) sums explicit `Fin 4` Dirac and Lorentz components. In
+- **Q-G6 — how `evalD` [GE.15] realizes `d`-dimensional numerators. DECIDED (project lead,
+  2026-12-03, PR #14): option (a), CDR at the word level.** Build N's `DiracWord` with symbolic
+  `l_T`, reduce `l̸_T X l̸_T ↦ (l_T²/(d − 2))·sandwich_T(X)` before evaluating in
+  `DiracModelD.rules d`; target-leg indices stay 4D; N owns the reduction lemma. Original question: `termEval` (`d = 4`) sums explicit `Fin 4` Dirac and Lorentz components. In
   `evalD` that is not enough for CDR, which Q-M3 needs and the textbook MS-bar coefficient
   functions assume:
   - loop-internal Lorentz contractions on one fermion line need N's `sandwich`
