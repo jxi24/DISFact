@@ -47,6 +47,59 @@ noncomputable def propagatorProduct (r : ℕ) (l : List (EuclideanSpace ℝ (Fin
     DRIntegrand r :=
   fun v ρ => (l.map fun t => propagatorIntegrand r t.1 t.2.1 t.2.2 v ρ).prod
 
+/-- **[P0.E1.d1] Complex-mass domain** (E1(a), project lead 2026-12-03): the open lower half plane
+`Im μ < 0` together with the non-negative reals `μ ≥ 0`. The Feynman `i0` is reached as the boundary
+value `μ = B − iη`, `η → 0⁺`, from inside this set ([P0.E1.13]). The set is convex, so
+Feynman-parameter combinations of masses in it stay in it. -/
+def complexMassDomain : Set ℂ := {μ | μ.im < 0 ∨ (μ.im = 0 ∧ 0 ≤ μ.re)}
+
+/-- **[P0.E1.d2] Euclidean propagator power with a complex mass** `((v + p)² + k_⊥² + μ)^{−b}`
+(E1(a), project lead 2026-12-03), intended for `μ ∈ complexMassDomain`: `μ` in the open lower half
+plane or `μ ≥ 0`. The real-mass `propagatorIntegrand r p M b` is the case `μ = M²`
+([P0.E1.1]).
+
+**Branch warning (E1(c)).** The power is Mathlib's principal `cpow`, with `arg ∈ (−π, π]`. For
+`μ` in the lower half plane the base `(v + p)² + k_⊥² + μ` stays in the lower half plane, where
+this is the principal branch reached from below. At an exactly negative real base Mathlib takes
+`arg = π`, i.e. the value **from above**, which is the wrong side of the cut for the Feynman
+prescription. So never evaluate at a negative real `μ` directly: a negative real `B` is reached
+only as the limit `μ = B − iη`, `η → 0⁺` ([P0.E1.13]), which gives `arg → −π`. -/
+noncomputable def propagatorIntegrandC (r : ℕ) (p : EuclideanSpace ℝ (Fin r)) (μ : ℂ) (b : ℂ) :
+    DRIntegrand r :=
+  fun v ρ => (((‖v + p‖ ^ 2 + ρ ^ 2 : ℝ) : ℂ) + μ) ^ (-b)
+
+/-- **[P0.E1.d3] Product of complex-mass propagator powers**
+`∏ᵢ ((v + pᵢ)² + k_⊥² + μᵢ)^{−bᵢ}`. The same branch warning as [P0.E1.d2] applies. -/
+noncomputable def propagatorProductC (r : ℕ) (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) :
+    DRIntegrand r :=
+  fun v ρ => (l.map fun t => propagatorIntegrandC r t.1 t.2.1 t.2.2 v ρ).prod
+
+/-- **[P0.E1.1] The real-mass propagator is the case `μ = M²`.** -/
+theorem propagatorIntegrandC_ofReal_sq (r : ℕ) (p : EuclideanSpace ℝ (Fin r)) (M : ℝ) (b : ℂ) :
+    propagatorIntegrandC r p ((M : ℂ) ^ 2) b = propagatorIntegrand r p M b := by
+  funext v ρ
+  simp only [propagatorIntegrandC, propagatorIntegrand]
+  push_cast
+  rfl
+
+/-- **[P0.E1.2] The real-mass propagator product is the case `μᵢ = Mᵢ²`.** -/
+theorem propagatorProductC_ofReal_sq (r : ℕ) (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) :
+    propagatorProductC r (l.map fun t => (t.1, (t.2.1 : ℂ) ^ 2, t.2.2)) =
+      propagatorProduct r l := by
+  funext v ρ
+  simp only [propagatorProductC, propagatorProduct, List.map_map]
+  congr 1
+  refine List.map_congr_left fun t _ => ?_
+  simp only [Function.comp_apply]
+  rw [propagatorIntegrandC_ofReal_sq]
+
+/-- **[P0.E1.3]** Real squared masses lie in the complex-mass domain. -/
+theorem ofReal_sq_mem_complexMassDomain (M : ℝ) : (M : ℂ) ^ 2 ∈ complexMassDomain := by
+  right
+  constructor
+  · rw [← ofReal_pow, ofReal_im]
+  · rw [← ofReal_pow, ofReal_re]; positivity
+
 /-- **[H1.d6] Translation** `f(v + p, ρ)`. -/
 def translate {r : ℕ} (f : DRIntegrand r) (p : EuclideanSpace ℝ (Fin r)) : DRIntegrand r :=
   fun v ρ => f (v + p) ρ
@@ -222,7 +275,11 @@ end DR
 
 /-- **[P0] The radial-continuation dim-reg functional.** Its value is the meromorphic continuation,
 from the region where the parallel-space integral converges, of the radially continued integral.
-Admissible integrands: the span of Gaussians, propagator products and their rescalings.
+Admissible integrands: the span of Gaussians, propagator products and, since E1(a) (project lead,
+2026-12-03), complex-mass propagator products with masses in `complexMassDomain`
+([P0.E1.d3]), all rescaled and translated. The E1 generators contain the real-mass ones
+(`μ = M²`, [P0.E1.2]); the real-mass disjunct is kept so that existing membership proofs are
+unchanged. H1 (`DimReg.WilsonAxioms`) only requires real masses, a lower bound on the class.
 **Known defect (`NOTES/blockers.md` B3):** for `r ≥ 1` this violates linearity when a summand is
 scaleless; to be redesigned in wave 1 (the statement of P0b stays). -/
 noncomputable def radialDimReg : DimReg where
@@ -231,7 +288,9 @@ noncomputable def radialDimReg : DimReg where
     {f | ∃ (c : ℝ) (p : EuclideanSpace ℝ (Fin r)), 0 < c ∧
       (f = DR.translate (DR.rescale (DR.gaussian r) c) p ∨
        ∃ l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ), (∀ t ∈ l, 0 ≤ t.2.1) ∧
-         f = DR.translate (DR.rescale (DR.propagatorProduct r l) c) p)}
+         f = DR.translate (DR.rescale (DR.propagatorProduct r l) c) p ∨
+       ∃ l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ), (∀ t ∈ l, t.2.1 ∈ DR.complexMassDomain) ∧
+         f = DR.translate (DR.rescale (DR.propagatorProductC r l) c) p)}
 
 /-- **[P0b] (TODO) The radial construction obeys Wilson's axioms.** -/
 theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms := by sorry
