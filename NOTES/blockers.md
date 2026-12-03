@@ -310,7 +310,7 @@ without anyone noticing (vacuous `ε ≠ 0` graph values). Suggest a model for e
 (e.g. the standard construction with an infinite-dimensional `V` and a formal trace), or at least
 a consistency check of the new fields against the trace rules.
 
-## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — OPEN, lead decision
+## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — OPEN, phase T (decision deferred)
 
 *Found by Agent G, 2026-12-03 (`NOTES/report-agent-G-O1.md` §2, §6). Affects:* `design-lightfront.md`
 §4 (O1), [G.35] `disIntegrand`, H4/H5 in light-front form.
@@ -324,3 +324,7 @@ cannot hold in `L¹` there. Option (a) of O1 (combine cuts) does not cancel them
 target-side intermediate states. Multi-leg blobs add the eikonal pole at `k₂⁺ = 0`. Options:
 (b) of O1 (`i0 = η > 0`, H4/H5 uniform in `η`), possibly with a regularity clause in H3; or keep the
 light-front `disIntegrand` to phase C until phase T starts. Nothing in phase C is blocked.
+
+**Decision (lead, 2026-12-03): phase C first.** The light-front `disIntegrand`/`disGraphValue`
+machinery is built for phase C (on-shell collinear target legs, `r = 0`). The choice between option
+(b) (finite `η`, uniform statements) and alternatives is deferred to the start of phase T.

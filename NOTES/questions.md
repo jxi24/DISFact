@@ -158,14 +158,21 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 
 ## From Agent G, light-front O1/R1 report (2026-12-03, `NOTES/report-agent-G-O1.md`)
 
-- **Q-G1 — LSZ for on-shell external lines in phase C (pending).** Self-energy and counterterm
+- **Q-G1 — LSZ for on-shell external lines in phase C. DECIDED (lead 2026-12-03): the standard
+  convention.** Each on-shell external or cut line gets a factor `√R`. External-leg self-energies
+  are amputated (not included as insertions); counterterm insertions on external lines likewise.
+  For massless quarks and gluons in dim reg the on-shell self-energy is scaleless (`δZ_OS = 0`), so
+  each such leg contributes `½(δZ_OS − δ₂^{MS-bar}) = −½ δ₂^{MS-bar}`, a pole that is UV in form and
+  IR in origin. Original question: Self-energy and counterterm
   insertions on an on-shell massless external partonic line, and on the cut line next to the cut,
   give a propagator `1/(p² + i0)` at `p² = 0` (on the cut line, times `δ⁺(p²)`). These are
   ill-defined pointwise. Which convention do G.37/G.38 use? Proposal (standard massless MS-bar):
   such graphs are amputated; the loop on the external line is replaced by the on-shell residue
   factor (scaleless, 0 in dim reg), and each external line keeps half of its field counterterm.
   (`partonicDISValue`, `partonicPDFValue`, `disGraphs`)
-- **Q-G2 — one-loop instantaneous terms (pending, report §4.3).** The `γ⁺p²/(2p⁺)` pieces of the
+- **Q-G2 — one-loop instantaneous terms. DECIDED (lead 2026-12-03): adopted.** They are defined
+  as 0 in `disGraphValue` (scaleless pointwise in `l⁺`; covariantly a massless tadpole). Their role
+  in `disIntegrand` stays tied to B12. Original question (report §4.3): The `γ⁺p²/(2p⁺)` pieces of the
   R1 split leave single-denominator terms whose `l⁻` integral still decays only like `1/l⁻`.
   Proposal: define them as 0 in `disGraphValue` (their covariant dim-reg value: zero-mode
   coefficient times the massless tadpole). Their treatment in the 4-dimensional `disIntegrand`

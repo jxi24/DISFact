@@ -302,6 +302,16 @@ loop, and option (a) alone is not enough.
 
 ## 7. Decisions and questions for the project lead
 
+**DECIDED (project lead, 2026-12-03): the recommendations below are adopted.**
+1. Phase C first; the phase-T choice is deferred (B15 stays open, "phase T").
+2. Q-G2 adopted: instantaneous terms are 0 in `disGraphValue`; their role in `disIntegrand` stays
+   tied to B12.
+3. Cut-line rule adopted; `design-lightfront.md` §2 amended.
+4. Q-G1: the standard LSZ convention (amputated external self-energies, `−½ δ₂^{MS-bar}` per
+   massless on-shell leg); recorded in `NOTES/questions.md`.
+
+The original questions follow.
+
 1. **O1 for `disIntegrand` (phase T).** Outcome (ii) occurs (§6). Choose between:
    - (b) keep `i0 = η > 0` in the 4-dimensional integrand, with H4/H5 uniform in `η` and the limit
      taken last, as in E1(b). This is the natural match to E1, and the residue formula of §2 gives

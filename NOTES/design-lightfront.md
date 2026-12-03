@@ -20,6 +20,12 @@ real `k⁺` and `k_T`. This is the light-front form Collins uses for collinear p
 ## 2. Cut lines and the cut measure [G.31a]
 - On a cut line, `2π δ⁺(k²)` fixes `k⁻ = k_T²/(2k⁺)` with `k⁺ > 0`. Its Jacobian `1/(2k⁺)` and
   the step function `θ(k⁺)` go **into the integrand**.
+- **Amendment (project lead, 2026-12-03, decision 3 on `NOTES/report-agent-G-O1.md` §7):** `δ⁺`
+  is solved for whichever light-front component of the cut line is **not** an integration
+  variable. For an emitted parton whose `(k⁺, k_T)` are loop variables this is the rule above. For
+  the struck quark `K = k + q` of the Born and virtual graphs in phase C, no loop momentum flows
+  through `K` and `K⁺ = (1 − z)k⁺`, so `2π δ⁺(K²) = 2π δ(1 − z)/(2k⁺q⁻)`: a `δ(1 − z)` term of the
+  `CoeffFn` (G.37), not a fixing of a minus component.
 - So `cutMeasure Γ` becomes Lebesgue measure on the light-front variables, or the same measure
   restricted to a support set. Proposal: define `cutMeasure Γ := volume`. It is then no longer a
   TODO-def, and all the cut structure lives in `disIntegrand`.
