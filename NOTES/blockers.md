@@ -512,7 +512,7 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    at `t*`.
 
 
-## B19 — real target: final-state singularities lie inside the target-leg integral — OPEN (lead decision)
+## B19 — real target: final-state singularities lie inside the target-leg integral — MOVED TO PHASE T (lead, 2026-12-03)
 
 *Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12-constants.md` §2.2). Affects:* G.34, G.35,
 H5 `integrable`, R.15 for real targets (phase T).
@@ -529,3 +529,6 @@ Options: (A) a Hölder-regularity clause in H3 plus a final-state momentum mappi
 plus prescription), with H5 stated per sum of cuts — recommended; (B) Collins' uncut forward
 amplitude with the final-state contour deformed (as B15 (b′)), `F` as a discontinuity;
 (C) defer real targets. Phase C (partonic) is unaffected.
+
+*Decision (project lead, 2026-12-03): moved to phase T.* Options (A), (B), (C) stay open until
+phase T starts.

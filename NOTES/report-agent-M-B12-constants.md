@@ -171,7 +171,8 @@ collinear at `K² → 0` coincide there). That is the first item if (A) is chose
 1. B12.5 cut-line rule (R-cut) for G.34: amputate cut-line self-energy and counterterm insertions
    (value `0`) and put the residue factor `R = 1 − ct(ctQuark f 1)` on cut massless lines.
    Coordinate with G (`agent-g-graph-values`).
-2. B19: option (A), (B) or (C).
+2. B19: option (A), (B) or (C). *Decision (lead, 2026-12-03): moved to phase T; the options stay
+   open until then.*
 3. Whether the vertex constant should be checked in phase-T kinematics (`k_T ≠ 0`) before G.35 is
    written for real targets.
 
