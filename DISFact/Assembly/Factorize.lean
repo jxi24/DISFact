@@ -16,7 +16,20 @@ open Filter Set Topology MeasureTheory Asymptotics
 
 variable {th : QCDTheory} {D : DimReg}
 
-/-- **[P4.d1] TODO-def. Dim-reg value of a subtraction term.** The value at `d = 4 − 2ε` of
+/-- **[P4.d1.1] TODO-def. MS-bar PDF counterterm of a region term** at the factorization scale
+`μf` (Collins (2011) §10.1.4: the approximator includes the renormalization of the collinear
+factor). With `C_R` the region term built with `approx` [RG.13.d1] and `C_R^ren` the one built
+with the renormalizing approximator `T_R + K_R`, where `K_R` replaces, term by term, the collinear
+subgraph `A(R)` by `Z^{(j)}_{ab}(ε)` (`ren.Z`, re-expanded from `a_s(μf)` to `a_s(μr)` with
+`ren.couplingPow`) convolved with the tree-level `A_b` (interface N5, [GE.11c]), this is
+`evalD D (C_R − C_R^ren) ε`. It is `0` when `A(R)` has no QCD vertex (tree-level `A`). Needs the
+[GE.11c] kernel to be `CoeffFn`-valued with the tree parton `b` (asked of Agent G,
+2026-12-03). -/
+noncomputable def regionPdfCt (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) : ℂ :=
+  sorry
+
+/-- **[P4.d1] Dim-reg value of a subtraction term.** The value at `d = 4 − 2ε` of
 `C_R Γ` integrated with the dim-reg functional `D`, with the approximator including the MS-bar
 renormalization of the parton densities at the factorization scale `μf` (Collins (2011)
 §10.1.4: "we define the approximator to include such renormalization"). Needs a `d`-dimensional
@@ -25,10 +38,44 @@ extension of the integrands of [G.35] (`NOTES/blockers.md` B1).
 `C_R Γ` is built from the same integrand as the remainder: the `d`-dimensional extension of
 `disIntegrand` [G.35] with its integrand-level UV subtractions (decision of the project lead,
 2026-12-03, B12 option (iii)). So `∑_R regionTermValue + DR[remainder] = DR[disIntegrand]`, and
-the PDF counterterms cancel in the sum over the regions of each graph. -/
+the PDF counterterms cancel in the sum over the regions of each graph.
+
+**Body** (decision of the project lead, 2026-12-03, B18 option S1): the dim-reg evaluation
+[GE.17] of the region term's graph expression [RG.13.d1], minus the PDF counterterm
+[P4.d1.1]. The identity above is [P4.d1.3]. -/
 noncomputable def regionTermValue (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) (ε : ℂ) : ℂ :=
+  GE.evalD D (regionTermExpr th ren.ct T Γ i x Q μr R) ε -
+    regionPdfCt ren T Γ i x Q μr μf R ε
+
+/-- **[P4.d1.d2] Dim-reg value of the remainder** `DR[Γ − ∑_R C_R Γ]`: the dim-reg evaluation
+[GE.17] of the remainder's graph expression [RG.15.d1]. -/
+noncomputable def regionRemainderValue (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) : ℂ :=
+  GE.evalD D (regionRemainderExpr th ren.ct T Γ i x Q μr) ε
+
+/-- **[P4.d1.2] (TODO) The PDF counterterms cancel over the regions of a graph** (P4.d1
+docstring; Collins §10.1.4). Needs the content of [GE.15] and of [P4.d1.1]. -/
+theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
+    ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
   sorry
+
+/-- **[P4.d1.3] One-loop subtraction identity, per graph** (the claim of the P4.d1 docstring):
+`∑_R regionTermValue + DR[remainder] = DR[Γ]`, where `DR[Γ]` is the graph value [G.34]. From
+linearity of [GE.17], the subtraction identity [I.2] and [P4.d1.2]. -/
+theorem sum_regionTermValue_add_remainderValue (ren : MSbarScheme th D)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
+    ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε +
+        regionRemainderValue ren T Γ i x Q μr ε =
+      disGraphValue th D ren.ct T Γ i x Q μr ε := by
+  have h := Subtraction.sum_map_subtractionTerm_add_ct_add_map_remainder
+    (fun R' => (approx T Γ R' x Q).toAddMonoidHom) (GE.disExpr th ren.ct T Γ i x Q μr)
+    ((Pi.evalAddMonoidHom (fun _ : ℂ => ℂ) ε).comp (GE.evalD D).toAddMonoidHom)
+    (fun R => -regionPdfCt ren T Γ i x Q μr μf R ε)
+    (by rw [Finset.sum_neg_distrib, sum_regionPdfCt_eq_zero, neg_zero])
+  simpa [regionTermValue, regionRemainderValue, regionTermExpr, regionRemainderExpr,
+    disGraphValue, sub_eq_add_neg] using h
 
 /-- **[R.15] (TODO) Split of the structure function at one loop.** For a target obeying H3, H1
 finiteness, H4 and H5, `k ≤ 2` (decision Q-D6, 2026-12-02) and all large `Q`: the dim-reg

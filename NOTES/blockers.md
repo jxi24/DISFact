@@ -596,3 +596,11 @@ RG.15c, H4, H5 and P3 statements unchanged; [P4.d1] body = `evalD (C_R Γ)` minu
 counterterm term; the one-loop subtraction identity follows from linearity of `evalD` and P2
 ([I.1], [I.2]). Agent I writes against the interface agreed with G
 (`NOTES/interface-graphexpr.md`) and does not define `GraphExpr`.
+
+*Implemented (Agent I, 2026-12-03, branch `agent-i-approx`, on G's API from PR #14):* [RG.11]
+`approx` = linear extension of `approxTerm` (momentum projection on the inflow loops, K-gluons on
+sides with a quark, and the TODO-def `partonProj` for the Q-I4/Q-I5 projections, which waits for
+G's pair insertion); [RG.12] `regionScale` from the routing, with on-shell `k⁻` (Q-I7);
+[RG.13]–[RG.15] through `eval`; RG.15c and P3 re-proved ([I.4]); [P4.d1] = `evalD (C_R)` minus
+the TODO-def `regionPdfCt`; the per-graph identity [P4.d1.3] is proved from [I.2] and the TODO
+[P4.d1.2] (the PDF counterterms cancel over the regions).

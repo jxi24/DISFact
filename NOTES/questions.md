@@ -229,3 +229,20 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 - **Q-I3 — momentum routing and the residue value of `k⁻` in [RG.12]. DECIDED (lead, 2026-12-03): G owns
   `MomentumRouting`.** `regionScale` needs line momenta as functions of `ℓ` (`MomentumRouting`,
   `NOTES/agent-D.md` §4.1) and G's choice of the `k⁻` residue value on virtual lines (B18 §3).
+- **Q-I4 — spinor projector of the quark entering `H`. DECIDED (lead, 2026-12-03): the trace
+  (Fierz) form**, Collins: `A → (γ⁻/2)·tr(γ⁺A/2)` (Q13's "`γ⁺γ⁻/4`"). It is a rank-1 operator on
+  the *pair* of Dirac indices at the two quark attachments of `A` (left and right of the cut), so it
+  needs a pair insertion in [GE.12] `Term` (Agent G asked to add it). The half-projector form
+  `P·A·P'` was not chosen. (`partonProj` [RG.11.d7])
+- **Q-I5 — physically polarized gluon entering `H`. DECIDED (lead, 2026-12-03): the transverse
+  projection `−g_T^{μν}` over `d − 2` dimensions**, consistent with the Q7 gluon operator and the
+  `d − 2` polarization average, normalized so that the tree-level partonic PDF is `δ(1 − ξ)`.
+  (`partonProj` [RG.11.d7])
+- **Q-I6 — routing of `q`. OPEN (G).** `approx` projects, in `H`, every loop variable occurring in
+  an `A`–`H` line momentum ([RG.11.d3]). This projects every inflow exactly when the routing
+  carries no `q` on `A`–`H` lines, i.e. `q` flows only through vertices outside every region's `A`.
+  Asked G for a routing with this property, or a lemma. (`inflowLoops`, `regionScale`)
+- **Q-I7 — `k⁻` in the region scale. CHOICE (Agent I, 2026-12-03; G left it to I).** [RG.12]
+  uses the on-shell value `k_T²/(2k⁺)` ([LF.7]) for every line of `A(R)`, cut or virtual, instead
+  of a residue value (which depends on the term). It has the same collinear scaling. For the lead
+  to confirm. (`regionScale`)

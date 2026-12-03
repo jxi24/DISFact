@@ -29,8 +29,7 @@ theorem disIntegrand_eq_sum_add_remainder (ct : CounterTerms th.nf) (T : TargetS
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
     disIntegrand th ct T Γ i x Q μr =
       ∑ R : Region Γ, regionTerm th ct T Γ i x Q μr R + regionRemainder th ct T Γ i x Q μr := by
-  rw [regionRemainder, Subtraction.remainder]
-  simp only [regionTerm]
+  rw [regionRemainder_eq]
   abel
 
 /-- **[P3.a]** A power scale with a larger exponent is dominated by a smaller pure power:
@@ -68,6 +67,31 @@ theorem sum_isBigO_powerScale {α : Type*} {m : ℝ} (hm : 0 < m) (s : Finset α
     · linarith [min_le_right p₁ p₂, lt_min hp₁ hp₂]
 
 
+/-- **[I.4] Abstract remainder bound for a difference** (the content of [P3.A.1] without the
+approximators): if `r = c − m` pointwise, `min(A, B) E` is eventually integrable with integral
+`O(g)`, `c` and `m` are `≤ C A E` a.e. and `r` is `≤ C B E` a.e., then `∫ r = O(g)`. Used for P3
+after the approximators moved to graph expressions (B18, S1). -/
+theorem integral_isBigO_of_sub_bounds {α β : Type*} [MeasurableSpace α] {l : Filter β}
+    (μ : Measure α) (r c mx : β → α → ℂ) (A B E : β → α → ℝ) (g : β → ℝ)
+    (hr : ∀ Q, r Q = c Q - mx Q) (hE : ∀ Q ℓ, 0 ≤ E Q ℓ)
+    (hint : ∀ᶠ Q in l, Integrable (fun ℓ => min (A Q ℓ) (B Q ℓ) * E Q ℓ) μ)
+    (hO : (fun Q => ∫ ℓ, min (A Q ℓ) (B Q ℓ) * E Q ℓ ∂μ) =O[l] g)
+    (hcol : ∃ C : ℝ, ∀ᶠ Q in l, ∀ᵐ ℓ ∂μ,
+      ‖c Q ℓ‖ ≤ C * A Q ℓ * E Q ℓ ∧ ‖mx Q ℓ‖ ≤ C * A Q ℓ * E Q ℓ)
+    (hhard : ∃ C : ℝ, ∀ᶠ Q in l, ∀ᵐ ℓ ∂μ, ‖r Q ℓ‖ ≤ C * B Q ℓ * E Q ℓ) :
+    (fun Q => ∫ ℓ, r Q ℓ ∂μ) =O[l] g := by
+  obtain ⟨Cc, hCc⟩ := hcol
+  obtain ⟨Ch, hCh⟩ := hhard
+  obtain ⟨K, σ, hK, hσ, hb⟩ := pointwise_two Cc Ch
+  refine IsBigO.trans ?_ hO
+  refine IsBigO.of_bound K ?_
+  filter_upwards [hCc, hCh, hint] with Q hc hh hiQ
+  refine norm_integral_le_of_signed_bound hK hσ hiQ ?_
+  filter_upwards [hc, hh] with ℓ h1 h2
+  refine hb _ _ _ _ (norm_nonneg _) (hE Q ℓ) ?_ h2
+  rw [hr Q, Pi.sub_apply]
+  linarith [norm_sub_le (c Q ℓ) (mx Q ℓ), h1.1, h1.2]
+
 /-- **[P3.e] Remainder bound for one graph** (multi-scale H4/H5, decision Q-RG17/D4 option 1,
 2026-12-02): for a DIS graph with `gPower ≤ 2`, a.e. `|r| ≤ K σ · accuracyWeight · E`, and H4
 integrates this against `cutMeasure Γ`. -/
@@ -83,10 +107,13 @@ theorem remainder_isBigO_of_graph (ren : MSbarScheme th D) (T : TargetSubgraph t
   refine ⟨p, hp, N, ?_⟩
   have hcol := hPC.collinear k hk i x μr hμr Γ hΓ
   have hhard := hPC.hard k hk i x μr hμr Γ hΓ
-  simp only [collinearSubtracted, maximalTerms, regionTerm] at hcol
-  exact Subtraction.remainder_isBigO_abstract (cutMeasure Γ)
-    (fun Q R' => (approx T Γ R' x Q).toAddMonoidHom) (fun Q => disIntegrand th ren.ct T Γ i x Q μr)
-    (collinearScale T Γ) (hLR.envelope i x μr Γ) T.m hLR.a hLR.b _
+  exact integral_isBigO_of_sub_bounds (cutMeasure Γ)
+    (fun Q => regionRemainder th ren.ct T Γ i x Q μr)
+    (fun Q => collinearSubtracted th ren.ct T Γ i x Q μr)
+    (fun Q => maximalTerms th ren.ct T Γ i x Q μr)
+    (fun Q ℓ => (collinearScale T Γ Q ℓ / Q) ^ hLR.a)
+    (fun Q ℓ => (T.m / collinearScale T Γ Q ℓ) ^ hLR.b) (hLR.envelope i x μr Γ) _
+    (fun Q => regionRemainder_eq_sub th ren.ct T Γ i x Q μr)
     (hLR.envelope_nonneg i x μr Γ) hint hO hcol hhard
 
 /-- **[P3] Remainder bound** (one loop; decisions Q-D1, Q-D6 and Q-RG17/D4 option 1, 2026-12-02):
