@@ -4,6 +4,7 @@ import DISFact.Foundations.Dirac
 import DISFact.Foundations.DiracModelD
 import DISFact.Foundations.Color
 import DISFact.Foundations.ColorSU3
+import DISFact.Foundations.ColorQuartic
 import DISFact.Foundations.Residue
 import DISFact.DimReg.Radial
 import DISFact.DimReg.Continuation
@@ -28,6 +29,7 @@ import DISFact.Graphs.CDR
 import DISFact.Graphs.Model.SM
 import DISFact.Graphs.Model.SMChecks
 import DISFact.Graphs.Model.Rules
+import DISFact.Graphs.Model.SMChecksExtra
 import DISFact.Subtraction.Identity
 import DISFact.Subtraction.RemainderAbstract
 import DISFact.Renorm.MSbar
