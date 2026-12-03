@@ -1,5 +1,6 @@
 import DISFact.Graphs.CutGraph
 import DISFact.Foundations.LightCone
+import DISFact.Graphs.LightFront
 import DISFact.DimReg.WilsonAxioms
 import DISFact.Renorm.MSbar
 
@@ -130,19 +131,25 @@ structure CollinearScaling : Prop where
 
 end TargetSubgraph
 
-/-- **[G.31] Loop momenta** of a cut graph (real, 4-dimensional). -/
-abbrev LoopMomenta {nf : ℕ} (Γ : CutGraph nf) : Type := Fin Γ.g.loops → Mink
+/-- **[G.31] Loop momenta** of a cut graph, in light-front variables: `(k⁺, k_T) ∈ ℝ × ℝ²` per
+loop ([LF.6]). Each loop's `k⁻` integral is done first: by residues for a virtual loop ([G.35b]),
+or by the cut `δ⁺` for a loop through a cut line ([LF.9], [LF.10]). Changed from
+`Fin Γ.g.loops → Mink` by the approved light-front design (`NOTES/design-lightfront.md` §1, project
+lead 2026-12-02 and 2026-12-03). -/
+abbrev LoopMomenta {nf : ℕ} (Γ : CutGraph nf) : Type := Fin Γ.g.loops → LF.Momentum
 
 /-- **[G.32] Integrands** on the loop-momentum space of a cut graph. -/
 abbrev Integrand {nf : ℕ} (Γ : CutGraph nf) : Type := LoopMomenta Γ → ℂ
 
-/-- **[G.31a] TODO-def. Cut measure** of a cut graph (decision Q-D1, option B, 2026-12-02): the
-loop-momentum measure (Lebesgue on `LoopMomenta Γ`) with a factor `2π δ⁺(k²)` (positive energy,
-on shell, massless) for every cut propagator. Cut-graph integrands ([G.35]) are integrated, and
-bounded almost everywhere, with respect to this measure (H4, H5, [R.15], [P3]). Needs a momentum
-routing in which the cut-line momenta are coordinates (`NOTES/agent-D.md` §4.0–4.1). -/
+/-- **[G.31a] Cut measure** of a cut graph: Lebesgue measure on the light-front loop variables
+(`NOTES/design-lightfront.md` §2, approved by the project lead). Every cut line's `2π δ⁺(k²)` has
+been integrated against its `k⁻` (or solved for the component that is not an integration variable,
+amendment of 2026-12-03), and the leftover factor `2π θ(k⁺)/(2k⁺)` ([LF.10]) lives in the
+integrand [G.35]. So all the cut structure is in `disIntegrand`. Integrands are integrated, and
+bounded almost everywhere, with respect to this measure (H4, H5, [R.15], [P3]). Formerly a
+TODO-def (decision Q-D1, 2026-12-02). -/
 noncomputable def cutMeasure {nf : ℕ} (Γ : CutGraph nf) : Measure (LoopMomenta Γ) :=
-  sorry
+  volume
 
 /-- **[G.33] Counterterm values:** the coefficient of each counterterm vertex kind, as a function
 of `ε` (supplied by a renormalization scheme). -/

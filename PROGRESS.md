@@ -549,6 +549,26 @@ expected).
 | F1.4 | `DISFact.Mink.dot_comm` | `DISFact/Foundations/Minkowski.lean` | theorem | proved |  |
 | F1.5 | `DISFact.Mink.dot_add_left` | `DISFact/Foundations/Minkowski.lean` | theorem | proved |  |
 | F1.6 | `DISFact.Mink.dot_smul_left` | `DISFact/Foundations/Minkowski.lean` | theorem | proved |  |
+| LF.12a | `DISFact.LF.residue` | `DISFact/Foundations/Residue.lean` | def | def | Residue |
+| LF.17 | `DISFact.LF.pfPoly` | `DISFact/Foundations/Residue.lean` | def | def | Partial-fraction polynomial |
+| LF.17a | `DISFact.LF.prod_erase_ne_zero` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.17b | `DISFact.LF.monic_prod_erase` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.17c | `DISFact.LF.natDegree_prod_erase` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.17d | `DISFact.LF.eval_pfPoly` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.17e | `DISFact.LF.natDegree_pfPoly_le` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.13 | `DISFact.LF.pfPoly_eq` | `DISFact/Foundations/Residue.lean` | theorem | proved | Partial fractions (polynomial form) |
+| LF.14 | `DISFact.LF.sum_residue_eq_zero` | `DISFact/Foundations/Residue.lean` | theorem | proved | The residues sum to zero |
+| LF.13a | `DISFact.LF.div_prod_eq_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Partial fractions (pointwise) |
+| LF.18 | `DISFact.LF.norm_ofReal_sub_sq` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.18a | `DISFact.LF.ofReal_sub_ne_zero` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.18b | `DISFact.LF.continuous_inv_ofReal_sub` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.15a | `DISFact.LF.integrable_inv_sq_add_sq` | `DISFact/Foundations/Residue.lean` | theorem | proved |  |
+| LF.18c | `DISFact.LF.inv_mul_le_half` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.15 | `DISFact.LF.integrable_inv_sub_sub_inv_sub_I` | `DISFact/Foundations/Residue.lean` | theorem | proved | Integrability |
+| LF.16a | `DISFact.LF.integral_inv_ofReal_sub` | `DISFact/Foundations/Residue.lean` | theorem | proved |  |
+| LF.18d | `DISFact.LF.log_ofReal_sub_eq` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
+| LF.16 | `DISFact.LF.tendsto_log_sub_log` | `DISFact/Foundations/Residue.lean` | theorem | proved | The symmetric integral of a single pole |
+| G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
@@ -574,7 +594,7 @@ expected).
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
 | G.31 | `DISFact.LoopMomenta` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Loop momenta |
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
-| G.31a | `DISFact.cutMeasure` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Cut measure |
+| G.31a | `DISFact.cutMeasure` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Cut measure |
 | G.33 | `DISFact.CounterTerms` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Counterterm values |
 | G.34 | `DISFact.disGraphValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph |
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Four-dimensional integrand of a DIS cut graph |
@@ -601,6 +621,15 @@ expected).
 | G.7a | `DISFact.VertexKind.signature_card_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
 | G.16c | `DISFact.FGraph.WellFormed.card_halfEdgesAt_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
 | G.16d | `DISFact.FGraph.WellFormed.nH_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
+| LF.6 | `DISFact.LF.Momentum` | `DISFact/Graphs/LightFront.lean` | abbrev | def | Light-front variables of a momentum |
+| LF.7 | `DISFact.LF.onShellMinus` | `DISFact/Graphs/LightFront.lean` | def | def | On-shell minus component |
+| LF.8 | `DISFact.LF.onShell` | `DISFact/Graphs/LightFront.lean` | def | def | On-shell momentum |
+| LF.9 | `DISFact.LF.dot_self_eq` | `DISFact/Graphs/LightFront.lean` | theorem | proved |  |
+| LF.8a | `DISFact.LF.dot_onShell_self` | `DISFact/Graphs/LightFront.lean` | theorem | proved |  |
+| LF.10 | `DISFact.LF.cutFactor` | `DISFact/Graphs/LightFront.lean` | def | def | Cut-line factor |
+| LF.10a | `DISFact.LF.cutFactor_nonneg` | `DISFact/Graphs/LightFront.lean` | theorem | proved |  |
+| LF.11 | `DISFact.LF.struck_dot_self` | `DISFact/Graphs/LightFront.lean` | theorem | proved | Struck quark in phase C |
+| LF.12 | `DISFact.LF.struckCutWeight` | `DISFact/Graphs/LightFront.lean` | def | def | Weight of the struck-quark cut in phase C |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
