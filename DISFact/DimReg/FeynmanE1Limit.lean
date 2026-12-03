@@ -191,7 +191,7 @@ all of the same sign, `Re bᵢ > 0`, and `s` with `Γ((s+a)/2) ≠ 0`, `Γ(Σb �
   · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢBᵢ − i0)^{(s+a)/2−Σb}`,
 with `(Δ − i0)^w = |Δ|^w e^{−iπw}` for `Δ < 0` (the branch from below; never Mathlib's `cpow` at a
 negative real, E1(c)). For mixed signs `Σ xᵢBᵢ` vanishes inside the simplex and this proof does
-not apply (`NOTES/blockers.md`, B15). -/
+not apply (`NOTES/blockers.md`, B17; phase T). -/
 theorem tendsto_radialDimReg_radialProductC_boundary {n : ℕ} (a : ℂ) {B : Fin (n + 1) → ℝ}
     (hB : (∀ i, 0 < B i) ∨ (∀ i, B i < 0)) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re)
     {s : ℂ} (h1 : Gamma ((s + a) / 2) ≠ 0) (h2 : Gamma ((∑ i, b i) - (s + a) / 2) ≠ 0) :
@@ -237,5 +237,38 @@ theorem tendsto_radialDimReg_radialProductC_boundary {n : ℕ} (a : ℂ) {B : Fi
     have him : ((B i : ℂ) - η * I).im < 0 := by simp [hη]
     exact ⟨Or.inl him, fun h => by rw [h] at him; simp at him⟩
   rw [radialDimReg_radialProductC_apply a hμ hb h1 h2]
+
+/-! ### Consistency with the admissible span of `radialDimReg` (P0.E1) -/
+
+/-- **[P0.FP.E19] E1 propagator products lie in the admissible span.** For every `r` and every list
+of complex-mass propagators with masses in `complexMassDomain`, `propagatorProductC r l` is in
+`radialDimReg.admissible r` (the span enlarged by E1(a), [P0]). It is a generator with `c = 1` and
+`p = 0`. -/
+theorem propagatorProductC_mem_admissible (r : ℕ) (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ))
+    (hl : ∀ t ∈ l, t.2.1 ∈ complexMassDomain) :
+    propagatorProductC r l ∈ radialDimReg.admissible r := by
+  refine Submodule.subset_span ⟨1, 0, one_pos, Or.inr ⟨[], Or.inr ⟨l, hl, ?_⟩⟩⟩
+  funext v ρ
+  simp [translate, rescale]
+
+/-- **[P0.FP.E20] The integrands of [P0.FP.Ea] are admissible in both senses.** At `r = 0` the
+E1 product `propagatorProductC 0 [(0, μᵢ, bᵢ)]` lies in the admissible span of `radialDimReg`
+([P0.FP.E19]). Its radial profile on `(0, ∞)` also carries `RadialAdmissible` data, built factor by
+factor with `RadialAdmissible.mul` ([P0.FP.E10]). So [P0.FP.Ea] is a statement about an integrand
+of the class on which H1/P0b are posed, not about something outside it. -/
+theorem propagatorProductC_zero_admissible {n : ℕ} {μ : Fin (n + 1) → ℂ} (b : Fin (n + 1) → ℂ)
+    (hμ : ∀ i, μ i ∈ complexMassDomain ∧ μ i ≠ 0) :
+    propagatorProductC 0 (List.ofFn fun i => (0, μ i, b i)) ∈ radialDimReg.admissible 0 ∧
+      Nonempty (RadialAdmissible (propagatorProductC 0 (List.ofFn fun i => (0, μ i, b i)) 0)) := by
+  refine ⟨propagatorProductC_mem_admissible 0 _ fun t ht => ?_, ?_⟩
+  · obtain ⟨i, rfl⟩ := List.mem_ofFn.mp ht
+    exact (hμ i).1
+  · obtain ⟨A⟩ := nonempty_radialAdmissible_radialProductC 0
+      (fun i => mem_lowerSlit_of_mem_complexMassDomain (hμ i).1 (hμ i).2) b
+    refine ⟨A.congr fun ρ _ => ?_⟩
+    simp only [propagatorProductC, radialProductC, List.map_ofFn, List.prod_ofFn,
+      Function.comp_def, cpow_zero, one_mul]
+    refine Finset.prod_congr rfl fun i _ => ?_
+    simp [propagatorIntegrandC]
 
 end DISFact.DR

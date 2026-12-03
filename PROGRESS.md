@@ -443,6 +443,8 @@ expected).
 | P0.FP.E17b | `DISFact.DR.ae_abs_feynMass_mem_Icc` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
 | P0.FP.E17c | `DISFact.DR.norm_cpow_sub_mul_I_le` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved |  |
 | P0.FP.E18 | `DISFact.DR.tendsto_radialDimReg_radialProductC_boundary` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | The `i0` boundary value of E1 products |
+| P0.FP.E19 | `DISFact.DR.propagatorProductC_mem_admissible` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | E1 propagator products lie in the admissible span |
+| P0.FP.E20 | `DISFact.DR.propagatorProductC_zero_admissible` | `DISFact/DimReg/FeynmanE1Limit.lean` | theorem | proved | The integrands of [P0.FP.Ea] are admissible in both senses |
 | H1.d6 | `DISFact.DR.translate` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Translation |
 | H1.d7 | `DISFact.DR.rescale` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Rescaling |
 | H1 | `DISFact.DimReg.WilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | Wilson's axioms |
@@ -520,6 +522,18 @@ expected).
 | F1.D5.aux | `DISFact.DiracModel4.slash_transpose` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.D5.aux | `DISFact.DiracModel4.prod_transpose` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
 | F1.D5 | `DISFact.diracTraceRules_four_nonempty` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
+| F1.M.1 | `DISFact.DiracModelD.e0` | `DISFact/Foundations/DiracModelD.lean` | def | def |  |
+| F1.M.1 | `DISFact.DiracModelD.γe0_mul_self` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
+| F1.M.2 | `DISFact.DiracModelD.hidden` | `DISFact/Foundations/DiracModelD.lean` | def | def | Extra-dimensional part of the contraction |
+| F1.M.2 | `DISFact.DiracModelD.hidden_sandwich` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
+| F1.M.3 | `DISFact.DiracModelD.γ5_conj_prod` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
+| F1.M.4 | `DISFact.DiracModelD.contract` | `DISFact/Foundations/DiracModelD.lean` | def | def | d-dimensional contraction (B14) |
+| F1.M.4 | `DISFact.DiracModelD.contract_four` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved | Agrees with DiracModel4 at d = 4 |
+| F1.M.4 | `DISFact.DiracModelD.contract_sandwich` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
+| F1.M.5 | `DISFact.DiracModelD.rules` | `DISFact/Foundations/DiracModelD.lean` | def | def | Model of DiracTraceRules d for every d (B14) |
+| F1.M.5 | `DISFact.DiracModelD.rules_contract` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved |  |
+| F1.M.6 | `DISFact.diracTraceRules_nonempty` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved | B14 |
+| F1.M.6 | `DISFact.diracTraceRules_exists` | `DISFact/Foundations/DiracModelD.lean` | theorem | proved | B14 |
 | F1.7 | `DISFact.LC` | `DISFact/Foundations/LightCone.lean` | structure | def | Light-cone vector |
 | F1.8 | `DISFact.LC.dot` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone form of the Minkowski product |
 | F1.9 | `DISFact.LC.ofMink` | `DISFact/Foundations/LightCone.lean` | def | def | Light-cone components of a Minkowski vector |
