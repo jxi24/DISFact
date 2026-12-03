@@ -638,6 +638,13 @@ expected).
 | LF.10a | `DISFact.LF.cutFactor_nonneg` | `DISFact/Graphs/LightFront.lean` | theorem | proved |  |
 | LF.11 | `DISFact.LF.struck_dot_self` | `DISFact/Graphs/LightFront.lean` | theorem | proved | Struck quark in phase C |
 | LF.12 | `DISFact.LF.struckCutWeight` | `DISFact/Graphs/LightFront.lean` | def | def | Weight of the struck-quark cut in phase C |
+| G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
+| G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
+| G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |
+| G.35s.2 | `DISFact.integral_vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved |  |
+| G.35s.1 | `DISFact.tendsto_tuned_sub_msbar` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuning kills the finite part |
+| G.35s.3 | `DISFact.tunedMassSq_vertex` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the current vertex |
+| G.35s.4 | `DISFact.tunedMassSq_selfEnergy` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the quark self-energy |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
