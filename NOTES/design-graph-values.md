@@ -1,0 +1,98 @@
+# Design: graph values G.35 `disIntegrand`, G.34 `disGraphValue`, G.36 `pdfGraphValue` (Agent G, wave 3)
+
+Status: DRAFT (Agent G, 2026-12-03), for the project lead and Agents H, I and M. No approved
+statement is changed. Sources:
+- `NOTES/plan-wave3.md` (on `claude/magical-brahmagupta-clbrjw`);
+- `NOTES/design-lightfront.md`, as amended;
+- `NOTES/report-agent-G-O1.md`;
+- `NOTES/blockers.md` B12 (option (iii)), B15 (b′), B18 (Agent I, pending);
+- `NOTES/questions.md` Q-G1, Q-G2, Q-M3.
+
+## 0. What this PR delivers, and what waits
+
+| Item | Status in this PR |
+|---|---|
+| One-loop light-front `l⁻` kernel [LF.19–LF.21]: the residue sum in propagator form and the support property | proved |
+| B15 (b′) Cauchy lemma: the real-contour `η → 0` limit equals the rectangle-detour integral | proved (§4) |
+| Rectangle detour as a function of a real variable, with its Jacobian | §4 |
+| G.35, G.34 and G.36 **bodies** for arbitrary cut graphs | **wait on B18**: momentum routing and the factorized Feynman-rule expression (§1) |
+
+## 1. Architecture: why the bodies factor through a structured expression
+
+Every graph value is built in the same steps:
+1. **Momentum routing** of the cut graph: each half-edge momentum is a linear form in the loop
+   variables plus a multiple of `q` (Agent D §4.1). Its existence needs a spanning-tree argument
+   on `FGraph`.
+2. **Factorized Feynman-rule terms**, before index contraction. These are vertex factors,
+   propagator numerators, cut-line numerators, `T.amp` with open spin and colour indices, and the
+   photon projector. The collinear approximator `approx` [RG.11] acts **here**, not on the
+   traced scalar (Agent I, B18). It replaces hard-part momenta by `(k⁺, 0, 0_T)`, inserts the
+   spinor projector, and applies the `−g → n` replacement.
+3. **Evaluation** in one of two modes:
+   - `eval` (G.35, `d = 4`): contract the indices with `DiracModel4`. Then do each virtual loop's
+     `l⁻` integral by residues (§2) and each cut line by its `δ⁺` (LF.9–LF.12). Then apply the
+     option (iii) subtractions (§3) and the B15 deformation (§4). The result is a function of the
+     real loop variables.
+   - `evalD` (G.34, G.36, `d = 4 − 2ε`): contract with `DiracModelD.rules d` (Q-M3, the same
+     numerator as the subtraction terms). The order is `l⁻` by residues or `δ⁺`, then `l_T` by
+     `radialDimReg` at `r = 0` in phase C, then `l⁺` by the `ε`-continued endpoint integral (E2).
+     Blob legs stay 4-dimensional Lebesgue integrals. Q-G1 (LSZ) applies to external and cut
+     lines.
+
+Writing G.35 directly as a traced scalar would make `approx` impossible to define (B18). So
+**G.35 = `eval disExpr` and G.34 = `evalD disExpr`**. Steps 1–2 are the `GraphExpr` and
+`MomentumRouting` of Agent I's proposal S1. Who owns them is the lead's decision; the
+orchestrator recommended G. Until then, this PR builds the analytic kernels that step 3 uses.
+It writes no body that would fix the shape of `GraphExpr`.
+
+## 2. Eliminating the minus components
+
+`LoopMomenta Γ` holds `(k⁺, k_T)` per loop [G.31]. Each loop's minus component is removed in one
+of three ways:
+- **(a) a virtual QCD loop** (no target leg, no cut line): by residues, [LF.20]. The integrand is
+  rational in `l⁻` once the instantaneous terms are split off. Those are dropped (Q-G2).
+- **(b) a loop through a cut line:** the cut `δ⁺` is solved for the component that is not a
+  coordinate (cut-line rule, 2026-12-03): [LF.9], [LF.10]; in phase C, [LF.11], [LF.12].
+- **(c) a target-leg loop with no `δ⁺` left** (multi-leg blobs, e.g. the 4-leg K-gluon graphs at
+  gPower 2): `T.amp` is not analytic in `k⁻` (H3), so the `k⁻` integral cannot be done by
+  residues. **Proposal:** do it by Lebesgue inside the integrand,
+  `disIntegrand(k⁺, k_T) := ∫ dk⁻ (…)`. This follows from the approved [G.31], but it is a
+  convention, so it is **for the lead** (question Q-G3).
+
+## 3. Option (iii) subtractions
+
+These follow the G.35 docstring, which is already approved. For each one-loop UV-divergent
+subgraph `γ` (current vertex, quark self-energy), the subtraction is the large-`l_T` asymptote at
+fixed `l⁺`, `a_γ(l⁺)/(l_T² + μ_γ²)`, with `μ_γ² = μ² e^{B_γ/A_γ}`. The constants `B_γ/A_γ` are
+Agent M's item (1). They enter as parameters until M's closed forms land. Counterterm graphs
+contribute `0`.
+
+## 4. B15 (b′) deformation and the Cauchy lemma
+
+- **Variable.** At one loop, take the internal loop's transverse variable `u = |l_T − c|²`
+  (`l_T − c = √u ω`). After the residue, a non-pinch ring zero is a factor `1/(u − ρ − i0)` with
+  `ρ = |μ| > 0` (report §2: `μ − i0` with `μ < 0`). Its pole `u = ρ + i0` lies **above** the real
+  axis, so the contour is moved **below** it.
+- **Detour.** The rectangle `[a, b] × [−h, 0]` with `0 < a < ρ < b`, for example `a = ρ/2`,
+  `b = 3ρ/2`, `h = ρ/2`. It shrinks with the ring as `k² → 0⁺` (`ρ ∝ x(1 − x)k²`) and is empty at
+  the pinch `ρ = 0`. If two rings of the same loop are close, `h` is taken smaller than their
+  separation.
+- **Cauchy lemma** ([LF.24]). Let `g` be continuous on the closed rectangle and holomorphic inside.
+  Then `∫_a^b g(u)/(u − ρ − iη) du → ∫_detour g(z)/(z − ρ) dz` as `η → 0⁺`. The proof uses
+  Mathlib's rectangle Cauchy theorem for each `η > 0` (the pole `ρ + iη` lies outside the
+  rectangle), then dominated convergence on the three sides, whose denominators are bounded below
+  by `ρ − a`, `b − ρ` and `h`.
+- **As a function of real variables.** The detour is parametrized by the real `u ∈ [a, b]` with a
+  piecewise-linear map `z(u)` and its Jacobian `z′(u)`, so the deformed integrand
+  `g(z(u)) z′(u)/(z(u) − ρ)` is a function of the real loop variables, as B15 requires.
+- **Analyticity in `u`.** Numerators depend on `l_T` through `u`, `√u ω` and
+  `ω · (external k_T)`. The square root is analytic on the rectangle because `Re z ≥ a > 0`.
+
+## 5. Questions and coordination
+- **Q-G3** (§2(c)): the `k⁻` of target-leg loops with no `δ⁺` is integrated inside the integrand.
+- **B18:** who owns `GraphExpr` and `MomentumRouting`, and their final shape. G.35, G.34 and G.36
+  are written as `eval`/`evalD` of `disExpr` as soon as that is decided.
+- **Shared helpers with H** (propagators, vertex factors, numerator traces): proposed file
+  `DISFact/Graphs/FeynmanHelpers.lean`. Whoever lands first owns it.
+- **Agent M, B12.5:** the cut-line convention for the real target. It affects step 3 for cut
+  lines with self-energy insertions.

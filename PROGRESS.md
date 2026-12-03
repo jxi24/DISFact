@@ -767,3 +767,9 @@ expected).
 | P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | proved | One-gluon eikonal (Ward) identity, propagator form |
 | P1a.2 | `DISFact.DiracTraceRules.ward_one_gluon_onShell` | `DISFact/Ward/Eikonal.lean` | theorem | proved | Eikonal limit on an on-shell line |
 | P1b | `DISFact.DiracTraceRules.ward_two_gluons_onShell` | `DISFact/Ward/WardIdentity.lean` | theorem | proved | Two longitudinal gluons on an on-shell line, abelian form |
+| LF.19 | `DISFact.LF.lfPole` | `DISFact/Graphs/LightFrontLoop.lean` | def | def | Light-front pole |
+| LF.19a | `DISFact.LF.lfPole_im` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
+| LF.19b | `DISFact.LF.lfPole_im_pos_iff` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
+| LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
+| LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
+| LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
