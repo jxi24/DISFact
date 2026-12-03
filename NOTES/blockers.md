@@ -512,7 +512,7 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    at `t*`.
 
 
-## B18 — RG.11 `approx` cannot act on traced scalar integrands; P4.d1 has no `d`-dimensional integrand to act on (Agent I, 2026-12-03) — OPEN, lead to decide
+## B18 — RG.11 `approx` cannot act on traced scalar integrands; P4.d1 has no `d`-dimensional integrand to act on (Agent I, 2026-12-03) — DECIDED 2026-12-03: S1
 
 *Found by Agent I while starting RG.11, RG.12 and P4.d1 (wave 3). Affects:* [RG.11] `approx`
 (its type), [RG.12] `regionScale`, [RG.13]–[RG.15c] (`regionTerm`, `regionBefore`,
@@ -587,3 +587,12 @@ i.e. on G's conventions.
 **Coordination.** S1 and S2 both need G's factorized Feynman-rule data (G.35 internals) and a
 momentum routing; S1 also needs G.34 to be defined as `evalD` of the same expression. Asked the
 orchestrator (2026-12-03) whether G or I owns `GraphExpr`/routing, and for the lead's choice.
+
+*Decision (project lead, 2026-12-03, relayed by the orchestrator): S1 approved.* G owns
+`GraphExpr Γ`, `eval`, `evalD` and `MomentumRouting` and lands that API first. Approved changes for
+Agent I: [RG.11] type `Integrand Γ →ₗ[ℂ] Integrand Γ` → `GraphExpr Γ →ₗ[ℂ] GraphExpr Γ`;
+[RG.13]–[RG.15b] bodies become `eval (… approx … disExpr …)`, with their `Integrand Γ` types,
+RG.15c, H4, H5 and P3 statements unchanged; [P4.d1] body = `evalD (C_R Γ)` minus the PDF
+counterterm term; the one-loop subtraction identity follows from linearity of `evalD` and P2
+([I.1], [I.2]). Agent I writes against the interface agreed with G
+(`NOTES/interface-graphexpr.md`) and does not define `GraphExpr`.

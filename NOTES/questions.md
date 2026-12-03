@@ -216,17 +216,16 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 
 ## Open from Agent I, approximators (2026-12-03; `NOTES/blockers.md` B18)
 
-- **Q-I1 — representation the approximators act on. OPEN (lead).** [RG.11] `approx` is typed as a
+- **Q-I1 — representation the approximators act on. DECIDED (lead, 2026-12-03): S1** (`GraphExpr Γ`, owned by G; B18). [RG.11] `approx` is typed as a
   linear map on traced scalar integrands, which cannot express the collinear projection
   `k → (k⁺, 0, 0_T)` in `H` only, the `γ⁺γ⁻/4` projector or the K-gluon replacement (B18 §1).
   Options: (S1) structured integrands `GraphExpr Γ` with `eval`/`evalD` (recommended); (S2)
   chain-indexed approximated integrands; (S3) keep the type (not recommended).
   (`approx`, `regionTerm`, `regionBefore`, `regionRemainder`, `collinearSubtracted`,
   `maximalTerms`, `regionTermValue`, G.34, G.35)
-- **Q-I2 — `d`-dimensional integrand and dim-reg functional on `LoopMomenta Γ`. OPEN (lead, with
-  G).** P4.d1 needs a named `d`-dimensional integrand of `Γ` (`ε`-dependent numerators, Q-M3) and
+- **Q-I2 — `d`-dimensional integrand and dim-reg functional on `LoopMomenta Γ`. DECIDED (lead, 2026-12-03).** P4.d1 needs a named `d`-dimensional integrand of `Γ` (`ε`-dependent numerators, Q-M3) and
   G's iterated dim-reg functional (`l⁻` residues/cut, `l_T` radial, `l⁺` E2 endpoints) as Lean
-  definitions, shared with G.34 (B18 §2). Who defines them, and where?
-- **Q-I3 — momentum routing and the residue value of `k⁻` in [RG.12]. OPEN (orchestrator, with
-  G).** `regionScale` needs line momenta as functions of `ℓ` (`MomentumRouting`,
+  definitions, shared with G.34 (B18 §2). Who defines them, and where? **DECIDED (lead, 2026-12-03): G (`evalD` on `GraphExpr Γ`).**
+- **Q-I3 — momentum routing and the residue value of `k⁻` in [RG.12]. DECIDED (lead, 2026-12-03): G owns
+  `MomentumRouting`.** `regionScale` needs line momenta as functions of `ℓ` (`MomentumRouting`,
   `NOTES/agent-D.md` §4.1) and G's choice of the `k⁻` residue value on virtual lines (B18 §3).
