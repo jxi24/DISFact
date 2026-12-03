@@ -861,6 +861,19 @@ expected).
 | N.K12.aux | `DISFact.Model.SM.quartic_inv_acbd` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
 | N.K12.aux | `DISFact.Model.SM.quartic_inv_adbc` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
 | N.K12 | `DISFact.Model.SM.gggg_invariant` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved | Colour invariance of the four-gluon vertex |
+| N.F1 | `DISFact.Chain.Clifford.idx` | `DISFact/Graphs/OfMatrix.lean` | def | def | The 16 index lists |
+| N.F1 | `DISFact.Chain.Clifford.basisWord` | `DISFact/Graphs/OfMatrix.lean` | def | def | Clifford basis word |
+| N.F1 | `DISFact.Chain.Clifford.basisMat` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2 | `DISFact.Chain.Clifford.dualMat` | `DISFact/Graphs/OfMatrix.lean` | def | def | Dual basis |
+| N.F2a | `DISFact.Chain.Clifford.basisLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.dualLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.gammaLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.γ_single` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2b | `DISFact.Chain.Clifford.basisMat_eq` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2b | `DISFact.Chain.Clifford.dualMat_eq` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2c | `DISFact.Chain.Clifford.expand` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | Completeness of the Clifford basis |
+| N.F3 | `DISFact.Chain.Clifford.ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | def | def | The Dirac word of a 4 × 4 matrix |
+| N.F4 | `DISFact.Chain.Clifford.eval_ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | `ofMatrix` is exact in every dimension |
 | G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
 | G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |

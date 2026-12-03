@@ -26,6 +26,7 @@ import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.WilsonLine
 import DISFact.Graphs.FermionChain
 import DISFact.Graphs.CDR
+import DISFact.Graphs.OfMatrix
 import DISFact.Graphs.Model.SM
 import DISFact.Graphs.Model.SMChecks
 import DISFact.Graphs.Model.Rules
