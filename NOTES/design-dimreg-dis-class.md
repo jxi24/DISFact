@@ -128,14 +128,17 @@ to `disIntegrand` on the R.15 path.
   `1/l⁻`. That gives an `l⁺ = 0` zero-mode contribution (Yan 1973), which transverse continuation
   does not regulate. Check at one loop together with O1. Possible fixes: separate the
   instantaneous term, or integrate symmetrically in `l⁻`.
-- **R2. Rapidity divergences in PDF graphs.**
+- **R2. Rapidity divergences in PDF graphs: PARKED until phase T (project lead, 2026-12-03).** In
+  phase C the one-loop partonic PDF corrections are scaleless and vanish, and `Z⁽¹⁾` is fixed by
+  requiring the coefficient function to be finite.
   - The light-like Wilson line gives `1/(1 − ξ)` and `δ(1 − ξ) ∫ dz/(1 − z)` terms that
     transverse dim reg does not regulate. They cancel only between the real and virtual graphs,
     as distributions in `ξ`.
   - `pdfGraphValue` and `pdfRenEps` are pointwise in `ξ ∈ (0, 1]`.
   - Decision needed: combine real and virtual Wilson-line graphs at integrand level (plus
     prescription), or make the PDF values `CoeffFn`-valued like the partonic coefficients (G.37).
-- **R3. Integrability of the outer 4-dimensional blob-leg integral.** The hard part has
+- **R3. Integrability of the outer 4-dimensional blob-leg integral: PARKED until phase T (project
+  lead, 2026-12-03).** It only arises when target legs are integrated with `k² ≠ 0`. The hard part has
   singularities where a target leg goes on shell (`k² → 0`, logarithms at one loop). These should
   be integrable against `T.amp`. This needs a lemma, or an addition to H3 if the logarithms are
   worse than expected.
@@ -159,4 +162,5 @@ to `disIntegrand` on the R.15 path.
 - **Agent K (after G's O1 report):** phase C only. Settle R1 at one loop, then E2 at `r = 0`
   (the sphere integral and the `ε`-continued `l⁺` endpoints).
 - **Phase T (later):** E2 at `r ≤ 2`, E3, and the `i0` limit with `k² ≠ 0`.
-- **R2:** goes to the lead as a question before `pdfGraphValue` is written.
+- **R2, R3:** phase T. R2 goes to the lead as a question before the real-target `pdfGraphValue`
+  is written.
