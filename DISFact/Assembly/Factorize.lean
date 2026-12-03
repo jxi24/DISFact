@@ -33,10 +33,12 @@ noncomputable def regionTermValue (ren : MSbarScheme th D) (T : TargetSubgraph t
 /-- **[R.15] (TODO) Split of the structure function at one loop.** For a target obeying H3, H1
 finiteness, H4 and H5, `k ≤ 2` (decision Q-D6, 2026-12-02) and all large `Q`: the dim-reg
 subtraction terms, summed over graphs and regions, converge as `ε → 0` to the structure function
-at `g_s` power `k` minus the 4-dimensional integrals of the remainders against the cut measure
-(decision Q-D1, 2026-12-02). (The PDF counterterms in the region terms cancel in the sum over the
-regions of each graph, and the remainder is a 4-dimensional integrand; beyond one loop see
-`NOTES/blockers.md` B1.)
+at `g_s` power `k` minus the integrals of the remainders over the light-front loop variables
+`(k⁺, k_T)` ([G.31]) against the cut measure `cutMeasure Γ = volume` ([G.31a]; decision Q-D1,
+2026-12-02, and `NOTES/design-lightfront.md` §1–§2), with each loop's `k⁻` integral already done
+(by residues, [G.35b], or by the cut `δ⁺`, [LF.10]). (The PDF counterterms in the region terms
+cancel in the sum over the regions of each graph, and the remainder is an unregulated, `d = 4`
+integrand; beyond one loop see `NOTES/blockers.md` B1.)
 
 Restated (decision of the project lead, 2026-12-03, B12; `NOTES/report-agent-M-B12.md` §1.2):
 H4 and H5 are hypotheses, `x : Ioo 0 1`, the split holds `∀ᶠ Q in atTop` (H5 gives integrability

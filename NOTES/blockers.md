@@ -410,3 +410,80 @@ model for every `d`). Conversely, the model
 also satisfies four-dimensional identities that are not consequences of the fields (e.g. those
 involving `γ₅` or `ε^{μνρσ}`); results proved from the fields alone are unaffected.
 
+## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — OPEN: vacuity risk for P5.1; phase-T decision deferred
+
+*Found by Agent G, 2026-12-03 (`NOTES/report-agent-G-O1.md` §2, §6). Affects:* `design-lightfront.md`
+§4 (O1), [G.35] `disIntegrand`, H4/H5 in light-front form.
+
+Phase C is clean (outcome (i)): every one-loop residue-evaluated denominator is
+`α(|l_T − c|² + μ − i0)` with `μ = x_i x_j Δ²/(Δ⁺)² ≥ 0`. But `μ < 0` (a non-pinch ring zero)
+occurs exactly when an external invariant `Δ²` of the loop is timelike. H3 allows target legs with
+`k² > 0`, so the real-target vertex and target-leg self-energy have such zeros. Across the ring
+the integrand behaves like `1/t`, which is not absolutely integrable, so pointwise H4/H5 bounds
+cannot hold in `L¹` there. Option (a) of O1 (combine cuts) does not cancel them: they are
+target-side intermediate states. Multi-leg blobs add the eikonal pole at `k₂⁺ = 0`. Options:
+(b) of O1 (`i0 = η > 0`, H4/H5 uniform in `η`), possibly with a regularity clause in H3; or keep the
+light-front `disIntegrand` to phase C until phase T starts. Nothing in phase C is blocked.
+
+**Decision (lead, 2026-12-03): phase C first.** The light-front `disIntegrand`/`disGraphValue`
+machinery is built for phase C (on-shell collinear target legs, `r = 0`). The choice between option
+(b) (finite `η`, uniform statements) and alternatives is deferred to the start of phase T.
+
+**Vacuity risk for P5.1 (project lead's review of PR #5, 2026-12-03).** H4 and H5
+(`LeadingRegions.InclusiveDIS`, `ApproximatorBounds`) quantify over **every** target `T` with
+`T.CollinearScaling` (H3). H3 allows timelike target legs (`k² > 0`). For such a `T`, the ring zeros
+above make `disIntegrand` behave like `1/t` across a hypersurface. That is not absolutely
+integrable, so the weighted envelope of H4/H5 cannot be integrable. **H4/H5 as stated are then
+false** for such `T`, and `dis_factorization_oneLoop` (P5.1), which assumes them, is vacuous, as
+in B1.
+
+Combining cuts does **not** remove these zeros. That is O1 option (a), now planned in PR #8 as
+B12.5. The zeros are target-side intermediate states (between the target blob and the photon
+vertex). The other cuts of the same forward graph that would contain them put both currents on
+one side of the cut, so they are not DIS cuts, and unitarity does not cancel them.
+
+**To decide before P5.1 counts as done:**
+- **(a)** restrict H3 for the milestone to on-shell collinear (phase-C) targets. This is a
+  statement change and needs the project lead's approval;
+- **(b)** the uniform-`η` version of H4/H5: keep `i0 = η > 0` in `disIntegrand`, state the bounds
+  uniformly in `η`, and take `η → 0` last, as in E1(b). This may need a regularity clause in H3 for
+  the `η → 0` limit against `T.amp`;
+- **(c)** another route.
+
+"Phase C first" remains the plan for building the machinery.
+
+## B17 — `i0` limit of E1 products when the real parts `Bᵢ` have mixed signs (Agent J2, 2026-12-03) — PHASE T
+
+**Status:** parked until **phase T** (project lead, 2026-12-03). Not a statement problem: nothing
+is `sorry`, the case is simply not stated.
+
+**Lead's answer (2026-12-03):** not needed in phase C. Agent G's O1 analysis (PR #5) shows that
+every complex mass in the phase-C one-loop graphs is `≥ 0`, so the `i0` limit is trivial at one
+loop. Mixed signs can arise only in phase T.
+
+**What is proved** (`DISFact/DimReg/FeynmanE1Limit.lean`):
+- [P0.FP.E16]: at `r = 0`, for E1 masses (`Im μᵢ < 0` or `μᵢ > 0`), the product formula
+  `π^{s/2} Γ((s+a)/2)/Γ(s/2) · Γ(Σb − (s+a)/2)/∏Γ(bᵢ) · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢμᵢ)^{(s+a)/2−Σb}`
+  holds at every `s` off the poles of `Γ((s+a)/2)` and `Γ(Σb − (s+a)/2)`. This set does not
+  depend on the masses.
+- [P0.FP.E18]: the `i0` limit `μᵢ = Bᵢ − iη`, `η → 0⁺` (E1(b)) exists at every such `s` when all
+  `Bᵢ > 0` or all `Bᵢ < 0`. The value is the same formula with `(Σ xᵢBᵢ − i0)^w`.
+
+**What is missing:** mixed signs, for example a bubble below and above threshold with
+`B₀ < 0 < B₁`. Then `Δ(x) = Σ xᵢBᵢ` vanishes on a hyperplane inside the simplex, and the limit of
+`∫ w(x) (Δ(x) − iη)^W dx` is the distribution `(Δ − i0)^W` integrated against the weight. That
+distribution is entire in `W` (Gel'fand–Shilov), but
+- dominated convergence works only for `Re W > −1`, and even that needs integrability of
+  `|Δ|^{Re W}` near a hyperplane in the simplex, which is not yet formalized;
+- at the physical point `W` is typically `−1 − ε` (bubble: `W = s/2 − 2`, `s = 2 − 2ε`), so the
+  continuation in `W` is needed. Integration by parts along a direction in which `Δ` is linear
+  raises `W` by one, but it creates boundary terms on the simplex faces.
+
+**Possible routes:**
+1. One-dimensional first (the bubble): deform the `t`-contour of `∫₀¹ … (tB₀ + (1−t)B₁ − iη)^W dt`
+   away from the zero `t*`, then take uniform convergence. Mathlib has Cauchy's theorem for
+   rectangles, so use a rectangular detour around `t*`.
+2. Gel'fand–Shilov: write `(x − i0)^W` via `x_+^W` and `x_-^W` with `e^{−iπW}`, and continue
+   `x_±^W` in `W` with the endpoint machinery of P0.E2 (`endpointDR`), splitting the `t`-integral
+   at `t*`.
+
