@@ -291,3 +291,23 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   - Then `f_q(ξ) = ∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) Σ_c tr[(γ⁺/2) Φ_{·c,·c}]`, which is Collins (6.31).
   - Recorded in the G.29 docstring; type unchanged. (G.29, G.36, GE.14)
 
+
+## Joint non-vacuity (project lead, 2026-12-03)
+
+- **Q-H1-order — order bound on H1 finiteness. DECIDED (lead 2026-12-03): bound by order.**
+  `FiniteFor T K` asks for finite `ε → 0` limits of `disSum T k` and `pdfRenEps T k` only for
+  `k ≤ K` (the self-energy clause is unchanged). [P5.1] assumes `FiniteFor T 2`. [P5.F] and [P5]
+  assume `∀ K, FiniteFor T K`, which is the old hypothesis. The old form made the one-loop theorem
+  assume finiteness at every order, i.e. all-order renormalizability, so its joint non-vacuity
+  could not be shown here. (H1.fin, P5.1, P5.F, P5, R.13, P4, R.15, W.1, W.1b)
+- **Q-H3-witness — witness target for the joint non-vacuity statement [P5.V]. DECIDED (lead
+  2026-12-03): quark-only Gaussian.**
+  - `gaussQuarkTarget nf f` is nonzero only on the leg pair `[(.quark f, true), (.antiquark f, false)]`.
+  - There its amplitude is `(γ⁻)_{ij} δ_{cc'} exp(−(|k⁻| + |k_T|²))` on the H3 support (`P⁺ = m = 1`).
+    This is the leading-twist Dirac structure and the colour singlet, so it will also satisfy the
+    colour-singlet clause of H3 once that is added (Q-H3-colour).
+  - Gluon-leg graphs vanish identically, so only the handbag and its one-loop corrections contribute.
+  - Proved: H3 [H3.1.e]; tree-level quark density `Σ_c tr[(γ⁺/2) Φ] = 6` at `k = (½, 0, 0)` [H3.1.f].
+  - The H2 witness is `MSbarScheme.oneLoop c P` (valid for every pole coefficient [H2.v14]). The
+    QCD values of `c` and `P` follow from finiteness and uniqueness [R.4], not from H2.
+  - Open: the finiteness, H4 and H5 clauses of [P5.V] need [G.34]–[G.36] and [A.1].

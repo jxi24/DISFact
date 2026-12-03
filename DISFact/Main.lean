@@ -31,8 +31,10 @@ Q16):
   H1 is per-target finiteness;
 * `T.CollinearScaling` (H3) is bound with `∀`, as in the sketch;
 * finiteness after renormalization (the finiteness half of H1) is a per-target hypothesis
-  `ren.FiniteFor T`, bound with `∀` next to H3, instead of a clause of H2 quantified over all
-  targets (decision of the project lead, 2026-12-02, B10);
+  `ren.FiniteFor T K` through order `K`, bound with `∀` next to H3, instead of a clause of H2
+  quantified over all targets (decision of the project lead, 2026-12-02, B10). The one-loop
+  theorem assumes it through `K = 2`, the all-order theorems for every `K` (decision of the
+  project lead, 2026-12-03, Q-H1-order);
 * likewise H4 (`LeadingRegions.InclusiveDIS ren T`) and H5 (`ApproximatorBounds ren T hLR`) are
   per-target hypotheses bound after `T`; the coefficients `C` are still chosen before `T`
   (decision of the project lead, 2026-12-02).
@@ -51,7 +53,7 @@ theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) -- H3
-      (hfin : ren.FiniteFor T) -- H1 finiteness, per target
+      (hfin : ∀ K, ren.FiniteFor T K) -- H1 finiteness at every order, per target
       (hLR : LeadingRegions.InclusiveDIS ren T) -- H4, per target
       (hPC : ApproximatorBounds ren T hLR), -- H5, per target
     ∀ (k : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
@@ -73,7 +75,7 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) -- H3
-      (hfin : ren.FiniteFor T) -- H1 finiteness, per target
+      (hfin : ren.FiniteFor T 2) -- H1 finiteness through one loop, per target
       (hLR : LeadingRegions.InclusiveDIS ren T) -- H4, per target
       (hPC : ApproximatorBounds ren T hLR), -- H5, per target
     ∀ (k : ℕ) (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr)
@@ -85,12 +87,36 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
 
+/-- **[P5.V] (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a
+nontrivial target** (decision of the project lead, 2026-12-03). For every theory in Feynman gauge
+and every flavor `f` there is one valid MS-bar scheme (H2) and one target that obeys H3, H1
+finiteness through `K = 2`, H4 and H5 at once, whose tree-level flavor-`f` quark density is
+nonzero, and whose `g_s⁰` structure function is nonzero at some admissible point. Without the
+last two clauses the zero target would satisfy every hypothesis and [P5.1] would say nothing.
+
+Intended witnesses: the scheme `MSbarScheme.oneLoop c P` ([H2.d6], valid by [H2.v14]) with the
+one-loop QCD pole coefficients, and the quark-only target `gaussQuarkTarget th.nf f` ([H3.1.d3],
+H3 by [H3.1.e], nonzero density by [H3.1.f]). The finiteness, H4 and H5 clauses need the graph
+values ([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. -/
+theorem oneLoop_hypotheses_nonvacuous (th : QCDTheory) (hξ : th.gaugeParam = 1)
+    (f : Fin th.nf) :
+    ∃ ren : MSbarScheme th radialDimReg, ren.Valid ∧ -- H2
+    ∃ T : TargetSubgraph th.nf, T.CollinearScaling ∧ -- H3
+      ren.FiniteFor T 2 ∧ -- H1 finiteness through one loop
+      (∃ hLR : LeadingRegions.InclusiveDIS ren T, -- H4
+        Nonempty (ApproximatorBounds ren T hLR)) ∧ -- H5
+      (∃ k, T.treeQuarkDensity f k ≠ 0) ∧ -- nontrivial target
+      ∃ (i : StructFn) (x Q μr : ℝ), 0 < x ∧ x < 1 ∧ 0 < Q ∧ 0 < μr ∧
+        F ren T 0 i x Q μr ≠ 0 := by -- nontrivial conclusion
+  sorry
+
 /-- **[P5] Leading-twist factorization of inclusive DIS** (`dis_factorization`). With dimensional
 regularization by the radial-continuation construction `radialDimReg` ([P0]) and given a valid
 MS-bar scheme (H2), there are
 target-independent coefficient functions `C`, each a regular distribution
 `c δ(1−z) + [g]₊ + h` (`CoeffFn.Regular`), such that for every target subgraph with collinear
-scaling (H3) whose renormalized graph sums are finite (H1 finiteness, `ren.FiniteFor T`) and
+scaling (H3) whose renormalized graph sums are finite (H1 finiteness, `ren.FiniteFor T K` for every
+`K`) and
 which obeys the leading-region hypothesis (H4) and the approximator bounds (H5), every power `k`
 of `g_s/(4π)`, structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization scales
 `μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
@@ -103,7 +129,7 @@ theorem dis_factorization {th : QCDTheory}
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧ -- genuine distributions (Q15)
     ∀ (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) -- H3
-      (hfin : ren.FiniteFor T) -- H1 finiteness, per target
+      (hfin : ∀ K, ren.FiniteFor T K) -- H1 finiteness at every order, per target
       (hLR : LeadingRegions.InclusiveDIS ren T) -- H4, per target
       (hPC : ApproximatorBounds ren T hLR), -- H5, per target
     ∀ (k : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),

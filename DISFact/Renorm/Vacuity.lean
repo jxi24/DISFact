@@ -81,4 +81,75 @@ theorem isPurePoleNear_msbarFactor_mul_inv_div :
   isPurePoleNear_div_msbarFactor_pow (c := fun ε => ε⁻¹) ⟨1, fun _ => 1, fun ε => by simp⟩
     (Eventually.of_forall fun ε => by rw [pow_one])
 
+/-! ### An explicit valid one-loop scheme (H2 non-vacuity, lead, 2026-12-03)
+
+`MSbarScheme.oneLoop c P` has one-loop counterterms `c_k S_ε / ε`, the one-loop PDF kernel
+`P_{ab} S_ε / ε`, `Z^{(0)} = δ_{ab} δ(1 − z)`, and nothing at higher orders. It satisfies H2 for
+**every** choice of the pole coefficients `c` and `P`; the QCD values (`Z₂`, `Z_g`, …, `P_{ab}`,
+counterterm conventions Q-H1) are fixed by finiteness [H1.fin] and uniqueness [R.4], not by H2. -/
+
+/-- **[H2.v12]** `a · S_ε / ε`, divided by `S_ε`, is a pure pole near `0`. -/
+theorem isPurePoleNear_const_mul_msbar_div (a : ℂ) :
+    IsPurePoleNear fun ε => a * (msbarFactor ε / ε) / msbarFactor ε ^ 1 :=
+  isPurePoleNear_div_msbarFactor_pow (c := fun ε => a * ε⁻¹) ⟨1, fun _ => a, fun ε => by simp⟩
+    (Eventually.of_forall fun ε => by rw [pow_one, div_eq_mul_inv]; ring)
+
+/-- **[H2.v13]** `0 / S_ε ^ j` is a pure pole near `0`. -/
+theorem isPurePoleNear_zero_div (j : ℕ) :
+    IsPurePoleNear fun ε => (0 : ℂ) / msbarFactor ε ^ j :=
+  ⟨fun _ => 0, ⟨0, Fin.elim0, fun ε => by simp⟩, Eventually.of_forall fun ε => zero_div _⟩
+
+namespace MSbarScheme
+
+variable {th : QCDTheory} {D : DimReg}
+
+/-- **[H2.d6] One-loop MS-bar scheme from its pole coefficients:** the counterterm of a vertex
+kind of order `1` is `c_k S_ε / ε`, every other counterterm is `0`;
+`Z^{(0)}_{ab} = δ_{ab} δ(1 − z)`, `Z^{(1)}_{ab} = P_{ab} S_ε / ε` (each part of the coefficient
+function multiplied by `S_ε / ε`), and `Z^{(j)} = 0` for `j ≥ 2`. -/
+noncomputable def oneLoop (c : VertexKind th.nf → ℂ) (P : Parton th.nf → Parton th.nf → CoeffFn) :
+    MSbarScheme th D where
+  ct k ε := if k.ctOrder = some 1 then c k * (msbarFactor ε / ε) else 0
+  Z j a b ε :=
+    if j = 0 then (if a = b then CoeffFn.deltaOne else 0)
+    else if j = 1 then
+      ⟨(P a b).delta * (msbarFactor ε / ε), fun z => (P a b).plus z * (msbarFactor ε / ε),
+        fun z => (P a b).reg z * (msbarFactor ε / ε)⟩
+    else 0
+
+/-- **[H2.v14] H2 is not vacuous:** every one-loop MS-bar scheme `oneLoop c P` is valid, for all
+pole coefficients `c` and `P` (in particular for nonzero ones, [H2.v11]). -/
+theorem oneLoop_valid (c : VertexKind th.nf → ℂ) (P : Parton th.nf → Parton th.nf → CoeffFn) :
+    (oneLoop (D := D) c P).Valid where
+  ct_none k hk := by
+    funext ε
+    simp [oneLoop, hk]
+  ct_msbar k j hk := by
+    simp only [oneLoop, hk]
+    by_cases hj : j = 1
+    · subst hj
+      simpa using isPurePoleNear_const_mul_msbar_div (c k)
+    · simpa [hj] using isPurePoleNear_zero_div j
+  Z_zero a b ε := by simp [oneLoop]
+  Z_msbar j hj a b := by
+    have hj0 : j ≠ 0 := by omega
+    by_cases h1 : j = 1
+    · subst h1
+      simp only [oneLoop, one_ne_zero, ite_false, ite_true]
+      exact ⟨isPurePoleNear_const_mul_msbar_div _, fun z => isPurePoleNear_const_mul_msbar_div _,
+        fun z => isPurePoleNear_const_mul_msbar_div _⟩
+    · simp only [oneLoop, hj0, h1, ite_false]
+      exact ⟨isPurePoleNear_zero_div j, fun _ => isPurePoleNear_zero_div j,
+        fun _ => isPurePoleNear_zero_div j⟩
+
+/-- **[H2.v15]** There is a valid MS-bar scheme with a nonzero one-loop counterterm. -/
+theorem exists_valid_ct_ne_zero (k : VertexKind th.nf) (hk : k.ctOrder = some 1) :
+    ∃ ren : MSbarScheme th D, ren.Valid ∧ ren.ct k ≠ 0 := by
+  refine ⟨oneLoop (fun _ => 1) (fun _ _ => 0), oneLoop_valid _ _, fun h => ?_⟩
+  have h1 := congrFun h (-1)
+  simp only [oneLoop, hk, ite_true, one_mul, Pi.zero_apply] at h1
+  exact msbarFactor_mul_inv_neg_one_ne_zero (by rw [← div_eq_mul_inv]; exact h1)
+
+end MSbarScheme
+
 end DISFact

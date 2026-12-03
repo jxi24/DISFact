@@ -65,7 +65,7 @@ The Lean theorem says there exist target-independent coefficient functions such 
 
 | ID | Content | Standard source | Plan |
 | --- | --- | --- | --- |
-| H1 | A dim-reg functional exists obeying Wilson's axioms, and graph integrals with UV counterterms are finite at ε → 0 (finiteness assumed per target, `ren.FiniteFor T`, decision 2026-12-02) | Wilson 1973; Collins 1984 | Construct by radial continuation (below); the main theorem uses this construction itself, not an arbitrary functional obeying the axioms (decision 2026-12-02, B11); assume only finiteness after counterterms, per target |
+| H1 | A dim-reg functional exists obeying Wilson's axioms, and graph integrals with UV counterterms are finite at ε → 0 (finiteness assumed per target through order K, `ren.FiniteFor T K`, decisions 2026-12-02 and 2026-12-03: the one-loop theorem assumes K = 2, the all-order theorems every K) | Wilson 1973; Collins 1984 | Construct by radial continuation (below); the main theorem uses this construction itself, not an arbitrary functional obeying the axioms (decision 2026-12-02, B11); assume only finiteness after counterterms, per target |
 | H2 | MS-bar renormalization of QCD and of the PDF operator: counterterms exist and are local, and the renormalized operator is multiplicatively renormalizable in the convolution sense | Collins 1984; BPHZ/Zimmermann | Assume; check combinatorics against the forest formula |
 | H3 | Target subgraph T has collinear scaling: its legs carry momenta with k⁻, k\_T suppressed relative to k⁺, with support 0 < k⁺/P⁺ ≤ 1 for the total left plus momentum and \|k⁺\| ≤ P⁺ for every leg; momentum is conserved across the cut (decision 2026-12-02: momentum conservation in the hadron's infinite-momentum frame); the amplitude falls off faster than any power of the leg virtualities \|k²\| and of k\_T² in units of m² (decision 2026-12-02, chosen to carry over to pp), and may grow like \|k⁺/P⁺\|^{η−1} at small k⁺ (decision 2026-12-03, condition 4 option (b), REVISIT: allows on-shell wee partons and PDFs that rise as ξ → 0); it is Hölder continuous in the leg momenta (collinear units) in the interior of its support (decision 2026-12-03, B19 option (A): pointwise-in-x factorization needs a smooth target, Collins 2011 §11.2.1) | Collins 2011, target-jet properties; §11.2.1 | Assume |
 | H4 | Leading regions and power counting: an envelope E ≥ 0 for each graph such that ∫ min((λ\*/Q)^a, (m/λ\*)^b) E dμ\_cut is power suppressed. Here λ\* is the collinear scale, the smallest radial variable λ\_R over the non-maximal regions R (or Q if there are none). Stated through one loop (k ≤ 2) Stated per target and assumed for each target obeying H3 (decision 2026-12-02) | Libby–Sterman 1978; Collins 2011 §10.7 | Assume; this is the main analytic input |
@@ -104,7 +104,7 @@ theorem dis_factorization                       -- dim reg: the construction rad
     ∃ C : ℕ → StructFn → Parton → ℝ → ℝ → CoeffFn,   -- chosen before the target
     (∀ j i a rr rf, (C j i a rr rf).Regular) ∧
     ∀ (T : TargetSubgraph) (hT : T.CollinearScaling)   -- H3
-      (hfin : ren.FiniteFor T)                         -- H1 finiteness, per target
+      (hfin : ∀ K, ren.FiniteFor T K)                  -- H1 finiteness, per target
       (hLR : LeadingRegions.InclusiveDIS ren T)        -- H4, per target
       (hPC : ApproximatorBounds ren T hLR),            -- H5, per target
     ∀ (k : ℕ) (i : StructFn) (x : Ioo (0:ℝ) 1) (μr μf : ℝ), 0 < μr → 0 < μf →
@@ -116,6 +116,8 @@ theorem dis_factorization                       -- dim reg: the construction rad
 ```
 
 The sketch uses Mathlib's `Asymptotics.IsBigO` (`=O[atTop]`). `F ren T k i` is the order-k contribution (power of g\_s/(4π)) to structure function i, and `pdf ... (k − 2j)` is the order-(k−2j) PDF of the same target, at factorization scale μ\_f and expanded in α\_s(μ\_r). C^(j) is the coefficient of a\_s^j, so the sum over j is the Cauchy product of the two series. The current proof target is `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge). After it come `dis_factorization_feynmanGauge` (all k) and `dis_factorization` (general covariant gauge). The hypotheses are bundled as structures rather than declared with Lean's `axiom`, so the theorem is visibly conditional and cannot introduce an inconsistency.
+
+**Joint non-vacuity (P5.V, decision 2026-12-03).** A conditional theorem says nothing if its hypotheses can only be met by a trivial target: the zero amplitude satisfies H3–H5 and finiteness. `oneLoop_hypotheses_nonvacuous` states that for every theory in Feynman gauge and every flavor f there is one valid scheme and one target that satisfy H2, H3, H1 finiteness through K = 2, H4 and H5 at once, with a nonzero tree-level quark density and a nonzero g\_s⁰ structure function. The intended witnesses are proved separately: every one-loop MS-bar scheme `MSbarScheme.oneLoop c P` is valid (H2.v14), and the quark-only Gaussian `gaussQuarkTarget` (amplitude (γ⁻)\_{ij} δ\_{cc'} exp(−(\|k⁻\| + k\_T²)) on the quark pair, zero on every other leg list) obeys H3 with tree-level density 6 at k = (½, 0, 0) (H3.1.e, H3.1.f). The joint statement waits for the graph values (G.34–G.36) and the approximator (A.1).
 
 ## Blueprint outline
 
