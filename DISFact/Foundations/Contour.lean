@@ -158,6 +158,182 @@ theorem tendsto_integral_rectDetour {g : ℂ → ℂ} {a b h m : ℝ} (ham : a <
   rw [integral_eq_rectDetour hab hh.le hη hc hd]
   rfl
 
+/-- **[LF.25] The detour as a function of a real variable.** For `u ∈ [a, b]` (split in thirds of
+length `τ = (b − a)/3`) the point moves down from `a` to `a − ih`, across to `b − ih`, and up to
+`b`, linearly in `u`; outside `[a, b]` it is `u` itself. -/
+noncomputable def detourPoint (a b h u : ℝ) : ℂ :=
+  if u ≤ a then u
+  else if u ≤ a + (b - a) / 3 then
+    (a : ℂ) + ((-(h / ((b - a) / 3))) * u + h * a / ((b - a) / 3) : ℝ) * I
+  else if u ≤ a + 2 * ((b - a) / 3) then
+    ((3 * u - 2 * a - 3 * ((b - a) / 3) : ℝ) : ℂ) + ((-h : ℝ) : ℂ) * I
+  else if u ≤ b then
+    (b : ℂ) + ((h / ((b - a) / 3)) * u - h * b / ((b - a) / 3) : ℝ) * I
+  else u
+
+/-- **[LF.25a] Jacobian** `dz/du` of the detour [LF.25] (piecewise constant; `1` outside `[a, b]`). -/
+noncomputable def detourJac (a b h u : ℝ) : ℂ :=
+  if u ≤ a then 1
+  else if u ≤ a + (b - a) / 3 then ((-(h / ((b - a) / 3)) : ℝ) : ℂ) * I
+  else if u ≤ a + 2 * ((b - a) / 3) then 3
+  else if u ≤ b then ((h / ((b - a) / 3) : ℝ) : ℂ) * I
+  else 1
+
+/-- **[LF.25d] Points of the detour:** the closed rectangle `[a, b] × [−h, 0]` without the open top
+edge, i.e. the points with `Im < 0` or `Re ∈ {a, b}`. The integrand `g(z)/(z − m)` is continuous
+there when `a < m < b`. -/
+def detourSet (a b h : ℝ) : Set ℂ :=
+  (uIcc a b ×ℂ uIcc (-h) 0) ∩ {z | z.im < 0 ∨ z.re = a ∨ z.re = b}
+
+/-- **[LF.25b] Affine substitution:** `∫_α^β F(cu + d) c du = ∫_{cα+d}^{cβ+d} F`. -/
+theorem integral_comp_affine_mul (F : ℝ → ℂ) {c : ℝ} (hc : c ≠ 0) (d α β : ℝ) :
+    ∫ u in α..β, F (c * u + d) * (c : ℂ) = ∫ y in (c * α + d)..(c * β + d), F y := by
+  rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_comp_mul_add F hc d,
+    Complex.real_smul, mul_comm, ← mul_assoc, ofReal_inv, mul_inv_cancel₀ (ofReal_ne_zero.mpr hc),
+    one_mul]
+
+/-- **[LF.25c] Real-variable form of the detour integral** (B15 (b′): the deformed integrand,
+Jacobian included, is a function of the real variable `u`). For `a < b`, `h > 0` and `F`
+continuous on the detour [LF.25d],
+`∫_a^b F(z(u)) z′(u) du = rectDetour F a b h` with `z` [LF.25] and `z′` [LF.25a]. -/
+theorem integral_detourPoint {F : ℂ → ℂ} {a b h : ℝ} (hab : a < b) (hh : 0 < h)
+    (hF : ContinuousOn F (detourSet a b h)) :
+    ∫ u in a..b, F (detourPoint a b h u) * detourJac a b h u = rectDetour F a b h := by
+  set τ := (b - a) / 3 with hτ
+  have hτpos : 0 < τ := by rw [hτ]; linarith
+  have hbτ : b = a + 3 * τ := by rw [hτ]; ring
+  have hm : ∀ y ∈ uIcc (-h) 0, ∀ c ∈ uIcc a b, (c : ℂ) + (y : ℂ) * I ∈ uIcc a b ×ℂ uIcc (-h) 0 :=
+    fun y hy c hc => by
+      rw [mem_reProdIm]
+      constructor
+      · simpa using hc
+      · simpa using hy
+  -- the three branches as functions of `u`
+  set G1 : ℝ → ℂ := fun u => F ((a : ℂ) + ((-(h / τ)) * u + h * a / τ : ℝ) * I) *
+    (((-(h / τ)) : ℝ) * I) with hG1
+  set G2 : ℝ → ℂ := fun u => F (((3 * u - 2 * a - 3 * τ : ℝ) : ℂ) + ((-h : ℝ) : ℂ) * I) * 3
+    with hG2
+  set G3 : ℝ → ℂ := fun u => F ((b : ℂ) + ((h / τ) * u - h * b / τ : ℝ) * I) *
+    (((h / τ) : ℝ) * I) with hG3
+  set G : ℝ → ℂ := fun u => F (detourPoint a b h u) * detourJac a b h u with hG
+  have e1 : EqOn G G1 (uIoc a (a + τ)) := fun u hu => by
+    rw [uIoc_of_le (by linarith)] at hu
+    simp only [hG, hG1, detourPoint, detourJac, ← hτ, not_le.mpr hu.1, hu.2, ↓reduceIte]
+  have e2 : EqOn G G2 (uIoc (a + τ) (a + 2 * τ)) := fun u hu => by
+    rw [uIoc_of_le (by linarith)] at hu
+    have h1 : ¬ u ≤ a := by linarith [hu.1]
+    simp only [hG, hG2, detourPoint, detourJac, ← hτ, h1, not_le.mpr hu.1, hu.2, ↓reduceIte]
+  have e3 : EqOn G G3 (uIoc (a + 2 * τ) b) := fun u hu => by
+    rw [uIoc_of_le (by linarith)] at hu
+    have h1 : ¬ u ≤ a := by linarith [hu.1]
+    have h2 : ¬ u ≤ a + τ := by linarith [hu.1]
+    simp only [hG, hG3, detourPoint, detourJac, ← hτ, h1, h2, not_le.mpr hu.1, hu.2, ↓reduceIte]
+  -- continuity of the branches
+  have c1 : ContinuousOn G1 (uIcc a (a + τ)) := by
+    refine ContinuousOn.mul ?_ continuousOn_const
+    refine hF.comp (Continuous.continuousOn (by fun_prop)) fun u hu => ?_
+    rw [uIcc_of_le (by linarith)] at hu
+    refine ⟨hm _ ?_ a left_mem_uIcc, Or.inr (Or.inl (by simp))⟩
+    rw [uIcc_of_le (by linarith)]
+    have e : -(h / τ) * u + h * a / τ = -h * ((u - a) / τ) := by field_simp; ring
+    rw [e]
+    have h0 : 0 ≤ (u - a) / τ := div_nonneg (by linarith [hu.1]) hτpos.le
+    have h1 : (u - a) / τ ≤ 1 := (div_le_one hτpos).mpr (by linarith [hu.2])
+    constructor <;> nlinarith
+  have c2 : ContinuousOn G2 (uIcc (a + τ) (a + 2 * τ)) := by
+    refine ContinuousOn.mul ?_ continuousOn_const
+    refine hF.comp (Continuous.continuousOn (by fun_prop)) fun u hu => ?_
+    rw [uIcc_of_le (by linarith)] at hu
+    refine ⟨hm _ left_mem_uIcc _ ?_, Or.inl (by simp; linarith)⟩
+    rw [uIcc_of_le hab.le]
+    constructor <;> linarith [hu.1, hu.2]
+  have c3 : ContinuousOn G3 (uIcc (a + 2 * τ) b) := by
+    refine ContinuousOn.mul ?_ continuousOn_const
+    refine hF.comp (Continuous.continuousOn (by fun_prop)) fun u hu => ?_
+    rw [uIcc_of_le (by linarith)] at hu
+    refine ⟨hm _ ?_ b right_mem_uIcc, Or.inr (Or.inr (by simp))⟩
+    rw [uIcc_of_le (by linarith)]
+    have e : h / τ * u - h * b / τ = -h * ((b - u) / τ) := by field_simp; ring
+    rw [e]
+    have h0 : 0 ≤ (b - u) / τ := div_nonneg (by linarith [hu.2]) hτpos.le
+    have h1 : (b - u) / τ ≤ 1 := (div_le_one hτpos).mpr (by linarith [hu.1])
+    constructor <;> nlinarith
+  have i1 : IntervalIntegrable G volume a (a + τ) :=
+    (c1.intervalIntegrable).congr (fun u hu => (e1 hu).symm)
+  have i2 : IntervalIntegrable G volume (a + τ) (a + 2 * τ) :=
+    (c2.intervalIntegrable).congr (fun u hu => (e2 hu).symm)
+  have i3 : IntervalIntegrable G volume (a + 2 * τ) b :=
+    (c3.intervalIntegrable).congr (fun u hu => (e3 hu).symm)
+  rw [← intervalIntegral.integral_add_adjacent_intervals (i1.trans i2) i3,
+    ← intervalIntegral.integral_add_adjacent_intervals i1 i2,
+    intervalIntegral.integral_congr_ae (ae_of_all _ fun u hu => e1 hu),
+    intervalIntegral.integral_congr_ae (ae_of_all _ fun u hu => e2 hu),
+    intervalIntegral.integral_congr_ae (ae_of_all _ fun u hu => e3 hu)]
+  -- the three substitutions
+  have hc1 : -(h / τ) ≠ 0 := neg_ne_zero.mpr (div_ne_zero hh.ne' hτpos.ne')
+  have hc3 : h / τ ≠ 0 := div_ne_zero hh.ne' hτpos.ne'
+  have s1 : ∫ u in a..(a + τ), G1 u = -I * ∫ y in (-h)..0, F (a + y * I) := by
+    have := integral_comp_affine_mul (fun y : ℝ => F ((a : ℂ) + (y : ℂ) * I)) hc1 (h * a / τ)
+      a (a + τ)
+    have ea : -(h / τ) * a + h * a / τ = 0 := by ring
+    have eb : -(h / τ) * (a + τ) + h * a / τ = -h := by field_simp; ring
+    rw [ea, eb] at this
+    rw [intervalIntegral.integral_symm 0 (-h), ← this, neg_mul_neg,
+      ← intervalIntegral.integral_const_mul]
+    simp only [hG1]
+    congr 1
+    ext u
+    push_cast
+    ring
+  have s2 : ∫ u in (a + τ)..(a + 2 * τ), G2 u = ∫ x in a..b, F (x + ((-h : ℝ) : ℂ) * I) := by
+    have := integral_comp_affine_mul (fun x : ℝ => F ((x : ℂ) + ((-h : ℝ) : ℂ) * I))
+      (three_ne_zero) (-2 * a - 3 * τ) (a + τ) (a + 2 * τ)
+    have ea : (3 : ℝ) * (a + τ) + (-2 * a - 3 * τ) = a := by ring
+    have eb : (3 : ℝ) * (a + 2 * τ) + (-2 * a - 3 * τ) = b := by rw [hbτ]; ring
+    rw [ea, eb] at this
+    rw [← this]
+    simp only [hG2]
+    congr 1
+    ext u
+    push_cast
+    ring_nf
+  have s3 : ∫ u in (a + 2 * τ)..b, G3 u = I * ∫ y in (-h)..0, F (b + y * I) := by
+    have := integral_comp_affine_mul (fun y : ℝ => F ((b : ℂ) + (y : ℂ) * I)) hc3 (-(h * b / τ))
+      (a + 2 * τ) b
+    have ea : h / τ * (a + 2 * τ) + -(h * b / τ) = -h := by rw [hbτ]; field_simp; ring
+    have eb : h / τ * b + -(h * b / τ) = 0 := by ring
+    rw [ea, eb] at this
+    rw [← this]
+    simp only [hG3]
+    rw [← intervalIntegral.integral_const_mul]
+    congr 1
+    ext u
+    push_cast
+    ring_nf
+  rw [s1, s2, s3, rectDetour]
+  ring
+
+/-- **[LF.26] B15 (b′) in real variables.** Under the hypotheses of [LF.24], the real-contour
+integral at `i0 = η` tends, as `η → 0⁺`, to the integral over the real variable `u ∈ [a, b]` of
+the deformed integrand `g(z(u))/(z(u) − m)` times the Jacobian `z′(u)` ([LF.25], [LF.25a]). This
+is the form used by `disIntegrand` [G.35]: a function of real variables. -/
+theorem tendsto_integral_detourPoint {g : ℂ → ℂ} {a b h m : ℝ} (ham : a < m) (hmb : m < b)
+    (hh : 0 < h) (hc : ContinuousOn g (uIcc a b ×ℂ uIcc (-h) 0))
+    (hd : DifferentiableOn ℂ g (Ioo a b ×ℂ Ioo (-h) 0)) :
+    Tendsto (fun η : ℝ => ∫ x in a..b, g x / (x - m - η * I)) (𝓝[>] 0)
+      (𝓝 (∫ u in a..b, g (detourPoint a b h u) / (detourPoint a b h u - m) *
+        detourJac a b h u)) := by
+  have hF : ContinuousOn (fun z => g z / (z - m)) (detourSet a b h) := by
+    refine (hc.mono inter_subset_left).div (continuousOn_id.sub continuousOn_const) ?_
+    rintro z ⟨-, hz⟩ h0
+    have hzm : z = m := sub_eq_zero.mp h0
+    rcases hz with hz | hz | hz
+    · rw [hzm] at hz; simp at hz
+    · rw [hzm] at hz; simp at hz; linarith
+    · rw [hzm] at hz; simp at hz; linarith
+  rw [integral_detourPoint (by linarith) hh hF]
+  exact tendsto_integral_rectDetour ham hmb hh hc hd
+
 end LF
 
 end DISFact

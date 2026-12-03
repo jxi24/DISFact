@@ -777,3 +777,9 @@ expected).
 | LF.22a | `DISFact.LF.tendsto_intervalIntegral_div_sub` | `DISFact/Foundations/Contour.lean` | theorem | proved | Dominated convergence for a shifted denominator |
 | LF.23 | `DISFact.LF.integral_eq_rectDetour` | `DISFact/Foundations/Contour.lean` | theorem | proved | Cauchy's theorem for the detour at fixed `η > 0` |
 | LF.24 | `DISFact.LF.tendsto_integral_rectDetour` | `DISFact/Foundations/Contour.lean` | theorem | proved | Cauchy lemma of B15 (b′) |
+| LF.25 | `DISFact.LF.detourPoint` | `DISFact/Foundations/Contour.lean` | def | def | The detour as a function of a real variable |
+| LF.25a | `DISFact.LF.detourJac` | `DISFact/Foundations/Contour.lean` | def | def | Jacobian |
+| LF.25d | `DISFact.LF.detourSet` | `DISFact/Foundations/Contour.lean` | def | def | Points of the detour |
+| LF.25b | `DISFact.LF.integral_comp_affine_mul` | `DISFact/Foundations/Contour.lean` | theorem | proved | Affine substitution |
+| LF.25c | `DISFact.LF.integral_detourPoint` | `DISFact/Foundations/Contour.lean` | theorem | proved | Real-variable form of the detour integral |
+| LF.26 | `DISFact.LF.tendsto_integral_detourPoint` | `DISFact/Foundations/Contour.lean` | theorem | proved | B15 (b′) in real variables |
