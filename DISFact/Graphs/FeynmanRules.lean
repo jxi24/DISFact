@@ -197,6 +197,13 @@ option (iii); `NOTES/report-agent-M-B12.md` §2–§3):
 * instantaneous terms are dropped, as in [G.34] (decision Q-G2);
 * counterterm graphs (`ctQuark`, `ctCurrent`, …) have integrand `0`: their role is played by the
   subtractions inside the parent graph.
+* **contour deformation** (decision of the project lead, 2026-12-03, `NOTES/blockers.md` B15,
+  option (b′), marked REVISIT): near non-pinch zeros of the light-front energy denominators
+  (ring zeros, present for target legs with `k² > 0`), the internal loop's transverse variable is
+  deformed into the complex plane on the side fixed by the Feynman `i0`. The deformation
+  vanishes on pinch surfaces, target-leg momenta stay real, and the value is the deformed
+  integrand times its Jacobian, as a function of the real loop variables. By Cauchy's theorem
+  this equals the `i0 → 0` limit of the real-contour integral;
 Then `∑_Γ (disGraphValue − DR[disIntegrand])` tends to `0` as `ε → 0` at `k ≤ 2`, which is what
 [R.15] needs. Beyond one loop the 4-dimensional
 renormalized integrand is not available in this form (`NOTES/blockers.md` B1). Normalization as

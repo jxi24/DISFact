@@ -410,7 +410,7 @@ model for every `d`). Conversely, the model
 also satisfies four-dimensional identities that are not consequences of the fields (e.g. those
 involving `γ₅` or `ε^{μνρσ}`); results proved from the fields alone are unaffected.
 
-## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — OPEN: vacuity risk for P5.1; phase-T decision deferred
+## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — DECIDED 2026-12-03: contour deformation (b′), REVISIT
 
 *Found by Agent G, 2026-12-03 (`NOTES/report-agent-G-O1.md` §2, §6). Affects:* `design-lightfront.md`
 §4 (O1), [G.35] `disIntegrand`, H4/H5 in light-front form.
@@ -427,28 +427,52 @@ light-front `disIntegrand` to phase C until phase T starts. Nothing in phase C i
 
 **Decision (lead, 2026-12-03): phase C first.** The light-front `disIntegrand`/`disGraphValue`
 machinery is built for phase C (on-shell collinear target legs, `r = 0`). The choice between option
-(b) (finite `η`, uniform statements) and alternatives is deferred to the start of phase T.
+(b) (finite `η`, uniform statements) and alternatives is deferred to the start of phase T. (Superseded
+by the decision for (b′) below.)
 
-**Vacuity risk for P5.1 (project lead's review of PR #5, 2026-12-03).** H4 and H5
-(`LeadingRegions.InclusiveDIS`, `ApproximatorBounds`) quantify over **every** target `T` with
-`T.CollinearScaling` (H3). H3 allows timelike target legs (`k² > 0`). For such a `T`, the ring zeros
-above make `disIntegrand` behave like `1/t` across a hypersurface. That is not absolutely
-integrable, so the weighted envelope of H4/H5 cannot be integrable. **H4/H5 as stated are then
-false** for such `T`, and `dis_factorization_oneLoop` (P5.1), which assumes them, is vacuous, as
-in B1.
+**Vacuity risk for P5.1 (project lead's review of PR #5, 2026-12-03; wording corrected).** H4 and
+H5 (`LeadingRegions.InclusiveDIS`, `ApproximatorBounds`) are hypotheses **per target** in P5.1. For
+a target `T` whose amplitude is nonzero on timelike legs (`k² > 0`, allowed by H3), the ring zeros
+make the real-contour `disIntegrand` behave like `1/t` across a hypersurface of the loop
+variables. Target-leg momenta are loop variables (`handbag_loops`), so the hypersurface lies in
+the integration domain. Then H5 `integrable` fails, so H4/H5 are **unsatisfiable** for such `T`,
+and P5.1 says nothing about them. That includes the H3.1 witness `gaussTarget`, which is nonzero
+at `k⁻ > 0`, small `k_T`. Combining cuts does **not** remove these zeros: the cuts that would
+contain them put both currents on one side, so they are not DIS cuts.
 
-Combining cuts does **not** remove these zeros. That is O1 option (a), now planned in PR #8 as
-B12.5. The zeros are target-side intermediate states (between the target blob and the photon
-vertex). The other cuts of the same forward graph that would contain them put both currents on
-one side of the cut, so they are not DIS cuts, and unitarity does not cancel them.
+**Why a finite `i0 = η` with bounds uniform in `η` (option (b) as first stated) does not work.**
+Near the ring the integrand is `g/(t − iη)` with `g ≠ 0` generically, and
+`∫ |g|/|t − iη| dt ≈ 2|g| log(1/η)`. H5 gives `|remainder| ≤ 2C min((λ*/Q)^a, (m/λ*)^b) E`, so
+no envelope can have `∫ w E` bounded uniformly in `η`. The remainder keeps the ring: the ring
+sits at `l_T² = |μ| ~ m²`, in the collinear region, where the collinear approximator keeps the
+collinear propagators exact, so its coefficient is `O((λ/Q)^a)` but not zero (hand argument).
+The **signed** integral has a finite `η → 0` limit (principal value plus `iπδ`); only pointwise
+absolute bounds fail.
 
-**To decide before P5.1 counts as done:**
-- **(a)** restrict H3 for the milestone to on-shell collinear (phase-C) targets. This is a
-  statement change and needs the project lead's approval;
-- **(b)** the uniform-`η` version of H4/H5: keep `i0 = η > 0` in `disIntegrand`, state the bounds
-  uniformly in `η`, and take `η → 0` last, as in E1(b). This may need a regularity clause in H3 for
-  the `η → 0` limit against `T.amp`;
-- **(c)** another route.
+**Decision (project lead, 2026-12-03): option (b′), contour deformation (Collins's method).
+Marked REVISIT.**
+- `disIntegrand` [G.35] is the integrand on a **deformed contour**. Near each non-pinch ring
+  zero, the internal (non-target) loop's transverse variable is moved into the complex plane on
+  the side fixed by the Feynman `i0`. At one loop this is one variable, `u = |l_T − c|²`, with a
+  detour around `u = |μ|`. Target-leg momenta stay real, so H3 needs no regularity clause.
+- The deformation vanishes at pinch surfaces and shrinks with the ring as `k² → 0⁺`, where the
+  ring closes onto the collinear pinch `l_T = c`.
+- The deformed integrand, Jacobian included, is a function of the **real** loop variables,
+  integrated against `cutMeasure Γ = volume`. So H3, H4, H5, P3 and the main theorems keep their
+  form; only the body of the TODO-def `disIntegrand` is affected.
+- On the R.15 path, the deformed integral equals the `η → 0` limit of the real-contour integral
+  (equivalently, the `i0` value used by `disGraphValue`) by Cauchy's theorem in `u`. Mathlib has
+  Cauchy's theorem for rectangles, so a rectangle detour suffices. New lemma, to be added with
+  `disIntegrand`.
+- Approximators act on the deformed integrand, using the same deformation for `Γ` and every
+  `C_R Γ`, so the subtraction identity (P2) is unchanged.
+
+**REVISIT (project lead, 2026-12-03).** Points to look at again:
+- whether a deformation exists that keeps the H5 bounds uniform as `k² → 0⁺`;
+- multi-leg blobs: the eikonal pole at `k₂⁺ = 0`;
+- phase T;
+- alternatively, (a): restrict H3 to legs with `k² ≤ 0` (needs a new witness in place of
+  `gaussTarget`).
 
 "Phase C first" remains the plan for building the machinery.
 
