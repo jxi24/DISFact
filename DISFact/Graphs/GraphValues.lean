@@ -10,7 +10,7 @@ statements (signatures) and approved docstrings are unchanged.
 
 namespace DISFact
 
-/-- **[G.34]  Regulated value of a DIS cut graph:** the contribution of `Γ` to
+/-- **[G.34] TODO-def. Regulated value of a DIS cut graph:** the contribution of `Γ` to
 `F_i(x, Q²)` at `d = 4 − 2ε` (projector applied, traces taken, loop integrals done with `D`,
 counterterm vertices valued by `ct`, including the current counterterm `ctCurrent` (decision of
 the project lead, 2026-12-03, B16), renormalization scale `μ`; target-leg momenta integrated in
@@ -24,7 +24,7 @@ noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) : ℂ :=
   GE.evalD D (GE.disExpr th ct T Γ i x Q μ) ε
 
-/-- **[G.35]  Four-dimensional integrand of a DIS cut graph** (projected and traced),
+/-- **[G.35] TODO-def. Four-dimensional integrand of a DIS cut graph** (projected and traced),
 UV-renormalized at integrand level, as used in the region analysis (H4, H5); it is integrated
 against `cutMeasure Γ` ([G.31a]). For `gPower ≤ 2` (decision Q-D6, 2026-12-02)
 the UV counterterms are integrand-level subtractions of the large-momentum asymptote (Collins
@@ -62,7 +62,7 @@ noncomputable def disIntegrand (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) : Integrand Γ :=
   GE.eval (GE.disExpr th ct T Γ i x Q μ)
 
-/-- **[G.36]  Regulated value of a PDF cut graph** for parton `a` at momentum fraction
+/-- **[G.36] TODO-def. Regulated value of a PDF cut graph** for parton `a` at momentum fraction
 `ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]); target-leg momenta integrated in
 4 dimensions, not continued (decision of 2026-12-02); coefficient of
 `(g_s/4π)^{gPower Γ}`, with the labelling factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6,

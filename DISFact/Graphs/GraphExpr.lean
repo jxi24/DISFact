@@ -114,9 +114,17 @@ def bfsStep (vis : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))) :
     | none, some _ => Function.update vis (Γ.g.vtx h) (some (some h))
     | _, _ => vis) vis
 
-/-- **[GE.7b] Breadth-first search** from vertex `0`, `n` sweeps. -/
+/-- **[GE.7a'] Root of the spanning tree:** the photon vertex left of the cut if there is one
+(so that `q` takes a shortest path between the photon vertices, away from the target where
+possible; interface Q-I6), else vertex `0`. -/
+def isRoot (v : Fin Γ.g.nV) : Bool :=
+  match (List.finRange Γ.g.nV).find? (fun u => photonCharge Γ u == 1) with
+  | some r => v == r
+  | none => v.val == 0
+
+/-- **[GE.7b] Breadth-first search** from the root [GE.7a'], `n` sweeps. -/
 def bfs : ℕ → Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))
-  | 0 => fun v => if v.val = 0 then some none else none
+  | 0 => fun v => if isRoot Γ v then some none else none
   | n + 1 => bfsStep Γ (bfs n)
 
 /-- **[GE.7c] Up half-edge** of a vertex in the spanning tree (`none` at the root). -/
@@ -201,6 +209,27 @@ def canonicalRouting (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
     else none
   else none
 
+/-- **[GE.7q] (TODO) Existence of the canonical routing.** For a well-formed cut graph with at
+least one vertex and total photon charge `0` (every DIS and PDF cut graph), the spanning-tree
+routing passes its checks. Proof plan: the BFS with `nV` sweeps reaches every vertex
+(connectedness); the chords number `nH/2 − (nV − 1) = loops`; conservation at a non-root vertex
+holds because the up flow is the subtree sum, and at the root because the total charge is `0`. -/
+theorem canonicalRouting_isSome (Γ : CutGraph nf) (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV)
+    (hq : ∑ v, photonCharge Γ v = 0) : (canonicalRouting Γ).isSome = true := by
+  sorry
+
+/-- **[GE.7r] `q` avoids a vertex set:** no half-edge at a vertex of `S` carries a multiple of
+`q`. For `S` a collinear subgraph `A(R)` this makes every `A → H` inflow a combination of loop
+variables only, so the approximator's collinear substitution in `H` projects the whole inflow
+(Agent I, Q-I6). For concrete graphs it is decidable ([GE.23]). -/
+def MomentumRouting.QAvoids {Γ : CutGraph nf} (R : MomentumRouting Γ) (S : Finset (Fin Γ.g.nV)) :
+    Prop :=
+  ∀ h, Γ.g.vtx h ∈ S → R.qCoeff h = 0
+
+instance {Γ : CutGraph nf} (R : MomentumRouting Γ) (S : Finset (Fin Γ.g.nV)) :
+    Decidable (R.QAvoids S) := by
+  unfold MomentumRouting.QAvoids; infer_instance
+
 /-- **[GE.7] The routing used by the graph values:** the canonical routing [GE.7p] when it applies,
 else any routing (classical choice), else `none`. (That a routing exists for connected well-formed
 cut graphs with total photon charge `0`, and that the canonical one passes its checks, is a
@@ -265,12 +294,16 @@ noncomputable def MomSub.apply {Γ : CutGraph nf} (σ : MomSub Γ) (ℓ : FullLo
   fun j => ⟨∑ k, ((σ j k).apply (ℓ k)).plus, ∑ k, ((σ j k).apply (ℓ k)).minus,
     ∑ k, ((σ j k).apply (ℓ k)).perp⟩
 
-/-- **[GE.11] Gluon numerator** on a line: the Feynman-gauge `−g^{μν}` (times the gauge factor), or
+/-- **[GE.11] Gluon numerator** on a line: the Feynman-gauge `−g^{μν}` (times the gauge factor),
 the K-gluon replacement `k^μ n^ν/(n·k)` of the collinear approximator (Q13, interface N4 (c)),
-with `k^μ` at the vertex of the marked half-edge (the hard-part end) and `n = wilsonDir`. -/
+with `k^μ` at the vertex of the marked half-edge (the hard-part end) and `n = wilsonDir`, or the
+transverse numerator `−g_T^{μν}` over the `d − 2` transverse dimensions (decision of the project
+lead, 2026-12-03, Q-I5). -/
 inductive GluonNum
   | feynman
   | kGluon
+  /-- the transverse numerator `−g_T^{μν}` (`d − 2` transverse dimensions; decision Q-I5) -/
+  | transverse
 
 /-- **[GE.11a] Kinematic data of a graph value**: the theory's charges and gauge parameter, the
 counterterm values, the target, the structure function, `x`, `Q`, the renormalization scale `μ`,
@@ -299,20 +332,34 @@ structure Kin (nf : ℕ) where
 noncomputable def Kin.q (k : Kin nf) : LC := photonMom k.T.Pplus k.T.m k.x k.Q
 
 /-- **[GE.11c] MS-bar PDF-counterterm replacement** (Collins §10.1.4; interface N5): the
-collinear subgraph on the vertex set `A` is replaced by the kernel `kernel ε z`
-(`−Z⁽¹⁾_{ab}(ε)` at momentum fraction `z`) convolved with its tree-level value. -/
+collinear subgraph on the vertex set `A` is replaced by the kernel `kernel ε` (e.g.
+`−Z⁽¹⁾_{ab}(ε)`, a `CoeffFn` with `δ(1 − z)` and plus-distribution parts, Q15) convolved with the
+tree-level `A` for parton `b` (Agent I's request on PR #14: `b ≠ a` occurs, e.g. `Z_{qg}`). -/
 structure PdfCt (Γ : CutGraph nf) where
   /-- the vertices of the replaced collinear subgraph -/
   A : Finset (Fin Γ.g.nV)
-  /-- the kernel, as a function of `ε` and the momentum fraction -/
-  kernel : ℂ → ℝ → ℂ
+  /-- the parton of the tree-level replacement of `A` -/
+  b : Parton nf
+  /-- the kernel, as a function of `ε` -/
+  kernel : ℂ → CoeffFn
+
+/-- **[GE.11d] Collinear pair projection** at the `A`/`H` interface (decisions of the project lead,
+2026-12-03, Q-I4 and Q-I5), on the two attachments of the parton entering `H` (left and right of
+the cut):
+* `quark hL hR`: Collins's trace (Fierz) form `A ↦ (γ⁻/2) · tr(γ⁺ A/2)` on the pair of Dirac
+  indices at `hL`, `hR` (Q13's `γ⁺γ⁻/4`);
+* `gluon hL hR`: the physical-gluon form `A^{μν} ↦ g_T^{μν} · (−g_{T,αβ} A^{αβ})/(d − 2)` on the
+  pair of Lorentz indices at `hL`, `hR`. -/
+inductive PairProj (Γ : CutGraph nf)
+  | quark (hL hR : Fin Γ.g.nH)
+  | gluon (hL hR : Fin Γ.g.nH)
 
 /-- **[GE.12] A factorized term** of a graph expression (B18, S1): kinematic data, a routing, a
 momentum substitution for each vertex factor (`vsub`) and for the propagator on the line of each
 half-edge (`lsub`; the two half-edges of a line should agree), a Dirac operator inserted on each
-quark half-edge between its vertex factor and its line (`ins`, `1` by default; e.g. the projector
-`γ⁺γ⁻/4`), the numerator of each gluon line (`gnum`), and an optional PDF-counterterm
-replacement. -/
+quark half-edge between its vertex factor and its line (`ins`, `1` by default), the numerator of
+each gluon line (`gnum`), an optional PDF-counterterm replacement, and an optional collinear pair
+projection [GE.11d] (the quark and physical-gluon projections act on a pair of attachments). -/
 structure Term (Γ : CutGraph nf) where
   /-- kinematic data -/
   kin : Kin nf
@@ -328,6 +375,8 @@ structure Term (Γ : CutGraph nf) where
   gnum : Fin Γ.g.nH → GluonNum
   /-- optional PDF-counterterm replacement -/
   pdfCt : Option (PdfCt Γ)
+  /-- optional collinear pair projection at the `A`/`H` interface [GE.11d] -/
+  pairProj : Option (PairProj Γ)
 
 /-- **[GE.12a] The unmodified term** of a cut graph: identity substitutions, no insertions,
 Feynman-gauge gluon numerators, no PDF counterterm. -/
@@ -339,6 +388,7 @@ def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ
   ins := fun _ => 1
   gnum := fun _ => .feynman
   pdfCt := none
+  pairProj := none
 
 /-- **[GE.12b] Momentum seen by the vertex factor** at `vtx h` for its half-edge `h`. -/
 noncomputable def Term.vertexMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
