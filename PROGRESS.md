@@ -596,6 +596,30 @@ expected).
 | LF.18d | `DISFact.LF.log_ofReal_sub_eq` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
 | LF.16 | `DISFact.LF.tendsto_log_sub_log` | `DISFact/Foundations/Residue.lean` | theorem | proved | The symmetric integral of a single pole |
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
+| N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
+| N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D2 | `DISFact.Chain.Ctx.split` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D2 | `DISFact.Chain.Ctx.lr` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D3 | `DISFact.Chain.swLin` | `DISFact/Graphs/CDR.lean` | def | def | The sandwich as a linear map |
+| N.D3 | `DISFact.Chain.eval_sandwich_eq` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin` | `DISFact/Graphs/CDR.lean` | def | def | A context as a linear map |
+| N.D3 | `DISFact.Chain.Ctx.eval_apply` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin_of_split` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin_lr` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D1 | `DISFact.Chain.LWord` | `DISFact/Graphs/CDR.lean` | inductive | def | Dirac word with a symbolic `l̸_T` |
+| N.D1 | `DISFact.Chain.LWord.subst` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D4 | `DISFact.Chain.LPoly` | `DISFact/Graphs/CDR.lean` | structure | def | Expansion in powers of `l̸_T` |
+| N.D4 | `DISFact.Chain.LPoly.zeroW` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D4 | `DISFact.Chain.LPoly.mul` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D5 | `DISFact.Chain.LWord.toPoly` | `DISFact/Graphs/CDR.lean` | def | def | The expansion of a word in powers of `l̸_T` |
+| N.D4 | `DISFact.Chain.LPoly.evalv` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D6.aux | `DISFact.Chain.sum_map_lin` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_smul'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_mul_left'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_mul_right'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_flatMap` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_mul_sum` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6 | `DISFact.Chain.LWord.evalv_toPoly` | `DISFact/Graphs/CDR.lean` | theorem | proved | The expansion is exact |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |

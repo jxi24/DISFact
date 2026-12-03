@@ -1,0 +1,337 @@
+import DISFact.Graphs.FermionChain
+
+/-!
+# Chapter 3 — Word-level CDR: the transverse loop-momentum average (Agent N, Q-G6 (a))
+
+In `evalD` [GE.15] the numerators are `d`-dimensional (Q-M3, CDR). After the `l⁻` integral the
+transverse loop momentum appears as `l̸_T ⋯ l̸_T` inside the fermion lines, and the angular
+integral replaces `l_T^i l_T^j` by `δ^{ij} l_T²/(d − 2)`: a transverse sandwich over `d − 2`
+dimensions (decision Q-G6 (a), project lead 2026-12-03).
+
+This file provides that reduction at the level of Dirac words:
+* `LWord V` ([N.D1]): Dirac words with a symbolic `l̸_T` (`lT`); `subst l` substitutes a vector;
+* `Ctx V` ([N.D2]): one-hole contexts (products, scalars, sandwiches around a hole), evaluated
+  as linear maps `Ctx.lin` ([N.D3]);
+* `LWord.toPoly` ([N.D5]): the expansion `w = w₀ + Σ C[l̸] + Σ C[l̸ M l̸]`, exact whenever its
+  flag `ok` holds ([N.D6]); `ok` fails only for degree ≥ 3 or for two `l̸` *interleaved* with a
+  sandwich (one inside a `γ^α ⋯ γ_α`, the other outside), neither of which occurs at one loop;
+* `sandwichT n n̄ M = γ^μ M γ_μ − n̸ M n̸̄ − n̸̄ M n̸` ([N.D7]), the transverse sandwich
+  `γ_T^i M γ_{T,i}` for a null pair `n·n̄ = 1`: `sandwichT 1 = d − 2`, `sandwichT a̸_T = −(d − 4) a̸_T`
+  ([N.D8]), i.e. the transverse space has dimension `d − 2`;
+* `LPoly.cdr` ([N.D9]): `w₀ + Σ C[(l_T²/(d − 2)) sandwichT(M)]` (degree 1 averages to zero);
+* the justification at `d = 4` ([N.D10]): in `DiracModelD.rules 4`, `cdr` is the exact average
+  of `subst l` over `l ∈ {±r e₁, ±r e₂}`, which is the angular average for these degree-≤ 2
+  numerators (the four-point rule is exact for trigonometric polynomials of degree ≤ 2).
+
+Only contractions on sandwiches are used, the form for which `DiracTraceRules` fixes `contract`
+(design-dimreg §2(d)); `DiracModelD.contract d` does not commute with outer products, which is
+why the reduction is done in place inside its context. Target legs stay four-dimensional (Q17).
+-/
+
+namespace DISFact
+
+namespace Chain
+
+open DiracWord
+
+/-! ### Contexts -/
+
+/-- **[N.D2] One-hole context** in a Dirac word: products on either side, scalar multiples and
+sandwiches around a hole. -/
+inductive Ctx (V : Type*) where
+  | hole
+  | mulL (X : DiracWord V) (C : Ctx V)
+  | mulR (C : Ctx V) (X : DiracWord V)
+  | smul (c : ℂ) (C : Ctx V)
+  | sw (C : Ctx V)
+
+namespace Ctx
+
+variable {V : Type*}
+
+/-- **[N.D2]** Filling the hole. -/
+def apply : Ctx V → DiracWord V → DiracWord V
+  | hole, w => w
+  | mulL X C, w => mul X (C.apply w)
+  | mulR C X, w => mul (C.apply w) X
+  | smul c C, w => DiracWord.smul c (C.apply w)
+  | sw C, w => sandwich (C.apply w)
+
+/-- **[N.D2]** A context without a sandwich around its hole is `L · _ · R`. -/
+def split : Ctx V → Option (DiracWord V × DiracWord V)
+  | hole => some (one, one)
+  | mulL X C => C.split.map fun lr => (mul X lr.1, lr.2)
+  | mulR C X => C.split.map fun lr => (lr.1, mul lr.2 X)
+  | smul c C => C.split.map fun lr => (DiracWord.smul c lr.1, lr.2)
+  | sw _ => none
+
+/-- **[N.D2]** The pair `(L, R)` of a split context (`(1, 1)` if it does not split). -/
+def lr (C : Ctx V) : DiracWord V × DiracWord V := C.split.getD (one, one)
+
+end Ctx
+
+section Linear
+
+variable {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Algebra ℂ A]
+  (D : DiracTraceRules d V A)
+
+/-- **[N.D3] The sandwich as a linear map** `X ↦ γ^μ X γ_μ`. -/
+def swLin : A →ₗ[ℂ] A where
+  toFun X := D.contract (DiracTraceRules.sandwich D.γ X)
+  map_add' X Y := by
+    rw [show DiracTraceRules.sandwich D.γ (X + Y) =
+        DiracTraceRules.sandwich D.γ X + DiracTraceRules.sandwich D.γ Y from
+      LinearMap.ext fun x => LinearMap.ext fun y => by simp [mul_add, add_mul], map_add]
+  map_smul' c X := by
+    rw [show DiracTraceRules.sandwich D.γ (c • X) = c • DiracTraceRules.sandwich D.γ X from
+      LinearMap.ext fun x => LinearMap.ext fun y => by
+        simp [mul_smul_comm, smul_mul_assoc], map_smul]
+    rfl
+
+/-- **[N.D3]** `eval (sandwich w) = swLin (eval w)`. -/
+theorem eval_sandwich_eq (w : DiracWord V) :
+    (sandwich w).eval D = swLin D (w.eval D) := rfl
+
+/-- **[N.D3] A context as a linear map** on the value of what fills the hole. -/
+def Ctx.lin : Ctx V → A →ₗ[ℂ] A
+  | .hole => LinearMap.id
+  | .mulL X C => (LinearMap.mulLeft ℂ (X.eval D)).comp (C.lin)
+  | .mulR C X => (LinearMap.mulRight ℂ (X.eval D)).comp (C.lin)
+  | .smul c C => c • C.lin
+  | .sw C => (swLin D).comp C.lin
+
+/-- **[N.D3]** Filling a hole and evaluating is the linear map of the context. -/
+theorem Ctx.eval_apply (C : Ctx V) (w : DiracWord V) :
+    (C.apply w).eval D = C.lin D (w.eval D) := by
+  induction C with
+  | hole => rfl
+  | mulL X C ih => simp [Ctx.apply, Ctx.lin, ih]
+  | mulR C X ih => simp [Ctx.apply, Ctx.lin, ih]
+  | smul c C ih => simp [Ctx.apply, Ctx.lin, ih]
+  | sw C ih => simp [Ctx.apply, Ctx.lin, eval_sandwich_eq, ih]
+
+/-- **[N.D3]** A split context acts as `X ↦ L X R`. -/
+theorem Ctx.lin_of_split (C : Ctx V) {L R : DiracWord V} (h : C.split = some (L, R)) (X : A) :
+    C.lin D X = L.eval D * X * R.eval D := by
+  induction C generalizing L R with
+  | hole =>
+    simp only [Ctx.split, Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h; simp [Ctx.lin]
+  | mulL Y C ih =>
+    simp only [Ctx.split, Option.map_eq_some_iff] at h
+    obtain ⟨⟨L', R'⟩, h', he⟩ := h
+    simp only [Prod.mk.injEq] at he; obtain ⟨rfl, rfl⟩ := he
+    simp [Ctx.lin, ih h', mul_assoc]
+  | mulR C Y ih =>
+    simp only [Ctx.split, Option.map_eq_some_iff] at h
+    obtain ⟨⟨L', R'⟩, h', he⟩ := h
+    simp only [Prod.mk.injEq] at he; obtain ⟨rfl, rfl⟩ := he
+    simp [Ctx.lin, ih h', mul_assoc]
+  | smul c C ih =>
+    simp only [Ctx.split, Option.map_eq_some_iff] at h
+    obtain ⟨⟨L', R'⟩, h', he⟩ := h
+    simp only [Prod.mk.injEq] at he; obtain ⟨rfl, rfl⟩ := he
+    simp [Ctx.lin, ih h', smul_mul_assoc]
+  | sw C _ => simp [Ctx.split] at h
+
+/-- **[N.D3]** `lr` of a context that splits. -/
+theorem Ctx.lin_lr (C : Ctx V) (h : C.split.isSome) (X : A) :
+    C.lin D X = C.lr.1.eval D * X * C.lr.2.eval D := by
+  obtain ⟨⟨L, R⟩, hs⟩ := Option.isSome_iff_exists.1 h
+  rw [C.lin_of_split D hs, Ctx.lr, hs]; rfl
+
+end Linear
+
+/-! ### Words with a symbolic transverse loop momentum -/
+
+/-- **[N.D1] Dirac word with a symbolic `l̸_T`** (`lT`): the constructors of `DiracWord` plus the
+transverse loop momentum. -/
+inductive LWord (V : Type*) where
+  | one
+  | slash (v : V)
+  | lT
+  | smul (c : ℂ) (w : LWord V)
+  | add (w w' : LWord V)
+  | mul (w w' : LWord V)
+  | sandwich (w : LWord V)
+
+/-- **[N.D1]** Substituting a vector `l` for `l̸_T`. -/
+def LWord.subst {V : Type*} (l : V) : LWord V → DiracWord V
+  | .one => .one
+  | .slash v => .slash v
+  | .lT => .slash l
+  | .smul c w => .smul c (w.subst l)
+  | .add w w' => .add (w.subst l) (w'.subst l)
+  | .mul w w' => .mul (w.subst l) (w'.subst l)
+  | .sandwich w => .sandwich (w.subst l)
+
+/-- **[N.D4] Expansion in powers of `l̸_T`:** `c0 + Σ_{C ∈ c1} C[l̸] + Σ_{(C, M) ∈ c2} C[l̸ M l̸]`,
+valid when `ok`. -/
+structure LPoly (V : Type*) where
+  c0 : DiracWord V
+  c1 : List (Ctx V)
+  c2 : List (Ctx V × DiracWord V)
+  ok : Bool
+
+namespace LPoly
+
+variable {V : Type*}
+
+/-- **[N.D4]** The zero word `0 · 1`. -/
+def zeroW : DiracWord V := .smul 0 .one
+
+/-- **[N.D4]** Product of two expansions, truncated at degree 2 (`ok` records whether nothing
+was lost and every degree-2 cross term has both `l̸` at the outer sandwich level). -/
+def mul (p q : LPoly V) : LPoly V where
+  c0 := .mul p.c0 q.c0
+  c1 := p.c1.map (fun C => .mulR C q.c0) ++ q.c1.map (fun C => .mulL p.c0 C)
+  c2 := p.c2.map (fun CM => (.mulR CM.1 q.c0, CM.2)) ++
+    q.c2.map (fun CM => (.mulL p.c0 CM.1, CM.2)) ++
+    p.c1.flatMap fun C => q.c1.map fun C' =>
+      (.mulR (.mulL C.lr.1 .hole) C'.lr.2, .mul C.lr.2 C'.lr.1)
+  ok := p.ok && q.ok && (p.c1.isEmpty || q.c2.isEmpty) && (p.c2.isEmpty || q.c1.isEmpty) &&
+    (p.c2.isEmpty || q.c2.isEmpty) &&
+    (p.c1.isEmpty || q.c1.isEmpty ||
+      (p.c1.all (fun C => C.split.isSome) && q.c1.all (fun C => C.split.isSome)))
+
+end LPoly
+
+/-- **[N.D5] The expansion of a word in powers of `l̸_T`.** -/
+def LWord.toPoly {V : Type*} : LWord V → LPoly V
+  | .one => ⟨.one, [], [], true⟩
+  | .slash v => ⟨.slash v, [], [], true⟩
+  | .lT => ⟨LPoly.zeroW, [.hole], [], true⟩
+  | .smul c w => let p := w.toPoly
+      ⟨.smul c p.c0, p.c1.map (.smul c), p.c2.map fun CM => (.smul c CM.1, CM.2), p.ok⟩
+  | .add w w' => let p := w.toPoly; let q := w'.toPoly
+      ⟨.add p.c0 q.c0, p.c1 ++ q.c1, p.c2 ++ q.c2, p.ok && q.ok⟩
+  | .mul w w' => LPoly.mul w.toPoly w'.toPoly
+  | .sandwich w => let p := w.toPoly
+      ⟨.sandwich p.c0, p.c1.map .sw, p.c2.map fun CM => (.sw CM.1, CM.2), p.ok⟩
+
+section Exact
+
+variable {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Algebra ℂ A]
+  (D : DiracTraceRules d V A)
+
+/-- **[N.D4]** Value of an expansion at `l_T = l`. -/
+def LPoly.evalv (l : V) (p : LPoly V) : A :=
+  p.c0.eval D + (p.c1.map fun C => C.lin D (D.γ l)).sum +
+    (p.c2.map fun CM => CM.1.lin D (D.γ l * CM.2.eval D * D.γ l)).sum
+
+/-- **[N.D6.aux]** Linear maps commute with list sums. -/
+theorem sum_map_lin {ι : Type*} (f : A →ₗ[ℂ] A) (l : List ι) (g : ι → A) :
+    (l.map fun i => f (g i)).sum = f (l.map g).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih => simp [ih]
+
+/-- **[N.D6.aux]** Scalars commute with list sums. -/
+theorem sum_map_smul' {ι : Type*} (l : List ι) (c : ℂ) (f : ι → A) :
+    (l.map fun i => c • f i).sum = c • (l.map f).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih => simp [ih, smul_add]
+
+/-- **[N.D6.aux]** Left multiplication commutes with list sums. -/
+theorem sum_map_mul_left' {ι : Type*} (l : List ι) (a : A) (f : ι → A) :
+    (l.map fun i => a * f i).sum = a * (l.map f).sum := by
+  induction l with
+  | nil => simp
+  | cons b l ih => simp [ih, mul_add]
+
+/-- **[N.D6.aux]** Right multiplication commutes with list sums. -/
+theorem sum_map_mul_right' {ι : Type*} (l : List ι) (a : A) (f : ι → A) :
+    (l.map fun i => f i * a).sum = (l.map f).sum * a := by
+  induction l with
+  | nil => simp
+  | cons b l ih => simp [ih, add_mul]
+
+/-- **[N.D6.aux]** Sum over a `flatMap`. -/
+theorem sum_map_flatMap {ι κ : Type*} (l : List ι) (h : ι → List κ) (F : κ → A) :
+    ((l.flatMap h).map F).sum = (l.map fun i => ((h i).map F).sum).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih => simp [List.flatMap_cons, ih]
+
+/-- **[N.D6.aux]** Product of two list sums. -/
+theorem sum_mul_sum {ι κ : Type*} (l : List ι) (m : List κ) (f : ι → A) (g : κ → A) :
+    (l.map f).sum * (m.map g).sum = (l.map fun i => (m.map fun j => f i * g j).sum).sum := by
+  rw [← sum_map_mul_right']
+  exact congrArg List.sum (List.map_congr_left fun i _ => (sum_map_mul_left' m (f i) g).symm)
+
+/-- **[N.D6] The expansion is exact:** if `ok`, the expansion evaluated at `l` is the word with
+`l̸_T = l̸`, in every `DiracTraceRules d`. -/
+theorem LWord.evalv_toPoly (l : V) (w : LWord V) (h : w.toPoly.ok = true) :
+    w.toPoly.evalv D l = (w.subst l).eval D := by
+  induction w with
+  | one => simp [LWord.toPoly, LPoly.evalv, LWord.subst]
+  | slash v => simp [LWord.toPoly, LPoly.evalv, LWord.subst]
+  | lT => simp [LWord.toPoly, LPoly.evalv, LWord.subst, LPoly.zeroW, Ctx.lin]
+  | smul c w ih =>
+    simp only [LWord.toPoly] at h
+    simp only [LWord.toPoly, LPoly.evalv, LWord.subst, eval_smul, List.map_map,
+      Function.comp_def] at ih ⊢
+    rw [← ih h]
+    simp only [Ctx.lin, LinearMap.smul_apply, smul_add, sum_map_smul']
+  | add w w' ih ih' =>
+    simp only [LWord.toPoly, Bool.and_eq_true] at h
+    simp only [LWord.toPoly, LPoly.evalv, LWord.subst, eval_add, List.map_append,
+      List.sum_append] at ih ih' ⊢
+    rw [← ih h.1, ← ih' h.2]
+    abel
+  | sandwich w ih =>
+    simp only [LWord.toPoly] at h
+    simp only [LWord.toPoly, LPoly.evalv, LWord.subst, eval_sandwich_eq, List.map_map,
+      Function.comp_def] at ih ⊢
+    rw [← ih h]
+    simp only [Ctx.lin, LinearMap.comp_apply, map_add]
+    rw [sum_map_lin (swLin D), sum_map_lin (swLin D)]
+  | mul w w' ih ih' =>
+    simp only [LWord.toPoly, LPoly.mul, Bool.and_eq_true, Bool.or_eq_true,
+      List.isEmpty_iff, List.all_eq_true] at h
+    obtain ⟨⟨⟨⟨⟨hp, hq⟩, h12⟩, h21⟩, h22⟩, hsplit⟩ := h
+    simp only [LWord.toPoly, LWord.subst, eval_mul]
+    rw [← ih hp, ← ih' hq]
+    set p := w.toPoly
+    set q := w'.toPoly
+    simp only [LPoly.evalv, LPoly.mul, List.map_append, List.sum_append, List.map_map,
+      Function.comp_def, Ctx.lin, LinearMap.comp_apply, LinearMap.mulLeft_apply,
+      LinearMap.mulRight_apply, eval_mul]
+    -- vanishing products
+    have e12 : (p.c1.map fun C => C.lin D (D.γ l)).sum *
+        (q.c2.map fun CM => CM.1.lin D (D.γ l * CM.2.eval D * D.γ l)).sum = 0 := by
+      rcases h12 with h | h <;> simp [h]
+    have e21 : (p.c2.map fun CM => CM.1.lin D (D.γ l * CM.2.eval D * D.γ l)).sum *
+        (q.c1.map fun C => C.lin D (D.γ l)).sum = 0 := by
+      rcases h21 with h | h <;> simp [h]
+    have e22 : (p.c2.map fun CM => CM.1.lin D (D.γ l * CM.2.eval D * D.γ l)).sum *
+        (q.c2.map fun CM => CM.1.lin D (D.γ l * CM.2.eval D * D.γ l)).sum = 0 := by
+      rcases h22 with h | h <;> simp [h]
+    -- the cross term
+    have e11 : (p.c1.map fun C => C.lin D (D.γ l)).sum * (q.c1.map fun C => C.lin D (D.γ l)).sum =
+        ((p.c1.flatMap fun C => q.c1.map fun C' =>
+          ((Ctx.mulR (Ctx.mulL C.lr.1 Ctx.hole) C'.lr.2 : Ctx V),
+            DiracWord.mul C.lr.2 C'.lr.1)).map fun CM =>
+              CM.1.lin D (D.γ l * CM.2.eval D * D.γ l)).sum := by
+      rw [sum_map_flatMap, sum_mul_sum]
+      rcases hsplit with (hn | hn) | ⟨hpa, hqa⟩
+      · simp [hn]
+      · simp [hn]
+      · refine congrArg List.sum (List.map_congr_left fun C hC => ?_)
+        simp only [List.map_map]
+        refine congrArg List.sum (List.map_congr_left fun C' hC' => ?_)
+        simp only [List.map_map, Function.comp_apply, Ctx.lin, LinearMap.comp_apply,
+          LinearMap.mulLeft_apply, LinearMap.mulRight_apply, LinearMap.id_apply, eval_mul]
+        rw [C.lin_lr D (hpa C hC), C'.lin_lr D (hqa C' hC')]
+        simp only [mul_assoc]
+    rw [← e11]
+    simp only [add_mul, mul_add, e12, e21, e22, add_zero]
+    simp only [sum_map_mul_left', sum_map_mul_right']
+    abel
+
+end Exact
+
+end Chain
+
+end DISFact
