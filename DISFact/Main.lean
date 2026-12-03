@@ -34,7 +34,10 @@ Q16):
   `ren.FiniteFor T K` through order `K`, bound with `∀` next to H3, instead of a clause of H2
   quantified over all targets (decision of the project lead, 2026-12-02, B10). The one-loop
   theorem assumes it through `K = 2`, the all-order theorems for every `K` (decision of the
-  project lead, 2026-12-03, Q-H1-order);
+  project lead, 2026-12-03, Q-H1-order). It is assumed, not proved: its justification is
+  all-order renormalizability ('t Hooft–Veltman; BRST; Breitenlohner–Maison), the KLN
+  cancellation of IR poles in the sum over cuts, and the renormalization of the PDF operators
+  (Collins–Soper); references in [H1.fin] (Q-H1-just);
 * likewise H4 (`LeadingRegions.InclusiveDIS ren T`) and H5 (`ApproximatorBounds ren T hLR`) are
   per-target hypotheses bound after `T`; the coefficients `C` are still chosen before `T`
   (decision of the project lead, 2026-12-02).

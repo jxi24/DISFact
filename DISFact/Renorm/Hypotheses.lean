@@ -98,6 +98,21 @@ theorem [P5.1] assumes `FiniteFor T 2`, the all-order theorems [P5.F], [P5] assu
 `K`. The earlier form (every `k`) made P5.1 assume all-order finiteness, i.e. all-order
 renormalizability, so its joint non-vacuity [P5.V] could not be shown in this project.
 
+Why it is a reasonable assumption (decision of the project lead, 2026-12-03, Q-H1-just). These
+results justify the hypothesis; none of them is formalized, and none discharges it in Lean.
+* UV, all orders: perturbative renormalizability of non-abelian gauge theories in dimensional
+  regularization: 't Hooft, Nucl. Phys. B33 (1971) 173; 't Hooft and Veltman, Nucl. Phys. B44
+  (1972) 189 and B50 (1972) 318. Rigorous treatments: Becchi, Rouet and Stora, Ann. Phys. 98
+  (1976) 287 (BRST); Breitenlohner and Maison, Commun. Math. Phys. 52 (1977) 11, 39, 55
+  (dimensional renormalization). These cover `se_finite` and the UV poles of `dis_finite`.
+* IR, `dis_finite`: the soft and final-state collinear poles cancel in the sum over final-state
+  cuts at fixed order, the Kinoshita–Lee–Nauenberg theorem: Kinoshita, J. Math. Phys. 3 (1962)
+  650; Lee and Nauenberg, Phys. Rev. 133 (1964) B1549 (Collins 2011, Sec. 4.4 for the
+  sum-over-cuts argument, Sec. 12.5.3 for its scope). The initial-state collinear region lies in
+  the target, whose amplitude obeys H3.
+* `pdf_finite`: UV renormalization of the light-ray quark and gluon operators with their Wilson
+  lines, Collins and Soper, Nucl. Phys. B194 (1982) 445; Collins 2011, Ch. 10.
+
 `se_finite` (decision of the project lead, 2026-12-03, B16): the one-loop renormalized off-shell
 quark self-energy [G.34a] is finite. It is target independent; it pins the one-loop quark field
 counterterm, which the DIS and PDF sums of a fixed target do not (they see only one combination of
