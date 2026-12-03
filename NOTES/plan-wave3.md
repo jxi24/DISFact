@@ -70,6 +70,16 @@ G O1), then J2, L, M and G checkpoint 2.
     - N (new): UFO→Lean model layer, colour algebra and fermion-chain/trace assembly;
     - H: the phase-C library plus the oracle scripts.
 
+- **Further decisions, project lead, 2026-12-03:**
+  - Q-H1 approved: counterterm rules `ctQuark` gives +iδ₂p̸ and `ctCurrent` gives +ieQδ₁γ^μ,
+    with no μ^{2ε}/S_ε.
+  - Q-H2 approved: Σ(ξ) = ξΣ(1) in G.34a.
+  - Q-G3 approved: the k⁻ of target-leg loops without a δ⁺ is a Lebesgue integral inside
+    `disIntegrand`.
+  - B19 moved to phase T.
+  - Still open: Q-I4 (quark projector form), Q-I5 (gluon-target projection), and confirming
+    G.36 = `evalD pdfExpr`.
+
 ## Phase C scope (unchanged)
 - On-shell collinear massless target partons, `k = (ξP⁺, 0, 0_T)`, all transverse integrals at
   `r = 0`, Feynman gauge, massless quarks.
@@ -149,7 +159,7 @@ Work against the G.35 signature; its body is G's. Rebase once G lands.
   - H2.d5 `couplingPow`;
   - P0a.4 `radialDimReg_eq_lebesgue`;
   - P0b.
-- **Phase T:** E2 at `r ≤ 2`, E3, R2, R3, B15 REVISIT, B17.
+- **Phase T:** E2 at `r ≤ 2`, E3, R2, R3, B15 REVISIT, B17, B19.
 - **B3:** after the massless case works.
 
 ## Rules for every agent (as before)
