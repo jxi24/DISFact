@@ -594,6 +594,9 @@ expected).
 | G.28 | `DISFact.FieldKind.colorIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Color label of a target leg |
 | G.29 | `DISFact.TargetSubgraph` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Target subgraph |
 | G.30 | `DISFact.TargetSubgraph.P` | `DISFact/Graphs/FeynmanRules.lean` | def | def |  |
+| H3.d1 | `DISFact.TargetSubgraph.decayWeight` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Decay weight |
+| H3.d2 | `DISFact.TargetSubgraph.collinearDist` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Distance of two leg configurations in collinear units |
+| H3.d3 | `DISFact.TargetSubgraph.InteriorConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Interior, momentum-conserving leg configurations |
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
 | G.31 | `DISFact.LoopMomenta` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Loop momenta |
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
@@ -683,6 +686,16 @@ expected).
 | H5 | `DISFact.ApproximatorBounds` | `DISFact/Regions/Hypotheses.lean` | structure | def | Approximator accuracy |
 | H3.1.d1 | `DISFact.gaussTarget` | `DISFact/Regions/Hypotheses.lean` | def | def | Witness target for H3.1 |
 | H3.1.a | `DISFact.exp_neg_le_mul_rpow` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | A Gaussian falls faster than any power |
+| H3.1.c1 | `DISFact.one_add_sum_le_prod_one_add` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c2 | `DISFact.exp_neg_sub_exp_neg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c3 | `DISFact.one_add_mul_exp_neg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c4 | `DISFact.sq_norm_sub_sq_norm_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c5 | `DISFact.gauss_exponent_diff_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c6 | `DISFact.gauss_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c7 | `DISFact.gauss_holder_aux` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Lipschitz bound for a product of Gaussians |
+| H3.1.c8 | `DISFact.lc_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Old decay weight against the virtuality weight |
+| H3.1.c9 | `DISFact.lc_prod_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c10 | `DISFact.gaussTarget_leg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |

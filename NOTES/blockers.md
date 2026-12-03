@@ -469,7 +469,8 @@ Marked REVISIT.**
 
 **REVISIT (project lead, 2026-12-03).** Points to look at again:
 - whether a deformation exists that keeps the H5 bounds uniform as `k² → 0⁺`;
-- multi-leg blobs: the eikonal pole at `k₂⁺ = 0`;
+- multi-leg blobs: the eikonal pole at `k₂⁺ = 0`; together with the `1/|k⁺|` per target leg that
+  H3's decay allows since 2026-12-03 (condition 4 option (b), `NOTES/questions.md` Q-H3-decay);
 - phase T;
 - alternatively, (a): restrict H3 to legs with `k² ≤ 0` (needs a new witness in place of
   `gaussTarget`).

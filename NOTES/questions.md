@@ -213,3 +213,43 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   is defined on a contour deformed near the ring zeros, in the internal loop's transverse
   variable, on the side fixed by the Feynman `i0`. H3, H4, H5 and the main theorems are
   unchanged. Rationale and the revisit list: `NOTES/blockers.md` B15. (G.35, R.15)
+
+- **Q-B19 — real target: final-state singularity inside the target-leg integral (B19). DECIDED
+  (lead 2026-12-03): option (A), a Hölder-continuity clause in H3.** Supersedes the earlier
+  "move to phase T". Collins §11.2.1: pointwise-in-`x` factorization holds only for smooth targets;
+  the general statement is for locally averaged structure functions. The pointwise P5.1 already
+  needs this implicitly, since `conv` [R.8] takes `∫ C.plus z (f(x/z)/z − f(x))`, which needs
+  `f` Hölder at `x`. New field `CollinearScaling.holder` with [H3.d1] `decayWeight`,
+  [H3.d2] `collinearDist` and [H3.d3] `InteriorConserving`. The witness `gaussTarget` satisfies it
+  with `α = 1` ([H3.1.c1]–[H3.1.c7], proved), so H3.1 still holds. Numerical check: CT14nnlo,
+  CT18NNLO, NNPDF3.0 (100 replicas) and NNPDF3.1 (central member only) on the raw LHAPDF grid knots,
+  `0.05 ≤ x ≤ 0.85`, `Q ≈ 10` and `100` GeV. No jumps or kinks at grid resolution; a finite grid
+  cannot decide Hölder continuity, but fitted PDFs are real-analytic on `0 < x < 1` by
+  construction. REVISIT: option (B), Collins's locally averaged statement on the uncut amplitude,
+  as a later corollary for non-smooth targets and `x → 1`. (H3, G.34, G.35, H5)
+
+- **Q-H3-decay — condition 4 of H3, the decay variable. DECIDED (lead 2026-12-03): option (b);
+  REVISIT.** The old bound `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)^{−N}` forces every PDF of an
+  H3 target to stay bounded as `ξ → 0` and suppresses on-shell wee partons
+  (`k⁻ = k_T²/(2k⁺)` large). It is replaced by decay in the leg virtuality and `k_T`, with an
+  integrable growth at small `k⁺`: one `η ∈ (0, 1]` per target, and for every `N` a `C` with
+  `∏ⱼ |kⱼ⁺/P⁺|^{1−η} |amp| ≤ C ∏ⱼ (1 + (|kⱼ²| + |kⱼ_T|²)/m²)^{−N}`. The `|k⁺|^{1−η}` factor
+  multiplies the left side, so nothing is forced at `k⁺ = 0`. Consequence for the Hölder clause
+  (B19): its interior [H3.d3] now also keeps each leg at `|kⱼ⁺| ≥ δP⁺`, since the amplitude may
+  be singular at `kⱼ⁺ = 0` (smoothness may fail at the boundaries: lead, 2026-12-03). `gaussTarget`
+  satisfies the new form with `η = 1` ([H3.1.c8]–[H3.1.c10]). REVISIT: each leg's `k⁻` integral
+  now gives a `1/|k⁺|`, so the multi-leg (K-gluon) analysis must control `k⁺ → 0`; this sits with
+  the B15 REVISIT item on the eikonal pole at `k₂⁺ = 0`. Question for Soper (Q11). (H3, H4, H5)
+
+- **Q-H3-colour — H3: the target is a colour singlet. DECIDED (lead 2026-12-03); implementation
+  after PR #15 (SU(3) model layer).** `amp` is invariant under every global `U ∈ SU(3)` acting on all
+  its colour indices at once, leg `j` in the representation fixed by its species: **3** (quark),
+  **3̄** (antiquark), adjoint (gluon, ghost, antighost), trivial (eikonal). This is global colour
+  invariance only. No Ward identities are imposed on `T`: gauge invariance of the results is kept
+  as a **check**, not an input (lead). Convention: which of quark/antiquark carries **3** vs **3̄**
+  is fixed by requiring every vertex of the model layer to be an invariant tensor
+  (`q̄qg ∝ Tᵃ`, `ggg ∝ f^{abc}`), proved as a consistency lemma. Hard vertices use the
+  **all-outgoing** convention (the UFO standard; lead 2026-12-03). The witness `gaussTarget` must
+  then carry an invariant colour factor (`δ_{c₁c₂}` on the `q q̄` leg pair, zero on other leg
+  lists), so that H3.1 stays proved. (H3, H3.1, G.29)
+
