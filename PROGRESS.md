@@ -684,6 +684,7 @@ expected).
 | G.37.R2 | `DISFact.PartonicR.endpointDR_realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | The `y` integral of real emission: Beta functions |
 | G.37.R3 | `DISFact.PartonicR.realYIntegrandPP` | `DISFact/Graphs/PartonicReal.lean` | def | def | The `y`-integrand of real emission, `p_μp_ν` projection |
 | G.37.R4 | `DISFact.PartonicR.endpointDR_realYIntegrandPP` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | Its `y` integral |
+| G.37.G2 | `DISFact.PartonicR.endpointDR_gluonYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | Its `y` integral |
 | G.37.V1a | `DISFact.PartonicV.masslessMassive` | `DISFact/Graphs/PartonicVertex.lean` | def | def |  |
 | G.37.V1 | `DISFact.PartonicV.masslessMassive_apply` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | Massless × massive transverse integral, pointwise |
 | G.37.V2 | `DISFact.PartonicV.vertexXIntegrand` | `DISFact/Graphs/PartonicVertex.lean` | def | def | Light-front `x`-integrand of the one-loop vertex |
