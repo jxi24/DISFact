@@ -435,7 +435,7 @@ theorem poles_propagatorAdmissibleC_subset (a b : ℂ) {μ : ℂ} (hμ : μ ∈ 
 theorem analyticAt_propagatorClosedFormC (a b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) {s : ℂ}
     (hs : s ∉ propagatorPoles a b) :
     AnalyticAt ℂ (fun s => propagatorClosedFormC (s + a) b μ) s := by
-  simp only [propagatorPoles, mem_setOf_eq, not_or] at hs
+  simp only [propagatorPoles, mem_ofPred_eq, not_or] at hs
   have h1 : AnalyticAt ℂ (fun z : ℂ => μ ^ ((z + a) / 2 - b)) s :=
     analyticAt_const.cpow (by fun_prop) hμ
   have h2 : AnalyticAt ℂ (fun z : ℂ => Gamma ((z + a) / 2)) s :=
@@ -471,7 +471,7 @@ theorem radialDR_propagatorC_of_re_pos (a b : ℂ) {μ : ℂ} (hμ : μ ∈ slit
   set z₀ : ℂ := (b.re : ℂ) - a
   have hz₀a : z₀ + a = (b.re : ℂ) := by simp [z₀]
   have hz₀ : z₀ ∈ Pᶜ := by
-    simp only [P, propagatorPoles, mem_compl_iff, mem_setOf_eq, not_or, hz₀a]
+    simp only [P, propagatorPoles, mem_compl_iff, mem_ofPred_eq, not_or, hz₀a]
     constructor
     · intro h
       obtain ⟨n, hn⟩ := (Complex.Gamma_eq_zero_iff _).mp h
@@ -489,8 +489,8 @@ theorem radialDR_propagatorC_of_re_pos (a b : ℂ) {μ : ℂ} (hμ : μ ∈ slit
     refine IsOpen.mem_nhds ?_ ?_
     · have hc : Continuous fun z : ℂ => (z + a).re :=
         continuous_re.comp (continuous_id.add continuous_const)
-      rw [setOf_and]; exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
-    · simp only [mem_setOf_eq, hz₀a, ofReal_re]
+      rw [ofPred_and]; exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
+    · simp only [mem_ofPred_eq, hz₀a, ofReal_re]
       constructor <;> linarith
   have heq : radialDR A ρ₀ =ᶠ[𝓝 z₀] fun s => propagatorClosedFormC (s + a) b μ := by
     filter_upwards [hstrip] with z hz
@@ -575,18 +575,18 @@ theorem radialDR_propagatorC_aux {μ : ℂ} (hμ : μ ∈ slitPlane) {ρ₀ : �
   | succ k ih =>
     intro a b s hb hs
     have hs' := hs
-    simp only [propagatorPoles, mem_setOf_eq, not_or] at hs'
+    simp only [propagatorPoles, mem_ofPred_eq, not_or] at hs'
     obtain ⟨h₁, h₂⟩ := hs'
     have hb' : 0 < (b + 1).re + k := by simp only [add_re, one_re]; push_cast at hb; linarith
     have p1 : s ∉ propagatorPoles (a + 2) (b + 1) := by
-      simp only [propagatorPoles, mem_setOf_eq, not_or]
+      simp only [propagatorPoles, mem_ofPred_eq, not_or]
       constructor
       · intro h
         obtain ⟨n, hn⟩ := (Complex.Gamma_eq_zero_iff _).mp h
         exact h₁ ((Complex.Gamma_eq_zero_iff _).mpr ⟨n + 1, by push_cast; linear_combination hn⟩)
       · rw [show b + 1 - (s + (a + 2)) / 2 = b - (s + a) / 2 by ring]; exact h₂
     have p2 : s ∉ propagatorPoles a (b + 1) := by
-      simp only [propagatorPoles, mem_setOf_eq, not_or]
+      simp only [propagatorPoles, mem_ofPred_eq, not_or]
       refine ⟨h₁, fun h => ?_⟩
       obtain ⟨n, hn⟩ := (Complex.Gamma_eq_zero_iff _).mp h
       exact h₂ ((Complex.Gamma_eq_zero_iff _).mpr ⟨n + 1, by push_cast; linear_combination hn⟩)
@@ -604,5 +604,211 @@ theorem radialDR_propagatorC (a b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) {ρ
   have := Nat.le_ceil (-b.re)
   push_cast
   linarith
+
+/-! ### The complex-mass tadpole at `r = 0` (E1, item 3(ii)–(iv)) -/
+
+/-- **[P0.E1.11a] Pointwise value of radial dim reg with no parallel dimensions.** Where
+`s ↦ Ω_s · [radial continuation of f(0, ·)](s)` is analytic, the regulated value at `s` is its
+value there (not only off a discrete set, as in P0.M4a). -/
+theorem radialDimReg_zero_apply (f : DRIntegrand 0) {s : ℂ}
+    (hs : AnalyticAt ℂ (fun s => sphereArea s * radialDRAny (f 0) s) s) :
+    radialDimReg.integral s 0 f = sphereArea s * radialDRAny (f 0) s := by
+  have hfv : ∀ v, f v = f 0 := fun v => by rw [Subsingleton.elim v 0]
+  set g : ℂ → ℂ := fun s => sphereArea s * radialDRAny (f 0) s
+  have hconst : ∀ s, (fun v => sphereArea (s - ((0 : ℕ) : ℂ)) *
+      radialDRAny (f v) (s - ((0 : ℕ) : ℂ))) = fun _ => g s := fun s => by
+    funext v; rw [hfv v, Nat.cast_zero, sub_zero]
+  have hsplit : (fun s => splitIntegral s 0 f) = g := by
+    funext s
+    rw [splitIntegral, hconst s, MeasureTheory.integral_const, volume_real_univ_fin_zero,
+      one_smul]
+  have hU : splitConvergence 0 f = Set.univ := by
+    have : {s : ℂ | MeasureTheory.Integrable fun v => sphereArea (s - ((0 : ℕ) : ℂ)) *
+        radialDRAny (f v) (s - ((0 : ℕ) : ℂ))} = Set.univ := by
+      ext s
+      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
+      rw [hconst s]
+      exact MeasureTheory.integrable_const _
+    rw [splitConvergence, this, interior_univ]
+  have hR : MeromorphicOn (radialDRAny (f 0)) Set.univ := by
+    by_cases h : Nonempty (RadialAdmissible (f 0))
+    · have e : radialDRAny (f 0) = radialDR h.some 1 := funext (radialDRAny_eq h.some)
+      rw [e]; exact meromorphicOn_radialDR _ one_pos
+    · have e : radialDRAny (f 0) = fun _ => 0 := by
+        funext s; unfold radialDRAny; rw [dite_eq_right h]
+      rw [e]; exact fun z _ => MeromorphicAt.const 0 z
+  have hmer : MeromorphicOn g Set.univ := fun s _ =>
+    (analyticAt_sphereArea s).meromorphicAt.mul (hR s trivial)
+  change merContinuation (fun s => splitIntegral s 0 f) (splitConvergence 0 f) s = g s
+  rw [hsplit, hU]
+  have hex : ∃ G : ℂ → ℂ, MeromorphicOn G univ ∧ IsOpen (univ : Set ℂ) ∧
+      (univ : Set ℂ).Nonempty ∧ EqOn G g univ :=
+    ⟨g, hmer, isOpen_univ, univ_nonempty, fun _ _ => rfl⟩
+  unfold merContinuation
+  rw [dite_eq_left hex]
+  have hG : hex.choose = g := funext fun z => hex.choose_spec.2.2.2 (mem_univ z)
+  rw [hG, toMeromorphicNFOn_eq_toMeromorphicNFAt hmer (mem_univ s),
+    toMeromorphicNFAt_eq_self.mpr hs.meromorphicNFAt]
+
+/-- **[P0.E1.11b]** The radial profile of the complex-mass tadpole integrand. -/
+theorem propagatorIntegrandC_zero_eqOn (μ b : ℂ) :
+    EqOn (propagatorRadialC 0 b μ) (propagatorIntegrandC 0 0 μ b 0) (Ioi 0) := by
+  intro ρ _
+  simp only [propagatorRadialC, propagatorIntegrandC, add_zero, norm_zero, cpow_zero, one_mul]
+  push_cast; ring_nf
+
+/-- **[P0.E1.11c]** The tadpole closed form `π^{s/2} Γ(b − s/2)/Γ(b) · μ^{s/2−b}`. -/
+noncomputable def tadpoleC (s b μ : ℂ) : ℂ :=
+  (Real.pi : ℂ) ^ (s / 2) * Gamma (b - s / 2) / Gamma b * μ ^ (s / 2 - b)
+
+/-- **[P0.E1.11d]** Off the poles, `Ω_s` times the radial closed form is the tadpole closed
+form. -/
+theorem sphereArea_mul_propagatorClosedFormC {s b μ : ℂ} (hs : s ∉ propagatorPoles 0 b) :
+    sphereArea s * propagatorClosedFormC (s + 0) b μ = tadpoleC s b μ := by
+  simp only [propagatorPoles, mem_ofPred_eq, not_or, add_zero] at hs
+  have hG := mul_inv_cancel₀ hs.1
+  simp only [sphereArea, propagatorClosedFormC, tadpoleC, add_zero]
+  calc 2 * (Real.pi : ℂ) ^ (s / 2) / Gamma (s / 2) *
+        (μ ^ (s / 2 - b) * Gamma (s / 2) * Gamma (b - s / 2) / (2 * Gamma b))
+      = (Real.pi : ℂ) ^ (s / 2) * Gamma (b - s / 2) / Gamma b * μ ^ (s / 2 - b) *
+          (Gamma (s / 2) * (Gamma (s / 2))⁻¹) := by ring
+    _ = _ := by rw [hG, mul_one]
+
+/-- **[P0.E1.11e] Complex-mass tadpole, pointwise.** For `μ` in the slit plane (in particular the
+open lower half plane, or `μ > 0`) and every `s` off the poles of `Γ(s/2)` and `Γ(b − s/2)`:
+`∫ dˢk (k² + μ)^{−b} = π^{s/2} Γ(b − s/2)/Γ(b) · μ^{s/2−b}` (principal branch). The exceptional
+set does not depend on `μ`. -/
+theorem tadpoleC_apply (b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) {s : ℂ}
+    (hs : s ∉ propagatorPoles 0 b) :
+    radialDimReg.integral s 0 (propagatorIntegrandC 0 0 μ b) = tadpoleC s b μ := by
+  set f := propagatorIntegrandC 0 0 μ b
+  set A := propagatorAdmissibleC 0 b hμ
+  have hrad : radialDRAny (f 0) = radialDR A 1 := by
+    rw [← radialDRAny_congr (propagatorIntegrandC_zero_eqOn μ b)]
+    exact funext (radialDRAny_eq A)
+  have hP : (propagatorPoles 0 b)ᶜ ∈ 𝓝 s :=
+    (isClosed_propagatorPoles 0 b).isOpen_compl.mem_nhds hs
+  have heq : (fun s => sphereArea s * radialDRAny (f 0) s) =ᶠ[𝓝 s]
+      fun s => sphereArea s * propagatorClosedFormC (s + 0) b μ := by
+    filter_upwards [hP] with z hz
+    rw [hrad, radialDR_propagatorC 0 b hμ one_pos hz]
+  have han : AnalyticAt ℂ (fun s => sphereArea s * radialDRAny (f 0) s) s :=
+    ((analyticAt_sphereArea s).mul (analyticAt_propagatorClosedFormC 0 b hμ hs)).congr heq.symm
+  rw [radialDimReg_zero_apply f han, heq.eq_of_nhds, sphereArea_mul_propagatorClosedFormC hs]
+
+/-- **[P0.E1.11f]** The pole set of the tadpole is discrete: its complement is codiscrete. -/
+theorem compl_propagatorPoles_zero_mem_codiscrete (b : ℂ) :
+    (propagatorPoles 0 b)ᶜ ∈ codiscrete ℂ := by
+  filter_upwards [gamma_ne_zero_codiscrete b] with s hs
+  simp only [propagatorPoles, mem_compl_iff, mem_ofPred_eq, not_or, add_zero]
+  exact hs
+
+/-- **[P0.E1.11] Complex-mass tadpole** (E1, item 3(ii); extends P0.M1). For `μ` in the
+complex-mass domain (open lower half plane or `μ ≥ 0`) with `μ ≠ 0`, off a discrete set of `s`:
+`radialDimReg.integral s 0 (propagatorIntegrandC 0 0 μ b) = π^{s/2} Γ(b − s/2)/Γ(b) · μ^{s/2−b}`.
+For `μ = 0` the integral is scaleless and vanishes (P0.M3 with [P0.E1.1]).
+
+**Branch warning (E1(c)).** `μ^{s/2−b}` is Mathlib's principal `cpow`. Do not use this at a
+negative real `μ` (excluded here): there `cpow` gives the value from above. The Feynman value at
+`μ = B < 0` is the limit from below, [P0.E1.13]. -/
+theorem tadpoleC_eq (b : ℂ) {μ : ℂ} (hμ : μ ∈ complexMassDomain) (hμ0 : μ ≠ 0) :
+    (fun s => radialDimReg.integral s 0 (propagatorIntegrandC 0 0 μ b)) =ᶠ[codiscrete ℂ]
+      fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma (b - s / 2) / Gamma b * μ ^ (s / 2 - b) := by
+  filter_upwards [compl_propagatorPoles_zero_mem_codiscrete b] with s hs
+  exact tadpoleC_apply b (mem_slitPlane_of_mem_complexMassDomain hμ hμ0) hs
+
+/-- **[P0.E1.11g]** Consistency with the real-mass tadpole: for `M > 0` the complex-mass tadpole
+at `μ = M²` is P0.M1's `π^{s/2} Γ(b − s/2)/Γ(b) · M^{s−2b}`. -/
+theorem tadpoleC_ofReal_sq (s b : ℂ) {M : ℝ} (hM : 0 < M) :
+    tadpoleC s b ((M : ℂ) ^ 2) =
+      (Real.pi : ℂ) ^ (s / 2) * Gamma (b - s / 2) / Gamma b * (M : ℂ) ^ (s - 2 * b) := by
+  unfold tadpoleC
+  rw [← ofReal_pow, ← sqrt_cpow_two_mul (by positivity : 0 < M ^ 2), Real.sqrt_sq hM.le,
+    show 2 * (s / 2 - b) = s - 2 * b by ring]
+
+/-- **[P0.E1.12] Analyticity in the mass** (E1, item 3(iii)). For every `s` off the poles of
+`Γ(s/2)` and `Γ(b − s/2)` (a set independent of `μ`), the regulated tadpole is analytic in `μ`
+on the slit plane, in particular on the open lower half plane ([P0.E1.12a]). -/
+theorem analyticOnNhd_tadpoleC (b : ℂ) {s : ℂ} (hs : s ∉ propagatorPoles 0 b) :
+    AnalyticOnNhd ℂ (fun μ => radialDimReg.integral s 0 (propagatorIntegrandC 0 0 μ b))
+      slitPlane := by
+  intro μ hμ
+  have han : AnalyticAt ℂ (fun μ => tadpoleC s b μ) μ := by
+    unfold tadpoleC
+    exact analyticAt_const.mul (analyticAt_id.cpow analyticAt_const hμ)
+  refine han.congr ?_
+  filter_upwards [isOpen_slitPlane.mem_nhds hμ] with ν hν
+  exact (tadpoleC_apply b hν hs).symm
+
+/-- **[P0.E1.12a]** [P0.E1.12] on the open lower half plane. -/
+theorem analyticOnNhd_tadpoleC_lowerHalfPlane (b : ℂ) {s : ℂ} (hs : s ∉ propagatorPoles 0 b) :
+    AnalyticOnNhd ℂ (fun μ => radialDimReg.integral s 0 (propagatorIntegrandC 0 0 μ b))
+      {μ | μ.im < 0} := fun μ hμ =>
+  analyticOnNhd_tadpoleC b hs μ (mem_slitPlane_iff.mpr (Or.inr (ne_of_lt hμ)))
+
+/-- **[P0.E1.13a] Boundary value of a power from below** (E1(b),(c)). For real `B < 0`,
+`(B − iη)^w → |B|^w e^{−iπw}` as `η → 0⁺`: the principal branch reached from below
+(`arg → −π`). Mathlib's `cpow` at `B` itself would give `|B|^w e^{+iπw}` instead. -/
+theorem tendsto_cpow_sub_mul_I {B : ℝ} (hB : B < 0) (w : ℂ) :
+    Tendsto (fun η : ℝ => ((B : ℂ) - η * I) ^ w) (𝓝[>] 0)
+      (𝓝 (((|B| : ℝ) : ℂ) ^ w * exp (-(Real.pi : ℂ) * I * w))) := by
+  set z : ℝ → ℂ := fun η => (B : ℂ) - η * I
+  have hcont : Continuous z := by fun_prop
+  have hz : Tendsto z (𝓝[>] 0) (𝓝[{x : ℂ | x.im < 0}] (B : ℂ)) := by
+    rw [tendsto_nhdsWithin_iff]
+    refine ⟨?_, ?_⟩
+    · have := (hcont.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
+      simpa [z] using this
+    · filter_upwards [self_mem_nhdsWithin] with η (hη : 0 < η)
+      simp [z, hη]
+  have harg := (tendsto_arg_nhdsWithin_im_neg_of_re_neg_of_im_zero
+    (z := (B : ℂ)) (by simpa using hB) (by simp)).comp hz
+  have hnorm : Tendsto (fun η => Real.log ‖z η‖) (𝓝[>] 0) (𝓝 (Real.log |B|)) := by
+    have h1 : Tendsto (fun η => ‖z η‖) (𝓝[>] 0) (𝓝 ‖(B : ℂ)‖) := by
+      have := ((hcont.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))).norm
+      simpa [z] using this
+    rw [norm_real, Real.norm_eq_abs] at h1
+    exact h1.log (abs_pos.mpr hB.ne).ne'
+  have hlog : Tendsto (fun η => log (z η)) (𝓝[>] 0)
+      (𝓝 (((Real.log |B| : ℝ) : ℂ) + ((-Real.pi : ℝ) : ℂ) * I)) :=
+    ((continuous_ofReal.tendsto _).comp hnorm).add
+      (((continuous_ofReal.tendsto _).comp harg).mul tendsto_const_nhds)
+  have hexp := ((continuous_exp.tendsto _).comp (hlog.mul_const w))
+  have hlim : exp ((((Real.log |B| : ℝ) : ℂ) + ((-Real.pi : ℝ) : ℂ) * I) * w) =
+      ((|B| : ℝ) : ℂ) ^ w * exp (-(Real.pi : ℂ) * I * w) := by
+    have hB0 : ((|B| : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (abs_pos.mpr hB.ne).ne'
+    rw [cpow_def_of_ne_zero hB0, ← ofReal_log (abs_nonneg B), ← exp_add]
+    congr 1; push_cast; ring
+  rw [← hlim]
+  refine hexp.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with η (hη : 0 < η)
+  have hz0 : z η ≠ 0 := fun h => by
+    have := congrArg Complex.im h
+    simp [z] at this
+    linarith
+  simp only [Function.comp_apply]
+  rw [cpow_def_of_ne_zero hz0]
+
+/-- **[P0.E1.13] The `i0` boundary value of the complex-mass tadpole** (E1, item 3(iv);
+decision E1(b)). For real `B < 0` and every `s` off the poles of `Γ(s/2)` and `Γ(b − s/2)`, the
+regulated tadpole at `μ = B − iη` has a limit as `η → 0⁺`:
+`π^{s/2} Γ(b − s/2)/Γ(b) · |B|^{s/2−b} e^{−iπ(s/2−b)}`
+(principal branch reached from below, `arg μ → −π`).
+
+**Branch warning (E1(c)).** This is *not* the value of [P0.E1.11e]'s formula at `μ = B`: Mathlib's
+`cpow` at a negative real takes `arg = π`, the value from above, `|B|^{s/2−b} e^{+iπ(s/2−b)}`.
+Never evaluate at a negative real `μ`; take this limit. -/
+theorem tendsto_tadpoleC_boundary (b : ℂ) {B : ℝ} (hB : B < 0) {s : ℂ}
+    (hs : s ∉ propagatorPoles 0 b) :
+    Tendsto (fun η : ℝ => radialDimReg.integral s 0 (propagatorIntegrandC 0 0 ((B : ℂ) - η * I) b))
+      (𝓝[>] 0)
+      (𝓝 ((Real.pi : ℂ) ^ (s / 2) * Gamma (b - s / 2) / Gamma b *
+        (((|B| : ℝ) : ℂ) ^ (s / 2 - b) * exp (-(Real.pi : ℂ) * I * (s / 2 - b))))) := by
+  refine ((tendsto_cpow_sub_mul_I hB (s / 2 - b)).const_mul
+    ((Real.pi : ℂ) ^ (s / 2) * Gamma (b - s / 2) / Gamma b)).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with η (hη : 0 < η)
+  have hμ : (B : ℂ) - η * I ∈ slitPlane := by
+    rw [mem_slitPlane_iff]; right; simp [hη.ne']
+  rw [tadpoleC_apply b hμ hs, tadpoleC]
 
 end DISFact.DR
