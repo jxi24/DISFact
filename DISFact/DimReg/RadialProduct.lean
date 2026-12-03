@@ -4,7 +4,21 @@ import DISFact.DimReg.FeynmanGeneral
 /-!
 # Chapter 2 — Dimensional regularization: propagator products at `r = 0` (P0.FP)
 
-Agent J2, tasks 2–5.
+Phase-C master integrals (Agent J2, tasks 2–5; `NOTES/design-dimreg-dis-class.md` §0). After the
+`l⁻` residue every phase-C one-loop transverse integrand is `(l_T²)^k ∏ᵢ (l_T² + μᵢ)^{−bᵢ}` centred
+at the origin with real `μᵢ ≥ 0`.
+
+* [P0.FP.m11] Products of radially admissible integrands are admissible (expansions multiply).
+* [P0.FP.2r] In the convergence strip the radial integral equals the Feynman-parameter form
+  (Fubini on `(0, ∞) × Δ_n`).
+* [P0.FP.3] Off a discrete set of `s`, all `μᵢ > 0`, with a numerator `ρ^a`: identity theorem.
+* [P0.FP.4] Numerators `(l²)^k` (a shift of `s`); [P0.FP.4b], [P0.FP.4c] for `k = 1, 2`.
+* [P0.FP.5] Massless lines (`μ = 0`) are powers of `l²` at `r = 0`, i.e. numerators with a complex
+  exponent, so Feynman parameters are needed only for the massive lines; [P0.FP.5b] is the case
+  `μ₁ = 0, μ₂ > 0`.
+* [P0.FP.6] The two-point bubble with `μ₀, μ₁ > 0`; [P0.FP.6d] both massless (scaleless).
+
+Not covered: complex masses (E1) in products, and `r ≥ 1` (phase T).
 -/
 
 namespace DISFact.DR
@@ -645,9 +659,10 @@ theorem radialDimReg_propagatorProduct_zero {n : ℕ} {M : Fin (n + 1) → ℝ}
       ((fun _ ρ => radialProduct 0 (fun i => M i ^ 2) b ρ :
         DRIntegrand 0) 0) (Ioi 0) := by
     intro ρ _
-    simp [propagatorProduct, propagatorIntegrand, radialProduct, List.map_ofFn,
-      List.prod_ofFn]
-    exact (Fin.prod_univ_succ (fun x => ((ρ : ℂ) ^ 2 + (M x : ℂ) ^ 2) ^ (-b x))).symm
+    simp only [propagatorProduct, radialProduct, List.map_ofFn, List.prod_ofFn,
+      Function.comp_def, cpow_zero, one_mul]
+    refine Finset.prod_congr rfl fun i _ => ?_
+    simp [propagatorIntegrand]
   filter_upwards [radialDimReg_zero_congr
       (f := propagatorProduct 0 (List.ofFn fun i => (0, M i, b i)))
       (g := fun _ ρ => radialProduct 0 (fun i => M i ^ 2) b ρ) hcongr,
@@ -657,5 +672,256 @@ theorem radialDimReg_propagatorProduct_zero {n : ℕ} {M : Fin (n + 1) → ℝ}
   simp only [add_zero]
   have := h3.1
   field_simp
+
+/-! ### Numerators, massless lines and the two-point bubble (tasks 3–5) -/
+
+/-- **[P0.FP.4] Numerators `(l²)^k` at `r = 0`** (task 4). For `μᵢ > 0`, `Re bᵢ > 0`, `k : ℕ`,
+off a discrete set of `s`:
+`∫ dˢl (l²)^k ∏ᵢ (l² + μᵢ)^{−bᵢ} = π^{s/2} Γ(s/2 + k)/Γ(s/2) · Γ(Σb − s/2 − k)/∏Γ(bᵢ)
+  · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢμᵢ)^{s/2 + k − Σb}`.
+The numerator only shifts `s` in the radial integral (`ρ^{s−1} ρ^{2k} = ρ^{s+2k−1}`), which is
+[P0.FP.3] with `a = 2k`. -/
+theorem radialDimReg_numerator {n : ℕ} (k : ℕ) {μ : Fin (n + 1) → ℝ} {b : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, 0 < μ i) (hb : ∀ i, 0 < (b i).re) :
+    (fun s => radialDimReg.integral s 0
+        (fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ k * ∏ i, ((ρ ^ 2 + μ i : ℝ) : ℂ) ^ (-b i)))
+      =ᶠ[codiscrete ℂ] fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma (s / 2 + k) / Gamma (s / 2) *
+        Gamma ((∑ i, b i) - s / 2 - k) / (∏ i, Gamma (b i)) *
+          feynMassIntegral (s + 2 * k) μ b := by
+  have hcongr : EqOn ((fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ k * ∏ i, ((ρ ^ 2 + μ i : ℝ) : ℂ) ^ (-b i) :
+      DRIntegrand 0) 0) ((fun _ ρ => radialProduct (2 * k) μ b ρ : DRIntegrand 0) 0)
+      (Ioi 0) := by
+    intro ρ (hρ : 0 < ρ)
+    simp only [radialProduct]
+    rw [← sq_cpow_ofReal hρ.le, cpow_natCast, ofReal_pow]
+  filter_upwards [radialDimReg_zero_congr
+      (f := fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ k * ∏ i, ((ρ ^ 2 + μ i : ℝ) : ℂ) ^ (-b i))
+      (g := fun _ ρ => radialProduct (2 * k) μ b ρ) hcongr,
+      radialDimReg_radialProduct (2 * k) hμ hb]
+    with s h1 h2
+  rw [h1, h2, show (s + 2 * k) / 2 = s / 2 + k by ring,
+    show (∑ i, b i) - (s / 2 + k) = (∑ i, b i) - s / 2 - k by ring]
+
+/-- **[P0.FP.4a]** `Γ(z + 1)/Γ(z) = z` wherever `Γ(z) ≠ 0`. -/
+theorem Gamma_add_one_div {z : ℂ} (h : Gamma z ≠ 0) : Gamma (z + 1) / Gamma z = z := by
+  have hz : z ≠ 0 := fun hz => h (by rw [hz, Gamma_zero])
+  rw [Gamma_add_one z hz, mul_div_assoc, div_self h, mul_one]
+
+/-- **[P0.FP.4b] One power of `l²`** (Peskin–Schroeder (A.45) pattern): off a discrete set,
+`∫ dˢl l² ∏ᵢ (l² + μᵢ)^{−bᵢ} = π^{s/2} (s/2) Γ(Σb − s/2 − 1)/∏Γ(bᵢ) · ∫_{Δ_n} … ^{s/2 + 1 − Σb}`. -/
+theorem radialDimReg_numerator_one {n : ℕ} {μ : Fin (n + 1) → ℝ} {b : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, 0 < μ i) (hb : ∀ i, 0 < (b i).re) :
+    (fun s => radialDimReg.integral s 0
+        (fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) * ∏ i, ((ρ ^ 2 + μ i : ℝ) : ℂ) ^ (-b i)))
+      =ᶠ[codiscrete ℂ] fun s => (Real.pi : ℂ) ^ (s / 2) * (s / 2) *
+        Gamma ((∑ i, b i) - s / 2 - 1) / (∏ i, Gamma (b i)) *
+          feynMassIntegral (s + 2) μ b := by
+  filter_upwards [radialDimReg_numerator 1 hμ hb, gamma_ne_zero_codiscrete 0] with s h1 h3
+  simp only [pow_one, Nat.cast_one, mul_one] at h1
+  rw [h1, mul_div_assoc ((Real.pi : ℂ) ^ (s / 2)), Gamma_add_one_div h3.1]
+
+/-- **[P0.FP.4c] Two powers of `l²`** (Peskin–Schroeder (A.47) pattern): off a discrete set,
+`∫ dˢl (l²)² ∏ᵢ (l² + μᵢ)^{−bᵢ}
+  = π^{s/2} (s/2)(s/2 + 1) Γ(Σb − s/2 − 2)/∏Γ(bᵢ) · ∫_{Δ_n} … ^{s/2 + 2 − Σb}`. -/
+theorem radialDimReg_numerator_two {n : ℕ} {μ : Fin (n + 1) → ℝ} {b : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, 0 < μ i) (hb : ∀ i, 0 < (b i).re) :
+    (fun s => radialDimReg.integral s 0
+        (fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ 2 * ∏ i, ((ρ ^ 2 + μ i : ℝ) : ℂ) ^ (-b i)))
+      =ᶠ[codiscrete ℂ] fun s => (Real.pi : ℂ) ^ (s / 2) * (s / 2 * (s / 2 + 1)) *
+        Gamma ((∑ i, b i) - s / 2 - 2) / (∏ i, Gamma (b i)) *
+          feynMassIntegral (s + 2 * 2) μ b := by
+  filter_upwards [radialDimReg_numerator 2 hμ hb, gamma_ne_zero_codiscrete 0] with s h1 h3
+  have hs0 : s / 2 ≠ 0 := fun h => h3.1 (by rw [h]; exact Gamma_zero)
+  have hs1 : s / 2 + 1 ≠ 0 := fun h => h3.1 (by
+    rw [show s / 2 = -1 by linear_combination h]
+    exact (Gamma_eq_zero_iff _).mpr ⟨1, by simp⟩)
+  rw [h1, show s / 2 + ((2 : ℕ) : ℂ) = (s / 2 + 1) + 1 by push_cast; ring,
+    Gamma_add_one _ hs1, Gamma_add_one _ hs0, show ((2 : ℕ) : ℂ) = 2 by norm_num]
+  have := h3.1
+  field_simp
+
+/-- **[P0.FP.5] Massless lines** (task 3, the collinear pinch). At `r = 0` a massless line is a
+power of `l²`, so massless lines combine into the numerator `(l²)^{−c}` and Feynman parameters are
+needed only for the massive lines. For `c ∈ ℂ`, `μᵢ > 0`, `Re bᵢ > 0`, off a discrete set of `s`:
+`∫ dˢl (l²)^{−c} ∏ᵢ (l² + μᵢ)^{−bᵢ}
+  = π^{s/2} Γ(s/2 − c)/Γ(s/2) · Γ(c + Σb − s/2)/∏Γ(bᵢ)
+    · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢμᵢ)^{s/2 − c − Σb}`.
+The parameter integral is over the massive lines only, where `Σ xᵢμᵢ ≥ min μ > 0`, so it is entire
+in `s`: no continuation in the Feynman parameters (and no `endpointDR`) is needed. The collinear
+pole sits in `Γ(s/2 − c)`. This is equivalent to the full-simplex form with `μ = 0` on the massless
+lines wherever the latter converges (for one massless line, [P0.FP.5c]). -/
+theorem radialDimReg_massless {n : ℕ} (c : ℂ) {μ : Fin (n + 1) → ℝ} {b : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, 0 < μ i) (hb : ∀ i, 0 < (b i).re) :
+    (fun s => radialDimReg.integral s 0
+        (fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ (-c) * ∏ i, ((ρ ^ 2 + μ i : ℝ) : ℂ) ^ (-b i)))
+      =ᶠ[codiscrete ℂ] fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma (s / 2 - c) / Gamma (s / 2) *
+        Gamma (c + (∑ i, b i) - s / 2) / (∏ i, Gamma (b i)) *
+          feynMassIntegral (s - 2 * c) μ b := by
+  have hcongr : EqOn ((fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ (-c) *
+      ∏ i, ((ρ ^ 2 + μ i : ℝ) : ℂ) ^ (-b i) : DRIntegrand 0) 0)
+      ((fun _ ρ => radialProduct (-2 * c) μ b ρ : DRIntegrand 0) 0) (Ioi 0) := by
+    intro ρ (hρ : 0 < ρ)
+    simp only [radialProduct]
+    rw [ofReal_pow, sq_cpow_ofReal hρ.le, show 2 * -c = -2 * c by ring]
+  filter_upwards [radialDimReg_zero_congr
+      (f := fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ (-c) * ∏ i, ((ρ ^ 2 + μ i : ℝ) : ℂ) ^ (-b i))
+      (g := fun _ ρ => radialProduct (-2 * c) μ b ρ) hcongr,
+      radialDimReg_radialProduct (-2 * c) hμ hb]
+    with s h1 h2
+  rw [h1, h2, show s + -2 * c = s - 2 * c by ring, show (s - 2 * c) / 2 = s / 2 - c by ring,
+    show (∑ i, b i) - (s / 2 - c) = c + (∑ i, b i) - s / 2 by ring]
+
+/-- **[P0.FP.5a]** With one massive line the Feynman-parameter integral is a pure power:
+`∫_{Δ₀} … = μ₀^{z/2 − b₀}`. -/
+theorem feynMassIntegral_zero (z : ℂ) (μ : Fin 1 → ℝ) (b : Fin 1 → ℂ) :
+    feynMassIntegral z μ b = ((μ 0 : ℝ) : ℂ) ^ (z / 2 - b 0) := by
+  simp [feynMassIntegral, simplexMeasure, feynWeight, feynMass]
+
+/-- **[P0.FP.5b] Two propagators, one massless** (`μ₁ = 0`, `μ₂ = μ > 0`; task 3, worked case).
+Off a discrete set of `s`:
+`∫ dˢl (l²)^{−c} (l² + μ)^{−b} = π^{s/2} Γ(s/2 − c) Γ(c + b − s/2)/(Γ(s/2) Γ(b)) · μ^{s/2 − c − b}`.
+-/
+theorem radialDimReg_massless_massive (c b : ℂ) {μ : ℝ} (hμ : 0 < μ) (hb : 0 < b.re) :
+    (fun s => radialDimReg.integral s 0
+        (fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ (-c) * ((ρ ^ 2 + μ : ℝ) : ℂ) ^ (-b)))
+      =ᶠ[codiscrete ℂ] fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma (s / 2 - c) *
+        Gamma (c + b - s / 2) / (Gamma (s / 2) * Gamma b) * (μ : ℂ) ^ (s / 2 - c - b) := by
+  filter_upwards [radialDimReg_massless c (μ := fun _ : Fin 1 => μ) (b := fun _ => b)
+    (fun _ => hμ) (fun _ => hb)] with s h
+  simp only [Finset.prod_const, Finset.sum_const, Finset.card_univ, Fintype.card_fin, zero_add,
+    pow_one, one_smul] at h
+  rw [h, feynMassIntegral_zero, show (s - 2 * c) / 2 - b = s / 2 - c - b by ring]
+  ring
+
+/-- **[P0.FP.5c]** Agreement with the full-simplex form for one massless line: where it
+converges (`Re(s/2 − c) > 0`, `Re c, Re b > 0`), the two-line Feynman integral with `μ₁ = 0`,
+`∫₀¹ x^{c−1}(1 − x)^{b−1}((1 − x)μ)^{s/2 − c − b} dx`, equals `B(c, s/2 − c) μ^{s/2−c−b}`, so
+`Γ(c + b − s/2)/(Γ(c)Γ(b)) · ∫₀¹ …` reproduces [P0.FP.5b]. -/
+theorem feynman_massless_line {c b w : ℂ} (hc : 0 < c.re) (hw : 0 < (w - c).re) {μ : ℝ}
+    (hμ : 0 < μ) :
+    ∫ x in Ioo (0 : ℝ) 1, (x : ℂ) ^ (c - 1) * ((1 - x : ℝ) : ℂ) ^ (b - 1) *
+        (((1 - x) * μ : ℝ) : ℂ) ^ (w - c - b) =
+      Gamma c * Gamma (w - c) / Gamma w * (μ : ℂ) ^ (w - c - b) := by
+  have hpt : ∀ x ∈ Ioo (0 : ℝ) 1, (x : ℂ) ^ (c - 1) * ((1 - x : ℝ) : ℂ) ^ (b - 1) *
+      (((1 - x) * μ : ℝ) : ℂ) ^ (w - c - b) =
+      (μ : ℂ) ^ (w - c - b) * ((x : ℂ) ^ (c - 1) * (1 - (x : ℂ)) ^ (w - c - 1)) := by
+    intro x ⟨h0, h1⟩
+    have h1x : 0 < 1 - x := by linarith
+    have hne : ((1 - x : ℝ) : ℂ) ≠ 0 := by exact_mod_cast h1x.ne'
+    rw [ofReal_mul, mul_cpow_ofReal_nonneg h1x.le hμ.le,
+      show (1 - (x : ℂ)) = ((1 - x : ℝ) : ℂ) by push_cast; ring,
+      show w - c - 1 = (b - 1) + (w - c - b) by ring, cpow_add _ _ hne]
+    ring
+  rw [setIntegral_congr_fun measurableSet_Ioo hpt, integral_const_mul,
+    ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one,
+    ← betaIntegral, betaIntegral_eq_Gamma_mul_div _ _ hc hw, show c + (w - c) = w by ring]
+  ring
+
+/-- **[P0.FP.6a]** For `μᵢ > 0`, the Feynman-parameter mass lies in `[min μ, max μ]` a.e. on the
+simplex. -/
+theorem ae_feynMass_mem_Icc {n : ℕ} {μ : Fin (n + 1) → ℝ} (hμ : ∀ i, 0 < μ i) :
+    ∃ m M : ℝ, 0 < m ∧ ∀ᵐ x ∂simplexMeasure n, feynMass μ x ∈ Icc m M := by
+  obtain ⟨i₀, -, hi₀⟩ := Finset.exists_min_image Finset.univ μ ⟨0, Finset.mem_univ _⟩
+  obtain ⟨i₁, -, hi₁⟩ := Finset.exists_max_image Finset.univ μ ⟨0, Finset.mem_univ _⟩
+  refine ⟨μ i₀, μ i₁, hμ i₀, ?_⟩
+  filter_upwards [ae_simplexMeasure n] with x hx
+  refine ⟨le_feynMass (fun i => hi₀ i (Finset.mem_univ _)) hx, ?_⟩
+  calc feynMass μ x ≤ ∑ i, x i * μ i₁ := Finset.sum_le_sum fun i _ =>
+        mul_le_mul_of_nonneg_left (hi₁ i (Finset.mem_univ _)) (hx.1 i).le
+    _ = μ i₁ := by rw [← Finset.sum_mul, hx.2, one_mul]
+
+/-- **[P0.FP.6b]** The integrand of [P0.FP.d10] is integrable on the simplex (`μᵢ > 0`,
+`Re bᵢ > 0`, any `z`). -/
+theorem integrable_feynMassIntegrand {n : ℕ} {μ : Fin (n + 1) → ℝ} {b : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, 0 < μ i) (hb : ∀ i, 0 < (b i).re) (z : ℂ) :
+    Integrable (fun x => feynWeight b x * ((feynMass μ x : ℝ) : ℂ) ^ (z / 2 - ∑ i, b i))
+      (simplexMeasure n) := by
+  obtain ⟨m, M, hm, hΔ⟩ := ae_feynMass_mem_Icc hμ
+  set t := (z / 2 - ∑ i, b i).re
+  refine ((integrable_feynWeight hb).norm.mul_const (m ^ t + m ^ t + M ^ t + M ^ t)).mono'
+    (by
+      refine Measurable.aestronglyMeasurable ?_
+      unfold feynWeight feynMass
+      fun_prop) ?_
+  filter_upwards [hΔ] with x hx
+  rw [norm_mul, norm_cpow_eq_rpow_re_of_pos (hm.trans_le hx.1)]
+  exact mul_le_mul_of_nonneg_left (rpow_le_of_mem_Icc hm hx ⟨le_rfl, le_rfl⟩) (norm_nonneg _)
+
+/-- **[P0.FP.6c]** With two massive lines the Feynman-parameter integral is one-dimensional:
+`∫_{Δ₁} … = ∫₀¹ t^{b₀−1}(1 − t)^{b₁−1}(t μ₀ + (1 − t) μ₁)^{z/2 − b₀ − b₁} dt`. -/
+theorem feynMassIntegral_one (z : ℂ) {μ : Fin 2 → ℝ} {b : Fin 2 → ℂ} (hμ : ∀ i, 0 < μ i)
+    (hb : ∀ i, 0 < (b i).re) :
+    feynMassIntegral z μ b = ∫ t in Ioo (0 : ℝ) 1, (t : ℂ) ^ (b 0 - 1) *
+      ((1 - t : ℝ) : ℂ) ^ (b 1 - 1) *
+        ((t * μ 0 + (1 - t) * μ 1 : ℝ) : ℂ) ^ (z / 2 - b 0 - b 1) := by
+  rw [feynMassIntegral, integral_simplexMeasure_succ 0 (integrable_feynMassIntegrand hμ hb z)]
+  refine setIntegral_congr_fun measurableSet_Ioo fun t _ => ?_
+  simp only [simplexMeasure]
+  rw [integral_dirac]
+  simp only [feynWeight, feynMass, Fin.prod_univ_succ, Fin.prod_univ_zero, Fin.sum_univ_succ,
+    Fin.sum_univ_zero]
+  have e0 : simplexSplit 0 (fun _ => (1 : ℝ)) t 0 = t := by
+    simpa using simplexSplit_last_castSucc 0 (fun _ => (1 : ℝ)) t
+  have e1 : simplexSplit 0 (fun _ => (1 : ℝ)) t (Fin.succ 0) = 1 - t := by
+    simpa using simplexSplit_last 0 (fun _ => (1 : ℝ)) t
+  rw [e0, e1]
+  simp only [Fin.succ_zero_eq_one, ofReal_one, one_mul, mul_one, add_zero,
+    show z / 2 - (b 0 + b 1) = z / 2 - b 0 - b 1 by ring]
+
+/-- **[P0.FP.6] The two-point bubble at `r = 0`, two massive lines** (task 5). For `μ₀, μ₁ > 0`
+and `Re b₀, Re b₁ > 0`, off a discrete set of `s`:
+`∫ dˢl (l² + μ₀)^{−b₀} (l² + μ₁)^{−b₁}
+  = π^{s/2} Γ(b₀ + b₁ − s/2)/(Γ(b₀)Γ(b₁))
+    · ∫₀¹ t^{b₀−1}(1 − t)^{b₁−1}(t μ₀ + (1 − t) μ₁)^{s/2−b₀−b₁} dt`.
+With one massless line see [P0.FP.5b]; with both massless the integral is scaleless and vanishes
+([P0.FP.6d]). -/
+theorem radialDimReg_bubble (b₀ b₁ : ℂ) {μ₀ μ₁ : ℝ} (hμ₀ : 0 < μ₀) (hμ₁ : 0 < μ₁)
+    (hb₀ : 0 < b₀.re) (hb₁ : 0 < b₁.re) :
+    (fun s => radialDimReg.integral s 0
+        (fun _ ρ => ((ρ ^ 2 + μ₀ : ℝ) : ℂ) ^ (-b₀) * ((ρ ^ 2 + μ₁ : ℝ) : ℂ) ^ (-b₁)))
+      =ᶠ[codiscrete ℂ] fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma (b₀ + b₁ - s / 2) /
+        (Gamma b₀ * Gamma b₁) * ∫ t in Ioo (0 : ℝ) 1, (t : ℂ) ^ (b₀ - 1) *
+          ((1 - t : ℝ) : ℂ) ^ (b₁ - 1) * ((t * μ₀ + (1 - t) * μ₁ : ℝ) : ℂ) ^ (s / 2 - b₀ - b₁) := by
+  set μ : Fin 2 → ℝ := ![μ₀, μ₁]
+  set b : Fin 2 → ℂ := ![b₀, b₁]
+  have hμ : ∀ i, 0 < μ i := fun i => by fin_cases i <;> simp [μ, hμ₀, hμ₁]
+  have hb : ∀ i, 0 < (b i).re := fun i => by fin_cases i <;> simp [b, hb₀, hb₁]
+  have hcongr : EqOn ((fun _ ρ => ((ρ ^ 2 + μ₀ : ℝ) : ℂ) ^ (-b₀) *
+      ((ρ ^ 2 + μ₁ : ℝ) : ℂ) ^ (-b₁) : DRIntegrand 0) 0)
+      ((fun _ ρ => radialProduct 0 μ b ρ : DRIntegrand 0) 0) (Ioi 0) := by
+    intro ρ _
+    simp [radialProduct, Fin.prod_univ_two, μ, b]
+  filter_upwards [radialDimReg_zero_congr
+      (f := fun _ ρ => ((ρ ^ 2 + μ₀ : ℝ) : ℂ) ^ (-b₀) * ((ρ ^ 2 + μ₁ : ℝ) : ℂ) ^ (-b₁))
+      (g := fun _ ρ => radialProduct 0 μ b ρ) hcongr,
+      radialDimReg_radialProduct 0 hμ hb, gamma_ne_zero_codiscrete 0] with s h1 h2 h3
+  rw [h1, h2, feynMassIntegral_one _ hμ hb]
+  simp only [μ, b]
+  simp only [add_zero, Fin.prod_univ_succ, Fin.sum_univ_succ, Fin.prod_univ_zero,
+    Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, mul_one]
+  simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
+  generalize (∫ t in Ioo (0 : ℝ) 1, (t : ℂ) ^ (b₀ - 1) * ((1 - t : ℝ) : ℂ) ^ (b₁ - 1) *
+    ((t * μ₀ + (1 - t) * μ₁ : ℝ) : ℂ) ^ (s / 2 - b₀ - b₁)) = I
+  have := h3.1
+  field_simp
+
+/-- **[P0.FP.6d] Both lines massless: scaleless.** Off a discrete set of `s`,
+`∫ dˢl (l²)^{−b₀} (l²)^{−b₁} = 0`. -/
+theorem radialDimReg_bubble_massless (b₀ b₁ : ℂ) :
+    (fun s => radialDimReg.integral s 0
+        (fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ (-b₀) * ((ρ ^ 2 : ℝ) : ℂ) ^ (-b₁)))
+      =ᶠ[codiscrete ℂ] fun _ => 0 := by
+  have hcongr : EqOn ((fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ (-b₀) * ((ρ ^ 2 : ℝ) : ℂ) ^ (-b₁) :
+      DRIntegrand 0) 0) (propagatorIntegrand 0 0 0 (b₀ + b₁) 0) (Ioi 0) := by
+    intro ρ (hρ : 0 < ρ)
+    have hne : ((ρ ^ 2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (pow_pos hρ 2).ne'
+    simp only [propagatorIntegrand, add_zero, norm_zero]
+    rw [show (0 : ℝ) ^ 2 + ρ ^ 2 + 0 ^ 2 = ρ ^ 2 by ring, ← cpow_add _ _ hne]
+    ring_nf
+  filter_upwards [radialDimReg_zero_congr
+      (f := fun _ ρ => ((ρ ^ 2 : ℝ) : ℂ) ^ (-b₀) * ((ρ ^ 2 : ℝ) : ℂ) ^ (-b₁))
+      (g := propagatorIntegrand 0 0 0 (b₀ + b₁)) hcongr, masslessTadpole (b₀ + b₁)]
+    with s h1 h2
+  rw [h1, h2]
 
 end DISFact.DR
