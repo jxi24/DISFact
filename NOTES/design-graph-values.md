@@ -15,7 +15,7 @@ statement is changed. Sources:
 | One-loop light-front `l⁻` kernel [LF.19–LF.21]: the residue sum in propagator form and the support property | proved |
 | B15 (b′) Cauchy lemma [LF.22–LF.24] and the detour in a real variable with its Jacobian [LF.25–LF.26] | proved |
 | **`GraphExpr` API** (B18 S1, owned by G), `DISFact/Graphs/GraphExpr.lean` [GE.1–GE.20]: `MomentumRouting`, `lineMomentum`, `Term`, `GraphExpr`, `eval`, `evalD`, `disExpr`, `pdfExpr` | landed; interface N1–N6 (§6) |
-| G.34, G.35 and G.36 bodies, moved to `DISFact/Graphs/GraphValues.lean` | `evalD D disExpr`, `eval disExpr`, `evalD D pdfExpr` |
+| G.34, G.35 and G.36 bodies, moved to `DISFact/Graphs/GraphValues.lean` | `evalD D disExpr`, `eval disExpr`, `evalD D pdfExpr` (G.36 confirmed by the project lead, 2026-12-03, relayed) |
 | Per-term evaluators [GE.14] `termEval` and [GE.15] `termEvalD` | **TODO-def** (specified in their docstrings): next step |
 | Momentum routing | computable canonical spanning-tree routing [GE.7a–GE.7p], checked by `decide`; verified on the handbag and the real-emission graph [GE.21, GE.22]. The general theorem (it always passes for connected well-formed cut graphs) is TODO. |
 
