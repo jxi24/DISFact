@@ -10,3 +10,4 @@ as unchecked data (plan-wave3, option 1B). Requires `pip install sympy`.
 
 Run from this directory: `python3 vertex_lf.py`.
 | `real_qg.py` | phase-C one-loop partonic `F₂` for a quark target, in Mellin moments `N = 2, 3`, exact in `ε`. It combines real `γ*q → qg` (d-dim traces, `−g` polarization sum, E2 sphere phase space, `y`/`z` Beta functions, Q9 `d`-dim projectors) with the virtual `2F_V`. Poles cancel against the collinear counterterm, With the B20 (a) coupling and `Z⁽¹⁾ = S_ε` × pole (Q8), it equals the textbook `C⁽¹⁾_{2,q}`. Takes ~10 min. |
+| `real_gq.py` | gluon target `γ*g → qq̄` (CDR average over `d − 2` gluon polarizations, `T_R`), Mellin moments `N = 2, 3`, exact in `ε`. Poles cancel against `f⁽¹⁾_{q/g} = f⁽¹⁾_{q̄/g} = −S_ε P_qg/ε` (Q-H3 sign), and the finite part equals the textbook `C⁽¹⁾_{2,g}` (passes). Takes ~10 min. |

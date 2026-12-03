@@ -721,6 +721,9 @@ expected).
 | G.34a.5 | `DISFact.SE.ct_ctQuark_eq_msbarDelta2` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | The self-energy pins the one-loop quark field counterterm |
 | H.P1 | `DISFact.FR.P0qq` | `DISFact/Graphs/Splitting.lean` | def | def | One-loop quark–quark splitting kernel |
 | H.P2 | `DISFact.FR.expectedZ1qq` | `DISFact/Graphs/Splitting.lean` | def | def | Expected MS-bar `Z⁽¹⁾_qq` |
+| H.C1 | `DISFact.FR.pair` | `DISFact/Graphs/Splitting.lean` | def | def | Pairing of a coefficient function with a test function |
+| H.C2 | `DISFact.FR.pair_ofIntegrable` | `DISFact/Graphs/Splitting.lean` | theorem | proved | A function as a plus distribution plus its integral times `δ(1 − z)` |
+| H.C3 | `DISFact.FR.integral_one_sub_cpow` | `DISFact/Graphs/Splitting.lean` | theorem | proved | The soft factor |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
