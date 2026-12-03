@@ -821,3 +821,21 @@ expected).
 | GE.18 | `DISFact.GE.disKin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Kinematic data of a DIS graph value |
 | GE.19 | `DISFact.GE.disExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a DIS cut graph |
 | GE.20 | `DISFact.GE.pdfExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a PDF cut graph |
+| GE.7a | `DISFact.GE.Canon.bfsStep` | `DISFact/Graphs/GraphExpr.lean` | def | def | One breadth-first-search sweep |
+| GE.7b | `DISFact.GE.Canon.bfs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Breadth-first search |
+| GE.7c | `DISFact.GE.Canon.up` | `DISFact/Graphs/GraphExpr.lean` | def | def | Up half-edge |
+| GE.7d | `DISFact.GE.Canon.isTree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7e | `DISFact.GE.Canon.chords` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chords |
+| GE.7f | `DISFact.GE.Canon.parent` | `DISFact/Graphs/GraphExpr.lean` | def | def | Parent |
+| GE.7g | `DISFact.GE.Canon.path` | `DISFact/Graphs/GraphExpr.lean` | def | def | Path to the root |
+| GE.7h | `DISFact.GE.Canon.inSubtree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7i | `DISFact.GE.Canon.chordCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chord coefficients |
+| GE.7j | `DISFact.GE.Canon.subLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Subtree flows |
+| GE.7k | `DISFact.GE.Canon.subQ` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7l | `DISFact.GE.Canon.loopCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate loop coefficients |
+| GE.7m | `DISFact.GE.Canon.qCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate `q` coefficients |
+| GE.7n | `DISFact.GE.Canon.coord` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate coordinates |
+| GE.7o | `DISFact.GE.Canon.Checks` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing conditions |
+| GE.7p | `DISFact.GE.canonicalRouting` | `DISFact/Graphs/GraphExpr.lean` | def | def | Canonical routing |
+| GE.21 | `DISFact.GE.canonicalRouting_handbag_isSome` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.22 | `DISFact.GE.canonicalRouting_realEmission_isSome` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |

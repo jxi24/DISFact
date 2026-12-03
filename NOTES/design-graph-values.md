@@ -17,7 +17,7 @@ statement is changed. Sources:
 | **`GraphExpr` API** (B18 S1, owned by G), `DISFact/Graphs/GraphExpr.lean` [GE.1–GE.20]: `MomentumRouting`, `lineMomentum`, `Term`, `GraphExpr`, `eval`, `evalD`, `disExpr`, `pdfExpr` | landed; interface N1–N6 (§6) |
 | G.34, G.35 and G.36 bodies, moved to `DISFact/Graphs/GraphValues.lean` | `evalD D disExpr`, `eval disExpr`, `evalD D pdfExpr` |
 | Per-term evaluators [GE.14] `termEval` and [GE.15] `termEvalD` | **TODO-def** (specified in their docstrings): next step |
-| Existence of a momentum routing (spanning tree) | TODO |
+| Momentum routing | computable canonical spanning-tree routing [GE.7a–GE.7p], checked by `decide`; verified on the handbag and the real-emission graph [GE.21, GE.22]. The general theorem (it always passes for connected well-formed cut graphs) is TODO. |
 
 **Caution.** `PROGRESS.md` lists G.34–G.36 as `def`, because their bodies no longer contain
 `sorry`. Their content still sits in the TODO-defs [GE.14]/[GE.15], so they are not yet
@@ -124,8 +124,9 @@ contribute `0`.
 These hold the whole Feynman-rule engine for arbitrary cut graphs. The layers below are listed
 in build order; each can be its own PR.
 
-1. **Routing existence** (`GE.routing Γ ≠ none` for connected well-formed cut graphs): a spanning
-   tree, with the chords as coordinate lines. Cut lines should be chords wherever possible, so
+1. **Routing existence.** Done for concrete graphs: [GE.7p] computes a BFS spanning-tree routing
+   whose chords are the coordinate lines, and checks it by `decide` ([GE.21], [GE.22]). Still TODO:
+   the general theorem. Cut lines should be chords wherever possible, so
    that each cut `δ⁺` fixes one coordinate minus component ([LF.9]).
 2. **Pre-integrand (tensor network)** at full, possibly complex, loop momenta and finite `η`.
    - Sum over index assignments (spin `Fin 4`, Lorentz `Fin 4`, colour `Fin 3`/`Fin 8`; Q17) of the
