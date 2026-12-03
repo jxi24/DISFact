@@ -366,6 +366,13 @@ noncomputable def LWord.cdr {V : Type*} (n nb : V) (lsq d : ℂ) (w : LWord V) :
     Option (DiracWord V) :=
   if w.toPoly.ok then some (w.toPoly.cdr n nb (cdrCoeff lsq d)) else none
 
+/-- **[N.D9a] The CDR-reduced word as a polynomial in `l_T²`:** `(w₀, w₁)` with
+`cdr = w₀ + l_T² · w₁` ([N.D9b]); `w₀`, `w₁` are free of `l_T` and are evaluated in
+`DiracModelD.rules d`, the scalar functions of `l_T²` go to `radialDimReg` (G's GE.15). -/
+noncomputable def LPoly.cdrSplit {V : Type*} (n nb : V) (d : ℂ) (p : LPoly V) :
+    DiracWord V × DiracWord V :=
+  (p.c0, wsum (p.c2.map fun CM => CM.1.apply (.smul (1 / (d - 2)) (sandwichT n nb CM.2))))
+
 section Reduction
 
 variable {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Algebra ℂ A]
@@ -383,6 +390,17 @@ theorem eval_cdr (n nb : V) (κ : ℂ) (p : LPoly V) :
       p.c0.eval D + (p.c2.map fun CM => CM.1.lin D (κ • (sandwichT n nb CM.2).eval D)).sum := by
   simp only [LPoly.cdr, eval_add, eval_wsum, List.map_map, Function.comp_def, Ctx.eval_apply,
     eval_smul]
+
+/-- **[N.D9b]** `cdr = w₀ + l_T² · w₁` for the split of [N.D9a]. -/
+theorem eval_cdrSplit (n nb : V) (lsq : ℂ) (p : LPoly V) :
+    (p.cdr n nb (cdrCoeff lsq d)).eval D =
+      (p.cdrSplit n nb d).1.eval D + lsq • (p.cdrSplit n nb d).2.eval D := by
+  rw [eval_cdr]
+  simp only [LPoly.cdrSplit, eval_wsum, List.map_map, Function.comp_def, Ctx.eval_apply,
+    eval_smul, ← sum_map_smul']
+  congr 1
+  refine congrArg List.sum (List.map_congr_left fun CM _ => ?_)
+  rw [← map_smul, smul_smul, cdrCoeff, div_eq_mul_one_div]
 
 /-- **[N.D8a] The transverse space has dimension `d − 2`:** `γ_T^i γ_{T,i} = d − 2`. -/
 theorem eval_sandwichT_one (n nb : V) (hn : D.g n nb = 1) :
@@ -462,18 +480,22 @@ theorem eval_sandwichT (M : DiracWord (Fin 4 → ℂ)) :
     smul_sub, smul_smul]
   module
 
-/-- **[N.D10] CDR is the angular average at `d = 4`.** For every expansion `p`, the average of
-its value over `l_T ∈ {±r e₁, ±r e₂}` (exact for the degree-≤ 2 numerators, hence equal to
-`(1/2π)∫ dθ` over the circle of radius `r`) is the CDR-reduced word evaluated in
-`DiracModelD.rules 4`, with `l_T² = −r²` and `d − 2 = 2`. With [N.D6] this applies to every word
-whose expansion is `ok`. -/
-theorem cdr_eq_average (p : LPoly (Fin 4 → ℂ)) (r : ℝ) :
-    (1 / 4 : ℂ) • (p.evalv (DiracModelD.rules 4) ((r : ℂ) • e1) +
-        p.evalv (DiracModelD.rules 4) (-((r : ℂ) • e1)) +
-        p.evalv (DiracModelD.rules 4) ((r : ℂ) • e2) +
-        p.evalv (DiracModelD.rules 4) (-((r : ℂ) • e2))) =
-      (p.cdr nP nM (cdrCoeff (-(r : ℂ) ^ 2) 4)).eval (DiracModelD.rules 4) := by
+/-- **[N.D10] CDR is the angular average at `d = 4`, for every real `l_T`.** Let
+`l = a e₁ + b e₂` and `l⊥ = −b e₁ + a e₂` (its rotation by `π/2`). For every expansion `p`, the
+average of its value over the orbit `{±l, ±l⊥}` is the CDR-reduced word evaluated in
+`DiracModelD.rules 4`, with `l_T² = −(a² + b²)` and `d − 2 = 2`. The value is a trigonometric
+polynomial of degree ≤ 2 in the angle of `l`, so the orbit average is also its full angular
+average `(1/2π)∫ dθ` (the integral is the average over `θ ∈ [0, π/2)` of orbit averages, each of
+which is this constant). With [N.D6] this applies to every word whose expansion is `ok`. -/
+theorem cdr_eq_average (p : LPoly (Fin 4 → ℂ)) (a b : ℝ) :
+    (1 / 4 : ℂ) • (p.evalv (DiracModelD.rules 4) ((a : ℂ) • e1 + (b : ℂ) • e2) +
+        p.evalv (DiracModelD.rules 4) (-((a : ℂ) • e1 + (b : ℂ) • e2)) +
+        p.evalv (DiracModelD.rules 4) ((-(b : ℂ)) • e1 + (a : ℂ) • e2) +
+        p.evalv (DiracModelD.rules 4) (-((-(b : ℂ)) • e1 + (a : ℂ) • e2))) =
+      (p.cdr nP nM (cdrCoeff (-((a : ℂ) ^ 2 + (b : ℂ) ^ 2)) 4)).eval (DiracModelD.rules 4) := by
   set D := DiracModelD.rules 4
+  set u : Fin 4 → ℂ := (a : ℂ) • e1 + (b : ℂ) • e2
+  set w : Fin 4 → ℂ := (-(b : ℂ)) • e1 + (a : ℂ) • e2
   rw [eval_cdr]
   have hγ : ∀ v, D.γ v = DiracModel4.γ v := fun _ => rfl
   -- the degree-1 terms cancel between `l` and `−l`
@@ -490,25 +512,33 @@ theorem cdr_eq_average (p : LPoly (Fin 4 → ℂ)) (r : ℝ) :
     intro v
     refine congrArg List.sum (List.map_congr_left fun CM _ => ?_)
     rw [map_neg, neg_mul, mul_neg, neg_mul, neg_neg]
-  -- and quadratic in `r`
-  have hs : ∀ v : Fin 4 → ℂ,
-      (p.c2.map fun CM => CM.1.lin D (D.γ ((r : ℂ) • v) * CM.2.eval D * D.γ ((r : ℂ) • v))).sum =
-        ((r : ℂ) ^ 2) • (p.c2.map fun CM => CM.1.lin D (D.γ v * CM.2.eval D * D.γ v)).sum := by
-    intro v
-    rw [← sum_map_smul']
+  -- `l` and `l⊥` together: the cross terms cancel
+  have hpair : ∀ X : Matrix (Fin 4) (Fin 4) ℂ, D.γ u * X * D.γ u + D.γ w * X * D.γ w =
+      ((a : ℂ) ^ 2 + (b : ℂ) ^ 2) • (D.γ e1 * X * D.γ e1 + D.γ e2 * X * D.γ e2) := by
+    intro X
+    simp only [u, w, map_add, map_smul, add_mul, mul_add, smul_mul_assoc, mul_smul_comm,
+      smul_add, smul_smul]
+    module
+  set Su := (p.c2.map fun CM => CM.1.lin D (D.γ u * CM.2.eval D * D.γ u)).sum with hSu
+  set Sw := (p.c2.map fun CM => CM.1.lin D (D.γ w * CM.2.eval D * D.γ w)).sum with hSw
+  set E1 := (p.c2.map fun CM => CM.1.lin D (D.γ e1 * CM.2.eval D * D.γ e1)).sum
+  set E2 := (p.c2.map fun CM => CM.1.lin D (D.γ e2 * CM.2.eval D * D.γ e2)).sum
+  have hs : Sw = ((a : ℂ) ^ 2 + (b : ℂ) ^ 2) • (E1 + E2) - Su := by
+    rw [eq_sub_iff_add_eq, add_comm]
+    simp only [Su, Sw, E1, E2]
+    rw [← sum_map_add', ← sum_map_add', ← sum_map_smul']
     refine congrArg List.sum (List.map_congr_left fun CM _ => ?_)
-    rw [map_smul, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, smul_smul, map_smul, sq]
+    rw [← map_add, hpair, map_smul, map_add]
   -- the reduced side
   have hr : (p.c2.map fun CM => CM.1.lin D
-      (cdrCoeff (-(r : ℂ) ^ 2) 4 • (sandwichT nP nM CM.2).eval D)).sum =
-      (-cdrCoeff (-(r : ℂ) ^ 2) 4) •
-        ((p.c2.map fun CM => CM.1.lin D (D.γ e1 * CM.2.eval D * D.γ e1)).sum +
-          (p.c2.map fun CM => CM.1.lin D (D.γ e2 * CM.2.eval D * D.γ e2)).sum) := by
+      (cdrCoeff (-((a : ℂ) ^ 2 + (b : ℂ) ^ 2)) 4 • (sandwichT nP nM CM.2).eval D)).sum =
+      (-cdrCoeff (-((a : ℂ) ^ 2 + (b : ℂ) ^ 2)) 4) • (E1 + E2) := by
+    simp only [E1, E2]
     rw [← sum_map_add', ← sum_map_smul']
     refine congrArg List.sum (List.map_congr_left fun CM _ => ?_)
     rw [eval_sandwichT, map_smul, map_neg, map_add, hγ, hγ, smul_neg, neg_smul]
-  simp only [LPoly.evalv, hlin, hq, hs]
-  rw [hr]
+  simp only [LPoly.evalv, hlin, hq]
+  rw [hr, ← hSu, ← hSw, hs]
   simp only [cdrCoeff]
   module
 
