@@ -1045,3 +1045,7 @@ expected).
 | GE.E14d | `DISFact.GE.allCutsCoord` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E14e | `DISFact.GE.hasCt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E15 | `DISFact.GE.termEvalAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d = 4` value at finite `i0 = η` |
+| GE.E10a | `DISFact.GE.quarkLineMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of a quark line |
+| GE.E10b | `DISFact.GE.gluonLineNum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Numerator-over-denominator of a gluon line |
+| GE.E10c | `DISFact.GE.pairFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Collinear pair projection factor |
+| GE.E10d | `DISFact.GE.pairEdges` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |

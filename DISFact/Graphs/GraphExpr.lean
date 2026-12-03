@@ -609,6 +609,49 @@ noncomputable def vertexFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ
     | none =>
       (Model.SM.bosonRule DiracModel4.g (4 * Real.pi) 1 (Γ.side v) (Γ.g.kind v) a x p).getD 0
 
+/-- **[GE.E10a] Dirac matrix of a quark line** whose outgoing half-edge (field `quark`) is `ho`:
+`ins(pair ho) · N · ins(ho)`, rows at the incoming end `pair ho` (see [GE.E10]). -/
+noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  let hi := Γ.g.pair ho
+  let tgt : Bool := Γ.g.kind (Γ.g.vtx ho) == .target || Γ.g.kind (Γ.g.vtx hi) == .target
+  let cut : Bool := Canon.isCut Γ ho
+  let left : Bool := Γ.side (Γ.g.vtx ho)
+  let pp : LC := t.propMom ho ℓ
+  let pm : LC := if onVirtualLoop t ho && !cut then ⟨pp.plus, LF.onShellMinus pp.plus pp.perp, pp.perp⟩
+    else pp
+  let N : Matrix (Fin 4) (Fin 4) ℂ :=
+    if tgt then 1
+    else if cut then D4.γ (cvec pp)
+    else (Chain.sideConj left Complex.I /
+        Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pm)
+  t.ins hi * N * t.ins ho
+
+/-- **[GE.E10b] Numerator-over-denominator of a gluon line** of half-edge `h`, with Lorentz label
+`μ` at `vtx h` and `ν` at `vtx (pair h)` (see [GE.E10]; colour not included). -/
+noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH)
+    (μ ν : Fin 4) : ℂ :=
+  let h' := Γ.g.pair h
+  let tgt : Bool := Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx h') == .target
+  let cut : Bool := Canon.isCut Γ h
+  let left : Bool := Γ.side (Γ.g.vtx h)
+  let k : LC := t.propMom h ℓ
+  if tgt then (if μ = ν then 1 else 0)
+  else if cut then (if μ = ν then -DiracModel4.η μ else 0)
+  else
+    let den := Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
+    let n : LC := wilsonDir
+    match t.gnum h, t.gnum h' with
+    | .kGluon, _ =>
+      Chain.sideConj left (-Complex.I) * (-(cvec k μ * cvec n ν) / (LC.dot n k : ℂ)) / den
+    | _, .kGluon =>
+      Chain.sideConj left (-Complex.I) * (-(cvec n μ * cvec (lcNeg k) ν) / (LC.dot n (lcNeg k) : ℂ)) / den
+    | .transverse, _ | _, .transverse =>
+      Chain.sideConj left (-Complex.I) * (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / den
+    | _, _ =>
+      Model.SM.gluonPropNum DiracModel4.g left t.kin.gaugeParam (cvec k)
+        (Chain.basisSlot μ) (Chain.basisSlot ν) / den
+
 /-- **[GE.E10] Line factor** of the line of half-edge `h` (used for the representative
 `h < pair h`), at `i0 = η`:
 * target-leg lines carry no propagator (proposal Q-G4: `T.amp` is unamputated): identity in the
@@ -624,7 +667,6 @@ noncomputable def vertexFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ
 noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ)
     (h : Fin Γ.g.nH) : ℂ :=
   let h' := Γ.g.pair h
-  let tgt : Bool := Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx h') == .target
   let cut : Bool := Canon.isCut Γ h
   let left : Bool := Γ.side (Γ.g.vtx h)
   let sp : Fin Γ.g.nH → Fin 4 := fun k => spin4 (Γ.g.field k) (σ k).1
@@ -632,44 +674,52 @@ noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
   | .quark _ | .antiquark _ =>
     let ho : Fin Γ.g.nH := if (match Γ.g.field h with | .quark _ => true | _ => false) then h else h'
     let hi : Fin Γ.g.nH := Γ.g.pair ho
-    let pp : LC := t.propMom ho ℓ
-    let pm : LC := if onVirtualLoop t ho && !cut then ⟨pp.plus, LF.onShellMinus pp.plus pp.perp, pp.perp⟩
-      else pp
-    let N : Matrix (Fin 4) (Fin 4) ℂ :=
-      if tgt then 1
-      else if cut then D4.γ (cvec pp)
-      else (Chain.sideConj left Complex.I /
-          Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pm)
-    (t.ins hi * N * t.ins ho) (sp hi) (sp ho) *
+    quarkLineMat t ℓ η ho (sp hi) (sp ho) *
       (if col3 (Γ.g.field hi) (σ hi).2 = col3 (Γ.g.field ho) (σ ho).2 then 1 else 0)
   | .gluon =>
-    let μ := sp h
-    let ν := sp h'
-    let k : LC := t.propMom h ℓ
-    let col : ℂ := if adjOf (Γ.g.field h) (σ h).2 = adjOf (Γ.g.field h') (σ h').2 then 1 else 0
-    let num : ℂ :=
-      if tgt then (if μ = ν then 1 else 0)
-      else if cut then (if μ = ν then -DiracModel4.η μ else 0)
-      else
-        let den := Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
-        let n : LC := wilsonDir
-        match t.gnum h, t.gnum h' with
-        | .kGluon, _ =>
-          Chain.sideConj left (-Complex.I) * (-(cvec k μ * cvec n ν) / (LC.dot n k : ℂ)) / den
-        | _, .kGluon =>
-          Chain.sideConj left (-Complex.I) * (-(cvec n μ * cvec (lcNeg k) ν) / (LC.dot n (lcNeg k) : ℂ)) / den
-        | .transverse, _ | _, .transverse =>
-          Chain.sideConj left (-Complex.I) *
-            (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / den
-        | _, _ =>
-          Model.SM.gluonPropNum DiracModel4.g left t.kin.gaugeParam (cvec k)
-            (Chain.basisSlot μ) (Chain.basisSlot ν) / den
-    num * col
+    gluonLineNum t ℓ η h (sp h) (sp h') *
+      (if adjOf (Γ.g.field h) (σ h).2 = adjOf (Γ.g.field h') (σ h').2 then 1 else 0)
   | .ghost | .antighost =>
     let k : LC := t.propMom h ℓ
     let col : ℂ := if adjOf (Γ.g.field h) (σ h).2 = adjOf (Γ.g.field h') (σ h').2 then 1 else 0
     (if cut then 1 else Model.SM.ghostPropNum left / Model.SM.feynmanDenom left (LC.dot k k : ℂ) η) * col
   | .eikonal => 0
+
+/-- **[GE.E10c] Collinear pair projection factor** [GE.11d] replacing the two lines of the
+attachments `hL` (left of the cut) and `hR` (right of the cut), with `hL`, `hR` the half-edges at
+the `A` ends (the hard ends are `pair hL`, `pair hR`):
+* quark (Collins's trace form, decision Q-I4): `(γ⁻/2)[pair hL, pair hR] · (L_R · γ⁺/2 · L_L)[hR, hL]`,
+  `L_L`, `L_R` the line matrices [GE.E10a] (the quark leaves `A` at `hL`, enters `A` at `hR`), times
+  the colour `δ`s of both lines;
+* gluon (physical gluon, decision Q-I5): `g_T^{μν}/(d − 2)` on the hard labels times
+  `∑_{α ∈ T} L_L(α) L_R(α)` (the `−g_{T,αβ}` contraction on the `A` side), `d = 4`, with the
+  colour `δ`s. Other species give `0`. -/
+noncomputable def pairFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ) :
+    PairProj Γ → ℂ
+  | .quark hL hR =>
+    let sp : Fin Γ.g.nH → Fin 4 := fun k => spin4 (Γ.g.field k) (σ k).1
+    let cl : Fin Γ.g.nH → Fin 3 := fun k => col3 (Γ.g.field k) (σ k).2
+    -- `v̸ = γ⁺v⁻ + γ⁻v⁺ − γ_T·v_T`: `γ⁻ = n̸̄` with `n̄ = (1, 0, 0_T)`, `γ⁺ = n̸` with `n = (0, 1, 0_T)`
+    let gm : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
+    let gp : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)
+    gm (sp (Γ.g.pair hL)) (sp (Γ.g.pair hR)) *
+      (quarkLineMat t ℓ η (Γ.g.pair hR) * gp * quarkLineMat t ℓ η hL) (sp hR) (sp hL) *
+      (if cl (Γ.g.pair hL) = cl hL then 1 else 0) * (if cl (Γ.g.pair hR) = cl hR then 1 else 0)
+  | .gluon hL hR =>
+    let sp : Fin Γ.g.nH → Fin 4 := fun k => spin4 (Γ.g.field k) (σ k).1
+    let ad : Fin Γ.g.nH → Model.SM.Adj := fun k => adjOf (Γ.g.field k) (σ k).2
+    let μ := sp (Γ.g.pair hL)
+    let ν := sp (Γ.g.pair hR)
+    (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / 2 *
+      (∑ α : Fin 4, if α = 1 ∨ α = 2 then
+        gluonLineNum t ℓ η hL (sp hL) α * gluonLineNum t ℓ η hR (sp hR) α else 0) *
+      (if ad (Γ.g.pair hL) = ad hL then 1 else 0) * (if ad (Γ.g.pair hR) = ad hR then 1 else 0)
+
+/-- **[GE.E10d]** The half-edges whose lines are replaced by pair projections. -/
+def pairEdges (t : Term Γ) : List (Fin Γ.g.nH) :=
+  t.pairProj.flatMap fun
+    | .quark hL hR => [hL, Γ.g.pair hL, hR, Γ.g.pair hR]
+    | .gluon hL hR => [hL, Γ.g.pair hL, hR, Γ.g.pair hR]
 
 /-- **[GE.E11a] Target legs:** the target's half-edges with their species and the side of the
 cut of their other end. -/
@@ -740,7 +790,9 @@ noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : �
       photonWeight 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i ρL ρR *
       ∑ σ : Assign Γ,
         (∏ v, vertexFactor t σ ℓ ρL ρR v) *
-        (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), lineFactor t σ ℓ η h) *
+        (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH =>
+            h < Γ.g.pair h ∧ h ∉ pairEdges t), lineFactor t σ ℓ η h) *
+        (t.pairProj.map (pairFactor t σ ℓ η)).prod *
         (match vT with
           | some v => targetFactor t σ ℓ v
           | none => 1)
@@ -801,8 +853,8 @@ end Eval4
 2. each cut coordinate's minus component is fixed by its `δ⁺` with the Jacobian `π θ(p⁺)/p⁺`
    ([GE.E14]); the other minus components (virtual loops, whose Lebesgue integral is the residue
    sum [LF.20]; target-leg loops, Q-G3) are integrated by Lebesgue at finite `η`.
-**Not yet included (hence still TODO-def):** the collinear pair projections `pairProj`
-[GE.11d]; the option (iii) fixed-`l⁺` transverse subtractions (G.35 docstring; needs Agent M's
+The collinear pair projections `pairProj` [GE.11d] replace their lines by [GE.E10c].
+**Not yet included (hence still TODO-def):** the option (iii) fixed-`l⁺` transverse subtractions (G.35 docstring; needs Agent M's
 constants); the B15 (b′) detour near non-pinch ring zeros ([LF.25], [LF.26]); the overall
 normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
 is to be fixed by the Born check (Agent H). -/
