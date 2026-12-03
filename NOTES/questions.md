@@ -172,8 +172,37 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   (`partonicDISValue`, `partonicPDFValue`, `disGraphs`)
 - **Q-G2 — one-loop instantaneous terms. DECIDED (lead 2026-12-03): adopted.** They are defined
   as 0 in `disGraphValue` (scaleless pointwise in `l⁺`; covariantly a massless tadpole). Their role
-  in `disIntegrand` stays tied to B12. Original question (report §4.3): The `γ⁺p²/(2p⁺)` pieces of the
+  in `disIntegrand` stays tied to B12; **resolved by B12 option (iii) (lead 2026-12-03): dropped in
+  `disIntegrand` too** (G.35 docstring). Original question (report §4.3): The `γ⁺p²/(2p⁺)` pieces of the
   R1 split leave single-denominator terms whose `l⁻` integral still decays only like `1/l⁻`.
   Proposal: define them as 0 in `disGraphValue` (their covariant dim-reg value: zero-mode
   coefficient times the massless tadpole). Their treatment in the 4-dimensional `disIntegrand`
   depends on its integrand-level UV subtraction (B12). (`disGraphValue`, `disIntegrand`)
+
+## Open from Agent M, B12 report (2026-12-03; `NOTES/report-agent-M-B12.md`)
+
+- **Q-M1 — renormalization of the EM current (B16). DECIDED (lead 2026-12-03): F1**, a
+  `ctCurrent f j` vertex kind (preparing for massive quarks and off-shell legs). The
+  one-loop Ward identity [W.1] follows once H1 includes the finiteness of the off-shell quark
+  self-energy ([H1.fin] `se_finite`, decided 2026-12-03); the mass counterterm is deferred. In renormalized perturbation theory the
+  current vertex carries `δ₁^{EM} = δ₂` (`j = Z₂ ψ̄γψ`, Ward `Z₁ = Z₂`). [G.6] has `ctQuark` but no
+  current counterterm, so with MS-bar `ctQuark` the `k = 2` DIS sum keeps the pole `−2δ₂ H`.
+  Options: (F1) new vertex kind `ctCurrent f j`, pinned to `δ₂` by `FiniteFor` and R.4, with a
+  one-loop Ward lemma; (F2) a factor `Z₂` at each current vertex in G.34; (F3) bare fields
+  throughout (changes H2). Recommendation: F1. (`VertexKind`, `IsDIS`, G.34, H2)
+- **Q-M2 — integrand-level UV subtraction in G.35 (B12.2). DECIDED (lead 2026-12-03): option
+  (iii)**, tuned subtractions; recorded in the G.35 docstring. The cut-line and H5-per-cuts parts
+  (B12.5) are moved forward (lead 2026-12-03): next PR, right after the proofs of the scheme
+  lemma, R.15 and W.1b, not deferred to phase T. Which subtraction does
+  `disIntegrand` use? Recommendation (option (iii) of the report): fixed-`l⁺` transverse
+  asymptote with an IR mass tuned per subgraph type so that its dim-reg value equals the MS-bar
+  counterterm at one loop; instantaneous terms dropped (as Q-G2 for `disGraphValue`);
+  counterterm graphs `↦ 0`; `regionTermValue` built from the same integrand. Also: the
+  real-target cut-line self-energy convention (analogue of Q-G1) and whether H5 `integrable`
+  is stated per graph or per sum of cuts (report §2.4, B12.5). (G.35, P4.d1, R.15, H5)
+- **Q-M3 — Dirac algebra of the G.35 subtraction terms. DECIDED (lead 2026-12-03): `d`-dimensional,
+  marked as a choice in the G.35 docstring.** The tuned IR mass `μ_γ` of option (iii)
+  depends on whether the subtraction term's numerator uses `d`-dimensional or 4-dimensional Dirac
+  algebra (an `ε · 1/ε` effect). Proposal: `d`-dimensional, as in [G.34] (B8), so that the
+  subtraction term and the graph share one numerator and only the transverse integrand differs.
+  (G.35)

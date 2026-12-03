@@ -90,12 +90,20 @@ structure Valid : Prop where
 **[H1]**): for every `g_s` power `k`, the DIS graph sum with UV counterterms and the renormalized
 PDF have finite limits as `ε → 0`. Stated per target and assumed for each target in the main
 theorems (decision of the project lead, 2026-12-02, B10). It used to be part of `Valid`,
-quantified over every H3 target, so a single pathological target made H2 false for every scheme. -/
+quantified over every H3 target, so a single pathological target made H2 false for every scheme.
+
+`se_finite` (decision of the project lead, 2026-12-03, B16): the one-loop renormalized off-shell
+quark self-energy [G.34a] is finite. It is target independent; it pins the one-loop quark field
+counterterm, which the DIS and PDF sums of a fixed target do not (they see only one combination of
+the field and current counterterms, `NOTES/blockers.md` B16), and so gives the one-loop Ward
+identity [W.1]. -/
 structure FiniteFor (T : TargetSubgraph th.nf) : Prop where
   dis_finite : ∀ k i (x Q μr : ℝ), 0 < x → x < 1 → 0 < Q → 0 < μr →
     ∃ L, Tendsto (ren.disSum T k i x Q μr) (𝓝[≠] 0) (𝓝 L)
   pdf_finite : ∀ k a (μf μr ξ : ℝ), 0 < ξ → ξ ≤ 1 → 0 < μf → 0 < μr →
     ∃ L, Tendsto (fun ε => ren.pdfRenEps T k a μf μr ε ξ) (𝓝[≠] 0) (𝓝 L)
+  se_finite : ∀ (f : Fin th.nf) (p2 μr : ℝ), p2 < 0 → 0 < μr →
+    ∃ L, Tendsto (fun ε => quarkSelfEnergy th D ren.ct f p2 μr ε) (𝓝[≠] 0) (𝓝 L)
 
 end MSbarScheme
 

@@ -54,31 +54,33 @@ def cutSpeciesOK (pdf : Bool) : FieldKind nf → Prop
 def verticesOfKind (k : VertexKind nf) : Finset (Fin Γ.g.nV) :=
   Finset.univ.filter fun v => Γ.g.kind v = k
 
-/-- **[G.20] DIS cut graph:** well-formed, one target blob, one current vertex on each side of the
-cut, no Wilson-line or operator vertices, admissible cut species, and the target blob is assigned
-the left side (`target_side`, decision Q-D1b, 2026-12-02: the target's side is free data that
+/-- **[G.20] DIS cut graph:** well-formed, one target blob, one photon vertex ([G.9a]: the current
+or its counterterm, decision of the project lead, 2026-12-03, B16) on each side of the cut, no
+Wilson-line or operator vertices, admissible cut species, and the target blob is assigned the left
+side (`target_side`, decision Q-D1b, 2026-12-02: the target's side is free data that
 would otherwise count every graph twice). -/
 structure IsDIS : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
-  currents : ∃ f f' : Fin nf, ∃ v w : Fin Γ.g.nV, v ≠ w ∧ Γ.g.kind v = .current f ∧
-    Γ.g.kind w = .current f' ∧ Γ.side v = true ∧ Γ.side w = false ∧
-    ∀ u f'', Γ.g.kind u = .current f'' → u = v ∨ u = w
+  currents : ∃ f f' : Fin nf, ∃ v w : Fin Γ.g.nV, v ≠ w ∧ (Γ.g.kind v).photonFlavor = some f ∧
+    (Γ.g.kind w).photonFlavor = some f' ∧ Γ.side v = true ∧ Γ.side w = false ∧
+    ∀ u f'', (Γ.g.kind u).photonFlavor = some f'' → u = v ∨ u = w
   no_eikonal : ∀ v, Γ.g.kind v ≠ .eikonalG
   no_pdfOp : ∀ v a, Γ.g.kind v ≠ .pdfOp a
   cut_ok : ∀ h, Γ.IsCut h → cutSpeciesOK false (Γ.g.field h)
   target_side : ∀ v, Γ.g.kind v = .target → Γ.side v = true
 
 /-- **[G.21] PDF cut graph for parton `a`:** well-formed, one target blob, one `pdfOp a` vertex
-on each side, no current vertices, admissible cut species, and the target blob is assigned the
-left side (`target_side`, decision Q-D1b, 2026-12-02). -/
+on each side, no photon vertices ([G.9a]: no current and no current counterterm), admissible cut
+species, and the target blob is assigned the left side (`target_side`, decision Q-D1b,
+2026-12-02). -/
 structure IsPDF (a : Parton nf) : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
   ops : ∃ v w : Fin Γ.g.nV, v ≠ w ∧ Γ.g.kind v = .pdfOp a ∧ Γ.g.kind w = .pdfOp a ∧
     Γ.side v = true ∧ Γ.side w = false ∧
     ∀ u b, Γ.g.kind u = .pdfOp b → u = v ∨ u = w
-  no_current : ∀ v f, Γ.g.kind v ≠ .current f
+  no_current : ∀ v, (Γ.g.kind v).photonFlavor = none
   cut_ok : ∀ h, Γ.IsCut h → cutSpeciesOK true (Γ.g.field h)
   target_side : ∀ v, Γ.g.kind v = .target → Γ.side v = true
 
@@ -96,6 +98,7 @@ def VertexKind.encode {nf : ℕ} : VertexKind nf → ℕ × Option (Fin nf) × O
   | .gggg => (2, none, none, 0)
   | .ghost => (3, none, none, 0)
   | .current f => (4, some f, none, 0)
+  | .ctCurrent f j => (15, some f, none, j)
   | .ctQuark f j => (5, some f, none, j)
   | .ctGluon j => (6, none, none, j)
   | .ctGhost j => (7, none, none, j)
@@ -116,7 +119,7 @@ theorem VertexKind.encode_injective {nf : ℕ} :
 /-- **[G.22c]** Finitely many vertex kinds carry at most `B` powers of `g_s`. -/
 theorem VertexKind.finite_gPower_le (nf B : ℕ) : {k : VertexKind nf | k.gPower ≤ B}.Finite := by
   apply Set.Finite.of_finite_image _ VertexKind.encode_injective.injOn
-  apply ((Set.finite_Iic 14).prod (Set.finite_univ.prod (Set.finite_univ.prod
+  apply ((Set.finite_Iic 15).prod (Set.finite_univ.prod (Set.finite_univ.prod
     (Set.finite_Iic B)))).subset
   rintro _ ⟨k, hk, rfl⟩
   simp only [Set.mem_ofPred_eq] at hk
@@ -179,7 +182,8 @@ theorem mem_bounded_of {nf : ℕ} (Γ : CutGraph nf) (hwf : Γ.g.WellFormed) (z 
 end CutGraph
 
 /-- **[G.23] Finitely many DIS cut graphs at each power of `g_s`.** The only vertices without a
-power of `g_s` are the target blob and the two currents, so a DIS graph with `g_s^k` has at most
+power of `g_s` are the target blob and the two currents (a current counterterm carries
+`g_s^{2j}`, `j ≥ 1`), so a DIS graph with `g_s^k` has at most
 `k + 3` vertices, and at most eight half-edges per vertex ([G.16d]). Indexed by the power of
 `g_s` (decision Q-D6, 2026-12-02). -/
 theorem finite_disGraphs (nf k : ℕ) :

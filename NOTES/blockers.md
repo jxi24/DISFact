@@ -88,7 +88,10 @@ factors) together with O1 of `design-lightfront.md`.
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
 meaning: `disGraphValue`, `disIntegrand`, `pdfGraphValue`, `partonicDISValue`,
 `partonicPDFValue`, `approx`, `regionScale` (now one per region), `coeff`, `couplingPow`,
-`regionTermValue`, and since 2026-12-02 `cutMeasure` (on-shell measure for cut lines, Q-D1). Each needs the conventions in `NOTES/questions.md`.
+`regionTermValue`, and since 2026-12-02 `cutMeasure` (on-shell measure for cut lines, Q-D1); since
+2026-12-03 also `quarkSelfEnergy` ([G.34a], the one-loop renormalized off-shell quark self-energy,
+on which H1 now depends through `FiniteFor.se_finite`, B16). Each needs the conventions in
+`NOTES/questions.md`.
 
 ## B5 — the graph-level Ward identity route (P1) is incomplete in QCD, per Collins
 
@@ -277,7 +280,7 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
 3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
    tie the dim-reg graph value to the 4-dimensional integrand.
 
-## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated
+## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated — DECIDED 2026-12-03, restated
 
 *Found in review, 2026-12-02. Affects:* R.15, P5.1.
 
@@ -293,6 +296,86 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
    differences cancel in the graph sum (Ward identity `Z₁ = Z₂` for the EM vertex) — which must
    then be a stated and proved lemma, and depends on how G.35 subtracts massless self-energies
    (zero-momentum subtraction is IR divergent for massless lines).
+
+*Agent M report, 2026-12-03 (`NOTES/report-agent-M-B12.md`):* item 1 confirmed; fixed statement
+drafted (`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`, `Tendsto` form) and P5.1's plan checked in
+Lean ([P5.1a] `oneLoop_bound_of_R15_P4_P3`). Item 2 confirmed: vertex vs. internal self-energy cancels by Ward only for
+Ward-compatible subtractions, and a finite field renormalization of the target legs (`−c_Σ H`)
+remains inside R.15 unless the subtraction is tuned to MS-bar (recommended option (iii)). Found
+B16 (missing current counterterm), which blocks every option.
+
+*Decision (project lead, 2026-12-03): fixed R.15 approved, option (iii).* Done: R.15 restated
+(`hLR`, `hPC`, `x : Ioo 0 1`, `∀ᶠ Q in atTop`, `Tendsto` form); G.35 docstring specifies the tuned
+fixed-`l⁺` transverse subtractions (instantaneous terms dropped, counterterm graphs `↦ 0`); P4.d1
+docstring says `regionTermValue` is built from the same integrand. [P5.1a] proves the per-instance
+P5.1 bound from R.15 and P4. Still open: the closed-form constants `B_γ/A_γ` (vertex, quark
+self-energy), the scheme lemma `∑_Γ (disGraphValue − DR[disIntegrand]) → 0` (needs G.34,
+G.35 and their `d`-dimensional extension), and B12.5 (cut-line convention, H5 per sum of cuts).
+Q-M3 decided (lead, 2026-12-03): `d`-dimensional Dirac algebra in the subtraction terms (a
+choice, marked in the G.35 docstring).
+
+*Plan for the next PR (project lead, 2026-12-03):* (1) the closed-form constants `B_γ/A_γ` in
+`d`-dimensional Dirac algebra; (2) the scheme lemma; (3) the proofs of R.15 and W.1b (after G.34,
+G.35); then (4) B12.5, moved forward from phase T: the real-target cut-line convention for G.34 and
+G.35 (self-energy and counterterm insertions on the cut quark line), and whether H5 `integrable` is
+stated per sum of cuts of each forward graph. W.1b depends on the cut-line convention, so it is
+settled together with (3) if needed.
+
+## B16 — no counterterm for the EM current: `FiniteFor` fails at k = 2 with MS-bar `ctQuark` — DECIDED 2026-12-03 (F1), done
+
+*Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12.md` §2.2). Affects:* [G.6] `VertexKind`,
+[G.34], H1 `FiniteFor`, R.15, P5.1, P5.F, P5.
+
+`j^μ = Z₂ ψ̄γ^μψ` in renormalized fields, so the current vertex needs the counterterm `δ₂` (Ward
+`Z₁ = Z₂`). No such vertex kind exists. Per side of the `k = 2` quark handbag: vertex UV `−δ₂ H`,
+self-energy on the target leg `+δ₂ H`, `ctQuark` on that leg `−δ₂ H`: net `−δ₂ H`. So `disSum` at
+`k = 2` has the pole `−2δ₂ H = 2C_F S_ε H/ε`, and `FiniteFor T` is false for MS-bar `ctQuark` and
+every target with a nonzero handbag. Other `ctQuark` values could repair `k = 2` but most likely not
+`k = 4` (not checked), so the main theorems are probably vacuous for such targets. Options (Q-M1):
+F1 `ctCurrent f j` vertex kind (recommended), F2 a `Z₂` factor in G.34, F3 bare fields.
+
+*Note (project lead, 2026-12-03):* in a massless on-shell calculation the one-loop QCD correction to
+the `qqγ` vertex has no UV divergence left: the vertex UV pole cancels against the scaleless
+external-leg self-energies, and neither `δ₁^γ` nor `δ₂` is included (`Z_j = Z₁/Z₂ = 1`). B16 is
+therefore a bookkeeping mismatch, not a physical divergence: the project includes `δ₂` (`ctQuark`,
+the Q-G1 leg factor) without its partner `δ₁^γ`.
+
+*Decision (project lead, 2026-12-03): F1*, to prepare for massive quarks and off-shell legs. Done:
+new vertex kind `ctCurrent f j` ([G.6]; signature `{quark f, antiquark f}`, `gPower = 2j`,
+`ctOrder = some j`), new [G.9a] `VertexKind.photonFlavor`; [G.20] `IsDIS.currents`, [G.21]
+`IsPDF.no_current` and [RG.5] `IsRegion.current_not_mem` now refer to photon vertices (current or
+its counterterm). H2 `Valid.ct_msbar` covers `ctCurrent` unchanged. Still open: the one-loop Ward
+lemma `ct (ctCurrent f 1) = ct (ctQuark f 1)` (from `FiniteFor` and R.4), once G.34 exists.
+
+*One-loop Ward lemma: not derivable from one-loop finiteness (Agent M, 2026-12-03; stopped, lead
+asked).* Write `c := ct (ctQuark f 1)`, `c_γ := ct (ctCurrent f 1)`, `δ₂ᵗ` the true MS-bar value.
+With renormalized-field LSZ on the cut line (residue `1 − c`, massless), the `ε`-poles of the
+`k = 2` quark-handbag sum, per flavor, are
+`[2(c_γ − c) − (c − δ₂ᵗ)] · H_f`:
+- the two current vertices with their counterterms give `2(c_γ − δ₂ᵗ)`;
+- the two target-leg self-energies with their `ctQuark` give `2(δ₂ᵗ − c)`;
+- the cut line gives `−c`, and the remaining IR poles (real emission, vertex IR) give `+δ₂ᵗ`.
+`FiniteFor` at `k = 2` therefore pins only the combination `2(c_γ − c) = c − δ₂ᵗ`, not
+`c_γ = c`. The free direction is exactly the field renormalization of the quark legs of `T`. The
+one-loop PDF finiteness does not help, because `Z⁽¹⁾` absorbs `c`. With other cut-line conventions
+the combination changes but stays a single equation. So `ct (ctCurrent f 1) = ct (ctQuark f 1)`
+follows only from higher-order finiteness (`k = 4`: internal self-energy subdivergences pin `c`;
+not checked) or from an added assumption. Options: (a) prove it from `FiniteFor` at `k = 4` (two
+loops, outside phase C); (b) add the Ward identity `ct (ctCurrent f j) = ct (ctQuark f j)` as a
+clause of H2 `Valid` (it is a theorem of the renormalized theory, assumed like the rest of H2);
+(c) define the one-loop counterterms intrinsically as pole parts of the off-shell quark self-energy
+and the off-shell vertex, prove `Λ^μ(p, p) = −∂Σ/∂p_μ` at integrand level, and conclude with R.4,
+which needs H2 to say that `ren.ct` equals those pole parts. The same freedom also leaves
+`c` itself unpinned at one loop, so the B12 option (iii) tuning should be stated relative to `δ₂ᵗ`.
+
+*Decision (project lead, 2026-12-03): add the self-energy finiteness to H1.* Mass counterterm
+deferred. Done: [G.34a] `quarkSelfEnergy` (TODO-def: one-loop renormalized off-shell quark
+self-energy, coefficient of `p̸`, `p² < 0`); [H1.fin] `FiniteFor` gains `se_finite` (target
+independent); `DISFact/Ward/CurrentWard.lean`: [W.0] `S_ε → 1`, [W.1a] a pure pole with a finite
+limit vanishes near `0` (proved), [W.1b] `disSum_two_eq_wardPole` (TODO, needs G.34: the `k = 2`
+DIS sum of a flavor-`f` target is `κ (c_γ − c) F⁽⁰⁾` plus a part with a limit, `κ ≠ 0`), and
+[W.1] `ct_ctCurrent_eq_ctQuark` (proved from W.1a, W.1b and `dis_finite`; holds on a punctured
+neighbourhood of `0`, for a flavor-`f` target with `F⁽⁰⁾ ≠ 0` somewhere).
 
 ## B13 — minor: junk values in `accuracyWeight` at `λ* = 0`
 
