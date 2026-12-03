@@ -60,6 +60,16 @@ one-loop DIS cut graphs and report before writing definitions.
 
   The project lead decides. This changes how `disGraphs` and `disIntegrand` are organized.
 
+**Outcome (Agent G, PR #5) and decision (project lead, 2026-12-03).**
+- Phase C: outcome (i).
+- Real targets with timelike legs: outcome (ii). Option (a) does not cancel the zeros (they are
+  target-side states).
+- Option (b) with absolute bounds uniform in `η` fails: `∫|·| ~ log(1/η)`.
+- **Decided: (b′) contour deformation.** `disIntegrand` is the integrand on a contour that is
+  deformed near the non-pinch zeros, in the internal loops' transverse variables. It is still a
+  function of real `ℓ`, integrated against `volume`. Details and the REVISIT list are in
+  `NOTES/blockers.md` B15.
+
 ## 5. Approximators and region scales
 - [RG.11] `approx`: the collinear projection acts on light-front variables directly. It replaces
   the hard-part momentum by `(k⁺, 0, 0_T)` (G.41: `n·k = k⁺`) and applies the spinor projector and

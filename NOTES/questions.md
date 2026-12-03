@@ -206,3 +206,10 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   algebra (an `ε · 1/ε` effect). Proposal: `d`-dimensional, as in [G.34] (B8), so that the
   subtraction term and the graph share one numerator and only the transverse integrand differs.
   (G.35)
+
+- **Q-B15 — non-pinch ring zeros for targets with timelike legs (O1 option (ii)). DECIDED (lead
+  2026-12-03): option (b′), contour deformation; REVISIT.** Option (b), finite `η` with H4/H5
+  uniform in `η`, cannot hold: absolute integrals grow like `log(1/η)`. So `disIntegrand` [G.35]
+  is defined on a contour deformed near the ring zeros, in the internal loop's transverse
+  variable, on the side fixed by the Feynman `i0`. H3, H4, H5 and the main theorems are
+  unchanged. Rationale and the revisit list: `NOTES/blockers.md` B15. (G.35, R.15)
