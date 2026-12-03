@@ -83,7 +83,14 @@ G O1), then J2, L, M and G checkpoint 2.
   - Q-I5: −g_T^{μν} over d−2 dimensions for gluon targets.
   - B20 (S_ε counted twice), option (a): drop S_ε^{−1/2} from g₀ in Q3 (g₀ = μ^ε Z_g g); H2
     and Q8 are unchanged.
-  - Still open: Q-H3 (sign of Z⁽¹⁾), G.36 = `evalD pdfExpr`, Q-N1–Q-N3, Q-I7, Q-I8.
+  - Q-H3: Z⁽¹⁾ = −P⁽⁰⁾/ε (renormalized PDF = Z ⊗ f_bare).
+  - G.36 = `evalD pdfExpr` confirmed.
+  - Q-I7: on-shell k⁻ in `regionScale`.
+  - Q-I8: sum over which gluon is the physical one.
+  - Q-N1: δ₁ and δ₂ are not conjugated right of the cut.
+  - Q-N2: MadGraph 3.6.0 `models/sm` UFO.
+  - Q-N3: ghost propagator iδ/(p²+i0).
+  - Nothing is open with the lead at the moment.
 
 ## Phase C scope (unchanged)
 - On-shell collinear massless target partons, `k = (ξP⁺, 0, 0_T)`, all transverse integrals at
