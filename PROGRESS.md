@@ -1069,6 +1069,34 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.R4 | `DISFact.PartonicR.endpointDR_realYIntegrandPP` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | Its `y` integral |
 | G.37.G2 | `DISFact.PartonicR.endpointDR_gluonYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | Its `y` integral |
 | G.37.G4 | `DISFact.PartonicR.endpointDR_gluonYIntegrandPP` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | Its `y` integral |
+| H.E3m | `DISFact.DR.endpointRegAny_const_mul` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | `endpointRegAny` commutes with a nonzero constant factor |
+| G.37.R5 | `DISFact.PartonicR.shat` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Partonic centre-of-mass energy squared |
+| G.37.R6a | `DISFact.PartonicR.realPSYIntegrand` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | The `y`-integrand of real emission with the phase-space sphere |
+| G.37.R6b | `DISFact.PartonicR.realPSYIntegrandPP` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | The same, `p_μp_ν` projection |
+| G.37.R7a | `DISFact.PartonicR.realWg` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | `−g_{μν}W^{μν}` of real emission |
+| G.37.R7b | `DISFact.PartonicR.realWpp` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | `p_μp_νW^{μν}` of real emission |
+| G.37.R8 | `DISFact.PartonicR.realF2` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Real-emission partonic `F₂` |
+| G.37.R6c | `DISFact.PartonicR.sphereIntegral_transverseDim` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The sphere of the real-emission phase space |
+| G.37.R6d | `DISFact.PartonicR.realPSYIntegrand_eq` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The phase-space `y`-integrand factorizes |
+| G.37.R6e | `DISFact.PartonicR.realPSYIntegrandPP_eq` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
+| G.37.R6f | `DISFact.PartonicR.realPS_norm` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
+| G.37.R9 | `DISFact.PartonicR.realWg_closed` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | `−g_{μν}W^{μν}` of real emission in closed form |
+| G.37.R10 | `DISFact.PartonicR.realWpp_closed` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | `p_μp_νW^{μν}` of real emission in closed form |
+| G.37.R11 | `DISFact.PartonicR.realC2` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Real-emission integrand of the coefficient function |
+| G.37.R12a | `DISFact.PartonicR.realPref` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Prefactor |
+| G.37.R12b | `DISFact.PartonicR.realB1` | `DISFact/Graphs/PartonicRealZ.lean` | def | def |  |
+| G.37.R12b | `DISFact.PartonicR.realB2` | `DISFact/Graphs/PartonicRealZ.lean` | def | def |  |
+| G.37.R12b | `DISFact.PartonicR.realB3` | `DISFact/Graphs/PartonicRealZ.lean` | def | def |  |
+| G.37.R12c | `DISFact.PartonicR.realCoef` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Coefficients |
+| G.37.R12d | `DISFact.PartonicR.shat_cpow` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | `ŝ^{−ε}` in terms of `z` |
+| G.37.R12 | `DISFact.PartonicR.realC2_eq` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The real-emission coefficient integrand as three Beta integrands in `z` |
+| G.37.R13a | `DISFact.PartonicR.realC2Delta` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | The `δ(1 − z)` coefficient of real emission |
+| G.37.R13b | `DISFact.PartonicR.realC2Data` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Endpoint data |
+| G.37.R13 | `DISFact.PartonicR.realC2Delta_eq` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The `δ(1 − z)` coefficient in closed form |
+| G.37.R14 | `DISFact.PartonicR.realC2Coeff` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Real-emission coefficient function at fixed `ε` |
+| G.37.R15a | `DISFact.PartonicR.realC2_intervalIntegrable` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | Integrability for `Re ε < 0` |
+| G.37.R15b | `DISFact.PartonicR.realC2Delta_eq_integral` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The `δ` coefficient is the Lebesgue integral for `Re ε < 0` |
+| G.37.R15 | `DISFact.PartonicR.pair_realC2Coeff` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The real-emission coefficient function as a distribution |
 | G.37.V1a | `DISFact.PartonicV.masslessMassive` | `DISFact/Graphs/PartonicVertex.lean` | def | def |  |
 | G.37.V1 | `DISFact.PartonicV.masslessMassive_apply` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | Massless × massive transverse integral, pointwise |
 | G.37.V2 | `DISFact.PartonicV.vertexXIntegrand` | `DISFact/Graphs/PartonicVertex.lean` | def | def | Light-front `x`-integrand of the one-loop vertex |
