@@ -214,20 +214,34 @@ Agents G, H, I, M and N were told to finish their current step, push a green bui
 **Open with the lead:**
 - **B22:** the `pdfOp` fermion flow on the left of the cut. G recommends (a): one kind, dual allowed
   on the left. The PDF chains and H.B1 wait on it.
-- **Q-I6:** per-region routing `canonicalRoutingAvoiding Γ (A R)` (GE.7s proved). Check first that
-  terms with different routes are evaluated in common loop variables for the pointwise
-  remainder.
+- **Q-I6:** per-region routing `canonicalRoutingAvoiding Γ (A R)` (GE.7s proved) does NOT work
+  as is: I found that `eval` doesn't bring different routes back to common loop variables, so the
+  pointwise remainder needs one routing per graph. The options:
+  - (i) a global routing avoiding ⋃A(R), whose existence is unproven; GE.25d shows the current
+    canonical routing fails;
+  - (ii) make `eval` map each term back to common variables (linear change of variables,
+    Jacobian ±1).
 - **K-gluon numerator:** projected l̂^μ (I's suggestion; Collins) vs exact l^μ.
 - **Sign:** l_ε²/(d−4) = −ρ²/(d−4) in CDREps (the code uses it).
 - **Cut-line rule:** √R = 1 (G's GE.15 docstring) vs R = 1 − ct(ctQuark) (M's B12.5).
-- **B21 condition 1:** preliminary FAIL (soft x⁻¹ per graph, cancels only per sum of cuts). If
-  confirmed, it becomes a decision on H5 (remainder integrability per sum of cuts, B12.5).
+- **B21 condition 1:** M's preliminary FAIL is RETRACTED. With I's K-gluon orientation, the
+  collinear term reproduces the soft eikonal. Still open: a subleading check, and condition 2
+  (DR[T_H(s − C_c s)] → 0).
 
 **Known bugs to fix:**
 - termEvalD: l_reg² is missing on non-hard cut lines in real emission, and μ^ε is lost for odd
   gPower (H, #24).
 - Nested pair projections put two γ⁻/2 on one index (I, #24).
 - The antiquark-left chain is missing in openChain (H).
-- Import cycle: SchemeConstants → GraphExpr (M to move uvSubtraction upstream).
+- Import cycle: fixed by M (generic definitions moved to `DimReg/UVSubtraction.lean`, #22 at 45a180d).
 
 **Unproved inputs:** N.E5's moment ratios; P0a.4.
+
+**Final heads:**
+- G #24 f441f45;
+- M #22 45a180d;
+- I #11 bd80680;
+- H #12 9537e73;
+- N #23/#26 (pushed).
+
+All five agents stopped at 12:22 on 2026-12-04.
