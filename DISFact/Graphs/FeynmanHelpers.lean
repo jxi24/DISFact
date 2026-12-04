@@ -34,6 +34,21 @@ counterterms of Q8 that counted `S_ε` twice.) Counterterm vertices carry no suc
 noncomputable def couplingSqFactor (μ : ℝ) (ε : ℂ) : ℂ :=
   (μ : ℂ) ^ (2 * ε)
 
+/-- **[H.1a] Bare-coupling factor for `n` powers of `g_s`** (B20 (a): `g₀ = μ^ε Z_g g(μ)`, so each
+`g_s` carries `μ^ε`): `μ^{n ε}`. Unlike `couplingSqFactor ^ (n / 2)` it is right for odd `n`
+(e.g. a 3-leg target blob with an extra gluon, Agent H's review of #24). Counterterm vertices carry
+no such factor ([H.1]); the graph values give counterterm graphs `0` for now. -/
+noncomputable def couplingFactor (μ : ℝ) (ε : ℂ) (n : ℕ) : ℂ :=
+  (μ : ℂ) ^ ((n : ℂ) * ε)
+
+/-- **[H.1b]** For even `n` it is the `n/2`-th power of [H.1]. -/
+theorem couplingFactor_two_mul (μ : ℝ) (ε : ℂ) (n : ℕ) :
+    couplingFactor μ ε (2 * n) = couplingSqFactor μ ε ^ n := by
+  rw [couplingFactor, couplingSqFactor, ← cpow_nat_mul]
+  congr 1
+  push_cast
+  ring
+
 /-- **[H.2] Loop-measure factor** `(4π)²/(2π)^{4−2ε}`: one `∫ dᵈl/(2π)ᵈ` (Q4) at `d = 4 − 2ε`,
 for the coefficient of `(g_s/4π)²` (decision Q-D6, 2026-12-02). -/
 noncomputable def loopFactor (ε : ℂ) : ℂ :=

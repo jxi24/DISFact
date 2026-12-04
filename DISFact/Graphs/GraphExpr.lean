@@ -6,6 +6,7 @@ import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.Uncross
 import DISFact.Graphs.CDREps
 import DISFact.Graphs.OfMatrix
+import DISFact.DimReg.UVSubtraction
 
 /-!
 # Chapter 3 — Structured graph expressions: `GraphExpr Γ`, `eval`, `evalD`, `MomentumRouting`
@@ -453,6 +454,15 @@ noncomputable def MomSub.apply {Γ : CutGraph nf} (σ : MomSub Γ) (ℓ : FullLo
   fun j => ⟨∑ k, ((σ j k).apply (ℓ k)).plus, ∑ k, ((σ j k).apply (ℓ k)).minus,
     ∑ k, ((σ j k).apply (ℓ k)).perp⟩
 
+/-- **[GE.10c]** The identity substitution acts as the identity. -/
+theorem MomSub.id_apply {Γ : CutGraph nf} (ℓ : FullLoop Γ) : (MomSub.id Γ).apply ℓ = ℓ := by
+  funext j
+  simp only [MomSub.apply, MomSub.id]
+  cases h : ℓ j with
+  | mk p m t =>
+  simp only [CompScale.apply, apply_ite]
+  simp [ite_mul, ite_smul, h]
+
 /-- **[GE.11] Gluon numerator** on a line: the Feynman-gauge `−g^{μν}` (times the gauge factor),
 the K-gluon replacement `k^μ n^ν/(n·k)` of the collinear approximator (Q13, interface N4 (c)),
 with `k^μ` at the vertex of the marked half-edge (the hard-part end) and `n = wilsonDir`, or the
@@ -519,6 +529,7 @@ G.35 docstring; Agent M's spec on PR #14). -/
 inductive UVKind
   | vertex
   | selfEnergy
+  deriving DecidableEq
 
 /-- **[GE.11f] An option (iii′) UV subtraction** on loop `loop` (decision of the project lead,
 2026-12-04): the subgraph's large-`|v|` asymptote at fixed `l⁺` up to order `|v|⁻²`, with the
@@ -685,6 +696,13 @@ noncomputable def lcNeg (k : LC) : LC := ⟨-k.plus, -k.minus, -k.perp⟩
 noncomputable abbrev D4 : DiracTraceRules 4 (Fin 4 → ℂ) (Matrix (Fin 4) (Fin 4) ℂ) :=
   DiracModelD.rules 4
 
+/-- **[GE.E5a]** The model's metric on slot vectors is the light-cone product. -/
+theorem g_cvec (a b : LC) : DiracModel4.g (cvec a) (cvec b) = (LC.dot a b : ℂ) := by
+  have h := LC.dot_ofMink (LC.toMink a) (LC.toMink b)
+  rw [LC.ofMink_toMink, LC.ofMink_toMink] at h
+  rw [h]
+  simp [DiracModel4.g, cvec, Mink.dot]
+
 /-- **[GE.E6] Half-edges at a vertex** as a list in index order. -/
 def hList (Γ : CutGraph nf) (v : Fin Γ.g.nV) : List (Fin Γ.g.nH) :=
   (List.finRange Γ.g.nH).filter fun h => Γ.g.vtx h = v
@@ -848,7 +866,9 @@ noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho 
   t.ins hi * N * t.ins ho
 
 /-- **[GE.E10b] Numerator-over-denominator of a gluon line** of half-edge `h`, with Lorentz label
-`μ` at `vtx h` and `ν` at `vtx (pair h)` (see [GE.E10]; colour not included). -/
+`μ` at `vtx h` and `ν` at `vtx (pair h)` (see [GE.E10]; colour not included). K-gluon (decision
+B23, project lead 2026-12-04, Collins (11.5)–(11.6), Q13): `g^{μν} → +k^μ n^ν/(n·k)` in the
+Feynman propagator `−i g^{μν}/(k² + iη)`, `k^μ` at the marked (hard) end. (Old: `−k^μ n^ν/(n·k)`.) -/
 noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH)
     (μ ν : Fin 4) : ℂ :=
   let h' := Γ.g.pair h
@@ -863,9 +883,10 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
     let n : LC := wilsonDir
     match t.gnum h, t.gnum h' with
     | .kGluon, _ =>
-      Chain.sideConj left (-Complex.I) * (-(cvec k μ * cvec n ν) / (LC.dot n k : ℂ)) / den
+      Chain.sideConj left (-Complex.I) * ((cvec k μ * cvec n ν) / (LC.dot n k : ℂ)) / den
     | _, .kGluon =>
-      Chain.sideConj left (-Complex.I) * (-(cvec n μ * cvec (lcNeg k) ν) / (LC.dot n (lcNeg k) : ℂ)) / den
+      Chain.sideConj left (-Complex.I) * ((cvec n μ * cvec (lcNeg k) ν) / (LC.dot n (lcNeg k) : ℂ)) /
+        den
     | .transverse, _ | _, .transverse =>
       Chain.sideConj left (-Complex.I) * (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / den
     | _, _ =>
@@ -879,7 +900,7 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
 * quark lines: `ins · N · ins` with `N = i p̸/(p² + iη)` (conjugated right of the cut), the on-shell
   numerator `p̸_on` on virtual-loop lines (Q-G2), or `p̸` on a cut line (its `2π δ⁺` is in the
   minus integration); rows at the incoming end of the next vertex;
-* gluon lines: Feynman/covariant `gluonPropNum`, the K-gluon `−k^μ n^ν/(n·k)` (`k^μ` at the
+* gluon lines: Feynman/covariant `gluonPropNum`, the K-gluon `+k^μ n^ν/(n·k)` (B23; `k^μ` at the
   marked half-edge) or the transverse `g_T^{μν}`, each times `−i/(k² + iη)` (conjugated right),
   or `−g^{μν}` on a cut line;
 * ghost lines: `i/(k² + iη)`, or `1` on a cut line (ghost cuts kept, Q6; sign convention to be
@@ -1029,6 +1050,59 @@ confirms it on the DIS side. The `−1` of `f_q(ξ) = −f_q̄(−ξ)` belongs t
 quark correlator, not to this rule. -/
 def antiquarkOpSign : ℂ := 1
 
+/-- **[GE.E13c] Tree-level normalization of the quark operator rule:** for a quark of momentum
+`p` (spin sum `Σ u ū = p̸`, `T.amp_{ab} ∝ (u ū)_{ab}`), the rule `(γ⁺/2)[hR, hL]` of [GE.E13a] gives
+`Σ_{ab} (γ⁺/2)_{ba} p̸_{ab} = 2p⁺`, the normalization of `f⁽⁰⁾_{q/q} = δ(1 − ξ)`. -/
+theorem quark_tree_norm (p : LC) :
+    ∑ a : Fin 4, ∑ b : Fin 4,
+      ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) b a * (D4.γ (cvec p)) a b = 2 * p.plus := by
+  have h := DiracTraceRules.tr_two D4 (cvec ⟨0, 1, 0⟩) (cvec p)
+  have e : ∑ a : Fin 4, ∑ b : Fin 4,
+      ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) b a * (D4.γ (cvec p)) a b =
+      (1 / 2 : ℂ) * D4.tr (D4.γ (cvec ⟨0, 1, 0⟩) * D4.γ (cvec p)) := by
+    rw [Finset.sum_comm]
+    simp [D4, DiracModelD.rules, Matrix.trace, Matrix.mul_apply, Finset.mul_sum, mul_assoc]
+  rw [e, h]
+  simp only [D4, DiracModelD.rules]
+  rw [g_cvec]
+  simp [LC.dot]
+  ring
+
+/-- **[GE.E13d] The antiquark sign is fixed by the tree-level normalization** (decision Q-G8): for
+an antiquark of momentum `p`, `Φ̄_{ab} ∝ v_b v̄_a = (v v̄)_{ba}` and `Σ v v̄ = p̸`, so the rule
+`s · (γ⁺/2)[hL, hR]` of [GE.E13a] gives `s · Σ_{ab} (γ⁺/2)_{ab} p̸_{ba}`. With
+`s = antiquarkOpSign` this is `2p⁺`, the same as the quark's [GE.E13c], i.e.
+`f⁽⁰⁾_{q̄/q̄} = +δ(1 − ξ)`. Since `Σ_{ab} (γ⁺/2)_{ab} p̸_{ba} = 2p⁺ ≠ 0` for `p⁺ ≠ 0`, `s = +1` is the
+only sign with this normalization ([GE.E13e]). -/
+theorem antiquark_tree_norm (p : LC) :
+    antiquarkOpSign * ∑ a : Fin 4, ∑ b : Fin 4,
+      ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) a b * (D4.γ (cvec p)) b a = 2 * p.plus := by
+  have h := DiracTraceRules.tr_two D4 (cvec ⟨0, 1, 0⟩) (cvec p)
+  have e : ∑ a : Fin 4, ∑ b : Fin 4,
+      ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) a b * (D4.γ (cvec p)) b a =
+      (1 / 2 : ℂ) * D4.tr (D4.γ (cvec ⟨0, 1, 0⟩) * D4.γ (cvec p)) := by
+    simp [D4, DiracModelD.rules, Matrix.trace, Matrix.mul_apply, Finset.mul_sum, mul_assoc]
+  rw [e, h]
+  simp only [D4, DiracModelD.rules]
+  rw [g_cvec]
+  simp [antiquarkOpSign, LC.dot]
+  ring
+
+/-- **[GE.E13e] Uniqueness of the antiquark sign:** any `s` that gives the antiquark tree the
+quark's normalization [GE.E13c] at one momentum with `p⁺ ≠ 0` is `antiquarkOpSign`. -/
+theorem antiquarkOpSign_unique (s : ℂ) (p : LC) (hp : p.plus ≠ 0)
+    (hs : s * ∑ a : Fin 4, ∑ b : Fin 4,
+      ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) a b * (D4.γ (cvec p)) b a = 2 * p.plus) :
+    s = antiquarkOpSign := by
+  have h1 := antiquark_tree_norm p
+  have hne : (2 * p.plus : ℂ) ≠ 0 := by
+    have : (p.plus : ℂ) ≠ 0 := by exact_mod_cast hp
+    exact mul_ne_zero two_ne_zero this
+  have hS : ∑ a : Fin 4, ∑ b : Fin 4,
+      ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) a b * (D4.γ (cvec p)) b a ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at h1; exact hne h1.symm
+  exact mul_right_cancel₀ hS (hs.trans h1.symm)
+
 /-- **[GE.E13a] PDF operator factor** (Q7, decision on H's Born ledger): the operator pair
 `ψ̄ (γ⁺/2) W … W ψ` contributes `γ⁺/2` once, between the Dirac label of the quark entering the
 left operator vertex (`hL`) and that of the quark leaving the right one (`hR`):
@@ -1127,9 +1201,9 @@ Colour and the target's Dirac indices are explicit sums, as in four dimensions.
 **Scope of this layer (stage A):** one open quark chain through the hard part, starting at the
 target's quark leg in the orientation of Q-G29 and ending on the target; quark–gluon and photon
 vertices; quark lines with Dirac insertions; gluon lines with both ends on the chain (Feynman or
-covariant, K-gluon, transverse, cut numerators). Other terms (closed fermion loops, triple-gluon
-and ghost vertices, gluon target legs, pair projections, PDF and eikonal chains, the antiquark
-orientation of Q-G8) give `0` and are TODO. -/
+covariant, K-gluon, transverse, cut numerators); both target orientations (quark, and the
+antiquark of Q-G8, [GE.E24]). Other terms (closed fermion loops, triple-gluon and ghost vertices,
+gluon target legs, pair projections, PDF and eikonal chains) give `0` and are TODO. -/
 
 /-- **[GE.E20] Product of flat lines:** coefficients multiply and atoms concatenate (the matrix
 product, by distributivity). -/
@@ -1153,7 +1227,13 @@ noncomputable def matLine (M : Matrix (Fin 4) (Fin 4) ℂ) : List (Chain.FTerm (
       (Chain.Clifford.idx I).map fun μ => Chain.Atom.vec (Pi.single μ 1))
 
 /-- **[GE.E21] Hard-loop split** of the loop momenta for [GE.15].
-* `j`: the hard loop (`none` for a tree term);
+* `dir`: the regulated direction in loop space. The hard loop's regulated transverse momentum
+  `l_reg` enters loop variable `k` with coefficient `dir k` (`dir = 0` for a tree term). It is the
+  direction on which no target leg depends ([GE.E27d]): the target legs stay 4-dimensional (G.34,
+  decision of 2026-12-02), every other line whose momentum has a nonzero `dir`-coefficient carries
+  `l_reg`. For the vertex correction `dir` is the unit vector of the gluon loop; for real emission,
+  whose two cut lines are the loop coordinates, it is `±(e_quark − e_gluon)`, so both cut lines
+  carry `l_reg` (Agent H's review of #24, 2026-12-04).
 * `loops`: the physical (unregulated) loop momenta;
 * `lsq`: the Minkowski square `l_reg² ≤ 0` of the hard loop's regulated transverse part, Agent N's
   atom `l̸_T`, which multiplies `w₁`;
@@ -1165,10 +1245,10 @@ noncomputable def matLine (M : Matrix (Fin 4) (Fin 4) ℂ) : List (Chain.FTerm (
     physical `l_T` is `0` in `loops`, `lsq = −l_T²`, CDR by `Chain.uncrossSplit` ([N.U12]) over all
     `d − 2` transverse dimensions.
 The regulated part is orthogonal to the physical momenta, so a line's squared momentum is
-`p_phys² + c² lsq` [GE.E21c]. -/
+`p_phys² + c² lsq` [GE.E21c], `c` its `dir`-coefficient [GE.E21a]. -/
 structure HardSplit (Γ : CutGraph nf) where
-  /-- the hard loop -/
-  j : Option (Fin Γ.g.loops)
+  /-- the regulated direction in loop space (`0` for a tree term) -/
+  dir : Fin Γ.g.loops → ℤ
   /-- the physical loop momenta -/
   loops : FullLoop Γ
   /-- Minkowski square of the regulated transverse part -/
@@ -1176,28 +1256,34 @@ structure HardSplit (Γ : CutGraph nf) where
   /-- the scheme: `true` for `r = 2` (Q-G9 (b)), `false` for `r = 0` -/
   extra : Bool
 
-/-- **[GE.E21a] Coefficient of the hard loop's transverse momentum** in the propagator momentum of
-the line of `h` (`0` for a tree term). The momentum substitutions are componentwise linear [GE.9],
-so it is the first transverse component of the momentum at the unit transverse vector of loop `j`,
-minus its value at zero loop momenta. -/
-noncomputable def ltCoeff (t : Term Γ) (j : Option (Fin Γ.g.loops)) (h : Fin Γ.g.nH) : ℂ :=
-  match j with
-  | none => 0
-  | some j =>
-    let e : FullLoop Γ := fun k => if k = j then ⟨0, 0, EuclideanSpace.single 0 1⟩ else ⟨0, 0, 0⟩
-    let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
-    (((t.propMom h e).perp 0 - (t.propMom h z).perp 0 : ℝ) : ℂ)
+/-- **[GE.E21a] Coefficient of the regulated transverse momentum** in the propagator momentum of
+the line of `h`, for the regulated direction `dir` [GE.E21]. The momentum substitutions are
+componentwise linear [GE.9], so it is the first transverse component of the momentum when loop `k`
+has transverse momentum `dir k` times the first unit vector, minus its value at zero loop momenta.
+For an unsubstituted line it is `∑ₖ loopCoeff h k · dir k` [GE.E21d]. -/
+noncomputable def ltCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH) : ℂ :=
+  let e : FullLoop Γ := fun k => ⟨0, 0, ((dir k : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩
+  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
+  (((t.propMom h e).perp 0 - (t.propMom h z).perp 0 : ℝ) : ℂ)
 
 /-- **[GE.E21b] Slashed line momentum as a flat line:** `p̸ = v̸ + c l̸_T`, with `v` the given
 physical vector and `c` [GE.E21a]. -/
 noncomputable def momLine (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) (v : LC) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
-  [(1, [Chain.Atom.vec (cvec v)]), (ltCoeff t H.j h, [Chain.Atom.lT])]
+  [(1, [Chain.Atom.vec (cvec v)]), (ltCoeff t H.dir h, [Chain.Atom.lT])]
 
 /-- **[GE.E21c] Squared momentum** of the line of `h` in `d` dimensions:
 `p_phys² + c² l_reg²`. -/
 noncomputable def sqD (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) : ℂ :=
-  (LC.dot (t.propMom h H.loops) (t.propMom h H.loops) : ℂ) + ltCoeff t H.j h ^ 2 * (H.lsq : ℂ)
+  (LC.dot (t.propMom h H.loops) (t.propMom h H.loops) : ℂ) + ltCoeff t H.dir h ^ 2 * (H.lsq : ℂ)
+
+/-- **[GE.E21d]** On a line without momentum substitution, the regulated coefficient is the
+`dir`-weighted sum of the line's loop coefficients. -/
+theorem ltCoeff_eq_sum (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH)
+    (hl : t.lsub h = MomSub.id Γ) :
+    ltCoeff t dir h = ((∑ k, t.route.loopCoeff h k * dir k : ℤ) : ℂ) := by
+  simp only [ltCoeff, Term.propMom, hl, MomSub.id_apply, lineMomentum, lcAdd, zlin, lcZsmul]
+  simp
 
 /-- **[GE.E22] Quark line as a flat line** (the `d`-dimensional [GE.E10a]): `ins · N · ins`.
 * On target legs `N = 1`.
@@ -1212,7 +1298,7 @@ noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : F
   let cut : Bool := Canon.isCut Γ ho
   let left : Bool := Γ.side (Γ.g.vtx ho)
   let pp : LC := t.propMom ho H.loops
-  let c2 : ℝ := (ltCoeff t H.j ho).re ^ 2
+  let c2 : ℝ := (ltCoeff t H.dir ho).re ^ 2
   let v : LC := if onVirtualLoop t ho && !cut then
       ⟨pp.plus, LF.onShellMinus pp.plus pp.perp - c2 * H.lsq / (2 * pp.plus), pp.perp⟩ else pp
   let N : List (Chain.FTerm (Fin 4 → ℂ)) :=
@@ -1232,7 +1318,8 @@ inductive GEnd
 `h`, as terms `(c, end at h, end at pair h)`: the `d`-dimensional form of [GE.E10b]. With
 `s = ∓i/(k² ± iη)`:
 * cut: `−g^{μν}`, i.e. `(−1, label, label)`;
-* K-gluon at `h`: `s · (−k^μ n^ν/(n·k))`; at `pair h`: `s · (−n^μ (−k)^ν/(n·(−k)))`;
+* K-gluon at `h`: `s · (k^μ n^ν/(n·k))`; at `pair h`: `s · (n^μ (−k)^ν/(n·(−k)))` (decision B23,
+  project lead 2026-12-04, Collins (11.5)–(11.6): `g^{μν} → +l^μ n^ν/(n·l)`; old: with a `−`);
 * transverse: `s · g_T^{μν}` with `g_T = g − n n̄ − n̄ n` (`n = (0, 1, 0_T)`, `n̄ = (1, 0, 0_T)`);
 * Feynman or covariant: `s · (g^{μν} − (1 − ξ) k^μ k^ν/k²)` (`gluonPropNum`). -/
 noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin Γ.g.nH) :
@@ -1248,8 +1335,8 @@ noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : F
   let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (sqD t H h) η
   if Canon.isCut Γ h then [(-1, .label, .label)]
   else match t.gnum h, t.gnum h' with
-    | .kGluon, _ => [(s * (-1 / (LC.dot n k : ℂ)), .lin kl, ln)]
-    | _, .kGluon => [(s * (-1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+    | .kGluon, _ => [(s * (1 / (LC.dot n k : ℂ)), .lin kl, ln)]
+    | _, .kGluon => [(s * (1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
     | .transverse, _ | _, .transverse =>
       [(s, .label, .label), (-s, ln, lnb), (-s, lnb, ln)]
     | _, _ =>
@@ -1269,8 +1356,13 @@ noncomputable def photonSplit (d : ℂ) (P q : LC) (Q : ℝ) : StructFn → ℂ 
     (Pq / ((d - 2) * Pt2), Pq * (d - 1) / ((d - 2) * Pt2 ^ 2))
 
 /-- **[GE.E24] The open quark chain** of a DIS term: the outgoing quark half-edges along the
-fermion flow, starting with the target's quark leg that leaves the target on the left of the cut
-(Q-G29) and ending with the line that enters the target. `none` outside the scope of stage A:
+fermion flow, starting with the target's quark leg and ending with the line that enters the
+target. For a quark target the quark leg leaves the target on the left of the cut (Q-G29); for an
+antiquark target (decision Q-G8, legs `[(.antiquark f, true), (.quark f, false)]`) it leaves on the
+right, the flow crosses the cut from right to left and enters the target on the left. In both cases
+[GE.E26] contracts `M[row at the end of the flow, column at the start]` with `T.amp` on the two
+legs: for the antiquark this is `Σ_{ab} M_{ab} Φ̄_{ab}` with `a` the left (antiquark) leg, the
+transposed contraction of Agent H's check (#24); no extra sign (no closed loop, `Σ v v̄ = p̸`). `none` outside the scope of stage A:
 no such leg, a target with other than two legs, the walk not returning to the target, a
 non-target vertex off the chain or of a kind other than `qqg`/`current`, pair projections, or a
 PDF term. -/
@@ -1279,8 +1371,7 @@ def openChain (t : Term Γ) : Option (List (Fin Γ.g.nH)) :=
   | none => none
   | some vT =>
     match (hList Γ vT).find? (fun h =>
-        (match Γ.g.field h with | .quark _ => true | _ => false) &&
-          Γ.side (Γ.g.vtx (Γ.g.pair h))) with
+        (match Γ.g.field h with | .quark _ => true | _ => false)) with
     | none => none
     | some h0 =>
       let hs := h0 :: walkQuark Γ.g.nH h0
@@ -1435,33 +1526,6 @@ noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d :
 
 end Eval4
 
-/-- **[GE.14] TODO-def (partial). Four-dimensional evaluation of one term**
-(`NOTES/design-graph-values.md` §1–§4, §7). At light-front loop variables `(k⁺, k_T)`, the
-`i0 → 0⁺` limit (taken last) of [GE.E15]:
-1. the open indices are contracted with the Feynman rules of the model layer (Agent N,
-   `Model/Rules.lean`; Q4–Q7, Q-H1) in `d = 4`, by an explicit sum over index assignments
-   ([GE.E2a]): vertex factors [GE.E9] at `vertexMom`, line factors [GE.E10] at `propMom` with
-   `+iη` (Dirac insertions `ins`, gluon numerators `gnum`, on-shell numerators on virtual-loop
-   quark lines: instantaneous terms dropped, Q-G2), `T.amp` on the target legs [GE.E11], the
-   projector of `kin.i` [GE.E7], the labelling factor, `(−1)^{#closed fermion loops}`
-   ([GE.E13]); counterterm graphs and PDF-counterterm terms give `0`;
-2. each cut coordinate's minus component is fixed by its `δ⁺` with the Jacobian `π θ(p⁺)/p⁺`
-   ([GE.E14]); the other minus components (virtual loops, whose Lebesgue integral is the residue
-   sum [LF.20]; target-leg loops, Q-G3) are integrated by Lebesgue at finite `η`.
-The collinear pair projections `pairProj` [GE.11d] replace their lines by [GE.E10c].
-PDF terms (`kin.pdf ≠ none`) give `0` here: PDF graph values are dim-reg values (G.36 =
-`evalD D pdfExpr`), and a four-dimensional PDF integrand would carry the cut eikonal line's
-`δ(k⁺ − ξP⁺)` in an integration variable; their rules (operator `γ⁺/2` [GE.E13a], eikonal vertices
-and lines [GE.E9], [GE.E10]) are in the shared factor layer for [GE.15].
-**Not yet included (hence still TODO-def):** the subtraction terms of `uvSub` [GE.11f] (Agent M
-writes `s_γ`); the option (iii) fixed-`l⁺` transverse subtractions (G.35 docstring; needs Agent M's
-constants); the B15 (b′) detour near non-pinch ring zeros ([LF.25], [LF.26]); the overall
-normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
-is to be fixed by the Born check (Agent H). -/
-noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
-  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || !allCutsCoord t then 0
-  else limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => termEvalAt t ℓ η
-
 /-- **[GE.15b] Dim-reg integration of a one-loop reduced integrand** (design note §7, layer 7).
 `F ε l⁺ ρ` is the integrand after the `l⁻` integral (residues or the cut `δ⁺`) and the angular
 average in `l_T` (the CDR split `w₀ + l_T² w₁`, N.D9), at `|l_T| = ρ`. The `l_T` integral is taken
@@ -1482,10 +1546,62 @@ Its variables are 4-dimensional Lebesgue integrals (G.34: blob legs are not cont
 def blobLoop {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loops) : Bool :=
   (List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target && t.route.loopCoeff h j != 0
 
-/-- **[GE.E27a] Hard loops:** the loops that are not blob loops. Their transverse integrals are
-continued in dimension. -/
-def hardLoops {Γ : CutGraph nf} (t : Term Γ) : List (Fin Γ.g.loops) :=
-  (List.finRange Γ.g.loops).filter fun j => !blobLoop t j
+/-- **[GE.E27c] A loop-space direction on which no target leg depends:** every half-edge at the
+target has `∑ₖ loopCoeff h k · c k = 0`. The target legs are 4-dimensional (G.34, decision of
+2026-12-02), so the regulated transverse momentum of a hard loop can only run along such a
+direction. -/
+def annihTarget {Γ : CutGraph nf} (R : MomentumRouting Γ) (c : Fin Γ.g.loops → ℤ) : Bool :=
+  (List.finRange Γ.g.nH).all fun h =>
+    Γ.g.kind (Γ.g.vtx h) != .target || (∑ k, R.loopCoeff h k * c k) == 0
+
+/-- **[GE.E27d] Candidate regulated directions:** the unit vectors `eⱼ` and the vectors
+`eⱼ ± eₖ` (`j < k`) that no target leg depends on [GE.E27c]. Each candidate has first nonzero
+entry `1`. For a loop that does not touch the target (the virtual vertex, a self-energy) the
+direction is its unit vector. For real emission, whose cut lines are both loop coordinates and
+whose target legs carry their sum, it is `e_j − e_k` ([GE.26]). -/
+def hardDirs {Γ : CutGraph nf} (R : MomentumRouting Γ) : List (Fin Γ.g.loops → ℤ) :=
+  let L := List.finRange Γ.g.loops
+  let cands : List (Fin Γ.g.loops → ℤ) := L.map (fun j => Pi.single j 1) ++
+    L.flatMap fun j => (L.filter fun k => decide (j < k)).flatMap fun k =>
+      [Pi.single j 1 - Pi.single k 1, Pi.single j 1 + Pi.single k 1]
+  cands.filter (annihTarget R)
+
+/-- **[GE.E27e] Shape of the dim-reg integration** of a term: a tree term (all loop variables are
+4-dimensional target-leg variables), one hard direction `c` with its integration loop `j`
+(`c j = 1`), or something else (two or more hard loops, or a hard direction outside the candidate
+set [GE.E27d]: value `0`, TODO). -/
+inductive HardShape (n : ℕ)
+  | tree
+  | one (j : Fin n) (c : Fin n → ℤ)
+  | other
+
+/-- **[GE.E27f] Target-row matrix:** the loop coefficients of the target half-edges (other rows
+`0`), over `ℚ`. -/
+def targetRows {Γ : CutGraph nf} (R : MomentumRouting Γ) : Matrix (Fin Γ.g.nH) (Fin Γ.g.loops) ℚ :=
+  fun h k => if Γ.g.kind (Γ.g.vtx h) = .target then (R.loopCoeff h k : ℚ) else 0
+
+/-- **[GE.E27g] The shape of a routing** [GE.E27e]: one hard direction when there is exactly one
+candidate [GE.E27d], integrated along its first loop with a nonzero entry; a tree when there is
+none and the target rows have full rank (no direction at all avoids the target); otherwise
+`other`. -/
+noncomputable def hardShape {Γ : CutGraph nf} (R : MomentumRouting Γ) : HardShape Γ.g.loops :=
+  match hardDirs R with
+  | [c] =>
+    match (List.finRange Γ.g.loops).find? (fun k => c k != 0) with
+    | some j => .one j c
+    | none => .other
+  | [] => open Classical in if (targetRows R).rank = Γ.g.loops then .tree else .other
+  | _ => .other
+
+/-- **[GE.E27h]** A single candidate gives one hard direction, integrated along its first nonzero
+entry. -/
+theorem hardShape_of_hardDirs {Γ : CutGraph nf} (R : MomentumRouting Γ) (c : Fin Γ.g.loops → ℤ)
+    (j : Fin Γ.g.loops) (hc : hardDirs R = [c])
+    (hj : (List.finRange Γ.g.loops).find? (fun k => c k != 0) = some j) :
+    hardShape R = .one j c := by
+  unfold hardShape
+  rw [hc]
+  simp only [hj]
 
 /-- **[GE.E27b] On-shell insertion** (LSZ, decision Q-G1). An uncut, non-target line routed exactly
 like a cut line (the same loop and `q` coefficients, up to orientation) carries the cut line's
@@ -1504,33 +1620,86 @@ def onShellInsertion {Γ : CutGraph nf} (t : Term Γ) : Bool :=
       Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
       (List.finRange Γ.g.nH).any fun h' => Canon.isCut Γ h' && (same h h' || same h (Γ.g.pair h'))
 
-/-- **[GE.E28] Minus component fixed by a cut coordinate in `d` dimensions.** If the coordinate
-is the hard loop (coefficient `1` on its own loop), `δ⁺(p²)` with `p² = p_phys² + l_reg²` sets
-`p⁻ = (p_T² − l_reg²)/(2p⁺)`. Otherwise it is [GE.E14]. -/
-noncomputable def cutMinusD {Γ : CutGraph nf} (t : Term Γ) (j : Option (Fin Γ.g.loops))
+/-- **[GE.E28] Minus component fixed by a cut coordinate in `d` dimensions.** The coordinate line
+of loop `k` carries `p = ℓₖ + c q` plus `c' l_reg`, with `c'` its coefficient on the regulated
+direction `dir` [GE.E21a], so `p² = p_phys² + c'² l_reg²` and `δ⁺(p²)` sets
+`p⁻ = (p_T² − c'² l_reg²)/(2p⁺)`. Every cut line is a loop coordinate ([GE.E14d]), so every cut
+line whose momentum depends on the hard loop (`c' = ±1`) gets its `l_reg²`, not only the hard
+loop's own line (Agent H's review of #24, 2026-12-04; for real emission both cut lines,
+[GE.26a]). On-shell: [GE.E28b]. -/
+noncomputable def cutMinusD {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ)
     (lsq : ℝ) (ℓ : LoopMomenta Γ) (k : Fin Γ.g.loops) : ℝ :=
   let c : ℝ := (t.route.qCoeff (t.route.coord k) : ℝ)
-  cutMinus t ℓ k - (if j = some k then lsq / (2 * ((ℓ k).1 + c * t.kin.q.plus)) else 0)
+  cutMinus t ℓ k - (ltCoeff t dir (t.route.coord k)).re ^ 2 * lsq / (2 * ((ℓ k).1 + c * t.kin.q.plus))
 
 /-- **[GE.E28a] Full loop momenta in `d` dimensions:** [GE.E14c] with the cut minus components
 of [GE.E28]. -/
-noncomputable def assembleD {Γ : CutGraph nf} (t : Term Γ) (j : Option (Fin Γ.g.loops)) (lsq : ℝ)
+noncomputable def assembleD {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
     (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
   fun k => ⟨(ℓ k).1,
-    if h : cutLoop t k = true then cutMinusD t j lsq ℓ k else m ⟨k, by simpa using h⟩, (ℓ k).2⟩
+    if h : cutLoop t k = true then cutMinusD t dir lsq ℓ k else m ⟨k, by simpa using h⟩, (ℓ k).2⟩
+
+/-- **[GE.E28b] Cut lines are on their `d`-dimensional mass shell:** on the coordinate line of a cut
+loop `k` (no momentum substitution, `p⁺ ≠ 0`), the squared momentum [GE.E21c] at the assembled
+momenta [GE.E28a] is `0`, for every regulated direction `dir` and every `l_reg²`. -/
+theorem sqD_coord_cut (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m : FreeLoop t → ℝ) (extra : Bool) (k : Fin Γ.g.loops)
+    (hl : t.lsub (t.route.coord k) = MomSub.id Γ) (hk : cutLoop t k = true)
+    (hp : (ℓ k).1 + (t.route.qCoeff (t.route.coord k) : ℝ) * t.kin.q.plus ≠ 0) :
+    sqD t ⟨dir, assembleD t dir lsq ℓ m, lsq, extra⟩ (t.route.coord k) = 0 := by
+  set r : ℝ := (ltCoeff t dir (t.route.coord k)).re with hr
+  have hlt : ltCoeff t dir (t.route.coord k) = (r : ℂ) := by
+    simp only [hr, ltCoeff, Complex.ofReal_re]
+  have hcoord : t.propMom (t.route.coord k) (assembleD t dir lsq ℓ m) =
+      lcAdd (assembleD t dir lsq ℓ m k)
+        (lcZsmul (t.route.qCoeff (t.route.coord k)) t.kin.q) := by
+    simp only [Term.propMom, hl, MomSub.id_apply]
+    exact lineMomentum_coord _ _ _ _
+  simp only [sqD, hcoord, hlt]
+  simp only [assembleD, hk, dite_true, cutMinusD, cutMinus, LC.dot, lcAdd, lcZsmul,
+    LF.onShellMinus, ← hr, real_inner_self_eq_norm_sq]
+  have key : ∀ (a N cq r l : ℝ), a ≠ 0 →
+      ((a * (N / (2 * a) - cq - r ^ 2 * l / (2 * a) + cq) +
+        (N / (2 * a) - cq - r ^ 2 * l / (2 * a) + cq) * a - N : ℝ) : ℂ) + (r : ℂ) ^ 2 * l = 0 := by
+    intro a N cq r l ha
+    have e : a * (N / (2 * a) - cq - r ^ 2 * l / (2 * a) + cq) +
+        (N / (2 * a) - cq - r ^ 2 * l / (2 * a) + cq) * a - N = -(r ^ 2 * l) := by
+      field_simp
+      ring
+    rw [e]
+    push_cast
+    ring
+  exact key _ _ _ _ _ hp
+
+/-- **[GE.E28c] The `d − 2`-dimensional two-body sphere** (Agent H's check, `scripts/oracle/real_qg.py`).
+Two cut lines with plus momenta `y P⁺`, `(1 − y) P⁺`, opposite physical transverse momenta `±v`, both
+carrying the regulated momentum (coefficient `±1`, so `c² = 1`), on their `d`-dimensional mass
+shells [GE.E28] (`p⁻ = (|v|² − l_reg²)/(2p⁺)`), and with minus components adding up to `P⁻`
+(`P_T = 0`): then `|v|² − l_reg² = ŝ y (1 − y)` with `ŝ = 2P⁺P⁻`. With `l_reg² = −ρ²` this is the
+sphere `|l_T|² = |v|² + ρ² = ŝ y(1 − y)` in `d − 2` transverse dimensions. -/
+theorem twoBody_sphere (Pp Pm y lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (hP : Pp ≠ 0)
+    (hy0 : y ≠ 0) (hy1 : 1 - y ≠ 0)
+    (hsum : (LF.onShellMinus (y * Pp) v - lsq / (2 * (y * Pp))) +
+      (LF.onShellMinus ((1 - y) * Pp) (-v) - lsq / (2 * ((1 - y) * Pp))) = Pm) :
+    ‖v‖ ^ 2 - lsq = 2 * Pp * Pm * y * (1 - y) := by
+  rw [← hsum]
+  simp only [LF.onShellMinus, norm_neg]
+  field_simp
+  ring
 
 /-- **[GE.E29] The `d`-dimensional value at fixed light-front variables and `i0 = η`.** It is the
-loop measure `(2π)^{−4}` per blob loop and `(2π)^{−(4 − 2ε)}` for the hard loop (Q4), times the cut
-Jacobians [GE.E14a], times the Lebesgue integral over the free minus components of the
-pre-integrand [GE.E26] in the scheme `r = 2` (Q-G9 (b)). For a hard loop, the `l⁻` Lebesgue integral
-at finite `η` is its residue sum ([LF.20]). -/
-noncomputable def termEvalDAt {Γ : CutGraph nf} (t : Term Γ) (j : Option (Fin Γ.g.loops))
-    (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) : ℂ :=
+loop measure `(2π)^{−4}` per loop, times `(2π)^{2ε}` if there is a hard direction (`hard`; one
+`dᵈl/(2π)ᵈ`, Q4), times the cut Jacobians [GE.E14a], times the Lebesgue integral over the free
+minus components of the pre-integrand [GE.E26] in the scheme `r = 2` (Q-G9 (b)), with the
+regulated direction `dir` and `l_reg² = lsq`. For a hard loop, the `l⁻` Lebesgue integral at finite
+`η` is its residue sum ([LF.20]). -/
+noncomputable def termEvalDAt {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
+    (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) : ℂ :=
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-    (if j.isSome then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) *
+    (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) *
     (∏ k ∈ Finset.univ.filter (fun k => cutLoop t k = true), (cutJac t ℓ k : ℂ)) *
     ∫ m : FreeLoop t → ℝ,
-      preIntegrandD t ⟨j, assembleD t j lsq ℓ m, lsq, true⟩ η (4 - 2 * ε)
+      preIntegrandD t ⟨dir, assembleD t dir lsq ℓ m, lsq, true⟩ η (4 - 2 * ε)
 
 /-- **[GE.E30] Input `F` of the ray subtraction** [G.35s.d9] for the `uvSub` entry on loop `u`:
 the term's 4-dimensional integrand at fixed light-front variables `ℓ` (all minus components
@@ -1555,7 +1724,40 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
     ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
       (∏ k ∈ Finset.univ.filter (fun k => cutLoop t k = true), (cutJac t ℓ0 k : ℂ)) *
       ∫ m : FreeLoop t → ℝ,
-        preIntegrandD t ⟨some u, assembleD t (some u) (-tt) ℓ0 m, -tt, false⟩ η (4 - 2 * ε)
+        preIntegrandD t ⟨Pi.single u 1, assembleD t (Pi.single u 1) (-tt) ℓ0 m, -tt, false⟩ η
+          (4 - 2 * ε)
+
+/-- **[GE.14] TODO-def (partial). Four-dimensional evaluation of one term**
+(`NOTES/design-graph-values.md` §1–§4, §7). At light-front loop variables `(k⁺, k_T)`, the
+`i0 → 0⁺` limit (taken last) of [GE.E15]:
+1. the open indices are contracted with the Feynman rules of the model layer (Agent N,
+   `Model/Rules.lean`; Q4–Q7, Q-H1) in `d = 4`, by an explicit sum over index assignments
+   ([GE.E2a]): vertex factors [GE.E9] at `vertexMom`, line factors [GE.E10] at `propMom` with
+   `+iη` (Dirac insertions `ins`, gluon numerators `gnum`, on-shell numerators on virtual-loop
+   quark lines: instantaneous terms dropped, Q-G2), `T.amp` on the target legs [GE.E11], the
+   projector of `kin.i` [GE.E7], the labelling factor, `(−1)^{#closed fermion loops}`
+   ([GE.E13]); counterterm graphs and PDF-counterterm terms give `0`;
+2. each cut coordinate's minus component is fixed by its `δ⁺` with the Jacobian `π θ(p⁺)/p⁺`
+   ([GE.E14]); the other minus components (virtual loops, whose Lebesgue integral is the residue
+   sum [LF.20]; target-leg loops, Q-G3) are integrated by Lebesgue at finite `η`.
+The collinear pair projections `pairProj` [GE.11d] replace their lines by [GE.E10c].
+PDF terms (`kin.pdf ≠ none`) give `0` here: PDF graph values are dim-reg values (G.36 =
+`evalD D pdfExpr`), and a four-dimensional PDF integrand would carry the cut eikonal line's
+`δ(k⁺ − ξP⁺)` in an integration variable; their rules (operator `γ⁺/2` [GE.E13a], eikonal vertices
+and lines [GE.E9], [GE.E10]) are in the shared factor layer for [GE.15].
+**UV subtractions (G.35, option (iii′)):** for each `uvSub` entry `u` [GE.11f] the term subtracts
+Agent M's ray subtraction [G.35s.d9] `uvSubtractionRay F Fbar μ v` at `v = l_T,u`, with `F` the
+term's integrand as a function of `l_T,u` [GE.E30] and `Fbar` the angle-averaged `r = 0` family
+[GE.E30a] for the compensator, at `μ = kin.μ` (the renormalization scale). These subtractions are
+for `disIntegrand` only: `termEvalD` ignores `uvSub` ([GE.15]; B21 (b)).
+**Not yet included (hence still TODO-def):** the B15 (b′) detour near non-pinch ring zeros ([LF.25], [LF.26]); the overall
+normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
+is to be fixed by the Born check (Agent H). -/
+noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
+  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || !allCutsCoord t then 0
+  else limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t ℓ η) -
+    (t.uvSub.map fun u => uvSubtractionRay (uvRayInput t u.loop ℓ) (uvBarInput t u.loop ℓ)
+      t.kin.μ (ℓ u.loop).2).sum
 
 /-- **[GE.E29a] Plus coefficient** of loop `j` in the propagator momentum of the line of `h`. -/
 noncomputable def plusCoeff {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loops) (h : Fin Γ.g.nH) :
@@ -1580,9 +1782,28 @@ def withHard {Γ : CutGraph nf} (j : Fin Γ.g.loops) (b : {k // k ≠ j} → LF.
     (v : EuclideanSpace ℝ (Fin 2)) : LoopMomenta Γ :=
   fun k => if h : k = j then (lp, v) else b ⟨k, h⟩
 
-/-- **[GE.E29d] The hard loop's dim-reg integral** at fixed blob variables `b` and `i0 = η`.
+/-- **[GE.E29e] The reduced hard-loop integrand** (for Agent H's agreement lemma on #12): the
+value [GE.E29] at the blob variables `b`, hard `l⁺ = lp`, physical hard `l_T = v` and extra-dimensional
+magnitude `ρ` (`l_reg² = −ρ²`), regulated direction `c` along loop `j`, `i0 = η`. All minus
+components are done (cut `δ⁺` with [GE.E28], the rest by Lebesgue at finite `η`, i.e. residues). -/
+noncomputable def hardIntegrand {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) (lp : ℝ)
+    (v : EuclideanSpace ℝ (Fin 2)) (ρ : ℝ) : ℂ :=
+  termEvalDAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
+
+/-- **[GE.E29f] The hard loop's `l⁺` integrand:** [GE.E29e] with `l_T` integrated by
+`D.integral (2 − 2ε) 2` (Q-G9 (b)). -/
+noncomputable def hardPlusIntegrand {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) (lp : ℝ) : ℂ :=
+  D.integral (FR.transverseDim ε) 2 fun v ρ => hardIntegrand t j c b η ε lp v ρ
+
+/-- **[GE.E29d] The hard loop's dim-reg integral** at fixed blob variables `b` and `i0 = η`, for the
+regulated direction `c` integrated along loop `j` (`c j = 1`, [GE.E27g]).
 * `l_T` by `D.integral (2 − 2ε) 2` [H1.d2] (Q-G9 (b)): the physical `l_T` is the parallel variable
-  `v`, and `ρ` the magnitude in the `−2ε` extra dimensions, with `l_reg² = −ρ²`.
+  `v`, and `ρ` the magnitude in the `−2ε` extra dimensions, with `l_reg² = −ρ²`. The other loops
+  carry `c k · l_reg` on top of their fixed physical variables `b`: at fixed physical target legs
+  this is the translation `ℓₖ ↦ ℓₖ + c k l_reg` of the 4-dimensional blob variables, which keeps
+  the target legs 4-dimensional (G.34).
 * `l⁺` by the `ε`-continued endpoint integral [P0.E2.d9] on each interval between consecutive
   breakpoints [GE.E29b].
 
@@ -1600,42 +1821,44 @@ scaleless only if every denominator is homogeneous in `(v, ρ)`, i.e. all `r_i�
 with `p² = 0`, which is excluded by the LSZ amputation [GE.E27b]. With `Q² > 0` and the target
 blob's legs, every other hard loop has a scale at fixed `l^±`. -/
 noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
-    (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) : ℂ :=
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) : ℂ :=
   let bps := breakpoints t j (withHard j b 0 0)
   ((bps.zip bps.tail).map fun ab =>
-    DR.endpointDR (fun ε' x => D.integral (FR.transverseDim ε') 2 fun v ρ =>
-        termEvalDAt t (some j) (-ρ ^ 2) (withHard j b (ab.1 + x) v) η ε')
-      (ab.2 - ab.1) ε).sum
+    DR.endpointDR (fun ε' x => hardPlusIntegrand D t j c b η ε' (ab.1 + x)) (ab.2 - ab.1) ε).sum
 
 /-- **[GE.15] TODO-def (partial). Dim-reg evaluation of one term**, as a function of `ε`
 (`NOTES/design-graph-values.md` §1, §7). It is the `i0 → 0⁺` limit (taken last), times
-`μ^{2ε}` per `g_s²` ([H.1], B20 (a)), of:
-* a tree term (no hard loop [GE.E27a]): the Lebesgue integral over all loop variables of
-  [GE.E29];
-* a term with one hard loop `j`: the Lebesgue integral over the blob loops' variables of the hard
-  loop's dim-reg integral [GE.E29d] (`l_T` by `D.integral (2 − 2ε) 2`, Q-G9 (b); `l⁺` by
-  `endpointDR`).
+`μ^{ε}` per `g_s` ([H.1], B20 (a): `g₀ = μ^ε Z_g g`), i.e. `μ^{ε · gPower}` [H.1a], of:
+* a tree term (no direction in loop space avoids the target legs, [GE.E27g]): the Lebesgue
+  integral over all loop variables of [GE.E29];
+* a term with one hard direction `c`, integrated along loop `j` [GE.E27g]: the Lebesgue integral
+  over the other loops' variables of the hard loop's dim-reg integral [GE.E29d] (`l_T` by
+  `D.integral (2 − 2ε) 2`, Q-G9 (b); `l⁺` by `endpointDR`). Every line with a nonzero
+  `c`-coefficient carries the regulated momentum, cut lines included ([GE.E28]).
 Numerators are in `d = 4 − 2ε` (Q-M3, Q-G6 (a), Q-G7 (a)) via the chain layer [GE.E24e]. B19 (A)
 enters through `blobMap` in `T.amp` [GE.E11]. LSZ (Q-G1): `√R = 1`, and on-shell insertions are
 amputated [GE.E27b].
+**UV subtractions.** The `uvSub` entries [GE.11f] are integrand-level subtractions of the
+four-dimensional `disIntegrand` only ([GE.14]); `termEvalD` ignores them and gives the bare
+dim-reg value. So `disGraphValue` (G.34) is the bare graph, the MS-bar counterterms coming from
+the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), project lead
+2026-12-04), not the subtraction.
 **Value `0`, i.e. not yet included (hence still TODO-def):**
 * counterterm graphs (`kin.ct` vertices);
 * PDF-counterterm terms (`kernel ε` convolved with the tree value, interface N5);
-* PDF terms and terms outside the stage-A chain scope [GE.E24];
-* terms with two or more hard loops;
-* terms with `uvSub` entries. These feed only `disIntegrand` (B21 (b), project lead 2026-12-04);
-  region terms carry the MS-bar counterterm instead.
-* Terms with a cut not on a loop coordinate also give `0`. -/
+* PDF terms and terms outside the chain scope [GE.E24];
+* terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
+* terms with a cut not on a loop coordinate. -/
 noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
-  if t.pdfCt.isSome || hasCt (Γ := Γ) || !allCutsCoord t || onShellInsertion t ||
-      !t.uvSub.isEmpty then 0
+  if t.pdfCt.isSome || hasCt (Γ := Γ) || !allCutsCoord t || onShellInsertion t then 0
   else
-    FR.couplingSqFactor t.kin.μ ε ^ (Γ.g.gPower / 2) *
-    match hardLoops t with
-    | [] => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => ∫ ℓ : LoopMomenta Γ, termEvalDAt t none 0 ℓ η ε
-    | [j] => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
-        ∫ b : {k // k ≠ j} → LF.Momentum, hardValue D t j b η ε
-    | _ => 0
+    FR.couplingFactor t.kin.μ ε Γ.g.gPower *
+    match hardShape t.route with
+    | .tree => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+        ∫ ℓ : LoopMomenta Γ, termEvalDAt t false 0 0 ℓ η ε
+    | .one j c => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+        ∫ b : {k // k ≠ j} → LF.Momentum, hardValue D t j c b η ε
+    | .other => 0
 
 /-- **[GE.16] Four-dimensional evaluation** of a graph expression: the linear extension of
 [GE.14] (interface N2). -/
@@ -1664,12 +1887,38 @@ def disKin (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (x Q μ : ℝ) : Kin th.nf :=
   ⟨th.charge, th.gaugeParam, ct, T, i, x, Q, μ, none⟩
 
-/-- **[GE.19] The expression of a DIS cut graph** (interface N3): its unmodified term with the
-chosen routing [GE.7], or `0` if the graph has no routing. -/
+/-- **[GE.19a] The one-loop UV-divergent subgraphs** of a routed graph (G.35: the current vertex
+and the quark self-energy), as `uvSub` entries [GE.11f]: a loop whose lines are all uncut and none
+at the target, and which runs through either exactly one quark and one gluon line (a quark
+self-energy) or exactly three lines with a current vertex on them (the current vertex). In the
+spanning-tree routing a loop's lines are the fundamental cycle of its chord. -/
+def uvSubsOf {Γ : CutGraph nf} (R : MomentumRouting Γ) : List (UVSub Γ) :=
+  (List.finRange Γ.g.loops).filterMap fun u =>
+    let lines := (List.finRange Γ.g.nH).filter fun h =>
+      decide (h < Γ.g.pair h) && R.loopCoeff h u != 0
+    let atT : Fin Γ.g.nH → Bool := fun h =>
+      Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
+    let atCurrent : Fin Γ.g.nH → Bool := fun h =>
+      (Γ.g.kind (Γ.g.vtx h)).photonFlavor.isSome || (Γ.g.kind (Γ.g.vtx (Γ.g.pair h))).photonFlavor.isSome
+    let isQuark : Fin Γ.g.nH → Bool := fun h =>
+      match Γ.g.field h with
+      | .quark _ | .antiquark _ => true
+      | _ => false
+    if lines.any atT || lines.any (Canon.isCut Γ) then none
+    else if lines.length == 2 && lines.any isQuark && lines.any (fun h => Γ.g.field h == .gluon)
+    then some ⟨u, .selfEnergy⟩
+    else if lines.length == 3 && lines.any atCurrent then some ⟨u, .vertex⟩
+    else none
+
+/-- **[GE.19] The expression of a DIS cut graph** (interface N3): its term with the chosen routing
+[GE.7] and the UV subtractions of its one-loop UV-divergent subgraphs [GE.19a] (otherwise the
+unmodified term [GE.12a]), or `0` if the graph has no routing. The `uvSub` entries act only in
+the four-dimensional `termEval` (G.35 `disIntegrand`); `termEvalD` ignores them, so
+`disGraphValue` (G.34) is the bare dim-reg value (B21 (b)). -/
 noncomputable def disExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) : GraphExpr Γ :=
   match routing Γ with
-  | some R => Finsupp.single (Term.base (disKin th ct T i x Q μ) R) 1
+  | some R => Finsupp.single { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R } 1
   | none => 0
 
 /-- **[GE.20] The expression of a PDF cut graph** for parton `a` at momentum fraction `ξ`. The

@@ -64,7 +64,7 @@ theorem vertexCorrLeft_isDIS (f : Fin nf) : (vertexCorrLeft f).IsDIS where
     { no_external := by intro h; fin_cases h <;> simp
       dual := by intro h; fin_cases h <;> rfl
       no_target_selfloop := by intro h; fin_cases h <;> simp
-      signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> rfl
+      signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
       ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
       connected := FGraph.connected_of_root _ 0 fun v => by
         fin_cases v
@@ -134,6 +134,113 @@ theorem canonicalRoutingAvoiding_vertexCorrLeft :
       ∀ R ∈ canonicalRoutingAvoiding (vertexCorrLeft (0 : Fin 1)) {0},
         R.QAvoids ({0} : Finset (Fin 5)) :=
   ⟨by decide, canonicalRoutingAvoiding_qAvoids _ _⟩
+
+/-! ### The regulated direction and the UV subtractions on the examples -/
+
+/-- **[GE.26] Real emission: the regulated direction is `e₀ − e₁`** ([GE.E27d]). Both loop
+coordinates are cut lines (the final quark and the emitted gluon, [GE.24]), and the target legs
+carry their sum, so no unit vector avoids the target. The hard loop's regulated momentum runs
+through both cut lines (Agent H's review of #24). -/
+theorem hardDirs_realEmission :
+    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)),
+      hardDirs R = [Pi.single ⟨0, by decide⟩ 1 - Pi.single ⟨1, by decide⟩ 1] := by
+  decide
+
+/-- **[GE.26a] Real emission: both cut lines carry `l_reg` with coefficient `±1`**, i.e.
+`c'² = 1` in [GE.E28] (with [GE.E21d] for the unsubstituted base term), so both cut `δ⁺` put
+`l_reg²` in the mass shell and [GE.E28c] gives the `d − 2`-dimensional sphere. -/
+theorem realEmission_cut_regCoeff :
+    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)), ∀ k,
+      Canon.isCut (realEmission (0 : Fin 1)) (R.coord k) = true ∧
+      (∑ i, R.loopCoeff (R.coord k) i *
+        (Pi.single ⟨0, by decide⟩ 1 - Pi.single ⟨1, by decide⟩ 1 :
+          Fin (realEmission (0 : Fin 1)).g.loops → ℤ) i) ^ 2 = 1 := by
+  decide
+
+/-- **[GE.26b]** Real emission and the handbag have no UV subtraction [GE.19a]. -/
+theorem uvSubsOf_realEmission_handbag :
+    (∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)), uvSubsOf R = []) ∧
+      ∀ R ∈ canonicalRouting (handbag (0 : Fin 1)), uvSubsOf R = [] := by
+  decide
+
+/-- **[GE.26c] The vertex correction:** one regulated direction, a unit vector (the gluon loop,
+which does not touch the target), and one UV subtraction of kind `vertex` [GE.19a]. -/
+theorem vertexCorrLeft_hard_uv :
+    ∀ R ∈ canonicalRouting (vertexCorrLeft (0 : Fin 1)),
+      (∃ j, hardDirs R = [Pi.single j 1]) ∧ (uvSubsOf R).map (fun u => decide (u.kind = .vertex)) = [true] := by
+  decide
+
+/-! ### B22 (a): the tree-level PDF graphs -/
+
+/-- **[GE.27] Tree-level PDF graph for parton `a`.** Vertices: `0` target, `1` operator `pdfOp a`
+(left of the cut), `2` operator (right). Half-edges: `0`, `1` at the target (species `a` towards the
+left operator, `a.dual` towards the right one), `2`, `3` at the left operator (`a.dual`, Wilson
+line), `4`, `5` at the right operator (`a`, Wilson line). The Wilson line `3`–`5` is cut. -/
+abbrev pdfTree (a : Parton nf) : CutGraph nf where
+  g :=
+    { nV := 3
+      nH := 6
+      vtx := ![0, 0, 1, 1, 2, 2]
+      kind := ![.target, .pdfOp a, .pdfOp a]
+      pair := ![2, 4, 0, 5, 1, 3]
+      pair_invol := by decide
+      field := ![a.toField, a.toField.dual, a.toField.dual, .eikonal, a.toField, .eikonal] }
+  side := ![true, true, false]
+
+/-- **[GE.27a]** For a quark or an antiquark, the tree graph is a PDF cut graph for that parton
+(decision B22 (a): the left operator carries `a.dual`, the right one `a`). -/
+theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) : (pdfTree a).IsPDF a := by
+  rcases a with f | f | _
+  all_goals first
+    | exact absurd rfl ha
+    | exact
+      { wf :=
+          { no_external := by intro h; fin_cases h <;> simp
+            dual := by intro h; fin_cases h <;> rfl
+            no_target_selfloop := by intro h; fin_cases h <;> simp
+            signature := by
+              intro v sig hsig
+              fin_cases v
+              · cases hsig
+              · exact .inr ⟨_, rfl, rfl⟩
+              · cases hsig; exact .inl rfl
+            ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
+            connected := FGraph.connected_of_root _ 0 fun v => by
+              fin_cases v
+              · rfl
+              · exact .single ⟨0, rfl, rfl⟩
+              · exact .single ⟨1, rfl, rfl⟩ }
+        one_target := Finset.card_eq_one.mpr ⟨0, by
+          ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+        ops := ⟨1, 2, by simp [Fin.ext_iff], rfl, rfl, rfl, rfl, by
+          intro u b hu; fin_cases u <;> simp_all⟩
+        no_current := by intro v; fin_cases v <;> rfl
+        op_orient := by intro h hk he; fin_cases h <;> simp_all [Parton.toField, FieldKind.dual]
+        cut_ok := by intro h _; fin_cases h <;> trivial
+        target_side := by intro v hv; fin_cases v <;> simp_all }
+
+/-- **[GE.27b] The quark tree graph is in `pdfGraphs nf (.quark f) 0`** (decision B22 (a)). -/
+theorem pdfTree_quark_mem (f : Fin nf) : pdfTree (.quark f) ∈ pdfGraphs nf (.quark f) 0 := by
+  simp only [pdfGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  exact ⟨pdfTree_isPDF _ (by simp), by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+
+/-- **[GE.27c] The antiquark tree graph is in `pdfGraphs nf (.antiquark f) 0`.** -/
+theorem pdfTree_antiquark_mem (f : Fin nf) :
+    pdfTree (.antiquark f) ∈ pdfGraphs nf (.antiquark f) 0 := by
+  simp only [pdfGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  exact ⟨pdfTree_isPDF _ (by simp), by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+
+/-- **[GE.27d] Target legs of the quark tree graph:** `[(.quark f, true), (.antiquark f, false)]`,
+the leg pair of Q-G29 / G.29 (the correlator `Φ` of `f_q`). -/
+theorem tLegs_pdfTree_quark (f : Fin nf) :
+    tLegs (Γ := pdfTree (.quark f)) 0 = [(.quark f, true), (.antiquark f, false)] := by
+  rfl
+
+/-- **[GE.27e] Target legs of the antiquark tree graph:** `[(.antiquark f, true), (.quark f, false)]`,
+the antiquark-left orientation of Q-G8 (the correlator `Φ̄` of `f_q̄`). -/
+theorem tLegs_pdfTree_antiquark (f : Fin nf) :
+    tLegs (Γ := pdfTree (.antiquark f)) 0 = [(.antiquark f, true), (.quark f, false)] := by
+  rfl
 
 end GE
 

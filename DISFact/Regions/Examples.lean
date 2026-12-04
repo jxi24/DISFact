@@ -90,7 +90,7 @@ theorem handbag_isDIS (f : Fin nf) : (handbag f).IsDIS where
       no_target_selfloop := by intro h; fin_cases h <;> simp [handbag]
       signature := by
         intro v sig hsig
-        fin_cases v <;> cases hsig <;> rfl
+        fin_cases v <;> cases hsig <;> exact .inl rfl
       ct_pos := by intro v j; fin_cases v <;> simp [handbag, VertexKind.ctOrder]
       connected := FGraph.connected_of_root _ 0 fun v => by
         fin_cases v
@@ -143,7 +143,7 @@ theorem realEmission_isDIS (f : Fin nf) : (realEmission f).IsDIS where
     { no_external := by intro h; fin_cases h <;> simp
       dual := by intro h; fin_cases h <;> rfl
       no_target_selfloop := by intro h; fin_cases h <;> simp
-      signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> rfl
+      signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
       ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
       connected := FGraph.connected_of_root _ 0 fun v => by
         fin_cases v
@@ -353,7 +353,7 @@ theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
       { no_external := by intro h; fin_cases h <;> simp
         dual := by intro h; fin_cases h <;> rfl
         no_target_selfloop := by intro h; fin_cases h <;> simp
-        signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> rfl
+        signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
         ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
         connected := FGraph.connected_of_root _ 0 fun v => by
           fin_cases v
