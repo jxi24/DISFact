@@ -171,3 +171,24 @@ covered by the H4 envelope and the H5 bounds; recorded for Agent I and whoever s
 envelope.
 
 **Beyond one loop (item 6):** one compensator per divergent subgraph; added to B1.
+
+## 6. B21 check (B21 agent, 2026-12-04)
+
+The lead decided B21 as option (b), conditional on two checks (#22). Result, in full in
+`NOTES/blockers.md` B21 (script `scripts/b21_check.py`, pure Python, < 1 s):
+- **Condition 1 fails per graph.** At the hard kinematics `K̂⁺ = 0`, the hard part of the vertex
+  remainder integrated over `l_T` is `h(x) = π (1 − x)²/x · log(μ²/(x(1 − x)Q²))`, `x = l⁺/k⁺`,
+  not integrable at `x → 0`. It is the soft (Sudakov) endpoint: the light-like Wilson line's
+  `1/(n·l)` in `C_cΓ` against `T_HΓ`'s collinear scale. It is independent of `s` and of B21's
+  pole mismatch. Adding the collinear term at a real target leg leaves `π log(Q²/|k²|)/x` below
+  `x ~ K⁺/k⁺`, where `Γ` is cut off. It should cancel against real emission only per sum of cuts
+  (B12.5, B19 (A) mapping). Options for the lead in B21.
+- Found on the way: **B23**, the evaluator's K-gluon has the opposite sign to Collins (11.6)/Q13
+  (with it, `C_c` doubles the collinear singularity); **B24**, the evaluator's `T_H` keeps `k⁺`,
+  so the hard final quark is off shell (`K̂⁺ = K⁺ > 0`) and `C_cΓ` has a pole at `l⁺ = K⁺`.
+- Condition 2 is moot per graph while `∫ r` does not exist; its reduction under G's
+  implementation of (b) is recorded in B21.
+- Item 4 of the review (end-to-end oracle check): H's `vertex_lf.py` passes, i.e. the light-front
+  dim-reg evaluation of the hard vertex at `K̂⁺ = 0` (what region terms use under (b)) reproduces
+  the textbook form factor. The comparison "through (iii′)" is not meaningful at `K̂⁺ = 0`
+  (that is B21), and the `K⁺ > 0` side waits for the decision on condition 1 and on B24.
