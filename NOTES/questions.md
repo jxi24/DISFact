@@ -469,6 +469,20 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   list, if practical). Due before Agent I attempts P4.d1.2. Until then, I uses [RG.11.7]
   `vertexMom_momProj_attach` under the `QAvoids` hypothesis. (The question itself is on #11,
   `agent-i-approx`.)
+  - **Finding (G, 2026-12-04): as stated, the lemma is false for the current canonical routing.**
+    [GE.25d] `canonicalRouting_vertexCorrLeft_not_qAvoids`, proved by `decide`: a labelling of the
+    left vertex correction, in `disGraphs nf 2` ([GE.25b]) with region `{target}` ([GE.25c]),
+    whose canonical routing puts `q` on a half-edge at the target.
+    - The cause: the `q` path [GE.7c'] is a breadth-first search through *all* lines, and each
+      sweep visits half-edges in index order. So whether `q` passes the target depends on the
+      labelling, and `disGraphs` contains every labelling.
+    - Proposed fix (G's own definition [GE.7c'], no approved statement changes): search for `q`'s
+      path only through lines with no end at a vertex of any region's `A`. Then the lemma reduces
+      to a combinatorial fact: **some photon–photon path avoids `⋃_R A(R)`**. Each `H(R)` is
+      connected and contains both photon vertices, but the intersection over all regions need not
+      be connected, so this is not automatic.
+    - G is working on that fact. Until it is proved, Agent I keeps the `QAvoids` hypothesis
+      ([RG.11.7]).
 
 ## Joint non-vacuity (project lead, 2026-12-03)
 

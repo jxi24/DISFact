@@ -888,6 +888,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.22 | `DISFact.GE.canonicalRouting_realEmission_isSome` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
 | GE.23 | `DISFact.GE.canonicalRouting_realEmission_qAvoids` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
 | GE.24 | `DISFact.GE.canonicalRouting_realEmission_cut_coord` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.25 | `DISFact.GE.vertexCorrLeft` | `DISFact/Graphs/GraphExprExamples.lean` | def | def | Left vertex correction, relabelled (Q-I6 counterexample) |
+| GE.25a | `DISFact.GE.vertexCorrLeft_isDIS` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.25b | `DISFact.GE.vertexCorrLeft_mem_disGraphs` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.25c | `DISFact.GE.vertexCorrLeft_isRegion` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved | {target} is a region |
+| GE.25d | `DISFact.GE.canonicalRouting_vertexCorrLeft_not_qAvoids` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved | Canonical q path passes the target (Q-I6 as stated fails) |
 | G.34 | `DISFact.disGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Regulated value of a DIS cut graph |
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Four-dimensional integrand of a DIS cut graph |
 | G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Regulated value of a PDF cut graph |
