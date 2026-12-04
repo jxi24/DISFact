@@ -389,6 +389,28 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   - Recorded in the G.29 docstring; type unchanged. (G.29, G.36, GE.14)
 
 
+- **Q-G8 — antiquark PDF operator rule and the antiquark-left orientation of `T.amp` (pending,
+  Agent G with Agent H, 2026-12-04).** Needed by H's Born check H.B1 (`f_q + f_q̄`). In the
+  evaluator, `opFactor` [GE.E13a] gives `0` for `pdfOp (.antiquark f)`.
+  - Collins: the antiquark operator is the charge conjugate of the quark one (Q7). Equivalently, at
+    the level of the quark-operator correlator, `f_q̄(ξ) = −f_q(−ξ)`: the antiquark carries `−k`.
+  - Q-G29 fixes `T.amp` only on the leg order `[(.quark f, true), (.antiquark f, false)]`. A
+    struck antiquark, in DIS and in the PDF graph alike, uses `[(.antiquark f, true),
+    (.quark f, false)]`, whose Dirac orientation and normalization are not stated.
+  - **Proposal (G):**
+    1. Antiquark-left legs: `T.amp_{ic,jc'}(k) = Φ̄_{ic,jc'}(k) = ∫ d⁴z e^{ik·z}
+       ⟨P|ψ_{jc'}(0) ψ̄_{ic}(z)|P⟩`. Here `ψ̄(z)` annihilates the antiquark that leaves `T` on the
+       left with momentum `k`, row `i` is its Dirac index, and `ψ(0)` is the conjugate-side field.
+       This mirrors Q-G29, whose `ψ(z)` annihilates the quark leaving on the left.
+    2. Operator rule: `s · (γ⁺/2)[hL, hR]` once per operator pair, i.e. the transpose of the quark
+       rule `(γ⁺/2)[hR, hL]` (fermion flow reversed), with colour `δ` and `k⁺ = ξP⁺` on the
+       antiquark leg. The sign `s ∈ {±1}` comes from the Grassmann reordering in the charge
+       conjugate: expected `s = −1`, matching `f_q̄(ξ) = −f_q(−ξ)`.
+    3. Fix `s` and the precise form of 1 so that `f^{(0)}_{q̄/q̄} = δ(1 − ξ)` (Q7, tree level). H.B1
+       then checks the DIS side against it with the same `T.amp`.
+  - Lead decision needed only if G and H disagree, or if the convention in 1 is to go into the
+    G.29 docstring (an approved definition). (GE.E13a, G.29, G.36, H.B1)
+
 ## Joint non-vacuity (project lead, 2026-12-03)
 
 - **Q-H1-order — order bound on H1 finiteness. DECIDED (lead 2026-12-03): bound by order.**
