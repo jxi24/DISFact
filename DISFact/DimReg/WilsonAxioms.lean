@@ -150,14 +150,72 @@ noncomputable def radialDRAny (f : ℝ → ℂ) (s : ℂ) : ℂ :=
   open Classical in
   if h : Nonempty (RadialAdmissible f) then radialDR h.some 1 s else 0
 
+/-- **[P0.d27] Transverse continuation at a parallel point `v`:**
+`(2π^{(s−r)/2}/Γ((s−r)/2)) · [radial continuation in dimension s − r of f(v, ·)]`, the regulated
+`∫ d^{s−r}k_⊥ f(v, |k_⊥|)`. It is the integrand of the parallel-space integral. -/
+noncomputable def transverseDR (s : ℂ) (r : ℕ) (f : DRIntegrand r)
+    (v : EuclideanSpace ℝ (Fin r)) : ℂ :=
+  sphereArea (s - r) * radialDRAny (f v) (s - r)
+
 /-- **[P0.d22]** The parallel-space integral of the radially continued transverse integral:
 `∫ dʳv (2π^{(s−r)/2}/Γ((s−r)/2)) · [radial continuation in dimension s − r of f(v, ·)]`. -/
 noncomputable def splitIntegral (s : ℂ) (r : ℕ) (f : DRIntegrand r) : ℂ :=
-  ∫ v, sphereArea (s - r) * radialDRAny (f v) (s - r)
+  ∫ v, transverseDR s r f v
 
-/-- **[P0.d23]** The open set of `s` where the parallel-space integral converges absolutely. -/
-noncomputable def splitConvergence (r : ℕ) (f : DRIntegrand r) : Set ℂ :=
-  interior {s | Integrable fun v => sphereArea (s - r) * radialDRAny (f v) (s - r)}
+/-- **[P0.d28] Right half-plane** `Re s > σ` (where IR pieces converge). -/
+def rightHalf (σ : ℝ) : Set ℂ := {s | σ < s.re}
+
+/-- **[P0.d29] Left half-plane** `Re s < σ` (where UV pieces converge). -/
+def leftHalf (σ : ℝ) : Set ℂ := {s | s.re < σ}
+
+/-- **[P0.d30] A piece of the parallel-space integral:** `∫_{v ∈ A} [transverse continuation]`. -/
+noncomputable def pieceIntegral (r : ℕ) (f : DRIntegrand r) (A : Set (EuclideanSpace ℝ (Fin r)))
+    (s : ℂ) : ℂ :=
+  ∫ v in A, transverseDR s r f v
+
+/-- **[P0.d31] `G` continues the piece over `A` from `H`:** `G` is meromorphic on `ℂ`, and off a
+discrete subset of `H` the piece converges absolutely and equals `G`. -/
+def ContinuesPiece (r : ℕ) (f : DRIntegrand r) (A : Set (EuclideanSpace ℝ (Fin r))) (H : Set ℂ)
+    (G : ℂ → ℂ) : Prop :=
+  MeromorphicOn G univ ∧
+    ∀ᶠ s in codiscreteWithin H, IntegrableOn (transverseDR s r f) A ∧ G s = pieceIntegral r f A s
+
+/-- **[P0.d32] IR piece continued from a right half-plane** (B3 repair, design-dimreg §4): the
+piece over the ball `|v| < R`, a neighbourhood of every singular point once `R` is large. -/
+def IRContinues (r : ℕ) (f : DRIntegrand r) (R : ℝ) (G : ℂ → ℂ) : Prop :=
+  ∃ σ : ℝ, ContinuesPiece r f (Metric.ball 0 R) (rightHalf σ) G
+
+/-- **[P0.d33] UV piece continued from a left half-plane** (B3 repair, design-dimreg §4): the
+piece over `|v| ≥ R`, outside all singular points once `R` is large. -/
+def UVContinues (r : ℕ) (f : DRIntegrand r) (R : ℝ) (G : ℂ → ℂ) : Prop :=
+  ∃ σ : ℝ, ContinuesPiece r f (Metric.ball 0 R)ᶜ (leftHalf σ) G
+
+/-- **[P0.d34]** The continued IR piece (normal form), or `0` if there is none. -/
+noncomputable def irValue (r : ℕ) (f : DRIntegrand r) (R : ℝ) : ℂ → ℂ :=
+  open Classical in
+  if h : ∃ G, IRContinues r f R G then toMeromorphicNFOn h.choose univ else 0
+
+/-- **[P0.d35]** The continued UV piece (normal form), or `0` if there is none. -/
+noncomputable def uvValue (r : ℕ) (f : DRIntegrand r) (R : ℝ) : ℂ → ℂ :=
+  open Classical in
+  if h : ∃ G, UVContinues r f R G then toMeromorphicNFOn h.choose univ else 0
+
+/-- **[P0.d36] Value with split radius `R`:** continued IR piece plus continued UV piece, in
+meromorphic normal form. -/
+noncomputable def splitValue (r : ℕ) (f : DRIntegrand r) (R : ℝ) : ℂ → ℂ :=
+  toMeromorphicNFOn (irValue r f R + uvValue r f R) univ
+
+/-- **[P0.d37] Stable split radius:** for every `R ≥ R₀` both pieces have continuations and the
+value does not depend on `R`. Such an `R₀` lies beyond every singular point of `f`. -/
+def StableRadius (r : ℕ) (f : DRIntegrand r) (R₀ : ℝ) : Prop :=
+  0 < R₀ ∧ ∀ R, R₀ ≤ R → (∃ G, IRContinues r f R G) ∧ (∃ G, UVContinues r f R G) ∧
+    splitValue r f R = splitValue r f R₀
+
+/-- **[P0.d38] The split continuation** (B3 repair, design-dimreg §4, approved 2026-12-02): the
+value at any stable split radius, or `0` if `f` has none. -/
+noncomputable def splitDR (r : ℕ) (f : DRIntegrand r) : ℂ → ℂ :=
+  open Classical in
+  if h : ∃ R₀, StableRadius r f R₀ then splitValue r f h.choose else 0
 
 /-- **[P0.d24]** `radialDRAny` is the continuation built from any admissibility data. -/
 theorem radialDRAny_eq {f : ℝ → ℂ} (A : RadialAdmissible f) (s : ℂ) :
@@ -273,17 +331,21 @@ theorem scaleless_split_cancel (b : ℂ) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀) :
 
 end DR
 
-/-- **[P0] The radial-continuation dim-reg functional.** Its value is the meromorphic continuation,
-from the region where the parallel-space integral converges, of the radially continued integral.
+/-- **[P0] The radial-continuation dim-reg functional.** The transverse integral `∫ d^{s−r}k_⊥` is
+continued radially at each parallel point `v` ([P0.d27]). The parallel integral `∫ dʳv` is split
+at a radius `R` beyond every singular point (B3 repair, `NOTES/design-dimreg.md` §4, approved
+2026-12-02): the IR piece `|v| < R`, a neighbourhood of all singular points, is continued from a
+right half-plane, the UV piece `|v| ≥ R` from a left half-plane, and the value is their sum, taken
+at a stable radius ([P0.d38]). A scaleless integrand gives `1/ε_IR − 1/ε_UV = 0`, and linearity
+holds because IR pieces of a sum share a right half-plane and UV pieces a left one. At `r = 0` the
+parallel space is a point and the value is the radial continuation ([P0.S10]).
 Admissible integrands: the span of Gaussians, propagator products and, since E1(a) (project lead,
 2026-12-03), complex-mass propagator products with masses in `complexMassDomain`
 ([P0.E1.d3]), all rescaled and translated. The E1 generators contain the real-mass ones
 (`μ = M²`, [P0.E1.2]); the real-mass disjunct is kept so that existing membership proofs are
-unchanged. H1 (`DimReg.WilsonAxioms`) only requires real masses, a lower bound on the class.
-**Known defect (`NOTES/blockers.md` B3):** for `r ≥ 1` this violates linearity when a summand is
-scaleless; to be redesigned in wave 1 (the statement of P0b stays). -/
+unchanged. H1 (`DimReg.WilsonAxioms`) only requires real masses, a lower bound on the class. -/
 noncomputable def radialDimReg : DimReg where
-  integral s r f := DR.merContinuation (DR.splitIntegral · r f) (DR.splitConvergence r f) s
+  integral s r f := DR.splitDR r f s
   admissible r := Submodule.span ℂ
     {f | ∃ (c : ℝ) (p : EuclideanSpace ℝ (Fin r)), 0 < c ∧
       (f = DR.translate (DR.rescale (DR.gaussian r) c) p ∨
