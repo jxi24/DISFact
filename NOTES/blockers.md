@@ -699,7 +699,8 @@ approval.
 
 *Decision (project lead, 2026-12-04, #22 comment 7412617427): approved.* The K-gluon approximation
 is `g^{μν} → +l^μ n^ν/(n·l)` (Collins (11.5)–(11.6), Q13); the graph-values agent fixes the sign in
-[GE.E10b] and [GE.E23a] and their docstrings on #24.
+[GE.E10b] and [GE.E23a] and their docstrings on #24. *Done on #24* (graph-values agent, e432edb):
+both branches now `+k^μ n^ν/(n·k)` (old `−`), docstrings of [GE.E10], [GE.E10b], [GE.E23a] cite B23.
 
 ## B24 — hard kinematics of `T_H` in the evaluator: the cut final quark is off shell — DECIDED 2026-12-04: option (a)
 

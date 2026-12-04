@@ -404,6 +404,11 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
      tr(γ⁺p̸)/2 = 2p⁺ > 0`. This is the same sign as the quark, `tr[(γ⁺/2) u ū] = 2p⁺`, so
      `s = +1`. H.B1 confirms it on the DIS side.
   Owners: G (the G.29 docstring paragraph, the `opFactor` case); H (H.B1 with an antiquark target).
+  *Done (graph-values agent, #24):* `antiquarkOpSign = 1` [GE.E13b] with the tree normalization
+  proved, not asserted: [GE.E13c] `quark_tree_norm` (`Σ (γ⁺/2)_{ba} p̸_{ab} = 2p⁺`), [GE.E13d]
+  `antiquark_tree_norm` (`s · Σ (γ⁺/2)_{ab} p̸_{ba} = 2p⁺`), [GE.E13e] `antiquarkOpSign_unique`
+  (any `s` with that normalization at one `p⁺ ≠ 0` equals `+1`). The DIS chain handles the
+  antiquark target orientation ([GE.E24] `openChain`, H's gap on #24).
   Original proposal: Needed by H's Born check H.B1 (`f_q + f_q̄`). In the
   evaluator, `opFactor` [GE.E13a] gives `0` for `pdfOp (.antiquark f)`.
   - Collins: the antiquark operator is the charge conjugate of the quark one (Q7). Equivalently, at
@@ -466,7 +471,14 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
     4-dimensional part of the hard loop's `l_T` as a vector and puts the regulated part in N's `lT`
     atom. (GE.15, G.34, [H1.d2], N.U11)
 
-- **Q-I6 — routing of `q`. DECIDED (project lead, 2026-12-04, PR #24); owner Agent G.** G proves the
+- **Q-I6 — routing of `q`. DECIDED (project lead, 2026-12-04, PR #24); AMENDED (project lead,
+  2026-12-04, #24 and #11); owner: the graph-values agent.** *Amendment:* the canonical routing
+  [GE.7c'] searches for `q`'s path only through lines that touch no vertex of any region's `A(R)`
+  (old: through all lines). That gives one routing for all regions, so `Γ` and every `C_RΓ` share
+  one set of loop variables. To prove: some photon–photon path avoids `⋃_R A(R)` for every graph
+  in `disGraphs th.nf k`, `k ≤ 2`, then `QAvoids (A R)` for every region. If some one-loop graph has
+  no such path, stop and report before falling back to the per-region routing [GE.7p'].
+  *Original decision:* G proves the
   general routing lemma: `QAvoids (A R)` for every region `R` of every graph in
   `disGraphs th.nf k`, `k ≤ 2`, for G's canonical routing (by `decide` over the finite one-loop
   list, if practical). Due before Agent I attempts P4.d1.2. Until then, I uses [RG.11.7]
