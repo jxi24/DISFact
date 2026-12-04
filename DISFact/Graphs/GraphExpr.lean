@@ -404,10 +404,10 @@ inductive UVKind
   | vertex
   | selfEnergy
 
-/-- **[GE.11f] An option (iii) UV subtraction** on loop `loop`: the subgraph's large-`|v|`
-asymptote at fixed `l⁺` up to order `|v|⁻²`, with the `|v|⁻²` term IR-regulated by the tuned mass
-`μ_γ` (`DISFact/Graphs/SchemeConstants.lean`, [G.35s.3], [G.35s.4]). The subtraction term `s_γ`
-itself is Agent M's definition. -/
+/-- **[GE.11f] An option (iii′) UV subtraction** on loop `loop` (decision of the project lead,
+2026-12-04): the subgraph's large-`|v|` asymptote at fixed `l⁺` up to order `|v|⁻²`, with the
+`|v|⁻²` term IR-regulated at `μ = kin.μ`, plus the compensator [G.35s.5]. No tuned mass is used.
+The subtraction term `s_u` itself is Agent M's definition (PR #14, comment of 2026-12-04). -/
 structure UVSub (Γ : CutGraph nf) where
   /-- the loop of the UV-divergent subgraph -/
   loop : Fin Γ.g.loops
