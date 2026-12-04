@@ -593,6 +593,13 @@ check, with I); I (`approxTerm`/`regionTermExpr` carry `ct`, after the check pas
    to be revisited.
 2. The pole mismatch `DR[T_H s] + ct` cancels between the region terms and the 4D remainder, i.e.
    P3.2 closes with `T_H s − ct` controlled, so that R.15 and P4 keep their `ε → 0` limits.
-*Status of the check (Agent M, 2026-12-04):* started. A preliminary scaling argument (#22) flags a
-soft endpoint in condition 1 for the per-graph remainder, independent of B21; it is being verified
-with I's approximators.
+*Status of the check (Agent M, 2026-12-04, end of session):* open.
+- Condition 1: my preliminary "FAIL" (#22, comment 7410103052) assumed the K-gluon `n^β` at the `H`
+  end and is **retracted**. With I's convention (#22, 11:32: `l^μ` at the `H` end, `n^ν` at the `A`
+  end, `l` exact), the soft limit of `T_H C_cΓ` is `(n·k̂)/((n·l)(k̂·l))`, which with `n ∥ K̂` in
+  phase C equals the eikonal `(K̂·k̂)/((K̂·l)(k̂·l))` of `T_HΓ`. So the leading soft `x⁻¹` cancels
+  in `T_H(Γ − C_cΓ)`. What remains to check is subleading-soft integrability at `l⁺ → 0`, the
+  projector `(γ⁻/2) … (L_R γ⁺/2 L_L)` and the unprojected `A`–`H` lines, done explicitly with
+  I's [RG.11.d8].
+- Condition 2: P3.2 under (b) closes iff `DR[T_H(s − C_c s)] → 0` (given `DR[s] − ct → 0` at
+  `K⁺ > 0` by (iii′)); this needs the explicit `C_c s` from [RG.11.d8].
