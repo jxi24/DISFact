@@ -430,6 +430,9 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   't Hooft–Veltman's.**
   - The hard loop's transverse integral is `D.integral (2 − 2ε) 2`: the physical `l_T ∈ ℝ²` is the
     parallel variable `v`, and `ρ` is the magnitude in the `−2ε` extra dimensions.
+  - **Sign settled (project lead, 2026-12-04, #24/#26):** the coefficient is `l_ε²/(d − 4) =
+    −ρ²/(d − 4)` (metric `+,−,−,−`). The `ρ²` in the relayed text below was a slip. G's
+    `HardSplit` feeds `l_reg² = −ρ²` (27c0306).
   - Agent N (#23): CDR over the extra dimensions only, `l̸_ε M l̸_ε ↦ (ρ²/(d − 4)) (γ^a M γ_a −
     n̸Mn̸̄ − n̸̄Mn̸ + ê̸₁Mê̸₁ + ê̸₂Mê̸₂)`, with odd powers vanishing. N adds the exactness lemma, and
     checks that at `k_T = 0` averaging the physical `l_T` as well gives back the `(d − 2)` CDR
