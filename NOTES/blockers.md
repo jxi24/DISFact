@@ -558,7 +558,7 @@ target-leg integral (G.34) is analytic for `Re ε < α`, which contains `ε = 0`
 `k → k̂` (change `k⁺` only, so that `K̂² = 0`) keeps momentum conservation and, for `x` in the
 interior, the margin of `InteriorConserving`.
 
-## B21 — exact `K⁺ = 0` kinematics: the transverse vertex asymptote misses a zero mode (pole) — OPEN (lead, Agent I)
+## B21 — exact `K⁺ = 0` kinematics: the transverse vertex asymptote misses a zero mode (pole) — DECIDED 2026-12-04: option (b), conditional on a check (M with I)
 
 *Found by Agent M, 2026-12-04 (`NOTES/report-agent-M-phaseT-vertex.md` §5), while preparing the
 lead's end-to-end check (item 4 of the review of #22). Affects:* region terms built with `T_H` from
@@ -582,4 +582,17 @@ Options:
   `T_H s − ct` controlled.
 - (c) Re-derive which pieces of G's phase-C vertex (the `Γ(−ε) x^{−1−ε}` endpoint term) carry the
   missing UV pole, and subtract at the endpoint as well.
-Decision needed (lead, with Agent I for P4).
+*Decision (project lead, 2026-12-04, comment on PR #22): option (b), conditional.* The UV
+subtraction of region-term hard parts is the MS-bar counterterm in dim reg, not `T_H s`. Region
+terms are evaluated by `evalD`, which is covariant, so the `K̂⁺ = 0` zero mode does not arise there.
+`disIntegrand` (`K⁺ > 0`) keeps `s` with the (iii′) compensator. Owners: M (this record and the
+check, with I); I (`approxTerm`/`regionTermExpr` carry `ct`, after the check passes); G (`uvSub` for
+`disIntegrand` only). **Conditions (check by M with I, reported on #22):**
+1. `T_H(Γ − s)`, or whatever the hard-region remainder contains, is integrable in 4D at the
+   `l⁺ → 0` endpoint. If this fails, stop and report: the hard region's treatment of `l⁺ → 0` has
+   to be revisited.
+2. The pole mismatch `DR[T_H s] + ct` cancels between the region terms and the 4D remainder, i.e.
+   P3.2 closes with `T_H s − ct` controlled, so that R.15 and P4 keep their `ε → 0` limits.
+*Status of the check (Agent M, 2026-12-04):* started. A preliminary scaling argument (#22) flags a
+soft endpoint in condition 1 for the per-graph remainder, independent of B21; it is being verified
+with I's approximators.
