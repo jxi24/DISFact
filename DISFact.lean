@@ -21,6 +21,7 @@ import DISFact.DimReg.FeynmanE1Limit
 import DISFact.DimReg.Sphere
 import DISFact.DimReg.Endpoint
 import DISFact.DimReg.EndpointBeta
+import DISFact.DimReg.SplitIsotropic
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
 import DISFact.Graphs.LightFront
@@ -36,6 +37,7 @@ import DISFact.Graphs.CDR
 import DISFact.Graphs.OfMatrix
 import DISFact.Graphs.Uncross
 import DISFact.Graphs.CDREps
+import DISFact.Graphs.CDREpsMoments
 import DISFact.Graphs.Model.SM
 import DISFact.Graphs.Model.SMChecks
 import DISFact.Graphs.Model.Rules

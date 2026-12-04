@@ -268,7 +268,8 @@ theorem splitDR_isotropic {r : ℕ} (hr : 1 ≤ r) {f : DRIntegrand r} {A : ℂ 
     refine ⟨?_, ?_⟩
     · rw [hs]; exact (integrableOn_compl_ball_fun_norm hr hIci).const_mul (A s)
     · rw [pieceIntegral, hs, integral_const_mul, integral_compl_ball_fun_norm hr hR (g s)]
-      rw [← Ioo_union_Ici_eq_Ioi hR, setIntegral_union (Set.disjoint_left.mpr fun t (ht : t ∈ Ioo 0 R) (ht' : t ∈ Ici R) =>
+      rw [← Ioo_union_Ici_eq_Ioi hR, setIntegral_union
+          (Set.disjoint_left.mpr fun t (ht : t ∈ Ioo 0 R) (ht' : t ∈ Ici R) =>
           absurd (mem_Ici.mp ht') (not_le.mpr ht.2)) measurableSet_Ici
         (hI.mono_set Ioo_subset_Ioi_self) (hI.mono_set (Ici_subset_Ioi.mpr hR))] at hV
       have hci : ∫ t in Ici R, (t : ℂ) ^ ((r : ℂ) - 1) * g s t =
@@ -292,5 +293,324 @@ theorem splitDR_isotropic {r : ℕ} (hr : 1 ≤ r) {f : DRIntegrand r} {A : ℂ 
       by simp
     filter_upwards [hf'.filter_mono (codiscreteWithin_mono (subset_univ _)), hmem] with s hs hsl
     exact hcompl R s hR0 hsl hs
+
+/-! ### Codiscrete bookkeeping -/
+
+/-- **[P0.I4a]** Off a discrete set of `s`, `s − r` is not a pole of the radial closed form
+`propagatorClosedFormC (· + a) b`. -/
+theorem eventually_sub_not_mem_propagatorPoles (a b : ℂ) (r : ℕ) :
+    ∀ᶠ s in codiscrete ℂ, s - (r : ℂ) ∉ propagatorPoles a b := by
+  filter_upwards [gamma_ne_zero_codiscrete_shift (a - r) b] with s hs
+  simp only [propagatorPoles, mem_ofPred_eq, not_or]
+  rw [show s - (r : ℂ) + a = s + (a - r) by ring]
+  exact hs
+
+/-- **[P0.I4b]** Off a discrete set of `s`, `s ≠ c`. -/
+theorem eventually_ne_codiscrete (c : ℂ) : ∀ᶠ s in codiscrete ℂ, s ≠ c := by
+  change {c}ᶜ ∈ codiscrete ℂ
+  rw [mem_codiscrete_iff_forall_mem_nhdsNE]
+  intro x
+  by_cases hx : x = c
+  · subst hx; exact self_mem_nhdsWithin
+  · exact nhdsWithin_le_nhds (isOpen_compl_singleton.mem_nhds hx)
+
+/-- **[P0.I4c]** Codiscrete statements are invariant under translation `s = d − c`. -/
+theorem eventually_codiscrete_comp_sub {P : ℂ → Prop} (c : ℂ) (h : ∀ᶠ s in codiscrete ℂ, P s) :
+    ∀ᶠ d in codiscrete ℂ, P (d - c) := by
+  change {d | P (d - c)} ∈ codiscrete ℂ
+  change {s | P s} ∈ codiscrete ℂ at h
+  rw [mem_codiscrete_iff_forall_mem_nhdsNE] at h ⊢
+  intro x
+  have ht : Tendsto (fun d : ℂ => d - c) (𝓝[≠] x) (𝓝[≠] (x - c)) :=
+    tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+      (((continuous_sub_right c).tendsto x).mono_left nhdsWithin_le_nhds)
+      (eventually_nhdsWithin_of_forall fun d (hd : d ≠ x) => by
+        simpa [mem_compl_iff, mem_singleton_iff, sub_left_inj] using hd)
+  exact ht (h (x - c))
+
+/-- **[P0.I4d]** `Γ(r/2) ≠ 0` for `r ≥ 1`. -/
+theorem gamma_half_natCast_ne_zero {r : ℕ} (hr : 1 ≤ r) : Gamma ((r : ℂ) / 2) ≠ 0 :=
+  Gamma_ne_zero_of_re_pos (by
+    simp only [div_ofNat_re, natCast_re]
+    have : (1 : ℝ) ≤ r := by exact_mod_cast hr
+    linarith)
+
+/-- **[P0.I4e]** `π^{s/2} = π^{(s−r)/2} π^{r/2}`. -/
+theorem pi_cpow_split (s : ℂ) (r : ℕ) :
+    (Real.pi : ℂ) ^ (s / 2) = (Real.pi : ℂ) ^ ((s - r) / 2) * (Real.pi : ℂ) ^ ((r : ℂ) / 2) := by
+  rw [← cpow_add _ _ (by exact_mod_cast Real.pi_pos.ne')]
+  congr 1; ring
+
+/-- **[P0.I4f]** `π^{(s−r)/2}` is meromorphic in `s`. -/
+theorem meromorphicOn_pi_cpow (r : ℕ) :
+    MeromorphicOn (fun s : ℂ => (Real.pi : ℂ) ^ ((s - r) / 2)) univ := fun s _ =>
+  (analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr Real.pi_pos)).meromorphicAt
+
+/-! ### The radial profiles at fixed `v` -/
+
+/-- **[P0.I4g]** At fixed `v`, the isotropic propagator `(‖v‖² + k_⊥² + μ)^{−b}` is the radial
+profile `k_⊥^0 (k_⊥² + μ_v)^{−b}` with `μ_v = ‖v‖² + μ`. -/
+theorem propagatorIntegrandC_eqOn (r : ℕ) (μ b : ℂ) (v : EuclideanSpace ℝ (Fin r)) :
+    EqOn (propagatorRadialC 0 b (((‖v‖ ^ 2 : ℝ) : ℂ) + μ)) (propagatorIntegrandC r 0 μ b v)
+      (Ioi 0) := by
+  intro ρ _
+  simp only [propagatorRadialC, propagatorIntegrandC, add_zero, cpow_zero, one_mul]
+  push_cast; ring_nf
+
+/-- **[P0.I4h]** The isotropic propagator profile is radially admissible at every `v`. -/
+theorem nonempty_radialAdmissible_propagatorIntegrandC (r : ℕ) {μ : ℂ} (hμ : μ ∈ slitPlane)
+    (b : ℂ) (v : EuclideanSpace ℝ (Fin r)) :
+    Nonempty (RadialAdmissible (propagatorIntegrandC r 0 μ b v)) :=
+  ⟨(propagatorAdmissibleC 0 b (ofReal_add_mem_slitPlane hμ (sq_nonneg ‖v‖))).congr
+    (propagatorIntegrandC_eqOn r μ b v)⟩
+
+/-- **[P0.I4i]** The radial continuation commutes with a constant factor. -/
+theorem radialDRAny_const_mul {f : ℝ → ℂ} (hf : Nonempty (RadialAdmissible f)) (c s : ℂ) :
+    radialDRAny (fun ρ => c * f ρ) s = c * radialDRAny f s := by
+  have h := radialDRAny_add_smul hf nonempty_radialAdmissible_zero c s
+  simp only [add_zero, radialDRAny_zero] at h
+  exact h
+
+/-- **[P0.I4j] Transverse continuation of the isotropic propagator:** the `(s − r)`-dimensional
+tadpole with mass `‖v‖² + μ`. -/
+theorem transverseDR_propagatorIntegrandC {r : ℕ} {μ : ℂ} (hμ : μ ∈ slitPlane) (b : ℂ) {s : ℂ}
+    (hs : s - (r : ℂ) ∉ propagatorPoles 0 b) (v : EuclideanSpace ℝ (Fin r)) :
+    transverseDR s r (propagatorIntegrandC r 0 μ b) v =
+      tadpoleC (s - r) b (((‖v‖ ^ 2 : ℝ) : ℂ) + μ) := by
+  have hμv := ofReal_add_mem_slitPlane hμ (sq_nonneg ‖v‖)
+  rw [transverseDR, ← radialDRAny_congr (propagatorIntegrandC_eqOn r μ b v),
+    radialDRAny_eq (propagatorAdmissibleC 0 b hμv), radialDR_propagatorC 0 b hμv one_pos hs,
+    sphereArea_mul_propagatorClosedFormC hs]
+
+/-! ### The massive tadpole at `r ≥ 1` -/
+
+/-- **[P0.I4k]** Algebra: `A(s) Ω_r · closed form = tadpoleC s b μ` (dimension consistency). -/
+theorem tadpole_parallel_alg {r : ℕ} (hr : 1 ≤ r) (b μ s : ℂ)
+    (hc : Gamma (b - (s - r) / 2) ≠ 0) :
+    (Real.pi : ℂ) ^ ((s - r) / 2) * Gamma (b - (s - r) / 2) / Gamma b *
+        (sphereArea r * propagatorClosedFormC ((r + 2 * 0 : ℕ) : ℂ) (b - (s - r) / 2) μ) =
+      tadpoleC s b μ := by
+  have hr2 := gamma_half_natCast_ne_zero hr
+  simp only [sphereArea, propagatorClosedFormC, tadpoleC]
+  push_cast
+  rw [pi_cpow_split s r, show (r + 0 : ℂ) / 2 - (b - (s - r) / 2) = s / 2 - b by ring,
+    show b - (s - r) / 2 - (r + 0 : ℂ) / 2 = b - s / 2 by ring, add_zero]
+  generalize Gamma (b - (s - r) / 2) = G at *
+  field_simp
+
+/-- **[P0.I4] Complex-mass tadpole at `r ≥ 1` parallel dimensions.** For `μ` in the slit plane,
+`(‖v‖² + k_⊥² + μ)^{−b}` has a stable radius, and off a discrete set of `s` its regulated value
+is the `s`-dimensional tadpole `π^{s/2} Γ(b − s/2)/Γ(b) μ^{s/2−b}`: the same as at `r = 0`
+([P0.E1.11]), so the split into `r` explicit and `s − r` continued dimensions does not change the
+value. -/
+theorem tadpoleC_parallel {r : ℕ} (hr : 1 ≤ r) (b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) :
+    StableRadius r (propagatorIntegrandC r 0 μ b) 1 ∧
+      (fun s => radialDimReg.integral s r (propagatorIntegrandC r 0 μ b)) =ᶠ[codiscrete ℂ]
+        fun s => tadpoleC s b μ := by
+  set A : ℂ → ℂ := fun s => (Real.pi : ℂ) ^ ((s - r) / 2) * Gamma (b - (s - r) / 2) / Gamma b
+  have hA : MeromorphicOn A univ := fun s hs =>
+    ((meromorphicOn_pi_cpow r s hs).mul
+      ((Meromorphic.Gamma _).comp_analyticAt (by fun_prop))).div (MeromorphicAt.const _ s)
+  have hf : ∀ᶠ s in codiscrete ℂ, ∀ v, transverseDR s r (propagatorIntegrandC r 0 μ b) v =
+      A s * ((‖v‖ : ℂ) ^ (2 * 0) * ((‖v‖ : ℂ) ^ 2 + μ) ^ (-(b - (s - r) / 2))) := by
+    filter_upwards [eventually_sub_not_mem_propagatorPoles 0 b r] with s hs v
+    rw [transverseDR_propagatorIntegrandC hμ b hs v, tadpoleC,
+      show (s - r) / 2 - b = -(b - (s - r) / 2) by ring]
+    simp only [A]
+    push_cast; ring
+  obtain ⟨hst, heq⟩ := splitDR_isotropic hr hA hμ 0 b hf
+  refine ⟨hst, ?_⟩
+  filter_upwards [heq, gamma_ne_zero_codiscrete_shift (-r) b] with s hs hg
+  change splitDR r _ s = _
+  rw [hs]
+  refine tadpole_parallel_alg hr b μ s ?_
+  rw [show b - (s - r) / 2 = b - (s + -r) / 2 by ring]
+  exact hg.2
+
+/-! ### Moments of the tadpole: `‖v‖²` and `k_⊥²` -/
+
+/-- **[P0.I5a] Parallel moment** `‖v‖² (‖v‖² + k_⊥² + μ)^{−b}`. -/
+noncomputable def parallelMomentC (r : ℕ) (μ b : ℂ) : DRIntegrand r :=
+  fun v ρ => ((‖v‖ ^ 2 : ℝ) : ℂ) * propagatorIntegrandC r 0 μ b v ρ
+
+/-- **[P0.I5b] Transverse moment** `k_⊥² (‖v‖² + k_⊥² + μ)^{−b}`. -/
+noncomputable def transverseMomentC (r : ℕ) (μ b : ℂ) : DRIntegrand r :=
+  fun v ρ => ((ρ ^ 2 : ℝ) : ℂ) * propagatorIntegrandC r 0 μ b v ρ
+
+/-- **[P0.I5c]** The common factor of the moments,
+`K(s) = π^{s/2} Γ(b − 1 − s/2) μ^{s/2+1−b}/Γ(b)`. -/
+noncomputable def momentK (s b μ : ℂ) : ℂ :=
+  (Real.pi : ℂ) ^ (s / 2) * Gamma (b - 1 - s / 2) * μ ^ (s / 2 + 1 - b) / Gamma b
+
+/-- **[P0.I5d]** Algebra for the parallel moment. -/
+theorem parallelMoment_alg {r : ℕ} (hr : 1 ≤ r) (b μ s : ℂ) (hc : Gamma (b - (s - r) / 2) ≠ 0) :
+    (Real.pi : ℂ) ^ ((s - r) / 2) * Gamma (b - (s - r) / 2) / Gamma b *
+        (sphereArea r * propagatorClosedFormC ((r + 2 * 1 : ℕ) : ℂ) (b - (s - r) / 2) μ) =
+      (r / 2) * momentK s b μ := by
+  have hr2 := gamma_half_natCast_ne_zero hr
+  have hr0 : (r : ℂ) / 2 ≠ 0 :=
+    div_ne_zero (by exact_mod_cast (show r ≠ 0 by omega)) two_ne_zero
+  simp only [sphereArea, propagatorClosedFormC, momentK]
+  push_cast
+  rw [pi_cpow_split s r, show ((r : ℂ) + 2) / 2 - (b - (s - r) / 2) = s / 2 + 1 - b by ring,
+    show b - (s - r) / 2 - ((r : ℂ) + 2) / 2 = b - 1 - s / 2 by ring,
+    show ((r : ℂ) + 2) / 2 = (r : ℂ) / 2 + 1 by ring, Gamma_add_one _ hr0]
+  generalize Gamma (b - (s - r) / 2) = G at *
+  generalize Gamma ((r : ℂ) / 2) = G' at *
+  field_simp
+
+/-- **[P0.I5e]** Algebra for the transverse moment. -/
+theorem transverseMoment_alg {r : ℕ} (hr : 1 ≤ r) (b μ s : ℂ)
+    (hc : Gamma (b - 1 - (s - r) / 2) ≠ 0) (hz : Gamma ((s - r) / 2) ≠ 0) :
+    sphereArea (s - r) * Gamma ((s - r + 2) / 2) * Gamma (b - (s - r + 2) / 2) / (2 * Gamma b) *
+        (sphereArea r * propagatorClosedFormC ((r + 2 * 0 : ℕ) : ℂ) (b - 1 - (s - r) / 2) μ) =
+      ((s - r) / 2) * momentK s b μ := by
+  have hr2 := gamma_half_natCast_ne_zero hr
+  have hz0 : (s - r) / 2 ≠ 0 := by
+    intro h; rw [h, Gamma_zero] at hz; exact hz rfl
+  simp only [sphereArea, propagatorClosedFormC, momentK]
+  push_cast
+  rw [pi_cpow_split s r, show ((r : ℂ) + 0) / 2 - (b - 1 - (s - r) / 2) = s / 2 + 1 - b by ring,
+    show b - 1 - (s - r) / 2 - ((r : ℂ) + 0) / 2 = b - 1 - s / 2 by ring,
+    show (s - r + 2) / 2 = (s - r) / 2 + 1 by ring, Gamma_add_one _ hz0,
+    show b - ((s - r) / 2 + 1) = b - 1 - (s - r) / 2 by ring, add_zero]
+  generalize Gamma (b - 1 - (s - r) / 2) = G at *
+  generalize Gamma ((s - r) / 2) = G' at *
+  field_simp
+
+/-- **[P0.I5f] Parallel moment at `r ≥ 1`:** off a discrete set of `s`, the regulated
+`∫ dʳv d^{s−r}k_⊥ ‖v‖² (‖v‖² + k_⊥² + μ)^{−b} = (r/2) K(s)`. -/
+theorem parallelMomentC_parallel {r : ℕ} (hr : 1 ≤ r) (b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) :
+    StableRadius r (parallelMomentC r μ b) 1 ∧
+      (fun s => radialDimReg.integral s r (parallelMomentC r μ b)) =ᶠ[codiscrete ℂ]
+        fun s => (r / 2) * momentK s b μ := by
+  set A : ℂ → ℂ := fun s => (Real.pi : ℂ) ^ ((s - r) / 2) * Gamma (b - (s - r) / 2) / Gamma b
+  have hA : MeromorphicOn A univ := fun s hs =>
+    ((meromorphicOn_pi_cpow r s hs).mul
+      ((Meromorphic.Gamma _).comp_analyticAt (by fun_prop))).div (MeromorphicAt.const _ s)
+  have hf : ∀ᶠ s in codiscrete ℂ, ∀ v, transverseDR s r (parallelMomentC r μ b) v =
+      A s * ((‖v‖ : ℂ) ^ (2 * 1) * ((‖v‖ : ℂ) ^ 2 + μ) ^ (-(b - (s - r) / 2))) := by
+    filter_upwards [eventually_sub_not_mem_propagatorPoles 0 b r] with s hs v
+    have e : transverseDR s r (parallelMomentC r μ b) v =
+        ((‖v‖ ^ 2 : ℝ) : ℂ) * transverseDR s r (propagatorIntegrandC r 0 μ b) v := by
+      simp only [transverseDR]
+      rw [show parallelMomentC r μ b v = fun ρ =>
+          ((‖v‖ ^ 2 : ℝ) : ℂ) * propagatorIntegrandC r 0 μ b v ρ from rfl,
+        radialDRAny_const_mul (nonempty_radialAdmissible_propagatorIntegrandC r hμ b v)]
+      ring
+    rw [e, transverseDR_propagatorIntegrandC hμ b hs v, tadpoleC,
+      show (s - r) / 2 - b = -(b - (s - r) / 2) by ring]
+    simp only [A]
+    push_cast; ring
+  obtain ⟨hst, heq⟩ := splitDR_isotropic hr hA hμ 1 b hf
+  refine ⟨hst, ?_⟩
+  filter_upwards [heq, gamma_ne_zero_codiscrete_shift (-r) b] with s hs hg
+  change splitDR r _ s = _
+  rw [hs]
+  refine parallelMoment_alg hr b μ s ?_
+  rw [show b - (s - r) / 2 = b - (s + -r) / 2 by ring]
+  exact hg.2
+
+/-- **[P0.I5g]** At fixed `v`, the transverse moment is the radial profile
+`k_⊥² (k_⊥² + μ_v)^{−b}`. -/
+theorem transverseMomentC_eqOn (r : ℕ) (μ b : ℂ) (v : EuclideanSpace ℝ (Fin r)) :
+    EqOn (propagatorRadialC 2 b (((‖v‖ ^ 2 : ℝ) : ℂ) + μ)) (transverseMomentC r μ b v)
+      (Ioi 0) := by
+  intro ρ _
+  simp only [propagatorRadialC, transverseMomentC, propagatorIntegrandC, add_zero]
+  rw [show (2 : ℂ) = ((2 : ℕ) : ℂ) by norm_num, cpow_natCast]
+  push_cast; ring_nf
+
+/-- **[P0.I5h]** Transverse continuation of the transverse moment. -/
+theorem transverseDR_transverseMomentC {r : ℕ} {μ : ℂ} (hμ : μ ∈ slitPlane) (b : ℂ) {s : ℂ}
+    (hs : s - (r : ℂ) ∉ propagatorPoles 2 b) (v : EuclideanSpace ℝ (Fin r)) :
+    transverseDR s r (transverseMomentC r μ b) v =
+      sphereArea (s - r) * propagatorClosedFormC (s - r + 2) b (((‖v‖ ^ 2 : ℝ) : ℂ) + μ) := by
+  have hμv := ofReal_add_mem_slitPlane hμ (sq_nonneg ‖v‖)
+  rw [transverseDR, ← radialDRAny_congr (transverseMomentC_eqOn r μ b v),
+    radialDRAny_eq (propagatorAdmissibleC 2 b hμv), radialDR_propagatorC 2 b hμv one_pos hs]
+
+/-- **[P0.I5i] Transverse moment at `r ≥ 1`:** off a discrete set of `s`, the regulated
+`∫ dʳv d^{s−r}k_⊥ k_⊥² (‖v‖² + k_⊥² + μ)^{−b} = ((s − r)/2) K(s)`. -/
+theorem transverseMomentC_parallel {r : ℕ} (hr : 1 ≤ r) (b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) :
+    StableRadius r (transverseMomentC r μ b) 1 ∧
+      (fun s => radialDimReg.integral s r (transverseMomentC r μ b)) =ᶠ[codiscrete ℂ]
+        fun s => ((s - r) / 2) * momentK s b μ := by
+  set A : ℂ → ℂ := fun s => sphereArea (s - r) * Gamma ((s - r + 2) / 2) *
+    Gamma (b - (s - r + 2) / 2) / (2 * Gamma b)
+  have hA : MeromorphicOn A univ := fun s _ =>
+    (((((analyticAt_sphereArea _).comp (by fun_prop : AnalyticAt ℂ (fun s : ℂ => s - r) s)
+      ).meromorphicAt.mul ((Meromorphic.Gamma _).comp_analyticAt (by fun_prop))).mul
+        ((Meromorphic.Gamma _).comp_analyticAt (by fun_prop))).div (MeromorphicAt.const _ s))
+  have hf : ∀ᶠ s in codiscrete ℂ, ∀ v, transverseDR s r (transverseMomentC r μ b) v =
+      A s * ((‖v‖ : ℂ) ^ (2 * 0) * ((‖v‖ : ℂ) ^ 2 + μ) ^ (-(b - 1 - (s - r) / 2))) := by
+    filter_upwards [eventually_sub_not_mem_propagatorPoles 2 b r] with s hs v
+    rw [transverseDR_transverseMomentC hμ b hs v, propagatorClosedFormC,
+      show (s - r + 2) / 2 - b = -(b - 1 - (s - r) / 2) by ring]
+    simp only [A]
+    push_cast; ring
+  obtain ⟨hst, heq⟩ := splitDR_isotropic hr hA hμ 0 (b - 1) hf
+  refine ⟨hst, ?_⟩
+  filter_upwards [heq, gamma_ne_zero_codiscrete_shift (-r) (b - 1)] with s hs hg
+  change splitDR r _ s = _
+  rw [hs]
+  refine transverseMoment_alg hr b μ s ?_ ?_
+  · rw [show b - 1 - (s - r) / 2 = b - 1 - (s + -r) / 2 by ring]; exact hg.2
+  · rw [show (s - r) / 2 = (s + -r) / 2 by ring]; exact hg.1
+
+/-- **[P0.I5j] Transverse moment at `r = 0`:** the `s`-dimensional
+`∫ dˢk k² (k² + μ)^{−b} = (s/2) K(s)`, off a discrete set of `s`. This is `T = ⟨l_T²⟩` in the
+`r = 0` scheme. -/
+theorem transverseMomentC_zero (b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) :
+    (fun s => radialDimReg.integral s 0 (transverseMomentC 0 μ b)) =ᶠ[codiscrete ℂ]
+      fun s => (s / 2) * momentK s b μ := by
+  filter_upwards [radialDimReg_zero (transverseMomentC 0 μ b),
+    eventually_sub_not_mem_propagatorPoles 2 b 0, gamma_ne_zero_codiscrete_shift 0 (b - 1)]
+    with s hs hp hg
+  rw [hs]
+  have e := transverseDR_transverseMomentC hμ b hp 0
+  simp only [transverseDR, Nat.cast_zero, sub_zero, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
+    not_false_eq_true, zero_pow, ofReal_zero, zero_add] at e
+  rw [e]
+  have hz : Gamma (s / 2) ≠ 0 := by simpa using hg.1
+  have hz0 : s / 2 ≠ 0 := by intro h; rw [h, Gamma_zero] at hz; exact hz rfl
+  simp only [sphereArea, propagatorClosedFormC, momentK]
+  rw [show (s + 2) / 2 = s / 2 + 1 by ring, Gamma_add_one _ hz0,
+    show b - (s / 2 + 1) = b - 1 - s / 2 by ring]
+  generalize Gamma (s / 2) = G at *
+  field_simp
+
+/-- **[P0.I5] Moment identities.** For `r ≥ 1` explicit parallel dimensions and the tadpole
+denominator `(‖v‖² + k_⊥² + μ)^{−b}` (`μ` in the slit plane), off a discrete set of `s`:
+`⟨‖v‖²⟩_r = (r/s) T` and `⟨k_⊥²⟩_r = ((s − r)/s) T`, where `T = ⟨k²⟩_0` is the full transverse
+moment computed with no parallel dimensions ([P0.I5j]). -/
+theorem moment_identities {r : ℕ} (hr : 1 ≤ r) (b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) :
+    ∀ᶠ s in codiscrete ℂ,
+      radialDimReg.integral s r (parallelMomentC r μ b) =
+          (r / s) * radialDimReg.integral s 0 (transverseMomentC 0 μ b) ∧
+        radialDimReg.integral s r (transverseMomentC r μ b) =
+          ((s - r) / s) * radialDimReg.integral s 0 (transverseMomentC 0 μ b) := by
+  filter_upwards [(parallelMomentC_parallel hr b hμ).2, (transverseMomentC_parallel hr b hμ).2,
+    transverseMomentC_zero b hμ, eventually_ne_codiscrete 0] with s h1 h2 h3 h0
+  rw [h1, h2, h3]
+  constructor <;> field_simp
+
+/-- **[P0.I5k] The `r = 2` moment identities** for the hard-loop scheme
+`D.integral (2 − 2ε) 2` (Q-G9 (b)), with `s = d − 2` transverse dimensions:
+`⟨‖v‖²⟩ = (2/(d − 2)) T` and `⟨ρ²⟩ = ((d − 4)/(d − 2)) T`, off a discrete set of `d`. Euclidean
+signs; the Minkowski moments `v² = −‖v‖²`, `l_ε² = −ρ²`, `l_T² = −k²` all flip sign together,
+so the same identities hold for them. -/
+theorem moment_identities_two (b : ℂ) {μ : ℂ} (hμ : μ ∈ slitPlane) :
+    ∀ᶠ d in codiscrete ℂ,
+      radialDimReg.integral (d - 2) 2 (parallelMomentC 2 μ b) =
+          (2 / (d - 2)) * radialDimReg.integral (d - 2) 0 (transverseMomentC 0 μ b) ∧
+        radialDimReg.integral (d - 2) 2 (transverseMomentC 2 μ b) =
+          ((d - 4) / (d - 2)) * radialDimReg.integral (d - 2) 0 (transverseMomentC 0 μ b) := by
+  filter_upwards [eventually_codiscrete_comp_sub 2 (moment_identities (r := 2) (by norm_num) b hμ)]
+    with d h
+  obtain ⟨h1, h2⟩ := h
+  push_cast at h1 h2
+  refine ⟨h1, ?_⟩
+  rw [h2, show d - 2 - 2 = d - 4 by ring]
 
 end DISFact.DR
