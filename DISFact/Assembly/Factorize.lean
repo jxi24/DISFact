@@ -113,10 +113,66 @@ theorem regionTermValue_eq_ren (ren : MSbarScheme th D) (T : TargetSubgraph th.n
       GE.evalD D (regionTermExprRen ren T Γ i x Q μr μf R) ε := by
   simp [regionTermValue, regionPdfCt, map_sub]
 
+/-- **[P4.d1.d10] PDF-counterterm terms:** graph expressions all of whose terms carry a
+PDF-counterterm replacement ([GE.11c]). -/
+def pdfCtExprs (Γ : CutGraph th.nf) : Submodule ℂ (GE.GraphExpr Γ) :=
+  Finsupp.supported ℂ ℂ {t : GE.Term Γ | t.pdfCt.isSome}
+
+/-- **[P4.d1.5]** The approximator maps PDF-counterterm terms to PDF-counterterm terms: it never
+changes a term's `pdfCt`. -/
+theorem approx_mem_pdfCtExprs (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (R : Region Γ)
+    (x Q : ℝ) {e : GE.GraphExpr Γ} (he : e ∈ pdfCtExprs Γ) :
+    approx T Γ R x Q e ∈ pdfCtExprs Γ := by
+  have hterm : ∀ t : GE.Term Γ, t.pdfCt.isSome → approxTerm R.A t ∈ pdfCtExprs Γ := by
+    intro t ht
+    unfold approxTerm
+    split
+    · exact Finsupp.single_mem_supported ℂ _ (by simpa [addPair, kGluonsExcept, momProj] using ht)
+    · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+        Finsupp.single_mem_supported ℂ _ (by simpa [addPair, kGluonsExcept, momProj] using ht)
+    · exact Finsupp.single_mem_supported ℂ _ (by simpa [kGluonsExcept, momProj] using ht)
+  rw [approx, Finsupp.linearCombination_apply]
+  exact Submodule.finsuppSum_mem _ _ _ _ fun t ht =>
+    Submodule.smul_mem _ _ (hterm t ((Finsupp.mem_supported ℂ e).mp he (Finsupp.mem_support_iff.mpr ht)))
+
+/-- **[P4.d1.6]** The PDF-counterterm map lands in the PDF-counterterm terms. -/
+theorem pdfCtMap_mem_pdfCtExprs (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
+    (μr μf : ℝ) (e : GE.GraphExpr Γ) : pdfCtMap ren Γ R μr μf e ∈ pdfCtExprs Γ := by
+  have hterm : ∀ t : GE.Term Γ, pdfCtTerm ren Γ R.A μr μf t ∈ pdfCtExprs Γ := by
+    intro t
+    unfold pdfCtTerm
+    split
+    · exact Submodule.zero_mem _
+    · exact Submodule.sum_mem _ fun _ _ => Finsupp.single_mem_supported ℂ _ (by simp)
+  rw [pdfCtMap, Finsupp.linearCombination_apply]
+  exact Submodule.finsuppSum_mem _ _ _ _ fun t _ => Submodule.smul_mem _ _ (hterm t)
+
+/-- **[P4.d1.7] The PDF counterterm of a region term is the value of PDF-counterterm terms only:**
+`C_R − C_R^ren` lies in [P4.d1.d10] ([I.5] with [P4.d1.5], [P4.d1.6]). So [P4.d1.2] is a statement
+about the dim-reg evaluation of PDF-counterterm terms alone. -/
+theorem regionTermExpr_sub_ren_mem (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (R : Region Γ) :
+    regionTermExpr th ren.ct T Γ i x Q μr R - regionTermExprRen ren T Γ i x Q μr μf R ∈
+      pdfCtExprs Γ := by
+  have := Subtraction.subtractionTerm_sub_add_mem
+    (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
+    (fun R' => (pdfCtMap ren Γ R' μr μf).toAddMonoidHom) (pdfCtExprs Γ).toAddSubgroup
+    (fun R' e he => approx_mem_pdfCtExprs T Γ R' x Q he)
+    (fun R' e => pdfCtMap_mem_pdfCtExprs ren Γ R' μr μf e) (GE.disExpr th ren.ct T Γ i x Q μr) R
+  have heq : (fun R' => (approx T Γ R' x Q + pdfCtMap ren Γ R' μr μf).toAddMonoidHom) =
+      fun R' => (approx T Γ R' x Q).toAddMonoidHom + (pdfCtMap ren Γ R' μr μf).toAddMonoidHom := by
+    funext R'
+    ext e
+    rfl
+  rw [regionTermExpr, regionTermExprRen, heq]
+  exact this
+
 /-- **[P4.d1.2] (TODO) The PDF counterterms cancel over the regions of a graph** (P4.d1
-docstring; Collins §10.1.4): `∑_R evalD (C_R − C_R^ren) = 0`. Needs the content of [GE.15]
-(the approximator acts as the identity, after evaluation, on the hard part of a counterterm term
-that is already approximated). -/
+docstring; Collins §10.1.4): `∑_R evalD (C_R − C_R^ren) = 0`. Each `C_R − C_R^ren` consists of
+PDF-counterterm terms only ([P4.d1.7]); at one loop (regions `c < H`, `K_H = 0`) the sum is
+`K_c Γ − T_H (K_c Γ)`, so what remains is `evalD (T_H (K_c Γ)) = evalD (K_c Γ)`: the maximal
+approximator acts as the identity, after evaluation, on a PDF-counterterm term whose hard part is
+already approximated. Needs the PDF-counterterm part of [GE.15] (still `0` there, TODO-def). -/
 theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
     ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by

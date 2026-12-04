@@ -41,4 +41,34 @@ theorem map_remainder_eq (T : ι → M →+ M) (Γ : M) (e : M →+ N) :
     e (remainder T Γ) = e Γ - ∑ R, e (subtractionTerm T Γ R) := by
   rw [remainder, map_sub, map_sum]
 
+/-- **[I.5] Region terms with and without an extra approximator part differ inside an invariant
+subgroup:** if every `T R` maps the subgroup `S` into itself and every `K R` maps into `S`, then
+the subtraction terms built with `T` and with `T + K` differ by an element of `S`. Used with `S`
+the PDF-counterterm terms and `K` the renormalization of the collinear factor (Collins (2011)
+§10.1.4; [P4.d1.1]). -/
+theorem subtractionTerm_sub_add_mem (T K : ι → M →+ M) (S : AddSubgroup M)
+    (hT : ∀ R x, x ∈ S → T R x ∈ S) (hK : ∀ R x, K R x ∈ S) (Γ : M) (R : ι) :
+    subtractionTerm T Γ R - subtractionTerm (fun R => T R + K R) Γ R ∈ S := by
+  classical
+  induction R using (wellFounded_lt (α := ι)).induction with
+  | _ R ih =>
+  rw [subtractionTerm_eq T Γ R, subtractionTerm_eq (fun R => T R + K R) Γ R, beforeRegion,
+    beforeRegion]
+  have hd : (∑ R' ∈ univ.filter (· < R), subtractionTerm (fun R => T R + K R) Γ R') -
+      ∑ R' ∈ univ.filter (· < R), subtractionTerm T Γ R' ∈ S := by
+    rw [← Finset.sum_sub_distrib]
+    refine AddSubgroup.sum_mem _ fun R' hR' => ?_
+    have := ih R' (Finset.mem_filter.mp hR').2
+    rw [← neg_sub]
+    exact S.neg_mem this
+  have key : T R (Γ - ∑ R' ∈ univ.filter (· < R), subtractionTerm T Γ R') -
+      (T R + K R) (Γ - ∑ R' ∈ univ.filter (· < R), subtractionTerm (fun R => T R + K R) Γ R') =
+      T R ((∑ R' ∈ univ.filter (· < R), subtractionTerm (fun R => T R + K R) Γ R') -
+        ∑ R' ∈ univ.filter (· < R), subtractionTerm T Γ R') -
+      K R (Γ - ∑ R' ∈ univ.filter (· < R), subtractionTerm (fun R => T R + K R) Γ R') := by
+    simp only [AddMonoidHom.add_apply, map_sub]
+    abel
+  rw [key]
+  exact S.sub_mem (hT R _ hd) (hK R _)
+
 end DISFact.Subtraction
