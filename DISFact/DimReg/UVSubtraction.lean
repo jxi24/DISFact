@@ -42,10 +42,11 @@ noncomputable def uvCompensator (F : ℂ → ℝ → ℂ) : ℂ := deriv (fun ε
 `termEval` subtracts it at `ε = 0` (in the ray form [G.35s.d9]). `termEvalD` does not use it: it
 gives the bare dim-reg value (B21 (b); decision of the project lead, 2026-12-04, on #24), and the
 dim-reg value `DR[s]` of this term at `ε` is a separate quantity, used by R.15's scheme lemma.
-By [G.35s.5], [G.35s.6] and [G.35s.7], its dim-reg value is the MS-bar counterterm up to `O(ε)`, when `ε ↦ A(ε)` is differentiable at `0`.
-Valid for the real-target integrand (`K⁺ > 0`); see `NOTES/report-agent-M-phaseT-vertex.md` §5
-for exact `K⁺ = 0` kinematics. For `r = 0` integrands that depend on `t` only; the
-4-dimensional `termEval` with `k_T ≠ 0` uses the ray version [G.35s.d9]. -/
+By [G.35s.5], [G.35s.6] and [G.35s.7], its dim-reg value is the MS-bar counterterm up to `O(ε)`,
+when `ε ↦ A(ε)` is differentiable at `0`. Valid for the real-target integrand (`K⁺ > 0`); see
+`NOTES/report-agent-M-phaseT-vertex.md` §5 for exact `K⁺ = 0` kinematics. For `r = 0` integrands
+that depend on `t` only; the 4-dimensional `termEval` with `k_T ≠ 0` uses the ray version
+[G.35s.d9]. -/
 noncomputable def uvSubtraction (F : ℂ → ℝ → ℂ) (μ : ℝ) (ε : ℂ) (t : ℝ) : ℂ :=
   uvLead (F ε) + uvLogCoeff (F ε) / ((t : ℂ) + (μ : ℂ) ^ 2) - uvCompensator F * uvBump μ t
 
