@@ -203,8 +203,10 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   kept); `g_s = 4π`, so the value is the coefficient of `(g_s/4π)^{gPower}`; and the d-dimensional
   `F_i` projectors of Q9 inverted at `d = 4`. Proposal: fix all of these against the Born check
   `F₂⁽⁰⁾ = x Σ e_q² f_q` (Agent H's per-topology checks). (GE.14, GE.15, G.34, G.35)
-- **Q-G6 — how `evalD` [GE.15] realizes `d`-dimensional numerators (pending, Agent G,
-  2026-12-03).** `termEval` (`d = 4`) sums explicit `Fin 4` Dirac and Lorentz components. In
+- **Q-G6 — how `evalD` [GE.15] realizes `d`-dimensional numerators. DECIDED (project lead,
+  2026-12-03, PR #14): option (a), CDR at the word level.** Build N's `DiracWord` with symbolic
+  `l_T`, reduce `l̸_T X l̸_T ↦ (l_T²/(d − 2))·sandwich_T(X)` before evaluating in
+  `DiracModelD.rules d`; target-leg indices stay 4D; N owns the reduction lemma. Original question: `termEval` (`d = 4`) sums explicit `Fin 4` Dirac and Lorentz components. In
   `evalD` that is not enough for CDR, which Q-M3 needs and the textbook MS-bar coefficient
   functions assume:
   - loop-internal Lorentz contractions on one fermion line need N's `sandwich`
@@ -227,6 +229,32 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   - **(c) Phase C only:** `evalD` delegates the one-loop topologies to H's closed forms (tests
     only per decision 1B, so this would reverse 1B for evalD).
   (GE.15, G.34, G.36, Q-M3)
+- **Q-G7 — crossed Lorentz contractions in `evalD` [GE.15]. DECIDED (project lead, 2026-12-04,
+  relayed): option (a).** Crossed pairs are un-crossed symbolically in the word layer with
+  `{γ^μ, γ^ν} = 2g^{μν}`, then evaluated as nested `sandwich`es; Agent N owns the reduction.
+  Original question:
+  Word-level CDR (Q-G6 (a)) evaluates a `d`-dimensional contraction as N's `sandwich`
+  `γ^μ X γ_μ` (`DiracModelD.contract d`), which is valid only for **nested** pairs: `contract d`
+  does not commute with left multiplication. In the one-loop DIS cut graphs, the photon pair
+  (contracted with the `F_i` projector across the cut) and the gluon pair sit on the same fermion
+  line. In the real-emission interference graphs (ISR·FSR*) they are **crossed**:
+  `γ^ν … γ^ρ … γ_ν … γ_ρ`. The same holds for the vertex-correction graph with the photon pair. Also,
+  the tree graphs need the `d`-dimensional photon contraction, because at `k = 2` the counterterm
+  graphs are pole × tree, so the tree's `O(ε)` part counts. So `termEvalD` cannot reuse the
+  four-dimensional `termEval`, even for trees. Options:
+  - **(a) Un-cross symbolically (recommended):** extend N's word layer with a reduction that
+    moves one `γ` of a crossed pair across the other pair using `{γ^μ, γ^ν} = 2g^{μν}` until all
+    pairs are nested, then evaluate with `sandwich`. It is a finite rewriting with a correctness
+    lemma for every `DiracTraceRules d`; size about N's CDR file.
+  - **(b) Photon indices in four dimensions:** contract the photon pair with the `F_i` projector
+    in `d = 4` and keep only the loop gluon `d`-dimensional (HV-like for the external photon).
+    Simpler, but a scheme change for `C⁽¹⁾`: the `O(ε)` projector terms times the collinear poles
+    differ from the textbook CDR `C⁽¹⁾`. It would need a conversion lemma.
+  - **(c) A model of `DiracTraceRules d` in which `contract` is a genuine trace contraction**
+    (infinite-dimensional Clifford algebra), so contractions commute with multiplication and
+    crossed pairs need no rewriting. This is the mathematically cleanest option, but a research
+    project.
+  (GE.15, G.34, G.36, Q-G6)
 - **Q-M1 — renormalization of the EM current (B16). DECIDED (lead 2026-12-03): F1**, a
   `ctCurrent f j` vertex kind (preparing for massive quarks and off-shell legs). The
   one-loop Ward identity [W.1] follows once H1 includes the finiteness of the off-shell quark
@@ -327,7 +355,11 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 - **Q-I6 — routing of `q`. OPEN (G).** `approx` projects, in `H`, every loop variable occurring in
   an `A`–`H` line momentum ([RG.11.d3]). This projects every inflow exactly when the routing
   carries no `q` on `A`–`H` lines, i.e. `q` flows only through vertices outside every region's `A`.
-  Asked G for a routing with this property, or a lemma. (`inflowLoops`, `regionScale`)
+  Asked G for a routing with this property, or a lemma. **Status (2026-12-04):** [RG.11.7]
+  `vertexMom_momProj_attach` proves that the projection is exact under `QAvoids A` (G's [GE.6]
+  predicate). G's canonical routing satisfies it for real emission ([GE.23], by `decide`); the
+  general per-region statement (BFS for `q` outside `⋃A(R)`) is still G's.
+  (`inflowLoops`, `regionScale`)
 - **Q-I7 — `k⁻` in the region scale. DECIDED (lead, 2026-12-03): on-shell `k⁻` approved.** Originally a choice by Agent I (G left it to I). [RG.12]
   uses the on-shell value `k_T²/(2k⁺)` ([LF.7]) for every line of `A(R)`, cut or virtual, instead
   of a residue value (which depends on the term). It has the same collinear scaling. (`regionScale`)

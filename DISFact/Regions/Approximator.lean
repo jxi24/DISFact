@@ -147,6 +147,87 @@ theorem approx_single (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ)
     approx T Γ R x Q (Finsupp.single t c) = c • approxTerm R.A t := by
   simp [approx]
 
+/-- **[RG.11.d11] Set the B19 blob mapping of a term** ([GE.12] `blobMap`). -/
+def withBlob {Γ : CutGraph nf} (b : Option (Fin Γ.g.nH)) (t : GE.Term Γ) : GE.Term Γ :=
+  { t with blobMap := b }
+
+/-- **[RG.11.3] The approximator commutes with the B19 blob mapping, term by term** (lead's review
+of PR #11; Agent M's answer on PR #14: the mapping moves only the argument of `T.amp`). The
+approximation of a term never reads or changes `blobMap`. -/
+theorem approxTerm_withBlob {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+    (b : Option (Fin Γ.g.nH)) (t : GE.Term Γ) :
+    approxTerm A (withBlob b t) = Finsupp.mapDomain (withBlob b) (approxTerm A t) := by
+  unfold approxTerm
+  split <;>
+  simp [Finsupp.mapDomain_single, Finsupp.mapDomain_finsetSum, withBlob, momProj,
+    kGluonsExcept, addPair]
+
+/-- **[RG.11.4] The approximator commutes with the B19 blob mapping** on graph expressions. -/
+theorem approx_mapDomain_withBlob (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ)
+    (x Q : ℝ) (b : Option (Fin Γ.g.nH)) (e : GE.GraphExpr Γ) :
+    approx T Γ R x Q (Finsupp.mapDomain (withBlob b) e) =
+      Finsupp.mapDomain (withBlob b) (approx T Γ R x Q e) := by
+  induction e using Finsupp.induction_linear with
+  | zero => simp
+  | add f g hf hg => rw [Finsupp.mapDomain_add, map_add, hf, hg, map_add, Finsupp.mapDomain_add]
+  | single t c =>
+    rw [Finsupp.mapDomain_single, approx_single, approx_single, approxTerm_withBlob,
+      Finsupp.mapDomain_smul]
+
+/-- **[RG.11.5]** The momentum projection leaves the substitutions of the vertices of `A`
+(in particular of the target blob) unchanged. -/
+theorem momProj_vsub_of_mem {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ)
+    {v : Fin Γ.g.nV} (hv : v ∈ A) : (momProj A t).vsub v = t.vsub v := by
+  simp [momProj, hv]
+
+/-- **[RG.11.6]** The hard-part substitution projects the inflow loops and fixes the others. -/
+theorem hardSub_apply {Γ : CutGraph nf} (ρ : GE.MomentumRouting Γ) (A : Finset (Fin Γ.g.nV))
+    (ℓ : GE.FullLoop Γ) (j : Fin Γ.g.loops) :
+    (hardSub ρ A).apply ℓ j = if j ∈ inflowLoops ρ A then LC.collinearProj (ℓ j) else ℓ j := by
+  by_cases hj : j ∈ inflowLoops ρ A <;>
+  simp [GE.MomSub.apply, hardSub, hj, GE.CompScale.apply, GE.CompScale.collinear,
+    LC.collinearProj, apply_ite GE.CompScale.plus, apply_ite GE.CompScale.minus,
+    apply_ite GE.CompScale.perp, ite_mul, ite_smul, Finset.sum_ite_eq]
+
+/-- **[RG.11.7] The approximator projects every inflow exactly** (Q-I6): if the routing carries no
+`q` on the half-edges at vertices of `A` (`QAvoids A`, [GE.6]), then for an `A`–`H` attachment `h`
+whose `H` vertex has the identity substitution, the momentum seen by that vertex factor after the
+momentum projection is the collinear projection `(k⁺, 0, 0_T)` [F1.14] of the exact one. -/
+theorem vertexMom_momProj_attach {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ)
+    (hq : t.route.QAvoids A) {h : Fin Γ.g.nH} (hh : h ∈ hardAttach Γ A)
+    (hid : t.vsub (Γ.g.vtx h) = GE.MomSub.id Γ) (ℓ : GE.FullLoop Γ) :
+    (momProj A t).vertexMom h ℓ = LC.collinearProj (t.vertexMom h ℓ) := by
+  have hmem := (Finset.mem_filter.mp hh).2
+  have hq0 : t.route.qCoeff h = 0 := by
+    have h1 := hq (Γ.g.pair h) hmem.2
+    rw [t.route.pair_q] at h1
+    exact neg_eq_zero.mp h1
+  have hin : ∀ j, t.route.loopCoeff h j ≠ 0 → j ∈ inflowLoops t.route A := fun j hj =>
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, h, hh, hj⟩
+  have hidapp : (GE.MomSub.id Γ).apply ℓ = ℓ := by
+    funext j
+    simp [GE.MomSub.apply, GE.MomSub.id, GE.CompScale.apply, apply_ite GE.CompScale.plus,
+      apply_ite GE.CompScale.minus, apply_ite GE.CompScale.perp, ite_mul, ite_smul,
+      Finset.sum_ite_eq]
+  have hzero : ∀ (f : Fin Γ.g.loops → ℝ),
+      ∑ j, (t.route.loopCoeff h j : ℝ) * (if j ∈ inflowLoops t.route A then 0 else f j) = 0 := by
+    intro f
+    refine Finset.sum_eq_zero fun j _ => ?_
+    by_cases hc : t.route.loopCoeff h j = 0
+    · simp [hc]
+    · simp [hin j hc]
+  have hzeroT : ∑ j, ((t.route.loopCoeff h j : ℝ) •
+      (if j ∈ inflowLoops t.route A then (0 : EuclideanSpace ℝ (Fin 2)) else (ℓ j).perp)) = 0 := by
+    refine Finset.sum_eq_zero fun j _ => ?_
+    by_cases hc : t.route.loopCoeff h j = 0
+    · simp [hc]
+    · simp [hin j hc]
+  simp only [GE.Term.vertexMom, momProj, if_neg hmem.1, GE.MomSub.apply_comp, hid, hidapp]
+  simp only [GE.lineMomentum, GE.lcAdd, GE.zlin, GE.lcZsmul, hq0, hardSub_apply,
+    LC.collinearProj, apply_ite LC.plus, apply_ite LC.minus, apply_ite LC.perp, ite_self,
+    Int.cast_zero, zero_mul, zero_smul, add_zero]
+  rw [hzero, hzeroT]
+
 /-- **[RG.12.d1] Light-front momentum of a line** of a cut graph with routing `ρ`, at light-front
 loop variables `ℓ`: `(k⁺, k_T)` of the line ([GE.8]; these do not depend on the minus components),
 with `k⁻` the on-shell value `k_T²/(2k⁺)` ([LF.7]). `q` is set to `0`: the lines used in [RG.12]

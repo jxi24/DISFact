@@ -20,6 +20,7 @@ namespace DISFact
 namespace Model.SM
 
 open Complex
+open scoped Matrix
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
@@ -46,7 +47,8 @@ theorem qqaUp_coupling (G ee : ℝ) : GC_2 G ee = I * ee * (2 / 3 : ℝ) := by
 theorem qqa_color (a : Fin 3 → Adj) : qqaDown_color a = 1 ∧ qqaUp_color a = 1 := ⟨rfl, rfl⟩
 
 /-- **[N.K3] Three-gluon vertex** (Q4: `−g_s f^{abc}` times the UFO tensor `VVV1`), in the
-standard form `g^{μν}(p₁ − p₂)^ρ + g^{νρ}(p₂ − p₃)^μ + g^{ρμ}(p₃ − p₁)^ν`, all momenta incoming. -/
+standard form `g^{μν}(p₁ − p₂)^ρ + g^{νρ}(p₂ − p₃)^μ + g^{ρμ}(p₃ − p₁)^ν`, all momenta outgoing
+(Q-UFO). -/
 theorem ggg_eq (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (a : Fin 3 → Adj) (x p : Fin 3 → V) :
     ggg g G ee a x p = -(G : ℂ) * SU3.su3.structConst (a 0) (a 1) (a 2) *
       (g (x 0) (x 1) * g (x 2) (p 0 - p 1) + g (x 1) (x 2) * g (x 0) (p 1 - p 2) +
@@ -73,7 +75,7 @@ theorem gggg_eq (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (a : Fin 4 → Adj)
   ring
 
 /-- **[N.K5] Ghost–gluon vertex** (Q4: `−g_s f^{abc}` · UUV1 = `−g_s f^{abc}(p₂ + p₃)^μ`, particles
-(ghost, antighost, gluon), momenta incoming): with momentum conservation it is
+(ghost, antighost, gluon), momenta outgoing, Q-UFO): with momentum conservation it is
 `g_s f^{abc} p₁^μ`. -/
 theorem ghost_eq_of_conservation (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (a : Fin 3 → Adj)
     (x p : Fin 3 → V) (hp : p 0 + p 1 + p 2 = 0) :
@@ -135,6 +137,46 @@ theorem ct_eval {d : ℂ} {A : Type*} [Ring A] [Algebra ℂ A] (D : DiracTraceRu
       (ctCurrent false ee Q δ₁ x).toWord.eval D = (-(I * ee * Q) * δ₁) • D.γ x := by
   refine ⟨rfl, ?_, rfl, ?_⟩ <;>
     simp [ctQuark, ctCurrent, Chain.LineElem.toWord, Chain.sideConj, conj_I, conj_ofReal]
+
+/-- **[N.K11] Colour invariance of the quark–gluon vertex** (Q-H3-colour): for unitary `U`,
+`U · qqg_color · U† = Σ_c R(U)_{c a} T^c`, with the gluon label `a = a 2`. The outgoing quark
+(row, slot `.quark f`) is in **3**, the outgoing antiquark (column, `.antiquark f`) in **3̄**, the
+gluon in the adjoint ([F2.14]). -/
+theorem qqg_color_invariant {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1) (a : Fin 3 → Adj) :
+    U * qqg_color a * Uᴴ = ∑ c, SU3.su3.adj U c (a 2) • SU3.su3.t c :=
+  SU3.su3.conj_gen (by norm_num) hU (a 2)
+
+/-- **[N.K11] Colour invariance of the three-gluon vertex**: all three gluon labels in the
+adjoint ([F2.15]). -/
+theorem ggg_invariant {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1)
+    (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (a' b' c' : Adj) (x p : Fin 3 → V) :
+    ∑ a, ∑ b, ∑ c, SU3.su3.adj U a a' * SU3.su3.adj U b b' * SU3.su3.adj U c c' *
+      ggg g G ee ![a, b, c] x p = ggg g G ee ![a', b', c'] x p := by
+  have h := SU3.su3.structConst_invariant (by norm_num) hU a' b' c'
+  simp only [ggg, V_36, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons] at h ⊢
+  rw [← h, Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [Finset.mul_sum, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun c _ => by ring
+
+/-- **[N.K11] Colour invariance of the ghost–gluon vertex**: ghost, antighost and gluon labels
+in the adjoint ([F2.15]). -/
+theorem ghost_invariant {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U * Uᴴ = 1)
+    (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (a' b' c' : Adj) (x p : Fin 3 → V) :
+    ∑ a, ∑ b, ∑ c, SU3.su3.adj U a a' * SU3.su3.adj U b b' * SU3.su3.adj U c c' *
+      ghost g G ee ![a, b, c] x p = ghost g G ee ![a', b', c'] x p := by
+  have h := SU3.su3.structConst_invariant (by norm_num) hU a' b' c'
+  simp only [ghost, V_35, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.tail_cons] at h ⊢
+  rw [← h, Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [Finset.mul_sum, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun c _ => by ring
 
 end Model.SM
 

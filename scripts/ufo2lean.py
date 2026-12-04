@@ -21,7 +21,7 @@ What it does
 * Emits a Lean file with:
   - the couplings `GC_n` as functions of the real parameters `G` (g_s) and `ee` (e);
   - the Lorentz structures as functions of the Lorentz slots `x : Fin n → V` (an index contracted
-    with the vector `x i`) and the incoming momenta `p : Fin n → V`, through a metric
+    with the vector `x i`) and the outgoing momenta `p : Fin n → V`, through a metric
     `g : LinearMap.BilinForm ℂ V`; the fermion structure `Gamma(μ,2,1)` becomes a
     `Chain.DiracWord` (`slash (x μ)`);
   - the colour structures with the explicit SU(3) generators `SU3.su3` (`T`, `f`, `Identity`);
@@ -426,7 +426,9 @@ def emit(ufo: pathlib.Path, source: str) -> str:
     w("")
     w("Tree-level QCD and photon vertices for massless quarks (`NOTES/questions.md` Q4), generated")
     w("from the UFO named in the header. Conventions of the UFO format:")
-    w("* all momenta `p i` are incoming; `x i` is the Lorentz slot of particle `i` (its index")
+    w("* all particles and all momenta `p i` are **outgoing** (UFO standard; verified by the")
+    w("  tree-level Ward identity for `q q̄ → g g`, `scripts/oracle/ward_from_lean.py`, decision")
+    w("  Q-UFO); `x i` is the Lorentz slot of particle `i` (its index")
     w("  contracted with the vector `x i`); `a i` is the adjoint colour label of particle `i`;")
     w("* a vertex is `∑ coupling · colour · Lorentz` over its UFO coupling entries;")
     w("* the fermion structure `Gamma(μ,2,1)` is the Dirac word `x̸_μ` along the quark line; the")

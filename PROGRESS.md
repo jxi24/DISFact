@@ -56,6 +56,12 @@ expected).
 | RG.11.d8 | `DISFact.approxTerm` | `DISFact/Regions/Approximator.lean` | def | def | Approximation of one term |
 | RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | def | Approximator |
 | RG.11.2 | `DISFact.approx_single` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d11 | `DISFact.withBlob` | `DISFact/Regions/Approximator.lean` | def | def | Set the B19 blob mapping of a term |
+| RG.11.3 | `DISFact.approxTerm_withBlob` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator commutes with the B19 blob mapping, term by term |
+| RG.11.4 | `DISFact.approx_mapDomain_withBlob` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator commutes with the B19 blob mapping |
+| RG.11.5 | `DISFact.momProj_vsub_of_mem` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.6 | `DISFact.hardSub_apply` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.7 | `DISFact.vertexMom_momProj_attach` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator projects every inflow exactly |
 | RG.12.d1 | `DISFact.lineLF` | `DISFact/Regions/Approximator.lean` | def | def | Light-front momentum of a line |
 | RG.12.d2 | `DISFact.scaleLines` | `DISFact/Regions/Approximator.lean` | def | def | Lines measured by the region scale |
 | RG.12 | `DISFact.regionScale` | `DISFact/Regions/Approximator.lean` | def | def | Region scale |
@@ -541,6 +547,14 @@ expected).
 | F2.6 | `DISFact.SUNGenerators.comm_eq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Commutator |
 | F2.6a | `DISFact.SUNGenerators.structConst_cyclic` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
 | F2.6b | `DISFact.SUNGenerators.structConst_swap` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.13 | `DISFact.SUNGenerators.adj` | `DISFact/Foundations/ColorSU3.lean` | def | def | Adjoint representation |
+| F2.14 | `DISFact.SUNGenerators.conj_gen` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Quark–gluon vertex is invariant |
+| F2.15.aux | `DISFact.SUNGenerators.fTri` | `DISFact/Foundations/ColorSU3.lean` | def | def |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_right` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_mid` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_left` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_conj` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15 | `DISFact.SUNGenerators.structConst_invariant` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | The structure constants are an invariant tensor |
 | F2.1 | `DISFact.SU3.gellMann` | `DISFact/Foundations/ColorSU3.lean` | def | def | The Gell-Mann matrices |
 | F2.2 | `DISFact.SU3.T` | `DISFact/Foundations/ColorSU3.lean` | def | def | The SU(3) generators |
 | F2.2.aux | `DISFact.SU3.sqrt3_sq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
@@ -640,6 +654,49 @@ expected).
 | LF.18d | `DISFact.LF.log_ofReal_sub_eq` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
 | LF.16 | `DISFact.LF.tendsto_log_sub_log` | `DISFact/Foundations/Residue.lean` | theorem | proved | The symmetric integral of a single pole |
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
+| N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
+| N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D2 | `DISFact.Chain.Ctx.split` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D2 | `DISFact.Chain.Ctx.lr` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D3 | `DISFact.Chain.swLin` | `DISFact/Graphs/CDR.lean` | def | def | The sandwich as a linear map |
+| N.D3 | `DISFact.Chain.eval_sandwich_eq` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin` | `DISFact/Graphs/CDR.lean` | def | def | A context as a linear map |
+| N.D3 | `DISFact.Chain.Ctx.eval_apply` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin_of_split` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin_lr` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D1 | `DISFact.Chain.LWord` | `DISFact/Graphs/CDR.lean` | inductive | def | Dirac word with a symbolic `l̸_T` |
+| N.D1 | `DISFact.Chain.LWord.subst` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D4 | `DISFact.Chain.LPoly` | `DISFact/Graphs/CDR.lean` | structure | def | Expansion in powers of `l̸_T` |
+| N.D4 | `DISFact.Chain.LPoly.zeroW` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D4 | `DISFact.Chain.LPoly.mul` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D5 | `DISFact.Chain.LWord.toPoly` | `DISFact/Graphs/CDR.lean` | def | def | The expansion of a word in powers of `l̸_T` |
+| N.D4 | `DISFact.Chain.LPoly.evalv` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D6.aux | `DISFact.Chain.sum_map_lin` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_smul'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_mul_left'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_mul_right'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_add'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_flatMap` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_mul_sum` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6 | `DISFact.Chain.LWord.evalv_toPoly` | `DISFact/Graphs/CDR.lean` | theorem | proved | The expansion is exact |
+| N.D7 | `DISFact.Chain.sandwichT` | `DISFact/Graphs/CDR.lean` | def | def | Transverse sandwich |
+| N.D9 | `DISFact.Chain.cdrCoeff` | `DISFact/Graphs/CDR.lean` | def | def | CDR coefficient |
+| N.D9.aux | `DISFact.Chain.wsum` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D9 | `DISFact.Chain.LPoly.cdr` | `DISFact/Graphs/CDR.lean` | def | def | The CDR-reduced word |
+| N.D9 | `DISFact.Chain.LWord.cdr` | `DISFact/Graphs/CDR.lean` | def | def | CDR reduction of a word |
+| N.D9a | `DISFact.Chain.LPoly.cdrSplit` | `DISFact/Graphs/CDR.lean` | def | def | The CDR-reduced word as a polynomial in `l_T²` |
+| N.D9 | `DISFact.Chain.eval_wsum` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D9 | `DISFact.Chain.eval_cdr` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D9b | `DISFact.Chain.eval_cdrSplit` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D8a | `DISFact.Chain.eval_sandwichT_one` | `DISFact/Graphs/CDR.lean` | theorem | proved | The transverse space has dimension `d − 2` |
+| N.D8b | `DISFact.Chain.eval_sandwichT_slash` | `DISFact/Graphs/CDR.lean` | theorem | proved | A transverse vector |
+| N.D10.aux | `DISFact.Chain.FourD.nP` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.nM` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.e1` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.e2` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.g_nP_nM` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D10.aux | `DISFact.Chain.FourD.eval_sandwichT` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D10 | `DISFact.Chain.FourD.cdr_eq_average` | `DISFact/Graphs/CDR.lean` | theorem | proved | CDR is the angular average at `d = 4`, for every real `l_T` |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
@@ -840,6 +897,9 @@ expected).
 | N.K9 | `DISFact.Model.SM.gluonPropNum_feynman` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Feynman gauge |
 | N.K9 | `DISFact.Model.SM.gluonPropNum_left` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
 | N.K10 | `DISFact.Model.SM.ct_eval` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Counterterm vertices |
+| N.K11 | `DISFact.Model.SM.qqg_color_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the quark–gluon vertex |
+| N.K11 | `DISFact.Model.SM.ggg_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the three-gluon vertex |
+| N.K11 | `DISFact.Model.SM.ghost_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the ghost–gluon vertex |
 | G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
 | G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |
@@ -998,12 +1058,6 @@ expected).
 | P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | proved | One-gluon eikonal (Ward) identity, propagator form |
 | P1a.2 | `DISFact.DiracTraceRules.ward_one_gluon_onShell` | `DISFact/Ward/Eikonal.lean` | theorem | proved | Eikonal limit on an on-shell line |
 | P1b | `DISFact.DiracTraceRules.ward_two_gluons_onShell` | `DISFact/Ward/WardIdentity.lean` | theorem | proved | Two longitudinal gluons on an on-shell line, abelian form |
-| LF.19 | `DISFact.LF.lfPole` | `DISFact/Graphs/LightFrontLoop.lean` | def | def | Light-front pole |
-| LF.19a | `DISFact.LF.lfPole_im` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
-| LF.19b | `DISFact.LF.lfPole_im_pos_iff` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
-| LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
-| LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
-| LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
 | LF.22 | `DISFact.LF.rectDetour` | `DISFact/Foundations/Contour.lean` | def | def | Rectangle detour integral |
 | LF.22a | `DISFact.LF.tendsto_intervalIntegral_div_sub` | `DISFact/Foundations/Contour.lean` | theorem | proved | Dominated convergence for a shifted denominator |
 | LF.23 | `DISFact.LF.integral_eq_rectDetour` | `DISFact/Foundations/Contour.lean` | theorem | proved | Cauchy's theorem for the detour at fixed `η > 0` |
@@ -1024,6 +1078,30 @@ expected).
 | GE.3b | `DISFact.GE.dot_photonMom_self` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.5 | `DISFact.GE.photonCharge` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon charge of a vertex |
 | GE.6 | `DISFact.GE.MomentumRouting` | `DISFact/Graphs/GraphExpr.lean` | structure | def | Momentum routing |
+| GE.7a | `DISFact.GE.Canon.bfsStep` | `DISFact/Graphs/GraphExpr.lean` | def | def | One breadth-first-search sweep |
+| GE.7a'' | `DISFact.GE.Canon.isCut` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut half-edge |
+| GE.7a' | `DISFact.GE.Canon.isRoot` | `DISFact/Graphs/GraphExpr.lean` | def | def | Root of the spanning tree |
+| GE.7b | `DISFact.GE.Canon.bfsFrom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Breadth-first search |
+| GE.7b' | `DISFact.GE.Canon.rootInit` | `DISFact/Graphs/GraphExpr.lean` | def | def | The root alone |
+| GE.7b'' | `DISFact.GE.Canon.bfs` | `DISFact/Graphs/GraphExpr.lean` | def | def | The spanning-tree search |
+| GE.7c | `DISFact.GE.Canon.up` | `DISFact/Graphs/GraphExpr.lean` | def | def | Up half-edge |
+| GE.7c' | `DISFact.GE.Canon.qUp` | `DISFact/Graphs/GraphExpr.lean` | def | def | Shortest-path search for `q` |
+| GE.7c'' | `DISFact.GE.Canon.qPathAux` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
+| GE.7c''' | `DISFact.GE.Canon.qPath` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
+| GE.7d | `DISFact.GE.Canon.isTree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7e | `DISFact.GE.Canon.chords` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chords |
+| GE.7f | `DISFact.GE.Canon.parent` | `DISFact/Graphs/GraphExpr.lean` | def | def | Parent |
+| GE.7g | `DISFact.GE.Canon.path` | `DISFact/Graphs/GraphExpr.lean` | def | def | Path to the root |
+| GE.7h | `DISFact.GE.Canon.inSubtree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7i | `DISFact.GE.Canon.chordCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chord coefficients |
+| GE.7j | `DISFact.GE.Canon.subLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Subtree flows |
+| GE.7l | `DISFact.GE.Canon.loopCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate loop coefficients |
+| GE.7m | `DISFact.GE.Canon.qCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate `q` coefficients |
+| GE.7n | `DISFact.GE.Canon.coord` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate coordinates |
+| GE.7o | `DISFact.GE.Canon.Checks` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing conditions |
+| GE.7p | `DISFact.GE.canonicalRouting` | `DISFact/Graphs/GraphExpr.lean` | def | def | Canonical routing |
+| GE.7q | `DISFact.GE.canonicalRouting_isSome` | `DISFact/Graphs/GraphExpr.lean` | theorem | sorry | (TODO) Existence of the canonical routing |
+| GE.7r | `DISFact.GE.MomentumRouting.QAvoids` | `DISFact/Graphs/GraphExpr.lean` | def | def | `q` avoids a vertex set |
 | GE.7 | `DISFact.GE.routing` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing used by the graph values |
 | GE.8 | `DISFact.GE.lineMomentum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line momentum |
 | GE.8a | `DISFact.GE.lineMomentum_coord` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
@@ -1038,53 +1116,22 @@ expected).
 | GE.11a | `DISFact.GE.Kin` | `DISFact/Graphs/GraphExpr.lean` | structure | def | Kinematic data of a graph value |
 | GE.11b | `DISFact.GE.Kin.q` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.11c | `DISFact.GE.PdfCt` | `DISFact/Graphs/GraphExpr.lean` | structure | def | MS-bar PDF-counterterm replacement |
+| GE.11d | `DISFact.GE.PairProj` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Collinear pair projection |
+| GE.11e | `DISFact.GE.UVKind` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Kind of a one-loop UV-divergent subgraph |
+| GE.11f | `DISFact.GE.UVSub` | `DISFact/Graphs/GraphExpr.lean` | structure | def | An option (iii) UV subtraction |
 | GE.12 | `DISFact.GE.Term` | `DISFact/Graphs/GraphExpr.lean` | structure | def | A factorized term |
 | GE.12a | `DISFact.GE.Term.base` | `DISFact/Graphs/GraphExpr.lean` | def | def | The unmodified term |
 | GE.12b | `DISFact.GE.Term.vertexMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum seen by the vertex factor |
 | GE.12c | `DISFact.GE.Term.propMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum of the propagator |
 | GE.13 | `DISFact.GE.GraphExpr` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Graph expressions |
-| GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Four-dimensional evaluation of one term |
-| GE.15 | `DISFact.GE.termEvalD` | `DISFact/Graphs/GraphExpr.lean` | def | TODO-def | TODO-def. Dim-reg evaluation of one term |
-| GE.16 | `DISFact.GE.eval` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional evaluation |
-| GE.17 | `DISFact.GE.evalD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg evaluation |
-| GE.17a | `DISFact.GE.eval_single` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
-| GE.17b | `DISFact.GE.evalD_single` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
-| GE.18 | `DISFact.GE.disKin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Kinematic data of a DIS graph value |
-| GE.19 | `DISFact.GE.disExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a DIS cut graph |
-| GE.20 | `DISFact.GE.pdfExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a PDF cut graph |
-| GE.7a | `DISFact.GE.Canon.bfsStep` | `DISFact/Graphs/GraphExpr.lean` | def | def | One breadth-first-search sweep |
-| GE.7b'' | `DISFact.GE.Canon.bfs` | `DISFact/Graphs/GraphExpr.lean` | def | def | The spanning-tree search |
-| GE.7c | `DISFact.GE.Canon.up` | `DISFact/Graphs/GraphExpr.lean` | def | def | Up half-edge |
-| GE.7d | `DISFact.GE.Canon.isTree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.7e | `DISFact.GE.Canon.chords` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chords |
-| GE.7f | `DISFact.GE.Canon.parent` | `DISFact/Graphs/GraphExpr.lean` | def | def | Parent |
-| GE.7g | `DISFact.GE.Canon.path` | `DISFact/Graphs/GraphExpr.lean` | def | def | Path to the root |
-| GE.7h | `DISFact.GE.Canon.inSubtree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.7i | `DISFact.GE.Canon.chordCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chord coefficients |
-| GE.7j | `DISFact.GE.Canon.subLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Subtree flows |
-| GE.7l | `DISFact.GE.Canon.loopCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate loop coefficients |
-| GE.7m | `DISFact.GE.Canon.qCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate `q` coefficients |
-| GE.7n | `DISFact.GE.Canon.coord` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate coordinates |
-| GE.7o | `DISFact.GE.Canon.Checks` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing conditions |
-| GE.7p | `DISFact.GE.canonicalRouting` | `DISFact/Graphs/GraphExpr.lean` | def | def | Canonical routing |
-| GE.21 | `DISFact.GE.canonicalRouting_handbag_isSome` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
-| GE.22 | `DISFact.GE.canonicalRouting_realEmission_isSome` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
-| GE.7a' | `DISFact.GE.Canon.isRoot` | `DISFact/Graphs/GraphExpr.lean` | def | def | Root of the spanning tree |
-| GE.7q | `DISFact.GE.canonicalRouting_isSome` | `DISFact/Graphs/GraphExpr.lean` | theorem | sorry | (TODO) Existence of the canonical routing |
-| GE.7r | `DISFact.GE.MomentumRouting.QAvoids` | `DISFact/Graphs/GraphExpr.lean` | def | def | `q` avoids a vertex set |
-| GE.11d | `DISFact.GE.PairProj` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Collinear pair projection |
-| GE.23 | `DISFact.GE.canonicalRouting_realEmission_qAvoids` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
-| GE.7a'' | `DISFact.GE.Canon.isCut` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut half-edge |
-| GE.7b | `DISFact.GE.Canon.bfsFrom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Breadth-first search |
-| GE.7b' | `DISFact.GE.Canon.rootInit` | `DISFact/Graphs/GraphExpr.lean` | def | def | The root alone |
-| GE.7c' | `DISFact.GE.Canon.qUp` | `DISFact/Graphs/GraphExpr.lean` | def | def | Shortest-path search for `q` |
-| GE.7c'' | `DISFact.GE.Canon.qPathAux` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
-| GE.7c''' | `DISFact.GE.Canon.qPath` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
-| GE.24 | `DISFact.GE.canonicalRouting_realEmission_cut_coord` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
 | GE.E1 | `DISFact.GE.spinFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
 | GE.E1a | `DISFact.GE.spinDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
 | GE.E1b | `DISFact.GE.colorFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
 | GE.E1c | `DISFact.GE.colorDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1d | `DISFact.GE.evColor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Colour label used by the evaluator |
+| GE.E1e | `DISFact.GE.evColorFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1f | `DISFact.GE.evColorDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1g | `DISFact.GE.toColorIdx` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E2 | `DISFact.GE.HIdx` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Label of a half-edge |
 | GE.E2a | `DISFact.GE.Assign` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Index assignment |
 | GE.E3 | `DISFact.GE.spin4` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
@@ -1095,21 +1142,32 @@ expected).
 | GE.E5 | `DISFact.GE.D4` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | The four-dimensional Dirac model |
 | GE.E6 | `DISFact.GE.hList` | `DISFact/Graphs/GraphExpr.lean` | def | def | Half-edges at a vertex |
 | GE.E6a | `DISFact.GE.findField` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E6b | `DISFact.GE.slotField` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slot matching |
+| GE.E6b | `DISFact.GE.slotField` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slot matching by equal species |
 | GE.E6c | `DISFact.GE.slotHE` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E7 | `DISFact.GE.photonWeight` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon weight |
 | GE.E8 | `DISFact.GE.cutLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop classes |
 | GE.E8a | `DISFact.GE.tgtLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E8b | `DISFact.GE.onVirtualLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9b | `DISFact.GE.isPdfOp` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9c | `DISFact.GE.eikNext` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next half-edge of a Wilson line |
+| GE.E9d | `DISFact.GE.eikChain` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9a | `DISFact.GE.eikNear` | `DISFact/Graphs/GraphExpr.lean` | def | def | Operator-side half-edges |
 | GE.E9 | `DISFact.GE.vertexFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Vertex factor |
+| GE.E10a | `DISFact.GE.quarkLineMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of a quark line |
+| GE.E10b | `DISFact.GE.gluonLineNum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Numerator-over-denominator of a gluon line |
 | GE.E10 | `DISFact.GE.lineFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line factor |
+| GE.E10c | `DISFact.GE.pairFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Collinear pair projection factor |
+| GE.E10d | `DISFact.GE.pairEdges` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E11a | `DISFact.GE.tLegs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target legs |
 | GE.E11b | `DISFact.GE.tLegs_length` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E11c | `DISFact.GE.tLegs_get` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11d | `DISFact.GE.blobMapMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | B19 (A) final-state mapping |
+| GE.E11e | `DISFact.GE.blobMapMom_onShell` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E11 | `DISFact.GE.targetFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target factor |
 | GE.E12 | `DISFact.GE.nextQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark line |
 | GE.E12a | `DISFact.GE.walkQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of closed fermion loops |
+| GE.E13a | `DISFact.GE.opFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | PDF operator factor |
 | GE.E13 | `DISFact.GE.preIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The pre-integrand |
 | GE.E14 | `DISFact.GE.cutMinus` | `DISFact/Graphs/GraphExpr.lean` | def | def | Minus component fixed by a cut coordinate |
 | GE.E14a | `DISFact.GE.cutJac` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut Jacobian |
@@ -1118,7 +1176,25 @@ expected).
 | GE.E14d | `DISFact.GE.allCutsCoord` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E14e | `DISFact.GE.hasCt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E15 | `DISFact.GE.termEvalAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d = 4` value at finite `i0 = η` |
-| GE.E10a | `DISFact.GE.quarkLineMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of a quark line |
-| GE.E10b | `DISFact.GE.gluonLineNum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Numerator-over-denominator of a gluon line |
-| GE.E10c | `DISFact.GE.pairFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Collinear pair projection factor |
-| GE.E10d | `DISFact.GE.pairEdges` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Four-dimensional evaluation of one term |
+| GE.15a | `DISFact.GE.transDim` | `DISFact/Graphs/GraphExpr.lean` | def | def | Transverse dimension `2 − 2ε` |
+| GE.15b | `DISFact.GE.drLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg integration of a one-loop reduced integrand (`l_T` by `D`, `l⁺` by `endpointDR`) |
+| GE.15c | `DISFact.GE.drLoop_apply` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Unfolding of GE.15b |
+| GE.15 | `DISFact.GE.termEvalD` | `DISFact/Graphs/GraphExpr.lean` | def | TODO-def | TODO-def. Dim-reg evaluation of one term |
+| GE.16 | `DISFact.GE.eval` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional evaluation |
+| GE.17 | `DISFact.GE.evalD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg evaluation |
+| GE.17a | `DISFact.GE.eval_single` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.17b | `DISFact.GE.evalD_single` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.18 | `DISFact.GE.disKin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Kinematic data of a DIS graph value |
+| GE.19 | `DISFact.GE.disExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a DIS cut graph |
+| GE.20 | `DISFact.GE.pdfExpr` | `DISFact/Graphs/GraphExpr.lean` | def | def | The expression of a PDF cut graph |
+| GE.21 | `DISFact.GE.canonicalRouting_handbag_isSome` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.22 | `DISFact.GE.canonicalRouting_realEmission_isSome` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.23 | `DISFact.GE.canonicalRouting_realEmission_qAvoids` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| GE.24 | `DISFact.GE.canonicalRouting_realEmission_cut_coord` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
+| LF.19 | `DISFact.LF.lfPole` | `DISFact/Graphs/LightFrontLoop.lean` | def | def | Light-front pole |
+| LF.19a | `DISFact.LF.lfPole_im` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
+| LF.19b | `DISFact.LF.lfPole_im_pos_iff` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
+| LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
+| LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
+| LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
