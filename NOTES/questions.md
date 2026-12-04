@@ -284,6 +284,7 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 - **Q-N3 — Ghost propagator. DECIDED (project lead, 2026-12-03): approved, `i δ^{ab}/(p² + i0)`.** Q4 fixes `L_gh = −c̄ ∂^μ D_μ c` but no ghost propagator; the model
   layer uses the one it implies, `i δ^{ab}/(p² + i0)` ([N.P3]). Confirm.
 
+
 - **Q-B19 — real target: final-state singularity inside the target-leg integral (B19). DECIDED
   (lead 2026-12-03): option (A), a Hölder-continuity clause in H3.** Supersedes the earlier
   "move to phase T". Collins §11.2.1: pointwise-in-`x` factorization holds only for smooth targets;

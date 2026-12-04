@@ -24,7 +24,9 @@ set_option linter.unusedVariables false
 
 Tree-level QCD and photon vertices for massless quarks (`NOTES/questions.md` Q4), generated
 from the UFO named in the header. Conventions of the UFO format:
-* all momenta `p i` are incoming; `x i` is the Lorentz slot of particle `i` (its index
+* all particles and all momenta `p i` are **outgoing** (UFO standard; verified by the
+  tree-level Ward identity for `q q̄ → g g`, `scripts/oracle/ward_from_lean.py`, decision
+  Q-UFO); `x i` is the Lorentz slot of particle `i` (its index
   contracted with the vector `x i`); `a i` is the adjoint colour label of particle `i`;
 * a vertex is `∑ coupling · colour · Lorentz` over its UFO coupling entries;
 * the fermion structure `Gamma(μ,2,1)` is the Dirac word `x̸_μ` along the quark line; the

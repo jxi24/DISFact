@@ -492,6 +492,38 @@ expected).
 | F1.C10.aux | `DISFact.exists_normalized_family` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C10.aux | `DISFact.finrank_tracelessHerm` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C10 | `DISFact.sunGenerators_nonempty` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F2.4 | `DISFact.SUNGenerators.colorCF_sub_half_colorCA` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.5 | `DISFact.SUNGenerators.sum_mul_gen_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^b T^a T^b = (C_F − C_A/2) T^a` |
+| F2.6 | `DISFact.SUNGenerators.comm_eq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Commutator |
+| F2.6a | `DISFact.SUNGenerators.structConst_cyclic` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.6b | `DISFact.SUNGenerators.structConst_swap` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.13 | `DISFact.SUNGenerators.adj` | `DISFact/Foundations/ColorSU3.lean` | def | def | Adjoint representation |
+| F2.14 | `DISFact.SUNGenerators.conj_gen` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Quark–gluon vertex is invariant |
+| F2.15.aux | `DISFact.SUNGenerators.fTri` | `DISFact/Foundations/ColorSU3.lean` | def | def |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_right` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_mid` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_sum_left` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15.aux | `DISFact.SUNGenerators.fTri_conj` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.15 | `DISFact.SUNGenerators.structConst_invariant` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | The structure constants are an invariant tensor |
+| F2.1 | `DISFact.SU3.gellMann` | `DISFact/Foundations/ColorSU3.lean` | def | def | The Gell-Mann matrices |
+| F2.2 | `DISFact.SU3.T` | `DISFact/Foundations/ColorSU3.lean` | def | def | The SU(3) generators |
+| F2.2.aux | `DISFact.SU3.sqrt3_sq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.2.aux | `DISFact.SU3.star_inv_sqrt3` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.2.aux | `DISFact.SU3.sqrt3_ne_zero` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.2.aux | `DISFact.SU3.three_sq_sub_one` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.2.aux | `DISFact.SU3.gellMann_isHermitian` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.2.aux | `DISFact.SU3.gellMann_trace` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.2.aux | `DISFact.SU3.gellMann_trace_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.2.aux | `DISFact.SU3.T_trace_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.3 | `DISFact.SU3.su3` | `DISFact/Foundations/ColorSU3.lean` | def | def | The explicit SU(3) generators |
+| R.6 | `(instance)` | `DISFact/Renorm/MSbar.lean` | instance | def |  |
+| F2.3 | `DISFact.SU3.structConst_123` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.7 | `DISFact.SU3.structConst_147` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
+| F2.8 | `DISFact.SU3.casimir_fundamental` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^a T^a = C_F 1 = (4/3) 1` |
+| F2.9 | `DISFact.SU3.casimir_adjoint` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `f^{acd} f^{bcd} = C_A δ^{ab} = 3 δ^{ab}` |
+| F2.10 | `DISFact.SU3.trace_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `tr(T^a T^b) = T_F δ^{ab} = ½ δ^{ab}` |
+| F2.11 | `DISFact.SU3.sum_mul_gen_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^b T^a T^b = (C_F − C_A/2) T^a = −(1/6) T^a` |
+| F2.12 | `DISFact.SU3.sum_trace_mul_self` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Colour factor of a quark loop with two gluons |
 | F1.D1a | `DISFact.DiracTraceRules.sandwich` | `DISFact/Foundations/Dirac.lean` | def | def | Sandwich bilinear map |
 | F1.D1a | `DISFact.DiracTraceRules` | `DISFact/Foundations/Dirac.lean` | structure | def |  |
 | F1.D2 | `DISFact.DiracTraceRules.slash_mul_self` | `DISFact/Foundations/Dirac.lean` | theorem | proved |  |
@@ -572,6 +604,49 @@ expected).
 | LF.18d | `DISFact.LF.log_ofReal_sub_eq` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
 | LF.16 | `DISFact.LF.tendsto_log_sub_log` | `DISFact/Foundations/Residue.lean` | theorem | proved | The symmetric integral of a single pole |
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
+| N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
+| N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D2 | `DISFact.Chain.Ctx.split` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D2 | `DISFact.Chain.Ctx.lr` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D3 | `DISFact.Chain.swLin` | `DISFact/Graphs/CDR.lean` | def | def | The sandwich as a linear map |
+| N.D3 | `DISFact.Chain.eval_sandwich_eq` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin` | `DISFact/Graphs/CDR.lean` | def | def | A context as a linear map |
+| N.D3 | `DISFact.Chain.Ctx.eval_apply` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin_of_split` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D3 | `DISFact.Chain.Ctx.lin_lr` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D1 | `DISFact.Chain.LWord` | `DISFact/Graphs/CDR.lean` | inductive | def | Dirac word with a symbolic `l̸_T` |
+| N.D1 | `DISFact.Chain.LWord.subst` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D4 | `DISFact.Chain.LPoly` | `DISFact/Graphs/CDR.lean` | structure | def | Expansion in powers of `l̸_T` |
+| N.D4 | `DISFact.Chain.LPoly.zeroW` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D4 | `DISFact.Chain.LPoly.mul` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D5 | `DISFact.Chain.LWord.toPoly` | `DISFact/Graphs/CDR.lean` | def | def | The expansion of a word in powers of `l̸_T` |
+| N.D4 | `DISFact.Chain.LPoly.evalv` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D6.aux | `DISFact.Chain.sum_map_lin` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_smul'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_mul_left'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_mul_right'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_add'` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_map_flatMap` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6.aux | `DISFact.Chain.sum_mul_sum` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D6 | `DISFact.Chain.LWord.evalv_toPoly` | `DISFact/Graphs/CDR.lean` | theorem | proved | The expansion is exact |
+| N.D7 | `DISFact.Chain.sandwichT` | `DISFact/Graphs/CDR.lean` | def | def | Transverse sandwich |
+| N.D9 | `DISFact.Chain.cdrCoeff` | `DISFact/Graphs/CDR.lean` | def | def | CDR coefficient |
+| N.D9.aux | `DISFact.Chain.wsum` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D9 | `DISFact.Chain.LPoly.cdr` | `DISFact/Graphs/CDR.lean` | def | def | The CDR-reduced word |
+| N.D9 | `DISFact.Chain.LWord.cdr` | `DISFact/Graphs/CDR.lean` | def | def | CDR reduction of a word |
+| N.D9a | `DISFact.Chain.LPoly.cdrSplit` | `DISFact/Graphs/CDR.lean` | def | def | The CDR-reduced word as a polynomial in `l_T²` |
+| N.D9 | `DISFact.Chain.eval_wsum` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D9 | `DISFact.Chain.eval_cdr` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D9b | `DISFact.Chain.eval_cdrSplit` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D8a | `DISFact.Chain.eval_sandwichT_one` | `DISFact/Graphs/CDR.lean` | theorem | proved | The transverse space has dimension `d − 2` |
+| N.D8b | `DISFact.Chain.eval_sandwichT_slash` | `DISFact/Graphs/CDR.lean` | theorem | proved | A transverse vector |
+| N.D10.aux | `DISFact.Chain.FourD.nP` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.nM` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.e1` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.e2` | `DISFact/Graphs/CDR.lean` | def | def |  |
+| N.D10.aux | `DISFact.Chain.FourD.g_nP_nM` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D10.aux | `DISFact.Chain.FourD.eval_sandwichT` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
+| N.D10 | `DISFact.Chain.FourD.cdr_eq_average` | `DISFact/Graphs/CDR.lean` | theorem | proved | CDR is the angular average at `d = 4`, for every real `l_T` |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
@@ -590,6 +665,40 @@ expected).
 | G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many PDF cut graphs at each power of `g_s` |
 | G.25 | `DISFact.disGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.26 | `DISFact.pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
+| N.C1 | `DISFact.Chain.DiracWord` | `DISFact/Graphs/FermionChain.lean` | inductive | def | Dirac word |
+| N.C1 | `DISFact.Chain.DiracWord.prod` | `DISFact/Graphs/FermionChain.lean` | def | def |  |
+| N.C2 | `DISFact.Chain.DiracWord.eval` | `DISFact/Graphs/FermionChain.lean` | def | def | Evaluation |
+| N.C2 | `DISFact.Chain.DiracWord.eval_prod` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C2 | `DISFact.Chain.DiracWord.eval_prod_slash` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_one` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | `γ^μ γ_μ = d` |
+| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_slash` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | `γ^μ a̸ γ_μ = −(d − 2) a̸` |
+| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_slash_two` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | `γ^μ a̸ b̸ γ_μ = 4 a·b − (4 − d) a̸ b̸` |
+| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_slash_three` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | `γ^μ a̸ b̸ c̸ γ_μ = −2 c̸ b̸ a̸ + (4 − d) a̸ b̸ c̸` |
+| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_smul` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_add` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C3a | `DISFact.Chain.sideConj` | `DISFact/Graphs/FermionChain.lean` | def | def | Conjugation by side of the cut |
+| N.C3b | `DISFact.Chain.i0Sign` | `DISFact/Graphs/FermionChain.lean` | def | def | Sign of the `i0` |
+| N.C3 | `DISFact.Chain.LineElem` | `DISFact/Graphs/FermionChain.lean` | inductive | def | Feynman-rule element on a fermion line |
+| N.C3 | `DISFact.Chain.LineElem.toWord` | `DISFact/Graphs/FermionChain.lean` | def | def |  |
+| N.C3c | `DISFact.Chain.chainWord` | `DISFact/Graphs/FermionChain.lean` | def | def | The chain of a fermion line |
+| N.C5a | `DISFact.Chain.loopSign` | `DISFact/Graphs/FermionChain.lean` | def | def | Sign of the closed fermion loops |
+| N.C5 | `DISFact.Chain.closeTrace` | `DISFact/Graphs/FermionChain.lean` | def | def | Closing a fermion line into a trace across the cut |
+| N.C3c | `DISFact.Chain.eval_chainWord` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C7 | `DISFact.Chain.eval_vertex` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C7 | `DISFact.Chain.eval_prop` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C7 | `DISFact.Chain.eval_exchange_feynman` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C8 | `DISFact.Chain.tr_eval_prod_slash_odd` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Odd chains have zero trace |
+| N.C10 | `DISFact.Chain.tr_born` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Check: the `−g_{μν}`-contracted Born trace |
+| N.C11 | `DISFact.Chain.closeWith` | `DISFact/Graphs/FermionChain.lean` | def | def | Open-chain closure against target matrices |
+| N.C11 | `DISFact.Chain.closeWith_one` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C12 | `DISFact.Chain.basisSlot` | `DISFact/Graphs/FermionChain.lean` | def | def | Basis slot |
+| N.C12 | `DISFact.Chain.contract4` | `DISFact/Graphs/FermionChain.lean` | def | def | Four-dimensional contraction |
+| N.C12 | `DISFact.Chain.contract4_linear` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C6 | `DISFact.Chain.trace_kronecker_dirac_color` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C9.aux | `DISFact.Chain.DiracModel4Bar.γ0` | `DISFact/Graphs/FermionChain.lean` | def | def |  |
+| N.C9 | `DISFact.Chain.DiracModel4Bar.bar_slash` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Dirac conjugate of a slashed vector |
+| N.C9 | `DISFact.Chain.DiracModel4Bar.γ0_mul_self` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
+| N.C9 | `DISFact.Chain.DiracModel4Bar.bar_mul` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
 | G.27 | `DISFact.FieldKind.spinIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Dirac/Lorentz label of a target leg |
 | G.28 | `DISFact.FieldKind.colorIdx` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Color label of a target leg |
 | G.29 | `DISFact.TargetSubgraph` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Target subgraph |
@@ -638,6 +747,109 @@ expected).
 | LF.10a | `DISFact.LF.cutFactor_nonneg` | `DISFact/Graphs/LightFront.lean` | theorem | proved |  |
 | LF.11 | `DISFact.LF.struck_dot_self` | `DISFact/Graphs/LightFront.lean` | theorem | proved | Struck quark in phase C |
 | LF.12 | `DISFact.LF.struckCutWeight` | `DISFact/Graphs/LightFront.lean` | def | def | Weight of the struck-quark cut in phase C |
+| N.R1 | `DISFact.Model.SM.slotKinds` | `DISFact/Graphs/Model/Rules.lean` | def | def | Slot species of a vertex kind |
+| N.R1 | `DISFact.Model.SM.slotKinds_signature` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R2 | `DISFact.Model.SM.lineRule` | `DISFact/Graphs/Model/Rules.lean` | def | def | Fermion-line vertex rules |
+| N.R3a | `DISFact.Model.SM.star_GC_10` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R3a | `DISFact.Model.SM.star_GC_12` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R3 | `DISFact.Model.SM.bosonRule` | `DISFact/Graphs/Model/Rules.lean` | def | def | Bosonic vertex rules |
+| N.R3 | `DISFact.Model.SM.bosonRule_gggg_right` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
+| N.R4 | `DISFact.Model.SM.lineRule_current` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved | The current vertex agrees with the UFO photon vertex |
+| N.M0 | `DISFact.Model.SM.Adj` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.M1 | `DISFact.Model.SM.G_of_aS` | `DISFact/Graphs/Model/SM.lean` | def | def | Strong coupling from `α_s` |
+| N.GC.GC_1 | `DISFact.Model.SM.GC_1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.GC.GC_2 | `DISFact.Model.SM.GC_2` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.GC.GC_10 | `DISFact.Model.SM.GC_10` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.GC.GC_11 | `DISFact.Model.SM.GC_11` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.GC.GC_12 | `DISFact.Model.SM.GC_12` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.L.FFV1 | `DISFact.Model.SM.FFV1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.L.UUV1 | `DISFact.Model.SM.UUV1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.L.VVV1 | `DISFact.Model.SM.VVV1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.L.VVVV1 | `DISFact.Model.SM.VVVV1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.L.VVVV3 | `DISFact.Model.SM.VVVV3` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.L.VVVV4 | `DISFact.Model.SM.VVVV4` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_35 | `DISFact.Model.SM.V_35` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_36 | `DISFact.Model.SM.V_36` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_37 | `DISFact.Model.SM.V_37` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_71 | `DISFact.Model.SM.V_71` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_71 | `DISFact.Model.SM.V_71_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_72 | `DISFact.Model.SM.V_72` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_72 | `DISFact.Model.SM.V_72_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_73 | `DISFact.Model.SM.V_73` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_73 | `DISFact.Model.SM.V_73_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_74 | `DISFact.Model.SM.V_74` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_74 | `DISFact.Model.SM.V_74_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_75 | `DISFact.Model.SM.V_75` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_75 | `DISFact.Model.SM.V_75_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_76 | `DISFact.Model.SM.V_76` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_76 | `DISFact.Model.SM.V_76_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_132 | `DISFact.Model.SM.V_132` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_132 | `DISFact.Model.SM.V_132_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_133 | `DISFact.Model.SM.V_133` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_133 | `DISFact.Model.SM.V_133_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_134 | `DISFact.Model.SM.V_134` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_134 | `DISFact.Model.SM.V_134_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_135 | `DISFact.Model.SM.V_135` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_135 | `DISFact.Model.SM.V_135_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_136 | `DISFact.Model.SM.V_136` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_136 | `DISFact.Model.SM.V_136_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_137 | `DISFact.Model.SM.V_137` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.V_137 | `DISFact.Model.SM.V_137_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.V.eq | `DISFact.Model.SM.V_72_eq_V_71` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_72_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_73_eq_V_71` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_73_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_75_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_75_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_76_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_76_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_135_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_135_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_136_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_136_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_137_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_137_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_133_eq_V_132` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_133_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_134_eq_V_132` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.V.eq | `DISFact.Model.SM.V_134_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
+| N.R.qqg | `DISFact.Model.SM.qqg` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.R.qqg | `DISFact.Model.SM.qqg_color` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.R.qqaDown | `DISFact.Model.SM.qqaDown` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.R.qqaDown | `DISFact.Model.SM.qqaDown_color` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.R.qqaUp | `DISFact.Model.SM.qqaUp` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.R.qqaUp | `DISFact.Model.SM.qqaUp_color` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.R.ggg | `DISFact.Model.SM.ggg` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.R.gggg | `DISFact.Model.SM.gggg` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.R.ghost | `DISFact.Model.SM.ghost` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
+| N.P1 | `DISFact.Model.SM.quarkPropWord` | `DISFact/Graphs/Model/SM.lean` | def | def | Massless quark propagator numerator |
+| N.P1 | `DISFact.Model.SM.quarkProp` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.P2 | `DISFact.Model.SM.gluonPropNum` | `DISFact/Graphs/Model/SM.lean` | def | def | Gluon propagator numerator in general covariant gauge |
+| N.P3 | `DISFact.Model.SM.ghostPropNum` | `DISFact/Graphs/Model/SM.lean` | def | def | Ghost propagator numerator |
+| N.P4 | `DISFact.Model.SM.feynmanDenom` | `DISFact/Graphs/Model/SM.lean` | def | def | Feynman denominator |
+| N.W1 | `DISFact.Model.SM.eikonalVertex` | `DISFact/Graphs/Model/SM.lean` | def | def | Eikonal (Wilson-line) vertex |
+| N.W1 | `DISFact.Model.SM.eikonalColor` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
+| N.W2 | `DISFact.Model.SM.eikonalProp` | `DISFact/Graphs/Model/SM.lean` | def | def | Eikonal propagator |
+| N.CT1 | `DISFact.Model.SM.ctQuark` | `DISFact/Graphs/Model/SM.lean` | def | def | Quark field counterterm |
+| N.CT2 | `DISFact.Model.SM.ctCurrent` | `DISFact/Graphs/Model/SM.lean` | def | def | Electromagnetic current counterterm |
+| N.K1 | `DISFact.Model.SM.qqg_eval` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Quark–gluon vertex |
+| N.K1 | `DISFact.Model.SM.qqg_color_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
+| N.K2 | `DISFact.Model.SM.qqaDown_coupling` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Photon vertex of a down-type quark |
+| N.K2 | `DISFact.Model.SM.qqaUp_coupling` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Photon vertex of an up-type quark |
+| N.K2 | `DISFact.Model.SM.qqa_color` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
+| N.K3 | `DISFact.Model.SM.ggg_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Three-gluon vertex |
+| N.K4 | `DISFact.Model.SM.gggg_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Four-gluon vertex |
+| N.K5 | `DISFact.Model.SM.ghost_eq_of_conservation` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Ghost–gluon vertex |
+| N.K6 | `DISFact.Model.SM.right_of_cut` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Right of the cut |
+| N.K7 | `DISFact.Model.SM.eikonalVertex_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Eikonal vertex |
+| N.K7 | `DISFact.Model.SM.eikonalProp_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Eikonal propagator |
+| N.K8 | `DISFact.Model.SM.G_of_aS_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Strong coupling |
+| N.K9 | `DISFact.Model.SM.gluonPropNum_feynman` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Feynman gauge |
+| N.K9 | `DISFact.Model.SM.gluonPropNum_left` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
+| N.K10 | `DISFact.Model.SM.ct_eval` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Counterterm vertices |
+| N.K11 | `DISFact.Model.SM.qqg_color_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the quark–gluon vertex |
+| N.K11 | `DISFact.Model.SM.ggg_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the three-gluon vertex |
+| N.K11 | `DISFact.Model.SM.ghost_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the ghost–gluon vertex |
 | G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
 | G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |
@@ -805,29 +1017,6 @@ expected).
 | P1a | `DISFact.DiracTraceRules.ward_one_gluon` | `DISFact/Ward/Eikonal.lean` | theorem | proved | One-gluon eikonal (Ward) identity, propagator form |
 | P1a.2 | `DISFact.DiracTraceRules.ward_one_gluon_onShell` | `DISFact/Ward/Eikonal.lean` | theorem | proved | Eikonal limit on an on-shell line |
 | P1b | `DISFact.DiracTraceRules.ward_two_gluons_onShell` | `DISFact/Ward/WardIdentity.lean` | theorem | proved | Two longitudinal gluons on an on-shell line, abelian form |
-| F2.4 | `DISFact.SUNGenerators.colorCF_sub_half_colorCA` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.5 | `DISFact.SUNGenerators.sum_mul_gen_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^b T^a T^b = (C_F − C_A/2) T^a` |
-| F2.6 | `DISFact.SUNGenerators.comm_eq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Commutator |
-| F2.6a | `DISFact.SUNGenerators.structConst_cyclic` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.6b | `DISFact.SUNGenerators.structConst_swap` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.1 | `DISFact.SU3.gellMann` | `DISFact/Foundations/ColorSU3.lean` | def | def | The Gell-Mann matrices |
-| F2.2 | `DISFact.SU3.T` | `DISFact/Foundations/ColorSU3.lean` | def | def | The SU(3) generators |
-| F2.2.aux | `DISFact.SU3.sqrt3_sq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.2.aux | `DISFact.SU3.star_inv_sqrt3` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.2.aux | `DISFact.SU3.sqrt3_ne_zero` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.2.aux | `DISFact.SU3.three_sq_sub_one` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.2.aux | `DISFact.SU3.gellMann_isHermitian` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.2.aux | `DISFact.SU3.gellMann_trace` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.2.aux | `DISFact.SU3.gellMann_trace_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.2.aux | `DISFact.SU3.T_trace_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.3 | `DISFact.SU3.su3` | `DISFact/Foundations/ColorSU3.lean` | def | def | The explicit SU(3) generators |
-| F2.3 | `DISFact.SU3.structConst_123` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.7 | `DISFact.SU3.structConst_147` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
-| F2.8 | `DISFact.SU3.casimir_fundamental` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^a T^a = C_F 1 = (4/3) 1` |
-| F2.9 | `DISFact.SU3.casimir_adjoint` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `f^{acd} f^{bcd} = C_A δ^{ab} = 3 δ^{ab}` |
-| F2.10 | `DISFact.SU3.trace_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `tr(T^a T^b) = T_F δ^{ab} = ½ δ^{ab}` |
-| F2.11 | `DISFact.SU3.sum_mul_gen_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^b T^a T^b = (C_F − C_A/2) T^a = −(1/6) T^a` |
-| F2.12 | `DISFact.SU3.sum_trace_mul_self` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Colour factor of a quark loop with two gluons |
 | LF.22 | `DISFact.LF.rectDetour` | `DISFact/Foundations/Contour.lean` | def | def | Rectangle detour integral |
 | LF.22a | `DISFact.LF.tendsto_intervalIntegral_div_sub` | `DISFact/Foundations/Contour.lean` | theorem | proved | Dominated convergence for a shifted denominator |
 | LF.23 | `DISFact.LF.integral_eq_rectDetour` | `DISFact/Foundations/Contour.lean` | theorem | proved | Cauchy's theorem for the detour at fixed `η > 0` |
@@ -838,40 +1027,6 @@ expected).
 | LF.25b | `DISFact.LF.integral_comp_affine_mul` | `DISFact/Foundations/Contour.lean` | theorem | proved | Affine substitution |
 | LF.25c | `DISFact.LF.integral_detourPoint` | `DISFact/Foundations/Contour.lean` | theorem | proved | Real-variable form of the detour integral |
 | LF.26 | `DISFact.LF.tendsto_integral_detourPoint` | `DISFact/Foundations/Contour.lean` | theorem | proved | B15 (b′) in real variables |
-| N.C1 | `DISFact.Chain.DiracWord` | `DISFact/Graphs/FermionChain.lean` | inductive | def | Dirac word |
-| N.C1 | `DISFact.Chain.DiracWord.prod` | `DISFact/Graphs/FermionChain.lean` | def | def |  |
-| N.C2 | `DISFact.Chain.DiracWord.eval` | `DISFact/Graphs/FermionChain.lean` | def | def | Evaluation |
-| N.C2 | `DISFact.Chain.DiracWord.eval_prod` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C2 | `DISFact.Chain.DiracWord.eval_prod_slash` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_one` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | `γ^μ γ_μ = d` |
-| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_slash` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | `γ^μ a̸ γ_μ = −(d − 2) a̸` |
-| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_slash_two` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | `γ^μ a̸ b̸ γ_μ = 4 a·b − (4 − d) a̸ b̸` |
-| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_slash_three` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | `γ^μ a̸ b̸ c̸ γ_μ = −2 c̸ b̸ a̸ + (4 − d) a̸ b̸ c̸` |
-| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_smul` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C4 | `DISFact.Chain.DiracWord.eval_sandwich_add` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C3a | `DISFact.Chain.sideConj` | `DISFact/Graphs/FermionChain.lean` | def | def | Conjugation by side of the cut |
-| N.C3b | `DISFact.Chain.i0Sign` | `DISFact/Graphs/FermionChain.lean` | def | def | Sign of the `i0` |
-| N.C3 | `DISFact.Chain.LineElem` | `DISFact/Graphs/FermionChain.lean` | inductive | def | Feynman-rule element on a fermion line |
-| N.C3 | `DISFact.Chain.LineElem.toWord` | `DISFact/Graphs/FermionChain.lean` | def | def |  |
-| N.C3c | `DISFact.Chain.chainWord` | `DISFact/Graphs/FermionChain.lean` | def | def | The chain of a fermion line |
-| N.C5a | `DISFact.Chain.loopSign` | `DISFact/Graphs/FermionChain.lean` | def | def | Sign of the closed fermion loops |
-| N.C5 | `DISFact.Chain.closeTrace` | `DISFact/Graphs/FermionChain.lean` | def | def | Closing a fermion line into a trace across the cut |
-| N.C3c | `DISFact.Chain.eval_chainWord` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C7 | `DISFact.Chain.eval_vertex` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C7 | `DISFact.Chain.eval_prop` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C7 | `DISFact.Chain.eval_exchange_feynman` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C8 | `DISFact.Chain.tr_eval_prod_slash_odd` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Odd chains have zero trace |
-| N.C10 | `DISFact.Chain.tr_born` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Check: the `−g_{μν}`-contracted Born trace |
-| N.C11 | `DISFact.Chain.closeWith` | `DISFact/Graphs/FermionChain.lean` | def | def | Open-chain closure against target matrices |
-| N.C11 | `DISFact.Chain.closeWith_one` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C12 | `DISFact.Chain.basisSlot` | `DISFact/Graphs/FermionChain.lean` | def | def | Basis slot |
-| N.C12 | `DISFact.Chain.contract4` | `DISFact/Graphs/FermionChain.lean` | def | def | Four-dimensional contraction |
-| N.C12 | `DISFact.Chain.contract4_linear` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C6 | `DISFact.Chain.trace_kronecker_dirac_color` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C9.aux | `DISFact.Chain.DiracModel4Bar.γ0` | `DISFact/Graphs/FermionChain.lean` | def | def |  |
-| N.C9 | `DISFact.Chain.DiracModel4Bar.bar_slash` | `DISFact/Graphs/FermionChain.lean` | theorem | proved | Dirac conjugate of a slashed vector |
-| N.C9 | `DISFact.Chain.DiracModel4Bar.γ0_mul_self` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
-| N.C9 | `DISFact.Chain.DiracModel4Bar.bar_mul` | `DISFact/Graphs/FermionChain.lean` | theorem | proved |  |
 | GE.1 | `DISFact.GE.FullLoop` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Full loop momenta |
 | GE.1a | `DISFact.GE.fullOf` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.2 | `DISFact.GE.zlin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Integer combination of light-cone vectors |
@@ -921,6 +1076,8 @@ expected).
 | GE.11b | `DISFact.GE.Kin.q` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.11c | `DISFact.GE.PdfCt` | `DISFact/Graphs/GraphExpr.lean` | structure | def | MS-bar PDF-counterterm replacement |
 | GE.11d | `DISFact.GE.PairProj` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Collinear pair projection |
+| GE.11e | `DISFact.GE.UVKind` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Kind of a one-loop UV-divergent subgraph |
+| GE.11f | `DISFact.GE.UVSub` | `DISFact/Graphs/GraphExpr.lean` | structure | def | An option (iii) UV subtraction |
 | GE.12 | `DISFact.GE.Term` | `DISFact/Graphs/GraphExpr.lean` | structure | def | A factorized term |
 | GE.12a | `DISFact.GE.Term.base` | `DISFact/Graphs/GraphExpr.lean` | def | def | The unmodified term |
 | GE.12b | `DISFact.GE.Term.vertexMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum seen by the vertex factor |
@@ -930,6 +1087,10 @@ expected).
 | GE.E1a | `DISFact.GE.spinDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
 | GE.E1b | `DISFact.GE.colorFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
 | GE.E1c | `DISFact.GE.colorDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1d | `DISFact.GE.evColor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Colour label used by the evaluator |
+| GE.E1e | `DISFact.GE.evColorFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1f | `DISFact.GE.evColorDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
+| GE.E1g | `DISFact.GE.toColorIdx` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E2 | `DISFact.GE.HIdx` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Label of a half-edge |
 | GE.E2a | `DISFact.GE.Assign` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Index assignment |
 | GE.E3 | `DISFact.GE.spin4` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
@@ -946,6 +1107,10 @@ expected).
 | GE.E8 | `DISFact.GE.cutLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop classes |
 | GE.E8a | `DISFact.GE.tgtLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E8b | `DISFact.GE.onVirtualLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9b | `DISFact.GE.isPdfOp` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9c | `DISFact.GE.eikNext` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next half-edge of a Wilson line |
+| GE.E9d | `DISFact.GE.eikChain` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E9a | `DISFact.GE.eikNear` | `DISFact/Graphs/GraphExpr.lean` | def | def | Operator-side half-edges |
 | GE.E9 | `DISFact.GE.vertexFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Vertex factor |
 | GE.E10a | `DISFact.GE.quarkLineMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of a quark line |
 | GE.E10b | `DISFact.GE.gluonLineNum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Numerator-over-denominator of a gluon line |
@@ -955,10 +1120,13 @@ expected).
 | GE.E11a | `DISFact.GE.tLegs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target legs |
 | GE.E11b | `DISFact.GE.tLegs_length` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E11c | `DISFact.GE.tLegs_get` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11d | `DISFact.GE.blobMapMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | B19 (A) final-state mapping |
+| GE.E11e | `DISFact.GE.blobMapMom_onShell` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E11 | `DISFact.GE.targetFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target factor |
 | GE.E12 | `DISFact.GE.nextQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark line |
 | GE.E12a | `DISFact.GE.walkQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of closed fermion loops |
+| GE.E13a | `DISFact.GE.opFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | PDF operator factor |
 | GE.E13 | `DISFact.GE.preIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The pre-integrand |
 | GE.E14 | `DISFact.GE.cutMinus` | `DISFact/Graphs/GraphExpr.lean` | def | def | Minus component fixed by a cut coordinate |
 | GE.E14a | `DISFact.GE.cutJac` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut Jacobian |
@@ -986,116 +1154,3 @@ expected).
 | LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
 | LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
 | LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
-| N.R1 | `DISFact.Model.SM.slotKinds` | `DISFact/Graphs/Model/Rules.lean` | def | def | Slot species of a vertex kind |
-| N.R1 | `DISFact.Model.SM.slotKinds_signature` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
-| N.R2 | `DISFact.Model.SM.lineRule` | `DISFact/Graphs/Model/Rules.lean` | def | def | Fermion-line vertex rules |
-| N.R3a | `DISFact.Model.SM.star_GC_10` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
-| N.R3a | `DISFact.Model.SM.star_GC_12` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
-| N.R3 | `DISFact.Model.SM.bosonRule` | `DISFact/Graphs/Model/Rules.lean` | def | def | Bosonic vertex rules |
-| N.R3 | `DISFact.Model.SM.bosonRule_gggg_right` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
-| N.R4 | `DISFact.Model.SM.lineRule_current` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved | The current vertex agrees with the UFO photon vertex |
-| N.M0 | `DISFact.Model.SM.Adj` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.M1 | `DISFact.Model.SM.G_of_aS` | `DISFact/Graphs/Model/SM.lean` | def | def | Strong coupling from `α_s` |
-| N.GC.GC_1 | `DISFact.Model.SM.GC_1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.GC.GC_2 | `DISFact.Model.SM.GC_2` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.GC.GC_10 | `DISFact.Model.SM.GC_10` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.GC.GC_11 | `DISFact.Model.SM.GC_11` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.GC.GC_12 | `DISFact.Model.SM.GC_12` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.L.FFV1 | `DISFact.Model.SM.FFV1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.L.UUV1 | `DISFact.Model.SM.UUV1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.L.VVV1 | `DISFact.Model.SM.VVV1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.L.VVVV1 | `DISFact.Model.SM.VVVV1` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.L.VVVV3 | `DISFact.Model.SM.VVVV3` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.L.VVVV4 | `DISFact.Model.SM.VVVV4` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_35 | `DISFact.Model.SM.V_35` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_36 | `DISFact.Model.SM.V_36` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_37 | `DISFact.Model.SM.V_37` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_71 | `DISFact.Model.SM.V_71` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_71 | `DISFact.Model.SM.V_71_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_72 | `DISFact.Model.SM.V_72` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_72 | `DISFact.Model.SM.V_72_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_73 | `DISFact.Model.SM.V_73` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_73 | `DISFact.Model.SM.V_73_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_74 | `DISFact.Model.SM.V_74` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_74 | `DISFact.Model.SM.V_74_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_75 | `DISFact.Model.SM.V_75` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_75 | `DISFact.Model.SM.V_75_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_76 | `DISFact.Model.SM.V_76` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_76 | `DISFact.Model.SM.V_76_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_132 | `DISFact.Model.SM.V_132` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_132 | `DISFact.Model.SM.V_132_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_133 | `DISFact.Model.SM.V_133` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_133 | `DISFact.Model.SM.V_133_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_134 | `DISFact.Model.SM.V_134` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_134 | `DISFact.Model.SM.V_134_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_135 | `DISFact.Model.SM.V_135` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_135 | `DISFact.Model.SM.V_135_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_136 | `DISFact.Model.SM.V_136` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_136 | `DISFact.Model.SM.V_136_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_137 | `DISFact.Model.SM.V_137` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.V_137 | `DISFact.Model.SM.V_137_color` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.V.eq | `DISFact.Model.SM.V_72_eq_V_71` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_72_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_73_eq_V_71` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_73_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_75_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_75_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_76_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_76_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_135_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_135_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_136_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_136_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_137_eq_V_74` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_137_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_133_eq_V_132` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_133_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_134_eq_V_132` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.V.eq | `DISFact.Model.SM.V_134_color_eq` | `DISFact/Graphs/Model/SM.lean` | theorem | proved |  |
-| N.R.qqg | `DISFact.Model.SM.qqg` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.R.qqg | `DISFact.Model.SM.qqg_color` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.R.qqaDown | `DISFact.Model.SM.qqaDown` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.R.qqaDown | `DISFact.Model.SM.qqaDown_color` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.R.qqaUp | `DISFact.Model.SM.qqaUp` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.R.qqaUp | `DISFact.Model.SM.qqaUp_color` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.R.ggg | `DISFact.Model.SM.ggg` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.R.gggg | `DISFact.Model.SM.gggg` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.R.ghost | `DISFact.Model.SM.ghost` | `DISFact/Graphs/Model/SM.lean` | abbrev | def |  |
-| N.P1 | `DISFact.Model.SM.quarkPropWord` | `DISFact/Graphs/Model/SM.lean` | def | def | Massless quark propagator numerator |
-| N.P1 | `DISFact.Model.SM.quarkProp` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.P2 | `DISFact.Model.SM.gluonPropNum` | `DISFact/Graphs/Model/SM.lean` | def | def | Gluon propagator numerator in general covariant gauge |
-| N.P3 | `DISFact.Model.SM.ghostPropNum` | `DISFact/Graphs/Model/SM.lean` | def | def | Ghost propagator numerator |
-| N.P4 | `DISFact.Model.SM.feynmanDenom` | `DISFact/Graphs/Model/SM.lean` | def | def | Feynman denominator |
-| N.W1 | `DISFact.Model.SM.eikonalVertex` | `DISFact/Graphs/Model/SM.lean` | def | def | Eikonal (Wilson-line) vertex |
-| N.W1 | `DISFact.Model.SM.eikonalColor` | `DISFact/Graphs/Model/SM.lean` | def | def |  |
-| N.W2 | `DISFact.Model.SM.eikonalProp` | `DISFact/Graphs/Model/SM.lean` | def | def | Eikonal propagator |
-| N.CT1 | `DISFact.Model.SM.ctQuark` | `DISFact/Graphs/Model/SM.lean` | def | def | Quark field counterterm |
-| N.CT2 | `DISFact.Model.SM.ctCurrent` | `DISFact/Graphs/Model/SM.lean` | def | def | Electromagnetic current counterterm |
-| N.K1 | `DISFact.Model.SM.qqg_eval` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Quark–gluon vertex |
-| N.K1 | `DISFact.Model.SM.qqg_color_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
-| N.K2 | `DISFact.Model.SM.qqaDown_coupling` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Photon vertex of a down-type quark |
-| N.K2 | `DISFact.Model.SM.qqaUp_coupling` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Photon vertex of an up-type quark |
-| N.K2 | `DISFact.Model.SM.qqa_color` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
-| N.K3 | `DISFact.Model.SM.ggg_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Three-gluon vertex |
-| N.K4 | `DISFact.Model.SM.gggg_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Four-gluon vertex |
-| N.K5 | `DISFact.Model.SM.ghost_eq_of_conservation` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Ghost–gluon vertex |
-| N.K6 | `DISFact.Model.SM.right_of_cut` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Right of the cut |
-| N.K7 | `DISFact.Model.SM.eikonalVertex_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Eikonal vertex |
-| N.K7 | `DISFact.Model.SM.eikonalProp_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Eikonal propagator |
-| N.K8 | `DISFact.Model.SM.G_of_aS_eq` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Strong coupling |
-| N.K9 | `DISFact.Model.SM.gluonPropNum_feynman` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Feynman gauge |
-| N.K9 | `DISFact.Model.SM.gluonPropNum_left` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved |  |
-| N.K10 | `DISFact.Model.SM.ct_eval` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Counterterm vertices |
-| GE.E1d | `DISFact.GE.evColor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Colour label used by the evaluator |
-| GE.E1e | `DISFact.GE.evColorFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
-| GE.E1f | `DISFact.GE.evColorDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
-| GE.E1g | `DISFact.GE.toColorIdx` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E9b | `DISFact.GE.isPdfOp` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E9c | `DISFact.GE.eikNext` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next half-edge of a Wilson line |
-| GE.E9d | `DISFact.GE.eikChain` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E9a | `DISFact.GE.eikNear` | `DISFact/Graphs/GraphExpr.lean` | def | def | Operator-side half-edges |
-| GE.E13a | `DISFact.GE.opFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | PDF operator factor |
-| GE.11e | `DISFact.GE.UVKind` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Kind of a one-loop UV-divergent subgraph |
-| GE.11f | `DISFact.GE.UVSub` | `DISFact/Graphs/GraphExpr.lean` | structure | def | An option (iii) UV subtraction |
-| GE.E11d | `DISFact.GE.blobMapMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | B19 (A) final-state mapping |
-| GE.E11e | `DISFact.GE.blobMapMom_onShell` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |

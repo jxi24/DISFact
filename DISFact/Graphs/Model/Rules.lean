@@ -11,10 +11,16 @@ rules, keyed by `VertexKind nf` for the evaluator `GE.termEval`/`GE.termEvalD` (
 Slot `i` carries the Lorentz slot `x i`, the momentum `p i` and the adjoint label `a i`; the
 evaluator matches slots to half-edges by `Γ.g.field h` (for equal species, e.g. the gluons of
 `ggg`, any assignment may be used: the full vertex is Bose symmetric).
-* `.quark f` is the slot where the quark *enters* the vertex along the fermion flow (the `ψ`
-  slot, UFO particle `q`), `.antiquark f` the slot where it leaves (`ψ̄`, UFO `q~`).
-* **Momenta are incoming** (UFO convention): `p i` flows *into* the vertex. G's
-  `Term.vertexMom h` flows out of `vtx h`, so `p i = −vertexMom h`.
+* **All-outgoing** (UFO standard, decision Q-UFO, project lead 2026-12-03): every slot's species
+  and momentum are those *leaving* the vertex. `.quark f` (UFO `q`) is the slot where the quark
+  leaves along the fermion flow (the `ψ̄` end, row index of `Γ(μ,2,1)` and `T(a,2,1)`),
+  `.antiquark f` (UFO `q~`) the slot where it enters (the `ψ` end).
+* With G's half-edge convention (`Γ.g.field h` = species leaving `vtx h`, `Term.vertexMom h`
+  flowing out of `vtx h`) slots match half-edges **by equal species**, and `p i = +vertexMom h`.
+* Changed 2026-12-03 (lead review of PR #15): previously documented as incoming
+  (`.quark f` = quark entering, `p i = −vertexMom h`). No Lean statement changed; the
+  orientation is checked by the Ward identity of the generated rules
+  (`scripts/oracle/ward_from_lean.py`: outgoing passes, incoming fails).
 * The photon of `current f` and `ctCurrent f j` is external (`VertexKind.signature`); its Lorentz
   slot is the separate argument `xγ`.
 
@@ -60,7 +66,8 @@ along the fermion flow) and its colour matrix as a function of the slots' adjoin
 * `qqg f`: UFO `+i g_s γ^μ T^a` ([N.K1]), gluon slot `2`;
 * `current f`: `+i e Q_f γ^μ` (Q4, charge from the theory; agrees with the UFO photon vertex,
   [N.R4]), photon slot `xγ`;
-* `ctQuark f j`: `+i ct p̸`, `p = p 1` the incoming quark momentum (along the fermion flow);
+* `ctQuark f j`: `+i ct p̸`, `p = p 1` the momentum of the quark leaving through slot `.quark f`,
+  i.e. the momentum along the fermion flow (the same on both sides of a two-point insertion);
 * `ctCurrent f j`: `+i e Q_f ct γ^μ`, photon slot `xγ` (Q-H1; no bare-coupling factor `μ^{2ε}`, B20).
 `ct` is the counterterm coefficient (G's `Kin.ct`), `G = g_s`, `ee = e`. -/
 noncomputable def lineRule (th : QCDTheory) (G ee : ℝ) (ct : ℂ) (left : Bool)
