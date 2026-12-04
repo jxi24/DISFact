@@ -223,7 +223,8 @@ noncomputable def uvCompensator (F : ℂ → ℝ → ℂ) : ℂ := deriv (fun ε
 `ε = 0`; `termEvalD` uses the same formula at `ε`. By [G.35s.5], [G.35s.6] and [G.35s.7], its
 dim-reg value is the MS-bar counterterm up to `O(ε)`, when `ε ↦ A(ε)` is differentiable at `0`.
 Valid for the real-target integrand (`K⁺ > 0`); see `NOTES/report-agent-M-phaseT-vertex.md` §5
-for exact `K⁺ = 0` kinematics. -/
+for exact `K⁺ = 0` kinematics. For `r = 0` integrands that depend on `t` only; the
+4-dimensional `termEval` with `k_T ≠ 0` uses the ray version [G.35s.d9]. -/
 noncomputable def uvSubtraction (F : ℂ → ℝ → ℂ) (μ : ℝ) (ε : ℂ) (t : ℝ) : ℂ :=
   uvLead (F ε) + uvLogCoeff (F ε) / ((t : ℂ) + (μ : ℂ) ^ 2) - uvCompensator F * uvBump μ t
 
@@ -286,5 +287,43 @@ theorem selfEnergy_compensator_eq_log {μr : ℝ} (hμ : μr ≠ 0) (ρ₀ : ℂ
   rw [h.deriv, hl]
   push_cast
   ring
+
+
+/-! ### Angle-dependent (ray) version for the 4-dimensional integrand
+
+For `k_T ≠ 0` (real targets) the 4-dimensional integrand depends on the direction of `l_T`, not
+only on `t = l_T²`. Subtracting only the angular average would leave the traceless angular part of
+the `|l_T|⁻²` term in the remainder, which is only conditionally integrable (Agent G, #22). So
+`termEval` subtracts the asymptote along rays; the compensator is still computed from the
+angle-averaged `ε`-family (the dim-reg value only sees the average). -/
+
+/-- **[G.35s.d9a] Ray coefficients** of `F : ℝ² → ℂ` along the ray `λ ŵ`, `λ → ∞`:
+`F(λŵ) = F₀(ŵ) + F₋₁(ŵ)/λ + A(ŵ)/λ² + o(λ⁻²)`. -/
+noncomputable def rayLead (F : EuclideanSpace ℝ (Fin 2) → ℂ) (w : EuclideanSpace ℝ (Fin 2)) : ℂ :=
+  limUnder atTop fun lam : ℝ => F (lam • w)
+
+/-- **[G.35s.d9b]** The `λ⁻¹` ray coefficient `F₋₁(ŵ)`. -/
+noncomputable def rayLin (F : EuclideanSpace ℝ (Fin 2) → ℂ) (w : EuclideanSpace ℝ (Fin 2)) : ℂ :=
+  limUnder atTop fun lam : ℝ => (lam : ℂ) * (F (lam • w) - rayLead F w)
+
+/-- **[G.35s.d9c]** The `λ⁻²` ray coefficient `A(ŵ)`. -/
+noncomputable def rayLog (F : EuclideanSpace ℝ (Fin 2) → ℂ) (w : EuclideanSpace ℝ (Fin 2)) : ℂ :=
+  limUnder atTop fun lam : ℝ =>
+    (lam : ℂ) ^ 2 * (F (lam • w) - rayLead F w - rayLin F w / (lam : ℂ))
+
+/-- **[G.35s.d9] The option (iii′) subtraction for the 4-dimensional integrand, along rays**
+(decision of the project lead, 2026-12-04; Agent G's question on #22). For the term's integrand
+`F` at fixed `l⁺` as a function of `v = l_T ∈ ℝ²`, and its angle-averaged `d`-dimensional family
+`Fbar ε t` (the input of [G.35s.d8]):
+`s(v) = F₀(v̂) + F₋₁(v̂)/|v| + A(v̂)/(|v|² + μ²) − C · b(|v|²)`, `C = uvCompensator Fbar`.
+Then `F − s = o(|v|⁻²)` along every ray, with no leftover angular `|v|⁻²` term; the extra terms
+are bounded or `O(|v|⁻¹)` near `v = 0`, hence locally integrable in 2 dimensions, and in dim reg
+the `F₀`, `F₋₁` terms are scaleless while the `A` term sees only the angular average, so the
+dim-reg value is the one of [G.35s.d8] (at `v = 0` the junk value is irrelevant: a null set). -/
+noncomputable def uvSubtractionRay (F : EuclideanSpace ℝ (Fin 2) → ℂ) (Fbar : ℂ → ℝ → ℂ)
+    (μ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : ℂ :=
+  rayLead F (‖v‖⁻¹ • v) + rayLin F (‖v‖⁻¹ • v) / (‖v‖ : ℂ) +
+    rayLog F (‖v‖⁻¹ • v) / ((‖v‖ : ℂ) ^ 2 + (μ : ℂ) ^ 2) -
+    uvCompensator Fbar * uvBump μ (‖v‖ ^ 2)
 
 end DISFact
