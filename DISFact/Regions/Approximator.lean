@@ -1,3 +1,4 @@
+import DISFact.Graphs.GraphValues
 import DISFact.Regions.Region
 import DISFact.Graphs.FeynmanRules
 import DISFact.Subtraction.Identity

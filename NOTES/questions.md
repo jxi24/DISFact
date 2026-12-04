@@ -181,6 +181,80 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
 
 ## Open from Agent M, B12 report (2026-12-03; `NOTES/report-agent-M-B12.md`)
 
+- **Q-G3 — `k⁻` of target-leg loops with no `δ⁺`. DECIDED (project lead, 2026-12-03, relayed by
+  the orchestrator): approved.** In graphs whose target blob has more than two legs, a target-leg
+  loop can have no cut `δ⁺` left to fix its minus component, and `T.amp` is not analytic in `k⁻`
+  (H3). Its `k⁻` integral is a Lebesgue integral inside `disIntegrand` [G.35]
+  (`NOTES/design-graph-values.md` §2(c)). (`GE.termEval`, G.35)
+- **Q-G4 — does `T.amp` include its leg propagators? DECIDED (project lead, 2026-12-03, relayed):
+  yes.** `T.amp` is the full, unamputated blob; target-leg lines carry no extra `1/(k² + i0)`.
+  Original question: The
+  evaluator `GE.termEval` must decide whether a target-leg line (from the target blob to a hard
+  vertex) carries a propagator `1/(k² + i0)`. Proposal: no. `T.amp` is the full, unamputated
+  blob, so its legs' propagators are inside it, as H3's decay in the leg virtualities suggests. An
+  amputated `T.amp` would put `1/(k² + i0)` on every leg line, which is singular at `k² = 0` inside
+  the target-leg integration. (G.29 `TargetSubgraph.amp`, `GE.termEval`, `GE.termEvalD`)
+- **Q-G5 — overall normalization of the graph values. DECIDED (project lead, 2026-12-03, relayed):
+  approved.** Fixed against Agent H's Born check `F₂⁽⁰⁾ = x Σ e_q² f_q`, coordinated with H.
+  Original question: The
+  four-dimensional evaluation [GE.14] uses: `1/(4π)` from the hadronic tensor of Q9; `(2π)^{−4}`
+  per loop, **including target-leg loops** (this assumes `T.amp` is normalized so that the target
+  legs are integrated with `d⁴k/(2π)⁴`); `2π δ⁺` per cut line; `e` stripped (the charges `Q_f`
+  kept); `g_s = 4π`, so the value is the coefficient of `(g_s/4π)^{gPower}`; and the d-dimensional
+  `F_i` projectors of Q9 inverted at `d = 4`. Proposal: fix all of these against the Born check
+  `F₂⁽⁰⁾ = x Σ e_q² f_q` (Agent H's per-topology checks). (GE.14, GE.15, G.34, G.35)
+- **Q-G6 — how `evalD` [GE.15] realizes `d`-dimensional numerators. DECIDED (project lead,
+  2026-12-03, PR #14): option (a), CDR at the word level.** Build N's `DiracWord` with symbolic
+  `l_T`, reduce `l̸_T X l̸_T ↦ (l_T²/(d − 2))·sandwich_T(X)` before evaluating in
+  `DiracModelD.rules d`; target-leg indices stay 4D; N owns the reduction lemma. Original question: `termEval` (`d = 4`) sums explicit `Fin 4` Dirac and Lorentz components. In
+  `evalD` that is not enough for CDR, which Q-M3 needs and the textbook MS-bar coefficient
+  functions assume:
+  - loop-internal Lorentz contractions on one fermion line need N's `sandwich`
+    (`DiracModelD.contract d`, `γ^μ X γ_μ` over `d` dimensions);
+  - after the `l⁻` integral the transverse loop momentum appears as `l̸_T … l̸_T` inside the
+    traces. Its angular average must be `l_T^i l_T^j → δ^{ij} l_T²/(d − 2)`, i.e. a transverse
+    sandwich over `d − 2` dimensions (`γ_T^i X γ_{T,i} = γ^μ X γ_μ − γ⁺Xγ⁻ − γ⁻Xγ⁺`). An explicit
+    2D average gives `/2` instead. The difference is `O(ε)` times poles: a finite scheme change.
+
+  Options:
+  - **(a) CDR at the word level (recommended).** Build each term's numerator as N's `DiracWord`
+    with the transverse loop momentum symbolic, then reduce `l̸_T X l̸_T ↦ (l_T²/(d − 2))·sandwich_T(X)`
+    by word rewriting before evaluating in `DiracModelD.rules d`. Target-leg indices stay 4D
+    (Q17), and so do contractions between different chains: at one loop in DIS, only the target
+    gluon of `γ*g → qq̄` contracts across lines, and it is 4D anyway. Cost: a symbolic layer
+    (word rewriting plus a reduction lemma), on the order of N's chain file.
+  - **(b) A four-dimensional-numerator scheme** (FDH/DRED-like): explicit 4D numerators, with
+    only the radial measure continued. It is simple, but it is not MS-bar CDR. It needs explicit
+    scheme-conversion terms, and it breaks the match with the textbook `C⁽¹⁾`.
+  - **(c) Phase C only:** `evalD` delegates the one-loop topologies to H's closed forms (tests
+    only per decision 1B, so this would reverse 1B for evalD).
+  (GE.15, G.34, G.36, Q-M3)
+- **Q-G7 — crossed Lorentz contractions in `evalD` [GE.15]. DECIDED (project lead, 2026-12-04,
+  relayed): option (a).** Crossed pairs are un-crossed symbolically in the word layer with
+  `{γ^μ, γ^ν} = 2g^{μν}`, then evaluated as nested `sandwich`es; Agent N owns the reduction.
+  Original question:
+  Word-level CDR (Q-G6 (a)) evaluates a `d`-dimensional contraction as N's `sandwich`
+  `γ^μ X γ_μ` (`DiracModelD.contract d`), which is valid only for **nested** pairs: `contract d`
+  does not commute with left multiplication. In the one-loop DIS cut graphs, the photon pair
+  (contracted with the `F_i` projector across the cut) and the gluon pair sit on the same fermion
+  line. In the real-emission interference graphs (ISR·FSR*) they are **crossed**:
+  `γ^ν … γ^ρ … γ_ν … γ_ρ`. The same holds for the vertex-correction graph with the photon pair. Also,
+  the tree graphs need the `d`-dimensional photon contraction, because at `k = 2` the counterterm
+  graphs are pole × tree, so the tree's `O(ε)` part counts. So `termEvalD` cannot reuse the
+  four-dimensional `termEval`, even for trees. Options:
+  - **(a) Un-cross symbolically (recommended):** extend N's word layer with a reduction that
+    moves one `γ` of a crossed pair across the other pair using `{γ^μ, γ^ν} = 2g^{μν}` until all
+    pairs are nested, then evaluate with `sandwich`. It is a finite rewriting with a correctness
+    lemma for every `DiracTraceRules d`; size about N's CDR file.
+  - **(b) Photon indices in four dimensions:** contract the photon pair with the `F_i` projector
+    in `d = 4` and keep only the loop gluon `d`-dimensional (HV-like for the external photon).
+    Simpler, but a scheme change for `C⁽¹⁾`: the `O(ε)` projector terms times the collinear poles
+    differ from the textbook CDR `C⁽¹⁾`. It would need a conversion lemma.
+  - **(c) A model of `DiracTraceRules d` in which `contract` is a genuine trace contraction**
+    (infinite-dimensional Clifford algebra), so contractions commute with multiplication and
+    crossed pairs need no rewriting. This is the mathematically cleanest option, but a research
+    project.
+  (GE.15, G.34, G.36, Q-G6)
 - **Q-M1 — renormalization of the EM current (B16). DECIDED (lead 2026-12-03): F1**, a
   `ctCurrent f j` vertex kind (preparing for massive quarks and off-shell legs). The
   one-loop Ward identity [W.1] follows once H1 includes the finiteness of the off-shell quark
@@ -235,6 +309,8 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   `SM_NLO/` so the generator can be rerun on it?
 - **Q-N3 — Ghost propagator. DECIDED (project lead, 2026-12-03): approved, `i δ^{ab}/(p² + i0)`.** Q4 fixes `L_gh = −c̄ ∂^μ D_μ c` but no ghost propagator; the model
   layer uses the one it implies, `i δ^{ab}/(p² + i0)` ([N.P3]). Confirm.
+
+
 - **Q-B19 — real target: final-state singularity inside the target-leg integral (B19). DECIDED
   (lead 2026-12-03): option (A), a Hölder-continuity clause in H3.** Supersedes the earlier
   "move to phase T". Collins §11.2.1: pointwise-in-`x` factorization holds only for smooth targets;
@@ -312,6 +388,28 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   - Then `f_q(ξ) = ∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) Σ_c tr[(γ⁺/2) Φ_{·c,·c}]`, which is Collins (6.31).
   - Recorded in the G.29 docstring; type unchanged. (G.29, G.36, GE.14)
 
+
+- **Q-G8 — antiquark PDF operator rule and the antiquark-left orientation of `T.amp` (pending,
+  Agent G with Agent H, 2026-12-04).** Needed by H's Born check H.B1 (`f_q + f_q̄`). In the
+  evaluator, `opFactor` [GE.E13a] gives `0` for `pdfOp (.antiquark f)`.
+  - Collins: the antiquark operator is the charge conjugate of the quark one (Q7). Equivalently, at
+    the level of the quark-operator correlator, `f_q̄(ξ) = −f_q(−ξ)`: the antiquark carries `−k`.
+  - Q-G29 fixes `T.amp` only on the leg order `[(.quark f, true), (.antiquark f, false)]`. A
+    struck antiquark, in DIS and in the PDF graph alike, uses `[(.antiquark f, true),
+    (.quark f, false)]`, whose Dirac orientation and normalization are not stated.
+  - **Proposal (G):**
+    1. Antiquark-left legs: `T.amp_{ic,jc'}(k) = Φ̄_{ic,jc'}(k) = ∫ d⁴z e^{ik·z}
+       ⟨P|ψ_{jc'}(0) ψ̄_{ic}(z)|P⟩`. Here `ψ̄(z)` annihilates the antiquark that leaves `T` on the
+       left with momentum `k`, row `i` is its Dirac index, and `ψ(0)` is the conjugate-side field.
+       This mirrors Q-G29, whose `ψ(z)` annihilates the quark leaving on the left.
+    2. Operator rule: `s · (γ⁺/2)[hL, hR]` once per operator pair, i.e. the transpose of the quark
+       rule `(γ⁺/2)[hR, hL]` (fermion flow reversed), with colour `δ` and `k⁺ = ξP⁺` on the
+       antiquark leg. The sign `s ∈ {±1}` comes from the Grassmann reordering in the charge
+       conjugate: expected `s = −1`, matching `f_q̄(ξ) = −f_q(−ξ)`.
+    3. Fix `s` and the precise form of 1 so that `f^{(0)}_{q̄/q̄} = δ(1 − ξ)` (Q7, tree level). H.B1
+       then checks the DIS side against it with the same `T.amp`.
+  - Lead decision needed only if G and H disagree, or if the convention in 1 is to go into the
+    G.29 docstring (an approved definition). (GE.E13a, G.29, G.36, H.B1)
 
 ## Joint non-vacuity (project lead, 2026-12-03)
 
