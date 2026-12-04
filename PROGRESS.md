@@ -881,6 +881,26 @@ expected).
 | G.35s.1 | `DISFact.tendsto_tuned_sub_msbar` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuning kills the finite part |
 | G.35s.3 | `DISFact.tunedMassSq_vertex` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the current vertex |
 | G.35s.4 | `DISFact.tunedMassSq_selfEnergy` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the quark self-energy |
+| N.U1 | `DISFact.Chain.Atom` | `DISFact/Graphs/Uncross.lean` | inductive | def | Atom of a flat fermion line |
+| N.U1 | `DISFact.Chain.FTerm` | `DISFact/Graphs/Uncross.lean` | abbrev | def |  |
+| N.U1 | `DISFact.Chain.Atom.vecOf` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U1 | `DISFact.Chain.Atom.isIdx` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U1 | `DISFact.Chain.Atom.hasLabel` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U2 | `DISFact.Chain.wordEnv` | `DISFact/Graphs/Uncross.lean` | def | def | Value of a product of atoms |
+| N.U2 | `DISFact.Chain.fsum` | `DISFact/Graphs/Uncross.lean` | def | def | Value of a list of terms |
+| N.U3 | `DISFact.Chain.cpairRev` | `DISFact/Graphs/Uncross.lean` | def | def | The Clifford recursion for one pair |
+| N.U3 | `DISFact.Chain.cpair` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U4.aux | `DISFact.Chain.fsum_map_neg_append` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U4 | `DISFact.Chain.fsum_cpair` | `DISFact/Graphs/Uncross.lean` | theorem | proved | The recursion is exact for any contraction rule |
+| N.U5.aux | `DISFact.Chain.sum_η_g_γ` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U6 | `DISFact.Chain.S4` | `DISFact/Graphs/Uncross.lean` | def | def | The genuine four-dimensional index contraction |
+| N.U6 | `DISFact.Chain.S4_mul_slash` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U6 | `DISFact.Chain.S4_one` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.swLin_mul_slash` | `DISFact/Graphs/Uncross.lean` | theorem | proved | The model's sandwich obeys the recursion in every dimension |
+| N.U5.aux | `DISFact.Chain.rules_γ` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.swLin_one` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.fsum_cpair_rules` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness in every dimension (nested pairs) |
+| N.U6 | `DISFact.Chain.fsum_cpair_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness at `d = 4` against the index sum |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
