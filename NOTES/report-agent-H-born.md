@@ -56,3 +56,30 @@ Once (1) and (2) are fixed, the Lean statement of the check is
 `∑_{Γ ∈ disGraphs nf 0} termEval(disExpr Γ) → x Σ_q e_q² ∑_{Γ ∈ pdfGraphs nf q 0} termEval(pdfExpr Γ)`
 at leading power. Until `T.amp`'s convention is stated, it is an identity between the two
 integrands at `k⁺ = xP⁺`.
+
+## Update 2026-12-04: status after G's 76aaee3, and the statement to add with GE.15
+
+- **G's fixes (76aaee3, on #14):**
+  - `1/(4π)` and the photon weights apply to DIS terms only;
+  - the operator pair gives `(γ⁺/2)[hR, hL]` once;
+  - eikonal vertices and lines follow Q7;
+  - the cut eikonal `δ(k⁺ − ξP⁺)` is imposed in the integration stage.
+
+  This matches the ledger above. The pointwise 4D `termEval` of a PDF term is `0` by design (the `δ` sits on an integration variable), so the check goes through `evalD` (GE.15).
+- **Statement to add when GE.15 lands** (ID **H.B1**, file `DISFact/Graphs/BornCheck.lean`,
+  `sorry` + TODO row until proved):
+
+```lean
+/-- **[H.B1] Born normalization check (Q-G5)**: at `g_s⁰` the DIS sum is, at leading power,
+`F₂⁽⁰⁾ = x Σ_f e_f² (f_q + f_q̄)` with the bare tree-level PDFs of [H2.d3] (Q9 LO, Q-G29). -/
+theorem born_check (ren : MSbarScheme th radialDimReg) (T : TargetSubgraph th.nf)
+    (hT : T.CollinearScaling) {x μr : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1) (hμr : 0 < μr) (ε : ℂ) :
+    Tendsto (fun Q => ren.disSum T 0 .F2 x Q μr ε) atTop
+      (𝓝 ((x : ℂ) * ∑ f, ((th.charge f : ℝ) : ℂ) ^ 2 *
+        (ren.pdfBare T 0 (.quark f) μr ε x + ren.pdfBare T 0 (.antiquark f) μr ε x)))
+```
+
+  Notes:
+  - `g_s⁰` graphs have no loop other than the target legs, so neither side depends on `ε`.
+  - The limit `Q → ∞` is needed: `disGraphs nf 0` also contains blobs with more legs (both currents on different quark lines), which are power suppressed. The handbag is exact only at leading power (`x_N → x`, `K̸ → q⁻γ⁺`).
+  - Requires the antiquark operator rule, which G still has marked as `0`.

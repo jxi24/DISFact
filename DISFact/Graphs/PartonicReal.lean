@@ -180,6 +180,32 @@ theorem endpointDR_gluonYIntegrand (z : ℝ) {ε : ℂ} (h0 : ε ≠ 0) (h1 : �
   simp only [DR.affExp, k1, k2]
   ring_nf
 
+/-- **[G.37.G3] The `y`-integrand of `γ*g → qq̄`, `p_μp_ν` projection** (oracle
+`scripts/oracle/real_gq.py`): `L_pp = 8(1 − z)/z`, independent of `y`, times `(y(1 − y))^{−ε}`. -/
+noncomputable def gluonYIntegrandPP (z : ℝ) (ε : ℂ) (y : ℝ) : ℂ :=
+  8 * (1 - (z : ℂ)) / (z : ℂ) * ((y * (1 - y) : ℝ) : ℂ) ^ (-ε)
+
+/-- **[G.37.G4] Its `y` integral:** `8(1 − z)/z · B(1 − ε, 1 − ε)` for `‖ε‖ < 1` (finite). -/
+theorem endpointDR_gluonYIntegrandPP (z : ℝ) {ε : ℂ} (h1 : ‖ε‖ < 1) :
+    DR.endpointDR (gluonYIntegrandPP z) 1 ε =
+      8 * (1 - (z : ℂ)) / (z : ℂ) * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (1 - ε + (1 - ε))) := by
+  have hre := SE.re_lt_one_of_norm_lt_one h1
+  have hne : ∀ a : ℂ, a.re ≠ 0 → a ≠ 0 := fun a h ha => h (by rw [ha]; rfl)
+  have hdom : ε ∈ DR.betaGenDomain 1 (-1) 1 (-1) := by
+    constructor <;> simp [DR.affExp] <;> linarith
+  have hp1 : DR.affExp 1 (-1) ε ≠ 0 := hne _ (by simp [DR.affExp]; linarith)
+  have hW : ∃ ε', 0 < (DR.affExp 1 (-1) ε').re ∧ 0 < (DR.affExp 1 (-1) ε').re :=
+    ⟨0, by norm_num [DR.affExp], by norm_num [DR.affExp]⟩
+  rw [DR.endpointDR, DR.endpointRegAny_smul_betaGen hW hdom hp1 hp1 (8 * (1 - (z : ℂ)) / (z : ℂ))
+    (fun y hy => ?_)]
+  · simp only [DR.affExp]; ring_nf
+  · have hy0 : 0 < y := hy.1
+    have h1y : 0 < 1 - y := by linarith [hy.2]
+    simp only [gluonYIntegrandPP, DR.betaGen, DR.affExp]
+    rw [ofReal_mul, mul_cpow_ofReal_nonneg hy0.le h1y.le,
+      show ((1 - y : ℝ) : ℂ) = 1 - (y : ℂ) by push_cast; ring,
+      show (1 : ℂ) + -1 * ε - 1 = -ε by ring]
+
 end PartonicR
 
 end DISFact
