@@ -676,3 +676,38 @@ Options:
 - (c) Re-derive which pieces of G's phase-C vertex (the `Γ(−ε) x^{−1−ε}` endpoint term) carry the
   missing UV pole, and subtract at the endpoint as well.
 Decision needed (lead, with Agent I for P4).
+
+## B25 — H5 per sum of cuts (B21 (A)) needs more than "per sum of cuts" — OPEN (lead)
+
+*Found by the region-terms agent, 2026-12-04, starting the restatement ordered by the B21 (A)
+decision (#22, comment 7412617427: "H5 `integrable`, and the remainder, are stated per sum of cuts
+of each forward graph"). Work on the restatement is stopped, as instructed, because it needs the
+two changes below, which go beyond "per sum of cuts". Affects:* H4, H5, P3.e, P3, R.15, P5.1a.
+
+Grouping is easy: the forward graph of a cut graph is `Γ.g`, its cuts are the side assignments
+`s` with `⟨Γ.g, s⟩ ∈ disGraphs nf k`, and `LoopMomenta ⟨G, s⟩ = Fin G.loops → LF.Momentum` does not
+depend on `s`, so a sum `∑_s f ⟨G, s⟩ ℓ` typechecks. Two things do not follow:
+1. **Common loop variables.** The canonical routing [GE.7a]–[GE.7p] builds its spanning tree
+   through the uncut lines first ([GE.7b]), so the chords, i.e. the loop coordinates, depend on the
+   cut ([GE.E14d]: every cut line is a coordinate). At the same `ℓ`, the virtual and the
+   real-emission cut of one forward graph are evaluated at different momenta (different target-leg
+   `k`: B19's "different supports in `k`"). `∑_s disIntegrand ⟨G, s⟩ ℓ` is then a sum of
+   functions of unrelated variables, and integrability of that sum is not the KLN cancellation. A
+   per-sum statement needs one routing per forward graph (cut-independent), or an explicit
+   unimodular change of variables per cut, chosen together with the B19 (A)/B24 (a) mapping.
+2. **The pointwise bounds cannot be summed with the current H4.** P3.e bounds `|r|` by
+   `K · min((λ*/Q)^a, (m/λ*)^b) · E` from the collinear and hard bounds at the *same* `λ*`, and H4
+   integrates that weight against `E`, both per cut graph. Per-graph bounds plus per-graph H4
+   already imply (given measurability) per-graph integrability of `r`, which B21 showed false, so the bounds must move to
+   the sum too. But `collinearScale` and the envelope are per cut graph (regions and loop
+   variables differ between cuts), and from `|∑ r_s| ≤ C ∑_s a_s E_s` and `≤ C ∑_s b_s E_s` one
+   cannot get `≤ K ∑_s min(a_s, b_s) E_s`. So either
+   - (i) H4 and H5 per forward graph: one envelope `E_G` and one collinear scale `λ*_G` per forward
+     graph (e.g. `min_s` of the cuts' scales, in common loop variables, item 1); this changes H4's
+     data and `collinearScale`; or
+   - (ii) keep H4 per cut graph and replace H5's `collinear`/`hard` remainder clauses by one
+     combined clause per sum of cuts, `|∑_s r_s| ≤ C ∑_s accuracyWeight(λ*_s) E_s` a.e. (with
+     `integrable` for the sums); P3 then follows directly from H4. Smaller change, but H5 loses its
+     separate collinear/hard form (Q14).
+   Recommendation: (ii) for the one-loop theorem, together with a cut-independent routing per
+   forward graph for item 1 (G's routing, with the B19 (A)/B24 (a) mapping on the blob).
