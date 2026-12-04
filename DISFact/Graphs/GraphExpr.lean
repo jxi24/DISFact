@@ -157,23 +157,24 @@ def bfs : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
 /-- **[GE.7c] Up half-edge** of a vertex in the spanning tree (`none` at the root). -/
 def up (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) := (bfs Γ v).bind id
 
-/-- **[GE.7c'] Shortest-path search for `q`** from the root (the left photon vertex) through all
-lines. -/
-def qUp (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) :=
-  (bfsFrom Γ (fun _ => true) (rootInit Γ) Γ.g.nV v).bind id
+/-- **[GE.7c'] Search for `q`'s path** from the root (the left photon vertex) through the lines
+with no end in the avoided vertex set `S` (`S = ∅`: all lines; Q-I6). -/
+def qUp (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) :=
+  (bfsFrom Γ (fun h => decide (Γ.g.vtx h ∉ S) && decide (Γ.g.vtx (Γ.g.pair h) ∉ S)) (rootInit Γ)
+    Γ.g.nV v).bind id
 
 /-- **[GE.7c''] The `q` path:** the up half-edges of the shortest path from the photon vertex right
 of the cut back to the root (empty if there is none). -/
-def qPathAux : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nH)
+def qPathAux (S : Finset (Fin Γ.g.nV)) : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nH)
   | 0, _ => []
-  | n + 1, v => match qUp Γ v with
-    | some h => h :: qPathAux n (Γ.g.vtx (Γ.g.pair h))
+  | n + 1, v => match qUp Γ S v with
+    | some h => h :: qPathAux S n (Γ.g.vtx (Γ.g.pair h))
     | none => []
 
 /-- **[GE.7c'''] The `q` path** from the right photon vertex. -/
-def qPath : List (Fin Γ.g.nH) :=
+def qPath (S : Finset (Fin Γ.g.nV)) : List (Fin Γ.g.nH) :=
   match (List.finRange Γ.g.nV).find? (fun u => photonCharge Γ u == -1) with
-  | some r => qPathAux Γ Γ.g.nV r
+  | some r => qPathAux Γ S Γ.g.nV r
   | none => []
 
 /-- **[GE.7d]** A half-edge lies on the spanning tree. -/
@@ -221,35 +222,42 @@ def loopCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin �
 /-- **[GE.7m] Candidate `q` coefficients:** `q` flows along the shortest path [GE.7c'''] from
 the left photon vertex to the right one: `+1` out of each path vertex towards the right photon
 vertex, `−1` on the opposite half-edge, `0` elsewhere. -/
-def qCoeff (h : Fin Γ.g.nH) : ℤ :=
-  if (qPath Γ).contains h then -1 else if (qPath Γ).contains (Γ.g.pair h) then 1 else 0
+def qCoeff (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : ℤ :=
+  if (qPath Γ S).contains h then -1 else if (qPath Γ S).contains (Γ.g.pair h) then 1 else 0
 
 /-- **[GE.7n] Candidate coordinates:** the chord representatives. -/
 def coord (hlen : (chords Γ).length = Γ.g.loops) (j : Fin Γ.g.loops) : Fin Γ.g.nH :=
   (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩
 
 /-- **[GE.7o] The routing conditions** for the candidate, as a decidable proposition. -/
-def Checks (hlen : (chords Γ).length = Γ.g.loops) : Prop :=
+def Checks (S : Finset (Fin Γ.g.nV)) (hlen : (chords Γ).length = Γ.g.loops) : Prop :=
   (∀ h, loopCoeff hlen (Γ.g.pair h) = -loopCoeff hlen h) ∧
-  (∀ h, qCoeff (Γ.g.pair h) = -qCoeff h) ∧
+  (∀ h, qCoeff S (Γ.g.pair h) = -qCoeff S h) ∧
   (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, loopCoeff hlen h = 0) ∧
-  (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff h = photonCharge Γ v) ∧
+  (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff S h = photonCharge Γ v) ∧
   (∀ j, loopCoeff hlen (coord hlen j) = Pi.single j 1)
 
-instance (hlen : (chords Γ).length = Γ.g.loops) : Decidable (Checks hlen) := by
+instance (S : Finset (Fin Γ.g.nV)) (hlen : (chords Γ).length = Γ.g.loops) :
+    Decidable (Checks S hlen) := by
   unfold Checks; infer_instance
 
 end Canon
 
-/-- **[GE.7p] Canonical routing** (computable): the spanning-tree routing [GE.7a]–[GE.7n] if it
+/-- **[GE.7p'] Canonical routing avoiding `S`** (computable): the spanning-tree routing
+[GE.7a]–[GE.7n], with `q`'s path searched through the lines with no end in `S` [GE.7c'], if it
 passes the checks [GE.7o], else `none`. For concrete graphs it evaluates by `decide`. -/
-def canonicalRouting (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
+def canonicalRoutingAvoiding (Γ : CutGraph nf) (S : Finset (Fin Γ.g.nV)) :
+    Option (MomentumRouting Γ) :=
   if hlen : (Canon.chords Γ).length = Γ.g.loops then
-    if hc : Canon.Checks hlen then
-      some ⟨Canon.loopCoeff hlen, Canon.qCoeff, hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1,
+    if hc : Canon.Checks S hlen then
+      some ⟨Canon.loopCoeff hlen, Canon.qCoeff S, hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1,
         Canon.coord hlen, hc.2.2.2.2⟩
     else none
   else none
+
+/-- **[GE.7p] Canonical routing** (computable): [GE.7p'] with nothing avoided. -/
+def canonicalRouting (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
+  canonicalRoutingAvoiding Γ ∅
 
 /-- **[GE.7q] (TODO) Existence of the canonical routing.** For a well-formed cut graph with at
 least one vertex and total photon charge `0` (every DIS and PDF cut graph), the spanning-tree
@@ -271,6 +279,113 @@ def MomentumRouting.QAvoids {Γ : CutGraph nf} (R : MomentumRouting Γ) (S : Fin
 instance {Γ : CutGraph nf} (R : MomentumRouting Γ) (S : Finset (Fin Γ.g.nV)) :
     Decidable (R.QAvoids S) := by
   unfold MomentumRouting.QAvoids; infer_instance
+
+namespace Canon
+
+variable {Γ : CutGraph nf}
+
+/-- **[GE.7r]** A search sweep only records allowed half-edges, at their own vertex. -/
+theorem bfsStep_spec (allowed : Fin Γ.g.nH → Bool) (vis : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)))
+    (v : Fin Γ.g.nV) (h : Fin Γ.g.nH) (hv : bfsStep Γ allowed vis v = some (some h)) :
+    vis v = some (some h) ∨ (allowed h = true ∧ Γ.g.vtx h = v) := by
+  unfold bfsStep at hv
+  suffices H : ∀ (l : List (Fin Γ.g.nH)) (vis : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))),
+      (l.foldl (fun vis h =>
+        if allowed h then
+          match vis (Γ.g.vtx h), vis (Γ.g.vtx (Γ.g.pair h)) with
+          | none, some _ => Function.update vis (Γ.g.vtx h) (some (some h))
+          | _, _ => vis
+        else vis) vis) v = some (some h) →
+      vis v = some (some h) ∨ (allowed h = true ∧ Γ.g.vtx h = v) from H _ vis hv
+  intro l
+  induction l with
+  | nil => intro vis hv; exact Or.inl hv
+  | cons e es ih =>
+    intro vis hv
+    rw [List.foldl_cons] at hv
+    rcases ih _ hv with h1 | h1
+    · by_cases ha : allowed e = true
+      · simp only [ha, if_true] at h1
+        split at h1
+        · by_cases hve : Γ.g.vtx e = v
+          · subst hve
+            rw [Function.update_self] at h1
+            right; cases h1; exact ⟨ha, rfl⟩
+          · rw [Function.update_of_ne (Ne.symm hve)] at h1; exact Or.inl h1
+        · exact Or.inl h1
+      · simp only [ha, Bool.false_eq_true, if_false] at h1; exact Or.inl h1
+    · exact Or.inr h1
+
+/-- **[GE.7r']** The same for `n` sweeps. -/
+theorem bfsFrom_spec (allowed : Fin Γ.g.nH → Bool)
+    (init : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))) (n : ℕ) (v : Fin Γ.g.nV) (h : Fin Γ.g.nH)
+    (hv : bfsFrom Γ allowed init n v = some (some h)) :
+    init v = some (some h) ∨ (allowed h = true ∧ Γ.g.vtx h = v) := by
+  induction n generalizing v with
+  | zero => exact Or.inl hv
+  | succ n ih =>
+    rcases bfsStep_spec allowed _ v h hv with h1 | h1
+    · exact ih v h1
+    · exact Or.inr h1
+
+/-- **[GE.7r'']** Every half-edge of `q`'s path has no end in `S`. -/
+theorem qPath_avoids (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) (hh : h ∈ qPath Γ S) :
+    Γ.g.vtx h ∉ S ∧ Γ.g.vtx (Γ.g.pair h) ∉ S := by
+  have hup : ∀ v, qUp Γ S v = some h →
+      Γ.g.vtx h ∉ S ∧ Γ.g.vtx (Γ.g.pair h) ∉ S := by
+    intro v hv
+    unfold qUp at hv
+    obtain ⟨x, hx, hxh⟩ := Option.bind_eq_some_iff.mp hv
+    simp only [id] at hxh
+    subst hxh
+    rcases bfsFrom_spec _ _ _ v _ hx with h1 | h1
+    · unfold rootInit at h1; split at h1 <;> simp at h1
+    · simpa using h1.1
+  have haux : ∀ n v, h ∈ qPathAux Γ S n v → ∃ w, qUp Γ S w = some h := by
+    intro n
+    induction n with
+    | zero => intro v hv; simp [qPathAux] at hv
+    | succ n ih =>
+      intro v hv
+      unfold qPathAux at hv
+      split at hv
+      · rename_i e he
+        rcases List.mem_cons.mp hv with h1 | h1
+        · exact ⟨v, h1 ▸ he⟩
+        · exact ih _ h1
+      · simp at hv
+  unfold qPath at hh
+  split at hh
+  · obtain ⟨w, hw⟩ := haux _ _ hh
+    exact hup w hw
+  · simp at hh
+
+end Canon
+
+/-- **[GE.7s] The routing avoiding `S` keeps `q` off `S`** (interface Q-I6): whenever
+[GE.7p'] exists, it carries no `q` on any half-edge at a vertex of `S`. With `S = A(R)` this is
+the hypothesis `QAvoids (A R)` of Agent I's [RG.11.7]. -/
+theorem canonicalRoutingAvoiding_qAvoids (Γ : CutGraph nf) (S : Finset (Fin Γ.g.nV)) :
+    ∀ R ∈ canonicalRoutingAvoiding Γ S, R.QAvoids S := by
+  intro R hR h hS
+  unfold canonicalRoutingAvoiding at hR
+  split at hR
+  · split at hR
+    · simp only [Option.mem_def, Option.some.injEq] at hR
+      subst hR
+      show Canon.qCoeff S h = 0
+      unfold Canon.qCoeff
+      split
+      · rename_i hc
+        exact absurd hS (Canon.qPath_avoids S h (List.contains_iff_mem.mp hc)).1
+      · split
+        · rename_i _ hc
+          have := (Canon.qPath_avoids S _ (List.contains_iff_mem.mp hc)).2
+          rw [Γ.g.pair_invol] at this
+          exact absurd hS this
+        · rfl
+    · simp at hR
+  · simp at hR
 
 /-- **[GE.7] The routing used by the graph values:** the canonical routing [GE.7p] when it applies,
 else any routing (classical choice), else `none`. (That a routing exists for connected well-formed

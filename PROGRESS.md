@@ -797,6 +797,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.7n | `DISFact.GE.Canon.coord` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate coordinates |
 | GE.7o | `DISFact.GE.Canon.Checks` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing conditions |
 | GE.7p | `DISFact.GE.canonicalRouting` | `DISFact/Graphs/GraphExpr.lean` | def | def | Canonical routing |
+| GE.7p' | `DISFact.GE.canonicalRoutingAvoiding` | `DISFact/Graphs/GraphExpr.lean` | def | def | Canonical routing with q's path avoiding a vertex set (Q-I6) |
+| GE.7r | `DISFact.GE.Canon.bfsStep_spec` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | A sweep records only allowed half-edges |
+| GE.7r' | `DISFact.GE.Canon.bfsFrom_spec` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7r'' | `DISFact.GE.Canon.qPath_avoids` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | q's path has no end in the avoided set |
+| GE.7s | `DISFact.GE.canonicalRoutingAvoiding_qAvoids` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | The avoiding routing satisfies QAvoids S (Q-I6) |
 | GE.7q | `DISFact.GE.canonicalRouting_isSome` | `DISFact/Graphs/GraphExpr.lean` | theorem | sorry | (TODO) Existence of the canonical routing |
 | GE.7r | `DISFact.GE.MomentumRouting.QAvoids` | `DISFact/Graphs/GraphExpr.lean` | def | def | `q` avoids a vertex set |
 | GE.7 | `DISFact.GE.routing` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing used by the graph values |
@@ -893,6 +898,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.25b | `DISFact.GE.vertexCorrLeft_mem_disGraphs` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved |  |
 | GE.25c | `DISFact.GE.vertexCorrLeft_isRegion` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved | {target} is a region |
 | GE.25d | `DISFact.GE.canonicalRouting_vertexCorrLeft_not_qAvoids` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved | Canonical q path passes the target (Q-I6 as stated fails) |
+| GE.25e | `DISFact.GE.canonicalRoutingAvoiding_vertexCorrLeft` | `DISFact/Graphs/GraphExprExamples.lean` | theorem | proved | The A-avoiding routing exists and avoids A |
 | G.34 | `DISFact.disGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Regulated value of a DIS cut graph |
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Four-dimensional integrand of a DIS cut graph |
 | G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Regulated value of a PDF cut graph |

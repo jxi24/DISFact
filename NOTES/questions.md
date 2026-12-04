@@ -483,6 +483,17 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
       be connected, so this is not automatic.
     - G is working on that fact. Until it is proved, Agent I keeps the `QAvoids` hypothesis
       ([RG.11.7]).
+    - **Per-region alternative, proved (G, 2026-12-04).** [GE.7p'] `canonicalRoutingAvoiding Γ S`
+      searches `q`'s path only through lines with no end in `S`. [GE.7s]
+      `canonicalRoutingAvoiding_qAvoids` (all graphs, all `k`, no `sorry`): whenever it exists, it
+      satisfies `QAvoids S`. `Term.route` is per term, so a region term for `R` can carry
+      `canonicalRoutingAvoiding Γ (A R)`, and [RG.11.7] then applies with no hypothesis.
+      - What remains is existence (`isSome`). It is the GE.7q argument with the `q` search
+        restricted to `H(R)`, which is connected and contains both photon vertices ([RG.5]).
+      - Example: [GE.25e] on the counterexample graph.
+      - **Needs the lead's decision:** the decision text says "for G's canonical routing". The
+        per-region routing changes which routing region terms use, though not any approved
+        statement.
 
 ## Joint non-vacuity (project lead, 2026-12-03)
 

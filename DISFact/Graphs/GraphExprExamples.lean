@@ -127,6 +127,14 @@ theorem canonicalRouting_vertexCorrLeft_not_qAvoids :
     ∃ R ∈ canonicalRouting (vertexCorrLeft (0 : Fin 1)), ¬ R.QAvoids ({0} : Finset (Fin 5)) := by
   decide
 
+/-- **[GE.25e]** The routing avoiding the region `A = {target}` [GE.7p'] exists on the same graph,
+and keeps `q` off `A` by [GE.7s]. -/
+theorem canonicalRoutingAvoiding_vertexCorrLeft :
+    (canonicalRoutingAvoiding (vertexCorrLeft (0 : Fin 1)) {0}).isSome = true ∧
+      ∀ R ∈ canonicalRoutingAvoiding (vertexCorrLeft (0 : Fin 1)) {0},
+        R.QAvoids ({0} : Finset (Fin 5)) :=
+  ⟨by decide, canonicalRoutingAvoiding_qAvoids _ _⟩
+
 end GE
 
 end DISFact
