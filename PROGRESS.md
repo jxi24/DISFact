@@ -492,6 +492,12 @@ expected).
 | F1.C10.aux | `DISFact.exists_normalized_family` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C10.aux | `DISFact.finrank_tracelessHerm` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C10 | `DISFact.sunGenerators_nonempty` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F2.16.aux | `DISFact.SUNGenerators.trace_sum_mul_sum` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved |  |
+| F2.16 | `DISFact.SUNGenerators.adj_orthogonal` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved | The adjoint matrix is orthogonal |
+| F2.16 | `DISFact.SUNGenerators.adj_conjTranspose` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved |  |
+| F2.17 | `DISFact.SUNGenerators.structConst_partial` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved | Partial invariance of the structure constants |
+| F2.18.aux | `DISFact.SUNGenerators.sum3_rot` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved |  |
+| F2.18 | `DISFact.SUNGenerators.quartic_invariant` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved | The four-gluon colour structure is invariant |
 | F2.4 | `DISFact.SUNGenerators.colorCF_sub_half_colorCA` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
 | F2.5 | `DISFact.SUNGenerators.sum_mul_gen_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^b T^a T^b = (C_F − C_A/2) T^a` |
 | F2.6 | `DISFact.SUNGenerators.comm_eq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Commutator |
@@ -850,6 +856,24 @@ expected).
 | N.K11 | `DISFact.Model.SM.qqg_color_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the quark–gluon vertex |
 | N.K11 | `DISFact.Model.SM.ggg_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the three-gluon vertex |
 | N.K11 | `DISFact.Model.SM.ghost_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the ghost–gluon vertex |
+| N.K12.aux | `DISFact.Model.SM.quartic` | `DISFact/Graphs/Model/SMChecksExtra.lean` | def | def |  |
+| N.K12.aux | `DISFact.Model.SM.quartic_inv` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
+| N.K12.aux | `DISFact.Model.SM.quartic_inv_acbd` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
+| N.K12.aux | `DISFact.Model.SM.quartic_inv_adbc` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
+| N.K12 | `DISFact.Model.SM.gggg_invariant` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved | Colour invariance of the four-gluon vertex |
+| N.F1 | `DISFact.Chain.Clifford.idx` | `DISFact/Graphs/OfMatrix.lean` | def | def | The 16 index lists |
+| N.F1 | `DISFact.Chain.Clifford.basisWord` | `DISFact/Graphs/OfMatrix.lean` | def | def | Clifford basis word |
+| N.F1 | `DISFact.Chain.Clifford.basisMat` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2 | `DISFact.Chain.Clifford.dualMat` | `DISFact/Graphs/OfMatrix.lean` | def | def | Dual basis |
+| N.F2a | `DISFact.Chain.Clifford.basisLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.dualLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.gammaLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.γ_single` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2b | `DISFact.Chain.Clifford.basisMat_eq` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2b | `DISFact.Chain.Clifford.dualMat_eq` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2c | `DISFact.Chain.Clifford.expand` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | Completeness of the Clifford basis |
+| N.F3 | `DISFact.Chain.Clifford.ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | def | def | The Dirac word of a 4 × 4 matrix |
+| N.F4 | `DISFact.Chain.Clifford.eval_ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | `ofMatrix` is exact in every dimension |
 | G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
 | G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |
