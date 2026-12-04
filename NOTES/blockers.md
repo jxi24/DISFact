@@ -594,3 +594,36 @@ an approved statement, and makes the Q8 docstrings literally true. G.34a's state
 `oneLoop_norm` and [G.37.V7] restated with `(4π)^ε` in place of `Γ(1 − ε)`; [G.34a.3]–[G.34a.5]
 statements unchanged. The oracle `scripts/oracle/real_qg.py` now gives `C⁽¹⁾_{2,q}` equal to the
 textbook with `Z⁽¹⁾ = S_ε` × pole.
+
+## B25 — the main theorem for `i = F2` asks for `F₂ = Σ C ⊗ f`, but at tree level `F₂ = x Σ e² f` (partonic-values agent, 2026-12-04) — OPEN, lead
+
+**Finding.** `conv C f x = ∫_x^1 dz/z C(z) f(x/z)` (+ the `δ` and plus parts) is the standard
+Mellin convolution with no prefactor. With the Q9 projectors, `disSum T k .F2` is the physical
+`F₂` (G's `photonSplit`, [GE.14]/[GE.15]; H's Born ledger `NOTES/report-agent-H-born.md`), and at
+`g_s⁰` it tends to `x Σ_f e_f² (f_q + f_q̄)(x)` ([H.B1], Q9: "LO `F₂ = x Σ e_q² (f_q + f_q̄)`").
+The main theorems ([P5.1], [P5.F], [P5]) at `k = 0`, `i = .F2` then need, for every admissible
+target and every `x ∈ (0, 1)`,
+
+  `x Σ_f e_f² (f_q + f_q̄)(x) = Σ_a conv (C 0 .F2 a rr rf) (pdf T 0 a) x`,
+
+with `C` chosen before the target and independent of `x`. This is impossible as soon as the tree
+densities of admissible targets separate points: for `f` supported away from `x` the right side
+forces the plus and regular parts of `C` to vanish, and then `c f(x) = x e² f(x)` forces `c = x`
+for every `x`. (`F₁` is fine: `F₁ = F₂/2x = ½ Σ e² f` at LO has the convolution form.) The
+textbook formula is `F₂(x) = x Σ e² ∫_x^1 dξ/ξ C₂(x/ξ) f(ξ)`, i.e. `F₂/x = Σ e² C₂ ⊗ f`.
+
+**Options.**
+- **(a)** The `F2` slot computes `F₂/x`: divide G's `F₂` projector weight by `x` ([GE.14],
+  [GE.15]; [G.3]/[G.34] docstrings and Q9 say "`F₂/x`"). No theorem statement changes. The partonic
+  value [G.37] with the same projector at `x = z` is then exactly the textbook `C₂` (partonic
+  `F₂/z`, Born `δ(1 − z)`), and [H.B1] reads `F₂⁽⁰⁾/x → Σ e² (f_q + f_q̄)`.
+- **(b)** Keep `F₂` and change the main theorems: for `i = .F2` multiply the convolution sum by
+  `x` (e.g. a factor `i.xFactor x` with `F1 ↦ 1`, `F2 ↦ x`). This changes the approved statements
+  of [P5.1], [P5.F], [P5] and the blueprint sketch; [G.37] for `F2` must then be partonic `F₂/z`
+  (an extra `1/z` in its body).
+- **(c)** Use the momentum density `ξ f(ξ)` for `F2`: changes `pdf`, not recommended.
+
+**Recommendation: (a).** It is local to the projector weight, keeps every approved theorem
+statement, and makes [G.37] for `F2` the textbook coefficient function with no extra factor.
+Until decided, [H.B1] is stated as in Q9 (`F₂ → x Σ e² (f_q + f_q̄)`); under (a) it is restated
+with `F₂/x`.

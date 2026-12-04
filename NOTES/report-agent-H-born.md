@@ -83,3 +83,31 @@ theorem born_check (ren : MSbarScheme th radialDimReg) (T : TargetSubgraph th.nf
   - `g_s⁰` graphs have no loop other than the target legs, so neither side depends on `ε`.
   - The limit `Q → ∞` is needed: `disGraphs nf 0` also contains blobs with more legs (both currents on different quark lines), which are power suppressed. The handbag is exact only at leading power (`x_N → x`, `K̸ → q⁻γ⁺`).
   - Requires the antiquark operator rule, which G still has marked as `0`.
+
+## Update 2026-12-04 (b): antiquark target (Q-G8), and the statement in Lean
+
+Partonic-values agent (takes over from Agent H on PR #12).
+
+**Antiquark ledger** (Q-G8 decided by the project lead, 2026-12-04; from H's check on #24,
+comment 7410211481). On antiquark-left legs `[(.antiquark f, true), (.quark f, false)]`:
+
+| Factor | Value | Needed | OK? |
+|---|---|---|---|
+| target factor | `Φ̄_{ij}(k) = ∫ d⁴z e^{ik·z} ⟨P|ψ_j(0) ψ̄_i(z)|P⟩`, row `i` = Dirac index of the antiquark leaving `T` on the left | partonic `Φ̄_{ij} ∝ v_j v̄_i = (v v̄)_{ji}` | yes (G.29 docstring, cccd049 on #24) |
+| DIS chain | `Σ_{ab} X_{ab} Φ̄_{ab}`, `X = γ^μ (k̸ + q̸) γ^ν`: row of `X` pairs with row of `Φ̄` (transpose of the quark contraction `Σ X_{ab} Φ_{ba}`) | `Σ v̄(k) X v(k)` | **missing**: `openChain` [GE.E24] starts only from a quark leg leaving `T` on the left, so `termEvalD` of the antiquark handbag is `0` |
+| cut line | `K̸`, no extra sign (`Σ v v̄ = p̸` like `Σ u ū = p̸`; no closed fermion loop) | `K̸ · 2πδ⁺` | yes |
+| operator rule | `s · (γ⁺/2)[hL, hR]`, `s = antiquarkOpSign = +1` [GE.E13a], [GE.E13b] | `f_q̄ = ∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) Σ_{ab} (γ⁺/2)_{ab} Φ̄_{ab}` | yes |
+
+So at leading power `−g_{μν}W^{μν} = e_q² f_q̄(x)`, `P_μP_νW^{μν} = 0`, and `F₂ = x e_q² f_q̄(x)`
+with `s = +1`: the DIS side agrees with the tree-level normalization `f⁽⁰⁾_{q̄/q̄} = δ(1 − ξ)`.
+
+**Lean.** [H.B1] `BornCheck.born_check` is stated in `DISFact/Graphs/BornCheck.lean` (TODO,
+`sorry`), in the form drafted above. To prove it, the evaluator needs, on #24:
+1. PDF terms in `termEvalD` (the `pdfOp` pair and the cut eikonal `δ(k⁺ − ξP⁺)`), after B22 (a);
+2. the antiquark-left DIS chain (row above);
+3. the tree-PDF ↔ `f_q` lemma (B22 (a) check that `pdfGraphs nf (.quark f) 0` holds the tree graph).
+
+**B25 (new, `NOTES/blockers.md`).** The Q9 statement "LO `F₂ = x Σ e_q² (f_q + f_q̄)`", which
+[H.B1] checks, is incompatible with the main theorems' `F − Σ conv C (pdf)` for `i = F2`, since
+`conv` has no factor `x`. Recommendation: the `F2` slot computes `F₂/x` (option (a)). [H.B1] is then
+restated with `F₂/x`.
