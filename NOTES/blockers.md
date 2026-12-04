@@ -583,3 +583,44 @@ Options:
 - (c) Re-derive which pieces of G's phase-C vertex (the `Γ(−ε) x^{−1−ε}` endpoint term) carry the
   missing UV pole, and subtract at the endpoint as well.
 Decision needed (lead, with Agent I for P4).
+
+## B22 — PDF operator vertices: the signature of `pdfOp` has the wrong fermion flow on one side of the cut — OPEN (lead)
+
+*Found by Agent G, 2026-12-04, while writing the PDF chains of GE.15 for H's Born check H.B1.*
+*Affects:* [G.6], [G.7] (`VertexKind.signature`), [G.16] (`WellFormed.signature`), [G.21]
+(`PDFGraph`), [G.26] (`pdfGraphs`), and therefore [G.36] and every PDF statement in H2 and P4.
+
+**The problem.**
+- [G.16] `WellFormed` requires `field (pair h) = (field h).dual`. A half-edge's field is the
+  species *leaving* its vertex: the all-outgoing convention, Q-UFO.
+- [G.7] gives `pdfOp (.quark f)` the signature `{.quark f, .eikonal}`, and [G.21] puts a
+  `pdfOp a` vertex on each side of the cut.
+- So both operator vertices emit a quark. Their partners have field `.antiquark f`: both quark
+  lines flow *into* the rest of the graph, and fermion number is not conserved along the line.
+- In the tree graph, the target's two legs are both `.antiquark f`: `[(.antiquark f, true),
+  (.antiquark f, false)]`. That is not the leg pair of Q-G29 / G.29
+  (`[(.quark f, true), (.antiquark f, false)]`, the correlator `Φ` of `f_q`).
+- So `pdfGraphs nf (.quark f) 0` contains no graph whose value is Collins's `f_q`, and the
+  tree-PDF ↔ `f_q` check (H.B1) cannot be stated against [G.26].
+- The same holds for `.antiquark f`, mirrored. The gluon is self-dual and is not affected.
+
+**Which side is right.** Fermion flow on the forward amplitude:
+- On the **right** of the cut the quark flows from the operator into `T`. The operator's half-edge
+  is `.quark f` (the current signature), and `T`'s is `.antiquark f`.
+- On the **left** the quark leaves `T` (`T`'s half-edge `.quark f`, Q-G29) and is absorbed by `ψ`
+  in the operator. The operator's half-edge must be `.antiquark f`.
+- For the antiquark PDF (Q-G8 orientation) it is the reverse.
+
+**Options:**
+- (a) Keep one kind `pdfOp a`, and let [G.16] accept either `{a, eik}` or `{a.dual, eik}` for it,
+  i.e. `signature` returns the right-side multiset and `WellFormed` has a special case for
+  `pdfOp`. Then [G.21] requires the left operator's parton half-edge to have field `a.dual` and the
+  right one's `a`. This is the smallest change; `opFactor` needs no change.
+- (b) Two kinds, `pdfOpL a` with signature `{a.dual, eik}` and `pdfOpR a` with `{a, eik}`, one of
+  each in [G.21]. This is more explicit, but it touches every `match` on `VertexKind`.
+- (c) Name the operator's half-edge by the field the operator contains (`ψ` vs `ψ̄`) instead of by
+  outgoing species, and exempt `pdfOp` from `dual`. Not recommended: it breaks the uniform
+  half-edge convention that the evaluator and Q-UFO rely on.
+
+**G's recommendation: (a).** Until this is decided, G does not write the PDF chains of
+[GE.15] or the tree-PDF lemma; the evaluator's operator factor [GE.E13a] works for every option.
