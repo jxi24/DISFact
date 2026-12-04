@@ -90,7 +90,22 @@ G O1), then J2, L, M and G checkpoint 2.
   - Q-N1: δ₁ and δ₂ are not conjugated right of the cut.
   - Q-N2: MadGraph 3.6.0 `models/sm` UFO.
   - Q-N3: ghost propagator iδ/(p²+i0).
-  - Nothing is open with the lead at the moment.
+  - Q-G4: `T.amp` is unamputated (it includes its leg propagators).
+  - Q-G5: the overall normalization is fixed against H's Born check, F₂⁽⁰⁾ = x Σ e_q² f_q.
+  - Q-G6 (a): word-level CDR. l̸_T X l̸_T → (l_T²/(d−2))·sandwich_T(X), owned by N (`CDR.lean`).
+  - G.29 correlator convention: T.amp_ij = Φ_ij (lead PR #19).
+  - Q-G7 (a), 2026-12-04: crossed d-dimensional contractions are un-crossed symbolically with
+    {γ^μ,γ^ν} = 2g, then sandwiched. Owned by N.
+  - #13 decision 3: M's phase-T check (PR #22) shows a single scalar μ_V fails for real targets;
+    it is non-covariant at O(ε).
+  - **Option (iii′), 2026-12-04:** the generic finite compensator replaces the tuned vertex mass in
+    G.35 (G.35s.5 proved). The 4D remainder in H5/R.15 is kept; the lead considered a
+    d-dimensional remainder and a separate finite constant c and rejected both. Wording-only
+    docstring updates:
+    - G.35: "tuned IR mass" → "compensator";
+    - G.35s.d2 and G.35s.3: "exact phase-C integrand only";
+    - R.15: cites (iii′).
+  - N's optional items (gggg colour invariance, `ofMatrix`) are done in PR #21.
 
 ## Phase C scope (unchanged)
 - On-shell collinear massless target partons, `k = (ξP⁺, 0, 0_T)`, all transverse integrals at
