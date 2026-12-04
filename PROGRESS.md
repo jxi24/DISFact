@@ -653,6 +653,13 @@ expected).
 | N.D10.aux | `DISFact.Chain.FourD.g_nP_nM` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D10.aux | `DISFact.Chain.FourD.eval_sandwichT` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D10 | `DISFact.Chain.FourD.cdr_eq_average` | `DISFact/Graphs/CDR.lean` | theorem | proved | CDR is the angular average at `d = 4`, for every real `l_T` |
+| N.E1 | `DISFact.Chain.cdrTermEps` | `DISFact/Graphs/CDREps.lean` | def | def | CDR over the extra dimensions of a flat term |
+| N.E2 | `DISFact.Chain.uncrossSplitEps` | `DISFact/Graphs/CDREps.lean` | def | def | The pipeline with extra-dimension CDR |
+| N.E3.aux | `DISFact.Chain.swLin_rules` | `DISFact/Graphs/CDREps.lean` | theorem | proved |  |
+| N.E3 | `DISFact.Chain.extra_sandwich` | `DISFact/Graphs/CDREps.lean` | theorem | proved | The extra-dimensional sandwich in the model |
+| N.E4 | `DISFact.Chain.extra_sandwich_four` | `DISFact/Graphs/CDREps.lean` | theorem | proved | At `d = 4` the extra part vanishes |
+| N.E3 | `DISFact.Chain.eps_pair_rules` | `DISFact/Graphs/CDREps.lean` | theorem | proved | The five terms of `cdrTermEps` in `DiracModelD.rules d` |
+| N.E5 | `DISFact.Chain.same_scheme` | `DISFact/Graphs/CDREps.lean` | theorem | proved | Same scheme at `k_T = 0` |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
