@@ -1360,15 +1360,142 @@ theorem drLoop_apply (D : DimReg) (L : ℝ) (F : ℂ → ℝ → ℝ → ℂ) (�
     drLoop D L F ε =
       DR.endpointRegAny (fun lp => D.integral (FR.transverseDim ε) 0 fun _ ρ => F ε lp ρ) L := rfl
 
-/-- **[GE.15] TODO-def. Dim-reg evaluation of one term**, as a function of `ε`
-(`NOTES/design-graph-values.md` §1): numerators in `d = 4 − 2ε` with `DiracModelD.rules d`
-(Q-M3); `l⁻` by residues or the cut `δ⁺`; `l_T` by the functional `D` at `r = 0` (phase C; the
-transverse dimension [H.3]); `l⁺` by the `ε`-continued endpoint integral (E2); blob legs
-4-dimensional Lebesgue integrals; counterterm vertices valued by `kin.ct`; LSZ factors on
-external and cut lines (Q-G1); a PDF-counterterm term replaces its collinear subgraph `A` by
-`kernel ε` convolved with the tree-level value (interface N5). -/
-noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ :=
-  sorry
+/-! ### The integration step of [GE.15] -/
+
+/-- **[GE.E27] Blob loop:** a loop that runs through the target (a target half-edge depends on it).
+Its variables are 4-dimensional Lebesgue integrals (G.34: blob legs are not continued). -/
+def blobLoop {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loops) : Bool :=
+  (List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target && t.route.loopCoeff h j != 0
+
+/-- **[GE.E27a] Hard loops:** the loops that are not blob loops. Their transverse integrals are
+continued in dimension. -/
+def hardLoops {Γ : CutGraph nf} (t : Term Γ) : List (Fin Γ.g.loops) :=
+  (List.finRange Γ.g.loops).filter fun j => !blobLoop t j
+
+/-- **[GE.E27b] On-shell insertion** (LSZ, decision Q-G1). An uncut, non-target line routed exactly
+like a cut line (the same loop and `q` coefficients, up to orientation) carries the cut line's
+on-shell momentum. Then a self-energy or counterterm insertion sits on the cut line, and its
+propagator `1/(p² + i0)` is at `p² = 0`. Such terms are amputated, i.e. they get value `0`. The
+residue factor `√R` of each cut or external massless line is `1` in dim reg (the on-shell
+self-energy is scaleless), and the field counterterm's half on the line comes with the counterterm
+graphs (`kin.ct`). -/
+def onShellInsertion {Γ : CutGraph nf} (t : Term Γ) : Bool :=
+  let R := t.route
+  let same : Fin Γ.g.nH → Fin Γ.g.nH → Bool := fun h h' =>
+    (List.finRange Γ.g.loops).all (fun j => R.loopCoeff h j == R.loopCoeff h' j) &&
+      R.qCoeff h == R.qCoeff h'
+  (List.finRange Γ.g.nH).any fun h =>
+    !Canon.isCut Γ h && Γ.g.kind (Γ.g.vtx h) != .target &&
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
+      (List.finRange Γ.g.nH).any fun h' => Canon.isCut Γ h' && (same h h' || same h (Γ.g.pair h'))
+
+/-- **[GE.E28] Minus component fixed by a cut coordinate in `d` dimensions.** If the coordinate
+is the hard loop (coefficient `1` on its own loop), `δ⁺(p²)` with `p² = p_phys² + l_reg²` sets
+`p⁻ = (p_T² − l_reg²)/(2p⁺)`. Otherwise it is [GE.E14]. -/
+noncomputable def cutMinusD {Γ : CutGraph nf} (t : Term Γ) (j : Option (Fin Γ.g.loops))
+    (lsq : ℝ) (ℓ : LoopMomenta Γ) (k : Fin Γ.g.loops) : ℝ :=
+  let c : ℝ := (t.route.qCoeff (t.route.coord k) : ℝ)
+  cutMinus t ℓ k - (if j = some k then lsq / (2 * ((ℓ k).1 + c * t.kin.q.plus)) else 0)
+
+/-- **[GE.E28a] Full loop momenta in `d` dimensions:** [GE.E14c] with the cut minus components
+of [GE.E28]. -/
+noncomputable def assembleD {Γ : CutGraph nf} (t : Term Γ) (j : Option (Fin Γ.g.loops)) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  fun k => ⟨(ℓ k).1,
+    if h : cutLoop t k = true then cutMinusD t j lsq ℓ k else m ⟨k, by simpa using h⟩, (ℓ k).2⟩
+
+/-- **[GE.E29] The `d`-dimensional value at fixed light-front variables and `i0 = η`.** It is the
+loop measure `(2π)^{−4}` per blob loop and `(2π)^{−(4 − 2ε)}` for the hard loop (Q4), times the cut
+Jacobians [GE.E14a], times the Lebesgue integral over the free minus components of the
+pre-integrand [GE.E26] in the scheme `r = 2` (Q-G9 (b)). For a hard loop, the `l⁻` Lebesgue integral
+at finite `η` is its residue sum ([LF.20]). -/
+noncomputable def termEvalDAt {Γ : CutGraph nf} (t : Term Γ) (j : Option (Fin Γ.g.loops))
+    (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) : ℂ :=
+  ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+    (if j.isSome then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) *
+    (∏ k ∈ Finset.univ.filter (fun k => cutLoop t k = true), (cutJac t ℓ k : ℂ)) *
+    ∫ m : FreeLoop t → ℝ,
+      preIntegrandD t ⟨j, assembleD t j lsq ℓ m, lsq, true⟩ η (4 - 2 * ε)
+
+/-- **[GE.E29a] Plus coefficient** of loop `j` in the propagator momentum of the line of `h`. -/
+noncomputable def plusCoeff {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loops) (h : Fin Γ.g.nH) :
+    ℝ :=
+  let e : FullLoop Γ := fun k => if k = j then ⟨1, 0, 0⟩ else ⟨0, 0, 0⟩
+  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
+  (t.propMom h e).plus - (t.propMom h z).plus
+
+/-- **[GE.E29b] Light-front breakpoints** of the hard loop `j` at the other loops' variables `ℓ`:
+the values of `l⁺_j` where a line's plus momentum vanishes, sorted. Between two consecutive
+breakpoints every line's `x_i` has a fixed sign. Beyond the extreme ones all lines of the loop have
+the same sign, and the `l⁻` integral vanishes ([LF.21]); a cut line's `θ(p⁺)` bounds the support
+in the same way. -/
+noncomputable def breakpoints {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loops)
+    (ℓ : LoopMomenta Γ) : List ℝ :=
+  let ℓ0 : FullLoop Γ := fun k => if k = j then ⟨0, 0, 0⟩ else ⟨(ℓ k).1, 0, (ℓ k).2⟩
+  (((List.finRange Γ.g.nH).filter fun h => plusCoeff t j h != 0).map fun h =>
+      -(t.propMom h ℓ0).plus / plusCoeff t j h).dedup.insertionSort (· ≤ ·)
+
+/-- **[GE.E29c] Loop momenta** from the other loops' variables and the hard loop's `(l⁺, l_T)`. -/
+def withHard {Γ : CutGraph nf} (j : Fin Γ.g.loops) (b : {k // k ≠ j} → LF.Momentum) (lp : ℝ)
+    (v : EuclideanSpace ℝ (Fin 2)) : LoopMomenta Γ :=
+  fun k => if h : k = j then (lp, v) else b ⟨k, h⟩
+
+/-- **[GE.E29d] The hard loop's dim-reg integral** at fixed blob variables `b` and `i0 = η`.
+* `l_T` by `D.integral (2 − 2ε) 2` [H1.d2] (Q-G9 (b)): the physical `l_T` is the parallel variable
+  `v`, and `ρ` the magnitude in the `−2ε` extra dimensions, with `l_reg² = −ρ²`.
+* `l⁺` by the `ε`-continued endpoint integral [P0.E2.d9] on each interval between consecutive
+  breakpoints [GE.E29b].
+
+**The `ρ²` term (Q-G9 (b)).** `w₁` carries no `1/(d − 4)`: in the model the extra pair is
+`l_ε² · Lγ₅Mγ₅R` exactly (Agent N, `eps_pair_rules`). The `l_ε²` term meets only the
+`−2ε`-dimensional radial measure: `∫ dⁿρ⃗ ρ² f = Ω_n ∫₀^∞ ρ^{n+1} f dρ` with
+`Ω_n = 2π^{n/2}/Γ(n/2) = O(n)` as `n = −2ε → 0`. It is `ε` times an integral
+whose only singularities are the UV poles of the `r = 0` evaluation. So the product is finite: it
+gives rational terms, adds no pole, and the poles are those of the `r = 0` evaluation.
+
+**B3 audit (scaleless summands).** At fixed `l^±` the residue-evaluated summands are rational in
+`v` and `ρ²`, with denominators `x_i(l⁺)(l⁻ + r_i⁻) − |l_T + r_{iT}|² + ρ²`-type. Such a summand is
+scaleless only if every denominator is homogeneous in `(v, ρ)`, i.e. all `r_i⁻ = 0` and
+`r_{iT} = 0` at nonzero `x_i`. That is a massless self-energy at zero external momentum, on a line
+with `p² = 0`, which is excluded by the LSZ amputation [GE.E27b]. With `Q² > 0` and the target
+blob's legs, every other hard loop has a scale at fixed `l^±`. -/
+noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
+    (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) : ℂ :=
+  let bps := breakpoints t j (withHard j b 0 0)
+  ((bps.zip bps.tail).map fun ab =>
+    DR.endpointDR (fun ε' x => D.integral (FR.transverseDim ε') 2 fun v ρ =>
+        termEvalDAt t (some j) (-ρ ^ 2) (withHard j b (ab.1 + x) v) η ε')
+      (ab.2 - ab.1) ε).sum
+
+/-- **[GE.15] TODO-def (partial). Dim-reg evaluation of one term**, as a function of `ε`
+(`NOTES/design-graph-values.md` §1, §7). It is the `i0 → 0⁺` limit (taken last), times
+`μ^{2ε}` per `g_s²` ([H.1], B20 (a)), of:
+* a tree term (no hard loop [GE.E27a]): the Lebesgue integral over all loop variables of
+  [GE.E29];
+* a term with one hard loop `j`: the Lebesgue integral over the blob loops' variables of the hard
+  loop's dim-reg integral [GE.E29d] (`l_T` by `D.integral (2 − 2ε) 2`, Q-G9 (b); `l⁺` by
+  `endpointDR`).
+Numerators are in `d = 4 − 2ε` (Q-M3, Q-G6 (a), Q-G7 (a)) via the chain layer [GE.E24e]. B19 (A)
+enters through `blobMap` in `T.amp` [GE.E11]. LSZ (Q-G1): `√R = 1`, and on-shell insertions are
+amputated [GE.E27b].
+**Value `0`, i.e. not yet included (hence still TODO-def):**
+* counterterm graphs (`kin.ct` vertices);
+* PDF-counterterm terms (`kernel ε` convolved with the tree value, interface N5);
+* PDF terms and terms outside the stage-A chain scope [GE.E24];
+* terms with two or more hard loops;
+* terms with `uvSub` entries. These feed only `disIntegrand` (B21 (b), project lead 2026-12-04);
+  region terms carry the MS-bar counterterm instead.
+* Terms with a cut not on a loop coordinate also give `0`. -/
+noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
+  if t.pdfCt.isSome || hasCt (Γ := Γ) || !allCutsCoord t || onShellInsertion t ||
+      !t.uvSub.isEmpty then 0
+  else
+    FR.couplingSqFactor t.kin.μ ε ^ (Γ.g.gPower / 2) *
+    match hardLoops t with
+    | [] => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => ∫ ℓ : LoopMomenta Γ, termEvalDAt t none 0 ℓ η ε
+    | [j] => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+        ∫ b : {k // k ≠ j} → LF.Momentum, hardValue D t j b η ε
+    | _ => 0
 
 /-- **[GE.16] Four-dimensional evaluation** of a graph expression: the linear extension of
 [GE.14] (interface N2). -/

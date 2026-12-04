@@ -876,7 +876,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Four-dimensional evaluation of one term |
 | GE.15b | `DISFact.GE.drLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg integration of a one-loop reduced integrand |
 | GE.15c | `DISFact.GE.drLoop_apply` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
-| GE.15 | `DISFact.GE.termEvalD` | `DISFact/Graphs/GraphExpr.lean` | def | TODO-def | TODO-def. Dim-reg evaluation of one term |
+| GE.15 | `DISFact.GE.termEvalD` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Dim-reg evaluation of one term (tree and one hard loop; r = 2) |
 | GE.16 | `DISFact.GE.eval` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional evaluation |
 | GE.17 | `DISFact.GE.evalD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg evaluation |
 | GE.17a | `DISFact.GE.eval_single` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
@@ -1288,3 +1288,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E25 | `DISFact.GE.colorFactorD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Colour factor of an assignment |
 | GE.E25a | `DISFact.GE.tgtSpinOnly` | `DISFact/Graphs/GraphExpr.lean` | def | def | Assignments with spin labels on target half-edges only |
 | GE.E26 | `DISFact.GE.preIntegrandD` | `DISFact/Graphs/GraphExpr.lean` | def | def | d-dimensional pre-integrand (stage A) |
+| GE.E27 | `DISFact.GE.blobLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Blob loop (runs through the target) |
+| GE.E27a | `DISFact.GE.hardLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Hard loops |
+| GE.E27b | `DISFact.GE.onShellInsertion` | `DISFact/Graphs/GraphExpr.lean` | def | def | LSZ: on-shell insertion on a cut line (amputated, Q-G1) |
+| GE.E28 | `DISFact.GE.cutMinusD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut minus component in d dimensions |
+| GE.E28a | `DISFact.GE.assembleD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Full loop momenta in d dimensions |
+| GE.E29 | `DISFact.GE.termEvalDAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | d-dimensional value at fixed light-front variables |
+| GE.E29a | `DISFact.GE.plusCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Plus coefficient of a loop on a line |
+| GE.E29b | `DISFact.GE.breakpoints` | `DISFact/Graphs/GraphExpr.lean` | def | def | Light-front breakpoints of the hard loop |
+| GE.E29c | `DISFact.GE.withHard` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop momenta with the hard loop's variables |
+| GE.E29d | `DISFact.GE.hardValue` | `DISFact/Graphs/GraphExpr.lean` | def | def | Hard loop's dim-reg integral (D.integral (2−2ε) 2, endpointDR) |
