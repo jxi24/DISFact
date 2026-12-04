@@ -44,8 +44,9 @@ Restated (decision of the project lead, 2026-12-03, B12; `NOTES/report-agent-M-B
 H4 and H5 are hypotheses, `x : Ioo 0 1`, the split holds `∀ᶠ Q in atTop` (H5 gives integrability
 of the remainder only for large `Q`; at a `Q` where it is not integrable `∫` is Lebesgue's junk
 `0`, [B12.v1]), and the existence of the `ε`-limit is asserted (`Tendsto` instead of
-`limUnder`). The UV subtractions of `disIntegrand` [G.35] reproduce the MS-bar counterterms at
-one loop (option (iii) of B12, same decision), so no finite-renormalization term appears. -/
+`limUnder`). The UV subtractions of `disIntegrand` [G.35], with their finite compensators,
+reproduce the MS-bar counterterms at one loop (option (iii′) of B12, decision of the project lead,
+2026-12-04; [G.35s.5]), so no finite-renormalization term appears. -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)

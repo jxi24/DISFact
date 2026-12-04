@@ -28,17 +28,24 @@ noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms
 UV-renormalized at integrand level, as used in the region analysis (H4, H5); it is integrated
 against `cutMeasure Γ` ([G.31a]). For `gPower ≤ 2` (decision Q-D6, 2026-12-02)
 the UV counterterms are integrand-level subtractions of the large-momentum asymptote (Collins
-§9.5), tuned to reproduce MS-bar at one loop (decision of the project lead, 2026-12-03, B12
-option (iii); `NOTES/report-agent-M-B12.md` §2–§3):
+§9.5), with a finite compensator so that they reproduce MS-bar at one loop (decision of the
+project lead, 2026-12-03, B12 option (iii); compensator form, option (iii′), decision of
+2026-12-04; `NOTES/report-agent-M-B12.md` §2–§3, `NOTES/report-agent-M-phaseT-vertex.md`):
 * each one-loop UV-divergent subgraph `γ` (the current vertex, the quark self-energy) is
-  subtracted by its large-`l_T` asymptote at fixed `l⁺` (covariant zero-momentum subtractions are
-  pure zero modes in light-front variables), IR-regulated by a mass, `a_γ(l⁺)/(l_T² + μ_γ²)`;
-* `μ_γ` is fixed by requiring that the dim-reg value of the subtraction term equal the MS-bar
-  counterterm (`ctCurrent`, `ctQuark`, pinned by H1 finiteness) times the reduced graph, up to
-  `O(ε)`: `μ_γ² = μ² e^{B_γ/A_γ}` with `A_γ` the one-loop pole coefficient and `B_γ` the finite
-  part at `μ_γ = μ` (closed-form constants, TODO). **Choice** (project lead, 2026-12-03, Q-M3): the
-  subtraction terms use `d`-dimensional Dirac algebra, like [G.34], so the subtraction term and
-  the graph share one numerator; `μ_γ` is computed in this convention;
+  subtracted by its large-`l_T` asymptote at fixed `l⁺` along rays (covariant zero-momentum
+  subtractions are pure zero modes in light-front variables): the degree-0 and odd terms, and the
+  `|l_T|⁻²` term IR-regulated at the renormalization scale, `a_γ(l⁺, l̂_T)/(l_T² + μ²)`, with
+  their full dependence on the direction `l̂_T` (so that the 4-dimensional remainder is absolutely
+  integrable) ([G.35s.d9] `uvSubtractionRay`; at `r = 0` [G.35s.d8] `uvSubtraction`);
+* the compensator: the finite term `−∂_ε ā_γ,ε(l⁺)|_{ε=0} · b(l_T²)` is added, where `ā_γ,ε` is
+  the angular average (in `d − 2` transverse dimensions) of the `|l_T|⁻²` coefficient and
+  `b = μ²/(π(l_T² + μ²)²)` is a normalized bump. Then the dim-reg value of the subtraction equals
+  the MS-bar counterterm (`ctCurrent`, `ctQuark`, pinned by H1 finiteness) times the reduced
+  graph up to `O(ε)`, entrywise ([G.35s.5]). A single tuned mass is not enough for real targets:
+  the vertex coefficient is not `∝ γ^μ` at `O(ε)` (`NOTES/report-agent-M-phaseT-vertex.md`).
+  **Choice** (project lead, 2026-12-03, Q-M3): the subtraction terms use `d`-dimensional Dirac
+  algebra, like [G.34], so the subtraction term and the graph share one numerator, and
+  `∂_ε ā_γ,ε` is taken in this convention;
 * instantaneous terms are dropped, as in [G.34] (decision Q-G2);
 * counterterm graphs (`ctQuark`, `ctCurrent`, …) have integrand `0`: their role is played by the
   subtractions inside the parent graph.

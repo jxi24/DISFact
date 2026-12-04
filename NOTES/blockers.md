@@ -35,6 +35,10 @@ integrated in dim reg with MS-bar PDF renormalization (`regionTermValue` [P4.d1]
 split `F = ∑∫ remainder + lim_ε ∑ regionTermValue` for n ≤ 1; P4 is the ε → 0 limit of the
 dim-reg region terms. All-order formulation of H4/H5 → D. Soper (Q10).
 
+*Beyond one loop (Agent M, 2026-12-04, lead's review of #22 item 6):* the option (iii′)
+integrand-level UV subtractions need one compensator per divergent subgraph, organized by the
+forest structure of nested and overlapping divergences. Not needed for P5.1.
+
 ## B2 — main theorem at μ ≤ 0 — RESOLVED (Q16: `0 < μr`, `0 < μf` added)
 
 *Affects:* `dis_factorization` [P5].
@@ -513,6 +517,16 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    at `t*`.
 
 
+*Phase-T check of the vertex constant (#13 decision 3; Agent M, 2026-12-03,
+`NOTES/report-agent-M-phaseT-vertex.md`):* a single scalar `μ_V` fails for real targets. The
+`l⁺`-integrated UV coefficient is
+`½(1 − ε)γ^μ_∥ + ½(1 − 2ε)γ^μ_⊥ + ε(K⁻/k⁺)n̄^μγ⁺`, which is covariant at `ε = 0` only. Exact phase C
+(`K⁺ = 0`) misses a zero mode, so `μ_V² = μ_r² e²` applies only to that integrand. Option (iii′),
+a generic finite compensator `−∂_ε ā_ε · b(l_T²)` at `μ = μ_r` ([G.35s.5], proved), was
+**adopted by the project lead on 2026-12-04**. The 4-d remainder in H5/R.15 stays as it is (a
+`d`-dimensional remainder and a separate finite-renormalization constant were considered and
+rejected). The G.35, R.15, [G.35s.d2] and [G.35s.3] docstrings are amended (wording only, PR #22).
+
 ## B19 — real target: final-state singularities lie inside the target-leg integral — DECIDED 2026-12-03: option (A), H3 Hölder clause (PR #18); REVISIT (B)
 
 *Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12-constants.md` §2.2). Affects:* G.34, G.35,
@@ -543,3 +557,29 @@ worst `[ln^m(K²)/K²]₊` (soft and collinear coincide: one pole times logs, no
 target-leg integral (G.34) is analytic for `Re ε < α`, which contains `ε = 0`. The mapping
 `k → k̂` (change `k⁺` only, so that `K̂² = 0`) keeps momentum conservation and, for `x` in the
 interior, the margin of `InteriorConserving`.
+
+## B21 — exact `K⁺ = 0` kinematics: the transverse vertex asymptote misses a zero mode (pole) — OPEN (lead, Agent I)
+
+*Found by Agent M, 2026-12-04 (`NOTES/report-agent-M-phaseT-vertex.md` §5), while preparing the
+lead's end-to-end check (item 4 of the review of #22). Affects:* region terms built with `T_H` from
+`disIntegrand`'s subtractions (P4, P4.d1), and any `K⁺ = 0` use of [G.35s.d8].
+
+For the light-front current vertex, the region `0 < l⁺ < K⁺` contributes to the large-`l_T`
+coefficient a term that stays finite as `K⁺ → 0` (a zero mode), **only in the transverse
+components** `μ ⊥`. In units where the covariant pole is `½`, it is `+1` (region I) against `−½` (region II).
+At exactly `K⁺ = 0`, region I is gone and the transverse asymptote's **pole** has the wrong sign.
+The `−g_{μν}` projection in phase C sees only transverse components. The compensator fixes finite
+parts, not poles, so `DR[T_H s] ≠ −(MS-bar counterterm)` at `K̂⁺ = 0`.
+- **Not affected:** `disIntegrand` (real target, `K⁺ > 0`): R.15's scheme lemma, H5, and
+  `uvSubtraction` there.
+- **Affected:** region-term hard parts, if their UV subtraction is `T_H` of the real-target
+  subtraction (pointwise substitution `k → k̂`, `K̂⁺ = 0`).
+Options:
+- (a) Keep the zero mode explicitly: `T_H` of the subtraction keeps a `δ(l⁺)` term, the
+  `K⁺ → 0` limit in the sense of distributions, with the coefficient computed in closed form.
+- (b) Define the UV subtraction of region-term hard parts directly in dim reg as the MS-bar
+  counterterm, and prove that the subtraction identity P3.2 still closes, with the difference
+  `T_H s − ct` controlled.
+- (c) Re-derive which pieces of G's phase-C vertex (the `Γ(−ε) x^{−1−ε}` endpoint term) carry the
+  missing UV pole, and subtract at the endpoint as well.
+Decision needed (lead, with Agent I for P4).
