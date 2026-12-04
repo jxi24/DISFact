@@ -83,6 +83,32 @@ but at fixed `l^±` the transverse masses are generically nonzero, so no summand
 blocks the real-target case is B11 work item 2 (`M² < 0` with `i0`, cut deltas, target-amplitude
 factors) together with O1 of `design-lightfront.md`.
 
+**Repair status (2026-12-04, branch `agent-dr-b3`, PR #28).** The definition is repaired
+(single-ball form, confirmed by the lead, `design-dimreg.md` §4). What is proved and what is open:
+- Proved: linearity at every `r` on integrands with a stable radius (`SplitGood`, P0.S12–S14).
+  P0b `linear` is reduced to "every generator has a stable radius and radially admissible profiles"
+  (`radialDimReg_linear_of_generators`).
+- Proved at `r ≥ 1` (P0.I3–I5): every isotropic integrand of the form
+  `A(s) ‖v‖^{2j}(‖v‖² + μ)^{(s−r)/2−c₀}` after the transverse continuation. This covers the
+  untranslated complex-mass tadpole and its `‖v‖²` and `k_⊥²` moments, and gives the `r = 2` moment
+  identities for N.E5.
+- **Open, P0b generators at `r ≥ 1`:** translated generators (`p ≠ 0`), products of several
+  propagators with different `p_i`, Gaussians, and massless (scaleless-in-`k_⊥`) factors. For these
+  the transverse continuation is not a single isotropic power. One needs, for each, IR continuation
+  of the ball integral from a right half-plane (local power expansions around each singular point
+  `−p_i`) and UV continuation from a left half-plane (expansion at `|v| → ∞`). This is the §4 local
+  analysis around each singular point, and it is real work: no closed form is available.
+- **Open, P0a.4 `radialDimReg_eq_lebesgue`.** It quantifies over every admissible `f` at every `r`.
+  So it needs (i) P0b-level control of every generator, because an integrable `f` can be a sum of
+  non-integrable generators whose divergences cancel, and its value is then only known through
+  linearity; (ii) analyticity of the split value at the integer point `s₀ = r + m`. For (ii), the
+  ball (and complement) integrals must converge on a connected open set that joins `s₀` to the IR
+  (UV) half-plane, so that the identity theorem applies. Integrability at `s₀` alone does not give
+  this without uniform bounds on the transverse continuation in `v`. The statement is not believed
+  false. If some admissible `f` had no stable radius, though, its value would be the junk `0` and
+  P0a.4 would fail for it. So P0a.4 stands or falls with the P0b generator analysis. Still `sorry`.
+  The `r = 0` case is closer (`radialDR_eq_radialIntegral` plus analyticity at `s₀`), but is not done.
+
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
