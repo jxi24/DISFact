@@ -130,3 +130,44 @@ narrow spike of height `~ 1/K⁺` in `l⁺`, integrable for `K⁺ > 0`. Its cont
 - Existing [G.35s.1]–[G.35s.4] stay true. The docstrings of [G.35s.d2] and [G.35s.3] already say
   "phase C". After the lead decides, they should note that phase C is the exact-`K⁺ = 0`
   integrand and not the limit of the real-target one.
+
+## 5. Follow-ups to the lead's review (2026-12-04)
+
+**Lean ([G.35s.d4]–[G.35s.d8], [G.35s.6]–[G.35s.8], all proved or definitions):**
+- `uvSubtraction F μ ε t = uvLead (F ε) + uvLogCoeff (F ε)/(t + μ²) − uvCompensator F · uvBump μ t`
+  is the definition G calls per `UVSub` entry at `r = 0` (posted on #14). The vertex and the
+  self-energy use the same mechanism.
+- Obligation 1: `(M²/π) ∫ dˢk (k² + M²)^{−2} → 1` as `s → 2` for `radialDimReg` [G.35s.6].
+- Obligation 2: `∫ dˢk (k² + M²)^{−1} = π^{s/2}Γ(1 − s/2)M^{s−2}` near `s = 2` [G.35s.7]. At
+  `s = 2 − 2ε` this is `(4π)^ε Γ(ε) ρ_M(ε)`, with `ρ_M` analytic. The `d`-polynomial word
+  coefficients times `ρ_M` then give the differentiable `ρ` of [G.35s.5].
+- Self-energy cross-check: the compensator `ρ′(0)` equals `ρ(0) log(μ_Σ²/μ_r²)` [G.35s.8].
+
+**End-to-end check (item 4): a problem at exact `K⁺ = 0` (B21).** Before running H's oracles I
+checked how the subtraction behaves where the region-term hard parts live: phase C, `K̂⁺ = 0`.
+Splitting the regions as `K⁺ → 0` (`scripts/phaseT_vertex.py`, `K⁻` fixed):
+
+| component | region I (`0 < l⁺ < K⁺`) | region II | total |
+|---|---|---|---|
+| `μ = ±` | `→ 0` | `→ ½` | `½` |
+| `μ = e, p` (transverse) | `→ 1` | `→ −½` | `½` |
+
+The zero mode sits only in the transverse components. At exactly `K⁺ = 0` the transverse
+asymptote's pole is `−½` instead of `½`. The `−g_{μν}` projection in phase C sees only transverse
+components (the longitudinal traces vanish), so the phase-C traced asymptote has the wrong pole.
+The `ε`-dependence agrees with #13's phase-C result (region II alone `∝ 1 + 2ε`). The overall
+sign cannot be compared directly between the two scripts, which strip different prefactors; the
+split above, within one script, fixes it. A compensator fixes finite parts only.
+- `disIntegrand` (`K⁺ > 0`) is fine.
+- Region-term hard parts built as `T_H` of the subtraction are not.
+- H's oracle comparison through (iii′) would therefore fail for the hard vertex unless the zero
+  mode is restored. I have not run H's oracle scripts; this precheck decides what must be
+  compared first.
+- Options in `NOTES/blockers.md` B21. Needs the lead and Agent I.
+
+**H4/H5 (item 5):** the subtraction terms sit at `l_T ~ μ_r` (fixed as `Q → ∞`), as under (iii).
+The region-I spike has width `K⁺ ~ m²/Q²` and a finite, `Q`-independent contribution. Both must be
+covered by the H4 envelope and the H5 bounds; recorded for Agent I and whoever states the
+envelope.
+
+**Beyond one loop (item 6):** one compensator per divergent subgraph; added to B1.

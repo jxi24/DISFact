@@ -646,6 +646,14 @@ expected).
 | G.35s.3 | `DISFact.tunedMassSq_vertex` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the current vertex, exact phase-C integrand only |
 | G.35s.4 | `DISFact.tunedMassSq_selfEnergy` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the quark self-energy |
 | G.35s.5 | `DISFact.tendsto_compensated_sub_msbar` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Generic finite compensator |
+| G.35s.d4 | `DISFact.uvBump` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Normalized bump |
+| G.35s.d5 | `DISFact.uvLead` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Degree-0 coefficient |
+| G.35s.d6 | `DISFact.uvLogCoeff` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `t⁻¹` coefficient |
+| G.35s.d7 | `DISFact.uvCompensator` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Compensator coefficient |
+| G.35s.d8 | `DISFact.uvSubtraction` | `DISFact/Graphs/SchemeConstants.lean` | def | def | The option (iii′) subtraction term |
+| G.35s.6 | `DISFact.tendsto_uvBump_radialDimReg` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | The bump has dim-reg value `→ 1` |
+| G.35s.7 | `DISFact.radialDimReg_asymptote_eventually` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Dim-reg value of the asymptote |
+| G.35s.8 | `DISFact.selfEnergy_compensator_eq_log` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Self-energy cross-check |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
