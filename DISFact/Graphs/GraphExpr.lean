@@ -1417,6 +1417,31 @@ noncomputable def termEvalDAt {Γ : CutGraph nf} (t : Term Γ) (j : Option (Fin 
     ∫ m : FreeLoop t → ℝ,
       preIntegrandD t ⟨j, assembleD t j lsq ℓ m, lsq, true⟩ η (4 - 2 * ε)
 
+/-- **[GE.E30] Input `F` of the ray subtraction** [G.35s.d9] for the `uvSub` entry on loop `u`:
+the term's 4-dimensional integrand at fixed light-front variables `ℓ` (all minus components
+integrated, `i0 → 0⁺`), as a function of loop `u`'s transverse momentum `v`. -/
+noncomputable def uvRayInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loops)
+    (ℓ : LoopMomenta Γ) : EuclideanSpace ℝ (Fin 2) → ℂ := fun v =>
+  limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => termEvalAt t (Function.update ℓ u ((ℓ u).1, v)) η
+
+/-- **[GE.E30a] Input `Fbar` of the compensator** [G.35s.d7] for the `uvSub` entry on loop `u`:
+the angle-averaged `d`-dimensional family `Fbar ε t`, where `t = l_T,u²`.
+* It is the term's integrand at fixed `ℓ`, with loop `u`'s transverse momentum taken by the
+  `r = 0` scheme: `l_T` entirely in Agent N's `l̸_T` atom, with `l_reg² = −t`, and the CDR over the
+  `d − 2` transverse dimensions ([N.U12]).
+* Numerators are in `d = 4 − 2ε` (Q-M3). The measure factors are the 4-dimensional ones of
+  [GE.E15], as in Agent M's specification on #14 / #22 ("the term's reduced integrand … with
+  `d = 4 − 2ε` numerators").
+* `i0 → 0⁺` is taken last. -/
+noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loops)
+    (ℓ : LoopMomenta Γ) : ℂ → ℝ → ℂ := fun ε tt =>
+  let ℓ0 : LoopMomenta Γ := Function.update ℓ u ((ℓ u).1, 0)
+  limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+    ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+      (∏ k ∈ Finset.univ.filter (fun k => cutLoop t k = true), (cutJac t ℓ0 k : ℂ)) *
+      ∫ m : FreeLoop t → ℝ,
+        preIntegrandD t ⟨some u, assembleD t (some u) (-tt) ℓ0 m, -tt, false⟩ η (4 - 2 * ε)
+
 /-- **[GE.E29a] Plus coefficient** of loop `j` in the propagator momentum of the line of `h`. -/
 noncomputable def plusCoeff {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loops) (h : Fin Γ.g.nH) :
     ℝ :=

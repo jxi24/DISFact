@@ -1294,6 +1294,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E28 | `DISFact.GE.cutMinusD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut minus component in d dimensions |
 | GE.E28a | `DISFact.GE.assembleD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Full loop momenta in d dimensions |
 | GE.E29 | `DISFact.GE.termEvalDAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | d-dimensional value at fixed light-front variables |
+| GE.E30 | `DISFact.GE.uvRayInput` | `DISFact/Graphs/GraphExpr.lean` | def | def | Input F of M's ray subtraction (G.35s.d9) |
+| GE.E30a | `DISFact.GE.uvBarInput` | `DISFact/Graphs/GraphExpr.lean` | def | def | Input Fbar of M's compensator (r = 0, d-dim numerators) |
 | GE.E29a | `DISFact.GE.plusCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Plus coefficient of a loop on a line |
 | GE.E29b | `DISFact.GE.breakpoints` | `DISFact/Graphs/GraphExpr.lean` | def | def | Light-front breakpoints of the hard loop |
 | GE.E29c | `DISFact.GE.withHard` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop momenta with the hard loop's variables |
