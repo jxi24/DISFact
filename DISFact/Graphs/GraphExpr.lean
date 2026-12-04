@@ -3,6 +3,8 @@ import DISFact.Graphs.Model.Rules
 import DISFact.Graphs.WilsonLine
 import DISFact.DimReg.Endpoint
 import DISFact.Graphs.FeynmanHelpers
+import DISFact.Graphs.Uncross
+import DISFact.Graphs.OfMatrix
 
 /-!
 # Chapter 3 — Structured graph expressions: `GraphExpr Γ`, `eval`, `evalD`, `MomentumRouting`
@@ -984,6 +986,296 @@ noncomputable def termEvalAt (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ) : �
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
     (∏ j ∈ Finset.univ.filter (fun j => cutLoop t j = true), (cutJac t ℓ j : ℂ)) *
     ∫ m : FreeLoop t → ℝ, preIntegrand t (assemble t ℓ m) η
+
+/-! ### The `d`-dimensional chain layer of [GE.15]
+
+Decision Q-G7 (a): in `d = 4 − 2ε` the Lorentz contractions of a fermion chain go through Agent
+N's flat lines (`Chain.FTerm`: slashed vectors, labelled `γ^μ` occurring twice, and the regulated
+`l̸_T`) and `Chain.uncrossSplit`, which returns `(w₀, w₁)` with value `w₀ + l_T² w₁` ([N.U12]).
+Colour and the target's Dirac indices are explicit sums, as in four dimensions.
+
+**Scope of this layer (stage A):** one open quark chain through the hard part, starting at the
+target's quark leg in the orientation of Q-G29 and ending on the target; quark–gluon and photon
+vertices; quark lines with Dirac insertions; gluon lines with both ends on the chain (Feynman or
+covariant, K-gluon, transverse, cut numerators). Other terms (closed fermion loops, triple-gluon
+and ghost vertices, gluon target legs, pair projections, PDF and eikonal chains, the antiquark
+orientation of Q-G8) give `0` and are TODO. -/
+
+/-- **[GE.E20] Product of flat lines:** coefficients multiply and atoms concatenate (the matrix
+product, by distributivity). -/
+def fmul {V : Type*} (ts us : List (Chain.FTerm V)) : List (Chain.FTerm V) :=
+  ts.flatMap fun t => us.map fun u => (t.1 * u.1, t.2 ++ u.2)
+
+/-- **[GE.E20a] The unit flat line.** -/
+def fone {V : Type*} : List (Chain.FTerm V) := [(1, [])]
+
+/-- **[GE.E20b] Scalar multiple of a flat line.** -/
+def fsmul {V : Type*} (c : ℂ) (ts : List (Chain.FTerm V)) : List (Chain.FTerm V) :=
+  ts.map fun t => (c * t.1, t.2)
+
+/-- **[GE.E20c] Flat line of a `4 × 4` matrix:** `1` for the identity, otherwise its
+Clifford-basis expansion [N.F3] (exact in every dimension, [N.F4]). Used for the Dirac
+insertions `ins`. -/
+noncomputable def matLine (M : Matrix (Fin 4) (Fin 4) ℂ) : List (Chain.FTerm (Fin 4 → ℂ)) := by
+  classical
+  exact if M = 1 then fone else
+    List.ofFn fun I : Fin 16 => ((1 / 4 : ℂ) * (Chain.Clifford.dualLit I * M).trace,
+      (Chain.Clifford.idx I).map fun μ => Chain.Atom.vec (Pi.single μ 1))
+
+/-- **[GE.E21] Hard-loop split** of the loop momenta for [GE.15]: the hard loop `j`; the full
+loop momenta `full`, used in scalar coefficients (denominators, on-shell minus components); the
+loop momenta `four`, in which the hard loop's transverse momentum is replaced by its unregulated
+part (the `r`-dimensional part of [H1.d2]; Q-G9); and `rho2`, the square of the regulated part,
+which multiplies `w₁`. The regulated part itself is Agent N's atom `l̸_T`. -/
+structure HardSplit (Γ : CutGraph nf) where
+  /-- the hard loop -/
+  j : Fin Γ.g.loops
+  /-- full loop momenta -/
+  full : FullLoop Γ
+  /-- loop momenta with the hard transverse momentum reduced to its unregulated part -/
+  four : FullLoop Γ
+  /-- square of the regulated transverse momentum -/
+  rho2 : ℝ
+
+/-- **[GE.E21a] Coefficient of the hard loop's transverse momentum** in the propagator momentum of
+the line of `h`. The momentum substitutions are componentwise linear [GE.9], so it is the first
+transverse component of the momentum at the unit transverse vector of loop `j`, minus its value at
+zero loop momenta. -/
+noncomputable def ltCoeff (t : Term Γ) (j : Fin Γ.g.loops) (h : Fin Γ.g.nH) : ℂ :=
+  let e : FullLoop Γ := fun k => if k = j then ⟨0, 0, EuclideanSpace.single 0 1⟩ else ⟨0, 0, 0⟩
+  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
+  (((t.propMom h e).perp 0 - (t.propMom h z).perp 0 : ℝ) : ℂ)
+
+/-- **[GE.E21b] Slashed line momentum as a flat line:** `p̸ = v̸ + c l̸_T`, with `v` the given
+unregulated vector and `c` [GE.E21a]. -/
+noncomputable def momLine (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) (v : LC) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  [(1, [Chain.Atom.vec (cvec v)]), (ltCoeff t H.j h, [Chain.Atom.lT])]
+
+/-- **[GE.E22] Quark line as a flat line** (the `d`-dimensional [GE.E10a]): `ins · N · ins`, with
+`N = 1` on target legs, `p̸` on a cut line, and `i p̸/(p² + iη)` (conjugated right of the cut)
+otherwise, with the on-shell numerator on virtual-loop lines (Q-G2). Scalar coefficients use the
+full momenta, slashed vectors the split [GE.E21b]. -/
+noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  let hi := Γ.g.pair ho
+  let tgt : Bool := Γ.g.kind (Γ.g.vtx ho) == .target || Γ.g.kind (Γ.g.vtx hi) == .target
+  let cut : Bool := Canon.isCut Γ ho
+  let left : Bool := Γ.side (Γ.g.vtx ho)
+  let pp : LC := t.propMom ho H.full
+  let p4 : LC := t.propMom ho H.four
+  let v : LC := if onVirtualLoop t ho && !cut then
+      ⟨p4.plus, LF.onShellMinus pp.plus pp.perp, p4.perp⟩ else p4
+  let N : List (Chain.FTerm (Fin 4 → ℂ)) :=
+    if tgt then fone
+    else if cut then momLine t H ho v
+    else fsmul (Chain.sideConj left Complex.I /
+        Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) (momLine t H ho v)
+  fmul (matLine (t.ins hi)) (fmul N (matLine (t.ins ho)))
+
+/-- **[GE.E23] End of a gluon numerator term:** a Lorentz label shared with the other end
+(`γ^μ ⋯ γ_μ`), or a slashed vector given as a flat line. -/
+inductive GEnd
+  | label
+  | lin (ts : List (Chain.FTerm (Fin 4 → ℂ)))
+
+/-- **[GE.E23a] Gluon numerator over denominator** of the line of the representative half-edge
+`h`, as terms `(c, end at h, end at pair h)`: the `d`-dimensional form of [GE.E10b]. With
+`s = ∓i/(k² ± iη)`:
+* cut: `−g^{μν}`, i.e. `(−1, label, label)`;
+* K-gluon at `h`: `s · (−k^μ n^ν/(n·k))`; at `pair h`: `s · (−n^μ (−k)^ν/(n·(−k)))`;
+* transverse: `s · g_T^{μν}` with `g_T = g − n n̄ − n̄ n` (`n = (0, 1, 0_T)`, `n̄ = (1, 0, 0_T)`);
+* Feynman or covariant: `s · (g^{μν} − (1 − ξ) k^μ k^ν/k²)` (`gluonPropNum`). -/
+noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : Fin Γ.g.nH) :
+    List (ℂ × GEnd × GEnd) :=
+  let h' := Γ.g.pair h
+  let left : Bool := Γ.side (Γ.g.vtx h)
+  let k : LC := t.propMom h H.full
+  let kl : List (Chain.FTerm (Fin 4 → ℂ)) := momLine t H h (t.propMom h H.four)
+  let n : LC := wilsonDir
+  let nb : LC := ⟨1, 0, 0⟩
+  let ln : GEnd := .lin [(1, [Chain.Atom.vec (cvec n)])]
+  let lnb : GEnd := .lin [(1, [Chain.Atom.vec (cvec nb)])]
+  let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
+  if Canon.isCut Γ h then [(-1, .label, .label)]
+  else match t.gnum h, t.gnum h' with
+    | .kGluon, _ => [(s * (-1 / (LC.dot n k : ℂ)), .lin kl, ln)]
+    | _, .kGluon => [(s * (-1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+    | .transverse, _ | _, .transverse =>
+      [(s, .label, .label), (-s, ln, lnb), (-s, lnb, ln)]
+    | _, _ =>
+      [(s, .label, .label),
+        (s * (-(1 - (t.kin.gaugeParam : ℂ)) / (LC.dot k k : ℂ)), .lin kl, .lin kl)]
+
+/-- **[GE.E23b] Projector split** of the `d`-dimensional photon weight [GE.E7]:
+`w_i = a_i (−g_{ρρ'}) + b_i P_ρ P_{ρ'}`, returned as `(a_i, b_i)`. -/
+noncomputable def photonSplit (d : ℂ) (P q : LC) (Q : ℝ) : StructFn → ℂ × ℂ
+  | .F1 =>
+    let Pq : ℂ := (LC.dot P q : ℂ)
+    let Pt2 : ℂ := (LC.dot P P : ℂ) + Pq ^ 2 / (Q : ℂ) ^ 2
+    (1 / (d - 2), 1 / ((d - 2) * Pt2))
+  | .F2 =>
+    let Pq : ℂ := (LC.dot P q : ℂ)
+    let Pt2 : ℂ := (LC.dot P P : ℂ) + Pq ^ 2 / (Q : ℂ) ^ 2
+    (Pq / ((d - 2) * Pt2), Pq * (d - 1) / ((d - 2) * Pt2 ^ 2))
+
+/-- **[GE.E24] The open quark chain** of a DIS term: the outgoing quark half-edges along the
+fermion flow, starting with the target's quark leg that leaves the target on the left of the cut
+(Q-G29) and ending with the line that enters the target. `none` outside the scope of stage A:
+no such leg, a target with other than two legs, the walk not returning to the target, a
+non-target vertex off the chain or of a kind other than `qqg`/`current`, pair projections, or a
+PDF term. -/
+def openChain (t : Term Γ) : Option (List (Fin Γ.g.nH)) :=
+  match (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target with
+  | none => none
+  | some vT =>
+    match (hList Γ vT).find? (fun h =>
+        (match Γ.g.field h with | .quark _ => true | _ => false) &&
+          Γ.side (Γ.g.vtx (Γ.g.pair h))) with
+    | none => none
+    | some h0 =>
+      let hs := h0 :: walkQuark Γ.g.nH h0
+      let onChain : Fin Γ.g.nV → Bool := fun v => hs.tail.any fun h => Γ.g.vtx h == v
+      let okKind : Fin Γ.g.nV → Bool := fun v =>
+        match Γ.g.kind v with
+        | .qqg _ | .current _ => true
+        | _ => false
+      if (hList Γ vT).length == 2 && t.pairProj.isEmpty && t.kin.pdf.isNone &&
+          (match hs.getLast? with
+            | some hk => Γ.g.kind (Γ.g.vtx (Γ.g.pair hk)) == .target
+            | none => false) &&
+          (List.finRange Γ.g.nV).all (fun v => Γ.g.kind v == .target || (onChain v && okKind v))
+      then some hs else none
+
+/-- **[GE.E24a] Gluon lines** of a term: representative half-edges `h < pair h` of gluon lines. -/
+def gluonReps : List (Fin Γ.g.nH) :=
+  (List.finRange Γ.g.nH).filter fun h => h < Γ.g.pair h && Γ.g.field h == .gluon
+
+/-- **[GE.E24b] Photon mode** of the projector split [GE.E23b]: the `−g` part (a Lorentz label
+shared by the two photon vertices) or the `P P` part (`P̸` at both). -/
+inductive PhotonMode
+  | metric
+  | momenta
+
+/-- **[GE.E24c] Flat line at a vertex** of the chain, for a choice of gluon numerator terms
+`ch` (one per gluon line, [GE.E23a]): the coupling of the model layer's `lineRule` (`g_s = 4π`,
+`e = 1`, Q-D6, Q-G5; conjugated right of the cut) times the vertex's Lorentz atom (the gluon's end
+or the photon's, [GE.E24b]). The photon label is `nH`, distinct from the gluon labels `h < nH`. -/
+noncomputable def vertexLineD (t : Term Γ) (pm : PhotonMode)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (v : Fin Γ.g.nV) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  let th : QCDTheory := ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
+  let zero : ℕ → (Fin 4 → ℂ) := fun _ => 0
+  let left := Γ.side v
+  let coup : ℂ :=
+    match Model.SM.lineRule (V := Fin 4 → ℂ) th (4 * Real.pi) 1 0 left (Γ.g.kind v) zero zero 0
+      with
+    | some (.vertex _ c _, _) => Chain.sideConj left c
+    | _ => 0
+  let atoms : List (Chain.FTerm (Fin 4 → ℂ)) :=
+    match Γ.g.kind v with
+    | .current _ =>
+      match pm with
+      | .metric => [(1, [Chain.Atom.idx Γ.g.nH])]
+      | .momenta => [(1, [Chain.Atom.vec (cvec t.kin.T.P)])]
+    | _ =>
+      match findField Γ v .gluon 0 with
+      | none => []
+      | some hg =>
+        match ch.find? (fun e => e.1 == hg || Γ.g.pair e.1 == hg) with
+        | none => []
+        | some (r, (_, e1, e2)) =>
+          match (if r == hg then e1 else e2) with
+          | .label => [(1, [Chain.Atom.idx (r : ℕ)])]
+          | .lin ts => ts
+  fsmul coup atoms
+
+/-- **[GE.E24d] The flat line of the chain** for a photon mode and a choice of gluon terms: along
+the fermion flow `h₀, …, h_k` the product `L(h_k) V(vtx h_k) ⋯ V(vtx h₁) L(h₀)` (rows at the end
+of the flow), times the choice's coefficients. -/
+noncomputable def chainLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  let elems : List (List (Chain.FTerm (Fin 4 → ℂ))) :=
+    match hs with
+    | [] => []
+    | h0 :: rest =>
+      (rest.reverse.flatMap fun ho => [quarkLineD t H η ho, vertexLineD t pm ch (Γ.g.vtx ho)]) ++
+        [quarkLineD t H η h0]
+  fsmul (ch.map fun e => e.2.1).prod (elems.foldr fmul fone)
+
+/-- **[GE.E24e] Dirac matrix of the chain in `d` dimensions:** the sum over the choices of gluon
+terms of [GE.E24d], reduced by `Chain.uncrossSplit` (CDR of `l̸_T` and elimination of all Lorentz
+pairs, crossed or nested; Q-G6, Q-G7) and evaluated in `DiracModelD.rules d` as `w₀ + l_T² w₁`
+([N.U12]); `0` if the pipeline returns `none`. -/
+noncomputable def chainMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) : Matrix (Fin 4) (Fin 4) ℂ :=
+  let ts := ((gluonReps (Γ := Γ)).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (chainLineD t H η pm hs)
+  match Chain.uncrossSplit (cvec wilsonDir) (cvec ⟨1, 0, 0⟩) d ts with
+  | some (w₀, w₁) =>
+    (Chain.toWord w₀).eval (DiracModelD.rules d) +
+      (H.rho2 : ℂ) • (Chain.toWord w₁).eval (DiracModelD.rules d)
+  | none => 0
+
+/-- **[GE.E25] Colour factor** of an index assignment (colour part only): the colour matrices of
+the vertices from `lineRule` (row = outgoing quark), and `δ`s along quark and gluon lines. -/
+noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
+  let th : QCDTheory := ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
+  let zero : ℕ → (Fin 4 → ℂ) := fun _ => 0
+  (∏ v, if Γ.g.kind v = .target then 1 else
+    match Model.SM.slotKinds (Γ.g.kind v) with
+    | none => 0
+    | some l =>
+      let he : ℕ → Option (Fin Γ.g.nH) := slotHE Γ v l
+      let a : ℕ → Model.SM.Adj := fun i => match he i with
+        | some h => adjOf (Γ.g.field h) (σ h).2
+        | none => 0
+      match Model.SM.lineRule (V := Fin 4 → ℂ) th (4 * Real.pi) 1 0 (Γ.side v) (Γ.g.kind v)
+          zero zero 0, he 1, he 0 with
+      | some (_, colF), some hOut, some hIn =>
+        colF a (col3 (Γ.g.field hOut) (σ hOut).2) (col3 (Γ.g.field hIn) (σ hIn).2)
+      | _, _, _ => 0) *
+  ∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h),
+    match Γ.g.field h with
+    | .quark _ | .antiquark _ =>
+      if col3 (Γ.g.field h) (σ h).2 = col3 (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
+      else 0
+    | .gluon =>
+      if adjOf (Γ.g.field h) (σ h).2 = adjOf (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
+      else 0
+    | _ => 1
+
+/-- **[GE.E25a]** Index assignments that carry spin labels only on the target's half-edges (the
+chain's Dirac indices are contracted by the matrix product of [GE.E24e]). -/
+def tgtSpinOnly (σ : Assign Γ) : Prop :=
+  ∀ h, Γ.g.kind (Γ.g.vtx h) ≠ .target → spin4 (Γ.g.field h) (σ h).1 = 0
+
+/-- **[GE.E25b]** -/
+instance (σ : Assign Γ) : Decidable (tgtSpinOnly σ) := by
+  unfold tgtSpinOnly; infer_instance
+
+/-- **[GE.E26] The `d`-dimensional pre-integrand** of a DIS term at the hard-loop split `H` and
+`i0 = η` (stage A of [GE.15]): labelling factor, `1/(4π)`, the projector split [GE.E23b] with the
+chain matrices [GE.E24e], and the sum over colour assignments and the target's Dirac indices of
+`colour × T.amp × M[row at the end of the flow, column at h₀]`. `0` outside the scope of
+[GE.E24]. -/
+noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
+  match openChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
+  | some hs, some vT =>
+    match hs.head?, hs.getLast? with
+    | some h0, some hk =>
+      let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
+      let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+      let M : Matrix (Fin 4) (Fin 4) ℂ :=
+        (-ab.1) • chainMatD t H η d .metric hs + ab.2 • chainMatD t H η d .momenta hs
+      let hT := Γ.g.pair hk
+      label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
+        ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+          colorFactorD t σ * targetFactor t σ H.full vT *
+            M (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
+    | _, _ => 0
+  | _, _ => 0
 
 end Eval4
 
