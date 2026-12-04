@@ -256,6 +256,362 @@ theorem fsum_cpair_four (x : ℕ → Fin 4 → ℂ) (l : Fin 4 → ℂ) (M : Lis
 
 end Model
 
+/-! ### Eliminating all pairs -/
+
+section Elim
+
+variable {V : Type*}
+
+/-- **[N.U7] Label count** of `a` on a line. -/
+def labelCount (a : ℕ) (w : List (Atom V)) : ℕ := w.countP (Atom.hasLabel a)
+
+/-- **[N.U7.aux]** The atom with label `a` is `idx a`. -/
+theorem Atom.hasLabel_iff (a : ℕ) (t : Atom V) : t.hasLabel a = true ↔ t = Atom.idx a := by
+  cases t <;> simp [Atom.hasLabel]
+
+/-- **[N.U7] First occurrence of label `a`:** `w = p ++ γ^a :: s`. -/
+def splitAux (a : ℕ) : List (Atom V) → Option (List (Atom V) × List (Atom V))
+  | [] => none
+  | t :: w => if t.hasLabel a then some ([], w) else (splitAux a w).map fun ps => (t :: ps.1, ps.2)
+
+/-- **[N.U7] The two occurrences of label `a`:** `w = L ++ γ^a :: M ++ γ^a :: R`. -/
+def splitPair (a : ℕ) (w : List (Atom V)) : Option (List (Atom V) × List (Atom V) × List (Atom V)) :=
+  match splitAux a w with
+  | none => none
+  | some (L, s) => (splitAux a s).map fun MR => (L, MR.1, MR.2)
+
+theorem splitAux_spec (a : ℕ) {w p s : List (Atom V)} (h : splitAux a w = some (p, s)) :
+    w = p ++ Atom.idx a :: s ∧ labelCount a p = 0 := by
+  induction w generalizing p s with
+  | nil => simp [splitAux] at h
+  | cons t w ih =>
+    by_cases ht : t.hasLabel a
+    · simp only [splitAux, ht, if_true, Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      simp [(Atom.hasLabel_iff a t).1 ht, labelCount]
+    · simp only [splitAux, ht, Bool.false_eq_true, if_false, Option.map_eq_some_iff] at h
+      obtain ⟨⟨p', s'⟩, h', he⟩ := h
+      simp only [Prod.mk.injEq] at he; obtain ⟨rfl, rfl⟩ := he
+      obtain ⟨hw, hc⟩ := ih h'
+      refine ⟨by rw [hw]; rfl, ?_⟩
+      simp only [labelCount, List.countP_cons, ht] at hc ⊢; simpa using hc
+
+theorem splitAux_isSome (a : ℕ) {w : List (Atom V)} (h : 0 < labelCount a w) :
+    ∃ p s, splitAux a w = some (p, s) := by
+  induction w with
+  | nil => simp [labelCount] at h
+  | cons t w ih =>
+    by_cases ht : t.hasLabel a
+    · exact ⟨[], w, by simp [splitAux, ht]⟩
+    · have : 0 < labelCount a w := by simpa [labelCount, List.countP_cons, ht] using h
+      obtain ⟨p, s, hs⟩ := ih this
+      exact ⟨t :: p, s, by simp [splitAux, ht, hs]⟩
+
+/-- **[N.U7.aux]** Counting `a` across one occurrence of `γ^a`. -/
+theorem labelCount_split (a : ℕ) (p s : List (Atom V)) :
+    labelCount a (p ++ Atom.idx a :: s) = labelCount a p + 1 + labelCount a s := by
+  simp [labelCount, List.countP_append, List.countP_cons, Atom.hasLabel]
+  omega
+
+/-- **[N.U7]** A label occurring twice splits the line, with no further `a` anywhere. -/
+theorem splitPair_spec (a : ℕ) {w : List (Atom V)} (h : labelCount a w = 2) :
+    ∃ L M R, splitPair a w = some (L, M, R) ∧ w = L ++ Atom.idx a :: (M ++ Atom.idx a :: R) ∧
+      labelCount a L = 0 ∧ labelCount a M = 0 ∧ labelCount a R = 0 := by
+  obtain ⟨L, s, h1⟩ := splitAux_isSome a (w := w) (by omega)
+  obtain ⟨hw, hL⟩ := splitAux_spec a h1
+  have hs : labelCount a s = 1 := by
+    rw [hw, labelCount_split] at h; omega
+  obtain ⟨M, R, h2⟩ := splitAux_isSome a (w := s) (by omega)
+  obtain ⟨hs', hM⟩ := splitAux_spec a h2
+  refine ⟨L, M, R, by simp [splitPair, h1, h2], by rw [hw, hs'], hL, hM, ?_⟩
+  rw [hs', labelCount_split] at hs; omega
+
+/-- **[N.U3.aux]** Every term of `cpair` is a permutation of the interior. -/
+theorem cpair_perm (d : ℂ) (M : List (Atom V)) : ∀ t ∈ cpair d M, t.2.Perm M := by
+  rw [cpair]
+  rw [← List.reverse_reverse M]
+  generalize M.reverse = R
+  rw [List.reverse_reverse]
+  induction R with
+  | nil => simp [cpairRev]
+  | cons x R ih =>
+    intro t ht
+    simp only [cpairRev, List.mem_cons, List.mem_map] at ht
+    rcases ht with rfl | ⟨t', ht', rfl⟩
+    · simpa using (List.perm_append_singleton x R.reverse).symm
+    · simp only [List.reverse_cons]
+      exact (ih t' ht').append_right [x]
+
+/-- **[N.U8] Elimination of label `a` in a term.** -/
+def elimTerm (d : ℂ) (a : ℕ) (t : FTerm V) : List (FTerm V) :=
+  match splitPair a t.2 with
+  | some (L, M, R) => (cpair d M).map fun t' => (t.1 * t'.1, L ++ t'.2 ++ R)
+  | none => [t]
+
+/-- **[N.U8.aux]** The label of an atom, if any. -/
+def Atom.label? : Atom V → Option ℕ
+  | idx k => some k
+  | _ => none
+
+/-- **[N.U8.aux]** An innermost pair: two consecutive labels (in the order of the labelled atoms)
+that are equal. -/
+def innermost : List ℕ → Option ℕ
+  | a :: b :: rest => if a = b then some a else innermost (b :: rest)
+  | _ => none
+
+/-- **[N.U8] Choice of the pair to eliminate:** an innermost pair if there is one (its interior has
+no other label, so [N.U5] applies in every `d`), otherwise the first label. -/
+def pickLabel (w : List (Atom V)) : Option ℕ :=
+  let ks := w.filterMap Atom.label?
+  match innermost ks with
+  | some a => some a
+  | none => ks.head?
+
+/-- **[N.U8] Eliminating all pairs of a term** (`n` steps). -/
+def elimN (d : ℂ) : ℕ → FTerm V → List (FTerm V)
+  | 0, t => [t]
+  | n + 1, t =>
+    match pickLabel t.2 with
+    | none => [t]
+    | some a => (elimTerm d a t).flatMap (elimN d n)
+
+theorem innermost_mem : ∀ {ks : List ℕ} {a : ℕ}, innermost ks = some a → a ∈ ks
+  | a' :: b :: rest, a, h => by
+    simp only [innermost] at h
+    split_ifs at h with hab
+    · simp only [Option.some.injEq] at h; subst h; simp
+    · exact List.mem_cons_of_mem _ (innermost_mem h)
+  | [], _, h => by simp [innermost] at h
+  | [_], _, h => by simp [innermost] at h
+
+theorem labelCount_pos_of_mem {a : ℕ} {w : List (Atom V)} (h : a ∈ w.filterMap Atom.label?) :
+    0 < labelCount a w := by
+  obtain ⟨t, ht, hl⟩ := List.mem_filterMap.1 h
+  cases t <;> simp [Atom.label?] at hl
+  subst hl
+  exact List.countP_pos_iff.2 ⟨_, ht, by simp [Atom.hasLabel]⟩
+
+theorem pickLabel_pos {w : List (Atom V)} {a : ℕ} (h : pickLabel w = some a) :
+    0 < labelCount a w := by
+  simp only [pickLabel] at h
+  split at h
+  · rename_i h'; simp only [Option.some.injEq] at h; subst h
+    exact labelCount_pos_of_mem (innermost_mem h')
+  · exact labelCount_pos_of_mem (List.mem_of_mem_head? h)
+
+theorem pickLabel_none {w : List (Atom V)} (h : pickLabel w = none) (a : ℕ) :
+    labelCount a w = 0 := by
+  simp only [pickLabel] at h
+  split at h
+  · simp at h
+  · rw [List.head?_eq_none_iff, List.filterMap_eq_nil_iff] at h
+    simp only [labelCount, List.countP_eq_zero]
+    intro t ht
+    have := h t ht
+    cases t <;> simp_all [Atom.label?, Atom.hasLabel]
+
+end Elim
+
+/-! ### Exactness at `d = 4` for every line -/
+
+section Global
+
+open DiracModel4
+
+/-- **[N.U9] The genuine four-dimensional contraction of the labels `ℓs`:** each label is summed
+as `Σ_μ η_μμ (⋯ γ(e_μ) ⋯ γ(e_μ) ⋯)`, with `F` the value as a function of the label vectors. -/
+noncomputable def semF : List ℕ → ((ℕ → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ) →
+    (ℕ → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ
+  | [], F, x => F x
+  | a :: ℓs, F, x => ∑ μ : Fin 4, η μ • semF ℓs F (Function.update x a (Pi.single μ 1))
+
+/-- **[N.U9]** Two labels can be summed in either order. -/
+theorem semF_swap (a b : ℕ) (ℓs : List ℕ) (F : (ℕ → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ)
+    (x : ℕ → Fin 4 → ℂ) (hab : a ≠ b) : semF (a :: b :: ℓs) F x = semF (b :: a :: ℓs) F x := by
+  simp only [semF, Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun ν _ => Finset.sum_congr rfl fun μ _ => ?_
+  rw [Function.update_comm hab, mul_comm]
+
+/-- **[N.U9]** The contraction does not depend on the order of the labels. -/
+theorem semF_perm {ℓs ℓs' : List ℕ} (h : ℓs.Perm ℓs') :
+    ∀ F x, semF ℓs F x = semF ℓs' F x := by
+  induction h with
+  | nil => intros; rfl
+  | cons a _ ih => intro F x; simp only [semF, ih]
+  | swap a b ℓs =>
+    intro F x
+    by_cases hab : b = a
+    · subst hab; rfl
+    · exact semF_swap b a ℓs F x hab
+  | trans _ _ ih1 ih2 => intro F x; rw [ih1, ih2]
+
+/-- **[N.U9]** Summing a label first. -/
+theorem semF_cons (a : ℕ) (ℓs : List ℕ) (F : (ℕ → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ)
+    (x : ℕ → Fin 4 → ℂ) (ha : a ∉ ℓs) :
+    semF (a :: ℓs) F x =
+      semF ℓs (fun y => ∑ μ : Fin 4, η μ • F (Function.update y a (Pi.single μ 1))) x := by
+  induction ℓs generalizing x with
+  | nil => rfl
+  | cons b ℓs ih =>
+    have hab : a ≠ b := fun h => ha (h ▸ List.mem_cons_self ..)
+    rw [semF_swap a b ℓs F x hab]
+    show ∑ ν : Fin 4, η ν • semF (a :: ℓs) F (Function.update x b (Pi.single ν 1)) = _
+    simp only [semF]
+    refine Finset.sum_congr rfl fun ν _ => ?_
+    rw [← ih _ (fun h => ha (List.mem_cons_of_mem _ h))]
+    rfl
+
+/-- **[N.U9]** The contraction is linear: scalars. -/
+theorem semF_smul (ℓs : List ℕ) (c : ℂ) (F : (ℕ → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ)
+    (x : ℕ → Fin 4 → ℂ) : semF ℓs (fun y => c • F y) x = c • semF ℓs F x := by
+  induction ℓs generalizing x with
+  | nil => rfl
+  | cons a ℓs ih => simp only [semF, ih, Finset.smul_sum, smul_smul, mul_comm]
+
+/-- **[N.U9.aux]** A Finset sum of list sums. -/
+theorem sum_η_list_sum {ι : Type*} (ts : List ι) (g : Fin 4 → ι → Matrix (Fin 4) (Fin 4) ℂ) :
+    ∑ μ : Fin 4, η μ • (ts.map (g μ)).sum = (ts.map fun t => ∑ μ : Fin 4, η μ • g μ t).sum := by
+  induction ts with
+  | nil => simp
+  | cons t ts ih => simp [Finset.sum_add_distrib, smul_add, ih]
+
+/-- **[N.U9]** The contraction is linear: list sums. -/
+theorem semF_sum {ι : Type*} (ℓs : List ℕ) (ts : List ι)
+    (f : ι → (ℕ → Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ) (x : ℕ → Fin 4 → ℂ) :
+    semF ℓs (fun y => (ts.map fun t => f t y).sum) x = (ts.map fun t => semF ℓs (f t) x).sum := by
+  induction ℓs generalizing x with
+  | nil => rfl
+  | cons a ℓs ih =>
+    simp only [semF, ih]
+    exact sum_η_list_sum ts (fun μ t => semF ℓs (f t) (Function.update x a (Pi.single μ 1)))
+
+variable {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Algebra ℂ A]
+
+/-- **[N.U9.aux]** Changing the vector of a label that does not occur. -/
+theorem wordEnv_update (D : DiracTraceRules d V A) (a : ℕ) (v : V) (y : ℕ → V) (l : V)
+    (w : List (Atom V)) (h : labelCount a w = 0) :
+    wordEnv D (Function.update y a v) l w = wordEnv D y l w := by
+  induction w with
+  | nil => rfl
+  | cons t w ih =>
+    have ht : t.hasLabel a = false := by
+      by_contra h'
+      simp only [Bool.not_eq_false] at h'
+      simp [labelCount, List.countP_cons, h'] at h
+    have hw : labelCount a w = 0 := by
+      simpa [labelCount, List.countP_cons, ht] using h
+    rw [wordEnv_cons, wordEnv_cons, ih hw]
+    congr 2
+    cases t with
+    | idx k =>
+      have : k ≠ a := by simpa [Atom.hasLabel] using ht
+      simp [Atom.vecOf, Function.update_of_ne this]
+    | vec v => rfl
+    | lT => rfl
+
+/-- **[N.U9.aux]** A frame around a list of terms. -/
+theorem fsum_map_frame (D : DiracTraceRules d V A) (y : ℕ → V) (l : V) (c : ℂ)
+    (L R : List (Atom V)) (ts : List (FTerm V)) :
+    fsum D y l (ts.map fun t' => (c * t'.1, L ++ t'.2 ++ R)) =
+      c • (wordEnv D y l L * fsum D y l ts * wordEnv D y l R) := by
+  induction ts with
+  | nil => simp [fsum]
+  | cons t ts ih =>
+    rw [List.map_cons, fsum_cons, fsum_cons, ih, wordEnv_append, wordEnv_append]
+    simp only [mul_add, add_mul, smul_add, mul_smul_comm, smul_mul_assoc, smul_smul, mul_assoc]
+
+/-- **[N.U9.aux]** Sums over a `flatMap`. -/
+theorem fsum_flatMap (D : DiracTraceRules d V A) (y : ℕ → V) (l : V) (ts : List (FTerm V))
+    (g : FTerm V → List (FTerm V)) :
+    fsum D y l (ts.flatMap g) = (ts.map fun t => fsum D y l (g t)).sum := by
+  induction ts with
+  | nil => simp [fsum]
+  | cons t ts ih => simp [List.flatMap_cons, fsum_append, ih]
+
+/-- **[N.U9] One elimination step against the index sum** (any interior, crossed or not). -/
+theorem step_four (a : ℕ) (c : ℂ) (L M R : List (Atom (Fin 4 → ℂ)))
+    (hL : labelCount a L = 0) (hM : labelCount a M = 0) (hR : labelCount a R = 0)
+    (y : ℕ → Fin 4 → ℂ) (l : Fin 4 → ℂ) :
+    ∑ μ : Fin 4, η μ • (c • wordEnv (DiracModelD.rules 4) (Function.update y a (Pi.single μ 1))
+        l (L ++ Atom.idx a :: (M ++ Atom.idx a :: R))) =
+      fsum (DiracModelD.rules 4) y l ((cpair 4 M).map fun t' => (c * t'.1, L ++ t'.2 ++ R)) := by
+  rw [fsum_map_frame, fsum_cpair_four]
+  simp only [wordEnv_append, wordEnv_cons, wordEnv_update _ a _ y l _ hL,
+    wordEnv_update _ a _ y l _ hM, wordEnv_update _ a _ y l _ hR, Atom.vecOf,
+    Function.update_self, rules_γ]
+  unfold S4
+  rw [Finset.mul_sum, Finset.sum_mul, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun μ _ => ?_
+  simp only [smul_mul_assoc, mul_smul_comm, smul_smul, mul_assoc, mul_comm]
+
+/-- **[N.U10] Exactness at `d = 4` for every line (X2):** for a term whose labels are exactly
+`ℓs`, each occurring twice, eliminating all pairs (crossed or not) gives the genuine
+four-dimensional index sum, for every loop momentum `l`. -/
+theorem elimN_four (n : ℕ) : ∀ (t : FTerm (Fin 4 → ℂ)) (ℓs : List ℕ) (x : ℕ → Fin 4 → ℂ)
+    (l : Fin 4 → ℂ), ℓs.Nodup → (∀ k, labelCount k t.2 = if k ∈ ℓs then 2 else 0) →
+    ℓs.length ≤ n →
+    semF ℓs (fun y => t.1 • wordEnv (DiracModelD.rules 4) y l t.2) x =
+      fsum (DiracModelD.rules 4) x l (elimN 4 n t) := by
+  induction n with
+  | zero =>
+    intro t ℓs x l _ _ hlen
+    rw [List.length_eq_zero_iff.1 (Nat.le_zero.1 hlen)]
+    simp [semF, elimN, fsum]
+  | succ n ih =>
+    intro t ℓs x l hnd hc hlen
+    cases hp : pickLabel t.2 with
+    | none =>
+      have hnil : ℓs = [] := by
+        rw [List.eq_nil_iff_forall_not_mem]
+        intro k hk
+        have := hc k
+        rw [pickLabel_none hp k, if_pos hk] at this
+        omega
+      subst hnil
+      simp [semF, elimN, hp, fsum]
+    | some a =>
+      have hpos := pickLabel_pos hp
+      have ha : a ∈ ℓs := by
+        by_contra h'
+        have := hc a; rw [if_neg h'] at this; omega
+      have h2 : labelCount a t.2 = 2 := by rw [hc a, if_pos ha]
+      obtain ⟨L, M, R, hsp, hw, hL, hM, hR⟩ := splitPair_spec a h2
+      have hna : a ∉ ℓs.erase a := hnd.not_mem_erase
+      rw [semF_perm (List.perm_cons_erase ha), semF_cons a _ _ _ hna]
+      have hpt : ∀ y, ∑ μ : Fin 4, η μ • (t.1 • wordEnv (DiracModelD.rules 4)
+          (Function.update y a (Pi.single μ 1)) l t.2) =
+          ((elimTerm 4 a t).map fun t' => t'.1 • wordEnv (DiracModelD.rules 4) y l t'.2).sum := by
+        intro y
+        rw [hw, step_four a t.1 L M R hL hM hR y l]
+        simp only [elimTerm, hsp, fsum]
+      simp only [hpt]
+      rw [semF_sum]
+      simp only [elimN, hp, fsum_flatMap]
+      refine congrArg List.sum (List.map_congr_left fun t' ht' => ?_)
+      simp only [elimTerm, hsp, List.mem_map] at ht'
+      obtain ⟨t'', ht'', rfl⟩ := ht'
+      refine ih _ _ x l (hnd.erase a) ?_ ?_
+      · intro k
+        have hperm := cpair_perm 4 M t'' ht''
+        have hck := hc k
+        rw [hw] at hck
+        simp only [labelCount, List.countP_append, List.countP_cons] at hck ⊢
+        rw [hperm.countP_eq]
+        by_cases hk : k = a
+        · subst hk
+          simp only [labelCount] at hL hM hR
+          rw [hL, hM, hR, if_neg hna]
+        · have hk' : (Atom.idx a : Atom (Fin 4 → ℂ)).hasLabel k = false := by
+            simp [Atom.hasLabel, Ne.symm hk]
+          rw [hk'] at hck
+          simp only [Bool.false_eq_true, if_false, add_zero] at hck
+          simp only [List.mem_erase_of_ne hk]
+          omega
+      · rw [List.length_erase_of_mem ha]; omega
+
+end Global
+
 end Chain
 
 end DISFact

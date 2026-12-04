@@ -901,6 +901,30 @@ expected).
 | N.U5 | `DISFact.Chain.swLin_one` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
 | N.U5 | `DISFact.Chain.fsum_cpair_rules` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness in every dimension (nested pairs) |
 | N.U6 | `DISFact.Chain.fsum_cpair_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness at `d = 4` against the index sum |
+| N.U7 | `DISFact.Chain.labelCount` | `DISFact/Graphs/Uncross.lean` | def | def | Label count |
+| N.U7.aux | `DISFact.Chain.Atom.hasLabel_iff` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U7 | `DISFact.Chain.splitAux` | `DISFact/Graphs/Uncross.lean` | def | def | First occurrence of label `a` |
+| N.U7 | `DISFact.Chain.splitPair` | `DISFact/Graphs/Uncross.lean` | def | def | The two occurrences of label `a` |
+| N.U7.aux | `DISFact.Chain.labelCount_split` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U7 | `DISFact.Chain.splitPair_spec` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U3.aux | `DISFact.Chain.cpair_perm` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U8 | `DISFact.Chain.elimTerm` | `DISFact/Graphs/Uncross.lean` | def | def | Elimination of label `a` in a term |
+| N.U8.aux | `DISFact.Chain.Atom.label?` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U8.aux | `DISFact.Chain.innermost` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U8 | `DISFact.Chain.pickLabel` | `DISFact/Graphs/Uncross.lean` | def | def | Choice of the pair to eliminate |
+| N.U8 | `DISFact.Chain.elimN` | `DISFact/Graphs/Uncross.lean` | def | def | Eliminating all pairs of a term |
+| N.U9 | `DISFact.Chain.semF` | `DISFact/Graphs/Uncross.lean` | def | def | The genuine four-dimensional contraction of the labels `ℓs` |
+| N.U9 | `DISFact.Chain.semF_swap` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_perm` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_cons` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_smul` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.sum_η_list_sum` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_sum` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.wordEnv_update` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.fsum_map_frame` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.fsum_flatMap` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.step_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | One elimination step against the index sum |
+| N.U10 | `DISFact.Chain.elimN_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness at `d = 4` for every line (X2) |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
