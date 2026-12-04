@@ -3,6 +3,7 @@ import DISFact.Foundations.LightCone
 import DISFact.Foundations.Dirac
 import DISFact.Foundations.DiracModelD
 import DISFact.Foundations.Color
+import DISFact.Foundations.ColorSU3
 import DISFact.Foundations.Residue
 import DISFact.DimReg.Radial
 import DISFact.DimReg.Continuation
@@ -22,6 +23,11 @@ import DISFact.Graphs.CutGraph
 import DISFact.Graphs.LightFront
 import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.WilsonLine
+import DISFact.Graphs.FermionChain
+import DISFact.Graphs.CDR
+import DISFact.Graphs.Model.SM
+import DISFact.Graphs.Model.SMChecks
+import DISFact.Graphs.Model.Rules
 import DISFact.Subtraction.Identity
 import DISFact.Subtraction.RemainderAbstract
 import DISFact.Renorm.MSbar
