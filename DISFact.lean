@@ -22,6 +22,7 @@ import DISFact.DimReg.Sphere
 import DISFact.DimReg.Endpoint
 import DISFact.DimReg.EndpointBeta
 import DISFact.DimReg.SplitIsotropic
+import DISFact.DimReg.SplitLebesgue
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
 import DISFact.Graphs.LightFront
