@@ -109,6 +109,16 @@ factors) together with O1 of `design-lightfront.md`.
   P0a.4 would fail for it. So P0a.4 stands or falls with the P0b generator analysis. Still `sorry`.
   The `r = 0` case is closer (`radialDR_eq_radialIntegral` plus analyticity at `s₀`), but is not done.
 
+**Decision (project lead, 2026-12-04, PR #28): the good-class route.** No definition change.
+- Agreement with Lebesgue is proved as a **new lemma** for integrands that have a stable radius
+  (`radialDimReg_eq_lebesgue_of_good`). P0a.4 and P0b keep their statements and stay TODO.
+- Stable radii are proved for the integrand families on the one-loop R.15 path at `r = 2`: the
+  hard-loop transverse integrands at fixed `l^±` (complex masses, translated by the external
+  transverse momenta), and the (iii′) bump and asymptote terms of `DimReg/UVSubtraction.lean` (#22).
+- Full P0b (every generator family) is deferred until after P5.1.
+- Also confirmed: in the `r = 2` moment identities `T` is the full transverse moment `⟨l_T²⟩` in
+  `d − 2` dimensions, measured at `r = 0`, with Minkowski squares (N.E5c).
+
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
@@ -305,6 +315,9 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
    2026-12-03).
 3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
    tie the dim-reg graph value to the 4-dimensional integrand.
+   *Scope (project lead, 2026-12-04, PR #28):* on the good class only (integrands with a stable
+   radius, `radialDimReg_eq_lebesgue_of_good`), plus stable radii for the `r = 2` families on the
+   one-loop R.15 path; full P0a.4 / P0b deferred until after P5.1. See the B3 decision.
 
 ## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated — DECIDED 2026-12-03, restated
 
