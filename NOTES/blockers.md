@@ -325,6 +325,10 @@ G.35 (self-energy and counterterm insertions on the cut quark line), and whether
 stated per sum of cuts of each forward graph. W.1b depends on the cut-line convention, so it is
 settled together with (3) if needed.
 
+*B12.5, H5 per sum of cuts: SETTLED (project lead, 2026-12-04, B21 condition 1, option (A)).* H5
+`integrable` and the remainder are stated per sum of cuts of each forward graph. (The cut-line
+convention part of B12.5 is unchanged by this.)
+
 ## B16 — no counterterm for the EM current: `FiniteFor` fails at k = 2 with MS-bar `ctQuark` — DECIDED 2026-12-03 (F1), done
 
 *Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12.md` §2.2). Affects:* [G.6] `VertexKind`,
@@ -558,7 +562,7 @@ target-leg integral (G.34) is analytic for `Re ε < α`, which contains `ε = 0`
 `k → k̂` (change `k⁺` only, so that `K̂² = 0`) keeps momentum conservation and, for `x` in the
 interior, the margin of `InteriorConserving`.
 
-## B21 — exact `K⁺ = 0` kinematics: the transverse vertex asymptote misses a zero mode (pole) — DECIDED 2026-12-04: option (b), conditional on a check; CHECK: condition 1 FAILS per graph (2026-12-04), needs the lead
+## B21 — exact `K⁺ = 0` kinematics: the transverse vertex asymptote misses a zero mode (pole) — DECIDED 2026-12-04: option (b); condition 1 → option (A), per sum of cuts (lead, 2026-12-04)
 
 *Found by Agent M, 2026-12-04 (`NOTES/report-agent-M-phaseT-vertex.md` §5), while preparing the
 lead's end-to-end check (item 4 of the review of #22). Affects:* region terms built with `T_H` from
@@ -668,7 +672,16 @@ option (b) or by `s`.** Work on B21 is stopped here, as the decision requires.
 Independently of the option: B23 (K-gluon sign) and B24 (hard kinematics) must be fixed first,
 since both change the remainder.
 
-## B23 — the K-gluon numerator has the wrong sign in the evaluator — OPEN (G; lead to confirm)
+*Decision (project lead, 2026-12-04, #22 comment 7412617427): option (A).* H5 `integrable`, and the
+remainder, are stated per sum of cuts of each forward graph; this settles B12.5, and the change of
+H5's statement is approved by this decision. The B19 (A) mapping (`blobMap`) is extended to the hard
+region terms so that the virtual `l⁺ → 0` endpoint lines up with the real `z → 1` endpoint; the
+cancellation is checked against `scripts/oracle/real_qg.py`. B21 (b) stands (region-term hard parts
+use the MS-bar counterterm in dim reg); condition 2 is checked per sum of cuts. Owners: the
+region-terms agent (#22/#11): H5 restatement, mapping extension, cancellation check, then Part B;
+the graph-values agent (#24): B23 fix and the evaluator side of B24 (a).
+
+## B23 — the K-gluon numerator has the wrong sign in the evaluator — DECIDED 2026-12-04: fix approved (+ sign); graph-values agent (#24)
 
 *Found by the B21 agent, 2026-12-04 (`scripts/b21_check.py` part 2). Affects:* [GE.E10b] (on
 `main`), [GE.E23a] (#24, #11), every `C_R Γ` with a K-gluon, hence the remainder, H5 and P4.
@@ -684,7 +697,11 @@ of [GE.E10b] and [GE.E23a] and in the docstrings of [GE.11], [GE.E10], [GE.E23a]
 description on #22, comment of 11:32). This changes a merged definition, so it needs the lead's
 approval.
 
-## B24 — hard kinematics of `T_H` in the evaluator: the cut final quark is off shell — OPEN (lead, G, I)
+*Decision (project lead, 2026-12-04, #22 comment 7412617427): approved.* The K-gluon approximation
+is `g^{μν} → +l^μ n^ν/(n·l)` (Collins (11.5)–(11.6), Q13); the graph-values agent fixes the sign in
+[GE.E10b] and [GE.E23a] and their docstrings on #24.
+
+## B24 — hard kinematics of `T_H` in the evaluator: the cut final quark is off shell — DECIDED 2026-12-04: option (a)
 
 *Found by the B21 agent, 2026-12-04 (`scripts/b21_check.py` part 5). Affects:* region terms in
 `eval` and `evalD`, B21's premise, P4, H5.
@@ -703,3 +720,8 @@ Options: (a) Collins's hard kinematics: `T_H` evaluates `H` at `K̂⁺ = 0` (on 
 mismatch moved into the blob by the B19 (A) mapping (`blobMap`); (b) keep the exact cut and move
 the off-shell effects into the remainder, restating P4 up to power corrections. Recommendation:
 (a), which is what B21, P4 and H's oracles assume.
+
+*Decision (project lead, 2026-12-04, #22 comment 7412617427): option (a).* Hard parts are evaluated
+at Collins's on-shell hard kinematics `K̂⁺ = 0`; the mismatch with the exact momentum moves into the
+target blob through the B19 (A) mapping. P4 is unchanged. Owners: the graph-values agent (evaluator
+side), the region-terms agent (mapping extension).
