@@ -230,17 +230,6 @@ noncomputable def cutMeasure {nf : ℕ} (Γ : CutGraph nf) : Measure (LoopMoment
 of `ε` (supplied by a renormalization scheme). -/
 abbrev CounterTerms (nf : ℕ) : Type := VertexKind nf → ℂ → ℂ
 
-/-- **[G.34] TODO-def. Regulated value of a DIS cut graph:** the contribution of `Γ` to
-`F_i(x, Q²)` at `d = 4 − 2ε` (projector applied, traces taken, loop integrals done with `D`,
-counterterm vertices valued by `ct`, including the current counterterm `ctCurrent` (decision of
-the project lead, 2026-12-03, B16), renormalization scale `μ`; target-leg momenta integrated in
-4 dimensions, not continued: decision of 2026-12-02), as the coefficient of
-`(g_s/4π)^{gPower Γ} = a_s(μ)^{gPower Γ / 2}` (decision Q-D6, 2026-12-02), including the
-labelling factor `1/(nV! · nH!)` (decision Q-D2, 2026-12-02). -/
-noncomputable def disGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) : ℂ :=
-  sorry
-
 /-- **[G.34a.d1] Light-front integrand of the one-loop quark self-energy** at fixed plus fraction
 `x = l⁺/p⁺` of the gluon: `(1 − x) · D[(l_T² + x(1 − x)(−p²))^{−1}]`, the transverse integral done
 by `D` in dimension `d − 2 = 2 − 2ε` ([H.3]). It is what is left of
@@ -291,49 +280,6 @@ noncomputable def quarkSelfEnergy (th : QCDTheory) (D : DimReg) (ct : CounterTer
   (th.gaugeParam : ℂ) * (-(Real.pi : ℂ) * FR.couplingSqFactor μ ε * FR.loopFactor ε * FR.CF *
       FR.transverseDim ε * DR.endpointDR (seIntegrand D p2) 1 ε) +
     FR.ctQuarkSigma (ct (.ctQuark f 1) ε)
-
-/-- **[G.35] TODO-def. Four-dimensional integrand of a DIS cut graph** (projected and traced),
-UV-renormalized at integrand level, as used in the region analysis (H4, H5); it is integrated
-against `cutMeasure Γ` ([G.31a]). For `gPower ≤ 2` (decision Q-D6, 2026-12-02)
-the UV counterterms are integrand-level subtractions of the large-momentum asymptote (Collins
-§9.5), tuned to reproduce MS-bar at one loop (decision of the project lead, 2026-12-03, B12
-option (iii); `NOTES/report-agent-M-B12.md` §2–§3):
-* each one-loop UV-divergent subgraph `γ` (the current vertex, the quark self-energy) is
-  subtracted by its large-`l_T` asymptote at fixed `l⁺` (covariant zero-momentum subtractions are
-  pure zero modes in light-front variables), IR-regulated by a mass, `a_γ(l⁺)/(l_T² + μ_γ²)`;
-* `μ_γ` is fixed by requiring that the dim-reg value of the subtraction term equal the MS-bar
-  counterterm (`ctCurrent`, `ctQuark`, pinned by H1 finiteness) times the reduced graph, up to
-  `O(ε)`: `μ_γ² = μ² e^{B_γ/A_γ}` with `A_γ` the one-loop pole coefficient and `B_γ` the finite
-  part at `μ_γ = μ` (closed-form constants, TODO). **Choice** (project lead, 2026-12-03, Q-M3): the
-  subtraction terms use `d`-dimensional Dirac algebra, like [G.34], so the subtraction term and
-  the graph share one numerator; `μ_γ` is computed in this convention;
-* instantaneous terms are dropped, as in [G.34] (decision Q-G2);
-* counterterm graphs (`ctQuark`, `ctCurrent`, …) have integrand `0`: their role is played by the
-  subtractions inside the parent graph.
-* **contour deformation** (decision of the project lead, 2026-12-03, `NOTES/blockers.md` B15,
-  option (b′), marked REVISIT): near non-pinch zeros of the light-front energy denominators
-  (ring zeros, present for target legs with `k² > 0`), the internal loop's transverse variable is
-  deformed into the complex plane on the side fixed by the Feynman `i0`. The deformation
-  vanishes on pinch surfaces, target-leg momenta stay real, and the value is the deformed
-  integrand times its Jacobian, as a function of the real loop variables. By Cauchy's theorem
-  this equals the `i0 → 0` limit of the real-contour integral;
-Then `∑_Γ (disGraphValue − DR[disIntegrand])` tends to `0` as `ε → 0` at `k ≤ 2`, which is what
-[R.15] needs. Beyond one loop the 4-dimensional
-renormalized integrand is not available in this form (`NOTES/blockers.md` B1). Normalization as
-for [G.34]: coefficient of `(g_s/4π)^{gPower Γ}`, labelling factor `1/(nV! · nH!)` (decisions
-Q-D2 and Q-D6, 2026-12-02). -/
-noncomputable def disIntegrand (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) : Integrand Γ :=
-  sorry
-
-/-- **[G.36] TODO-def. Regulated value of a PDF cut graph** for parton `a` at momentum fraction
-`ξ`, `d = 4 − 2ε`, with Wilson-line Feynman rules ([G.40]); target-leg momenta integrated in
-4 dimensions, not continued (decision of 2026-12-02); coefficient of
-`(g_s/4π)^{gPower Γ}`, with the labelling factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6,
-2026-12-02). -/
-noncomputable def pdfGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (a : Parton th.nf) (Γ : CutGraph th.nf) (ξ μ : ℝ) (ε : ℂ) : ℂ :=
-  sorry
 
 /-- **[G.37] TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic
 target** `a` (the target blob replaced by external parton `a` states, spin and color averaged),
