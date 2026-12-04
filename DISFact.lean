@@ -23,6 +23,7 @@ import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
 import DISFact.Graphs.LightFront
 import DISFact.Graphs.LightFrontLoop
+import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.GraphExpr
 import DISFact.Graphs.GraphValues

@@ -1136,7 +1136,6 @@ expected).
 | GE.E14e | `DISFact.GE.hasCt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E15 | `DISFact.GE.termEvalAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d = 4` value at finite `i0 = η` |
 | GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Four-dimensional evaluation of one term |
-| GE.15a | `DISFact.GE.transDim` | `DISFact/Graphs/GraphExpr.lean` | def | def | Transverse dimension `2 − 2ε` |
 | GE.15b | `DISFact.GE.drLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg integration of a one-loop reduced integrand (`l_T` by `D`, `l⁺` by `endpointDR`) |
 | GE.15c | `DISFact.GE.drLoop_apply` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Unfolding of GE.15b |
 | GE.15 | `DISFact.GE.termEvalD` | `DISFact/Graphs/GraphExpr.lean` | def | TODO-def | TODO-def. Dim-reg evaluation of one term |

@@ -2,6 +2,7 @@ import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.Model.Rules
 import DISFact.Graphs.WilsonLine
 import DISFact.DimReg.Endpoint
+import DISFact.Graphs.FeynmanHelpers
 
 /-!
 # Chapter 3 — Structured graph expressions: `GraphExpr Γ`, `eval`, `evalD`, `MomentumRouting`
@@ -1013,23 +1014,18 @@ noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fu
   if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || !allCutsCoord t then 0
   else limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => termEvalAt t ℓ η
 
-/-- **[GE.15a] Transverse dimension** `d − 2 = 2 − 2ε` of a one-loop transverse integral in
-`d = 4 − 2ε` (blueprint "Split the space", item 1: the continued integral is the `k_T` integral in
-`d − 2` dimensions). -/
-def transDim (ε : ℂ) : ℂ := 2 - 2 * ε
-
 /-- **[GE.15b] Dim-reg integration of a one-loop reduced integrand** (design note §7, layer 7).
 `F ε l⁺ ρ` is the integrand after the `l⁻` integral (residues or the cut `δ⁺`) and the angular
 average in `l_T` (the CDR split `w₀ + l_T² w₁`, N.D9), at `|l_T| = ρ`. The `l_T` integral is taken
-by `D` at `r = 0` in dimension [GE.15a], then the `l⁺` integral over `(0, L)` by the
+by `D` at `r = 0` in the transverse dimension `2 − 2ε` [H.3], then the `l⁺` integral over `(0, L)` by the
 `ε`-continued endpoint integral [P0.E2.d9]. -/
 noncomputable def drLoop (D : DimReg) (L : ℝ) (F : ℂ → ℝ → ℝ → ℂ) : ℂ → ℂ :=
-  DR.endpointDR (fun ε lp => D.integral (transDim ε) 0 fun _ ρ => F ε lp ρ) L
+  DR.endpointDR (fun ε lp => D.integral (FR.transverseDim ε) 0 fun _ ρ => F ε lp ρ) L
 
 /-- **[GE.15c]** Unfolding of [GE.15b]. -/
 theorem drLoop_apply (D : DimReg) (L : ℝ) (F : ℂ → ℝ → ℝ → ℂ) (ε : ℂ) :
     drLoop D L F ε =
-      DR.endpointRegAny (fun lp => D.integral (transDim ε) 0 fun _ ρ => F ε lp ρ) L := rfl
+      DR.endpointRegAny (fun lp => D.integral (FR.transverseDim ε) 0 fun _ ρ => F ε lp ρ) L := rfl
 
 /-- **[GE.15] TODO-def. Dim-reg evaluation of one term**, as a function of `ε`
 (`NOTES/design-graph-values.md` §1): numerators in `d = 4 − 2ε` with `DiracModelD.rules d`
