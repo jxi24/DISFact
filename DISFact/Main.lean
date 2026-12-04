@@ -98,9 +98,14 @@ nonzero, and whose `g_s⁰` structure function is nonzero at some admissible poi
 last two clauses the zero target would satisfy every hypothesis and [P5.1] would say nothing.
 
 Intended witnesses: the scheme `MSbarScheme.oneLoop c P` ([H2.d6], valid by [H2.v14]) with the
-one-loop QCD pole coefficients, and the quark-only target `gaussQuarkTarget th.nf f` ([H3.1.d3],
-H3 by [H3.1.e], nonzero density by [H3.1.f]). The finiteness, H4 and H5 clauses need the graph
-values ([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. -/
+one-loop QCD pole coefficients, and the spacelike quark-only target
+`spacelikeQuarkTarget th.nf f` ([H3.1.d4]: `gaussQuarkTarget` [H3.1.d3] times the Lipschitz cutoff
+`∏ⱼ ψ(kⱼ⁻)`, `ψ(u) = min(1, max(0, −u))`; H3 by [H3.1.h], nonzero density by [H3.1.j]). Its
+amplitude vanishes unless every leg has `k⁺ > 0` and `k⁻ < 0`, so `k² < 0` ([H3.1.i]): every
+one-loop external invariant is spacelike or lightlike, so the witness avoids the ring zeros of B15
+and the mixed-sign `i0` limits of B17 (decision of the project lead, 2026-12-04, Q-H3-witness
+amendment). `gaussQuarkTarget` stays the H3.1 witness. The finiteness, H4 and H5 clauses need the
+graph values ([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. -/
 theorem oneLoop_hypotheses_nonvacuous (th : QCDTheory) (hξ : th.gaugeParam = 1)
     (f : Fin th.nf) :
     ∃ ren : MSbarScheme th radialDimReg, ren.Valid ∧ -- H2

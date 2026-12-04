@@ -50,6 +50,7 @@ import DISFact.Regions.Region
 import DISFact.Regions.Examples
 import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
+import DISFact.Regions.SpacelikeWitness
 import DISFact.Ward.Eikonal
 import DISFact.Ward.WardIdentity
 import DISFact.Ward.CurrentWard
