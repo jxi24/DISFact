@@ -104,6 +104,12 @@ piece converges for no `s` (Agent F, `NOTES/agent-F.md`). Decision:
   small.
 - The value is the sum of the continuations. It must be proved independent of the radii.
 - The scaleless cancellation (P0.B3a, proved) is unchanged.
+- **Single-ball form (project lead, 2026-12-04, PR #28 comment 7412317584):** the IR pieces and
+  the compact region between them may be merged into one ball `|v| < R` beyond every singular point,
+  with the UV piece `|v| ≥ R` outside it. The region between the singular points is analytic in `s`.
+  "Independent of the radii" is built into the definition as a stable radius ([P0.d37], [P0.d38]),
+  so each generator must be shown to have one (part of P0b). Implemented in
+  `DimReg/WilsonAxioms.lean` (`splitDR`) and `DimReg/SplitDR.lean`.
 
 The work is a local continuation around each singular point (Agent A's radial machinery,
 translated). The main theorems now use `radialDimReg` (B11, 2026-12-02), but this repair stays **off the
