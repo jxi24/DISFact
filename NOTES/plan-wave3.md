@@ -198,3 +198,36 @@ Work against the G.35 signature; its body is G's. Rebase once G lands.
   section, and update it at each milestone and before any usage-limit stop.
 - Start every GitHub reply with "Agent X:". Agents post through the lead's account.
 - Don't merge. The lead merges.
+
+## Wave 3 wrap-up (2026-12-04, weekly usage limit)
+Agents G, H, I, M and N were told to finish their current step, push a green build, and leave
+"Status and how to resume" in their PRs. Fresh agents take over from those PRs.
+
+**Further decisions applied (lead, 2026-12-04, on the PRs):**
+- Q-G8 (antiquark orientation, s = +1);
+- Q-G9 (b), r = 2 (with the B3 audit argument);
+- B21 (b), conditional on the M+I check;
+- (iii′) docstrings.
+
+**Open PRs, merge order:** #23 → #26 → #22 → #24; also #12 (H) and #11 (I).
+
+**Open with the lead:**
+- **B22:** the `pdfOp` fermion flow on the left of the cut. G recommends (a): one kind, dual allowed
+  on the left. The PDF chains and H.B1 wait on it.
+- **Q-I6:** per-region routing `canonicalRoutingAvoiding Γ (A R)` (GE.7s proved). Check first that
+  terms with different routes are evaluated in common loop variables for the pointwise
+  remainder.
+- **K-gluon numerator:** projected l̂^μ (I's suggestion; Collins) vs exact l^μ.
+- **Sign:** l_ε²/(d−4) = −ρ²/(d−4) in CDREps (the code uses it).
+- **Cut-line rule:** √R = 1 (G's GE.15 docstring) vs R = 1 − ct(ctQuark) (M's B12.5).
+- **B21 condition 1:** preliminary FAIL (soft x⁻¹ per graph, cancels only per sum of cuts). If
+  confirmed, it becomes a decision on H5 (remainder integrability per sum of cuts, B12.5).
+
+**Known bugs to fix:**
+- termEvalD: l_reg² is missing on non-hard cut lines in real emission, and μ^ε is lost for odd
+  gPower (H, #24).
+- Nested pair projections put two γ⁻/2 on one index (I, #24).
+- The antiquark-left chain is missing in openChain (H).
+- Import cycle: SchemeConstants → GraphExpr (M to move uvSubtraction upstream).
+
+**Unproved inputs:** N.E5's moment ratios; P0a.4.
