@@ -925,6 +925,21 @@ expected).
 | N.U9.aux | `DISFact.Chain.fsum_flatMap` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
 | N.U9 | `DISFact.Chain.step_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | One elimination step against the index sum |
 | N.U10 | `DISFact.Chain.elimN_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness at `d = 4` for every line (X2) |
+| N.U11.aux | `DISFact.Chain.Atom.isLT` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.ltCount` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.splitLT` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.splitLT2` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.freshLabel` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11 | `DISFact.Chain.cdrTerm` | `DISFact/Graphs/Uncross.lean` | def | def | CDR of a flat term |
+| N.U12.aux | `DISFact.Chain.labelFree` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U12 | `DISFact.Chain.uncrossSplit` | `DISFact/Graphs/Uncross.lean` | def | def | The pipeline |
+| N.U12 | `DISFact.Chain.toWord` | `DISFact/Graphs/Uncross.lean` | def | def | The Dirac word of label-free terms |
+| N.U12 | `DISFact.Chain.eval_toWord` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U13 | `DISFact.Chain.crossed_four_gammas` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Check, every `d` |
+| N.U14.aux | `DISFact.Chain.S4_transverse` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U14 | `DISFact.Chain.orbit_average_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | CDR on a flat line is the angular average at `d = 4` |
+| N.U15.aux | `DISFact.Chain.eval_sandwichT_eq` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U15 | `DISFact.Chain.cdr_pair_rules` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Composition with the nested CDR in every `d` |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |

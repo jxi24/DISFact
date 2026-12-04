@@ -612,6 +612,191 @@ theorem elimN_four (n : ℕ) : ∀ (t : FTerm (Fin 4 → ℂ)) (ℓs : List ℕ)
 
 end Global
 
+/-! ### CDR on flat lines and the full pipeline -/
+
+section Pipeline
+
+variable {V : Type*}
+
+/-- **[N.U11.aux]** Whether an atom is `l̸_T`. -/
+def Atom.isLT : Atom V → Bool
+  | lT => true
+  | _ => false
+
+/-- **[N.U11.aux]** Number of `l̸_T` on a line. -/
+def ltCount (w : List (Atom V)) : ℕ := w.countP Atom.isLT
+
+/-- **[N.U11.aux]** First `l̸_T`: `w = p ++ l̸_T :: s`. -/
+def splitLT : List (Atom V) → Option (List (Atom V) × List (Atom V))
+  | [] => none
+  | t :: w => if t.isLT then some ([], w) else (splitLT w).map fun ps => (t :: ps.1, ps.2)
+
+/-- **[N.U11.aux]** The two `l̸_T`: `w = L ++ l̸_T :: M ++ l̸_T :: R`. -/
+def splitLT2 (w : List (Atom V)) : Option (List (Atom V) × List (Atom V) × List (Atom V)) :=
+  match splitLT w with
+  | none => none
+  | some (L, s) => (splitLT s).map fun MR => (L, MR.1, MR.2)
+
+/-- **[N.U11.aux]** A label not used on the line. -/
+def freshLabel (w : List (Atom V)) : ℕ := (w.filterMap Atom.label?).foldr max 0 + 1
+
+/-- **[N.U11] CDR of a flat term** (Q-G6 (a)), as `(degree 0, coefficient of l_T²)`:
+no `l̸_T`: unchanged; an odd number: `0` (angular average); two:
+`l̸ M l̸ ↦ (l_T²/(d − 2)) (γ^a M γ_a − n̸ M n̸̄ − n̸̄ M n̸)` with a fresh label `a` (the transverse
+metric `g_T = g − n n̄ − n̄ n`); four or more: `none` (not needed at one loop). -/
+noncomputable def cdrTerm (n nb : V) (d : ℂ) (t : FTerm V) : Option (List (FTerm V) × List (FTerm V)) :=
+  if ltCount t.2 = 0 then some ([t], [])
+  else if ltCount t.2 % 2 = 1 then some ([], [])
+  else if ltCount t.2 = 2 then
+    match splitLT2 t.2 with
+    | some (L, M, R) =>
+      some ([], [(t.1 / (d - 2), L ++ Atom.idx (freshLabel t.2) :: (M ++ Atom.idx (freshLabel t.2) :: R)),
+        (-(t.1 / (d - 2)), L ++ Atom.vec n :: (M ++ Atom.vec nb :: R)),
+        (-(t.1 / (d - 2)), L ++ Atom.vec nb :: (M ++ Atom.vec n :: R))])
+    | none => none
+  else none
+
+/-- **[N.U12.aux]** A line is label-free: only slashed vectors. -/
+def labelFree (w : List (Atom V)) : Bool :=
+  w.all fun t => match t with
+    | Atom.vec _ => true
+    | _ => false
+
+/-- **[N.U12] The pipeline:** CDR of every term ([N.U11]), then elimination of every Lorentz pair
+([N.U8]). Returns `(w₀, w₁)` with value `w₀ + l_T² w₁` ([N.U12a]), or `none` if a term has four or
+more `l̸_T` or a label does not occur exactly twice. -/
+noncomputable def uncrossSplit (n nb : V) (d : ℂ) (ts : List (FTerm V)) :
+    Option (List (FTerm V) × List (FTerm V)) :=
+  match ts.mapM (cdrTerm n nb d) with
+  | none => none
+  | some parts =>
+    let ts0 := (parts.map Prod.fst).flatten.flatMap fun t => elimN d t.2.length t
+    let ts1 := (parts.map Prod.snd).flatten.flatMap fun t => elimN d t.2.length t
+    if (ts0 ++ ts1).all (fun t => labelFree t.2) then some (ts0, ts1) else none
+
+variable [AddCommGroup V] [Module ℂ V]
+
+/-- **[N.U12] The Dirac word of label-free terms**, `Σ c · v̸₁ ⋯ v̸ₖ` (no sandwich). -/
+def toWord (ts : List (FTerm V)) : DiracWord V :=
+  wsum (ts.map fun t => DiracWord.smul t.1
+    (DiracWord.prod (t.2.map fun a => DiracWord.slash (a.vecOf (fun _ => 0) 0))))
+
+variable {d : ℂ} {A : Type*} [Ring A] [Algebra ℂ A]
+
+theorem wordEnv_labelFree (D : DiracTraceRules d V A) (x : ℕ → V) (l : V) (w : List (Atom V))
+    (h : labelFree w = true) :
+    wordEnv D x l w = (w.map fun a => D.γ (a.vecOf (fun _ => 0) 0)).prod := by
+  induction w with
+  | nil => rfl
+  | cons t w ih =>
+    simp only [labelFree, List.all_cons, Bool.and_eq_true] at h
+    rw [wordEnv_cons, ih h.2, List.map_cons, List.prod_cons]
+    cases t <;> simp_all [Atom.vecOf]
+
+/-- **[N.U12]** `toWord` evaluates to the value of the terms, for label-free terms (any label
+vectors `x`, any `l`). -/
+theorem eval_toWord (D : DiracTraceRules d V A) (x : ℕ → V) (l : V) (ts : List (FTerm V))
+    (h : ∀ t ∈ ts, labelFree t.2 = true) : (toWord ts).eval D = fsum D x l ts := by
+  induction ts with
+  | nil => simp [toWord, wsum, LPoly.zeroW, fsum]
+  | cons t ts ih =>
+    simp only [toWord, List.map_cons, wsum, DiracWord.eval_add, DiracWord.eval_smul,
+      DiracWord.eval_prod, List.map_map, Function.comp_def, DiracWord.eval_slash] at ih ⊢
+    rw [fsum_cons, ih (fun t' ht' => h t' (List.mem_cons_of_mem _ ht')),
+      wordEnv_labelFree D x l t.2 (h t (List.mem_cons_self ..))]
+
+end Pipeline
+
+/-! ### Checks -/
+
+section Checks
+
+open DiracModel4
+
+/-- **[N.U13] Check, every `d`:** the crossed contraction `γ^ν γ^ρ γ_ν γ_ρ` reduces to
+`2d − d² = −d(d − 2)`, the textbook value. -/
+theorem crossed_four_gammas (d : ℂ) (x : ℕ → Fin 4 → ℂ) (l : Fin 4 → ℂ) :
+    fsum (DiracModelD.rules d) x l
+        (elimN d 2 ((1 : ℂ), [Atom.idx 0, Atom.idx 1, Atom.idx 0, Atom.idx 1])) =
+      (2 * d - d ^ 2) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  simp [elimN, pickLabel, innermost, Atom.label?, elimTerm, splitPair, splitAux, Atom.hasLabel,
+    cpair, cpairRev, fsum, wordEnv]
+  module
+
+/-- **[N.U14.aux]** At `d = 4`, `S₄(X) − n̸ X n̸̄ − n̸̄ X n̸ = −(γ₁ X γ₁ + γ₂ X γ₂)` for every matrix
+(the transverse contraction, `n = e₀ + e₃`, `n̄ = (e₀ − e₃)/2`). -/
+theorem S4_transverse (X : Matrix (Fin 4) (Fin 4) ℂ) :
+    S4 X - DiracModel4.γ FourD.nP * X * DiracModel4.γ FourD.nM -
+        DiracModel4.γ FourD.nM * X * DiracModel4.γ FourD.nP =
+      -(DiracModel4.γ FourD.e1 * X * DiracModel4.γ FourD.e1 +
+        DiracModel4.γ FourD.e2 * X * DiracModel4.γ FourD.e2) := by
+  have hn : FourD.nP = Pi.single 0 1 + Pi.single 3 1 := by
+    funext i; fin_cases i <;> simp [FourD.nP]
+  have hm : FourD.nM = (1 / 2 : ℂ) • (Pi.single 0 1 - Pi.single 3 1) := by
+    funext i; fin_cases i <;> simp [FourD.nM] <;> norm_num
+  have h1 : FourD.e1 = Pi.single 1 1 := by funext i; fin_cases i <;> simp [FourD.e1]
+  have h2 : FourD.e2 = Pi.single 2 1 := by funext i; fin_cases i <;> simp [FourD.e2]
+  rw [hn, hm, h1, h2]
+  simp only [S4, Fin.sum_univ_four, η, map_add, map_sub, map_smul]
+  simp only [Fin.isValue, ite_true, show (1 : Fin 4) ≠ 0 by decide,
+    show (2 : Fin 4) ≠ 0 by decide, show (3 : Fin 4) ≠ 0 by decide, ite_false, one_smul]
+  simp only [add_mul, mul_add, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, smul_add,
+    smul_sub, smul_smul]
+  module
+
+/-- **[N.U14] CDR on a flat line is the angular average at `d = 4`:** for
+`l = a e₁ + b e₂`, `l⊥ = −b e₁ + a e₂` and any frame `L`, `R`, the orbit average of `L l̸ X l̸ R`
+is `(l_T²/2) · L (S₄(X) − n̸ X n̸̄ − n̸̄ X n̸) R` with `l_T² = −(a² + b²)`: the fresh pair of
+`cdrTerm` contracted by the index sum ([N.U9]), minus the `n`, `n̄` terms. -/
+theorem orbit_average_four (L X R : Matrix (Fin 4) (Fin 4) ℂ) (a b : ℝ) :
+    (1 / 4 : ℂ) • (L * DiracModel4.γ ((a : ℂ) • FourD.e1 + (b : ℂ) • FourD.e2) * X *
+          DiracModel4.γ ((a : ℂ) • FourD.e1 + (b : ℂ) • FourD.e2) * R +
+        L * DiracModel4.γ (-((a : ℂ) • FourD.e1 + (b : ℂ) • FourD.e2)) * X *
+          DiracModel4.γ (-((a : ℂ) • FourD.e1 + (b : ℂ) • FourD.e2)) * R +
+        L * DiracModel4.γ ((-(b : ℂ)) • FourD.e1 + (a : ℂ) • FourD.e2) * X *
+          DiracModel4.γ ((-(b : ℂ)) • FourD.e1 + (a : ℂ) • FourD.e2) * R +
+        L * DiracModel4.γ (-((-(b : ℂ)) • FourD.e1 + (a : ℂ) • FourD.e2)) * X *
+          DiracModel4.γ (-((-(b : ℂ)) • FourD.e1 + (a : ℂ) • FourD.e2)) * R) =
+      (-((a : ℂ) ^ 2 + (b : ℂ) ^ 2) / 2) •
+        (L * (S4 X - DiracModel4.γ FourD.nP * X * DiracModel4.γ FourD.nM -
+          DiracModel4.γ FourD.nM * X * DiracModel4.γ FourD.nP) * R) := by
+  rw [S4_transverse]
+  simp only [map_neg, map_add, map_smul, neg_mul, mul_neg, neg_neg, add_mul, mul_add,
+    smul_mul_assoc, mul_smul_comm, smul_add, smul_smul, mul_assoc, smul_neg]
+  module
+
+/-- **[N.U15.aux]** Value of the transverse sandwich word: `γ^μ M γ_μ − n̸ M n̸̄ − n̸̄ M n̸`. -/
+theorem eval_sandwichT_eq {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A]
+    [Algebra ℂ A] (D : DiracTraceRules d V A) (n nb : V) (w : DiracWord V) :
+    (sandwichT n nb w).eval D =
+      swLin D (w.eval D) - D.γ n * w.eval D * D.γ nb - D.γ nb * w.eval D * D.γ n := by
+  simp only [sandwichT, DiracWord.eval_add, DiracWord.eval_smul, DiracWord.eval_mul,
+    DiracWord.eval_slash, eval_sandwich_eq]
+  module
+
+/-- **[N.U15] Composition with the nested CDR in every `d`:** the three terms of `cdrTerm` for
+`L l̸ M l̸ R` — the fresh pair, eliminated by [N.U3], minus the `n̸ ⋯ n̸̄` and `n̸̄ ⋯ n̸` terms — give
+`c · L (γ^μ M γ_μ − n̸ M n̸̄ − n̸̄ M n̸) R` in `DiracModelD.rules d`, the transverse sandwich
+`sandwichT` of the nested CDR [N.D7], [N.D9] ([N.U15.aux]). -/
+theorem cdr_pair_rules (d : ℂ) (x : ℕ → Fin 4 → ℂ) (l : Fin 4 → ℂ) (c : ℂ)
+    (n nb : Fin 4 → ℂ) (L M R : List (Atom (Fin 4 → ℂ))) :
+    fsum (DiracModelD.rules d) x l ((cpair d M).map fun t' => (c * t'.1, L ++ t'.2 ++ R)) -
+        c • (wordEnv (DiracModelD.rules d) x l L *
+          (DiracModel4.γ n * wordEnv (DiracModelD.rules d) x l M * DiracModel4.γ nb) *
+          wordEnv (DiracModelD.rules d) x l R) -
+        c • (wordEnv (DiracModelD.rules d) x l L *
+          (DiracModel4.γ nb * wordEnv (DiracModelD.rules d) x l M * DiracModel4.γ n) *
+          wordEnv (DiracModelD.rules d) x l R) =
+      c • (wordEnv (DiracModelD.rules d) x l L *
+        (swLin (DiracModelD.rules d) (wordEnv (DiracModelD.rules d) x l M) -
+          DiracModel4.γ n * wordEnv (DiracModelD.rules d) x l M * DiracModel4.γ nb -
+          DiracModel4.γ nb * wordEnv (DiracModelD.rules d) x l M * DiracModel4.γ n) *
+        wordEnv (DiracModelD.rules d) x l R) := by
+  rw [fsum_map_frame, fsum_cpair_rules]
+  simp only [mul_sub, sub_mul, smul_sub]
+
+end Checks
+
 end Chain
 
 end DISFact
