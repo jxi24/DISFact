@@ -18,8 +18,15 @@ reduced graph) up to `O(ε)`. This file gives the closed-form constants
 `(4π)^ε Γ(ε) (μ_r²/μ²)^ε ρ(ε) = S_ε ρ₀/ε + (ρ₁ + ρ₀ ln(μ_r²/μ²)) + O(ε)`, and the finite part
 vanishes for `μ² = μ_r² e^{ρ₁/ρ₀}` ([G.35s.1]).
 
+**Compensator form (option (iii′), decision of the project lead, 2026-12-04).** For real targets
+the vertex coefficient is not `∝ γ^μ` at `O(ε)`, so no single tuned mass works
+(`NOTES/report-agent-M-phaseT-vertex.md`). [G.35] therefore subtracts at `μ = μ_r` and adds the
+finite compensator `−∂_ε ā_ε · b(l_T²)`; [G.35s.5] proves it reproduces MS-bar entrywise. The
+tuned masses below remain correct for the integrands they describe, but [G.35] does not use them.
+
 **The constants** (Feynman gauge, massless quarks, phase C; normalized to the counterterm
-structure, i.e. to the `d`-dimensional reduced graph):
+structure, i.e. to the `d`-dimensional reduced graph; the vertex value is for the exact phase-C
+integrand only, `K⁺ = 0`, `k_T = 0`):
 * current vertex: `a_V(x, ε)/tree_d = 2(1 − x) + 2ε` ([G.35s.d2]), so `ρ = 1 + 2ε`,
   `μ_V² = μ_r² e²` ([G.35s.3]);
 * quark self-energy: `a_Σ(x, ε) ∝ (d − 2)[(1 − x) k̸_on + x γ⁺ k²/(2k⁺)]`, whose `x`-integral is
@@ -36,10 +43,14 @@ open Filter Topology Complex
 of the subtraction, normalized to the counterterm structure. -/
 noncomputable def tunedMassSq (μr ρ₀ ρ₁ : ℝ) : ℝ := μr ^ 2 * Real.exp (ρ₁ / ρ₀)
 
-/-- **[G.35s.d2] UV coefficient of the current vertex, phase C** (Feynman gauge, massless, `−g_{μν}`
-projection; the `P_μP_ν` projection vanishes in phase C because `P̸ ∝ k̸` and `k̸k̸ = 0`). The
-large-`l_T` coefficient at fixed `x = l⁺/k⁺` of the residue-evaluated, traced vertex graph, divided
-by the `d`-dimensional tree `4(d − 2) k·K`: `2(1 − x) + 2ε`. From the numerator
+/-- **[G.35s.d2] UV coefficient of the current vertex, phase C** — for the exact phase-C integrand
+only (`K⁺ = 0`, `k_T = 0`; decision of the project lead, 2026-12-04). It is not the `K⁺ → 0`
+limit of the real-target integrand, which carries an extra zero mode from `0 < l⁺ < K⁺`
+(`NOTES/report-agent-M-phaseT-vertex.md`); [G.35] uses the compensator [G.35s.5] instead.
+Feynman gauge, massless, `−g_{μν}` projection; the `P_μP_ν` projection vanishes in phase C
+because `P̸ ∝ k̸` and `k̸k̸ = 0`. The large-`l_T` coefficient at fixed `x = l⁺/k⁺` of the
+residue-evaluated, traced vertex graph, divided by the `d`-dimensional tree `4(d − 2) k·K`:
+`2(1 − x) + 2ε`. From the numerator
 `N = [8(d − 2) + 4(4 − d)(d − 2)/(1 − x)] l_T² + 16(1 − x)(d − 2)` (units `Q² = 2`, `k⁺ = 1`; at
 `d = 4` it is Agent G's `8Q²(l_T² + (1 − x)Q²)`) and the factor `(1 − x)` of the residue. Checked
 in exact arithmetic, also for an off-shell collinear target leg (`scripts/b12_dtrace.py`). -/
@@ -121,8 +132,10 @@ theorem tendsto_tuned_sub_msbar {ρ₀ ρ₁ : ℂ} (hρ₀ : ρ₀ ≠ 0) :
   rw [hΓε]
   field_simp
 
-/-- **[G.35s.3] Tuned IR mass of the current vertex:** `μ_V² = μ_r² e²` (`ρ = 1 + 2ε`,
-[G.35s.2]). -/
+/-- **[G.35s.3] Tuned IR mass of the current vertex, exact phase-C integrand only** (`K⁺ = 0`,
+`k_T = 0`; decision of the project lead, 2026-12-04): `μ_V² = μ_r² e²` (`ρ = 1 + 2ε`,
+[G.35s.2]). For real targets no scalar mass works at `O(ε)`; [G.35] uses the compensator
+[G.35s.5]. -/
 theorem tunedMassSq_vertex (μr : ℝ) : tunedMassSq μr 1 2 = μr ^ 2 * Real.exp 2 := by
   simp [tunedMassSq]
 

@@ -4,6 +4,12 @@ Status: REPORT for the project lead (2026-12-03). **No statement is changed.** N
 lemma [G.35s.5] in `DISFact/Graphs/SchemeConstants.lean` (proved) and the check script
 `scripts/phaseT_vertex.py` (pure Python, exact rational algebra, about 80 s).
 
+## Decision (project lead, 2026-12-04)
+Option (iii′) adopted for G.35. The [G.35s.d2]/[G.35s.3] docstrings now say "exact phase-C
+integrand only". The G.35 docstring says "compensator" instead of "tuned IR mass", and the R.15
+docstring cites (iii′). These are wording changes only; no Lean statement or type changed. The
+4-d remainder in H5/R.15 is unchanged.
+
 ## 0. Answer
 
 **No: a single scalar `μ_V` does not work in phase T.** For a real target (`k_T ≠ 0`, `K⁺ > 0`),
