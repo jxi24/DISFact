@@ -1070,6 +1070,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.G2 | `DISFact.PartonicR.endpointDR_gluonYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | Its `y` integral |
 | G.37.G4 | `DISFact.PartonicR.endpointDR_gluonYIntegrandPP` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | Its `y` integral |
 | H.E3m | `DISFact.DR.endpointRegAny_const_mul` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | `endpointRegAny` commutes with a nonzero constant factor |
+| H.E3n | `DISFact.DR.betaGen_intervalIntegrable_left` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | A Beta integrand is integrable away from `x = 1` |
 | G.37.R5 | `DISFact.PartonicR.shat` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Partonic centre-of-mass energy squared |
 | G.37.R6a | `DISFact.PartonicR.realPSYIntegrand` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | The `y`-integrand of real emission with the phase-space sphere |
 | G.37.R6b | `DISFact.PartonicR.realPSYIntegrandPP` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | The same, `p_μp_ν` projection |
@@ -1097,6 +1098,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.R15a | `DISFact.PartonicR.realC2_intervalIntegrable` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | Integrability for `Re ε < 0` |
 | G.37.R15b | `DISFact.PartonicR.realC2Delta_eq_integral` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The `δ` coefficient is the Lebesgue integral for `Re ε < 0` |
 | G.37.R15 | `DISFact.PartonicR.pair_realC2Coeff` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The real-emission coefficient function as a distribution |
+| G.37.G5b | `DISFact.PartonicR.gluonPSYIntegrandPP` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | The same, `p_μp_ν` projection |
+| G.37.G7 | `DISFact.PartonicR.gluonC2` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Partonic `F₂/z` of a gluon target |
+| G.37.G8a | `DISFact.PartonicR.gluonPref` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Prefactor |
+| G.37.G8b | `DISFact.PartonicR.gluonCoef` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Coefficients |
+| G.37.G8 | `DISFact.PartonicR.gluonC2_eq` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The gluon coefficient integrand as three Beta integrands in `z` |
+| G.37.G9 | `DISFact.PartonicR.gluonC2Coeff` | `DISFact/Graphs/PartonicRealZ.lean` | def | def | Gluon coefficient function at fixed `ε` |
+| G.37.G10a | `DISFact.PartonicR.gluonC2_intervalIntegrable` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | Integrability |
+| G.37.G10 | `DISFact.PartonicR.gluonC2Coeff_regular` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The gluon coefficient function is regular |
+| G.37.G10b | `DISFact.PartonicR.pair_gluonC2Coeff` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
+| G.37.R16a | `DISFact.PartonicR.one_sub_mul_betaGen` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
+| G.37.R16 | `DISFact.PartonicR.realC2Coeff_regular` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The real-emission coefficient function is regular |
 | G.37.V1a | `DISFact.PartonicV.masslessMassive` | `DISFact/Graphs/PartonicVertex.lean` | def | def |  |
 | G.37.V1 | `DISFact.PartonicV.masslessMassive_apply` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | Massless × massive transverse integral, pointwise |
 | G.37.V2 | `DISFact.PartonicV.vertexXIntegrand` | `DISFact/Graphs/PartonicVertex.lean` | def | def | Light-front `x`-integrand of the one-loop vertex |

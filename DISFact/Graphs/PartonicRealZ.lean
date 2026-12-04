@@ -28,6 +28,13 @@ Conventions (as in the oracle `scripts/oracle/real_qg.py`, which reproduces the 
 Main results: [G.37.R9] and [G.37.R10], the two projections in closed form,
 `W_g = 2 C_F S_ε μ^{2ε} ŝ^{−ε}/(1 − z) · [N(1, z) B(1 − ε, −ε) + (2z − 1)(ε² − 1) B(1 − ε, 1 − ε)
   − (ε − 1)² B(2 − ε, 1 − ε)]` and `W_pp = −C_F S_ε μ^{2ε} ŝ^{−ε} Q² (ε − 1)/z · B(2 − ε, 1 − ε)`.
+Then [G.37.R12]–[G.37.R16]: the coefficient integrand `C₂ = F₂/z` is
+`realPref · z^ε(1 − z)^{−1−ε} P(z)` with `P` quadratic, its `δ(1 − z)` coefficient is the
+`ε`-continued `z` integral (three Beta functions), and the `CoeffFn` `⟨∫C₂, C₂, 0⟩` is regular
+(Q15) and pairs with a test function to `∫ C₂ φ` for `Re ε < 0`. [G.37.G5]–[G.37.G10] do the same
+for a gluon target (`γ*g → qq̄`), whose coefficient integrand `∝ z^ε(1 − z)^{−ε}P_g(z)` is a
+regular part only. The Mellin moments `N = 2, 3` of both closed forms agree with the oracles
+`real_qg.py` and `real_gq.py` at `ε = −0.3` to 14 digits.
 -/
 
 namespace DISFact
@@ -47,6 +54,21 @@ theorem endpointRegAny_const_mul {c : ℂ} (hc : c ≠ 0) (g : ℝ → ℂ) (L :
       exact h ⟨(D.smul c⁻¹).congr fun x _ => by simp only; field_simp⟩
     unfold endpointRegAny
     simp only [h, h', ↓reduceDIte, mul_zero]
+
+/-- **[H.E3n] A Beta integrand is integrable away from `x = 1`:** for `Re p(ε) > 0` and
+`0 ≤ b < 1`, `x^{p(ε)−1}(1 − x)^{q(ε)−1}` is integrable on `[0, b]` (any `q`). -/
+theorem betaGen_intervalIntegrable_left {p₀ p₁ q₀ q₁ ε : ℂ} (hp : 0 < (affExp p₀ p₁ ε).re)
+    {b : ℝ} (hb₀ : 0 ≤ b) (hb₁ : b < 1) :
+    IntervalIntegrable (betaGen p₀ p₁ q₀ q₁ ε) volume 0 b := by
+  apply IntervalIntegrable.mul_continuousOn
+  · refine intervalIntegral.intervalIntegrable_cpow' ?_
+    rw [sub_re, one_re]; linarith
+  · apply continuousOn_of_forall_continuousAt
+    intro x hx
+    rw [uIcc_of_le hb₀] at hx
+    apply ContinuousAt.cpow (by fun_prop) (by fun_prop)
+    norm_cast
+    exact ofReal_mem_slitPlane.2 <| by linarith only [hx.2, hb₁]
 
 end DR
 
@@ -394,6 +416,272 @@ theorem pair_realC2Coeff (μ : ℝ) {Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (h0 : ε
   have h := FR.pair_ofIntegrable (realC2_intervalIntegrable μ hQ h0 h1 hneg) hφ
   rw [← realC2Delta_eq_integral μ hQ h0 h1 hneg] at h
   exact h
+
+/-! ### Gluon target: `γ*g → qq̄` at fixed `z` -/
+
+/-- **[G.37.G5a] The `y`-integrand of `γ*g → qq̄` with the phase-space sphere**, `−g` projection
+(quark `l` with `l⁺ = yK⁺`; [G.37.G1]). -/
+noncomputable def gluonPSYIntegrand (Q2 z : ℝ) (ε : ℂ) (y : ℝ) : ℂ :=
+  DR.sphereIntegral (FR.transverseDim ε) (shat Q2 z * (y * (1 - y))) (fun _ => 1) *
+    (8 * (ε - 1) * (2 * (y : ℂ) ^ 2 - 2 * y + 2 * (z : ℂ) ^ 2 - 2 * z + 1 - ε) /
+      ((y : ℂ) * ((y : ℂ) - 1)))
+
+/-- **[G.37.G5b] The same, `p_μp_ν` projection:** `sphere(ŝ y(1 − y)) · 8(1 − z)Q²/z`
+(`L_pp` of [G.37.G3] with its `Q²` restored). -/
+noncomputable def gluonPSYIntegrandPP (Q2 z : ℝ) (ε : ℂ) (y : ℝ) : ℂ :=
+  DR.sphereIntegral (FR.transverseDim ε) (shat Q2 z * (y * (1 - y))) (fun _ => 1) *
+    (8 * (1 - (z : ℂ)) * (Q2 : ℂ) / (z : ℂ))
+
+/-- **[G.37.G6a] `−g_{μν}W^{μν}` of `γ*g → qq̄`** at fixed `z`, coefficient of `a_s e_q²` (one
+flavour, quark and antiquark both struck): as [G.37.R7a] with the gluon average
+`1/(d − 2)` over polarizations (CDR, oracle `scripts/oracle/real_gq.py`) and `1/8` over colours,
+i.e. colour factor `T_R = 1/2`, in place of `C_F/2`:
+`(π/2) T_R/(d − 2) · μ^{2ε} (4π)²/(2π)^{4−2ε} ∫₀¹ dy` [G.37.G5a]. -/
+noncomputable def gluonWg (μ Q2 z : ℝ) (ε : ℂ) : ℂ :=
+  (Real.pi : ℂ) / 2 / FR.transverseDim ε * ((colorTF : ℚ) : ℂ) * FR.couplingSqFactor μ ε *
+    FR.loopFactor ε * DR.endpointDR (gluonPSYIntegrand Q2 z) 1 ε
+
+/-- **[G.37.G6b] `p_μp_νW^{μν}` of `γ*g → qq̄`** at fixed `z`, coefficient of `a_s e_q²`. -/
+noncomputable def gluonWpp (μ Q2 z : ℝ) (ε : ℂ) : ℂ :=
+  (Real.pi : ℂ) / 2 / FR.transverseDim ε * ((colorTF : ℚ) : ℂ) * FR.couplingSqFactor μ ε *
+    FR.loopFactor ε * DR.endpointDR (gluonPSYIntegrandPP Q2 z) 1 ε
+
+/-- **[G.37.G7] Partonic `F₂/z` of a gluon target** at fixed `z`, coefficient of `a_s e_q²`
+(Q9 projectors as in [G.37.R8]). -/
+noncomputable def gluonC2 (μ Q2 : ℝ) (ε : ℂ) (z : ℝ) : ℂ :=
+  (2 * (z : ℂ) * gluonWg μ Q2 z ε +
+      (FR.transverseDim ε + 1) * (8 * (z : ℂ) ^ 3 / (Q2 : ℂ) * gluonWpp μ Q2 z ε)) /
+    FR.transverseDim ε / (z : ℂ)
+
+/-- **[G.37.G8a] Prefactor** `T_R S_ε μ^{2ε}(Q²)^{−ε}/(d − 2)` of [G.37.G7]. -/
+noncomputable def gluonPref (μ Q2 : ℝ) (ε : ℂ) : ℂ :=
+  ((colorTF : ℚ) : ℂ) * msbarFactor ε * (μ : ℂ) ^ (2 * ε) * (Q2 : ℂ) ^ (-ε) /
+    FR.transverseDim ε
+
+/-- **[G.37.G8b] Coefficients** of `z⁰, z¹, z²` in `P_g(z)` with
+`C₂,g = gluonPref · z^ε (1 − z)^{−ε} P_g(z)`:
+`P_g = 4[(1 − ε − 2z(1 − z)) B(−ε, −ε) − 2B₂] + 16(3 − 2ε) z(1 − z) B₂/(1 − ε)`. -/
+noncomputable def gluonCoef (ε : ℂ) : Fin 3 → ℂ
+  | 0 => 4 * (1 - ε) * (Gamma (-ε) * Gamma (-ε) / Gamma (-2 * ε)) - 8 * realB2 ε
+  | 1 => -8 * (Gamma (-ε) * Gamma (-ε) / Gamma (-2 * ε)) +
+      16 * (3 - 2 * ε) * realB2 ε / (1 - ε)
+  | 2 => 8 * (Gamma (-ε) * Gamma (-ε) / Gamma (-2 * ε)) -
+      16 * (3 - 2 * ε) * realB2 ε / (1 - ε)
+
+/-- **[G.37.G6c] `−g_{μν}W^{μν}` of `γ*g → qq̄` in closed form.** For `Q² > 0`, `0 < z < 1`,
+`0 < ‖ε‖ < 1`:
+`W_g = 2 T_R S_ε μ^{2ε} ŝ^{−ε} [(1 − ε − 2z(1 − z)) B(−ε, −ε) − 2 B(1 − ε, 1 − ε)]`. -/
+theorem gluonWg_closed (μ : ℝ) {Q2 z : ℝ} (hQ : 0 < Q2) (hz₀ : 0 < z) (hz₁ : z < 1) {ε : ℂ}
+    (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) :
+    gluonWg μ Q2 z ε =
+      2 * ((colorTF : ℚ) : ℂ) * msbarFactor ε * (μ : ℂ) ^ (2 * ε) *
+        ((shat Q2 z : ℝ) : ℂ) ^ (-ε) *
+        ((1 - ε - 2 * z * (1 - z)) * (Gamma (-ε) * Gamma (-ε) / Gamma (-ε + -ε)) -
+          2 * (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (1 - ε + (1 - ε)))) := by
+  have hre := SE.re_lt_one_of_norm_lt_one h1
+  have hG : Gamma (1 - ε) ≠ 0 := Gamma_ne_zero_of_re_pos (by simp; linarith)
+  have hπ : (Real.pi : ℂ) ^ (1 - ε) ≠ 0 :=
+    cpow_ne_zero_iff.mpr (Or.inl (by exact_mod_cast Real.pi_pos.ne'))
+  have hs : (0 : ℝ) < shat Q2 z := div_pos (mul_pos hQ (by linarith)) hz₀
+  have hsc : ((shat Q2 z : ℝ) : ℂ) ^ (-ε) ≠ 0 :=
+    cpow_ne_zero_iff.mpr (Or.inl (by exact_mod_cast hs.ne'))
+  have h1e : (1 - ε) ≠ 0 := by
+    intro h; have : ε = 1 := by linear_combination -h
+    rw [this] at hre; simp at hre
+  set c : ℂ := (Real.pi : ℂ) ^ (1 - ε) / Gamma (1 - ε) * ((shat Q2 z : ℝ) : ℂ) ^ (-ε)
+  have hc : c ≠ 0 := mul_ne_zero (div_ne_zero hπ hG) hsc
+  have hDR : DR.endpointDR (gluonPSYIntegrand Q2 z) 1 ε =
+      c * DR.endpointDR (gluonYIntegrand z) 1 ε := by
+    rw [DR.endpointDR, DR.endpointDR,
+      DR.endpointRegAny_congr (g := gluonPSYIntegrand Q2 z ε)
+        (h := fun y => c * gluonYIntegrand z ε y) (fun y hy => by
+          have hyy : 0 ≤ y * (1 - y) := mul_nonneg hy.1.le (by linarith [hy.2])
+          simp only [gluonPSYIntegrand, gluonYIntegrand, sphereIntegral_transverseDim, c]
+          rw [ofReal_mul, mul_cpow_ofReal_nonneg hs.le hyy]
+          ring),
+      DR.endpointRegAny_const_mul hc]
+  have hN := realPS_norm μ ε
+  rw [gluonWg, hDR, endpointDR_gluonYIntegrand z h0 h1]
+  have e : (Real.pi : ℂ) / 2 / FR.transverseDim ε * ((colorTF : ℚ) : ℂ) *
+      FR.couplingSqFactor μ ε * FR.loopFactor ε * c =
+      2 * ((Real.pi : ℂ) / 4 * FR.couplingSqFactor μ ε * FR.loopFactor ε *
+        ((Real.pi : ℂ) ^ (1 - ε) / Gamma (1 - ε))) / FR.transverseDim ε *
+          ((colorTF : ℚ) : ℂ) * ((shat Q2 z : ℝ) : ℂ) ^ (-ε) := by
+    simp only [c]; ring
+  rw [← mul_assoc, e, hN]
+  simp only [FR.transverseDim]
+  have h22 : (2 - 2 * ε) ≠ 0 := by intro h; exact h1e (by linear_combination h / 2)
+  field_simp
+  ring
+
+/-- **[G.37.G6d] `p_μp_νW^{μν}` of `γ*g → qq̄` in closed form.** For `Q² > 0`, `0 < z < 1`,
+`‖ε‖ < 1`: `W_pp = 2 T_R S_ε μ^{2ε} ŝ^{−ε} Q² (1 − z)/(z(1 − ε)) · B(1 − ε, 1 − ε)`. -/
+theorem gluonWpp_closed (μ : ℝ) {Q2 z : ℝ} (hQ : 0 < Q2) (hz₀ : 0 < z) (hz₁ : z < 1) {ε : ℂ}
+    (h1 : ‖ε‖ < 1) :
+    gluonWpp μ Q2 z ε =
+      2 * ((colorTF : ℚ) : ℂ) * msbarFactor ε * (μ : ℂ) ^ (2 * ε) *
+        ((shat Q2 z : ℝ) : ℂ) ^ (-ε) * (Q2 : ℂ) * (1 - (z : ℂ)) / ((z : ℂ) * (1 - ε)) *
+        (Gamma (1 - ε) * Gamma (1 - ε) / Gamma (1 - ε + (1 - ε))) := by
+  have hre := SE.re_lt_one_of_norm_lt_one h1
+  have hG : Gamma (1 - ε) ≠ 0 := Gamma_ne_zero_of_re_pos (by simp; linarith)
+  have hπ : (Real.pi : ℂ) ^ (1 - ε) ≠ 0 :=
+    cpow_ne_zero_iff.mpr (Or.inl (by exact_mod_cast Real.pi_pos.ne'))
+  have hs : (0 : ℝ) < shat Q2 z := div_pos (mul_pos hQ (by linarith)) hz₀
+  have hsc : ((shat Q2 z : ℝ) : ℂ) ^ (-ε) ≠ 0 :=
+    cpow_ne_zero_iff.mpr (Or.inl (by exact_mod_cast hs.ne'))
+  have hQc : (Q2 : ℂ) ≠ 0 := by exact_mod_cast hQ.ne'
+  have hzc : (z : ℂ) ≠ 0 := by exact_mod_cast hz₀.ne'
+  have h1e : (1 - ε) ≠ 0 := by
+    intro h; have : ε = 1 := by linear_combination -h
+    rw [this] at hre; simp at hre
+  set c : ℂ := (Real.pi : ℂ) ^ (1 - ε) / Gamma (1 - ε) * ((shat Q2 z : ℝ) : ℂ) ^ (-ε) * (Q2 : ℂ)
+  have hc : c ≠ 0 := mul_ne_zero (mul_ne_zero (div_ne_zero hπ hG) hsc) hQc
+  have hDR : DR.endpointDR (gluonPSYIntegrandPP Q2 z) 1 ε =
+      c * DR.endpointDR (gluonYIntegrandPP z) 1 ε := by
+    rw [DR.endpointDR, DR.endpointDR,
+      DR.endpointRegAny_congr (g := gluonPSYIntegrandPP Q2 z ε)
+        (h := fun y => c * gluonYIntegrandPP z ε y) (fun y hy => by
+          have hyy : 0 ≤ y * (1 - y) := mul_nonneg hy.1.le (by linarith [hy.2])
+          simp only [gluonPSYIntegrandPP, gluonYIntegrandPP, sphereIntegral_transverseDim, c]
+          rw [ofReal_mul, mul_cpow_ofReal_nonneg hs.le hyy]
+          ring),
+      DR.endpointRegAny_const_mul hc]
+  have hN := realPS_norm μ ε
+  rw [gluonWpp, hDR, endpointDR_gluonYIntegrandPP z h1]
+  have e : (Real.pi : ℂ) / 2 / FR.transverseDim ε * ((colorTF : ℚ) : ℂ) *
+      FR.couplingSqFactor μ ε * FR.loopFactor ε * c =
+      2 * ((Real.pi : ℂ) / 4 * FR.couplingSqFactor μ ε * FR.loopFactor ε *
+        ((Real.pi : ℂ) ^ (1 - ε) / Gamma (1 - ε))) / FR.transverseDim ε *
+          ((colorTF : ℚ) : ℂ) * ((shat Q2 z : ℝ) : ℂ) ^ (-ε) * (Q2 : ℂ) := by
+    simp only [c]; ring
+  rw [← mul_assoc, e, hN]
+  simp only [FR.transverseDim]
+  have h22 : (2 - 2 * ε) ≠ 0 := by intro h; exact h1e (by linear_combination h / 2)
+  field_simp
+  ring
+
+/-- **[G.37.G8] The gluon coefficient integrand as three Beta integrands in `z`.** For `Q² > 0`,
+`0 < z < 1`, `0 < ‖ε‖ < 1`: `C₂,g(z) = gluonPref · Σ_k c_k z^{k+ε}(1 − z)^{−ε}`. No `(1 − z)^{−1}`:
+the gluon coefficient has no `δ(1 − z)` or plus part at one loop; its collinear pole sits in
+`B(−ε, −ε)`. -/
+theorem gluonC2_eq {μ Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (h0 : ε ≠ 0) (h1 : ‖ε‖ < 1) {z : ℝ}
+    (hz : z ∈ Ioo (0 : ℝ) 1) :
+    gluonC2 μ Q2 ε z =
+      gluonPref μ Q2 ε * (gluonCoef ε 0 * DR.betaGen 1 1 1 (-1) ε z +
+        (gluonCoef ε 1 * DR.betaGen 2 1 1 (-1) ε z +
+          gluonCoef ε 2 * DR.betaGen 3 1 1 (-1) ε z)) := by
+  obtain ⟨hz₀, hz₁⟩ := hz
+  have hre := SE.re_lt_one_of_norm_lt_one h1
+  have hzc : (z : ℂ) ≠ 0 := by exact_mod_cast hz₀.ne'
+  have h1z : (0 : ℝ) < 1 - z := by linarith
+  have h1zc : (1 - (z : ℂ)) ≠ 0 := by
+    rw [show (1 - (z : ℂ)) = ((1 - z : ℝ) : ℂ) by push_cast; ring]; exact_mod_cast h1z.ne'
+  have hQc : (Q2 : ℂ) ≠ 0 := by exact_mod_cast hQ.ne'
+  have h1e : (1 - ε) ≠ 0 := by
+    intro h; have : ε = 1 := by linear_combination -h
+    rw [this] at hre; simp at hre
+  have h22 : (2 - 2 * ε) ≠ 0 := by intro h; exact h1e (by linear_combination h / 2)
+  simp only [gluonC2, gluonWg_closed μ hQ hz₀ hz₁ h0 h1, gluonWpp_closed μ hQ hz₀ hz₁ h1,
+    shat_cpow hQ.le hz₀ hz₁.le, gluonPref, gluonCoef, realB2, DR.betaGen, DR.affExp]
+  rw [show ((1 - z : ℝ) : ℂ) = 1 - (z : ℂ) by push_cast; ring,
+    show (1 : ℂ) + 1 * ε - 1 = ε by ring, show (2 : ℂ) + 1 * ε - 1 = ε + 1 by ring,
+    show (3 : ℂ) + 1 * ε - 1 = ε + 2 by ring, show (1 : ℂ) + -1 * ε - 1 = -ε by ring,
+    show -ε + -ε = -2 * ε by ring, show (1 : ℂ) - ε + (1 - ε) = 2 - 2 * ε by ring,
+    cpow_add _ _ hzc, cpow_add _ _ hzc, cpow_one,
+    show (2 : ℂ) = ((2 : ℕ) : ℂ) by norm_num, cpow_natCast,
+    show (ε : ℂ) = -(-ε) by ring, cpow_neg (z : ℂ) (-ε)]
+  simp only [FR.transverseDim, neg_neg]
+  field_simp
+  ring
+
+/-- **[G.37.G9] Gluon coefficient function at fixed `ε`** (Q-D5, Q15): a regular part only,
+`⟨0, 0, C₂,g⟩`. -/
+noncomputable def gluonC2Coeff (μ Q2 : ℝ) (ε : ℂ) : CoeffFn :=
+  ⟨0, 0, gluonC2 μ Q2 ε⟩
+
+/-- **[G.37.G10a] Integrability.** For `Q² > 0`, `0 < ‖ε‖ < 1`, the gluon coefficient integrand
+is integrable on `(0, 1)` (three convergent Beta integrands, `Re(1 − ε) > 0`). -/
+theorem gluonC2_intervalIntegrable (μ : ℝ) {Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (h0 : ε ≠ 0)
+    (h1 : ‖ε‖ < 1) :
+    IntervalIntegrable (gluonC2 μ Q2 ε) volume 0 1 := by
+  have hre := SE.re_lt_one_of_norm_lt_one h1
+  have hre' : -1 < ε.re := by have := neg_le_of_abs_le (abs_re_le_norm ε); linarith
+  have hb : ∀ p : ℂ, 1 ≤ p.re → IntervalIntegrable (DR.betaGen p 1 1 (-1) ε) volume 0 1 :=
+    fun p hp => betaIntegral_convergent (u := DR.affExp p 1 ε) (v := DR.affExp 1 (-1) ε)
+      (by simp [DR.affExp]; linarith) (by simp [DR.affExp]; linarith)
+  have hsum : IntervalIntegrable (fun z => gluonPref μ Q2 ε *
+      (gluonCoef ε 0 * DR.betaGen 1 1 1 (-1) ε z +
+        (gluonCoef ε 1 * DR.betaGen 2 1 1 (-1) ε z + gluonCoef ε 2 * DR.betaGen 3 1 1 (-1) ε z)))
+      volume 0 1 :=
+    (((hb 1 (by simp)).const_mul _).add
+      (((hb 2 (by norm_num)).const_mul _).add ((hb 3 (by norm_num)).const_mul _))).const_mul _
+  refine hsum.congr_uIoo fun z hz => ?_
+  rw [uIoo_of_le zero_le_one] at hz
+  exact (gluonC2_eq hQ h0 h1 hz).symm
+
+/-- **[G.37.G10] The gluon coefficient function is regular** (`CoeffFn.Regular`, Q15) for
+`0 < ‖ε‖ < 1`, and pairs with `φ` to `∫₀¹ C₂,g φ` ([H.C1]). -/
+theorem gluonC2Coeff_regular (μ : ℝ) {Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (h0 : ε ≠ 0)
+    (h1 : ‖ε‖ < 1) : (gluonC2Coeff μ Q2 ε).Regular where
+  plus_int _ _ := integrableOn_zero
+  plus_weighted := by simp [gluonC2Coeff]
+  reg_int δ hδ := (gluonC2_intervalIntegrable μ hQ h0 h1).1.mono_set
+    fun z hz => ⟨lt_of_lt_of_le hδ.1 hz.1, hz.2⟩
+
+/-- **[G.37.G10b]** Pairing of [G.37.G9] with a test function: `∫₀¹ C₂,g φ`. -/
+theorem pair_gluonC2Coeff (μ Q2 : ℝ) (ε : ℂ) (φ : ℝ → ℂ) :
+    FR.pair (gluonC2Coeff μ Q2 ε) φ = ∫ z in (0 : ℝ)..1, gluonC2 μ Q2 ε z * φ z := by
+  simp [FR.pair, gluonC2Coeff]
+
+/-- **[G.37.R16a]** `(1 − z) · z^{p−1}(1 − z)^{−1−ε} = z^{p−1}(1 − z)^{−ε}` on `(0, 1)`. -/
+theorem one_sub_mul_betaGen (p₀ ε : ℂ) {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) :
+    ((1 - z : ℝ) : ℂ) * DR.betaGen p₀ 1 0 (-1) ε z = DR.betaGen p₀ 1 1 (-1) ε z := by
+  have h1zc : (1 - (z : ℂ)) ≠ 0 := by
+    rw [show (1 - (z : ℂ)) = ((1 - z : ℝ) : ℂ) by push_cast; ring]
+    exact_mod_cast (show (0 : ℝ) < 1 - z by linarith [hz.2]).ne'
+  simp only [DR.betaGen, DR.affExp]
+  rw [show ((1 - z : ℝ) : ℂ) = 1 - (z : ℂ) by push_cast; ring,
+    show (1 : ℂ) + -1 * ε - 1 = (0 + -1 * ε - 1) + 1 by ring, cpow_add _ _ h1zc, cpow_one]
+  ring
+
+/-- **[G.37.R16] The real-emission coefficient function is regular** (`CoeffFn.Regular`, Q15)
+for `Q² > 0`, `0 < ‖ε‖ < 1`: its plus part `C₂ ∝ z^ε(1 − z)^{−1−ε}P(z)` is integrable on
+`(0, 1 − δ]`, and `(1 − z) C₂` is integrable on `(0, 1]`. -/
+theorem realC2Coeff_regular (μ : ℝ) {Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (h0 : ε ≠ 0)
+    (h1 : ‖ε‖ < 1) : (realC2Coeff μ Q2 ε).Regular := by
+  have hre := SE.re_lt_one_of_norm_lt_one h1
+  have hre' : -1 < ε.re := by have := neg_le_of_abs_le (abs_re_le_norm ε); linarith
+  refine ⟨fun δ hδ => ?_, ?_, fun _ _ => integrableOn_zero⟩
+  · -- the plus part away from `z = 1`
+    have hb : ∀ p : ℂ, 1 ≤ p.re →
+        IntervalIntegrable (DR.betaGen p 1 0 (-1) ε) volume 0 (1 - δ) := fun p hp =>
+      DR.betaGen_intervalIntegrable_left (by simp [DR.affExp]; linarith)
+        (by linarith [hδ.2]) (by linarith [hδ.1])
+    have hsum : IntervalIntegrable (fun z => realPref μ Q2 ε *
+        (realCoef ε 0 * DR.betaGen 1 1 0 (-1) ε z +
+          (realCoef ε 1 * DR.betaGen 2 1 0 (-1) ε z +
+            realCoef ε 2 * DR.betaGen 3 1 0 (-1) ε z))) volume 0 (1 - δ) :=
+      (((hb 1 (by simp)).const_mul _).add
+        (((hb 2 (by norm_num)).const_mul _).add ((hb 3 (by norm_num)).const_mul _))).const_mul _
+    refine (hsum.congr_uIoo fun z hz => ?_).1
+    rw [uIoo_of_le (by linarith [hδ.2])] at hz
+    exact (realC2_eq hQ h0 h1 ⟨hz.1, by linarith [hz.2, hδ.1]⟩).symm
+  · -- the weighted plus part on `(0, 1]`
+    have hb : ∀ p : ℂ, 1 ≤ p.re → IntervalIntegrable (DR.betaGen p 1 1 (-1) ε) volume 0 1 :=
+      fun p hp => betaIntegral_convergent (u := DR.affExp p 1 ε) (v := DR.affExp 1 (-1) ε)
+        (by simp [DR.affExp]; linarith) (by simp [DR.affExp]; linarith)
+    have hsum : IntervalIntegrable (fun z => realPref μ Q2 ε *
+        (realCoef ε 0 * DR.betaGen 1 1 1 (-1) ε z +
+          (realCoef ε 1 * DR.betaGen 2 1 1 (-1) ε z +
+            realCoef ε 2 * DR.betaGen 3 1 1 (-1) ε z))) volume 0 1 :=
+      (((hb 1 (by simp)).const_mul _).add
+        (((hb 2 (by norm_num)).const_mul _).add ((hb 3 (by norm_num)).const_mul _))).const_mul _
+    refine (hsum.congr_uIoo fun z hz => ?_).1
+    rw [uIoo_of_le zero_le_one] at hz
+    simp only [realC2Coeff]
+    rw [realC2_eq hQ h0 h1 hz, ← one_sub_mul_betaGen 1 ε hz, ← one_sub_mul_betaGen 2 ε hz,
+      ← one_sub_mul_betaGen 3 ε hz]
+    ring
 
 end PartonicR
 
