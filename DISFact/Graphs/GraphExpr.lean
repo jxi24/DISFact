@@ -4,6 +4,7 @@ import DISFact.Graphs.WilsonLine
 import DISFact.DimReg.Endpoint
 import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.Uncross
+import DISFact.Graphs.CDREps
 import DISFact.Graphs.OfMatrix
 
 /-!
@@ -1036,57 +1037,74 @@ noncomputable def matLine (M : Matrix (Fin 4) (Fin 4) ℂ) : List (Chain.FTerm (
     List.ofFn fun I : Fin 16 => ((1 / 4 : ℂ) * (Chain.Clifford.dualLit I * M).trace,
       (Chain.Clifford.idx I).map fun μ => Chain.Atom.vec (Pi.single μ 1))
 
-/-- **[GE.E21] Hard-loop split** of the loop momenta for [GE.15]: the hard loop `j`; the full
-loop momenta `full`, used in scalar coefficients (denominators, on-shell minus components); the
-loop momenta `four`, in which the hard loop's transverse momentum is replaced by its unregulated
-part; and `rho2`, the square of the regulated part, which multiplies `w₁`. The regulated part
-itself is Agent N's atom `l̸_T`. Decision Q-G9 (b) (project lead, 2026-12-04): `r = 2`, so the
-unregulated part is the whole physical `l_T ∈ ℝ²` (the parallel variable `v` of
-`D.integral (2 − 2ε) 2`), and the regulated part lives in the `−2ε` extra dimensions (`ρ`). -/
+/-- **[GE.E21] Hard-loop split** of the loop momenta for [GE.15].
+* `j`: the hard loop (`none` for a tree term);
+* `loops`: the physical (unregulated) loop momenta;
+* `lsq`: the Minkowski square `l_reg² ≤ 0` of the hard loop's regulated transverse part, Agent N's
+  atom `l̸_T`, which multiplies `w₁`;
+* `extra`: the scheme.
+  - `true`: decision Q-G9 (b) (project lead, 2026-12-04), `r = 2`. `loops` holds the whole physical
+    `l_T ∈ ℝ²` (the parallel variable `v` of `D.integral (2 − 2ε) 2`), and the regulated part lives
+    in the `−2ε` extra dimensions: `lsq = −ρ²`, CDR by `Chain.uncrossSplitEps` ([N.E2]).
+  - `false`: `r = 0`, used for Agent M's angle-averaged family `Fbar` ([G.35s.d8]). The hard loop's
+    physical `l_T` is `0` in `loops`, `lsq = −l_T²`, CDR by `Chain.uncrossSplit` ([N.U12]) over all
+    `d − 2` transverse dimensions.
+The regulated part is orthogonal to the physical momenta, so a line's squared momentum is
+`p_phys² + c² lsq` [GE.E21c]. -/
 structure HardSplit (Γ : CutGraph nf) where
   /-- the hard loop -/
-  j : Fin Γ.g.loops
-  /-- full loop momenta -/
-  full : FullLoop Γ
-  /-- loop momenta with the hard transverse momentum reduced to its unregulated part -/
-  four : FullLoop Γ
-  /-- square of the regulated transverse momentum -/
-  rho2 : ℝ
+  j : Option (Fin Γ.g.loops)
+  /-- the physical loop momenta -/
+  loops : FullLoop Γ
+  /-- Minkowski square of the regulated transverse part -/
+  lsq : ℝ
+  /-- the scheme: `true` for `r = 2` (Q-G9 (b)), `false` for `r = 0` -/
+  extra : Bool
 
 /-- **[GE.E21a] Coefficient of the hard loop's transverse momentum** in the propagator momentum of
-the line of `h`. The momentum substitutions are componentwise linear [GE.9], so it is the first
-transverse component of the momentum at the unit transverse vector of loop `j`, minus its value at
-zero loop momenta. -/
-noncomputable def ltCoeff (t : Term Γ) (j : Fin Γ.g.loops) (h : Fin Γ.g.nH) : ℂ :=
-  let e : FullLoop Γ := fun k => if k = j then ⟨0, 0, EuclideanSpace.single 0 1⟩ else ⟨0, 0, 0⟩
-  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
-  (((t.propMom h e).perp 0 - (t.propMom h z).perp 0 : ℝ) : ℂ)
+the line of `h` (`0` for a tree term). The momentum substitutions are componentwise linear [GE.9],
+so it is the first transverse component of the momentum at the unit transverse vector of loop `j`,
+minus its value at zero loop momenta. -/
+noncomputable def ltCoeff (t : Term Γ) (j : Option (Fin Γ.g.loops)) (h : Fin Γ.g.nH) : ℂ :=
+  match j with
+  | none => 0
+  | some j =>
+    let e : FullLoop Γ := fun k => if k = j then ⟨0, 0, EuclideanSpace.single 0 1⟩ else ⟨0, 0, 0⟩
+    let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
+    (((t.propMom h e).perp 0 - (t.propMom h z).perp 0 : ℝ) : ℂ)
 
 /-- **[GE.E21b] Slashed line momentum as a flat line:** `p̸ = v̸ + c l̸_T`, with `v` the given
-unregulated vector and `c` [GE.E21a]. -/
+physical vector and `c` [GE.E21a]. -/
 noncomputable def momLine (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) (v : LC) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
   [(1, [Chain.Atom.vec (cvec v)]), (ltCoeff t H.j h, [Chain.Atom.lT])]
 
-/-- **[GE.E22] Quark line as a flat line** (the `d`-dimensional [GE.E10a]): `ins · N · ins`, with
-`N = 1` on target legs, `p̸` on a cut line, and `i p̸/(p² + iη)` (conjugated right of the cut)
-otherwise, with the on-shell numerator on virtual-loop lines (Q-G2). Scalar coefficients use the
-full momenta, slashed vectors the split [GE.E21b]. -/
+/-- **[GE.E21c] Squared momentum** of the line of `h` in `d` dimensions:
+`p_phys² + c² l_reg²`. -/
+noncomputable def sqD (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) : ℂ :=
+  (LC.dot (t.propMom h H.loops) (t.propMom h H.loops) : ℂ) + ltCoeff t H.j h ^ 2 * (H.lsq : ℂ)
+
+/-- **[GE.E22] Quark line as a flat line** (the `d`-dimensional [GE.E10a]): `ins · N · ins`.
+* On target legs `N = 1`.
+* On a cut line `N = p̸`.
+* Otherwise `N = i p̸/(p² + iη)`, conjugated right of the cut, with `p²` from [GE.E21c].
+* Virtual-loop lines take the on-shell numerator `p⁻ = (p_T² − c² l_reg²)/(2p⁺)` (Q-G2).
+-/
 noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
   let hi := Γ.g.pair ho
   let tgt : Bool := Γ.g.kind (Γ.g.vtx ho) == .target || Γ.g.kind (Γ.g.vtx hi) == .target
   let cut : Bool := Canon.isCut Γ ho
   let left : Bool := Γ.side (Γ.g.vtx ho)
-  let pp : LC := t.propMom ho H.full
-  let p4 : LC := t.propMom ho H.four
+  let pp : LC := t.propMom ho H.loops
+  let c2 : ℝ := (ltCoeff t H.j ho).re ^ 2
   let v : LC := if onVirtualLoop t ho && !cut then
-      ⟨p4.plus, LF.onShellMinus pp.plus pp.perp, p4.perp⟩ else p4
+      ⟨pp.plus, LF.onShellMinus pp.plus pp.perp - c2 * H.lsq / (2 * pp.plus), pp.perp⟩ else pp
   let N : List (Chain.FTerm (Fin 4 → ℂ)) :=
     if tgt then fone
     else if cut then momLine t H ho v
     else fsmul (Chain.sideConj left Complex.I /
-        Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) (momLine t H ho v)
+        Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H ho v)
   fmul (matLine (t.ins hi)) (fmul N (matLine (t.ins ho)))
 
 /-- **[GE.E23] End of a gluon numerator term:** a Lorentz label shared with the other end
@@ -1106,13 +1124,13 @@ noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : F
     List (ℂ × GEnd × GEnd) :=
   let h' := Γ.g.pair h
   let left : Bool := Γ.side (Γ.g.vtx h)
-  let k : LC := t.propMom h H.full
-  let kl : List (Chain.FTerm (Fin 4 → ℂ)) := momLine t H h (t.propMom h H.four)
+  let k : LC := t.propMom h H.loops
+  let kl : List (Chain.FTerm (Fin 4 → ℂ)) := momLine t H h k
   let n : LC := wilsonDir
   let nb : LC := ⟨1, 0, 0⟩
   let ln : GEnd := .lin [(1, [Chain.Atom.vec (cvec n)])]
   let lnb : GEnd := .lin [(1, [Chain.Atom.vec (cvec nb)])]
-  let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
+  let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (sqD t H h) η
   if Canon.isCut Γ h then [(-1, .label, .label)]
   else match t.gnum h, t.gnum h' with
     | .kGluon, _ => [(s * (-1 / (LC.dot n k : ℂ)), .lin kl, ln)]
@@ -1121,7 +1139,7 @@ noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : F
       [(s, .label, .label), (-s, ln, lnb), (-s, lnb, ln)]
     | _, _ =>
       [(s, .label, .label),
-        (s * (-(1 - (t.kin.gaugeParam : ℂ)) / (LC.dot k k : ℂ)), .lin kl, .lin kl)]
+        (s * (-(1 - (t.kin.gaugeParam : ℂ)) / sqD t H h), .lin kl, .lin kl)]
 
 /-- **[GE.E23b] Projector split** of the `d`-dimensional photon weight [GE.E7]:
 `w_i = a_i (−g_{ρρ'}) + b_i P_ρ P_{ρ'}`, returned as `(a_i, b_i)`. -/
@@ -1221,19 +1239,24 @@ noncomputable def chainLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : P
   fsmul (ch.map fun e => e.2.1).prod (elems.foldr fmul fone)
 
 /-- **[GE.E24e] Dirac matrix of the chain in `d` dimensions:** the sum over the choices of gluon
-terms of [GE.E24d], reduced by `Chain.uncrossSplit` (CDR of `l̸_T` and elimination of all Lorentz
-pairs, crossed or nested; Q-G6, Q-G7) and evaluated in `DiracModelD.rules d` as `w₀ + l_T² w₁`
-([N.U12]); `0` if the pipeline returns `none`. **TODO (Q-G9 (b)):** switch to Agent N's CDR over
-the `−2ε` extra dimensions (normalization `1/(d − 4)`, #23) once it exists. `uncrossSplit` averages
-over all `d − 2` transverse dimensions, the `r = 0` scheme. -/
+terms of [GE.E24d], reduced by Agent N's pipeline (CDR of `l̸_T`, then elimination of every Lorentz
+pair, crossed or nested; Q-G6, Q-G7), and evaluated in `DiracModelD.rules d` as `w₀ + l_reg² w₁`.
+* Scheme `r = 2` (Q-G9 (b)): `Chain.uncrossSplitEps` [N.E2] over the extra dimensions. In the model
+  the extra pair is exactly `l_ε² · L γ₅ M γ₅ R` ([N.E3], `eps_pair_rules`): its `1/(d − 4)`
+  cancels inside the Dirac algebra, so `w₁` has no pole.
+* Scheme `r = 0`: `Chain.uncrossSplit` [N.U12].
+The value is `0` if the pipeline returns `none`. -/
 noncomputable def chainMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (hs : List (Fin Γ.g.nH)) : Matrix (Fin 4) (Fin 4) ℂ :=
   let ts := ((gluonReps (Γ := Γ)).map fun h =>
       (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (chainLineD t H η pm hs)
-  match Chain.uncrossSplit (cvec wilsonDir) (cvec ⟨1, 0, 0⟩) d ts with
+  let red := if H.extra then
+      Chain.uncrossSplitEps Chain.FourD.nP Chain.FourD.nM Chain.FourD.e1 Chain.FourD.e2 d ts
+    else Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d ts
+  match red with
   | some (w₀, w₁) =>
     (Chain.toWord w₀).eval (DiracModelD.rules d) +
-      (H.rho2 : ℂ) • (Chain.toWord w₁).eval (DiracModelD.rules d)
+      (H.lsq : ℂ) • (Chain.toWord w₁).eval (DiracModelD.rules d)
   | none => 0
 
 /-- **[GE.E25] Colour factor** of an index assignment (colour part only): the colour matrices of
@@ -1290,7 +1313,7 @@ noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d :
       let hT := Γ.g.pair hk
       label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t σ * targetFactor t σ H.full vT *
+          colorFactorD t σ * targetFactor t σ H.loops vT *
             M (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
     | _, _ => 0
   | _, _ => 0

@@ -1274,6 +1274,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E21 | `DISFact.GE.HardSplit` | `DISFact/Graphs/GraphExpr.lean` | def | def | Hard-loop split (Q-G9) |
 | GE.E21a | `DISFact.GE.ltCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Coefficient of the hard loop's l_T |
 | GE.E21b | `DISFact.GE.momLine` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slashed momentum as a flat line |
+| GE.E21c | `DISFact.GE.sqD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Squared line momentum in d dimensions |
 | GE.E22 | `DISFact.GE.quarkLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Quark line as a flat line |
 | GE.E23 | `DISFact.GE.GEnd` | `DISFact/Graphs/GraphExpr.lean` | def | def | End of a gluon numerator term |
 | GE.E23a | `DISFact.GE.gluonTermsD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Gluon numerator terms in d dimensions |
