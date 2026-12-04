@@ -696,6 +696,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.D10.aux | `DISFact.Chain.FourD.g_nP_nM` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D10.aux | `DISFact.Chain.FourD.eval_sandwichT` | `DISFact/Graphs/CDR.lean` | theorem | proved |  |
 | N.D10 | `DISFact.Chain.FourD.cdr_eq_average` | `DISFact/Graphs/CDR.lean` | theorem | proved | CDR is the angular average at `d = 4`, for every real `l_T` |
+| N.E1 | `DISFact.Chain.cdrTermEps` | `DISFact/Graphs/CDREps.lean` | def | def | CDR over the extra dimensions of a flat term |
+| N.E2 | `DISFact.Chain.uncrossSplitEps` | `DISFact/Graphs/CDREps.lean` | def | def | The pipeline with extra-dimension CDR |
+| N.E3.aux | `DISFact.Chain.swLin_rules` | `DISFact/Graphs/CDREps.lean` | theorem | proved |  |
+| N.E3 | `DISFact.Chain.extra_sandwich` | `DISFact/Graphs/CDREps.lean` | theorem | proved | The extra-dimensional sandwich in the model |
+| N.E4 | `DISFact.Chain.extra_sandwich_four` | `DISFact/Graphs/CDREps.lean` | theorem | proved | At `d = 4` the extra part vanishes |
+| N.E3 | `DISFact.Chain.eps_pair_rules` | `DISFact/Graphs/CDREps.lean` | theorem | proved | The five terms of `cdrTermEps` in `DiracModelD.rules d` |
+| N.E5 | `DISFact.Chain.same_scheme` | `DISFact/Graphs/CDREps.lean` | theorem | proved | Same scheme at `k_T = 0` |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
@@ -1101,6 +1108,65 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.C1 | `DISFact.FR.pair` | `DISFact/Graphs/Splitting.lean` | def | def | Pairing of a coefficient function with a test function |
 | H.C2 | `DISFact.FR.pair_ofIntegrable` | `DISFact/Graphs/Splitting.lean` | theorem | proved | A function as a plus distribution plus its integral times `δ(1 − z)` |
 | H.C3 | `DISFact.FR.integral_one_sub_cpow` | `DISFact/Graphs/Splitting.lean` | theorem | proved | The soft factor |
+| N.U1 | `DISFact.Chain.Atom` | `DISFact/Graphs/Uncross.lean` | inductive | def | Atom of a flat fermion line |
+| N.U1 | `DISFact.Chain.FTerm` | `DISFact/Graphs/Uncross.lean` | abbrev | def |  |
+| N.U1 | `DISFact.Chain.Atom.vecOf` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U1 | `DISFact.Chain.Atom.isIdx` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U1 | `DISFact.Chain.Atom.hasLabel` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U2 | `DISFact.Chain.wordEnv` | `DISFact/Graphs/Uncross.lean` | def | def | Value of a product of atoms |
+| N.U2 | `DISFact.Chain.fsum` | `DISFact/Graphs/Uncross.lean` | def | def | Value of a list of terms |
+| N.U3 | `DISFact.Chain.cpairRev` | `DISFact/Graphs/Uncross.lean` | def | def | The Clifford recursion for one pair |
+| N.U3 | `DISFact.Chain.cpair` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U4.aux | `DISFact.Chain.fsum_map_neg_append` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U4 | `DISFact.Chain.fsum_cpair` | `DISFact/Graphs/Uncross.lean` | theorem | proved | The recursion is exact for any contraction rule |
+| N.U5.aux | `DISFact.Chain.sum_η_g_γ` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U6 | `DISFact.Chain.S4` | `DISFact/Graphs/Uncross.lean` | def | def | The genuine four-dimensional index contraction |
+| N.U6 | `DISFact.Chain.S4_mul_slash` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U6 | `DISFact.Chain.S4_one` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.swLin_mul_slash` | `DISFact/Graphs/Uncross.lean` | theorem | proved | The model's sandwich obeys the recursion in every dimension |
+| N.U5.aux | `DISFact.Chain.rules_γ` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.swLin_one` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.fsum_cpair_rules` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness in every dimension (nested pairs) |
+| N.U6 | `DISFact.Chain.fsum_cpair_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness at `d = 4` against the index sum |
+| N.U7 | `DISFact.Chain.labelCount` | `DISFact/Graphs/Uncross.lean` | def | def | Label count |
+| N.U7.aux | `DISFact.Chain.Atom.hasLabel_iff` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U7 | `DISFact.Chain.splitAux` | `DISFact/Graphs/Uncross.lean` | def | def | First occurrence of label `a` |
+| N.U7 | `DISFact.Chain.splitPair` | `DISFact/Graphs/Uncross.lean` | def | def | The two occurrences of label `a` |
+| N.U7.aux | `DISFact.Chain.labelCount_split` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U7 | `DISFact.Chain.splitPair_spec` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U3.aux | `DISFact.Chain.cpair_perm` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U8 | `DISFact.Chain.elimTerm` | `DISFact/Graphs/Uncross.lean` | def | def | Elimination of label `a` in a term |
+| N.U8.aux | `DISFact.Chain.Atom.label?` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U8.aux | `DISFact.Chain.innermost` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U8 | `DISFact.Chain.pickLabel` | `DISFact/Graphs/Uncross.lean` | def | def | Choice of the pair to eliminate |
+| N.U8 | `DISFact.Chain.elimN` | `DISFact/Graphs/Uncross.lean` | def | def | Eliminating all pairs of a term |
+| N.U9 | `DISFact.Chain.semF` | `DISFact/Graphs/Uncross.lean` | def | def | The genuine four-dimensional contraction of the labels `ℓs` |
+| N.U9 | `DISFact.Chain.semF_swap` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_perm` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_cons` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_smul` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.sum_η_list_sum` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_sum` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.wordEnv_update` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.fsum_map_frame` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.fsum_flatMap` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.step_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | One elimination step against the index sum |
+| N.U10 | `DISFact.Chain.elimN_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness at `d = 4` for every line (X2) |
+| N.U11.aux | `DISFact.Chain.Atom.isLT` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.ltCount` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.splitLT` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.splitLT2` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.freshLabel` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11 | `DISFact.Chain.cdrTerm` | `DISFact/Graphs/Uncross.lean` | def | def | CDR of a flat term |
+| N.U12.aux | `DISFact.Chain.labelFree` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U12 | `DISFact.Chain.uncrossSplit` | `DISFact/Graphs/Uncross.lean` | def | def | The pipeline |
+| N.U12 | `DISFact.Chain.toWord` | `DISFact/Graphs/Uncross.lean` | def | def | The Dirac word of label-free terms |
+| N.U12 | `DISFact.Chain.eval_toWord` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U13 | `DISFact.Chain.crossed_four_gammas` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Check, every `d` |
+| N.U14.aux | `DISFact.Chain.S4_transverse` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U14 | `DISFact.Chain.orbit_average_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | CDR on a flat line is the angular average at `d = 4` |
+| N.U15.aux | `DISFact.Chain.eval_sandwichT_eq` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U15 | `DISFact.Chain.cdr_pair_rules` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Composition with the nested CDR in every `d` |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
