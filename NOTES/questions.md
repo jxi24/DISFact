@@ -229,7 +229,10 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   - **(c) Phase C only:** `evalD` delegates the one-loop topologies to H's closed forms (tests
     only per decision 1B, so this would reverse 1B for evalD).
   (GE.15, G.34, G.36, Q-M3)
-- **Q-G7 — crossed Lorentz contractions in `evalD` [GE.15] (pending, Agent G, 2026-12-04).**
+- **Q-G7 — crossed Lorentz contractions in `evalD` [GE.15]. DECIDED (project lead, 2026-12-04,
+  relayed): option (a).** Crossed pairs are un-crossed symbolically in the word layer with
+  `{γ^μ, γ^ν} = 2g^{μν}`, then evaluated as nested `sandwich`es; Agent N owns the reduction.
+  Original question:
   Word-level CDR (Q-G6 (a)) evaluates a `d`-dimensional contraction as N's `sandwich`
   `γ^μ X γ_μ` (`DiracModelD.contract d`), which is valid only for **nested** pairs: `contract d`
   does not commute with left multiplication. In the one-loop DIS cut graphs, the photon pair
