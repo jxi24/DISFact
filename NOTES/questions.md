@@ -411,6 +411,31 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   - Lead decision needed only if G and H disagree, or if the convention in 1 is to go into the
     G.29 docstring (an approved definition). (GE.E13a, G.29, G.36, H.B1)
 
+- **Q-G9 — split of the hard loop's transverse integral when the blob legs carry `k_T ≠ 0` [GE.15,
+  G.34] (pending, Agent G, 2026-12-04).** GE.15 takes the hard loop's `l_T` by `D`, and N's CDR
+  ([N.U11]) averages `l̸_T … l̸_T` over the full `d − 2 = 2 − 2ε` transverse space. That is the
+  `r = 0` case of [H1.d2], and it is exact only if the hard loop's integrand depends on `l_T` through
+  `l_T²` alone. That holds for partonic targets (`k_T = 0`, G.37/G.38). In G.34 the target legs are
+  4-dimensional Lebesgue integrals with `k_T ≠ 0`: e.g. the vertex correction has lines `l` and
+  `l + k`, so it depends on `l_T · k_T` and is not isotropic about any centre. Options:
+  - **(a) `r = 1`** (blueprint "Split the space": `V` = span of the external transverse momenta). Write
+    `l_T = v ê + l_⊥` with `ê = k_T/|k_T|` and `v ∈ ℝ`, take `D.integral (2 − 2ε) 1`, and do the CDR
+    over `l_⊥` in `d − 3` dimensions:
+    `l̸_⊥ M l̸_⊥ ↦ (l_⊥²/(d − 3)) (γ^a M γ_a − n̸ M n̸̄ − n̸̄ M n̸ + ê̸ M ê̸)`.
+    This needs a variant of `cdrTerm` with one extra fixed transverse vector (Agent N). At one loop
+    there is one blob loop, so `r ≤ 1`; for `k_T = 0` it is the `r = 0` case.
+  - **(b) `r = 2`**: `v ∈ ℝ²` is the whole physical `l_T`, and `ρ` is the magnitude in the `−2ε`
+    extra dimensions. The CDR then runs over the extra dimensions only (`l̸_ε … l̸_ε`, normalization
+    `1/(d − 4)`). This is the 't Hooft–Veltman split of the transverse space. It is uniform in the
+    blob, but the `1/(d − 4)` normalization needs care (the `ρ²` coefficient is integrated against a
+    `Γ(−ε)`-type measure).
+  - **(c)** Keep `r = 0` and evaluate G.34 only where the hard part sees `k_T = 0`, i.e. after the
+    approximator. That changes what G.34 means, so it is not acceptable without a decision.
+  - **G's recommendation: (a).** It is the minimal `r` for one blob loop, and it reduces to the
+    existing pipeline at `k_T = 0`. The chain layer GE.E20– is written for any split: it takes the
+    4-dimensional part of the hard loop's `l_T` as a vector and puts the regulated part in N's `lT`
+    atom. (GE.15, G.34, [H1.d2], N.U11)
+
 ## Joint non-vacuity (project lead, 2026-12-03)
 
 - **Q-H1-order — order bound on H1 finiteness. DECIDED (lead 2026-12-03): bound by order.**
