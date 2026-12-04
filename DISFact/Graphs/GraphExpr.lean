@@ -903,11 +903,22 @@ def closedFermionLoops : ℕ :=
     (let w := walkQuark Γ.g.nH h
      w.contains h && w.all fun h' => h ≤ h')).length
 
+/-- **[GE.E13b] Sign of the antiquark operator rule** (decision Q-G8, project lead 2026-12-04). It
+is fixed by the tree-level normalization `f⁽⁰⁾_{q̄/q̄} = δ(1 − ξ)`, not by hand. With the
+antiquark correlator `Φ̄_{ab} = ∫ e^{ik·z} ⟨ψ_b(0) ψ̄_a(z)⟩` of G.29 (Collins's `ψψ̄` order), an
+antiquark of momentum `p` gives `Φ̄_{ab} ∝ v_b v̄_a`. The spin sum `Σ v v̄ = p̸` then gives
+`Σ_{ab} (γ⁺/2)_{ab} p̸_{ba} = tr(γ⁺p̸)/2 = 2p⁺ > 0`, the same as the quark's
+`tr[(γ⁺/2) u ū] = 2p⁺`, so `s = +1`. Agent H's Born check H.B1 (`F₂⁽⁰⁾ = x Σ e_q² (f_q + f_q̄)`)
+confirms it on the DIS side. The `−1` of `f_q(ξ) = −f_q̄(−ξ)` belongs to writing `f_q̄` through the
+quark correlator, not to this rule. -/
+def antiquarkOpSign : ℂ := 1
+
 /-- **[GE.E13a] PDF operator factor** (Q7, decision on H's Born ledger): the operator pair
 `ψ̄ (γ⁺/2) W … W ψ` contributes `γ⁺/2` once, between the Dirac label of the quark entering the
 left operator vertex (`hL`) and that of the quark leaving the right one (`hR`):
 `(γ⁺/2)[hR, hL]`, consistent with `f_q = ∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) tr[(γ⁺/2) T.amp(k)]` and G.29's
-`T.amp_ij = Φ_ij`. Antiquark and gluon operators are not written yet (`0`). -/
+`T.amp_ij = Φ_ij`. Antiquark operator (decision Q-G8, project lead 2026-12-04): the transpose
+`s · (γ⁺/2)[hL, hR]`, with `s` [GE.E13b]. The gluon operator is not written yet (`0`). -/
 noncomputable def opFactor (σ : Assign Γ) : ℂ :=
   let ops := (List.finRange Γ.g.nV).filter fun v => isPdfOp v
   let parton : Fin Γ.g.nV → Option (Fin Γ.g.nH) := fun v =>
@@ -918,6 +929,9 @@ noncomputable def opFactor (σ : Assign Γ) : ℂ :=
     | .pdfOp (.quark _), some hL, some hR =>
       ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) (spin4 (Γ.g.field hR) (σ hR).1)
         (spin4 (Γ.g.field hL) (σ hL).1)
+    | .pdfOp (.antiquark _), some hL, some hR =>
+      antiquarkOpSign * ((1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)) (spin4 (Γ.g.field hL) (σ hL).1)
+        (spin4 (Γ.g.field hR) (σ hR).1)
     | _, _, _ => 0
   | _, _ => 0
 
@@ -1025,8 +1039,10 @@ noncomputable def matLine (M : Matrix (Fin 4) (Fin 4) ℂ) : List (Chain.FTerm (
 /-- **[GE.E21] Hard-loop split** of the loop momenta for [GE.15]: the hard loop `j`; the full
 loop momenta `full`, used in scalar coefficients (denominators, on-shell minus components); the
 loop momenta `four`, in which the hard loop's transverse momentum is replaced by its unregulated
-part (the `r`-dimensional part of [H1.d2]; Q-G9); and `rho2`, the square of the regulated part,
-which multiplies `w₁`. The regulated part itself is Agent N's atom `l̸_T`. -/
+part; and `rho2`, the square of the regulated part, which multiplies `w₁`. The regulated part
+itself is Agent N's atom `l̸_T`. Decision Q-G9 (b) (project lead, 2026-12-04): `r = 2`, so the
+unregulated part is the whole physical `l_T ∈ ℝ²` (the parallel variable `v` of
+`D.integral (2 − 2ε) 2`), and the regulated part lives in the `−2ε` extra dimensions (`ρ`). -/
 structure HardSplit (Γ : CutGraph nf) where
   /-- the hard loop -/
   j : Fin Γ.g.loops
@@ -1207,7 +1223,9 @@ noncomputable def chainLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : P
 /-- **[GE.E24e] Dirac matrix of the chain in `d` dimensions:** the sum over the choices of gluon
 terms of [GE.E24d], reduced by `Chain.uncrossSplit` (CDR of `l̸_T` and elimination of all Lorentz
 pairs, crossed or nested; Q-G6, Q-G7) and evaluated in `DiracModelD.rules d` as `w₀ + l_T² w₁`
-([N.U12]); `0` if the pipeline returns `none`. -/
+([N.U12]); `0` if the pipeline returns `none`. **TODO (Q-G9 (b)):** switch to Agent N's CDR over
+the `−2ε` extra dimensions (normalization `1/(d − 4)`, #23) once it exists. `uncrossSplit` averages
+over all `d − 2` transverse dimensions, the `r = 0` scheme. -/
 noncomputable def chainMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (hs : List (Fin Γ.g.nH)) : Matrix (Fin 4) (Fin 4) ℂ :=
   let ts := ((gluonReps (Γ := Γ)).map fun h =>
