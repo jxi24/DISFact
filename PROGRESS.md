@@ -492,6 +492,12 @@ expected).
 | F1.C10.aux | `DISFact.exists_normalized_family` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C10.aux | `DISFact.finrank_tracelessHerm` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
 | F1.C10 | `DISFact.sunGenerators_nonempty` | `DISFact/Foundations/Color.lean` | theorem | proved |  |
+| F2.16.aux | `DISFact.SUNGenerators.trace_sum_mul_sum` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved |  |
+| F2.16 | `DISFact.SUNGenerators.adj_orthogonal` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved | The adjoint matrix is orthogonal |
+| F2.16 | `DISFact.SUNGenerators.adj_conjTranspose` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved |  |
+| F2.17 | `DISFact.SUNGenerators.structConst_partial` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved | Partial invariance of the structure constants |
+| F2.18.aux | `DISFact.SUNGenerators.sum3_rot` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved |  |
+| F2.18 | `DISFact.SUNGenerators.quartic_invariant` | `DISFact/Foundations/ColorQuartic.lean` | theorem | proved | The four-gluon colour structure is invariant |
 | F2.4 | `DISFact.SUNGenerators.colorCF_sub_half_colorCA` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved |  |
 | F2.5 | `DISFact.SUNGenerators.sum_mul_gen_mul` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | `T^b T^a T^b = (C_F − C_A/2) T^a` |
 | F2.6 | `DISFact.SUNGenerators.comm_eq` | `DISFact/Foundations/ColorSU3.lean` | theorem | proved | Commutator |
@@ -850,6 +856,24 @@ expected).
 | N.K11 | `DISFact.Model.SM.qqg_color_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the quark–gluon vertex |
 | N.K11 | `DISFact.Model.SM.ggg_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the three-gluon vertex |
 | N.K11 | `DISFact.Model.SM.ghost_invariant` | `DISFact/Graphs/Model/SMChecks.lean` | theorem | proved | Colour invariance of the ghost–gluon vertex |
+| N.K12.aux | `DISFact.Model.SM.quartic` | `DISFact/Graphs/Model/SMChecksExtra.lean` | def | def |  |
+| N.K12.aux | `DISFact.Model.SM.quartic_inv` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
+| N.K12.aux | `DISFact.Model.SM.quartic_inv_acbd` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
+| N.K12.aux | `DISFact.Model.SM.quartic_inv_adbc` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
+| N.K12 | `DISFact.Model.SM.gggg_invariant` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved | Colour invariance of the four-gluon vertex |
+| N.F1 | `DISFact.Chain.Clifford.idx` | `DISFact/Graphs/OfMatrix.lean` | def | def | The 16 index lists |
+| N.F1 | `DISFact.Chain.Clifford.basisWord` | `DISFact/Graphs/OfMatrix.lean` | def | def | Clifford basis word |
+| N.F1 | `DISFact.Chain.Clifford.basisMat` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2 | `DISFact.Chain.Clifford.dualMat` | `DISFact/Graphs/OfMatrix.lean` | def | def | Dual basis |
+| N.F2a | `DISFact.Chain.Clifford.basisLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.dualLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.gammaLit` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
+| N.F2a | `DISFact.Chain.Clifford.γ_single` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2b | `DISFact.Chain.Clifford.basisMat_eq` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2b | `DISFact.Chain.Clifford.dualMat_eq` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved |  |
+| N.F2c | `DISFact.Chain.Clifford.expand` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | Completeness of the Clifford basis |
+| N.F3 | `DISFact.Chain.Clifford.ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | def | def | The Dirac word of a 4 × 4 matrix |
+| N.F4 | `DISFact.Chain.Clifford.eval_ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | `ofMatrix` is exact in every dimension |
 | G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
 | G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |
@@ -857,6 +881,65 @@ expected).
 | G.35s.1 | `DISFact.tendsto_tuned_sub_msbar` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuning kills the finite part |
 | G.35s.3 | `DISFact.tunedMassSq_vertex` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the current vertex |
 | G.35s.4 | `DISFact.tunedMassSq_selfEnergy` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the quark self-energy |
+| N.U1 | `DISFact.Chain.Atom` | `DISFact/Graphs/Uncross.lean` | inductive | def | Atom of a flat fermion line |
+| N.U1 | `DISFact.Chain.FTerm` | `DISFact/Graphs/Uncross.lean` | abbrev | def |  |
+| N.U1 | `DISFact.Chain.Atom.vecOf` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U1 | `DISFact.Chain.Atom.isIdx` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U1 | `DISFact.Chain.Atom.hasLabel` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U2 | `DISFact.Chain.wordEnv` | `DISFact/Graphs/Uncross.lean` | def | def | Value of a product of atoms |
+| N.U2 | `DISFact.Chain.fsum` | `DISFact/Graphs/Uncross.lean` | def | def | Value of a list of terms |
+| N.U3 | `DISFact.Chain.cpairRev` | `DISFact/Graphs/Uncross.lean` | def | def | The Clifford recursion for one pair |
+| N.U3 | `DISFact.Chain.cpair` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U4.aux | `DISFact.Chain.fsum_map_neg_append` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U4 | `DISFact.Chain.fsum_cpair` | `DISFact/Graphs/Uncross.lean` | theorem | proved | The recursion is exact for any contraction rule |
+| N.U5.aux | `DISFact.Chain.sum_η_g_γ` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U6 | `DISFact.Chain.S4` | `DISFact/Graphs/Uncross.lean` | def | def | The genuine four-dimensional index contraction |
+| N.U6 | `DISFact.Chain.S4_mul_slash` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U6 | `DISFact.Chain.S4_one` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.swLin_mul_slash` | `DISFact/Graphs/Uncross.lean` | theorem | proved | The model's sandwich obeys the recursion in every dimension |
+| N.U5.aux | `DISFact.Chain.rules_γ` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.swLin_one` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U5 | `DISFact.Chain.fsum_cpair_rules` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness in every dimension (nested pairs) |
+| N.U6 | `DISFact.Chain.fsum_cpair_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness at `d = 4` against the index sum |
+| N.U7 | `DISFact.Chain.labelCount` | `DISFact/Graphs/Uncross.lean` | def | def | Label count |
+| N.U7.aux | `DISFact.Chain.Atom.hasLabel_iff` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U7 | `DISFact.Chain.splitAux` | `DISFact/Graphs/Uncross.lean` | def | def | First occurrence of label `a` |
+| N.U7 | `DISFact.Chain.splitPair` | `DISFact/Graphs/Uncross.lean` | def | def | The two occurrences of label `a` |
+| N.U7.aux | `DISFact.Chain.labelCount_split` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U7 | `DISFact.Chain.splitPair_spec` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U3.aux | `DISFact.Chain.cpair_perm` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U8 | `DISFact.Chain.elimTerm` | `DISFact/Graphs/Uncross.lean` | def | def | Elimination of label `a` in a term |
+| N.U8.aux | `DISFact.Chain.Atom.label?` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U8.aux | `DISFact.Chain.innermost` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U8 | `DISFact.Chain.pickLabel` | `DISFact/Graphs/Uncross.lean` | def | def | Choice of the pair to eliminate |
+| N.U8 | `DISFact.Chain.elimN` | `DISFact/Graphs/Uncross.lean` | def | def | Eliminating all pairs of a term |
+| N.U9 | `DISFact.Chain.semF` | `DISFact/Graphs/Uncross.lean` | def | def | The genuine four-dimensional contraction of the labels `ℓs` |
+| N.U9 | `DISFact.Chain.semF_swap` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_perm` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_cons` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_smul` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.sum_η_list_sum` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.semF_sum` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.wordEnv_update` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.fsum_map_frame` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9.aux | `DISFact.Chain.fsum_flatMap` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U9 | `DISFact.Chain.step_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | One elimination step against the index sum |
+| N.U10 | `DISFact.Chain.elimN_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Exactness at `d = 4` for every line (X2) |
+| N.U11.aux | `DISFact.Chain.Atom.isLT` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.ltCount` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.splitLT` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.splitLT2` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11.aux | `DISFact.Chain.freshLabel` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U11 | `DISFact.Chain.cdrTerm` | `DISFact/Graphs/Uncross.lean` | def | def | CDR of a flat term |
+| N.U12.aux | `DISFact.Chain.labelFree` | `DISFact/Graphs/Uncross.lean` | def | def |  |
+| N.U12 | `DISFact.Chain.uncrossSplit` | `DISFact/Graphs/Uncross.lean` | def | def | The pipeline |
+| N.U12 | `DISFact.Chain.toWord` | `DISFact/Graphs/Uncross.lean` | def | def | The Dirac word of label-free terms |
+| N.U12 | `DISFact.Chain.eval_toWord` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U13 | `DISFact.Chain.crossed_four_gammas` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Check, every `d` |
+| N.U14.aux | `DISFact.Chain.S4_transverse` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U14 | `DISFact.Chain.orbit_average_four` | `DISFact/Graphs/Uncross.lean` | theorem | proved | CDR on a flat line is the angular average at `d = 4` |
+| N.U15.aux | `DISFact.Chain.eval_sandwichT_eq` | `DISFact/Graphs/Uncross.lean` | theorem | proved |  |
+| N.U15 | `DISFact.Chain.cdr_pair_rules` | `DISFact/Graphs/Uncross.lean` | theorem | proved | Composition with the nested CDR in every `d` |
 | G.39 | `DISFact.wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | def | def | Wilson-line direction |
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
