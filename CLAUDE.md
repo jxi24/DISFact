@@ -37,6 +37,12 @@ Open physics/convention questions: `NOTES/questions.md`.
   worktree root. It syncs the worktree to scratch, runs lake through SLURM (8 cores, 16 GB, one
   of our jobs at a time) and returns the log and exit status. A full build takes about a minute
   plus queue wait. Use the local capped build only if ICER is unavailable.
+- Fast checks in a worktree: after an ICER build, `PULL=1 scripts/icer/remote.sh build` (or later
+  `scripts/icer/remote.sh pull-build`, file transfer only) copies the compiled DISFact files from
+  scratch into the worktree's `.lake/build/`. Then iterate with the lean-lsp tools on absolute
+  paths in that worktree; only the edited file and its dependents are rechecked. This does not
+  replace the full ICER build before every push. (If lean_diagnostic_messages reports failed
+  dependencies for main's files, the MCP server is still rooted at the main checkout, not the worktree.)
 - Be a good ICER user: don't change the resource request or run anything else on the cluster
   without asking, don't run compute on the dev nodes, and leave nothing behind on compute nodes
   (jobs use the per-job `$TMPDIR`). One-time setup: `scripts/icer/remote.sh setup` (needs the
