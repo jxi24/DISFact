@@ -1,4 +1,5 @@
 import DISFact.Ward.CurrentWard
+import DISFact.DimReg.UVSubtraction
 
 /-!
 # Chapter 3 — The tuned one-loop UV subtractions of `disIntegrand` (B12 option (iii))
@@ -18,8 +19,15 @@ reduced graph) up to `O(ε)`. This file gives the closed-form constants
 `(4π)^ε Γ(ε) (μ_r²/μ²)^ε ρ(ε) = S_ε ρ₀/ε + (ρ₁ + ρ₀ ln(μ_r²/μ²)) + O(ε)`, and the finite part
 vanishes for `μ² = μ_r² e^{ρ₁/ρ₀}` ([G.35s.1]).
 
+**Compensator form (option (iii′), decision of the project lead, 2026-12-04).** For real targets
+the vertex coefficient is not `∝ γ^μ` at `O(ε)`, so no single tuned mass works
+(`NOTES/report-agent-M-phaseT-vertex.md`). [G.35] therefore subtracts at `μ = μ_r` and adds the
+finite compensator `−∂_ε ā_ε · b(l_T²)`; [G.35s.5] proves it reproduces MS-bar entrywise. The
+tuned masses below remain correct for the integrands they describe, but [G.35] does not use them.
+
 **The constants** (Feynman gauge, massless quarks, phase C; normalized to the counterterm
-structure, i.e. to the `d`-dimensional reduced graph):
+structure, i.e. to the `d`-dimensional reduced graph; the vertex value is for the exact phase-C
+integrand only, `K⁺ = 0`, `k_T = 0`):
 * current vertex: `a_V(x, ε)/tree_d = 2(1 − x) + 2ε` ([G.35s.d2]), so `ρ = 1 + 2ε`,
   `μ_V² = μ_r² e²` ([G.35s.3]);
 * quark self-energy: `a_Σ(x, ε) ∝ (d − 2)[(1 − x) k̸_on + x γ⁺ k²/(2k⁺)]`, whose `x`-integral is
@@ -36,10 +44,14 @@ open Filter Topology Complex
 of the subtraction, normalized to the counterterm structure. -/
 noncomputable def tunedMassSq (μr ρ₀ ρ₁ : ℝ) : ℝ := μr ^ 2 * Real.exp (ρ₁ / ρ₀)
 
-/-- **[G.35s.d2] UV coefficient of the current vertex, phase C** (Feynman gauge, massless, `−g_{μν}`
-projection; the `P_μP_ν` projection vanishes in phase C because `P̸ ∝ k̸` and `k̸k̸ = 0`). The
-large-`l_T` coefficient at fixed `x = l⁺/k⁺` of the residue-evaluated, traced vertex graph, divided
-by the `d`-dimensional tree `4(d − 2) k·K`: `2(1 − x) + 2ε`. From the numerator
+/-- **[G.35s.d2] UV coefficient of the current vertex, phase C** — for the exact phase-C integrand
+only (`K⁺ = 0`, `k_T = 0`; decision of the project lead, 2026-12-04). It is not the `K⁺ → 0`
+limit of the real-target integrand, which carries an extra zero mode from `0 < l⁺ < K⁺`
+(`NOTES/report-agent-M-phaseT-vertex.md`); [G.35] uses the compensator [G.35s.5] instead.
+Feynman gauge, massless, `−g_{μν}` projection; the `P_μP_ν` projection vanishes in phase C
+because `P̸ ∝ k̸` and `k̸k̸ = 0`. The large-`l_T` coefficient at fixed `x = l⁺/k⁺` of the
+residue-evaluated, traced vertex graph, divided by the `d`-dimensional tree `4(d − 2) k·K`:
+`2(1 − x) + 2ε`. From the numerator
 `N = [8(d − 2) + 4(4 − d)(d − 2)/(1 − x)] l_T² + 16(1 − x)(d − 2)` (units `Q² = 2`, `k⁺ = 1`; at
 `d = 4` it is Agent G's `8Q²(l_T² + (1 − x)Q²)`) and the factor `(1 − x)` of the residue. Checked
 in exact arithmetic, also for an off-shell collinear target leg (`scripts/b12_dtrace.py`). -/
@@ -121,8 +133,10 @@ theorem tendsto_tuned_sub_msbar {ρ₀ ρ₁ : ℂ} (hρ₀ : ρ₀ ≠ 0) :
   rw [hΓε]
   field_simp
 
-/-- **[G.35s.3] Tuned IR mass of the current vertex:** `μ_V² = μ_r² e²` (`ρ = 1 + 2ε`,
-[G.35s.2]). -/
+/-- **[G.35s.3] Tuned IR mass of the current vertex, exact phase-C integrand only** (`K⁺ = 0`,
+`k_T = 0`; decision of the project lead, 2026-12-04): `μ_V² = μ_r² e²` (`ρ = 1 + 2ε`,
+[G.35s.2]). For real targets no scalar mass works at `O(ε)`; [G.35] uses the compensator
+[G.35s.5]. -/
 theorem tunedMassSq_vertex (μr : ℝ) : tunedMassSq μr 1 2 = μr ^ 2 * Real.exp 2 := by
   simp [tunedMassSq]
 
@@ -130,5 +144,74 @@ theorem tunedMassSq_vertex (μr : ℝ) : tunedMassSq μr 1 2 = μr ^ 2 * Real.ex
 [G.35s.d3]). -/
 theorem tunedMassSq_selfEnergy (μr : ℝ) : tunedMassSq μr 1 (-1) = μr ^ 2 * Real.exp (-1) := by
   simp [tunedMassSq]
+
+
+/-- **[G.35s.5] Generic finite compensator** (option (iii′), proposed by Agent M, 2026-12-03,
+`NOTES/report-agent-M-phaseT-vertex.md`). If the `x`-integrated UV coefficient of a subtraction is
+`ρ(ε)` with `ρ` differentiable at `0`, then subtracting at `μ = μ_r` and adding the finite term
+`−ρ′(0) · B(ε)`, where `B(ε) → 1` is the dim-reg value of a normalized bump, reproduces the
+MS-bar counterterm: `(4π)^ε Γ(ε) ρ(ε) − ρ′(0) B(ε) − S_ε ρ(0)/ε → 0`. It applies entrywise to
+matrix-valued coefficients, so it needs no proportionality to `γ^μ` (which fails at `O(ε)` in
+phase T for the vertex) and no closed form. With `ρ(ε) = e^{−cε}(ρ₀ + ρ₁ε)` and `c = ρ₁/ρ₀`, so
+that `ρ′(0) = 0`, it is the tuned-mass lemma [G.35s.1]. -/
+theorem tendsto_compensated_sub_msbar {ρ : ℂ → ℂ} {ρ₁ : ℂ} (hρ : HasDerivAt ρ ρ₁ 0)
+    {B : ℂ → ℂ} (hB : Tendsto B (𝓝[≠] 0) (𝓝 1)) :
+    Tendsto (fun ε : ℂ => (4 * Real.pi : ℂ) ^ ε * Gamma ε * ρ ε - ρ₁ * B ε -
+        msbarFactor ε * ρ 0 / ε) (𝓝[≠] 0) (𝓝 0) := by
+  set G : ℂ → ℂ := fun ε => Gamma (1 - ε) * Gamma (1 + ε) * ρ ε
+  have h1 : HasDerivAt (fun ε : ℂ => Gamma (1 - ε)) (Real.eulerMascheroniConstant : ℂ) 0 := by
+    have h := (show HasDerivAt Gamma (-(Real.eulerMascheroniConstant : ℂ)) (1 - 0) by
+      rw [sub_zero]; exact Complex.hasDerivAt_Gamma_one).comp (0 : ℂ)
+        ((hasDerivAt_id (0 : ℂ)).const_sub 1)
+    exact h.congr_deriv (by ring)
+  have h2 : HasDerivAt (fun ε : ℂ => Gamma (1 + ε)) (-(Real.eulerMascheroniConstant : ℂ)) 0 := by
+    have h := (show HasDerivAt Gamma (-(Real.eulerMascheroniConstant : ℂ)) (1 + 0) by
+      rw [add_zero]; exact Complex.hasDerivAt_Gamma_one).comp (0 : ℂ)
+        ((hasDerivAt_id (0 : ℂ)).const_add 1)
+    exact h.congr_deriv (by ring)
+  have hG : HasDerivAt G ρ₁ 0 := by
+    have h := (h1.mul h2).mul hρ
+    refine h.congr_deriv ?_
+    simp only [Pi.mul_apply, sub_zero, add_zero, Complex.Gamma_one]
+    ring
+  have hslope := hasDerivAt_iff_tendsto_slope_zero.1 hG
+  have hS : Tendsto msbarFactor (𝓝[≠] (0 : ℂ)) (𝓝 1) :=
+    tendsto_msbarFactor_zero.mono_left nhdsWithin_le_nhds
+  have hlim := (hS.mul hslope).sub (hB.const_mul ρ₁)
+  rw [one_mul, mul_one, sub_self] at hlim
+  refine hlim.congr' ?_
+  have hne : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Gamma (1 - ε) ≠ 0 := by
+    have : ∀ᶠ ε in 𝓝 (0 : ℂ), 0 < (1 - ε).re := by
+      have hc : Continuous fun ε : ℂ => (1 - ε).re := by fun_prop
+      exact hc.continuousAt.eventually (lt_mem_nhds (by simp))
+    exact (this.filter_mono nhdsWithin_le_nhds).mono fun ε h => Gamma_ne_zero_of_re_pos h
+  filter_upwards [hne, self_mem_nhdsWithin] with ε hΓ (hε : ε ≠ 0)
+  have hG0 : G 0 = ρ 0 := by simp [G]
+  simp only [zero_add, hG0, smul_eq_mul, G, msbarFactor]
+  have hΓε : Gamma (1 + ε) = ε * Gamma ε := by
+    rw [add_comm]; exact Complex.Gamma_add_one ε hε
+  rw [hΓε]
+  field_simp
+  ring
+
+
+/-- **[G.35s.8] Self-energy cross-check** (item 3 of the lead's review of #22): for
+`ρ(ε) = ρ₀(1 − ε)` ([G.35s.d3]) the compensator `ρ′(0)` equals `ρ₀ log(μ_Σ²/μ_r²)` with the tuned
+mass `μ_Σ² = μ_r² e^{−1}` [G.35s.4], so the compensator and the tuned mass agree for the
+self-energy. -/
+theorem selfEnergy_compensator_eq_log {μr : ℝ} (hμ : μr ≠ 0) (ρ₀ : ℂ) :
+    deriv (fun ε => ρ₀ * selfEnergyUVRatio ε) 0 =
+      ρ₀ * (Real.log (tunedMassSq μr 1 (-1) / μr ^ 2) : ℂ) := by
+  have h : HasDerivAt (fun ε => ρ₀ * selfEnergyUVRatio ε) (ρ₀ * (-1)) 0 := by
+    have := ((hasDerivAt_id (0 : ℂ)).const_sub 1).const_mul ρ₀
+    simpa [selfEnergyUVRatio] using this
+  have hl : Real.log (tunedMassSq μr 1 (-1) / μr ^ 2) = -1 := by
+    rw [tunedMassSq, show μr ^ 2 * Real.exp (-1 / 1) / μr ^ 2 = Real.exp (-1) by
+      field_simp, Real.log_exp]
+  rw [h.deriv, hl]
+  push_cast
+  ring
+
+
 
 end DISFact
