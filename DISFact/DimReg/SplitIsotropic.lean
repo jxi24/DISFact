@@ -200,6 +200,71 @@ theorem meromorphicOn_closedFormC_shift (z c₀ : ℂ) (r : ℕ) {μ : ℂ} (hμ
   exact ((h1.meromorphicAt.mul (MeromorphicAt.const _ s)).mul h2).div
     ((MeromorphicAt.const 2 s).mul h3)
 
+/-- **[P0.I3b]** `t^{r−1} · t^{2j} (t² + μ)^{−c} = t^{(r+2j)−1} (t² + μ)^{−c}` for `t > 0`. -/
+theorem cpow_mul_isotropic (r j : ℕ) (μ c : ℂ) {t : ℝ} (ht : 0 < t) :
+    (t : ℂ) ^ ((r : ℂ) - 1) * ((t : ℂ) ^ (2 * j) * ((t : ℂ) ^ 2 + μ) ^ (-c)) =
+      (t : ℂ) ^ (((r + 2 * j : ℕ) : ℂ) - 1) * ((t : ℂ) ^ 2 + μ) ^ (-c) := by
+  have ht0 : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
+  rw [← mul_assoc]
+  congr 1
+  rw [← cpow_natCast, ← cpow_add _ _ ht0]
+  congr 1
+  push_cast; ring
+
+/-- **[P0.I3c] The IR piece of an isotropic integrand.** If at `s` the transverse continuation is
+`a ‖v‖^{2j} (‖v‖² + μ)^{−c}`, the ball integral converges and equals
+`a Ω_r ∫₀^R t^{r+2j−1} (t² + μ)^{−c} dt`. -/
+theorem pieceIntegral_ball_isotropic {r : ℕ} (hr : 1 ≤ r) {f : DRIntegrand r} {μ : ℂ}
+    (hμ : μ ∈ slitPlane) (j : ℕ) {s a c : ℂ} {R : ℝ} (hR : 0 < R)
+    (hs : transverseDR s r f = fun v => a * ((‖v‖ : ℂ) ^ (2 * j) * ((‖v‖ : ℂ) ^ 2 + μ) ^ (-c))) :
+    IntegrableOn (transverseDR s r f) (Metric.ball 0 R) ∧
+      pieceIntegral r f (Metric.ball 0 R) s = a * (sphereArea r *
+        ∫ t in Ioo 0 R, (t : ℂ) ^ (((r + 2 * j : ℕ) : ℂ) - 1) * ((t : ℂ) ^ 2 + μ) ^ (-c)) := by
+  set g : ℝ → ℂ := fun t => (t : ℂ) ^ (2 * j) * ((t : ℂ) ^ 2 + μ) ^ (-c)
+  have hint : IntegrableOn (fun t : ℝ => (t : ℂ) ^ ((r : ℂ) - 1) * g t) (Ioo 0 R) :=
+    (integrableOn_ballRadial (by omega) hR hμ (-c)).congr_fun
+      (fun t ht => (cpow_mul_isotropic r j μ c ht.1).symm) measurableSet_Ioo
+  refine ⟨?_, ?_⟩
+  · rw [hs]; exact (integrableOn_ball_fun_norm hr hint).const_mul a
+  · have e : ∫ t in Ioo 0 R, (t : ℂ) ^ ((r : ℂ) - 1) * g t =
+        ∫ t in Ioo 0 R, (t : ℂ) ^ (((r + 2 * j : ℕ) : ℂ) - 1) * ((t : ℂ) ^ 2 + μ) ^ (-c) :=
+      setIntegral_congr_fun measurableSet_Ioo (fun t ht => cpow_mul_isotropic r j μ c ht.1)
+    rw [pieceIntegral, hs, integral_const_mul, integral_ball_fun_norm hr R g, e]
+
+/-- **[P0.I3d] The UV piece of an isotropic integrand.** If at `s` the transverse continuation is
+`a ‖v‖^{2j} (‖v‖² + μ)^{−c}` with `r + 2j < 2 Re c`, the outer integral converges and equals
+`a Ω_r (closed form − ∫₀^R t^{r+2j−1} (t² + μ)^{−c} dt)`. -/
+theorem pieceIntegral_compl_ball_isotropic {r : ℕ} (hr : 1 ≤ r) {f : DRIntegrand r} {μ : ℂ}
+    (hμ : μ ∈ slitPlane) (j : ℕ) {s a c : ℂ} {R : ℝ} (hR : 0 < R)
+    (hc : ((r + 2 * j : ℕ) : ℝ) < 2 * c.re)
+    (hs : transverseDR s r f = fun v => a * ((‖v‖ : ℂ) ^ (2 * j) * ((‖v‖ : ℂ) ^ 2 + μ) ^ (-c))) :
+    IntegrableOn (transverseDR s r f) (Metric.ball 0 R)ᶜ ∧
+      pieceIntegral r f (Metric.ball 0 R)ᶜ s = a * (sphereArea r *
+        (propagatorClosedFormC ((r + 2 * j : ℕ) : ℂ) c μ -
+          ∫ t in Ioo 0 R, (t : ℂ) ^ (((r + 2 * j : ℕ) : ℂ) - 1) * ((t : ℂ) ^ 2 + μ) ^ (-c))) := by
+  set g : ℝ → ℂ := fun t => (t : ℂ) ^ (2 * j) * ((t : ℂ) ^ 2 + μ) ^ (-c)
+  have h₁ : 0 < (((r + 2 * j : ℕ) : ℂ)).re := by
+    rw [natCast_re]; exact_mod_cast (show 0 < r + 2 * j by omega)
+  have h₂ : (((r + 2 * j : ℕ) : ℂ)).re < 2 * c.re := by rw [natCast_re]; exact hc
+  have hI := integrableOn_radialC hμ h₁ h₂
+  have hV := radialIntegralC_eq hμ h₁ h₂
+  have hIci : IntegrableOn (fun t : ℝ => (t : ℂ) ^ ((r : ℂ) - 1) * g t) (Ici R) :=
+    (hI.mono_set (Ici_subset_Ioi.mpr hR)).congr_fun
+      (fun t ht => (cpow_mul_isotropic r j μ c (lt_of_lt_of_le hR ht)).symm) measurableSet_Ici
+  refine ⟨?_, ?_⟩
+  · rw [hs]; exact (integrableOn_compl_ball_fun_norm hr hIci).const_mul a
+  · rw [pieceIntegral, hs, integral_const_mul, integral_compl_ball_fun_norm hr hR g]
+    rw [← Ioo_union_Ici_eq_Ioi hR, setIntegral_union
+        (Set.disjoint_left.mpr fun t (ht : t ∈ Ioo 0 R) (ht' : t ∈ Ici R) =>
+        absurd (mem_Ici.mp ht') (not_le.mpr ht.2)) measurableSet_Ici
+      (hI.mono_set Ioo_subset_Ioi_self) (hI.mono_set (Ici_subset_Ioi.mpr hR))] at hV
+    have hci : ∫ t in Ici R, (t : ℂ) ^ ((r : ℂ) - 1) * g t =
+        ∫ t in Ici R, (t : ℂ) ^ (((r + 2 * j : ℕ) : ℂ) - 1) * ((t : ℂ) ^ 2 + μ) ^ (-c) :=
+      setIntegral_congr_fun measurableSet_Ici
+        (fun t ht => cpow_mul_isotropic r j μ c (lt_of_lt_of_le hR ht))
+    rw [hci, ← hV]
+    ring
+
 /-- **[P0.I3] Isotropic integrands at `r ≥ 1`.** Suppose that off a discrete set of `s` the
 transverse continuation is `A(s) ‖v‖^{2j} (‖v‖² + μ)^{−c(s)}`, `c(s) = c₀ − (s − r)/2`, with `A`
 meromorphic and `μ` in the slit plane. Then every radius `R ≥ 1` is stable, and the regulated
@@ -215,16 +280,6 @@ theorem splitDR_isotropic {r : ℕ} (hr : 1 ≤ r) {f : DRIntegrand r} {A : ℂ 
   set a : ℕ := r + 2 * j with ha_def
   have ha : 1 ≤ a := by omega
   set c : ℂ → ℂ := fun s => c₀ - (s - r) / 2 with hc_def
-  set g : ℂ → ℝ → ℂ := fun s t => (t : ℂ) ^ (2 * j) * ((t : ℂ) ^ 2 + μ) ^ (-c s) with hg_def
-  have hkey : ∀ s (t : ℝ), 0 < t → (t : ℂ) ^ ((r : ℂ) - 1) * g s t =
-      (t : ℂ) ^ ((a : ℂ) - 1) * ((t : ℂ) ^ 2 + μ) ^ (-c s) := by
-    intro s t ht
-    have ht0 : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
-    simp only [g, ← mul_assoc]
-    congr 1
-    rw [← cpow_natCast, ← cpow_add _ _ ht0]
-    congr 1
-    simp only [a]; push_cast; ring
   set J : ℝ → ℂ → ℂ := fun R s =>
     ∫ t in Ioo 0 R, (t : ℂ) ^ ((a : ℂ) - 1) * ((t : ℂ) ^ 2 + μ) ^ (-c s) with hJ_def
   have hJ : ∀ R, 0 < R → Differentiable ℂ (J R) := fun R hR =>
@@ -233,53 +288,34 @@ theorem splitDR_isotropic {r : ℕ} (hr : 1 ≤ r) {f : DRIntegrand r} {A : ℂ 
     with hGfull_def
   have hGfull : MeromorphicOn Gfull univ := fun s hs =>
     (hA s hs).mul ((MeromorphicAt.const _ s).mul (meromorphicOn_closedFormC_shift a c₀ r hμ s hs))
-  have hf' : ∀ᶠ s in codiscrete ℂ, transverseDR s r f = fun v => A s * g s ‖v‖ := by
+  have hf' : ∀ᶠ s in codiscrete ℂ, transverseDR s r f = fun v =>
+      A s * ((‖v‖ : ℂ) ^ (2 * j) * ((‖v‖ : ℂ) ^ 2 + μ) ^ (-c s)) := by
     filter_upwards [hf] with s hs
     funext v
     rw [hs v]
-  have hball : ∀ R s, 0 < R → transverseDR s r f = (fun v => A s * g s ‖v‖) →
+  have hball : ∀ R s, 0 < R → transverseDR s r f = (fun v =>
+      A s * ((‖v‖ : ℂ) ^ (2 * j) * ((‖v‖ : ℂ) ^ 2 + μ) ^ (-c s))) →
       IntegrableOn (transverseDR s r f) (Metric.ball 0 R) ∧
         A s * (sphereArea r * J R s) = pieceIntegral r f (Metric.ball 0 R) s := by
     intro R s hR hs
-    have hint : IntegrableOn (fun t : ℝ => (t : ℂ) ^ ((r : ℂ) - 1) * g s t) (Ioo 0 R) :=
-      (integrableOn_ballRadial ha hR hμ (-c s)).congr_fun (fun t ht => (hkey s t ht.1).symm)
-        measurableSet_Ioo
-    refine ⟨?_, ?_⟩
-    · rw [hs]; exact (integrableOn_ball_fun_norm hr hint).const_mul (A s)
-    · have e : ∫ t in Ioo 0 R, (t : ℂ) ^ ((r : ℂ) - 1) * g s t = J R s :=
-        setIntegral_congr_fun measurableSet_Ioo (fun t ht => hkey s t ht.1)
-      rw [pieceIntegral, hs, integral_const_mul, integral_ball_fun_norm hr R (g s), e]
+    obtain ⟨h1, h2⟩ := pieceIntegral_ball_isotropic hr hμ j hR hs
+    exact ⟨h1, h2.symm⟩
   have hcompl : ∀ R s, 0 < R → s.re < 2 * c₀.re - 2 * j →
-      transverseDR s r f = (fun v => A s * g s ‖v‖) →
+      transverseDR s r f = (fun v =>
+        A s * ((‖v‖ : ℂ) ^ (2 * j) * ((‖v‖ : ℂ) ^ 2 + μ) ^ (-c s))) →
       IntegrableOn (transverseDR s r f) (Metric.ball 0 R)ᶜ ∧
         Gfull s - A s * (sphereArea r * J R s) = pieceIntegral r f (Metric.ball 0 R)ᶜ s := by
     intro R s hR hsre hs
-    have h₁ : 0 < (a : ℂ).re := by simp; omega
-    have h₂ : (a : ℂ).re < 2 * (c s).re := by
-      simp only [c, a, sub_re, div_re, natCast_re]
+    have hc : ((r + 2 * j : ℕ) : ℝ) < 2 * (c s).re := by
+      simp only [c, sub_re, div_re, natCast_re]
       push_cast
       norm_num
       linarith
-    have hI := integrableOn_radialC hμ h₁ h₂
-    have hV := radialIntegralC_eq hμ h₁ h₂
-    have hIci : IntegrableOn (fun t : ℝ => (t : ℂ) ^ ((r : ℂ) - 1) * g s t) (Ici R) :=
-      (hI.mono_set (Ici_subset_Ioi.mpr hR)).congr_fun
-        (fun t ht => (hkey s t (lt_of_lt_of_le hR ht)).symm) measurableSet_Ici
-    refine ⟨?_, ?_⟩
-    · rw [hs]; exact (integrableOn_compl_ball_fun_norm hr hIci).const_mul (A s)
-    · rw [pieceIntegral, hs, integral_const_mul, integral_compl_ball_fun_norm hr hR (g s)]
-      rw [← Ioo_union_Ici_eq_Ioi hR, setIntegral_union
-          (Set.disjoint_left.mpr fun t (ht : t ∈ Ioo 0 R) (ht' : t ∈ Ici R) =>
-          absurd (mem_Ici.mp ht') (not_le.mpr ht.2)) measurableSet_Ici
-        (hI.mono_set Ioo_subset_Ioi_self) (hI.mono_set (Ici_subset_Ioi.mpr hR))] at hV
-      have hci : ∫ t in Ici R, (t : ℂ) ^ ((r : ℂ) - 1) * g s t =
-          ∫ t in Ici R, (t : ℂ) ^ ((a : ℂ) - 1) * ((t : ℂ) ^ 2 + μ) ^ (-c s) :=
-        setIntegral_congr_fun measurableSet_Ici
-          (fun t ht => hkey s t (lt_of_lt_of_le hR ht))
-      rw [hci]
-      simp only [Gfull, J]
-      rw [← hV]
-      ring
+    obtain ⟨h1, h2⟩ := pieceIntegral_compl_ball_isotropic hr hμ j hR hc hs
+    refine ⟨h1, ?_⟩
+    rw [h2]
+    simp only [Gfull, J, a]
+    ring
   refine splitDR_of_pieces one_pos fun R hR => ?_
   have hR0 : 0 < R := lt_of_lt_of_le one_pos hR
   have hIRmer : MeromorphicOn (fun s => A s * (sphereArea r * J R s)) univ := fun s hs =>
