@@ -867,23 +867,89 @@ def cutReps : List (Fin Γ.g.nH) :=
   (List.finRange Γ.g.nH).filter fun h =>
     Canon.isCut Γ h && Γ.side (Γ.g.vtx h) && Γ.g.field h != .eikonal
 
+/-- **[GE.E14g'] Coordinate loop of a cut line:** the loop whose coordinate half-edge is on the
+line of `h` (either half), if it has a nonzero coefficient on the line and is not the eikonal-cut
+loop. -/
+def coordLoop (t : Term Γ) (h : Fin Γ.g.nH) : Option (Fin Γ.g.loops) :=
+  (List.finRange Γ.g.loops).find? fun j =>
+    t.route.loopCoeff h j != 0 && !eikCoord t.route j &&
+      (t.route.coord j == h || t.route.coord j == Γ.g.pair h)
+
+/-- **[GE.E14g''] One step of the solve-loop assignment** [GE.E14g] for the cut line `h`, with the
+loops `taken` reserved as coordinate loops of the cut lines. -/
+def solveStep (t : Term Γ) (taken : List (Fin Γ.g.loops)) (acc : List (Fin Γ.g.loops))
+    (h : Fin Γ.g.nH) : List (Fin Γ.g.loops) :=
+  match coordLoop t h with
+  | some j => if acc.contains j then acc else acc ++ [j]
+  | none =>
+    match (List.finRange Γ.g.loops).find? (fun j =>
+        t.route.loopCoeff h j != 0 && !acc.contains j && !taken.contains j &&
+          !eikCoord t.route j) with
+    | some j => acc ++ [j]
+    | none => acc
+
 /-- **[GE.E14g] Solve loops** (B25, project lead 2026-12-04: one routing per forward graph, so a
 cut line need not be a loop coordinate): for each cut line in turn, the loop whose minus component
-its `δ⁺` fixes. It is the loop whose coordinate is that line if there is one (so that the old rule,
+its `δ⁺` fixes. It is the line's coordinate loop [GE.E14g'] if there is one (so that the old rule,
 cut lines as coordinates, is kept where it applies), else the first loop with a nonzero coefficient
-on the line that is not taken yet and not the eikonal-cut loop. A cut line with no such loop adds
-nothing; the cut matrix [GE.E14h] is then singular and the value `0`. -/
+on the line that is not taken yet, is no cut line's coordinate loop, and is not the eikonal-cut
+loop. A cut line with no such loop adds nothing; the cut matrix [GE.E14h] is then singular and the
+value `0`. (Old: one pass, so a cut line that is not a coordinate could take a later cut line's
+coordinate loop, leaving that line without a solve loop and the cut matrix singular.) -/
 def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
-  (cutReps (Γ := Γ)).foldl (fun acc h =>
-    let ok : Fin Γ.g.loops → Bool := fun j =>
-      t.route.loopCoeff h j != 0 && !acc.contains j && !eikCoord t.route j
-    match (List.finRange Γ.g.loops).find? (fun j =>
-        ok j && (t.route.coord j == h || t.route.coord j == Γ.g.pair h)) with
-    | some j => acc ++ [j]
-    | none =>
-      match (List.finRange Γ.g.loops).find? ok with
-      | some j => acc ++ [j]
-      | none => acc) []
+  (cutReps (Γ := Γ)).foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) []
+
+/-- **[GE.E14g3]** A solve step appends at most one loop, not yet in the list. -/
+theorem solveStep_cases (t : Term Γ) (taken acc : List (Fin Γ.g.loops)) (h : Fin Γ.g.nH) :
+    solveStep t taken acc h = acc ∨ ∃ j, j ∉ acc ∧ solveStep t taken acc h = acc ++ [j] := by
+  unfold solveStep
+  split
+  · split
+    · exact Or.inl rfl
+    · rename_i j _ hj
+      exact Or.inr ⟨j, by simpa using hj, rfl⟩
+  · split
+    · rename_i j hj
+      refine Or.inr ⟨j, ?_, rfl⟩
+      have := List.find?_some hj
+      simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_eq_eq_not, Bool.not_true,
+        List.contains_eq_mem, decide_eq_false_iff_not] at this
+      exact this.1.1.2
+    · exact Or.inl rfl
+
+/-- **[GE.E14g4] The solve loops are distinct, at most one per cut line.** -/
+theorem solveLoops_nodup_length (t : Term Γ) :
+    (solveLoops t).Nodup ∧ (solveLoops t).length ≤ (cutReps (Γ := Γ)).length := by
+  unfold solveLoops
+  suffices H : ∀ (l : List (Fin Γ.g.nH)) (acc : List (Fin Γ.g.loops)), acc.Nodup →
+      (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).Nodup ∧
+        (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).length ≤
+          acc.length + l.length by
+    simpa using H _ [] List.nodup_nil
+  intro l
+  induction l with
+  | nil => intro acc h; simpa using h
+  | cons e es ih =>
+    intro acc hacc
+    rw [List.foldl_cons]
+    rcases solveStep_cases t ((cutReps (Γ := Γ)).filterMap (coordLoop t)) acc e with h | ⟨j, hj, h⟩
+    · rw [h]
+      have := ih acc hacc
+      exact ⟨this.1, by simp only [List.length_cons]; omega⟩
+    · rw [h]
+      have hnd : (acc ++ [j]).Nodup := by
+        rw [List.nodup_append]
+        refine ⟨hacc, List.nodup_singleton j, ?_⟩
+        intro a ha b hb
+        rw [List.mem_singleton] at hb
+        subst hb
+        rintro rfl
+        exact hj ha
+      have := ih _ hnd
+      refine ⟨this.1, ?_⟩
+      have h2 := this.2
+      simp only [List.length_cons, List.length_append, List.length_nil] at h2 ⊢
+      omega
 
 /-- **[GE.E8] Loop classes:** a loop whose minus component a cut `δ⁺` fixes [GE.E14g] ([LF.9]); a
 target-leg loop, one that runs through the target (a target half-edge depends on it; Lebesgue
