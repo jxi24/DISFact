@@ -73,7 +73,13 @@ with Dirac labels `(i, j)` and colour labels `(c, c')` is the quark correlator
 quark leaving `T` on the left of the cut. With `(2π)^{−4}` in the loop measure,
 `f_q(ξ) = ∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) Σ_c tr[(γ⁺/2) Φ_{·c, ·c}(k)]`, which equals
 `∫ dw⁻/(2π) e^{−iξP⁺w⁻} ⟨P| ψ̄(0, w⁻, 0_T) (γ⁺/2) ψ(0) |P⟩`, Collins's preliminary definition
-(Collins 2011, eq. (6.31); its `ψ` field is the quark taken out on the left of the cut). The Wilson
+(Collins 2011, eq. (6.31); its `ψ` field is the quark taken out on the left of the cut).
+For the antiquark pair `[(.antiquark f, true), (.quark f, false)]` (decision of the project lead,
+2026-12-04, Q-G8) the entry is the antiquark correlator
+`Φ̄_{ic, jc'}(k) = ∫ d⁴z e^{ik·z} ⟨P| ψ_{jc'}(0) ψ̄_{ic}(z) |P⟩`, with row `i` the Dirac index of the
+antiquark leaving `T` on the left of the cut. After `w = −z` this is Collins (6.33),
+`f_q̄(ξ) = ∫ dw⁻/(2π) e^{−iξP⁺w⁻} Tr[(γ⁺/2) ⟨P| ψ(w) ψ̄(0) |P⟩]`, with the same field order and
+Fourier sign. The two leg orders are independent data in `amp`. The Wilson
 line of the gauge-invariant definition (§7.5) comes from the explicit eikonal lines of the PDF
 graphs, not from `T`. -/
 structure TargetSubgraph (nf : ℕ) where

@@ -358,8 +358,27 @@ agrees (paper decision D13).
   - Recorded in the G.29 docstring; type unchanged. (G.29, G.36, GE.14)
 
 
-- **Q-G8 — antiquark PDF operator rule and the antiquark-left orientation of `T.amp` (pending,
-  Agent G with Agent H, 2026-12-04).** Needed by H's Born check H.B1 (`f_q + f_q̄`). In the
+- **Q-G8 — antiquark PDF operator rule and the antiquark-left orientation of `T.amp`. DECIDED
+  (project lead, 2026-12-04, PR #24): adopted, with the sign fixed by the tree-level check.**
+  1. G.29 docstring (type unchanged): for legs `[(.antiquark f, true), (.quark f, false)]`,
+     `T.amp_{ic,jc'}(k) = Φ̄_{ic,jc'}(k) = ∫ d⁴z e^{ik·z} ⟨P|ψ_{jc'}(0) ψ̄_{ic}(z)|P⟩`. After
+     `w = −z` this is Collins (6.33). The two leg orders are independent data in `T.amp`.
+  2. Operator rule: `s · (γ⁺/2)[hL, hR]` per operator pair (the transpose of the quark rule),
+     colour `δ`, `k⁺ = ξP⁺` on the antiquark leg.
+  3. `s` is fixed by `f⁽⁰⁾_{q̄/q̄} = δ(1 − ξ)`, not by hand; `s = −1` must not be hard-coded. The
+     lead expects `s = +1`, since 1 already uses Collins's `ψψ̄` order:
+     `Tr[(γ⁺/2) ψψ̄] = Σ_{ab} (γ⁺/2)_{ab} Φ̄_{ab}`. (The `−1` of `f_q(ξ) = −f_q̄(−ξ)` belongs to
+     writing `f_q̄` through the quark correlator.) G's check: for an antiquark of momentum `p`,
+     `Φ̄_{ab} ∝ v_b v̄_a`, and the spin sum `Σ v v̄ = p̸` gives `Σ_{ab} (γ⁺/2)_{ab} p̸_{ba} =
+     tr(γ⁺p̸)/2 = 2p⁺ > 0`. This is the same sign as the quark, `tr[(γ⁺/2) u ū] = 2p⁺`, so
+     `s = +1`. H.B1 confirms it on the DIS side.
+  Owners: G (the G.29 docstring paragraph, the `opFactor` case); H (H.B1 with an antiquark target).
+  *Done (graph-values agent, #24):* `antiquarkOpSign = 1` [GE.E13b] with the tree normalization
+  proved, not asserted: [GE.E13c] `quark_tree_norm` (`Σ (γ⁺/2)_{ba} p̸_{ab} = 2p⁺`), [GE.E13d]
+  `antiquark_tree_norm` (`s · Σ (γ⁺/2)_{ab} p̸_{ba} = 2p⁺`), [GE.E13e] `antiquarkOpSign_unique`
+  (any `s` with that normalization at one `p⁺ ≠ 0` equals `+1`). The DIS chain handles the
+  antiquark target orientation ([GE.E24] `openChain`, H's gap on #24).
+  Original proposal: Needed by H's Born check H.B1 (`f_q + f_q̄`). In the
   evaluator, `opFactor` [GE.E13a] gives `0` for `pdfOp (.antiquark f)`.
   - Collins: the antiquark operator is the charge conjugate of the quark one (Q7). Equivalently, at
     the level of the quark-operator correlator, `f_q̄(ξ) = −f_q(−ξ)`: the antiquark carries `−k`.
@@ -379,6 +398,86 @@ agrees (paper decision D13).
        then checks the DIS side against it with the same `T.amp`.
   - Lead decision needed only if G and H disagree, or if the convention in 1 is to go into the
     G.29 docstring (an approved definition). (GE.E13a, G.29, G.36, H.B1)
+
+- **Q-G9 — split of the hard loop's transverse integral when the blob legs carry `k_T ≠ 0` [GE.15,
+  G.34]. DECIDED (project lead, 2026-12-04, PR #24): option (b), `r = 2`, a split like
+  't Hooft–Veltman's.**
+  - The hard loop's transverse integral is `D.integral (2 − 2ε) 2`: the physical `l_T ∈ ℝ²` is the
+    parallel variable `v`, and `ρ` is the magnitude in the `−2ε` extra dimensions.
+  - **Sign settled (project lead, 2026-12-04, #24/#26):** the coefficient is `l_ε²/(d − 4) =
+    −ρ²/(d − 4)` (metric `+,−,−,−`). The `ρ²` in the relayed text below was a slip. G's
+    `HardSplit` feeds `l_reg² = −ρ²` (27c0306).
+  - Agent N (#23): CDR over the extra dimensions only, `l̸_ε M l̸_ε ↦ (ρ²/(d − 4)) (γ^a M γ_a −
+    n̸Mn̸̄ − n̸̄Mn̸ + ê̸₁Mê̸₁ + ê̸₂Mê̸₂)`, with odd powers vanishing. N adds the exactness lemma, and
+    checks that at `k_T = 0` averaging the physical `l_T` as well gives back the `(d − 2)` CDR
+    (same scheme as G.37/G.38, Q-G6 (a)).
+  - G: show, by a lemma or a docstring argument, that the `ρ²` coefficient integrated with the
+    `−2ε`-dimensional radial measure gives a factor `∝ ε`, so `1/(d − 4) = −1/(2ε)` leaves a
+    finite product and the poles of the `r = 0` evaluation. Record the B3 audit (no summand of the
+    hard loop is scaleless at fixed `l^±`) where the integration step calls
+    `D.integral (2 − 2ε) 2`.
+  Original question: GE.15 takes the hard loop's `l_T` by `D`, and N's CDR
+  ([N.U11]) averages `l̸_T … l̸_T` over the full `d − 2 = 2 − 2ε` transverse space. That is the
+  `r = 0` case of [H1.d2], and it is exact only if the hard loop's integrand depends on `l_T` through
+  `l_T²` alone. That holds for partonic targets (`k_T = 0`, G.37/G.38). In G.34 the target legs are
+  4-dimensional Lebesgue integrals with `k_T ≠ 0`: e.g. the vertex correction has lines `l` and
+  `l + k`, so it depends on `l_T · k_T` and is not isotropic about any centre. Options:
+  - **(a) `r = 1`** (blueprint "Split the space": `V` = span of the external transverse momenta). Write
+    `l_T = v ê + l_⊥` with `ê = k_T/|k_T|` and `v ∈ ℝ`, take `D.integral (2 − 2ε) 1`, and do the CDR
+    over `l_⊥` in `d − 3` dimensions:
+    `l̸_⊥ M l̸_⊥ ↦ (l_⊥²/(d − 3)) (γ^a M γ_a − n̸ M n̸̄ − n̸̄ M n̸ + ê̸ M ê̸)`.
+    This needs a variant of `cdrTerm` with one extra fixed transverse vector (Agent N). At one loop
+    there is one blob loop, so `r ≤ 1`; for `k_T = 0` it is the `r = 0` case.
+  - **(b) `r = 2`**: `v ∈ ℝ²` is the whole physical `l_T`, and `ρ` is the magnitude in the `−2ε`
+    extra dimensions. The CDR then runs over the extra dimensions only (`l̸_ε … l̸_ε`, normalization
+    `1/(d − 4)`). This is the 't Hooft–Veltman split of the transverse space. It is uniform in the
+    blob, but the `1/(d − 4)` normalization needs care (the `ρ²` coefficient is integrated against a
+    `Γ(−ε)`-type measure).
+  - **(c)** Keep `r = 0` and evaluate G.34 only where the hard part sees `k_T = 0`, i.e. after the
+    approximator. That changes what G.34 means, so it is not acceptable without a decision.
+  - **G's recommendation: (a).** It is the minimal `r` for one blob loop, and it reduces to the
+    existing pipeline at `k_T = 0`. The chain layer GE.E20– is written for any split: it takes the
+    4-dimensional part of the hard loop's `l_T` as a vector and puts the regulated part in N's `lT`
+    atom. (GE.15, G.34, [H1.d2], N.U11)
+
+- **Q-I6 — routing of `q`. DECIDED (project lead, 2026-12-04, PR #24); AMENDED (project lead,
+  2026-12-04, #24 and #11); owner: the graph-values agent.** *Amendment:* the canonical routing
+  [GE.7c'] searches for `q`'s path only through lines that touch no vertex of any region's `A(R)`
+  (old: through all lines). That gives one routing for all regions, so `Γ` and every `C_RΓ` share
+  one set of loop variables. To prove: some photon–photon path avoids `⋃_R A(R)` for every graph
+  in `disGraphs th.nf k`, `k ≤ 2`, then `QAvoids (A R)` for every region. If some one-loop graph has
+  no such path, stop and report before falling back to the per-region routing [GE.7p'].
+  *Original decision:* G proves the
+  general routing lemma: `QAvoids (A R)` for every region `R` of every graph in
+  `disGraphs th.nf k`, `k ≤ 2`, for G's canonical routing (by `decide` over the finite one-loop
+  list, if practical). Due before Agent I attempts P4.d1.2. Until then, I uses [RG.11.7]
+  `vertexMom_momProj_attach` under the `QAvoids` hypothesis. (The question itself is on #11,
+  `agent-i-approx`.)
+  - **Finding (G, 2026-12-04): as stated, the lemma is false for the current canonical routing.**
+    [GE.25d] `canonicalRouting_vertexCorrLeft_not_qAvoids`, proved by `decide`: a labelling of the
+    left vertex correction, in `disGraphs nf 2` ([GE.25b]) with region `{target}` ([GE.25c]),
+    whose canonical routing puts `q` on a half-edge at the target.
+    - The cause: the `q` path [GE.7c'] is a breadth-first search through *all* lines, and each
+      sweep visits half-edges in index order. So whether `q` passes the target depends on the
+      labelling, and `disGraphs` contains every labelling.
+    - Proposed fix (G's own definition [GE.7c'], no approved statement changes): search for `q`'s
+      path only through lines with no end at a vertex of any region's `A`. Then the lemma reduces
+      to a combinatorial fact: **some photon–photon path avoids `⋃_R A(R)`**. Each `H(R)` is
+      connected and contains both photon vertices, but the intersection over all regions need not
+      be connected, so this is not automatic.
+    - G is working on that fact. Until it is proved, Agent I keeps the `QAvoids` hypothesis
+      ([RG.11.7]).
+    - **Per-region alternative, proved (G, 2026-12-04).** [GE.7p'] `canonicalRoutingAvoiding Γ S`
+      searches `q`'s path only through lines with no end in `S`. [GE.7s]
+      `canonicalRoutingAvoiding_qAvoids` (all graphs, all `k`, no `sorry`): whenever it exists, it
+      satisfies `QAvoids S`. `Term.route` is per term, so a region term for `R` can carry
+      `canonicalRoutingAvoiding Γ (A R)`, and [RG.11.7] then applies with no hypothesis.
+      - What remains is existence (`isSome`). It is the GE.7q argument with the `q` search
+        restricted to `H(R)`, which is connected and contains both photon vertices ([RG.5]).
+      - Example: [GE.25e] on the counterexample graph.
+      - **Needs the lead's decision:** the decision text says "for G's canonical routing". The
+        per-region routing changes which routing region terms use, though not any approved
+        statement.
 
 ## Joint non-vacuity (project lead, 2026-12-03)
 
