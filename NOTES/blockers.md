@@ -147,11 +147,26 @@ Owner: one new agent (the earlier agents are retired; assigned when the new agen
   Route: transverse closed form at every `v` off a `v`-independent pole set (exponents tracked
   through the product expansion), entire ball piece, and on a left half-plane Fubini over
   `ℝʳ × Δ_n`, the shift `v = u − P(x)` and polar coordinates for homogeneous numerators.
-- Open: the P0a.4g hypotheses for the hard loop (Lebesgue agreement at `s = r + m` for
-  `2 Re Σb − Re a − K > r + m`, `Re a ≥ 0`), as P0a.4t did for the tadpole. All pieces are explicit:
-  the ball piece is `prefactor · I_R` (`I_R` entire, P0.H4), the outer piece is
-  `prefactor · (hardLoopFull − I_R)` on the left half-plane (P0.H9); what remains is analyticity at
-  `r + m` and integrability of the lift to `ℝʳ × ℝᵐ`.
+- Done (2026-12-05, PR #28), P0a.4h `hardLoop_eq_lebesgue` (`DimReg/SplitHardLoopLebesgue.lean`):
+  P0a.4g applies to the hard loop. For `μᵢ ∈ lowerSlit`, `Re bᵢ > 0`, `Re a ≥ 0` and
+  `2 Re Σb − Re a − K > r + m`, the regulated value in dimension `r + m` is the Lebesgue integral
+  over `ℝʳ × ℝᵐ`. Ball piece `prefactor · I₁` (P0.H4), outer piece `prefactor · (hardLoopFull − I₁)`
+  on `Re s < 2 Re Σb − Re a − K` (P0.H9), both holomorphic at `r + m` (all Gamma arguments have
+  positive real part there, `1/Γ` entire); the lift is bounded by `C (1 + ‖x‖)^{K + Re a − 2 Re Σb}`
+  (P0.Hl1–Hl2).
+- Note (2026-12-05): **can an R.15 hard loop have a line with mass exactly 0 at fixed `l^±`?** Not
+  at finite `i0 = η`, which is where `hardValue` [GE.E29d] is defined (the `η → 0⁺` limit is taken
+  last, GE.15). At fixed `l^±` a line with momentum `k = l + rᵢ` has denominator
+  `2k⁺k⁻ − |l_T + r_{iT}|² − ρ² + iη = −(‖v + pᵢ‖² + ρ² + μᵢ)` with `μᵢ = −2k⁺k⁻ − iη`, so
+  `Im μᵢ = −η < 0` and `μᵢ ∈ lowerSlit`. After the `l⁻` residue at line `j`, line `i` gives
+  `(xᵢ − 1)(‖v + pᵢ‖² + ρ² + μᵢ)` with `xᵢ = (l + rᵢ)⁺/(l + r_j)⁺`, and again
+  `Im μᵢ = η(1 − xᵢ)/(xᵢ − 1) = −η`. A mass exactly `0` occurs only at `η = 0`, on the null lines
+  `k⁺ = 0` or `k⁻ = 0` (measure zero in `l^±`); at `η = 0` the masses with `k⁺k⁻ > 0` are negative
+  reals, also outside `lowerSlit`. So P0.H covers every hard-loop summand at `η > 0`, and the zero
+  mass is part of the `η → 0⁺` limit, not of the `r = 2` continuation. Two cases are outside
+  P0.H's form at any `η` (checked on paper only, not against `termEvalDAt`): a line with `xᵢ = 1`
+  (equal plus momenta, `rᵢ⁺ = r_j⁺`) has a denominator linear in `v`, and the factor
+  `(xᵢ − 1)^{−bᵢ}` must be pulled out (harmless for integer `bᵢ`). Not needed now; no proof work.
 
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 

@@ -25,6 +25,7 @@ import DISFact.DimReg.SplitIsotropic
 import DISFact.DimReg.SplitLebesgue
 import DISFact.DimReg.SplitTranslated
 import DISFact.DimReg.SplitHardLoop
+import DISFact.DimReg.SplitHardLoopLebesgue
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
 import DISFact.Graphs.LightFront
