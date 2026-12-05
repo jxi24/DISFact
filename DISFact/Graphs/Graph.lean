@@ -40,6 +40,14 @@ inductive StructFn where
 
 instance : Fintype StructFn := ⟨{.F1, .F2}, fun x => by cases x <;> simp⟩
 
+/-- **[G.3a] Kinematic weight of a structure function in the factorization formula** (decision
+of the project lead, 2026-12-04, B26): `F₁(x) = Σ_a C₁ₐ ⊗ fₐ` and `F₂(x) = x Σ_a C₂ₐ ⊗ fₐ`, with
+`⊗` the convolution [R.8] `conv`. The `F2` slot is the physical `F₂`, which is `x Σ e² (f_q + f_q̄)`
+at tree level, so the factorized sum carries a factor `x` for `F2` only. -/
+def StructFn.weight : StructFn → ℝ → ℝ
+  | .F1, _ => 1
+  | .F2, x => x
+
 /-- **[G.4] Field species at a half-edge**, seen from its vertex. `eikonal` is a Wilson-line
 (eikonal) propagator segment. -/
 inductive FieldKind (nf : ℕ) where
@@ -59,6 +67,13 @@ def FieldKind.dual {nf : ℕ} : FieldKind nf → FieldKind nf
   | .ghost => .antighost
   | .antighost => .ghost
   | .eikonal => .eikonal
+
+/-- **[G.5a] The parton as a field species** (the species of the right operator's parton half-edge
+of `pdfOp a`, decision B22 (a)). -/
+def Parton.toField {nf : ℕ} : Parton nf → FieldKind nf
+  | .quark f => .quark f
+  | .antiquark f => .antiquark f
+  | .gluon => .gluon
 
 /-- **[G.6] Vertex kinds.**
 * `qqg f`, `ggg`, `gggg`, `ghost`: QCD vertices (quark–gluon, three- and four-gluon, ghost–gluon);
@@ -197,13 +212,19 @@ def loops : ℕ := G.nH / 2 + 1 - G.nV
 /-- **[G.16] Local well-formedness:** no external legs; propagators join dual species and never
 join the target to itself; each vertex has the half-edges its kind requires; counterterm orders
 are `≥ 1`; the graph is connected. There is no parity condition on the power of `g_s` (decision
-Q-D6, 2026-12-02: graphs are indexed by powers of `g_s`, and odd powers occur). -/
+Q-D6, 2026-12-02: graphs are indexed by powers of `g_s`, and odd powers occur).
+**PDF operator vertices** (decision B22 (a), project lead 2026-12-04): `pdfOp a` has the
+signature `{a, eik}` [G.7] or its mirror `{a.dual, eik}`; [G.21] fixes which one sits on which
+side of the cut (`a.dual` on the left, `a` on the right). (Old: only `{a, eik}`, so both operator
+vertices emitted the parton and fermion flow broke on one side.) -/
 structure WellFormed : Prop where
   no_external : ∀ h, G.pair h ≠ h
   dual : ∀ h, G.field (G.pair h) = (G.field h).dual
   no_target_selfloop : ∀ h, G.kind (G.vtx h) = .target → G.kind (G.vtx (G.pair h)) ≠ .target
   signature : ∀ v, ∀ sig, (G.kind v).signature = some sig →
-    ((G.halfEdgesAt v).val.map G.field) = sig
+    ((G.halfEdgesAt v).val.map G.field) = sig ∨
+      ∃ a, G.kind v = .pdfOp a ∧
+        ((G.halfEdgesAt v).val.map G.field) = {a.toField.dual, .eikonal}
   ct_pos : ∀ v j, (G.kind v).ctOrder = some j → 1 ≤ j
   connected : G.Connected
 
@@ -250,10 +271,15 @@ variable {nf : ℕ} (G : FGraph nf)
 theorem WellFormed.card_halfEdgesAt_le {G : FGraph nf} (hG : G.WellFormed) (v : Fin G.nV)
     (hv : G.kind v ≠ .target) : (G.halfEdgesAt v).card ≤ 4 := by
   obtain ⟨sig, hsig, hcard⟩ := (G.kind v).signature_card_le hv
-  have := congrArg Multiset.card (hG.signature v sig hsig)
-  simp only [Multiset.card_map] at this
-  rw [Finset.card_def, this]
-  exact hcard
+  rcases hG.signature v sig hsig with h | ⟨a, -, h⟩
+  · have := congrArg Multiset.card h
+    simp only [Multiset.card_map] at this
+    rw [Finset.card_def, this]
+    exact hcard
+  · have := congrArg Multiset.card h
+    simp only [Multiset.card_map] at this
+    rw [Finset.card_def, this]
+    simp
 
 /-- **[G.16d]** A well-formed graph has at most eight half-edges per vertex: non-target vertices
 have at most four, and the target's half-edges are paired injectively with non-target ones. -/

@@ -70,12 +70,8 @@ theorem radialDimReg_masslessC {n : ℕ} (c : ℂ) {μ : Fin (n + 1) → ℂ} {b
 
 /-- **[P0.FP.E16a]** The regulated value is in meromorphic normal form in `s`. -/
 theorem meromorphicNFOn_radialDimReg (r : ℕ) (f : DRIntegrand r) :
-    MeromorphicNFOn (fun s => radialDimReg.integral s r f) univ := by
-  change MeromorphicNFOn (merContinuation (splitIntegral · r f) (splitConvergence r f)) univ
-  unfold merContinuation
-  split_ifs with h
-  · exact meromorphicNFOn_toMeromorphicNFOn _ _
-  · exact fun z _ => (analyticAt_const (v := (0 : ℂ))).meromorphicNFAt
+    MeromorphicNFOn (fun s => radialDimReg.integral s r f) univ :=
+  meromorphicNFOn_splitDR r f
 
 /-- **[P0.FP.E16b]** A function in meromorphic normal form that agrees off a discrete set with a
 function analytic at `s` agrees with it at `s`. -/

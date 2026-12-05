@@ -1,4 +1,4 @@
-import DISFact.DimReg.WilsonAxioms
+import DISFact.DimReg.SplitDR
 
 /-!
 # Chapter 2 — Dimensional regularization: one-loop master integrals (sanity tests)
@@ -10,24 +10,6 @@ functional `radialDimReg`.
 namespace DISFact.DR
 
 open Complex Filter
-
-/-- **[P0.M0a]** The total volume of `ℝ⁰` is `1`. -/
-theorem volume_real_univ_fin_zero :
-    (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 0))).real Set.univ =
-      1 := by
-  rw [volume_euclideanSpace_eq_dirac]; simp
-
-/-- **[P0.M0b]** `sphereArea` is entire (`2π^{s/2} · (1/Γ(s/2))`). -/
-theorem analyticAt_sphereArea (s : ℂ) : AnalyticAt ℂ sphereArea s := by
-  have e : sphereArea = fun s : ℂ => 2 * (Real.pi : ℂ) ^ (s / 2) * (Gamma (s / 2))⁻¹ := by
-    funext s; simp [sphereArea, div_eq_mul_inv]
-  rw [e]
-  have h1 : AnalyticAt ℂ (fun s : ℂ => (Real.pi : ℂ) ^ (s / 2)) s :=
-    analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr Real.pi_pos)
-  have hd : Differentiable ℂ (fun s : ℂ => (Gamma (s / 2))⁻¹) :=
-    differentiable_one_div_Gamma.comp (f := fun s : ℂ => s / 2) (by fun_prop)
-  have h2 : AnalyticAt ℂ (fun s : ℂ => (Gamma (s / 2))⁻¹) s := hd.analyticAt s
-  exact (analyticAt_const.mul h1).mul h2
 
 /-- **[P0.M0c]** Off a discrete set of `s`, neither `Γ(s/2)` nor `Γ(b − s/2)` is at a pole. -/
 theorem gamma_ne_zero_codiscrete (b : ℂ) :
@@ -74,7 +56,6 @@ theorem tadpole (b : ℂ) {M : ℝ} (hM : 0 < M) :
     (fun s => radialDimReg.integral s 0 (propagatorIntegrand 0 0 M b)) =ᶠ[codiscrete ℂ]
       fun s => (Real.pi : ℂ) ^ (s / 2) * Gamma (b - s / 2) / Gamma b * (M : ℂ) ^ (s - 2 * b) := by
   set f := propagatorIntegrand 0 0 M b
-  have hfv : ∀ v, f v = f 0 := fun v => by rw [Subsingleton.elim v 0]
   set R := radialDR (propagatorAdmissible 0 b hM) 1
   have hrad : ∀ s, radialDRAny (f 0) s = R s := by
     intro s
@@ -83,36 +64,14 @@ theorem tadpole (b : ℂ) {M : ℝ} (hM : 0 < M) :
       simp only [f, propagatorIntegrand, propagatorRadial, add_zero, norm_zero, cpow_zero, one_mul]
       push_cast; ring_nf
     rw [radialDRAny_eq ((propagatorAdmissible 0 b hM).congr heq), radialDR_congr _ _ one_pos]
-  set g : ℂ → ℂ := fun s => sphereArea s * R s
-  have hconst : ∀ s, (fun v => sphereArea (s - ((0 : ℕ) : ℂ)) *
-      radialDRAny (f v) (s - ((0 : ℕ) : ℂ))) = fun _ => g s := fun s => by
-    funext v; rw [hfv v, Nat.cast_zero, sub_zero, hrad]
-  have hsplit : (fun s => splitIntegral s 0 f) = g := by
-    funext s
-    rw [splitIntegral, hconst s, MeasureTheory.integral_const, volume_real_univ_fin_zero,
-      one_smul]
-  have hU : splitConvergence 0 f = Set.univ := by
-    have : {s : ℂ | MeasureTheory.Integrable fun v => sphereArea (s - ((0 : ℕ) : ℂ)) *
-        radialDRAny (f v) (s - ((0 : ℕ) : ℂ))} = Set.univ := by
-      ext s
-      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
-      rw [hconst s]
-      exact MeasureTheory.integrable_const _
-    rw [splitConvergence, this, interior_univ]
-  have hmer : MeromorphicOn g Set.univ := fun s _ =>
-    (analyticAt_sphereArea s).meromorphicAt.mul (meromorphicOn_radialDR _ one_pos s trivial)
-  show (fun s => merContinuation (fun s => splitIntegral s 0 f) (splitConvergence 0 f) s)
-    =ᶠ[codiscrete ℂ] _
-  rw [hsplit, hU]
-  filter_upwards [merContinuation_eventuallyEq hmer isOpen_univ Set.univ_nonempty,
-    gamma_ne_zero_codiscrete b] with s hs hp
+  filter_upwards [(splitDR_zero_pieces f).2, gamma_ne_zero_codiscrete b] with s hs hp
   obtain ⟨h₁, h₂⟩ := hp
   have hs₁ : ∀ n : ℕ, (s + 0) / 2 ≠ -n := fun n hn =>
     h₁ ((Complex.Gamma_eq_zero_iff _).mpr ⟨n, by rw [← hn, add_zero]⟩)
   have hs₂ : ∀ n : ℕ, b - (s + 0) / 2 ≠ -n := fun n hn =>
     h₂ ((Complex.Gamma_eq_zero_iff _).mpr ⟨n, by rw [← hn, add_zero]⟩)
-  rw [hs]
-  simp only [g, R]
+  rw [show radialDimReg.integral s 0 f = splitDR 0 f s from rfl, hs, hrad]
+  simp only [R]
   rw [radialDR_propagator 0 b hM one_pos hs₁ hs₂, add_zero]
   simp only [sphereArea, propagatorClosedForm]
   have hG := mul_inv_cancel₀ h₁
@@ -148,13 +107,8 @@ theorem masslessTadpole (b : ℂ) :
       ring_nf
     rw [radialDRAny_eq ((scalelessAdmissible (-2 * b)).congr heq), radialDR_congr _ _ one_pos,
       radialDR_scaleless]
-  have hsplit : (fun s => splitIntegral s 0 f) = fun _ => 0 := by
-    funext s; simp [splitIntegral, hrad]
-  show (fun s => merContinuation (fun s => splitIntegral s 0 f) (splitConvergence 0 f) s)
-    =ᶠ[codiscrete ℂ] _
-  rw [hsplit]
-  exact merContinuation_zero _
-
+  filter_upwards [(splitDR_zero_pieces f).2] with s hs
+  rw [show radialDimReg.integral s 0 f = splitDR 0 f s from rfl, hs, hrad, mul_zero]
 
 /-! ### Euclidean master formulas (Peskin–Schroeder (A.44)–(A.47) after Wick rotation (A.43))
 
@@ -166,37 +120,8 @@ the square [P0.M8]) the regulated integral is the radial continuation times the 
 the regulated value is `Ω_s · [radial continuation of f(0, ·)](s)` off a discrete set. -/
 theorem radialDimReg_zero (f : DRIntegrand 0) :
     (fun s => radialDimReg.integral s 0 f) =ᶠ[codiscrete ℂ]
-      fun s => sphereArea s * radialDRAny (f 0) s := by
-  have hfv : ∀ v, f v = f 0 := fun v => by rw [Subsingleton.elim v 0]
-  set g : ℂ → ℂ := fun s => sphereArea s * radialDRAny (f 0) s
-  have hconst : ∀ s, (fun v => sphereArea (s - ((0 : ℕ) : ℂ)) *
-      radialDRAny (f v) (s - ((0 : ℕ) : ℂ))) = fun _ => g s := fun s => by
-    funext v; rw [hfv v, Nat.cast_zero, sub_zero]
-  have hsplit : (fun s => splitIntegral s 0 f) = g := by
-    funext s
-    rw [splitIntegral, hconst s, MeasureTheory.integral_const, volume_real_univ_fin_zero,
-      one_smul]
-  have hU : splitConvergence 0 f = Set.univ := by
-    have : {s : ℂ | MeasureTheory.Integrable fun v => sphereArea (s - ((0 : ℕ) : ℂ)) *
-        radialDRAny (f v) (s - ((0 : ℕ) : ℂ))} = Set.univ := by
-      ext s
-      simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
-      rw [hconst s]
-      exact MeasureTheory.integrable_const _
-    rw [splitConvergence, this, interior_univ]
-  have hR : MeromorphicOn (radialDRAny (f 0)) Set.univ := by
-    by_cases h : Nonempty (RadialAdmissible (f 0))
-    · have e : radialDRAny (f 0) = radialDR h.some 1 := funext (radialDRAny_eq h.some)
-      rw [e]; exact meromorphicOn_radialDR _ one_pos
-    · have e : radialDRAny (f 0) = fun _ => 0 := by
-        funext s; unfold radialDRAny; rw [dif_neg h]
-      rw [e]; exact fun z _ => MeromorphicAt.const 0 z
-  have hmer : MeromorphicOn g Set.univ := fun s _ =>
-    (analyticAt_sphereArea s).meromorphicAt.mul (hR s trivial)
-  change (fun s => merContinuation (fun s => splitIntegral s 0 f) (splitConvergence 0 f) s)
-    =ᶠ[codiscrete ℂ] _
-  rw [hsplit, hU]
-  exact merContinuation_eventuallyEq hmer isOpen_univ Set.univ_nonempty
+      fun s => sphereArea s * radialDRAny (f 0) s :=
+  (splitDR_zero_pieces f).2
 
 /-- **[P0.M0d]** Off a discrete set of `s`, neither `Γ((s+a)/2)` nor `Γ(n − (s+a)/2)` is at a
 pole. -/

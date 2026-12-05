@@ -39,14 +39,7 @@ dim-reg region terms. All-order formulation of H4/H5 → D. Soper (Q10).
 integrand-level UV subtractions need one compensator per divergent subgraph, organized by the
 forest structure of nested and overlapping divergences. Not needed for P5.1.
 
-## B2 — main theorem at μ ≤ 0 — RESOLVED (Q16: `0 < μr`, `0 < μf` added)
-
-*Affects:* `dis_factorization` [P5].
-
-The blueprint sketch quantifies over all `μ : ℝ`. For μ ≤ 0, `log μ` and `μ^{2ε}` are Lean junk values.
-The ε → 0 limits in `F` and `pdf` (`limUnder`) need not exist, so both sides are arbitrary junk and the
-statement is probably unprovable. A hypothesis `0 < μ` would fix this. It changes the approved shape,
-so it needs approval → Q16.
+## B2 — main theorem at μ ≤ 0 — RESOLVED (Q16: `0 < μr`, `0 < μf` added) (archived: NOTES/archive/blockers-decided.md)
 
 ## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; full repair now, on the critical path (2026-12-04)
 
@@ -99,6 +92,82 @@ P0b is false for `r ≥ 1` until the repair. Scope:
 3. Then B11 work item 3 (P0a.4 and the `r = 2` moment identities) on the repaired definition.
 Owner: one new agent (the earlier agents are retired; assigned when the new agents start).
 
+**Repair status (2026-12-04, branch `agent-dr-b3`, PR #28).** The definition is repaired
+(single-ball form, confirmed by the lead, `design-dimreg.md` §4). What is proved and what is open:
+- Proved: linearity at every `r` on integrands with a stable radius (`SplitGood`, P0.S12–S14).
+  P0b `linear` is reduced to "every generator has a stable radius and radially admissible profiles"
+  (`radialDimReg_linear_of_generators`).
+- Proved at `r ≥ 1` (P0.I3–I5): every isotropic integrand of the form
+  `A(s) ‖v‖^{2j}(‖v‖² + μ)^{(s−r)/2−c₀}` after the transverse continuation. This covers the
+  untranslated complex-mass tadpole and its `‖v‖²` and `k_⊥²` moments, and gives the `r = 2` moment
+  identities for N.E5.
+- **Open, P0b generators at `r ≥ 1`:** translated generators (`p ≠ 0`), products of several
+  propagators with different `p_i`, Gaussians, and massless (scaleless-in-`k_⊥`) factors. For these
+  the transverse continuation is not a single isotropic power. One needs, for each, IR continuation
+  of the ball integral from a right half-plane (local power expansions around each singular point
+  `−p_i`) and UV continuation from a left half-plane (expansion at `|v| → ∞`). This is the §4 local
+  analysis around each singular point, and it is real work: no closed form is available.
+- **Open, P0a.4 `radialDimReg_eq_lebesgue`.** It quantifies over every admissible `f` at every `r`.
+  So it needs (i) P0b-level control of every generator, because an integrable `f` can be a sum of
+  non-integrable generators whose divergences cancel, and its value is then only known through
+  linearity; (ii) analyticity of the split value at the integer point `s₀ = r + m`. For (ii), the
+  ball (and complement) integrals must converge on a connected open set that joins `s₀` to the IR
+  (UV) half-plane, so that the identity theorem applies. Integrability at `s₀` alone does not give
+  this without uniform bounds on the transverse continuation in `v`. The statement is not believed
+  false. If some admissible `f` had no stable radius, though, its value would be the junk `0` and
+  P0a.4 would fail for it. So P0a.4 stands or falls with the P0b generator analysis. Still `sorry`.
+  The `r = 0` case is closer (`radialDR_eq_radialIntegral` plus analyticity at `s₀`), but is not done.
+
+**Decision (project lead, 2026-12-04, PR #28): the good-class route.** No definition change.
+- Agreement with Lebesgue is proved as a **new lemma** for integrands that have a stable radius
+  (`radialDimReg_eq_lebesgue_of_good`). P0a.4 and P0b keep their statements and stay TODO.
+- Stable radii are proved for the integrand families on the one-loop R.15 path at `r = 2`: the
+  hard-loop transverse integrands at fixed `l^±` (complex masses, translated by the external
+  transverse momenta), and the (iii′) bump and asymptote terms of `DimReg/UVSubtraction.lean` (#22).
+- Full P0b (every generator family) is deferred until after P5.1.
+- Also confirmed: in the `r = 2` moment identities `T` is the full transverse moment `⟨l_T²⟩` in
+  `d − 2` dimensions, measured at `r = 0`, with Minkowski squares (N.E5c).
+
+**Good-class progress (2026-12-04, PR #28).**
+- Done:
+  - P0a.4g `radialDimReg_eq_lebesgue_of_good` (`DimReg/SplitLebesgue.lean`);
+  - its first instance, P0a.4t: the complex-mass tadpole at `r ≥ 1` for `2 Re b > r + m`;
+  - P0.T: a single complex-mass propagator translated by `p` at `r ≥ 1` has stable radius 1, and its
+    value is the tadpole, independent of `p` (`DimReg/SplitTranslated.lean`);
+  - P0.U: the option (iii′) terms at `r ≥ 1` (constant, asymptote, bump) are good, with value
+    `A·T₁ − C·(M²/π)·T₂` (`DimReg/SplitUVTerms.lean`).
+- Done (2026-12-05, PR #28), P0.H (`DimReg/SplitHardLoop.lean`): the general hard loop at `r ≥ 1`.
+  `∏ₗ ⟨eₗ, v⟩ · ρ^a ∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` with `μᵢ ∈ lowerSlit`, `Re bᵢ > 0`, any `pᵢ`,
+  any `a` and any product of linear forms has stable radius 1 and is good (`splitDR_hardLoop`,
+  `splitGood_hardLoop`). Products of linear forms span the polynomials in `v`, and `a = 0, 2` gives
+  `w₀ + l_ε² w₁`, so by linearity (P0.S12c) every such product with masses in `lowerSlit` and a
+  polynomial numerator is good. Not covered: a mass exactly `0` (massless line, `μ ∉ lowerSlit`).
+  Value: `prefactor(s) · Σ_S σ_S Γ((r+|S|)/2) Γ(c − (r+|S|)/2)/(2Γ(c)) · J_S(s)`, with sphere moments
+  `σ_S` (left uncomputed) and entire simplex integrals `J_S` over `M(x)^{(r+|S|)/2−c}`.
+  Route: transverse closed form at every `v` off a `v`-independent pole set (exponents tracked
+  through the product expansion), entire ball piece, and on a left half-plane Fubini over
+  `ℝʳ × Δ_n`, the shift `v = u − P(x)` and polar coordinates for homogeneous numerators.
+- Done (2026-12-05, PR #28), P0a.4h `hardLoop_eq_lebesgue` (`DimReg/SplitHardLoopLebesgue.lean`):
+  P0a.4g applies to the hard loop. For `μᵢ ∈ lowerSlit`, `Re bᵢ > 0`, `Re a ≥ 0` and
+  `2 Re Σb − Re a − K > r + m`, the regulated value in dimension `r + m` is the Lebesgue integral
+  over `ℝʳ × ℝᵐ`. Ball piece `prefactor · I₁` (P0.H4), outer piece `prefactor · (hardLoopFull − I₁)`
+  on `Re s < 2 Re Σb − Re a − K` (P0.H9), both holomorphic at `r + m` (all Gamma arguments have
+  positive real part there, `1/Γ` entire); the lift is bounded by `C (1 + ‖x‖)^{K + Re a − 2 Re Σb}`
+  (P0.Hl1–Hl2).
+- Note (2026-12-05): **can an R.15 hard loop have a line with mass exactly 0 at fixed `l^±`?** Not
+  at finite `i0 = η`, which is where `hardValue` [GE.E29d] is defined (the `η → 0⁺` limit is taken
+  last, GE.15). At fixed `l^±` a line with momentum `k = l + rᵢ` has denominator
+  `2k⁺k⁻ − |l_T + r_{iT}|² − ρ² + iη = −(‖v + pᵢ‖² + ρ² + μᵢ)` with `μᵢ = −2k⁺k⁻ − iη`, so
+  `Im μᵢ = −η < 0` and `μᵢ ∈ lowerSlit`. After the `l⁻` residue at line `j`, line `i` gives
+  `(xᵢ − 1)(‖v + pᵢ‖² + ρ² + μᵢ)` with `xᵢ = (l + rᵢ)⁺/(l + r_j)⁺`, and again
+  `Im μᵢ = η(1 − xᵢ)/(xᵢ − 1) = −η`. A mass exactly `0` occurs only at `η = 0`, on the null lines
+  `k⁺ = 0` or `k⁻ = 0` (measure zero in `l^±`); at `η = 0` the masses with `k⁺k⁻ > 0` are negative
+  reals, also outside `lowerSlit`. So P0.H covers every hard-loop summand at `η > 0`, and the zero
+  mass is part of the `η → 0⁺` limit, not of the `r = 2` continuation. Two cases are outside
+  P0.H's form at any `η` (checked on paper only, not against `termEvalDAt`): a line with `xᵢ = 1`
+  (equal plus momenta, `rᵢ⁺ = r_j⁺`) has a denominator linear in `v`, and the factor
+  `(xᵢ − 1)^{−bᵢ}` must be pulled out (harmless for integer `bᵢ`). Not needed now; no proof work.
+
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
@@ -139,108 +208,13 @@ Since 2026-12-02, H4 and H5 are stated for `k ≤ 2` only, with orders counted i
 are weaker than needed, not false. P5.1 (`dis_factorization_oneLoop`) is the current target. P5.F
 and P5 wait on the all-order H4/H5 (Q10, Q14) and the K-gluon route (B5, Q18).
 
-## B7 — region posets at one loop are not chains — RESOLVED 2026-12-02
+## B7 — region posets at one loop are not chains — RESOLVED 2026-12-02 (archived: NOTES/archive/blockers-decided.md)
 
-*Affects:* RG.17 (deleted), P3.
+## B8 — `DiracTraceRules` too weak for d-dimensional numerator algebra — RESOLVED 2026-12-02 (archived: NOTES/archive/blockers-decided.md)
 
-Agent D found that RG.17 `regions_oneLoop` ("a top region, and every other region minimal") is
-false. Cat's ears has no region at all. With a 4-leg target carrying K-gluons on both sides of the
-cut, the regions form a diamond. Agent C gave a counter-model showing the old single-scale H5 does
-not imply P3 when there are two minimal regions. Resolved by the multi-scale H4/H5 approved by the
-project lead (`NOTES/design-qd.md`, appendix). P3 `remainder_bound` is now proved from it (Agent E).
+## B9 — H2 `ct_msbar` / `Z_msbar` force every counterterm and every Z^{(j≥1)} to vanish (RESOLVED 2026-12-02) (archived: NOTES/archive/blockers-decided.md)
 
-## B8 — `DiracTraceRules` too weak for d-dimensional numerator algebra — RESOLVED 2026-12-02
-
-*Affects:* graph values (TODO-defs G.34–G.38).
-
-`contract` is pinned only on two bilinear maps, so identities like `γ^μ a̸ γ_μ = −(d−2) a̸` cannot be
-derived (Agent B). Decision: add the d-dimensional contraction identities and trace reversal as
-fields, following Peskin & Schroeder App. A.3–A.4, with no γ⁵ (`NOTES/design-dimreg.md` §2(d)).
-Done (Agent F, 2026-12-02): `contract_sandwich_one/two/three`, `tr_reverse`; `DiracModel4`
-satisfies them.
-
-## B9 — H2 `ct_msbar` / `Z_msbar` force every counterterm and every Z^{(j≥1)} to vanish (RESOLVED 2026-12-02)
-
-*Found in review, 2026-12-02. Affects:* `MSbarScheme.Valid` (H2), hence every theorem taking `hren`.
-
-`IsPurePole g` is `∀ ε, g ε = ∑ a_j ε^{−(j+1)}`, i.e. for **all** `ε`. The clauses apply it to
-`ε ↦ ct k ε / msbarFactor ε ^ j`. But `msbarFactor ε = (4π)^ε / Γ(1 − ε)`, and Mathlib sets
-`Complex.Gamma_zero : Gamma 0 = 0` and `Complex.Gamma_neg_nat_eq_zero : Gamma (−n) = 0` (checked in
-Mathlib source at the pinned rev). So `msbarFactor n = 0` for every `n = 1, 2, 3, …`, and for
-`j ≥ 1` the quotient is `ct / 0 = 0` there. The pure pole must then vanish at `ε = 1, 2, 3, …`:
-`P(1/n) = 0` for the polynomial `P(t) = ∑ a_j t^{j+1}`, which has infinitely many roots, so all
-`a_j = 0`. Hence `ct k ε = 0` for every `ε ∉ {1, 2, …}`, and likewise `Z^{(j)} = 0` for `j ≥ 1`.
-`Valid` therefore says "no UV counterterms and no PDF renormalization". With faithful graph values,
-`pdf_finite` then fails at `k = 2` for any target with a nonzero tree-level PDF (the one-loop
-`−(1/ε) P_qq ⊗ f^{(0)}` pole is not cancelled), so `Valid` is unsatisfiable and the main theorems
-would hold vacuously once the TODO-defs are filled.
-
-*Proposed fix (needs project-lead approval, H2 statement):* multiplicative form, which is exactly
-"`S_ε^j` times a pure pole" and is harmless at the zeros of `S_ε`:
-`ct_msbar : ∀ k j, k.ctOrder = some j → ∃ c, IsPurePole c ∧ ∀ ε, ren.ct k ε = msbarFactor ε ^ j * c ε`
-and the same for the three `Z_msbar` components. (Alternative: keep the quotient but require the
-identity only `∀ᶠ ε in 𝓝[≠] 0`.) Add a non-vacuity lemma: `ct := fun ε => msbarFactor ε * ε⁻¹`
-satisfies the order-1 clause (it fails under the current statement, which would have caught this).
-
-*Resolution (project lead, 2026-12-02): local form.* New [R.1a] `IsPurePoleNear g :=
-∃ c, IsPurePole c ∧ ∀ᶠ ε in 𝓝[≠] 0, g ε = c ε`; `ct_msbar` and the three `Z_msbar` clauses now use
-`IsPurePoleNear` in place of `IsPurePole` (quotient by `S_ε ^ j` kept). This matches the textbook
-procedure (Laurent-expand at `ε → 0`, keep the poles; Peskin App. A) and says nothing at the zeros
-of `S_ε`. In Lean (`DISFact/Renorm/Laurent.lean`, `DISFact/Renorm/Vacuity.lean`, all axiom-clean):
-[R.16] `S_ε = 0 ↔ ε ∈ {1, 2, …}`; [R.17] `S_ε ≠ 0` for `|ε| < 1`; [R.18] `Γ(ε) = ε⁻¹ + h(ε)` with `h`
-analytic, `h(0) = −γ_E`; [H2.v3] the old global form forces order-≥1 numerators to vanish; [H2.v9]
-the old form rejects `S_ε/ε`; [H2.v10] every `S_ε^j × pure pole` satisfies the new clauses;
-[H2.v11] in particular `S_ε/ε` does. The earlier corollaries `Valid.ct_eq_zero`/`Valid.Z_eq_zero` and
-the unadopted multiplicative form `IsMSbarPole` were removed. Pole-part uniqueness for the new
-clauses is [R.4] applied to the two pure poles `c` (agreement near `0` of `c` with an analytic
-difference).
-
-## B10 — H3 decay is too weak: tree-level PDFs can diverge, making H2 unsatisfiable (RESOLVED 2026-12-02)
-
-*Found in review, 2026-12-02. Affects:* `TargetSubgraph.CollinearScaling` (H3), `Valid.pdf_finite`,
-`ApproximatorBounds.integrable` (both quantify over **all** H3 targets).
-
-`decay` only asks for *some* `N > 0` in `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻|P⁺ + kⱼ_T²)/m²)^{−N}`. For the
-two-leg (handbag/PDF) amplitude both legs carry the same `k`, so the bound is `(…)^{−2N}`, and the
-tree-level PDF `∫ dk⁻ d²k_T amp` (scaling `k⁻ ~ Λ²`, `k_T ~ Λ`: measure `Λ⁴`, integrand `Λ^{−4N}`)
-converges only for `N > 1`. An amplitude saturating the bound with `N = 1` gives a `1/ε` pole in
-`f^{(0)}` that `Z^{(0)} = δ` cannot cancel, so `pdf_finite` fails for that target, hence `Valid`
-is false for every scheme (vacuous main theorem). For `N < 1` the dim-reg PDF is finite but the
-4-d handbag grows like `Q^{2−2N}`: factorization is genuinely false for such targets.
-Second gap: `support` bounds only the *sum* of left-leg plus momenta. For targets with ≥ 3 legs
-the relative plus momenta are unconstrained (no decay in `k⁺` either), so loop integrals through
-`T` may diverge; and nothing imposes momentum conservation (∑ left = ∑ right).
-
-*Proposed fix (needs approval, H3 statement):* `1 < N` (or "the bound is integrable in every
-independent leg momentum"), plus per-leg support `|kⱼ⁺| ≤ P⁺` (light-cone support of each parton
-field; Jaffe 1983). `exists_collinearScaling_nontrivial` [H3.1] stays provable (a Gaussian bump).
-Also consider moving the per-target finiteness clauses out of `Valid` (H2 should be a property of
-the scheme, not quantify over targets): a single bad target currently falsifies H2 for everyone.
-
-*Partial resolution (project lead, 2026-12-02):* H3 now has `leg_support` (`|kⱼ⁺| ≤ P⁺` for every
-leg of a nonzero amplitude) and `conservation` (total momentum leaving `T` on the left of the cut
-equals the total entering on the right, componentwise in `k⁺, k⁻, k_T`). Physical basis: momentum
-conservation in the hadron's infinite-momentum frame, where spectators carry non-negative plus
-momentum, so `k⁺ ≤ P⁺` for a parton and `−k⁺ ≤ P⁺` for an antiparton (Jaffe 1983 support `|x| ≤ 1`).
-The left-total condition `0 < ∑_left k⁺ ≤ P⁺` is kept.
-
-*Decay and finiteness (project lead, 2026-12-02):* H3 `decay` now requires falloff faster than any
-power: for every `N` there is `C` with `|amp| ≤ C ∏ⱼ (1 + (|kⱼ⁻|P⁺ + kⱼ_T²)/m²)^{−N}`. Chosen so H3
-carries over to pp (multi-leg blobs, power corrections to any order, q_T moments). Caveat for
-Soper (Q11): perturbative power-law tails at large `k_T` must sit in the explicit graphs outside the
-blob. `dis_finite`/`pdf_finite` moved out of `Valid` into the per-target hypothesis [H1.fin]
-`MSbarScheme.FiniteFor T`, which the main theorems (and R.13, R.15, P4) now take next to H3.
-
-*H4/H5 per target (project lead, 2026-12-02):* `LeadingRegions.InclusiveDIS ren T` and
-`ApproximatorBounds ren T hLR` are now stated for one target (exponents `a, b` and the envelope may
-depend on `T`) and bound in the main theorems after `T`, next to H3 and `FiniteFor`; `C` is still
-chosen before `T`. P3 (`remainder_isBigO_of_graph`, `remainder_bound`) takes them per target and no
-longer needs H3. No hypothesis now quantifies over all targets.
-
-*Checked in Lean (2026-12-02):* [H3.1] `exists_collinearScaling_nontrivial` is proved with the witness
-[H3.1.d1] `gaussTarget` (`P⁺ = m = 1`, amplitude `∏ⱼ exp(−(|kⱼ⁻|P⁺ + kⱼ_T²)/m²)` times the indicator of
-the left-total support, per-leg support and momentum conservation), using [H3.1.a]
-`e^{−u} ≤ e·⌈N⌉!·(1+u)^{−N}`. So the revised H3 is satisfiable. Axiom-clean.
+## B10 — H3 decay is too weak: tree-level PDFs can diverge, making H2 unsatisfiable (RESOLVED 2026-12-02) (archived: NOTES/archive/blockers-decided.md)
 
 ## B11 — H1 does not determine any graph value (admissible class too small) — DECIDED 2026-12-02, work open
 
@@ -300,6 +274,9 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
    `same_scheme` takes as inputs, `⟨v²⟩ = (2/(d−2))T` and `⟨l_ε²⟩ = ((d−4)/(d−2))T` for
    `D.integral (2 − 2ε) 2`, both against the repaired definition (see B3). Work item 2 is in progress in G's `termEvalD` (#24) and M's
    `uvSubtraction` (#22).
+   *Scope (project lead, 2026-12-04, PR #28):* on the good class only (integrands with a stable
+   radius, `radialDimReg_eq_lebesgue_of_good`), plus stable radii for the `r = 2` families on the
+   one-loop R.15 path; full P0a.4 / P0b deferred until after P5.1. See the B3 decision.
 
 ## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated — DECIDED 2026-12-03, restated
 
@@ -414,30 +391,7 @@ explicit `if λ = 0 then 1`-style convention.
 `volume` (#14). Whoever fills [RG.12] `regionScale` (TODO-def, #11) also proves that `{λ* = 0}` is
 `volume`-null, which makes the junk value harmless. `accuracyWeight` is not changed.
 
-## B14 — `DiracTraceRules` has a model only at `d = 4` — RESOLVED 2026-12-03
-
-Graph values are evaluated at `d = 4 − 2ε`, but the only model is `DiracModel4`. As B8 adds
-d-dimensional contraction fields, the structure could become inconsistent at non-integer `d`
-without anyone noticing (vacuous `ε ≠ 0` graph values). Suggest a model for every `d ∈ ℂ`
-(e.g. the standard construction with an infinite-dimensional `V` and a formal trace), or at least
-a consistency check of the new fields against the trace rules.
-
-*Resolution (Agent L, 2026-12-03):* `DISFact/Foundations/DiracModelD.lean`, IDs F1.M.*. For every
-`d : ℂ`, `DiracModelD.rules d : DiracTraceRules d (Fin 4 → ℂ) (Matrix (Fin 4) (Fin 4) ℂ)` is an
-explicit model (`diracTraceRules_nonempty`, `diracTraceRules_exists`). It keeps everything of
-`DiracModel4` (metric, Dirac matrices, matrix trace) and changes only the contraction:
-`contract_d B = ∑_μ η_μμ B(e_μ, e_μ) + (d − 4) γ₅ γ⁰ B(e₀, e₀) γ⁰ γ₅`. On a sandwich `x̸ X y̸` the
-extra term is `(d − 4) γ₅ X γ₅ = (d − 4)(−1)ᵏ X` for `k` slashed vectors in `X`: the contribution
-of `d − 4` extra directions whose Dirac matrices anticommute with the physical ones
-('t Hooft–Veltman split). No choice of complement is needed. At `d = 4` it is `DiracModel4.contract`
-(`contract_four`). So the fields of `DiracTraceRules` are consistent at every `d`, and
-hypotheses `D : DiracTraceRules (4 − 2ε) V A` are not vacuous.
-
-Remark: because `contract` is an abstract linear map, the dimension of `V` does not pin `d` (the
-model above has `dim V = 4`; a hand check, not formalized, shows that even `dim V = 1` admits a
-model for every `d`). Conversely, the model
-also satisfies four-dimensional identities that are not consequences of the fields (e.g. those
-involving `γ₅` or `ε^{μνρσ}`); results proved from the fields alone are unaffected.
+## B14 — `DiracTraceRules` has a model only at `d = 4` — RESOLVED 2026-12-03 (archived: NOTES/archive/blockers-decided.md)
 
 ## B15 — O1: non-pinch zeros of the light-front real-target integrand at one loop — DECIDED 2026-12-03: contour deformation (b′), REVISIT
 
@@ -693,6 +647,57 @@ target-leg integral (G.34) is analytic for `Re ε < α`, which contains `ε = 0`
 `k → k̂` (change `k⁺` only, so that `K̂² = 0`) keeps momentum conservation and, for `x` in the
 interior, the margin of `InteriorConserving`.
 
+## B20 — Q3 and Q8 double-count `S_ε`: MS-bar counterterms of the form `S_ε` × pole give non-MS-bar finite parts (Agent H, 2026-12-03) — DECIDED 2026-12-03: option (a)
+
+*Found by Agent H while checking `C⁽¹⁾_{2,q}` against the textbook (oracle
+`scripts/oracle/real_qg.py`). Affects:* H2 `MSbarScheme.Valid` (`ct_msbar`, `Z_msbar`), Q3, Q8,
+[G.34a.4]/[G.34a.5] (the forced value of `ct (ctQuark f 1)`), the textbook checks of G.37/G.38,
+`docs/paper-notes/scheme-conversion.md` §1. No statement has been changed.
+
+**The issue.** Q3 puts `S_ε` into the bare coupling, `g₀² = μ^{2ε} S_ε^{−1} Z_α a_s(μ)`. Then every
+one-loop graph value carries `(4π)^ε/S_ε = Γ(1 − ε)`, and its poles come out as *pure* poles,
+`c/ε + finite` with no `ln 4π − γ_E` (e.g. [G.34a.3]: `A(ε)Γ(ε)` with `A(0) = −C_F`; [G.37.V7]).
+Q8 and H2 (`Valid.ct_msbar`, `Valid.Z_msbar`) then require every order-`j` counterterm and
+`Z^{(j)}` to be `S_ε^j` × pure pole, i.e. `c (1/ε + ln 4π − γ_E + O(ε))`. Finiteness still holds
+(the pole parts match), but the finite parts are shifted by `(ln 4π − γ_E)` × (pole coefficient):
+the scheme is MS-bar at a rescaled scale `μ² → μ² · 4π e^{−γ_E}`, not MS-bar. In the textbook
+convention one uses *either* `g₀ = μ^ε Z_g g` with counterterms `S_ε` × pole, *or*
+`g₀ = μ^ε S_ε^{−1/2} Z_g g` with pure-pole counterterms, not both. The claim in
+`scheme-conversion.md` §1 that the two forms are "equivalent" holds for the first pairing, not for
+the combination used here.
+
+**Evidence.**
+- [G.34a.5] (proved): under H2 and `se_finite`, `ct (ctQuark f 1) = −ξ C_F S_ε/ε` near `0`. The
+  renormalized self-energy then has finite part shifted by `ξ C_F (ln 4π − γ_E)` from standard
+  MS-bar.
+- Oracle `scripts/oracle/real_qg.py`, exact in `ε`, Mellin moments `N = 2, 3`:
+  - real `γ*q → qg` plus the virtual graphs (`2F_V`, Lean [G.37.V7]);
+  - poles cancel against `f⁽¹⁾ = −P_qq/ε` in both readings.
+  - With `Z⁽¹⁾ = S_ε × pole` (Q8 as decided), `C⁽¹⁾_{2,q}(N) − textbook(N) = (ln 4π − γ_E) P_qq(N)`,
+    checked to 15 digits.
+  - With pure-pole `Z⁽¹⁾`, `C⁽¹⁾_{2,q}` equals the textbook (ESW (4.80), `a_s` normalization) to
+    15 digits.
+
+**Options (for the lead).**
+- **(a)** Keep Q8 (`S_ε` × pole in H2) and drop `S_ε^{−1/2}` from the bare coupling in Q3:
+  `g₀ = μ^ε Z_g g`. The graph-value helper `FR.couplingSqFactor` becomes `μ^{2ε}` (one-line
+  change, [H.1]). H2 is unchanged.
+- **(b)** Keep Q3 and change H2 to pure poles (`ct k` itself `IsPurePoleNear`, no `S_ε^j`). This
+  changes an approved statement (`Valid`).
+- **(c)** Keep both and accept a non-MS-bar scheme: then the textbook checks must compare with
+  `C_text + (ln 4π − γ_E) P ⊗ C⁽⁰⁾`, and the scheme should not be called MS-bar.
+
+Recommendation: (a). It touches only the TODO-def graph-value normalization (my helper [H.1]), not
+an approved statement, and makes the Q8 docstrings literally true. G.34a's statements ([G.34a.4],
+[G.34a.5]) stay as they are, and the proofs only need `A(0) = −C_F` (unchanged) and `S_ε → 1`.
+
+*Decision (project lead, 2026-12-03): option (a).* The bare coupling is `g₀ = μ^ε Z_g(a_s(μ), ε) g(μ)`
+(Q3 amended); H2 and Q8 are unchanged (counterterms and `Z^{(j)}` are `S_ε^j` × pure pole). Done
+(Agent H, PR #12): [H.1] `FR.couplingSqFactor` is `μ^{2ε}` (was `μ^{2ε}/S_ε`); [H.7]
+`oneLoop_norm` and [G.37.V7] restated with `(4π)^ε` in place of `Γ(1 − ε)`; [G.34a.3]–[G.34a.5]
+statements unchanged. The oracle `scripts/oracle/real_qg.py` now gives `C⁽¹⁾_{2,q}` equal to the
+textbook with `Z⁽¹⁾ = S_ε` × pole.
+
 ## B21 — exact `K⁺ = 0` kinematics: the transverse vertex asymptote misses a zero mode (pole) — DECIDED 2026-12-04: option (b); condition 1 → option (A), per sum of cuts (lead, 2026-12-04)
 
 *Found by Agent M, 2026-12-04 (`NOTES/report-agent-M-phaseT-vertex.md` §5), while preparing the
@@ -830,7 +835,8 @@ approval.
 
 *Decision (project lead, 2026-12-04, #22 comment 7412617427): approved.* The K-gluon approximation
 is `g^{μν} → +l^μ n^ν/(n·l)` (Collins (11.5)–(11.6), Q13); the graph-values agent fixes the sign in
-[GE.E10b] and [GE.E23a] and their docstrings on #24.
+[GE.E10b] and [GE.E23a] and their docstrings on #24. *Done on #24* (graph-values agent, e432edb):
+both branches now `+k^μ n^ν/(n·k)` (old `−`), docstrings of [GE.E10], [GE.E10b], [GE.E23a] cite B23.
 
 ## B24 — hard kinematics of `T_H` in the evaluator: the cut final quark is off shell — DECIDED 2026-12-04: option (a)
 
@@ -899,3 +905,80 @@ forward graph: one envelope and one `λ*` per forward graph on the shared loop v
 separate collinear and hard bounds (Q14) on the sum over cuts, plus `integrable` for the summed
 remainder; P3 still combines them; H4's data and `collinearScale` become per forward graph.
 Option (ii) rejected (it would make H5 nearly assume P3's conclusion).
+
+## B22 — PDF operator vertices: the signature of `pdfOp` has the wrong fermion flow on one side of the cut — DECIDED 2026-12-04: option (a), done (#24)
+
+*Found by Agent G, 2026-12-04, while writing the PDF chains of GE.15 for H's Born check H.B1.*
+*Affects:* [G.6], [G.7] (`VertexKind.signature`), [G.16] (`WellFormed.signature`), [G.21]
+(`PDFGraph`), [G.26] (`pdfGraphs`), and therefore [G.36] and every PDF statement in H2 and P4.
+
+**The problem.**
+- [G.16] `WellFormed` requires `field (pair h) = (field h).dual`. A half-edge's field is the
+  species *leaving* its vertex: the all-outgoing convention, Q-UFO.
+- [G.7] gives `pdfOp (.quark f)` the signature `{.quark f, .eikonal}`, and [G.21] puts a
+  `pdfOp a` vertex on each side of the cut.
+- So both operator vertices emit a quark. Their partners have field `.antiquark f`: both quark
+  lines flow *into* the rest of the graph, and fermion number is not conserved along the line.
+- In the tree graph, the target's two legs are both `.antiquark f`: `[(.antiquark f, true),
+  (.antiquark f, false)]`. That is not the leg pair of Q-G29 / G.29
+  (`[(.quark f, true), (.antiquark f, false)]`, the correlator `Φ` of `f_q`).
+- So `pdfGraphs nf (.quark f) 0` contains no graph whose value is Collins's `f_q`, and the
+  tree-PDF ↔ `f_q` check (H.B1) cannot be stated against [G.26].
+- The same holds for `.antiquark f`, mirrored. The gluon is self-dual and is not affected.
+
+**Which side is right.** Fermion flow on the forward amplitude:
+- On the **right** of the cut the quark flows from the operator into `T`. The operator's half-edge
+  is `.quark f` (the current signature), and `T`'s is `.antiquark f`.
+- On the **left** the quark leaves `T` (`T`'s half-edge `.quark f`, Q-G29) and is absorbed by `ψ`
+  in the operator. The operator's half-edge must be `.antiquark f`.
+- For the antiquark PDF (Q-G8 orientation) it is the reverse.
+
+**Options:**
+- (a) Keep one kind `pdfOp a`, and let [G.16] accept either `{a, eik}` or `{a.dual, eik}` for it,
+  i.e. `signature` returns the right-side multiset and `WellFormed` has a special case for
+  `pdfOp`. Then [G.21] requires the left operator's parton half-edge to have field `a.dual` and the
+  right one's `a`. This is the smallest change; `opFactor` needs no change.
+- (b) Two kinds, `pdfOpL a` with signature `{a.dual, eik}` and `pdfOpR a` with `{a, eik}`, one of
+  each in [G.21]. This is more explicit, but it touches every `match` on `VertexKind`.
+- (c) Name the operator's half-edge by the field the operator contains (`ψ` vs `ψ̄`) instead of by
+  outgoing species, and exempt `pdfOp` from `dual`. Not recommended: it breaks the uniform
+  half-edge convention that the evaluator and Q-UFO rely on.
+
+**G's recommendation: (a).** Until this is decided, G does not write the PDF chains of
+[GE.15] or the tree-PDF lemma; the evaluator's operator factor [GE.E13a] works for every option.
+
+*Decision (project lead, 2026-12-04, on #24): option (a).* One `pdfOp a` kind with a side-dependent
+orientation. *Done on #24 (graph-values agent):*
+- [G.16] `WellFormed.signature`: old `map field = sig`; new `map field = sig ∨ ∃ a, kind v = pdfOp a ∧
+  map field = {a.toField.dual, eik}`. [G.16c] adapted; the example graphs' proofs use `.inl rfl`.
+- [G.21] `IsPDF`: new field `op_orient` (the left operator's parton half-edge has `a.dual`, the right
+  one `a`). [G.5a] `Parton.toField` added. `opFactor` [GE.E13a] unchanged.
+- Check: [GE.27b]/[GE.27c] the tree graphs `pdfTree (.quark f)`, `pdfTree (.antiquark f)` are in
+  `pdfGraphs nf a 0`, with target legs `[(.quark f, true), (.antiquark f, false)]` [GE.27d] and
+  `[(.antiquark f, true), (.quark f, false)]` [GE.27e].
+
+## B26 — the main theorems were false for `i = F2`: missing factor `x` — DECIDED 2026-12-04: option (b), done (archived: NOTES/archive/blockers-decided.md)
+
+## B27 — the planned vertex agreement lemma is vacuous against `termEvalD` on main: at on-shell collinear blob kinematics the cut line has `K⁺ = 0` (partonic-values agent, 2026-12-05) — OPEN, graph-values agent (B24 (a))
+
+*Affects:* the vertex agreement lemma planned on #12 (`termEvalD` vertex term ↔
+`PartonicV.vertexXIntegrand` [G.37.V2] / [G.37.V7]), and the [G.37] body for virtual graphs.
+
+The plan on #12 evaluates [GE.E29f] `hardPlusIntegrand` of the `vertexCorrLeft` term at blob
+variables `b` where the struck quark is on shell and collinear (`k² = 0`, `k_T = 0`). With
+`q = (−xP⁺, Q²/(2xP⁺), 0_T)` ([GE.3a], `m = 0`) the cut line `K = k + q` is on shell only if
+`K⁺K⁻ = 0`, and `K⁻ = q⁻ ≠ 0`, so `K⁺ = k⁺ − xP⁺ = 0`. There `LF.cutFactor 0 = 0`, so `cutJac = 0`
+and `hardIntegrand = 0`, and the handbag's integrand at the same `b` is `0` too. The lemma would
+read `0 = 0`. At any `b` with `K⁺ ≠ 0` the struck quark is off shell, and the hard loop is the
+off-shell vertex, which is not `vertexXIntegrand`. So no non-vacuous agreement lemma can be stated
+against the full-graph `termEvalD` on main: the on-shell form factor lives only in Collins's hard
+kinematics `K̂⁺ = 0`, i.e. B24 (a) (`hardMap`, the cut-step rewrite), which is not yet in the
+evaluator (the `termEvalD` docstring: "The on-shell hard kinematics of B24 (a) is not yet in").
+Options:
+- (a) state the lemma against the B24 (a) hard part of the vertex term (hard loop at `k̂ = (−q⁺, 0, 0_T)`,
+  `K̂ = (0, q⁻, 0_T)`), once the graph-values agent lands it: the hard loop's `l⁺` integrand at
+  `l⁺ = x k̂⁺` is the tree hard factor × `2π · FR.loopFactor ε · C_F · vertexXIntegrand D Q² ε x`;
+- (b) state it against the graph-values agent's partonic expression for [G.37] (on-shell parton
+  target, no blob integral), once that exists.
+Recommendation: (a); it needs no new interface beyond B24 (a). Decided by agent: no lemma is stated
+until then (a vacuous one would break the rule against vacuous statements).

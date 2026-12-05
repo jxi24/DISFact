@@ -16,8 +16,8 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   `g^μ_μ = γ^μγ_μ = d`, `tr 1 = 4` for all d, cyclic trace, odd traces vanish, no γ₅ (unpolarized,
   photon exchange only). (`DiracTraceRules`)
 - **Q3 — Meaning of "order n". DECIDED (project lead, 2026-12-02).** Order n is the coefficient of
-  `a_s(μ_r)^n` with `a_s = α_s/(4π)`. Bare coupling `g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ)`
-  (Collins). Conversions: `docs/paper-notes/scheme-conversion.md`.
+  `a_s(μ_r)^n` with `a_s = α_s/(4π)`. Bare coupling `g₀ = μ^ε Z_g(a_s(μ), ε) g(μ)` (**amended 2026-12-03, B20 (a)**; was
+  `g₀ = μ^ε S_ε^{−1/2} Z_g g`, which with the `S_ε^j` × pole counterterms of Q8 counted `S_ε` twice). Conversions: `docs/paper-notes/scheme-conversion.md`.
 - **Q4 — Feynman-rule factors. DECIDED (project lead, 2026-12-02).** Source: the FeynRules SM
   model `~/.Wolfram/Applications/feynrules-new/Models/SM/SM.fr` (v1.4.7; identical to the copy in
   `feynrules-current`) and its UFO `SM_NLO/`, tree-level QCD + photon vertices only, all quark
@@ -142,62 +142,11 @@ agrees (paper decision D13).
   classification for non-local operators), the Labastida–Sterman diagrammatic route (§11.9), or
   another?
 
-## Decided 2026-12-02 (from the wave-1 agent reports)
+## Decided 2026-12-02 (from the wave-1 agent reports) (archived: NOTES/archive/questions-decided.md)
 
-- **Q-D1 (cut lines):** integrate against an on-shell cut measure `cutMeasure Γ` (TODO-def) in H4,
-  H5, R.15 and P3.
-- **Q-D1b (double counting):** `target_side` in `IsDIS`/`IsPDF`.
-- **Q-D2:** labelling factor `1/(nV!·nH!)` in graph values.
-- **Q-D3:** `attach_not_cut`: no A–H line is a cut line.
-- **Q-D4 / Q-RG17:** multi-scale H4/H5 (B7).
-- **Q-D5:** partonic values are `CoeffFn`-valued.
-- **Q-D6:** orders count powers of `g_s/(4π)`. The one-loop milestone is `k ≤ 2`.
-- **Q-A1 (B3):** separate UV/IR continuation.
-- **Numerator algebra:** Peskin App. A.3–A.4 (B8).
-- **P0.5:** the unused pole hypotheses are dropped.
+## Decision on B11 (project lead, 2026-12-02) (archived: NOTES/archive/questions-decided.md)
 
-Recorded in `NOTES/design-qd.md` and `NOTES/design-dimreg.md`.
-
-**Note (Agent B, R.4):** `IsPurePole.eq_of_sub_analyticAt` concludes equality everywhere only
-because Lean sets `0^(negative) = 0`. If `IsPurePole` is ever restricted to a punctured
-neighbourhood, R.4 must conclude equality on that neighbourhood.
-
-**Decision (project lead, 2026-12-02, B9):** H2's pure-pole clauses are local, [R.1a]
-`IsPurePoleNear` (agreement with a global `IsPurePole` on a punctured neighbourhood of 0).
-`IsPurePole` itself and R.4 are unchanged.
-
-## Decision on B11 (project lead, 2026-12-02)
-
-- **Dim reg in the main theorem:** option (a). The main theorems use the construction
-  `radialDimReg`, not an arbitrary `DimReg` obeying Wilson's axioms (the axioms do not determine
-  graph values containing the target amplitude or Minkowski propagators). Supersedes
-  `NOTES/design-dimreg.md` §4 "the main theorems stay general".
-- **Wick rotation:** none. `k⁺, k⁻` stay real integrals with `+i0` propagators; only the transverse
-  integral is continued (consistent with the blueprint's dim-reg step 5 and with the `k⁻`-first
-  light-front form of `NOTES/design-lightfront.md`).
-
-## From Agent G, light-front O1/R1 report (2026-12-03, `NOTES/report-agent-G-O1.md`)
-
-- **Q-G1 — LSZ for on-shell external lines in phase C. DECIDED (lead 2026-12-03): the standard
-  convention.** Each on-shell external or cut line gets a factor `√R`. External-leg self-energies
-  are amputated (not included as insertions); counterterm insertions on external lines likewise.
-  For massless quarks and gluons in dim reg the on-shell self-energy is scaleless (`δZ_OS = 0`), so
-  each such leg contributes `½(δZ_OS − δ₂^{MS-bar}) = −½ δ₂^{MS-bar}`, a pole that is UV in form and
-  IR in origin. Original question: Self-energy and counterterm
-  insertions on an on-shell massless external partonic line, and on the cut line next to the cut,
-  give a propagator `1/(p² + i0)` at `p² = 0` (on the cut line, times `δ⁺(p²)`). These are
-  ill-defined pointwise. Which convention do G.37/G.38 use? Proposal (standard massless MS-bar):
-  such graphs are amputated; the loop on the external line is replaced by the on-shell residue
-  factor (scaleless, 0 in dim reg), and each external line keeps half of its field counterterm.
-  (`partonicDISValue`, `partonicPDFValue`, `disGraphs`)
-- **Q-G2 — one-loop instantaneous terms. DECIDED (lead 2026-12-03): adopted.** They are defined
-  as 0 in `disGraphValue` (scaleless pointwise in `l⁺`; covariantly a massless tadpole). Their role
-  in `disIntegrand` stays tied to B12; **resolved by B12 option (iii) (lead 2026-12-03): dropped in
-  `disIntegrand` too** (G.35 docstring). Original question (report §4.3): The `γ⁺p²/(2p⁺)` pieces of the
-  R1 split leave single-denominator terms whose `l⁻` integral still decays only like `1/l⁻`.
-  Proposal: define them as 0 in `disGraphValue` (their covariant dim-reg value: zero-mode
-  coefficient times the massless tadpole). Their treatment in the 4-dimensional `disIntegrand`
-  depends on its integrand-level UV subtraction (B12). (`disGraphValue`, `disIntegrand`)
+## From Agent G, light-front O1/R1 report (2026-12-03, `NOTES/report-agent-G-O1.md`) (archived: NOTES/archive/questions-decided.md)
 
 ## Open from Agent M, B12 report (2026-12-03; `NOTES/report-agent-M-B12.md`)
 
@@ -467,6 +416,11 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
      tr(γ⁺p̸)/2 = 2p⁺ > 0`. This is the same sign as the quark, `tr[(γ⁺/2) u ū] = 2p⁺`, so
      `s = +1`. H.B1 confirms it on the DIS side.
   Owners: G (the G.29 docstring paragraph, the `opFactor` case); H (H.B1 with an antiquark target).
+  *Done (graph-values agent, #24):* `antiquarkOpSign = 1` [GE.E13b] with the tree normalization
+  proved, not asserted: [GE.E13c] `quark_tree_norm` (`Σ (γ⁺/2)_{ba} p̸_{ab} = 2p⁺`), [GE.E13d]
+  `antiquark_tree_norm` (`s · Σ (γ⁺/2)_{ab} p̸_{ba} = 2p⁺`), [GE.E13e] `antiquarkOpSign_unique`
+  (any `s` with that normalization at one `p⁺ ≠ 0` equals `+1`). The DIS chain handles the
+  antiquark target orientation ([GE.E24] `openChain`, H's gap on #24).
   Original proposal: Needed by H's Born check H.B1 (`f_q + f_q̄`). In the
   evaluator, `opFactor` [GE.E13a] gives `0` for `pdfOp (.antiquark f)`.
   - Collins: the antiquark operator is the charge conjugate of the quark one (Q7). Equivalently, at
@@ -493,6 +447,9 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   't Hooft–Veltman's.**
   - The hard loop's transverse integral is `D.integral (2 − 2ε) 2`: the physical `l_T ∈ ℝ²` is the
     parallel variable `v`, and `ρ` is the magnitude in the `−2ε` extra dimensions.
+  - **Sign settled (project lead, 2026-12-04, #24/#26):** the coefficient is `l_ε²/(d − 4) =
+    −ρ²/(d − 4)` (metric `+,−,−,−`). The `ρ²` in the relayed text below was a slip. G's
+    `HardSplit` feeds `l_reg² = −ρ²` (27c0306).
   - Agent N (#23): CDR over the extra dimensions only, `l̸_ε M l̸_ε ↦ (ρ²/(d − 4)) (γ^a M γ_a −
     n̸Mn̸̄ − n̸̄Mn̸ + ê̸₁Mê̸₁ + ê̸₂Mê̸₂)`, with odd powers vanishing. N adds the exactness lemma, and
     checks that at `k_T = 0` averaging the physical `l_T` as well gives back the `(d − 2)` CDR
@@ -526,12 +483,44 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
     4-dimensional part of the hard loop's `l_T` as a vector and puts the regulated part in N's `lT`
     atom. (GE.15, G.34, [H1.d2], N.U11)
 
-- **Q-I6 — routing of `q`. DECIDED (project lead, 2026-12-04, PR #24); owner Agent G.** G proves the
+- **Q-I6 — routing of `q`. DECIDED (project lead, 2026-12-04, PR #24); AMENDED (project lead,
+  2026-12-04, #24 and #11); owner: the graph-values agent.** *Amendment:* the canonical routing
+  [GE.7c'] searches for `q`'s path only through lines that touch no vertex of any region's `A(R)`
+  (old: through all lines). That gives one routing for all regions, so `Γ` and every `C_RΓ` share
+  one set of loop variables. To prove: some photon–photon path avoids `⋃_R A(R)` for every graph
+  in `disGraphs th.nf k`, `k ≤ 2`, then `QAvoids (A R)` for every region. If some one-loop graph has
+  no such path, stop and report before falling back to the per-region routing [GE.7p'].
+  *Original decision:* G proves the
   general routing lemma: `QAvoids (A R)` for every region `R` of every graph in
   `disGraphs th.nf k`, `k ≤ 2`, for G's canonical routing (by `decide` over the finite one-loop
   list, if practical). Due before Agent I attempts P4.d1.2. Until then, I uses [RG.11.7]
   `vertexMom_momProj_attach` under the `QAvoids` hypothesis. (The question itself is on #11,
   `agent-i-approx`.)
+  - **Finding (G, 2026-12-04): as stated, the lemma is false for the current canonical routing.**
+    [GE.25d] `canonicalRouting_vertexCorrLeft_not_qAvoids`, proved by `decide`: a labelling of the
+    left vertex correction, in `disGraphs nf 2` ([GE.25b]) with region `{target}` ([GE.25c]),
+    whose canonical routing puts `q` on a half-edge at the target.
+    - The cause: the `q` path [GE.7c'] is a breadth-first search through *all* lines, and each
+      sweep visits half-edges in index order. So whether `q` passes the target depends on the
+      labelling, and `disGraphs` contains every labelling.
+    - Proposed fix (G's own definition [GE.7c'], no approved statement changes): search for `q`'s
+      path only through lines with no end at a vertex of any region's `A`. Then the lemma reduces
+      to a combinatorial fact: **some photon–photon path avoids `⋃_R A(R)`**. Each `H(R)` is
+      connected and contains both photon vertices, but the intersection over all regions need not
+      be connected, so this is not automatic.
+    - G is working on that fact. Until it is proved, Agent I keeps the `QAvoids` hypothesis
+      ([RG.11.7]).
+    - **Per-region alternative, proved (G, 2026-12-04).** [GE.7p'] `canonicalRoutingAvoiding Γ S`
+      searches `q`'s path only through lines with no end in `S`. [GE.7s]
+      `canonicalRoutingAvoiding_qAvoids` (all graphs, all `k`, no `sorry`): whenever it exists, it
+      satisfies `QAvoids S`. `Term.route` is per term, so a region term for `R` can carry
+      `canonicalRoutingAvoiding Γ (A R)`, and [RG.11.7] then applies with no hypothesis.
+      - What remains is existence (`isSome`). It is the GE.7q argument with the `q` search
+        restricted to `H(R)`, which is connected and contains both photon vertices ([RG.5]).
+      - Example: [GE.25e] on the counterexample graph.
+      - **Needs the lead's decision:** the decision text says "for G's canonical routing". The
+        per-region routing changes which routing region terms use, though not any approved
+        statement.
 
 ## Joint non-vacuity (project lead, 2026-12-03)
 
@@ -574,3 +563,32 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
     it to `FiniteFor` needs the KLN sum over cuts and the PDF operator results, and it must not
     quantify over every H3 target (B10).
   - For [P5.V], `FiniteFor T 2` is to be proved for the witness by direct one-loop calculation.
+
+## From Agent H, partonic one-loop values (2026-12-03)
+
+- **Q-H1 — Feynman rules of the counterterm vertices `ctQuark`, `ctCurrent`. DECIDED (project
+  lead, 2026-12-03): approved as proposed; G.34 uses the same rules.** Renormalized perturbation
+  theory with `ψ₀ = √Z₂ ψ`, `Z₂ = 1 + δ₂`, `δ₂ = Σ_j ct (ctQuark f j) a_s^j`
+  (Collins; Peskin–Schroeder §10.3): `ctQuark f j` is the vertex of `δ₂ ψ̄ i∂̸ ψ`, Feynman rule
+  `+i ct(ctQuark f j) p̸` (p along the fermion flow), so it adds `−ct · p̸` to `Σ` (with
+  `−iΣ` = 1PI); `ctCurrent f j` is the vertex of `δ₁^γ e Q_f ψ̄ γ^μ ψ A_μ`, Feynman rule
+  `+i e Q_f ct(ctCurrent f j) γ^μ` (same sign as the tree vertex, Q4). Neither carries a
+  `μ^{2ε}/S_ε` factor (they renormalize fields, not the coupling). With these, MS-bar finiteness
+  of [G.34a] gives `ct (ctQuark f 1) = −ξ C_F S_ε/ε` (Feynman gauge: `−C_F S_ε/ε`), the familiar
+  `Z₂ = 1 − a_s C_F ξ/ε`, and the Ward identity gives `ct (ctCurrent f 1) = ct (ctQuark f 1)`.
+  (`quarkSelfEnergy`, `disGraphValue`, `partonicDISValue`)
+- **Q-H2 — gauge dependence of [G.34a]. DECIDED (project lead, 2026-12-03): approved.** The
+  body evaluates the Feynman-gauge loop on the light front and multiplies it by `th.gaugeParam`.
+  This uses the exact `d`-dimensional identity `Σ_loop(ξ) = ξ Σ_loop(ξ = 1)` for the massless
+  one-loop self-energy (derivation in the [G.34a] docstring: the longitudinal gluon term reduces to
+  `−(1 − ξ)` times the Feynman-gauge term via a scaleless tadpole and
+  `∫ 1/(l⁴(p − l)²) = −(d − 3)/p² ∫ 1/(l²(p − l)²)`). A direct light-front evaluation of the
+  longitudinal term (double `l⁻` pole) is not written.
+- **Q-H3 (Agent H series Q-H1–Q-H3; unrelated to the H3 entries Q-H3-decay, -colour, -witness) — sign and normalization of `P⁽⁰⁾` in the check `Z⁽¹⁾ = P⁽⁰⁾/ε`. DECIDED (project lead,
+  2026-12-03): `Z⁽¹⁾_qq = −P⁽⁰⁾_qq/ε` (× `S_ε`, Q8), `P⁽⁰⁾_qq = 2C_F[(1+z²)/(1−z)]₊`, `a_s = α_s/4π`,
+  `d/d ln μ²` normalization, renormalized PDF = `Z ⊗ f_bare` (R.13).** With
+  `f_ren = Z ⊗ f_bare` (`pdfRenEps`) and scaleless bare partonic PDFs, the oracle
+  (`scripts/oracle/real_qg.py`) gives `Z⁽¹⁾_{qq} = −2C_F[(1+z²)/(1−z)]₊/ε` (times `S_ε` or not, B20).
+  Here `2C_F[(1+z²)/(1−z)]₊` is the standard `a_s`-normalized kernel for `d f/d ln μ² = a_s P ⊗ f`.
+  So the check reads `Z⁽¹⁾ = −P⁽⁰⁾/ε` in that normalization. Proposal: state the check with
+  `P⁽⁰⁾_{qq} := 2C_F[(1+z²)/(1−z)]₊` and the minus sign; confirm Collins's sign convention.
