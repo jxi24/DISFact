@@ -613,41 +613,9 @@ value there (not only off a discrete set, as in P0.M4a). -/
 theorem radialDimReg_zero_apply (f : DRIntegrand 0) {s : ℂ}
     (hs : AnalyticAt ℂ (fun s => sphereArea s * radialDRAny (f 0) s) s) :
     radialDimReg.integral s 0 f = sphereArea s * radialDRAny (f 0) s := by
-  have hfv : ∀ v, f v = f 0 := fun v => by rw [Subsingleton.elim v 0]
-  set g : ℂ → ℂ := fun s => sphereArea s * radialDRAny (f 0) s
-  have hconst : ∀ s, (fun v => sphereArea (s - ((0 : ℕ) : ℂ)) *
-      radialDRAny (f v) (s - ((0 : ℕ) : ℂ))) = fun _ => g s := fun s => by
-    funext v; rw [hfv v, Nat.cast_zero, sub_zero]
-  have hsplit : (fun s => splitIntegral s 0 f) = g := by
-    funext s
-    rw [splitIntegral, hconst s, MeasureTheory.integral_const, volume_real_univ_fin_zero,
-      one_smul]
-  have hU : splitConvergence 0 f = Set.univ := by
-    have : {s : ℂ | MeasureTheory.Integrable fun v => sphereArea (s - ((0 : ℕ) : ℂ)) *
-        radialDRAny (f v) (s - ((0 : ℕ) : ℂ))} = Set.univ := by
-      ext s
-      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
-      rw [hconst s]
-      exact MeasureTheory.integrable_const _
-    rw [splitConvergence, this, interior_univ]
-  have hR : MeromorphicOn (radialDRAny (f 0)) Set.univ := by
-    by_cases h : Nonempty (RadialAdmissible (f 0))
-    · have e : radialDRAny (f 0) = radialDR h.some 1 := funext (radialDRAny_eq h.some)
-      rw [e]; exact meromorphicOn_radialDR _ one_pos
-    · have e : radialDRAny (f 0) = fun _ => 0 := by
-        funext s; unfold radialDRAny; rw [dite_eq_right h]
-      rw [e]; exact fun z _ => MeromorphicAt.const 0 z
-  have hmer : MeromorphicOn g Set.univ := fun s _ =>
-    (analyticAt_sphereArea s).meromorphicAt.mul (hR s trivial)
-  change merContinuation (fun s => splitIntegral s 0 f) (splitConvergence 0 f) s = g s
-  rw [hsplit, hU]
-  have hex : ∃ G : ℂ → ℂ, MeromorphicOn G univ ∧ IsOpen (univ : Set ℂ) ∧
-      (univ : Set ℂ).Nonempty ∧ EqOn G g univ :=
-    ⟨g, hmer, isOpen_univ, univ_nonempty, fun _ _ => rfl⟩
-  unfold merContinuation
-  rw [dite_eq_left hex]
-  have hG : hex.choose = g := funext fun z => hex.choose_spec.2.2.2 (mem_univ z)
-  rw [hG, toMeromorphicNFOn_eq_toMeromorphicNFAt hmer (mem_univ s),
+  change splitDR 0 f s = _
+  rw [splitDR_zero, toMeromorphicNFOn_eq_toMeromorphicNFAt
+      (meromorphicOn_sphereArea_mul_radialDRAny _) (mem_univ s),
     toMeromorphicNFAt_eq_self.mpr hs.meromorphicNFAt]
 
 /-- **[P0.E1.11b]** The radial profile of the complex-mass tadpole integrand. -/
