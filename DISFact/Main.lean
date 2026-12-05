@@ -62,7 +62,7 @@ theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1
     ∀ (k : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
       (fun Q => F ren T k i x Q μr
-          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+          - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
@@ -85,7 +85,7 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
       (hμf : 0 < μf),
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
       (fun Q => F ren T k i x Q μr
-          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+          - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
@@ -98,13 +98,14 @@ nonzero, and whose `g_s⁰` structure function is nonzero at some admissible poi
 last two clauses the zero target would satisfy every hypothesis and [P5.1] would say nothing.
 
 Intended witnesses: the scheme `MSbarScheme.oneLoop c P` ([H2.d6], valid by [H2.v14]) with the
-one-loop QCD pole coefficients, and a spacelike variant of the quark-only target
-`gaussQuarkTarget th.nf f` ([H3.1.d3]): the same amplitude restricted to `k⁻ ≤ 0`, so `k² ≤ 0`
-for `k⁺ > 0` (decision of the project lead, 2026-12-04, Q-H3-witness). Its one-loop external
-invariants are then spacelike or lightlike, so the non-pinch ring zeros (B15) and the mixed-sign
-`i0` limits (B17) do not arise. It needs its own H3 proof; `gaussQuarkTarget` itself has H3 by
-[H3.1.e] and nonzero density by [H3.1.f]. The finiteness, H4 and H5 clauses need the graph values
-([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. -/
+one-loop QCD pole coefficients, and the spacelike quark-only target
+`spacelikeQuarkTarget th.nf f` ([H3.1.d4]: `gaussQuarkTarget` [H3.1.d3] times the Lipschitz cutoff
+`∏ⱼ ψ(kⱼ⁻)`, `ψ(u) = min(1, max(0, −u))`; H3 by [H3.1.h], nonzero density by [H3.1.j]). Its
+amplitude vanishes unless every leg has `k⁺ > 0` and `k⁻ < 0`, so `k² < 0` ([H3.1.i]): every
+one-loop external invariant is spacelike or lightlike, so the witness avoids the ring zeros of B15
+and the mixed-sign `i0` limits of B17 (decision of the project lead, 2026-12-04, Q-H3-witness
+amendment). `gaussQuarkTarget` stays the H3.1 witness. The finiteness, H4 and H5 clauses need the
+graph values ([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. -/
 theorem oneLoop_hypotheses_nonvacuous (th : QCDTheory) (hξ : th.gaugeParam = 1)
     (f : Fin th.nf) :
     ∃ ren : MSbarScheme th radialDimReg, ren.Valid ∧ -- H2
@@ -128,7 +129,9 @@ which obeys the leading-region hypothesis (H4) and the approximator bounds (H5),
 of `g_s/(4π)`, structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization
 scales `μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
 `(g_s(μ_r)/4π)^k = a_s(μ_r)^{k/2}`) minus the factorized sum
-`∑_{j ≤ k/2} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(k−2j)}_a(μ_f; μ_r)` at `x` (with `C^{(j)}` the
+`∑_{j ≤ k/2} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(k−2j)}_a(μ_f; μ_r)` at `x`, times `x` for `F₂`
+([G.3a] `StructFn.weight`, decision of the project lead, 2026-12-04, B26; `F2` is the physical
+`F₂ = x Σ e² (f_q + f_q̄)` at tree level) (with `C^{(j)}` the
 coefficient of `a_s^j`; decision Q-D6, 2026-12-02) is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`, for
 some `p > 0` and `N`. -/
 theorem dis_factorization {th : QCDTheory}
@@ -142,7 +145,7 @@ theorem dis_factorization {th : QCDTheory}
     ∀ (k : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
       (fun Q => F ren T k i x Q μr
-          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+          - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry

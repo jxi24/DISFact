@@ -40,6 +40,14 @@ inductive StructFn where
 
 instance : Fintype StructFn := ⟨{.F1, .F2}, fun x => by cases x <;> simp⟩
 
+/-- **[G.3a] Kinematic weight of a structure function in the factorization formula** (decision
+of the project lead, 2026-12-04, B26): `F₁(x) = Σ_a C₁ₐ ⊗ fₐ` and `F₂(x) = x Σ_a C₂ₐ ⊗ fₐ`, with
+`⊗` the convolution [R.8] `conv`. The `F2` slot is the physical `F₂`, which is `x Σ e² (f_q + f_q̄)`
+at tree level, so the factorized sum carries a factor `x` for `F2` only. -/
+def StructFn.weight : StructFn → ℝ → ℝ
+  | .F1, _ => 1
+  | .F2, x => x
+
 /-- **[G.4] Field species at a half-edge**, seen from its vertex. `eikonal` is a Wilson-line
 (eikonal) propagator segment. -/
 inductive FieldKind (nf : ℕ) where

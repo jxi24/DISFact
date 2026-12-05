@@ -827,3 +827,22 @@ the off-shell effects into the remainder, restating P4 up to power corrections. 
 at Collins's on-shell hard kinematics `K̂⁺ = 0`; the mismatch with the exact momentum moves into the
 target blob through the B19 (A) mapping. P4 is unchanged. Owners: the graph-values agent (evaluator
 side), the region-terms agent (mapping extension).
+
+## B26 — the main theorems were false for `i = F2`: missing factor `x` — DECIDED 2026-12-04: option (b), done
+
+*Found by the partonic-values agent, 2026-12-04 (PR #12, filed there as "B25"). Affects:* [P5.1],
+[P5.F], [P5], [P4], [P5.1a], the blueprint sketch.
+
+The theorems compared `F ren T k i x` with `Σ_j Σ_a conv C f x`, where [R.8] `conv` is the plain
+Mellin convolution `∫ dz/z C(z) f(x/z)`. With the Q9 projectors the `F2` slot is the physical
+`F₂`, which is `x Σ e² (f_q + f_q̄)(x)` at tree level. `C` is chosen before the target and does not
+depend on `x`, so no `C` produces `x f(x)` for every target: the statements were false for `F2`
+whenever a target has a nonzero tree-level density (e.g. the P5.V witness). `F1` is unaffected.
+
+Options: (a) let the `F2` slot compute `F₂/x` (projector weight, docstrings); (b) multiply the
+factorized sum by `x` for `F2` in the theorems; (c) momentum density `ξ f(ξ)` for `F2`.
+
+**Decision (project lead, 2026-12-04): option (b).** New [G.3a] `StructFn.weight` (`F1 ↦ 1`,
+`F2 ↦ x`). P5.1, P5.F, P5, P4 and P5.1a now subtract `(i.weight x : ℂ) * Σ_j Σ_a conv …`, and the
+blueprint sketch matches. `F2` stays the physical `F₂`; the theorem reads `F₂ = x Σ C₂ ⊗ f`.
+H.B1 (#12) is stated accordingly.
