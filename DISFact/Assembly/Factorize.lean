@@ -210,7 +210,12 @@ of the remainder only for large `Q`; at a `Q` where it is not integrable `∫` i
 `0`, [B12.v1]), and the existence of the `ε`-limit is asserted (`Tendsto` instead of
 `limUnder`). The UV subtractions of `disIntegrand` [G.35], with their finite compensators,
 reproduce the MS-bar counterterms at one loop (option (iii′) of B12, decision of the project lead,
-2026-12-04; [G.35s.5]), so no finite-renormalization term appears. -/
+2026-12-04; [G.35s.5]), so no finite-renormalization term appears.
+
+Restated per forward graph (decisions of the project lead, 2026-12-04, B21 condition 1 option (A)
+and B25 option (i)): the remainder is integrated summed over the cuts of each forward graph `G`
+([RG.12g]) at the loop variables shared by its cuts, against `fwdMeasure G` ([RG.12e]), because
+per cut graph it is not integrable (B21). -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
@@ -220,8 +225,9 @@ theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,
           regionTermValue ren T Γ i x Q μr μf R ε) (𝓝[≠] 0)
         (𝓝 (F ren T k i x Q μr -
-          ∑ Γ ∈ disGraphs th.nf k,
-            ∫ ℓ, regionRemainder th ren.ct T Γ i x Q μr ℓ ∂cutMeasure Γ)) := by
+          ∑ G ∈ forwardGraphs th.nf k,
+            ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
+              ∂fwdMeasure G)) := by
   sorry
 
 /-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the

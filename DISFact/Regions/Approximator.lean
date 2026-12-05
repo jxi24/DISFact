@@ -287,6 +287,75 @@ noncomputable def collinearScale (T : TargetSubgraph nf) (Γ : CutGraph nf) (Q :
     (Finset.univ.filter fun R : Region Γ => ¬ IsMax R).inf' h fun R => regionScale T Γ R ℓ
   else Q
 
+/-! ### Forward graphs and their cuts (decision of the project lead, 2026-12-04, B25)
+
+H4 and H5 are stated per forward graph, i.e. per uncut graph `G`, on the sum over its cuts
+(B21 (A), B25 option (i)). A cut graph is `⟨G, s⟩` with `s` the side assignment, so all cuts of
+`G` have the same loop variables `Fin G.loops → LF.Momentum`; the graph-values code routes them
+with one routing that does not depend on the cut (B25 (1)). -/
+
+/-- **[RG.12b] Forward graphs** with `gPower = k`: the uncut graphs of the DIS cut graphs. -/
+noncomputable def forwardGraphs (nf k : ℕ) : Finset (FGraph nf) :=
+  open Classical in (disGraphs nf k).image CutGraph.g
+
+/-- **[RG.12c] Cuts of a forward graph** `G`: the side assignments `s` with `⟨G, s⟩` a DIS cut
+graph with `gPower = k`. -/
+noncomputable def cutsOf (nf k : ℕ) (G : FGraph nf) : Finset (Fin G.nV → Bool) :=
+  open Classical in Finset.univ.filter fun s => (⟨G, s⟩ : CutGraph nf) ∈ disGraphs nf k
+
+/-- **[RG.12d] Loop variables of a forward graph**, shared by all its cuts
+(`LoopMomenta ⟨G, s⟩` unfolds to this type). -/
+abbrev FwdLoop {nf : ℕ} (G : FGraph nf) : Type := Fin G.loops → LF.Momentum
+
+/-- **[RG.12e] Measure on the loop variables of a forward graph:** the cut measure
+`cutMeasure ⟨G, s⟩ = volume` ([G.31a]) of each of its cuts. -/
+noncomputable def fwdMeasure {nf : ℕ} (G : FGraph nf) : MeasureTheory.Measure (FwdLoop G) :=
+  MeasureTheory.volume
+
+/-- **[RG.12f]** The cut measure of a cut of `G` is the measure of the forward graph. -/
+theorem cutMeasure_mk {nf : ℕ} (G : FGraph nf) (s : Fin G.nV → Bool) :
+    cutMeasure (⟨G, s⟩ : CutGraph nf) = fwdMeasure G := rfl
+
+/-- **[RG.12g] Sum over the cuts** of a forward graph `G` of a function of the cut graph, at the
+shared loop variables. -/
+noncomputable def sumCuts {nf : ℕ} (k : ℕ) (G : FGraph nf)
+    (f : (Γ : CutGraph nf) → LoopMomenta Γ → ℂ) : FwdLoop G → ℂ :=
+  fun ℓ => ∑ s ∈ cutsOf nf k G, f ⟨G, s⟩ ℓ
+
+/-- **[RG.12i] Regrouping by forward graph:** a sum over the DIS cut graphs with `gPower = k` is
+the sum over the forward graphs of the sum over their cuts. -/
+theorem sum_disGraphs_eq_sum_forwardGraphs {M : Type*} [AddCommMonoid M] (nf k : ℕ)
+    (f : CutGraph nf → M) :
+    ∑ Γ ∈ disGraphs nf k, f Γ = ∑ G ∈ forwardGraphs nf k, ∑ s ∈ cutsOf nf k G, f ⟨G, s⟩ := by
+  classical
+  rw [forwardGraphs, ← Finset.sum_fiberwise_of_maps_to (g := CutGraph.g)
+    (t := (disGraphs nf k).image CutGraph.g) (fun Γ hΓ => Finset.mem_image_of_mem _ hΓ)]
+  refine Finset.sum_congr (by congr!) fun G _ => ?_
+  symm
+  refine Finset.sum_bij (fun s _ => (⟨G, s⟩ : CutGraph nf)) ?_ ?_ ?_ ?_
+  · intro s hs
+    simp only [cutsOf, Finset.mem_filter, Finset.mem_univ, true_and] at hs
+    simp [hs]
+  · intro s _ t _ h
+    cases h
+    rfl
+  · rintro ⟨g, side⟩ hΓ
+    simp only [Finset.mem_filter] at hΓ
+    obtain ⟨h1, rfl⟩ := hΓ
+    exact ⟨side, by simpa [cutsOf] using h1, rfl⟩
+  · intro s _
+    rfl
+
+/-- **[RG.12h] Collinear scale of a forward graph** `λ*_G(ℓ)` (B25 option (i)): the minimum of
+`λ_R(ℓ)` over the regions `R` that are not maximal, over all cuts of `G`, or `Q` if there is
+none. For a forward graph with one cut it is the collinear scale [RG.12a] of that cut. -/
+noncomputable def fwdCollinearScale (T : TargetSubgraph nf) (k : ℕ) (G : FGraph nf) (Q : ℝ)
+    (ℓ : FwdLoop G) : ℝ :=
+  open Classical in
+  let S : Finset ((s : Fin G.nV → Bool) × Region (⟨G, s⟩ : CutGraph nf)) :=
+    (cutsOf nf k G).sigma fun s => Finset.univ.filter fun R => ¬ IsMax R
+  if h : S.Nonempty then S.inf' h fun p => regionScale T ⟨G, p.1⟩ p.2 ℓ else Q
+
 /-- **[RG.13.d1] Subtraction terms of a DIS cut graph as graph expressions:**
 `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)` applied to the expression [GE.19] of `Γ` ([P2.d1]
 specialized to the region poset of `Γ`). -/

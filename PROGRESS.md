@@ -1187,6 +1187,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.12.1 | `DISFact.regionScale_nonneg` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.12.2 | `DISFact.regionScale_anti` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.12a | `DISFact.collinearScale` | `DISFact/Regions/Approximator.lean` | def | def | Collinear scale |
+| RG.12b | `DISFact.forwardGraphs` | `DISFact/Regions/Approximator.lean` | def | def | Forward graphs |
+| RG.12c | `DISFact.cutsOf` | `DISFact/Regions/Approximator.lean` | def | def | Cuts of a forward graph |
+| RG.12d | `DISFact.FwdLoop` | `DISFact/Regions/Approximator.lean` | abbrev | def | Loop variables of a forward graph |
+| RG.12e | `DISFact.fwdMeasure` | `DISFact/Regions/Approximator.lean` | def | def | Measure on the loop variables of a forward graph |
+| RG.12f | `DISFact.cutMeasure_mk` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.12g | `DISFact.sumCuts` | `DISFact/Regions/Approximator.lean` | def | def | Sum over the cuts |
+| RG.12i | `DISFact.sum_disGraphs_eq_sum_forwardGraphs` | `DISFact/Regions/Approximator.lean` | theorem | proved | Regrouping by forward graph |
+| RG.12h | `DISFact.fwdCollinearScale` | `DISFact/Regions/Approximator.lean` | def | def | Collinear scale of a forward graph |
 | RG.13.d1 | `DISFact.regionTermExpr` | `DISFact/Regions/Approximator.lean` | def | def | Subtraction terms of a DIS cut graph as graph expressions |
 | RG.15.d1 | `DISFact.regionRemainderExpr` | `DISFact/Regions/Approximator.lean` | def | def | Remainder of a DIS cut graph as a graph expression |
 | RG.13 | `DISFact.regionTerm` | `DISFact/Regions/Approximator.lean` | def | def | Subtraction terms of a DIS cut graph |
@@ -1328,7 +1336,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P3.a | `DISFact.powerScale_isBigO_of_lt` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
 | P3.b | `DISFact.sum_isBigO_powerScale` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
 | I.4 | `DISFact.integral_isBigO_of_sub_bounds` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Abstract remainder bound for a difference |
-| P3.e | `DISFact.remainder_isBigO_of_graph` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound for one graph |
+| P3.e | `DISFact.remainder_isBigO_of_graph` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound for one forward graph |
 | P3 | `DISFact.remainder_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound |
 | P3.c | `DISFact.norm_integral_le_of_signed_bound` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Integrating a signed pointwise bound |
 | P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Pointwise combination |
