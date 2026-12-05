@@ -4,8 +4,8 @@ import DISFact.Assembly.Factorize
 # Chapter 9 — Main theorem (P5)
 
 Leading-twist collinear factorization of the inclusive DIS structure functions, order by order
-in `g_s/(4π) = √a_s`, conditional on H2–H5 and per-target finiteness (the remaining part of H1; dim reg itself is
-constructed, decision of the project lead, 2026-12-02, B11).
+in `g_s/(4π) = √a_s`, conditional on H2–H5 and per-target finiteness (the remaining part of H1;
+dim reg itself is constructed, decision of the project lead, 2026-12-02, B11).
 
 Quantifier order: the coefficients `C` are chosen **before** the target (`∃ C, ∀ T`), which is
 what universality means.
@@ -126,8 +126,8 @@ target-independent coefficient functions `C`, each a regular distribution
 scaling (H3) whose renormalized graph sums are finite (H1 finiteness, `ren.FiniteFor T K` for every
 `K`) and
 which obeys the leading-region hypothesis (H4) and the approximator bounds (H5), every power `k`
-of `g_s/(4π)`, structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization scales
-`μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
+of `g_s/(4π)`, structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization
+scales `μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
 `(g_s(μ_r)/4π)^k = a_s(μ_r)^{k/2}`) minus the factorized sum
 `∑_{j ≤ k/2} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(k−2j)}_a(μ_f; μ_r)` at `x` (with `C^{(j)}` the
 coefficient of `a_s^j`; decision Q-D6, 2026-12-02) is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`, for
