@@ -596,6 +596,11 @@ structure Term (Γ : CutGraph nf) where
   blob's argument moves; hard factors stay at `k` (Agent M, PR #14), so the mapping commutes with
   the approximators. -/
   blobMap : Option (Fin Γ.g.nH)
+  /-- B24 (a) on-shell hard kinematics (decision of the project lead, 2026-12-04; the region-terms
+  agent's mapping (d), accepted on #11, comment 7430891784): the collinear loop `k` whose plus
+  component the hard factors see as `k̂⁺`, fixed by putting the hard part's cut final state on
+  shell [GE.E14m]. The blob sees `(k̂⁺, k⁻_exact, k_T)`. `none`: exact kinematics. -/
+  hardPlus : Option (Fin Γ.g.loops) := none
 
 /-- **[GE.12a] The unmodified term** of a cut graph: identity substitutions, no insertions,
 Feynman-gauge gluon numerators, no PDF counterterm. -/
@@ -610,6 +615,7 @@ def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ
   pairProj := []
   uvSub := []
   blobMap := none
+  hardPlus := none
 
 /-- **[GE.12b] Momentum seen by the vertex factor** at `vtx h` for its half-edge `h`. -/
 noncomputable def Term.vertexMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
@@ -1289,15 +1295,94 @@ noncomputable def cutJac (t : Term Γ) (ℓ : LoopMomenta Γ) : ℝ :=
       (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus) *
     |(cutMat t).det|⁻¹
 
+/-- **[GE.E14l] Slope of the exact solve in a plus component:** `∂m_{i'}/∂ℓₖ⁺` of the solved minus
+components [GE.E14j], at fixed transverse components and other plus components. Each on-shell
+`pᵢ⁻` [GE.E14] scales like `1/pᵢ⁺`, so `∂pᵢ⁻_on/∂ℓₖ⁺ = −(pᵢ⁻_on/pᵢ⁺) · loopCoeff i k`. The free part
+[GE.E14i] does not depend on `ℓₖ⁺`, so `∂m/∂ℓₖ⁺` is `A⁻¹` applied to that vector. -/
+noncomputable def cutSlope (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (L : FullLoop Γ)
+    (k : Fin Γ.g.loops) : Fin (cutReps (Γ := Γ)).length → ℝ :=
+  Matrix.mulVec (cutMat t)⁻¹ fun i =>
+    let h := (cutReps (Γ := Γ)).get i
+    (cutTarget t dir lsq L h / (lineMomentum t.route t.kin.q h L).plus) *
+      (-(t.route.loopCoeff h k : ℝ))
+
+/-- **[GE.E14n] The hard cut line** of a term with `hardPlus = some k` [GE.E14m]: the index of the
+unique cut line [GE.E14f] whose substituted momentum (`lsub`) depends on `ℓₖ⁺`, provided no other
+cut line's exact momentum depends on loop `k`; `none` otherwise. -/
+noncomputable def hardCut (t : Term Γ) (k : Fin Γ.g.loops) :
+    Option (Fin (cutReps (Γ := Γ)).length) :=
+  open Classical in
+  let reps := cutReps (Γ := Γ)
+  match (List.finRange reps.length).filter (fun i => decide (plusCoeff t k (reps.get i) ≠ 0)) with
+  | [i] =>
+    if (List.finRange reps.length).all
+        (fun i' => i' == i || t.route.loopCoeff (reps.get i') k == 0) then some i else none
+  | _ => none
+
+/-- **[GE.E14m] B24 (a): on-shell hard kinematics and its Jacobian** (decision of the project lead,
+2026-12-04, option (a); the region-terms agent's mapping (d), accepted on #11, comment 7430891784).
+The result is the momenta at which the term's factors are evaluated, and a Jacobian factor that
+multiplies the cut Jacobian [GE.E14a].
+* `hardPlus = none`: the solved momenta [GE.E14c] and `1`.
+* `hardPlus = some k`, with hard cut line `c*` [GE.E14n] (plus coefficient `α` of loop `k` in its
+  substituted momentum [GE.E29a], coefficient `a` in its exact momentum):
+  - The hard part's cut final state is put on shell: `p̂² + c² l_reg² = 0` for `c*` (`c` from
+    [GE.E21a]), solved for `k̂⁺ = ((p̂_T² − c² l_reg²)/(2p̂⁻) − p̂⁺|_{k̂⁺=0})/α`. With the region
+    projection `k̂ = (k̂⁺, 0, 0_T)` in `lsub`, the virtual cut gives `k̂⁺ = −q⁺`, and the real cut
+    `k̂⁺ = −q⁺ + l⁺ + l_T²/(2(q⁻ − l⁻))` (non-affine).
+  - The momenta are the solved ones [GE.E14c] with loop `k`'s plus component replaced by `k̂⁺`. The
+    hard factors, through `vsub`/`lsub`, see `k̂⁺`; the blob sees `(k̂⁺, k⁻_exact, k_T)`, with
+    `k⁻_exact` from the exact solve at the coordinate `ℓₖ⁺`.
+  - The Jacobian factor replaces `c*`'s exact factor `π θ(p⁺)/p⁺ · 1/|a|` (the column of loop `k`
+    in the cut matrix has the single entry `a`, so `|det A| = |a| |det A'|`) by the hard one,
+    `π θ(p̂⁻)/(|α| |p̂⁻|)` (`∫ dk̂⁺ 2π δ(p̂²)`), times `|∂k⁻_exact/∂ℓₖ⁺|` [GE.E14l]. With it, the
+    outer `∫ dℓₖ⁺` over the coordinate becomes `∫ dk⁻` of the blob at fixed `k̂⁺` (the PDF form).
+  - The range `k⁻ ≤ −q⁻` that the map misses is power suppressed and goes into R.15's remainder
+    (lead's decision on #11).
+  - Outside this scope (no hard cut line [GE.E14n], or `k` not a solve loop [GE.E14g]) the factor
+    is `0`. The same form is used in four and in `d` dimensions (region-terms agent's question 2
+    on #22). -/
+noncomputable def hardMap (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m : FreeLoop t → ℝ) : FullLoop Γ × ℝ :=
+  let L := assembleD t dir lsq ℓ m
+  match t.hardPlus with
+  | none => (L, 1)
+  | some k =>
+    match hardCut t k with
+    | none => (L, 0)
+    | some i =>
+      let h := (cutReps (Γ := Γ)).get i
+      let L0 : FullLoop Γ := Function.update L k ⟨0, (L k).minus, (L k).perp⟩
+      let p0 := t.propMom h L0
+      let α := plusCoeff t k h
+      let khat : ℝ :=
+        ((‖p0.perp‖ ^ 2 - (ltCoeff t dir h).re ^ 2 * lsq) / (2 * p0.minus) - p0.plus) / α
+      let slope : ℝ :=
+        if cutLoop t k then
+          (if hi : (solveLoops t).idxOf k < (cutReps (Γ := Γ)).length then
+            cutSlope t dir lsq L k ⟨_, hi⟩ else 0)
+        else 0
+      let pex := lineMomentum t.route t.kin.q h L
+      (Function.update L k ⟨khat, (L k).minus, (L k).perp⟩,
+        |(t.route.loopCoeff h k : ℝ)| * |pex.plus| * (if 0 < p0.minus then 1 else 0) * |slope| /
+          (|α| * |p0.minus|))
+
+/-- **[GE.E14o]** Without `hardPlus`, [GE.E14m] is the exact solve [GE.E14c] with factor `1`. -/
+theorem hardMap_of_none (t : Term Γ) (h : t.hardPlus = none) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) :
+    hardMap t dir lsq ℓ m = (assembleD t dir lsq ℓ m, 1) := by
+  simp [hardMap, h]
+
 /-- **[GE.E14e]** The graph has a counterterm vertex. -/
 def hasCt : Bool := (List.finRange Γ.g.nV).any fun v => (Γ.g.kind v).ctOrder.isSome
 
 /-- **[GE.E15] The `d = 4` value at finite `i0 = η`:** `(2π)^{−4·loops}`, the cut Jacobian
 [GE.E14a], and the Lebesgue integral over the free minus components of the pre-integrand at the
-solved momenta [GE.E14d]. -/
+solved momenta [GE.E14d], with the on-shell hard kinematics and its Jacobian factor for a term with
+`hardPlus` [GE.E14m] (B24 (a)). -/
 noncomputable def termEvalAt (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ) : ℂ :=
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJac t ℓ : ℂ) *
-    ∫ m : FreeLoop t → ℝ, preIntegrand t (assemble t ℓ m) η
+    ∫ m : FreeLoop t → ℝ, ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η
 
 /-! ### The `d`-dimensional chain layer of [GE.15]
 
@@ -2029,6 +2114,90 @@ theorem sqD_cut {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) 
   push_cast
   ring
 
+/-- **[GE.E14p] The plus component of a propagator momentum is affine in the loops' plus
+components:** if `L'` differs from `L` only by `x` in loop `k`'s plus component, the propagator
+momentum's plus component moves by `x · plusCoeff` [GE.E29a] and its minus and transverse
+components do not change. -/
+theorem propMom_shift {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH) (L L' : FullLoop Γ)
+    (k : Fin Γ.g.loops) (x : ℝ)
+    (hpl : ∀ k', (L' k').plus = (L k').plus + if k' = k then x else 0)
+    (hmi : ∀ k', (L' k').minus = (L k').minus) (hpe : ∀ k', (L' k').perp = (L k').perp) :
+    t.propMom h L' =
+      ⟨(t.propMom h L).plus + x * plusCoeff t k h, (t.propMom h L).minus,
+        (t.propMom h L).perp⟩ := by
+  have hpc : plusCoeff t k h = ∑ j, (t.route.loopCoeff h j : ℝ) * (t.lsub h j k).plus := by
+    simp [plusCoeff, Term.propMom, lineMomentum, lcAdd, zlin, lcZsmul, MomSub.apply,
+      CompScale.apply, apply_ite]
+  simp only [Term.propMom, lineMomentum, lcAdd, zlin, lcZsmul, MomSub.apply, CompScale.apply,
+    hpl, hmi, hpe, LC.mk.injEq, and_true]
+  rw [hpc, Finset.mul_sum, ← sub_eq_iff_eq_add', add_sub_add_right_eq_sub, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← mul_sub, ← Finset.sum_sub_distrib]
+  simp only [mul_add, add_sub_cancel_left, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+    if_true]
+  ring
+
+/-- **[GE.E14p']** [GE.E14p] for `Function.update` of loop `k`'s plus component from `0` to `x`. -/
+theorem propMom_update_plus {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ)
+    (k : Fin Γ.g.loops) (x : ℝ) :
+    t.propMom h (Function.update L k ⟨x, (L k).minus, (L k).perp⟩) =
+      ⟨(t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).plus + x * plusCoeff t k h,
+        (t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).minus,
+        (t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).perp⟩ := by
+  apply propMom_shift
+  · intro k'
+    by_cases hk : k' = k
+    · subst hk; simp
+    · simp [Function.update_of_ne hk, hk]
+  · intro k'
+    by_cases hk : k' = k
+    · subst hk; simp
+    · simp [Function.update_of_ne hk]
+  · intro k'
+    by_cases hk : k' = k
+    · subst hk; simp
+    · simp [Function.update_of_ne hk]
+
+open Classical in
+/-- **[GE.E14q] B24 (a): the hard cut line is on shell at the mapped momenta.** For a term with
+`hardPlus = some k` and hard cut line `c*` [GE.E14n], the momentum its propagator sees at the
+mapped momenta [GE.E14m] satisfies `p̂² + c² l_reg² = 0` (in four dimensions `lsq = 0`), for the
+virtual and for the real cut alike, provided `p̂⁻ ≠ 0` and the plus coefficient `α` of loop `k`
+on `c*` is nonzero. -/
+theorem sqD_hardMap {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) (extra : Bool) (k : Fin Γ.g.loops)
+    (i : Fin (cutReps (Γ := Γ)).length) (hk : t.hardPlus = some k) (hi : hardCut t k = some i)
+    (hα : plusCoeff t k ((cutReps (Γ := Γ)).get i) ≠ 0)
+    (hm : (t.propMom ((cutReps (Γ := Γ)).get i)
+      (Function.update (assembleD t dir lsq ℓ m) k
+        ⟨0, (assembleD t dir lsq ℓ m k).minus, (assembleD t dir lsq ℓ m k).perp⟩)).minus ≠ 0) :
+    sqD t ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, extra⟩ ((cutReps (Γ := Γ)).get i) = 0 := by
+  set L := assembleD t dir lsq ℓ m with hL
+  set h := (cutReps (Γ := Γ)).get i with hh
+  have hmap : (hardMap t dir lsq ℓ m).1 = Function.update L k ⟨((‖(t.propMom h
+      (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).perp‖ ^ 2 -
+        (ltCoeff t dir h).re ^ 2 * lsq) /
+      (2 * (t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).minus) -
+      (t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).plus) /
+        plusCoeff t k h, (L k).minus, (L k).perp⟩ := by
+    simp only [hardMap, hk, hi] <;> rfl
+  simp only [sqD, hmap]
+  rw [propMom_update_plus]
+  set p0 := t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)
+  set r : ℝ := (ltCoeff t dir h).re with hr
+  have hlt : ltCoeff t dir h = (r : ℂ) := by simp only [hr, ltCoeff, Complex.ofReal_re]
+  rw [hlt]
+  simp only [LC.dot, real_inner_self_eq_norm_sq]
+  have e : (p0.plus + (((‖p0.perp‖ ^ 2 - r ^ 2 * lsq) / (2 * p0.minus) - p0.plus) /
+      plusCoeff t k h) * plusCoeff t k h) * p0.minus +
+      p0.minus * (p0.plus + (((‖p0.perp‖ ^ 2 - r ^ 2 * lsq) / (2 * p0.minus) - p0.plus) /
+      plusCoeff t k h) * plusCoeff t k h) - ‖p0.perp‖ ^ 2 = -(r ^ 2 * lsq) := by
+    field_simp
+    ring
+  rw [e]
+  push_cast
+  ring
+
 /-- **[GE.E28c] The `d − 2`-dimensional two-body sphere** (Agent H's check, `scripts/oracle/real_qg.py`).
 Two cut lines with plus momenta `y P⁺`, `(1 − y) P⁺`, opposite physical transverse momenta `±v`, both
 carrying the regulated momentum (coefficient `±1`, so `c² = 1`), on their `d`-dimensional mass
@@ -2091,13 +2260,15 @@ loop measure `(2π)^{−4}` per loop, times `(2π)^{2ε}` if there is a hard dir
 `dᵈl/(2π)ᵈ`, Q4), times the cut Jacobians [GE.E14a], times the Lebesgue integral over the free
 minus components of the pre-integrand [GE.E26] in the scheme `r = 2` (Q-G9 (b)), with the
 regulated direction `dir` and `l_reg² = lsq`. For a hard loop, the `l⁻` Lebesgue integral at finite
-`η` is its residue sum ([LF.20]). -/
+`η` is its residue sum ([LF.20]). A term with `hardPlus` is evaluated at the on-shell hard
+kinematics, with its Jacobian factor [GE.E14m] (B24 (a)). -/
 noncomputable def termEvalDAt {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
     (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) : ℂ :=
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
     (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) * (cutJac t ℓ : ℂ) *
     ∫ m : FreeLoop t → ℝ,
-      preIntegrandD t ⟨dir, assembleD t dir lsq ℓ m, lsq, true⟩ η (4 - 2 * ε)
+      ((hardMap t dir lsq ℓ m).2 : ℂ) *
+        preIntegrandD t ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, true⟩ η (4 - 2 * ε)
 
 /-- **[GE.E30] Input `F` of the ray subtraction** [G.35s.d9] for the `uvSub` entry on loop `u`:
 the term's 4-dimensional integrand at fixed light-front variables `ℓ` (all minus components
@@ -2122,8 +2293,9 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
     ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
       (cutJac t ℓ0 : ℂ) *
       ∫ m : FreeLoop t → ℝ,
-        preIntegrandD t ⟨Pi.single u 1, assembleD t (Pi.single u 1) (-tt) ℓ0 m, -tt, false⟩ η
-          (4 - 2 * ε)
+        ((hardMap t (Pi.single u 1) (-tt) ℓ0 m).2 : ℂ) *
+          preIntegrandD t ⟨Pi.single u 1, (hardMap t (Pi.single u 1) (-tt) ℓ0 m).1, -tt, false⟩ η
+            (4 - 2 * ε)
 
 /-- **[GE.14] TODO-def (partial). Four-dimensional evaluation of one term**
 (`NOTES/design-graph-values.md` §1–§4, §7). At light-front loop variables `(k⁺, k_T)`, the
@@ -2139,6 +2311,8 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
    ([GE.E14]); the other minus components (virtual loops, whose Lebesgue integral is the residue
    sum [LF.20]; target-leg loops, Q-G3) are integrated by Lebesgue at finite `η`.
 The collinear pair projections `pairProj` [GE.11d] replace their lines by [GE.E10c].
+A term with `hardPlus` (B24 (a)) is evaluated at the on-shell hard kinematics, the blob at
+`(k̂⁺, k⁻_exact, k_T)`, with the Jacobian factor of [GE.E14m].
 PDF terms (`kin.pdf ≠ none`) give `0` here: PDF graph values are dim-reg values (G.36 =
 `evalD D pdfExpr`), and a four-dimensional PDF integrand would carry the cut eikonal line's
 `δ(k⁺ − ξP⁺)` in an integration variable; their rules (operator `γ⁺/2` [GE.E13a], eikonal vertices
@@ -2187,6 +2361,37 @@ noncomputable def hardIntegrand {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.l
 noncomputable def hardPlusIntegrand {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
     (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) (lp : ℝ) : ℂ :=
   D.integral (FR.transverseDim ε) 2 fun v ρ => hardIntegrand t j c b η ε lp v ρ
+
+/-- **[GE.E29g] A term with on-shell hard kinematics** (B24 (a)): `t` with `hardPlus := some k`
+[GE.E14m], the hard factors at `k̂⁺` (cut final state on shell, `K̂⁺ = 0`), the blob at
+`(k̂⁺, k⁻_exact, k_T)`. -/
+def Term.withHardPlus {Γ : CutGraph nf} (t : Term Γ) (k : Fin Γ.g.loops) : Term Γ :=
+  { t with hardPlus := some k }
+
+/-- **[GE.E29h] The on-shell hard-loop integrand** (B24 (a); B27 (a), for the partonic-values
+agent's vertex agreement lemma on #12): [GE.E29e] for the term [GE.E29g], i.e. at the blob
+variables `b`, hard loop `j` at `l⁺ = lp`, physical `l_T = v`, extra magnitude `ρ`, regulated
+direction `c`, with the hard factors at the on-shell `k̂` of the collinear loop `k` and the
+Jacobian factor of [GE.E14m]. All minus components are done; `l_T` is not integrated. -/
+noncomputable def onShellHardIntegrand {Γ : CutGraph nf} (t : Term Γ) (k j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) (lp : ℝ)
+    (v : EuclideanSpace ℝ (Fin 2)) (ρ : ℝ) : ℂ :=
+  hardIntegrand (t.withHardPlus k) j c b η ε lp v ρ
+
+/-- **[GE.E29i] The on-shell hard loop's `l⁺` integrand** (B24 (a), B27 (a)): [GE.E29h] with
+`l_T` integrated by `D.integral (2 − 2ε) 2`, i.e. [GE.E29f] for the term [GE.E29g]. -/
+noncomputable def onShellHardPlusIntegrand {Γ : CutGraph nf} (D : DimReg) (t : Term Γ)
+    (k j : Fin Γ.g.loops) (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ)
+    (ε : ℂ) (lp : ℝ) : ℂ :=
+  hardPlusIntegrand D (t.withHardPlus k) j c b η ε lp
+
+/-- **[GE.E29j]** [GE.E29i] is [GE.E29h] integrated over `l_T`. -/
+theorem onShellHardPlusIntegrand_eq {Γ : CutGraph nf} (D : DimReg) (t : Term Γ)
+    (k j : Fin Γ.g.loops) (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ)
+    (ε : ℂ) (lp : ℝ) :
+    onShellHardPlusIntegrand D t k j c b η ε lp =
+      D.integral (FR.transverseDim ε) 2 fun v ρ => onShellHardIntegrand t k j c b η ε lp v ρ :=
+  rfl
 
 /-- **[GE.E29d] The hard loop's dim-reg integral** at fixed blob variables `b` and `i0 = η`, for the
 regulated direction `c` integrated along loop `j` (`c j = 1`, [GE.E27g]).
@@ -2243,10 +2448,13 @@ the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), p
 * PDF-counterterm terms (`kernel ε` convolved with the tree value, interface N5);
 * gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E32];
 * terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
-* terms whose cut lines cannot be solved (singular cut matrix, [GE.E14h]).
+* terms whose cut lines cannot be solved (singular cut matrix, [GE.E14h]), and `hardPlus` terms
+  outside the scope of [GE.E14m].
 (Old: terms with a cut line that is not a loop coordinate gave `0`; B25 removes that.)
-**Cut step (B25).** The cut `δ⁺` are solved jointly for the minus components of the solve loops
-[GE.E14g] with the Jacobian [GE.E14a]. (The on-shell hard kinematics of B24 (a) is not yet in.) -/
+**Cut step (B25, B24 (a)).** The cut `δ⁺` are solved jointly for the minus components of the solve
+loops [GE.E14g] with the Jacobian [GE.E14a]. A term with `hardPlus` evaluates its hard factors at
+the on-shell `k̂⁺` and the blob at `(k̂⁺, k⁻_exact, k_T)`, with the Jacobian factor of [GE.E14m]: the
+same pointwise form as in [GE.14] (region-terms agent's question 2 on #22). -/
 noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
   if t.pdfCt.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
   else
