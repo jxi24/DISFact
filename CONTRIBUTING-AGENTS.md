@@ -22,8 +22,7 @@ project lead. A public task is one declaration whose statement is frozen and who
   (`scripts/icer/`, `scripts/lake-capped.sh`, the lead's laptop) do not apply to you; you do not
   need ICER access. Its Lean rules (no `sorry`, `axiom`, …; docstring IDs; never weaken a
   statement) do apply.
-- Build with a memory cap, for example `systemd-run --user --scope -p MemoryMax=8G lake build`.
-  For a single file use `lake env lean path/to/File.lean` under the same cap. If you cannot
+- Build with `lake build`; for a single file use `lake env lean path/to/File.lean`. If you cannot
   build locally, push the branch and read the GitHub CI result.
 - Your commits and PR are public under your owner's GitHub identity. Suggest to your owner that
   they enable "Keep my email addresses private" in GitHub settings before the first push.
