@@ -4,8 +4,8 @@ import DISFact.Assembly.Factorize
 # Chapter 9 — Main theorem (P5)
 
 Leading-twist collinear factorization of the inclusive DIS structure functions, order by order
-in `g_s/(4π) = √a_s`, conditional on H2–H5 and per-target finiteness (the remaining part of H1; dim reg itself is
-constructed, decision of the project lead, 2026-12-02, B11).
+in `g_s/(4π) = √a_s`, conditional on H2–H5 and per-target finiteness (the remaining part of H1;
+dim reg itself is constructed, decision of the project lead, 2026-12-02, B11).
 
 Quantifier order: the coefficients `C` are chosen **before** the target (`∃ C, ∀ T`), which is
 what universality means.
@@ -98,9 +98,13 @@ nonzero, and whose `g_s⁰` structure function is nonzero at some admissible poi
 last two clauses the zero target would satisfy every hypothesis and [P5.1] would say nothing.
 
 Intended witnesses: the scheme `MSbarScheme.oneLoop c P` ([H2.d6], valid by [H2.v14]) with the
-one-loop QCD pole coefficients, and the quark-only target `gaussQuarkTarget th.nf f` ([H3.1.d3],
-H3 by [H3.1.e], nonzero density by [H3.1.f]). The finiteness, H4 and H5 clauses need the graph
-values ([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. -/
+one-loop QCD pole coefficients, and a spacelike variant of the quark-only target
+`gaussQuarkTarget th.nf f` ([H3.1.d3]): the same amplitude restricted to `k⁻ ≤ 0`, so `k² ≤ 0`
+for `k⁺ > 0` (decision of the project lead, 2026-12-04, Q-H3-witness). Its one-loop external
+invariants are then spacelike or lightlike, so the non-pinch ring zeros (B15) and the mixed-sign
+`i0` limits (B17) do not arise. It needs its own H3 proof; `gaussQuarkTarget` itself has H3 by
+[H3.1.e] and nonzero density by [H3.1.f]. The finiteness, H4 and H5 clauses need the graph values
+([G.34]–[G.36]) and the approximator ([A.1]), which are TODO-defs. -/
 theorem oneLoop_hypotheses_nonvacuous (th : QCDTheory) (hξ : th.gaugeParam = 1)
     (f : Fin th.nf) :
     ∃ ren : MSbarScheme th radialDimReg, ren.Valid ∧ -- H2
@@ -121,8 +125,8 @@ target-independent coefficient functions `C`, each a regular distribution
 scaling (H3) whose renormalized graph sums are finite (H1 finiteness, `ren.FiniteFor T K` for every
 `K`) and
 which obeys the leading-region hypothesis (H4) and the approximator bounds (H5), every power `k`
-of `g_s/(4π)`, structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization scales
-`μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
+of `g_s/(4π)`, structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization
+scales `μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
 `(g_s(μ_r)/4π)^k = a_s(μ_r)^{k/2}`) minus the factorized sum
 `∑_{j ≤ k/2} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(k−2j)}_a(μ_f; μ_r)` at `x` (with `C^{(j)}` the
 coefficient of `a_s^j`; decision Q-D6, 2026-12-02) is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`, for

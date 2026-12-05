@@ -35,6 +35,10 @@ integrated in dim reg with MS-bar PDF renormalization (`regionTermValue` [P4.d1]
 split `F = ∑∫ remainder + lim_ε ∑ regionTermValue` for n ≤ 1; P4 is the ε → 0 limit of the
 dim-reg region terms. All-order formulation of H4/H5 → D. Soper (Q10).
 
+*Beyond one loop (Agent M, 2026-12-04, lead's review of #22 item 6):* the option (iii′)
+integrand-level UV subtractions need one compensator per divergent subgraph, organized by the
+forest structure of nested and overlapping divergences. Not needed for P5.1.
+
 ## B2 — main theorem at μ ≤ 0 — RESOLVED (Q16: `0 < μr`, `0 < μf` added)
 
 *Affects:* `dis_factorization` [P5].
@@ -44,7 +48,7 @@ The ε → 0 limits in `F` and `pdf` (`limUnder`) need not exist, so both sides 
 statement is probably unprovable. A hypothesis `0 < μ` would fix this. It changes the approved shape,
 so it needs approval → Q16.
 
-## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; off the critical path, scheduled after the massless case
+## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; full repair now, on the critical path (2026-12-04)
 
 *Affects:* `radialDimReg` [P0], `radialDimReg_wilsonAxioms` [P0b].
 
@@ -82,6 +86,18 @@ B3. The partonic check is at `r = 0` throughout. With a real H3 target the hard 
 but at fixed `l^±` the transverse masses are generically nonzero, so no summand is scaleless. What
 blocks the real-target case is B11 work item 2 (`M² < 0` with `i0`, cut deltas, target-amplitude
 factors) together with O1 of `design-lightfront.md`.
+
+**Moved onto the critical path (project lead, 2026-12-04): full repair now.** Decision Q-G9 (b)
+puts every hard loop at `r = 2` (`D.integral (2 − 2ε) 2`), so `r ≥ 1` is the normal case. The
+computed values are not affected (no one-loop summand is scaleless at fixed `l^±`; argued in G's
+`hardValue` docstring, #24), but every proof that splits an `r = 2` integrand needs linearity, and
+P0b is false for `r ≥ 1` until the repair. Scope:
+1. Repair `radialDimReg` per `NOTES/design-dimreg.md` §4 (IR pieces around every singular point,
+   UV piece outside them, each continued from its own half-plane), so that P0b holds for `r ≥ 1`.
+2. Re-check every proved lemma about `radialDimReg` values (P0 lemmas, G.35s.6–7, `endpointDR`
+   users) against the new definition.
+3. Then B11 work item 3 (P0a.4 and the `r = 2` moment identities) on the repaired definition.
+Owner: one new agent (the earlier agents are retired; assigned when the new agents start).
 
 **Repair status (2026-12-04, branch `agent-dr-b3`, PR #28).** The definition is repaired
 (single-ball form, confirmed by the lead, `design-dimreg.md` §4). What is proved and what is open:
@@ -315,6 +331,11 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
    2026-12-03).
 3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
    tie the dim-reg graph value to the 4-dimensional integrand.
+   **Scheduled (project lead, 2026-12-04), after the B3 repair and by the same agent:** prove P0a.4
+   `radialDimReg_eq_lebesgue` as stated, and the two `r = 2` moment identities that N.E5
+   `same_scheme` takes as inputs, `⟨v²⟩ = (2/(d−2))T` and `⟨l_ε²⟩ = ((d−4)/(d−2))T` for
+   `D.integral (2 − 2ε) 2`, both against the repaired definition (see B3). Work item 2 is in progress in G's `termEvalD` (#24) and M's
+   `uvSubtraction` (#22).
    *Scope (project lead, 2026-12-04, PR #28):* on the good class only (integrands with a stable
    radius, `radialDimReg_eq_lebesgue_of_good`), plus stable radii for the `r = 2` families on the
    one-loop R.15 path; full P0a.4 / P0b deferred until after P5.1. See the B3 decision.
@@ -359,6 +380,10 @@ G.35); then (4) B12.5, moved forward from phase T: the real-target cut-line conv
 G.35 (self-energy and counterterm insertions on the cut quark line), and whether H5 `integrable` is
 stated per sum of cuts of each forward graph. W.1b depends on the cut-line convention, so it is
 settled together with (3) if needed.
+
+*B12.5, H5 per sum of cuts: SETTLED (project lead, 2026-12-04, B21 condition 1, option (A)).* H5
+`integrable` and the remainder are stated per sum of cuts of each forward graph. (The cut-line
+convention part of B12.5 is unchanged by this.)
 
 ## B16 — no counterterm for the EM current: `FiniteFor` fails at k = 2 with MS-bar `ctQuark` — DECIDED 2026-12-03 (F1), done
 
@@ -423,6 +448,10 @@ neighbourhood of `0`, for a flavor-`f` target with `F⁽⁰⁾ ≠ 0` somewhere)
 that set is `cutMeasure`-null, which depends on the TODO-defs `regionScale` and `cutMeasure`.
 Suggest either a lemma "`{λ* = 0}` is null" once those are filled, or define the weight with an
 explicit `if λ = 0 then 1`-style convention.
+
+**Decision (project lead, 2026-12-04): nullness lemma, H5 unchanged.** `cutMeasure` is now
+`volume` (#14). Whoever fills [RG.12] `regionScale` (TODO-def, #11) also proves that `{λ* = 0}` is
+`volume`-null, which makes the junk value harmless. `accuracyWeight` is not changed.
 
 ## B14 — `DiracTraceRules` has a model only at `d = 4` — RESOLVED 2026-12-03
 
@@ -514,6 +543,14 @@ Marked REVISIT.**
 - alternatively, (a): restrict H3 to legs with `k² ≤ 0` (needs a new witness in place of
   `gaussTarget`).
 
+**P5.V and B15 (project lead, 2026-12-04).** The H3.1 witness `gaussQuarkTarget` [H3.1.d3] has
+the support of `gaussTarget`, including timelike legs (`k⁻ > 0`, small `k_T`), so the H4/H5 clause
+of P5.V `oneLoop_hypotheses_nonvacuous` would depend on (b′) for it. Decision (item 9 of the
+2026-12-04 review, see B17): P5.V uses a **spacelike witness** instead, a variant supported on
+`k⁻ ≤ 0` (so `k² ≤ 0` for `k⁺ > 0`). Then every one-loop external invariant is spacelike or
+lightlike, there is no ring, and P5.V does not depend on (b′). (b′) stays the decision for the
+general class of targets in P5.1; the REVISIT points above stand, for phase T.
+
 "Phase C first" remains the plan for building the machinery.
 
 ## B17 — `i0` limit of E1 products when the real parts `Bᵢ` have mixed signs (Agent J2, 2026-12-03) — PHASE T
@@ -551,6 +588,23 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    `x_±^W` in `W` with the endpoint machinery of P0.E2 (`endpointDR`), splitting the `t`-integral
    at `t*`.
 
+**P5.V (project lead, 2026-12-04).** B17 would lie on the P5.V path for the H3.1 witness
+`gaussQuarkTarget`: its timelike legs give mixed-sign masses in the `FiniteFor 2` clause. Decision:
+P5.V uses a spacelike witness, a variant of `gaussQuarkTarget` supported on `k⁻ ≤ 0` (`k² ≤ 0`),
+so every one-loop mass is `≥ 0` and P0.FP.E18 applies. It needs its own H3 proof (support, decay,
+Hölder): a momentum cutoff is outside [H3.2] `mulWeight`. H3 and the statement of P5.V are
+unchanged; `gaussQuarkTarget` stays the H3.1 witness. B17 itself stays parked until phase T.
+
+
+*Phase-T check of the vertex constant (#13 decision 3; Agent M, 2026-12-03,
+`NOTES/report-agent-M-phaseT-vertex.md`):* a single scalar `μ_V` fails for real targets. The
+`l⁺`-integrated UV coefficient is
+`½(1 − ε)γ^μ_∥ + ½(1 − 2ε)γ^μ_⊥ + ε(K⁻/k⁺)n̄^μγ⁺`, which is covariant at `ε = 0` only. Exact phase C
+(`K⁺ = 0`) misses a zero mode, so `μ_V² = μ_r² e²` applies only to that integrand. Option (iii′),
+a generic finite compensator `−∂_ε ā_ε · b(l_T²)` at `μ = μ_r` ([G.35s.5], proved), was
+**adopted by the project lead on 2026-12-04**. The 4-d remainder in H5/R.15 stays as it is (a
+`d`-dimensional remainder and a separate finite-renormalization constant were considered and
+rejected). The G.35, R.15, [G.35s.d2] and [G.35s.3] docstrings are amended (wording only, PR #22).
 
 ## B19 — real target: final-state singularities lie inside the target-leg integral — DECIDED 2026-12-03: option (A), H3 Hölder clause (PR #18); REVISIT (B)
 
@@ -574,6 +628,8 @@ amplitude with the final-state contour deformed (as B15 (b′)), `F` as a discon
 PR #18: `CollinearScaling.holder` with `decayWeight`, `collinearDist`, `InteriorConserving`;
 `gaussTarget` re-proved). It supersedes an earlier "moved to phase T". REVISIT (B): Collins's
 locally averaged statement (§11.2.1) on the uncut amplitude, for non-smooth targets and `x → 1`.
+*Reviewed (project lead, 2026-12-04):* (B) stays parked until phase T, or earlier if a
+target that is not smooth or the `x → 1` endpoint becomes a goal. (A) is unchanged.
 
 *One exponent suffices at one loop (Agent M, 2026-12-03):* near `K² → 0` the summed cuts are at
 worst `[ln^m(K²)/K²]₊` (soft and collinear coincide: one pole times logs, no higher power). With
@@ -582,3 +638,167 @@ worst `[ln^m(K²)/K²]₊` (soft and collinear coincide: one pole times logs, no
 target-leg integral (G.34) is analytic for `Re ε < α`, which contains `ε = 0`. The mapping
 `k → k̂` (change `k⁺` only, so that `K̂² = 0`) keeps momentum conservation and, for `x` in the
 interior, the margin of `InteriorConserving`.
+
+## B21 — exact `K⁺ = 0` kinematics: the transverse vertex asymptote misses a zero mode (pole) — DECIDED 2026-12-04: option (b); condition 1 → option (A), per sum of cuts (lead, 2026-12-04)
+
+*Found by Agent M, 2026-12-04 (`NOTES/report-agent-M-phaseT-vertex.md` §5), while preparing the
+lead's end-to-end check (item 4 of the review of #22). Affects:* region terms built with `T_H` from
+`disIntegrand`'s subtractions (P4, P4.d1), and any `K⁺ = 0` use of [G.35s.d8].
+
+For the light-front current vertex, the region `0 < l⁺ < K⁺` contributes to the large-`l_T`
+coefficient a term that stays finite as `K⁺ → 0` (a zero mode), **only in the transverse
+components** `μ ⊥`. In units where the covariant pole is `½`, it is `+1` (region I) against `−½` (region II).
+At exactly `K⁺ = 0`, region I is gone and the transverse asymptote's **pole** has the wrong sign.
+The `−g_{μν}` projection in phase C sees only transverse components. The compensator fixes finite
+parts, not poles, so `DR[T_H s] ≠ −(MS-bar counterterm)` at `K̂⁺ = 0`.
+- **Not affected:** `disIntegrand` (real target, `K⁺ > 0`): R.15's scheme lemma, H5, and
+  `uvSubtraction` there.
+- **Affected:** region-term hard parts, if their UV subtraction is `T_H` of the real-target
+  subtraction (pointwise substitution `k → k̂`, `K̂⁺ = 0`).
+Options:
+- (a) Keep the zero mode explicitly: `T_H` of the subtraction keeps a `δ(l⁺)` term, the
+  `K⁺ → 0` limit in the sense of distributions, with the coefficient computed in closed form.
+- (b) Define the UV subtraction of region-term hard parts directly in dim reg as the MS-bar
+  counterterm, and prove that the subtraction identity P3.2 still closes, with the difference
+  `T_H s − ct` controlled.
+- (c) Re-derive which pieces of G's phase-C vertex (the `Γ(−ε) x^{−1−ε}` endpoint term) carry the
+  missing UV pole, and subtract at the endpoint as well.
+*Decision (project lead, 2026-12-04, comment on PR #22): option (b), conditional.* The UV
+subtraction of region-term hard parts is the MS-bar counterterm in dim reg, not `T_H s`. Region
+terms are evaluated by `evalD`, which is covariant, so the `K̂⁺ = 0` zero mode does not arise there.
+`disIntegrand` (`K⁺ > 0`) keeps `s` with the (iii′) compensator. Owners: M (this record and the
+check, with I); I (`approxTerm`/`regionTermExpr` carry `ct`, after the check passes); G (`uvSub` for
+`disIntegrand` only). **Conditions (check by M with I, reported on #22):**
+1. `T_H(Γ − s)`, or whatever the hard-region remainder contains, is integrable in 4D at the
+   `l⁺ → 0` endpoint. If this fails, stop and report: the hard region's treatment of `l⁺ → 0` has
+   to be revisited.
+2. The pole mismatch `DR[T_H s] + ct` cancels between the region terms and the 4D remainder, i.e.
+   P3.2 closes with `T_H s − ct` controlled, so that R.15 and P4 keep their `ε → 0` limits.
+*Status of the check (Agent M, 2026-12-04, end of session):* open.
+- Condition 1: my preliminary "FAIL" (#22, comment 7410103052) assumed the K-gluon `n^β` at the `H`
+  end and is **retracted**. With I's convention (#22, 11:32: `l^μ` at the `H` end, `n^ν` at the `A`
+  end, `l` exact), the soft limit of `T_H C_cΓ` is `(n·k̂)/((n·l)(k̂·l))`, which with `n ∥ K̂` in
+  phase C equals the eikonal `(K̂·k̂)/((K̂·l)(k̂·l))` of `T_HΓ`. So the leading soft `x⁻¹` cancels
+  in `T_H(Γ − C_cΓ)`. What remains to check is subleading-soft integrability at `l⁺ → 0`, the
+  projector `(γ⁻/2) … (L_R γ⁺/2 L_L)` and the unprojected `A`–`H` lines, done explicitly with
+  I's [RG.11.d8].
+- Condition 2: P3.2 under (b) closes iff `DR[T_H(s − C_c s)] → 0` (given `DR[s] − ct → 0` at
+  `K⁺ > 0` by (iii′)); this needs the explicit `C_c s` from [RG.11.d8].
+
+*Result of the check (B21 agent, 2026-12-04; `scripts/b21_check.py`, pure Python, < 1 s).*
+**Condition 1 fails per graph. The failure is a soft endpoint, not a UV effect and not caused by
+option (b) or by `s`.** Work on B21 is stopped here, as the decision requires.
+- *Setup.* One-loop vertex graph, regions `R_c` (`A = {T, v1}`) and `R_H` (`A = {T}`), I's
+  [RG.11.d8] (quark pair `γ⁻/2 ⊗ γ⁺/2`, K-gluon with `l^μ` at the `H` end, `A`–`H` lines exact).
+  Hard kinematics as in B21's premise and Collins: `k̂ = (k⁺, 0, 0_T)`, `K̂ = (0, q⁻, 0_T)` on
+  shell; `x = l⁺/k⁺`; integrands after the `l⁻` residue, normalized as H's `vertex_lf.py`.
+- *Checks that pass.* `T_HΓ` from explicit Dirac traces equals `vertex_lf.py`'s
+  `A/(l_T² + Δ) + B/(l_T²(l_T² + Δ))`, `A = x − 1`, `B = −Q²(1 − x)²`, `Δ = x(1 − x)Q²`. With
+  Collins's K-gluon sign, `T_H C_cΓ = −((1 − x)/x)/l_T²` reproduces the collinear limit
+  `B/(Δ l_T²)` of `T_HΓ` exactly (with the sign implemented in [GE.E10b]/[GE.E23a] it has the
+  opposite sign: B23). H's `vertex_lf.py` oracle passes when re-run.
+- *The hard part of the remainder.* With the large-`l_T` subtractions `s = A/(l_T² + μ²)` and
+  `s_c = B_c/(l_T² + μ²)` (in phase C there are no degree-0 or odd ray terms; the compensator is
+  bounded in `x`),
+  `h(x) := ∫d²l_T T_H[(Γ − s) − C_c(Γ − s)] = π (1 − x)²/x · log(μ²/(x(1 − x)Q²))`
+  (closed form; numerics agree to 7 digits down to `x = 10⁻⁵`). So `x h(x) ~ π log(1/x)`, and
+  `∫₀ h dx` diverges like `log²` at `l⁺ → 0`. The `1/x` is the light-like Wilson line's
+  `1/(n·l)` in `C_cΓ`, the `log x` the mismatch between `T_HΓ`'s collinear scale
+  `x(1 − x)Q²` and the fixed scale of `s_c`. Without `s` the same term is UV divergent; a
+  subtraction scale that does not depend on `l⁺` cannot remove it (one at `x(1 − x)Q²` would move
+  the same `log(1/x)/x` into its finite renormalization), and B21's pole mismatch (an `l⁺`-integrated
+  statement) plays no role.
+- *The full per-graph remainder.* The collinear term at a real target leg (`k² < 0`) is
+  `C_cΓ = −((1 − x)/x)/((l_T − x k_T)² + x(1 − x)|k²|)` (checked against traces), so
+  `∫d²l_T C_c(Γ − s) = −π (1 − x)/x · log(μ²/(x(1 − x)|k²|))`. The `log(1/x)/x` terms cancel
+  between `C_c` and the hard part, leaving `x [C_c + hard] → π log(|k²|/Q²)`. `Γ` (real `K⁺ > 0`)
+  matches this `1/x` only for `x ≫ K⁺/k⁺` (Sudakov region); below that `Γ` is cut off (M's
+  region-I analysis; per graph `Γ` also has the final-state collinear singularity of B19). So
+  `r ≈ π log(Q²/|k²|)/x` for `x ≲ K⁺/k⁺ ~ m²/Q²`: not integrable at `l⁺ → 0` (analytic estimate
+  from the two closed forms, `Γ` itself not computed numerically).
+- *Where it should cancel.* This is the soft (Sudakov) region of the virtual graph. In inclusive
+  DIS it cancels against the real-emission cut at `z → 1` (KLN), i.e. only per sum of cuts, with
+  the virtual `l⁺ → 0` endpoint matched to the real one by a mapping. That is B12.5 (H5 per sum of
+  cuts) and the mapping of B19 (A), which so far moves only the blob, not the hard factors.
+- *Condition 2* is moot per graph while `∫ r` does not exist. For the record, with G's
+  implementation of (b) (`termEvalD` gives `0` on `uvSub` terms; counterterm graphs carry `ct`),
+  P4.d1.3 gives `∑_R regionTermValue = DR[Γ] + DR[Γ_ct] − DR[r̃] − DR[(1 − T_H)Γ_ct]` with
+  `r̃ = (1 − T_H)(Γ − C_cΓ)` (no `s`), so R.15 per graph needs
+  `lim_ε (DR[r̃] + DR[(1 − T_H)Γ_ct]) = ∫ r` with `r` the 4-d remainder (with `s`). Given
+  `DR[r_d] → ∫ r` for a `d`-extension of `r`, this is
+  `lim_ε {DR[s] + DR[Γ_ct] − DR[T_H s] − DR[T_HΓ_ct] − DR[(1 − T_H) s_c]} = 0`; the first pair
+  `→ 0` by (iii′), the second pair carries B21's transverse pole mismatch at `K̂⁺ = 0`.
+- *The implemented 4-d evaluator does not use `K̂⁺ = 0`* (B24): `momProj` keeps `k⁺` and [GE.E14]
+  fixes `k⁻` by the exact cut, so `K̂ = (K⁺, q⁻, 0_T)` with `K⁺ > 0`, off shell. B21's zero mode
+  then does not arise in the 4-d `T_H s`, but `C_cΓ` acquires a pole `K⁺/(K⁺ − l⁺)` at `l⁺ = K⁺`
+  (`scripts/b21_check.py` part 5), another non-integrable point of the per-graph remainder.
+
+*Options for the lead (condition 1).*
+- (A) **Per sum of cuts (recommended).** State H5 `integrable` and the remainder per sum of cuts of
+  each forward graph (B12.5), and extend the B19 (A) mapping to the hard region terms so that the
+  virtual `l⁺ → 0` endpoint and the real-emission `z → 1` endpoint are compared at the same
+  light-front point. Then check the cancellation explicitly (H's `real_qg.py` has the real cut).
+  Changes H5's statement; consistent with B19 (A) and B12.5.
+- (B) Add a soft region term (an eikonal line along the outgoing quark, Collins's Sudakov-form-
+  factor treatment, Ch. 10) so that each graph's remainder is integrable. Departs from Collins's
+  DIS proof, which has no soft factor; changes the region set and H4/H5.
+- (C) Collins's uncut forward amplitude (B19 (B)): virtual and real cuts are never separated, and
+  the final-state singularities are avoided by contour deformation. Largest redesign.
+- (D) A non-light-like Wilson-line direction for the K-gluons (regulates `1/(n·l)`). Changes the
+  PDF definition away from MS-bar collinear PDFs; not recommended.
+Independently of the option: B23 (K-gluon sign) and B24 (hard kinematics) must be fixed first,
+since both change the remainder.
+
+*Decision (project lead, 2026-12-04, #22 comment 7412617427): option (A).* H5 `integrable`, and the
+remainder, are stated per sum of cuts of each forward graph; this settles B12.5, and the change of
+H5's statement is approved by this decision. The B19 (A) mapping (`blobMap`) is extended to the hard
+region terms so that the virtual `l⁺ → 0` endpoint lines up with the real `z → 1` endpoint; the
+cancellation is checked against `scripts/oracle/real_qg.py`. B21 (b) stands (region-term hard parts
+use the MS-bar counterterm in dim reg); condition 2 is checked per sum of cuts. Owners: the
+region-terms agent (#22/#11): H5 restatement, mapping extension, cancellation check, then Part B;
+the graph-values agent (#24): B23 fix and the evaluator side of B24 (a).
+
+## B23 — the K-gluon numerator has the wrong sign in the evaluator — DECIDED 2026-12-04: fix approved (+ sign); graph-values agent (#24)
+
+*Found by the B21 agent, 2026-12-04 (`scripts/b21_check.py` part 2). Affects:* [GE.E10b] (on
+`main`), [GE.E23a] (#24, #11), every `C_R Γ` with a K-gluon, hence the remainder, H5 and P4.
+
+Collins (11.5)–(11.6) and Q13: `g^{μν} = K^{μν} + G^{μν}`, `K^{μν} = k^μ n^ν/(k·n)` (`μ` at `H`),
+so the K-gluon line is `−i K^{μν}/(k² + i0)` next to the Feynman `−i g^{μν}/(k² + i0)`. The
+evaluator has the Feynman term `s · g^{μν}` with `s = −i/(k² + iη)` (`gluonPropNum`, [N.P2]) but the
+K-gluon term `s · (−k^μ n^ν/(n·k))`, i.e. `g → −K`. (`K` is even in `k`, so the orientation of `k`
+does not matter.) Check: on the one-loop vertex graph, with `+K` the collinear limit of `T_H C_cΓ`
+equals that of `T_HΓ` (`−(1 − x)/(x l_T²)`); with `−K` it is its negative, so `C_c` doubles the
+collinear singularity instead of removing it. Fix: drop the minus sign in the two K-gluon branches
+of [GE.E10b] and [GE.E23a] and in the docstrings of [GE.11], [GE.E10], [GE.E23a] (and in I's
+description on #22, comment of 11:32). This changes a merged definition, so it needs the lead's
+approval.
+
+*Decision (project lead, 2026-12-04, #22 comment 7412617427): approved.* The K-gluon approximation
+is `g^{μν} → +l^μ n^ν/(n·l)` (Collins (11.5)–(11.6), Q13); the graph-values agent fixes the sign in
+[GE.E10b] and [GE.E23a] and their docstrings on #24.
+
+## B24 — hard kinematics of `T_H` in the evaluator: the cut final quark is off shell — DECIDED 2026-12-04: option (a)
+
+*Found by the B21 agent, 2026-12-04 (`scripts/b21_check.py` part 5). Affects:* region terms in
+`eval` and `evalD`, B21's premise, P4, H5.
+
+[RG.11.d5] projects a target-leg loop to `k̂ = (k⁺, 0, 0_T)`, keeping `k⁺`, and [GE.E14] fixes `k⁻`
+from the cut `δ⁺` of the exact route momentum `K = k + q`. The hard factors then see
+`K̂ = k̂ + q = (K⁺, q⁻, 0_T)` with `K⁺ = k⁺ + q⁺ > 0`, off shell by `2K⁺q⁻ ≈ K_T² q⁻/K⁻`. Collins's
+`T_H` instead puts the hard final state on shell (`δ((k̂ + q)²)`, i.e. `k̂⁺ = xP⁺`, `K̂⁺ = 0`).
+Consequences:
+- in `C_cΓ` the Ward identity leaves `K̂²(K̸̂ − l̸̂)/(K̂ − l̂)²`, a pole `K⁺/(K⁺ − l⁺)` at `l⁺ = K⁺`
+  that is not integrable (after `η → 0`);
+- the hard parts depend on the target through `K⁺`, `k_T`, so the region terms are `C ⊗ f` only
+  up to power corrections, while P4 asserts an exact limit;
+- B21's zero mode concerns `K̂⁺ = 0` and does not arise in the implemented 4-d `T_H s`.
+Options: (a) Collins's hard kinematics: `T_H` evaluates `H` at `K̂⁺ = 0` (on shell), with the
+mismatch moved into the blob by the B19 (A) mapping (`blobMap`); (b) keep the exact cut and move
+the off-shell effects into the remainder, restating P4 up to power corrections. Recommendation:
+(a), which is what B21, P4 and H's oracles assume.
+
+*Decision (project lead, 2026-12-04, #22 comment 7412617427): option (a).* Hard parts are evaluated
+at Collins's on-shell hard kinematics `K̂⁺ = 0`; the mismatch with the exact momentum moves into the
+target blob through the B19 (A) mapping. P4 is unchanged. Owners: the graph-values agent (evaluator
+side), the region-terms agent (mapping extension).
