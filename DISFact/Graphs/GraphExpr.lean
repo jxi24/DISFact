@@ -740,10 +740,21 @@ noncomputable def photonWeight (d : ℂ) (P q : LC) (Q : ℝ) (i : StructFn) (ρ
   | .F2 => Pq * (A + (d - 1) * B / Pt2) / ((d - 2) * Pt2)
 
 
-/-- **[GE.E8] Loop classes:** a loop whose coordinate line is cut has its minus component fixed by
-the cut `δ⁺` ([LF.9]); one whose coordinate line touches the target is a target-leg loop
-(Lebesgue `k⁻`, Q-G3); the others are virtual loops (`l⁻` by residues, [LF.20]). -/
-def cutLoop (t : Term Γ) (j : Fin Γ.g.loops) : Bool := Canon.isCut Γ (t.route.coord j)
+/-- **[GE.E8c] Eikonal-cut loop** of a routing: its coordinate line is the cut eikonal line of a
+PDF graph. That line carries `δ(p⁺ − ξP⁺)` (the `∫ dw⁻/(2π)` of Q7: no `2π`, no `1/(2p⁺)`, no mass
+shell), so the loop's plus component is fixed ([GE.E31]) and its minus component is integrated by
+Lebesgue measure, as for a target-leg loop. -/
+def eikCoord {Γ : CutGraph nf} (R : MomentumRouting Γ) (j : Fin Γ.g.loops) : Bool :=
+  Canon.isCut Γ (R.coord j) && Γ.g.field (R.coord j) == .eikonal
+
+/-- **[GE.E8] Loop classes:** a loop whose coordinate line is cut, other than the cut eikonal line
+[GE.E8c], has its minus component fixed by the cut `δ⁺` ([LF.9]); one whose coordinate line touches
+the target is a target-leg loop (Lebesgue `k⁻`, Q-G3); the eikonal-cut loop of a PDF graph has a
+Lebesgue `k⁻` too [GE.E8c]; the others are virtual loops (`l⁻` by residues, [LF.20]).
+(Old: every loop with a cut coordinate line was a `δ⁺` loop; it differs only for PDF graphs, whose
+four-dimensional value [GE.14] is `0`.) -/
+def cutLoop (t : Term Γ) (j : Fin Γ.g.loops) : Bool :=
+  Canon.isCut Γ (t.route.coord j) && !eikCoord t.route j
 
 /-- **[GE.E8a]** Target-leg loop. -/
 def tgtLoop (t : Term Γ) (j : Fin Γ.g.loops) : Bool :=
@@ -751,10 +762,11 @@ def tgtLoop (t : Term Γ) (j : Fin Γ.g.loops) : Bool :=
     Γ.g.kind (Γ.g.vtx (Γ.g.pair (t.route.coord j))) == .target
 
 /-- **[GE.E8b]** A half-edge depends on a virtual loop variable (its quark numerator is then the
-on-shell one: the instantaneous term is dropped, Q-G2). -/
+on-shell one: the instantaneous term is dropped, Q-G2). Eikonal-cut loops [GE.E8c] are not
+virtual. -/
 def onVirtualLoop (t : Term Γ) (h : Fin Γ.g.nH) : Bool :=
   (List.finRange Γ.g.loops).any fun j =>
-    !cutLoop t j && !tgtLoop t j && t.route.loopCoeff h j != 0
+    !cutLoop t j && !tgtLoop t j && !eikCoord t.route j && t.route.loopCoeff h j != 0
 
 /-- **[GE.E9b]** A PDF operator vertex. -/
 def isPdfOp (v : Fin Γ.g.nV) : Bool :=
@@ -1400,7 +1412,9 @@ inductive PhotonMode
 /-- **[GE.E24c] Flat line at a vertex** of the chain, for a choice of gluon numerator terms
 `ch` (one per gluon line, [GE.E23a]): the coupling of the model layer's `lineRule` (`g_s = 4π`,
 `e = 1`, Q-D6, Q-G5; conjugated right of the cut) times the vertex's Lorentz atom (the gluon's end
-or the photon's, [GE.E24b]). The photon label is `nH`, distinct from the gluon labels `h < nH`. -/
+or the photon's, [GE.E24b]). The photon label is `nH`, distinct from the gluon labels `h < nH`. A
+gluon whose other end is on a Wilson line (PDF graphs) has its label contracted with that
+vertex's `n^μ` (Q7), so its chain end is `n̸`; the eikonal vertex keeps the coupling [GE.E32b]. -/
 noncomputable def vertexLineD (t : Term Γ) (pm : PhotonMode)
     (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (v : Fin Γ.g.nV) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
@@ -1426,9 +1440,24 @@ noncomputable def vertexLineD (t : Term Γ) (pm : PhotonMode)
         | none => []
         | some (r, (_, e1, e2)) =>
           match (if r == hg then e1 else e2) with
-          | .label => [(1, [Chain.Atom.idx (r : ℕ)])]
+          | .label =>
+            if Γ.g.kind (Γ.g.vtx (Γ.g.pair hg)) = .eikonalG then
+              [(1, [Chain.Atom.vec (cvec wilsonDir)])]
+            else [(1, [Chain.Atom.idx (r : ℕ)])]
           | .lin ts => ts
   fsmul coup atoms
+
+/-- **[GE.E24f] Factors of a piece of fermion chain** along the flow `h₀, …, h_k`, rows at the end:
+`[L(h_k), V(vtx h_k), …, V(vtx h₁), L(h₀)]` (lines [GE.E22], vertices [GE.E24c]). The vertex at
+the start of `h₀` and the one at the end of `h_k` are not included. -/
+noncomputable def chainElemsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) :
+    List (List (Chain.FTerm (Fin 4 → ℂ))) :=
+  match hs with
+  | [] => []
+  | h0 :: rest =>
+    (rest.reverse.flatMap fun ho => [quarkLineD t H η ho, vertexLineD t pm ch (Γ.g.vtx ho)]) ++
+      [quarkLineD t H η h0]
 
 /-- **[GE.E24d] The flat line of the chain** for a photon mode and a choice of gluon terms: along
 the fermion flow `h₀, …, h_k` the product `L(h_k) V(vtx h_k) ⋯ V(vtx h₁) L(h₀)` (rows at the end
@@ -1436,13 +1465,23 @@ of the flow), times the choice's coefficients. -/
 noncomputable def chainLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : PhotonMode)
     (hs : List (Fin Γ.g.nH)) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
-  let elems : List (List (Chain.FTerm (Fin 4 → ℂ))) :=
-    match hs with
-    | [] => []
-    | h0 :: rest =>
-      (rest.reverse.flatMap fun ho => [quarkLineD t H η ho, vertexLineD t pm ch (Γ.g.vtx ho)]) ++
-        [quarkLineD t H η h0]
-  fsmul (ch.map fun e => e.2.1).prod (elems.foldr fmul fone)
+  fsmul (ch.map fun e => e.2.1).prod ((chainElemsD t H η pm hs ch).foldr fmul fone)
+
+/-- **[GE.E24g] Reduction of a flat line to a `4 × 4` matrix** in `d` dimensions (the last step of
+[GE.E24e]): Agent N's pipeline (CDR of `l̸_T`, then elimination of every Lorentz pair, crossed or
+nested; Q-G6, Q-G7), evaluated in `DiracModelD.rules d` as `w₀ + l_reg² w₁`; scheme `r = 2`
+(`Chain.uncrossSplitEps` [N.E2]) or `r = 0` (`Chain.uncrossSplit` [N.U12]) by `H.extra`. `0` if the
+pipeline returns `none`. -/
+noncomputable def flatMatD (H : HardSplit Γ) (d : ℂ) (ts : List (Chain.FTerm (Fin 4 → ℂ))) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  let red := if H.extra then
+      Chain.uncrossSplitEps Chain.FourD.nP Chain.FourD.nM Chain.FourD.e1 Chain.FourD.e2 d ts
+    else Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d ts
+  match red with
+  | some (w₀, w₁) =>
+    (Chain.toWord w₀).eval (DiracModelD.rules d) +
+      (H.lsq : ℂ) • (Chain.toWord w₁).eval (DiracModelD.rules d)
+  | none => 0
 
 /-- **[GE.E24e] Dirac matrix of the chain in `d` dimensions:** the sum over the choices of gluon
 terms of [GE.E24d], reduced by Agent N's pipeline (CDR of `l̸_T`, then elimination of every Lorentz
@@ -1454,23 +1493,145 @@ pair, crossed or nested; Q-G6, Q-G7), and evaluated in `DiracModelD.rules d` as 
 The value is `0` if the pipeline returns `none`. -/
 noncomputable def chainMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (hs : List (Fin Γ.g.nH)) : Matrix (Fin 4) (Fin 4) ℂ :=
-  let ts := ((gluonReps (Γ := Γ)).map fun h =>
-      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (chainLineD t H η pm hs)
-  let red := if H.extra then
-      Chain.uncrossSplitEps Chain.FourD.nP Chain.FourD.nM Chain.FourD.e1 Chain.FourD.e2 d ts
-    else Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d ts
-  match red with
-  | some (w₀, w₁) =>
-    (Chain.toWord w₀).eval (DiracModelD.rules d) +
-      (H.lsq : ℂ) • (Chain.toWord w₁).eval (DiracModelD.rules d)
+  flatMatD H d (((gluonReps (Γ := Γ)).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (chainLineD t H η pm hs))
+
+/-! ### PDF terms in `d` dimensions (quark and antiquark operators; Q7, Q-G8, B22 (a)) -/
+
+/-- **[GE.E32] The quark chain of a PDF term:** `(hs₁, hs₂, s)`.
+* `hs₁` is the fermion flow from the target's quark leg to the first operator vertex `v₁` it
+  reaches. For a quark operator `v₁` is the left operator (its parton half-edge is `a.dual`, so the
+  quark enters it); for an antiquark operator it is the right one (B22 (a), project lead
+  2026-12-04).
+* `hs₂` is the flow from the other operator vertex `v₂` (its outgoing quark half-edge) back to the
+  target.
+* `s` is the operator sign: `1` for a quark, `antiquarkOpSign` [GE.E13b] for an antiquark.
+The operator's `γ⁺/2` joins the two pieces [GE.E32c] as
+`(γ⁺/2)[row at v₂'s outgoing quark, column at the quark entering v₁]`. This is [GE.E13a]'s
+`(γ⁺/2)[hR, hL]` for a quark and `s · (γ⁺/2)[hL, hR]` for an antiquark.
+`none` outside the scope: not a PDF term, the gluon operator (TODO), a target with other than two
+legs, pair projections, other than two operator vertices, walks that do not end at an operator of
+parton `a` and at the target, or a vertex that is neither the target, an operator, an eikonal
+vertex, nor a `qqg` vertex on the chain. -/
+def pdfChain (t : Term Γ) : Option (List (Fin Γ.g.nH) × List (Fin Γ.g.nH) × ℂ) :=
+  let isQ : Fin Γ.g.nH → Bool := fun h => match Γ.g.field h with | .quark _ => true | _ => false
+  match t.kin.pdf, (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target with
+  | some (a, _), some vT =>
+    let sgn : Option ℂ := match a with
+      | .quark _ => some 1
+      | .antiquark _ => some antiquarkOpSign
+      | .gluon => none
+    let ops := (List.finRange Γ.g.nV).filter fun v => isPdfOp v
+    match sgn, (hList Γ vT).find? isQ with
+    | some s, some h0 =>
+      let hs1 := h0 :: walkQuark Γ.g.nH h0
+      let v1 := Γ.g.vtx (Γ.g.pair (hs1.getLast?.getD h0))
+      match ops.find? (fun v => v != v1) with
+      | some v2 =>
+        match (hList Γ v2).find? isQ with
+        | some g0 =>
+          let hs2 := g0 :: walkQuark Γ.g.nH g0
+          let onChain : Fin Γ.g.nV → Bool := fun v =>
+            (hs1.tail ++ hs2.tail).any fun h => Γ.g.vtx h == v
+          let okKind : Fin Γ.g.nV → Bool := fun v =>
+            match Γ.g.kind v with
+            | .qqg _ => true
+            | _ => false
+          if (hList Γ vT).length == 2 && t.pairProj.isEmpty && ops.length == 2 &&
+              Γ.g.kind v1 == .pdfOp a && Γ.g.kind v2 == .pdfOp a &&
+              Γ.g.kind (Γ.g.vtx (Γ.g.pair (hs2.getLast?.getD g0))) == .target &&
+              (List.finRange Γ.g.nV).all (fun v => Γ.g.kind v == .target || isPdfOp v ||
+                Γ.g.kind v == .eikonalG || (onChain v && okKind v))
+          then some (hs1, hs2, s) else none
+        | none => none
+      | none => none
+    | _, _ => none
+  | _, _ => none
+
+/-- **[GE.E32a] A slashed vector contracted with `n`:** for a flat line `Σ cᵢ v̸ᵢ (+ c l̸_T)` the
+scalar `Σ cᵢ n·vᵢ`. The regulated transverse part drops out (`n = (0, 1, 0_T)` has no transverse
+components). Other terms give `0` (they do not occur at the ends of [GE.E23a]). -/
+noncomputable def ndotLine (ts : List (Chain.FTerm (Fin 4 → ℂ))) : ℂ :=
+  (ts.map fun x => match x.2 with
+    | [Chain.Atom.vec v] => x.1 * DiracModel4.g (cvec wilsonDir) v
+    | _ => 0).sum
+
+/-- **[GE.E32b] Eikonal vertex** in `d` dimensions, for a choice `ch` of gluon terms [GE.E23a]:
+the coupling `±i g_s` of [N.W1] (Q7; `g_s = 4π`, Q-D6; conjugated right of the cut) times the
+contraction of `n^μ` with the gluon's end at this vertex. For a `label` end the `n^μ` goes to the
+other end: `n̸` on the chain [GE.E24c], or `n·n = 0` if the other end is on a Wilson line too. For
+a slashed-vector end it is the scalar [GE.E32a]. The colour `Tᵃ` is in [GE.E25]. -/
+noncomputable def eikVertexD (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (v : Fin Γ.g.nV) :
+    ℂ :=
+  match findField Γ v .gluon 0 with
   | none => 0
+  | some hg =>
+    match ch.find? (fun e => e.1 == hg || Γ.g.pair e.1 == hg) with
+    | none => 0
+    | some (r, (_, e1, e2)) =>
+      let lor : ℂ :=
+        match (if r == hg then e1 else e2) with
+        | .label => if Γ.g.kind (Γ.g.vtx (Γ.g.pair hg)) = .eikonalG then 0 else 1
+        | .lin ts => ndotLine ts
+      Chain.sideConj (Γ.side v) (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * lor
+
+/-- **[GE.E32c] The operator vertex in the chain:** `s · γ⁺/2` as a flat line, with
+`γ⁺ = n̸`, `n = (0, 1, 0_T)` (as in [GE.E13a]). -/
+noncomputable def pdfJunction (s : ℂ) : List (Chain.FTerm (Fin 4 → ℂ)) :=
+  [(s / 2, [Chain.Atom.vec (cvec ⟨0, 1, 0⟩)])]
+
+/-- **[GE.E32d] Eikonal propagators** of a PDF term (Q7, [N.W2]): `±i/(n·p ± iη)` on each uncut
+eikonal line, `p` flowing towards `∞` [GE.E9a], and `1` on the cut eikonal line (its
+`δ(p⁺ − ξP⁺)` is in the measure, [GE.E31]). `n·p = p⁺` does not see the regulated transverse
+momentum. -/
+noncomputable def eikLinesD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) : ℂ :=
+  ∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH =>
+      h < Γ.g.pair h ∧ (Γ.g.field h == .eikonal) = true),
+    if Canon.isCut Γ h then 1 else
+      let hn := if eikNear h then h else Γ.g.pair h
+      Model.SM.eikonalProp (Γ.side (Γ.g.vtx h)) (LC.dot wilsonDir (t.propMom hn H.loops)) η
+
+/-- **[GE.E32e] The flat line of a PDF chain** for a choice `ch` of gluon terms:
+`L(hs₂) · (s γ⁺/2) · L(hs₁)` (rows at the end of `hs₂`, [GE.E24f]), times the choice's
+coefficients and the eikonal vertices [GE.E32b]. -/
+noncomputable def pdfLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (hs₁ hs₂ : List (Fin Γ.g.nH))
+    (s : ℂ) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) : List (Chain.FTerm (Fin 4 → ℂ)) :=
+  fsmul ((ch.map fun e => e.2.1).prod *
+      (((List.finRange Γ.g.nV).filter fun v => Γ.g.kind v == .eikonalG).map
+        (eikVertexD ch)).prod)
+    ((chainElemsD t H η .metric hs₂ ch ++ [pdfJunction s] ++ chainElemsD t H η .metric hs₁ ch).foldr
+      fmul fone)
+
+/-- **[GE.E32f] Dirac matrix of a PDF chain in `d` dimensions:** the sum over the choices of gluon
+terms of [GE.E32e], reduced as in [GE.E24g]. -/
+noncomputable def pdfMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  flatMatD H d (((gluonReps (Γ := Γ)).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (pdfLineD t H η hs₁ hs₂ s))
 
 /-- **[GE.E25] Colour factor** of an index assignment (colour part only): the colour matrices of
-the vertices from `lineRule` (row = outgoing quark), and `δ`s along quark and gluon lines. -/
+the vertices from `lineRule` (row = outgoing quark), and `δ`s along quark, gluon and eikonal lines.
+PDF graphs (Q7, as in [GE.E9]): an operator vertex gives the `δ` between its parton and its Wilson
+line, an eikonal vertex `Tᵃ` from the `∞` side (row) to the operator side (column). -/
 noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
   let th : QCDTheory := ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
   let zero : ℕ → (Fin 4 → ℂ) := fun _ => 0
   (∏ v, if Γ.g.kind v = .target then 1 else
+    if isPdfOp v then
+      match findField Γ v .eikonal 0,
+        ((hList Γ v).filter fun h => Γ.g.field h != .eikonal)[0]? with
+      | some e, some hp =>
+        if col3 (Γ.g.field e) (σ e).2 = col3 (Γ.g.field hp) (σ hp).2 then 1 else 0
+      | _, _ => 0
+    else if Γ.g.kind v = .eikonalG then
+      match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
+      | some e1, some e2, some hg =>
+        let eInf := if eikNear e1 then e1 else e2
+        let eOp := if eikNear e1 then e2 else e1
+        Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
+          (col3 (Γ.g.field eInf) (σ eInf).2) (col3 (Γ.g.field eOp) (σ eOp).2)
+      | _, _, _ => 0
+    else
     match Model.SM.slotKinds (Γ.g.kind v) with
     | none => 0
     | some l =>
@@ -1491,6 +1652,9 @@ noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
     | .gluon =>
       if adjOf (Γ.g.field h) (σ h).2 = adjOf (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
       else 0
+    | .eikonal =>
+      if col3 (Γ.g.field h) (σ h).2 = col3 (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
+      else 0
     | _ => 1
 
 /-- **[GE.E25a]** Index assignments that carry spin labels only on the target's half-edges (the
@@ -1502,12 +1666,34 @@ def tgtSpinOnly (σ : Assign Γ) : Prop :=
 instance (σ : Assign Γ) : Decidable (tgtSpinOnly σ) := by
   unfold tgtSpinOnly; infer_instance
 
+/-- **[GE.E26a] The `d`-dimensional pre-integrand of a PDF term** (quark or antiquark operator):
+the labelling factor, the sign of closed fermion loops, the eikonal propagators [GE.E32d], and the
+sum over colour assignments and the target's Dirac indices of
+`colour × T.amp × M[row at the end of hs₂, column at the start of hs₁]`, `M` the PDF chain
+[GE.E32f]. As in four dimensions ([GE.E13]): no `1/(4π)` and no photon weights (Agent H's Born
+ledger). `0` outside the scope of [GE.E32]. -/
+noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
+  match pdfChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
+  | some (hs₁, hs₂, s), some vT =>
+    match hs₁.head?, hs₂.getLast? with
+    | some h0, some hk =>
+      let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
+      let M : Matrix (Fin 4) (Fin 4) ℂ := pdfMatD t H η d hs₁ hs₂ s
+      let hT := Γ.g.pair hk
+      label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * eikLinesD t H η *
+        ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+          colorFactorD t σ * targetFactor t σ H.loops vT *
+            M (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
+    | _, _ => 0
+  | _, _ => 0
+
 /-- **[GE.E26] The `d`-dimensional pre-integrand** of a DIS term at the hard-loop split `H` and
 `i0 = η` (stage A of [GE.15]): labelling factor, `1/(4π)`, the projector split [GE.E23b] with the
 chain matrices [GE.E24e], and the sum over colour assignments and the target's Dirac indices of
 `colour × T.amp × M[row at the end of the flow, column at h₀]`. `0` outside the scope of
-[GE.E24]. -/
+[GE.E24]. PDF terms use [GE.E26a]. -/
 noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
+  if t.kin.pdf.isSome then pdfPreIntegrandD t H η d else
   match openChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
   | some hs, some vT =>
     match hs.head?, hs.getLast? with
@@ -1581,23 +1767,25 @@ def targetRows {Γ : CutGraph nf} (R : MomentumRouting Γ) : Matrix (Fin Γ.g.nH
   fun h k => if Γ.g.kind (Γ.g.vtx h) = .target then (R.loopCoeff h k : ℚ) else 0
 
 /-- **[GE.E27g] The shape of a routing** [GE.E27e]: one hard direction when there is exactly one
-candidate [GE.E27d], integrated along its first loop with a nonzero entry; a tree when there is
+candidate [GE.E27d], integrated along its first loop with a nonzero entry that is not the
+eikonal-cut loop of a PDF graph (whose plus component is pinned, [GE.E31]); a tree when there is
 none and the target rows have full rank (no direction at all avoids the target); otherwise
-`other`. -/
+`other`. (Old: the first loop with a nonzero entry; the same for DIS graphs, which have no eikonal
+lines.) -/
 noncomputable def hardShape {Γ : CutGraph nf} (R : MomentumRouting Γ) : HardShape Γ.g.loops :=
   match hardDirs R with
   | [c] =>
-    match (List.finRange Γ.g.loops).find? (fun k => c k != 0) with
+    match (List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k) with
     | some j => .one j c
     | none => .other
   | [] => open Classical in if (targetRows R).rank = Γ.g.loops then .tree else .other
   | _ => .other
 
 /-- **[GE.E27h]** A single candidate gives one hard direction, integrated along its first nonzero
-entry. -/
+entry off the eikonal-cut loop. -/
 theorem hardShape_of_hardDirs {Γ : CutGraph nf} (R : MomentumRouting Γ) (c : Fin Γ.g.loops → ℤ)
     (j : Fin Γ.g.loops) (hc : hardDirs R = [c])
-    (hj : (List.finRange Γ.g.loops).find? (fun k => c k != 0) = some j) :
+    (hj : (List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k) = some j) :
     hardShape R = .one j c := by
   unfold hardShape
   rw [hc]
@@ -1609,7 +1797,10 @@ on-shell momentum. Then a self-energy or counterterm insertion sits on the cut l
 propagator `1/(p² + i0)` is at `p² = 0`. Such terms are amputated, i.e. they get value `0`. The
 residue factor `√R` of each cut or external massless line is `1` in dim reg (the on-shell
 self-energy is scaleless), and the field counterterm's half on the line comes with the counterterm
-graphs (`kin.ct`). -/
+graphs (`kin.ct`). Eikonal lines are left out on both sides: the cut eikonal line of a PDF graph is
+not on a mass shell, and an uncut Wilson-line segment routed like it is an eikonal propagator
+`1/(n·p)`, not a self-energy insertion. (Old: eikonal lines were not excluded; this matters only
+for PDF graphs, new in [GE.15].) -/
 def onShellInsertion {Γ : CutGraph nf} (t : Term Γ) : Bool :=
   let R := t.route
   let same : Fin Γ.g.nH → Fin Γ.g.nH → Bool := fun h h' =>
@@ -1617,8 +1808,9 @@ def onShellInsertion {Γ : CutGraph nf} (t : Term Γ) : Bool :=
       R.qCoeff h == R.qCoeff h'
   (List.finRange Γ.g.nH).any fun h =>
     !Canon.isCut Γ h && Γ.g.kind (Γ.g.vtx h) != .target &&
-      Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
-      (List.finRange Γ.g.nH).any fun h' => Canon.isCut Γ h' && (same h h' || same h (Γ.g.pair h'))
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target && Γ.g.field h != .eikonal &&
+      (List.finRange Γ.g.nH).any fun h' => Canon.isCut Γ h' && Γ.g.field h' != .eikonal &&
+        (same h h' || same h (Γ.g.pair h'))
 
 /-- **[GE.E28] Minus component fixed by a cut coordinate in `d` dimensions.** The coordinate line
 of loop `k` carries `p = ℓₖ + c q` plus `c' l_reg`, with `c'` its coefficient on the regulated
@@ -1686,6 +1878,47 @@ theorem twoBody_sphere (Pp Pm y lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (hP 
   simp only [LF.onShellMinus, norm_neg]
   field_simp
   ring
+
+/-- **[GE.E31] Pinned plus component** of loop `k`: for a PDF term at momentum fraction `ξ`, the
+eikonal-cut loop [GE.E8c] has `p⁺ = ξP⁺` on its coordinate line, `p` oriented from the left of the
+cut to the right (the parton momentum leaves through the left operator vertex and comes back at the
+right one, Q7); with `p = ℓₖ + c q` this fixes `ℓₖ⁺`. Every other loop is free (`none`). -/
+noncomputable def pinPlus {Γ : CutGraph nf} (t : Term Γ) (k : Fin Γ.g.loops) : Option ℝ :=
+  match t.kin.pdf with
+  | some (_, ξ) =>
+    if eikCoord t.route k then
+      let c : ℝ := (t.route.qCoeff (t.route.coord k) : ℝ)
+      let pp : ℝ := ξ * t.kin.T.Pplus
+      some ((if Γ.side (Γ.g.vtx (t.route.coord k)) then pp else -pp) - c * t.kin.q.plus)
+    else none
+  | none => none
+
+/-- **[GE.E31a] Loop measure with pinned plus components:** the product over the loops of the
+Lebesgue measure on `(ℓ⁺, ℓ_T)`, except that a loop with a pinned plus value `x` [GE.E31] has
+`δ(ℓ⁺ − x) dℓ⁺ d²ℓ_T`. -/
+noncomputable def pinMeasure {ι : Type*} [Fintype ι] (pin : ι → Option ℝ) :
+    MeasureTheory.Measure (ι → LF.Momentum) :=
+  MeasureTheory.Measure.pi fun i => match pin i with
+    | some x => (MeasureTheory.Measure.dirac x).prod MeasureTheory.volume
+    | none => MeasureTheory.volume
+
+/-- **[GE.E31b]** With no pinned loop the measure is Lebesgue measure. -/
+theorem pinMeasure_of_none {ι : Type*} [Fintype ι] (pin : ι → Option ℝ) (h : ∀ i, pin i = none) :
+    pinMeasure pin = MeasureTheory.volume := by
+  have e : (fun i => match pin i with
+      | some x => (MeasureTheory.Measure.dirac x).prod
+          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 2)))
+      | none => (MeasureTheory.volume : MeasureTheory.Measure LF.Momentum)) =
+      fun _ => MeasureTheory.volume := by
+    funext i; rw [h i]
+  unfold pinMeasure
+  rw [e]
+  rfl
+
+/-- **[GE.E31c]** DIS terms pin nothing: their integrals are Lebesgue. -/
+theorem pinPlus_dis {Γ : CutGraph nf} (t : Term Γ) (h : t.kin.pdf = none) (k : Fin Γ.g.loops) :
+    pinPlus t k = none := by
+  simp [pinPlus, h]
 
 /-- **[GE.E29] The `d`-dimensional value at fixed light-front variables and `i0 = η`.** It is the
 loop measure `(2π)^{−4}` per loop, times `(2π)^{2ε}` if there is a hard direction (`hard`; one
@@ -1829,12 +2062,16 @@ noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : F
 /-- **[GE.15] TODO-def (partial). Dim-reg evaluation of one term**, as a function of `ε`
 (`NOTES/design-graph-values.md` §1, §7). It is the `i0 → 0⁺` limit (taken last), times
 `μ^{ε}` per `g_s` ([H.1], B20 (a): `g₀ = μ^ε Z_g g`), i.e. `μ^{ε · gPower}` [H.1a], of:
-* a tree term (no direction in loop space avoids the target legs, [GE.E27g]): the Lebesgue
-  integral over all loop variables of [GE.E29];
-* a term with one hard direction `c`, integrated along loop `j` [GE.E27g]: the Lebesgue integral
-  over the other loops' variables of the hard loop's dim-reg integral [GE.E29d] (`l_T` by
+* a tree term (no direction in loop space avoids the target legs, [GE.E27g]): the integral over
+  all loop variables of [GE.E29];
+* a term with one hard direction `c`, integrated along loop `j` [GE.E27g]: the integral over the
+  other loops' variables of the hard loop's dim-reg integral [GE.E29d] (`l_T` by
   `D.integral (2 − 2ε) 2`, Q-G9 (b); `l⁺` by `endpointDR`). Every line with a nonzero
   `c`-coefficient carries the regulated momentum, cut lines included ([GE.E28]).
+The outer integrals are Lebesgue, except that for a PDF term the eikonal-cut loop's plus component
+is pinned by the cut eikonal line's `δ(p⁺ − ξP⁺)` ([GE.E31a]; Q7: no `2π`, no `1/(2p⁺)`), its minus
+and transverse components staying Lebesgue. PDF terms (quark and antiquark operators) use the PDF
+chain [GE.E26a]: `γ⁺/2` at the operators, Wilson-line vertices and propagators (Q7, Q-G8, B22 (a)).
 Numerators are in `d = 4 − 2ε` (Q-M3, Q-G6 (a), Q-G7 (a)) via the chain layer [GE.E24e]. B19 (A)
 enters through `blobMap` in `T.amp` [GE.E11]. LSZ (Q-G1): `√R = 1`, and on-shell insertions are
 amputated [GE.E27b].
@@ -1846,7 +2083,7 @@ the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), p
 **Value `0`, i.e. not yet included (hence still TODO-def):**
 * counterterm graphs (`kin.ct` vertices);
 * PDF-counterterm terms (`kernel ε` convolved with the tree value, interface N5);
-* PDF terms and terms outside the chain scope [GE.E24];
+* gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E32];
 * terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
 * terms with a cut not on a loop coordinate. -/
 noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
@@ -1855,9 +2092,10 @@ noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ 
     FR.couplingFactor t.kin.μ ε Γ.g.gPower *
     match hardShape t.route with
     | .tree => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
-        ∫ ℓ : LoopMomenta Γ, termEvalDAt t false 0 0 ℓ η ε
+        ∫ ℓ : LoopMomenta Γ, termEvalDAt t false 0 0 ℓ η ε ∂pinMeasure (pinPlus t)
     | .one j c => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
         ∫ b : {k // k ≠ j} → LF.Momentum, hardValue D t j c b η ε
+          ∂pinMeasure fun k : {k // k ≠ j} => pinPlus t k.1
     | .other => 0
 
 /-- **[GE.16] Four-dimensional evaluation** of a graph expression: the linear extension of
