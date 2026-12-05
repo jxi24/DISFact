@@ -90,6 +90,10 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
 
 ## For D. Soper (statement freeze)
 
+*Timing (project lead, 2026-12-04):* the list goes to D. Soper once P5.1 is proved. Every open
+question here is beyond one loop; none blocks P5.1 or P5.V. Do not name him in any text until he
+agrees (paper decision D13).
+
 - **Q10 — At what level do H4/H5 live (all orders)?** One loop is settled (mixed formulation,
   milestone P5.1; B1). Collins (§10.1.4) puts the PDF renormalization inside the approximator, so
   region terms and the remainder are renormalized dim-reg objects, and power counting is done near
@@ -104,12 +108,28 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   in the hadron's infinite-momentum frame. Decay is faster than any power (decision 2026-12-02, with
   pp in mind). For Soper: is that acceptable, given that perturbative power-law tails at large k_T
   are then assigned to the graphs outside the blob?
+  **Refresh (2026-12-04), for the version sent to Soper.** H3 has since changed:
+  - decay is in the leg virtuality and `k_T`, `(1 + (|k²| + k_T²)/m²)^{−N}` for every `N`, with an
+    integrable growth `|k⁺/P⁺|^{η−1}` at small `k⁺` (Q-H3-decay, option (b));
+  - a Hölder clause in the collinear distance, for the final-state singularity inside the
+    target-leg integral (B19, option (A); Collins's locally averaged form (B) deferred);
+  - colour-singlet: invariance under global SU(3) (Q-H3-colour);
+  - target legs stay real and need no `k⁻`-analyticity, but **internal** loops are contour-deformed
+    around non-pinch ring zeros at one loop when a target leg is timelike (B15, option (b′)). So
+    "no contour deformation at one loop" above is out of date.
+  Questions for Soper: are these the right conditions beyond one loop, and is the `k⁺ → 0` growth
+  acceptable?
 - **Q12 — Region order. PROVISIONAL (one loop): confirmed** `R ≤ R'` iff `A(R') ⊆ A(R)`;
   collinear < hard (Collins §10.1.3–4).
 - **Q13 — Approximators. PROVISIONAL (one loop).** `T_c`: project momenta entering H onto k⁺,
   `γ⁺γ⁻/4` spinor projection, one-gluon K-gluon form `g^{μν} → k^μ n^ν/(k·n)`. `T_H`: massless,
   on-shell target partons. Neighborhoods `U_R(κ)` replaced by a single scale
   `λ = √(|k⁻|P⁺ + k_T²)` of the collinear loop line (`regionScale`). For Soper: multi-scale version.
+  **Refresh (2026-12-04).** The single scale is superseded by the multi-scale form (Q-D4 / Q-RG17,
+  B7): one scale `λ_R(ℓ)` per region ([RG.12] `regionScale`), and the collinear scale `λ*(ℓ)` is the
+  minimum over the regions that are not maximal ([RG.12a] `collinearScale`). Region-term hard parts
+  are UV-renormalized by the MS-bar counterterm in dim reg (B21 (b)), not by `T_H` of a 4-d
+  subtraction. For Soper: nested chains and overlapping regions beyond one loop.
 - **Q14 — H5 clauses. PROVISIONAL (one loop).** Replaced by pointwise accuracy bounds (a.e., large Q)
   relative to an envelope E: collinear `|(1−T_c)Γ|, |T_H(1−T_c)Γ| ≤ C(λ/Q)^a E`; hard
   `|(1−T_H)(Γ − C_cΓ)| ≤ C(m/λ)^b E`; H4 = `∫ min((λ/Q)^a,(m/λ)^b) E` power suppressed. The earlier
@@ -532,6 +552,13 @@ neighbourhood, R.4 must conclude equality on that neighbourhood.
   - The H2 witness is `MSbarScheme.oneLoop c P` (valid for every pole coefficient [H2.v14]). The
     QCD values of `c` and `P` follow from finiteness and uniqueness [R.4], not from H2.
   - Open: the finiteness, H4 and H5 clauses of [P5.V] need [G.34]–[G.36] and [A.1].
+  - **Amended (project lead, 2026-12-04): spacelike witness for P5.V.** `gaussQuarkTarget` has
+    timelike legs (`k⁻ > 0`), which would put B15 (ring zeros, contour deformation (b′)) and B17
+    (mixed-sign `i0` limits) on the P5.V path. P5.V uses instead a variant supported on `k⁻ ≤ 0`
+    (`k² ≤ 0` for `k⁺ > 0`): every one-loop external invariant is spacelike or lightlike and every
+    mass is `≥ 0`. Same Dirac structure, colour singlet and nonzero density. It needs its own H3
+    proof (support, decay, Hölder), since a momentum cutoff is outside [H3.2] `mulWeight`.
+    `gaussQuarkTarget` stays the H3.1 witness; H3 and the statement of P5.V are unchanged.
 - **Q-P5V-F0 — nontrivial conclusion in [P5.V]. DECIDED (lead 2026-12-03): accepted.** P5.V also
   asks for `F ren T 0 i x Q μr ≠ 0` at some admissible point, so the conclusion of P5.1 is not
   `0 − 0 = O(…)`.
