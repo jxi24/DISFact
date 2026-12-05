@@ -127,10 +127,12 @@ theorem approx_mem_pdfCtExprs (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (
     intro t ht
     unfold approxTerm
     split
-    · exact Finsupp.single_mem_supported ℂ _ (by simpa [addPair, kGluonsExcept, momProj] using ht)
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
     · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
-        Finsupp.single_mem_supported ℂ _ (by simpa [addPair, kGluonsExcept, momProj] using ht)
-    · exact Finsupp.single_mem_supported ℂ _ (by simpa [kGluonsExcept, momProj] using ht)
+        Finsupp.single_mem_supported ℂ _
+          (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
+    · exact Finsupp.single_mem_supported ℂ _ (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
   rw [approx, Finsupp.linearCombination_apply]
   exact Submodule.finsuppSum_mem _ _ _ _ fun t ht =>
     Submodule.smul_mem _ _ (hterm t ((Finsupp.mem_supported ℂ e).mp he (Finsupp.mem_support_iff.mpr ht)))
