@@ -7,6 +7,7 @@ import DISFact.Graphs.Uncross
 import DISFact.Graphs.CDREps
 import DISFact.Graphs.OfMatrix
 import DISFact.DimReg.UVSubtraction
+import DISFact.Regions.RegionDec
 
 /-!
 # Chapter 3 — Structured graph expressions: `GraphExpr Γ`, `eval`, `evalD`, `MomentumRouting`
@@ -411,16 +412,82 @@ theorem canonicalRoutingAvoiding_qAvoids (Γ : CutGraph nf) (S : Finset (Fin Γ.
     · simp at hR
   · simp at hR
 
-/-- **[GE.7] The routing used by the graph values:** the canonical routing [GE.7p] when it applies,
-else any routing (classical choice), else `none`. (That a routing exists for connected well-formed
-cut graphs with total photon charge `0`, and that the canonical one passes its checks, is a
-spanning-tree argument, TODO.) -/
+/-- **[GE.7r4] `QAvoids` is antitone in the avoided set.** -/
+theorem MomentumRouting.QAvoids.mono {Γ : CutGraph nf} {R : MomentumRouting Γ}
+    {S S' : Finset (Fin Γ.g.nV)} (h : R.QAvoids S) (hS : S' ⊆ S) : R.QAvoids S' :=
+  fun e he => h e (hS he)
+
+/-- **[GE.7t] Rerouting `q` off the collinear subgraphs** (interface Q-I6). For a DIS cut graph
+with `gPower ≤ 2`, any routing `R₀` gives one whose `q` avoids `⋃_R A(R)` [RG.D8]: keep the loop
+coefficients and coordinates of `R₀`, and let `q` flow along the photon–photon path of [RG.D14]
+(the unit flow of [RG.D15], from the photon vertex left of the cut to the one right of it). -/
+theorem MomentumRouting.exists_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hk : Γ.g.gPower ≤ 2) (R₀ : MomentumRouting Γ) :
+    ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion := by
+  obtain ⟨g₁, g₂, v₀, w₀, hvw₀, hv₀, hw₀, hsv, hsw, huniq⟩ := hD.currents
+  obtain ⟨f, hf1, hf2, hf3⟩ := CutGraph.exists_walk_flow (hD.photon_path_avoids hk hv₀ hw₀)
+  have hcons : ∀ x, ∑ e ∈ Γ.g.halfEdgesAt x, f e = photonCharge Γ x := by
+    intro x
+    rw [hf2 x]
+    unfold photonCharge
+    by_cases hx : x = v₀
+    · subst hx; rw [hv₀]; simp [hsv, hvw₀]
+    · by_cases hx' : x = w₀
+      · subst hx'; rw [hw₀]; simp [hsw, hx]
+      · have hp : (Γ.g.kind x).photonFlavor = none := by
+          cases hpx : (Γ.g.kind x).photonFlavor with
+          | none => rfl
+          | some g => rcases huniq x g hpx with h | h <;> contradiction
+        rw [hp]; simp [hx, hx']
+  refine ⟨{ R₀ with qCoeff := f, pair_q := hf1, cons_q := hcons }, fun e he => ?_⟩
+  by_contra hne
+  have := hf3 e hne
+  simp only [decide_eq_true_eq] at this
+  exact this he
+
+/-- **[GE.7] The routing used by the graph values** (amended interface Q-I6, project lead
+2026-12-04: `q`'s path avoids `⋃_R A(R)`, so `Γ` and every `C_RΓ` share one routing): the
+canonical routing with `q`'s path searched off `⋃_R A(R)` ([GE.7p'] with `S = regionUnion`
+[RG.D8]) when it applies; else any routing whose `q` avoids `⋃_R A(R)` (classical choice); else
+the canonical routing [GE.7p]; else any routing; else `none`. For DIS graphs with `gPower ≤ 2`
+the third and fourth branches never occur ([GE.7u]). (That the canonical routing passes its checks
+is the spanning-tree argument [GE.7q], TODO.) (Old: [GE.7p], else any routing, else `none`.) -/
 noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
-  match canonicalRouting Γ with
+  match canonicalRoutingAvoiding Γ Γ.regionUnion with
   | some R => some R
   | none =>
     open Classical in
-    if h : Nonempty (MomentumRouting Γ) then some h.some else none
+    if h : ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion then some h.choose
+    else match canonicalRouting Γ with
+      | some R => some R
+      | none => if h : Nonempty (MomentumRouting Γ) then some h.some else none
+
+/-- **[GE.7u] Q-I6: `q` avoids every collinear subgraph.** For a DIS cut graph with `gPower ≤ 2`,
+the routing [GE.7] carries no `q` on any half-edge at a vertex of `⋃_R A(R)` [RG.D8]. -/
+theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) :
+    ∀ Rt ∈ routing Γ, Rt.QAvoids Γ.regionUnion := by
+  intro Rt hRt
+  unfold routing at hRt
+  split at hRt
+  · rename_i R' hR
+    cases hRt
+    exact canonicalRoutingAvoiding_qAvoids Γ _ Rt hR
+  · split at hRt
+    · rename_i h
+      cases hRt
+      exact h.choose_spec
+    · rename_i h
+      exact (h (MomentumRouting.exists_qAvoids_regionUnion hD hk Rt)).elim
+
+/-- **[GE.7v] Q-I6 for every region** (decision Q-I6, project lead 2026-12-04, amended): for every
+graph in `disGraphs nf k` with `k ≤ 2` and every region `R`, the routing [GE.7] satisfies
+`QAvoids (A R)`, the hypothesis of Agent I's [RG.11.7]. -/
+theorem routing_qAvoids {nf k : ℕ} (hk : k ≤ 2) {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k) :
+    ∀ Rt ∈ routing Γ, ∀ R : Region Γ, Rt.QAvoids R.A := by
+  rw [disGraphs, Set.Finite.mem_toFinset] at hΓ
+  intro Rt hRt R
+  exact (routing_qAvoids_regionUnion hΓ.1 (hΓ.2 ▸ hk) Rt hRt).mono
+    (CutGraph.A_subset_regionUnion R)
 
 /-- **[GE.8] Line momentum** (interface N6): the momentum flowing out of `vtx h` along the line of
 `h`, as a function of the full loop momenta and `q`. On a cut line or a virtual line the minus

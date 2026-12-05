@@ -478,6 +478,14 @@ agrees (paper decision D13).
       - **Needs the lead's decision:** the decision text says "for G's canonical routing". The
         per-region routing changes which routing region terms use, though not any approved
         statement.
+  - **Done (graph-values agent, 2026-12-05, branch `agent-g-qi6`).** [RG.D14]
+    `IsDIS.photon_path_avoids`: for every DIS graph with `gPower ≤ 2` some photon–photon path
+    avoids `⋃_R A(R)` (general combinatorial proof, no `decide`). [GE.7] `routing` now first tries
+    `canonicalRoutingAvoiding Γ Γ.regionUnion` ([RG.D8], computable via the Bool region test
+    [RG.D7]); else a routing whose `q` flows along that path ([GE.7t], from any routing). [GE.7v]
+    `routing_qAvoids`: `QAvoids (A R)` for every region of every graph in `disGraphs nf k`,
+    `k ≤ 2`, with no `sorry` and no existence hypothesis (if no routing exists the claim is
+    vacuous).
 
 ## Joint non-vacuity (project lead, 2026-12-03)
 
