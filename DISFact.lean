@@ -9,6 +9,7 @@ import DISFact.Foundations.Residue
 import DISFact.Foundations.Contour
 import DISFact.DimReg.Radial
 import DISFact.DimReg.Continuation
+import DISFact.DimReg.SplitDR
 import DISFact.DimReg.MasterIntegrals
 import DISFact.DimReg.ComplexMass
 import DISFact.DimReg.FeynmanParam
@@ -20,6 +21,11 @@ import DISFact.DimReg.FeynmanE1Limit
 import DISFact.DimReg.Sphere
 import DISFact.DimReg.Endpoint
 import DISFact.DimReg.EndpointBeta
+import DISFact.DimReg.SplitIsotropic
+import DISFact.DimReg.SplitLebesgue
+import DISFact.DimReg.SplitTranslated
+import DISFact.DimReg.SplitHardLoop
+import DISFact.DimReg.SplitHardLoopLebesgue
 import DISFact.DimReg.EndpointBetaGen
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
@@ -41,6 +47,7 @@ import DISFact.Graphs.CDR
 import DISFact.Graphs.OfMatrix
 import DISFact.Graphs.Uncross
 import DISFact.Graphs.CDREps
+import DISFact.Graphs.CDREpsMoments
 import DISFact.Graphs.Model.SM
 import DISFact.Graphs.Model.SMChecks
 import DISFact.Graphs.Model.Rules
@@ -62,6 +69,7 @@ import DISFact.Ward.Eikonal
 import DISFact.Ward.WardIdentity
 import DISFact.Ward.CurrentWard
 import DISFact.DimReg.UVSubtraction
+import DISFact.DimReg.SplitUVTerms
 import DISFact.Graphs.SchemeConstants
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient

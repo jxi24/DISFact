@@ -92,6 +92,82 @@ P0b is false for `r ≥ 1` until the repair. Scope:
 3. Then B11 work item 3 (P0a.4 and the `r = 2` moment identities) on the repaired definition.
 Owner: one new agent (the earlier agents are retired; assigned when the new agents start).
 
+**Repair status (2026-12-04, branch `agent-dr-b3`, PR #28).** The definition is repaired
+(single-ball form, confirmed by the lead, `design-dimreg.md` §4). What is proved and what is open:
+- Proved: linearity at every `r` on integrands with a stable radius (`SplitGood`, P0.S12–S14).
+  P0b `linear` is reduced to "every generator has a stable radius and radially admissible profiles"
+  (`radialDimReg_linear_of_generators`).
+- Proved at `r ≥ 1` (P0.I3–I5): every isotropic integrand of the form
+  `A(s) ‖v‖^{2j}(‖v‖² + μ)^{(s−r)/2−c₀}` after the transverse continuation. This covers the
+  untranslated complex-mass tadpole and its `‖v‖²` and `k_⊥²` moments, and gives the `r = 2` moment
+  identities for N.E5.
+- **Open, P0b generators at `r ≥ 1`:** translated generators (`p ≠ 0`), products of several
+  propagators with different `p_i`, Gaussians, and massless (scaleless-in-`k_⊥`) factors. For these
+  the transverse continuation is not a single isotropic power. One needs, for each, IR continuation
+  of the ball integral from a right half-plane (local power expansions around each singular point
+  `−p_i`) and UV continuation from a left half-plane (expansion at `|v| → ∞`). This is the §4 local
+  analysis around each singular point, and it is real work: no closed form is available.
+- **Open, P0a.4 `radialDimReg_eq_lebesgue`.** It quantifies over every admissible `f` at every `r`.
+  So it needs (i) P0b-level control of every generator, because an integrable `f` can be a sum of
+  non-integrable generators whose divergences cancel, and its value is then only known through
+  linearity; (ii) analyticity of the split value at the integer point `s₀ = r + m`. For (ii), the
+  ball (and complement) integrals must converge on a connected open set that joins `s₀` to the IR
+  (UV) half-plane, so that the identity theorem applies. Integrability at `s₀` alone does not give
+  this without uniform bounds on the transverse continuation in `v`. The statement is not believed
+  false. If some admissible `f` had no stable radius, though, its value would be the junk `0` and
+  P0a.4 would fail for it. So P0a.4 stands or falls with the P0b generator analysis. Still `sorry`.
+  The `r = 0` case is closer (`radialDR_eq_radialIntegral` plus analyticity at `s₀`), but is not done.
+
+**Decision (project lead, 2026-12-04, PR #28): the good-class route.** No definition change.
+- Agreement with Lebesgue is proved as a **new lemma** for integrands that have a stable radius
+  (`radialDimReg_eq_lebesgue_of_good`). P0a.4 and P0b keep their statements and stay TODO.
+- Stable radii are proved for the integrand families on the one-loop R.15 path at `r = 2`: the
+  hard-loop transverse integrands at fixed `l^±` (complex masses, translated by the external
+  transverse momenta), and the (iii′) bump and asymptote terms of `DimReg/UVSubtraction.lean` (#22).
+- Full P0b (every generator family) is deferred until after P5.1.
+- Also confirmed: in the `r = 2` moment identities `T` is the full transverse moment `⟨l_T²⟩` in
+  `d − 2` dimensions, measured at `r = 0`, with Minkowski squares (N.E5c).
+
+**Good-class progress (2026-12-04, PR #28).**
+- Done:
+  - P0a.4g `radialDimReg_eq_lebesgue_of_good` (`DimReg/SplitLebesgue.lean`);
+  - its first instance, P0a.4t: the complex-mass tadpole at `r ≥ 1` for `2 Re b > r + m`;
+  - P0.T: a single complex-mass propagator translated by `p` at `r ≥ 1` has stable radius 1, and its
+    value is the tadpole, independent of `p` (`DimReg/SplitTranslated.lean`);
+  - P0.U: the option (iii′) terms at `r ≥ 1` (constant, asymptote, bump) are good, with value
+    `A·T₁ − C·(M²/π)·T₂` (`DimReg/SplitUVTerms.lean`).
+- Done (2026-12-05, PR #28), P0.H (`DimReg/SplitHardLoop.lean`): the general hard loop at `r ≥ 1`.
+  `∏ₗ ⟨eₗ, v⟩ · ρ^a ∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` with `μᵢ ∈ lowerSlit`, `Re bᵢ > 0`, any `pᵢ`,
+  any `a` and any product of linear forms has stable radius 1 and is good (`splitDR_hardLoop`,
+  `splitGood_hardLoop`). Products of linear forms span the polynomials in `v`, and `a = 0, 2` gives
+  `w₀ + l_ε² w₁`, so by linearity (P0.S12c) every such product with masses in `lowerSlit` and a
+  polynomial numerator is good. Not covered: a mass exactly `0` (massless line, `μ ∉ lowerSlit`).
+  Value: `prefactor(s) · Σ_S σ_S Γ((r+|S|)/2) Γ(c − (r+|S|)/2)/(2Γ(c)) · J_S(s)`, with sphere moments
+  `σ_S` (left uncomputed) and entire simplex integrals `J_S` over `M(x)^{(r+|S|)/2−c}`.
+  Route: transverse closed form at every `v` off a `v`-independent pole set (exponents tracked
+  through the product expansion), entire ball piece, and on a left half-plane Fubini over
+  `ℝʳ × Δ_n`, the shift `v = u − P(x)` and polar coordinates for homogeneous numerators.
+- Done (2026-12-05, PR #28), P0a.4h `hardLoop_eq_lebesgue` (`DimReg/SplitHardLoopLebesgue.lean`):
+  P0a.4g applies to the hard loop. For `μᵢ ∈ lowerSlit`, `Re bᵢ > 0`, `Re a ≥ 0` and
+  `2 Re Σb − Re a − K > r + m`, the regulated value in dimension `r + m` is the Lebesgue integral
+  over `ℝʳ × ℝᵐ`. Ball piece `prefactor · I₁` (P0.H4), outer piece `prefactor · (hardLoopFull − I₁)`
+  on `Re s < 2 Re Σb − Re a − K` (P0.H9), both holomorphic at `r + m` (all Gamma arguments have
+  positive real part there, `1/Γ` entire); the lift is bounded by `C (1 + ‖x‖)^{K + Re a − 2 Re Σb}`
+  (P0.Hl1–Hl2).
+- Note (2026-12-05): **can an R.15 hard loop have a line with mass exactly 0 at fixed `l^±`?** Not
+  at finite `i0 = η`, which is where `hardValue` [GE.E29d] is defined (the `η → 0⁺` limit is taken
+  last, GE.15). At fixed `l^±` a line with momentum `k = l + rᵢ` has denominator
+  `2k⁺k⁻ − |l_T + r_{iT}|² − ρ² + iη = −(‖v + pᵢ‖² + ρ² + μᵢ)` with `μᵢ = −2k⁺k⁻ − iη`, so
+  `Im μᵢ = −η < 0` and `μᵢ ∈ lowerSlit`. After the `l⁻` residue at line `j`, line `i` gives
+  `(xᵢ − 1)(‖v + pᵢ‖² + ρ² + μᵢ)` with `xᵢ = (l + rᵢ)⁺/(l + r_j)⁺`, and again
+  `Im μᵢ = η(1 − xᵢ)/(xᵢ − 1) = −η`. A mass exactly `0` occurs only at `η = 0`, on the null lines
+  `k⁺ = 0` or `k⁻ = 0` (measure zero in `l^±`); at `η = 0` the masses with `k⁺k⁻ > 0` are negative
+  reals, also outside `lowerSlit`. So P0.H covers every hard-loop summand at `η > 0`, and the zero
+  mass is part of the `η → 0⁺` limit, not of the `r = 2` continuation. Two cases are outside
+  P0.H's form at any `η` (checked on paper only, not against `termEvalDAt`): a line with `xᵢ = 1`
+  (equal plus momenta, `rᵢ⁺ = r_j⁺`) has a denominator linear in `v`, and the factor
+  `(xᵢ − 1)^{−bᵢ}` must be pulled out (harmless for integer `bᵢ`). Not needed now; no proof work.
+
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
@@ -198,6 +274,9 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
    `same_scheme` takes as inputs, `⟨v²⟩ = (2/(d−2))T` and `⟨l_ε²⟩ = ((d−4)/(d−2))T` for
    `D.integral (2 − 2ε) 2`, both against the repaired definition (see B3). Work item 2 is in progress in G's `termEvalD` (#24) and M's
    `uvSubtraction` (#22).
+   *Scope (project lead, 2026-12-04, PR #28):* on the good class only (integrands with a stable
+   radius, `radialDimReg_eq_lebesgue_of_good`), plus stable radii for the `r = 2` families on the
+   one-loop R.15 path; full P0a.4 / P0b deferred until after P5.1. See the B3 decision.
 
 ## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated — DECIDED 2026-12-03, restated
 
