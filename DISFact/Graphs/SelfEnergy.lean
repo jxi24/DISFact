@@ -27,8 +27,8 @@ theorem radialDimReg_zero_congr_eq {f g : DRIntegrand 0} (h : EqOn (f 0) (g 0) (
     (s : ℂ) : radialDimReg.integral s 0 f = radialDimReg.integral s 0 g := by
   have hfg : ∀ v, DR.radialDRAny (f v) = DR.radialDRAny (g v) := fun v => by
     rw [Subsingleton.elim v 0]; exact DR.radialDRAny_congr h
-  change DR.merContinuation _ _ s = DR.merContinuation _ _ s
-  simp only [DR.splitIntegral, DR.splitConvergence, hfg]
+  change DR.splitDR 0 f s = DR.splitDR 0 g s
+  rw [DR.splitDR_zero, DR.splitDR_zero, hfg 0]
 
 /-- **[G.34a.1] Transverse tadpole with positive mass, pointwise.** For `m > 0` and every `s`
 with `Γ(s/2) ≠ 0` and `Γ(1 − s/2) ≠ 0`:
