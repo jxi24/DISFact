@@ -135,6 +135,22 @@ Owner: one new agent (the earlier agents are retired; assigned when the new agen
 - Also confirmed: in the `r = 2` moment identities `T` is the full transverse moment `⟨l_T²⟩` in
   `d − 2` dimensions, measured at `r = 0`, with Minkowski squares (N.E5c).
 
+**Good-class progress (2026-12-04, PR #28).**
+- Done:
+  - P0a.4g `radialDimReg_eq_lebesgue_of_good` (`DimReg/SplitLebesgue.lean`);
+  - its first instance, P0a.4t: the complex-mass tadpole at `r ≥ 1` for `2 Re b > r + m`;
+  - P0.T: a single complex-mass propagator translated by `p` at `r ≥ 1` has stable radius 1, and its
+    value is the tadpole, independent of `p` (`DimReg/SplitTranslated.lean`);
+  - P0.U: the option (iii′) terms at `r ≥ 1` (constant, asymptote, bump) are good, with value
+    `A·T₁ − C·(M²/π)·T₂` (`DimReg/SplitUVTerms.lean`).
+- Open, for the hard loops:
+  - products of several complex-mass propagators with different translations `p_i` (and
+    polynomial numerators in `v`).
+  - Route: the Feynman-parameter form of the transverse continuation at fixed `v`. It turns the
+    product into a simplex average of translated isotropic terms `(‖v + P(x)‖² + M(x))^{−c(s)}`, so
+    P0.T applies under the simplex integral. This needs Fubini over simplex × ball and the
+    complex-mass Feynman formula at `r ≥ 1`.
+
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
 Not a falsity, but until these are filled the statement of `dis_factorization` has no fixed
