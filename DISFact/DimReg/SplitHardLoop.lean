@@ -537,4 +537,133 @@ theorem integral_homogeneous_mul_radial {r : ℕ} (hr : 1 ≤ r) {k : ℕ}
         push_cast
         ring
 
+/-! ### The full integral of a translated numerator term -/
+
+/-- **[P0.H.d5] Sphere moments** `∫_{S^{r−1}} ∏_{l ∈ S} ⟨eₗ, ω⟩ dσ(ω)` (Mathlib's surface measure
+`Measure.toSphere`). For `S = ∅` this is the area `Ω_r`. -/
+noncomputable def sphereMoment {r K : ℕ} (e : Fin K → EuclideanSpace ℝ (Fin r))
+    (S : Finset (Fin K)) : ℂ :=
+  ∫ ω, ∏ l ∈ S, ((inner ℝ (e l) (ω : EuclideanSpace ℝ (Fin r)) : ℝ) : ℂ)
+    ∂(volume : Measure (EuclideanSpace ℝ (Fin r))).toSphere
+
+/-- **[P0.H6a]** Expansion of a translated product of linear forms:
+`∏ₗ ⟨eₗ, u − P⟩ = Σ_{S} ∏_{l ∉ S} (−⟨eₗ, P⟩) · ∏_{l ∈ S} ⟨eₗ, u⟩`. -/
+theorem linProd_sub {r K : ℕ} (e : Fin K → EuclideanSpace ℝ (Fin r))
+    (u P : EuclideanSpace ℝ (Fin r)) :
+    linProd e (u - P) = ∑ S ∈ (Finset.univ : Finset (Fin K)).powerset,
+      (∏ l ∈ Finset.univ \ S, -((inner ℝ (e l) P : ℝ) : ℂ)) *
+        ∏ l ∈ S, ((inner ℝ (e l) u : ℝ) : ℂ) := by
+  unfold linProd
+  simp only [sub_eq_add_neg, inner_add_right, inner_neg_right, ofReal_add, ofReal_neg]
+  rw [Finset.prod_add]
+  exact Finset.sum_congr rfl fun S _ => mul_comm _ _
+
+/-- **[P0.H6b]** A product of `|S|` linear forms is homogeneous of degree `|S|`. -/
+theorem prod_inner_smul {r K : ℕ} (e : Fin K → EuclideanSpace ℝ (Fin r)) (S : Finset (Fin K))
+    (t : ℝ) (ω : EuclideanSpace ℝ (Fin r)) :
+    ∏ l ∈ S, ((inner ℝ (e l) (t • ω) : ℝ) : ℂ) =
+      (t : ℂ) ^ S.card * ∏ l ∈ S, ((inner ℝ (e l) ω : ℝ) : ℂ) := by
+  simp only [inner_smul_right, ofReal_mul, Finset.prod_mul_distrib, Finset.prod_const]
+
+/-- **[P0.H6c]** `|∏_{l ∈ S} ⟨eₗ, u⟩| ≤ ∏ ‖eₗ‖ · ‖u‖^{|S|}`. -/
+theorem norm_prod_inner_le {r K : ℕ} (e : Fin K → EuclideanSpace ℝ (Fin r)) (S : Finset (Fin K))
+    (u : EuclideanSpace ℝ (Fin r)) :
+    ‖∏ l ∈ S, ((inner ℝ (e l) u : ℝ) : ℂ)‖ ≤ (∏ l ∈ S, ‖e l‖) * ‖u‖ ^ S.card := by
+  rw [norm_prod, ← Finset.prod_const, ← Finset.prod_mul_distrib]
+  refine Finset.prod_le_prod₀ (fun l _ => norm_nonneg _) fun l _ => ?_
+  rw [norm_real, Real.norm_eq_abs]
+  exact abs_real_inner_le_norm _ _
+
+/-- **[P0.H6d]** `‖u‖^j (‖u‖² + 1)^{−σ}` is integrable on `ℝʳ` for `r + j < 2σ`. -/
+theorem integrable_norm_pow_mul_rpow {r : ℕ} (hr : 1 ≤ r) (j : ℕ) {σ : ℝ}
+    (hσ : (r + j : ℝ) < 2 * σ) :
+    Integrable (fun u : EuclideanSpace ℝ (Fin r) => ‖u‖ ^ j * (‖u‖ ^ 2 + 1) ^ (-σ)) := by
+  have : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
+  have h := integrable_fun_norm_addHaar (volume : Measure (EuclideanSpace ℝ (Fin r)))
+    (f := fun y : ℝ => y ^ j * (y ^ 2 + 1) ^ (-σ))
+  rw [finrank_euclideanSpace_fin] at h
+  refine h.mpr ?_
+  have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
+  have hm := integrableOn_radial_majorant (a := r + j) (c := σ)
+    (by linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]) hσ
+  refine hm.congr_fun (fun y (hy : 0 < y) => ?_) measurableSet_Ioi
+  simp only [smul_eq_mul]
+  rw [show (r + j : ℝ) - 1 = ((r - 1 + j : ℕ) : ℝ) by push_cast [Nat.cast_sub hr]; ring,
+    Real.rpow_natCast, pow_add]
+  ring
+
+/-- **[P0.H6] Full integral of a translated numerator term.** For `M` in the slit plane and
+`r + K < 2 Re c`, `∏ₗ ⟨eₗ, v⟩ (‖v + P‖² + M)^{−c}` is integrable on `ℝʳ` and
+`∫ ∏ₗ ⟨eₗ, v⟩ (‖v + P‖² + M)^{−c} dv
+  = Σ_{S ⊆ {1..K}} ∏_{l ∉ S} (−⟨eₗ, P⟩) · σ_S · M^{(r+|S|)/2−c} Γ((r+|S|)/2) Γ(c − (r+|S|)/2)/(2Γ(c))`
+with `σ_S` the sphere moments: shift `v = u − P`, expand, and use polar coordinates. -/
+theorem integral_linProd_translated {r K : ℕ} (hr : 1 ≤ r) (e : Fin K → EuclideanSpace ℝ (Fin r))
+    (P : EuclideanSpace ℝ (Fin r)) {M : ℂ} (hM : M ∈ slitPlane) {c : ℂ}
+    (hc : (r + K : ℝ) < 2 * c.re) :
+    Integrable (fun v => linProd e v * (((‖v + P‖ ^ 2 : ℝ) : ℂ) + M) ^ (-c)) ∧
+      ∫ v, linProd e v * (((‖v + P‖ ^ 2 : ℝ) : ℂ) + M) ^ (-c) =
+        ∑ S ∈ (Finset.univ : Finset (Fin K)).powerset,
+          (∏ l ∈ Finset.univ \ S, -((inner ℝ (e l) P : ℝ) : ℂ)) * sphereMoment e S *
+            propagatorClosedFormC ((r + S.card : ℕ) : ℂ) c M := by
+  obtain ⟨k, hk, hkM⟩ := exists_pos_mul_le_norm_ofReal_add hM
+  set g : ℝ → ℂ := fun t => (((t ^ 2 : ℝ) : ℂ) + M) ^ (-c) with hg_def
+  have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
+  have hcre : 0 ≤ c.re := by linarith [(Nat.cast_nonneg K : (0 : ℝ) ≤ K)]
+  set E0 := Real.exp (Real.pi * |c.im|)
+  have hg : ∀ t : ℝ, ‖g t‖ ≤ k ^ (-c.re) * E0 * (t ^ 2 + 1) ^ (-c.re) := by
+    intro t
+    have h1 := norm_cpow_neg_le (((t ^ 2 : ℝ) : ℂ) + M) c
+    have h2 := hkM (t ^ 2) (sq_nonneg t)
+    have h3 : ‖((t ^ 2 : ℝ) : ℂ) + M‖ ^ (-c.re) ≤ (k * (t ^ 2 + 1)) ^ (-c.re) :=
+      Real.rpow_le_rpow_of_nonpos (by positivity) h2 (by linarith)
+    rw [Real.mul_rpow hk.le (by positivity)] at h3
+    calc ‖g t‖ ≤ _ := h1
+      _ ≤ k ^ (-c.re) * (t ^ 2 + 1) ^ (-c.re) * E0 :=
+        mul_le_mul_of_nonneg_right h3 (Real.exp_pos _).le
+      _ = _ := by ring
+  have hgc : Continuous fun u : EuclideanSpace ℝ (Fin r) => g ‖u‖ :=
+    ((continuous_ofReal.comp (by fun_prop)).add continuous_const).cpow continuous_const
+      fun u => ofReal_add_mem_slitPlane hM (sq_nonneg _)
+  set coef : Finset (Fin K) → ℂ := fun S => ∏ l ∈ Finset.univ \ S, -((inner ℝ (e l) P : ℝ) : ℂ)
+  set HS : Finset (Fin K) → EuclideanSpace ℝ (Fin r) → ℂ :=
+    fun S u => ∏ l ∈ S, ((inner ℝ (e l) u : ℝ) : ℂ)
+  have hHc : ∀ S, Continuous (HS S) := fun S => by simp only [HS]; fun_prop
+  have hterm : ∀ S ∈ (Finset.univ : Finset (Fin K)).powerset,
+      Integrable (fun u => coef S * (HS S u * g ‖u‖)) := by
+    intro S _
+    refine Integrable.const_mul ?_ _
+    have hS : (S.card : ℝ) ≤ K := by exact_mod_cast S.card_le_univ.trans (by simp)
+    have hmaj := (integrable_norm_pow_mul_rpow hr S.card (σ := c.re) (by linarith)).const_mul
+      ((∏ l ∈ S, ‖e l‖) * (k ^ (-c.re) * E0))
+    refine hmaj.mono' ((hHc S).mul hgc).aestronglyMeasurable (Eventually.of_forall fun u => ?_)
+    rw [norm_mul]
+    have hp : 0 ≤ ∏ l ∈ S, ‖e l‖ := Finset.prod_nonneg fun l _ => norm_nonneg _
+    calc ‖HS S u‖ * ‖g ‖u‖‖
+        ≤ ((∏ l ∈ S, ‖e l‖) * ‖u‖ ^ S.card) * (k ^ (-c.re) * E0 * (‖u‖ ^ 2 + 1) ^ (-c.re)) :=
+          mul_le_mul (norm_prod_inner_le e S u) (hg ‖u‖) (norm_nonneg _) (by positivity)
+      _ = _ := by ring
+  set F : EuclideanSpace ℝ (Fin r) → ℂ := fun u => linProd e (u - P) * g ‖u‖
+  have hF : F = fun u => ∑ S ∈ (Finset.univ : Finset (Fin K)).powerset,
+      coef S * (HS S u * g ‖u‖) := by
+    funext u
+    simp only [F, linProd_sub, Finset.sum_mul, coef, HS]
+    exact Finset.sum_congr rfl fun S _ => by ring
+  have hFint : Integrable F := by rw [hF]; exact integrable_finsetSum _ hterm
+  have e1 : (fun v => linProd e v * (((‖v + P‖ ^ 2 : ℝ) : ℂ) + M) ^ (-c)) =
+      fun v => F (v + P) := by
+    funext v; simp only [F, add_sub_cancel_right, g]
+  rw [e1]
+  refine ⟨hFint.comp_add_right P, ?_⟩
+  rw [integral_add_right_eq_self F P, hF, integral_finsetSum _ hterm]
+  refine Finset.sum_congr rfl fun S hS => ?_
+  have hSK : (S.card : ℝ) ≤ K := by exact_mod_cast S.card_le_univ.trans (by simp)
+  rw [integral_const_mul, integral_homogeneous_mul_radial hr (H := HS S) (fun t _ ω => prod_inner_smul e S t ω) g,
+    mul_assoc]
+  congr 2
+  rw [radialIntegral]
+  simp only [g, ofReal_pow]
+  refine radialIntegralC_eq hM ?_ ?_
+  · rw [natCast_re]; push_cast; linarith [(Nat.cast_nonneg S.card : (0 : ℝ) ≤ S.card)]
+  · rw [natCast_re]; push_cast; linarith
+
 end DISFact.DR
