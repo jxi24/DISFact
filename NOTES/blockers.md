@@ -823,6 +823,67 @@ orientation. *Done on #24 (graph-values agent):*
 
 ## B26 — the main theorems were false for `i = F2`: missing factor `x` — DECIDED 2026-12-04: option (b), done (archived: NOTES/archive/blockers-decided.md)
 
+## B28 — the `pdfCt` branch of `termEvalD` (GE.15) needs a hard-part-only evaluation and its normalization — OPEN (graph-values agent, 2026-12-05, #34)
+
+*Affects:* [GE.15] (`termEvalD`, still `0` on `pdfCt` terms, TODO-def), [GE.11c] `PdfCt`, and the
+region-terms agent's [P4.d1.2] `sum_regionPdfCt_eq_zero` on #11, which needs
+`evalD (T_H (K_c t)) = evalD (K_c t)` with real content.
+
+**What the branch has to compute.** The renormalizing approximator's term `K_c t` ([P4.d1.d7])
+is `t` (the *unapproximated* graph term, `pairProj = []`, identity substitutions) with
+`pdfCt = ⟨A(c), b, Z⟩`. Its value is the hard part `H(c)` contracted with the counterterm
+`(Z ⊗ A⁰_b)` in place of `A(c)`:
+`termEvalD D t ε = ∫ dξ (Z(ε) ⊗ f⁰_b)(ξ) · Ĥ_t(ξ, ε)`, where
+* `f⁰_b(ξ)` is the tree-level collinear factor of parton `b`, i.e. the [G.36] value of the tree PDF
+  graph `pdfTree b` with the same target `T` (the "tree-PDF ↔ `f_q`" item; `pdfTree` is only in
+  `GraphExprExamples.lean` and exists only for quarks/antiquarks so far);
+* `Ĥ_t(ξ, ε)` is `H(c)` alone, with the parton `a` entering it at `k̂ = (ξP⁺, 0, 0_T)` and the
+  pair projection `γ⁻/2` (quark) or `g_T/(d−2)` (gluon) on the `A`–`H` attachments, its own loops
+  integrated, times the Jacobian `dk⁺ = P⁺ dξ`.
+
+**Why this cannot be filled from what is on main.**
+1. The evaluator ([GE.E15]/[GE.E29]) contracts the whole graph by one sum over index assignments.
+   There is no hard-part-only evaluation: `A(c)`'s vertex and line factors, the blob `T.amp`, and the
+   attachment lines' own propagators would all have to be dropped, and the `A`-side indices of the
+   pair projection contracted with the scalar `(Z ⊗ f⁰_b)(ξ)`.
+2. At one loop `H(c)` is tree-level `γ* q → q`. Its cut line's `δ⁺((k̂+q)²)` has to be solved in `ξ`,
+   not in a minus component (B24 (a) `hardMap` does this for `T_H`, and B27 is still open on the same
+   point).
+3. Normalization: `f⁰_b` and `Ĥ_t` have to use the same per-loop factors as the bare region term
+   `T_c Γ`, so that `evalD (T_c Γ) = ∫ dξ f_A(ξ) Ĥ_t(ξ)` with `f_A` the one-loop PDF-graph value.
+   Q-G5 (the overall `(2π)^{−d}` per loop) is still open, so how `P⁺`, `1/ξ` and `(2π)` factors
+   split between `Ĥ_t` and `f⁰_b` is a convention.
+4. `T_H (K_c t)` changes `vsub`/`lsub` (`momProj` of the target legs), `gnum` and `pairProj`, and for
+   gluon targets it is a sum over attachment choices. The invariance needs `Ĥ_t` to read only
+   `H(c)`'s data at the projected `k̂`. The `pdfCt` branch then ignores every substitution at `A(c)`
+   and its attachments, and `T_H`'s substitution at `H(c)` vertices must act as the identity once
+   `k = k̂` (`QAvoids (A c)`, now [GE.7v], keeps `q` out of it).
+
+**Options:**
+- (a) Define `Ĥ_t` with a hard-part mode of the evaluator: a `Term` flag, or a separate
+  `hardEvalD`, that drops `A(c)`'s factors and puts `γ⁻/2` or `g_T/(d−2)` on the attachments. Solve
+  the hard cut `δ` in `ξ` (as in `hardMap`). Take `f⁰_b := evalD D (pdfExpr … (pdfTree b) ξ μ)`
+  (move `pdfTree` into the library, and add the gluon tree graph). Use `MSbar.conv` for `Z ⊗ f⁰_b`.
+  This is the faithful version, and it is large (several hundred lines plus the normalization
+  check against the Born, H.B1).
+- (b) Define the branch through the bare region term: `termEvalD D t ε :=` the value of
+  `T_{A(c)} t` with the collinear factor `f_A` replaced by `Z ⊗ f⁰_b` at the level of the
+  `ξ`-integrand. This still needs `T_c`'s value written as `∫ dξ f_A(ξ) Ĥ(ξ)`, which is (a)'s
+  factorization lemma, so it is the same work with a less direct definition.
+- (c) Keep the placeholder (`0`) and change [P4.d1.2]'s proof obligation to state the cancellation
+  at the level of graph expressions (the `pdfCt` terms of `∑_R (C_R − C_R^ren)` cancel as
+  `Finsupp`s after an `A`-only normal form). This changes an approved interface (N5), so it is not
+  recommended.
+
+**G's recommendation: (a)**, with these questions first:
+- Q1: where do `P⁺` and `1/ξ` go: in `Ĥ_t` (Collins (6.x), `dξ/ξ` with `Ĥ(q, ξP)`) or in `f⁰_b`?
+  This depends on Q-G5.
+- Q2: is `f⁰_b` the [G.36] value of `pdfTree b` (target-dependent; then the counterterm carries the
+  target's tree PDF), or Collins's partonic `δ(1 − ξ)` (a parton target only)? The first matches
+  "`A⁰_b`" literally and is what G would implement.
+- Q3: should the `pdfCt` hard cut use the B24 (a) `ξ`-solve (`hardPlus`)? It must, for
+  `T_H`-invariance, if `T_H` itself uses it.
+
 ## B27 — the planned vertex agreement lemma is vacuous against `termEvalD` on main: at on-shell collinear blob kinematics the cut line has `K⁺ = 0` (partonic-values agent, 2026-12-05) — OPEN, graph-values agent (B24 (a))
 
 *Affects:* the vertex agreement lemma planned on #12 (`termEvalD` vertex term ↔
