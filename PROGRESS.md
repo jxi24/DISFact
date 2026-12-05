@@ -468,6 +468,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.E2.a2 | `DISFact.DR.integral_sphereIntegral` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Agreement with the Lebesgue integral at integer dimension |
 | P0.E2.a3 | `DISFact.DR.analyticAt_sphereIntegral` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Analyticity in `s` |
 | P0.E2.a4 | `DISFact.DR.sphereArea_mul_radialDRAny` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Compatibility with the radial continuation |
+| G.35s.d4 | `DISFact.uvBump` | `DISFact/DimReg/UVSubtraction.lean` | def | def | Normalized bump |
+| G.35s.d5 | `DISFact.uvLead` | `DISFact/DimReg/UVSubtraction.lean` | def | def | Degree-0 coefficient |
+| G.35s.d6 | `DISFact.uvLogCoeff` | `DISFact/DimReg/UVSubtraction.lean` | def | def | `t⁻¹` coefficient |
+| G.35s.d7 | `DISFact.uvCompensator` | `DISFact/DimReg/UVSubtraction.lean` | def | def | Compensator coefficient |
+| G.35s.d8 | `DISFact.uvSubtraction` | `DISFact/DimReg/UVSubtraction.lean` | def | def | The option (iii′) subtraction term |
+| G.35s.6 | `DISFact.tendsto_uvBump_radialDimReg` | `DISFact/DimReg/UVSubtraction.lean` | theorem | proved | The bump has dim-reg value `→ 1` |
+| G.35s.7 | `DISFact.radialDimReg_asymptote_eventually` | `DISFact/DimReg/UVSubtraction.lean` | theorem | proved | Dim-reg value of the asymptote |
+| G.35s.d9a | `DISFact.rayLead` | `DISFact/DimReg/UVSubtraction.lean` | def | def | Ray coefficients |
+| G.35s.d9b | `DISFact.rayLin` | `DISFact/DimReg/UVSubtraction.lean` | def | def |  |
+| G.35s.d9c | `DISFact.rayLog` | `DISFact/DimReg/UVSubtraction.lean` | def | def |  |
+| G.35s.d9 | `DISFact.uvSubtractionRay` | `DISFact/DimReg/UVSubtraction.lean` | def | def | The option (iii′) subtraction for the 4-dimensional integrand, along rays |
 | H1.d1 | `DISFact.DRIntegrand` | `DISFact/DimReg/WilsonAxioms.lean` | abbrev | def | Integrand of one regulated integration |
 | H1.d2 | `DISFact.DimReg` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | A dimensional-regularization functional |
 | H1.d3 | `DISFact.DR.gaussian` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Gaussian |
@@ -1123,8 +1134,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |
 | G.35s.2 | `DISFact.integral_vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved |  |
 | G.35s.1 | `DISFact.tendsto_tuned_sub_msbar` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuning kills the finite part |
-| G.35s.3 | `DISFact.tunedMassSq_vertex` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the current vertex |
+| G.35s.3 | `DISFact.tunedMassSq_vertex` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the current vertex, exact phase-C integrand only |
 | G.35s.4 | `DISFact.tunedMassSq_selfEnergy` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Tuned IR mass of the quark self-energy |
+| G.35s.5 | `DISFact.tendsto_compensated_sub_msbar` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Generic finite compensator |
+| G.35s.8 | `DISFact.selfEnergy_compensator_eq_log` | `DISFact/Graphs/SchemeConstants.lean` | theorem | proved | Self-energy cross-check |
 | G.34a.0 | `DISFact.SE.radialDimReg_zero_congr_eq` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
 | G.34a.1 | `DISFact.SE.tadpole_apply` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved | Transverse tadpole with positive mass, pointwise |
 | G.34a.2a | `DISFact.SE.rpow_le_two_pow_abs` | `DISFact/Graphs/SelfEnergy.lean` | theorem | proved |  |
