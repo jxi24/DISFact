@@ -777,4 +777,227 @@ theorem differentiable_simplexPow {n : ℕ} {b : Fin (n + 1) → ℂ} (hb : ∀ 
     exact mul_le_mul_of_nonneg_left (mul_le_mul hφx (norm_cpow_le_cpowBound hlo hx.2 hw)
       (norm_nonneg _) ((norm_nonneg _).trans hφx)) (norm_nonneg _)
 
+/-! ### The value of the hard loop -/
+
+/-- **[P0.H.d8] Transverse exponent** `c(s) = Σb − (s − r + a)/2`. -/
+noncomputable def hardLoopC {n : ℕ} (r : ℕ) (a : ℂ) (b : Fin (n + 1) → ℂ) (s : ℂ) : ℂ :=
+  (∑ i, b i) - (s - r + a) / 2
+
+/-- **[P0.H.d9] Shift coefficient** `∏_{l ∉ S} (−⟨eₗ, P(x)⟩)`. -/
+noncomputable def feynCoef {r n K : ℕ} (e : Fin K → EuclideanSpace ℝ (Fin r))
+    (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (S : Finset (Fin K)) (x : Fin (n + 1) → ℝ) : ℂ :=
+  ∏ l ∈ Finset.univ \ S, -((inner ℝ (e l) (feynP p x) : ℝ) : ℂ)
+
+/-- **[P0.H.d10] Simplex integral of the term `S`:**
+`J_S(s) = ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} ∏_{l ∉ S} (−⟨eₗ, P(x)⟩) M(x)^{(r+|S|)/2 − c(s)}`. -/
+noncomputable def hardLoopJ {r n K : ℕ} (a : ℂ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (μ b : Fin (n + 1) → ℂ) (e : Fin K → EuclideanSpace ℝ (Fin r)) (S : Finset (Fin K)) :
+    ℂ → ℂ := fun s =>
+  ∫ x, feynWeight b x * (feynCoef e p S x *
+    feynM p μ x ^ (((r + S.card : ℕ) : ℂ) / 2 - hardLoopC r a b s)) ∂simplexMeasure n
+
+/-- **[P0.H.d11] The continued parallel integral of the hard loop:**
+`Σ_S σ_S · Γ((r+|S|)/2) Γ(c(s) − (r+|S|)/2)/(2Γ(c(s))) · J_S(s)`. -/
+noncomputable def hardLoopFull {r n K : ℕ} (a : ℂ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (μ b : Fin (n + 1) → ℂ) (e : Fin K → EuclideanSpace ℝ (Fin r)) : ℂ → ℂ := fun s =>
+  ∑ S ∈ (Finset.univ : Finset (Fin K)).powerset, sphereMoment e S *
+    (Gamma (((r + S.card : ℕ) : ℂ) / 2) *
+      Gamma (hardLoopC r a b s - ((r + S.card : ℕ) : ℂ) / 2) / (2 * Gamma (hardLoopC r a b s))) *
+    hardLoopJ a p μ b e S s
+
+/-- **[P0.H9a]** Hypotheses of [P0.H8] for the hard-loop simplex integrals: the shift coefficient
+is measurable and bounded, and `M(x)` is measurable, nonzero and in a fixed annulus. -/
+theorem hardLoop_simplex_hyps {r n K : ℕ} (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    {μ : Fin (n + 1) → ℂ} (hμ : ∀ i, μ i ∈ lowerSlit) (e : Fin K → EuclideanSpace ℝ (Fin r))
+    (S : Finset (Fin K)) :
+    Measurable (feynCoef e p S) ∧ Measurable (feynM p μ) ∧ ∃ Cφ lo hi : ℝ, 0 < lo ∧
+      (∀ᵐ x ∂simplexMeasure n, ‖feynCoef e p S x‖ ≤ Cφ) ∧
+      (∀ᵐ x ∂simplexMeasure n, feynM p μ x ≠ 0 ∧ ‖feynM p μ x‖ ∈ Icc lo hi) := by
+  obtain ⟨ω, hωr, -, m, hm, hmμ⟩ := exists_rotation hμ
+  have hω : 0 < ‖ω‖ := norm_pos_iff.mpr fun h => by simp [h] at hωr
+  refine ⟨?_, ?_, ∏ l ∈ Finset.univ \ S, (‖e l‖ * ∑ j, ‖p j‖), m / ‖ω‖,
+    ∑ i, (((∑ j, ‖p j‖) + ‖p i‖) ^ 2 + ‖μ i‖), div_pos hm hω, ?_, ?_⟩
+  · refine Continuous.measurable ?_
+    unfold feynCoef feynP
+    fun_prop
+  · refine Continuous.measurable ?_
+    unfold feynM feynMassC feynP
+    fun_prop
+  · filter_upwards [ae_simplexMeasure n] with x hx
+    rw [feynCoef, norm_prod]
+    refine Finset.prod_le_prod₀ (fun l _ => norm_nonneg _) fun l _ => ?_
+    rw [norm_neg, norm_real, Real.norm_eq_abs]
+    exact (abs_real_inner_le_norm _ _).trans
+      (mul_le_mul_of_nonneg_left (norm_feynP_le p hx) (norm_nonneg _))
+  · filter_upwards [ae_simplexMeasure n] with x hx
+    obtain ⟨h1, -, h3⟩ := feynM_bounds p hμ hωr hmμ hx
+    exact ⟨ne_zero_of_mem_lowerSlit h1, h3⟩
+
+/-- **[P0.H9b]** `J_S` is entire in `s`. -/
+theorem differentiable_hardLoopJ {r n K : ℕ} (a : ℂ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    {μ : Fin (n + 1) → ℂ} (hμ : ∀ i, μ i ∈ lowerSlit) {b : Fin (n + 1) → ℂ}
+    (hb : ∀ i, 0 < (b i).re) (e : Fin K → EuclideanSpace ℝ (Fin r)) (S : Finset (Fin K)) :
+    Differentiable ℂ (hardLoopJ a p μ b e S) := by
+  obtain ⟨hφm, hMm, Cφ, lo, hi, hlo, hφ, hM⟩ := hardLoop_simplex_hyps p hμ e S
+  have h := differentiable_simplexPow hb hφm hMm hlo hφ hM
+  exact h.comp (f := fun s => ((r + S.card : ℕ) : ℂ) / 2 - hardLoopC r a b s)
+    (by unfold hardLoopC; fun_prop)
+
+/-- **[P0.H9c]** The continued parallel integral is meromorphic. -/
+theorem meromorphicOn_hardLoopFull {r n K : ℕ} (a : ℂ)
+    (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) {μ : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, μ i ∈ lowerSlit) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re)
+    (e : Fin K → EuclideanSpace ℝ (Fin r)) : MeromorphicOn (hardLoopFull a p μ b e) univ := by
+  intro s _
+  unfold hardLoopFull
+  refine MeromorphicAt.fun_sum fun S _ => ?_
+  have hJ : AnalyticAt ℂ (hardLoopJ a p μ b e S) s :=
+    (differentiable_hardLoopJ a p hμ hb e S).analyticAt s
+  have hc : AnalyticAt ℂ (fun s => hardLoopC r a b s) s := by unfold hardLoopC; fun_prop
+  have hG1 : MeromorphicAt (fun s => Gamma (hardLoopC r a b s - ((r + S.card : ℕ) : ℂ) / 2)) s :=
+    (Meromorphic.Gamma _).comp_analyticAt (hc.sub analyticAt_const)
+  have hinv : AnalyticAt ℂ (fun s => (Gamma (hardLoopC r a b s))⁻¹) s :=
+    (differentiable_one_div_Gamma.analyticAt _).comp hc
+  have e : (fun s => sphereMoment e S *
+      (Gamma (((r + S.card : ℕ) : ℂ) / 2) *
+        Gamma (hardLoopC r a b s - ((r + S.card : ℕ) : ℂ) / 2) / (2 * Gamma (hardLoopC r a b s))) *
+      hardLoopJ a p μ b e S s) = fun s => sphereMoment e S * Gamma (((r + S.card : ℕ) : ℂ) / 2) *
+        2⁻¹ * (Gamma (hardLoopC r a b s - ((r + S.card : ℕ) : ℂ) / 2) *
+          (Gamma (hardLoopC r a b s))⁻¹ * hardLoopJ a p μ b e S s) := by
+    funext s; simp only [div_eq_mul_inv, mul_inv]; ring
+  rw [e]
+  exact (MeromorphicAt.const _ s).mul ((hG1.mul hinv.meromorphicAt).mul hJ.meromorphicAt)
+
+/-- **[P0.H9] The full parallel integral of the hard loop.** On the left half-plane
+`Re s < 2 Re Σb − Re a − K`, `v ↦ ∏ₗ ⟨eₗ, v⟩ ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} (Σ xᵢ μᵢ(v))^{(s−r+a)/2−Σb}` is
+integrable on `ℝʳ` and its integral is `hardLoopFull`: Fubini over `ℝʳ × Δ_n`, then [P0.H6] at each
+`x` with the shift `P(x)` and the mass `M(x)`. -/
+theorem hardLoop_full {r n K : ℕ} (hr : 1 ≤ r) (a : ℂ)
+    (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) {μ : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, μ i ∈ lowerSlit) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re)
+    (e : Fin K → EuclideanSpace ℝ (Fin r)) {s : ℂ}
+    (hs : s.re < 2 * (∑ i, b i).re - a.re - K) :
+    Integrable (fun v => linProd e v * feynMassIntegralC (s - r + a) (massAt p μ v) b) ∧
+      ∫ v, linProd e v * feynMassIntegralC (s - r + a) (massAt p μ v) b =
+        hardLoopFull a p μ b e s := by
+  set c := hardLoopC r a b s with hc_def
+  have hcre : (r + K : ℝ) < 2 * c.re := by
+    simp only [c, hardLoopC, sub_re, add_re, div_re, natCast_re, re_sum]
+    simp only [re_sum] at hs
+    norm_num
+    linarith
+  have hσ : 0 ≤ c.re := by
+    have : (0 : ℝ) ≤ r + K := by positivity
+    linarith
+  have hexp : (s - r + a) / 2 - ∑ i, b i = -c := by simp only [c, hardLoopC]; ring
+  obtain ⟨ω, hωr, -, m, hm, hmμ⟩ := exists_rotation hμ
+  have hω : 0 < ‖ω‖ := norm_pos_iff.mpr fun h => by simp [h] at hωr
+  set k := min m 1 / ‖ω‖
+  have hk : 0 < k := div_pos (lt_min hm one_pos) hω
+  set σ := c.re
+  set Pn := ∑ j, ‖p j‖
+  set E0 := Real.exp (Real.pi * |c.im|)
+  set D := 2 + 2 * Pn ^ 2
+  have hD : 0 < D := by positivity
+  set Ce := ∏ l, ‖e l‖
+  set Φ : EuclideanSpace ℝ (Fin r) × (Fin (n + 1) → ℝ) → ℂ := fun q =>
+    linProd e q.1 * (feynWeight b q.2 * (feynMassC (massAt p μ q.1) q.2) ^ (-c))
+  have hΦm : Measurable Φ := by
+    refine ((continuous_linProd e).measurable.comp measurable_fst).mul ?_
+    unfold feynWeight feynMassC massAt
+    fun_prop
+  have hbound : ∀ᵐ q ∂(volume.prod (simplexMeasure n)), ‖Φ q‖ ≤
+      (Ce * (k ^ (-σ) * E0 * D ^ σ)) * ((‖q.1‖ ^ K * (‖q.1‖ ^ 2 + 1) ^ (-σ)) *
+        ‖feynWeight b q.2‖) := by
+    have h2 : ∀ᵐ q ∂(volume : Measure (EuclideanSpace ℝ (Fin r))).prod (simplexMeasure n),
+        (∀ i, 0 < q.2 i) ∧ ∑ i, q.2 i = 1 :=
+      QuasiMeasurePreserving.ae Measure.quasiMeasurePreserving_snd (ae_simplexMeasure n)
+    filter_upwards [h2] with q hq
+    obtain ⟨-, hmM, -⟩ := feynM_bounds p hμ hωr hmμ hq
+    set v := q.1
+    set x := q.2
+    set P := feynP p x
+    have hlow : k * (‖v + P‖ ^ 2 + 1) ≤ ‖feynMassC (massAt p μ v) x‖ := by
+      rw [feynMassC_massAt p μ v hq.2, ofReal_pow]
+      exact norm_sq_add_ge hωr hm hmM _
+    have hP : ‖P‖ ≤ Pn := norm_feynP_le p hq
+    have hvv : ‖v‖ ^ 2 + 1 ≤ D * (‖v + P‖ ^ 2 + 1) := by
+      have h1 : ‖v‖ ≤ ‖v + P‖ + ‖P‖ := by
+        calc ‖v‖ = ‖(v + P) - P‖ := by rw [add_sub_cancel_right]
+          _ ≤ _ := norm_sub_le _ _
+      have h1' := pow_le_pow_left₀ (norm_nonneg _) h1 2
+      have hP2 := pow_le_pow_left₀ (norm_nonneg _) hP 2
+      nlinarith [sq_nonneg (‖v + P‖ - ‖P‖), mul_nonneg (sq_nonneg Pn) (sq_nonneg ‖v + P‖)]
+    have hpow : ‖(feynMassC (massAt p μ v) x) ^ (-c)‖ ≤
+        k ^ (-σ) * E0 * D ^ σ * (‖v‖ ^ 2 + 1) ^ (-σ) := by
+      have h1 := norm_cpow_neg_le (feynMassC (massAt p μ v) x) c
+      have h3 : ‖feynMassC (massAt p μ v) x‖ ^ (-σ) ≤ (k * (‖v + P‖ ^ 2 + 1)) ^ (-σ) :=
+        Real.rpow_le_rpow_of_nonpos (by positivity) hlow (by linarith)
+      rw [Real.mul_rpow hk.le (by positivity)] at h3
+      have hY : (‖v‖ ^ 2 + 1) / D ≤ ‖v + P‖ ^ 2 + 1 := by
+        rw [div_le_iff₀ hD]; linarith
+      have h4 : (‖v + P‖ ^ 2 + 1) ^ (-σ) ≤ D ^ σ * (‖v‖ ^ 2 + 1) ^ (-σ) := by
+        calc (‖v + P‖ ^ 2 + 1) ^ (-σ) ≤ ((‖v‖ ^ 2 + 1) / D) ^ (-σ) :=
+              Real.rpow_le_rpow_of_nonpos (by positivity) hY (by linarith)
+          _ = D ^ σ * (‖v‖ ^ 2 + 1) ^ (-σ) := by
+              rw [Real.div_rpow (by positivity) hD.le, Real.rpow_neg hD.le, div_inv_eq_mul,
+                mul_comm]
+      have hk0 : 0 ≤ k ^ (-σ) := Real.rpow_nonneg hk.le _
+      calc ‖(feynMassC (massAt p μ v) x) ^ (-c)‖
+          ≤ ‖feynMassC (massAt p μ v) x‖ ^ (-σ) * E0 := h1
+        _ ≤ (k ^ (-σ) * (‖v + P‖ ^ 2 + 1) ^ (-σ)) * E0 :=
+            mul_le_mul_of_nonneg_right h3 (Real.exp_pos _).le
+        _ ≤ (k ^ (-σ) * (D ^ σ * (‖v‖ ^ 2 + 1) ^ (-σ))) * E0 :=
+            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h4 hk0) (Real.exp_pos _).le
+        _ = _ := by ring
+    have hlin : ‖linProd e v‖ ≤ Ce * ‖v‖ ^ K := by
+      have := norm_prod_inner_le e Finset.univ v
+      simpa [linProd, Ce] using this
+    have hw := norm_nonneg (feynWeight b x)
+    calc ‖Φ q‖ = ‖linProd e v‖ * (‖feynWeight b x‖ * ‖(feynMassC (massAt p μ v) x) ^ (-c)‖) := by
+          simp only [Φ, norm_mul]; rfl
+      _ ≤ (Ce * ‖v‖ ^ K) * (‖feynWeight b x‖ * (k ^ (-σ) * E0 * D ^ σ * (‖v‖ ^ 2 + 1) ^ (-σ))) :=
+          mul_le_mul hlin (mul_le_mul_of_nonneg_left hpow hw) (by positivity)
+            ((norm_nonneg _).trans hlin)
+      _ = _ := by ring
+  have hmaj : Integrable (fun q : EuclideanSpace ℝ (Fin r) × (Fin (n + 1) → ℝ) =>
+      (Ce * (k ^ (-σ) * E0 * D ^ σ)) * ((‖q.1‖ ^ K * (‖q.1‖ ^ 2 + 1) ^ (-σ)) *
+        ‖feynWeight b q.2‖)) ((volume : Measure (EuclideanSpace ℝ (Fin r))).prod
+          (simplexMeasure n)) :=
+    ((integrable_norm_pow_mul_rpow hr K hcre).mul_prod (integrable_feynWeight hb).norm).const_mul _
+  have hΦint : Integrable Φ ((volume : Measure (EuclideanSpace ℝ (Fin r))).prod
+      (simplexMeasure n)) := hmaj.mono' hΦm.aestronglyMeasurable hbound
+  have hg : (fun v => linProd e v * feynMassIntegralC (s - r + a) (massAt p μ v) b) =
+      fun v => ∫ x, Φ (v, x) ∂simplexMeasure n := by
+    funext v
+    rw [feynMassIntegralC, hexp, ← integral_const_mul]
+  rw [hg]
+  refine ⟨hΦint.integral_prod_left, ?_⟩
+  rw [integral_integral_swap (f := fun v x => Φ (v, x)) hΦint]
+  have hin : ∀ᵐ x ∂simplexMeasure n, ∫ v, Φ (v, x) =
+      ∑ S ∈ (Finset.univ : Finset (Fin K)).powerset, sphereMoment e S *
+        (Gamma (((r + S.card : ℕ) : ℂ) / 2) * Gamma (c - ((r + S.card : ℕ) : ℂ) / 2) /
+          (2 * Gamma c)) *
+        (feynWeight b x * (feynCoef e p S x *
+          feynM p μ x ^ (((r + S.card : ℕ) : ℂ) / 2 - c))) := by
+    filter_upwards [ae_simplexMeasure n] with x hx
+    obtain ⟨hMl, -, -⟩ := feynM_bounds p hμ hωr hmμ hx
+    have e2 : (fun v => Φ (v, x)) = fun v => feynWeight b x *
+        (linProd e v * (((‖v + feynP p x‖ ^ 2 : ℝ) : ℂ) + feynM p μ x) ^ (-c)) := by
+      funext v
+      simp only [Φ, feynMassC_massAt p μ v hx.2]
+      ring
+    rw [e2, integral_const_mul, (integral_linProd_translated hr e (feynP p x)
+      (mem_slitPlane_of_mem_lowerSlit hMl) hcre).2, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun S _ => ?_
+    simp only [propagatorClosedFormC, feynCoef]
+    ring
+  rw [integral_congr_ae hin, integral_finsetSum]
+  · unfold hardLoopFull hardLoopJ
+    refine Finset.sum_congr rfl fun S _ => ?_
+    rw [integral_const_mul]
+  · intro S _
+    obtain ⟨hφm, hMm, Cφ, lo, hi, hlo, hφ, hM⟩ := hardLoop_simplex_hyps p hμ e S
+    exact (integrable_simplexPow hb hφm hMm hlo hφ hM _).const_mul _
+
 end DISFact.DR
