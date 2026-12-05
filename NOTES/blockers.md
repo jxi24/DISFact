@@ -48,7 +48,7 @@ The ε → 0 limits in `F` and `pdf` (`limUnder`) need not exist, so both sides 
 statement is probably unprovable. A hypothesis `0 < μ` would fix this. It changes the approved shape,
 so it needs approval → Q16.
 
-## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; off the critical path, scheduled after the massless case
+## B3 — `radialDimReg` violates linearity for r ≥ 1 — DESIGN AMENDED 2026-12-02; full repair now, on the critical path (2026-12-04)
 
 *Affects:* `radialDimReg` [P0], `radialDimReg_wilsonAxioms` [P0b].
 
@@ -86,6 +86,18 @@ B3. The partonic check is at `r = 0` throughout. With a real H3 target the hard 
 but at fixed `l^±` the transverse masses are generically nonzero, so no summand is scaleless. What
 blocks the real-target case is B11 work item 2 (`M² < 0` with `i0`, cut deltas, target-amplitude
 factors) together with O1 of `design-lightfront.md`.
+
+**Moved onto the critical path (project lead, 2026-12-04): full repair now.** Decision Q-G9 (b)
+puts every hard loop at `r = 2` (`D.integral (2 − 2ε) 2`), so `r ≥ 1` is the normal case. The
+computed values are not affected (no one-loop summand is scaleless at fixed `l^±`; argued in G's
+`hardValue` docstring, #24), but every proof that splits an `r = 2` integrand needs linearity, and
+P0b is false for `r ≥ 1` until the repair. Scope:
+1. Repair `radialDimReg` per `NOTES/design-dimreg.md` §4 (IR pieces around every singular point,
+   UV piece outside them, each continued from its own half-plane), so that P0b holds for `r ≥ 1`.
+2. Re-check every proved lemma about `radialDimReg` values (P0 lemmas, G.35s.6–7, `endpointDR`
+   users) against the new definition.
+3. Then B11 work item 3 (P0a.4 and the `r = 2` moment identities) on the repaired definition.
+Owner: one new agent (the earlier agents are retired; assigned when the new agents start).
 
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 
@@ -283,6 +295,11 @@ theorems stay general" of `NOTES/design-dimreg.md` §4 and the corollary of road
    2026-12-03).
 3. **Agreement with ordinary integrals** (P0a.4 extended to that class), needed on the R.15 path to
    tie the dim-reg graph value to the 4-dimensional integrand.
+   **Scheduled (project lead, 2026-12-04), after the B3 repair and by the same agent:** prove P0a.4
+   `radialDimReg_eq_lebesgue` as stated, and the two `r = 2` moment identities that N.E5
+   `same_scheme` takes as inputs, `⟨v²⟩ = (2/(d−2))T` and `⟨l_ε²⟩ = ((d−4)/(d−2))T` for
+   `D.integral (2 − 2ε) 2`, both against the repaired definition (see B3). Work item 2 is in progress in G's `termEvalD` (#24) and M's
+   `uvSubtraction` (#22).
 
 ## B12 — R.15 `F_eq_remainder_add_regionTerms` is probably false as stated — DECIDED 2026-12-03, restated
 
@@ -393,6 +410,10 @@ that set is `cutMeasure`-null, which depends on the TODO-defs `regionScale` and 
 Suggest either a lemma "`{λ* = 0}` is null" once those are filled, or define the weight with an
 explicit `if λ = 0 then 1`-style convention.
 
+**Decision (project lead, 2026-12-04): nullness lemma, H5 unchanged.** `cutMeasure` is now
+`volume` (#14). Whoever fills [RG.12] `regionScale` (TODO-def, #11) also proves that `{λ* = 0}` is
+`volume`-null, which makes the junk value harmless. `accuracyWeight` is not changed.
+
 ## B14 — `DiracTraceRules` has a model only at `d = 4` — RESOLVED 2026-12-03
 
 Graph values are evaluated at `d = 4 − 2ε`, but the only model is `DiracModel4`. As B8 adds
@@ -483,6 +504,14 @@ Marked REVISIT.**
 - alternatively, (a): restrict H3 to legs with `k² ≤ 0` (needs a new witness in place of
   `gaussTarget`).
 
+**P5.V and B15 (project lead, 2026-12-04).** The H3.1 witness `gaussQuarkTarget` [H3.1.d3] has
+the support of `gaussTarget`, including timelike legs (`k⁻ > 0`, small `k_T`), so the H4/H5 clause
+of P5.V `oneLoop_hypotheses_nonvacuous` would depend on (b′) for it. Decision (item 9 of the
+2026-12-04 review, see B17): P5.V uses a **spacelike witness** instead, a variant supported on
+`k⁻ ≤ 0` (so `k² ≤ 0` for `k⁺ > 0`). Then every one-loop external invariant is spacelike or
+lightlike, there is no ring, and P5.V does not depend on (b′). (b′) stays the decision for the
+general class of targets in P5.1; the REVISIT points above stand, for phase T.
+
 "Phase C first" remains the plan for building the machinery.
 
 ## B17 — `i0` limit of E1 products when the real parts `Bᵢ` have mixed signs (Agent J2, 2026-12-03) — PHASE T
@@ -520,6 +549,13 @@ distribution is entire in `W` (Gel'fand–Shilov), but
    `x_±^W` in `W` with the endpoint machinery of P0.E2 (`endpointDR`), splitting the `t`-integral
    at `t*`.
 
+**P5.V (project lead, 2026-12-04).** B17 would lie on the P5.V path for the H3.1 witness
+`gaussQuarkTarget`: its timelike legs give mixed-sign masses in the `FiniteFor 2` clause. Decision:
+P5.V uses a spacelike witness, a variant of `gaussQuarkTarget` supported on `k⁻ ≤ 0` (`k² ≤ 0`),
+so every one-loop mass is `≥ 0` and P0.FP.E18 applies. It needs its own H3 proof (support, decay,
+Hölder): a momentum cutoff is outside [H3.2] `mulWeight`. H3 and the statement of P5.V are
+unchanged; `gaussQuarkTarget` stays the H3.1 witness. B17 itself stays parked until phase T.
+
 
 *Phase-T check of the vertex constant (#13 decision 3; Agent M, 2026-12-03,
 `NOTES/report-agent-M-phaseT-vertex.md`):* a single scalar `μ_V` fails for real targets. The
@@ -553,6 +589,8 @@ amplitude with the final-state contour deformed (as B15 (b′)), `F` as a discon
 PR #18: `CollinearScaling.holder` with `decayWeight`, `collinearDist`, `InteriorConserving`;
 `gaussTarget` re-proved). It supersedes an earlier "moved to phase T". REVISIT (B): Collins's
 locally averaged statement (§11.2.1) on the uncut amplitude, for non-smooth targets and `x → 1`.
+*Reviewed (project lead, 2026-12-04):* (B) stays parked until phase T, or earlier if a
+target that is not smooth or the `x → 1` endpoint becomes a goal. (A) is unchanged.
 
 *One exponent suffices at one loop (Agent M, 2026-12-03):* near `K² → 0` the summed cuts are at
 worst `[ln^m(K²)/K²]₊` (soft and collinear coincide: one pole times logs, no higher power). With
