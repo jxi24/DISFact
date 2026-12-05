@@ -111,8 +111,26 @@ noncomputable def gluonAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s :
   open Classical in
   (Γ.attachments A s).filter fun h => Γ.g.field h = .gluon
 
+/-- **[RG.11.d12] Target-leg loop of a term:** the first loop on which a half-edge at the target
+depends (the test of [GE.E8a] `tgtLoop`, read from the route only). With the canonical routing [GE.7b''] the target is reached last, so
+one target leg is a chord and both legs carry `±k` of this single loop. -/
+def targetLoop {Γ : CutGraph nf} (t : GE.Term Γ) : Option (Fin Γ.g.loops) :=
+  (List.finRange Γ.g.loops).find? fun j => (List.finRange Γ.g.nH).any fun h =>
+    Γ.g.kind (Γ.g.vtx h) == .target && t.route.loopCoeff h j != 0
+
+/-- **[RG.11.d13] On-shell hard kinematics of an approximated term** (B24 (a), decision of the
+project lead, 2026-12-04; mapping (d) accepted on #11, comment 7430891784): `hardPlus` [GE.12] is
+set to the target-leg loop [RG.11.d12]. The evaluator [GE.E14m] then fixes `k̂⁺` by putting the
+hard part's cut final state on shell (`−q⁺` for the virtual cut, `−q⁺ + l⁺ + l_T²/(2(q⁻ − l⁻))`
+for the real cut), evaluates the blob at `(k̂⁺, k⁻_exact, k_T)` with the Jacobian, and leaves
+`blobMap` unset. The route is unchanged, so nested approximations set the same loop. -/
+def onShellHard {Γ : CutGraph nf} (t : GE.Term Γ) : GE.Term Γ :=
+  { t with hardPlus := targetLoop t }
+
 /-- **[RG.11.d8] Approximation of one term** for the collinear vertex set `A` (Q13; decisions
-Q-I4, Q-I5, Q-I8 of the project lead, 2026-12-03), after the momentum projection [RG.11.d5]:
+Q-I4, Q-I5, Q-I8 of the project lead, 2026-12-03), after the momentum projection [RG.11.d5] and
+with the on-shell hard kinematics [RG.11.d13] (B24 (a); body changed from `momProj A t` by the
+accepted mapping (d), #11 comment 7430891784):
 * if each side of the cut has a quark or antiquark attachment (unique by [RG.5]
   `attach_one_quark`): the quark pair projection on their `H` ends, and every gluon attachment a
   K-gluon;
@@ -123,7 +141,7 @@ Q-I4, Q-I5, Q-I8 of the project lead, 2026-12-03), after the momentum projection
   for graphs with a nonzero value): every gluon attachment a K-gluon, no pair projection. -/
 noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
     GE.GraphExpr Γ :=
-  let t₁ := momProj A t
+  let t₁ := onShellHard (momProj A t)
   match (quarkAttach Γ A true).toList, (quarkAttach Γ A false).toList with
   | [hl], [hr] => Finsupp.single
       (addPair (.quark (Γ.g.pair hl) (Γ.g.pair hr)) (kGluonsExcept A ∅ t₁)) 1
@@ -160,7 +178,7 @@ theorem approxTerm_withBlob {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
   unfold approxTerm
   split <;>
   simp [Finsupp.mapDomain_single, Finsupp.mapDomain_finsetSum, withBlob, momProj,
-    kGluonsExcept, addPair]
+    kGluonsExcept, addPair, onShellHard, targetLoop]
 
 /-- **[RG.11.4] The approximator commutes with the B19 blob mapping** on graph expressions. -/
 theorem approx_mapDomain_withBlob (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ)
@@ -173,6 +191,26 @@ theorem approx_mapDomain_withBlob (T : TargetSubgraph nf) (Γ : CutGraph nf) (R 
   | single t c =>
     rw [Finsupp.mapDomain_single, approx_single, approx_single, approxTerm_withBlob,
       Finsupp.mapDomain_smul]
+
+/-- **[RG.11.8] Approximated terms carry the on-shell hard kinematics** (B24 (a), mapping (d)):
+every term of `approxTerm A t` has `hardPlus` equal to the target-leg loop [RG.11.d12] of `t`. -/
+theorem approxTerm_hardPlus {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+    ∀ t' ∈ (approxTerm A t).support, t'.hardPlus = targetLoop t := by
+  classical
+  intro t' ht'
+  unfold approxTerm at ht'
+  split at ht'
+  · have := Finsupp.support_single_subset ht'
+    simp only [Finset.mem_singleton] at this
+    subst this; rfl
+  · obtain ⟨gl, -, h1⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum ht')
+    obtain ⟨gr, -, h2⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum h1)
+    have := Finsupp.support_single_subset h2
+    simp only [Finset.mem_singleton] at this
+    subst this; rfl
+  · have := Finsupp.support_single_subset ht'
+    simp only [Finset.mem_singleton] at this
+    subst this; rfl
 
 /-- **[RG.11.5]** The momentum projection leaves the substitutions of the vertices of `A`
 (in particular of the target blob) unchanged. -/

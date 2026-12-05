@@ -1362,6 +1362,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d11 | `DISFact.withBlob` | `DISFact/Regions/Approximator.lean` | def | def | Set the B19 blob mapping of a term |
 | RG.11.3 | `DISFact.approxTerm_withBlob` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator commutes with the B19 blob mapping, term by term |
 | RG.11.4 | `DISFact.approx_mapDomain_withBlob` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator commutes with the B19 blob mapping |
+| RG.11.d12 | `DISFact.targetLoop` | `DISFact/Regions/Approximator.lean` | def | def | Target-leg loop of a term |
+| RG.11.d13 | `DISFact.onShellHard` | `DISFact/Regions/Approximator.lean` | def | def | On-shell hard kinematics of an approximated term |
+| RG.11.8 | `DISFact.approxTerm_hardPlus` | `DISFact/Regions/Approximator.lean` | theorem | proved | Approximated terms carry the on-shell hard kinematics |
 | RG.11.5 | `DISFact.momProj_vsub_of_mem` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.6 | `DISFact.hardSub_apply` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.7 | `DISFact.vertexMom_momProj_attach` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator projects every inflow exactly |

@@ -215,7 +215,14 @@ reproduce the MS-bar counterterms at one loop (option (iii′) of B12, decision 
 Restated per forward graph (decisions of the project lead, 2026-12-04, B21 condition 1 option (A)
 and B25 option (i)): the remainder is integrated summed over the cuts of each forward graph `G`
 ([RG.12g]) at the loop variables shared by its cuts, against `fwdMeasure G` ([RG.12e]), because
-per cut graph it is not integrable (B21). -/
+per cut graph it is not integrable (B21).
+
+On-shell hard kinematics (B24 (a); the region-terms agent's mapping (d), accepted by the project
+lead on #11, comment 7430891784): the region terms evaluate their hard parts at `k̂⁺`, fixed by
+putting the hard cut final state on shell ([RG.11.d13], [GE.E14m]), and the blob at
+`(k̂⁺, k⁻_exact, k_T)`. The exact solve at the coordinate `k⁺` covers only `k⁻ > −q⁻` of the blob's
+`k⁻` integral. The tail `k⁻ ≤ −q⁻` is power suppressed (H3) and is absorbed into this remainder,
+by the same decision. -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
