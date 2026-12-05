@@ -30,7 +30,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | A.1 | `DISFact.coeff` | `DISFact/Assembly/Coefficient.lean` | def | TODO-def | TODO-def. Coefficient function |
 | A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) |
-| P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/Factorize.lean` | def | TODO-def | TODO-def. Dim-reg value of a subtraction term |
+| P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/Factorize.lean` | def | def | Parton of a field label |
+| P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
+| P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |
+| P4.d1.d6 | `DISFact.CoeffFn.scale` | `DISFact/Assembly/Factorize.lean` | def | def | Scaled kernel |
+| P4.d1.d7 | `DISFact.pdfCtTerm` | `DISFact/Assembly/Factorize.lean` | def | def | MS-bar PDF counterterm of one term |
+| P4.d1.d8 | `DISFact.pdfCtMap` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm map |
+| P4.d1.d9 | `DISFact.regionTermExprRen` | `DISFact/Assembly/Factorize.lean` | def | def | Region term with the renormalizing approximator |
+| P4.d1.1 | `DISFact.regionPdfCt` | `DISFact/Assembly/Factorize.lean` | def | def | MS-bar PDF counterterm of a region term |
+| P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of a subtraction term |
+| P4.d1.d2 | `DISFact.regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of the remainder |
+| P4.d1.4 | `DISFact.regionTermValue_eq_ren` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.d1.d10 | `DISFact.pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm terms |
+| P4.d1.5 | `DISFact.approx_mem_pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.d1.6 | `DISFact.pdfCtMap_mem_pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.d1.7 | `DISFact.regionTermExpr_sub_ren_mem` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The PDF counterterm of a region term is the value of PDF-counterterm terms only |
+| P4.d1.2 | `DISFact.sum_regionPdfCt_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The PDF counterterms cancel over the regions of a graph |
+| P4.d1.3 | `DISFact.sum_regionTermValue_add_remainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One-loop subtraction identity, per graph |
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Split of the structure function at one loop |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
@@ -1330,12 +1346,49 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | sorry | First milestone: one loop, Feynman gauge |
 | P5.V | `DISFact.oneLoop_hypotheses_nonvacuous` | `DISFact/Main.lean` | theorem | sorry | (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a nontrivial target |
 | P5 | `DISFact.dis_factorization` | `DISFact/Main.lean` | theorem | sorry | Leading-twist factorization of inclusive DIS |
-| RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Approximator |
-| RG.12 | `DISFact.regionScale` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Region scale |
+| RG.11.d1 | `DISFact.GE.MomSub.comp` | `DISFact/Regions/Approximator.lean` | def | def | Composition of momentum substitutions |
+| RG.11.1 | `DISFact.GE.MomSub.apply_comp` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d2 | `DISFact.hardAttach` | `DISFact/Regions/Approximator.lean` | def | def | Hard-end attachment half-edges |
+| RG.11.d3 | `DISFact.inflowLoops` | `DISFact/Regions/Approximator.lean` | def | def | Inflow loops |
+| RG.11.d4 | `DISFact.hardSub` | `DISFact/Regions/Approximator.lean` | def | def | Hard-part substitution |
+| RG.11.d5 | `DISFact.momProj` | `DISFact/Regions/Approximator.lean` | def | def | Momentum projection of one term |
+| RG.11.d6 | `DISFact.kGluonsExcept` | `DISFact/Regions/Approximator.lean` | def | def | K-gluons of one term |
+| RG.11.d7 | `DISFact.addPair` | `DISFact/Regions/Approximator.lean` | def | def | Add a collinear pair projection to a term |
+| RG.11.d9 | `DISFact.quarkAttach` | `DISFact/Regions/Approximator.lean` | def | def | Quark or antiquark attachments |
+| RG.11.d10 | `DISFact.gluonAttach` | `DISFact/Regions/Approximator.lean` | def | def | Gluon attachments |
+| RG.11.d8 | `DISFact.approxTerm` | `DISFact/Regions/Approximator.lean` | def | def | Approximation of one term |
+| RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | def | Approximator |
+| RG.11.2 | `DISFact.approx_single` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d11 | `DISFact.withBlob` | `DISFact/Regions/Approximator.lean` | def | def | Set the B19 blob mapping of a term |
+| RG.11.3 | `DISFact.approxTerm_withBlob` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator commutes with the B19 blob mapping, term by term |
+| RG.11.4 | `DISFact.approx_mapDomain_withBlob` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator commutes with the B19 blob mapping |
+| RG.11.d12 | `DISFact.targetLoop` | `DISFact/Regions/Approximator.lean` | def | def | Target-leg loop of a term |
+| RG.11.d13 | `DISFact.onShellHard` | `DISFact/Regions/Approximator.lean` | def | def | On-shell hard kinematics of an approximated term |
+| RG.11.8 | `DISFact.approxTerm_hardPlus` | `DISFact/Regions/Approximator.lean` | theorem | proved | Approximated terms carry the on-shell hard kinematics |
+| RG.11.5 | `DISFact.momProj_vsub_of_mem` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.6 | `DISFact.hardSub_apply` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.7' | `DISFact.vertexMom_momProj_attach_of_qAvoids` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator projects every inflow exactly, given `QAvoids A` |
+| RG.11.7 | `DISFact.vertexMom_momProj_attach` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator projects every inflow exactly |
+| RG.12.d1 | `DISFact.lineLF` | `DISFact/Regions/Approximator.lean` | def | def | Light-front momentum of a line |
+| RG.12.d2 | `DISFact.scaleLines` | `DISFact/Regions/Approximator.lean` | def | def | Lines measured by the region scale |
+| RG.12 | `DISFact.regionScale` | `DISFact/Regions/Approximator.lean` | def | def | Region scale |
+| RG.12.1 | `DISFact.regionScale_nonneg` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.12.2 | `DISFact.regionScale_anti` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.12a | `DISFact.collinearScale` | `DISFact/Regions/Approximator.lean` | def | def | Collinear scale |
+| RG.12b | `DISFact.forwardGraphs` | `DISFact/Regions/Approximator.lean` | def | def | Forward graphs |
+| RG.12c | `DISFact.cutsOf` | `DISFact/Regions/Approximator.lean` | def | def | Cuts of a forward graph |
+| RG.12d | `DISFact.FwdLoop` | `DISFact/Regions/Approximator.lean` | abbrev | def | Loop variables of a forward graph |
+| RG.12e | `DISFact.fwdMeasure` | `DISFact/Regions/Approximator.lean` | def | def | Measure on the loop variables of a forward graph |
+| RG.12f | `DISFact.cutMeasure_mk` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.12g | `DISFact.sumCuts` | `DISFact/Regions/Approximator.lean` | def | def | Sum over the cuts |
+| RG.12i | `DISFact.sum_disGraphs_eq_sum_forwardGraphs` | `DISFact/Regions/Approximator.lean` | theorem | proved | Regrouping by forward graph |
+| RG.12h | `DISFact.fwdCollinearScale` | `DISFact/Regions/Approximator.lean` | def | def | Collinear scale of a forward graph |
+| RG.13.d1 | `DISFact.regionTermExpr` | `DISFact/Regions/Approximator.lean` | def | def | Subtraction terms of a DIS cut graph as graph expressions |
+| RG.15.d1 | `DISFact.regionRemainderExpr` | `DISFact/Regions/Approximator.lean` | def | def | Remainder of a DIS cut graph as a graph expression |
 | RG.13 | `DISFact.regionTerm` | `DISFact/Regions/Approximator.lean` | def | def | Subtraction terms of a DIS cut graph |
 | RG.14 | `DISFact.regionBefore` | `DISFact/Regions/Approximator.lean` | def | def |  |
 | RG.15 | `DISFact.regionRemainder` | `DISFact/Regions/Approximator.lean` | def | def | Remainder of a DIS cut graph |
+| RG.15.1 | `DISFact.regionRemainder_eq` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.15a | `DISFact.collinearSubtracted` | `DISFact/Regions/Approximator.lean` | def | def | Collinear-subtracted integrand |
 | RG.15b | `DISFact.maximalTerms` | `DISFact/Regions/Approximator.lean` | def | def | Maximal-region terms |
 | RG.15c | `DISFact.regionRemainder_eq_sub` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
@@ -1481,10 +1534,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P2.7 | `DISFact.Subtraction.remainder_eq_of_isTop` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Remainder at a top region |
 | P2.8 | `DISFact.Subtraction.beforeRegion_eq_of_isMin` | `DISFact/Subtraction/Identity.lean` | theorem | proved |  |
 | P2.9 | `DISFact.Subtraction.beforeRegion_eq_of_two` | `DISFact/Subtraction/Identity.lean` | theorem | proved | Two regions `c < R` |
+| I.1 | `DISFact.Subtraction.sum_map_subtractionTerm_add_map_remainder` | `DISFact/Subtraction/Linear.lean` | theorem | proved | Values of the subtraction terms and the remainder add up to the value of the graph |
+| I.2 | `DISFact.Subtraction.sum_map_subtractionTerm_add_ct_add_map_remainder` | `DISFact/Subtraction/Linear.lean` | theorem | proved | Counterterms that cancel over the regions drop out |
+| I.3 | `DISFact.Subtraction.map_remainder_eq` | `DISFact/Subtraction/Linear.lean` | theorem | proved | Region values through an evaluation map |
+| I.5 | `DISFact.Subtraction.subtractionTerm_sub_add_mem` | `DISFact/Subtraction/Linear.lean` | theorem | proved | Region terms with and without an extra approximator part differ inside an invariant subgroup |
 | P3.2 | `DISFact.disIntegrand_eq_sum_add_remainder` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Specialized subtraction identity |
 | P3.a | `DISFact.powerScale_isBigO_of_lt` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
 | P3.b | `DISFact.sum_isBigO_powerScale` | `DISFact/Subtraction/Remainder.lean` | theorem | proved |  |
-| P3.e | `DISFact.remainder_isBigO_of_graph` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound for one graph |
+| I.4 | `DISFact.integral_isBigO_of_sub_bounds` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Abstract remainder bound for a difference |
+| P3.e | `DISFact.remainder_isBigO_of_graph` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound for one forward graph |
 | P3 | `DISFact.remainder_bound` | `DISFact/Subtraction/Remainder.lean` | theorem | proved | Remainder bound |
 | P3.c | `DISFact.norm_integral_le_of_signed_bound` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Integrating a signed pointwise bound |
 | P3.d | `DISFact.pointwise_two` | `DISFact/Subtraction/RemainderAbstract.lean` | theorem | proved | Pointwise combination |

@@ -521,6 +521,99 @@ a generic finite compensator `−∂_ε ā_ε · b(l_T²)` at `μ = μ_r` ([G.35
 `d`-dimensional remainder and a separate finite-renormalization constant were considered and
 rejected). The G.35, R.15, [G.35s.d2] and [G.35s.3] docstrings are amended (wording only, PR #22).
 
+## B18 — RG.11 `approx` cannot act on traced scalar integrands; P4.d1 has no `d`-dimensional integrand to act on (Agent I, 2026-12-03) — DECIDED 2026-12-03: S1
+
+*Found by Agent I while starting RG.11, RG.12 and P4.d1 (wave 3). Affects:* [RG.11] `approx`
+(its type), [RG.12] `regionScale`, [RG.13]–[RG.15c] (`regionTerm`, `regionBefore`,
+`regionRemainder`, `collinearSubtracted`, `maximalTerms`), [P4.d1] `regionTermValue`, the
+one-loop subtraction identity claimed in the P4.d1 docstring, and P1 (`WardIdentity.lean`).
+No statement has been changed. Nothing is `sorry`ed beyond what was already there.
+
+**1. The type of RG.11 does not hold the information the approximator needs.**
+`approx T Γ R x Q : Integrand Γ →ₗ[ℂ] Integrand Γ`, with `Integrand Γ = LoopMomenta Γ → ℂ` the
+*projected and traced* integrand ("scalar integrands early", blueprint design choices). The
+collinear approximator `T_R` (Q13, `design-lightfront.md` §5) acts on the factorized form
+`A_R ⊗ H_R` of the graph *before* the Dirac/color contraction at the `A(R)`–`H(R)` interface:
+- `k ↦ k̂ = (k⁺, 0, 0_T)` in `H_R` only; `A_R` (including `T.amp`) keeps the exact `k`;
+- the projector `γ⁺γ⁻/4` (resp. `γ⁻γ⁺/4`) is inserted between `A_R` and `H_R`;
+- the `A⁺` gluons get `g^{μν} → k^μ n^ν/(k·n)` between `A_R` and `H_R`.
+
+None of this is a function of the scalar `f(ℓ) = Σ_{indices} A_R(ℓ)·H_R(ℓ)`. Minimal example of
+the momentum part alone: `f = a·h` with `a = g(k_T), h = 1`, and with `a = 1, h = g(k_T)`, is the
+same function, but `T_R` gives `g(k_T)` in the first case and `g(0)` in the second. The spinor and
+K-gluon parts need the open indices at the interface, which the trace has summed. Since `approx`
+receives `T` and `Γ`, it could compute `T_R` of `disIntegrand` itself from the Feynman rules, but as
+a linear map it must act on every integrand. A body of this type would either ignore its
+docstring or be a basis-choice hack that agrees with `T_R` only on `disIntegrand`. The recursion of [RG.13]
+`C_R Γ = T_R(Γ − Σ_{R'<R} C_{R'} Γ)` makes this worse: `T_R` must act on `C_{R'} Γ`, which is
+again only meaningful in factorized form (`A(R) ⊆ A(R')`, so `T_R` re-splits `C_{R'}Γ` along
+`R`).
+
+**2. P4.d1 needs a `d`-dimensional integrand and a dim-reg functional on `LoopMomenta Γ`;
+neither exists.** The P4.d1 docstring says `regionTermValue` is "`DR` of `C_R Γ` built from the
+`d`-dimensional extension of `disIntegrand`", and that `Σ_R regionTermValue + DR[remainder] =
+DR[disIntegrand]`. But `disIntegrand` [G.35] is 4-dimensional (`Integrand Γ`, on `ℝ × ℝ²` per
+loop), and the dim-reg value in G's plan (wave 3, G item 2) is an *iterated* functional — `l⁻`
+by residues or the cut `δ⁺`, `l_T` by `radialDimReg`, `l⁺` with endpoints continued in `ε` (E2)
+— with `d`-dimensional Dirac algebra in the numerators (Q-M3), so the integrand itself depends
+on `ε`. There is no Lean object for "the `d`-dimensional integrand of `Γ`" nor for "`DR` on
+integrands of `Γ`". Also, the MS-bar PDF counterterm "inside the approximator" (Collins
+§10.1.4) multiplies the *hard part* of the region term by `Z⁽¹⁾`, which is again a factorized
+object (`(Z ⊗ H_R)`), not a function of the scalar integrand.
+
+**3. RG.12 needs a momentum routing.** `regionScale` is a maximum over the propagators with an
+end in `A(R)` of `√(|k⁻|P⁺ + k_T²)`, with `k` the line momentum as a function of `ℓ` (`k⁻` the
+on-shell or residue value). No routing (line momenta as functions of `ℓ`) is defined yet
+(`NOTES/agent-D.md` §4.1 proposes `MomentumRouting Γ`); G.35 needs the same object. The residue
+value of `k⁻` on a virtual line also depends on which pole G's residue formula picks (G.35b),
+i.e. on G's conventions.
+
+**Options (for the lead).**
+- **(S1, recommended) Structured integrands.** Introduce `GraphExpr Γ` (TODO-def, owned with G):
+  formal `ℂ`-linear combinations of *factorized* integrand terms (Feynman-rule data per vertex
+  and line, before contraction and before the `k⁻` integrals), with a linear evaluation map
+  `eval : GraphExpr Γ →ₗ[ℂ] Integrand Γ` (contract, trace, project with `P_i`, do the `k⁻`
+  integrals — exactly what G.35 does), and a lift `disExpr` with `eval disExpr = disIntegrand`.
+  Change RG.11 to `approx T Γ R x Q : GraphExpr Γ →ₗ[ℂ] GraphExpr Γ` (old → new type), defined
+  on factorized terms by the three rules above and extended linearly. RG.13–RG.15b become
+  `eval (Subtraction.… approx disExpr …)`; their types (`Integrand Γ`), RG.15c, H4, H5, P3 and
+  every statement that uses them keep their form (P3's proof needs `map_sub`/`map_sum` for
+  `eval`). The `d`-dimensional value is a second evaluation `evalD : GraphExpr Γ →ₗ[ℂ] (ℂ → ℂ)`
+  (`d`-dimensional numerators, G's iterated functional), and G.34 = `evalD disExpr` (+ the
+  `ctCurrent`/`ctQuark` graphs). Then P4.d1 = `evalD (C_R)` minus the PDF-counterterm term built
+  from the same `GraphExpr`, and the one-loop subtraction identity is linearity of `evalD` plus
+  P2.
+- **(S2) Chain-indexed approximated integrands.** Drop RG.11 as a linear map. Define, from Feynman
+  rules, the integrand `T_{R_k}⋯T_{R_1}Γ` of each strict chain of regions directly
+  (`chainIntegrand T Γ l : Integrand Γ`, plus a `d`-dimensional version), and define
+  `C_R Γ := Σ_{chains to R} (−1)^{k+1} chainIntegrand` (the form of [P2.4]). Fewer new types, but
+  RG.11, RG.13, RG.14 and the P3 instantiation (which uses `approx … .toAddMonoidHom`) change
+  form, and the recursion (P2.1) is no longer definitional.
+- **(S3) Keep the type, define `approx` only on the span of graph integrands** via a chosen
+  complement. Not recommended: the result depends on the choice off `disIntegrand`, and the
+  docstring's meaning (projection, K-gluon) is not expressed.
+
+**Coordination.** S1 and S2 both need G's factorized Feynman-rule data (G.35 internals) and a
+momentum routing; S1 also needs G.34 to be defined as `evalD` of the same expression. Asked the
+orchestrator (2026-12-03) whether G or I owns `GraphExpr`/routing, and for the lead's choice.
+
+*Decision (project lead, 2026-12-03, relayed by the orchestrator): S1 approved.* G owns
+`GraphExpr Γ`, `eval`, `evalD` and `MomentumRouting` and lands that API first. Approved changes for
+Agent I: [RG.11] type `Integrand Γ →ₗ[ℂ] Integrand Γ` → `GraphExpr Γ →ₗ[ℂ] GraphExpr Γ`;
+[RG.13]–[RG.15b] bodies become `eval (… approx … disExpr …)`, with their `Integrand Γ` types,
+RG.15c, H4, H5 and P3 statements unchanged; [P4.d1] body = `evalD (C_R Γ)` minus the PDF
+counterterm term; the one-loop subtraction identity follows from linearity of `evalD` and P2
+([I.1], [I.2]). Agent I writes against the interface agreed with G
+(`NOTES/interface-graphexpr.md`) and does not define `GraphExpr`.
+
+*Implemented (Agent I, 2026-12-03, branch `agent-i-approx`, on G's API from PR #14):* [RG.11]
+`approx` = linear extension of `approxTerm` (momentum projection on the inflow loops, K-gluons on
+sides with a quark, and the TODO-def `partonProj` (now `addPair`, with the Q-I8 sum over choices in `approxTerm`) for the Q-I4/Q-I5 projections, which waits for
+G's pair insertion); [RG.12] `regionScale` from the routing, with on-shell `k⁻` (Q-I7);
+[RG.13]–[RG.15] through `eval`; RG.15c and P3 re-proved ([I.4]); [P4.d1] = `evalD (C_R)` minus
+the TODO-def `regionPdfCt`; the per-graph identity [P4.d1.3] is proved from [I.2] and the TODO
+[P4.d1.2] (the PDF counterterms cancel over the regions).
+
 ## B19 — real target: final-state singularities lie inside the target-leg integral — DECIDED 2026-12-03: option (A), H3 Hölder clause (PR #18); REVISIT (B)
 
 *Found by Agent M, 2026-12-03 (`NOTES/report-agent-M-B12-constants.md` §2.2). Affects:* G.34, G.35,
@@ -715,6 +808,8 @@ option (b) or by `s`.** Work on B21 is stopped here, as the decision requires.
 Independently of the option: B23 (K-gluon sign) and B24 (hard kinematics) must be fixed first,
 since both change the remainder.
 
+*Check (e) (region-terms agent, 2026-12-05): fails, see B29 (no collinear region for the real interference cut).*
+
 *Decision (project lead, 2026-12-04, #22 comment 7412617427): option (A).* H5 `integrable`, and the
 remainder, are stated per sum of cuts of each forward graph; this settles B12.5, and the change of
 H5's statement is approved by this decision. The B19 (A) mapping (`blobMap`) is extended to the hard
@@ -769,6 +864,49 @@ the off-shell effects into the remainder, restating P4 up to power corrections. 
 at Collins's on-shell hard kinematics `K̂⁺ = 0`; the mismatch with the exact momentum moves into the
 target blob through the B19 (A) mapping. P4 is unchanged. Owners: the graph-values agent (evaluator
 side), the region-terms agent (mapping extension).
+
+## B25 — H5 per sum of cuts (B21 (A)) needs more than "per sum of cuts" — DECIDED 2026-12-04: one routing per forward graph; H4/H5 option (i)
+
+*Found by the region-terms agent, 2026-12-04, starting the restatement ordered by the B21 (A)
+decision (#22, comment 7412617427: "H5 `integrable`, and the remainder, are stated per sum of cuts
+of each forward graph"). Work on the restatement is stopped, as instructed, because it needs the
+two changes below, which go beyond "per sum of cuts". Affects:* H4, H5, P3.e, P3, R.15, P5.1a.
+
+Grouping is easy: the forward graph of a cut graph is `Γ.g`, its cuts are the side assignments
+`s` with `⟨Γ.g, s⟩ ∈ disGraphs nf k`, and `LoopMomenta ⟨G, s⟩ = Fin G.loops → LF.Momentum` does not
+depend on `s`, so a sum `∑_s f ⟨G, s⟩ ℓ` typechecks. Two things do not follow:
+1. **Common loop variables.** The canonical routing [GE.7a]–[GE.7p] builds its spanning tree
+   through the uncut lines first ([GE.7b]), so the chords, i.e. the loop coordinates, depend on the
+   cut ([GE.E14d]: every cut line is a coordinate). At the same `ℓ`, the virtual and the
+   real-emission cut of one forward graph are evaluated at different momenta (different target-leg
+   `k`: B19's "different supports in `k`"). `∑_s disIntegrand ⟨G, s⟩ ℓ` is then a sum of
+   functions of unrelated variables, and integrability of that sum is not the KLN cancellation. A
+   per-sum statement needs one routing per forward graph (cut-independent), or an explicit
+   unimodular change of variables per cut, chosen together with the B19 (A)/B24 (a) mapping.
+2. **The pointwise bounds cannot be summed with the current H4.** P3.e bounds `|r|` by
+   `K · min((λ*/Q)^a, (m/λ*)^b) · E` from the collinear and hard bounds at the *same* `λ*`, and H4
+   integrates that weight against `E`, both per cut graph. Per-graph bounds plus per-graph H4
+   already imply (given measurability) per-graph integrability of `r`, which B21 showed false, so the bounds must move to
+   the sum too. But `collinearScale` and the envelope are per cut graph (regions and loop
+   variables differ between cuts), and from `|∑ r_s| ≤ C ∑_s a_s E_s` and `≤ C ∑_s b_s E_s` one
+   cannot get `≤ K ∑_s min(a_s, b_s) E_s`. So either
+   - (i) H4 and H5 per forward graph: one envelope `E_G` and one collinear scale `λ*_G` per forward
+     graph (e.g. `min_s` of the cuts' scales, in common loop variables, item 1); this changes H4's
+     data and `collinearScale`; or
+   - (ii) keep H4 per cut graph and replace H5's `collinear`/`hard` remainder clauses by one
+     combined clause per sum of cuts, `|∑_s r_s| ≤ C ∑_s accuracyWeight(λ*_s) E_s` a.e. (with
+     `integrable` for the sums); P3 then follows directly from H4. Smaller change, but H5 loses its
+     separate collinear/hard form (Q14).
+   Recommendation: (ii) for the one-loop theorem, together with a cut-independent routing per
+   forward graph for item 1 (G's routing, with the B19 (A)/B24 (a) mapping on the blob).
+*Decision (project lead, 2026-12-04, #11 comment 7418034147).* (1) One routing per forward
+graph: all cuts share one cut-independent routing that avoids the target side of every region of
+every cut (Q-I6 (1)); the cut deltas carry their Jacobians in these variables, and the B19 (A)/B24
+(a) mapping acts on the blob; built in the graph-values code (#24). (2) H4/H5 option (i), per
+forward graph: one envelope and one `λ*` per forward graph on the shared loop variables; H5 keeps
+separate collinear and hard bounds (Q14) on the sum over cuts, plus `integrable` for the summed
+remainder; P3 still combines them; H4's data and `collinearScale` become per forward graph.
+Option (ii) rejected (it would make H5 nearly assume P3's conclusion).
 
 ## B22 — PDF operator vertices: the signature of `pdfOp` has the wrong fermion flow on one side of the cut — DECIDED 2026-12-04: option (a), done (#24)
 
@@ -846,3 +984,47 @@ Options:
   target, no blob integral), once that exists.
 Recommendation: (a); it needs no new interface beyond B24 (a). Decided by agent: no lemma is stated
 until then (a vacuous one would break the rule against vacuous statements).
+
+## B29 — per sum of cuts, the remainder is still not integrable: the real interference cut has no collinear region (Q-D3 `attach_not_cut`) — OPEN (region-terms agent, 2026-12-05, #11)
+
+*Found by the region-terms agent in task (e) of the B21 (A) decision (`scripts/b21_cuts_check.py`,
+numpy, < 2 s). Affects:* H5 `integrable` (per forward graph, B25), P3, R.15, and [RG.5] `IsRegion`
+(Q-D3).
+
+**Setup.** The forward graph of the one-loop vertex, `T → a → γ1 → b → γ2 → T` with gluon `a–b`, in
+one photon orientation. It uses the shared routing (target loop `k`, gluon loop `l`), the mapped
+points of B24 (a) ([GE.E14m], `hardPlus` = target loop, [RG.11.d13]), Feynman gauge, and a model
+blob `γ⁻ φ(k)`. Its DIS cuts are:
+- V (virtual): cut on `b–γ2`, with regions `R_c = {T, a}` and `R_H = {T}`;
+- R (real interference): cut on `γ1–b` and `a–b`, with **only `R_H`**. Region `{T, a}` fails
+  `attach_not_cut`, because the gluon `a–b` is a cut `A–H` line. Region `{T, a, b}` leaves `H = {γ1, γ2}`
+  disconnected.
+
+**Result.** At fixed `(k⁺, k_T)` and `0 < l⁺ < K⁺`, where both cuts live:
+- `l_T² · T_HΓ_R` tends to a nonzero constant as `l_T → 0`. The interference graph's initial-state
+  collinear singularity `(k̂ − l)² = −k̂⁺ l_T²/l⁺` is not cancelled by its numerator in Feynman gauge.
+- `Γ_R`, `Γ_V` (exact `l⁻` integral), `C_cΓ_V` and `T_H(1 − C_c)Γ_V` all stay bounded there.
+- So `r_V + r_R ≈ +T_HΓ_R ~ c/l_T²`, and `∫d²l_T` diverges logarithmically for every `l⁺` in
+  `(0, K⁺)`.
+- The mirror orientation is the complex conjugate and adds to this rather than cancelling it.
+
+In Collins's treatment this singularity is removed by the collinear region in which the cut gluon
+runs from `A` on one side of the cut to `H` on the other side. That is a Wilson-line attachment
+across the cut, as in the one-loop PDF graph. Q-D3 excludes exactly this region.
+Initial-state collinear singularities do not cancel between real and virtual cuts (KLN), so the sum
+over cuts cannot repair it.
+
+The soft endpoint `l⁺ → 0`, the original B21 target, was not checked further, because this failure
+comes first.
+
+**Options:**
+- (a) Relax Q-D3: `attach_not_cut` applies only to quark/antiquark (physical-parton) attachments. A
+  gluon attachment may be a cut line, and it becomes a K-gluon (or the physical gluon of Q-I8) across
+  the cut. This changes [RG.5] `IsRegion`, an approved definition. The evaluator then needs the
+  K-gluon numerator on a cut gluon line, and `approxTerm` must treat a cut `A–H` gluon. This is
+  Collins's region set.
+- (b) Use the physical (light-cone) polarization sum on cut gluons. That removes the interference
+  graph's collinear singularity, but it mixes gauges between cuts and changes the evaluator's
+  convention ([GE.E23a]) and the oracles. Not recommended.
+
+**Recommendation: (a).** Work on (e) and (f) is stopped here, as the task requires.

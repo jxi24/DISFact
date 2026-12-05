@@ -2,17 +2,26 @@ import DISFact.Graphs.GraphValues
 import DISFact.Regions.Region
 import DISFact.Graphs.FeynmanRules
 import DISFact.Subtraction.Identity
+import DISFact.Subtraction.Linear
 
 /-!
-# Chapter 5 — Regions: the approximator `T_R` and region neighborhoods
+# Chapter 5 — Regions: the approximator `T_R` and region scales
 
-`T_R` is the collinear approximation for region `R`: it projects the momenta entering `H` from `A`
-onto the plus direction (`k ↦ (k⁺, 0, 0_T)`, [F1.14]), projects the spinor structure with
-`γ⁺γ⁻/4` (and its gluon analogue), and applies the Grammer–Yennie (K-gluon) replacement
-`g^{μν} → k^μ n^ν/(k·n)`-type to the `A⁺` gluons.
+`T_R` is the collinear approximation for region `R`. It acts on the **structured** graph
+expressions of `DISFact/Graphs/GraphExpr.lean` (decision of the project lead, 2026-12-03,
+`NOTES/blockers.md` B18, option S1), term by term:
+* the momenta entering `H(R)` from `A(R)` are replaced by their collinear projections
+  `k ↦ (k⁺, 0, 0_T)` ([F1.14]) in the factors of `H(R)`, while `A(R)` keeps the exact momenta
+  ([RG.11.d3]–[RG.11.d5]);
+* the parton entering `H` gets its pair projection: Collins's trace form for a quark (Q-I4), the
+  transverse projection for the physically polarized gluon (Q-I5), summed over the choice of that
+  gluon when no quark enters (Q-I8); every other gluon entering `H` gets the K-gluon numerator
+  `k^μ n^ν/(n·k)` (Grammer–Yennie, Q13) ([RG.11.d6], [RG.11.d8]). The pair projection is
+  added to the term's list of projections ([RG.11.d7]).
 
-**TODO-def.** `approx` and `regionScale` act on the integrands of [G.35] (conventions:
-`NOTES/questions.md` Q5, Q9, Q13; one-loop answers provisional).
+The region terms [RG.13]–[RG.15] are the subtraction terms (P2) of the graph expression
+`disExpr` [GE.19], evaluated with `eval` [GE.16]; so they are integrands of the same type as
+before and H4, H5 and P3 keep their statements.
 
 **Scales** (multi-scale H4/H5, decision Q-RG17/D4 option 1, 2026-12-02): each region `R` has its
 own radial variable `λ_R` ([RG.12]); the collinear scale of the graph is
@@ -23,20 +32,301 @@ namespace DISFact
 
 variable {nf : ℕ}
 
-/-- **[RG.11] TODO-def. Approximator** `T_R` for region `R` of `Γ`, for target `T` at `(x, Q)`;
-linear on integrands. -/
-noncomputable def approx (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) (x Q : ℝ) :
-    Integrand Γ →ₗ[ℂ] Integrand Γ :=
-  sorry
+namespace GE
 
-/-- **[RG.12] TODO-def. Region scale** `λ_R(ℓ)`, one per region (decision Q-RG17/D4 option 1,
+/-- **[RG.11.d1] Composition of momentum substitutions** `(σ ∘ τ)ⱼₖ = ∑ₘ σⱼₘ ∘ τₘₖ`,
+componentwise ([GE.10]). -/
+def MomSub.comp {Γ : CutGraph nf} (σ τ : MomSub Γ) : MomSub Γ :=
+  fun j k => ⟨∑ m, (σ j m).plus * (τ m k).plus, ∑ m, (σ j m).minus * (τ m k).minus,
+    ∑ m, (σ j m).perp * (τ m k).perp⟩
+
+/-- **[RG.11.1]** Composition of substitutions acts as composition. -/
+theorem MomSub.apply_comp {Γ : CutGraph nf} (σ τ : MomSub Γ) (ℓ : FullLoop Γ) :
+    (σ.comp τ).apply ℓ = σ.apply (τ.apply ℓ) := by
+  funext j
+  simp only [MomSub.apply, MomSub.comp, CompScale.apply, Finset.sum_mul, Finset.mul_sum,
+    Finset.sum_smul, Finset.smul_sum, mul_assoc, smul_smul]
+  rw [Finset.sum_comm (γ := Fin Γ.g.loops) (f := fun x y => (σ j y).plus * ((τ y x).plus * _)),
+    Finset.sum_comm (γ := Fin Γ.g.loops) (f := fun x y => (σ j y).minus * ((τ y x).minus * _)),
+    Finset.sum_comm (γ := Fin Γ.g.loops) (f := fun x y => ((σ j y).perp * (τ y x).perp) • _)]
+
+end GE
+
+/-- **[RG.11.d2] Hard-end attachment half-edges** of the vertex set `A`: the half-edges at a vertex
+outside `A` whose line ends in `A` (the `H` ends of the `A`–`H` lines, both sides of the cut). -/
+def hardAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) : Finset (Fin Γ.g.nH) :=
+  Finset.univ.filter fun h => Γ.g.vtx h ∉ A ∧ Γ.g.vtx (Γ.g.pair h) ∈ A
+
+/-- **[RG.11.d3] Inflow loops** of `A` for a routing: the loop variables that occur in the
+momentum of some `A`–`H` line. Projecting exactly these loop variables in the factors of `H`
+projects every momentum entering `H` from `A` (the projection is linear), provided the routing
+carries no `q` on the `A`–`H` lines (`NOTES/questions.md` Q-I6). -/
+def inflowLoops {Γ : CutGraph nf} (ρ : GE.MomentumRouting Γ) (A : Finset (Fin Γ.g.nV)) :
+    Finset (Fin Γ.g.loops) :=
+  Finset.univ.filter fun j => ∃ h ∈ hardAttach Γ A, ρ.loopCoeff h j ≠ 0
+
+/-- **[RG.11.d4] Hard-part substitution:** the collinear projection [GE.9b] on the inflow loops
+[RG.11.d3], the identity on the other loop variables. -/
+def hardSub {Γ : CutGraph nf} (ρ : GE.MomentumRouting Γ) (A : Finset (Fin Γ.g.nV)) :
+    GE.MomSub Γ :=
+  fun j k => if j = k then (if j ∈ inflowLoops ρ A then GE.CompScale.collinear else ⟨1, 1, 1⟩)
+    else ⟨0, 0, 0⟩
+
+/-- **[RG.11.d5] Momentum projection of one term:** every vertex factor outside `A` and every
+propagator with both ends outside `A` sees the hard-part substitution [RG.11.d4] after its own
+substitution; `A` and the `A`–`H` lines keep their momenta. -/
+def momProj {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) : GE.Term Γ :=
+  { t with
+    vsub := fun v => if v ∈ A then t.vsub v else (hardSub t.route A).comp (t.vsub v)
+    lsub := fun h => if Γ.g.vtx h ∉ A ∧ Γ.g.vtx (Γ.g.pair h) ∉ A then
+      (hardSub t.route A).comp (t.lsub h) else t.lsub h }
+
+/-- **[RG.11.d6] K-gluons of one term** (Q13): every gluon entering `H` from `A`, except those
+whose `H`-end half-edge is in `S` (the physically polarized gluon, Q-I8), gets the K-gluon
+numerator, marked at its `H` end ([GE.11]). -/
+noncomputable def kGluonsExcept {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+    (S : Finset (Fin Γ.g.nH)) (t : GE.Term Γ) : GE.Term Γ :=
+  open Classical in
+  { t with
+    gnum := fun h => if h ∈ hardAttach Γ A ∧ Γ.g.field h = .gluon ∧ h ∉ S then .kGluon
+      else t.gnum h }
+
+/-- **[RG.11.d7] Add a collinear pair projection to a term** ([GE.11d]; decisions of the project
+lead, 2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark; Q-I5: the
+transverse projection over `d − 2` dimensions for the physical gluon). The term keeps its earlier
+projections: the recursion applies `T_H` to `C_c Γ`, whose terms already carry the projection at
+the `A_c` attachments. -/
+def addPair {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) : GE.Term Γ :=
+  { t with pairProj := p :: t.pairProj }
+
+/-- **[RG.11.d9] Quark or antiquark attachments** of `A` on side `s` of the cut (`A` ends). -/
+noncomputable def quarkAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
+    Finset (Fin Γ.g.nH) :=
+  open Classical in
+  (Γ.attachments A s).filter fun h => CutGraph.isQuarkLike (Γ.g.field h)
+
+/-- **[RG.11.d10] Gluon attachments** of `A` on side `s` of the cut (`A` ends). -/
+noncomputable def gluonAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
+    Finset (Fin Γ.g.nH) :=
+  open Classical in
+  (Γ.attachments A s).filter fun h => Γ.g.field h = .gluon
+
+/-- **[RG.11.d12] Target-leg loop of a term:** the first loop on which a half-edge at the target
+depends (the test of [GE.E8a] `tgtLoop`, read from the route only). With the canonical routing [GE.7b''] the target is reached last, so
+one target leg is a chord and both legs carry `±k` of this single loop. -/
+def targetLoop {Γ : CutGraph nf} (t : GE.Term Γ) : Option (Fin Γ.g.loops) :=
+  (List.finRange Γ.g.loops).find? fun j => (List.finRange Γ.g.nH).any fun h =>
+    Γ.g.kind (Γ.g.vtx h) == .target && t.route.loopCoeff h j != 0
+
+/-- **[RG.11.d13] On-shell hard kinematics of an approximated term** (B24 (a), decision of the
+project lead, 2026-12-04; mapping (d) accepted on #11, comment 7430891784): `hardPlus` [GE.12] is
+set to the target-leg loop [RG.11.d12]. The evaluator [GE.E14m] then fixes `k̂⁺` by putting the
+hard part's cut final state on shell (`−q⁺` for the virtual cut, `−q⁺ + l⁺ + l_T²/(2(q⁻ − l⁻))`
+for the real cut), evaluates the blob at `(k̂⁺, k⁻_exact, k_T)` with the Jacobian, and leaves
+`blobMap` unset. The route is unchanged, so nested approximations set the same loop. -/
+def onShellHard {Γ : CutGraph nf} (t : GE.Term Γ) : GE.Term Γ :=
+  { t with hardPlus := targetLoop t }
+
+/-- **[RG.11.d8] Approximation of one term** for the collinear vertex set `A` (Q13; decisions
+Q-I4, Q-I5, Q-I8 of the project lead, 2026-12-03), after the momentum projection [RG.11.d5] and
+with the on-shell hard kinematics [RG.11.d13] (B24 (a); body changed from `momProj A t` by the
+accepted mapping (d), #11 comment 7430891784):
+* if each side of the cut has a quark or antiquark attachment (unique by [RG.5]
+  `attach_one_quark`): the quark pair projection on their `H` ends, and every gluon attachment a
+  K-gluon;
+* if neither side has one: the sum over the choice of the physically polarized gluon, one
+  attachment on each side, with the gluon pair projection on their `H` ends and every other gluon
+  attachment a K-gluon (Collins's K/G decomposition, decision Q-I8);
+* otherwise (a quark on one side only, which fermion-number conservation through `A` excludes
+  for graphs with a nonzero value): every gluon attachment a K-gluon, no pair projection. -/
+noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+    GE.GraphExpr Γ :=
+  let t₁ := onShellHard (momProj A t)
+  match (quarkAttach Γ A true).toList, (quarkAttach Γ A false).toList with
+  | [hl], [hr] => Finsupp.single
+      (addPair (.quark (Γ.g.pair hl) (Γ.g.pair hr)) (kGluonsExcept A ∅ t₁)) 1
+  | [], [] => ∑ gl ∈ gluonAttach Γ A true, ∑ gr ∈ gluonAttach Γ A false, Finsupp.single
+      (addPair (.gluon (Γ.g.pair gl) (Γ.g.pair gr))
+        (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
+  | _, _ => Finsupp.single (kGluonsExcept A ∅ t₁) 1
+
+/-- **[RG.11] Approximator** `T_R` for region `R` of `Γ`, linear on graph expressions: the linear
+extension of [RG.11.d8] for `A(R)`. Type changed from `Integrand Γ →ₗ[ℂ] Integrand Γ` by the
+decision of the project lead, 2026-12-03 (`NOTES/blockers.md` B18, option S1): the approximator
+acts on factorized terms, before contraction. The target and `(x, Q)` enter through the terms'
+kinematic data [GE.11a]; the arguments are kept for the statement's shape. -/
+noncomputable def approx (_T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) (_x _Q : ℝ) :
+    GE.GraphExpr Γ →ₗ[ℂ] GE.GraphExpr Γ :=
+  Finsupp.linearCombination ℂ (approxTerm R.A)
+
+/-- **[RG.11.2]** The approximator on a single term. -/
+theorem approx_single (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) (x Q : ℝ)
+    (t : GE.Term Γ) (c : ℂ) :
+    approx T Γ R x Q (Finsupp.single t c) = c • approxTerm R.A t := by
+  simp [approx]
+
+/-- **[RG.11.d11] Set the B19 blob mapping of a term** ([GE.12] `blobMap`). -/
+def withBlob {Γ : CutGraph nf} (b : Option (Fin Γ.g.nH)) (t : GE.Term Γ) : GE.Term Γ :=
+  { t with blobMap := b }
+
+/-- **[RG.11.3] The approximator commutes with the B19 blob mapping, term by term** (lead's review
+of PR #11; Agent M's answer on PR #14: the mapping moves only the argument of `T.amp`). The
+approximation of a term never reads or changes `blobMap`. -/
+theorem approxTerm_withBlob {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+    (b : Option (Fin Γ.g.nH)) (t : GE.Term Γ) :
+    approxTerm A (withBlob b t) = Finsupp.mapDomain (withBlob b) (approxTerm A t) := by
+  unfold approxTerm
+  split <;>
+  simp [Finsupp.mapDomain_single, Finsupp.mapDomain_finsetSum, withBlob, momProj,
+    kGluonsExcept, addPair, onShellHard, targetLoop]
+
+/-- **[RG.11.4] The approximator commutes with the B19 blob mapping** on graph expressions. -/
+theorem approx_mapDomain_withBlob (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ)
+    (x Q : ℝ) (b : Option (Fin Γ.g.nH)) (e : GE.GraphExpr Γ) :
+    approx T Γ R x Q (Finsupp.mapDomain (withBlob b) e) =
+      Finsupp.mapDomain (withBlob b) (approx T Γ R x Q e) := by
+  induction e using Finsupp.induction_linear with
+  | zero => simp
+  | add f g hf hg => rw [Finsupp.mapDomain_add, map_add, hf, hg, map_add, Finsupp.mapDomain_add]
+  | single t c =>
+    rw [Finsupp.mapDomain_single, approx_single, approx_single, approxTerm_withBlob,
+      Finsupp.mapDomain_smul]
+
+/-- **[RG.11.8] Approximated terms carry the on-shell hard kinematics** (B24 (a), mapping (d)):
+every term of `approxTerm A t` has `hardPlus` equal to the target-leg loop [RG.11.d12] of `t`. -/
+theorem approxTerm_hardPlus {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+    ∀ t' ∈ (approxTerm A t).support, t'.hardPlus = targetLoop t := by
+  classical
+  intro t' ht'
+  unfold approxTerm at ht'
+  split at ht'
+  · have := Finsupp.support_single_subset ht'
+    simp only [Finset.mem_singleton] at this
+    subst this; rfl
+  · obtain ⟨gl, -, h1⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum ht')
+    obtain ⟨gr, -, h2⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum h1)
+    have := Finsupp.support_single_subset h2
+    simp only [Finset.mem_singleton] at this
+    subst this; rfl
+  · have := Finsupp.support_single_subset ht'
+    simp only [Finset.mem_singleton] at this
+    subst this; rfl
+
+/-- **[RG.11.5]** The momentum projection leaves the substitutions of the vertices of `A`
+(in particular of the target blob) unchanged. -/
+theorem momProj_vsub_of_mem {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ)
+    {v : Fin Γ.g.nV} (hv : v ∈ A) : (momProj A t).vsub v = t.vsub v := by
+  simp [momProj, hv]
+
+/-- **[RG.11.6]** The hard-part substitution projects the inflow loops and fixes the others. -/
+theorem hardSub_apply {Γ : CutGraph nf} (ρ : GE.MomentumRouting Γ) (A : Finset (Fin Γ.g.nV))
+    (ℓ : GE.FullLoop Γ) (j : Fin Γ.g.loops) :
+    (hardSub ρ A).apply ℓ j = if j ∈ inflowLoops ρ A then LC.collinearProj (ℓ j) else ℓ j := by
+  by_cases hj : j ∈ inflowLoops ρ A <;>
+  simp [GE.MomSub.apply, hardSub, hj, GE.CompScale.apply, GE.CompScale.collinear,
+    LC.collinearProj, apply_ite GE.CompScale.plus, apply_ite GE.CompScale.minus,
+    apply_ite GE.CompScale.perp, ite_mul, ite_smul, Finset.sum_ite_eq]
+
+/-- **[RG.11.7'] The approximator projects every inflow exactly, given `QAvoids A`** (Q-I6): if
+the routing carries no `q` on the half-edges at vertices of `A` (`QAvoids A`, [GE.6]), then for an `A`–`H` attachment `h`
+whose `H` vertex has the identity substitution, the momentum seen by that vertex factor after the
+momentum projection is the collinear projection `(k⁺, 0, 0_T)` [F1.14] of the exact one. -/
+theorem vertexMom_momProj_attach_of_qAvoids {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+    (t : GE.Term Γ) (hq : t.route.QAvoids A) {h : Fin Γ.g.nH} (hh : h ∈ hardAttach Γ A)
+    (hid : t.vsub (Γ.g.vtx h) = GE.MomSub.id Γ) (ℓ : GE.FullLoop Γ) :
+    (momProj A t).vertexMom h ℓ = LC.collinearProj (t.vertexMom h ℓ) := by
+  have hmem := (Finset.mem_filter.mp hh).2
+  have hq0 : t.route.qCoeff h = 0 := by
+    have h1 := hq (Γ.g.pair h) hmem.2
+    rw [t.route.pair_q] at h1
+    exact neg_eq_zero.mp h1
+  have hin : ∀ j, t.route.loopCoeff h j ≠ 0 → j ∈ inflowLoops t.route A := fun j hj =>
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, h, hh, hj⟩
+  have hidapp : (GE.MomSub.id Γ).apply ℓ = ℓ := by
+    funext j
+    simp [GE.MomSub.apply, GE.MomSub.id, GE.CompScale.apply, apply_ite GE.CompScale.plus,
+      apply_ite GE.CompScale.minus, apply_ite GE.CompScale.perp, ite_mul, ite_smul,
+      Finset.sum_ite_eq]
+  have hzero : ∀ (f : Fin Γ.g.loops → ℝ),
+      ∑ j, (t.route.loopCoeff h j : ℝ) * (if j ∈ inflowLoops t.route A then 0 else f j) = 0 := by
+    intro f
+    refine Finset.sum_eq_zero fun j _ => ?_
+    by_cases hc : t.route.loopCoeff h j = 0
+    · simp [hc]
+    · simp [hin j hc]
+  have hzeroT : ∑ j, ((t.route.loopCoeff h j : ℝ) •
+      (if j ∈ inflowLoops t.route A then (0 : EuclideanSpace ℝ (Fin 2)) else (ℓ j).perp)) = 0 := by
+    refine Finset.sum_eq_zero fun j _ => ?_
+    by_cases hc : t.route.loopCoeff h j = 0
+    · simp [hc]
+    · simp [hin j hc]
+  simp only [GE.Term.vertexMom, momProj, if_neg hmem.1, GE.MomSub.apply_comp, hid, hidapp]
+  simp only [GE.lineMomentum, GE.lcAdd, GE.zlin, GE.lcZsmul, hq0, hardSub_apply,
+    LC.collinearProj, apply_ite LC.plus, apply_ite LC.minus, apply_ite LC.perp, ite_self,
+    Int.cast_zero, zero_mul, zero_smul, add_zero]
+  rw [hzero, hzeroT]
+
+
+/-- **[RG.11.7] The approximator projects every inflow exactly** (Q-I6): for a DIS cut graph with
+`gPower = k ≤ 2`, a region `R` and a term on the routing [GE.7], for an `A(R)`–`H` attachment `h`
+whose `H` vertex has the identity substitution, the momentum seen by that vertex factor after the
+momentum projection is the collinear projection `(k⁺, 0, 0_T)` [F1.14] of the exact one.
+Hypothesis `QAvoids (A R)` removed and discharged by [GE.7v] `routing_qAvoids` (#34; lead's note,
+2026-12-05); the general form is [RG.11.7']. -/
+theorem vertexMom_momProj_attach {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k)
+    (R : Region Γ) (t : GE.Term Γ) (hroute : t.route ∈ GE.routing Γ) {h : Fin Γ.g.nH}
+    (hh : h ∈ hardAttach Γ R.A) (hid : t.vsub (Γ.g.vtx h) = GE.MomSub.id Γ)
+    (ℓ : GE.FullLoop Γ) :
+    (momProj R.A t).vertexMom h ℓ = LC.collinearProj (t.vertexMom h ℓ) :=
+  vertexMom_momProj_attach_of_qAvoids R.A t (GE.routing_qAvoids hk hΓ t.route hroute R) hh hid ℓ
+/-- **[RG.12.d1] Light-front momentum of a line** of a cut graph with routing `ρ`, at light-front
+loop variables `ℓ`: `(k⁺, k_T)` of the line ([GE.8]; these do not depend on the minus components),
+with `k⁻` the on-shell value `k_T²/(2k⁺)` ([LF.7]). `q` is set to `0`: the lines used in [RG.12]
+lie in `A(R)`, which carries no `q` under the routing convention Q-I6. -/
+noncomputable def lineLF {Γ : CutGraph nf} (ρ : GE.MomentumRouting Γ) (h : Fin Γ.g.nH)
+    (ℓ : LoopMomenta Γ) : LC :=
+  LF.onShell ((GE.lineMomentum ρ ⟨0, 0, 0⟩ h (GE.fullOf ℓ 0)).plus,
+    (GE.lineMomentum ρ ⟨0, 0, 0⟩ h (GE.fullOf ℓ 0)).perp)
+
+/-- **[RG.12.d2] Lines measured by the region scale:** the half-edges at a vertex of `A(R)` whose
+line does not end at the target blob (target legs are controlled by H3). -/
+def scaleLines {Γ : CutGraph nf} (R : Region Γ) : Finset (Fin Γ.g.nH) :=
+  Finset.univ.filter fun h => Γ.g.vtx h ∈ R.A ∧ Γ.g.kind (Γ.g.vtx h) ≠ .target ∧
+    Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target
+
+/-- **[RG.12] Region scale** `λ_R(ℓ)`, one per region (decision Q-RG17/D4 option 1,
 2026-12-02; `NOTES/design-qd.md` appendix): the maximum of `√(|k⁻| P⁺ + k_T²)` over the
 propagators of `Γ` with an end in `A(R)`, target legs excluded (H3 controls them), and `0` if
 there are no such propagators. Since `A(R) ⊇ A(R')` for `R ≤ R'`, `λ_R ≥ λ_{R'}`; a maximal
-region whose `A` is only the target has `λ = 0` (Collins's all-hard region). -/
+region whose `A` is only the target has `λ = 0` (Collins's all-hard region).
+
+**Body** (Agent I, 2026-12-03; `NOTES/design-lightfront.md` §5): line momenta from the routing
+[GE.7] ([RG.12.d1]), with `k⁻` the on-shell value `k_T²/(2k⁺)` on every line (decision of the project lead,
+2026-12-03, `NOTES/questions.md` Q-I7); `0` if the graph has no routing. -/
 noncomputable def regionScale (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) :
     LoopMomenta Γ → ℝ :=
-  sorry
+  fun ℓ => match GE.routing Γ with
+  | some ρ => ((scaleLines R).sup fun h =>
+      Real.toNNReal (Real.sqrt (|(lineLF ρ h ℓ).minus| * T.Pplus + ‖(lineLF ρ h ℓ).perp‖ ^ 2)) :
+        NNReal)
+  | none => 0
+
+/-- **[RG.12.1]** Region scales are nonnegative. -/
+theorem regionScale_nonneg (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ)
+    (ℓ : LoopMomenta Γ) : 0 ≤ regionScale T Γ R ℓ := by
+  unfold regionScale
+  split <;> simp
+
+/-- **[RG.12.2]** Monotonicity in the region: if `A(R') ⊆ A(R)` (i.e. `R ≤ R'`), then
+`λ_{R'} ≤ λ_R`. -/
+theorem regionScale_anti (T : TargetSubgraph nf) (Γ : CutGraph nf) {R R' : Region Γ}
+    (h : R ≤ R') (ℓ : LoopMomenta Γ) : regionScale T Γ R' ℓ ≤ regionScale T Γ R ℓ := by
+  unfold regionScale
+  split
+  · exact_mod_cast Finset.sup_mono (fun e he => by
+      simp only [scaleLines, Finset.mem_filter, Finset.mem_univ, true_and] at he ⊢
+      exact ⟨(Region.le_iff R R').mp h he.1, he.2⟩)
+  · exact le_rfl
 
 /-- **[RG.12a] Collinear scale** `λ*(ℓ)` of a graph (decision Q-RG17/D4 option 1, 2026-12-02):
 the minimum of `λ_R(ℓ)` over the regions `R` that are not maximal, or `Q` if every region is
@@ -48,27 +338,122 @@ noncomputable def collinearScale (T : TargetSubgraph nf) (Γ : CutGraph nf) (Q :
     (Finset.univ.filter fun R : Region Γ => ¬ IsMax R).inf' h fun R => regionScale T Γ R ℓ
   else Q
 
+/-! ### Forward graphs and their cuts (decision of the project lead, 2026-12-04, B25)
+
+H4 and H5 are stated per forward graph, i.e. per uncut graph `G`, on the sum over its cuts
+(B21 (A), B25 option (i)). A cut graph is `⟨G, s⟩` with `s` the side assignment, so all cuts of
+`G` have the same loop variables `Fin G.loops → LF.Momentum`; the graph-values code routes them
+with one routing that does not depend on the cut (B25 (1)). -/
+
+/-- **[RG.12b] Forward graphs** with `gPower = k`: the uncut graphs of the DIS cut graphs. -/
+noncomputable def forwardGraphs (nf k : ℕ) : Finset (FGraph nf) :=
+  open Classical in (disGraphs nf k).image CutGraph.g
+
+/-- **[RG.12c] Cuts of a forward graph** `G`: the side assignments `s` with `⟨G, s⟩` a DIS cut
+graph with `gPower = k`. -/
+noncomputable def cutsOf (nf k : ℕ) (G : FGraph nf) : Finset (Fin G.nV → Bool) :=
+  open Classical in Finset.univ.filter fun s => (⟨G, s⟩ : CutGraph nf) ∈ disGraphs nf k
+
+/-- **[RG.12d] Loop variables of a forward graph**, shared by all its cuts
+(`LoopMomenta ⟨G, s⟩` unfolds to this type). -/
+abbrev FwdLoop {nf : ℕ} (G : FGraph nf) : Type := Fin G.loops → LF.Momentum
+
+/-- **[RG.12e] Measure on the loop variables of a forward graph:** the cut measure
+`cutMeasure ⟨G, s⟩ = volume` ([G.31a]) of each of its cuts. -/
+noncomputable def fwdMeasure {nf : ℕ} (G : FGraph nf) : MeasureTheory.Measure (FwdLoop G) :=
+  MeasureTheory.volume
+
+/-- **[RG.12f]** The cut measure of a cut of `G` is the measure of the forward graph. -/
+theorem cutMeasure_mk {nf : ℕ} (G : FGraph nf) (s : Fin G.nV → Bool) :
+    cutMeasure (⟨G, s⟩ : CutGraph nf) = fwdMeasure G := rfl
+
+/-- **[RG.12g] Sum over the cuts** of a forward graph `G` of a function of the cut graph, at the
+shared loop variables. -/
+noncomputable def sumCuts {nf : ℕ} (k : ℕ) (G : FGraph nf)
+    (f : (Γ : CutGraph nf) → LoopMomenta Γ → ℂ) : FwdLoop G → ℂ :=
+  fun ℓ => ∑ s ∈ cutsOf nf k G, f ⟨G, s⟩ ℓ
+
+/-- **[RG.12i] Regrouping by forward graph:** a sum over the DIS cut graphs with `gPower = k` is
+the sum over the forward graphs of the sum over their cuts. -/
+theorem sum_disGraphs_eq_sum_forwardGraphs {M : Type*} [AddCommMonoid M] (nf k : ℕ)
+    (f : CutGraph nf → M) :
+    ∑ Γ ∈ disGraphs nf k, f Γ = ∑ G ∈ forwardGraphs nf k, ∑ s ∈ cutsOf nf k G, f ⟨G, s⟩ := by
+  classical
+  rw [forwardGraphs, ← Finset.sum_fiberwise_of_maps_to (g := CutGraph.g)
+    (t := (disGraphs nf k).image CutGraph.g) (fun Γ hΓ => Finset.mem_image_of_mem _ hΓ)]
+  refine Finset.sum_congr (by congr!) fun G _ => ?_
+  symm
+  refine Finset.sum_bij (fun s _ => (⟨G, s⟩ : CutGraph nf)) ?_ ?_ ?_ ?_
+  · intro s hs
+    simp only [cutsOf, Finset.mem_filter, Finset.mem_univ, true_and] at hs
+    simp [hs]
+  · intro s _ t _ h
+    cases h
+    rfl
+  · rintro ⟨g, side⟩ hΓ
+    simp only [Finset.mem_filter] at hΓ
+    obtain ⟨h1, rfl⟩ := hΓ
+    exact ⟨side, by simpa [cutsOf] using h1, rfl⟩
+  · intro s _
+    rfl
+
+/-- **[RG.12h] Collinear scale of a forward graph** `λ*_G(ℓ)` (B25 option (i)): the minimum of
+`λ_R(ℓ)` over the regions `R` that are not maximal, over all cuts of `G`, or `Q` if there is
+none. For a forward graph with one cut it is the collinear scale [RG.12a] of that cut. -/
+noncomputable def fwdCollinearScale (T : TargetSubgraph nf) (k : ℕ) (G : FGraph nf) (Q : ℝ)
+    (ℓ : FwdLoop G) : ℝ :=
+  open Classical in
+  let S : Finset ((s : Fin G.nV → Bool) × Region (⟨G, s⟩ : CutGraph nf)) :=
+    (cutsOf nf k G).sigma fun s => Finset.univ.filter fun R => ¬ IsMax R
+  if h : S.Nonempty then S.inf' h fun p => regionScale T ⟨G, p.1⟩ p.2 ℓ else Q
+
+/-- **[RG.13.d1] Subtraction terms of a DIS cut graph as graph expressions:**
+`C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)` applied to the expression [GE.19] of `Γ` ([P2.d1]
+specialized to the region poset of `Γ`). -/
+noncomputable def regionTermExpr (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (R : Region Γ) :
+    GE.GraphExpr Γ :=
+  Subtraction.subtractionTerm (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
+    (GE.disExpr th ct T Γ i x Q μr) R
+
+/-- **[RG.15.d1] Remainder of a DIS cut graph as a graph expression:** `Γ − ∑_R C_R Γ`. -/
+noncomputable def regionRemainderExpr (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
+    GE.GraphExpr Γ :=
+  Subtraction.remainder (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
+    (GE.disExpr th ct T Γ i x Q μr)
+
 /-- **[RG.13] Subtraction terms of a DIS cut graph:** `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)` applied
-to the integrand of `Γ` ([P2.d1] specialized to the region poset of `Γ`). -/
+to the integrand of `Γ` ([P2.d1] specialized to the region poset of `Γ`). Body changed by the
+decision of the project lead, 2026-12-03 (B18, S1): the subtraction is done on the graph
+expression and the result evaluated with [GE.16]. -/
 noncomputable def regionTerm (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (R : Region Γ) :
     Integrand Γ :=
-  Subtraction.subtractionTerm (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (disIntegrand th ct T Γ i x Q μr) R
+  GE.eval (regionTermExpr th ct T Γ i x Q μr R)
 
-/-- **[RG.14]** What remains of `Γ` before `R` is subtracted: `Γ − ∑_{R'<R} C_{R'} Γ`. -/
+/-- **[RG.14]** What remains of `Γ` before `R` is subtracted: `Γ − ∑_{R'<R} C_{R'} Γ`. Body
+changed by the decision of the project lead, 2026-12-03 (B18, S1): evaluated with [GE.16]. -/
 noncomputable def regionBefore (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (R : Region Γ) :
     Integrand Γ :=
-  Subtraction.beforeRegion (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (disIntegrand th ct T Γ i x Q μr) R
+  GE.eval (Subtraction.beforeRegion (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
+    (GE.disExpr th ct T Γ i x Q μr) R)
 
-/-- **[RG.15] Remainder of a DIS cut graph:** `Γ − ∑_R C_R Γ`. -/
+/-- **[RG.15] Remainder of a DIS cut graph:** `Γ − ∑_R C_R Γ`. Body changed by the decision of
+the project lead, 2026-12-03 (B18, S1): evaluated with [GE.16]. -/
 noncomputable def regionRemainder (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
     Integrand Γ :=
-  Subtraction.remainder (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (disIntegrand th ct T Γ i x Q μr)
+  GE.eval (regionRemainderExpr th ct T Γ i x Q μr)
+
+/-- **[RG.15.1]** The remainder is the integrand minus the region terms:
+`Γ − ∑_R C_R Γ` after evaluation ([I.3]). -/
+theorem regionRemainder_eq (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) :
+    regionRemainder th ct T Γ i x Q μr =
+      disIntegrand th ct T Γ i x Q μr - ∑ R, regionTerm th ct T Γ i x Q μr R :=
+  Subtraction.map_remainder_eq _ _ GE.eval.toAddMonoidHom
 
 /-- **[RG.15a] Collinear-subtracted integrand** `Γ − ∑_{R not maximal} C_R Γ` (multi-scale H5,
 decision Q-RG17/D4 option 1, 2026-12-02). -/
@@ -94,9 +479,8 @@ theorem regionRemainder_eq_sub (th : QCDTheory) (ct : CounterTerms th.nf)
     regionRemainder th ct T Γ i x Q μr =
       collinearSubtracted th ct T Γ i x Q μr - maximalTerms th ct T Γ i x Q μr := by
   classical
-  rw [regionRemainder, Subtraction.remainder, collinearSubtracted, maximalTerms,
+  rw [regionRemainder_eq, collinearSubtracted, maximalTerms,
     ← Finset.sum_filter_add_sum_filter_not Finset.univ (fun R : Region Γ => IsMax R)]
-  simp only [regionTerm]
   abel
 
 end DISFact

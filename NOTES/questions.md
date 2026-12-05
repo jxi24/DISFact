@@ -257,29 +257,6 @@ agrees (paper decision D13).
   variable, on the side fixed by the Feynman `i0`. H3, H4, H5 and the main theorems are
   unchanged. Rationale and the revisit list: `NOTES/blockers.md` B15. (G.35, R.15)
 
-## From Agent N, model layer (2026-12-03, PR #15; all decided)
-
-- **Q-N1 — Counterterm coefficients right of the cut. DECIDED (project lead, 2026-12-03): approved,
-  `δ₁`, `δ₂` are not conjugated right of the cut.** Q4 says "complex-conjugate rules right
-  of the cut". For the Q-H1 counterterm vertices (`ctQuark` `+iδ₂p̸`, `ctCurrent` `+ieQδ₁γ^μ`)
-  the model layer conjugates the explicit `i` (and the real `e`, `Q`) but **not** `δ₂(ε)`,
-  `δ₁(ε)`: conjugating a function of complex `ε` would make the value non-meromorphic, and for
-  real `ε` the MS-bar coefficients are real, so the two agree there. Same for all other
-  `ε`-dependent factors right of the cut. Confirm? (`Model.SM.ctQuark`, `Model.SM.ctCurrent`,
-  [N.CT1], [N.CT2])
-- **Q-N2 — UFO source. DECIDED (project lead, 2026-12-03): use MadGraph5_aMC@NLO v3.6.0
-  `models/sm` (FeynRules 1.7.69, UFO 1.3), SHA-256 pinned in `scripts/ufo/mg5-3.6.0-sm.sha256`
-  and in the header of `Model/SM.lean`.** The FeynRules model database (`feynrules.irmp.ucl.ac.be`) resets the
-  connection from the cloud (no 403). `Model/SM.lean` is generated from MadGraph5_aMC@NLO v3.6.0
-  `models/sm` (FeynRules 1.7.69, UFO `__version__ = 1.3`, `scripts/ufo/fetch_mg5_sm.sh`, SHA-256
-  pinned), not from the lead's `SM_NLO` of SM v1.4.7. Its tree QCD+photon couplings and
-  structures are those Q4 lists (`Model/SMChecks.lean` proves the Q4 forms); Q4's name `VVV2`
-  for the three-gluon tensor is `VVV1` in this UFO (same tensor). Accept this source, or commit
-  `SM_NLO/` so the generator can be rerun on it?
-- **Q-N3 — Ghost propagator. DECIDED (project lead, 2026-12-03): approved, `i δ^{ab}/(p² + i0)`.** Q4 fixes `L_gh = −c̄ ∂^μ D_μ c` but no ghost propagator; the model
-  layer uses the one it implies, `i δ^{ab}/(p² + i0)` ([N.P3]). Confirm.
-
-
 - **Q-B19 — real target: final-state singularity inside the target-leg integral (B19). DECIDED
   (lead 2026-12-03): option (A), a Hölder-continuity clause in H3.** Supersedes the earlier
   "move to phase T". Collins §11.2.1: pointwise-in-`x` factorization holds only for smooth targets;
@@ -318,6 +295,72 @@ agrees (paper decision D13).
   **all-outgoing** convention (the UFO standard; lead 2026-12-03). The witness `gaussTarget` must
   then carry an invariant colour factor (`δ_{c₁c₂}` on the `q q̄` leg pair, zero on other leg
   lists), so that H3.1 stays proved. (H3, H3.1, G.29)
+
+
+## Open from Agent I, approximators (2026-12-03; `NOTES/blockers.md` B18)
+
+- **Q-I1 — representation the approximators act on. DECIDED (lead, 2026-12-03): S1** (`GraphExpr Γ`, owned by G; B18). [RG.11] `approx` is typed as a
+  linear map on traced scalar integrands, which cannot express the collinear projection
+  `k → (k⁺, 0, 0_T)` in `H` only, the `γ⁺γ⁻/4` projector or the K-gluon replacement (B18 §1).
+  Options: (S1) structured integrands `GraphExpr Γ` with `eval`/`evalD` (recommended); (S2)
+  chain-indexed approximated integrands; (S3) keep the type (not recommended).
+  (`approx`, `regionTerm`, `regionBefore`, `regionRemainder`, `collinearSubtracted`,
+  `maximalTerms`, `regionTermValue`, G.34, G.35)
+- **Q-I2 — `d`-dimensional integrand and dim-reg functional on `LoopMomenta Γ`. DECIDED (lead, 2026-12-03).** P4.d1 needs a named `d`-dimensional integrand of `Γ` (`ε`-dependent numerators, Q-M3) and
+  G's iterated dim-reg functional (`l⁻` residues/cut, `l_T` radial, `l⁺` E2 endpoints) as Lean
+  definitions, shared with G.34 (B18 §2). Who defines them, and where? **DECIDED (lead, 2026-12-03): G (`evalD` on `GraphExpr Γ`).**
+- **Q-I3 — momentum routing and the residue value of `k⁻` in [RG.12]. DECIDED (lead, 2026-12-03): G owns
+  `MomentumRouting`.** `regionScale` needs line momenta as functions of `ℓ` (`MomentumRouting`,
+  `NOTES/agent-D.md` §4.1) and G's choice of the `k⁻` residue value on virtual lines (B18 §3).
+- **Q-I4 — spinor projector of the quark entering `H`. DECIDED (lead, 2026-12-03): the trace
+  (Fierz) form**, Collins: `A → (γ⁻/2)·tr(γ⁺A/2)` (Q13's "`γ⁺γ⁻/4`"). It is a rank-1 operator on
+  the *pair* of Dirac indices at the two quark attachments of `A` (left and right of the cut), so it
+  needs a pair insertion in [GE.12] `Term` (Agent G asked to add it). The half-projector form
+  `P·A·P'` was not chosen. (`approxTerm` [RG.11.d8], `addPair` [RG.11.d7])
+- **Q-I5 — physically polarized gluon entering `H`. DECIDED (lead, 2026-12-03): the transverse
+  projection `−g_T^{μν}` over `d − 2` dimensions**, consistent with the Q7 gluon operator and the
+  `d − 2` polarization average, normalized so that the tree-level partonic PDF is `δ(1 − ξ)`.
+  (`approxTerm` [RG.11.d8], `addPair` [RG.11.d7])
+- **Q-I6 — routing of `q`. OPEN (G).** `approx` projects, in `H`, every loop variable occurring in
+  an `A`–`H` line momentum ([RG.11.d3]). This projects every inflow exactly when the routing
+  carries no `q` on `A`–`H` lines, i.e. `q` flows only through vertices outside every region's `A`.
+  Asked G for a routing with this property, or a lemma. **Status (2026-12-04):** [RG.11.7]
+  `vertexMom_momProj_attach` proves that the projection is exact under `QAvoids A` (G's [GE.6]
+  predicate). G's canonical routing satisfies it for real emission ([GE.23], by `decide`); the
+  general per-region statement (BFS for `q` outside `⋃A(R)`) is still G's.
+  (`inflowLoops`, `regionScale`)
+- **Q-I7 — `k⁻` in the region scale. DECIDED (lead, 2026-12-03): on-shell `k⁻` approved.** Originally a choice by Agent I (G left it to I). [RG.12]
+  uses the on-shell value `k_T²/(2k⁺)` ([LF.7]) for every line of `A(R)`, cut or virtual, instead
+  of a residue value (which depends on the term). It has the same collinear scaling. (`regionScale`)
+- **Q-I8 — several gluons entering `H` on a side with no quark. DECIDED (lead, 2026-12-03): sum
+  over the choices** of the physical gluon (Collins's K/G decomposition): the chosen gluon gets the
+  transverse projection (Q-I5), the others the K-gluon replacement. Original question: The region
+  condition allows a side of the cut with no quark attachment and several gluon attachments
+  (e.g. a gluon target with an extra `A⁺` gluon). Then one gluon is physically polarized
+  (transverse projection, Q-I5) and the others are K-gluons. Which one is physical: a sum over the
+  choices, or a rule? (`approxTerm`, `kGluonsExcept`)
+
+## From Agent N, model layer (2026-12-03, PR #15; all decided)
+
+- **Q-N1 — Counterterm coefficients right of the cut. DECIDED (project lead, 2026-12-03): approved,
+  `δ₁`, `δ₂` are not conjugated right of the cut.** Q4 says "complex-conjugate rules right
+  of the cut". For the Q-H1 counterterm vertices (`ctQuark` `+iδ₂p̸`, `ctCurrent` `+ieQδ₁γ^μ`)
+  the model layer conjugates the explicit `i` (and the real `e`, `Q`) but **not** `δ₂(ε)`,
+  `δ₁(ε)`: conjugating a function of complex `ε` would make the value non-meromorphic, and for
+  real `ε` the MS-bar coefficients are real, so the two agree there. Same for all other
+  `ε`-dependent factors right of the cut. Confirm? (`Model.SM.ctQuark`, `Model.SM.ctCurrent`,
+  [N.CT1], [N.CT2])
+- **Q-N2 — UFO source. DECIDED (project lead, 2026-12-03): use MadGraph5_aMC@NLO v3.6.0
+  `models/sm` (FeynRules 1.7.69, UFO 1.3), SHA-256 pinned in `scripts/ufo/mg5-3.6.0-sm.sha256`
+  and in the header of `Model/SM.lean`.** The FeynRules model database (`feynrules.irmp.ucl.ac.be`) resets the
+  connection from the cloud (no 403). `Model/SM.lean` is generated from MadGraph5_aMC@NLO v3.6.0
+  `models/sm` (FeynRules 1.7.69, UFO `__version__ = 1.3`, `scripts/ufo/fetch_mg5_sm.sh`, SHA-256
+  pinned), not from the lead's `SM_NLO` of SM v1.4.7. Its tree QCD+photon couplings and
+  structures are those Q4 lists (`Model/SMChecks.lean` proves the Q4 forms); Q4's name `VVV2`
+  for the three-gluon tensor is `VVV1` in this UFO (same tensor). Accept this source, or commit
+  `SM_NLO/` so the generator can be rerun on it?
+- **Q-N3 — Ghost propagator. DECIDED (project lead, 2026-12-03): approved, `i δ^{ab}/(p² + i0)`.** Q4 fixes `L_gh = −c̄ ∂^μ D_μ c` but no ghost propagator; the model
+  layer uses the one it implies, `i δ^{ab}/(p² + i0)` ([N.P3]). Confirm.
 
 - **Q-UFO — orientation of the UFO vertex rules. DECIDED (lead 2026-12-03): all-outgoing; VERIFIED
   (lead, 2026-12-03).** The model layer (Agent N, PR #15) reads the MadGraph 3.6.0 `models/sm` UFO.
