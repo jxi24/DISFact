@@ -2555,40 +2555,12 @@ noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : F
   ((bps.zip bps.tail).map fun ab =>
     DR.endpointDR (fun ε' x => hardPlusIntegrand D t j c b η ε' (ab.1 + x)) (ab.2 - ab.1) ε).sum
 
-/-- **[GE.15] TODO-def (partial). Dim-reg evaluation of one term**, as a function of `ε`
-(`NOTES/design-graph-values.md` §1, §7). It is the `i0 → 0⁺` limit (taken last), times
-`μ^{ε}` per `g_s` ([H.1], B20 (a): `g₀ = μ^ε Z_g g`), i.e. `μ^{ε · gPower}` [H.1a], of:
-* a tree term (no direction in loop space avoids the target legs, [GE.E27g]): the integral over
-  all loop variables of [GE.E29];
-* a term with one hard direction `c`, integrated along loop `j` [GE.E27g]: the integral over the
-  other loops' variables of the hard loop's dim-reg integral [GE.E29d] (`l_T` by
-  `D.integral (2 − 2ε) 2`, Q-G9 (b); `l⁺` by `endpointDR`). Every line with a nonzero
-  `c`-coefficient carries the regulated momentum, cut lines included ([GE.E28]).
-The outer integrals are Lebesgue, except that for a PDF term the eikonal-cut loop's plus component
-is pinned by the cut eikonal line's `δ(p⁺ − ξP⁺)` ([GE.E31a]; Q7: no `2π`, no `1/(2p⁺)`), its minus
-and transverse components staying Lebesgue. PDF terms (quark and antiquark operators) use the PDF
-chain [GE.E26a]: `γ⁺/2` at the operators, Wilson-line vertices and propagators (Q7, Q-G8, B22 (a)).
-Numerators are in `d = 4 − 2ε` (Q-M3, Q-G6 (a), Q-G7 (a)) via the chain layer [GE.E24e]. B19 (A)
-enters through `blobMap` in `T.amp` [GE.E11]. LSZ (Q-G1): `√R = 1`, and on-shell insertions are
-amputated [GE.E27b].
-**UV subtractions.** The `uvSub` entries [GE.11f] are integrand-level subtractions of the
-four-dimensional `disIntegrand` only ([GE.14]); `termEvalD` ignores them and gives the bare
-dim-reg value. So `disGraphValue` (G.34) is the bare graph, the MS-bar counterterms coming from
-the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), project lead
-2026-12-04), not the subtraction.
-**Value `0`, i.e. not yet included (hence still TODO-def):**
-* counterterm graphs (`kin.ct` vertices);
-* PDF-counterterm terms (`kernel ε` convolved with the tree value, interface N5);
-* gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E32];
-* terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
-* terms whose cut lines cannot be solved (singular cut matrix, [GE.E14h]), and `hardPlus` terms
-  outside the scope of [GE.E14m].
-(Old: terms with a cut line that is not a loop coordinate gave `0`; B25 removes that.)
-**Cut step (B25, B24 (a)).** The cut `δ⁺` are solved jointly for the minus components of the solve
-loops [GE.E14g] with the Jacobian [GE.E14a]. A term with `hardPlus` evaluates its hard factors at
-the on-shell `k̂⁺` and the blob at `(k̂⁺, k⁻_exact, k_T)`, with the Jacobian factor of [GE.E14m]: the
-same pointwise form as in [GE.14] (region-terms agent's question 2 on #22). -/
-noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
+/-- **[GE.15d] The value of [GE.15] without the PDF-counterterm branch** (B28; the body of [GE.15]
+before the branch was added): `0` on PDF-counterterm terms, counterterm graphs and on-shell
+insertions, else the bare dim-reg value described in [GE.15]. [GE.15] uses it for every term
+without a `pdfCt` replacement, and the PDF-counterterm branch [GE.E33o] uses it for the tree PDF
+[GE.E33n] (so that [GE.15] is not defined by recursion on itself). -/
+noncomputable def termEvalDBare {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
   if t.pdfCt.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
   else
     FR.couplingFactor t.kin.μ ε Γ.g.gPower *
@@ -2600,25 +2572,6 @@ noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ 
           ∂pinMeasure fun k : {k // k ≠ j} => pinPlus t k.1
     | .other => 0
 
-/-- **[GE.16] Four-dimensional evaluation** of a graph expression: the linear extension of
-[GE.14] (interface N2). -/
-noncomputable def eval {Γ : CutGraph nf} : GraphExpr Γ →ₗ[ℂ] Integrand Γ :=
-  Finsupp.linearCombination ℂ termEval
-
-/-- **[GE.17] Dim-reg evaluation** of a graph expression with the functional `D`: the linear
-extension of [GE.15] (interface N2). -/
-noncomputable def evalD {Γ : CutGraph nf} (D : DimReg) : GraphExpr Γ →ₗ[ℂ] (ℂ → ℂ) :=
-  Finsupp.linearCombination ℂ (termEvalD D)
-
-/-- **[GE.17a]** `eval` of a single term. -/
-theorem eval_single {Γ : CutGraph nf} (t : Term Γ) (c : ℂ) :
-    eval (Finsupp.single t c) = c • termEval t := by
-  simp [eval]
-
-/-- **[GE.17b]** `evalD` of a single term. -/
-theorem evalD_single {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (c : ℂ) :
-    evalD D (Finsupp.single t c) = c • termEvalD D t := by
-  simp [evalD]
 
 /-! ### The expression of a cut graph -/
 
@@ -2669,6 +2622,420 @@ noncomputable def pdfExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : Target
   | some R => Finsupp.single
       (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R) 1
   | none => 0
+
+
+/-! ### B22 (a), B28: the tree-level PDF graphs -/
+
+/-- **[GE.27] Tree-level PDF graph for parton `a`** (moved into the library from
+`GraphExprExamples.lean` for B28 Q2; for every parton, the gluon included). Vertices: `0` target,
+`1` operator `pdfOp a` (left of the cut), `2` operator (right). Half-edges: `0`, `1` at the target
+(species `a` towards the left operator, `a.dual` towards the right one), `2`, `3` at the left
+operator (`a.dual`, Wilson line), `4`, `5` at the right operator (`a`, Wilson line). The Wilson line
+`3`–`5` is cut. -/
+abbrev pdfTree (a : Parton nf) : CutGraph nf where
+  g :=
+    { nV := 3
+      nH := 6
+      vtx := ![0, 0, 1, 1, 2, 2]
+      kind := ![.target, .pdfOp a, .pdfOp a]
+      pair := ![2, 4, 0, 5, 1, 3]
+      pair_invol := by decide
+      field := ![a.toField, a.toField.dual, a.toField.dual, .eikonal, a.toField, .eikonal] }
+  side := ![true, true, false]
+
+section HardPart
+
+variable {Γ : CutGraph nf}
+
+/-! ### B28 (a): the hard part of a PDF-counterterm term
+
+Decisions of the project lead, 2026-12-05 (B28, #34): option (a), a hard-part-only evaluation;
+Q1: `P⁺` and `1/ξ` are in the hard part, `f⁰_b` is the bare tree PDF value; Q2: `f⁰_b` is the
+[G.36] value of the tree PDF graph `pdfTree b` [GE.27]; Q3: the hard cut `δ⁺` is solved in `ξ`, the
+on-shell hard kinematics of B24 (a).
+
+A PDF-counterterm term `t` with `pdfCt = ⟨A, b, Z⟩` stands for its graph with the collinear subgraph
+`A` replaced by `Z ⊗ A⁰_b`. Its value is `∫ dξ (Z(ε) ⊗ f⁰_b)(ξ) Ĥ_t(ξ, ε)` [GE.E33o], where `Ĥ_t` is
+the hard part `H = Aᶜ` alone: the parton enters it at `k̂ = (ξP⁺, 0, 0_T)` through the quark pair
+projection `γ⁻/2` on the `A`–`H` attachments (Collins's trace form, decision Q-I4, as in
+[GE.E10c]), and `dk⁺ = P⁺ dξ`.
+
+**Scope (tree hard part).** At `gPower ≤ 2` (decision Q-D6) a term with a nonzero counterterm has
+`collinearOrder A ≥ 1`, so `A` holds every QCD vertex and `H` consists of the two photon vertices
+joined by the cut final-state quark: the hard part is the tree `γ* q → q`. The branch evaluates
+exactly this class: an open quark chain through `H` from one quark attachment to the other, every
+line of `H` on the chain, `H` without loops of its own. Then the loop momenta that `H` sees are
+collinear, `ℓ̂ = (ℓ̂⁺, 0, 0_T)` [GE.E33f], and the hard factors read only the plus parts of the
+substitutions on `H`'s lines [GE.E33l]. Gluon attachments (the projection `g_T/(d − 2)`, Q-I5),
+`H` with loops or with more than one cut line give `0` (they first occur at `gPower ≥ 4`). -/
+
+/-- **[GE.E33] Attachments of `A`** on side `s` of the cut: the `A`-end half-edges of the `A`–`H`
+lines whose `H` end is on side `s` (the half-edges of [RG.2] `attachments`), in index order. -/
+def hardAtt (A : Finset (Fin Γ.g.nV)) (s : Bool) : List (Fin Γ.g.nH) :=
+  (List.finRange Γ.g.nH).filter fun h =>
+    decide (Γ.g.vtx h ∈ A) && !decide (Γ.g.vtx (Γ.g.pair h) ∈ A) &&
+      Γ.side (Γ.g.vtx (Γ.g.pair h)) == s
+
+/-- **[GE.E33a]** A quark or antiquark species. -/
+def isQuarkField : FieldKind nf → Bool
+  | .quark _ | .antiquark _ => true
+  | _ => false
+
+/-- **[GE.E33b]** A line of the hard part `H = Aᶜ`: both ends outside `A`. -/
+def hardLine (A : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : Prop :=
+  Γ.g.vtx h ∉ A ∧ Γ.g.vtx (Γ.g.pair h) ∉ A
+
+instance (A : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : Decidable (hardLine A h) := by
+  unfold hardLine; infer_instance
+
+/-- **[GE.E33c] The hard chain of a PDF-counterterm term** for the replaced vertex set `A`:
+`(hL, fromLeft, hs)`.
+* `hL`, `hR` are the attachments [GE.E33] on the left and on the right of the cut, one on each
+  side, both quark or antiquark lines, and carrying no `q` (Q-I6, [GE.7v]).
+* The quark flow enters `H` at the attachment whose `A`-end half-edge is a quark
+  (`fromLeft = true`: at `hL`; else at `hR`) and leaves `H` through the other one.
+* `hs = [h₁, …, h_k]` are the outgoing quark half-edges along the flow in `H`, from the vertex where
+  the quark enters `H` to `h_k`, the `H` end of the other attachment.
+`none` outside the scope (section note): other attachments, a flow that does not reach the other
+attachment, a vertex of `H` off the chain or not a current / `qqg` vertex, or a line of `H` off the
+chain. -/
+def hardChain (t : Term Γ) (A : Finset (Fin Γ.g.nV)) :
+    Option (Fin Γ.g.nH × Bool × List (Fin Γ.g.nH)) :=
+  match hardAtt A true, hardAtt A false with
+  | [hL], [hR] =>
+    let fromLeft : Bool := match Γ.g.field hL with | .quark _ => true | _ => false
+    let h0 := if fromLeft then hL else hR
+    let hEnd := if fromLeft then hR else hL
+    let w := walkQuark Γ.g.nH h0
+    let hs := w.take (w.findIdx fun h => decide (Γ.g.vtx (Γ.g.pair h) ∈ A) + 1)
+    let okKind : Fin Γ.g.nV → Bool := fun v =>
+      match Γ.g.kind v with
+      | .qqg _ | .current _ => true
+      | _ => false
+    if isQuarkField (Γ.g.field hL) && isQuarkField (Γ.g.field hR) &&
+        t.route.qCoeff hL == 0 && t.route.qCoeff hR == 0 &&
+        hs.getLast? == some (Γ.g.pair hEnd) &&
+        (List.finRange Γ.g.nV).all (fun v =>
+          decide (v ∈ A) || (hs.any (fun h => Γ.g.vtx h == v) && okKind v)) &&
+        (List.finRange Γ.g.nH).all (fun h =>
+          !decide (hardLine A h) || hs.contains h || hs.contains (Γ.g.pair h))
+    then some (hL, fromLeft, hs) else none
+  | _, _ => none
+
+/-- **[GE.E33d] The hard cut line:** the unique cut line [GE.E14f] of `H` (its half-edge left of
+the cut), `none` if there is not exactly one. -/
+def hardCutLine (A : Finset (Fin Γ.g.nV)) : Option (Fin Γ.g.nH) :=
+  match (cutReps (Γ := Γ)).filter fun h => decide (hardLine A h) with
+  | [h] => some h
+  | _ => none
+
+/-- **[GE.E33e] Inflow loop:** the first loop with a nonzero coefficient on the attachment `hL`. -/
+def inflowLoop (t : Term Γ) (hL : Fin Γ.g.nH) : Option (Fin Γ.g.loops) :=
+  (List.finRange Γ.g.loops).find? fun j => t.route.loopCoeff hL j != 0
+
+/-- **[GE.E33f] Collinear loop momenta at momentum fraction `ξ`:** loop `j` (the inflow loop
+[GE.E33e] of `hL`) is `(ξP⁺/c, 0, 0_T)` with `c` its coefficient on `hL`, every other loop is `0`.
+The momentum leaving `A` through `hL` is then `k̂ = (ξP⁺, 0, 0_T)` ([GE.E33p]; `hL` carries no `q`),
+and every line of a tree hard part carries `k̂` plus its multiple of `q`. -/
+noncomputable def hatLoops (t : Term Γ) (hL : Fin Γ.g.nH) (j : Fin Γ.g.loops) (ξ : ℝ) :
+    FullLoop Γ :=
+  fun i => if i = j then ⟨ξ * t.kin.T.Pplus / (t.route.loopCoeff hL j : ℝ), 0, 0⟩ else ⟨0, 0, 0⟩
+
+/-- **[GE.E33g] The hard cut solved in `ξ`** (B28 Q3: the on-shell hard kinematics of B24 (a)): for
+the hard cut line `hc`, with `p(ξ)` its momentum at [GE.E33f], `p⁻` and `p_T` do not depend on `ξ`
+and `p⁺(ξ) = p₀⁺ + α ξ`. The cut `2π δ⁺(p²)` fixes `ξ* = (p_T²/(2p⁻) − p₀⁺)/α` with the factor
+`∫ dξ 2π δ⁺(p(ξ)²) = π θ(p⁻)/(|α| |p⁻|)` (`p` flows from the left of the cut to the right; as in
+[GE.E14m]). Returns `(ξ*, factor)`. -/
+noncomputable def hardXiSolve (t : Term Γ) (hL : Fin Γ.g.nH) (j : Fin Γ.g.loops)
+    (hc : Fin Γ.g.nH) : ℝ × ℝ :=
+  let p0 := t.propMom hc (hatLoops t hL j 0)
+  let α := (t.propMom hc (hatLoops t hL j 1)).plus - p0.plus
+  ((‖p0.perp‖ ^ 2 / (2 * p0.minus) - p0.plus) / α,
+    Real.pi * (if 0 < p0.minus then 1 else 0) / (|α| * |p0.minus|))
+
+/-- **[GE.E33h] The flat line of the hard chain** `hs = [h₁, …, h_k]` [GE.E33c]:
+`V(vtx h_k) L(h_{k−1}) V(vtx h_{k−1}) ⋯ L(h₁) V(vtx h₁)` (vertices [GE.E24c], lines [GE.E22]; rows
+at the end of the flow). The two attachment lines are not included: the pair projection replaces
+them. -/
+noncomputable def hardLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) : List (Chain.FTerm (Fin 4 → ℂ)) :=
+  match hs.reverse with
+  | [] => fone
+  | hk :: rest =>
+    (vertexLineD t pm [] (Γ.g.vtx hk) ::
+      rest.flatMap fun ho => [quarkLineD t H η ho, vertexLineD t pm [] (Γ.g.vtx ho)]).foldr
+      fmul fone
+
+/-- **[GE.E33i] Colour matrix of a chain vertex:** the colour factor of the model layer's
+`lineRule` (row = outgoing quark), as in [GE.E25]. -/
+noncomputable def vertexColorMat (t : Term Γ) (v : Fin Γ.g.nV) : Matrix (Fin 3) (Fin 3) ℂ :=
+  let th : QCDTheory := ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
+  let zero : ℕ → (Fin 4 → ℂ) := fun _ => 0
+  match Model.SM.lineRule (V := Fin 4 → ℂ) th (4 * Real.pi) 1 0 (Γ.side v) (Γ.g.kind v) zero zero 0
+    with
+  | some (_, colF) => fun i j => colF (fun _ => 0) i j
+  | none => 0
+
+/-- **[GE.E33j] Colour factor of the hard chain:** `(1/N_c) tr_c` of the product of its vertices'
+colour matrices [GE.E33i] along the flow. The quark projection's colour part: `A` is summed over
+colour (`Σ_c`, G.29 and [H3.d4]), so `H` enters colour averaged. -/
+noncomputable def hardColor (t : Term Γ) (hs : List (Fin Γ.g.nH)) : ℂ :=
+  (1 / 3 : ℂ) * Matrix.trace ((hs.reverse.map fun h => vertexColorMat t (Γ.g.vtx h)).prod)
+
+/-- **[GE.E33k] The hard pre-integrand** at loop momenta `L` and `i0 = η` in `d` dimensions: the
+labelling factor of `Γ` (Q-D2), the `1/(4π)` of the hadronic tensor (Q9), the colour factor
+[GE.E33j], and the projector split [GE.E23b] of the hard chain [GE.E33h] contracted with the quark
+pair projection `γ⁻/2` on the `H` ends of the attachments, `(γ⁻/2)[H end of hL, H end of hR]`
+([GE.E10c]): `tr((γ⁻/2) M)` if the flow enters `H` at `hL`, `tr((γ⁻/2)ᵀ M)` if it enters at `hR`
+(`M` has its rows at the end of the flow). No regulated direction: the hard part is a tree. -/
+noncomputable def hardPreD (t : Term Γ) (fromLeft : Bool) (hs : List (Fin Γ.g.nH))
+    (L : FullLoop Γ) (η : ℝ) (d : ℂ) : ℂ :=
+  let H : HardSplit Γ := ⟨0, L, 0, true⟩
+  let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
+  let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+  let M : Matrix (Fin 4) (Fin 4) ℂ :=
+    (-ab.1) • flatMatD H d (hardLineD t H η .metric hs) +
+      ab.2 • flatMatD H d (hardLineD t H η .momenta hs)
+  let gm : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
+  label * (1 / (4 * Real.pi : ℂ)) * hardColor t hs *
+    Matrix.trace ((if fromLeft then gm else gm.transpose) * M)
+
+/-- **[GE.E33l] Plus part of a momentum substitution:** the entries `(σⱼₖ⁺, 0, 0)`. On collinear
+loop momenta it acts as `σ` does ([GE.E33q]). -/
+def MomSub.plusPart (σ : MomSub Γ) : MomSub Γ := fun j k => ⟨(σ j k).plus, 0, 0⟩
+
+/-- **[GE.E33m] The hard data of a term** for the replaced vertex set `A`: what the hard part
+[GE.E33o] reads. The kinematic data and the routing, and on the lines of `H` [GE.E33b] the plus
+parts [GE.E33l] of the propagator substitutions (the hard part sees collinear loop momenta only),
+the Dirac insertions and the gluon numerators. Everything at `A` and its attachments, the vertex
+substitutions (the chain's vertex factors do not depend on momenta), the pair projections, the UV
+subtractions, `blobMap` and `hardPlus` are dropped. -/
+def hardTerm (t : Term Γ) (A : Finset (Fin Γ.g.nV)) : Term Γ where
+  kin := t.kin
+  route := t.route
+  vsub := fun _ => MomSub.id Γ
+  lsub := fun h => if hardLine A h then (t.lsub h).plusPart else MomSub.id Γ
+  ins := fun h => if hardLine A h then t.ins h else 1
+  gnum := fun h => if hardLine A h then t.gnum h else .feynman
+  pdfCt := none
+  pairProj := []
+  uvSub := []
+  blobMap := none
+  hardPlus := none
+
+/-- **[GE.E33n] The tree PDF `f⁰_b(ξ)`** at `ε` (B28 Q2): the value [GE.15d] of the expression
+[GE.20] of the tree PDF graph `pdfTree b` [GE.27], with the kinematic data's theory, counterterms,
+target and scale. It is the [G.36] value `pdfGraphValue` of `pdfTree b` ([GE.E33r]). -/
+noncomputable def treePdfD (D : DimReg) (k : Kin nf) (b : Parton nf) (ε : ℂ) (ξ : ℝ) : ℂ :=
+  Finsupp.linearCombination ℂ (fun t' => termEvalDBare D t' ε)
+    (pdfExpr ⟨nf, k.charge, k.gaugeParam⟩ k.ct k.T b (pdfTree b) ξ k.μ)
+
+/-- **[GE.E33o] Value of a PDF-counterterm term** (B28 option (a), decisions Q1–Q3 of the project
+lead, 2026-12-05): for `pdfCt = ⟨A, b, Z⟩`,
+`∫ dξ (Z(ε) ⊗ f⁰_b)(ξ) Ĥ_t(ξ, ε)`, with
+* `f⁰_b` the tree PDF [GE.E33n] and `⊗` the Mellin convolution [R.8] `conv`;
+* `Ĥ_t(ξ, ε) = P⁺ · 2π δ⁺(p_c(ξ)²) · Ĥpre`: the Jacobian `dk⁺ = P⁺ dξ`, the hard cut line's
+  `δ⁺` solved in `ξ` [GE.E33g], and the hard pre-integrand [GE.E33k] at the collinear loop
+  momenta [GE.E33f], `i0 → 0⁺` taken last;
+* times `μ^{ε}` per `g_s` of `H` [H.1a] (the kernel `Z` carries its own coupling, [P4.d1.d7]).
+The `ξ`-integral against `δ(ξ − ξ*)` is done: the value is the integrand at `ξ*` times the factor
+of [GE.E33g]. It reads the term only through its hard data [GE.E33m] and `pdfCt`. `0` outside the
+scope of the section note. -/
+noncomputable def pdfCtValueD (D : DimReg) (t : Term Γ) (ε : ℂ) : ℂ :=
+  match t.pdfCt with
+  | none => 0
+  | some p =>
+    let th := hardTerm t p.A
+    match hardChain th p.A, hardCutLine (Γ := Γ) p.A with
+    | some (hL, fromLeft, hs), some hc =>
+      match inflowLoop th hL with
+      | some j =>
+        let s := hardXiSolve th hL j hc
+        FR.couplingFactor t.kin.μ ε
+            (∑ v ∈ Finset.univ.filter (fun v => v ∉ p.A), (Γ.g.kind v).gPower) *
+          ((t.kin.T.Pplus * s.2 : ℝ) : ℂ) * conv (p.kernel ε) (treePdfD D t.kin p.b ε) s.1 *
+          limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => hardPreD th fromLeft hs (hatLoops th hL j s.1) η
+            (4 - 2 * ε)
+      | none => 0
+    | _, _ => 0
+
+end HardPart
+
+
+/-- **[GE.15] TODO-def (partial). Dim-reg evaluation of one term**, as a function of `ε`
+(`NOTES/design-graph-values.md` §1, §7). It is the `i0 → 0⁺` limit (taken last), times
+`μ^{ε}` per `g_s` ([H.1], B20 (a): `g₀ = μ^ε Z_g g`), i.e. `μ^{ε · gPower}` [H.1a], of:
+* a tree term (no direction in loop space avoids the target legs, [GE.E27g]): the integral over
+  all loop variables of [GE.E29];
+* a term with one hard direction `c`, integrated along loop `j` [GE.E27g]: the integral over the
+  other loops' variables of the hard loop's dim-reg integral [GE.E29d] (`l_T` by
+  `D.integral (2 − 2ε) 2`, Q-G9 (b); `l⁺` by `endpointDR`). Every line with a nonzero
+  `c`-coefficient carries the regulated momentum, cut lines included ([GE.E28]).
+The outer integrals are Lebesgue, except that for a PDF term the eikonal-cut loop's plus component
+is pinned by the cut eikonal line's `δ(p⁺ − ξP⁺)` ([GE.E31a]; Q7: no `2π`, no `1/(2p⁺)`), its minus
+and transverse components staying Lebesgue. PDF terms (quark and antiquark operators) use the PDF
+chain [GE.E26a]: `γ⁺/2` at the operators, Wilson-line vertices and propagators (Q7, Q-G8, B22 (a)).
+Numerators are in `d = 4 − 2ε` (Q-M3, Q-G6 (a), Q-G7 (a)) via the chain layer [GE.E24e]. B19 (A)
+enters through `blobMap` in `T.amp` [GE.E11]. LSZ (Q-G1): `√R = 1`, and on-shell insertions are
+amputated [GE.E27b].
+**UV subtractions.** The `uvSub` entries [GE.11f] are integrand-level subtractions of the
+four-dimensional `disIntegrand` only ([GE.14]); `termEvalD` ignores them and gives the bare
+dim-reg value. So `disGraphValue` (G.34) is the bare graph, the MS-bar counterterms coming from
+the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), project lead
+2026-12-04), not the subtraction.
+**PDF-counterterm terms** (B28 option (a), decisions Q1–Q3 of the project lead, 2026-12-05):
+a term with `pdfCt = ⟨A, b, Z⟩` has the value [GE.E33o] `∫ dξ (Z(ε) ⊗ f⁰_b)(ξ) Ĥ_t(ξ, ε)`, with
+`f⁰_b` the [G.36] value of the tree PDF graph `pdfTree b` and `Ĥ_t` the hard part alone at
+`k̂ = (ξP⁺, 0, 0_T)` with the quark pair projection, its cut `δ⁺` solved in `ξ`; the rest of the
+term is not read ([GE.15f]). Other terms take [GE.15d].
+**Value `0`, i.e. not yet included (hence still TODO-def):**
+* counterterm graphs (`kin.ct` vertices);
+* PDF-counterterm terms outside the scope of [GE.E33o] (gluon attachments, hard parts with loops);
+* gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E32];
+* terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
+* terms whose cut lines cannot be solved (singular cut matrix, [GE.E14h]), and `hardPlus` terms
+  outside the scope of [GE.E14m].
+(Old: terms with a cut line that is not a loop coordinate gave `0`; B25 removes that.)
+**Cut step (B25, B24 (a)).** The cut `δ⁺` are solved jointly for the minus components of the solve
+loops [GE.E14g] with the Jacobian [GE.E14a]. A term with `hardPlus` evaluates its hard factors at
+the on-shell `k̂⁺` and the blob at `(k̂⁺, k⁻_exact, k_T)`, with the Jacobian factor of [GE.E14m]: the
+same pointwise form as in [GE.14] (region-terms agent's question 2 on #22). -/
+noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
+  if t.pdfCt.isSome then (if hasCt (Γ := Γ) then 0 else pdfCtValueD D t ε)
+  else termEvalDBare D t ε
+
+
+/-- **[GE.16] Four-dimensional evaluation** of a graph expression: the linear extension of
+[GE.14] (interface N2). -/
+noncomputable def eval {Γ : CutGraph nf} : GraphExpr Γ →ₗ[ℂ] Integrand Γ :=
+  Finsupp.linearCombination ℂ termEval
+
+/-- **[GE.17] Dim-reg evaluation** of a graph expression with the functional `D`: the linear
+extension of [GE.15] (interface N2). -/
+noncomputable def evalD {Γ : CutGraph nf} (D : DimReg) : GraphExpr Γ →ₗ[ℂ] (ℂ → ℂ) :=
+  Finsupp.linearCombination ℂ (termEvalD D)
+
+/-- **[GE.17a]** `eval` of a single term. -/
+theorem eval_single {Γ : CutGraph nf} (t : Term Γ) (c : ℂ) :
+    eval (Finsupp.single t c) = c • termEval t := by
+  simp [eval]
+
+/-- **[GE.17b]** `evalD` of a single term. -/
+theorem evalD_single {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (c : ℂ) :
+    evalD D (Finsupp.single t c) = c • termEvalD D t := by
+  simp [evalD]
+
+
+/-! ### B28: the PDF-counterterm branch reads only the hard data -/
+
+/-- **[GE.15e]** On a term without a PDF-counterterm replacement, [GE.15] is [GE.15d]. -/
+theorem termEvalD_of_pdfCt_none {Γ : CutGraph nf} (D : DimReg) (t : Term Γ)
+    (h : t.pdfCt = none) : termEvalD D t = termEvalDBare D t := by
+  funext ε
+  simp [termEvalD, h]
+
+/-- **[GE.15f] The PDF-counterterm branch reads only the hard data** (B28, for the region-terms
+agent's [P4.d1.2]): two PDF-counterterm terms with the same `pdfCt` and the same hard data
+[GE.E33m] have the same
+value. -/
+theorem termEvalD_congr_hardTerm {Γ : CutGraph nf} (D : DimReg) {t t' : Term Γ}
+    (hs : t.pdfCt.isSome) (hp : t'.pdfCt = t.pdfCt) (hμ : t'.kin = t.kin)
+    (hh : ∀ p, t.pdfCt = some p → hardTerm t' p.A = hardTerm t p.A) :
+    termEvalD D t' = termEvalD D t := by
+  funext ε
+  unfold termEvalD
+  rw [hp]
+  cases hq : t.pdfCt with
+  | none =>
+    simp [hq] at hs
+  | some p =>
+    simp only [Option.isSome_some, ite_true]
+    congr 1
+    unfold pdfCtValueD
+    rw [hp, hq, hμ]
+    simp only
+    rw [hh p hq]
+
+/-- **[GE.15g] Equal hard data** [GE.E33m]: terms with the same kinematic data and routing, and on
+the lines of `H = Aᶜ` the same plus parts of the propagator substitutions, the same Dirac
+insertions and the same gluon numerators. -/
+theorem hardTerm_eq {Γ : CutGraph nf} {t t' : Term Γ} (A : Finset (Fin Γ.g.nV))
+    (hk : t'.kin = t.kin) (hr : t'.route = t.route)
+    (hl : ∀ h, hardLine A h → (t'.lsub h).plusPart = (t.lsub h).plusPart)
+    (hi : ∀ h, hardLine A h → t'.ins h = t.ins h)
+    (hg : ∀ h, hardLine A h → t'.gnum h = t.gnum h) :
+    hardTerm t' A = hardTerm t A := by
+  unfold hardTerm
+  rw [hk, hr]
+  congr 1
+  · funext h; split_ifs with hh
+    · exact hl h hh
+    · rfl
+  · funext h; split_ifs with hh
+    · exact hi h hh
+    · rfl
+  · funext h; split_ifs with hh
+    · exact hg h hh
+    · rfl
+
+/-- **[GE.15h] The T_H invariance of a PDF-counterterm term, in the form [P4.d1.2] needs**
+(B28): for a PDF-counterterm term `t`, a term `t'` obtained from `t` by changes that keep
+`pdfCt`, the kinematic data, the routing,
+and, on the lines of `H`, the Dirac insertions, the gluon numerators and the plus parts of the
+propagator substitutions, has the same value. The maximal approximator `T_H` with `A(H) ⊆ A`
+([RG.11.d8]) is such a change: it keeps `kin`, `route`, `ins` and `pdfCt`; it changes `gnum` only at
+the hard ends of the lines at `A(H)`, which are not lines of `H`; it composes the substitutions of
+the lines of `H` with the hard-part substitution [RG.11.d4], whose plus part is the identity, so
+their plus parts are unchanged; and `vsub` and `pairProj` are not read. -/
+theorem termEvalD_eq_of_hard {Γ : CutGraph nf} (D : DimReg) {t t' : Term Γ}
+    (hs : t.pdfCt.isSome) (hp : t'.pdfCt = t.pdfCt) (hk : t'.kin = t.kin) (hr : t'.route = t.route)
+    (hl : ∀ p, t.pdfCt = some p → ∀ h, hardLine p.A h →
+      (t'.lsub h).plusPart = (t.lsub h).plusPart)
+    (hi : ∀ p, t.pdfCt = some p → ∀ h, hardLine p.A h → t'.ins h = t.ins h)
+    (hg : ∀ p, t.pdfCt = some p → ∀ h, hardLine p.A h → t'.gnum h = t.gnum h) :
+    termEvalD D t' = termEvalD D t :=
+  termEvalD_congr_hardTerm D hs hp hk fun p hq =>
+    hardTerm_eq p.A hk hr (hl p hq) (hi p hq) (hg p hq)
+
+/-- **[GE.15i]** The plus part of a diagonal substitution whose diagonal entries have plus
+component `1` (e.g. the collinear projection `(1, 0, 0)` [GE.9b], or `(1, 1, 1)`) is that of the
+identity. -/
+theorem MomSub.plusPart_eq_id {Γ : CutGraph nf} (σ : MomSub Γ)
+    (h : ∀ j k, (σ j k).plus = if j = k then 1 else 0) :
+    σ.plusPart = (MomSub.id Γ).plusPart := by
+  funext j k
+  simp only [MomSub.plusPart, h, MomSub.id]
+  split_ifs <;> rfl
+
+
+/-- **[GE.E33q] The plus part of a substitution acts as the substitution on collinear loop
+momenta** (minus and transverse components `0`, as at [GE.E33f]). -/
+theorem MomSub.plusPart_apply {Γ : CutGraph nf} (σ : MomSub Γ) (L : FullLoop Γ)
+    (hL : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0) :
+    σ.plusPart.apply L = σ.apply L := by
+  funext j
+  simp [MomSub.apply, MomSub.plusPart, CompScale.apply, hL]
+
+/-- **[GE.E33s]** The loop momenta [GE.E33f] are collinear. -/
+theorem hatLoops_collinear {Γ : CutGraph nf} (t : Term Γ) (hL : Fin Γ.g.nH) (j : Fin Γ.g.loops)
+    (ξ : ℝ) (i : Fin Γ.g.loops) :
+    (hatLoops t hL j ξ i).minus = 0 ∧ (hatLoops t hL j ξ i).perp = 0 := by
+  unfold hatLoops
+  split_ifs <;> exact ⟨rfl, rfl⟩
+
+/-- **[GE.E33p] The parton enters `H` at `k̂ = (ξP⁺, 0, 0_T)`:** at the loop momenta [GE.E33f], an
+attachment `hL` that carries no `q`, with `j` its inflow loop [GE.E33e], carries `(ξP⁺, 0, 0_T)` out
+of `A`. -/
+theorem lineMomentum_hatLoops {Γ : CutGraph nf} (t : Term Γ) (hL : Fin Γ.g.nH)
+    (j : Fin Γ.g.loops) (hj : inflowLoop t hL = some j) (hq : t.route.qCoeff hL = 0) (ξ : ℝ) :
+    lineMomentum t.route t.kin.q hL (hatLoops t hL j ξ) = ⟨ξ * t.kin.T.Pplus, 0, 0⟩ := by
+  have hc : t.route.loopCoeff hL j ≠ 0 := by
+    have := List.find?_some hj
+    simpa using this
+  have hc' : (t.route.loopCoeff hL j : ℝ) ≠ 0 := by exact_mod_cast hc
+  simp only [lineMomentum, zlin, lcAdd, lcZsmul, hq, hatLoops]
+  simp [apply_ite LC.plus, apply_ite LC.minus, apply_ite LC.perp, mul_ite, Finset.sum_ite_eq']
+  field_simp
 
 end GE
 

@@ -823,7 +823,7 @@ orientation. *Done on #24 (graph-values agent):*
 
 ## B26 — the main theorems were false for `i = F2`: missing factor `x` — DECIDED 2026-12-04: option (b), done (archived: NOTES/archive/blockers-decided.md)
 
-## B28 — the `pdfCt` branch of `termEvalD` (GE.15) needs a hard-part-only evaluation and its normalization — OPEN (graph-values agent, 2026-12-05, #34)
+## B28 — the `pdfCt` branch of `termEvalD` (GE.15) needs a hard-part-only evaluation and its normalization — DECIDED 2026-12-05: option (a); Q1–Q3 below; branch done (graph-values agent, `agent-g-b28`)
 
 *Affects:* [GE.15] (`termEvalD`, still `0` on `pdfCt` terms, TODO-def), [GE.11c] `PdfCt`, and the
 region-terms agent's [P4.d1.2] `sum_regionPdfCt_eq_zero` on #11, which needs
@@ -883,6 +883,22 @@ is `t` (the *unapproximated* graph term, `pairProj = []`, identity substitutions
   "`A⁰_b`" literally and is what G would implement.
 - Q3: should the `pdfCt` hard cut use the B24 (a) `ξ`-solve (`hardPlus`)? It must, for
   `T_H`-invariance, if `T_H` itself uses it.
+
+*Decisions (project lead, 2026-12-05, #34 comments):* option (a). Q1: `P⁺` and `1/ξ` go in the
+hard part `Ĥ_t`; `f⁰_b` is the bare tree PDF value. Q2: `f⁰_b` is the [G.36] value of the tree PDF
+graph `pdfTree b` (moved into the library, with the gluon version), and a proved lemma ties it to
+Collins's operator definition (6.31)/(6.33) at lowest order. Q3: the `pdfCt` hard cut uses the
+B24 (a) on-shell `ξ`-solve.
+
+*Done (graph-values agent, `agent-g-b28`):* [GE.E33]–[GE.E33s] (hard part), [GE.15d] (the old body,
+`termEvalDBare`), [GE.15] with the branch [GE.E33o], [GE.15e]–[GE.15i]. The branch reads the term only
+through its hard data [GE.E33m] (kinematic data, routing, and on the lines of `H` the plus parts of
+the propagator substitutions, `ins`, `gnum`), so `evalD (T_H (K_c t)) = evalD (K_c t)` follows from
+[GE.15h] once `T_H` is shown to keep these (it does: see the [GE.15h] docstring). Scope: tree hard part
+with quark attachments, which is every `pdfCt` term with a nonzero kernel at `gPower ≤ 2`.
+Labelling factor: `f⁰_b` carries `pdfTree b`'s own `1/(3!·6!)` (Q-D2) and `Ĥ_t` carries `Γ`'s, so the
+counterterm term is `1/(3!·6!)` times the physical one; harmless for [P4.d1.2] (per-graph
+cancellation), open question for the lead.
 
 ## B27 — the planned vertex agreement lemma is vacuous against `termEvalD` on main: at on-shell collinear blob kinematics the cut line has `K⁺ = 0` (partonic-values agent, 2026-12-05) — OPEN, graph-values agent (B24 (a))
 

@@ -81,4 +81,15 @@ noncomputable def pdfGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms
     (T : TargetSubgraph th.nf) (a : Parton th.nf) (Γ : CutGraph th.nf) (ξ μ : ℝ) (ε : ℂ) : ℂ :=
   GE.evalD D (GE.pdfExpr th ct T a Γ ξ μ) ε
 
+/-- **[GE.E33r] The tree PDF of the PDF-counterterm branch is the [G.36] value of `pdfTree b`**
+(B28 Q2, project lead 2026-12-05). -/
+theorem GE.treePdfD_eq_pdfGraphValue {nf : ℕ} (D : DimReg) (k : GE.Kin nf) (b : Parton nf)
+    (ε : ℂ) (ξ : ℝ) :
+    GE.treePdfD D k b ε ξ =
+      pdfGraphValue ⟨nf, k.charge, k.gaugeParam⟩ D k.ct k.T b (GE.pdfTree b) ξ k.μ ε := by
+  unfold GE.treePdfD pdfGraphValue GE.pdfExpr
+  split
+  · simp [GE.evalD, GE.termEvalD_of_pdfCt_none, GE.Term.base]
+  · simp
+
 end DISFact
