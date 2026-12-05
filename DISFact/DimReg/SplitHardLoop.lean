@@ -666,4 +666,115 @@ theorem integral_linProd_translated {r K : ℕ} (hr : 1 ≤ r) (e : Fin K → Eu
   · rw [natCast_re]; push_cast; linarith [(Nat.cast_nonneg S.card : (0 : ℝ) ≤ S.card)]
   · rw [natCast_re]; push_cast; linarith
 
+/-! ### Feynman parameters for translated propagators -/
+
+/-- **[P0.H.d6] Feynman shift** `P(x) = Σ xᵢ pᵢ`. -/
+noncomputable def feynP {r n : ℕ} (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (x : Fin (n + 1) → ℝ) : EuclideanSpace ℝ (Fin r) :=
+  ∑ i, x i • p i
+
+/-- **[P0.H.d7] Feynman mass of the translated product**
+`M(x) = Σ xᵢ μᵢ + Σ xᵢ ‖pᵢ‖² − ‖P(x)‖²`. -/
+noncomputable def feynM {r n : ℕ} (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (μ : Fin (n + 1) → ℂ) (x : Fin (n + 1) → ℝ) : ℂ :=
+  feynMassC μ x + ((∑ i, x i * ‖p i‖ ^ 2 - ‖feynP p x‖ ^ 2 : ℝ) : ℂ)
+
+/-- **[P0.H7a]** `Σ xᵢ ‖v + pᵢ‖² = ‖v + P(x)‖² + (Σ xᵢ ‖pᵢ‖² − ‖P(x)‖²)` when `Σ xᵢ = 1`. -/
+theorem sum_mul_norm_add_sq {r n : ℕ} (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (v : EuclideanSpace ℝ (Fin r)) {x : Fin (n + 1) → ℝ} (hx : ∑ i, x i = 1) :
+    ∑ i, x i * ‖v + p i‖ ^ 2 =
+      ‖v + feynP p x‖ ^ 2 + (∑ i, x i * ‖p i‖ ^ 2 - ‖feynP p x‖ ^ 2) := by
+  have h3 : inner ℝ v (feynP p x) = ∑ i, x i * inner ℝ v (p i) := by
+    simp only [feynP, inner_sum, inner_smul_right]
+  calc ∑ i, x i * ‖v + p i‖ ^ 2
+      = ∑ i, (x i * ‖v‖ ^ 2 + 2 * (x i * inner ℝ v (p i)) + x i * ‖p i‖ ^ 2) :=
+        Finset.sum_congr rfl fun i _ => by rw [norm_add_sq_real]; ring
+    _ = (∑ i, x i) * ‖v‖ ^ 2 + 2 * ∑ i, x i * inner ℝ v (p i) + ∑ i, x i * ‖p i‖ ^ 2 := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum]
+    _ = _ := by rw [hx, ← h3, norm_add_sq_real]; ring
+
+/-- **[P0.H7b] The Feynman mass at `v`** is `‖v + P(x)‖² + M(x)` on the simplex. -/
+theorem feynMassC_massAt {r n : ℕ} (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (μ : Fin (n + 1) → ℂ) (v : EuclideanSpace ℝ (Fin r)) {x : Fin (n + 1) → ℝ}
+    (hx : ∑ i, x i = 1) :
+    feynMassC (massAt p μ v) x = ((‖v + feynP p x‖ ^ 2 : ℝ) : ℂ) + feynM p μ x := by
+  have e1 : feynMassC (massAt p μ v) x =
+      ((∑ i, x i * ‖v + p i‖ ^ 2 : ℝ) : ℂ) + feynMassC μ x := by
+    simp only [feynMassC, massAt, mul_add, Finset.sum_add_distrib]
+    push_cast; ring
+  rw [e1, sum_mul_norm_add_sq p v hx, feynM]
+  push_cast; ring
+
+/-- **[P0.H7c]** `M(x)` is the Feynman mass at `v = −P(x)`. -/
+theorem feynM_eq {r n : ℕ} (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    {x : Fin (n + 1) → ℝ} (hx : ∑ i, x i = 1) :
+    feynM p μ x = feynMassC (massAt p μ (-feynP p x)) x := by
+  rw [feynMassC_massAt p μ _ hx]; simp
+
+/-- **[P0.H7d]** `‖P(x)‖ ≤ Σ ‖pᵢ‖` on the simplex. -/
+theorem norm_feynP_le {r n : ℕ} (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    {x : Fin (n + 1) → ℝ} (hx : (∀ i, 0 < x i) ∧ ∑ i, x i = 1) :
+    ‖feynP p x‖ ≤ ∑ i, ‖p i‖ := by
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  rw [norm_smul, Real.norm_of_nonneg (hx.1 i).le]
+  have : x i ≤ 1 := hx.2 ▸ Finset.single_le_sum (fun j _ => (hx.1 j).le) (Finset.mem_univ i)
+  nlinarith [norm_nonneg (p i)]
+
+/-- **[P0.H7e] The Feynman mass `M(x)` on the simplex:** it lies in `lowerSlit`, satisfies the
+rotation bound `Re(ω M(x)) ≥ m`, and `‖M(x)‖ ∈ [m/‖ω‖, Σ ((Σ‖pⱼ‖ + ‖pᵢ‖)² + ‖μᵢ‖)]`. -/
+theorem feynM_bounds {r n : ℕ} (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    {μ : Fin (n + 1) → ℂ} (hμ : ∀ i, μ i ∈ lowerSlit) {ω : ℂ} (hωr : ω.re = 1) {m : ℝ}
+    (hmμ : ∀ i, m ≤ (ω * μ i).re) {x : Fin (n + 1) → ℝ} (hx : (∀ i, 0 < x i) ∧ ∑ i, x i = 1) :
+    feynM p μ x ∈ lowerSlit ∧ m ≤ (ω * feynM p μ x).re ∧
+      ‖feynM p μ x‖ ∈ Icc (m / ‖ω‖) (∑ i, (((∑ j, ‖p j‖) + ‖p i‖) ^ 2 + ‖μ i‖)) := by
+  rw [feynM_eq p μ hx.2]
+  have hP : ‖-feynP p x‖ ≤ |∑ j, ‖p j‖| := by
+    rw [norm_neg]; exact (norm_feynP_le p hx).trans (le_abs_self _)
+  have h := norm_feynMassC_mem_Icc hωr (le_re_mul_massAt hωr hmμ p (-feynP p x)) hx
+  refine ⟨sum_mem_lowerSlit (massAt_mem_lowerSlit p hμ _) hx.1,
+    le_re_mul_feynMassC (le_re_mul_massAt hωr hmμ p _) hx, h.1, h.2.trans ?_⟩
+  refine Finset.sum_le_sum fun i _ => (norm_massAt_le p μ hP i).trans ?_
+  rw [abs_of_nonneg (Finset.sum_nonneg fun j _ => norm_nonneg _)]
+
+/-! ### Simplex integrals with a bounded weight -/
+
+/-- **[P0.H8a]** A bounded weight times a power of a mass in an annulus is integrable against the
+Feynman weight. -/
+theorem integrable_simplexPow {n : ℕ} {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re)
+    {φ M : (Fin (n + 1) → ℝ) → ℂ} (hφm : Measurable φ) (hMm : Measurable M) {Cφ lo hi : ℝ}
+    (hlo : 0 < lo) (hφ : ∀ᵐ x ∂simplexMeasure n, ‖φ x‖ ≤ Cφ)
+    (hM : ∀ᵐ x ∂simplexMeasure n, M x ≠ 0 ∧ ‖M x‖ ∈ Icc lo hi) (w : ℂ) :
+    Integrable (fun x => feynWeight b x * (φ x * M x ^ w)) (simplexMeasure n) := by
+  refine ((integrable_feynWeight hb).norm.mul_const (Cφ * cpowBound lo hi w)).mono'
+    ?_ ?_
+  · refine Measurable.aestronglyMeasurable ?_
+    unfold feynWeight
+    fun_prop
+  · filter_upwards [hM, hφ] with x hx hφx
+    rw [norm_mul, norm_mul]
+    refine mul_le_mul_of_nonneg_left (mul_le_mul hφx (norm_cpow_le_cpowBound hlo hx.2
+      (by simp)) (norm_nonneg _) ((norm_nonneg _).trans hφx)) (norm_nonneg _)
+
+/-- **[P0.H8] Entire simplex integrals.** `w ↦ ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} φ(x) M(x)^w` is entire when `φ`
+is bounded and `M(x)` stays nonzero in a fixed annulus. -/
+theorem differentiable_simplexPow {n : ℕ} {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re)
+    {φ M : (Fin (n + 1) → ℝ) → ℂ} (hφm : Measurable φ) (hMm : Measurable M) {Cφ lo hi : ℝ}
+    (hlo : 0 < lo) (hφ : ∀ᵐ x ∂simplexMeasure n, ‖φ x‖ ≤ Cφ)
+    (hM : ∀ᵐ x ∂simplexMeasure n, M x ≠ 0 ∧ ‖M x‖ ∈ Icc lo hi) :
+    Differentiable ℂ fun w : ℂ => ∫ x, feynWeight b x * (φ x * M x ^ w) ∂simplexMeasure n := by
+  intro w₀
+  refine differentiableAt_integral_of_holo one_pos
+    (bound := fun x => ‖feynWeight b x‖ * (Cφ * cpowBound lo hi w₀))
+    ((integrable_feynWeight hb).norm.mul_const _)
+    (fun w _ => (integrable_simplexPow hb hφm hMm hlo hφ hM w).aestronglyMeasurable) ?_ ?_
+  · filter_upwards [hM] with x hx
+    intro w _
+    exact (((differentiableAt_id.const_cpow (Or.inl hx.1)).const_mul (φ x)).const_mul
+      (feynWeight b x)).differentiableWithinAt
+  · filter_upwards [hM, hφ] with x hx hφx w hw
+    rw [Metric.mem_ball, dist_eq_norm] at hw
+    rw [norm_mul, norm_mul]
+    exact mul_le_mul_of_nonneg_left (mul_le_mul hφx (norm_cpow_le_cpowBound hlo hx.2 hw)
+      (norm_nonneg _) ((norm_nonneg _).trans hφx)) (norm_nonneg _)
+
 end DISFact.DR
