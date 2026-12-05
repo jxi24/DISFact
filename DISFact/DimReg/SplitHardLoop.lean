@@ -1000,4 +1000,68 @@ theorem hardLoop_full {r n K : ℕ} (hr : 1 ≤ r) (a : ℂ)
     obtain ⟨hφm, hMm, Cφ, lo, hi, hlo, hφ, hM⟩ := hardLoop_simplex_hyps p hμ e S
     exact (integrable_simplexPow hb hφm hMm hlo hφ hM _).const_mul _
 
+/-! ### The hard loop at `r ≥ 1`: stable radius and value -/
+
+/-- **[P0.H] The general hard loop at `r ≥ 1`.** For complex masses `μᵢ ∈ lowerSlit`
+(`complexMassDomain ∖ {0}`), `Re bᵢ > 0`, translations `pᵢ ∈ ℝʳ`, a numerator power `ρ^a` and a
+product of `K` linear forms `∏ₗ ⟨eₗ, v⟩`, the integrand
+`∏ₗ ⟨eₗ, v⟩ · ρ^a ∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` has stable radius 1, and off a discrete set of
+`s` its regulated value is
+
+`π^{(s−r)/2} Γ((s−r+a)/2)/Γ((s−r)/2) · Γ(c)/∏Γ(bᵢ)
+  · Σ_{S ⊆ {1..K}} σ_S Γ((r+|S|)/2) Γ(c − (r+|S|)/2)/(2Γ(c))
+      · ∫_{Δ_n} ∏ xᵢ^{bᵢ−1} ∏_{l ∉ S} (−⟨eₗ, P(x)⟩) M(x)^{(r+|S|)/2 − c}`
+
+with `c = Σb − (s−r+a)/2`, `P(x) = Σ xᵢ pᵢ`, `M(x) = Σ xᵢ μᵢ + Σ xᵢ ‖pᵢ‖² − ‖P(x)‖²` and the sphere
+moments `σ_S = ∫_{S^{r−1}} ∏_{l ∈ S} ⟨eₗ, ω⟩ dσ`. -/
+theorem splitDR_hardLoop {r n K : ℕ} (hr : 1 ≤ r) (a : ℂ)
+    (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) {μ : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, μ i ∈ lowerSlit) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re)
+    (e : Fin K → EuclideanSpace ℝ (Fin r)) :
+    StableRadius r (hardLoopIntegrand a p μ b e) 1 ∧
+      splitDR r (hardLoopIntegrand a p μ b e) =ᶠ[codiscrete ℂ]
+        fun s => hardLoopPrefactor r a b s * hardLoopFull a p μ b e s := by
+  refine splitDR_of_ball_full (meromorphicOn_hardLoopPrefactor r a b)
+    (g := fun s v => linProd e v * feynMassIntegralC (s - r + a) (massAt p μ v) b)
+    (meromorphicOn_hardLoopFull a p hμ hb e) (2 * (∑ i, b i).re - a.re - K) ?_
+    (fun R _ => (hardLoop_ball (continuous_linProd e) a p hμ hb R).2)
+    (fun R _ s => (hardLoop_ball (continuous_linProd e) a p hμ hb R).1 s) ?_
+  · filter_upwards [eventually_sub_not_mem_propagatorPoles a (∑ i, b i) r] with s hs v
+    exact transverseDR_hardLoop a p hμ hb e hs v
+  · have hmem : leftHalf (2 * (∑ i, b i).re - a.re - K) ∈
+        codiscreteWithin (leftHalf (2 * (∑ i, b i).re - a.re - K)) := by simp
+    filter_upwards [hmem] with s hs
+    exact hardLoop_full hr a p hμ hb e hs
+
+/-- **[P0.Ha] The hard-loop integrand is good** ([P0.S12a]): it has a stable radius and every
+transverse profile is radially admissible. So sums of these generators (every polynomial numerator
+in `v`, and `w₀ + l_ε² w₁` via `a = 0, 2`) are good, with linear values ([P0.S12c]). -/
+theorem splitGood_hardLoop {r n K : ℕ} (hr : 1 ≤ r) (a : ℂ)
+    (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) {μ : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, μ i ∈ lowerSlit) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re)
+    (e : Fin K → EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (hardLoopIntegrand a p μ b e) := by
+  refine ⟨⟨1, (splitDR_hardLoop hr a p hμ hb e).1⟩, fun v => ?_⟩
+  obtain ⟨A⟩ := nonempty_radialAdmissible_radialProductC a (massAt_mem_lowerSlit p hμ v) b
+  obtain ⟨Z⟩ := nonempty_radialAdmissible_zero
+  exact ⟨(Z.addSmul A (linProd e v)).congr fun ρ _ => by
+    change 0 + linProd e v * radialProductC a (massAt p μ v) b ρ = _
+    simp [hardLoopIntegrand]⟩
+
+/-- **[P0.Hb] The hard-loop integrand in propagator form:** `hardLoopIntegrand` is
+`∏ₗ ⟨eₗ, v⟩ ρ^a` times `propagatorProductC r [(pᵢ, μᵢ, bᵢ)]` ([P0.E1.d3]), since
+`ρ² + μᵢ(v) = (‖v + pᵢ‖² + ρ²) + μᵢ`. -/
+theorem hardLoopIntegrand_eq {r n K : ℕ} (a : ℂ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (μ b : Fin (n + 1) → ℂ) (e : Fin K → EuclideanSpace ℝ (Fin r)) :
+    hardLoopIntegrand a p μ b e = fun v (ρ : ℝ) => linProd e v * (ρ : ℂ) ^ a *
+      propagatorProductC r (List.ofFn fun i => (p i, μ i, b i)) v ρ := by
+  funext v ρ
+  simp only [hardLoopIntegrand, radialProductC, propagatorProductC, propagatorIntegrandC,
+    massAt, List.map_ofFn, List.prod_ofFn, Function.comp_def]
+  rw [mul_assoc]
+  congr 2
+  refine Finset.prod_congr rfl fun i _ => ?_
+  push_cast
+  ring_nf
+
 end DISFact.DR
