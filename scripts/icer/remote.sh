@@ -5,6 +5,13 @@
 #   scripts/icer/remote.sh build                 # lake build on a compute node (sbatch --wait)
 #   scripts/icer/remote.sh env lean F.lean       # any lake command, e.g. the axiom check
 #   scripts/icer/remote.sh build DISFact.Main    # a single target
+#   PULL=1 scripts/icer/remote.sh build         # after a successful build, copy the compiled files back
+#   scripts/icer/remote.sh pull-build            # only copy the compiled files back (no sync, no job)
+#
+# Pulling copies <checkout on scratch>/.lake/build/ into the worktree's .lake/build/ (rsync, file
+# transfer only; .lake/packages is never touched), so the lean-lsp tools on this worktree find the
+# compiled DISFact modules instead of recompiling them. The oleans match the local Mathlib as long
+# as both come from the same `lake exe cache get` (same lean-toolchain and Mathlib revision).
 #
 # Each call syncs the current worktree (no .git, .lake or refs/) to
 # /mnt/scratch/$USER/disfact/checkouts/<worktree>-<branch>/ via hpcc-rsync, runs there through
@@ -20,6 +27,16 @@ NAME="$(basename "$REPO")-$BRANCH"
 RUSER=$(ssh hpcc-rsync 'echo $USER')
 ROOT=/mnt/scratch/$RUSER/disfact
 DEST=$ROOT/checkouts/$NAME
+
+pull_build() {
+  mkdir -p "$REPO/.lake/build"
+  rsync -az --delete "hpcc-rsync:$DEST/.lake/build/" "$REPO/.lake/build/"
+  echo "pulled $DEST/.lake/build/ into $REPO/.lake/build/"
+}
+if [ "${1:-}" = pull-build ]; then
+  pull_build
+  exit 0
+fi
 
 ssh hpcc-rsync "mkdir -p $ROOT/icer $ROOT/logs $ROOT/packages $DEST"
 rsync -az --delete "$HERE"/ "hpcc-rsync:$ROOT/icer/"
@@ -53,4 +70,5 @@ c > 0 && !/^(warning|info|error):/ && !/^[^ ]+:[0-9]+:[0-9]+: (warning|error|inf
 END { printf "%d warning lines, %d sorry lines\n", w, s; if (last != "") print last }
 AWK
 fi
+if [ "$RC" = 0 ] && [ -n "${PULL:-}" ]; then pull_build; fi
 exit $RC
