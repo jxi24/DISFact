@@ -1367,6 +1367,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.8 | `DISFact.approxTerm_hardPlus` | `DISFact/Regions/Approximator.lean` | theorem | proved | Approximated terms carry the on-shell hard kinematics |
 | RG.11.5 | `DISFact.momProj_vsub_of_mem` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.6 | `DISFact.hardSub_apply` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.7' | `DISFact.vertexMom_momProj_attach_of_qAvoids` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator projects every inflow exactly, given `QAvoids A` |
 | RG.11.7 | `DISFact.vertexMom_momProj_attach` | `DISFact/Regions/Approximator.lean` | theorem | proved | The approximator projects every inflow exactly |
 | RG.12.d1 | `DISFact.lineLF` | `DISFact/Regions/Approximator.lean` | def | def | Light-front momentum of a line |
 | RG.12.d2 | `DISFact.scaleLines` | `DISFact/Regions/Approximator.lean` | def | def | Lines measured by the region scale |

@@ -227,12 +227,12 @@ theorem hardSub_apply {Γ : CutGraph nf} (ρ : GE.MomentumRouting Γ) (A : Finse
     LC.collinearProj, apply_ite GE.CompScale.plus, apply_ite GE.CompScale.minus,
     apply_ite GE.CompScale.perp, ite_mul, ite_smul, Finset.sum_ite_eq]
 
-/-- **[RG.11.7] The approximator projects every inflow exactly** (Q-I6): if the routing carries no
-`q` on the half-edges at vertices of `A` (`QAvoids A`, [GE.6]), then for an `A`–`H` attachment `h`
+/-- **[RG.11.7'] The approximator projects every inflow exactly, given `QAvoids A`** (Q-I6): if
+the routing carries no `q` on the half-edges at vertices of `A` (`QAvoids A`, [GE.6]), then for an `A`–`H` attachment `h`
 whose `H` vertex has the identity substitution, the momentum seen by that vertex factor after the
 momentum projection is the collinear projection `(k⁺, 0, 0_T)` [F1.14] of the exact one. -/
-theorem vertexMom_momProj_attach {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ)
-    (hq : t.route.QAvoids A) {h : Fin Γ.g.nH} (hh : h ∈ hardAttach Γ A)
+theorem vertexMom_momProj_attach_of_qAvoids {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+    (t : GE.Term Γ) (hq : t.route.QAvoids A) {h : Fin Γ.g.nH} (hh : h ∈ hardAttach Γ A)
     (hid : t.vsub (Γ.g.vtx h) = GE.MomSub.id Γ) (ℓ : GE.FullLoop Γ) :
     (momProj A t).vertexMom h ℓ = LC.collinearProj (t.vertexMom h ℓ) := by
   have hmem := (Finset.mem_filter.mp hh).2
@@ -266,6 +266,19 @@ theorem vertexMom_momProj_attach {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (
     Int.cast_zero, zero_mul, zero_smul, add_zero]
   rw [hzero, hzeroT]
 
+
+/-- **[RG.11.7] The approximator projects every inflow exactly** (Q-I6): for a DIS cut graph with
+`gPower = k ≤ 2`, a region `R` and a term on the routing [GE.7], for an `A(R)`–`H` attachment `h`
+whose `H` vertex has the identity substitution, the momentum seen by that vertex factor after the
+momentum projection is the collinear projection `(k⁺, 0, 0_T)` [F1.14] of the exact one.
+Hypothesis `QAvoids (A R)` removed and discharged by [GE.7v] `routing_qAvoids` (#34; lead's note,
+2026-12-05); the general form is [RG.11.7']. -/
+theorem vertexMom_momProj_attach {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k)
+    (R : Region Γ) (t : GE.Term Γ) (hroute : t.route ∈ GE.routing Γ) {h : Fin Γ.g.nH}
+    (hh : h ∈ hardAttach Γ R.A) (hid : t.vsub (Γ.g.vtx h) = GE.MomSub.id Γ)
+    (ℓ : GE.FullLoop Γ) :
+    (momProj R.A t).vertexMom h ℓ = LC.collinearProj (t.vertexMom h ℓ) :=
+  vertexMom_momProj_attach_of_qAvoids R.A t (GE.routing_qAvoids hk hΓ t.route hroute R) hh hid ℓ
 /-- **[RG.12.d1] Light-front momentum of a line** of a cut graph with routing `ρ`, at light-front
 loop variables `ℓ`: `(k⁺, k_T)` of the line ([GE.8]; these do not depend on the minus components),
 with `k⁻` the on-shell value `k_T²/(2k⁺)` ([LF.7]). `q` is set to `0`: the lines used in [RG.12]
