@@ -73,7 +73,11 @@ structure IsDIS : Prop where
 /-- **[G.21] PDF cut graph for parton `a`:** well-formed, one target blob, one `pdfOp a` vertex
 on each side, no photon vertices ([G.9a]: no current and no current counterterm), admissible cut
 species, and the target blob is assigned the left side (`target_side`, decision Q-D1b,
-2026-12-02). -/
+2026-12-02). Orientation of the operators (decision B22 (a), project lead 2026-12-04,
+`op_orient`): the parton half-edge of the left operator has species `a.dual`, that of the right one
+`a`. For a quark the target's legs are then `[(.quark f, true), (.antiquark f, false)]` (Q-G29), for
+an antiquark `[(.antiquark f, true), (.quark f, false)]` (Q-G8). (Old: no orientation condition;
+with [G.16]'s single signature both operators emitted the parton.) -/
 structure IsPDF (a : Parton nf) : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
@@ -81,6 +85,8 @@ structure IsPDF (a : Parton nf) : Prop where
     Γ.side v = true ∧ Γ.side w = false ∧
     ∀ u b, Γ.g.kind u = .pdfOp b → u = v ∨ u = w
   no_current : ∀ v, (Γ.g.kind v).photonFlavor = none
+  op_orient : ∀ h, Γ.g.kind (Γ.g.vtx h) = .pdfOp a → Γ.g.field h ≠ .eikonal →
+    Γ.g.field h = (if Γ.side (Γ.g.vtx h) then a.toField.dual else a.toField)
   cut_ok : ∀ h, Γ.IsCut h → cutSpeciesOK true (Γ.g.field h)
   target_side : ∀ v, Γ.g.kind v = .target → Γ.side v = true
 

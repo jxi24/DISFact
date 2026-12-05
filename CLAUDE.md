@@ -37,6 +37,12 @@ Open physics/convention questions: `NOTES/questions.md`.
   worktree root. It syncs the worktree to scratch, runs lake through SLURM (8 cores, 16 GB, one
   of our jobs at a time) and returns the log and exit status. A full build takes about a minute
   plus queue wait. Use the local capped build only if ICER is unavailable.
+- Fast checks in a worktree: after an ICER build, `PULL=1 scripts/icer/remote.sh build` (or later
+  `scripts/icer/remote.sh pull-build`, file transfer only) copies the compiled DISFact files from
+  scratch into the worktree's `.lake/build/`. Then iterate with the lean-lsp tools on absolute
+  paths in that worktree; only the edited file and its dependents are rechecked. This does not
+  replace the full ICER build before every push. (If lean_diagnostic_messages reports failed
+  dependencies for main's files, the MCP server is still rooted at the main checkout, not the worktree.)
 - Be a good ICER user: don't change the resource request or run anything else on the cluster
   without asking, don't run compute on the dev nodes, and leave nothing behind on compute nodes
   (jobs use the per-job `$TMPDIR`). One-time setup: `scripts/icer/remote.sh setup` (needs the
@@ -67,3 +73,20 @@ GitHub pull requests on `jxi24/DISFact`:
   statement freeze is meaningful.
 - Axiom check: `lake env lean scripts/check_axioms.lean` (fails while any `sorry` remains).
 - Pinned toolchain: Lean / Mathlib `v4.36.0`.
+
+## Decisions agents take themselves (project lead, 2026-12-05)
+
+Agents stop for the lead only when a choice would change a statement or hypothesis (H1–H5, the
+main theorems, a blueprint lemma statement, an approved definition) or needs a physics convention
+not settled in `NOTES/questions.md`. Anything else (proof route, helper lemmas, file layout,
+naming, implementation choices inside a decided option) the agent decides: it takes the option it
+would recommend, records it in one line in the PR description ("Decided by agent: …"), and keeps
+going. While a question is open, it keeps working on whatever does not depend on the answer.
+
+## Working economically
+
+- Open items live in `NOTES/blockers.md` and `NOTES/questions.md`; settled ones are in
+  `NOTES/archive/`. Read only the entries a task names (`grep -n "^## B21"`, then `sed -n`), and
+  search `PROGRESS.md` with `grep` instead of reading it.
+- `scripts/icer/remote.sh` prints only errors and a summary; `FULL=1` gives the log tail.
+- Agents' reports and PR comments are short bullets; they do not restate the task.
