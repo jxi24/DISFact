@@ -16,8 +16,8 @@ Each question names the Lean declarations it affects. Nothing marked "pending" i
   `g^μ_μ = γ^μγ_μ = d`, `tr 1 = 4` for all d, cyclic trace, odd traces vanish, no γ₅ (unpolarized,
   photon exchange only). (`DiracTraceRules`)
 - **Q3 — Meaning of "order n". DECIDED (project lead, 2026-12-02).** Order n is the coefficient of
-  `a_s(μ_r)^n` with `a_s = α_s/(4π)`. Bare coupling `g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ)`
-  (Collins). Conversions: `docs/paper-notes/scheme-conversion.md`.
+  `a_s(μ_r)^n` with `a_s = α_s/(4π)`. Bare coupling `g₀ = μ^ε Z_g(a_s(μ), ε) g(μ)` (**amended 2026-12-03, B20 (a)**; was
+  `g₀ = μ^ε S_ε^{−1/2} Z_g g`, which with the `S_ε^j` × pole counterterms of Q8 counted `S_ε` twice). Conversions: `docs/paper-notes/scheme-conversion.md`.
 - **Q4 — Feynman-rule factors. DECIDED (project lead, 2026-12-02).** Source: the FeynRules SM
   model `~/.Wolfram/Applications/feynrules-new/Models/SM/SM.fr` (v1.4.7; identical to the copy in
   `feynrules-current`) and its UFO `SM_NLO/`, tree-level QCD + photon vertices only, all quark
@@ -520,3 +520,32 @@ agrees (paper decision D13).
     it to `FiniteFor` needs the KLN sum over cuts and the PDF operator results, and it must not
     quantify over every H3 target (B10).
   - For [P5.V], `FiniteFor T 2` is to be proved for the witness by direct one-loop calculation.
+
+## From Agent H, partonic one-loop values (2026-12-03)
+
+- **Q-H1 — Feynman rules of the counterterm vertices `ctQuark`, `ctCurrent`. DECIDED (project
+  lead, 2026-12-03): approved as proposed; G.34 uses the same rules.** Renormalized perturbation
+  theory with `ψ₀ = √Z₂ ψ`, `Z₂ = 1 + δ₂`, `δ₂ = Σ_j ct (ctQuark f j) a_s^j`
+  (Collins; Peskin–Schroeder §10.3): `ctQuark f j` is the vertex of `δ₂ ψ̄ i∂̸ ψ`, Feynman rule
+  `+i ct(ctQuark f j) p̸` (p along the fermion flow), so it adds `−ct · p̸` to `Σ` (with
+  `−iΣ` = 1PI); `ctCurrent f j` is the vertex of `δ₁^γ e Q_f ψ̄ γ^μ ψ A_μ`, Feynman rule
+  `+i e Q_f ct(ctCurrent f j) γ^μ` (same sign as the tree vertex, Q4). Neither carries a
+  `μ^{2ε}/S_ε` factor (they renormalize fields, not the coupling). With these, MS-bar finiteness
+  of [G.34a] gives `ct (ctQuark f 1) = −ξ C_F S_ε/ε` (Feynman gauge: `−C_F S_ε/ε`), the familiar
+  `Z₂ = 1 − a_s C_F ξ/ε`, and the Ward identity gives `ct (ctCurrent f 1) = ct (ctQuark f 1)`.
+  (`quarkSelfEnergy`, `disGraphValue`, `partonicDISValue`)
+- **Q-H2 — gauge dependence of [G.34a]. DECIDED (project lead, 2026-12-03): approved.** The
+  body evaluates the Feynman-gauge loop on the light front and multiplies it by `th.gaugeParam`.
+  This uses the exact `d`-dimensional identity `Σ_loop(ξ) = ξ Σ_loop(ξ = 1)` for the massless
+  one-loop self-energy (derivation in the [G.34a] docstring: the longitudinal gluon term reduces to
+  `−(1 − ξ)` times the Feynman-gauge term via a scaleless tadpole and
+  `∫ 1/(l⁴(p − l)²) = −(d − 3)/p² ∫ 1/(l²(p − l)²)`). A direct light-front evaluation of the
+  longitudinal term (double `l⁻` pole) is not written.
+- **Q-H3 (Agent H series Q-H1–Q-H3; unrelated to the H3 entries Q-H3-decay, -colour, -witness) — sign and normalization of `P⁽⁰⁾` in the check `Z⁽¹⁾ = P⁽⁰⁾/ε`. DECIDED (project lead,
+  2026-12-03): `Z⁽¹⁾_qq = −P⁽⁰⁾_qq/ε` (× `S_ε`, Q8), `P⁽⁰⁾_qq = 2C_F[(1+z²)/(1−z)]₊`, `a_s = α_s/4π`,
+  `d/d ln μ²` normalization, renormalized PDF = `Z ⊗ f_bare` (R.13).** With
+  `f_ren = Z ⊗ f_bare` (`pdfRenEps`) and scaleless bare partonic PDFs, the oracle
+  (`scripts/oracle/real_qg.py`) gives `Z⁽¹⁾_{qq} = −2C_F[(1+z²)/(1−z)]₊/ε` (times `S_ε` or not, B20).
+  Here `2C_F[(1+z²)/(1−z)]₊` is the standard `a_s`-normalized kernel for `d f/d ln μ² = a_s P ⊗ f`.
+  So the check reads `Z⁽¹⁾ = −P⁽⁰⁾/ε` in that normalization. Proposal: state the check with
+  `P⁽⁰⁾_{qq} := 2C_F[(1+z²)/(1−z)]₊` and the minus sign; confirm Collins's sign convention.

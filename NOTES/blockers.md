@@ -475,6 +475,57 @@ target-leg integral (G.34) is analytic for `Re ε < α`, which contains `ε = 0`
 `k → k̂` (change `k⁺` only, so that `K̂² = 0`) keeps momentum conservation and, for `x` in the
 interior, the margin of `InteriorConserving`.
 
+## B20 — Q3 and Q8 double-count `S_ε`: MS-bar counterterms of the form `S_ε` × pole give non-MS-bar finite parts (Agent H, 2026-12-03) — DECIDED 2026-12-03: option (a)
+
+*Found by Agent H while checking `C⁽¹⁾_{2,q}` against the textbook (oracle
+`scripts/oracle/real_qg.py`). Affects:* H2 `MSbarScheme.Valid` (`ct_msbar`, `Z_msbar`), Q3, Q8,
+[G.34a.4]/[G.34a.5] (the forced value of `ct (ctQuark f 1)`), the textbook checks of G.37/G.38,
+`docs/paper-notes/scheme-conversion.md` §1. No statement has been changed.
+
+**The issue.** Q3 puts `S_ε` into the bare coupling, `g₀² = μ^{2ε} S_ε^{−1} Z_α a_s(μ)`. Then every
+one-loop graph value carries `(4π)^ε/S_ε = Γ(1 − ε)`, and its poles come out as *pure* poles,
+`c/ε + finite` with no `ln 4π − γ_E` (e.g. [G.34a.3]: `A(ε)Γ(ε)` with `A(0) = −C_F`; [G.37.V7]).
+Q8 and H2 (`Valid.ct_msbar`, `Valid.Z_msbar`) then require every order-`j` counterterm and
+`Z^{(j)}` to be `S_ε^j` × pure pole, i.e. `c (1/ε + ln 4π − γ_E + O(ε))`. Finiteness still holds
+(the pole parts match), but the finite parts are shifted by `(ln 4π − γ_E)` × (pole coefficient):
+the scheme is MS-bar at a rescaled scale `μ² → μ² · 4π e^{−γ_E}`, not MS-bar. In the textbook
+convention one uses *either* `g₀ = μ^ε Z_g g` with counterterms `S_ε` × pole, *or*
+`g₀ = μ^ε S_ε^{−1/2} Z_g g` with pure-pole counterterms, not both. The claim in
+`scheme-conversion.md` §1 that the two forms are "equivalent" holds for the first pairing, not for
+the combination used here.
+
+**Evidence.**
+- [G.34a.5] (proved): under H2 and `se_finite`, `ct (ctQuark f 1) = −ξ C_F S_ε/ε` near `0`. The
+  renormalized self-energy then has finite part shifted by `ξ C_F (ln 4π − γ_E)` from standard
+  MS-bar.
+- Oracle `scripts/oracle/real_qg.py`, exact in `ε`, Mellin moments `N = 2, 3`:
+  - real `γ*q → qg` plus the virtual graphs (`2F_V`, Lean [G.37.V7]);
+  - poles cancel against `f⁽¹⁾ = −P_qq/ε` in both readings.
+  - With `Z⁽¹⁾ = S_ε × pole` (Q8 as decided), `C⁽¹⁾_{2,q}(N) − textbook(N) = (ln 4π − γ_E) P_qq(N)`,
+    checked to 15 digits.
+  - With pure-pole `Z⁽¹⁾`, `C⁽¹⁾_{2,q}` equals the textbook (ESW (4.80), `a_s` normalization) to
+    15 digits.
+
+**Options (for the lead).**
+- **(a)** Keep Q8 (`S_ε` × pole in H2) and drop `S_ε^{−1/2}` from the bare coupling in Q3:
+  `g₀ = μ^ε Z_g g`. The graph-value helper `FR.couplingSqFactor` becomes `μ^{2ε}` (one-line
+  change, [H.1]). H2 is unchanged.
+- **(b)** Keep Q3 and change H2 to pure poles (`ct k` itself `IsPurePoleNear`, no `S_ε^j`). This
+  changes an approved statement (`Valid`).
+- **(c)** Keep both and accept a non-MS-bar scheme: then the textbook checks must compare with
+  `C_text + (ln 4π − γ_E) P ⊗ C⁽⁰⁾`, and the scheme should not be called MS-bar.
+
+Recommendation: (a). It touches only the TODO-def graph-value normalization (my helper [H.1]), not
+an approved statement, and makes the Q8 docstrings literally true. G.34a's statements ([G.34a.4],
+[G.34a.5]) stay as they are, and the proofs only need `A(0) = −C_F` (unchanged) and `S_ε → 1`.
+
+*Decision (project lead, 2026-12-03): option (a).* The bare coupling is `g₀ = μ^ε Z_g(a_s(μ), ε) g(μ)`
+(Q3 amended); H2 and Q8 are unchanged (counterterms and `Z^{(j)}` are `S_ε^j` × pure pole). Done
+(Agent H, PR #12): [H.1] `FR.couplingSqFactor` is `μ^{2ε}` (was `μ^{2ε}/S_ε`); [H.7]
+`oneLoop_norm` and [G.37.V7] restated with `(4π)^ε` in place of `Γ(1 − ε)`; [G.34a.3]–[G.34a.5]
+statements unchanged. The oracle `scripts/oracle/real_qg.py` now gives `C⁽¹⁾_{2,q}` equal to the
+textbook with `Z⁽¹⁾ = S_ε` × pole.
+
 ## B21 — exact `K⁺ = 0` kinematics: the transverse vertex asymptote misses a zero mode (pole) — DECIDED 2026-12-04: option (b); condition 1 → option (A), per sum of cuts (lead, 2026-12-04)
 
 *Found by Agent M, 2026-12-04 (`NOTES/report-agent-M-phaseT-vertex.md` §5), while preparing the
@@ -692,3 +743,27 @@ orientation. *Done on #24 (graph-values agent):*
   `[(.antiquark f, true), (.quark f, false)]` [GE.27e].
 
 ## B26 — the main theorems were false for `i = F2`: missing factor `x` — DECIDED 2026-12-04: option (b), done (archived: NOTES/archive/blockers-decided.md)
+
+## B27 — the planned vertex agreement lemma is vacuous against `termEvalD` on main: at on-shell collinear blob kinematics the cut line has `K⁺ = 0` (partonic-values agent, 2026-12-05) — OPEN, graph-values agent (B24 (a))
+
+*Affects:* the vertex agreement lemma planned on #12 (`termEvalD` vertex term ↔
+`PartonicV.vertexXIntegrand` [G.37.V2] / [G.37.V7]), and the [G.37] body for virtual graphs.
+
+The plan on #12 evaluates [GE.E29f] `hardPlusIntegrand` of the `vertexCorrLeft` term at blob
+variables `b` where the struck quark is on shell and collinear (`k² = 0`, `k_T = 0`). With
+`q = (−xP⁺, Q²/(2xP⁺), 0_T)` ([GE.3a], `m = 0`) the cut line `K = k + q` is on shell only if
+`K⁺K⁻ = 0`, and `K⁻ = q⁻ ≠ 0`, so `K⁺ = k⁺ − xP⁺ = 0`. There `LF.cutFactor 0 = 0`, so `cutJac = 0`
+and `hardIntegrand = 0`, and the handbag's integrand at the same `b` is `0` too. The lemma would
+read `0 = 0`. At any `b` with `K⁺ ≠ 0` the struck quark is off shell, and the hard loop is the
+off-shell vertex, which is not `vertexXIntegrand`. So no non-vacuous agreement lemma can be stated
+against the full-graph `termEvalD` on main: the on-shell form factor lives only in Collins's hard
+kinematics `K̂⁺ = 0`, i.e. B24 (a) (`hardMap`, the cut-step rewrite), which is not yet in the
+evaluator (the `termEvalD` docstring: "The on-shell hard kinematics of B24 (a) is not yet in").
+Options:
+- (a) state the lemma against the B24 (a) hard part of the vertex term (hard loop at `k̂ = (−q⁺, 0, 0_T)`,
+  `K̂ = (0, q⁻, 0_T)`), once the graph-values agent lands it: the hard loop's `l⁺` integrand at
+  `l⁺ = x k̂⁺` is the tree hard factor × `2π · FR.loopFactor ε · C_F · vertexXIntegrand D Q² ε x`;
+- (b) state it against the graph-values agent's partonic expression for [G.37] (on-shell parton
+  target, no blob integral), once that exists.
+Recommendation: (a); it needs no new interface beyond B24 (a). Decided by agent: no lemma is stated
+until then (a vacuous one would break the rule against vacuous statements).
