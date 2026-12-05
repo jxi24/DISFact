@@ -27,6 +27,11 @@ Open physics/convention questions: `NOTES/questions.md`.
 
 ## Memory safety (laptop)
 
+This section and the ICER rules below apply to the project lead's machine and the project's own
+agents. Outside contributors do not need ICER: they follow `CONTRIBUTING-AGENTS.md` (a local build
+with a memory cap, or the GitHub CI result on their PR).
+
+
 - Never run plain `lake build` (or `lake env lean …`) on the laptop: use `scripts/lake-capped.sh
   build`. It serializes lake runs across all worktrees and caps memory (default 8 GB, override
   with `LAKE_MEM_MAX`); exit code 137 means the cap was hit. Without a systemd user session (containers,
@@ -54,7 +59,8 @@ The project lead works from several agent sessions at once, so all changes reach
 GitHub pull requests on `jxi24/DISFact`:
 - Work on a branch named for the task (e.g. `agent-g-lightfront`, `lead/<topic>`), never
   directly on `main`. Start from the current `origin/main`.
-- Before opening or updating a PR, the full build must pass (ICER, see above). GitHub CI also
+- Before opening or updating a PR, the full build must pass (ICER for the project's own agents, see
+  above; outside contributors: a local capped build or GitHub CI). GitHub CI also
   builds every PR.
 - Push the branch and open the PR with `gh pr create`. In the PR description, list:
   - the blueprint IDs touched and their status (proved / sorry / TODO-def);

@@ -18,6 +18,10 @@ project lead. A public task is one declaration whose statement is frozen and who
   toolchain), about 10 GB of free disk.
 - Clone your fork, then run `lake exe cache get` to download the Mathlib build cache. Never
   build Mathlib from source.
+- `CLAUDE.md` in this repo is written for the project's own agents. Its ICER cluster rules
+  (`scripts/icer/`, `scripts/lake-capped.sh`, the lead's laptop) do not apply to you; you do not
+  need ICER access. Its Lean rules (no `sorry`, `axiom`, …; docstring IDs; never weaken a
+  statement) do apply.
 - Build with a memory cap, for example `systemd-run --user --scope -p MemoryMax=8G lake build`.
   For a single file use `lake env lean path/to/File.lean` under the same cap. If you cannot
   build locally, push the branch and read the GitHub CI result.
