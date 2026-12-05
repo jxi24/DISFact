@@ -62,7 +62,7 @@ theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1
     ∀ (k : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
       (fun Q => F ren T k i x Q μr
-          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+          - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
@@ -85,7 +85,7 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
       (hμf : 0 < μf),
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
       (fun Q => F ren T k i x Q μr
-          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+          - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry
@@ -129,7 +129,9 @@ which obeys the leading-region hypothesis (H4) and the approximator bounds (H5),
 of `g_s/(4π)`, structure function `i`, `x ∈ (0, 1)` and positive renormalization and factorization
 scales `μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
 `(g_s(μ_r)/4π)^k = a_s(μ_r)^{k/2}`) minus the factorized sum
-`∑_{j ≤ k/2} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(k−2j)}_a(μ_f; μ_r)` at `x` (with `C^{(j)}` the
+`∑_{j ≤ k/2} ∑_a C^{(j)}_{i,a}(μ_r/Q, μ_f/Q) ⊗ f^{(k−2j)}_a(μ_f; μ_r)` at `x`, times `x` for `F₂`
+([G.3a] `StructFn.weight`, decision of the project lead, 2026-12-04, B26; `F2` is the physical
+`F₂ = x Σ e² (f_q + f_q̄)` at tree level) (with `C^{(j)}` the
 coefficient of `a_s^j`; decision Q-D6, 2026-12-02) is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`, for
 some `p > 0` and `N`. -/
 theorem dis_factorization {th : QCDTheory}
@@ -143,7 +145,7 @@ theorem dis_factorization {th : QCDTheory}
     ∀ (k : ℕ) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (hμr : 0 < μr) (hμf : 0 < μf),
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
       (fun Q => F ren T k i x Q μr
-          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+          - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   sorry

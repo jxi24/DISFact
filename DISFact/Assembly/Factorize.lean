@@ -63,7 +63,9 @@ theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
 /-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the
 sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar PDF
 renormalization at `μf`) tends, as `ε → 0`, to the `(g_s/4π)^k` term of the product of
-coefficients (powers of `a_s`) and PDFs (powers of `g_s/(4π)`), decision Q-D6, 2026-12-02. -/
+coefficients (powers of `a_s`) and PDFs (powers of `g_s/(4π)`), decision Q-D6, 2026-12-02,
+times the weight `i.weight x` ([G.3a]: `x` for `F2`; decision of the project lead,
+2026-12-04, B26). -/
 theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     {K : ℕ} (hfin : ren.FiniteFor T K) {k : ℕ} (hk : k ≤ K)
@@ -71,13 +73,14 @@ theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,
           regionTermValue ren T Γ i x Q μr μf R ε) (𝓝[≠] 0)
-        (𝓝 (∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+        (𝓝 ((i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
           conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)) := by sorry
 
 
 /-- **[P5.1a] P5.1 for one instance, from [R.15], [P4] and [P3].** For one target obeying H3, H1
 finiteness, H4 and H5, one `k ≤ 2`, `i`, `x` and positive scales, the structure function minus
-`∑_j ∑_a coeff ⊗ pdf` is `O((m/Q)^p log^N(Q/m))`. The two `ε`-limits ([R.15], restated by
+`i.weight x · ∑_j ∑_a coeff ⊗ pdf` ([G.3a], B26) is `O((m/Q)^p log^N(Q/m))`. The two
+`ε`-limits ([R.15], restated by
 decision of the project lead, 2026-12-03, and [P4]) agree by uniqueness of limits, and [P3]
 bounds the remainder. What P5.1 adds: the choice `C := coeff ren` before the target, and
 `CoeffFn.Regular`. -/
@@ -88,7 +91,7 @@ theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
     (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
     ∃ (p : ℝ) (_ : 0 < p) (N : ℕ),
       (fun Q => F ren T k i x Q μr
-          - ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
+          - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   obtain ⟨p, hp, N, hO⟩ := remainder_bound ren T hLR hPC hk i x hμr
