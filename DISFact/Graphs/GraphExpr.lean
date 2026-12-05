@@ -770,19 +770,59 @@ Lebesgue measure, as for a target-leg loop. -/
 def eikCoord {Γ : CutGraph nf} (R : MomentumRouting Γ) (j : Fin Γ.g.loops) : Bool :=
   Canon.isCut Γ (R.coord j) && Γ.g.field (R.coord j) == .eikonal
 
-/-- **[GE.E8] Loop classes:** a loop whose coordinate line is cut, other than the cut eikonal line
-[GE.E8c], has its minus component fixed by the cut `δ⁺` ([LF.9]); one whose coordinate line touches
-the target is a target-leg loop (Lebesgue `k⁻`, Q-G3); the eikonal-cut loop of a PDF graph has a
-Lebesgue `k⁻` too [GE.E8c]; the others are virtual loops (`l⁻` by residues, [LF.20]).
-(Old: every loop with a cut coordinate line was a `δ⁺` loop; it differs only for PDF graphs, whose
-four-dimensional value [GE.14] is `0`.) -/
-def cutLoop (t : Term Γ) (j : Fin Γ.g.loops) : Bool :=
-  Canon.isCut Γ (t.route.coord j) && !eikCoord t.route j
+/-- **[GE.E21a] Coefficient of the regulated transverse momentum** in the propagator momentum of
+the line of `h`, for the regulated direction `dir` [GE.E21]. The momentum substitutions are
+componentwise linear [GE.9], so it is the first transverse component of the momentum when loop `k`
+has transverse momentum `dir k` times the first unit vector, minus its value at zero loop momenta.
+For an unsubstituted line it is `∑ₖ loopCoeff h k · dir k` [GE.E21d]. -/
+noncomputable def ltCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH) : ℂ :=
+  let e : FullLoop Γ := fun k => ⟨0, 0, ((dir k : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩
+  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
+  (((t.propMom h e).perp 0 - (t.propMom h z).perp 0 : ℝ) : ℂ)
 
-/-- **[GE.E8a]** Target-leg loop. -/
+/-- **[GE.E29a] Plus coefficient** of loop `j` in the propagator momentum of the line of `h`. -/
+noncomputable def plusCoeff (t : Term Γ) (j : Fin Γ.g.loops) (h : Fin Γ.g.nH) :
+    ℝ :=
+  let e : FullLoop Γ := fun k => if k = j then ⟨1, 0, 0⟩ else ⟨0, 0, 0⟩
+  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
+  (t.propMom h e).plus - (t.propMom h z).plus
+
+/-- **[GE.E14f] Cut lines** of a term: the half-edge left of the cut of every cut line other
+than the cut eikonal line of a PDF graph (whose `δ(p⁺ − ξP⁺)` is in the measure, [GE.E31]), in
+index order. Its momentum flows from the left of the cut to the right. -/
+def cutReps : List (Fin Γ.g.nH) :=
+  (List.finRange Γ.g.nH).filter fun h =>
+    Canon.isCut Γ h && Γ.side (Γ.g.vtx h) && Γ.g.field h != .eikonal
+
+/-- **[GE.E14g] Solve loops** (B25, project lead 2026-12-04: one routing per forward graph, so a
+cut line need not be a loop coordinate): for each cut line in turn, the loop whose minus component
+its `δ⁺` fixes. It is the loop whose coordinate is that line if there is one (so that the old rule,
+cut lines as coordinates, is kept where it applies), else the first loop with a nonzero coefficient
+on the line that is not taken yet and not the eikonal-cut loop. A cut line with no such loop adds
+nothing; the cut matrix [GE.E14h] is then singular and the value `0`. -/
+def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
+  (cutReps (Γ := Γ)).foldl (fun acc h =>
+    let ok : Fin Γ.g.loops → Bool := fun j =>
+      t.route.loopCoeff h j != 0 && !acc.contains j && !eikCoord t.route j
+    match (List.finRange Γ.g.loops).find? (fun j =>
+        ok j && (t.route.coord j == h || t.route.coord j == Γ.g.pair h)) with
+    | some j => acc ++ [j]
+    | none =>
+      match (List.finRange Γ.g.loops).find? ok with
+      | some j => acc ++ [j]
+      | none => acc) []
+
+/-- **[GE.E8] Loop classes:** a loop whose minus component a cut `δ⁺` fixes [GE.E14g] ([LF.9]); a
+target-leg loop, one that runs through the target (a target half-edge depends on it; Lebesgue
+`k⁻`, Q-G3); the eikonal-cut loop of a PDF graph (Lebesgue `k⁻`, [GE.E8c]); the others are virtual
+loops (`l⁻` by residues, [LF.20]). (Old: the loop of a cut coordinate line, and target-leg loops
+by their coordinate line; B25 makes the routing independent of the cut.) -/
+def cutLoop (t : Term Γ) (j : Fin Γ.g.loops) : Bool := (solveLoops t).contains j
+
+/-- **[GE.E8a]** Target-leg loop: a half-edge at the target depends on it. -/
 def tgtLoop (t : Term Γ) (j : Fin Γ.g.loops) : Bool :=
-  Γ.g.kind (Γ.g.vtx (t.route.coord j)) == .target ||
-    Γ.g.kind (Γ.g.vtx (Γ.g.pair (t.route.coord j))) == .target
+  (List.finRange Γ.g.nH).any fun h =>
+    Γ.g.kind (Γ.g.vtx h) == .target && t.route.loopCoeff h j != 0
 
 /-- **[GE.E8b]** A half-edge depends on a virtual loop variable (its quark numerator is then the
 on-shell one: the instantaneous term is dropped, Q-G2). Eikonal-cut loops [GE.E8c] are not
@@ -1186,44 +1226,77 @@ noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : �
   | some _ =>
     label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * ∑ σ : Assign Γ, body 0 0 σ * opFactor σ
 
-/-- **[GE.E14] Minus component fixed by a cut coordinate:** the coordinate line carries
-`p = ℓⱼ + c q` (`c = qCoeff (coord j)`), and `δ⁺(p²)` sets `p⁻ = p_T²/(2p⁺)` ([LF.7]), so
-`ℓⱼ⁻ = p_T²/(2p⁺) − c q⁻`. -/
-noncomputable def cutMinus (t : Term Γ) (ℓ : LoopMomenta Γ) (j : Fin Γ.g.loops) : ℝ :=
-  let c : ℝ := (t.route.qCoeff (t.route.coord j) : ℝ)
-  LF.onShellMinus ((ℓ j).1 + c * t.kin.q.plus) ((ℓ j).2 + c • t.kin.q.perp) - c * t.kin.q.minus
-
-/-- **[GE.E14a] Cut Jacobian:** `2π δ⁺(p²)` integrated against `ℓⱼ⁻` leaves `π θ(p⁺)/p⁺` ([LF.10]),
-with `p` oriented from the left of the cut to the right (positive energy through the cut). -/
-noncomputable def cutJac (t : Term Γ) (ℓ : LoopMomenta Γ) (j : Fin Γ.g.loops) : ℝ :=
-  let h := t.route.coord j
-  let pplus : ℝ := (ℓ j).1 + (t.route.qCoeff h : ℝ) * t.kin.q.plus
-  LF.cutFactor (if Γ.side (Γ.g.vtx h) then pplus else -pplus)
-
 /-- **[GE.E14b] Free loops:** those whose minus component is integrated (virtual loops by
-residues, target-leg loops by Lebesgue, Q-G3). -/
+residues, target-leg loops and the eikonal-cut loop by Lebesgue, Q-G3). -/
 abbrev FreeLoop (t : Term Γ) : Type := {j : Fin Γ.g.loops // cutLoop t j = false}
 
-/-- **[GE.E14c] Full loop momenta** from light-front variables, the cut-fixed minus components and
-the free ones. -/
-noncomputable def assemble (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
-  fun j => ⟨(ℓ j).1,
-    if h : cutLoop t j = true then cutMinus t ℓ j else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
+/-- **[GE.E14i] Momenta before the cut step:** the light-front variables, the free minus
+components, and `0` for the minus components of the solve loops [GE.E14g]. -/
+noncomputable def freePart (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  fun j => ⟨(ℓ j).1, if h : cutLoop t j = true then 0 else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
 
-/-- **[GE.E14d]** Every cut line is a loop coordinate (else its `δ⁺` would not be imposed by
-[GE.E14c]; the canonical routing achieves this, [GE.24]). -/
-def allCutsCoord (t : Term Γ) : Bool :=
-  (List.finRange Γ.g.nH).all fun h => !Canon.isCut Γ h ||
-    (List.finRange Γ.g.loops).any fun j => t.route.coord j == h || t.route.coord j == Γ.g.pair h
+/-- **[GE.E14] On-shell minus component of a cut line** in `d` dimensions. Its momentum
+`p = Σⱼ loopCoeff h j ℓⱼ + qCoeff h q`, plus `c l_reg` (`c` from [GE.E21a] for the regulated
+direction `dir`, `l_reg² = lsq`), is on shell when `p⁻ = (p_T² − c² l_reg²)/(2p⁺)` ([LF.7]; in four
+dimensions `lsq = 0`). The plus and transverse components do not depend on the minus components.
+Every cut line whose momentum depends on the hard loop gets its `l_reg²`, not only the hard loop's
+own line (Agent H's review of #24, 2026-12-04). -/
+noncomputable def cutTarget (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (L : FullLoop Γ)
+    (h : Fin Γ.g.nH) : ℝ :=
+  let p := lineMomentum t.route t.kin.q h L
+  LF.onShellMinus p.plus p.perp - (ltCoeff t dir h).re ^ 2 * lsq / (2 * p.plus)
+
+/-- **[GE.E14h] Cut matrix:** row `i` is cut line `i` [GE.E14f], column `i'` is solve loop `i'`
+[GE.E14g], and the entry is the line's coefficient on that loop (`0` for a missing solve loop). -/
+noncomputable def cutMat (t : Term Γ) :
+    Matrix (Fin (cutReps (Γ := Γ)).length) (Fin (cutReps (Γ := Γ)).length) ℝ :=
+  fun i i' => match (solveLoops t)[(i' : ℕ)]? with
+    | some j => (t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j : ℝ)
+    | none => 0
+
+/-- **[GE.E14j] The solved minus components.** The cut lines' minus components are linear in the
+solve loops' ones: `pᵢ⁻ = pᵢ⁻(free part) + Σ_{i'} A i i' m_{i'}`. So the cut `δ⁺` fix
+`m = A⁻¹ (p⁻_on − p⁻(free part))` [GE.E14], [GE.E14i] (`A⁻¹ = 0` if `A` is singular). -/
+noncomputable def cutSolve (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m : FreeLoop t → ℝ) : Fin (cutReps (Γ := Γ)).length → ℝ :=
+  let L0 := freePart t ℓ m
+  Matrix.mulVec (cutMat t)⁻¹ fun i =>
+    cutTarget t dir lsq L0 ((cutReps (Γ := Γ)).get i) -
+      (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) L0).minus
+
+/-- **[GE.E14c] Full loop momenta in `d` dimensions** (and in four dimensions at `dir = 0`,
+`lsq = 0`): the light-front variables, the free minus components, and the solved ones
+[GE.E14j]. (Old: each cut coordinate's minus component from its own `δ⁺`; the two agree when every
+cut line is a coordinate with coefficient `1` and the cut lines share no loop.) -/
+noncomputable def assembleD (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  fun j => ⟨(ℓ j).1,
+    if h : cutLoop t j = true then
+      (if hi : (solveLoops t).idxOf j < (cutReps (Γ := Γ)).length then
+        cutSolve t dir lsq ℓ m ⟨_, hi⟩ else 0)
+    else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
+
+/-- **[GE.E14d] Four-dimensional full loop momenta:** [GE.E14c] at `dir = 0`, `lsq = 0`. -/
+noncomputable def assemble (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
+  assembleD t 0 0 ℓ m
+
+/-- **[GE.E14a] Cut Jacobian:** `∏ᵢ 2π δ⁺(pᵢ²)` integrated against the solve loops' minus
+components leaves `∏ᵢ π θ(pᵢ⁺)/pᵢ⁺ / |det A|` ([LF.10]; `pᵢ` flows from the left of the cut to the
+right), with `A` the cut matrix [GE.E14h]. It is `0` if `A` is singular. (Old: `∏ⱼ π θ(p⁺)/p⁺` over
+the cut coordinate lines.) -/
+noncomputable def cutJac (t : Term Γ) (ℓ : LoopMomenta Γ) : ℝ :=
+  (∏ i, LF.cutFactor
+      (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus) *
+    |(cutMat t).det|⁻¹
 
 /-- **[GE.E14e]** The graph has a counterterm vertex. -/
 def hasCt : Bool := (List.finRange Γ.g.nV).any fun v => (Γ.g.kind v).ctOrder.isSome
 
-/-- **[GE.E15] The `d = 4` value at finite `i0 = η`:** `(2π)^{−4·loops}`, the cut Jacobians, and
-the Lebesgue integral of the pre-integrand over the free minus components. -/
+/-- **[GE.E15] The `d = 4` value at finite `i0 = η`:** `(2π)^{−4·loops}`, the cut Jacobian
+[GE.E14a], and the Lebesgue integral over the free minus components of the pre-integrand at the
+solved momenta [GE.E14d]. -/
 noncomputable def termEvalAt (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ) : ℂ :=
-  ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-    (∏ j ∈ Finset.univ.filter (fun j => cutLoop t j = true), (cutJac t ℓ j : ℂ)) *
+  ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJac t ℓ : ℂ) *
     ∫ m : FreeLoop t → ℝ, preIntegrand t (assemble t ℓ m) η
 
 /-! ### The `d`-dimensional chain layer of [GE.15]
@@ -1290,16 +1363,6 @@ structure HardSplit (Γ : CutGraph nf) where
   lsq : ℝ
   /-- the scheme: `true` for `r = 2` (Q-G9 (b)), `false` for `r = 0` -/
   extra : Bool
-
-/-- **[GE.E21a] Coefficient of the regulated transverse momentum** in the propagator momentum of
-the line of `h`, for the regulated direction `dir` [GE.E21]. The momentum substitutions are
-componentwise linear [GE.9], so it is the first transverse component of the momentum when loop `k`
-has transverse momentum `dir k` times the first unit vector, minus its value at zero loop momenta.
-For an unsubstituted line it is `∑ₖ loopCoeff h k · dir k` [GE.E21d]. -/
-noncomputable def ltCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH) : ℂ :=
-  let e : FullLoop Γ := fun k => ⟨0, 0, ((dir k : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩
-  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
-  (((t.propMom h e).perp 0 - (t.propMom h z).perp 0 : ℝ) : ℂ)
 
 /-- **[GE.E21b] Slashed line momentum as a flat line:** `p̸ = v̸ + c l̸_T`, with `v` the given
 physical vector and `c` [GE.E21a]. -/
@@ -1845,56 +1908,126 @@ def onShellInsertion {Γ : CutGraph nf} (t : Term Γ) : Bool :=
       (List.finRange Γ.g.nH).any fun h' => Canon.isCut Γ h' && Γ.g.field h' != .eikonal &&
         (same h h' || same h (Γ.g.pair h'))
 
-/-- **[GE.E28] Minus component fixed by a cut coordinate in `d` dimensions.** The coordinate line
-of loop `k` carries `p = ℓₖ + c q` plus `c' l_reg`, with `c'` its coefficient on the regulated
-direction `dir` [GE.E21a], so `p² = p_phys² + c'² l_reg²` and `δ⁺(p²)` sets
-`p⁻ = (p_T² − c'² l_reg²)/(2p⁺)`. Every cut line is a loop coordinate ([GE.E14d]), so every cut
-line whose momentum depends on the hard loop (`c' = ±1`) gets its `l_reg²`, not only the hard
-loop's own line (Agent H's review of #24, 2026-12-04; for real emission both cut lines,
-[GE.26a]). On-shell: [GE.E28b]. -/
-noncomputable def cutMinusD {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ)
-    (lsq : ℝ) (ℓ : LoopMomenta Γ) (k : Fin Γ.g.loops) : ℝ :=
-  let c : ℝ := (t.route.qCoeff (t.route.coord k) : ℝ)
-  cutMinus t ℓ k - (ltCoeff t dir (t.route.coord k)).re ^ 2 * lsq / (2 * ((ℓ k).1 + c * t.kin.q.plus))
+/-- **[GE.8b]** The minus component of a line momentum is linear in the loops' minus components. -/
+theorem lineMomentum_minus {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC) (h : Fin Γ.g.nH)
+    (L : FullLoop Γ) :
+    (lineMomentum R q h L).minus =
+      ∑ j, (R.loopCoeff h j : ℝ) * (L j).minus + R.qCoeff h * q.minus := by
+  simp [lineMomentum, lcAdd, zlin, lcZsmul]
 
-/-- **[GE.E28a] Full loop momenta in `d` dimensions:** [GE.E14c] with the cut minus components
-of [GE.E28]. -/
-noncomputable def assembleD {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
-    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
-  fun k => ⟨(ℓ k).1,
-    if h : cutLoop t k = true then cutMinusD t dir lsq ℓ k else m ⟨k, by simpa using h⟩, (ℓ k).2⟩
+/-- **[GE.8c]** The plus and transverse components of a line momentum depend only on those of
+the loop momenta. -/
+theorem lineMomentum_plus_perp {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC) (h : Fin Γ.g.nH)
+    (L L' : FullLoop Γ) (hpl : ∀ j, (L j).plus = (L' j).plus)
+    (hpe : ∀ j, (L j).perp = (L' j).perp) :
+    (lineMomentum R q h L).plus = (lineMomentum R q h L').plus ∧
+      (lineMomentum R q h L).perp = (lineMomentum R q h L').perp := by
+  simp [lineMomentum, lcAdd, zlin, hpl, hpe]
 
-/-- **[GE.E28b] Cut lines are on their `d`-dimensional mass shell:** on the coordinate line of a cut
-loop `k` (no momentum substitution, `p⁺ ≠ 0`), the squared momentum [GE.E21c] at the assembled
-momenta [GE.E28a] is `0`, for every regulated direction `dir` and every `l_reg²`. -/
-theorem sqD_coord_cut (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
-    (m : FreeLoop t → ℝ) (extra : Bool) (k : Fin Γ.g.loops)
-    (hl : t.lsub (t.route.coord k) = MomSub.id Γ) (hk : cutLoop t k = true)
-    (hp : (ℓ k).1 + (t.route.qCoeff (t.route.coord k) : ℝ) * t.kin.q.plus ≠ 0) :
-    sqD t ⟨dir, assembleD t dir lsq ℓ m, lsq, extra⟩ (t.route.coord k) = 0 := by
-  set r : ℝ := (ltCoeff t dir (t.route.coord k)).re with hr
-  have hlt : ltCoeff t dir (t.route.coord k) = (r : ℂ) := by
-    simp only [hr, ltCoeff, Complex.ofReal_re]
-  have hcoord : t.propMom (t.route.coord k) (assembleD t dir lsq ℓ m) =
-      lcAdd (assembleD t dir lsq ℓ m k)
-        (lcZsmul (t.route.qCoeff (t.route.coord k)) t.kin.q) := by
-    simp only [Term.propMom, hl, MomSub.id_apply]
-    exact lineMomentum_coord _ _ _ _
-  simp only [sqD, hcoord, hlt]
-  simp only [assembleD, hk, dite_true, cutMinusD, cutMinus, LC.dot, lcAdd, lcZsmul,
-    LF.onShellMinus, ← hr, real_inner_self_eq_norm_sq]
-  have key : ∀ (a N cq r l : ℝ), a ≠ 0 →
-      ((a * (N / (2 * a) - cq - r ^ 2 * l / (2 * a) + cq) +
-        (N / (2 * a) - cq - r ^ 2 * l / (2 * a) + cq) * a - N : ℝ) : ℂ) + (r : ℂ) ^ 2 * l = 0 := by
-    intro a N cq r l ha
-    have e : a * (N / (2 * a) - cq - r ^ 2 * l / (2 * a) + cq) +
-        (N / (2 * a) - cq - r ^ 2 * l / (2 * a) + cq) * a - N = -(r ^ 2 * l) := by
-      field_simp
-      ring
-    rw [e]
-    push_cast
+/-- **[GE.E28d]** Reindexing a sum over the entries of a duplicate-free list `S` of length `n` by
+their positions (used for the solve loops [GE.E14g]). -/
+theorem sum_dite_mem_nodup {α : Type*} [Fintype α] [DecidableEq α] (S : List α) (hnd : S.Nodup)
+    {n : ℕ} (hlen : S.length = n) (c : α → ℝ) (g : Fin n → ℝ) :
+    ∑ j, c j * (if hj : j ∈ S then
+        g ⟨S.idxOf j, hlen ▸ List.idxOf_lt_length_iff.mpr hj⟩ else 0) =
+      ∑ i' : Fin n, c (S[(i' : ℕ)]'(lt_of_lt_of_eq i'.2 hlen.symm)) * g i' := by
+  subst hlen
+  rw [← Finset.sum_subset (Finset.subset_univ S.toFinset)]
+  · rw [List.sum_toFinset _ hnd, ← Fin.sum_univ_fun_getElem]
+    refine Finset.sum_congr rfl fun i' _ => ?_
+    have hm : S[(i' : ℕ)] ∈ S := List.getElem_mem _
+    simp only [hm, dite_true]
+    congr 2
+    exact Fin.ext (List.Nodup.idxOf_getElem hnd _ _)
+  · intro j _ hj
+    have : j ∉ S := by simpa using hj
+    simp [this]
+
+/-- **[GE.E28b] Cut lines are on their `d`-dimensional mass shell:** if the cut matrix [GE.E14h] is
+invertible and the solve loops [GE.E14g] are distinct, one per cut line, then every cut line `i`
+without momentum substitution and with `p⁺ ≠ 0` has squared momentum [GE.E21c] `0` at the assembled
+momenta [GE.E14c], for every regulated direction `dir` and every `l_reg²`. (Old, B25: the statement
+was for the coordinate line of a cut loop, with each cut minus component solved separately.) -/
+theorem sqD_cut {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) (extra : Bool) (i : Fin (cutReps (Γ := Γ)).length)
+    (hl : t.lsub ((cutReps (Γ := Γ)).get i) = MomSub.id Γ) (hA : (cutMat t).det ≠ 0)
+    (hnd : (solveLoops t).Nodup) (hlen : (solveLoops t).length = (cutReps (Γ := Γ)).length)
+    (hp : (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus ≠ 0) :
+    sqD t ⟨dir, assembleD t dir lsq ℓ m, lsq, extra⟩ ((cutReps (Γ := Γ)).get i) = 0 := by
+  -- the assembled momenta: the free part plus the solved minus components
+  have hmin : ∀ j, (assembleD t dir lsq ℓ m j).minus = (freePart t ℓ m j).minus +
+      (if hj : j ∈ solveLoops t then cutSolve t dir lsq ℓ m
+        ⟨(solveLoops t).idxOf j, hlen ▸ List.idxOf_lt_length_iff.mpr hj⟩ else 0) := by
+    intro j
+    by_cases hj : j ∈ solveLoops t
+    · have hcl : cutLoop t j = true := by simpa [cutLoop] using hj
+      have hi : (solveLoops t).idxOf j < (cutReps (Γ := Γ)).length :=
+        hlen ▸ List.idxOf_lt_length_iff.mpr hj
+      simp [assembleD, freePart, hcl, hj, hi]
+    · have hcl : cutLoop t j = false := by simpa [cutLoop] using hj
+      simp [assembleD, freePart, hcl, hj]
+  have hpl : ∀ j, (assembleD t dir lsq ℓ m j).plus = (freePart t ℓ m j).plus := fun j => by
+    simp [assembleD, freePart]
+  have hpe : ∀ j, (assembleD t dir lsq ℓ m j).perp = (freePart t ℓ m j).perp := fun j => by
+    simp [assembleD, freePart]
+  have hpl' : ∀ j, (freePart t ℓ m j).plus = (fullOf ℓ 0 j).plus := fun j => by
+    simp [fullOf, freePart]
+  have hpe' : ∀ j, (freePart t ℓ m j).perp = (fullOf ℓ 0 j).perp := fun j => by
+    simp [fullOf, freePart]
+  -- the cut matrix entries
+  have hmat : ∀ i' : Fin (cutReps (Γ := Γ)).length, cutMat t i i' =
+      (t.route.loopCoeff ((cutReps (Γ := Γ)).get i)
+        ((solveLoops t)[(i' : ℕ)]'(lt_of_lt_of_eq i'.2 hlen.symm)) : ℝ) := by
+    intro i'
+    simp only [cutMat, List.getElem?_eq_getElem (lt_of_lt_of_eq i'.2 hlen.symm)]
+  -- the solve: `A (A⁻¹ v) = v`
+  have hunit : IsUnit (cutMat t).det := isUnit_iff_ne_zero.mpr hA
+  have hsolve : ∑ i' : Fin (cutReps (Γ := Γ)).length, cutMat t i i' * cutSolve t dir lsq ℓ m i' =
+      cutTarget t dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) -
+        (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus := by
+    have := congrFun (Matrix.mulVec_mulVec (fun i =>
+      cutTarget t dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) -
+        (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus)
+      (cutMat t) (cutMat t)⁻¹) i
+    rw [Matrix.mul_nonsing_inv _ hunit, Matrix.one_mulVec] at this
+    rw [← this]
+    simp only [cutSolve, Matrix.mulVec, dotProduct]
+  -- the minus component of the cut line at the assembled momenta is on shell
+  have hminus : (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i)
+      (assembleD t dir lsq ℓ m)).minus =
+      cutTarget t dir lsq (freePart t ℓ m) ((cutReps (Γ := Γ)).get i) := by
+    have e1 :=
+      lineMomentum_minus t.route t.kin.q ((cutReps (Γ := Γ)).get i) (assembleD t dir lsq ℓ m)
+    have e2 := lineMomentum_minus t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)
+    simp only [hmin, mul_add, Finset.sum_add_distrib] at e1
+    rw [sum_dite_mem_nodup _ hnd hlen] at e1
+    simp only [← hmat] at e1
+    rw [e1, hsolve, e2]
     ring
-  exact key _ _ _ _ _ hp
+  -- assemble
+  obtain ⟨hpa, hpt⟩ := lineMomentum_plus_perp t.route t.kin.q ((cutReps (Γ := Γ)).get i) _ _ hpl hpe
+  obtain ⟨hpa', hpt'⟩ :=
+    lineMomentum_plus_perp t.route t.kin.q ((cutReps (Γ := Γ)).get i) _ _ hpl' hpe'
+  set r : ℝ := (ltCoeff t dir ((cutReps (Γ := Γ)).get i)).re with hr
+  have hlt : ltCoeff t dir ((cutReps (Γ := Γ)).get i) = (r : ℂ) := by
+    simp only [hr, ltCoeff, Complex.ofReal_re]
+  have hprop : t.propMom ((cutReps (Γ := Γ)).get i) (assembleD t dir lsq ℓ m) =
+      lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (assembleD t dir lsq ℓ m) := by
+    simp only [Term.propMom, hl, MomSub.id_apply]
+  simp only [sqD, hprop, hlt, LC.dot]
+  rw [hminus]
+  simp only [cutTarget, LF.onShellMinus, ← hr]
+  rw [hpa, hpt, hpa', hpt']
+  generalize (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus = a at hp ⊢
+  generalize (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).perp = P
+  rw [real_inner_self_eq_norm_sq]
+  have e : a * (‖P‖ ^ 2 / (2 * a) - r ^ 2 * lsq / (2 * a)) +
+      (‖P‖ ^ 2 / (2 * a) - r ^ 2 * lsq / (2 * a)) * a - ‖P‖ ^ 2 = -(r ^ 2 * lsq) := by
+    field_simp
+    ring
+  rw [e]
+  push_cast
+  ring
 
 /-- **[GE.E28c] The `d − 2`-dimensional two-body sphere** (Agent H's check, `scripts/oracle/real_qg.py`).
 Two cut lines with plus momenta `y P⁺`, `(1 − y) P⁺`, opposite physical transverse momenta `±v`, both
@@ -1962,8 +2095,7 @@ regulated direction `dir` and `l_reg² = lsq`. For a hard loop, the `l⁻` Lebes
 noncomputable def termEvalDAt {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
     (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) : ℂ :=
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-    (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) *
-    (∏ k ∈ Finset.univ.filter (fun k => cutLoop t k = true), (cutJac t ℓ k : ℂ)) *
+    (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) * (cutJac t ℓ : ℂ) *
     ∫ m : FreeLoop t → ℝ,
       preIntegrandD t ⟨dir, assembleD t dir lsq ℓ m, lsq, true⟩ η (4 - 2 * ε)
 
@@ -1988,7 +2120,7 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
   let ℓ0 : LoopMomenta Γ := Function.update ℓ u ((ℓ u).1, 0)
   limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
     ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-      (∏ k ∈ Finset.univ.filter (fun k => cutLoop t k = true), (cutJac t ℓ0 k : ℂ)) *
+      (cutJac t ℓ0 : ℂ) *
       ∫ m : FreeLoop t → ℝ,
         preIntegrandD t ⟨Pi.single u 1, assembleD t (Pi.single u 1) (-tt) ℓ0 m, -tt, false⟩ η
           (4 - 2 * ε)
@@ -2020,17 +2152,10 @@ for `disIntegrand` only: `termEvalD` ignores `uvSub` ([GE.15]; B21 (b)).
 normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
 is to be fixed by the Born check (Agent H). -/
 noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
-  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || !allCutsCoord t then 0
+  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) then 0
   else limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t ℓ η) -
     (t.uvSub.map fun u => uvSubtractionRay (uvRayInput t u.loop ℓ) (uvBarInput t u.loop ℓ)
       t.kin.μ (ℓ u.loop).2).sum
-
-/-- **[GE.E29a] Plus coefficient** of loop `j` in the propagator momentum of the line of `h`. -/
-noncomputable def plusCoeff {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loops) (h : Fin Γ.g.nH) :
-    ℝ :=
-  let e : FullLoop Γ := fun k => if k = j then ⟨1, 0, 0⟩ else ⟨0, 0, 0⟩
-  let z : FullLoop Γ := fun _ => ⟨0, 0, 0⟩
-  (t.propMom h e).plus - (t.propMom h z).plus
 
 /-- **[GE.E29b] Light-front breakpoints** of the hard loop `j` at the other loops' variables `ℓ`:
 the values of `l⁺_j` where a line's plus momentum vanishes, sorted. Between two consecutive
@@ -2118,9 +2243,12 @@ the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), p
 * PDF-counterterm terms (`kernel ε` convolved with the tree value, interface N5);
 * gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E32];
 * terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
-* terms with a cut not on a loop coordinate. -/
+* terms whose cut lines cannot be solved (singular cut matrix, [GE.E14h]).
+(Old: terms with a cut line that is not a loop coordinate gave `0`; B25 removes that.)
+**Cut step (B25).** The cut `δ⁺` are solved jointly for the minus components of the solve loops
+[GE.E14g] with the Jacobian [GE.E14a]. (The on-shell hard kinematics of B24 (a) is not yet in.) -/
 noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
-  if t.pdfCt.isSome || hasCt (Γ := Γ) || !allCutsCoord t || onShellInsertion t then 0
+  if t.pdfCt.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
   else
     FR.couplingFactor t.kin.μ ε Γ.g.gPower *
     match hardShape t.route with
