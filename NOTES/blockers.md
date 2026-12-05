@@ -143,13 +143,22 @@ Owner: one new agent (the earlier agents are retired; assigned when the new agen
     value is the tadpole, independent of `p` (`DimReg/SplitTranslated.lean`);
   - P0.U: the option (iii′) terms at `r ≥ 1` (constant, asymptote, bump) are good, with value
     `A·T₁ − C·(M²/π)·T₂` (`DimReg/SplitUVTerms.lean`).
-- Open, for the hard loops:
-  - products of several complex-mass propagators with different translations `p_i` (and
-    polynomial numerators in `v`).
-  - Route: the Feynman-parameter form of the transverse continuation at fixed `v`. It turns the
-    product into a simplex average of translated isotropic terms `(‖v + P(x)‖² + M(x))^{−c(s)}`, so
-    P0.T applies under the simplex integral. This needs Fubini over simplex × ball and the
-    complex-mass Feynman formula at `r ≥ 1`.
+- Done (2026-12-05, PR #28), P0.H (`DimReg/SplitHardLoop.lean`): the general hard loop at `r ≥ 1`.
+  `∏ₗ ⟨eₗ, v⟩ · ρ^a ∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` with `μᵢ ∈ lowerSlit`, `Re bᵢ > 0`, any `pᵢ`,
+  any `a` and any product of linear forms has stable radius 1 and is good (`splitDR_hardLoop`,
+  `splitGood_hardLoop`). Products of linear forms span the polynomials in `v`, and `a = 0, 2` gives
+  `w₀ + l_ε² w₁`, so by linearity (P0.S12c) every such product with masses in `lowerSlit` and a
+  polynomial numerator is good. Not covered: a mass exactly `0` (massless line, `μ ∉ lowerSlit`).
+  Value: `prefactor(s) · Σ_S σ_S Γ((r+|S|)/2) Γ(c − (r+|S|)/2)/(2Γ(c)) · J_S(s)`, with sphere moments
+  `σ_S` (left uncomputed) and entire simplex integrals `J_S` over `M(x)^{(r+|S|)/2−c}`.
+  Route: transverse closed form at every `v` off a `v`-independent pole set (exponents tracked
+  through the product expansion), entire ball piece, and on a left half-plane Fubini over
+  `ℝʳ × Δ_n`, the shift `v = u − P(x)` and polar coordinates for homogeneous numerators.
+- Open: the P0a.4g hypotheses for the hard loop (Lebesgue agreement at `s = r + m` for
+  `2 Re Σb − Re a − K > r + m`, `Re a ≥ 0`), as P0a.4t did for the tadpole. All pieces are explicit:
+  the ball piece is `prefactor · I_R` (`I_R` entire, P0.H4), the outer piece is
+  `prefactor · (hardLoopFull − I_R)` on the left half-plane (P0.H9); what remains is analyticity at
+  `r + m` and integrability of the lift to `ℝʳ × ℝᵐ`.
 
 ## B4 — status: the main theorem's content waits on 10 TODO-defs
 

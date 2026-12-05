@@ -18,6 +18,13 @@ numerators `w₀ + l_ε² w₁` of degree `≤ 1` in `ρ²`; the good integrands
   not depend on `v`: the complex-mass product closed form ([P0.FP.E]) with masses
   `μᵢ(v) = ‖v + pᵢ‖² + μᵢ`. The candidate poles of the radial continuation are tracked through the
   product, so the exceptional set is the pole set of the closed form.
+* [P0.H0] A stable radius follows from an entire ball piece and a full parallel integral that
+  converges on a left half-plane with a meromorphic continuation (the UV piece is the difference).
+* [P0.H4] The ball piece is entire: on a ball the Feynman mass stays in a fixed annulus.
+* [P0.H5–H9] The full integral, by Fubini over `ℝʳ × Δ_n`: at each `x` the Feynman mass is
+  `‖v + P(x)‖² + M(x)`, the shift `v = u − P(x)` expands the numerator into homogeneous terms, and
+  polar coordinates turn each into a sphere moment times a radial closed form.
+* [P0.H] The hard loop has stable radius 1, with its value; [P0.Ha] it is good.
 -/
 
 namespace DISFact.DR
