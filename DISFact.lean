@@ -61,7 +61,6 @@ import DISFact.Renorm.Laurent
 import DISFact.Renorm.Vacuity
 import DISFact.Renorm.PDF
 import DISFact.Regions.Region
-import DISFact.Regions.RegionDec
 import DISFact.Regions.Examples
 import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses

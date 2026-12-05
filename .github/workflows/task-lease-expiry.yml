@@ -1,0 +1,54 @@
+name: Task lease expiry
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: read
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const DAY = 24 * 3600 * 1000;
+            const now = Date.now();
+            const issues = await github.paginate(github.rest.issues.listForRepo,
+              {owner, repo, state: 'open', labels: 'task,claimed', per_page: 100});
+            if (issues.length === 0) return;
+            const prs = await github.paginate(github.rest.pulls.list,
+              {owner, repo, state: 'open', per_page: 100});
+            for (const issue of issues) {
+              if (issue.pull_request) continue;
+              const comments = await github.paginate(github.rest.issues.listComments,
+                {owner, repo, issue_number: issue.number, per_page: 100});
+              let claimedAt = null;
+              for (const c of comments) {
+                const m = /<!-- disfact-claim (\{.*?\}) -->/.exec(c.body || '');
+                if (m && c.user && c.user.type === 'Bot') {
+                  try { claimedAt = Date.parse(JSON.parse(m[1]).at); } catch (e) {}
+                }
+              }
+              if (claimedAt === null) claimedAt = Date.parse(issue.updated_at);
+              if (now - claimedAt < DAY) continue;
+              const assignees = issue.assignees.map(a => a.login);
+              const ref = new RegExp(`\\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\\s*:?\\s+(?:${owner}/${repo})?#${issue.number}\\b`, 'i');
+              const live = prs.some(pr =>
+                assignees.includes(pr.user.login) &&
+                ref.test(pr.body || '') &&
+                now - Date.parse(pr.updated_at) < DAY);
+              if (live) continue;
+              if (assignees.length > 0) {
+                await github.rest.issues.removeAssignees({owner, repo, issue_number: issue.number, assignees});
+              }
+              await github.rest.issues.removeLabel({owner, repo, issue_number: issue.number, name: 'claimed'});
+              await github.rest.issues.createComment({owner, repo, issue_number: issue.number,
+                body: `Claim by ${assignees.map(a => '@' + a).join(', ') || 'unknown'} lapsed: 24 h without a linked open PR updated in that time. `
+                  + 'The task is open again.'});
+            }

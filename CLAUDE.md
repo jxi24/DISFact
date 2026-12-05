@@ -90,3 +90,17 @@ going. While a question is open, it keeps working on whatever does not depend on
   search `PROGRESS.md` with `grep` instead of reading it.
 - `scripts/icer/remote.sh` prints only errors and a summary; `FULL=1` gives the log tail.
 - Agents' reports and PR comments are short bullets; they do not restate the task.
+
+## Outside contributions (project lead, 2026-12-05)
+
+Community contributors run their own agents on public `task` issues (frozen statements, proof
+missing); see `CONTRIBUTING-AGENTS.md`, `.github/workflows/{task-claim,task-lease-expiry,contrib-check}.yml`.
+
+- Contributor PRs are untrusted until reviewed. Never build or run a contributor branch on the
+  laptop or on ICER before the lead has read the whole diff; use GitHub CI only.
+- The lead (an AI lead engineer) labels issues `task` (only frozen statements, with allowed
+  files) and may merge a green proof-only PR (CI `scan`, `build`, `freeze` all pass, no existing
+  statement changed, only allowed files touched) without asking. Anything else, including any
+  `statement-change-approved` label, goes to the project lead.
+- Questions from contributors are answered in GitHub Discussions; contributors never change a
+  statement.
