@@ -758,6 +758,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.1 | `DISFact.QCDTheory` | `DISFact/Graphs/Graph.lean` | structure | def | QCD with photon couplings |
 | G.2 | `DISFact.Parton` | `DISFact/Graphs/Graph.lean` | inductive | def | Parton species |
 | G.3 | `DISFact.StructFn` | `DISFact/Graphs/Graph.lean` | inductive | def | Structure-function label |
+| G.3a | `DISFact.StructFn.weight` | `DISFact/Graphs/Graph.lean` | def | def | Kinematic weight of a structure function in the factorization formula |
 | G.4 | `DISFact.FieldKind` | `DISFact/Graphs/Graph.lean` | inductive | def | Field species at a half-edge |
 | G.5 | `DISFact.FieldKind.dual` | `DISFact/Graphs/Graph.lean` | def | def |  |
 | G.6 | `DISFact.VertexKind` | `DISFact/Graphs/Graph.lean` | inductive | def | Vertex kinds |
@@ -1201,6 +1202,24 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.8 | `(instance)` | `DISFact/Regions/Region.lean` | instance | def | Region order |
 | RG.9 | `DISFact.Region.le_iff` | `DISFact/Regions/Region.lean` | theorem | proved |  |
 | RG.10 | `(instance)` | `DISFact/Regions/Region.lean` | instance | def |  |
+| H3.d7 | `DISFact.TargetSubgraph.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Target with a momentum-dependent weight |
+| H3.3.a | `DISFact.le_max_mul_rpow_mul_of_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Lowering a Hölder exponent |
+| H3.3.b | `DISFact.TargetSubgraph.interior_prod_plus_ge` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior lower bound of the small-`k⁺` factor |
+| H3.3.c | `DISFact.TargetSubgraph.CollinearScaling.interior_amp_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Interior bound of an H3 amplitude |
+| H3.3 | `DISFact.TargetSubgraph.CollinearScaling.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | H3 is preserved by a bounded Hölder momentum-dependent weight |
+| H3.3.d | `DISFact.abs_prod_sub_prod_le_sum` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.d5 | `DISFact.spacelikeCutoff` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike cutoff |
+| H3.1.c13 | `DISFact.abs_spacelikeCutoff_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.c14 | `DISFact.abs_spacelikeCutoff_sub_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.c15 | `DISFact.neg_of_spacelikeCutoff_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.c16 | `DISFact.spacelikeCutoff_neg_one` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.d6 | `DISFact.spacelikeWeight` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike weight |
+| H3.1.d4 | `DISFact.spacelikeQuarkTarget` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike quark-only witness target |
+| H3.1.h | `DISFact.spacelikeQuarkTarget_collinearScaling` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness obeys H3 |
+| H3.1.c17 | `DISFact.eq_of_quarkPairWeight_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.i | `DISFact.spacelikeQuarkTarget_leg_spacelike` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Every leg on the support of the spacelike witness is spacelike |
+| H3.1.j | `DISFact.spacelikeQuarkTarget_treeQuarkDensity` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness has a nonzero tree-level quark density |
+| H3.1.k | `DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Spacelike witness, summary |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
 | H2.d3 | `DISFact.MSbarScheme.pdfBare` | `DISFact/Renorm/Hypotheses.lean` | def | def | Bare PDF at `g_s` power `k` |
