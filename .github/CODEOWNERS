@@ -1,0 +1,13 @@
+# Protected paths: changes need review by the project owner.
+/DISFact/Main.lean              @jxi24
+/DISFact/Regions/Hypotheses.lean @jxi24
+/docs/                          @jxi24
+/NOTES/                         @jxi24
+/CLAUDE.md                      @jxi24
+/CONTRIBUTING*.md               @jxi24
+/.github/                       @jxi24
+/scripts/                       @jxi24
+/lakefile*                      @jxi24
+/lean-toolchain                 @jxi24
+/lake-manifest.json             @jxi24
+/PROGRESS.md                    @jxi24

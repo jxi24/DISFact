@@ -7,7 +7,6 @@ import DISFact.Graphs.Uncross
 import DISFact.Graphs.CDREps
 import DISFact.Graphs.OfMatrix
 import DISFact.DimReg.UVSubtraction
-import DISFact.Regions.RegionDec
 
 /-!
 # Chapter 3 — Structured graph expressions: `GraphExpr Γ`, `eval`, `evalD`, `MomentumRouting`
@@ -412,82 +411,16 @@ theorem canonicalRoutingAvoiding_qAvoids (Γ : CutGraph nf) (S : Finset (Fin Γ.
     · simp at hR
   · simp at hR
 
-/-- **[GE.7r4] `QAvoids` is antitone in the avoided set.** -/
-theorem MomentumRouting.QAvoids.mono {Γ : CutGraph nf} {R : MomentumRouting Γ}
-    {S S' : Finset (Fin Γ.g.nV)} (h : R.QAvoids S) (hS : S' ⊆ S) : R.QAvoids S' :=
-  fun e he => h e (hS he)
-
-/-- **[GE.7t] Rerouting `q` off the collinear subgraphs** (interface Q-I6). For a DIS cut graph
-with `gPower ≤ 2`, any routing `R₀` gives one whose `q` avoids `⋃_R A(R)` [RG.D8]: keep the loop
-coefficients and coordinates of `R₀`, and let `q` flow along the photon–photon path of [RG.D14]
-(the unit flow of [RG.D15], from the photon vertex left of the cut to the one right of it). -/
-theorem MomentumRouting.exists_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS)
-    (hk : Γ.g.gPower ≤ 2) (R₀ : MomentumRouting Γ) :
-    ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion := by
-  obtain ⟨g₁, g₂, v₀, w₀, hvw₀, hv₀, hw₀, hsv, hsw, huniq⟩ := hD.currents
-  obtain ⟨f, hf1, hf2, hf3⟩ := CutGraph.exists_walk_flow (hD.photon_path_avoids hk hv₀ hw₀)
-  have hcons : ∀ x, ∑ e ∈ Γ.g.halfEdgesAt x, f e = photonCharge Γ x := by
-    intro x
-    rw [hf2 x]
-    unfold photonCharge
-    by_cases hx : x = v₀
-    · subst hx; rw [hv₀]; simp [hsv, hvw₀]
-    · by_cases hx' : x = w₀
-      · subst hx'; rw [hw₀]; simp [hsw, hx]
-      · have hp : (Γ.g.kind x).photonFlavor = none := by
-          cases hpx : (Γ.g.kind x).photonFlavor with
-          | none => rfl
-          | some g => rcases huniq x g hpx with h | h <;> contradiction
-        rw [hp]; simp [hx, hx']
-  refine ⟨{ R₀ with qCoeff := f, pair_q := hf1, cons_q := hcons }, fun e he => ?_⟩
-  by_contra hne
-  have := hf3 e hne
-  simp only [decide_eq_true_eq] at this
-  exact this he
-
-/-- **[GE.7] The routing used by the graph values** (amended interface Q-I6, project lead
-2026-12-04: `q`'s path avoids `⋃_R A(R)`, so `Γ` and every `C_RΓ` share one routing): the
-canonical routing with `q`'s path searched off `⋃_R A(R)` ([GE.7p'] with `S = regionUnion`
-[RG.D8]) when it applies; else any routing whose `q` avoids `⋃_R A(R)` (classical choice); else
-the canonical routing [GE.7p]; else any routing; else `none`. For DIS graphs with `gPower ≤ 2`
-the third and fourth branches never occur ([GE.7u]). (That the canonical routing passes its checks
-is the spanning-tree argument [GE.7q], TODO.) (Old: [GE.7p], else any routing, else `none`.) -/
+/-- **[GE.7] The routing used by the graph values:** the canonical routing [GE.7p] when it applies,
+else any routing (classical choice), else `none`. (That a routing exists for connected well-formed
+cut graphs with total photon charge `0`, and that the canonical one passes its checks, is a
+spanning-tree argument, TODO.) -/
 noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
-  match canonicalRoutingAvoiding Γ Γ.regionUnion with
+  match canonicalRouting Γ with
   | some R => some R
   | none =>
     open Classical in
-    if h : ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion then some h.choose
-    else match canonicalRouting Γ with
-      | some R => some R
-      | none => if h : Nonempty (MomentumRouting Γ) then some h.some else none
-
-/-- **[GE.7u] Q-I6: `q` avoids every collinear subgraph.** For a DIS cut graph with `gPower ≤ 2`,
-the routing [GE.7] carries no `q` on any half-edge at a vertex of `⋃_R A(R)` [RG.D8]. -/
-theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) :
-    ∀ Rt ∈ routing Γ, Rt.QAvoids Γ.regionUnion := by
-  intro Rt hRt
-  unfold routing at hRt
-  split at hRt
-  · rename_i R' hR
-    cases hRt
-    exact canonicalRoutingAvoiding_qAvoids Γ _ Rt hR
-  · split at hRt
-    · rename_i h
-      cases hRt
-      exact h.choose_spec
-    · rename_i h
-      exact (h (MomentumRouting.exists_qAvoids_regionUnion hD hk Rt)).elim
-
-/-- **[GE.7v] Q-I6 for every region** (decision Q-I6, project lead 2026-12-04, amended): for every
-graph in `disGraphs nf k` with `k ≤ 2` and every region `R`, the routing [GE.7] satisfies
-`QAvoids (A R)`, the hypothesis of Agent I's [RG.11.7]. -/
-theorem routing_qAvoids {nf k : ℕ} (hk : k ≤ 2) {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k) :
-    ∀ Rt ∈ routing Γ, ∀ R : Region Γ, Rt.QAvoids R.A := by
-  rw [disGraphs, Set.Finite.mem_toFinset] at hΓ
-  intro Rt hRt R
-  exact (routing_qAvoids_regionUnion hΓ.1 (hΓ.2 ▸ hk) Rt hRt).mono
-    (CutGraph.A_subset_regionUnion R)
+    if h : Nonempty (MomentumRouting Γ) then some h.some else none
 
 /-- **[GE.8] Line momentum** (interface N6): the momentum flowing out of `vtx h` along the line of
 `h`, as a function of the full loop momenta and `q`. On a cut line or a virtual line the minus
@@ -867,89 +800,23 @@ def cutReps : List (Fin Γ.g.nH) :=
   (List.finRange Γ.g.nH).filter fun h =>
     Canon.isCut Γ h && Γ.side (Γ.g.vtx h) && Γ.g.field h != .eikonal
 
-/-- **[GE.E14g'] Coordinate loop of a cut line:** the loop whose coordinate half-edge is on the
-line of `h` (either half), if it has a nonzero coefficient on the line and is not the eikonal-cut
-loop. -/
-def coordLoop (t : Term Γ) (h : Fin Γ.g.nH) : Option (Fin Γ.g.loops) :=
-  (List.finRange Γ.g.loops).find? fun j =>
-    t.route.loopCoeff h j != 0 && !eikCoord t.route j &&
-      (t.route.coord j == h || t.route.coord j == Γ.g.pair h)
-
-/-- **[GE.E14g''] One step of the solve-loop assignment** [GE.E14g] for the cut line `h`, with the
-loops `taken` reserved as coordinate loops of the cut lines. -/
-def solveStep (t : Term Γ) (taken : List (Fin Γ.g.loops)) (acc : List (Fin Γ.g.loops))
-    (h : Fin Γ.g.nH) : List (Fin Γ.g.loops) :=
-  match coordLoop t h with
-  | some j => if acc.contains j then acc else acc ++ [j]
-  | none =>
-    match (List.finRange Γ.g.loops).find? (fun j =>
-        t.route.loopCoeff h j != 0 && !acc.contains j && !taken.contains j &&
-          !eikCoord t.route j) with
-    | some j => acc ++ [j]
-    | none => acc
-
 /-- **[GE.E14g] Solve loops** (B25, project lead 2026-12-04: one routing per forward graph, so a
 cut line need not be a loop coordinate): for each cut line in turn, the loop whose minus component
-its `δ⁺` fixes. It is the line's coordinate loop [GE.E14g'] if there is one (so that the old rule,
+its `δ⁺` fixes. It is the loop whose coordinate is that line if there is one (so that the old rule,
 cut lines as coordinates, is kept where it applies), else the first loop with a nonzero coefficient
-on the line that is not taken yet, is no cut line's coordinate loop, and is not the eikonal-cut
-loop. A cut line with no such loop adds nothing; the cut matrix [GE.E14h] is then singular and the
-value `0`. (Old: one pass, so a cut line that is not a coordinate could take a later cut line's
-coordinate loop, leaving that line without a solve loop and the cut matrix singular.) -/
+on the line that is not taken yet and not the eikonal-cut loop. A cut line with no such loop adds
+nothing; the cut matrix [GE.E14h] is then singular and the value `0`. -/
 def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
-  (cutReps (Γ := Γ)).foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) []
-
-/-- **[GE.E14g3]** A solve step appends at most one loop, not yet in the list. -/
-theorem solveStep_cases (t : Term Γ) (taken acc : List (Fin Γ.g.loops)) (h : Fin Γ.g.nH) :
-    solveStep t taken acc h = acc ∨ ∃ j, j ∉ acc ∧ solveStep t taken acc h = acc ++ [j] := by
-  unfold solveStep
-  split
-  · split
-    · exact Or.inl rfl
-    · rename_i j _ hj
-      exact Or.inr ⟨j, by simpa using hj, rfl⟩
-  · split
-    · rename_i j hj
-      refine Or.inr ⟨j, ?_, rfl⟩
-      have := List.find?_some hj
-      simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_eq_eq_not, Bool.not_true,
-        List.contains_eq_mem, decide_eq_false_iff_not] at this
-      exact this.1.1.2
-    · exact Or.inl rfl
-
-/-- **[GE.E14g4] The solve loops are distinct, at most one per cut line.** -/
-theorem solveLoops_nodup_length (t : Term Γ) :
-    (solveLoops t).Nodup ∧ (solveLoops t).length ≤ (cutReps (Γ := Γ)).length := by
-  unfold solveLoops
-  suffices H : ∀ (l : List (Fin Γ.g.nH)) (acc : List (Fin Γ.g.loops)), acc.Nodup →
-      (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).Nodup ∧
-        (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).length ≤
-          acc.length + l.length by
-    simpa using H _ [] List.nodup_nil
-  intro l
-  induction l with
-  | nil => intro acc h; simpa using h
-  | cons e es ih =>
-    intro acc hacc
-    rw [List.foldl_cons]
-    rcases solveStep_cases t ((cutReps (Γ := Γ)).filterMap (coordLoop t)) acc e with h | ⟨j, hj, h⟩
-    · rw [h]
-      have := ih acc hacc
-      exact ⟨this.1, by simp only [List.length_cons]; omega⟩
-    · rw [h]
-      have hnd : (acc ++ [j]).Nodup := by
-        rw [List.nodup_append]
-        refine ⟨hacc, List.nodup_singleton j, ?_⟩
-        intro a ha b hb
-        rw [List.mem_singleton] at hb
-        subst hb
-        rintro rfl
-        exact hj ha
-      have := ih _ hnd
-      refine ⟨this.1, ?_⟩
-      have h2 := this.2
-      simp only [List.length_cons, List.length_append, List.length_nil] at h2 ⊢
-      omega
+  (cutReps (Γ := Γ)).foldl (fun acc h =>
+    let ok : Fin Γ.g.loops → Bool := fun j =>
+      t.route.loopCoeff h j != 0 && !acc.contains j && !eikCoord t.route j
+    match (List.finRange Γ.g.loops).find? (fun j =>
+        ok j && (t.route.coord j == h || t.route.coord j == Γ.g.pair h)) with
+    | some j => acc ++ [j]
+    | none =>
+      match (List.finRange Γ.g.loops).find? ok with
+      | some j => acc ++ [j]
+      | none => acc) []
 
 /-- **[GE.E8] Loop classes:** a loop whose minus component a cut `δ⁺` fixes [GE.E14g] ([LF.9]); a
 target-leg loop, one that runs through the target (a target half-edge depends on it; Lebesgue

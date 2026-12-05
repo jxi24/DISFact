@@ -27,6 +27,11 @@ Open physics/convention questions: `NOTES/questions.md`.
 
 ## Memory safety (laptop)
 
+This section and the ICER rules below apply to the project lead's machine and the project's own
+agents. Outside contributors do not need ICER: they follow `CONTRIBUTING-AGENTS.md` (a local build
+with a memory cap, or the GitHub CI result on their PR).
+
+
 - Never run plain `lake build` (or `lake env lean …`) on the laptop: use `scripts/lake-capped.sh
   build`. It serializes lake runs across all worktrees and caps memory (default 8 GB, override
   with `LAKE_MEM_MAX`); exit code 137 means the cap was hit. Without a systemd user session (containers,
@@ -54,7 +59,8 @@ The project lead works from several agent sessions at once, so all changes reach
 GitHub pull requests on `jxi24/DISFact`:
 - Work on a branch named for the task (e.g. `agent-g-lightfront`, `lead/<topic>`), never
   directly on `main`. Start from the current `origin/main`.
-- Before opening or updating a PR, the full build must pass (ICER, see above). GitHub CI also
+- Before opening or updating a PR, the full build must pass (ICER for the project's own agents, see
+  above; outside contributors: a local capped build or GitHub CI). GitHub CI also
   builds every PR.
 - Push the branch and open the PR with `gh pr create`. In the PR description, list:
   - the blueprint IDs touched and their status (proved / sorry / TODO-def);
@@ -90,3 +96,17 @@ going. While a question is open, it keeps working on whatever does not depend on
   search `PROGRESS.md` with `grep` instead of reading it.
 - `scripts/icer/remote.sh` prints only errors and a summary; `FULL=1` gives the log tail.
 - Agents' reports and PR comments are short bullets; they do not restate the task.
+
+## Outside contributions (project lead, 2026-12-05)
+
+Community contributors run their own agents on public `task` issues (frozen statements, proof
+missing); see `CONTRIBUTING-AGENTS.md`, `.github/workflows/{task-claim,task-lease-expiry,contrib-check}.yml`.
+
+- Contributor PRs are untrusted until reviewed. Never build or run a contributor branch on the
+  laptop or on ICER before the lead has read the whole diff; use GitHub CI only.
+- The lead (an AI lead engineer) labels issues `task` (only frozen statements, with allowed
+  files) and may merge a green proof-only PR (CI `scan`, `build`, `freeze` all pass, no existing
+  statement changed, only allowed files touched) without asking. Anything else, including any
+  `statement-change-approved` label, goes to the project lead.
+- Questions from contributors are answered in GitHub Discussions; contributors never change a
+  statement.
