@@ -242,6 +242,26 @@ theorem tLegs_pdfTree_antiquark (f : Fin nf) :
     tLegs (Γ := pdfTree (.antiquark f)) 0 = [(.antiquark f, true), (.quark f, false)] := by
   rfl
 
+/-- **[GE.27f] The PDF chain of the quark tree graph** [GE.E32]: `hs₁ = [0]` (the quark leaves the
+target towards the left operator), `hs₂ = [4]` (from the right operator back to the target),
+operator sign `1`. -/
+theorem pdfChain_pdfTree_quark (f : Fin nf) (k : Kin nf) (ξ : ℝ) (hk : k.pdf = some (.quark f, ξ))
+    (R : MomentumRouting (pdfTree (.quark f))) :
+    pdfChain (Term.base k R) = some ([0], [4], 1) := by
+  simp [pdfChain, Term.base, hk, hList, walkQuark, nextQuark, findField, isPdfOp,
+    List.finRange, List.find?, Parton.toField, FieldKind.dual]
+  rfl
+
+/-- **[GE.27g] The PDF chain matrix of the tree graph** is the operator's `s γ⁺/2` [GE.E13a] (no
+gluons; the target lines are `1`). -/
+theorem pdfMatD_pdfTree_quark (f : Fin nf) (k : Kin nf) (R : MomentumRouting (pdfTree (.quark f)))
+    (H : HardSplit (pdfTree (.quark f))) (η : ℝ) (d s : ℂ) :
+    pdfMatD (Term.base k R) H η d [0] [4] s = (s / 2) • DiracModel4.γ (cvec ⟨0, 1, 0⟩) := by
+  have hg : gluonReps (Γ := pdfTree (.quark f)) = [] := by
+    simp [gluonReps, List.finRange, Parton.toField, FieldKind.dual]
+  simp [pdfMatD, hg, pdfLineD, chainElemsD, quarkLineD, Term.base, matLine, fone, fmul, fsmul,
+    pdfJunction, List.finRange, flatMatD_vec]
+
 end GE
 
 end DISFact

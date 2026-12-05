@@ -1483,6 +1483,16 @@ noncomputable def flatMatD (H : HardSplit Γ) (d : ℂ) (ts : List (Chain.FTerm 
       (H.lsq : ℂ) • (Chain.toWord w₁).eval (DiracModelD.rules d)
   | none => 0
 
+/-- **[GE.E24h] A single slashed vector passes the pipeline unchanged:** in either scheme,
+`flatMatD` of `c · v̸` is `c γ(v)`. -/
+theorem flatMatD_vec (H : HardSplit Γ) (d c : ℂ) (v : Fin 4 → ℂ) :
+    flatMatD H d [(c, [Chain.Atom.vec v])] = c • DiracModel4.γ v := by
+  have he : Chain.elimN d 1 (c, [Chain.Atom.vec v]) = [(c, [Chain.Atom.vec v])] := rfl
+  cases hx : H.extra <;>
+    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps, Chain.cdrTerm,
+      Chain.elimN, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.pickLabel,
+      Chain.labelFree, Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, he]
+
 /-- **[GE.E24e] Dirac matrix of the chain in `d` dimensions:** the sum over the choices of gluon
 terms of [GE.E24d], reduced by Agent N's pipeline (CDR of `l̸_T`, then elimination of every Lorentz
 pair, crossed or nested; Q-G6, Q-G7), and evaluated in `DiracModelD.rules d` as `w₀ + l_reg² w₁`.
