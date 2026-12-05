@@ -23,6 +23,7 @@ import DISFact.DimReg.Endpoint
 import DISFact.DimReg.EndpointBeta
 import DISFact.DimReg.SplitIsotropic
 import DISFact.DimReg.SplitLebesgue
+import DISFact.DimReg.SplitTranslated
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
 import DISFact.Graphs.LightFront
@@ -58,6 +59,7 @@ import DISFact.Ward.Eikonal
 import DISFact.Ward.WardIdentity
 import DISFact.Ward.CurrentWard
 import DISFact.DimReg.UVSubtraction
+import DISFact.DimReg.SplitUVTerms
 import DISFact.Graphs.SchemeConstants
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
