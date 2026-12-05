@@ -808,6 +808,8 @@ option (b) or by `s`.** Work on B21 is stopped here, as the decision requires.
 Independently of the option: B23 (K-gluon sign) and B24 (hard kinematics) must be fixed first,
 since both change the remainder.
 
+*Check (e) (region-terms agent, 2026-12-05): fails, see B29 (no collinear region for the real interference cut).*
+
 *Decision (project lead, 2026-12-04, #22 comment 7412617427): option (A).* H5 `integrable`, and the
 remainder, are stated per sum of cuts of each forward graph; this settles B12.5, and the change of
 H5's statement is approved by this decision. The B19 (A) mapping (`blobMap`) is extended to the hard
@@ -1043,3 +1045,47 @@ Options:
   target, no blob integral), once that exists.
 Recommendation: (a); it needs no new interface beyond B24 (a). Decided by agent: no lemma is stated
 until then (a vacuous one would break the rule against vacuous statements).
+
+## B29 — per sum of cuts, the remainder is still not integrable: the real interference cut has no collinear region (Q-D3 `attach_not_cut`) — OPEN (region-terms agent, 2026-12-05, #11)
+
+*Found by the region-terms agent in task (e) of the B21 (A) decision (`scripts/b21_cuts_check.py`,
+numpy, < 2 s). Affects:* H5 `integrable` (per forward graph, B25), P3, R.15, and [RG.5] `IsRegion`
+(Q-D3).
+
+**Setup.** The forward graph of the one-loop vertex, `T → a → γ1 → b → γ2 → T` with gluon `a–b`, in
+one photon orientation. It uses the shared routing (target loop `k`, gluon loop `l`), the mapped
+points of B24 (a) ([GE.E14m], `hardPlus` = target loop, [RG.11.d13]), Feynman gauge, and a model
+blob `γ⁻ φ(k)`. Its DIS cuts are:
+- V (virtual): cut on `b–γ2`, with regions `R_c = {T, a}` and `R_H = {T}`;
+- R (real interference): cut on `γ1–b` and `a–b`, with **only `R_H`**. Region `{T, a}` fails
+  `attach_not_cut`, because the gluon `a–b` is a cut `A–H` line. Region `{T, a, b}` leaves `H = {γ1, γ2}`
+  disconnected.
+
+**Result.** At fixed `(k⁺, k_T)` and `0 < l⁺ < K⁺`, where both cuts live:
+- `l_T² · T_HΓ_R` tends to a nonzero constant as `l_T → 0`. The interference graph's initial-state
+  collinear singularity `(k̂ − l)² = −k̂⁺ l_T²/l⁺` is not cancelled by its numerator in Feynman gauge.
+- `Γ_R`, `Γ_V` (exact `l⁻` integral), `C_cΓ_V` and `T_H(1 − C_c)Γ_V` all stay bounded there.
+- So `r_V + r_R ≈ +T_HΓ_R ~ c/l_T²`, and `∫d²l_T` diverges logarithmically for every `l⁺` in
+  `(0, K⁺)`.
+- The mirror orientation is the complex conjugate and adds to this rather than cancelling it.
+
+In Collins's treatment this singularity is removed by the collinear region in which the cut gluon
+runs from `A` on one side of the cut to `H` on the other side. That is a Wilson-line attachment
+across the cut, as in the one-loop PDF graph. Q-D3 excludes exactly this region.
+Initial-state collinear singularities do not cancel between real and virtual cuts (KLN), so the sum
+over cuts cannot repair it.
+
+The soft endpoint `l⁺ → 0`, the original B21 target, was not checked further, because this failure
+comes first.
+
+**Options:**
+- (a) Relax Q-D3: `attach_not_cut` applies only to quark/antiquark (physical-parton) attachments. A
+  gluon attachment may be a cut line, and it becomes a K-gluon (or the physical gluon of Q-I8) across
+  the cut. This changes [RG.5] `IsRegion`, an approved definition. The evaluator then needs the
+  K-gluon numerator on a cut gluon line, and `approxTerm` must treat a cut `A–H` gluon. This is
+  Collins's region set.
+- (b) Use the physical (light-cone) polarization sum on cut gluons. That removes the interference
+  graph's collinear singularity, but it mixes gauges between cuts and changes the evaluator's
+  convention ([GE.E23a]) and the oracles. Not recommended.
+
+**Recommendation: (a).** Work on (e) and (f) is stopped here, as the task requires.
