@@ -30,12 +30,13 @@ theorem canonicalRouting_realEmission_qAvoids :
     ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)), R.QAvoids ({0, 3, 4} : Finset (Fin 5)) := by
   decide
 
-/-- **[GE.24]** In the canonical routing of the real-emission graph every cut line is a loop
-coordinate (a chord), so each cut `δ⁺` fixes the minus component of one loop variable ([LF.9]). -/
-theorem canonicalRouting_realEmission_cut_coord :
-    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)), ∀ h,
-      Canon.isCut (realEmission (0 : Fin 1)) h = true →
-        ∃ j, R.coord j = h ∨ R.coord j = (realEmission (0 : Fin 1)).g.pair h := by
+/-- **[GE.24] The coordinates of the real-emission graph** in the cut-independent routing (B25):
+the right target leg (half-edge `1`, loop `0`) and the cut gluon (half-edge `8`, loop `1`). The
+cut quark line is a tree line; its `δ⁺` is solved by [GE.E14]. (Old: every cut line was a
+coordinate.) -/
+theorem canonicalRouting_realEmission_coord :
+    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)),
+      (List.finRange (realEmission (0 : Fin 1)).g.loops).map R.coord = [1, 8] := by
   decide
 
 /-! ### Q-I6: a labelling for which the canonical `q` path runs through the target -/
@@ -137,24 +138,23 @@ theorem canonicalRoutingAvoiding_vertexCorrLeft :
 
 /-! ### The regulated direction and the UV subtractions on the examples -/
 
-/-- **[GE.26] Real emission: the regulated direction is `e₀ − e₁`** ([GE.E27d]). Both loop
-coordinates are cut lines (the final quark and the emitted gluon, [GE.24]), and the target legs
-carry their sum, so no unit vector avoids the target. The hard loop's regulated momentum runs
-through both cut lines (Agent H's review of #24). -/
+/-- **[GE.26] Real emission: the regulated direction is `e₁`**, the gluon loop ([GE.E27d]): the
+target legs carry loop `0` only [GE.24]. The cut quark line carries `q − ℓ₁` plus the target
+momentum, so the hard loop's regulated momentum runs through both cut lines ([GE.26a]; Agent H's
+review of #24). (Old, with cut lines as coordinates: `e₀ − e₁`.) -/
 theorem hardDirs_realEmission :
     ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)),
-      hardDirs R = [Pi.single ⟨0, by decide⟩ 1 - Pi.single ⟨1, by decide⟩ 1] := by
+      hardDirs R = [Pi.single ⟨1, by decide⟩ 1] := by
   decide
 
 /-- **[GE.26a] Real emission: both cut lines carry `l_reg` with coefficient `±1`**, i.e.
 `c'² = 1` in [GE.E28] (with [GE.E21d] for the unsubstituted base term), so both cut `δ⁺` put
 `l_reg²` in the mass shell and [GE.E28c] gives the `d − 2`-dimensional sphere. -/
 theorem realEmission_cut_regCoeff :
-    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)), ∀ k,
-      Canon.isCut (realEmission (0 : Fin 1)) (R.coord k) = true ∧
-      (∑ i, R.loopCoeff (R.coord k) i *
-        (Pi.single ⟨0, by decide⟩ 1 - Pi.single ⟨1, by decide⟩ 1 :
-          Fin (realEmission (0 : Fin 1)).g.loops → ℤ) i) ^ 2 = 1 := by
+    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)), ∀ h,
+      Canon.isCut (realEmission (0 : Fin 1)) h = true →
+      (∑ i, R.loopCoeff h i *
+        (Pi.single ⟨1, by decide⟩ 1 : Fin (realEmission (0 : Fin 1)).g.loops → ℤ) i) ^ 2 = 1 := by
   decide
 
 /-- **[GE.26b]** Real emission and the handbag have no UV subtraction [GE.19a]. -/

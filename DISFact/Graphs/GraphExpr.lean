@@ -130,13 +130,23 @@ def isCut (h : Fin Γ.g.nH) : Bool :=
   Γ.g.kind (Γ.g.vtx h) != .target && Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
     Γ.side (Γ.g.vtx h) != Γ.side (Γ.g.vtx (Γ.g.pair h))
 
-/-- **[GE.7a'] Root of the spanning tree:** the photon vertex left of the cut if there is one
+/-- **[GE.7a'] Root of the spanning tree:** the photon vertex of smallest index if there is one
 (so that `q` takes a shortest path between the photon vertices, away from the target where
-possible; interface Q-I6), else vertex `0`. -/
+possible; interface Q-I6), else vertex `0`. It does not depend on the cut (B25, project lead
+2026-12-04: one routing per forward graph). (Old: the photon vertex left of the cut.) -/
 def isRoot (v : Fin Γ.g.nV) : Bool :=
-  match (List.finRange Γ.g.nV).find? (fun u => photonCharge Γ u == 1) with
+  match (List.finRange Γ.g.nV).find? (fun u => (Γ.g.kind u).photonFlavor.isSome) with
   | some r => v == r
   | none => v.val == 0
+
+/-- **[GE.7a4] Orientation sign of `q`:** the photon charge [GE.5] of the root, `+1` if the
+root photon vertex is left of the cut, `−1` if it is right of it (`1` without photon vertices).
+The two photon orientations of one forward graph share the routing up to this sign (decision on
+#11, project lead 2026-12-04). -/
+def rootSign : ℤ :=
+  match (List.finRange Γ.g.nV).find? (fun u => (Γ.g.kind u).photonFlavor.isSome) with
+  | some r => photonCharge Γ r
+  | none => 1
 
 /-- **[GE.7b] Breadth-first search** from the root [GE.7a'] through the allowed half-edges,
 `n` sweeps on top of `init`. -/
@@ -149,11 +159,19 @@ def bfsFrom (allowed : Fin Γ.g.nH → Bool) (init : Fin Γ.g.nV → Option (Opt
 def rootInit : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
   fun v => if isRoot Γ v then some none else none
 
-/-- **[GE.7b''] The spanning-tree search:** first through uncut lines only (so that cut lines
-become chords, i.e. loop coordinates whose `δ⁺` fixes a minus component, [LF.9]), then through all
-lines (fallback). -/
+/-- **[GE.7a5]** A line with an end at the target. -/
+def atTarget (h : Fin Γ.g.nH) : Bool :=
+  Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
+
+/-- **[GE.7b''] The spanning-tree search:** first through the lines that do not touch the target,
+then through all lines. The target is reached last, so a loop of the hard part (a vertex or
+self-energy subgraph) closes without running through the target, and its loop variable
+parametrizes that subgraph alone ([GE.19a], Q-G2). The search reads only `vtx`, `pair` and
+`kind`, not the cut, so every cut of a forward graph gets the same tree, chords, loop coefficients
+and coordinates (B25, project lead 2026-12-04). (Old: first through uncut lines, so that cut lines
+became chords; a cut line is now solved by [GE.E14] whether or not it is a coordinate.) -/
 def bfs : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
-  bfsFrom Γ (fun _ => true) (bfsFrom Γ (fun h => !isCut Γ h) (rootInit Γ) Γ.g.nV) Γ.g.nV
+  bfsFrom Γ (fun _ => true) (bfsFrom Γ (fun h => !atTarget Γ h) (rootInit Γ) Γ.g.nV) Γ.g.nV
 
 /-- **[GE.7c] Up half-edge** of a vertex in the spanning tree (`none` at the root). -/
 def up (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) := (bfs Γ v).bind id
@@ -172,9 +190,10 @@ def qPathAux (S : Finset (Fin Γ.g.nV)) : ℕ → Fin Γ.g.nV → List (Fin Γ.g
     | some h => h :: qPathAux S n (Γ.g.vtx (Γ.g.pair h))
     | none => []
 
-/-- **[GE.7c'''] The `q` path** from the right photon vertex. -/
+/-- **[GE.7c'''] The `q` path** from the photon vertex that is not the root. -/
 def qPath (S : Finset (Fin Γ.g.nV)) : List (Fin Γ.g.nH) :=
-  match (List.finRange Γ.g.nV).find? (fun u => photonCharge Γ u == -1) with
+  match (List.finRange Γ.g.nV).find? (fun u =>
+      (Γ.g.kind u).photonFlavor.isSome && !isRoot Γ u) with
   | some r => qPathAux Γ S Γ.g.nV r
   | none => []
 
@@ -220,11 +239,13 @@ def loopCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin �
   else if up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then -subLoop hlen (Γ.g.vtx (Γ.g.pair h))
   else chordCoeff hlen h
 
-/-- **[GE.7m] Candidate `q` coefficients:** `q` flows along the shortest path [GE.7c'''] from
-the left photon vertex to the right one: `+1` out of each path vertex towards the right photon
-vertex, `−1` on the opposite half-edge, `0` elsewhere. -/
+/-- **[GE.7m] Candidate `q` coefficients:** `q` flows along the shortest path [GE.7c'''] between
+the photon vertices, from the left one to the right one: with `σ` the orientation sign [GE.7a4],
+`σ` out of each path vertex towards the non-root photon vertex, `−σ` on the opposite half-edge,
+`0` elsewhere. Only `σ` depends on the cut. -/
 def qCoeff (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : ℤ :=
-  if (qPath Γ S).contains h then -1 else if (qPath Γ S).contains (Γ.g.pair h) then 1 else 0
+  rootSign Γ *
+    if (qPath Γ S).contains h then -1 else if (qPath Γ S).contains (Γ.g.pair h) then 1 else 0
 
 /-- **[GE.7n] Candidate coordinates:** the chord representatives. -/
 def coord (hlen : (chords Γ).length = Γ.g.loops) (j : Fin Γ.g.loops) : Fin Γ.g.nH :=
@@ -376,6 +397,8 @@ theorem canonicalRoutingAvoiding_qAvoids (Γ : CutGraph nf) (S : Finset (Fin Γ.
       subst hR
       show Canon.qCoeff S h = 0
       unfold Canon.qCoeff
+      rw [mul_eq_zero]
+      right
       split
       · rename_i hc
         exact absurd hS (Canon.qPath_avoids S h (List.contains_iff_mem.mp hc)).1
