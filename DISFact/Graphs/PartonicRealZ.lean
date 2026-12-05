@@ -239,8 +239,9 @@ theorem realWpp_closed (μ : ℝ) {Q2 z : ℝ} (hQ : 0 < Q2) (hz₀ : 0 < z) (hz
 
 /-- **[G.37.R11] Real-emission integrand of the coefficient function** `C₂ = F₂/z` at fixed `z`
 (coefficient of `a_s e_q²`; Born `δ(1 − z)`): [G.37.R8] divided by `z`. This is the textbook
-normalization `F₂ = x Σ e_q² C₂ ⊗ f` (`NOTES/blockers.md` B25: the `F2` slot of the main theorems
-needs `F₂/x`, and the partonic `F₂/z` is its partonic value under option (a)). -/
+normalization `F₂ = x Σ e_q² C₂ ⊗ f`. B26 (lead, 2026-12-04, option (b)): the `F2` slot is the
+physical `F₂` and the main theorems carry the factor `x` through [G.3a] `StructFn.weight`, so the
+coefficient function is this `C₂ = F₂/z`. -/
 noncomputable def realC2 (μ Q2 : ℝ) (ε : ℂ) (z : ℝ) : ℂ :=
   realF2 μ Q2 z ε / (z : ℂ)
 
@@ -682,6 +683,59 @@ theorem realC2Coeff_regular (μ : ℝ) {Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (h0 :
     rw [realC2_eq hQ h0 h1 hz, ← one_sub_mul_betaGen 1 ε hz, ← one_sub_mul_betaGen 2 ε hz,
       ← one_sub_mul_betaGen 3 ε hz]
     ring
+
+/-- **[G.37.R17] Quark-number sum rule at one loop: real `δ` coefficient = −2 F_V.** For `Q² > 0`
+and `0 < ‖ε‖ < 1/2`, the `δ(1 − z)` coefficient of real emission ([G.37.R13], the `ε`-continued
+`∫₀¹ C₂ dz`) cancels exactly the virtual `2F_V` of the one-loop vertex ([G.37.V7]):
+`realC2Delta + 2 F_V = 0`, for every `ε` in the range, not only as `ε → 0`. So the first moment
+`∫₀¹ dz` of the bare one-loop partonic `F₂/z` of a quark (real `+` Born × `2F_V`) vanishes in
+`d` dimensions (conservation of the vector current), and the bare one-loop coefficient
+`⟨realC2Delta + 2F_V, C₂, 0⟩` is the pure plus distribution `⟨0, C₂, 0⟩`. This checks the relative
+normalization of the real (`realPref`, phase space with `S_ε`) and virtual (`(4π)^ε Γ(1−ε)²`)
+pieces in Lean, independently of the oracles; it is consistent with the textbook `N = 1` moment
+`C⁽¹⁾_{2,q}(1) = 0`. -/
+theorem realC2Delta_add_two_vertexFormFactor (μ : ℝ) {Q2 : ℝ} (hQ : 0 < Q2) {ε : ℂ} (h0 : ε ≠ 0)
+    (h1 : ‖ε‖ < 1 / 2) :
+    realC2Delta μ Q2 ε + 2 * PartonicV.vertexFormFactor radialDimReg μ Q2 ε = 0 := by
+  have h1' : ‖ε‖ < 1 := by linarith
+  have hre : ε.re < 1 / 2 := (re_le_norm ε).trans_lt h1
+  have hre' : -(1 / 2) < ε.re := by have := neg_le_of_abs_le (abs_re_le_norm ε); linarith
+  have hne : ∀ a : ℂ, a.re ≠ 0 → a ≠ 0 := fun a h ha => h (by rw [ha]; rfl)
+  have e1 : (1 : ℂ) - ε ≠ 0 := hne _ (by simp; linarith)
+  have e2 : (1 : ℂ) - 2 * ε ≠ 0 := hne _ (by simp; linarith)
+  have e3 : (2 : ℂ) - 2 * ε ≠ 0 := hne _ (by simp; linarith)
+  have e4 : (1 : ℂ) + ε ≠ 0 := hne _ (by simp; linarith)
+  have e5 : (2 : ℂ) + ε ≠ 0 := hne _ (by simp; linarith)
+  have hGm : Gamma (-ε) ≠ 0 :=
+    SE.Gamma_ne_zero_of_norm_lt_one (neg_ne_zero.mpr h0) (by rw [norm_neg]; exact h1')
+  have hG2 : Gamma (1 - 2 * ε) ≠ 0 := Gamma_ne_zero_of_re_pos (by simp; linarith)
+  have hGp : Gamma (1 + ε) ≠ 0 := Gamma_ne_zero_of_re_pos (by simp; linarith)
+  have hπ : (4 * Real.pi : ℂ) ^ ε ≠ 0 :=
+    cpow_ne_zero_iff.mpr (Or.inl (by exact_mod_cast (by positivity : (4 * Real.pi) ≠ 0)))
+  have g1 : Gamma (1 - ε) = -ε * Gamma (-ε) := by
+    rw [show (1 : ℂ) - ε = -ε + 1 by ring, Gamma_add_one _ (neg_ne_zero.mpr h0)]
+  have g2 : Gamma (2 - ε) = (1 - ε) * Gamma (1 - ε) := by
+    rw [show (2 : ℂ) - ε = (1 - ε) + 1 by ring, Gamma_add_one _ e1]
+  have g3 : Gamma (2 - 2 * ε) = (1 - 2 * ε) * Gamma (1 - 2 * ε) := by
+    rw [show (2 : ℂ) - 2 * ε = (1 - 2 * ε) + 1 by ring, Gamma_add_one _ e2]
+  have g4 : Gamma (3 - 2 * ε) = (2 - 2 * ε) * Gamma (2 - 2 * ε) := by
+    rw [show (3 : ℂ) - 2 * ε = (2 - 2 * ε) + 1 by ring, Gamma_add_one _ e3]
+  have g5 : Gamma (2 + ε) = (1 + ε) * Gamma (1 + ε) := by
+    rw [show (2 : ℂ) + ε = (1 + ε) + 1 by ring, Gamma_add_one _ e4]
+  have g6 : Gamma (3 + ε) = (2 + ε) * Gamma (2 + ε) := by
+    rw [show (3 : ℂ) + ε = (2 + ε) + 1 by ring, Gamma_add_one _ e5]
+  have G2 : Gamma 2 = 1 := by
+    rw [show (2 : ℂ) = 1 + 1 by norm_num, Gamma_add_one 1 one_ne_zero, Gamma_one, mul_one]
+  have G3 : Gamma 3 = 2 := by
+    rw [show (3 : ℂ) = 2 + 1 by norm_num, Gamma_add_one 2 two_ne_zero, G2, mul_one]
+  rw [realC2Delta_eq μ hQ h0 h1', PartonicV.vertexFormFactor_radialDimReg μ hQ h0 h1]
+  simp only [realPref, realCoef, realB1, realB2, realB3, msbarFactor, FR.transverseDim]
+  rw [g6, g5, g4, g3, g2, G2, G3, Gamma_one, g1]
+  have e2' : (1 : ℂ) - ε * 2 ≠ 0 := by rwa [mul_comm]
+  have hG2' : Gamma (1 - ε * 2) ≠ 0 := by rwa [mul_comm]
+  rw [show (1 : ℂ) - 2 * ε = 1 - ε * 2 by ring]
+  field_simp
+  ring
 
 end PartonicR
 

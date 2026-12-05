@@ -31,9 +31,8 @@ Q-G29 for the quark-left legs, Q-G8 for the antiquark-left legs).
 * The limit `Q → ∞` is needed: the handbag is exact only at leading power (`K̸ → q⁻γ⁺`,
   `k⁺ → xP⁺`), and `disGraphs nf 0` also holds graphs with both currents on different quark
   lines of a four-leg blob, which are power suppressed.
-* `NOTES/blockers.md` B25 (open): the main theorems need `F₂/x`, not `F₂`, in the `F2` slot. If
-  the lead takes option (a) there, the left side becomes `F₂⁽⁰⁾/x` and the factor `x` on the
-  right is dropped. -/
+* B26 (lead, 2026-12-04, option (b)): the `F2` slot is the physical `F₂`, so the right side
+  carries the factor `x` (the main theorems carry it through [G.3a] `StructFn.weight`). -/
 theorem born_check {th : QCDTheory} (ren : MSbarScheme th radialDimReg)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) {x μr : ℝ} (hx₀ : 0 < x) (hx₁ : x < 1)
     (hμr : 0 < μr) (ε : ℂ) :
