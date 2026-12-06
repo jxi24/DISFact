@@ -1,6 +1,3 @@
-/-
-Copyright (c) 2026 DISFact contributors. All rights reserved.
--/
 import DISFact.DimReg.SplitHardLoop
 import DISFact.DimReg.SplitUVTerms
 
@@ -154,7 +151,8 @@ theorem transverseDR_gaussian (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSpa
   rw [transverseDR, gaussian_profile, radialDRAny_const_mul ⟨gaussAdmissible hc⟩]
   ring
 
-/-- **[P0.G1.h12]** For `Re x > 0`, `Ω_x · [radial continuation of e^{−(cρ)²}](x) = π^{x/2} c^{−x}`. -/
+/-- **[P0.G1.h12]** For `Re x > 0`,
+`Ω_x · [radial continuation of e^{−(cρ)²}](x) = π^{x/2} c^{−x}`. -/
 theorem sphereArea_mul_radialDRAny_gaussRadial {c : ℝ} (hc : 0 < c) {x : ℂ} (hx : 0 < x.re) :
     sphereArea x * radialDRAny (gaussRadial c) x = (Real.pi : ℂ) ^ (x / 2) * (c : ℂ) ^ (-x) := by
   have hG : Gamma (x / 2) ≠ 0 := Gamma_ne_zero_of_re_pos (by simpa using hx)
@@ -167,7 +165,8 @@ theorem integrable_gaussParallel (r : ℕ) {c : ℝ} (hc : 0 < c) (q : Euclidean
       ((Real.exp (-(c ^ 2 * ‖v + q‖ ^ 2)) : ℝ) : ℂ) := by
   have hb : 0 < ((c : ℂ) ^ 2).re := by rw [← ofReal_pow, ofReal_re]; positivity
   have h0 : Integrable fun w : EuclideanSpace ℝ (Fin r) => cexp (-((c : ℂ) ^ 2) * ‖w‖ ^ 2) := by
-    simpa using GaussianFourier.integrable_cexp_neg_mul_sq_norm_add hb 0 (0 : EuclideanSpace ℝ (Fin r))
+    simpa using
+      GaussianFourier.integrable_cexp_neg_mul_sq_norm_add hb 0 (0 : EuclideanSpace ℝ (Fin r))
   refine (h0.comp_add_right q).congr (Eventually.of_forall fun v => ?_)
   simp only [ofReal_exp]
   push_cast
@@ -185,7 +184,8 @@ theorem integral_gaussParallel (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSp
     push_cast
     ring_nf
   rw [e, integral_add_right_eq_self (fun w : EuclideanSpace ℝ (Fin r) =>
-    cexp (-((c : ℂ) ^ 2) * ‖w‖ ^ 2)) q, GaussianFourier.integral_cexp_neg_mul_sq_norm hb, finrank_euclideanSpace_fin]
+    cexp (-((c : ℂ) ^ 2) * ‖w‖ ^ 2)) q, GaussianFourier.integral_cexp_neg_mul_sq_norm hb,
+    finrank_euclideanSpace_fin]
 
 /-- **[P0.G1.h15]** Algebra: `π^{(s−r)/2} c^{−(s−r)} (π/c²)^{r/2} = c^{−s} π^{s/2}`. -/
 theorem gaussian_alg {c : ℝ} (hc : 0 < c) (r : ℕ) (s : ℂ) :
@@ -206,5 +206,50 @@ theorem gaussian_alg {c : ℝ} (hc : 0 < c) (r : ℕ) (s : ℂ) :
     Real.log_div Real.pi_pos.ne' (by positivity), Real.log_pow]
   push_cast
   ring
+
+/-- **[P0.G1.h16] Gaussian generators are good, with value `c^{−s} π^{s/2}`.** The transverse
+continuation is `A(s) e^{−c²‖v+q‖²}`, so [P0.H0] `splitDR_of_ball_full` applies; `A(s)(π/c²)^{r/2}`
+equals `c^{−s} π^{s/2}` on `Re s > r`, hence off a discrete set, hence everywhere (normal forms). -/
+theorem splitGood_gaussian_of_ball_full (r : ℕ) {c : ℝ} (hc : 0 < c)
+    (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (gaussian r) c) q) ∧
+      splitDR r (translate (rescale (gaussian r) c) q) =
+        fun s => (c : ℂ) ^ (-s) * (Real.pi : ℂ) ^ (s / 2) := by
+  set A : ℂ → ℂ := fun s => sphereArea (s - r) * radialDRAny (gaussRadial c) (s - r) with hAdef
+  set K : EuclideanSpace ℝ (Fin r) → ℂ :=
+    fun v => ((Real.exp (-(c ^ 2 * ‖v + q‖ ^ 2)) : ℝ) : ℂ) with hKdef
+  set F : ℂ → ℂ := fun _ => ((Real.pi : ℂ) / (c : ℂ) ^ 2) ^ ((r : ℂ) / 2) with hFdef
+  set E : ℂ → ℂ := fun s => (c : ℂ) ^ (-s) * (Real.pi : ℂ) ^ (s / 2) with hEdef
+  have hsub : ∀ s : ℂ, AnalyticAt ℂ (fun s : ℂ => s - (r : ℂ)) s := fun s => by fun_prop
+  have hA : MeromorphicOn A univ := fun s _ => by
+    have h1 : AnalyticAt ℂ (sphereArea ∘ fun s : ℂ => s - (r : ℂ)) s :=
+      AnalyticAt.comp (g := sphereArea) (f := fun s : ℂ => s - (r : ℂ))
+        (analyticAt_sphereArea (s - r)) (hsub s)
+    have h2 : MeromorphicAt (radialDRAny (gaussRadial c) ∘ fun s : ℂ => s - (r : ℂ)) s :=
+      MeromorphicAt.comp_analyticAt (g := fun s : ℂ => s - (r : ℂ))
+        (meromorphicOn_radialDRAny (gaussRadial c) (s - r) trivial) (hsub s)
+    exact h1.meromorphicAt.mul h2
+  have hF : MeromorphicOn F univ := fun s _ => MeromorphicAt.const _ s
+  have hKint : Integrable K := integrable_gaussParallel r hc q
+  obtain ⟨hst, heq⟩ := splitDR_of_ball_full (f := translate (rescale (gaussian r) c) q) hA
+    (g := fun _ => K) hF 0
+    (Eventually.of_forall fun s v => transverseDR_gaussian r hc q s v)
+    (fun _ _ => differentiable_const _) (fun _ _ _ => hKint.integrableOn)
+    (Eventually.of_forall fun _ => ⟨hKint, integral_gaussParallel r hc q⟩)
+  have hEan : ∀ s, AnalyticAt ℂ E s := fun s =>
+    (analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr hc)).mul
+      (analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr Real.pi_pos))
+  have hAF : (fun s => A s * F s) =ᶠ[codiscrete ℂ] E := by
+    refine eventuallyEq_codiscrete_of_codiscreteWithin (fun s hs => (hA s hs).mul (hF s hs))
+      (fun s _ => (hEan s).meromorphicAt) (isOpen_rightHalf (r : ℝ)) (rightHalf_nonempty _)
+      (Filter.mem_of_superset (self_mem_codiscreteWithin _) fun s (hs : (r : ℝ) < s.re) => ?_)
+    have hx : 0 < (s - r).re := by simp only [sub_re, natCast_re]; linarith
+    change sphereArea (s - r) * radialDRAny (gaussRadial c) (s - r) * F s = E s
+    rw [sphereArea_mul_radialDRAny_gaussRadial hc hx]
+    exact gaussian_alg hc r s
+  refine ⟨⟨⟨1, hst⟩, fun v => ?_⟩, eq_of_meromorphicNFOn_of_codiscrete
+    (meromorphicNFOn_splitDR r _) (fun s _ => (hEan s).meromorphicNFAt) (heq.trans hAF)⟩
+  rw [gaussian_profile]
+  exact nonempty_radialAdmissible_const_mul ⟨gaussAdmissible hc⟩ _
 
 end DISFact.DR
