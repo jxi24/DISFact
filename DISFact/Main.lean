@@ -10,6 +10,26 @@ dim reg itself is constructed, decision of the project lead, 2026-12-02, B11).
 Quantifier order: the coefficients `C` are chosen **before** the target (`∃ C, ∀ T`), which is
 what universality means.
 
+## Proof map (one-loop milestone [P5.1])
+
+How the argument is wired in Lean (review of 2026-12-06):
+
+* [P5.1] `dis_factorization_oneLoop` (this file) picks `C := coeff ren` ([A.1]) with
+  `CoeffFn.Regular` from [A.3] `coeff_regular` (sorry), and applies
+* [P5.1a] `oneLoop_bound_of_R15_P4_P3` (`Assembly/Factorize.lean`), which combines
+  * [R.15] `F_eq_remainder_add_regionTerms` (sorry): `F` = ∑_Γ ∫ remainder + lim_ε ∑ region terms;
+  * [P4] `tendsto_sum_regionTermValue` (sorry): the region terms tend to `∑ C ⊗ f`;
+  * [P3] `remainder_bound` (proved from H4, H5): the remainder is power suppressed, through
+    [P3.e] → the abstract [P3.A] (`Subtraction/RemainderAbstract.lean`, no physics input).
+* P2 (the subtraction recursion `C_R Γ = T_R(Γ − ∑_{R'<R} C_{R'} Γ)`, Collins §10.8) enters only
+  through the definitions `subtractionTerm` [P2.d1] and `remainder` [P2.d3]; its theorems
+  ([P2.1]–[P2.7]) are checks, not inputs to P3–P5.
+* P1 (Ward identities, `Ward/`) and [W.1] are not yet used by [P4] or anything above it. The
+  all-order K-gluon route is #56.
+
+The all-order theorems [P5.F] and [P5] are still `sorry`: they need the `all-orders` issues
+#47–#60 (in particular H4/H5 beyond `k ≤ 2`, #47).
+
 Differences from the blueprint's Lean sketch (approved by the project lead, `NOTES/questions.md`
 Q16):
 * `F` takes the renormalization scale `μr` (index `k` = coefficient of
@@ -50,7 +70,10 @@ open Filter Asymptotics Set
 /-- **[P5.F] Milestone: `dis_factorization` in Feynman gauge.** The statement of
 `dis_factorization` with the extra hypothesis `ξ = 1` (`NOTES/questions.md` Q5: Feynman gauge
 first, then general covariant gauge). This is the first proof target; the general theorem below
-replaces it once the proof is extended to all `ξ`. -/
+replaces it once the proof is extended to all `ξ`.
+
+**All-orders:** H4/H5 are one-loop (#47); see the `all-orders` issues #47–#60. Feynman gauge (#57).
+-/
 theorem dis_factorization_feynmanGauge {th : QCDTheory} (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) : -- H2
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
@@ -88,7 +111,13 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
           - (i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
               conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
-  sorry
+  -- The whole one-loop argument is [P5.1a] (`Assembly/Factorize.lean`): [R.15] and [P4] give the
+  -- same ε → 0 limit, and [P3] bounds the remainder. This proof only fixes `C := coeff ren` before
+  -- the target and adds `CoeffFn.Regular` ([A.3]). It is proved conditionally on the
+  -- unproved [R.15], [P4], [A.3] and the TODO-defs they use.
+  exact ⟨coeff ren, fun j i a rr rf => coeff_regular ren hren j i a rr rf,
+    fun T hT hfin hLR hPC k hk i x μr μf hμr hμf =>
+      oneLoop_bound_of_R15_P4_P3 ren hren T hT hfin hLR hPC hk i x hμr hμf⟩
 
 /-- **[P5.V] (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a
 nontrivial target** (decision of the project lead, 2026-12-03). For every theory in Feynman gauge
@@ -133,7 +162,10 @@ scales `μ_r`, `μ_f`, the structure function at `g_s` power `k` (coefficient of
 ([G.3a] `StructFn.weight`, decision of the project lead, 2026-12-04, B26; `F2` is the physical
 `F₂ = x Σ e² (f_q + f_q̄)` at tree level) (with `C^{(j)}` the
 coefficient of `a_s^j`; decision Q-D6, 2026-12-02) is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`, for
-some `p > 0` and `N`. -/
+some `p > 0` and `N`.
+
+**All-orders:** needs every `all-orders` issue (#47–#60), including general ξ (#57) and the K-gluon
+route (#56). -/
 theorem dis_factorization {th : QCDTheory}
     (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) : -- H2
     ∃ C : ℕ → StructFn → Parton th.nf → ℝ → ℝ → CoeffFn, -- chosen before the target
