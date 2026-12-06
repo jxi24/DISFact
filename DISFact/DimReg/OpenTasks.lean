@@ -1,5 +1,6 @@
 import DISFact.DimReg.SplitHardLoopLebesgue
 import DISFact.DimReg.SplitUVTerms
+import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.SplitGaussian
 
 /-!
@@ -45,14 +46,20 @@ translated, rescaled product `∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}
 theorem splitGood_propagatorProductC_massive (r : ℕ)
     (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ lowerSlit)
     {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
-    SplitGood r (translate (rescale (propagatorProductC r l) c) q) := by sorry
+    SplitGood r (translate (rescale (propagatorProductC r l) c) q) :=
+  splitGood_translate_rescale_propagatorProductC_lowerSlit l hl hc q
 
 /-- **[P0.G2a] (TODO) Massive real-mass generators are good** (#44): `Mᵢ > 0`, any `bᵢ ∈ ℂ`
 (the case `μᵢ = Mᵢ²` of [P0.G2], via [P0.E1.1]). -/
 theorem splitGood_propagatorProduct_massive (r : ℕ)
     (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 < t.2.1)
     {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
-    SplitGood r (translate (rescale (propagatorProduct r l) c) q) := by sorry
+    SplitGood r (translate (rescale (propagatorProduct r l) c) q) := by
+  rw [← propagatorProductC_ofReal_sq]
+  refine splitGood_translate_rescale_propagatorProductC_lowerSlit _ ?_ hc q
+  simp only [List.mem_map]
+  rintro _ ⟨t, ht, rfl⟩
+  exact ofReal_sq_mem_lowerSlit (hl t ht)
 
 /-- **[P0.G3] (TODO) Massless bubble, convergent-strip case** (#45). For `Re a, Re b > 0` and
 `p ≠ 0` (one parallel dimension) the massless bubble integrand is good and its regulated value is
