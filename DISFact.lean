@@ -26,6 +26,7 @@ import DISFact.DimReg.SplitLebesgue
 import DISFact.DimReg.SplitTranslated
 import DISFact.DimReg.SplitHardLoop
 import DISFact.DimReg.SplitHardLoopLebesgue
+import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.EndpointBetaGen
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
