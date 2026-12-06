@@ -776,4 +776,114 @@ theorem bub_uv_piece {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
   obtain ⟨i, e⟩ := setIntegral_compl_Ioo hR0 i1 i2
   exact ⟨i, by rw [e, e1, e2]⟩
 
+/-! ### The ball piece -/
+
+/-- **[P0.G3.h40]** At a parallel point `t ∉ {0, −q}`, `c ↦ g(c, t)` is entire. -/
+theorem differentiable_bubG {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (q : ℝ) {t : ℝ}
+    (h0 : t ≠ 0) (h1 : t + q ≠ 0) : Differentiable ℂ fun c => bubG a b q c t := by
+  have hA : 0 < t ^ 2 := by positivity
+  have hB : 0 < (t + q) ^ 2 := by positivity
+  refine (differentiable_integral_Ioo_cpow (integrableOn_bubW ha hb) (φ := fun x => bubQ q x t)
+    (by unfold bubQ; fun_prop) (lt_min hA hB) (hi := max (t ^ 2) ((t + q) ^ 2))
+    (fun x hx => ?_)).2
+  have hx0 := hx.1.le
+  have hx1 : 0 ≤ 1 - x := by linarith [hx.2]
+  have e1 := min_le_left (t ^ 2) ((t + q) ^ 2)
+  have e2 := min_le_right (t ^ 2) ((t + q) ^ 2)
+  have e3 := le_max_left (t ^ 2) ((t + q) ^ 2)
+  have e4 := le_max_right (t ^ 2) ((t + q) ^ 2)
+  simp only [bubQ]
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_left e1 hx0, mul_le_mul_of_nonneg_left e2 hx1]
+  · nlinarith [mul_le_mul_of_nonneg_left e3 hx0, mul_le_mul_of_nonneg_left e4 hx1]
+
+/-- **[P0.G3.h41]** On the ball `|t| < R`, `Q_x(t) ≤ (R + |q|)²`. -/
+theorem bubQ_le_ball {q R t x : ℝ} (ht : t ∈ Ioo (-R) R) (hx : x ∈ Ioo (0 : ℝ) 1) :
+    bubQ q x t ≤ (R + |q|) ^ 2 := by
+  have hx0 := hx.1.le
+  have hx1 : 0 ≤ 1 - x := by linarith [hx.2]
+  have ht' : |t| ≤ R := (abs_lt.mpr ht).le
+  have h1 : t ^ 2 ≤ (R + |q|) ^ 2 := by
+    rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (by linarith [abs_nonneg q]) 2
+  have h2 : (t + q) ^ 2 ≤ (R + |q|) ^ 2 := by
+    rw [← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) ((abs_add_le t q).trans (by linarith)) 2
+  simp only [bubQ]
+  nlinarith [mul_le_mul_of_nonneg_left h1 hx0, mul_le_mul_of_nonneg_left h2 hx1]
+
+/-- **[P0.G3.h42] The ball piece is holomorphic** (T3d). For `q ≠ 0`, any `R` and
+`Re a + Re c₀ + ½ > 0`, `Re b + Re c₀ + ½ > 0`, `g(c₀, ·)` is integrable on `(−R, R)` and
+`c ↦ ∫_{−R}^{R} g(c, t) dt` is complex differentiable at `c₀`. -/
+theorem bub_ir {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q : ℝ} (hq : q ≠ 0) (R : ℝ)
+    {c₀ : ℂ} (hac : 0 < a.re + c₀.re + 1 / 2) (hbc : 0 < b.re + c₀.re + 1 / 2) :
+    IntegrableOn (bubG a b q c₀) (Ioo (-R) R) ∧
+      DifferentiableAt ℂ (fun c => ∫ t in Ioo (-R) R, bubG a b q c t) c₀ := by
+  set δ := min (a.re + c₀.re + 1 / 2) (b.re + c₀.re + 1 / 2) / 2
+  have hδ : 0 < δ := by simp only [δ]; exact half_pos (lt_min hac hbc)
+  set ε := min a.re b.re / 2
+  have hε : 0 < ε := half_pos (lt_min ha hb)
+  set σ' := min (c₀.re - δ) (-1 / 2 - ε)
+  have hσ1 : σ' < -1 / 2 := by
+    have : σ' ≤ -1 / 2 - ε := min_le_right _ _
+    linarith
+  have hδa : δ ≤ (a.re + c₀.re + 1 / 2) / 2 := by
+    simp only [δ]; linarith [min_le_left (a.re + c₀.re + 1 / 2) (b.re + c₀.re + 1 / 2)]
+  have hδb : δ ≤ (b.re + c₀.re + 1 / 2) / 2 := by
+    simp only [δ]; linarith [min_le_right (a.re + c₀.re + 1 / 2) (b.re + c₀.re + 1 / 2)]
+  have hεa : ε ≤ a.re / 2 := by simp only [ε]; linarith [min_le_left a.re b.re]
+  have hεb : ε ≤ b.re / 2 := by simp only [ε]; linarith [min_le_right a.re b.re]
+  have hσa : 0 < a.re + σ' + 1 / 2 := by
+    rcases min_choice (c₀.re - δ) (-1 / 2 - ε) with h | h <;> simp only [σ', h] <;> linarith
+  have hσb : 0 < b.re + σ' + 1 / 2 := by
+    rcases min_choice (c₀.re - δ) (-1 / 2 - ε) with h | h <;> simp only [σ', h] <;> linarith
+  have hΦ := integrable_bubH a b hq (c := (σ' : ℂ)) (by simpa using hσ1) (by simpa using hσa)
+    (by simpa using hσb)
+  obtain ⟨hae, hB⟩ := (integrable_prod_iff (measurable_bubH a b q _).aestronglyMeasurable).mp hΦ
+  set C : ℝ := (R + |q|) ^ 2 + 1
+  have hC : 1 ≤ C := by simp only [C]; nlinarith [sq_nonneg (R + |q|)]
+  set K : ℝ := C ^ (c₀.re + δ - σ')
+  set bound : ℝ → ℝ := fun t => K * ∫ x, ‖bubH a b q (σ' : ℂ) (t, x)‖ ∂(volume.restrict (Ioo (0 : ℝ) 1))
+  have hbound : Integrable bound (volume.restrict (Ioo (-R) R)) := (hB.const_mul K).integrableOn
+  have hmeas : ∀ c : ℂ, AEStronglyMeasurable (bubG a b q c) (volume.restrict (Ioo (-R) R)) :=
+    fun c => ((measurable_bubH a b q c).stronglyMeasurable.integral_prod_right'
+      (ν := volume.restrict (Ioo (0 : ℝ) 1))).aestronglyMeasurable
+  have hball : ∀ c ∈ Metric.ball c₀ δ, σ' ≤ c.re ∧ c.re ≤ c₀.re + δ := fun c hc => by
+    rw [Metric.mem_ball, dist_eq_norm] at hc
+    have := abs_re_le_norm (c - c₀)
+    rw [sub_re] at this
+    have h := abs_lt.mp (lt_of_le_of_lt this hc)
+    have : σ' ≤ c₀.re - δ := min_le_left _ _
+    constructor <;> linarith [h.1, h.2]
+  have hbd : ∀ᵐ t ∂(volume.restrict (Ioo (-R) R)), ∀ c ∈ Metric.ball c₀ δ,
+      ‖bubG a b q c t‖ ≤ bound t := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo, ae_restrict_of_ae hae] with t ht hint c hc
+    obtain ⟨hc1, hc2⟩ := hball c hc
+    refine (norm_integral_le_of_norm_le (hint.norm.const_mul K) ?_).trans
+      (by rw [integral_const_mul])
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+    have hQ := bubQ_pos hq hx t
+    have hQC : bubQ q x t ≤ C := by have := bubQ_le_ball (q := q) ht hx; simp only [C]; linarith
+    simp only [bubH, norm_mul, norm_cpow_eq_rpow_re_of_pos hQ, ofReal_re]
+    have e : bubQ q x t ^ c.re = bubQ q x t ^ σ' * bubQ q x t ^ (c.re - σ') := by
+      rw [← Real.rpow_add hQ]; ring_nf
+    have h1 : bubQ q x t ^ (c.re - σ') ≤ C ^ (c.re - σ') :=
+      Real.rpow_le_rpow hQ.le hQC (by linarith)
+    have h2 : C ^ (c.re - σ') ≤ K := Real.rpow_le_rpow_of_exponent_le hC (by linarith)
+    rw [e]
+    have hp : 0 ≤ bubQ q x t ^ σ' := Real.rpow_nonneg hQ.le _
+    calc ‖bubW a b x‖ * (bubQ q x t ^ σ' * bubQ q x t ^ (c.re - σ'))
+        ≤ ‖bubW a b x‖ * (bubQ q x t ^ σ' * K) := by gcongr; exact h1.trans h2
+      _ = K * (‖bubW a b x‖ * bubQ q x t ^ σ') := by ring
+  have hdiff : ∀ᵐ t ∂(volume.restrict (Ioo (-R) R)),
+      DifferentiableOn ℂ (fun c => bubG a b q c t) (Metric.ball c₀ δ) := by
+    have h0 : ∀ᵐ t ∂(volume : Measure ℝ), t ∉ ({0, -q} : Set ℝ) :=
+      measure_eq_zero_iff_ae_notMem.mp ((Set.toFinite _).measure_zero _)
+    filter_upwards [ae_restrict_of_ae h0] with t ht
+    simp only [mem_insert_iff, mem_singleton_iff, not_or] at ht
+    exact (differentiable_bubG ha hb q ht.1 (by intro h; apply ht.2; linarith)).differentiableOn
+  refine ⟨Integrable.mono' hbound (hmeas c₀) ?_,
+    differentiableAt_integral_of_holo hδ hbound (fun c _ => hmeas c) hdiff hbd⟩
+  filter_upwards [hbd] with t ht
+  exact ht c₀ (Metric.mem_ball_self hδ)
+
 end DISFact.DR
