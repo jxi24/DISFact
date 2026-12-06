@@ -1,7 +1,8 @@
 # Plan: the open DimReg task issues #37, #38, #39 (2026-12-06)
 
-Status: plan only. Nothing is claimed and no statement changes. Written for the project lead, so
-that the three `hard` issues can be split into smaller task issues.
+Status: plan. Nothing is claimed. The sub-tasks are filed as issues: T1 is #43, T2 is #44, T3 is #45 and
+T4 is #46. Their statements were settled with the project lead on 2026-12-06 (§6), but they are not yet
+in the code. #37, #38 and #39 are blocked on them.
 
 | Issue | Blueprint ID | Declaration | Used downstream? |
 |---|---|---|---|
@@ -144,7 +145,68 @@ Each field of `DimReg.WilsonAxioms`:
 4. T5 `scaling` and `translation`, which closes #39.
 5. T6 (#38).
 
-## 5. Questions for the lead (no statement change proposed)
+## 5. Questions for the lead (answered 2026-12-06)
 
-- **Q1.** None of P0.M2, P0a.4 or P0b is used downstream. Should they stay as public `task` issues while T4 is missing? A contributor who claims #37 will hit the Re a ≤ 0 case.
-- **Q2.** Should T1–T4 become separate `task` issues with frozen helper statements? That way the community work could land in pieces.
+- **Q1/Q2.** T1–T4 are filed as #43–#46. Each states the issues it blocks, and #37–#39 each carry a
+  comment listing their blockers. The helper statements are settled in §6. Adding `task` labels is the
+  project lead's step, once the statements are in the code.
+
+## 6. Decided statements (project lead, 2026-12-06)
+
+**Placement (import cycle).**
+- `masslessBubble` is in `MasterIntegrals.lean`, which `ComplexMass.lean` imports.
+- `radialDimReg_eq_lebesgue` and `radialDimReg_wilsonAxioms` are in `WilsonAxioms.lean`, which every DimReg file imports.
+- The whole split / hard-loop chain is downstream of both files, so none of the three can be proved where it stands.
+- Decision: move all three, statements unchanged, into a new downstream file `DISFact/DimReg/OpenTasks.lean`. The new helpers below go in the same file. The File lines of #37–#39 get updated with the move.
+
+**Statements.** Every docstring starts with its ID. Each statement compiled against `main` with `sorry`.
+Namespace `DISFact.DR`.
+
+```lean
+/-- **[P0.G1]** (T1, #43) Gaussian generators are good, value `c^{−s} π^{s/2}` for every `s`. -/
+theorem splitGood_gaussian (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (gaussian r) c) q) ∧
+      splitDR r (translate (rescale (gaussian r) c) q) =
+        fun s => (c : ℂ) ^ (-s) * (Real.pi : ℂ) ^ (s / 2)
+
+/-- **[P0.G2]** (T2, #44) Massive complex-mass generators (masses in `lowerSlit`, any `bᵢ`). -/
+theorem splitGood_propagatorProductC_massive (r : ℕ)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ lowerSlit)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProductC r l) c) q)
+
+/-- **[P0.G2a]** (T2, #44) Massive real-mass generators (`Mᵢ > 0`, any `bᵢ`). -/
+theorem splitGood_propagatorProduct_massive (r : ℕ)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 < t.2.1)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProduct r l) c) q)
+
+/-- **[P0.G3]** (T3, #45) Massless bubble, convergent-strip case `Re a, Re b > 0`. -/
+theorem splitGood_masslessBubble {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
+    (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 0) :
+    SplitGood 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) ∧
+      splitDR 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) =ᶠ[codiscrete ℂ] fun s =>
+        (Real.pi : ℂ) ^ (s / 2) * ((‖p‖ ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b) *
+          (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
+          (Gamma a * Gamma b * Gamma (s - a - b))
+
+/-- **[P0.G4]** (T4, #46) Every complex-mass generator (masses in `complexMassDomain`, so
+`μ = 0` is allowed; any `bᵢ`). -/
+theorem splitGood_propagatorProductC (r : ℕ)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ complexMassDomain)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProductC r l) c) q)
+
+/-- **[P0.G4a]** (T4, #46) Every real-mass generator (`Mᵢ ≥ 0`, any `bᵢ`). -/
+theorem splitGood_propagatorProduct (r : ℕ)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 ≤ t.2.1)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProduct r l) c) q)
+```
+
+Choices behind these statements:
+- **T1:** equality holds for every `s`, since `splitDR` is in normal form and the right side is entire.
+- **T2:** goodness only.
+- **T3:** `r = 1` only, the same integrand and right side as #37.
+- **T4:** freezes the outcome, not the IR-continuation lemma; whoever proves it chooses the lemma's form.
+- **Still open:** translation invariance of generator values (for P0b `translation`). It will be a T5 item; it has no issue yet.
