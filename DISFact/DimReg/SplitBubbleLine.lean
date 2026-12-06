@@ -256,4 +256,241 @@ theorem bub_full (a b : ℂ) {q : ℝ} (hq : q ≠ 0) {c : ℂ} (hc : c.re < -1 
     show a + c + 1 / 2 + (b + c + 1 / 2) = a + b + 2 * c + 1 by ring]
   ring
 
+/-! ### Continuation by a recurrence -/
+
+/-- **[P0.G3.d7] Iterated recurrence:** `Ψ₀(N, c) = 𝒥_N(c)`,
+`Ψ_{K+1}(N, c) = A(c) Ψ_K(N + 1, c − 1) + B_N(c)`. -/
+noncomputable def recIter (J B : ℕ → ℂ → ℂ) (A : ℂ → ℂ) : ℕ → ℕ → ℂ → ℂ
+  | 0, N, c => J N c
+  | K + 1, N, c => A c * recIter J B A K (N + 1) (c - 1) + B N c
+
+/-- **[P0.G3.h16]** `Ψ_K(N, ·)` is meromorphic on `Re c < c₀ + K`. -/
+theorem meromorphicAt_recIter {J B : ℕ → ℂ → ℂ} {A : ℂ → ℂ} {c₀ : ℝ}
+    (hJ : ∀ N, ∀ c : ℂ, c.re < c₀ → MeromorphicAt (J N) c) (hA : MeromorphicOn A univ)
+    (hB : ∀ N, MeromorphicOn (B N) univ) :
+    ∀ (K : ℕ) N, ∀ c : ℂ, c.re < c₀ + K → MeromorphicAt (recIter J B A K N) c := by
+  intro K
+  induction K with
+  | zero => intro N c hc; simpa [recIter] using hJ N c (by simpa using hc)
+  | succ K ih =>
+    intro N c hc
+    have h0 : MeromorphicAt (recIter J B A K (N + 1)) ((fun c : ℂ => c - 1) c) :=
+      ih (N + 1) (c - 1) (by simp; push_cast at hc; linarith)
+    have hg : AnalyticAt ℂ (fun c : ℂ => c - 1) c := by fun_prop
+    have h1 : MeromorphicAt (recIter J B A K (N + 1) ∘ fun c : ℂ => c - 1) c :=
+      MeromorphicAt.comp_analyticAt (g := fun c : ℂ => c - 1) (x := c) h0 hg
+    have e : recIter J B A (K + 1) N = fun c => A c * recIter J B A K (N + 1) (c - 1) + B N c :=
+      rfl
+    rw [e]
+    exact ((hA c trivial).mul h1).add (hB N c trivial)
+
+/-- **[P0.G3.h17]** One more step of the recurrence does not change `Ψ_K(N, c)` for
+`Re c < c₀ + K`. -/
+theorem recIter_succ_eq {J B : ℕ → ℂ → ℂ} {A : ℂ → ℂ} {c₀ : ℝ}
+    (hrec : ∀ N, ∀ c : ℂ, c.re < c₀ → J N c = A c * J (N + 1) (c - 1) + B N c) :
+    ∀ (K : ℕ) N, ∀ c : ℂ, c.re < c₀ + K → recIter J B A (K + 1) N c = recIter J B A K N c := by
+  intro K
+  induction K with
+  | zero => intro N c hc; simp only [recIter]; exact (hrec N c (by simpa using hc)).symm
+  | succ K ih =>
+    intro N c hc
+    have h := ih (N + 1) (c - 1) (by simp; push_cast at hc; linarith)
+    change A c * recIter J B A (K + 1) (N + 1) (c - 1) + B N c =
+      A c * recIter J B A K (N + 1) (c - 1) + B N c
+    rw [h]
+
+/-- **[P0.G3.h18]** Any number of further steps does not change `Ψ_K(N, c)` for
+`Re c < c₀ + K`. -/
+theorem recIter_add_eq {J B : ℕ → ℂ → ℂ} {A : ℂ → ℂ} {c₀ : ℝ}
+    (hrec : ∀ N, ∀ c : ℂ, c.re < c₀ → J N c = A c * J (N + 1) (c - 1) + B N c) (j : ℕ) :
+    ∀ (K : ℕ) N, ∀ c : ℂ, c.re < c₀ + K → recIter J B A (K + j) N c = recIter J B A K N c := by
+  induction j with
+  | zero => intro K N c _; rfl
+  | succ j ih =>
+    intro K N c hc
+    rw [← add_assoc, recIter_succ_eq hrec (K + j) N c (by push_cast; linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]),
+      ih K N c hc]
+
+/-- **[P0.G3.h19] Meromorphic continuation by a recurrence.** If every `𝒥_N` is meromorphic on
+`Re c < c₀`, `A` and every `B_N` are meromorphic on `ℂ`, and
+`𝒥_N(c) = A(c) 𝒥_{N+1}(c − 1) + B_N(c)` for `Re c < c₀`, then `𝒥₀` agrees on `Re c < c₀` with a
+function meromorphic on `ℂ`. -/
+theorem exists_meromorphic_of_recurrence {J B : ℕ → ℂ → ℂ} {A : ℂ → ℂ} {c₀ : ℝ}
+    (hJ : ∀ N, ∀ c : ℂ, c.re < c₀ → MeromorphicAt (J N) c) (hA : MeromorphicOn A univ)
+    (hB : ∀ N, MeromorphicOn (B N) univ)
+    (hrec : ∀ N, ∀ c : ℂ, c.re < c₀ → J N c = A c * J (N + 1) (c - 1) + B N c) :
+    ∃ G : ℂ → ℂ, MeromorphicOn G univ ∧ ∀ c : ℂ, c.re < c₀ → G c = J 0 c := by
+  set κ : ℂ → ℕ := fun c => ⌈c.re - c₀⌉₊ + 1
+  have hκ : ∀ c : ℂ, c.re < c₀ + κ c := fun c => by
+    have := Nat.le_ceil (c.re - c₀)
+    simp only [κ]; push_cast; linarith
+  refine ⟨fun c => recIter J B A (κ c) 0 c, fun c₁ _ => ?_, fun c hc => ?_⟩
+  · set K₁ := ⌈c₁.re + 1 - c₀⌉₊ + 1
+    have hK₁ : c₁.re < c₀ + K₁ := by
+      have := Nat.le_ceil (c₁.re + 1 - c₀)
+      simp only [K₁]; push_cast; linarith
+    have hloc : ∀ᶠ c in 𝓝 c₁, recIter J B A K₁ 0 c = recIter J B A (κ c) 0 c := by
+      filter_upwards [(isOpen_lt continuous_re continuous_const).mem_nhds
+        (show c₁ ∈ {c : ℂ | c.re < c₁.re + 1} by simp)] with c hc
+      have hle : κ c ≤ K₁ := by
+        simp only [κ, K₁]
+        have hc' : c.re < c₁.re + 1 := hc
+        exact Nat.add_le_add_right (Nat.ceil_mono (by linarith)) 1
+      have h := recIter_add_eq hrec (K₁ - κ c) (κ c) 0 c (hκ c)
+      rwa [Nat.add_sub_cancel' hle] at h
+    exact (meromorphicAt_recIter hJ hA hB K₁ 0 c₁ hK₁).congr
+      (hloc.filter_mono nhdsWithin_le_nhds)
+  · have h := recIter_add_eq hrec (κ c) 0 0 c (by simpa using hc)
+    rw [zero_add] at h
+    exact h
+
+/-! ### Holomorphic parameter integrals over `(0, 1)` -/
+
+/-- **[P0.G3.h20]** `c ↦ ∫₀¹ ψ(x) φ(x)^c dx` is entire when `ψ` is integrable and `φ` stays in a
+fixed interval `[lo, hi]`, `lo > 0`; the integrand is integrable for every `c`. -/
+theorem differentiable_integral_Ioo_cpow {ψ : ℝ → ℂ} (hψ : IntegrableOn ψ (Ioo 0 1)) {φ : ℝ → ℝ}
+    (hφ : Measurable φ) {lo hi : ℝ} (hlo : 0 < lo) (hφb : ∀ x ∈ Ioo (0 : ℝ) 1, φ x ∈ Icc lo hi) :
+    (∀ c : ℂ, IntegrableOn (fun x => ψ x * ((φ x : ℝ) : ℂ) ^ c) (Ioo 0 1)) ∧
+      Differentiable ℂ fun c : ℂ => ∫ x in Ioo (0 : ℝ) 1, ψ x * ((φ x : ℝ) : ℂ) ^ c := by
+  have hmeas : ∀ c : ℂ, AEStronglyMeasurable (fun x => ψ x * ((φ x : ℝ) : ℂ) ^ c)
+      (volume.restrict (Ioo (0 : ℝ) 1)) := fun c =>
+    hψ.aestronglyMeasurable.mul ((measurable_ofReal.comp hφ).pow_const c).aestronglyMeasurable
+  have hnorm : ∀ x ∈ Ioo (0 : ℝ) 1, ‖((φ x : ℝ) : ℂ)‖ ∈ Icc lo hi := fun x hx => by
+    have h := hφb x hx
+    rw [norm_real, Real.norm_of_nonneg (hlo.le.trans h.1)]; exact h
+  have hbd : ∀ c₀ c : ℂ, ‖c - c₀‖ < 1 → ∀ x ∈ Ioo (0 : ℝ) 1,
+      ‖ψ x * ((φ x : ℝ) : ℂ) ^ c‖ ≤ ‖ψ x‖ * cpowBound lo hi c₀ := fun c₀ c hc x hx => by
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_left (norm_cpow_le_cpowBound hlo (hnorm x hx) hc) (norm_nonneg _)
+  refine ⟨fun c => ?_, fun c₀ => ?_⟩
+  · refine Integrable.mono' (hψ.norm.mul_const (cpowBound lo hi c)) (hmeas c) ?_
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+    exact hbd c c (by simp) x hx
+  · refine differentiableAt_integral_of_holo one_pos
+      (bound := fun x => ‖ψ x‖ * cpowBound lo hi c₀) (hψ.norm.mul_const _)
+      (fun c _ => hmeas c) ?_ ?_
+    · filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+      have h0 : ((φ x : ℝ) : ℂ) ≠ 0 := by
+        exact_mod_cast (hlo.trans_le (hφb x hx).1).ne'
+      exact ((differentiable_id.const_cpow (Or.inl h0)).const_mul (ψ x)).differentiableOn
+    · filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx c hc
+      rw [Metric.mem_ball, dist_eq_norm] at hc
+      exact hbd c₀ c hc x hx
+
+/-! ### Bounds in the UV region -/
+
+/-- **[P0.G3.h21]** For `t ≥ R ≥ 2|u| + 1`: `t/2 ≤ t + u` and `1 ≤ t + u`. -/
+theorem bub_uv_lin {u R t : ℝ} (hR : 2 * |u| + 1 ≤ R) (ht : R ≤ t) : t / 2 ≤ t + u ∧ 1 ≤ t + u := by
+  have := neg_abs_le u
+  have := abs_nonneg u
+  constructor <;> linarith
+
+/-- **[P0.G3.h22]** For `t ≥ R ≥ 2|u| + 1`, `m ≥ 0` and `Re c ≤ σ ≤ 0`:
+`‖((t + u)² + m)^c‖ ≤ (t/2)^{2σ}`. -/
+theorem bub_uv_bound {u R t m : ℝ} (hR : 2 * |u| + 1 ≤ R) (ht : R ≤ t) (hm : 0 ≤ m) {c : ℂ}
+    {σ : ℝ} (hcσ : c.re ≤ σ) (hσ : σ ≤ 0) :
+    ‖(((t + u) ^ 2 + m : ℝ) : ℂ) ^ c‖ ≤ (t / 2) ^ (2 * σ) := by
+  obtain ⟨h1, h2⟩ := bub_uv_lin hR ht
+  have ht2 : 0 < t / 2 := by linarith [abs_nonneg u]
+  have hQ1 : 1 ≤ (t + u) ^ 2 + m := by nlinarith
+  have hQ2 : (t / 2) ^ 2 ≤ (t + u) ^ 2 + m := by nlinarith
+  rw [norm_cpow_eq_rpow_re_of_pos (by linarith)]
+  calc ((t + u) ^ 2 + m) ^ c.re ≤ ((t + u) ^ 2 + m) ^ σ :=
+        Real.rpow_le_rpow_of_exponent_le hQ1 hcσ
+    _ ≤ ((t / 2) ^ 2) ^ σ := Real.rpow_le_rpow_of_nonpos (by positivity) hQ2 hσ
+    _ = (t / 2) ^ (2 * σ) := by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul ht2.le]; norm_num
+
+/-- **[P0.G3.h23]** `(t/2)^{2σ}` is integrable on `(R, ∞)` for `σ < −½`, `R > 0`. -/
+theorem integrableOn_half_rpow {σ : ℝ} (hσ : σ < -1 / 2) {R : ℝ} (hR : 0 < R) :
+    IntegrableOn (fun t : ℝ => (t / 2) ^ (2 * σ)) (Ioi R) := by
+  have h := (integrableOn_Ioi_rpow_of_lt (a := 2 * σ) (by linarith) hR).const_mul
+    ((1 / 2 : ℝ) ^ (2 * σ))
+  refine IntegrableOn.congr_fun (f := fun t : ℝ => (1 / 2 : ℝ) ^ (2 * σ) * t ^ (2 * σ)) h
+    (fun t ht => ?_) measurableSet_Ioi
+  have : (0 : ℝ) < t := hR.trans ht
+  simp only
+  rw [div_eq_mul_one_div t 2, Real.mul_rpow this.le (by norm_num)]
+  ring
+
+/-- **[P0.G3.h24a]** Derivative of `t ↦ (t + u) ((t + u)² + m)^c` where `(t + u)² + m > 0`:
+`(1 + 2c) Q^c − 2c m Q^{c−1}`. -/
+theorem bub_hasDerivAt {u m t : ℝ} (hQ : 0 < (t + u) ^ 2 + m) (c : ℂ) :
+    HasDerivAt (fun t : ℝ => ((t + u : ℝ) : ℂ) * (((t + u) ^ 2 + m : ℝ) : ℂ) ^ c)
+      ((1 + 2 * c) * (((t + u) ^ 2 + m : ℝ) : ℂ) ^ c -
+        2 * c * m * (((t + u) ^ 2 + m : ℝ) : ℂ) ^ (c - 1)) t := by
+  set X : ℂ := (((t + u) ^ 2 + m : ℝ) : ℂ) with hX
+  have hX0 : X ≠ 0 := by rw [hX]; exact_mod_cast hQ.ne'
+  have h1 : HasDerivAt (fun t : ℝ => (((t + u) ^ 2 + m : ℝ) : ℂ)) (((2 * (t + u) : ℝ)) : ℂ) t := by
+    have : HasDerivAt (fun t : ℝ => (t + u) ^ 2 + m) (2 * (t + u)) t := by
+      have := (((hasDerivAt_id t).add_const u).pow 2).add_const m
+      simpa using this
+    exact this.ofReal_comp
+  have hcp : HasDerivAt (fun z : ℂ => z ^ c) (c * X ^ (c - 1)) X :=
+    (hasStrictDerivAt_cpow_const (ofReal_mem_slitPlane.mpr hQ)).hasDerivAt
+  have h2 := hcp.comp t h1
+  have h3 : HasDerivAt (fun t : ℝ => ((t + u : ℝ) : ℂ)) 1 t := by
+    have := ((hasDerivAt_id t).add_const u).ofReal_comp
+    simpa using this
+  have h4 := h3.mul h2
+  refine h4.congr_deriv ?_
+  simp only [Function.comp_apply, ← hX]
+  have hsub : X ^ (c - 1) = X ^ c / X := by rw [cpow_sub _ _ hX0, cpow_one]
+  have key : ((t + u : ℝ) : ℂ) ^ 2 = X - m := by rw [hX]; push_cast; ring
+  rw [hsub]
+  field_simp
+  push_cast at key ⊢
+  linear_combination (2 * c * X ^ c) * key
+
+/-- **[P0.G3.h24] Integration by parts in the UV region.** For `Re c < −½`, `m ≥ 0` and
+`R ≥ 2|u| + 1`, with `Q(t) = (t + u)² + m`:
+`(1 + 2c) ∫_R^∞ Q^c = −(R + u) Q(R)^c + 2c m ∫_R^∞ Q^{c−1}` (both integrals converge). -/
+theorem bub_ibp {c : ℂ} (hc : c.re < -1 / 2) {u m R : ℝ} (hm : 0 ≤ m) (hR : 2 * |u| + 1 ≤ R) :
+    IntegrableOn (fun t : ℝ => (((t + u) ^ 2 + m : ℝ) : ℂ) ^ c) (Ioi R) ∧
+    (1 + 2 * c) * ∫ t in Ioi R, (((t + u) ^ 2 + m : ℝ) : ℂ) ^ c =
+      -(((R + u : ℝ) : ℂ) * (((R + u) ^ 2 + m : ℝ) : ℂ) ^ c) +
+        2 * c * m * ∫ t in Ioi R, (((t + u) ^ 2 + m : ℝ) : ℂ) ^ (c - 1) := by
+  have hR0 : 0 < R := by linarith [abs_nonneg u]
+  set Q : ℝ → ℝ := fun t => (t + u) ^ 2 + m
+  have hint : ∀ c : ℂ, c.re < -1 / 2 → IntegrableOn (fun t : ℝ => ((Q t : ℝ) : ℂ) ^ c) (Ioi R) :=
+    fun c hc => by
+      refine Integrable.mono' (integrableOn_half_rpow hc hR0) ?_ ?_
+      · exact (((measurable_ofReal.comp (by fun_prop : Measurable Q)).pow_const c)).aestronglyMeasurable
+      · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+        exact bub_uv_bound hR (le_of_lt ht) hm le_rfl (by linarith)
+  have hc1 : (c - 1).re < -1 / 2 := by simp; linarith
+  refine ⟨hint c hc, ?_⟩
+  have hQpos : ∀ t, R ≤ t → 0 < Q t := fun t ht => by
+    have := (bub_uv_lin hR ht).2; simp only [Q]; nlinarith
+  set f : ℝ → ℂ := fun t => ((t + u : ℝ) : ℂ) * ((Q t : ℝ) : ℂ) ^ c
+  set f' : ℝ → ℂ := fun t => (1 + 2 * c) * ((Q t : ℝ) : ℂ) ^ c - 2 * c * m * ((Q t : ℝ) : ℂ) ^ (c - 1)
+  have hderiv : ∀ t, R ≤ t → HasDerivAt f (f' t) t := fun t ht =>
+    bub_hasDerivAt (hQpos t ht) c
+  have hlim : Tendsto f atTop (𝓝 0) := by
+    have hpos : 0 < -(2 * c.re + 1) := by linarith
+    have hT : Tendsto (fun t : ℝ => 4 * (t / 2) ^ (2 * c.re + 1)) atTop (𝓝 0) := by
+      have := (tendsto_rpow_neg_atTop hpos).comp (tendsto_id.atTop_div_const two_pos)
+      simpa [neg_neg] using this.const_mul 4
+    refine squeeze_zero_norm' ?_ hT
+    filter_upwards [eventually_ge_atTop R] with t ht
+    obtain ⟨h1, h2⟩ := bub_uv_lin hR ht
+    have ht2 : 0 < t / 2 := by linarith
+    simp only [f, norm_mul, norm_real, Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < t + u)]
+    have hb := bub_uv_bound hR ht hm le_rfl (by linarith : c.re ≤ 0)
+    have htu : t + u ≤ 4 * (t / 2) := by have := le_abs_self u; linarith
+    calc (t + u) * ‖((Q t : ℝ) : ℂ) ^ c‖ ≤ (4 * (t / 2)) * (t / 2) ^ (2 * c.re) :=
+          mul_le_mul htu hb (norm_nonneg _) (by positivity)
+      _ = 4 * (t / 2) ^ (2 * c.re + 1) := by
+          rw [Real.rpow_add ht2, Real.rpow_one]; ring
+  have hf'int : IntegrableOn f' (Ioi R) :=
+    ((hint c hc).const_mul _).sub ((hint (c - 1) hc1).const_mul _)
+  have hibp := integral_Ioi_of_hasDerivAt_of_tendsto
+    (hderiv R le_rfl).continuousAt.continuousWithinAt (fun t ht => hderiv t (le_of_lt ht))
+    hf'int hlim
+  simp only [f'] at hibp
+  rw [integral_sub ((hint c hc).const_mul _) ((hint (c - 1) hc1).const_mul _), integral_const_mul,
+    integral_const_mul, zero_sub] at hibp
+  simp only [f] at hibp
+  linear_combination hibp
+
 end DISFact.DR
