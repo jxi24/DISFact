@@ -1444,7 +1444,10 @@ inductive PairProj (Γ : CutGraph nf)
   | gluon (hL hR : Fin Γ.g.nH)
 
 /-- **[GE.11e] Kind of a one-loop UV-divergent subgraph** with an option (iii) subtraction (B12,
-G.35 docstring; Agent M's spec on PR #14). -/
+G.35 docstring; Agent M's spec on PR #14).
+
+**All-orders:** only the one-loop vertex and quark self-energy; no gluon/ghost self-energies, no
+nested or overlapping subgraphs (#49). -/
 inductive UVKind
   | vertex
   | selfEnergy
@@ -2848,7 +2851,9 @@ candidate [GE.E27d], integrated along its first loop with a nonzero entry that i
 eikonal-cut loop of a PDF graph (whose plus component is pinned, [GE.E31]); a tree when there is
 none and the target rows have full rank (no direction at all avoids the target); otherwise
 `other`. (Old: the first loop with a nonzero entry; the same for DIS graphs, which have no eikonal
-lines.) -/
+lines.)
+
+**All-orders:** two or more hard loops give `.other` (value `0`) (#50). -/
 noncomputable def hardShape {Γ : CutGraph nf} (R : MomentumRouting Γ) : HardShape Γ.g.loops :=
   match hardDirs R with
   | [c] =>
@@ -3350,7 +3355,10 @@ the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), p
 **Cut step (B25, B24 (a)).** The cut `δ⁺` are solved jointly for the minus components of the solve
 loops [GE.E14g] with the Jacobian [GE.E14a]. A term with `hardPlus` evaluates its hard factors at
 the on-shell `k̂⁺` and the blob at `(k̂⁺, k⁻_exact, k_T)`, with the Jacobian factor of [GE.E14m]: the
-same pointwise form as in [GE.14] (region-terms agent's question 2 on #22). -/
+same pointwise form as in [GE.14] (region-terms agent's question 2 on #22).
+
+**All-orders:** `.other` terms (several hard loops), counterterm graphs, PDF counterterms and the
+gluon operator give `0` (#50). -/
 noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
   if t.pdfCt.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
   else
@@ -3394,7 +3402,9 @@ def disKin (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
 and the quark self-energy), as `uvSub` entries [GE.11f]: a loop whose lines are all uncut and none
 at the target, and which runs through either exactly one quark and one gluon line (a quark
 self-energy) or exactly three lines with a current vertex on them (the current vertex). In the
-spanning-tree routing a loop's lines are the fundamental cycle of its chord. -/
+spanning-tree routing a loop's lines are the fundamental cycle of its chord.
+
+**All-orders:** detects only single-loop subgraphs with 2 or 3 lines (#49). -/
 def uvSubsOf {Γ : CutGraph nf} (R : MomentumRouting Γ) : List (UVSub Γ) :=
   (List.finRange Γ.g.loops).filterMap fun u =>
     let lines := (List.finRange Γ.g.nH).filter fun h =>

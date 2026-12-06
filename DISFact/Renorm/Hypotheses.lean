@@ -118,7 +118,9 @@ results justify the hypothesis; none of them is formalized, and none discharges 
 quark self-energy [G.34a] is finite. It is target independent; it pins the one-loop quark field
 counterterm, which the DIS and PDF sums of a fixed target do not (they see only one combination of
 the field and current counterterms, `NOTES/blockers.md` B16), and so gives the one-loop Ward
-identity [W.1]. -/
+identity [W.1].
+
+**All-orders:** `se_finite` pins only the one-loop quark counterterm `ct (ctQuark f 1)` (#54). -/
 structure FiniteFor (T : TargetSubgraph th.nf) (K : ℕ) : Prop where
   dis_finite : ∀ k, k ≤ K → ∀ i (x Q μr : ℝ), 0 < x → x < 1 → 0 < Q → 0 < μr →
     ∃ L, Tendsto (ren.disSum T k i x Q μr) (𝓝[≠] 0) (𝓝 L)

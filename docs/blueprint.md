@@ -93,7 +93,7 @@ H1's functional is built, not assumed: write the integral in spherical coordinat
 | P1 | Graphical Ward identity: summed over attachments, A⁺ gluons leaving A and attaching to H equal attachments to an eikonal (Wilson) line | Feynman rules, BRST/Slavnov–Taylor at graph level |
 | P2 | Subtraction identity: with C\_R Γ = T\_R(Γ − Σ\_{R' < R} C\_{R'} Γ), the sum over regions reproduces Γ up to a remainder | Region poset only (pure combinatorics) |
 | P3 | Remainder bound: the remainder in P2 is power suppressed | P2, H4, H5 |
-| P4 | Assembly: after P1, the sum of C\_R terms over all graphs reorganizes into C ⊗ f, with C target-independent and f the MS-bar PDF | P1, P2, H2, H3 |
+| P4 | Assembly: after P1, the sum of C\_R terms over all graphs reorganizes into C ⊗ f, with C target-independent and f the MS-bar PDF | P1, P2, H2, H3 (in Lean, P1 is not yet used by P4; all-order route #56) |
 | P5 | Main theorem | P3, P4 |
 
 ### Main theorem (Lean sketch)

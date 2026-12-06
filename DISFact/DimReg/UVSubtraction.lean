@@ -46,7 +46,9 @@ By [G.35s.5], [G.35s.6] and [G.35s.7], its dim-reg value is the MS-bar counterte
 when `ε ↦ A(ε)` is differentiable at `0`. Valid for the real-target integrand (`K⁺ > 0`); see
 `NOTES/report-agent-M-phaseT-vertex.md` §5 for exact `K⁺ = 0` kinematics. For `r = 0` integrands
 that depend on `t` only; the 4-dimensional `termEval` with `k_T ≠ 0` uses the ray version
-[G.35s.d9]. -/
+[G.35s.d9].
+
+**All-orders:** one subtraction per subgraph at `r = 0`; forests needed beyond one loop (#49). -/
 noncomputable def uvSubtraction (F : ℂ → ℝ → ℂ) (μ : ℝ) (ε : ℂ) (t : ℝ) : ℂ :=
   uvLead (F ε) + uvLogCoeff (F ε) / ((t : ℂ) + (μ : ℂ) ^ 2) - uvCompensator F * uvBump μ t
 

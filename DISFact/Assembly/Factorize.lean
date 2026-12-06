@@ -46,7 +46,10 @@ of the remainder only for large `Q`; at a `Q` where it is not integrable `∫` i
 `0`, [B12.v1]), and the existence of the `ε`-limit is asserted (`Tendsto` instead of
 `limUnder`). The UV subtractions of `disIntegrand` [G.35], with their finite compensators,
 reproduce the MS-bar counterterms at one loop (option (iii′) of B12, decision of the project lead,
-2026-12-04; [G.35s.5]), so no finite-renormalization term appears. -/
+2026-12-04; [G.35s.5]), so no finite-renormalization term appears.
+
+**All-orders:** one-loop split with a 4-d remainder (#48); restate without `k ≤ 2` once H4/H5 do
+(#53). -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
@@ -83,7 +86,9 @@ finiteness, H4 and H5, one `k ≤ 2`, `i`, `x` and positive scales, the structur
 `ε`-limits ([R.15], restated by
 decision of the project lead, 2026-12-03, and [P4]) agree by uniqueness of limits, and [P3]
 bounds the remainder. What P5.1 adds: the choice `C := coeff ren` before the target, and
-`CoeffFn.Regular`. -/
+`CoeffFn.Regular`.
+
+**All-orders:** `k ≤ 2` and `FiniteFor T 2` only because H4/H5 and R.15 are one-loop (#53). -/
 theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)

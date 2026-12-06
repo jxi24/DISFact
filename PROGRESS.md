@@ -9,7 +9,7 @@ Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with 
 (waits on a convention decision or another agent's work); **sorry** = stated, proof TODO;
 **proved** = no `sorry` in the proof. A **proved** row can still depend on `sorryAx` through a
 TODO-def in its statement or a `sorry` lemma it uses: P3 `remainder_bound`, W.1
-`ct_ctCurrent_eq_ctQuark` and P5.1a `oneLoop_bound_of_R15_P4_P3` are proved only conditionally.
+`ct_ctCurrent_eq_ctQuark`, P5.1a and P5.1 `dis_factorization_oneLoop` are proved only conditionally.
 
 Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge; orders in
 powers of g_s/(4π)) → **P5.F** `dis_factorization_feynmanGauge` (all orders; needs B1/Q10 and
@@ -1596,7 +1596,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
 | P5.F | `DISFact.dis_factorization_feynmanGauge` | `DISFact/Main.lean` | theorem | sorry | Milestone: `dis_factorization` in Feynman gauge |
-| P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | sorry | First milestone: one loop, Feynman gauge |
+| P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | proved | First milestone: one loop, Feynman gauge |
 | P5.V | `DISFact.oneLoop_hypotheses_nonvacuous` | `DISFact/Main.lean` | theorem | sorry | (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a nontrivial target |
 | P5 | `DISFact.dis_factorization` | `DISFact/Main.lean` | theorem | sorry | Leading-twist factorization of inclusive DIS |
 | RG.11 | `DISFact.approx` | `DISFact/Regions/Approximator.lean` | def | TODO-def | TODO-def. Approximator |

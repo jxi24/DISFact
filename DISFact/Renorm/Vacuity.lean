@@ -106,7 +106,9 @@ variable {th : QCDTheory} {D : DimReg}
 /-- **[H2.d6] One-loop MS-bar scheme from its pole coefficients:** the counterterm of a vertex
 kind of order `1` is `c_k S_ε / ε`, every other counterterm is `0`;
 `Z^{(0)}_{ab} = δ_{ab} δ(1 − z)`, `Z^{(1)}_{ab} = P_{ab} S_ε / ε` (each part of the coefficient
-function multiplied by `S_ε / ε`), and `Z^{(j)} = 0` for `j ≥ 2`. -/
+function multiplied by `S_ε / ε`), and `Z^{(j)} = 0` for `j ≥ 2`.
+
+**All-orders:** one-loop witness only; there is no all-order non-vacuity statement yet (#58). -/
 noncomputable def oneLoop (c : VertexKind th.nf → ℂ) (P : Parton th.nf → Parton th.nf → CoeffFn) :
     MSbarScheme th D where
   ct k ε := if k.ctOrder = some 1 then c k * (msbarFactor ε / ε) else 0
