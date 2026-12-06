@@ -218,4 +218,146 @@ theorem hasDerivAt_feynMassIntegralC {M M' : ℝ → Fin (n + 1) → ℂ} {t₀ 
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => by ring
 
+/-- **[P0.G4.h28a]** `∏ Γ(b + eᵢ) = bᵢ ∏ Γ(b)`. -/
+theorem prod_Gamma_add_single {b : Fin (n + 1) → ℂ} (hb : ∀ j, 0 < (b j).re) (i : Fin (n + 1)) :
+    ∏ j, Gamma ((b + Pi.single i 1 : Fin (n + 1) → ℂ) j) = b i * ∏ j, Gamma (b j) := by
+  calc ∏ j, Gamma ((b + Pi.single i 1 : Fin (n + 1) → ℂ) j)
+      = ∏ j, ((if j = i then b i else 1) * Gamma (b j)) :=
+        Finset.prod_congr rfl fun j _ => by
+          by_cases h : j = i
+          · subst h
+            simp only [Pi.add_apply, Pi.single_eq_same, ite_true]
+            exact Gamma_add_one _ (fun h0 => by simpa [h0] using hb j)
+          · simp [h]
+    _ = _ := by rw [Finset.prod_mul_distrib, Finset.prod_ite_eq' Finset.univ i]; simp
+
+/-- **[P0.G4.h28b]** Raising one propagator power at the level of radial profiles (for `ρ > 0`):
+`∏ (ρ² + Mⱼ)^{−bⱼ} = Mᵢ ∏ (ρ² + Mⱼ)^{−(b+eᵢ)ⱼ} + ρ² ∏ (ρ² + Mⱼ)^{−(b+eᵢ)ⱼ}`. -/
+theorem radialProductC_split {M : Fin (n + 1) → ℂ} (hM : ∀ j, M j ∈ lowerSlit)
+    (b : Fin (n + 1) → ℂ) (i : Fin (n + 1)) :
+    EqOn (radialProductC 0 M b)
+      (fun ρ => M i * radialProductC 0 M (b + Pi.single i 1) ρ +
+        radialProductC ((2 : ℕ) : ℂ) M (b + Pi.single i 1) ρ) (Ioi 0) := by
+  intro ρ hρ
+  have hρ' : (0 : ℝ) < ρ := hρ
+  have hne : ∀ j, ((ρ : ℂ) ^ 2 + M j) ≠ 0 := fun j => ne_zero_of_mem_lowerSlit (by
+    rw [show (ρ : ℂ) ^ 2 = ((ρ ^ 2 : ℝ) : ℂ) by push_cast; ring]
+    exact ofReal_add_mem_lowerSlit (hM j) (sq_nonneg ρ))
+  have hprod : ∏ j, ((ρ : ℂ) ^ 2 + M j) ^ (-(b + Pi.single i 1 : Fin (n + 1) → ℂ) j) =
+      ((ρ : ℂ) ^ 2 + M i)⁻¹ * ∏ j, ((ρ : ℂ) ^ 2 + M j) ^ (-b j) := by
+    calc ∏ j, ((ρ : ℂ) ^ 2 + M j) ^ (-(b + Pi.single i 1 : Fin (n + 1) → ℂ) j)
+        = ∏ j, ((if j = i then ((ρ : ℂ) ^ 2 + M i)⁻¹ else 1) *
+            ((ρ : ℂ) ^ 2 + M j) ^ (-b j)) :=
+          Finset.prod_congr rfl fun j _ => by
+            by_cases h : j = i
+            · subst h
+              simp only [Pi.add_apply, Pi.single_eq_same, ite_true]
+              rw [show -(b j + 1) = -b j + (-1) by ring, cpow_add _ _ (hne j), cpow_neg_one]
+              ring
+            · simp [h]
+      _ = _ := by rw [Finset.prod_mul_distrib, Finset.prod_ite_eq' Finset.univ i]; simp
+  simp only [radialProductC, hprod, cpow_zero, cpow_natCast, one_mul]
+  field_simp [hne i]
+  ring
+
+/-- **[P0.G4.h28] Raising identity:** for every `z`,
+`2bᵢ J_b(z) = z J_{b+eᵢ}(z + 2) − 2(z/2 − Σb) Mᵢ J_{b+eᵢ}(z)`. Proof: the profile identity
+[P0.G4.h28b], the closed forms of the transverse continuations and the functional equation of `Γ`
+on the strip `0 < Re z < 2 Re Σb`; then the identity theorem in `z`. -/
+theorem feynMassIntegralC_raise {M : Fin (n + 1) → ℂ} (hM : ∀ j, M j ∈ lowerSlit)
+    {b : Fin (n + 1) → ℂ} (hb : ∀ j, 0 < (b j).re) (i : Fin (n + 1)) (z : ℂ) :
+    2 * b i * feynMassIntegralC z M b =
+      z * feynMassIntegralC (z + 2) M (b + Pi.single i 1) -
+        2 * (z / 2 - ∑ j, b j) * M i * feynMassIntegralC z M (b + Pi.single i 1) := by
+  set b' : Fin (n + 1) → ℂ := b + Pi.single i 1
+  have hb' : ∀ j, 0 < (b' j).re := re_add_single_pos hb i
+  set B := ∑ j, b j
+  have hB' : ∑ j, b' j = B + 1 := sum_add_single b i
+  have hBre : 0 < B.re := by
+    simp only [B, re_sum]; exact Finset.sum_pos (fun j _ => hb j) Finset.univ_nonempty
+  have hbi : b i ≠ 0 := fun h => by simpa [h] using hb i
+  -- the identity on the strip
+  have strip : ∀ d : ℂ, 0 < d.re → d.re < 2 * B.re →
+      2 * b i * feynMassIntegralC d M b =
+        d * feynMassIntegralC (d + 2) M b' -
+          2 * (d / 2 - B) * M i * feynMassIntegralC d M b' := by
+    intro d h1 h2
+    have hd2 : 0 < (d / 2).re := by simp; linarith
+    have hBd : 0 < (B - d / 2).re := by simp [sub_re]; linarith
+    have hnp1 : d ∉ propagatorPoles 0 (∑ j, b j) := by
+      simp only [propagatorPoles, mem_ofPred_eq, not_or, add_zero]
+      exact ⟨Gamma_ne_zero_of_re_pos hd2, Gamma_ne_zero_of_re_pos hBd⟩
+    have hnp2 : d ∉ propagatorPoles ((2 : ℕ) : ℂ) (∑ j, b' j) := by
+      simp only [propagatorPoles, mem_ofPred_eq, not_or, hB']
+      push_cast
+      refine ⟨Gamma_ne_zero_of_re_pos (by simp; linarith), Gamma_ne_zero_of_re_pos ?_⟩
+      rw [show B + 1 - (d + 2) / 2 = B - d / 2 by ring]; exact hBd
+    have hnp3 : d ∉ propagatorPoles 0 (∑ j, b' j) := by
+      simp only [propagatorPoles, mem_ofPred_eq, not_or, hB', add_zero]
+      refine ⟨Gamma_ne_zero_of_re_pos hd2, Gamma_ne_zero_of_re_pos ?_⟩
+      simp [sub_re]; linarith
+    have E := congrArg (fun F => sphereArea d * F d) (radialDRAny_congr (radialProductC_split hM b i))
+    rw [radialDRAny_add_smul (nonempty_radialAdmissible_radialProductC _ hM _)
+      (nonempty_radialAdmissible_radialProductC _ hM _), mul_add, mul_left_comm,
+      sphereArea_mul_radialDRAny_radialProductC 0 hM hb hnp1,
+      sphereArea_mul_radialDRAny_radialProductC 0 hM hb' hnp3,
+      sphereArea_mul_radialDRAny_radialProductC _ hM hb' hnp2, hB',
+      prod_Gamma_add_single hb i] at E
+    have g1 : Gamma ((d + ((2 : ℕ) : ℂ)) / 2) = d / 2 * Gamma (d / 2) := by
+      rw [show (d + ((2 : ℕ) : ℂ)) / 2 = d / 2 + 1 by push_cast; ring]
+      exact Gamma_add_one _ (fun h => by simp [h] at hd2)
+    have g2 : Gamma (B + 1 - (d + ((2 : ℕ) : ℂ)) / 2) = Gamma (B - d / 2) := by
+      congr 1; push_cast; ring
+    have g3 : Gamma (B + 1 - (d + 0) / 2) = (B - d / 2) * Gamma (B - d / 2) := by
+      rw [show B + 1 - (d + 0) / 2 = (B - d / 2) + 1 by ring]
+      exact Gamma_add_one _ (fun h => by simp [h] at hBd)
+    rw [g1, g2, g3] at E
+    simp only [add_zero] at E
+    have hG1 : Gamma (d / 2) ≠ 0 := Gamma_ne_zero_of_re_pos hd2
+    have hG2 : Gamma (B - d / 2) ≠ 0 := Gamma_ne_zero_of_re_pos hBd
+    have hpi : (Real.pi : ℂ) ^ (d / 2) ≠ 0 :=
+      cpow_ne_zero_iff.mpr (Or.inl (ofReal_ne_zero.mpr Real.pi_ne_zero))
+    have hP : ∏ j, Gamma (b j) ≠ 0 :=
+      Finset.prod_ne_zero_iff.mpr fun j _ => Gamma_ne_zero_of_re_pos (hb j)
+    have hBB : ∑ j, b j = B := rfl
+    rw [hBB] at E
+    push_cast at E
+    generalize Gamma (d / 2) = G1 at E hG1
+    generalize Gamma (B - d / 2) = G2 at E hG2
+    generalize ∏ j, Gamma (b j) = P at E hP
+    generalize (Real.pi : ℂ) ^ (d / 2) = pi at E hpi
+    linear_combination (norm := skip) (2 * b i * P / (pi * G2)) * E
+    field_simp
+    ring
+  -- identity theorem
+  have hJ0 := differentiable_feynMassIntegralC hM hb
+  have hJ1 := differentiable_feynMassIntegralC hM hb'
+  have hJ2 : Differentiable ℂ fun z : ℂ => feynMassIntegralC (z + 2) M b' :=
+    hJ1.comp (f := fun z : ℂ => z + 2) (by fun_prop)
+  have hDL : Differentiable ℂ fun z : ℂ => 2 * b i * feynMassIntegralC z M b :=
+    hJ0.const_mul _
+  have hDR : Differentiable ℂ fun z : ℂ => z * feynMassIntegralC (z + 2) M b' -
+      2 * (z / 2 - B) * M i * feynMassIntegralC z M b' := by
+    have h3 : Differentiable ℂ fun z : ℂ => 2 * (z / 2 - B) * M i := by fun_prop
+    exact (differentiable_id.mul hJ2).sub (h3.mul hJ1)
+  have hU : IsOpen ({d : ℂ | 0 < d.re} ∩ {d : ℂ | d.re < 2 * B.re}) :=
+    (isOpen_lt continuous_const continuous_re).inter (isOpen_lt continuous_re continuous_const)
+  have hz₀ : ((B.re : ℝ) : ℂ) ∈ {d : ℂ | 0 < d.re} ∩ {d : ℂ | d.re < 2 * B.re} := by
+    refine ⟨?_, ?_⟩
+    · show 0 < ((B.re : ℝ) : ℂ).re
+      rw [ofReal_re]; exact hBre
+    · show ((B.re : ℝ) : ℂ).re < 2 * B.re
+      rw [ofReal_re]; linarith
+  have hEq : (fun z : ℂ => 2 * b i * feynMassIntegralC z M b) =ᶠ[𝓝 ((B.re : ℝ) : ℂ)]
+      (fun z : ℂ => z * feynMassIntegralC (z + 2) M b' -
+        2 * (z / 2 - B) * M i * feynMassIntegralC z M b') := by
+    filter_upwards [hU.mem_nhds hz₀] with d hd
+    exact strip d hd.1 hd.2
+  have hAL : AnalyticOnNhd ℂ (fun z : ℂ => 2 * b i * feynMassIntegralC z M b) univ :=
+    fun w _ => hDL.analyticAt w
+  have hAR : AnalyticOnNhd ℂ (fun z : ℂ => z * feynMassIntegralC (z + 2) M b' -
+      2 * (z / 2 - B) * M i * feynMassIntegralC z M b') univ := fun w _ => hDR.analyticAt w
+  exact hAL.eqOn_of_preconnected_of_eventuallyEq hAR
+    isPreconnected_univ (mem_univ _) hEq (mem_univ z)
+
 end DISFact.DR
