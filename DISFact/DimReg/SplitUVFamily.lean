@@ -181,4 +181,76 @@ theorem integrableOn_compl_ball_rpow (hr : 1 ≤ r) {R : ℝ} (hR : 1 ≤ R) {α
     ← Real.mul_rpow (by norm_num) (by positivity)]
   exact Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by linarith)
 
+/-- **[P0.G4.h39]** The family term is measurable in `v`. -/
+theorem measurable_radTerm (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    {q : EuclideanSpace ℝ (Fin r) → ℂ} (hq : Continuous q) (k a : ℕ) (b : Fin (n + 1) → ℂ)
+    (s : ℂ) : Measurable (radTerm r p μ q k a b s) := by
+  unfold radTerm
+  refine Measurable.mul ?_ (measurable_feynMassIntegralC_massAt _ p μ b)
+  exact (by fun_prop : Measurable fun v : EuclideanSpace ℝ (Fin r) => ((‖v‖ ^ k : ℝ) : ℂ)).mul
+    (hq.measurable.comp (by fun_prop))
+
+/-- **[P0.G4.d6] The UV family** `Λ(s) = ∫_{|v| ≥ R} |v|^k q(v̂) J_b(s − r + a; μ(v))`. -/
+noncomputable def uvFam (r : ℕ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    (R : ℝ) (q : EuclideanSpace ℝ (Fin r) → ℂ) (k a : ℕ) (b : Fin (n + 1) → ℂ) (s : ℂ) : ℂ :=
+  ∫ v in (Metric.ball 0 R)ᶜ, radTerm r p μ q k a b s v
+
+/-- **[P0.G4.d7] UV degree** `2 Σ Re b − a − k`: the UV family converges for `Re s` below it. -/
+noncomputable def uvDeg (k a : ℕ) (b : Fin (n + 1) → ℂ) : ℝ := 2 * ∑ i, (b i).re - a - k
+
+/-- **[P0.G4.h40] Convergence and holomorphy of the UV family** on `Re s < uvDeg`. -/
+theorem uvFam_holo (hr : 1 ≤ r) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    {μ : Fin (n + 1) → ℂ} (hμ : ∀ j, μ j ∈ complexMassDomain) {R : ℝ}
+    (hR : ∀ j, 2 * ‖p j‖ + 1 ≤ R) {q : EuclideanSpace ℝ (Fin r) → ℂ} (hq : Continuous q)
+    (k a : ℕ) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) {s₀ : ℂ}
+    (hs₀ : s₀.re < uvDeg k a b) :
+    IntegrableOn (radTerm r p μ q k a b s₀) (Metric.ball 0 R)ᶜ ∧
+      DifferentiableAt ℂ (uvFam r p μ R q k a b) s₀ := by
+  have hR1 : 1 ≤ R := le_trans (by linarith [norm_nonneg (p 0)]) (hR 0)
+  set w₀ := (s₀ - r + a) / 2 - ∑ i, b i
+  have hw₀ : w₀.re = (s₀.re - r + a) / 2 - ∑ i, (b i).re := by
+    simp [w₀, re_sum]
+  set ε := min 1 ((uvDeg k a b - s₀.re) / 2)
+  have hε : 0 < ε := lt_min one_pos (by linarith)
+  have hε1 : ε ≤ 1 := min_le_left _ _
+  have hε2 : ε ≤ (uvDeg k a b - s₀.re) / 2 := min_le_right _ _
+  obtain ⟨K, hK⟩ := radTerm_uv_bound p hμ hR hq k a hb (w₀.re - 1) (w₀.re + ε / 2)
+    (|w₀.im| + 1)
+  have hloc : ∀ s ∈ Metric.ball s₀ ε, ∀ v : EuclideanSpace ℝ (Fin r), R ≤ ‖v‖ →
+      ‖radTerm r p μ q k a b s v‖ ≤ K * ‖v‖ ^ ((k : ℝ) + 2 * (w₀.re + ε / 2)) := by
+    intro s hs v hv
+    rw [Metric.mem_ball, dist_eq_norm] at hs
+    have hd : (s - r + a) / 2 - ∑ i, b i - w₀ = (s - s₀) / 2 := by simp only [w₀]; ring
+    have h1 : |((s - r + a) / 2 - ∑ i, b i).re - w₀.re| ≤ ε / 2 := by
+      rw [← sub_re, hd]
+      refine (abs_re_le_norm _).trans ?_
+      rw [norm_div]; simp; linarith
+    have h2 : |((s - r + a) / 2 - ∑ i, b i).im - w₀.im| ≤ ε / 2 := by
+      rw [← sub_im, hd]
+      refine (abs_im_le_norm _).trans ?_
+      rw [norm_div]; simp; linarith
+    refine hK s ⟨by linarith [(abs_le.mp h1).1], by linarith [(abs_le.mp h1).2]⟩ ?_ v hv
+    have := abs_sub_abs_le_abs_sub ((s - r + a) / 2 - ∑ i, b i).im w₀.im
+    linarith
+  have hexp : (k : ℝ) + 2 * (w₀.re + ε / 2) < -(r : ℝ) := by
+    rw [hw₀]; simp only [uvDeg] at hε2; linarith
+  have hgint := integrableOn_compl_ball_rpow hr hR1 hexp
+  have hmem : ∀ᵐ v ∂(volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin r)) R)ᶜ), R ≤ ‖v‖ := by
+    filter_upwards [ae_restrict_mem (Metric.isOpen_ball.measurableSet.compl)] with v hv
+    simpa using hv
+  refine ⟨?_, ?_⟩
+  · refine (hgint.const_mul K).mono' (measurable_radTerm p μ hq k a b s₀).aestronglyMeasurable ?_
+    filter_upwards [hmem] with v hv
+    exact hloc s₀ (Metric.mem_ball_self hε) v hv
+  · refine differentiableAt_integral_of_holo hε (hgint.const_mul K)
+      (fun s _ => (measurable_radTerm p μ hq k a b s).aestronglyMeasurable) ?_ ?_
+    · filter_upwards [hmem] with v hv
+      obtain ⟨lo, hi, -, -, hM⟩ := uv_mass_bounds p hμ hR
+      have hd := ((differentiable_feynMassIntegralC (hM v hv).1 hb).comp
+        (f := fun s : ℂ => s - r + a) (by fun_prop)).const_mul
+          (((‖v‖ ^ k : ℝ) : ℂ) * q (‖v‖⁻¹ • v))
+      exact hd.differentiableOn
+    · filter_upwards [hmem] with v hv s hs
+      exact hloc s hs v hv
+
 end DISFact.DR
