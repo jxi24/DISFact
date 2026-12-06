@@ -212,4 +212,138 @@ theorem stableRadius_of_annulus {f : DRIntegrand r} {R₀ : ℝ} (hR₀ : 0 < R�
     ring
   · exact Eventually.of_forall fun s => by simp
 
+/-! ### Reduction to the massless hard loop with `Re bᵢ > 0` -/
+
+/-- **[P0.G4.d1] The massless hard-loop statement** in `r` parallel dimensions: every hard-loop
+integrand `∏ₗ ⟨eₗ, v⟩ · ρ^{2k} ∏ᵢ (ρ² + ‖v + pᵢ‖² + μᵢ)^{−bᵢ}` with masses in `complexMassDomain`
+(massless lines allowed) and `Re bᵢ > 0` is good. -/
+def MasslessHardLoopGood (r : ℕ) : Prop :=
+  ∀ (n K k : ℕ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ),
+    (∀ i, μ i ∈ complexMassDomain) → ∀ (b : Fin (n + 1) → ℂ), (∀ i, 0 < (b i).re) →
+      ∀ e : Fin K → EuclideanSpace ℝ (Fin r),
+        SplitGood r (hardLoopIntegrand ((2 * k : ℕ) : ℂ) p μ b e)
+
+/-- **[P0.G4.h11]** Adding a positive real to an element of `complexMassDomain` lands in
+`lowerSlit`. -/
+theorem ofReal_add_mem_lowerSlit_of_cmd {μ : ℂ} (hμ : μ ∈ complexMassDomain) {x : ℝ}
+    (hx : 0 < x) : (x : ℂ) + μ ∈ lowerSlit := by
+  rcases hμ with h | ⟨h1, h2⟩
+  · left; simpa using h
+  · right; constructor
+    · simpa using h1
+    · simp; linarith
+
+/-- **[P0.G4.h12]** Given [P0.G4.d1], a polynomial numerator times
+`∏ᵢ (ρ² + ‖v + pᵢ‖² + μᵢ)^{−bᵢ}` (masses in `complexMassDomain`, `Re bᵢ > 0`) is good. -/
+theorem splitGood_polyNum_mul_cmd {n : ℕ} (hcore : MasslessHardLoopGood r)
+    (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) {μ : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, μ i ∈ complexMassDomain) {b : Fin (n + 1) → ℂ}
+    (hb : ∀ i, 0 < (b i).re) {P : DRIntegrand r} (hP : P ∈ polyNum r) :
+    SplitGood r (fun v ρ => P v ρ * ∏ i, ((ρ : ℂ) ^ 2 + massAt p μ v i) ^ (-b i)) := by
+  set D : DRIntegrand r := fun v ρ => ∏ i, ((ρ : ℂ) ^ 2 + massAt p μ v i) ^ (-b i)
+  have hle : polyNum r ≤ (goodSubmodule r).comap (LinearMap.mulRight ℂ D) := by
+    refine Submodule.span_le.mpr ?_
+    rintro _ ⟨K, e, k, rfl⟩
+    change SplitGood r (_ * D)
+    have h := hcore n K k p μ hμ b hb e
+    convert h using 1
+    funext v ρ
+    simp only [Pi.mul_apply, D, hardLoopIntegrand, radialProductC, cpow_natCast]
+    ring
+  exact hle hP
+
+/-- **[P0.G4.h13]** Given [P0.G4.d1], `∏ᵢ (ρ² + ‖v + pᵢ‖² + μᵢ)^{−bᵢ}` with masses in
+`complexMassDomain` is good for all powers: `Bᵢ^{−bᵢ} = Bᵢ^{Nᵢ} Bᵢ^{−(bᵢ+Nᵢ)}` at `ρ > 0`. -/
+theorem splitGood_cmdDen {n : ℕ} (hcore : MasslessHardLoopGood r)
+    (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) {μ : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, μ i ∈ complexMassDomain) (b : Fin (n + 1) → ℂ) :
+    SplitGood r (fun v ρ => ∏ i, ((ρ : ℂ) ^ 2 + massAt p μ v i) ^ (-b i)) := by
+  set N : Fin (n + 1) → ℕ := fun i => ⌈‖b i‖⌉₊ + 1
+  set b' : Fin (n + 1) → ℂ := fun i => b i + N i
+  have hb' : ∀ i, 0 < (b' i).re := by
+    intro i
+    have h1 : -‖b i‖ ≤ (b i).re := by
+      have := abs_re_le_norm (b i); linarith [neg_abs_le (b i).re]
+    have h2 : ‖b i‖ ≤ ⌈‖b i‖⌉₊ := Nat.le_ceil _
+    simp only [b', N, add_re, natCast_re]
+    push_cast
+    linarith
+  have h := splitGood_polyNum_mul_cmd hcore p hμ hb' (prod_pow_mem_polyNum (r := r) p μ N)
+  refine h.congr_pos fun v ρ (hρ : 0 < ρ) => ?_
+  simp only
+  rw [← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  have hne : (ρ : ℂ) ^ 2 + massAt p μ v i ≠ 0 := by
+    refine ne_zero_of_mem_lowerSlit ?_
+    have := ofReal_add_mem_lowerSlit_of_cmd (hμ i)
+      (show 0 < ρ ^ 2 + ‖v + p i‖ ^ 2 by positivity)
+    simp only [massAt]; push_cast at this ⊢
+    rwa [add_assoc] at this
+  simp only [massAt] at hne ⊢
+  generalize (ρ : ℂ) ^ 2 + (((‖v + p i‖ ^ 2 : ℝ) : ℂ) + μ i) = X at hne ⊢
+  rw [← cpow_natCast X (N i), ← cpow_add _ _ hne]
+  congr 1
+  simp only [b']
+  ring
+
+/-- **[P0.G4.h14]** Given [P0.G4.d1] for `r ≥ 1`, the product over any finite family with masses
+in `complexMassDomain` is good, for all powers (empty family: the constant `1`; `r = 0`: radial
+admissibility of the profile). -/
+theorem splitGood_cmdDen_fin (hcore : 1 ≤ r → MasslessHardLoopGood r) {m : ℕ}
+    (p : Fin m → EuclideanSpace ℝ (Fin r)) {μ : Fin m → ℂ} (hμ : ∀ i, μ i ∈ complexMassDomain)
+    (b : Fin m → ℂ) :
+    SplitGood r
+      (fun v ρ => ∏ i, ((ρ : ℂ) ^ 2 + (((‖v + p i‖ ^ 2 : ℝ) : ℂ) + μ i)) ^ (-b i)) := by
+  cases m with
+  | zero => simpa using splitGood_const r 1
+  | succ n =>
+    rcases Nat.eq_zero_or_pos r with rfl | hr
+    · apply splitGood_zero_dim
+      obtain ⟨A⟩ := nonempty_radialAdmissible_prod Finset.univ
+        (fun i ρ => ((ρ : ℂ) ^ 2 + (((‖(0 : EuclideanSpace ℝ (Fin 0)) + p i‖ ^ 2 : ℝ) : ℂ) +
+          μ i)) ^ (-b i))
+        (fun i _ => nonempty_radialAdmissible_cmdFactor
+          (ofReal_add_mem_complexMassDomain (hμ i) (sq_nonneg _)) (b i))
+      exact ⟨A⟩
+    · exact splitGood_cmdDen (hcore hr) p hμ b
+
+/-- **[P0.G4.h15]** Given [P0.G4.d1] for `r ≥ 1`, every complex-mass product with masses in
+`complexMassDomain` is good, for all powers. -/
+theorem splitGood_propagatorProductC_of_core (hcore : 1 ≤ r → MasslessHardLoopGood r)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ complexMassDomain) :
+    SplitGood r (propagatorProductC r l) := by
+  have h := splitGood_cmdDen_fin hcore (fun i : Fin l.length => l[i.1].1)
+    (μ := fun i => l[i.1].2.1) (fun i => hl _ (List.getElem_mem _)) (fun i => l[i.1].2.2)
+  convert h using 1
+  funext v ρ
+  simp only [propagatorProductC]
+  rw [← Fin.prod_univ_fun_getElem]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  simp only [propagatorIntegrandC]
+  congr 1
+  push_cast
+  ring
+
+/-- **[P0.G4.h16] P0.G4 from the massless hard loop.** Given [P0.G4.d1] for every `r ≥ 1`,
+every translated, rescaled complex-mass product (masses in `complexMassDomain`, any powers) is
+good. -/
+theorem splitGood_translate_rescale_propagatorProductC_of_core
+    (hcore : 1 ≤ r → MasslessHardLoopGood r)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ complexMassDomain)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProductC r l) c) q) :=
+  splitGood_translate_rescale_of_cmd (splitGood_propagatorProductC_of_core hcore) l hl hc q
+
+/-- **[P0.G4.h17] P0.G4a from the massless hard loop** (real masses `Mᵢ ≥ 0`, `μᵢ = Mᵢ²`). -/
+theorem splitGood_translate_rescale_propagatorProduct_of_core
+    (hcore : 1 ≤ r → MasslessHardLoopGood r)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) {c : ℝ} (hc : 0 < c)
+    (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProduct r l) c) q) := by
+  rw [← propagatorProductC_ofReal_sq]
+  refine splitGood_translate_rescale_propagatorProductC_of_core hcore _ ?_ hc q
+  simp only [List.mem_map]
+  rintro _ ⟨t, -, rfl⟩
+  exact ofReal_sq_mem_complexMassDomain _
+
 end DISFact.DR
