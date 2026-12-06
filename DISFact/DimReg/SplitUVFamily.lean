@@ -253,4 +253,160 @@ theorem uvFam_holo (hr : 1 ≤ r) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r
     · filter_upwards [hmem] with v hv s hs
       exact hloc s hs v hv
 
+/-- **[P0.G4.h41] Derivative of `J` along a line.** If on `|t' − t| < ε` the masses
+`μⱼ(t' ω)` stay in a rotated half-plane `Re(ω̃ μⱼ) ≥ m > 0`, then
+`d/dt J_b(z; μ(tω)) = (z/2 − Σb) Σⱼ 2⟨tω + pⱼ, ω⟩ J_{b+eⱼ}(z; μ(tω))`. -/
+theorem hasDerivAt_ray (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    (ω : EuclideanSpace ℝ (Fin r)) {t ε m : ℝ} (hε : 0 < ε) (hm : 0 < m) {ω' : ℂ}
+    (hω' : ω'.re = 1)
+    (hlow : ∀ t' ∈ Metric.ball t ε, ∀ j, m ≤ (ω' * massAt p μ (t' • ω) j).re)
+    {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) (z : ℂ) :
+    HasDerivAt (fun t => feynMassIntegralC z (massAt p μ (t • ω)) b)
+      ((z / 2 - ∑ i, b i) * ∑ j, ((2 * inner ℝ (t • ω + p j) ω : ℝ) : ℂ) *
+        feynMassIntegralC z (massAt p μ (t • ω)) (b + Pi.single j 1)) t := by
+  have hball : ∀ t' ∈ Metric.ball t ε, |t'| ≤ |t| + ε := fun t' ht' => by
+    rw [Metric.mem_ball, Real.dist_eq] at ht'
+    have := abs_sub_abs_le_abs_sub t' t
+    linarith
+  refine hasDerivAt_feynMassIntegralC (M := fun t => massAt p μ (t • ω))
+    (M' := fun t j => ((2 * inner ℝ (t • ω + p j) ω : ℝ) : ℂ)) hε ?_ hω' hm hlow
+    (hi := ∑ j, (((|t| + ε) * ‖ω‖ + ‖p j‖) ^ 2 + ‖μ j‖)) ?_
+    (C := ∑ j, 2 * (((|t| + ε) * ‖ω‖ + ‖p j‖) * ‖ω‖)) ?_ hb z
+  · intro t' _ j
+    have h1 : HasDerivAt (fun t : ℝ => t • ω + p j) ω t' := by
+      simpa using ((hasDerivAt_id t').smul_const ω).add_const (p j)
+    have h2 := (h1.norm_sq).ofReal_comp.add_const (μ j)
+    simpa [massAt] using h2
+  · intro t' ht' j
+    have hn : ‖t' • ω + p j‖ ≤ (|t| + ε) * ‖ω‖ + ‖p j‖ := by
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_smul, Real.norm_eq_abs]
+      have := mul_le_mul_of_nonneg_right (hball t' ht') (norm_nonneg ω)
+      linarith
+    refine le_trans ?_ (Finset.single_le_sum (f := fun j => (((|t| + ε) * ‖ω‖ + ‖p j‖) ^ 2 +
+      ‖μ j‖)) (fun j _ => by positivity) (Finset.mem_univ j))
+    simp only [massAt]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_real, Real.norm_of_nonneg (sq_nonneg _)]
+    have := pow_le_pow_left₀ (norm_nonneg _) hn 2
+    linarith
+  · intro t' ht' j
+    have hn : ‖t' • ω + p j‖ ≤ (|t| + ε) * ‖ω‖ + ‖p j‖ := by
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_smul, Real.norm_eq_abs]
+      have := mul_le_mul_of_nonneg_right (hball t' ht') (norm_nonneg ω)
+      linarith
+    refine le_trans ?_ (Finset.single_le_sum (f := fun j => 2 * (((|t| + ε) * ‖ω‖ + ‖p j‖) *
+      ‖ω‖)) (fun j _ => by positivity) (Finset.mem_univ j))
+    rw [norm_real, Real.norm_eq_abs, abs_mul, abs_two]
+    have := abs_real_inner_le_norm (t' • ω + p j) ω
+    have := mul_le_mul_of_nonneg_right hn (norm_nonneg ω)
+    nlinarith
+
+/-- **[P0.G4.h42]** The common UV rotation: `Re(ω μⱼ(v)) ≥ ‖v‖²/4` for `‖v‖ ≥ R`. -/
+theorem uv_rotation (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) {μ : Fin (n + 1) → ℂ}
+    (hμ : ∀ j, μ j ∈ complexMassDomain) {R : ℝ} (hR : ∀ j, 2 * ‖p j‖ + 1 ≤ R) :
+    ∃ ω : ℂ, ω.re = 1 ∧ ∀ v : EuclideanSpace ℝ (Fin r), R ≤ ‖v‖ → ∀ j,
+      ‖v‖ ^ 2 / 4 ≤ (ω * massAt p μ v j).re := by
+  obtain ⟨ω, hωr, hωμ⟩ := exists_rotation_cmd hμ
+  refine ⟨ω, hωr, fun v hv j => ?_⟩
+  have hvp : ‖v‖ / 2 ≤ ‖v + p j‖ := by
+    have := norm_sub_norm_le v (-p j)
+    rw [sub_neg_eq_add, norm_neg] at this
+    linarith [hR j]
+  simp only [massAt]
+  rw [mul_add, add_re, mul_comm ω, re_ofReal_mul, hωr, mul_one]
+  nlinarith [hωμ j, norm_nonneg v]
+
+/-- **[P0.G4.h43]** The family term on a ray: `term(tω) = t^k q(ω) J_b(s − r + a; μ(tω))`. -/
+theorem radTerm_smul (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    (q : EuclideanSpace ℝ (Fin r) → ℂ) (k a : ℕ) (b : Fin (n + 1) → ℂ) (s : ℂ)
+    {ω : EuclideanSpace ℝ (Fin r)} (hω : ‖ω‖ = 1) {t : ℝ} (ht : 0 < t) :
+    radTerm r p μ q k a b s (t • ω) =
+      (t : ℂ) ^ k * q ω * feynMassIntegralC (s - r + a) (massAt p μ (t • ω)) b := by
+  have hn : ‖t • ω‖ = t := by rw [norm_smul, hω, mul_one, Real.norm_of_nonneg ht.le]
+  rw [radTerm, hn, smul_smul, inv_mul_cancel₀ ht.ne', one_smul]
+  push_cast; ring
+
+/-- **[P0.G4.h44]** Along a unit ray, `t · 2⟨tω + p, ω⟩ = 2‖tω + p‖² − 2(t⟨ω, p⟩ + ‖p‖²)`. -/
+theorem ray_inner_identity {ω : EuclideanSpace ℝ (Fin r)} (hω : ‖ω‖ = 1) (t : ℝ)
+    (p : EuclideanSpace ℝ (Fin r)) :
+    t * (2 * inner ℝ (t • ω + p) ω) =
+      2 * ‖t • ω + p‖ ^ 2 - 2 * (t * inner ℝ ω p + ‖p‖ ^ 2) := by
+  rw [norm_add_sq_real, norm_smul, Real.norm_eq_abs, hω, inner_add_left, inner_smul_left,
+    inner_smul_left, real_inner_self_eq_norm_sq, hω, real_inner_comm p ω]
+  simp only [RCLike.conj_to_real]
+  have := sq_abs t
+  nlinarith
+
+/-- **[P0.G4.d8] UV Euler integrand**
+`(s + a + k − 2Σb) term − 2c Σⱼ (term[q⟨·, pⱼ⟩, k+1, b+eⱼ] + (‖pⱼ‖² + μⱼ) term[q, k, b+eⱼ])`. -/
+noncomputable def uvEuler (r : ℕ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    (q : EuclideanSpace ℝ (Fin r) → ℂ) (k a : ℕ) (b : Fin (n + 1) → ℂ) (s : ℂ)
+    (v : EuclideanSpace ℝ (Fin r)) : ℂ :=
+  (s + a + k - 2 * ∑ i, b i) * radTerm r p μ q k a b s v -
+    2 * ((s - r + a) / 2 - ∑ i, b i) * ∑ j,
+      (radTerm r p μ (fun u => q u * (inner ℝ u (p j) : ℂ)) (k + 1) a (b + Pi.single j 1) s v +
+        (((‖p j‖ ^ 2 : ℝ) : ℂ) + μ j) * radTerm r p μ q k a (b + Pi.single j 1) s v)
+
+/-- **[P0.G4.h45] UV ray identity:** for `t > 0` with the masses in a rotated half-plane near
+`t`, `d/dt (t^r term(tω)) = t^{r−1} uvEuler(tω)`. -/
+theorem hasDerivAt_uvRay (hr : 1 ≤ r) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (μ : Fin (n + 1) → ℂ) (q : EuclideanSpace ℝ (Fin r) → ℂ) (k a : ℕ) {b : Fin (n + 1) → ℂ}
+    (hb : ∀ i, 0 < (b i).re) (s : ℂ) {ω : EuclideanSpace ℝ (Fin r)} (hω : ‖ω‖ = 1)
+    {t ε m : ℝ} (ht : 0 < t) (hε : 0 < ε) (hm : 0 < m) {ω' : ℂ} (hω' : ω'.re = 1)
+    (hlow : ∀ t' ∈ Metric.ball t ε, ∀ j, m ≤ (ω' * massAt p μ (t' • ω) j).re)
+    (hslit : ∀ j, massAt p μ (t • ω) j ∈ lowerSlit) :
+    HasDerivAt (fun t : ℝ => (t : ℂ) ^ r * radTerm r p μ q k a b s (t • ω))
+      ((t : ℂ) ^ (r - 1) * uvEuler r p μ q k a b s (t • ω)) t := by
+  set z := s - r + a
+  set c := z / 2 - ∑ i, b i
+  set G := fun t : ℝ => feynMassIntegralC z (massAt p μ (t • ω)) b
+  have hG := hasDerivAt_ray p μ ω hε hm hω' hlow hb z
+  have hpow : HasDerivAt (fun t : ℝ => (t : ℂ) ^ (r + k)) ((r + k : ℕ) * (t : ℂ) ^ (r + k - 1)) t :=
+    (hasDerivAt_pow (r + k) (t : ℂ)).comp_ofReal
+  have hmain := (hpow.mul hG).const_mul (q ω)
+  have hev : (fun t : ℝ => (t : ℂ) ^ r * radTerm r p μ q k a b s (t • ω)) =ᶠ[𝓝 t]
+      fun t : ℝ => q ω * ((t : ℂ) ^ (r + k) * G t) := by
+    filter_upwards [lt_mem_nhds ht] with t' ht'
+    rw [radTerm_smul p μ q k a b s hω ht', pow_add]
+    simp only [G, z]; ring
+  refine (hmain.congr_of_eventuallyEq hev).congr_deriv ?_
+  -- algebra
+  have hrt : ∀ {k' : ℕ} {q' : EuclideanSpace ℝ (Fin r) → ℂ} {b' : Fin (n + 1) → ℂ},
+      radTerm r p μ q' k' a b' s (t • ω) =
+        (t : ℂ) ^ k' * q' ω * feynMassIntegralC z (massAt p μ (t • ω)) b' :=
+    fun {k' q' b'} => radTerm_smul p μ q' k' a b' s hω ht
+  simp only [uvEuler, hrt]
+  set M := massAt p μ (t • ω)
+  set J := fun j => feynMassIntegralC z M (b + Pi.single j 1)
+  have hmass := sum_mass_mul_feynMassIntegralC hslit hb z
+  have hkey : ∀ j, (t : ℂ) * ((2 * inner ℝ (t • ω + p j) ω : ℝ) : ℂ) =
+      2 * M j - 2 * (((t * inner ℝ ω (p j) : ℝ) : ℂ) + ((‖p j‖ ^ 2 : ℝ) : ℂ) + μ j) := fun j => by
+    have h := ray_inner_identity hω t (p j)
+    simp only [M, massAt]
+    have h' : ((t * (2 * inner ℝ (t • ω + p j) ω) : ℝ) : ℂ) =
+        ((2 * ‖t • ω + p j‖ ^ 2 - 2 * (t * inner ℝ ω (p j) + ‖p j‖ ^ 2) : ℝ) : ℂ) := by rw [h]
+    push_cast at h' ⊢
+    linear_combination h'
+  have hsum : (t : ℂ) * ∑ j, ((2 * inner ℝ (t • ω + p j) ω : ℝ) : ℂ) * J j =
+      2 * feynMassIntegralC z M b -
+        2 * ∑ j, (((t * inner ℝ ω (p j) : ℝ) : ℂ) + ((‖p j‖ ^ 2 : ℝ) : ℂ) + μ j) * J j := by
+    rw [← hmass, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    linear_combination J j * hkey j
+  have hE : ∑ j, ((t : ℂ) ^ (k + 1) * (q ω * (inner ℝ ω (p j) : ℂ)) * J j +
+      (((‖p j‖ ^ 2 : ℝ) : ℂ) + μ j) * ((t : ℂ) ^ k * q ω * J j)) =
+      (t : ℂ) ^ k * q ω *
+        ∑ j, (((t * inner ℝ ω (p j) : ℝ) : ℂ) + ((‖p j‖ ^ 2 : ℝ) : ℂ) + μ j) * J j := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    push_cast; ring
+  have hr1 : (t : ℂ) ^ (r + k - 1) = (t : ℂ) ^ (r - 1) * (t : ℂ) ^ k := by
+    rw [← pow_add]; congr 1; omega
+  have hr2 : (t : ℂ) ^ (r + k) = (t : ℂ) ^ (r - 1) * (t : ℂ) ^ k * t := by
+    rw [← pow_add, ← pow_succ]; congr 1; omega
+  rw [hE, hr1, hr2, Nat.cast_add]
+  linear_combination (q ω * (t : ℂ) ^ (r - 1) * (t : ℂ) ^ k * c) * hsum
+
 end DISFact.DR
