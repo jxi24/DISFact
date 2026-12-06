@@ -354,19 +354,6 @@ noncomputable def radialDimReg : DimReg where
        ∃ l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ), (∀ t ∈ l, t.2.1 ∈ DR.complexMassDomain) ∧
          f = DR.translate (DR.rescale (DR.propagatorProductC r l) c) p)}
 
-/-- **[P0b] (TODO) The radial construction obeys Wilson's axioms.** -/
-theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms := by sorry
-
-/-- **[P0a.4] (TODO) Agreement with Lebesgue integration at integer dimension.** For
-`m ≥ 1` extra dimensions, an admissible `f` whose lift `(v, k) ↦ f(v, |k|)` to `ℝ^r × ℝ^m` is
-integrable has regulated value in dimension `r + m` equal to the Lebesgue integral. -/
-theorem radialDimReg_eq_lebesgue (r m : ℕ) (hm : 1 ≤ m) (f : DRIntegrand r)
-    (hf : f ∈ radialDimReg.admissible r)
-    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
-      f x.1 ‖x.2‖) :
-    radialDimReg.integral ((r + m : ℕ) : ℂ) r f =
-      ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by sorry
-
 /-- **[P0c.4] Scaleless integrals vanish, from the axioms alone.** If the pure power
 `(v² + k_⊥²)^{−b}` is admissible for a functional obeying Wilson's axioms, its regulated value
 vanishes for all `s` off a discrete set (scaling gives `c^{−2b} I = c^{−s} I`). -/
