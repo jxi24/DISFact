@@ -104,4 +104,118 @@ theorem sum_feynMassIntegralC_add_two {M : Fin (n + 1) → ℂ} (hM : ∀ i, M i
   have : ∑ i, (x i : ℂ) = 1 := by exact_mod_cast hx.2
   rw [this, one_mul]
 
+/-- **[P0.G4.h26]** If `Re(ω Q) > 0` with `Re ω = 1`, then `Q` is in the slit plane. -/
+theorem mem_slitPlane_of_re_mul_pos {ω Q : ℂ} (hωr : ω.re = 1) (h : 0 < (ω * Q).re) :
+    Q ∈ slitPlane := by
+  rw [mem_slitPlane_iff]
+  by_cases him : Q.im = 0
+  · left; rw [mul_re, hωr, him] at h; simpa using h
+  · right; exact him
+
+/-- **[P0.G4.h27] Derivative along a family of masses.** If the masses `M(t)` are differentiable
+near `t₀`, stay in a rotated half-plane `Re(ω Mⱼ(t)) ≥ m > 0`, and `M, M'` are bounded there, then
+`d/dt J_b(z; M(t)) = (z/2 − Σb) Σⱼ Mⱼ'(t₀) J_{b+eⱼ}(z; M(t₀))`. -/
+theorem hasDerivAt_feynMassIntegralC {M M' : ℝ → Fin (n + 1) → ℂ} {t₀ ε : ℝ} (hε : 0 < ε)
+    (hd : ∀ t ∈ Metric.ball t₀ ε, ∀ j, HasDerivAt (fun t => M t j) (M' t j) t)
+    {ω : ℂ} (hωr : ω.re = 1) {m hi C : ℝ} (hm : 0 < m)
+    (hlow : ∀ t ∈ Metric.ball t₀ ε, ∀ j, m ≤ (ω * M t j).re)
+    (hhi : ∀ t ∈ Metric.ball t₀ ε, ∀ j, ‖M t j‖ ≤ hi)
+    (hC : ∀ t ∈ Metric.ball t₀ ε, ∀ j, ‖M' t j‖ ≤ C)
+    {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) (z : ℂ) :
+    HasDerivAt (fun t => feynMassIntegralC z (M t) b)
+      ((z / 2 - ∑ i, b i) * ∑ j, M' t₀ j * feynMassIntegralC z (M t₀) (b + Pi.single j 1)) t₀ := by
+  set c := z / 2 - ∑ i, b i
+  have hω : 0 < ‖ω‖ := norm_pos_iff.mpr fun h => by simp [h] at hωr
+  set lo := m / ‖ω‖
+  have hlo : 0 < lo := div_pos hm hω
+  set F : ℝ → (Fin (n + 1) → ℝ) → ℂ := fun t x => feynWeight b x * feynMassC (M t) x ^ c
+  set F' : ℝ → (Fin (n + 1) → ℝ) → ℂ := fun t x =>
+    feynWeight b x * (c * feynMassC (M t) x ^ (c - 1) * ∑ j, (x j : ℂ) * M' t j)
+  have hQ : ∀ t ∈ Metric.ball t₀ ε, ∀ x : Fin (n + 1) → ℝ, (∀ i, 0 < x i) ∧ ∑ i, x i = 1 →
+      feynMassC (M t) x ∈ slitPlane ∧ ‖feynMassC (M t) x‖ ∈ Icc lo (∑ _j : Fin (n + 1), hi) := by
+    intro t ht x hx
+    have h1 := le_re_mul_feynMassC (hlow t ht) hx
+    refine ⟨mem_slitPlane_of_re_mul_pos hωr (hm.trans_le h1), ?_⟩
+    have h := norm_feynMassC_mem_Icc hωr (hlow t ht) hx
+    exact ⟨h.1, h.2.trans (Finset.sum_le_sum fun j _ => hhi t ht j)⟩
+  have hball : Metric.ball t₀ ε ∈ 𝓝 t₀ := Metric.ball_mem_nhds t₀ hε
+  have hMcont : ∀ t ∈ Metric.ball t₀ ε, ∀ j, ContinuousAt (fun t => M t j) t :=
+    fun t ht j => (hd t ht j).continuousAt
+  have hmeasF : ∀ t, AEStronglyMeasurable (F t) (simplexMeasure n) := fun t => by
+    refine Measurable.aestronglyMeasurable ?_
+    simp only [F, feynWeight, feynMassC]; fun_prop
+  have hFint : Integrable (F t₀) (simplexMeasure n) := by
+    obtain ⟨lo', hi', hlo', hB⟩ : ∃ lo hi : ℝ, 0 < lo ∧ ∀ᵐ x ∂simplexMeasure n,
+        feynMassC (M t₀) x ≠ 0 ∧ ‖feynMassC (M t₀) x‖ ∈ Icc lo hi := by
+      refine ⟨lo, ∑ _j : Fin (n + 1), hi, hlo, ?_⟩
+      filter_upwards [ae_simplexMeasure n] with x hx
+      have h := hQ t₀ (Metric.mem_ball_self hε) x hx
+      exact ⟨slitPlane_ne_zero h.1, h.2⟩
+    have h := integrable_simplexPow hb (φ := fun _ => 1) (M := feynMassC (M t₀)) measurable_const
+      (by unfold feynMassC; fun_prop) hlo' (Cφ := 1) (Eventually.of_forall fun _ => by simp) hB c
+    simpa [F] using h
+  have hmeasF' : AEStronglyMeasurable (F' t₀) (simplexMeasure n) := by
+    refine Measurable.aestronglyMeasurable ?_
+    simp only [F', feynWeight, feynMassC]; fun_prop
+  set K := ‖c‖ * cpowBound lo (∑ _j : Fin (n + 1), hi) (c - 1) * ((n + 1 : ℕ) * C)
+  have hbound : ∀ᵐ x ∂simplexMeasure n, ∀ t ∈ Metric.ball t₀ ε,
+      ‖F' t x‖ ≤ ‖feynWeight b x‖ * K := by
+    filter_upwards [ae_simplexMeasure n] with x hx t ht
+    have hq := hQ t ht x hx
+    simp only [F', norm_mul]
+    refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
+    have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC t ht 0)
+    have hs : ‖∑ j, (x j : ℂ) * M' t j‖ ≤ (n + 1 : ℕ) * C := by
+      refine (norm_sum_le _ _).trans ?_
+      have : ∀ j, ‖(x j : ℂ) * M' t j‖ ≤ C := fun j => by
+        rw [norm_mul, norm_real, Real.norm_of_nonneg (hx.1 j).le]
+        have : x j ≤ 1 := hx.2 ▸ Finset.single_le_sum (fun i _ => (hx.1 i).le) (Finset.mem_univ j)
+        nlinarith [hC t ht j, norm_nonneg (M' t j)]
+      refine (Finset.sum_le_sum fun j _ => this j).trans ?_
+      simp
+    refine mul_le_mul (mul_le_mul_of_nonneg_left (norm_cpow_le_cpowBound hlo hq.2 (by simp))
+      (norm_nonneg _)) hs (norm_nonneg _) (mul_nonneg (norm_nonneg _)
+      ((norm_nonneg _).trans (norm_cpow_le_cpowBound hlo hq.2 (w := c - 1) (by simp))))
+  have hdiff : ∀ᵐ x ∂simplexMeasure n, ∀ t ∈ Metric.ball t₀ ε,
+      HasDerivAt (fun t => F t x) (F' t x) t := by
+    filter_upwards [ae_simplexMeasure n] with x hx t ht
+    have hq := hQ t ht x hx
+    have hQd : HasDerivAt (fun t => feynMassC (M t) x) (∑ j, (x j : ℂ) * M' t j) t := by
+      simp only [feynMassC]
+      exact HasDerivAt.fun_sum fun j _ => (hd t ht j).const_mul _
+    have h1 : HasDerivAt (fun t => feynMassC (M t) x ^ c)
+        (c * feynMassC (M t) x ^ (c - 1) * ∑ j, (x j : ℂ) * M' t j) t :=
+      HasDerivAt.comp (h₂ := fun w : ℂ => w ^ c) t
+        (Complex.hasStrictDerivAt_cpow_const (c := c) hq.1).hasDerivAt hQd
+    exact h1.const_mul (feynWeight b x)
+  have hmain := hasDerivAt_integral_of_dominated_loc_of_deriv_le hball
+    (Eventually.of_forall hmeasF) hFint hmeasF' hbound ((integrable_feynWeight hb).norm.mul_const K)
+    hdiff
+  refine (hmain.2.congr_deriv ?_)
+  -- evaluate the derivative integral
+  have hint : ∀ j, Integrable (fun x => feynWeight (b + Pi.single j 1) x *
+      feynMassC (M t₀) x ^ (z / 2 - ∑ i, (b + Pi.single j 1 : Fin (n + 1) → ℂ) i))
+      (simplexMeasure n) := by
+    intro j
+    obtain ⟨lo', hi', hlo', hB⟩ : ∃ lo hi : ℝ, 0 < lo ∧ ∀ᵐ x ∂simplexMeasure n,
+        feynMassC (M t₀) x ≠ 0 ∧ ‖feynMassC (M t₀) x‖ ∈ Icc lo hi := by
+      refine ⟨lo, ∑ _j : Fin (n + 1), hi, hlo, ?_⟩
+      filter_upwards [ae_simplexMeasure n] with x hx
+      have h := hQ t₀ (Metric.mem_ball_self hε) x hx
+      exact ⟨slitPlane_ne_zero h.1, h.2⟩
+    have h := integrable_simplexPow (re_add_single_pos hb j) (φ := fun _ => 1)
+      (M := feynMassC (M t₀)) measurable_const
+      (by unfold feynMassC; fun_prop) hlo' (Cφ := 1) (Eventually.of_forall fun _ => by simp) hB
+      (z / 2 - ∑ i, (b + Pi.single j 1 : Fin (n + 1) → ℂ) i)
+    simpa using h
+  simp only [feynMassIntegralC]
+  simp_rw [← integral_const_mul]
+  rw [← integral_finsetSum _ fun j _ => (hint j).const_mul _, ← integral_const_mul]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_simplexMeasure n] with x hx
+  simp only [F', feynWeight_add_single b _ (hx.1 _), sum_add_single]
+  rw [show z / 2 - (∑ i, b i + 1) = c - 1 by simp only [c]; ring, Finset.mul_sum, Finset.mul_sum,
+    Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => by ring
+
 end DISFact.DR
