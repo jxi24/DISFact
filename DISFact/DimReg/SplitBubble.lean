@@ -74,9 +74,9 @@ theorem bub_transverse {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (p v : Euclid
       bubP a b s * bubG a b (p 0) ((s - 1) / 2 - a - b) (v 0) := by
   set μ : Fin 2 → ℝ := ![(v 0) ^ 2, (v 0 + p 0) ^ 2] with hμdef
   have hμ : ∀ i, 0 < μ i := by
-    intro i; fin_cases i
-    · simp [μ]; positivity
-    · simp [μ]; positivity
+    refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩
+    · rw [hμdef, Matrix.cons_val_zero]; positivity
+    · rw [hμdef, Matrix.cons_val_one, Matrix.cons_val_zero]; positivity
   have hb' : ∀ i, 0 < ((![a, b] : Fin 2 → ℂ) i).re := by
     intro i; fin_cases i <;> simp [ha, hb]
   have hf : propagatorProduct 1 [(0, 0, a), (p, 0, b)] v =
@@ -180,5 +180,139 @@ theorem bub_closed {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q : ℝ} (hq : q
   rw [hpi]
   generalize Gamma (a + b - (s - 1) / 2) = X at hX ⊢
   field_simp
+
+/-- **[P0.G3.h53]** The prefactor `P` is meromorphic. -/
+theorem meromorphicOn_bubP (a b : ℂ) : MeromorphicOn (bubP a b) univ := fun s _ => by
+  have hpi : AnalyticAt ℂ (fun s : ℂ => (Real.pi : ℂ) ^ ((s - 1) / 2)) s :=
+    analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr Real.pi_pos)
+  have hG : MeromorphicAt (fun s : ℂ => Gamma (a + b - (s - 1) / 2)) s :=
+    (Meromorphic.Gamma _).comp_analyticAt (by fun_prop)
+  exact (hpi.meromorphicAt.mul hG).div (MeromorphicAt.const _ s)
+
+/-- **[P0.G3.h54] Assembly (T3e).** The massless bubble at `r = 1` is split-good, with the closed
+form of [P0.G3]. -/
+theorem splitGood_masslessBubble_aux {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
+    (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 0) :
+    SplitGood 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) ∧
+      splitDR 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) =ᶠ[codiscrete ℂ] fun s =>
+        (Real.pi : ℂ) ^ (s / 2) * ((‖p‖ ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b) *
+          (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
+          (Gamma a * Gamma b * Gamma (s - a - b)) := by
+  set q := p 0 with hqdef
+  have hq : q ≠ 0 := by
+    intro h; apply hp
+    have : ‖p‖ = 0 := by rw [norm_eq_abs_zero, ← hqdef, h, abs_zero]
+    exact norm_eq_zero.mp this
+  have hnorm : ‖p‖ ^ 2 = q ^ 2 := norm_sq_eq_zero_sq p
+  set f := propagatorProduct 1 [(0, 0, a), (p, 0, b)] with hf
+  set K : ℂ → ℂ := fun s => (Real.pi : ℂ) ^ (s / 2) * ((‖p‖ ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b) *
+    (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
+    (Gamma a * Gamma b * Gamma (s - a - b)) with hK
+  set c : ℂ → ℂ := fun s => (s - 1) / 2 - a - b with hc
+  have hcre : ∀ s, (c s).re = (s.re - 1) / 2 - a.re - b.re := fun s => by simp [c, sub_re]
+  have hcan : ∀ s, AnalyticAt ℂ c s := fun s => by simp only [c]; fun_prop
+  have hKm : MeromorphicOn K univ := fun s _ => by
+    have hpq : 0 < ‖p‖ ^ 2 := by have := norm_pos_iff.mpr hp; positivity
+    have h1 : AnalyticAt ℂ (fun s : ℂ => (Real.pi : ℂ) ^ (s / 2)) s :=
+      analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr Real.pi_pos)
+    have h2 : AnalyticAt ℂ (fun s : ℂ => ((‖p‖ ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b)) s :=
+      analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr hpq)
+    have g1 : MeromorphicAt (fun s : ℂ => Gamma (a + b - s / 2)) s :=
+      (Meromorphic.Gamma _).comp_analyticAt (by fun_prop)
+    have g2 : MeromorphicAt (fun s : ℂ => Gamma (s / 2 - a)) s :=
+      (Meromorphic.Gamma _).comp_analyticAt (by fun_prop)
+    have g3 : MeromorphicAt (fun s : ℂ => Gamma (s / 2 - b)) s :=
+      (Meromorphic.Gamma _).comp_analyticAt (by fun_prop)
+    have g4 : MeromorphicAt (fun s : ℂ => Gamma (s - a - b)) s :=
+      (Meromorphic.Gamma _).comp_analyticAt (by fun_prop)
+    exact ((h1.meromorphicAt.mul h2.meromorphicAt).mul ((g1.mul g2).mul g3)).div
+      ((MeromorphicAt.const _ s).mul g4)
+  have hpoles : ∀ᶠ s in codiscrete ℂ, s - 1 ∉ propagatorPoles 0 (a + b) := by
+    simpa using eventually_sub_not_mem_propagatorPoles 0 (a + b) 1
+  have hballE : ∀ R, Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) R = bubCoord ⁻¹' Ioo (-R) R :=
+    ball_eq_preimage_bubCoord
+  have hcomplE : ∀ R, (Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) R)ᶜ =
+      bubCoord ⁻¹' (Ioo (-R) R)ᶜ := fun R => by rw [hballE, preimage_compl]
+  have hR₁ : (0 : ℝ) < 2 * |q| + 1 := by positivity
+  have main : StableRadius 1 f (2 * |q| + 1) ∧ splitDR 1 f =ᶠ[codiscrete ℂ] K := by
+    refine splitDR_of_pieces hR₁ fun R hR => ?_
+    obtain ⟨Guv, hGuvm, hGuv⟩ := bub_uv_continuation ha hb (q := q) hR
+    set G₂ : ℂ → ℂ := fun s => bubP a b s * Guv (c s) with hG₂
+    have hG₂m : MeromorphicOn G₂ univ := fun s _ =>
+      (meromorphicOn_bubP a b s trivial).mul
+        ((hGuvm (c s) trivial).comp_analyticAt (g := c) (x := s) (hcan s))
+    -- the UV piece on the strip/left half-plane
+    have huv : ∀ s, s - 1 ∉ propagatorPoles 0 (a + b) → s.re < 2 * (a.re + b.re) →
+        IntegrableOn (transverseDR s 1 f) (Metric.ball 0 R)ᶜ ∧
+          G₂ s = pieceIntegral 1 f (Metric.ball 0 R)ᶜ s ∧
+          G₂ s = bubP a b s * ∫ t in (Ioo (-R) R)ᶜ, bubG a b q (c s) t := by
+      intro s hs hsre
+      have hcs : (c s).re < -1 / 2 := by rw [hcre]; linarith
+      obtain ⟨hI, hV⟩ := bub_uv_piece ha hb (q := q) hR hcs
+      obtain ⟨hI', hV'⟩ := bub_piece ha hb p hs _ hI
+      have e2 : G₂ s = bubP a b s * ∫ t in (Ioo (-R) R)ᶜ, bubG a b q (c s) t := by
+        simp only [G₂]; rw [hGuv _ hcs, hV]
+      refine ⟨hcomplE R ▸ hI', ?_, e2⟩
+      rw [hcomplE R, hV', e2]
+    -- the ball piece, holomorphic on the right half-plane
+    set σ' := max (2 * a.re) (2 * b.re) with hσ'
+    have hirb : ∀ s, σ' < s.re → 0 < a.re + (c s).re + 1 / 2 ∧ 0 < b.re + (c s).re + 1 / 2 :=
+      fun s hs => by
+        have h1 : 2 * a.re < s.re := lt_of_le_of_lt (le_max_left _ _) hs
+        have h2 : 2 * b.re < s.re := lt_of_le_of_lt (le_max_right _ _) hs
+        rw [hcre]; constructor <;> linarith
+    set I' : ℂ → ℂ := fun s => bubP a b s * ∫ t in Ioo (-R) R, bubG a b q (c s) t with hI'
+    have hI'm : MeromorphicOn I' (rightHalf σ') := by
+      have hd : DifferentiableOn ℂ (fun s => ∫ t in Ioo (-R) R, bubG a b q (c s) t)
+          (rightHalf σ') := fun s hs => by
+        obtain ⟨h1, h2⟩ := hirb s hs
+        exact ((bub_ir ha hb hq R h1 h2).2.comp s (hcan s).differentiableAt).differentiableWithinAt
+      have ha' := hd.analyticOnNhd (isOpen_rightHalf σ')
+      exact fun s hs => (meromorphicOn_bubP a b s trivial).mul (ha' s hs).meromorphicAt
+    set G₁ : ℂ → ℂ := fun s => K s - G₂ s with hG₁
+    have hG₁m : MeromorphicOn G₁ univ := hKm.sub hG₂m
+    set H : Set ℂ := rightHalf σ' ∩ leftHalf (2 * (a.re + b.re)) with hH
+    have hσlt : σ' < 2 * (a.re + b.re) := max_lt (by linarith) (by linarith)
+    have hHo : IsOpen H := (isOpen_rightHalf _).inter (isOpen_leftHalf _)
+    have hHne : H.Nonempty := ⟨((σ' + 2 * (a.re + b.re)) / 2 : ℝ), by
+      simp only [H, rightHalf, leftHalf, mem_inter_iff, mem_ofPred_eq, ofReal_re]
+      constructor <;> linarith⟩
+    have hHmem : H ∈ codiscreteWithin H := by simp
+    have hGI : ∀ᶠ s in codiscreteWithin H, G₁ s = I' s := by
+      filter_upwards [hpoles.filter_mono (codiscreteWithin_mono (subset_univ _)), hHmem]
+        with s hs hsH
+      obtain ⟨hsσ, hsl⟩ := hsH
+      simp only [rightHalf, leftHalf, mem_ofPred_eq] at hsσ hsl
+      have h2 : 2 * a.re < s.re := lt_of_le_of_lt (le_max_left _ _) hsσ
+      have h3 : 2 * b.re < s.re := lt_of_le_of_lt (le_max_right _ _) hsσ
+      obtain ⟨hab1, hab2⟩ := hirb s hsσ
+      have hcs : (c s).re < -1 / 2 := by rw [hcre]; linarith
+      have hfull := bub_full a b hq hcs hab1 hab2
+      have hsplit := integral_add_compl (measurableSet_Ioo (a := -R) (b := R)) hfull.1
+      have hKs : K s = bubP a b s * ∫ t, bubG a b q (c s) t := by
+        simp only [K, c]; rw [hnorm, bub_closed ha hb hq hs hsl h2 h3]
+      simp only [G₁, I']
+      rw [hKs, (huv s hs hsl).2.2, ← hsplit]
+      ring
+    have hloc := fun x (hx : x ∈ rightHalf σ') => eventuallyEq_nhdsNE_of_codiscreteWithin hG₁m
+      hI'm (isPreconnected_rightHalf σ') hHo inter_subset_left hHne hGI hx
+    have hGI' : ∀ᶠ s in codiscreteWithin (rightHalf σ'), G₁ s = I' s :=
+      mem_codiscreteWithin_iff_forall_mem_nhdsNE.mpr fun x hx =>
+        Filter.mem_of_superset (hloc x hx) fun s hs => Or.inl hs
+    have hUmem : rightHalf σ' ∈ codiscreteWithin (rightHalf σ') := by simp
+    have hLmem : leftHalf (2 * (a.re + b.re)) ∈ codiscreteWithin (leftHalf (2 * (a.re + b.re))) :=
+      by simp
+    refine ⟨G₁, G₂, ⟨σ', hG₁m, ?_⟩, ⟨2 * (a.re + b.re), hG₂m, ?_⟩,
+      Eventually.of_forall fun s => by simp [G₁]⟩
+    · filter_upwards [hGI', hpoles.filter_mono (codiscreteWithin_mono (subset_univ _)), hUmem]
+        with s h1 hs hsσ
+      obtain ⟨hab1, hab2⟩ := hirb s hsσ
+      obtain ⟨hI, hV⟩ := bub_piece ha hb p hs _ (bub_ir ha hb hq R hab1 hab2).1
+      refine ⟨hballE R ▸ hI, ?_⟩
+      rw [h1, hballE R, hV]
+    · filter_upwards [hpoles.filter_mono (codiscreteWithin_mono (subset_univ _)), hLmem]
+        with s hs hsl
+      exact ⟨(huv s hs hsl).1, (huv s hs hsl).2.1⟩
+  exact ⟨⟨⟨_, main.1⟩, nonempty_radialAdmissible_bubble a b p⟩, main.2⟩
 
 end DISFact.DR

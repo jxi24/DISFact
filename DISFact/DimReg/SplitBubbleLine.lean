@@ -223,7 +223,8 @@ theorem bubW_mul_bubM_cpow (a b : ℂ) (q : ℝ) (c : ℂ) {x : ℝ} (hx : x ∈
   rw [show ((bubM q x : ℝ) : ℂ) = ((x * (1 - x) : ℝ) : ℂ) * ((q ^ 2 : ℝ) : ℂ) by
       simp [bubM],
     mul_cpow_ofReal_nonneg (mul_nonneg hx.1.le h1.le) (sq_nonneg q), ofReal_mul,
-    mul_cpow_ofReal_nonneg hx.1.le h1.le, show (1 : ℂ) - (x : ℂ) = ((1 - x : ℝ) : ℂ) by push_cast; ring,
+    mul_cpow_ofReal_nonneg hx.1.le h1.le,
+    show (1 : ℂ) - (x : ℂ) = ((1 - x : ℝ) : ℂ) by push_cast; ring,
     show a + c + 1 / 2 - 1 = (a - 1) + (c + 1 / 2) by ring,
     show b + c + 1 / 2 - 1 = (b - 1) + (c + 1 / 2) by ring, cpow_add (a - 1) (c + 1 / 2) hx0,
     cpow_add (b - 1) (c + 1 / 2) h10, bubW]
@@ -308,7 +309,8 @@ theorem recIter_add_eq {J B : ℕ → ℂ → ℂ} {A : ℂ → ℂ} {c₀ : ℝ
   | zero => intro K N c _; rfl
   | succ j ih =>
     intro K N c hc
-    rw [← add_assoc, recIter_succ_eq hrec (K + j) N c (by push_cast; linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]),
+    rw [← add_assoc, recIter_succ_eq hrec (K + j) N c
+      (by push_cast; linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]),
       ih K N c hc]
 
 /-- **[P0.G3.h19] Meromorphic continuation by a recurrence.** If every `𝒥_N` is meromorphic on
@@ -455,7 +457,8 @@ theorem bub_ibp {c : ℂ} (hc : c.re < -1 / 2) {u m R : ℝ} (hm : 0 ≤ m) (hR 
   have hint : ∀ c : ℂ, c.re < -1 / 2 → IntegrableOn (fun t : ℝ => ((Q t : ℝ) : ℂ) ^ c) (Ioi R) :=
     fun c hc => by
       refine Integrable.mono' (integrableOn_half_rpow hc hR0) ?_ ?_
-      · exact (((measurable_ofReal.comp (by fun_prop : Measurable Q)).pow_const c)).aestronglyMeasurable
+      · exact (((measurable_ofReal.comp (by fun_prop : Measurable Q)).pow_const c)
+          ).aestronglyMeasurable
       · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
         exact bub_uv_bound hR (le_of_lt ht) hm le_rfl (by linarith)
   have hc1 : (c - 1).re < -1 / 2 := by simp; linarith
@@ -463,7 +466,8 @@ theorem bub_ibp {c : ℂ} (hc : c.re < -1 / 2) {u m R : ℝ} (hm : 0 ≤ m) (hR 
   have hQpos : ∀ t, R ≤ t → 0 < Q t := fun t ht => by
     have := (bub_uv_lin hR ht).2; simp only [Q]; nlinarith
   set f : ℝ → ℂ := fun t => ((t + u : ℝ) : ℂ) * ((Q t : ℝ) : ℂ) ^ c
-  set f' : ℝ → ℂ := fun t => (1 + 2 * c) * ((Q t : ℝ) : ℂ) ^ c - 2 * c * m * ((Q t : ℝ) : ℂ) ^ (c - 1)
+  set f' : ℝ → ℂ := fun t =>
+    (1 + 2 * c) * ((Q t : ℝ) : ℂ) ^ c - 2 * c * m * ((Q t : ℝ) : ℂ) ^ (c - 1)
   have hderiv : ∀ t, R ≤ t → HasDerivAt f (f' t) t := fun t ht =>
     bub_hasDerivAt (hQpos t ht) c
   have hlim : Tendsto f atTop (𝓝 0) := by
@@ -645,7 +649,8 @@ theorem bubJ_recurrence {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
   have hE' : IntegrableOn (fun x => -(bubW a b x * ((bubM q x : ℝ) : ℂ) ^ N *
       ((R + (1 - x) * q : ℝ) : ℂ) * ((bubQ q x R : ℝ) : ℂ) ^ c)) (Ioo 0 1) := hE.neg
   rw [bubJ_eq_iter ha hb hR N hc, bubJ_eq_iter ha hb hR (N + 1) hc1, bubE,
-    ← integral_const_mul, ← integral_const_mul, ← integral_neg, ← integral_add hE' (hI'.const_mul _)]
+    ← integral_const_mul, ← integral_const_mul, ← integral_neg,
+    ← integral_add hE' (hI'.const_mul _)]
   refine setIntegral_congr_fun measurableSet_Ioo fun x hx => ?_
   obtain ⟨hm0, -⟩ := bubM_mem (q := q) hx
   obtain ⟨-, hibp⟩ := bub_ibp hc hm0 (bub_shift_le hR hx)
@@ -734,7 +739,8 @@ theorem bub_Ioi_piece {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
     (hR : 2 * |q| + 1 ≤ R) {c : ℂ} (hc : c.re < -1 / 2) :
     IntegrableOn (bubG a b q c) (Ioi R) ∧ ∫ t in Ioi R, bubG a b q c t = bubJ a b q R 0 c := by
   have hF := integrable_bubF ha hb hR 0 hc
-  have e : bubG a b q c = fun t => ∫ x, bubF a b q 0 c (x, t) ∂(volume.restrict (Ioo (0 : ℝ) 1)) := by
+  have e : bubG a b q c =
+      fun t => ∫ x, bubF a b q 0 c (x, t) ∂(volume.restrict (Ioo (0 : ℝ) 1)) := by
     funext t; simp [bubG, bubF]
   rw [e]
   exact ⟨hF.integral_prod_right, (integral_prod_symm _ hF).symm⟩
@@ -842,7 +848,8 @@ theorem bub_ir {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q : ℝ} (hq : q ≠
   set C : ℝ := (R + |q|) ^ 2 + 1
   have hC : 1 ≤ C := by simp only [C]; nlinarith [sq_nonneg (R + |q|)]
   set K : ℝ := C ^ (c₀.re + δ - σ')
-  set bound : ℝ → ℝ := fun t => K * ∫ x, ‖bubH a b q (σ' : ℂ) (t, x)‖ ∂(volume.restrict (Ioo (0 : ℝ) 1))
+  set bound : ℝ → ℝ := fun t =>
+    K * ∫ x, ‖bubH a b q (σ' : ℂ) (t, x)‖ ∂(volume.restrict (Ioo (0 : ℝ) 1))
   have hbound : Integrable bound (volume.restrict (Ioo (-R) R)) := (hB.const_mul K).integrableOn
   have hmeas : ∀ c : ℂ, AEStronglyMeasurable (bubG a b q c) (volume.restrict (Ioo (-R) R)) :=
     fun c => ((measurable_bubH a b q c).stronglyMeasurable.integral_prod_right'
