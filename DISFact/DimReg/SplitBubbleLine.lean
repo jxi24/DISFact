@@ -493,4 +493,163 @@ theorem bub_ibp {c : ℂ} (hc : c.re < -1 / 2) {u m R : ℝ} (hm : 0 ≤ m) (hR 
   simp only [f] at hibp
   linear_combination hibp
 
+/-! ### The UV piece -/
+
+/-- **[P0.G3.d8] UV integrand** on `(0, 1) × (R, ∞)`: `x^{a−1}(1 − x)^{b−1} (m_x²)^N Q_x(t)^c`. -/
+noncomputable def bubF (a b : ℂ) (q : ℝ) (N : ℕ) (c : ℂ) (z : ℝ × ℝ) : ℂ :=
+  bubW a b z.1 * ((bubM q z.1 : ℝ) : ℂ) ^ N * ((bubQ q z.1 z.2 : ℝ) : ℂ) ^ c
+
+/-- **[P0.G3.d9] The measure on `(0, 1) × (R, ∞)`.** -/
+noncomputable def bubMu (R : ℝ) : Measure (ℝ × ℝ) :=
+  (volume.restrict (Ioo (0 : ℝ) 1)).prod (volume.restrict (Ioi R))
+
+/-- **[P0.G3.d10] UV integrals** `𝒥_N(c) = ∫₀¹ ∫_R^∞ x^{a−1}(1 − x)^{b−1} (m_x²)^N Q_x(t)^c`. -/
+noncomputable def bubJ (a b : ℂ) (q R : ℝ) (N : ℕ) (c : ℂ) : ℂ :=
+  ∫ z, bubF a b q N c z ∂bubMu R
+
+/-- **[P0.G3.d11] Boundary terms**
+`E_N(c) = ∫₀¹ x^{a−1}(1 − x)^{b−1} (m_x²)^N (R + (1 − x) q) Q_x(R)^c`. -/
+noncomputable def bubE (a b : ℂ) (q R : ℝ) (N : ℕ) (c : ℂ) : ℂ :=
+  ∫ x in Ioo (0 : ℝ) 1, bubW a b x * ((bubM q x : ℝ) : ℂ) ^ N * ((R + (1 - x) * q : ℝ) : ℂ) *
+    ((bubQ q x R : ℝ) : ℂ) ^ c
+
+/-- **[P0.G3.h25]** Almost every point of `(0, 1) × (R, ∞)` lies in it. -/
+theorem ae_bubMu (R : ℝ) : ∀ᵐ z ∂bubMu R, z.1 ∈ Ioo (0 : ℝ) 1 ∧ z.2 ∈ Ioi R := by
+  rw [bubMu, Measure.prod_restrict]
+  filter_upwards [ae_restrict_mem (measurableSet_Ioo.prod measurableSet_Ioi)] with z hz
+  exact hz
+
+/-- **[P0.G3.h26]** `0 ≤ m_x² ≤ q²` on `(0, 1)`. -/
+theorem bubM_mem {q x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) : 0 ≤ bubM q x ∧ bubM q x ≤ q ^ 2 := by
+  have h0 := hx.1; have h1 := hx.2
+  unfold bubM
+  constructor
+  · have : 0 < 1 - x := by linarith
+    positivity
+  · have : x * (1 - x) ≤ 1 := by nlinarith
+    nlinarith [sq_nonneg q]
+
+/-- **[P0.G3.h27]** `2|(1 − x) q| + 1 ≤ R` on `(0, 1)` when `2|q| + 1 ≤ R`. -/
+theorem bub_shift_le {q R x : ℝ} (hR : 2 * |q| + 1 ≤ R) (hx : x ∈ Ioo (0 : ℝ) 1) :
+    2 * |(1 - x) * q| + 1 ≤ R := by
+  have h1 : 0 < 1 - x := by linarith [hx.2]
+  rw [abs_mul, abs_of_pos h1]
+  nlinarith [abs_nonneg q, hx.1]
+
+/-- **[P0.G3.h28] UV bound:** for `Re c ≤ σ ≤ 0`, a.e. on `(0, 1) × (R, ∞)`,
+`‖bubF‖ ≤ ‖w(x)‖ (q²)^N (t/2)^{2σ}`. -/
+theorem norm_bubF_le (a b : ℂ) {q R : ℝ} (hR : 2 * |q| + 1 ≤ R) (N : ℕ) {c : ℂ} {σ : ℝ}
+    (hcσ : c.re ≤ σ) (hσ : σ ≤ 0) {z : ℝ × ℝ} (hz : z.1 ∈ Ioo (0 : ℝ) 1 ∧ z.2 ∈ Ioi R) :
+    ‖bubF a b q N c z‖ ≤ ‖bubW a b z.1‖ * (q ^ 2) ^ N * (z.2 / 2) ^ (2 * σ) := by
+  obtain ⟨hm0, hm1⟩ := bubM_mem (q := q) hz.1
+  rw [bubF, norm_mul, norm_mul, norm_pow, norm_real, Real.norm_of_nonneg hm0, bubQ_eq]
+  refine mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hm0 hm1 N) (norm_nonneg _))
+    (bub_uv_bound (bub_shift_le hR hz.1) (le_of_lt hz.2) hm0 hcσ hσ) (norm_nonneg _)
+    (by positivity)
+
+/-- **[P0.G3.h29]** The UV bound is integrable for `σ < −½`. -/
+theorem integrable_bubF_bound {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (q : ℝ) {R : ℝ}
+    (hR0 : 0 < R) (N : ℕ) {σ : ℝ} (hσ : σ < -1 / 2) :
+    Integrable (fun z : ℝ × ℝ => ‖bubW a b z.1‖ * (q ^ 2) ^ N * (z.2 / 2) ^ (2 * σ)) (bubMu R) :=
+  ((integrableOn_bubW ha hb).norm.mul_const ((q ^ 2) ^ N)).mul_prod
+    (integrableOn_half_rpow hσ hR0)
+
+/-- **[P0.G3.h30]** `bubF` is measurable. -/
+theorem measurable_bubF (a b : ℂ) (q : ℝ) (N : ℕ) (c : ℂ) : Measurable (bubF a b q N c) := by
+  unfold bubF bubW bubM bubQ; fun_prop
+
+/-- **[P0.G3.h31]** `bubF` is integrable on `(0, 1) × (R, ∞)` for `Re c < −½`. -/
+theorem integrable_bubF {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
+    (hR : 2 * |q| + 1 ≤ R) (N : ℕ) {c : ℂ} (hc : c.re < -1 / 2) :
+    Integrable (bubF a b q N c) (bubMu R) := by
+  have hR0 : 0 < R := by linarith [abs_nonneg q]
+  refine (integrable_bubF_bound ha hb q hR0 N hc).mono'
+    (measurable_bubF a b q N c).aestronglyMeasurable ?_
+  filter_upwards [ae_bubMu R] with z hz
+  exact norm_bubF_le a b hR N le_rfl (by linarith) hz
+
+/-- **[P0.G3.h32] `𝒥_N` is holomorphic on `Re c < −½`.** -/
+theorem differentiableAt_bubJ {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
+    (hR : 2 * |q| + 1 ≤ R) (N : ℕ) {c₀ : ℂ} (hc₀ : c₀.re < -1 / 2) :
+    DifferentiableAt ℂ (bubJ a b q R N) c₀ := by
+  have hR0 : 0 < R := by linarith [abs_nonneg q]
+  set δ := (-1 / 2 - c₀.re) / 2
+  have hδ : 0 < δ := by simp only [δ]; linarith
+  have hσ : c₀.re + δ < -1 / 2 := by simp only [δ]; linarith
+  refine differentiableAt_integral_of_holo hδ (integrable_bubF_bound ha hb q hR0 N hσ)
+    (fun c _ => (measurable_bubF a b q N c).aestronglyMeasurable) ?_ ?_
+  · filter_upwards [ae_bubMu R] with z hz
+    have hQ : ((bubQ q z.1 z.2 : ℝ) : ℂ) ≠ 0 := by
+      have h1 := bub_uv_lin (bub_shift_le hR hz.1) (le_of_lt hz.2)
+      rw [bubQ_eq]
+      have : 0 < (z.2 + (1 - z.1) * q) ^ 2 + bubM q z.1 := by
+        nlinarith [(bubM_mem (q := q) hz.1).1]
+      exact_mod_cast this.ne'
+    exact ((differentiable_id.const_cpow (Or.inl hQ)).const_mul _).differentiableOn
+  · filter_upwards [ae_bubMu R] with z hz c hc
+    rw [Metric.mem_ball, dist_eq_norm] at hc
+    have hre : c.re ≤ c₀.re + δ := by
+      have := abs_re_le_norm (c - c₀)
+      rw [sub_re] at this
+      linarith [le_abs_self (c.re - c₀.re)]
+    exact norm_bubF_le a b hR N hre (by linarith) hz
+
+/-- **[P0.G3.h33]** `𝒥_N` as an iterated integral, for `Re c < −½`. -/
+theorem bubJ_eq_iter {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
+    (hR : 2 * |q| + 1 ≤ R) (N : ℕ) {c : ℂ} (hc : c.re < -1 / 2) :
+    bubJ a b q R N c = ∫ x in Ioo (0 : ℝ) 1, ∫ t in Ioi R, bubF a b q N c (x, t) := by
+  rw [bubJ, bubMu, integral_prod _ (integrable_bubF ha hb hR N hc)]
+
+/-- **[P0.G3.h34] The UV recurrence:** for `Re c < −½`,
+`(1 + 2c) 𝒥_N(c) = −E_N(c) + 2c 𝒥_{N+1}(c − 1)`. -/
+theorem bubJ_recurrence {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
+    (hR : 2 * |q| + 1 ≤ R) (N : ℕ) {c : ℂ} (hc : c.re < -1 / 2) :
+    (1 + 2 * c) * bubJ a b q R N c = -bubE a b q R N c + 2 * c * bubJ a b q R (N + 1) (c - 1) := by
+  have hc1 : (c - 1).re < -1 / 2 := by simp; linarith
+  have hI := (integrable_bubF ha hb hR N hc).integral_prod_left
+  have hI' := (integrable_bubF ha hb hR (N + 1) hc1).integral_prod_left
+  have hE : IntegrableOn (fun x => bubW a b x * ((bubM q x : ℝ) : ℂ) ^ N *
+      ((R + (1 - x) * q : ℝ) : ℂ) * ((bubQ q x R : ℝ) : ℂ) ^ c) (Ioo 0 1) := by
+    refine Integrable.mono' ((integrableOn_bubW ha hb).norm.mul_const
+      ((q ^ 2) ^ N * (R + |q|) * cpowBound 1 ((R + |q|) ^ 2 + q ^ 2) c)) ?_ ?_
+    · refine Measurable.aestronglyMeasurable ?_
+      unfold bubW bubM bubQ; fun_prop
+    · filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+      obtain ⟨hm0, hm1⟩ := bubM_mem (q := q) hx
+      have h1 := bub_uv_lin (bub_shift_le hR hx) (le_refl R)
+      have hL : |R + (1 - x) * q| ≤ R + |q| := by
+        have h1x : 0 < 1 - x := by linarith [hx.2]
+        have : |(1 - x) * q| ≤ |q| := by
+          rw [abs_mul, abs_of_pos h1x]; nlinarith [abs_nonneg q, hx.1]
+        calc |R + (1 - x) * q| ≤ |R| + |(1 - x) * q| := abs_add_le _ _
+          _ ≤ R + |q| := by rw [abs_of_pos (by linarith [abs_nonneg q])]; linarith
+      have hQ : ‖((bubQ q x R : ℝ) : ℂ)‖ ∈ Icc 1 ((R + |q|) ^ 2 + q ^ 2) := by
+        rw [norm_real, bubQ_eq]
+        have hpos : 0 ≤ (R + (1 - x) * q) ^ 2 + bubM q x := by positivity
+        rw [Real.norm_of_nonneg hpos]
+        constructor
+        · nlinarith
+        · have : (R + (1 - x) * q) ^ 2 ≤ (R + |q|) ^ 2 := by
+            rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hL 2
+          linarith
+      rw [norm_mul, norm_mul, norm_mul, norm_pow, norm_real, norm_real, Real.norm_of_nonneg hm0,
+        Real.norm_eq_abs]
+      have hb1 := norm_cpow_le_cpowBound one_pos hQ (w₀ := c) (w := c) (by simp)
+      have hpow := pow_le_pow_left₀ hm0 hm1 N
+      calc ‖bubW a b x‖ * bubM q x ^ N * |R + (1 - x) * q| * ‖((bubQ q x R : ℝ) : ℂ) ^ c‖
+          ≤ ‖bubW a b x‖ * (q ^ 2) ^ N * (R + |q|) * cpowBound 1 ((R + |q|) ^ 2 + q ^ 2) c := by
+            have hRq : 0 ≤ R + |q| := by linarith [abs_nonneg q]
+            exact mul_le_mul (mul_le_mul (mul_le_mul_of_nonneg_left hpow (norm_nonneg _)) hL
+              (abs_nonneg _) (by positivity)) hb1 (norm_nonneg _) (mul_nonneg (by positivity) hRq)
+        _ = _ := by ring
+  have hE' : IntegrableOn (fun x => -(bubW a b x * ((bubM q x : ℝ) : ℂ) ^ N *
+      ((R + (1 - x) * q : ℝ) : ℂ) * ((bubQ q x R : ℝ) : ℂ) ^ c)) (Ioo 0 1) := hE.neg
+  rw [bubJ_eq_iter ha hb hR N hc, bubJ_eq_iter ha hb hR (N + 1) hc1, bubE,
+    ← integral_const_mul, ← integral_const_mul, ← integral_neg, ← integral_add hE' (hI'.const_mul _)]
+  refine setIntegral_congr_fun measurableSet_Ioo fun x hx => ?_
+  obtain ⟨hm0, -⟩ := bubM_mem (q := q) hx
+  obtain ⟨-, hibp⟩ := bub_ibp hc hm0 (bub_shift_le hR hx)
+  simp only [bubF, bubQ_eq, pow_succ ((bubM q x : ℝ) : ℂ) N, mul_assoc, integral_const_mul]
+  linear_combination (bubW a b x * ((bubM q x : ℝ) : ℂ) ^ N) * hibp
+
 end DISFact.DR
