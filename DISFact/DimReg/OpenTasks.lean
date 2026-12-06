@@ -1,0 +1,111 @@
+import DISFact.DimReg.SplitHardLoopLebesgue
+import DISFact.DimReg.SplitUVTerms
+
+/-!
+# Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
+
+Decision of the project lead (2026-12-06, `NOTES/plan-dimreg-open-tasks.md` §6). The three open
+DimReg tasks P0.M2 `masslessBubble` (#37), P0a.4 `radialDimReg_eq_lebesgue` (#38) and P0b
+`radialDimReg_wilsonAxioms` (#39) are moved here, statements unchanged, from `MasterIntegrals.lean`
+and `WilsonAxioms.lean`. Those files sit upstream of the split-continuation machinery
+(`SplitDR`, `SplitLebesgue`, `SplitHardLoop`), so the proofs could not use it there.
+
+The frozen prerequisite statements [P0.G1]–[P0.G4a] (issues #43–#46) are stated here too:
+goodness ([P0.S12a] `SplitGood`) of every generator of `radialDimReg.admissible`. With them,
+[P0.S14a] gives P0b `linear`.
+
+* [P0.G1] Gaussians (#43); [P0.G2], [P0.G2a] massive propagator products, any powers (#44);
+* [P0.G3] the massless bubble for `Re a, Re b > 0` (#45);
+* [P0.G4], [P0.G4a] every propagator product, massless included, any powers (#46).
+-/
+
+namespace DISFact
+
+open Complex MeasureTheory Set Filter Topology
+
+namespace DR
+
+/-! ### Frozen prerequisites (project lead, 2026-12-06) -/
+
+/-- **[P0.G1] (TODO) Gaussian generators are good** (#43). For every `r`, `c > 0` and `q`, the
+translated, rescaled Gaussian `e^{−c²(‖v+q‖² + ρ²)}` is good and its regulated value is
+`c^{−s} π^{s/2}` for every `s` (`splitDR` is in normal form and the right side is entire). With
+`c = 1`, `q = 0` this is P0b `normalization`. -/
+theorem splitGood_gaussian (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (gaussian r) c) q) ∧
+      splitDR r (translate (rescale (gaussian r) c) q) =
+        fun s => (c : ℂ) ^ (-s) * (Real.pi : ℂ) ^ (s / 2) := by sorry
+
+/-- **[P0.G2] (TODO) Massive complex-mass generators are good** (#44). If every mass `μᵢ` is in
+`lowerSlit` (`complexMassDomain ∖ {0}`), then for all powers `bᵢ ∈ ℂ`, `c > 0` and `q` the
+translated, rescaled product `∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` is good. Route: reduce powers with
+`Re bᵢ ≤ 0` by `Bᵢ^{−bᵢ} = Bᵢ^N Bᵢ^{−bᵢ−N}` to [P0.Ha] `splitGood_hardLoop`. -/
+theorem splitGood_propagatorProductC_massive (r : ℕ)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ lowerSlit)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProductC r l) c) q) := by sorry
+
+/-- **[P0.G2a] (TODO) Massive real-mass generators are good** (#44): `Mᵢ > 0`, any `bᵢ ∈ ℂ`
+(the case `μᵢ = Mᵢ²` of [P0.G2], via [P0.E1.1]). -/
+theorem splitGood_propagatorProduct_massive (r : ℕ)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 < t.2.1)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProduct r l) c) q) := by sorry
+
+/-- **[P0.G3] (TODO) Massless bubble, convergent-strip case** (#45). For `Re a, Re b > 0` and
+`p ≠ 0` (one parallel dimension) the massless bubble integrand is good and its regulated value is
+the textbook formula off a discrete set. Route: full integral on the strip
+`max(2Re a, 2Re b) < Re s < 2Re(a+b)`, UV piece by the large-`|v|` expansion, IR piece = full − UV
+(`NOTES/plan-dimreg-open-tasks.md` §T3). -/
+theorem splitGood_masslessBubble {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
+    (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 0) :
+    SplitGood 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) ∧
+      splitDR 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) =ᶠ[codiscrete ℂ] fun s =>
+        (Real.pi : ℂ) ^ (s / 2) * ((‖p‖ ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b) *
+          (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
+          (Gamma a * Gamma b * Gamma (s - a - b)) := by sorry
+
+/-- **[P0.G4] (TODO) Every complex-mass generator is good** (#46). For masses in
+`complexMassDomain` (so `μᵢ = 0` is allowed), any powers `bᵢ ∈ ℂ`, `c > 0` and `q`, the
+translated, rescaled product `∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` is good. Needs an IR continuation
+of the ball piece around each massless singular point `−pᵢ` (`NOTES/plan-dimreg-open-tasks.md`
+§T4); the form of that lemma is left to the prover. -/
+theorem splitGood_propagatorProductC (r : ℕ)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ complexMassDomain)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProductC r l) c) q) := by sorry
+
+/-- **[P0.G4a] (TODO) Every real-mass generator is good** (#46): `Mᵢ ≥ 0`, any `bᵢ ∈ ℂ`. -/
+theorem splitGood_propagatorProduct (r : ℕ)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 ≤ t.2.1)
+    {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    SplitGood r (translate (rescale (propagatorProduct r l) c) q) := by sorry
+
+/-! ### The open tasks (moved here unchanged, 2026-12-06) -/
+
+/-- **[P0.M2] (TODO) Massless bubble:** for an external momentum `p ≠ 0` (one parallel dimension),
+`∫ dˢk (k²)^{−a} ((k+p)²)^{−b}
+  = π^{s/2} (p²)^{s/2−a−b} Γ(a+b−s/2) Γ(s/2−a) Γ(s/2−b) / (Γ(a) Γ(b) Γ(s−a−b))`. -/
+theorem masslessBubble (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 0) :
+    (fun s => radialDimReg.integral s 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]))
+      =ᶠ[codiscrete ℂ] fun s =>
+        (Real.pi : ℂ) ^ (s / 2) * ((‖p‖ ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b) *
+          (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
+          (Gamma a * Gamma b * Gamma (s - a - b)) := by sorry
+
+end DR
+
+/-- **[P0b] (TODO) The radial construction obeys Wilson's axioms.** -/
+theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms := by sorry
+
+/-- **[P0a.4] (TODO) Agreement with Lebesgue integration at integer dimension.** For
+`m ≥ 1` extra dimensions, an admissible `f` whose lift `(v, k) ↦ f(v, |k|)` to `ℝ^r × ℝ^m` is
+integrable has regulated value in dimension `r + m` equal to the Lebesgue integral. -/
+theorem radialDimReg_eq_lebesgue (r m : ℕ) (hm : 1 ≤ m) (f : DRIntegrand r)
+    (hf : f ∈ radialDimReg.admissible r)
+    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
+      f x.1 ‖x.2‖) :
+    radialDimReg.integral ((r + m : ℕ) : ℂ) r f =
+      ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by sorry
+
+end DISFact
