@@ -846,3 +846,22 @@ Options:
   target, no blob integral), once that exists.
 Recommendation: (a); it needs no new interface beyond B24 (a). Decided by agent: no lemma is stated
 until then (a vacuous one would break the rule against vacuous statements).
+
+## B28 — P0.G4 / P0.G4a (issue #46): massless analytic core not yet proved (P0.G4 agent, 2026-12-06) — OPEN, no statement question
+
+Not a statement problem: both frozen statements look true. Status of the proof:
+- Done (no gaps): P0.G4 and P0.G4a reduce to `MasslessHardLoopGood r` for `r ≥ 1` ([P0.G4.d1]:
+  massless hard loop, `Re bᵢ > 0`, numerator `ρ^{2k} · linProd`), via [P0.G4.h16] / [P0.G4.h17]
+  (`DISFact/DimReg/SplitMassless.lean`). Also landed: radius transfer from one radius plus
+  meromorphic annuli ([P0.G4.h10]), the abstract degree-raising recurrence ([P0.G4.h21],
+  `SplitRecurrence.lean`), and the Feynman-parameter identities `Σ Mᵢ J_{b+eᵢ} = J_b`,
+  `Σ J_{b+eᵢ}(z+2) = J_b(z)` ([P0.G4.h24], [P0.G4.h25], `SplitHardLoopJ.lean`).
+- Missing (an estimated 2000+ lines): (a) a rotation bound on sets away from the singular points
+  `−pᵢ` (the benign region is entire, generalising `hardLoop_ball`); (b) the derivative of
+  `linProd e v · J_b(s−r+a; massAt p μ v)` along rays (dominated differentiation under the simplex
+  integral); (c) the IR identity `(z)J_{a+2,b+eᵢ} − 2c·massAtᵢ·J_{a,b+eᵢ} = 2bᵢ J_{a,b}` for the
+  massless lines; (d) polar FTC on a ball and on a ball complement; (e) sharp UV/IR bounds and
+  half-plane analyticity of the pieces (the IR bound needs the Beta marginal of one simplex
+  coordinate after merging massless lines with equal momentum); (f) feeding the Euler-operator
+  recurrences into [P0.G4.h21]; (g) assembly with [P0.G4.h10] and `splitDR_of_pieces`.
+The main theorems keep their original `sorry` until (a)–(g) land.
