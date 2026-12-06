@@ -70,7 +70,9 @@ theorem sum_isBigO_powerScale {α : Type*} {m : ℝ} (hm : 0 < m) (s : Finset α
 
 /-- **[P3.e] Remainder bound for one graph** (multi-scale H4/H5, decision Q-RG17/D4 option 1,
 2026-12-02): for a DIS graph with `gPower ≤ 2`, a.e. `|r| ≤ K σ · accuracyWeight · E`, and H4
-integrates this against `cutMeasure Γ`. -/
+integrates this against `cutMeasure Γ`.
+
+**All-orders:** `k ≤ 2` is used only to feed the H4/H5 fields; drop it once #47 lands (#53). -/
 theorem remainder_isBigO_of_graph (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (hLR : LeadingRegions.InclusiveDIS ren T) (hPC : ApproximatorBounds ren T hLR)
     {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr)
@@ -91,7 +93,9 @@ theorem remainder_isBigO_of_graph (ren : MSbarScheme th D) (T : TargetSubgraph t
 
 /-- **[P3] Remainder bound** (one loop; decisions Q-D1, Q-D6 and Q-RG17/D4 option 1, 2026-12-02):
 summed over the DIS cut graphs with `gPower = k ≤ 2`, the integral of the remainder against the
-cut measure is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`. -/
+cut measure is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`.
+
+**All-orders:** `k ≤ 2` only through H4/H5 (#53); the abstract [P3.A] is order-free. -/
 theorem remainder_bound (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (hLR : LeadingRegions.InclusiveDIS ren T) (hPC : ApproximatorBounds ren T hLR)
     {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :

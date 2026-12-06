@@ -24,7 +24,10 @@ variable {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring
 `p² = 0`:
 `(p+k₂)² N₁₂ + (p+k₁)² N₂₁ = (p+k₁)² (p+k₂)² (p+k₁+k₂)² p̸`,
 i.e. `N₁₂/((p+k₁)²(p+k₁+k₂)²) + N₂₁/((p+k₂)²(p+k₁+k₂)²) = p̸`: the sum over insertion orders
-collapses (denominator-cleared form, no conditions on `k₁, k₂`). -/
+collapses (denominator-cleared form, no conditions on `k₁, k₂`).
+
+**All-orders:** abelian, two gluons; the n-gluon and non-abelian K-gluon route (B5, Q18) is open
+(#56). -/
 theorem ward_two_gluons_onShell (p k₁ k₂ : V) (hp : D.g p p = 0) :
     D.g (p + k₂) (p + k₂) •
         (D.γ (p + k₁ + k₂) * D.γ k₂ * D.γ (p + k₁) * D.γ k₁ * D.γ p) +

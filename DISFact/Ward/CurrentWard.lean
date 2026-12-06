@@ -83,7 +83,9 @@ theorem disSum_two_eq_wardPole (ren : MSbarScheme th radialDimReg) (hren : ren.V
 project lead, 2026-12-03, B16). For a valid MS-bar scheme and a flavor-`f` target with H3, H1
 finiteness (including the quark self-energy) and a nonzero `g_s⁰` structure function at some
 admissible point, the one-loop current counterterm equals the one-loop quark-field counterterm
-on a punctured neighbourhood of `ε = 0` (H2 constrains counterterms only there, [R.1a]). -/
+on a punctured neighbourhood of `ε = 0` (H2 constrains counterterms only there, [R.1a]).
+
+**All-orders:** only `j = 1`; every order needs one of the B16 options (#56). -/
 theorem ct_ctCurrent_eq_ctQuark (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
     (f : Fin th.nf)

@@ -345,7 +345,9 @@ def quarkProp (left : Bool) (p : V) : Chain.LineElem V := Chain.LineElem.prop le
 /-- **[N.P2] Gluon propagator numerator in general covariant gauge** (Q5:
 `−i δ^{ab} [g^{μν} − (1 − ξ) k^μ k^ν / k²] / (k² + i0)`), contracted with the slots `x, y`, left
 of the cut; conjugated on the right. Colour `δ^{ab}` is left to the caller. At `k² = 0` the
-`ξ`-term is `0` by Lean's `x / 0 = 0` (only `ξ = 1` is used there). -/
+`ξ`-term is `0` by Lean's `x / 0 = 0` (only `ξ = 1` is used there).
+
+**All-orders:** the ξ term is a junk `0` at `k² = 0` (only `ξ = 1` is used there) (#57). -/
 noncomputable def gluonPropNum (g : LinearMap.BilinForm ℂ V) (left : Bool) (ξ : ℝ)
     (k x y : V) : ℂ :=
   Chain.sideConj left (-Complex.I) * (g x y - (1 - (ξ : ℂ)) * g k x * g k y / g k k)

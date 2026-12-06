@@ -24,7 +24,10 @@ namespace DISFact
 variable {nf : ℕ}
 
 /-- **[RG.11] TODO-def. Approximator** `T_R` for region `R` of `Γ`, for target `T` at `(x, Q)`;
-linear on integrands. -/
+linear on integrands.
+
+**All-orders:** one-gluon K-gluon form and massless on-shell target partons, provisional at one loop
+(Q13, #52). -/
 noncomputable def approx (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) (x Q : ℝ) :
     Integrand Γ →ₗ[ℂ] Integrand Γ :=
   sorry
@@ -33,7 +36,10 @@ noncomputable def approx (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region 
 2026-12-02; `NOTES/design-qd.md` appendix): the maximum of `√(|k⁻| P⁺ + k_T²)` over the
 propagators of `Γ` with an end in `A(R)`, target legs excluded (H3 controls them), and `0` if
 there are no such propagators. Since `A(R) ⊇ A(R')` for `R ≤ R'`, `λ_R ≥ λ_{R'}`; a maximal
-region whose `A` is only the target has `λ = 0` (Collins's all-hard region). -/
+region whose `A` is only the target has `λ = 0` (Collins's all-hard region).
+
+**All-orders:** one radial scale per region; nested and overlapping regions need several (Q13/Q14,
+#52). -/
 noncomputable def regionScale (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) :
     LoopMomenta Γ → ℝ :=
   sorry
