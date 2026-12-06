@@ -113,8 +113,8 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   -- The whole one-loop argument is [P5.1a] (`Assembly/Factorize.lean`): [R.15] and [P4] give the
   -- same ε → 0 limit, and [P3] bounds the remainder. This proof only fixes `C := coeff ren` before
-  -- the target and adds `CoeffFn.Regular` ([A.3]). It is proved conditionally on the `sorry`s
-  -- of [R.15], [P4], [A.3] and the TODO-defs they use.
+  -- the target and adds `CoeffFn.Regular` ([A.3]). It is proved conditionally on the
+  -- unproved [R.15], [P4], [A.3] and the TODO-defs they use.
   exact ⟨coeff ren, fun j i a rr rf => coeff_regular ren hren j i a rr rf,
     fun T hT hfin hLR hPC k hk i x μr μf hμr hμf =>
       oneLoop_bound_of_R15_P4_P3 ren hren T hT hfin hLR hPC hk i x hμr hμf⟩
