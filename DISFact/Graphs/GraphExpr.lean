@@ -81,16 +81,19 @@ theorem dot_photonMom_self (Pplus m x Q : ℝ) (h : xNachtmann m x Q * Pplus ≠
 
 /-! ### Momentum routing -/
 
-/-- **[GE.5] Photon charge of a vertex:** the multiple of `q` absorbed there, `+1` at the photon
-vertex (current or its counterterm, [G.9a]) left of the cut, `−1` at the one right of the cut,
-`0` elsewhere. -/
-def photonCharge (Γ : CutGraph nf) (v : Fin Γ.g.nV) : ℤ :=
+/-- **[GE.5] `q` source of a vertex:** the multiple of the external photon momentum `q` injected
+there, `+1` at a photon vertex (current or its counterterm, [G.9a]) left of the cut, `−1` at one
+right of the cut, `0` elsewhere. It is a momentum source term for the routing [GE.6], not an
+electric charge (electric charge is conserved vertex by vertex by the signatures [G.16]); the
+condition `∑ v, qSource Γ v = 0` says that the `q` entering left of the cut leaves right of it.
+(Old name: `photonCharge`; renamed by the project lead, 2026-12-06.) -/
+def qSource (Γ : CutGraph nf) (v : Fin Γ.g.nV) : ℤ :=
   if (Γ.g.kind v).photonFlavor.isSome then (if Γ.side v then 1 else -1) else 0
 
 /-- **[GE.6] Momentum routing** of a cut graph (`NOTES/agent-D.md` §4.1; B18 decision S1). The
 momentum flowing out of `vtx h` along the line of `h` is `∑ⱼ loopCoeff h j · ℓⱼ + qCoeff h · q`.
 It is antisymmetric under `pair`, conserved at every vertex (the outgoing momenta at a vertex add
-up to `photonCharge v · q`; at the target this is H3 conservation), and each loop momentum is the
+up to `qSource v · q`; at the target this is H3 conservation), and each loop momentum is the
 momentum of a coordinate half-edge `coord j`, up to a multiple of `q` (`ℓⱼ + qCoeff (coord j) · q`:
 `q` may flow along a coordinate line, e.g. the cut quark, which keeps `q` out of the target and of
 the collinear subgraphs, interface Q-I6). -/
@@ -102,7 +105,7 @@ structure MomentumRouting (Γ : CutGraph nf) where
   pair_loop : ∀ h, loopCoeff (Γ.g.pair h) = -loopCoeff h
   pair_q : ∀ h, qCoeff (Γ.g.pair h) = -qCoeff h
   cons_loop : ∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, loopCoeff h = 0
-  cons_q : ∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff h = photonCharge Γ v
+  cons_q : ∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff h = qSource Γ v
   /-- the coordinate half-edge of each loop momentum -/
   coord : Fin Γ.g.loops → Fin Γ.g.nH
   coord_loop : ∀ j, loopCoeff (coord j) = Pi.single j 1
@@ -139,15 +142,6 @@ def isRoot (v : Fin Γ.g.nV) : Bool :=
   | some r => v == r
   | none => v.val == 0
 
-/-- **[GE.7a4] Orientation sign of `q`:** the photon charge [GE.5] of the root, `+1` if the
-root photon vertex is left of the cut, `−1` if it is right of it (`1` without photon vertices).
-The two photon orientations of one forward graph share the routing up to this sign (decision on
-#11, project lead 2026-12-04). -/
-def rootSign : ℤ :=
-  match (List.finRange Γ.g.nV).find? (fun u => (Γ.g.kind u).photonFlavor.isSome) with
-  | some r => photonCharge Γ r
-  | none => 1
-
 /-- **[GE.7b] Breadth-first search** from the root [GE.7a'] through the allowed half-edges,
 `n` sweeps on top of `init`. -/
 def bfsFrom (allowed : Fin Γ.g.nH → Bool) (init : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))) :
@@ -176,26 +170,33 @@ def bfs : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
 /-- **[GE.7c] Up half-edge** of a vertex in the spanning tree (`none` at the root). -/
 def up (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) := (bfs Γ v).bind id
 
-/-- **[GE.7c'] Search for `q`'s path** from the root (the left photon vertex) through the lines
-with no end in the avoided vertex set `S` (`S = ∅`: all lines; Q-I6). -/
+/-- **[GE.7c'] The `q` search tree:** the up half-edge of each vertex in a breadth-first search from
+the root [GE.7a'] through the lines with no end in the avoided vertex set `S` (`S = ∅`: all lines;
+Q-I6). `q` flows along this tree [GE.7m]. -/
 def qUp (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) :=
   (bfsFrom Γ (fun h => decide (Γ.g.vtx h ∉ S) && decide (Γ.g.vtx (Γ.g.pair h) ∉ S)) (rootInit Γ)
     Γ.g.nV v).bind id
 
-/-- **[GE.7c''] The `q` path:** the up half-edges of the shortest path from the photon vertex right
-of the cut back to the root (empty if there is none). -/
-def qPathAux (S : Finset (Fin Γ.g.nV)) : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nH)
-  | 0, _ => []
-  | n + 1, v => match qUp Γ S v with
-    | some h => h :: qPathAux S n (Γ.g.vtx (Γ.g.pair h))
+/-- **[GE.7c''] Parent in the `q` search tree** [GE.7c'] (`none` at the root and at the vertices the
+search does not reach). -/
+def qParent (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) : Option (Fin Γ.g.nV) :=
+  (qUp Γ S v).map fun h => Γ.g.vtx (Γ.g.pair h)
+
+/-- **[GE.7c'''] Path to the root in the `q` search tree** (with `n` steps of fuel). -/
+def qTreePath (S : Finset (Fin Γ.g.nV)) : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nV)
+  | 0, u => [u]
+  | n + 1, u => u :: match qParent Γ S u with
+    | some p => qTreePath S n p
     | none => []
 
-/-- **[GE.7c'''] The `q` path** from the photon vertex that is not the root. -/
-def qPath (S : Finset (Fin Γ.g.nV)) : List (Fin Γ.g.nH) :=
-  match (List.finRange Γ.g.nV).find? (fun u =>
-      (Γ.g.kind u).photonFlavor.isSome && !isRoot Γ u) with
-  | some r => qPathAux Γ S Γ.g.nV r
-  | none => []
+/-- **[GE.7c4]** `u` lies in the subtree of `v` in the `q` search tree. -/
+def inQSubtree (S : Finset (Fin Γ.g.nV)) (v u : Fin Γ.g.nV) : Bool :=
+  (qTreePath Γ S Γ.g.nV u).contains v
+
+/-- **[GE.7c5] `q` leaving a subtree:** the total `q` source [GE.5] of the subtree of `v` in the
+`q` search tree, i.e. the multiple of `q` that leaves it through the up half-edge of `v`. -/
+def subQ (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) : ℤ :=
+  ∑ u, if inQSubtree Γ S v u then qSource Γ u else 0
 
 /-- **[GE.7d]** A half-edge lies on the spanning tree. -/
 def isTree (h : Fin Γ.g.nH) : Bool :=
@@ -228,8 +229,7 @@ def chordCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin 
     else if (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩ = Γ.g.pair h then -1 else 0
 
 /-- **[GE.7j] Subtree flows:** the momentum leaving the subtree of `v` through its up half-edge,
-i.e. the sum over the subtree of the photon charges minus the chord momenta leaving each
-vertex. -/
+i.e. minus the sum over the subtree of the chord momenta leaving each vertex. -/
 def subLoop (hlen : (chords Γ).length = Γ.g.loops) (v : Fin Γ.g.nV) : Fin Γ.g.loops → ℤ :=
   fun j => ∑ u, if inSubtree Γ v u then -∑ h ∈ Γ.g.halfEdgesAt u, chordCoeff hlen h j else 0
 
@@ -239,13 +239,19 @@ def loopCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin �
   else if up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then -subLoop hlen (Γ.g.vtx (Γ.g.pair h))
   else chordCoeff hlen h
 
-/-- **[GE.7m] Candidate `q` coefficients:** `q` flows along the shortest path [GE.7c'''] between
-the photon vertices, from the left one to the right one: with `σ` the orientation sign [GE.7a4],
-`σ` out of each path vertex towards the non-root photon vertex, `−σ` on the opposite half-edge,
-`0` elsewhere. Only `σ` depends on the cut. -/
+/-- **[GE.7m] Candidate `q` coefficients** (tree flow, project lead 2026-12-06): `q` flows only along
+the `q` search tree [GE.7c'] (lines with no end in `S`); the up half-edge of `v` carries the `q`
+source [GE.5] of the subtree of `v` [GE.7c5], its pair the opposite, every other half-edge `0`.
+This conserves `q` at every vertex for any number of photon vertices with total source `0`
+(Kirchhoff's law on the tree), and for two photon vertices it is the shortest path between them.
+Only the signs of the sources depend on the cut. (Old: `q` along the shortest path from the root to
+one other photon vertex, times the root's source; that fails with more than two photon
+vertices.) -/
 def qCoeff (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : ℤ :=
-  rootSign Γ *
-    if (qPath Γ S).contains h then -1 else if (qPath Γ S).contains (Γ.g.pair h) then 1 else 0
+  if qUp Γ S (Γ.g.vtx h) = some h then subQ Γ S (Γ.g.vtx h)
+  else if qUp Γ S (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then
+    -subQ Γ S (Γ.g.vtx (Γ.g.pair h))
+  else 0
 
 /-- **[GE.7n] Candidate coordinates:** the chord representatives. -/
 def coord (hlen : (chords Γ).length = Γ.g.loops) (j : Fin Γ.g.loops) : Fin Γ.g.nH :=
@@ -256,7 +262,7 @@ def Checks (S : Finset (Fin Γ.g.nV)) (hlen : (chords Γ).length = Γ.g.loops) :
   (∀ h, loopCoeff hlen (Γ.g.pair h) = -loopCoeff hlen h) ∧
   (∀ h, qCoeff S (Γ.g.pair h) = -qCoeff S h) ∧
   (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, loopCoeff hlen h = 0) ∧
-  (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff S h = photonCharge Γ v) ∧
+  (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff S h = qSource Γ v) ∧
   (∀ j, loopCoeff hlen (coord hlen j) = Pi.single j 1)
 
 instance (S : Finset (Fin Γ.g.nV)) (hlen : (chords Γ).length = Γ.g.loops) :
@@ -282,12 +288,12 @@ def canonicalRouting (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
   canonicalRoutingAvoiding Γ ∅
 
 /-- **[GE.7q] (TODO) Existence of the canonical routing.** For a well-formed cut graph with at
-least one vertex and total photon charge `0` (every DIS and PDF cut graph), the spanning-tree
+least one vertex and total `q` source [GE.5] `0` (every DIS and PDF cut graph), the spanning-tree
 routing passes its checks. Proof plan: the BFS with `nV` sweeps reaches every vertex
 (connectedness); the chords number `nH/2 − (nV − 1) = loops`; conservation at a non-root vertex
 holds because the up flow is the subtree sum, and at the root because the total charge is `0`. -/
 theorem canonicalRouting_isSome (Γ : CutGraph nf) (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV)
-    (hq : ∑ v, photonCharge Γ v = 0) : (canonicalRouting Γ).isSome = true := by
+    (hq : ∑ v, qSource Γ v = 0) : (canonicalRouting Γ).isSome = true := by
   sorry
 
 /-- **[GE.7r] `q` avoids a vertex set:** no half-edge at a vertex of `S` carries a multiple of
@@ -350,37 +356,16 @@ theorem bfsFrom_spec (allowed : Fin Γ.g.nH → Bool)
     · exact ih v h1
     · exact Or.inr h1
 
-/-- **[GE.7r'']** Every half-edge of `q`'s path has no end in `S`. -/
-theorem qPath_avoids (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) (hh : h ∈ qPath Γ S) :
-    Γ.g.vtx h ∉ S ∧ Γ.g.vtx (Γ.g.pair h) ∉ S := by
-  have hup : ∀ v, qUp Γ S v = some h →
-      Γ.g.vtx h ∉ S ∧ Γ.g.vtx (Γ.g.pair h) ∉ S := by
-    intro v hv
-    unfold qUp at hv
-    obtain ⟨x, hx, hxh⟩ := Option.bind_eq_some_iff.mp hv
-    simp only [id] at hxh
-    subst hxh
-    rcases bfsFrom_spec _ _ _ v _ hx with h1 | h1
-    · unfold rootInit at h1; split at h1 <;> simp at h1
-    · simpa using h1.1
-  have haux : ∀ n v, h ∈ qPathAux Γ S n v → ∃ w, qUp Γ S w = some h := by
-    intro n
-    induction n with
-    | zero => intro v hv; simp [qPathAux] at hv
-    | succ n ih =>
-      intro v hv
-      unfold qPathAux at hv
-      split at hv
-      · rename_i e he
-        rcases List.mem_cons.mp hv with h1 | h1
-        · exact ⟨v, h1 ▸ he⟩
-        · exact ih _ h1
-      · simp at hv
-  unfold qPath at hh
-  split at hh
-  · obtain ⟨w, hw⟩ := haux _ _ hh
-    exact hup w hw
-  · simp at hh
+/-- **[GE.7r'']** Every up half-edge of the `q` search tree has no end in `S`. -/
+theorem qUp_avoids (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) (h : Fin Γ.g.nH)
+    (hv : qUp Γ S v = some h) : Γ.g.vtx h ∉ S ∧ Γ.g.vtx (Γ.g.pair h) ∉ S := by
+  unfold qUp at hv
+  obtain ⟨x, hx, hxh⟩ := Option.bind_eq_some_iff.mp hv
+  simp only [id] at hxh
+  subst hxh
+  rcases bfsFrom_spec _ _ _ v _ hx with h1 | h1
+  · unfold rootInit at h1; split at h1 <;> simp at h1
+  · simpa using h1.1
 
 end Canon
 
@@ -397,14 +382,12 @@ theorem canonicalRoutingAvoiding_qAvoids (Γ : CutGraph nf) (S : Finset (Fin Γ.
       subst hR
       show Canon.qCoeff S h = 0
       unfold Canon.qCoeff
-      rw [mul_eq_zero]
-      right
       split
       · rename_i hc
-        exact absurd hS (Canon.qPath_avoids S h (List.contains_iff_mem.mp hc)).1
+        exact absurd hS (Canon.qUp_avoids S _ h hc).1
       · split
         · rename_i _ hc
-          have := (Canon.qPath_avoids S _ (List.contains_iff_mem.mp hc)).2
+          have := (Canon.qUp_avoids S _ _ hc).2
           rw [Γ.g.pair_invol] at this
           exact absurd hS this
         · rfl
@@ -413,8 +396,8 @@ theorem canonicalRoutingAvoiding_qAvoids (Γ : CutGraph nf) (S : Finset (Fin Γ.
 
 /-- **[GE.7] The routing used by the graph values:** the canonical routing [GE.7p] when it applies,
 else any routing (classical choice), else `none`. (That a routing exists for connected well-formed
-cut graphs with total photon charge `0`, and that the canonical one passes its checks, is a
-spanning-tree argument, TODO.) -/
+cut graphs with total `q` source `0`, and that the canonical one passes its checks, is
+[GE.7q].) -/
 noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
   match canonicalRouting Γ with
   | some R => some R
