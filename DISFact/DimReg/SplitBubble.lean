@@ -17,32 +17,32 @@ open Complex MeasureTheory Set Filter Topology
 noncomputable def bubCoord : EuclideanSpace ℝ (Fin 1) ≃ᵐ ℝ :=
   (MeasurableEquiv.toLp 2 (Fin 1 → ℝ)).symm.trans (MeasurableEquiv.funUnique (Fin 1) ℝ)
 
-/-- **[P0.G3.h40]** `bubCoord v = v 0`. -/
+/-- **[P0.G3.h60]** `bubCoord v = v 0`. -/
 theorem bubCoord_apply (v : EuclideanSpace ℝ (Fin 1)) : bubCoord v = v 0 := rfl
 
-/-- **[P0.G3.h41]** `(bubCoord.symm t) 0 = t`. -/
+/-- **[P0.G3.h61]** `(bubCoord.symm t) 0 = t`. -/
 theorem bubCoord_symm_apply (t : ℝ) : (bubCoord.symm t) 0 = t := by
   rw [← bubCoord_apply, MeasurableEquiv.apply_symm_apply]
 
-/-- **[P0.G3.h42]** The coordinate preserves Lebesgue measure. -/
+/-- **[P0.G3.h62]** The coordinate preserves Lebesgue measure. -/
 theorem measurePreserving_bubCoord : MeasurePreserving bubCoord :=
   (volume_preserving_funUnique (Fin 1) ℝ).comp (PiLp.volume_preserving_ofLp (Fin 1))
 
-/-- **[P0.G3.h43]** `‖v‖ = |v 0|` on `EuclideanSpace ℝ (Fin 1)`. -/
+/-- **[P0.G3.h63]** `‖v‖ = |v 0|` on `EuclideanSpace ℝ (Fin 1)`. -/
 theorem norm_eq_abs_zero (v : EuclideanSpace ℝ (Fin 1)) : ‖v‖ = |v 0| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]
 
-/-- **[P0.G3.h44]** `‖v‖² = (v 0)²`. -/
+/-- **[P0.G3.h64]** `‖v‖² = (v 0)²`. -/
 theorem norm_sq_eq_zero_sq (v : EuclideanSpace ℝ (Fin 1)) : ‖v‖ ^ 2 = (v 0) ^ 2 := by
   rw [norm_eq_abs_zero, sq_abs]
 
-/-- **[P0.G3.h45]** The ball is the preimage of an interval. -/
+/-- **[P0.G3.h65]** The ball is the preimage of an interval. -/
 theorem ball_eq_preimage_bubCoord (R : ℝ) :
     Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) R = bubCoord ⁻¹' Ioo (-R) R := by
   ext v
   simp only [mem_ball_zero_iff, norm_eq_abs_zero, mem_preimage, bubCoord_apply, mem_Ioo, abs_lt]
 
-/-- **[P0.G3.h46] Transfer to `ℝ`** of integrability and integrals over preimages. -/
+/-- **[P0.G3.h66] Transfer to `ℝ`** of integrability and integrals over preimages. -/
 theorem bub_transfer (T : EuclideanSpace ℝ (Fin 1) → ℂ) (B : Set ℝ) :
     (IntegrableOn T (bubCoord ⁻¹' B) ↔ IntegrableOn (fun t => T (bubCoord.symm t)) B) ∧
       ∫ v in bubCoord ⁻¹' B, T v = ∫ t in B, T (bubCoord.symm t) := by
@@ -59,14 +59,14 @@ theorem bub_transfer (T : EuclideanSpace ℝ (Fin 1) → ℂ) (B : Set ℝ) :
 noncomputable def bubP (a b s : ℂ) : ℂ :=
   (Real.pi : ℂ) ^ ((s - 1) / 2) * Gamma (a + b - (s - 1) / 2) / (Gamma a * Gamma b)
 
-/-- **[P0.G3.h47]** Complex masses that are real casts give the real Feynman integral. -/
+/-- **[P0.G3.h67]** Complex masses that are real casts give the real Feynman integral. -/
 theorem feynMassIntegralC_ofReal {n : ℕ} (z : ℂ) (μ : Fin (n + 1) → ℝ) (b : Fin (n + 1) → ℂ) :
     feynMassIntegralC z (fun i => (μ i : ℂ)) b = feynMassIntegral z μ b := by
   unfold feynMassIntegralC feynMassIntegral feynMassC feynMass
   push_cast
   rfl
 
-/-- **[P0.G3.h48] Transverse form (T3a).** At a parallel point `v` with `v 0 ≠ 0, −p 0`, the
+/-- **[P0.G3.h68] Transverse form (T3a).** At a parallel point `v` with `v 0 ≠ 0, −p 0`, the
 transverse continuation of the massless bubble is `P(s) · g((s − 1)/2 − a − b, v 0)`. -/
 theorem bub_transverse {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (p v : EuclideanSpace ℝ (Fin 1))
     (h0 : v 0 ≠ 0) (h1 : v 0 + p 0 ≠ 0) {s : ℂ} (hs : s - 1 ∉ propagatorPoles 0 (a + b)) :
@@ -102,7 +102,7 @@ theorem bub_transverse {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (p v : Euclid
     mul_one, bubP, bubG]
   rfl
 
-/-- **[P0.G3.h49]** Admissibility of a massless factor `(μ + ρ² + 0²)^{−b}`, `μ ≥ 0`. -/
+/-- **[P0.G3.h69]** Admissibility of a massless factor `(μ + ρ² + 0²)^{−b}`, `μ ≥ 0`. -/
 theorem nonempty_radialAdmissible_bubFactor {μ : ℝ} (hμ : 0 ≤ μ) (b : ℂ) :
     Nonempty (RadialAdmissible fun ρ : ℝ => ((μ + ρ ^ 2 + (0 : ℝ) ^ 2 : ℝ) : ℂ) ^ (-b)) := by
   rcases hμ.lt_or_eq with h | h
@@ -115,7 +115,7 @@ theorem nonempty_radialAdmissible_bubFactor {μ : ℝ} (hμ : 0 ≤ μ) (b : ℂ
       sq_cpow_ofReal hr.le]
     ring_nf
 
-/-- **[P0.G3.h50]** The bubble integrand is radially admissible at every parallel point. -/
+/-- **[P0.G3.h70]** The bubble integrand is radially admissible at every parallel point. -/
 theorem nonempty_radialAdmissible_bubble (a b : ℂ) (p v : EuclideanSpace ℝ (Fin 1)) :
     Nonempty (RadialAdmissible (propagatorProduct 1 [(0, 0, a), (p, 0, b)] v)) := by
   obtain ⟨A⟩ := nonempty_radialAdmissible_bubFactor (sq_nonneg ‖v + 0‖) a
@@ -124,7 +124,7 @@ theorem nonempty_radialAdmissible_bubble (a b : ℂ) (p v : EuclideanSpace ℝ (
     simp only [propagatorProduct, propagatorIntegrand, List.map_cons, List.map_nil,
       List.prod_cons, List.prod_nil, mul_one]⟩
 
-/-- **[P0.G3.h51] Pieces on `ℝ`.** Off the poles, if `g(c(s), ·)` is integrable on `B`, the
+/-- **[P0.G3.h71] Pieces on `ℝ`.** Off the poles, if `g(c(s), ·)` is integrable on `B`, the
 transverse continuation is integrable on the preimage of `B` and its integral is
 `P(s) ∫_B g(c(s), t) dt`. -/
 theorem bub_piece {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (p : EuclideanSpace ℝ (Fin 1))
@@ -150,7 +150,7 @@ theorem bub_piece {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (p : EuclideanSpac
   refine ⟨hI.mpr ((integrable_congr hae).mpr (hB.const_mul _)), ?_⟩
   rw [pieceIntegral, hV, integral_congr_ae hae, integral_const_mul]
 
-/-- **[P0.G3.h52] Closed form on the strip (T3d).** For `max(2 Re a, 2 Re b) < Re s < 2 Re(a+b)`
+/-- **[P0.G3.h72] Closed form on the strip (T3d).** For `max(2 Re a, 2 Re b) < Re s < 2 Re(a+b)`
 off the poles, `P(s) ∫_ℝ g(c(s), t) dt` is the massless bubble. -/
 theorem bub_closed {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q : ℝ} (hq : q ≠ 0) {s : ℂ}
     (hs : s - 1 ∉ propagatorPoles 0 (a + b)) (h1 : s.re < 2 * (a.re + b.re))
@@ -181,7 +181,7 @@ theorem bub_closed {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q : ℝ} (hq : q
   generalize Gamma (a + b - (s - 1) / 2) = X at hX ⊢
   field_simp
 
-/-- **[P0.G3.h53]** The prefactor `P` is meromorphic. -/
+/-- **[P0.G3.h73]** The prefactor `P` is meromorphic. -/
 theorem meromorphicOn_bubP (a b : ℂ) : MeromorphicOn (bubP a b) univ := fun s _ => by
   have hpi : AnalyticAt ℂ (fun s : ℂ => (Real.pi : ℂ) ^ ((s - 1) / 2)) s :=
     analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr Real.pi_pos)
@@ -189,7 +189,7 @@ theorem meromorphicOn_bubP (a b : ℂ) : MeromorphicOn (bubP a b) univ := fun s 
     (Meromorphic.Gamma _).comp_analyticAt (by fun_prop)
   exact (hpi.meromorphicAt.mul hG).div (MeromorphicAt.const _ s)
 
-/-- **[P0.G3.h54] Assembly (T3e).** The massless bubble at `r = 1` is split-good, with the closed
+/-- **[P0.G3.h74] Assembly (T3e).** The massless bubble at `r = 1` is split-good, with the closed
 form of [P0.G3]. -/
 theorem splitGood_masslessBubble_aux {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
     (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 0) :
