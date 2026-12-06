@@ -47,19 +47,19 @@ namespace DISFact
 open MeasureTheory
 
 /-- **[G.27] Dirac/Lorentz label of a target leg** (decision Q17: four dimensions for now, to be
-revisited with Q10). Quarks carry a Dirac index (`tr 1 = 4`, Q2), gluons a Lorentz index; ghosts
-and eikonal lines carry none. -/
+revisited with Q10). Quarks carry a Dirac index (`tr 1 = 4`, Q2), gluons and photons a Lorentz
+index (photon legs: QED extension, Q-QED7); ghosts and eikonal lines carry none. -/
 def FieldKind.spinIdx {nf : ℕ} : FieldKind nf → Type
-  | .quark _ | .antiquark _ | .gluon => Fin 4
+  | .quark _ | .antiquark _ | .gluon | .photon => Fin 4
   | .ghost | .antighost | .eikonal => Unit
 
 /-- **[G.28] Color label of a target leg** (decision Q17: gauge group SU(3) for now). Quarks carry
 a fundamental index (`Fin 3`), gluons and ghosts an adjoint index (`Fin 8`); eikonal lines are
-never target legs and carry none. -/
+never target legs and carry none, and photons are colour singlets (QED extension, Q-QED7). -/
 def FieldKind.colorIdx {nf : ℕ} : FieldKind nf → Type
   | .quark _ | .antiquark _ => Fin 3
   | .gluon | .ghost | .antighost => Fin 8
-  | .eikonal => Unit
+  | .eikonal | .photon => Unit
 
 /-- **[G.29] Target subgraph.** A target of momentum `P = (P⁺, m²/(2P⁺), 0_T)` and mass scale
 `m`, with an amplitude for every list of parton legs. Each leg is a species and a side of the cut

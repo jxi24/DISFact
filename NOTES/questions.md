@@ -549,3 +549,34 @@ agrees (paper decision D13).
   Here `2C_F[(1+z²)/(1−z)]₊` is the standard `a_s`-normalized kernel for `d f/d ln μ² = a_s P ⊗ f`.
   So the check reads `Z⁽¹⁾ = −P⁽⁰⁾/ε` in that normalization. Proposal: state the check with
   `P⁽⁰⁾_{qq} := 2C_F[(1+z²)/(1−z)]₊` and the minus sign; confirm Collins's sign convention.
+
+## QED extension: photon PDF (project lead, 2026-12-06)
+
+Decided (project lead, 2026-12-06, in the GE.7q session; PR for phase 1 on `lead/photon-pdf`):
+
+- **Q-QED1 — Orders. DECIDED: double index `(k_s, k_e)`.** Graphs, coefficient functions and
+  `dis_factorization` are indexed by the power `k_s` of `g_s/(4π)` (Q-D6) and the power `k_e` of
+  `e` outside the target subgraph. The external photon of the currents is not counted (as now:
+  `current f` carries `e⁰`). (`FGraph.ePower`, `disGraphsE`, `pdfGraphsE`; main theorem: later phase)
+- **Q-QED2 — Scope. DECIDED: full QED in the hadronic part.** Internal photon propagators may
+  appear anywhere in DIS and PDF graphs (QED corrections to `W^{μν}`, photon–quark mixing of the
+  PDFs), through the internal vertex `VertexKind.qqa f` (`+i e Q_f γ^μ`, Q4), distinct from the
+  external-probe vertex `current f` (which alone carries `q`, [GE.5]). This widens the blueprint's
+  v1 scope ("Cross sections with QED corrections" was out of scope).
+- **Q-QED3 — Photon PDF operator. DECIDED: Collins gluon analogue.**
+  `f_γ(ξ) = ∫ dw⁻/(2π ξP⁺) e^{−iξP⁺w⁻} ⟨P| F^{+μ}(0,w⁻,0_T) F^{+}{}_μ(0) |P⟩`, `F` the photon field
+  strength, no Wilson line (abelian), MS-bar with the gluon's normalization. As a vertex:
+  `pdfOp .photon` has the single leg `{photon}` (no eikonal leg). (`Parton.photon`,
+  `VertexKind.signature`)
+
+Open (needed before the later phases; agent proposals in brackets):
+
+- **Q-QED4 — QED counterterms.** Which counterterm vertices and how their orders are indexed
+  (`α_s^j α^l`). [Proposal: add `ctPhoton (j l)`, `ctQQA f (j l)` and an `α` index on `ctQuark`;
+  MS-bar for `e` as for `g_s`.]
+- **Q-QED5 — Photon propagator and gauge.** [Proposal: covariant gauge with its own parameter
+  `ξ_γ`, Feynman gauge by default; no ghosts.]
+- **Q-QED6 — Electric-charge convention for `nf` flavors.** `QCDTheory.charge` already gives
+  `Q_f`; the internal vertex uses it. [Proposal: no change.]
+- **Q-QED7 — Do target legs include photons?** Needed for `f_γ ≠ 0`. [Proposal: yes; H3's leg list
+  may contain `FieldKind.photon`; the PDF graphs for `a = .photon` have one photon leg per side.]

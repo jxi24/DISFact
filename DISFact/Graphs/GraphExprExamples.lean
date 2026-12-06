@@ -86,8 +86,9 @@ theorem vertexCorrLeft_isDIS (f : Fin nf) : (vertexCorrLeft f).IsDIS where
 
 /-- **[GE.25b]** It is in `disGraphs nf 2`. -/
 theorem vertexCorrLeft_mem_disGraphs (f : Fin nf) : vertexCorrLeft f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  exact ⟨vertexCorrLeft_isDIS f, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
+  simp only [disGraphs, disGraphsE, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  exact ⟨vertexCorrLeft_isDIS f, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower],
+    by simp [FGraph.ePower, Fin.sum_univ_succ, VertexKind.ePower]⟩
 
 /-- **[GE.25c]** `A = {target}` is a region of it. -/
 theorem vertexCorrLeft_isRegion (f : Fin nf) :
@@ -188,11 +189,14 @@ abbrev pdfTree (a : Parton nf) : CutGraph nf where
   side := ![true, true, false]
 
 /-- **[GE.27a]** For a quark or an antiquark, the tree graph is a PDF cut graph for that parton
-(decision B22 (a): the left operator carries `a.dual`, the right one `a`). -/
-theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) : (pdfTree a).IsPDF a := by
-  rcases a with f | f | _
+(decision B22 (a): the left operator carries `a.dual`, the right one `a`). (QED extension: the
+photon is excluded too, its operator has no Wilson-line leg, Q-QED3.) -/
+theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) (hγ : a ≠ .photon) :
+    (pdfTree a).IsPDF a := by
+  rcases a with f | f | _ | _
   all_goals first
     | exact absurd rfl ha
+    | exact absurd rfl hγ
     | exact
       { wf :=
           { no_external := by intro h; fin_cases h <;> simp
@@ -202,7 +206,7 @@ theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) : (pdfTree a).IsPDF a 
               intro v sig hsig
               fin_cases v
               · cases hsig
-              · exact .inr ⟨_, rfl, rfl⟩
+              · exact .inr ⟨_, rfl, by simp, rfl⟩
               · cases hsig; exact .inl rfl
             ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
             connected := FGraph.connected_of_root _ 0 fun v => by
@@ -221,14 +225,18 @@ theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) : (pdfTree a).IsPDF a 
 
 /-- **[GE.27b] The quark tree graph is in `pdfGraphs nf (.quark f) 0`** (decision B22 (a)). -/
 theorem pdfTree_quark_mem (f : Fin nf) : pdfTree (.quark f) ∈ pdfGraphs nf (.quark f) 0 := by
-  simp only [pdfGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  exact ⟨pdfTree_isPDF _ (by simp), by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+  simp only [pdfGraphs, pdfGraphsE, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  exact ⟨pdfTree_isPDF _ (by simp) (by simp),
+    by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower],
+    by simp [FGraph.ePower, Fin.sum_univ_succ, VertexKind.ePower]⟩
 
 /-- **[GE.27c] The antiquark tree graph is in `pdfGraphs nf (.antiquark f) 0`.** -/
 theorem pdfTree_antiquark_mem (f : Fin nf) :
     pdfTree (.antiquark f) ∈ pdfGraphs nf (.antiquark f) 0 := by
-  simp only [pdfGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  exact ⟨pdfTree_isPDF _ (by simp), by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+  simp only [pdfGraphs, pdfGraphsE, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  exact ⟨pdfTree_isPDF _ (by simp) (by simp),
+    by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower],
+    by simp [FGraph.ePower, Fin.sum_univ_succ, VertexKind.ePower]⟩
 
 /-- **[GE.27d] Target legs of the quark tree graph:** `[(.quark f, true), (.antiquark f, false)]`,
 the leg pair of Q-G29 / G.29 (the correlator `Φ` of `f_q`). -/

@@ -680,6 +680,7 @@ def toColorIdx : (f : FieldKind nf) → evColor f → f.colorIdx
   | .ghost, i => i
   | .antighost, i => i
   | .eikonal, _ => ()
+  | .photon, i => i
 
 /-- **[GE.E2] Label of a half-edge:** its spin (Dirac or Lorentz, `Fin 4`) and colour labels
 (Q17; eikonal half-edges carry a fundamental colour label, [GE.E1d]). -/
@@ -698,6 +699,7 @@ def spin4 : (f : FieldKind nf) → f.spinIdx → Fin 4
   | .gluon, i => i
   | .ghost, _ => 0
   | .antighost, _ => 0
+  | .photon, i => i
   | .eikonal, _ => 0
 
 /-- **[GE.E3a]** The fundamental colour label (`0` for species without one). -/
@@ -985,7 +987,9 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
   marked half-edge) or the transverse `g_T^{μν}`, each times `−i/(k² + iη)` (conjugated right),
   or `−g^{μν}` on a cut line;
 * ghost lines: `i/(k² + iη)`, or `1` on a cut line (ghost cuts kept, Q6; sign convention to be
-  checked); colour `δ` throughout. Eikonal lines give `0` (DIS graphs have none). -/
+  checked); colour `δ` throughout. Eikonal lines give `0` (DIS graphs have none).
+* photon lines (QED extension): `0` for now; the photon propagator and its gauge (Q-QED5) come with
+  the QED rule layer (later phase), so graphs with internal photons are not yet evaluated. -/
 noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ)
     (h : Fin Γ.g.nH) : ℂ :=
   let h' := Γ.g.pair h
@@ -1013,6 +1017,7 @@ noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
     else
       let hn := if eikNear h then h else h'
       Model.SM.eikonalProp left (LC.dot wilsonDir (t.propMom hn ℓ)) η * col
+  | .photon => 0
 
 /-- **[GE.E10c] Collinear pair projection factor** [GE.11d] replacing the two lines of the
 attachments `hL` (left of the cut) and `hR` (right of the cut), with `hL`, `hR` the half-edges at
@@ -1690,7 +1695,7 @@ noncomputable def chainMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ
 The operator's `γ⁺/2` joins the two pieces [GE.E32c] as
 `(γ⁺/2)[row at v₂'s outgoing quark, column at the quark entering v₁]`. This is [GE.E13a]'s
 `(γ⁺/2)[hR, hL]` for a quark and `s · (γ⁺/2)[hL, hR]` for an antiquark.
-`none` outside the scope: not a PDF term, the gluon operator (TODO), a target with other than two
+`none` outside the scope: not a PDF term, the gluon or photon operator (TODO), a target with other than two
 legs, pair projections, other than two operator vertices, walks that do not end at an operator of
 parton `a` and at the target, or a vertex that is neither the target, an operator, an eikonal
 vertex, nor a `qqg` vertex on the chain. -/
@@ -1702,6 +1707,7 @@ def pdfChain (t : Term Γ) : Option (List (Fin Γ.g.nH) × List (Fin Γ.g.nH) ×
       | .quark _ => some 1
       | .antiquark _ => some antiquarkOpSign
       | .gluon => none
+      | .photon => none
     let ops := (List.finRange Γ.g.nV).filter fun v => isPdfOp v
     match sgn, (hList Γ vT).find? isQ with
     | some s, some h0 =>
