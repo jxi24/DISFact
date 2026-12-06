@@ -2,6 +2,7 @@ import DISFact.DimReg.SplitHardLoopLebesgue
 import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.SplitGaussian
+import DISFact.DimReg.SplitBubble
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
@@ -61,18 +62,21 @@ theorem splitGood_propagatorProduct_massive (r : ℕ)
   rintro _ ⟨t, ht, rfl⟩
   exact ofReal_sq_mem_lowerSlit (hl t ht)
 
-/-- **[P0.G3] (TODO) Massless bubble, convergent-strip case** (#45). For `Re a, Re b > 0` and
+/-- **[P0.G3] Massless bubble, convergent-strip case** (#45). For `Re a, Re b > 0` and
 `p ≠ 0` (one parallel dimension) the massless bubble integrand is good and its regulated value is
 the textbook formula off a discrete set. Route: full integral on the strip
-`max(2Re a, 2Re b) < Re s < 2Re(a+b)`, UV piece by the large-`|v|` expansion, IR piece = full − UV
-(`NOTES/plan-dimreg-open-tasks.md` §T3). -/
+`max(2Re a, 2Re b) < Re s < 2Re(a+b)` (Feynman parameters, Beta integral); UV piece continued to
+all of ℂ by an integration-by-parts recurrence in the power; IR piece = full − UV, matched by the
+identity theorem (`NOTES/plan-dimreg-open-tasks.md` §T3; helpers in `SplitBubbleLine.lean` and
+`SplitBubble.lean`). -/
 theorem splitGood_masslessBubble {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
     (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 0) :
     SplitGood 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) ∧
       splitDR 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) =ᶠ[codiscrete ℂ] fun s =>
         (Real.pi : ℂ) ^ (s / 2) * ((‖p‖ ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b) *
           (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
-          (Gamma a * Gamma b * Gamma (s - a - b)) := by sorry
+          (Gamma a * Gamma b * Gamma (s - a - b)) := by
+  exact splitGood_masslessBubble_aux ha hb p hp
 
 /-- **[P0.G4] (TODO) Every complex-mass generator is good** (#46). For masses in
 `complexMassDomain` (so `μᵢ = 0` is allowed), any powers `bᵢ ∈ ℂ`, `c > 0` and `q`, the
