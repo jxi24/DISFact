@@ -102,4 +102,83 @@ theorem bub_transverse {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (p v : Euclid
     mul_one, bubP, bubG]
   rfl
 
+/-- **[P0.G3.h49]** Admissibility of a massless factor `(μ + ρ² + 0²)^{−b}`, `μ ≥ 0`. -/
+theorem nonempty_radialAdmissible_bubFactor {μ : ℝ} (hμ : 0 ≤ μ) (b : ℂ) :
+    Nonempty (RadialAdmissible fun ρ : ℝ => ((μ + ρ ^ 2 + (0 : ℝ) ^ 2 : ℝ) : ℂ) ^ (-b)) := by
+  rcases hμ.lt_or_eq with h | h
+  · obtain ⟨A⟩ := nonempty_radialAdmissible_factor h b
+    exact ⟨A.congr fun ρ _ => by simp only; ring_nf⟩
+  · subst h
+    refine ⟨(scalelessAdmissible (-2 * b)).congr fun r (hr : 0 < r) => ?_⟩
+    simp only
+    rw [show ((0 + r ^ 2 + (0 : ℝ) ^ 2 : ℝ) : ℂ) = (r : ℂ) ^ 2 by push_cast; ring,
+      sq_cpow_ofReal hr.le]
+    ring_nf
+
+/-- **[P0.G3.h50]** The bubble integrand is radially admissible at every parallel point. -/
+theorem nonempty_radialAdmissible_bubble (a b : ℂ) (p v : EuclideanSpace ℝ (Fin 1)) :
+    Nonempty (RadialAdmissible (propagatorProduct 1 [(0, 0, a), (p, 0, b)] v)) := by
+  obtain ⟨A⟩ := nonempty_radialAdmissible_bubFactor (sq_nonneg ‖v + 0‖) a
+  obtain ⟨B⟩ := nonempty_radialAdmissible_bubFactor (sq_nonneg ‖v + p‖) b
+  exact ⟨(A.mul B).congr fun ρ _ => by
+    simp only [propagatorProduct, propagatorIntegrand, List.map_cons, List.map_nil,
+      List.prod_cons, List.prod_nil, mul_one]⟩
+
+/-- **[P0.G3.h51] Pieces on `ℝ`.** Off the poles, if `g(c(s), ·)` is integrable on `B`, the
+transverse continuation is integrable on the preimage of `B` and its integral is
+`P(s) ∫_B g(c(s), t) dt`. -/
+theorem bub_piece {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) (p : EuclideanSpace ℝ (Fin 1))
+    {s : ℂ} (hs : s - 1 ∉ propagatorPoles 0 (a + b)) (B : Set ℝ)
+    (hB : IntegrableOn (bubG a b (p 0) ((s - 1) / 2 - a - b)) B) :
+    IntegrableOn (transverseDR s 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]))
+        (bubCoord ⁻¹' B) ∧
+      pieceIntegral 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) (bubCoord ⁻¹' B) s =
+        bubP a b s * ∫ t in B, bubG a b (p 0) ((s - 1) / 2 - a - b) t := by
+  set T := transverseDR s 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)])
+  have hfin : volume ({0, -p 0} : Set ℝ) = 0 := (Set.toFinite _).measure_zero volume
+  have hae : (fun t => T (bubCoord.symm t)) =ᵐ[volume.restrict B]
+      fun t => bubP a b s * bubG a b (p 0) ((s - 1) / 2 - a - b) t := by
+    refine ae_restrict_of_ae ?_
+    filter_upwards [measure_eq_zero_iff_ae_notMem.mp hfin] with t ht
+    simp only [mem_insert_iff, mem_singleton_iff, not_or] at ht
+    have h0 : (bubCoord.symm t) 0 ≠ 0 := by rw [bubCoord_symm_apply]; exact ht.1
+    have h1 : (bubCoord.symm t) 0 + p 0 ≠ 0 := by
+      rw [bubCoord_symm_apply]; intro h; exact ht.2 (by linarith)
+    simp only [T]
+    rw [bub_transverse ha hb p _ h0 h1 hs, bubCoord_symm_apply]
+  obtain ⟨hI, hV⟩ := bub_transfer T B
+  refine ⟨hI.mpr ((integrable_congr hae).mpr (hB.const_mul _)), ?_⟩
+  rw [pieceIntegral, hV, integral_congr_ae hae, integral_const_mul]
+
+/-- **[P0.G3.h52] Closed form on the strip (T3d).** For `max(2 Re a, 2 Re b) < Re s < 2 Re(a+b)`
+off the poles, `P(s) ∫_ℝ g(c(s), t) dt` is the massless bubble. -/
+theorem bub_closed {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q : ℝ} (hq : q ≠ 0) {s : ℂ}
+    (hs : s - 1 ∉ propagatorPoles 0 (a + b)) (h1 : s.re < 2 * (a.re + b.re))
+    (h2 : 2 * a.re < s.re) (h3 : 2 * b.re < s.re) :
+    bubP a b s * ∫ t, bubG a b q ((s - 1) / 2 - a - b) t =
+      (Real.pi : ℂ) ^ (s / 2) * ((q ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b) *
+        (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
+        (Gamma a * Gamma b * Gamma (s - a - b)) := by
+  have hcre : ((s - 1) / 2 - a - b).re = (s.re - 1) / 2 - a.re - b.re := by
+    simp [sub_re]
+  have hs' := hs
+  simp only [propagatorPoles, mem_ofPred_eq, not_or, add_zero] at hs'
+  rw [(bub_full a b hq (by rw [hcre]; linarith) (by rw [hcre]; linarith)
+    (by rw [hcre]; linarith)).2, bubP, bubK, Complex.Gamma_one_half_eq,
+    show -((s - 1) / 2 - a - b) - 1 / 2 = a + b - s / 2 by ring,
+    show -((s - 1) / 2 - a - b) = a + b - (s - 1) / 2 by ring,
+    show (s - 1) / 2 - a - b + 1 / 2 = s / 2 - a - b by ring,
+    show a + ((s - 1) / 2 - a - b) + 1 / 2 = s / 2 - b by ring,
+    show b + ((s - 1) / 2 - a - b) + 1 / 2 = s / 2 - a by ring,
+    show a + b + 2 * ((s - 1) / 2 - a - b) + 1 = s - a - b by ring]
+  have hpi : (Real.pi : ℂ) ^ (s / 2) =
+      (Real.pi : ℂ) ^ ((s - 1) / 2) * (Real.pi : ℂ) ^ (1 / 2 : ℂ) := by
+    rw [← cpow_add _ _ (ofReal_ne_zero.mpr Real.pi_ne_zero)]; ring_nf
+  have hX := hs'.2
+  have hGa := Complex.Gamma_ne_zero_of_re_pos ha
+  have hGb := Complex.Gamma_ne_zero_of_re_pos hb
+  rw [hpi]
+  generalize Gamma (a + b - (s - 1) / 2) = X at hX ⊢
+  field_simp
+
 end DISFact.DR
