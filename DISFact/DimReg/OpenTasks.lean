@@ -3,6 +3,7 @@ import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.SplitBubble
+import DISFact.DimReg.SplitMassless
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
