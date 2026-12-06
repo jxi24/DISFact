@@ -89,4 +89,122 @@ noncomputable def gaussAdmissible {c : ℝ} (hc : 0 < c) : RadialAdmissible (gau
   uv N := ⟨[], N, gaussRadial_uv_bound hc N⟩
   uv_order _ := le_rfl
 
+/-- **[P0.G1.h7]** For `Re x > 0`, `ρ^{x−1} e^{−(cρ)²}` is integrable on `(0, ∞)`. -/
+theorem integrableOn_gaussRadial {c : ℝ} (hc : 0 < c) {x : ℂ} (hx : 0 < x.re) :
+    IntegrableOn (fun ρ : ℝ => (ρ : ℂ) ^ (x - 1) * gaussRadial c ρ) (Ioi 0) := by
+  have hi := integrableOn_rpow_mul_exp_neg_mul_sq (b := c ^ 2) (by positivity)
+    (s := x.re - 1) (by linarith)
+  refine hi.mono' ?_ ?_
+  · refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioi
+    exact (continuousOn_rpow_complex (x - 1)).mul
+      (by unfold gaussRadial; fun_prop : Continuous (gaussRadial c)).continuousOn
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with ρ (hρ : 0 < ρ)
+    rw [norm_mul, norm_cpow_eq_rpow_re_of_pos hρ, gaussRadial, norm_real, Real.norm_eq_abs,
+      abs_of_pos (Real.exp_pos _), sub_re, one_re]
+    refine le_of_eq ?_
+    congr 2
+    ring
+
+/-- **[P0.G1.h8] Radial continuation of the Gaussian profile:** `c^{−x} Γ(x/2)/2` for
+`Re x > 0`. -/
+theorem radialDRAny_gaussRadial {c : ℝ} (hc : 0 < c) {x : ℂ} (hx : 0 < x.re) :
+    radialDRAny (gaussRadial c) x = (c : ℂ) ^ (-x) * (Gamma (x / 2) / 2) := by
+  rw [radialDRAny_eq (gaussAdmissible hc),
+    radialDR_eq_radialIntegral _ one_pos (integrableOn_gaussRadial hc hx)]
+  have e1 : radialIntegral x (gaussRadial c) =
+      mellin (fun t : ℝ => (fun u : ℝ => ((Real.exp (-u ^ 2) : ℝ) : ℂ)) (c * t)) x := by
+    simp only [radialIntegral, mellin, smul_eq_mul, gaussRadial]
+  have e2 : (fun u : ℝ => ((Real.exp (-u ^ 2) : ℝ) : ℂ)) =
+      fun u => (fun w : ℝ => ((Real.exp (-w) : ℝ) : ℂ)) (u ^ (2 : ℝ)) := by
+    funext u; simp only [Real.rpow_two]
+  rw [e1, mellin_comp_mul_left (fun u : ℝ => ((Real.exp (-u ^ 2) : ℝ) : ℂ)) x hc, e2,
+    mellin_comp_rpow (fun w : ℝ => ((Real.exp (-w) : ℝ) : ℂ)), ← GammaIntegral_eq_mellin,
+    ← Gamma_eq_integral (by simpa using hx)]
+  simp only [smul_eq_mul, abs_two, real_smul]
+  push_cast
+  ring
+
+/-- **[P0.G1.h9] Factorization of the profile:** at fixed `v` the translated, rescaled Gaussian
+is `e^{−c²‖v+q‖²}` times the Gaussian profile. -/
+theorem gaussian_profile (r : ℕ) (c : ℝ) (q v : EuclideanSpace ℝ (Fin r)) :
+    translate (rescale (gaussian r) c) q v =
+      fun ρ => ((Real.exp (-(c ^ 2 * ‖v + q‖ ^ 2)) : ℝ) : ℂ) * gaussRadial c ρ := by
+  funext ρ
+  simp only [translate, rescale, gaussian, gaussRadial, norm_smul, Real.norm_eq_abs, mul_pow,
+    sq_abs]
+  rw [← ofReal_mul, ← Real.exp_add]
+  congr 2
+  ring
+
+/-- **[P0.G1.h10]** A constant multiple of a radially admissible profile is admissible. -/
+theorem nonempty_radialAdmissible_const_mul {f : ℝ → ℂ} (hf : Nonempty (RadialAdmissible f))
+    (K : ℂ) : Nonempty (RadialAdmissible fun ρ => K * f ρ) := by
+  obtain ⟨A⟩ := hf
+  obtain ⟨Z⟩ := nonempty_radialAdmissible_zero
+  exact ⟨(Z.addSmul A K).congr fun ρ _ => zero_add _⟩
+
+/-- **[P0.G1.h11] Transverse continuation of the Gaussian:**
+`[Ω_{s−r} · radial continuation of e^{−(cρ)²} in dimension s − r] · e^{−c²‖v+q‖²}`, at every
+`s` and `v`. -/
+theorem transverseDR_gaussian (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r))
+    (s : ℂ) (v : EuclideanSpace ℝ (Fin r)) :
+    transverseDR s r (translate (rescale (gaussian r) c) q) v =
+      (sphereArea (s - r) * radialDRAny (gaussRadial c) (s - r)) *
+        ((Real.exp (-(c ^ 2 * ‖v + q‖ ^ 2)) : ℝ) : ℂ) := by
+  rw [transverseDR, gaussian_profile, radialDRAny_const_mul ⟨gaussAdmissible hc⟩]
+  ring
+
+/-- **[P0.G1.h12]** For `Re x > 0`, `Ω_x · [radial continuation of e^{−(cρ)²}](x) = π^{x/2} c^{−x}`. -/
+theorem sphereArea_mul_radialDRAny_gaussRadial {c : ℝ} (hc : 0 < c) {x : ℂ} (hx : 0 < x.re) :
+    sphereArea x * radialDRAny (gaussRadial c) x = (Real.pi : ℂ) ^ (x / 2) * (c : ℂ) ^ (-x) := by
+  have hG : Gamma (x / 2) ≠ 0 := Gamma_ne_zero_of_re_pos (by simpa using hx)
+  rw [radialDRAny_gaussRadial hc hx, sphereArea]
+  field_simp
+
+/-- **[P0.G1.h13]** The parallel Gaussian `e^{−c²‖v+q‖²}` is integrable on `ℝʳ`. -/
+theorem integrable_gaussParallel (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    Integrable fun v : EuclideanSpace ℝ (Fin r) =>
+      ((Real.exp (-(c ^ 2 * ‖v + q‖ ^ 2)) : ℝ) : ℂ) := by
+  have hb : 0 < ((c : ℂ) ^ 2).re := by rw [← ofReal_pow, ofReal_re]; positivity
+  have h0 : Integrable fun w : EuclideanSpace ℝ (Fin r) => cexp (-((c : ℂ) ^ 2) * ‖w‖ ^ 2) := by
+    simpa using GaussianFourier.integrable_cexp_neg_mul_sq_norm_add hb 0 (0 : EuclideanSpace ℝ (Fin r))
+  refine (h0.comp_add_right q).congr (Eventually.of_forall fun v => ?_)
+  simp only [ofReal_exp]
+  push_cast
+  ring_nf
+
+/-- **[P0.G1.h14]** `∫_{ℝʳ} e^{−c²‖v+q‖²} dv = (π/c²)^{r/2}`. -/
+theorem integral_gaussParallel (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
+    ∫ v : EuclideanSpace ℝ (Fin r), ((Real.exp (-(c ^ 2 * ‖v + q‖ ^ 2)) : ℝ) : ℂ) =
+      ((Real.pi : ℂ) / (c : ℂ) ^ 2) ^ ((r : ℂ) / 2) := by
+  have hb : 0 < ((c : ℂ) ^ 2).re := by rw [← ofReal_pow, ofReal_re]; positivity
+  have e : (fun v : EuclideanSpace ℝ (Fin r) => ((Real.exp (-(c ^ 2 * ‖v + q‖ ^ 2)) : ℝ) : ℂ)) =
+      fun v => (fun w : EuclideanSpace ℝ (Fin r) => cexp (-((c : ℂ) ^ 2) * ‖w‖ ^ 2)) (v + q) := by
+    funext v
+    simp only [ofReal_exp]
+    push_cast
+    ring_nf
+  rw [e, integral_add_right_eq_self (fun w : EuclideanSpace ℝ (Fin r) =>
+    cexp (-((c : ℂ) ^ 2) * ‖w‖ ^ 2)) q, GaussianFourier.integral_cexp_neg_mul_sq_norm hb, finrank_euclideanSpace_fin]
+
+/-- **[P0.G1.h15]** Algebra: `π^{(s−r)/2} c^{−(s−r)} (π/c²)^{r/2} = c^{−s} π^{s/2}`. -/
+theorem gaussian_alg {c : ℝ} (hc : 0 < c) (r : ℕ) (s : ℂ) :
+    (Real.pi : ℂ) ^ ((s - r) / 2) * (c : ℂ) ^ (-(s - r)) *
+        ((Real.pi : ℂ) / (c : ℂ) ^ 2) ^ ((r : ℂ) / 2) =
+      (c : ℂ) ^ (-s) * (Real.pi : ℂ) ^ (s / 2) := by
+  have hpi : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_pos.ne'
+  have hc0 : (c : ℂ) ≠ 0 := ofReal_ne_zero.mpr hc.ne'
+  have hq : (Real.pi : ℂ) / (c : ℂ) ^ 2 = ((Real.pi / c ^ 2 : ℝ) : ℂ) := by push_cast; rfl
+  have hq0 : ((Real.pi / c ^ 2 : ℝ) : ℂ) ≠ 0 :=
+    ofReal_ne_zero.mpr (div_pos Real.pi_pos (by positivity)).ne'
+  rw [hq, cpow_def_of_ne_zero hpi, cpow_def_of_ne_zero hc0, cpow_def_of_ne_zero hq0,
+    cpow_def_of_ne_zero hc0, cpow_def_of_ne_zero hpi, ← Complex.exp_add, ← Complex.exp_add,
+    ← Complex.exp_add]
+  congr 1
+  rw [← ofReal_log Real.pi_pos.le, ← ofReal_log hc.le,
+    ← ofReal_log (div_pos Real.pi_pos (by positivity)).le,
+    Real.log_div Real.pi_pos.ne' (by positivity), Real.log_pow]
+  push_cast
+  ring
+
 end DISFact.DR
