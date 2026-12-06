@@ -65,8 +65,10 @@ theorem splitGood_propagatorProduct_massive (r : ℕ)
 /-- **[P0.G3] Massless bubble, convergent-strip case** (#45). For `Re a, Re b > 0` and
 `p ≠ 0` (one parallel dimension) the massless bubble integrand is good and its regulated value is
 the textbook formula off a discrete set. Route: full integral on the strip
-`max(2Re a, 2Re b) < Re s < 2Re(a+b)`, UV piece by the large-`|v|` expansion, IR piece = full − UV
-(`NOTES/plan-dimreg-open-tasks.md` §T3). -/
+`max(2Re a, 2Re b) < Re s < 2Re(a+b)` (Feynman parameters, Beta integral); UV piece continued to
+all of ℂ by an integration-by-parts recurrence in the power; IR piece = full − UV, matched by the
+identity theorem (`NOTES/plan-dimreg-open-tasks.md` §T3; helpers in `SplitBubbleLine.lean` and
+`SplitBubble.lean`). -/
 theorem splitGood_masslessBubble {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
     (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 0) :
     SplitGood 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) ∧
