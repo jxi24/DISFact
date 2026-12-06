@@ -1,6 +1,7 @@
 import DISFact.DimReg.SplitHardLoopLebesgue
 import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitMassive
+import DISFact.DimReg.SplitGaussian
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
@@ -35,7 +36,8 @@ translated, rescaled Gaussian `e^{−c²(‖v+q‖² + ρ²)}` is good and its r
 theorem splitGood_gaussian (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
     SplitGood r (translate (rescale (gaussian r) c) q) ∧
       splitDR r (translate (rescale (gaussian r) c) q) =
-        fun s => (c : ℂ) ^ (-s) * (Real.pi : ℂ) ^ (s / 2) := by sorry
+        fun s => (c : ℂ) ^ (-s) * (Real.pi : ℂ) ^ (s / 2) :=
+  splitGood_gaussian_of_ball_full r hc q
 
 /-- **[P0.G2] (TODO) Massive complex-mass generators are good** (#44). If every mass `μᵢ` is in
 `lowerSlit` (`complexMassDomain ∖ {0}`), then for all powers `bᵢ ∈ ℂ`, `c > 0` and `q` the

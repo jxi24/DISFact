@@ -71,6 +71,7 @@ import DISFact.Ward.WardIdentity
 import DISFact.Ward.CurrentWard
 import DISFact.DimReg.UVSubtraction
 import DISFact.DimReg.SplitUVTerms
+import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
 import DISFact.Subtraction.Remainder
