@@ -29,7 +29,7 @@ namespace DR
 
 /-! ### Frozen prerequisites (project lead, 2026-12-06) -/
 
-/-- **[P0.G1] (TODO) Gaussian generators are good** (#43). For every `r`, `c > 0` and `q`, the
+/-- **[P0.G1] Gaussian generators are good** (#43). For every `r`, `c > 0` and `q`, the
 translated, rescaled Gaussian `e^{−c²(‖v+q‖² + ρ²)}` is good and its regulated value is
 `c^{−s} π^{s/2}` for every `s` (`splitDR` is in normal form and the right side is entire). With
 `c = 1`, `q = 0` this is P0b `normalization`. -/
@@ -39,7 +39,7 @@ theorem splitGood_gaussian (r : ℕ) {c : ℝ} (hc : 0 < c) (q : EuclideanSpace 
         fun s => (c : ℂ) ^ (-s) * (Real.pi : ℂ) ^ (s / 2) :=
   splitGood_gaussian_of_ball_full r hc q
 
-/-- **[P0.G2] (TODO) Massive complex-mass generators are good** (#44). If every mass `μᵢ` is in
+/-- **[P0.G2] Massive complex-mass generators are good** (#44). If every mass `μᵢ` is in
 `lowerSlit` (`complexMassDomain ∖ {0}`), then for all powers `bᵢ ∈ ℂ`, `c > 0` and `q` the
 translated, rescaled product `∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` is good. Route: reduce powers with
 `Re bᵢ ≤ 0` by `Bᵢ^{−bᵢ} = Bᵢ^N Bᵢ^{−bᵢ−N}` to [P0.Ha] `splitGood_hardLoop`. -/
@@ -49,7 +49,7 @@ theorem splitGood_propagatorProductC_massive (r : ℕ)
     SplitGood r (translate (rescale (propagatorProductC r l) c) q) :=
   splitGood_translate_rescale_propagatorProductC_lowerSlit l hl hc q
 
-/-- **[P0.G2a] (TODO) Massive real-mass generators are good** (#44): `Mᵢ > 0`, any `bᵢ ∈ ℂ`
+/-- **[P0.G2a] Massive real-mass generators are good** (#44): `Mᵢ > 0`, any `bᵢ ∈ ℂ`
 (the case `μᵢ = Mᵢ²` of [P0.G2], via [P0.E1.1]). -/
 theorem splitGood_propagatorProduct_massive (r : ℕ)
     (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 < t.2.1)

@@ -398,9 +398,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.M5 | `DISFact.DR.euclidean_l2` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Euclidean master formula with an `ℓ_E²` numerator |
 | P0.M6 | `DISFact.DR.euclidean_l4` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Euclidean master formula with an `(ℓ_E²)²` numerator |
 | P0.M8 | `DISFact.DR.DimReg.WilsonAxioms.shift_propagator` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Completing the square |
-| P0.G1 | `DISFact.DR.splitGood_gaussian` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Gaussian generators are good |
-| P0.G2 | `DISFact.DR.splitGood_propagatorProductC_massive` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Massive complex-mass generators are good |
-| P0.G2a | `DISFact.DR.splitGood_propagatorProduct_massive` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Massive real-mass generators are good |
+| P0.G1 | `DISFact.DR.splitGood_gaussian` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Gaussian generators are good |
+| P0.G2 | `DISFact.DR.splitGood_propagatorProductC_massive` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Massive complex-mass generators are good |
+| P0.G2a | `DISFact.DR.splitGood_propagatorProduct_massive` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Massive real-mass generators are good |
 | P0.G3 | `DISFact.DR.splitGood_masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Massless bubble, convergent-strip case |
 | P0.G4 | `DISFact.DR.splitGood_propagatorProductC` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Every complex-mass generator is good |
 | P0.G4a | `DISFact.DR.splitGood_propagatorProduct` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Every real-mass generator is good |
@@ -520,6 +520,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.S13a | `DISFact.DR.splitGood_zero_dim` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
 | P0.S14 | `DISFact.DR.radialDimReg_linear_of_good` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Linearity of `radialDimReg` (P0b `linear`) on good integrands |
 | P0.S14a | `DISFact.DR.radialDimReg_linear_of_generators` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Reduction of P0b `linear` to the generators |
+| P0.G1.h1 | `DISFact.DR.gaussRadial` | `DISFact/DimReg/SplitGaussian.lean` | def | def | Gaussian radial profile |
+| P0.G1.h2 | `DISFact.DR.gaussIRTerms` | `DISFact/DimReg/SplitGaussian.lean` | def | def | IR expansion terms of the Gaussian profile |
+| P0.G1.h3 | `DISFact.DR.gaussRadial_sub_powerSum` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h4 | `DISFact.DR.gaussRadial_ir_bound` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | IR bound |
+| P0.G1.h5 | `DISFact.DR.gaussRadial_uv_bound` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | UV bound |
+| P0.G1.h6 | `DISFact.DR.gaussAdmissible` | `DISFact/DimReg/SplitGaussian.lean` | def | def | The Gaussian profile is radially admissible |
+| P0.G1.h7 | `DISFact.DR.integrableOn_gaussRadial` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h8 | `DISFact.DR.radialDRAny_gaussRadial` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | Radial continuation of the Gaussian profile |
+| P0.G1.h9 | `DISFact.DR.gaussian_profile` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | Factorization of the profile |
+| P0.G1.h10 | `DISFact.DR.nonempty_radialAdmissible_const_mul` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h11 | `DISFact.DR.transverseDR_gaussian` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | Transverse continuation of the Gaussian |
+| P0.G1.h12 | `DISFact.DR.sphereArea_mul_radialDRAny_gaussRadial` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h13 | `DISFact.DR.integrable_gaussParallel` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h14 | `DISFact.DR.integral_gaussParallel` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h15 | `DISFact.DR.gaussian_alg` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h16 | `DISFact.DR.splitGood_gaussian_of_ball_full` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | Gaussian generators are good, with value `c^{−s} π^{s/2}` |
 | P0.H1d | `DISFact.DR.RadialAdmissible.ExpForm` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Exponent form of admissibility data |
 | P0.H1a | `DISFact.DR.mem_mulTerms` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
 | P0.H1b | `DISFact.DR.RadialAdmissible.ExpForm.mul` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
@@ -627,6 +643,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.L6 | `DISFact.DR.transverseDR_propagatorIntegrandC_eq` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved |  |
 | P0.L7 | `DISFact.DR.integrable_propagatorIntegrandC_lift` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved |  |
 | P0a.4t | `DISFact.tadpoleC_eq_lebesgue` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved | P0a.4g applies: the complex-mass tadpole at `r ≥ 1` |
+| P0.G2.h1 | `DISFact.DR.linProd_cons` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h2 | `DISFact.DR.norm_sq_eq_sum_basisFun` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h3 | `DISFact.DR.polyNum` | `DISFact/DimReg/SplitMassive.lean` | def | def | Polynomial numerators |
+| P0.G2.h4 | `DISFact.DR.monomial_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h5 | `DISFact.DR.one_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h6 | `DISFact.DR.mul_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h7 | `DISFact.DR.pow_mul_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h8 | `DISFact.DR.prod_pow_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h9 | `DISFact.DR.splitGood_polyNum_mul` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h10 | `DISFact.DR.splitGood_massiveDen` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h11 | `DISFact.DR.splitGood_massiveDen_fin` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h12 | `DISFact.DR.splitGood_propagatorProductC_lowerSlit` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h13 | `DISFact.DR.div_ofReal_mem_lowerSlit` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h14 | `DISFact.DR.translate_rescale_propagatorProductC` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved | Translation and rescaling of a complex-mass product |
+| P0.G2.h15 | `DISFact.DR.splitGood_translate_rescale_propagatorProductC_lowerSlit` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h16 | `DISFact.DR.ofReal_sq_mem_lowerSlit` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
 | P0.T1 | `DISFact.DR.exists_bound_cpow_ofReal_add` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved |  |
 | P0.T2a | `DISFact.DR.norm_add_sq_cast` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved |  |
 | P0.T2b | `DISFact.DR.continuous_translatedIsotropic` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved |  |
