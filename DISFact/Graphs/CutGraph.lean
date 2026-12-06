@@ -115,6 +115,7 @@ def VertexKind.encode {nf : ℕ} : VertexKind nf → ℕ × Option (Fin nf) × O
   | .eikonalG => (12, none, none, 0)
   | .pdfOp a => (13, none, some a, 0)
   | .target => (14, none, none, 0)
+  | .qqa f => (16, some f, none, 0)
 
 /-- **[G.22b]** The encoding of vertex kinds is injective. -/
 theorem VertexKind.encode_injective {nf : ℕ} :
@@ -125,7 +126,7 @@ theorem VertexKind.encode_injective {nf : ℕ} :
 /-- **[G.22c]** Finitely many vertex kinds carry at most `B` powers of `g_s`. -/
 theorem VertexKind.finite_gPower_le (nf B : ℕ) : {k : VertexKind nf | k.gPower ≤ B}.Finite := by
   apply Set.Finite.of_finite_image _ VertexKind.encode_injective.injOn
-  apply ((Set.finite_Iic 15).prod (Set.finite_univ.prod (Set.finite_univ.prod
+  apply ((Set.finite_Iic 16).prod (Set.finite_univ.prod (Set.finite_univ.prod
     (Set.finite_Iic B)))).subset
   rintro _ ⟨k, hk, rfl⟩
   simp only [Set.mem_ofPred_eq] at hk
@@ -187,20 +188,37 @@ theorem mem_bounded_of {nf : ℕ} (Γ : CutGraph nf) (hwf : Γ.g.WellFormed) (z 
 
 end CutGraph
 
-/-- **[G.23] Finitely many DIS cut graphs at each power of `g_s`.** The only vertices without a
-power of `g_s` are the target blob and the two currents (a current counterterm carries
-`g_s^{2j}`, `j ≥ 1`), so a DIS graph with `g_s^k` has at most
-`k + 3` vertices, and at most eight half-edges per vertex ([G.16d]). Indexed by the power of
-`g_s` (decision Q-D6, 2026-12-02). -/
-theorem finite_disGraphs (nf k : ℕ) :
-    {Γ : CutGraph nf | Γ.IsDIS ∧ Γ.g.gPower = k}.Finite := by
+/-- **[G.22i]** In a well-formed graph, the vertices carrying a power of `e` number at most the
+total power of `e` (QED extension, Q-QED1). -/
+theorem card_ePower_ne_zero_le {nf : ℕ} (G : FGraph nf) :
+    (Finset.univ.filter fun v => (G.kind v).ePower ≠ 0).card ≤ G.ePower := by
   classical
-  apply (CutGraph.finite_bounded nf (8 * (3 + k))).subset
-  rintro Γ ⟨hΓ, hk⟩
-  apply Γ.mem_bounded_of hΓ.wf 3 k _ hk.le
+  calc (Finset.univ.filter fun v => (G.kind v).ePower ≠ 0).card
+      = ∑ v ∈ Finset.univ.filter (fun v => (G.kind v).ePower ≠ 0), 1 := by simp
+    _ ≤ ∑ v ∈ Finset.univ.filter (fun v => (G.kind v).ePower ≠ 0), (G.kind v).ePower := by
+        apply Finset.sum_le_sum
+        intro v hv
+        have := (Finset.mem_filter.mp hv).2
+        omega
+    _ ≤ G.ePower := Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+        (fun _ _ _ => Nat.zero_le _)
+
+/-- **[G.23] Finitely many DIS cut graphs at each power `(k, ke)` of `(g_s, e)`.** The only vertices
+without a power of `g_s` are the target blob, the two currents (a current counterterm carries
+`g_s^{2j}`, `j ≥ 1`) and the internal photon vertices, which carry a power of `e` each, so a DIS
+graph with `g_s^k e^{ke}` has at most `k + ke + 3` vertices, and at most eight half-edges per vertex
+([G.16d]). Indexed by the powers of `g_s` (decision Q-D6, 2026-12-02) and of `e` (Q-QED1,
+2026-12-06; old: `g_s` only, finite before internal photons existed). -/
+theorem finite_disGraphs (nf k ke : ℕ) :
+    {Γ : CutGraph nf | Γ.IsDIS ∧ Γ.g.gPower = k ∧ Γ.g.ePower = ke}.Finite := by
+  classical
+  apply (CutGraph.finite_bounded nf (8 * ((3 + ke) + k))).subset
+  rintro Γ ⟨hΓ, hk, he⟩
+  apply Γ.mem_bounded_of hΓ.wf (3 + ke) k _ hk.le
   obtain ⟨f, f', v, w, -, hv, hw, -, -, huniq⟩ := hΓ.currents
   calc (Finset.univ.filter fun u => (Γ.g.kind u).gPower = 0).card
-      ≤ (Γ.verticesOfKind .target ∪ {v, w}).card := by
+      ≤ ((Γ.verticesOfKind .target ∪ {v, w}) ∪
+          Finset.univ.filter fun u => (Γ.g.kind u).ePower ≠ 0).card := by
         apply Finset.card_le_card
         intro u hu
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu
@@ -209,23 +227,30 @@ theorem finite_disGraphs (nf k : ℕ) :
         have hct := hΓ.wf.ct_pos u
         have heik := hΓ.no_eikonal u
         have hpdf := hΓ.no_pdfOp u
-        cases hk : Γ.g.kind u <;> simp_all [VertexKind.gPower, VertexKind.ctOrder]
-    _ ≤ (Γ.verticesOfKind .target).card + ({v, w} : Finset _).card := Finset.card_union_le _ _
-    _ ≤ 1 + 2 := by rw [hΓ.one_target]; gcongr; exact Finset.card_le_two
-    _ = 3 := rfl
+        cases hk : Γ.g.kind u <;> simp_all [VertexKind.gPower, VertexKind.ctOrder,
+          VertexKind.ePower]
+    _ ≤ (Γ.verticesOfKind .target ∪ {v, w}).card +
+          (Finset.univ.filter fun u => (Γ.g.kind u).ePower ≠ 0).card := Finset.card_union_le _ _
+    _ ≤ ((Γ.verticesOfKind .target).card + ({v, w} : Finset _).card) + ke := by
+        gcongr
+        · exact Finset.card_union_le _ _
+        · exact he ▸ card_ePower_ne_zero_le Γ.g
+    _ ≤ (1 + 2) + ke := by rw [hΓ.one_target]; gcongr; exact Finset.card_le_two
+    _ = 3 + ke := rfl
 
-/-- **[G.24] Finitely many PDF cut graphs at each power of `g_s`.** The only vertices without a
-power of `g_s` are the target blob and the two operator vertices. Indexed by the power of `g_s`
-(decision Q-D6, 2026-12-02). -/
-theorem finite_pdfGraphs (nf : ℕ) (a : Parton nf) (k : ℕ) :
-    {Γ : CutGraph nf | Γ.IsPDF a ∧ Γ.g.gPower = k}.Finite := by
+/-- **[G.24] Finitely many PDF cut graphs at each power `(k, ke)` of `(g_s, e)`.** The only vertices
+without a power of `g_s` are the target blob, the two operator vertices and the internal photon
+vertices. Indexed by the powers of `g_s` (decision Q-D6, 2026-12-02) and of `e` (Q-QED1). -/
+theorem finite_pdfGraphs (nf : ℕ) (a : Parton nf) (k ke : ℕ) :
+    {Γ : CutGraph nf | Γ.IsPDF a ∧ Γ.g.gPower = k ∧ Γ.g.ePower = ke}.Finite := by
   classical
-  apply (CutGraph.finite_bounded nf (8 * (3 + k))).subset
-  rintro Γ ⟨hΓ, hk⟩
-  apply Γ.mem_bounded_of hΓ.wf 3 k _ hk.le
+  apply (CutGraph.finite_bounded nf (8 * ((3 + ke) + k))).subset
+  rintro Γ ⟨hΓ, hk, he⟩
+  apply Γ.mem_bounded_of hΓ.wf (3 + ke) k _ hk.le
   obtain ⟨v, w, -, hv, hw, -, -, huniq⟩ := hΓ.ops
   calc (Finset.univ.filter fun u => (Γ.g.kind u).gPower = 0).card
-      ≤ (Γ.verticesOfKind .target ∪ {v, w}).card := by
+      ≤ ((Γ.verticesOfKind .target ∪ {v, w}) ∪
+          Finset.univ.filter fun u => (Γ.g.kind u).ePower ≠ 0).card := by
         apply Finset.card_le_card
         intro u hu
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu
@@ -233,18 +258,35 @@ theorem finite_pdfGraphs (nf : ℕ) (a : Parton nf) (k : ℕ) :
           Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
         have hct := hΓ.wf.ct_pos u
         have hcur := hΓ.no_current u
-        cases hk : Γ.g.kind u <;> simp_all [VertexKind.gPower, VertexKind.ctOrder]
-    _ ≤ (Γ.verticesOfKind .target).card + ({v, w} : Finset _).card := Finset.card_union_le _ _
-    _ ≤ 1 + 2 := by rw [hΓ.one_target]; gcongr; exact Finset.card_le_two
-    _ = 3 := rfl
+        cases hk : Γ.g.kind u <;> simp_all [VertexKind.gPower, VertexKind.ctOrder,
+          VertexKind.ePower]
+    _ ≤ (Γ.verticesOfKind .target ∪ {v, w}).card +
+          (Finset.univ.filter fun u => (Γ.g.kind u).ePower ≠ 0).card := Finset.card_union_le _ _
+    _ ≤ ((Γ.verticesOfKind .target).card + ({v, w} : Finset _).card) + ke := by
+        gcongr
+        · exact Finset.card_union_le _ _
+        · exact he ▸ card_ePower_ne_zero_le Γ.g
+    _ ≤ (1 + 2) + ke := by rw [hΓ.one_target]; gcongr; exact Finset.card_le_two
+    _ = 3 + ke := rfl
 
-/-- **[G.25]** The finite set of DIS cut graphs with total `g_s` power `k` (decision Q-D6,
-2026-12-02: graphs are indexed by powers of `g_s/(4π) = √a_s`; `k = 2j` is order `a_s^j`). -/
-noncomputable def disGraphs (nf k : ℕ) : Finset (CutGraph nf) := (finite_disGraphs nf k).toFinset
+/-- **[G.25a]** The finite set of DIS cut graphs with total powers `g_s^k e^{ke}` (Q-QED1). -/
+noncomputable def disGraphsE (nf k ke : ℕ) : Finset (CutGraph nf) :=
+  (finite_disGraphs nf k ke).toFinset
 
-/-- **[G.26]** The finite set of PDF cut graphs for parton `a` with total `g_s` power `k`
-(decision Q-D6, 2026-12-02). -/
+/-- **[G.25]** The finite set of DIS cut graphs with total `g_s` power `k` and no power of `e`
+(decision Q-D6, 2026-12-02: graphs are indexed by powers of `g_s/(4π) = √a_s`; `k = 2j` is order
+`a_s^j`). The QCD sector `ke = 0` of [G.25a]; the main theorem keeps it until it is re-indexed by
+`(k, ke)` (Q-QED1, later phase). (Old: every power of `e`, when there were no internal photons.) -/
+noncomputable def disGraphs (nf k : ℕ) : Finset (CutGraph nf) := disGraphsE nf k 0
+
+/-- **[G.26a]** The finite set of PDF cut graphs for parton `a` with total powers `g_s^k e^{ke}`
+(Q-QED1). -/
+noncomputable def pdfGraphsE (nf : ℕ) (a : Parton nf) (k ke : ℕ) : Finset (CutGraph nf) :=
+  (finite_pdfGraphs nf a k ke).toFinset
+
+/-- **[G.26]** The finite set of PDF cut graphs for parton `a` with total `g_s` power `k` and no
+power of `e` (decision Q-D6, 2026-12-02; the QCD sector `ke = 0` of [G.26a], as [G.25]). -/
 noncomputable def pdfGraphs (nf : ℕ) (a : Parton nf) (k : ℕ) : Finset (CutGraph nf) :=
-  (finite_pdfGraphs nf a k).toFinset
+  pdfGraphsE nf a k 0
 
 end DISFact

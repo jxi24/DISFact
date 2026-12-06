@@ -117,8 +117,9 @@ theorem handbag_loops (f : Fin nf) : (handbag f).g.loops = 1 := by simp [FGraph.
 /-- **[G.43d] Non-vacuity of [G.25] at `k = 0`:** the handbag graph is a DIS graph with
 `gPower = 0`. -/
 theorem handbag_mem_disGraphs (f : Fin nf) : handbag f ∈ disGraphs nf 0 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  exact ⟨handbag_isDIS f, handbag_gPower f⟩
+  simp only [disGraphs, disGraphsE, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  exact ⟨handbag_isDIS f, handbag_gPower f,
+    by simp [FGraph.ePower, Fin.sum_univ_succ, VertexKind.ePower]⟩
 
 /-- **[G.44] One-loop real-emission graph** for quark flavor `f`. Vertices: `0` target, `1`
 current (left), `2` current (right), `3` quark–gluon vertex (left), `4` quark–gluon vertex
@@ -171,8 +172,9 @@ theorem realEmission_loops (f : Fin nf) : (realEmission f).g.loops = 2 := by sim
 /-- **[G.44d] Non-vacuity of [G.25] at `k = 2`:** the real-emission graph is a DIS graph with
 `gPower = 2` (decision Q-D6, 2026-12-02). -/
 theorem realEmission_mem_disGraphs (f : Fin nf) : realEmission f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  exact ⟨realEmission_isDIS f, realEmission_gPower f⟩
+  simp only [disGraphs, disGraphsE, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  exact ⟨realEmission_isDIS f, realEmission_gPower f,
+    by simp [FGraph.ePower, Fin.sum_univ_succ, VertexKind.ePower]⟩
 
 /-- **[G.43e]** The handbag graph with the (physically irrelevant) side of the target blob
 flipped; excluded from `disGraphs` by `target_side` (decision Q-D1b, 2026-12-02). -/
@@ -186,7 +188,7 @@ theorem handbagFlip_not_isDIS (f : Fin nf) : ¬ (handbagFlip f).IsDIS := fun h =
 
 /-- **[G.43g]** The flipped handbag graph is not in `disGraphs nf 0`. -/
 theorem handbagFlip_not_mem_disGraphs (f : Fin nf) : handbagFlip f ∉ disGraphs nf 0 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_and]
+  simp only [disGraphs, disGraphsE, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_and]
   exact fun h => absurd h (handbagFlip_not_isDIS f)
 
 /-! ### Regions of the real-emission graph -/
@@ -346,8 +348,9 @@ abbrev catEars (f : Fin nf) : CutGraph nf where
 
 /-- **[G.45a]** The cat's-ears graph is a DIS cut graph with `gPower = 0`. -/
 theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+  simp only [disGraphs, disGraphsE, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower],
+    by simp [FGraph.ePower, Fin.sum_univ_succ, VertexKind.ePower]⟩
   exact
   { wf :=
       { no_external := by intro h; fin_cases h <;> simp
