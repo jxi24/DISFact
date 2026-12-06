@@ -652,4 +652,128 @@ theorem bubJ_recurrence {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
   simp only [bubF, bubQ_eq, pow_succ ((bubM q x : ℝ) : ℂ) N, mul_assoc, integral_const_mul]
   linear_combination (bubW a b x * ((bubM q x : ℝ) : ℂ) ^ N) * hibp
 
+/-- **[P0.G3.h35] The boundary terms are entire.** -/
+theorem differentiable_bubE {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
+    (hR : 2 * |q| + 1 ≤ R) (N : ℕ) : Differentiable ℂ (bubE a b q R N) := by
+  have hRq : 0 ≤ R + |q| := by linarith [abs_nonneg q]
+  have hψ : IntegrableOn (fun x => bubW a b x * ((bubM q x : ℝ) : ℂ) ^ N *
+      ((R + (1 - x) * q : ℝ) : ℂ)) (Ioo 0 1) := by
+    refine Integrable.mono' ((integrableOn_bubW ha hb).norm.mul_const ((q ^ 2) ^ N * (R + |q|)))
+      ?_ ?_
+    · refine Measurable.aestronglyMeasurable ?_
+      unfold bubW bubM; fun_prop
+    · filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+      obtain ⟨hm0, hm1⟩ := bubM_mem (q := q) hx
+      have h1x : 0 < 1 - x := by linarith [hx.2]
+      have hL : |R + (1 - x) * q| ≤ R + |q| := by
+        have : |(1 - x) * q| ≤ |q| := by
+          rw [abs_mul, abs_of_pos h1x]; nlinarith [abs_nonneg q, hx.1]
+        calc |R + (1 - x) * q| ≤ |R| + |(1 - x) * q| := abs_add_le _ _
+          _ ≤ R + |q| := by rw [abs_of_pos (by linarith [abs_nonneg q])]; linarith
+      rw [norm_mul, norm_mul, norm_pow, norm_real, norm_real, Real.norm_of_nonneg hm0,
+        Real.norm_eq_abs, mul_assoc]
+      exact mul_le_mul_of_nonneg_left (mul_le_mul (pow_le_pow_left₀ hm0 hm1 N) hL (abs_nonneg _)
+        (by positivity)) (norm_nonneg _)
+  have h := (differentiable_integral_Ioo_cpow hψ (φ := fun x => bubQ q x R)
+    (by unfold bubQ; fun_prop) one_pos (hi := (R + |q|) ^ 2 + q ^ 2) (fun x hx => by
+      obtain ⟨hm0, hm1⟩ := bubM_mem (q := q) hx
+      have h1 := bub_uv_lin (bub_shift_le hR hx) (le_refl R)
+      have h1x : 0 < 1 - x := by linarith [hx.2]
+      have hL : |R + (1 - x) * q| ≤ R + |q| := by
+        have : |(1 - x) * q| ≤ |q| := by
+          rw [abs_mul, abs_of_pos h1x]; nlinarith [abs_nonneg q, hx.1]
+        calc |R + (1 - x) * q| ≤ |R| + |(1 - x) * q| := abs_add_le _ _
+          _ ≤ R + |q| := by rw [abs_of_pos (by linarith [abs_nonneg q])]; linarith
+      simp only [bubQ_eq]
+      constructor
+      · nlinarith
+      · have : (R + (1 - x) * q) ^ 2 ≤ (R + |q|) ^ 2 := by
+          rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hL 2
+        linarith)).2
+  exact h
+
+/-- **[P0.G3.h36] Meromorphic continuation of the UV piece** (T3c). For `2|q| + 1 ≤ R`,
+`𝒥₀^{q} + 𝒥₀^{−q}` agrees on `Re c < −½` with a function meromorphic on `ℂ`. -/
+theorem bub_uv_continuation {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
+    (hR : 2 * |q| + 1 ≤ R) :
+    ∃ G : ℂ → ℂ, MeromorphicOn G univ ∧
+      ∀ c : ℂ, c.re < -1 / 2 → G c = bubJ a b q R 0 c + bubJ a b (-q) R 0 c := by
+  have hR' : 2 * |-q| + 1 ≤ R := by rwa [abs_neg]
+  have hden : ∀ c : ℂ, c.re < -1 / 2 → 1 + 2 * c ≠ 0 := fun c hc h => by
+    have := congrArg re h; simp at this; linarith
+  have hpoly : ∀ c : ℂ, AnalyticAt ℂ (fun c : ℂ => 1 + 2 * c) c := fun c => by fun_prop
+  refine exists_meromorphic_of_recurrence (c₀ := -1 / 2)
+    (J := fun N c => bubJ a b q R N c + bubJ a b (-q) R N c)
+    (A := fun c => 2 * c / (1 + 2 * c))
+    (B := fun N c => -(bubE a b q R N c + bubE a b (-q) R N c) / (1 + 2 * c)) ?_ ?_ ?_ ?_
+  · intro N c hc
+    have hU : {c : ℂ | c.re < -1 / 2} ∈ 𝓝 c :=
+      (isOpen_lt continuous_re continuous_const).mem_nhds hc
+    have hd : DifferentiableOn ℂ (fun c => bubJ a b q R N c + bubJ a b (-q) R N c)
+        {c : ℂ | c.re < -1 / 2} := fun c' hc' =>
+      ((differentiableAt_bubJ ha hb hR N hc').add
+        (differentiableAt_bubJ ha hb hR' N hc')).differentiableWithinAt
+    exact (hd.analyticAt hU).meromorphicAt
+  · intro c _
+    have h1 : AnalyticAt ℂ (fun c : ℂ => 2 * c) c := by fun_prop
+    exact h1.meromorphicAt.div (hpoly c).meromorphicAt
+  · intro N c _
+    have h1 : AnalyticAt ℂ (fun c => -(bubE a b q R N c + bubE a b (-q) R N c)) c :=
+      (((differentiable_bubE ha hb hR N).analyticAt c).add
+        ((differentiable_bubE ha hb hR' N).analyticAt c)).neg
+    exact h1.meromorphicAt.div (hpoly c).meromorphicAt
+  · intro N c hc
+    have h1 := bubJ_recurrence ha hb hR N hc
+    have h2 := bubJ_recurrence ha hb hR' N hc
+    have hd := hden c hc
+    field_simp
+    linear_combination h1 + h2
+
+/-- **[P0.G3.h37]** The UV integral over `t > R` by Fubini, for `Re c < −½`. -/
+theorem bub_Ioi_piece {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
+    (hR : 2 * |q| + 1 ≤ R) {c : ℂ} (hc : c.re < -1 / 2) :
+    IntegrableOn (bubG a b q c) (Ioi R) ∧ ∫ t in Ioi R, bubG a b q c t = bubJ a b q R 0 c := by
+  have hF := integrable_bubF ha hb hR 0 hc
+  have e : bubG a b q c = fun t => ∫ x, bubF a b q 0 c (x, t) ∂(volume.restrict (Ioo (0 : ℝ) 1)) := by
+    funext t; simp [bubG, bubF]
+  rw [e]
+  exact ⟨hF.integral_prod_right, (integral_prod_symm _ hF).symm⟩
+
+/-- **[P0.G3.h38]** Splitting `|t| ≥ R` into two half-lines. -/
+theorem setIntegral_compl_Ioo {h : ℝ → ℂ} {R : ℝ} (hR : 0 < R) (h1 : IntegrableOn h (Ioi R))
+    (h2 : IntegrableOn (fun t => h (-t)) (Ioi R)) :
+    IntegrableOn h (Ioo (-R) R)ᶜ ∧
+      ∫ t in (Ioo (-R) R)ᶜ, h t = (∫ t in Ioi R, h t) + ∫ t in Ioi R, h (-t) := by
+  have hset : (Ioo (-R) R)ᶜ = Iic (-R) ∪ Ici R := by
+    ext t; simp only [mem_compl_iff, mem_Ioo, mem_union, mem_Iic, mem_Ici, not_and_or, not_lt]
+  have hIic : IntegrableOn h (Iic (-R)) := by
+    rw [← Measure.map_neg_eq_self (volume : Measure ℝ)]
+    let m : MeasurableEmbedding fun x : ℝ => -x := (Homeomorph.neg ℝ).measurableEmbedding
+    rw [m.integrableOn_map_iff]
+    simp_rw [Function.comp_def, neg_preimage, neg_Iic, neg_neg]
+    exact (integrableOn_Ici_iff_integrableOn_Ioi).mpr h2
+  have hIci : IntegrableOn h (Ici R) := (integrableOn_Ici_iff_integrableOn_Ioi).mpr h1
+  have hdis : Disjoint (Iic (-R)) (Ici R) :=
+    Set.disjoint_left.mpr fun x hx1 hx2 => by simp at hx1 hx2; linarith
+  rw [hset]
+  refine ⟨hIic.union hIci, ?_⟩
+  rw [setIntegral_union hdis measurableSet_Ici hIic hIci, integral_Ici_eq_integral_Ioi,
+    ← integral_comp_neg_Ioi R h, add_comm]
+
+/-- **[P0.G3.h39] The UV piece on the line** (`|t| ≥ R ≥ 2|q| + 1`, `Re c < −½`):
+`∫_{|t| ≥ R} g(c, t) dt = 𝒥₀^{q}(c) + 𝒥₀^{−q}(c)`. -/
+theorem bub_uv_piece {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q R : ℝ}
+    (hR : 2 * |q| + 1 ≤ R) {c : ℂ} (hc : c.re < -1 / 2) :
+    IntegrableOn (bubG a b q c) (Ioo (-R) R)ᶜ ∧
+      ∫ t in (Ioo (-R) R)ᶜ, bubG a b q c t = bubJ a b q R 0 c + bubJ a b (-q) R 0 c := by
+  have hR0 : 0 < R := by linarith [abs_nonneg q]
+  have hR' : 2 * |-q| + 1 ≤ R := by rwa [abs_neg]
+  have hneg : (fun t => bubG a b q c (-t)) = bubG a b (-q) c := by
+    funext t; simp only [bubG, bubQ_neg]
+  obtain ⟨i1, e1⟩ := bub_Ioi_piece ha hb hR hc
+  obtain ⟨i2, e2⟩ := bub_Ioi_piece ha hb hR' hc
+  rw [← hneg] at i2 e2
+  obtain ⟨i, e⟩ := setIntegral_compl_Ioo hR0 i1 i2
+  exact ⟨i, by rw [e, e1, e2]⟩
+
 end DISFact.DR
