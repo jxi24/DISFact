@@ -728,6 +728,19 @@ H.P2 | DISFact.FR.expectedZ1qq | Splitting.lean:24 | Expected MS-bar `Z⁽¹⁾_
 H.C1 | DISFact.FR.pair | Splitting.lean:32 | Pairing of a coefficient function with a test function `φ` on `[0, 1]` (the d...
 H.C2 | DISFact.FR.pair_ofIntegrable | Splitting.lean:40 | A function as a plus distribution plus its integral times `δ(1 − z)`
 H.C3 | DISFact.FR.integral_one_sub_cpow | Splitting.lean:52 | The soft factor `∫₀¹ (1 − z)^{−1−ε} dz = −1/ε` for `Re ε < 0`
+GE.E33t | DISFact.TargetSubgraph.treeAntiquarkDensity | TreePdfCollins.lean:38 | Integrand of the tree-level antiquark density of flavor `f` at leg momentum `k`
+GE.E33u | DISFact.collinsTreePdf | TreePdfCollins.lean:50 | Collins's lowest-order PDF in correlator form
+GE.E33y | DISFact.CutGraph.relabel | TreePdfCollins.lean:61 | Relabelling of a cut graph by a permutation `σV` of the vertices and `σH` of...
+GE.E33z | DISFact.GE.pdfTreeLabellings | TreePdfCollins.lean:82 | The labellings of the tree PDF graph `pdfTree b` [GE.27]
+GE.E33w | DISFact.GE.pdfGraphValue_pdfTree_quark | TreePdfCollins.lean:91 | The [G.36] value of the quark tree graph in correlator form
+GE.E33x | DISFact.GE.pdfGraphValue_pdfTree_antiquark | TreePdfCollins.lean:101 | The [G.36] value of the antiquark tree graph in correlator form
+GE.E33ag | DISFact.GE.gamma_cvec_n_eq_gammaMinus | TreePdfCollins.lean:112 | The evaluator's `n̸` is [H3.d5a]'s `γ⁻` (B31)
+GE.E33aa | DISFact.GE.card_pdfTreeLabellings | TreePdfCollins.lean:120 | The tree graph has `3!·6!` distinct labellings (it has no automorphism
+GE.E33ab | DISFact.GE.pdfTreeLabellings_value | TreePdfCollins.lean:126 | The labellings of the tree graph are order-0 PDF graphs with the tree graph's...
+GE.E33ac | DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings | TreePdfCollins.lean:138 | The other order-0 PDF graphs have value `0` (for a quark or an antiquark)
+GE.E33af | DISFact.GE.treePdfD_eq_pdfTree | TreePdfCollins.lean:147 | The order-0 PDF is `3!·6!` times the value of the tree graph (for a quark or...
+GE.E33ad | DISFact.GE.treePdfD_quark_eq_collins | TreePdfCollins.lean:165 | The order-0 quark PDF is Collins's definition (6.31) at lowest order (B30 Q2,...
+GE.E33ae | DISFact.GE.treePdfD_antiquark_eq_collins | TreePdfCollins.lean:173 | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order (B30...
 N.U1 | DISFact.Chain.Atom | Uncross.lean:38 | Atom of a flat fermion line
 N.U1 | DISFact.Chain.FTerm | Uncross.lean:45 | A term of a flat line
 N.U1 | DISFact.Chain.Atom.vecOf | Uncross.lean:52 | The vector of an atom, for given label vectors `x` and loop momentum `l`
