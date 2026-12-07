@@ -2121,22 +2121,39 @@ theorem blobMapMom_onShell (q k : LC) (hq : q.perp = 0) (h : k.minus + q.minus �
   field_simp
   ring
 
-/-- **[GE.E11] Target factor:** `T.amp` on the legs of the target vertex `vT`, with the leg
+/-- **[GE.E11] Half-edge order for the target factor.** PDF factors put the legs attached on
+the left of the cut first (B34 (a)). DIS factors use the half-edge order of [GE.E6]. -/
+def targetFactorEdges (t : Term Γ) (vT : Fin Γ.g.nV) : List (Fin Γ.g.nH) :=
+  let hs := hList Γ vT
+  if t.kin.pdf.isSome then
+    let left := fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))
+    hs.filter left ++ hs.filter (!left ·)
+  else hs
+
+/-- **[GE.E11] Target amplitude on an ordered list of half-edges**, with the leg
 momenta flowing out of `T` on the left of the cut and into `T` on the right (G.29), the leg
 marked by `blobMap` at its mapped momentum [GE.E11d] (B19 (A)), and the labels of the target's
 half-edges. -/
-noncomputable def targetFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV) :
-    ℂ :=
-  let hs := hList Γ vT
-  t.kin.T.amp (tLegs vT)
+noncomputable def targetFactorOn (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ)
+    (hs : List (Fin Γ.g.nH)) : ℂ :=
+  let legs := hs.map fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))
+  let edge := fun (j : Fin legs.length) => hs.get (Fin.cast (List.length_map _) j)
+  have species (j : Fin legs.length) : (legs.get j).1 = Γ.g.field (edge j) := by
+    simp [legs, edge, List.get_eq_getElem]
+  t.kin.T.amp legs
     (fun j =>
-      let h := hs.get (Fin.cast (tLegs_length vT) j)
+      let h := edge j
       let k := if Γ.side (Γ.g.vtx (Γ.g.pair h)) then t.vertexMom h ℓ else lcNeg (t.vertexMom h ℓ)
       if t.blobMap = some h then blobMapMom t.kin.q k else k)
-    (fun j => cast (congrArg FieldKind.spinIdx (tLegs_get vT j).symm)
-      (σ (hs.get (Fin.cast (tLegs_length vT) j))).1)
-    (fun j => cast (congrArg FieldKind.colorIdx (tLegs_get vT j).symm)
-      (toColorIdx _ (σ (hs.get (Fin.cast (tLegs_length vT) j))).2))
+    (fun j => cast (congrArg FieldKind.spinIdx (species j).symm) (σ (edge j)).1)
+    (fun j => cast (congrArg FieldKind.colorIdx (species j).symm)
+      (toColorIdx _ (σ (edge j)).2))
+
+/-- **[GE.E11] Target factor:** the target amplitude evaluated in the order of
+`targetFactorEdges`. -/
+noncomputable def targetFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV) :
+    ℂ :=
+  targetFactorOn t σ ℓ (targetFactorEdges t vT)
 
 /-- **[GE.E12] Next quark line** along the fermion flow: from the outgoing half-edge `ho` (field
 `quark`), the outgoing quark half-edge at the next vertex (`none` at the target or if none). -/

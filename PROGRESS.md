@@ -1438,6 +1438,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E11c | `DISFact.GE.tLegs_get` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E11d | `DISFact.GE.blobMapMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | B19 (A) final-state mapping |
 | GE.E11e | `DISFact.GE.blobMapMom_onShell` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E11 | `DISFact.GE.targetFactorEdges` | `DISFact/Graphs/GraphExpr.lean` | def | def | Half-edge order for the target factor |
+| GE.E11 | `DISFact.GE.targetFactorOn` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target amplitude on an ordered list of half-edges |
 | GE.E11 | `DISFact.GE.targetFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target factor |
 | GE.E12 | `DISFact.GE.nextQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark line |
 | GE.E12a | `DISFact.GE.walkQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
@@ -1730,6 +1732,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.F2c | `DISFact.Chain.Clifford.expand` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | Completeness of the Clifford basis |
 | N.F3 | `DISFact.Chain.Clifford.ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | def | def | The Dirac word of a 4 × 4 matrix |
 | N.F4 | `DISFact.Chain.Clifford.eval_ofMatrix` | `DISFact/Graphs/OfMatrix.lean` | theorem | proved | `ofMatrix` is exact in every dimension |
+| GE.CZ0 | `DISFact.GE.OneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | def | def | A vertex set joined to the rest of the graph by exactly one gluon line |
+| GE.CZ1 | `DISFact.GE.colorFactorD_sum_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A blob joined by one gluon has vanishing colour factor |
+| GE.CZ2 | `DISFact.GE.colorFactorD_sum_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A ghost tadpole has vanishing colour factor |
+| GE.CZ3 | `DISFact.GE.preIntegrandD_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) The pre-integrand of a DIS term vanishes for a one-gluon blob |
+| GE.CZ4 | `DISFact.GE.preIntegrandD_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) The pre-integrand of a DIS term vanishes for a ghost tadpole |
+| GE.CZ5 | `DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A DIS graph with a one-gluon blob has expression value `0` |
+| GE.CZ6 | `DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A DIS graph with a ghost tadpole has expression value `0` |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |
 | G.37.R1 | `DISFact.PartonicR.realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | def | def | The `y`-integrand of real emission |
 | G.37.R2 | `DISFact.PartonicR.endpointDR_realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | The `y` integral of real emission: Beta functions |
@@ -1787,6 +1796,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.7 | `DISFact.PartonicV.oneLoop_norm` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | One-loop normalization identity |
 | G.37.V6 | `DISFact.PartonicV.vertexFormFactor` | `DISFact/Graphs/PartonicVertex.lean` | def | def | One-loop vertex form factor |
 | G.37.V7 | `DISFact.PartonicV.vertexFormFactor_radialDimReg` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | The phase-C one-loop vertex form factor in closed form |
+| GE.E33ab.h1 | `DISFact.GE.targetFactorEdges_pdfTree` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
 | G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |

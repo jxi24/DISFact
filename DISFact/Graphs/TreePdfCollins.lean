@@ -1,5 +1,5 @@
 import DISFact.Graphs.GraphValues
-import DISFact.Graphs.GraphExprExamples
+import DISFact.Graphs.RelabelValue
 import DISFact.Regions.Hypotheses
 
 /-!
@@ -300,7 +300,9 @@ theorem targetFactor_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R : Mom
     targetFactor (Term.base k R) σ L 0 = k.T.amp [(.quark f, true), (.antiquark f, false)]
       ![L default, L default] (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
       (Fin.cons (σ 0).2 (Fin.cons (σ 1).2 finZeroElim)) := by
-  dsimp only [targetFactor]
+  unfold targetFactor
+  rw [targetFactorEdges_pdfTree (.quark f) (Term.base k R)]
+  dsimp only [targetFactorOn]
   have hm : ∀ h, (Term.base k R).vertexMom h L = lineMomentum R k.q h L := fun h => by
     simp [Term.vertexMom, Term.base, MomSub.id_apply]
   congr 1
@@ -538,7 +540,9 @@ theorem targetFactor_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R :
     targetFactor (Term.base k R) σ L 0 = k.T.amp [(.antiquark f, true), (.quark f, false)]
       ![L default, L default] (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
       (Fin.cons (σ 0).2 (Fin.cons (σ 1).2 finZeroElim)) := by
-  dsimp only [targetFactor]
+  unfold targetFactor
+  rw [targetFactorEdges_pdfTree (.antiquark f) (Term.base k R)]
+  dsimp only [targetFactorOn]
   have hm : ∀ h, (Term.base k R).vertexMom h L = lineMomentum R k.q h L := fun h => by
     simp [Term.vertexMom, Term.base, MomSub.id_apply]
   congr 1
