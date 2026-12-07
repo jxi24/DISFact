@@ -197,9 +197,10 @@ theorem splitGood_propagatorProductC (r : ℕ)
     {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
     SplitGood r (translate (rescale (propagatorProductC r l) c) q)
 
-/-- **[P0.G4a]** (T4, #46) Every real-mass generator (`Mᵢ ≥ 0`, any `bᵢ`). -/
+/-- **[P0.G4a]** (T4, #46) Every real-mass generator (any real `Mᵢ`, any `bᵢ`; the unused
+hypothesis `0 ≤ Mᵢ` was dropped by the project lead on 2026-12-07). -/
 theorem splitGood_propagatorProduct (r : ℕ)
-    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 ≤ t.2.1)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ))
     {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
     SplitGood r (translate (rescale (propagatorProduct r l) c) q)
 ```

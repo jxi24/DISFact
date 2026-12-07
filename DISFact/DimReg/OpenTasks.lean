@@ -82,9 +82,13 @@ theorem splitGood_masslessBubble {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
 
 /-- **[P0.G4] Every complex-mass generator is good** (#46). For masses in
 `complexMassDomain` (so `μᵢ = 0` is allowed), any powers `bᵢ ∈ ℂ`, `c > 0` and `q`, the
-translated, rescaled product `∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` is good. Needs an IR continuation
-of the ball piece around each massless singular point `−pᵢ` (`NOTES/plan-dimreg-open-tasks.md`
-§T4); the form of that lemma is left to the prover. -/
+translated, rescaled product `∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` is good. Route
+(`NOTES/plan-dimreg-open-tasks.md` §T4): massive lines are absorbed as in [P0.G2], which reduces
+the claim to the massless hard loop [P0.G4.d1]; that core [P0.G4.h100] is proved by induction on
+the number of lines, merging lines massless at the same point, and then continuing the pieces
+separately (IR balls around each massless point `−pᵢ`, an entire remainder, the UV region outside
+a large ball) by radial integration-by-parts recurrences (helpers in `SplitMassless*.lean`,
+`SplitIR*.lean`, `SplitUVFamily.lean`, `SplitPieces.lean`). -/
 theorem splitGood_propagatorProductC (r : ℕ)
     (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ complexMassDomain)
     {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
@@ -92,9 +96,11 @@ theorem splitGood_propagatorProductC (r : ℕ)
   splitGood_translate_rescale_propagatorProductC_of_core (fun hr => masslessHardLoopGood_of_pos hr)
     l hl hc q
 
-/-- **[P0.G4a] Every real-mass generator is good** (#46): `Mᵢ ≥ 0`, any `bᵢ ∈ ℂ`. -/
+/-- **[P0.G4a] Every real-mass generator is good** (#46): any real masses `Mᵢ` (the line uses
+`Mᵢ²`, so no sign condition is needed; the hypothesis `0 ≤ Mᵢ` of the 2026-12-06 freeze was dropped
+as unused, project lead 2026-12-07), any `bᵢ ∈ ℂ`. -/
 theorem splitGood_propagatorProduct (r : ℕ)
-    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 ≤ t.2.1)
+    (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ))
     {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
     SplitGood r (translate (rescale (propagatorProduct r l) c) q) :=
   splitGood_translate_rescale_propagatorProduct_of_core (fun hr => masslessHardLoopGood_of_pos hr)
