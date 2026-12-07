@@ -4,7 +4,7 @@ import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.SplitBubble
 import DISFact.DimReg.SplitMassless
-import DISFact.DimReg.SplitPolar
+import DISFact.DimReg.SplitMasslessCore
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
@@ -80,7 +80,7 @@ theorem splitGood_masslessBubble {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
           (Gamma a * Gamma b * Gamma (s - a - b)) := by
   exact splitGood_masslessBubble_aux ha hb p hp
 
-/-- **[P0.G4] (TODO) Every complex-mass generator is good** (#46). For masses in
+/-- **[P0.G4] Every complex-mass generator is good** (#46). For masses in
 `complexMassDomain` (so `μᵢ = 0` is allowed), any powers `bᵢ ∈ ℂ`, `c > 0` and `q`, the
 translated, rescaled product `∏ᵢ (‖v + pᵢ‖² + ρ² + μᵢ)^{−bᵢ}` is good. Needs an IR continuation
 of the ball piece around each massless singular point `−pᵢ` (`NOTES/plan-dimreg-open-tasks.md`
@@ -88,13 +88,17 @@ of the ball piece around each massless singular point `−pᵢ` (`NOTES/plan-dim
 theorem splitGood_propagatorProductC (r : ℕ)
     (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ)) (hl : ∀ t ∈ l, t.2.1 ∈ complexMassDomain)
     {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
-    SplitGood r (translate (rescale (propagatorProductC r l) c) q) := by sorry
+    SplitGood r (translate (rescale (propagatorProductC r l) c) q) :=
+  splitGood_translate_rescale_propagatorProductC_of_core (fun hr => masslessHardLoopGood_of_pos hr)
+    l hl hc q
 
-/-- **[P0.G4a] (TODO) Every real-mass generator is good** (#46): `Mᵢ ≥ 0`, any `bᵢ ∈ ℂ`. -/
+/-- **[P0.G4a] Every real-mass generator is good** (#46): `Mᵢ ≥ 0`, any `bᵢ ∈ ℂ`. -/
 theorem splitGood_propagatorProduct (r : ℕ)
     (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) (hl : ∀ t ∈ l, 0 ≤ t.2.1)
     {c : ℝ} (hc : 0 < c) (q : EuclideanSpace ℝ (Fin r)) :
-    SplitGood r (translate (rescale (propagatorProduct r l) c) q) := by sorry
+    SplitGood r (translate (rescale (propagatorProduct r l) c) q) :=
+  splitGood_translate_rescale_propagatorProduct_of_core (fun hr => masslessHardLoopGood_of_pos hr)
+    l hc q
 
 /-! ### The open tasks (moved here unchanged, 2026-12-06) -/
 
