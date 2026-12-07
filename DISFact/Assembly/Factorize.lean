@@ -162,6 +162,158 @@ theorem pdfCtMap_eq_zero_of_target (ren : MSbarScheme th D) (Γ : CutGraph th.nf
   rw [pdfCtMap, ht]
   exact Finsupp.linearCombination_zero _ _ _
 
+/-- **[P4.d1.10]** Composing with the hard-part substitution [RG.11.d4] keeps the plus part
+[GE.E33l] of a substitution: the plus entries of `hardSub` are those of the identity. -/
+theorem plusPart_hardSub_comp {Γ : CutGraph th.nf} (ρ : GE.MomentumRouting Γ)
+    (A : Finset (Fin Γ.g.nV)) (τ : GE.MomSub Γ) :
+    ((hardSub ρ A).comp τ).plusPart = τ.plusPart := by
+  funext j k
+  simp only [GE.MomSub.plusPart, GE.MomSub.comp]
+  congr 1
+  rw [Finset.sum_eq_single j]
+  · simp only [hardSub]
+    split_ifs <;> simp [GE.CompScale.collinear]
+  · intro m _ hm
+    simp [hardSub, Ne.symm hm]
+  · simp
+
+/-- **[P4.d1.11] One approximated piece of a PDF-counterterm term has the term's value**
+([GE.15h]): if `A ⊆ p.A` for the term's PDF-counterterm replacement `p`, the momentum projection
+[RG.11.d5], the on-shell hard kinematics [RG.11.d13] and the K-gluons [RG.11.d6] of `A` keep the
+dim-reg value. -/
+theorem termEvalD_kGluonsExcept_momProj {Γ : CutGraph th.nf} (A : Finset (Fin Γ.g.nV))
+    (S : Finset (Fin Γ.g.nH)) (t : GE.Term Γ) {p : GE.PdfCt Γ} (hp : t.pdfCt = some p)
+    (hA : A ⊆ p.A) :
+    GE.termEvalD D (kGluonsExcept A S (onShellHard (momProj A t))) = GE.termEvalD D t := by
+  classical
+  refine GE.termEvalD_eq_of_hard D (by simp [hp]) rfl rfl rfl ?_ (fun _ _ _ _ => rfl) ?_
+  · intro p' _ h _
+    simp only [kGluonsExcept, onShellHard, momProj]
+    split_ifs
+    · exact plusPart_hardSub_comp _ _ _
+    · rfl
+  · intro p' hp' h hh
+    obtain rfl : p = p' := Option.some_injective _ (hp.symm.trans hp')
+    simp only [kGluonsExcept, onShellHard, momProj]
+    split_ifs with hc
+    · exfalso
+      obtain ⟨hmem, -, -⟩ := hc
+      simp only [hardAttach, Finset.mem_filter, Finset.mem_univ, true_and] at hmem
+      exact hh.2 (hA hmem.2)
+    · rfl
+
+/-- **[P4.d1.12]** A collinear pair projection [RG.11.d7] does not change the dim-reg value of a
+PDF-counterterm term ([GE.15h]: pair projections are not read). -/
+theorem termEvalD_addPair {Γ : CutGraph th.nf} (q : GE.PairProj Γ) (u : GE.Term Γ)
+    (hu : u.pdfCt.isSome) : GE.termEvalD D (addPair q u) = GE.termEvalD D u :=
+  GE.termEvalD_eq_of_hard D hu rfl rfl rfl (fun _ _ _ _ => rfl) (fun _ _ _ _ => rfl)
+    (fun _ _ _ _ => rfl)
+
+/-- **[P4.d1.13] `T_R` keeps the value of a PDF-counterterm term** ((iii) of [P4.d1.8], per term):
+if `A ⊆ p.A` for the term's replacement `p`, and the approximation [RG.11.d8] of `A` is a single
+term with coefficient `1` (a quark or antiquark attachment on some side, or exactly one uncut
+gluon attachment on each side), then `evalD (approxTerm A t) = evalD t`. -/
+theorem evalD_approxTerm_eq {Γ : CutGraph th.nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ)
+    {p : GE.PdfCt Γ} (hp : t.pdfCt = some p) (hA : A ⊆ p.A)
+    (h1 : (quarkAttach Γ A true).Nonempty ∨ (quarkAttach Γ A false).Nonempty ∨
+      ((physGluonAttach Γ A true).card = 1 ∧ (physGluonAttach Γ A false).card = 1)) :
+    GE.evalD D (approxTerm A t) = GE.termEvalD D t := by
+  have hs : ∀ S, (kGluonsExcept A S (onShellHard (momProj A t))).pdfCt.isSome := by
+    intro S; simp [kGluonsExcept, onShellHard, momProj, hp]
+  unfold approxTerm
+  split
+  · rw [GE.evalD_single, one_smul, termEvalD_addPair _ _ (hs _),
+      termEvalD_kGluonsExcept_momProj A _ t hp hA]
+  · rename_i hl hr
+    have hl' : quarkAttach Γ A true = ∅ := Finset.toList_eq_nil.mp hl
+    have hr' : quarkAttach Γ A false = ∅ := Finset.toList_eq_nil.mp hr
+    rcases h1 with h | h | ⟨hgl, hgr⟩
+    · simp [hl'] at h
+    · simp [hr'] at h
+    · obtain ⟨gl, hgl⟩ := Finset.card_eq_one.mp hgl
+      obtain ⟨gr, hgr⟩ := Finset.card_eq_one.mp hgr
+      rw [hgl, hgr, Finset.sum_singleton, Finset.sum_singleton, GE.evalD_single, one_smul,
+        termEvalD_addPair _ _ (hs _), termEvalD_kGluonsExcept_momProj A _ t hp hA]
+  · rw [GE.evalD_single, one_smul, termEvalD_kGluonsExcept_momProj A _ t hp hA]
+
+/-- **[P4.d1.d11] PDF-counterterm terms above `A`:** graph expressions all of whose terms carry
+a PDF-counterterm replacement ([GE.11c]) whose replaced vertex set contains `A`. -/
+def pdfCtExprsAbove (Γ : CutGraph th.nf) (A : Finset (Fin Γ.g.nV)) :
+    Submodule ℂ (GE.GraphExpr Γ) :=
+  Finsupp.supported ℂ ℂ {t : GE.Term Γ | ∃ p, t.pdfCt = some p ∧ A ⊆ p.A}
+
+/-- **[P4.d1.14]** The approximator maps PDF-counterterm terms above `A` to such terms (as
+[P4.d1.5]: it never changes a term's `pdfCt`). -/
+theorem approx_mem_pdfCtExprsAbove (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (R : Region Γ)
+    (x Q : ℝ) (A : Finset (Fin Γ.g.nV)) {e : GE.GraphExpr Γ} (he : e ∈ pdfCtExprsAbove Γ A) :
+    approx T Γ R x Q e ∈ pdfCtExprsAbove Γ A := by
+  have hterm : ∀ t : GE.Term Γ, (∃ p, t.pdfCt = some p ∧ A ⊆ p.A) →
+      approxTerm R.A t ∈ pdfCtExprsAbove Γ A := by
+    intro t ht
+    unfold approxTerm
+    split
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
+    · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+        Finsupp.single_mem_supported ℂ _
+          (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
+  rw [approx, Finsupp.linearCombination_apply]
+  exact Submodule.finsuppSum_mem _ _ _ _ fun t ht =>
+    Submodule.smul_mem _ _ (hterm t
+      ((Finsupp.mem_supported ℂ e).mp he (Finsupp.mem_support_iff.mpr ht)))
+
+/-- **[P4.d1.15]** The PDF-counterterm map of `R` lands in the PDF-counterterm terms above any
+`A ⊆ A(R)`. -/
+theorem pdfCtMap_mem_pdfCtExprsAbove (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
+    (μr μf : ℝ) {A : Finset (Fin Γ.g.nV)} (hA : A ⊆ R.A) (e : GE.GraphExpr Γ) :
+    pdfCtMap ren Γ R μr μf e ∈ pdfCtExprsAbove Γ A := by
+  have hterm : ∀ t : GE.Term Γ, pdfCtTerm ren Γ R.A μr μf t ∈ pdfCtExprsAbove Γ A := by
+    intro t
+    unfold pdfCtTerm
+    split
+    · exact Submodule.zero_mem _
+    · exact Submodule.sum_mem _ fun _ _ => Finsupp.single_mem_supported ℂ _ ⟨_, rfl, hA⟩
+  rw [pdfCtMap, Finsupp.linearCombination_apply]
+  exact Submodule.finsuppSum_mem _ _ _ _ fun t _ => Submodule.smul_mem _ _ (hterm t)
+
+/-- **[P4.d1.16]** At a top region `H`, `C_R − C_R^ren` consists of PDF-counterterm terms above
+`A(H)` (as [P4.d1.7]; every `A(R')` contains `A(H)`). -/
+theorem regionTermExpr_sub_ren_mem_above (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) {H : Region Γ} (hH : IsTop H)
+    (R : Region Γ) :
+    regionTermExpr th ren.ct T Γ i x Q μr R - regionTermExprRen ren T Γ i x Q μr μf R ∈
+      pdfCtExprsAbove Γ H.A := by
+  have := Subtraction.subtractionTerm_sub_add_mem
+    (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
+    (fun R' => (pdfCtMap ren Γ R' μr μf).toAddMonoidHom) (pdfCtExprsAbove Γ H.A).toAddSubgroup
+    (fun R' e he => approx_mem_pdfCtExprsAbove T Γ R' x Q H.A he)
+    (fun R' e => pdfCtMap_mem_pdfCtExprsAbove ren Γ R' μr μf (hH R') e)
+    (GE.disExpr th ren.ct T Γ i x Q μr) R
+  have heq : (fun R' => (approx T Γ R' x Q + pdfCtMap ren Γ R' μr μf).toAddMonoidHom) =
+      fun R' => (approx T Γ R' x Q).toAddMonoidHom + (pdfCtMap ren Γ R' μr μf).toAddMonoidHom := by
+    funext R'
+    ext e
+    rfl
+  rw [regionTermExpr, regionTermExprRen, heq]
+  exact this
+
+/-- **[P4.d1.17] (iii) of [P4.d1.8] from [P4.d1.13]:** if the approximation of `A` is a single
+term with coefficient `1` (hypothesis `h1` of [P4.d1.13]), then `evalD ∘ T_R = evalD` on the
+PDF-counterterm terms above `A(R)`. -/
+theorem evalD_approx_eq_of_above (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (R : Region Γ)
+    (x Q : ℝ)
+    (h1 : (quarkAttach Γ R.A true).Nonempty ∨ (quarkAttach Γ R.A false).Nonempty ∨
+      ((physGluonAttach Γ R.A true).card = 1 ∧ (physGluonAttach Γ R.A false).card = 1))
+    {e : GE.GraphExpr Γ} (he : e ∈ pdfCtExprsAbove Γ R.A) :
+    GE.evalD D (approx T Γ R x Q e) = GE.evalD D e := by
+  conv_rhs => rw [← Finsupp.sum_single e]
+  rw [approx, Finsupp.linearCombination_apply, map_finsuppSum, map_finsuppSum]
+  refine Finsupp.sum_congr fun t ht => ?_
+  obtain ⟨p, hp, hA⟩ := (Finsupp.mem_supported ℂ e).mp he (Finset.mem_coe.mpr ht)
+  rw [map_smul, evalD_approxTerm_eq R.A t hp hA h1, GE.evalD_single]
+
 /-- **[P4.d1.7] The PDF counterterm of a region term is the value of PDF-counterterm terms only:**
 `C_R − C_R^ren` lies in [P4.d1.d10] ([I.5] with [P4.d1.5], [P4.d1.6]). So [P4.d1.2] is a statement
 about the dim-reg evaluation of PDF-counterterm terms alone. -/
@@ -190,7 +342,7 @@ counterterms cancel over the regions. With `E_R = C_R − C_R^ren`: `E_H = −T_
 theorem sum_regionPdfCt_eq_zero_of_isTop (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) {H : Region Γ} (hH : IsTop H)
     (hK : pdfCtMap ren Γ H μr μf = 0)
-    (hT : ∀ e ∈ pdfCtExprs Γ, GE.evalD D (approx T Γ H x Q e) ε = GE.evalD D e ε) :
+    (hT : ∀ e ∈ pdfCtExprsAbove Γ H.A, GE.evalD D (approx T Γ H x Q e) ε = GE.evalD D e ε) :
     ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
   classical
   set E : Region Γ → GE.GraphExpr Γ := fun R =>
@@ -202,8 +354,8 @@ theorem sum_regionPdfCt_eq_zero_of_isTop (ren : MSbarScheme th D) (T : TargetSub
     simp only [LinearMap.toAddMonoidHom_coe, LinearMap.add_apply, hK, LinearMap.zero_apply,
       add_zero, Finset.sum_sub_distrib, map_sub]
     abel
-  have hmem : ∑ R ∈ Finset.univ.filter (· < H), E R ∈ pdfCtExprs Γ :=
-    Submodule.sum_mem _ fun R _ => regionTermExpr_sub_ren_mem ren T Γ i x Q μr μf R
+  have hmem : ∑ R ∈ Finset.univ.filter (· < H), E R ∈ pdfCtExprsAbove Γ H.A :=
+    Submodule.sum_mem _ fun R _ => regionTermExpr_sub_ren_mem_above ren T Γ i x Q μr μf hH R
   have hfilt : Finset.univ.filter (· < H) = Finset.univ.erase H := by
     ext R
     simp [lt_iff_le_and_ne, hH R]
@@ -215,12 +367,27 @@ theorem sum_regionPdfCt_eq_zero_of_isTop (ren : MSbarScheme th D) (T : TargetSub
         rw [hE, map_neg, Pi.neg_apply, hT _ hmem, hfilt, map_sum, Finset.sum_apply,
           neg_add_cancel]
 
+/-- **[P4.d1.18] [P4.d1.2] at a target-only top region with one parton per side:** if the
+regions of `Γ` have a top element `H` whose `A(H)` consists of target vertices ([P4.d1.9]: `K_H = 0`)
+and whose approximation is a single term ([P4.d1.17]), the PDF counterterms cancel over the
+regions. If `Γ` has no region at all, the sum is empty. -/
+theorem sum_regionPdfCt_eq_zero_of_top_target (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) {H : Region Γ} (hH : IsTop H)
+    (htgt : ∀ v ∈ H.A, Γ.g.kind v = .target)
+    (h1 : (quarkAttach Γ H.A true).Nonempty ∨ (quarkAttach Γ H.A false).Nonempty ∨
+      ((physGluonAttach Γ H.A true).card = 1 ∧ (physGluonAttach Γ H.A false).card = 1)) :
+    ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 :=
+  sum_regionPdfCt_eq_zero_of_isTop ren T Γ i x Q μr μf ε hH
+    (pdfCtMap_eq_zero_of_target ren Γ H μr μf htgt)
+    fun e he => congrFun (evalD_approx_eq_of_above T Γ H x Q h1 he) ε
+
 /-- **[P4.d1.2] (TODO) The PDF counterterms cancel over the regions of a graph** (P4.d1
 docstring; Collins §10.1.4): `∑_R evalD (C_R − C_R^ren) = 0`. Each `C_R − C_R^ren` consists of
 PDF-counterterm terms only ([P4.d1.7]); at one loop (regions `c < H`, `K_H = 0`) the sum is
 `K_c Γ − T_H (K_c Γ)`, so what remains is `evalD (T_H (K_c Γ)) = evalD (K_c Γ)`: the maximal
 approximator acts as the identity, after evaluation, on a PDF-counterterm term whose hard part is
-already approximated. Needs the PDF-counterterm part of [GE.15] (still `0` there, TODO-def). -/
+already approximated. [P4.d1.18] proves it at a target-only top region with one parton per
+side; for an arbitrary `Γ` there may be no top region (B31, open). -/
 theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
     ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
