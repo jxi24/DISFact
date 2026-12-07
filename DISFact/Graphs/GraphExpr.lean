@@ -1680,9 +1680,11 @@ def adjOf : (f : FieldKind nf) → evColor f → Model.SM.Adj
   | .antighost, i => Fin.cast (by norm_num) i
   | _, _ => 0
 
-/-- **[GE.E4] Contravariant Minkowski components** of a light-cone vector, complexified (the
-slot vectors of the model layer). -/
-noncomputable def cvec (k : LC) : Fin 4 → ℂ := fun μ => ((LC.toMink k) μ : ℂ)
+/-- **[GE.E4] Covariant Minkowski components** `k_μ = η_{μν} k^ν` of a light-cone vector,
+complexified (the slot vectors of the model layer). Covariant because [F1.D5.aux] `slashM v` is
+`v_μ γ^μ` and the basis slots stand for `γ^μ`, so `γ(cvec k) = k̸` (decision B31 (a), project lead
+2026-12-07). (Old: the contravariant components `k^μ`.) -/
+noncomputable def cvec (k : LC) : Fin 4 → ℂ := fun μ => DiracModel4.η μ * ((LC.toMink k) μ : ℂ)
 
 /-- **[GE.E4a] Negation** of a light-cone vector. -/
 noncomputable def lcNeg (k : LC) : LC := ⟨-k.plus, -k.minus, -k.perp⟩
@@ -1696,7 +1698,7 @@ theorem g_cvec (a b : LC) : DiracModel4.g (cvec a) (cvec b) = (LC.dot a b : ℂ)
   have h := LC.dot_ofMink (LC.toMink a) (LC.toMink b)
   rw [LC.ofMink_toMink, LC.ofMink_toMink] at h
   rw [h]
-  simp [DiracModel4.g, cvec, Mink.dot]
+  simp [DiracModel4.g, DiracModel4.η, cvec, Mink.dot]
 
 /-- **[GE.E6] Half-edges at a vertex** as a list in index order. -/
 def hList (Γ : CutGraph nf) (v : Fin Γ.g.nV) : List (Fin Γ.g.nH) :=

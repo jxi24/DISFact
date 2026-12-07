@@ -39,4 +39,5 @@ B27 | decided-work-open | vertex agreement lemma vacuous on main; option (a): st
 B28 | resolved | P0.G4 / P0.G4a massless analytic core closed (issue #46) | NOTES/blockers/B28.md
 B29 | decided-work-open | real interference cut has no collinear region (Q-D3); option (a), relax Q-D3 | NOTES/blockers/B29.md
 B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only value; option (a), Q1-Q3; f0_b = full order-0 PDF (#40) | NOTES/blockers/B30.md
+B31 | decided-work-open | (a) cvec lowered (GE.E4); GE.E33w, GE.E33x proved (E33t transpose: lead 2026-12-07 option (a)); GE.E33aa proved; open: GE.E33ab, GE.E33ac (relabel invariance of the evaluator) | NOTES/blockers/B31.md
 B32 | decided-work-open | P4.d1.2: (a), (d), (e), (g) decided; (g) = [RG.5] target has ≤1 quark-like leg per side, no ghost leg; enumeration: {T} top region with h1 whenever a region exists | NOTES/blockers/B32.md
