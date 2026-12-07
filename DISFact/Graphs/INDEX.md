@@ -631,6 +631,13 @@ N.F2b | DISFact.Chain.Clifford.dualMat_eq | OfMatrix.lean:102 | The dual matrice
 N.F2c | DISFact.Chain.Clifford.expand | OfMatrix.lean:110 | Completeness of the Clifford basis
 N.F3 | DISFact.Chain.Clifford.ofMatrix | OfMatrix.lean:118 | The Dirac word of a 4 × 4 matrix , `Σ_I ¼ tr(Γ̃_I M) Γ_I`
 N.F4 | DISFact.Chain.Clifford.eval_ofMatrix | OfMatrix.lean:122 | `ofMatrix` is exact in every dimension
+GE.CZ0 | DISFact.GE.OneGluonBlob | OpenTasks.lean:27 | A vertex set joined to the rest of the graph by exactly one gluon line
+GE.CZ1 | DISFact.GE.colorFactorD_sum_eq_zero_of_oneGluonBlob | OpenTasks.lean:40 | [TODO-def] A blob joined by one gluon has vanishing colour factor (covers the...
+GE.CZ2 | DISFact.GE.colorFactorD_sum_eq_zero_of_ghostTadpole | OpenTasks.lean:51 | [TODO-def] A ghost tadpole has vanishing colour factor (`f^{abb} = 0`)
+GE.CZ3 | DISFact.GE.preIntegrandD_eq_zero_of_oneGluonBlob | OpenTasks.lean:64 | [TODO-def] The pre-integrand of a DIS term vanishes for a one-gluon blob
+GE.CZ4 | DISFact.GE.preIntegrandD_eq_zero_of_ghostTadpole | OpenTasks.lean:75 | [TODO-def] The pre-integrand of a DIS term vanishes for a ghost tadpole
+GE.CZ5 | DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob | OpenTasks.lean:87 | [TODO-def] A DIS graph with a one-gluon blob has expression value `0` (tree h...
+GE.CZ6 | DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole | OpenTasks.lean:98 | [TODO-def] A DIS graph with a ghost tadpole has expression value `0` (tree ha...
 G.37.R0 | DISFact.PartonicR.realNum | PartonicReal.lean:25 | The numerator `N(y, z)` of the `−g`-projected `γ*q → qg` matrix element
 G.37.R1 | DISFact.PartonicR.realYIntegrand | PartonicReal.lean:30 | The `y`-integrand of real emission at fixed `z`, `−g` projection
 G.37.R2 | DISFact.PartonicR.endpointDR_realYIntegrand | PartonicReal.lean:37 | The `y` integral of real emission

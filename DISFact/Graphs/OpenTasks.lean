@@ -1,0 +1,109 @@
+import DISFact.Graphs.GraphExpr
+
+/-!
+# Contributor tasks: graphs that vanish by colour (statements only)
+
+Project lead review, 2026-12-07 (PR #11): among DIS graphs with `k ≤ 2`, three families vanish by
+colour: a closed quark loop attached by a single gluon (`tr Tᵃ = 0`), the same with a ghost loop
+(`f^{abb} = 0`), and photon–gluon mixing through a quark loop (`tr Tᵃ = 0`). The statements are
+colour-factor level (`colorFactorD`, [GE.E25]), with value-level versions ([GE.CZ3]–[GE.CZ6]) for the
+pre-integrand [GE.E26] and for `evalD (disExpr …)` on terms with a tree hard shape. The chain colour
+`hardColor` ([GE.E33j]) is read only by the PDF-counterterm branch [GE.E33k], never by `disExpr`
+values, so no linking lemma is needed here. Not stated: terms with one hard loop (`.one`, the value
+goes through `D.integral`/`endpointDR` of the zero function, which Wilson's axioms fix only off a
+discrete set) and PDF graphs (`kin.pdf ≠ none`).
+-/
+
+namespace DISFact
+
+namespace GE
+
+variable {nf : ℕ} {Γ : CutGraph nf}
+
+/-- **[GE.CZ0] A vertex set joined to the rest of the graph by exactly one gluon line:** `S` does
+not contain the target, and the only propagators with one end in `S` and the other outside are the
+gluon line `h0`–`pair h0` (`h0` at a vertex of `S`). External legs (`pair h = h`) are not joined to
+anything. -/
+def OneGluonBlob (Γ : CutGraph nf) (S : Finset (Fin Γ.g.nV)) (h0 : Fin Γ.g.nH) : Prop :=
+  (∀ v ∈ S, Γ.g.kind v ≠ .target) ∧
+  Γ.g.vtx h0 ∈ S ∧ Γ.g.vtx (Γ.g.pair h0) ∉ S ∧ Γ.g.field h0 = .gluon ∧
+  ∀ h, Γ.g.vtx h ∈ S → Γ.g.vtx (Γ.g.pair h) ∉ S → h = h0
+
+/-- **[GE.CZ1] (TODO) A blob joined by one gluon has vanishing colour factor** (covers the closed
+quark-loop tadpole, `tr Tᵃ = 0`, and photon–gluon mixing through a quark loop, where `S`
+contains a current vertex; ghost vertices `f^{abc}` are allowed since [GE.E25] puts the colour `δ`
+on ghost lines): if `S` consists of quark–gluon, ghost, three- and four-gluon and current
+vertices only ([G.6]) and is joined to the rest by exactly one gluon line, then the colour factor
+[GE.E25], summed over all index assignments, is `0`. Proof idea: the colour sum over the labels
+inside `S` is an `SU(3)`-invariant vector in the adjoint representation, hence `0`
+(colour invariance of the vertices: [N.K11]). -/
+theorem colorFactorD_sum_eq_zero_of_oneGluonBlob (t : Term Γ) (S : Finset (Fin Γ.g.nV))
+    (h0 : Fin Γ.g.nH) (hS : OneGluonBlob Γ S h0)
+    (hkind : ∀ v ∈ S, (∃ f, Γ.g.kind v = .qqg f) ∨ Γ.g.kind v = .ghost ∨ Γ.g.kind v = .ggg ∨
+      Γ.g.kind v = .gggg ∨ ∃ f, Γ.g.kind v = .current f) :
+    ∑ σ : Assign Γ, colorFactorD t σ = 0 := by
+  sorry
+
+/-- **[GE.CZ2] (TODO) A ghost tadpole has vanishing colour factor** (`f^{abb} = 0`): a ghost
+vertex `v` whose ghost and antighost legs are joined to each other (a closed ghost loop at one
+vertex) has colour factor `0`, summed over all index assignments. (The ghost propagators carry the
+colour `δ` in [GE.E25], so the sum is `Σ_{b,c} f^{abc} δ_{bc} = 0`.) -/
+theorem colorFactorD_sum_eq_zero_of_ghostTadpole (t : Term Γ) (v : Fin Γ.g.nV)
+    (hv : Γ.g.kind v = .ghost)
+    (hloop : ∀ h, Γ.g.vtx h = v → Γ.g.field h ≠ .gluon →
+      Γ.g.pair h ≠ h ∧ Γ.g.vtx (Γ.g.pair h) = v) :
+    ∑ σ : Assign Γ, colorFactorD t σ = 0 := by
+  sorry
+
+/-- **[GE.CZ3] (TODO) The pre-integrand of a DIS term vanishes for a one-gluon blob**: the
+pre-integrand [GE.E26] of a term with `kin.pdf = none` whose graph has a one-gluon blob `S`
+[GE.CZ0] of the vertex kinds of [GE.CZ1] is `0`, for every hard-loop split, `η` and `d`. Proof:
+either `openChain` [GE.E24] fails (then [GE.E26] is `0` by definition: a blob vertex off the quark
+chain), or the colour sum factors out as in [GE.CZ1] (the other factors of [GE.E26] read `σ` only on
+the target's half-edges, outside `S`). -/
+theorem preIntegrandD_eq_zero_of_oneGluonBlob (t : Term Γ) (hpdf : t.kin.pdf = none)
+    (S : Finset (Fin Γ.g.nV)) (h0 : Fin Γ.g.nH) (hS : OneGluonBlob Γ S h0)
+    (hkind : ∀ v ∈ S, (∃ f, Γ.g.kind v = .qqg f) ∨ Γ.g.kind v = .ghost ∨ Γ.g.kind v = .ggg ∨
+      Γ.g.kind v = .gggg ∨ ∃ f, Γ.g.kind v = .current f)
+    (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
+    preIntegrandD t H η d = 0 := by
+  sorry
+
+/-- **[GE.CZ4] (TODO) The pre-integrand of a DIS term vanishes for a ghost tadpole**: as [GE.CZ3]
+for the ghost vertex of [GE.CZ2] (a ghost vertex is not on the quark chain, so `openChain` fails;
+or the colour sum vanishes). -/
+theorem preIntegrandD_eq_zero_of_ghostTadpole (t : Term Γ) (hpdf : t.kin.pdf = none)
+    (v : Fin Γ.g.nV) (hv : Γ.g.kind v = .ghost)
+    (hloop : ∀ h, Γ.g.vtx h = v → Γ.g.field h ≠ .gluon →
+      Γ.g.pair h ≠ h ∧ Γ.g.vtx (Γ.g.pair h) = v)
+    (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
+    preIntegrandD t H η d = 0 := by
+  sorry
+
+/-- **[GE.CZ5] (TODO) A DIS graph with a one-gluon blob has expression value `0`** (tree hard
+shape): for a cut graph `Γ` with a one-gluon blob [GE.CZ0] of the vertex kinds of [GE.CZ1], whose
+routing has hard shape `tree` [GE.E27g], `evalD D (disExpr …) = 0` for every `D`. (From [GE.CZ3]:
+the integrand is `0`, so is its Lebesgue integral, and the `η → 0⁺` limit of `0`.) -/
+theorem evalD_disExpr_eq_zero_of_oneGluonBlob (th : QCDTheory) (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn)
+    (x Q μ : ℝ) (hR : ∀ R, routing Γ = some R → hardShape R = .tree)
+    (S : Finset (Fin Γ.g.nV)) (h0 : Fin Γ.g.nH) (hS : OneGluonBlob Γ S h0)
+    (hkind : ∀ v ∈ S, (∃ f, Γ.g.kind v = .qqg f) ∨ Γ.g.kind v = .ghost ∨ Γ.g.kind v = .ggg ∨
+      Γ.g.kind v = .gggg ∨ ∃ f, Γ.g.kind v = .current f) :
+    evalD D (disExpr th ct T Γ i x Q μ) = 0 := by
+  sorry
+
+/-- **[GE.CZ6] (TODO) A DIS graph with a ghost tadpole has expression value `0`** (tree hard
+shape): as [GE.CZ5] for the ghost vertex of [GE.CZ2], from [GE.CZ4]. -/
+theorem evalD_disExpr_eq_zero_of_ghostTadpole (th : QCDTheory) (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn)
+    (x Q μ : ℝ) (hR : ∀ R, routing Γ = some R → hardShape R = .tree)
+    (v : Fin Γ.g.nV) (hv : Γ.g.kind v = .ghost)
+    (hloop : ∀ h, Γ.g.vtx h = v → Γ.g.field h ≠ .gluon →
+      Γ.g.pair h ≠ h ∧ Γ.g.vtx (Γ.g.pair h) = v) :
+    evalD D (disExpr th ct T Γ i x Q μ) = 0 := by
+  sorry
+
+end GE
+
+end DISFact
