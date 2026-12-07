@@ -29,9 +29,9 @@ B17 | parked | i0 limit of E1 products with mixed-sign real parts; phase T | NOT
 B19 | revisit | real target: final-state singularities in target-leg integral; option (A), revisit (B) | NOTES/blockers/B19.md
 B20 | decided-work-open | Q3/Q8 double-count S_eps; option (a), g0 = mu^eps Z_g g | NOTES/blockers/B20.md
 B21 | decided-work-open | exact K+ = 0: transverse vertex asymptote misses a zero mode; option (b)/(A) | NOTES/blockers/B21.md
-B22 | decided-work-open | `pdfOp` fermion flow wrong on one side of the cut; option (a) done on #24 | NOTES/blockers/B22.md
-B23 | decided-work-open | K-gluon numerator sign wrong in evaluator; fix approved (+ sign) | NOTES/blockers/B23.md
+B22 | resolved | `pdfOp` fermion flow wrong on one side of the cut; option (a) done on #24 | NOTES/blockers/B22.md
+B23 | resolved | K-gluon numerator sign wrong in evaluator; fix (+ sign) merged in #24 | NOTES/blockers/B23.md
 B24 | decided-work-open | T_H hard kinematics: cut final quark off shell; option (a) | NOTES/blockers/B24.md
 B26 | resolved | main theorems false for i = F2 (missing x); option (b) done | NOTES/blockers/B26.md
-B27 | open | planned vertex agreement lemma vacuous: cut line has K+ = 0 on-shell | NOTES/blockers/B27.md
+B27 | decided-work-open | vertex agreement lemma vacuous on main; option (a): state it against the B24 on-shell hard part (#12) | NOTES/blockers/B27.md
 B28 | resolved | P0.G4 / P0.G4a massless analytic core closed (issue #46) | NOTES/blockers/B28.md
