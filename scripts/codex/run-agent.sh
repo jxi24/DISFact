@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Launch a Codex agent on a DISFact task branch, in its own git worktree.
+#
+#   scripts/codex/run-agent.sh <branch> <prompt-file> [base-ref]
+#
+#   <branch>       task branch, e.g. codex-relabel (created from base-ref if it does not exist;
+#                  an existing local or remote branch is checked out as is)
+#   <prompt-file>  the task prompt (start from scripts/codex/TASK-TEMPLATE.md)
+#   [base-ref]     default origin/main
+#
+# Environment:
+#   CODEX_MODEL=...      model for codex exec (default: Codex's configured default)
+#   CODEX_FULL=1         run without Codex's sandbox (needed if ssh to ICER or gh fail inside the
+#                        sandbox; only on this machine, which is the project lead's)
+#   DRY=1                print the codex command instead of running it
+#
+# The worktree is .claude/worktrees/<branch>; .lake/packages is symlinked to the main checkout so lake
+# does not rebuild Mathlib. The agent's final message goes to .claude/worktrees/<branch>.codex-report.md.
+set -euo pipefail
+[ $# -ge 2 ] || { sed -n '2,20p' "$0"; exit 2; }
+BRANCH=$1; PROMPT=$(realpath "$2"); BASE=${3:-origin/main}
+REPO=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+# Use the main checkout (the first worktree), even when called from inside another worktree.
+MAIN=$(git -C "$REPO" worktree list --porcelain | awk '/^worktree /{print $2; exit}')
+WT="$MAIN/.claude/worktrees/$BRANCH"
+git -C "$MAIN" fetch -q origin
+if [ ! -d "$WT" ]; then
+  if git -C "$MAIN" show-ref -q --verify "refs/heads/$BRANCH"; then
+    git -C "$MAIN" worktree add -q "$WT" "$BRANCH"
+  elif git -C "$MAIN" show-ref -q --verify "refs/remotes/origin/$BRANCH"; then
+    git -C "$MAIN" worktree add -q -b "$BRANCH" "$WT" "origin/$BRANCH"
+  else
+    git -C "$MAIN" worktree add -q -b "$BRANCH" "$WT" "$BASE"
+  fi
+fi
+mkdir -p "$WT/.lake"
+[ -e "$WT/.lake/packages" ] || ln -s "$MAIN/.lake/packages" "$WT/.lake/packages"
+REPORT="$WT.codex-report.md"
+ARGS=(exec -C "$WT" -o "$REPORT")
+[ -n "${CODEX_MODEL:-}" ] && ARGS+=(-m "$CODEX_MODEL")
+if [ "${CODEX_FULL:-0}" = 1 ]; then
+  ARGS+=(--dangerously-bypass-approvals-and-sandbox)
+else
+  # workspace-write keeps writes inside the worktree; ssh (ICER) and gh need the network.
+  ARGS+=(-s workspace-write -c sandbox_workspace_write.network_access=true --add-dir "$MAIN/.lake")
+fi
+PRE="You work in the git worktree $WT on branch $BRANCH. Read AGENTS.md and CLAUDE.md first.
+
+"
+if [ "${DRY:-0}" = 1 ]; then
+  printf 'codex'; printf ' %q' "${ARGS[@]}" -; echo " < (preamble + $PROMPT)"; exit 0
+fi
+{ printf '%s' "$PRE"; cat "$PROMPT"; } | codex "${ARGS[@]}" -
+echo "report: $REPORT"
