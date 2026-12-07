@@ -2846,7 +2846,7 @@ noncomputable def pdfMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
       (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (pdfLineD t H η hs₁ hs₂ s))
 
 /-- **[GE.E25] Colour factor** of an index assignment (colour part only): the colour matrices of
-the vertices from `lineRule` (row = outgoing quark), and `δ`s along quark, gluon and eikonal lines.
+the vertices from `lineRule` (row = outgoing quark), and `δ`s along quark, gluon, ghost and eikonal lines.
 PDF graphs (Q7, as in [GE.E9]): an operator vertex gives the `δ` between its parton and its Wilson
 line, an eikonal vertex `Tᵃ` from the `∞` side (row) to the operator side (column). -/
 noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
@@ -2885,13 +2885,12 @@ noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
     | .quark _ | .antiquark _ =>
       if col3 (Γ.g.field h) (σ h).2 = col3 (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
       else 0
-    | .gluon =>
+    | .gluon | .ghost | .antighost =>
       if adjOf (Γ.g.field h) (σ h).2 = adjOf (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
       else 0
     | .eikonal =>
       if col3 (Γ.g.field h) (σ h).2 = col3 (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
       else 0
-    | _ => 1
 
 /-- **[GE.E25a]** Index assignments that carry spin labels only on the target's half-edges (the
 chain's Dirac indices are contracted by the matrix product of [GE.E24e]). -/
