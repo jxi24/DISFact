@@ -31,14 +31,16 @@ namespace DISFact
 open MeasureTheory
 
 /-- **[GE.E33t] Integrand of the tree-level antiquark density** of flavor `f` at leg momentum `k`:
-`Σ_c tr[(γ⁺/2) Φ̄_{·c,·c}(k)]` with `Φ̄` the antiquark-pair amplitude
-`T.amp [(.antiquark f, true), (.quark f, false)] (k, k)` (orientation Q-G8, decision of the
-project lead, 2026-12-04: row = Dirac index of the antiquark leaving `T` on the left). This is the
+`Σ_c tr[(γ⁺/2) Φ̄_{·c,·c}ᵀ(k)] = Σ_{c,i,j} (γ⁺/2)_{ij} Φ̄_{ic,jc}(k)` with `Φ̄` the antiquark-pair
+amplitude `T.amp [(.antiquark f, true), (.quark f, false)] (k, k)` (orientation Q-G8, decision of
+the project lead, 2026-12-04: row = Dirac index of the antiquark leaving `T` on the left, so
+`Φ̄_{ab} ∝ (v v̄)_{ba}` and the transpose gives `tr[(γ⁺/2) v v̄]`; index order decided by the lead
+within Q-G8, 2026-12-07, B31 option (a)). This is the
 integrand of Collins (6.33), `f_q̄(ξ) = ∫ dw⁻/(2π) e^{−iξP⁺w⁻} Tr[(γ⁺/2) ⟨P| ψ(w) ψ̄(0) |P⟩]`,
 in momentum space ([G.29]); the antiquark analogue of [H3.d4]. -/
 noncomputable def TargetSubgraph.treeAntiquarkDensity {nf : ℕ} (T : TargetSubgraph nf)
     (f : Fin nf) (k : LC) : ℂ :=
-  ∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) j i *
+  ∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) i j *
     T.amp [(.antiquark f, true), (.quark f, false)] ![k, k]
       (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim))
 
@@ -711,8 +713,7 @@ theorem termEvalDAt_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ :
 
 /-- **[GE.E33x.h8] The [G.36] value of the antiquark tree graph in correlator form**, for the
 density `ρ = Σ_{c,i,j} (γ⁺/2)_{ij} Φ̄_{ic,jc}` that [GE.E26a] produces (Q-G8: `Φ̄_{ab} ∝ (v v̄)_{ba}`):
-`1/(3!·6!)` times [GE.E33u] of `ρ`. [GE.E33x] follows once [GE.E33t] is this `ρ` (B31, E33x
-transpose). -/
+`1/(3!·6!)` times [GE.E33u] of `ρ`; [GE.E33t] is this `ρ`, so it gives [GE.E33x]. -/
 theorem pdfGraphValue_pdfTree_antiquark_of (th : QCDTheory)
     (D : DimReg) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f : Fin th.nf) (ξ μ : ℝ)
     (ε : ℂ) (ρ : LC → ℂ)
@@ -738,24 +739,99 @@ theorem pdfGraphValue_pdfTree_antiquark_of (th : QCDTheory)
 
 /-- **[GE.E33x] The [G.36] value of the antiquark tree graph in correlator form:**
 `pdfTree (.antiquark f)` has value `1/(3!·6!)` times Collins (6.33) at lowest order [GE.E33u].
-TODO. False as stated while [GE.E33t] has `(γ⁺/2)_{ji}` (B31, fourth run: transpose); with option
-(a) it is [GE.E33x.h8]. -/
+Proved from [GE.E33x.h8] ([GE.E33t] in the index order of B31 option (a)). -/
 theorem pdfGraphValue_pdfTree_antiquark (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (ξ μ : ℝ) (ε : ℂ) :
     pdfGraphValue th D ct T (.antiquark f) (pdfTree (.antiquark f)) ξ μ ε =
       1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
         collinsTreePdf T (T.treeAntiquarkDensity f) ξ := by
-  obtain ⟨R, hc, hq, hv⟩ :=
-    pdfGraphValue_pdfTree_reduce th D ct T (.antiquark f) (by simp) ξ μ ε
-  rw [hv, pinPlus_pdfTree _ _ ξ rfl R hc hq]
-  sorry
+  exact pdfGraphValue_pdfTree_antiquark_of th D ct T f ξ μ ε (T.treeAntiquarkDensity f)
+    (fun _ => rfl)
+
+/-- **[GE.E33aa.h1]** A vertex of the tree graph is determined by its kind and its side. -/
+theorem pdfTree_vertex_inj (b : Parton nf) (u w : Fin 3)
+    (hk : (pdfTree b).g.kind u = (pdfTree b).g.kind w)
+    (hs : (pdfTree b).side u = (pdfTree b).side w) : u = w := by
+  fin_cases u <;> fin_cases w <;> simp_all
+
+/-- **[GE.E33aa.h2]** A half-edge of the tree graph is determined by its vertex and the vertex
+of its partner. -/
+theorem pdfTree_halfEdge_inj (b : Parton nf) (x y : Fin 6)
+    (hv : (pdfTree b).g.vtx x = (pdfTree b).g.vtx y)
+    (hp : (pdfTree b).g.vtx ((pdfTree b).g.pair x) = (pdfTree b).g.vtx ((pdfTree b).g.pair y)) :
+    x = y := by
+  revert hv hp
+  fin_cases x <;> fin_cases y <;> simp (config := {decide := true})
+
+/-- **[GE.E33aa.h3] The tree graph has no automorphism:** relabelling [GE.E33y] is injective in
+the pair of permutations. -/
+theorem relabel_pdfTree_injective (b : Parton nf) :
+    Function.Injective fun σ : Equiv.Perm (Fin 3) × Equiv.Perm (Fin 6) =>
+      (pdfTree b).relabel σ.1 σ.2 := by
+  rintro ⟨σV, σH⟩ ⟨τV, τH⟩ h
+  simp only [CutGraph.relabel, CutGraph.mk.injEq, FGraph.mk.injEq, heq_eq_eq, true_and] at h
+  obtain ⟨⟨hvtx, hkind, hpair, -⟩, hside⟩ := h
+  have hVs : σV.symm = τV.symm := Equiv.ext fun v =>
+    pdfTree_vertex_inj b _ _ (congrFun hkind v) (congrFun hside v)
+  have hV : σV = τV := by simpa using congrArg Equiv.symm hVs
+  subst hV
+  have hHs : σH.symm = τH.symm := by
+    refine Equiv.ext fun h => pdfTree_halfEdge_inj b _ _ (σV.injective (congrFun hvtx h)) ?_
+    have e2 : σH.symm (τH ((pdfTree b).g.pair (τH.symm h))) =
+        (pdfTree b).g.pair (σH.symm h) := by
+      rw [Equiv.symm_apply_eq]; exact (congrFun hpair h).symm
+    have e1 := congrFun hvtx (τH ((pdfTree b).g.pair (τH.symm h)))
+    simp only [Equiv.symm_apply_apply, e2] at e1
+    exact σV.injective e1
+  have hH : σH = τH := by simpa using congrArg Equiv.symm hHs
+  rw [hH]
 
 /-- **[GE.E33aa] The tree graph has `3!·6!` distinct labellings** (it has no automorphism: the
 target is the only target vertex, the two operator vertices sit on opposite sides, and the
-half-edges at each vertex differ in species or in the vertex they join). TODO. -/
+half-edges are told apart by their vertex and their partner's vertex, [GE.E33aa.h3]). -/
 theorem card_pdfTreeLabellings (b : Parton nf) :
     (pdfTreeLabellings b).card = Nat.factorial 3 * Nat.factorial 6 := by
-  sorry
+  classical
+  rw [pdfTreeLabellings, Finset.card_image_of_injective _ (relabel_pdfTree_injective b)]
+  simp [Fintype.card_perm]
+
+/-- **[GE.E33ac.h1] An order-0 PDF graph has three vertices:** the target and the two operator
+vertices (every other vertex kind carries a power of `g_s`, as in [G.24]). First step of the
+classification of `pdfGraphs b 0` (B31, fifth run). -/
+theorem nV_of_mem_pdfGraphs_zero {Γ : CutGraph nf} {b : Parton nf}
+    (hΓ : Γ ∈ pdfGraphs nf b 0) : Γ.g.nV = 3 := by
+  classical
+  obtain ⟨hP, hk⟩ := (Set.Finite.mem_toFinset _).mp hΓ
+  obtain ⟨v, w, hvw, hv, hw, -, -, huniq⟩ := hP.ops
+  obtain ⟨t, ht⟩ := Finset.card_eq_one.mp hP.one_target
+  have htk : Γ.g.kind t = .target := by
+    have : t ∈ Γ.verticesOfKind .target := by rw [ht]; exact Finset.mem_singleton_self t
+    simpa [CutGraph.verticesOfKind] using this
+  apply le_antisymm
+  · have h1 := Γ.g.nV_le_card_zero_add_gPower
+    rw [hk, add_zero] at h1
+    refine h1.trans ?_
+    calc (Finset.univ.filter fun u => (Γ.g.kind u).gPower = 0).card
+        ≤ (Γ.verticesOfKind .target ∪ {v, w}).card := by
+          apply Finset.card_le_card
+          intro u hu
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu
+          simp only [Finset.mem_union, CutGraph.verticesOfKind, Finset.mem_filter,
+            Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
+          have hct := hP.wf.ct_pos u
+          have hcur := hP.no_current u
+          cases hk : Γ.g.kind u <;> simp_all [VertexKind.gPower, VertexKind.ctOrder]
+      _ ≤ (Γ.verticesOfKind .target).card + ({v, w} : Finset _).card :=
+          Finset.card_union_le _ _
+      _ ≤ 1 + 2 := by rw [hP.one_target]; gcongr; exact Finset.card_le_two
+      _ = 3 := rfl
+  · have htv : t ≠ v := fun h => by rw [h, hv] at htk; cases htk
+    have htw : t ≠ w := fun h => by rw [h, hw] at htk; cases htk
+    calc 3 = ({t, v, w} : Finset (Fin Γ.g.nV)).card := by
+          rw [Finset.card_insert_of_notMem (by simp [htv, htw]),
+            Finset.card_pair hvw]
+      _ ≤ Finset.univ.card := Finset.card_le_univ _
+      _ = Γ.g.nV := by simp
 
 /-- **[GE.E33ab] The labellings of the tree graph are order-0 PDF graphs with the tree graph's
 value** (for a quark or an antiquark): the [G.36] value is invariant under relabelling. TODO. -/
