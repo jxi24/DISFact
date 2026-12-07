@@ -20,7 +20,7 @@ Axiom-clean (only `propext`, `Classical.choice`, `Quot.sound`; `#print axioms` o
 abstract P3 **[P3.A]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
 **[H2.v11]**, **[H2.v14]** `MSbarScheme.oneLoop_valid`; the Laurent expansion of `Γ` at `0`
 **[R.18]**; H3 non-vacuity **[H3.1]** and the quark-only witness **[H3.1.e]**, **[H3.1.f]**.
-Open questions: `NOTES/questions.md`. Blockers: `NOTES/blockers.md`.
+Open questions: `NOTES/questions/INDEX.md`. Blockers: `NOTES/blockers/INDEX.md`.
 
 Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms.lean` (fails on
 `sorryAx` until the last `sorry` is gone).

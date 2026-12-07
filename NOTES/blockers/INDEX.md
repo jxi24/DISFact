@@ -1,0 +1,37 @@
+# Blockers: index
+
+Statements that look false, unprovable or vacuous as currently written, with the reason.
+Each must be resolved (by the project lead, or by an approved redesign) before its proof is attempted.
+
+One file per blocker (`NOTES/blockers/B<n>.md`, verbatim). Read the index, then only the file you need.
+Statement that looks false, unprovable or vacuous: add a new `B<n>.md` (next free number), one line here.
+Status: open | decided-work-open (lead decided, implementation open) | revisit | parked | resolved (done; archived stubs
+point to `NOTES/archive/blockers-decided.md`).
+
+ID | status | summary | file
+B1 | decided-work-open | H5 `integrable` unsatisfiable at d = 4; one-loop milestone P5.1 chosen | NOTES/blockers/B1.md
+B2 | resolved | main theorem at mu <= 0 (Q16: 0 < mur, 0 < muf added) | NOTES/blockers/B2.md
+B3 | decided-work-open | `radialDimReg` not linear for r >= 1; good-class route (PR #28) | NOTES/blockers/B3.md
+B4 | open | main theorem's meaning waits on the TODO-defs (list) | NOTES/blockers/B4.md
+B5 | decided-work-open | graph-level Ward identity incomplete in QCD (Collins 11.3.2); not needed at one loop | NOTES/blockers/B5.md
+B6 | open | all-order theorems P5.F / P5 unprovable: H4/H5 only for k <= 2 | NOTES/blockers/B6.md
+B7 | resolved | region posets at one loop are not chains | NOTES/blockers/B7.md
+B8 | resolved | `DiracTraceRules` too weak for d-dim numerator algebra | NOTES/blockers/B8.md
+B9 | resolved | H2 forces all counterterms / Z^(j>=1) to vanish | NOTES/blockers/B9.md
+B10 | resolved | H3 decay too weak, tree-level PDFs can diverge | NOTES/blockers/B10.md
+B11 | decided-work-open | H1 does not determine graph values; option (a), no Wick rotation | NOTES/blockers/B11.md
+B12 | decided-work-open | R.15 `F_eq_remainder_add_regionTerms` false as stated; restated; constants open | NOTES/blockers/B12.md
+B13 | decided-work-open | junk value of `accuracyWeight` at lambda* = 0; nullness lemma, H5 unchanged | NOTES/blockers/B13.md
+B14 | resolved | `DiracTraceRules` has a model only at d = 4 | NOTES/blockers/B14.md
+B15 | revisit | O1: non-pinch zeros of light-front real-target integrand; contour deformation (b') | NOTES/blockers/B15.md
+B16 | decided-work-open | no EM-current counterterm; F1 decided, Ward/finiteness remainder open | NOTES/blockers/B16.md
+B17 | parked | i0 limit of E1 products with mixed-sign real parts; phase T | NOTES/blockers/B17.md
+B19 | revisit | real target: final-state singularities in target-leg integral; option (A), revisit (B) | NOTES/blockers/B19.md
+B20 | decided-work-open | Q3/Q8 double-count S_eps; option (a), g0 = mu^eps Z_g g | NOTES/blockers/B20.md
+B21 | decided-work-open | exact K+ = 0: transverse vertex asymptote misses a zero mode; option (b)/(A) | NOTES/blockers/B21.md
+B22 | resolved | `pdfOp` fermion flow wrong on one side of the cut; option (a) done on #24 | NOTES/blockers/B22.md
+B23 | resolved | K-gluon numerator sign wrong in evaluator; fix (+ sign) merged in #24 | NOTES/blockers/B23.md
+B24 | decided-work-open | T_H hard kinematics: cut final quark off shell; option (a) | NOTES/blockers/B24.md
+B26 | resolved | main theorems false for i = F2 (missing x); option (b) done | NOTES/blockers/B26.md
+B27 | decided-work-open | vertex agreement lemma vacuous on main; option (a): state it against the B24 on-shell hard part (#12) | NOTES/blockers/B27.md
+B28 | resolved | P0.G4 / P0.G4a massless analytic core closed (issue #46) | NOTES/blockers/B28.md
