@@ -209,4 +209,102 @@ theorem hardLoopIntegrand_merge (a : ℂ) (p : Fin (n + 2) → EuclideanSpace �
   change linProd e v * ((ρ : ℂ) ^ a * ∏ l, F l) = linProd e v * ((ρ : ℂ) ^ a * ∏ l, F' l)
   rw [hprod]
 
+/-- **[P0.G4.h95] The IR piece around a massless line `i`** (any index), as a continuation of a
+piece of the hard-loop integrand. -/
+theorem ir_ball_continues (hr : 1 ≤ r) (a : ℕ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    {μ : Fin (n + 1) → ℂ} {i : Fin (n + 1)} (hi : μ i = 0) {δ : ℝ} (hδ : 0 < δ) {ω : ℂ}
+    (hωr : ω.re = 1) {m : ℝ} (hm : 0 < m)
+    (hiso : ∀ v, ‖v + p i‖ ≤ 2 * δ → ∀ j, j ≠ i →
+      massAt p μ v j ∈ lowerSlit ∧ m ≤ (ω * massAt p μ v j).re)
+    {b : Fin (n + 1) → ℂ} (hb : ∀ l, 0 < (b l).re) (e : Fin K → EuclideanSpace ℝ (Fin r)) :
+    ∃ σ : ℝ, ∃ G : ℂ → ℂ, ContinuesPiece r (hardLoopIntegrand (a : ℂ) p μ b e)
+      (Metric.ball (-p i) δ) (rightHalf σ) G := by
+  set τ := Equiv.swap 0 i
+  have hτ0 : τ 0 = i := Equiv.swap_apply_left 0 i
+  have hτj : ∀ j, j ≠ 0 → τ j ≠ i := fun j hj h => hj (by
+    rw [Equiv.swap_apply_eq_iff, Equiv.swap_apply_right] at h; exact h)
+  have hb' : ∀ l, 0 < ((b ∘ τ) l).re := fun l => hb (τ l)
+  obtain ⟨σ, G, hG, hGe⟩ := ir_ball_piece hr a (p ∘ τ) (μ := μ ∘ τ)
+    (by simp only [Function.comp_apply, hτ0, hi]) hδ hωr hm
+    (fun v hv j hj => hiso v (by simpa [hτ0] using hv) (τ j) (hτj j hj)) hb' e
+  have hslit : ∀ᵐ v ∂(volume.restrict (Metric.ball (-(p ∘ τ) 0) δ)),
+      ∀ l, massAt (p ∘ τ) (μ ∘ τ) v l ∈ lowerSlit := by
+    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet,
+      ae_restrict_of_ae (ae_ne_point hr (-p i))] with v hv hvc l
+    have hv' : ‖v + p i‖ ≤ 2 * δ := by
+      simp only [Function.comp_apply, hτ0, Metric.mem_ball, dist_eq_norm, sub_neg_eq_add] at hv
+      linarith
+    by_cases hl : τ l = i
+    · show massAt p μ v (τ l) ∈ lowerSlit
+      rw [hl]
+      simp only [massAt, hi, add_zero]
+      refine Or.inr ⟨ofReal_im _, by
+        rw [ofReal_re]
+        exact pow_pos (norm_pos_iff.mpr fun h => hvc (eq_neg_of_add_eq_zero_left h)) 2⟩
+    · exact (hiso v hv' (τ l) hl).1
+  have h := continuesPiece_hardLoop (a : ℂ) (p ∘ τ) (μ ∘ τ) hb' e hslit hG
+    (U := rightHalf σ) (eventually_codiscreteWithin_of_forall fun s hs => hGe s hs)
+  rw [hardLoopIntegrand_perm] at h
+  simp only [Function.comp_apply, hτ0] at h
+  exact ⟨σ, _, h⟩
+
+/-- **[P0.G4.h96] Additivity over finitely many disjoint pieces** continued from right
+half-planes. -/
+theorem continuesPiece_biUnion {f : DRIntegrand r} {ι : Type*} [DecidableEq ι] (Z : Finset ι)
+    (B : ι → Set (EuclideanSpace ℝ (Fin r))) (hB : ∀ i, MeasurableSet (B i))
+    (hpieces : ∀ i ∈ Z, ∃ σ : ℝ, ∃ G : ℂ → ℂ, ContinuesPiece r f (B i) (rightHalf σ) G)
+    (hdisj : ∀ i ∈ Z, ∀ j ∈ Z, i ≠ j → Disjoint (B i) (B j)) :
+    ∃ σ : ℝ, ∃ G : ℂ → ℂ, ContinuesPiece r f (⋃ i ∈ Z, B i) (rightHalf σ) G := by
+  induction Z using Finset.induction_on with
+  | empty =>
+    refine ⟨0, 0, fun s _ => analyticAt_const.meromorphicAt, Eventually.of_forall fun s => ?_⟩
+    simp [pieceIntegral]
+  | insert i T hiT ih =>
+    obtain ⟨σ₁, G₁, h₁⟩ := hpieces i (Finset.mem_insert_self i T)
+    obtain ⟨σ₂, G₂, h₂⟩ := ih (fun j hj => hpieces j (Finset.mem_insert_of_mem hj))
+      (fun j hj l hl => hdisj j (Finset.mem_insert_of_mem hj) l (Finset.mem_insert_of_mem hl))
+    have hd : Disjoint (B i) (⋃ j ∈ T, B j) := Set.disjoint_iUnion₂_right.mpr fun j hj =>
+      hdisj i (Finset.mem_insert_self i T) j (Finset.mem_insert_of_mem hj)
+        (fun h => hiT (h ▸ hj))
+    refine ⟨max σ₁ σ₂, G₁ + G₂, ?_⟩
+    rw [Finset.set_biUnion_insert]
+    exact (h₁.mono (rightHalf_mono (le_max_left _ _))).union
+      (h₂.mono (rightHalf_mono (le_max_right _ _))) hd (Finset.measurableSet_biUnion T fun j _ => hB j)
+
+/-- **[P0.G4.h97] Benign pieces:** a bounded measurable piece on which all masses are in
+`lowerSlit` and in a rotated half-plane is continued (from any `U`) by an entire function times the
+prefactor. -/
+theorem benign_piece {A : Set (EuclideanSpace ℝ (Fin r))} (hA : MeasurableSet A) {R : ℝ}
+    (hAR : A ⊆ Metric.closedBall 0 R) (a : ℂ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    (μ : Fin (n + 1) → ℂ) {ω : ℂ} (hωr : ω.re = 1) {m : ℝ} (hm : 0 < m)
+    (hlow : ∀ v ∈ A, ∀ i, m ≤ (ω * massAt p μ v i).re)
+    (hslit : ∀ v ∈ A, ∀ i, massAt p μ v i ∈ lowerSlit) {b : Fin (n + 1) → ℂ}
+    (hb : ∀ i, 0 < (b i).re) (e : Fin K → EuclideanSpace ℝ (Fin r)) (U : Set ℂ) :
+    ∃ G : ℂ → ℂ, ContinuesPiece r (hardLoopIntegrand a p μ b e) A U G := by
+  obtain ⟨hint, hdiff⟩ := hardLoop_benign hA hAR p μ hωr hm hlow hslit (q := linProd e)
+    (continuous_dirProd e Finset.univ) a hb
+  exact ⟨_, continuesPiece_hardLoop a p μ hb e
+    ((ae_restrict_mem hA).mono fun v hv => hslit v hv)
+    (fun s _ => (hdiff.analyticAt s).meromorphicAt)
+    (eventually_codiscreteWithin_of_forall fun s _ => ⟨hint s, rfl⟩)⟩
+
+/-- **[P0.G4.h98]** Distinct massless points are uniformly separated. -/
+theorem exists_sep (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    (hdist : ∀ i j, i ≠ j → μ i = 0 → μ j = 0 → p i ≠ p j) :
+    ∃ D : ℝ, 0 < D ∧ ∀ i j, i ≠ j → μ i = 0 → μ j = 0 → D ≤ ‖p i - p j‖ := by
+  classical
+  set S := (Finset.univ ×ˢ Finset.univ).filter
+    (fun x : Fin (n + 1) × Fin (n + 1) => x.1 ≠ x.2 ∧ μ x.1 = 0 ∧ μ x.2 = 0)
+  have hmem : ∀ i j, i ≠ j → μ i = 0 → μ j = 0 → (i, j) ∈ S := fun i j h hi hj => by
+    simp [S, h, hi, hj]
+  rcases S.eq_empty_or_nonempty with h | h
+  · refine ⟨1, one_pos, fun i j hij hi hj => ?_⟩
+    have := hmem i j hij hi hj
+    rw [h] at this
+    simp at this
+  · refine ⟨S.inf' h fun x => ‖p x.1 - p x.2‖, (Finset.lt_inf'_iff h).mpr fun x hx => ?_,
+      fun i j hij hi hj => Finset.inf'_le _ (hmem i j hij hi hj)⟩
+    simp only [S, Finset.mem_filter] at hx
+    exact norm_pos_iff.mpr (sub_ne_zero.mpr (hdist _ _ hx.2.1 hx.2.2.1 hx.2.2.2))
+
 end DISFact.DR
