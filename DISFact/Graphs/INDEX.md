@@ -746,15 +746,30 @@ GE.E33w.h11 | DISFact.GE.hardDirs_pdfTree | TreePdfCollins.lean:178 | The tree g
 GE.E33w.h12 | DISFact.GE.hardShape_pdfTree | TreePdfCollins.lean:193 | The tree graph has the tree shape [GE.E27g]
 GE.E33w.h13 | DISFact.GE.pdfGraphValue_pdfTree_reduce | TreePdfCollins.lean:214 | The value of the tree graph as a `.tree` integral (B31 resume steps (1)–(3))
 GE.E33w.h14 | DISFact.GE.pinPlus_pdfTree | TreePdfCollins.lean:237 | The loop of the tree graph is pinned at `ℓ⁺ = ξP⁺` [GE.E31] (eikonal cut coor...
-GE.E33w | DISFact.GE.pdfGraphValue_pdfTree_quark | TreePdfCollins.lean:250 | The [G.36] value of the quark tree graph in correlator form
-GE.E33x | DISFact.GE.pdfGraphValue_pdfTree_antiquark | TreePdfCollins.lean:262 | The [G.36] value of the antiquark tree graph in correlator form
-GE.E33ag | DISFact.GE.gamma_cvec_n_eq_gammaPlus | TreePdfCollins.lean:276 | The evaluator's `n̸` is [H3.d5]'s `γ⁺`
-GE.E33aa | DISFact.GE.card_pdfTreeLabellings | TreePdfCollins.lean:284 | The tree graph has `3!·6!` distinct labellings (it has no automorphism
-GE.E33ab | DISFact.GE.pdfTreeLabellings_value | TreePdfCollins.lean:290 | The labellings of the tree graph are order-0 PDF graphs with the tree graph's...
-GE.E33ac | DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings | TreePdfCollins.lean:302 | The other order-0 PDF graphs have value `0` (for a quark or an antiquark)
-GE.E33af | DISFact.GE.treePdfD_eq_pdfTree | TreePdfCollins.lean:311 | The order-0 PDF is `3!·6!` times the value of the tree graph (for a quark or...
-GE.E33ad | DISFact.GE.treePdfD_quark_eq_collins | TreePdfCollins.lean:329 | The order-0 quark PDF is Collins's definition (6.31) at lowest order (B30 Q2,...
-GE.E33ae | DISFact.GE.treePdfD_antiquark_eq_collins | TreePdfCollins.lean:337 | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order (B30...
+GE.E33w.h15 | DISFact.GE.uniqueLoops_pdfTree | TreePdfCollins.lean:245 | The single loop of the tree graph
+GE.E33w.h16 | DISFact.GE.cutReps_pdfTree | TreePdfCollins.lean:248 | The tree graph has no cut line [GE.E14f] besides the cut Wilson line
+GE.E33w.h17 | DISFact.GE.cutLoop_pdfTree | TreePdfCollins.lean:251 | No loop of the tree graph is a solve loop [GE.E8]
+GE.E33w.h18 | DISFact.GE.cutJac_pdfTree | TreePdfCollins.lean:255 | The cut Jacobian [GE.E14a] of the tree graph is `1`
+GE.E33w.h19 | DISFact.GE.uniqueFreeLoop_pdfTree | TreePdfCollins.lean:260 | The single free loop [GE.E14b] of a term of the tree graph
+GE.E33w.h19' | DISFact.GE.hardMap_pdfTree | TreePdfCollins.lean:265 | The momenta of the base term of the tree graph [GE.E14m]
+GE.E33w.h20 | DISFact.GE.lineMomentum_pdfTree | TreePdfCollins.lean:276 | Line momenta of the tree graph
+GE.E33ag | DISFact.GE.gamma_cvec_n_eq_gammaPlus | TreePdfCollins.lean:288 | The evaluator's `n̸` is [H3.d5]'s `γ⁺`
+GE.E33w.h21 | DISFact.GE.targetFactor_pdfTree_quark | TreePdfCollins.lean:295 | The target factor [GE.E11] of the quark tree graph
+GE.E33w.h22 | DISFact.GE.treeIdx | TreePdfCollins.lean:317 | Label of a half-edge from a spin and a fundamental colour (used to build the...
+GE.E33w.h23 | DISFact.GE.colorFactorD_pdfTree_quark | TreePdfCollins.lean:327 | The colour factor [GE.E25] of the quark tree graph
+GE.E33w.h24 | DISFact.GE.sum_pdfTree_quark | TreePdfCollins.lean:347 | The sum over index assignments [GE.E26a] of the quark tree graph is the densi...
+GE.E33w.h26 | DISFact.GE.preIntegrandD_pdfTree_quark | TreePdfCollins.lean:427 | The pre-integrand [GE.E26] of the quark tree graph
+GE.E33w.h25 | DISFact.GE.integral_fun_unique_pdfTree | TreePdfCollins.lean:452 | Integral over functions on a one-point type
+GE.E33w.h27 | DISFact.GE.termEvalDAt_pdfTree_quark | TreePdfCollins.lean:460 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the quar...
+GE.E33w.h28 | DISFact.GE.integral_pin_pdfTree | TreePdfCollins.lean:480 | Integral against the pinned measure [GE.E31a] on a one-point type
+GE.E33w | DISFact.GE.pdfGraphValue_pdfTree_quark | TreePdfCollins.lean:492 | The [G.36] value of the quark tree graph in correlator form
+GE.E33x | DISFact.GE.pdfGraphValue_pdfTree_antiquark | TreePdfCollins.lean:504 | The [G.36] value of the antiquark tree graph in correlator form
+GE.E33aa | DISFact.GE.card_pdfTreeLabellings | TreePdfCollins.lean:517 | The tree graph has `3!·6!` distinct labellings (it has no automorphism
+GE.E33ab | DISFact.GE.pdfTreeLabellings_value | TreePdfCollins.lean:523 | The labellings of the tree graph are order-0 PDF graphs with the tree graph's...
+GE.E33ac | DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings | TreePdfCollins.lean:535 | The other order-0 PDF graphs have value `0` (for a quark or an antiquark)
+GE.E33af | DISFact.GE.treePdfD_eq_pdfTree | TreePdfCollins.lean:544 | The order-0 PDF is `3!·6!` times the value of the tree graph (for a quark or...
+GE.E33ad | DISFact.GE.treePdfD_quark_eq_collins | TreePdfCollins.lean:562 | The order-0 quark PDF is Collins's definition (6.31) at lowest order (B30 Q2,...
+GE.E33ae | DISFact.GE.treePdfD_antiquark_eq_collins | TreePdfCollins.lean:570 | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order (B30...
 N.U1 | DISFact.Chain.Atom | Uncross.lean:38 | Atom of a flat fermion line
 N.U1 | DISFact.Chain.FTerm | Uncross.lean:45 | A term of a flat line
 N.U1 | DISFact.Chain.Atom.vecOf | Uncross.lean:52 | The vector of an atom, for given label vectors `x` and loop momentum `l`
