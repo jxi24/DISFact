@@ -350,4 +350,72 @@ theorem continuousOn_irRay (hr : 1 ≤ r) {p : Fin (n + 1) → EuclideanSpace �
   · have hd := hasDerivAt_irRay hS hr q k a hb s hω h0 (ht.2.trans_lt hδδ')
     exact hd.continuousAt.continuousWithinAt
 
+/-- **[P0.G4.h71] The IR recurrence.** If the IR setting holds up to `δ' > δ` and
+`Re s > −irDeg`:
+`(s + a + k − 2b₀) Λ_{q,k,a,b}(s) = δ^r ∫_S term(δω) dσ + z Σ_{j≠0} Λ_{q,k,a+2,b+eⱼ}(s)
+  − 2c Σ_{j≠0} (Λ_{q,k+2,a,b+eⱼ}(s) + Λ_{q⟨·,pⱼ⟩,k+1,a,b+eⱼ}(s))`. -/
+theorem irFam_recurrence (hr : 1 ≤ r) {p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)}
+    {μ : Fin (n + 1) → ℂ} {δ δ' : ℝ} {ω' : ℂ} {m : ℝ} (hS : IRSetting p μ δ' ω' m)
+    (hδ : 0 < δ) (hδδ' : δ < δ') {q : EuclideanSpace ℝ (Fin r) → ℂ} (hq : Continuous q)
+    (k a : ℕ) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) {s : ℂ}
+    (hs : -irDeg k a b < s.re) :
+    (s + a + k - 2 * b 0) * irFam r p μ δ q k a b s =
+      (δ : ℂ) ^ r * ∫ ω, radTerm r p μ q k a b s (δ • (ω : EuclideanSpace ℝ (Fin r)))
+          ∂(sphereMeas r) +
+        (s - r + a) * ∑ j : Fin n, irFam r p μ δ q k (a + 2) (b + Pi.single j.succ 1) s -
+        2 * ((s - r + a) / 2 - ∑ i, b i) * ∑ j : Fin n,
+          (irFam r p μ δ q (k + 2) a (b + Pi.single j.succ 1) s +
+            irFam r p μ δ (fun u => q u * (inner ℝ u (p j.succ) : ℂ)) (k + 1) a
+              (b + Pi.single j.succ 1) s) := by
+  have hS0 := hS.mono hδ hδδ'.le
+  have hqj : ∀ j : Fin n, Continuous fun u : EuclideanSpace ℝ (Fin r) =>
+      q u * (inner ℝ u (p j.succ) : ℂ) :=
+    fun j => hq.mul (continuous_ofReal.comp (continuous_id.inner continuous_const))
+  have hI0 := (irFam_holo hr hS0 hq k a hb hs).1
+  have hI1 : ∀ j : Fin n, IntegrableOn (radTerm r p μ q k (a + 2) (b + Pi.single j.succ 1) s)
+      (Metric.ball 0 δ) := fun j =>
+    (irFam_holo hr hS0 hq k (a + 2) (re_add_single_pos hb _)
+      (by rw [(irDeg_add_single k a b j).1]; linarith)).1
+  have hI2 : ∀ j : Fin n, IntegrableOn (radTerm r p μ q (k + 2) a (b + Pi.single j.succ 1) s)
+      (Metric.ball 0 δ) := fun j =>
+    (irFam_holo hr hS0 hq (k + 2) a (re_add_single_pos hb _)
+      (by rw [(irDeg_add_single k a b j).2.1]; linarith)).1
+  have hI3 : ∀ j : Fin n, IntegrableOn (radTerm r p μ (fun u => q u * (inner ℝ u (p j.succ) : ℂ))
+      (k + 1) a (b + Pi.single j.succ 1) s) (Metric.ball 0 δ) := fun j =>
+    (irFam_holo hr hS0 (hqj j) (k + 1) a (re_add_single_pos hb _)
+      (by rw [(irDeg_add_single k a b j).2.2]; linarith)).1
+  have hIj : ∀ j : Fin n, IntegrableOn (fun v => radTerm r p μ q (k + 2) a
+      (b + Pi.single j.succ 1) s v + radTerm r p μ (fun u => q u * (inner ℝ u (p j.succ) : ℂ))
+        (k + 1) a (b + Pi.single j.succ 1) s v) (Metric.ball 0 δ) :=
+    fun j => (hI2 j).add (hI3 j)
+  have hH : IntegrableOn (irEuler r p μ q k a b s) (Metric.ball 0 δ) := by
+    unfold irEuler
+    exact ((hI0.const_mul _).sub ((integrable_finsetSum _ fun j _ => hI1 j).const_mul _)).add
+      ((integrable_finsetSum _ fun j _ => hIj j).const_mul _)
+  have hEuler := integral_ball_euler hr hδ (Fn := radTerm r p μ q k a b s)
+    (H := irEuler r p μ q k a b s) hH
+    (fun ω t ht => hasDerivAt_irRay hS hr q k a hb s (by simp) ht.1 (ht.2.trans hδδ'))
+    (fun ω => continuousOn_irRay hr hS hδ hδδ' hq k a hb hs (by simp))
+  have hsplit : ∫ v in Metric.ball 0 δ, irEuler r p μ q k a b s v =
+      (s + a + k - 2 * b 0) * irFam r p μ δ q k a b s -
+        (s - r + a) * ∑ j : Fin n, irFam r p μ δ q k (a + 2) (b + Pi.single j.succ 1) s +
+        2 * ((s - r + a) / 2 - ∑ i, b i) * ∑ j : Fin n,
+          (irFam r p μ δ q (k + 2) a (b + Pi.single j.succ 1) s +
+            irFam r p μ δ (fun u => q u * (inner ℝ u (p j.succ) : ℂ)) (k + 1) a
+              (b + Pi.single j.succ 1) s) := by
+    unfold irEuler irFam
+    have hA : IntegrableOn (fun v => (s + a + k - 2 * b 0) * radTerm r p μ q k a b s v -
+        (s - r + a) * ∑ j : Fin n, radTerm r p μ q k (a + 2) (b + Pi.single j.succ 1) s v)
+        (Metric.ball 0 δ) :=
+      (hI0.const_mul _).sub ((integrable_finsetSum _ fun j _ => hI1 j).const_mul _)
+    rw [integral_add hA ((integrable_finsetSum _ fun j _ => hIj j).const_mul _),
+      integral_sub (hI0.const_mul _) ((integrable_finsetSum _ fun j _ => hI1 j).const_mul _),
+      integral_const_mul, integral_const_mul, integral_const_mul,
+      integral_finsetSum _ fun j _ => hI1 j, integral_finsetSum _ fun j _ => hIj j]
+    congr 2
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [integral_add (hI2 j) (hI3 j)]
+  rw [hsplit] at hEuler
+  linear_combination hEuler
+
 end DISFact.DR
