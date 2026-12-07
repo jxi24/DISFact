@@ -6,10 +6,18 @@ ID | name | file:line | summary
 H2.d1 | DISFact.MSbarScheme | Hypotheses.lean:22 | MS-bar renormalization data for QCD and for the PDF operator
 H2.d2 | DISFact.MSbarScheme.disSum | Hypotheses.lean:35 | Sum of the regulated values of all DIS cut graphs with `gPower = k` (with cou...
 H2.d3 | DISFact.MSbarScheme.pdfBare | Hypotheses.lean:42 | Bare PDF at `g_s` power `k`
-H2.d5 | DISFact.MSbarScheme.couplingPow | Hypotheses.lean:56 | [TODO-def] Re-expansion of the coupling (decision Q16/(A))
-H2.d4 | DISFact.MSbarScheme.pdfRenEps | Hypotheses.lean:64 | Renormalized PDF at `ε ≠ 0` at factorization scale `μf`, as the coefficient o...
-H2 | DISFact.MSbarScheme.Valid | Hypotheses.lean:80 | MS-bar renormalization is valid
-H1.fin | DISFact.MSbarScheme.FiniteFor | Hypotheses.lean:124 | Finiteness after renormalization, for one target, through order `K` (the fini...
+H2.d5 | DISFact.MSbarScheme.couplingPowDiagonal | Hypotheses.lean:49 | Leading coefficient of the coupling re-expansion (Q-H2d5)
+H2.d5 | DISFact.MSbarScheme.couplingPow | Hypotheses.lean:63 | [TODO-def] (higher off-diagonal orders)
+H2.d5 | DISFact.MSbarScheme.couplingPow_diag | Hypotheses.lean:69 | The coefficient on the diagonal uses only the leading coupling relation
+H2.d5 | DISFact.MSbarScheme.couplingPow_zero_zero | Hypotheses.lean:74 | The constant term of the zeroth power is one
+H2.d5 | DISFact.MSbarScheme.couplingPow_one_one | Hypotheses.lean:79 | The one-loop diagonal coefficient keeps the exact scale factor
+H2.d5 | DISFact.MSbarScheme.couplingPow_zero_of_pos | Hypotheses.lean:84 | A positive-order coefficient of the zeroth power vanishes
+H2.d5 | DISFact.MSbarScheme.couplingPow_of_lt | Hypotheses.lean:89 | Re-expansion never lowers the coupling order
+H2.d4 | DISFact.MSbarScheme.pdfRenEps | Hypotheses.lean:98 | Renormalized PDF at `ε ≠ 0` at factorization scale `μf`, as the coefficient o...
+H2.d5 | DISFact.MSbarScheme.pdfRenEps_of_lt_two | Hypotheses.lean:104 | At `k < 2`, the renormalized PDF uses just the constant coupling coefficient
+H2.d5 | DISFact.MSbarScheme.pdfRenEps_two | Hypotheses.lean:111 | At `k = 2`, only the two known diagonal coupling coefficients enter the PDF
+H2 | DISFact.MSbarScheme.Valid | Hypotheses.lean:130 | MS-bar renormalization is valid
+H1.fin | DISFact.MSbarScheme.FiniteFor | Hypotheses.lean:174 | Finiteness after renormalization, for one target, through order `K` (the fini...
 R.16 | DISFact.msbarFactor_eq_zero_iff | Laurent.lean:20 | Zeros of the MS-bar factor
 R.17 | DISFact.msbarFactor_ne_zero_near | Laurent.lean:33 | `S_ε ≠ 0` near `ε = 0` (on the disc `|ε| < 1`)
 R.18 | DISFact.Gamma_laurent_zero | Laurent.lean:44 | Laurent expansion of `Γ` at `0` (Peskin & Schroeder App
