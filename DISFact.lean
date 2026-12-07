@@ -77,6 +77,7 @@ import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
+import DISFact.Graphs.OpenTasks
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.Factorize
