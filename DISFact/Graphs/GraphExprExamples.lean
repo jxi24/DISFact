@@ -83,6 +83,9 @@ theorem vertexCorrLeft_isDIS (f : Fin nf) : (vertexCorrLeft f).IsDIS where
   no_pdfOp := by intro v a; fin_cases v <;> simp
   cut_ok := by intro h _; fin_cases h <;> trivial
   target_side := by intro v hv; fin_cases v <;> simp_all
+  target_cut := by
+    intro v hv s; fin_cases v <;> simp at hv
+    cases s; exacts [⟨4, rfl, rfl⟩, ⟨2, rfl, rfl⟩]
 
 /-- **[GE.25b]** It is in `disGraphs nf 2`. -/
 theorem vertexCorrLeft_mem_disGraphs (f : Fin nf) : vertexCorrLeft f ∈ disGraphs nf 2 := by

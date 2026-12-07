@@ -33,8 +33,8 @@ P4.d1.17 | DISFact.evalD_approx_eq_of_above | Factorize.lean:305 | (iii) of [P4.
 P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | Factorize.lean:320 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
 P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | Factorize.lean:342 | Reduction of [P4.d1.2] to the top region (region-terms agent, 2026-12-06)
 P4.d1.18 | DISFact.sum_regionPdfCt_eq_zero_of_top_target | Factorize.lean:374 | [P4.d1.2] at a target-only top region with one parton per side
-P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:393 | [TODO-def] The PDF counterterms cancel over the regions of a graph (P4.d1 doc...
-P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:403 | One-loop subtraction identity, per graph (the claim of the P4.d1 docstring)
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:449 | [TODO-def] Split of the structure function at one loop
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:469 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:489 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:394 | [TODO-def] The PDF counterterms cancel over the regions of a graph (P4.d1 doc...
+P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:404 | One-loop subtraction identity, per graph (the claim of the P4.d1 docstring)
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:450 | [TODO-def] Split of the structure function at one loop
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:470 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:490 | P5.1 for one instance, from [R.15], [P4] and [P3]

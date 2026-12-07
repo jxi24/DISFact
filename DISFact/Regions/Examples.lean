@@ -105,6 +105,9 @@ theorem handbag_isDIS (f : Fin nf) : (handbag f).IsDIS where
   no_pdfOp := by intro v a; fin_cases v <;> simp [handbag]
   cut_ok := by intro h _; fin_cases h <;> trivial
   target_side := by intro v hv; fin_cases v <;> simp_all
+  target_cut := by
+    intro v hv s; fin_cases v <;> simp at hv
+    cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
 
 /-- **[G.43b]** The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02: graphs are indexed
 by their power of `g_s`). -/
@@ -160,6 +163,9 @@ theorem realEmission_isDIS (f : Fin nf) : (realEmission f).IsDIS where
   no_pdfOp := by intro v a; fin_cases v <;> simp
   cut_ok := by intro h _; fin_cases h <;> trivial
   target_side := by intro v hv; fin_cases v <;> simp_all
+  target_cut := by
+    intro v hv s; fin_cases v <;> simp at hv
+    cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
 
 /-- **[G.44b]** The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02). -/
 theorem realEmission_gPower (f : Fin nf) : (realEmission f).g.gPower = 2 := by
@@ -422,7 +428,10 @@ theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
     no_eikonal := by intro v; fin_cases v <;> simp
     no_pdfOp := by intro v a; fin_cases v <;> simp
     cut_ok := by intro h _; fin_cases h <;> trivial
-    target_side := by intro v hv; fin_cases v <;> simp_all }
+    target_side := by intro v hv; fin_cases v <;> simp_all
+    target_cut := by
+      intro v hv s; fin_cases v <;> simp at hv
+      cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩] }
 
 /-- **[RG.ex1]** The cat's-ears graph has no region: on the left of the cut both legs of the
 current vertex attach to `A ∋ target`, and both are quark-like. -/
@@ -436,6 +445,110 @@ theorem catEars_isEmpty_region (f : Fin nf) : IsEmpty (Region (catEars f)) := by
   have m1 : (1 : Fin 8) ∈ (catEars f).attachments A true := by
     simp [CutGraph.attachments, h0, h1]
   exact absurd (hA.attach_one_quark true 0 m0 1 m1 trivial trivial) (by simp)
+
+/-! ### B32: a DIS graph with a QCD vertex hanging on the target -/
+
+/-- **[G.46] Target tadpole** for flavor `f`: the handbag graph [G.43] with a gluon two-point
+counterterm vertex `ctGluon 1` both of whose gluon legs run into the target blob. Vertices: `0`
+target, `1` current (left), `2` current (right), `3` the counterterm vertex (left). Its target
+legs lie on both sides of the cut (B32 (d)). -/
+abbrev targetTadpole (f : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 1, 1, 2, 2, 0, 0, 3, 3]
+      kind := ![.target, .current f, .current f, .ctGluon 1]
+      pair := ![3, 4, 5, 0, 1, 2, 8, 9, 6, 7]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark f, .antiquark f, .quark f, .antiquark f,
+        .gluon, .gluon, .gluon, .gluon] }
+  side := ![true, true, false, true]
+
+/-- **[G.46a]** The target tadpole is a DIS cut graph with `gPower = 2`. -/
+theorem targetTadpole_mem_disGraphs (f : Fin nf) : targetTadpole f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+  exact
+  { wf :=
+      { no_external := by intro h; fin_cases h <;> simp
+        dual := by intro h; fin_cases h <;> rfl
+        no_target_selfloop := by intro h; fin_cases h <;> simp
+        signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+        ct_pos := by intro v j; fin_cases v <;> (simp [VertexKind.ctOrder]; try omega)
+        connected := FGraph.connected_of_root _ 0 fun v => by
+          fin_cases v
+          · rfl
+          · exact .single ⟨0, rfl, rfl⟩
+          · exact .single ⟨1, rfl, rfl⟩
+          · exact .single ⟨6, rfl, rfl⟩ }
+    one_target := Finset.card_eq_one.mpr ⟨0, by
+      ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+    currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+      intro u f'' hu; fin_cases u <;> simp_all⟩
+    no_eikonal := by intro v; fin_cases v <;> simp
+    no_pdfOp := by intro v a; fin_cases v <;> simp
+    cut_ok := by intro h _; fin_cases h <;> trivial
+    target_side := by intro v hv; fin_cases v <;> simp_all
+    target_cut := by
+      intro v hv s; fin_cases v <;> simp at hv
+      cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩] }
+
+/-- **[RG.ex5a]** `A = {target, counterterm vertex}` is a region of the target tadpole. -/
+theorem targetTadpole_isRegion (f : Fin nf) :
+    (targetTadpole f).IsRegion ({0, 3} : Finset (Fin 4)) := by
+  have hT : (targetTadpole f).attachments ({0, 3} : Finset (Fin 4)) true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hF : (targetTadpole f).attachments ({0, 3} : Finset (Fin 4)) false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  exact
+  { target_mem := by intro v hv; fin_cases v <;> simp_all
+    current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
+    A_connected := FGraph.inducedConnected_of_root _ _ 0 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .single ⟨by simp, by simp, 6, rfl, rfl⟩
+    H_connected := FGraph.inducedConnected_of_root _ _ 1 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .single ⟨by simp, by simp, 2, rfl, rfl⟩
+    attach_nonempty := by intro s; cases s <;> simp [hT, hF]
+    attach_parton := by
+      intro s h hh; cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
+        trivial
+    attach_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    attach_not_cut := by
+      intro s h hh
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.IsCut] }
+
+/-- **[RG.ex5] The target tadpole has exactly one region, `A = {target, counterterm vertex}`**
+(B32): the counterterm vertex reaches the photon vertices only through the target, so it lies in
+`A(R)` of every region. Its `A` carries `g_s^2`, so the region is top but not target-only. -/
+theorem targetTadpole_region_unique (f : Fin nf) (R : Region (targetTadpole f)) :
+    R.A = {0, 3} := by
+  obtain ⟨A, hA⟩ := R
+  change A = {0, 3}
+  have h0 : (0 : Fin 4) ∈ A := hA.target_mem 0 rfl
+  have h1 : (1 : Fin 4) ∉ A := hA.current_not_mem 1 f rfl
+  have h2 : (2 : Fin 4) ∉ A := hA.current_not_mem 2 f rfl
+  have h3 : (3 : Fin 4) ∈ A := by
+    by_contra h3
+    have key : ∀ y, Relation.ReflTransGen (fun a b => a ∈ Aᶜ ∧ b ∈ Aᶜ ∧
+        ∃ h, (targetTadpole f).g.vtx h = a ∧ (targetTadpole f).g.vtx
+          ((targetTadpole f).g.pair h) = b) 3 y → y = 3 := by
+      intro y hy
+      induction hy with
+      | refl => rfl
+      | tail _ hst ih =>
+        obtain ⟨-, hb, h, hh, hh'⟩ := hst
+        subst ih
+        fin_cases h <;> simp at hh <;> subst hh' <;> simp_all
+    exact absurd (key 1 (hA.H_connected 3 (by simpa using h3) 1 (by simpa using h1)))
+      (by simp)
+  ext v
+  fin_cases v <;> simp [h0, h1, h2, h3]
 
 /-- **[RG.ex4] A DIS graph without a top region** (formerly the RG.17 counterexamples; RG.17 was
 deleted, decision Q-RG17, 2026-12-02): for every theory with a quark flavor, the cat's-ears graph

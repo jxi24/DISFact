@@ -388,8 +388,9 @@ PDF-counterterm terms only ([P4.d1.7]); at one loop (regions `c < H`, `K_H = 0`)
 approximator acts as the identity, after evaluation, on a PDF-counterterm term whose hard part is
 already approximated. [P4.d1.18] proves it at a target-only top region with one parton per
 side; for an arbitrary `Γ` there may be no top region (B32). Hypotheses `Γ ∈ disGraphs nf k`,
-`k ≤ 2` added by decision of the project lead, 2026-12-07 (B32 option (a)); B32 records a graph of
-`disGraphs nf 2` whose only region has a QCD vertex in `A(H)`, so `K_H ≠ 0` (open). -/
+`k ≤ 2` added by decision of the project lead, 2026-12-07 (B32 option (a)); B32 (d) (`IsDIS`
+`target_cut`) excludes the graph with all target legs on one side, but [RG.ex5] (`targetTadpole`,
+a QCD vertex hanging on the target) still has a top region with `K_H ≠ 0` (B32, open). -/
 theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf k)
     (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :

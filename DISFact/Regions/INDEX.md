@@ -56,28 +56,32 @@ G.42b | DISFact.FGraph.connected_of_root | Examples.lean:36 | A graph is connect
 G.42c | DISFact.FGraph.inducedConnected_of_root | Examples.lean:53 | A vertex set induces a connected subgraph if every member is reachable from o...
 G.43 | DISFact.handbag | Examples.lean:74 | Tree-level handbag graph for quark flavor `f`
 G.43a | DISFact.handbag_isDIS | Examples.lean:86 | The handbag graph is a DIS cut graph
-G.43b | DISFact.handbag_gPower | Examples.lean:111 | The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02
-G.43c | DISFact.handbag_loops | Examples.lean:115 | The handbag graph has one loop (the momentum of the target's quark legs)
-G.43d | DISFact.handbag_mem_disGraphs | Examples.lean:119 | Non-vacuity of [G.25] at `k = 0`
-G.44 | DISFact.realEmission | Examples.lean:128 | One-loop real-emission graph for quark flavor `f`
-G.44a | DISFact.realEmission_isDIS | Examples.lean:141 | The real-emission graph is a DIS cut graph
-G.44b | DISFact.realEmission_gPower | Examples.lean:165 | The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02)
-G.44c | DISFact.realEmission_loops | Examples.lean:169 | The real-emission graph has two loops (target-leg momentum and gluon momentum)
-G.44d | DISFact.realEmission_mem_disGraphs | Examples.lean:173 | Non-vacuity of [G.25] at `k = 2`
-G.43e | DISFact.handbagFlip | Examples.lean:179 | The handbag graph with the (physically irrelevant) side of the target blob fl...
-G.43f | DISFact.handbagFlip_not_isDIS | Examples.lean:183 | No double counting in [G.25] (decision Q-D1b, 2026-12-02)
-G.43g | DISFact.handbagFlip_not_mem_disGraphs | Examples.lean:188 | The flipped handbag graph is not in `disGraphs nf 0`
-RG.ex2a | DISFact.realEmission_isRegion_hard | Examples.lean:195 | The hard region `A = {target}` of the real-emission graph
-RG.ex2b | DISFact.realEmission_isRegion_left | Examples.lean:228 | `{T, a}` is a region of the real-emission graph (B29 option (a), decision of...
-RG.ex2b' | DISFact.realEmission_isRegion_right | Examples.lean:263 | Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old...
-RG.ex2c | DISFact.realEmission_isRegion_coll | Examples.lean:297 | The collinear region `A = {target, both quark–gluon vertices}` of the real-em...
-RG.ex2 | DISFact.realEmission_regions | Examples.lean:330 | Regions of the real-emission graph (decision Q-D3, 2026-12-02, relaxed by B29...
-RG.ex3a | DISFact.handbag_isRegion | Examples.lean:346 | `A = {target}` is a region of the handbag graph
-RG.ex3 | DISFact.handbag_region_unique | Examples.lean:373 | The handbag graph has exactly one region, `A = {target}`
-G.45 | DISFact.catEars | Examples.lean:390 | "Cat's ears" graph for flavor `f`
-G.45a | DISFact.catEars_mem_disGraphs | Examples.lean:403 | The cat's-ears graph is a DIS cut graph with `gPower = 0`
-RG.ex1 | DISFact.catEars_isEmpty_region | Examples.lean:429 | The cat's-ears graph has no region
-RG.ex4 | DISFact.exists_disGraph_without_topRegion | Examples.lean:443 | A DIS graph without a top region (formerly the RG.17 counterexamples; RG.17 w...
+G.43b | DISFact.handbag_gPower | Examples.lean:114 | The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02
+G.43c | DISFact.handbag_loops | Examples.lean:118 | The handbag graph has one loop (the momentum of the target's quark legs)
+G.43d | DISFact.handbag_mem_disGraphs | Examples.lean:122 | Non-vacuity of [G.25] at `k = 0`
+G.44 | DISFact.realEmission | Examples.lean:131 | One-loop real-emission graph for quark flavor `f`
+G.44a | DISFact.realEmission_isDIS | Examples.lean:144 | The real-emission graph is a DIS cut graph
+G.44b | DISFact.realEmission_gPower | Examples.lean:171 | The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02)
+G.44c | DISFact.realEmission_loops | Examples.lean:175 | The real-emission graph has two loops (target-leg momentum and gluon momentum)
+G.44d | DISFact.realEmission_mem_disGraphs | Examples.lean:179 | Non-vacuity of [G.25] at `k = 2`
+G.43e | DISFact.handbagFlip | Examples.lean:185 | The handbag graph with the (physically irrelevant) side of the target blob fl...
+G.43f | DISFact.handbagFlip_not_isDIS | Examples.lean:189 | No double counting in [G.25] (decision Q-D1b, 2026-12-02)
+G.43g | DISFact.handbagFlip_not_mem_disGraphs | Examples.lean:194 | The flipped handbag graph is not in `disGraphs nf 0`
+RG.ex2a | DISFact.realEmission_isRegion_hard | Examples.lean:201 | The hard region `A = {target}` of the real-emission graph
+RG.ex2b | DISFact.realEmission_isRegion_left | Examples.lean:234 | `{T, a}` is a region of the real-emission graph (B29 option (a), decision of...
+RG.ex2b' | DISFact.realEmission_isRegion_right | Examples.lean:269 | Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old...
+RG.ex2c | DISFact.realEmission_isRegion_coll | Examples.lean:303 | The collinear region `A = {target, both quark–gluon vertices}` of the real-em...
+RG.ex2 | DISFact.realEmission_regions | Examples.lean:336 | Regions of the real-emission graph (decision Q-D3, 2026-12-02, relaxed by B29...
+RG.ex3a | DISFact.handbag_isRegion | Examples.lean:352 | `A = {target}` is a region of the handbag graph
+RG.ex3 | DISFact.handbag_region_unique | Examples.lean:379 | The handbag graph has exactly one region, `A = {target}`
+G.45 | DISFact.catEars | Examples.lean:396 | "Cat's ears" graph for flavor `f`
+G.45a | DISFact.catEars_mem_disGraphs | Examples.lean:409 | The cat's-ears graph is a DIS cut graph with `gPower = 0`
+RG.ex1 | DISFact.catEars_isEmpty_region | Examples.lean:438 | The cat's-ears graph has no region
+G.46 | DISFact.targetTadpole | Examples.lean:455 | Target tadpole for flavor `f`
+G.46a | DISFact.targetTadpole_mem_disGraphs | Examples.lean:468 | The target tadpole is a DIS cut graph with `gPower = 2`
+RG.ex5a | DISFact.targetTadpole_isRegion | Examples.lean:497 | `A = {target, counterterm vertex}` is a region of the target tadpole
+RG.ex5 | DISFact.targetTadpole_region_unique | Examples.lean:529 | The target tadpole has exactly one region, `A = {target, counterterm vertex}`...
+RG.ex4 | DISFact.exists_disGraph_without_topRegion | Examples.lean:556 | A DIS graph without a top region (formerly the RG.17 counterexamples; RG.17 w...
 H4.d1 | DISFact.powerScale | Hypotheses.lean:37 | Power-suppressed error scale `(m/Q)^p log^k(Q/m)`
 H4.d2 | DISFact.accuracyWeight | Hypotheses.lean:42 | Accuracy weight at collinear scale `λ*`
 H4 | DISFact.LeadingRegions.InclusiveDIS | Hypotheses.lean:58 | Leading regions and power counting for one target `T` (one loop, `gPower ≤ 2`...
