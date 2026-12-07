@@ -54,37 +54,9 @@ noncomputable def collinsTreePdf {nf : ℕ} (T : TargetSubgraph nf) (ρ : LC →
   ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
     ∫ kT : EuclideanSpace ℝ (Fin 2), ∫ km : ℝ, ρ ⟨ξ * T.Pplus, km, kT⟩
 
-namespace CutGraph
-
-variable {nf : ℕ}
-
-/-- **[GE.E33y] Relabelling of a cut graph** by a permutation `σV` of the vertices and `σH` of
-the half-edges: vertex `σV v` and half-edge `σH h` of the new graph are vertex `v` and half-edge
-`h` of `Γ`. -/
-def relabel (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
-    CutGraph nf where
-  g :=
-    { nV := Γ.g.nV
-      nH := Γ.g.nH
-      vtx := fun h => σV (Γ.g.vtx (σH.symm h))
-      kind := fun v => Γ.g.kind (σV.symm v)
-      pair := fun h => σH (Γ.g.pair (σH.symm h))
-      pair_invol := fun h => by simp [Γ.g.pair_invol]
-      field := fun h => Γ.g.field (σH.symm h) }
-  side := fun v => Γ.side (σV.symm v)
-
-end CutGraph
-
 namespace GE
 
 variable {nf : ℕ}
-
-open Classical in
-/-- **[GE.E33z] The labellings of the tree PDF graph** `pdfTree b` [GE.27]: its relabellings
-[GE.E33y] by all `3!` vertex and `6!` half-edge permutations. -/
-noncomputable def pdfTreeLabellings (b : Parton nf) : Finset (CutGraph nf) :=
-  (Finset.univ : Finset (Equiv.Perm (Fin 3) × Equiv.Perm (Fin 6))).image
-    fun σ => (pdfTree b).relabel σ.1 σ.2
 
 section PdfTreeRouting
 
@@ -95,7 +67,9 @@ theorem up_pdfTree : Canon.up (pdfTree a) = ![none, some 2, some 4] := by
   funext v
   fin_cases v <;>
   simp (config := {decide := true}) [Canon.up, Canon.bfs, Canon.bfsFrom, Canon.bfsStep,
-    Canon.rootInit, Canon.isRoot, Canon.atTarget, List.finRange_succ, Function.update]
+    Canon.rootInit, Canon.isRoot, Canon.atTarget, Canon.bfsSeed, Canon.hasCutWilson,
+    Canon.cutWilson, Canon.isCut, List.finRange_succ, Function.update] <;>
+  cases a <;> rfl
 /-- **[GE.E33w.h2] The chord of the tree graph** [GE.7e] is the cut Wilson line `3`–`5`. -/
 theorem chords_pdfTree : Canon.chords (pdfTree a) = [3] := by
   simp (config := {decide := true}) [Canon.chords, Canon.isTree, up_pdfTree, List.finRange_succ]
@@ -158,10 +132,18 @@ theorem routing_pdfTree (ha : a ≠ .gluon) :
     refine ⟨_, rfl, fun j => ?_, fun h => ?_⟩
     · dsimp only; exact hc j
     · dsimp only; exact qCoeff_pdfTree a S h
-  obtain ⟨R, hR, h1, h2⟩ := hA (pdfTree a).regionUnion
-  refine ⟨R, ?_, h1, h2⟩
-  unfold routing
-  rw [hR]
+  obtain ⟨R, hR, h1, h2⟩ := hA ∅
+  have hw : Canon.hasCutWilson (pdfTree a) = true := by
+    apply List.any_eq_true.mpr
+    exact ⟨3, List.mem_finRange _, rfl⟩
+  refine ⟨R.orientWilson, ?_, ?_, h2⟩
+  · simp [routing, hw, canonicalRouting, hR]
+  · intro j
+    change (if Canon.cutWilson (pdfTree a) (R.coord j) &&
+      !(pdfTree a).side ((pdfTree a).g.vtx (R.coord j)) then
+      (pdfTree a).g.pair (R.coord j) else R.coord j) = 3
+    rw [h1]
+    rfl
 /-- **[GE.E33w.h8]** The tree graph has no counterterm vertex. -/
 theorem hasCt_pdfTree : hasCt (Γ := pdfTree a) = false := by
   simp [hasCt, List.finRange_succ, VertexKind.ctOrder]
@@ -838,11 +820,14 @@ theorem nV_of_mem_pdfGraphs_zero {Γ : CutGraph nf} {b : Parton nf}
       _ = Γ.g.nV := by simp
 
 /-- **[GE.E33ab] The labellings of the tree graph are order-0 PDF graphs with the tree graph's
-value** (for a quark or an antiquark): the [G.36] value is invariant under relabelling. TODO. -/
+value** (for a quark or an antiquark): the [G.36] value is invariant under relabelling. TODO
+(membership is [GE.E33ab.h4]; the value equality is open). -/
 theorem pdfTreeLabellings_value (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (b : Parton th.nf) (hb : b ≠ .gluon) (ξ μ : ℝ) (ε : ℂ) :
     ∀ Γ ∈ pdfTreeLabellings b, Γ ∈ pdfGraphs th.nf b 0 ∧
       pdfGraphValue th D ct T b Γ ξ μ ε = pdfGraphValue th D ct T b (pdfTree b) ξ μ ε := by
+  intro Γ hΓ
+  refine ⟨pdfTreeLabellings_subset_pdfGraphs_zero b hΓ, ?_⟩
   sorry
 
 /-- **[GE.E33ac] The other order-0 PDF graphs have value `0`** (for a quark or an antiquark). A PDF

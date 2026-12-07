@@ -42,6 +42,6 @@ B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only valu
 B31 | decided-work-open | (a) cvec lowered (GE.E4); GE.E33w, GE.E33x proved (E33t transpose: lead 2026-12-07 option (a)); GE.E33aa proved; open: GE.E33ab, GE.E33ac (relabel invariance of the evaluator) | NOTES/blockers/B31.md
 B32 | decided-work-open | P4.d1.2: (a), (d), (e), (g) decided; (g) = [RG.5] target has ≤1 quark-like leg per side, no ghost leg; enumeration: {T} top region with h1 whenever a region exists | NOTES/blockers/B32.md
 B34 | decided (a) | GE.E33ab is false: swapping target half-edge labels reverses the independent arguments of `T.amp` | NOTES/blockers/B34.md
-B35 | decided | GE.E33ab still fails after B34 (a): vertex relabelling can make the cut Wilson line a tree edge and drop the plus constraint | NOTES/blockers/B35.md
-B36 | decided | B35's all-PDF routing requirement is impossible: a gluon PDF can have a cut eikonal bridge | NOTES/blockers/B36.md
-B39 | decided | A cut Wilson-line bridge survives the new `IsPDF.target_cut` requirement (B36), so B35 still fails | NOTES/blockers/B39.md
+B35 | resolved | done (PR #84): [GE.7] PDF routing takes the cut Wilson line as a chord, oriented left; GE.E33ab still fails after B34 (a): vertex relabelling can make the cut Wilson line a tree edge and drop the plus constraint | NOTES/blockers/B35.md
+B36 | superseded by B39 | `target_cut` removed (PR #84); B35's all-PDF routing requirement is impossible: a gluon PDF can have a cut eikonal bridge | NOTES/blockers/B36.md
+B39 | resolved | done (PR #84): `IsPDF.wilson_reach` replaces `target_cut`; [GE.E33ab.v] bridge vanishing; A cut Wilson-line bridge survives the new `IsPDF.target_cut` requirement (B36), so B35 still fails | NOTES/blockers/B39.md
