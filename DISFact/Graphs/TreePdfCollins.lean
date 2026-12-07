@@ -1,0 +1,895 @@
+import DISFact.Graphs.GraphValues
+import DISFact.Graphs.GraphExprExamples
+import DISFact.Regions.Hypotheses
+
+/-!
+# The order-0 PDF and Collins's operator definition (B30, follow-up of #40)
+
+The PDF-counterterm branch [GE.E33o] uses the order-0 PDF `f⁰_b` [GE.E33n], the sum of the [G.36]
+values over `pdfGraphs nf b 0` ([GE.E33r]). Decision of the project lead (2026-12-06, #40): a proved
+lemma ties it to Collins's operator definition at lowest order,
+(Collins 2011, eq. (6.31) for a quark, eq. (6.33) for an antiquark), in the correlator form of
+[G.29] (`TargetSubgraph` docstring):
+`f_q(ξ) = ∫ dk⁻ d²k_T/(2π)⁴ Σ_c tr[(γ⁺/2) Φ_{·c,·c}(k)]|_{k⁺ = ξP⁺}`.
+
+Route (B30, last bullet):
+* (i) the [G.36] value of the tree graph `pdfTree b` [GE.27] is `1/(3!·6!)` times the correlator
+  form ([GE.E33w], [GE.E33x]);
+* (ii) the graphs of `pdfGraphs nf b 0` are the `3!·6!` labellings of `pdfTree b` [GE.E33z]
+  (relabelling [GE.E33y]), which have the value of `pdfTree b` ([GE.E33ab]), and graphs whose value
+  is `0` ([GE.E33ac]: the target attached to the Wilson line; the evaluator's scope [GE.E32] needs a
+  target with exactly two quark legs);
+* together: `f⁰_q = ` Collins (6.31) and `f⁰_q̄ = ` Collins (6.33) at lowest order ([GE.E33ad],
+  [GE.E33ae]).
+
+The gluon operator is outside the scope of the evaluator ([GE.E32], TODO), so the gluon is not
+covered here.
+-/
+
+namespace DISFact
+
+open MeasureTheory
+
+/-- **[GE.E33t] Integrand of the tree-level antiquark density** of flavor `f` at leg momentum `k`:
+`Σ_c tr[(γ⁺/2) Φ̄_{·c,·c}ᵀ(k)] = Σ_{c,i,j} (γ⁺/2)_{ij} Φ̄_{ic,jc}(k)` with `Φ̄` the antiquark-pair
+amplitude `T.amp [(.antiquark f, true), (.quark f, false)] (k, k)` (orientation Q-G8, decision of
+the project lead, 2026-12-04: row = Dirac index of the antiquark leaving `T` on the left, so
+`Φ̄_{ab} ∝ (v v̄)_{ba}` and the transpose gives `tr[(γ⁺/2) v v̄]`; index order decided by the lead
+within Q-G8, 2026-12-07, B31 option (a)). This is the
+integrand of Collins (6.33), `f_q̄(ξ) = ∫ dw⁻/(2π) e^{−iξP⁺w⁻} Tr[(γ⁺/2) ⟨P| ψ(w) ψ̄(0) |P⟩]`,
+in momentum space ([G.29]); the antiquark analogue of [H3.d4]. -/
+noncomputable def TargetSubgraph.treeAntiquarkDensity {nf : ℕ} (T : TargetSubgraph nf)
+    (f : Fin nf) (k : LC) : ℂ :=
+  ∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) i j *
+    T.amp [(.antiquark f, true), (.quark f, false)] ![k, k]
+      (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim))
+
+/-- **[GE.E33u] Collins's lowest-order PDF in correlator form:** for a density `ρ` of the leg
+momentum `k` ([H3.d4] for a quark, [GE.E33t] for an antiquark),
+`∫ d⁴k/(2π)⁴ δ(k⁺ − ξP⁺) ρ(k) = (2π)^{−4} ∫ d²k_T ∫ dk⁻ ρ(ξP⁺, k⁻, k_T)`
+(target-leg momenta in 4 dimensions, decision of 2026-12-02). With `ρ = T.treeQuarkDensity f` this
+is Collins (6.31), with `ρ = T.treeAntiquarkDensity f` Collins (6.33) ([G.29]), with the
+operator's fields contracted directly into the target (no QCD vertex). -/
+noncomputable def collinsTreePdf {nf : ℕ} (T : TargetSubgraph nf) (ρ : LC → ℂ) (ξ : ℝ) : ℂ :=
+  ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
+    ∫ kT : EuclideanSpace ℝ (Fin 2), ∫ km : ℝ, ρ ⟨ξ * T.Pplus, km, kT⟩
+
+namespace CutGraph
+
+variable {nf : ℕ}
+
+/-- **[GE.E33y] Relabelling of a cut graph** by a permutation `σV` of the vertices and `σH` of
+the half-edges: vertex `σV v` and half-edge `σH h` of the new graph are vertex `v` and half-edge
+`h` of `Γ`. -/
+def relabel (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
+    CutGraph nf where
+  g :=
+    { nV := Γ.g.nV
+      nH := Γ.g.nH
+      vtx := fun h => σV (Γ.g.vtx (σH.symm h))
+      kind := fun v => Γ.g.kind (σV.symm v)
+      pair := fun h => σH (Γ.g.pair (σH.symm h))
+      pair_invol := fun h => by simp [Γ.g.pair_invol]
+      field := fun h => Γ.g.field (σH.symm h) }
+  side := fun v => Γ.side (σV.symm v)
+
+end CutGraph
+
+namespace GE
+
+variable {nf : ℕ}
+
+open Classical in
+/-- **[GE.E33z] The labellings of the tree PDF graph** `pdfTree b` [GE.27]: its relabellings
+[GE.E33y] by all `3!` vertex and `6!` half-edge permutations. -/
+noncomputable def pdfTreeLabellings (b : Parton nf) : Finset (CutGraph nf) :=
+  (Finset.univ : Finset (Equiv.Perm (Fin 3) × Equiv.Perm (Fin 6))).image
+    fun σ => (pdfTree b).relabel σ.1 σ.2
+
+section PdfTreeRouting
+
+variable (a : Parton nf)
+/-- **[GE.E33w.h1] Spanning tree of the tree graph** [GE.7c]: root `0`, vertex `1` hangs on
+half-edge `2`, vertex `2` on half-edge `4`. -/
+theorem up_pdfTree : Canon.up (pdfTree a) = ![none, some 2, some 4] := by
+  funext v
+  fin_cases v <;>
+  simp (config := {decide := true}) [Canon.up, Canon.bfs, Canon.bfsFrom, Canon.bfsStep,
+    Canon.rootInit, Canon.isRoot, Canon.atTarget, List.finRange_succ, Function.update]
+/-- **[GE.E33w.h2] The chord of the tree graph** [GE.7e] is the cut Wilson line `3`–`5`. -/
+theorem chords_pdfTree : Canon.chords (pdfTree a) = [3] := by
+  simp (config := {decide := true}) [Canon.chords, Canon.isTree, up_pdfTree, List.finRange_succ]
+/-- **[GE.E33w.h3]** The tree graph has one loop. -/
+theorem loops_pdfTree : (pdfTree a).g.loops = 1 := by simp [FGraph.loops]
+/-- **[GE.E33w.h4]** The tree graph has no photon vertex: every `q` source [GE.5] is `0`. -/
+theorem qSource_pdfTree (v : Fin 3) : qSource (pdfTree a) v = 0 := by
+  fin_cases v <;> simp [qSource]
+/-- **[GE.E33w.h5]** The candidate `q` coefficients [GE.7m] of the tree graph vanish, whatever is
+avoided. -/
+theorem qCoeff_pdfTree (S : Finset (Fin 3)) (h : Fin 6) :
+    Canon.qCoeff (Γ := pdfTree a) S h = 0 := by
+  simp [Canon.qCoeff, Canon.subQ, qSource_pdfTree]
+/-- **[GE.E33w.h6] Loop coefficients of a routing of the tree graph** with coordinate half-edge `3`:
+forced by conservation and antisymmetry, `ℓ` flows out of the target along `0` and back in along
+`1`. -/
+theorem loopCoeff_pdfTree (R : MomentumRouting (pdfTree a)) (hc : ∀ j, R.coord j = 3)
+    (h : Fin 6) (j : Fin (pdfTree a).g.loops) :
+    R.loopCoeff h j = ![1, -1, -1, 1, 1, -1] h := by
+  have e0 := congrFun (R.cons_loop 0) j
+  have e1 := congrFun (R.cons_loop 1) j
+  have e2 := congrFun (R.cons_loop 2) j
+  have p0 := congrFun (R.pair_loop 0) j
+  have p1 := congrFun (R.pair_loop 1) j
+  have p3 := congrFun (R.pair_loop 3) j
+  have c3 := congrFun (R.coord_loop j) j
+  rw [hc] at c3
+  simp (config := {decide := true}) [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ]
+    at e0 e1 e2
+  simp at p0 p1 p3 c3
+  fin_cases h <;> simp <;> omega
+/-- **[GE.E33w.h7] The routing [GE.7] of the tree graph** (quark or antiquark) is the canonical one:
+coordinate half-edge `3` (the cut Wilson line), no `q` flow. -/
+theorem routing_pdfTree (ha : a ≠ .gluon) :
+    ∃ R, routing (pdfTree a) = some R ∧ (∀ j, R.coord j = 3) ∧ ∀ h, R.qCoeff h = 0 := by
+  have hwf := (pdfTree_isPDF a ha).wf
+  have hq : ∑ v, qSource (pdfTree a) v = 0 := by simp [qSource_pdfTree]
+  have hlen : (Canon.chords (pdfTree a)).length = (pdfTree a).g.loops := by
+    rw [chords_pdfTree, loops_pdfTree]; rfl
+  have h0 := Canon.checks_empty hwf (by simp) hq hlen
+  have hS : ∀ S, Canon.Checks S hlen := by
+    intro S
+    have e : Canon.qCoeff (Γ := pdfTree a) S = Canon.qCoeff ∅ := by
+      funext h; rw [qCoeff_pdfTree, qCoeff_pdfTree]
+    unfold Canon.Checks at h0 ⊢
+    rw [e]; exact h0
+  have hc : ∀ j, Canon.coord hlen j = 3 := by
+    have key : ∀ (l : List (Fin 6)) (_ : l = [3]) (i : ℕ) (hi : i < l.length),
+        l.get ⟨i, hi⟩ = 3 := by
+      rintro _ rfl i hi
+      simp only [List.length_singleton, Nat.lt_one_iff] at hi
+      subst hi; rfl
+    intro j
+    exact key _ (chords_pdfTree a) _ _
+  have hA : ∀ S, ∃ R, canonicalRoutingAvoiding (pdfTree a) S = some R ∧
+      (∀ j, R.coord j = 3) ∧ ∀ h, R.qCoeff h = 0 := by
+    intro S
+    unfold canonicalRoutingAvoiding
+    rw [dite_eq_left hlen, dite_eq_left (hS S)]
+    refine ⟨_, rfl, fun j => ?_, fun h => ?_⟩
+    · dsimp only; exact hc j
+    · dsimp only; exact qCoeff_pdfTree a S h
+  obtain ⟨R, hR, h1, h2⟩ := hA (pdfTree a).regionUnion
+  refine ⟨R, ?_, h1, h2⟩
+  unfold routing
+  rw [hR]
+/-- **[GE.E33w.h8]** The tree graph has no counterterm vertex. -/
+theorem hasCt_pdfTree : hasCt (Γ := pdfTree a) = false := by
+  simp [hasCt, List.finRange_succ, VertexKind.ctOrder]
+
+/-- **[GE.E33w.h9]** No term of the tree graph is an on-shell insertion [GE.E14g]: every uncut line
+ends at the target. -/
+theorem onShellInsertion_pdfTree (t : Term (pdfTree a)) : onShellInsertion t = false := by
+  simp (config := {decide := true}) [onShellInsertion, List.finRange_succ, Canon.isCut]
+
+/-- **[GE.E33w.h10]** The tree graph carries no power of `g_s`. -/
+theorem gPower_pdfTree : (pdfTree a).g.gPower = 0 := by
+  simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]
+
+/-- **[GE.E33w.h11]** The tree graph has no regulated-direction candidate [GE.E27d]: the loop runs
+through the target. -/
+theorem hardDirs_pdfTree (R : MomentumRouting (pdfTree a)) (hc : ∀ j, R.coord j = 3) :
+    hardDirs R = [] := by
+  have hL : ∀ j, R.loopCoeff 0 j = 1 := fun j => loopCoeff_pdfTree a R hc 0 j
+  have hsub : Subsingleton (Fin (pdfTree a).g.loops) := by rw [loops_pdfTree]; infer_instance
+  simp only [hardDirs, List.filter_eq_nil_iff]
+  intro c hc'
+  simp only [List.mem_append, List.mem_map, List.mem_flatMap, List.mem_filter] at hc'
+  rcases hc' with ⟨j, -, rfl⟩ | ⟨j, -, k, ⟨-, hjk⟩, -⟩
+  · simp only [annihTarget, List.all_eq_true, not_forall]
+    refine ⟨0, List.mem_finRange _, ?_⟩
+    simp [hL, Pi.single_apply]
+  · exact absurd (Subsingleton.elim j k) (ne_of_lt (by simpa using hjk))
+
+/-- **[GE.E33w.h12]** The tree graph has the tree shape [GE.E27g]: no candidate, target rows of full
+rank. -/
+theorem hardShape_pdfTree (R : MomentumRouting (pdfTree a)) (hc : ∀ j, R.coord j = 3) :
+    hardShape R = .tree := by
+  unfold hardShape
+  rw [hardDirs_pdfTree a R hc]
+  dsimp only
+  rw [ite_eq_left_iff]
+  intro hn
+  exfalso
+  apply hn
+  have hl := loops_pdfTree a
+  have j : Fin (pdfTree a).g.loops := ⟨0, by omega⟩
+  refine le_antisymm ((Matrix.rank_le_card_width _).trans (by simp)) ?_
+  refine hl.le.trans (Nat.one_le_iff_ne_zero.mpr ?_)
+  unfold Matrix.rank
+  rw [Ne, Submodule.finrank_eq_zero, LinearMap.range_eq_bot]
+  intro h0
+  have := congrFun (LinearMap.congr_fun h0 (Pi.single j 1)) 0
+  simp [targetRows, loopCoeff_pdfTree a R hc] at this
+open Filter Topology in
+/-- **[GE.E33w.h13] The value of the tree graph as a `.tree` integral** (B31 resume steps (1)–(3)):
+routing as in [GE.E33w.h7], no coupling factor, the `.tree` branch of [GE.15d]. -/
+theorem pdfGraphValue_pdfTree_reduce (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (a : Parton th.nf) (ha : a ≠ .gluon) (ξ μ : ℝ) (ε : ℂ) :
+    ∃ R : MomentumRouting (pdfTree a), (∀ j, R.coord j = 3) ∧ (∀ h, R.qCoeff h = 0) ∧
+      pdfGraphValue th D ct T a (pdfTree a) ξ μ ε =
+        limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+          ∫ ℓ, termEvalDAt
+              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R)
+            false 0 0 ℓ η ε ∂pinMeasure (pinPlus
+              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R)) := by
+  obtain ⟨R, hR, hc, hq⟩ := routing_pdfTree a ha
+  refine ⟨R, hc, hq, ?_⟩
+  set k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩
+  have hp : (Term.base k R).pdfCt = none := rfl
+  have hr : (Term.base k R).route = R := rfl
+  have hμ : (Term.base k R).kin.μ = μ := rfl
+  simp only [pdfGraphValue, pdfExpr, hR, evalD, Finsupp.linearCombination_single, one_smul]
+  rw [termEvalD_of_pdfCt_none _ _ hp]
+  simp only [termEvalDBare, hp, hasCt_pdfTree, onShellInsertion_pdfTree, hr,
+    hardShape_pdfTree a R hc, hμ]
+  rw [FR.couplingFactor, gPower_pdfTree a]
+  simp
+/-- **[GE.E33w.h14]** The loop of the tree graph is pinned at `ℓ⁺ = ξP⁺` [GE.E31] (eikonal cut
+coordinate, left side, no `q`). -/
+theorem pinPlus_pdfTree (k : Kin nf) (ξ : ℝ) (hk : k.pdf = some (a, ξ))
+    (R : MomentumRouting (pdfTree a)) (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0) :
+    pinPlus (Term.base k R) = fun _ => some (ξ * k.T.Pplus) := by
+  funext j
+  have he : eikCoord R j = true := by
+    simp (config := {decide := true}) [eikCoord, hc, Canon.isCut]
+  simp [pinPlus, Term.base, hk, he, hc, hq]
+/-- **[GE.E33w.h15]** The single loop of the tree graph. -/
+instance uniqueLoops_pdfTree : Unique (Fin (pdfTree a).g.loops) := by
+  rw [loops_pdfTree]; infer_instance
+/-- **[GE.E33w.h16]** The tree graph has no cut line [GE.E14f] besides the cut Wilson line. -/
+theorem cutReps_pdfTree : cutReps (Γ := pdfTree a) = [] := by
+  simp (config := {decide := true}) [cutReps, List.finRange_succ, Canon.isCut]
+/-- **[GE.E33w.h17]** No loop of the tree graph is a solve loop [GE.E8]. -/
+theorem cutLoop_pdfTree (t : Term (pdfTree a)) (j : Fin (pdfTree a).g.loops) :
+    cutLoop t j = false := by
+  simp [cutLoop, solveLoops, cutReps_pdfTree]
+/-- **[GE.E33w.h18]** The cut Jacobian [GE.E14a] of the tree graph is `1`. -/
+theorem cutJac_pdfTree (t : Term (pdfTree a)) (ℓ : LoopMomenta (pdfTree a)) : cutJac t ℓ = 1 := by
+  have : IsEmpty (Fin (cutReps (Γ := pdfTree a)).length) := by
+    rw [cutReps_pdfTree, List.length_nil]; infer_instance
+  simp [cutJac, Matrix.det_isEmpty]
+/-- **[GE.E33w.h19]** The single free loop [GE.E14b] of a term of the tree graph. -/
+instance uniqueFreeLoop_pdfTree (t : Term (pdfTree a)) : Unique (FreeLoop t) where
+  default := ⟨default, cutLoop_pdfTree a t default⟩
+  uniq _ := Subtype.ext (Subsingleton.elim _ _)
+/-- **[GE.E33w.h19']** The momenta of the base term of the tree graph [GE.E14m]: the light-front
+variables and the free minus component, Jacobian `1`. -/
+theorem hardMap_pdfTree (k : Kin nf) (R : MomentumRouting (pdfTree a))
+    (dir : Fin (pdfTree a).g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta (pdfTree a))
+    (m : FreeLoop (Term.base k R) → ℝ) :
+    hardMap (Term.base k R) dir lsq ℓ m = (fun j => ⟨(ℓ j).1, m default, (ℓ j).2⟩, 1) := by
+  simp only [hardMap, Term.base]
+  congr 1
+  funext j
+  simp only [assembleD, cutLoop_pdfTree, Bool.false_eq_true, dite_false]
+  congr 1
+  exact congrArg m (Subsingleton.elim _ _)
+/-- **[GE.E33w.h20]** Line momenta of the tree graph: `±` the loop momentum. -/
+theorem lineMomentum_pdfTree (R : MomentumRouting (pdfTree a)) (hc : ∀ j, R.coord j = 3)
+    (hq : ∀ h, R.qCoeff h = 0) (q : LC) (h : Fin 6) (L : FullLoop (pdfTree a)) :
+    lineMomentum R q h L = ⟨(![1, -1, -1, 1, 1, -1] h : ℤ) * (L default).plus,
+      (![1, -1, -1, 1, 1, -1] h : ℤ) * (L default).minus,
+      ((![1, -1, -1, 1, 1, -1] h : ℤ) : ℝ) • (L default).perp⟩ := by
+  simp [lineMomentum, lcAdd, zlin, lcZsmul, hq, loopCoeff_pdfTree a R hc]
+end PdfTreeRouting
+
+/-- **[GE.E33ag] The evaluator's `n̸` is [H3.d5]'s `γ⁺`:** the operator vertex [GE.E32c] uses
+`γ(cvec n)`, `n = (0, 1, 0_T)`; with `cvec` the covariant components [GE.E4] (decision B31 (a)) this
+is `(γ⁰ + γ³)/√2` in the Dirac representation of [F1.D5.aux], the matrix [H3.d5] calls `γ⁺`.
+(Old, before B31 (a): `γ(cvec n) = gammaMinus`.) -/
+theorem gamma_cvec_n_eq_gammaPlus : DiracModel4.γ (cvec ⟨0, 1, 0⟩) = gammaPlus := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gammaPlus, DiracModel4.γ, DiracModel4.slashM, DiracModel4.η, cvec, LC.toMink] <;> ring
+
+/-- **[GE.E33w.h21]** The target factor [GE.E11] of the quark tree graph: `T.amp` of the leg pair
+`(q, q̄)` at leg momenta `(ℓ, ℓ)`, with the labels of half-edges `0` and `1`. -/
+theorem targetFactor_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R : MomentumRouting (pdfTree (.quark f)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0)
+    (σ : Assign (pdfTree (.quark f))) (L : FullLoop (pdfTree (.quark f))) :
+    targetFactor (Term.base k R) σ L 0 = k.T.amp [(.quark f, true), (.antiquark f, false)]
+      ![L default, L default] (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
+      (Fin.cons (σ 0).2 (Fin.cons (σ 1).2 finZeroElim)) := by
+  dsimp only [targetFactor]
+  have hm : ∀ h, (Term.base k R).vertexMom h L = lineMomentum R k.q h L := fun h => by
+    simp [Term.vertexMom, Term.base, MomSub.id_apply]
+  congr 1
+  · funext j
+    fin_cases j
+    · change (Term.base k R).vertexMom 0 L = L default
+      rw [hm, lineMomentum_pdfTree _ R hc hq]
+      simp
+    · change lcNeg ((Term.base k R).vertexMom 1 L) = L default
+      rw [hm, lineMomentum_pdfTree _ R hc hq]
+      simp [lcNeg]
+  all_goals funext j; fin_cases j <;> rfl
+
+/-- **[GE.E33w.h22] Label of a half-edge from a spin and a fundamental colour** (used to build the
+index assignments of the tree graph; other species get `0`). -/
+def treeIdx {nf : ℕ} : (fk : FieldKind nf) → Fin 4 → Fin 3 → fk.spinIdx × evColor fk
+  | .quark _, s, c => (s, c)
+  | .antiquark _, s, c => (s, c)
+  | .gluon, s, _ => (s, (0 : Fin 8))
+  | .ghost, _, _ => ((), (0 : Fin 8))
+  | .antighost, _, _ => ((), (0 : Fin 8))
+  | .eikonal, _, c => ((), c)
+
+/-- **[GE.E33w.h23]** The colour factor [GE.E25] of the quark tree graph: the `δ`s of the operator
+vertices and of the three lines. -/
+theorem colorFactorD_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (pdfTree (.quark f))) (σ : Assign (pdfTree (.quark f))) :
+    colorFactorD (Term.base k R) σ =
+      (if col3 .eikonal (σ 3).2 = col3 (.antiquark f) (σ 2).2 then 1 else 0) *
+      (if col3 .eikonal (σ 5).2 = col3 (.quark f) (σ 4).2 then 1 else 0) *
+      ((if col3 (.quark f) (σ 0).2 = col3 (.antiquark f) (σ 2).2 then 1 else 0) *
+      ((if col3 (.antiquark f) (σ 1).2 = col3 (.quark f) (σ 4).2 then 1 else 0) *
+      (if col3 .eikonal (σ 3).2 = col3 .eikonal (σ 5).2 then 1 else 0))) := by
+  simp (config := {decide := true}) [colorFactorD, Fin.prod_univ_succ, Finset.prod_filter, isPdfOp,
+    findField, hList, List.finRange_succ, Term.base, Parton.toField, FieldKind.dual] <;>
+  by_cases h1 : col3 .eikonal (σ 3).2 = col3 (.antiquark f) (σ 2).2 <;>
+  by_cases h2 : col3 .eikonal (σ 5).2 = col3 (.quark f) (σ 4).2 <;>
+  by_cases h3 : col3 (.quark f) (σ 0).2 = col3 (.antiquark f) (σ 2).2 <;>
+  by_cases h4 : col3 (.antiquark f) (σ 1).2 = col3 (.quark f) (σ 4).2 <;>
+  by_cases h5 : col3 .eikonal (σ 3).2 = col3 .eikonal (σ 5).2 <;>
+  simp_all
+
+set_option linter.constructorNameAsVariable false in
+/-- **[GE.E33w.h24]** The sum over index assignments [GE.E26a] of the quark tree graph is the
+density [H3.d4] at the loop momentum. -/
+theorem sum_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R : MomentumRouting (pdfTree (.quark f)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0) (L : FullLoop (pdfTree (.quark f))) :
+    ∑ σ ∈ Finset.univ.filter (fun σ : Assign (pdfTree (.quark f)) => tgtSpinOnly σ),
+      colorFactorD (Term.base k R) σ * targetFactor (Term.base k R) σ L 0 *
+        ((1 / 2 : ℂ) • gammaPlus) (spin4 ((pdfTree (.quark f)).g.field 1) (σ 1).1)
+          (spin4 ((pdfTree (.quark f)).g.field 0) (σ 0).1) =
+      k.T.treeQuarkDensity f (L default) := by
+  set G : Fin 3 × Fin 4 × Fin 4 → ℂ := fun x => ((1 / 2 : ℂ) • gammaPlus) x.2.2 x.2.1 *
+    k.T.amp [(.quark f, true), (.antiquark f, false)] ![L default, L default]
+      (Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim)) (Fin.cons x.1 (Fin.cons x.1 finZeroElim)) with hG
+  have e : k.T.treeQuarkDensity f (L default) = ∑ x, G x := by
+    simp only [TargetSubgraph.treeQuarkDensity, Fintype.sum_prod_type, hG]
+  let φ : Fin 3 × Fin 4 × Fin 4 → Assign (pdfTree (.quark f)) := fun x h =>
+    treeIdx ((pdfTree (.quark f)).g.field h) (![x.2.1, x.2.2, 0, 0, 0, 0] h) x.1
+  rw [e]
+  symm
+  have hval : ∀ x, G x = colorFactorD (Term.base k R) (φ x) *
+      targetFactor (Term.base k R) (φ x) L 0 *
+        ((1 / 2 : ℂ) • gammaPlus) (spin4 ((pdfTree (.quark f)).g.field 1) (φ x 1).1)
+          (spin4 ((pdfTree (.quark f)).g.field 0) (φ x 0).1) := by
+    intro x
+    have h1 : colorFactorD (Term.base k R) (φ x) = 1 := by
+      rw [colorFactorD_pdfTree_quark]
+      rw [if_pos (show col3 FieldKind.eikonal (φ x 3).2 = col3 (FieldKind.antiquark f) (φ x 2).2
+          from rfl), if_pos (show col3 FieldKind.eikonal (φ x 5).2 = col3 (FieldKind.quark f) (φ x 4).2
+          from rfl), if_pos (show col3 (FieldKind.quark f) (φ x 0).2 =
+          col3 (FieldKind.antiquark f) (φ x 2).2 from rfl), if_pos (show col3 (FieldKind.antiquark f)
+          (φ x 1).2 = col3 (FieldKind.quark f) (φ x 4).2 from rfl), if_pos (show col3 FieldKind.eikonal
+          (φ x 3).2 = col3 FieldKind.eikonal (φ x 5).2 from rfl)]
+      norm_num
+    rw [h1, one_mul, targetFactor_pdfTree_quark f k R hc hq, mul_comm]
+    rfl
+  refine Finset.sum_bij_ne_zero (fun x _ _ => φ x) ?_ ?_ ?_ ?_
+  · intro x _ _
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    intro h hh
+    fin_cases h <;> first | rfl | exact absurd rfl hh
+  · intro x _ _ y _ _ hxy
+    have h0 : (x.2.1, x.1) = (y.2.1, y.1) := congrFun hxy 0
+    have h1 : (x.2.2, x.1) = (y.2.2, y.1) := congrFun hxy 1
+    simp only [Prod.mk.injEq] at h0 h1
+    exact Prod.ext h0.2 (Prod.ext h0.1 h1.1)
+  · intro σ hσ hne
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hσ
+    have hcf : colorFactorD (Term.base k R) σ ≠ 0 := left_ne_zero_of_mul (left_ne_zero_of_mul hne)
+    rw [colorFactorD_pdfTree_quark] at hcf
+    have a1 : col3 .eikonal (σ 3).2 = col3 (.antiquark f) (σ 2).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have a2 : col3 .eikonal (σ 5).2 = col3 (.quark f) (σ 4).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have a3 : col3 (.quark f) (σ 0).2 = col3 (.antiquark f) (σ 2).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have a4 : col3 (.antiquark f) (σ 1).2 = col3 (.quark f) (σ 4).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have a5 : col3 .eikonal (σ 3).2 = col3 .eikonal (σ 5).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have e1 : @Eq (Fin 3) (σ 3).2 (σ 2).2 := a1
+    have e2 : @Eq (Fin 3) (σ 5).2 (σ 4).2 := a2
+    have e3 : @Eq (Fin 3) (σ 0).2 (σ 2).2 := a3
+    have e4 : @Eq (Fin 3) (σ 1).2 (σ 4).2 := a4
+    have e5 : @Eq (Fin 3) (σ 3).2 (σ 5).2 := a5
+    have s2 : @Eq (Fin 4) (σ 2).1 0 := hσ 2 (by simp)
+    have s4 : @Eq (Fin 4) (σ 4).1 0 := hσ 4 (by simp)
+    have hφ : φ ((σ 0).2, (σ 0).1, (σ 1).1) = σ := by
+      funext h
+      fin_cases h
+      · rfl
+      · exact Prod.ext rfl (e3.trans (e1.symm.trans (e5.trans (e2.trans e4.symm))))
+      · exact Prod.ext s2.symm e3
+      · exact Prod.ext rfl (e3.trans e1.symm)
+      · exact Prod.ext s4.symm (e3.trans (e1.symm.trans (e5.trans e2)))
+      · exact Prod.ext rfl (e3.trans (e1.symm.trans e5))
+    refine ⟨_, Finset.mem_univ _, ?_, hφ⟩
+    rw [hval, hφ]
+    exact hne
+  · intro x _ _
+    exact hval x
+
+/-- **[GE.E33w.h26]** The pre-integrand [GE.E26] of the quark tree graph: labelling factor times
+the density [H3.d4]. -/
+theorem preIntegrandD_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : ℝ)
+    (hk : k.pdf = some (.quark f, ξ)) (R : MomentumRouting (pdfTree (.quark f)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0) (H : HardSplit (pdfTree (.quark f)))
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * k.T.treeQuarkDensity f (H.loops default) := by
+  have hs : (Term.base k R).kin.pdf.isSome := by simp [Term.base, hk]
+  rw [preIntegrandD, if_pos hs]
+  unfold pdfPreIntegrandD
+  rw [pdfChain_pdfTree_quark f k ξ hk R]
+  have hT : (List.finRange (pdfTree (.quark f)).g.nV).find?
+      (fun v => (pdfTree (.quark f)).g.kind v == .target) = some 0 := by
+    simp (config := {decide := true}) [List.finRange_succ]
+  have hcl : closedFermionLoops (Γ := pdfTree (.quark f)) = 0 := by
+    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark, nextQuark]
+  have he : eikLinesD (Term.base k R) H η = 1 := by
+    simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
+      Parton.toField, FieldKind.dual]
+  simp only [hT, List.head?_cons, List.getLast?_singleton, hcl, he,
+    pdfMatD_pdfTree_quark f k R H η d 1, gamma_cvec_n_eq_gammaPlus, pow_zero, mul_one]
+  rw [← sum_pdfTree_quark f k R hc hq H.loops]
+  refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
+  rfl
+
+/-- **[GE.E33w.h25]** Integral over functions on a one-point type. -/
+theorem integral_fun_unique_pdfTree {ι : Type*} [Unique ι] [Fintype ι] (g : ℝ → ℂ) :
+    ∫ x : ι → ℝ, g (x default) = ∫ y : ℝ, g y := by
+  have e : (inferInstance : Fintype ι) = Unique.fintype := Subsingleton.elim _ _
+  subst e
+  exact (volume_preserving_funUnique ι ℝ).integral_comp' g
+
+/-- **[GE.E33w.h27]** The `d`-dimensional value at fixed light-front variables [GE.E29] of the quark
+tree graph: `(2π)^{−4}` times the labelling factor times the `k⁻` integral of the density. -/
+theorem termEvalDAt_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : ℝ)
+    (hk : k.pdf = some (.quark f, ξ)) (R : MomentumRouting (pdfTree (.quark f)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0) (ℓ : LoopMomenta (pdfTree (.quark f)))
+    (η : ℝ) (ε : ℂ) :
+    termEvalDAt (Term.base k R) false 0 0 ℓ η ε = ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
+      (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        ∫ m : ℝ, k.T.treeQuarkDensity f ⟨(ℓ default).1, m, (ℓ default).2⟩) := by
+  have hl : (2 * Real.pi : ℂ) ^ (4 * (pdfTree (.quark f)).g.loops) = (2 * Real.pi : ℂ) ^ 4 := by
+    rw [loops_pdfTree]
+  have hU : ∫ x : FreeLoop (Term.base k R) → ℝ,
+      k.T.treeQuarkDensity f ⟨(ℓ default).1, x default, (ℓ default).2⟩ =
+      ∫ y : ℝ, k.T.treeQuarkDensity f ⟨(ℓ default).1, y, (ℓ default).2⟩ :=
+    integral_fun_unique_pdfTree (fun y => k.T.treeQuarkDensity f ⟨(ℓ default).1, y, (ℓ default).2⟩)
+  simp only [termEvalDAt, hl, cutJac_pdfTree, hardMap_pdfTree,
+    preIntegrandD_pdfTree_quark f k ξ hk R hc hq, Bool.false_eq_true, ite_false,
+    Complex.ofReal_one, one_mul, mul_one, integral_const_mul]
+  rw [hU]
+
+/-- **[GE.E33w.h28]** Integral against the pinned measure [GE.E31a] on a one-point type: the
+transverse integral at the pinned plus component. -/
+theorem integral_pin_pdfTree {ι : Type*} [Unique ι] [Fintype ι] (x : ℝ) (g : LF.Momentum → ℂ) :
+    ∫ ℓ : ι → LF.Momentum, g (ℓ default) ∂pinMeasure (fun _ => some x) =
+      ∫ kT : EuclideanSpace ℝ (Fin 2), g (x, kT) := by
+  have e : (inferInstance : Fintype ι) = Unique.fintype := Subsingleton.elim _ _
+  subst e
+  refine ((measurePreserving_funUnique ((Measure.dirac x).prod volume) ι).integral_comp' g).trans ?_
+  rw [Measure.dirac_prod, (measurableEmbedding_prodMk_left x).integral_map]
+
+/-- **[GE.E33w] The [G.36] value of the quark tree graph in correlator form:** `pdfTree (.quark f)`
+has value `1/(3!·6!)` (its labelling factor, Q-D2) times Collins (6.31) at lowest order [GE.E33u],
+at every `ε` and scale (no power of `g_s`). The operator matrix `γ(cvec n)` [GE.27g] is [H3.d5]'s
+`γ⁺` ([GE.E33ag]). -/
+theorem pdfGraphValue_pdfTree_quark (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (ξ μ : ℝ) (ε : ℂ) :
+    pdfGraphValue th D ct T (.quark f) (pdfTree (.quark f)) ξ μ ε =
+      1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        collinsTreePdf T (T.treeQuarkDensity f) ξ := by
+  obtain ⟨R, hc, hq, hv⟩ := pdfGraphValue_pdfTree_reduce th D ct T (.quark f) (by simp) ξ μ ε
+  rw [hv, pinPlus_pdfTree _ _ ξ rfl R hc hq]
+  refine Filter.Tendsto.limUnder_eq (tendsto_const_nhds.congr fun η => ?_)
+  symm
+  refine (integral_congr_ae (ae_of_all _ fun ℓ => termEvalDAt_pdfTree_quark f
+    ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (.quark f, ξ)⟩ ξ rfl R hc hq ℓ η ε)).trans ?_
+  refine (integral_pin_pdfTree (ι := Fin (pdfTree (.quark f)).g.loops) (ξ * T.Pplus)
+    (fun p : LF.Momentum => ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
+      (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        ∫ m : ℝ, T.treeQuarkDensity f ⟨p.1, m, p.2⟩))).trans ?_
+  rw [integral_const_mul, integral_const_mul, collinsTreePdf]
+  ring
+
+/-- **[GE.E33x.h1] The PDF chain of the antiquark tree graph** [GE.E32]: `hs₁ = [1]` (the quark
+half-edge at the target, towards the right operator), `hs₂ = [2]` (from the left operator back to
+the target), operator sign `antiquarkOpSign` [GE.E13b]. -/
+theorem pdfChain_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : ℝ)
+    (hk : k.pdf = some (.antiquark f, ξ)) (R : MomentumRouting (pdfTree (.antiquark f))) :
+    pdfChain (Term.base k R) = some ([1], [2], antiquarkOpSign) := by
+  simp [pdfChain, Term.base, hk, hList, walkQuark, nextQuark, findField, isPdfOp,
+    List.finRange, List.find?, Parton.toField, FieldKind.dual]
+  rfl
+
+/-- **[GE.E33x.h2] The PDF chain matrix of the antiquark tree graph** is the operator's `s γ⁺/2`
+[GE.E13a] (no gluons). -/
+theorem pdfMatD_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (pdfTree (.antiquark f))) (H : HardSplit (pdfTree (.antiquark f))) (η : ℝ)
+    (d s : ℂ) :
+    pdfMatD (Term.base k R) H η d [1] [2] s = (s / 2) • DiracModel4.γ (cvec ⟨0, 1, 0⟩) := by
+  have hg : gluonReps (Γ := pdfTree (.antiquark f)) = [] := by
+    simp [gluonReps, List.finRange, Parton.toField, FieldKind.dual]
+  simp [pdfMatD, hg, pdfLineD, chainElemsD, quarkLineD, Term.base, matLine, fone, fmul, fsmul,
+    pdfJunction, List.finRange, flatMatD_vec]
+
+/-- **[GE.E33x.h3]** The target factor [GE.E11] of the antiquark tree graph: `T.amp` of the leg pair
+`(q̄, q)` at leg momenta `(ℓ, ℓ)`, with the labels of half-edges `0` and `1`. -/
+theorem targetFactor_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R : MomentumRouting (pdfTree (.antiquark f)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0)
+    (σ : Assign (pdfTree (.antiquark f))) (L : FullLoop (pdfTree (.antiquark f))) :
+    targetFactor (Term.base k R) σ L 0 = k.T.amp [(.antiquark f, true), (.quark f, false)]
+      ![L default, L default] (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
+      (Fin.cons (σ 0).2 (Fin.cons (σ 1).2 finZeroElim)) := by
+  dsimp only [targetFactor]
+  have hm : ∀ h, (Term.base k R).vertexMom h L = lineMomentum R k.q h L := fun h => by
+    simp [Term.vertexMom, Term.base, MomSub.id_apply]
+  congr 1
+  · funext j
+    fin_cases j
+    · change (Term.base k R).vertexMom 0 L = L default
+      rw [hm, lineMomentum_pdfTree _ R hc hq]
+      simp
+    · change lcNeg ((Term.base k R).vertexMom 1 L) = L default
+      rw [hm, lineMomentum_pdfTree _ R hc hq]
+      simp [lcNeg]
+  all_goals funext j; fin_cases j <;> rfl
+
+/-- **[GE.E33x.h4]** The colour factor [GE.E25] of the antiquark tree graph: the `δ`s of the operator
+vertices and of the three lines. -/
+theorem colorFactorD_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (pdfTree (.antiquark f))) (σ : Assign (pdfTree (.antiquark f))) :
+    colorFactorD (Term.base k R) σ =
+      (if col3 .eikonal (σ 3).2 = col3 (.quark f) (σ 2).2 then 1 else 0) *
+      (if col3 .eikonal (σ 5).2 = col3 (.antiquark f) (σ 4).2 then 1 else 0) *
+      ((if col3 (.antiquark f) (σ 0).2 = col3 (.quark f) (σ 2).2 then 1 else 0) *
+      ((if col3 (.quark f) (σ 1).2 = col3 (.antiquark f) (σ 4).2 then 1 else 0) *
+      (if col3 .eikonal (σ 3).2 = col3 .eikonal (σ 5).2 then 1 else 0))) := by
+  simp (config := {decide := true}) [colorFactorD, Fin.prod_univ_succ, Finset.prod_filter, isPdfOp,
+    findField, hList, List.finRange_succ, Term.base, Parton.toField, FieldKind.dual] <;>
+  by_cases h1 : col3 .eikonal (σ 3).2 = col3 (.quark f) (σ 2).2 <;>
+  by_cases h2 : col3 .eikonal (σ 5).2 = col3 (.antiquark f) (σ 4).2 <;>
+  by_cases h3 : col3 (.antiquark f) (σ 0).2 = col3 (.quark f) (σ 2).2 <;>
+  by_cases h4 : col3 (.quark f) (σ 1).2 = col3 (.antiquark f) (σ 4).2 <;>
+  by_cases h5 : col3 .eikonal (σ 3).2 = col3 .eikonal (σ 5).2 <;>
+  simp_all
+
+set_option linter.constructorNameAsVariable false in
+/-- **[GE.E33x.h5]** The sum over index assignments [GE.E26a] of the antiquark tree graph, with the
+chain matrix indexed `M[σ 0, σ 1]` as [GE.E26a] does for this graph ([GE.E33x.h1]):
+`Σ_{c,i,j} (γ⁺/2)_{ij} Φ̄_{ic,jc}` (see B31, E33x transpose). -/
+theorem sum_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (R : MomentumRouting (pdfTree (.antiquark f)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0) (L : FullLoop (pdfTree (.antiquark f))) :
+    ∑ σ ∈ Finset.univ.filter (fun σ : Assign (pdfTree (.antiquark f)) => tgtSpinOnly σ),
+      colorFactorD (Term.base k R) σ * targetFactor (Term.base k R) σ L 0 *
+        ((1 / 2 : ℂ) • gammaPlus) (spin4 ((pdfTree (.antiquark f)).g.field 0) (σ 0).1)
+          (spin4 ((pdfTree (.antiquark f)).g.field 1) (σ 1).1) =
+      ∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) i j *
+        k.T.amp [(.antiquark f, true), (.quark f, false)] ![L default, L default]
+          (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim)) := by
+  set G : Fin 3 × Fin 4 × Fin 4 → ℂ := fun x => ((1 / 2 : ℂ) • gammaPlus) x.2.1 x.2.2 *
+    k.T.amp [(.antiquark f, true), (.quark f, false)] ![L default, L default]
+      (Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim)) (Fin.cons x.1 (Fin.cons x.1 finZeroElim)) with hG
+  have e : (∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) i j *
+        k.T.amp [(.antiquark f, true), (.quark f, false)] ![L default, L default]
+          (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim))) =
+      ∑ x, G x := by
+    simp only [Fintype.sum_prod_type, hG]
+  let φ : Fin 3 × Fin 4 × Fin 4 → Assign (pdfTree (.antiquark f)) := fun x h =>
+    treeIdx ((pdfTree (.antiquark f)).g.field h) (![x.2.1, x.2.2, 0, 0, 0, 0] h) x.1
+  rw [e]
+  symm
+  have hval : ∀ x, G x = colorFactorD (Term.base k R) (φ x) *
+      targetFactor (Term.base k R) (φ x) L 0 *
+        ((1 / 2 : ℂ) • gammaPlus) (spin4 ((pdfTree (.antiquark f)).g.field 0) (φ x 0).1)
+          (spin4 ((pdfTree (.antiquark f)).g.field 1) (φ x 1).1) := by
+    intro x
+    have h1 : colorFactorD (Term.base k R) (φ x) = 1 := by
+      rw [colorFactorD_pdfTree_antiquark]
+      rw [if_pos (show col3 FieldKind.eikonal (φ x 3).2 = col3 (FieldKind.quark f) (φ x 2).2
+          from rfl), if_pos (show col3 FieldKind.eikonal (φ x 5).2 = col3 (FieldKind.antiquark f) (φ x 4).2
+          from rfl), if_pos (show col3 (FieldKind.antiquark f) (φ x 0).2 =
+          col3 (FieldKind.quark f) (φ x 2).2 from rfl), if_pos (show col3 (FieldKind.quark f)
+          (φ x 1).2 = col3 (FieldKind.antiquark f) (φ x 4).2 from rfl), if_pos (show col3 FieldKind.eikonal
+          (φ x 3).2 = col3 FieldKind.eikonal (φ x 5).2 from rfl)]
+      norm_num
+    rw [h1, one_mul, targetFactor_pdfTree_antiquark f k R hc hq, mul_comm]
+    rfl
+  refine Finset.sum_bij_ne_zero (fun x _ _ => φ x) ?_ ?_ ?_ ?_
+  · intro x _ _
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    intro h hh
+    fin_cases h <;> first | rfl | exact absurd rfl hh
+  · intro x _ _ y _ _ hxy
+    have h0 : (x.2.1, x.1) = (y.2.1, y.1) := congrFun hxy 0
+    have h1 : (x.2.2, x.1) = (y.2.2, y.1) := congrFun hxy 1
+    simp only [Prod.mk.injEq] at h0 h1
+    exact Prod.ext h0.2 (Prod.ext h0.1 h1.1)
+  · intro σ hσ hne
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hσ
+    have hcf : colorFactorD (Term.base k R) σ ≠ 0 := left_ne_zero_of_mul (left_ne_zero_of_mul hne)
+    rw [colorFactorD_pdfTree_antiquark] at hcf
+    have a1 : col3 .eikonal (σ 3).2 = col3 (.quark f) (σ 2).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have a2 : col3 .eikonal (σ 5).2 = col3 (.antiquark f) (σ 4).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have a3 : col3 (.antiquark f) (σ 0).2 = col3 (.quark f) (σ 2).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have a4 : col3 (.quark f) (σ 1).2 = col3 (.antiquark f) (σ 4).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have a5 : col3 .eikonal (σ 3).2 = col3 .eikonal (σ 5).2 := by
+      by_contra h; apply hcf; rw [if_neg h]; ring
+    have e1 : @Eq (Fin 3) (σ 3).2 (σ 2).2 := a1
+    have e2 : @Eq (Fin 3) (σ 5).2 (σ 4).2 := a2
+    have e3 : @Eq (Fin 3) (σ 0).2 (σ 2).2 := a3
+    have e4 : @Eq (Fin 3) (σ 1).2 (σ 4).2 := a4
+    have e5 : @Eq (Fin 3) (σ 3).2 (σ 5).2 := a5
+    have s2 : @Eq (Fin 4) (σ 2).1 0 := hσ 2 (by simp)
+    have s4 : @Eq (Fin 4) (σ 4).1 0 := hσ 4 (by simp)
+    have hφ : φ ((σ 0).2, (σ 0).1, (σ 1).1) = σ := by
+      funext h
+      fin_cases h
+      · rfl
+      · exact Prod.ext rfl (e3.trans (e1.symm.trans (e5.trans (e2.trans e4.symm))))
+      · exact Prod.ext s2.symm e3
+      · exact Prod.ext rfl (e3.trans e1.symm)
+      · exact Prod.ext s4.symm (e3.trans (e1.symm.trans (e5.trans e2)))
+      · exact Prod.ext rfl (e3.trans (e1.symm.trans e5))
+    refine ⟨_, Finset.mem_univ _, ?_, hφ⟩
+    rw [hval, hφ]
+    exact hne
+  · intro x _ _
+    exact hval x
+
+/-- **[GE.E33x.h6]** The pre-integrand [GE.E26] of the antiquark tree graph: labelling factor
+times `Σ_{c,i,j} (γ⁺/2)_{ij} Φ̄_{ic,jc}` at the loop momentum ([GE.E33x.h5]). -/
+theorem preIntegrandD_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : ℝ)
+    (hk : k.pdf = some (.antiquark f, ξ)) (R : MomentumRouting (pdfTree (.antiquark f)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0) (H : HardSplit (pdfTree (.antiquark f)))
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        ∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) i j *
+          k.T.amp [(.antiquark f, true), (.quark f, false)] ![H.loops default, H.loops default]
+            (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim)) := by
+  have hs : (Term.base k R).kin.pdf.isSome := by simp [Term.base, hk]
+  rw [preIntegrandD, if_pos hs]
+  unfold pdfPreIntegrandD
+  rw [pdfChain_pdfTree_antiquark f k ξ hk R]
+  have hT : (List.finRange (pdfTree (.antiquark f)).g.nV).find?
+      (fun v => (pdfTree (.antiquark f)).g.kind v == .target) = some 0 := by
+    simp (config := {decide := true}) [List.finRange_succ]
+  have hcl : closedFermionLoops (Γ := pdfTree (.antiquark f)) = 0 := by
+    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark, nextQuark]
+  have he : eikLinesD (Term.base k R) H η = 1 := by
+    simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
+      Parton.toField, FieldKind.dual]
+  simp only [hT, List.head?_cons, List.getLast?_singleton, hcl, he,
+    pdfMatD_pdfTree_antiquark f k R H η d antiquarkOpSign, gamma_cvec_n_eq_gammaPlus, pow_zero,
+    mul_one]
+  rw [show (antiquarkOpSign / 2 : ℂ) = 1 / 2 by simp [antiquarkOpSign]]
+  rw [← sum_pdfTree_antiquark f k R hc hq H.loops]
+  refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
+  rfl
+
+/-- **[GE.E33x.h7]** The `d`-dimensional value at fixed light-front variables [GE.E29] of the
+antiquark tree graph, for any `ρ` equal to the sum of [GE.E33x.h6]. -/
+theorem termEvalDAt_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : ℝ)
+    (hk : k.pdf = some (.antiquark f, ξ)) (R : MomentumRouting (pdfTree (.antiquark f)))
+    (hc : ∀ j, R.coord j = 3) (hq : ∀ h, R.qCoeff h = 0) (ρ : LC → ℂ)
+    (hρ : ∀ p, ρ p = ∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) i j *
+      k.T.amp [(.antiquark f, true), (.quark f, false)] ![p, p]
+        (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim)))
+    (ℓ : LoopMomenta (pdfTree (.antiquark f))) (η : ℝ) (ε : ℂ) :
+    termEvalDAt (Term.base k R) false 0 0 ℓ η ε = ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
+      (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        ∫ m : ℝ, ρ ⟨(ℓ default).1, m, (ℓ default).2⟩) := by
+  have hl : (2 * Real.pi : ℂ) ^ (4 * (pdfTree (.antiquark f)).g.loops) = (2 * Real.pi : ℂ) ^ 4 := by
+    rw [loops_pdfTree]
+  have hU : ∫ x : FreeLoop (Term.base k R) → ℝ, ρ ⟨(ℓ default).1, x default, (ℓ default).2⟩ =
+      ∫ y : ℝ, ρ ⟨(ℓ default).1, y, (ℓ default).2⟩ :=
+    integral_fun_unique_pdfTree (fun y => ρ ⟨(ℓ default).1, y, (ℓ default).2⟩)
+  simp only [termEvalDAt, hl, cutJac_pdfTree, hardMap_pdfTree,
+    preIntegrandD_pdfTree_antiquark f k ξ hk R hc hq, ← hρ, Bool.false_eq_true, ite_false,
+    Complex.ofReal_one, one_mul, mul_one, integral_const_mul]
+  rw [hU]
+
+/-- **[GE.E33x.h8] The [G.36] value of the antiquark tree graph in correlator form**, for the
+density `ρ = Σ_{c,i,j} (γ⁺/2)_{ij} Φ̄_{ic,jc}` that [GE.E26a] produces (Q-G8: `Φ̄_{ab} ∝ (v v̄)_{ba}`):
+`1/(3!·6!)` times [GE.E33u] of `ρ`; [GE.E33t] is this `ρ`, so it gives [GE.E33x]. -/
+theorem pdfGraphValue_pdfTree_antiquark_of (th : QCDTheory)
+    (D : DimReg) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f : Fin th.nf) (ξ μ : ℝ)
+    (ε : ℂ) (ρ : LC → ℂ)
+    (hρ : ∀ p, ρ p = ∑ c : Fin 3, ∑ i : Fin 4, ∑ j : Fin 4, ((1 / 2 : ℂ) • gammaPlus) i j *
+      T.amp [(.antiquark f, true), (.quark f, false)] ![p, p]
+        (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim))) :
+    pdfGraphValue th D ct T (.antiquark f) (pdfTree (.antiquark f)) ξ μ ε =
+      1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * collinsTreePdf T ρ ξ := by
+  obtain ⟨R, hc, hq, hv⟩ :=
+    pdfGraphValue_pdfTree_reduce th D ct T (.antiquark f) (by simp) ξ μ ε
+  rw [hv, pinPlus_pdfTree _ _ ξ rfl R hc hq]
+  refine Filter.Tendsto.limUnder_eq (tendsto_const_nhds.congr fun η => ?_)
+  symm
+  refine (integral_congr_ae (ae_of_all _ fun ℓ => termEvalDAt_pdfTree_antiquark f
+    ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (.antiquark f, ξ)⟩ ξ rfl R hc hq ρ hρ
+      ℓ η ε)).trans ?_
+  refine (integral_pin_pdfTree (ι := Fin (pdfTree (.antiquark f)).g.loops) (ξ * T.Pplus)
+    (fun p : LF.Momentum => ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
+      (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        ∫ m : ℝ, ρ ⟨p.1, m, p.2⟩))).trans ?_
+  rw [integral_const_mul, integral_const_mul, collinsTreePdf]
+  ring
+
+/-- **[GE.E33x] The [G.36] value of the antiquark tree graph in correlator form:**
+`pdfTree (.antiquark f)` has value `1/(3!·6!)` times Collins (6.33) at lowest order [GE.E33u].
+Proved from [GE.E33x.h8] ([GE.E33t] in the index order of B31 option (a)). -/
+theorem pdfGraphValue_pdfTree_antiquark (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (ξ μ : ℝ) (ε : ℂ) :
+    pdfGraphValue th D ct T (.antiquark f) (pdfTree (.antiquark f)) ξ μ ε =
+      1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        collinsTreePdf T (T.treeAntiquarkDensity f) ξ := by
+  exact pdfGraphValue_pdfTree_antiquark_of th D ct T f ξ μ ε (T.treeAntiquarkDensity f)
+    (fun _ => rfl)
+
+/-- **[GE.E33aa.h1]** A vertex of the tree graph is determined by its kind and its side. -/
+theorem pdfTree_vertex_inj (b : Parton nf) (u w : Fin 3)
+    (hk : (pdfTree b).g.kind u = (pdfTree b).g.kind w)
+    (hs : (pdfTree b).side u = (pdfTree b).side w) : u = w := by
+  fin_cases u <;> fin_cases w <;> simp_all
+
+/-- **[GE.E33aa.h2]** A half-edge of the tree graph is determined by its vertex and the vertex
+of its partner. -/
+theorem pdfTree_halfEdge_inj (b : Parton nf) (x y : Fin 6)
+    (hv : (pdfTree b).g.vtx x = (pdfTree b).g.vtx y)
+    (hp : (pdfTree b).g.vtx ((pdfTree b).g.pair x) = (pdfTree b).g.vtx ((pdfTree b).g.pair y)) :
+    x = y := by
+  revert hv hp
+  fin_cases x <;> fin_cases y <;> simp (config := {decide := true})
+
+/-- **[GE.E33aa.h3] The tree graph has no automorphism:** relabelling [GE.E33y] is injective in
+the pair of permutations. -/
+theorem relabel_pdfTree_injective (b : Parton nf) :
+    Function.Injective fun σ : Equiv.Perm (Fin 3) × Equiv.Perm (Fin 6) =>
+      (pdfTree b).relabel σ.1 σ.2 := by
+  rintro ⟨σV, σH⟩ ⟨τV, τH⟩ h
+  simp only [CutGraph.relabel, CutGraph.mk.injEq, FGraph.mk.injEq, heq_eq_eq, true_and] at h
+  obtain ⟨⟨hvtx, hkind, hpair, -⟩, hside⟩ := h
+  have hVs : σV.symm = τV.symm := Equiv.ext fun v =>
+    pdfTree_vertex_inj b _ _ (congrFun hkind v) (congrFun hside v)
+  have hV : σV = τV := by simpa using congrArg Equiv.symm hVs
+  subst hV
+  have hHs : σH.symm = τH.symm := by
+    refine Equiv.ext fun h => pdfTree_halfEdge_inj b _ _ (σV.injective (congrFun hvtx h)) ?_
+    have e2 : σH.symm (τH ((pdfTree b).g.pair (τH.symm h))) =
+        (pdfTree b).g.pair (σH.symm h) := by
+      rw [Equiv.symm_apply_eq]; exact (congrFun hpair h).symm
+    have e1 := congrFun hvtx (τH ((pdfTree b).g.pair (τH.symm h)))
+    simp only [Equiv.symm_apply_apply, e2] at e1
+    exact σV.injective e1
+  have hH : σH = τH := by simpa using congrArg Equiv.symm hHs
+  rw [hH]
+
+/-- **[GE.E33aa] The tree graph has `3!·6!` distinct labellings** (it has no automorphism: the
+target is the only target vertex, the two operator vertices sit on opposite sides, and the
+half-edges are told apart by their vertex and their partner's vertex, [GE.E33aa.h3]). -/
+theorem card_pdfTreeLabellings (b : Parton nf) :
+    (pdfTreeLabellings b).card = Nat.factorial 3 * Nat.factorial 6 := by
+  classical
+  rw [pdfTreeLabellings, Finset.card_image_of_injective _ (relabel_pdfTree_injective b)]
+  simp [Fintype.card_perm]
+
+/-- **[GE.E33ac.h1] An order-0 PDF graph has three vertices:** the target and the two operator
+vertices (every other vertex kind carries a power of `g_s`, as in [G.24]). First step of the
+classification of `pdfGraphs b 0` (B31, fifth run). -/
+theorem nV_of_mem_pdfGraphs_zero {Γ : CutGraph nf} {b : Parton nf}
+    (hΓ : Γ ∈ pdfGraphs nf b 0) : Γ.g.nV = 3 := by
+  classical
+  obtain ⟨hP, hk⟩ := (Set.Finite.mem_toFinset _).mp hΓ
+  obtain ⟨v, w, hvw, hv, hw, -, -, huniq⟩ := hP.ops
+  obtain ⟨t, ht⟩ := Finset.card_eq_one.mp hP.one_target
+  have htk : Γ.g.kind t = .target := by
+    have : t ∈ Γ.verticesOfKind .target := by rw [ht]; exact Finset.mem_singleton_self t
+    simpa [CutGraph.verticesOfKind] using this
+  apply le_antisymm
+  · have h1 := Γ.g.nV_le_card_zero_add_gPower
+    rw [hk, add_zero] at h1
+    refine h1.trans ?_
+    calc (Finset.univ.filter fun u => (Γ.g.kind u).gPower = 0).card
+        ≤ (Γ.verticesOfKind .target ∪ {v, w}).card := by
+          apply Finset.card_le_card
+          intro u hu
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hu
+          simp only [Finset.mem_union, CutGraph.verticesOfKind, Finset.mem_filter,
+            Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
+          have hct := hP.wf.ct_pos u
+          have hcur := hP.no_current u
+          cases hk : Γ.g.kind u <;> simp_all [VertexKind.gPower, VertexKind.ctOrder]
+      _ ≤ (Γ.verticesOfKind .target).card + ({v, w} : Finset _).card :=
+          Finset.card_union_le _ _
+      _ ≤ 1 + 2 := by rw [hP.one_target]; gcongr; exact Finset.card_le_two
+      _ = 3 := rfl
+  · have htv : t ≠ v := fun h => by rw [h, hv] at htk; cases htk
+    have htw : t ≠ w := fun h => by rw [h, hw] at htk; cases htk
+    calc 3 = ({t, v, w} : Finset (Fin Γ.g.nV)).card := by
+          rw [Finset.card_insert_of_notMem (by simp [htv, htw]),
+            Finset.card_pair hvw]
+      _ ≤ Finset.univ.card := Finset.card_le_univ _
+      _ = Γ.g.nV := by simp
+
+/-- **[GE.E33ab] The labellings of the tree graph are order-0 PDF graphs with the tree graph's
+value** (for a quark or an antiquark): the [G.36] value is invariant under relabelling. TODO. -/
+theorem pdfTreeLabellings_value (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (b : Parton th.nf) (hb : b ≠ .gluon) (ξ μ : ℝ) (ε : ℂ) :
+    ∀ Γ ∈ pdfTreeLabellings b, Γ ∈ pdfGraphs th.nf b 0 ∧
+      pdfGraphValue th D ct T b Γ ξ μ ε = pdfGraphValue th D ct T b (pdfTree b) ξ μ ε := by
+  sorry
+
+/-- **[GE.E33ac] The other order-0 PDF graphs have value `0`** (for a quark or an antiquark). A PDF
+graph with `gPower = 0` has only the target and the two operator vertices; besides the labellings
+of `pdfTree b` the operators' fields can join as follows: the two parton half-edges joined to each
+other and both Wilson-line half-edges to the target, or all four half-edges to the target. In both
+the target's legs are not one quark pair, so the PDF chain [GE.E32] is `none` and the value is
+`0`. TODO. -/
+theorem pdfGraphValue_of_not_mem_pdfTreeLabellings (th : QCDTheory) (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (b : Parton th.nf) (hb : b ≠ .gluon)
+    (ξ μ : ℝ) (ε : ℂ) :
+    ∀ Γ ∈ pdfGraphs th.nf b 0, Γ ∉ pdfTreeLabellings b →
+      pdfGraphValue th D ct T b Γ ξ μ ε = 0 := by
+  sorry
+
+/-- **[GE.E33af] The order-0 PDF is `3!·6!` times the value of the tree graph** (for a quark or an
+antiquark), from [GE.E33r], [GE.E33aa]–[GE.E33ac]. -/
+theorem treePdfD_eq_pdfTree (D : DimReg) (k : Kin nf) (b : Parton nf) (hb : b ≠ .gluon)
+    (ε : ℂ) (ξ : ℝ) :
+    treePdfD D k b ε ξ = (Nat.factorial 3 * Nat.factorial 6 : ℂ) *
+      pdfGraphValue ⟨nf, k.charge, k.gaugeParam⟩ D k.ct k.T b (pdfTree b) ξ k.μ ε := by
+  classical
+  set th : QCDTheory := ⟨nf, k.charge, k.gaugeParam⟩
+  have hL := pdfTreeLabellings_value th D k.ct k.T b hb ξ k.μ ε
+  have hZ := pdfGraphValue_of_not_mem_pdfTreeLabellings th D k.ct k.T b hb ξ k.μ ε
+  have hsub : pdfTreeLabellings b ⊆ pdfGraphs nf b 0 := fun Γ hΓ => (hL Γ hΓ).1
+  rw [treePdfD_eq_sum_pdfGraphValue, ← Finset.sum_subset hsub (fun Γ hΓ hn => hZ Γ hΓ hn),
+    Finset.sum_congr rfl (fun Γ hΓ => (hL Γ hΓ).2), Finset.sum_const, card_pdfTreeLabellings,
+    nsmul_eq_mul]
+  push_cast
+  ring
+
+/-- **[GE.E33ad] The order-0 quark PDF is Collins's definition (6.31) at lowest order** (B30 Q2,
+project lead 2026-12-05/06): `f⁰_q(ξ) = ∫ dk⁻ d²k_T/(2π)⁴ Σ_c tr[(γ⁺/2) Φ_{·c,·c}(k)]|_{k⁺=ξP⁺}`
+[GE.E33u], at every `ε` and scale. -/
+theorem treePdfD_quark_eq_collins (D : DimReg) (k : Kin nf) (f : Fin nf) (ε : ℂ) (ξ : ℝ) :
+    treePdfD D k (.quark f) ε ξ = collinsTreePdf k.T (k.T.treeQuarkDensity f) ξ := by
+  rw [treePdfD_eq_pdfTree D k _ (by simp) ε ξ, pdfGraphValue_pdfTree_quark]
+  field_simp
+
+/-- **[GE.E33ae] The order-0 antiquark PDF is Collins's definition (6.33) at lowest order**
+(B30 Q2, project lead 2026-12-05/06):
+`f⁰_q̄(ξ) = ∫ dk⁻ d²k_T/(2π)⁴ Σ_c tr[(γ⁺/2) Φ̄_{·c,·c}(k)]|_{k⁺=ξP⁺}` [GE.E33u]. -/
+theorem treePdfD_antiquark_eq_collins (D : DimReg) (k : Kin nf) (f : Fin nf) (ε : ℂ) (ξ : ℝ) :
+    treePdfD D k (.antiquark f) ε ξ = collinsTreePdf k.T (k.T.treeAntiquarkDensity f) ξ := by
+  rw [treePdfD_eq_pdfTree D k _ (by simp) ε ξ, pdfGraphValue_pdfTree_antiquark]
+  field_simp
+
+
+end GE
+
+
+end DISFact
+
