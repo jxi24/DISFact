@@ -86,6 +86,13 @@ theorem vertexCorrLeft_isDIS (f : Fin nf) : (vertexCorrLeft f).IsDIS where
   target_cut := by
     intro v hv s; fin_cases v <;> simp at hv
     cases s; exacts [⟨4, rfl, rfl⟩, ⟨2, rfl, rfl⟩]
+  photon_reach := by
+    intro v hv; fin_cases v
+    · simp at hv
+    · exact ⟨1, f, rfl, .refl⟩
+    · exact ⟨2, f, rfl, .refl⟩
+    · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 0, rfl, rfl⟩⟩
+    · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 9, rfl, rfl⟩⟩
 
 /-- **[GE.25b]** It is in `disGraphs nf 2`. -/
 theorem vertexCorrLeft_mem_disGraphs (f : Fin nf) : vertexCorrLeft f ∈ disGraphs nf 2 := by

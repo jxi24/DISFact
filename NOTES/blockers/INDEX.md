@@ -39,4 +39,4 @@ B27 | decided-work-open | vertex agreement lemma vacuous on main; option (a): st
 B28 | resolved | P0.G4 / P0.G4a massless analytic core closed (issue #46) | NOTES/blockers/B28.md
 B29 | decided-work-open | real interference cut has no collinear region (Q-D3); option (a), relax Q-D3 | NOTES/blockers/B29.md
 B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only value; option (a), Q1-Q3; f0_b = full order-0 PDF (#40) | NOTES/blockers/B30.md
-B32 | open | P4.d1.2: (a), (d) decided and implemented; [RG.ex5] targetTadpole (QCD vertex hanging on T, K_H ≠ 0) breaks it again; options (e)/(c) | NOTES/blockers/B32.md
+B32 | open | P4.d1.2: (a), (d), (e) decided and implemented; enumeration (scripts/b32_region_enum.py) leaves one k=2 topology (only region {T,a,b}, K_H ≠ 0); options (c)/(f)/(a'') | NOTES/blockers/B32.md

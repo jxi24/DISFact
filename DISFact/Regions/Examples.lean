@@ -13,6 +13,8 @@ vacuous:
   line; under the old Q-D3 clause only `{T}` and `{T, a, b}` were regions);
 * `catEars f`: a `gPower = 0` graph in which both quark lines of each current vertex run into the
   target blob (four target legs); it is a DIS graph with no region ([RG.ex1]);
+* `targetTadpole f`: the handbag with a gluon two-point counterterm hanging on the target blob
+  alone; it is not a DIS graph (`photon_reach`, B32 (e)) and shows why ([RG.ex5]);
 * `handbagFlip f`: the handbag with the target blob on the right of the cut; it is not a DIS graph
   (decision Q-D1b, 2026-12-02), so the double counting of [G.25] is gone.
 
@@ -108,6 +110,11 @@ theorem handbag_isDIS (f : Fin nf) : (handbag f).IsDIS where
   target_cut := by
     intro v hv s; fin_cases v <;> simp at hv
     cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+  photon_reach := by
+    intro v hv; fin_cases v
+    · simp at hv
+    · exact ⟨1, f, rfl, .refl⟩
+    · exact ⟨2, f, rfl, .refl⟩
 
 /-- **[G.43b]** The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02: graphs are indexed
 by their power of `g_s`). -/
@@ -166,6 +173,13 @@ theorem realEmission_isDIS (f : Fin nf) : (realEmission f).IsDIS where
   target_cut := by
     intro v hv s; fin_cases v <;> simp at hv
     cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+  photon_reach := by
+    intro v hv; fin_cases v
+    · simp at hv
+    · exact ⟨1, f, rfl, .refl⟩
+    · exact ⟨2, f, rfl, .refl⟩
+    · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 6, rfl, rfl⟩⟩
+    · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 10, rfl, rfl⟩⟩
 
 /-- **[G.44b]** The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02). -/
 theorem realEmission_gPower (f : Fin nf) : (realEmission f).g.gPower = 2 := by
@@ -431,7 +445,12 @@ theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
     target_side := by intro v hv; fin_cases v <;> simp_all
     target_cut := by
       intro v hv s; fin_cases v <;> simp at hv
-      cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩] }
+      cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+    photon_reach := by
+      intro v hv; fin_cases v
+      · simp at hv
+      · exact ⟨1, f, rfl, .refl⟩
+      · exact ⟨2, f, rfl, .refl⟩ }
 
 /-- **[RG.ex1]** The cat's-ears graph has no region: on the left of the cut both legs of the
 current vertex attach to `A ∋ target`, and both are quark-like. -/
@@ -446,12 +465,13 @@ theorem catEars_isEmpty_region (f : Fin nf) : IsEmpty (Region (catEars f)) := by
     simp [CutGraph.attachments, h0, h1]
   exact absurd (hA.attach_one_quark true 0 m0 1 m1 trivial trivial) (by simp)
 
-/-! ### B32: a DIS graph with a QCD vertex hanging on the target -/
+/-! ### B32: a QCD vertex hanging on the target (not a DIS graph since B32 (e)) -/
 
 /-- **[G.46] Target tadpole** for flavor `f`: the handbag graph [G.43] with a gluon two-point
 counterterm vertex `ctGluon 1` both of whose gluon legs run into the target blob. Vertices: `0`
 target, `1` current (left), `2` current (right), `3` the counterterm vertex (left). Its target
-legs lie on both sides of the cut (B32 (d)). -/
+legs lie on both sides of the cut (B32 (d)), but it is not a DIS graph ([G.46a], B32 (e)): it
+illustrates why the vertices hanging on the target alone are excluded. -/
 abbrev targetTadpole (f : Fin nf) : CutGraph nf where
   g :=
     { nV := 4
@@ -464,34 +484,29 @@ abbrev targetTadpole (f : Fin nf) : CutGraph nf where
         .gluon, .gluon, .gluon, .gluon] }
   side := ![true, true, false, true]
 
-/-- **[G.46a]** The target tadpole is a DIS cut graph with `gPower = 2`. -/
-theorem targetTadpole_mem_disGraphs (f : Fin nf) : targetTadpole f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
-  exact
-  { wf :=
-      { no_external := by intro h; fin_cases h <;> simp
-        dual := by intro h; fin_cases h <;> rfl
-        no_target_selfloop := by intro h; fin_cases h <;> simp
-        signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
-        ct_pos := by intro v j; fin_cases v <;> (simp [VertexKind.ctOrder]; try omega)
-        connected := FGraph.connected_of_root _ 0 fun v => by
-          fin_cases v
-          · rfl
-          · exact .single ⟨0, rfl, rfl⟩
-          · exact .single ⟨1, rfl, rfl⟩
-          · exact .single ⟨6, rfl, rfl⟩ }
-    one_target := Finset.card_eq_one.mpr ⟨0, by
-      ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
-    currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
-      intro u f'' hu; fin_cases u <;> simp_all⟩
-    no_eikonal := by intro v; fin_cases v <;> simp
-    no_pdfOp := by intro v a; fin_cases v <;> simp
-    cut_ok := by intro h _; fin_cases h <;> trivial
-    target_side := by intro v hv; fin_cases v <;> simp_all
-    target_cut := by
-      intro v hv s; fin_cases v <;> simp at hv
-      cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩] }
+/-- **[G.46a] The target tadpole is not a DIS graph** (B32 (e), decision of the project lead,
+2026-12-07): the counterterm vertex reaches the photon vertices only through the target blob, so
+`photon_reach` fails. It satisfies every other clause of [G.20] and has `gPower = 2`; before (e)
+it was in `disGraphs nf 2` and broke [P4.d1.2] ([RG.ex5]). -/
+theorem targetTadpole_not_isDIS (f : Fin nf) : ¬ (targetTadpole f).IsDIS := fun hD => by
+  obtain ⟨w, f', hw, hp⟩ := hD.photon_reach 3 (by simp)
+  have key : ∀ y, Relation.ReflTransGen (fun a b => (targetTadpole f).g.kind a ≠ .target ∧
+      (targetTadpole f).g.kind b ≠ .target ∧ ∃ h, (targetTadpole f).g.vtx h = a ∧
+        (targetTadpole f).g.vtx ((targetTadpole f).g.pair h) = b) 3 y → y = 3 := by
+    intro y hy
+    induction hy with
+    | refl => rfl
+    | tail _ hst ih =>
+      obtain ⟨-, hb, h, hh, hh'⟩ := hst
+      subst ih
+      fin_cases h <;> simp at hh <;> subst hh' <;> simp_all
+  rw [key w hp] at hw
+  simp at hw
+
+/-- **[G.46b]** The target tadpole is not in `disGraphs nf 2` (B32 (e)). -/
+theorem targetTadpole_not_mem_disGraphs (f : Fin nf) : targetTadpole f ∉ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_and]
+  exact fun h => absurd h (targetTadpole_not_isDIS f)
 
 /-- **[RG.ex5a]** `A = {target, counterterm vertex}` is a region of the target tadpole. -/
 theorem targetTadpole_isRegion (f : Fin nf) :
@@ -525,7 +540,9 @@ theorem targetTadpole_isRegion (f : Fin nf) :
 
 /-- **[RG.ex5] The target tadpole has exactly one region, `A = {target, counterterm vertex}`**
 (B32): the counterterm vertex reaches the photon vertices only through the target, so it lies in
-`A(R)` of every region. Its `A` carries `g_s^2`, so the region is top but not target-only. -/
+`A(R)` of every region. Its `A` carries `g_s^2`, so the region is top with `K_H ≠ 0` and nothing
+cancels its PDF counterterm: this is why [G.20] requires `photon_reach` (B32 (e), project lead,
+2026-12-07), which excludes the graph ([G.46a]). -/
 theorem targetTadpole_region_unique (f : Fin nf) (R : Region (targetTadpole f)) :
     R.A = {0, 3} := by
   obtain ⟨A, hA⟩ := R
