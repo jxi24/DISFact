@@ -1,4 +1,4 @@
-# DISFact: instructions for Codex agents
+# DISFact: instructions for Codex and Antigravity agents
 
 You are an agent on DISFact (Lean 4 + Mathlib v4.36.0, leading-twist collinear factorization for
 inclusive DIS, Collins *Foundations of Perturbative QCD*). The project's rules are in `CLAUDE.md`
@@ -21,14 +21,13 @@ through your PR; the project lead (or the lead engineer, a Claude session) revie
   `sorry`, move on.
 
 ## Git
-- Work only on your task branch, in the worktree the launcher gave you. Never commit on `main`,
-  never force-push, never merge a PR, never commit `refs/` (copyrighted books).
-- Merge main with `git fetch origin && git merge origin/main` (recipe: `.claude/skills/merge-main/SKILL.md`).
-- Commit messages name blueprint IDs (e.g. "GE.E33ab: relabel invariance of pdfGraphValue") and end
-  with the line `Agent: Codex`.
-- PR description: follow `.claude/skills/pr-handoff/SKILL.md` (Handoff ≤ 10 lines, table of blueprint
-  IDs with status, every statement/definition changed old → new with the decision that approved
-  it, decisions needed). Open PRs as drafts with `gh pr create --draft`.
+- Do not stage, commit, push or ask for escalation (Codex's sandbox keeps `.git` read-only anyway;
+  Antigravity agents follow the same rule). Leave all changes in the worktree the launcher gave you; the lead reviews the diff and
+  commits it (trailer `Agent: Codex` or `Agent: Antigravity`). Never touch `main` or other worktrees, never commit `refs/`.
+- Put the PR-description text at the top of your final report, following
+  `.claude/skills/pr-handoff/SKILL.md` (Handoff ≤ 10 lines, table of blueprint IDs with status, every
+  statement/definition changed old → new with the decision that approved it, decisions needed).
+- If the branch needs `origin/main` merged, say so in the report; the lead does it.
 
 ## Builds (memory safety)
 - Never run plain `lake build` or `lake env lean` on this laptop. Full builds go to the ICER
@@ -45,6 +44,6 @@ through your PR; the project lead (or the lead engineer, a Claude session) revie
 - `PROGRESS.md`: search with `grep`, never read whole.
 
 ## Budget and report
-Aim for at most ~60 tool calls. Then: build on ICER, push, refresh the PR description, and end with
+Aim for at most ~60 tool calls. Then: build on ICER and end with
 a report of at most 15 lines: pushed commits and build status, what is proved / still `sorry` /
 TODO-def, how to resume, decisions needed (options + your recommendation).

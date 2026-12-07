@@ -10,7 +10,7 @@ Decided (by the project lead, date): <decisions that bind this run, or "none">.
 Steps, in order:
 1. <first concrete step>
 2. <...>
-3. Full ICER build, push, open or refresh the draft PR (AGENTS.md "Git").
+3. Full ICER build; leave the changes uncommitted (AGENTS.md "Git").
 
 Stop conditions: a statement looks false → blocker entry and report; a physics convention is
 missing → report; after 3 failed approaches on a lemma → record and move on. No statement or
