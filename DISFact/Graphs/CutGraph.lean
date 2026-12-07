@@ -58,7 +58,12 @@ def verticesOfKind (k : VertexKind nf) : Finset (Fin Γ.g.nV) :=
 or its counterterm, decision of the project lead, 2026-12-03, B16) on each side of the cut, no
 Wilson-line or operator vertices, admissible cut species, and the target blob is assigned the left
 side (`target_side`, decision Q-D1b, 2026-12-02: the target's side is free data that
-would otherwise count every graph twice). -/
+would otherwise count every graph twice). The target blob is cut (`target_cut`, decision of the
+project lead, 2026-12-07, B32 (d)): it has a leg on each side of the cut (a graph with all target
+legs on one side has no target remnant in the final state and is not a DIS graph). Every other
+vertex reaches a photon vertex without passing through the target blob (`photon_reach`, decision
+of the project lead, 2026-12-07, B32 (e)): a QCD subgraph hanging on the target alone is a target
+self-interaction, already part of the target blob's amplitude. -/
 structure IsDIS : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
@@ -69,6 +74,11 @@ structure IsDIS : Prop where
   no_pdfOp : ∀ v a, Γ.g.kind v ≠ .pdfOp a
   cut_ok : ∀ h, Γ.IsCut h → cutSpeciesOK false (Γ.g.field h)
   target_side : ∀ v, Γ.g.kind v = .target → Γ.side v = true
+  target_cut : ∀ v, Γ.g.kind v = .target → ∀ s : Bool,
+    ∃ h, Γ.g.vtx h = v ∧ Γ.side (Γ.g.vtx (Γ.g.pair h)) = s
+  photon_reach : ∀ v, Γ.g.kind v ≠ .target → ∃ w f, (Γ.g.kind w).photonFlavor = some f ∧
+    Relation.ReflTransGen (fun a b => Γ.g.kind a ≠ .target ∧ Γ.g.kind b ≠ .target ∧
+      ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b) v w
 
 /-- **[G.21] PDF cut graph for parton `a`:** well-formed, one target blob, one `pdfOp a` vertex
 on each side, no photon vertices ([G.9a]: no current and no current counterterm), admissible cut

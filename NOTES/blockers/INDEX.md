@@ -26,13 +26,17 @@ B14 | resolved | `DiracTraceRules` has a model only at d = 4 | NOTES/blockers/B1
 B15 | revisit | O1: non-pinch zeros of light-front real-target integrand; contour deformation (b') | NOTES/blockers/B15.md
 B16 | decided-work-open | no EM-current counterterm; F1 decided, Ward/finiteness remainder open | NOTES/blockers/B16.md
 B17 | parked | i0 limit of E1 products with mixed-sign real parts; phase T | NOTES/blockers/B17.md
+B18 | resolved | RG.11 approx cannot act on traced scalar integrands; S1 (GraphExpr) | NOTES/blockers/B18.md
 B19 | revisit | real target: final-state singularities in target-leg integral; option (A), revisit (B) | NOTES/blockers/B19.md
 B20 | decided-work-open | Q3/Q8 double-count S_eps; option (a), g0 = mu^eps Z_g g | NOTES/blockers/B20.md
 B21 | decided-work-open | exact K+ = 0: transverse vertex asymptote misses a zero mode; option (b)/(A) | NOTES/blockers/B21.md
 B22 | resolved | `pdfOp` fermion flow wrong on one side of the cut; option (a) done on #24 | NOTES/blockers/B22.md
 B23 | resolved | K-gluon numerator sign wrong in evaluator; fix (+ sign) merged in #24 | NOTES/blockers/B23.md
 B24 | decided-work-open | T_H hard kinematics: cut final quark off shell; option (a) | NOTES/blockers/B24.md
+B25 | decided-work-open | H5 per sum of cuts needs one routing per forward graph; H4/H5 option (i) | NOTES/blockers/B25.md
 B26 | resolved | main theorems false for i = F2 (missing x); option (b) done | NOTES/blockers/B26.md
 B27 | decided-work-open | vertex agreement lemma vacuous on main; option (a): state it against the B24 on-shell hard part (#12) | NOTES/blockers/B27.md
 B28 | resolved | P0.G4 / P0.G4a massless analytic core closed (issue #46) | NOTES/blockers/B28.md
+B29 | decided-work-open | real interference cut has no collinear region (Q-D3); option (a), relax Q-D3 | NOTES/blockers/B29.md
 B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only value; option (a), Q1-Q3; f0_b = full order-0 PDF (#40) | NOTES/blockers/B30.md
+B32 | decided-work-open | P4.d1.2: (a), (d), (e), (g) decided; (g) = [RG.5] target has ≤1 quark-like leg per side, no ghost leg; enumeration: {T} top region with h1 whenever a region exists | NOTES/blockers/B32.md

@@ -10,7 +10,7 @@ import DISFact.Foundations.Dirac
 H4 and H5 are stated for one target at a time and assumed, in the main theorems, for each target
 obeying H3 (decision of the project lead, 2026-12-02, B10), as is H1 finiteness (`FiniteFor`).
 
-* **H4** (`LeadingRegions.InclusiveDIS`): power counting — an envelope for each graph whose
+* **H4** (`LeadingRegions.InclusiveDIS`): power counting — an envelope for each forward graph whose
   integral against the cut measure, weighted by the accuracy weight `min((λ*/Q)^a, (m/λ*)^b)`, is
   power suppressed.
 * **H5** (`ApproximatorBounds`): integrability of the integrand and the remainder, and pointwise
@@ -44,8 +44,10 @@ noncomputable def accuracyWeight (m a b lam Q : ℝ) : ℝ := min ((lam / Q) ^ a
 /-- **[H4] Leading regions and power counting** for one target `T` (one loop, `gPower ≤ 2`;
 decisions 2026-12-02, Q-D1, Q-D6 and Q-RG17/D4 option 1; stated per target, decision of the
 project lead, 2026-12-02, B10). Data: accuracy exponents `a, b > 0` and a nonnegative envelope
-`E(Q, ℓ)` for each graph, such that the envelope weighted by the accuracy weight at the collinear
-scale `λ*` integrates (against `cutMeasure Γ`) to a power-suppressed amount. With H5 (pointwise
+`E(Q, ℓ)` for each forward graph `G` (per forward graph, on the loop variables shared by its cuts:
+decision of the project lead, 2026-12-04, B25 option (i)), such that the envelope weighted by the
+accuracy weight at the forward graph's collinear scale `λ*_G` ([RG.12h]) integrates (against
+`fwdMeasure G` [RG.12e]) to a power-suppressed amount. With H5 (pointwise
 accuracy relative to `E`) this encodes the Libby–Sterman result that the collinear and hard
 regions are the only leading ones (Collins §10.1). Assumed in the main theorems for each target
 obeying H3, so one pathological target cannot make H4 false for all. Statement beyond one loop:
@@ -60,25 +62,31 @@ structure LeadingRegions.InclusiveDIS (ren : MSbarScheme th D) (T : TargetSubgra
   b : ℝ
   a_pos : 0 < a
   b_pos : 0 < b
-  /-- envelope `E(Q, ℓ)` of graph `Γ` for structure function `i`, `x`, `μr` -/
-  envelope : StructFn → ℝ → ℝ → (Γ : CutGraph th.nf) → ℝ → LoopMomenta Γ → ℝ
-  envelope_nonneg : ∀ i x μr Γ Q ℓ, 0 ≤ envelope i x μr Γ Q ℓ
+  /-- envelope `E(Q, ℓ)` of the forward graph `G` for structure function `i`, `x`, `μr`, on the
+  loop variables shared by its cuts (B25 option (i)) -/
+  envelope : StructFn → ℝ → ℝ → (G : FGraph th.nf) → ℝ → FwdLoop G → ℝ
+  envelope_nonneg : ∀ i x μr G Q ℓ, 0 ≤ envelope i x μr G Q ℓ
   /-- the weighted envelope is integrable and its integral is power suppressed -/
   envelope_bound : ∀ (k : ℕ), k ≤ 2 →
-    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ Γ ∈ disGraphs th.nf k,
+    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ G ∈ forwardGraphs th.nf k,
       (∀ᶠ Q in atTop, Integrable (fun ℓ =>
-        accuracyWeight T.m a b (collinearScale T Γ Q ℓ) Q * envelope i x μr Γ Q ℓ)
-          (cutMeasure Γ)) ∧
+        accuracyWeight T.m a b (fwdCollinearScale T k G Q ℓ) Q * envelope i x μr G Q ℓ)
+          (fwdMeasure G)) ∧
       ∃ p > (0 : ℝ), ∃ N : ℕ,
-        (fun Q => ∫ ℓ, accuracyWeight T.m a b (collinearScale T Γ Q ℓ) Q *
-            envelope i x μr Γ Q ℓ ∂cutMeasure Γ) =O[atTop] powerScale T.m p N
+        (fun Q => ∫ ℓ, accuracyWeight T.m a b (fwdCollinearScale T k G Q ℓ) Q *
+            envelope i x μr G Q ℓ ∂fwdMeasure G) =O[atTop] powerScale T.m p N
 
 /-- **[H5] Approximator accuracy** for one target `T` (one loop, `gPower ≤ 2`; decisions
 2026-12-02, Q-D1, Q-D6 and Q-RG17/D4 option 1; stated per target, decision of the project lead,
 2026-12-02, B10), relative to the envelope of H4, at the collinear scale `λ* = λ*(Q, ℓ)`
-([RG.12a]), almost everywhere with respect to `cutMeasure Γ` and for all large `Q`:
-* `integrable`: the integrand and the remainder `Γ − ∑_R C_R Γ` are integrable. Individual
-  subtraction terms are *not* integrable in 4 dimensions (UV-divergent collinear `k_T` integral,
+([RG.12a]), almost everywhere and for all large `Q`, **summed over the cuts of each forward graph
+`G`** ([RG.12g]) at the loop variables shared by its cuts, with the forward graph's collinear scale
+`λ*_G` ([RG.12h]), envelope and measure `fwdMeasure G` (decisions of the project lead, 2026-12-04:
+B21 condition 1 option (A), which settles B12.5, and B25 option (i); per cut graph the remainder is
+not integrable, because of the soft endpoint of the one-loop vertex, `NOTES/blockers.md` B21):
+* `integrable`: the summed integrand and the summed remainder `Γ − ∑_R C_R Γ` are integrable.
+  Individual subtraction terms are *not* integrable in 4 dimensions (UV-divergent collinear `k_T`
+  integral,
   removed by PDF renormalization in dim reg, Collins §10.1.4; `NOTES/blockers.md` B1); they are
   integrated in dim reg instead (`regionTermValue`);
 * `collinear` (Collins §10.7, theorems 1–2 for the maximal regions): the collinear-subtracted
@@ -94,22 +102,22 @@ one loop (#48); the clauses are single-scale and bound composite subtracted inte
 structure ApproximatorBounds (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (hLR : LeadingRegions.InclusiveDIS ren T) : Prop where
   integrable : ∀ (k : ℕ), k ≤ 2 →
-    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ Γ ∈ disGraphs th.nf k,
+    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ G ∈ forwardGraphs th.nf k,
       ∀ᶠ Q in atTop,
-        Integrable (disIntegrand th ren.ct T Γ i x Q μr) (cutMeasure Γ) ∧
-        Integrable (regionRemainder th ren.ct T Γ i x Q μr) (cutMeasure Γ)
+        Integrable (sumCuts k G fun Γ => disIntegrand th ren.ct T Γ i x Q μr) (fwdMeasure G) ∧
+        Integrable (sumCuts k G fun Γ => regionRemainder th ren.ct T Γ i x Q μr) (fwdMeasure G)
   collinear : ∀ (k : ℕ), k ≤ 2 →
-    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ Γ ∈ disGraphs th.nf k,
-      ∃ C : ℝ, ∀ᶠ Q in atTop, ∀ᵐ ℓ ∂cutMeasure Γ,
-        ‖collinearSubtracted th ren.ct T Γ i x Q μr ℓ‖ ≤
-          C * (collinearScale T Γ Q ℓ / Q) ^ hLR.a * hLR.envelope i x μr Γ Q ℓ ∧
-        ‖maximalTerms th ren.ct T Γ i x Q μr ℓ‖ ≤
-          C * (collinearScale T Γ Q ℓ / Q) ^ hLR.a * hLR.envelope i x μr Γ Q ℓ
+    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ G ∈ forwardGraphs th.nf k,
+      ∃ C : ℝ, ∀ᶠ Q in atTop, ∀ᵐ ℓ ∂fwdMeasure G,
+        ‖sumCuts k G (fun Γ => collinearSubtracted th ren.ct T Γ i x Q μr) ℓ‖ ≤
+          C * (fwdCollinearScale T k G Q ℓ / Q) ^ hLR.a * hLR.envelope i x μr G Q ℓ ∧
+        ‖sumCuts k G (fun Γ => maximalTerms th ren.ct T Γ i x Q μr) ℓ‖ ≤
+          C * (fwdCollinearScale T k G Q ℓ / Q) ^ hLR.a * hLR.envelope i x μr G Q ℓ
   hard : ∀ (k : ℕ), k ≤ 2 →
-    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ Γ ∈ disGraphs th.nf k,
-      ∃ C : ℝ, ∀ᶠ Q in atTop, ∀ᵐ ℓ ∂cutMeasure Γ,
-        ‖regionRemainder th ren.ct T Γ i x Q μr ℓ‖ ≤
-          C * (T.m / collinearScale T Γ Q ℓ) ^ hLR.b * hLR.envelope i x μr Γ Q ℓ
+    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ G ∈ forwardGraphs th.nf k,
+      ∃ C : ℝ, ∀ᶠ Q in atTop, ∀ᵐ ℓ ∂fwdMeasure G,
+        ‖sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ‖ ≤
+          C * (T.m / fwdCollinearScale T k G Q ℓ) ^ hLR.b * hLR.envelope i x μr G Q ℓ
 
 /-- **[H3.1.d1] Witness target for H3.1:** `P⁺ = m = 1`, and for every leg list the Gaussian
 `∏ⱼ exp(−(|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)` in `k⁻`, `k_T` on the collinear scale, times the indicator

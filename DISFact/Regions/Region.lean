@@ -9,7 +9,9 @@ each connected. On each side of the cut, the propagators joining `A` to `H` are 
 polarized parton (quark, antiquark or gluon) plus any number of gluons that the approximator
 treats as longitudinally polarized (`A⁺`) gluons. Topologically: on each side at least one
 `A`–`H` propagator, all of them quarks/antiquarks/gluons, at most one of them a quark/antiquark,
-and none of them a cut line (decision Q-D3, 2026-12-02).
+and no quark/antiquark among them a cut line (decision Q-D3, 2026-12-02, relaxed by B29 (a),
+2026-12-06: a cut collinear gluon may attach to `H`, and the approximator makes it a K-gluon
+across the cut).
 
 **Order (pending, `NOTES/questions.md` Q12):** `R ≤ R'` iff `A(R') ⊆ A(R)`: a region with a
 larger collinear subgraph has a smaller pinch surface and is subtracted first.
@@ -48,11 +50,30 @@ def isQuarkLike : FieldKind nf → Prop
   | .quark _ | .antiquark _ => True
   | _ => False
 
+/-- **[RG.4a]** A species is a ghost or antighost. -/
+def isGhostLike : FieldKind nf → Prop
+  | .ghost | .antighost => True
+  | _ => False
+
+/-- **[RG.4b] Target legs on side `s`:** half-edges at a target vertex whose other end lies on
+side `s` of the cut (B32 (g)). -/
+def targetLegs (s : Bool) : Finset (Fin Γ.g.nH) :=
+  Finset.univ.filter fun h =>
+    Γ.g.kind (Γ.g.vtx h) = .target ∧ Γ.side (Γ.g.vtx (Γ.g.pair h)) = s
+
 /-- **[RG.5] Region condition** on the collinear vertex set `A`. The clause `attach_not_cut`
-(decision Q-D3, 2026-12-02) says that no `A`–`H` propagator is a cut line. It is not stated as a
+(decision Q-D3, 2026-12-02) says that no quark or antiquark `A`–`H` propagator is a cut line.
+Gluon `A`–`H` propagators may be cut (decision of the project lead, 2026-12-06, B29 option (a);
+old clause: no `A`–`H` propagator is a cut line): a cut collinear gluon attaching to `H` belongs to
+the PDF's Wilson-line emission and gets the K-gluon approximation across the cut ([RG.11.d8]). It is not stated as a
 side equality, because the target blob is one vertex straddling the cut, so its side carries no
 information; `IsCut` already excludes lines ending on the target. Photon vertices ([G.9a]: the
-current and its counterterm, decision of the project lead, 2026-12-03, B16) are never in `A`. -/
+current and its counterterm, decision of the project lead, 2026-12-03, B16) are never in `A`.
+The clauses `target_one_quark`, `target_no_ghost` (decision of the project lead, 2026-12-07,
+B32 (g); Collins Sec. 5.8 after (5.82): extra collinear lines into `H` are power suppressed except
+scalar-polarized gluons) say that on each side of the cut the target has at most one quark-like
+leg and no ghost leg; gluon legs are unrestricted. Graphs failing them have no region and stay in
+the remainder (H4/H5). -/
 structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
   target_mem : ∀ v, Γ.g.kind v = .target → v ∈ A
   current_not_mem : ∀ v f, (Γ.g.kind v).photonFlavor = some f → v ∉ A
@@ -62,7 +83,10 @@ structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
   attach_parton : ∀ s, ∀ h ∈ Γ.attachments A s, isParton (Γ.g.field h)
   attach_one_quark : ∀ s, ∀ h ∈ Γ.attachments A s, ∀ h' ∈ Γ.attachments A s,
     isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h'
-  attach_not_cut : ∀ s, ∀ h ∈ Γ.attachments A s, ¬ Γ.IsCut h
+  attach_not_cut : ∀ s, ∀ h ∈ Γ.attachments A s, isQuarkLike (Γ.g.field h) → ¬ Γ.IsCut h
+  target_one_quark : ∀ s, ∀ h ∈ Γ.targetLegs s, ∀ h' ∈ Γ.targetLegs s,
+    isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h'
+  target_no_ghost : ∀ s, ∀ h ∈ Γ.targetLegs s, ¬ isGhostLike (Γ.g.field h)
 
 end CutGraph
 

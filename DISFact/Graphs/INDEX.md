@@ -60,21 +60,21 @@ N.E5c | DISFact.Chain.same_scheme_radialDimReg | CDREpsMoments.lean:53 | Same sc
 G.17 | DISFact.CutGraph | CutGraph.lean:31 | Cut graph
 G.18 | DISFact.CutGraph.IsCut | CutGraph.lean:43 | A half-edge lies on a cut propagator
 G.19 | DISFact.CutGraph.cutSpeciesOK | CutGraph.lean:49 | Cut species
-G.20 | DISFact.CutGraph.IsDIS | CutGraph.lean:62 | DIS cut graph
-G.21 | DISFact.CutGraph.IsPDF | CutGraph.lean:81 | PDF cut graph for parton `a`
-G.22 | DISFact.CutGraph.targetVertex | CutGraph.lean:94 | The target vertex of a graph with exactly one target blob
-G.22a | DISFact.VertexKind.encode | CutGraph.lean:101 | Encoding of a vertex kind by a tag, its flavor, its parton and its counterter...
-G.22b | DISFact.VertexKind.encode_injective | CutGraph.lean:120 | The encoding of vertex kinds is injective
-G.22c | DISFact.VertexKind.finite_gPower_le | CutGraph.lean:126 | Finitely many vertex kinds carry at most `B` powers of `g_s`
-G.22d | DISFact.CutGraph.Code | CutGraph.lean:138 | Codomain of the encoding of a cut graph
-G.22e | DISFact.CutGraph.encode | CutGraph.lean:143 | Encoding of a cut graph by its data
-G.22f | DISFact.CutGraph.encode_injective | CutGraph.lean:147 | A cut graph is determined by its data
-G.22g | DISFact.CutGraph.finite_bounded | CutGraph.lean:158 | Finitely many cut graphs have at most `B` vertices, at most `B` half-edges an...
-G.22h | DISFact.CutGraph.mem_bounded_of | CutGraph.lean:177 | A well-formed cut graph whose `g_s`-free vertices number at most `z` and whos...
-G.23 | DISFact.finite_disGraphs | CutGraph.lean:195 | Finitely many DIS cut graphs at each power of `g_s`
-G.24 | DISFact.finite_pdfGraphs | CutGraph.lean:220 | Finitely many PDF cut graphs at each power of `g_s`
-G.25 | DISFact.disGraphs | CutGraph.lean:243 | The finite set of DIS cut graphs with total `g_s` power `k` (decision Q-D6, 2...
-G.26 | DISFact.pdfGraphs | CutGraph.lean:247 | The finite set of PDF cut graphs for parton `a` with total `g_s` power `k` (d...
+G.20 | DISFact.CutGraph.IsDIS | CutGraph.lean:67 | DIS cut graph
+G.21 | DISFact.CutGraph.IsPDF | CutGraph.lean:91 | PDF cut graph for parton `a`
+G.22 | DISFact.CutGraph.targetVertex | CutGraph.lean:104 | The target vertex of a graph with exactly one target blob
+G.22a | DISFact.VertexKind.encode | CutGraph.lean:111 | Encoding of a vertex kind by a tag, its flavor, its parton and its counterter...
+G.22b | DISFact.VertexKind.encode_injective | CutGraph.lean:130 | The encoding of vertex kinds is injective
+G.22c | DISFact.VertexKind.finite_gPower_le | CutGraph.lean:136 | Finitely many vertex kinds carry at most `B` powers of `g_s`
+G.22d | DISFact.CutGraph.Code | CutGraph.lean:148 | Codomain of the encoding of a cut graph
+G.22e | DISFact.CutGraph.encode | CutGraph.lean:153 | Encoding of a cut graph by its data
+G.22f | DISFact.CutGraph.encode_injective | CutGraph.lean:157 | A cut graph is determined by its data
+G.22g | DISFact.CutGraph.finite_bounded | CutGraph.lean:168 | Finitely many cut graphs have at most `B` vertices, at most `B` half-edges an...
+G.22h | DISFact.CutGraph.mem_bounded_of | CutGraph.lean:187 | A well-formed cut graph whose `g_s`-free vertices number at most `z` and whos...
+G.23 | DISFact.finite_disGraphs | CutGraph.lean:205 | Finitely many DIS cut graphs at each power of `g_s`
+G.24 | DISFact.finite_pdfGraphs | CutGraph.lean:230 | Finitely many PDF cut graphs at each power of `g_s`
+G.25 | DISFact.disGraphs | CutGraph.lean:253 | The finite set of DIS cut graphs with total `g_s` power `k` (decision Q-D6, 2...
+G.26 | DISFact.pdfGraphs | CutGraph.lean:257 | The finite set of PDF cut graphs for parton `a` with total `g_s` power `k` (d...
 N.C1 | DISFact.Chain.DiracWord | FermionChain.lean:42 | Dirac word
 N.C1 | DISFact.Chain.DiracWord.prod | FermionChain.lean:61 | The product of a list of words along the fermion flow (first element leftmost)
 N.C2 | DISFact.Chain.DiracWord.eval | FermionChain.lean:70 | Evaluation of a Dirac word in the Clifford algebra of `D`; `sandwich` is the...
@@ -473,24 +473,24 @@ GE.23 | DISFact.GE.canonicalRouting_realEmission_qAvoids | GraphExprExamples.lea
 GE.24 | DISFact.GE.canonicalRouting_realEmission_coord | GraphExprExamples.lean:37 | The coordinates of the real-emission graph in the cut-independent routing (B25)
 GE.25 | DISFact.GE.vertexCorrLeft | GraphExprExamples.lean:50 | Left vertex correction, relabelled
 GE.25a | DISFact.GE.vertexCorrLeft_isDIS | GraphExprExamples.lean:63 | It is a DIS cut graph
-GE.25b | DISFact.GE.vertexCorrLeft_mem_disGraphs | GraphExprExamples.lean:88 | It is in `disGraphs nf 2`
-GE.25c | DISFact.GE.vertexCorrLeft_isRegion | GraphExprExamples.lean:93 | `A = {target}` is a region of it
-GE.25d | DISFact.GE.canonicalRouting_vertexCorrLeft_not_qAvoids | GraphExprExamples.lean:127 | The canonical routing violates Q-I6 here
-GE.25e | DISFact.GE.canonicalRoutingAvoiding_vertexCorrLeft | GraphExprExamples.lean:133 | The routing avoiding the region `A = {target}` [GE.7p'] exists on the same gr...
-GE.26 | DISFact.GE.hardDirs_realEmission | GraphExprExamples.lean:145 | Real emission
-GE.26a | DISFact.GE.realEmission_cut_regCoeff | GraphExprExamples.lean:153 | Real emission
-GE.26b | DISFact.GE.uvSubsOf_realEmission_handbag | GraphExprExamples.lean:161 | Real emission and the handbag have no UV subtraction [GE.19a]
-GE.26c | DISFact.GE.vertexCorrLeft_hard_uv | GraphExprExamples.lean:168 | The vertex correction
-GE.27a | DISFact.GE.pdfTree_isPDF | GraphExprExamples.lean:179 | For a quark or an antiquark, the tree graph is a PDF cut graph for that parto...
-GE.27b | DISFact.GE.pdfTree_quark_mem | GraphExprExamples.lean:210 | The quark tree graph is in `pdfGraphs nf (.quark f) 0` (decision B22 (a))
-GE.27c | DISFact.GE.pdfTree_antiquark_mem | GraphExprExamples.lean:215 | The antiquark tree graph is in `pdfGraphs nf (.antiquark f) 0`
-GE.27h | DISFact.GE.pdfTree_gluon_isPDF | GraphExprExamples.lean:222 | The gluon tree graph is a PDF cut graph for the gluon (B30 Q2
-GE.27i | DISFact.GE.pdfTree_gluon_mem | GraphExprExamples.lean:249 | The gluon tree graph is in `pdfGraphs nf .gluon 0`
-GE.27d | DISFact.GE.tLegs_pdfTree_quark | GraphExprExamples.lean:255 | Target legs of the quark tree graph
-GE.27e | DISFact.GE.tLegs_pdfTree_antiquark | GraphExprExamples.lean:261 | Target legs of the antiquark tree graph
-GE.27f | DISFact.GE.pdfChain_pdfTree_quark | GraphExprExamples.lean:268 | The PDF chain of the quark tree graph [GE.E32]
-GE.27g | DISFact.GE.pdfMatD_pdfTree_quark | GraphExprExamples.lean:277 | The PDF chain matrix of the tree graph is the operator's `s γ⁺/2` [GE.E13a] (...
-GE.28 | DISFact.GE.pdfCtScope_realEmission | GraphExprExamples.lean:291 | The real-emission counterterm is in the scope of the `pdfCt` branch [GE.E33o]
+GE.25b | DISFact.GE.vertexCorrLeft_mem_disGraphs | GraphExprExamples.lean:98 | It is in `disGraphs nf 2`
+GE.25c | DISFact.GE.vertexCorrLeft_isRegion | GraphExprExamples.lean:103 | `A = {target}` is a region of it
+GE.25d | DISFact.GE.canonicalRouting_vertexCorrLeft_not_qAvoids | GraphExprExamples.lean:148 | The canonical routing violates Q-I6 here
+GE.25e | DISFact.GE.canonicalRoutingAvoiding_vertexCorrLeft | GraphExprExamples.lean:154 | The routing avoiding the region `A = {target}` [GE.7p'] exists on the same gr...
+GE.26 | DISFact.GE.hardDirs_realEmission | GraphExprExamples.lean:166 | Real emission
+GE.26a | DISFact.GE.realEmission_cut_regCoeff | GraphExprExamples.lean:174 | Real emission
+GE.26b | DISFact.GE.uvSubsOf_realEmission_handbag | GraphExprExamples.lean:182 | Real emission and the handbag have no UV subtraction [GE.19a]
+GE.26c | DISFact.GE.vertexCorrLeft_hard_uv | GraphExprExamples.lean:189 | The vertex correction
+GE.27a | DISFact.GE.pdfTree_isPDF | GraphExprExamples.lean:200 | For a quark or an antiquark, the tree graph is a PDF cut graph for that parto...
+GE.27b | DISFact.GE.pdfTree_quark_mem | GraphExprExamples.lean:231 | The quark tree graph is in `pdfGraphs nf (.quark f) 0` (decision B22 (a))
+GE.27c | DISFact.GE.pdfTree_antiquark_mem | GraphExprExamples.lean:236 | The antiquark tree graph is in `pdfGraphs nf (.antiquark f) 0`
+GE.27h | DISFact.GE.pdfTree_gluon_isPDF | GraphExprExamples.lean:243 | The gluon tree graph is a PDF cut graph for the gluon (B30 Q2
+GE.27i | DISFact.GE.pdfTree_gluon_mem | GraphExprExamples.lean:270 | The gluon tree graph is in `pdfGraphs nf .gluon 0`
+GE.27d | DISFact.GE.tLegs_pdfTree_quark | GraphExprExamples.lean:276 | Target legs of the quark tree graph
+GE.27e | DISFact.GE.tLegs_pdfTree_antiquark | GraphExprExamples.lean:282 | Target legs of the antiquark tree graph
+GE.27f | DISFact.GE.pdfChain_pdfTree_quark | GraphExprExamples.lean:289 | The PDF chain of the quark tree graph [GE.E32]
+GE.27g | DISFact.GE.pdfMatD_pdfTree_quark | GraphExprExamples.lean:298 | The PDF chain matrix of the tree graph is the operator's `s γ⁺/2` [GE.E13a] (...
+GE.28 | DISFact.GE.pdfCtScope_realEmission | GraphExprExamples.lean:312 | The real-emission counterterm is in the scope of the `pdfCt` branch [GE.E33o]
 G.34 | DISFact.disGraphValue | GraphValues.lean:23 | [TODO-def] Regulated value of a DIS cut graph
 G.35 | DISFact.disIntegrand | GraphValues.lean:71 | [TODO-def] Four-dimensional integrand of a DIS cut graph (projected and trace...
 G.36 | DISFact.pdfGraphValue | GraphValues.lean:83 | [TODO-def] Regulated value of a PDF cut graph for parton `a` at momentum frac...

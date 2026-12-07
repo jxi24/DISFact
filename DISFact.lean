@@ -54,6 +54,7 @@ import DISFact.Graphs.Model.SMChecks
 import DISFact.Graphs.Model.Rules
 import DISFact.Graphs.Model.SMChecksExtra
 import DISFact.Subtraction.Identity
+import DISFact.Subtraction.Linear
 import DISFact.Subtraction.RemainderAbstract
 import DISFact.Renorm.MSbar
 import DISFact.Renorm.Hypotheses
@@ -67,6 +68,7 @@ import DISFact.Regions.Examples
 import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
 import DISFact.Regions.SpacelikeWitness
+import DISFact.Regions.TargetTop
 import DISFact.Ward.Eikonal
 import DISFact.Ward.WardIdentity
 import DISFact.Ward.CurrentWard
