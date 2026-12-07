@@ -510,4 +510,141 @@ theorem uvFam_recurrence (hr : 1 ≤ r) (p : Fin (n + 1) → EuclideanSpace ℝ 
   · unfold uvEuler
     exact (hI0.const_mul _).sub ((integrable_finsetSum _ fun j _ => hIj j).const_mul _)
 
+/-- **[P0.G4.h48] Sphere boundary terms are entire.** If on the sphere of radius `c` all masses are
+in `lowerSlit` and the Feynman mass stays in a fixed annulus, then
+`s ↦ ∫_S term(s, cω) dσ` is entire. -/
+theorem differentiable_sphere_bd (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    {q : EuclideanSpace ℝ (Fin r) → ℂ} (hq : Continuous q) (k a : ℕ) {b : Fin (n + 1) → ℂ}
+    (hb : ∀ i, 0 < (b i).re) (c : ℝ) {lo hi : ℝ} (hlo : 0 < lo)
+    (hM : ∀ ω : Metric.sphere (0 : EuclideanSpace ℝ (Fin r)) 1,
+      (∀ j, massAt p μ (c • (ω : EuclideanSpace ℝ (Fin r))) j ∈ lowerSlit) ∧
+      ∀ᵐ x ∂simplexMeasure n, ‖feynMassC (massAt p μ (c • (ω : EuclideanSpace ℝ (Fin r)))) x‖ ∈
+        Icc lo hi) :
+    Differentiable ℂ fun s => ∫ ω, radTerm r p μ q k a b s (c • (ω : EuclideanSpace ℝ (Fin r)))
+      ∂(sphereMeas r) := by
+  intro s₀
+  obtain ⟨Cq, hCq0, hCq⟩ := exists_bound_dir hq
+  obtain ⟨Bd, hbd⟩ : ∃ Bd : ℝ, ∀ ω : Metric.sphere (0 : EuclideanSpace ℝ (Fin r)) 1,
+      ∀ s ∈ Metric.ball s₀ 1,
+        ‖radTerm r p μ q k a b s (c • (ω : EuclideanSpace ℝ (Fin r)))‖ ≤ Bd := by
+    refine ⟨|c| ^ k * Cq * ((∫ x, ‖feynWeight b x‖ ∂simplexMeasure n) *
+      cpowBound lo hi ((s₀ - r + a) / 2 - ∑ i, b i)), fun ω s hs => ?_⟩
+    rw [Metric.mem_ball, dist_eq_norm] at hs
+    have hω : ‖(ω : EuclideanSpace ℝ (Fin r))‖ = 1 := by simp
+    have hJ := norm_feynMassIntegralC_le hb hlo (hM ω).2 (z₀ := s₀ - r + a) (z := s - r + a)
+      (by rw [show s - r + a - (s₀ - r + a) = s - s₀ by ring]; linarith)
+    have hn : ‖c • (ω : EuclideanSpace ℝ (Fin r))‖ = |c| := by
+      rw [norm_smul, hω, mul_one, Real.norm_eq_abs]
+    have hq' := hCq (c • (ω : EuclideanSpace ℝ (Fin r)))
+    rw [hn] at hq'
+    unfold radTerm
+    rw [norm_mul, norm_mul, norm_real, Real.norm_of_nonneg (by positivity), hn]
+    exact mul_le_mul (mul_le_mul_of_nonneg_left hq' (pow_nonneg (abs_nonneg c) k)) hJ
+      (norm_nonneg _) (mul_nonneg (pow_nonneg (abs_nonneg c) k) hCq0)
+  refine differentiableAt_integral_of_holo one_pos (bound := fun _ => Bd)
+    (integrable_const _) (fun s _ => ((measurable_radTerm p μ hq k a b s).comp
+      (measurable_subtype_coe.const_smul c)).aestronglyMeasurable)
+    (Eventually.of_forall fun ω => ?_) (Eventually.of_forall fun ω s hs => hbd ω s hs)
+  have hd := ((differentiable_feynMassIntegralC (hM ω).1 hb).comp
+    (f := fun s : ℂ => s - r + a) (by fun_prop)).const_mul
+      (((‖c • (ω : EuclideanSpace ℝ (Fin r))‖ ^ k : ℝ) : ℂ) *
+        q (‖c • (ω : EuclideanSpace ℝ (Fin r))‖⁻¹ • c • (ω : EuclideanSpace ℝ (Fin r))))
+  exact hd.differentiableOn
+
+/-- **[P0.G4.h49] Meromorphic continuation of the UV family.** For `R ≥ 2(2‖pⱼ‖ + 1)`, every UV
+family member `Λ_{q,k,a,b}` (`q` continuous, `Re b > 0`) agrees on `Re s < uvDeg` with a function
+meromorphic on `ℂ`. -/
+theorem uvFam_continues (hr : 1 ≤ r) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    {μ : Fin (n + 1) → ℂ} (hμ : ∀ j, μ j ∈ complexMassDomain) {R : ℝ}
+    (hR : ∀ j, 2 * ‖p j‖ + 1 ≤ R / 2) (a : ℕ) {q : EuclideanSpace ℝ (Fin r) → ℂ}
+    (hq : Continuous q) (k : ℕ) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) :
+    ∃ G : ℂ → ℂ, MeromorphicOn G univ ∧
+      ∀ s : ℂ, s.re < uvDeg k a b → G s = uvFam r p μ R q k a b s := by
+  have hR' : ∀ j, 2 * ‖p j‖ + 1 ≤ R := fun j => by
+    have := hR j; linarith [norm_nonneg (p j)]
+  have hR0 : 0 < R := by linarith [hR' 0, norm_nonneg (p 0)]
+  obtain ⟨lo, hi, hlo, -, hM⟩ := uv_mass_bounds p hμ hR'
+  have hMS : ∀ ω : Metric.sphere (0 : EuclideanSpace ℝ (Fin r)) 1,
+      (∀ j, massAt p μ (R • (ω : EuclideanSpace ℝ (Fin r))) j ∈ lowerSlit) ∧
+      ∀ᵐ x ∂simplexMeasure n, ‖feynMassC (massAt p μ (R • (ω : EuclideanSpace ℝ (Fin r)))) x‖ ∈
+        Icc (lo * R ^ 2) (hi * R ^ 2) := fun ω => by
+    have hn : ‖R • (ω : EuclideanSpace ℝ (Fin r))‖ = R := by
+      rw [norm_smul, Real.norm_of_nonneg hR0.le]; simp
+    have h := hM (R • (ω : _)) (by rw [hn])
+    rw [hn] at h
+    exact h
+  let ι := {x : (EuclideanSpace ℝ (Fin r) → ℂ) × ℕ × (Fin (n + 1) → ℂ) //
+    Continuous x.1 ∧ ∀ i, 0 < (x.2.2 i).re}
+  let κ : ι → ℝ := fun x => uvDeg x.1.2.1 a x.1.2.2
+  let L : ι → ℂ → ℂ := fun x s => uvFam r p μ R x.1.1 x.1.2.1 a x.1.2.2 (-s)
+  let e := (finProdFinEquiv (m := 2) (n := n + 1)).symm
+  have D : ∀ x : ι, DegreeRecurrence κ L x := by
+    intro x
+    obtain ⟨⟨q, k, b⟩, hq, hb⟩ := x
+    let qj : Fin (n + 1) → EuclideanSpace ℝ (Fin r) → ℂ :=
+      fun j u => q u * (inner ℝ u (p j) : ℂ)
+    have hqj : ∀ j, Continuous (qj j) :=
+      fun j => hq.mul (continuous_ofReal.comp (continuous_id.inner continuous_const))
+    let c : ℂ → ℂ := fun s => 2 * ((-s - r + a) / 2 - ∑ i, b i)
+    exact {
+      m := 2 * (n + 1)
+      idx := fun m => if (e m).1 = 0 then
+          ⟨(qj (e m).2, k + 1, b + Pi.single (e m).2 1), hqj _, re_add_single_pos hb _⟩
+        else ⟨(q, k, b + Pi.single (e m).2 1), hq, re_add_single_pos hb _⟩
+      coef := fun m s => if (e m).1 = 0 then c s
+        else c s * (((‖p (e m).2‖ ^ 2 : ℝ) : ℂ) + μ (e m).2)
+      A := fun s => (-s + a + k - 2 * ∑ i, b i)⁻¹
+      B := fun s => -((R : ℂ) ^ r * ∫ ω, radTerm r p μ q k a b (-s)
+        (R • (ω : EuclideanSpace ℝ (Fin r))) ∂(sphereMeas r))
+      mer_coef := fun m s _ => by
+        by_cases h : (e m).1 = 0
+        · simp only [h, ite_true, c]; fun_prop
+        · simp only [h, ite_false, c]
+          exact (by fun_prop : AnalyticAt ℂ (fun s : ℂ => 2 * ((-s - r + a) / 2 - ∑ i, b i) *
+            (((‖p (e m).2‖ ^ 2 : ℝ) : ℂ) + μ (e m).2)) s).meromorphicAt
+      mer_A := fun s _ => (by fun_prop : AnalyticAt ℂ (fun s : ℂ => -s + a + k - 2 * ∑ i, b i)
+        s).meromorphicAt.inv
+      mer_B := fun s _ => by
+        have hd := differentiable_sphere_bd p μ hq k a hb R (by positivity : 0 < lo * R ^ 2) hMS
+        exact (((hd.comp (f := fun s : ℂ => -s) (by fun_prop)).const_mul
+          (-(R : ℂ) ^ r)).analyticAt s).meromorphicAt.congr (Eventually.of_forall fun s => by
+            simp only [Function.comp_apply]; ring)
+      deg := fun m => by
+        by_cases h : (e m).1 = 0
+        · simp only [h, ite_true, κ, (uvDeg_add_single k a b _).2]; linarith
+        · simp only [h, ite_false, κ, (uvDeg_add_single k a b _).1]; linarith
+      eq := fun s hs => by
+        have hs' : (-s).re < uvDeg k a b := by simp only [κ] at hs; rw [neg_re]; linarith
+        have hrec := uvFam_recurrence hr p hμ hR hq k a hb hs'
+        have hne : (-s + a + k - 2 * ∑ i, b i) ≠ 0 := by
+          intro h0
+          have := congrArg re h0
+          simp only [add_re, sub_re, neg_re, natCast_re, mul_re, re_sum, zero_re] at this
+          simp [uvDeg] at hs'
+          norm_num at this
+          linarith
+        simp only [L]
+        rw [eq_inv_mul_iff_mul_eq₀ hne, hrec]
+        congr 1
+        rw [← e.symm.sum_comp, Fintype.sum_prod_type, Fin.sum_univ_two, Finset.mul_sum,
+          ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        simp only [Equiv.apply_symm_apply, ite_true, show (1 : Fin 2) ≠ 0 by decide, ite_false,
+          c, qj]
+        ring }
+  have hL : ∀ x : ι, ∀ s : ℂ, -κ x < s.re → MeromorphicAt (L x) s := by
+    intro x s hs
+    obtain ⟨⟨q, k, b⟩, hq, hb⟩ := x
+    have hopen : IsOpen {s : ℂ | s.re < uvDeg k a b} := isOpen_lt continuous_re continuous_const
+    have hdiff : DifferentiableOn ℂ (uvFam r p μ R q k a b) {s : ℂ | s.re < uvDeg k a b} :=
+      fun s hs => (uvFam_holo hr p hμ hR' hq k a hb hs).2.differentiableWithinAt
+    have hs' : (-s).re < uvDeg k a b := by simp only [κ] at hs; rw [neg_re]; linarith
+    have ha := hdiff.analyticAt (hopen.mem_nhds (show -s ∈ {s : ℂ | s.re < uvDeg k a b} from hs'))
+    exact (ha.comp (f := fun s : ℂ => -s) (by fun_prop)).meromorphicAt
+  obtain ⟨G, hG, hGL⟩ := exists_meromorphic_of_degreeRecurrence D hL ⟨(q, k, b), hq, hb⟩
+  refine ⟨fun s => G (-s), fun s _ => (hG (-s) trivial).comp_analyticAt (by fun_prop),
+    fun s hs => ?_⟩
+  have := hGL (-s) (by simp only [κ, neg_re]; linarith)
+  simpa [L] using this
+
 end DISFact.DR
