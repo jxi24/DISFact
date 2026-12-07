@@ -7,7 +7,9 @@ definitions in `.claude/agents/` and `.claude/skills/` (it reads the skill files
 2. Launch: `scripts/codex/run-agent.sh <branch> <prompt-file>`, e.g.
    `scripts/codex/run-agent.sh codex-relabel /tmp/relabel.md`. Add `CODEX_MODEL=<model>` to pick a model.
    If ssh to ICER or `gh` fails inside the sandbox, rerun with `CODEX_FULL=1`.
-3. Read the report (`.claude/worktrees/<branch>.codex-report.md`) and the PR. Codex PRs are
+3. Codex cannot write `.git` in its sandbox: after the run, review `git diff` in the worktree,
+   commit it (trailer `Agent: Codex`), push, and open or update the PR from the report text.
+4. Read the report (`.claude/worktrees/<branch>.codex-report.md`) and the PR. Codex PRs are
    reviewed and merged like any agent PR (diffstat check, ICER build, CI).
 
 Run at most 2–3 agents at once in total (Claude and Codex together): they share the ICER queue,
