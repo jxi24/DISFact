@@ -997,7 +997,307 @@ theorem pdfGraphValue_relabel_pdfTree_reduce (th : QCDTheory) (D : DimReg)
   rw [FR.couplingFactor, CutGraph.gPower_relabel, gPower_pdfTree a]
   simp
 
+/-! #### [GE.E33ab.t14]– The pre-integrand of a labelling of the tree graph -/
+
+/-- **[GE.E33ab.t14]** Half-edges at a relabelled vertex of the tree graph filtered by species:
+the images of those at the original vertex, up to order. -/
+theorem filter_hList_relabelT (p : FieldKind nf → Bool) (v : Fin 3) :
+    ((hList ((pdfTree b).relabel σV σH) (σV v)).filter
+        fun h => p (((pdfTree b).relabel σV σH).g.field h)).Perm
+      (((hList (pdfTree b) v).filter fun h => p ((pdfTree b).g.field h)).map σH) := by
+  refine ((hList_relabel_perm (pdfTree b) σV σH v).filter _).trans ?_
+  erw [List.filter_map]
+  refine List.Perm.of_eq (congrArg _ (List.filter_congr fun h _ => ?_))
+  show p ((pdfTree b).g.field (σH.symm (σH h))) = _
+  rw [Equiv.symm_apply_apply]
+
+/-- **[GE.E33ab.t15]** [GE.E33ab.t14] when the tree has one half-edge of the species there. -/
+theorem filter_hList_relabelT_single (p : FieldKind nf → Bool) (v : Fin 3) {x : Fin 6}
+    (hl : (hList (pdfTree b) v).filter (fun h => p ((pdfTree b).g.field h)) = [x]) :
+    (hList ((pdfTree b).relabel σV σH) (σV v)).filter
+        (fun h => p (((pdfTree b).relabel σV σH).g.field h)) = [σH x] := by
+  have e := filter_hList_relabelT (b := b) (σV := σV) (σH := σH) p v
+  rw [hl] at e
+  exact List.perm_singleton.mp e
+
+/-- **[GE.E33ab.t15]** [GE.E33ab.t14] when the tree has no half-edge of the species there. -/
+theorem filter_hList_relabelT_nil (p : FieldKind nf → Bool) (v : Fin 3)
+    (hl : (hList (pdfTree b) v).filter (fun h => p ((pdfTree b).g.field h)) = []) :
+    (hList ((pdfTree b).relabel σV σH) (σV v)).filter
+        (fun h => p (((pdfTree b).relabel σV σH).g.field h)) = [] := by
+  have e := filter_hList_relabelT (b := b) (σV := σV) (σH := σH) p v
+  rw [hl] at e
+  exact List.Perm.eq_nil e
+
+/-- **[GE.E33ab.t16]** The target of a labelling of the tree graph is `σV 0`. -/
+theorem findTarget_relabelT :
+    (List.finRange ((pdfTree b).relabel σV σH).g.nV).find?
+      (fun v => ((pdfTree b).relabel σV σH).g.kind v == .target) =
+      some (σV 0) := by
+  refine find?_eq_some_of_unique (List.mem_finRange _) ?_ ?_
+  · erw [relabelT_kind]; rfl
+  · intro y _ hy
+    obtain ⟨z, rfl⟩ := σV.surjective y
+    erw [relabelT_kind] at hy
+    congr 1
+    revert hy
+    fin_cases z <;> simp
+
+/-- **[GE.E33ab.t17]** The operator vertices of a labelling of the tree graph. -/
+theorem isPdfOp_relabelT (v : Fin 3) :
+    isPdfOp (Γ := (pdfTree b).relabel σV σH) (σV v) = decide (v ≠ 0) := by
+  unfold isPdfOp
+  erw [relabelT_kind]
+  fin_cases v <;> rfl
+
+/-- **[GE.E33ab.t17]** -/
+theorem ops_relabelT :
+    ((List.finRange ((pdfTree b).relabel σV σH).g.nV).filter
+      fun v => isPdfOp (Γ := (pdfTree b).relabel σV σH) v).Perm [σV 1, σV 2] := by
+  have hne : ∀ x y : Fin 3, x ≠ y → σV x ≠ σV y := fun x y h e => h (σV.injective e)
+  have hnd : [σV 1, σV 2].Nodup := by
+    refine List.nodup_cons.2 ⟨?_, List.nodup_singleton _⟩
+    intro hm
+    exact hne 1 2 (by decide) (List.mem_singleton.mp hm)
+  apply (List.perm_ext_iff_of_nodup ((List.nodup_finRange _).filter _) hnd).mpr
+  intro y
+  refine List.mem_filter.trans ?_
+  refine (and_iff_right (List.mem_finRange _)).trans ?_
+  simp only [List.mem_cons, List.not_mem_nil, or_false]
+  obtain ⟨z, rfl⟩ := σV.surjective y
+  erw [isPdfOp_relabelT]
+  fin_cases z
+  · refine iff_of_false (by decide) ?_
+    rintro (e | e)
+    · exact hne 0 1 (by decide) e
+    · exact hne 0 2 (by decide) e
+  · exact iff_of_true (by decide) (Or.inl rfl)
+  · exact iff_of_true (by decide) (Or.inr rfl)
+
+/-- **[GE.E33ab.t18]** The colour label of a half-edge of a labelling, for the transported
+assignment `σ ∘ σH⁻¹`. -/
+theorem col3_relabelT (σ : Assign (pdfTree b)) (h : Fin 6) :
+    col3 (((pdfTree b).relabel σV σH).g.field (σH h))
+      ((fun h' => σ (σH.symm h') : Assign ((pdfTree b).relabel σV σH)) (σH h)).2 =
+      col3 ((pdfTree b).g.field h) (σ h).2 := by
+  show col3 ((pdfTree b).g.field (σH.symm (σH h))) (σ (σH.symm (σH h))).2 = _
+  rw [Equiv.symm_apply_apply]
+
+/-- **[GE.E33ab.t18]** The spin label, as [GE.E33ab.t18]. -/
+theorem spin4_relabelT (σ : Assign (pdfTree b)) (h : Fin 6) :
+    spin4 (((pdfTree b).relabel σV σH).g.field (σH h))
+      ((fun h' => σ (σH.symm h') : Assign ((pdfTree b).relabel σV σH)) (σH h)).1 =
+      spin4 ((pdfTree b).g.field h) (σ h).1 := by
+  show spin4 ((pdfTree b).g.field (σH.symm (σH h))) (σ (σH.symm (σH h))).1 = _
+  rw [Equiv.symm_apply_apply]
+
 end RelabelTree
+
+/-- **[GE.E33ab.t19] The line factor of the colour factor** [GE.E25] at a half-edge (the factor of
+the product over pairs). -/
+noncomputable def pairColorFactor {Γ : CutGraph nf} (σ : Assign Γ) (h : Fin Γ.g.nH) : ℂ :=
+  match Γ.g.field h with
+  | .quark _ | .antiquark _ =>
+    if col3 (Γ.g.field h) (σ h).2 = col3 (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
+    else 0
+  | .gluon | .ghost | .antighost =>
+    if adjOf (Γ.g.field h) (σ h).2 = adjOf (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
+    else 0
+  | .eikonal =>
+    if col3 (Γ.g.field h) (σ h).2 = col3 (Γ.g.field (Γ.g.pair h)) (σ (Γ.g.pair h)).2 then 1
+    else 0
+
+/-- **[GE.E33ab.t19]** The line factor is `0` or `1`. -/
+theorem pairColorFactor_mul_self {Γ : CutGraph nf} (σ : Assign Γ) (h : Fin Γ.g.nH) :
+    pairColorFactor σ h * pairColorFactor σ h = pairColorFactor σ h := by
+  unfold pairColorFactor
+  split <;> split_ifs <;> simp
+
+/-- **[GE.E33ab.t20]** A product over one half-edge of each pair is the product over all
+half-edges, for a pair-symmetric factor with values `0`/`1`. -/
+theorem prod_filter_lt_pair {α : Type*} [Fintype α] [LinearOrder α] (p : α → α)
+    (hp : ∀ h, p (p h) = h) (hfix : ∀ h, p h ≠ h) (P : α → ℂ) (hsym : ∀ h, P (p h) = P h)
+    (hid : ∀ h, P h * P h = P h) :
+    ∏ h ∈ Finset.univ.filter (fun h => h < p h), P h = ∏ h, P h := by
+  have h1 : ∏ h ∈ Finset.univ.filter (fun h => ¬ h < p h), P h =
+      ∏ h ∈ Finset.univ.filter (fun h => h < p h), P h := by
+    refine Finset.prod_nbij' p p ?_ ?_ (fun h _ => hp h) (fun h _ => hp h)
+      (fun h _ => (hsym h).symm)
+    · intro h hh
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hh ⊢
+      rw [hp]; exact lt_of_le_of_ne hh (hfix h)
+    · intro h hh
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hh ⊢
+      rw [hp]; exact hh.le
+  rw [← Finset.prod_filter_mul_prod_filter_not Finset.univ (fun h => h < p h), h1,
+    ← Finset.prod_mul_distrib]
+  exact Finset.prod_congr rfl fun h _ => (hid h).symm
+
+section RelabelTreeQuark
+
+/-- **[GE.E33ab.t21]** `findField` [GE.E6a] at a relabelled vertex of the tree graph, one half-edge
+of the species. -/
+theorem findField_relabelT {σV : Equiv.Perm (Fin 3)} {σH : Equiv.Perm (Fin 6)} (b : Parton nf)
+    (v : Fin 3) (f : FieldKind nf) {x : Fin 6}
+    (hl : (hList (pdfTree b) v).filter (fun h => decide ((pdfTree b).g.field h = f)) = [x]) :
+    findField ((pdfTree b).relabel σV σH) (σV v) f 0 = some (σH x) := by
+  unfold findField
+  rw [filter_hList_relabelT_single (fun g => decide (g = f)) v hl]
+  rfl
+
+/-- **[GE.E33ab.t21]** `findField` at a relabelled vertex, no half-edge of the species. -/
+theorem findField_relabelT_nil {σV : Equiv.Perm (Fin 3)} {σH : Equiv.Perm (Fin 6)}
+    (b : Parton nf) (v : Fin 3) (f : FieldKind nf)
+    (hl : (hList (pdfTree b) v).filter (fun h => decide ((pdfTree b).g.field h = f)) = []) :
+    findField ((pdfTree b).relabel σV σH) (σV v) f 0 = none := by
+  unfold findField
+  rw [filter_hList_relabelT_nil (fun g => decide (g = f)) v hl]
+  rfl
+
+variable {σV : Equiv.Perm (Fin 3)} {σH : Equiv.Perm (Fin 6)}
+
+/-- **[GE.E33ab.t21]** The next quark line from a half-edge of a labelling of the tree graph:
+none at the operators and at the target. -/
+theorem nextQuark_relabelT (b : Parton nf) (h : Fin 6) :
+    nextQuark (Γ := (pdfTree b).relabel σV σH) (σH h) = none := by
+  unfold nextQuark
+  simp only
+  erw [relabelT_pair, relabelT_vtx, relabelT_kind, relabelT_field]
+  cases b <;> fin_cases h <;>
+    simp (config := {decide := true}) [Parton.toField, FieldKind.dual] <;>
+    exact findField_relabelT_nil _ _ _ (by
+      simp (config := {decide := true}) [hList, List.finRange_succ, Parton.toField, FieldKind.dual])
+
+/-- **[GE.E33ab.t22] The PDF chain of a labelling of the quark tree graph:** `([σH 0], [σH 4], 1)`
+([GE.27f]). -/
+theorem pdfChain_relabel_pdfTree_quark (f : Fin nf) (k : Kin nf) (ξ : ℝ)
+    (hk : k.pdf = some (.quark f, ξ)) (R : MomentumRouting ((pdfTree (.quark f)).relabel σV σH)) :
+    pdfChain (Term.base k R) = some ([σH 0], [σH 4], 1) := by
+  have hw : ∀ h, walkQuark (Γ := ((pdfTree (.quark f)).relabel σV σH)) ((pdfTree (.quark f)).relabel σV σH).g.nH (σH h) = [] := fun h => by
+    change walkQuark (Γ := ((pdfTree (.quark f)).relabel σV σH)) (5 + 1) (σH h) = []
+    simp only [walkQuark, nextQuark_relabelT]
+  have hq : ∀ v x, (hList (pdfTree (.quark f)) v).filter
+      (fun h => match (pdfTree (.quark f)).g.field h with | .quark _ => true | _ => false) = [x] →
+      (hList ((pdfTree (.quark f)).relabel σV σH) (σV v)).find?
+        (fun h => match ((pdfTree (.quark f)).relabel σV σH).g.field h with | .quark _ => true | _ => false) = some (σH x) := by
+    intro v x hl
+    rw [← List.head?_filter]
+    exact congrArg List.head?
+      (filter_hList_relabelT_single (fun g : FieldKind nf => match g with | .quark _ => true | _ => false) v hl)
+  have hq0 := hq 0 0 rfl
+  have hq4 := hq 2 4 rfl
+  have hv0 : ((pdfTree (.quark f)).relabel σV σH).g.vtx (((pdfTree (.quark f)).relabel σV σH).g.pair (σH 0)) = σV 1 := by
+    erw [relabelT_pair, relabelT_vtx]; rfl
+  have hv4 : ((pdfTree (.quark f)).relabel σV σH).g.vtx (((pdfTree (.quark f)).relabel σV σH).g.pair (σH 4)) = σV 0 := by
+    erw [relabelT_pair, relabelT_vtx]; rfl
+  have hops := ops_relabelT (b := .quark f) (σV := σV) (σH := σH)
+  have hmem : ∀ y, y ∈ (List.finRange ((pdfTree (.quark f)).relabel σV σH).g.nV).filter (fun v => isPdfOp (Γ := ((pdfTree (.quark f)).relabel σV σH)) v) ↔
+      y = σV 1 ∨ y = σV 2 := fun y =>
+    hops.mem_iff.trans (List.mem_cons.trans (Iff.or Iff.rfl List.mem_singleton))
+  have h2 : ((List.finRange ((pdfTree (.quark f)).relabel σV σH).g.nV).filter (fun v => isPdfOp (Γ := ((pdfTree (.quark f)).relabel σV σH)) v)).find?
+      (fun v => v != σV 1) = some (σV 2) := by
+    refine find?_eq_some_of_unique ((hmem _).2 (Or.inr rfl)) ?_ ?_
+    · simpa using fun e => absurd (σV.injective e) (by decide)
+    · intro y hy hy1
+      rcases (hmem y).1 hy with rfl | rfl
+      · simp at hy1
+      · rfl
+  have hk1 : ((pdfTree (.quark f)).relabel σV σH).g.kind (σV 1) = .pdfOp (.quark f) := relabelT_kind _ _ _ _
+  have hk2 : ((pdfTree (.quark f)).relabel σV σH).g.kind (σV 2) = .pdfOp (.quark f) := relabelT_kind _ _ _ _
+  have hk0 : ((pdfTree (.quark f)).relabel σV σH).g.kind (σV 0) = .target := relabelT_kind _ _ _ _
+  have hlen : (hList ((pdfTree (.quark f)).relabel σV σH) (σV 0)).length = 2 :=
+    (hList_relabel_perm (pdfTree (.quark f)) σV σH 0).length_eq.trans rfl
+  unfold pdfChain
+  simp only [Term.base, hk]
+  rw [findTarget_relabelT]
+  simp only [hlen, hops.length_eq]
+  erw [hq0]; simp only [hw]; erw [hv0, h2]; simp only; erw [hq4]
+  simp only [hw, List.nil_append, List.any_nil, Bool.false_and, Bool.or_false]
+  erw [hv4, hk0, hk1, hk2]
+  simp only [List.isEmpty_nil]
+  refine if_pos ?_
+  rw [Bool.and_eq_true]
+  refine ⟨by simp only [beq_self_eq_true, Bool.and_true]; rfl, ?_⟩
+  rw [List.all_eq_true]
+  intro y _
+  obtain ⟨z, rfl⟩ := σV.surjective y
+  erw [relabelT_kind, isPdfOp_relabelT]
+  fin_cases z <;> rfl
+
+/-- **[GE.E33ab.t23]** A labelling of the tree graph has no closed fermion loop [GE.E12b]. -/
+theorem closedFermionLoops_relabelT (b : Parton nf) :
+    closedFermionLoops (Γ := (pdfTree b).relabel σV σH) = 0 := by
+  unfold closedFermionLoops
+  rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+  intro y _
+  obtain ⟨z, rfl⟩ := σH.surjective y
+  have hw : walkQuark (Γ := (pdfTree b).relabel σV σH) ((pdfTree b).relabel σV σH).g.nH (σH z) =
+      [] := by
+    change walkQuark (Γ := (pdfTree b).relabel σV σH) (5 + 1) (σH z) = []
+    simp only [walkQuark, nextQuark_relabelT]
+  have hc : ([] : List (Fin ((pdfTree b).relabel σV σH).g.nH)).contains (σH z) = false := rfl
+  simp [hw, hc]
+
+/-- **[GE.E33ab.t24]** The eikonal propagators [GE.E32d] of a labelling of the tree graph: its
+only eikonal line is cut, so the factor is `1`. -/
+theorem eikLinesD_relabelT (b : Parton nf) (t : Term ((pdfTree b).relabel σV σH))
+    (H : HardSplit ((pdfTree b).relabel σV σH)) (η : ℝ) : eikLinesD t H η = 1 := by
+  unfold eikLinesD
+  refine Finset.prod_eq_one fun y hy => ?_
+  obtain ⟨z, rfl⟩ := σH.surjective y
+  have hf := ((Finset.mem_filter.mp hy).2).2
+  erw [relabelT_field] at hf
+  have hc : Canon.isCut ((pdfTree b).relabel σV σH) (σH z) = true := by
+    rw [relabelT_isCut]
+    revert hf
+    cases b <;> fin_cases z <;>
+      simp (config := {decide := true}) [Canon.isCut, Parton.toField, FieldKind.dual]
+  rw [if_pos hc]
+
+/-- **[GE.E33ab.t25]** The line colour factor at a relabelled half-edge, for the transported
+assignment. -/
+theorem pairColorFactor_relabelT (b : Parton nf) (σ : Assign (pdfTree b)) (h : Fin 6) :
+    pairColorFactor (fun h' => σ (σH.symm h') : Assign ((pdfTree b).relabel σV σH)) (σH h) =
+      pairColorFactor σ h := by
+  unfold pairColorFactor
+  erw [relabelT_pair]
+  have ha : ∀ y : Fin 6, adjOf (((pdfTree b).relabel σV σH).g.field (σH y))
+      ((fun h' => σ (σH.symm h') : Assign ((pdfTree b).relabel σV σH)) (σH y)).2 =
+      adjOf ((pdfTree b).g.field y) (σ y).2 := fun y => by
+    change adjOf ((pdfTree b).g.field (σH.symm (σH y))) (σ (σH.symm (σH y))).2 = _
+    rw [Equiv.symm_apply_apply]
+  rw [col3_relabelT, col3_relabelT, ha, ha]
+  erw [relabelT_field]
+
+/-- **[GE.E33ab.t25]** The line colour factor of the tree graph is symmetric under `pair`. -/
+theorem pairColorFactor_pair_pdfTree (b : Parton nf) (σ : Assign (pdfTree b)) (h : Fin 6) :
+    pairColorFactor σ ((pdfTree b).g.pair h) = pairColorFactor σ h := by
+  unfold pairColorFactor
+  cases b <;> fin_cases h <;> simp [Parton.toField, FieldKind.dual] <;>
+    split_ifs <;> first | rfl | simp_all [eq_comm]
+
+/-- **[GE.E33ab.t26] The line part of the colour factor** [GE.E25] **of a labelling of the tree
+graph** at the transported assignment `σ ∘ σH⁻¹` is the tree graph's line part at `σ`. -/
+theorem prod_pairColorFactor_relabelT (b : Parton nf) (σ : Assign (pdfTree b)) :
+    ∏ h ∈ Finset.univ.filter (fun h : Fin ((pdfTree b).relabel σV σH).g.nH =>
+        h < ((pdfTree b).relabel σV σH).g.pair h),
+      pairColorFactor (fun h' => σ (σH.symm h') : Assign ((pdfTree b).relabel σV σH)) h =
+    ∏ h ∈ Finset.univ.filter (fun h : Fin 6 => h < (pdfTree b).g.pair h), pairColorFactor σ h := by
+  have hfix : ∀ z : Fin 6, (pdfTree b).g.pair z ≠ z := fun z => by
+    fin_cases z <;> simp (config := {decide := true})
+  rw [prod_filter_lt_pair _ (pdfTree b).g.pair_invol hfix _ (pairColorFactor_pair_pdfTree b σ)
+    (pairColorFactor_mul_self σ)]
+  refine (prod_filter_lt_pair _ ((pdfTree b).relabel σV σH).g.pair_invol (fun y => ?_) _
+    (fun y => ?_) (pairColorFactor_mul_self _)).trans
+    (Fintype.prod_equiv σH _ _ fun z => (pairColorFactor_relabelT b σ z).symm).symm
+  · obtain ⟨z, rfl⟩ := σH.surjective y
+    erw [relabelT_pair]
+    exact fun e => hfix z (σH.injective e)
+  · obtain ⟨z, rfl⟩ := σH.surjective y
+    erw [relabelT_pair, pairColorFactor_relabelT, pairColorFactor_relabelT,
+      pairColorFactor_pair_pdfTree]
+
+end RelabelTreeQuark
 
 /-- **[GE.E33ab] The labellings of the tree graph are order-0 PDF graphs with the tree graph's
 value** (for a quark or an antiquark): the [G.36] value is invariant under relabelling. TODO
