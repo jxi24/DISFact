@@ -83,37 +83,46 @@ G.46b | DISFact.targetTadpole_not_mem_disGraphs | Examples.lean:562 | The target
 RG.ex5a | DISFact.targetTadpole_isRegion | Examples.lean:567 | `A = {target, counterterm vertex}` is a region of the target tadpole
 RG.ex5 | DISFact.targetTadpole_region_unique | Examples.lean:618 | The target tadpole has exactly one region, `A = {target, counterterm vertex}`...
 RG.ex4 | DISFact.exists_disGraph_without_topRegion | Examples.lean:645 | A DIS graph without a top region (formerly the RG.17 counterexamples; RG.17 w...
-H4.d1 | DISFact.powerScale | Hypotheses.lean:37 | Power-suppressed error scale `(m/Q)^p log^k(Q/m)`
-H4.d2 | DISFact.accuracyWeight | Hypotheses.lean:42 | Accuracy weight at collinear scale `λ*`
-H4 | DISFact.LeadingRegions.InclusiveDIS | Hypotheses.lean:58 | Leading regions and power counting for one target `T` (one loop, `gPower ≤ 2`...
-H5 | DISFact.ApproximatorBounds | Hypotheses.lean:102 | Approximator accuracy for one target `T` (one loop, `gPower ≤ 2`; decisions 2...
-H3.1.d1 | DISFact.gaussTarget | Hypotheses.lean:127 | Witness target for H3.1
-H3.1.a | DISFact.exp_neg_le_mul_rpow | Hypotheses.lean:147 | A Gaussian falls faster than any power
-H3.1.c1 | DISFact.one_add_sum_le_prod_one_add | Hypotheses.lean:167 | `1 + Σ xⱼ ≤ ∏ (1 + xⱼ)` for nonnegative `xⱼ`
-H3.1.c2 | DISFact.exp_neg_sub_exp_neg_le | Hypotheses.lean:181 | `|e^{−U} − e^{−V}| ≤ (e^{−U} + e^{−V}) · min(|U − V|, 1)`
-H3.1.c3 | DISFact.one_add_mul_exp_neg_le | Hypotheses.lean:212 | `(1 + u) e^{−u} ≤ e · ⌈N + 1⌉! · (1 + u)^{−N}` for `u ≥ 0` (from [H3.1.a])
-H3.1.c4 | DISFact.sq_norm_sub_sq_norm_le | Hypotheses.lean:226 | `|‖p‖² − ‖q‖²| ≤ ‖p − q‖ (2‖p‖ + ‖p − q‖)`
-H3.1.c5 | DISFact.gauss_exponent_diff_le | Hypotheses.lean:238 | Change of the Gaussian exponent `U = Σⱼ (|aⱼ| + ‖pⱼ‖²)` between two configura...
-H3.1.c6 | DISFact.gauss_weight_le | Hypotheses.lean:277 | `(1 + Σⱼ ‖pⱼ‖) e^{−U} ≤ (2 e ⌈N + 1⌉!)ⁿ ∏ⱼ (1 + |aⱼ| + ‖pⱼ‖²)^{−N}`
-H3.1.c7 | DISFact.gauss_holder_aux | Hypotheses.lean:309 | Lipschitz bound for a product of Gaussians in `aⱼ` and `pⱼ`, with constant `2...
-H3.1.c8 | DISFact.lc_weight_le | Hypotheses.lean:354 | Old decay weight against the virtuality weight (condition 4 option (b), 2026-...
-H3.1.c9 | DISFact.lc_prod_weight_le | Hypotheses.lean:391 | Product form of [H3.1.c8]
-H3.1.c10 | DISFact.gaussTarget_leg_le | Hypotheses.lean:400 | A nonzero `gaussTarget` amplitude has every leg with `|kⱼ⁺| ≤ P⁺ = 1`
-H3.1.a1 | DISFact.gaussTarget_norm_amp_le | Hypotheses.lean:411 | Pointwise bound of `gaussTarget`
-H3.1.b | DISFact.gaussTarget_collinearScaling | Hypotheses.lean:428 | `gaussTarget` obeys H3 (`CollinearScaling`)
-H3.1 | DISFact.exists_collinearScaling_nontrivial | Hypotheses.lean:529 | H3 is not vacuous
-H3.d5 | DISFact.gammaPlus | Hypotheses.lean:550 | Light-cone Dirac matrices `γ^± = (γ⁰ ± γ³)/√2` (contravariant components, the...
-H3.d5a | DISFact.gammaMinus | Hypotheses.lean:554 | `γ⁻ = (γ⁰ − γ³)/√2`
-H3.d4 | DISFact.TargetSubgraph.treeQuarkDensity | Hypotheses.lean:562 | Integrand of the tree-level quark density of flavor `f` at leg momentum `k`
-H3.d6 | DISFact.TargetSubgraph.mulWeight | Hypotheses.lean:570 | Target with a reweighted amplitude
-H3.2 | DISFact.TargetSubgraph.CollinearScaling.mulWeight | Hypotheses.lean:578 | H3 is preserved by a bounded momentum-independent weight
-H3.1.d2 | DISFact.quarkPairWeight | Hypotheses.lean:626 | Weight of the quark-only witness for flavor `f`
-H3.1.c11 | DISFact.norm_quarkPairWeight_le | Hypotheses.lean:638 | The quark-only weight is bounded by `Σᵢⱼ ‖(γ⁻)ᵢⱼ‖`
-H3.1.d3 | DISFact.gaussQuarkTarget | Hypotheses.lean:658 | Quark-only witness target of flavor `f`
-H3.1.e | DISFact.gaussQuarkTarget_collinearScaling | Hypotheses.lean:662 | The quark-only witness obeys H3 ([H3.2] with [H3.1.b] and [H3.1.c11])
-H3.1.c12 | DISFact.trace_half_gammaPlus_mul_gammaMinus | Hypotheses.lean:669 | `tr[(γ⁺/2) γ⁻] = 2` (`tr(γ⁺γ⁻) = 4 g^{+−} = 4`)
-H3.1.f | DISFact.gaussQuarkTarget_treeQuarkDensity | Hypotheses.lean:683 | The witness has a nonzero tree-level quark density
-H3.1.g | DISFact.exists_collinearScaling_quarkDensity_ne_zero | Hypotheses.lean:706 | Quark-only witness, summary
+H4.d1 | DISFact.powerScale | Hypotheses.lean:38 | Power-suppressed error scale `(m/Q)^p log^k(Q/m)`
+H4.d2 | DISFact.accuracyWeight | Hypotheses.lean:43 | Accuracy weight at collinear scale `λ*`
+H4 | DISFact.LeadingRegions.InclusiveDIS | Hypotheses.lean:59 | Leading regions and power counting for one target `T` (one loop, `gPower ≤ 2`...
+R.15a.d1a | DISFact.uvSubValueD | Hypotheses.lean:88 | Dim-reg value of one UV subtraction of a term (B21 (c2.0), decision of the pr...
+R.15a.d1b | DISFact.termUVValueD | Hypotheses.lean:108 | Dim-reg value of the UV subtractions of a term (B21 (c2.0); decision of the p...
+R.15a.d1 | DISFact.remainderUVValueD | Hypotheses.lean:122 | Dim-reg value of the UV subtractions of a remainder (B21 (c2.0), decision of...
+R.15a.d2 | DISFact.remainderValueDExt | Hypotheses.lean:129 | Dim-reg value of the `d`-extended remainder `DR[r_d]` (B21 (c2.0))
+R.15a.d1c | DISFact.termUVValueD_of_uvSub_nil | Hypotheses.lean:135 | A term on which [GE.14] is not identically `0` and which has no `uvSub` entri...
+R.15a.d1d | DISFact.termUVValueD_of_hasCt | Hypotheses.lean:144 | On a counterterm graph the UV-subtraction value [R.15a.d1b] of a term is its...
+R.15a.d2a | DISFact.remainderValueDExt_of_hasCt | Hypotheses.lean:151 | On a counterterm graph the `d`-extended remainder [R.15a.d2] is `0`, as is it...
+R.15a.d3 | DISFact.transverseValueD | Hypotheses.lean:161 | Transverse dim-reg value in `2 − 2ε` transverse dimensions of a radial integr...
+R.15a.d4 | DISFact.DimRegContinuityAt | Hypotheses.lean:178 | Dim-reg continuity of the remainder of one forward graph (B21 (c2.0), the H5...
+H5 | DISFact.ApproximatorBounds | Hypotheses.lean:226 | Approximator accuracy for one target `T` (one loop, `gPower ≤ 2`; decisions 2...
+H3.1.d1 | DISFact.gaussTarget | Hypotheses.lean:254 | Witness target for H3.1
+H3.1.a | DISFact.exp_neg_le_mul_rpow | Hypotheses.lean:274 | A Gaussian falls faster than any power
+H3.1.c1 | DISFact.one_add_sum_le_prod_one_add | Hypotheses.lean:294 | `1 + Σ xⱼ ≤ ∏ (1 + xⱼ)` for nonnegative `xⱼ`
+H3.1.c2 | DISFact.exp_neg_sub_exp_neg_le | Hypotheses.lean:308 | `|e^{−U} − e^{−V}| ≤ (e^{−U} + e^{−V}) · min(|U − V|, 1)`
+H3.1.c3 | DISFact.one_add_mul_exp_neg_le | Hypotheses.lean:339 | `(1 + u) e^{−u} ≤ e · ⌈N + 1⌉! · (1 + u)^{−N}` for `u ≥ 0` (from [H3.1.a])
+H3.1.c4 | DISFact.sq_norm_sub_sq_norm_le | Hypotheses.lean:353 | `|‖p‖² − ‖q‖²| ≤ ‖p − q‖ (2‖p‖ + ‖p − q‖)`
+H3.1.c5 | DISFact.gauss_exponent_diff_le | Hypotheses.lean:365 | Change of the Gaussian exponent `U = Σⱼ (|aⱼ| + ‖pⱼ‖²)` between two configura...
+H3.1.c6 | DISFact.gauss_weight_le | Hypotheses.lean:404 | `(1 + Σⱼ ‖pⱼ‖) e^{−U} ≤ (2 e ⌈N + 1⌉!)ⁿ ∏ⱼ (1 + |aⱼ| + ‖pⱼ‖²)^{−N}`
+H3.1.c7 | DISFact.gauss_holder_aux | Hypotheses.lean:436 | Lipschitz bound for a product of Gaussians in `aⱼ` and `pⱼ`, with constant `2...
+H3.1.c8 | DISFact.lc_weight_le | Hypotheses.lean:481 | Old decay weight against the virtuality weight (condition 4 option (b), 2026-...
+H3.1.c9 | DISFact.lc_prod_weight_le | Hypotheses.lean:518 | Product form of [H3.1.c8]
+H3.1.c10 | DISFact.gaussTarget_leg_le | Hypotheses.lean:527 | A nonzero `gaussTarget` amplitude has every leg with `|kⱼ⁺| ≤ P⁺ = 1`
+H3.1.a1 | DISFact.gaussTarget_norm_amp_le | Hypotheses.lean:538 | Pointwise bound of `gaussTarget`
+H3.1.b | DISFact.gaussTarget_collinearScaling | Hypotheses.lean:555 | `gaussTarget` obeys H3 (`CollinearScaling`)
+H3.1 | DISFact.exists_collinearScaling_nontrivial | Hypotheses.lean:656 | H3 is not vacuous
+H3.d5 | DISFact.gammaPlus | Hypotheses.lean:677 | Light-cone Dirac matrices `γ^± = (γ⁰ ± γ³)/√2` (contravariant components, the...
+H3.d5a | DISFact.gammaMinus | Hypotheses.lean:681 | `γ⁻ = (γ⁰ − γ³)/√2`
+H3.d4 | DISFact.TargetSubgraph.treeQuarkDensity | Hypotheses.lean:689 | Integrand of the tree-level quark density of flavor `f` at leg momentum `k`
+H3.d6 | DISFact.TargetSubgraph.mulWeight | Hypotheses.lean:697 | Target with a reweighted amplitude
+H3.2 | DISFact.TargetSubgraph.CollinearScaling.mulWeight | Hypotheses.lean:705 | H3 is preserved by a bounded momentum-independent weight
+H3.1.d2 | DISFact.quarkPairWeight | Hypotheses.lean:753 | Weight of the quark-only witness for flavor `f`
+H3.1.c11 | DISFact.norm_quarkPairWeight_le | Hypotheses.lean:765 | The quark-only weight is bounded by `Σᵢⱼ ‖(γ⁻)ᵢⱼ‖`
+H3.1.d3 | DISFact.gaussQuarkTarget | Hypotheses.lean:785 | Quark-only witness target of flavor `f`
+H3.1.e | DISFact.gaussQuarkTarget_collinearScaling | Hypotheses.lean:789 | The quark-only witness obeys H3 ([H3.2] with [H3.1.b] and [H3.1.c11])
+H3.1.c12 | DISFact.trace_half_gammaPlus_mul_gammaMinus | Hypotheses.lean:796 | `tr[(γ⁺/2) γ⁻] = 2` (`tr(γ⁺γ⁻) = 4 g^{+−} = 4`)
+H3.1.f | DISFact.gaussQuarkTarget_treeQuarkDensity | Hypotheses.lean:810 | The witness has a nonzero tree-level quark density
+H3.1.g | DISFact.exists_collinearScaling_quarkDensity_ne_zero | Hypotheses.lean:833 | Quark-only witness, summary
 RG.1 | DISFact.FGraph.InducedConnected | Region.lean:27 | The vertex set `S` induces a connected subgraph
 RG.2 | DISFact.CutGraph.attachments | Region.lean:39 | Half-edges on the `A` end of `A`–`H` propagators whose `H` end is on side `s`...
 RG.3 | DISFact.CutGraph.isParton | Region.lean:44 | A species is a parton (quark, antiquark or gluon)

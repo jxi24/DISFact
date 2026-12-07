@@ -35,6 +35,24 @@ P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | Factorize.lean:343 | Reduct
 P4.d1.18 | DISFact.sum_regionPdfCt_eq_zero_of_top_target | Factorize.lean:375 | [P4.d1.2] at a target-only top region with one parton per side
 P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:396 | The PDF counterterms cancel over the regions of a graph (P4.d1 docstring; Col...
 P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:414 | One-loop subtraction identity, per graph (the claim of the P4.d1 docstring)
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:460 | [TODO-def] Split of the structure function at one loop
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:480 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:500 | P5.1 for one instance, from [R.15], [P4] and [P3]
+R.15a.1 | DISFact.tendsto_sum_remainderValueDExt_of_dimReg | Factorize.lean:434 | (c2.0) Dim-reg continuity of the remainder of one forward graph (B21 (c2.0))
+R.15a.2 | DISFact.tendsto_sum_remainderValueDExt | Factorize.lean:460 | (c2.0) summed over graphs
+R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:486 | [TODO-def] B21 (c2.i)–(c2.iii)
+R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:515 | B21 condition 2
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:571 | Split of the structure function at one loop
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:599 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:619 | P5.1 for one instance, from [R.15], [P4] and [P3]
+R.15c.d1 | DISFact.FGraph.HasCtVertex | OpenTasks.lean:25 | A forward graph has a counterterm vertex
+R.15c.d2 | DISFact.FGraph.GluonInitiated | OpenTasks.lean:29 | A forward graph is gluon-initiated
+R.15c.1 | DISFact.dimRegContinuity_lowOrder | OpenTasks.lean:34 | [TODO-def] The H5 clause `dimReg` for the forward graphs with `gPower = k ≤ 1...
+R.15c.2 | DISFact.dimRegContinuity_counterterm | OpenTasks.lean:47 | The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at th...
+R.15c.3 | DISFact.dimRegContinuity_gluon | OpenTasks.lean:80 | [TODO-def] The H5 clause `dimReg` for the gluon-initiated one-loop forward gr...
+R.15c.4 | DISFact.dimRegContinuity_quark | OpenTasks.lean:93 | [TODO-def] The H5 clause `dimReg` for the quark-initiated one-loop forward gr...
+R.15c | DISFact.dimRegContinuity_oneLoop | OpenTasks.lean:107 | The H5 clause `dimReg` at one loop from the family statements [R.15c.1]–[R.15...
+RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The target-leg loop [RG.11.d12] depends on the routing only
+RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:34 | The on-shell hard map [RG.11.d13] is idempotent
+RG.11.d13c | DISFact.approxTerm_support_fields | RemainderPieces.lean:40 | Fields kept by the approximation (B21 (c2.iii))
+RG.11.d13d | DISFact.approxTerm_approxTerm_hardPlus | RemainderPieces.lean:64 | `T_H` keeps the on-shell hard map (B21 (c2.iii))
+RG.11.d13e | DISFact.onShellHard_of_mem_approxTerm | RemainderPieces.lean:77 | The approximation of an on-shell term (`hardPlus` already set by a first appr...
+G.35s.5a | DISFact.tendsto_uvBarInput_compensated | RemainderPieces.lean:94 | The compensator lemma for one term (B21 (c2.i), (c2.ii))
+P0.6g | DISFact.DR.tendsto_radialDR_radialIntegral | RemainderPieces.lean:108 | Dim-reg continuity for one integrand (B21 (c2.0), fixed integrand)

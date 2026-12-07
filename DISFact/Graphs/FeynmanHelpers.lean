@@ -37,7 +37,7 @@ noncomputable def couplingSqFactor (μ : ℝ) (ε : ℂ) : ℂ :=
 /-- **[H.1a] Bare-coupling factor for `n` powers of `g_s`** (B20 (a): `g₀ = μ^ε Z_g g(μ)`, so each
 `g_s` carries `μ^ε`): `μ^{n ε}`. Unlike `couplingSqFactor ^ (n / 2)` it is right for odd `n`
 (e.g. a 3-leg target blob with an extra gluon, Agent H's review of #24). Counterterm vertices carry
-no such factor ([H.1]); the graph values give counterterm graphs `0` for now.
+no such factor ([H.1]); [GE.15d] uses `gPower − 2 Σ j_v` on counterterm graphs ([GE.E14s]).
 
 **All-orders:** `Z_g = 1` at one loop; check that counterterm vertices and `couplingPow` cover
 higher orders (#58). -/

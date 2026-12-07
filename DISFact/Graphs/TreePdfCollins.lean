@@ -1,4 +1,5 @@
 import DISFact.Graphs.GraphValues
+import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.GraphExprExamples
 import DISFact.Regions.Hypotheses
 
@@ -231,8 +232,9 @@ theorem pdfGraphValue_pdfTree_reduce (th : QCDTheory) (D : DimReg) (ct : Counter
   simp only [pdfGraphValue, pdfExpr, hR, evalD, Finsupp.linearCombination_single, one_smul]
   rw [termEvalD_of_pdfCt_none _ _ hp]
   simp only [termEvalDBare, hp, hasCt_pdfTree, onShellInsertion_pdfTree, hr,
-    hardShape_pdfTree a R hc, hμ]
-  rw [FR.couplingFactor, gPower_pdfTree a]
+    hardShape_pdfTree a R hc]
+  rw [ctCoeff_mul_couplingFactor_of_hasCt _ (hasCt_pdfTree a), hμ, FR.couplingFactor,
+    gPower_pdfTree a]
   simp
 /-- **[GE.E33w.h14]** The loop of the tree graph is pinned at `ℓ⁺ = ξP⁺` [GE.E31] (eikonal cut
 coordinate, left side, no `q`). -/

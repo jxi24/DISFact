@@ -42,6 +42,7 @@ import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.GraphExprExamples
+import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.WilsonLine
 import DISFact.Graphs.FermionChain
 import DISFact.Graphs.CDR
@@ -82,5 +83,7 @@ import DISFact.Graphs.OpenTasks
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.OpenTasks
+import DISFact.Assembly.RemainderPieces
 import DISFact.Main
 import DISFact.Examples.B12Report
