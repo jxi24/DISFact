@@ -819,6 +819,28 @@ theorem nV_of_mem_pdfGraphs_zero {Γ : CutGraph nf} {b : Parton nf}
       _ ≤ Finset.univ.card := Finset.card_le_univ _
       _ = Γ.g.nV := by simp
 
+/-- **[GE.E33ab.h10] Loop coefficients of the routing of a labelling** of the tree graph: with
+coordinate `σH 3`, half-edge `σH h` carries the tree's coefficient of `h` ([GE.E33w.h6]). -/
+theorem loopCoeff_relabel_pdfTree (b : Parton nf) (σV : Equiv.Perm (Fin 3))
+    (σH : Equiv.Perm (Fin 6)) (R : MomentumRouting ((pdfTree b).relabel σV σH))
+    (hc : ∀ j, R.coord j = σH 3) (h : Fin 6) (j : Fin (pdfTree b).g.loops) :
+    R.loopCoeff (σH h) j = ![1, -1, -1, 1, 1, -1] h :=
+  loopCoeff_pdfTree b R.unrelabel (fun j => by
+    show σH.symm (R.coord j) = 3
+    rw [hc j, Equiv.symm_apply_apply]) h j
+
+/-- **[GE.E33ab.h11] The routing of a labelling of the tree graph** [GE.7]: coordinate `σH 3`,
+no `q`, and the tree's loop coefficients carried along by `σH`. -/
+theorem routing_relabel_pdfTree_coeff (b : Parton nf) (hb : b ≠ .gluon) (σV : Equiv.Perm (Fin 3))
+    (σH : Equiv.Perm (Fin 6)) :
+    ∃ R ∈ routing ((pdfTree b).relabel σV σH), (∀ j, R.coord j = σH 3) ∧
+      (∀ e, R.qCoeff e = 0) ∧ ∀ h j, R.loopCoeff (σH h) j = ![1, -1, -1, 1, 1, -1] h := by
+  obtain ⟨R, hR, ⟨j₀, hj₀⟩, hq⟩ := routing_relabel_pdfTree b hb σV σH
+  have hc : ∀ j, R.coord j = σH 3 := fun j => by
+    have : j = j₀ := Subsingleton.elim (h := (uniqueLoops_pdfTree b).instSubsingleton) j j₀
+    rw [this, hj₀]
+  exact ⟨R, hR, hc, hq, loopCoeff_relabel_pdfTree b σV σH R hc⟩
+
 /-- **[GE.E33ab] The labellings of the tree graph are order-0 PDF graphs with the tree graph's
 value** (for a quark or an antiquark): the [G.36] value is invariant under relabelling. TODO
 (membership is [GE.E33ab.h4]; the value equality is open). -/

@@ -22,28 +22,33 @@ def relabel (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Per
       field := fun h => Γ.g.field (σH.symm h) }
   side := fun v => Γ.side (σV.symm v)
 
+/-- **[GE.E33ab.h8]** The half-edges at a vertex of a relabelled graph are the images of those
+at the original vertex. -/
+theorem halfEdgesAt_relabel (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV))
+    (σH : Equiv.Perm (Fin Γ.g.nH)) (v : Fin (Γ.relabel σV σH).g.nV) :
+    (Γ.relabel σV σH).g.halfEdgesAt v = (Γ.g.halfEdgesAt (σV.symm v)).map σH.toEmbedding := by
+  ext h
+  constructor
+  · intro hh
+    have h1 : (Γ.relabel σV σH).g.vtx h = v := (Finset.mem_filter.mp hh).2
+    refine Finset.mem_map_equiv.mpr (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩)
+    rw [← h1]
+    exact (σV.symm_apply_apply _).symm
+  · intro hh
+    have h1 : Γ.g.vtx (σH.symm h) = σV.symm v :=
+      (Finset.mem_filter.mp (Finset.mem_map_equiv.mp hh)).2
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    show σV (Γ.g.vtx (σH.symm h)) = v
+    rw [h1]
+    exact σV.apply_symm_apply v
+
 /-- **[GE.E33ab.h2]** Relabelling preserves the PDF membership conditions. -/
 theorem IsPDF.relabel {Γ : CutGraph nf} {b : Parton nf} (H : Γ.IsPDF b)
     (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
     (Γ.relabel σV σH).IsPDF b := by
   have hcut (h : Fin Γ.g.nH) : (Γ.relabel σV σH).IsCut h ↔ Γ.IsCut (σH.symm h) := by
     simp [IsCut, CutGraph.relabel]
-  have hlegs (v : Fin (Γ.relabel σV σH).g.nV) :
-      (Γ.relabel σV σH).g.halfEdgesAt v = (Γ.g.halfEdgesAt (σV.symm v)).map σH.toEmbedding := by
-    ext h
-    constructor
-    · intro hh
-      have h1 : (Γ.relabel σV σH).g.vtx h = v := (Finset.mem_filter.mp hh).2
-      refine Finset.mem_map_equiv.mpr (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩)
-      rw [← h1]
-      exact (σV.symm_apply_apply _).symm
-    · intro hh
-      have h1 : Γ.g.vtx (σH.symm h) = σV.symm v :=
-        (Finset.mem_filter.mp (Finset.mem_map_equiv.mp hh)).2
-      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
-      show σV (Γ.g.vtx (σH.symm h)) = v
-      rw [h1]
-      exact σV.apply_symm_apply v
+  have hlegs := halfEdgesAt_relabel Γ σV σH
   have hpath {P : Fin Γ.g.nH → Prop} {P' : Fin Γ.g.nH → Prop}
       (hP : ∀ h, P h → P' (σH h)) {v w : Fin Γ.g.nV}
       (hp : Relation.ReflTransGen (fun a b => ∃ h, Γ.g.vtx h = a ∧
@@ -298,6 +303,39 @@ theorem routing_pdf_cutWilson {Γ : CutGraph nf} {b : Parton nf} (hp : Γ.IsPDF 
     change (if Canon.cutWilson Γ (R.coord j) && !Γ.side (Γ.g.vtx (R.coord j))
       then Γ.g.pair (R.coord j) else R.coord j) = h
     simp [hj, hright, Γ.g.pair_invol, Canon.cutWilson_pair Γ hp.wf, hw]
+
+/-- **[GE.E33ab.h9]** A momentum routing of a relabelled graph [GE.E33y], pulled back to the
+original graph: half-edge `h` gets the coefficients of `σH h`, coordinate `j` is `σH⁻¹` of the
+relabelled coordinate. -/
+def MomentumRouting.unrelabel {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g.nV)}
+    {σH : Equiv.Perm (Fin Γ.g.nH)} (R : MomentumRouting (Γ.relabel σV σH)) :
+    MomentumRouting Γ where
+  loopCoeff h := R.loopCoeff (σH h)
+  qCoeff h := R.qCoeff (σH h)
+  pair_loop h := (congrArg R.loopCoeff (pair_relabel h)).trans (R.pair_loop (σH h))
+  pair_q h := (congrArg R.qCoeff (pair_relabel h)).trans (R.pair_q (σH h))
+  cons_loop v := by
+    have h2 := (congrArg (fun s : Finset (Fin (Γ.relabel σV σH).g.nH) => ∑ h ∈ s, R.loopCoeff h)
+      (CutGraph.halfEdgesAt_relabel Γ σV σH (σV v))).symm.trans (R.cons_loop (σV v))
+    rw [hv v] at h2
+    exact (Finset.sum_map (Γ.g.halfEdgesAt v) σH.toEmbedding R.loopCoeff).symm.trans h2
+  cons_q v := by
+    have h2 := (congrArg (fun s : Finset (Fin (Γ.relabel σV σH).g.nH) => ∑ h ∈ s, R.qCoeff h)
+      (CutGraph.halfEdgesAt_relabel Γ σV σH (σV v))).symm.trans (R.cons_q (σV v))
+    rw [hv v] at h2
+    refine (Finset.sum_map (Γ.g.halfEdgesAt v) σH.toEmbedding R.qCoeff).symm.trans (h2.trans ?_)
+    show (if (Γ.g.kind (σV.symm (σV v))).photonFlavor.isSome then
+      (if Γ.side (σV.symm (σV v)) then 1 else -1) else 0) = qSource Γ v
+    rw [σV.symm_apply_apply]
+    rfl
+  coord j := σH.symm (R.coord j)
+  coord_loop j := (congrArg R.loopCoeff (σH.apply_symm_apply (R.coord j))).trans (R.coord_loop j)
+where
+  hv (v : Fin Γ.g.nV) : Γ.g.halfEdgesAt (σV.symm (σV v)) = Γ.g.halfEdgesAt v := by
+    rw [σV.symm_apply_apply]
+  pair_relabel (h : Fin Γ.g.nH) : σH (Γ.g.pair h) = (Γ.relabel σV σH).g.pair (σH h) := by
+    show _ = σH (Γ.g.pair (σH.symm (σH h)))
+    rw [σH.symm_apply_apply]
 
 /-- **[GE.E33ab.h6]** Relabelling preserves the cut Wilson-line test [GE.7a6]. -/
 theorem Canon.cutWilson_relabel (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV))
