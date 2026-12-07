@@ -44,3 +44,4 @@ B32 | decided-work-open | P4.d1.2: (a), (d), (e), (g) decided; (g) = [RG.5] targ
 B34 | decided (a) | GE.E33ab is false: swapping target half-edge labels reverses the independent arguments of `T.amp` | NOTES/blockers/B34.md
 B35 | decided | GE.E33ab still fails after B34 (a): vertex relabelling can make the cut Wilson line a tree edge and drop the plus constraint | NOTES/blockers/B35.md
 B36 | decided | B35's all-PDF routing requirement is impossible: a gluon PDF can have a cut eikonal bridge | NOTES/blockers/B36.md
+B39 | open | A cut Wilson-line bridge survives the new `IsPDF.target_cut` requirement (B36), so B35 still fails | NOTES/blockers/B39.md

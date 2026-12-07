@@ -83,7 +83,8 @@ structure IsDIS : Prop where
 /-- **[G.21] PDF cut graph for parton `a`:** well-formed, one target blob, one `pdfOp a` vertex
 on each side, no photon vertices ([G.9a]: no current and no current counterterm), admissible cut
 species, and the target blob is assigned the left side (`target_side`, decision Q-D1b,
-2026-12-02). Orientation of the operators (decision B22 (a), project lead 2026-12-04,
+2026-12-02). The target has a leg on each side of the cut (`target_cut`, decision B36,
+project lead 2026-12-07). Orientation of the operators (decision B22 (a), project lead 2026-12-04,
 `op_orient`): the parton half-edge of the left operator has species `a.dual`, that of the right one
 `a`. For a quark the target's legs are then `[(.quark f, true), (.antiquark f, false)]` (Q-G29), for
 an antiquark `[(.antiquark f, true), (.quark f, false)]` (Q-G8). (Old: no orientation condition;
@@ -99,6 +100,8 @@ structure IsPDF (a : Parton nf) : Prop where
     Γ.g.field h = (if Γ.side (Γ.g.vtx h) then a.toField.dual else a.toField)
   cut_ok : ∀ h, Γ.IsCut h → cutSpeciesOK true (Γ.g.field h)
   target_side : ∀ v, Γ.g.kind v = .target → Γ.side v = true
+  target_cut : ∀ v, Γ.g.kind v = .target → ∀ s : Bool,
+    ∃ h, Γ.g.vtx h = v ∧ Γ.side (Γ.g.vtx (Γ.g.pair h)) = s
 
 /-- **[G.22]** The target vertex of a graph with exactly one target blob. -/
 noncomputable def targetVertex (h : (Γ.verticesOfKind .target).card = 1) : Fin Γ.g.nV :=
