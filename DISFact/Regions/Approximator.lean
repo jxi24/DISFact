@@ -111,6 +111,14 @@ noncomputable def gluonAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s :
   open Classical in
   (Γ.attachments A s).filter fun h => Γ.g.field h = .gluon
 
+/-- **[RG.11.d14] Candidates for the physically polarized gluon** of `A` on side `s` (Q-I8): the
+uncut gluon attachments [RG.11.d10]. A cut gluon attachment (allowed by [RG.5] since B29 (a),
+decision of the project lead, 2026-12-06) is a K-gluon across the cut. -/
+noncomputable def physGluonAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
+    Finset (Fin Γ.g.nH) :=
+  open Classical in
+  (gluonAttach Γ A s).filter fun h => ¬ Γ.IsCut h
+
 /-- **[RG.11.d12] Target-leg loop of a term:** the first loop on which a half-edge at the target
 depends (the test of [GE.E8a] `tgtLoop`, read from the route only). With the canonical routing [GE.7b''] the target is reached last, so
 one target leg is a chord and both legs carry `±k` of this single loop. -/
@@ -134,18 +142,22 @@ accepted mapping (d), #11 comment 7430891784):
 * if each side of the cut has a quark or antiquark attachment (unique by [RG.5]
   `attach_one_quark`): the quark pair projection on their `H` ends, and every gluon attachment a
   K-gluon;
-* if neither side has one: the sum over the choice of the physically polarized gluon, one
-  attachment on each side, with the gluon pair projection on their `H` ends and every other gluon
-  attachment a K-gluon (Collins's K/G decomposition, decision Q-I8);
+* if neither side has one: the sum over the choice of the physically polarized gluon, one uncut
+  attachment on each side [RG.11.d14], with the gluon pair projection on their `H` ends and every
+  other gluon attachment a K-gluon (Collins's K/G decomposition, decision Q-I8);
 * otherwise (a quark on one side only, which fermion-number conservation through `A` excludes
-  for graphs with a nonzero value): every gluon attachment a K-gluon, no pair projection. -/
+  for graphs with a nonzero value): every gluon attachment a K-gluon, no pair projection.
+
+A cut gluon attachment ([RG.5] allows it since B29 (a), decision of the project lead, 2026-12-06)
+is always a K-gluon, marked at its `H` end across the cut; it is never the physically polarized
+gluon (old body: the gluon choice ran over all of `gluonAttach`). -/
 noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
     GE.GraphExpr Γ :=
   let t₁ := onShellHard (momProj A t)
   match (quarkAttach Γ A true).toList, (quarkAttach Γ A false).toList with
   | [hl], [hr] => Finsupp.single
       (addPair (.quark (Γ.g.pair hl) (Γ.g.pair hr)) (kGluonsExcept A ∅ t₁)) 1
-  | [], [] => ∑ gl ∈ gluonAttach Γ A true, ∑ gr ∈ gluonAttach Γ A false, Finsupp.single
+  | [], [] => ∑ gl ∈ physGluonAttach Γ A true, ∑ gr ∈ physGluonAttach Γ A false, Finsupp.single
       (addPair (.gluon (Γ.g.pair gl) (Γ.g.pair gr))
         (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
   | _, _ => Finsupp.single (kGluonsExcept A ∅ t₁) 1

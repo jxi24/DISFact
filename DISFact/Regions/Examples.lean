@@ -8,9 +8,9 @@ vacuous:
 * `handbag f`: the tree-level handbag graph (target → quark `f` → photon vertex → cut quark →
   photon vertex → target), `gPower = 0`; its only region is `{T}`;
 * `realEmission f`: the one-loop initial-state real-emission graph (the incoming quark emits a cut
-  gluon on each side of the cut before absorbing the photon), `gPower = 2`; its regions are exactly
-  `{T}` and `{T, a, b}` (decision Q-D3, 2026-12-02: `{T, a}` and `{T, b}` are not regions,
-  because the cut gluon would be an `A`–`H` line);
+  gluon on each side of the cut before absorbing the photon), `gPower = 2`; its regions are
+  `{T}`, `{T, a}`, `{T, b}` and `{T, a, b}` (B29 (a), 2026-12-06: the cut gluon may be an `A`–`H`
+  line; under the old Q-D3 clause only `{T}` and `{T, a, b}` were regions);
 * `catEars f`: a `gPower = 0` graph in which both quark lines of each current vertex run into the
   target blob (four target legs); it is a DIS graph with no region ([RG.ex1]);
 * `handbagFlip f`: the handbag with the target blob on the right of the cut; it is not a DIS graph
@@ -222,17 +222,73 @@ theorem realEmission_isRegion_hard (f : Fin nf) :
       cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.IsCut] }
 
-/-- **[RG.ex2b] `{T, a}` is not a region** of the real-emission graph (decision Q-D3,
-2026-12-02): the cut gluon would run from `A` (left) to `H` (right), and `attach_not_cut` forbids
-cut `A`–`H` lines. -/
-theorem realEmission_not_isRegion_left (f : Fin nf) :
-    ¬ (realEmission f).IsRegion ({0, 3} : Finset (Fin 5)) := fun hA =>
-  hA.attach_not_cut false 8 (by simp [CutGraph.attachments]) (by simp [CutGraph.IsCut])
+/-- **[RG.ex2b] `{T, a}` is a region** of the real-emission graph (B29 option (a), decision of the
+project lead, 2026-12-06; old statement: `{T, a}` is not a region, by Q-D3): the cut gluon runs
+from `A` (left) to `H` (right), which [RG.5] now allows for a gluon. -/
+theorem realEmission_isRegion_left (f : Fin nf) :
+    (realEmission f).IsRegion ({0, 3} : Finset (Fin 5)) := by
+  have hT : (realEmission f).attachments ({0, 3} : Finset (Fin 5)) true = {6} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hF : (realEmission f).attachments ({0, 3} : Finset (Fin 5)) false = {1, 8} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  exact
+  { target_mem := by intro v hv; fin_cases v <;> simp_all
+    current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
+    A_connected := FGraph.inducedConnected_of_root _ _ 0 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .single ⟨by simp, by simp, 0, rfl, rfl⟩
+    H_connected := FGraph.inducedConnected_of_root _ _ 1 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .single ⟨by simp, by simp, 2, rfl, rfl⟩
+      · exact Relation.ReflTransGen.tail (.single ⟨by simp, by simp, 2, rfl, rfl⟩)
+          ⟨by simp, by simp, 4, rfl, rfl⟩
+    attach_nonempty := by intro s; cases s <;> simp [hT, hF]
+    attach_parton := by
+      intro s h hh; cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
+        rcases hh with rfl | rfl <;> trivial
+    attach_one_quark := by
+      intro s h hh h' hh' hq hq'
+      cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh hh' <;>
+        rcases hh with rfl | rfl <;> rcases hh' with rfl | rfl <;> first | rfl | exact hq.elim | exact hq'.elim
+    attach_not_cut := by
+      intro s h hh _
+      cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
+        rcases hh with rfl | rfl <;> simp [CutGraph.IsCut] }
 
-/-- **[RG.ex2b']** Symmetrically, `{T, b}` is not a region of the real-emission graph. -/
-theorem realEmission_not_isRegion_right (f : Fin nf) :
-    ¬ (realEmission f).IsRegion ({0, 4} : Finset (Fin 5)) := fun hA =>
-  hA.attach_not_cut true 11 (by simp [CutGraph.attachments]) (by simp [CutGraph.IsCut])
+/-- **[RG.ex2b']** Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old
+statement: not a region). -/
+theorem realEmission_isRegion_right (f : Fin nf) :
+    (realEmission f).IsRegion ({0, 4} : Finset (Fin 5)) := by
+  have hT : (realEmission f).attachments ({0, 4} : Finset (Fin 5)) true = {0, 11} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hF : (realEmission f).attachments ({0, 4} : Finset (Fin 5)) false = {10} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  exact
+  { target_mem := by intro v hv; fin_cases v <;> simp_all
+    current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
+    A_connected := FGraph.inducedConnected_of_root _ _ 0 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .single ⟨by simp, by simp, 1, rfl, rfl⟩
+    H_connected := FGraph.inducedConnected_of_root _ _ 1 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .single ⟨by simp, by simp, 2, rfl, rfl⟩
+      · exact .single ⟨by simp, by simp, 3, rfl, rfl⟩
+    attach_nonempty := by intro s; cases s <;> simp [hT, hF]
+    attach_parton := by
+      intro s h hh; cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
+        rcases hh with rfl | rfl <;> trivial
+    attach_one_quark := by
+      intro s h hh h' hh' hq hq'
+      cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh hh' <;>
+        rcases hh with rfl | rfl <;> rcases hh' with rfl | rfl <;> first | rfl | exact hq.elim | exact hq'.elim
+    attach_not_cut := by
+      intro s h hh _
+      cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
+        rcases hh with rfl | rfl <;> simp [CutGraph.IsCut] }
 
 /-- **[RG.ex2c]** The collinear region `A = {target, both quark–gluon vertices}` of the
 real-emission graph. -/
@@ -266,23 +322,20 @@ theorem realEmission_isRegion_coll (f : Fin nf) :
       cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.IsCut] }
 
-/-- **[RG.ex2] Regions of the real-emission graph** (decision Q-D3, 2026-12-02): every region is
-`{T}` or `{T, a, b}`. -/
+/-- **[RG.ex2] Regions of the real-emission graph** (decision Q-D3, 2026-12-02, relaxed by B29 (a),
+2026-12-06): every region is `{T}`, `{T, a}`, `{T, b}` or `{T, a, b}` (old statement: `{T}` or
+`{T, a, b}`). -/
 theorem realEmission_regions (f : Fin nf) (R : Region (realEmission f)) :
-    R.A = {0} ∨ R.A = {0, 3, 4} := by
+    R.A = {0} ∨ R.A = {0, 3} ∨ R.A = {0, 4} ∨ R.A = {0, 3, 4} := by
   obtain ⟨A, hA⟩ := R
-  change A = {0} ∨ A = {0, 3, 4}
+  change A = {0} ∨ A = {0, 3} ∨ A = {0, 4} ∨ A = {0, 3, 4}
   have h0 : (0 : Fin 5) ∈ A := hA.target_mem 0 rfl
   have h1 : (1 : Fin 5) ∉ A := hA.current_not_mem 1 f rfl
   have h2 : (2 : Fin 5) ∉ A := hA.current_not_mem 2 f rfl
   by_cases h3 : (3 : Fin 5) ∈ A <;> by_cases h4 : (4 : Fin 5) ∈ A
-  · right; ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
-  · exfalso
-    have : A = {0, 3} := by ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
-    exact realEmission_not_isRegion_left f (this ▸ hA)
-  · exfalso
-    have : A = {0, 4} := by ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
-    exact realEmission_not_isRegion_right f (this ▸ hA)
+  · right; right; right; ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
+  · right; left; ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
+  · right; right; left; ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
   · left; ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
 
 /-! ### The handbag graph has exactly one region -/

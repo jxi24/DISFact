@@ -28,6 +28,10 @@ So sum over the cuts of the remainder ~ +T_H Gamma_R ~ c/l_T^2 near l_T = 0 for 
 int d^2 l_T diverges like 2 pi c log(1/l_T,min).  The mirror orientation is the complex conjugate
 and adds, it does not cancel.  Relative normalization of the terms is irrelevant: only one term is
 singular.
+Part 2 (B29 (a), decision of the project lead, 2026-12-06): {T, a} is a region of the R cut (the cut
+gluon a-b becomes a K-gluon across the cut, g^{mu nu} -> l^mu n^nu/(n.l), [GE.E23a] with B23's sign,
+quark pair projection Q-I4).  Adds C_c Gamma_R and T_H C_c Gamma_R and checks the collinear limit
+l_T -> 0 and the soft endpoint.  (gamma_V's residue routine returns 0 for l+ <~ 1e-3; not used there.)
 """
 import math
 import numpy as np
@@ -135,3 +139,58 @@ for lp in (0.008, 0.005, 0.002):
               % (lT, (lT ** 2 * a).real, abs(b), abs(c), th, cc))
 print("=> l_T^2 T_H Gamma_R -> const != 0, every other term bounded: the summed remainder is not")
 print("   integrable at l_T -> 0 for 0 < l+ < K+ (initial-state collinear, real interference cut).")
+
+GP = slash((0, 1, 0, 0))           # gamma^+ (n-slash, n = wilsonDir = (0, 1, 0_T))
+
+
+def proj(A):
+    """Q-I4 quark pair projection A -> (gamma^-/2) tr(gamma^+ A / 2)."""
+    return GM / 2 * np.trace(GP @ A) / 2
+
+
+def KG_chain(kA, KH, lH, lK):
+    """B29 (a): the cut gluon a-b is a K-gluon across the cut, g^{mu nu} -> l^mu n^nu/(n.l)
+    ([GE.E23a], B23 sign; l = exact line momentum lK at the H end b, n-slash at the A end a), and
+    the quark pair projection on the A part (k_A - l) gamma^+ gamma^-; H at loop momenta (KH, lH)."""
+    Apart = proj(slash(add(kA, neg(lK))) @ GP @ GM)
+    tot = 0
+    for n in range(4):
+        tot += ETA[n] * np.trace(G[n] @ slash(KH) @ slash(lK) @ slash(add(KH, neg(lH))) @ G[n] @ Apart)
+    return -tot / lK[0]
+
+
+def Cc_gamma_R(lp, lT, TH):
+    """C_c Gamma_R (TH=False) and T_H C_c Gamma_R (TH=True), region {T, a} of the real cut (allowed by
+    B29 (a)): H sees l-hat = (l+, 0, 0_T), on-shell hard k-hat+ = -q+ + l+, cut quark delta pi/q-;
+    the A line a-g1 carries k - l with l exact, k = (k-hat+, k-_R, k_T) (TH=False) or k-hat (TH=True)."""
+    l = (lp, lT ** 2 / (2 * lp), lT, 0.0); k = kR(l); lh = (lp, 0.0, 0.0, 0.0)
+    kh = (-qp + lp, 0.0, 0.0, 0.0); Kh = add(kh, q)
+    kA = kh if TH else (kh[0], k[1], kT, 0.0)
+    jac = (kT - lT) ** 2 / (2 * (Kp - lp) ** 2)
+    return (math.pi / qm * math.pi / lp * jac * phi((kh[0], k[1], kT, 0.0))
+            * KG_chain(kA, Kh, lh, l) / (dot(add(kA, neg(l)), add(kA, neg(l))) * dot(Kh, Kh)))
+
+
+assert np.allclose(proj(GM), GM)
+print("Part 2 (B29 (a), region {T, a} of the real cut):")
+for lp in (0.008, 0.005, 0.002):
+    print("l+ = %.3f:" % lp)
+    for lT in (1e-1, 1e-2, 1e-3, 1e-4):
+        a = TH_gamma_R(lp, lT); c = Cc_gamma_R(lp, lT, False); d = Cc_gamma_R(lp, lT, True)
+        print("  l_T=%.0e  l_T^2 T_H G_R=%+.5e  l_T^2 T_H C_c G_R=%+.5e  l_T (T_H G_R - T_H C_c G_R)=%+.4e  |C_c G_R|=%.4e"
+              % (lT, (lT ** 2 * a).real, (lT ** 2 * d).real, (lT * (a - d)).real, abs(c)))
+print("Soft endpoint: V region terms at fixed l_T, l+ -> 0 (l+ * term; the R terms vanish there, blob):")
+for lT in (0.1, 0.01):
+    for lp in (1e-3, 1e-4, 1e-5, 1e-6):
+        th, cc = V_region_terms(lp, lT)
+        print("  l_T=%.2f l+=%.0e  l+ T_H(1-C_c)V=%+.4e  l+ C_cV=%+.4e  l+ (sum)=%+.3e" % (lT, lp, lp * th, lp * cc, lp * (th + cc)))
+print("Soft ray l+ = lam/2, l_T = lam (lam^3 * term; measure dl+ d^2l_T ~ lam^2 dlam):")
+for lam in (4e-3, 1e-3, 2.5e-4, 6e-5):
+    lp, lT = lam / 2, lam
+    a = TH_gamma_R(lp, lT); b = gamma_R(lp, lT); c = Cc_gamma_R(lp, lT, False); d = Cc_gamma_R(lp, lT, True)
+    th, cc = V_region_terms(lp, lT); f = lam ** 3
+    print("  lam=%.1e  G_R=%+.3e  T_H G_R=%+.3e  C_c G_R=%+.3e  T_H C_c G_R=%+.3e  R-rem=%+.3e  V-reg=%+.3e"
+          % (lam, (f * b).real, (f * a).real, (f * c).real, (f * d).real, (f * (b - a - c + d)).real, f * (th + cc)))
+print("=> with B29 (a): l_T^2 (T_H G_R - T_H C_c G_R) -> 0 (difference bounded), C_c G_R bounded, so the")
+print("   real cut's remainder G_R - T_H G_R - C_c G_R + T_H C_c G_R is integrable at l_T -> 0; on the soft")
+print("   ray lam^3 * remainder -> 0 linearly (remainder ~ lam^-2, integrable); V region terms: l+ (sum) -> 0.")
