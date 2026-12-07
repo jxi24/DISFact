@@ -36,7 +36,7 @@ mkdir -p "$WT/.lake"
 REPORT="$WT.agy-report.md"
 # Headless agy cannot prompt for shell commands: allow read/search/build/git commands for this
 # session only (--settings is never saved). Nothing destructive (no rm, mv, ssh, scancel).
-ALLOW="git gh grep rg sed awk cat head tail ls find wc sort uniq diff python3 scripts/icer/remote.sh scripts/lake-capped.sh ${AGY_ALLOW//,/ }"
+ALLOW="git gh grep rg sed awk cat head tail ls find wc sort uniq diff python3 scripts/icer/remote.sh scripts/lake-capped.sh ${AGY_ALLOW:+${AGY_ALLOW//,/ }}"
 RULES=$(printf '"command(%s)",' $ALLOW); RULES="[${RULES%,}]"
 ARGS=(--mode "${AGY_MODE:-accept-edits}" --effort "${AGY_EFFORT:-high}" --print-timeout 0
       --settings "{\"permissions\":{\"allow\":$RULES}}")
