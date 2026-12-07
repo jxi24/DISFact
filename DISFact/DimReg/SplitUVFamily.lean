@@ -409,4 +409,105 @@ theorem hasDerivAt_uvRay (hr : 1 ≤ r) (p : Fin (n + 1) → EuclideanSpace ℝ 
   rw [hE, hr1, hr2, Nat.cast_add]
   linear_combination (q ω * (t : ℂ) ^ (r - 1) * (t : ℂ) ^ k * c) * hsum
 
+/-- **[P0.G4.h46]** Degrees of the UV recurrence terms. -/
+theorem uvDeg_add_single (k a : ℕ) (b : Fin (n + 1) → ℂ) (j : Fin (n + 1)) :
+    uvDeg k a (b + Pi.single j 1) = uvDeg k a b + 2 ∧
+      uvDeg (k + 1) a (b + Pi.single j 1) = uvDeg k a b + 1 := by
+  have h : ∑ i, ((b + Pi.single j 1 : Fin (n + 1) → ℂ) i).re = ∑ i, (b i).re + 1 := by
+    rw [← re_sum, sum_add_single, add_re, re_sum, one_re]
+  simp only [uvDeg, h]; push_cast; constructor <;> ring
+
+/-- **[P0.G4.h47] The UV recurrence.** For `R ≥ 2(2‖pⱼ‖ + 1)` and `Re s < uvDeg`:
+`(s + a + k − 2Σb) Λ_{q,k,a,b}(s) = −R^r ∫_S term(Rω) dσ
+  + 2c Σⱼ (Λ_{q⟨·,pⱼ⟩, k+1, a, b+eⱼ}(s) + (‖pⱼ‖² + μⱼ) Λ_{q,k,a,b+eⱼ}(s))`. -/
+theorem uvFam_recurrence (hr : 1 ≤ r) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r))
+    {μ : Fin (n + 1) → ℂ} (hμ : ∀ j, μ j ∈ complexMassDomain) {R : ℝ}
+    (hR : ∀ j, 2 * ‖p j‖ + 1 ≤ R / 2) {q : EuclideanSpace ℝ (Fin r) → ℂ} (hq : Continuous q)
+    (k a : ℕ) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) {s : ℂ}
+    (hs : s.re < uvDeg k a b) :
+    (s + a + k - 2 * ∑ i, b i) * uvFam r p μ R q k a b s =
+      -((R : ℂ) ^ r * ∫ ω, radTerm r p μ q k a b s (R • (ω : EuclideanSpace ℝ (Fin r)))
+          ∂(sphereMeas r)) +
+        2 * ((s - r + a) / 2 - ∑ i, b i) * ∑ j,
+          (uvFam r p μ R (fun u => q u * (inner ℝ u (p j) : ℂ)) (k + 1) a (b + Pi.single j 1) s +
+            (((‖p j‖ ^ 2 : ℝ) : ℂ) + μ j) * uvFam r p μ R q k a (b + Pi.single j 1) s) := by
+  have hR' : ∀ j, 2 * ‖p j‖ + 1 ≤ R := fun j => by
+    have := hR j; linarith [norm_nonneg (p j)]
+  have hR0 : 0 < R := by linarith [hR' 0, norm_nonneg (p 0)]
+  have hqj : ∀ j, Continuous fun u : EuclideanSpace ℝ (Fin r) => q u * (inner ℝ u (p j) : ℂ) :=
+    fun j => hq.mul (continuous_ofReal.comp (continuous_id.inner continuous_const))
+  have hI0 := (uvFam_holo hr p hμ hR' hq k a hb hs).1
+  have hI1 : ∀ j, IntegrableOn (radTerm r p μ (fun u => q u * (inner ℝ u (p j) : ℂ)) (k + 1) a
+      (b + Pi.single j 1) s) (Metric.ball 0 R)ᶜ := fun j =>
+    (uvFam_holo hr p hμ hR' (hqj j) (k + 1) a (re_add_single_pos hb j)
+      (by rw [(uvDeg_add_single k a b j).2]; linarith)).1
+  have hI2 : ∀ j, IntegrableOn (radTerm r p μ q k a (b + Pi.single j 1) s) (Metric.ball 0 R)ᶜ :=
+    fun j => (uvFam_holo hr p hμ hR' hq k a (re_add_single_pos hb j)
+      (by rw [(uvDeg_add_single k a b j).1]; linarith)).1
+  have hIj : ∀ j, IntegrableOn (fun v => radTerm r p μ (fun u => q u * (inner ℝ u (p j) : ℂ))
+      (k + 1) a (b + Pi.single j 1) s v + (((‖p j‖ ^ 2 : ℝ) : ℂ) + μ j) *
+        radTerm r p μ q k a (b + Pi.single j 1) s v) (Metric.ball 0 R)ᶜ :=
+    fun j => (hI1 j).add ((hI2 j).const_mul _)
+  -- rotation on |v| ≥ R/2
+  obtain ⟨ω', hω'r, hω'⟩ := uv_rotation p hμ hR
+  obtain ⟨lo, hi, -, -, hM⟩ := uv_mass_bounds p hμ hR'
+  have hray : ∀ ω : Metric.sphere (0 : EuclideanSpace ℝ (Fin r)) 1, ∀ t, R ≤ t →
+      HasDerivAt (fun t : ℝ => (t : ℂ) ^ r * radTerm r p μ q k a b s (t • (ω : _)))
+        ((t : ℂ) ^ (r - 1) * uvEuler r p μ q k a b s (t • (ω : _))) t := by
+    intro ω t ht
+    have hω : ‖(ω : EuclideanSpace ℝ (Fin r))‖ = 1 := by simp
+    have hn : ∀ t' : ℝ, 0 < t' → ‖t' • (ω : EuclideanSpace ℝ (Fin r))‖ = t' := fun t' h => by
+      rw [norm_smul, hω, mul_one, Real.norm_of_nonneg h.le]
+    refine hasDerivAt_uvRay hr p μ q k a hb s hω (by linarith) (half_pos (by linarith : 0 < t))
+      (m := (R / 2) ^ 2 / 4) (by positivity) hω'r (fun t' ht' j => ?_)
+      (fun j => (hM _ (by rw [hn t (by linarith)]; exact ht)).1 j)
+    rw [Metric.mem_ball, Real.dist_eq] at ht'
+    have ht'0 : R / 2 ≤ t' := by linarith [(abs_lt.mp ht').1]
+    have := hω' (t' • (ω : _)) (by rw [hn t' (by linarith)]; exact ht'0) j
+    rw [hn t' (by linarith)] at this
+    have : (R / 2) ^ 2 ≤ t' ^ 2 := pow_le_pow_left₀ (by linarith) ht'0 2
+    linarith
+  -- decay at infinity
+  have hdecay : ∀ ω : Metric.sphere (0 : EuclideanSpace ℝ (Fin r)) 1,
+      Tendsto (fun t : ℝ => (t : ℂ) ^ r * radTerm r p μ q k a b s (t • (ω : _))) atTop (𝓝 0) := by
+    intro ω
+    have hω : ‖(ω : EuclideanSpace ℝ (Fin r))‖ = 1 := by simp
+    set w := (s - r + a) / 2 - ∑ i, b i
+    obtain ⟨K, hK⟩ := radTerm_uv_bound p hμ hR' hq k a hb w.re w.re |w.im|
+    have hexp : 0 < -((r : ℝ) + ((k : ℝ) + 2 * w.re)) := by
+      have : w.re = (s.re - r + a) / 2 - ∑ i, (b i).re := by simp [w, re_sum]
+      rw [this]; simp only [uvDeg] at hs; linarith
+    have hlim0 : Tendsto (fun t : ℝ => K * t ^ (-(-((r : ℝ) + ((k : ℝ) + 2 * w.re))))) atTop
+        (𝓝 0) := by simpa using (tendsto_rpow_neg_atTop hexp).const_mul K
+    refine squeeze_zero_norm' ?_ hlim0
+    · filter_upwards [eventually_ge_atTop R] with t ht
+      have ht0 : 0 < t := by linarith
+      have hn : ‖t • (ω : EuclideanSpace ℝ (Fin r))‖ = t := by
+        rw [norm_smul, hω, mul_one, Real.norm_of_nonneg ht0.le]
+      have hb' := hK s ⟨le_rfl, le_rfl⟩ le_rfl (t • (ω : _)) (by rw [hn]; exact ht)
+      rw [hn] at hb'
+      rw [norm_mul, norm_pow, norm_real, Real.norm_of_nonneg ht0.le, neg_neg,
+        Real.rpow_add ht0, Real.rpow_natCast]
+      have := pow_pos ht0 r
+      nlinarith [norm_nonneg (radTerm r p μ q k a b s (t • (ω : _)))]
+  have hEuler := integral_compl_ball_euler hr hR0 (Fn := radTerm r p μ q k a b s)
+    (H := uvEuler r p μ q k a b s) ?_ (fun ω t ht => hray ω t (le_of_lt ht))
+    (fun ω => (hray ω R le_rfl).continuousAt.continuousWithinAt) hdecay
+  · -- expand the left-hand side
+    have hsplit : ∫ v in (Metric.ball 0 R)ᶜ, uvEuler r p μ q k a b s v =
+        (s + a + k - 2 * ∑ i, b i) * uvFam r p μ R q k a b s -
+          2 * ((s - r + a) / 2 - ∑ i, b i) * ∑ j,
+            (uvFam r p μ R (fun u => q u * (inner ℝ u (p j) : ℂ)) (k + 1) a (b + Pi.single j 1) s +
+              (((‖p j‖ ^ 2 : ℝ) : ℂ) + μ j) * uvFam r p μ R q k a (b + Pi.single j 1) s) := by
+      unfold uvEuler uvFam
+      rw [integral_sub (hI0.const_mul _) ((integrable_finsetSum _ fun j _ => hIj j).const_mul _),
+        integral_const_mul, integral_const_mul, integral_finsetSum _ fun j _ => hIj j]
+      congr 2
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [integral_add (hI1 j) ((hI2 j).const_mul _), integral_const_mul]
+    rw [hsplit] at hEuler
+    linear_combination hEuler
+  · unfold uvEuler
+    exact (hI0.const_mul _).sub ((integrable_finsetSum _ fun j _ => hIj j).const_mul _)
+
 end DISFact.DR
