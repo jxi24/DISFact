@@ -85,9 +85,8 @@ noncomputable def pdfTreeLabellings (b : Parton nf) : Finset (CutGraph nf) :=
 
 /-- **[GE.E33w] The [G.36] value of the quark tree graph in correlator form:** `pdfTree (.quark f)`
 has value `1/(3!·6!)` (its labelling factor, Q-D2) times Collins (6.31) at lowest order [GE.E33u],
-at every `ε` and scale (no power of `g_s`). TODO, blocked by B31: the evaluator's operator matrix
-`γ(cvec n)` [GE.27g] is [H3.d5a]'s `γ⁻`, not [H3.d5]'s `γ⁺` ([GE.E33ag]), so this is false as stated
-until the lead settles the slash convention. -/
+at every `ε` and scale (no power of `g_s`). The operator matrix `γ(cvec n)` [GE.27g] is [H3.d5]'s
+`γ⁺` ([GE.E33ag]). TODO. -/
 theorem pdfGraphValue_pdfTree_quark (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (ξ μ : ℝ) (ε : ℂ) :
     pdfGraphValue th D ct T (.quark f) (pdfTree (.quark f)) ξ μ ε =
@@ -96,8 +95,7 @@ theorem pdfGraphValue_pdfTree_quark (th : QCDTheory) (D : DimReg) (ct : CounterT
   sorry
 
 /-- **[GE.E33x] The [G.36] value of the antiquark tree graph in correlator form:**
-`pdfTree (.antiquark f)` has value `1/(3!·6!)` times Collins (6.33) at lowest order [GE.E33u].
-TODO, blocked by B31 (as [GE.E33w]). -/
+`pdfTree (.antiquark f)` has value `1/(3!·6!)` times Collins (6.33) at lowest order [GE.E33u]. TODO. -/
 theorem pdfGraphValue_pdfTree_antiquark (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (ξ μ : ℝ) (ε : ℂ) :
     pdfGraphValue th D ct T (.antiquark f) (pdfTree (.antiquark f)) ξ μ ε =
@@ -105,14 +103,14 @@ theorem pdfGraphValue_pdfTree_antiquark (th : QCDTheory) (D : DimReg) (ct : Coun
         collinsTreePdf T (T.treeAntiquarkDensity f) ξ := by
   sorry
 
-/-- **[GE.E33ag] The evaluator's `n̸` is [H3.d5a]'s `γ⁻`** (B31): the operator vertex [GE.E32c]
-uses `γ(cvec n)`, `n = (0, 1, 0_T)`, with `cvec` the contravariant components [GE.E4], while
-[F1.D5.aux] `slashM` contracts its argument as `v_μ γ^μ`; so the evaluator's `γ⁺` is
-`(γ⁰ − γ³)/√2` in the Dirac representation of [F1.D5.aux], the matrix [H3.d5a] calls `γ⁻`. -/
-theorem gamma_cvec_n_eq_gammaMinus : DiracModel4.γ (cvec ⟨0, 1, 0⟩) = gammaMinus := by
+/-- **[GE.E33ag] The evaluator's `n̸` is [H3.d5]'s `γ⁺`:** the operator vertex [GE.E32c] uses
+`γ(cvec n)`, `n = (0, 1, 0_T)`; with `cvec` the covariant components [GE.E4] (decision B31 (a)) this
+is `(γ⁰ + γ³)/√2` in the Dirac representation of [F1.D5.aux], the matrix [H3.d5] calls `γ⁺`.
+(Old, before B31 (a): `γ(cvec n) = gammaMinus`.) -/
+theorem gamma_cvec_n_eq_gammaPlus : DiracModel4.γ (cvec ⟨0, 1, 0⟩) = gammaPlus := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gammaMinus, DiracModel4.γ, DiracModel4.slashM, cvec, LC.toMink] <;> ring
+    simp [gammaPlus, DiracModel4.γ, DiracModel4.slashM, DiracModel4.η, cvec, LC.toMink] <;> ring
 
 /-- **[GE.E33aa] The tree graph has `3!·6!` distinct labellings** (it has no automorphism: the
 target is the only target vertex, the two operator vertices sit on opposite sides, and the

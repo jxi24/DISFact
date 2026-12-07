@@ -36,4 +36,4 @@ B26 | resolved | main theorems false for i = F2 (missing x); option (b) done | N
 B27 | decided-work-open | vertex agreement lemma vacuous on main; option (a): state it against the B24 on-shell hard part (#12) | NOTES/blockers/B27.md
 B28 | resolved | P0.G4 / P0.G4a massless analytic core closed (issue #46) | NOTES/blockers/B28.md
 B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only value; option (a), Q1-Q3; f0_b = full order-0 PDF (#40) | NOTES/blockers/B30.md
-B31 | open | evaluator's gamma(cvec n) is H3.d5a's gamma-minus (slashM reads covariant components, cvec is contravariant); blocks GE.E33w/x | NOTES/blockers/B31.md
+B31 | decided-work-open | (a) cvec lowered (GE.E4); evaluator gamma(cvec n) = H3.d5 gamma-plus (was gamma-minus); GE.E33w/x open | NOTES/blockers/B31.md
