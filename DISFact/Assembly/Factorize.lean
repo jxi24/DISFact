@@ -425,7 +425,36 @@ theorem sum_regionTermValue_add_remainderValue (ren : MSbarScheme th D)
   simpa [regionTermValue, regionRemainderValue, regionTermExpr, regionRemainderExpr,
     disGraphValue, sub_eq_add_neg] using h
 
-/-- **[R.15] (TODO) Split of the structure function at one loop.** For a target obeying H3, H1
+/-- **[R.15a] (TODO) B21 condition 2: the dim-reg remainders tend to the 4-d remainders.** For a
+target obeying H3, H1 finiteness, H4 and H5, `k ≤ 2` and all large `Q`: the dim-reg values
+[P4.d1.d2] of the remainders `Γ − ∑_R C_R Γ`, summed over the DIS cut graphs with `gPower = k`,
+tend as `ε → 0` to the integrals of the 4-d remainders [RG.15], summed over the cuts of each
+forward graph ([RG.12g], B21 (A), B25 (i)).
+
+This is condition 2 of B21 (decision of the project lead, 2026-12-04, option (b)) in the form
+[R.15] needs: the dim-reg values drop the integrand-level UV subtractions `s` (`termEvalD` is `0`
+on `uvSub` terms) and use the counterterm graphs instead, while [RG.15] keeps `s` and gives the
+counterterm graphs integrand `0` ([G.35]). So it holds iff `DR[r_d] → ∫ r` for the remainder `r`
+and `DR[(1 − T_H)(s + Γ_ct)] − DR[(1 − T_H) C_c s] → 0` summed over graphs (`NOTES/blockers/B21.md`,
+"Condition 2 as a Lean statement"). The sum over all graphs is needed: a counterterm graph is a
+different forward graph from its parent, and the pole of `DR[(1 − T_H)Γ_ct]` cancels only against
+its parent's.
+
+**All-orders:** one-loop, like [R.15] (#53). -/
+theorem tendsto_sum_regionRemainderValue (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, regionRemainderValue ren T Γ i x Q μr ε)
+        (𝓝[≠] 0)
+        (𝓝 (∑ G ∈ forwardGraphs th.nf k,
+          ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
+            ∂fwdMeasure G)) := by
+  sorry
+
+/-- **[R.15] Split of the structure function at one loop.** For a target obeying H3, H1
 finiteness, H4 and H5, `k ≤ 2` (decision Q-D6, 2026-12-02) and all large `Q`: the dim-reg
 subtraction terms, summed over graphs and regions, converge as `ε → 0` to the structure function
 at `g_s` power `k` minus the integrals of the remainders over the light-front loop variables
@@ -455,6 +484,10 @@ putting the hard cut final state on shell ([RG.11.d13], [GE.E14m]), and the blob
 `k⁻` integral. The tail `k⁻ ≤ −q⁻` is power suppressed (H3) and is absorbed into this remainder,
 by the same decision.
 
+**Proof** (B21 condition 2, Part B): `F` is the limit of `disSum` (H1 `dis_finite`), each graph's
+region terms are `DR[Γ] − DR[remainder]` ([P4.d1.3]), and the dim-reg remainders converge by
+[R.15a], the only open input.
+
 **All-orders:** one-loop split with a 4-d remainder (#48); restate without `k ≤ 2` once H4/H5 do
 (#53). -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
@@ -469,7 +502,15 @@ theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
           ∑ G ∈ forwardGraphs th.nf k,
             ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
               ∂fwdMeasure G)) := by
-  sorry
+  filter_upwards [tendsto_sum_regionRemainderValue ren hren T hT hfin hLR hPC hk i x hμr,
+    eventually_gt_atTop (0 : ℝ)] with Q hrem hQ
+  obtain ⟨L, hL⟩ := hfin.dis_finite k hk i x Q μr x.2.1 x.2.2 hQ hμr
+  have hF : Tendsto (ren.disSum T k i x Q μr) (𝓝[≠] 0) (𝓝 (F ren T k i x Q μr)) :=
+    tendsto_nhds_limUnder ⟨L, hL⟩
+  refine (hF.sub hrem).congr fun ε => ?_
+  rw [MSbarScheme.disSum, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun Γ hΓ => ?_
+  rw [← sum_regionTermValue_add_remainderValue ren T hk hΓ i x Q μr μf ε, add_sub_cancel_right]
 
 /-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the
 sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar PDF
