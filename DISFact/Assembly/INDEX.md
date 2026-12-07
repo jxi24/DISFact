@@ -20,9 +20,11 @@ P4.d1.4 | DISFact.regionTermValue_eq_ren | Factorize.lean:110 | The region value
 P4.d1.d10 | DISFact.pdfCtExprs | Factorize.lean:118 | PDF-counterterm terms
 P4.d1.5 | DISFact.approx_mem_pdfCtExprs | Factorize.lean:123 | The approximator maps PDF-counterterm terms to PDF-counterterm terms
 P4.d1.6 | DISFact.pdfCtMap_mem_pdfCtExprs | Factorize.lean:141 | The PDF-counterterm map lands in the PDF-counterterm terms
-P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | Factorize.lean:155 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
-P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:178 | [TODO-def] The PDF counterterms cancel over the regions of a graph (P4.d1 doc...
-P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:186 | One-loop subtraction identity, per graph (the claim of the P4.d1 docstring)
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:231 | [TODO-def] Split of the structure function at one loop
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:251 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:271 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P4.d1.9 | DISFact.pdfCtMap_eq_zero_of_target | Factorize.lean:154 | No PDF counterterm for the all-hard region
+P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | Factorize.lean:168 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
+P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | Factorize.lean:190 | Reduction of [P4.d1.2] to the top region (region-terms agent, 2026-12-06)
+P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:224 | [TODO-def] The PDF counterterms cancel over the regions of a graph (P4.d1 doc...
+P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:232 | One-loop subtraction identity, per graph (the claim of the P4.d1 docstring)
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:277 | [TODO-def] Split of the structure function at one loop
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:297 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:317 | P5.1 for one instance, from [R.15], [P4] and [P3]

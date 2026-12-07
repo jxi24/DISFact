@@ -222,7 +222,7 @@ instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.IsRegion A) :=
       (∀ s, ∀ h ∈ Γ.attachments A s, isParton (Γ.g.field h)) ∧
       (∀ s, ∀ h ∈ Γ.attachments A s, ∀ h' ∈ Γ.attachments A s,
         isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h') ∧
-      (∀ s, ∀ h ∈ Γ.attachments A s, ¬ Γ.IsCut h))
+      (∀ s, ∀ h ∈ Γ.attachments A s, isQuarkLike (Γ.g.field h) → ¬ Γ.IsCut h))
     ⟨fun ⟨a, b, c, d, e, f, g, i⟩ => ⟨a, b, c, d, e, f, g, i⟩,
       fun ⟨a, b, c, d, e, f, g, i⟩ => ⟨a, b, c, d, e, f, g, i⟩⟩
 
@@ -299,10 +299,28 @@ theorem IsDIS.not_three_inner (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {a b c : 
   have := hD.one_le_gPower_of_inner hc
   omega
 
+/-- **[RG.D12a]** In a well-formed graph, a line ending at a photon vertex carries a quark or an
+antiquark ([G.7] signature of `current f` and `ctCurrent f j`, [G.16] duality). -/
+theorem isQuarkLike_of_photon (hwf : Γ.g.WellFormed) {y : Fin Γ.g.nV} {f : Fin nf}
+    (hy : (Γ.g.kind y).photonFlavor = some f) {e : Fin Γ.g.nH} (he : Γ.g.vtx (Γ.g.pair e) = y) :
+    isQuarkLike (Γ.g.field e) := by
+  have hsig : (Γ.g.kind y).signature = some {.quark f, .antiquark f} := by
+    cases hk : Γ.g.kind y <;> simp_all [VertexKind.photonFlavor, VertexKind.signature]
+  have hmem : Γ.g.pair e ∈ Γ.g.halfEdgesAt y := by simp [FGraph.halfEdgesAt, he]
+  rcases hwf.signature y _ hsig with h | ⟨a, ha, _⟩
+  · have hm : Γ.g.field (Γ.g.pair e) ∈ ({.quark f, .antiquark f} : Multiset (FieldKind nf)) :=
+      h ▸ Multiset.mem_map_of_mem _ hmem
+    rw [hwf.dual] at hm
+    cases hfe : Γ.g.field e <;> simp_all [FieldKind.dual, isQuarkLike]
+  · rw [ha] at hy
+    simp [VertexKind.photonFlavor] at hy
+
 /-- **[RG.D13]** No vertex of a collinear subgraph `A(R)` other than the target is joined to a
-photon vertex on the other side of the cut: the line would be a cut `A`–`H` line, excluded by
-`attach_not_cut` (Q-D3). -/
-theorem Region.not_adj_photon_other_side (R : Region Γ) {x y : Fin Γ.g.nV} (hx : x ∈ R.A)
+photon vertex on the other side of the cut: the line carries a quark [RG.D12a], so it would be a
+cut quark `A`–`H` line, excluded by `attach_not_cut` (Q-D3, as relaxed by B29 (a); hypothesis
+`hwf` added for that, region-terms agent 2026-12-06). -/
+theorem Region.not_adj_photon_other_side (hwf : Γ.g.WellFormed) (R : Region Γ)
+    {x y : Fin Γ.g.nV} (hx : x ∈ R.A)
     (hxt : Γ.g.kind x ≠ .target) {f : Fin nf} (hy : (Γ.g.kind y).photonFlavor = some f)
     (hxy : Γ.Adj x y) (hs : Γ.side x ≠ Γ.side y) : False := by
   obtain ⟨e, he, he'⟩ := hxy
@@ -310,7 +328,7 @@ theorem Region.not_adj_photon_other_side (R : Region Γ) {x y : Fin Γ.g.nV} (hx
   have hmem : e ∈ Γ.attachments R.A (Γ.side y) := by
     simp only [attachments, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ⟨he ▸ hx, he' ▸ hyA, by rw [he']⟩
-  apply R.2.attach_not_cut _ e hmem
+  apply R.2.attach_not_cut _ e hmem (isQuarkLike_of_photon hwf hy he')
   have hyt : Γ.g.kind y ≠ .target := by
     intro h; rw [h] at hy; simp at hy
   exact ⟨he ▸ hxt, he' ▸ hyt, by rw [he, he']; exact hs⟩
@@ -375,8 +393,9 @@ theorem IsDIS.photon_path_avoids (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {v w :
     simp only [hN, decide_eq_true_eq, mem_regionUnion, not_exists]
     intro R hxR
     by_cases hsx : Γ.side x = true
-    · exact Region.not_adj_photon_other_side R hxR hx.1 hw₀ hxw (by rw [hsx, hsw]; simp)
-    · exact Region.not_adj_photon_other_side R hxR hx.1 hv₀ hvx.symm (by rw [hsv]; simpa using hsx)
+    · exact Region.not_adj_photon_other_side hD.wf R hxR hx.1 hw₀ hxw (by rw [hsx, hsw]; simp)
+    · exact Region.not_adj_photon_other_side hD.wf R hxR hx.1 hv₀ hvx.symm
+        (by rw [hsv]; simpa using hsx)
   by_cases hB : ∃ x, Γ.Inner x ∧ Γ.Adj v₀ x ∧ Γ.Adj x w₀
   · obtain ⟨x, hx, hvx, hxw⟩ := hB
     have hNx := hK x hx hvx hxw

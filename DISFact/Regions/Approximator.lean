@@ -162,6 +162,40 @@ noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : 
         (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
   | _, _ => Finsupp.single (kGluonsExcept A ∅ t₁) 1
 
+/-- **[RG.11.d8a] A cut `A`–`H` gluon is a K-gluon at its `H` end** (B29 (a), decision of the
+project lead, 2026-12-06): in every term of [RG.11.d8] `approxTerm A t`, the `H` end `h` of a cut
+gluon line from `A` carries `gnum h = .kGluon`, exactly as an uncut K-gluon. The evaluator reads
+it on cut lines ([GE.E10b] `gluonLineNum`, [GE.E23a] `gluonTermsD`, #40). -/
+theorem approxTerm_gnum_cut {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ)
+    {h : Fin Γ.g.nH} (hh : h ∈ hardAttach Γ A) (hg : Γ.g.field h = .gluon) (hc : Γ.IsCut h) :
+    ∀ u ∈ (approxTerm A t).support, u.gnum h = .kGluon := by
+  have key : ∀ (S : Finset (Fin Γ.g.nH)) (t' : GE.Term Γ), h ∉ S →
+      (kGluonsExcept A S t').gnum h = .kGluon := by
+    intro S t' hS
+    simp [kGluonsExcept, hh, hg, hS]
+  have hpair : ∀ s, ∀ g ∈ physGluonAttach Γ A s, h ≠ Γ.g.pair g := by
+    intro s g hgm hEq
+    simp only [physGluonAttach, Finset.mem_filter] at hgm
+    apply hgm.2
+    have : Γ.g.pair h = g := by rw [hEq, Γ.g.pair_invol]
+    rw [← this]
+    simp only [CutGraph.IsCut, Γ.g.pair_invol]
+    exact ⟨hc.2.1, hc.1, fun e => hc.2.2 e.symm⟩
+  classical
+  intro u hu
+  unfold approxTerm at hu
+  split at hu
+  · obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
+    exact key _ _ (Finset.notMem_empty _)
+  · obtain ⟨gl, hgl, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
+    obtain ⟨gr, hgr, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
+    obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
+    refine key _ _ ?_
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+    exact ⟨hpair _ gl hgl, hpair _ gr hgr⟩
+  · obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
+    exact key _ _ (Finset.notMem_empty _)
+
 /-- **[RG.11] Approximator** `T_R` for region `R` of `Γ`, linear on graph expressions: the linear
 extension of [RG.11.d8] for `A(R)`. Type changed from `Integrand Γ →ₗ[ℂ] Integrand Γ` by the
 decision of the project lead, 2026-12-03 (`NOTES/blockers.md` B18, option S1): the approximator
@@ -286,16 +320,15 @@ theorem vertexMom_momProj_attach_of_qAvoids {Γ : CutGraph nf} (A : Finset (Fin 
 `gPower = k ≤ 2`, a region `R` and a term on the routing [GE.7], for an `A(R)`–`H` attachment `h`
 whose `H` vertex has the identity substitution, the momentum seen by that vertex factor after the
 momentum projection is the collinear projection `(k⁺, 0, 0_T)` [F1.14] of the exact one.
-The hypothesis `QAvoids (A R)` was discharged by [GE.7v] `routing_qAvoids` (#34; lead's note,
-2026-12-05), but `main` lost [GE.7t–v] and `RegionDec.lean` in 684d90e (contrib setup), so the
-hypothesis `hq` is back until they are restored (region-terms agent, 2026-12-06; for the lead).
+The hypothesis `QAvoids (A R)` is discharged by [GE.7v] `routing_qAvoids` (#34, restored by #69).
 The general form is [RG.11.7']. -/
 theorem vertexMom_momProj_attach {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k)
     (R : Region Γ) (t : GE.Term Γ) (hroute : t.route ∈ GE.routing Γ) {h : Fin Γ.g.nH}
-    (hq : t.route.QAvoids R.A) (hh : h ∈ hardAttach Γ R.A)
+    (hh : h ∈ hardAttach Γ R.A)
     (hid : t.vsub (Γ.g.vtx h) = GE.MomSub.id Γ) (ℓ : GE.FullLoop Γ) :
     (momProj R.A t).vertexMom h ℓ = LC.collinearProj (t.vertexMom h ℓ) :=
-  vertexMom_momProj_attach_of_qAvoids R.A t hq hh hid ℓ
+  vertexMom_momProj_attach_of_qAvoids R.A t (GE.routing_qAvoids hk hΓ t.route hroute R) hh hid ℓ
+
 /-- **[RG.12.d1] Light-front momentum of a line** of a cut graph with routing `ρ`, at light-front
 loop variables `ℓ`: `(k⁺, k_T)` of the line ([GE.8]; these do not depend on the minus components),
 with `k⁻` the on-shell value `k_T²/(2k⁺)` ([LF.7]). `q` is set to `0`: the lines used in [RG.12]

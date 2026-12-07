@@ -149,6 +149,19 @@ theorem pdfCtMap_mem_pdfCtExprs (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (
   rw [pdfCtMap, Finsupp.linearCombination_apply]
   exact Submodule.finsuppSum_mem _ _ _ _ fun t _ => Submodule.smul_mem _ _ (hterm t)
 
+/-- **[P4.d1.9] No PDF counterterm for the all-hard region:** if `A(R)` consists of target
+vertices only, `collinearOrder A(R) = 0` and `K_R = 0` (hypothesis `hK` of [P4.d1.8]). -/
+theorem pdfCtMap_eq_zero_of_target (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
+    (μr μf : ℝ) (hR : ∀ v ∈ R.A, Γ.g.kind v = .target) : pdfCtMap ren Γ R μr μf = 0 := by
+  have h0 : collinearOrder Γ R.A = 0 := by
+    unfold collinearOrder
+    rw [Finset.sum_eq_zero fun v hv => by rw [hR v hv]; rfl, Nat.zero_div]
+  have ht : pdfCtTerm ren Γ R.A μr μf = 0 := by
+    funext t
+    simp [pdfCtTerm, h0]
+  rw [pdfCtMap, ht]
+  exact Finsupp.linearCombination_zero _ _ _
+
 /-- **[P4.d1.7] The PDF counterterm of a region term is the value of PDF-counterterm terms only:**
 `C_R − C_R^ren` lies in [P4.d1.d10] ([I.5] with [P4.d1.5], [P4.d1.6]). So [P4.d1.2] is a statement
 about the dim-reg evaluation of PDF-counterterm terms alone. -/
@@ -168,6 +181,39 @@ theorem regionTermExpr_sub_ren_mem (ren : MSbarScheme th D) (T : TargetSubgraph 
     rfl
   rw [regionTermExpr, regionTermExprRen, heq]
   exact this
+
+/-- **[P4.d1.8] Reduction of [P4.d1.2] to the top region** (region-terms agent, 2026-12-06): if
+the regions of `Γ` have a top element `H` (the all-hard region), its PDF-counterterm map vanishes
+(`K_H = 0`), and the dim-reg value of PDF-counterterm terms is invariant under `T_H`, then the PDF
+counterterms cancel over the regions. With `E_R = C_R − C_R^ren`: `E_H = −T_H(∑_{R<H} E_R)`, and
+`∑_{R<H} E_R` consists of PDF-counterterm terms [P4.d1.7]. -/
+theorem sum_regionPdfCt_eq_zero_of_isTop (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) {H : Region Γ} (hH : IsTop H)
+    (hK : pdfCtMap ren Γ H μr μf = 0)
+    (hT : ∀ e ∈ pdfCtExprs Γ, GE.evalD D (approx T Γ H x Q e) ε = GE.evalD D e ε) :
+    ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
+  classical
+  set E : Region Γ → GE.GraphExpr Γ := fun R =>
+    regionTermExpr th ren.ct T Γ i x Q μr R - regionTermExprRen ren T Γ i x Q μr μf R with hEdef
+  have hE : E H = -approx T Γ H x Q (∑ R ∈ Finset.univ.filter (· < H), E R) := by
+    simp only [hEdef, regionTermExpr, regionTermExprRen]
+    rw [Subtraction.subtractionTerm_eq, Subtraction.subtractionTerm_eq, Subtraction.beforeRegion,
+      Subtraction.beforeRegion]
+    simp only [LinearMap.toAddMonoidHom_coe, LinearMap.add_apply, hK, LinearMap.zero_apply,
+      add_zero, Finset.sum_sub_distrib, map_sub]
+    abel
+  have hmem : ∑ R ∈ Finset.univ.filter (· < H), E R ∈ pdfCtExprs Γ :=
+    Submodule.sum_mem _ fun R _ => regionTermExpr_sub_ren_mem ren T Γ i x Q μr μf R
+  have hfilt : Finset.univ.filter (· < H) = Finset.univ.erase H := by
+    ext R
+    simp [lt_iff_le_and_ne, hH R]
+  calc ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε
+      = ∑ R : Region Γ, GE.evalD D (E R) ε := rfl
+    _ = GE.evalD D (E H) ε + ∑ R ∈ Finset.univ.erase H, GE.evalD D (E R) ε :=
+        (Finset.add_sum_erase _ _ (Finset.mem_univ H)).symm
+    _ = 0 := by
+        rw [hE, map_neg, Pi.neg_apply, hT _ hmem, hfilt, map_sum, Finset.sum_apply,
+          neg_add_cancel]
 
 /-- **[P4.d1.2] (TODO) The PDF counterterms cancel over the regions of a graph** (P4.d1
 docstring; Collins §10.1.4): `∑_R evalD (C_R − C_R^ren) = 0`. Each `C_R − C_R^ren` consists of
