@@ -446,6 +446,180 @@ theorem bridge_plus_constraint_eq_zero {Γ : CutGraph nf} (T : TargetSubgraph nf
     linarith
   exact ⟨he, by rw [he, Set.indicator_empty]; rfl⟩
 
+/-! ### [GE.E33ab.r*] Evaluator pieces of a relabelled graph -/
+
+section RelabelEval
+
+variable (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH))
+
+/-- **[GE.E33ab.r1]** Vertex of a relabelled half-edge. -/
+@[simp] theorem relabel_vtx (h : Fin Γ.g.nH) :
+    (Γ.relabel σV σH).g.vtx (σH h) = σV (Γ.g.vtx h) := by
+  simp [CutGraph.relabel]
+
+/-- **[GE.E33ab.r2]** Partner of a relabelled half-edge. -/
+@[simp] theorem relabel_pair (h : Fin Γ.g.nH) :
+    (Γ.relabel σV σH).g.pair (σH h) = σH (Γ.g.pair h) := by
+  simp [CutGraph.relabel]
+
+/-- **[GE.E33ab.r3]** Species of a relabelled half-edge. -/
+@[simp] theorem relabel_field (h : Fin Γ.g.nH) :
+    (Γ.relabel σV σH).g.field (σH h) = Γ.g.field h := by
+  simp [CutGraph.relabel]
+
+/-- **[GE.E33ab.r4]** Kind of a relabelled vertex. -/
+@[simp] theorem relabel_kind (v : Fin Γ.g.nV) :
+    (Γ.relabel σV σH).g.kind (σV v) = Γ.g.kind v := by
+  simp [CutGraph.relabel]
+
+/-- **[GE.E33ab.r5]** Side of a relabelled vertex. -/
+@[simp] theorem relabel_side (v : Fin Γ.g.nV) :
+    (Γ.relabel σV σH).side (σV v) = Γ.side v := by
+  simp [CutGraph.relabel]
+
+/-- **[GE.E33ab.r6]** The cut test [GE.7a''] of a relabelled half-edge. -/
+theorem isCut_relabel (h : Fin Γ.g.nH) :
+    Canon.isCut (Γ.relabel σV σH) (σH h) = Canon.isCut Γ h := by
+  simp [Canon.isCut]
+
+/-- **[GE.E33ab.r7]** Relabelling does not create counterterm vertices. -/
+theorem hasCt_relabel : hasCt (Γ := Γ.relabel σV σH) = hasCt (Γ := Γ) := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [hasCt, List.any_eq_true, List.mem_finRange, true_and]
+  constructor
+  · rintro ⟨v, hv⟩; exact ⟨σV.symm v, hv⟩
+  · rintro ⟨v, hv⟩; exact ⟨σV v, by simpa [CutGraph.relabel] using hv⟩
+
+/-- **[GE.E33ab.r8]** Relabelling a graph without cut lines [GE.E14f] gives none. -/
+theorem cutReps_relabel_nil (h0 : cutReps (Γ := Γ) = []) :
+    cutReps (Γ := Γ.relabel σV σH) = [] := by
+  rw [cutReps, List.filter_eq_nil_iff] at h0 ⊢
+  intro x _
+  have := h0 (σH.symm x) (List.mem_finRange _)
+  obtain ⟨y, rfl⟩ := σH.surjective x
+  simpa [Canon.isCut] using this
+
+variable {Γ σV σH}
+
+/-- **[GE.E33ab.r9]** The eikonal-cut test [GE.E8c] of a routing and of its pull-back. -/
+theorem eikCoord_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) (k : Fin Γ.g.loops) :
+    eikCoord R k = eikCoord R.unrelabel k := by
+  simp only [eikCoord, MomentumRouting.unrelabel]
+  obtain ⟨y, hy⟩ := σH.surjective (R.coord k)
+  rw [← hy, isCut_relabel, relabel_field, σH.symm_apply_apply]
+
+/-- **[GE.E33ab.r10]** The target-annihilation test [GE.E27c] of a routing and of its pull-back. -/
+theorem annihTarget_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) (c : Fin Γ.g.loops → ℤ) :
+    annihTarget R c = annihTarget R.unrelabel c := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [annihTarget, List.all_eq_true, List.mem_finRange, true_imp_iff]
+  constructor
+  · intro H h
+    have := H (σH h)
+    simp only [relabel_vtx, relabel_kind] at this
+    exact this
+  · intro H x
+    obtain ⟨h, rfl⟩ := σH.surjective x
+    simp only [relabel_vtx, relabel_kind]
+    exact H h
+
+/-- **[GE.E33ab.r11]** The candidate directions [GE.E27d] of a routing and of its pull-back. -/
+theorem hardDirs_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) :
+    hardDirs R = hardDirs R.unrelabel := by
+  simp only [hardDirs]
+  exact List.filter_congr fun c _ => annihTarget_unrelabel R c
+
+/-- **[GE.E33ab.r12]** The target rows [GE.E27f] of a routing: its pull-back's, permuted. -/
+theorem targetRows_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) :
+    targetRows R = (targetRows R.unrelabel).submatrix σH.symm (Equiv.refl _) := by
+  funext x k
+  obtain ⟨h, rfl⟩ := σH.surjective x
+  change _ = targetRows R.unrelabel (σH.symm (σH h)) k
+  rw [σH.symm_apply_apply]
+  simp [targetRows, MomentumRouting.unrelabel]
+
+/-- **[GE.E33ab.r13]** A routing whose pull-back has the tree shape [GE.E27g] has the tree shape. -/
+theorem hardShape_tree_of_unrelabel (R : MomentumRouting (Γ.relabel σV σH))
+    (h : hardShape R.unrelabel = .tree) : hardShape R = .tree := by
+  have hd := hardDirs_unrelabel R
+  have hr : (targetRows R).rank = (targetRows R.unrelabel).rank := by
+    rw [targetRows_unrelabel]; exact Matrix.rank_submatrix _ _ _
+  unfold hardShape at h ⊢
+  rcases hD : hardDirs R.unrelabel with _ | ⟨c, _ | _⟩
+  · rw [hD] at h
+    rw [hd.trans hD]
+    simp only [hr]
+    exact h
+  · rw [hD] at h
+    exfalso
+    dsimp only at h
+    split at h <;> cases h
+  · rw [hD] at h
+    dsimp only at h
+    cases h
+
+end RelabelEval
+
+/-! ### [GE.E33ab.l*] Lists with a unique matching element -/
+
+section UniqueFind
+
+variable {α : Type*}
+
+/-- **[GE.E33ab.l1]** `find?` returns the unique element of the list that satisfies the test. -/
+theorem find?_eq_some_of_unique {p : α → Bool} {l : List α} {x : α} (hx : x ∈ l)
+    (hp : p x = true) (hu : ∀ y ∈ l, p y = true → y = x) : l.find? p = some x := by
+  induction l with
+  | nil => simp at hx
+  | cons a l ih =>
+    by_cases ha : p a = true
+    · rw [List.find?_cons_of_pos ha, hu a (List.mem_cons_self) ha]
+    · rw [List.find?_cons_of_neg ha]
+      have hxa : x ≠ a := fun e => ha (e ▸ hp)
+      exact ih ((List.mem_cons.mp hx).resolve_left hxa) fun y hy => hu y (List.mem_cons_of_mem _ hy)
+
+/-- **[GE.E33ab.l2]** Filtering a list without duplicates by a test with a unique solution. -/
+theorem filter_eq_singleton_of_unique {p : α → Bool} {l : List α} {x : α} (hl : l.Nodup)
+    (hx : x ∈ l) (hp : p x = true) (hu : ∀ y ∈ l, p y = true → y = x) : l.filter p = [x] := by
+  apply List.perm_singleton.mp
+  apply (List.perm_ext_iff_of_nodup (hl.filter p) (List.nodup_singleton x)).mpr
+  intro y
+  simp only [List.mem_filter, List.mem_singleton]
+  constructor
+  · rintro ⟨hy, hpy⟩; exact hu y hy hpy
+  · rintro rfl; exact ⟨hx, hp⟩
+
+/-- **[GE.E33ab.l3]** Filtering a list by a test no element satisfies. -/
+theorem filter_eq_nil_of_none {p : α → Bool} {l : List α} (h : ∀ y ∈ l, p y = false) :
+    l.filter p = [] :=
+  List.filter_eq_nil_iff.mpr fun y hy => by simp [h y hy]
+
+end UniqueFind
+
+/-- **[GE.E33ab.l4]** The half-edges at a relabelled vertex [GE.E6] are, up to order, the images of
+those at the original vertex. -/
+theorem hList_relabel_perm (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV))
+    (σH : Equiv.Perm (Fin Γ.g.nH)) (v : Fin Γ.g.nV) :
+    (hList (Γ.relabel σV σH) (σV v)).Perm ((hList Γ v).map σH) := by
+  apply (List.perm_ext_iff_of_nodup ((List.nodup_finRange _).filter _)
+    (((List.nodup_finRange _).filter _).map σH.injective)).mpr
+  intro y
+  obtain ⟨z, rfl⟩ := σH.surjective y
+  simp only [List.mem_map, List.mem_filter, List.mem_finRange, true_and,
+    EmbeddingLike.apply_eq_iff_eq, exists_eq_right]
+  constructor
+  · intro h
+    have h2 := (List.mem_filter.mp h).2
+    simp only [decide_eq_true_eq, relabel_vtx] at h2
+    have h3 : Γ.g.vtx z = v := σV.injective h2
+    simpa using h3
+  · intro h
+    refine List.mem_filter.mpr ⟨List.mem_finRange _, ?_⟩
+    simp only [decide_eq_true_eq]
+    have h3 : Γ.g.vtx z = v := by simpa using h
+    exact (relabel_vtx Γ σV σH z).trans (congrArg σV h3)
+
+
 end GE
 
 end DISFact

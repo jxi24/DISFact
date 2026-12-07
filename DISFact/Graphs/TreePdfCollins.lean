@@ -841,6 +841,164 @@ theorem routing_relabel_pdfTree_coeff (b : Parton nf) (hb : b ≠ .gluon) (σV :
     rw [this, hj₀]
   exact ⟨R, hR, hc, hq, loopCoeff_relabel_pdfTree b σV σH R hc⟩
 
+section RelabelTree
+
+variable (b : Parton nf) (σV : Equiv.Perm (Fin 3)) (σH : Equiv.Perm (Fin 6))
+
+/-- **[GE.E33ab.t0]** [GE.E33ab.r1]–[GE.E33ab.r6] for the tree graph (`Fin 3`, `Fin 6`). -/
+@[simp] theorem relabelT_vtx (h : Fin 6) :
+    ((pdfTree b).relabel σV σH).g.vtx (σH h) = σV ((pdfTree b).g.vtx h) :=
+  relabel_vtx (pdfTree b) σV σH h
+/-- **[GE.E33ab.t0]** -/
+@[simp] theorem relabelT_pair (h : Fin 6) :
+    ((pdfTree b).relabel σV σH).g.pair (σH h) = σH ((pdfTree b).g.pair h) :=
+  relabel_pair (pdfTree b) σV σH h
+/-- **[GE.E33ab.t0]** -/
+@[simp] theorem relabelT_field (h : Fin 6) :
+    ((pdfTree b).relabel σV σH).g.field (σH h) = (pdfTree b).g.field h :=
+  relabel_field (pdfTree b) σV σH h
+/-- **[GE.E33ab.t0]** -/
+@[simp] theorem relabelT_kind (v : Fin 3) :
+    ((pdfTree b).relabel σV σH).g.kind (σV v) = (pdfTree b).g.kind v :=
+  relabel_kind (pdfTree b) σV σH v
+/-- **[GE.E33ab.t0]** -/
+@[simp] theorem relabelT_side (v : Fin 3) :
+    ((pdfTree b).relabel σV σH).side (σV v) = (pdfTree b).side v :=
+  relabel_side (pdfTree b) σV σH v
+/-- **[GE.E33ab.t0]** -/
+@[simp] theorem relabelT_isCut (h : Fin 6) :
+    Canon.isCut ((pdfTree b).relabel σV σH) (σH h) = Canon.isCut (pdfTree b) h :=
+  isCut_relabel (pdfTree b) σV σH h
+
+/-- **[GE.E33ab.t1]** A labelling of the tree graph has one loop. -/
+instance uniqueLoops_relabel_pdfTree : Unique (Fin ((pdfTree b).relabel σV σH).g.loops) :=
+  uniqueLoops_pdfTree b
+
+/-- **[GE.E33ab.t2]** A labelling of the tree graph has no counterterm vertex. -/
+theorem hasCt_relabel_pdfTree : hasCt (Γ := (pdfTree b).relabel σV σH) = false :=
+  (hasCt_relabel _ σV σH).trans (hasCt_pdfTree b)
+
+/-- **[GE.E33ab.t3]** No term of a labelling of the tree graph is an on-shell insertion. -/
+theorem onShellInsertion_relabel_pdfTree (t : Term ((pdfTree b).relabel σV σH)) :
+    onShellInsertion t = false := by
+  rw [Bool.eq_false_iff]
+  intro h
+  simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and] at h
+  obtain ⟨x, hx⟩ := h
+  obtain ⟨y, rfl⟩ := σH.surjective x
+  simp only [Bool.and_eq_true, relabelT_isCut, relabelT_pair, relabelT_vtx, relabelT_kind,
+    relabelT_field] at hx
+  obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, -⟩ := hx
+  revert h1 h2 h3 h4
+  fin_cases y <;> simp (config := {decide := true}) [Canon.isCut]
+
+/-- **[GE.E33ab.t4]** A labelling of the tree graph has no cut line [GE.E14f]. -/
+theorem cutReps_relabel_pdfTree : cutReps (Γ := (pdfTree b).relabel σV σH) = [] :=
+  cutReps_relabel_nil _ σV σH (cutReps_pdfTree b)
+
+/-- **[GE.E33ab.t5]** No loop of a labelling of the tree graph is a solve loop [GE.E8]. -/
+theorem cutLoop_relabel_pdfTree (t : Term ((pdfTree b).relabel σV σH))
+    (j : Fin ((pdfTree b).relabel σV σH).g.loops) : cutLoop t j = false := by
+  simp [cutLoop, solveLoops, cutReps_relabel_pdfTree]
+
+/-- **[GE.E33ab.t6]** The cut Jacobian [GE.E14a] of a labelling of the tree graph is `1`. -/
+theorem cutJac_relabel_pdfTree (t : Term ((pdfTree b).relabel σV σH))
+    (ℓ : LoopMomenta ((pdfTree b).relabel σV σH)) : cutJac t ℓ = 1 := by
+  have : IsEmpty (Fin (cutReps (Γ := (pdfTree b).relabel σV σH)).length) := by
+    rw [cutReps_relabel_pdfTree, List.length_nil]; infer_instance
+  simp [cutJac, Matrix.det_isEmpty]
+
+/-- **[GE.E33ab.t7]** The single free loop [GE.E14b] of a term of a labelling of the tree graph. -/
+instance uniqueFreeLoop_relabel_pdfTree (t : Term ((pdfTree b).relabel σV σH)) :
+    Unique (FreeLoop t) where
+  default := ⟨default, cutLoop_relabel_pdfTree b σV σH t default⟩
+  uniq _ := Subtype.ext (Subsingleton.elim _ _)
+
+/-- **[GE.E33ab.t8]** The momenta of the base term of a labelling of the tree graph [GE.E14m]. -/
+theorem hardMap_relabel_pdfTree (k : Kin nf) (R : MomentumRouting ((pdfTree b).relabel σV σH))
+    (dir : Fin ((pdfTree b).relabel σV σH).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta ((pdfTree b).relabel σV σH)) (m : FreeLoop (Term.base k R) → ℝ) :
+    hardMap (Term.base k R) dir lsq ℓ m = (fun j => ⟨(ℓ j).1, m default, (ℓ j).2⟩, 1) := by
+  simp only [hardMap, Term.base]
+  congr 1
+  funext j
+  simp only [assembleD, cutLoop_relabel_pdfTree, Bool.false_eq_true, dite_false]
+  congr 1
+  exact congrArg m (Subsingleton.elim _ _)
+
+variable {b σV σH}
+
+/-- **[GE.E33ab.t9]** The pull-back of a routing with coordinate `σH 3` has coordinate `3`. -/
+theorem unrelabel_coord_pdfTree {R : MomentumRouting ((pdfTree b).relabel σV σH)}
+    (hc : ∀ j, R.coord j = σH 3) (j : Fin (pdfTree b).g.loops) : R.unrelabel.coord j = 3 := by
+  change σH.symm (R.coord j) = 3
+  rw [hc j, Equiv.symm_apply_apply]
+
+/-- **[GE.E33ab.t10]** A labelling of the tree graph has the tree shape [GE.E27g]. -/
+theorem hardShape_relabel_pdfTree (R : MomentumRouting ((pdfTree b).relabel σV σH))
+    (hc : ∀ j, R.coord j = σH 3) : hardShape R = .tree :=
+  hardShape_tree_of_unrelabel R (hardShape_pdfTree b R.unrelabel (unrelabel_coord_pdfTree hc))
+
+/-- **[GE.E33ab.t11]** The loop of a labelling of the tree graph is pinned at `ℓ⁺ = ξP⁺`
+[GE.E31]. -/
+theorem pinPlus_relabel_pdfTree (k : Kin nf) (ξ : ℝ) (hk : k.pdf = some (b, ξ))
+    (R : MomentumRouting ((pdfTree b).relabel σV σH)) (hc : ∀ j, R.coord j = σH 3)
+    (hq : ∀ h, R.qCoeff h = 0) :
+    pinPlus (Term.base k R) = fun _ => some (ξ * k.T.Pplus) := by
+  funext j
+  have he : eikCoord R j = true := by
+    refine (eikCoord_unrelabel R j).trans ?_
+    have h3 := unrelabel_coord_pdfTree hc j
+    simp only [eikCoord]
+    erw [h3]
+    simp (config := {decide := true}) [Canon.isCut]
+  simp [pinPlus, Term.base, hk, he, hc]
+  erw [hq (σH 3)]
+  simp
+
+/-- **[GE.E33ab.t12]** Line momenta of a labelling of the tree graph: `±` the loop momentum,
+carried along by `σH` ([GE.E33w.h20]). -/
+theorem lineMomentum_relabel_pdfTree (R : MomentumRouting ((pdfTree b).relabel σV σH))
+    (hc : ∀ j, R.coord j = σH 3) (hq : ∀ h, R.qCoeff h = 0) (q : LC) (h : Fin 6)
+    (L : FullLoop ((pdfTree b).relabel σV σH)) :
+    lineMomentum R q (σH h) L = ⟨(![1, -1, -1, 1, 1, -1] h : ℤ) * (L default).plus,
+      (![1, -1, -1, 1, 1, -1] h : ℤ) * (L default).minus,
+      ((![1, -1, -1, 1, 1, -1] h : ℤ) : ℝ) • (L default).perp⟩ := by
+  have hl := loopCoeff_relabel_pdfTree b σV σH R hc h default
+  simp only [lineMomentum, lcAdd, zlin, lcZsmul, hq, Finset.univ_unique, Finset.sum_singleton]
+  erw [hl, hq (σH h)]
+  simp
+
+open Filter Topology in
+/-- **[GE.E33ab.t13] The value of a labelling of the tree graph as a `.tree` integral**
+([GE.E33w.h13] for the labelling). -/
+theorem pdfGraphValue_relabel_pdfTree_reduce (th : QCDTheory) (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (a : Parton th.nf) (ha : a ≠ .gluon)
+    (σV : Equiv.Perm (Fin 3)) (σH : Equiv.Perm (Fin 6)) (ξ μ : ℝ) (ε : ℂ) :
+    ∃ R : MomentumRouting ((pdfTree a).relabel σV σH), (∀ j, R.coord j = σH 3) ∧
+      (∀ h, R.qCoeff h = 0) ∧
+      pdfGraphValue th D ct T a ((pdfTree a).relabel σV σH) ξ μ ε =
+        limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+          ∫ ℓ, termEvalDAt
+              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R)
+            false 0 0 ℓ η ε ∂pinMeasure (pinPlus
+              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R)) := by
+  obtain ⟨R, hR, hc, hq, -⟩ := routing_relabel_pdfTree_coeff a ha σV σH
+  replace hR : routing ((pdfTree a).relabel σV σH) = some R := hR
+  refine ⟨R, hc, hq, ?_⟩
+  set k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩
+  have hp : (Term.base k R).pdfCt = none := rfl
+  have hr : (Term.base k R).route = R := rfl
+  have hμ : (Term.base k R).kin.μ = μ := rfl
+  simp only [pdfGraphValue, pdfExpr, hR, evalD, Finsupp.linearCombination_single, one_smul]
+  rw [termEvalD_of_pdfCt_none _ _ hp]
+  simp only [termEvalDBare, hp, hasCt_relabel_pdfTree, onShellInsertion_relabel_pdfTree, hr,
+    hardShape_relabel_pdfTree R hc, hμ]
+  rw [FR.couplingFactor, CutGraph.gPower_relabel, gPower_pdfTree a]
+  simp
+
+end RelabelTree
+
 /-- **[GE.E33ab] The labellings of the tree graph are order-0 PDF graphs with the tree graph's
 value** (for a quark or an antiquark): the [G.36] value is invariant under relabelling. TODO
 (membership is [GE.E33ab.h4]; the value equality is open). -/
