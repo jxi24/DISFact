@@ -157,4 +157,132 @@ theorem irFam_holo (hr : 1 ≤ r) {p : Fin (n + 1) → EuclideanSpace ℝ (Fin r
     · filter_upwards [hmem] with v hv s hs
       exact hJ' s hs v hv.1 hv.2
 
+/-- **[P0.G4.d12] IR Euler integrand**
+`(s + a + k − 2b₀) term − z Σ_{j≠0} term[a+2, b+eⱼ]
+  + 2c Σ_{j≠0} (term[k+2, b+eⱼ] + term[q⟨·, pⱼ⟩, k+1, b+eⱼ])`, with `z = s − r + a`,
+`c = z/2 − Σb`. -/
+noncomputable def irEuler (r : ℕ) (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n + 1) → ℂ)
+    (q : EuclideanSpace ℝ (Fin r) → ℂ) (k a : ℕ) (b : Fin (n + 1) → ℂ) (s : ℂ)
+    (v : EuclideanSpace ℝ (Fin r)) : ℂ :=
+  (s + a + k - 2 * b 0) * radTerm r p μ q k a b s v -
+    (s - r + a) * ∑ j : Fin n, radTerm r p μ q k (a + 2) (b + Pi.single j.succ 1) s v +
+    2 * ((s - r + a) / 2 - ∑ i, b i) * ∑ j : Fin n,
+      (radTerm r p μ q (k + 2) a (b + Pi.single j.succ 1) s v +
+        radTerm r p μ (fun u => q u * (inner ℝ u (p j.succ) : ℂ)) (k + 1) a
+          (b + Pi.single j.succ 1) s v)
+
+/-- **[P0.G4.h65]** Along a unit ray, `t · 2⟨tω + p, ω⟩ = 2t² + 2t⟨ω, p⟩`. -/
+theorem ray_inner_ir {ω : EuclideanSpace ℝ (Fin r)} (hω : ‖ω‖ = 1) (t : ℝ)
+    (p : EuclideanSpace ℝ (Fin r)) :
+    t * (2 * inner ℝ (t • ω + p) ω) = 2 * t ^ 2 + 2 * (t * inner ℝ ω p) := by
+  rw [inner_add_left, inner_smul_left, real_inner_self_eq_norm_sq, hω, real_inner_comm p ω]
+  simp only [RCLike.conj_to_real]
+  ring
+
+/-- **[P0.G4.h66] IR ray identity:** for `0 < t < δ`,
+`d/dt (t^r term(tω)) = t^{r−1} irEuler(tω)`. -/
+theorem hasDerivAt_irRay {p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)} {μ : Fin (n + 1) → ℂ}
+    {δ : ℝ} {ω' : ℂ} {m : ℝ} (hS : IRSetting p μ δ ω' m) (hr : 1 ≤ r)
+    (q : EuclideanSpace ℝ (Fin r) → ℂ) (k a : ℕ) {b : Fin (n + 1) → ℂ}
+    (hb : ∀ i, 0 < (b i).re) (s : ℂ) {ω : EuclideanSpace ℝ (Fin r)} (hω : ‖ω‖ = 1)
+    {t : ℝ} (ht : 0 < t) (htδ : t < δ) :
+    HasDerivAt (fun t : ℝ => (t : ℂ) ^ r * radTerm r p μ q k a b s (t • ω))
+      ((t : ℂ) ^ (r - 1) * irEuler r p μ q k a b s (t • ω)) t := by
+  have hn : ∀ t' : ℝ, 0 < t' → ‖t' • ω‖ = t' := fun t' h => by
+    rw [norm_smul, hω, mul_one, Real.norm_of_nonneg h.le]
+  set ε := min (t / 2) (δ - t)
+  have hε : 0 < ε := lt_min (by linarith) (by linarith)
+  have hlow : ∀ t' ∈ Metric.ball t ε, ∀ j, min m ((t / 2) ^ 2) ≤
+      (ω' * massAt p μ (t' • ω) j).re := by
+    intro t' ht' j
+    rw [Metric.mem_ball, Real.dist_eq] at ht'
+    have h1 : t / 2 < t' := by
+      have := (abs_lt.mp ht').1; have := min_le_left (t / 2) (δ - t); linarith
+    have h2 : t' < δ := by
+      have := (abs_lt.mp ht').2; have := min_le_right (t / 2) (δ - t); linarith
+    have ht'0 : 0 < t' := by linarith
+    by_cases hj : j = 0
+    · subst hj
+      rw [hS.massAt_zero, re_mul_ofReal, hS.ωre, one_mul, hn t' ht'0]
+      refine (min_le_right _ _).trans ?_
+      exact pow_le_pow_left₀ (by linarith) h1.le 2
+    · exact (min_le_left _ _).trans (hS.low _ (by rw [hn t' ht'0]; exact h2.le) j hj)
+  have hslit : ∀ j, massAt p μ (t • ω) j ∈ lowerSlit := fun j =>
+    hS.slit_all (fun h => by have := hn t ht; rw [h, norm_zero] at this; linarith)
+      (by rw [hn t ht]; exact htδ.le) j
+  have hG := hasDerivAt_ray p μ ω hε (lt_min hS.mpos (by positivity)) hS.ωre hlow hb (s - r + a)
+  have hpow : HasDerivAt (fun t : ℝ => (t : ℂ) ^ (r + k)) ((r + k : ℕ) * (t : ℂ) ^ (r + k - 1)) t :=
+    (hasDerivAt_pow (r + k) (t : ℂ)).comp_ofReal
+  have hmain := (hpow.mul hG).const_mul (q ω)
+  have hev : (fun t : ℝ => (t : ℂ) ^ r * radTerm r p μ q k a b s (t • ω)) =ᶠ[𝓝 t]
+      fun t : ℝ => q ω * ((t : ℂ) ^ (r + k) *
+        feynMassIntegralC (s - r + a) (massAt p μ (t • ω)) b) := by
+    filter_upwards [lt_mem_nhds ht] with t' ht'
+    rw [radTerm_smul p μ q k a b s hω ht', pow_add]
+    ring
+  refine (hmain.congr_of_eventuallyEq hev).congr_deriv ?_
+  have hrt : ∀ {k' a' : ℕ} {q' : EuclideanSpace ℝ (Fin r) → ℂ} {b' : Fin (n + 1) → ℂ},
+      radTerm r p μ q' k' a' b' s (t • ω) =
+        (t : ℂ) ^ k' * q' ω * feynMassIntegralC (s - r + a') (massAt p μ (t • ω)) b' :=
+    fun {k' a' q' b'} => radTerm_smul p μ q' k' a' b' s hω ht
+  simp only [irEuler, hrt]
+  have hz2 : s - r + ((a + 2 : ℕ) : ℂ) = s - r + a + 2 := by push_cast; ring
+  rw [hz2]
+  set M := massAt p μ (t • ω)
+  have hraise := feynMassIntegralC_raise hslit hb 0 (s - r + a)
+  have hshift := sum_feynMassIntegralC_add_two hslit hb (s - r + a)
+  rw [Fin.sum_univ_succ] at hshift
+  have hM0 : M 0 = ((t ^ 2 : ℝ) : ℂ) := by
+    simp only [M]; rw [hS.massAt_zero, hn t ht]
+  rw [hM0] at hraise
+  have hp0 : (2 * inner ℝ (t • ω + p 0) ω : ℝ) = 2 * t := by
+    rw [hS.p0, add_zero, inner_smul_left, real_inner_self_eq_norm_sq, hω]
+    simp
+  have hD : ∑ j, ((2 * inner ℝ (t • ω + p j) ω : ℝ) : ℂ) *
+      feynMassIntegralC (s - r + a) M (b + Pi.single j 1) =
+      ((2 * t : ℝ) : ℂ) * feynMassIntegralC (s - r + a) M (b + Pi.single 0 1) +
+        ∑ j : Fin n, ((2 * inner ℝ (t • ω + p j.succ) ω : ℝ) : ℂ) *
+          feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1) := by
+    rw [Fin.sum_univ_succ, hp0]
+  rw [hD]
+  have hkey : ∀ j : Fin n, (t : ℂ) * ((2 * inner ℝ (t • ω + p j.succ) ω : ℝ) : ℂ) =
+      2 * (t : ℂ) ^ 2 + 2 * ((t : ℂ) * (inner ℝ ω (p j.succ) : ℂ)) := fun j => by
+    have h := ray_inner_ir hω t (p j.succ)
+    have h' : ((t * (2 * inner ℝ (t • ω + p j.succ) ω) : ℝ) : ℂ) =
+        ((2 * t ^ 2 + 2 * (t * inner ℝ ω (p j.succ)) : ℝ) : ℂ) := by rw [h]
+    push_cast at h' ⊢
+    exact h'
+  have hsum : (t : ℂ) * ∑ j : Fin n, ((2 * inner ℝ (t • ω + p j.succ) ω : ℝ) : ℂ) *
+      feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1) =
+      2 * ∑ j : Fin n, ((t : ℂ) ^ 2 * feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1) +
+        (t : ℂ) * (inner ℝ ω (p j.succ) : ℂ) *
+          feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1)) := by
+    rw [Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    linear_combination feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1) * hkey j
+  have hE1 : ∑ j : Fin n, (t : ℂ) ^ k * q ω *
+      feynMassIntegralC (s - r + a + 2) M (b + Pi.single j.succ 1) =
+      (t : ℂ) ^ k * q ω * ∑ j : Fin n, feynMassIntegralC (s - r + a + 2) M (b + Pi.single j.succ 1) := by
+    rw [Finset.mul_sum]
+  have hE2 : ∑ j : Fin n, ((t : ℂ) ^ (k + 2) * q ω *
+      feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1) +
+      (t : ℂ) ^ (k + 1) * (q ω * (inner ℝ ω (p j.succ) : ℂ)) *
+        feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1)) =
+      (t : ℂ) ^ k * q ω * ∑ j : Fin n, ((t : ℂ) ^ 2 *
+        feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1) +
+        (t : ℂ) * (inner ℝ ω (p j.succ) : ℂ) *
+          feynMassIntegralC (s - r + a) M (b + Pi.single j.succ 1)) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [hE1, hE2]
+  have hr1 : (t : ℂ) ^ (r + k - 1) = (t : ℂ) ^ (r - 1) * (t : ℂ) ^ k := by
+    rw [← pow_add]; congr 1; omega
+  have hr2 : (t : ℂ) ^ (r + k) = (t : ℂ) ^ (r - 1) * (t : ℂ) ^ k * t := by
+    rw [← pow_add, ← pow_succ]; congr 1; omega
+  rw [hr1, hr2]
+  push_cast at hraise hsum hshift ⊢
+  linear_combination (q ω * (t : ℂ) ^ (r - 1) * (t : ℂ) ^ k) *
+    ((s - r + a) * hshift + ((s - r + a) / 2 - ∑ i, b i) * hsum + hraise)
+
 end DISFact.DR
