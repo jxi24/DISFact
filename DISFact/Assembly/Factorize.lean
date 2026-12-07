@@ -1,5 +1,6 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Subtraction.Remainder
+import DISFact.Regions.TargetTop
 
 /-!
 # Chapter 8 — PDFs and coefficient functions: assembly (P4)
@@ -381,7 +382,7 @@ theorem sum_regionPdfCt_eq_zero_of_top_target (ren : MSbarScheme th D) (T : Targ
     (pdfCtMap_eq_zero_of_target ren Γ H μr μf htgt)
     fun e he => congrFun (evalD_approx_eq_of_above T Γ H x Q h1 he) ε
 
-/-- **[P4.d1.2] (TODO) The PDF counterterms cancel over the regions of a graph** (P4.d1
+/-- **[P4.d1.2] The PDF counterterms cancel over the regions of a graph** (P4.d1
 docstring; Collins §10.1.4): `∑_R evalD (C_R − C_R^ren) = 0`. Each `C_R − C_R^ren` consists of
 PDF-counterterm terms only ([P4.d1.7]); at one loop (regions `c < H`, `K_H = 0`) the sum is
 `K_c Γ − T_H (K_c Γ)`, so what remains is `evalD (T_H (K_c Γ)) = evalD (K_c Γ)`: the maximal
@@ -389,13 +390,22 @@ approximator acts as the identity, after evaluation, on a PDF-counterterm term w
 already approximated. [P4.d1.18] proves it at a target-only top region with one parton per
 side; for an arbitrary `Γ` there may be no top region (B32). Hypotheses `Γ ∈ disGraphs nf k`,
 `k ≤ 2` added by decision of the project lead, 2026-12-07 (B32 option (a)); B32 (d) (`IsDIS`
-`target_cut`) and (e) (`photon_reach`, excludes [RG.ex5]) restrict the graphs further, but one
-`k = 2` topology still has only a region of order 1 with `K_H ≠ 0` (B32, open). -/
+`target_cut`) and (e) (`photon_reach`, excludes [RG.ex5]) restrict the graphs further, and with
+B32 (g) (target condition of [RG.5]) every such graph with a region has `{T}` as its top region
+with one parton per side [RG.T10], so [P4.d1.18] applies. -/
 theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf k)
     (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
     ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
-  sorry
+  classical
+  obtain ⟨hD, hg⟩ : Γ.IsDIS ∧ Γ.g.gPower = k := by
+    simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using hΓ
+  by_cases hR : Nonempty (Region Γ)
+  · obtain ⟨R⟩ := hR
+    obtain ⟨H, hH, htgt, h1⟩ := hD.exists_top_target (hg ▸ hk) R
+    exact sum_regionPdfCt_eq_zero_of_top_target ren T Γ i x Q μr μf ε hH htgt h1
+  · rw [not_nonempty_iff] at hR
+    simp
 
 /-- **[P4.d1.3] One-loop subtraction identity, per graph** (the claim of the P4.d1 docstring):
 `∑_R regionTermValue + DR[remainder] = DR[Γ]`, where `DR[Γ]` is the graph value [G.34]. From

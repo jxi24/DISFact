@@ -106,6 +106,10 @@ theorem vertexCorrLeft_isRegion (f : Fin nf) :
     ext h; fin_cases h <;> simp [CutGraph.attachments]
   have hF : (vertexCorrLeft f).attachments ({0} : Finset (Fin 5)) false = {4} := by
     ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (vertexCorrLeft f).targetLegs true = {2} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (vertexCorrLeft f).targetLegs false = {4} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
   exact
   { target_mem := by intro v hv; fin_cases v <;> simp_all
     current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
@@ -128,7 +132,14 @@ theorem vertexCorrLeft_isRegion (f : Fin nf) :
     attach_not_cut := by
       intro s h hh
       cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.IsCut] }
+        simp [CutGraph.IsCut]
+    target_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.isGhostLike] }
 
 /-- **[GE.25d] The canonical routing violates Q-I6 here:** it exists, and it puts `q` on a
 half-edge at the target, so it does not avoid the region `A = {target}` [GE.25c]. The canonical

@@ -475,22 +475,22 @@ GE.25 | DISFact.GE.vertexCorrLeft | GraphExprExamples.lean:50 | Left vertex corr
 GE.25a | DISFact.GE.vertexCorrLeft_isDIS | GraphExprExamples.lean:63 | It is a DIS cut graph
 GE.25b | DISFact.GE.vertexCorrLeft_mem_disGraphs | GraphExprExamples.lean:98 | It is in `disGraphs nf 2`
 GE.25c | DISFact.GE.vertexCorrLeft_isRegion | GraphExprExamples.lean:103 | `A = {target}` is a region of it
-GE.25d | DISFact.GE.canonicalRouting_vertexCorrLeft_not_qAvoids | GraphExprExamples.lean:137 | The canonical routing violates Q-I6 here
-GE.25e | DISFact.GE.canonicalRoutingAvoiding_vertexCorrLeft | GraphExprExamples.lean:143 | The routing avoiding the region `A = {target}` [GE.7p'] exists on the same gr...
-GE.26 | DISFact.GE.hardDirs_realEmission | GraphExprExamples.lean:155 | Real emission
-GE.26a | DISFact.GE.realEmission_cut_regCoeff | GraphExprExamples.lean:163 | Real emission
-GE.26b | DISFact.GE.uvSubsOf_realEmission_handbag | GraphExprExamples.lean:171 | Real emission and the handbag have no UV subtraction [GE.19a]
-GE.26c | DISFact.GE.vertexCorrLeft_hard_uv | GraphExprExamples.lean:178 | The vertex correction
-GE.27a | DISFact.GE.pdfTree_isPDF | GraphExprExamples.lean:189 | For a quark or an antiquark, the tree graph is a PDF cut graph for that parto...
-GE.27b | DISFact.GE.pdfTree_quark_mem | GraphExprExamples.lean:220 | The quark tree graph is in `pdfGraphs nf (.quark f) 0` (decision B22 (a))
-GE.27c | DISFact.GE.pdfTree_antiquark_mem | GraphExprExamples.lean:225 | The antiquark tree graph is in `pdfGraphs nf (.antiquark f) 0`
-GE.27h | DISFact.GE.pdfTree_gluon_isPDF | GraphExprExamples.lean:232 | The gluon tree graph is a PDF cut graph for the gluon (B30 Q2
-GE.27i | DISFact.GE.pdfTree_gluon_mem | GraphExprExamples.lean:259 | The gluon tree graph is in `pdfGraphs nf .gluon 0`
-GE.27d | DISFact.GE.tLegs_pdfTree_quark | GraphExprExamples.lean:265 | Target legs of the quark tree graph
-GE.27e | DISFact.GE.tLegs_pdfTree_antiquark | GraphExprExamples.lean:271 | Target legs of the antiquark tree graph
-GE.27f | DISFact.GE.pdfChain_pdfTree_quark | GraphExprExamples.lean:278 | The PDF chain of the quark tree graph [GE.E32]
-GE.27g | DISFact.GE.pdfMatD_pdfTree_quark | GraphExprExamples.lean:287 | The PDF chain matrix of the tree graph is the operator's `s γ⁺/2` [GE.E13a] (...
-GE.28 | DISFact.GE.pdfCtScope_realEmission | GraphExprExamples.lean:301 | The real-emission counterterm is in the scope of the `pdfCt` branch [GE.E33o]
+GE.25d | DISFact.GE.canonicalRouting_vertexCorrLeft_not_qAvoids | GraphExprExamples.lean:148 | The canonical routing violates Q-I6 here
+GE.25e | DISFact.GE.canonicalRoutingAvoiding_vertexCorrLeft | GraphExprExamples.lean:154 | The routing avoiding the region `A = {target}` [GE.7p'] exists on the same gr...
+GE.26 | DISFact.GE.hardDirs_realEmission | GraphExprExamples.lean:166 | Real emission
+GE.26a | DISFact.GE.realEmission_cut_regCoeff | GraphExprExamples.lean:174 | Real emission
+GE.26b | DISFact.GE.uvSubsOf_realEmission_handbag | GraphExprExamples.lean:182 | Real emission and the handbag have no UV subtraction [GE.19a]
+GE.26c | DISFact.GE.vertexCorrLeft_hard_uv | GraphExprExamples.lean:189 | The vertex correction
+GE.27a | DISFact.GE.pdfTree_isPDF | GraphExprExamples.lean:200 | For a quark or an antiquark, the tree graph is a PDF cut graph for that parto...
+GE.27b | DISFact.GE.pdfTree_quark_mem | GraphExprExamples.lean:231 | The quark tree graph is in `pdfGraphs nf (.quark f) 0` (decision B22 (a))
+GE.27c | DISFact.GE.pdfTree_antiquark_mem | GraphExprExamples.lean:236 | The antiquark tree graph is in `pdfGraphs nf (.antiquark f) 0`
+GE.27h | DISFact.GE.pdfTree_gluon_isPDF | GraphExprExamples.lean:243 | The gluon tree graph is a PDF cut graph for the gluon (B30 Q2
+GE.27i | DISFact.GE.pdfTree_gluon_mem | GraphExprExamples.lean:270 | The gluon tree graph is in `pdfGraphs nf .gluon 0`
+GE.27d | DISFact.GE.tLegs_pdfTree_quark | GraphExprExamples.lean:276 | Target legs of the quark tree graph
+GE.27e | DISFact.GE.tLegs_pdfTree_antiquark | GraphExprExamples.lean:282 | Target legs of the antiquark tree graph
+GE.27f | DISFact.GE.pdfChain_pdfTree_quark | GraphExprExamples.lean:289 | The PDF chain of the quark tree graph [GE.E32]
+GE.27g | DISFact.GE.pdfMatD_pdfTree_quark | GraphExprExamples.lean:298 | The PDF chain matrix of the tree graph is the operator's `s γ⁺/2` [GE.E13a] (...
+GE.28 | DISFact.GE.pdfCtScope_realEmission | GraphExprExamples.lean:312 | The real-emission counterterm is in the scope of the `pdfCt` branch [GE.E33o]
 G.34 | DISFact.disGraphValue | GraphValues.lean:23 | [TODO-def] Regulated value of a DIS cut graph
 G.35 | DISFact.disIntegrand | GraphValues.lean:71 | [TODO-def] Four-dimensional integrand of a DIS cut graph (projected and trace...
 G.36 | DISFact.pdfGraphValue | GraphValues.lean:83 | [TODO-def] Regulated value of a PDF cut graph for parton `a` at momentum frac...

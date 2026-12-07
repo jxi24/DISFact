@@ -3,6 +3,9 @@
 Enumerates every IsDIS cut graph (incl. B32 (d) target_cut and (e) photon_reach) with at most two
 inner vertices, all regions, and checks: no region, or a top region with collinearOrder 0 and h1
 ([P4.d1.17]). Also counts graphs where {T} is a region and h1 fails (relevant for option (c)).
+B32 (g) (project lead, 2026-12-07): [RG.5] requires that on each side of the cut the target has at
+most one quark-like leg and no ghost leg; graphs failing it have no region. Expected: 0 failures
+and `{T}` is a region with h1 whenever a region exists.
 Run: python3 scripts/b32_region_enum.py   (about a minute)
 """
 import itertools, sys
@@ -34,7 +37,7 @@ def matchings(hs):
             r2=rest[:i]+rest[i+1:]
             for m in matchings(r2):
                 m2=dict(m); m2[h]=h2; m2[h2]=h; yield m2
-stats=dict(graphs=0,withregion=0,toptgt=0,fail=0,tregion=0,tregion_noh1=0)
+stats=dict(graphs=0,withregion=0,toptgt=0,fail=0,tregion=0,tregion_noh1=0,tregion_h1=0)
 fails=[]
 def check(kinds,sides):
     global FIELD
@@ -74,6 +77,8 @@ def check(kinds,sides):
         for u,w,fu,fw in edges: darts.append((u,w,fu)); darts.append((w,u,fw))
         def iscut(a,b): return kinds[a][0]!='t' and kinds[b][0]!='t' and sides[a]!=sides[b]
         regions=[]
+        tgt_ok=all(sum(quarklike(fw) for u,w,fu,fw in edges if w==0 and sides[u]==s)<=1 for s in (True,False)) \
+            and not any(fw[0] in ('c','cb') for u,w,fu,fw in edges if w==0)
         innerv=list(range(3,V))
         for r in range(len(innerv)+1):
             for sub in itertools.combinations(innerv,r):
@@ -85,7 +90,7 @@ def check(kinds,sides):
                     at=[(a,b,f) for a,b,f in darts if a in A and b not in A and sides[b]==s]
                     att[s]=at
                     if not at or not all(parton(f) for _,_,f in at) or sum(quarklike(f) for _,_,f in at)>1 or any(quarklike(f) and iscut(a,b) for a,b,f in at): good=False
-                if good: regions.append((A,att))
+                if good and tgt_ok: regions.append((A,att))
         if not regions: continue
         stats['withregion']+=1
         for A,att in regions:
@@ -93,6 +98,8 @@ def check(kinds,sides):
                 stats['tregion']+=1
                 h1=any(quarklike(f) for s in (True,False) for _,_,f in att[s]) or all(sum(1 for a,b,f in att[s] if f==('g',) and not iscut(a,b))==1 for s in (True,False))
                 if not h1: stats['tregion_noh1']+=1
+        if any(A=={0} and (any(quarklike(f) for s in (True,False) for _,_,f in att[s]) or all(sum(1 for a,b,f in att[s] if f==('g',) and not iscut(a,b))==1 for s in (True,False))) for A,att in regions):
+            stats['tregion_h1']+=1
         tops=[(A,att) for A,att in regions if all(A<=B for B,_ in regions)]
         okc=False
         for A,att in tops:
@@ -112,5 +119,6 @@ for pk in [('cur',0),('cur',1),('ctcur',0)]:
         for sd in itertools.product([True,False],repeat=len(inn)):
             check(kinds,[True,True,False]+list(sd))
 print(stats)
+if stats['tregion_h1']==stats['withregion']: print("{T} region with h1 whenever a region exists")
 for f in fails: print(f)
 

@@ -218,6 +218,10 @@ theorem realEmission_isRegion_hard (f : Fin nf) :
     ext h; fin_cases h <;> simp [CutGraph.attachments]
   have hF : (realEmission f).attachments ({0} : Finset (Fin 5)) false = {1} := by
     ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (realEmission f).targetLegs true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (realEmission f).targetLegs false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
   exact
   { target_mem := by intro v hv; fin_cases v <;> simp_all
     current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
@@ -240,7 +244,14 @@ theorem realEmission_isRegion_hard (f : Fin nf) :
     attach_not_cut := by
       intro s h hh
       cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.IsCut] }
+        simp [CutGraph.IsCut]
+    target_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.isGhostLike] }
 
 /-- **[RG.ex2b] `{T, a}` is a region** of the real-emission graph (B29 option (a), decision of the
 project lead, 2026-12-06; old statement: `{T, a}` is not a region, by Q-D3): the cut gluon runs
@@ -251,6 +262,10 @@ theorem realEmission_isRegion_left (f : Fin nf) :
     ext h; fin_cases h <;> simp [CutGraph.attachments]
   have hF : (realEmission f).attachments ({0, 3} : Finset (Fin 5)) false = {1, 8} := by
     ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (realEmission f).targetLegs true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (realEmission f).targetLegs false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
   exact
   { target_mem := by intro v hv; fin_cases v <;> simp_all
     current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
@@ -276,7 +291,14 @@ theorem realEmission_isRegion_left (f : Fin nf) :
       intro s h hh hq
       cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
         rcases hh with rfl | rfl <;>
-        first | (simp [CutGraph.IsCut]; done) | exact absurd hq (by simp [CutGraph.isQuarkLike]) }
+        first | (simp [CutGraph.IsCut]; done) | exact absurd hq (by simp [CutGraph.isQuarkLike])
+    target_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.isGhostLike] }
 
 /-- **[RG.ex2b']** Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old
 statement: not a region). -/
@@ -286,6 +308,10 @@ theorem realEmission_isRegion_right (f : Fin nf) :
     ext h; fin_cases h <;> simp [CutGraph.attachments]
   have hF : (realEmission f).attachments ({0, 4} : Finset (Fin 5)) false = {10} := by
     ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (realEmission f).targetLegs true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (realEmission f).targetLegs false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
   exact
   { target_mem := by intro v hv; fin_cases v <;> simp_all
     current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
@@ -310,7 +336,14 @@ theorem realEmission_isRegion_right (f : Fin nf) :
       intro s h hh hq
       cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
         rcases hh with rfl | rfl <;>
-        first | (simp [CutGraph.IsCut]; done) | exact absurd hq (by simp [CutGraph.isQuarkLike]) }
+        first | (simp [CutGraph.IsCut]; done) | exact absurd hq (by simp [CutGraph.isQuarkLike])
+    target_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.isGhostLike] }
 
 /-- **[RG.ex2c]** The collinear region `A = {target, both quark–gluon vertices}` of the
 real-emission graph. -/
@@ -320,6 +353,10 @@ theorem realEmission_isRegion_coll (f : Fin nf) :
     ext h; fin_cases h <;> simp [CutGraph.attachments]
   have hF : (realEmission f).attachments ({0, 3, 4} : Finset (Fin 5)) false = {10} := by
     ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (realEmission f).targetLegs true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (realEmission f).targetLegs false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
   exact
   { target_mem := by intro v hv; fin_cases v <;> simp_all
     current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
@@ -342,7 +379,14 @@ theorem realEmission_isRegion_coll (f : Fin nf) :
     attach_not_cut := by
       intro s h hh
       cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.IsCut] }
+        simp [CutGraph.IsCut]
+    target_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.isGhostLike] }
 
 /-- **[RG.ex2] Regions of the real-emission graph** (decision Q-D3, 2026-12-02, relaxed by B29 (a),
 2026-12-06): every region is `{T}`, `{T, a}`, `{T, b}` or `{T, a, b}` (old statement: `{T}` or
@@ -368,6 +412,10 @@ theorem handbag_isRegion (f : Fin nf) : (handbag f).IsRegion ({0} : Finset (Fin 
     ext h; fin_cases h <;> simp [CutGraph.attachments]
   have hF : (handbag f).attachments ({0} : Finset (Fin 3)) false = {1} := by
     ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (handbag f).targetLegs true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (handbag f).targetLegs false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
   exact
   { target_mem := by intro v hv; fin_cases v <;> simp_all
     current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
@@ -387,7 +435,14 @@ theorem handbag_isRegion (f : Fin nf) : (handbag f).IsRegion ({0} : Finset (Fin 
     attach_not_cut := by
       intro s h hh
       cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.IsCut] }
+        simp [CutGraph.IsCut]
+    target_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.isGhostLike] }
 
 /-- **[RG.ex3]** The handbag graph has exactly one region, `A = {target}`. -/
 theorem handbag_region_unique (f : Fin nf) (R : Region (handbag f)) :
@@ -515,6 +570,10 @@ theorem targetTadpole_isRegion (f : Fin nf) :
     ext h; fin_cases h <;> simp [CutGraph.attachments]
   have hF : (targetTadpole f).attachments ({0, 3} : Finset (Fin 4)) false = {1} := by
     ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (targetTadpole f).targetLegs true = {0, 6, 7} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (targetTadpole f).targetLegs false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
   exact
   { target_mem := by intro v hv; fin_cases v <;> simp_all
     current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
@@ -536,7 +595,20 @@ theorem targetTadpole_isRegion (f : Fin nf) :
     attach_not_cut := by
       intro s h hh
       cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.IsCut] }
+        simp [CutGraph.IsCut]
+    target_one_quark := by
+      intro s h hh h' hh' hq hq'
+      cases s <;> simp only [hLT, hLF, Finset.mem_insert, Finset.mem_singleton] at hh hh'
+      · rw [hh, hh']
+      · rcases hh with rfl | rfl | rfl <;> rcases hh' with rfl | rfl | rfl <;>
+          first
+          | rfl
+          | simp [CutGraph.isQuarkLike] at hq hq'
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_insert, Finset.mem_singleton] at hh
+      · subst hh; simp [CutGraph.isGhostLike]
+      · rcases hh with rfl | rfl | rfl <;> simp [CutGraph.isGhostLike] }
 
 /-- **[RG.ex5] The target tadpole has exactly one region, `A = {target, counterterm vertex}`**
 (B32): the counterterm vertex reaches the photon vertices only through the target, so it lies in

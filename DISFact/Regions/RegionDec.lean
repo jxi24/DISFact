@@ -209,9 +209,13 @@ instance : DecidablePred (isParton (nf := nf)) := fun f => by
 instance : DecidablePred (isQuarkLike (nf := nf)) := fun f => by
   cases f <;> unfold isQuarkLike <;> infer_instance
 
+instance : DecidablePred (isGhostLike (nf := nf)) := fun f => by
+  cases f <;> unfold isGhostLike <;> infer_instance
+
 instance (h : Fin Γ.g.nH) : Decidable (Γ.IsCut h) := by
   unfold IsCut; infer_instance
 
+set_option synthInstance.maxSize 512 in
 /-- **[RG.D7] The region condition is decidable** (by [RG.D6a] for its connectedness clauses). -/
 instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.IsRegion A) :=
   decidable_of_iff
@@ -222,9 +226,12 @@ instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.IsRegion A) :=
       (∀ s, ∀ h ∈ Γ.attachments A s, isParton (Γ.g.field h)) ∧
       (∀ s, ∀ h ∈ Γ.attachments A s, ∀ h' ∈ Γ.attachments A s,
         isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h') ∧
-      (∀ s, ∀ h ∈ Γ.attachments A s, isQuarkLike (Γ.g.field h) → ¬ Γ.IsCut h))
-    ⟨fun ⟨a, b, c, d, e, f, g, i⟩ => ⟨a, b, c, d, e, f, g, i⟩,
-      fun ⟨a, b, c, d, e, f, g, i⟩ => ⟨a, b, c, d, e, f, g, i⟩⟩
+      (∀ s, ∀ h ∈ Γ.attachments A s, isQuarkLike (Γ.g.field h) → ¬ Γ.IsCut h) ∧
+      (∀ s, ∀ h ∈ Γ.targetLegs s, ∀ h' ∈ Γ.targetLegs s,
+        isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h') ∧
+      (∀ s, ∀ h ∈ Γ.targetLegs s, ¬ isGhostLike (Γ.g.field h)))
+    ⟨fun ⟨a, b, c, d, e, f, g, i, j, l⟩ => ⟨a, b, c, d, e, f, g, i, j, l⟩,
+      fun ⟨a, b, c, d, e, f, g, i, j, l⟩ => ⟨a, b, c, d, e, f, g, i, j, l⟩⟩
 
 variable (Γ)
 
