@@ -44,3 +44,4 @@ B32 | decided-work-open | P4.d1.2: (a), (d), (e), (g) decided; (g) = [RG.5] targ
 B33 | resolved | on-shell insertions: GE.14 termEval now amputates them like GE.15d (lead 2026-12-07, option (a)); R.15c.4 stays as stated | NOTES/blockers/B33.md
 B37 | open | #85 refutes generic Hölder pairing for R.5a/R.8. P4 needs kernel estimates and coefficient matching | NOTES/blockers/B37.md
 B41 | decided-work-open | G.37/G.38 need massless external kinematics, pinned target legs and a distribution-valued evaluation | NOTES/blockers/B41.md
+B42 | open | Partonic values need a module dependency change and external-state numerator/cut paths beyond GE.15d | NOTES/blockers/B42.md
