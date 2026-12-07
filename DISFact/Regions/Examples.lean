@@ -253,9 +253,10 @@ theorem realEmission_isRegion_left (f : Fin nf) :
       cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh hh' <;>
         rcases hh with rfl | rfl <;> rcases hh' with rfl | rfl <;> first | rfl | exact hq.elim | exact hq'.elim
     attach_not_cut := by
-      intro s h hh _
+      intro s h hh hq
       cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
-        rcases hh with rfl | rfl <;> simp [CutGraph.IsCut] }
+        rcases hh with rfl | rfl <;>
+        first | (simp [CutGraph.IsCut]; done) | exact absurd hq (by simp [CutGraph.isQuarkLike]) }
 
 /-- **[RG.ex2b']** Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old
 statement: not a region). -/
@@ -286,9 +287,10 @@ theorem realEmission_isRegion_right (f : Fin nf) :
       cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh hh' <;>
         rcases hh with rfl | rfl <;> rcases hh' with rfl | rfl <;> first | rfl | exact hq.elim | exact hq'.elim
     attach_not_cut := by
-      intro s h hh _
+      intro s h hh hq
       cases s <;> simp only [hT, hF, Finset.mem_insert, Finset.mem_singleton] at hh <;>
-        rcases hh with rfl | rfl <;> simp [CutGraph.IsCut] }
+        rcases hh with rfl | rfl <;>
+        first | (simp [CutGraph.IsCut]; done) | exact absurd hq (by simp [CutGraph.isQuarkLike]) }
 
 /-- **[RG.ex2c]** The collinear region `A = {target, both quark–gluon vertices}` of the
 real-emission graph. -/

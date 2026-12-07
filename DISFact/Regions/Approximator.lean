@@ -286,14 +286,16 @@ theorem vertexMom_momProj_attach_of_qAvoids {Γ : CutGraph nf} (A : Finset (Fin 
 `gPower = k ≤ 2`, a region `R` and a term on the routing [GE.7], for an `A(R)`–`H` attachment `h`
 whose `H` vertex has the identity substitution, the momentum seen by that vertex factor after the
 momentum projection is the collinear projection `(k⁺, 0, 0_T)` [F1.14] of the exact one.
-Hypothesis `QAvoids (A R)` removed and discharged by [GE.7v] `routing_qAvoids` (#34; lead's note,
-2026-12-05); the general form is [RG.11.7']. -/
+The hypothesis `QAvoids (A R)` was discharged by [GE.7v] `routing_qAvoids` (#34; lead's note,
+2026-12-05), but `main` lost [GE.7t–v] and `RegionDec.lean` in 684d90e (contrib setup), so the
+hypothesis `hq` is back until they are restored (region-terms agent, 2026-12-06; for the lead).
+The general form is [RG.11.7']. -/
 theorem vertexMom_momProj_attach {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k)
     (R : Region Γ) (t : GE.Term Γ) (hroute : t.route ∈ GE.routing Γ) {h : Fin Γ.g.nH}
-    (hh : h ∈ hardAttach Γ R.A) (hid : t.vsub (Γ.g.vtx h) = GE.MomSub.id Γ)
-    (ℓ : GE.FullLoop Γ) :
+    (hq : t.route.QAvoids R.A) (hh : h ∈ hardAttach Γ R.A)
+    (hid : t.vsub (Γ.g.vtx h) = GE.MomSub.id Γ) (ℓ : GE.FullLoop Γ) :
     (momProj R.A t).vertexMom h ℓ = LC.collinearProj (t.vertexMom h ℓ) :=
-  vertexMom_momProj_attach_of_qAvoids R.A t (GE.routing_qAvoids hk hΓ t.route hroute R) hh hid ℓ
+  vertexMom_momProj_attach_of_qAvoids R.A t hq hh hid ℓ
 /-- **[RG.12.d1] Light-front momentum of a line** of a cut graph with routing `ρ`, at light-front
 loop variables `ℓ`: `(k⁺, k_T)` of the line ([GE.8]; these do not depend on the minus components),
 with `k⁻` the on-shell value `k_T²/(2k⁺)` ([LF.7]). `q` is set to `0`: the lines used in [RG.12]
