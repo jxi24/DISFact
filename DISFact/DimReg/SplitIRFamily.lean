@@ -418,4 +418,107 @@ theorem irFam_recurrence (hr : 1 ≤ r) {p : Fin (n + 1) → EuclideanSpace ℝ 
   rw [hsplit] at hEuler
   linear_combination hEuler
 
+/-- **[P0.G4.h72]** The IR sphere boundary term `s ↦ ∫_S term(s, δω) dσ` is entire. -/
+theorem differentiable_irSphere {p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)} {μ : Fin (n + 1) → ℂ}
+    {δ : ℝ} {ω' : ℂ} {m : ℝ} (hS : IRSetting p μ δ ω' m) {q : EuclideanSpace ℝ (Fin r) → ℂ}
+    (hq : Continuous q) (k a : ℕ) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) :
+    Differentiable ℂ fun s => ∫ ω, radTerm r p μ q k a b s (δ • (ω : EuclideanSpace ℝ (Fin r)))
+      ∂(sphereMeas r) := by
+  have hδ := hS.δpos
+  have hω' : 0 < ‖ω'‖ := norm_pos_iff.mpr fun h => by have := hS.ωre; simp [h] at this
+  refine differentiable_sphere_bd p μ hq k a hb δ (lo := min m (δ ^ 2) / ‖ω'‖)
+    (hi := ∑ _i : Fin (n + 1), ∑ i, ((δ + ‖p i‖) ^ 2 + ‖μ i‖))
+    (div_pos (lt_min hS.mpos (by positivity)) hω') fun ω => ?_
+  have hn : ‖δ • (ω : EuclideanSpace ℝ (Fin r))‖ = δ := by
+    rw [norm_smul, Real.norm_of_nonneg hδ.le]; simp
+  have hv0 : δ • (ω : EuclideanSpace ℝ (Fin r)) ≠ 0 := fun h => by
+    rw [h, norm_zero] at hn; linarith
+  refine ⟨fun j => hS.slit_all hv0 hn.le j, ?_⟩
+  have hlow : ∀ j, min m (δ ^ 2) ≤ (ω' * massAt p μ (δ • (ω : EuclideanSpace ℝ (Fin r))) j).re := by
+    intro j
+    by_cases hj : j = 0
+    · subst hj
+      rw [hS.massAt_zero, re_mul_ofReal, hS.ωre, one_mul, hn]
+      exact min_le_right _ _
+    · exact (min_le_left _ _).trans (hS.low _ hn.le j hj)
+  filter_upwards [ae_simplexMeasure n] with x hx
+  have h := norm_feynMassC_mem_Icc hS.ωre hlow hx
+  exact ⟨h.1, h.2.trans (Finset.sum_le_sum fun j _ => norm_massAt_le_sum p μ hn.le j)⟩
+
+/-- **[P0.G4.h73] Meromorphic continuation of the IR family.** If the IR setting holds up to
+`δ' > δ > 0`, every IR family member `Λ_{q,k,a,b}` (`q` continuous, `Re b > 0`) agrees on
+`Re s > −irDeg` with a function meromorphic on `ℂ`. -/
+theorem irFam_continues (hr : 1 ≤ r) {p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)}
+    {μ : Fin (n + 1) → ℂ} {δ δ' : ℝ} {ω' : ℂ} {m : ℝ} (hS : IRSetting p μ δ' ω' m)
+    (hδ : 0 < δ) (hδδ' : δ < δ') {q : EuclideanSpace ℝ (Fin r) → ℂ} (hq : Continuous q)
+    (k a : ℕ) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) :
+    ∃ G : ℂ → ℂ, MeromorphicOn G univ ∧
+      ∀ s : ℂ, -irDeg k a b < s.re → G s = irFam r p μ δ q k a b s := by
+  have hS0 := hS.mono hδ hδδ'.le
+  let ι := {x : (EuclideanSpace ℝ (Fin r) → ℂ) × ℕ × ℕ × (Fin (n + 1) → ℂ) //
+    Continuous x.1 ∧ ∀ i, 0 < (x.2.2.2 i).re}
+  let κ : ι → ℝ := fun x => irDeg x.1.2.1 x.1.2.2.1 x.1.2.2.2
+  let L : ι → ℂ → ℂ := fun x s => irFam r p μ δ x.1.1 x.1.2.1 x.1.2.2.1 x.1.2.2.2 s
+  let e := (finProdFinEquiv (m := 3) (n := n)).symm
+  have D : ∀ x : ι, DegreeRecurrence κ L x := by
+    intro x
+    obtain ⟨⟨q, k, a, b⟩, hq, hb⟩ := x
+    let qj : Fin n → EuclideanSpace ℝ (Fin r) → ℂ :=
+      fun j u => q u * (inner ℝ u (p j.succ) : ℂ)
+    have hqj : ∀ j, Continuous (qj j) :=
+      fun j => hq.mul (continuous_ofReal.comp (continuous_id.inner continuous_const))
+    let c : ℂ → ℂ := fun s => 2 * ((s - r + a) / 2 - ∑ i, b i)
+    exact {
+      m := 3 * n
+      idx := fun m => if (e m).1 = 0 then
+          ⟨(q, k, a + 2, b + Pi.single (e m).2.succ 1), hq, re_add_single_pos hb _⟩
+        else if (e m).1 = 1 then
+          ⟨(q, k + 2, a, b + Pi.single (e m).2.succ 1), hq, re_add_single_pos hb _⟩
+        else ⟨(qj (e m).2, k + 1, a, b + Pi.single (e m).2.succ 1), hqj _, re_add_single_pos hb _⟩
+      coef := fun m s => if (e m).1 = 0 then s - r + a else -c s
+      A := fun s => (s + a + k - 2 * b 0)⁻¹
+      B := fun s => (δ : ℂ) ^ r * ∫ ω, radTerm r p μ q k a b s
+        (δ • (ω : EuclideanSpace ℝ (Fin r))) ∂(sphereMeas r)
+      mer_coef := fun m s _ => by
+        by_cases h : (e m).1 = 0
+        · simp only [h, ite_true]; fun_prop
+        · simp only [h, ite_false, c]; fun_prop
+      mer_A := fun s _ => (by fun_prop : AnalyticAt ℂ (fun s : ℂ => s + a + k - 2 * b 0)
+        s).meromorphicAt.inv
+      mer_B := fun s _ =>
+        (((differentiable_irSphere hS0 hq k a hb).const_mul ((δ : ℂ) ^ r)).analyticAt
+          s).meromorphicAt
+      deg := fun m => by
+        by_cases h0 : (e m).1 = 0
+        · simp only [ite_eq_left h0, κ, (irDeg_add_single k a b _).1]; linarith
+        · by_cases h1 : (e m).1 = 1
+          · simp only [ite_eq_right h0, ite_eq_left h1, κ, (irDeg_add_single k a b _).2.1]; linarith
+          · simp only [ite_eq_right h0, ite_eq_right h1, κ, (irDeg_add_single k a b _).2.2]; linarith
+      eq := fun s hs => by
+        have hs' : -irDeg k a b < s.re := hs
+        have hrec := irFam_recurrence hr hS hδ hδδ' hq k a hb hs'
+        have hne : (s + a + k - 2 * b 0) ≠ 0 := by
+          intro h0
+          have := congrArg re h0
+          simp only [add_re, sub_re, natCast_re, mul_re, zero_re] at this
+          simp [irDeg] at hs'
+          norm_num at this
+          linarith
+        simp only [L]
+        rw [eq_inv_mul_iff_mul_eq₀ hne, hrec]
+        rw [← e.symm.sum_comp, Fintype.sum_prod_type, Fin.sum_univ_three]
+        simp only [Equiv.apply_symm_apply, ite_true, show (1 : Fin 3) ≠ 0 by decide,
+          show (2 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 1 by decide, ite_false, c, qj]
+        simp only [← Finset.mul_sum, Finset.sum_add_distrib]
+        ring }
+  have hL : ∀ x : ι, ∀ s : ℂ, -κ x < s.re → MeromorphicAt (L x) s := by
+    intro x s hs
+    obtain ⟨⟨q, k, a, b⟩, hq, hb⟩ := x
+    have hopen : IsOpen {s : ℂ | -irDeg k a b < s.re} := isOpen_lt continuous_const continuous_re
+    have hdiff : DifferentiableOn ℂ (irFam r p μ δ q k a b) {s : ℂ | -irDeg k a b < s.re} :=
+      fun s hs => (irFam_holo hr hS0 hq k a hb hs).2.differentiableWithinAt
+    exact (hdiff.analyticAt (hopen.mem_nhds hs)).meromorphicAt
+  obtain ⟨G, hG, hGL⟩ := exists_meromorphic_of_degreeRecurrence D hL ⟨(q, k, a, b), hq, hb⟩
+  exact ⟨G, hG, fun s hs => hGL s hs⟩
+
 end DISFact.DR
