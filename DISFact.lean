@@ -82,6 +82,7 @@ import DISFact.Graphs.SchemeConstants
 import DISFact.Graphs.OpenTasks
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
+import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.RemainderPieces
