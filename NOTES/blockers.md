@@ -846,3 +846,19 @@ Options:
   target, no blob integral), once that exists.
 Recommendation: (a); it needs no new interface beyond B24 (a). Decided by agent: no lemma is stated
 until then (a vacuous one would break the rule against vacuous statements).
+
+## B28 — P0.G4 / P0.G4a (issue #46): massless analytic core — CLOSED (P0.G4 agent, 2026-12-07)
+
+No statement question. Both frozen statements are proved (`splitGood_propagatorProductC`,
+`splitGood_propagatorProduct`; axioms: propext, Classical.choice, Quot.sound) via
+`MasslessHardLoopGood r` for `r ≥ 1` ([P0.G4.h100], `SplitMasslessCore.lean`). Items:
+- (a) rotation bound / benign region entire: [P0.G4.h74]–[P0.G4.h79], [P0.G4.h97] (`SplitPieces.lean`).
+- (b) ray derivative of `J`: [P0.G4.h27], [P0.G4.h41] (`SplitHardLoopJ.lean`, `SplitUVFamily.lean`).
+- (c) raising identity: [P0.G4.h28]; IR ray identity [P0.G4.h66] (`SplitIRFamily.lean`).
+- (d) polar FTC on a ball and its complement: [P0.G4.h29]–[P0.G4.h31] (`SplitPolar.lean`).
+- (e) UV bound [P0.G4.h37]; IR bound via the Beta marginal [P0.G4.h51]–[P0.G4.h58]
+  (`SplitIRBound.lean`); half-plane holomorphy [P0.G4.h40], [P0.G4.h64].
+- (f) recurrences fed into [P0.G4.h21]: UV [P0.G4.h49], IR [P0.G4.h73].
+- (g) assembly: IR balls around distinct massless points ([P0.G4.h88], [P0.G4.h95]), finite
+  additivity ([P0.G4.h96]), UV piece ([P0.G4.h91]), annuli and [P0.G4.h10] ([P0.G4.h99]);
+  coincident massless lines merged first ([P0.G4.h94], [P0.G4.h100]).
