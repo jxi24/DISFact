@@ -43,3 +43,4 @@ B31 | decided-work-open | (a) cvec lowered (GE.E4); GE.E33w, GE.E33x proved (E33
 B32 | decided-work-open | P4.d1.2: (a), (d), (e), (g) decided; (g) = [RG.5] target has ≤1 quark-like leg per side, no ghost leg; enumeration: {T} top region with h1 whenever a region exists | NOTES/blockers/B32.md
 B33 | resolved | on-shell insertions: GE.14 termEval now amputates them like GE.15d (lead 2026-12-07, option (a)); R.15c.4 stays as stated | NOTES/blockers/B33.md
 B37 | open | #85 refutes generic Hölder pairing for R.5a/R.8. P4 needs kernel estimates and coefficient matching | NOTES/blockers/B37.md
+B41 | open | G.37/G.38 need massless external kinematics, pinned target legs and a distribution-valued evaluation | NOTES/blockers/B41.md
