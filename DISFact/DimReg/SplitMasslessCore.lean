@@ -426,4 +426,29 @@ theorem splitGood_hardLoop_distinct (hr : 1 ≤ r) (k : ℕ)
   exact ⟨⟨R₀, (stableRadius_of_annulus hR₀ hIR hUV hann).1⟩,
     fun v => nonempty_radialAdmissible_hardLoop_cmd _ p hμ b e v⟩
 
+/-- **[P0.G4.h100] The massless hard loop is good** ([P0.G4.d1], for `r ≥ 1`). Lines massless at
+the same point are merged ([P0.G4.h94]) until the massless points are distinct
+([P0.G4.h99]). -/
+theorem masslessHardLoopGood_of_pos (hr : 1 ≤ r) : MasslessHardLoopGood r := by
+  intro n
+  induction n with
+  | zero =>
+    intro K k p μ hμ b hb e
+    exact splitGood_hardLoop_distinct hr k p hμ hb e
+      (fun i j hij => absurd (Subsingleton.elim (α := Fin 1) i j) hij)
+  | succ n ih =>
+    intro K k p μ hμ b hb e
+    by_cases h : ∃ i j, i ≠ j ∧ μ i = 0 ∧ μ j = 0 ∧ p i = p j
+    · obtain ⟨i, j, hij, hi, hj, hp⟩ := h
+      obtain ⟨i', rfl⟩ := Fin.exists_succAbove_eq hij
+      rw [hardLoopIntegrand_merge _ p μ b hb e hp (hi.trans hj.symm)]
+      refine ih K k _ _ (fun l => hμ _) _ (fun l => ?_) e
+      by_cases hl : l = i'
+      · simp only [hl, ite_true, add_re]
+        linarith [hb (j.succAbove i'), hb j]
+      · simp only [hl, ite_false]
+        exact hb _
+    · push Not at h
+      exact splitGood_hardLoop_distinct hr k p hμ hb e h
+
 end DISFact.DR
