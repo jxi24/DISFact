@@ -3401,7 +3401,8 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
    `+iη` (Dirac insertions `ins`, gluon numerators `gnum`, on-shell numerators on virtual-loop
    quark lines: instantaneous terms dropped, Q-G2), `T.amp` on the target legs [GE.E11], the
    projector of `kin.i` [GE.E7], the labelling factor, `(−1)^{#closed fermion loops}`
-   ([GE.E13]); counterterm graphs and PDF-counterterm terms give `0`;
+   ([GE.E13]); counterterm graphs, PDF-counterterm terms and on-shell insertions [GE.E27b]
+   (amputated, Q-G1, as in [GE.15d]; B33 (a), project lead 2026-12-07) give `0`;
 2. each cut coordinate's minus component is fixed by its `δ⁺` with the Jacobian `π θ(p⁺)/p⁺`
    ([GE.E14]); the other minus components (virtual loops, whose Lebesgue integral is the residue
    sum [LF.20]; target-leg loops, Q-G3) are integrated by Lebesgue at finite `η`.
@@ -3421,7 +3422,7 @@ for `disIntegrand` only: `termEvalD` ignores `uvSub` ([GE.15]; B21 (b)).
 normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
 is to be fixed by the Born check (Agent H). -/
 noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
-  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) then 0
+  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
   else limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t ℓ η) -
     (t.uvSub.map fun u => uvSubtractionRay (uvRayInput t u.loop ℓ) (uvBarInput t u.loop ℓ)
       t.kin.μ (ℓ u.loop).2).sum

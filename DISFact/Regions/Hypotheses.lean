@@ -101,7 +101,7 @@ project lead, 2026-12-07): the part of the dim-reg value [GE.15] of `t` that is 
   the subtraction side; a counterterm graph's remainder is `O(1/ε)` times a power-suppressed
   tree difference, not continuous at `ε = 0`).
 * On the terms [GE.15d] amputates (on-shell insertions [GE.E27b], value `0` in `d` dimensions)
-  it is `0`.
+  it is `0`; [GE.14] is `0` there as well (B33 (a), project lead 2026-12-07), so both sides agree.
 * Otherwise it is the sum over the term's `uvSub` entries of [R.15a.d1a], with the prefactor of
   [GE.15d]: the counterterm coefficient [GE.E14r] and the bare-coupling factor
   `μ^{ε (gPower − 2 Σ j_v)}` [GE.E14s] (both `1` at `ε = 0`, as in the 4-dimensional [GE.14]). -/
