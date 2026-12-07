@@ -23,12 +23,12 @@ R.4 | DISFact.IsPurePole.eq_of_sub_analyticAt | MSbar.lean:89 | Uniqueness of th
 R.5 | DISFact.CoeffFn | MSbar.lean:112 | Coefficient function on `(0, 1]` as a distribution
 R.6 | (instance) | MSbar.lean:123 | The zero coefficient function
 R.7 | DISFact.CoeffFn.deltaOne | MSbar.lean:126 | The identity of the convolution algebra, `δ(1 − z)`
-R.5a | DISFact.CoeffFn.Regular | MSbar.lean:133 | Regular coefficient function (decision Q15)
-R.5b | DISFact.CoeffFn.regular_zero | MSbar.lean:140 | The zero coefficient function is regular
-R.5c | DISFact.CoeffFn.regular_deltaOne | MSbar.lean:146 | `δ(1 − z)` is regular
-R.8 | DISFact.conv | MSbar.lean:156 | Mellin convolution `(C ⊗ f)(x) = ∫_x^1 (dz/z) C(z) f(x/z)`, with the plus pre...
-R.9 | DISFact.conv_deltaOne | MSbar.lean:163 | `δ(1 − z)` is the identity for convolution
-R.10 | DISFact.conv_zero | MSbar.lean:167 | Convolution with the zero coefficient vanishes
+R.5a | DISFact.CoeffFn.Regular | MSbar.lean:134 | Regular coefficient function (decision Q15)
+R.5b | DISFact.CoeffFn.regular_zero | MSbar.lean:141 | The zero coefficient function is regular
+R.5c | DISFact.CoeffFn.regular_deltaOne | MSbar.lean:147 | `δ(1 − z)` is regular
+R.8 | DISFact.conv | MSbar.lean:159 | Mellin convolution `(C ⊗ f)(x) = ∫_x^1 (dz/z) C(z) f(x/z)`, with the plus pre...
+R.9 | DISFact.conv_deltaOne | MSbar.lean:166 | `δ(1 − z)` is the identity for convolution
+R.10 | DISFact.conv_zero | MSbar.lean:170 | Convolution with the zero coefficient vanishes
 R.11 | DISFact.pdf | PDF.lean:23 | Renormalized PDF at `g_s` power `k`
 R.12 | DISFact.F | PDF.lean:30 | Structure function at `g_s` power `k`
 R.13 | DISFact.tendsto_pdfRenEps | PDF.lean:36 | [TODO-def] Renormalized PDFs have the convolution form `Z ⊗ f`

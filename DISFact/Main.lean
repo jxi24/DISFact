@@ -42,8 +42,8 @@ Q16):
   explicit parameter and `Parton` is `Parton th.nf`;
 * `C j i a : ℝ → ℝ → CoeffFn` is a function of `μ_r/Q` and `μ_f/Q` valued in distributions on
   `(0, 1]`;
-* the conclusion also asserts `CoeffFn.Regular` for every `C j i a rr rf` (approved, Q15), so `C`
-  is a genuine distribution and `conv` a genuine integral (no junk values);
+* the conclusion also asserts `CoeffFn.Regular` for every `C j i a rr rf` (approved, Q15).
+  Pairing those distributions with the PDFs in `conv` requires endpoint integrability estimates.
 * there is no abstract dim-reg functional: graph values use the project's own construction
   `radialDimReg` ([P0], radial continuation of the transverse integral; Wilson's axioms are the
   theorem [P0b], not a hypothesis), with no Wick rotation: `k⁺, k⁻` stay real integrals with
