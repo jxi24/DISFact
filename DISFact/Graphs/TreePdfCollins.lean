@@ -488,7 +488,7 @@ theorem integral_pin_pdfTree {ι : Type*} [Unique ι] [Fintype ι] (x : ℝ) (g 
 /-- **[GE.E33w] The [G.36] value of the quark tree graph in correlator form:** `pdfTree (.quark f)`
 has value `1/(3!·6!)` (its labelling factor, Q-D2) times Collins (6.31) at lowest order [GE.E33u],
 at every `ε` and scale (no power of `g_s`). The operator matrix `γ(cvec n)` [GE.27g] is [H3.d5]'s
-`γ⁺` ([GE.E33ag]). TODO. -/
+`γ⁺` ([GE.E33ag]). -/
 theorem pdfGraphValue_pdfTree_quark (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (ξ μ : ℝ) (ε : ℂ) :
     pdfGraphValue th D ct T (.quark f) (pdfTree (.quark f)) ξ μ ε =
@@ -496,7 +496,16 @@ theorem pdfGraphValue_pdfTree_quark (th : QCDTheory) (D : DimReg) (ct : CounterT
         collinsTreePdf T (T.treeQuarkDensity f) ξ := by
   obtain ⟨R, hc, hq, hv⟩ := pdfGraphValue_pdfTree_reduce th D ct T (.quark f) (by simp) ξ μ ε
   rw [hv, pinPlus_pdfTree _ _ ξ rfl R hc hq]
-  sorry
+  refine Filter.Tendsto.limUnder_eq (tendsto_const_nhds.congr fun η => ?_)
+  symm
+  refine (integral_congr_ae (ae_of_all _ fun ℓ => termEvalDAt_pdfTree_quark f
+    ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (.quark f, ξ)⟩ ξ rfl R hc hq ℓ η ε)).trans ?_
+  refine (integral_pin_pdfTree (ι := Fin (pdfTree (.quark f)).g.loops) (ξ * T.Pplus)
+    (fun p : LF.Momentum => ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
+      (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
+        ∫ m : ℝ, T.treeQuarkDensity f ⟨p.1, m, p.2⟩))).trans ?_
+  rw [integral_const_mul, integral_const_mul, collinsTreePdf]
+  ring
 
 /-- **[GE.E33x] The [G.36] value of the antiquark tree graph in correlator form:**
 `pdfTree (.antiquark f)` has value `1/(3!·6!)` times Collins (6.33) at lowest order [GE.E33u].
