@@ -42,7 +42,11 @@ if [ "${CODEX_FULL:-0}" = 1 ]; then
   ARGS+=(--dangerously-bypass-approvals-and-sandbox)
 else
   # workspace-write keeps writes inside the worktree; ssh (ICER) and gh need the network.
-  ARGS+=(-s workspace-write -c sandbox_workspace_write.network_access=true --add-dir "$MAIN/.lake")
+  # The worktree's git metadata lives in the main checkout's .git, so it must be writable too.
+  ARGS+=(-s workspace-write -c sandbox_workspace_write.network_access=true
+         --add-dir "$MAIN/.lake" --add-dir "$(git -C "$MAIN" rev-parse --absolute-git-dir)")
+  # ssh wrapper (the system ssh config fails ssh's ownership check inside the sandbox).
+  export PATH="$MAIN/scripts/codex/bin:$PATH"
 fi
 PRE="You work in the git worktree $WT on branch $BRANCH. Read AGENTS.md and CLAUDE.md first.
 
