@@ -39,4 +39,4 @@ B27 | decided-work-open | vertex agreement lemma vacuous on main; option (a): st
 B28 | resolved | P0.G4 / P0.G4a massless analytic core closed (issue #46) | NOTES/blockers/B28.md
 B29 | decided-work-open | real interference cut has no collinear region (Q-D3); option (a), relax Q-D3 | NOTES/blockers/B29.md
 B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only value; option (a), Q1-Q3; f0_b = full order-0 PDF (#40) | NOTES/blockers/B30.md
-B31 | open | P4.d1.2 for every CutGraph: no top region in general, T_H invariance needs one parton per side; options (a)/(a') | NOTES/blockers/B31.md
+B32 | decided-work-open | P4.d1.2: (a) decided and stated; counterexample in disGraphs nf 2 (only region not target-only, K_H ≠ 0); options (c)/(d)/(a') | NOTES/blockers/B32.md

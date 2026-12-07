@@ -387,17 +387,22 @@ PDF-counterterm terms only ([P4.d1.7]); at one loop (regions `c < H`, `K_H = 0`)
 `K_c Γ − T_H (K_c Γ)`, so what remains is `evalD (T_H (K_c Γ)) = evalD (K_c Γ)`: the maximal
 approximator acts as the identity, after evaluation, on a PDF-counterterm term whose hard part is
 already approximated. [P4.d1.18] proves it at a target-only top region with one parton per
-side; for an arbitrary `Γ` there may be no top region (B31, open). -/
+side; for an arbitrary `Γ` there may be no top region (B32). Hypotheses `Γ ∈ disGraphs nf k`,
+`k ≤ 2` added by decision of the project lead, 2026-12-07 (B32 option (a)); B32 records a graph of
+`disGraphs nf 2` whose only region has a QCD vertex in `A(H)`, so `K_H ≠ 0` (open). -/
 theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
-    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
+    {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf k)
+    (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
     ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
   sorry
 
 /-- **[P4.d1.3] One-loop subtraction identity, per graph** (the claim of the P4.d1 docstring):
 `∑_R regionTermValue + DR[remainder] = DR[Γ]`, where `DR[Γ]` is the graph value [G.34]. From
-linearity of [GE.17], the subtraction identity [I.2] and [P4.d1.2]. -/
+linearity of [GE.17], the subtraction identity [I.2] and [P4.d1.2]. Hypotheses
+`Γ ∈ disGraphs nf k`, `k ≤ 2` added with [P4.d1.2] (project lead, 2026-12-07, B32 option (a)). -/
 theorem sum_regionTermValue_add_remainderValue (ren : MSbarScheme th D)
-    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
+    (T : TargetSubgraph th.nf) {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ disGraphs th.nf k) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
     ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε +
         regionRemainderValue ren T Γ i x Q μr ε =
       disGraphValue th D ren.ct T Γ i x Q μr ε := by
@@ -405,7 +410,7 @@ theorem sum_regionTermValue_add_remainderValue (ren : MSbarScheme th D)
     (fun R' => (approx T Γ R' x Q).toAddMonoidHom) (GE.disExpr th ren.ct T Γ i x Q μr)
     ((Pi.evalAddMonoidHom (fun _ : ℂ => ℂ) ε).comp (GE.evalD D).toAddMonoidHom)
     (fun R => -regionPdfCt ren T Γ i x Q μr μf R ε)
-    (by rw [Finset.sum_neg_distrib, sum_regionPdfCt_eq_zero, neg_zero])
+    (by rw [Finset.sum_neg_distrib, sum_regionPdfCt_eq_zero ren T hk hΓ, neg_zero])
   simpa [regionTermValue, regionRemainderValue, regionTermExpr, regionRemainderExpr,
     disGraphValue, sub_eq_add_neg] using h
 
