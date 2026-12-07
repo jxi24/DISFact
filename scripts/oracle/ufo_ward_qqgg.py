@@ -1,4 +1,4 @@
-"""Orientation check of the UFO vertex conventions (lead, 2026-12-03; NOTES/questions.md Q-UFO).
+"""Orientation check of the UFO vertex conventions (lead, 2026-12-03; NOTES/questions/Q-UFO.md).
 
 Tree-level Ward identity for q(p1) qbar(p2) -> g(k1, a) g(k2, b), built from the MadGraph5_aMC@NLO
 3.6.0 SM UFO (`models/sm`, SHA-256s in N's `scripts/ufo/mg5-3.6.0-sm.sha256`) read literally:

@@ -13,11 +13,11 @@ You are the lead engineer on DISFact, a Lean 4 + Mathlib formalization of leadin
 
 ## Ground rules (also write these into CLAUDE.md in the repo root)
 
-- The blueprint is the source of truth. Never change the statement of a hypothesis (H1–H5), the main theorem `dis_factorization`, or any definition I have approved without asking me first. Never make a statement weaker, more special or vacuous just to get a proof through. If a statement looks false or unprovable as written, stop work on it and write the reason in `NOTES/blockers.md`.
+- The blueprint is the source of truth. Never change the statement of a hypothesis (H1–H5), the main theorem `dis_factorization`, or any definition I have approved without asking me first. Never make a statement weaker, more special or vacuous just to get a proof through. If a statement looks false or unprovable as written, stop work on it and write the reason in `NOTES/blockers/`.
 - Never use `axiom`, `admit`, `native_decide` or `implemented_by`. Hypotheses are `structure`s passed as arguments. `sorry` is allowed only in lemmas marked TODO in `PROGRESS.md`.
 - `lake build` must pass before every commit. Commit small and often, with messages that name the blueprint lemma (e.g. "P0a: radial integral agrees with Lebesgue at integer dimension").
 - Find Mathlib lemmas with `exact?`, `apply?`, `rw?`, and by grepping `.lake/packages/mathlib`. Never invent lemma names. Check them by compiling.
-- After 3 failed approaches to one lemma, record what you tried in `NOTES/blockers.md`, leave the `sorry`, and move on.
+- After 3 failed approaches to one lemma, record what you tried in `NOTES/blockers/`, leave the `sorry`, and move on.
 - Keep `PROGRESS.md` current: one row per blueprint item with columns Lean name, file, status (stated / sorry / proved), and notes.
 
 ## Phase 0: set up (do this yourself, no subagents)

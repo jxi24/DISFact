@@ -1,0 +1,100 @@
+name: Task claim
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: task-claim-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    # Only issues (not PRs) labelled `task`. No repository code is checked out or run.
+    if: >-
+      github.event.issue.pull_request == null &&
+      contains(github.event.issue.labels.*.name, 'task')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const comment = context.payload.comment;
+            const user = comment.user.login;
+            const body = (comment.body || '').trim();
+            const {owner, repo} = context.repo;
+            const num = issue.number;
+            const maintainer = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(comment.author_association);
+            const say = (text) => github.rest.issues.createComment({owner, repo, issue_number: num, body: text});
+            const REASONS = ['submitted', 'statement_seems_false', 'missing_lemma',
+                             'does_not_elaborate', 'out_of_time', 'other'];
+            const isClaim = /^\/claim\s*$/.test(body);
+            const rel = /^\/release(?:[ \t]+(\S+))?([\s\S]*)$/.exec(body);
+            if (!isClaim && !rel) return;
+            if (comment.user.type === 'Bot') return;
+            const labels = issue.labels.map(l => l.name);
+            const assignees = issue.assignees.map(a => a.login);
+
+            if (isClaim) {
+              if (issue.state !== 'open') { await say(`@${user} this task is closed.`); return; }
+              if (assignees.length > 0 || labels.includes('claimed')) {
+                await say(`@${user} this task is already claimed by ${assignees.map(a => '`' + a + '`').join(', ') || 'someone'}.`);
+                return;
+              }
+              const active = await github.rest.search.issuesAndPullRequests({
+                q: `repo:${owner}/${repo} is:issue is:open label:task label:claimed assignee:${user}`,
+                per_page: 1,
+              });
+              const merged = await github.rest.search.issuesAndPullRequests({
+                q: `repo:${owner}/${repo} is:pr is:merged author:${user}`,
+                per_page: 1,
+              });
+              const limit = merged.data.total_count > 0 ? 2 : 1;
+              if (active.data.total_count >= limit) {
+                await say(`@${user} you already hold ${active.data.total_count} task(s); the limit is ${limit}. `
+                  + 'Finish or `/release` one first.');
+                return;
+              }
+              await github.rest.issues.addAssignees({owner, repo, issue_number: num, assignees: [user]});
+              const check = await github.rest.issues.get({owner, repo, issue_number: num});
+              if (!check.data.assignees.some(a => a.login === user)) {
+                await say(`@${user} GitHub did not accept the assignment. Please ask a maintainer.`);
+                return;
+              }
+              await github.rest.issues.addLabels({owner, repo, issue_number: num, labels: ['claimed']});
+              const at = new Date();
+              const until = new Date(at.getTime() + 24 * 3600 * 1000);
+              const marker = `<!-- disfact-claim ${JSON.stringify({user, at: at.toISOString()})} -->`;
+              await say(`${marker}\nClaimed by @${user}. Lease until ${until.toISOString()} (24 h). `
+                + 'It stays active while you have an open PR containing `Closes #' + num
+                + '` that is updated within 24 h. Free it with `/release <reason>`.');
+              return;
+            }
+
+            // /release
+            if (!assignees.includes(user) && !maintainer) {
+              await say(`@${user} only the assignee or a maintainer can release this task.`);
+              return;
+            }
+            const reason = rel[1] || '';
+            const detail = (rel[2] || '').trim().slice(0, 1500);
+            if (!REASONS.includes(reason)) {
+              await say(`@${user} usage: \`/release <reason>\` with reason one of ${REASONS.map(r => '`' + r + '`').join(', ')}.`);
+              return;
+            }
+            if (assignees.length > 0) {
+              await github.rest.issues.removeAssignees({owner, repo, issue_number: num, assignees});
+            }
+            if (labels.includes('claimed')) {
+              await github.rest.issues.removeLabel({owner, repo, issue_number: num, name: 'claimed'});
+            }
+            if (['statement_seems_false', 'missing_lemma', 'does_not_elaborate'].includes(reason)) {
+              await github.rest.issues.addLabels({owner, repo, issue_number: num, labels: ['needs-lead']});
+            }
+            const quoted = detail ? '\n\n' + detail.split('\n').map(l => '> ' + l).join('\n') : '';
+            await say(`Released by @${user}. Reason: \`${reason}\`.${quoted}`);

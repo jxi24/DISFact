@@ -64,7 +64,10 @@ Q-D2 and Q-D6, 2026-12-02).
 
 **Body** (decision of the project lead, 2026-12-03, B18 option S1): the four-dimensional
 evaluation [GE.16] of the graph's expression [GE.19]; the evaluation itself, steps 1–4 above, is
-the TODO-def [GE.14]. -/
+the TODO-def [GE.14].
+
+**All-orders:** only one-loop UV subgraphs (vertex, quark self-energy) are subtracted; all orders
+needs forest-structured subtractions (#49) or a renormalized dim-reg remainder (#48). -/
 noncomputable def disIntegrand (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μ : ℝ) : Integrand Γ :=
   GE.eval (GE.disExpr th ct T Γ i x Q μ)
@@ -82,7 +85,7 @@ noncomputable def pdfGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms
   GE.evalD D (GE.pdfExpr th ct T a Γ ξ μ) ε
 
 /-- **[GE.E33r] The tree PDF of the PDF-counterterm branch is the [G.36] value of `pdfTree b`**
-(B28 Q2, project lead 2026-12-05). -/
+(B30 Q2, project lead 2026-12-05). -/
 theorem GE.treePdfD_eq_pdfGraphValue {nf : ℕ} (D : DimReg) (k : GE.Kin nf) (b : Parton nf)
     (ε : ℂ) (ξ : ℝ) :
     GE.treePdfD D k b ε ξ =

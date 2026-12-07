@@ -26,6 +26,7 @@ import DISFact.DimReg.SplitLebesgue
 import DISFact.DimReg.SplitTranslated
 import DISFact.DimReg.SplitHardLoop
 import DISFact.DimReg.SplitHardLoopLebesgue
+import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.EndpointBetaGen
 import DISFact.Graphs.Graph
 import DISFact.Graphs.CutGraph
@@ -61,7 +62,6 @@ import DISFact.Renorm.Laurent
 import DISFact.Renorm.Vacuity
 import DISFact.Renorm.PDF
 import DISFact.Regions.Region
-import DISFact.Regions.RegionDec
 import DISFact.Regions.Examples
 import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
@@ -71,6 +71,8 @@ import DISFact.Ward.WardIdentity
 import DISFact.Ward.CurrentWard
 import DISFact.DimReg.UVSubtraction
 import DISFact.DimReg.SplitUVTerms
+import DISFact.DimReg.SplitGaussian
+import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient

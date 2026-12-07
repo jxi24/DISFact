@@ -92,12 +92,12 @@ Hypotheses are Lean `structure`s passed as explicit arguments. No `axiom` is use
 
 H4 and H5 are currently stated through one loop. Collins (§10.7) notes that the all-order version
 of the region argument is not fully rigorous in the literature; stating it is one of the open
-questions in [`NOTES/questions.md`](NOTES/questions.md).
+questions in [`NOTES/questions/INDEX.md`](NOTES/questions/INDEX.md).
 
 ## Conventions
 
 Each convention below was decided explicitly and recorded in
-[`NOTES/questions.md`](NOTES/questions.md).
+[`NOTES/questions/INDEX.md`](NOTES/questions/INDEX.md).
 
 - **Dimensional regularization** with complex `d = 4 − 2ε`. It is constructed by radial
   continuation and shown to satisfy Wilson's axioms (`DISFact/DimReg`).
@@ -133,8 +133,8 @@ docs/
   blueprint.md   the specification: informal statement, objects, hypotheses, proof plan
   paper-notes/   notes intended for the eventual paper
 NOTES/
-  questions.md   convention and physics questions, with decisions
-  blockers.md    open problems in the proof plan
+  questions/     one file per convention or physics question, with decisions (INDEX.md)
+  blockers/      one file per open problem in the proof plan (INDEX.md)
   design-*.md    design notes for statement revisions
   agent-*.md     work reports
 PROGRESS.md      generated status table: one row per blueprint item
@@ -186,7 +186,7 @@ Next steps:
 4. Assemble `dis_factorization_oneLoop`.
 5. All-order H4/H5 and the QCD Ward/BRST argument (Collins §11.3).
 
-Open problems are listed in [`NOTES/blockers.md`](NOTES/blockers.md).
+Open problems are listed in [`NOTES/blockers/INDEX.md`](NOTES/blockers/INDEX.md).
 
 ## Building
 
@@ -223,7 +223,7 @@ The rules below are enforced for every change (see also [`CLAUDE.md`](CLAUDE.md)
 - **The blueprint is the source of truth.** Do not change the hypotheses H1–H5, the main
   theorem, or an agreed definition without discussing it first. Never weaken a statement or make
   it vacuous to get a proof through. If a statement looks false, record why in
-  `NOTES/blockers.md`.
+  `NOTES/blockers/`.
 - **No `axiom`, `admit`, `native_decide` or `implemented_by`.** `sorry` is allowed only in items
   marked TODO in `PROGRESS.md`.
 - **`lake build` must pass before every commit.** Commit small changes, with messages that name
@@ -231,21 +231,21 @@ The rules below are enforced for every change (see also [`CLAUDE.md`](CLAUDE.md)
 - **Never invent Mathlib lemma names.** Find them with `exact?` / `apply?` / `rw?` or by grepping
   `.lake/packages/mathlib`, and check them by compiling.
 - **Don't guess conventions.** If a definition depends on a normalization, sign or light-cone
-  convention, raise it in `NOTES/questions.md`.
+  convention, raise it in `NOTES/questions/`.
 - **Docstrings** start with the bold blueprint ID. After any change, regenerate the status table
   with `python3 scripts/progress_table.py`.
 
 Physics feedback on the hypotheses is especially welcome. They are what the theorem assumes, so
 they are where a reviewer's attention matters most. A good starting point is
-`DISFact/Regions/Hypotheses.lean`, together with the open questions in `NOTES/questions.md`.
+`DISFact/Regions/Hypotheses.lean`, together with the open questions in `NOTES/questions/`.
 
 ## Documents
 
 - [`docs/blueprint.md`](docs/blueprint.md): the full specification, including the informal
   statement, the objects, the hypotheses and the proof plan (P0–P5).
 - [`PROGRESS.md`](PROGRESS.md): status of every blueprint item.
-- [`NOTES/questions.md`](NOTES/questions.md): convention and physics decisions.
-- [`NOTES/blockers.md`](NOTES/blockers.md): known gaps and open problems.
+- [`NOTES/questions/INDEX.md`](NOTES/questions/INDEX.md): convention and physics decisions.
+- [`NOTES/blockers/INDEX.md`](NOTES/blockers/INDEX.md): known gaps and open problems.
 - [`docs/paper-notes/scheme-conversion.md`](docs/paper-notes/scheme-conversion.md): conversions
   between MS-bar conventions.
 

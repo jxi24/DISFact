@@ -2,3 +2,7 @@
 refs/
 __pycache__/
 *.pyc
+/.claude/worktrees/
+/.claude/handoff/
+/.claude/status-page/
+/.claude/settings.local.json

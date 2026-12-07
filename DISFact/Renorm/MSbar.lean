@@ -17,7 +17,9 @@ namespace DISFact
 
 open Complex Filter Topology
 
-/-- **[R.1] Pure pole in `ε`:** `g(ε) = ∑_{j=1}^{K} a_j ε^{−j}`. -/
+/-- **[R.1] Pure pole in `ε`:** `g(ε) = ∑_{j=1}^{K} a_j ε^{−j}`. In the code the index is
+0-based: `a : Fin K → ℂ` and the `j`-th term is `a j * ε^{−(j+1)}`. Consumers usually pass to
+the form `g ε = P(1/ε)` with a polynomial `P`, `P(0) = 0` ([R.4.aux]). -/
 def IsPurePole (g : ℂ → ℂ) : Prop :=
   ∃ K : ℕ, ∃ a : Fin K → ℂ, ∀ ε, g ε = ∑ j, a j * ε ^ (-((j : ℤ) + 1))
 

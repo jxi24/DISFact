@@ -172,7 +172,7 @@ theorem vertexCorrLeft_hard_uv :
 
 /-! ### B22 (a): the tree-level PDF graphs -/
 
--- [GE.27] `pdfTree` is in `GraphExpr.lean` (B28 Q2).
+-- [GE.27] `pdfTree` is in `GraphExpr.lean` (B30 Q2).
 
 /-- **[GE.27a]** For a quark or an antiquark, the tree graph is a PDF cut graph for that parton
 (decision B22 (a): the left operator carries `a.dual`, the right one `a`). -/
@@ -217,7 +217,7 @@ theorem pdfTree_antiquark_mem (f : Fin nf) :
   simp only [pdfGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   exact ⟨pdfTree_isPDF _ (by simp), by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
 
-/-- **[GE.27h] The gluon tree graph is a PDF cut graph for the gluon** (B28 Q2: the gluon version
+/-- **[GE.27h] The gluon tree graph is a PDF cut graph for the gluon** (B30 Q2: the gluon version
 of [GE.27a]). -/
 theorem pdfTree_gluon_isPDF : (pdfTree (nf := nf) .gluon).IsPDF .gluon :=
   { wf :=
