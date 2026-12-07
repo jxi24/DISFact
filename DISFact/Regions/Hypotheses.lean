@@ -1,6 +1,7 @@
 import DISFact.Regions.Approximator
 import DISFact.Renorm.PDF
 import DISFact.Foundations.Dirac
+import DISFact.DimReg.Continuation
 
 /-!
 # Chapter 5 — Regions: hypotheses H3, H4, H5
@@ -76,6 +77,65 @@ structure LeadingRegions.InclusiveDIS (ren : MSbarScheme th D) (T : TargetSubgra
         (fun Q => ∫ ℓ, accuracyWeight T.m a b (fwdCollinearScale T k G Q ℓ) Q *
             envelope i x μr G Q ℓ ∂fwdMeasure G) =O[atTop] powerScale T.m p N
 
+/-- **[R.15a.d1] (TODO-def) Dim-reg value of the UV subtractions of a remainder** (B21 (c2.0),
+decision of the project lead, 2026-12-07): the `d`-dimensional value `DR[s]` of the integrand-level
+UV subtractions `s` of the terms of the remainder `Γ − ∑_R C_R Γ` ([G.35], [G.35s.d8]: each
+`uvSub` entry on loop `j` of a term `t`, read with its `d`-extension
+`uvSubtraction (uvBarInput t j ℓ) μ ε` in `l_T,j` and integrated over the other variables with the
+measure and normalization of [GE.15d]), weighted with the term's coefficient. `termEvalD` ignores
+`uvSub` ([GE.15]), so `DR[rem] − DR[s]` is the dim-reg value of the `d`-extension `r_d` of the 4-d
+remainder (`NOTES/blockers/B21.md`, "Condition 2 as a Lean statement"). TODO-def: the
+`d`-dimensional normalization of `DR[s]` relative to [GE.15d] (`μ^{2ε}`, `(2π)^{2ε}`, `ctCoeff`) is
+not written yet. -/
+noncomputable def remainderUVValueD (D : DimReg) (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) : ℂ → ℂ :=
+  sorry
+
+/-- **[R.15a.d2] Dim-reg value of the `d`-extended remainder** `DR[r_d]` (B21 (c2.0)): the
+dim-reg value [GE.17] of the remainder `Γ − ∑_R C_R Γ` minus the dim-reg value [R.15a.d1] of its UV
+subtractions, i.e. the remainder with its UV subtractions kept in `d` dimensions. -/
+noncomputable def remainderValueDExt (D : DimReg) (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) : ℂ :=
+  GE.evalD D (regionRemainderExpr th ct T Γ i x Q μr) ε - remainderUVValueD D th ct T Γ i x Q μr ε
+
+/-- **[R.15a.d3] Transverse dim-reg value** in `2 − 2ε` transverse dimensions of a radial
+integrand with admissibility data `A`: `Ω_{2−2ε} · DR_{2−2ε}[f]` ([P0], split radius `1`). -/
+noncomputable def transverseValueD {f : ℝ → ℂ} (A : DR.RadialAdmissible f) (ε : ℂ) : ℂ :=
+  DR.sphereArea (2 - 2 * ε) * DR.radialDR A 1 (2 - 2 * ε)
+
+/-- **[R.15a.d4] Dim-reg continuity of the remainder of one forward graph** (B21 (c2.0), the H5
+clause `dimReg`; decision of the project lead, 2026-12-07, option (a)). For all large `Q` there are
+outer variables `ω ∈ Ω` with a measure `ν` and, for each `ε` and `ω`, a transverse radial integrand
+`f ε ω` (in `r = |k_T|` of the transverse integral done last) with admissibility data `A ε ω`
+([P0.d8]), such that, for a.e. `ω`,
+* `ε ↦ DR_{2−2ε}[f ε ω]` is continuous at `ε = 0` (dim-reg continuity of the family, as given by
+  admissibility data holomorphic in `ε` near `0`), `2 ∉ closure (A 0 ω).poles`, and
+  `r ↦ r · f 0 ω r` is integrable on `(0, ∞)` (the 4-d transverse integral converges);
+and
+* the transverse values [R.15a.d3] are bounded by one `ν`-integrable `g`, uniformly for small
+  `ε ≠ 0` (dominated convergence for the outer integral), and are measurable in `ω`;
+* the `d`-extended remainder [R.15a.d2], summed over the cuts of `G`, is the outer integral of the
+  transverse values for small `ε ≠ 0`, and the 4-d remainder integral [RG.15] over `fwdMeasure G`
+  is its `ε = 0` form `∫ Ω₂ ∫₀^∞ r f 0 ω r dr dν`. -/
+def DimRegContinuityAt (ren : MSbarScheme th D) (T : TargetSubgraph th.nf) (k : ℕ)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ) (G : FGraph th.nf) : Prop :=
+  ∀ᶠ Q in atTop, ∃ (Ω : Type) (_ : MeasurableSpace Ω) (ν : Measure Ω) (f : ℂ → Ω → ℝ → ℂ)
+      (A : ∀ ε ω, DR.RadialAdmissible (f ε ω)) (g : Ω → ℝ),
+    Integrable g ν ∧
+    (∀ᵐ ω ∂ν,
+      Tendsto (fun ε => DR.radialDR (A ε ω) 1 (2 - 2 * ε)) (nhdsWithin 0 {0}ᶜ)
+        (nhds (DR.radialDR (A 0 ω) 1 2)) ∧
+      (2 : ℂ) ∉ closure (A 0 ω).poles ∧
+      IntegrableOn (fun r : ℝ => (r : ℂ) ^ ((2 : ℂ) - 1) * f 0 ω r) (Ioi 0)) ∧
+    (∀ᶠ ε in nhdsWithin 0 {0}ᶜ,
+      AEStronglyMeasurable (fun ω => transverseValueD (A ε ω) ε) ν ∧
+      ∀ᵐ ω ∂ν, ‖transverseValueD (A ε ω) ε‖ ≤ g ω) ∧
+    (∀ᶠ ε in nhdsWithin 0 {0}ᶜ,
+      ∑ s ∈ cutsOf th.nf k G, remainderValueDExt D th ren.ct T ⟨G, s⟩ i x Q μr ε =
+        ∫ ω, transverseValueD (A ε ω) ε ∂ν) ∧
+    ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ ∂fwdMeasure G =
+      ∫ ω, DR.sphereArea 2 * DR.radialIntegral 2 (f 0 ω) ∂ν
+
 /-- **[H5] Approximator accuracy** for one target `T` (one loop, `gPower ≤ 2`; decisions
 2026-12-02, Q-D1, Q-D6 and Q-RG17/D4 option 1; stated per target, decision of the project lead,
 2026-12-02, B10), relative to the envelope of H4, at the collinear scale `λ* = λ*(Q, ℓ)`
@@ -94,6 +154,12 @@ not integrable, because of the soft endpoint of the one-loop vertex, `NOTES/bloc
   both `≤ C (λ*/Q)^a E`;
 * `hard` (accuracy of the maximal-region approximators near the closest collinear pinch surface,
   Collins (10.80)): the remainder `Γ − ∑_R C_R Γ` is `≤ C (m/λ*)^b E`.
+* `dimReg` (B21 (c2.0); statement change approved by the project lead, 2026-12-07, option (a)):
+  dim-reg continuity [R.15a.d4] of the `d`-extended remainder of each forward graph: radial
+  admissibility data for its transverse integrands, continuous in `ε` at `0`, `2` off the poles,
+  and an integrable bound in the outer variables uniform for small `ε ≠ 0`. At one loop this is
+  expected to be a theorem ([R.15c], `DISFact/Assembly/OpenTasks.lean`), after which it can be
+  dropped.
 For a chain `c < R_H` this is the earlier single-scale H5; for graphs with no region (`λ* = Q`)
 `hard` says `|Γ| ≤ C (m/Q)^b E`.
 
@@ -118,6 +184,9 @@ structure ApproximatorBounds (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
       ∃ C : ℝ, ∀ᶠ Q in atTop, ∀ᵐ ℓ ∂fwdMeasure G,
         ‖sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ‖ ≤
           C * (T.m / fwdCollinearScale T k G Q ℓ) ^ hLR.b * hLR.envelope i x μr G Q ℓ
+  dimReg : ∀ (k : ℕ), k ≤ 2 →
+    ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ G ∈ forwardGraphs th.nf k,
+      DimRegContinuityAt ren T k i x μr G
 
 /-- **[H3.1.d1] Witness target for H3.1:** `P⁺ = m = 1`, and for every leg list the Gaussian
 `∏ⱼ exp(−(|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)` in `k⁻`, `k_T` on the collinear scale, times the indicator

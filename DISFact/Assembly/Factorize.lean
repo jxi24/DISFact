@@ -425,7 +425,75 @@ theorem sum_regionTermValue_add_remainderValue (ren : MSbarScheme th D)
   simpa [regionTermValue, regionRemainderValue, regionTermExpr, regionRemainderExpr,
     disGraphValue, sub_eq_add_neg] using h
 
-/-- **[R.15a] (TODO) B21 condition 2: the dim-reg remainders tend to the 4-d remainders.** For a
+/-- **[R.15a.1] (c2.0) Dim-reg continuity of the remainder of one forward graph** (B21 (c2.0)):
+from [R.15a.d4] (the H5 clause `dimReg`), for all large `Q` the `d`-extended remainders
+[R.15a.d2] of the cuts of `G` tend, as `ε → 0`, to the 4-d remainder integral [RG.15] of `G`.
+Dominated convergence on the outer variables; pointwise, the transverse values converge by the
+continuity of the family, of `Ω_{2−2ε}` ([P0.6a]-type analyticity, `analyticAt_sphereArea`) and by
+[P0.3] at `ε = 0`. -/
+theorem tendsto_sum_remainderValueDExt_of_dimReg {ren : MSbarScheme th D}
+    {T : TargetSubgraph th.nf} {k : ℕ} {i : StructFn} {x : Ioo (0 : ℝ) 1} {μr : ℝ}
+    {G : FGraph th.nf} (h : DimRegContinuityAt ren T k i x μr G) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ s ∈ cutsOf th.nf k G, remainderValueDExt D th ren.ct T ⟨G, s⟩ i x Q μr ε)
+        (𝓝[≠] 0)
+        (𝓝 (∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
+          ∂fwdMeasure G)) := by
+  filter_upwards [h] with Q ⟨Ω, _, ν, f, A, g, hg, hae, hbd, heq, h0⟩
+  rw [h0]
+  refine Tendsto.congr' (heq.mono fun ε hε => hε.symm) ?_
+  refine tendsto_integral_filter_of_dominated_convergence g (hbd.mono fun ε h => h.1)
+    (hbd.mono fun ε h => h.2) hg ?_
+  filter_upwards [hae] with ω ⟨hT, _, hint⟩
+  rw [← DR.radialDR_eq_radialIntegral (A 0 ω) one_pos hint]
+  unfold transverseValueD
+  refine Tendsto.mul ?_ hT
+  have hc : ContinuousAt (fun ε : ℂ => DR.sphereArea (2 - 2 * ε)) 0 := by
+    have := (DR.analyticAt_sphereArea (2 - 2 * 0)).continuousAt
+    exact this.comp (f := fun ε : ℂ => 2 - 2 * ε) (by fun_prop)
+  have := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))
+  simpa using this
+
+/-- **[R.15a.2] (c2.0) summed over graphs:** for all large `Q`, the `d`-extended remainders
+[R.15a.d2], summed over the DIS cut graphs with `gPower = k ≤ 2`, tend to the sum over forward
+graphs of the 4-d remainder integrals; from H5 `dimReg` and [R.15a.1], regrouped by [RG.12i]. -/
+theorem tendsto_sum_remainderValueDExt {ren : MSbarScheme th D} {T : TargetSubgraph th.nf}
+    {hLR : LeadingRegions.InclusiveDIS ren T} (hPC : ApproximatorBounds ren T hLR) {k : ℕ}
+    (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, remainderValueDExt D th ren.ct T Γ i x Q μr ε)
+        (𝓝[≠] 0)
+        (𝓝 (∑ G ∈ forwardGraphs th.nf k,
+          ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
+            ∂fwdMeasure G)) := by
+  have hall : ∀ᶠ Q in atTop, ∀ G ∈ forwardGraphs th.nf k,
+      Tendsto (fun ε => ∑ s ∈ cutsOf th.nf k G,
+          remainderValueDExt D th ren.ct T ⟨G, s⟩ i x Q μr ε) (𝓝[≠] 0)
+        (𝓝 (∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
+          ∂fwdMeasure G)) :=
+    (Filter.eventually_all_finset _).2 fun G hG =>
+      tendsto_sum_remainderValueDExt_of_dimReg (hPC.dimReg k hk i x μr hμr G hG)
+  filter_upwards [hall] with Q hQ
+  simp_rw [sum_disGraphs_eq_sum_forwardGraphs th.nf k]
+  exact tendsto_finsetSum _ hQ
+
+/-- **[R.15a.3] (TODO) B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
+the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-reg values
+[R.15a.d1] of the UV subtractions of the remainders, summed over all DIS cut graphs with
+`gPower = k` (counterterm graphs included), tend to `0` as `ε → 0`. By the decomposition of
+`NOTES/blockers/B21.md` this is `DR[(1 − T_H)(s + Γ_ct)] − DR[(1 − T_H) s_c] → 0`: (c2.i), (c2.ii)
+[G.35s.5a] at the real and on-shell kinematics, (c2.iii) `T_H`-invariance of `s_c`. -/
+theorem tendsto_sum_remainderUVValueD (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k,
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+  sorry
+
+/-- **[R.15a] B21 condition 2: the dim-reg remainders tend to the 4-d remainders.** For a
 target obeying H3, H1 finiteness, H4 and H5, `k ≤ 2` and all large `Q`: the dim-reg values
 [P4.d1.d2] of the remainders `Γ − ∑_R C_R Γ`, summed over the DIS cut graphs with `gPower = k`,
 tend as `ε → 0` to the integrals of the 4-d remainders [RG.15], summed over the cuts of each
@@ -440,6 +508,9 @@ and `DR[(1 − T_H)(s + Γ_ct)] − DR[(1 − T_H) C_c s] → 0` summed over gra
 different forward graph from its parent, and the pole of `DR[(1 − T_H)Γ_ct]` cancels only against
 its parent's.
 
+**Proof:** `DR[rem] = DR[r_d] + DR[s]` by [R.15a.d2]; (c2.0) [R.15a.2] from the H5 clause `dimReg`
+(project lead, 2026-12-07, B21 (c2.0) option (a)) and (c2.i)–(c2.iii) [R.15a.3] (TODO).
+
 **All-orders:** one-loop, like [R.15] (#53). -/
 theorem tendsto_sum_regionRemainderValue (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
@@ -452,7 +523,14 @@ theorem tendsto_sum_regionRemainderValue (ren : MSbarScheme th radialDimReg)
         (𝓝 (∑ G ∈ forwardGraphs th.nf k,
           ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
             ∂fwdMeasure G)) := by
-  sorry
+  filter_upwards [tendsto_sum_remainderValueDExt hPC hk i x hμr,
+    tendsto_sum_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr] with Q h1 h2
+  have := h1.add h2
+  rw [add_zero] at this
+  refine this.congr fun ε => ?_
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun Γ _ => ?_
+  simp [remainderValueDExt, regionRemainderValue]
 
 /-- **[R.15] Split of the structure function at one loop.** For a target obeying H3, H1
 finiteness, H4 and H5, `k ≤ 2` (decision Q-D6, 2026-12-02) and all large `Q`: the dim-reg
