@@ -118,6 +118,26 @@ RG.7 | DISFact.Region.A | Region.lean:82 | The collinear subgraph `A(R)`
 RG.8 | (instance) | Region.lean:85 | Region order
 RG.9 | DISFact.Region.le_iff | Region.lean:89 | Unfolding the region order
 RG.10 | (instance) | Region.lean:92 | Finitely many regions
+RG.D0 | DISFact.CutGraph.relIn | RegionDec.lean:31 | The induced-subgraph relation of [RG.1] for the vertex predicate `a`
+RG.D1 | DISFact.CutGraph.reachStep | RegionDec.lean:36 | One reachability sweep within the vertex predicate `a`
+RG.D2 | DISFact.CutGraph.reach | RegionDec.lean:41 | Vertices reached from `v` within `a` after `n` sweeps
+RG.D3 | DISFact.CutGraph.reach_sound | RegionDec.lean:82 | Soundness
+RG.D4 | DISFact.CutGraph.reach_fix | RegionDec.lean:134 | `nV` sweeps reach a fixed point
+RG.D5 | DISFact.CutGraph.reach_complete | RegionDec.lean:147 | Completeness
+RG.D6 | DISFact.CutGraph.connB | RegionDec.lean:158 | Connectedness test
+RG.D6a | DISFact.CutGraph.connB_iff | RegionDec.lean:166 | The test [RG.D6] decides [RG.1] for the vertex set `S`
+RG.D7 | (instance) | RegionDec.lean:216 | The region condition is decidable (by [RG.D6a] for its connectedness clauses)
+RG.D8 | DISFact.CutGraph.regionUnion | RegionDec.lean:233 | Union of the collinear subgraphs of all regions (interface Q-I6)
+RG.D8a | DISFact.CutGraph.mem_regionUnion | RegionDec.lean:239 | Membership in [RG.D8]
+RG.D8b | DISFact.CutGraph.A_subset_regionUnion | RegionDec.lean:245 | Every region's collinear subgraph lies in [RG.D8]
+RG.D9 | DISFact.CutGraph.exists_boundary_step | RegionDec.lean:252 | Boundary step
+RG.D10 | DISFact.CutGraph.Adj | RegionDec.lean:268 | Adjacency in the graph
+RG.D10a | DISFact.CutGraph.Inner | RegionDec.lean:271 | Inner vertex
+RG.D11 | DISFact.CutGraph.IsDIS.one_le_gPower_of_inner | RegionDec.lean:281 | In a DIS graph an inner vertex carries at least one power of `g_s`
+RG.D12 | DISFact.CutGraph.IsDIS.not_three_inner | RegionDec.lean:290 | A DIS graph with `gPower ≤ 2` has at most two inner vertices
+RG.D13 | DISFact.CutGraph.Region.not_adj_photon_other_side | RegionDec.lean:305 | No vertex of a collinear subgraph `A(R)` other than the target is joined to a...
+RG.D14 | DISFact.CutGraph.IsDIS.photon_path_avoids | RegionDec.lean:330 | Q-I6 path lemma
+RG.D15 | DISFact.CutGraph.exists_walk_flow | RegionDec.lean:475 | A walk carries a unit flow (interface Q-I6)
 H3.d7 | DISFact.TargetSubgraph.mulMomWeight | SpacelikeWitness.lean:28 | Target with a momentum-dependent weight
 H3.3.a | DISFact.le_max_mul_rpow_mul_of_le | SpacelikeWitness.lean:37 | Lowering a Hölder exponent
 H3.3.b | DISFact.TargetSubgraph.interior_prod_plus_ge | SpacelikeWitness.lean:54 | Interior lower bound of the small-`k⁺` factor

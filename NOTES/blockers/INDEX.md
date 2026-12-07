@@ -38,3 +38,4 @@ B26 | resolved | main theorems false for i = F2 (missing x); option (b) done | N
 B27 | decided-work-open | vertex agreement lemma vacuous on main; option (a): state it against the B24 on-shell hard part (#12) | NOTES/blockers/B27.md
 B28 | resolved | P0.G4 / P0.G4a massless analytic core closed (issue #46) | NOTES/blockers/B28.md
 B29 | decided-work-open | real interference cut has no collinear region (Q-D3); option (a), relax Q-D3 | NOTES/blockers/B29.md
+B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only value; option (a), Q1-Q3; f0_b = full order-0 PDF (#40) | NOTES/blockers/B30.md
