@@ -177,4 +177,147 @@ theorem ir_lintegral_bound {β γ σ θ m : ℝ} (hβ : 0 < β) (hγ : 0 < γ)
         (q := I₂.toReal) (by positivity), ENNReal.ofReal_toReal hI₂.ne,
       ENNReal.ofReal_mul (p := (1 / 2) ^ (θ * σ) * m ^ ((1 - θ) * σ)) (by positivity)]
 
+/-- **[P0.G4.h54] Norm of the Feynman weight** on the open simplex. -/
+theorem norm_feynWeight {n : ℕ} (b : Fin (n + 1) → ℂ) {x : Fin (n + 1) → ℝ} (hx : ∀ i, 0 < x i) :
+    ‖feynWeight b x‖ = ∏ i, x i ^ ((b i).re - 1) := by
+  unfold feynWeight
+  rw [norm_prod]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [norm_cpow_eq_rpow_re_of_pos (hx i), sub_re, one_re]
+
+/-- **[P0.G4.h55] The IR bound for `J`.** Masses `M₀ = t²` (the massless line at the centre) and
+`Re(ω Mⱼ) ≥ m > 0` for `j ≠ 0`, all `‖Mⱼ‖ ≤ C`. For `σ₁ < 0`, `θ ∈ [0, 1]` with
+`Σ_{j≠0} Re bⱼ + (1 − θ)σ₁ > 0`, there is `K` with `‖J_b(z; M)‖ ≤ K (1 + t^{2θσ₁})` whenever
+`Re(z/2 − Σb) ∈ [σ₁, σ₂]` and `|Im(z/2 − Σb)| ≤ T`. -/
+theorem norm_feynMassIntegralC_le_ir {n : ℕ} {b : Fin (n + 2) → ℂ} (hb : ∀ i, 0 < (b i).re)
+    {ω' : ℂ} (hω'r : ω'.re = 1) {m Cm : ℝ} (hm : 0 < m) {σ₁ σ₂ T θ : ℝ} (hσ₁ : σ₁ < 0)
+    (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1)
+    (hγ : 0 < (∑ i, (b i).re - (b 0).re) + (1 - θ) * σ₁) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ t : ℝ, 0 < t → ∀ M : Fin (n + 2) → ℂ, M 0 = ((t ^ 2 : ℝ) : ℂ) →
+      (∀ j, j ≠ 0 → m ≤ (ω' * M j).re) → (∀ j, ‖M j‖ ≤ Cm) → ∀ z : ℂ,
+        (z / 2 - ∑ i, b i).re ∈ Icc σ₁ σ₂ → |(z / 2 - ∑ i, b i).im| ≤ T →
+          ‖feynMassIntegralC z M b‖ ≤ K * (1 + t ^ (2 * θ * σ₁)) := by
+  set β : Fin (n + 2) → ℝ := fun i => (b i).re
+  have hβ : ∀ i, 0 < β i := hb
+  set γ := ∑ i, β i - β 0
+  have hγ0 : 0 < γ := by
+    simp only [γ]
+    rw [Fin.sum_univ_succ, add_sub_cancel_left]
+    exact Finset.sum_pos (fun i _ => hβ _) Finset.univ_nonempty
+  obtain ⟨C, hC, hmarg⟩ := lintegral_simplex_marginal n β hβ
+  obtain ⟨K₁, K₂, hK₁, hK₂, hK⟩ := ir_lintegral_bound (hβ 0) hγ0 hγ hm
+  have hω : 0 < ‖ω'‖ := norm_pos_iff.mpr fun h => by simp [h] at hω'r
+  set Cst := Real.exp (Real.pi * T) * (max 1 Cm) ^ (σ₂ - σ₁) * ‖ω'‖ ^ (-σ₁)
+  have hCst : 0 ≤ Cst := by positivity
+  refine ⟨Cst * C.toReal * max K₁ K₂, by positivity, fun t ht M hM0 hMj hMC z hw hT => ?_⟩
+  set w := z / 2 - ∑ i, b i
+  set G : ℝ → ℝ := fun x => (m / 2) ^ σ₁ + (t ^ 2 / 2) ^ (θ * σ₁) * ((1 - x) * m) ^ ((1 - θ) * σ₁)
+  have hGm : Measurable G := by fun_prop
+  -- pointwise bound
+  have hpt : ∀ᵐ x ∂simplexMeasure (n + 1),
+      ENNReal.ofReal ‖feynWeight b x * feynMassC M x ^ w‖ ≤
+        ENNReal.ofReal Cst * ((∏ i, ENNReal.ofReal (x i ^ (β i - 1))) * ENNReal.ofReal (G (x 0))) := by
+    filter_upwards [ae_simplexMeasure (n + 1)] with x hx
+    have hx0 : x 0 ∈ Ioo (0 : ℝ) 1 := by
+      refine ⟨hx.1 0, ?_⟩
+      have h := hx.2
+      rw [Fin.sum_univ_succ] at h
+      have : 0 < ∑ i : Fin (n + 1), x i.succ := Finset.sum_pos (fun i _ => hx.1 _)
+        Finset.univ_nonempty
+      linarith
+    set Q := feynMassC M x
+    -- real part lower bound
+    have hre : x 0 * t ^ 2 + (1 - x 0) * m ≤ (ω' * Q).re := by
+      have e : (ω' * Q).re = ∑ i, x i * (ω' * M i).re := by
+        simp only [Q, feynMassC, Finset.mul_sum, re_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [mul_left_comm, re_ofReal_mul]
+      rw [e, Fin.sum_univ_succ, hM0, mul_comm ω', re_ofReal_mul, hω'r, mul_one]
+      have hs : 1 - x 0 = ∑ i : Fin (n + 1), x i.succ := by
+        have h := hx.2; rw [Fin.sum_univ_succ] at h; linarith
+      rw [hs, Finset.sum_mul]
+      have := Finset.sum_le_sum fun (i : Fin (n + 1)) (_ : i ∈ Finset.univ) =>
+        mul_le_mul_of_nonneg_left (hMj i.succ (Fin.succ_ne_zero i)) (hx.1 i.succ).le
+      linarith
+    have hX : 0 < x 0 * t ^ 2 + (1 - x 0) * m := by
+      have := hx0.1; have := hx0.2; positivity
+    have hQlow : (x 0 * t ^ 2 + (1 - x 0) * m) / ‖ω'‖ ≤ ‖Q‖ := by
+      rw [div_le_iff₀ hω]
+      have := re_mul_le_norm_mul ω' Q
+      linarith
+    have hQ0 : 0 < ‖Q‖ := lt_of_lt_of_le (div_pos hX hω) hQlow
+    have hQhi : ‖Q‖ ≤ max 1 Cm := by
+      refine le_trans ?_ (le_max_right _ _)
+      calc ‖Q‖ ≤ ∑ i, ‖(x i : ℂ) * M i‖ := norm_sum_le _ _
+        _ ≤ ∑ i, x i * Cm := Finset.sum_le_sum fun i _ => by
+            rw [norm_mul, norm_real, Real.norm_of_nonneg (hx.1 i).le]
+            exact mul_le_mul_of_nonneg_left (hMC i) (hx.1 i).le
+        _ = Cm := by rw [← Finset.sum_mul, hx.2, one_mul]
+    -- the power
+    have hpow : ‖Q ^ w‖ ≤ Cst * G (x 0) := by
+      have h1 := norm_cpow_neg_le Q (-w)
+      simp only [neg_neg, neg_re, neg_im, abs_neg] at h1
+      have h2 : ‖Q‖ ^ w.re ≤ ‖Q‖ ^ σ₁ * (max 1 Cm) ^ (σ₂ - σ₁) := by
+        rw [show w.re = σ₁ + (w.re - σ₁) by ring, Real.rpow_add hQ0]
+        refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg hQ0.le _)
+        refine (Real.rpow_le_rpow hQ0.le hQhi (by linarith [hw.1])).trans ?_
+        exact Real.rpow_le_rpow_of_exponent_le (le_max_left _ _) (by linarith [hw.2])
+      have h3 : ‖Q‖ ^ σ₁ ≤ (x 0 * t ^ 2 + (1 - x 0) * m) ^ σ₁ * ‖ω'‖ ^ (-σ₁) := by
+        refine (Real.rpow_le_rpow_of_nonpos (div_pos hX hω) hQlow hσ₁.le).trans (le_of_eq ?_)
+        rw [Real.div_rpow hX.le hω.le, Real.rpow_neg hω.le, div_eq_mul_inv]
+      have h4 := ir_pointwise hσ₁ hθ0 hθ1 hm ht hx0
+      have hexp : Real.exp (Real.pi * |w.im|) ≤ Real.exp (Real.pi * T) :=
+        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hT Real.pi_pos.le)
+      have hX0 : 0 ≤ (x 0 * t ^ 2 + (1 - x 0) * m) ^ σ₁ := Real.rpow_nonneg hX.le _
+      calc ‖Q ^ w‖ ≤ ‖Q‖ ^ w.re * Real.exp (Real.pi * |w.im|) := h1
+        _ ≤ ((x 0 * t ^ 2 + (1 - x 0) * m) ^ σ₁ * ‖ω'‖ ^ (-σ₁) * (max 1 Cm) ^ (σ₂ - σ₁)) *
+            Real.exp (Real.pi * T) := by
+          refine mul_le_mul (h2.trans (mul_le_mul_of_nonneg_right h3 (by positivity))) hexp
+            (Real.exp_pos _).le (by positivity)
+        _ ≤ (G (x 0) * ‖ω'‖ ^ (-σ₁) * (max 1 Cm) ^ (σ₂ - σ₁)) * Real.exp (Real.pi * T) := by
+          gcongr
+        _ = Cst * G (x 0) := by simp only [Cst]; ring
+    rw [norm_mul, norm_feynWeight b hx.1]
+    have hG0 : 0 ≤ G (x 0) := by
+      have := hx0.2
+      simp only [G]; positivity
+    rw [← ENNReal.ofReal_prod_of_nonneg (fun i _ => (Real.rpow_pos_of_pos (hx.1 i) _).le),
+      ← ENNReal.ofReal_mul (Finset.prod_nonneg fun i _ => (Real.rpow_pos_of_pos (hx.1 i) _).le),
+      ← ENNReal.ofReal_mul hCst]
+    refine ENNReal.ofReal_le_ofReal ?_
+    have hP : 0 ≤ ∏ i, x i ^ (β i - 1) :=
+      Finset.prod_nonneg fun i _ => (Real.rpow_pos_of_pos (hx.1 i) _).le
+    calc (∏ i, x i ^ ((b i).re - 1)) * ‖Q ^ w‖ ≤ (∏ i, x i ^ (β i - 1)) * (Cst * G (x 0)) :=
+          mul_le_mul_of_nonneg_left hpow hP
+      _ = _ := by ring
+  have hmeas : Measurable fun x : Fin (n + 2) → ℝ =>
+      (∏ i, ENNReal.ofReal (x i ^ (β i - 1))) * ENNReal.ofReal (G (x 0)) :=
+    (measurable_prod_rpow _ β).mul (hGm.ennreal_ofReal.comp (measurable_pi_apply 0))
+  have hlint : ∫⁻ x, ENNReal.ofReal ‖feynWeight b x * feynMassC M x ^ w‖ ∂simplexMeasure (n + 1) ≤
+      ENNReal.ofReal (Cst * C.toReal * (K₁ + K₂ * t ^ (2 * θ * σ₁))) := by
+    refine (lintegral_mono_ae hpt).trans ?_
+    rw [lintegral_const_mul _ hmeas, hmarg _ hGm.ennreal_ofReal]
+    have hK' := hK t ht
+    calc ENNReal.ofReal Cst * (C * ∫⁻ t in Ioo (0 : ℝ) 1,
+          ENNReal.ofReal (t ^ (β 0 - 1) * (1 - t) ^ ((∑ i, β i) - β 0 - 1)) *
+            ENNReal.ofReal (G t))
+        ≤ ENNReal.ofReal Cst * (C * ENNReal.ofReal (K₁ + K₂ * t ^ (2 * θ * σ₁))) := by
+          gcongr
+      _ = _ := by
+          rw [← ENNReal.ofReal_toReal hC.ne, ← ENNReal.ofReal_mul (by positivity),
+            ← ENNReal.ofReal_mul (by positivity), ENNReal.toReal_ofReal (by positivity)]
+          ring_nf
+  have hJ : ‖feynMassIntegralC z M b‖ ≤ Cst * C.toReal * (K₁ + K₂ * t ^ (2 * θ * σ₁)) := by
+    rw [feynMassIntegralC]
+    refine (norm_integral_le_lintegral_norm _).trans ?_
+    exact ENNReal.toReal_le_of_le_ofReal (by positivity) hlint
+  refine hJ.trans ?_
+  have ht' : 0 ≤ t ^ (2 * θ * σ₁) := Real.rpow_nonneg ht.le _
+  have hm1 : K₁ ≤ max K₁ K₂ := le_max_left _ _
+  have hm2 : K₂ ≤ max K₁ K₂ := le_max_right _ _
+  have hA : 0 ≤ Cst * C.toReal := by positivity
+  calc Cst * C.toReal * (K₁ + K₂ * t ^ (2 * θ * σ₁))
+      ≤ Cst * C.toReal * (max K₁ K₂ + max K₁ K₂ * t ^ (2 * θ * σ₁)) := by gcongr
+    _ = _ := by ring
+
 end DISFact.DR
