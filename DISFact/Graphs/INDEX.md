@@ -57,9 +57,6 @@ N.E5 | DISFact.Chain.same_scheme | CDREps.lean:146 | Same scheme at `k_T = 0` (Q
 N.E5a | DISFact.Chain.same_scheme_of_moments | CDREpsMoments.lean:25 | `same_scheme` with the moments as hypotheses
 N.E5b | DISFact.Chain.hardMoments | CDREpsMoments.lean:44 | The Minkowski moments of the tadpole denominator in the hard-loop scheme
 N.E5c | DISFact.Chain.same_scheme_radialDimReg | CDREpsMoments.lean:53 | Same scheme, with the moments computed by `radialDimReg`
-GE.15j | DISFact.GE.ctOrder_eq_none_of_hasCt | CounterTermValues.lean:20 | Without counterterm vertices every vertex has `ctOrder = none`
-GE.15k | DISFact.GE.ctCoeff_mul_couplingFactor_of_hasCt | CounterTermValues.lean:29 | Without counterterm vertices the counterterm coefficient [GE.E14r] is `1` and...
-GE.15l | DISFact.GE.ctCoeff_single | CounterTermValues.lean:44 | A single counterterm vertex
 G.17 | DISFact.CutGraph | CutGraph.lean:31 | Cut graph
 G.18 | DISFact.CutGraph.IsCut | CutGraph.lean:43 | A half-edge lies on a cut propagator
 G.19 | DISFact.CutGraph.cutSpeciesOK | CutGraph.lean:49 | Cut species
@@ -366,113 +363,110 @@ GE.E14l | DISFact.GE.cutSlope | GraphExpr.lean:2364 | Slope of the exact solve i
 GE.E14m | DISFact.GE.hardMap | GraphExpr.lean:2398 | B24 (a)
 GE.E14o | DISFact.GE.hardMap_of_none | GraphExpr.lean:2423 | Without `hardPlus`, [GE.E14m] is the exact solve [GE.E14c] with factor `1`
 GE.E14e | DISFact.GE.hasCt | GraphExpr.lean:2429 | The graph has a counterterm vertex
-GE.E14r | DISFact.GE.ctCoeff | GraphExpr.lean:2434 | Counterterm coefficient of a term at `ε`
-GE.E14s | DISFact.GE.ctOrderSum | GraphExpr.lean:2441 | Total counterterm order `Σ_v j_v` of the counterterm vertices
-GE.E15 | DISFact.GE.termEvalAt | GraphExpr.lean:2447 | The `d = 4` value at finite `i0 = η`
-GE.E20 | DISFact.GE.fmul | GraphExpr.lean:2467 | Product of flat lines
-GE.E20a | DISFact.GE.fone | GraphExpr.lean:2471 | The unit flat line
-GE.E20b | DISFact.GE.fsmul | GraphExpr.lean:2474 | Scalar multiple of a flat line
-GE.E20c | DISFact.GE.matLine | GraphExpr.lean:2480 | Flat line of a `4 × 4` matrix
-GE.E21 | DISFact.GE.HardSplit | GraphExpr.lean:2506 | Hard-loop split of the loop momenta for [GE.15]
-GE.E21b | DISFact.GE.momLine | GraphExpr.lean:2518 | Slashed line momentum as a flat line
-GE.E21c | DISFact.GE.sqD | GraphExpr.lean:2524 | Squared momentum of the line of `h` in `d` dimensions
-GE.E21d | DISFact.GE.ltCoeff_eq_sum | GraphExpr.lean:2529 | On a line without momentum substitution, the regulated coefficient is the `di...
-GE.E22 | DISFact.GE.quarkLineD | GraphExpr.lean:2541 | Quark line as a flat line (the `d`-dimensional [GE.E10a])
-GE.E23 | DISFact.GE.GEnd | GraphExpr.lean:2560 | End of a gluon numerator term
-GE.E23a | DISFact.GE.gluonTermsD | GraphExpr.lean:2573 | Gluon numerator over denominator of the line of the representative half-edge...
-GE.E23b | DISFact.GE.photonSplit | GraphExpr.lean:2600 | Projector split of the `d`-dimensional photon weight [GE.E7]
-GE.E24 | DISFact.GE.openChain | GraphExpr.lean:2621 | The open quark chain of a DIS term
-GE.E24a | DISFact.GE.gluonReps | GraphExpr.lean:2643 | Gluon lines of a term
-GE.E24b | DISFact.GE.PhotonMode | GraphExpr.lean:2648 | Photon mode of the projector split [GE.E23b]
-GE.E24c | DISFact.GE.vertexLineD | GraphExpr.lean:2658 | Flat line at a vertex of the chain, for a choice of gluon numerator terms `ch...
-GE.E24i | DISFact.GE.ctVertexLineD | GraphExpr.lean:2701 | Counterterm vertex as a flat line , at the vertex where the quark of the line...
-GE.E24f | DISFact.GE.chainElemsD | GraphExpr.lean:2717 | Factors of a piece of fermion chain along the flow `h₀, …, h_k`, rows at the end
-GE.E24d | DISFact.GE.chainLineD | GraphExpr.lean:2730 | The flat line of the chain for a photon mode and a choice of gluon terms
-GE.E24g | DISFact.GE.flatMatD | GraphExpr.lean:2740 | Reduction of a flat line to a `4 × 4` matrix in `d` dimensions (the last step...
-GE.E24h | DISFact.GE.flatMatD_vec | GraphExpr.lean:2753 | A single slashed vector passes the pipeline unchanged
-GE.E24e | DISFact.GE.chainMatD | GraphExpr.lean:2769 | Dirac matrix of the chain in `d` dimensions
-GE.E32 | DISFact.GE.pdfChain | GraphExpr.lean:2791 | The quark chain of a PDF term
-GE.E32a | DISFact.GE.ndotLine | GraphExpr.lean:2829 | A slashed vector contracted with `n`
-GE.E32b | DISFact.GE.eikVertexD | GraphExpr.lean:2839 | Eikonal vertex in `d` dimensions, for a choice `ch` of gluon terms [GE.E23a]
-GE.E32c | DISFact.GE.pdfJunction | GraphExpr.lean:2855 | The operator vertex in the chain
-GE.E32d | DISFact.GE.eikLinesD | GraphExpr.lean:2862 | Eikonal propagators of a PDF term (Q7, [N.W2])
-GE.E32e | DISFact.GE.pdfLineD | GraphExpr.lean:2872 | The flat line of a PDF chain for a choice `ch` of gluon terms
-GE.E32f | DISFact.GE.pdfMatD | GraphExpr.lean:2882 | Dirac matrix of a PDF chain in `d` dimensions
-GE.E25 | DISFact.GE.colorFactorD | GraphExpr.lean:2891 | Colour factor of an index assignment (colour part only)
-GE.E25a | DISFact.GE.tgtSpinOnly | GraphExpr.lean:2936 | Index assignments that carry spin labels only on the target's half-edges (the...
-GE.E25b | (instance) | GraphExpr.lean:2940 | 
-GE.E26a | DISFact.GE.pdfPreIntegrandD | GraphExpr.lean:2949 | The `d`-dimensional pre-integrand of a PDF term (quark or antiquark operator)
-GE.E26 | DISFact.GE.preIntegrandD | GraphExpr.lean:2969 | The `d`-dimensional pre-integrand of a DIS term at the hard-loop split `H` an...
-GE.15b | DISFact.GE.drLoop | GraphExpr.lean:2994 | Dim-reg integration of a one-loop reduced integrand (design note §7, layer 7)
-GE.15c | DISFact.GE.drLoop_apply | GraphExpr.lean:2998 | Unfolding of [GE.15b]
-GE.E27 | DISFact.GE.blobLoop | GraphExpr.lean:3006 | Blob loop
-GE.E27c | DISFact.GE.annihTarget | GraphExpr.lean:3013 | A loop-space direction on which no target leg depends
-GE.E27d | DISFact.GE.hardDirs | GraphExpr.lean:3022 | Candidate regulated directions
-GE.E27e | DISFact.GE.HardShape | GraphExpr.lean:3033 | Shape of the dim-reg integration of a term
-GE.E27f | DISFact.GE.targetRows | GraphExpr.lean:3040 | Target-row matrix
-GE.E27g | DISFact.GE.hardShape | GraphExpr.lean:3051 | The shape of a routing [GE.E27e]
-GE.E27h | DISFact.GE.hardShape_of_hardDirs | GraphExpr.lean:3062 | A single candidate gives one hard direction, integrated along its first nonze...
-GE.E27b | DISFact.GE.onShellInsertion | GraphExpr.lean:3080 | On-shell insertion (LSZ, decision Q-G1)
-GE.8b | DISFact.GE.lineMomentum_minus | GraphExpr.lean:3092 | The minus component of a line momentum is linear in the loops' minus components
-GE.8c | DISFact.GE.lineMomentum_plus_perp | GraphExpr.lean:3100 | The plus and transverse components of a line momentum depend only on those of...
-GE.E28d | DISFact.GE.sum_dite_mem_nodup | GraphExpr.lean:3109 | Reindexing a sum over the entries of a duplicate-free list `S` of length `n`...
-GE.E28b | DISFact.GE.sqD_cut | GraphExpr.lean:3131 | Cut lines are on their `d`-dimensional mass shell
-GE.E14p | DISFact.GE.propMom_shift | GraphExpr.lean:3216 | The plus component of a propagator momentum is affine in the loops' plus comp...
-GE.E14p' | DISFact.GE.propMom_update_plus | GraphExpr.lean:3236 | [GE.E14p] for `Function.update` of loop `k`'s plus component from `0` to `x`
-GE.E14q | DISFact.GE.sqD_hardMap | GraphExpr.lean:3262 | B24 (a)
-GE.E28c | DISFact.GE.twoBody_sphere | GraphExpr.lean:3302 | The `d − 2`-dimensional two-body sphere (Agent H's check, `scripts/oracle/rea...
-GE.E31 | DISFact.GE.pinPlus | GraphExpr.lean:3316 | Pinned plus component of loop `k`
-GE.E31a | DISFact.GE.pinMeasure | GraphExpr.lean:3329 | Loop measure with pinned plus components
-GE.E31b | DISFact.GE.pinMeasure_of_none | GraphExpr.lean:3336 | With no pinned loop the measure is Lebesgue measure
-GE.E31c | DISFact.GE.pinPlus_dis | GraphExpr.lean:3349 | DIS terms pin nothing
-GE.E29 | DISFact.GE.termEvalDAt | GraphExpr.lean:3360 | The `d`-dimensional value at fixed light-front variables and `i0 = η`
-GE.E30 | DISFact.GE.uvRayInput | GraphExpr.lean:3371 | Input `F` of the ray subtraction [G.35s.d9] for the `uvSub` entry on loop `u`
-GE.E30a | DISFact.GE.uvBarInput | GraphExpr.lean:3384 | Input `Fbar` of the compensator [G.35s.d7] for the `uvSub` entry on loop `u`
-GE.14 | DISFact.GE.termEval | GraphExpr.lean:3423 | [TODO-def] (partial)
-GE.E29b | DISFact.GE.breakpoints | GraphExpr.lean:3434 | Light-front breakpoints of the hard loop `j` at the other loops' variables `ℓ`
-GE.E29c | DISFact.GE.withHard | GraphExpr.lean:3441 | Loop momenta from the other loops' variables and the hard loop's `(l⁺, l_T)`
-GE.E29e | DISFact.GE.hardIntegrand | GraphExpr.lean:3449 | The reduced hard-loop integrand (for Agent H's agreement lemma on #12)
-GE.E29f | DISFact.GE.hardPlusIntegrand | GraphExpr.lean:3456 | The hard loop's `l⁺` integrand
-GE.E29g | DISFact.GE.Term.withHardPlus | GraphExpr.lean:3463 | A term with on-shell hard kinematics (B24 (a))
-GE.E29h | DISFact.GE.onShellHardIntegrand | GraphExpr.lean:3471 | The on-shell hard-loop integrand (B24 (a); B27 (a), for the partonic-values a...
-GE.E29i | DISFact.GE.onShellHardPlusIntegrand | GraphExpr.lean:3478 | The on-shell hard loop's `l⁺` integrand (B24 (a), B27 (a))
-GE.E29j | DISFact.GE.onShellHardPlusIntegrand_eq | GraphExpr.lean:3484 | [GE.E29i] is [GE.E29h] integrated over `l_T`
-GE.E29d | DISFact.GE.hardValue | GraphExpr.lean:3514 | The hard loop's dim-reg integral at fixed blob variables `b` and `i0 = η`, fo...
-GE.15d | DISFact.GE.termEvalDBare | GraphExpr.lean:3527 | The value of [GE.15] without the PDF-counterterm branch (B30; the body of [GE...
-GE.18 | DISFact.GE.disKin | GraphExpr.lean:3543 | Kinematic data of a DIS graph value
-GE.19a | DISFact.GE.uvSubsOf | GraphExpr.lean:3554 | The one-loop UV-divergent subgraphs of a routed graph (G.35
-GE.19 | DISFact.GE.disExpr | GraphExpr.lean:3577 | The expression of a DIS cut graph (interface N3)
-GE.20 | DISFact.GE.pdfExpr | GraphExpr.lean:3585 | The expression of a PDF cut graph for parton `a` at momentum fraction `ξ`
-GE.27 | DISFact.GE.pdfTree | GraphExpr.lean:3601 | Tree-level PDF graph for parton `a` (moved into the library from `GraphExprEx...
-GE.E33 | DISFact.GE.hardAtt | GraphExpr.lean:3641 | Attachments of `A` on side `s` of the cut
-GE.E33a | DISFact.GE.isQuarkField | GraphExpr.lean:3647 | A quark or antiquark species
-GE.E33b | DISFact.GE.hardLine | GraphExpr.lean:3652 | A line of the hard part `H = Aᶜ`
-GE.E33c | DISFact.GE.hardChain | GraphExpr.lean:3670 | The hard chain of a PDF-counterterm term for the replaced vertex set `A`, wit...
-GE.E33d | DISFact.GE.hardCutLine | GraphExpr.lean:3695 | The hard cut line
-GE.E33e | DISFact.GE.inflowLoop | GraphExpr.lean:3701 | Inflow loop
-GE.E33f | DISFact.GE.hatLoops | GraphExpr.lean:3708 | Collinear loop momenta at momentum fraction `ξ`
-GE.E33g | DISFact.GE.hardXiSolve | GraphExpr.lean:3717 | The hard cut solved in `ξ` (B30 Q3
-GE.E33h | DISFact.GE.hardLineD | GraphExpr.lean:3728 | The flat line of the hard chain `hs = [h₁, …, h_k]` [GE.E33c]
-GE.E33i | DISFact.GE.vertexColorMat | GraphExpr.lean:3739 | Colour matrix of a chain vertex
-GE.E33j | DISFact.GE.hardColor | GraphExpr.lean:3750 | Colour factor of the hard chain
-GE.E33k | DISFact.GE.hardPreD | GraphExpr.lean:3759 | The hard pre-integrand at loop momenta `L` and `i0 = η` in `d` dimensions
-GE.E33l | DISFact.GE.MomSub.plusPart | GraphExpr.lean:3773 | Plus part of a momentum substitution
-GE.E33m | DISFact.GE.hardTerm | GraphExpr.lean:3781 | The hard data of a term for the replaced vertex set `A`
-GE.E33n | DISFact.GE.treePdfD | GraphExpr.lean:3800 | The order-0 PDF `f⁰_b(ξ)` at `ε` (B30 Q2; full order-0 PDF, project lead 2026...
-GE.E33o | DISFact.GE.pdfCtValueD | GraphExpr.lean:3815 | Value of a PDF-counterterm term (B30 option (a), decisions Q1–Q3 of the proje...
-GE.15 | DISFact.GE.termEvalD | GraphExpr.lean:3883 | [TODO-def] (partial)
-GE.16 | DISFact.GE.eval | GraphExpr.lean:3890 | Four-dimensional evaluation of a graph expression
-GE.17 | DISFact.GE.evalD | GraphExpr.lean:3895 | Dim-reg evaluation of a graph expression with the functional `D`
-GE.17a | DISFact.GE.eval_single | GraphExpr.lean:3899 | `eval` of a single term
-GE.17b | DISFact.GE.evalD_single | GraphExpr.lean:3904 | `evalD` of a single term
-GE.15e | DISFact.GE.termEvalD_of_pdfCt_none | GraphExpr.lean:3912 | On a term without a PDF-counterterm replacement, [GE.15] is [GE.15d]
-GE.15f | DISFact.GE.termEvalD_congr_hardTerm | GraphExpr.lean:3921 | The PDF-counterterm branch reads only the hard data (B30, for the region-term...
-GE.15g | DISFact.GE.hardTerm_eq | GraphExpr.lean:3945 | Equal hard data [GE.E33m]
-GE.15h | DISFact.GE.termEvalD_eq_of_hard | GraphExpr.lean:3973 | The T_H invariance of a PDF-counterterm term, in the form [P4.d1.2] needs (B30)
-GE.15i | DISFact.GE.MomSub.plusPart_eq_id | GraphExpr.lean:3986 | The plus part of a diagonal substitution whose diagonal entries have plus com...
-GE.E33q | DISFact.GE.MomSub.plusPart_apply | GraphExpr.lean:3996 | The plus part of a substitution acts as the substitution on collinear loop mo...
-GE.E33s | DISFact.GE.hatLoops_collinear | GraphExpr.lean:4003 | The loop momenta [GE.E33f] are collinear
-GE.E33p | DISFact.GE.lineMomentum_hatLoops | GraphExpr.lean:4012 | The parton enters `H` at `k̂ = (ξP⁺, 0, 0_T)`
+GE.E15 | DISFact.GE.termEvalAt | GraphExpr.lean:2435 | The `d = 4` value at finite `i0 = η`
+GE.E20 | DISFact.GE.fmul | GraphExpr.lean:2455 | Product of flat lines
+GE.E20a | DISFact.GE.fone | GraphExpr.lean:2459 | The unit flat line
+GE.E20b | DISFact.GE.fsmul | GraphExpr.lean:2462 | Scalar multiple of a flat line
+GE.E20c | DISFact.GE.matLine | GraphExpr.lean:2468 | Flat line of a `4 × 4` matrix
+GE.E21 | DISFact.GE.HardSplit | GraphExpr.lean:2494 | Hard-loop split of the loop momenta for [GE.15]
+GE.E21b | DISFact.GE.momLine | GraphExpr.lean:2506 | Slashed line momentum as a flat line
+GE.E21c | DISFact.GE.sqD | GraphExpr.lean:2512 | Squared momentum of the line of `h` in `d` dimensions
+GE.E21d | DISFact.GE.ltCoeff_eq_sum | GraphExpr.lean:2517 | On a line without momentum substitution, the regulated coefficient is the `di...
+GE.E22 | DISFact.GE.quarkLineD | GraphExpr.lean:2529 | Quark line as a flat line (the `d`-dimensional [GE.E10a])
+GE.E23 | DISFact.GE.GEnd | GraphExpr.lean:2548 | End of a gluon numerator term
+GE.E23a | DISFact.GE.gluonTermsD | GraphExpr.lean:2561 | Gluon numerator over denominator of the line of the representative half-edge...
+GE.E23b | DISFact.GE.photonSplit | GraphExpr.lean:2588 | Projector split of the `d`-dimensional photon weight [GE.E7]
+GE.E24 | DISFact.GE.openChain | GraphExpr.lean:2609 | The open quark chain of a DIS term
+GE.E24a | DISFact.GE.gluonReps | GraphExpr.lean:2631 | Gluon lines of a term
+GE.E24b | DISFact.GE.PhotonMode | GraphExpr.lean:2636 | Photon mode of the projector split [GE.E23b]
+GE.E24c | DISFact.GE.vertexLineD | GraphExpr.lean:2646 | Flat line at a vertex of the chain, for a choice of gluon numerator terms `ch...
+GE.E24f | DISFact.GE.chainElemsD | GraphExpr.lean:2681 | Factors of a piece of fermion chain along the flow `h₀, …, h_k`, rows at the end
+GE.E24d | DISFact.GE.chainLineD | GraphExpr.lean:2693 | The flat line of the chain for a photon mode and a choice of gluon terms
+GE.E24g | DISFact.GE.flatMatD | GraphExpr.lean:2703 | Reduction of a flat line to a `4 × 4` matrix in `d` dimensions (the last step...
+GE.E24h | DISFact.GE.flatMatD_vec | GraphExpr.lean:2716 | A single slashed vector passes the pipeline unchanged
+GE.E24e | DISFact.GE.chainMatD | GraphExpr.lean:2732 | Dirac matrix of the chain in `d` dimensions
+GE.E32 | DISFact.GE.pdfChain | GraphExpr.lean:2754 | The quark chain of a PDF term
+GE.E32a | DISFact.GE.ndotLine | GraphExpr.lean:2792 | A slashed vector contracted with `n`
+GE.E32b | DISFact.GE.eikVertexD | GraphExpr.lean:2802 | Eikonal vertex in `d` dimensions, for a choice `ch` of gluon terms [GE.E23a]
+GE.E32c | DISFact.GE.pdfJunction | GraphExpr.lean:2818 | The operator vertex in the chain
+GE.E32d | DISFact.GE.eikLinesD | GraphExpr.lean:2825 | Eikonal propagators of a PDF term (Q7, [N.W2])
+GE.E32e | DISFact.GE.pdfLineD | GraphExpr.lean:2835 | The flat line of a PDF chain for a choice `ch` of gluon terms
+GE.E32f | DISFact.GE.pdfMatD | GraphExpr.lean:2845 | Dirac matrix of a PDF chain in `d` dimensions
+GE.E25 | DISFact.GE.colorFactorD | GraphExpr.lean:2854 | Colour factor of an index assignment (colour part only)
+GE.E25a | DISFact.GE.tgtSpinOnly | GraphExpr.lean:2899 | Index assignments that carry spin labels only on the target's half-edges (the...
+GE.E25b | (instance) | GraphExpr.lean:2903 | 
+GE.E26a | DISFact.GE.pdfPreIntegrandD | GraphExpr.lean:2912 | The `d`-dimensional pre-integrand of a PDF term (quark or antiquark operator)
+GE.E26 | DISFact.GE.preIntegrandD | GraphExpr.lean:2932 | The `d`-dimensional pre-integrand of a DIS term at the hard-loop split `H` an...
+GE.15b | DISFact.GE.drLoop | GraphExpr.lean:2957 | Dim-reg integration of a one-loop reduced integrand (design note §7, layer 7)
+GE.15c | DISFact.GE.drLoop_apply | GraphExpr.lean:2961 | Unfolding of [GE.15b]
+GE.E27 | DISFact.GE.blobLoop | GraphExpr.lean:2969 | Blob loop
+GE.E27c | DISFact.GE.annihTarget | GraphExpr.lean:2976 | A loop-space direction on which no target leg depends
+GE.E27d | DISFact.GE.hardDirs | GraphExpr.lean:2985 | Candidate regulated directions
+GE.E27e | DISFact.GE.HardShape | GraphExpr.lean:2996 | Shape of the dim-reg integration of a term
+GE.E27f | DISFact.GE.targetRows | GraphExpr.lean:3003 | Target-row matrix
+GE.E27g | DISFact.GE.hardShape | GraphExpr.lean:3014 | The shape of a routing [GE.E27e]
+GE.E27h | DISFact.GE.hardShape_of_hardDirs | GraphExpr.lean:3025 | A single candidate gives one hard direction, integrated along its first nonze...
+GE.E27b | DISFact.GE.onShellInsertion | GraphExpr.lean:3043 | On-shell insertion (LSZ, decision Q-G1)
+GE.8b | DISFact.GE.lineMomentum_minus | GraphExpr.lean:3055 | The minus component of a line momentum is linear in the loops' minus components
+GE.8c | DISFact.GE.lineMomentum_plus_perp | GraphExpr.lean:3063 | The plus and transverse components of a line momentum depend only on those of...
+GE.E28d | DISFact.GE.sum_dite_mem_nodup | GraphExpr.lean:3072 | Reindexing a sum over the entries of a duplicate-free list `S` of length `n`...
+GE.E28b | DISFact.GE.sqD_cut | GraphExpr.lean:3094 | Cut lines are on their `d`-dimensional mass shell
+GE.E14p | DISFact.GE.propMom_shift | GraphExpr.lean:3179 | The plus component of a propagator momentum is affine in the loops' plus comp...
+GE.E14p' | DISFact.GE.propMom_update_plus | GraphExpr.lean:3199 | [GE.E14p] for `Function.update` of loop `k`'s plus component from `0` to `x`
+GE.E14q | DISFact.GE.sqD_hardMap | GraphExpr.lean:3225 | B24 (a)
+GE.E28c | DISFact.GE.twoBody_sphere | GraphExpr.lean:3265 | The `d − 2`-dimensional two-body sphere (Agent H's check, `scripts/oracle/rea...
+GE.E31 | DISFact.GE.pinPlus | GraphExpr.lean:3279 | Pinned plus component of loop `k`
+GE.E31a | DISFact.GE.pinMeasure | GraphExpr.lean:3292 | Loop measure with pinned plus components
+GE.E31b | DISFact.GE.pinMeasure_of_none | GraphExpr.lean:3299 | With no pinned loop the measure is Lebesgue measure
+GE.E31c | DISFact.GE.pinPlus_dis | GraphExpr.lean:3312 | DIS terms pin nothing
+GE.E29 | DISFact.GE.termEvalDAt | GraphExpr.lean:3323 | The `d`-dimensional value at fixed light-front variables and `i0 = η`
+GE.E30 | DISFact.GE.uvRayInput | GraphExpr.lean:3334 | Input `F` of the ray subtraction [G.35s.d9] for the `uvSub` entry on loop `u`
+GE.E30a | DISFact.GE.uvBarInput | GraphExpr.lean:3347 | Input `Fbar` of the compensator [G.35s.d7] for the `uvSub` entry on loop `u`
+GE.14 | DISFact.GE.termEval | GraphExpr.lean:3386 | [TODO-def] (partial)
+GE.E29b | DISFact.GE.breakpoints | GraphExpr.lean:3397 | Light-front breakpoints of the hard loop `j` at the other loops' variables `ℓ`
+GE.E29c | DISFact.GE.withHard | GraphExpr.lean:3404 | Loop momenta from the other loops' variables and the hard loop's `(l⁺, l_T)`
+GE.E29e | DISFact.GE.hardIntegrand | GraphExpr.lean:3412 | The reduced hard-loop integrand (for Agent H's agreement lemma on #12)
+GE.E29f | DISFact.GE.hardPlusIntegrand | GraphExpr.lean:3419 | The hard loop's `l⁺` integrand
+GE.E29g | DISFact.GE.Term.withHardPlus | GraphExpr.lean:3426 | A term with on-shell hard kinematics (B24 (a))
+GE.E29h | DISFact.GE.onShellHardIntegrand | GraphExpr.lean:3434 | The on-shell hard-loop integrand (B24 (a); B27 (a), for the partonic-values a...
+GE.E29i | DISFact.GE.onShellHardPlusIntegrand | GraphExpr.lean:3441 | The on-shell hard loop's `l⁺` integrand (B24 (a), B27 (a))
+GE.E29j | DISFact.GE.onShellHardPlusIntegrand_eq | GraphExpr.lean:3447 | [GE.E29i] is [GE.E29h] integrated over `l_T`
+GE.E29d | DISFact.GE.hardValue | GraphExpr.lean:3477 | The hard loop's dim-reg integral at fixed blob variables `b` and `i0 = η`, fo...
+GE.15d | DISFact.GE.termEvalDBare | GraphExpr.lean:3488 | The value of [GE.15] without the PDF-counterterm branch (B30; the body of [GE...
+GE.18 | DISFact.GE.disKin | GraphExpr.lean:3504 | Kinematic data of a DIS graph value
+GE.19a | DISFact.GE.uvSubsOf | GraphExpr.lean:3515 | The one-loop UV-divergent subgraphs of a routed graph (G.35
+GE.19 | DISFact.GE.disExpr | GraphExpr.lean:3538 | The expression of a DIS cut graph (interface N3)
+GE.20 | DISFact.GE.pdfExpr | GraphExpr.lean:3546 | The expression of a PDF cut graph for parton `a` at momentum fraction `ξ`
+GE.27 | DISFact.GE.pdfTree | GraphExpr.lean:3562 | Tree-level PDF graph for parton `a` (moved into the library from `GraphExprEx...
+GE.E33 | DISFact.GE.hardAtt | GraphExpr.lean:3602 | Attachments of `A` on side `s` of the cut
+GE.E33a | DISFact.GE.isQuarkField | GraphExpr.lean:3608 | A quark or antiquark species
+GE.E33b | DISFact.GE.hardLine | GraphExpr.lean:3613 | A line of the hard part `H = Aᶜ`
+GE.E33c | DISFact.GE.hardChain | GraphExpr.lean:3631 | The hard chain of a PDF-counterterm term for the replaced vertex set `A`, wit...
+GE.E33d | DISFact.GE.hardCutLine | GraphExpr.lean:3656 | The hard cut line
+GE.E33e | DISFact.GE.inflowLoop | GraphExpr.lean:3662 | Inflow loop
+GE.E33f | DISFact.GE.hatLoops | GraphExpr.lean:3669 | Collinear loop momenta at momentum fraction `ξ`
+GE.E33g | DISFact.GE.hardXiSolve | GraphExpr.lean:3678 | The hard cut solved in `ξ` (B30 Q3
+GE.E33h | DISFact.GE.hardLineD | GraphExpr.lean:3689 | The flat line of the hard chain `hs = [h₁, …, h_k]` [GE.E33c]
+GE.E33i | DISFact.GE.vertexColorMat | GraphExpr.lean:3700 | Colour matrix of a chain vertex
+GE.E33j | DISFact.GE.hardColor | GraphExpr.lean:3711 | Colour factor of the hard chain
+GE.E33k | DISFact.GE.hardPreD | GraphExpr.lean:3720 | The hard pre-integrand at loop momenta `L` and `i0 = η` in `d` dimensions
+GE.E33l | DISFact.GE.MomSub.plusPart | GraphExpr.lean:3734 | Plus part of a momentum substitution
+GE.E33m | DISFact.GE.hardTerm | GraphExpr.lean:3742 | The hard data of a term for the replaced vertex set `A`
+GE.E33n | DISFact.GE.treePdfD | GraphExpr.lean:3761 | The order-0 PDF `f⁰_b(ξ)` at `ε` (B30 Q2; full order-0 PDF, project lead 2026...
+GE.E33o | DISFact.GE.pdfCtValueD | GraphExpr.lean:3776 | Value of a PDF-counterterm term (B30 option (a), decisions Q1–Q3 of the proje...
+GE.15 | DISFact.GE.termEvalD | GraphExpr.lean:3838 | [TODO-def] (partial)
+GE.16 | DISFact.GE.eval | GraphExpr.lean:3845 | Four-dimensional evaluation of a graph expression
+GE.17 | DISFact.GE.evalD | GraphExpr.lean:3850 | Dim-reg evaluation of a graph expression with the functional `D`
+GE.17a | DISFact.GE.eval_single | GraphExpr.lean:3854 | `eval` of a single term
+GE.17b | DISFact.GE.evalD_single | GraphExpr.lean:3859 | `evalD` of a single term
+GE.15e | DISFact.GE.termEvalD_of_pdfCt_none | GraphExpr.lean:3867 | On a term without a PDF-counterterm replacement, [GE.15] is [GE.15d]
+GE.15f | DISFact.GE.termEvalD_congr_hardTerm | GraphExpr.lean:3876 | The PDF-counterterm branch reads only the hard data (B30, for the region-term...
+GE.15g | DISFact.GE.hardTerm_eq | GraphExpr.lean:3900 | Equal hard data [GE.E33m]
+GE.15h | DISFact.GE.termEvalD_eq_of_hard | GraphExpr.lean:3928 | The T_H invariance of a PDF-counterterm term, in the form [P4.d1.2] needs (B30)
+GE.15i | DISFact.GE.MomSub.plusPart_eq_id | GraphExpr.lean:3941 | The plus part of a diagonal substitution whose diagonal entries have plus com...
+GE.E33q | DISFact.GE.MomSub.plusPart_apply | GraphExpr.lean:3951 | The plus part of a substitution acts as the substitution on collinear loop mo...
+GE.E33s | DISFact.GE.hatLoops_collinear | GraphExpr.lean:3958 | The loop momenta [GE.E33f] are collinear
+GE.E33p | DISFact.GE.lineMomentum_hatLoops | GraphExpr.lean:3967 | The parton enters `H` at `k̂ = (ξP⁺, 0, 0_T)`
 GE.21 | DISFact.GE.canonicalRouting_handbag_isSome | GraphExprExamples.lean:19 | The handbag has a canonical momentum routing
 GE.22 | DISFact.GE.canonicalRouting_realEmission_isSome | GraphExprExamples.lean:23 | The one-loop real-emission graph has a canonical momentum routing
 GE.23 | DISFact.GE.canonicalRouting_realEmission_qAvoids | GraphExprExamples.lean:29 | In the canonical routing of the real-emission graph, `q` avoids the collinear...
@@ -637,6 +631,13 @@ N.F2b | DISFact.Chain.Clifford.dualMat_eq | OfMatrix.lean:102 | The dual matrice
 N.F2c | DISFact.Chain.Clifford.expand | OfMatrix.lean:110 | Completeness of the Clifford basis
 N.F3 | DISFact.Chain.Clifford.ofMatrix | OfMatrix.lean:118 | The Dirac word of a 4 × 4 matrix , `Σ_I ¼ tr(Γ̃_I M) Γ_I`
 N.F4 | DISFact.Chain.Clifford.eval_ofMatrix | OfMatrix.lean:122 | `ofMatrix` is exact in every dimension
+GE.CZ0 | DISFact.GE.OneGluonBlob | OpenTasks.lean:27 | A vertex set joined to the rest of the graph by exactly one gluon line
+GE.CZ1 | DISFact.GE.colorFactorD_sum_eq_zero_of_oneGluonBlob | OpenTasks.lean:40 | [TODO-def] A blob joined by one gluon has vanishing colour factor (covers the...
+GE.CZ2 | DISFact.GE.colorFactorD_sum_eq_zero_of_ghostTadpole | OpenTasks.lean:51 | [TODO-def] A ghost tadpole has vanishing colour factor (`f^{abb} = 0`)
+GE.CZ3 | DISFact.GE.preIntegrandD_eq_zero_of_oneGluonBlob | OpenTasks.lean:64 | [TODO-def] The pre-integrand of a DIS term vanishes for a one-gluon blob
+GE.CZ4 | DISFact.GE.preIntegrandD_eq_zero_of_ghostTadpole | OpenTasks.lean:75 | [TODO-def] The pre-integrand of a DIS term vanishes for a ghost tadpole
+GE.CZ5 | DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob | OpenTasks.lean:87 | [TODO-def] A DIS graph with a one-gluon blob has expression value `0` (tree h...
+GE.CZ6 | DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole | OpenTasks.lean:98 | [TODO-def] A DIS graph with a ghost tadpole has expression value `0` (tree ha...
 G.37.R0 | DISFact.PartonicR.realNum | PartonicReal.lean:25 | The numerator `N(y, z)` of the `−g`-projected `γ*q → qg` matrix element
 G.37.R1 | DISFact.PartonicR.realYIntegrand | PartonicReal.lean:30 | The `y`-integrand of real emission at fixed `z`, `−g` projection
 G.37.R2 | DISFact.PartonicR.endpointDR_realYIntegrand | PartonicReal.lean:37 | The `y` integral of real emission
@@ -734,60 +735,60 @@ H.P2 | DISFact.FR.expectedZ1qq | Splitting.lean:24 | Expected MS-bar `Z⁽¹⁾_
 H.C1 | DISFact.FR.pair | Splitting.lean:32 | Pairing of a coefficient function with a test function `φ` on `[0, 1]` (the d...
 H.C2 | DISFact.FR.pair_ofIntegrable | Splitting.lean:40 | A function as a plus distribution plus its integral times `δ(1 − z)`
 H.C3 | DISFact.FR.integral_one_sub_cpow | Splitting.lean:52 | The soft factor `∫₀¹ (1 − z)^{−1−ε} dz = −1/ε` for `Re ε < 0`
-GE.E33t | DISFact.TargetSubgraph.treeAntiquarkDensity | TreePdfCollins.lean:42 | Integrand of the tree-level antiquark density of flavor `f` at leg momentum `k`
-GE.E33u | DISFact.collinsTreePdf | TreePdfCollins.lean:54 | Collins's lowest-order PDF in correlator form
-GE.E33y | DISFact.CutGraph.relabel | TreePdfCollins.lean:65 | Relabelling of a cut graph by a permutation `σV` of the vertices and `σH` of...
-GE.E33z | DISFact.GE.pdfTreeLabellings | TreePdfCollins.lean:86 | The labellings of the tree PDF graph `pdfTree b` [GE.27]
-GE.E33w.h1 | DISFact.GE.up_pdfTree | TreePdfCollins.lean:95 | Spanning tree of the tree graph [GE.7c]
-GE.E33w.h2 | DISFact.GE.chords_pdfTree | TreePdfCollins.lean:101 | The chord of the tree graph [GE.7e] is the cut Wilson line `3`–`5`
-GE.E33w.h3 | DISFact.GE.loops_pdfTree | TreePdfCollins.lean:104 | The tree graph has one loop
-GE.E33w.h4 | DISFact.GE.qSource_pdfTree | TreePdfCollins.lean:106 | The tree graph has no photon vertex
-GE.E33w.h5 | DISFact.GE.qCoeff_pdfTree | TreePdfCollins.lean:110 | The candidate `q` coefficients [GE.7m] of the tree graph vanish, whatever is...
-GE.E33w.h6 | DISFact.GE.loopCoeff_pdfTree | TreePdfCollins.lean:116 | Loop coefficients of a routing of the tree graph with coordinate half-edge `3`
-GE.E33w.h7 | DISFact.GE.routing_pdfTree | TreePdfCollins.lean:133 | The routing [GE.7] of the tree graph (quark or antiquark) is the canonical one
-GE.E33w.h8 | DISFact.GE.hasCt_pdfTree | TreePdfCollins.lean:167 | The tree graph has no counterterm vertex
-GE.E33w.h9 | DISFact.GE.onShellInsertion_pdfTree | TreePdfCollins.lean:172 | No term of the tree graph is an on-shell insertion [GE.E14g]
-GE.E33w.h10 | DISFact.GE.gPower_pdfTree | TreePdfCollins.lean:176 | The tree graph carries no power of `g_s`
-GE.E33w.h11 | DISFact.GE.hardDirs_pdfTree | TreePdfCollins.lean:181 | The tree graph has no regulated-direction candidate [GE.E27d]
-GE.E33w.h12 | DISFact.GE.hardShape_pdfTree | TreePdfCollins.lean:196 | The tree graph has the tree shape [GE.E27g]
-GE.E33w.h13 | DISFact.GE.pdfGraphValue_pdfTree_reduce | TreePdfCollins.lean:217 | The value of the tree graph as a `.tree` integral (B31 resume steps (1)–(3))
-GE.E33w.h14 | DISFact.GE.pinPlus_pdfTree | TreePdfCollins.lean:241 | The loop of the tree graph is pinned at `ℓ⁺ = ξP⁺` [GE.E31] (eikonal cut coor...
-GE.E33w.h15 | DISFact.GE.uniqueLoops_pdfTree | TreePdfCollins.lean:249 | The single loop of the tree graph
-GE.E33w.h16 | DISFact.GE.cutReps_pdfTree | TreePdfCollins.lean:252 | The tree graph has no cut line [GE.E14f] besides the cut Wilson line
-GE.E33w.h17 | DISFact.GE.cutLoop_pdfTree | TreePdfCollins.lean:255 | No loop of the tree graph is a solve loop [GE.E8]
-GE.E33w.h18 | DISFact.GE.cutJac_pdfTree | TreePdfCollins.lean:259 | The cut Jacobian [GE.E14a] of the tree graph is `1`
-GE.E33w.h19 | DISFact.GE.uniqueFreeLoop_pdfTree | TreePdfCollins.lean:264 | The single free loop [GE.E14b] of a term of the tree graph
-GE.E33w.h19' | DISFact.GE.hardMap_pdfTree | TreePdfCollins.lean:269 | The momenta of the base term of the tree graph [GE.E14m]
-GE.E33w.h20 | DISFact.GE.lineMomentum_pdfTree | TreePdfCollins.lean:280 | Line momenta of the tree graph
-GE.E33ag | DISFact.GE.gamma_cvec_n_eq_gammaPlus | TreePdfCollins.lean:292 | The evaluator's `n̸` is [H3.d5]'s `γ⁺`
-GE.E33w.h21 | DISFact.GE.targetFactor_pdfTree_quark | TreePdfCollins.lean:299 | The target factor [GE.E11] of the quark tree graph
-GE.E33w.h22 | DISFact.GE.treeIdx | TreePdfCollins.lean:321 | Label of a half-edge from a spin and a fundamental colour (used to build the...
-GE.E33w.h23 | DISFact.GE.colorFactorD_pdfTree_quark | TreePdfCollins.lean:331 | The colour factor [GE.E25] of the quark tree graph
-GE.E33w.h24 | DISFact.GE.sum_pdfTree_quark | TreePdfCollins.lean:351 | The sum over index assignments [GE.E26a] of the quark tree graph is the densi...
-GE.E33w.h26 | DISFact.GE.preIntegrandD_pdfTree_quark | TreePdfCollins.lean:431 | The pre-integrand [GE.E26] of the quark tree graph
-GE.E33w.h25 | DISFact.GE.integral_fun_unique_pdfTree | TreePdfCollins.lean:456 | Integral over functions on a one-point type
-GE.E33w.h27 | DISFact.GE.termEvalDAt_pdfTree_quark | TreePdfCollins.lean:464 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the quar...
-GE.E33w.h28 | DISFact.GE.integral_pin_pdfTree | TreePdfCollins.lean:484 | Integral against the pinned measure [GE.E31a] on a one-point type
-GE.E33w | DISFact.GE.pdfGraphValue_pdfTree_quark | TreePdfCollins.lean:496 | The [G.36] value of the quark tree graph in correlator form
-GE.E33x.h1 | DISFact.GE.pdfChain_pdfTree_antiquark | TreePdfCollins.lean:517 | The PDF chain of the antiquark tree graph [GE.E32]
-GE.E33x.h2 | DISFact.GE.pdfMatD_pdfTree_antiquark | TreePdfCollins.lean:526 | The PDF chain matrix of the antiquark tree graph is the operator's `s γ⁺/2` [...
-GE.E33x.h3 | DISFact.GE.targetFactor_pdfTree_antiquark | TreePdfCollins.lean:537 | The target factor [GE.E11] of the antiquark tree graph
-GE.E33x.h4 | DISFact.GE.colorFactorD_pdfTree_antiquark | TreePdfCollins.lean:559 | The colour factor [GE.E25] of the antiquark tree graph
-GE.E33x.h5 | DISFact.GE.sum_pdfTree_antiquark | TreePdfCollins.lean:580 | The sum over index assignments [GE.E26a] of the antiquark tree graph, with th...
-GE.E33x.h6 | DISFact.GE.preIntegrandD_pdfTree_antiquark | TreePdfCollins.lean:665 | The pre-integrand [GE.E26] of the antiquark tree graph
-GE.E33x.h7 | DISFact.GE.termEvalDAt_pdfTree_antiquark | TreePdfCollins.lean:696 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the anti...
-GE.E33x.h8 | DISFact.GE.pdfGraphValue_pdfTree_antiquark_of | TreePdfCollins.lean:719 | The [G.36] value of the antiquark tree graph in correlator form , for the den...
-GE.E33x | DISFact.GE.pdfGraphValue_pdfTree_antiquark | TreePdfCollins.lean:745 | The [G.36] value of the antiquark tree graph in correlator form
-GE.E33aa.h1 | DISFact.GE.pdfTree_vertex_inj | TreePdfCollins.lean:754 | A vertex of the tree graph is determined by its kind and its side
-GE.E33aa.h2 | DISFact.GE.pdfTree_halfEdge_inj | TreePdfCollins.lean:761 | A half-edge of the tree graph is determined by its vertex and the vertex of i...
-GE.E33aa.h3 | DISFact.GE.relabel_pdfTree_injective | TreePdfCollins.lean:770 | The tree graph has no automorphism
-GE.E33aa | DISFact.GE.card_pdfTreeLabellings | TreePdfCollins.lean:794 | The tree graph has `3!·6!` distinct labellings (it has no automorphism
-GE.E33ac.h1 | DISFact.GE.nV_of_mem_pdfGraphs_zero | TreePdfCollins.lean:803 | An order-0 PDF graph has three vertices
-GE.E33ab | DISFact.GE.pdfTreeLabellings_value | TreePdfCollins.lean:840 | The labellings of the tree graph are order-0 PDF graphs with the tree graph's...
-GE.E33ac | DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings | TreePdfCollins.lean:852 | The other order-0 PDF graphs have value `0` (for a quark or an antiquark)
-GE.E33af | DISFact.GE.treePdfD_eq_pdfTree | TreePdfCollins.lean:861 | The order-0 PDF is `3!·6!` times the value of the tree graph (for a quark or...
-GE.E33ad | DISFact.GE.treePdfD_quark_eq_collins | TreePdfCollins.lean:879 | The order-0 quark PDF is Collins's definition (6.31) at lowest order (B30 Q2,...
-GE.E33ae | DISFact.GE.treePdfD_antiquark_eq_collins | TreePdfCollins.lean:887 | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order (B30...
+GE.E33t | DISFact.TargetSubgraph.treeAntiquarkDensity | TreePdfCollins.lean:41 | Integrand of the tree-level antiquark density of flavor `f` at leg momentum `k`
+GE.E33u | DISFact.collinsTreePdf | TreePdfCollins.lean:53 | Collins's lowest-order PDF in correlator form
+GE.E33y | DISFact.CutGraph.relabel | TreePdfCollins.lean:64 | Relabelling of a cut graph by a permutation `σV` of the vertices and `σH` of...
+GE.E33z | DISFact.GE.pdfTreeLabellings | TreePdfCollins.lean:85 | The labellings of the tree PDF graph `pdfTree b` [GE.27]
+GE.E33w.h1 | DISFact.GE.up_pdfTree | TreePdfCollins.lean:94 | Spanning tree of the tree graph [GE.7c]
+GE.E33w.h2 | DISFact.GE.chords_pdfTree | TreePdfCollins.lean:100 | The chord of the tree graph [GE.7e] is the cut Wilson line `3`–`5`
+GE.E33w.h3 | DISFact.GE.loops_pdfTree | TreePdfCollins.lean:103 | The tree graph has one loop
+GE.E33w.h4 | DISFact.GE.qSource_pdfTree | TreePdfCollins.lean:105 | The tree graph has no photon vertex
+GE.E33w.h5 | DISFact.GE.qCoeff_pdfTree | TreePdfCollins.lean:109 | The candidate `q` coefficients [GE.7m] of the tree graph vanish, whatever is...
+GE.E33w.h6 | DISFact.GE.loopCoeff_pdfTree | TreePdfCollins.lean:115 | Loop coefficients of a routing of the tree graph with coordinate half-edge `3`
+GE.E33w.h7 | DISFact.GE.routing_pdfTree | TreePdfCollins.lean:132 | The routing [GE.7] of the tree graph (quark or antiquark) is the canonical one
+GE.E33w.h8 | DISFact.GE.hasCt_pdfTree | TreePdfCollins.lean:166 | The tree graph has no counterterm vertex
+GE.E33w.h9 | DISFact.GE.onShellInsertion_pdfTree | TreePdfCollins.lean:171 | No term of the tree graph is an on-shell insertion [GE.E14g]
+GE.E33w.h10 | DISFact.GE.gPower_pdfTree | TreePdfCollins.lean:175 | The tree graph carries no power of `g_s`
+GE.E33w.h11 | DISFact.GE.hardDirs_pdfTree | TreePdfCollins.lean:180 | The tree graph has no regulated-direction candidate [GE.E27d]
+GE.E33w.h12 | DISFact.GE.hardShape_pdfTree | TreePdfCollins.lean:195 | The tree graph has the tree shape [GE.E27g]
+GE.E33w.h13 | DISFact.GE.pdfGraphValue_pdfTree_reduce | TreePdfCollins.lean:216 | The value of the tree graph as a `.tree` integral (B31 resume steps (1)–(3))
+GE.E33w.h14 | DISFact.GE.pinPlus_pdfTree | TreePdfCollins.lean:239 | The loop of the tree graph is pinned at `ℓ⁺ = ξP⁺` [GE.E31] (eikonal cut coor...
+GE.E33w.h15 | DISFact.GE.uniqueLoops_pdfTree | TreePdfCollins.lean:247 | The single loop of the tree graph
+GE.E33w.h16 | DISFact.GE.cutReps_pdfTree | TreePdfCollins.lean:250 | The tree graph has no cut line [GE.E14f] besides the cut Wilson line
+GE.E33w.h17 | DISFact.GE.cutLoop_pdfTree | TreePdfCollins.lean:253 | No loop of the tree graph is a solve loop [GE.E8]
+GE.E33w.h18 | DISFact.GE.cutJac_pdfTree | TreePdfCollins.lean:257 | The cut Jacobian [GE.E14a] of the tree graph is `1`
+GE.E33w.h19 | DISFact.GE.uniqueFreeLoop_pdfTree | TreePdfCollins.lean:262 | The single free loop [GE.E14b] of a term of the tree graph
+GE.E33w.h19' | DISFact.GE.hardMap_pdfTree | TreePdfCollins.lean:267 | The momenta of the base term of the tree graph [GE.E14m]
+GE.E33w.h20 | DISFact.GE.lineMomentum_pdfTree | TreePdfCollins.lean:278 | Line momenta of the tree graph
+GE.E33ag | DISFact.GE.gamma_cvec_n_eq_gammaPlus | TreePdfCollins.lean:290 | The evaluator's `n̸` is [H3.d5]'s `γ⁺`
+GE.E33w.h21 | DISFact.GE.targetFactor_pdfTree_quark | TreePdfCollins.lean:297 | The target factor [GE.E11] of the quark tree graph
+GE.E33w.h22 | DISFact.GE.treeIdx | TreePdfCollins.lean:319 | Label of a half-edge from a spin and a fundamental colour (used to build the...
+GE.E33w.h23 | DISFact.GE.colorFactorD_pdfTree_quark | TreePdfCollins.lean:329 | The colour factor [GE.E25] of the quark tree graph
+GE.E33w.h24 | DISFact.GE.sum_pdfTree_quark | TreePdfCollins.lean:349 | The sum over index assignments [GE.E26a] of the quark tree graph is the densi...
+GE.E33w.h26 | DISFact.GE.preIntegrandD_pdfTree_quark | TreePdfCollins.lean:429 | The pre-integrand [GE.E26] of the quark tree graph
+GE.E33w.h25 | DISFact.GE.integral_fun_unique_pdfTree | TreePdfCollins.lean:454 | Integral over functions on a one-point type
+GE.E33w.h27 | DISFact.GE.termEvalDAt_pdfTree_quark | TreePdfCollins.lean:462 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the quar...
+GE.E33w.h28 | DISFact.GE.integral_pin_pdfTree | TreePdfCollins.lean:482 | Integral against the pinned measure [GE.E31a] on a one-point type
+GE.E33w | DISFact.GE.pdfGraphValue_pdfTree_quark | TreePdfCollins.lean:494 | The [G.36] value of the quark tree graph in correlator form
+GE.E33x.h1 | DISFact.GE.pdfChain_pdfTree_antiquark | TreePdfCollins.lean:515 | The PDF chain of the antiquark tree graph [GE.E32]
+GE.E33x.h2 | DISFact.GE.pdfMatD_pdfTree_antiquark | TreePdfCollins.lean:524 | The PDF chain matrix of the antiquark tree graph is the operator's `s γ⁺/2` [...
+GE.E33x.h3 | DISFact.GE.targetFactor_pdfTree_antiquark | TreePdfCollins.lean:535 | The target factor [GE.E11] of the antiquark tree graph
+GE.E33x.h4 | DISFact.GE.colorFactorD_pdfTree_antiquark | TreePdfCollins.lean:557 | The colour factor [GE.E25] of the antiquark tree graph
+GE.E33x.h5 | DISFact.GE.sum_pdfTree_antiquark | TreePdfCollins.lean:578 | The sum over index assignments [GE.E26a] of the antiquark tree graph, with th...
+GE.E33x.h6 | DISFact.GE.preIntegrandD_pdfTree_antiquark | TreePdfCollins.lean:663 | The pre-integrand [GE.E26] of the antiquark tree graph
+GE.E33x.h7 | DISFact.GE.termEvalDAt_pdfTree_antiquark | TreePdfCollins.lean:694 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the anti...
+GE.E33x.h8 | DISFact.GE.pdfGraphValue_pdfTree_antiquark_of | TreePdfCollins.lean:717 | The [G.36] value of the antiquark tree graph in correlator form , for the den...
+GE.E33x | DISFact.GE.pdfGraphValue_pdfTree_antiquark | TreePdfCollins.lean:743 | The [G.36] value of the antiquark tree graph in correlator form
+GE.E33aa.h1 | DISFact.GE.pdfTree_vertex_inj | TreePdfCollins.lean:752 | A vertex of the tree graph is determined by its kind and its side
+GE.E33aa.h2 | DISFact.GE.pdfTree_halfEdge_inj | TreePdfCollins.lean:759 | A half-edge of the tree graph is determined by its vertex and the vertex of i...
+GE.E33aa.h3 | DISFact.GE.relabel_pdfTree_injective | TreePdfCollins.lean:768 | The tree graph has no automorphism
+GE.E33aa | DISFact.GE.card_pdfTreeLabellings | TreePdfCollins.lean:792 | The tree graph has `3!·6!` distinct labellings (it has no automorphism
+GE.E33ac.h1 | DISFact.GE.nV_of_mem_pdfGraphs_zero | TreePdfCollins.lean:801 | An order-0 PDF graph has three vertices
+GE.E33ab | DISFact.GE.pdfTreeLabellings_value | TreePdfCollins.lean:838 | The labellings of the tree graph are order-0 PDF graphs with the tree graph's...
+GE.E33ac | DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings | TreePdfCollins.lean:850 | The other order-0 PDF graphs have value `0` (for a quark or an antiquark)
+GE.E33af | DISFact.GE.treePdfD_eq_pdfTree | TreePdfCollins.lean:859 | The order-0 PDF is `3!·6!` times the value of the tree graph (for a quark or...
+GE.E33ad | DISFact.GE.treePdfD_quark_eq_collins | TreePdfCollins.lean:877 | The order-0 quark PDF is Collins's definition (6.31) at lowest order (B30 Q2,...
+GE.E33ae | DISFact.GE.treePdfD_antiquark_eq_collins | TreePdfCollins.lean:885 | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order (B30...
 N.U1 | DISFact.Chain.Atom | Uncross.lean:38 | Atom of a flat fermion line
 N.U1 | DISFact.Chain.FTerm | Uncross.lean:45 | A term of a flat line
 N.U1 | DISFact.Chain.Atom.vecOf | Uncross.lean:52 | The vector of an atom, for given label vectors `x` and loop momentum `l`
