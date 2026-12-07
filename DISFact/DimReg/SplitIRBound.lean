@@ -102,4 +102,79 @@ theorem lintegral_simplex_marginal (n : ℕ) (β : Fin (n + 2) → ℝ) (hβ : �
     simp only [Bt]
     ring
 
+/-- **[P0.G4.h52] Pointwise IR inequality.** For `σ < 0`, `θ ∈ [0, 1]`, `m, t > 0`, `x ∈ (0, 1)`:
+`(x t² + (1 − x) m)^σ ≤ (m/2)^σ + (t²/2)^{θσ} ((1 − x) m)^{(1−θ)σ}`. -/
+theorem ir_pointwise {σ θ m t x : ℝ} (hσ : σ < 0) (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) (hm : 0 < m)
+    (ht : 0 < t) (hx : x ∈ Ioo (0 : ℝ) 1) :
+    (x * t ^ 2 + (1 - x) * m) ^ σ ≤
+      (m / 2) ^ σ + (t ^ 2 / 2) ^ (θ * σ) * ((1 - x) * m) ^ ((1 - θ) * σ) := by
+  obtain ⟨hx0, hx1⟩ := hx
+  have hB : 0 < (1 - x) * m := mul_pos (by linarith) hm
+  have hA : 0 < t ^ 2 / 2 := by positivity
+  have hX : 0 < x * t ^ 2 + (1 - x) * m := by positivity
+  have hnn1 : 0 ≤ (m / 2) ^ σ := Real.rpow_nonneg (by positivity) _
+  have hnn2 : 0 ≤ (t ^ 2 / 2) ^ (θ * σ) * ((1 - x) * m) ^ ((1 - θ) * σ) :=
+    mul_nonneg (Real.rpow_nonneg hA.le _) (Real.rpow_nonneg hB.le _)
+  rcases lt_or_ge x (1 / 2) with h | h
+  · have : m / 2 ≤ x * t ^ 2 + (1 - x) * m := by nlinarith [sq_nonneg t]
+    have := Real.rpow_le_rpow_of_nonpos (by positivity) this hσ.le
+    linarith
+  · have hgm := Real.geom_mean_le_arith_mean2_weighted hθ0 (by linarith : 0 ≤ 1 - θ) hA.le hB.le
+      (by ring)
+    have hle : (t ^ 2 / 2) ^ θ * ((1 - x) * m) ^ (1 - θ) ≤ x * t ^ 2 + (1 - x) * m := by
+      refine hgm.trans ?_
+      nlinarith [sq_nonneg t]
+    have hpos : 0 < (t ^ 2 / 2) ^ θ * ((1 - x) * m) ^ (1 - θ) :=
+      mul_pos (Real.rpow_pos_of_pos hA _) (Real.rpow_pos_of_pos hB _)
+    have := Real.rpow_le_rpow_of_nonpos hpos hle hσ.le
+    rw [Real.mul_rpow (Real.rpow_nonneg hA.le _) (Real.rpow_nonneg hB.le _),
+      ← Real.rpow_mul hA.le, ← Real.rpow_mul hB.le] at this
+    linarith
+
+/-- **[P0.G4.h53] One-dimensional IR integral.** For `β, γ > 0`, `σ < 0`, `θ ∈ [0, 1]` with
+`γ + (1 − θ)σ > 0` and `m > 0`, there are `K₁, K₂ ≥ 0` with
+`∫₀¹ x^{β−1} (1−x)^{γ−1} [(m/2)^σ + (t²/2)^{θσ} ((1−x)m)^{(1−θ)σ}] dx ≤ K₁ + K₂ t^{2θσ}`
+for all `t > 0`. -/
+theorem ir_lintegral_bound {β γ σ θ m : ℝ} (hβ : 0 < β) (hγ : 0 < γ)
+    (hγ' : 0 < γ + (1 - θ) * σ) (hm : 0 < m) :
+    ∃ K₁ K₂ : ℝ, 0 ≤ K₁ ∧ 0 ≤ K₂ ∧ ∀ t : ℝ, 0 < t →
+      ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (x ^ (β - 1) * (1 - x) ^ (γ - 1)) *
+        ENNReal.ofReal ((m / 2) ^ σ + (t ^ 2 / 2) ^ (θ * σ) * ((1 - x) * m) ^ ((1 - θ) * σ)) ≤
+        ENNReal.ofReal (K₁ + K₂ * t ^ (2 * θ * σ)) := by
+  set I₁ := ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (x ^ (β - 1) * (1 - x) ^ (γ - 1))
+  set I₂ := ∫⁻ x in Ioo (0 : ℝ) 1,
+    ENNReal.ofReal (x ^ (β - 1) * (1 - x) ^ (γ + (1 - θ) * σ - 1))
+  have hI₁ : I₁ < ⊤ := beta_lintegral_lt_top hβ hγ
+  have hI₂ : I₂ < ⊤ := beta_lintegral_lt_top hβ hγ'
+  refine ⟨(m / 2) ^ σ * I₁.toReal, (1 / 2) ^ (θ * σ) * m ^ ((1 - θ) * σ) * I₂.toReal,
+    by positivity, by positivity, fun t ht => ?_⟩
+  have hpt : ∀ x ∈ Ioo (0 : ℝ) 1,
+      ENNReal.ofReal (x ^ (β - 1) * (1 - x) ^ (γ - 1)) *
+        ENNReal.ofReal ((m / 2) ^ σ + (t ^ 2 / 2) ^ (θ * σ) * ((1 - x) * m) ^ ((1 - θ) * σ)) =
+      ENNReal.ofReal ((m / 2) ^ σ) * ENNReal.ofReal (x ^ (β - 1) * (1 - x) ^ (γ - 1)) +
+        ENNReal.ofReal ((1 / 2) ^ (θ * σ) * m ^ ((1 - θ) * σ) * t ^ (2 * θ * σ)) *
+          ENNReal.ofReal (x ^ (β - 1) * (1 - x) ^ (γ + (1 - θ) * σ - 1)) := by
+    intro x ⟨hx0, hx1⟩
+    have h1x : 0 < 1 - x := by linarith
+    rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
+      ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    congr 1
+    rw [Real.mul_rpow h1x.le hm.le, Real.div_rpow (sq_nonneg t) (by norm_num : (0 : ℝ) ≤ 2),
+      show (t ^ 2) ^ (θ * σ) = t ^ (2 * θ * σ) by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul ht.le]; push_cast; ring_nf,
+      show (1 - x) ^ (γ + (1 - θ) * σ - 1) = (1 - x) ^ (γ - 1) * (1 - x) ^ ((1 - θ) * σ) by
+        rw [← Real.rpow_add h1x]; ring_nf,
+      Real.div_rpow (by norm_num : (0 : ℝ) ≤ 1) (by norm_num : (0 : ℝ) ≤ 2), Real.one_rpow]
+    ring
+  rw [setLIntegral_congr_fun measurableSet_Ioo hpt, lintegral_add_left (by fun_prop),
+    lintegral_const_mul _ (by fun_prop), lintegral_const_mul _ (by fun_prop),
+    ENNReal.ofReal_add (by positivity) (by positivity)]
+  gcongr
+  · rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_toReal hI₁.ne]
+  · rw [show (1 / 2) ^ (θ * σ) * m ^ ((1 - θ) * σ) * I₂.toReal * t ^ (2 * θ * σ) =
+        (1 / 2) ^ (θ * σ) * m ^ ((1 - θ) * σ) * t ^ (2 * θ * σ) * I₂.toReal by ring,
+      ENNReal.ofReal_mul (p := (1 / 2) ^ (θ * σ) * m ^ ((1 - θ) * σ) * t ^ (2 * θ * σ))
+        (q := I₂.toReal) (by positivity), ENNReal.ofReal_toReal hI₂.ne,
+      ENNReal.ofReal_mul (p := (1 / 2) ^ (θ * σ) * m ^ ((1 - θ) * σ)) (by positivity)]
+
 end DISFact.DR
