@@ -1,6 +1,6 @@
 """Exact d-dimensional Dirac traces (oracle for the Lean graph values; tests only).
 
-Conventions (NOTES/questions.md Q2): {gamma^mu, gamma^nu} = 2 g^{mu nu}, g^mu_mu = d,
+Conventions (NOTES/questions/Q2.md): {gamma^mu, gamma^nu} = 2 g^{mu nu}, g^mu_mu = d,
 tr 1 = 4 for all d, no gamma_5.
 
 A gamma string is a tuple of tokens: a vector name (str, e.g. 'k') stands for a slashed momentum,
