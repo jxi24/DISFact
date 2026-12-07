@@ -169,9 +169,9 @@ option (A)): in the real target the final-state singularity `K² = (k + q)² →
 target-leg integral, where virtual (`δ⁺(K²)`) and real (`(K²)^{−1−ε}`) cuts combine into a plus
 distribution. Pointwise-in-`x` factorization therefore needs a regular target (Collins §11.2.1:
 "only if the structure functions are already smooth does factorization apply point-by-point").
-The same regularity makes the plus-distribution convolution `conv` [R.8] well defined. Fitted PDFs
-are real-analytic on `0 < x < 1` by construction; a grid-level check of CT14, CT18 and NNPDF3.x
-found no jumps or kinks (`NOTES/blockers.md` B19).
+For `conv` [R.8], the proof route uses PDF Hölder estimates at `x` and kernel bounds at `z = 1`
+(B37). Fitted PDFs are real-analytic on `0 < x < 1` by construction. A grid-level check of CT14,
+CT18 and NNPDF3.x found no jumps or kinks (`NOTES/blockers.md` B19).
 
 **All-orders:** boost covariance (Q11), the small-`k⁺` option (b) and the Hölder option (A) are
 marked REVISIT for multi-leg blobs (#60). -/
