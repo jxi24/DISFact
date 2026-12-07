@@ -39,3 +39,10 @@ R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:444 | [TODO-de
 R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:493 | Split of the structure function at one loop
 P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:521 | [TODO-def] Assembly into `C ⊗ f`
 P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:541 | P5.1 for one instance, from [R.15], [P4] and [P3]
+RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The target-leg loop [RG.11.d12] depends on the routing only
+RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:34 | The on-shell hard map [RG.11.d13] is idempotent
+RG.11.d13c | DISFact.approxTerm_support_fields | RemainderPieces.lean:40 | Fields kept by the approximation (B21 (c2.iii))
+RG.11.d13d | DISFact.approxTerm_approxTerm_hardPlus | RemainderPieces.lean:64 | `T_H` keeps the on-shell hard map (B21 (c2.iii))
+RG.11.d13e | DISFact.onShellHard_of_mem_approxTerm | RemainderPieces.lean:77 | The approximation of an on-shell term (`hardPlus` already set by a first appr...
+G.35s.5a | DISFact.tendsto_uvBarInput_compensated | RemainderPieces.lean:94 | The compensator lemma for one term (B21 (c2.i), (c2.ii))
+P0.6g | DISFact.DR.tendsto_radialDR_radialIntegral | RemainderPieces.lean:108 | Dim-reg continuity for one integrand (B21 (c2.0), fixed integrand)
