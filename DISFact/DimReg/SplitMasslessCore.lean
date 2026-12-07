@@ -307,4 +307,123 @@ theorem exists_sep (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) (μ : Fin (n
     simp only [S, Finset.mem_filter] at hx
     exact norm_pos_iff.mpr (sub_ne_zero.mpr (hdist _ _ hx.2.1 hx.2.2.1 hx.2.2.2))
 
+/-- **[P0.G4.h99] The massless hard loop with distinct massless points is good.** -/
+theorem splitGood_hardLoop_distinct (hr : 1 ≤ r) (k : ℕ)
+    (p : Fin (n + 1) → EuclideanSpace ℝ (Fin r)) {μ : Fin (n + 1) → ℂ}
+    (hμ : ∀ i, μ i ∈ complexMassDomain) {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re)
+    (e : Fin K → EuclideanSpace ℝ (Fin r))
+    (hdist : ∀ i j, i ≠ j → μ i = 0 → μ j = 0 → p i ≠ p j) :
+    SplitGood r (hardLoopIntegrand ((2 * k : ℕ) : ℂ) p μ b e) := by
+  classical
+  set a : ℕ := 2 * k
+  set f := hardLoopIntegrand (a : ℂ) p μ b e
+  obtain ⟨ω, hωr, m, hm, hωμ⟩ := exists_rotation_cmd' hμ
+  obtain ⟨D, hD, hDle⟩ := exists_sep p μ hdist
+  set δ := min 1 (D / 4)
+  have hδ : 0 < δ := lt_min one_pos (by positivity)
+  have hδ1 : δ ≤ 1 := min_le_left _ _
+  have hδD : 4 * δ ≤ D := by have := min_le_right 1 (D / 4); linarith
+  set R₀ := 2 * ∑ j, (2 * ‖p j‖ + 1)
+  have hRj : ∀ j, 2 * ‖p j‖ + 1 ≤ R₀ / 2 := fun j => by
+    have := Finset.single_le_sum (f := fun j => 2 * ‖p j‖ + 1)
+      (fun j _ => by positivity) (Finset.mem_univ j)
+    simp only [R₀]; linarith
+  have hR₀ : 0 < R₀ := by have := hRj 0; linarith [norm_nonneg (p 0)]
+  -- one mass at a time
+  have hgood : ∀ {d : ℝ}, 0 < d → ∀ v j, (μ j = 0 → d ≤ ‖v + p j‖) →
+      massAt p μ v j ∈ lowerSlit ∧ min m (d ^ 2) ≤ (ω * massAt p μ v j).re := by
+    intro d hd v j hv
+    refine ⟨massAt_mem_lowerSlit_cmd p hμ fun h0 h => ?_, ?_⟩
+    · have := hv h0; rw [h, norm_zero] at this; linarith
+    · rw [re_mul_massAt hωr]
+      by_cases h0 : μ j = 0
+      · rw [h0, mul_zero, zero_re, add_zero]
+        exact (min_le_right _ _).trans (pow_le_pow_left₀ hd.le (hv h0) 2)
+      · have := (hωμ j).2 h0
+        nlinarith [min_le_left m (d ^ 2), sq_nonneg ‖v + p j‖]
+  -- the IR balls
+  set Z := Finset.univ.filter fun i : Fin (n + 1) => μ i = 0
+  have hpieces : ∀ i ∈ Z, ∃ σ : ℝ, ∃ G : ℂ → ℂ,
+      ContinuesPiece r f (Metric.ball (-p i) δ) (rightHalf σ) G := by
+    intro i hi
+    have hi0 : μ i = 0 := (Finset.mem_filter.mp hi).2
+    refine ir_ball_continues hr a p hi0 hδ hωr (lt_min hm (by positivity : 0 < (2 * δ) ^ 2))
+      (fun v hv j hj => hgood (by positivity) v j fun hj0 => ?_) hb e
+    have h1 := hDle j i hj hj0 hi0
+    have h2 : ‖p j - p i‖ ≤ ‖v + p j‖ + ‖v + p i‖ := by
+      rw [show p j - p i = (v + p j) - (v + p i) by abel]
+      exact norm_sub_le _ _
+    linarith
+  have hdisj : ∀ i ∈ Z, ∀ j ∈ Z, i ≠ j →
+      Disjoint (Metric.ball (-p i) δ) (Metric.ball (-p j) δ) := by
+    intro i hi j hj hij
+    refine Metric.ball_disjoint_ball ?_
+    rw [dist_eq_norm, show -p i - -p j = -(p i - p j) by abel, norm_neg]
+    have := hDle i j hij (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp hj).2
+    linarith
+  obtain ⟨σ₁, G₁, hIR₁⟩ := continuesPiece_biUnion Z (fun i => Metric.ball (-p i) δ)
+    (fun i => Metric.isOpen_ball.measurableSet) hpieces hdisj
+  -- the remainder of the IR ball
+  set U := ⋃ i ∈ Z, Metric.ball (-p i) δ
+  have hUmeas : MeasurableSet U :=
+    Finset.measurableSet_biUnion Z fun i _ => Metric.isOpen_ball.measurableSet
+  have hUsub : U ⊆ Metric.ball 0 R₀ := by
+    intro v hv
+    simp only [U, Set.mem_iUnion, Metric.mem_ball, dist_eq_norm, sub_neg_eq_add] at hv
+    obtain ⟨i, -, hv⟩ := hv
+    rw [Metric.mem_ball, dist_zero_right]
+    have h1 : ‖v‖ ≤ ‖v + p i‖ + ‖p i‖ := by
+      calc ‖v‖ = ‖(v + p i) - p i‖ := by rw [add_sub_cancel_right]
+        _ ≤ _ := norm_sub_le _ _
+    have := hRj i
+    linarith [norm_nonneg (p i)]
+  set Rest := Metric.ball (0 : EuclideanSpace ℝ (Fin r)) R₀ \ U
+  have hRestmeas : MeasurableSet Rest := Metric.isOpen_ball.measurableSet.diff hUmeas
+  have hRestfar : ∀ v ∈ Rest, ∀ j, μ j = 0 → δ ≤ ‖v + p j‖ := by
+    intro v hv j hj
+    have hnot : v ∉ Metric.ball (-p j) δ := fun h => hv.2 (Set.mem_biUnion
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩) h)
+    rw [Metric.mem_ball, dist_eq_norm, sub_neg_eq_add, not_lt] at hnot
+    exact hnot
+  obtain ⟨G₂, hRest⟩ := benign_piece hRestmeas
+    ((Set.sdiff_subset).trans Metric.ball_subset_closedBall) (a : ℂ) p μ hωr
+    (lt_min hm (by positivity : 0 < δ ^ 2))
+    (fun v hv j => (hgood hδ v j (hRestfar v hv j)).2)
+    (fun v hv j => (hgood hδ v j (hRestfar v hv j)).1) hb e (rightHalf σ₁)
+  have hIR : IRContinues r f R₀ (G₁ + G₂) := by
+    refine ⟨σ₁, ?_⟩
+    have h := hIR₁.union hRest disjoint_sdiff_right hRestmeas
+    rwa [Set.union_sdiff_cancel hUsub] at h
+  -- the UV piece
+  obtain ⟨σ₃, G₃, hG₃, hG₃e⟩ := uv_piece hr a p hμ hRj hb e
+  have hfar : ∀ v : EuclideanSpace ℝ (Fin r), R₀ ≤ ‖v‖ → ∀ j, 1 ≤ ‖v + p j‖ := by
+    intro v hv j
+    have h1 : ‖v‖ ≤ ‖v + p j‖ + ‖p j‖ := by
+      calc ‖v‖ = ‖(v + p j) - p j‖ := by rw [add_sub_cancel_right]
+        _ ≤ _ := norm_sub_le _ _
+    have := hRj j
+    linarith [norm_nonneg (p j)]
+  have hUV : UVContinues r f R₀ (fun s => hardLoopPrefactor r a b s * G₃ s) := by
+    refine ⟨σ₃, continuesPiece_hardLoop (a : ℂ) p μ hb e ?_ hG₃
+      (eventually_codiscreteWithin_of_forall fun s hs => hG₃e s hs)⟩
+    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet.compl] with v hv j
+    have hv' : R₀ ≤ ‖v‖ := by simpa using hv
+    exact (hgood one_pos v j fun _ => hfar v hv' j).1
+  -- the annuli
+  have hann : ∀ R, R₀ ≤ R → ∃ H : ℂ → ℂ, MeromorphicOn H univ ∧ ∀ᶠ s in codiscrete ℂ,
+      IntegrableOn (transverseDR s r f) (Metric.ball 0 R \ Metric.ball 0 R₀) ∧
+        H s = ∫ v in Metric.ball 0 R \ Metric.ball 0 R₀, transverseDR s r f v := by
+    intro R _
+    have hfar' : ∀ v ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin r)) R \ Metric.ball 0 R₀, ∀ j,
+        1 ≤ ‖v + p j‖ := fun v hv j => hfar v (by simpa using hv.2) j
+    obtain ⟨H, hH⟩ := benign_piece
+      (Metric.isOpen_ball.measurableSet.diff Metric.isOpen_ball.measurableSet)
+      ((Set.sdiff_subset).trans Metric.ball_subset_closedBall) (a : ℂ) p μ hωr
+      (lt_min hm one_pos)
+      (fun v hv j => by simpa using (hgood one_pos v j fun _ => hfar' v hv j).2)
+      (fun v hv j => (hgood one_pos v j fun _ => hfar' v hv j).1) hb e univ
+    exact ⟨H, hH.1, hH.2⟩
+  exact ⟨⟨R₀, (stableRadius_of_annulus hR₀ hIR hUV hann).1⟩,
+    fun v => nonempty_radialAdmissible_hardLoop_cmd _ p hμ b e v⟩
+
 end DISFact.DR
