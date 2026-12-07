@@ -41,3 +41,4 @@ B29 | decided-work-open | real interference cut has no collinear region (Q-D3); 
 B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only value; option (a), Q1-Q3; f0_b = full order-0 PDF (#40) | NOTES/blockers/B30.md
 B31 | decided-work-open | (a) cvec lowered (GE.E4); GE.E33w, GE.E33x proved (E33t transpose: lead 2026-12-07 option (a)); GE.E33aa proved; open: GE.E33ab, GE.E33ac (relabel invariance of the evaluator) | NOTES/blockers/B31.md
 B32 | decided-work-open | P4.d1.2: (a), (d), (e), (g) decided; (g) = [RG.5] target has ≤1 quark-like leg per side, no ghost leg; enumeration: {T} top region with h1 whenever a region exists | NOTES/blockers/B32.md
+B34 | decided (a) | GE.E33ab is false: swapping target half-edge labels reverses the independent arguments of `T.amp` | NOTES/blockers/B34.md
