@@ -1848,7 +1848,10 @@ noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho 
 /-- **[GE.E10b] Numerator-over-denominator of a gluon line** of half-edge `h`, with Lorentz label
 `μ` at `vtx h` and `ν` at `vtx (pair h)` (see [GE.E10]; colour not included). K-gluon (decision
 B23, project lead 2026-12-04, Collins (11.5)–(11.6), Q13): `g^{μν} → +k^μ n^ν/(n·k)` in the
-Feynman propagator `−i g^{μν}/(k² + iη)`, `k^μ` at the marked (hard) end. (Old: `−k^μ n^ν/(n·k)`.) -/
+Feynman propagator `−i g^{μν}/(k² + iη)`, `k^μ` at the marked (hard) end. (Old: `−k^μ n^ν/(n·k)`.)
+On a cut gluon line (an `A`–`H` gluon across the cut, B29 (a), project lead 2026-12-06 on #11) the
+same replacement acts on the cut numerator: `−g^{μν} → −k^μ n^ν/(n·k)`; the `2π δ⁺(k²)` is in the
+cut Jacobian [GE.E14a]. (Old: the cut numerator was `−g^{μν}` whatever `gnum`.) -/
 noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH)
     (μ ν : Fin 4) : ℂ :=
   let h' := Γ.g.pair h
@@ -1857,7 +1860,12 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
   let left : Bool := Γ.side (Γ.g.vtx h)
   let k : LC := t.propMom h ℓ
   if tgt then (if μ = ν then 1 else 0)
-  else if cut then (if μ = ν then -DiracModel4.η μ else 0)
+  else if cut then
+    match t.gnum h, t.gnum h' with
+    | .kGluon, _ => -((cvec k μ * cvec wilsonDir ν) / (LC.dot wilsonDir k : ℂ))
+    | _, .kGluon =>
+      -((cvec wilsonDir μ * cvec (lcNeg k) ν) / (LC.dot wilsonDir (lcNeg k) : ℂ))
+    | _, _ => if μ = ν then -DiracModel4.η μ else 0
   else
     let den := Model.SM.feynmanDenom left (LC.dot k k : ℂ) η
     let n : LC := wilsonDir
@@ -2185,12 +2193,32 @@ noncomputable def assembleD (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : 
 noncomputable def assemble (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
   assembleD t 0 0 ℓ m
 
+/-- **[GE.E14n] The hard cut line** of a term with `hardPlus = some k` [GE.E14m]: the index of the
+unique cut line [GE.E14f] whose substituted momentum (`lsub`) depends on `ℓₖ⁺`, provided no other
+cut line's exact momentum depends on loop `k`; `none` otherwise. -/
+noncomputable def hardCut (t : Term Γ) (k : Fin Γ.g.loops) :
+    Option (Fin (cutReps (Γ := Γ)).length) :=
+  open Classical in
+  let reps := cutReps (Γ := Γ)
+  match (List.finRange reps.length).filter (fun i => decide (plusCoeff t k (reps.get i) ≠ 0)) with
+  | [i] =>
+    if (List.finRange reps.length).all
+        (fun i' => i' == i || t.route.loopCoeff (reps.get i') k == 0) then some i else none
+  | _ => none
+
+/-- **[GE.E14q] The hard cut line of a term:** [GE.E14n] for the term's `hardPlus` loop; `none`
+without `hardPlus`. -/
+noncomputable def hardCutOf (t : Term Γ) : Option (Fin (cutReps (Γ := Γ)).length) :=
+  t.hardPlus.bind (hardCut t)
+
 /-- **[GE.E14a] Cut Jacobian:** `∏ᵢ 2π δ⁺(pᵢ²)` integrated against the solve loops' minus
 components leaves `∏ᵢ π θ(pᵢ⁺)/pᵢ⁺ / |det A|` ([LF.10]; `pᵢ` flows from the left of the cut to the
-right), with `A` the cut matrix [GE.E14h]. It is `0` if `A` is singular. (Old: `∏ⱼ π θ(p⁺)/p⁺` over
-the cut coordinate lines.) -/
+right), with `A` the cut matrix [GE.E14h]. It is `0` if `A` is singular. The hard cut line
+[GE.E14q] of a `hardPlus` term is left out of the product: its factor, without the exact `θ(p⁺)`,
+is in [GE.E14m] (tail decision, project lead 2026-12-06 on #40). (Old: `∏ⱼ π θ(p⁺)/p⁺` over
+the cut coordinate lines; before 2026-12-06 the hard cut line's `π θ(p⁺)/p⁺` was in the product.) -/
 noncomputable def cutJac (t : Term Γ) (ℓ : LoopMomenta Γ) : ℝ :=
-  (∏ i, LF.cutFactor
+  (∏ i, if hardCutOf t = some i then 1 else LF.cutFactor
       (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (fullOf ℓ 0)).plus) *
     |(cutMat t).det|⁻¹
 
@@ -2204,19 +2232,6 @@ noncomputable def cutSlope (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : �
     let h := (cutReps (Γ := Γ)).get i
     (cutTarget t dir lsq L h / (lineMomentum t.route t.kin.q h L).plus) *
       (-(t.route.loopCoeff h k : ℝ))
-
-/-- **[GE.E14n] The hard cut line** of a term with `hardPlus = some k` [GE.E14m]: the index of the
-unique cut line [GE.E14f] whose substituted momentum (`lsub`) depends on `ℓₖ⁺`, provided no other
-cut line's exact momentum depends on loop `k`; `none` otherwise. -/
-noncomputable def hardCut (t : Term Γ) (k : Fin Γ.g.loops) :
-    Option (Fin (cutReps (Γ := Γ)).length) :=
-  open Classical in
-  let reps := cutReps (Γ := Γ)
-  match (List.finRange reps.length).filter (fun i => decide (plusCoeff t k (reps.get i) ≠ 0)) with
-  | [i] =>
-    if (List.finRange reps.length).all
-        (fun i' => i' == i || t.route.loopCoeff (reps.get i') k == 0) then some i else none
-  | _ => none
 
 /-- **[GE.E14m] B24 (a): on-shell hard kinematics and its Jacobian** (decision of the project lead,
 2026-12-04, option (a); the region-terms agent's mapping (d), accepted on #11, comment 7430891784).
@@ -2232,12 +2247,16 @@ multiplies the cut Jacobian [GE.E14a].
   - The momenta are the solved ones [GE.E14c] with loop `k`'s plus component replaced by `k̂⁺`. The
     hard factors, through `vsub`/`lsub`, see `k̂⁺`; the blob sees `(k̂⁺, k⁻_exact, k_T)`, with
     `k⁻_exact` from the exact solve at the coordinate `ℓₖ⁺`.
-  - The Jacobian factor replaces `c*`'s exact factor `π θ(p⁺)/p⁺ · 1/|a|` (the column of loop `k`
-    in the cut matrix has the single entry `a`, so `|det A| = |a| |det A'|`) by the hard one,
-    `π θ(p̂⁻)/(|α| |p̂⁻|)` (`∫ dk̂⁺ 2π δ(p̂²)`), times `|∂k⁻_exact/∂ℓₖ⁺|` [GE.E14l]. With it, the
-    outer `∫ dℓₖ⁺` over the coordinate becomes `∫ dk⁻` of the blob at fixed `k̂⁺` (the PDF form).
-  - The range `k⁻ ≤ −q⁻` that the map misses is power suppressed and goes into R.15's remainder
-    (lead's decision on #11).
+  - The Jacobian factor replaces `c*`'s exact factor `π θ(p⁺)/p⁺ · 1/|a|` (left out of [GE.E14a];
+    the column of loop `k` in the cut matrix has the single entry `a`, so `|det A| = |a| |det A'|`)
+    by the hard one, `π θ(p̂⁻)/(|α| |p̂⁻|)` (`∫ dk̂⁺ 2π δ(p̂²)`), times `|∂k⁻_exact/∂ℓₖ⁺|` [GE.E14l]:
+    the factor is `|a| · π θ(p̂⁻) |∂k⁻_exact/∂ℓₖ⁺| / (|α| |p̂⁻|)`. With it, the outer `∫ dℓₖ⁺`
+    over the coordinate becomes `∫ dk⁻` of the blob at fixed `k̂⁺` (the PDF form).
+  - The exact `θ(p⁺)` of `c*` is dropped (tail decision, project lead 2026-12-06 on #40, proposed
+    by the region-terms agent on #11): the branch `p⁺ ≤ 0` maps onto `k⁻ < −q⁻`, so the term carries
+    the full PDF `k⁻` integral, and the tail goes into R.15's remainder (lead's decision on #11).
+    (Old: the factor was `|a| |p⁺| θ(p̂⁻) |∂k⁻/∂ℓₖ⁺| / (|α| |p̂⁻|)` times `c*`'s `π θ(p⁺)/p⁺` in
+    [GE.E14a], so the range `k⁻ ≤ −q⁻` was missed.)
   - Outside this scope (no hard cut line [GE.E14n], or `k` not a solve loop [GE.E14g]) the factor
     is `0`. The same form is used in four and in `d` dimensions (region-terms agent's question 2
     on #22). -/
@@ -2261,9 +2280,8 @@ noncomputable def hardMap (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : �
           (if hi : (solveLoops t).idxOf k < (cutReps (Γ := Γ)).length then
             cutSlope t dir lsq L k ⟨_, hi⟩ else 0)
         else 0
-      let pex := lineMomentum t.route t.kin.q h L
       (Function.update L k ⟨khat, (L k).minus, (L k).perp⟩,
-        |(t.route.loopCoeff h k : ℝ)| * |pex.plus| * (if 0 < p0.minus then 1 else 0) * |slope| /
+        |(t.route.loopCoeff h k : ℝ)| * Real.pi * (if 0 < p0.minus then 1 else 0) * |slope| /
           (|α| * |p0.minus|))
 
 /-- **[GE.E14o]** Without `hardPlus`, [GE.E14m] is the exact solve [GE.E14c] with factor `1`. -/
@@ -2399,7 +2417,8 @@ inductive GEnd
 /-- **[GE.E23a] Gluon numerator over denominator** of the line of the representative half-edge
 `h`, as terms `(c, end at h, end at pair h)`: the `d`-dimensional form of [GE.E10b]. With
 `s = ∓i/(k² ± iη)`:
-* cut: `−g^{μν}`, i.e. `(−1, label, label)`;
+* cut: `−g^{μν}`, i.e. `(−1, label, label)`; with a K-gluon mark (B29 (a), project lead 2026-12-06
+  on #11), `−k^μ n^ν/(n·k)` at `h`, `−n^μ (−k)^ν/(n·(−k))` at `pair h` (old: `−g^{μν}` always);
 * K-gluon at `h`: `s · (k^μ n^ν/(n·k))`; at `pair h`: `s · (n^μ (−k)^ν/(n·(−k)))` (decision B23,
   project lead 2026-12-04, Collins (11.5)–(11.6): `g^{μν} → +l^μ n^ν/(n·l)`; old: with a `−`);
 * transverse: `s · g_T^{μν}` with `g_T = g − n n̄ − n̄ n` (`n = (0, 1, 0_T)`, `n̄ = (1, 0, 0_T)`);
@@ -2415,7 +2434,11 @@ noncomputable def gluonTermsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (h : F
   let ln : GEnd := .lin [(1, [Chain.Atom.vec (cvec n)])]
   let lnb : GEnd := .lin [(1, [Chain.Atom.vec (cvec nb)])]
   let s : ℂ := Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left (sqD t H h) η
-  if Canon.isCut Γ h then [(-1, .label, .label)]
+  if Canon.isCut Γ h then
+    match t.gnum h, t.gnum h' with
+    | .kGluon, _ => [(-(1 / (LC.dot n k : ℂ)), .lin kl, ln)]
+    | _, .kGluon => [(-(1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
+    | _, _ => [(-1, .label, .label)]
   else match t.gnum h, t.gnum h' with
     | .kGluon, _ => [(s * (1 / (LC.dot n k : ℂ)), .lin kl, ln)]
     | _, .kGluon => [(s * (1 / (LC.dot n (lcNeg k) : ℂ)), ln, .lin (fsmul (-1) kl))]
@@ -3421,8 +3444,9 @@ variable {Γ : CutGraph nf}
 
 Decisions of the project lead, 2026-12-05 (B30, #34): option (a), a hard-part-only evaluation;
 Q1: `P⁺` and `1/ξ` are in the hard part, `f⁰_b` is the bare tree PDF value; Q2: `f⁰_b` is the
-[G.36] value of the tree PDF graph `pdfTree b` [GE.27]; Q3: the hard cut `δ⁺` is solved in `ξ`, the
-on-shell hard kinematics of B24 (a).
+[G.36] value of the tree PDF graph `pdfTree b` [GE.27], refined 2026-12-06 (#40) to the full order-0
+PDF, the sum over all labelled PDF graphs with `gPower = 0`; Q3: the hard cut `δ⁺` is solved in `ξ`,
+the on-shell hard kinematics of B24 (a).
 
 A PDF-counterterm term `t` with `pdfCt = ⟨A, b, Z⟩` stands for its graph with the collinear subgraph
 `A` replaced by `Z ⊗ A⁰_b`. Its value is `∫ dξ (Z(ε) ⊗ f⁰_b)(ξ) Ĥ_t(ξ, ε)` [GE.E33o], where `Ĥ_t` is
@@ -3458,7 +3482,8 @@ def hardLine (A : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : Prop :=
 instance (A : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : Decidable (hardLine A h) := by
   unfold hardLine; infer_instance
 
-/-- **[GE.E33c] The hard chain of a PDF-counterterm term** for the replaced vertex set `A`:
+/-- **[GE.E33c] The hard chain of a PDF-counterterm term** for the replaced vertex set `A`, with
+the routing `R`:
 `(hL, fromLeft, hs)`.
 * `hL`, `hR` are the attachments [GE.E33] on the left and on the right of the cut, one on each
   side, both quark or antiquark lines, and carrying no `q` (Q-I6, [GE.7v]).
@@ -3469,7 +3494,7 @@ instance (A : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : Decidable (hardLine A h)
 `none` outside the scope (section note): other attachments, a flow that does not reach the other
 attachment, a vertex of `H` off the chain or not a current / `qqg` vertex, or a line of `H` off the
 chain. -/
-def hardChain (t : Term Γ) (A : Finset (Fin Γ.g.nV)) :
+def hardChain (R : MomentumRouting Γ) (A : Finset (Fin Γ.g.nV)) :
     Option (Fin Γ.g.nH × Bool × List (Fin Γ.g.nH)) :=
   match hardAtt A true, hardAtt A false with
   | [hL], [hR] =>
@@ -3477,13 +3502,13 @@ def hardChain (t : Term Γ) (A : Finset (Fin Γ.g.nV)) :
     let h0 := if fromLeft then hL else hR
     let hEnd := if fromLeft then hR else hL
     let w := walkQuark Γ.g.nH h0
-    let hs := w.take (w.findIdx fun h => decide (Γ.g.vtx (Γ.g.pair h) ∈ A) + 1)
+    let hs := w.take ((w.findIdx fun h => decide (Γ.g.vtx (Γ.g.pair h) ∈ A)) + 1)
     let okKind : Fin Γ.g.nV → Bool := fun v =>
       match Γ.g.kind v with
       | .qqg _ | .current _ => true
       | _ => false
     if isQuarkField (Γ.g.field hL) && isQuarkField (Γ.g.field hR) &&
-        t.route.qCoeff hL == 0 && t.route.qCoeff hR == 0 &&
+        R.qCoeff hL == 0 && R.qCoeff hR == 0 &&
         hs.getLast? == some (Γ.g.pair hEnd) &&
         (List.finRange Γ.g.nV).all (fun v =>
           decide (v ∈ A) || (hs.any (fun h => Γ.g.vtx h == v) && okKind v)) &&
@@ -3500,8 +3525,8 @@ def hardCutLine (A : Finset (Fin Γ.g.nV)) : Option (Fin Γ.g.nH) :=
   | _ => none
 
 /-- **[GE.E33e] Inflow loop:** the first loop with a nonzero coefficient on the attachment `hL`. -/
-def inflowLoop (t : Term Γ) (hL : Fin Γ.g.nH) : Option (Fin Γ.g.loops) :=
-  (List.finRange Γ.g.loops).find? fun j => t.route.loopCoeff hL j != 0
+def inflowLoop (R : MomentumRouting Γ) (hL : Fin Γ.g.nH) : Option (Fin Γ.g.loops) :=
+  (List.finRange Γ.g.loops).find? fun j => R.loopCoeff hL j != 0
 
 /-- **[GE.E33f] Collinear loop momenta at momentum fraction `ξ`:** loop `j` (the inflow loop
 [GE.E33e] of `hL`) is `(ξP⁺/c, 0, 0_T)` with `c` its coefficient on `hL`, every other loop is `0`.
@@ -3593,12 +3618,15 @@ def hardTerm (t : Term Γ) (A : Finset (Fin Γ.g.nV)) : Term Γ where
   blobMap := none
   hardPlus := none
 
-/-- **[GE.E33n] The tree PDF `f⁰_b(ξ)`** at `ε` (B30 Q2): the value [GE.15d] of the expression
-[GE.20] of the tree PDF graph `pdfTree b` [GE.27], with the kinematic data's theory, counterterms,
-target and scale. It is the [G.36] value `pdfGraphValue` of `pdfTree b` ([GE.E33r]). -/
+/-- **[GE.E33n] The order-0 PDF `f⁰_b(ξ)`** at `ε` (B30 Q2; full order-0 PDF, project lead
+2026-12-06 on #40): the sum over all labelled PDF cut graphs for `b` with `gPower = 0` [G.26] of the
+value [GE.15d] of their expression [GE.20], with the kinematic data's theory, counterterms, target
+and scale. It is the sum of the [G.36] values `pdfGraphValue` over `pdfGraphs nf b 0` ([GE.E33r]),
+i.e. the bare PDF [H2.d3] at `k = 0`; each labelled graph carries its own `1/(nV! · nH!)` (Q-D2), so
+the labellings of the tree graph `pdfTree b` [GE.27] add up to one physical tree PDF. -/
 noncomputable def treePdfD (D : DimReg) (k : Kin nf) (b : Parton nf) (ε : ℂ) (ξ : ℝ) : ℂ :=
-  Finsupp.linearCombination ℂ (fun t' => termEvalDBare D t' ε)
-    (pdfExpr ⟨nf, k.charge, k.gaugeParam⟩ k.ct k.T b (pdfTree b) ξ k.μ)
+  ∑ Γ' ∈ pdfGraphs nf b 0, Finsupp.linearCombination ℂ (fun t' => termEvalDBare D t' ε)
+    (pdfExpr ⟨nf, k.charge, k.gaugeParam⟩ k.ct k.T b Γ' ξ k.μ)
 
 /-- **[GE.E33o] Value of a PDF-counterterm term** (B30 option (a), decisions Q1–Q3 of the project
 lead, 2026-12-05): for `pdfCt = ⟨A, b, Z⟩`,
@@ -3616,9 +3644,9 @@ noncomputable def pdfCtValueD (D : DimReg) (t : Term Γ) (ε : ℂ) : ℂ :=
   | none => 0
   | some p =>
     let th := hardTerm t p.A
-    match hardChain th p.A, hardCutLine (Γ := Γ) p.A with
+    match hardChain t.route p.A, hardCutLine (Γ := Γ) p.A with
     | some (hL, fromLeft, hs), some hc =>
-      match inflowLoop th hL with
+      match inflowLoop t.route hL with
       | some j =>
         let s := hardXiSolve th hL j hc
         FR.couplingFactor t.kin.μ ε
@@ -3655,7 +3683,7 @@ the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), p
 2026-12-04), not the subtraction.
 **PDF-counterterm terms** (B30 option (a), decisions Q1–Q3 of the project lead, 2026-12-05):
 a term with `pdfCt = ⟨A, b, Z⟩` has the value [GE.E33o] `∫ dξ (Z(ε) ⊗ f⁰_b)(ξ) Ĥ_t(ξ, ε)`, with
-`f⁰_b` the [G.36] value of the tree PDF graph `pdfTree b` and `Ĥ_t` the hard part alone at
+`f⁰_b` the order-0 PDF [GE.E33n] (sum of the [G.36] values over `pdfGraphs nf b 0`) and `Ĥ_t` the hard part alone at
 `k̂ = (ξP⁺, 0, 0_T)` with the quark pair projection, its cut `δ⁺` solved in `ξ`; the rest of the
 term is not read ([GE.15f]). Other terms take [GE.15d].
 **Value `0`, i.e. not yet included (hence still TODO-def):**
@@ -3724,10 +3752,13 @@ theorem termEvalD_congr_hardTerm {Γ : CutGraph nf} (D : DimReg) {t t' : Term Γ
   | some p =>
     simp only [Option.isSome_some, ite_true]
     congr 1
+    have hr : t'.route = t.route := by
+      have := congrArg Term.route (hh p hq)
+      exact this
     unfold pdfCtValueD
     rw [hp, hq, hμ]
     simp only
-    rw [hh p hq]
+    rw [hh p hq, hr]
 
 /-- **[GE.15g] Equal hard data** [GE.E33m]: terms with the same kinematic data and routing, and on
 the lines of `H = Aᶜ` the same plus parts of the propagator substitutions, the same Dirac
@@ -3800,7 +3831,8 @@ theorem hatLoops_collinear {Γ : CutGraph nf} (t : Term Γ) (hL : Fin Γ.g.nH) (
 attachment `hL` that carries no `q`, with `j` its inflow loop [GE.E33e], carries `(ξP⁺, 0, 0_T)` out
 of `A`. -/
 theorem lineMomentum_hatLoops {Γ : CutGraph nf} (t : Term Γ) (hL : Fin Γ.g.nH)
-    (j : Fin Γ.g.loops) (hj : inflowLoop t hL = some j) (hq : t.route.qCoeff hL = 0) (ξ : ℝ) :
+    (j : Fin Γ.g.loops) (hj : inflowLoop t.route hL = some j) (hq : t.route.qCoeff hL = 0)
+    (ξ : ℝ) :
     lineMomentum t.route t.kin.q hL (hatLoops t hL j ξ) = ⟨ξ * t.kin.T.Pplus, 0, 0⟩ := by
   have hc : t.route.loopCoeff hL j ≠ 0 := by
     have := List.find?_some hj

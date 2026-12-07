@@ -282,6 +282,18 @@ theorem pdfMatD_pdfTree_quark (f : Fin nf) (k : Kin nf) (R : MomentumRouting (pd
   simp [pdfMatD, hg, pdfLineD, chainElemsD, quarkLineD, Term.base, matLine, fone, fmul, fsmul,
     pdfJunction, List.finRange, flatMatD_vec]
 
+/-! ### B30: the PDF-counterterm branch on the real-emission graph -/
+
+/-- **[GE.28] The real-emission counterterm is in the scope of the `pdfCt` branch** [GE.E33o]: for
+the collinear region `A = {target, both quark–gluon vertices}` and the canonical routing, the hard
+chain [GE.E33c], the hard cut line [GE.E33d] and the inflow loop [GE.E33e] exist, so the branch
+evaluates the tree hard part `γ* q → q` and does not return `0` by scope. -/
+theorem pdfCtScope_realEmission :
+    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)),
+      ((hardChain R ({0, 3, 4} : Finset (Fin 5))).bind fun c => inflowLoop R c.1).isSome ∧
+        (hardCutLine (Γ := realEmission (0 : Fin 1)) ({0, 3, 4} : Finset (Fin 5))).isSome := by
+  decide
+
 end GE
 
 end DISFact
