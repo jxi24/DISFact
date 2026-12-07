@@ -320,4 +320,138 @@ theorem norm_feynMassIntegralC_le_ir {n : ℕ} {b : Fin (n + 2) → ℂ} (hb : �
       ≤ Cst * C.toReal * (max K₁ K₂ + max K₁ K₂ * t ^ (2 * θ * σ₁)) := by gcongr
     _ = _ := by ring
 
+/-- **[P0.G4.h56]** With a single line, `J_b(z; M) = M₀^{z/2 − b₀}`. -/
+theorem feynMassIntegralC_fin_one (z : ℂ) (M b : Fin 1 → ℂ) :
+    feynMassIntegralC z M b = M 0 ^ (z / 2 - ∑ i, b i) := by
+  simp only [feynMassIntegralC, simplexMeasure]
+  rw [integral_dirac]
+  simp [feynWeight, feynMassC]
+
+/-- **[P0.G4.h57]** For `t ∈ (0, δ]`, `e ∈ [e₁, e₂]`, `λ ≥ max(0, −e₁)`:
+`t^e ≤ max(1, δ)^{|e₂|} (1 + t^{−λ})`. -/
+theorem rpow_le_ir {t δ e e₁ e₂ lam : ℝ} (ht : 0 < t) (htδ : t ≤ δ) (he : e ∈ Icc e₁ e₂)
+    (hl : -e₁ ≤ lam) :
+    t ^ e ≤ (max 1 δ) ^ |e₂| * (1 + t ^ (-lam)) := by
+  have hD : 1 ≤ (max 1 δ) ^ |e₂| := Real.one_le_rpow (le_max_left _ _) (abs_nonneg _)
+  have htl : 0 ≤ t ^ (-lam) := Real.rpow_nonneg ht.le _
+  rcases le_or_gt t 1 with h1 | h1
+  · have : t ^ e ≤ t ^ (-lam) := Real.rpow_le_rpow_of_exponent_ge ht h1 (by linarith [he.1])
+    nlinarith
+  · have h2 : t ^ e ≤ t ^ e₂ := Real.rpow_le_rpow_of_exponent_le h1.le he.2
+    have h3 : t ^ e₂ ≤ (max 1 δ) ^ |e₂| := by
+      rcases le_or_gt e₂ 0 with h | h
+      · exact (Real.rpow_le_one_of_one_le_of_nonpos h1.le h).trans hD
+      · rw [abs_of_pos h]
+        exact Real.rpow_le_rpow ht.le (htδ.trans (le_max_right _ _)) h.le
+    nlinarith
+
+/-- **[P0.G4.h58] Local IR bound, uniform near `z₀`.** In the IR setting (`M₀ = t²`,
+`Re(ω Mⱼ) ≥ m` for `j ≠ 0`, `‖Mⱼ‖ ≤ C`, `0 < t ≤ δ`), if `Re z₀ − 2 Re b₀ + N > 0` with `N > 0`,
+there are `ε > 0`, `K` and `0 ≤ λ < N` with `‖J_b(z; M)‖ ≤ K (1 + t^{−λ})` for `|z − z₀| < ε`. -/
+theorem ir_J_local_bound {n : ℕ} {b : Fin (n + 1) → ℂ} (hb : ∀ i, 0 < (b i).re) {ω' : ℂ}
+    (hω'r : ω'.re = 1) {m Cm δ : ℝ} (hm : 0 < m) {N : ℝ} (hN : 0 < N) {z₀ : ℂ}
+    (hz₀ : 0 < z₀.re - 2 * (b 0).re + N) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ K lam : ℝ, 0 ≤ lam ∧ lam < N ∧ ∀ z ∈ Metric.ball z₀ ε, ∀ t : ℝ, 0 < t →
+      t ≤ δ → ∀ M : Fin (n + 1) → ℂ, M 0 = ((t ^ 2 : ℝ) : ℂ) →
+        (∀ j, j ≠ 0 → m ≤ (ω' * M j).re) → (∀ j, ‖M j‖ ≤ Cm) →
+          ‖feynMassIntegralC z M b‖ ≤ K * (1 + t ^ (-lam)) := by
+  set η := z₀.re - 2 * (b 0).re + N
+  set ε := min 1 (η / 2)
+  have hε : 0 < ε := lt_min one_pos (by linarith)
+  have hε1 : ε ≤ 1 := min_le_left _ _
+  have hε2 : ε ≤ η / 2 := min_le_right _ _
+  set w₀ := z₀ / 2 - ∑ i, b i
+  set σ₁ := w₀.re - ε / 2
+  set σ₂ := w₀.re + ε / 2
+  set T := |w₀.im| + 1
+  have hloc : ∀ z ∈ Metric.ball z₀ ε, (z / 2 - ∑ i, b i).re ∈ Icc σ₁ σ₂ ∧
+      |(z / 2 - ∑ i, b i).im| ≤ T := by
+    intro z hz
+    rw [Metric.mem_ball, dist_eq_norm] at hz
+    have hd : z / 2 - ∑ i, b i - w₀ = (z - z₀) / 2 := by simp only [w₀]; ring
+    have h1 : |(z / 2 - ∑ i, b i).re - w₀.re| ≤ ε / 2 := by
+      rw [← sub_re, hd]
+      refine (abs_re_le_norm _).trans ?_
+      rw [norm_div]; simp; linarith
+    have h2 : |(z / 2 - ∑ i, b i).im - w₀.im| ≤ 1 := by
+      rw [← sub_im, hd]
+      refine (abs_im_le_norm _).trans ?_
+      rw [norm_div]; simp; linarith
+    refine ⟨⟨by simp only [σ₁]; linarith [(abs_le.mp h1).1], by simp only [σ₂]; linarith [(abs_le.mp h1).2]⟩, ?_⟩
+    have := abs_sub_abs_le_abs_sub (z / 2 - ∑ i, b i).im w₀.im
+    simp only [T]; linarith
+  have hw₀re : w₀.re = z₀.re / 2 - ∑ i, (b i).re := by simp [w₀, re_sum]
+  cases n with
+  | zero =>
+    -- a single (massless) line: `J = (t²)^w`
+    refine ⟨ε, hε, (max 1 δ) ^ |2 * σ₂| * Real.exp (Real.pi * T), max 0 (-(2 * σ₁)),
+      le_max_left _ _, ?_, fun z hz t ht htδ M hM0 _ _ => ?_⟩
+    · refine max_lt hN ?_
+      have hs : ∑ i : Fin (0 + 1), (b i).re = (b 0).re := Fin.sum_univ_one _
+      have : η = z₀.re - 2 * (b 0).re + N := rfl
+      simp only [σ₁, hw₀re, hs]; linarith
+    · obtain ⟨hre, him⟩ := hloc z hz
+      rw [feynMassIntegralC_fin_one, hM0]
+      have h1 := norm_cpow_neg_le ((t ^ 2 : ℝ) : ℂ) (-(z / 2 - ∑ i, b i))
+      simp only [neg_neg, neg_re, neg_im, abs_neg] at h1
+      have he : (t ^ 2) ^ (z / 2 - ∑ i, b i).re = t ^ ((2 : ℕ) * (z / 2 - ∑ i, b i).re) := by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul ht.le]
+      rw [norm_real, Real.norm_of_nonneg (sq_nonneg t), he] at h1
+      have h2 := rpow_le_ir ht htδ (e := (2 : ℕ) * (z / 2 - ∑ i, b i).re) (e₁ := 2 * σ₁)
+        (e₂ := 2 * σ₂) ⟨by push_cast; linarith [hre.1], by push_cast; linarith [hre.2]⟩
+        (le_max_right 0 _)
+      have hexp : Real.exp (Real.pi * |(z / 2 - ∑ i, b i).im|) ≤ Real.exp (Real.pi * T) :=
+        Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left him Real.pi_pos.le)
+      refine h1.trans ((mul_le_mul h2 hexp (Real.exp_pos _).le (by positivity)).trans
+        (le_of_eq (by ring)))
+  | succ n =>
+    obtain ⟨γ, hγdef⟩ : ∃ γ, γ = ∑ i, (b i).re - (b 0).re := ⟨_, rfl⟩
+    have hγ0 : 0 < γ := by
+      rw [hγdef, Fin.sum_univ_succ, add_sub_cancel_left]
+      exact Finset.sum_pos (fun i _ => hb _) Finset.univ_nonempty
+    have hσ₁def : σ₁ = w₀.re - ε / 2 := rfl
+    have hsum : ∑ i, (b i).re = γ + (b 0).re := by rw [hγdef]; ring
+    obtain ⟨u, hudef⟩ : ∃ u, u = max (-σ₁) (γ / 2) := ⟨_, rfl⟩
+    have hu : 0 < u := hudef ▸ lt_max_of_lt_right (by linarith)
+    have hu1 : -σ₁ ≤ u := hudef ▸ le_max_left _ _
+    have hu2 : u < γ + N / 2 := by
+      rw [hudef]
+      refine max_lt ?_ (by linarith)
+      rw [hσ₁def, hw₀re, hsum]
+      have : η = z₀.re - 2 * (b 0).re + N := rfl
+      linarith
+    obtain ⟨L, hL⟩ : ∃ L, L = max 0 (1 - γ / u) := ⟨_, rfl⟩
+    obtain ⟨U, hU⟩ : ∃ U, U = min 1 (N / (2 * u)) := ⟨_, rfl⟩
+    have hgu : 0 < γ / u := div_pos hγ0 hu
+    have hkey : 1 - γ / u < N / (2 * u) := by
+      have e1 : (1 - γ / u) * u = u - γ := by field_simp
+      have e2 : N / (2 * u) * u = N / 2 := by field_simp
+      exact lt_of_mul_lt_mul_right (by rw [e1, e2]; linarith) hu.le
+    have hLU : L < U := by
+      rw [hL, hU]
+      refine max_lt (lt_min one_pos (by positivity)) (lt_min (by linarith) hkey)
+    have hL0 : 0 ≤ L := hL ▸ le_max_left _ _
+    have hL1 : 1 - γ / u ≤ L := hL ▸ le_max_right _ _
+    have hU1 : U ≤ 1 := hU ▸ min_le_left _ _
+    have hU2 : U ≤ N / (2 * u) := hU ▸ min_le_right _ _
+    set θ := (L + U) / 2
+    have hθ0 : 0 ≤ θ := by simp only [θ]; linarith
+    have hθ1 : θ ≤ 1 := by simp only [θ]; linarith
+    have hθL : 1 - γ / u < θ := by simp only [θ]; linarith
+    have hθU : θ < N / (2 * u) := by simp only [θ]; linarith
+    have hγ' : 0 < (∑ i, (b i).re - (b 0).re) + (1 - θ) * (-u) := by
+      rw [← hγdef]
+      have : (1 - θ) * u < γ / u * u := mul_lt_mul_of_pos_right (by linarith) hu
+      rw [div_mul_cancel₀ _ hu.ne'] at this
+      linarith
+    obtain ⟨K, hK0, hK⟩ := norm_feynMassIntegralC_le_ir hb hω'r hm (σ₂ := σ₂) (T := T)
+      (neg_neg_of_pos hu) hθ0 hθ1 hγ'
+    refine ⟨ε, hε, K, 2 * θ * u, by positivity, ?_, fun z hz t ht _ M hM0 hMj hMC => ?_⟩
+    · have : θ * (2 * u) < N / (2 * u) * (2 * u) := mul_lt_mul_of_pos_right hθU (by positivity)
+      rw [div_mul_cancel₀ _ (by positivity)] at this
+      linarith
+    · obtain ⟨hre, him⟩ := hloc z hz
+      have h := hK t ht M hM0 hMj hMC z ⟨by linarith [hre.1], hre.2⟩ him
+      rwa [show 2 * θ * -u = -(2 * θ * u) by ring] at h
+
 end DISFact.DR
