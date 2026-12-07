@@ -12,6 +12,7 @@
 #   AGY_MODEL=...    model (see `agy models`); default: the CLI's default
 #   AGY_EFFORT=...   low|medium|high|xhigh|max (default high)
 #   AGY_MODE=...     agent mode (default accept-edits)
+#   AGY_ALLOW=...    extra comma-separated command names to allow (headless mode cannot prompt)
 #   DRY=1            print the command instead of running it
 # agy runs without a sandbox (it can reach ICER and git directly); AGENTS.md still tells it not to commit.
 set -euo pipefail
@@ -33,7 +34,12 @@ fi
 mkdir -p "$WT/.lake"
 [ -e "$WT/.lake/packages" ] || ln -s "$MAIN/.lake/packages" "$WT/.lake/packages"
 REPORT="$WT.agy-report.md"
-ARGS=(--mode "${AGY_MODE:-accept-edits}" --effort "${AGY_EFFORT:-high}" --print-timeout 0)
+# Headless agy cannot prompt for shell commands: allow read/search/build/git commands for this
+# session only (--settings is never saved). Nothing destructive (no rm, mv, ssh, scancel).
+ALLOW="git gh grep rg sed awk cat head tail ls find wc sort uniq diff python3 scripts/icer/remote.sh scripts/lake-capped.sh ${AGY_ALLOW//,/ }"
+RULES=$(printf '"command(%s)",' $ALLOW); RULES="[${RULES%,}]"
+ARGS=(--mode "${AGY_MODE:-accept-edits}" --effort "${AGY_EFFORT:-high}" --print-timeout 0
+      --settings "{\"permissions\":{\"allow\":$RULES}}")
 [ -n "${AGY_MODEL:-}" ] && ARGS+=(--model "$AGY_MODEL")
 TEXT="You work in the git worktree $WT on branch $BRANCH. Read AGENTS.md and CLAUDE.md first.
 
