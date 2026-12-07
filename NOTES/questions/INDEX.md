@@ -45,7 +45,7 @@ Q-UFO | decided | UFO vertex orientation: all-outgoing, verified | NOTES/questio
 Q-G29 | decided | orientation and normalization of T.amp | NOTES/questions/Q-G29.md
 Q-G8 | decided | antiquark PDF operator rule, antiquark-left orientation of T.amp | NOTES/questions/Q-G8.md
 Q-G9 | decided | split of hard-loop transverse integral for k_T != 0 blob legs: r = 2 | NOTES/questions/Q-G9.md
-Q-I6 | decided-work-open | routing of q (amended 2026-12-04); owner graph-values agent | NOTES/questions/Q-I6.md
+Q-I6 | decided | routing of q (amended 2026-12-04); done: [GE.7v] `routing_qAvoids` | NOTES/questions/Q-I6.md
 Q-H1-order | decided | order bound on H1 finiteness | NOTES/questions/Q-H1-order.md
 Q-H3-witness | decided | witness target for joint non-vacuity [P5.V] | NOTES/questions/Q-H3-witness.md
 Q-P5V-F0 | decided | nontrivial conclusion in [P5.V] accepted | NOTES/questions/Q-P5V-F0.md
