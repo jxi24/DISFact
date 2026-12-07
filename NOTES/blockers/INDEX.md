@@ -42,3 +42,4 @@ B30 | decided-work-open | pdfCt branch of termEvalD (GE.15): hard-part-only valu
 B31 | decided-work-open | (a) cvec lowered (GE.E4); GE.E33w, GE.E33x proved (E33t transpose: lead 2026-12-07 option (a)); GE.E33aa proved; open: GE.E33ab, GE.E33ac (relabel invariance of the evaluator) | NOTES/blockers/B31.md
 B32 | decided-work-open | P4.d1.2: (a), (d), (e), (g) decided; (g) = [RG.5] target has ≤1 quark-like leg per side, no ghost leg; enumeration: {T} top region with h1 whenever a region exists | NOTES/blockers/B32.md
 B33 | resolved | on-shell insertions: GE.14 termEval now amputates them like GE.15d (lead 2026-12-07, option (a)); R.15c.4 stays as stated | NOTES/blockers/B33.md
+B38 | open | R.15a.3 entrywise UV cancellation leaves a finite angular-normalization residual | NOTES/blockers/B38.md
