@@ -45,7 +45,14 @@ Q-UFO | decided | UFO vertex orientation: all-outgoing, verified | NOTES/questio
 Q-G29 | decided | orientation and normalization of T.amp | NOTES/questions/Q-G29.md
 Q-G8 | decided | antiquark PDF operator rule, antiquark-left orientation of T.amp | NOTES/questions/Q-G8.md
 Q-G9 | decided | split of hard-loop transverse integral for k_T != 0 blob legs: r = 2 | NOTES/questions/Q-G9.md
+Q-I1 | decided | representation approximators act on: S1 (GraphExpr) | NOTES/questions/Q-I1.md
+Q-I2 | decided | d-dim integrand and dim-reg functional: G's evalD | NOTES/questions/Q-I2.md
+Q-I3 | decided | momentum routing and k- residue in RG.12: G owns MomentumRouting | NOTES/questions/Q-I3.md
+Q-I4 | decided | spinor projector of quark entering H: trace (Fierz) form | NOTES/questions/Q-I4.md
+Q-I5 | decided | physically polarized gluon entering H: transverse | NOTES/questions/Q-I5.md
 Q-I6 | decided | routing of q (amended 2026-12-04); done: [GE.7v] `routing_qAvoids` | NOTES/questions/Q-I6.md
+Q-I7 | decided | k- in region scale: on-shell k- | NOTES/questions/Q-I7.md
+Q-I8 | decided | several gluons entering H on a side with no quark | NOTES/questions/Q-I8.md
 Q-H1-order | decided | order bound on H1 finiteness | NOTES/questions/Q-H1-order.md
 Q-H3-witness | decided | witness target for joint non-vacuity [P5.V] | NOTES/questions/Q-H3-witness.md
 Q-P5V-F0 | decided | nontrivial conclusion in [P5.V] accepted | NOTES/questions/Q-P5V-F0.md

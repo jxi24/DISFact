@@ -18,6 +18,8 @@ agrees (paper decision D13).
 
 ## Open from Agent M, B12 report (2026-12-03; `NOTES/report-agent-M-B12.md`)
 
+## Open from Agent I, approximators (2026-12-03; `NOTES/blockers/B18.md`)
+
 ## From Agent N, model layer (2026-12-03, PR #15; all decided)
 
 ## Joint non-vacuity (project lead, 2026-12-03)
