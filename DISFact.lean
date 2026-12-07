@@ -42,6 +42,7 @@ import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.GraphExprExamples
+import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.WilsonLine
 import DISFact.Graphs.FermionChain
 import DISFact.Graphs.CDR
