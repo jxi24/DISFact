@@ -77,19 +77,51 @@ structure LeadingRegions.InclusiveDIS (ren : MSbarScheme th D) (T : TargetSubgra
         (fun Q => ∫ ℓ, accuracyWeight T.m a b (fwdCollinearScale T k G Q ℓ) Q *
             envelope i x μr G Q ℓ ∂fwdMeasure G) =O[atTop] powerScale T.m p N
 
-/-- **[R.15a.d1] (TODO-def) Dim-reg value of the UV subtractions of a remainder** (B21 (c2.0),
-decision of the project lead, 2026-12-07): the `d`-dimensional value `DR[s]` of the integrand-level
-UV subtractions `s` of the terms of the remainder `Γ − ∑_R C_R Γ` ([G.35], [G.35s.d8]: each
-`uvSub` entry on loop `j` of a term `t`, read with its `d`-extension
-`uvSubtraction (uvBarInput t j ℓ) μ ε` in `l_T,j` and integrated over the other variables with the
-measure and normalization of [GE.15d]), weighted with the term's coefficient. `termEvalD` ignores
-`uvSub` ([GE.15]), so `DR[rem] − DR[s]` is the dim-reg value of the `d`-extension `r_d` of the 4-d
-remainder (`NOTES/blockers/B21.md`, "Condition 2 as a Lean statement"). TODO-def: the
-`d`-dimensional normalization of `DR[s]` relative to [GE.15d] (`μ^{2ε}`, `(2π)^{2ε}`, `ctCoeff`) is
-not written yet. -/
+/-- **[R.15a.d1a] Dim-reg value of one UV subtraction of a term** (B21 (c2.0), decision of the
+project lead, 2026-12-07: the normalization of [GE.15d]). For the `uvSub` entry on loop `u`: the
+`d`-extension [G.35s.d8] `uvSubtraction (uvBarInput t u ℓ) μ ε` of the subtraction, at
+`μ = kin.μ`, depends on loop `u`'s transverse momentum only through `l_T,u² = ρ²`; it is integrated
+by `D.integral (2 − 2ε) 0` (the `r = 0` scheme of [GE.E30a], [G.35s.6]), times `(2π)^{2ε}` (the one
+`dᵈl/(2π)ᵈ` of [GE.E29]; the 4-dimensional `(2π)^{−4·loops}` and the cut Jacobian are inside
+[GE.E30a]), and integrated over loop `u`'s `l⁺` (Lebesgue) and the other loops' variables (with
+the pinned measure [GE.E31a], as in the `.one` branch of [GE.15d]). -/
+noncomputable def uvSubValueD (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ)
+    (u : Fin Γ.g.loops) (ε : ℂ) : ℂ :=
+  (2 * Real.pi : ℂ) ^ (2 * ε) *
+    ∫ b : {k // k ≠ u} → LF.Momentum, ∫ lp : ℝ,
+      D.integral (FR.transverseDim ε) 0 (fun _ ρ =>
+        uvSubtraction (GE.uvBarInput t u (GE.withHard u b lp 0)) t.kin.μ ε (ρ ^ 2))
+      ∂MeasureTheory.volume ∂GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1
+
+/-- **[R.15a.d1b] Dim-reg value of the UV subtractions of a term** (B21 (c2.0); decision of the
+project lead, 2026-12-07): the part of the dim-reg value [GE.15] of `t` that is not the
+`d`-extension of its 4-dimensional value [GE.14].
+* Where [GE.14] is `0` (PDF-counterterm terms, PDF terms, counterterm graphs) the `d`-extension is
+  `0`, so this is the whole value `termEvalD D t ε` (B21, "Decomposition": `DR[rem Γ_ct]` sits on
+  the subtraction side; a counterterm graph's remainder is `O(1/ε)` times a power-suppressed
+  tree difference, not continuous at `ε = 0`).
+* On the terms [GE.15d] amputates (on-shell insertions [GE.E27b], value `0` in `d` dimensions)
+  it is `0`.
+* Otherwise it is the sum over the term's `uvSub` entries of [R.15a.d1a], with the prefactor of
+  [GE.15d]: the counterterm coefficient [GE.E14r] and the bare-coupling factor
+  `μ^{ε (gPower − 2 Σ j_v)}` [GE.E14s] (both `1` at `ε = 0`, as in the 4-dimensional [GE.14]). -/
+noncomputable def termUVValueD (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ) : ℂ → ℂ :=
+  fun ε =>
+    if t.pdfCt.isSome || t.kin.pdf.isSome || GE.hasCt (Γ := Γ) then GE.termEvalD D t ε
+    else if GE.onShellInsertion t then 0
+    else GE.ctCoeff t ε * FR.couplingFactor t.kin.μ ε (Γ.g.gPower - 2 * GE.ctOrderSum (Γ := Γ)) *
+      (t.uvSub.map fun u => uvSubValueD D t u.loop ε).sum
+
+/-- **[R.15a.d1] Dim-reg value of the UV subtractions of a remainder** (B21 (c2.0), decision of
+the project lead, 2026-12-07, option (a): the normalization of [GE.15d]): the `d`-dimensional value
+`DR[s]` of the integrand-level UV subtractions `s` of the terms of the remainder `Γ − ∑_R C_R Γ`
+([G.35], [G.35s.d8]), i.e. the linear extension of [R.15a.d1b] to `regionRemainderExpr`, each term
+weighted with its coefficient. `termEvalD` ignores `uvSub` ([GE.15]), so `DR[rem] − DR[s]` is the
+dim-reg value of the `d`-extension `r_d` of the 4-d remainder (`NOTES/blockers/B21.md`,
+"Condition 2 as a Lean statement"). -/
 noncomputable def remainderUVValueD (D : DimReg) (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) : ℂ → ℂ :=
-  sorry
+  Finsupp.linearCombination ℂ (termUVValueD (th := th) D) (regionRemainderExpr th ct T Γ i x Q μr)
 
 /-- **[R.15a.d2] Dim-reg value of the `d`-extended remainder** `DR[r_d]` (B21 (c2.0)): the
 dim-reg value [GE.17] of the remainder `Γ − ∑_R C_R Γ` minus the dim-reg value [R.15a.d1] of its UV
@@ -97,6 +129,32 @@ subtractions, i.e. the remainder with its UV subtractions kept in `d` dimensions
 noncomputable def remainderValueDExt (D : DimReg) (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) : ℂ :=
   GE.evalD D (regionRemainderExpr th ct T Γ i x Q μr) ε - remainderUVValueD D th ct T Γ i x Q μr ε
+
+/-- **[R.15a.d1c]** A term on which [GE.14] is not identically `0` and which has no `uvSub`
+entries has no UV-subtraction value. -/
+theorem termUVValueD_of_uvSub_nil (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ)
+    (h0 : (t.pdfCt.isSome || t.kin.pdf.isSome || GE.hasCt (Γ := Γ)) = false)
+    (h : t.uvSub = []) : termUVValueD D t = 0 := by
+  funext ε
+  simp only [termUVValueD, h0, h]
+  split_ifs <;> simp_all
+
+/-- **[R.15a.d1d]** On a counterterm graph the UV-subtraction value [R.15a.d1b] of a term is its
+whole dim-reg value [GE.15]. -/
+theorem termUVValueD_of_hasCt (D : DimReg) {Γ : CutGraph th.nf} (h : GE.hasCt (Γ := Γ) = true)
+    (t : GE.Term Γ) : termUVValueD D t = GE.termEvalD D t := by
+  funext ε
+  simp [termUVValueD, h]
+
+/-- **[R.15a.d2a]** On a counterterm graph the `d`-extended remainder [R.15a.d2] is `0`, as is
+its 4-dimensional integrand ([GE.14]). -/
+theorem remainderValueDExt_of_hasCt (D : DimReg) (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ)
+    (h : GE.hasCt (Γ := Γ) = true) (ε : ℂ) :
+    remainderValueDExt D th ct T Γ i x Q μr ε = 0 := by
+  have e : termUVValueD (th := th) D = GE.termEvalD (Γ := Γ) D :=
+    funext (termUVValueD_of_hasCt D h)
+  simp only [remainderValueDExt, remainderUVValueD, GE.evalD, e, sub_self]
 
 /-- **[R.15a.d3] Transverse dim-reg value** in `2 − 2ε` transverse dimensions of a radial
 integrand with admissibility data `A`: `Ω_{2−2ε} · DR_{2−2ε}[f]` ([P0], split radius `1`). -/

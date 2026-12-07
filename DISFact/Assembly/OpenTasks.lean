@@ -40,8 +40,10 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
     DimRegContinuityAt ren T k i x μr G := by
   sorry
 
-/-- **[R.15c.2] (TODO)** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at
-the photon vertex, `ctQuark` on the quark line; [GE.15d] with the Q-H1 rules). -/
+/-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at
+the photon vertex, `ctQuark` on the quark line; [GE.15d] with the Q-H1 rules). Trivial with
+[R.15a.d1]: the 4-d remainder integrand ([GE.14]) and the `d`-extended remainder [R.15a.d2a]
+of a counterterm graph are both `0` (empty outer space). -/
 theorem dimRegContinuity_counterterm (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
     (hLR : LeadingRegions.InclusiveDIS ren T) (i : StructFn)
@@ -50,7 +52,28 @@ theorem dimRegContinuity_counterterm (ren : MSbarScheme th radialDimReg) (hren :
     (hrem : ∀ᶠ Q in atTop, Integrable
       (sumCuts 2 G fun Γ => regionRemainder th ren.ct T Γ i x Q μr) (fwdMeasure G)) :
     DimRegContinuityAt ren T 2 i x μr G := by
-  sorry
+  have hct' : ∀ s : Fin G.nV → Bool, GE.hasCt (Γ := (⟨G, s⟩ : CutGraph th.nf)) = true := by
+    intro s
+    obtain ⟨v, hv⟩ := hct
+    simp only [GE.hasCt, List.any_eq_true, List.mem_finRange, true_and]
+    exact ⟨v, hv⟩
+  filter_upwards with Q
+  refine ⟨Empty, inferInstance, 0, fun _ ω => ω.elim, fun _ ω => ω.elim, fun ω => ω.elim,
+    integrable_zero_measure, by simp,
+    Filter.Eventually.of_forall fun ε => ⟨aestronglyMeasurable_zero_measure _, by simp⟩,
+    Filter.Eventually.of_forall fun ε => ?_, ?_⟩
+  · rw [integral_zero_measure]
+    exact Finset.sum_eq_zero fun s _ => remainderValueDExt_of_hasCt _ _ _ _ _ _ _ _ _ (hct' s) ε
+  · rw [integral_zero_measure]
+    have h0 : sumCuts 2 G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) = 0 := by
+      funext ℓ
+      refine Finset.sum_eq_zero fun s _ => ?_
+      have ht : ∀ t : GE.Term (⟨G, s⟩ : CutGraph th.nf), GE.termEval t = 0 := fun t => by
+        funext ℓ
+        simp [GE.termEval, hct' s]
+      simp [regionRemainder, GE.eval, Finsupp.linearCombination_apply, ht]
+    rw [h0]
+    simp
 
 /-- **[R.15c.3] (TODO)** The H5 clause `dimReg` for the gluon-initiated one-loop forward graphs
 (`γ* g → q q̄`), without counterterm vertices. -/
