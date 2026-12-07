@@ -643,7 +643,10 @@ def freshLabel (w : List (Atom V)) : ℕ := (w.filterMap Atom.label?).foldr max 
 /-- **[N.U11] CDR of a flat term** (Q-G6 (a)), as `(degree 0, coefficient of l_T²)`:
 no `l̸_T`: unchanged; an odd number: `0` (angular average); two:
 `l̸ M l̸ ↦ (l_T²/(d − 2)) (γ^a M γ_a − n̸ M n̸̄ − n̸̄ M n̸)` with a fresh label `a` (the transverse
-metric `g_T = g − n n̄ − n̄ n`); four or more: `none` (not needed at one loop). -/
+metric `g_T = g − n n̄ − n̄ n`); four or more: `none` (not needed at one loop).
+
+**All-orders:** degree ≥ 4 in `l̸_T` gives `none`; all orders needs higher-rank angular averages
+(#51). -/
 noncomputable def cdrTerm (n nb : V) (d : ℂ) (t : FTerm V) : Option (List (FTerm V) × List (FTerm V)) :=
   if ltCount t.2 = 0 then some ([t], [])
   else if ltCount t.2 % 2 = 1 then some ([], [])

@@ -1,0 +1,97 @@
+name: Contributor PR checks
+
+# `pull_request` (never `pull_request_target`): fork PRs get a read-only token and no secrets.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contrib-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      # Trusted scripts come from the base branch; the PR head is only read as data.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IS_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          flag=""
+          if [ "$IS_FORK" = "true" ]; then flag="--enforce-paths"; fi
+          set +e
+          python3 -I base/scripts/contrib_scan.py head "$BASE_SHA" "$HEAD_SHA" $flag > scan.md
+          rc=$?
+          cat scan.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+  build:
+    needs: scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+
+  freeze:
+    needs: scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          persist-credentials: false
+      - name: Build base and dump signatures
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: base
+          test: false
+          lint: false
+      - name: Dump base signatures
+        working-directory: base
+        run: lake env lean scripts/print_signatures.lean > ../base-sigs.txt
+      - name: Build head
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: head
+          test: false
+          lint: false
+      - name: Dump head signatures (script from base)
+        working-directory: head
+        run: lake env lean ../base/scripts/print_signatures.lean > ../head-sigs.txt
+      - name: Compare
+        env:
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          flag=""
+          if echo "$LABELS" | grep -q '"statement-change-approved"'; then flag="--approved"; fi
+          set +e
+          python3 -I base/scripts/contrib_compare.py base-sigs.txt head-sigs.txt $flag > compare.md
+          rc=$?
+          cat compare.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc

@@ -7,7 +7,6 @@ import DISFact.Graphs.Uncross
 import DISFact.Graphs.CDREps
 import DISFact.Graphs.OfMatrix
 import DISFact.DimReg.UVSubtraction
-import DISFact.Regions.RegionDec
 
 /-!
 # Chapter 3 — Structured graph expressions: `GraphExpr Γ`, `eval`, `evalD`, `MomentumRouting`
@@ -82,16 +81,19 @@ theorem dot_photonMom_self (Pplus m x Q : ℝ) (h : xNachtmann m x Q * Pplus ≠
 
 /-! ### Momentum routing -/
 
-/-- **[GE.5] Photon charge of a vertex:** the multiple of `q` absorbed there, `+1` at the photon
-vertex (current or its counterterm, [G.9a]) left of the cut, `−1` at the one right of the cut,
-`0` elsewhere. -/
-def photonCharge (Γ : CutGraph nf) (v : Fin Γ.g.nV) : ℤ :=
+/-- **[GE.5] `q` source of a vertex:** the multiple of the external photon momentum `q` injected
+there, `+1` at a photon vertex (current or its counterterm, [G.9a]) left of the cut, `−1` at one
+right of the cut, `0` elsewhere. It is a momentum source term for the routing [GE.6], not an
+electric charge (electric charge is conserved vertex by vertex by the signatures [G.16]); the
+condition `∑ v, qSource Γ v = 0` says that the `q` entering left of the cut leaves right of it.
+(Old name: `photonCharge`; renamed by the project lead, 2026-12-06.) -/
+def qSource (Γ : CutGraph nf) (v : Fin Γ.g.nV) : ℤ :=
   if (Γ.g.kind v).photonFlavor.isSome then (if Γ.side v then 1 else -1) else 0
 
 /-- **[GE.6] Momentum routing** of a cut graph (`NOTES/agent-D.md` §4.1; B18 decision S1). The
 momentum flowing out of `vtx h` along the line of `h` is `∑ⱼ loopCoeff h j · ℓⱼ + qCoeff h · q`.
 It is antisymmetric under `pair`, conserved at every vertex (the outgoing momenta at a vertex add
-up to `photonCharge v · q`; at the target this is H3 conservation), and each loop momentum is the
+up to `qSource v · q`; at the target this is H3 conservation), and each loop momentum is the
 momentum of a coordinate half-edge `coord j`, up to a multiple of `q` (`ℓⱼ + qCoeff (coord j) · q`:
 `q` may flow along a coordinate line, e.g. the cut quark, which keeps `q` out of the target and of
 the collinear subgraphs, interface Q-I6). -/
@@ -103,7 +105,7 @@ structure MomentumRouting (Γ : CutGraph nf) where
   pair_loop : ∀ h, loopCoeff (Γ.g.pair h) = -loopCoeff h
   pair_q : ∀ h, qCoeff (Γ.g.pair h) = -qCoeff h
   cons_loop : ∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, loopCoeff h = 0
-  cons_q : ∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff h = photonCharge Γ v
+  cons_q : ∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff h = qSource Γ v
   /-- the coordinate half-edge of each loop momentum -/
   coord : Fin Γ.g.loops → Fin Γ.g.nH
   coord_loop : ∀ j, loopCoeff (coord j) = Pi.single j 1
@@ -140,15 +142,6 @@ def isRoot (v : Fin Γ.g.nV) : Bool :=
   | some r => v == r
   | none => v.val == 0
 
-/-- **[GE.7a4] Orientation sign of `q`:** the photon charge [GE.5] of the root, `+1` if the
-root photon vertex is left of the cut, `−1` if it is right of it (`1` without photon vertices).
-The two photon orientations of one forward graph share the routing up to this sign (decision on
-#11, project lead 2026-12-04). -/
-def rootSign : ℤ :=
-  match (List.finRange Γ.g.nV).find? (fun u => (Γ.g.kind u).photonFlavor.isSome) with
-  | some r => photonCharge Γ r
-  | none => 1
-
 /-- **[GE.7b] Breadth-first search** from the root [GE.7a'] through the allowed half-edges,
 `n` sweeps on top of `init`. -/
 def bfsFrom (allowed : Fin Γ.g.nH → Bool) (init : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))) :
@@ -177,26 +170,33 @@ def bfs : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
 /-- **[GE.7c] Up half-edge** of a vertex in the spanning tree (`none` at the root). -/
 def up (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) := (bfs Γ v).bind id
 
-/-- **[GE.7c'] Search for `q`'s path** from the root (the left photon vertex) through the lines
-with no end in the avoided vertex set `S` (`S = ∅`: all lines; Q-I6). -/
+/-- **[GE.7c'] The `q` search tree:** the up half-edge of each vertex in a breadth-first search from
+the root [GE.7a'] through the lines with no end in the avoided vertex set `S` (`S = ∅`: all lines;
+Q-I6). `q` flows along this tree [GE.7m]. -/
 def qUp (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) :=
   (bfsFrom Γ (fun h => decide (Γ.g.vtx h ∉ S) && decide (Γ.g.vtx (Γ.g.pair h) ∉ S)) (rootInit Γ)
     Γ.g.nV v).bind id
 
-/-- **[GE.7c''] The `q` path:** the up half-edges of the shortest path from the photon vertex right
-of the cut back to the root (empty if there is none). -/
-def qPathAux (S : Finset (Fin Γ.g.nV)) : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nH)
-  | 0, _ => []
-  | n + 1, v => match qUp Γ S v with
-    | some h => h :: qPathAux S n (Γ.g.vtx (Γ.g.pair h))
+/-- **[GE.7c''] Parent in the `q` search tree** [GE.7c'] (`none` at the root and at the vertices the
+search does not reach). -/
+def qParent (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) : Option (Fin Γ.g.nV) :=
+  (qUp Γ S v).map fun h => Γ.g.vtx (Γ.g.pair h)
+
+/-- **[GE.7c'''] Path to the root in the `q` search tree** (with `n` steps of fuel). -/
+def qTreePath (S : Finset (Fin Γ.g.nV)) : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nV)
+  | 0, u => [u]
+  | n + 1, u => u :: match qParent Γ S u with
+    | some p => qTreePath S n p
     | none => []
 
-/-- **[GE.7c'''] The `q` path** from the photon vertex that is not the root. -/
-def qPath (S : Finset (Fin Γ.g.nV)) : List (Fin Γ.g.nH) :=
-  match (List.finRange Γ.g.nV).find? (fun u =>
-      (Γ.g.kind u).photonFlavor.isSome && !isRoot Γ u) with
-  | some r => qPathAux Γ S Γ.g.nV r
-  | none => []
+/-- **[GE.7c4]** `u` lies in the subtree of `v` in the `q` search tree. -/
+def inQSubtree (S : Finset (Fin Γ.g.nV)) (v u : Fin Γ.g.nV) : Bool :=
+  (qTreePath Γ S Γ.g.nV u).contains v
+
+/-- **[GE.7c5] `q` leaving a subtree:** the total `q` source [GE.5] of the subtree of `v` in the
+`q` search tree, i.e. the multiple of `q` that leaves it through the up half-edge of `v`. -/
+def subQ (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) : ℤ :=
+  ∑ u, if inQSubtree Γ S v u then qSource Γ u else 0
 
 /-- **[GE.7d]** A half-edge lies on the spanning tree. -/
 def isTree (h : Fin Γ.g.nH) : Bool :=
@@ -229,8 +229,7 @@ def chordCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin 
     else if (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩ = Γ.g.pair h then -1 else 0
 
 /-- **[GE.7j] Subtree flows:** the momentum leaving the subtree of `v` through its up half-edge,
-i.e. the sum over the subtree of the photon charges minus the chord momenta leaving each
-vertex. -/
+i.e. minus the sum over the subtree of the chord momenta leaving each vertex. -/
 def subLoop (hlen : (chords Γ).length = Γ.g.loops) (v : Fin Γ.g.nV) : Fin Γ.g.loops → ℤ :=
   fun j => ∑ u, if inSubtree Γ v u then -∑ h ∈ Γ.g.halfEdgesAt u, chordCoeff hlen h j else 0
 
@@ -240,13 +239,19 @@ def loopCoeff (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) : Fin �
   else if up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then -subLoop hlen (Γ.g.vtx (Γ.g.pair h))
   else chordCoeff hlen h
 
-/-- **[GE.7m] Candidate `q` coefficients:** `q` flows along the shortest path [GE.7c'''] between
-the photon vertices, from the left one to the right one: with `σ` the orientation sign [GE.7a4],
-`σ` out of each path vertex towards the non-root photon vertex, `−σ` on the opposite half-edge,
-`0` elsewhere. Only `σ` depends on the cut. -/
+/-- **[GE.7m] Candidate `q` coefficients** (tree flow, project lead 2026-12-06): `q` flows only along
+the `q` search tree [GE.7c'] (lines with no end in `S`); the up half-edge of `v` carries the `q`
+source [GE.5] of the subtree of `v` [GE.7c5], its pair the opposite, every other half-edge `0`.
+This conserves `q` at every vertex for any number of photon vertices with total source `0`
+(Kirchhoff's law on the tree), and for two photon vertices it is the shortest path between them.
+Only the signs of the sources depend on the cut. (Old: `q` along the shortest path from the root to
+one other photon vertex, times the root's source; that fails with more than two photon
+vertices.) -/
 def qCoeff (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) : ℤ :=
-  rootSign Γ *
-    if (qPath Γ S).contains h then -1 else if (qPath Γ S).contains (Γ.g.pair h) then 1 else 0
+  if qUp Γ S (Γ.g.vtx h) = some h then subQ Γ S (Γ.g.vtx h)
+  else if qUp Γ S (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then
+    -subQ Γ S (Γ.g.vtx (Γ.g.pair h))
+  else 0
 
 /-- **[GE.7n] Candidate coordinates:** the chord representatives. -/
 def coord (hlen : (chords Γ).length = Γ.g.loops) (j : Fin Γ.g.loops) : Fin Γ.g.nH :=
@@ -257,7 +262,7 @@ def Checks (S : Finset (Fin Γ.g.nV)) (hlen : (chords Γ).length = Γ.g.loops) :
   (∀ h, loopCoeff hlen (Γ.g.pair h) = -loopCoeff hlen h) ∧
   (∀ h, qCoeff S (Γ.g.pair h) = -qCoeff S h) ∧
   (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, loopCoeff hlen h = 0) ∧
-  (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff S h = photonCharge Γ v) ∧
+  (∀ v, ∑ h ∈ Γ.g.halfEdgesAt v, qCoeff S h = qSource Γ v) ∧
   (∀ j, loopCoeff hlen (coord hlen j) = Pi.single j 1)
 
 instance (S : Finset (Fin Γ.g.nV)) (hlen : (chords Γ).length = Γ.g.loops) :
@@ -282,14 +287,927 @@ def canonicalRoutingAvoiding (Γ : CutGraph nf) (S : Finset (Fin Γ.g.nV)) :
 def canonicalRouting (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
   canonicalRoutingAvoiding Γ ∅
 
-/-- **[GE.7q] (TODO) Existence of the canonical routing.** For a well-formed cut graph with at
-least one vertex and total photon charge `0` (every DIS and PDF cut graph), the spanning-tree
-routing passes its checks. Proof plan: the BFS with `nV` sweeps reaches every vertex
-(connectedness); the chords number `nH/2 − (nV − 1) = loops`; conservation at a non-root vertex
-holds because the up flow is the subtree sum, and at the root because the total charge is `0`. -/
+/-! ### Existence of the canonical routing [GE.7q]
+
+The search [GE.7b], [GE.7c'] builds a spanning tree (an invariant gives every recorded vertex a
+parent of smaller rank; connectedness makes `nV` sweeps reach every vertex). On any rooted tree,
+the subtree-sum coefficients obey Kirchhoff's law ([GE.7q.h45]); this gives conservation of `q`
+and of the loop momenta. The tree has `nV − 1` lines, so there are `loops` chords. -/
+
+namespace Canon
+
+variable {Γ : CutGraph nf}
+
+/-- **[GE.7q.h0]** A search state [GE.7a]: per vertex, unvisited, the root, or its up half-edge. -/
+abbrev VisMap (Γ : CutGraph nf) : Type := Fin Γ.g.nV → Option (Option (Fin Γ.g.nH))
+
+/-- **[GE.7q.h1]** One step of the breadth-first sweep [GE.7a] (the body of its fold). -/
+def stepFn (Γ : CutGraph nf) (allowed : Fin Γ.g.nH → Bool)
+    (vis : VisMap Γ) (h : Fin Γ.g.nH) :
+    VisMap Γ :=
+  if allowed h then
+    match vis (Γ.g.vtx h), vis (Γ.g.vtx (Γ.g.pair h)) with
+    | none, some _ => Function.update vis (Γ.g.vtx h) (some (some h))
+    | _, _ => vis
+  else vis
+
+/-- **[GE.7q.h2]** A sweep is the fold of its steps. -/
+theorem bfsStep_eq (allowed : Fin Γ.g.nH → Bool) (vis : VisMap Γ) :
+    bfsStep Γ allowed vis = (List.finRange Γ.g.nH).foldl (stepFn Γ allowed) vis := rfl
+
+/-- **[GE.7q.h3]** A step either changes nothing or records an allowed half-edge at an unvisited
+vertex whose other end is visited. -/
+theorem stepFn_cases (allowed : Fin Γ.g.nH → Bool) (vis : VisMap Γ)
+    (h : Fin Γ.g.nH) :
+    stepFn Γ allowed vis h = vis ∨ (allowed h = true ∧ vis (Γ.g.vtx h) = none ∧
+      vis (Γ.g.vtx (Γ.g.pair h)) ≠ none ∧
+      stepFn Γ allowed vis h = Function.update vis (Γ.g.vtx h) (some (some h))) := by
+  unfold stepFn
+  by_cases ha : allowed h = true
+  · simp only [ha, ↓reduceIte]
+    split
+    next x h1 h2 => exact Or.inr ⟨trivial, h1, by simp [h2], rfl⟩
+    next => exact Or.inl rfl
+  · simp [ha]
+
+/-- **[GE.7q.h4]** A step does not change a visited vertex. -/
+theorem stepFn_mono (allowed : Fin Γ.g.nH → Bool) (vis : VisMap Γ)
+    (h : Fin Γ.g.nH) (v : Fin Γ.g.nV) (hv : vis v ≠ none) : stepFn Γ allowed vis h v = vis v := by
+  rcases stepFn_cases allowed vis h with e | ⟨-, h1, -, e⟩
+  · rw [e]
+  · rw [e, Function.update_of_ne]
+    rintro rfl; exact hv h1
+
+/-- **[GE.7q.h5]** After the step of an allowed half-edge whose other end is visited, its vertex is
+visited. -/
+theorem stepFn_grow (allowed : Fin Γ.g.nH → Bool) (vis : VisMap Γ)
+    (h : Fin Γ.g.nH) (ha : allowed h = true) (hp : vis (Γ.g.vtx (Γ.g.pair h)) ≠ none) :
+    stepFn Γ allowed vis h (Γ.g.vtx h) ≠ none := by
+  by_cases h0 : vis (Γ.g.vtx h) = none
+  · obtain ⟨z, hz⟩ := Option.ne_none_iff_exists'.mp hp
+    simp [stepFn, ha, h0, hz]
+  · rw [stepFn_mono allowed vis h _ h0]; exact h0
+
+/-- **[GE.7q.h6]** The search invariant: only the root is marked as root, and every recorded up
+half-edge sits at its vertex and leads to a visited vertex of smaller rank. -/
+def BfsInv (Γ : CutGraph nf) (vis : VisMap Γ) : Prop :=
+  (∀ v, vis v = some none ↔ isRoot Γ v = true) ∧
+  ∃ rk : Fin Γ.g.nV → ℕ, ∀ v h, vis v = some (some h) →
+    Γ.g.vtx h = v ∧ vis (Γ.g.vtx (Γ.g.pair h)) ≠ none ∧ rk (Γ.g.vtx (Γ.g.pair h)) < rk v
+
+/-- **[GE.7q.h7]** A step preserves the search invariant. -/
+theorem stepFn_inv (allowed : Fin Γ.g.nH → Bool) (vis : VisMap Γ)
+    (h : Fin Γ.g.nH) (hI : BfsInv Γ vis) : BfsInv Γ (stepFn Γ allowed vis h) := by
+  rcases stepFn_cases allowed vis h with e | ⟨-, h1, h2, e⟩
+  · rw [e]; exact hI
+  obtain ⟨hr, rk, hrk⟩ := hI
+  have hne : Γ.g.vtx (Γ.g.pair h) ≠ Γ.g.vtx h := fun hh => h2 (hh ▸ h1)
+  rw [e]
+  refine ⟨fun v => ?_, Function.update rk (Γ.g.vtx h) (rk (Γ.g.vtx (Γ.g.pair h)) + 1), fun v e' he => ?_⟩
+  · by_cases hv : v = Γ.g.vtx h
+    · subst hv
+      rw [Function.update_self]
+      constructor
+      · intro hh; cases hh
+      · intro hroot; have := (hr _).mpr hroot; rw [h1] at this; cases this
+    · rw [Function.update_of_ne hv]; exact hr v
+  · by_cases hv : v = Γ.g.vtx h
+    · subst hv
+      rw [Function.update_self] at he
+      cases he
+      refine ⟨rfl, ?_, ?_⟩
+      · rw [Function.update_of_ne hne]; exact h2
+      · rw [Function.update_of_ne hne, Function.update_self]; omega
+    · rw [Function.update_of_ne hv] at he
+      obtain ⟨a1, a2, a3⟩ := hrk v e' he
+      have hpe : Γ.g.vtx (Γ.g.pair e') ≠ Γ.g.vtx h := fun hh => a2 (hh ▸ h1)
+      refine ⟨a1, ?_, ?_⟩
+      · rw [Function.update_of_ne hpe]; exact a2
+      · rw [Function.update_of_ne hpe, Function.update_of_ne hv]; exact a3
+
+/-- **[GE.7q.h8]** A sequence of steps does not change a visited vertex. -/
+theorem foldl_mono (allowed : Fin Γ.g.nH → Bool) (l : List (Fin Γ.g.nH)) :
+    ∀ (vis : VisMap Γ) v, vis v ≠ none →
+      l.foldl (stepFn Γ allowed) vis v = vis v := by
+  induction l with
+  | nil => intro vis v _; rfl
+  | cons e es ih =>
+    intro vis v hv
+    rw [List.foldl_cons, ih _ v (by rw [stepFn_mono allowed vis e v hv]; exact hv),
+      stepFn_mono allowed vis e v hv]
+
+/-- **[GE.7q.h9]** A sequence of steps preserves the search invariant. -/
+theorem foldl_inv (allowed : Fin Γ.g.nH → Bool) (l : List (Fin Γ.g.nH)) :
+    ∀ (vis : VisMap Γ), BfsInv Γ vis →
+      BfsInv Γ (l.foldl (stepFn Γ allowed) vis) := by
+  induction l with
+  | nil => intro vis h; exact h
+  | cons e es ih => intro vis h; exact ih _ (stepFn_inv allowed vis e h)
+
+/-- **[GE.7q.h10]** After a sequence of steps containing an allowed half-edge whose other end is
+visited, its vertex is visited. -/
+theorem foldl_grow (allowed : Fin Γ.g.nH → Bool) (l : List (Fin Γ.g.nH)) :
+    ∀ (vis : VisMap Γ) h, h ∈ l → allowed h = true →
+      vis (Γ.g.vtx (Γ.g.pair h)) ≠ none → l.foldl (stepFn Γ allowed) vis (Γ.g.vtx h) ≠ none := by
+  induction l with
+  | nil => intro vis h hh; simp at hh
+  | cons e es ih =>
+    intro vis h hh ha hp
+    rw [List.foldl_cons]
+    rcases List.mem_cons.mp hh with rfl | hh
+    · have := stepFn_grow allowed vis h ha hp
+      rw [foldl_mono allowed es _ _ this]; exact this
+    · apply ih _ h hh ha
+      by_cases hq : vis (Γ.g.vtx (Γ.g.pair h)) = none
+      · exact absurd hq hp
+      · rw [stepFn_mono allowed vis e _ hq]; exact hq
+
+/-- **[GE.7q.h11]** A sweep does not change a visited vertex. -/
+theorem bfsStep_mono (allowed : Fin Γ.g.nH → Bool) (vis : VisMap Γ)
+    (v : Fin Γ.g.nV) (hv : vis v ≠ none) : bfsStep Γ allowed vis v = vis v := by
+  rw [bfsStep_eq]; exact foldl_mono allowed _ vis v hv
+
+/-- **[GE.7q.h12]** A sweep preserves the search invariant. -/
+theorem bfsStep_inv (allowed : Fin Γ.g.nH → Bool) (vis : VisMap Γ)
+    (hI : BfsInv Γ vis) : BfsInv Γ (bfsStep Γ allowed vis) := by
+  rw [bfsStep_eq]; exact foldl_inv allowed _ vis hI
+
+/-- **[GE.7q.h13]** After a sweep, every vertex with an allowed line to a visited vertex is
+visited. -/
+theorem bfsStep_grow (allowed : Fin Γ.g.nH → Bool) (vis : VisMap Γ)
+    (h : Fin Γ.g.nH) (ha : allowed h = true) (hp : vis (Γ.g.vtx (Γ.g.pair h)) ≠ none) :
+    bfsStep Γ allowed vis (Γ.g.vtx h) ≠ none := by
+  rw [bfsStep_eq]; exact foldl_grow allowed _ vis h (List.mem_finRange h) ha hp
+
+/-- **[GE.7q.h14]** The search does not change a vertex visited initially. -/
+theorem bfsFrom_mono (allowed : Fin Γ.g.nH → Bool) (init : VisMap Γ)
+    (n : ℕ) (v : Fin Γ.g.nV) (hv : init v ≠ none) : bfsFrom Γ allowed init n v = init v := by
+  induction n with
+  | zero => rfl
+  | succ n ih => show bfsStep Γ allowed _ v = _; rw [bfsStep_mono allowed _ v (by rw [ih]; exact hv), ih]
+
+/-- **[GE.7q.h15]** The search preserves the search invariant. -/
+theorem bfsFrom_inv (allowed : Fin Γ.g.nH → Bool) (init : VisMap Γ)
+    (hI : BfsInv Γ init) (n : ℕ) : BfsInv Γ (bfsFrom Γ allowed init n) := by
+  induction n with
+  | zero => exact hI
+  | succ n ih => exact bfsStep_inv allowed _ ih
+
+/-- **[GE.7q.h16]** In a connected graph, a partial visit with a visited and an unvisited vertex has
+a line from an unvisited to a visited vertex. -/
+theorem exists_frontier (hc : Γ.g.Connected) (vis : VisMap Γ)
+    (a b : Fin Γ.g.nV) (ha : vis a ≠ none) (hb : vis b = none) :
+    ∃ h, vis (Γ.g.vtx h) = none ∧ vis (Γ.g.vtx (Γ.g.pair h)) ≠ none := by
+  have key : ∀ c, Relation.ReflTransGen (fun x y => ∃ h, Γ.g.vtx h = x ∧ Γ.g.vtx (Γ.g.pair h) = y) a c →
+      vis c ≠ none ∨ ∃ h, vis (Γ.g.vtx h) = none ∧ vis (Γ.g.vtx (Γ.g.pair h)) ≠ none := by
+    intro c hac
+    induction hac with
+    | refl => exact Or.inl ha
+    | @tail x y _ hxy ih =>
+      obtain ⟨e, he1, he2⟩ := hxy
+      rcases ih with hx | hx
+      · by_cases hy : vis y = none
+        · refine Or.inr ⟨Γ.g.pair e, ?_, ?_⟩
+          · rw [he2]; exact hy
+          · rw [Γ.g.pair_invol, he1]; exact hx
+        · exact Or.inl hy
+      · exact Or.inr hx
+  rcases key b (hc a b) with h | h
+  · exact absurd hb h
+  · exact h
+
+/-- **[GE.7q.h17]** The visited vertices. -/
+def visitedSet (vis : VisMap Γ) : Finset (Fin Γ.g.nV) :=
+  univ.filter fun v => vis v ≠ none
+
+/-- **[GE.7q.h18]** After `n` sweeps through all lines from a nonempty start, every vertex is
+visited or at least `n + 1` are. -/
+theorem bfsFrom_cover (allowed : Fin Γ.g.nH → Bool) (hall : ∀ h, allowed h = true)
+    (hc : Γ.g.Connected) (init : VisMap Γ) (a : Fin Γ.g.nV)
+    (ha : init a ≠ none) (n : ℕ) :
+    (∀ v, bfsFrom Γ allowed init n v ≠ none) ∨ n + 1 ≤ (visitedSet (bfsFrom Γ allowed init n)).card := by
+  induction n with
+  | zero =>
+    right
+    simp only [zero_add, Nat.one_le_iff_ne_zero, ne_eq, Finset.card_eq_zero]
+    intro h0
+    have : a ∈ visitedSet (bfsFrom Γ allowed init 0) := by
+      show a ∈ visitedSet init
+      simp only [visitedSet, mem_filter, mem_univ, true_and]; exact ha
+    rw [h0] at this; simp at this
+  | succ n ih =>
+    set F := bfsFrom Γ allowed init n
+    have hFa : F a ≠ none := by
+      show bfsFrom Γ allowed init n a ≠ none
+      rw [bfsFrom_mono allowed init n a ha]; exact ha
+    have hsub : visitedSet F ⊆ visitedSet (bfsStep Γ allowed F) := by
+      intro v hv
+      simp only [visitedSet, mem_filter, mem_univ, true_and] at hv ⊢
+      rw [bfsStep_mono allowed F v hv]; exact hv
+    by_cases hall' : ∀ v, bfsStep Γ allowed F v ≠ none
+    · exact Or.inl hall'
+    · right
+      simp only [not_forall, not_not] at hall'
+      obtain ⟨b, hb⟩ := hall'
+      have hbF : F b = none := by
+        by_contra hh; rw [bfsStep_mono allowed F b hh] at hb; exact hh hb
+      rcases ih with ih | ih
+      · exact absurd hbF (ih b)
+      obtain ⟨h, h1, h2⟩ := exists_frontier hc F a b hFa hbF
+      have hnew := bfsStep_grow allowed F h (hall h) h2
+      have hss : visitedSet F ⊂ visitedSet (bfsStep Γ allowed F) := by
+        refine Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun heq => ?_⟩
+        have : Γ.g.vtx h ∈ visitedSet (bfsStep Γ allowed F) := by simp [visitedSet, hnew]
+        rw [← heq] at this; simp [visitedSet, h1] at this
+      have := Finset.card_lt_card hss
+      show n + 1 + 1 ≤ (visitedSet (bfsStep Γ allowed F)).card
+      omega
+
+/-- **[GE.7q.h19]** In a connected graph, `nV` sweeps through all lines from a nonempty start visit
+every vertex. -/
+theorem bfsFrom_all (allowed : Fin Γ.g.nH → Bool) (hall : ∀ h, allowed h = true)
+    (hc : Γ.g.Connected) (init : VisMap Γ) (a : Fin Γ.g.nV)
+    (ha : init a ≠ none) : ∀ v, bfsFrom Γ allowed init Γ.g.nV v ≠ none := by
+  rcases bfsFrom_cover allowed hall hc init a ha Γ.g.nV with h | h
+  · exact h
+  · have : (visitedSet (bfsFrom Γ allowed init Γ.g.nV)).card ≤ Γ.g.nV := by
+      simpa using Finset.card_le_univ (visitedSet (bfsFrom Γ allowed init Γ.g.nV))
+    omega
+
+/-- **[GE.7q.h20]** A graph with a vertex has exactly one root [GE.7a']. -/
+theorem root_exists (hV : 0 < Γ.g.nV) : ∃ r, ∀ v, isRoot Γ v = true ↔ v = r := by
+  unfold isRoot
+  split
+  · next r _ => exact ⟨r, fun v => by simp⟩
+  · exact ⟨⟨0, hV⟩, fun v => by simp [Fin.ext_iff]⟩
+
+/-- **[GE.7q.h21]** The start of the search satisfies the search invariant. -/
+theorem rootInit_inv : BfsInv Γ (rootInit Γ) := by
+  refine ⟨fun v => ?_, fun _ => 0, fun v h hv => ?_⟩
+  · unfold rootInit; split <;> simp_all
+  · unfold rootInit at hv; split at hv <;> simp at hv
+
+
+/-! ### Generic trees -/
+
+section Tree
+attribute [local instance 10] Classical.propDecidable
+variable (Γ)
+
+/-- **[GE.7q.h22]** The parent map of an up-half-edge function. -/
+def treePar (up : Fin Γ.g.nV → Option (Fin Γ.g.nH)) (v : Fin Γ.g.nV) : Option (Fin Γ.g.nV) :=
+  (up v).map fun h => Γ.g.vtx (Γ.g.pair h)
+
+/-- **[GE.7q.h23]** The path to the root along a parent map (with `n` steps of fuel); `path` [GE.7g]
+and `qTreePath` [GE.7c'''] are instances. -/
+def treePath (par : Fin Γ.g.nV → Option (Fin Γ.g.nV)) : ℕ → Fin Γ.g.nV → List (Fin Γ.g.nV)
+  | 0, u => [u]
+  | n + 1, u => u :: match par u with
+    | some p => treePath par n p
+    | none => []
+
+/-- **[GE.7q.h24]** The `k`-th ancestor along a parent map. -/
+def iterPar (par : Fin Γ.g.nV → Option (Fin Γ.g.nV)) : ℕ → Fin Γ.g.nV → Option (Fin Γ.g.nV)
+  | 0, u => some u
+  | k + 1, u => (par u).bind (iterPar par k)
+
+/-- **[GE.7q.h25]** A rooted spanning tree given by up half-edges: each sits at its vertex, only the
+root has none, and parents have smaller rank. -/
+structure IsTree (up : Fin Γ.g.nV → Option (Fin Γ.g.nH)) (r : Fin Γ.g.nV) : Prop where
+  vtx_up : ∀ v h, up v = some h → Γ.g.vtx h = v
+  none_iff : ∀ v, up v = none ↔ v = r
+  rank : ∃ rk : Fin Γ.g.nV → ℕ, ∀ v h, up v = some h → rk (Γ.g.vtx (Γ.g.pair h)) < rk v
+
+/-- **[GE.7q.h26]** Subtree sums of a vertex weight; `subQ` [GE.7c5] and `subLoop` [GE.7j] are
+instances. -/
+def treeSub (up : Fin Γ.g.nV → Option (Fin Γ.g.nH)) (w : Fin Γ.g.nV → ℤ) (v : Fin Γ.g.nV) : ℤ :=
+  ∑ u, if (treePath Γ (treePar Γ up) Γ.g.nV u).contains v then w u else 0
+
+/-- **[GE.7q.h27]** Tree-flow coefficients of a vertex weight; `qCoeff` [GE.7m] and the tree part of
+`loopCoeff` [GE.7l] are instances. -/
+def treeCoeff (up : Fin Γ.g.nV → Option (Fin Γ.g.nH)) (w : Fin Γ.g.nV → ℤ) (h : Fin Γ.g.nH) : ℤ :=
+  if up (Γ.g.vtx h) = some h then treeSub Γ up w (Γ.g.vtx h)
+  else if up (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then -treeSub Γ up w (Γ.g.vtx (Γ.g.pair h))
+  else 0
+
+variable {Γ}
+variable {up : Fin Γ.g.nV → Option (Fin Γ.g.nH)} {r : Fin Γ.g.nV}
+
+/-- **[GE.7q.h28]** A line is the up half-edge of at most one of its ends. -/
+theorem IsTree.nocycle (hT : IsTree Γ up r) (v : Fin Γ.g.nV) (h : Fin Γ.g.nH) (hv : up v = some h) :
+    up (Γ.g.vtx (Γ.g.pair h)) ≠ some (Γ.g.pair h) := by
+  intro h2
+  obtain ⟨rk, hrk⟩ := hT.rank
+  have a := hrk v h hv
+  have b := hrk _ _ h2
+  rw [Γ.g.pair_invol, hT.vtx_up v h hv] at b
+  omega
+
+/-- **[GE.7q.h29]** Ancestors compose. -/
+theorem iterPar_add (par : Fin Γ.g.nV → Option (Fin Γ.g.nV)) (i m : ℕ) (u : Fin Γ.g.nV) :
+    iterPar Γ par (i + m) u = (iterPar Γ par i u).bind (iterPar Γ par m) := by
+  induction i generalizing u with
+  | zero => simp [iterPar]
+  | succ i ih =>
+    rw [show i + 1 + m = (i + m) + 1 by omega]
+    simp only [iterPar]
+    rw [Option.bind_assoc]
+    congr 1; funext p; exact ih p
+
+/-- **[GE.7q.h30]** The `(k+1)`-th ancestor is the parent of the `k`-th. -/
+theorem iterPar_succ' (par : Fin Γ.g.nV → Option (Fin Γ.g.nV)) (k : ℕ) (u : Fin Γ.g.nV) :
+    iterPar Γ par (k + 1) u = (iterPar Γ par k u).bind par := by
+  rw [iterPar_add]; congr 1; funext p; simp [iterPar]
+
+/-- **[GE.7q.h31]** The rank drops by at least `k` from a vertex to its `k`-th ancestor. -/
+theorem IsTree.iter_rank (hT : IsTree Γ up r) :
+    ∃ rk : Fin Γ.g.nV → ℕ, ∀ k u x, iterPar Γ (treePar Γ up) k u = some x → rk x + k ≤ rk u := by
+  obtain ⟨rk, hrk⟩ := hT.rank
+  refine ⟨rk, fun k => ?_⟩
+  induction k with
+  | zero => intro u x hx; simp [iterPar] at hx; subst hx; simp
+  | succ k ih =>
+    intro u x hx
+    simp only [iterPar] at hx
+    obtain ⟨p, hp, hx⟩ := Option.bind_eq_some_iff.mp hx
+    obtain ⟨h, hh, rfl⟩ := Option.map_eq_some_iff.mp hp
+    have := ih _ _ hx
+    have := hrk u h hh
+    omega
+
+/-- **[GE.7q.h32]** A vertex is the ancestor of `u` at only one generation. -/
+theorem IsTree.iter_inj (hT : IsTree Γ up r) (u x : Fin Γ.g.nV) (i j : ℕ)
+    (hi : iterPar Γ (treePar Γ up) i u = some x) (hj : iterPar Γ (treePar Γ up) j u = some x) : i = j := by
+  obtain ⟨rk, hrk⟩ := hT.iter_rank
+  wlog hij : i ≤ j generalizing i j
+  · exact (this j i hj hi (by omega)).symm
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hij
+  rw [iterPar_add, hi, Option.bind_some] at hj
+  have := hrk m x x hj
+  omega
+
+/-- **[GE.7q.h33]** If the `k`-th ancestor exists, so do the earlier ones. -/
+theorem iterPar_prefix (par : Fin Γ.g.nV → Option (Fin Γ.g.nV)) (u : Fin Γ.g.nV) (i k : ℕ) (hik : i ≤ k)
+    (hk : iterPar Γ par k u ≠ none) : iterPar Γ par i u ≠ none := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hik
+  rw [iterPar_add] at hk
+  intro h; rw [h] at hk; exact hk rfl
+
+/-- **[GE.7q.h34]** Ancestors exist only for generations below `nV`. -/
+theorem IsTree.iter_lt (hT : IsTree Γ up r) (u x : Fin Γ.g.nV) (k : ℕ)
+    (hk : iterPar Γ (treePar Γ up) k u = some x) : k < Γ.g.nV := by
+  let f : Fin (k + 1) → Fin Γ.g.nV := fun i => (iterPar Γ (treePar Γ up) i u).getD u
+  have hf : ∀ i : Fin (k + 1), iterPar Γ (treePar Γ up) i u = some (f i) := by
+    intro i
+    have := iterPar_prefix (treePar Γ up) u i k (by omega) (by rw [hk]; simp)
+    obtain ⟨y, hy⟩ := Option.ne_none_iff_exists'.mp this
+    simp [f, hy]
+  have hinj : Function.Injective f := by
+    intro i j hij
+    exact Fin.ext (hT.iter_inj u (f i) i j (hf i) (hij ▸ hf j))
+  have := Fintype.card_le_of_injective f hinj
+  simp at this
+  omega
+
+/-- **[GE.7q.h35]** The path with `n` steps of fuel holds exactly the ancestors up to generation
+`n`. -/
+theorem mem_treePath_iff (par : Fin Γ.g.nV → Option (Fin Γ.g.nV)) (n : ℕ) (u v : Fin Γ.g.nV) :
+    v ∈ treePath Γ par n u ↔ ∃ k ≤ n, iterPar Γ par k u = some v := by
+  induction n generalizing u with
+  | zero =>
+    simp only [treePath, List.mem_singleton, Nat.le_zero, exists_eq_left, iterPar]
+    constructor
+    · rintro rfl; rfl
+    · intro h; cases h; rfl
+  | succ n ih =>
+    simp only [treePath, List.mem_cons]
+    constructor
+    · rintro (rfl | h)
+      · exact ⟨0, by omega, rfl⟩
+      · split at h
+        · next p hp =>
+          obtain ⟨k, hk, hk'⟩ := (ih p).mp h
+          exact ⟨k + 1, by omega, by simp [iterPar, hp, hk']⟩
+        · simp at h
+    · rintro ⟨k, hk, hk'⟩
+      cases k with
+      | zero => left; simp [iterPar] at hk'; exact hk'.symm
+      | succ k =>
+        right
+        simp only [iterPar] at hk'
+        obtain ⟨p, hp, hk'⟩ := Option.bind_eq_some_iff.mp hk'
+        rw [hp]
+        exact (ih p).mpr ⟨k, by omega, hk'⟩
+
+/-- **[GE.7q.h36]** The ancestor relation of a tree. -/
+def TreeAnc (up : Fin Γ.g.nV → Option (Fin Γ.g.nH)) (u v : Fin Γ.g.nV) : Prop :=
+  ∃ k, iterPar Γ (treePar Γ up) k u = some v
+
+/-- **[GE.7q.h37]** The path with `nV` steps of fuel holds exactly the ancestors. -/
+theorem IsTree.contains_iff (hT : IsTree Γ up r) (u v : Fin Γ.g.nV) :
+    (treePath Γ (treePar Γ up) Γ.g.nV u).contains v = true ↔ TreeAnc up u v := by
+  rw [List.contains_iff_mem, mem_treePath_iff]
+  constructor
+  · rintro ⟨k, -, hk⟩; exact ⟨k, hk⟩
+  · rintro ⟨k, hk⟩; exact ⟨k, (hT.iter_lt u v k hk).le, hk⟩
+
+/-- **[GE.7q.h38]** The root is an ancestor of every vertex. -/
+theorem IsTree.anc_root (hT : IsTree Γ up r) (u : Fin Γ.g.nV) : TreeAnc up u r := by
+  obtain ⟨rk, hrk⟩ := hT.rank
+  induction hn : rk u using Nat.strong_induction_on generalizing u with
+  | _ n ih =>
+    by_cases hu : u = r
+    · exact ⟨0, by simp [iterPar, hu]⟩
+    · obtain ⟨h, hh⟩ := Option.ne_none_iff_exists'.mp (fun e => hu ((hT.none_iff u).mp e))
+      obtain ⟨k, hk⟩ := ih _ (hn ▸ hrk u h hh) _ rfl
+      exact ⟨k + 1, by simp [iterPar, treePar, hh, hk]⟩
+
+/-- **[GE.7q.h39]** `v` is an ancestor of `u` iff it is `u` or the parent of an ancestor of `u`. -/
+theorem anc_step (u v : Fin Γ.g.nV) :
+    TreeAnc up u v ↔ u = v ∨ ∃ c, treePar Γ up c = some v ∧ TreeAnc up u c := by
+  constructor
+  · rintro ⟨k, hk⟩
+    cases k with
+    | zero => left; simpa [iterPar] using hk
+    | succ k =>
+      right
+      rw [iterPar_succ'] at hk
+      obtain ⟨c, hc, hk⟩ := Option.bind_eq_some_iff.mp hk
+      exact ⟨c, hk, k, hc⟩
+  · rintro (rfl | ⟨c, hc, k, hk⟩)
+    · exact ⟨0, rfl⟩
+    · exact ⟨k + 1, by rw [iterPar_succ', hk]; exact hc⟩
+
+/-- **[GE.7q.h40]** At most one child of `v` is an ancestor of `u`. -/
+theorem IsTree.child_unique (hT : IsTree Γ up r) (u v c c' : Fin Γ.g.nV)
+    (hc : treePar Γ up c = some v) (hc' : treePar Γ up c' = some v) (hu : TreeAnc up u c) (hu' : TreeAnc up u c') :
+    c = c' := by
+  obtain ⟨i, hi⟩ := hu
+  obtain ⟨j, hj⟩ := hu'
+  have h1 : iterPar Γ (treePar Γ up) (i + 1) u = some v := by rw [iterPar_succ', hi]; exact hc
+  have h2 : iterPar Γ (treePar Γ up) (j + 1) u = some v := by rw [iterPar_succ', hj]; exact hc'
+  have := hT.iter_inj u v _ _ h1 h2
+  have hij : i = j := by omega
+  subst hij
+  rw [hi] at hj; exact Option.some_injective _ hj
+
+/-- **[GE.7q.h41]** No child of `v` is an ancestor of `v`. -/
+theorem IsTree.child_ne (hT : IsTree Γ up r) (v c : Fin Γ.g.nV)
+    (hc : treePar Γ up c = some v) (hu : TreeAnc up v c) : False := by
+  obtain ⟨i, hi⟩ := hu
+  have h1 : iterPar Γ (treePar Γ up) (i + 1) v = some v := by rw [iterPar_succ', hi]; exact hc
+  have := hT.iter_inj v v (i + 1) 0 h1 rfl
+  omega
+
+/-- **[GE.7q.h42]** The number of children of `v` that are ancestors of `u`. -/
+theorem IsTree.count_children (hT : IsTree Γ up r) (u v : Fin Γ.g.nV) :
+    (∑ c ∈ univ.filter (fun c => treePar Γ up c = some v), if TreeAnc up u c then (1 : ℤ) else 0) =
+      (if TreeAnc up u v then 1 else 0) - (if u = v then 1 else 0) := by
+  classical
+  by_cases huv : u = v
+  · subst huv
+    rw [ite_eq_left (show TreeAnc up u u from ⟨0, rfl⟩), ite_eq_left rfl, sub_self]
+    apply Finset.sum_eq_zero
+    intro c hc
+    rw [ite_eq_right]
+    intro ha
+    exact hT.child_ne u c (mem_filter.mp hc).2 ha
+  · rw [ite_eq_right huv, sub_zero]
+    by_cases ha : TreeAnc up u v
+    · rw [ite_eq_left ha]
+      rcases (anc_step u v).mp ha with h | ⟨c, hc, hac⟩
+      · exact absurd h huv
+      rw [Finset.sum_eq_single c]
+      · rw [ite_eq_left hac]
+      · intro c' hc' hne
+        rw [ite_eq_right]
+        intro hac'
+        exact hne (hT.child_unique u v c' c (mem_filter.mp hc').2 hc hac' hac)
+      · intro hn; exact absurd (mem_filter.mpr ⟨mem_univ c, hc⟩) hn
+    · rw [ite_eq_right ha]
+      apply Finset.sum_eq_zero
+      intro c hc
+      rw [ite_eq_right]
+      intro hac
+      exact ha ((anc_step u v).mpr (Or.inr ⟨c, (mem_filter.mp hc).2, hac⟩))
+
+/-- **[GE.7q.h43]** Subtree sums as sums over descendants. -/
+theorem IsTree.tsub_eq (hT : IsTree Γ up r) (w : Fin Γ.g.nV → ℤ) (v : Fin Γ.g.nV) :
+    treeSub Γ up w v = ∑ u, if TreeAnc up u v then w u else 0 := by
+  classical
+  unfold treeSub
+  apply Finset.sum_congr rfl
+  intro u _
+  by_cases h : TreeAnc up u v
+  · rw [ite_eq_left ((hT.contains_iff u v).mpr h), ite_eq_left h]
+  · rw [ite_eq_right (fun h' => h ((hT.contains_iff u v).mp h')), ite_eq_right h]
+
+/-- **[GE.7q.h44]** Tree-flow coefficients are antisymmetric under `pair`. -/
+theorem IsTree.tc_pair (hT : IsTree Γ up r) (w : Fin Γ.g.nV → ℤ) (h : Fin Γ.g.nH) :
+    treeCoeff Γ up w (Γ.g.pair h) = -treeCoeff Γ up w h := by
+  unfold treeCoeff
+  rw [Γ.g.pair_invol]
+  by_cases h1 : up (Γ.g.vtx h) = some h
+  · have h2 := hT.nocycle _ h h1
+    simp only [h1, h2, ↓reduceIte]
+  · by_cases h2 : up (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h)
+    · simp only [h1, h2, ↓reduceIte, neg_neg]
+    · simp only [h1, h2, ↓reduceIte, neg_zero]
+
+/-- **[GE.7q.h45]** Kirchhoff's law on a tree: the tree flow out of `v` is its weight, at the root
+minus the total weight. -/
+theorem IsTree.tc_sum (hT : IsTree Γ up r) (w : Fin Γ.g.nV → ℤ) (v : Fin Γ.g.nV) :
+    ∑ h ∈ Γ.g.halfEdgesAt v, treeCoeff Γ up w h = w v - if v = r then ∑ u, w u else 0 := by
+  classical
+  -- split the coefficients
+  have hsplit : ∀ h ∈ Γ.g.halfEdgesAt v, treeCoeff Γ up w h =
+      (if up v = some h then treeSub Γ up w v else 0) -
+        (if up (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then
+          treeSub Γ up w (Γ.g.vtx (Γ.g.pair h)) else 0) := by
+    intro h hh
+    have hv : Γ.g.vtx h = v := (mem_filter.mp hh).2
+    unfold treeCoeff
+    rw [hv]
+    by_cases h1 : up v = some h
+    · have h2 := hT.nocycle _ h h1
+      rw [ite_eq_left h1, ite_eq_left h1, ite_eq_right h2, sub_zero]
+    · rw [ite_eq_right h1, ite_eq_right h1, zero_sub]
+      by_cases h2 : up (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h)
+      · rw [ite_eq_left h2, ite_eq_left h2]
+      · rw [ite_eq_right h2, ite_eq_right h2, neg_zero]
+  rw [Finset.sum_congr rfl hsplit, Finset.sum_sub_distrib]
+  -- the up half-edge
+  have hA : (∑ h ∈ Γ.g.halfEdgesAt v, if up v = some h then treeSub Γ up w v else 0) =
+      if v = r then 0 else treeSub Γ up w v := by
+    by_cases hvr : v = r
+    · rw [ite_eq_left hvr]
+      apply Finset.sum_eq_zero
+      intro h _
+      rw [ite_eq_right]
+      rw [(hT.none_iff v).mpr hvr]; simp
+    · rw [ite_eq_right hvr]
+      obtain ⟨h0, hh0⟩ := Option.ne_none_iff_exists'.mp (fun e => hvr ((hT.none_iff v).mp e))
+      rw [Finset.sum_eq_single h0]
+      · rw [ite_eq_left hh0]
+      · intro b _ hb; rw [ite_eq_right]; rw [hh0]; intro e; exact hb (Option.some_injective _ e).symm
+      · intro hn
+        exact absurd (mem_filter.mpr ⟨mem_univ h0, hT.vtx_up v h0 hh0⟩) hn
+  -- the children
+  have hB : (∑ h ∈ Γ.g.halfEdgesAt v, if up (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h) then
+      treeSub Γ up w (Γ.g.vtx (Γ.g.pair h)) else 0) =
+      ∑ c ∈ univ.filter (fun c => treePar Γ up c = some v), treeSub Γ up w c := by
+    rw [← Finset.sum_filter]
+    apply Finset.sum_bij (fun h _ => Γ.g.vtx (Γ.g.pair h))
+    · intro h hh
+      simp only [mem_filter, FGraph.halfEdgesAt, mem_univ, true_and] at hh
+      rw [mem_filter]
+      refine ⟨mem_univ _, ?_⟩
+      simp [treePar, hh.2, Γ.g.pair_invol, hh.1]
+    · intro a ha b hb hab
+      simp only [mem_filter, FGraph.halfEdgesAt, mem_univ, true_and] at ha hb
+      have := ha.2; rw [hab, hb.2] at this
+      have := Option.some_injective _ this
+      rw [← Γ.g.pair_invol a, ← Γ.g.pair_invol b, this]
+    · intro c hc
+      have hc' := (mem_filter.mp hc).2
+      unfold treePar at hc'
+      obtain ⟨e, he, hev⟩ := Option.map_eq_some_iff.mp hc'
+      refine ⟨Γ.g.pair e, ?_, ?_⟩
+      · simp only [mem_filter, FGraph.halfEdgesAt, mem_univ, true_and, Γ.g.pair_invol]
+        refine ⟨hev, ?_⟩
+        rw [hT.vtx_up c e he]; exact he
+      · rw [Γ.g.pair_invol, hT.vtx_up c e he]
+    · intro h _; rfl
+  rw [hA, hB]
+  -- children sums
+  have hC : (∑ c ∈ univ.filter (fun c => treePar Γ up c = some v), treeSub Γ up w c) =
+      treeSub Γ up w v - w v := by
+    simp_rw [hT.tsub_eq]
+    rw [Finset.sum_comm]
+    have : ∀ u, (∑ c ∈ univ.filter (fun c => treePar Γ up c = some v), if TreeAnc up u c then w u else 0) =
+        w u * ((if TreeAnc up u v then 1 else 0) - (if u = v then 1 else 0)) := by
+      intro u
+      rw [← hT.count_children u v, Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro c _; split_ifs <;> simp
+    simp_rw [this, mul_sub, Finset.sum_sub_distrib]
+    congr 1
+    · apply Finset.sum_congr rfl; intro u _; split_ifs <;> simp
+    · simp
+  rw [hC]
+  by_cases hvr : v = r
+  · rw [ite_eq_left hvr, ite_eq_left hvr, hT.tsub_eq, hvr]
+    simp only [hT.anc_root, ite_true]
+    ring
+  · rw [ite_eq_right hvr, ite_eq_right hvr]; ring
+
+end Tree
+
+
+/-! ### The canonical trees -/
+
+/-- **[GE.7q.h46]** A complete search satisfying the invariant is a spanning tree. -/
+theorem isTree_of_inv (F : VisMap Γ) (hI : BfsInv Γ F)
+    (hall : ∀ v, F v ≠ none) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+    IsTree Γ (fun v => (F v).bind id) r := by
+  obtain ⟨hroot, rk, hrk⟩ := hI
+  have hsome : ∀ v h, (F v).bind id = some h ↔ F v = some (some h) := by
+    intro v h
+    constructor
+    · intro e
+      obtain ⟨x, hx, hxh⟩ := Option.bind_eq_some_iff.mp e
+      simp only [id] at hxh; rw [hx, hxh]
+    · intro e; rw [e]; rfl
+  refine ⟨fun v h hv => (hrk v h ((hsome v h).mp hv)).1, fun v => ?_, rk, fun v h hv =>
+    (hrk v h ((hsome v h).mp hv)).2.2⟩
+  rw [← hr v, ← hroot v]
+  obtain ⟨x, hx⟩ := Option.ne_none_iff_exists'.mp (hall v)
+  rw [hx]
+  cases x <;> simp
+
+/-- **[GE.7q.h47]** The spanning-tree search [GE.7b''] gives a spanning tree. -/
+theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+    IsTree Γ (up Γ) r := by
+  have h1 := bfsFrom_inv (fun h => !atTarget Γ h) _ rootInit_inv Γ.g.nV
+  have hr1 : bfsFrom Γ (fun h => !atTarget Γ h) (rootInit Γ) Γ.g.nV r ≠ none := by
+    rw [bfsFrom_mono _ _ _ r] <;> simp [rootInit, (hr r).mpr rfl]
+  exact isTree_of_inv _ (bfsFrom_inv _ _ h1 Γ.g.nV)
+    (bfsFrom_all _ (fun _ => rfl) hwf.connected _ r hr1) r hr
+
+/-- **[GE.7q.h48]** With nothing avoided, the `q` search [GE.7c'] gives a spanning tree. -/
+theorem qUp_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+    IsTree Γ (qUp Γ ∅) r := by
+  have hr1 : rootInit Γ r ≠ none := by simp [rootInit, (hr r).mpr rfl]
+  exact isTree_of_inv _ (bfsFrom_inv _ _ rootInit_inv Γ.g.nV)
+    (bfsFrom_all _ (fun _ => by simp) hwf.connected _ r hr1) r hr
+
+/-- **[GE.7q.h49]** `qTreePath` [GE.7c'''] is the generic tree path of the `q` search. -/
+theorem qTreePath_eq (S : Finset (Fin Γ.g.nV)) (n : ℕ) (u : Fin Γ.g.nV) :
+    qTreePath Γ S n u = treePath Γ (treePar Γ (qUp Γ S)) n u := by
+  induction n generalizing u with
+  | zero => rfl
+  | succ n ih =>
+    simp only [qTreePath, treePath]
+    congr 1
+    show (match qParent Γ S u with | some p => qTreePath Γ S n p | none => []) =
+      (match treePar Γ (qUp Γ S) u with | some p => treePath Γ (treePar Γ (qUp Γ S)) n p | none => [])
+    rw [show qParent Γ S u = treePar Γ (qUp Γ S) u from rfl]
+    split <;> simp [ih]
+
+/-- **[GE.7q.h50]** `path` [GE.7g] is the generic tree path of the spanning-tree search. -/
+theorem path_eq (n : ℕ) (u : Fin Γ.g.nV) : path Γ n u = treePath Γ (treePar Γ (up Γ)) n u := by
+  induction n generalizing u with
+  | zero => rfl
+  | succ n ih =>
+    simp only [path, treePath]
+    congr 1
+    show (match parent Γ u with | some p => path Γ n p | none => []) =
+      (match treePar Γ (up Γ) u with | some p => treePath Γ (treePar Γ (up Γ)) n p | none => [])
+    rw [show parent Γ u = treePar Γ (up Γ) u from rfl]
+    split <;> simp [ih]
+
+/-- **[GE.7q.h51]** `qCoeff` [GE.7m] is the tree flow of the `q` sources. -/
+theorem qCoeff_eq (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) :
+    qCoeff S h = treeCoeff Γ (qUp Γ S) (qSource Γ) h := by
+  have : ∀ v, subQ Γ S v = treeSub Γ (qUp Γ S) (qSource Γ) v := by
+    intro v; simp only [subQ, treeSub, inQSubtree, qTreePath_eq]
+  simp only [qCoeff, treeCoeff, this]
+
+/-- **[GE.7q.h52]** The weight whose tree flow gives the tree part of the loop coefficients: minus
+the chord momenta leaving a vertex. -/
+def chordSrc (hlen : (chords Γ).length = Γ.g.loops) (j : Fin Γ.g.loops) (u : Fin Γ.g.nV) : ℤ :=
+  -∑ h ∈ Γ.g.halfEdgesAt u, chordCoeff hlen h j
+
+/-- **[GE.7q.h53]** Lying on the tree is a property of the line. -/
+theorem isTree_pair (h : Fin Γ.g.nH) : isTree Γ (Γ.g.pair h) = isTree Γ h := by
+  simp only [isTree, Γ.g.pair_invol, Bool.or_comm]
+
+/-- **[GE.7q.h54]** A chord is the smaller half-edge of a line off the tree. -/
+theorem chords_spec (h : Fin Γ.g.nH) (hh : h ∈ chords Γ) :
+    h < Γ.g.pair h ∧ isTree Γ h = false := by
+  simp only [chords, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hh
+  exact ⟨hh.2.1, hh.2.2⟩
+
+/-- **[GE.7q.h55]** Chord coefficients vanish on the tree. -/
+theorem chordCoeff_tree (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH)
+    (ht : isTree Γ h = true) (j : Fin Γ.g.loops) : chordCoeff hlen h j = 0 := by
+  unfold chordCoeff
+  have hm := List.get_mem (chords Γ) ⟨j, by rw [hlen]; exact j.isLt⟩
+  rw [ite_eq_right, ite_eq_right]
+  · intro e; rw [e] at hm; have := (chords_spec _ hm).2; rw [isTree_pair, ht] at this; cases this
+  · intro e; rw [e] at hm; have := (chords_spec _ hm).2; rw [ht] at this; cases this
+
+/-- **[GE.7q.h56]** Chord coefficients are antisymmetric under `pair`. -/
+theorem chordCoeff_pair (hwf : Γ.g.WellFormed) (hlen : (chords Γ).length = Γ.g.loops)
+    (h : Fin Γ.g.nH) (j : Fin Γ.g.loops) : chordCoeff hlen (Γ.g.pair h) j = -chordCoeff hlen h j := by
+  unfold chordCoeff
+  rw [Γ.g.pair_invol]
+  have hne := hwf.no_external h
+  generalize (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩ = c
+  by_cases h1 : c = h
+  · subst h1
+    have : c ≠ Γ.g.pair c := fun e => hne e.symm
+    simp [this]
+  · by_cases h2 : c = Γ.g.pair h
+    · simp [h2, hne]
+    · simp [h1, h2]
+
+/-- **[GE.7q.h57]** The loop coefficients are the tree flow of the chord sources plus the chord
+coefficients. -/
+theorem loopCoeff_eq (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.nH) (j : Fin Γ.g.loops) :
+    loopCoeff hlen h j = treeCoeff Γ (up Γ) (chordSrc hlen j) h + chordCoeff hlen h j := by
+  have hsub : ∀ v, subLoop hlen v j = treeSub Γ (up Γ) (chordSrc hlen j) v := by
+    intro v; simp only [subLoop, treeSub, inSubtree, path_eq, chordSrc]
+  unfold loopCoeff treeCoeff
+  by_cases h1 : up Γ (Γ.g.vtx h) = some h
+  · have ht : isTree Γ h = true := by simp [isTree, h1]
+    simp only [h1, ↓reduceIte, hsub, chordCoeff_tree hlen h ht j, add_zero]
+  · by_cases h2 : up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h)
+    · have ht : isTree Γ h = true := by simp [isTree, h2]
+      simp only [h1, h2, ↓reduceIte, hsub, chordCoeff_tree hlen h ht j, add_zero, Pi.neg_apply]
+    · simp only [h1, h2, ↓reduceIte, zero_add]
+
+/-- **[GE.7q.h58]** A function antisymmetric under `pair` sums to `0`. -/
+theorem sum_pair_antisymm (f : Fin Γ.g.nH → ℤ) (hf : ∀ h, f (Γ.g.pair h) = -f h) :
+    ∑ h, f h = 0 := by
+  have hinv : Function.Involutive Γ.g.pair := Γ.g.pair_invol
+  have := Equiv.sum_comp (Function.Involutive.toPerm _ hinv) f
+  simp only [Function.Involutive.coe_toPerm, hf, Finset.sum_neg_distrib] at this
+  omega
+
+/-- **[GE.7q.h59]** Summing over the half-edges at every vertex sums over all half-edges. -/
+theorem sum_halfEdgesAt (f : Fin Γ.g.nH → ℤ) : ∑ u, ∑ h ∈ Γ.g.halfEdgesAt u, f h = ∑ h, f h :=
+  sum_fiberwise univ Γ.g.vtx f
+
+
+/-! ### Counting the chords -/
+
+/-- **[GE.7q.h60]** Each line has exactly one smaller half-edge, so there are `nH/2` of them. -/
+theorem card_lt_pair (hwf : Γ.g.WellFormed) :
+    (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h).card * 2 = Γ.g.nH := by
+  set A := univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h
+  set B := univ.filter fun h : Fin Γ.g.nH => Γ.g.pair h < h
+  have hAB : A.card = B.card := by
+    apply Finset.card_bij (fun h _ => Γ.g.pair h)
+    · intro h hh
+      simp only [A, B, mem_filter, mem_univ, true_and] at hh ⊢
+      rwa [Γ.g.pair_invol]
+    · intro a _ b _ e
+      rw [← Γ.g.pair_invol a, e, Γ.g.pair_invol]
+    · intro b hb
+      refine ⟨Γ.g.pair b, ?_, Γ.g.pair_invol b⟩
+      simp only [A, B, mem_filter, mem_univ, true_and] at hb ⊢
+      rwa [Γ.g.pair_invol]
+  have hdisj : Disjoint A B := by
+    rw [Finset.disjoint_filter]
+    intro h _ h1 h2
+    exact absurd (lt_trans h1 h2) (lt_irrefl _)
+  have hunion : A ∪ B = univ := by
+    ext h
+    simp only [A, B, mem_union, mem_filter, mem_univ, true_and, iff_true]
+    exact lt_or_gt_of_ne (fun e => hwf.no_external h e.symm)
+  have := Finset.card_union_of_disjoint hdisj
+  rw [hunion, card_univ, Fintype.card_fin] at this
+  omega
+
+/-- **[GE.7q.h61]** The tree has `nV − 1` lines. -/
+theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up Γ) r) :
+    (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ isTree Γ h = true).card = Γ.g.nV - 1 := by
+  have hnr : (univ.filter fun v : Fin Γ.g.nV => v ≠ r).card = Γ.g.nV - 1 := by
+    rw [Finset.filter_ne' univ r, card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]
+  rw [← hnr]
+  have htree : ∀ h, isTree Γ h = true ↔
+      (up Γ (Γ.g.vtx h) = some h ∨ up Γ (Γ.g.vtx (Γ.g.pair h)) = some (Γ.g.pair h)) := by
+    intro h; simp [isTree]
+  apply Finset.card_bij (fun h _ =>
+    if up Γ (Γ.g.vtx h) = some h then Γ.g.vtx h else Γ.g.vtx (Γ.g.pair h))
+  · intro h hh
+    simp only [mem_filter, mem_univ, true_and] at hh ⊢
+    obtain ⟨-, ht⟩ := hh
+    rw [htree] at ht
+    split_ifs with h1
+    · intro e; have := (hT.none_iff _).mpr e; rw [h1] at this; cases this
+    · rcases ht with ht | ht
+      · exact absurd ht h1
+      · intro e; have := (hT.none_iff _).mpr e; rw [ht] at this; cases this
+  · intro a ha b hb e
+    simp only [mem_filter, mem_univ, true_and, htree] at ha hb
+    by_cases ua : up Γ (Γ.g.vtx a) = some a <;> by_cases ub : up Γ (Γ.g.vtx b) = some b <;>
+      simp only [ua, ub, ↓reduceIte] at e
+    · rw [e, ub] at ua; exact (Option.some_injective _ ua).symm
+    · have hb2 := hb.2.resolve_left ub
+      rw [e, hb2] at ua
+      have hab : Γ.g.pair b = a := Option.some_injective _ ua
+      have := ha.1; have := hb.1
+      rw [← hab, Γ.g.pair_invol] at *
+      omega
+    · have ha2 := ha.2.resolve_left ua
+      rw [← e, ha2] at ub
+      have hab : Γ.g.pair a = b := Option.some_injective _ ub
+      have := ha.1; have := hb.1
+      rw [← hab, Γ.g.pair_invol] at *
+      omega
+    · have ha2 := ha.2.resolve_left ua
+      have hb2 := hb.2.resolve_left ub
+      rw [e, hb2] at ha2
+      have := Option.some_injective _ ha2
+      rw [← Γ.g.pair_invol a, ← this, Γ.g.pair_invol]
+  · intro v hv
+    simp only [mem_filter, mem_univ, true_and] at hv
+    obtain ⟨e, he⟩ := Option.ne_none_iff_exists'.mp (fun x => hv ((hT.none_iff v).mp x))
+    have hve := hT.vtx_up v e he
+    rcases lt_or_gt_of_ne (fun x => hwf.no_external e x.symm) with hlt | hlt
+    · refine ⟨e, ?_, ?_⟩
+      · simp only [mem_filter, mem_univ, true_and, htree]
+        exact ⟨hlt, Or.inl (by rw [hve]; exact he)⟩
+      · simp only [hve, he, ↓reduceIte]
+    · refine ⟨Γ.g.pair e, ?_, ?_⟩
+      · simp only [mem_filter, mem_univ, true_and, htree, Γ.g.pair_invol]
+        exact ⟨hlt, Or.inr (by rw [hve]; exact he)⟩
+      · have := hT.nocycle v e he
+        simp only [this, ↓reduceIte, Γ.g.pair_invol, hve]
+
+/-- **[GE.7q.h62]** There are `nH/2 + 1 − nV = loops` chords. -/
+theorem chords_length (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.nV)
+    (hT : IsTree Γ (up Γ) r) : (chords Γ).length = Γ.g.loops := by
+  have hc : (chords Γ).length =
+      (univ.filter fun h : Fin Γ.g.nH => (decide (h < Γ.g.pair h) && !isTree Γ h) = true).card := by
+    rfl
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h) (fun h => isTree Γ h = true)
+  rw [Finset.filter_filter, Finset.filter_filter, card_tree hwf r hT] at hsplit
+  have h2 := card_lt_pair hwf
+  have heq : (univ.filter fun h : Fin Γ.g.nH => (decide (h < Γ.g.pair h) && !isTree Γ h) = true) =
+      univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ ¬isTree Γ h = true := by
+    apply Finset.filter_congr; intro h _; simp
+  rw [hc, heq]
+  unfold FGraph.loops
+  omega
+
+/-! ### The checks -/
+
+/-- **[GE.7q.h63]** The canonical candidate passes its checks [GE.7o] with nothing avoided. -/
+theorem checks_empty (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSource Γ v = 0)
+    (hlen : (chords Γ).length = Γ.g.loops) : Checks ∅ hlen := by
+  obtain ⟨r, hr⟩ := root_exists (Γ := Γ) hV
+  have hT := up_isTree hwf r hr
+  have hQ := qUp_isTree hwf r hr
+  have hsrc : ∀ j, ∑ u, chordSrc hlen j u = 0 := by
+    intro j
+    simp only [chordSrc, Finset.sum_neg_distrib, sum_halfEdgesAt, neg_eq_zero]
+    exact sum_pair_antisymm _ (fun h => chordCoeff_pair hwf hlen h j)
+  refine ⟨fun h => ?_, fun h => ?_, fun v => ?_, fun v => ?_, fun j => ?_⟩
+  · funext j
+    rw [Pi.neg_apply, loopCoeff_eq, loopCoeff_eq, hT.tc_pair, chordCoeff_pair hwf]
+    ring
+  · rw [qCoeff_eq, qCoeff_eq, hQ.tc_pair]
+  · funext j
+    rw [Finset.sum_apply]
+    simp only [loopCoeff_eq]
+    rw [Finset.sum_add_distrib, hT.tc_sum, hsrc j, Pi.zero_apply]
+    simp only [chordSrc, ite_self, sub_zero]
+    ring
+  · simp only [qCoeff_eq]
+    rw [hQ.tc_sum, hq]
+    simp
+  · funext k
+    rw [loopCoeff_eq]
+    have hm := List.get_mem (chords Γ) ⟨j, by rw [hlen]; exact j.isLt⟩
+    have hspec := chords_spec _ hm
+    have htc : treeCoeff Γ (up Γ) (chordSrc hlen k) (coord hlen j) = 0 := by
+      unfold treeCoeff coord
+      have ht := hspec.2
+      simp only [isTree, Bool.or_eq_false_iff, beq_eq_false_iff_ne, ne_eq] at ht
+      rw [ite_eq_right ht.1, ite_eq_right ht.2]
+    rw [htc, zero_add]
+    unfold chordCoeff coord
+    have hnd : (chords Γ).Nodup := (List.nodup_finRange _).filter _
+    by_cases hkj : k = j
+    · subst hkj; simp
+    · rw [ite_eq_right, ite_eq_right, Pi.single_apply, ite_eq_right hkj]
+      · intro e
+        have hm' := List.get_mem (chords Γ) ⟨k, by rw [hlen]; exact k.isLt⟩
+        rw [e] at hm'
+        have := (chords_spec _ hm').1
+        rw [Γ.g.pair_invol] at this
+        have := hspec.1
+        exact absurd (lt_trans this ‹_›) (lt_irrefl _)
+      · intro e
+        exact hkj (Fin.ext (by simpa using (hnd.get_inj_iff).mp e))
+
+end Canon
+
+/-- **[GE.7q] Existence of the canonical routing.** For a well-formed cut graph with at least one
+vertex and total `q` source [GE.5] `0` (every DIS and PDF cut graph), the spanning-tree routing
+passes its checks: the search with `nV` sweeps reaches every vertex (connectedness); the chords
+number `nH/2 − (nV − 1) = loops`; conservation at a non-root vertex holds because the up flow is
+the subtree sum, and at the root because the total source is `0`. -/
 theorem canonicalRouting_isSome (Γ : CutGraph nf) (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV)
-    (hq : ∑ v, photonCharge Γ v = 0) : (canonicalRouting Γ).isSome = true := by
-  sorry
+    (hq : ∑ v, qSource Γ v = 0) : (canonicalRouting Γ).isSome = true := by
+  obtain ⟨r, hr⟩ := Canon.root_exists (Γ := Γ) hV
+  have hlen := Canon.chords_length hwf hV r (Canon.up_isTree hwf r hr)
+  unfold canonicalRouting canonicalRoutingAvoiding
+  rw [dite_eq_left hlen, dite_eq_left (Canon.checks_empty hwf hV hq hlen)]
+  rfl
 
 /-- **[GE.7r] `q` avoids a vertex set:** no half-edge at a vertex of `S` carries a multiple of
 `q`. For `S` a collinear subgraph `A(R)` this makes every `A → H` inflow a combination of loop
@@ -351,37 +1269,16 @@ theorem bfsFrom_spec (allowed : Fin Γ.g.nH → Bool)
     · exact ih v h1
     · exact Or.inr h1
 
-/-- **[GE.7r'']** Every half-edge of `q`'s path has no end in `S`. -/
-theorem qPath_avoids (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) (hh : h ∈ qPath Γ S) :
-    Γ.g.vtx h ∉ S ∧ Γ.g.vtx (Γ.g.pair h) ∉ S := by
-  have hup : ∀ v, qUp Γ S v = some h →
-      Γ.g.vtx h ∉ S ∧ Γ.g.vtx (Γ.g.pair h) ∉ S := by
-    intro v hv
-    unfold qUp at hv
-    obtain ⟨x, hx, hxh⟩ := Option.bind_eq_some_iff.mp hv
-    simp only [id] at hxh
-    subst hxh
-    rcases bfsFrom_spec _ _ _ v _ hx with h1 | h1
-    · unfold rootInit at h1; split at h1 <;> simp at h1
-    · simpa using h1.1
-  have haux : ∀ n v, h ∈ qPathAux Γ S n v → ∃ w, qUp Γ S w = some h := by
-    intro n
-    induction n with
-    | zero => intro v hv; simp [qPathAux] at hv
-    | succ n ih =>
-      intro v hv
-      unfold qPathAux at hv
-      split at hv
-      · rename_i e he
-        rcases List.mem_cons.mp hv with h1 | h1
-        · exact ⟨v, h1 ▸ he⟩
-        · exact ih _ h1
-      · simp at hv
-  unfold qPath at hh
-  split at hh
-  · obtain ⟨w, hw⟩ := haux _ _ hh
-    exact hup w hw
-  · simp at hh
+/-- **[GE.7r'']** Every up half-edge of the `q` search tree has no end in `S`. -/
+theorem qUp_avoids (S : Finset (Fin Γ.g.nV)) (v : Fin Γ.g.nV) (h : Fin Γ.g.nH)
+    (hv : qUp Γ S v = some h) : Γ.g.vtx h ∉ S ∧ Γ.g.vtx (Γ.g.pair h) ∉ S := by
+  unfold qUp at hv
+  obtain ⟨x, hx, hxh⟩ := Option.bind_eq_some_iff.mp hv
+  simp only [id] at hxh
+  subst hxh
+  rcases bfsFrom_spec _ _ _ v _ hx with h1 | h1
+  · unfold rootInit at h1; split at h1 <;> simp at h1
+  · simpa using h1.1
 
 end Canon
 
@@ -398,96 +1295,28 @@ theorem canonicalRoutingAvoiding_qAvoids (Γ : CutGraph nf) (S : Finset (Fin Γ.
       subst hR
       show Canon.qCoeff S h = 0
       unfold Canon.qCoeff
-      rw [mul_eq_zero]
-      right
       split
       · rename_i hc
-        exact absurd hS (Canon.qPath_avoids S h (List.contains_iff_mem.mp hc)).1
+        exact absurd hS (Canon.qUp_avoids S _ h hc).1
       · split
         · rename_i _ hc
-          have := (Canon.qPath_avoids S _ (List.contains_iff_mem.mp hc)).2
+          have := (Canon.qUp_avoids S _ _ hc).2
           rw [Γ.g.pair_invol] at this
           exact absurd hS this
         · rfl
     · simp at hR
   · simp at hR
 
-/-- **[GE.7r4] `QAvoids` is antitone in the avoided set.** -/
-theorem MomentumRouting.QAvoids.mono {Γ : CutGraph nf} {R : MomentumRouting Γ}
-    {S S' : Finset (Fin Γ.g.nV)} (h : R.QAvoids S) (hS : S' ⊆ S) : R.QAvoids S' :=
-  fun e he => h e (hS he)
-
-/-- **[GE.7t] Rerouting `q` off the collinear subgraphs** (interface Q-I6). For a DIS cut graph
-with `gPower ≤ 2`, any routing `R₀` gives one whose `q` avoids `⋃_R A(R)` [RG.D8]: keep the loop
-coefficients and coordinates of `R₀`, and let `q` flow along the photon–photon path of [RG.D14]
-(the unit flow of [RG.D15], from the photon vertex left of the cut to the one right of it). -/
-theorem MomentumRouting.exists_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS)
-    (hk : Γ.g.gPower ≤ 2) (R₀ : MomentumRouting Γ) :
-    ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion := by
-  obtain ⟨g₁, g₂, v₀, w₀, hvw₀, hv₀, hw₀, hsv, hsw, huniq⟩ := hD.currents
-  obtain ⟨f, hf1, hf2, hf3⟩ := CutGraph.exists_walk_flow (hD.photon_path_avoids hk hv₀ hw₀)
-  have hcons : ∀ x, ∑ e ∈ Γ.g.halfEdgesAt x, f e = photonCharge Γ x := by
-    intro x
-    rw [hf2 x]
-    unfold photonCharge
-    by_cases hx : x = v₀
-    · subst hx; rw [hv₀]; simp [hsv, hvw₀]
-    · by_cases hx' : x = w₀
-      · subst hx'; rw [hw₀]; simp [hsw, hx]
-      · have hp : (Γ.g.kind x).photonFlavor = none := by
-          cases hpx : (Γ.g.kind x).photonFlavor with
-          | none => rfl
-          | some g => rcases huniq x g hpx with h | h <;> contradiction
-        rw [hp]; simp [hx, hx']
-  refine ⟨{ R₀ with qCoeff := f, pair_q := hf1, cons_q := hcons }, fun e he => ?_⟩
-  by_contra hne
-  have := hf3 e hne
-  simp only [decide_eq_true_eq] at this
-  exact this he
-
-/-- **[GE.7] The routing used by the graph values** (amended interface Q-I6, project lead
-2026-12-04: `q`'s path avoids `⋃_R A(R)`, so `Γ` and every `C_RΓ` share one routing): the
-canonical routing with `q`'s path searched off `⋃_R A(R)` ([GE.7p'] with `S = regionUnion`
-[RG.D8]) when it applies; else any routing whose `q` avoids `⋃_R A(R)` (classical choice); else
-the canonical routing [GE.7p]; else any routing; else `none`. For DIS graphs with `gPower ≤ 2`
-the third and fourth branches never occur ([GE.7u]). (That the canonical routing passes its checks
-is the spanning-tree argument [GE.7q], TODO.) (Old: [GE.7p], else any routing, else `none`.) -/
+/-- **[GE.7] The routing used by the graph values:** the canonical routing [GE.7p] when it applies,
+else any routing (classical choice), else `none`. (That a routing exists for connected well-formed
+cut graphs with total `q` source `0`, and that the canonical one passes its checks, is
+[GE.7q].) -/
 noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
-  match canonicalRoutingAvoiding Γ Γ.regionUnion with
+  match canonicalRouting Γ with
   | some R => some R
   | none =>
     open Classical in
-    if h : ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion then some h.choose
-    else match canonicalRouting Γ with
-      | some R => some R
-      | none => if h : Nonempty (MomentumRouting Γ) then some h.some else none
-
-/-- **[GE.7u] Q-I6: `q` avoids every collinear subgraph.** For a DIS cut graph with `gPower ≤ 2`,
-the routing [GE.7] carries no `q` on any half-edge at a vertex of `⋃_R A(R)` [RG.D8]. -/
-theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) :
-    ∀ Rt ∈ routing Γ, Rt.QAvoids Γ.regionUnion := by
-  intro Rt hRt
-  unfold routing at hRt
-  split at hRt
-  · rename_i R' hR
-    cases hRt
-    exact canonicalRoutingAvoiding_qAvoids Γ _ Rt hR
-  · split at hRt
-    · rename_i h
-      cases hRt
-      exact h.choose_spec
-    · rename_i h
-      exact (h (MomentumRouting.exists_qAvoids_regionUnion hD hk Rt)).elim
-
-/-- **[GE.7v] Q-I6 for every region** (decision Q-I6, project lead 2026-12-04, amended): for every
-graph in `disGraphs nf k` with `k ≤ 2` and every region `R`, the routing [GE.7] satisfies
-`QAvoids (A R)`, the hypothesis of Agent I's [RG.11.7]. -/
-theorem routing_qAvoids {nf k : ℕ} (hk : k ≤ 2) {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k) :
-    ∀ Rt ∈ routing Γ, ∀ R : Region Γ, Rt.QAvoids R.A := by
-  rw [disGraphs, Set.Finite.mem_toFinset] at hΓ
-  intro Rt hRt R
-  exact (routing_qAvoids_regionUnion hΓ.1 (hΓ.2 ▸ hk) Rt hRt).mono
-    (CutGraph.A_subset_regionUnion R)
+    if h : Nonempty (MomentumRouting Γ) then some h.some else none
 
 /-- **[GE.8] Line momentum** (interface N6): the momentum flowing out of `vtx h` along the line of
 `h`, as a function of the full loop momenta and `q`. On a cut line or a virtual line the minus
@@ -615,7 +1444,10 @@ inductive PairProj (Γ : CutGraph nf)
   | gluon (hL hR : Fin Γ.g.nH)
 
 /-- **[GE.11e] Kind of a one-loop UV-divergent subgraph** with an option (iii) subtraction (B12,
-G.35 docstring; Agent M's spec on PR #14). -/
+G.35 docstring; Agent M's spec on PR #14).
+
+**All-orders:** only the one-loop vertex and quark self-energy; no gluon/ghost self-energies, no
+nested or overlapping subgraphs (#49). -/
 inductive UVKind
   | vertex
   | selfEnergy
@@ -867,89 +1699,23 @@ def cutReps : List (Fin Γ.g.nH) :=
   (List.finRange Γ.g.nH).filter fun h =>
     Canon.isCut Γ h && Γ.side (Γ.g.vtx h) && Γ.g.field h != .eikonal
 
-/-- **[GE.E14g'] Coordinate loop of a cut line:** the loop whose coordinate half-edge is on the
-line of `h` (either half), if it has a nonzero coefficient on the line and is not the eikonal-cut
-loop. -/
-def coordLoop (t : Term Γ) (h : Fin Γ.g.nH) : Option (Fin Γ.g.loops) :=
-  (List.finRange Γ.g.loops).find? fun j =>
-    t.route.loopCoeff h j != 0 && !eikCoord t.route j &&
-      (t.route.coord j == h || t.route.coord j == Γ.g.pair h)
-
-/-- **[GE.E14g''] One step of the solve-loop assignment** [GE.E14g] for the cut line `h`, with the
-loops `taken` reserved as coordinate loops of the cut lines. -/
-def solveStep (t : Term Γ) (taken : List (Fin Γ.g.loops)) (acc : List (Fin Γ.g.loops))
-    (h : Fin Γ.g.nH) : List (Fin Γ.g.loops) :=
-  match coordLoop t h with
-  | some j => if acc.contains j then acc else acc ++ [j]
-  | none =>
-    match (List.finRange Γ.g.loops).find? (fun j =>
-        t.route.loopCoeff h j != 0 && !acc.contains j && !taken.contains j &&
-          !eikCoord t.route j) with
-    | some j => acc ++ [j]
-    | none => acc
-
 /-- **[GE.E14g] Solve loops** (B25, project lead 2026-12-04: one routing per forward graph, so a
 cut line need not be a loop coordinate): for each cut line in turn, the loop whose minus component
-its `δ⁺` fixes. It is the line's coordinate loop [GE.E14g'] if there is one (so that the old rule,
+its `δ⁺` fixes. It is the loop whose coordinate is that line if there is one (so that the old rule,
 cut lines as coordinates, is kept where it applies), else the first loop with a nonzero coefficient
-on the line that is not taken yet, is no cut line's coordinate loop, and is not the eikonal-cut
-loop. A cut line with no such loop adds nothing; the cut matrix [GE.E14h] is then singular and the
-value `0`. (Old: one pass, so a cut line that is not a coordinate could take a later cut line's
-coordinate loop, leaving that line without a solve loop and the cut matrix singular.) -/
+on the line that is not taken yet and not the eikonal-cut loop. A cut line with no such loop adds
+nothing; the cut matrix [GE.E14h] is then singular and the value `0`. -/
 def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
-  (cutReps (Γ := Γ)).foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) []
-
-/-- **[GE.E14g3]** A solve step appends at most one loop, not yet in the list. -/
-theorem solveStep_cases (t : Term Γ) (taken acc : List (Fin Γ.g.loops)) (h : Fin Γ.g.nH) :
-    solveStep t taken acc h = acc ∨ ∃ j, j ∉ acc ∧ solveStep t taken acc h = acc ++ [j] := by
-  unfold solveStep
-  split
-  · split
-    · exact Or.inl rfl
-    · rename_i j _ hj
-      exact Or.inr ⟨j, by simpa using hj, rfl⟩
-  · split
-    · rename_i j hj
-      refine Or.inr ⟨j, ?_, rfl⟩
-      have := List.find?_some hj
-      simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.not_eq_eq_eq_not, Bool.not_true,
-        List.contains_eq_mem, decide_eq_false_iff_not] at this
-      exact this.1.1.2
-    · exact Or.inl rfl
-
-/-- **[GE.E14g4] The solve loops are distinct, at most one per cut line.** -/
-theorem solveLoops_nodup_length (t : Term Γ) :
-    (solveLoops t).Nodup ∧ (solveLoops t).length ≤ (cutReps (Γ := Γ)).length := by
-  unfold solveLoops
-  suffices H : ∀ (l : List (Fin Γ.g.nH)) (acc : List (Fin Γ.g.loops)), acc.Nodup →
-      (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).Nodup ∧
-        (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).length ≤
-          acc.length + l.length by
-    simpa using H _ [] List.nodup_nil
-  intro l
-  induction l with
-  | nil => intro acc h; simpa using h
-  | cons e es ih =>
-    intro acc hacc
-    rw [List.foldl_cons]
-    rcases solveStep_cases t ((cutReps (Γ := Γ)).filterMap (coordLoop t)) acc e with h | ⟨j, hj, h⟩
-    · rw [h]
-      have := ih acc hacc
-      exact ⟨this.1, by simp only [List.length_cons]; omega⟩
-    · rw [h]
-      have hnd : (acc ++ [j]).Nodup := by
-        rw [List.nodup_append]
-        refine ⟨hacc, List.nodup_singleton j, ?_⟩
-        intro a ha b hb
-        rw [List.mem_singleton] at hb
-        subst hb
-        rintro rfl
-        exact hj ha
-      have := ih _ hnd
-      refine ⟨this.1, ?_⟩
-      have h2 := this.2
-      simp only [List.length_cons, List.length_append, List.length_nil] at h2 ⊢
-      omega
+  (cutReps (Γ := Γ)).foldl (fun acc h =>
+    let ok : Fin Γ.g.loops → Bool := fun j =>
+      t.route.loopCoeff h j != 0 && !acc.contains j && !eikCoord t.route j
+    match (List.finRange Γ.g.loops).find? (fun j =>
+        ok j && (t.route.coord j == h || t.route.coord j == Γ.g.pair h)) with
+    | some j => acc ++ [j]
+    | none =>
+      match (List.finRange Γ.g.loops).find? ok with
+      | some j => acc ++ [j]
+      | none => acc) []
 
 /-- **[GE.E8] Loop classes:** a loop whose minus component a cut `δ⁺` fixes [GE.E14g] ([LF.9]); a
 target-leg loop, one that runs through the target (a target half-edge depends on it; Lebesgue
@@ -2085,7 +2851,9 @@ candidate [GE.E27d], integrated along its first loop with a nonzero entry that i
 eikonal-cut loop of a PDF graph (whose plus component is pinned, [GE.E31]); a tree when there is
 none and the target rows have full rank (no direction at all avoids the target); otherwise
 `other`. (Old: the first loop with a nonzero entry; the same for DIS graphs, which have no eikonal
-lines.) -/
+lines.)
+
+**All-orders:** two or more hard loops give `.other` (value `0`) (#50). -/
 noncomputable def hardShape {Γ : CutGraph nf} (R : MomentumRouting Γ) : HardShape Γ.g.loops :=
   match hardDirs R with
   | [c] =>
@@ -2587,7 +3355,10 @@ the counterterm graphs, and region terms take the MS-bar counterterm (B21 (b), p
 **Cut step (B25, B24 (a)).** The cut `δ⁺` are solved jointly for the minus components of the solve
 loops [GE.E14g] with the Jacobian [GE.E14a]. A term with `hardPlus` evaluates its hard factors at
 the on-shell `k̂⁺` and the blob at `(k̂⁺, k⁻_exact, k_T)`, with the Jacobian factor of [GE.E14m]: the
-same pointwise form as in [GE.14] (region-terms agent's question 2 on #22). -/
+same pointwise form as in [GE.14] (region-terms agent's question 2 on #22).
+
+**All-orders:** `.other` terms (several hard loops), counterterm graphs, PDF counterterms and the
+gluon operator give `0` (#50). -/
 noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
   if t.pdfCt.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
   else
@@ -2631,7 +3402,9 @@ def disKin (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
 and the quark self-energy), as `uvSub` entries [GE.11f]: a loop whose lines are all uncut and none
 at the target, and which runs through either exactly one quark and one gluon line (a quark
 self-energy) or exactly three lines with a current vertex on them (the current vertex). In the
-spanning-tree routing a loop's lines are the fundamental cycle of its chord. -/
+spanning-tree routing a loop's lines are the fundamental cycle of its chord.
+
+**All-orders:** detects only single-loop subgraphs with 2 or 3 lines (#49). -/
 def uvSubsOf {Γ : CutGraph nf} (R : MomentumRouting Γ) : List (UVSub Γ) :=
   (List.finRange Γ.g.loops).filterMap fun u =>
     let lines := (List.finRange Γ.g.nH).filter fun h =>

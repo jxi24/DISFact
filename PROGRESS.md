@@ -9,7 +9,7 @@ Status legend: **def** = definition, no `sorry`; **TODO-def** = definition with 
 (waits on a convention decision or another agent's work); **sorry** = stated, proof TODO;
 **proved** = no `sorry` in the proof. A **proved** row can still depend on `sorryAx` through a
 TODO-def in its statement or a `sorry` lemma it uses: P3 `remainder_bound`, W.1
-`ct_ctCurrent_eq_ctQuark` and P5.1a `oneLoop_bound_of_R15_P4_P3` are proved only conditionally.
+`ct_ctCurrent_eq_ctQuark`, P5.1a and P5.1 `dis_factorization_oneLoop` are proved only conditionally.
 
 Proof targets, in order: **P5.1** `dis_factorization_oneLoop` (k ≤ 2, Feynman gauge; orders in
 powers of g_s/(4π)) → **P5.F** `dis_factorization_feynmanGauge` (all orders; needs B1/Q10 and
@@ -20,7 +20,7 @@ Axiom-clean (only `propext`, `Classical.choice`, `Quot.sound`; `#print axioms` o
 abstract P3 **[P3.A]**; the B9 certificate **[H2.v3]**, **[H2.v9]**; H2 non-vacuity **[H2.v10]**,
 **[H2.v11]**, **[H2.v14]** `MSbarScheme.oneLoop_valid`; the Laurent expansion of `Γ` at `0`
 **[R.18]**; H3 non-vacuity **[H3.1]** and the quark-only witness **[H3.1.e]**, **[H3.1.f]**.
-Open questions: `NOTES/questions.md`. Blockers: `NOTES/blockers.md`.
+Open questions: `NOTES/questions/INDEX.md`. Blockers: `NOTES/blockers/INDEX.md`.
 
 Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms.lean` (fails on
 `sorryAx` until the last `sorry` is gone).
@@ -400,11 +400,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.F1e | `DISFact.DR.hasDerivAt_feynPrim` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1f | `DISFact.DR.continuousOn_feynIntegrand` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1 | `DISFact.DR.feynman_two` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved | Two-denominator Feynman parametrization |
-| P0.M0a | `DISFact.DR.volume_real_univ_fin_zero` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
-| P0.M0b | `DISFact.DR.analyticAt_sphereArea` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
 | P0.M0c | `DISFact.DR.gamma_ne_zero_codiscrete` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
 | P0.M1 | `DISFact.DR.tadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Massive tadpole |
-| P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | sorry | (TODO) Massless bubble |
 | P0.M3 | `DISFact.DR.masslessTadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Massless tadpole vanishes |
 | P0.M4a | `DISFact.DR.radialDimReg_zero` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Radial dim reg with no parallel dimensions |
 | P0.M0d | `DISFact.DR.gamma_ne_zero_codiscrete_shift` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
@@ -417,6 +414,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.M5 | `DISFact.DR.euclidean_l2` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Euclidean master formula with an `ℓ_E²` numerator |
 | P0.M6 | `DISFact.DR.euclidean_l4` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Euclidean master formula with an `(ℓ_E²)²` numerator |
 | P0.M8 | `DISFact.DR.DimReg.WilsonAxioms.shift_propagator` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Completing the square |
+| P0.G1 | `DISFact.DR.splitGood_gaussian` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Gaussian generators are good |
+| P0.G2 | `DISFact.DR.splitGood_propagatorProductC_massive` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Massive complex-mass generators are good |
+| P0.G2a | `DISFact.DR.splitGood_propagatorProduct_massive` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Massive real-mass generators are good |
+| P0.G3 | `DISFact.DR.splitGood_masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Massless bubble, convergent-strip case |
+| P0.G4 | `DISFact.DR.splitGood_propagatorProductC` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every complex-mass generator is good |
+| P0.G4a | `DISFact.DR.splitGood_propagatorProduct` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every real-mass generator is good |
+| P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Massless bubble |
+| P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) The radial construction obeys Wilson's axioms |
+| P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Agreement with Lebesgue integration at integer dimension |
 | P0.d1 | `DISFact.DR.sphereArea` | `DISFact/DimReg/Radial.lean` | def | def | Area of the unit sphere in complex dimension `s` |
 | P0.d2 | `DISFact.DR.radialIntegral` | `DISFact/DimReg/Radial.lean` | def | def | Radial integral |
 | P0.d3 | `DISFact.DR.propagatorClosedForm` | `DISFact/DimReg/Radial.lean` | def | def | Closed form of the propagator radial integral |
@@ -484,6 +490,401 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.E2.a2 | `DISFact.DR.integral_sphereIntegral` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Agreement with the Lebesgue integral at integer dimension |
 | P0.E2.a3 | `DISFact.DR.analyticAt_sphereIntegral` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Analyticity in `s` |
 | P0.E2.a4 | `DISFact.DR.sphereArea_mul_radialDRAny` | `DISFact/DimReg/Sphere.lean` | theorem | proved | Compatibility with the radial continuation |
+| P0.G3.d20 | `DISFact.DR.bubCoord` | `DISFact/DimReg/SplitBubble.lean` | def | def | The coordinate |
+| P0.G3.h60 | `DISFact.DR.bubCoord_apply` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h61 | `DISFact.DR.bubCoord_symm_apply` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h62 | `DISFact.DR.measurePreserving_bubCoord` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h63 | `DISFact.DR.norm_eq_abs_zero` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h64 | `DISFact.DR.norm_sq_eq_zero_sq` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h65 | `DISFact.DR.ball_eq_preimage_bubCoord` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h66 | `DISFact.DR.bub_transfer` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved | Transfer to `ℝ` |
+| P0.G3.d21 | `DISFact.DR.bubP` | `DISFact/DimReg/SplitBubble.lean` | def | def | Prefactor |
+| P0.G3.h67 | `DISFact.DR.feynMassIntegralC_ofReal` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h68 | `DISFact.DR.bub_transverse` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved | Transverse form (T3a) |
+| P0.G3.h69 | `DISFact.DR.nonempty_radialAdmissible_bubFactor` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h70 | `DISFact.DR.nonempty_radialAdmissible_bubble` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h71 | `DISFact.DR.bub_piece` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved | Pieces on `ℝ` |
+| P0.G3.h72 | `DISFact.DR.bub_closed` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved | Closed form on the strip (T3d) |
+| P0.G3.h73 | `DISFact.DR.meromorphicOn_bubP` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved |  |
+| P0.G3.h74 | `DISFact.DR.splitGood_masslessBubble_aux` | `DISFact/DimReg/SplitBubble.lean` | theorem | proved | Assembly (T3e) |
+| P0.G3.d1 | `DISFact.DR.bubW` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | Feynman weight |
+| P0.G3.d2 | `DISFact.DR.bubQ` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | Feynman mass |
+| P0.G3.d3 | `DISFact.DR.bubM` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | Squared mass after the shift |
+| P0.G3.d4 | `DISFact.DR.bubG` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | Feynman-parameter integral at a parallel point |
+| P0.G3.d5 | `DISFact.DR.bubK` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | Line-integral constant |
+| P0.G3.h1 | `DISFact.DR.bubQ_eq` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h2 | `DISFact.DR.bubQ_neg` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h3 | `DISFact.DR.bubM_pos` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h4 | `DISFact.DR.bubQ_pos` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h5 | `DISFact.DR.norm_bubW` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h6 | `DISFact.DR.integrableOn_beta_real` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h7 | `DISFact.DR.integrableOn_bubW` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h8 | `DISFact.DR.bub_halfLine` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | Half-line integral |
+| P0.G3.h9 | `DISFact.DR.bub_line` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | Line integral |
+| P0.G3.h10 | `DISFact.DR.integral_norm_ofReal_eq` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h11 | `DISFact.DR.bub_line_norm` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.d6 | `DISFact.DR.bubH` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | The integrand on `ℝ × (0, 1)` |
+| P0.G3.h12 | `DISFact.DR.measurable_bubH` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h13 | `DISFact.DR.integrable_bubH` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | Joint integrability on the strip |
+| P0.G3.h14 | `DISFact.DR.bubW_mul_bubM_cpow` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h15 | `DISFact.DR.bub_full` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | The full integral on the strip |
+| P0.G3.d7 | `DISFact.DR.recIter` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | Iterated recurrence |
+| P0.G3.h16 | `DISFact.DR.meromorphicAt_recIter` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h17 | `DISFact.DR.recIter_succ_eq` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h18 | `DISFact.DR.recIter_add_eq` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h19 | `DISFact.DR.exists_meromorphic_of_recurrence` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | Meromorphic continuation by a recurrence |
+| P0.G3.h20 | `DISFact.DR.differentiable_integral_Ioo_cpow` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h21 | `DISFact.DR.bub_uv_lin` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h22 | `DISFact.DR.bub_uv_bound` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h23 | `DISFact.DR.integrableOn_half_rpow` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h24a | `DISFact.DR.bub_hasDerivAt` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h24 | `DISFact.DR.bub_ibp` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | Integration by parts in the UV region |
+| P0.G3.d8 | `DISFact.DR.bubF` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | UV integrand |
+| P0.G3.d9 | `DISFact.DR.bubMu` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | The measure on `(0, 1) × (R, ∞)` |
+| P0.G3.d10 | `DISFact.DR.bubJ` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | UV integrals |
+| P0.G3.d11 | `DISFact.DR.bubE` | `DISFact/DimReg/SplitBubbleLine.lean` | def | def | Boundary terms |
+| P0.G3.h25 | `DISFact.DR.ae_bubMu` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h26 | `DISFact.DR.bubM_mem` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h27 | `DISFact.DR.bub_shift_le` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h28 | `DISFact.DR.norm_bubF_le` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | UV bound |
+| P0.G3.h29 | `DISFact.DR.integrable_bubF_bound` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h30 | `DISFact.DR.measurable_bubF` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h31 | `DISFact.DR.integrable_bubF` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h32 | `DISFact.DR.differentiableAt_bubJ` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | `𝒥_N` is holomorphic on `Re c < −½` |
+| P0.G3.h33 | `DISFact.DR.bubJ_eq_iter` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h34 | `DISFact.DR.bubJ_recurrence` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | The UV recurrence |
+| P0.G3.h35 | `DISFact.DR.differentiable_bubE` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | The boundary terms are entire |
+| P0.G3.h36 | `DISFact.DR.bub_uv_continuation` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | Meromorphic continuation of the UV piece |
+| P0.G3.h37 | `DISFact.DR.bub_Ioi_piece` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h38 | `DISFact.DR.setIntegral_compl_Ioo` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h39 | `DISFact.DR.bub_uv_piece` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | The UV piece on the line |
+| P0.G3.h40 | `DISFact.DR.differentiable_bubG` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h41 | `DISFact.DR.bubQ_le_ball` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved |  |
+| P0.G3.h42 | `DISFact.DR.bub_ir` | `DISFact/DimReg/SplitBubbleLine.lean` | theorem | proved | The ball piece is holomorphic |
+| P0.S1 | `DISFact.DR.eq_of_meromorphicNFOn_of_codiscrete` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Normal forms are determined off a discrete set |
+| P0.S2 | `DISFact.DR.toMeromorphicNFOn_congr` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S3 | `DISFact.DR.eventuallyEq_codiscrete_of_codiscreteWithin` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Identity theorem from an open set |
+| P0.S4a | `DISFact.DR.isOpen_rightHalf` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S4b | `DISFact.DR.isOpen_leftHalf` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S4c | `DISFact.DR.rightHalf_nonempty` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S4d | `DISFact.DR.leftHalf_nonempty` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S4e | `DISFact.DR.rightHalf_mono` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S4f | `DISFact.DR.leftHalf_mono` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S5a | `DISFact.DR.ContinuesPiece.mono` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S5b | `DISFact.DR.ContinuesPiece.unique` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Uniqueness of the continuation of a piece |
+| P0.S5c | `DISFact.DR.IRContinues.unique` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S5d | `DISFact.DR.UVContinues.unique` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S6a | `DISFact.DR.irValue_eventuallyEq` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S6b | `DISFact.DR.uvValue_eventuallyEq` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S7a | `DISFact.DR.meromorphicNFOn_splitValue` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S7b | `DISFact.DR.meromorphicOn_irValue` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S7c | `DISFact.DR.meromorphicOn_uvValue` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S7 | `DISFact.DR.splitValue_eventuallyEq` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | The split value is the sum of the continued pieces |
+| P0.S8 | `DISFact.DR.StableRadius.splitValue_eq` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Every stable radius gives the same value |
+| P0.S9a | `DISFact.DR.splitDR_eq` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S9b | `DISFact.DR.meromorphicNFOn_splitDR` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S9 | `DISFact.DR.splitDR_of_pieces` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Computing the regulated value from its pieces |
+| P0.M0a | `DISFact.DR.volume_real_univ_fin_zero` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.M0b | `DISFact.DR.analyticAt_sphereArea` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S10a | `DISFact.DR.transverseDR_zero` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S10b | `DISFact.DR.meromorphicOn_radialDRAny` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S10c | `DISFact.DR.meromorphicOn_sphereArea_mul_radialDRAny` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S10d | `DISFact.DR.ball_fin_zero` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S10e | `DISFact.DR.splitDR_zero_pieces` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S10 | `DISFact.DR.splitDR_zero` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | No parallel dimensions |
+| P0.S11a | `DISFact.DR.radialDRAny_add_smul` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Linearity of the radial continuation |
+| P0.S11b | `DISFact.DR.nonempty_radialAdmissible_zero` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S11c | `DISFact.DR.radialDRAny_zero` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S11d | `DISFact.DR.transverseDR_add_smul` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Linearity of the transverse continuation |
+| P0.S11e | `DISFact.DR.transverseDR_zero_fun` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S11f | `DISFact.DR.ContinuesPiece.add_smul` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Continuations of pieces are linear |
+| P0.S11g | `DISFact.DR.IRContinues.add_smul` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S11h | `DISFact.DR.UVContinues.add_smul` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S12a | `DISFact.DR.SplitGood` | `DISFact/DimReg/SplitDR.lean` | def | def | Good integrands |
+| P0.S12b | `DISFact.DR.splitGood_zero` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S12c | `DISFact.DR.SplitGood.add_smul` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Linearity on good integrands |
+| P0.S13 | `DISFact.DR.goodSubmodule` | `DISFact/DimReg/SplitDR.lean` | def | def | The good integrands form a submodule |
+| P0.S13a | `DISFact.DR.splitGood_zero_dim` | `DISFact/DimReg/SplitDR.lean` | theorem | proved |  |
+| P0.S14 | `DISFact.DR.radialDimReg_linear_of_good` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Linearity of `radialDimReg` (P0b `linear`) on good integrands |
+| P0.S14a | `DISFact.DR.radialDimReg_linear_of_generators` | `DISFact/DimReg/SplitDR.lean` | theorem | proved | Reduction of P0b `linear` to the generators |
+| P0.G1.h1 | `DISFact.DR.gaussRadial` | `DISFact/DimReg/SplitGaussian.lean` | def | def | Gaussian radial profile |
+| P0.G1.h2 | `DISFact.DR.gaussIRTerms` | `DISFact/DimReg/SplitGaussian.lean` | def | def | IR expansion terms of the Gaussian profile |
+| P0.G1.h3 | `DISFact.DR.gaussRadial_sub_powerSum` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h4 | `DISFact.DR.gaussRadial_ir_bound` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | IR bound |
+| P0.G1.h5 | `DISFact.DR.gaussRadial_uv_bound` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | UV bound |
+| P0.G1.h6 | `DISFact.DR.gaussAdmissible` | `DISFact/DimReg/SplitGaussian.lean` | def | def | The Gaussian profile is radially admissible |
+| P0.G1.h7 | `DISFact.DR.integrableOn_gaussRadial` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h8 | `DISFact.DR.radialDRAny_gaussRadial` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | Radial continuation of the Gaussian profile |
+| P0.G1.h9 | `DISFact.DR.gaussian_profile` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | Factorization of the profile |
+| P0.G1.h10 | `DISFact.DR.nonempty_radialAdmissible_const_mul` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h11 | `DISFact.DR.transverseDR_gaussian` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | Transverse continuation of the Gaussian |
+| P0.G1.h12 | `DISFact.DR.sphereArea_mul_radialDRAny_gaussRadial` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h13 | `DISFact.DR.integrable_gaussParallel` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h14 | `DISFact.DR.integral_gaussParallel` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h15 | `DISFact.DR.gaussian_alg` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved |  |
+| P0.G1.h16 | `DISFact.DR.splitGood_gaussian_of_ball_full` | `DISFact/DimReg/SplitGaussian.lean` | theorem | proved | Gaussian generators are good, with value `c^{−s} π^{s/2}` |
+| P0.H1d | `DISFact.DR.RadialAdmissible.ExpForm` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Exponent form of admissibility data |
+| P0.H1a | `DISFact.DR.mem_mulTerms` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H1b | `DISFact.DR.RadialAdmissible.ExpForm.mul` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H1c | `DISFact.DR.RadialAdmissible.ExpForm.congr` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H1e | `DISFact.DR.expForm_scaleless` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H1f | `DISFact.DR.expForm_propagatorC` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H1g | `DISFact.DR.RadialAdmissible.ExpForm.poles_subset` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H1h | `DISFact.DR.exists_expForm_prod` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H1 | `DISFact.DR.exists_expForm_radialProductC` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | Admissibility data in exponent form for the E1 product integrand |
+| P0.H2a | `DISFact.DR.isPreconnected_compl_propagatorPoles` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H2b | `DISFact.DR.analyticAt_productClosedFormC` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H2 | `DISFact.DR.sphereArea_mul_radialDRAny_radialProductC` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | The radial continuation of an E1 product, at every `s` off the pole set |
+| P0.H0 | `DISFact.DR.splitDR_of_ball_full` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | Stable radius from the full integral |
+| P0.H.d1 | `DISFact.DR.linProd` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Numerator generator |
+| P0.H.d2 | `DISFact.DR.massAt` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Masses at a parallel point |
+| P0.H.d3 | `DISFact.DR.hardLoopIntegrand` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | The hard-loop integrand |
+| P0.H.d4 | `DISFact.DR.hardLoopPrefactor` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Prefactor of the transverse continuation |
+| P0.H3a | `DISFact.DR.massAt_mem_lowerSlit` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H3b | `DISFact.DR.meromorphicOn_hardLoopPrefactor` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H3 | `DISFact.DR.transverseDR_hardLoop` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | Transverse continuation of the hard-loop integrand |
+| P0.H4a | `DISFact.DR.cpowBound` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Uniform bound for a power |
+| P0.H4a | `DISFact.DR.norm_cpow_le_cpowBound` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H4b | `DISFact.DR.norm_feynMassC_mem_Icc` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H4c | `DISFact.DR.le_re_mul_massAt` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H4d | `DISFact.DR.norm_massAt_le` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H4e | `DISFact.DR.norm_feynMassIntegralC_le` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | Uniform bound on the Feynman-parameter integral |
+| P0.H4f | `DISFact.DR.measurable_feynMassIntegralC_massAt` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H4g | `DISFact.DR.continuous_linProd` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H4 | `DISFact.DR.hardLoop_ball` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | The ball piece of the hard loop is entire |
+| P0.H5a | `DISFact.DR.integral_volumeIoiPow` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H5 | `DISFact.DR.integral_homogeneous_mul_radial` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | Polar coordinates for a homogeneous numerator |
+| P0.H.d5 | `DISFact.DR.sphereMoment` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Sphere moments |
+| P0.H6a | `DISFact.DR.linProd_sub` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H6b | `DISFact.DR.prod_inner_smul` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H6c | `DISFact.DR.norm_prod_inner_le` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H6d | `DISFact.DR.integrable_norm_pow_mul_rpow` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H6 | `DISFact.DR.integral_linProd_translated` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | Full integral of a translated numerator term |
+| P0.H.d6 | `DISFact.DR.feynP` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Feynman shift |
+| P0.H.d7 | `DISFact.DR.feynM` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Feynman mass of the translated product |
+| P0.H7a | `DISFact.DR.sum_mul_norm_add_sq` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H7b | `DISFact.DR.feynMassC_massAt` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | The Feynman mass at `v` |
+| P0.H7c | `DISFact.DR.feynM_eq` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H7d | `DISFact.DR.norm_feynP_le` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H7e | `DISFact.DR.feynM_bounds` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | The Feynman mass `M(x)` on the simplex |
+| P0.H8a | `DISFact.DR.integrable_simplexPow` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H8 | `DISFact.DR.differentiable_simplexPow` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | Entire simplex integrals |
+| P0.H.d8 | `DISFact.DR.hardLoopC` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Transverse exponent |
+| P0.H.d9 | `DISFact.DR.feynCoef` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Shift coefficient |
+| P0.H.d10 | `DISFact.DR.hardLoopJ` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | Simplex integral of the term `S` |
+| P0.H.d11 | `DISFact.DR.hardLoopFull` | `DISFact/DimReg/SplitHardLoop.lean` | def | def | The continued parallel integral of the hard loop |
+| P0.H9a | `DISFact.DR.hardLoop_simplex_hyps` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H9b | `DISFact.DR.differentiable_hardLoopJ` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H9c | `DISFact.DR.meromorphicOn_hardLoopFull` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved |  |
+| P0.H9 | `DISFact.DR.hardLoop_full` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | The full parallel integral of the hard loop |
+| P0.H | `DISFact.DR.splitDR_hardLoop` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | The general hard loop at `r ≥ 1` |
+| P0.Ha | `DISFact.DR.splitGood_hardLoop` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | The hard-loop integrand is good |
+| P0.Hb | `DISFact.DR.hardLoopIntegrand_eq` | `DISFact/DimReg/SplitHardLoop.lean` | theorem | proved | The hard-loop integrand in propagator form |
+| P0.G4.h22 | `DISFact.DR.feynWeight_add_single` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved |  |
+| P0.G4.h23 | `DISFact.DR.sum_add_single` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved |  |
+| P0.G4.h23a | `DISFact.DR.re_add_single_pos` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved |  |
+| P0.G4.h23b | `DISFact.DR.exists_feynMassC_bounds` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved |  |
+| P0.G4.h23c | `DISFact.DR.integrable_feynMassIntegrandC` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved |  |
+| P0.G4.h24 | `DISFact.DR.sum_mass_mul_feynMassIntegralC` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved | Mass identity |
+| P0.G4.h25 | `DISFact.DR.sum_feynMassIntegralC_add_two` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved | Shift identity |
+| P0.G4.h26 | `DISFact.DR.mem_slitPlane_of_re_mul_pos` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved |  |
+| P0.G4.h27 | `DISFact.DR.hasDerivAt_feynMassIntegralC` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved | Derivative along a family of masses |
+| P0.G4.h28a | `DISFact.DR.prod_Gamma_add_single` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved |  |
+| P0.G4.h28b | `DISFact.DR.radialProductC_split` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved |  |
+| P0.G4.h28 | `DISFact.DR.feynMassIntegralC_raise` | `DISFact/DimReg/SplitHardLoopJ.lean` | theorem | proved | Raising identity |
+| P0.Hl1 | `DISFact.DR.exists_norm_propagator_lift_le` | `DISFact/DimReg/SplitHardLoopLebesgue.lean` | theorem | proved |  |
+| P0.Hl2 | `DISFact.DR.integrable_hardLoop_lift` | `DISFact/DimReg/SplitHardLoopLebesgue.lean` | theorem | proved | Integrability of the lifted hard loop |
+| P0a.4h | `DISFact.hardLoop_eq_lebesgue` | `DISFact/DimReg/SplitHardLoopLebesgue.lean` | theorem | proved | P0a.4g applies: the general hard loop at `r ≥ 1` |
+| P0.G4.h50 | `DISFact.DR.sum_mergeLast_real` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved |  |
+| P0.G4.h51 | `DISFact.DR.lintegral_simplex_marginal` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved | Marginal of the first barycentric coordinate |
+| P0.G4.h52 | `DISFact.DR.ir_pointwise` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved | Pointwise IR inequality |
+| P0.G4.h53 | `DISFact.DR.ir_lintegral_bound` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved | One-dimensional IR integral |
+| P0.G4.h54 | `DISFact.DR.norm_feynWeight` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved | Norm of the Feynman weight |
+| P0.G4.h55 | `DISFact.DR.norm_feynMassIntegralC_le_ir` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved | The IR bound for `J` |
+| P0.G4.h56 | `DISFact.DR.feynMassIntegralC_fin_one` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved |  |
+| P0.G4.h57 | `DISFact.DR.rpow_le_ir` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved |  |
+| P0.G4.h58 | `DISFact.DR.ir_J_local_bound` | `DISFact/DimReg/SplitIRBound.lean` | theorem | proved | Local IR bound, uniform near `z₀` |
+| P0.G4.d9 | `DISFact.DR.IRSetting` | `DISFact/DimReg/SplitIRFamily.lean` | structure | def | IR setting |
+| P0.G4.h59 | `DISFact.DR.IRSetting.massAt_zero` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h60 | `DISFact.DR.IRSetting.slit_all` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h61 | `DISFact.DR.norm_massAt_le_sum` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.d10 | `DISFact.DR.irFam` | `DISFact/DimReg/SplitIRFamily.lean` | def | def | The IR family |
+| P0.G4.d11 | `DISFact.DR.irDeg` | `DISFact/DimReg/SplitIRFamily.lean` | def | def | IR degree |
+| P0.G4.h62 | `DISFact.DR.ae_ne_zero_euclidean` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h63 | `DISFact.DR.pow_mul_one_add_le` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h67 | `DISFact.DR.radTerm_ir_bound` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved | IR bound for the family term, uniform near `s₀` |
+| P0.G4.h64 | `DISFact.DR.irFam_holo` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved | Convergence and holomorphy of the IR family |
+| P0.G4.d12 | `DISFact.DR.irEuler` | `DISFact/DimReg/SplitIRFamily.lean` | def | def | IR Euler integrand |
+| P0.G4.h65 | `DISFact.DR.ray_inner_ir` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h66 | `DISFact.DR.hasDerivAt_irRay` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved | IR ray identity |
+| P0.G4.h68 | `DISFact.DR.IRSetting.mono` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h69 | `DISFact.DR.irDeg_add_single` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h70 | `DISFact.DR.continuousOn_irRay` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h71 | `DISFact.DR.irFam_recurrence` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved | The IR recurrence |
+| P0.G4.h72 | `DISFact.DR.differentiable_irSphere` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved |  |
+| P0.G4.h73 | `DISFact.DR.irFam_continues` | `DISFact/DimReg/SplitIRFamily.lean` | theorem | proved | Meromorphic continuation of the IR family |
+| P0.I1a | `DISFact.DR.integral_ball_fun_norm` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I1b | `DISFact.DR.integral_compl_ball_fun_norm` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I1c | `DISFact.DR.rpow_smul_eq_cpow_mul` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I1d | `DISFact.DR.integrable_fun_norm_of` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I1e | `DISFact.DR.integrableOn_ball_fun_norm` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I1f | `DISFact.DR.integrableOn_compl_ball_fun_norm` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I2a | `DISFact.DR.exists_bound_ballRadial` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I2b | `DISFact.DR.integrableOn_ballRadial` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I2 | `DISFact.DR.differentiable_ballRadial` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | The radial integral over `(0, R)` is entire in the exponent |
+| P0.I3a | `DISFact.DR.meromorphicOn_closedFormC_shift` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I3b | `DISFact.DR.cpow_mul_isotropic` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I3c | `DISFact.DR.pieceIntegral_ball_isotropic` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | The IR piece of an isotropic integrand |
+| P0.I3d | `DISFact.DR.pieceIntegral_compl_ball_isotropic` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | The UV piece of an isotropic integrand |
+| P0.I3 | `DISFact.DR.splitDR_isotropic` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | Isotropic integrands at `r ≥ 1` |
+| P0.I4a | `DISFact.DR.eventually_sub_not_mem_propagatorPoles` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4b | `DISFact.DR.eventually_ne_codiscrete` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4c | `DISFact.DR.eventually_codiscrete_comp_sub` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4d | `DISFact.DR.gamma_half_natCast_ne_zero` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4e | `DISFact.DR.pi_cpow_split` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4f | `DISFact.DR.meromorphicOn_pi_cpow` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4g | `DISFact.DR.propagatorIntegrandC_eqOn` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4h | `DISFact.DR.nonempty_radialAdmissible_propagatorIntegrandC` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4i | `DISFact.DR.radialDRAny_const_mul` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4j | `DISFact.DR.transverseDR_propagatorIntegrandC` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | Transverse continuation of the isotropic propagator |
+| P0.I4k | `DISFact.DR.tadpole_parallel_alg` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I4 | `DISFact.DR.tadpoleC_parallel` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | Complex-mass tadpole at `r ≥ 1` parallel dimensions |
+| P0.I5a | `DISFact.DR.parallelMomentC` | `DISFact/DimReg/SplitIsotropic.lean` | def | def | Parallel moment |
+| P0.I5b | `DISFact.DR.transverseMomentC` | `DISFact/DimReg/SplitIsotropic.lean` | def | def | Transverse moment |
+| P0.I5c | `DISFact.DR.momentK` | `DISFact/DimReg/SplitIsotropic.lean` | def | def |  |
+| P0.I5d | `DISFact.DR.parallelMoment_alg` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I5e | `DISFact.DR.transverseMoment_alg` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I5f | `DISFact.DR.parallelMomentC_parallel` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | Parallel moment at `r ≥ 1` |
+| P0.I5g | `DISFact.DR.transverseMomentC_eqOn` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I5h | `DISFact.DR.transverseDR_transverseMomentC` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved |  |
+| P0.I5i | `DISFact.DR.transverseMomentC_parallel` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | Transverse moment at `r ≥ 1` |
+| P0.I5j | `DISFact.DR.transverseMomentC_zero` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | Transverse moment at `r = 0` |
+| P0.I5 | `DISFact.DR.moment_identities` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | Moment identities |
+| P0.I5k | `DISFact.DR.moment_identities_two` | `DISFact/DimReg/SplitIsotropic.lean` | theorem | proved | The `r = 2` moment identities |
+| P0.L1 | `DISFact.DR.eventuallyEq_nhdsNE_of_codiscreteWithin` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved | Identity theorem for meromorphic functions |
+| P0.L2 | `DISFact.DR.isPreconnected_rightHalf` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved |  |
+| P0.L3 | `DISFact.DR.isPreconnected_leftHalf` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved |  |
+| P0.L4 | `DISFact.DR.splitDR_apply_of_meromorphicOn` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved | Value at a point where both pieces are holomorphic |
+| P0.L5 | `DISFact.DR.transverseDR_natCast` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved | Transverse continuation at integer dimension |
+| P0a.4g | `DISFact.radialDimReg_eq_lebesgue_of_good` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved | Agreement with Lebesgue integration on the good class |
+| P0.L6 | `DISFact.DR.transverseDR_propagatorIntegrandC_eq` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved |  |
+| P0.L7 | `DISFact.DR.integrable_propagatorIntegrandC_lift` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved |  |
+| P0a.4t | `DISFact.tadpoleC_eq_lebesgue` | `DISFact/DimReg/SplitLebesgue.lean` | theorem | proved | P0a.4g applies: the complex-mass tadpole at `r ≥ 1` |
+| P0.G2.h1 | `DISFact.DR.linProd_cons` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h2 | `DISFact.DR.norm_sq_eq_sum_basisFun` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h3 | `DISFact.DR.polyNum` | `DISFact/DimReg/SplitMassive.lean` | def | def | Polynomial numerators |
+| P0.G2.h4 | `DISFact.DR.monomial_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h5 | `DISFact.DR.one_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h6 | `DISFact.DR.mul_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h7 | `DISFact.DR.pow_mul_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h8 | `DISFact.DR.prod_pow_mem_polyNum` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h9 | `DISFact.DR.splitGood_polyNum_mul` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h10 | `DISFact.DR.splitGood_massiveDen` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h11 | `DISFact.DR.splitGood_massiveDen_fin` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h12 | `DISFact.DR.splitGood_propagatorProductC_lowerSlit` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h13 | `DISFact.DR.div_ofReal_mem_lowerSlit` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h14 | `DISFact.DR.translate_rescale_propagatorProductC` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved | Translation and rescaling of a complex-mass product |
+| P0.G2.h15 | `DISFact.DR.splitGood_translate_rescale_propagatorProductC_lowerSlit` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G2.h16 | `DISFact.DR.ofReal_sq_mem_lowerSlit` | `DISFact/DimReg/SplitMassive.lean` | theorem | proved |  |
+| P0.G4.h1 | `DISFact.DR.transverseDR_congr_pos` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h2 | `DISFact.DR.stableRadius_congr_pos` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h3 | `DISFact.DR.SplitGood.congr_pos` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h4 | `DISFact.DR.nonempty_radialAdmissible_cmdFactor` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h5 | `DISFact.DR.ofReal_add_mem_complexMassDomain` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h6 | `DISFact.DR.nonempty_radialAdmissible_propagatorProductC` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved | Every transverse profile of a complex-mass product is radially admissible |
+| P0.G4.h7 | `DISFact.DR.div_ofReal_mem_complexMassDomain` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h8 | `DISFact.DR.translate_rescale_propagatorProductC_cmd` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved | Translation and rescaling of a complex-mass product |
+| P0.G4.h9 | `DISFact.DR.splitGood_translate_rescale_of_cmd` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved | Reduction to untranslated, unrescaled products |
+| P0.G4.h10 | `DISFact.DR.stableRadius_of_annulus` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved | Stable radius from continuations at one radius |
+| P0.G4.d1 | `DISFact.DR.MasslessHardLoopGood` | `DISFact/DimReg/SplitMassless.lean` | def | def | The massless hard-loop statement |
+| P0.G4.h11 | `DISFact.DR.ofReal_add_mem_lowerSlit_of_cmd` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h12 | `DISFact.DR.splitGood_polyNum_mul_cmd` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h13 | `DISFact.DR.splitGood_cmdDen` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h14 | `DISFact.DR.splitGood_cmdDen_fin` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h15 | `DISFact.DR.splitGood_propagatorProductC_of_core` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved |  |
+| P0.G4.h16 | `DISFact.DR.splitGood_translate_rescale_propagatorProductC_of_core` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved | P0.G4 from the massless hard loop |
+| P0.G4.h17 | `DISFact.DR.splitGood_translate_rescale_propagatorProduct_of_core` | `DISFact/DimReg/SplitMassless.lean` | theorem | proved | P0.G4a from the massless hard loop |
+| P0.G4.h85 | `DISFact.DR.ball_translate` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved |  |
+| P0.G4.h86 | `DISFact.DR.massAt_translate` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved |  |
+| P0.G4.h87 | `DISFact.DR.linProd_add` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | Expanding the numerator at a translated point |
+| P0.G4.h88 | `DISFact.DR.ir_ball_piece` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | The IR piece around one massless point |
+| P0.G4.h89 | `DISFact.DR.eventually_codiscreteWithin_of_forall` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved |  |
+| P0.G4.h90 | `DISFact.DR.ae_ne_point` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved |  |
+| P0.G4.h91 | `DISFact.DR.uv_piece` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | The UV piece |
+| P0.G4.h92 | `DISFact.DR.hardLoopIntegrand_perm` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved |  |
+| P0.G4.h93 | `DISFact.DR.cpow_neg_mul_cpow_neg` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved |  |
+| P0.G4.h94 | `DISFact.DR.hardLoopIntegrand_merge` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | Merging two lines with the same momentum and mass |
+| P0.G4.h95 | `DISFact.DR.ir_ball_continues` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | The IR piece around a massless line `i` |
+| P0.G4.h96 | `DISFact.DR.continuesPiece_biUnion` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | Additivity over finitely many disjoint pieces |
+| P0.G4.h97 | `DISFact.DR.benign_piece` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | Benign pieces |
+| P0.G4.h98 | `DISFact.DR.exists_sep` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved |  |
+| P0.G4.h99 | `DISFact.DR.splitGood_hardLoop_distinct` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | The massless hard loop with distinct massless points is good |
+| P0.G4.h100 | `DISFact.DR.masslessHardLoopGood_of_pos` | `DISFact/DimReg/SplitMasslessCore.lean` | theorem | proved | The massless hard loop is good |
+| P0.G4.h74 | `DISFact.DR.exists_rotation_cmd'` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved | A common rotation for masses in `complexMassDomain`, strict on the massive ones |
+| P0.G4.h75 | `DISFact.DR.re_mul_massAt` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved |  |
+| P0.G4.h76 | `DISFact.DR.massAt_mem_lowerSlit_cmd` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved |  |
+| P0.G4.h77 | `DISFact.DR.transverseDR_hardLoop_of_slit` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved | Closed form of the transverse continuation at a point |
+| P0.G4.h78 | `DISFact.DR.continuesPiece_hardLoop` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved | Continuing a piece from the Feynman-parameter integral |
+| P0.G4.h79 | `DISFact.DR.hardLoop_benign` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved | Pieces where the masses stay in a rotated half-plane are entire |
+| P0.G4.d13 | `DISFact.DR.dirProd` | `DISFact/DimReg/SplitPieces.lean` | def | def | Partial numerator |
+| P0.G4.h80 | `DISFact.DR.continuous_dirProd` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved |  |
+| P0.G4.h81 | `DISFact.DR.dirProd_eq_norm_pow` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved | Homogeneity |
+| P0.G4.h82 | `DISFact.DR.linProd_eq_dirProd` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved |  |
+| P0.G4.h83 | `DISFact.DR.ContinuesPiece.union` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved | Additivity of continuations over disjoint pieces |
+| P0.G4.h84 | `DISFact.DR.nonempty_radialAdmissible_hardLoop_cmd` | `DISFact/DimReg/SplitPieces.lean` | theorem | proved | Radial admissibility |
+| P0.G4.d4 | `DISFact.DR.sphereMeas` | `DISFact/DimReg/SplitPolar.lean` | abbrev | def |  |
+| P0.G4.h29 | `DISFact.DR.integral_polar` | `DISFact/DimReg/SplitPolar.lean` | theorem | proved | Polar coordinates on a radial region |
+| P0.G4.h30 | `DISFact.DR.integral_ball_euler` | `DISFact/DimReg/SplitPolar.lean` | theorem | proved | Euler-operator identity on a ball |
+| P0.G4.h31 | `DISFact.DR.integral_compl_ball_euler` | `DISFact/DimReg/SplitPolar.lean` | theorem | proved | Euler-operator identity outside a ball |
+| P0.G4.d2 | `DISFact.DR.DegreeRecurrence` | `DISFact/DimReg/SplitRecurrence.lean` | structure | def | Recurrence data |
+| P0.G4.d3 | `DISFact.DR.recurIter` | `DISFact/DimReg/SplitRecurrence.lean` | def | def | Iterates of the recurrence |
+| P0.G4.h18 | `DISFact.DR.meromorphicAt_recurIter` | `DISFact/DimReg/SplitRecurrence.lean` | theorem | proved |  |
+| P0.G4.h19 | `DISFact.DR.recurIter_succ_eq` | `DISFact/DimReg/SplitRecurrence.lean` | theorem | proved |  |
+| P0.G4.h20 | `DISFact.DR.recurIter_add_eq` | `DISFact/DimReg/SplitRecurrence.lean` | theorem | proved |  |
+| P0.G4.h21 | `DISFact.DR.exists_meromorphic_of_degreeRecurrence` | `DISFact/DimReg/SplitRecurrence.lean` | theorem | proved | Continuation by a degree-raising recurrence |
+| P0.T1 | `DISFact.DR.exists_bound_cpow_ofReal_add` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved |  |
+| P0.T2a | `DISFact.DR.norm_add_sq_cast` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved |  |
+| P0.T2b | `DISFact.DR.continuous_translatedIsotropic` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved |  |
+| P0.T2 | `DISFact.DR.differentiable_ballTranslated` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved | The ball integral of the translated integrand is entire in the exponent |
+| P0.T3 | `DISFact.DR.integral_translatedIsotropic` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved | The full integral of the translated integrand |
+| P0.T4 | `DISFact.DR.splitDR_translated` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved | Translated isotropic integrands at `r ≥ 1` |
+| P0.T5a | `DISFact.DR.propagatorIntegrandC_eqOn_translated` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved |  |
+| P0.T5b | `DISFact.DR.transverseDR_propagatorIntegrandC_translated` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved |  |
+| P0.T5 | `DISFact.DR.tadpoleC_parallel_translated` | `DISFact/DimReg/SplitTranslated.lean` | theorem | proved | Translated complex-mass tadpole at `r ≥ 1` |
+| P0.G4.h32 | `DISFact.DR.norm_feynMassIntegralC_le_scaled` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | Norm bound for the Feynman-parameter integral on a scaled annulus |
+| P0.G4.h33 | `DISFact.DR.exists_rotation_cmd` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | A common rotation for masses in `complexMassDomain` |
+| P0.G4.h34 | `DISFact.DR.ofReal_pos_add_mem_lowerSlit` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved |  |
+| P0.G4.h35 | `DISFact.DR.uv_mass_bounds` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | UV mass bounds |
+| P0.G4.d5 | `DISFact.DR.radTerm` | `DISFact/DimReg/SplitUVFamily.lean` | def | def | Radial family term |
+| P0.G4.h36 | `DISFact.DR.exists_bound_dir` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved |  |
+| P0.G4.h37 | `DISFact.DR.radTerm_uv_bound` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | UV bound for the family term |
+| P0.G4.h38 | `DISFact.DR.integrableOn_compl_ball_rpow` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved |  |
+| P0.G4.h39 | `DISFact.DR.measurable_radTerm` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved |  |
+| P0.G4.d6 | `DISFact.DR.uvFam` | `DISFact/DimReg/SplitUVFamily.lean` | def | def | The UV family |
+| P0.G4.d7 | `DISFact.DR.uvDeg` | `DISFact/DimReg/SplitUVFamily.lean` | def | def | UV degree |
+| P0.G4.h40 | `DISFact.DR.uvFam_holo` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | Convergence and holomorphy of the UV family |
+| P0.G4.h41 | `DISFact.DR.hasDerivAt_ray` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | Derivative of `J` along a line |
+| P0.G4.h42 | `DISFact.DR.uv_rotation` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved |  |
+| P0.G4.h43 | `DISFact.DR.radTerm_smul` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved |  |
+| P0.G4.h44 | `DISFact.DR.ray_inner_identity` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved |  |
+| P0.G4.d8 | `DISFact.DR.uvEuler` | `DISFact/DimReg/SplitUVFamily.lean` | def | def | UV Euler integrand |
+| P0.G4.h45 | `DISFact.DR.hasDerivAt_uvRay` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | UV ray identity |
+| P0.G4.h46 | `DISFact.DR.uvDeg_add_single` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved |  |
+| P0.G4.h47 | `DISFact.DR.uvFam_recurrence` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | The UV recurrence |
+| P0.G4.h48 | `DISFact.DR.differentiable_sphere_bd` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | Sphere boundary terms are entire |
+| P0.G4.h49 | `DISFact.DR.uvFam_continues` | `DISFact/DimReg/SplitUVFamily.lean` | theorem | proved | Meromorphic continuation of the UV family |
+| P0.U1a | `DISFact.DR.splitDR_of_transverseDR_eq_zero` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
+| P0.U1b | `DISFact.DR.nonempty_radialAdmissible_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
+| P0.U1c | `DISFact.DR.radialDRAny_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
+| P0.U1 | `DISFact.DR.splitDR_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved | Constants are scaleless at every `r` |
+| P0.U1d | `DISFact.DR.splitGood_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
+| P0.U2a | `DISFact.DR.transverseDR_smul` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
+| P0.U2 | `DISFact.DR.splitGood_propagatorIntegrandC` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved | Multiples of the translated complex-mass tadpole are good |
+| P0.U3a | `DISFact.DR.sq_mem_slitPlane` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
+| P0.U3b | `DISFact.DR.uvBump_eq_smul` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved | The bump as a tadpole |
+| P0.U3 | `DISFact.DR.splitGood_uvBump` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved | The bump at `r ≥ 1` is good |
+| P0.U5a | `DISFact.DR.uvTermIntegrand` | `DISFact/DimReg/SplitUVTerms.lean` | def | def | The option (iii′) subtraction as an `r`-dimensional integrand |
+| P0.U5 | `DISFact.DR.splitGood_uvTermIntegrand` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved | The option (iii′) subtraction at `r ≥ 1` is good |
 | G.35s.d4 | `DISFact.uvBump` | `DISFact/DimReg/UVSubtraction.lean` | def | def | Normalized bump |
 | G.35s.d5 | `DISFact.uvLead` | `DISFact/DimReg/UVSubtraction.lean` | def | def | Degree-0 coefficient |
 | G.35s.d6 | `DISFact.uvLogCoeff` | `DISFact/DimReg/UVSubtraction.lean` | def | def | `t⁻¹` coefficient |
@@ -511,16 +912,25 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H1 | `DISFact.DimReg.WilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | structure | def | Wilson's axioms |
 | P0.d20 | `DISFact.DR.merContinuation` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Meromorphic continuation from an open set |
 | P0.d21 | `DISFact.DR.radialDRAny` | `DISFact/DimReg/WilsonAxioms.lean` | def | def |  |
+| P0.d27 | `DISFact.DR.transverseDR` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Transverse continuation at a parallel point `v` |
 | P0.d22 | `DISFact.DR.splitIntegral` | `DISFact/DimReg/WilsonAxioms.lean` | def | def |  |
-| P0.d23 | `DISFact.DR.splitConvergence` | `DISFact/DimReg/WilsonAxioms.lean` | def | def |  |
+| P0.d28 | `DISFact.DR.rightHalf` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Right half-plane |
+| P0.d29 | `DISFact.DR.leftHalf` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Left half-plane |
+| P0.d30 | `DISFact.DR.pieceIntegral` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | A piece of the parallel-space integral |
+| P0.d31 | `DISFact.DR.ContinuesPiece` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | `G` continues the piece over `A` from `H` |
+| P0.d32 | `DISFact.DR.IRContinues` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | IR piece continued from a right half-plane |
+| P0.d33 | `DISFact.DR.UVContinues` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | UV piece continued from a left half-plane |
+| P0.d34 | `DISFact.DR.irValue` | `DISFact/DimReg/WilsonAxioms.lean` | def | def |  |
+| P0.d35 | `DISFact.DR.uvValue` | `DISFact/DimReg/WilsonAxioms.lean` | def | def |  |
+| P0.d36 | `DISFact.DR.splitValue` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Value with split radius `R` |
+| P0.d37 | `DISFact.DR.StableRadius` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | Stable split radius |
+| P0.d38 | `DISFact.DR.splitDR` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | The split continuation |
 | P0.d24 | `DISFact.DR.radialDRAny_eq` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved |  |
 | P0.d25 | `DISFact.DR.merContinuation_eventuallyEq` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Identity theorem for `merContinuation` |
 | P0.d26 | `DISFact.DR.merContinuation_zero` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved |  |
 | P0.d25a | `DISFact.DR.merContinuation_eventuallyEq_of_eqOn` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Identity theorem for `merContinuation`, general form |
 | P0.B3a | `DISFact.DR.scaleless_split_cancel` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Scaleless example of design-dimreg §2(c): IR and UV poles cancel |
 | P0 | `DISFact.radialDimReg` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | The radial-continuation dim-reg functional |
-| P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) The radial construction obeys Wilson's axioms |
-| P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | sorry | (TODO) Agreement with Lebesgue integration at integer dimension |
 | P0c.4 | `DISFact.DimReg.WilsonAxioms.scaleless` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Scaleless integrals vanish, from the axioms alone |
 | B12.v1 | `DISFact.B12Report.inv_junk` | `DISFact/Examples/B12Report.lean` | theorem | proved | The junk integral is a real obstruction |
 | B12.v2 | `DISFact.B12Report.assemble` | `DISFact/Examples/B12Report.lean` | theorem | proved | Abstract assembly with eventual identities |
@@ -731,6 +1141,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.E4 | `DISFact.Chain.extra_sandwich_four` | `DISFact/Graphs/CDREps.lean` | theorem | proved | At `d = 4` the extra part vanishes |
 | N.E3 | `DISFact.Chain.eps_pair_rules` | `DISFact/Graphs/CDREps.lean` | theorem | proved | The five terms of `cdrTermEps` in `DiracModelD.rules d` |
 | N.E5 | `DISFact.Chain.same_scheme` | `DISFact/Graphs/CDREps.lean` | theorem | proved | Same scheme at `k_T = 0` |
+| N.E5a | `DISFact.Chain.same_scheme_of_moments` | `DISFact/Graphs/CDREpsMoments.lean` | theorem | proved |  |
+| N.E5b | `DISFact.Chain.hardMoments` | `DISFact/Graphs/CDREpsMoments.lean` | def | def |  |
+| N.E5c | `DISFact.Chain.same_scheme_radialDimReg` | `DISFact/Graphs/CDREpsMoments.lean` | theorem | proved | Same scheme, with the moments computed by `radialDimReg` |
 | G.17 | `DISFact.CutGraph` | `DISFact/Graphs/CutGraph.lean` | structure | def | Cut graph |
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
@@ -839,20 +1252,21 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.3 | `DISFact.GE.xNachtmann` | `DISFact/Graphs/GraphExpr.lean` | def | def | Nachtmann variable |
 | GE.3a | `DISFact.GE.photonMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon momentum in the DIS frame |
 | GE.3b | `DISFact.GE.dot_photonMom_self` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
-| GE.5 | `DISFact.GE.photonCharge` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon charge of a vertex |
+| GE.5 | `DISFact.GE.qSource` | `DISFact/Graphs/GraphExpr.lean` | def | def | `q` source of a vertex |
 | GE.6 | `DISFact.GE.MomentumRouting` | `DISFact/Graphs/GraphExpr.lean` | structure | def | Momentum routing |
 | GE.7a | `DISFact.GE.Canon.bfsStep` | `DISFact/Graphs/GraphExpr.lean` | def | def | One breadth-first-search sweep |
 | GE.7a'' | `DISFact.GE.Canon.isCut` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut half-edge |
 | GE.7a' | `DISFact.GE.Canon.isRoot` | `DISFact/Graphs/GraphExpr.lean` | def | def | Root of the spanning tree |
-| GE.7a4 | `DISFact.GE.Canon.rootSign` | `DISFact/Graphs/GraphExpr.lean` | def | def | Orientation sign of `q` |
 | GE.7b | `DISFact.GE.Canon.bfsFrom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Breadth-first search |
 | GE.7b' | `DISFact.GE.Canon.rootInit` | `DISFact/Graphs/GraphExpr.lean` | def | def | The root alone |
 | GE.7a5 | `DISFact.GE.Canon.atTarget` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7b'' | `DISFact.GE.Canon.bfs` | `DISFact/Graphs/GraphExpr.lean` | def | def | The spanning-tree search |
 | GE.7c | `DISFact.GE.Canon.up` | `DISFact/Graphs/GraphExpr.lean` | def | def | Up half-edge |
-| GE.7c' | `DISFact.GE.Canon.qUp` | `DISFact/Graphs/GraphExpr.lean` | def | def | Search for `q`'s path |
-| GE.7c'' | `DISFact.GE.Canon.qPathAux` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
-| GE.7c''' | `DISFact.GE.Canon.qPath` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` path |
+| GE.7c' | `DISFact.GE.Canon.qUp` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `q` search tree |
+| GE.7c'' | `DISFact.GE.Canon.qParent` | `DISFact/Graphs/GraphExpr.lean` | def | def | Parent in the `q` search tree |
+| GE.7c''' | `DISFact.GE.Canon.qTreePath` | `DISFact/Graphs/GraphExpr.lean` | def | def | Path to the root in the `q` search tree |
+| GE.7c4 | `DISFact.GE.Canon.inQSubtree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7c5 | `DISFact.GE.Canon.subQ` | `DISFact/Graphs/GraphExpr.lean` | def | def | `q` leaving a subtree |
 | GE.7d | `DISFact.GE.Canon.isTree` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7e | `DISFact.GE.Canon.chords` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chords |
 | GE.7f | `DISFact.GE.Canon.parent` | `DISFact/Graphs/GraphExpr.lean` | def | def | Parent |
@@ -866,11 +1280,75 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.7o | `DISFact.GE.Canon.Checks` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing conditions |
 | GE.7p' | `DISFact.GE.canonicalRoutingAvoiding` | `DISFact/Graphs/GraphExpr.lean` | def | def | Canonical routing avoiding `S` |
 | GE.7p | `DISFact.GE.canonicalRouting` | `DISFact/Graphs/GraphExpr.lean` | def | def | Canonical routing |
-| GE.7q | `DISFact.GE.canonicalRouting_isSome` | `DISFact/Graphs/GraphExpr.lean` | theorem | sorry | (TODO) Existence of the canonical routing |
+| GE.7q.h0 | `DISFact.GE.Canon.VisMap` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def |  |
+| GE.7q.h1 | `DISFact.GE.Canon.stepFn` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h2 | `DISFact.GE.Canon.bfsStep_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h3 | `DISFact.GE.Canon.stepFn_cases` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h4 | `DISFact.GE.Canon.stepFn_mono` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h5 | `DISFact.GE.Canon.stepFn_grow` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h6 | `DISFact.GE.Canon.BfsInv` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h7 | `DISFact.GE.Canon.stepFn_inv` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h8 | `DISFact.GE.Canon.foldl_mono` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h9 | `DISFact.GE.Canon.foldl_inv` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h10 | `DISFact.GE.Canon.foldl_grow` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h11 | `DISFact.GE.Canon.bfsStep_mono` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h12 | `DISFact.GE.Canon.bfsStep_inv` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h13 | `DISFact.GE.Canon.bfsStep_grow` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h14 | `DISFact.GE.Canon.bfsFrom_mono` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h15 | `DISFact.GE.Canon.bfsFrom_inv` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h16 | `DISFact.GE.Canon.exists_frontier` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h17 | `DISFact.GE.Canon.visitedSet` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h18 | `DISFact.GE.Canon.bfsFrom_cover` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h19 | `DISFact.GE.Canon.bfsFrom_all` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h20 | `DISFact.GE.Canon.root_exists` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h21 | `DISFact.GE.Canon.rootInit_inv` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h22 | `DISFact.GE.Canon.treePar` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h23 | `DISFact.GE.Canon.treePath` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h24 | `DISFact.GE.Canon.iterPar` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h25 | `DISFact.GE.Canon.IsTree` | `DISFact/Graphs/GraphExpr.lean` | structure | def |  |
+| GE.7q.h26 | `DISFact.GE.Canon.treeSub` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h27 | `DISFact.GE.Canon.treeCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h28 | `DISFact.GE.Canon.IsTree.nocycle` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h29 | `DISFact.GE.Canon.iterPar_add` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h30 | `DISFact.GE.Canon.iterPar_succ'` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h31 | `DISFact.GE.Canon.IsTree.iter_rank` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h32 | `DISFact.GE.Canon.IsTree.iter_inj` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h33 | `DISFact.GE.Canon.iterPar_prefix` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h34 | `DISFact.GE.Canon.IsTree.iter_lt` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h35 | `DISFact.GE.Canon.mem_treePath_iff` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h36 | `DISFact.GE.Canon.TreeAnc` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h37 | `DISFact.GE.Canon.IsTree.contains_iff` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h38 | `DISFact.GE.Canon.IsTree.anc_root` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h39 | `DISFact.GE.Canon.anc_step` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h40 | `DISFact.GE.Canon.IsTree.child_unique` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h41 | `DISFact.GE.Canon.IsTree.child_ne` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h42 | `DISFact.GE.Canon.IsTree.count_children` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h43 | `DISFact.GE.Canon.IsTree.tsub_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h44 | `DISFact.GE.Canon.IsTree.tc_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h45 | `DISFact.GE.Canon.IsTree.tc_sum` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h46 | `DISFact.GE.Canon.isTree_of_inv` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h47 | `DISFact.GE.Canon.up_isTree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h48 | `DISFact.GE.Canon.qUp_isTree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h49 | `DISFact.GE.Canon.qTreePath_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h50 | `DISFact.GE.Canon.path_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h51 | `DISFact.GE.Canon.qCoeff_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h52 | `DISFact.GE.Canon.chordSrc` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7q.h53 | `DISFact.GE.Canon.isTree_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h54 | `DISFact.GE.Canon.chords_spec` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h55 | `DISFact.GE.Canon.chordCoeff_tree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h56 | `DISFact.GE.Canon.chordCoeff_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h57 | `DISFact.GE.Canon.loopCoeff_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h58 | `DISFact.GE.Canon.sum_pair_antisymm` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h59 | `DISFact.GE.Canon.sum_halfEdgesAt` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h60 | `DISFact.GE.Canon.card_lt_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h61 | `DISFact.GE.Canon.card_tree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h62 | `DISFact.GE.Canon.chords_length` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h63 | `DISFact.GE.Canon.checks_empty` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q | `DISFact.GE.canonicalRouting_isSome` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Existence of the canonical routing |
 | GE.7r | `DISFact.GE.MomentumRouting.QAvoids` | `DISFact/Graphs/GraphExpr.lean` | def | def | `q` avoids a vertex set |
 | GE.7r | `DISFact.GE.Canon.bfsStep_spec` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7r' | `DISFact.GE.Canon.bfsFrom_spec` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
-| GE.7r'' | `DISFact.GE.Canon.qPath_avoids` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7r'' | `DISFact.GE.Canon.qUp_avoids` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7s | `DISFact.GE.canonicalRoutingAvoiding_qAvoids` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | The routing avoiding `S` keeps `q` off `S` |
 | GE.7 | `DISFact.GE.routing` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing used by the graph values |
 | GE.8 | `DISFact.GE.lineMomentum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line momentum |
@@ -958,6 +1436,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E14c | `DISFact.GE.assembleD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Full loop momenta in `d` dimensions |
 | GE.E14d | `DISFact.GE.assemble` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional full loop momenta |
 | GE.E14a | `DISFact.GE.cutJac` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut Jacobian |
+| GE.E14l | `DISFact.GE.cutSlope` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slope of the exact solve in a plus component |
+| GE.E14n | `DISFact.GE.hardCut` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard cut line |
+| GE.E14m | `DISFact.GE.hardMap` | `DISFact/Graphs/GraphExpr.lean` | def | def | B24 (a): on-shell hard kinematics and its Jacobian |
+| GE.E14o | `DISFact.GE.hardMap_of_none` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E14e | `DISFact.GE.hasCt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E15 | `DISFact.GE.termEvalAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d = 4` value at finite `i0 = η` |
 | GE.E20 | `DISFact.GE.fmul` | `DISFact/Graphs/GraphExpr.lean` | def | def | Product of flat lines |
@@ -1007,6 +1489,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.8c | `DISFact.GE.lineMomentum_plus_perp` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E28d | `DISFact.GE.sum_dite_mem_nodup` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E28b | `DISFact.GE.sqD_cut` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Cut lines are on their `d`-dimensional mass shell |
+| GE.E14p | `DISFact.GE.propMom_shift` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | The plus component of a propagator momentum is affine in the loops' plus components |
+| GE.E14p' | `DISFact.GE.propMom_update_plus` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E14q | `DISFact.GE.sqD_hardMap` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | B24 (a): the hard cut line is on shell at the mapped momenta |
 | GE.E28c | `DISFact.GE.twoBody_sphere` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | The `d − 2`-dimensional two-body sphere |
 | GE.E31 | `DISFact.GE.pinPlus` | `DISFact/Graphs/GraphExpr.lean` | def | def | Pinned plus component |
 | GE.E31a | `DISFact.GE.pinMeasure` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop measure with pinned plus components |
@@ -1020,6 +1505,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E29c | `DISFact.GE.withHard` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop momenta |
 | GE.E29e | `DISFact.GE.hardIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The reduced hard-loop integrand |
 | GE.E29f | `DISFact.GE.hardPlusIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's `l⁺` integrand |
+| GE.E29g | `DISFact.GE.Term.withHardPlus` | `DISFact/Graphs/GraphExpr.lean` | def | def | A term with on-shell hard kinematics |
+| GE.E29h | `DISFact.GE.onShellHardIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The on-shell hard-loop integrand |
+| GE.E29i | `DISFact.GE.onShellHardPlusIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The on-shell hard loop's `l⁺` integrand |
+| GE.E29j | `DISFact.GE.onShellHardPlusIntegrand_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E29d | `DISFact.GE.hardValue` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's dim-reg integral |
 | GE.15 | `DISFact.GE.termEvalD` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Dim-reg evaluation of one term |
 | GE.16 | `DISFact.GE.eval` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional evaluation |
@@ -1238,6 +1727,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.G10b | `DISFact.PartonicR.pair_gluonC2Coeff` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
 | G.37.R16a | `DISFact.PartonicR.one_sub_mul_betaGen` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
 | G.37.R16 | `DISFact.PartonicR.realC2Coeff_regular` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The real-emission coefficient function is regular |
+| G.37.R17 | `DISFact.PartonicR.realC2Delta_add_two_vertexFormFactor` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | Quark-number sum rule at one loop: real `δ` coefficient = −2 F_V |
 | G.37.V1a | `DISFact.PartonicV.masslessMassive` | `DISFact/Graphs/PartonicVertex.lean` | def | def |  |
 | G.37.V1 | `DISFact.PartonicV.masslessMassive_apply` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | Massless × massive transverse integral, pointwise |
 | G.37.V2 | `DISFact.PartonicV.vertexXIntegrand` | `DISFact/Graphs/PartonicVertex.lean` | def | def | Light-front `x`-integrand of the one-loop vertex |
@@ -1343,7 +1833,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.40 | `DISFact.eikonalDenom` | `DISFact/Graphs/WilsonLine.lean` | def | def | Eikonal denominator |
 | G.41 | `DISFact.dot_wilsonDir` | `DISFact/Graphs/WilsonLine.lean` | theorem | proved |  |
 | P5.F | `DISFact.dis_factorization_feynmanGauge` | `DISFact/Main.lean` | theorem | sorry | Milestone: `dis_factorization` in Feynman gauge |
-| P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | sorry | First milestone: one loop, Feynman gauge |
+| P5.1 | `DISFact.dis_factorization_oneLoop` | `DISFact/Main.lean` | theorem | proved | First milestone: one loop, Feynman gauge |
 | P5.V | `DISFact.oneLoop_hypotheses_nonvacuous` | `DISFact/Main.lean` | theorem | sorry | (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a nontrivial target |
 | P5 | `DISFact.dis_factorization` | `DISFact/Main.lean` | theorem | sorry | Leading-twist factorization of inclusive DIS |
 | RG.11.d1 | `DISFact.GE.MomSub.comp` | `DISFact/Regions/Approximator.lean` | def | def | Composition of momentum substitutions |

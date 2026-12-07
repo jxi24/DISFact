@@ -224,7 +224,10 @@ lead on #11, comment 7430891784): the region terms evaluate their hard parts at 
 putting the hard cut final state on shell ([RG.11.d13], [GE.E14m]), and the blob at
 `(k̂⁺, k⁻_exact, k_T)`. The exact solve at the coordinate `k⁺` covers only `k⁻ > −q⁻` of the blob's
 `k⁻` integral. The tail `k⁻ ≤ −q⁻` is power suppressed (H3) and is absorbed into this remainder,
-by the same decision. -/
+by the same decision.
+
+**All-orders:** one-loop split with a 4-d remainder (#48); restate without `k ≤ 2` once H4/H5 do
+(#53). -/
 theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
@@ -262,7 +265,9 @@ finiteness, H4 and H5, one `k ≤ 2`, `i`, `x` and positive scales, the structur
 `ε`-limits ([R.15], restated by
 decision of the project lead, 2026-12-03, and [P4]) agree by uniqueness of limits, and [P3]
 bounds the remainder. What P5.1 adds: the choice `C := coeff ren` before the target, and
-`CoeffFn.Regular`. -/
+`CoeffFn.Regular`.
+
+**All-orders:** `k ≤ 2` and `FiniteFor T 2` only because H4/H5 and R.15 are one-loop (#53). -/
 theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)

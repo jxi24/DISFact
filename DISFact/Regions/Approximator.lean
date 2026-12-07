@@ -154,7 +154,10 @@ noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : 
 extension of [RG.11.d8] for `A(R)`. Type changed from `Integrand Γ →ₗ[ℂ] Integrand Γ` by the
 decision of the project lead, 2026-12-03 (`NOTES/blockers.md` B18, option S1): the approximator
 acts on factorized terms, before contraction. The target and `(x, Q)` enter through the terms'
-kinematic data [GE.11a]; the arguments are kept for the statement's shape. -/
+kinematic data [GE.11a]; the arguments are kept for the statement's shape.
+
+**All-orders:** one-gluon K-gluon form and massless on-shell target partons, provisional at one loop
+(Q13, #52). -/
 noncomputable def approx (_T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) (_x _Q : ℝ) :
     GE.GraphExpr Γ →ₗ[ℂ] GE.GraphExpr Γ :=
   Finsupp.linearCombination ℂ (approxTerm R.A)
@@ -302,7 +305,10 @@ region whose `A` is only the target has `λ = 0` (Collins's all-hard region).
 
 **Body** (Agent I, 2026-12-03; `NOTES/design-lightfront.md` §5): line momenta from the routing
 [GE.7] ([RG.12.d1]), with `k⁻` the on-shell value `k_T²/(2k⁺)` on every line (decision of the project lead,
-2026-12-03, `NOTES/questions.md` Q-I7); `0` if the graph has no routing. -/
+2026-12-03, `NOTES/questions.md` Q-I7); `0` if the graph has no routing.
+
+**All-orders:** one radial scale per region; nested and overlapping regions need several (Q13/Q14,
+#52). -/
 noncomputable def regionScale (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ) :
     LoopMomenta Γ → ℝ :=
   fun ℓ => match GE.routing Γ with

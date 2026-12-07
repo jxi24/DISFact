@@ -1,0 +1,59 @@
+name: Proof task (maintainers)
+description: A declaration with a frozen statement whose proof is missing. Created by maintainers.
+labels: ["task"]
+body:
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      description: Blueprint ID, e.g. GE.E14p
+    validations:
+      required: true
+  - type: input
+    id: decl
+    attributes:
+      label: Lean declaration name
+      placeholder: DISFact.Foo.bar
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File
+      placeholder: DISFact/Foo/Bar.lean
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Exact statement
+      description: Copy verbatim from the file. It must not change.
+      render: lean
+    validations:
+      required: true
+  - type: textarea
+    id: allowed
+    attributes:
+      label: Allowed files
+      description: One path per line. Helper lemmas may be added only here.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / blueprint pointer
+      description: Blueprint section, relevant Mathlib areas, related proved lemmas.
+  - type: textarea
+    id: tried
+    attributes:
+      label: What has been tried
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - warmup
+        - solid
+        - hard
+    validations:
+      required: true

@@ -100,7 +100,9 @@ theorem integral_isBigO_of_sub_bounds {α β : Type*} [MeasurableSpace α] {l : 
 option 1, 2026-12-02; per forward graph, decisions of the project lead, 2026-12-04, B21 (A) and
 B25 option (i)): for a forward graph with `gPower ≤ 2`, the remainder summed over its cuts obeys
 a.e. `|∑_s r_s| ≤ K σ · accuracyWeight(λ*_G) · E_G`, and H4 integrates this against
-`fwdMeasure G`. -/
+`fwdMeasure G`.
+
+**All-orders:** `k ≤ 2` is used only to feed the H4/H5 fields; drop it once #47 lands (#53). -/
 theorem remainder_isBigO_of_graph (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (hLR : LeadingRegions.InclusiveDIS ren T) (hPC : ApproximatorBounds ren T hLR)
     {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr)
@@ -128,7 +130,9 @@ theorem remainder_isBigO_of_graph (ren : MSbarScheme th D) (T : TargetSubgraph t
 /-- **[P3] Remainder bound** (one loop; decisions Q-D1, Q-D6 and Q-RG17/D4 option 1, 2026-12-02;
 per forward graph, decisions of the project lead, 2026-12-04, B21 (A) and B25 option (i)):
 summed over the forward graphs with `gPower = k ≤ 2`, the integral of the remainder summed over
-the cuts of each is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`. -/
+the cuts of each is `O((m/Q)^p log^N(Q/m))` as `Q → ∞`.
+
+**All-orders:** `k ≤ 2` only through H4/H5 (#53); the abstract [P3.A] is order-free. -/
 theorem remainder_bound (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (hLR : LeadingRegions.InclusiveDIS ren T) (hPC : ApproximatorBounds ren T hLR)
     {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :

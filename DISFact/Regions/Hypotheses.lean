@@ -51,7 +51,10 @@ accuracy weight at the forward graph's collinear scale `λ*_G` ([RG.12h]) integr
 accuracy relative to `E`) this encodes the Libby–Sterman result that the collinear and hard
 regions are the only leading ones (Collins §10.1). Assumed in the main theorems for each target
 obeying H3, so one pathological target cannot make H4 false for all. Statement beyond one loop:
-`NOTES/blockers.md` B1, `NOTES/questions.md` Q10. -/
+`NOTES/blockers.md` B1, `NOTES/questions.md` Q10.
+
+**All-orders:** every field is guarded by `k ≤ 2`, so for `k ≥ 3` H4 says nothing and [P5.F], [P5]
+cannot follow from it (#47). -/
 structure LeadingRegions.InclusiveDIS (ren : MSbarScheme th D) (T : TargetSubgraph th.nf) where
   /-- accuracy exponent of the collinear approximators -/
   a : ℝ
@@ -92,7 +95,10 @@ not integrable, because of the soft endpoint of the one-loop vertex, `NOTES/bloc
 * `hard` (accuracy of the maximal-region approximators near the closest collinear pinch surface,
   Collins (10.80)): the remainder `Γ − ∑_R C_R Γ` is `≤ C (m/λ*)^b E`.
 For a chain `c < R_H` this is the earlier single-scale H5; for graphs with no region (`λ* = Q`)
-`hard` says `|Γ| ≤ C (m/Q)^b E`. -/
+`hard` says `|Γ| ≤ C (m/Q)^b E`.
+
+**All-orders:** the `k ≤ 2` guards (#47); `integrable` is the mixed 4-d formulation, exact only at
+one loop (#48); the clauses are single-scale and bound composite subtracted integrands (#52). -/
 structure ApproximatorBounds (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     (hLR : LeadingRegions.InclusiveDIS ren T) : Prop where
   integrable : ∀ (k : ℕ), k ≤ 2 →

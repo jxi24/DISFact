@@ -171,7 +171,10 @@ distribution. Pointwise-in-`x` factorization therefore needs a regular target (C
 "only if the structure functions are already smooth does factorization apply point-by-point").
 The same regularity makes the plus-distribution convolution `conv` [R.8] well defined. Fitted PDFs
 are real-analytic on `0 < x < 1` by construction; a grid-level check of CT14, CT18 and NNPDF3.x
-found no jumps or kinks (`NOTES/blockers.md` B19). -/
+found no jumps or kinks (`NOTES/blockers.md` B19).
+
+**All-orders:** boost covariance (Q11), the small-`k⁺` option (b) and the Hölder option (A) are
+marked REVISIT for multi-leg blobs (#60). -/
 structure CollinearScaling : Prop where
   /-- support: the total plus momentum leaving `T` on the left of the cut is a fraction in
   `(0, 1]` of `P⁺` -/
@@ -280,7 +283,10 @@ Feynman gauge); `∫ dᵈl/(2π)ᵈ`; `γ^μ a̸ γ_μ = −(d − 2) a̸` (Q2);
   `l̸(p̸ − l̸)l̸ = p² l̸ − (p − l)² l̸ − l² p̸`, a scaleless tadpole and
   `∫ 1/(l⁴(p − l)²) = −(d − 3)/p² ∫ 1/(l²(p − l)²)`, to `−(1 − ξ)` times the Feynman-gauge term
   (so it vanishes in Landau gauge). The body therefore multiplies the loop by `th.gaugeParam`
-  (phase C uses `ξ = 1`, Q5; Q-H2, approved by the project lead, 2026-12-03). -/
+  (phase C uses `ξ = 1`, Q5; Q-H2, approved by the project lead, 2026-12-03).
+
+**All-orders:** one loop, massless, and uses the one-loop-only identity loop(ξ) = ξ · loop(ξ = 1)
+(#55). -/
 noncomputable def quarkSelfEnergy (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (f : Fin th.nf) (p2 μ : ℝ) (ε : ℂ) : ℂ :=
   (th.gaugeParam : ℂ) * (-(Real.pi : ℂ) * FR.couplingSqFactor μ ε * FR.loopFactor ε * FR.CF *
