@@ -84,4 +84,18 @@ noncomputable def pdfGraphValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms
     (T : TargetSubgraph th.nf) (a : Parton th.nf) (Γ : CutGraph th.nf) (ξ μ : ℝ) (ε : ℂ) : ℂ :=
   GE.evalD D (GE.pdfExpr th ct T a Γ ξ μ) ε
 
+/-- **[GE.E33r] The order-0 PDF of the PDF-counterterm branch is the sum of the [G.36] values
+over the PDF cut graphs with `gPower = 0`** (B30 Q2, project lead 2026-12-05; full order-0 PDF,
+2026-12-06), i.e. the body of the bare PDF [H2.d3] at `k = 0`. -/
+theorem GE.treePdfD_eq_sum_pdfGraphValue {nf : ℕ} (D : DimReg) (k : GE.Kin nf) (b : Parton nf)
+    (ε : ℂ) (ξ : ℝ) :
+    GE.treePdfD D k b ε ξ = ∑ Γ ∈ pdfGraphs nf b 0,
+      pdfGraphValue ⟨nf, k.charge, k.gaugeParam⟩ D k.ct k.T b Γ ξ k.μ ε := by
+  unfold GE.treePdfD pdfGraphValue
+  refine Finset.sum_congr rfl fun Γ _ => ?_
+  unfold GE.pdfExpr
+  split
+  · simp [GE.evalD, GE.termEvalD_of_pdfCt_none, GE.Term.base]
+  · simp
+
 end DISFact

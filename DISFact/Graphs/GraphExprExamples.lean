@@ -172,20 +172,7 @@ theorem vertexCorrLeft_hard_uv :
 
 /-! ### B22 (a): the tree-level PDF graphs -/
 
-/-- **[GE.27] Tree-level PDF graph for parton `a`.** Vertices: `0` target, `1` operator `pdfOp a`
-(left of the cut), `2` operator (right). Half-edges: `0`, `1` at the target (species `a` towards the
-left operator, `a.dual` towards the right one), `2`, `3` at the left operator (`a.dual`, Wilson
-line), `4`, `5` at the right operator (`a`, Wilson line). The Wilson line `3`–`5` is cut. -/
-abbrev pdfTree (a : Parton nf) : CutGraph nf where
-  g :=
-    { nV := 3
-      nH := 6
-      vtx := ![0, 0, 1, 1, 2, 2]
-      kind := ![.target, .pdfOp a, .pdfOp a]
-      pair := ![2, 4, 0, 5, 1, 3]
-      pair_invol := by decide
-      field := ![a.toField, a.toField.dual, a.toField.dual, .eikonal, a.toField, .eikonal] }
-  side := ![true, true, false]
+-- [GE.27] `pdfTree` is in `GraphExpr.lean` (B30 Q2).
 
 /-- **[GE.27a]** For a quark or an antiquark, the tree graph is a PDF cut graph for that parton
 (decision B22 (a): the left operator carries `a.dual`, the right one `a`). -/
@@ -230,6 +217,39 @@ theorem pdfTree_antiquark_mem (f : Fin nf) :
   simp only [pdfGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   exact ⟨pdfTree_isPDF _ (by simp), by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
 
+/-- **[GE.27h] The gluon tree graph is a PDF cut graph for the gluon** (B30 Q2: the gluon version
+of [GE.27a]). -/
+theorem pdfTree_gluon_isPDF : (pdfTree (nf := nf) .gluon).IsPDF .gluon :=
+  { wf :=
+      { no_external := by intro h; fin_cases h <;> simp
+        dual := by intro h; fin_cases h <;> rfl
+        no_target_selfloop := by intro h; fin_cases h <;> simp
+        signature := by
+          intro v sig hsig
+          fin_cases v
+          · cases hsig
+          · exact .inr ⟨_, rfl, rfl⟩
+          · cases hsig; exact .inl rfl
+        ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
+        connected := FGraph.connected_of_root _ 0 fun v => by
+          fin_cases v
+          · rfl
+          · exact .single ⟨0, rfl, rfl⟩
+          · exact .single ⟨1, rfl, rfl⟩ }
+    one_target := Finset.card_eq_one.mpr ⟨0, by
+      ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+    ops := ⟨1, 2, by simp [Fin.ext_iff], rfl, rfl, rfl, rfl, by
+      intro u b hu; fin_cases u <;> simp_all⟩
+    no_current := by intro v; fin_cases v <;> rfl
+    op_orient := by intro h hk he; fin_cases h <;> simp_all [Parton.toField, FieldKind.dual]
+    cut_ok := by intro h _; fin_cases h <;> trivial
+    target_side := by intro v hv; fin_cases v <;> simp_all }
+
+/-- **[GE.27i] The gluon tree graph is in `pdfGraphs nf .gluon 0`.** -/
+theorem pdfTree_gluon_mem : pdfTree (nf := nf) .gluon ∈ pdfGraphs nf .gluon 0 := by
+  simp only [pdfGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  exact ⟨pdfTree_gluon_isPDF, by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+
 /-- **[GE.27d] Target legs of the quark tree graph:** `[(.quark f, true), (.antiquark f, false)]`,
 the leg pair of Q-G29 / G.29 (the correlator `Φ` of `f_q`). -/
 theorem tLegs_pdfTree_quark (f : Fin nf) :
@@ -261,6 +281,18 @@ theorem pdfMatD_pdfTree_quark (f : Fin nf) (k : Kin nf) (R : MomentumRouting (pd
     simp [gluonReps, List.finRange, Parton.toField, FieldKind.dual]
   simp [pdfMatD, hg, pdfLineD, chainElemsD, quarkLineD, Term.base, matLine, fone, fmul, fsmul,
     pdfJunction, List.finRange, flatMatD_vec]
+
+/-! ### B30: the PDF-counterterm branch on the real-emission graph -/
+
+/-- **[GE.28] The real-emission counterterm is in the scope of the `pdfCt` branch** [GE.E33o]: for
+the collinear region `A = {target, both quark–gluon vertices}` and the canonical routing, the hard
+chain [GE.E33c], the hard cut line [GE.E33d] and the inflow loop [GE.E33e] exist, so the branch
+evaluates the tree hard part `γ* q → q` and does not return `0` by scope. -/
+theorem pdfCtScope_realEmission :
+    ∀ R ∈ canonicalRouting (realEmission (0 : Fin 1)),
+      ((hardChain R ({0, 3, 4} : Finset (Fin 5))).bind fun c => inflowLoop R c.1).isSome ∧
+        (hardCutLine (Γ := realEmission (0 : Fin 1)) ({0, 3, 4} : Finset (Fin 5))).isSome := by
+  decide
 
 end GE
 
