@@ -14,3 +14,9 @@ definitions in `.claude/agents/` and `.claude/skills/` (it reads the skill files
 
 Run at most 2–3 agents at once in total (Claude and Codex together): they share the ICER queue,
 which takes one job at a time. Do not point two agents at the same branch.
+
+## Antigravity
+
+`scripts/antigravity/run-agent.sh <branch> <prompt-file>` does the same with the Antigravity CLI
+(`agy`), which also reads `AGENTS.md`. It runs without a sandbox, so ssh to ICER works directly;
+the report goes to `.claude/worktrees/<branch>.agy-report.md`. Same prompt template, same review.

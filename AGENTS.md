@@ -1,4 +1,4 @@
-# DISFact: instructions for Codex agents
+# DISFact: instructions for Codex and Antigravity agents
 
 You are an agent on DISFact (Lean 4 + Mathlib v4.36.0, leading-twist collinear factorization for
 inclusive DIS, Collins *Foundations of Perturbative QCD*). The project's rules are in `CLAUDE.md`
@@ -21,9 +21,9 @@ through your PR; the project lead (or the lead engineer, a Claude session) revie
   `sorry`, move on.
 
 ## Git
-- You run in Codex's sandbox, which keeps `.git` read-only: do not stage, commit, push or ask for
-  escalation. Leave all changes in the worktree the launcher gave you; the lead reviews the diff and
-  commits it (trailer `Agent: Codex`). Never touch `main` or other worktrees, never commit `refs/`.
+- Do not stage, commit, push or ask for escalation (Codex's sandbox keeps `.git` read-only anyway;
+  Antigravity agents follow the same rule). Leave all changes in the worktree the launcher gave you; the lead reviews the diff and
+  commits it (trailer `Agent: Codex` or `Agent: Antigravity`). Never touch `main` or other worktrees, never commit `refs/`.
 - Put the PR-description text at the top of your final report, following
   `.claude/skills/pr-handoff/SKILL.md` (Handoff ≤ 10 lines, table of blueprint IDs with status, every
   statement/definition changed old → new with the decision that approved it, decisions needed).
