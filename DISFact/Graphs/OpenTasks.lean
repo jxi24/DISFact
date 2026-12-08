@@ -63,12 +63,25 @@ theorem openChain_eq_none_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
   · rfl
   · split
     · rfl
-    · rw [if_neg]
+    · rw [ite_eq_right_iff]
       intro h
+      exfalso
       have hall := (Bool.and_eq_true _ _ ▸ h).2
       rw [List.all_eq_true] at hall
       have := hall v (List.mem_finRange v)
       simp [hv] at this
+
+/-- **[GE.CZ6.h1]** A term with tree hard shape whose pre-integrand [GE.E26] vanishes has bare
+dim-reg value [GE.15d] `0`: the integrand is `0`, so is its integral and the `η → 0⁺` limit. -/
+theorem termEvalDBare_eq_zero_of_preIntegrandD (D : DimReg) (t : Term Γ)
+    (htree : hardShape t.route = .tree) (h0 : ∀ H η d, preIntegrandD t H η d = 0) (ε : ℂ) :
+    termEvalDBare D t ε = 0 := by
+  unfold termEvalDBare
+  split_ifs
+  · rfl
+  · rw [htree]
+    simp only [termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero]
+    rw [tendsto_const_nhds.limUnder_eq, mul_zero]
 
 /-- **[GE.CZ2] A ghost tadpole has vanishing colour factor** (`f^{abb} = 0`): a ghost
 vertex `v` whose ghost and antighost legs are joined to each other (a closed ghost loop at one
@@ -135,15 +148,8 @@ theorem evalD_disExpr_eq_zero_of_ghostTadpole (th : QCDTheory) (D : DimReg)
     funext ε
     rw [evalD_single, termEvalD_of_pdfCt_none D _ rfl]
     simp only [Pi.smul_apply, one_smul, Pi.zero_apply]
-    have h0 : ∀ H η d, preIntegrandD
-        { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R } H η d = 0 :=
-      fun H η d => preIntegrandD_eq_zero_of_ghostTadpole _ rfl v hv hloop H η d
-    unfold termEvalDBare
-    split_ifs
-    · rfl
-    · have htree : hardShape R = .tree := hR R hr
-      simp only [Term.base, htree, termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero]
-      rw [tendsto_const_nhds.limUnder_eq, mul_zero]
+    exact termEvalDBare_eq_zero_of_preIntegrandD D _ (hR R hr)
+      (fun H η d => preIntegrandD_eq_zero_of_ghostTadpole _ rfl v hv hloop H η d) ε
 
 /-- **[GE.E33ab.v′]** A PDF cut graph whose cut Wilson line is a bridge has value `0`
 for `ξ > 0` (B39 "both", issue #96). -/
