@@ -61,3 +61,4 @@ Q-H1 | decided | Feynman rules of counterterm vertices ctQuark, ctCurrent | NOTE
 Q-H2 | decided | gauge dependence of [G.34a] | NOTES/questions/Q-H2.md
 Q-H3 | decided | sign/normalization of P0 in check Z1 = P0/eps (not the H3 entries) | NOTES/questions/Q-H3.md
 Q-H2d5 | decided | convention for H2.d5 couplingPow: keep ρ^{−2ε}, S_ε as Q8, one-loop values now | NOTES/questions/Q-H2d5.md
+Q-B60-4q | open | d-dim photon contraction across two open quark chains (four-quark targets, B60 (a)) | NOTES/questions/Q-B60-4q.md

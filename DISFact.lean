@@ -87,6 +87,7 @@ import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
 import DISFact.Graphs.OpenTasks
+import DISFact.Graphs.TargetGluonD
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
