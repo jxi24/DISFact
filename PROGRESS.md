@@ -1933,6 +1933,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38.E30 | `DISFact.PartonicEval.pdfReal_single_power` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E31 | `DISFact.PartonicEval.pdfPropMom_minus_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E32 | `DISFact.PartonicEval.pdfBase_q_collinear` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E33 | `DISFact.Chain.ftMap` | `DISFact/Graphs/BoostEquivariance.lean` | def | def | atom/term pushforward; naturality helpers |
+| G.38.E34 | `DISFact.Chain.elimN_map` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | pair elimination natural in V |
+| G.38.E35 | `DISFact.Chain.uncrossSplit_map` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | pipeline natural in V |
+| G.38.E36 | `DISFact.Chain.slash_boost` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | γ(Bv) = S γ(v) S⁻¹; boostV, spinB, spinBinv |
+| G.38.E37 | `DISFact.Chain.uncrossSplit_bal` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | pipeline preserves term weight (n, n̄ in pairs) |
+| G.38.E38 | `DISFact.Chain.wordEnv_weighted` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | weighted word value under boost |
+| G.38.E39 | `DISFact.Chain.uncrossSplit_weighted` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | weighted boost equivariance of the pipeline (B59) |
+| G.38.E40 | `DISFact.GE.flatMatD_weighted` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | weighted boost equivariance of flatMatD, r = 0 (B59) |
+| G.38.E41 | `DISFact.GE.cvec_ray_scale` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | cvec of ray/n/plus vectors: weights 1, −1, 1 (B59) |
 | G.38.E9 | `DISFact.PartonicEval.linearGluonPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E10 | `DISFact.PartonicEval.linearGluonPDF` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |
