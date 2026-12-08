@@ -42,6 +42,10 @@ R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:515 | B21 cond
 R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:571 | Split of the structure function at one loop
 P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:599 | [TODO-def] Assembly into `C ⊗ f`
 P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:619 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P5.1.h1 | DISFact.oneLoopCoeff | OneLoopCoeff.lean:19 | One-loop coefficient witness
+P5.1.h2 | DISFact.coeff_regular_oneLoop | OneLoopCoeff.lean:25 | [TODO-def] Regularity of the coefficient functions at the two physical one-lo...
+P5.1.h3 | DISFact.oneLoopCoeff_regular | OneLoopCoeff.lean:31 | Every order of `oneLoopCoeff ren` is regular (`CoeffFn.Regular`)
+P5.1.h4 | DISFact.sum_conv_oneLoopCoeff_eq | OneLoopCoeff.lean:42 | Agreement in the `[P5.1a]` factorized sum
 R.15c.d1 | DISFact.FGraph.HasCtVertex | OpenTasks.lean:25 | A forward graph has a counterterm vertex
 R.15c.d2 | DISFact.FGraph.GluonInitiated | OpenTasks.lean:29 | A forward graph is gluon-initiated
 R.15c.1 | DISFact.dimRegContinuity_lowOrder | OpenTasks.lean:34 | [TODO-def] The H5 clause `dimReg` for the forward graphs with `gPower = k ≤ 1...
