@@ -50,6 +50,5 @@ B37 | open | #85 refutes generic Hölder pairing for R.5a/R.8. P4 needs kernel e
 B41 | decided-work-open | G.37/G.38 need massless external kinematics, pinned target legs and a distribution-valued evaluation | NOTES/blockers/B41.md
 B42 | decided-work-open | Partonic values need a module dependency change and external-state numerator/cut paths beyond GE.15d | NOTES/blockers/B42.md
 B44 | decided-work-open | G.38 gluon PDF graph signatures omit nonlinear field-strength endpoints in Q7 | NOTES/blockers/B44.md
-||||||| 46f6d34
 B45 | decided-work-open | #97: eikonal walks can select label-dependent colour and propagator slots; same-side target leg order remains unresolved | NOTES/blockers/B45.md
 B46 | decided-work-open | #97: PDF graphs can contain unrooted eikonal cycles; arbitrary H3 reweighting conflicts with target symmetry | NOTES/blockers/B46.md
