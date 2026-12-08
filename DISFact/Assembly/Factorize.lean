@@ -478,7 +478,40 @@ theorem tendsto_sum_remainderValueDExt {ren : MSbarScheme th D} {T : TargetSubgr
   simp_rw [sum_disGraphs_eq_sum_forwardGraphs th.nf k]
   exact tendsto_finsetSum _ hQ
 
-/-- **[R.15a.3] (TODO) B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
+/-- **[R.15a.3.p2] (TODO) Counterterm graphs cancel pairwise** (B53 item 2, route (i)): for a
+valid MS-bar scheme and all large `Q`, the dim-reg UV-subtraction values [R.15a.d1] of the DIS cut
+graphs with a counterterm vertex, which are their whole dim-reg values ([R.15a.d1b]), sum to `0` on
+a punctured neighbourhood of `ε = 0`. Proof route: the `ctQuark` insertion on the uncut target
+line is `−δ₂ ×` the tree chain ([R.15a.3.p1]), the `ctCurrent` graph `+δ₁ ×` the same chain, the
+insertion on the cut line is an on-shell insertion (value `0`, [GE.E27b]), and `δ₁ = δ₂` ([H2.w]);
+the partners are paired on labeled-graph classes with their multiplicities (label factor
+`1/(nV! nH!)`), also for the approximated terms of [RG.15.d1]. -/
+theorem sum_ctGraphs_remainderUVValueD_eq_zero (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hLR : LeadingRegions.InclusiveDIS ren T)
+    {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε = 0 := by
+  sorry
+
+/-- **[R.15a.3.p3] (TODO) The UV subtractions of the graphs without counterterm vertices cancel in
+the limit** (B53 items 1, 3 and route (ii)): for the hypotheses of [R.15a] and all large `Q`, the
+values [R.15a.d1] summed over the DIS cut graphs with `gPower = k` and no counterterm vertex tend
+to `0`. Proof route: each `uvSub` entry is `P(ε)/ε ∫A₀ + o(1)` ([R.15a.3.h13]; exact where `A_ε`
+is affine in `ε`, [R.15a.3.h10]), and the `l⁺`-integrated vertex and self-energy coefficients
+`½γ^μ`, `−½p̸` (B38, 2026-12-08) cancel between partner graphs at each outer point (Ward
+identity), also for the approximated terms of [RG.15.d1]. -/
+theorem tendsto_sum_nonCtGraphs_remainderUVValueD (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ GE.hasCt (Γ := Γ) = true),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+  sorry
+
+/-- **[R.15a.3] B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
 the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-reg values
 [R.15a.d1] of the UV subtractions of the remainders, summed over all DIS cut graphs with
 `gPower = k` (counterterm graphs included), tend to `0` as `ε → 0`. By the decomposition of
@@ -492,7 +525,17 @@ theorem tendsto_sum_remainderUVValueD (ren : MSbarScheme th radialDimReg)
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k,
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
-  sorry
+  filter_upwards [sum_ctGraphs_remainderUVValueD_eq_zero ren hren T hLR hk i x hμr,
+    tendsto_sum_nonCtGraphs_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr]
+    with Q h2 h3
+  have h2' : Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter
+      (fun Γ => GE.hasCt (Γ := Γ) = true),
+        remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) :=
+    tendsto_const_nhds.congr' (h2.mono fun ε h => h.symm)
+  have := h2'.add h3
+  rw [add_zero] at this
+  refine this.congr fun ε => ?_
+  exact Finset.sum_filter_add_sum_filter_not _ _ _
 
 /-- **[R.15a] B21 condition 2: the dim-reg remainders tend to the 4-d remainders.** For a
 target obeying H3, H1 finiteness, H4 and H5, `k ≤ 2` and all large `Q`: the dim-reg values

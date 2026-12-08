@@ -122,6 +122,7 @@ theorem pdfRenEps_two (T : TargetSubgraph th.nf) (a : Parton th.nf) (μf μr : �
 * `Z^{(0)}_{ab} = δ_{ab} δ(1 − z)`, and for `j ≥ 1` every component of `Z^{(j)}_{ab}` is `S_ε^j`
   times a pure pole (uniformly in `z`: pointwise in `z`); here `Z^{(j)}` is the coefficient of
   `a_s(μ_f)^j`, the scheme's own coupling (decision Q16/(A));
+* the one-loop current and quark-field counterterms agree, `δ₁ = δ₂` per flavor ([H2.w], B53);
 * "pure pole" means near `ε = 0` ([R.1a] `IsPurePoleNear`, decision on B9, project lead,
   2026-12-02): the earlier for-all-`ε` form forced every order-`≥ 1` counterterm and `Z` to vanish,
   because `S_ε = 0` at `ε = 1, 2, …` in Mathlib (`Renorm.Vacuity`).
@@ -136,6 +137,12 @@ structure Valid : Prop where
     IsPurePoleNear (fun ε => (ren.Z j a b ε).delta / msbarFactor ε ^ j) ∧
     (∀ z, IsPurePoleNear fun ε => (ren.Z j a b ε).plus z / msbarFactor ε ^ j) ∧
     (∀ z, IsPurePoleNear fun ε => (ren.Z j a b ε).reg z / msbarFactor ε ^ j)
+  /-- **[H2.w]** One-loop MS-bar Ward identity for the conserved electromagnetic current,
+  `δ₁ = δ₂` per flavor near `ε = 0` (decision of the project lead, 2026-12-08, B53 option (B)):
+  a property of the scheme. [W.1] derives it from H1 for a single-flavor target; [R.15a.3]
+  needs it for every flavor. -/
+  ct_ward : ∀ f : Fin th.nf,
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ren.ct (.ctCurrent f 1) ε = ren.ct (.ctQuark f 1) ε
 
 /-- **[H1.fin] Finiteness after renormalization, for one target, through order `K`** (the
 finiteness half of **[H1]**): for every `g_s` power `k ≤ K`, the DIS graph sum with UV

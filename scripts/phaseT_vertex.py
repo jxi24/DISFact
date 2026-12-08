@@ -9,8 +9,9 @@ single scalar tuned mass mu_V works in the real-target disIntegrand.
 Method (exact rational arithmetic, pure Python):
 * Feynman gauge, massless; vertex numerator gamma^a X gamma^mu Y gamma_a with X = (K-l)-slash,
   Y = (k-l)-slash, using the d-dimensional identity  -2 Y gamma^mu X + (4-d) X gamma^mu Y.
-* Light-front split of each quark line, p-slash = p_on-slash + gamma+ D/(2p+); the
-  inst x inst term (one denominator) is dropped (Q-G2); on x on, on x inst, inst x on are kept.
+* Light-front split of each quark line, p-slash = p_on-slash + gamma+ D/(2p+); all four terms
+  on x on, on x inst, inst x on, inst x inst are kept (B40 full numerator, 2026-12-07; the
+  inst x inst term has one denominator and is constant in l_T, so it drops out of the u^2 term).
   The l- integrals are done by residues (region 0 < l+ < K+: lone gluon pole; K+ < l+ < k+:
   lone (k-l) pole).
 * l_T = lambda w, |w| = 1 in n = d-2 transverse dimensions; Laurent expansion in u = 1/lambda,
@@ -225,6 +226,9 @@ def uv_coefficient(lp, kin, d, mu):
         J3 = res(c1, p1, [(cg, pg), (c2, p2)])
         Jg2 = Ser({}, TOP + 8)   # both poles lower -> 0
     Jg1 = -res(cg, pg, [(c1, p1)])
+    # inst x inst (B40 full numerator): one denominator, residue at the lone gluon pole in
+    # region I, 0 in region II; constant in lambda, so it never reaches the u^2 coefficient
+    Jg0 = -res(cg, pg, []) if region_I else Ser({}, TOP + 8)
     # numerator letters: on-shell slashes as linear combos [(Ser coef, letter)]
     bminus = bT2 * (1 / (2 * bp)); aminus = bT2 * (1 / (2 * ap))
     def onshell(plus, minus_ser):
@@ -241,7 +245,8 @@ def uv_coefficient(lp, kin, d, mu):
         return out
     A = onshell(ap, aminus); B = onshell(bp, bminus)
     terms = [(J3, V(A, B)), (Jg2 * Fr(1, 1) * (1 / (2 * bp)), V(A, gplus)),
-             (Jg1 * (1 / (2 * ap)), V(gplus, B))]
+             (Jg1 * (1 / (2 * ap)), V(gplus, B)),
+             (Jg0 * (1 / (4 * ap * bp)), V(gplus, gplus))]
     total = {}
     for J, lst in terms:
         for coef, word in lst:

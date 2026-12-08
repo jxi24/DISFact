@@ -7,6 +7,7 @@ W.0 | DISFact.tendsto_msbarFactor_zero | CurrentWard.lean:24 | `S_ε → 1` as `
 W.1a | DISFact.eventually_eq_zero_of_poly_of_tendsto | CurrentWard.lean:39 | A pure pole (times `S_ε^j`) with a finite limit vanishes near `0`
 W.1b | DISFact.disSum_two_eq_wardPole | CurrentWard.lean:71 | [TODO-def] Pole structure of the `k = 2` DIS sum
 W.1 | DISFact.ct_ctCurrent_eq_ctQuark | CurrentWard.lean:89 | One-loop Ward identity for the electromagnetic current, `Z₁^γ = Z₂` (decision...
+W.1c | DISFact.ct_ctCurrent_eq_ctQuark_of_valid | CurrentWard.lean:126 | One-loop Ward identity from H2 alone, every flavor (decision of the project l...
 P1a.1 | DISFact.DiracTraceRules.slash_eq_sub | Eikonal.lean:18 | `k̸ = (p̸ + k̸) − p̸`
 P1a | DISFact.DiracTraceRules.ward_one_gluon | Eikonal.lean:23 | One-gluon eikonal (Ward) identity, propagator form
 P1a.2 | DISFact.DiracTraceRules.ward_one_gluon_onShell | Eikonal.lean:31 | Eikonal limit on an on-shell line
