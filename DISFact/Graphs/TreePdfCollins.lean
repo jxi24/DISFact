@@ -212,7 +212,8 @@ theorem pdfGraphValue_pdfTree_reduce (th : QCDTheory) (D : DimReg) (ct : Counter
   have hp : (Term.base k R).pdfCt = none := rfl
   have hr : (Term.base k R).route = R := rfl
   have hμ : (Term.base k R).kin.μ = μ := rfl
-  simp only [pdfGraphValue, pdfExpr, hR, evalD, Finsupp.linearCombination_single, one_smul]
+  simp only [pdfGraphValue, pdfExpr, hR, ite_eq_right (pdfExpr_guard_false (pdfTree_isPDF a ha) hR
+    (ξ * T.Pplus)), evalD_single, one_smul]
   rw [termEvalD_of_pdfCt_none _ _ hp]
   simp only [termEvalDBare, hp, hasCt_pdfTree, onShellInsertion_pdfTree, hr,
     hardShape_pdfTree a R hc]
@@ -993,7 +994,9 @@ theorem pdfGraphValue_relabel_pdfTree_reduce (th : QCDTheory) (D : DimReg)
   have hp : (Term.base k R).pdfCt = none := rfl
   have hr : (Term.base k R).route = R := rfl
   have hμ : (Term.base k R).kin.μ = μ := rfl
-  simp only [pdfGraphValue, pdfExpr, hR, evalD, Finsupp.linearCombination_single, one_smul]
+  have hP := CutGraph.IsPDF.relabel (pdfTree_isPDF a ha) σV σH
+  simp only [pdfGraphValue, pdfExpr, hR, ite_eq_right (pdfExpr_guard_false hP hR (ξ * T.Pplus)),
+    evalD_single, one_smul]
   rw [termEvalD_of_pdfCt_none _ _ hp]
   simp only [termEvalDBare, hp, hasCt_relabel_pdfTree, onShellInsertion_relabel_pdfTree, hr,
     hardShape_relabel_pdfTree R hc, Option.isSome_none, Bool.or_false, Bool.false_eq_true,
@@ -1777,26 +1780,28 @@ private theorem pdfGraphValue_eq_zero_of_pdfChain_none (th : QCDTheory) (D : Dim
   unfold pdfGraphValue pdfExpr
   split
   · rename_i R _
-    simp only [evalD_single, one_smul]
-    let k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (b, ξ)⟩
-    change termEvalD D (Term.base k R) ε = 0
-    rw [termEvalD_of_pdfCt_none _ _ rfl]
-    unfold termEvalDBare
     split
-    · rfl
-    · simp only [show (Term.base k R).route = R from rfl]
-      cases hs : hardShape R with
-      | other => simp
-      | one j c => exact (hh R j c hs).elim
-      | tree =>
-        have hn := hc R
-        change pdfChain (Term.base k R) = none at hn
-        have hz (ℓ : LoopMomenta Γ) (η : ℝ) :
-            termEvalDAt (Term.base k R) false 0 0 ℓ η ε = 0 := by
-          simp [termEvalDAt, preIntegrandD, show (Term.base k R).kin.pdf.isSome = true from rfl,
-            pdfPreIntegrandD, hn]
-        simp only [hz, integral_zero]
-        rw [Filter.Tendsto.limUnder_eq tendsto_const_nhds, mul_zero]
+    · simp
+    · simp only [evalD_single, one_smul]
+      let k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (b, ξ)⟩
+      change termEvalD D (Term.base k R) ε = 0
+      rw [termEvalD_of_pdfCt_none _ _ rfl]
+      unfold termEvalDBare
+      split
+      · rfl
+      · simp only [show (Term.base k R).route = R from rfl]
+        cases hs : hardShape R with
+        | other => simp
+        | one j c => exact (hh R j c hs).elim
+        | tree =>
+          have hn := hc R
+          change pdfChain (Term.base k R) = none at hn
+          have hz (ℓ : LoopMomenta Γ) (η : ℝ) :
+              termEvalDAt (Term.base k R) false 0 0 ℓ η ε = 0 := by
+            simp [termEvalDAt, preIntegrandD, show (Term.base k R).kin.pdf.isSome = true from rfl,
+              pdfPreIntegrandD, hn]
+          simp only [hz, integral_zero]
+          rw [Filter.Tendsto.limUnder_eq tendsto_const_nhds, mul_zero]
   · simp
 
 /-- **[GE.E33ac.h3]** A PDF operator has one non-eikonal leg and one eikonal leg. -/
