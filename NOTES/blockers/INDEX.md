@@ -52,3 +52,4 @@ B42 | decided-work-open | Partonic values need a module dependency change and ex
 B44 | decided-work-open | G.38 gluon PDF graph signatures omit nonlinear field-strength endpoints in Q7 | NOTES/blockers/B44.md
 B45 | decided-work-open | #97: eikonal walks can select label-dependent colour and propagator slots; same-side target leg order remains unresolved | NOTES/blockers/B45.md
 B46 | decided-work-open | #97: PDF graphs can contain unrooted eikonal cycles; arbitrary H3 reweighting conflicts with target symmetry | NOTES/blockers/B46.md
+B49 | open | Antiquark Born sign from the shared open-chain cut numerator disagrees with the positive-energy ledger | NOTES/blockers/B49.md

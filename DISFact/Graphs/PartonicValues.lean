@@ -11,7 +11,8 @@ factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6, 2026-12-02).
 
 At tree level the external pair fixes the incoming momentum and the cut puts `z = 1`.
 The spin and colour averaged Born weights are `e_f²/2` for `F₁` and `e_f²` for `F₂` at
-the endpoint (Q9, Q-G5, B26). Higher orders need the partonic evaluator (B41). -/
+the endpoint (Q9, Q-G5, B26). The order-two quark and gluon branches use the
+amputated evaluator. The antiquark branch (B49) and higher orders remain TODO. -/
 noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) : CoeffFn :=
   open Classical in
@@ -22,6 +23,10 @@ noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTe
         partonicTreeDelta Γ (((th.charge f : ℝ) : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1))
       | .gluon => 0
     else 0
+  else if Γ.g.gPower = 2 then
+    match a with
+    | .antiquark _ => sorry
+    | _ => PartonicEval.disOneLoop th D ct a Γ i Q μ ε
   else sorry
 
 /-- **[G.38] TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target
@@ -31,13 +36,25 @@ noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTe
 2026-12-02).
 
 The tree operator fixes the momentum fraction to one on the matching external state.
-At higher orders scalelessness must be derived for the loop terms in the partonic evaluator
-(B41). Q-G1 also calls for the external field counterterm contribution. -/
+The order-two branches keep the continued loop integrals explicit (B41).
+The gluon-on-gluon path (B44), mixed antiquark channels (B49), and higher orders remain TODO.
+The external field counterterm is counted in the order-two sum. -/
 noncomputable def partonicPDFValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a b : Parton th.nf) (Γ : CutGraph th.nf) (μ : ℝ) (ε : ℂ) : CoeffFn :=
   open Classical in
   if Γ.g.gPower = 0 then
     if a = b ∧ Γ.IsPDF b ∧ partonicTreeLegs Γ a then partonicTreeDelta Γ 1 else 0
+  else if Γ.g.gPower = 2 then
+    match b with
+    | .quark _ => PartonicEval.fermionPDFOneLoop th D ct a b Γ μ ε
+    | .antiquark _ =>
+      match a with
+      | .gluon => sorry
+      | _ => PartonicEval.fermionPDFOneLoop th D ct a b Γ μ ε
+    | .gluon =>
+      match a with
+      | .quark _ => PartonicEval.linearGluonPDF th D ct a Γ μ ε
+      | .antiquark _ | .gluon => sorry
   else sorry
 
 namespace PartonicEval
@@ -64,6 +81,31 @@ theorem pdfTree_eq (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
   have hP' : (Pplus : ℂ) ≠ 0 := by exact_mod_cast hP.ne'
   simp [pdfTree, partonicPDFValue, h, hP']
 
+/-- **[G.37.E34]** Sum the three components of finitely many labelled graph
+values. The separately counted order-two residue contributes at the endpoint. -/
+noncomputable def sumWithResidue {nf : ℕ}
+    (graphs : Finset (CutGraph nf)) (value : CutGraph nf → CoeffFn)
+    (born : Finset (CutGraph nf)) (residue : CutGraph nf → CoeffFn) : CoeffFn :=
+  ⟨(∑ Γ ∈ graphs, (value Γ).delta) + (∑ Γ ∈ born, (residue Γ).delta),
+    fun z => ∑ Γ ∈ graphs, (value Γ).plus z,
+    fun z => ∑ Γ ∈ graphs, (value Γ).reg z⟩
+
 end PartonicEval
+
+/-- **[G.37.E35]** The order-two partonic DIS coefficient. B42 and B44 put
+the external residue on the order-zero labelled graphs. -/
+noncomputable def partonicDISOrderTwo (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (a : Parton th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) : CoeffFn :=
+  let value := fun Γ => partonicDISValue th D ct a Γ i Q μ ε
+  PartonicEval.sumWithResidue (disGraphs th.nf 2) value (disGraphs th.nf 0)
+    (fun Γ => PartonicEval.treeResidue ct a ε (value Γ))
+
+/-- **[G.38.E8]** The order-two partonic PDF coefficient, with the residue
+of the order-zero labelled graphs included once. -/
+noncomputable def partonicPDFOrderTwo (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (a b : Parton th.nf) (μ : ℝ) (ε : ℂ) : CoeffFn :=
+  let value := fun Γ => partonicPDFValue th D ct a b Γ μ ε
+  PartonicEval.sumWithResidue (pdfGraphs th.nf b 2) value (pdfGraphs th.nf b 0)
+    (fun Γ => PartonicEval.treeResidue ct a ε (value Γ))
 
 end DISFact
