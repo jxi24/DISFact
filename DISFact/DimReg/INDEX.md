@@ -850,13 +850,13 @@ G.35s.d4 | DISFact.uvBump | UVSubtraction.lean:27 | Normalized bump `b(t) = μ²
 G.35s.d5 | DISFact.uvLead | UVSubtraction.lean:30 | Degree-0 coefficient of the large-`t` expansion
 G.35s.d6 | DISFact.uvLogCoeff | UVSubtraction.lean:33 | `t⁻¹` coefficient of the large-`t` expansion
 G.35s.d7 | DISFact.uvCompensator | UVSubtraction.lean:37 | Compensator coefficient `C = ∂_ε A_ε|_{ε=0}` (option (iii′))
-G.35s.d8 | DISFact.uvSubtraction | UVSubtraction.lean:52 | The option (iii′) subtraction term of one UV subgraph at fixed `l⁺`, `r = 0`...
-G.35s.6 | DISFact.tendsto_uvBump_radialDimReg | UVSubtraction.lean:57 | The bump has dim-reg value `→ 1` (obligation 1 of the lead's review of #22)
-G.35s.7 | DISFact.radialDimReg_asymptote_eventually | UVSubtraction.lean:90 | Dim-reg value of the asymptote (obligation 2 of the lead's review of #22)
-G.35s.d9a | DISFact.rayLead | UVSubtraction.lean:108 | Ray coefficients of `F
-G.35s.d9b | DISFact.rayLin | UVSubtraction.lean:112 | The `λ⁻¹` ray coefficient `F₋₁(ŵ)`
-G.35s.d9c | DISFact.rayLog | UVSubtraction.lean:116 | The `λ⁻²` ray coefficient `A(ŵ)`
-G.35s.d9 | DISFact.uvSubtractionRay | UVSubtraction.lean:129 | The option (iii′) subtraction for the 4-dimensional integrand, along rays (de...
+G.35s.d8 | DISFact.uvSubtraction | UVSubtraction.lean:53 | The option (iii′) subtraction term of one UV subgraph at fixed `l⁺`, `r = 0`...
+G.35s.6 | DISFact.tendsto_uvBump_radialDimReg | UVSubtraction.lean:59 | The bump has dim-reg value `→ 1` (obligation 1 of the lead's review of #22)
+G.35s.7 | DISFact.radialDimReg_asymptote_eventually | UVSubtraction.lean:92 | Dim-reg value of the asymptote (obligation 2 of the lead's review of #22)
+G.35s.d9a | DISFact.rayLead | UVSubtraction.lean:110 | Ray coefficients of `F
+G.35s.d9b | DISFact.rayLin | UVSubtraction.lean:114 | The `λ⁻¹` ray coefficient `F₋₁(ŵ)`
+G.35s.d9c | DISFact.rayLog | UVSubtraction.lean:118 | The `λ⁻²` ray coefficient `A(ŵ)`
+G.35s.d9 | DISFact.uvSubtractionRay | UVSubtraction.lean:132 | The option (iii′) subtraction for the 4-dimensional integrand, along rays (de...
 H1.d1 | DISFact.DRIntegrand | WilsonAxioms.lean:23 | Integrand of one regulated integration
 H1.d2 | DISFact.DimReg | WilsonAxioms.lean:28 | A dimensional-regularization functional
 H1.d3 | DISFact.DR.gaussian | WilsonAxioms.lean:37 | Gaussian `exp(−(|v|² + |k_⊥|²))`

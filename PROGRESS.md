@@ -1656,7 +1656,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E32d | `DISFact.GE.eikLinesD_oneEmissionPdf_relabel` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | G.21 | `DISFact.GE.cyclePdf` | `DISFact/Graphs/LegSymmetry.lean` | abbrev | def |  |
 | GE.E9a | `DISFact.GE.eikNear_cyclePdf` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
-| GE.E9a.b | `DISFact.GE.pdf_eikNear_unique` | `DISFact/Graphs/LegSymmetry.lean` | theorem | sorry | TODO (B45) |
+| GE.E9a.b | `DISFact.GE.eikonal_slots_length` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.operator_eikonal_slot` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.emission_eikonal_slots` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.mem_eikonal_slots` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.canon_cut_iff` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.pair_eikonal` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.pair_cut_iff` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.wilsonStep_iff` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.wilsonStep_rightUnique` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.terminating_eikChain` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.cut_reach_eq` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.root_reaches_cut` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.wilson_reach_side` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.wilson_root_eq` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.reverse_wilsonStep` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a.b | `DISFact.GE.pdf_eikNear_unique` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | LF.6 | `DISFact.LF.Momentum` | `DISFact/Graphs/LightFront.lean` | abbrev | def | Light-front variables of a momentum |
 | LF.7 | `DISFact.LF.onShellMinus` | `DISFact/Graphs/LightFront.lean` | def | def | On-shell minus component |
 | LF.8 | `DISFact.LF.onShell` | `DISFact/Graphs/LightFront.lean` | def | def | On-shell momentum |
