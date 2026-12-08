@@ -65,10 +65,24 @@ def unsupported_name(name):
     raise ValueError(f"unexpected tensor symbol {name}")
 
 
+class reglog(sp.Function):
+    """Regularized logarithm for the real mass ratios in the checked UFOs."""
+
+    @classmethod
+    def eval(cls, argument):
+        if argument.is_zero:
+            return sp.S.Zero
+        if argument.is_number:
+            return sp.log(argument)
+
+
 def coupling_call(name, *args):
+    if name == "cond" and len(args) == 3:
+        condition, when_zero, otherwise = args
+        return sp.Piecewise((otherwise, sp.Ne(condition, 0)), (when_zero, True))
     functions = {"complex": lambda re, im: re + sp.I * im,
                  "complexconjugate": sp.conjugate, "re": sp.re, "im": sp.im,
-                 "cmath.sqrt": sp.sqrt,
+                 "cmath.sqrt": sp.sqrt, "reglog": reglog,
                  "FourMomentum": momentum_label, "FourVector": FOUR_VECTOR}
     if name not in functions:
         raise ValueError(f"unsupported coupling function {name}")
@@ -336,7 +350,34 @@ def momentum_sample(rng, nlegs):
     return (*first, tuple(-sum(components) for components in zip(*first)))
 
 
-def coefficient_entries(vertex, couplings, ct):
+def laurent_coefficients(value, ct_parameters):
+    """Expand the linear CTParameter references used by loop_sm couplings."""
+    sources = value if isinstance(value, dict) else {0: value}
+    result = {}
+    for power, source in sources.items():
+        expr = parse(source, sp.Symbol, coupling_call)
+        references = sorted(expr.free_symbols & ct_parameters.keys(), key=str)
+        if references:
+            try:
+                terms = sp.Poly(expr, *references).terms()
+            except sp.PolynomialError as error:
+                raise ValueError(f"nonlinear CTParameter in {source}") from error
+            if any(sum(powers) > 1 for powers, _ in terms):
+                raise ValueError(f"nonlinear CTParameter in {source}")
+            for powers, factor in terms:
+                if 1 in powers:
+                    parameter = ct_parameters[references[powers.index(1)]]
+                    for offset, coefficient in laurent_coefficients(parameter, {}).items():
+                        order = power + offset
+                        result[order] = result.get(order, 0) + factor * coefficient
+                else:
+                    result[power] = result.get(power, 0) + factor
+        else:
+            result[power] = result.get(power, 0) + expr
+    return result
+
+
+def coefficient_entries(vertex, couplings, ct, ct_parameters):
     """Group full-vertex terms by Laurent exponent, summing over loop-particle groups."""
     coefficients = {}
     for key, ref in vertex["couplings"].items():
@@ -345,17 +386,16 @@ def coefficient_entries(vertex, couplings, ct):
             continue
         i, j = key[:2]
         value = couplings[name]["value"]
-        by_power = value if ct and isinstance(value, dict) else {0: value}
-        for power, src in by_power.items():
+        for power, expr in laurent_coefficients(value, ct_parameters).items():
             entries = coefficients.setdefault(power, {})
-            entries[i, j] = entries.get((i, j), 0) + parse(src, sp.Symbol, coupling_call)
+            entries[i, j] = entries.get((i, j), 0) + expr
     return {power: list(entries.items()) for power, entries in coefficients.items()}
 
 
-def check_vertex(vertex, parts, swaps, lorentz, couplings, rng, ct):
+def check_vertex(vertex, parts, swaps, lorentz, couplings, rng, ct, ct_parameters=None):
     color_slots = [{1: None, 3: "fundamental", 8: "adjoint"}[abs(p["color"])] for p in parts]
     lorentz_slots = [{1: None, 2: "spinor", 3: "lorentz"}[abs(p["spin"])] for p in parts]
-    coefficients = coefficient_entries(vertex, couplings, ct)
+    coefficients = coefficient_entries(vertex, couplings, ct, ct_parameters or {})
     keys = {key for entries in coefficients.values() for key, _ in entries}
     color_primitives = tensors("color", None)
     if ct and all(slot == "adjoint" for slot in color_slots):
@@ -416,10 +456,17 @@ def main():
     ptab = particles(folder / "particles.py")
     lorentz = read_objects(folder / "lorentz.py", "Lorentz")
     errors = []
+    ct_parameters = {}
     if args.ct:
         all_ct = read_objects(folder / "CT_vertices.py", "CTVertex")
         vertices = {name: vertex for name, vertex in all_ct.items() if vertex["type"] == "UV"}
         couplings = read_objects(folder / "CT_couplings.py", "Coupling")
+        parameter_path = folder / "CT_parameters.py"
+        if parameter_path.is_file():
+            ct_parameters = {
+                sp.Symbol(name): parameter["value"]
+                for name, parameter in read_objects(parameter_path, "CTParameter").items()
+            }
         print(f"{len(all_ct)} CTVertex records, {sum(v['type'] == 'R2' for v in all_ct.values())} R2 excluded")
     else:
         vertices, vertex_errors = read_tree_objects(folder / "vertices.py", "Vertex")
@@ -443,7 +490,9 @@ def main():
         checked += 1
         tested += len(swaps)
         try:
-            symbolic, numeric = check_vertex(vertex, parts, swaps, lorentz, couplings, rng, args.ct)
+            symbolic, numeric = check_vertex(
+                vertex, parts, swaps, lorentz, couplings, rng, args.ct, ct_parameters,
+            )
         except (ValueError, KeyError, TypeError, SyntaxError) as error:
             print(f"{name}  {labels}  | ERROR: {error}")
             failed += 1

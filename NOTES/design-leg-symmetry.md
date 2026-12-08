@@ -130,5 +130,80 @@ momentum only (`P(1,2)*P(2,2)`, which assumes `p₁ = −p₂`), uses scalar or 
 `VV2 = P(1,2)` on a two-vector vertex), and carries a non-standard `FourMomentum(Internal,1)` in VV8/VV9. The
 failing ε⁰ terms come with heavy-quark (MB, MT) couplings, i.e. the decoupling finite parts. With momentum
 conservation the V_10 pole is symmetric. The MS-bar counterterms DISFact actually uses are `δZ ×` tree
-structure, and these inherit the tree symmetry. Open: confirm by rewriting the two-point structures
-symmetrically (or with an MG5-generated NLO UFO), before treating any row above as a real failure.
+structure, and these inherit the tree symmetry.
+
+**Result (2026-12-07).** Neither follow-up UFO reproduced the original finite
+failures. The recorded SM_NLO finite witnesses vanish at `q = 0`, and the two-point
+pole witness also vanishes at `q = 0` with `p₂ = −p₁`. This diagnoses dependence
+on holding the export's internal momentum fixed in those components. It does
+not specify the correct routing for the original export. SM5F_NLO confirms
+the momentum-conservation explanation for its two- and three-gluon tensors
+but has a separate, momentum-independent four-gluon **pole** asymmetry in
+its exported UV sum. MG5's three- and four-gluon counterterms pass at both
+Laurent orders. The comparison supports treating the PR #100 failures as
+export-specific for #97. The SM5F_NLO four-gluon pole remains a counterexample
+to treating arbitrary UFO UV records as symmetric.
+
+### FeynRules SM5F_NLO (2018-05-09)
+
+Run `scripts/ufo/fetch_nlo_models.sh .` in a worktree with fresh download
+directories. Then run
+`python3 -I scripts/ufo/check_leg_symmetry.py .ufo-sm5f-nlo/SM5F_NLO` and repeat
+with `--ct`. The 119 tree vertices pass all 44 swaps. The UV run checks 38
+records after excluding 53 R2 records. Three UV records have identical legs.
+
+| Channel | UV record | Independent external momenta | With momentum conservation |
+|---|---|---|---|
+| g g | V_91 | Swap 12 fails at ε⁻¹ and ε⁰ | Pass at both orders, including the symmetric rewrite |
+| g g g | V_54 | Swaps 12 and 13 fail at ε⁻¹. All three pass at ε⁰ | All three pass at both orders |
+| g g g g | V_55 | Swaps 12, 13, 24 and 34 fail at ε⁻¹. All six pass at ε⁰ | Same result |
+
+For V_91 the one-leg tensors are `P(1,2)*P(2,2)` and
+`P(-1,2)**2*Metric(1,2)`. Replacing each by the average of its leg-1 and
+leg-2 versions preserves every component at `p₂ = −p₁`. With the same
+coefficients, the rewrite passes the symbolic independent-momentum check
+and all three momentum-conserving samples at both orders. For example, at
+`p₁ = (0,1,0,0)`, `p₂ = (0,2,0,0)`, `(G, MT, MU_R) = (2,8,4)`, the raw
+swap difference at colour `(0,0)` and Lorentz `(0,0)` is `I/(2π²)` at ε⁻¹
+and `−I log(2)/π²` at ε⁰. Both differences are zero after the rewrite.
+
+For V_54, the independent-momentum pole witnesses for 12 and 13 are the
+same `−G³ Σᵢ pᵢ,₁/(8π²)` and `−G³ Σᵢ pᵢ,₁/(16π²)` as in V_10.
+All components pass after substituting `p₃ = −p₁ − p₂` symbolically.
+
+The V_55 pole residuals below use zero-based colour indices `(0,0,3,3)`
+and `(G, MT, MU_R) = (9,8,7)`. There is no external or internal momentum
+in these residuals.
+
+| Swap | Lorentz indices | V(swapped) − V at ε⁻¹ |
+|---|---|---|
+| 12, 34 | (0,1,1,0) | `−2187 I/(32π²)` |
+| 13, 24 | (0,0,0,0) | `−6561 I/(32π²)` |
+
+For the 12 and 13 witnesses, the light-quark group, top group and
+all-quark group contribute in the ratio `−1 : −1 : +1`. The net pole
+differences are unchanged when `MT = 0`. Thus the asymmetry is already
+present in the Laurent pole of the supplied tensor, independently of
+momentum conservation and the finite heavy-quark decoupling logarithm.
+
+### MadGraph5_aMC@NLO v3.6.0 `models/loop_sm`
+
+Run `python3 -I scripts/ufo/check_leg_symmetry.py .ufo-loop-sm` and repeat with
+`--ct`. The 130 tree vertices pass all 44 swaps. Of 103 CT records, 74 are R2,
+3 are `UVmass`, and 26 are `UV`. Two of the 26 have identical legs. The UV
+checker expands the `CTParameter` references in each coupling before comparing
+Laurent coefficients.
+
+| Channel | UV record | Result |
+|---|---|---|
+| g g | `G.counterterm` on the gluon particle | No two-point `CTVertex`. Swapping the identical scalar external-leg weights gives zero difference at ε⁻¹ and ε⁰ |
+| g g g | `V_UV1eps3G` | All three swaps give zero at ε⁻¹ and ε⁰, with independent or conserving momenta |
+| g g g g | `V_UV4G` | All six swaps give zero at ε⁻¹ and ε⁰ |
+
+For the gluon particle, the scalar per-leg weight was read from its three
+`GWcft_UV_{c,b,t}` references. At `(G, TF, MC, MB, MT, MU_R) = (2,½,0,0,8,4)`,
+it is `−1/(12π²)` at ε⁻¹ and `log(4)/(12π²)` at ε⁰. MG5 attaches
+the same weight to either gluon in its Born counterterm construction. The
+three- and four-gluon UV vertices include heavy-quark decoupling logarithms
+as scalar factors of the symmetric full tree colour–Lorentz tensor.
+[MG5 wavefunction counterterm construction](https://github.com/mg5amcnlo/mg5amcnlo/blob/3.6.0/madgraph/loop/loop_diagram_generation.py#L1285-L1331)
