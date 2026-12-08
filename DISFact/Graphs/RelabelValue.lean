@@ -57,7 +57,7 @@ theorem IsPDF.relabel {Γ : CutGraph nf} {b : Parton nf} (H : Γ.IsPDF b)
         σV (Γ.g.vtx (σH.symm (σH (Γ.g.pair (σH.symm h))))) = b ∧ P' h) (σV v) (σV w) :=
     hp.lift σV (fun a b ⟨h, ha, hb, hh⟩ => ⟨σH h, by simp [ha], by simp [hb], hP h hh⟩)
   obtain ⟨v₀, w₀, hvw, hv, hw, hl, hr, huniq⟩ := H.ops
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro h e
     apply H.wf.no_external (σH.symm h)
     simpa [CutGraph.relabel] using congrArg σH.symm e
@@ -115,6 +115,20 @@ theorem IsPDF.relabel {Γ : CutGraph nf} {b : Parton nf} (H : Γ.IsPDF b)
         exact ⟨this, by simpa [CutGraph.relabel] using h2⟩))
       (H.wilson_reach (σV.symm v) (σV.symm t) ht)
     simpa only [Equiv.apply_symm_apply] using this
+  · intro h hh
+    obtain ⟨root, near, stop, hroot, heik, hstart, hnear, hend, hstop⟩ :=
+      H.wilson_paths (σH.symm h) hh
+    have step (j k : Fin Γ.g.nH) (hj : Γ.WilsonStep j k) :
+        (Γ.relabel σV σH).WilsonStep (σH j) (σH k) := by
+      simpa [WilsonStep, CutGraph.relabel, IsCut] using hj
+    refine ⟨σH root, σH near, σH stop, ?_, ?_, hstart.lift σH step, ?_,
+      hend.lift σH step, ?_⟩
+    · simpa [CutGraph.relabel] using hroot
+    · simpa [CutGraph.relabel] using heik
+    · rcases hnear with he | he
+      · exact Or.inl (((Equiv.symm_apply_eq σH).mp he.symm).symm)
+      · exact Or.inr (congrArg σH he)
+    · simpa [IsCutEikonal, IsCut, CutGraph.relabel] using hstop
 
 /-- **[GE.E33ab.h3]** The coupling order is invariant under a relabelling. -/
 theorem gPower_relabel (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV))

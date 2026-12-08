@@ -67,20 +67,22 @@ G.18 | DISFact.CutGraph.IsCut | CutGraph.lean:43 | A half-edge lies on a cut pro
 G.21a | DISFact.CutGraph.IsCutEikonal | CutGraph.lean:48 | A half-edge of a Wilson-line propagator crossing the cut
 G.19 | DISFact.CutGraph.cutSpeciesOK | CutGraph.lean:53 | Cut species
 G.20 | DISFact.CutGraph.IsDIS | CutGraph.lean:71 | DIS cut graph
-G.21 | DISFact.CutGraph.IsPDF | CutGraph.lean:99 | PDF cut graph for parton `a`
-G.22 | DISFact.CutGraph.targetVertex | CutGraph.lean:115 | The target vertex of a graph with exactly one target blob
-G.22a | DISFact.VertexKind.encode | CutGraph.lean:122 | Encoding of a vertex kind by a tag, its flavor, its parton and its counterter...
-G.22b | DISFact.VertexKind.encode_injective | CutGraph.lean:141 | The encoding of vertex kinds is injective
-G.22c | DISFact.VertexKind.finite_gPower_le | CutGraph.lean:147 | Finitely many vertex kinds carry at most `B` powers of `g_s`
-G.22d | DISFact.CutGraph.Code | CutGraph.lean:159 | Codomain of the encoding of a cut graph
-G.22e | DISFact.CutGraph.encode | CutGraph.lean:164 | Encoding of a cut graph by its data
-G.22f | DISFact.CutGraph.encode_injective | CutGraph.lean:168 | A cut graph is determined by its data
-G.22g | DISFact.CutGraph.finite_bounded | CutGraph.lean:179 | Finitely many cut graphs have at most `B` vertices, at most `B` half-edges an...
-G.22h | DISFact.CutGraph.mem_bounded_of | CutGraph.lean:198 | A well-formed cut graph whose `g_s`-free vertices number at most `z` and whos...
-G.23 | DISFact.finite_disGraphs | CutGraph.lean:216 | Finitely many DIS cut graphs at each power of `g_s`
-G.24 | DISFact.finite_pdfGraphs | CutGraph.lean:241 | Finitely many PDF cut graphs at each power of `g_s`
-G.25 | DISFact.disGraphs | CutGraph.lean:264 | The finite set of DIS cut graphs with total `g_s` power `k` (decision Q-D6, 2...
-G.26 | DISFact.pdfGraphs | CutGraph.lean:268 | The finite set of PDF cut graphs for parton `a` with total `g_s` power `k` (d...
+G.21b | DISFact.CutGraph.WilsonStep | CutGraph.lean:89 | One outward Wilson-line step
+G.21c | DISFact.CutGraph.OnWilsonPath | CutGraph.lean:95 | A Wilson-line half-edge is on an operator-to-cut path if its segment is trave...
+G.21 | DISFact.CutGraph.IsPDF | CutGraph.lean:114 | PDF cut graph for parton `a`
+G.22 | DISFact.CutGraph.targetVertex | CutGraph.lean:132 | The target vertex of a graph with exactly one target blob
+G.22a | DISFact.VertexKind.encode | CutGraph.lean:139 | Encoding of a vertex kind by a tag, its flavor, its parton and its counterter...
+G.22b | DISFact.VertexKind.encode_injective | CutGraph.lean:158 | The encoding of vertex kinds is injective
+G.22c | DISFact.VertexKind.finite_gPower_le | CutGraph.lean:164 | Finitely many vertex kinds carry at most `B` powers of `g_s`
+G.22d | DISFact.CutGraph.Code | CutGraph.lean:176 | Codomain of the encoding of a cut graph
+G.22e | DISFact.CutGraph.encode | CutGraph.lean:181 | Encoding of a cut graph by its data
+G.22f | DISFact.CutGraph.encode_injective | CutGraph.lean:185 | A cut graph is determined by its data
+G.22g | DISFact.CutGraph.finite_bounded | CutGraph.lean:196 | Finitely many cut graphs have at most `B` vertices, at most `B` half-edges an...
+G.22h | DISFact.CutGraph.mem_bounded_of | CutGraph.lean:215 | A well-formed cut graph whose `g_s`-free vertices number at most `z` and whos...
+G.23 | DISFact.finite_disGraphs | CutGraph.lean:233 | Finitely many DIS cut graphs at each power of `g_s`
+G.24 | DISFact.finite_pdfGraphs | CutGraph.lean:258 | Finitely many PDF cut graphs at each power of `g_s`
+G.25 | DISFact.disGraphs | CutGraph.lean:281 | The finite set of DIS cut graphs with total `g_s` power `k` (decision Q-D6, 2...
+G.26 | DISFact.pdfGraphs | CutGraph.lean:285 | The finite set of PDF cut graphs for parton `a` with total `g_s` power `k` (d...
 N.C1 | DISFact.Chain.DiracWord | FermionChain.lean:42 | Dirac word
 N.C1 | DISFact.Chain.DiracWord.prod | FermionChain.lean:61 | The product of a list of words along the fermion flow (first element leftmost)
 N.C2 | DISFact.Chain.DiracWord.eval | FermionChain.lean:70 | Evaluation of a Dirac word in the Clifford algebra of `D`; `sandwich` is the...
@@ -126,22 +128,30 @@ H.5 | DISFact.FR.ctQuarkSigma | FeynmanHelpers.lean:76 | Counterterm Feynman rul
 H.6 | DISFact.FR.ctCurrentFactor | FeynmanHelpers.lean:81 | Current counterterm vertex, relative to the tree current vertex (Q-H1)
 G.27 | DISFact.FieldKind.spinIdx | FeynmanRules.lean:51 | Dirac/Lorentz label of a target leg (decision Q17
 G.28 | DISFact.FieldKind.colorIdx | FeynmanRules.lean:58 | Color label of a target leg (decision Q17
-G.29 | DISFact.TargetSubgraph | FeynmanRules.lean:85 | Target subgraph
-G.30 | DISFact.TargetSubgraph.P | FeynmanRules.lean:102 | The target momentum `P = (P⁺, m²/(2P⁺), 0_T)`
-H3.d1 | DISFact.TargetSubgraph.decayWeight | FeynmanRules.lean:108 | Decay weight of a leg configuration at power `N`
-H3.d2 | DISFact.TargetSubgraph.collinearDist | FeynmanRules.lean:115 | Distance of two leg configurations in collinear units (decision B19, option (...
-H3.d3 | DISFact.TargetSubgraph.InteriorConserving | FeynmanRules.lean:125 | Interior, momentum-conserving leg configurations at margin `δ` (decision B19,...
-H3 | DISFact.TargetSubgraph.CollinearScaling | FeynmanRules.lean:177 | Collinear scaling of the target subgraph (DRAFT, for review)
-G.31 | DISFact.LoopMomenta | FeynmanRules.lean:222 | Loop momenta of a cut graph, in light-front variables
-G.32 | DISFact.Integrand | FeynmanRules.lean:225 | Integrands on the loop-momentum space of a cut graph
-G.31a | DISFact.cutMeasure | FeynmanRules.lean:234 | Cut measure of a cut graph
-G.33 | DISFact.CounterTerms | FeynmanRules.lean:239 | Counterterm values
-G.34a.d1 | DISFact.seIntegrand | FeynmanRules.lean:249 | Light-front integrand of the one-loop quark self-energy at fixed plus fractio...
-G.34a | DISFact.quarkSelfEnergy | FeynmanRules.lean:289 | One-loop renormalized off-shell quark self-energy of flavor `f` (decision of...
-G.37/G.38 | DISFact.partonicTreeLegs | FeynmanRules.lean:298 | External pair of a partonic tree
-G.37/G.38 | DISFact.partonicTreeDelta | FeynmanRules.lean:304 | Endpoint term of one labelled graph (Q-D2)
-G.37 | DISFact.partonicDISValue | FeynmanRules.lean:317 | [TODO-def] Regulated value of a DIS cut graph on an on-shell massless partoni...
-G.38 | DISFact.partonicPDFValue | FeynmanRules.lean:338 | [TODO-def] Regulated value of a PDF cut graph for parton `b` in partonic targ...
+G.29a | DISFact.TargetLegAmplitude | FeynmanRules.lean:64 | An amplitude or weight on ordered target legs
+G.29b | DISFact.TargetLegSwap | FeynmanRules.lean:70 | A transposition of two distinct target slots of the same species and side
+G.29c | DISFact.TargetLegSwap.perm | FeynmanRules.lean:85 | The permutation of slot positions
+G.29d | DISFact.TargetLegSwap.get_perm | FeynmanRules.lean:88 | A swap of identical legs preserves species and side at each position
+G.29e | DISFact.TargetLegSwap.transport | FeynmanRules.lean:96 | Carry dependent indices along with their leg
+G.29f | DISFact.FieldKind.exchangeSign | FeynmanRules.lean:103 | The amplitude sign of exchanging two identical legs
+G.29g | DISFact.TargetLegAmplitude.ExchangeLaw | FeynmanRules.lean:109 | Exchange law on identical same-side legs
+G.29 | DISFact.TargetSubgraph | FeynmanRules.lean:139 | Target subgraph
+G.29h | DISFact.TargetSubgraph.weighted_amp_exchange | FeynmanRules.lean:156 | Multiplying the amplitude by an invariant weight preserves its exchange law
+G.30 | DISFact.TargetSubgraph.P | FeynmanRules.lean:165 | The target momentum `P = (P⁺, m²/(2P⁺), 0_T)`
+H3.d1 | DISFact.TargetSubgraph.decayWeight | FeynmanRules.lean:171 | Decay weight of a leg configuration at power `N`
+H3.d2 | DISFact.TargetSubgraph.collinearDist | FeynmanRules.lean:178 | Distance of two leg configurations in collinear units (decision B19, option (...
+H3.d3 | DISFact.TargetSubgraph.InteriorConserving | FeynmanRules.lean:188 | Interior, momentum-conserving leg configurations at margin `δ` (decision B19,...
+H3 | DISFact.TargetSubgraph.CollinearScaling | FeynmanRules.lean:240 | Collinear scaling of the target subgraph (DRAFT, for review)
+G.31 | DISFact.LoopMomenta | FeynmanRules.lean:285 | Loop momenta of a cut graph, in light-front variables
+G.32 | DISFact.Integrand | FeynmanRules.lean:288 | Integrands on the loop-momentum space of a cut graph
+G.31a | DISFact.cutMeasure | FeynmanRules.lean:297 | Cut measure of a cut graph
+G.33 | DISFact.CounterTerms | FeynmanRules.lean:302 | Counterterm values
+G.34a.d1 | DISFact.seIntegrand | FeynmanRules.lean:312 | Light-front integrand of the one-loop quark self-energy at fixed plus fractio...
+G.34a | DISFact.quarkSelfEnergy | FeynmanRules.lean:352 | One-loop renormalized off-shell quark self-energy of flavor `f` (decision of...
+G.37/G.38 | DISFact.partonicTreeLegs | FeynmanRules.lean:361 | External pair of a partonic tree
+G.37/G.38 | DISFact.partonicTreeDelta | FeynmanRules.lean:367 | Endpoint term of one labelled graph (Q-D2)
+G.37 | DISFact.partonicDISValue | FeynmanRules.lean:380 | [TODO-def] Regulated value of a DIS cut graph on an on-shell massless partoni...
+G.38 | DISFact.partonicPDFValue | FeynmanRules.lean:401 | [TODO-def] Regulated value of a PDF cut graph for parton `b` in partonic targ...
 G.1 | DISFact.QCDTheory | Graph.lean:20 | QCD with photon couplings
 G.2 | DISFact.Parton | Graph.lean:29 | Parton species `a`
 G.3 | DISFact.StructFn | Graph.lean:36 | Structure-function label `i ∈ {1, 2}`
@@ -502,16 +512,17 @@ GE.26 | DISFact.GE.hardDirs_realEmission | GraphExprExamples.lean:166 | Real emi
 GE.26a | DISFact.GE.realEmission_cut_regCoeff | GraphExprExamples.lean:174 | Real emission
 GE.26b | DISFact.GE.uvSubsOf_realEmission_handbag | GraphExprExamples.lean:182 | Real emission and the handbag have no UV subtraction [GE.19a]
 GE.26c | DISFact.GE.vertexCorrLeft_hard_uv | GraphExprExamples.lean:189 | The vertex correction
-GE.27a | DISFact.GE.pdfTree_isPDF | GraphExprExamples.lean:200 | For a quark or an antiquark, the tree graph is a PDF cut graph for that parto...
-GE.27b | DISFact.GE.pdfTree_quark_mem | GraphExprExamples.lean:239 | The quark tree graph is in `pdfGraphs nf (.quark f) 0` (decision B22 (a))
-GE.27c | DISFact.GE.pdfTree_antiquark_mem | GraphExprExamples.lean:244 | The antiquark tree graph is in `pdfGraphs nf (.antiquark f) 0`
-GE.27h | DISFact.GE.pdfTree_gluon_isPDF | GraphExprExamples.lean:251 | The gluon tree graph is a PDF cut graph for the gluon (B30 Q2
-GE.27i | DISFact.GE.pdfTree_gluon_mem | GraphExprExamples.lean:286 | The gluon tree graph is in `pdfGraphs nf .gluon 0`
-GE.27d | DISFact.GE.tLegs_pdfTree_quark | GraphExprExamples.lean:292 | Target legs of the quark tree graph
-GE.27e | DISFact.GE.tLegs_pdfTree_antiquark | GraphExprExamples.lean:298 | Target legs of the antiquark tree graph
-GE.27f | DISFact.GE.pdfChain_pdfTree_quark | GraphExprExamples.lean:305 | The PDF chain of the quark tree graph [GE.E32]
-GE.27g | DISFact.GE.pdfMatD_pdfTree_quark | GraphExprExamples.lean:314 | The PDF chain matrix of the tree graph is the operator's `s γ⁺/2` [GE.E13a] (...
-GE.28 | DISFact.GE.pdfCtScope_realEmission | GraphExprExamples.lean:328 | The real-emission counterterm is in the scope of the `pdfCt` branch [GE.E33o]
+GE.27a.w | DISFact.GE.pdfTree_wilson_paths | GraphExprExamples.lean:199 | The two eikonal half-edges of the tree start and terminate their walks
+GE.27a | DISFact.GE.pdfTree_isPDF | GraphExprExamples.lean:211 | For a quark or an antiquark, the tree graph is a PDF cut graph for that parto...
+GE.27b | DISFact.GE.pdfTree_quark_mem | GraphExprExamples.lean:251 | The quark tree graph is in `pdfGraphs nf (.quark f) 0` (decision B22 (a))
+GE.27c | DISFact.GE.pdfTree_antiquark_mem | GraphExprExamples.lean:256 | The antiquark tree graph is in `pdfGraphs nf (.antiquark f) 0`
+GE.27h | DISFact.GE.pdfTree_gluon_isPDF | GraphExprExamples.lean:263 | The gluon tree graph is a PDF cut graph for the gluon (B30 Q2
+GE.27i | DISFact.GE.pdfTree_gluon_mem | GraphExprExamples.lean:299 | The gluon tree graph is in `pdfGraphs nf .gluon 0`
+GE.27d | DISFact.GE.tLegs_pdfTree_quark | GraphExprExamples.lean:305 | Target legs of the quark tree graph
+GE.27e | DISFact.GE.tLegs_pdfTree_antiquark | GraphExprExamples.lean:311 | Target legs of the antiquark tree graph
+GE.27f | DISFact.GE.pdfChain_pdfTree_quark | GraphExprExamples.lean:318 | The PDF chain of the quark tree graph [GE.E32]
+GE.27g | DISFact.GE.pdfMatD_pdfTree_quark | GraphExprExamples.lean:327 | The PDF chain matrix of the tree graph is the operator's `s γ⁺/2` [GE.E13a] (...
+GE.28 | DISFact.GE.pdfCtScope_realEmission | GraphExprExamples.lean:341 | The real-emission counterterm is in the scope of the `pdfCt` branch [GE.E33o]
 G.34 | DISFact.disGraphValue | GraphValues.lean:23 | [TODO-def] Regulated value of a DIS cut graph
 G.35 | DISFact.disIntegrand | GraphValues.lean:71 | [TODO-def] Four-dimensional integrand of a DIS cut graph (projected and trace...
 G.36 | DISFact.pdfGraphValue | GraphValues.lean:83 | [TODO-def] Regulated value of a PDF cut graph for parton `a` at momentum frac...
@@ -526,8 +537,8 @@ GE.E9a | DISFact.GE.eikNear_oneEmissionPdf | LegSymmetry.lean:76 | The walks sto
 GE.E25 | DISFact.GE.eikonalColor_oneEmissionPdf_relabel | LegSymmetry.lean:89 | B45's colour swap at the emission exchanges half-edges 6 and 7
 GE.E32d | DISFact.GE.eikLinesD_oneEmissionPdf_relabel | LegSymmetry.lean:105 | B45's propagator swap exchanges the two ends of the uncut line
 G.21 | DISFact.GE.cyclePdf | LegSymmetry.lean:132 | A tree quark PDF with an eikonal cycle attached to the target by two gluons
-G.21 | DISFact.GE.cyclePdf_isPDF | LegSymmetry.lean:146 | Each vertex of the example reaches the target without the cut Wilson line, ev...
-GE.E9a | DISFact.GE.eikNear_cyclePdf | LegSymmetry.lean:187 | B46
+GE.E9a | DISFact.GE.eikNear_cyclePdf | LegSymmetry.lean:145 | B46 regression
+GE.E9a.b | DISFact.GE.pdf_eikNear_unique | LegSymmetry.lean:169 | [TODO-def] (B45)
 LF.6 | DISFact.LF.Momentum | LightFront.lean:31 | Light-front variables of a momentum `(k⁺, k_T) ∈ ℝ × ℝ²`, the coordinates lef...
 LF.7 | DISFact.LF.onShellMinus | LightFront.lean:35 | On-shell minus component `k⁻ = k_T²/(2k⁺)` of a massless momentum with plus c...
 LF.8 | DISFact.LF.onShell | LightFront.lean:40 | On-shell momentum of a cut line with light-front variables `(k⁺, k_T)`
@@ -738,39 +749,39 @@ G.37.V7 | DISFact.PartonicV.vertexFormFactor_radialDimReg | PartonicVertex.lean:
 GE.E33y | DISFact.CutGraph.relabel | RelabelValue.lean:13 | Relabelling of a cut graph by a permutation `σV` of the vertices and `σH` of...
 GE.E33ab.h8 | DISFact.CutGraph.halfEdgesAt_relabel | RelabelValue.lean:27 | The half-edges at a vertex of a relabelled graph are the images of those at t...
 GE.E33ab.h2 | DISFact.CutGraph.IsPDF.relabel | RelabelValue.lean:46 | Relabelling preserves the PDF membership conditions
-GE.E33ab.h3 | DISFact.CutGraph.gPower_relabel | RelabelValue.lean:120 | The coupling order is invariant under a relabelling
-GE.E33z | DISFact.GE.pdfTreeLabellings | RelabelValue.lean:133 | The labellings of the tree PDF graph `pdfTree b` [GE.27]
-GE.E33ab.h4 | DISFact.GE.pdfTreeLabellings_subset_pdfGraphs_zero | RelabelValue.lean:138 | Each labelling belongs to the corresponding order-zero PDF class
-GE.7.w6 | DISFact.GE.Canon.wilson_frontier_of_path | RelabelValue.lean:156 | A path from an unvisited vertex to a visited vertex has a frontier edge
-GE.7.w7 | DISFact.GE.Canon.bfsSeed_complete_pdf | RelabelValue.lean:174 | In a PDF graph the search that omits cut Wilson lines visits every vertex
-GE.7.w8 | DISFact.GE.Canon.bfsFrom_records | RelabelValue.lean:209 | A search only records half-edges allowed by its predicate or inherited from i...
-GE.7.w9 | DISFact.GE.Canon.isTree_eq_false_of_pdf_cutWilson | RelabelValue.lean:241 | A cut Wilson line in a PDF graph is a chord of the canonical tree
-GE.7.w10 | DISFact.GE.routing_pdf_cutWilson | RelabelValue.lean:265 | The routing of a PDF graph takes each left cut Wilson half-edge as a coordina...
-GE.E33ab.h9 | DISFact.GE.MomentumRouting.unrelabel | RelabelValue.lean:310 | A momentum routing of a relabelled graph [GE.E33y], pulled back to the origin...
-GE.E33ab.h6 | DISFact.GE.Canon.cutWilson_relabel | RelabelValue.lean:341 | Relabelling preserves the cut Wilson-line test [GE.7a6]
-GE.E33ab.h7 | DISFact.GE.side_vtx_relabel | RelabelValue.lean:350 | Relabelling preserves the side of a half-edge's vertex
-GE.E33ab.h5 | DISFact.GE.routing_relabel_pdfTree | RelabelValue.lean:357 | The routing of a labelling of the tree graph [GE.7]
-GE.E33ab.h1 | DISFact.GE.targetFactorEdges_pdfTree | RelabelValue.lean:369 | The canonical tree already lists its target legs left first
-GE.E33ab.v1 | DISFact.GE.bridge_flow_zero | RelabelValue.lean:376 | An antisymmetric, source-free flow is zero on a bridge
-GE.E33ab.v2 | DISFact.GE.lineMomentum_plus_eq_zero_of_bridge | RelabelValue.lean:407 | In the absence of a current, every routing gives a bridge zero plus momentum,...
-GE.E33ab.v | DISFact.GE.bridge_plus_constraint_eq_zero | RelabelValue.lean:433 | A cut Wilson-line bridge vanishes under the PDF plus constraint (decision B39...
-GE.E33ab.r1 | DISFact.GE.relabel_vtx | RelabelValue.lean:456 | Vertex of a relabelled half-edge
-GE.E33ab.r2 | DISFact.GE.relabel_pair | RelabelValue.lean:461 | Partner of a relabelled half-edge
-GE.E33ab.r3 | DISFact.GE.relabel_field | RelabelValue.lean:466 | Species of a relabelled half-edge
-GE.E33ab.r4 | DISFact.GE.relabel_kind | RelabelValue.lean:471 | Kind of a relabelled vertex
-GE.E33ab.r5 | DISFact.GE.relabel_side | RelabelValue.lean:476 | Side of a relabelled vertex
-GE.E33ab.r6 | DISFact.GE.isCut_relabel | RelabelValue.lean:481 | The cut test [GE.7a''] of a relabelled half-edge
-GE.E33ab.r7 | DISFact.GE.hasCt_relabel | RelabelValue.lean:486 | Relabelling does not create counterterm vertices
-GE.E33ab.r8 | DISFact.GE.cutReps_relabel_nil | RelabelValue.lean:494 | Relabelling a graph without cut lines [GE.E14f] gives none
-GE.E33ab.r9 | DISFact.GE.eikCoord_unrelabel | RelabelValue.lean:505 | The eikonal-cut test [GE.E8c] of a routing and of its pull-back
-GE.E33ab.r10 | DISFact.GE.annihTarget_unrelabel | RelabelValue.lean:512 | The target-annihilation test [GE.E27c] of a routing and of its pull-back
-GE.E33ab.r11 | DISFact.GE.hardDirs_unrelabel | RelabelValue.lean:527 | The candidate directions [GE.E27d] of a routing and of its pull-back
-GE.E33ab.r12 | DISFact.GE.targetRows_unrelabel | RelabelValue.lean:533 | The target rows [GE.E27f] of a routing
-GE.E33ab.r13 | DISFact.GE.hardShape_tree_of_unrelabel | RelabelValue.lean:542 | A routing whose pull-back has the tree shape [GE.E27g] has the tree shape
-GE.E33ab.l1 | DISFact.GE.find?_eq_some_of_unique | RelabelValue.lean:570 | `find?` returns the unique element of the list that satisfies the test
-GE.E33ab.l2 | DISFact.GE.filter_eq_singleton_of_unique | RelabelValue.lean:582 | Filtering a list without duplicates by a test with a unique solution
-GE.E33ab.l3 | DISFact.GE.filter_eq_nil_of_none | RelabelValue.lean:593 | Filtering a list by a test no element satisfies
-GE.E33ab.l4 | DISFact.GE.hList_relabel_perm | RelabelValue.lean:601 | The half-edges at a relabelled vertex [GE.E6] are, up to order, the images of...
+GE.E33ab.h3 | DISFact.CutGraph.gPower_relabel | RelabelValue.lean:134 | The coupling order is invariant under a relabelling
+GE.E33z | DISFact.GE.pdfTreeLabellings | RelabelValue.lean:147 | The labellings of the tree PDF graph `pdfTree b` [GE.27]
+GE.E33ab.h4 | DISFact.GE.pdfTreeLabellings_subset_pdfGraphs_zero | RelabelValue.lean:152 | Each labelling belongs to the corresponding order-zero PDF class
+GE.7.w6 | DISFact.GE.Canon.wilson_frontier_of_path | RelabelValue.lean:170 | A path from an unvisited vertex to a visited vertex has a frontier edge
+GE.7.w7 | DISFact.GE.Canon.bfsSeed_complete_pdf | RelabelValue.lean:188 | In a PDF graph the search that omits cut Wilson lines visits every vertex
+GE.7.w8 | DISFact.GE.Canon.bfsFrom_records | RelabelValue.lean:223 | A search only records half-edges allowed by its predicate or inherited from i...
+GE.7.w9 | DISFact.GE.Canon.isTree_eq_false_of_pdf_cutWilson | RelabelValue.lean:255 | A cut Wilson line in a PDF graph is a chord of the canonical tree
+GE.7.w10 | DISFact.GE.routing_pdf_cutWilson | RelabelValue.lean:279 | The routing of a PDF graph takes each left cut Wilson half-edge as a coordina...
+GE.E33ab.h9 | DISFact.GE.MomentumRouting.unrelabel | RelabelValue.lean:324 | A momentum routing of a relabelled graph [GE.E33y], pulled back to the origin...
+GE.E33ab.h6 | DISFact.GE.Canon.cutWilson_relabel | RelabelValue.lean:355 | Relabelling preserves the cut Wilson-line test [GE.7a6]
+GE.E33ab.h7 | DISFact.GE.side_vtx_relabel | RelabelValue.lean:364 | Relabelling preserves the side of a half-edge's vertex
+GE.E33ab.h5 | DISFact.GE.routing_relabel_pdfTree | RelabelValue.lean:371 | The routing of a labelling of the tree graph [GE.7]
+GE.E33ab.h1 | DISFact.GE.targetFactorEdges_pdfTree | RelabelValue.lean:383 | The canonical tree already lists its target legs left first
+GE.E33ab.v1 | DISFact.GE.bridge_flow_zero | RelabelValue.lean:390 | An antisymmetric, source-free flow is zero on a bridge
+GE.E33ab.v2 | DISFact.GE.lineMomentum_plus_eq_zero_of_bridge | RelabelValue.lean:421 | In the absence of a current, every routing gives a bridge zero plus momentum,...
+GE.E33ab.v | DISFact.GE.bridge_plus_constraint_eq_zero | RelabelValue.lean:447 | A cut Wilson-line bridge vanishes under the PDF plus constraint (decision B39...
+GE.E33ab.r1 | DISFact.GE.relabel_vtx | RelabelValue.lean:470 | Vertex of a relabelled half-edge
+GE.E33ab.r2 | DISFact.GE.relabel_pair | RelabelValue.lean:475 | Partner of a relabelled half-edge
+GE.E33ab.r3 | DISFact.GE.relabel_field | RelabelValue.lean:480 | Species of a relabelled half-edge
+GE.E33ab.r4 | DISFact.GE.relabel_kind | RelabelValue.lean:485 | Kind of a relabelled vertex
+GE.E33ab.r5 | DISFact.GE.relabel_side | RelabelValue.lean:490 | Side of a relabelled vertex
+GE.E33ab.r6 | DISFact.GE.isCut_relabel | RelabelValue.lean:495 | The cut test [GE.7a''] of a relabelled half-edge
+GE.E33ab.r7 | DISFact.GE.hasCt_relabel | RelabelValue.lean:500 | Relabelling does not create counterterm vertices
+GE.E33ab.r8 | DISFact.GE.cutReps_relabel_nil | RelabelValue.lean:508 | Relabelling a graph without cut lines [GE.E14f] gives none
+GE.E33ab.r9 | DISFact.GE.eikCoord_unrelabel | RelabelValue.lean:519 | The eikonal-cut test [GE.E8c] of a routing and of its pull-back
+GE.E33ab.r10 | DISFact.GE.annihTarget_unrelabel | RelabelValue.lean:526 | The target-annihilation test [GE.E27c] of a routing and of its pull-back
+GE.E33ab.r11 | DISFact.GE.hardDirs_unrelabel | RelabelValue.lean:541 | The candidate directions [GE.E27d] of a routing and of its pull-back
+GE.E33ab.r12 | DISFact.GE.targetRows_unrelabel | RelabelValue.lean:547 | The target rows [GE.E27f] of a routing
+GE.E33ab.r13 | DISFact.GE.hardShape_tree_of_unrelabel | RelabelValue.lean:556 | A routing whose pull-back has the tree shape [GE.E27g] has the tree shape
+GE.E33ab.l1 | DISFact.GE.find?_eq_some_of_unique | RelabelValue.lean:584 | `find?` returns the unique element of the list that satisfies the test
+GE.E33ab.l2 | DISFact.GE.filter_eq_singleton_of_unique | RelabelValue.lean:596 | Filtering a list without duplicates by a test with a unique solution
+GE.E33ab.l3 | DISFact.GE.filter_eq_nil_of_none | RelabelValue.lean:607 | Filtering a list by a test no element satisfies
+GE.E33ab.l4 | DISFact.GE.hList_relabel_perm | RelabelValue.lean:615 | The half-edges at a relabelled vertex [GE.E6] are, up to order, the images of...
 G.35s.d1 | DISFact.tunedMassSq | SchemeConstants.lean:45 | Tuned IR mass squared of an option-(iii) subtraction
 G.35s.d2 | DISFact.vertexUVRatio | SchemeConstants.lean:58 | UV coefficient of the current vertex, phase C — for the exact phase-C integra...
 G.35s.d3 | DISFact.selfEnergyUVRatio | SchemeConstants.lean:67 | `x`-integrated UV coefficient of the quark self-energy , normalized to the co...

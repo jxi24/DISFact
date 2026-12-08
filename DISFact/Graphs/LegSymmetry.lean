@@ -141,59 +141,37 @@ private abbrev cyclePdf : CutGraph 1 where
         .quark 0, .eikonal, .eikonal, .eikonal, .gluon, .eikonal, .eikonal, .gluon] }
   side := ![true, true, false, true, true]
 
-/-- **[G.21]** Each vertex of the example reaches the target without the cut
-Wilson line, even though the cycle has no Wilson-line path to either operator. -/
-private theorem cyclePdf_isPDF : cyclePdf.IsPDF (.quark 0) := by
-  refine
-    { wf :=
-        { no_external := by decide
-          dual := by decide
-          no_target_selfloop := by decide
-          signature := by
-            intro v sig hs
-            fin_cases v
-            · cases hs
-            · exact .inr ⟨.quark 0, rfl, rfl⟩
-            · cases hs; exact .inl rfl
-            · cases hs; exact .inl rfl
-            · cases hs; exact .inl rfl
-          ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
-          connected := FGraph.connected_of_root _ 0 fun v => by
-            fin_cases v
-            · rfl
-            · exact .single ⟨0, rfl, rfl⟩
-            · exact .single ⟨1, rfl, rfl⟩
-            · exact .single ⟨2, rfl, rfl⟩
-            · exact .single ⟨3, rfl, rfl⟩ }
-      one_target := by decide
-      ops := ⟨1, 2, by decide, rfl, rfl, rfl, rfl, by decide⟩
-      no_current := by decide
-      op_orient := by decide
-      cut_ok := by intro h _; fin_cases h <;> trivial
-      target_side := by decide
-      wilson_reach := ?_ }
-  intro v t ht
-  have ht0 : ∀ t, cyclePdf.g.kind t = .target → t = 0 := by decide
-  rw [ht0 t ht]
-  fin_cases v
-  · rfl
-  · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩
-  · exact .single ⟨6, rfl, rfl, fun h => h.1.2.1 rfl⟩
-  · exact .single ⟨10, rfl, rfl, fun h => h.1.2.1 rfl⟩
-  · exact .single ⟨13, rfl, rfl, fun h => h.1.2.1 rfl⟩
+/-- **[GE.E9a]** B46 regression: the unrooted eikonal cycle precludes PDF membership. -/
+theorem eikNear_cyclePdf : ¬ cyclePdf.IsPDF (.quark 0) := by
+  intro hp
+  obtain ⟨root, near, stop, hroot, heik, hstart, hnear, _, _⟩ :=
+    hp.wilson_paths 8 rfl
+  have hroots : ∀ r, cyclePdf.g.kind (cyclePdf.g.vtx r) = .pdfOp (.quark 0) →
+      cyclePdf.g.field r = .eikonal → r = 5 ∨ r = 7 := by decide
+  have hcut : ∀ r, r = 5 ∨ r = 7 → cyclePdf.IsCut r := by
+    unfold CutGraph.IsCut
+    decide
+  have reachCut {j k} (hjk : Relation.ReflTransGen cyclePdf.WilsonStep j k)
+      (hj : j = 5 ∨ j = 7) : k = 5 ∨ k = 7 := by
+    induction hjk with
+    | refl => exact hj
+    | tail _ hstep ih => exact (hstep.2.1 (hcut _ ih)).elim
+  have hnearCut := reachCut hstart (hroots root hroot heik)
+  have hdisjoint : ∀ j : Fin 14, j = 5 ∨ j = 7 → j ≠ 8 ∧ j ≠ 11 := by decide
+  rcases hnear with he | he
+  · exact (hdisjoint near hnearCut).1 he
+  · exact (hdisjoint near hnearCut).2 he
 
-/-- **[GE.E9a]** B46. An admitted PDF graph contains an uncut eikonal segment
-with neither end near an operator, and an emission with neither slot near. -/
-theorem eikNear_cyclePdf :
-    cyclePdf ∈ pdfGraphs 1 (.quark 0) 2 ∧
-      Canon.isCut cyclePdf 8 = false ∧
-      cyclePdf.g.pair 8 = 11 ∧
-      findField cyclePdf 3 .eikonal 0 = some 8 ∧
-      findField cyclePdf 3 .eikonal 1 = some 9 ∧
-      eikNear (Γ := cyclePdf) 8 = false ∧
-      eikNear (Γ := cyclePdf) 11 = false ∧
-      eikNear (Γ := cyclePdf) 9 = false := by
-  refine ⟨(Set.Finite.mem_toFinset _).mpr ⟨cyclePdf_isPDF, by decide⟩, ?_⟩
-  decide
+/-- **[GE.E9a.b] TODO (B45):** each uncut eikonal segment and each emission vertex of a
+PDF graph has exactly one near end. The two ends of the cut segment terminate their
+respective walks. To prove the claim, identify the steps with `eikNext` via the vertex
+signatures and factor the terminating walks into simple paths on each side. -/
+theorem pdf_eikNear_unique {nf : ℕ} {Γ : CutGraph nf} {a : Parton nf}
+    (hp : Γ.IsPDF a) :
+    (∀ h, Γ.g.field h = .eikonal → ¬ Γ.IsCut h →
+      eikNear (Γ := Γ) h ≠ eikNear (Γ := Γ) (Γ.g.pair h)) ∧
+    (∀ v, Γ.g.kind v = .eikonalG → ∃! h, Γ.g.vtx h = v ∧
+      Γ.g.field h = .eikonal ∧ eikNear (Γ := Γ) h = true) := by
+  sorry
 
 end DISFact.GE
