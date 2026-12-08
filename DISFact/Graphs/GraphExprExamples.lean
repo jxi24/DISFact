@@ -225,7 +225,15 @@ theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) : (pdfTree a).IsPDF a 
         no_current := by intro v; fin_cases v <;> rfl
         op_orient := by intro h hk he; fin_cases h <;> simp_all [Parton.toField, FieldKind.dual]
         cut_ok := by intro h _; fin_cases h <;> trivial
-        target_side := by intro v hv; fin_cases v <;> simp_all }
+        target_side := by intro v hv; fin_cases v <;> simp_all
+        wilson_reach := by
+          intro v t ht
+          have h : t = 0 := by fin_cases t <;> simp_all
+          subst t
+          fin_cases v
+          · rfl
+          · exact .single ⟨2, rfl, rfl, fun h => h.1.2.1 rfl⟩
+          · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩ }
 
 /-- **[GE.27b] The quark tree graph is in `pdfGraphs nf (.quark f) 0`** (decision B22 (a)). -/
 theorem pdfTree_quark_mem (f : Fin nf) : pdfTree (.quark f) ∈ pdfGraphs nf (.quark f) 0 := by
@@ -264,7 +272,15 @@ theorem pdfTree_gluon_isPDF : (pdfTree (nf := nf) .gluon).IsPDF .gluon :=
     no_current := by intro v; fin_cases v <;> rfl
     op_orient := by intro h hk he; fin_cases h <;> simp_all [Parton.toField, FieldKind.dual]
     cut_ok := by intro h _; fin_cases h <;> trivial
-    target_side := by intro v hv; fin_cases v <;> simp_all }
+    target_side := by intro v hv; fin_cases v <;> simp_all
+    wilson_reach := by
+      intro v t ht
+      have h : t = 0 := by fin_cases t <;> simp_all
+      subst t
+      fin_cases v
+      · rfl
+      · exact .single ⟨2, rfl, rfl, fun h => h.1.2.1 rfl⟩
+      · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩ }
 
 /-- **[GE.27i] The gluon tree graph is in `pdfGraphs nf .gluon 0`.** -/
 theorem pdfTree_gluon_mem : pdfTree (nf := nf) .gluon ∈ pdfGraphs nf .gluon 0 := by
