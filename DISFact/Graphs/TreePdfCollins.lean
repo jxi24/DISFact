@@ -1764,18 +1764,394 @@ theorem pdfTreeLabellings_value (th : QCDTheory) (D : DimReg) (ct : CounterTerms
   obtain ⟨⟨σV, σH⟩, -, rfl⟩ := Finset.mem_image.mp hΓ
   exact pdfGraphValue_relabel_pdfTree th D ct T b hb σV σH ξ μ ε
 
+open Filter Topology in
+/-- **[GE.E33ac.h2]** A PDF graph has zero value when its base terms have no PDF chain and
+their routings have no one-hard-loop branch. -/
+private theorem pdfGraphValue_eq_zero_of_pdfChain_none (th : QCDTheory) (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (b : Parton th.nf)
+    (Γ : CutGraph th.nf) (ξ μ : ℝ) (ε : ℂ)
+    (hc : ∀ R : MomentumRouting Γ,
+      pdfChain (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (b, ξ)⟩ R) = none)
+    (hh : ∀ (R : MomentumRouting Γ) j c, hardShape R ≠ .one j c) :
+    pdfGraphValue th D ct T b Γ ξ μ ε = 0 := by
+  unfold pdfGraphValue pdfExpr
+  split
+  · rename_i R _
+    simp only [evalD_single, one_smul]
+    let k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (b, ξ)⟩
+    change termEvalD D (Term.base k R) ε = 0
+    rw [termEvalD_of_pdfCt_none _ _ rfl]
+    unfold termEvalDBare
+    split
+    · rfl
+    · simp only [show (Term.base k R).route = R from rfl]
+      cases hs : hardShape R with
+      | other => simp
+      | one j c => exact (hh R j c hs).elim
+      | tree =>
+        have hn := hc R
+        change pdfChain (Term.base k R) = none at hn
+        have hz (ℓ : LoopMomenta Γ) (η : ℝ) :
+            termEvalDAt (Term.base k R) false 0 0 ℓ η ε = 0 := by
+          simp [termEvalDAt, preIntegrandD, show (Term.base k R).kin.pdf.isSome = true from rfl,
+            pdfPreIntegrandD, hn]
+        simp only [hz, integral_zero]
+        rw [Filter.Tendsto.limUnder_eq tendsto_const_nhds, mul_zero]
+  · simp
+
+/-- **[GE.E33ac.h3]** A PDF operator has one non-eikonal leg and one eikonal leg. -/
+private theorem pdfOp_halfEdges {Γ : CutGraph nf} {b : Parton nf} (hP : Γ.IsPDF b)
+    {v : Fin Γ.g.nV} (hv : Γ.g.kind v = .pdfOp b) :
+    ∃ p e, Γ.g.halfEdgesAt v = {p, e} ∧ Γ.g.field p ≠ .eikonal ∧ Γ.g.field e = .eikonal := by
+  classical
+  have extract (f : FieldKind nf) (hf : f ≠ .eikonal)
+      (hs : (Γ.g.halfEdgesAt v).val.map Γ.g.field = {f, .eikonal}) :
+      ∃ p e, Γ.g.halfEdgesAt v = {p, e} ∧ Γ.g.field p ≠ .eikonal ∧ Γ.g.field e = .eikonal := by
+    have he : FieldKind.eikonal ∈ (Γ.g.halfEdgesAt v).val.map Γ.g.field := by simp [hs]
+    have hp : f ∈ (Γ.g.halfEdgesAt v).val.map Γ.g.field := by simp [hs]
+    obtain ⟨e, he, hfe⟩ := Multiset.mem_map.mp he
+    obtain ⟨p, hp, hfp⟩ := Multiset.mem_map.mp hp
+    have hne : p ≠ e := by rintro rfl; exact hf (hfp.symm.trans hfe)
+    have hcard : (Γ.g.halfEdgesAt v).card = 2 := by
+      change ((Γ.g.halfEdgesAt v).val).card = 2
+      rw [← Multiset.card_map Γ.g.field, hs]
+      rfl
+    refine ⟨p, e, (Finset.eq_of_subset_of_card_le ?_ ?_).symm, hfp ▸ hf, hfe⟩
+    · exact Finset.insert_subset_iff.mpr ⟨hp, Finset.singleton_subset_iff.mpr he⟩
+    · rw [hcard, Finset.card_pair hne]
+  have hs : (Γ.g.kind v).signature = some {b.toField, .eikonal} := by
+    rw [hv]
+    cases b <;> rfl
+  rcases hP.wf.signature v _ hs with h | ⟨a, ha, h⟩
+  · exact extract _ (by cases b <;> simp [Parton.toField]) h
+  · exact extract _ (by cases a <;> simp [Parton.toField, FieldKind.dual]) h
+
+/-- **[GE.E33ac.h4]** With only the two bivalent operators outside the target, an eikonal
+attachment to the target at each operator rules out a hard direction. -/
+private theorem hardDirs_eq_nil_of_operator_attachments {Γ : CutGraph nf} (R : MomentumRouting Γ)
+    {t v w : Fin Γ.g.nV} {p e q f : Fin Γ.g.nH}
+    (ht : Γ.g.kind t = .target) (hcover : ∀ u, u = t ∨ u = v ∨ u = w)
+    (hv : Γ.g.halfEdgesAt v = {p, e}) (hw : Γ.g.halfEdgesAt w = {q, f})
+    (hpe : p ≠ e) (hqf : q ≠ f)
+    (he : Γ.g.vtx (Γ.g.pair e) = t) (hf : Γ.g.vtx (Γ.g.pair f) = t) :
+    hardDirs R = [] := by
+  classical
+  unfold hardDirs
+  apply List.filter_eq_nil_iff.mpr
+  intro c hc ha
+  have htzero (h : Fin Γ.g.nH) (hh : Γ.g.vtx h = t) :
+      ∑ j, R.loopCoeff h j * c j = 0 := by
+    have h := List.all_eq_true.mp ha h (List.mem_finRange _)
+    simpa [hh, ht] using h
+  have hopzero {u p e} (hu : Γ.g.halfEdgesAt u = {p, e}) (hne : p ≠ e)
+      (he : Γ.g.vtx (Γ.g.pair e) = t) (h : Fin Γ.g.nH) (hh : Γ.g.vtx h = u) :
+      ∑ j, R.loopCoeff h j * c j = 0 := by
+    have he0 := htzero _ he
+    simp only [R.pair_loop, Pi.neg_apply, neg_mul, Finset.sum_neg_distrib, neg_eq_zero] at he0
+    have hp := R.cons_loop u
+    rw [hu, Finset.sum_pair hne] at hp
+    have hpc (j : Fin Γ.g.loops) : R.loopCoeff p j = -R.loopCoeff e j := by
+      have h := congrFun hp j
+      change R.loopCoeff p j + R.loopCoeff e j = 0 at h
+      exact eq_neg_of_add_eq_zero_left h
+    have hm : h ∈ Γ.g.halfEdgesAt u := by simp [FGraph.halfEdgesAt, hh]
+    rw [hu] at hm
+    rcases Finset.mem_insert.mp hm with rfl | hm
+    · simp [hpc, he0]
+    · rw [Finset.mem_singleton.mp hm]
+      exact he0
+  have hc0 (j : Fin Γ.g.loops) : c j = 0 := by
+    have hz : ∑ k, R.loopCoeff (R.coord j) k * c k = 0 := by
+      rcases hcover (Γ.g.vtx (R.coord j)) with h | h | h
+      · exact htzero _ h
+      · exact hopzero hv hpe he _ h
+      · exact hopzero hw hqf hf _ h
+    simpa [R.coord_loop, Pi.single_apply] using hz
+  simp only [List.mem_append, List.mem_map, List.mem_flatMap, List.mem_filter, List.mem_cons,
+    List.not_mem_nil, or_false] at hc
+  rcases hc with ⟨j, -, rfl⟩ | ⟨j, -, k, ⟨-, hjk⟩, rfl | rfl⟩
+  · simpa using hc0 j
+  · have hne := (ne_of_lt (of_decide_eq_true hjk)).symm
+    simpa [Pi.single_apply, hne] using hc0 j
+  · have hne := (ne_of_lt (of_decide_eq_true hjk)).symm
+    simpa [Pi.single_apply, hne] using hc0 j
+
+/-- **[GE.E33ac.h5]** Two eikonal target legs exclude the quark chain: if the target has
+exactly two legs, these exhaust them. -/
+private theorem pdfChain_none_of_target_eikonal {Γ : CutGraph nf} (s : Term Γ)
+    {t : Fin Γ.g.nV} {e f : Fin Γ.g.nH} (ht : Γ.g.kind t = .target)
+    (htuniq : ∀ u, Γ.g.kind u = .target → u = t)
+    (he : Γ.g.vtx e = t) (hf : Γ.g.vtx f = t) (hef : e ≠ f)
+    (heik : Γ.g.field e = .eikonal) (hfik : Γ.g.field f = .eikonal) :
+    pdfChain s = none := by
+  classical
+  have htfind : (List.finRange Γ.g.nV).find? (fun u => Γ.g.kind u == .target) = some t := by
+    cases h : (List.finRange Γ.g.nV).find? (fun u => Γ.g.kind u == .target) with
+    | none => exact (List.find?_eq_none.mp h t (List.mem_finRange _) (by simp [ht])).elim
+    | some u => exact congrArg some (htuniq u (by simpa using List.find?_some h))
+  by_cases hlen : (hList Γ t).length = 2
+  · have hlegs : (hList Γ t).toFinset = {e, f} := by
+      apply (Finset.eq_of_subset_of_card_le ?_ ?_).symm
+      · apply Finset.insert_subset_iff.mpr
+        exact ⟨by simp [hList, he], Finset.singleton_subset_iff.mpr (by simp [hList, hf])⟩
+      · rw [Finset.card_pair hef, List.toFinset_card_of_nodup, hlen]
+        exact (List.nodup_finRange _).filter _
+    have hq : ((hList Γ t).find? (fun h => match Γ.g.field h with
+        | .quark _ => true
+        | _ => false)) = none := by
+      apply List.find?_eq_none.mpr
+      intro h hm
+      have hk : h ∈ ({e, f} : Finset _) := hlegs ▸ List.mem_toFinset.mpr hm
+      rcases Finset.mem_insert.mp hk with rfl | hk
+      · simp [heik]
+      · rw [Finset.mem_singleton.mp hk]
+        simp [hfik]
+    cases hk : s.kin.pdf with
+    | none => simp [pdfChain, hk]
+    | some k =>
+      obtain ⟨a, ξ⟩ := k
+      simp only [pdfChain, hk, htfind]
+      split
+      · rename_i hfind
+        have impossible := hq.symm.trans hfind
+        cases impossible
+      · rfl
+  · cases hk : s.kin.pdf with
+    | none => simp [pdfChain, hk]
+    | some k =>
+      obtain ⟨a, ξ⟩ := k
+      simp only [pdfChain, hk, htfind]
+      split
+      · split
+        · split <;> simp [hlen]
+        · rfl
+      · rfl
+
+/-- **[GE.E33ac.h6]** Bijections preserving the tree's incidence, fields and cut identify a
+labelling of the tree. -/
+private theorem mem_pdfTreeLabellings_of_bijective {Γ : CutGraph nf} {b : Parton nf}
+    (V : Fin 3 → Fin Γ.g.nV) (H : Fin 6 → Fin Γ.g.nH)
+    (hV : Function.Bijective V) (hH : Function.Bijective H)
+    (hvtx : ∀ h, Γ.g.vtx (H h) = V ((pdfTree b).g.vtx h))
+    (hkind : ∀ v, Γ.g.kind (V v) = (pdfTree b).g.kind v)
+    (hpair : ∀ h, Γ.g.pair (H h) = H ((pdfTree b).g.pair h))
+    (hfield : ∀ h, Γ.g.field (H h) = (pdfTree b).g.field h)
+    (hside : ∀ v, Γ.side (V v) = (pdfTree b).side v) :
+    Γ ∈ pdfTreeLabellings b := by
+  classical
+  have hnV : Γ.g.nV = 3 := by simpa using (Fintype.card_congr (Equiv.ofBijective V hV)).symm
+  have hnH : Γ.g.nH = 6 := by simpa using (Fintype.card_congr (Equiv.ofBijective H hH)).symm
+  obtain ⟨⟨nV, nH, vtx, kind, pair, invol, field⟩, side⟩ := Γ
+  dsimp at hnV hnH
+  subst nV nH
+  let σV := Equiv.ofBijective V hV
+  let σH := Equiv.ofBijective H hH
+  apply Finset.mem_image.mpr
+  refine ⟨(σV, σH), Finset.mem_univ _, ?_⟩
+  simp only [CutGraph.relabel, CutGraph.mk.injEq, FGraph.mk.injEq, true_and, heq_eq_eq]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩
+  · funext y
+    obtain ⟨x, rfl⟩ := σH.surjective y
+    change σV ((pdfTree b).g.vtx (σH.symm (σH x))) = vtx (σH x)
+    rw [σH.symm_apply_apply]
+    exact (hvtx x).symm
+  · funext y
+    obtain ⟨x, rfl⟩ := σV.surjective y
+    change (pdfTree b).g.kind (σV.symm (σV x)) = kind (σV x)
+    rw [σV.symm_apply_apply]
+    exact (hkind x).symm
+  · funext y
+    obtain ⟨x, rfl⟩ := σH.surjective y
+    change σH ((pdfTree b).g.pair (σH.symm (σH x))) = pair (σH x)
+    rw [σH.symm_apply_apply]
+    exact (hpair x).symm
+  · funext y
+    obtain ⟨x, rfl⟩ := σH.surjective y
+    change (pdfTree b).g.field (σH.symm (σH x)) = field (σH x)
+    rw [σH.symm_apply_apply]
+    exact (hfield x).symm
+  · funext y
+    obtain ⟨x, rfl⟩ := σV.surjective y
+    change (pdfTree b).side (σV.symm (σV x)) = side (σV x)
+    rw [σV.symm_apply_apply]
+    exact (hside x).symm
+
 /-- **[GE.E33ac] The other order-0 PDF graphs have value `0`** (for a quark or an antiquark). A PDF
 graph with `gPower = 0` has only the target and the two operator vertices; besides the labellings
 of `pdfTree b` the operators' fields can join as follows: the two parton half-edges joined to each
 other and both Wilson-line half-edges to the target, or all four half-edges to the target. In both
-the target's legs are not one quark pair, so the PDF chain [GE.E32] is `none` and the value is
-`0`. TODO. -/
+the target has two eikonal legs, so the PDF chain [GE.E32] is `none`. Conservation at
+the two operator vertices also rules out a hard direction, and the value is `0`. -/
 theorem pdfGraphValue_of_not_mem_pdfTreeLabellings (th : QCDTheory) (D : DimReg)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (b : Parton th.nf) (hb : b ≠ .gluon)
     (ξ μ : ℝ) (ε : ℂ) :
     ∀ Γ ∈ pdfGraphs th.nf b 0, Γ ∉ pdfTreeLabellings b →
       pdfGraphValue th D ct T b Γ ξ μ ε = 0 := by
-  sorry
+  classical
+  intro Γ hΓ htree
+  have hnV := nV_of_mem_pdfGraphs_zero hΓ
+  obtain ⟨hP, -⟩ := (Set.Finite.mem_toFinset _).mp hΓ
+  obtain ⟨v, w, hvw, hv, hw, hvs, hws, -⟩ := hP.ops
+  obtain ⟨t, htset⟩ := Finset.card_eq_one.mp hP.one_target
+  have htuniq (u : Fin Γ.g.nV) : Γ.g.kind u = .target ↔ u = t := by
+    calc
+      Γ.g.kind u = .target ↔ u ∈ Γ.verticesOfKind .target := by simp [CutGraph.verticesOfKind]
+      _ ↔ u = t := by simp [htset]
+  have ht := (htuniq t).2 rfl
+  have htv : t ≠ v := by rintro rfl; simp_all
+  have htw : t ≠ w := by rintro rfl; simp_all
+  let V : Fin 3 → Fin Γ.g.nV := ![t, v, w]
+  have hVi : Function.Injective V := by
+    apply List.nodup_ofFn.mp
+    change [t, v, w].Nodup
+    simp [htv, htw, hvw]
+  have hV : Function.Bijective V :=
+    (Fintype.bijective_iff_injective_and_card V).2 ⟨hVi, by simp [hnV]⟩
+  have cover (u : Fin Γ.g.nV) : u = t ∨ u = v ∨ u = w := by
+    obtain ⟨i, rfl⟩ := hV.surjective u
+    fin_cases i <;> simp [V]
+  obtain ⟨p, e, hve, hp, he⟩ := pdfOp_halfEdges hP hv
+  obtain ⟨q, f, hwf, hq, hf⟩ := pdfOp_halfEdges hP hw
+  have mem_v (h : Fin Γ.g.nH) : Γ.g.vtx h = v ↔ h = p ∨ h = e := by
+    rw [← show h ∈ Γ.g.halfEdgesAt v ↔ Γ.g.vtx h = v from by simp [FGraph.halfEdgesAt], hve]
+    simp
+  have mem_w (h : Fin Γ.g.nH) : Γ.g.vtx h = w ↔ h = q ∨ h = f := by
+    rw [← show h ∈ Γ.g.halfEdgesAt w ↔ Γ.g.vtx h = w from by simp [FGraph.halfEdgesAt], hwf]
+    simp
+  have vp := (mem_v p).2 (Or.inl rfl)
+  have ve := (mem_v e).2 (Or.inr rfl)
+  have wq := (mem_w q).2 (Or.inl rfl)
+  have wf := (mem_w f).2 (Or.inr rfl)
+  have pp := hP.op_orient p (by rw [vp, hv]) hp
+  have qq := hP.op_orient q (by rw [wq, hw]) hq
+  simp only [vp, hvs, ite_true] at pp
+  simp only [wq, hws, Bool.false_eq_true, ite_false] at qq
+  have pair_eik (h : Fin Γ.g.nH) : Γ.g.field (Γ.g.pair h) = .eikonal ↔
+      Γ.g.field h = .eikonal := by
+    rw [hP.wf.dual]
+    cases Γ.g.field h <;> simp [FieldKind.dual]
+  have partners {h a a' c c' : Fin Γ.g.nH} {u u' : Fin Γ.g.nV}
+      (hu : Γ.g.vtx (Γ.g.pair h) = u ↔ Γ.g.pair h = a ∨ Γ.g.pair h = a')
+      (hu' : Γ.g.vtx (Γ.g.pair h) = u' ↔ Γ.g.pair h = c ∨ Γ.g.pair h = c')
+      (hc : Γ.g.pair h ≠ a) (hc' : Γ.g.pair h ≠ a') (hd : Γ.g.pair h ≠ c')
+      (hcov : Γ.g.vtx (Γ.g.pair h) = t ∨ Γ.g.vtx (Γ.g.pair h) = u ∨
+        Γ.g.vtx (Γ.g.pair h) = u') :
+      Γ.g.vtx (Γ.g.pair h) = t ∨ Γ.g.pair h = c := by
+    rcases hcov with ht' | hu0 | hu0
+    · exact Or.inl ht'
+    · exact ((hu.mp hu0).elim hc hc').elim
+    · exact Or.inr ((hu'.mp hu0).resolve_right hd)
+  have flip (u : Fin Γ.g.nV) : u = t ∨ u = w ∨ u = v := by
+    exact (cover u).imp_right or_comm.mp
+  have eCase : Γ.g.vtx (Γ.g.pair e) = t ∨ Γ.g.pair e = f :=
+    partners (mem_v _) (or_comm.trans (mem_w _).symm).symm
+      (fun h => hp (h ▸ (pair_eik e).2 he)) (hP.wf.no_external e)
+      (fun h => hq (h ▸ (pair_eik e).2 he)) (cover _)
+  have fCase : Γ.g.vtx (Γ.g.pair f) = t ∨ Γ.g.pair f = e :=
+    partners (mem_w _) (or_comm.trans (mem_v _).symm).symm
+      (fun h => hq (h ▸ (pair_eik f).2 hf)) (hP.wf.no_external f)
+      (fun h => hp (h ▸ (pair_eik f).2 hf)) (flip _)
+  have hpCase : Γ.g.vtx (Γ.g.pair p) = t ∨ Γ.g.pair p = q :=
+    partners (mem_v _) (mem_w _) (hP.wf.no_external p)
+      (fun h => hp ((pair_eik p).1 (h.symm ▸ he)))
+      (fun h => hp ((pair_eik p).1 (h.symm ▸ hf))) (cover _)
+  have hqCase : Γ.g.vtx (Γ.g.pair q) = t ∨ Γ.g.pair q = p :=
+    partners (mem_w _) (mem_v _) (hP.wf.no_external q)
+      (fun h => hq ((pair_eik q).1 (h.symm ▸ hf)))
+      (fun h => hq ((pair_eik q).1 (h.symm ▸ he))) (flip _)
+  have pair_inj : Function.Injective Γ.g.pair :=
+    Function.Involutive.injective Γ.g.pair_invol
+  by_cases hef : Γ.g.pair e = f
+  · -- With the Wilson line joined, joining the parton legs would disconnect the target.
+    exfalso
+    apply htree
+    have hfe : Γ.g.pair f = e := by rw [← hef, Γ.g.pair_invol]
+    have hpq : Γ.g.pair p ≠ q := by
+      intro hpq
+      have hqp : Γ.g.pair q = p := by rw [← hpq, Γ.g.pair_invol]
+      have closed (h : Fin Γ.g.nH) (hh : Γ.g.vtx h ≠ t) :
+          Γ.g.vtx (Γ.g.pair h) ≠ t := by
+        rcases (cover _).resolve_left hh with hu | hu
+        · rcases (mem_v h).1 hu with rfl | rfl
+          · simpa [hpq, wq] using htw.symm
+          · simpa [hef, wf] using htw.symm
+        · rcases (mem_w h).1 hu with rfl | rfl
+          · simpa [hqp, vp] using htv.symm
+          · simpa [hfe, ve] using htv.symm
+      have never {u} (path : Relation.ReflTransGen
+          (fun a b => ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b) v u) : u ≠ t := by
+        induction path with
+        | refl => exact htv.symm
+        | tail _ step ih =>
+          obtain ⟨h, rfl, rfl⟩ := step
+          exact closed h ih
+      exact never (hP.wf.connected v t) rfl
+    have pt := hpCase.resolve_right hpq
+    have qt := hqCase.resolve_right (fun h => hpq (by rw [← h, Γ.g.pair_invol]))
+    have targetLeg (h : Fin Γ.g.nH) (hh : Γ.g.vtx h = t) :
+        h = Γ.g.pair p ∨ h = Γ.g.pair q := by
+      have hn := hP.wf.no_target_selfloop h ((congrArg Γ.g.kind hh).trans ht)
+      rcases (cover (Γ.g.vtx (Γ.g.pair h))).resolve_left
+          (fun h' => hn ((congrArg Γ.g.kind h').trans ht)) with hv' | hw'
+      · rcases (mem_v _).1 hv' with hp' | he'
+        · exact Or.inl (by rw [← hp', Γ.g.pair_invol])
+        · exact False.elim (htw (hh.symm.trans (by rw [← Γ.g.pair_invol h, he', hef, wf])))
+      · rcases (mem_w _).1 hw' with hq' | hf'
+        · exact Or.inr (by rw [← hq', Γ.g.pair_invol])
+        · exact False.elim (htv (hh.symm.trans (by rw [← Γ.g.pair_invol h, hf', hfe, ve])))
+    -- List the actual half-edges in the order of the canonical tree.
+    let H : Fin 6 → Fin Γ.g.nH := ![Γ.g.pair p, Γ.g.pair q, p, e, q, f]
+    have p_ne_q : p ≠ q := fun h => hvw (vp.symm.trans (h ▸ wq))
+    have pair_ne : Γ.g.pair p ≠ Γ.g.pair q := fun h =>
+      p_ne_q (pair_inj h)
+    have hHi : Function.Injective H := by
+      apply List.nodup_ofFn.mp
+      change [Γ.g.pair p, Γ.g.pair q, p, e, q, f].Nodup
+      simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
+        List.nodup_nil, not_false_eq_true, and_true]
+      have hp_ne_e : p ≠ e := fun h => hp (h ▸ he)
+      have hq_ne_f : q ≠ f := fun h => hq (h ▸ hf)
+      grind only
+    have hHs : Function.Surjective H := by
+      intro h
+      rcases cover (Γ.g.vtx h) with ht' | hv' | hw'
+      · rcases targetLeg h ht' with rfl | rfl
+        · exact ⟨0, rfl⟩
+        · exact ⟨1, rfl⟩
+      · rcases (mem_v _).1 hv' with rfl | rfl
+        · exact ⟨2, rfl⟩
+        · exact ⟨3, rfl⟩
+      · rcases (mem_w _).1 hw' with rfl | rfl
+        · exact ⟨4, rfl⟩
+        · exact ⟨5, rfl⟩
+    have pfield : Γ.g.field (Γ.g.pair p) = b.toField := by
+      rw [hP.wf.dual, pp]
+      cases b <;> rfl
+    have qfield : Γ.g.field (Γ.g.pair q) = b.toField.dual := by rw [hP.wf.dual, qq]
+    refine mem_pdfTreeLabellings_of_bijective V H hV ⟨hHi, hHs⟩ ?_ ?_ ?_ ?_ ?_
+    · intro i
+      fin_cases i <;> first | exact pt | exact qt | exact vp | exact ve | exact wq | exact wf
+    · intro i
+      fin_cases i <;> first | exact ht | exact hv | exact hw
+    · intro i
+      fin_cases i <;> first | exact Γ.g.pair_invol _ | exact hef | exact hfe | rfl
+    · intro i
+      fin_cases i <;> first | exact pfield | exact qfield | exact pp | exact he | exact qq | exact hf
+    · intro i
+      fin_cases i <;> first | exact hP.target_side t ht | exact hvs | exact hws
+  · -- Both eikonal legs now meet the target, excluding a PDF chain and a hard direction.
+    have et := eCase.resolve_right hef
+    have ft := fCase.resolve_right (fun h => hef (by rw [← h, Γ.g.pair_invol]))
+    have ef : e ≠ f := fun h => hvw (ve.symm.trans (h ▸ wf))
+    refine pdfGraphValue_eq_zero_of_pdfChain_none th D ct T b Γ ξ μ ε ?_ ?_
+    · intro R
+      exact pdfChain_none_of_target_eikonal _ ht (fun u => (htuniq u).1) et ft
+        (fun h => ef (pair_inj h)) ((pair_eik e).2 he) ((pair_eik f).2 hf)
+    · intro R j c
+      have hd := hardDirs_eq_nil_of_operator_attachments R ht cover hve hwf
+        (fun h => hp (h ▸ he)) (fun h => hq (h ▸ hf)) et ft
+      simp only [hardShape, hd]
+      split <;> simp
 
 /-- **[GE.E33af] The order-0 PDF is `3!·6!` times the value of the tree graph** (for a quark or an
 antiquark), from [GE.E33r], [GE.E33aa]–[GE.E33ac]. -/

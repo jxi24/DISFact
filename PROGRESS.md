@@ -1884,7 +1884,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33aa | `DISFact.GE.card_pdfTreeLabellings` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The tree graph has `3!·6!` distinct labellings |
 | GE.E33ac.h1 | `DISFact.GE.nV_of_mem_pdfGraphs_zero` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | An order-0 PDF graph has three vertices |
 | GE.E33ab | `DISFact.GE.pdfTreeLabellings_value` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | sorry | The labellings of the tree graph are order-0 PDF graphs with the tree graph's value |
-| GE.E33ac | `DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | sorry | The other order-0 PDF graphs have value `0` |
+| GE.E33ac.h2 | `DISFact.GE.pdfGraphValue_eq_zero_of_pdfChain_none` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
+| GE.E33ac.h3 | `DISFact.GE.pdfOp_halfEdges` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
+| GE.E33ac.h4 | `DISFact.GE.hardDirs_eq_nil_of_operator_attachments` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
+| GE.E33ac.h5 | `DISFact.GE.pdfChain_none_of_target_eikonal` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
+| GE.E33ac.h6 | `DISFact.GE.mem_pdfTreeLabellings_of_bijective` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
+| GE.E33ac | `DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The other order-0 PDF graphs have value `0` |
 | GE.E33af | `DISFact.GE.treePdfD_eq_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The order-0 PDF is `3!·6!` times the value of the tree graph |
 | GE.E33ad | `DISFact.GE.treePdfD_quark_eq_collins` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The order-0 quark PDF is Collins's definition (6.31) at lowest order |
 | GE.E33ae | `DISFact.GE.treePdfD_antiquark_eq_collins` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order |
