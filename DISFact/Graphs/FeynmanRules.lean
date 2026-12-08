@@ -59,10 +59,64 @@ def FieldKind.colorIdx {nf : ℕ} : FieldKind nf → Type
   | .gluon | .ghost | .antighost => Fin 8
   | .eikonal => Unit
 
+/-- **[G.29a]** An amplitude or weight on ordered target legs. -/
+abbrev TargetLegAmplitude (nf : ℕ) :=
+  (legs : List (FieldKind nf × Bool)) → (Fin legs.length → LC) →
+    ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
+    ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ
+
+/-- **[G.29b]** A transposition of two distinct target slots of the same species and side. -/
+structure TargetLegSwap {nf : ℕ} (legs : List (FieldKind nf × Bool)) where
+  /-- First slot. -/
+  i : Fin legs.length
+  /-- Second slot. -/
+  j : Fin legs.length
+  /-- A transposition exchanges distinct slots. -/
+  distinct : i ≠ j
+  /-- Both slots have the same species and side. -/
+  identical : legs.get i = legs.get j
+
+namespace TargetLegSwap
+
+variable {nf : ℕ} {legs : List (FieldKind nf × Bool)} (s : TargetLegSwap legs)
+
+/-- **[G.29c]** The permutation of slot positions. -/
+def perm : Equiv.Perm (Fin legs.length) := Equiv.swap s.i s.j
+
+/-- **[G.29d]** A swap of identical legs preserves species and side at each position. -/
+theorem get_perm (k : Fin legs.length) : legs.get (s.perm k) = legs.get k := by
+  rw [perm, Equiv.swap_apply_def]
+  split_ifs with hi hj
+  · rw [hi, s.identical]
+  · rw [hj, s.identical]
+  · rfl
+
+/-- **[G.29e]** Carry dependent indices along with their leg. -/
+def transport {α : FieldKind nf → Type} (xs : (k : Fin legs.length) → α (legs.get k).1)
+    (k : Fin legs.length) : α (legs.get k).1 :=
+  cast (congrArg (fun leg => α leg.1) (s.get_perm k)) (xs (s.perm k))
+
+end TargetLegSwap
+
+/-- **[G.29f]** The amplitude sign of exchanging two identical legs. -/
+def FieldKind.exchangeSign {nf : ℕ} : FieldKind nf → ℂ
+  | .quark _ | .antiquark _ => -1
+  | _ => 1
+
+/-- **[G.29g]** Exchange law on identical same-side legs. Such transpositions generate every
+permutation preserving species and side. Use sign one for weights. -/
+def TargetLegAmplitude.ExchangeLaw {nf : ℕ} (amp : TargetLegAmplitude nf)
+    (sign : FieldKind nf → ℂ) : Prop :=
+  ∀ legs (s : TargetLegSwap legs) ks spins colors,
+    amp legs (ks ∘ s.perm) (s.transport spins) (s.transport colors) =
+      sign (legs.get s.i).1 * amp legs ks spins colors
+
 /-- **[G.29] Target subgraph.** A target of momentum `P = (P⁺, m²/(2P⁺), 0_T)` and mass scale
 `m`, with an amplitude for every list of parton legs. Each leg is a species and a side of the cut
 (`true` = left). Leg momenta flow out of `T` on the left and into `T` on the right; the amplitude
-maps leg momenta, spin and color labels to `ℂ`.
+maps leg momenta, spin and color labels to `ℂ`. Exchanging identical same-side legs carries
+these labels along and contributes a minus sign for identical fermions (B45, project lead
+2026-12-07).
 
 Orientation and normalization (decision of the project lead, 2026-12-03, Q-G4 and Agent H's Born
 check Q-G5): `amp` is the full, **unamputated** blob, so target-leg lines carry no extra propagator.
@@ -89,13 +143,22 @@ structure TargetSubgraph (nf : ℕ) where
   m : ℝ
   m_pos : 0 < m
   /-- the amplitude -/
-  amp : (legs : List (FieldKind nf × Bool)) → (Fin legs.length → LC) →
-    ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
-    ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ
+  amp : TargetLegAmplitude nf
+  /-- **[G.29]** The signed exchange law for the target amplitude. -/
+  amp_exchange : amp.ExchangeLaw FieldKind.exchangeSign
 
 namespace TargetSubgraph
 
 variable {nf : ℕ} (T : TargetSubgraph nf)
+
+/-- **[G.29h]** Multiplying the amplitude by an invariant weight preserves its exchange law. -/
+theorem weighted_amp_exchange (w : TargetLegAmplitude nf) (hw : w.ExchangeLaw (fun _ => 1)) :
+    TargetLegAmplitude.ExchangeLaw
+      (fun legs ks spins colors => w legs ks spins colors * T.amp legs ks spins colors)
+      FieldKind.exchangeSign := by
+  intro legs s ks spins colors
+  simp only [hw legs s ks spins colors, T.amp_exchange legs s ks spins colors, one_mul]
+  exact mul_left_comm _ _ _
 
 /-- **[G.30]** The target momentum `P = (P⁺, m²/(2P⁺), 0_T)`. -/
 noncomputable def P : LC := ⟨T.Pplus, T.m ^ 2 / (2 * T.Pplus), 0⟩

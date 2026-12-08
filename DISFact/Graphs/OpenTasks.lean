@@ -1,7 +1,7 @@
-import DISFact.Graphs.GraphExpr
+import DISFact.Graphs.RelabelValue
 
 /-!
-# Contributor tasks: graphs that vanish by colour (statements only)
+# Contributor tasks: vanishing graph values
 
 Project lead review, 2026-12-07 (PR #11): among DIS graphs with `k ≤ 2`, three families vanish by
 colour: a closed quark loop attached by a single gluon (`tr Tᵃ = 0`), the same with a ghost loop
@@ -103,6 +103,23 @@ theorem evalD_disExpr_eq_zero_of_ghostTadpole (th : QCDTheory) (D : DimReg)
       Γ.g.pair h ≠ h ∧ Γ.g.vtx (Γ.g.pair h) = v) :
     evalD D (disExpr th ct T Γ i x Q μ) = 0 := by
   sorry
+
+/-- **[GE.E33ab.v′]** A PDF cut graph whose cut Wilson line is a bridge has value `0`
+for `ξ > 0` (B39 "both", issue #96). -/
+theorem pdfGraphValue_bridge_eq_zero (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (a : Parton th.nf) {Γ : CutGraph th.nf} {ξ μ : ℝ} (hξ : 0 < ξ)
+    (ε : ℂ) (h : Fin Γ.g.nH) (hw : Γ.IsCutEikonal h) (S : Finset (Fin Γ.g.nV))
+    (hbridge : ∀ e, (Γ.g.vtx e ∈ S ∧ Γ.g.vtx (Γ.g.pair e) ∉ S) ↔ e = h)
+    (hno : ∀ v, (Γ.g.kind v).photonFlavor = none) :
+    pdfGraphValue th D ct T a Γ ξ μ ε = 0 := by
+  unfold pdfGraphValue pdfExpr
+  cases hr : routing Γ with
+  | none => simp
+  | some R =>
+    obtain ⟨hl, hq⟩ := routing_coeff_eq_zero_of_bridge R S h hbridge hno
+    have hguard : ∃ e, Γ.IsCutEikonal e ∧ R.loopCoeff e = 0 ∧ R.qCoeff e = 0 ∧
+        ξ * T.Pplus ≠ 0 := ⟨h, hw, hl, hq, (mul_pos hξ T.Pplus_pos).ne'⟩
+    simp only [ite_eq_left hguard, map_zero, Pi.zero_apply]
 
 end GE
 

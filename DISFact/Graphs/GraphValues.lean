@@ -95,7 +95,7 @@ theorem GE.treePdfD_eq_sum_pdfGraphValue {nf : ℕ} (D : DimReg) (k : GE.Kin nf)
   refine Finset.sum_congr rfl fun Γ _ => ?_
   unfold GE.pdfExpr
   split
-  · simp [GE.evalD, GE.termEvalD_of_pdfCt_none, GE.Term.base]
+  · split <;> simp [GE.evalD, GE.termEvalD_of_pdfCt_none, GE.Term.base]
   · simp
 
 end DISFact
