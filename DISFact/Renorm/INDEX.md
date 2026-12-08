@@ -16,8 +16,8 @@ H2.d5 | DISFact.MSbarScheme.couplingPow_of_lt | Hypotheses.lean:89 | Re-expansio
 H2.d4 | DISFact.MSbarScheme.pdfRenEps | Hypotheses.lean:98 | Renormalized PDF at `ε ≠ 0` at factorization scale `μf`, as the coefficient o...
 H2.d5 | DISFact.MSbarScheme.pdfRenEps_of_lt_two | Hypotheses.lean:104 | At `k < 2`, the renormalized PDF uses just the constant coupling coefficient
 H2.d5 | DISFact.MSbarScheme.pdfRenEps_two | Hypotheses.lean:111 | At `k = 2`, only the two known diagonal coupling coefficients enter the PDF
-H2 | DISFact.MSbarScheme.Valid | Hypotheses.lean:130 | MS-bar renormalization is valid
-H1.fin | DISFact.MSbarScheme.FiniteFor | Hypotheses.lean:174 | Finiteness after renormalization, for one target, through order `K` (the fini...
+H2 | DISFact.MSbarScheme.Valid | Hypotheses.lean:131 | MS-bar renormalization is valid
+H1.fin | DISFact.MSbarScheme.FiniteFor | Hypotheses.lean:181 | Finiteness after renormalization, for one target, through order `K` (the fini...
 R.16 | DISFact.msbarFactor_eq_zero_iff | Laurent.lean:20 | Zeros of the MS-bar factor
 R.17 | DISFact.msbarFactor_ne_zero_near | Laurent.lean:33 | `S_ε ≠ 0` near `ε = 0` (on the disc `|ε| < 1`)
 R.18 | DISFact.Gamma_laurent_zero | Laurent.lean:44 | Laurent expansion of `Γ` at `0` (Peskin & Schroeder App
@@ -50,5 +50,5 @@ H2.v11 | DISFact.isPurePoleNear_msbarFactor_mul_inv_div | Vacuity.lean:79 | The 
 H2.v12 | DISFact.isPurePoleNear_const_mul_msbar_div | Vacuity.lean:92 | `a · S_ε / ε`, divided by `S_ε`, is a pure pole near `0`
 H2.v13 | DISFact.isPurePoleNear_zero_div | Vacuity.lean:98 | `0 / S_ε ^ j` is a pure pole near `0`
 H2.d6 | DISFact.MSbarScheme.oneLoop | Vacuity.lean:112 | One-loop MS-bar scheme from its pole coefficients
-H2.v14 | DISFact.MSbarScheme.oneLoop_valid | Vacuity.lean:124 | H2 is not vacuous
-H2.v15 | DISFact.MSbarScheme.exists_valid_ct_ne_zero | Vacuity.lean:148 | There is a valid MS-bar scheme with a nonzero one-loop counterterm
+H2.v14 | DISFact.MSbarScheme.oneLoop_valid | Vacuity.lean:126 | H2 is not vacuous
+H2.v15 | DISFact.MSbarScheme.exists_valid_ct_ne_zero | Vacuity.lean:153 | There is a valid MS-bar scheme with a nonzero one-loop counterterm

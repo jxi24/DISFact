@@ -61,7 +61,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.d1.3 | `DISFact.sum_regionTermValue_add_remainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One-loop subtraction identity, per graph |
 | R.15a.1 | `DISFact.tendsto_sum_remainderValueDExt_of_dimReg` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) Dim-reg continuity of the remainder of one forward graph |
 | R.15a.2 | `DISFact.tendsto_sum_remainderValueDExt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) summed over graphs |
-| R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in the sum over graphs |
+| R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | from the TODO helpers R.15a.3.p2, R.15a.3.p3 (B53) |
+| R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) counterterm graphs cancel pairwise, δ₁ = δ₂ (B53 route (i)) |
+| R.15a.3.p3 | `DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) subtractions of graphs without counterterms cancel in the limit (B53 items 1, 3, route (ii)) |
+| R.15a.3.p1 | `DISFact.slash_smul_slash_mul_slash` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | k̸ (c k̸) k̸ = c k² k̸ |
+| R.15a.3.h11–h13 | `DISFact.tendsto_sub_pole_of_dominated`, `pinMeasure_sFinite`, `uvSubValueD_sub_pole_tendsto` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | DCT reduction of uvSubValueD to its pole |
 | R.15a | `DISFact.tendsto_sum_regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 condition 2: the dim-reg remainders tend to the 4-d remainders |
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
@@ -2349,6 +2353,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H2.v13 | `DISFact.isPurePoleNear_zero_div` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | H2.d6 | `DISFact.MSbarScheme.oneLoop` | `DISFact/Renorm/Vacuity.lean` | def | def | One-loop MS-bar scheme from its pole coefficients |
 | H2.v14 | `DISFact.MSbarScheme.oneLoop_valid` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | H2 is not vacuous |
+| H2.w | `DISFact.MSbarScheme.Valid.ct_ward` | `DISFact/Renorm/Hypotheses.lean` | field | def | Ward clause δ₁ = δ₂ per flavor (B53 option (B), 2026-12-08) |
+| W.1c | `DISFact.ct_ctCurrent_eq_ctQuark_of_valid` | `DISFact/Ward/CurrentWard.lean` | theorem | proved | W.1 for every flavor from Valid |
 | H2.v15 | `DISFact.MSbarScheme.exists_valid_ct_ne_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | P2.d1 | `DISFact.Subtraction.subtractionTerm` | `DISFact/Subtraction/Identity.lean` | def | def | Subtraction terms |
 | P2.d2 | `DISFact.Subtraction.beforeRegion` | `DISFact/Subtraction/Identity.lean` | def | def |  |

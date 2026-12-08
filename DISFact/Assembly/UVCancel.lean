@@ -449,4 +449,12 @@ theorem uvSubValueD_sub_pole_tendsto {Γ : CutGraph th.nf} (t : GE.Term Γ) (u :
     (fun ε b lp => uvLogCoeff (GE.uvBarInput t u (GE.withHard u b lp 0) ε)) _ _ hP g
     (uvSubValueD_radialDimReg_eventually t u hμ) hint hmeas hCmeas hdiff hg hbd
 
+/-- **[R.15a.3.p1] The quark-field counterterm insertion on a line** (B53 route (i)): in any Dirac
+algebra, `k̸ (c k̸) k̸ = c k² k̸`, so the `ctQuark` vertex [N.CT1] between two propagators `k̸/k²`
+reduces the chain to `c k̸/k²` (in `d` dimensions). -/
+theorem slash_smul_slash_mul_slash {d : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*}
+    [Ring A] [Algebra ℂ A] (D : DiracTraceRules d V A) (c : ℂ) (k : V) :
+    D.γ k * (c • D.γ k) * D.γ k = (c * D.g k k) • D.γ k := by
+  rw [mul_smul_comm, smul_mul_assoc, D.slash_mul_self, ← Algebra.smul_def, smul_smul]
+
 end DISFact
