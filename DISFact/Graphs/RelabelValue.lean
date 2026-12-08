@@ -304,6 +304,29 @@ theorem routing_pdf_cutWilson {Γ : CutGraph nf} {b : Parton nf} (hp : Γ.IsPDF 
       then Γ.g.pair (R.coord j) else R.coord j) = h
     simp [hj, hright, Γ.g.pair_invol, Canon.cutWilson_pair Γ hp.wf, hw]
 
+/-- **[GE.E31d]** In a PDF graph every cut Wilson line has a nonzero loop coefficient in the
+chosen routing. The left half-edge is a coordinate and the right has the opposite coefficient. -/
+theorem pdfExpr_guard_false {Γ : CutGraph nf} {b : Parton nf} (hp : Γ.IsPDF b)
+    {R : MomentumRouting Γ} (hR : routing Γ = some R) (pplus : ℝ) :
+    ¬ ∃ h, Γ.IsCutEikonal h ∧ R.loopCoeff h = 0 ∧ R.qCoeff h = 0 ∧ pplus ≠ 0 := by
+  rintro ⟨h, hw, hz, -, -⟩
+  have hne (e : Fin Γ.g.nH) (he : Canon.cutWilson Γ e = true)
+      (hl : Γ.side (Γ.g.vtx e) = true) : R.loopCoeff e ≠ 0 := by
+    obtain ⟨R', hR', ⟨j, rfl⟩, -⟩ := routing_pdf_cutWilson hp e he hl
+    have hroute : R' = R := Option.some.inj (hR'.symm.trans hR)
+    subst R'
+    intro hzero
+    rw [R.coord_loop] at hzero
+    simpa [Pi.single_apply] using congrFun hzero j
+  have hcut := (Canon.cutWilson_iff Γ h).mpr hw
+  cases hs : Γ.side (Γ.g.vtx h) with
+  | true => exact hne h hcut hs hz
+  | false =>
+    have hpSide : Γ.side (Γ.g.vtx (Γ.g.pair h)) = true := by
+      simpa [hs] using hw.1.2.2
+    apply hne (Γ.g.pair h) (by rw [Canon.cutWilson_pair Γ hp.wf, hcut]) hpSide
+    rw [R.pair_loop, hz, neg_zero]
+
 /-- **[GE.E33ab.h9]** A momentum routing of a relabelled graph [GE.E33y], pulled back to the
 original graph: half-edge `h` gets the coefficients of `σH h`, coordinate `j` is `σH⁻¹` of the
 relabelled coordinate. -/
@@ -402,13 +425,13 @@ private theorem bridge_flow_zero {Γ : CutGraph nf} (S : Finset (Fin Γ.g.nV)) (
   simpa only [hsplit, Finset.sum_add_distrib, hinside, zero_add,
     Finset.sum_ite_eq', Finset.mem_univ, ite_true] using hsum
 
-/-- **[GE.E33ab.v2]** In the absence of a current, every routing gives a bridge zero plus momentum,
-for every loop-momentum assignment. -/
-theorem lineMomentum_plus_eq_zero_of_bridge {Γ : CutGraph nf} (R : MomentumRouting Γ)
+/-- **[GE.E33ab.v3]** In the absence of a current, all routed momentum coefficients on a bridge
+vanish. -/
+theorem routing_coeff_eq_zero_of_bridge {Γ : CutGraph nf} (R : MomentumRouting Γ)
     (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH)
     (hbridge : ∀ e, (Γ.g.vtx e ∈ S ∧ Γ.g.vtx (Γ.g.pair e) ∉ S) ↔ e = h)
-    (hno : ∀ v, (Γ.g.kind v).photonFlavor = none) (q : LC) (L : FullLoop Γ) :
-    (lineMomentum R q h L).plus = 0 := by
+    (hno : ∀ v, (Γ.g.kind v).photonFlavor = none) :
+    R.loopCoeff h = 0 ∧ R.qCoeff h = 0 := by
   have hl (j : Fin Γ.g.loops) : R.loopCoeff h j = 0 :=
     bridge_flow_zero S h hbridge (fun e => R.loopCoeff e j)
       (fun e => congrFun (R.pair_loop e) j)
@@ -420,6 +443,16 @@ theorem lineMomentum_plus_eq_zero_of_bridge {Γ : CutGraph nf} (R : MomentumRout
         unfold qSource at hv
         rw [hno v] at hv
         exact hv)
+  exact ⟨funext hl, hq⟩
+
+/-- **[GE.E33ab.v2]** In the absence of a current, every routing gives a bridge zero plus momentum,
+for every loop-momentum assignment. -/
+theorem lineMomentum_plus_eq_zero_of_bridge {Γ : CutGraph nf} (R : MomentumRouting Γ)
+    (S : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH)
+    (hbridge : ∀ e, (Γ.g.vtx e ∈ S ∧ Γ.g.vtx (Γ.g.pair e) ∉ S) ↔ e = h)
+    (hno : ∀ v, (Γ.g.kind v).photonFlavor = none) (q : LC) (L : FullLoop Γ) :
+    (lineMomentum R q h L).plus = 0 := by
+  obtain ⟨hl, hq⟩ := routing_coeff_eq_zero_of_bridge R S h hbridge hno
   simp [lineMomentum, lcAdd, lcZsmul, zlin, hl, hq]
 
 /-- **[GE.E33ab.v] A cut Wilson-line bridge vanishes under the PDF plus constraint** (decision B39
