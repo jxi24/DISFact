@@ -328,4 +328,125 @@ theorem uvSubValueD_radialDimReg_eventually {Γ : CutGraph th.nf} (t : GE.Term �
   simp only [uvSubValueD, hpt', MeasureTheory.integral_const_mul]
   ring
 
+open MeasureTheory in
+/-- **[R.15a.3.h11]** Dominated convergence for a pole times an integral with compensator: if
+`V ε = P(ε)/ε · ∫∫ (a_ε − ε ∂_ε a|₀)` with `P` continuous at `0`, `a₀` integrable and the
+difference quotients `(a_ε − a₀)/ε − ∂_ε a|₀` dominated by an integrable `g`, then
+`V ε − P(ε)/ε · ∫ a₀ → 0`. Abstract form of the `ε → 0` limit in the outer integrals of
+[R.15a.d1a] (B21 (c2.i)). -/
+theorem tendsto_sub_pole_of_dominated {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
+    (μ : Measure α) (ν : Measure β) [SFinite ν] [SFinite μ]
+    (a : ℂ → α → β → ℂ) (P V : ℂ → ℂ) (hP : ContinuousAt P 0) (g : α × β → ℝ)
+    (hV : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), V ε = P ε / ε *
+      ∫ x, ∫ y, (a ε x y - ε * deriv (fun e => a e x y) 0) ∂ν ∂μ)
+    (hint : Integrable (fun z : α × β => a 0 z.1 z.2) (μ.prod ν))
+    (hmeas : ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      AEStronglyMeasurable (fun z : α × β => a ε z.1 z.2) (μ.prod ν))
+    (hCmeas : AEStronglyMeasurable (fun z : α × β => deriv (fun e => a e z.1 z.2) 0)
+      (μ.prod ν))
+    (hdiff : ∀ᵐ z ∂μ.prod ν, DifferentiableAt ℂ (fun e => a e z.1 z.2) 0)
+    (hg : Integrable g (μ.prod ν))
+    (hbd : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᵐ z ∂μ.prod ν,
+      ‖(a ε z.1 z.2 - a 0 z.1 z.2) / ε - deriv (fun e => a e z.1 z.2) 0‖ ≤ g z) :
+    Tendsto (fun ε => V ε - P ε / ε * ∫ z, a 0 z.1 z.2 ∂μ.prod ν) (𝓝[≠] 0) (𝓝 0) := by
+  set m := μ.prod ν
+  let Dq : ℂ → α × β → ℂ := fun ε z =>
+    (a ε z.1 z.2 - a 0 z.1 z.2) / ε - deriv (fun e => a e z.1 z.2) 0
+  have hDmeas : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), AEStronglyMeasurable (Dq ε) m := by
+    filter_upwards [hmeas] with ε h
+    refine (((h.sub hint.aestronglyMeasurable).mul_const ε⁻¹).sub hCmeas).congr ?_
+    filter_upwards with z
+    simp [Dq, div_eq_mul_inv]
+  have hDint : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), Integrable (Dq ε) m := by
+    filter_upwards [hDmeas, hbd] with ε h1 h2
+    exact Integrable.mono' hg h1 h2
+  have hlim : Tendsto (fun ε => ∫ z, Dq ε z ∂m) (𝓝[≠] 0) (𝓝 0) := by
+    have := tendsto_integral_filter_of_dominated_convergence (f := fun _ => (0 : ℂ)) g hDmeas hbd
+      hg ?_
+    · simpa using this
+    filter_upwards [hdiff] with z hz
+    have h := hz.hasDerivAt.tendsto_slope_zero
+    have h' : Tendsto (fun e : ℂ => (a e z.1 z.2 - a 0 z.1 z.2) / e) (𝓝[≠] 0)
+        (𝓝 (deriv (fun e => a e z.1 z.2) 0)) := by
+      refine h.congr fun e => ?_
+      simp [div_eq_inv_mul]
+    simpa [Dq] using h'.sub_const (deriv (fun e => a e z.1 z.2) 0)
+  have heq : ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      V ε - P ε / ε * ∫ z, a 0 z.1 z.2 ∂m = P ε * ∫ z, Dq ε z ∂m := by
+    filter_upwards [hV, hDint, self_mem_nhdsWithin] with ε hVε hDε (hε : ε ≠ 0)
+    have hpt : (fun z : α × β => a ε z.1 z.2 - ε * deriv (fun e => a e z.1 z.2) 0) =
+        fun z => a 0 z.1 z.2 + ε * Dq ε z := by
+      funext z; simp only [Dq]; field_simp; ring
+    have hi : Integrable
+        (fun z : α × β => a ε z.1 z.2 - ε * deriv (fun e => a e z.1 z.2) 0) m := by
+      rw [hpt]; exact hint.add (hDε.const_mul ε)
+    rw [hVε, ← integral_prod _ hi, hpt, integral_add hint (hDε.const_mul ε), integral_const_mul]
+    field_simp
+    ring
+  have hPt : Tendsto P (𝓝[≠] 0) (𝓝 (P 0)) := hP.tendsto.mono_left nhdsWithin_le_nhds
+  have := hPt.mul hlim
+  rw [mul_zero] at this
+  exact this.congr' (heq.mono fun ε h => h.symm)
+
+/-- **[R.15a.3.h12]** The loop measure with pinned plus components [GE.E31a] is s-finite. -/
+instance pinMeasure_sFinite {ι : Type*} [Fintype ι] (pin : ι → Option ℝ) :
+    MeasureTheory.SFinite (GE.pinMeasure pin) := by
+  have : ∀ i, MeasureTheory.SigmaFinite (match pin i with
+      | some x => (MeasureTheory.Measure.dirac x).prod MeasureTheory.volume
+      | none => (MeasureTheory.volume : MeasureTheory.Measure LF.Momentum)) := fun i => by
+    cases pin i <;> infer_instance
+  unfold GE.pinMeasure
+  infer_instance
+
+/-- **[R.15a.3.h13]** The dim-reg value [R.15a.d1a] of one UV subtraction is the pole
+`P(ε)/ε · ∫ A₀` of [R.15a.3.h10] up to `o(1)` as `ε → 0`, where `A_ε` is the UV coefficient of
+[G.35s.d6] on the outer variables `(b, l⁺)` (product of the pinned measure [GE.E31a] and Lebesgue
+on `l⁺`), given dominated convergence of the difference quotients `(A_ε − A₀)/ε − C`
+([R.15a.3.h11]). When `A_ε` is affine in `ε` (B40 "Done") the quotient is `0` and `g = 0`. -/
+theorem uvSubValueD_sub_pole_tendsto {Γ : CutGraph th.nf} (t : GE.Term Γ) (u : Fin Γ.g.loops)
+    (hμ : 0 < t.kin.μ) (g : ({k // k ≠ u} → LF.Momentum) × ℝ → ℝ)
+    (hint : MeasureTheory.Integrable
+      (fun z => uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) 0))
+      ((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
+    (hmeas : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), MeasureTheory.AEStronglyMeasurable
+      (fun z => uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) ε))
+      ((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
+    (hCmeas : MeasureTheory.AEStronglyMeasurable
+      (fun z => uvCompensator (GE.uvBarInput t u (GE.withHard u z.1 z.2 0)))
+      ((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
+    (hdiff : ∀ᵐ z ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod
+      MeasureTheory.volume,
+      DifferentiableAt ℂ (fun e => uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) e)) 0)
+    (hg : MeasureTheory.Integrable g
+      ((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
+    (hbd : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᵐ z ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod
+      MeasureTheory.volume,
+      ‖(uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) ε) -
+          uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) 0)) / ε -
+        uvCompensator (GE.uvBarInput t u (GE.withHard u z.1 z.2 0))‖ ≤ g z) :
+    Tendsto (fun ε => uvSubValueD radialDimReg t u ε -
+        (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) * ((t.kin.μ : ℂ) ^ 2) ^ (-ε) *
+          (Real.pi : ℂ) * Gamma (1 + ε) / ε *
+          ∫ z, uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) 0)
+            ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume)
+      (𝓝[≠] 0) (𝓝 0) := by
+  have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have hm : ((t.kin.μ : ℂ) ^ 2) ≠ 0 := pow_ne_zero _ (by exact_mod_cast hμ.ne')
+  have h2 : (2 * Real.pi : ℂ) ≠ 0 := mul_ne_zero two_ne_zero hp
+  have hP : ContinuousAt (fun ε : ℂ => (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) *
+      ((t.kin.μ : ℂ) ^ 2) ^ (-ε) * (Real.pi : ℂ) * Gamma (1 + ε)) 0 := by
+    have hΓ : ContinuousAt (fun ε : ℂ => Gamma (1 + ε)) 0 := by
+      have := (Complex.differentiableAt_Gamma (1 + 0) (fun m => by
+        intro h; have := congrArg Complex.re h; simp at this
+        linarith [(m.cast_nonneg : (0:ℝ) ≤ m)])).continuousAt
+      exact this.comp (f := fun ε : ℂ => 1 + ε) (by fun_prop)
+    refine ContinuousAt.mul (ContinuousAt.mul ?_ continuousAt_const) hΓ
+    refine ContinuousAt.mul (ContinuousAt.mul ?_ ?_) ?_
+    · exact (Continuous.const_cpow (f := fun ε : ℂ => 2 * ε) (by fun_prop) (Or.inl h2)).continuousAt
+    · exact (Continuous.const_cpow (f := fun ε : ℂ => -ε) (by fun_prop) (Or.inl hp)).continuousAt
+    · exact (Continuous.const_cpow (f := fun ε : ℂ => -ε) (by fun_prop) (Or.inl hm)).continuousAt
+  exact tendsto_sub_pole_of_dominated _ _
+    (fun ε b lp => uvLogCoeff (GE.uvBarInput t u (GE.withHard u b lp 0) ε)) _ _ hP g
+    (uvSubValueD_radialDimReg_eventually t u hμ) hint hmeas hCmeas hdiff hg hbd
+
 end DISFact
