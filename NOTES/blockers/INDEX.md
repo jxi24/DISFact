@@ -53,3 +53,4 @@ B41 | decided-work-open | G.37/G.38 need massless external kinematics, pinned ta
 B45 | decided-work-open | #97: eikonal walks can select label-dependent colour and propagator slots; same-side target leg order remains unresolved | NOTES/blockers/B45.md
 B46 | decided-work-open | #97: PDF graphs can contain unrooted eikonal cycles; arbitrary H3 reweighting conflicts with target symmetry | NOTES/blockers/B46.md
 B53 | decided-work-open | R.15a.3 pole cancellation: needs a closed form for counterterm-graph values and δ₁ = δ₂ per flavor (W.1 needs a single-flavor target); domination reduction proved (h11–h13) | NOTES/blockers/B53.md
+B54 | open | R.15a.3.p2 counterterm graphs cancel only after η → 0 under the integral; false for an irregular target amplitude (needs hT : T.CollinearScaling) | NOTES/blockers/B54.md

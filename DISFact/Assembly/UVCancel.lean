@@ -457,4 +457,39 @@ theorem slash_smul_slash_mul_slash {d : ℂ} {V : Type*} [AddCommGroup V] [Modul
     D.γ k * (c • D.γ k) * D.γ k = (c * D.g k k) • D.γ k := by
   rw [mul_smul_comm, smul_mul_assoc, D.slash_mul_self, ← Algebra.smul_def, smul_smul]
 
+/-- **[R.15a.3.p2a]** A term with a pair projection is outside the chain scope [GE.E24]:
+`openChain` is `none` (B54). -/
+theorem openChain_of_pairProj_ne_nil {Γ : CutGraph nf} (t : GE.Term Γ) (h : t.pairProj ≠ []) :
+    GE.openChain t = none := by
+  have he : t.pairProj.isEmpty = false := by
+    cases hp : t.pairProj with
+    | nil => exact absurd hp h
+    | cons _ _ => rfl
+  unfold GE.openChain
+  split
+  · rfl
+  · split
+    · rfl
+    · simp [he]
+
+/-- **[R.15a.3.p2b]** A DIS term (no PDF kinematics) with a pair projection has `d`-dimensional
+pre-integrand `0` (B54: the approximated terms of the counterterm graphs). -/
+theorem preIntegrandD_of_pairProj_ne_nil {Γ : CutGraph nf} (t : GE.Term Γ)
+    (hpdf : t.kin.pdf = none) (h : t.pairProj ≠ []) (H : GE.HardSplit Γ) (η : ℝ) (d : ℂ) :
+    GE.preIntegrandD t H η d = 0 := by
+  simp [GE.preIntegrandD, hpdf, openChain_of_pairProj_ne_nil t h]
+
+/-- **[R.15a.3.p2c]** A term with tree hard shape whose pre-integrand vanishes has
+dim-reg value [GE.15d] `0` (B54). -/
+theorem termEvalDBare_of_preIntegrandD_eq_zero {Γ : CutGraph nf} (D : DimReg) (t : GE.Term Γ)
+    (htree : GE.hardShape t.route = .tree)
+    (h0 : ∀ H η d, GE.preIntegrandD t H η d = 0) (ε : ℂ) :
+    GE.termEvalDBare D t ε = 0 := by
+  unfold GE.termEvalDBare
+  split_ifs
+  · rfl
+  · rw [htree]
+    simp only [GE.termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero]
+    rw [tendsto_const_nhds.limUnder_eq, mul_zero]
+
 end DISFact
