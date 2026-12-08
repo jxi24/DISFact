@@ -119,4 +119,13 @@ theorem ct_ctCurrent_eq_ctQuark (ren : MSbarScheme th radialDimReg) (hren : ren.
   filter_upwards [h0] with ε h
   exact sub_eq_zero.1 h
 
+/-- **[W.1c] One-loop Ward identity from H2 alone, every flavor** (decision of the project lead,
+2026-12-08, B53 option (B)): for a valid MS-bar scheme, `ct (ctCurrent f 1) = ct (ctQuark f 1)`
+near `ε = 0` for every flavor `f`, the clause [H2.w] of `Valid`. [W.1] derives the same equality
+from H1 for a single-flavor target. -/
+theorem ct_ctCurrent_eq_ctQuark_of_valid {D : DimReg} (ren : MSbarScheme th D) (hren : ren.Valid)
+    (f : Fin th.nf) :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ren.ct (.ctCurrent f 1) ε = ren.ct (.ctQuark f 1) ε :=
+  hren.ct_ward f
+
 end DISFact

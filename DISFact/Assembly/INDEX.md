@@ -37,11 +37,13 @@ P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:397 | The PDF counter
 P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:415 | One-loop subtraction identity, per graph (the claim of the P4.d1 docstring)
 R.15a.1 | DISFact.tendsto_sum_remainderValueDExt_of_dimReg | Factorize.lean:435 | (c2.0) Dim-reg continuity of the remainder of one forward graph (B21 (c2.0))
 R.15a.2 | DISFact.tendsto_sum_remainderValueDExt | Factorize.lean:461 | (c2.0) summed over graphs
-R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:487 | [TODO-def] B21 (c2.i)–(c2.iii)
-R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:516 | B21 condition 2
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:572 | Split of the structure function at one loop
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:600 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:620 | P5.1 for one instance, from [R.15], [P4] and [P3]
+R.15a.3.p2 | DISFact.sum_ctGraphs_remainderUVValueD_eq_zero | Factorize.lean:489 | [TODO-def] Counterterm graphs cancel pairwise (B53 item 2, route (i))
+R.15a.3.p3 | DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD | Factorize.lean:504 | [TODO-def] The UV subtractions of the graphs without counterterm vertices can...
+R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:520 | B21 (c2.i)–(c2.iii)
+R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:559 | B21 condition 2
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:615 | Split of the structure function at one loop
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:643 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:663 | P5.1 for one instance, from [R.15], [P4] and [P3]
 P5.1.h1 | DISFact.oneLoopCoeff | OneLoopCoeff.lean:19 | One-loop coefficient witness
 P5.1.h2 | DISFact.coeff_regular_oneLoop | OneLoopCoeff.lean:25 | [TODO-def] Regularity of the coefficient functions at the two physical one-lo...
 P5.1.h3 | DISFact.oneLoopCoeff_regular | OneLoopCoeff.lean:31 | Every order of `oneLoopCoeff ren` is regular (`CoeffFn.Regular`)
@@ -70,3 +72,7 @@ R.15a.3.h7 | DISFact.radialDimReg_uvSubtraction_apply | UVCancel.lean:121 | At f
 R.15a.3.h8 | DISFact.tendsto_uvSubtraction_sub_msbar | UVCancel.lean:182 | With the measures in [R.15a.d1a], the transverse subtraction tends to its MS-...
 R.15a.3.h9 | DISFact.uvSubtraction_transverse_eq | UVCancel.lean:259 | Closed form of the continued transverse subtraction at one dimension
 R.15a.3.h10 | DISFact.uvSubValueD_radialDimReg_eventually | UVCancel.lean:295 | The dim-reg value [R.15a.d1a] of one UV subtraction, near `ε = 0` (punctured)...
+R.15a.3.h11 | DISFact.tendsto_sub_pole_of_dominated | UVCancel.lean:337 | Dominated convergence for a pole times an integral with compensator
+R.15a.3.h12 | DISFact.pinMeasure_sFinite | UVCancel.lean:392 | The loop measure with pinned plus components [GE.E31a] is s-finite
+R.15a.3.h13 | DISFact.uvSubValueD_sub_pole_tendsto | UVCancel.lean:406 | The dim-reg value [R.15a.d1a] of one UV subtraction is the pole `P(ε)/ε · ∫ A...
+R.15a.3.p1 | DISFact.slash_smul_slash_mul_slash | UVCancel.lean:455 | The quark-field counterterm insertion on a line (B53 route (i))
