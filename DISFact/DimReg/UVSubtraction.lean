@@ -38,8 +38,9 @@ noncomputable def uvCompensator (F : ℂ → ℝ → ℂ) : ℂ := deriv (fun ε
 
 /-- **[G.35s.d8] The option (iii′) subtraction term** of one UV subgraph at fixed `l⁺`, `r = 0`
 (decision of the project lead, 2026-12-04):
-`s(ε, t) = F₀(ε) + A(ε)/(t + μ²) − C · b(t)`, with `C` independent of `ε`. The 4-dimensional
-`termEval` subtracts it at `ε = 0` (in the ray form [G.35s.d9]). `termEvalD` does not use it: it
+`s(ε, t) = F₀(ε) + A(ε)/(t + μ²) − π C · b(t)`, with `C` independent of `ε`. The factor `π` is the
+angular factor of the pole term (B38 fallback, project lead 2026-12-07; old: `− C · b(t)`).
+The 4-dimensional `termEval` subtracts it at `ε = 0` (in the ray form [G.35s.d9]). `termEvalD` does not use it: it
 gives the bare dim-reg value (B21 (b); decision of the project lead, 2026-12-04, on #24), and the
 dim-reg value `DR[s]` of this term at `ε` is a separate quantity, used by R.15's scheme lemma.
 By [G.35s.5], [G.35s.6] and [G.35s.7], its dim-reg value is the MS-bar counterterm up to `O(ε)`,
@@ -50,7 +51,8 @@ that depend on `t` only; the 4-dimensional `termEval` with `k_T ≠ 0` uses the 
 
 **All-orders:** one subtraction per subgraph at `r = 0`; forests needed beyond one loop (#49). -/
 noncomputable def uvSubtraction (F : ℂ → ℝ → ℂ) (μ : ℝ) (ε : ℂ) (t : ℝ) : ℂ :=
-  uvLead (F ε) + uvLogCoeff (F ε) / ((t : ℂ) + (μ : ℂ) ^ 2) - uvCompensator F * uvBump μ t
+  uvLead (F ε) + uvLogCoeff (F ε) / ((t : ℂ) + (μ : ℂ) ^ 2) -
+    (Real.pi : ℂ) * uvCompensator F * uvBump μ t
 
 /-- **[G.35s.6] The bump has dim-reg value `→ 1`** (obligation 1 of the lead's review of #22): with
 `radialDimReg` in `s` transverse dimensions, `(M²/π) ∫ dˢk (k² + M²)^{−2} → 1` as `s → 2`. -/
@@ -121,7 +123,8 @@ noncomputable def rayLog (F : EuclideanSpace ℝ (Fin 2) → ℂ) (w : Euclidean
 (decision of the project lead, 2026-12-04; Agent G's question on #22). For the term's integrand
 `F` at fixed `l⁺` as a function of `v = l_T ∈ ℝ²`, and its angle-averaged `d`-dimensional family
 `Fbar ε t` (the input of [G.35s.d8]):
-`s(v) = F₀(v̂) + F₋₁(v̂)/|v| + A(v̂)/(|v|² + μ²) − C · b(|v|²)`, `C = uvCompensator Fbar`.
+`s(v) = F₀(v̂) + F₋₁(v̂)/|v| + A(v̂)/(|v|² + μ²) − π C · b(|v|²)`, `C = uvCompensator Fbar`
+(factor `π`: B38 fallback, project lead 2026-12-07; old: `− C · b(|v|²)`).
 Then `F − s = o(|v|⁻²)` along every ray, with no leftover angular `|v|⁻²` term; the extra terms
 are bounded or `O(|v|⁻¹)` near `v = 0`, hence locally integrable in 2 dimensions, and in dim reg
 the `F₀`, `F₋₁` terms are scaleless while the `A` term sees only the angular average, so the
@@ -130,6 +133,6 @@ noncomputable def uvSubtractionRay (F : EuclideanSpace ℝ (Fin 2) → ℂ) (Fba
     (μ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : ℂ :=
   rayLead F (‖v‖⁻¹ • v) + rayLin F (‖v‖⁻¹ • v) / (‖v‖ : ℂ) +
     rayLog F (‖v‖⁻¹ • v) / ((‖v‖ : ℂ) ^ 2 + (μ : ℂ) ^ 2) -
-    uvCompensator Fbar * uvBump μ (‖v‖ ^ 2)
+    (Real.pi : ℂ) * uvCompensator Fbar * uvBump μ (‖v‖ ^ 2)
 
 end DISFact

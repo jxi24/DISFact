@@ -122,11 +122,12 @@ theorem radialDimReg_uvSubtraction_apply (F : ℂ → ℝ → ℂ) {μ : ℝ} (h
     (ε : ℂ) {s : ℂ} (h₁ : s ∉ DR.propagatorPoles 0 1) (h₂ : s ∉ DR.propagatorPoles 0 2) :
     radialDimReg.integral s 0 (fun _ ρ => uvSubtraction F μ ε (ρ ^ 2)) =
       uvLogCoeff (F ε) * DR.tadpoleC s 1 ((μ : ℂ) ^ 2) -
-        uvCompensator F * ((μ ^ 2 / Real.pi : ℝ) : ℂ) * DR.tadpoleC s 2 ((μ : ℂ) ^ 2) := by
+        (Real.pi : ℂ) * uvCompensator F * ((μ ^ 2 / Real.pi : ℝ) : ℂ) *
+          DR.tadpoleC s 2 ((μ : ℂ) ^ 2) := by
   let m : ℂ := (μ : ℂ) ^ 2
   let f (b : ℂ) := DR.propagatorIntegrandC 0 0 m b
   let A := uvLogCoeff (F ε)
-  let C := -uvCompensator F * ((μ ^ 2 / Real.pi : ℝ) : ℂ)
+  let C := -((Real.pi : ℂ) * uvCompensator F) * ((μ ^ 2 / Real.pi : ℝ) : ℂ)
   let c := uvLead (F ε)
   have hm : m ∈ slitPlane := DR.sq_mem_slitPlane hμ
   have hf (b : ℂ) : Nonempty (DR.RadialAdmissible (f b 0)) :=
@@ -173,9 +174,10 @@ theorem radialDimReg_uvSubtraction_apply (F : ℂ → ℝ → ℂ) {μ : ℝ} (h
   dsimp [A, C, m]
   ring
 
-/-- **[R.15a.3.h8]** With the measures in [R.15a.d1a], matching the transverse pole to its MS-bar
-value leaves a finite term `(π − 1) C`. Here `C` is the compensator defined from the coefficient
-before transverse integration. The factor `W` carries the analytic scale and loop-measure factors
+/-- **[R.15a.3.h8]** With the measures in [R.15a.d1a], the transverse subtraction tends to its
+MS-bar value: with the compensator normalized by the angular factor `π` (B38 fallback, project lead
+2026-12-07) no finite term is left. (Old statement, for the compensator without `π`: the
+finite limit `(π − 1) C`.) The factor `W` carries the analytic scale and loop-measure factors
 and tends to `1`. -/
 theorem tendsto_uvSubtraction_sub_msbar (F : ℂ → ℝ → ℂ) {μ : ℝ} (hμ : 0 < μ)
     (hF : DifferentiableAt ℂ (fun ε => uvLogCoeff (F ε)) 0) :
@@ -185,7 +187,7 @@ theorem tendsto_uvSubtraction_sub_msbar (F : ℂ → ℝ → ℂ) {μ : ℝ} (h�
       (2 * Real.pi : ℂ) ^ (2 * ε) *
         radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ => uvSubtraction F μ ε (ρ ^ 2)) -
         W ε * ((Real.pi : ℂ) * (msbarFactor ε * uvLogCoeff (F 0) / ε)))
-      (𝓝[≠] 0) (𝓝 (((Real.pi : ℂ) - 1) * uvCompensator F)) := by
+      (𝓝[≠] 0) (𝓝 0) := by
   intro W
   let B := fun ε : ℂ => (4 * Real.pi : ℂ) ^ ε * Gamma (1 + ε)
   let A := fun ε => uvLogCoeff (F ε)
@@ -214,9 +216,8 @@ theorem tendsto_uvSubtraction_sub_msbar (F : ℂ → ℝ → ℂ) {μ : ℝ} (h�
   have hG := tendsto_compensated_sub_msbar hF.hasDerivAt hB
   change Tendsto (fun ε => (4 * Real.pi : ℂ) ^ ε * Gamma ε * A ε - C * B ε -
     msbarFactor ε * A 0 / ε) (𝓝[≠] 0) (𝓝 0) at hG
-  have hlim := hW.mul ((hG.const_mul (Real.pi : ℂ)).add (hB.const_mul
-    (((Real.pi : ℂ) - 1) * C)))
-  simp only [mul_zero, mul_one, zero_add, one_mul] at hlim
+  have hlim := hW.mul (hG.const_mul (Real.pi : ℂ))
+  simp only [mul_zero] at hlim
   refine hlim.congr' ?_
   have hd : Tendsto FR.transverseDim (𝓝[≠] 0) (𝓝[≠] (2 : ℂ)) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
@@ -250,6 +251,81 @@ theorem tendsto_uvSubtraction_sub_msbar (F : ℂ → ℝ → ℂ) {μ : ℝ} (h�
   have hMc : (μ : ℂ) ≠ 0 := by exact_mod_cast hμ.ne'
   push_cast
   field_simp [cpow_ne_zero_iff.mpr (Or.inl hp₄), hMc, hp, hε]
+
+/-- **[R.15a.3.h9]** Closed form of the continued transverse subtraction at one dimension: with the
+compensator normalized by `π` (B38 fallback), the value is
+`W(ε) π (4π)^ε Γ(1 + ε) (A_ε − ε C)/ε`. When `ε ↦ A_ε` is affine, `A_ε − ε C = A₀`, so the
+compensator cancels the `O(ε)` part of `A_ε` before any outer integration (B40's `l⁺` endpoint). -/
+theorem uvSubtraction_transverse_eq (F : ℂ → ℝ → ℂ) {μ : ℝ} (hμ : 0 < μ) {ε : ℂ} (hε : ε ≠ 0)
+    (h₁ : FR.transverseDim ε ∉ DR.propagatorPoles 0 1)
+    (h₂ : FR.transverseDim ε ∉ DR.propagatorPoles 0 2) :
+    (2 * Real.pi : ℂ) ^ (2 * ε) *
+        radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ => uvSubtraction F μ ε (ρ ^ 2)) =
+      (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) * ((μ : ℂ) ^ 2) ^ (-ε) *
+        (Real.pi : ℂ) * Gamma (1 + ε) *
+        ((uvLogCoeff (F ε) - ε * uvCompensator F) / ε) := by
+  have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  set m : ℂ := (μ : ℂ) ^ 2 with hm_def
+  have hm : m ≠ 0 := pow_ne_zero _ (by exact_mod_cast hμ.ne')
+  rw [radialDimReg_uvSubtraction_apply F hμ ε h₁ h₂]
+  have hhalf : FR.transverseDim ε / 2 = 1 - ε := by unfold FR.transverseDim; ring
+  have hΓ2 : Gamma (2 : ℂ) = 1 := by
+    rw [show (2 : ℂ) = 1 + 1 by norm_num, Gamma_add_one _ one_ne_zero, Gamma_one, mul_one]
+  have ht₁ : DR.tadpoleC (FR.transverseDim ε) 1 m =
+      ((Real.pi : ℂ) * (Real.pi : ℂ) ^ (-ε)) * Gamma ε * m ^ (-ε) := by
+    rw [DR.tadpoleC, hhalf, sub_eq_add_neg 1 ε, cpow_add _ _ hp, cpow_one,
+      show 1 - (1 + -ε) = ε by ring, show 1 + -ε - 1 = -ε by ring, Gamma_one, div_one]
+  have ht₂ : DR.tadpoleC (FR.transverseDim ε) 2 m =
+      ((Real.pi : ℂ) * (Real.pi : ℂ) ^ (-ε)) * Gamma (1 + ε) * (m ^ (-ε) * m⁻¹) := by
+    rw [DR.tadpoleC, hhalf, sub_eq_add_neg 1 ε, cpow_add _ _ hp, cpow_one,
+      show 2 - (1 + -ε) = 1 + ε by ring, show 1 + -ε - 2 = -ε + -1 by ring,
+      hΓ2, div_one, cpow_add _ _ hm, cpow_neg_one]
+  rw [ht₁, ht₂]
+  have hΓ : Gamma ε = Gamma (1 + ε) / ε := by
+    rw [add_comm, Gamma_add_one _ hε]; field_simp
+  rw [hΓ]
+  have hMc : (μ : ℂ) ≠ 0 := by exact_mod_cast hμ.ne'
+  simp only [hm_def]
+  push_cast
+  field_simp [hMc, hp, hε]
+
+/-- **[R.15a.3.h10]** The dim-reg value [R.15a.d1a] of one UV subtraction, near `ε = 0`
+(punctured), is the analytic prefactor of [R.15a.3.h9] times the outer integral of
+`A_ε − ε C` (the transverse value pulled out of the outer integrals; no integrability needed). -/
+theorem uvSubValueD_radialDimReg_eventually {Γ : CutGraph th.nf} (t : GE.Term Γ)
+    (u : Fin Γ.g.loops) (hμ : 0 < t.kin.μ) :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), uvSubValueD radialDimReg t u ε =
+      (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) * ((t.kin.μ : ℂ) ^ 2) ^ (-ε) *
+        (Real.pi : ℂ) * Gamma (1 + ε) / ε *
+        ∫ b : {k // k ≠ u} → LF.Momentum, ∫ lp : ℝ,
+          (uvLogCoeff (GE.uvBarInput t u (GE.withHard u b lp 0) ε) -
+            ε * uvCompensator (GE.uvBarInput t u (GE.withHard u b lp 0)))
+          ∂MeasureTheory.volume ∂GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1 := by
+  have hd : Tendsto FR.transverseDim (𝓝[≠] 0) (𝓝[≠] (2 : ℂ)) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · have hd₀ : ContinuousAt FR.transverseDim 0 := by unfold FR.transverseDim; fun_prop
+      simpa [FR.transverseDim] using hd₀.tendsto.mono_left
+        (nhdsWithin_le_nhds (s := {0}ᶜ))
+    · filter_upwards [self_mem_nhdsWithin (s := ({0} : Set ℂ)ᶜ)] with ε (hε : ε ≠ 0)
+      intro he
+      exact hε (by change 2 - 2 * ε = 2 at he; linear_combination -he / 2)
+  have hpoles (b : ℂ) :
+      ∀ᶠ ε in 𝓝[≠] 0, FR.transverseDim ε ∉ DR.propagatorPoles 0 b :=
+    hd.eventually ((mem_codiscrete_iff_forall_mem_nhdsNE.mp
+      (DR.compl_propagatorPoles_zero_mem_codiscrete b)) 2)
+  filter_upwards [hpoles 1, hpoles 2, self_mem_nhdsWithin (s := ({0} : Set ℂ)ᶜ)]
+    with ε h₁ h₂ (hε : ε ≠ 0)
+  have hpt (F : ℂ → ℝ → ℂ) := uvSubtraction_transverse_eq F hμ hε h₁ h₂
+  have hpt' (F : ℂ → ℝ → ℂ) :
+      radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ => uvSubtraction F t.kin.μ ε (ρ ^ 2)) =
+        (Real.pi : ℂ) ^ (-ε) * ((t.kin.μ : ℂ) ^ 2) ^ (-ε) * (Real.pi : ℂ) * Gamma (1 + ε) / ε *
+          (uvLogCoeff (F ε) - ε * uvCompensator F) := by
+    have h2 : (2 * Real.pi : ℂ) ^ (2 * ε) ≠ 0 :=
+      cpow_ne_zero_iff.mpr (Or.inl (mul_ne_zero two_ne_zero (by exact_mod_cast Real.pi_ne_zero)))
+    apply mul_left_cancel₀ h2
+    rw [hpt F]
+    ring
+  simp only [uvSubValueD, hpt', MeasureTheory.integral_const_mul]
   ring
 
 end DISFact
