@@ -1,5 +1,6 @@
 import DISFact.Renorm.Hypotheses
 import DISFact.DimReg.WilsonAxioms
+import DISFact.Graphs.GraphExprExamples
 
 /-!
 # Chapter 3 — Born normalization check (Q-G5, Q-G8)
@@ -20,6 +21,32 @@ namespace DISFact
 open Filter Topology
 
 namespace BornCheck
+
+/-- **[G.38]** Each labelling of the matching partonic PDF tree contributes its share of
+`δ(1 − z)` (Q-D2, Q-D5). Here the representative has three vertices and six half-edges. -/
+theorem partonicPDFValue_pdfTree (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (a : Parton th.nf) (μ : ℝ) (ε : ℂ) :
+    partonicPDFValue th D ct a a (GE.pdfTree a) μ ε =
+      ⟨1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)), 0, 0⟩ := by
+  have hΓ : (GE.pdfTree a).IsPDF a := by
+    by_cases ha : a = .gluon
+    · subst a
+      exact GE.pdfTree_gluon_isPDF
+    · exact GE.pdfTree_isPDF a ha
+  have h0 : (GE.pdfTree a).g.gPower = 0 := by
+    simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]
+  have hlegs : partonicTreeLegs (GE.pdfTree a) a := by rfl
+  simp [partonicPDFValue, h0, hΓ, hlegs, partonicTreeDelta]
+
+/-- **[G.37]** The labelled quark handbag gives the projected Born endpoint term (Q9, Q-G5). -/
+theorem partonicDISValue_handbag (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
+    (f : Fin th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) :
+    partonicDISValue th D ct (.quark f) (handbag f) i Q μ ε =
+      ⟨(((th.charge f : ℝ) : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1)) /
+        ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)), 0, 0⟩ := by
+  have hlegs : partonicTreeLegs (handbag f) (.quark f) := by rfl
+  unfold partonicDISValue
+  rw [if_pos (handbag_gPower f), if_pos (And.intro (handbag_isDIS f) hlegs)] <;> rfl
 
 /-- **[H.B1] (TODO) Born normalization check (Q-G5, Q-G8).** Waits for [GE.15] `termEvalD` with
 PDF terms and the antiquark-left DIS chain (PR #24). At `g_s⁰` the DIS sum is, at leading power,

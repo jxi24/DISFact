@@ -45,3 +45,6 @@ B34 | decided (a) | GE.E33ab is false: swapping target half-edge labels reverses
 B35 | resolved | done (PR #84): [GE.7] PDF routing takes the cut Wilson line as a chord, oriented left; GE.E33ab still fails after B34 (a): vertex relabelling can make the cut Wilson line a tree edge and drop the plus constraint | NOTES/blockers/B35.md
 B36 | superseded by B39 | `target_cut` removed (PR #84); B35's all-PDF routing requirement is impossible: a gluon PDF can have a cut eikonal bridge | NOTES/blockers/B36.md
 B39 | resolved | done (PR #84): `IsPDF.wilson_reach` replaces `target_cut`; [GE.E33ab.v] bridge vanishing; A cut Wilson-line bridge survives the new `IsPDF.target_cut` requirement (B36), so B35 still fails | NOTES/blockers/B39.md
+B33 | resolved | on-shell insertions: GE.14 termEval now amputates them like GE.15d (lead 2026-12-07, option (a)); R.15c.4 stays as stated | NOTES/blockers/B33.md
+B37 | open | #85 refutes generic Hölder pairing for R.5a/R.8. P4 needs kernel estimates and coefficient matching | NOTES/blockers/B37.md
+B41 | decided-work-open | G.37/G.38 need massless external kinematics, pinned target legs and a distribution-valued evaluation | NOTES/blockers/B41.md

@@ -2530,6 +2530,18 @@ theorem hardMap_of_none (t : Term Γ) (h : t.hardPlus = none) (dir : Fin Γ.g.lo
 /-- **[GE.E14e]** The graph has a counterterm vertex. -/
 def hasCt : Bool := (List.finRange Γ.g.nV).any fun v => (Γ.g.kind v).ctOrder.isSome
 
+/-- **[GE.E14r] Counterterm coefficient** of a term at `ε`: the product over the counterterm
+vertices `v` of `kin.ct (kind v) ε` (the scheme's value [G.33]; Q-H1: the vertex rule is linear in
+it, [GE.E24i]); `1` on a graph without counterterm vertices. -/
+noncomputable def ctCoeff (t : Term Γ) (ε : ℂ) : ℂ :=
+  ∏ v, match (Γ.g.kind v).ctOrder with
+    | some _ => t.kin.ct (Γ.g.kind v) ε
+    | none => 1
+
+/-- **[GE.E14s] Total counterterm order** `Σ_v j_v` of the counterterm vertices. A vertex of
+order `j` carries `g_s^{2j}` in [G.8] but no bare-coupling factor `μ^{2jε}` ([H.1], Q-H1). -/
+def ctOrderSum : ℕ := ∑ v, ((Γ.g.kind v).ctOrder.getD 0)
+
 /-- **[GE.E15] The `d = 4` value at finite `i0 = η`:** `(2π)^{−4·loops}`, the cut Jacobian
 [GE.E14a], and the Lebesgue integral over the free minus components of the pre-integrand at the
 solved momenta [GE.E14d], with the on-shell hard kinematics and its Jacobian factor for a term with
@@ -2706,8 +2718,8 @@ right, the flow crosses the cut from right to left and enters the target on the 
 legs: for the antiquark this is `Σ_{ab} M_{ab} Φ̄_{ab}` with `a` the left (antiquark) leg, the
 transposed contraction of Agent H's check (#24); no extra sign (no closed loop, `Σ v v̄ = p̸`). `none` outside the scope of stage A:
 no such leg, a target with other than two legs, the walk not returning to the target, a
-non-target vertex off the chain or of a kind other than `qqg`/`current`, pair projections, or a
-PDF term. -/
+non-target vertex off the chain or of a kind other than `qqg`/`current` or their counterterms
+`ctQuark`/`ctCurrent` ([GE.E24i]), pair projections, or a PDF term. -/
 def openChain (t : Term Γ) : Option (List (Fin Γ.g.nH)) :=
   match (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target with
   | none => none
@@ -2720,7 +2732,7 @@ def openChain (t : Term Γ) : Option (List (Fin Γ.g.nH)) :=
       let onChain : Fin Γ.g.nV → Bool := fun v => hs.tail.any fun h => Γ.g.vtx h == v
       let okKind : Fin Γ.g.nV → Bool := fun v =>
         match Γ.g.kind v with
-        | .qqg _ | .current _ => true
+        | .qqg _ | .current _ | .ctQuark _ _ | .ctCurrent _ _ => true
         | _ => false
       if (hList Γ vT).length == 2 && t.pairProj.isEmpty && t.kin.pdf.isNone &&
           (match hs.getLast? with
@@ -2777,6 +2789,30 @@ noncomputable def vertexLineD (t : Term Γ) (pm : PhotonMode)
           | .lin ts => ts
   fsmul coup atoms
 
+/-- **[GE.E24i] Counterterm vertex as a flat line**, at the vertex where the quark of the line
+`ho` starts, with unit counterterm coefficient (the coefficients `kin.ct` multiply the value in
+[GE.15d], [GE.E14r]). The model layer's rules (Q-H1, [N.CT1], [N.CT2], `lineRule` with
+`ct = 1`, `e = 1`; no bare-coupling factor, [H.1]):
+* `ctQuark f j`: `+i p̸` (conjugated right of the cut), `p` the momentum leaving along the fermion
+  flow, i.e. the momentum of the line `ho` in `d` dimensions [GE.E21b] (the exact momentum: the
+  on-shell numerators of Q-G2 are for propagators, not vertices);
+* `ctCurrent f j`: `+i Q_f` (conjugated right of the cut) times the photon atom, as for
+  `current f` [GE.E24c].
+Every other kind gives the empty line (`0`), so [GE.E24f] is unchanged on graphs without
+counterterm vertices. -/
+noncomputable def ctVertexLineD (t : Term Γ) (H : HardSplit Γ) (pm : PhotonMode)
+    (ho : Fin Γ.g.nH) : List (Chain.FTerm (Fin 4 → ℂ)) :=
+  let left := Γ.side (Γ.g.vtx ho)
+  match Γ.g.kind (Γ.g.vtx ho) with
+  | .ctQuark _ _ => fsmul (Chain.sideConj left Complex.I) (momLine t H ho (t.propMom ho H.loops))
+  | .ctCurrent f _ =>
+    fsmul (Chain.sideConj left (Complex.I * 1 * (t.kin.charge f : ℂ)))
+      (match pm with
+        | .metric => [(1, [Chain.Atom.idx Γ.g.nH])]
+        | .momenta => [(1, [Chain.Atom.vec (cvec t.kin.T.P)])])
+  | _ => []
+
+
 /-- **[GE.E24f] Factors of a piece of fermion chain** along the flow `h₀, …, h_k`, rows at the end:
 `[L(h_k), V(vtx h_k), …, V(vtx h₁), L(h₀)]` (lines [GE.E22], vertices [GE.E24c]). The vertex at
 the start of `h₀` and the one at the end of `h_k` are not included. -/
@@ -2786,7 +2822,8 @@ noncomputable def chainElemsD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : 
   match hs with
   | [] => []
   | h0 :: rest =>
-    (rest.reverse.flatMap fun ho => [quarkLineD t H η ho, vertexLineD t pm ch (Γ.g.vtx ho)]) ++
+    (rest.reverse.flatMap fun ho =>
+        [quarkLineD t H η ho, vertexLineD t pm ch (Γ.g.vtx ho) ++ ctVertexLineD t H pm ho]) ++
       [quarkLineD t H η h0]
 
 /-- **[GE.E24d] The flat line of the chain** for a photon mode and a choice of gluon terms: along
@@ -3466,7 +3503,8 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
    `+iη` (Dirac insertions `ins`, gluon numerators `gnum`, on-shell numerators on virtual-loop
    quark lines: instantaneous terms dropped, Q-G2), `T.amp` on the target legs [GE.E11], the
    projector of `kin.i` [GE.E7], the labelling factor, `(−1)^{#closed fermion loops}`
-   ([GE.E13]); counterterm graphs and PDF-counterterm terms give `0`;
+   ([GE.E13]); counterterm graphs, PDF-counterterm terms and on-shell insertions [GE.E27b]
+   (amputated, Q-G1, as in [GE.15d]; B33 (a), project lead 2026-12-07) give `0`;
 2. each cut coordinate's minus component is fixed by its `δ⁺` with the Jacobian `π θ(p⁺)/p⁺`
    ([GE.E14]); the other minus components (virtual loops, whose Lebesgue integral is the residue
    sum [LF.20]; target-leg loops, Q-G3) are integrated by Lebesgue at finite `η`.
@@ -3486,7 +3524,7 @@ for `disIntegrand` only: `termEvalD` ignores `uvSub` ([GE.15]; B21 (b)).
 normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
 is to be fixed by the Born check (Agent H). -/
 noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
-  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) then 0
+  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
   else limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t ℓ η) -
     (t.uvSub.map fun u => uvSubtractionRay (uvRayInput t u.loop ℓ) (uvBarInput t u.loop ℓ)
       t.kin.μ (ℓ u.loop).2).sum
@@ -3583,14 +3621,16 @@ noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : F
     DR.endpointDR (fun ε' x => hardPlusIntegrand D t j c b η ε' (ab.1 + x)) (ab.2 - ab.1) ε).sum
 
 /-- **[GE.15d] The value of [GE.15] without the PDF-counterterm branch** (B30; the body of [GE.15]
-before the branch was added): `0` on PDF-counterterm terms, counterterm graphs and on-shell
-insertions, else the bare dim-reg value described in [GE.15]. [GE.15] uses it for every term
+before the branch was added): `0` on PDF-counterterm terms and on-shell insertions, else the bare
+dim-reg value described in [GE.15]. A counterterm graph is evaluated with unit counterterm
+coefficients in the chain ([GE.E24i]) times their product [GE.E14r], and its bare-coupling factor
+counts only the `g_s` that are not part of a counterterm coefficient ([GE.E14s]; Q-H1, [H.1]). [GE.15] uses it for every term
 without a `pdfCt` replacement, and the PDF-counterterm branch [GE.E33o] uses it for the tree PDF
 [GE.E33n] (so that [GE.15] is not defined by recursion on itself). -/
 noncomputable def termEvalDBare {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
-  if t.pdfCt.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
+  if t.pdfCt.isSome || onShellInsertion t then 0
   else
-    FR.couplingFactor t.kin.μ ε Γ.g.gPower *
+    ctCoeff t ε * FR.couplingFactor t.kin.μ ε (Γ.g.gPower - 2 * ctOrderSum (Γ := Γ)) *
     match hardShape t.route with
     | .tree => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
         ∫ ℓ : LoopMomenta Γ, termEvalDAt t false 0 0 ℓ η ε ∂pinMeasure (pinPlus t)
@@ -3922,8 +3962,13 @@ a term with `pdfCt = ⟨A, b, Z⟩` has the value [GE.E33o] `∫ dξ (Z(ε) ⊗ 
 `f⁰_b` the order-0 PDF [GE.E33n] (sum of the [G.36] values over `pdfGraphs nf b 0`) and `Ĥ_t` the hard part alone at
 `k̂ = (ξP⁺, 0, 0_T)` with the quark pair projection, its cut `δ⁺` solved in `ξ`; the rest of the
 term is not read ([GE.15f]). Other terms take [GE.15d].
+**Counterterm graphs** (vertices with `ctOrder ≠ none`): the counterterm vertex rules of Q-H1
+([N.CT1], [N.CT2]) in the chain [GE.E24i], times the coefficients `kin.ct` [GE.E14r], with
+`μ^{ε (gPower − 2 Σ j_v)}` ([GE.E14s]): a counterterm vertex carries no bare-coupling factor ([H.1]).
 **Value `0`, i.e. not yet included (hence still TODO-def):**
-* counterterm graphs (`kin.ct` vertices);
+* counterterm vertices other than `ctQuark`, `ctCurrent` (no rule in the model layer; outside the
+  chain scope [GE.E24]), counterterm vertices in PDF graphs (outside [GE.E32]), and
+  PDF-counterterm terms of counterterm graphs;
 * PDF-counterterm terms outside the scope of [GE.E33o] (gluon attachments, hard parts with loops);
 * gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E32];
 * terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
@@ -3935,7 +3980,8 @@ loops [GE.E14g] with the Jacobian [GE.E14a]. A term with `hardPlus` evaluates it
 the on-shell `k̂⁺` and the blob at `(k̂⁺, k⁻_exact, k_T)`, with the Jacobian factor of [GE.E14m]: the
 same pointwise form as in [GE.14] (region-terms agent's question 2 on #22).
 
-**All-orders:** `.other` terms (several hard loops), counterterm graphs, PDF counterterms outside
+**All-orders:** `.other` terms (several hard loops), counterterm vertices other than `ctQuark`,
+`ctCurrent`, PDF counterterms outside
 the scope of [GE.E33o] and the gluon operator give `0` (#50). -/
 noncomputable def termEvalD {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
   if t.pdfCt.isSome then (if hasCt (Γ := Γ) then 0 else pdfCtValueD D t ε)

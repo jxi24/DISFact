@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Inside the Codex sandbox the system ssh config (/etc/ssh/ssh_config.d, owned by root, seen as
+# "nobody") fails ssh's ownership check. Read only the user's config.
+# ~/.ssh is read-only in the sandbox, so keep the ControlMaster socket in /tmp.
+exec /usr/bin/ssh -F "$HOME/.ssh/config" -o ControlPath=/tmp/codex-ssh-%C "$@"
