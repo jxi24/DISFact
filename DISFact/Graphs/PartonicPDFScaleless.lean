@@ -125,6 +125,126 @@ theorem pdfVirtualMinus_scale (F : ℝ → ℝ → ℝ → ℂ)
   rw [← hsub]
   field_simp
 
+/-- **[G.38.E25]** The evaluator's boundary limit of a function without a
+limit is a single junk value, the same for every such function and filter. -/
+theorem limUnder_eq_of_not_tendsto {F G : ℝ → ℂ} {l l' : Filter ℝ}
+    (hF : ¬∃ x, Tendsto F l (𝓝 x)) (hG : ¬∃ x, Tendsto G l' (𝓝 x)) :
+    limUnder l F = limUnder l' G := by
+  unfold limUnder lim
+  congr 1
+  funext x
+  exact propext ⟨fun h => (hF ⟨x, h⟩).elim, fun h => (hG ⟨x, h⟩).elim⟩
+
+/-- **[G.38.E26]** A regulated profile that differs by a vanishing amount from
+a family obeying the radial scaling law has a single-power boundary limit.
+When the limit does not exist, the profile is the constant junk value
+[G.38.E25], again a single power. -/
+theorem pdfRadialLimit_single_power (G F : ℝ → ℝ → ℂ) (k : ℤ)
+    (hscale : ∀ ρ > 0, ∀ᶠ η in 𝓝[>] (0 : ℝ),
+      F ρ η = (ρ : ℂ) ^ k * F 1 ((ρ ^ 2)⁻¹ * η))
+    (hclose : ∀ ρ > 0, Tendsto (fun η => G ρ η - F ρ η) (𝓝[>] 0) (𝓝 0)) :
+    ∃ C α : ℂ, Set.EqOn (fun ρ => limUnder (𝓝[>] (0 : ℝ)) (G ρ))
+      (fun ρ => C * (ρ : ℂ) ^ α) (Set.Ioi 0) := by
+  by_cases hex : ∃ C, Tendsto (F 1) (𝓝[>] 0) (𝓝 C)
+  · obtain ⟨C, hC⟩ := hex
+    refine ⟨C, k, fun ρ hρ => ?_⟩
+    change 0 < ρ at hρ
+    have hη : Tendsto (fun η : ℝ => (ρ ^ 2)⁻¹ * η) (𝓝[>] 0) (𝓝[>] 0) := by
+      rw [Filter.tendsto_iff_comap, comap_mulLeft_nhdsGT_zero (by positivity : 0 < (ρ ^ 2)⁻¹)]
+    have hF : Tendsto (F ρ) (𝓝[>] 0) (𝓝 ((ρ : ℂ) ^ k * C)) :=
+      ((hC.comp hη).const_mul ((ρ : ℂ) ^ k)).congr' ((hscale ρ hρ).mono fun _ he => he.symm)
+    have hG : Tendsto (G ρ) (𝓝[>] 0) (𝓝 ((ρ : ℂ) ^ k * C)) := by
+      simpa using (hclose ρ hρ).add hF
+    dsimp only
+    rw [hG.limUnder_eq, Complex.cpow_intCast, mul_comm]
+  · refine ⟨limUnder (𝓝[>] (0 : ℝ)) (G 1), 0, fun ρ hρ => ?_⟩
+    change 0 < ρ at hρ
+    have hnot : ∀ r > (0 : ℝ), ¬∃ x, Tendsto (G r) (𝓝[>] 0) (𝓝 x) := by
+      rintro r hr ⟨x, hx⟩
+      apply hex
+      have hF : Tendsto (F r) (𝓝[>] 0) (𝓝 x) := by
+        simpa using hx.sub (hclose r hr)
+      have hη : Tendsto (fun η : ℝ => r ^ 2 * η) (𝓝[>] 0) (𝓝[>] 0) := by
+        rw [Filter.tendsto_iff_comap, comap_mulLeft_nhdsGT_zero (by positivity : 0 < r ^ 2)]
+      have hr' : ((r : ℂ) ^ k) ≠ 0 := zpow_ne_zero _ (by exact_mod_cast hr.ne')
+      refine ⟨((r : ℂ) ^ k)⁻¹ * x, ((hF.comp hη).const_mul ((r : ℂ) ^ k)⁻¹).congr' ?_⟩
+      filter_upwards [hη.eventually (hscale r hr)] with η he
+      simp only [Function.comp_apply] at he ⊢
+      rw [he, inv_mul_cancel_left₀ hr', inv_mul_cancel_left₀ (by positivity : r ^ 2 ≠ 0)]
+    simp only [Complex.cpow_zero, mul_one]
+    exact limUnder_eq_of_not_tendsto (hnot ρ hρ) (hnot 1 one_pos)
+
+/-- **[G.38.E27]** Radial scaling of a PDF numerator on the ray
+`l⁻ = ρ² m` at fixed `l⁺ = lp`: a finite-regulator family with the
+radial scaling law of degree `k` that the numerator approaches as the
+regulator vanishes. The regulator of the comparison family is free, so
+Wilson denominators with fixed `n·k` may be compared after their limit. -/
+def PDFNumScaling (num : HardSplit Γ → ℝ → ℂ → ℂ) (L : FullLoop Γ)
+    (c : Fin Γ.g.loops → ℤ) (lp m : ℝ) (d : ℂ) : Prop :=
+  ∃ (F : ℝ → ℝ → ℂ) (k : ℤ),
+    (∀ ρ > 0, ∀ᶠ η in 𝓝[>] (0 : ℝ), F ρ η = (ρ : ℂ) ^ k * F 1 ((ρ ^ 2)⁻¹ * η)) ∧
+    ∀ ρ > 0, Tendsto (fun η => num (hardPoint L c lp (ρ ^ 2 * m) ρ) η d - F ρ η)
+      (𝓝[>] 0) (𝓝 0)
+
+/-- **[G.38.E28]** Virtual analogue of [G.38.E27]: a finite-regulator
+integrand family with the degree `−4` law of [G.38.E14] whose minus
+integral the numerator's minus integral approaches. -/
+def PDFVirtualScaling (num : HardSplit Γ → ℝ → ℂ → ℂ) (L : FullLoop Γ)
+    (c : Fin Γ.g.loops → ℤ) (lp : ℝ) (d : ℂ) : Prop :=
+  ∃ F : ℝ → ℝ → ℝ → ℂ,
+    (∀ ρ > 0, ∀ lm η,
+      F ρ ((ρ ^ 2) * lm) η = (ρ : ℂ) ^ (-4 : ℤ) * F 1 lm ((ρ ^ 2)⁻¹ * η)) ∧
+    ∀ ρ > 0, Tendsto (fun η => (∫ lm : ℝ, num (hardPoint L c lp lm ρ) η d) -
+      ∫ lm : ℝ, F ρ lm η) (𝓝[>] 0) (𝓝 0)
+
+/-- **[G.38.E29]** A virtual numerator with [G.38.E28] has a single-power
+reduced profile, the form needed by [G.38.E19]. -/
+theorem pdfVirtual_single_power (num : HardSplit Γ → ℝ → ℂ → ℂ) (L : FullLoop Γ)
+    (c : Fin Γ.g.loops → ℤ) (lp : ℝ) (d : ℂ) (hs : PDFVirtualScaling num L c lp d) :
+    ∃ C α : ℂ, Set.EqOn (fun ρ : ℝ =>
+      limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => ∫ lm : ℝ, num (hardPoint L c lp lm ρ) η d)
+      (fun ρ : ℝ => C * (ρ : ℂ) ^ α) (Set.Ioi 0) := by
+  obtain ⟨F, hF, hclose⟩ := hs
+  refine pdfRadialLimit_single_power _ (fun ρ η => ∫ lm : ℝ, F ρ lm η) (-2) ?_ hclose
+  intro ρ hρ
+  exact Eventually.of_forall fun η => pdfVirtualMinus_scale F hF ρ η hρ
+
+/-- **[G.38.E30]** A real numerator with [G.38.E27] on the on-shell ray has
+a single-power reduced profile, the form needed by [G.38.E17]. The cut
+line's minus momentum at the pinned point vanishes. -/
+theorem pdfReal_single_power (num : HardSplit Γ → ℝ → ℂ → ℂ) (L : FullLoop Γ)
+    (c : Fin Γ.g.loops → ℤ) (lp s pp p0m : ℝ) (d : ℂ) (hs0 : s ≠ 0) (hp0 : p0m = 0)
+    (hscale : PDFNumScaling num L c lp (s / (2 * pp)) d) :
+    ∃ C α : ℂ, Set.EqOn (fun ρ : ℝ =>
+      let lm := ((s * ρ) ^ 2 / (2 * pp) - p0m) / s
+      limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => num (hardPoint L c lp lm ρ) η d)
+      (fun ρ : ℝ => C * (ρ : ℂ) ^ α) (Set.Ioi 0) := by
+  obtain ⟨F, k, hF, hclose⟩ := hscale
+  have hlm : ∀ ρ : ℝ, ((s * ρ) ^ 2 / (2 * pp) - p0m) / s = ρ ^ 2 * (s / (2 * pp)) := by
+    intro ρ
+    rw [hp0, sub_zero, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv]
+    linear_combination (ρ ^ 2 * s * (2 * pp)⁻¹) * mul_inv_cancel₀ hs0
+  simp only [hlm]
+  exact pdfRadialLimit_single_power _ F k hF hclose
+
+/-- **[G.38.E31]** With collinear external data and no momentum substitution,
+a line momentum at the pinned point has zero minus component. -/
+theorem pdfPropMom_minus_zero (t : Term Γ) (L : FullLoop Γ) (h : Fin Γ.g.nH)
+    (hl : t.lsub h = MomSub.id Γ) (hq : t.kin.q.minus = 0 ∧ t.kin.q.perp = 0)
+    (hL : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0) :
+    (t.propMom h L).minus = 0 := by
+  have h0 := congrArg LC.minus (pdfPropMom_radial t L 0 h 0 0 0 hl hq hL)
+  have hp : (hardPoint L 0 0 0 0).loops = L := by
+    funext j
+    simp [hardPoint, lcAdd, lcZsmul]
+  simpa [hp] using h0
+
+/-- **[G.38.E32]** A PDF term built from `Term.base` with zero Bjorken `x`
+has photon momentum with zero minus and transverse components. -/
+theorem pdfBase_q_collinear (k : Kin nf) (R : MomentumRouting Γ) (hx : k.x = 0) :
+    (Term.base k R).kin.q.minus = 0 ∧ (Term.base k R).kin.q.perp = 0 := by
+  simp [Term.base, Kin.q, photonMom, xNachtmann, hx]
+
 /-- **[G.38.E17]** The real-cut measurement and its Jacobians preserve
 scalelessness once the reduced numerator is a single radial power. -/
 theorem pdfReal_eq_zero_of_radial (t : Term Γ) (L : FullLoop Γ)
@@ -223,6 +343,8 @@ theorem fermionPDFOneLoop_scaleless (th : QCDTheory) (ct : CounterTerms th.nf)
     apply mul_eq_zero.mpr
     right
     apply virtualLoop_eq_zero_of_radial
+    intro slope lines bps B _ lp _
+    apply pdfVirtual_single_power
     sorry
   · cases a
     case' quark | antiquark =>
@@ -235,7 +357,12 @@ theorem fermionPDFOneLoop_scaleless (th : QCDTheory) (ct : CounterTerms th.nf)
     all_goals
       split <;> try rfl
       apply pdfReal_eq_zero_of_radial
-      sorry
+      intro slope lp p0 pp _ _ hh
+      apply pdfReal_single_power _ _ _ _ _ _ _ _ hh
+      case hp0 =>
+        exact pdfPropMom_minus_zero _ _ _ rfl (pdfBase_q_collinear _ _ rfl)
+          (pdfExternalPoint_collinear _ _ (pdfBase_q_collinear _ _ rfl) _ _ _ (by assumption))
+      case hscale => sorry
 
 /-- **[G.38.E22]** The order-two linear gluon operator on a fermion target
 vanishes in radial dimensional regularization. The field-strength tensor
@@ -255,7 +382,12 @@ theorem linearGluonPDF_scaleless (th : QCDTheory) (ct : CounterTerms th.nf)
   funext z
   split <;> try rfl
   apply pdfReal_eq_zero_of_radial
-  sorry
+  intro slope lp p0 pp _ _ hh
+  apply pdfReal_single_power _ _ _ _ _ _ _ _ hh
+  case hp0 =>
+    exact pdfPropMom_minus_zero _ _ _ rfl (pdfBase_q_collinear _ _ rfl)
+      (pdfExternalPoint_collinear _ _ (pdfBase_q_collinear _ _ rfl) _ _ _ (by assumption))
+  case hscale => sorry
 
 /-- **[G.38.E23]** Dispatch the per-graph results through [G.38] for
 the order-two channels covered by the review. This depends on the B59 TODOs.

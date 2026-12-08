@@ -1921,10 +1921,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38.E18 | `DISFact.PartonicEval.pdfEndpoint_eq_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E19 | `DISFact.PartonicEval.virtualLoop_eq_zero_of_radial` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E20 | `DISFact.PartonicEval.pdfSqD_scale` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
-| G.38.E21 | `DISFact.PartonicEval.fermionPDFOneLoop_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | sorry | TODO (B59), virtual and real contractions |
-| G.38.E22 | `DISFact.PartonicEval.linearGluonPDF_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | sorry | TODO (B59), linear field-strength contraction |
+| G.38.E21 | `DISFact.PartonicEval.fermionPDFOneLoop_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | sorry | TODO (B59), reduced to PDFNumScaling / PDFVirtualScaling |
+| G.38.E22 | `DISFact.PartonicEval.linearGluonPDF_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | sorry | TODO (B59), reduced to PDFNumScaling |
 | G.38.E23 | `DISFact.PartonicEval.partonicPDFValue_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | sorry | TODO (B59), depends on E21 and E22 |
 | G.38.E24 | `DISFact.PartonicEval.pdfRealPlusCoeff_eq_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E25 | `DISFact.PartonicEval.limUnder_eq_of_not_tendsto` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E26 | `DISFact.PartonicEval.pdfRadialLimit_single_power` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E27 | `DISFact.PartonicEval.PDFNumScaling` | `DISFact/Graphs/PartonicPDFScaleless.lean` | def | proved | real numerator scaling law (B59) |
+| G.38.E28 | `DISFact.PartonicEval.PDFVirtualScaling` | `DISFact/Graphs/PartonicPDFScaleless.lean` | def | proved | virtual numerator scaling law (B59) |
+| G.38.E29 | `DISFact.PartonicEval.pdfVirtual_single_power` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E30 | `DISFact.PartonicEval.pdfReal_single_power` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E31 | `DISFact.PartonicEval.pdfPropMom_minus_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E32 | `DISFact.PartonicEval.pdfBase_q_collinear` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E9 | `DISFact.PartonicEval.linearGluonPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E10 | `DISFact.PartonicEval.linearGluonPDF` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |
