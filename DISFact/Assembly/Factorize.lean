@@ -478,21 +478,83 @@ theorem tendsto_sum_remainderValueDExt {ren : MSbarScheme th D} {T : TargetSubgr
   simp_rw [sum_disGraphs_eq_sum_forwardGraphs th.nf k]
   exact tendsto_finsetSum _ hQ
 
-/-- **[R.15a.3.p2] (TODO) Counterterm graphs cancel pairwise** (B53 item 2, route (i)): for a
+/-- **[R.15a.3.p2d] A counterterm graph has `gPower ≥ 2`** (B54): a counterterm vertex has order
+`j ≥ 1` ([G.14] `ct_pos`) and coupling power `2j` or more ([G.9]). So for `k < 2` no DIS cut graph
+with `gPower = k` has a counterterm vertex. -/
+theorem two_le_of_mem_disGraphs_hasCt {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k)
+    (hct : GE.hasCt (Γ := Γ) = true) : 2 ≤ k := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨hD, rfl⟩ := hΓ
+  simp only [GE.hasCt, List.any_eq_true, List.mem_finRange, true_and] at hct
+  obtain ⟨v, hv⟩ := hct
+  obtain ⟨j, hj⟩ := Option.isSome_iff_exists.mp hv
+  have h1 := hD.wf.ct_pos v j hj
+  have hv2 : 2 ≤ (Γ.g.kind v).gPower := by
+    cases hk : Γ.g.kind v <;> simp_all [VertexKind.ctOrder, VertexKind.gPower] <;> omega
+  calc 2 ≤ (Γ.g.kind v).gPower := hv2
+    _ ≤ Γ.g.gPower := by
+      unfold FGraph.gPower
+      exact Finset.single_le_sum (f := fun w => (Γ.g.kind w).gPower)
+        (fun _ _ => Nat.zero_le _) (Finset.mem_univ v)
+
+/-- **[R.15a.3.p2e] (TODO) The approximated terms of a counterterm graph have value `0`** (B54): for
+a DIS cut graph with a counterterm vertex and `gPower = 2`, the UV value [R.15a.d1] of its remainder
+is the dim-reg value [GE.17] of its own expression [GE.19]. Route: every term of `C_R Γ` either
+carries a pair projection ([R.15a.3.p2a]–[R.15a.3.p2c]) or has the base term's `openChain`
+(which depends on the term only through `pairProj` and `kin.pdf`); the handbag-type counterterm
+graphs have a quark attachment on both sides of every region. -/
+theorem remainderUVValueD_ct_eq_evalD (ren : MSbarScheme th radialDimReg)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2)
+    (hct : GE.hasCt (Γ := Γ) = true) (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
+    remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε =
+      GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε := by
+  sorry
+
+/-- **[R.15a.3.p2f] (TODO) The counterterm graphs' own values cancel** (B53 route (i), B54): for a
+valid MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` the dim-reg values
+[GE.17] of the DIS cut graphs with a counterterm vertex and `gPower = 2` sum to `0` near `ε = 0`.
+Route (B54 "Remaining work"): classification up to relabelling (handbag with `ctCurrent` at a
+photon vertex, `ctQuark` on a `k` line, `ctQuark` on the cut line with value `0` [GE.E27b], all
+others outside [GE.E24]); relabelling invariance of the value; the chain of the `ctQuark` graph is
+`−k²/(k² + iη)` times that of its `ctCurrent` partner at fixed `η`; `δ₁ = δ₂` ([H2.w]); dominated
+convergence in `η → 0` with `|k²/(k² + iη)| ≤ 1` and the [H3] decay bound. -/
+theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 := by
+  sorry
+
+/-- **[R.15a.3.p2] Counterterm graphs cancel pairwise** (B53 item 2, route (i)): for a
 valid MS-bar scheme and all large `Q`, the dim-reg UV-subtraction values [R.15a.d1] of the DIS cut
 graphs with a counterterm vertex, which are their whole dim-reg values ([R.15a.d1b]), sum to `0` on
 a punctured neighbourhood of `ε = 0`. Proof route: the `ctQuark` insertion on the uncut target
 line is `−δ₂ ×` the tree chain ([R.15a.3.p1]), the `ctCurrent` graph `+δ₁ ×` the same chain, the
 insertion on the cut line is an on-shell insertion (value `0`, [GE.E27b]), and `δ₁ = δ₂` ([H2.w]);
 the partners are paired on labeled-graph classes with their multiplicities (label factor
-`1/(nV! nH!)`), also for the approximated terms of [RG.15.d1]. -/
+`1/(nV! nH!)`), also for the approximated terms of [RG.15.d1]. The target's [H3] collinear
+scaling `hT` is needed (B54, decision (A) of the lead, 2026-12-08): the pairs cancel only after
+`η → 0` under the integral. Proof: no counterterm graph for `k < 2` ([R.15a.3.p2d]); for `k = 2`
+[R.15a.3.p2e] and [R.15a.3.p2f]. -/
 theorem sum_ctGraphs_remainderUVValueD_eq_zero (ren : MSbarScheme th radialDimReg)
-    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hLR : LeadingRegions.InclusiveDIS ren T)
     {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε = 0 := by
-  sorry
+  rcases Nat.lt_or_ge k 2 with hk2 | hk2
+  · refine Eventually.of_forall fun Q => Eventually.of_forall fun ε => ?_
+    refine Finset.sum_eq_zero fun Γ hΓ => ?_
+    obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
+    exact absurd (two_le_of_mem_disGraphs_hasCt hm hc) (by omega)
+  obtain rfl : k = 2 := le_antisymm hk hk2
+  filter_upwards [sum_ctGraphs_evalD_eq_zero ren hren T hT i x hμr] with Q hQ
+  filter_upwards [hQ] with ε hε
+  refine (Finset.sum_congr rfl fun Γ hΓ => ?_).trans hε
+  obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
+  exact remainderUVValueD_ct_eq_evalD ren T hm hc i x Q μr ε
 
 /-- **[R.15a.3.p3] (TODO) The UV subtractions of the graphs without counterterm vertices cancel in
 the limit** (B53 items 1, 3 and route (ii)): for the hypotheses of [R.15a] and all large `Q`, the
@@ -525,7 +587,7 @@ theorem tendsto_sum_remainderUVValueD (ren : MSbarScheme th radialDimReg)
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k,
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
-  filter_upwards [sum_ctGraphs_remainderUVValueD_eq_zero ren hren T hLR hk i x hμr,
+  filter_upwards [sum_ctGraphs_remainderUVValueD_eq_zero ren hren T hT hLR hk i x hμr,
     tendsto_sum_nonCtGraphs_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr]
     with Q h2 h3
   have h2' : Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter

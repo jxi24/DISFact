@@ -492,4 +492,35 @@ theorem termEvalDBare_of_preIntegrandD_eq_zero {Γ : CutGraph nf} (D : DimReg) (
     simp only [GE.termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero]
     rw [tendsto_const_nhds.limUnder_eq, mul_zero]
 
+/-- **[R.15a.3.p2g] The `iη` factor of a counterterm insertion drops out under the integral**
+(B54, step 4): for an integrable `f` and a real `g` that is nonzero almost everywhere,
+`∫ f · g/(g + iη) → ∫ f` as `η → 0⁺` (dominated convergence, `|g/(g + iη)| ≤ 1`). With `g = k²` this
+is the limit that pairs the `ctQuark` graph with its `ctCurrent` partner. -/
+theorem tendsto_integral_mul_div_add_I {α : Type*} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
+    {f : α → ℂ} {g : α → ℝ} (hf : MeasureTheory.Integrable f μ) (hg : Measurable g)
+    (h0 : ∀ᵐ a ∂μ, g a ≠ 0) :
+    Tendsto (fun η : ℝ => ∫ a, f a * ((g a : ℂ) / ((g a : ℂ) + η * I)) ∂μ) (𝓝[>] 0)
+      (𝓝 (∫ a, f a ∂μ)) := by
+  have hle : ∀ (η : ℝ) (a : α), ‖(g a : ℂ) / ((g a : ℂ) + η * I)‖ ≤ 1 := by
+    intro η a
+    rw [norm_div]
+    refine div_le_one_of_le₀ ?_ (norm_nonneg _)
+    have := Complex.abs_re_le_norm ((g a : ℂ) + η * I)
+    simpa using this
+  refine MeasureTheory.tendsto_integral_filter_of_dominated_convergence (fun a => ‖f a‖) ?_ ?_
+    hf.norm ?_
+  · refine Eventually.of_forall fun η => hf.aestronglyMeasurable.mul ?_
+    exact (by fun_prop : Measurable fun a => (g a : ℂ) / ((g a : ℂ) + η * I)).aestronglyMeasurable
+  · refine Eventually.of_forall fun η => Eventually.of_forall fun a => ?_
+    rw [norm_mul]
+    exact mul_le_of_le_one_right (norm_nonneg _) (hle η a)
+  · filter_upwards [h0] with a ha
+    have hga : (g a : ℂ) ≠ 0 := by exact_mod_cast ha
+    have hden : Tendsto (fun η : ℝ => (g a : ℂ) + (η : ℂ) * I) (𝓝 0) (𝓝 (g a : ℂ)) := by
+      have := ((Complex.continuous_ofReal.tendsto (0 : ℝ)).mul_const I).const_add (g a : ℂ)
+      rwa [Complex.ofReal_zero, zero_mul, add_zero] at this
+    have hlim := ((tendsto_const_nhds (x := (g a : ℂ))).div hden hga).const_mul (f a)
+    rw [div_self hga, mul_one] at hlim
+    exact hlim.mono_left nhdsWithin_le_nhds
+
 end DISFact
