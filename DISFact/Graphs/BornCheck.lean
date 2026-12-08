@@ -1,6 +1,7 @@
 import DISFact.Renorm.Hypotheses
 import DISFact.DimReg.WilsonAxioms
 import DISFact.Graphs.GraphExprExamples
+import DISFact.Graphs.PartonicValues
 
 /-!
 # Chapter 3 — Born normalization check (Q-G5, Q-G8)

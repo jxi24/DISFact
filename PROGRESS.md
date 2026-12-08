@@ -1235,8 +1235,32 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.34a | `DISFact.quarkSelfEnergy` | `DISFact/Graphs/FeynmanRules.lean` | def | def | One-loop renormalized off-shell quark self-energy |
 | G.37/G.38 | `DISFact.partonicTreeLegs` | `DISFact/Graphs/FeynmanRules.lean` | def | def | External pair of a partonic tree |
 | G.37/G.38 | `DISFact.partonicTreeDelta` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Endpoint term of one labelled graph |
-| G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic target |
-| G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target `a` |
+| G.37.E1 | `DISFact.PartonicEval.momentum` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E2 | `DISFact.PartonicEval.momentum_sq` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E3 | `DISFact.PartonicEval.pinExternal` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E4 | `DISFact.PartonicEval.lineMomentum_pinExternal` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E5 | `DISFact.PartonicEval.quarkDensity` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E6 | `DISFact.PartonicEval.bornCutSq` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E7 | `DISFact.PartonicEval.disTree` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E9 | `DISFact.PartonicEval.pdfTree` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E11 | `DISFact.PartonicEval.seIntegrand_onShell` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E12 | `DISFact.PartonicEval.quarkSelfEnergy_onShell` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E13 | `DISFact.PartonicEval.externalFieldFactor` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E14 | `DISFact.PartonicEval.externalFieldFactor_quark` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E15 | `DISFact.PartonicEval.gluonDensity` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E16 | `DISFact.PartonicEval.oneParticleCut` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E17 | `DISFact.PartonicEval.twoParticleCut` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E18 | `DISFact.PartonicEval.fusionCycle` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E19 | `DISFact.PartonicEval.fusionEnd` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E20 | `DISFact.PartonicEval.fusionPreIntegrand` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E21 | `DISFact.PartonicEval.externalInsertion` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E22 | `DISFact.PartonicEval.treeResidue` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E1 | `DISFact.PartonicEval.gluonOperatorLinear` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E2 | `DISFact.PartonicEval.gluonOperatorLinear_born` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/PartonicValues.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic target |
+| G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/PartonicValues.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target `a` |
+| G.37.E8 | `DISFact.PartonicEval.disTree_eq` | `DISFact/Graphs/PartonicValues.lean` | theorem | proved |  |
+| G.37.E10 | `DISFact.PartonicEval.pdfTree_eq` | `DISFact/Graphs/PartonicValues.lean` | theorem | proved |  |
 | G.1 | `DISFact.QCDTheory` | `DISFact/Graphs/Graph.lean` | structure | def | QCD with photon couplings |
 | G.2 | `DISFact.Parton` | `DISFact/Graphs/Graph.lean` | inductive | def | Parton species |
 | G.3 | `DISFact.StructFn` | `DISFact/Graphs/Graph.lean` | inductive | def | Structure-function label |

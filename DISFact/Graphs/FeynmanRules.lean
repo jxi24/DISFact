@@ -16,9 +16,8 @@ Graph values are defined from QCD Feynman rules in covariant gauge with ghosts, 
 `F_i` projectors and Dirac/color traces taken before integrating, so that integrands are
 `ℂ`-valued (blueprint design choice "scalar integrands early").
 
-**TODO-def.** The partonic value maps below implement the tree endpoint terms. Their
-higher-order branches need the external-state evaluator described in B41. The conventions for
-graph values are collected in `NOTES/questions/INDEX.md`.
+The partonic value maps live in `PartonicValues.lean` (B42). The conventions for graph values
+are collected in `NOTES/questions/INDEX.md`.
 
 **Dimensional regularization in graph values** (decision of the project lead, 2026-12-02, B11):
 no Wick rotation. The light-cone components `k⁺, k⁻` of each loop momentum stay ordinary real
@@ -303,43 +302,5 @@ def partonicTreeLegs {nf : ℕ} (Γ : CutGraph nf) (a : Parton nf) : Prop :=
 /-- **[G.37/G.38] Endpoint term of one labelled graph** (Q-D2). -/
 noncomputable def partonicTreeDelta {nf : ℕ} (Γ : CutGraph nf) (c : ℂ) : CoeffFn :=
   ⟨c / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ)), 0, 0⟩
-
-/-- **[G.37] TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic
-target** `a` (the target blob replaced by external parton `a` states, spin and color averaged),
-used to define the coefficient functions. It is a distribution in the momentum fraction `z`
-(`δ(1 − z)`, plus-distributions and a regular part), hence `CoeffFn`-valued, with no `z`
-argument (decision Q-D5, 2026-12-02). Coefficient of `(g_s/4π)^{gPower Γ}`, with the labelling
-factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6, 2026-12-02).
-
-At tree level the external pair fixes the incoming momentum and the cut puts `z = 1`.
-The spin and colour averaged Born weights are `e_f²/2` for `F₁` and `e_f²` for `F₂` at
-the endpoint (Q9, Q-G5, B26). Higher orders need the partonic evaluator (B41). -/
-noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
-    (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) : CoeffFn :=
-  open Classical in
-  if Γ.g.gPower = 0 then
-    if Γ.IsDIS ∧ partonicTreeLegs Γ a then
-      match a with
-      | .quark f | .antiquark f =>
-        partonicTreeDelta Γ (((th.charge f : ℝ) : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1))
-      | .gluon => 0
-    else 0
-  else sorry
-
-/-- **[G.38] TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target
-`a`**, a distribution in the momentum fraction `z`, hence `CoeffFn`-valued with no `z` argument
-(decision Q-D5, 2026-12-02; the tree-level value is `δ(1 − z)`). Coefficient of
-`(g_s/4π)^{gPower Γ}`, with the labelling factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6,
-2026-12-02).
-
-The tree operator fixes the momentum fraction to one on the matching external state.
-At higher orders scalelessness must be derived for the loop terms in the partonic evaluator
-(B41). Q-G1 also calls for the external field counterterm contribution. -/
-noncomputable def partonicPDFValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
-    (a b : Parton th.nf) (Γ : CutGraph th.nf) (μ : ℝ) (ε : ℂ) : CoeffFn :=
-  open Classical in
-  if Γ.g.gPower = 0 then
-    if a = b ∧ Γ.IsPDF b ∧ partonicTreeLegs Γ a then partonicTreeDelta Γ 1 else 0
-  else sorry
 
 end DISFact

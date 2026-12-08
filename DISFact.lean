@@ -39,6 +39,7 @@ import DISFact.Graphs.PartonicVertex
 import DISFact.Graphs.PartonicReal
 import DISFact.Graphs.PartonicRealZ
 import DISFact.Graphs.PartonicEval
+import DISFact.Graphs.PartonicValues
 import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
 import DISFact.Graphs.GraphValues
