@@ -11,8 +11,9 @@ factor `1/(nV! · nH!)` (decisions Q-D2 and Q-D6, 2026-12-02).
 
 At tree level the external pair fixes the incoming momentum and the cut puts `z = 1`.
 The spin and colour averaged Born weights are `e_f²/2` for `F₁` and `e_f²` for `F₂` at
-the endpoint (Q9, Q-G5, B26). The order-two quark and gluon branches use the
-amputated evaluator. The antiquark branch (B49) and higher orders remain TODO. -/
+the endpoint (Q9, Q-G5, B26). The order-two branches use the amputated
+evaluator, including the antiquark branch with the B49 cut rule.
+Higher orders remain TODO. -/
 noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) : CoeffFn :=
   open Classical in
@@ -24,9 +25,7 @@ noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTe
       | .gluon => 0
     else 0
   else if Γ.g.gPower = 2 then
-    match a with
-    | .antiquark _ => sorry
-    | _ => PartonicEval.disOneLoop th D ct a Γ i Q μ ε
+    PartonicEval.disOneLoop th D ct a Γ i Q μ ε
   else sorry
 
 /-- **[G.38] TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target
@@ -37,7 +36,8 @@ noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTe
 
 The tree operator fixes the momentum fraction to one on the matching external state.
 The order-two branches keep the continued loop integrals explicit (B41).
-The gluon-on-gluon path (B44), mixed antiquark channels (B49), and higher orders remain TODO.
+The mixed antiquark channels use the physical spectator slash (B49).
+The gluon-on-gluon path (B44) and higher orders remain TODO.
 The external field counterterm is counted in the order-two sum. -/
 noncomputable def partonicPDFValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a b : Parton th.nf) (Γ : CutGraph th.nf) (μ : ℝ) (ε : ℂ) : CoeffFn :=
@@ -46,15 +46,11 @@ noncomputable def partonicPDFValue (th : QCDTheory) (D : DimReg) (ct : CounterTe
     if a = b ∧ Γ.IsPDF b ∧ partonicTreeLegs Γ a then partonicTreeDelta Γ 1 else 0
   else if Γ.g.gPower = 2 then
     match b with
-    | .quark _ => PartonicEval.fermionPDFOneLoop th D ct a b Γ μ ε
-    | .antiquark _ =>
-      match a with
-      | .gluon => sorry
-      | _ => PartonicEval.fermionPDFOneLoop th D ct a b Γ μ ε
+    | .quark _ | .antiquark _ => PartonicEval.fermionPDFOneLoop th D ct a b Γ μ ε
     | .gluon =>
       match a with
-      | .quark _ => PartonicEval.linearGluonPDF th D ct a Γ μ ε
-      | .antiquark _ | .gluon => sorry
+      | .quark _ | .antiquark _ => PartonicEval.linearGluonPDF th D ct a Γ μ ε
+      | .gluon => sorry
   else sorry
 
 namespace PartonicEval

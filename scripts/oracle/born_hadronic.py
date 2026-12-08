@@ -1,8 +1,8 @@
 """Exact leading-power check of GE.E26 against GE.E26a for an arbitrary target.
 
-The half-edge data are checked by BornCheck.handbag_chain_orientations. Read the
-cut numerator at the outgoing quark edge (GE.E22), with momenta opposite on
-paired edges (GE.6). Both currents are colour identities (N.R2), so the colour
+The half-edge data are checked by BornCheck.handbag_chain_orientations. GE.E22
+uses the left cut representative in both chains (B49). Both currents are colour
+identities (N.R2), so the colour
 deltas leave one common target colour. There is no closed fermion loop.
 """
 
@@ -15,7 +15,8 @@ from dirac_d import _contract_all, d
 def check_handbag(chain, left_cut, cut_partner):
     """Evaluate the coefficient of each target spin and diagonal colour entry."""
     first, cut, last = chain
-    sign = {left_cut: 1, cut_partner: -1}[cut]
+    physical_edge = {left_cut: left_cut, cut_partner: left_cut}[cut]
+    cut_slash = {left_cut: 1, cut_partner: -1}[physical_edge]
     qminus, x, charge = sp.symbols("qminus x e_f", positive=True)
     gamma_plus = (mgamma(0) + mgamma(3)) / sp.sqrt(2)
 
@@ -23,7 +24,7 @@ def check_handbag(chain, left_cut, cut_partner):
     currents = (sp.I * charge) * (-sp.I * charge)
     label = 1 / (sp.factorial(3) * sp.factorial(6))
     photon = ("i", "mu")
-    metric = _contract_all({(photon, "n", photon): sign * currents * qminus})
+    metric = _contract_all({(photon, "n", photon): cut_slash * currents * qminus})
     assert list(metric) == [("n",)]
     # GE.E23b: a_F2 tends to 2x/(d-2), b_F2/a_F2 = (d-1)/Ptilde^2.
     # Pslash gamma+ Pslash has fixed target scales so the b_F2 term is power suppressed.
@@ -33,7 +34,7 @@ def check_handbag(chain, left_cut, cut_partner):
     # Half-edges 0 and 1 are the target legs; pair[4] = 1, pair[3] = 0.
     row, column = {4: 1, 3: 0}[last], first
     # PDF matrix indices are ordered the same way as DIS in each channel.
-    assert (row, column) == ((1, 0) if sign == 1 else (0, 1))
+    assert (row, column) == ((1, 0) if cut == left_cut else (0, 1))
     for colour in range(3):
         # Independent symbols for both target spin indices, at identical momenta.
         amplitude = sp.Matrix(4, 4, lambda i, j: sp.Symbol(f"T_{i}{j}_{colour}"))
@@ -44,11 +45,17 @@ def check_handbag(chain, left_cut, cut_partner):
         # Q-G5: same target loop measure. The DIS cut gives pi/qminus times
         # the same plus-momentum delta as the PDF operator.
         cut_jacobian = sp.pi / qminus
-        assert sp.simplify(dis - sign * x * charge**2 * qminus / sp.pi * pdf) == 0
-        assert sp.simplify(cut_jacobian * dis - sign * x * charge**2 * pdf) == 0
-    return sign
+        assert sp.simplify(dis - x * charge**2 * qminus / sp.pi * pdf) == 0
+        assert sp.simplify(cut_jacobian * dis - x * charge**2 * pdf) == 0
 
 
 if __name__ == "__main__":
-    for name, chain in (("quark", (0, 2, 4)), ("antiquark", (1, 5, 3))):
-        print(f"{name} hadronic Born / tree PDF sign: {check_handbag(chain, 2, 5):+d}")
+    import argparse
+
+    chains = {"quark": (0, 2, 4), "antiquark": (1, 5, 3)}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("channel", nargs="?", choices=chains)
+    args = parser.parse_args()
+    for name in (chains if args.channel is None else [args.channel]):
+        check_handbag(chains[name], 2, 5)
+        print(f"{name} hadronic Born / tree PDF coefficient: +x e_f²")

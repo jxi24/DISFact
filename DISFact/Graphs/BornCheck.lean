@@ -92,8 +92,8 @@ theorem handbag_chain_orientations {nf : ℕ} (f : Fin nf) (k : Kin nf) (hk : k.
     closedFermionLoops, FieldKind.dual]
   exact ⟨rfl, rfl⟩
 
-/-- **[H.B1]** The antiquark numerator reads the negative of the momentum used by its cut
-measure. This uses [GE.6] on the unmodified propagator momenta of [GE.12a]. -/
+/-- **[H.B1]** The two half-edge momenta of the antiquark cut are opposite by [GE.6].
+Its numerator uses the left representative by the B49 decision. -/
 theorem antiHandbag_cut_momentum {nf : ℕ} (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (antiHandbag f)) (L : FullLoop (antiHandbag f)) :
     (Term.base k R).propMom 5 L = lcNeg ((Term.base k R).propMom 2 L) := by
@@ -102,6 +102,23 @@ theorem antiHandbag_cut_momentum {nf : ℕ} (f : Fin nf) (k : Kin nf)
   simp [Term.propMom, Term.base, MomSub.id_apply, lineMomentum, hl, hq,
     zlin, lcAdd, lcNeg, lcZsmul, Finset.sum_neg_distrib]
   exact ⟨add_comm _ _, add_comm _ _, add_comm _ _⟩
+
+/-- **[H.B1]** The cut line in either Born chain uses the physical slash at half-edge
+`2`, including its regulated component. The antiquark chain traverses it from `5`. -/
+theorem handbag_quarkLineD {nf : ℕ} (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (handbag f)) (S : MomentumRouting (antiHandbag f))
+    (H : HardSplit (handbag f)) (A : HardSplit (antiHandbag f)) (η : ℝ) :
+    quarkLineD (Term.base k R) H η 2 = momLine (Term.base k R) H 2
+      ((Term.base k R).propMom 2 H.loops) ∧
+    quarkLineD (Term.base k S) A η 5 = momLine (Term.base k S) A 2
+      ((Term.base k S).propMom 2 A.loops) := by
+  constructor
+  · let slash := momLine (Term.base k R) H 2 ((Term.base k R).propMom 2 H.loops)
+    change fmul (matLine 1) (fmul slash (matLine 1)) = slash
+    simp [slash, matLine, fone, fmul, momLine]
+  · let slash := momLine (Term.base k S) A 2 ((Term.base k S).propMom 2 A.loops)
+    change fmul (matLine 1) (fmul slash (matLine 1)) = slash
+    simp [slash, matLine, fone, fmul, momLine]
 
 /-- **[H.B1]** The [GE.E24g] metric contraction of the Born numerator,
 before multiplying by the photon projector and the cut measure. -/
@@ -132,8 +149,22 @@ theorem born_metric_eq_pdf_junction {nf : ℕ} {Γ : CutGraph nf} (H : HardSplit
   field_simp [sub_ne_zero.mpr hd]
   ring
 
-/-- **[H.B1] (TODO) Born normalization check (Q-G5, Q-G8).** Waits for [GE.15] `termEvalD` with
-PDF terms and the antiquark-left DIS chain (PR #24). At `g_s⁰` the DIS sum is, at leading power,
+/-- **[H.B1]** Multiplication by the leading cut Jacobian gives the same coefficient
+`x e_f²` for the quark and antiquark tree operators with the physical cut slash. -/
+theorem born_metric_eq_pdf_after_cut {nf : ℕ} {Γ : CutGraph nf} (H : HardSplit Γ)
+    (j : ℕ) (d e x qm : ℂ) (hd : d ≠ 2) (hqm : qm ≠ 0) (v : Fin 4 → ℂ) :
+    ((Real.pi : ℂ) / qm) • ((-(2 * x / (d - 2)) / (4 * Real.pi : ℂ)) •
+        flatMatD H d [(e ^ 2 * qm, [.idx j, .vec v, .idx j])]) =
+      (x * e ^ 2) • flatMatD H d [(1 / 2, [.vec v])] := by
+  have he := born_metric_eq_pdf_junction H j d 1 e x qm hd v
+  simp only [one_mul] at he
+  rw [he, smul_smul]
+  congr 1
+  have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_pos.ne'
+  field_simp <;> ring
+
+/-- **[H.B1] (TODO) Born normalization check (Q-G5, Q-G8).** The integrand check uses
+[GE.E22] with the B49 cut rule. At `g_s⁰` the DIS sum is, at leading power,
 `F₂⁽⁰⁾ = x Σ_f e_f² (f_q + f_q̄)` with the bare tree-level PDFs of [H2.d3] (Q9 at lowest order,
 Q-G29 for the quark-left legs, Q-G8 for the antiquark-left legs).
 * At `g_s⁰` there is no loop other than the target legs, which are integrated in four dimensions,

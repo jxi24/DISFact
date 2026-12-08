@@ -216,7 +216,10 @@ the external gluons. Use the collinear `r = 0` split, with external momentum
 already pinned and photon momentum matching that of `t`. After contracting
 the two projectors the trace is a transverse scalar, so the radius can be
 represented along the first physical transverse axis. This keeps all powers
-of the radius, including the quartic terms in the four quark propagators. -/
+of the radius, including the quartic terms in the four quark propagators.
+Closed trace sign, old → new, B49 decision 2026-12-08: the virtual fermion-loop minus
+with a backward antiquark cut slash → the positive spin-sum trace with two
+positive-energy cut slashes. -/
 noncomputable def fusionPreIntegrand (t : Term Γ) (H : HardSplit Γ) (P q : LC)
     (hL hR : Fin Γ.g.nH) (η : ℝ) (d : ℂ) : ℂ :=
   open Classical in
@@ -244,7 +247,7 @@ noncomputable def fusionPreIntegrand (t : Term Γ) (H : HardSplit Γ) (P q : LC)
       (flatMatD radial d (flat.filter fun term => decide (term.1 ≠ 0))).trace
     let ab := photonSplit d P q t.kin.Q t.kin.i
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-    label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
+    label * (1 / (4 * Real.pi : ℂ)) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ ∧
           spin4 (Γ.g.field hL) (σ hL).1 = 0 ∧ spin4 (Γ.g.field hR) (σ hR).1 = 0),
         colorFactorD t σ *
@@ -437,8 +440,8 @@ noncomputable def disEndpoint (D : DimReg) (t : Term Γ) (L : FullLoop Γ) (ε :
       | .one _ c => virtualLoop D t L c (quarkDISNumerator t) ε
       | .other => 0)
 
-/-- **[G.37.E33]** The order-two amputated DIS graph value for a quark or
-gluon target. The remaining cut constraint selects the endpoint or
+/-- **[G.37.E33]** The order-two amputated DIS graph value for a quark,
+antiquark or gluon target. The remaining cut constraint selects the endpoint or
 two-particle branch. -/
 noncomputable def disOneLoop (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) : CoeffFn :=
@@ -498,7 +501,10 @@ noncomputable def quarkPDFNumerator (t : Term Γ) (H : HardSplit Γ)
 
 /-- **[G.38.E6]** Close the fermion chain through the PDF operator for a
 gluon external state. The two quark-gluon vertices are contracted with the
-CDR gluon density, and the spectator's cut quark line lies on the cycle. -/
+CDR gluon density, and the spectator's cut fermion line lies on the cycle.
+Closed trace sign, old → new, B49 decision 2026-12-08: the loop minus paired
+with the flow-directed spectator slash → the positive spin-sum trace with
+the physical spectator slash and the tree-normalized PDF junction. -/
 noncomputable def closedPDFNumerator (t : Term Γ) (b : Parton nf) (hL hR : Fin Γ.g.nH)
     (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   open Classical in
@@ -521,7 +527,7 @@ noncomputable def closedPDFNumerator (t : Term Γ) (b : Parton nf) (hL hR : Fin 
       let flat := fmul (chainLineD t H η .metric path ch) (pdfJunction s)
       (flatMatD H d (flat.filter fun term => decide (term.1 ≠ 0))).trace
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-    (-label) * eikLinesD t H η *
+    label * eikLinesD t H η *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ ∧
           spin4 (Γ.g.field hL) (σ hL).1 = 0 ∧ spin4 (Γ.g.field hR) (σ hR).1 = 0),
         colorFactorD t σ *
@@ -642,8 +648,8 @@ noncomputable def linearGluonPDFNumerator (t : Term Γ) (z : ℝ)
       (M * DiracModel4.slashM (cvec (momentum 1))).trace
   | _, _ => 0
 
-/-- **[G.38.E10]** Real linear-gluon PDF on an external quark. The Wilson
-line is cut between the two field strengths and the quark is the cut
+/-- **[G.38.E10]** Real linear-gluon PDF on an external quark or antiquark. The Wilson
+line is cut between the two field strengths and the fermion is the cut
 spectator. -/
 noncomputable def linearGluonPDF (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a : Parton th.nf) (Γ : CutGraph th.nf) (μ : ℝ) (ε : ℂ) : CoeffFn :=

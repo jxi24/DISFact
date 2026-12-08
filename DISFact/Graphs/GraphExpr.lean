@@ -2635,7 +2635,8 @@ theorem ltCoeff_eq_sum (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.
 
 /-- **[GE.E22] Quark line as a flat line** (the `d`-dimensional [GE.E10a]): `ins · N · ins`.
 * On target legs `N = 1`.
-* On a cut line `N = p̸`.
+* Cut numerator, old → new, B49 decision 2026-12-08: outgoing-quark slash → positive-energy
+  slash, using the left half-edge [GE.E14f] for both momentum components.
 * Otherwise `N = i p̸/(p² + iη)`, conjugated right of the cut, with `p²` from [GE.E21c].
 * Virtual-loop lines [GE.E8b] keep the full off-shell numerator `p̸` (B40, project lead
   2026-12-07; old: the on-shell numerator `p⁻ = (p_T² − c² l_reg²)/(2p⁺)`, Q-G2).
@@ -2646,13 +2647,12 @@ noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : F
   let tgt : Bool := Γ.g.kind (Γ.g.vtx ho) == .target || Γ.g.kind (Γ.g.vtx hi) == .target
   let cut : Bool := Canon.isCut Γ ho
   let left : Bool := Γ.side (Γ.g.vtx ho)
-  let pp : LC := t.propMom ho H.loops
-  let v : LC := pp
+  let hc := if left then ho else hi
   let N : List (Chain.FTerm (Fin 4 → ℂ)) :=
     if tgt then fone
-    else if cut then momLine t H ho v
+    else if cut then momLine t H hc (t.propMom hc H.loops)
     else fsmul (Chain.sideConj left Complex.I /
-        Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H ho v)
+        Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H ho (t.propMom ho H.loops))
   fmul (matLine (t.ins hi)) (fmul N (matLine (t.ins ho)))
 
 /-- **[GE.E23] End of a gluon numerator term:** a Lorentz label shared with the other end

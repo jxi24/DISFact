@@ -57,6 +57,23 @@ theorem realEmission_agreement (th : QCDTheory) (ct : CounterTerms th.nf) (f : F
         ring
   sorry
 
+/-- **[G.37.G9.check]** A two-particle gluon-target graph contributes
+only to the regular part. -/
+private theorem disOneLoop_gluon_twoCuts_parts (th : QCDTheory) (ct : CounterTerms th.nf)
+    (Γ : CutGraph th.nf) (Q μ : ℝ) (ε : ℂ) (h₁ h₂ : Fin Γ.g.nH)
+    (hc : cutReps (Γ := Γ) = [h₁, h₂]) :
+    let C := disOneLoop th radialDimReg ct .gluon Γ .F2 Q μ ε
+    C.delta = 0 ∧ C.plus = 0 := by
+  classical
+  simp only [disOneLoop, hc]
+  split_ifs
+  · split
+    · exact ⟨rfl, rfl⟩
+    · split_ifs
+      · exact ⟨rfl, rfl⟩
+      · split <;> exact ⟨rfl, rfl⟩
+  all_goals exact ⟨rfl, rfl⟩
+
 /-- **[G.37.G9.check]** (TODO) The labelled fusion graphs sum to the gluon
 coefficient, weighted by the squared charge of each produced flavour. -/
 theorem gluonFusion_agreement (th : QCDTheory) (ct : CounterTerms th.nf)
@@ -66,6 +83,42 @@ theorem gluonFusion_agreement (th : QCDTheory) (ct : CounterTerms th.nf)
       FR.pair (partonicDISValue th radialDimReg ct .gluon Γ .F2 Q μ ε) φ) =
       (∑ f : Fin th.nf, (th.charge f : ℂ) ^ 2) *
         FR.pair (PartonicR.gluonC2Coeff μ (Q ^ 2) ε) (fun z => (z : ℂ) * φ z) := by
+  classical
+  let s := (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2)
+  let C := fun Γ => partonicDISValue th radialDimReg ct .gluon Γ .F2 Q μ ε
+  let chargeSq : ℂ := ∑ f : Fin th.nf, (th.charge f : ℂ) ^ 2
+  change (∑ Γ ∈ s, FR.pair (C Γ) φ) = chargeSq *
+    FR.pair (PartonicR.gluonC2Coeff μ (Q ^ 2) ε) (fun z => (z : ℂ) * φ z)
+  have hparts (Γ) (hΓ : Γ ∈ s) : (C Γ).delta = 0 ∧ (C Γ).plus = 0 := by
+    obtain ⟨hmem, hlen⟩ := Finset.mem_filter.mp hΓ
+    have hg : Γ.g.gPower = 2 := by
+      simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hmem
+      exact hmem.2
+    obtain ⟨h₁, h₂, hc⟩ := List.length_eq_two.mp hlen
+    simpa [C, partonicDISValue, hg] using disOneLoop_gluon_twoCuts_parts th ct Γ Q μ ε h₁ h₂ hc
+  rw [PartonicR.pair_gluonC2Coeff]
+  suffices h :
+      (∀ Γ ∈ s, IntervalIntegrable (C Γ).reg volume 0 1) ∧
+      (∀ z ∈ Ioo (0 : ℝ) 1, (∑ Γ ∈ s, (C Γ).reg z) =
+        chargeSq * ((z : ℂ) * PartonicR.gluonC2 μ (Q ^ 2) ε z)) by
+    obtain ⟨hgraph, hsum⟩ := h
+    calc
+      _ = ∑ Γ ∈ s, ∫ z in (0 : ℝ)..1, (C Γ).reg z * φ z := by
+        apply Finset.sum_congr rfl
+        intro Γ hΓ
+        obtain ⟨hd, hp⟩ := hparts Γ hΓ
+        simp [FR.pair, hd, hp]
+      _ = ∫ z in (0 : ℝ)..1, ∑ Γ ∈ s, (C Γ).reg z * φ z :=
+        (intervalIntegral.integral_finsetSum fun Γ hΓ =>
+          (hgraph Γ hΓ).mul_continuousOn hφ).symm
+      _ = _ := by
+        rw [← intervalIntegral.integral_const_mul]
+        apply intervalIntegral.integral_congr_uIoo
+        rw [uIoo_of_le zero_le_one]
+        intro z hz
+        dsimp only
+        rw [← Finset.sum_mul, hsum z hz]
+        ring
   sorry
 
 /-- **[G.37.V6.check]** A single cut in the order-two quark evaluator contributes
