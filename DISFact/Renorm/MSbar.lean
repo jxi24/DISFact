@@ -126,10 +126,11 @@ instance : Zero CoeffFn := ⟨⟨0, 0, 0⟩⟩
 def deltaOne : CoeffFn := ⟨1, 0, 0⟩
 
 /-- **[R.5a] Regular coefficient function** (decision Q15). The function `g` under the plus
-prescription is singular only at `z = 1`: it is integrable on `(0, 1 − δ]` for every `δ`, and
+prescription is integrable on `(0, 1 − δ]` for every `δ ∈ (0, 1)`, and
 `(1 − z) g(z)` is integrable on `(0, 1]` (this allows `[log^k(1−z)/(1−z)]₊`). The regular part `h`
-is integrable on `[δ, 1]` for every `δ > 0` (small-`z` terms such as `1/z` belong here). With this,
-every integral in `conv` is a genuine integral for `x ∈ (0, 1)` and Hölder-continuous `f`. -/
+is integrable on `[δ, 1]` for every `δ > 0` (small-`z` terms such as `1/z` belong here).
+For `x ∈ (0, 1)` the fields suffice for the integrals in `conv` if `f` is bounded and measurable
+on `[x, 1]` and satisfies `‖f(y) − f(x)‖ ≤ L |y − x|` for `y` just to the right of `x`. -/
 structure Regular (C : CoeffFn) : Prop where
   plus_int : ∀ δ ∈ Set.Ioo (0 : ℝ) 1, MeasureTheory.IntegrableOn C.plus (Set.Ioc 0 (1 - δ))
   plus_weighted :
@@ -152,7 +153,9 @@ end CoeffFn
 
 /-- **[R.8] Mellin convolution** `(C ⊗ f)(x) = ∫_x^1 (dz/z) C(z) f(x/z)`, with the plus
 prescription written out:
-`c f(x) + ∫_x^1 g(z)(f(x/z)/z − f(x)) dz − f(x) ∫_0^x g(z) dz + ∫_x^1 h(z) f(x/z) dz/z`. -/
+`c f(x) + ∫_x^1 g(z)(f(x/z)/z − f(x)) dz − f(x) ∫_0^x g(z) dz + ∫_x^1 h(z) f(x/z) dz/z`.
+The interval integrals are totalized. For their distributional interpretation, establish
+integrability for the given coefficient and test function. -/
 noncomputable def conv (C : CoeffFn) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
   C.delta * f x
     + (∫ z in x..1, C.plus z * (f (x / z) / z - f x))

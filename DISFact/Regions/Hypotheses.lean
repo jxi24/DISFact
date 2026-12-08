@@ -246,11 +246,40 @@ structure ApproximatorBounds (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     ∀ (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ), 0 < μr → ∀ G ∈ forwardGraphs th.nf k,
       DimRegContinuityAt ren T k i x μr G
 
+/-- **[H3.1.d1a]** Where the index-independent Gaussian can have a nonzero amplitude:
+each allowed exchange has positive sign. -/
+private def GaussLegs {nf : ℕ} (legs : List (FieldKind nf × Bool)) : Prop :=
+  ∀ s : TargetLegSwap legs, (legs.get s.i).1.exchangeSign = 1
+
+/-- **[H3.1.d1b]** A quark on the left and an antiquark on the right admit no identical-leg swap. -/
+private theorem noSwap_quarkPair {nf : ℕ} {f g : Fin nf}
+    (s : TargetLegSwap [(.quark f, true), (.antiquark g, false)]) : False := by
+  have he := congrArg Prod.snd s.identical
+  have hne := s.distinct
+  generalize s.i = i at he hne
+  generalize s.j = j at he hne
+  fin_cases i <;> fin_cases j <;> first | exact hne rfl | cases he
+
+/-- **[H3.1.d1c]** The Gaussian accepts the quark-pair leg list. -/
+theorem gaussLegs_quarkPair {nf : ℕ} (f : Fin nf) :
+    GaussLegs [(.quark f, true), (.antiquark f, false)] :=
+  fun s => (noSwap_quarkPair s).elim
+
+/-- **[H3.1.d1d]** Side-restricted sums are invariant under swapping identical same-side legs. -/
+private theorem TargetLegSwap.sum_side {nf : ℕ} {legs : List (FieldKind nf × Bool)}
+    (s : TargetLegSwap legs) {A : Type*} [AddCommMonoid A] (side : Bool)
+    (v : Fin legs.length → A) :
+    (∑ j with (legs.get j).2 = side, v (s.perm j)) =
+      ∑ j with (legs.get j).2 = side, v j := by
+  simp only [Finset.sum_filter]
+  simpa only [s.get_perm] using
+    Equiv.sum_comp s.perm (fun j => if (legs.get j).2 = side then v j else 0)
+
 /-- **[H3.1.d1] Witness target for H3.1:** `P⁺ = m = 1`, and for every leg list the Gaussian
 `∏ⱼ exp(−(|kⱼ⁻| P⁺ + |kⱼ_T|²)/m²)` in `k⁻`, `k_T` on the collinear scale, times the indicator
 that the total left plus momentum is in `(0, P⁺]`, every leg has `|kⱼ⁺| ≤ P⁺`, and momentum is
-conserved across the cut (left total = right total, componentwise). Spin and color labels are
-ignored. -/
+conserved across the cut (left total = right total, componentwise). The amplitude is independent of
+spin and colour and vanishes on lists with repeated identical same-side fermions (B45). -/
 noncomputable def gaussTarget (nf : ℕ) : TargetSubgraph nf where
   Pplus := 1
   Pplus_pos := one_pos
@@ -258,7 +287,7 @@ noncomputable def gaussTarget (nf : ℕ) : TargetSubgraph nf where
   m_pos := one_pos
   amp legs ks _ _ :=
     open Classical in
-    if 0 < ∑ j with (legs.get j).2 = true, (ks j).plus ∧
+    if GaussLegs legs ∧ 0 < ∑ j with (legs.get j).2 = true, (ks j).plus ∧
         ∑ j with (legs.get j).2 = true, (ks j).plus ≤ 1 ∧ (∀ j, |(ks j).plus| ≤ 1) ∧
         ((∑ j with (legs.get j).2 = true, (ks j).plus) =
             ∑ j with (legs.get j).2 = false, (ks j).plus ∧
@@ -268,6 +297,22 @@ noncomputable def gaussTarget (nf : ℕ) : TargetSubgraph nf where
             ∑ j with (legs.get j).2 = false, (ks j).perp) then
       ((∏ j, Real.exp (-((|(ks j).minus| * 1 + ‖(ks j).perp‖ ^ 2) / 1 ^ 2)) : ℝ) : ℂ)
     else 0
+  amp_exchange := by
+    classical
+    intro legs s ks spins colors
+    change (if _ then _ else _) = _ * (if _ then _ else _)
+    simp only [Function.comp_apply]
+    have hplus : (∀ j, |(ks (s.perm j)).plus| ≤ 1) ↔ ∀ j, |(ks j).plus| ≤ 1 :=
+      ⟨fun h j => by simpa using h (s.perm.symm j), fun h j => h (s.perm j)⟩
+    simp only [hplus,
+      s.sum_side true (fun j => (ks j).plus), s.sum_side false (fun j => (ks j).plus),
+      s.sum_side true (fun j => (ks j).minus), s.sum_side false (fun j => (ks j).minus),
+      s.sum_side true (fun j => (ks j).perp), s.sum_side false (fun j => (ks j).perp),
+      Equiv.prod_comp s.perm (fun j => Real.exp (-((|(ks j).minus| * 1 +
+        ‖(ks j).perp‖ ^ 2) / 1 ^ 2)))]
+    split_ifs with h
+    · rw [h.1 s, one_mul]
+    · rw [mul_zero]
 
 /-- **[H3.1.a] A Gaussian falls faster than any power:** for `u ≥ 0` and every real `N`,
 `e^{−u} ≤ e · ⌈N⌉! · (1 + u)^{−N}` (from `xⁿ/n! ≤ eˣ`). -/
@@ -530,7 +575,7 @@ theorem gaussTarget_leg_le (nf : ℕ) {legs : List (FieldKind nf × Bool)}
     (h : (gaussTarget nf).amp legs ks spins colors ≠ 0) : ∀ j, |(ks j).plus| ≤ 1 := by
   simp only [gaussTarget] at h
   split_ifs at h with hc
-  · exact hc.2.2.1
+  · exact hc.2.2.2.1
   · exact absurd rfl h
 
 /-- **[H3.1.a1]** Pointwise bound of `gaussTarget`:
@@ -556,17 +601,17 @@ theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScal
   support legs ks spins colors h := by
     simp only [gaussTarget] at h ⊢
     split_ifs at h with hc
-    · exact ⟨by simpa using hc.1, by simpa using hc.2.1⟩
+    · exact ⟨by simpa using hc.2.1, by simpa using hc.2.2.1⟩
     · exact absurd rfl h
   leg_support legs ks spins colors h := by
     simp only [gaussTarget] at h ⊢
     split_ifs at h with hc
-    · exact hc.2.2.1
+    · exact hc.2.2.2.1
     · exact absurd rfl h
   conservation legs ks spins colors h := by
     simp only [gaussTarget] at h ⊢
     split_ifs at h with hc
-    · exact hc.2.2.2
+    · exact hc.2.2.2.2
     · exact absurd rfl h
   decay := by
     refine ⟨1, one_pos, le_rfl, fun legs spins colors N =>
@@ -604,6 +649,11 @@ theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScal
     refine ⟨1, one_pos, le_rfl, fun legs spins colors δ hδ N =>
       ⟨2 * (2 * (Real.exp 1 * (Nat.ceil (max N 0 + 1)).factorial)) ^ legs.length *
         (2 ^ max N 0) ^ legs.length, fun ks ks' h h' => ?_⟩⟩
+    by_cases hlegs : GaussLegs legs
+    swap
+    · simp only [gaussTarget, hlegs, false_and, ite_false, sub_self, norm_zero,
+        TargetSubgraph.collinearDist, TargetSubgraph.decayWeight]
+      positivity
     have hle : ∀ k : Fin legs.length → LC, (gaussTarget nf).InteriorConserving δ legs k →
         ∀ j, |(k j).plus| ≤ 1 := by
       intro k hk j
@@ -619,7 +669,7 @@ theorem gaussTarget_collinearScaling (nf : ℕ) : (gaussTarget nf).CollinearScal
       split_ifs with hc
       · simp only [one_pow, div_one, mul_one]
         rw [← Real.exp_sum, Finset.sum_neg_distrib]
-      · exact absurd ⟨by linarith, by linarith, fun j => by linarith [(h3 j).2], h4⟩ hc
+      · exact absurd ⟨hlegs, by linarith, by linarith, fun j => by linarith [(h3 j).2], h4⟩ hc
     rw [hamp ks h, hamp ks' h', ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs,
       Real.rpow_one]
     have hD : ∑ j, (|(ks j).minus - (ks' j).minus| + ‖(ks j).perp - (ks' j).perp‖) ≤
@@ -662,7 +712,7 @@ theorem exists_collinearScaling_nontrivial (nf : ℕ) (f : Fin nf) :
   simp only [gaussTarget]
   split_ifs with hc
   · exact Complex.ofReal_ne_zero.2 (Finset.prod_pos fun j _ => Real.exp_pos _).ne'
-  · exact absurd (by simp [Finset.sum_filter, Fin.sum_univ_two, Fin.forall_fin_two]) hc
+  · exact absurd (by simp [Finset.sum_filter, Fin.sum_univ_two, Fin.forall_fin_two, gaussLegs_quarkPair]) hc
 
 /-! ### Joint non-vacuity: a quark-only witness (decision of the project lead, 2026-12-03)
 
@@ -693,21 +743,25 @@ noncomputable def TargetSubgraph.treeQuarkDensity {nf : ℕ} (T : TargetSubgraph
       (Fin.cons i (Fin.cons j finZeroElim)) (Fin.cons c (Fin.cons c finZeroElim))
 
 /-- **[H3.d6] Target with a reweighted amplitude:** the same `P⁺` and `m`, and the amplitude
-multiplied by a function `w` of the leg species, spins and colours (not of the momenta). -/
+multiplied by a momentum-independent function `w` invariant under identical-leg exchanges (B46). -/
 def TargetSubgraph.mulWeight {nf : ℕ} (T : TargetSubgraph nf)
     (w : (legs : List (FieldKind nf × Bool)) → ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
-      ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ) : TargetSubgraph nf :=
-  { T with amp := fun legs ks spins colors => w legs spins colors * T.amp legs ks spins colors }
+      ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ)
+    (hw : TargetLegAmplitude.ExchangeLaw (fun legs _ => w legs) (fun _ => 1)) : TargetSubgraph nf :=
+  { T with
+    amp := fun legs ks spins colors => w legs spins colors * T.amp legs ks spins colors
+    amp_exchange := T.weighted_amp_exchange _ hw }
 
 /-- **[H3.2] H3 is preserved by a bounded momentum-independent weight:** if `T` obeys H3 and
-`‖w‖ ≤ B`, then `T.mulWeight w` obeys H3, with the same exponents `η` and `α` and constants
-multiplied by `B`. -/
+`w` is permutation-invariant with `‖w‖ ≤ B`, then the reweighted target obeys H3 with the same
+exponents `η` and `α` and constants multiplied by `B`. -/
 theorem TargetSubgraph.CollinearScaling.mulWeight {nf : ℕ} {T : TargetSubgraph nf}
     (hT : T.CollinearScaling)
     (w : (legs : List (FieldKind nf × Bool)) → ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
       ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ)
+    (hw : TargetLegAmplitude.ExchangeLaw (fun legs _ => w legs) (fun _ => 1))
     {B : ℝ} (hB0 : 0 ≤ B) (hB : ∀ legs spins colors, ‖w legs spins colors‖ ≤ B) :
-    (T.mulWeight w).CollinearScaling where
+    (T.mulWeight w hw).CollinearScaling where
   support legs ks spins colors h := hT.support legs ks spins colors (right_ne_zero_of_mul h)
   leg_support legs ks spins colors h := hT.leg_support legs ks spins colors (right_ne_zero_of_mul h)
   conservation legs ks spins colors h :=
@@ -761,6 +815,21 @@ noncomputable def quarkPairWeight {nf : ℕ} (f : Fin nf) :
       else 0
   | _, _, _ => 0
 
+/-- **[H3.1.d2a]** The quark-pair weight is invariant under identical same-side swaps. -/
+theorem quarkPairWeight_exchange {nf : ℕ} (f : Fin nf) :
+    TargetLegAmplitude.ExchangeLaw (fun legs _ => quarkPairWeight f legs) (fun _ => 1) := by
+  intro legs s ks spins colors
+  simp only [one_mul]
+  have hzero : ∀ (sp : (j : Fin legs.length) → (legs.get j).1.spinIdx)
+      (co : (j : Fin legs.length) → (legs.get j).1.colorIdx),
+      quarkPairWeight f legs sp co = 0 := by
+    intro sp co
+    unfold quarkPairWeight
+    split
+    · exact (noSwap_quarkPair s).elim
+    · rfl
+  rw [hzero, hzero]
+
 /-- **[H3.1.c11]** The quark-only weight is bounded by `Σᵢⱼ ‖(γ⁻)ᵢⱼ‖`. -/
 theorem norm_quarkPairWeight_le {nf : ℕ} (f : Fin nf) (legs : List (FieldKind nf × Bool))
     (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
@@ -783,12 +852,12 @@ theorem norm_quarkPairWeight_le {nf : ℕ} (f : Fin nf) (legs : List (FieldKind 
 weight [H3.1.d2]. Only the quark pair `[(.quark f, true), (.antiquark f, false)]` has a nonzero
 amplitude, `(γ⁻)_{ij} δ_{cc'} exp(−(|k⁻| + |k_T|²))` on the support. -/
 noncomputable def gaussQuarkTarget (nf : ℕ) (f : Fin nf) : TargetSubgraph nf :=
-  (gaussTarget nf).mulWeight (quarkPairWeight f)
+  (gaussTarget nf).mulWeight (quarkPairWeight f) (quarkPairWeight_exchange f)
 
 /-- **[H3.1.e]** The quark-only witness obeys H3 ([H3.2] with [H3.1.b] and [H3.1.c11]). -/
 theorem gaussQuarkTarget_collinearScaling (nf : ℕ) (f : Fin nf) :
     (gaussQuarkTarget nf f).CollinearScaling :=
-  (gaussTarget_collinearScaling nf).mulWeight _
+  (gaussTarget_collinearScaling nf).mulWeight _ (quarkPairWeight_exchange f)
     (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
     (norm_quarkPairWeight_le f)
 
@@ -819,8 +888,9 @@ theorem gaussQuarkTarget_treeQuarkDensity (nf : ℕ) (f : Fin nf) :
     split_ifs with hc hg
     · simp [Fin.prod_univ_two]
       rfl
-    · exact absurd (by simp [Finset.sum_filter, Fin.sum_univ_two, Fin.forall_fin_two]; norm_num)
-        hg
+    · exact absurd (by
+        simp [Finset.sum_filter, Fin.sum_univ_two, Fin.forall_fin_two, gaussLegs_quarkPair]
+        norm_num) hg
     · exact absurd rfl hc
     · exact absurd rfl hc
   simp only [TargetSubgraph.treeQuarkDensity, hamp, Finset.sum_const, Finset.card_univ,

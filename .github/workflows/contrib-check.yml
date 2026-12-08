@@ -50,10 +50,28 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+      # Trusted signature script from the base branch, outside the Lean package.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: _base
+          sparse-checkout: scripts
+          persist-credentials: false
       - uses: leanprover/lean-action@v1
+      - name: Dump head signatures (script from base)
+        run: |
+          mkdir -p sigs
+          lake env lean _base/scripts/print_signatures.lean > sigs/head-sigs.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: head-sigs
+          path: sigs/head-sigs.txt
+          retention-days: 3
 
+  # Reuses the head build of job `build` and the base signatures stored by the push build of
+  # main (lean_action_ci.yml); it builds the base only if that cache entry is missing.
   freeze:
-    needs: scan
+    needs: [scan, build]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -61,29 +79,29 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
           persist-credentials: false
-      - uses: actions/checkout@v7
+      - name: Restore base signatures
+        id: sigs
+        uses: actions/cache/restore@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: head
-          persist-credentials: false
-      - name: Build base and dump signatures
+          path: sigs/base-sigs.txt
+          key: disfact-sigs-${{ github.event.pull_request.base.sha }}
+      - name: Build base (cache miss only)
+        if: steps.sigs.outputs.cache-hit != 'true'
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: base
           test: false
           lint: false
-      - name: Dump base signatures
+      - name: Dump base signatures (cache miss only)
+        if: steps.sigs.outputs.cache-hit != 'true'
         working-directory: base
-        run: lake env lean scripts/print_signatures.lean > ../base-sigs.txt
-      - name: Build head
-        uses: leanprover/lean-action@v1
+        run: |
+          mkdir -p ../sigs
+          lake env lean scripts/print_signatures.lean > ../sigs/base-sigs.txt
+      - uses: actions/download-artifact@v4
         with:
-          lake-package-directory: head
-          test: false
-          lint: false
-      - name: Dump head signatures (script from base)
-        working-directory: head
-        run: lake env lean ../base/scripts/print_signatures.lean > ../head-sigs.txt
+          name: head-sigs
+          path: sigs
       - name: Compare
         env:
           LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
@@ -91,7 +109,7 @@ jobs:
           flag=""
           if echo "$LABELS" | grep -q '"statement-change-approved"'; then flag="--approved"; fi
           set +e
-          python3 -I base/scripts/contrib_compare.py base-sigs.txt head-sigs.txt $flag > compare.md
+          python3 -I base/scripts/contrib_compare.py sigs/base-sigs.txt sigs/head-sigs.txt $flag > compare.md
           rc=$?
           cat compare.md >> "$GITHUB_STEP_SUMMARY"
           exit $rc

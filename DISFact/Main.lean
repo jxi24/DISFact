@@ -1,4 +1,5 @@
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.OneLoopCoeff
 
 /-!
 # Chapter 9 — Main theorem (P5)
@@ -14,8 +15,9 @@ what universality means.
 
 How the argument is wired in Lean (review of 2026-12-06):
 
-* [P5.1] `dis_factorization_oneLoop` (this file) picks `C := coeff ren` ([A.1]) with
-  `CoeffFn.Regular` from [A.3] `coeff_regular` (sorry), and applies
+* [P5.1] `dis_factorization_oneLoop` (this file) picks `C := oneLoopCoeff ren` ([P5.1.h1]) with
+  `CoeffFn.Regular` from [P5.1.h3] (using [P5.1.h2] `coeff_regular_oneLoop` at `j ≤ 1` and
+  `CoeffFn.regular_zero` above), and applies
 * [P5.1a] `oneLoop_bound_of_R15_P4_P3` (`Assembly/Factorize.lean`), which combines
   * [R.15] `F_eq_remainder_add_regionTerms` (sorry): `F` = ∑_Γ ∫ remainder + lim_ε ∑ region terms;
   * [P4] `tendsto_sum_regionTermValue` (sorry): the region terms tend to `∑ C ⊗ f`;
@@ -42,8 +44,8 @@ Q16):
   explicit parameter and `Parton` is `Parton th.nf`;
 * `C j i a : ℝ → ℝ → CoeffFn` is a function of `μ_r/Q` and `μ_f/Q` valued in distributions on
   `(0, 1]`;
-* the conclusion also asserts `CoeffFn.Regular` for every `C j i a rr rf` (approved, Q15), so `C`
-  is a genuine distribution and `conv` a genuine integral (no junk values);
+* the conclusion also asserts `CoeffFn.Regular` for every `C j i a rr rf` (approved, Q15).
+  Pairing those distributions with the PDFs in `conv` requires endpoint integrability estimates.
 * there is no abstract dim-reg functional: graph values use the project's own construction
   `radialDimReg` ([P0], radial continuation of the transverse integral; Wilson's axioms are the
   theorem [P0b], not a hypothesis), with no Wick rotation: `k⁺, k⁻` stay real integrals with
@@ -112,12 +114,15 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
               conv (C j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   -- The whole one-loop argument is [P5.1a] (`Assembly/Factorize.lean`): [R.15] and [P4] give the
-  -- same ε → 0 limit, and [P3] bounds the remainder. This proof only fixes `C := coeff ren` before
-  -- the target and adds `CoeffFn.Regular` ([A.3]). It is proved conditionally on the
-  -- unproved [R.15], [P4], [A.3] and the TODO-defs they use.
-  exact ⟨coeff ren, fun j i a rr rf => coeff_regular ren hren j i a rr rf,
-    fun T hT hfin hLR hPC k hk i x μr μf hμr hμf =>
-      oneLoop_bound_of_R15_P4_P3 ren hren T hT hfin hLR hPC hk i x hμr hμf⟩
+  -- same ε → 0 limit, and [P3] bounds the remainder. This proof fixes `C := oneLoopCoeff ren`
+  -- ([P5.1.h1]) before the target, proves `CoeffFn.Regular` via [P5.1.h3] (`coeff_regular_oneLoop`
+  -- [P5.1.h2] for `j ≤ 1` and `CoeffFn.regular_zero` above), and rewrites the `j ≤ k/2 ≤ 1` sum
+  -- with [P5.1.h4]. It is proved conditionally on the unproved [R.15], [P4], [P5.1.h2] and the
+  -- TODO-defs they use (independent of all-order [A.3]).
+  refine ⟨oneLoopCoeff ren, fun j i a rr rf => oneLoopCoeff_regular ren hren j i a rr rf,
+    fun T hT hfin hLR hPC k hk i x μr μf hμr hμf => ?_⟩
+  simpa only [sum_conv_oneLoopCoeff_eq ren T hk] using
+    oneLoop_bound_of_R15_P4_P3 ren hren T hT hfin hLR hPC hk i x hμr hμf
 
 /-- **[P5.V] (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a
 nontrivial target** (decision of the project lead, 2026-12-03). For every theory in Feynman gauge

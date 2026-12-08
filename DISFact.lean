@@ -40,6 +40,7 @@ import DISFact.Graphs.PartonicReal
 import DISFact.Graphs.PartonicRealZ
 import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
+import DISFact.Graphs.LegSymmetry
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.GraphExprExamples
 import DISFact.Graphs.CounterTermValues
@@ -69,6 +70,7 @@ import DISFact.Regions.Examples
 import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
 import DISFact.Regions.SpacelikeWitness
+import DISFact.Graphs.RelabelValue
 import DISFact.Graphs.TreePdfCollins
 import DISFact.Regions.TargetTop
 import DISFact.Ward.Eikonal
@@ -82,6 +84,7 @@ import DISFact.Graphs.SchemeConstants
 import DISFact.Graphs.OpenTasks
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
+import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.RemainderPieces

@@ -43,18 +43,52 @@ noncomputable def pdfBare (T : TargetSubgraph th.nf) (k : ℕ) (a : Parton th.nf
     (ε : ℂ) (ξ : ℝ) : ℂ :=
   ∑ Γ ∈ pdfGraphs th.nf a k, pdfGraphValue th D ren.ct T a Γ ξ μr ε
 
-/-- **[H2.d5] TODO-def. Re-expansion of the coupling** (decision Q16/(A)). `couplingPow j m ε ρ`
+/-- **[H2.d5] Leading coefficient of the coupling re-expansion** (Q-H2d5).
+The factor on each power of the coupling is `ρ^{−2ε}`, since the counterterm ratio is
+`1 + O(a_s)`. -/
+noncomputable def couplingPowDiagonal (j : ℕ) (ε : ℂ) (ρ : ℝ) : ℂ :=
+  ((ρ : ℂ) ^ (-2 * ε : ℂ)) ^ j
+
+/-- **[H2.d5] TODO-def (higher off-diagonal orders). Re-expansion of the coupling**
+(decisions Q16/(A), Q-H2d5). `couplingPow j m ε ρ`
 is the coefficient of `a_s(μ_r)^m` in `a_s(μ_f)^j` at `d = 4 − 2ε`, where `ρ = μ_f / μ_r`
 (indexed by powers of `a_s`, decision Q-D6, 2026-12-02). It
 comes from the `d`-dimensional relation between the renormalized couplings at the two scales,
-fixed by the bare coupling `g₀ = μ^ε S_ε^{−1/2} Z_g(a_s(μ), ε) g(μ)`, `a_s = α_s/(4π)` (Q3, Q8),
+fixed by the bare coupling `g₀ = μ^ε Z_g(a_s(μ), ε) g(μ)`, `a_s = α_s/(4π)` (Q3, B20 (a)),
 with `Z_g` built from the coupling
 counterterms in `ct`; it carries factors `ρ^{−2ε}` and is not a pure pole. It vanishes for
-`m < j`. Needs the coupling and `μ^{2ε}` conventions (`NOTES/questions.md` Q3, Q8).
+`m < j`. The MS-bar factor `S_ε = (4π)^ε/Γ(1−ε)` belongs to the counterterms (Q8).
 Reference for the expansion of the PDF at `μ_f` with the `μ_r` dependence: appendix of the
 project lead's thesis, https://d.lib.msu.edu/etd/6889. -/
 noncomputable def couplingPow (_ren : MSbarScheme th D) (j m : ℕ) (ε : ℂ) (ρ : ℝ) : ℂ :=
-  sorry
+  if m = j then couplingPowDiagonal j ε ρ
+  else if j = 0 ∨ m < j then 0
+  else sorry
+
+/-- **[H2.d5]** The coefficient on the diagonal uses only the leading coupling relation. -/
+@[simp] theorem couplingPow_diag (j : ℕ) (ε : ℂ) (ρ : ℝ) :
+    ren.couplingPow j j ε ρ = couplingPowDiagonal j ε ρ := by
+  simp [couplingPow]
+
+/-- **[H2.d5]** The constant term of the zeroth power is one. -/
+@[simp] theorem couplingPow_zero_zero (ε : ℂ) (ρ : ℝ) :
+    ren.couplingPow 0 0 ε ρ = 1 := by
+  simp [couplingPowDiagonal]
+
+/-- **[H2.d5]** The one-loop diagonal coefficient keeps the exact scale factor. -/
+@[simp] theorem couplingPow_one_one (ε : ℂ) (ρ : ℝ) :
+    ren.couplingPow 1 1 ε ρ = (ρ : ℂ) ^ (-2 * ε : ℂ) := by
+  simp [couplingPowDiagonal]
+
+/-- **[H2.d5]** A positive-order coefficient of the zeroth power vanishes. -/
+theorem couplingPow_zero_of_pos {m : ℕ} (hm : 0 < m) (ε : ℂ) (ρ : ℝ) :
+    ren.couplingPow 0 m ε ρ = 0 := by
+  simp [couplingPow, Nat.ne_of_gt hm]
+
+/-- **[H2.d5]** Re-expansion never lowers the coupling order. -/
+theorem couplingPow_of_lt {j m : ℕ} (h : m < j) (ε : ℂ) (ρ : ℝ) :
+    ren.couplingPow j m ε ρ = 0 := by
+  simp [couplingPow, ne_of_lt h, h]
 
 /-- **[H2.d4] Renormalized PDF at `ε ≠ 0`** at factorization scale `μf`, as the coefficient of
 `(g_s/4π)^k = a_s(μ_r)^{k/2}` (decision Q-D6, 2026-12-02: `k` counts powers of `g_s`; `Z`,
@@ -65,6 +99,22 @@ noncomputable def pdfRenEps (T : TargetSubgraph th.nf) (k : ℕ) (a : Parton th.
     (ε : ℂ) (ξ : ℝ) : ℂ :=
   ∑ m ∈ Finset.range (k / 2 + 1), ∑ j ∈ Finset.range (m + 1), ∑ b,
     ren.couplingPow j m ε (μf / μr) * conv (ren.Z j a b ε) (ren.pdfBare T (k - 2 * m) b μr ε) ξ
+
+/-- **[H2.d5]** At `k < 2`, the renormalized PDF uses just the constant coupling coefficient. -/
+theorem pdfRenEps_of_lt_two (T : TargetSubgraph th.nf) {k : ℕ} (hk : k < 2)
+    (a : Parton th.nf) (μf μr : ℝ) (ε : ℂ) (ξ : ℝ) :
+    ren.pdfRenEps T k a μf μr ε ξ =
+      ∑ b, conv (ren.Z 0 a b ε) (ren.pdfBare T k b μr ε) ξ := by
+  simp [pdfRenEps, Nat.div_eq_of_lt hk, couplingPowDiagonal]
+
+/-- **[H2.d5]** At `k = 2`, only the two known diagonal coupling coefficients enter the PDF. -/
+theorem pdfRenEps_two (T : TargetSubgraph th.nf) (a : Parton th.nf) (μf μr : ℝ) (ε : ℂ)
+    (ξ : ℝ) :
+    ren.pdfRenEps T 2 a μf μr ε ξ =
+      (∑ b, conv (ren.Z 0 a b ε) (ren.pdfBare T 2 b μr ε) ξ) +
+      ∑ b, ((μf / μr : ℝ) : ℂ) ^ (-2 * ε : ℂ) *
+        conv (ren.Z 1 a b ε) (ren.pdfBare T 0 b μr ε) ξ := by
+  simp [pdfRenEps, Finset.sum_range_succ, couplingPow_zero_of_pos, couplingPowDiagonal]
 
 /-- **[H2] MS-bar renormalization is valid:**
 * counterterms vanish on non-counterterm vertex kinds, and an order-`j` counterterm is

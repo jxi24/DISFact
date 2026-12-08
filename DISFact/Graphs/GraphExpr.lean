@@ -158,15 +158,39 @@ def rootInit : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
 def atTarget (h : Fin Γ.g.nH) : Bool :=
   Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
 
-/-- **[GE.7b''] The spanning-tree search:** first through the lines that do not touch the target,
-then through all lines. The target is reached last, so a loop of the hard part (a vertex or
-self-energy subgraph) closes without running through the target, and its loop variable
-parametrizes that subgraph alone ([GE.19a], Q-G2). The search reads only `vtx`, `pair` and
-`kind`, not the cut, so every cut of a forward graph gets the same tree, chords, loop coefficients
-and coordinates (B25, project lead 2026-12-04). (Old: first through uncut lines, so that cut lines
-became chords; a cut line is now solved by [GE.E14] whether or not it is a coordinate.) -/
+/-- **[GE.7a6]** Computable test for a cut Wilson-line half-edge [G.21a]. -/
+def cutWilson (h : Fin Γ.g.nH) : Bool :=
+  isCut Γ h && Γ.g.field h == .eikonal
+
+/-- **[GE.7.w4]** The Wilson-line search predicate agrees with [G.21a]. -/
+theorem cutWilson_iff (h : Fin Γ.g.nH) : cutWilson Γ h = true ↔ Γ.IsCutEikonal h := by
+  simp [cutWilson, isCut, CutGraph.IsCutEikonal, CutGraph.IsCut, and_assoc]
+
+/-- **[GE.7.w5]** The two ends of a Wilson-line propagator agree on its cut status. -/
+theorem cutWilson_pair (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) :
+    cutWilson Γ (Γ.g.pair h) = cutWilson Γ h := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [cutWilson_iff, CutGraph.IsCutEikonal, CutGraph.IsCut, Γ.g.pair_invol, hwf.dual]
+  cases Γ.g.field h <;> simp [FieldKind.dual] <;> tauto
+
+/-- **[GE.7a7]** The graph has a cut Wilson line. -/
+def hasCutWilson : Bool :=
+  (List.finRange Γ.g.nH).any (cutWilson Γ)
+
+/-- **[GE.7b6]** Initial spanning-tree passes. For a PDF cut Wilson line, both passes
+omit that line. The first pass prefers lines away from the target. -/
+def bfsSeed : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
+  if hasCutWilson Γ then
+    bfsFrom Γ (fun h => !cutWilson Γ h)
+      (bfsFrom Γ (fun h => !atTarget Γ h && !cutWilson Γ h) (rootInit Γ) Γ.g.nV) Γ.g.nV
+  else
+    bfsFrom Γ (fun h => !atTarget Γ h) (rootInit Γ) Γ.g.nV
+
+/-- **[GE.7b''] The spanning-tree search.** First prefer lines away from the target.
+For PDF graphs, search without the cut Wilson line before admitting it (B35/B39).
+For DIS, the final pass follows all lines, preserving one tree per forward graph (B25). -/
 def bfs : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
-  bfsFrom Γ (fun _ => true) (bfsFrom Γ (fun h => !atTarget Γ h) (rootInit Γ) Γ.g.nV) Γ.g.nV
+  bfsFrom Γ (fun _ => true) (bfsSeed Γ) Γ.g.nV
 
 /-- **[GE.7c] Up half-edge** of a vertex in the spanning tree (`none` at the root). -/
 def up (v : Fin Γ.g.nV) : Option (Fin Γ.g.nH) := (bfs Γ v).bind id
@@ -481,10 +505,12 @@ theorem exists_frontier (hc : Γ.g.Connected) (vis : VisMap Γ)
 def visitedSet (vis : VisMap Γ) : Finset (Fin Γ.g.nV) :=
   univ.filter fun v => vis v ≠ none
 
-/-- **[GE.7q.h18]** After `n` sweeps through all lines from a nonempty start, every vertex is
-visited or at least `n + 1` are. -/
-theorem bfsFrom_cover (allowed : Fin Γ.g.nH → Bool) (hall : ∀ h, allowed h = true)
-    (hc : Γ.g.Connected) (init : VisMap Γ) (a : Fin Γ.g.nV)
+/-- **[GE.7.w3]** Each sweep of a connected allowed subgraph reaches
+a new vertex unless the search is already complete. -/
+theorem bfsFrom_cover_of_frontier (allowed : Fin Γ.g.nH → Bool)
+    (frontier : ∀ (vis : VisMap Γ) a b, vis a ≠ none → vis b = none →
+      ∃ h, allowed h = true ∧ vis (Γ.g.vtx h) = none ∧ vis (Γ.g.vtx (Γ.g.pair h)) ≠ none)
+    (init : VisMap Γ) (a : Fin Γ.g.nV)
     (ha : init a ≠ none) (n : ℕ) :
     (∀ v, bfsFrom Γ allowed init n v ≠ none) ∨ n + 1 ≤ (visitedSet (bfsFrom Γ allowed init n)).card := by
   induction n with
@@ -514,8 +540,8 @@ theorem bfsFrom_cover (allowed : Fin Γ.g.nH → Bool) (hall : ∀ h, allowed h 
         by_contra hh; rw [bfsStep_mono allowed F b hh] at hb; exact hh hb
       rcases ih with ih | ih
       · exact absurd hbF (ih b)
-      obtain ⟨h, h1, h2⟩ := exists_frontier hc F a b hFa hbF
-      have hnew := bfsStep_grow allowed F h (hall h) h2
+      obtain ⟨h, hallowed, h1, h2⟩ := frontier F a b hFa hbF
+      have hnew := bfsStep_grow allowed F h hallowed h2
       have hss : visitedSet F ⊂ visitedSet (bfsStep Γ allowed F) := by
         refine Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun heq => ?_⟩
         have : Γ.g.vtx h ∈ visitedSet (bfsStep Γ allowed F) := by simp [visitedSet, hnew]
@@ -523,6 +549,16 @@ theorem bfsFrom_cover (allowed : Fin Γ.g.nH → Bool) (hall : ∀ h, allowed h 
       have := Finset.card_lt_card hss
       show n + 1 + 1 ≤ (visitedSet (bfsStep Γ allowed F)).card
       omega
+
+/-- **[GE.7q.h18]** After `n` sweeps through all lines from a nonempty start, every vertex is
+visited or at least `n + 1` are. -/
+theorem bfsFrom_cover (allowed : Fin Γ.g.nH → Bool) (hall : ∀ h, allowed h = true)
+    (hc : Γ.g.Connected) (init : VisMap Γ) (a : Fin Γ.g.nV)
+    (ha : init a ≠ none) (n : ℕ) :
+    (∀ v, bfsFrom Γ allowed init n v ≠ none) ∨ n + 1 ≤ (visitedSet (bfsFrom Γ allowed init n)).card := by
+  exact bfsFrom_cover_of_frontier allowed (fun vis a b ha hb => by
+    obtain ⟨h, h1, h2⟩ := exists_frontier hc vis a b ha hb
+    exact ⟨h, hall h, h1, h2⟩) init a ha n
 
 /-- **[GE.7q.h19]** In a connected graph, `nV` sweeps through all lines from a nonempty start visit
 every vertex. -/
@@ -928,9 +964,18 @@ theorem isTree_of_inv (F : VisMap Γ) (hI : BfsInv Γ F)
 /-- **[GE.7q.h47]** The spanning-tree search [GE.7b''] gives a spanning tree. -/
 theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
     IsTree Γ (up Γ) r := by
-  have h1 := bfsFrom_inv (fun h => !atTarget Γ h) _ rootInit_inv Γ.g.nV
-  have hr1 : bfsFrom Γ (fun h => !atTarget Γ h) (rootInit Γ) Γ.g.nV r ≠ none := by
-    rw [bfsFrom_mono _ _ _ r] <;> simp [rootInit, (hr r).mpr rfl]
+  have h1 : BfsInv Γ (bfsSeed Γ) := by
+    unfold bfsSeed
+    split <;> repeat' apply bfsFrom_inv
+    all_goals exact rootInit_inv
+  have hr1 : bfsSeed Γ r ≠ none := by
+    have hroot : rootInit Γ r ≠ none := by simp [rootInit, (hr r).mpr rfl]
+    unfold bfsSeed
+    split
+    · rw [bfsFrom_mono _ _ _ r (by rw [bfsFrom_mono _ _ _ r hroot]; exact hroot),
+        bfsFrom_mono _ _ _ r hroot]
+      exact hroot
+    · rwa [bfsFrom_mono _ _ _ r hroot]
   exact isTree_of_inv _ (bfsFrom_inv _ _ h1 Γ.g.nV)
     (bfsFrom_all _ (fun _ => rfl) hwf.connected _ r hr1) r hr
 
@@ -1341,22 +1386,61 @@ theorem MomentumRouting.exists_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.I
   simp only [decide_eq_true_eq] at this
   exact this he
 
+/-- **[GE.7.w1]** Orient a cut Wilson-line coordinate from left to right,
+reversing its loop-coefficient column when necessary. -/
+def MomentumRouting.orientWilson {Γ : CutGraph nf} (R : MomentumRouting Γ) : MomentumRouting Γ := by
+  let reverse := fun j => Canon.cutWilson Γ (R.coord j) && !Γ.side (Γ.g.vtx (R.coord j))
+  let sign : Fin Γ.g.loops → ℤ := fun j => if reverse j then -1 else 1
+  refine { R with
+    loopCoeff := fun h j => R.loopCoeff h j * sign j
+    coord := fun j => if reverse j then Γ.g.pair (R.coord j) else R.coord j
+    pair_loop := ?_, cons_loop := ?_, coord_loop := ?_ }
+  · intro h
+    funext j
+    rw [R.pair_loop]
+    simp
+  · intro v
+    funext j
+    simp only [Finset.sum_apply, Pi.zero_apply, ← Finset.sum_mul]
+    have hv := congrFun (R.cons_loop v) j
+    simp only [Finset.sum_apply, Pi.zero_apply] at hv
+    rw [hv, zero_mul]
+  · intro j
+    funext k
+    change R.loopCoeff (if reverse j then Γ.g.pair (R.coord j) else R.coord j) k * sign k =
+      (Pi.single j (1 : ℤ) : Fin Γ.g.loops → ℤ) k
+    by_cases h : reverse j = true <;> by_cases e : k = j <;>
+      simp [h, R.pair_loop, R.coord_loop, sign, Pi.single_apply, e]
+
+/-- **[GE.7.w2]** DIS has no cut Wilson line by the cut-species condition. -/
+theorem Canon.hasCutWilson_eq_false_of_isDIS {Γ : CutGraph nf} (hD : Γ.IsDIS) :
+    Canon.hasCutWilson Γ = false := by
+  apply Bool.eq_false_iff.mpr
+  intro h
+  obtain ⟨e, -, he⟩ := List.any_eq_true.mp h
+  obtain ⟨hcut, hfield⟩ := (Canon.cutWilson_iff Γ e).mp he
+  simpa [hfield, CutGraph.cutSpeciesOK] using hD.cut_ok e hcut
+
 /-- **[GE.7] The routing used by the graph values** (amended interface Q-I6, project lead
-2026-12-04: `q`'s path avoids `⋃_R A(R)`, so `Γ` and every `C_RΓ` share one routing): the
-canonical routing with `q`'s path searched off `⋃_R A(R)` ([GE.7p'] with `S = regionUnion`
+2026-12-04: `q`'s path avoids `⋃_R A(R)`, so `Γ` and every `C_RΓ` share one routing).
+For a graph with a cut Wilson line, use the canonical routing with those coordinates oriented
+left to right (B35/B39). Otherwise use the canonical routing with `q`'s path searched off `⋃_R A(R)` ([GE.7p'] with `S = regionUnion`
 [RG.D8]) when it applies; else any routing whose `q` avoids `⋃_R A(R)` (classical choice); else
 the canonical routing [GE.7p]; else any routing; else `none`. For DIS graphs with `gPower ≤ 2`
 the third and fourth branches never occur ([GE.7u]). (That the canonical routing [GE.7p] passes
 its checks is [GE.7q].) (Old: [GE.7p], else any routing, else `none`.) -/
 noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
-  match canonicalRoutingAvoiding Γ Γ.regionUnion with
-  | some R => some R
-  | none =>
-    open Classical in
-    if h : ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion then some h.choose
-    else match canonicalRouting Γ with
-      | some R => some R
-      | none => if h : Nonempty (MomentumRouting Γ) then some h.some else none
+  if Canon.hasCutWilson Γ then
+    (canonicalRouting Γ).map MomentumRouting.orientWilson
+  else
+    match canonicalRoutingAvoiding Γ Γ.regionUnion with
+    | some R => some R
+    | none =>
+      open Classical in
+      if h : ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion then some h.choose
+      else match canonicalRouting Γ with
+        | some R => some R
+        | none => if h : Nonempty (MomentumRouting Γ) then some h.some else none
 
 /-- **[GE.7u] Q-I6: `q` avoids every collinear subgraph.** For a DIS cut graph with `gPower ≤ 2`,
 the routing [GE.7] carries no `q` on any half-edge at a vertex of `⋃_R A(R)` [RG.D8]. -/
@@ -1364,6 +1448,7 @@ theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.
     ∀ Rt ∈ routing Γ, Rt.QAvoids Γ.regionUnion := by
   intro Rt hRt
   unfold routing at hRt
+  rw [ite_eq_right (by simp [Canon.hasCutWilson_eq_false_of_isDIS hD])] at hRt
   split at hRt
   · rename_i R' hR
     cases hRt
@@ -1888,10 +1973,10 @@ def eikNext (e : Fin Γ.g.nH) : Option (Fin Γ.g.nH) :=
     | _, _ => none
   else none
 
-/-- **[GE.E9d]** The Wilson line from an operator-side half-edge, `n` steps. -/
+/-- **[GE.E9d]** Up to `n` Wilson-line steps from the operator, ending at the cut (Q7, B45). -/
 def eikChain : ℕ → Fin Γ.g.nH → List (Fin Γ.g.nH)
   | 0, _ => []
-  | n + 1, e => e :: match eikNext e with
+  | n + 1, e => e :: if Canon.isCut Γ e then [] else match eikNext e with
     | some e' => eikChain n e'
     | none => []
 
@@ -2121,22 +2206,39 @@ theorem blobMapMom_onShell (q k : LC) (hq : q.perp = 0) (h : k.minus + q.minus �
   field_simp
   ring
 
-/-- **[GE.E11] Target factor:** `T.amp` on the legs of the target vertex `vT`, with the leg
+/-- **[GE.E11] Half-edge order for the target factor.** PDF factors put the legs attached on
+the left of the cut first (B34 (a)). DIS factors use the half-edge order of [GE.E6]. -/
+def targetFactorEdges (t : Term Γ) (vT : Fin Γ.g.nV) : List (Fin Γ.g.nH) :=
+  let hs := hList Γ vT
+  if t.kin.pdf.isSome then
+    let left := fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))
+    hs.filter left ++ hs.filter (!left ·)
+  else hs
+
+/-- **[GE.E11] Target amplitude on an ordered list of half-edges**, with the leg
 momenta flowing out of `T` on the left of the cut and into `T` on the right (G.29), the leg
 marked by `blobMap` at its mapped momentum [GE.E11d] (B19 (A)), and the labels of the target's
 half-edges. -/
-noncomputable def targetFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV) :
-    ℂ :=
-  let hs := hList Γ vT
-  t.kin.T.amp (tLegs vT)
+noncomputable def targetFactorOn (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ)
+    (hs : List (Fin Γ.g.nH)) : ℂ :=
+  let legs := hs.map fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))
+  let edge := fun (j : Fin legs.length) => hs.get (Fin.cast (List.length_map _) j)
+  have species (j : Fin legs.length) : (legs.get j).1 = Γ.g.field (edge j) := by
+    simp [legs, edge, List.get_eq_getElem]
+  t.kin.T.amp legs
     (fun j =>
-      let h := hs.get (Fin.cast (tLegs_length vT) j)
+      let h := edge j
       let k := if Γ.side (Γ.g.vtx (Γ.g.pair h)) then t.vertexMom h ℓ else lcNeg (t.vertexMom h ℓ)
       if t.blobMap = some h then blobMapMom t.kin.q k else k)
-    (fun j => cast (congrArg FieldKind.spinIdx (tLegs_get vT j).symm)
-      (σ (hs.get (Fin.cast (tLegs_length vT) j))).1)
-    (fun j => cast (congrArg FieldKind.colorIdx (tLegs_get vT j).symm)
-      (toColorIdx _ (σ (hs.get (Fin.cast (tLegs_length vT) j))).2))
+    (fun j => cast (congrArg FieldKind.spinIdx (species j).symm) (σ (edge j)).1)
+    (fun j => cast (congrArg FieldKind.colorIdx (species j).symm)
+      (toColorIdx _ (σ (edge j)).2))
+
+/-- **[GE.E11] Target factor:** the target amplitude evaluated in the order of
+`targetFactorEdges`. -/
+noncomputable def targetFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (vT : Fin Γ.g.nV) :
+    ℂ :=
+  targetFactorOn t σ ℓ (targetFactorEdges t vT)
 
 /-- **[GE.E12] Next quark line** along the fermion flow: from the outgoing half-edge `ho` (field
 `quark`), the outgoing quark half-edge at the next vertex (`none` at the target or if none). -/
@@ -3312,7 +3414,8 @@ theorem twoBody_sphere (Pp Pm y lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (hP 
 /-- **[GE.E31] Pinned plus component** of loop `k`: for a PDF term at momentum fraction `ξ`, the
 eikonal-cut loop [GE.E8c] has `p⁺ = ξP⁺` on its coordinate line, `p` oriented from the left of the
 cut to the right (the parton momentum leaves through the left operator vertex and comes back at the
-right one, Q7); with `p = ℓₖ + c q` this fixes `ℓₖ⁺`. Every other loop is free (`none`). -/
+right one, Q7); with `p = ℓₖ + c q` this fixes `ℓₖ⁺`. Every other loop is free (`none`). The
+zero-routed cut Wilson-line case of the plus constraint is handled in [GE.20] (#96, B39). -/
 noncomputable def pinPlus {Γ : CutGraph nf} (t : Term Γ) (k : Fin Γ.g.loops) : Option ℝ :=
   match t.kin.pdf with
   | some (_, ξ) =>
@@ -3582,11 +3685,17 @@ noncomputable def disExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : Target
   | none => 0
 
 /-- **[GE.20] The expression of a PDF cut graph** for parton `a` at momentum fraction `ξ`. The
-structure function, `x` and `Q` are unused for PDF graphs (set to `F₂`, `ξ`, `μ`). -/
+structure function, `x` and `Q` are unused for PDF graphs (set to `F₂`, `ξ`, `μ`). The plus
+constraint applies to any cut Wilson line (issue #96, B39, project lead 2026-12-07). For a cut
+Wilson line with zero loop and `q` coefficients, it gives `δ(−ξP⁺)`, so the expression is `0`
+when `ξP⁺ ≠ 0`. A coordinate cut Wilson line is pinned by [GE.E31]. -/
 noncomputable def pdfExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (a : Parton th.nf) (Γ : CutGraph th.nf) (ξ μ : ℝ) : GraphExpr Γ :=
   match routing Γ with
-  | some R => Finsupp.single
+  | some R =>
+    open Classical in
+    if ∃ h, Γ.IsCutEikonal h ∧ R.loopCoeff h = 0 ∧ R.qCoeff h = 0 ∧ ξ * T.Pplus ≠ 0 then 0
+    else Finsupp.single
       (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R) 1
   | none => 0
 
