@@ -1,12 +1,19 @@
 name: Lean Action CI
 
+# Pull requests are built by `contrib-check.yml` (job `build`), so this workflow runs only on
+# pushes to main (and by hand). On main it also stores the declaration signatures under the
+# commit, so the `freeze` check of a PR based on that commit does not rebuild main.
 on:
   push:
-  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: lean-ci-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -15,6 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+      - name: Dump signatures of this commit
+        run: |
+          mkdir -p sigs
+          lake env lean scripts/print_signatures.lean > sigs/base-sigs.txt
+      - name: Store signatures for the freeze check
+        uses: actions/cache/save@v4
+        with:
+          path: sigs/base-sigs.txt
+          key: disfact-sigs-${{ github.sha }}
       # API docs (leanprover-community/docgen-action) removed 2026-12-02: it failed on the
       # dependencies' `srcUri.github` targets, and GitHub Pages is not configured for this repo.
       # Re-add it once Pages is set up.
