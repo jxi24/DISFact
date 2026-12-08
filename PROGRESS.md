@@ -1908,7 +1908,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38.E5 | `DISFact.PartonicEval.pdfReal` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E7 | `DISFact.PartonicEval.fermionPDFOneLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E11 | `DISFact.PartonicEval.radialPDF_scaleless` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
-| G.37.E37 | `DISFact.PartonicEval.partonicExpansion_endpoint_defect` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | B55 exact finite endpoint defect |
+| G.37.E37 | `DISFact.PartonicEval.partonicExpansion_endpoint_defect` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | B55 counterexample: the δ terms are needed |
+| G.37.E38b | `DISFact.PartonicEval.partonicExpansion_delta` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | continued δ coefficient = pole + subtracted integral |
+| G.37.E39 | `DISFact.PartonicEval.partonicExpansion_standard` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | B55 standard form, all N, explicit O(‖ε‖^{N+1}) bound |
+| G.37.E39a | `DISFact.PartonicEval.partonicExpansion_standard_isBigO` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | B55 standard form as IsBigO at ε → 0 |
 | G.38.E12 | `DISFact.PartonicEval.pdfLineSquare_scale` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E13 | `DISFact.PartonicEval.pdfRadialLimit_eq_power` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E14 | `DISFact.PartonicEval.pdfVirtualMinus_scale` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
