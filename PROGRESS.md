@@ -1802,6 +1802,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.CZ4 | `DISFact.GE.preIntegrandD_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) The pre-integrand of a DIS term vanishes for a ghost tadpole |
 | GE.CZ5 | `DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A DIS graph with a one-gluon blob has expression value `0` |
 | GE.CZ6 | `DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A DIS graph with a ghost tadpole has expression value `0` |
+| GE.E33ab.v′ | `DISFact.GE.pdfGraphValue_bridge_eq_zero` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved | A PDF cut graph whose cut Wilson line is a bridge has value `0` for `ξ > 0` (#96, B39) |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |
 | G.37.R1 | `DISFact.PartonicR.realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | def | def | The `y`-integrand of real emission |
 | G.37.R2 | `DISFact.PartonicR.endpointDR_realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | The `y` integral of real emission: Beta functions |
@@ -1874,6 +1875,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33ab.h6 | `DISFact.GE.Canon.cutWilson_relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.h7 | `DISFact.GE.side_vtx_relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.h5 | `DISFact.GE.routing_relabel_pdfTree` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved | The routing of a labelling of the tree graph |
+| GE.E31d | `DISFact.GE.pdfExpr_guard_false` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved | Cut Wilson lines of PDF graphs have nonzero routed loop coefficients |
 | GE.E33ab.h1 | `DISFact.GE.targetFactorEdges_pdfTree` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.v1 | `DISFact.GE.bridge_flow_zero` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.v2 | `DISFact.GE.lineMomentum_plus_eq_zero_of_bridge` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
@@ -1890,6 +1892,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33ab.l2 | `DISFact.GE.filter_eq_singleton_of_unique` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.l3 | `DISFact.GE.filter_eq_nil_of_none` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.l4 | `DISFact.GE.hList_relabel_perm` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| GE.E33ab.v3 | `DISFact.GE.routing_coeff_eq_zero_of_bridge` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved | Routed momentum coefficients vanish on a bridge when there is no current |
 | G.35s.d1 | `DISFact.tunedMassSq` | `DISFact/Graphs/SchemeConstants.lean` | def | def | Tuned IR mass squared |
 | G.35s.d2 | `DISFact.vertexUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | UV coefficient of the current vertex, phase C |
 | G.35s.d3 | `DISFact.selfEnergyUVRatio` | `DISFact/Graphs/SchemeConstants.lean` | def | def | `x`-integrated UV coefficient of the quark self-energy |

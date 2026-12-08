@@ -3414,7 +3414,8 @@ theorem twoBody_sphere (Pp Pm y lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (hP 
 /-- **[GE.E31] Pinned plus component** of loop `k`: for a PDF term at momentum fraction `ξ`, the
 eikonal-cut loop [GE.E8c] has `p⁺ = ξP⁺` on its coordinate line, `p` oriented from the left of the
 cut to the right (the parton momentum leaves through the left operator vertex and comes back at the
-right one, Q7); with `p = ℓₖ + c q` this fixes `ℓₖ⁺`. Every other loop is free (`none`). -/
+right one, Q7); with `p = ℓₖ + c q` this fixes `ℓₖ⁺`. Every other loop is free (`none`). The
+zero-routed cut Wilson-line case of the plus constraint is handled in [GE.20] (#96, B39). -/
 noncomputable def pinPlus {Γ : CutGraph nf} (t : Term Γ) (k : Fin Γ.g.loops) : Option ℝ :=
   match t.kin.pdf with
   | some (_, ξ) =>
@@ -3684,11 +3685,17 @@ noncomputable def disExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : Target
   | none => 0
 
 /-- **[GE.20] The expression of a PDF cut graph** for parton `a` at momentum fraction `ξ`. The
-structure function, `x` and `Q` are unused for PDF graphs (set to `F₂`, `ξ`, `μ`). -/
+structure function, `x` and `Q` are unused for PDF graphs (set to `F₂`, `ξ`, `μ`). The plus
+constraint applies to any cut Wilson line (issue #96, B39, project lead 2026-12-07). For a cut
+Wilson line with zero loop and `q` coefficients, it gives `δ(−ξP⁺)`, so the expression is `0`
+when `ξP⁺ ≠ 0`. A coordinate cut Wilson line is pinned by [GE.E31]. -/
 noncomputable def pdfExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (a : Parton th.nf) (Γ : CutGraph th.nf) (ξ μ : ℝ) : GraphExpr Γ :=
   match routing Γ with
-  | some R => Finsupp.single
+  | some R =>
+    open Classical in
+    if ∃ h, Γ.IsCutEikonal h ∧ R.loopCoeff h = 0 ∧ R.qCoeff h = 0 ∧ ξ * T.Pplus ≠ 0 then 0
+    else Finsupp.single
       (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R) 1
   | none => 0
 
