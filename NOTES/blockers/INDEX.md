@@ -57,3 +57,4 @@ B46 | decided-work-open | #97: PDF graphs can contain unrooted eikonal cycles; a
 B49 | decided-work-open | Antiquark Born sign from the shared open-chain cut numerator disagrees with the positive-energy ledger | NOTES/blockers/B49.md
 B52 | open | Full-numerator quark real-emission and vertex checks still need graph-to-kernel proofs | NOTES/blockers/B52.md
 B53 | decided-work-open | R.15a.3 pole cancellation: needs a closed form for counterterm-graph values and δ₁ = δ₂ per flavor (W.1 needs a single-flavor target); domination reduction proved (h11–h13) | NOTES/blockers/B53.md
+B54 | decided-work-open | R.15a.3.p2 counterterm graphs cancel only after η → 0 under the integral; false for an irregular target amplitude (needs hT : T.CollinearScaling) | NOTES/blockers/B54.md
