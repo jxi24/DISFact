@@ -195,6 +195,17 @@ theorem vertexCorrLeft_hard_uv :
 
 -- [GE.27] `pdfTree` is in `GraphExpr.lean` (B30 Q2).
 
+/-- **[GE.27a.w]** The two eikonal half-edges of the tree start and terminate their walks. -/
+private theorem pdfTree_wilson_paths (a : Parton nf) : ∀ h, (pdfTree a).g.field h = .eikonal →
+    (pdfTree a).OnWilsonPath a h := by
+  intro h hh
+  have he : h = 3 ∨ h = 5 := by
+    cases a <;> fin_cases h <;> first | exact Or.inl rfl | exact Or.inr rfl | cases hh
+  rcases he with rfl | rfl
+  all_goals
+    refine ⟨_, _, _, rfl, rfl, .refl, .inl rfl, .refl, ?_⟩
+    simp [CutGraph.IsCutEikonal, CutGraph.IsCut]
+
 /-- **[GE.27a]** For a quark or an antiquark, the tree graph is a PDF cut graph for that parton
 (decision B22 (a): the left operator carries `a.dual`, the right one `a`). -/
 theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) : (pdfTree a).IsPDF a := by
@@ -233,7 +244,8 @@ theorem pdfTree_isPDF (a : Parton nf) (ha : a ≠ .gluon) : (pdfTree a).IsPDF a 
           fin_cases v
           · rfl
           · exact .single ⟨2, rfl, rfl, fun h => h.1.2.1 rfl⟩
-          · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩ }
+          · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩
+        wilson_paths := pdfTree_wilson_paths _ }
 
 /-- **[GE.27b] The quark tree graph is in `pdfGraphs nf (.quark f) 0`** (decision B22 (a)). -/
 theorem pdfTree_quark_mem (f : Fin nf) : pdfTree (.quark f) ∈ pdfGraphs nf (.quark f) 0 := by
@@ -280,7 +292,8 @@ theorem pdfTree_gluon_isPDF : (pdfTree (nf := nf) .gluon).IsPDF .gluon :=
       fin_cases v
       · rfl
       · exact .single ⟨2, rfl, rfl, fun h => h.1.2.1 rfl⟩
-      · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩ }
+      · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩
+    wilson_paths := pdfTree_wilson_paths .gluon }
 
 /-- **[GE.27i] The gluon tree graph is in `pdfGraphs nf .gluon 0`.** -/
 theorem pdfTree_gluon_mem : pdfTree (nf := nf) .gluon ∈ pdfGraphs nf .gluon 0 := by

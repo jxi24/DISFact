@@ -1973,10 +1973,10 @@ def eikNext (e : Fin Γ.g.nH) : Option (Fin Γ.g.nH) :=
     | _, _ => none
   else none
 
-/-- **[GE.E9d]** The Wilson line from an operator-side half-edge, `n` steps. -/
+/-- **[GE.E9d]** Up to `n` Wilson-line steps from the operator, ending at the cut (Q7, B45). -/
 def eikChain : ℕ → Fin Γ.g.nH → List (Fin Γ.g.nH)
   | 0, _ => []
-  | n + 1, e => e :: match eikNext e with
+  | n + 1, e => e :: if Canon.isCut Γ e then [] else match eikNext e with
     | some e' => eikChain n e'
     | none => []
 
