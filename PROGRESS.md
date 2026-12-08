@@ -83,6 +83,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d13e | `DISFact.onShellHard_of_mem_approxTerm` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | G.35s.5a | `DISFact.tendsto_uvBarInput_compensated` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | The compensator lemma for one term |
 | P0.6g | `DISFact.DR.tendsto_radialDR_radialIntegral` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Dim-reg continuity for one integrand |
+| R.15a.3.h1 | `DISFact.remainderUVValueD_eq_of_isTop` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h2 | `DISFact.preIntegrandD_eq_zero_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h3 | `DISFact.uvBarInput_eq_zero_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h4 | `DISFact.differentiableAt_uvLogCoeff_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h5 | `DISFact.approxTerm_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h6 | `DISFact.termUVValueD_eq_of_mem_approxTerm_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h7 | `DISFact.radialDimReg_uvSubtraction_apply` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h8 | `DISFact.tendsto_uvSubtraction_sub_msbar` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h9 | `DISFact.uvSubtraction_transverse_eq` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h10 | `DISFact.uvSubValueD_radialDimReg_eventually` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
@@ -1125,6 +1135,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
 | G.38 | `DISFact.BornCheck.partonicPDFValue_pdfTree` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | G.37 | `DISFact.BornCheck.partonicDISValue_handbag` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.antiHandbag` | `DISFact/Graphs/BornCheck.lean` | abbrev | def |  |
+| H.B1 | `DISFact.BornCheck.antiHandbag_mem_disGraphs` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.handbag_chain_orientations` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.antiHandbag_cut_momentum` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.flatMatD_born_metric` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_junction` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.born_check` | `DISFact/Graphs/BornCheck.lean` | theorem | sorry | (TODO) Born normalization check (Q-G5, Q-G8) |
 | N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
 | N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
@@ -1818,6 +1834,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33ab.v′ | `DISFact.GE.pdfGraphValue_bridge_eq_zero` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved |  |
 | G.37.R14.check | `DISFact.PartonicEval.realEmission_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
+| G.37.V6.check | `DISFact.PartonicEval.disOneLoop_singleCut_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.V6.check | `DISFact.PartonicEval.vertex_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.E1 | `DISFact.PartonicEval.momentum` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E2 | `DISFact.PartonicEval.momentum_sq` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |

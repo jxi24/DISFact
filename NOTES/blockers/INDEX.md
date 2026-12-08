@@ -55,3 +55,4 @@ B44 | decided-work-open | G.38 gluon PDF graph signatures omit nonlinear field-s
 B45 | decided-work-open | #97: eikonal walks can select label-dependent colour and propagator slots; same-side target leg order remains unresolved | NOTES/blockers/B45.md
 B46 | decided-work-open | #97: PDF graphs can contain unrooted eikonal cycles; arbitrary H3 reweighting conflicts with target symmetry | NOTES/blockers/B46.md
 B49 | open | Antiquark Born sign from the shared open-chain cut numerator disagrees with the positive-energy ledger | NOTES/blockers/B49.md
+B52 | open | Full-numerator quark real-emission and vertex checks still need graph-to-kernel proofs | NOTES/blockers/B52.md

@@ -49,6 +49,89 @@ theorem partonicDISValue_handbag (th : QCDTheory) (D : DimReg) (ct : CounterTerm
   unfold partonicDISValue
   rw [if_pos (handbag_gPower f), if_pos (And.intro (handbag_isDIS f) hlegs)] <;> rfl
 
+open _root_.DISFact.GE
+
+/-- **[H.B1]** The handbag with the opposite fermion flow and the same cut. -/
+private abbrev antiHandbag {nf : ℕ} (f : Fin nf) : CutGraph nf :=
+  ⟨{ (handbag f).g with field := fun h => ((handbag f).g.field h).dual }, (handbag f).side⟩
+
+/-- **[H.B1]** Reversing the fermion flow gives the order-zero antiquark-left handbag. -/
+theorem antiHandbag_mem_disGraphs {nf : ℕ} (f : Fin nf) : antiHandbag f ∈ disGraphs nf 0 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := handbag_isDIS f
+  refine ⟨{ h with wf := ?_, cut_ok := ?_ }, handbag_gPower f⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+          exact Multiset.cons_swap _ _ _
+      ct_pos := h.wf.ct_pos
+      connected := h.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+/-- **[H.B1]** The quark handbag follows the cut representative; the antiquark handbag
+follows its partner. Both target factors use the left leg first and neither chain closes. -/
+theorem handbag_chain_orientations {nf : ℕ} (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (handbag f)) (S : MomentumRouting (antiHandbag f)) :
+    openChain (Term.base k R) = some [0, 2, 4] ∧
+    openChain (Term.base k S) = some [1, 5, 3] ∧
+    cutReps (Γ := handbag f) = [2] ∧ cutReps (Γ := antiHandbag f) = [2] ∧
+    (antiHandbag f).g.pair 2 = 5 ∧
+    targetFactorEdges (Term.base k R) 0 = [0, 1] ∧
+    targetFactorEdges (Term.base k S) 0 = [0, 1] ∧
+    closedFermionLoops (Γ := handbag f) = 0 ∧ closedFermionLoops (Γ := antiHandbag f) = 0 := by
+  simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark, findField,
+    List.finRange_succ, List.find?, List.filter, hk, cutReps, Canon.isCut, targetFactorEdges,
+    closedFermionLoops, FieldKind.dual]
+  exact ⟨rfl, rfl⟩
+
+/-- **[H.B1]** The antiquark numerator reads the negative of the momentum used by its cut
+measure. This uses [GE.6] on the unmodified propagator momenta of [GE.12a]. -/
+theorem antiHandbag_cut_momentum {nf : ℕ} (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (antiHandbag f)) (L : FullLoop (antiHandbag f)) :
+    (Term.base k R).propMom 5 L = lcNeg ((Term.base k R).propMom 2 L) := by
+  have hl : R.loopCoeff 5 = -R.loopCoeff 2 := R.pair_loop 2
+  have hq : R.qCoeff 5 = -R.qCoeff 2 := R.pair_q 2
+  simp [Term.propMom, Term.base, MomSub.id_apply, lineMomentum, hl, hq,
+    zlin, lcAdd, lcNeg, lcZsmul, Finset.sum_neg_distrib]
+  exact ⟨add_comm _ _, add_comm _ _, add_comm _ _⟩
+
+/-- **[H.B1]** The [GE.E24g] metric contraction of the Born numerator,
+before multiplying by the photon projector and the cut measure. -/
+theorem flatMatD_born_metric {nf : ℕ} {Γ : CutGraph nf} (H : HardSplit Γ)
+    (j : ℕ) (d c : ℂ) (v : Fin 4 → ℂ) :
+    flatMatD H d [(c, [.idx j, .vec v, .idx j])] = (c * (2 - d)) • DiracModel4.γ v := by
+  have he : Chain.elimN d 3 (c, [Chain.Atom.idx j, .vec v, .idx j]) =
+      [(c * 2, [.vec v]), (c * -d, [.vec v])] := by
+    simp [Chain.elimN, Chain.pickLabel, List.filterMap, Chain.innermost, Chain.Atom.label?, Chain.elimTerm,
+      Chain.splitPair, Chain.splitAux, Chain.Atom.hasLabel, Chain.cpair, Chain.cpairRev]
+  cases hx : H.extra <;>
+    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps, Chain.cdrTerm,
+      Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree, Chain.DiracWord.prod,
+      Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, he, ← sub_smul, mul_sub, ← sub_eq_add_neg]
+
+/-- **[H.B1]** At leading power the projected DIS matrix is the tree operator matrix
+times the signed Born coefficient before the cut Jacobian. Take `v` to be the vector
+of `γ⁺` and `s` to be the cut orientation. A contraction with any target preserves
+this relation, using the same row and column in both matrices. -/
+theorem born_metric_eq_pdf_junction {nf : ℕ} {Γ : CutGraph nf} (H : HardSplit Γ)
+    (j : ℕ) (d s e x qm : ℂ) (hd : d ≠ 2) (v : Fin 4 → ℂ) :
+    (-(2 * x / (d - 2)) / (4 * Real.pi : ℂ)) •
+        flatMatD H d [(s * e ^ 2 * qm, [.idx j, .vec v, .idx j])] =
+      (s * x * e ^ 2 * qm / Real.pi) • flatMatD H d [(1 / 2, [.vec v])] := by
+  rw [flatMatD_born_metric, flatMatD_vec, smul_smul, smul_smul]
+  congr 1
+  have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_pos.ne'
+  field_simp [sub_ne_zero.mpr hd]
+  ring
+
 /-- **[H.B1] (TODO) Born normalization check (Q-G5, Q-G8).** Waits for [GE.15] `termEvalD` with
 PDF terms and the antiquark-left DIS chain (PR #24). At `g_s⁰` the DIS sum is, at leading power,
 `F₂⁽⁰⁾ = x Σ_f e_f² (f_q + f_q̄)` with the bare tree-level PDFs of [H2.d3] (Q9 at lowest order,
