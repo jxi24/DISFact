@@ -1908,6 +1908,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38.E5 | `DISFact.PartonicEval.pdfReal` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E7 | `DISFact.PartonicEval.fermionPDFOneLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E11 | `DISFact.PartonicEval.radialPDF_scaleless` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E37 | `DISFact.PartonicEval.partonicExpansion_endpoint_defect` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | B55 counterexample: the δ terms are needed |
+| G.37.E38b | `DISFact.PartonicEval.partonicExpansion_delta` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | continued δ coefficient = pole + subtracted integral |
+| G.37.E39 | `DISFact.PartonicEval.partonicExpansion_standard` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | B55 standard form, all N, explicit O(‖ε‖^{N+1}) bound |
+| G.37.E39a | `DISFact.PartonicEval.partonicExpansion_standard_isBigO` | `DISFact/Graphs/PartonicExpansion.lean` | theorem | proved | B55 standard form as IsBigO at ε → 0 |
+| G.38.E12 | `DISFact.PartonicEval.pdfLineSquare_scale` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E13 | `DISFact.PartonicEval.pdfRadialLimit_eq_power` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E14 | `DISFact.PartonicEval.pdfVirtualMinus_scale` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E15 | `DISFact.PartonicEval.pdfPropMom_radial` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E16 | `DISFact.PartonicEval.pdfExternalPoint_collinear` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E17 | `DISFact.PartonicEval.pdfReal_eq_zero_of_radial` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E18 | `DISFact.PartonicEval.pdfEndpoint_eq_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E19 | `DISFact.PartonicEval.virtualLoop_eq_zero_of_radial` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E20 | `DISFact.PartonicEval.pdfSqD_scale` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E21 | `DISFact.PartonicEval.fermionPDFOneLoop_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | sorry | TODO (B59), virtual and real contractions |
+| G.38.E22 | `DISFact.PartonicEval.linearGluonPDF_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | sorry | TODO (B59), linear field-strength contraction |
+| G.38.E23 | `DISFact.PartonicEval.partonicPDFValue_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | sorry | TODO (B59), depends on E21 and E22 |
+| G.38.E24 | `DISFact.PartonicEval.pdfRealPlusCoeff_eq_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E9 | `DISFact.PartonicEval.linearGluonPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E10 | `DISFact.PartonicEval.linearGluonPDF` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |
