@@ -46,6 +46,8 @@ B35 | resolved | done (PR #84): [GE.7] PDF routing takes the cut Wilson line as 
 B36 | superseded by B39 | `target_cut` removed (PR #84); B35's all-PDF routing requirement is impossible: a gluon PDF can have a cut eikonal bridge | NOTES/blockers/B36.md
 B39 | resolved | done (PR #84): `IsPDF.wilson_reach` replaces `target_cut`; [GE.E33ab.v] bridge vanishing; A cut Wilson-line bridge survives the new `IsPDF.target_cut` requirement (B36), so B35 still fails | NOTES/blockers/B39.md
 B33 | resolved | on-shell insertions: GE.14 termEval now amputates them like GE.15d (lead 2026-12-07, option (a)); R.15c.4 stays as stated | NOTES/blockers/B33.md
+B38 | decided-work-open | R.15a.3 entrywise UV cancellation leaves a finite angular-normalization residual | NOTES/blockers/B38.md
+B40 | decided-work-open | R.15a.3 virtual current UV subtraction has a nonintegrable l⁺ endpoint with the on-shell-only numerator | NOTES/blockers/B40.md
 B37 | open | #85 refutes generic Hölder pairing for R.5a/R.8. P4 needs kernel estimates and coefficient matching | NOTES/blockers/B37.md
 B41 | decided-work-open | G.37/G.38 need massless external kinematics, pinned target legs and a distribution-valued evaluation | NOTES/blockers/B41.md
 B45 | decided-work-open | #97: eikonal walks can select label-dependent colour and propagator slots; same-side target leg order remains unresolved | NOTES/blockers/B45.md

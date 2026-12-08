@@ -1949,9 +1949,10 @@ def tgtLoop (t : Term Γ) (j : Fin Γ.g.loops) : Bool :=
   (List.finRange Γ.g.nH).any fun h =>
     Γ.g.kind (Γ.g.vtx h) == .target && t.route.loopCoeff h j != 0
 
-/-- **[GE.E8b]** A half-edge depends on a virtual loop variable (its quark numerator is then the
-on-shell one: the instantaneous term is dropped, Q-G2). Eikonal-cut loops [GE.E8c] are not
-virtual. -/
+/-- **[GE.E8b]** A half-edge depends on a virtual loop variable. Eikonal-cut loops [GE.E8c] are
+not virtual. Its quark numerator is the full off-shell `p̸` (on-shell part plus the instantaneous
+`γ⁺` part), so that after the `l⁻` residue the evaluator reproduces the covariant Feynman integral
+(B40, project lead 2026-12-07; old: the on-shell numerator, instantaneous term dropped, Q-G2). -/
 def onVirtualLoop (t : Term Γ) (h : Fin Γ.g.nH) : Bool :=
   (List.finRange Γ.g.loops).any fun j =>
     !cutLoop t j && !tgtLoop t j && !eikCoord t.route j && t.route.loopCoeff h j != 0
@@ -2056,13 +2057,11 @@ noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho 
   let cut : Bool := Canon.isCut Γ ho
   let left : Bool := Γ.side (Γ.g.vtx ho)
   let pp : LC := t.propMom ho ℓ
-  let pm : LC := if onVirtualLoop t ho && !cut then ⟨pp.plus, LF.onShellMinus pp.plus pp.perp, pp.perp⟩
-    else pp
   let N : Matrix (Fin 4) (Fin 4) ℂ :=
     if tgt then 1
     else if cut then D4.γ (cvec pp)
     else (Chain.sideConj left Complex.I /
-        Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pm)
+        Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pp)
   t.ins hi * N * t.ins ho
 
 /-- **[GE.E10b] Numerator-over-denominator of a gluon line** of half-edge `h`, with Lorentz label
@@ -2638,7 +2637,8 @@ theorem ltCoeff_eq_sum (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.
 * On target legs `N = 1`.
 * On a cut line `N = p̸`.
 * Otherwise `N = i p̸/(p² + iη)`, conjugated right of the cut, with `p²` from [GE.E21c].
-* Virtual-loop lines take the on-shell numerator `p⁻ = (p_T² − c² l_reg²)/(2p⁺)` (Q-G2).
+* Virtual-loop lines [GE.E8b] keep the full off-shell numerator `p̸` (B40, project lead
+  2026-12-07; old: the on-shell numerator `p⁻ = (p_T² − c² l_reg²)/(2p⁺)`, Q-G2).
 -/
 noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
@@ -2647,9 +2647,7 @@ noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : F
   let cut : Bool := Canon.isCut Γ ho
   let left : Bool := Γ.side (Γ.g.vtx ho)
   let pp : LC := t.propMom ho H.loops
-  let c2 : ℝ := (ltCoeff t H.dir ho).re ^ 2
-  let v : LC := if onVirtualLoop t ho && !cut then
-      ⟨pp.plus, LF.onShellMinus pp.plus pp.perp - c2 * H.lsq / (2 * pp.plus), pp.perp⟩ else pp
+  let v : LC := pp
   let N : List (Chain.FTerm (Fin 4 → ℂ)) :=
     if tgt then fone
     else if cut then momLine t H ho v
@@ -3501,8 +3499,8 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
 1. the open indices are contracted with the Feynman rules of the model layer (Agent N,
    `Model/Rules.lean`; Q4–Q7, Q-H1) in `d = 4`, by an explicit sum over index assignments
    ([GE.E2a]): vertex factors [GE.E9] at `vertexMom`, line factors [GE.E10] at `propMom` with
-   `+iη` (Dirac insertions `ins`, gluon numerators `gnum`, on-shell numerators on virtual-loop
-   quark lines: instantaneous terms dropped, Q-G2), `T.amp` on the target legs [GE.E11], the
+   `+iη` (Dirac insertions `ins`, gluon numerators `gnum`, full off-shell numerators on
+   virtual-loop quark lines, B40 [GE.E8b]), `T.amp` on the target legs [GE.E11], the
    projector of `kin.i` [GE.E7], the labelling factor, `(−1)^{#closed fermion loops}`
    ([GE.E13]); counterterm graphs, PDF-counterterm terms and on-shell insertions [GE.E27b]
    (amputated, Q-G1, as in [GE.15d]; B33 (a), project lead 2026-12-07) give `0`;
