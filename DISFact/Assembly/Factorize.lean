@@ -1,4 +1,5 @@
 import DISFact.Assembly.Coefficient
+import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.UVCancel
 import DISFact.Subtraction.Remainder
 import DISFact.Regions.TargetTop
@@ -510,6 +511,57 @@ theorem remainderUVValueD_ct_eq_evalD (ren : MSbarScheme th radialDimReg)
       GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε := by
   sorry
 
+/-- **[R.15a.3.p2h] (TODO) Classification of the counterterm graphs at `gPower = 2`** (B54, step 1):
+a DIS cut graph with a counterterm vertex and `gPower = 2` that is not a labelling [R.15a.3.c9] of
+one of the four counterterm handbags [R.15a.3.c1]–[R.15a.3.c4] has dim-reg value `0`: outside the
+chain scope [GE.E24] (`ctGluon`, `ctGhost`, four target legs), or an on-shell insertion [GE.E27b]
+(`ctQuark` on the cut line). Precedent: [GE.E33ac]. -/
+theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimReg)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2)
+    (hct : GE.hasCt (Γ := Γ) = true)
+    (hnot : ∀ f, Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentLeft f) ∧
+      Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentRight f) ∧
+      Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkLeft f) ∧
+      Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f))
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
+    GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 := by
+  sorry
+
+/-- **[R.15a.3.p2i] (TODO) Relabelling invariance of the counterterm handbags' values** (B54,
+step 2): each labelling [R.15a.3.c9] of a counterterm handbag has the dim-reg value of the
+representative. Precedent: [GE.E33ab] `pdfTreeLabellings_value`. -/
+theorem evalD_disExpr_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) {Γ₀ : CutGraph th.nf}
+    (h₀ : Γ₀ = CtGraphs.ctCurrentLeft f ∨ Γ₀ = CtGraphs.ctCurrentRight f ∨
+      Γ₀ = CtGraphs.ctQuarkLeft f ∨ Γ₀ = CtGraphs.ctQuarkRight f)
+    (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
+    GE.evalD radialDimReg (GE.disExpr th ren.ct T (Γ₀.relabel σV σH) i x Q μr) ε =
+      GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ₀ i x Q μr) ε := by
+  sorry
+
+/-- **[R.15a.3.p2j] (TODO) The partner identity** (B53 route (i), B54 steps 3–4): for a valid
+MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` and `ε` near `0`, the
+labelling class of the `ctCurrent` handbag and that of its `ctQuark` partner (same side) have
+opposite summed values. Route: the chain of the `ctQuark` graph is `−k²/(k² + iη)` times the
+`ctCurrent` chain at fixed `η` (target legs amputated, [GE.E22]); `δ₁ = δ₂` ([H2.w]); the
+`η → 0` limit by [R.15a.3.p2g], with the tree integrand integrable by the [H3] decay bound. -/
+theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr) ε +
+        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr) ε
+          = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr) ε +
+        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr) ε
+          = 0) := by
+  sorry
+
 /-- **[R.15a.3.p2f] (TODO) The counterterm graphs' own values cancel** (B53 route (i), B54): for a
 valid MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` the dim-reg values
 [GE.17] of the DIS cut graphs with a counterterm vertex and `gPower = 2` sum to `0` near `ε = 0`.
@@ -517,7 +569,9 @@ Route (B54 "Remaining work"): classification up to relabelling (handbag with `ct
 photon vertex, `ctQuark` on a `k` line, `ctQuark` on the cut line with value `0` [GE.E27b], all
 others outside [GE.E24]); relabelling invariance of the value; the chain of the `ctQuark` graph is
 `−k²/(k² + iη)` times that of its `ctCurrent` partner at fixed `η`; `δ₁ = δ₂` ([H2.w]); dominated
-convergence in `η → 0` with `|k²/(k² + iη)| ≤ 1` and the [H3] decay bound. -/
+convergence in `η → 0` with `|k²/(k² + iη)| ≤ 1` and the [H3] decay bound. Remaining step: regroup
+the sum by [R.15a.3.p2h] (other graphs `0`), [R.15a.3.p2i] (each labelling class is `card × value`)
+and [R.15a.3.p2j] (partners cancel); the labelling sets are disjoint (different vertex kinds). -/
 theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :

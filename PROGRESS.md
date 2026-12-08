@@ -62,12 +62,28 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.1 | `DISFact.tendsto_sum_remainderValueDExt_of_dimReg` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) Dim-reg continuity of the remainder of one forward graph |
 | R.15a.2 | `DISFact.tendsto_sum_remainderValueDExt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) summed over graphs |
 | R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | from the TODO helpers R.15a.3.p2, R.15a.3.p3 (B53) |
-| R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) counterterm graphs cancel pairwise; false as stated for an irregular target, needs hT (B54) |
+| R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | from p2d, p2e, p2f (TODO); takes hT (B54 decision (A)) |
 | R.15a.3.p3 | `DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) subtractions of graphs without counterterms cancel in the limit (B53 items 1, 3, route (ii)) |
 | R.15a.3.p1 | `DISFact.slash_smul_slash_mul_slash` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | k̸ (c k̸) k̸ = c k² k̸ |
 | R.15a.3.p2a | `DISFact.openChain_of_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | pair-projected term outside the chain scope (B54) |
 | R.15a.3.p2b | `DISFact.preIntegrandD_of_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | pair-projected DIS term has pre-integrand 0 (B54) |
 | R.15a.3.p2c | `DISFact.termEvalDBare_of_preIntegrandD_eq_zero` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | tree term with zero pre-integrand has value 0 (B54) |
+| R.15a.3.p2d | `DISFact.two_le_of_mem_disGraphs_hasCt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | counterterm graphs have gPower ≥ 2 |
+| R.15a.3.p2e | `DISFact.remainderUVValueD_ct_eq_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) approximated terms of counterterm graphs have value 0 (B54) |
+| R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) regroup by p2h, p2i, p2j (B54) |
+| R.15a.3.p2g | `DISFact.tendsto_integral_mul_div_add_I` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | dominated convergence for the iη factor |
+| R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) classification: other counterterm graphs have value 0 (B54 step 1) |
+| R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) relabelling invariance (B54 step 2) |
+| R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) partner identity, needs hT (B54 steps 3-4) |
+| R.15a.3.c1 | `DISFact.CtGraphs.ctCurrentLeft` | `DISFact/Assembly/CtGraphs.lean` | def | defined | ctCurrent handbag, left |
+| R.15a.3.c2 | `DISFact.CtGraphs.ctCurrentRight` | `DISFact/Assembly/CtGraphs.lean` | def | defined | ctCurrent handbag, right |
+| R.15a.3.c3 | `DISFact.CtGraphs.ctQuarkLeft` | `DISFact/Assembly/CtGraphs.lean` | def | defined | ctQuark on left target line |
+| R.15a.3.c4 | `DISFact.CtGraphs.ctQuarkRight` | `DISFact/Assembly/CtGraphs.lean` | def | defined | ctQuark on right target line |
+| R.15a.3.c5 | `DISFact.CtGraphs.ctCurrentLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved | membership |
+| R.15a.3.c6 | `DISFact.CtGraphs.ctCurrentRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved | membership |
+| R.15a.3.c7 | `DISFact.CtGraphs.ctQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved | membership |
+| R.15a.3.c8 | `DISFact.CtGraphs.ctQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved | membership |
+| R.15a.3.c9 | `DISFact.CtGraphs.labellings` | `DISFact/Assembly/CtGraphs.lean` | def | defined | all relabellings of a graph |
 | R.15a.3.h11–h13 | `DISFact.tendsto_sub_pole_of_dominated`, `pinMeasure_sFinite`, `uvSubValueD_sub_pole_tendsto` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | DCT reduction of uvSubValueD to its pole |
 | R.15a | `DISFact.tendsto_sum_regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 condition 2: the dim-reg remainders tend to the 4-d remainders |
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
