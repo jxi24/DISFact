@@ -44,7 +44,46 @@ theorem colorFactorD_sum_eq_zero_of_oneGluonBlob (t : Term Γ) (S : Finset (Fin 
     ∑ σ : Assign Γ, colorFactorD t σ = 0 := by
   sorry
 
-/-- **[GE.CZ2] (TODO) A ghost tadpole has vanishing colour factor** (`f^{abb} = 0`): a ghost
+/-- **[GE.CZ2.h1]** The colour factor [GE.E25] of an index assignment vanishes when the graph has
+a ghost vertex: the vertex factor of a ghost vertex is `0`, since the fermion-line rule `lineRule`
+[N.R2] has no entry for `.ghost`. -/
+theorem colorFactorD_eq_zero_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
+    (hv : Γ.g.kind v = .ghost) (σ : Assign Γ) : colorFactorD t σ = 0 := by
+  unfold colorFactorD
+  refine mul_eq_zero_of_left (Finset.prod_eq_zero (Finset.mem_univ v) ?_) _
+  have hp : isPdfOp v = false := by simp [isPdfOp, hv]
+  simp [hv, hp, Model.SM.slotKinds, Model.SM.lineRule]
+
+/-- **[GE.CZ4.h1]** A DIS term whose graph has a ghost vertex is outside the chain scope
+[GE.E24]: the ghost vertex is neither the target nor of a chain kind, so `openChain` is `none`. -/
+theorem openChain_eq_none_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
+    (hv : Γ.g.kind v = .ghost) : openChain t = none := by
+  unfold openChain
+  split
+  · rfl
+  · split
+    · rfl
+    · rw [ite_eq_right_iff]
+      intro h
+      exfalso
+      have hall := (Bool.and_eq_true _ _ ▸ h).2
+      rw [List.all_eq_true] at hall
+      have := hall v (List.mem_finRange v)
+      simp [hv] at this
+
+/-- **[GE.CZ6.h1]** A term with tree hard shape whose pre-integrand [GE.E26] vanishes has bare
+dim-reg value [GE.15d] `0`: the integrand is `0`, so is its integral and the `η → 0⁺` limit. -/
+theorem termEvalDBare_eq_zero_of_preIntegrandD (D : DimReg) (t : Term Γ)
+    (htree : hardShape t.route = .tree) (h0 : ∀ H η d, preIntegrandD t H η d = 0) (ε : ℂ) :
+    termEvalDBare D t ε = 0 := by
+  unfold termEvalDBare
+  split_ifs
+  · rfl
+  · rw [htree]
+    simp only [termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero]
+    rw [tendsto_const_nhds.limUnder_eq, mul_zero]
+
+/-- **[GE.CZ2] A ghost tadpole has vanishing colour factor** (`f^{abb} = 0`): a ghost
 vertex `v` whose ghost and antighost legs are joined to each other (a closed ghost loop at one
 vertex) has colour factor `0`, summed over all index assignments. (The ghost propagators carry the
 colour `δ` in [GE.E25], so the sum is `Σ_{b,c} f^{abc} δ_{bc} = 0`.) -/
@@ -52,8 +91,8 @@ theorem colorFactorD_sum_eq_zero_of_ghostTadpole (t : Term Γ) (v : Fin Γ.g.nV)
     (hv : Γ.g.kind v = .ghost)
     (hloop : ∀ h, Γ.g.vtx h = v → Γ.g.field h ≠ .gluon →
       Γ.g.pair h ≠ h ∧ Γ.g.vtx (Γ.g.pair h) = v) :
-    ∑ σ : Assign Γ, colorFactorD t σ = 0 := by
-  sorry
+    ∑ σ : Assign Γ, colorFactorD t σ = 0 :=
+  Finset.sum_eq_zero fun σ _ => colorFactorD_eq_zero_of_ghost t v hv σ
 
 /-- **[GE.CZ3] (TODO) The pre-integrand of a DIS term vanishes for a one-gluon blob**: the
 pre-integrand [GE.E26] of a term with `kin.pdf = none` whose graph has a one-gluon blob `S`
@@ -69,7 +108,7 @@ theorem preIntegrandD_eq_zero_of_oneGluonBlob (t : Term Γ) (hpdf : t.kin.pdf = 
     preIntegrandD t H η d = 0 := by
   sorry
 
-/-- **[GE.CZ4] (TODO) The pre-integrand of a DIS term vanishes for a ghost tadpole**: as [GE.CZ3]
+/-- **[GE.CZ4] The pre-integrand of a DIS term vanishes for a ghost tadpole**: as [GE.CZ3]
 for the ghost vertex of [GE.CZ2] (a ghost vertex is not on the quark chain, so `openChain` fails;
 or the colour sum vanishes). -/
 theorem preIntegrandD_eq_zero_of_ghostTadpole (t : Term Γ) (hpdf : t.kin.pdf = none)
@@ -78,7 +117,7 @@ theorem preIntegrandD_eq_zero_of_ghostTadpole (t : Term Γ) (hpdf : t.kin.pdf = 
       Γ.g.pair h ≠ h ∧ Γ.g.vtx (Γ.g.pair h) = v)
     (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD t H η d = 0 := by
-  sorry
+  simp [preIntegrandD, hpdf, openChain_eq_none_of_ghost t v hv]
 
 /-- **[GE.CZ5] (TODO) A DIS graph with a one-gluon blob has expression value `0`** (tree hard
 shape): for a cut graph `Γ` with a one-gluon blob [GE.CZ0] of the vertex kinds of [GE.CZ1], whose
@@ -93,7 +132,7 @@ theorem evalD_disExpr_eq_zero_of_oneGluonBlob (th : QCDTheory) (D : DimReg)
     evalD D (disExpr th ct T Γ i x Q μ) = 0 := by
   sorry
 
-/-- **[GE.CZ6] (TODO) A DIS graph with a ghost tadpole has expression value `0`** (tree hard
+/-- **[GE.CZ6] A DIS graph with a ghost tadpole has expression value `0`** (tree hard
 shape): as [GE.CZ5] for the ghost vertex of [GE.CZ2], from [GE.CZ4]. -/
 theorem evalD_disExpr_eq_zero_of_ghostTadpole (th : QCDTheory) (D : DimReg)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn)
@@ -102,7 +141,15 @@ theorem evalD_disExpr_eq_zero_of_ghostTadpole (th : QCDTheory) (D : DimReg)
     (hloop : ∀ h, Γ.g.vtx h = v → Γ.g.field h ≠ .gluon →
       Γ.g.pair h ≠ h ∧ Γ.g.vtx (Γ.g.pair h) = v) :
     evalD D (disExpr th ct T Γ i x Q μ) = 0 := by
-  sorry
+  unfold disExpr
+  cases hr : routing Γ with
+  | none => simp
+  | some R =>
+    funext ε
+    rw [evalD_single, termEvalD_of_pdfCt_none D _ rfl]
+    simp only [Pi.smul_apply, one_smul, Pi.zero_apply]
+    exact termEvalDBare_eq_zero_of_preIntegrandD D _ (hR R hr)
+      (fun H η d => preIntegrandD_eq_zero_of_ghostTadpole _ rfl v hv hloop H η d) ε
 
 /-- **[GE.E33ab.v′]** A PDF cut graph whose cut Wilson line is a bridge has value `0`
 for `ξ > 0` (B39 "both", issue #96). -/
