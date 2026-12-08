@@ -50,7 +50,11 @@ B38 | decided-work-open | R.15a.3 entrywise UV cancellation leaves a finite angu
 B40 | decided-work-open | R.15a.3 virtual current UV subtraction has a nonintegrable l⁺ endpoint with the on-shell-only numerator | NOTES/blockers/B40.md
 B37 | open | #85 refutes generic Hölder pairing for R.5a/R.8. P4 needs kernel estimates and coefficient matching | NOTES/blockers/B37.md
 B41 | decided-work-open | G.37/G.38 need massless external kinematics, pinned target legs and a distribution-valued evaluation | NOTES/blockers/B41.md
+B42 | decided-work-open | Partonic values need a module dependency change and external-state numerator/cut paths beyond GE.15d | NOTES/blockers/B42.md
+B44 | decided-work-open | G.38 gluon PDF graph signatures omit nonlinear field-strength endpoints in Q7 | NOTES/blockers/B44.md
 B45 | decided-work-open | #97: eikonal walks can select label-dependent colour and propagator slots; same-side target leg order remains unresolved | NOTES/blockers/B45.md
 B46 | decided-work-open | #97: PDF graphs can contain unrooted eikonal cycles; arbitrary H3 reweighting conflicts with target symmetry | NOTES/blockers/B46.md
+B49 | decided-work-open | Antiquark Born sign from the shared open-chain cut numerator disagrees with the positive-energy ledger | NOTES/blockers/B49.md
+B52 | open | Full-numerator quark real-emission and vertex checks still need graph-to-kernel proofs | NOTES/blockers/B52.md
 B53 | decided-work-open | R.15a.3 pole cancellation: needs a closed form for counterterm-graph values and δ₁ = δ₂ per flavor (W.1 needs a single-flavor target); domination reduction proved (h11–h13) | NOTES/blockers/B53.md
 B54 | decided-work-open | R.15a.3.p2 counterterm graphs cancel only after η → 0 under the integral; false for an irregular target amplitude (needs hT : T.CollinearScaling) | NOTES/blockers/B54.md

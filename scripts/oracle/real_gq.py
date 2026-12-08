@@ -38,21 +38,22 @@ Abar = [
 ]
 
 
-def L(proj):
+def L(proj, antiquark_cut_sign=1, closed_trace_sign=1):
     """sum over gluon pol (-g_{ns}) and photon projection proj on (m, r)."""
     tot = 0
+    antiquark_slash = {v: antiquark_cut_sign * c for v, c in P.items()}
     for a, ca in A:
         for b, cb in Abar:
             if proj == 'g':   # -g_{mr}: rename r->m, s->n ; two minus signs from -g -g
                 bb = [(('i', 'm') if x == ('i', 'r') else ('i', 'n') if x == ('i', 's') else x)
                       for x in b]
-                tot += ca * cb * trace(['l'] + a + [P] + bb)          # (-1)(-1) = +1
+                tot += ca * cb * trace(['l'] + a + [antiquark_slash] + bb)
             else:             # p_m p_r: replace photon indices by slashed p; gluon -g
                 aa = ['p' if x == ('i', 'm') else x for x in a]
                 bb = [('i', 'n') if x == ('i', 's') else ('p' if x == ('i', 'r') else x)
                       for x in b]
-                tot += -ca * cb * trace(['l'] + aa + [P] + bb)
-    return sp.expand(tot)
+                tot += -ca * cb * trace(['l'] + aa + [antiquark_slash] + bb)
+    return sp.expand(closed_trace_sign * tot)
 
 
 subs = {dot('p', 'p'): 0, dot('l', 'l'): 0, dot('K', 'K'): sh,
@@ -62,6 +63,13 @@ tt = -Q2 * (1 - y) / z
 uu = -Q2 * y / z
 Lg = sp.simplify(L('g').subs(subs).subs({t: tt, sh: shat, u_: uu}).subs(d, dd))
 Lp = sp.simplify(L('p').subs(subs).subs({t: tt, sh: shat, u_: uu}).subs(d, dd))
+# B49: the positive spin-sum trace replaces the two compensating old signs.
+for projection in ('g', 'p'):
+    assert L(projection) == L(projection, antiquark_cut_sign=-1, closed_trace_sign=-1)
+# The trace factors in Lean [G.37.G1] and [G.37.G3] entering [G.37.G9].
+assert sp.simplify(Lg - 8 * (eps - 1) *
+                   (2*y**2 - 2*y + 2*z**2 - 2*z + 1 - eps) / (y * (y - 1))) == 0
+assert sp.simplify(Lp - 8 * (1 - z) / z) == 0
 print('L_g =', sp.factor(Lg))
 print('L_pp =', sp.factor(Lp))
 
@@ -157,3 +165,4 @@ for N in (2, 3):
     print(f'      c_g^(1)(N): poles = {c_poles}, finite = {c_fin}, textbook = {tb}')
     ok = ok and all(abs(p) < 1e-15 for p in c_poles) and abs(complex(c_fin - tb)) < 1e-12
 print('gluon real-emission oracle', 'passed' if ok else 'FAILED')
+assert ok

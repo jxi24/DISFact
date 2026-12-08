@@ -106,6 +106,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d13e | `DISFact.onShellHard_of_mem_approxTerm` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | G.35s.5a | `DISFact.tendsto_uvBarInput_compensated` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | The compensator lemma for one term |
 | P0.6g | `DISFact.DR.tendsto_radialDR_radialIntegral` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Dim-reg continuity for one integrand |
+| R.15a.3.h1 | `DISFact.remainderUVValueD_eq_of_isTop` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h2 | `DISFact.preIntegrandD_eq_zero_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h3 | `DISFact.uvBarInput_eq_zero_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h4 | `DISFact.differentiableAt_uvLogCoeff_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h5 | `DISFact.approxTerm_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h6 | `DISFact.termUVValueD_eq_of_mem_approxTerm_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h7 | `DISFact.radialDimReg_uvSubtraction_apply` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h8 | `DISFact.tendsto_uvSubtraction_sub_msbar` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h9 | `DISFact.uvSubtraction_transverse_eq` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
+| R.15a.3.h10 | `DISFact.uvSubValueD_radialDimReg_eventually` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
@@ -1148,6 +1158,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
 | G.38 | `DISFact.BornCheck.partonicPDFValue_pdfTree` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | G.37 | `DISFact.BornCheck.partonicDISValue_handbag` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.antiHandbag` | `DISFact/Graphs/BornCheck.lean` | abbrev | def |  |
+| H.B1 | `DISFact.BornCheck.antiHandbag_mem_disGraphs` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.handbag_chain_orientations` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.antiHandbag_cut_momentum` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.handbag_quarkLineD` | `DISFact/Graphs/BornCheck.lean` | theorem | proved | Both Born numerators use the physical cut representative (B49) |
+| G.37.G1 | `DISFact.BornCheck.fusionGraph` | `DISFact/Graphs/BornCheck.lean` | abbrev | def |  |
+| G.37.G1 | `DISFact.BornCheck.fusion_cycle_sign` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| G.37.G1 | `DISFact.BornCheck.fusion_cut_slashes` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| G.38.E6 | `DISFact.BornCheck.gluonPDFGraph` | `DISFact/Graphs/BornCheck.lean` | abbrev | def |  |
+| G.38.E6 | `DISFact.BornCheck.gluon_pdf_trace_sign` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| G.38.E6 | `DISFact.BornCheck.gluon_pdf_cut_slash` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.flatMatD_born_metric` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_junction` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_after_cut` | `DISFact/Graphs/BornCheck.lean` | theorem | proved | Positive leading coefficient after the cut Jacobian |
 | H.B1 | `DISFact.BornCheck.born_check` | `DISFact/Graphs/BornCheck.lean` | theorem | sorry | (TODO) Born normalization check (Q-G5, Q-G8) |
 | N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
 | N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
@@ -1293,8 +1317,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.34a | `DISFact.quarkSelfEnergy` | `DISFact/Graphs/FeynmanRules.lean` | def | def | One-loop renormalized off-shell quark self-energy |
 | G.37/G.38 | `DISFact.partonicTreeLegs` | `DISFact/Graphs/FeynmanRules.lean` | def | def | External pair of a partonic tree |
 | G.37/G.38 | `DISFact.partonicTreeDelta` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Endpoint term of one labelled graph |
-| G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a DIS cut graph on an on-shell massless partonic target |
-| G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/FeynmanRules.lean` | def | TODO-def | TODO-def. Regulated value of a PDF cut graph for parton `b` in partonic target `a` |
 | G.1 | `DISFact.QCDTheory` | `DISFact/Graphs/Graph.lean` | structure | def | QCD with photon couplings |
 | G.2 | `DISFact.Parton` | `DISFact/Graphs/Graph.lean` | inductive | def | Parton species |
 | G.3 | `DISFact.StructFn` | `DISFact/Graphs/Graph.lean` | inductive | def | Structure-function label |
@@ -1513,7 +1535,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E11 | `DISFact.GE.targetFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target factor |
 | GE.E12 | `DISFact.GE.nextQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark line |
 | GE.E12a | `DISFact.GE.walkQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of closed fermion loops |
+| GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of uncut closed fermion loops |
 | GE.E13b | `DISFact.GE.antiquarkOpSign` | `DISFact/Graphs/GraphExpr.lean` | def | def | Sign of the antiquark operator rule |
 | GE.E13c | `DISFact.GE.quark_tree_norm` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Tree-level normalization of the quark operator rule |
 | GE.E13d | `DISFact.GE.antiquark_tree_norm` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | The antiquark sign is fixed by the tree-level normalization |
@@ -1545,7 +1567,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E21b | `DISFact.GE.momLine` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slashed line momentum as a flat line |
 | GE.E21c | `DISFact.GE.sqD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Squared momentum |
 | GE.E21d | `DISFact.GE.ltCoeff_eq_sum` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
-| GE.E22 | `DISFact.GE.quarkLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Quark line as a flat line |
+| GE.E22 | `DISFact.GE.quarkLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Physical cut slash (B49) |
 | GE.E23 | `DISFact.GE.GEnd` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | End of a gluon numerator term |
 | GE.E23a | `DISFact.GE.gluonTermsD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Gluon numerator over denominator |
 | GE.E23b | `DISFact.GE.photonSplit` | `DISFact/Graphs/GraphExpr.lean` | def | def | Projector split |
@@ -1841,6 +1863,53 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.CZ5 | `DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A DIS graph with a one-gluon blob has expression value `0` |
 | GE.CZ6 | `DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A DIS graph with a ghost tadpole has expression value `0` |
 | GE.E33ab.v′ | `DISFact.GE.pdfGraphValue_bridge_eq_zero` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved |  |
+| G.37.R14.check | `DISFact.PartonicEval.realEmission_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
+| G.37.G9.check | `DISFact.PartonicEval.disOneLoop_gluon_twoCuts_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved | Two-particle gluon graphs give only a regular coefficient |
+| G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry | Pairing reduced to regular-profile integrability and the labelled kernel sum |
+| G.37.V6.check | `DISFact.PartonicEval.disOneLoop_singleCut_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
+| G.37.V6.check | `DISFact.PartonicEval.vertex_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
+| G.37.E1 | `DISFact.PartonicEval.momentum` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E2 | `DISFact.PartonicEval.momentum_sq` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E3 | `DISFact.PartonicEval.pinExternal` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E4 | `DISFact.PartonicEval.lineMomentum_pinExternal` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E5 | `DISFact.PartonicEval.quarkDensity` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E6 | `DISFact.PartonicEval.bornCutSq` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E7 | `DISFact.PartonicEval.disTree` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E9 | `DISFact.PartonicEval.pdfTree` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E11 | `DISFact.PartonicEval.seIntegrand_onShell` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E12 | `DISFact.PartonicEval.quarkSelfEnergy_onShell` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E13 | `DISFact.PartonicEval.externalFieldFactor` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E14 | `DISFact.PartonicEval.externalFieldFactor_quark` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E15 | `DISFact.PartonicEval.gluonDensity` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E16 | `DISFact.PartonicEval.oneParticleCut` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E17 | `DISFact.PartonicEval.twoParticleCut` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E18 | `DISFact.PartonicEval.fusionCycle` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E19 | `DISFact.PartonicEval.fusionEnd` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E20 | `DISFact.PartonicEval.fusionPreIntegrand` | `DISFact/Graphs/PartonicEval.lean` | def | def | Shared uncut-loop factor (B49 review) |
+| G.37.E21 | `DISFact.PartonicEval.externalInsertion` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E22 | `DISFact.PartonicEval.treeResidue` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E1 | `DISFact.PartonicEval.gluonOperatorLinear` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E2 | `DISFact.PartonicEval.gluonOperatorLinear_born` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E36 | `DISFact.PartonicEval.carrierTarget` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E23 | `DISFact.PartonicEval.disTerm` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E24 | `DISFact.PartonicEval.disTerm_q` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.37.E25 | `DISFact.PartonicEval.externalPoint` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E26 | `DISFact.PartonicEval.hardPoint` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E27 | `DISFact.PartonicEval.quarkContraction` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E28 | `DISFact.PartonicEval.quarkDISNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E29 | `DISFact.PartonicEval.hardMeasure` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E30 | `DISFact.PartonicEval.disTwoBody` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E31 | `DISFact.PartonicEval.virtualLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E32 | `DISFact.PartonicEval.disEndpoint` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E33 | `DISFact.PartonicEval.disOneLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E3 | `DISFact.PartonicEval.pdfCutLine` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E4 | `DISFact.PartonicEval.quarkPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E6 | `DISFact.PartonicEval.closedPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def | Shared uncut-loop factor (B49 review) |
+| G.38.E5 | `DISFact.PartonicEval.pdfReal` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E7 | `DISFact.PartonicEval.fermionPDFOneLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E11 | `DISFact.PartonicEval.radialPDF_scaleless` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
+| G.38.E9 | `DISFact.PartonicEval.linearGluonPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.38.E10 | `DISFact.PartonicEval.linearGluonPDF` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |
 | G.37.R1 | `DISFact.PartonicR.realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | def | def | The `y`-integrand of real emission |
 | G.37.R2 | `DISFact.PartonicR.endpointDR_realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | The `y` integral of real emission: Beta functions |
@@ -1889,6 +1958,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.R16a | `DISFact.PartonicR.one_sub_mul_betaGen` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved |  |
 | G.37.R16 | `DISFact.PartonicR.realC2Coeff_regular` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | The real-emission coefficient function is regular |
 | G.37.R17 | `DISFact.PartonicR.realC2Delta_add_two_vertexFormFactor` | `DISFact/Graphs/PartonicRealZ.lean` | theorem | proved | Quark-number sum rule at one loop: real `δ` coefficient = −2 F_V |
+| G.37 | `DISFact.partonicDISValue` | `DISFact/Graphs/PartonicValues.lean` | def | TODO-def | Order-two antiquark branch filled (B49). Higher orders TODO |
+| G.38 | `DISFact.partonicPDFValue` | `DISFact/Graphs/PartonicValues.lean` | def | TODO-def | Order-two mixed antiquark branches filled (B49). Gluon-on-gluon (B44) and higher orders TODO |
+| G.37.E8 | `DISFact.PartonicEval.disTree_eq` | `DISFact/Graphs/PartonicValues.lean` | theorem | proved |  |
+| G.37.E10 | `DISFact.PartonicEval.pdfTree_eq` | `DISFact/Graphs/PartonicValues.lean` | theorem | proved |  |
+| G.37.E34 | `DISFact.PartonicEval.sumWithResidue` | `DISFact/Graphs/PartonicValues.lean` | def | def |  |
+| G.37.E35 | `DISFact.partonicDISOrderTwo` | `DISFact/Graphs/PartonicValues.lean` | def | def |  |
+| G.38.E8 | `DISFact.partonicPDFOrderTwo` | `DISFact/Graphs/PartonicValues.lean` | def | def |  |
 | G.37.V1a | `DISFact.PartonicV.masslessMassive` | `DISFact/Graphs/PartonicVertex.lean` | def | def |  |
 | G.37.V1 | `DISFact.PartonicV.masslessMassive_apply` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | Massless × massive transverse integral, pointwise |
 | G.37.V2 | `DISFact.PartonicV.vertexXIntegrand` | `DISFact/Graphs/PartonicVertex.lean` | def | def | Light-front `x`-integrand of the one-loop vertex |
