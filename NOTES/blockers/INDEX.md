@@ -49,3 +49,4 @@ B33 | resolved | on-shell insertions: GE.14 termEval now amputates them like GE.
 B37 | open | #85 refutes generic Hölder pairing for R.5a/R.8. P4 needs kernel estimates and coefficient matching | NOTES/blockers/B37.md
 B41 | decided-work-open | G.37/G.38 need massless external kinematics, pinned target legs and a distribution-valued evaluation | NOTES/blockers/B41.md
 B45 | decided-work-open | #97: eikonal walks can select label-dependent colour and propagator slots; same-side target leg order remains unresolved | NOTES/blockers/B45.md
+B46 | decided-work-open | #97: PDF graphs can contain unrooted eikonal cycles; arbitrary H3 reweighting conflicts with target symmetry | NOTES/blockers/B46.md

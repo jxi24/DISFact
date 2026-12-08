@@ -67,13 +67,13 @@ graph legs have distinct species.
 
 | Vertex | Identical legs | Result | Lean lemma or reason |
 |---|---|---|---|
-| `eikonalG` | Two eikonal ends, with one gluon | The ends have distinct path roles. The walk step and an oriented vertex are independent of slot enumeration. The implemented orientation can transpose colour. | `GE.eikNext_slots_swap`, `GE.eikonalColor_slots_swap`, `GE.eikNear_both_slots_oneEmissionPdf`, `GE.eikonalColor_swap_difference` ([B45](blockers/B45.md)) |
+| `eikonalG` | Two eikonal ends, with one gluon | Operator-rooted walks stop at the cut. At a vertex with opposite near flags, the colour entry is independent of slot enumeration. Unrooted vertices are permitted by [G.21]. | `GE.eikNext_slots_swap`, `GE.eikonalColor_slots_swap`, `GE.eikNear_oneEmissionPdf` ([B45](blockers/B45.md), [B46](blockers/B46.md)) |
 | Wilson line with several gluons | Gluons at distinct vertices | A complete sum over attachment orders is Bose symmetric with the ordered colour and momentum factors included. Each graph has a particular attachment order. | `GE.eikonalOrderingSum_reindex` |
 | `pdfOp` (quark, antiquark, gluon) | None. One parton and one eikonal end per side | Each slot is unique. Colour joins the parton to the eikonal end, and the joint quark/antiquark spin factor uses the two sides and the fermion flow. The gluon operator spin rule is still pending. | `GE.pdfOp_signatures_nodup` (GE.E13a, GE.E25, GE.E32, GE.E32c) |
 | `ctCurrent`, `ctQuark` | None. Quark and antiquark | Distinct species fix the line slots. The current uses the external photon, and the quark insertion uses the outgoing quark momentum. | N.R2, GE.E24i |
 | `ctGhost`, `ctQQG`, `ctGhostG` | None. Ghost/antighost or quark/antiquark, plus one gluon for the cubic kinds | No identical-slot exchange. Current model has no rule for these kinds. | `Model.SM.lineRule`, `Model.SM.bosonRule` |
 | `ctGluon`, `ctGGG`, `ctGGGG` | Two, three, four gluons respectively | Current model has no counterterm tensor for these kinds. | `Model.SM.lineRule`, `Model.SM.bosonRule` |
-| `target` | Repeated species if allowed by the graph, such as gluons on the same side | G.29 and H3 permit order dependence. B34 (a) resolves the tree PDF's order. At higher multiplicity, its left-first rule can leave same-side ties. | GE.E11/GE.E11a, [B45](blockers/B45.md) |
+| `target` | Repeated species if allowed by the graph, such as gluons on the same side | B34 (a) resolves the tree PDF's order. The approved G.29 exchange law requires a decision on the H3 reweighting interface. | GE.E11/GE.E11a, [B45](blockers/B45.md), [B46](blockers/B46.md) |
 
 ### Wilson-line slots and graphs
 
@@ -83,8 +83,15 @@ ends as the row toward infinity and column toward the operator. GE.E9c takes
 the other end of the incidence pair and hence gives the same step if its two
 same-species slots are enumerated in reverse. The colour factor is independent
 of that enumeration when exactly one of the ends has the near flag. GE.E32d
-also uses the near flag to choose the momentum on an uncut segment. B45
-records how the current walk can give both ends the flag.
+also uses the near flag to choose the momentum on an uncut segment. GE.E9d
+includes each operator-rooted walk's own cut endpoint and terminates there.
+In the original B45 example, the walks are now `[3, 7]` and `[5]`. The
+colour component and vertex scalar agree after the slot swap, and the
+propagator still uses the transported near-end momentum when the segment
+labels are exchanged (`GE.eikonalColor_oneEmissionPdf_relabel`,
+`GE.eikLinesD_oneEmissionPdf_relabel`). The
+unrooted eikonal cycle in B46 shows why the near flags are insufficient to
+orient every segment and emission in the current PDF graph class.
 
 In GE.E26a, GE.E25 and GE.E32d are evaluated on an individual graph.
 GE.E32e/GE.E32f sum numerator choices for that graph. A full ordering sum
@@ -105,10 +112,8 @@ blobs, including identical gluons. The unrestricted leg-list order in G.29
 and the same-side counterexample in B45 prevent a general exchange proof
 from H3.
 
-This worktree predates B34's implementation. The relabel branch implements
-B34 (a) for PDFs by putting left legs first and carrying momenta and labels
-with them. That suffices when there is one leg per side. The within-side
-order there and the DIS order still come from `hList`. A fully
-label-independent target order would remove the need for an exchange law
-wherever such an order can be established. See B45 for the decision needed
-when an allowed relabelling can exchange tied target legs.
+B34 (a) puts left legs first and carries momenta and labels with them. That
+suffices when there is one leg per side. The within-side order for PDFs and
+the order for DIS still come from `hList`. B45 approves an exchange law on
+identical same-side legs. B46 records why the arbitrary weights in H3.2 and
+H3.3 need a separate decision before that law can be installed.

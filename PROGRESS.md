@@ -1606,7 +1606,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.W1 | `DISFact.GE.eikonalOrderingSum_reindex` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | GE.E25 | `DISFact.GE.eikonalColor_swap_difference` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | GE.E9a | `DISFact.GE.oneEmissionPdf` | `DISFact/Graphs/LegSymmetry.lean` | abbrev | def |  |
-| GE.E9a | `DISFact.GE.eikNear_both_slots_oneEmissionPdf` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a | `DISFact.GE.eikNear_oneEmissionPdf` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.eikonalColor_oneEmissionPdf_relabel` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E32d | `DISFact.GE.eikLinesD_oneEmissionPdf_relabel` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| G.21 | `DISFact.GE.cyclePdf` | `DISFact/Graphs/LegSymmetry.lean` | abbrev | def |  |
+| G.21 | `DISFact.GE.cyclePdf_isPDF` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a | `DISFact.GE.eikNear_cyclePdf` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | LF.6 | `DISFact.LF.Momentum` | `DISFact/Graphs/LightFront.lean` | abbrev | def | Light-front variables of a momentum |
 | LF.7 | `DISFact.LF.onShellMinus` | `DISFact/Graphs/LightFront.lean` | def | def | On-shell minus component |
 | LF.8 | `DISFact.LF.onShell` | `DISFact/Graphs/LightFront.lean` | def | def | On-shell momentum |

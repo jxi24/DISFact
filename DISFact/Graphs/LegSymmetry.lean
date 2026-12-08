@@ -1,4 +1,4 @@
-import DISFact.Graphs.GraphExpr
+import DISFact.Graphs.RelabelValue
 
 /-!
 # Identical-leg slot exchanges outside the UFO
@@ -71,16 +71,129 @@ private abbrev oneEmissionPdf : CutGraph 1 where
         .eikonal, .eikonal, .gluon, .antiquark 0, .quark 0, .gluon] }
   side := ![true, true, false, true, true]
 
-/-- **[GE.E9a]** Both operator-rooted walks traverse the cut. Both colour slots
-at the emission vertex, and both ends of the uncut segment, pass `eikNear`. -/
-theorem eikNear_both_slots_oneEmissionPdf :
+/-- **[GE.E9a]** The walks stop on their own sides of the cut. The emission
+slots and the uncut segment each have exactly one near end. -/
+theorem eikNear_oneEmissionPdf :
     findField oneEmissionPdf 3 .eikonal 0 = some 6 ∧
       findField oneEmissionPdf 3 .eikonal 1 = some 7 ∧
       eikChain (Γ := oneEmissionPdf) 12 3 = [3, 7] ∧
-      eikChain (Γ := oneEmissionPdf) 12 5 = [5, 6] ∧
+      eikChain (Γ := oneEmissionPdf) 12 5 = [5] ∧
       eikNear (Γ := oneEmissionPdf) 3 = true ∧
-      eikNear (Γ := oneEmissionPdf) 6 = true ∧
+      eikNear (Γ := oneEmissionPdf) 6 = false ∧
       eikNear (Γ := oneEmissionPdf) 7 = true := by
+  decide
+
+/-- **[GE.E25]** B45's colour swap at the emission exchanges half-edges 6 and
+7. With the colours transported, the selected component and its vertex
+scalar agree. -/
+theorem eikonalColor_oneEmissionPdf_relabel :
+    let swapped := oneEmissionPdf.relabel (Equiv.refl _) (Equiv.swap 6 7)
+    findField swapped (3 : Fin 5) .eikonal 0 = some (6 : Fin 12) ∧
+      findField swapped (3 : Fin 5) .eikonal 1 = some (7 : Fin 12) ∧
+      eikVertexD (Γ := oneEmissionPdf) [(8, (1, .label, .label))] 3 *
+          Model.SM.eikonalColor 1
+            (if eikNear (Γ := oneEmissionPdf) 6 then 0 else 1)
+            (if eikNear (Γ := oneEmissionPdf) 6 then 1 else 0) =
+        eikVertexD (Γ := swapped) [((8 : Fin 12), (1, .label, .label))] (3 : Fin 5) *
+          Model.SM.eikonalColor 1
+            (if eikNear (Γ := swapped) (6 : Fin 12) then 1 else 0)
+            (if eikNear (Γ := swapped) (6 : Fin 12) then 0 else 1) := by
+  exact ⟨rfl, rfl, rfl⟩
+
+/-- **[GE.E32d]** B45's propagator swap exchanges the two ends of the
+uncut line. The evaluator uses the transported near-end momentum. -/
+theorem eikLinesD_oneEmissionPdf_relabel
+    (t : Term oneEmissionPdf) (H : HardSplit oneEmissionPdf)
+    (t' : Term (oneEmissionPdf.relabel (Equiv.refl _) (Equiv.swap 3 6)))
+    (H' : HardSplit (oneEmissionPdf.relabel (Equiv.refl _) (Equiv.swap 3 6)))
+    (η : ℝ) (hmom : t.propMom 3 H.loops = t'.propMom (6 : Fin 12) H'.loops) :
+    eikLinesD t H η = eikLinesD t' H' η := by
+  let swapped := oneEmissionPdf.relabel (Equiv.refl _) (Equiv.swap 3 6)
+  let originalReps := Finset.univ.filter fun h : Fin 12 =>
+    h < oneEmissionPdf.g.pair h ∧ (oneEmissionPdf.g.field h == .eikonal) = true
+  let swappedReps := Finset.univ.filter fun h : Fin 12 =>
+    h < (swapped.g.pair h : Fin 12) ∧ (swapped.g.field h == .eikonal) = true
+  have original : originalReps = {3, 5} := by
+    ext h
+    fin_cases h <;> decide
+  have relabelled : swappedReps = {3, 5} := by
+    ext h
+    fin_cases h <;> decide
+  change (∏ h ∈ originalReps, _) = ∏ h ∈ swappedReps, _
+  have distinct : (3 : Fin 12) ∉ ({5} : Finset (Fin 12)) := by decide
+  rw [original, relabelled]
+  simp only [Finset.prod_insert distinct, Finset.prod_singleton]
+  change Model.SM.eikonalProp true (LC.dot wilsonDir (t.propMom 3 H.loops)) η * 1 =
+    Model.SM.eikonalProp true (LC.dot wilsonDir (t'.propMom (6 : Fin 12) H'.loops)) η * 1
+  rw [hmom]
+
+/-- **[G.21]** A tree quark PDF with an eikonal cycle attached to the target
+by two gluons. The two eikonal lines of the cycle are uncut. -/
+private abbrev cyclePdf : CutGraph 1 where
+  g :=
+    { nV := 5
+      nH := 14
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4]
+      kind := ![.target, .pdfOp (.quark 0), .pdfOp (.quark 0), .eikonalG, .eikonalG]
+      pair := ![4, 6, 10, 13, 0, 7, 1, 5, 11, 12, 2, 8, 9, 3]
+      pair_invol := by decide
+      field := ![.quark 0, .antiquark 0, .gluon, .gluon, .antiquark 0, .eikonal,
+        .quark 0, .eikonal, .eikonal, .eikonal, .gluon, .eikonal, .eikonal, .gluon] }
+  side := ![true, true, false, true, true]
+
+/-- **[G.21]** Each vertex of the example reaches the target without the cut
+Wilson line, even though the cycle has no Wilson-line path to either operator. -/
+private theorem cyclePdf_isPDF : cyclePdf.IsPDF (.quark 0) := by
+  refine
+    { wf :=
+        { no_external := by decide
+          dual := by decide
+          no_target_selfloop := by decide
+          signature := by
+            intro v sig hs
+            fin_cases v
+            · cases hs
+            · exact .inr ⟨.quark 0, rfl, rfl⟩
+            · cases hs; exact .inl rfl
+            · cases hs; exact .inl rfl
+            · cases hs; exact .inl rfl
+          ct_pos := by intro v j; fin_cases v <;> simp [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨1, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩
+            · exact .single ⟨3, rfl, rfl⟩ }
+      one_target := by decide
+      ops := ⟨1, 2, by decide, rfl, rfl, rfl, rfl, by decide⟩
+      no_current := by decide
+      op_orient := by decide
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by decide
+      wilson_reach := ?_ }
+  intro v t ht
+  have ht0 : ∀ t, cyclePdf.g.kind t = .target → t = 0 := by decide
+  rw [ht0 t ht]
+  fin_cases v
+  · rfl
+  · exact .single ⟨4, rfl, rfl, fun h => h.1.2.1 rfl⟩
+  · exact .single ⟨6, rfl, rfl, fun h => h.1.2.1 rfl⟩
+  · exact .single ⟨10, rfl, rfl, fun h => h.1.2.1 rfl⟩
+  · exact .single ⟨13, rfl, rfl, fun h => h.1.2.1 rfl⟩
+
+/-- **[GE.E9a]** B46. An admitted PDF graph contains an uncut eikonal segment
+with neither end near an operator, and an emission with neither slot near. -/
+theorem eikNear_cyclePdf :
+    cyclePdf ∈ pdfGraphs 1 (.quark 0) 2 ∧
+      Canon.isCut cyclePdf 8 = false ∧
+      cyclePdf.g.pair 8 = 11 ∧
+      findField cyclePdf 3 .eikonal 0 = some 8 ∧
+      findField cyclePdf 3 .eikonal 1 = some 9 ∧
+      eikNear (Γ := cyclePdf) 8 = false ∧
+      eikNear (Γ := cyclePdf) 11 = false ∧
+      eikNear (Γ := cyclePdf) 9 = false := by
+  refine ⟨(Set.Finite.mem_toFinset _).mpr ⟨cyclePdf_isPDF, by decide⟩, ?_⟩
   decide
 
 end DISFact.GE
