@@ -120,6 +120,91 @@ theorem handbag_quarkLineD {nf : ℕ} (f : Fin nf) (k : Kin nf)
     change fmul (matLine 1) (fmul slash (matLine 1)) = slash
     simp [slash, matLine, fone, fmul, momLine]
 
+/-- **[G.37.G1]** Gluon-target fusion, with the two vertex orders independently chosen on
+each side. The outgoing quark half-edges are `2, 4, 6, 8` in flow order. -/
+private abbrev fusionGraph (leftFirst rightFirst : Bool) : CutGraph 1 where
+  g :=
+    { nV := 5
+      nH := 12
+      vtx := ![0, 0, 1, 2, 2, 3, 3, 4, 4, 1,
+        if leftFirst then 1 else 2, if rightFirst then 4 else 3]
+      kind := ![.target, if leftFirst then .qqg 0 else .current 0,
+        if leftFirst then .current 0 else .qqg 0,
+        if rightFirst then .current 0 else .qqg 0,
+        if rightFirst then .qqg 0 else .current 0]
+      pair := ![10, 11, 3, 2, 5, 4, 7, 6, 9, 8, 0, 1]
+      pair_invol := by decide
+      field := ![.gluon, .gluon, .quark 0, .antiquark 0, .quark 0, .antiquark 0,
+        .quark 0, .antiquark 0, .quark 0, .antiquark 0, .gluon, .gluon] }
+  side := ![true, true, true, false, false]
+
+/-- **[G.37.G1]** Each fusion product in the integrand oracle has the same two physical
+cut representatives. Its closed trace enters with sign `+1`; closing the same cycle
+with all vertices on one side would give a virtual loop and sign `−1`. -/
+theorem fusion_cycle_sign (leftFirst rightFirst : Bool) :
+    let Γ := fusionGraph leftFirst rightFirst
+    Γ.g.gPower = 2 ∧
+    PartonicEval.fusionCycle Γ = some [4, 6, 8, 2] ∧
+    cutReps (Γ := Γ) = [4, 9] ∧
+    closedFermionLoops (Γ := Γ) = 0 ∧
+    closedFermionLoops (Γ := { Γ with side := fun _ => true }) = 1 := by
+  cases leftFirst <;> cases rightFirst <;> decide
+
+/-- **[G.37.G1]** The fusion word uses the positive-energy slash for each cut line,
+including the line whose outgoing quark half-edge is on the right of the cut.
+The exact contraction of this word with the gluon target tensor is checked by
+`scripts/oracle/born_hadronic.py`. -/
+theorem fusion_cut_slashes (leftFirst rightFirst : Bool) (k : Kin 1)
+    (R : MomentumRouting (fusionGraph leftFirst rightFirst))
+    (H : HardSplit (fusionGraph leftFirst rightFirst)) (η : ℝ) :
+    let t := Term.base k R
+    quarkLineD t H η 4 = momLine t H 4 (t.propMom 4 H.loops) ∧
+    quarkLineD t H η 8 = momLine t H 9 (t.propMom 9 H.loops) := by
+  dsimp only
+  constructor
+  · cases leftFirst <;> cases rightFirst
+    all_goals
+      let slash := momLine (Term.base k R) H 4 ((Term.base k R).propMom 4 H.loops)
+      change fmul (matLine 1) (fmul slash (matLine 1)) = slash
+      simp [slash, matLine, fone, fmul, momLine]
+  · cases leftFirst <;> cases rightFirst
+    all_goals
+      let slash := momLine (Term.base k R) H 9 ((Term.base k R).propMom 9 H.loops)
+      change fmul (matLine 1) (fmul slash (matLine 1)) = slash
+      simp [slash, matLine, fone, fmul, momLine]
+
+/-- **[G.38.E6]** Quark PDF with gluon target legs, cut spectator `4–5`, and cut
+Wilson line `8–9`. The operator junction sews the two ends of the fermion path. -/
+private abbrev gluonPDFGraph : CutGraph 1 where
+  g :=
+    { nV := 5
+      nH := 12
+      vtx := ![0, 0, 2, 1, 3, 2, 4, 3, 1, 4, 2, 3]
+      kind := ![.target, .pdfOp (.quark 0), .qqg 0, .qqg 0, .pdfOp (.quark 0)]
+      pair := ![10, 11, 3, 2, 5, 4, 7, 6, 9, 8, 0, 1]
+      pair_invol := by decide
+      field := ![.gluon, .gluon, .quark 0, .antiquark 0, .quark 0, .antiquark 0,
+        .quark 0, .antiquark 0, .eikonal, .eikonal, .gluon, .gluon] }
+  side := ![true, true, true, false, false]
+
+/-- **[G.38.E6]** The gluon-target PDF trace starts at the right operator and goes
+through the physical spectator cut to the left operator. The shared loop factor is `1`. -/
+theorem gluon_pdf_trace_sign :
+    gluonPDFGraph.g.gPower = 2 ∧
+    walkQuark (Γ := gluonPDFGraph) 12 6 = [4, 2] ∧
+    cutReps (Γ := gluonPDFGraph) = [5] ∧
+    closedFermionLoops (Γ := gluonPDFGraph) = 0 := by
+  decide
+
+/-- **[G.38.E6]** The PDF trace in the integrand oracle uses the physical spectator slash. -/
+theorem gluon_pdf_cut_slash (k : Kin 1) (R : MomentumRouting gluonPDFGraph)
+    (H : HardSplit gluonPDFGraph) (η : ℝ) :
+    let t := Term.base k R
+    quarkLineD t H η 4 = momLine t H 5 (t.propMom 5 H.loops) := by
+  let slash := momLine (Term.base k R) H 5 ((Term.base k R).propMom 5 H.loops)
+  change fmul (matLine 1) (fmul slash (matLine 1)) = slash
+  simp [slash, matLine, fone, fmul, momLine]
+
 /-- **[H.B1]** The [GE.E24g] metric contraction of the Born numerator,
 before multiplying by the photon projector and the cut measure. -/
 theorem flatMatD_born_metric {nf : ℕ} {Γ : CutGraph nf} (H : HardSplit Γ)

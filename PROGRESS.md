@@ -1144,6 +1144,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.B1 | `DISFact.BornCheck.handbag_chain_orientations` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.antiHandbag_cut_momentum` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.handbag_quarkLineD` | `DISFact/Graphs/BornCheck.lean` | theorem | proved | Both Born numerators use the physical cut representative (B49) |
+| G.37.G1 | `DISFact.BornCheck.fusionGraph` | `DISFact/Graphs/BornCheck.lean` | abbrev | def |  |
+| G.37.G1 | `DISFact.BornCheck.fusion_cycle_sign` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| G.37.G1 | `DISFact.BornCheck.fusion_cut_slashes` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| G.38.E6 | `DISFact.BornCheck.gluonPDFGraph` | `DISFact/Graphs/BornCheck.lean` | abbrev | def |  |
+| G.38.E6 | `DISFact.BornCheck.gluon_pdf_trace_sign` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
+| G.38.E6 | `DISFact.BornCheck.gluon_pdf_cut_slash` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.flatMatD_born_metric` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_junction` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_after_cut` | `DISFact/Graphs/BornCheck.lean` | theorem | proved | Positive leading coefficient after the cut Jacobian |
@@ -1510,7 +1516,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E11 | `DISFact.GE.targetFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target factor |
 | GE.E12 | `DISFact.GE.nextQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def | Next quark line |
 | GE.E12a | `DISFact.GE.walkQuark` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of closed fermion loops |
+| GE.E12b | `DISFact.GE.closedFermionLoops` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of uncut closed fermion loops |
 | GE.E13b | `DISFact.GE.antiquarkOpSign` | `DISFact/Graphs/GraphExpr.lean` | def | def | Sign of the antiquark operator rule |
 | GE.E13c | `DISFact.GE.quark_tree_norm` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Tree-level normalization of the quark operator rule |
 | GE.E13d | `DISFact.GE.antiquark_tree_norm` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | The antiquark sign is fixed by the tree-level normalization |
@@ -1860,7 +1866,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.E17 | `DISFact.PartonicEval.twoParticleCut` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E18 | `DISFact.PartonicEval.fusionCycle` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E19 | `DISFact.PartonicEval.fusionEnd` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
-| G.37.E20 | `DISFact.PartonicEval.fusionPreIntegrand` | `DISFact/Graphs/PartonicEval.lean` | def | def | Positive sewn-trace sign (B49) |
+| G.37.E20 | `DISFact.PartonicEval.fusionPreIntegrand` | `DISFact/Graphs/PartonicEval.lean` | def | def | Shared uncut-loop factor (B49 review) |
 | G.37.E21 | `DISFact.PartonicEval.externalInsertion` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E22 | `DISFact.PartonicEval.treeResidue` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E1 | `DISFact.PartonicEval.gluonOperatorLinear` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
@@ -1879,7 +1885,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.E33 | `DISFact.PartonicEval.disOneLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E3 | `DISFact.PartonicEval.pdfCutLine` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E4 | `DISFact.PartonicEval.quarkPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
-| G.38.E6 | `DISFact.PartonicEval.closedPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def | Positive sewn-trace sign (B49) |
+| G.38.E6 | `DISFact.PartonicEval.closedPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def | Shared uncut-loop factor (B49 review) |
 | G.38.E5 | `DISFact.PartonicEval.pdfReal` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E7 | `DISFact.PartonicEval.fermionPDFOneLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E11 | `DISFact.PartonicEval.radialPDF_scaleless` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |

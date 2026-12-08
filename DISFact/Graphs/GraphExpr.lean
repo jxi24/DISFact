@@ -2255,14 +2255,14 @@ def walkQuark : ℕ → Fin Γ.g.nH → List (Fin Γ.g.nH)
     | some h' => h' :: walkQuark n h'
     | none => []
 
-/-- **[GE.E12b] Number of closed fermion loops:** outgoing quark half-edges that return to
-themselves along the flow and are the smallest on their cycle. -/
+/-- **[GE.E12b] Number of uncut closed fermion loops.** Old → new (B49 review decision, 2026-12-08):
+all closed cycles → cycles with no `Canon.isCut` line, counted by their least outgoing quark half-edge. -/
 def closedFermionLoops : ℕ :=
   ((List.finRange Γ.g.nH).filter fun h =>
     (match Γ.g.field h with | .quark _ => true | _ => false) &&
     Γ.g.kind (Γ.g.vtx h) != .target &&
     (let w := walkQuark Γ.g.nH h
-     w.contains h && w.all fun h' => h ≤ h')).length
+     w.contains h && w.all fun h' => decide (h ≤ h') && !Canon.isCut Γ h')).length
 
 /-- **[GE.E13b] Sign of the antiquark operator rule** (decision Q-G8, project lead 2026-12-04). It
 is fixed by the tree-level normalization `f⁽⁰⁾_{q̄/q̄} = δ(1 − ξ)`, not by hand. With the

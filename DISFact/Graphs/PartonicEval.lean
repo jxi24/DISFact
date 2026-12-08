@@ -217,9 +217,9 @@ already pinned and photon momentum matching that of `t`. After contracting
 the two projectors the trace is a transverse scalar, so the radius can be
 represented along the first physical transverse axis. This keeps all powers
 of the radius, including the quartic terms in the four quark propagators.
-Closed trace sign, old → new, B49 decision 2026-12-08: the virtual fermion-loop minus
-with a backward antiquark cut slash → the positive spin-sum trace with two
-positive-energy cut slashes. -/
+Use the shared [GE.E12b] loop factor (B49 review decision 2026-12-08).
+The fusion cycle crosses the cut twice, so the factor is `1` and the
+two positive-energy slashes give the sewn spin-sum trace. -/
 noncomputable def fusionPreIntegrand (t : Term Γ) (H : HardSplit Γ) (P q : LC)
     (hL hR : Fin Γ.g.nH) (η : ℝ) (d : ℂ) : ℂ :=
   open Classical in
@@ -247,7 +247,7 @@ noncomputable def fusionPreIntegrand (t : Term Γ) (H : HardSplit Γ) (P q : LC)
       (flatMatD radial d (flat.filter fun term => decide (term.1 ≠ 0))).trace
     let ab := photonSplit d P q t.kin.Q t.kin.i
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-    label * (1 / (4 * Real.pi : ℂ)) *
+    label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ ∧
           spin4 (Γ.g.field hL) (σ hL).1 = 0 ∧ spin4 (Γ.g.field hR) (σ hR).1 = 0),
         colorFactorD t σ *
@@ -502,9 +502,9 @@ noncomputable def quarkPDFNumerator (t : Term Γ) (H : HardSplit Γ)
 /-- **[G.38.E6]** Close the fermion chain through the PDF operator for a
 gluon external state. The two quark-gluon vertices are contracted with the
 CDR gluon density, and the spectator's cut fermion line lies on the cycle.
-Closed trace sign, old → new, B49 decision 2026-12-08: the loop minus paired
-with the flow-directed spectator slash → the positive spin-sum trace with
-the physical spectator slash and the tree-normalized PDF junction. -/
+Use the shared [GE.E12b] loop factor (B49 review decision 2026-12-08).
+The cut spectator carries the physical slash, sewn through the
+tree-normalized PDF junction with loop factor `1`. -/
 noncomputable def closedPDFNumerator (t : Term Γ) (b : Parton nf) (hL hR : Fin Γ.g.nH)
     (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   open Classical in
@@ -527,7 +527,7 @@ noncomputable def closedPDFNumerator (t : Term Γ) (b : Parton nf) (hL hR : Fin 
       let flat := fmul (chainLineD t H η .metric path ch) (pdfJunction s)
       (flatMatD H d (flat.filter fun term => decide (term.1 ≠ 0))).trace
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-    label * eikLinesD t H η *
+    label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * eikLinesD t H η *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ ∧
           spin4 (Γ.g.field hL) (σ hL).1 = 0 ∧ spin4 (Γ.g.field hR) (σ hR).1 = 0),
         colorFactorD t σ *
