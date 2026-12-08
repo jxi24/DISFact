@@ -1520,7 +1520,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E9d | `DISFact.GE.eikChain` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E9a | `DISFact.GE.eikNear` | `DISFact/Graphs/GraphExpr.lean` | def | def | Operator-side half-edges |
 | GE.E9 | `DISFact.GE.vertexFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Vertex factor |
-| GE.E10a | `DISFact.GE.quarkLineMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of a quark line |
+| GE.E10a | `DISFact.GE.quarkLineMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut numerator uses the physical slash (B56) |
 | GE.E10b | `DISFact.GE.gluonLineNum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Numerator-over-denominator of a gluon line |
 | GE.E10 | `DISFact.GE.lineFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line factor |
 | GE.E10c | `DISFact.GE.pairFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Collinear pair projection factor |

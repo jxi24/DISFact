@@ -59,3 +59,4 @@ B52 | open | Full-numerator quark real-emission and vertex checks still need gra
 B53 | decided-work-open | R.15a.3 pole cancellation: needs a closed form for counterterm-graph values and δ₁ = δ₂ per flavor (W.1 needs a single-flavor target); domination reduction proved (h11–h13) | NOTES/blockers/B53.md
 B54 | decided-work-open | R.15a.3.p2 counterterm graphs cancel only after η → 0 under the integral; false for an irregular target amplitude (needs hT : T.CollinearScaling) | NOTES/blockers/B54.md
 B56 | decided-work-open | GE.15 evaluates only open quark chains (gluon-initiated hadronic terms are 0); GE.E10a cut slash | NOTES/blockers/B56.md
+B57 | open | No specified representation of the continued-dimensional partonic gluon density in the four-dimensional target amplitude | NOTES/blockers/B57.md
