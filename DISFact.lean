@@ -40,6 +40,7 @@ import DISFact.Graphs.PartonicReal
 import DISFact.Graphs.PartonicRealZ
 import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
+import DISFact.Graphs.LegSymmetry
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.GraphExprExamples
 import DISFact.Graphs.CounterTermValues

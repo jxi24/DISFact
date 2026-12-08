@@ -1598,6 +1598,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Four-dimensional integrand of a DIS cut graph |
 | G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Regulated value of a PDF cut graph |
 | GE.E33r | `DISFact.GE.treePdfD_eq_sum_pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | theorem | proved | The order-0 PDF of the PDF-counterterm branch is the sum of the [G.36] values over the PDF cut graphs with `gPower = 0` |
+| G.16 | `DISFact.GE.pdfOp_signatures_nodup` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9c | `DISFact.GE.eikNext_slots_swap` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.eikonalColor_slots_swap` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| N.W1 | `DISFact.GE.eikonalOrderingSum_reindex` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GE.eikonalColor_swap_difference` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
+| GE.E9a | `DISFact.GE.oneEmissionPdf` | `DISFact/Graphs/LegSymmetry.lean` | abbrev | def |  |
+| GE.E9a | `DISFact.GE.eikNear_both_slots_oneEmissionPdf` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | LF.6 | `DISFact.LF.Momentum` | `DISFact/Graphs/LightFront.lean` | abbrev | def | Light-front variables of a momentum |
 | LF.7 | `DISFact.LF.onShellMinus` | `DISFact/Graphs/LightFront.lean` | def | def | On-shell minus component |
 | LF.8 | `DISFact.LF.onShell` | `DISFact/Graphs/LightFront.lean` | def | def | On-shell momentum |
