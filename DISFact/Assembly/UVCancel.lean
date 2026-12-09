@@ -1,6 +1,7 @@
 import DISFact.Assembly.RemainderPieces
 import DISFact.Regions.Hypotheses
 import DISFact.DimReg.SplitUVTerms
+import DISFact.Graphs.MultiChainD
 
 /-!
 # UV subtraction values of the one-loop remainder
@@ -47,7 +48,8 @@ theorem preIntegrandD_eq_zero_of_pairProj {Γ : CutGraph nf} (t : GE.Term Γ)
     split
     · rfl
     · split <;> simp [he]
-  simp [GE.preIntegrandD, hpdf, hc]
+  rw [GE.preIntegrandD_eq_preIntegrandMCD t hpdf hc]
+  exact GE.preIntegrandMCD_of_pairProj_ne_nil t hpair K η d
 
 /-- **[R.15a.3.h3]** The angle-averaged UV input of a pair-projected DIS term is identically zero,
 including at the on-shell kinematics. -/
@@ -477,7 +479,8 @@ pre-integrand `0` (B54: the approximated terms of the counterterm graphs). -/
 theorem preIntegrandD_of_pairProj_ne_nil {Γ : CutGraph nf} (t : GE.Term Γ)
     (hpdf : t.kin.pdf = none) (h : t.pairProj ≠ []) (H : GE.HardSplit Γ) (η : ℝ) (d : ℂ) :
     GE.preIntegrandD t H η d = 0 := by
-  simp [GE.preIntegrandD, hpdf, openChain_of_pairProj_ne_nil t h]
+  rw [GE.preIntegrandD_eq_preIntegrandMCD t hpdf (openChain_of_pairProj_ne_nil t h)]
+  exact GE.preIntegrandMCD_of_pairProj_ne_nil t h H η d
 
 /-- **[R.15a.3.p2c]** A term with tree hard shape whose pre-integrand vanishes has
 dim-reg value [GE.15d] `0` (B54). -/

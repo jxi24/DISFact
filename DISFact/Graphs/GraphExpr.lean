@@ -3107,6 +3107,130 @@ noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (
     | _, _ => 0
   | _, _ => 0
 
+/-! ### Several open quark chains (four-quark targets; B60 (a), Q-B60-4q (b)) -/
+
+/-- **[GE.E24n] The open quark chains** of a DIS term (B60 option (a), project lead 2026-12-08;
+Q-B60-4q (b), 2026-12-09): one chain per quark leg of the target (half-edge of field `quark` at the
+target, in the order of `hList`), each the outgoing quark half-edges along the fermion flow from
+that leg back to the target, as in [GE.E24]. `none` outside the scope: no target or no quark leg,
+a target leg that is neither a quark, an antiquark, nor a gluon whose other end is off the target,
+quark/antiquark legs other than two per chain, a walk not returning to the target, an inner gluon
+line [GE.E24k] whose ends are not on one chain, a non-target vertex off every chain or of a kind
+other than `qqg`/`current`/`ctQuark`/`ctCurrent`, pair projections, or a PDF term. [GE.E26] uses
+it only where [GE.E24] is `none` (four-quark targets: cat's ears, the `k = 1` graphs with target
+legs `q q̄ q q̄ g`). -/
+def openChains (t : Term Γ) : Option (List (List (Fin Γ.g.nH))) :=
+  match (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target with
+  | none => none
+  | some vT =>
+    let starts := (hList Γ vT).filter fun h =>
+      (match Γ.g.field h with | .quark _ => true | _ => false)
+    let hss := starts.map fun h0 => h0 :: walkQuark Γ.g.nH h0
+    let onC : List (Fin Γ.g.nH) → Fin Γ.g.nV → Bool := fun hs v =>
+      hs.tail.any fun h => Γ.g.vtx h == v
+    let okKind : Fin Γ.g.nV → Bool := fun v =>
+      match Γ.g.kind v with
+      | .qqg _ | .current _ | .ctQuark _ _ | .ctCurrent _ _ => true
+      | _ => false
+    if (!starts.isEmpty &&
+          ((hList Γ vT).filter fun h =>
+              match Γ.g.field h with | .quark _ | .antiquark _ => true | _ => false).length ==
+            2 * starts.length &&
+          (hList Γ vT).all fun h =>
+            match Γ.g.field h with
+            | .quark _ | .antiquark _ => true
+            | .gluon => !(Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target)
+            | _ => false) && t.pairProj.isEmpty && t.kin.pdf.isNone &&
+        hss.all (fun hs => match hs.getLast? with
+          | some hk => Γ.g.kind (Γ.g.vtx (Γ.g.pair hk)) == .target
+          | none => false) &&
+        (innerGluonReps (Γ := Γ)).all (fun h =>
+          hss.any fun hs => onC hs (Γ.g.vtx h) && onC hs (Γ.g.vtx (Γ.g.pair h))) &&
+        (List.finRange Γ.g.nV).all (fun v =>
+          Γ.g.kind v == .target || (hss.any (fun hs => onC hs v) && okKind v))
+    then some hss else none
+
+/-- **[GE.E24o] Inner gluon lines of one chain** `hs` (B60 (a)): the inner gluon lines [GE.E24k]
+with an end at a vertex of `hs`. In the scope of [GE.E24n] both ends are on the same chain, so
+every inner gluon line belongs to exactly one chain. -/
+def chainGluonReps (hs : List (Fin Γ.g.nH)) : List (Fin Γ.g.nH) :=
+  (innerGluonReps (Γ := Γ)).filter fun h => hs.tail.any fun h' => Γ.g.vtx h' == Γ.g.vtx h
+
+/-- **[GE.E24p] Photon index fixed to a four-dimensional basis slot** (Q-B60-4q (b)): every
+atom `γ^n` with label `n` (the photon label `nH` of [GE.E24c]) becomes `γ(e_ρ)`; other atoms are
+unchanged. -/
+noncomputable def photonSubst (n : ℕ) (ρ : Fin 4) (ts : List (Chain.FTerm (Fin 4 → ℂ))) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  ts.map fun x => (x.1, x.2.map fun a =>
+    match a with
+    | .idx k => if k = n then .vec (Chain.basisSlot ρ) else .idx k
+    | a => a)
+
+/-- **[GE.E24q] Dirac matrix of one of several chains** (B60 (a), Q-B60-4q (b)): as [GE.E24l],
+summing over the gluon terms [GE.E23a] of the chain's own inner gluon lines [GE.E24o]; each target
+gluon line enters with [GE.E24m]. With `ρ = some r` the photon index is the basis slot `e_r`
+[GE.E24p] (the photon joins two chains); with `ρ = none` it is the label `nH`, contracted inside
+the chain in `d` dimensions. -/
+noncomputable def chainMatMD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4) (ρ : Option (Fin 4)) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  flatMatD H d (((chainGluonReps (Γ := Γ) hs).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap fun ch =>
+        match ρ with
+        | none => chainLineD t H η pm hs (ch ++ (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT))
+        | some r => photonSubst Γ.g.nH r
+            (chainLineD t H η pm hs (ch ++ (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT))))
+
+/-- **[GE.E24r] Entry of a chain matrix at the target's Dirac indices**, as in [GE.E26]:
+`M[row at the target end of the flow, column at h₀]` for the assignment `σ`. `0` for an empty
+chain. -/
+noncomputable def chainEntryD (M : Matrix (Fin 4) (Fin 4) ℂ) (σ : Assign Γ)
+    (hs : List (Fin Γ.g.nH)) : ℂ :=
+  match hs.head?, hs.getLast? with
+  | some h0, some hk =>
+    M (spin4 (Γ.g.field (Γ.g.pair hk)) (σ (Γ.g.pair hk)).1) (spin4 (Γ.g.field h0) (σ h0).1)
+  | _, _ => 0
+
+/-- **[GE.E24s] Number of photon vertices** (`current`, `ctCurrent`) on a chain. -/
+def photonCount (hs : List (Fin Γ.g.nH)) : ℕ :=
+  (hs.tail.filter fun h =>
+    match Γ.g.kind (Γ.g.vtx h) with
+    | .current _ | .ctCurrent _ _ => true
+    | _ => false).length
+
+/-- **[GE.E24t] Amplitude of several chains** for an assignment `σ` (B60 (a), project lead
+2026-12-08; Q-B60-4q (b), project lead 2026-12-09): with the projector split [GE.E23b]
+`(a, b)`, `−a · (metric part) + b · ∏_c M_c^{PP}`, where `M_c` is the entry [GE.E24r] of the chain
+matrix [GE.E24q] of chain `c`, the target gluon labels read from `σ` as in [GE.E26].
+* Metric part, both photon vertices on one chain: `∏_c M_c` with the photon label contracted in
+  `d` dimensions inside that chain (as [GE.E26]).
+* Metric part, the photon joins two chains: `Σ_{ρ ∈ Fin 4} η^{ρρ} ∏_c M_c(ρ)`, the photon index
+  summed over four dimensions (Q-B60-4q (b)); the `d`-dependence is in `a, b` and inside each chain.
+No fermion-ordering sign beyond [GE.E26]'s closed-loop sign: the four-dimensional [GE.E13]
+contracts the Dirac indices with `T.amp` in the same way. -/
+noncomputable def multiChainAmpD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (hss : List (List (Fin Γ.g.nH))) (σ : Assign Γ) : ℂ :=
+  let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+  let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1
+  let prodE : PhotonMode → Option (Fin 4) → ℂ := fun pm ρ =>
+    (hss.map fun hs => chainEntryD (chainMatMD t H η d pm hs μT ρ) σ hs).prod
+  let metric : ℂ :=
+    if hss.any fun hs => decide (2 ≤ photonCount (Γ := Γ) hs) then prodE .metric none
+    else ∑ ρ : Fin 4, DiracModel4.η ρ * prodE .metric (some ρ)
+  (-ab.1) * metric + ab.2 * prodE .momenta none
+
+/-- **[GE.E26b] The `d`-dimensional pre-integrand of a DIS term with several open chains**
+(B60 (a), Q-B60-4q (b)): as [GE.E26] with the amplitude [GE.E24t] of the chains [GE.E24n] in place
+of the single chain entry. `0` outside the scope of [GE.E24n]. -/
+noncomputable def preIntegrandMCD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
+  match openChains t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
+  | some hss, some vT =>
+    let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
+    label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
+      ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+        colorFactorD t σ * targetFactor t σ H.loops vT * multiChainAmpD t H η d hss σ
+  | _, _ => 0
+
 /-- **[GE.E26] The `d`-dimensional pre-integrand** of a DIS term at the hard-loop split `H` and
 `i0 = η` (stage A of [GE.15]): labelling factor, `1/(4π)`, the projector split [GE.E23b] with the
 chain matrices [GE.E24e], and the sum over colour assignments and the target's Dirac indices of
@@ -3115,7 +3239,11 @@ chain matrices [GE.E24e], and the sum over colour assignments and the target's D
 
 Old → new (B60 option (a), project lead 2026-12-08): the chain matrix [GE.E24e] → [GE.E24l],
 which depends on the assignment through the Lorentz labels of the target's gluon legs (the same
-matrix when the target has none). -/
+matrix when the target has none).
+
+Old → new (B60 option (a), project lead 2026-12-08; Q-B60-4q (b), project lead 2026-12-09):
+outside the scope of [GE.E24] the value `0` → the several-chain pre-integrand [GE.E26b] (four-quark
+targets; still `0` outside the scope of [GE.E24n]). Unchanged where [GE.E24] is not `none`. -/
 noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   if t.kin.pdf.isSome then pdfPreIntegrandD t H η d else
   match openChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
@@ -3133,7 +3261,7 @@ noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d :
           colorFactorD t σ * targetFactor t σ H.loops vT *
             M σ (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
     | _, _ => 0
-  | _, _ => 0
+  | _, _ => preIntegrandMCD t H η d
 
 end Eval4
 
@@ -4026,9 +4154,10 @@ term is not read ([GE.15f]). Other terms take [GE.15d].
   chain scope [GE.E24]), counterterm vertices in PDF graphs (outside [GE.E32]), and
   PDF-counterterm terms of counterterm graphs;
 * PDF-counterterm terms outside the scope of [GE.E33o] (gluon attachments, hard parts with loops);
-* gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E32] (since B60 (a),
-  project lead 2026-12-08, [GE.E24] covers targets with gluon legs on the chain [GE.E24l]; four-quark
-  targets are still outside);
+* gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E24n], [GE.E32] (since
+  B60 (a), project lead 2026-12-08, [GE.E24] covers targets with gluon legs on the chain [GE.E24l];
+  since Q-B60-4q (b), 2026-12-09, [GE.E24n] covers four-quark targets with several open chains,
+  [GE.E26b]; old: "four-quark targets are still outside");
 * terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
 * terms whose cut lines cannot be solved (singular cut matrix, [GE.E14h]), and `hardPlus` terms
   outside the scope of [GE.E14m].
