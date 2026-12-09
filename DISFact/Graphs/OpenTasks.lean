@@ -1,4 +1,5 @@
 import DISFact.Graphs.RelabelValue
+import DISFact.Graphs.MultiChainD
 
 /-!
 # Contributor tasks: vanishing graph values
@@ -117,7 +118,8 @@ theorem preIntegrandD_eq_zero_of_ghostTadpole (t : Term Γ) (hpdf : t.kin.pdf = 
       Γ.g.pair h ≠ h ∧ Γ.g.vtx (Γ.g.pair h) = v)
     (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD t H η d = 0 := by
-  simp [preIntegrandD, hpdf, openChain_eq_none_of_ghost t v hv]
+  rw [preIntegrandD_eq_preIntegrandMCD t hpdf (openChain_eq_none_of_ghost t v hv)]
+  exact preIntegrandMCD_eq_zero_of_ghost t v hv H η d
 
 /-- **[GE.CZ5] (TODO) A DIS graph with a one-gluon blob has expression value `0`** (tree hard
 shape): for a cut graph `Γ` with a one-gluon blob [GE.CZ0] of the vertex kinds of [GE.CZ1], whose
