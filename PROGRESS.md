@@ -1951,6 +1951,37 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38.E48 | `DISFact.GE.gluonTermsD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | gluon terms at (ρ, η) are degree-gluonDeg copies (Forall₂ GTermRay) at (1, η/ρ²) (B59) |
 | G.38.E49 | `DISFact.GE.ndotLine_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | g(n, B v) = ρ⁻¹ g(n, v); ndotLine degree k − 1; pdfJunction degree −1 (B59) |
 | G.38.E50 | `DISFact.GE.choices_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | sections of related gluon-term lists are related (B59) |
+| G.38.E51 | `DISFact.GE.endDeg` | `DISFact/Graphs/BoostScaling.lean` | def | def |  |
+| G.38.E51 | `DISFact.GE.vertexLineD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E52 | `DISFact.GE.eikVertexD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E53 | `DISFact.GE.endDeg_pair` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E54 | `DISFact.GE.trace_spinBoost` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E54 | `DISFact.GE.trace_spinBoost_mul_plus` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E55 | `DISFact.GE.chainElemsDeg` | `DISFact/Graphs/BoostScaling.lean` | def | def |  |
+| G.38.E55 | `DISFact.GE.chainElemsD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E56 | `DISFact.GE.chainLineD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E57 | `DISFact.GE.pdfLineD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E58 | `DISFact.GE.pdfMatD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E59 | `DISFact.GE.findField_gluon_of_emission` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E60 | `DISFact.GE.gluonReps_eq_nil_or_singleton` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E61 | `DISFact.GE.sum_endDeg_single_gluon` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E62 | `DISFact.PartonicEval.pdfPropMom_boost` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E63 | `DISFact.PartonicEval.eikonalProp_continuousAt_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E63 | `DISFact.PartonicEval.eikLinesD_continuousAt_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E63 | `DISFact.PartonicEval.eikLinesD_zero_ne_zero` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E63 | `DISFact.PartonicEval.eikLinesD_ray` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E64 | `DISFact.PartonicEval.pdfNumScaling_of_regulator_split` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E65 | `DISFact.GE.GTermRayEnds` | `DISFact/Graphs/BoostScaling.lean` | def | def |  |
+| G.38.E66 | `DISFact.PartonicEval.colorFactorD_congr_color` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E66 | `DISFact.PartonicEval.spinSwap` | `DISFact/Graphs/PartonicPDFScaleless.lean` | def | def |  |
+| G.38.E66 | `DISFact.PartonicEval.spin4_spinSwap` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E66 | `DISFact.PartonicEval.quarkContraction_eq_const_mul_trace` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E67 | `DISFact.PartonicEval.quarkContraction_ray` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E68 | `DISFact.PartonicEval.pdfRadialLimit_single_power_mul` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E69 | `DISFact.PartonicEval.pdfVirtual_single_power_of_regulator_split` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
+| G.38.E70 | `DISFact.GE.pdfChain_vertices` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E70 | `DISFact.GE.pdfChain_gluonReps` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
+| G.38.E71 | `DISFact.GE.filter_rayTerm` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved |  |
 | G.38.E9 | `DISFact.PartonicEval.linearGluonPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E10 | `DISFact.PartonicEval.linearGluonPDF` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |

@@ -403,6 +403,14 @@ unit-radius term `a`: coefficient degree `j`, end degrees `k₁, k₂`, `j + k�
 def GTermRay (ρ : ℂ) (J : ℤ) (a b : ℂ × GEnd × GEnd) : Prop :=
   ∃ j k₁ k₂ : ℤ, j + k₁ + k₂ = J ∧ b = (ρ ^ j * a.1, a.2.1.ray k₁ ρ, a.2.2.ray k₂ ρ)
 
+/-- **[G.38.E65]** Gluon-term scaling with end degrees fixed at zero for
+labels. Both ends of a term from [GE.E23a] are labels or both are linear. -/
+def GTermRayEnds (ρ : ℂ) (J : ℤ) (a b : ℂ × GEnd × GEnd) : Prop :=
+  ∃ j k₁ k₂ : ℤ, j + k₁ + k₂ = J ∧
+    (a.2.1 = .label ↔ a.2.2 = .label) ∧
+    (a.2.1 = .label → k₁ = 0) ∧ (a.2.2 = .label → k₂ = 0) ∧
+    b = (ρ ^ j * a.1, a.2.1.ray k₁ ρ, a.2.2.ray k₂ ρ)
+
 /-- **[G.38.E48]** Degree of a gluon line's numerator over denominator [GE.E23a] on the PDF
 ray: `0` when cut (`−g`, `k n/(n·k)`), `−2` otherwise (one propagator `1/k²`). -/
 def gluonDeg (h : Fin Γ.g.nH) : ℤ := if Canon.isCut Γ h then 0 else -2
@@ -424,17 +432,16 @@ local macro "gt_close" : tactic => `(tactic| (
   try (simp only [zpow_neg, zpow_ofNat, zpow_zero]; ring)
   done))
 
-/-- **[G.38.E48]** The gluon terms [GE.E23a] at radius `ρ` and regulator `η` are degree
-[`gluonDeg`] copies of the unit-radius terms at `η/ρ²`. Hypotheses as in [G.38.E47], plus
-`n·k = k⁺` fixed along the ray. -/
-theorem gluonTermsD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
+/-- **[G.38.E65]** The witnesses for [G.38.E48] record zero degree at each
+label and preserve the paired end shapes required by [G.38.E53]. -/
+theorem gluonTermsD_ray_ends {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
     (h₁ : H₁.dir = 0) (hρ' : Hρ.dir = 0) (η : ℝ) (h : Fin Γ.g.nH)
     (hmom : cvec (t.propMom h Hρ.loops) =
       (ρ : ℂ) • Chain.boostV (ρ : ℂ) (cvec (t.propMom h H₁.loops)))
     (hn : cvec (t.propMom h H₁.loops) ≠ cvec wilsonDir)
     (hplus : (t.propMom h Hρ.loops).plus = (t.propMom h H₁.loops).plus)
     (hsq : sqD t Hρ h = (ρ : ℂ) ^ 2 * sqD t H₁ h) :
-    List.Forall₂ (GTermRay (ρ : ℂ) (gluonDeg h))
+    List.Forall₂ (GTermRayEnds (ρ : ℂ) (gluonDeg h))
       (gluonTermsD t H₁ ((ρ ^ 2)⁻¹ * η) h) (gluonTermsD t Hρ η h) := by
   have hρc : (ρ : ℂ) ≠ 0 := by exact_mod_cast hρ
   have hkl := momLine_ray t H₁ Hρ h₁ hρ' h _ _ hmom hn
@@ -456,13 +463,29 @@ theorem gluonTermsD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : Ha
   all_goals try and_intros
   all_goals
     first
-    | refine ⟨0, 0, 0, by norm_num, ?_⟩; gt_close
-    | refine ⟨0, 1, -1, by norm_num, ?_⟩; gt_close
-    | refine ⟨0, -1, 1, by norm_num, ?_⟩; gt_close
-    | refine ⟨-2, 0, 0, by norm_num, ?_⟩; gt_close
-    | refine ⟨-2, 1, -1, by norm_num, ?_⟩; gt_close
-    | refine ⟨-2, -1, 1, by norm_num, ?_⟩; gt_close
-    | refine ⟨-4, 1, 1, by norm_num, ?_⟩; gt_close
+    | refine ⟨0, 0, 0, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
+    | refine ⟨0, 1, -1, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
+    | refine ⟨0, -1, 1, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
+    | refine ⟨-2, 0, 0, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
+    | refine ⟨-2, 1, -1, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
+    | refine ⟨-2, -1, 1, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
+    | refine ⟨-4, 1, 1, by norm_num, by simp, by simp, by simp, ?_⟩; gt_close
+
+/-- **[G.38.E48]** The gluon terms [GE.E23a] at radius `ρ` and regulator `η` are degree
+[`gluonDeg`] copies of the unit-radius terms at `η/ρ²`. Hypotheses as in [G.38.E47], plus
+`n·k = k⁺` fixed along the ray. -/
+theorem gluonTermsD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
+    (h₁ : H₁.dir = 0) (hρ' : Hρ.dir = 0) (η : ℝ) (h : Fin Γ.g.nH)
+    (hmom : cvec (t.propMom h Hρ.loops) =
+      (ρ : ℂ) • Chain.boostV (ρ : ℂ) (cvec (t.propMom h H₁.loops)))
+    (hn : cvec (t.propMom h H₁.loops) ≠ cvec wilsonDir)
+    (hplus : (t.propMom h Hρ.loops).plus = (t.propMom h H₁.loops).plus)
+    (hsq : sqD t Hρ h = (ρ : ℂ) ^ 2 * sqD t H₁ h) :
+    List.Forall₂ (GTermRay (ρ : ℂ) (gluonDeg h))
+      (gluonTermsD t H₁ ((ρ ^ 2)⁻¹ * η) h) (gluonTermsD t Hρ η h) := by
+  apply (gluonTermsD_ray_ends hρ t H₁ Hρ h₁ hρ' η h hmom hn hplus hsq).imp
+  rintro a b ⟨j, k₁, k₂, hj, _, _, _, he⟩
+  exact ⟨j, k₁, k₂, hj, he⟩
 
 /-- **[G.38.E49]** The Wilson direction sees the boost as `ρ⁻¹`: `g(n, B_ρ v) = ρ⁻¹ g(n, v)`
 (`B_ρ n = ρ n`, [G.38.E41]). -/
@@ -533,6 +556,476 @@ theorem choices_ray (ρ : ℂ) (T₁ Tρ : Fin Γ.g.nH → List (ℂ × GEnd × 
   rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
   intro h _
   exact List.rel_map (fun a b hab => ⟨rfl, hab⟩) (hT h)
+
+/-- **[G.38.E51]** Degree of a selected gluon end after sewing it to a vertex.
+A label acquires the Wilson vector at the partner end, while a linear end at
+an eikonal vertex is contracted with the Wilson vector there. If both vertices
+are eikonal, a label gives zero and may be assigned the same degree. -/
+def endDeg (e : GEnd) (k : ℤ) (eik partnerEik : Bool) : ℤ :=
+  match e with
+  | .label => if partnerEik then -1 else 0
+  | .lin _ => if eik then k - 1 else k
+
+/-- **[G.38.E51]** Sewing a selected gluon end to a non-current chain vertex
+preserves its ray scaling with the degree prescribed by [G.38.E51]. -/
+theorem vertexLineD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (pm : PhotonMode)
+    (ch₁ chρ : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (v : Fin Γ.g.nV)
+    (hcurrent : ∀ f, Γ.g.kind v ≠ .current f) (h r : Fin Γ.g.nH)
+    (hh : findField Γ v .gluon 0 = some h)
+    (a b : ℂ × GEnd × GEnd) (k₁ k₂ : ℤ) (c : ℂ)
+    (ha : ch₁.find? (fun e => e.1 == h || Γ.g.pair e.1 == h) = some (r, a))
+    (hb : chρ.find? (fun e => e.1 == h || Γ.g.pair e.1 == h) = some (r, b))
+    (hray : b = (c, a.2.1.ray k₁ (ρ : ℂ), a.2.2.ray k₂ (ρ : ℂ))) :
+    vertexLineD t pm chρ v = (vertexLineD t pm ch₁ v).map
+      (Chain.rayTerm rayW
+        (endDeg (if r == h then a.2.1 else a.2.2) (if r == h then k₁ else k₂)
+          false (Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG)) (ρ : ℂ) id) := by
+  have hs (e : GEnd) (k : ℤ) :
+      (match e.ray k (ρ : ℂ) with
+        | .label => if Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = VertexKind.eikonalG then
+            [(1, [Chain.Atom.vec (cvec wilsonDir)])] else [(1, [Chain.Atom.idx (r : ℕ)])]
+        | .lin ts => ts) =
+      (match e with
+        | .label => if Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = VertexKind.eikonalG then
+            [(1, [Chain.Atom.vec (cvec wilsonDir)])] else [(1, [Chain.Atom.idx (r : ℕ)])]
+        | .lin ts => ts).map
+        (Chain.rayTerm rayW
+          (endDeg e k false (Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == VertexKind.eikonalG)) (ρ : ℂ) id) := by
+    cases e with
+    | lin ts => rfl
+    | label =>
+      by_cases he : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = VertexKind.eikonalG
+      · simpa [GEnd.ray, endDeg, he] using wilsonLine_ray hρ
+      · simp [GEnd.ray, endDeg, he, Chain.rayTerm, Chain.ftMap, Chain.fscale, Chain.Atom.map,
+          Chain.Atom.wt]
+  obtain ⟨ca, e₁, e₂⟩ := a
+  subst b
+  cases he : Γ.g.kind v
+  case current f => exact (hcurrent f he).elim
+  all_goals
+    simp only [vertexLineD, he, hh, ha, hb, Chain.fsmul_rayTerm]
+    by_cases hr : (r == h) = true
+    · cases e₁ with
+      | label => simpa only [hr, ite_true, GEnd.ray] using congrArg (fsmul _) (hs .label k₁)
+      | lin ts => simpa only [hr, ite_true, GEnd.ray] using congrArg (fsmul _) (hs (.lin ts) k₁)
+    · cases e₂ with
+      | label => simpa only [hr, Bool.false_eq_true, ite_false, GEnd.ray] using
+          congrArg (fsmul _) (hs .label k₂)
+      | lin ts => simpa only [hr, Bool.false_eq_true, ite_false, GEnd.ray] using
+          congrArg (fsmul _) (hs (.lin ts) k₂)
+
+/-- **[G.38.E52]** Sewing a selected gluon end to an eikonal vertex scales
+its scalar factor by the degree prescribed by [G.38.E51]. -/
+theorem eikVertexD_ray {ρ : ℂ} (hρ : ρ ≠ 0)
+    (ch₁ chρ : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (v : Fin Γ.g.nV)
+    (h r : Fin Γ.g.nH) (hh : findField Γ v .gluon 0 = some h)
+    (a b : ℂ × GEnd × GEnd) (k₁ k₂ : ℤ) (c : ℂ)
+    (ha : ch₁.find? (fun e => e.1 == h || Γ.g.pair e.1 == h) = some (r, a))
+    (hb : chρ.find? (fun e => e.1 == h || Γ.g.pair e.1 == h) = some (r, b))
+    (hray : b = (c, a.2.1.ray k₁ ρ, a.2.2.ray k₂ ρ)) :
+    eikVertexD chρ v = ρ ^
+      (endDeg (if r == h then a.2.1 else a.2.2) (if r == h then k₁ else k₂)
+        true (Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG)) * eikVertexD ch₁ v := by
+  let lor : GEnd → ℂ
+    | .label => if Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .eikonalG then 0 else 1
+    | .lin ts => ndotLine ts
+  have hs (e : GEnd) (k : ℤ) : lor (e.ray k ρ) =
+      ρ ^ (endDeg e k true (Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG)) * lor e := by
+    cases e with
+    | lin ts => exact ndotLine_ray hρ k ts
+    | label =>
+      by_cases he : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .eikonalG <;>
+        simp [lor, GEnd.ray, endDeg, he]
+  let coupling := Chain.sideConj (Γ.side v) (Complex.I * ((4 * Real.pi : ℝ) : ℂ))
+  have hsew (e : GEnd) (k : ℤ) : coupling * lor (e.ray k ρ) =
+      ρ ^ (endDeg e k true (Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG)) *
+        (coupling * lor e) := by rw [hs, mul_left_comm]
+  obtain ⟨ca, e₁, e₂⟩ := a
+  subst b
+  simp only [eikVertexD, hh, ha, hb]
+  by_cases he : (r == h) = true
+  · cases e₁ with
+    | label => simpa only [he, ite_true, lor, coupling, GEnd.ray] using hsew .label k₁
+    | lin ts => simpa only [he, ite_true, lor, coupling, GEnd.ray] using hsew (.lin ts) k₁
+  · cases e₂ with
+    | label =>
+      simpa only [he, Bool.false_eq_true, ite_false, lor, coupling, GEnd.ray] using hsew .label k₂
+    | lin ts =>
+      simpa only [he, Bool.false_eq_true, ite_false, lor, coupling, GEnd.ray] using hsew (.lin ts) k₂
+
+/-- **[G.38.E53]** For a gluon with two labelled or two linear ends, the sum of the
+sewn degrees is lowered by the number of eikonal vertices. Labelled ends each
+carry degree zero before sewing. -/
+theorem endDeg_pair (a b : GEnd) (ka kb : ℤ) (ea eb : Bool)
+    (hshape : (a = .label) ↔ (b = .label))
+    (ha : a = .label → ka = 0) (hb : b = .label → kb = 0) :
+    endDeg a ka ea eb + endDeg b kb eb ea =
+      ka + kb - (if ea then 1 else 0) - (if eb then 1 else 0) := by
+  cases a <;> cases b <;> cases ea <;> cases eb <;> simp_all [endDeg] <;> omega
+
+/-- **[G.38.E54]** Taking the trace removes the spinor boost. -/
+theorem trace_spinBoost {ρ : ℂ} (hρ : ρ ≠ 0) (k : ℤ) (M : Matrix (Fin 4) (Fin 4) ℂ) :
+    (ρ ^ k • (Chain.spinB ρ * M * Chain.spinBinv ρ)).trace = ρ ^ k * M.trace := by
+  rw [Matrix.trace_smul, Matrix.trace_mul_comm (Chain.spinB ρ * M),
+    ← mul_assoc, Chain.spinBinv_mul hρ, one_mul, smul_eq_mul]
+
+/-- **[G.38.E54]** A plus-only external quark slash adds one power to the
+trace of the boosted chain. -/
+theorem trace_spinBoost_mul_plus {ρ : ℝ} (hρ : ρ ≠ 0) (k : ℤ)
+    (M : Matrix (Fin 4) (Fin 4) ℂ) (P : ℝ) :
+    ((ρ : ℂ) ^ k • (Chain.spinB ρ * M * Chain.spinBinv ρ) *
+      DiracModel4.γ (cvec ⟨P, 0, 0⟩)).trace =
+      (ρ : ℂ) ^ (k + 1) * (M * DiracModel4.γ (cvec ⟨P, 0, 0⟩)).trace := by
+  have hρc : (ρ : ℂ) ≠ 0 := by exact_mod_cast hρ
+  have hs : DiracModel4.γ (cvec ⟨P, 0, 0⟩) =
+      (ρ : ℂ) • (Chain.spinB ρ * DiracModel4.γ (cvec ⟨P, 0, 0⟩) * Chain.spinBinv ρ) := by
+    have h := congrArg DiracModel4.γ (cvec_plus_scale hρ P)
+    simpa only [map_smul, Chain.slash_boost hρc] using h
+  conv_lhs => rw [hs]
+  have hpow : (ρ : ℂ) ^ k * (ρ : ℂ) = (ρ : ℂ) ^ (k + 1) := by
+    rw [zpow_add₀ hρc, zpow_one]
+  rw [smul_mul_assoc, mul_smul_comm, smul_smul, hpow]
+  have hm : (Chain.spinB (ρ : ℂ) * M * Chain.spinBinv (ρ : ℂ)) *
+      (Chain.spinB (ρ : ℂ) * DiracModel4.γ (cvec ⟨P, 0, 0⟩) * Chain.spinBinv (ρ : ℂ)) =
+      Chain.spinB (ρ : ℂ) * (M * DiracModel4.γ (cvec ⟨P, 0, 0⟩)) * Chain.spinBinv (ρ : ℂ) := by
+    simp only [Matrix.mul_assoc, ← Matrix.mul_assoc (Chain.spinBinv (ρ : ℂ)),
+      Chain.spinBinv_mul hρc, one_mul]
+  rw [hm, trace_spinBoost hρc]
+
+/-- **[G.38.E55]** The degree of an open piece of fermion chain is the sum of
+its line degrees and the degrees of the vertices between those lines. -/
+def chainElemsDeg (hs : List (Fin Γ.g.nH)) (vdeg : Fin Γ.g.nV → ℤ) : ℤ :=
+  (hs.map quarkDeg).sum + (hs.tail.map fun h => vdeg (Γ.g.vtx h)).sum
+
+/-- **[G.38.E55]** Assign degrees to the factors in [GE.E24f] in their matrix
+order. The counterterm factor is excluded by the interior vertex hypothesis. -/
+theorem chainElemsD_ray {ρ : ℂ} (t : Term Γ) (H₁ Hρ : HardSplit Γ) (η₁ ηρ : ℝ)
+    (pm : PhotonMode) (hs : List (Fin Γ.g.nH))
+    (ch₁ chρ : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (vdeg : Fin Γ.g.nV → ℤ)
+    (hq : ∀ h ∈ hs, quarkLineD t Hρ ηρ h = (quarkLineD t H₁ η₁ h).map
+      (Chain.rayTerm rayW (quarkDeg h) ρ id))
+    (hv : ∀ h ∈ hs.tail, vertexLineD t pm chρ (Γ.g.vtx h) =
+      (vertexLineD t pm ch₁ (Γ.g.vtx h)).map (Chain.rayTerm rayW (vdeg (Γ.g.vtx h)) ρ id))
+    (hkind : ∀ h ∈ hs.tail, ∃ f, Γ.g.kind (Γ.g.vtx h) = .qqg f) :
+    ∃ ps : List (ℤ × List (Chain.FTerm (Fin 4 → ℂ))),
+      ps.map Prod.snd = chainElemsD t H₁ η₁ pm hs ch₁ ∧
+      (ps.map fun p => p.2.map (Chain.rayTerm rayW p.1 ρ id)) =
+        chainElemsD t Hρ ηρ pm hs chρ ∧
+      (ps.map Prod.fst).sum = chainElemsDeg hs vdeg := by
+  cases hs with
+  | nil => exact ⟨[], rfl, rfl, rfl⟩
+  | cons h₀ rest =>
+    let ps := rest.reverse.flatMap (fun h =>
+      [(quarkDeg h, quarkLineD t H₁ η₁ h), (vdeg (Γ.g.vtx h), vertexLineD t pm ch₁ (Γ.g.vtx h))])
+    have hc (H : HardSplit Γ) (h : Fin Γ.g.nH) (hh : h ∈ rest.reverse) :
+        ctVertexLineD t H pm h = [] := by
+      obtain ⟨f, hf⟩ := hkind h (List.mem_reverse.mp hh)
+      simp [ctVertexLineD, hf]
+    refine ⟨ps ++ [(quarkDeg h₀, quarkLineD t H₁ η₁ h₀)], ?_, ?_, ?_⟩
+    · simp only [ps, List.map_append, List.map_flatMap, List.map_cons, List.map_nil, chainElemsD]
+      congr 1
+      exact List.flatMap_congr fun h hh => by rw [hc _ h hh, List.append_nil]
+    · simp only [ps, List.map_append, List.map_flatMap, List.map_cons, List.map_nil, chainElemsD]
+      rw [← hq h₀ (by simp)]
+      congr 1
+      refine List.flatMap_congr fun h hh => ?_
+      have hr := List.mem_reverse.mp hh
+      rw [← hq h (List.mem_cons_of_mem _ hr), ← hv h hr, hc _ h hh, List.append_nil]
+    · simp only [ps, List.map_append, List.map_flatMap, List.map_cons, List.map_nil,
+        List.sum_append, List.sum_cons, List.sum_nil, add_zero, chainElemsDeg, List.tail_cons]
+      have hs : ∀ l : List (Fin Γ.g.nH),
+          (l.flatMap fun h => [quarkDeg h, vdeg (Γ.g.vtx h)]).sum =
+            (l.map quarkDeg).sum + (l.map fun h => vdeg (Γ.g.vtx h)).sum := by
+        intro l
+        induction l with
+        | nil => simp
+        | cons h l ih => simp only [List.flatMap_cons, List.cons_append, List.nil_append,
+            List.sum_cons, ih, List.map_cons]; omega
+      rw [hs]
+      simp only [List.map_reverse, List.sum_reverse]
+      omega
+
+/-- **[G.38.E56]** The chain [GE.E24d] scales by the sum of its coefficient
+degree and all degrees assigned in [G.38.E55]. -/
+theorem chainLineD_ray {ρ : ℂ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
+    (η₁ ηρ : ℝ) (pm : PhotonMode) (hs : List (Fin Γ.g.nH))
+    (ch₁ chρ : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (vdeg : Fin Γ.g.nV → ℤ) (j : ℤ)
+    (hq : ∀ h ∈ hs, quarkLineD t Hρ ηρ h = (quarkLineD t H₁ η₁ h).map
+      (Chain.rayTerm rayW (quarkDeg h) ρ id))
+    (hv : ∀ h ∈ hs.tail, vertexLineD t pm chρ (Γ.g.vtx h) =
+      (vertexLineD t pm ch₁ (Γ.g.vtx h)).map (Chain.rayTerm rayW (vdeg (Γ.g.vtx h)) ρ id))
+    (hkind : ∀ h ∈ hs.tail, ∃ f, Γ.g.kind (Γ.g.vtx h) = .qqg f)
+    (hc : (chρ.map fun e => e.2.1).prod = ρ ^ j * (ch₁.map fun e => e.2.1).prod) :
+    chainLineD t Hρ ηρ pm hs chρ = (chainLineD t H₁ η₁ pm hs ch₁).map
+      (Chain.rayTerm rayW (chainElemsDeg hs vdeg + j) ρ id) := by
+  obtain ⟨ps, h₁, h₂, hd⟩ := chainElemsD_ray t H₁ Hρ η₁ ηρ pm hs ch₁ chρ vdeg hq hv hkind
+  simp only [chainLineD, hc, ← h₁, ← h₂, ← hd, ← Chain.foldr_fmul_rayTerm hρ]
+  exact Chain.fsmul_pow_rayTerm hρ _ _ _ _ _ _
+
+/-- **[G.38.E57]** A PDF line scales by its two chain degrees, the junction
+degree, and the degree of the gluon coefficients and eikonal vertices. -/
+theorem pdfLineD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
+    (η₁ ηρ : ℝ) (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ)
+    (ch₁ chρ : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (vdeg : Fin Γ.g.nV → ℤ) (j : ℤ)
+    (hq : ∀ h ∈ hs₁ ++ hs₂, quarkLineD t Hρ ηρ h = (quarkLineD t H₁ η₁ h).map
+      (Chain.rayTerm rayW (quarkDeg h) (ρ : ℂ) id))
+    (hv : ∀ h ∈ hs₁.tail ++ hs₂.tail, vertexLineD t .metric chρ (Γ.g.vtx h) =
+      (vertexLineD t .metric ch₁ (Γ.g.vtx h)).map
+        (Chain.rayTerm rayW (vdeg (Γ.g.vtx h)) (ρ : ℂ) id))
+    (hkind : ∀ h ∈ hs₁.tail ++ hs₂.tail, ∃ f, Γ.g.kind (Γ.g.vtx h) = .qqg f)
+    (hc :
+      let coeff (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) := (ch.map fun e => e.2.1).prod *
+        (((List.finRange Γ.g.nV).filter fun v => Γ.g.kind v == .eikonalG).map
+          (eikVertexD ch)).prod
+      coeff chρ = (ρ : ℂ) ^ j * coeff ch₁) :
+    pdfLineD t Hρ ηρ hs₁ hs₂ s chρ = (pdfLineD t H₁ η₁ hs₁ hs₂ s ch₁).map
+      (Chain.rayTerm rayW (chainElemsDeg hs₂ vdeg - 1 + chainElemsDeg hs₁ vdeg + j) (ρ : ℂ) id) := by
+  have hρc : (ρ : ℂ) ≠ 0 := by exact_mod_cast hρ
+  obtain ⟨ps₁, ha₁, hb₁, hd₁⟩ := chainElemsD_ray t H₁ Hρ η₁ ηρ .metric hs₁ ch₁ chρ vdeg
+    (fun h hh => hq h (List.mem_append_left _ hh))
+    (fun h hh => hv h (List.mem_append_left _ hh))
+    (fun h hh => hkind h (List.mem_append_left _ hh))
+  obtain ⟨ps₂, ha₂, hb₂, hd₂⟩ := chainElemsD_ray t H₁ Hρ η₁ ηρ .metric hs₂ ch₁ chρ vdeg
+    (fun h hh => hq h (List.mem_append_right _ hh))
+    (fun h hh => hv h (List.mem_append_right _ hh))
+    (fun h hh => hkind h (List.mem_append_right _ hh))
+  let ps := ps₂ ++ [(-1, pdfJunction s)] ++ ps₁
+  have ha : ps.map Prod.snd =
+      chainElemsD t H₁ η₁ .metric hs₂ ch₁ ++ [pdfJunction s] ++
+        chainElemsD t H₁ η₁ .metric hs₁ ch₁ := by simp [ps, ha₁, ha₂]
+  have hb : (ps.map fun p => p.2.map (Chain.rayTerm rayW p.1 (ρ : ℂ) id)) =
+      chainElemsD t Hρ ηρ .metric hs₂ chρ ++ [pdfJunction s] ++
+        chainElemsD t Hρ ηρ .metric hs₁ chρ := by
+    simp only [ps, List.map_append, hb₁, hb₂, List.map_cons, List.map_nil, ← pdfJunction_ray hρ]
+  have hd : (ps.map Prod.fst).sum = chainElemsDeg hs₂ vdeg - 1 + chainElemsDeg hs₁ vdeg := by
+    simp only [ps, List.map_append, List.sum_append, hd₁, hd₂, List.map_cons, List.map_nil,
+      List.sum_cons, List.sum_nil, add_zero]
+    omega
+  dsimp only at hc
+  rw [pdfLineD, pdfLineD, hc, ← ha, ← hb, ← hd,
+    ← Chain.foldr_fmul_rayTerm hρc, Chain.fsmul_pow_rayTerm hρc]
+
+/-- **[G.38.E58]** A common degree for the summands of [GE.E32f] gives the
+same degree for the PDF matrix, with spinor conjugation. -/
+theorem pdfMatD_ray {ρ : ℂ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
+    (hx₁ : H₁.extra = false) (hxρ : Hρ.extra = false) (hlsq : Hρ.lsq = H₁.lsq)
+    (η₁ ηρ : ℝ) (d : ℂ) (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ) (k : ℤ)
+    (hchoices : List.Forall₂ (fun ch₁ chρ =>
+      pdfLineD t Hρ ηρ hs₁ hs₂ s chρ =
+        (pdfLineD t H₁ η₁ hs₁ hs₂ s ch₁).map (Chain.rayTerm rayW k ρ id))
+      ((gluonReps (Γ := Γ)).map fun h => (gluonTermsD t H₁ η₁ h).map fun x => (h, x)).sections
+      ((gluonReps (Γ := Γ)).map fun h => (gluonTermsD t Hρ ηρ h).map fun x => (h, x)).sections) :
+    pdfMatD t Hρ ηρ d hs₁ hs₂ s =
+      ρ ^ k • (Chain.spinB ρ * pdfMatD t H₁ η₁ d hs₁ hs₂ s * Chain.spinBinv ρ) := by
+  have hflat {cs₁ csρ} (hc : List.Forall₂ (fun ch₁ chρ =>
+      pdfLineD t Hρ ηρ hs₁ hs₂ s chρ =
+        (pdfLineD t H₁ η₁ hs₁ hs₂ s ch₁).map (Chain.rayTerm rayW k ρ id)) cs₁ csρ) :
+      csρ.flatMap (pdfLineD t Hρ ηρ hs₁ hs₂ s) =
+        (cs₁.flatMap (pdfLineD t H₁ η₁ hs₁ hs₂ s)).map (Chain.rayTerm rayW k ρ id) := by
+    induction hc with
+    | nil => rfl
+    | cons h _ ih => simp only [List.flatMap_cons, List.map_append, h, ih]
+  unfold pdfMatD
+  rw [hflat hchoices, flatMatD_rayTerm Hρ hxρ hρ]
+  have hid : Chain.ftMap (id : (Fin 4 → ℂ) → (Fin 4 → ℂ)) = id :=
+    funext Chain.ftMap_id
+  simp only [hid, List.map_id, flatMatD, hxρ, hx₁, hlsq]
+
+/-- **[G.38.E59]** At a quark-gluon or Wilson emission vertex, the unique
+gluon slot is selected by [GE.E6a]. -/
+theorem findField_gluon_of_emission (wf : Γ.g.WellFormed) (h : Fin Γ.g.nH)
+    (hg : Γ.g.field h = .gluon)
+    (hv : (∃ f, Γ.g.kind (Γ.g.vtx h) = .qqg f) ∨ Γ.g.kind (Γ.g.vtx h) = .eikonalG) :
+    findField Γ (Γ.g.vtx h) .gluon 0 = some h := by
+  let v := Γ.g.vtx h
+  let l := (hList Γ v).filter fun e => Γ.g.field e = FieldKind.gluon
+  have hlen : l.length = ((Γ.g.halfEdgesAt v).val.map Γ.g.field).count .gluon := by
+    rw [Multiset.count_map, FGraph.halfEdgesAt, Fin.univ_def]
+    simp [l, hList, eq_comm]
+  have hm : h ∈ l := by simp [l, hList, v, hg]
+  have hone : l.length = 1 := by
+    rw [hlen]
+    rcases hv with ⟨f, hf⟩ | he
+    · have hs : (Γ.g.kind v).signature =
+          some ({.quark f, .antiquark f, .gluon} : Multiset (FieldKind nf)) := by
+        rw [hf]
+        rfl
+      rcases wf.signature v _ hs with hsig | ⟨_, hok, _⟩
+      · simp [hsig]
+      · rw [hf] at hok
+        cases hok
+    · have hs : (Γ.g.kind v).signature =
+          some ({.eikonal, .eikonal, .gluon} : Multiset (FieldKind nf)) := by
+        rw [he]
+        rfl
+      rcases wf.signature v _ hs with hsig | ⟨_, hok, _⟩
+      · simp [hsig]
+      · rw [he] at hok
+        cases hok
+  obtain ⟨e, he⟩ := List.length_eq_one_iff.mp hone
+  have heh : h = e := by simpa [he] using hm
+  change l[0]? = some h
+  simp [he, heh]
+
+/-- **[G.38.E60]** An order-two graph whose gluon slots lie at quark-gluon or
+Wilson emission vertices has at most one gluon propagator representative. -/
+theorem gluonReps_eq_nil_or_singleton (wf : Γ.g.WellFormed) (horder : Γ.g.gPower = 2)
+    (hkind : ∀ h, Γ.g.field h = .gluon →
+      (∃ f, Γ.g.kind (Γ.g.vtx h) = .qqg f) ∨ Γ.g.kind (Γ.g.vtx h) = .eikonalG) :
+    gluonReps (Γ := Γ) = [] ∨ ∃ h, gluonReps (Γ := Γ) = [h] := by
+  have hsub : ∀ h ∈ gluonReps (Γ := Γ), ∀ k ∈ gluonReps (Γ := Γ), h = k := by
+    intro h hh k hk
+    have hmem (e : Fin Γ.g.nH) (he : e ∈ gluonReps (Γ := Γ)) :
+        e < Γ.g.pair e ∧ Γ.g.field e = .gluon := by
+      simpa [gluonReps] using he
+    obtain ⟨hlo, hgl⟩ := hmem h hh
+    obtain ⟨hko, hkg⟩ := hmem k hk
+    have hpg : Γ.g.field (Γ.g.pair h) = .gluon := by rw [wf.dual, hgl]; rfl
+    by_contra hne
+    have hkp : k ≠ Γ.g.pair h := by
+      intro he
+      rw [he, Γ.g.pair_invol] at hko
+      exact (not_lt_of_gt hlo) hko
+    have hvne {a b : Fin Γ.g.nH} (ha : Γ.g.field a = .gluon) (hb : Γ.g.field b = .gluon)
+        (hn : a ≠ b) : Γ.g.vtx a ≠ Γ.g.vtx b := by
+      intro he
+      have hsa := findField_gluon_of_emission wf a ha (hkind a ha)
+      rw [he, findField_gluon_of_emission wf b hb (hkind b hb)] at hsa
+      exact hn (Option.some.inj hsa).symm
+    have hp (e : Fin Γ.g.nH) (he : Γ.g.field e = .gluon) :
+        (Γ.g.kind (Γ.g.vtx e)).gPower = 1 := by
+      rcases hkind e he with ⟨f, hf⟩ | hf <;> rw [hf] <;> rfl
+    have hab := hvne hgl hpg hlo.ne
+    have hac := hvne hgl hkg hne
+    have hbc := hvne hpg hkg hkp.symm
+    have hle : 3 ≤ Γ.g.gPower := by
+      unfold FGraph.gPower
+      calc
+        3 = ∑ v ∈ ({Γ.g.vtx h, Γ.g.vtx (Γ.g.pair h), Γ.g.vtx k} : Finset _),
+            (Γ.g.kind v).gPower := by
+          rw [Finset.sum_insert (by simp [hab, hac]), Finset.sum_insert (by simp [hbc]),
+            Finset.sum_singleton, hp h hgl, hp (Γ.g.pair h) hpg, hp k hkg]
+          rfl
+        _ ≤ _ := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+    omega
+  have hn : (gluonReps (Γ := Γ)).Nodup := List.Nodup.filter _ (List.nodup_finRange _)
+  cases he : gluonReps (Γ := Γ) with
+  | nil => exact Or.inl rfl
+  | cons h l =>
+    right
+    refine ⟨h, ?_⟩
+    cases l with
+    | nil => rfl
+    | cons k ks =>
+      have heq : h = k := hsub h (by simp [he]) k (by simp [he])
+      exact ((List.nodup_cons.mp (he ▸ hn)).1 (by simp [heq])).elim
+
+/-- **[G.38.E61]** When the vertices in the PDF line enumerate the two ends
+of one gluon propagator, the coefficient and vertex degrees sum to the
+propagator degree minus the number of eikonal ends. -/
+theorem sum_endDeg_single_gluon (h : Fin Γ.g.nH) (j k₁ k₂ : ℤ) (a b : GEnd)
+    (vertices : List (Fin Γ.g.nV)) (deg : Fin Γ.g.nV → ℤ)
+    (hvertices : vertices.Perm [Γ.g.vtx h, Γ.g.vtx (Γ.g.pair h)])
+    (hj : j + k₁ + k₂ = gluonDeg h)
+    (hab : a = .label ↔ b = .label) (ha : a = .label → k₁ = 0) (hb : b = .label → k₂ = 0)
+    (hdeg₁ : deg (Γ.g.vtx h) =
+      endDeg a k₁ (Γ.g.kind (Γ.g.vtx h) == .eikonalG)
+        (Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG))
+    (hdeg₂ : deg (Γ.g.vtx (Γ.g.pair h)) =
+      endDeg b k₂ (Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG)
+        (Γ.g.kind (Γ.g.vtx h) == .eikonalG)) :
+    j + (vertices.map deg).sum = gluonDeg h -
+      (if Γ.g.kind (Γ.g.vtx h) == .eikonalG then 1 else 0) -
+      (if Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG then 1 else 0) := by
+  have hs := (hvertices.map deg).sum_eq
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hs
+  rw [hs, hdeg₁, hdeg₂, endDeg_pair _ _ _ _ _ _ hab ha hb]
+  omega
+
+/-- **[G.38.E70]** A successful PDF-chain walk visits every quark-gluon
+vertex. The evaluator's coverage check allows only the target, PDF
+operators and eikonal vertices outside the two interiors. -/
+theorem pdfChain_vertices (t : Term Γ) (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ)
+    (hchain : pdfChain t = some (hs₁, hs₂, s)) (v : Fin Γ.g.nV) :
+    Γ.g.kind v = .target ∨ isPdfOp v = true ∨ Γ.g.kind v = .eikonalG ∨
+      ∃ f, Γ.g.kind v = .qqg f ∧ ∃ h ∈ hs₁.tail ++ hs₂.tail, Γ.g.vtx h = v := by
+  unfold pdfChain at hchain
+  split at hchain <;> try contradiction
+  try dsimp only at hchain
+  split at hchain <;> try contradiction
+  try dsimp only at hchain
+  split at hchain <;> try contradiction
+  try dsimp only at hchain
+  split at hchain <;> try contradiction
+  try dsimp only at hchain
+  split at hchain <;> try contradiction
+  rename_i hguard
+  simp only [Option.some.injEq, Prod.mk.injEq] at hchain
+  obtain ⟨rfl, rfl, rfl⟩ := hchain
+  have hall := (Bool.and_eq_true_iff.mp hguard).2
+  have hv := List.all_eq_true.mp hall v (List.mem_finRange v)
+  simp only [Bool.or_eq_true_iff, beq_iff_eq, Bool.and_eq_true_iff, or_assoc] at hv
+  rcases hv with ht | hp | he | ⟨hc, hk⟩
+  · exact Or.inl ht
+  · exact Or.inr (Or.inl hp)
+  · exact Or.inr (Or.inr (Or.inl he))
+  · obtain ⟨h, hh, hv⟩ := List.any_eq_true.mp hc
+    have hv' : Γ.g.vtx h = v := by simpa using hv
+    cases hg : Γ.g.kind v <;> simp [hg] at hk
+    exact Or.inr (Or.inr (Or.inr ⟨_, rfl, h, hh, hv'⟩))
+
+/-- **[G.38.E70]** In the quark-chain channel with fermions at the target
+and PDF operators, the evaluator's successful walk places every gluon slot
+at a quark-gluon or eikonal emission vertex. -/
+theorem pdfChain_gluonReps (t : Term Γ) (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ)
+    (hchain : pdfChain t = some (hs₁, hs₂, s)) {a b : Parton nf}
+    (ha : a ≠ .gluon) (hb : b ≠ .gluon) (hpdf : Γ.IsPDF b)
+    (hlegs : partonicTreeLegs Γ a) (horder : Γ.g.gPower = 2) :
+    gluonReps (Γ := Γ) = [] ∨ ∃ h, gluonReps (Γ := Γ) = [h] := by
+  apply gluonReps_eq_nil_or_singleton hpdf.wf horder
+  intro h hf
+  rcases pdfChain_vertices t hs₁ hs₂ s hchain (Γ.g.vtx h) with ht | ho | he | ⟨f, hqqg, _⟩
+  · exfalso
+    unfold partonicTreeLegs at hlegs
+    have hm : (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h))) ∈
+        ((↑(((List.finRange Γ.g.nH).filter fun k => Γ.g.kind (Γ.g.vtx k) == .target).map
+          fun k => (Γ.g.field k, Γ.side (Γ.g.vtx (Γ.g.pair k))))) : Multiset _) := by
+      rw [Multiset.mem_coe]
+      exact List.mem_map.mpr ⟨h, by simp [ht], rfl⟩
+    rw [hlegs, hf] at hm
+    cases a <;> simp_all [Parton.toField, FieldKind.dual]
+  · exfalso
+    have hkind : Γ.g.kind (Γ.g.vtx h) = .pdfOp b := by
+      obtain ⟨v, w, _, hv, hw, _, _, hops⟩ := hpdf.ops
+      cases hk : Γ.g.kind (Γ.g.vtx h) <;> simp [isPdfOp, hk] at ho
+      rename_i b'
+      rcases hops _ b' hk with hh | hh
+      · rw [hh] at hk
+        exact hk.symm.trans hv
+      · rw [hh] at hk
+        exact hk.symm.trans hw
+    have hh := hpdf.op_orient h hkind (by simp [hf])
+    rw [hf] at hh
+    cases b with
+    | gluon => exact hb rfl
+    | quark f => cases hc : Γ.side (Γ.g.vtx h) <;> simp [hc, Parton.toField, FieldKind.dual] at hh
+    | antiquark f => cases hc : Γ.side (Γ.g.vtx h) <;> simp [hc, Parton.toField, FieldKind.dual] at hh
+  · exact Or.inr he
+  · exact Or.inl ⟨f, hqqg⟩
+
+/-- **[G.38.E71]** Discarding zero-coefficient terms in the closed and
+linear-gluon PDF contractions commutes with the ray map at nonzero radius. -/
+theorem filter_rayTerm {ρ : ℂ} (hρ : ρ ≠ 0) (k : ℤ)
+    (ts : List (Chain.FTerm (Fin 4 → ℂ))) :
+    (ts.map (Chain.rayTerm rayW k ρ id)).filter (fun t => decide (t.1 ≠ 0)) =
+      (ts.filter (fun t => decide (t.1 ≠ 0))).map (Chain.rayTerm rayW k ρ id) := by
+  induction ts with
+  | nil => rfl
+  | cons t ts ih =>
+    have hc : (Chain.rayTerm rayW k ρ id t).1 ≠ 0 ↔ t.1 ≠ 0 := by
+      simp [Chain.rayTerm, Chain.ftMap, Chain.fscale, zpow_ne_zero _ hρ]
+    simp only [List.map_cons, List.filter_cons, hc, ih]
+    split <;> rfl
 
 end GE
 

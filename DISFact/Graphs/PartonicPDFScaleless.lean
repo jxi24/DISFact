@@ -1,4 +1,5 @@
 import DISFact.Graphs.PartonicValues
+import DISFact.Graphs.BoostScaling
 import DISFact.DimReg.EndpointBetaGen
 
 namespace DISFact.PartonicEval
@@ -85,6 +86,209 @@ theorem pdfSqD_scale (t : Term Γ) (L : FullLoop Γ) (c : Fin Γ.g.loops → ℤ
   rw [mul_one, hunit]
   push_cast
   ring
+
+/-- **[G.38.E62]** The line momentum on the PDF ray has fixed plus component
+and transforms by a degree-one boost. Its unit-radius value cannot be the
+Wilson direction, including when the routing slope is zero. -/
+theorem pdfPropMom_boost {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (L : FullLoop Γ)
+    (c : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH) (lp m : ℝ) (hl : t.lsub h = MomSub.id Γ)
+    (hq : t.kin.q.minus = 0 ∧ t.kin.q.perp = 0)
+    (hL : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0) :
+    let k₁ := t.propMom h (hardPoint L c lp m 1).loops
+    let kρ := t.propMom h (hardPoint L c lp (ρ ^ 2 * m) ρ).loops
+    cvec kρ = (ρ : ℂ) • Chain.boostV (ρ : ℂ) (cvec k₁) ∧
+      cvec k₁ ≠ cvec wilsonDir ∧ kρ.plus = k₁.plus := by
+  dsimp only
+  rw [pdfPropMom_radial t L c h lp _ ρ hl hq hL, pdfPropMom_radial t L c h lp m 1 hl hq hL]
+  let σ : ℝ := ∑ j, (t.route.loopCoeff h j : ℝ) * (c j : ℝ)
+  let p : ℝ := (t.propMom h L).plus + σ * lp
+  change cvec ⟨p, σ * (ρ ^ 2 * m), EuclideanSpace.single 0 (σ * ρ)⟩ =
+      (ρ : ℂ) • Chain.boostV (ρ : ℂ) (cvec ⟨p, σ * m, EuclideanSpace.single 0 (σ * 1)⟩) ∧
+    cvec ⟨p, σ * m, EuclideanSpace.single 0 (σ * 1)⟩ ≠ cvec wilsonDir ∧ p = p
+  simp only [mul_one, and_true]
+  refine ⟨?_, cvec_ne_wilsonDir _ ?_⟩
+  · simpa only [mul_one] using cvec_ray_scale hρ p m σ
+  · by_cases hσ : σ = 0
+    · left
+      simp [hσ]
+    · right
+      simpa using hσ
+
+/-- **[G.38.E63]** At fixed nonzero plus momentum the Wilson denominator is
+nonzero at regulator zero, so the eikonal propagator is continuous there. -/
+theorem eikonalProp_continuousAt_zero (left : Bool) {p : ℝ} (hp : p ≠ 0) :
+    ContinuousAt (Model.SM.eikonalProp left p) 0 := by
+  have hc : (p : ℂ) ≠ 0 := by exact_mod_cast hp
+  unfold Model.SM.eikonalProp
+  have hden : Continuous (fun η : ℝ =>
+      (p : ℂ) + ((Chain.i0Sign left * η : ℝ) : ℂ) * Complex.I) :=
+    continuous_const.add
+      ((Complex.continuous_ofReal.comp (continuous_const.mul continuous_id)).mul continuous_const)
+  exact continuousAt_const.div₀ hden.continuousAt (by simpa using hc)
+
+/-- **[G.38.E63]** At fixed plus momenta, a finite product of uncut Wilson
+propagators is continuous in the regulator at zero when every denominator
+has nonzero plus momentum. -/
+theorem eikLinesD_continuousAt_zero (t : Term Γ) (H : HardSplit Γ)
+    (hn : ∀ h : Fin Γ.g.nH, h < Γ.g.pair h → Γ.g.field h = .eikonal →
+      Canon.isCut Γ h = false →
+      (t.propMom (if eikNear h then h else Γ.g.pair h) H.loops).plus ≠ 0) :
+    ContinuousAt (eikLinesD t H) 0 := by
+  unfold eikLinesD
+  apply tendsto_finsetProd
+  intro h hh
+  obtain ⟨hlt, hf⟩ := (Finset.mem_filter.mp hh).2
+  by_cases hc : Canon.isCut Γ h = true
+  · simp [hc]
+  · have hfalse : Canon.isCut Γ h = false := by simpa using hc
+    simp only [hfalse, Bool.false_eq_true, ite_false, dot_wilsonDir]
+    exact eikonalProp_continuousAt_zero _ (hn h hlt (by simpa using hf) hfalse)
+
+/-- **[G.38.E63]** The zero-regulator Wilson product is nonzero when all
+uncut Wilson lines carry nonzero plus momentum. -/
+theorem eikLinesD_zero_ne_zero (t : Term Γ) (H : HardSplit Γ)
+    (hn : ∀ h : Fin Γ.g.nH, h < Γ.g.pair h → Γ.g.field h = .eikonal →
+      Canon.isCut Γ h = false →
+      (t.propMom (if eikNear h then h else Γ.g.pair h) H.loops).plus ≠ 0) :
+    eikLinesD t H 0 ≠ 0 := by
+  unfold eikLinesD
+  apply Finset.prod_ne_zero_iff.mpr
+  intro h hh
+  obtain ⟨hlt, hf⟩ := (Finset.mem_filter.mp hh).2
+  by_cases hc : Canon.isCut Γ h = true
+  · simp [hc]
+  · have hfalse : Canon.isCut Γ h = false := by simpa using hc
+    have hp := hn h hlt (by simpa using hf) hfalse
+    simp only [hfalse, Bool.false_eq_true, ite_false, dot_wilsonDir, Model.SM.eikonalProp,
+      mul_zero, Complex.ofReal_zero, zero_mul, add_zero]
+    have hc : Chain.sideConj (Γ.side (Γ.g.vtx h)) Complex.I ≠ 0 := by
+      cases Γ.side (Γ.g.vtx h) <;> simp [Chain.sideConj, Complex.I_ne_zero]
+    exact div_ne_zero hc (by exact_mod_cast hp)
+
+/-- **[G.38.E63]** The Wilson-line product is constant along each ray at
+fixed regulator because it depends only on plus momenta. -/
+theorem eikLinesD_ray (t : Term Γ) (L : FullLoop Γ) (c : Fin Γ.g.loops → ℤ)
+    (lp m ρ η : ℝ) (hl : ∀ h, t.lsub h = MomSub.id Γ)
+    (hq : t.kin.q.minus = 0 ∧ t.kin.q.perp = 0)
+    (hL : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0) :
+    eikLinesD t (hardPoint L c lp m ρ) η =
+      eikLinesD t (hardPoint L c lp 0 1) η := by
+  have hplus (h : Fin Γ.g.nH) :
+      (t.propMom h (hardPoint L c lp m ρ).loops).plus =
+        (t.propMom h (hardPoint L c lp 0 1).loops).plus := by
+    rw [pdfPropMom_radial t L c h lp m ρ (hl h) hq hL,
+      pdfPropMom_radial t L c h lp 0 1 (hl h) hq hL]
+  simp only [eikLinesD, dot_wilsonDir, hplus]
+
+/-- **[G.38.E66]** The colour factor [GE.E25] depends only on the colour
+coordinates of the index assignment. -/
+private theorem colorFactorD_congr_color (t : Term Γ) (σ τ : Assign Γ)
+    (h : ∀ e, (σ e).2 = (τ e).2) : colorFactorD t σ = colorFactorD t τ := by
+  simp only [colorFactorD, h]
+
+/-- **[G.38.E66]** Transpose two spin labels where the species carries a
+four-component spin index. -/
+private def spinSwap (i j : Fin 4) : (f : FieldKind nf) → Equiv.Perm f.spinIdx
+  | .quark _ | .antiquark _ | .gluon => Equiv.swap i j
+  | .ghost | .antighost | .eikonal => Equiv.refl _
+
+/-- **[G.38.E66]** The spin coordinate of a quark, antiquark or gluon
+transforms by the corresponding permutation in `Fin 4`. -/
+private theorem spin4_spinSwap (i j : Fin 4) (f : FieldKind nf) (x : f.spinIdx)
+    (hf : f = .gluon ∨ ∃ q, f = .quark q ∨ f = .antiquark q) :
+    spin4 f (spinSwap i j f x) = Equiv.swap i j (spin4 f x) := by
+  rcases hf with rfl | ⟨q, rfl | rfl⟩ <;> rfl
+
+/-- **[G.38.E66]** The two distinct target spin indices in [G.37.E27] are
+unrestricted. Reindexing each fibre gives a common colour weight and a
+single trace with the external slash. -/
+theorem quarkContraction_eq_const_mul_trace (t : Term Γ) (h₀ hT : Fin Γ.g.nH)
+    (hne : h₀ ≠ hT) (ht₀ : Γ.g.kind (Γ.g.vtx h₀) = .target)
+    (htT : Γ.g.kind (Γ.g.vtx hT) = .target)
+    (hf₀ : ∃ q, Γ.g.field h₀ = .quark q ∨ Γ.g.field h₀ = .antiquark q)
+    (hfT : ∃ q, Γ.g.field hT = .quark q ∨ Γ.g.field hT = .antiquark q) :
+    ∃ C : ℂ, ∀ M, quarkContraction t h₀ hT M =
+      C * (M * DiracModel4.slashM (cvec (momentum 1))).trace := by
+  classical
+  let S := Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ)
+  let idx (σ : Assign Γ) :=
+    (spin4 (Γ.g.field hT) (σ hT).1, spin4 (Γ.g.field h₀) (σ h₀).1)
+  let weight (σ : Assign Γ) : ℂ :=
+    if col3 (Γ.g.field h₀) (σ h₀).2 = col3 (Γ.g.field hT) (σ hT).2 then
+      colorFactorD t σ / 6 else 0
+  let fiber (p : Fin 4 × Fin 4) := S.filter (fun σ => idx σ = p)
+  have hweight (p : Fin 4 × Fin 4) : ∑ σ ∈ fiber p, weight σ =
+      ∑ σ ∈ fiber (0, 0), weight σ := by
+    let sw (h : Fin Γ.g.nH) : Equiv.Perm ((Γ.g.field h).spinIdx) :=
+      if h = h₀ then spinSwap p.2 0 (Γ.g.field h)
+      else if h = hT then spinSwap p.1 0 (Γ.g.field h)
+      else Equiv.refl _
+    let equiv : Equiv.Perm (Assign Γ) :=
+      Equiv.piCongrRight (fun h => (sw h).prodCongr (Equiv.refl (evColor (Γ.g.field h))))
+    have hp (σ : Assign Γ) (h : Fin Γ.g.nH) :
+        equiv σ h = (sw h (σ h).1, (σ h).2) := rfl
+    refine Finset.sum_equiv equiv ?_ ?_
+    · intro σ
+      have ht : tgtSpinOnly (equiv σ) ↔ tgtSpinOnly σ := by
+        unfold tgtSpinOnly
+        apply forall_congr'
+        intro h
+        apply imp_congr_right
+        intro hh
+        have h0 : h ≠ h₀ := fun he => hh (he.symm ▸ ht₀)
+        have hT' : h ≠ hT := fun he => hh (he.symm ▸ htT)
+        simp [hp, sw, h0, hT']
+      have hi : idx (equiv σ) =
+          (Equiv.swap p.1 0 (idx σ).1, Equiv.swap p.2 0 (idx σ).2) := by
+        simp [idx, hp, sw, hne.symm, spin4_spinSwap _ _ _ _ (Or.inr hf₀),
+          spin4_spinSwap _ _ _ _ (Or.inr hfT)]
+      simp only [fiber, S, Finset.mem_filter, Finset.mem_univ, true_and, ht, hi, Prod.mk.injEq]
+      rw [Equiv.swap_apply_eq_iff, Equiv.swap_apply_eq_iff,
+        Equiv.swap_apply_right, Equiv.swap_apply_right, ← Prod.ext_iff]
+    · intro σ _
+      have hc (h : Fin Γ.g.nH) : (equiv σ h).2 = (σ h).2 := by rw [hp]
+      simp only [weight, hc, colorFactorD_congr_color t _ _ hc]
+  refine ⟨∑ σ ∈ fiber (0, 0), weight σ, fun M => ?_⟩
+  let slash := DiracModel4.slashM (cvec (momentum 1))
+  let term (p : Fin 4 × Fin 4) := M p.1 p.2 * slash p.2 p.1
+  have hsum : quarkContraction t h₀ hT M = ∑ σ ∈ S, weight σ * term (idx σ) := by
+    unfold quarkContraction
+    apply Finset.sum_congr rfl
+    intro σ _
+    simp only [term, idx, weight, slash, quarkDensity]
+    split <;> ring
+  rw [hsum]
+  calc
+    _ = ∑ p : Fin 4 × Fin 4, ∑ σ ∈ fiber p, weight σ * term (idx σ) :=
+      (Finset.sum_fiberwise_of_maps_to (fun σ (_ : σ ∈ S) => Finset.mem_univ (idx σ)) _).symm
+    _ = ∑ p : Fin 4 × Fin 4, (∑ σ ∈ fiber (0, 0), weight σ) * term p := by
+      apply Finset.sum_congr rfl
+      intro p _
+      rw [← hweight p, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro σ hσ
+      rw [(Finset.mem_filter.mp hσ).2]
+    _ = _ := by
+      rw [← Finset.mul_sum, Fintype.sum_prod_type]
+      simp [term, Matrix.trace, Matrix.mul_apply, slash]
+
+/-- **[G.38.E67]** The external fermion contraction is invariant under
+spinor conjugation with a compensating power from the external slash. -/
+theorem quarkContraction_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (h₀ hT : Fin Γ.g.nH)
+    (hne : h₀ ≠ hT) (ht₀ : Γ.g.kind (Γ.g.vtx h₀) = .target)
+    (htT : Γ.g.kind (Γ.g.vtx hT) = .target)
+    (hf₀ : ∃ q, Γ.g.field h₀ = .quark q ∨ Γ.g.field h₀ = .antiquark q)
+    (hfT : ∃ q, Γ.g.field hT = .quark q ∨ Γ.g.field hT = .antiquark q)
+    (k : ℤ) (M : Matrix (Fin 4) (Fin 4) ℂ) :
+    quarkContraction t h₀ hT ((ρ : ℂ) ^ k •
+      (Chain.spinB (ρ : ℂ) * M * Chain.spinBinv (ρ : ℂ))) =
+      (ρ : ℂ) ^ (k + 1) * quarkContraction t h₀ hT M := by
+  obtain ⟨C, hC⟩ := quarkContraction_eq_const_mul_trace t h₀ hT hne ht₀ htT hf₀ hfT
+  have htrace := trace_spinBoost_mul_plus hρ k M 1
+  change ((ρ : ℂ) ^ k • (Chain.spinB (ρ : ℂ) * M * Chain.spinBinv (ρ : ℂ)) *
+      DiracModel4.slashM (cvec (momentum 1))).trace = (ρ : ℂ) ^ (k + 1) *
+      (M * DiracModel4.slashM (cvec (momentum 1))).trace at htrace
+  rw [hC, hC, htrace, mul_left_comm]
 
 /-- **[G.38.E13]** A finite boundary limit at unit radius transfers to a
 boundary limit at any positive radius when the finite-regulator profiles
@@ -174,6 +378,48 @@ theorem pdfRadialLimit_single_power (G F : ℝ → ℝ → ℂ) (k : ℤ)
     simp only [Complex.cpow_zero, mul_one]
     exact limUnder_eq_of_not_tendsto (hnot ρ hρ) (hnot 1 one_pos)
 
+/-- **[G.38.E68]** A radius-independent regulator factor with a nonzero
+boundary value preserves the single-power conclusion. In the divergent
+case its inverse transfers any putative limit back to the homogeneous
+family. This applies after factoring the Wilson product out of the
+virtual minus integral. -/
+theorem pdfRadialLimit_single_power_mul (F : ℝ → ℝ → ℂ) (W : ℝ → ℂ) (k : ℤ)
+    {w : ℂ} (hW : Tendsto W (𝓝[>] 0) (𝓝 w)) (hw : w ≠ 0)
+    (hscale : ∀ ρ > 0, ∀ᶠ η in 𝓝[>] (0 : ℝ),
+      F ρ η = (ρ : ℂ) ^ k * F 1 ((ρ ^ 2)⁻¹ * η)) :
+    ∃ C α : ℂ, Set.EqOn (fun ρ => limUnder (𝓝[>] (0 : ℝ)) (fun η => W η * F ρ η))
+      (fun ρ => C * (ρ : ℂ) ^ α) (Set.Ioi 0) := by
+  by_cases hF : ∃ C, Tendsto (F 1) (𝓝[>] 0) (𝓝 C)
+  · obtain ⟨C, hC⟩ := hF
+    refine ⟨w * C, k, fun ρ hρ => ?_⟩
+    change 0 < ρ at hρ
+    have hη : Tendsto (fun η : ℝ => (ρ ^ 2)⁻¹ * η) (𝓝[>] 0) (𝓝[>] 0) := by
+      rw [Filter.tendsto_iff_comap, comap_mulLeft_nhdsGT_zero (by positivity : 0 < (ρ ^ 2)⁻¹)]
+    have hρlim : Tendsto (F ρ) (𝓝[>] 0) (𝓝 ((ρ : ℂ) ^ k * C)) :=
+      ((hC.comp hη).const_mul ((ρ : ℂ) ^ k)).congr' ((hscale ρ hρ).mono fun _ he => he.symm)
+    dsimp only
+    rw [(hW.mul hρlim).limUnder_eq, Complex.cpow_intCast]
+    ring
+  · have hnot (ρ : ℝ) (hρ : 0 < ρ) : ¬∃ C,
+        Tendsto (fun η => W η * F ρ η) (𝓝[>] 0) (𝓝 C) := by
+      rintro ⟨C, hC⟩
+      apply hF
+      have hρlim : Tendsto (F ρ) (𝓝[>] 0) (𝓝 (w⁻¹ * C)) := by
+        apply ((hW.inv₀ hw).mul hC).congr'
+        filter_upwards [hW.eventually_ne hw] with η hη
+        exact inv_mul_cancel_left₀ hη _
+      have hη : Tendsto (fun η : ℝ => ρ ^ 2 * η) (𝓝[>] 0) (𝓝[>] 0) := by
+        rw [Filter.tendsto_iff_comap, comap_mulLeft_nhdsGT_zero (by positivity : 0 < ρ ^ 2)]
+      have hρ' : ((ρ : ℂ) ^ k) ≠ 0 := zpow_ne_zero _ (by exact_mod_cast hρ.ne')
+      refine ⟨((ρ : ℂ) ^ k)⁻¹ * (w⁻¹ * C),
+        ((hρlim.comp hη).const_mul ((ρ : ℂ) ^ k)⁻¹).congr' ?_⟩
+      filter_upwards [hη.eventually (hscale ρ hρ)] with η he
+      simp only [Function.comp_apply] at he ⊢
+      rw [he, inv_mul_cancel_left₀ hρ', inv_mul_cancel_left₀ (by positivity : ρ ^ 2 ≠ 0)]
+    refine ⟨limUnder (𝓝[>] (0 : ℝ)) (fun η => W η * F 1 η), 0, fun ρ hρ => ?_⟩
+    simp only [Complex.cpow_zero, mul_one]
+    exact limUnder_eq_of_not_tendsto (hnot ρ hρ) (hnot 1 one_pos)
+
 /-- **[G.38.E27]** Radial scaling of a PDF numerator on the ray
 `l⁻ = ρ² m` at fixed `l⁺ = lp`: a finite-regulator family with the
 radial scaling law of degree `k` that the numerator approaches as the
@@ -185,6 +431,32 @@ def PDFNumScaling (num : HardSplit Γ → ℝ → ℂ → ℂ) (L : FullLoop Γ)
     (∀ ρ > 0, ∀ᶠ η in 𝓝[>] (0 : ℝ), F ρ η = (ρ : ℂ) ^ k * F 1 ((ρ ^ 2)⁻¹ * η)) ∧
     ∀ ρ > 0, Tendsto (fun η => num (hardPoint L c lp (ρ ^ 2 * m) ρ) η d - F ρ η)
       (𝓝[>] 0) (𝓝 0)
+
+/-- **[G.38.E64]** To construct the real comparison family, rescale the
+unit-radius numerator. Exact scaling of the non-Wilson factors and a finite
+boundary limit of their product allow the Wilson regulators to be compared
+using continuity at zero. -/
+theorem pdfNumScaling_of_regulator_split (num : HardSplit Γ → ℝ → ℂ → ℂ) (L : FullLoop Γ)
+    (c : Fin Γ.g.loops → ℤ) (lp m : ℝ) (d : ℂ) (k : ℤ) (W core : ℝ → ℂ)
+    (hunit : ∀ η, num (hardPoint L c lp m 1) η d = W η * core η)
+    (hnum : ∀ ρ > 0, ∀ η,
+      num (hardPoint L c lp (ρ ^ 2 * m) ρ) η d =
+        W η * ((ρ : ℂ) ^ k * core ((ρ ^ 2)⁻¹ * η)))
+    (hW : ContinuousAt W 0) {C : ℂ} (hcore : Tendsto core (𝓝[>] 0) (𝓝 C)) :
+    PDFNumScaling num L c lp m d := by
+  refine ⟨fun ρ η => (ρ : ℂ) ^ k * num (hardPoint L c lp m 1) ((ρ ^ 2)⁻¹ * η) d, k, ?_, ?_⟩
+  · intro ρ _
+    exact Eventually.of_forall fun _ => by simp
+  · intro ρ hρ
+    have hη : Tendsto (fun η : ℝ => (ρ ^ 2)⁻¹ * η) (𝓝[>] 0) (𝓝[>] 0) := by
+      rw [Filter.tendsto_iff_comap, comap_mulLeft_nhdsGT_zero (by positivity : 0 < (ρ ^ 2)⁻¹)]
+    have hW' : Tendsto W (𝓝[>] 0) (𝓝 (W 0)) := hW.mono_left nhdsWithin_le_nhds
+    have hdiff := hW'.sub (hW'.comp hη)
+    have hprod := hdiff.mul ((hcore.comp hη).const_mul ((ρ : ℂ) ^ k))
+    simpa only [Function.comp_apply, sub_self, zero_mul] using hprod.congr (fun η => by
+      dsimp only [Function.comp_apply]
+      rw [hnum ρ hρ, hunit]
+      ring)
 
 /-- **[G.38.E28]** Virtual analogue of [G.38.E27]: a finite-regulator
 integrand family with the degree `−4` law of [G.38.E14] whose minus
@@ -208,6 +480,26 @@ theorem pdfVirtual_single_power (num : HardSplit Γ → ℝ → ℂ → ℂ) (L 
   refine pdfRadialLimit_single_power _ (fun ρ η => ∫ lm : ℝ, F ρ lm η) (-2) ?_ hclose
   intro ρ hρ
   exact Eventually.of_forall fun η => pdfVirtualMinus_scale F hF ρ η hρ
+
+/-- **[G.38.E69]** The virtual radial profile is a single power when the
+Wilson factor is independent of radius and minus momentum and has a
+nonzero boundary value. The rest of the integrand has the exact degree
+`−4` law, so its integrated degree is `−2`. -/
+theorem pdfVirtual_single_power_of_regulator_split (num : HardSplit Γ → ℝ → ℂ → ℂ)
+    (L : FullLoop Γ) (c : Fin Γ.g.loops → ℤ) (lp : ℝ) (d : ℂ)
+    (W : ℝ → ℂ) (F : ℝ → ℝ → ℝ → ℂ)
+    (hnum : ∀ ρ lm η, num (hardPoint L c lp lm ρ) η d = W η * F ρ lm η)
+    (hW : ContinuousAt W 0) (hw : W 0 ≠ 0)
+    (hscale : ∀ ρ > 0, ∀ lm η,
+      F ρ ((ρ ^ 2) * lm) η = (ρ : ℂ) ^ (-4 : ℤ) * F 1 lm ((ρ ^ 2)⁻¹ * η)) :
+    ∃ C α : ℂ, Set.EqOn (fun ρ : ℝ =>
+      limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => ∫ lm : ℝ, num (hardPoint L c lp lm ρ) η d)
+      (fun ρ : ℝ => C * (ρ : ℂ) ^ α) (Set.Ioi 0) := by
+  simp_rw [hnum, integral_const_mul]
+  refine pdfRadialLimit_single_power_mul (fun ρ η => ∫ lm : ℝ, F ρ lm η) W (-2)
+    (hW.mono_left nhdsWithin_le_nhds) hw ?_
+  intro ρ hρ
+  exact Eventually.of_forall fun η => pdfVirtualMinus_scale F hscale ρ η hρ
 
 /-- **[G.38.E30]** A real numerator with [G.38.E27] on the on-shell ray has
 a single-power reduced profile, the form needed by [G.38.E17]. The cut
