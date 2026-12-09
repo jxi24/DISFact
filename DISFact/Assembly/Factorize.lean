@@ -498,24 +498,45 @@ theorem two_le_of_mem_disGraphs_hasCt {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ 
       exact Finset.single_le_sum (f := fun w => (Γ.g.kind w).gPower)
         (fun _ _ => Nat.zero_le _) (Finset.mem_univ v)
 
-/-- **[R.15a.3.p2e] (TODO) The approximated terms of a counterterm graph have value `0`** (B54): for
-a DIS cut graph with a counterterm vertex and `gPower = 2`, the UV value [R.15a.d1] of its remainder
-is the dim-reg value [GE.17] of its own expression [GE.19]. Route: every term of `C_R Γ` either
-carries a pair projection ([R.15a.3.p2a]–[R.15a.3.p2c]) or has the base term's `openChain`
-(which depends on the term only through `pairProj` and `kin.pdf`); the handbag-type counterterm
-graphs have a quark attachment on both sides of every region. -/
-theorem remainderUVValueD_ct_eq_evalD (ren : MSbarScheme th radialDimReg)
-    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2)
-    (hct : GE.hasCt (Γ := Γ) = true) (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
-    remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε =
-      GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε := by
-  sorry
+/-- **[R.15a.3.p2k] Dim-reg value of the region terms of a DIS cut graph** (B61, decision (i) for
+[R.15a.3.p2e], project lead 2026-12-09): `∑_R DR[C_R Γ]`, the dim-reg values [GE.17] of the
+subtraction terms [RG.13.d1] summed over the regions of `Γ`. Since B61 (a) the pair-projected
+terms have the `d`-dimensional value [GE.E26c], so this is no longer `0` for the counterterm
+handbags (`ctCurrent`: `δ₁ ×` the projected Born term). -/
+noncomputable def regionValueD (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) : ℂ :=
+  ∑ R, GE.evalD radialDimReg (regionTermExpr th ct T Γ i x Q μr R) ε
+
+/-- **[R.15a.3.p2l] The UV value of a counterterm graph's remainder** (B61, decision (i) for
+[R.15a.3.p2e]): for a DIS cut graph with a counterterm vertex, [R.15a.d1b] is the whole dim-reg
+value of every term, so the UV value [R.15a.d1] of its remainder is its own dim-reg value [GE.17]
+minus the region-term value [R.15a.3.p2k] (by [I.3]). -/
+theorem remainderUVValueD_ct_eq (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    {Γ : CutGraph th.nf} (hct : GE.hasCt (Γ := Γ) = true) (i : StructFn) (x Q μr : ℝ)
+    (ε : ℂ) :
+    remainderUVValueD radialDimReg th ct T Γ i x Q μr ε =
+      GE.evalD radialDimReg (GE.disExpr th ct T Γ i x Q μr) ε -
+        regionValueD ct T Γ i x Q μr ε := by
+  have h1 : termUVValueD (th := th) radialDimReg (Γ := Γ) = GE.termEvalD radialDimReg := by
+    funext t ε'
+    simp [termUVValueD, hct]
+  have h2 : remainderUVValueD radialDimReg th ct T Γ i x Q μr =
+      GE.evalD radialDimReg (regionRemainderExpr th ct T Γ i x Q μr) := by
+    rw [remainderUVValueD, h1]
+    rfl
+  have h3 := Subtraction.map_remainder_eq (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
+    (GE.disExpr th ct T Γ i x Q μr) (GE.evalD radialDimReg (Γ := Γ)).toAddMonoidHom
+  simp only [LinearMap.toAddMonoidHom_coe] at h3
+  rw [h2, regionRemainderExpr, h3]
+  simp [regionValueD, regionTermExpr, Finset.sum_apply]
 
 /-- **[R.15a.3.p2h] (TODO) Classification of the counterterm graphs at `gPower = 2`** (B54, step 1):
 a DIS cut graph with a counterterm vertex and `gPower = 2` that is not a labelling [R.15a.3.c9] of
 one of the four counterterm handbags [R.15a.3.c1]–[R.15a.3.c4] has dim-reg value `0`: outside the
 chain scope [GE.E24] (`ctGluon`, `ctGhost`, four target legs), or an on-shell insertion [GE.E27b]
-(`ctQuark` on the cut line). Precedent: [GE.E33ac]. -/
+(`ctQuark` on the cut line). Precedent: [GE.E33ac]. The same holds for its region terms
+[R.15a.3.p2k] (B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09; old statement: only
+the graph's own value `= 0`). -/
 theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimReg)
     (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2)
     (hct : GE.hasCt (Γ := Γ) = true)
@@ -524,12 +545,15 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
       Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkLeft f) ∧
       Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f))
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
-    GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 := by
+    GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 ∧
+      regionValueD ren.ct T Γ i x Q μr ε = 0 := by
   sorry
 
 /-- **[R.15a.3.p2i] (TODO) Relabelling invariance of the counterterm handbags' values** (B54,
 step 2): each labelling [R.15a.3.c9] of a counterterm handbag has the dim-reg value of the
-representative. Precedent: [GE.E33ab] `pdfTreeLabellings_value`. -/
+representative, and so has the sum of its region terms [R.15a.3.p2k] (B61, decision (i) for
+[R.15a.3.p2e], project lead 2026-12-09; old statement: only the graph's own value).
+Precedent: [GE.E33ab] `pdfTreeLabellings_value`. -/
 theorem evalD_disExpr_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) {Γ₀ : CutGraph th.nf}
     (h₀ : Γ₀ = CtGraphs.ctCurrentLeft f ∨ Γ₀ = CtGraphs.ctCurrentRight f ∨
@@ -537,7 +561,9 @@ theorem evalD_disExpr_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
     (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
     GE.evalD radialDimReg (GE.disExpr th ren.ct T (Γ₀.relabel σV σH) i x Q μr) ε =
-      GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ₀ i x Q μr) ε := by
+      GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ₀ i x Q μr) ε ∧
+    regionValueD ren.ct T (Γ₀.relabel σV σH) i x Q μr ε =
+      regionValueD ren.ct T Γ₀ i x Q μr ε := by
   sorry
 
 /-- **[R.15a.3.p2j] (TODO) The partner identity** (B53 route (i), B54 steps 3–4): for a valid
@@ -545,7 +571,15 @@ MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` and `�
 labelling class of the `ctCurrent` handbag and that of its `ctQuark` partner (same side) have
 opposite summed values. Route: the chain of the `ctQuark` graph is `−k²/(k² + iη)` times the
 `ctCurrent` chain at fixed `η` (target legs amputated, [GE.E22]); `δ₁ = δ₂` ([H2.w]); the
-`η → 0` limit by [R.15a.3.p2g], with the tree integrand integrable by the [H3] decay bound. -/
+`η → 0` limit by [R.15a.3.p2g], with the tree integrand integrable by the [H3] decay bound.
+The same partner identity holds for the region terms [R.15a.3.p2k] (B61, decision (i) for
+[R.15a.3.p2e], project lead 2026-12-09; old statement: the first two conjuncts only): the
+`ctCurrent` handbag has the single region `A = {target}`, value `δ₁ ×` the projected Born term;
+its `ctQuark` partner has the regions `A = {target}` (the hard part sees `k̂ = (k̂⁺, 0, 0_T)`, so
+`k̸̂ k̸̂ = 0` and the value is `0`) and `A = {target, ctQuark}` (collinear factor
+`−δ₂ k²/(k² + iη) ×` the target, so `−δ₂ ×` the projected Born term after `η → 0`); the nested
+term has value `0`. Needs the `d`-dimensional value [GE.E24u] for a pair projection on lines other
+than the target legs (B61, not yet covered: the second region of the `ctQuark` graph). -/
 theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
@@ -559,10 +593,20 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
           GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr) ε +
         (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
           GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr) ε
-          = 0) := by
+          = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
+          regionValueD ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr ε +
+        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
+          regionValueD ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr ε = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
+          regionValueD ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr ε +
+        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
+          regionValueD ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr ε = 0) := by
   sorry
 
-/-- **[R.15a.3.p2f] (TODO) The counterterm graphs' own values cancel** (B53 route (i), B54): for a
+/-- **[R.15a.3.p2f] (TODO) The counterterm graphs' own values and region terms cancel** (B53 route
+(i), B54; region terms added by B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09, old
+statement: the first conjunct only): for a
 valid MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` the dim-reg values
 [GE.17] of the DIS cut graphs with a counterterm vertex and `gPower = 2` sum to `0` near `ε = 0`.
 Route (B54 "Remaining work"): classification up to relabelling (handbag with `ctCurrent` at a
@@ -571,14 +615,46 @@ others outside [GE.E24]); relabelling invariance of the value; the chain of the 
 `−k²/(k² + iη)` times that of its `ctCurrent` partner at fixed `η`; `δ₁ = δ₂` ([H2.w]); dominated
 convergence in `η → 0` with `|k²/(k² + iη)| ≤ 1` and the [H3] decay bound. Remaining step: regroup
 the sum by [R.15a.3.p2h] (other graphs `0`), [R.15a.3.p2i] (each labelling class is `card × value`)
-and [R.15a.3.p2j] (partners cancel); the labelling sets are disjoint (different vertex kinds). -/
+and [R.15a.3.p2j] (partners cancel); the labelling sets are disjoint (different vertex kinds).
+The second conjunct, the region terms [R.15a.3.p2k], regroups the same way. -/
 theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0) ∧
       ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-          GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 := by
+          regionValueD ren.ct T Γ i x Q μr ε = 0 := by
   sorry
+
+/-- **[R.15a.3.p2e] The region terms of the counterterm graphs cancel in the sum** (B54; restated
+by B61, decision (i), project lead 2026-12-09): for a valid MS-bar scheme and a target with [H3]
+collinear scaling, for all large `Q` and `ε` near `0`, the UV values [R.15a.d1] of the
+remainders of the DIS cut graphs with a counterterm vertex and `gPower = 2`, region terms
+included, sum to the sum of the graphs' own dim-reg values [GE.17]. Old statement (TODO, false
+after B61 (a)): for each such graph separately, the UV value of its remainder is its own value
+(its region terms total `0`); the `ctCurrent` handbag's region term is `δ₁ ×` the projected Born
+term, which cancels only against the `ctQuark` partner's ([R.15a.3.p2j]). Proof: [R.15a.3.p2l]
+for each graph and the second conjunct of [R.15a.3.p2f]. -/
+theorem sum_ctGraphs_remainderUVValueD_eq_sum_evalD (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε =
+        ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε := by
+  filter_upwards [sum_ctGraphs_evalD_eq_zero ren hren T hT i x hμr] with Q hQ
+  filter_upwards [hQ] with ε hε
+  rw [← sub_eq_zero, ← Finset.sum_sub_distrib]
+  have key : ∀ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
+      remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε -
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε =
+        -regionValueD ren.ct T Γ i x Q μr ε := by
+    intro Γ hΓ
+    rw [remainderUVValueD_ct_eq ren.ct T (Finset.mem_filter.mp hΓ).2]
+    ring
+  rw [Finset.sum_congr rfl key, Finset.sum_neg_distrib, hε.2, neg_zero]
 
 /-- **[R.15a.3.p2] Counterterm graphs cancel pairwise** (B53 item 2, route (i)): for a
 valid MS-bar scheme and all large `Q`, the dim-reg UV-subtraction values [R.15a.d1] of the DIS cut
@@ -590,7 +666,7 @@ the partners are paired on labeled-graph classes with their multiplicities (labe
 `1/(nV! nH!)`), also for the approximated terms of [RG.15.d1]. The target's [H3] collinear
 scaling `hT` is needed (B54, decision (A) of the lead, 2026-12-08): the pairs cancel only after
 `η → 0` under the integral. Proof: no counterterm graph for `k < 2` ([R.15a.3.p2d]); for `k = 2`
-[R.15a.3.p2e] and [R.15a.3.p2f]. -/
+[R.15a.3.p2e] (region terms cancel between the graphs, B61 (i)) and [R.15a.3.p2f]. -/
 theorem sum_ctGraphs_remainderUVValueD_eq_zero (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hLR : LeadingRegions.InclusiveDIS ren T)
@@ -604,11 +680,10 @@ theorem sum_ctGraphs_remainderUVValueD_eq_zero (ren : MSbarScheme th radialDimRe
     obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
     exact absurd (two_le_of_mem_disGraphs_hasCt hm hc) (by omega)
   obtain rfl : k = 2 := le_antisymm hk hk2
-  filter_upwards [sum_ctGraphs_evalD_eq_zero ren hren T hT i x hμr] with Q hQ
-  filter_upwards [hQ] with ε hε
-  refine (Finset.sum_congr rfl fun Γ hΓ => ?_).trans hε
-  obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
-  exact remainderUVValueD_ct_eq_evalD ren T hm hc i x Q μr ε
+  filter_upwards [sum_ctGraphs_evalD_eq_zero ren hren T hT i x hμr,
+    sum_ctGraphs_remainderUVValueD_eq_sum_evalD ren hren T hT i x hμr] with Q hQ hQ'
+  filter_upwards [hQ, hQ'] with ε hε hε'
+  rw [hε', hε.1]
 
 /-- **[R.15a.3.p3] (TODO) The UV subtractions of the graphs without counterterm vertices cancel in
 the limit** (B53 items 1, 3 and route (ii)): for the hypotheses of [R.15a] and all large `Q`, the
