@@ -503,7 +503,11 @@ a DIS cut graph with a counterterm vertex and `gPower = 2`, the UV value [R.15a.
 is the dim-reg value [GE.17] of its own expression [GE.19]. Route: every term of `C_R Γ` either
 carries a pair projection ([R.15a.3.p2a]–[R.15a.3.p2c]) or has the base term's `openChain`
 (which depends on the term only through `pairProj` and `kin.pdf`); the handbag-type counterterm
-graphs have a quark attachment on both sides of every region. -/
+graphs have a quark attachment on both sides of every region. Since B61 (a) (project lead,
+2026-12-09) the pair-projected terms have the `d`-dimensional value [GE.E26c], no longer `0`
+(the helpers [R.15a.3.h2], [R.15a.3.p2b] were removed), so this statement now needs the region
+terms `C_R Γ` of each counterterm graph to have total value `0`, which is expected to fail (e.g.
+`ctCurrent` handbag: `δ₁ ×` the projected Born term); see B61, decision needed. -/
 theorem remainderUVValueD_ct_eq_evalD (ren : MSbarScheme th radialDimReg)
     (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2)
     (hct : GE.hasCt (Γ := Γ) = true) (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
