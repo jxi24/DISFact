@@ -1605,7 +1605,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E26k | `DISFact.GE.closedTargetContraction` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional target contraction |
 | GE.E26l | `DISFact.GE.closedPreIntegrandD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Closed DIS and PDF pre-integrands (B56, B57) |
 | GE.15.cl1 | `DISFact.GE.closedDISCycle_eq_fusionCycle` | `DISFact/Graphs/ClosedChainD.lean` | theorem | proved | Shared cycle, by definitional equality |
-| GE.15.cl2 | `DISFact.GE.preIntegrandD_fusion_four` | `DISFact/Graphs/ClosedChainD.lean` | theorem | sorry | TODO (B62): physical-basis contraction |
+| GE.15.cl2 | `DISFact.GE.preIntegrandD_fusion_four` | `DISFact/Graphs/ClosedChainD.lean` | theorem | sorry | TODO (B62): apply the proved flat-term contraction to the graph words |
+| GE.15.cl2.aux | `DISFact.GE.flatMatD_fusionDensity_four` | `DISFact/Graphs/ClosedChainD.lean` | theorem | proved | Physical transverse contraction with crossed metric pairs |
 | GE.E26a | `DISFact.GE.pdfPreIntegrandD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a PDF term |
 | GE.E24n | `DISFact.GE.openChains` | `DISFact/Graphs/GraphExpr.lean` | def | def | The open quark chains |
 | GE.E24o | `DISFact.GE.chainGluonReps` | `DISFact/Graphs/GraphExpr.lean` | def | def | Inner gluon lines of one chain |
