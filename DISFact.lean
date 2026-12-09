@@ -39,7 +39,9 @@ import DISFact.Graphs.PartonicVertex
 import DISFact.Graphs.PartonicReal
 import DISFact.Graphs.PartonicRealZ
 import DISFact.Graphs.PartonicEval
+import DISFact.Graphs.PartonicExpansion
 import DISFact.Graphs.PartonicValues
+import DISFact.Graphs.PartonicPDFScaleless
 import DISFact.Graphs.PartonicAgreement
 import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
@@ -85,6 +87,11 @@ import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
 import DISFact.Graphs.OpenTasks
+import DISFact.Graphs.TargetGluonD
+import DISFact.Graphs.MultiChainD
+import DISFact.Graphs.MultiChainDExamples
+import DISFact.Graphs.PairChainD
+import DISFact.Graphs.PairChainDExamples
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs

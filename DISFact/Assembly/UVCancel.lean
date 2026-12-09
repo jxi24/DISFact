@@ -1,12 +1,17 @@
 import DISFact.Assembly.RemainderPieces
 import DISFact.Regions.Hypotheses
 import DISFact.DimReg.SplitUVTerms
+import DISFact.Graphs.MultiChainD
 
 /-!
 # UV subtraction values of the one-loop remainder
 
-The top-region identity gives the decomposition in B21. For terms carrying a pair projection,
-the current dimensionally regulated DIS evaluator has zero UV input.
+The top-region identity gives the decomposition in B21.
+
+B61 option (a) (project lead, 2026-12-09) gives the pair-projected DIS terms their `d`-dimensional
+value ([GE.E26c], `Graphs/PairChainD.lean`). The former helpers [R.15a.3.h2]–[R.15a.3.h4],
+[R.15a.3.h6] and [R.15a.3.p2b] stated that this value is `0`; they no longer hold, had no users,
+and were removed. [R.15a.3.p2a] (`openChain` is `none`) still holds: [GE.E24] is unchanged.
 -/
 
 namespace DISFact
@@ -36,38 +41,6 @@ theorem remainderUVValueD_eq_of_isTop (D : DimReg) (ct : CounterTerms th.nf)
   simp only [regionTermExpr, LinearMap.toAddMonoidHom_coe, map_sub, map_sum, Finset.sum_sub_distrib]
   abel
 
-/-- **[R.15a.3.h2]** The DIS branch of the current dim-reg evaluator [GE.E26] has empty
-open-chain scope on terms carrying a pair projection. -/
-theorem preIntegrandD_eq_zero_of_pairProj {Γ : CutGraph nf} (t : GE.Term Γ)
-    (hpdf : t.kin.pdf = none) (hpair : t.pairProj ≠ [])
-    (K : GE.HardSplit Γ) (η : ℝ) (d : ℂ) : GE.preIntegrandD t K η d = 0 := by
-  have he : t.pairProj.isEmpty = false := List.isEmpty_eq_false_iff.mpr hpair
-  have hc : GE.openChain t = none := by
-    unfold GE.openChain
-    split
-    · rfl
-    · split <;> simp [he]
-  simp [GE.preIntegrandD, hpdf, hc]
-
-/-- **[R.15a.3.h3]** The angle-averaged UV input of a pair-projected DIS term is identically zero,
-including at the on-shell kinematics. -/
-theorem uvBarInput_eq_zero_of_pairProj {Γ : CutGraph nf} (t : GE.Term Γ)
-    (hpdf : t.kin.pdf = none) (hpair : t.pairProj ≠ [])
-    (j : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) : GE.uvBarInput t j ℓ = 0 := by
-  funext ε r
-  simp only [GE.uvBarInput, preIntegrandD_eq_zero_of_pairProj t hpdf hpair, mul_zero,
-    MeasureTheory.integral_zero, Pi.zero_apply]
-  exact tendsto_const_nhds.limUnder_eq
-
-/-- **[R.15a.3.h4]** For the pair-projected DIS terms the differentiability needed by [G.35s.5a]
-holds at the on-shell kinematics because the UV log-coefficient family is constant. -/
-theorem differentiableAt_uvLogCoeff_of_pairProj {Γ : CutGraph nf} (t : GE.Term Γ)
-    (hpdf : t.kin.pdf = none) (hpair : t.pairProj ≠ [])
-    (j : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) :
-    DifferentiableAt ℂ (fun ε => uvLogCoeff (GE.uvBarInput t j ℓ ε)) 0 := by
-  rw [uvBarInput_eq_zero_of_pairProj t hpdf hpair]
-  exact differentiableAt_const (𝕜 := ℂ) (x := (0 : ℂ)) (uvLogCoeff (0 : ℝ → ℂ))
-
 /-- **[R.15a.3.h5]** A further approximation preserves the presence of a pair projection. -/
 theorem approxTerm_pairProj_ne_nil {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
     (t : GE.Term Γ) (hpair : t.pairProj ≠ []) {u : GE.Term Γ}
@@ -81,39 +54,6 @@ theorem approxTerm_pairProj_ne_nil {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
         Finsupp.single_mem_supported ℂ _ (by simp [S, addPair])
     · exact Finsupp.single_mem_supported ℂ _ (by simpa [S, kGluonsExcept, momProj, onShellHard])
   exact (Finsupp.mem_supported ℂ _).mp hs hu
-
-/-- **[R.15a.3.h6]** In the ordinary DIS subtraction branch, each term of a second approximation
-has the same dim-reg UV-subtraction value as its pair-projected input. Both angle-averaged inputs
-are zero in the current evaluator. -/
-theorem termUVValueD_eq_of_mem_approxTerm_of_pairProj {Γ : CutGraph th.nf}
-    (A : Finset (Fin Γ.g.nV)) {t u : GE.Term Γ}
-    (hpair : t.pairProj ≠ []) (hu : u ∈ (approxTerm A t).support)
-    (hpdf : t.kin.pdf = none) (hpdfCt : t.pdfCt = none)
-    (hct : GE.hasCt (Γ := Γ) = false) :
-    termUVValueD (th := th) radialDimReg u = termUVValueD radialDimReg t := by
-  have hzero (s : ℂ) : radialDimReg.integral s 0 (fun _ _ => 0) = 0 := by
-    rw [DR.radialDimReg_zero_apply]
-    · rw [DR.radialDRAny_const, mul_zero]
-    · simpa only [DR.radialDRAny_const, mul_zero] using analyticAt_const (v := (0 : ℂ)) (x := s)
-  have hv (v : GE.Term Γ) (hp : v.kin.pdf = none) (hpc : v.pdfCt = none)
-      (hq : v.pairProj ≠ []) : termUVValueD (th := th) radialDimReg v = 0 := by
-    have hlead : uvLead (0 : ℝ → ℂ) = 0 := tendsto_const_nhds.limUnder_eq
-    have hlog : uvLogCoeff (0 : ℝ → ℂ) = 0 := by
-      simp only [uvLogCoeff, hlead, Pi.zero_apply, sub_zero, mul_zero]
-      exact tendsto_const_nhds.limUnder_eq
-    have hsub (j : Fin Γ.g.loops) (ε : ℂ) : uvSubValueD (th := th) radialDimReg v j ε = 0 := by
-      simp [uvSubValueD, uvBarInput_eq_zero_of_pairProj v hp hq, uvSubtraction, hlead, hlog,
-        uvCompensator, hzero]
-    funext ε
-    have hsum : (v.uvSub.map fun u => uvSubValueD radialDimReg v u.loop ε).sum = 0 :=
-      List.sum_eq_zero fun z hz => by
-        obtain ⟨u, _, rfl⟩ := List.mem_map.mp hz
-        exact hsub u.loop ε
-    simp [termUVValueD, hp, hpc, hct, hsum]
-  obtain ⟨_, _, hk, _, hp⟩ := approxTerm_support_fields A t u hu
-  rw [hv u ((congrArg GE.Kin.pdf hk).trans hpdf) (hp.trans hpdfCt)
-      (approxTerm_pairProj_ne_nil A t hpair hu),
-    hv t hpdf hpdfCt hpair]
 
 /-- **[R.15a.3.h7]** At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]
 is a linear combination of two tadpoles. The exceptional dimensions are independent of the
@@ -471,13 +411,6 @@ theorem openChain_of_pairProj_ne_nil {Γ : CutGraph nf} (t : GE.Term Γ) (h : t.
   · split
     · rfl
     · simp [he]
-
-/-- **[R.15a.3.p2b]** A DIS term (no PDF kinematics) with a pair projection has `d`-dimensional
-pre-integrand `0` (B54: the approximated terms of the counterterm graphs). -/
-theorem preIntegrandD_of_pairProj_ne_nil {Γ : CutGraph nf} (t : GE.Term Γ)
-    (hpdf : t.kin.pdf = none) (h : t.pairProj ≠ []) (H : GE.HardSplit Γ) (η : ℝ) (d : ℂ) :
-    GE.preIntegrandD t H η d = 0 := by
-  simp [GE.preIntegrandD, hpdf, openChain_of_pairProj_ne_nil t h]
 
 /-- **[R.15a.3.p2c]** A term with tree hard shape whose pre-integrand vanishes has
 dim-reg value [GE.15d] `0` (B54). -/

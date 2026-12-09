@@ -140,11 +140,15 @@ Q-I4, Q-I5, Q-I8 of the project lead, 2026-12-03), after the momentum projection
 with the on-shell hard kinematics [RG.11.d13] (B24 (a); body changed from `momProj A t` by the
 accepted mapping (d), #11 comment 7430891784):
 * if each side of the cut has a quark or antiquark attachment (unique by [RG.5]
-  `attach_one_quark`): the quark pair projection on their `H` ends, and every gluon attachment a
+  `attach_one_quark`): the quark pair projection on their `A` ends, and every gluon attachment a
   K-gluon;
 * if neither side has one: the sum over the choice of the physically polarized gluon, one uncut
-  attachment on each side [RG.11.d14], with the gluon pair projection on their `H` ends and every
-  other gluon attachment a K-gluon (Collins's K/G decomposition, decision Q-I8);
+  attachment on each side [RG.11.d14], with the gluon pair projection on their `A` ends and every
+  other gluon attachment a K-gluon (Collins's K/G decomposition, decision Q-I8). The pair
+  projection names the `A` ends of the attachment lines, as [GE.E10c] `pairFactor` reads them
+  (Q-B61-ends (a), decision of the project lead, 2026-12-09; old body: the `H` ends
+  `.quark (pair hl) (pair hr)`, `.gluon (pair gl) (pair gr)`). The K-gluon exclusion set
+  `{pair gl, pair gr}` stays at the `H` ends, where [RG.11.d6] `kGluonsExcept` marks K-gluons;
 * otherwise (a quark on one side only, which fermion-number conservation through `A` excludes
   for graphs with a nonzero value): every gluon attachment a K-gluon, no pair projection.
 
@@ -156,9 +160,9 @@ noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : 
   let t₁ := onShellHard (momProj A t)
   match (quarkAttach Γ A true).toList, (quarkAttach Γ A false).toList with
   | [hl], [hr] => Finsupp.single
-      (addPair (.quark (Γ.g.pair hl) (Γ.g.pair hr)) (kGluonsExcept A ∅ t₁)) 1
+      (addPair (.quark hl hr) (kGluonsExcept A ∅ t₁)) 1
   | [], [] => ∑ gl ∈ physGluonAttach Γ A true, ∑ gr ∈ physGluonAttach Γ A false, Finsupp.single
-      (addPair (.gluon (Γ.g.pair gl) (Γ.g.pair gr))
+      (addPair (.gluon gl gr)
         (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
   | _, _ => Finsupp.single (kGluonsExcept A ∅ t₁) 1
 
