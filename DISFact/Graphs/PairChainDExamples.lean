@@ -28,13 +28,14 @@ theorem handbag_quarkAttach (f : Fin nf) :
     simp [CutGraph.isQuarkLike]
 
 /-- **[GE.15.ppx2]** The handbag region term: `approxTerm {0} t` is the single term
-`addPair (.quark 3 4) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))`. -/
+`addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))`: the pair projection
+on the `A` ends `0`, `1` of the target lines (Decided by agent after Q-B61-ends (a), project lead
+2026-12-09; old statement: `.quark 3 4`, the `H` ends). -/
 theorem handbag_approxTerm (f : Fin nf) (t : Term (handbag f)) :
     approxTerm {0} t = Finsupp.single
-      (addPair (.quark 3 4) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 := by
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 := by
   obtain ⟨h1, h2⟩ := handbag_quarkAttach f
   simp only [approxTerm, h1, h2, Finset.toList_singleton]
-  rfl
 
 /-- **[GE.15.ppx3] The handbag region term has a chain** (B61 option (a)): for a DIS base term of
 the handbag, every term of its region term `C_R Γ = approxTerm {0} t` has the pair-projected chain
@@ -49,11 +50,11 @@ theorem pairChain_handbag_approxTerm (f : Fin nf) (k : Kin nf) (hk : k.pdf = non
   have hc0 : openChain (Term.base k R) = some [0, 2, 4] := by
     simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
       findField, List.finRange_succ, List.find?, List.filter, hk]
-  have hc : openChain { addPair (.quark 3 4) (kGluonsExcept {0} ∅
+  have hc : openChain { addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R)))) with pairProj := [] } = some [0, 2, 4] :=
     (openChain_congr _ (Term.base k R) rfl rfl).trans hc0
-  have hp : (addPair (.quark 3 4) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))).pairProj = [.quark 3 4] := rfl
+  have hp : (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))).pairProj = [.quark 0 1] := rfl
   unfold pairChain
   rw [hp]
   simp only
