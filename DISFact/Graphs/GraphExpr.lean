@@ -3169,7 +3169,7 @@ noncomputable def closedExtraTerm (photon : ℕ) (lsq : ℂ) (term : Chain.FTerm
   let crossings := fun (isSlash : Chain.Atom (Fin 4 → ℂ) → Bool)
       (word : List (Chain.Atom (Fin 4 → ℂ))) =>
     (word.foldr (fun a (n, crossings) =>
-      if isSlash a then (n + 1, crossings) else (n, crossings + n)) (0, 0 : ℕ × ℕ)).2
+      if isSlash a then (n + 1, crossings) else (n, crossings + n)) ((0, 0) : ℕ × ℕ)).2
   if count % 2 = 1 then [] else
     let c := term.1 * lsq ^ (count / 2)
     let w0 := w.filter (!Chain.Atom.isLT ·)
