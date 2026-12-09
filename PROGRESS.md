@@ -1583,6 +1583,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E24g | `DISFact.GE.flatMatD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Reduction of a flat line to a `4 × 4` matrix |
 | GE.E24h | `DISFact.GE.flatMatD_vec` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | A single slashed vector passes the pipeline unchanged |
 | GE.E24e | `DISFact.GE.chainMatD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of the chain in `d` dimensions |
+| GE.E24j | `DISFact.GE.tgtGluonReps` | `DISFact/Graphs/GraphExpr.lean` | def | def | Gluon lines at the target |
+| GE.E24k | `DISFact.GE.innerGluonReps` | `DISFact/Graphs/GraphExpr.lean` | def | def | Inner gluon lines |
+| GE.E24m | `DISFact.GE.tgtGluonEntry` | `DISFact/Graphs/GraphExpr.lean` | def | def | The chain entry of a target gluon line |
+| GE.E24l | `DISFact.GE.chainMatTD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of the chain with target gluon legs |
 | GE.E32 | `DISFact.GE.pdfChain` | `DISFact/Graphs/GraphExpr.lean` | def | def | The quark chain of a PDF term |
 | GE.E32a | `DISFact.GE.ndotLine` | `DISFact/Graphs/GraphExpr.lean` | def | def | A slashed vector contracted with `n` |
 | GE.E32b | `DISFact.GE.eikVertexD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Eikonal vertex |
@@ -2072,6 +2076,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.C1 | `DISFact.FR.pair` | `DISFact/Graphs/Splitting.lean` | def | def | Pairing of a coefficient function with a test function |
 | H.C2 | `DISFact.FR.pair_ofIntegrable` | `DISFact/Graphs/Splitting.lean` | theorem | proved | A function as a plus distribution plus its integral times `δ(1 − z)` |
 | H.C3 | `DISFact.FR.integral_one_sub_cpow` | `DISFact/Graphs/Splitting.lean` | theorem | proved | The soft factor |
+| GE.15.tg1 | `DISFact.GE.chainMatTD_of_tgtGluonReps_nil` | `DISFact/Graphs/TargetGluonD.lean` | theorem | proved |  |
+| GE.15.tg0 | `DISFact.GE.tgGluonGraph` | `DISFact/Graphs/TargetGluonD.lean` | abbrev | def | A `k = 1` target-gluon graph |
+| GE.15.tg2 | `DISFact.GE.openChain_tgGluonGraph` | `DISFact/Graphs/TargetGluonD.lean` | theorem | proved |  |
+| GE.15.tg5 | `DISFact.GE.tgGluonGraph_beq` | `DISFact/Graphs/TargetGluonD.lean` | theorem | proved |  |
+| GE.15.tg3 | `DISFact.GE.tgtGluonReps_tgGluonGraph` | `DISFact/Graphs/TargetGluonD.lean` | theorem | proved |  |
+| GE.15.tg4 | `DISFact.GE.innerGluonReps_tgGluonGraph` | `DISFact/Graphs/TargetGluonD.lean` | theorem | proved |  |
 | GE.E33t | `DISFact.TargetSubgraph.treeAntiquarkDensity` | `DISFact/Graphs/TreePdfCollins.lean` | def | def | Integrand of the tree-level antiquark density |
 | GE.E33u | `DISFact.collinsTreePdf` | `DISFact/Graphs/TreePdfCollins.lean` | def | def | Collins's lowest-order PDF in correlator form |
 | GE.E33w.h1 | `DISFact.GE.up_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | Spanning tree of the tree graph |
