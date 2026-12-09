@@ -1942,6 +1942,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38.E39 | `DISFact.Chain.uncrossSplit_weighted` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | weighted boost equivariance of the pipeline (B59) |
 | G.38.E40 | `DISFact.GE.flatMatD_weighted` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | weighted boost equivariance of flatMatD, r = 0 (B59) |
 | G.38.E41 | `DISFact.GE.cvec_ray_scale` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved | cvec of ray/n/plus vectors: weights 1, −1, 1 (B59) |
+| G.38.E42 | `DISFact.Chain.uncrossSplit_wscale` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | pipeline commutes with weight-dependent coefficient scaling (B59) |
+| G.38.E43 | `DISFact.Chain.eval_wscale` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | evaluation of wscale'd terms: ρ^k S·S⁻¹ (B59) |
+| G.38.E44 | `DISFact.GE.flatMatD_rayTerm` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | flatMatD_weighted without uniform weight; coefficients carry ρ^(k−w) (B59) |
+| G.38.E45 | `DISFact.Chain.foldr_fmul_rayTerm` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | rayTerm degrees add under fmul/fsmul/fone (B59) |
+| G.38.E46 | `DISFact.GE.momLine_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | rayW weights; momLine (deg 1), n (deg −1), plus-only (deg 1) on the ray (B59) |
+| G.38.E47 | `DISFact.GE.quarkLineD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | quark line at (ρ, η) = degree-quarkDeg copy at (1, η/ρ²) (B59) |
 | G.38.E9 | `DISFact.PartonicEval.linearGluonPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E10 | `DISFact.PartonicEval.linearGluonPDF` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |

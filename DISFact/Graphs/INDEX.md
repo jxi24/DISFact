@@ -69,6 +69,35 @@ G.38.E41 | DISFact.GE.cvec_boostLC | BoostEquivariance.lean:599 | `cvec` intertw
 G.38.E41 | DISFact.GE.cvec_ray_scale | BoostEquivariance.lean:609 | On the PDF ray, a light-cone vector `(p, ρ² m, ρ σ)` is `ρ` times the boost o...
 G.38.E41 | DISFact.GE.cvec_wilsonDir_scale | BoostEquivariance.lean:619 | The Wilson direction `n = (0, 1, 0)` has weight `−1`
 G.38.E41 | DISFact.GE.cvec_plus_scale | BoostEquivariance.lean:628 | A plus-only vector (the target momentum) has weight `+1`
+G.38.E42 | DISFact.Chain.fscale | BoostScaling.lean:20 | Scale the coefficient of a flat term
+G.38.E42 | DISFact.Chain.fscale_fst | BoostScaling.lean:23 | Helper (`fscale_fst`)
+G.38.E42 | DISFact.Chain.fscale_snd | BoostScaling.lean:26 | Helper (`fscale_snd`)
+G.38.E42 | DISFact.Chain.elimTerm_fscale | BoostScaling.lean:29 | Eliminating a pair commutes with scaling the coefficient
+G.38.E42 | DISFact.Chain.elimN_fscale | BoostScaling.lean:38 | Eliminating all pairs commutes with scaling the coefficient
+G.38.E42 | DISFact.Chain.cdrTerm_fscale | BoostScaling.lean:48 | The CDR step commutes with scaling the coefficient
+G.38.E42 | DISFact.Chain.wscale | BoostScaling.lean:65 | Scale a term over `V ⊕ Bool` by `ρ^(k − w)`, `w` its weight [G.38.E37]
+G.38.E42 | DISFact.Chain.wscale_snd | BoostScaling.lean:70 | Helper (`wscale_snd`)
+G.38.E42 | DISFact.Chain.map_wscale_of_bal | BoostScaling.lean:74 | On terms of one weight `j`, `wscale` is the scaling by `ρ^(k − j)`
+G.38.E42 | DISFact.Chain.uncrossSplit_wscale | BoostScaling.lean:80 | The pipeline [N.U12] with symbolic `n, n̄` commutes with `wscale`
+G.38.E42 | DISFact.Chain.uncrossSplit_labelFree | BoostScaling.lean:135 | The pipeline's outputs are label-free
+G.38.E43 | DISFact.Chain.fsum_wscale | BoostScaling.lean:148 | Term-by-term form of [G.38.E38] with `wscale`
+G.38.E43 | DISFact.Chain.eval_wscale | BoostScaling.lean:164 | Helper (`eval_wscale`)
+G.38.E43 | DISFact.Chain.rayTerm | BoostScaling.lean:184 | The input of [G.38.E44]
+G.38.E44 | DISFact.Chain.uncrossSplit_rayTerm | BoostScaling.lean:189 | Weighted boost equivariance of the pipeline without a uniform weight
+G.38.E45 | DISFact.Chain.fmul_rayTerm | BoostScaling.lean:224 | `rayTerm` is multiplicative
+G.38.E45 | DISFact.Chain.fsmul_rayTerm | BoostScaling.lean:237 | `rayTerm` commutes with a fixed scalar [GE.E20b]
+G.38.E45 | DISFact.Chain.fsmul_pow_rayTerm | BoostScaling.lean:245 | A scalar of degree `j` (`ρ^j c`) raises the degree by `j`
+G.38.E45 | DISFact.Chain.fone_rayTerm | BoostScaling.lean:257 | The unit flat line has degree `0`
+G.38.E45 | DISFact.Chain.foldr_fmul_rayTerm | BoostScaling.lean:262 | A product of flat lines of degrees `kᵢ` has degree `Σ kᵢ`
+G.38.E44 | DISFact.GE.flatMatD_rayTerm | BoostScaling.lean:281 | [G.38.E40] without a uniform weight
+G.38.E46 | DISFact.GE.rayW | BoostScaling.lean:301 | Weights of the vectors on the PDF ray
+G.38.E46 | DISFact.GE.cvec_ne_wilsonDir | BoostScaling.lean:304 | A light-cone vector with `k⁻ ≠ 1` or `k_T ≠ 0` is not the Wilson direction
+G.38.E46 | DISFact.GE.momLine_ray | BoostScaling.lean:325 | The flat line `v̸ + c l̸_T` [GE.E21b] of a ray vector has degree `1` when the...
+G.38.E46 | DISFact.GE.wilsonLine_ray | BoostScaling.lean:336 | The Wilson direction's flat line has degree `−1`
+G.38.E46 | DISFact.GE.plusLine_ray | BoostScaling.lean:343 | A plus-only vector's flat line has degree `1`
+G.38.E47 | DISFact.GE.feynmanDenom_ray | BoostScaling.lean:353 | A Feynman denominator [N.P4] of an invariant `ρ² s` at regulator `η` is `ρ²`...
+G.38.E47 | DISFact.GE.quarkDeg | BoostScaling.lean:363 | Degree of the quark line [GE.E22] on the PDF ray
+G.38.E47 | DISFact.GE.quarkLineD_ray | BoostScaling.lean:370 | The quark line [GE.E22] at radius `ρ` and regulator `η` is the degree [`quark...
 G.38 | DISFact.BornCheck.partonicPDFValue_pdfTree | BornCheck.lean:28 | Each labelling of the matching partonic PDF tree contributes its share of `δ(...
 G.37 | DISFact.BornCheck.partonicDISValue_handbag | BornCheck.lean:43 | The labelled quark handbag gives the projected Born endpoint term (Q9, Q-G5)
 H.B1 | DISFact.BornCheck.antiHandbag | BornCheck.lean:55 | The handbag with the opposite fermion flow and the same cut
