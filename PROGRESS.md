@@ -1598,6 +1598,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E25a | `DISFact.GE.tgtSpinOnly` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E25b | `(instance)` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
 | GE.E26a | `DISFact.GE.pdfPreIntegrandD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a PDF term |
+| GE.E24n | `DISFact.GE.openChains` | `DISFact/Graphs/GraphExpr.lean` | def | def | The open quark chains |
+| GE.E24o | `DISFact.GE.chainGluonReps` | `DISFact/Graphs/GraphExpr.lean` | def | def | Inner gluon lines of one chain |
+| GE.E24p | `DISFact.GE.photonSubst` | `DISFact/Graphs/GraphExpr.lean` | def | def | Photon index fixed to a four-dimensional basis slot |
+| GE.E24q | `DISFact.GE.chainMatMD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of one of several chains |
+| GE.E24r | `DISFact.GE.chainEntryD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Entry of a chain matrix at the target's Dirac indices |
+| GE.E24s | `DISFact.GE.photonCount` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of photon vertices |
+| GE.E24t | `DISFact.GE.multiChainAmpD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Amplitude of several chains |
+| GE.E26b | `DISFact.GE.preIntegrandMCD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a DIS term with several open chains |
 | GE.E26 | `DISFact.GE.preIntegrandD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand |
 | GE.15b | `DISFact.GE.drLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg integration of a one-loop reduced integrand |
 | GE.15c | `DISFact.GE.drLoop_apply` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
@@ -1848,6 +1856,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.K12.aux | `DISFact.Model.SM.quartic_inv_acbd` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
 | N.K12.aux | `DISFact.Model.SM.quartic_inv_adbc` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved |  |
 | N.K12 | `DISFact.Model.SM.gggg_invariant` | `DISFact/Graphs/Model/SMChecksExtra.lean` | theorem | proved | Colour invariance of the four-gluon vertex |
+| GE.15.mc1 | `DISFact.GE.preIntegrandD_eq_preIntegrandMCD` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
+| GE.15.mc2 | `DISFact.GE.openChains_eq_none_of_ghost` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
+| GE.15.mc3 | `DISFact.GE.openChains_of_pairProj_ne_nil` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
+| GE.15.mc4 | `DISFact.GE.preIntegrandMCD_eq_zero_of_ghost` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
+| GE.15.mc5 | `DISFact.GE.preIntegrandMCD_of_pairProj_ne_nil` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
+| GE.15.mc6 | `DISFact.GE.multiChainAmpD_single` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
+| GE.15.mc7 | `DISFact.GE.openChain_catEars` | `DISFact/Graphs/MultiChainDExamples.lean` | theorem | proved |  |
+| GE.15.mc8 | `DISFact.GE.openChains_catEars` | `DISFact/Graphs/MultiChainDExamples.lean` | theorem | proved |  |
+| GE.15.mc9 | `DISFact.GE.photonCount_catEars` | `DISFact/Graphs/MultiChainDExamples.lean` | theorem | proved |  |
+| GE.15.mc10 | `DISFact.GE.twoChainGraph` | `DISFact/Graphs/MultiChainDExamples.lean` | abbrev | def | A `k = 1` two-chain graph |
+| GE.15.mc11 | `DISFact.GE.openChains_twoChainGraph` | `DISFact/Graphs/MultiChainDExamples.lean` | theorem | proved |  |
+| GE.15.mc12 | `DISFact.GE.photonCount_twoChainGraph` | `DISFact/Graphs/MultiChainDExamples.lean` | theorem | proved |  |
 | N.F1 | `DISFact.Chain.Clifford.idx` | `DISFact/Graphs/OfMatrix.lean` | def | def | The 16 index lists |
 | N.F1 | `DISFact.Chain.Clifford.basisWord` | `DISFact/Graphs/OfMatrix.lean` | def | def | Clifford basis word |
 | N.F1 | `DISFact.Chain.Clifford.basisMat` | `DISFact/Graphs/OfMatrix.lean` | def | def |  |
