@@ -2087,7 +2087,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38.E92 | `DISFact.PartonicEval.linearGluonPDFNumerator_scaling` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.38.E9 | `DISFact.PartonicEval.linearGluonPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E10 | `DISFact.PartonicEval.linearGluonPDF` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
-| G.38.E23 | `DISFact.PartonicEval.partonicPDFValue_scaleless` | `DISFact/Graphs/PartonicPDFScaleless.lean` | theorem | proved |  |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |
 | G.37.R1 | `DISFact.PartonicR.realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | def | def | The `y`-integrand of real emission |
 | G.37.R2 | `DISFact.PartonicR.endpointDR_realYIntegrand` | `DISFact/Graphs/PartonicReal.lean` | theorem | proved | The `y` integral of real emission: Beta functions |
