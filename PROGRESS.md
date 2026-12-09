@@ -1911,9 +1911,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.G9.check | `DISFact.PartonicEval.disOneLoop_gluon_twoCuts_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.V6.check | `DISFact.PartonicEval.disOneLoop_singleCut_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
-| G.37.V6.check | `DISFact.PartonicEval.vertex_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry | Reduces to the triangle routing and the virtual-loop TODOs |
-| G.37.R14.check.k3 | `DISFact.PartonicEval.realEmission_labellings` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Enumerate the support and prove uniqueness of its labels |
-| G.37.G9.check.k3 | `DISFact.PartonicEval.gluonFusion_labellings` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Enumerate the support and prove uniqueness of its labels |
+| G.37.V6.check | `DISFact.PartonicEval.vertex_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry | Counterexample in B58 |
+| G.37.R14.check.k3 | `DISFact.PartonicEval.realEmission_labellings` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Classify the nonzero support |
+| G.37.R14.check.k3.inj | `DISFact.PartonicEval.realEmissionLabelling_injective` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | proved | The target quark anchors the labelling |
+| G.37.G9.check.k3 | `DISFact.PartonicEval.gluonFusion_labellings` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Classify the nonzero support |
+| G.37.G9.check.k3.inj | `DISFact.PartonicEval.gluonFusionLabelling_injective` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | proved | The left quark cut anchors the labelling |
 | G.37.R14.check.k4 | `DISFact.PartonicEval.realEmission_relabel_value` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Transport the routings and open chains |
 | G.37.G9.check.k4 | `DISFact.PartonicEval.gluonFusion_relabel_value` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Transport the routings and cyclic traces |
 | G.37.R14.check.k5 | `DISFact.PartonicEval.realEmission_rep_integrable` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Check integrability and continued endpoint values per product |
@@ -1921,7 +1923,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.R14.check.k6 | `DISFact.PartonicEval.realEmission_rep_kernel` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Match the four products to R6a,b |
 | G.37.G9.check.k6 | `DISFact.PartonicEval.gluonFusion_rep_kernel` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Match the four products to G5a,b at fixed flavour |
 | G.37.V6.check.k2 | `DISFact.PartonicEval.vertexInterference_route` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Select and check the two pinned triangle routings |
-| G.37.V6.check.k3 | `DISFact.PartonicEval.vertexInterference_kernel` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Match the finite-regulator triangle and its continued value to V2/V6 |
+| G.37.V6.check.k3 | `DISFact.PartonicEval.vertexInterference_kernel` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Blocked by the zero numerator in B58 |
 | G.37.E1 | `DISFact.PartonicEval.momentum` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E2 | `DISFact.PartonicEval.momentum_sq` | `DISFact/Graphs/PartonicEval.lean` | theorem | proved |  |
 | G.37.E3 | `DISFact.PartonicEval.pinExternal` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |

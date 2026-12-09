@@ -59,6 +59,7 @@ B52 | open | Full-numerator quark real-emission and vertex checks still need gra
 B53 | decided-work-open | R.15a.3 pole cancellation: needs a closed form for counterterm-graph values and δ₁ = δ₂ per flavor (W.1 needs a single-flavor target); domination reduction proved (h11–h13) | NOTES/blockers/B53.md
 B54 | decided-work-open | R.15a.3.p2 counterterm graphs cancel only after η → 0 under the integral; false for an irregular target amplitude (needs hT : T.CollinearScaling) | NOTES/blockers/B54.md
 B55 | resolved | B41 item (1): the expansion with the full regular multiplier under the plus sign omits a finite endpoint delta | NOTES/blockers/B55.md
+B58 | open | Zero-weight longitudinal words make the vertex Dirac reducer discard the Feynman-gauge triangle | NOTES/blockers/B58.md
 B59 | open | B41 item (2): the active one-loop PDF branches need contracted-numerator radial scaling | NOTES/blockers/B59.md
 B60 | decided-work-open | R.15c.1 false at k = 1 while [GE.15] gives target-gluon graphs d-value 0; decided (a): extend [GE.15]/[GE.E24] | NOTES/blockers/B60.md
 B61 | decided-work-open | R.15c.1 false at k = 0 (and k = 1): [GE.15] gives the pair-projected region term C_R Γ d-value 0; decided (a): evaluate pair projections in d | NOTES/blockers/B61.md
