@@ -392,6 +392,148 @@ theorem quarkLineD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : Har
     rw [zpow_neg, zpow_two]
     field_simp
 
+/-- **[G.38.E48]** The degree-`k` copy of a gluon end [GE.E23] on the PDF ray: a label stays,
+a flat line is mapped by `rayTerm rayW k ρ id`. -/
+noncomputable def GEnd.ray (k : ℤ) (ρ : ℂ) : GEnd → GEnd
+  | .label => .label
+  | .lin ts => .lin (ts.map (Chain.rayTerm rayW k ρ id))
+
+/-- **[G.38.E48]** A gluon numerator term `b` at radius `ρ` is the degree-`J` copy of the
+unit-radius term `a`: coefficient degree `j`, end degrees `k₁, k₂`, `j + k₁ + k₂ = J`. -/
+def GTermRay (ρ : ℂ) (J : ℤ) (a b : ℂ × GEnd × GEnd) : Prop :=
+  ∃ j k₁ k₂ : ℤ, j + k₁ + k₂ = J ∧ b = (ρ ^ j * a.1, a.2.1.ray k₁ ρ, a.2.2.ray k₂ ρ)
+
+/-- **[G.38.E48]** Degree of a gluon line's numerator over denominator [GE.E23a] on the PDF
+ray: `0` when cut (`−g`, `k n/(n·k)`), `−2` otherwise (one propagator `1/k²`). -/
+def gluonDeg (h : Fin Γ.g.nH) : ℤ := if Canon.isCut Γ h then 0 else -2
+
+/-- **[G.38.E48]** Helper: the propagator coefficient `∓i/(k² ± iη)` [GE.E23a] at radius `ρ` is
+`ρ^(-2)` times the unit-radius one at `η/ρ²`. -/
+theorem gluonCoeff_ray {ρ : ℝ} (hρ : ρ ≠ 0) (left : Bool) (s : ℂ) (η : ℝ) :
+    Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left ((ρ : ℂ) ^ 2 * s) η =
+      (ρ : ℂ) ^ (-2 : ℤ) *
+        (Chain.sideConj left (-Complex.I) / Model.SM.feynmanDenom left s ((ρ ^ 2)⁻¹ * η)) := by
+  rw [feynmanDenom_ray hρ, zpow_neg, zpow_two]
+  ring
+
+set_option hygiene false in
+/-- **[G.38.E48]** Closing tactic for one gluon term of [G.38.E48]. -/
+local macro "gt_close" : tactic => `(tactic| (
+  simp only [GEnd.ray, Chain.fsmul_rayTerm, ← hln, ← hlnb, Prod.mk.injEq, GEnd.lin.injEq,
+    and_true, true_and]
+  try (simp only [zpow_neg, zpow_ofNat, zpow_zero]; ring)
+  done))
+
+/-- **[G.38.E48]** The gluon terms [GE.E23a] at radius `ρ` and regulator `η` are degree
+[`gluonDeg`] copies of the unit-radius terms at `η/ρ²`. Hypotheses as in [G.38.E47], plus
+`n·k = k⁺` fixed along the ray. -/
+theorem gluonTermsD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
+    (h₁ : H₁.dir = 0) (hρ' : Hρ.dir = 0) (η : ℝ) (h : Fin Γ.g.nH)
+    (hmom : cvec (t.propMom h Hρ.loops) =
+      (ρ : ℂ) • Chain.boostV (ρ : ℂ) (cvec (t.propMom h H₁.loops)))
+    (hn : cvec (t.propMom h H₁.loops) ≠ cvec wilsonDir)
+    (hplus : (t.propMom h Hρ.loops).plus = (t.propMom h H₁.loops).plus)
+    (hsq : sqD t Hρ h = (ρ : ℂ) ^ 2 * sqD t H₁ h) :
+    List.Forall₂ (GTermRay (ρ : ℂ) (gluonDeg h))
+      (gluonTermsD t H₁ ((ρ ^ 2)⁻¹ * η) h) (gluonTermsD t Hρ η h) := by
+  have hρc : (ρ : ℂ) ≠ 0 := by exact_mod_cast hρ
+  have hkl := momLine_ray t H₁ Hρ h₁ hρ' h _ _ hmom hn
+  have hnk : (LC.dot wilsonDir (t.propMom h Hρ.loops) : ℂ) =
+      LC.dot wilsonDir (t.propMom h H₁.loops) := by
+    rw [dot_wilsonDir, dot_wilsonDir, hplus]
+  have hnk' : (LC.dot wilsonDir (lcNeg (t.propMom h Hρ.loops)) : ℂ) =
+      LC.dot wilsonDir (lcNeg (t.propMom h H₁.loops)) := by
+    rw [dot_wilsonDir, dot_wilsonDir]
+    simp [lcNeg, hplus]
+  have hln := wilsonLine_ray hρ
+  have hlnb := plusLine_ray hρ 1
+  have hs := gluonCoeff_ray hρ (Γ.side (Γ.g.vtx h)) (sqD t H₁ h) η
+  unfold gluonTermsD gluonDeg
+  simp only [hsq, hkl, hnk, hnk']
+  split_ifs with hc <;> rcases t.gnum h with _ | _ | _ <;>
+    rcases t.gnum (Γ.g.pair h) with _ | _ | _ <;>
+    simp only [List.forall₂_cons, List.forall₂_nil_left_iff, and_true, hs]
+  all_goals try and_intros
+  all_goals
+    first
+    | refine ⟨0, 0, 0, by norm_num, ?_⟩; gt_close
+    | refine ⟨0, 1, -1, by norm_num, ?_⟩; gt_close
+    | refine ⟨0, -1, 1, by norm_num, ?_⟩; gt_close
+    | refine ⟨-2, 0, 0, by norm_num, ?_⟩; gt_close
+    | refine ⟨-2, 1, -1, by norm_num, ?_⟩; gt_close
+    | refine ⟨-2, -1, 1, by norm_num, ?_⟩; gt_close
+    | refine ⟨-4, 1, 1, by norm_num, ?_⟩; gt_close
+
+/-- **[G.38.E49]** The Wilson direction sees the boost as `ρ⁻¹`: `g(n, B_ρ v) = ρ⁻¹ g(n, v)`
+(`B_ρ n = ρ n`, [G.38.E41]). -/
+theorem g_wilsonDir_boost {ρ : ℂ} (hρ : ρ ≠ 0) (v : Fin 4 → ℂ) :
+    DiracModel4.g (cvec wilsonDir) (Chain.boostV ρ v) =
+      ρ⁻¹ * DiracModel4.g (cvec wilsonDir) v := by
+  have h2 : ((√2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : (√2 : ℝ) ≠ 0)
+  simp [DiracModel4.g, cvec, LC.toMink, Chain.boostV, DiracModel4.η, wilsonDir]
+  field_simp
+  ring
+
+/-- **[G.38.E49]** [GE.E32a] of a degree-`k` flat line has degree `k − 1`: the contraction with
+`n` (weight `−1`) lowers the degree by one. -/
+theorem ndotLine_ray {ρ : ℂ} (hρ : ρ ≠ 0) (k : ℤ) :
+    ∀ ts : List (Chain.FTerm (Fin 4 → ℂ)),
+      ndotLine (ts.map (Chain.rayTerm rayW k ρ id)) = ρ ^ (k - 1) * ndotLine ts
+  | [] => by simp [ndotLine]
+  | t :: ts => by
+    have ih := ndotLine_ray hρ k ts
+    simp only [ndotLine, List.map_cons, List.sum_cons] at ih ⊢
+    rw [ih, mul_add]
+    congr 1
+    obtain ⟨c, l⟩ := t
+    rcases l with _ | ⟨a, _ | ⟨b, l⟩⟩
+    · simp [Chain.rayTerm, Chain.ftMap, Chain.fscale]
+    · cases a with
+      | vec v =>
+        simp only [Chain.rayTerm, Chain.ftMap, Chain.fscale, List.map_cons, List.map_nil,
+          Chain.Atom.map, Chain.Atom.wt, List.sum_cons, List.sum_nil, add_zero, id, map_smul,
+          smul_eq_mul, g_wilsonDir_boost hρ]
+        rw [show k - 1 = (k - rayW v) + rayW v + (-1) by ring, zpow_add₀ hρ, zpow_add₀ hρ,
+          zpow_neg_one]
+        ring
+      | idx i => simp [Chain.rayTerm, Chain.ftMap, Chain.fscale, Chain.Atom.map]
+      | lT => simp [Chain.rayTerm, Chain.ftMap, Chain.fscale, Chain.Atom.map]
+    · simp [Chain.rayTerm, Chain.ftMap, Chain.fscale]
+
+/-- **[G.38.E49]** The operator vertex `s γ⁺/2` [GE.E32c] has degree `−1` (`γ⁺ = n̸`). -/
+theorem pdfJunction_ray {ρ : ℝ} (hρ : ρ ≠ 0) (s : ℂ) :
+    pdfJunction s = (pdfJunction s).map (Chain.rayTerm rayW (-1) (ρ : ℂ) id) := by
+  have hw : (⟨0, 1, 0⟩ : LC) = wilsonDir := rfl
+  simp [pdfJunction, hw, Chain.rayTerm, Chain.ftMap, Chain.fscale, Chain.Atom.map, Chain.Atom.wt,
+    rayW, ← cvec_wilsonDir_scale hρ]
+
+/-- **[G.38.E50]** `List.sections` preserves a pointwise relation. -/
+theorem forall₂_sections {α β : Type*} {R : α → β → Prop} :
+    ∀ {L : List (List α)} {L' : List (List β)}, List.Forall₂ (List.Forall₂ R) L L' →
+      List.Forall₂ (List.Forall₂ R) L.sections L'.sections
+  | [], [], .nil => by simp [List.sections]
+  | _, _, .cons h₁ h₂ => by
+    simp only [List.sections]
+    exact List.rel_flatMap (forall₂_sections h₂) fun _ _ hs =>
+      List.rel_map (fun _ _ hab => List.Forall₂.cons hab hs) h₁
+
+/-- **[G.38.E50]** Related gluon choices: same line, the term at `ρ` the [`gluonDeg`] copy of
+the unit-radius one. -/
+def GChRay (ρ : ℂ) (a b : Fin Γ.g.nH × (ℂ × GEnd × GEnd)) : Prop :=
+  a.1 = b.1 ∧ GTermRay ρ (gluonDeg a.1) a.2 b.2
+
+/-- **[G.38.E50]** The choices of gluon terms [GE.E32f] at radius `ρ` and at unit radius are
+related term by term once each line's terms are ([G.38.E48]). -/
+theorem choices_ray (ρ : ℂ) (T₁ Tρ : Fin Γ.g.nH → List (ℂ × GEnd × GEnd))
+    (hT : ∀ h, List.Forall₂ (GTermRay ρ (gluonDeg h)) (T₁ h) (Tρ h)) :
+    List.Forall₂ (List.Forall₂ (GChRay ρ))
+      ((gluonReps (Γ := Γ)).map fun h => (T₁ h).map fun x => (h, x)).sections
+      ((gluonReps (Γ := Γ)).map fun h => (Tρ h).map fun x => (h, x)).sections := by
+  apply forall₂_sections
+  rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+  intro h _
+  exact List.rel_map (fun a b hab => ⟨rfl, hab⟩) (hT h)
+
 end GE
 
 end DISFact
