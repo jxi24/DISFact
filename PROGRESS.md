@@ -1948,6 +1948,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38.E45 | `DISFact.Chain.foldr_fmul_rayTerm` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | rayTerm degrees add under fmul/fsmul/fone (B59) |
 | G.38.E46 | `DISFact.GE.momLine_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | rayW weights; momLine (deg 1), n (deg −1), plus-only (deg 1) on the ray (B59) |
 | G.38.E47 | `DISFact.GE.quarkLineD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | quark line at (ρ, η) = degree-quarkDeg copy at (1, η/ρ²) (B59) |
+| G.38.E48 | `DISFact.GE.gluonTermsD_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | gluon terms at (ρ, η) are degree-gluonDeg copies (Forall₂ GTermRay) at (1, η/ρ²) (B59) |
+| G.38.E49 | `DISFact.GE.ndotLine_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | g(n, B v) = ρ⁻¹ g(n, v); ndotLine degree k − 1; pdfJunction degree −1 (B59) |
+| G.38.E50 | `DISFact.GE.choices_ray` | `DISFact/Graphs/BoostScaling.lean` | theorem | proved | sections of related gluon-term lists are related (B59) |
 | G.38.E9 | `DISFact.PartonicEval.linearGluonPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E10 | `DISFact.PartonicEval.linearGluonPDF` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.R0 | `DISFact.PartonicR.realNum` | `DISFact/Graphs/PartonicReal.lean` | def | def |  |
