@@ -62,6 +62,7 @@ B55 | resolved | B41 item (1): the expansion with the full regular multiplier un
 B56 | decided-work-open | Closed DIS and quark PDF branches for two gluon target legs and physical cut slashes implemented and built; [GE.15.cl2] pending | NOTES/blockers/B56.md
 B57 | decided-work-open | Option (a): four-dimensional target slots; partonic fusion agreement at d = 4 pending in B62 | NOTES/blockers/B57.md
 B59 | open | B41 item (2): the active one-loop PDF branches need contracted-numerator radial scaling | NOTES/blockers/B59.md
+B59 | resolved | B41 item (2): contracted-numerator radial scaling for the active one-loop PDF branches | NOTES/blockers/B59.md
 B60 | decided-work-open | R.15c.1 false at k = 1 while [GE.15] gives target-gluon graphs d-value 0; decided (a): extend [GE.15]/[GE.E24] | NOTES/blockers/B60.md
 B61 | decided-work-open | R.15c.1 false at k = 0 (and k = 1): [GE.15] gives the pair-projected region term C_R Γ d-value 0; decided (a): evaluate pair projections in d | NOTES/blockers/B61.md
 B62 | open | [GE.15.cl2] reduces to the density contraction on matched physical cycle words | NOTES/blockers/B62.md

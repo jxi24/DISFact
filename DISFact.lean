@@ -42,6 +42,8 @@ import DISFact.Graphs.PartonicEval
 import DISFact.Graphs.ClosedChainD
 import DISFact.Graphs.PartonicExpansion
 import DISFact.Graphs.PartonicValues
+import DISFact.Graphs.BoostEquivariance
+import DISFact.Graphs.BoostScaling
 import DISFact.Graphs.PartonicPDFScaleless
 import DISFact.Graphs.PartonicAgreement
 import DISFact.Graphs.Splitting
