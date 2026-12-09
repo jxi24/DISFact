@@ -1,4 +1,4 @@
-- **Q-B61-ends — Which ends of the attachment lines does a quark pair projection name? OPEN.**
+- **Q-B61-ends — Which ends of the attachment lines does a quark pair projection name? DECIDED (a), work open (project lead, 2026-12-09).**
   Agent (agent-r15c1-proof), 2026-12-09, found while implementing B61 option (a).
   - [RG.11.d8] `approxTerm` builds `addPair (.quark (pair hl) (pair hr))` with `hl`, `hr` the
     quark attachments [RG.11.d9] (`vtx h ∈ A`, the `A` ends), so it stores the **`H` ends**; its
@@ -22,3 +22,10 @@
   [GE.E24u] `pairChain` accepts either end of each target line, so (a) needs no change to the new
   `d`-dim code; (b) needs the same change in [GE.E24v] (lemma [GE.15.pp1] ties the two).
   Affects: [RG.11.d8], [GE.E10c], [GE.E24v], [R.15c.1] (value of `∫ C_R Γ`).
+
+  **Decision (project lead, 2026-12-09): option (a).** [RG.11.d8] `approxTerm` passes the `A` ends:
+  `addPair (.quark hl hr)`, and likewise `addPair (.gluon gl gr)` for the gluon pair projection;
+  its docstring says "on their `A` ends". [GE.E10c] `pairFactor` and the `d`-dim [GE.E24u]/[GE.E24v]
+  stay as they are (they already read `A` ends). Approved definition change of [RG.11.d8]; check
+  the users of `approxTerm` and of the `K`-gluon exclusion set `{pair gl, pair gr}`.
+

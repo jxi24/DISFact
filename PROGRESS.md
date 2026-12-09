@@ -71,11 +71,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.1 | `DISFact.tendsto_sum_remainderValueDExt_of_dimReg` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) Dim-reg continuity of the remainder of one forward graph |
 | R.15a.2 | `DISFact.tendsto_sum_remainderValueDExt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) summed over graphs |
 | R.15a.3.p2d | `DISFact.two_le_of_mem_disGraphs_hasCt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | A counterterm graph has `gPower ≥ 2` |
-| R.15a.3.p2e | `DISFact.remainderUVValueD_ct_eq_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The approximated terms of a counterterm graph have value `0` |
+| R.15a.3.p2k | `DISFact.regionValueD` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of the region terms of a DIS cut graph |
+| R.15a.3.p2l | `DISFact.remainderUVValueD_ct_eq` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV value of a counterterm graph's remainder |
 | R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Classification of the counterterm graphs at `gPower = 2` |
 | R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' values |
 | R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The partner identity |
-| R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The counterterm graphs' own values cancel |
+| R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The counterterm graphs' own values and region terms cancel |
+| R.15a.3.p2e | `DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The region terms of the counterterm graphs cancel in the sum |
 | R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Counterterm graphs cancel pairwise |
 | R.15a.3.p3 | `DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The UV subtractions of the graphs without counterterm vertices cancel in the limit |
 | R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in the sum over graphs |

@@ -762,8 +762,8 @@ GE.15.pp6 | DISFact.GE.preIntegrandPPD_of_pairChain_none | PairChainD.lean:84 | 
 GE.15.pp7 | DISFact.GE.preIntegrandD_of_pairProj | PairChainD.lean:90 | On a DIS term with a pair projection, [GE.E26] is the pair-projected pre-inte...
 GE.15.pp8 | DISFact.GE.preIntegrandD_of_pairProj_of_pairChain_none | PairChainD.lean:104 | A DIS term with a pair projection outside the scope of [GE.E24u] (a gluon pro...
 GE.15.ppx1 | DISFact.GE.handbag_quarkAttach | PairChainDExamples.lean:23 | The quark attachments [RG.11.d9] of `A = {target}` in the handbag
-GE.15.ppx2 | DISFact.GE.handbag_approxTerm | PairChainDExamples.lean:32 | The handbag region term
-GE.15.ppx3 | DISFact.GE.pairChain_handbag_approxTerm | PairChainDExamples.lean:42 | The handbag region term has a chain (B61 option (a))
+GE.15.ppx2 | DISFact.GE.handbag_approxTerm | PairChainDExamples.lean:34 | The handbag region term
+GE.15.ppx3 | DISFact.GE.pairChain_handbag_approxTerm | PairChainDExamples.lean:43 | The handbag region term has a chain (B61 option (a))
 G.37.R14.check | DISFact.PartonicEval.realEmission_agreement | PartonicAgreement.lean:14 | [TODO-def] The labelled two-particle quark DIS contributions give physical `F₂`
 G.37.G9.check | DISFact.PartonicEval.disOneLoop_gluon_twoCuts_parts | PartonicAgreement.lean:62 | A two-particle gluon-target graph contributes only to the regular part
 G.37.G9.check | DISFact.PartonicEval.gluonFusion_agreement | PartonicAgreement.lean:79 | [TODO-def] The labelled fusion graphs sum to the gluon coefficient, weighted...
