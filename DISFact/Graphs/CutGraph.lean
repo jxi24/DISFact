@@ -44,6 +44,10 @@ def IsCut (h : Fin Γ.g.nH) : Prop :=
   Γ.g.kind (Γ.g.vtx h) ≠ .target ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target ∧
     Γ.side (Γ.g.vtx h) ≠ Γ.side (Γ.g.vtx (Γ.g.pair h))
 
+/-- **[G.21a]** A half-edge of a Wilson-line propagator crossing the cut. -/
+def IsCutEikonal (h : Fin Γ.g.nH) : Prop :=
+  Γ.IsCut h ∧ Γ.g.field h = .eikonal
+
 /-- **[G.19] Cut species:** cut propagators carry quarks, antiquarks, gluons or ghosts
 (and, in PDF graphs, the Wilson line). -/
 def cutSpeciesOK (pdf : Bool) : FieldKind nf → Prop
@@ -80,14 +84,33 @@ structure IsDIS : Prop where
     Relation.ReflTransGen (fun a b => Γ.g.kind a ≠ .target ∧ Γ.g.kind b ≠ .target ∧
       ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b) v w
 
+/-- **[G.21b]** One outward Wilson-line step: follow an uncut eikonal propagator to an
+emission vertex, then leave by its other eikonal slot. -/
+def WilsonStep (h k : Fin Γ.g.nH) : Prop :=
+  Γ.g.field h = .eikonal ∧ ¬ Γ.IsCut h ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .eikonalG ∧
+    Γ.g.vtx k = Γ.g.vtx (Γ.g.pair h) ∧ k ≠ Γ.g.pair h ∧ Γ.g.field k = .eikonal
+
+/-- **[G.21c]** A Wilson-line half-edge is on an operator-to-cut path if its segment is
+traversed, in either orientation, by outward steps from an operator to the cut (Q7). -/
+def OnWilsonPath (a : Parton nf) (h : Fin Γ.g.nH) : Prop :=
+  ∃ root near stop : Fin Γ.g.nH,
+    Γ.g.kind (Γ.g.vtx root) = .pdfOp a ∧ Γ.g.field root = .eikonal ∧
+    Relation.ReflTransGen Γ.WilsonStep root near ∧ (near = h ∨ near = Γ.g.pair h) ∧
+    Relation.ReflTransGen Γ.WilsonStep near stop ∧ Γ.IsCutEikonal stop
+
 /-- **[G.21] PDF cut graph for parton `a`:** well-formed, one target blob, one `pdfOp a` vertex
 on each side, no photon vertices ([G.9a]: no current and no current counterterm), admissible cut
 species, and the target blob is assigned the left side (`target_side`, decision Q-D1b,
-2026-12-02). Orientation of the operators (decision B22 (a), project lead 2026-12-04,
+2026-12-02). Removing the cut Wilson line leaves the graph connected: every vertex reaches the
+target without a cut Wilson-line propagator [G.21a] (`wilson_reach`, decision B39 "both", project
+lead 2026-12-07; it replaces B36's `target_cut`, "the target has a leg on each side of the cut").
+A graph whose cut Wilson line is a bridge has value `0` once the Wilson line's plus constraint is
+imposed ([GE.E33ab.v]). Orientation of the operators (decision B22 (a), project lead 2026-12-04,
 `op_orient`): the parton half-edge of the left operator has species `a.dual`, that of the right one
 `a`. For a quark the target's legs are then `[(.quark f, true), (.antiquark f, false)]` (Q-G29), for
 an antiquark `[(.antiquark f, true), (.quark f, false)]` (Q-G8). (Old: no orientation condition;
-with [G.16]'s single signature both operators emitted the parton.) -/
+with [G.16]'s single signature both operators emitted the parton.) Every eikonal half-edge
+belongs to an operator-to-cut Wilson path (B46, project lead 2026-12-07). -/
 structure IsPDF (a : Parton nf) : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
@@ -99,6 +122,11 @@ structure IsPDF (a : Parton nf) : Prop where
     Γ.g.field h = (if Γ.side (Γ.g.vtx h) then a.toField.dual else a.toField)
   cut_ok : ∀ h, Γ.IsCut h → cutSpeciesOK true (Γ.g.field h)
   target_side : ∀ v, Γ.g.kind v = .target → Γ.side v = true
+  wilson_reach : ∀ v t, Γ.g.kind t = .target →
+    Relation.ReflTransGen (fun a b => ∃ h, Γ.g.vtx h = a ∧
+      Γ.g.vtx (Γ.g.pair h) = b ∧ ¬Γ.IsCutEikonal h) v t
+  /-- **[G.21]** Coverage by the two operator-to-cut Wilson lines. -/
+  wilson_paths : ∀ h, Γ.g.field h = .eikonal → Γ.OnWilsonPath a h
 
 /-- **[G.22]** The target vertex of a graph with exactly one target blob. -/
 noncomputable def targetVertex (h : (Γ.verticesOfKind .target).card = 1) : Fin Γ.g.nV :=

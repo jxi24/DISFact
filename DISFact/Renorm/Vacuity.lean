@@ -119,9 +119,12 @@ noncomputable def oneLoop (c : VertexKind th.nf → ℂ) (P : Parton th.nf → P
         fun z => (P a b).reg z * (msbarFactor ε / ε)⟩
     else 0
 
-/-- **[H2.v14] H2 is not vacuous:** every one-loop MS-bar scheme `oneLoop c P` is valid, for all
-pole coefficients `c` and `P` (in particular for nonzero ones, [H2.v11]). -/
-theorem oneLoop_valid (c : VertexKind th.nf → ℂ) (P : Parton th.nf → Parton th.nf → CoeffFn) :
+/-- **[H2.v14] H2 is not vacuous:** every one-loop MS-bar scheme `oneLoop c P` with `c` obeying
+the Ward relation `c (ctCurrent f 1) = c (ctQuark f 1)` ([H2.w]; decision of the project lead,
+2026-12-08, B53) is valid, for all such pole coefficients `c` and all `P` (in particular for nonzero
+ones, [H2.v11]). -/
+theorem oneLoop_valid (c : VertexKind th.nf → ℂ) (P : Parton th.nf → Parton th.nf → CoeffFn)
+    (hc : ∀ f, c (.ctCurrent f 1) = c (.ctQuark f 1)) :
     (oneLoop (D := D) c P).Valid where
   ct_none k hk := by
     funext ε
@@ -143,11 +146,13 @@ theorem oneLoop_valid (c : VertexKind th.nf → ℂ) (P : Parton th.nf → Parto
     · simp only [oneLoop, hj0, h1, ite_false]
       exact ⟨isPurePoleNear_zero_div j, fun _ => isPurePoleNear_zero_div j,
         fun _ => isPurePoleNear_zero_div j⟩
+  ct_ward f := Eventually.of_forall fun ε => by
+    simp [oneLoop, VertexKind.ctOrder, hc f]
 
 /-- **[H2.v15]** There is a valid MS-bar scheme with a nonzero one-loop counterterm. -/
 theorem exists_valid_ct_ne_zero (k : VertexKind th.nf) (hk : k.ctOrder = some 1) :
     ∃ ren : MSbarScheme th D, ren.Valid ∧ ren.ct k ≠ 0 := by
-  refine ⟨oneLoop (fun _ => 1) (fun _ _ => 0), oneLoop_valid _ _, fun h => ?_⟩
+  refine ⟨oneLoop (fun _ => 1) (fun _ _ => 0), oneLoop_valid _ _ (fun _ => rfl), fun h => ?_⟩
   have h1 := congrFun h (-1)
   simp only [oneLoop, hk, ite_true, one_mul, Pi.zero_apply] at h1
   exact msbarFactor_mul_inv_neg_one_ne_zero (by rw [← div_eq_mul_inv]; exact h1)
