@@ -1,4 +1,4 @@
-import DISFact.Graphs.GraphExpr
+import DISFact.Graphs.PairChainD
 
 /-!
 # Several open quark chains in the `d`-dimensional evaluator (B60 option (a), Q-B60-4q (b))
@@ -9,8 +9,11 @@ The project lead decided on 2026-12-08 (B60 option (a)) to extend [GE.15] so tha
 The definitions [GE.E24n]–[GE.E24t], [GE.E26b] live in `GraphExpr.lean` (they precede [GE.E26]).
 This file has their lemmas:
 * [GE.15.mc1]: where [GE.E24] has a chain, [GE.E26] is unchanged; elsewhere it is [GE.E26b];
-* [GE.15.mc2]–[GE.15.mc5]: ghost vertices and pair projections are outside the scope of [GE.E24n]
-  (so the proved zero lemmas of [GE.CZ4] and [R.15a.3.p2b] keep their statements);
+* [GE.15.mc2]–[GE.15.mc4]: ghost vertices and pair projections are outside the scope of [GE.E24n]
+  (so the proved zero lemma [GE.CZ4] keeps its statement). Since B61 (a) (project lead,
+  2026-12-09) the fallback of [GE.E26b] is the pair-projected pre-integrand [GE.E26c]
+  (`PairChainD.lean`); the former [GE.15.mc5] (value `0` on pair-projected terms) no longer holds
+  and was removed;
 * [GE.15.mc6]: with one chain carrying both photon vertices and all inner gluon lines, the
   several-chain amplitude [GE.E24t] is the single-chain entry of [GE.E26].
 The checks on cat's ears and a `k = 1` two-chain graph are in `MultiChainDExamples.lean`.
@@ -56,13 +59,8 @@ theorem openChains_of_pairProj_ne_nil (t : Term Γ) (h : t.pairProj ≠ []) :
 theorem preIntegrandMCD_eq_zero_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
     (hv : Γ.g.kind v = .ghost) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandMCD t H η d = 0 := by
-  simp [preIntegrandMCD, openChains_eq_none_of_ghost t v hv]
-
-/-- **[GE.15.mc5]** The several-chain pre-integrand [GE.E26b] vanishes on a term with a pair
-projection. -/
-theorem preIntegrandMCD_of_pairProj_ne_nil (t : Term Γ) (h : t.pairProj ≠ [])
-    (H : HardSplit Γ) (η : ℝ) (d : ℂ) : preIntegrandMCD t H η d = 0 := by
-  simp [preIntegrandMCD, openChains_of_pairProj_ne_nil t h]
+  simp [preIntegrandMCD, openChains_eq_none_of_ghost t v hv,
+    preIntegrandPPD_of_pairChain_none t (pairChain_eq_none_of_ghost t v hv)]
 
 /-- **[GE.15.mc6]** Reduction to one chain: for a single chain `hs` that carries both photon
 vertices and all inner gluon lines, the several-chain amplitude [GE.E24t] is the entry of
