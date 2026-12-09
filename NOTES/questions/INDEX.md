@@ -62,3 +62,4 @@ Q-H2 | decided | gauge dependence of [G.34a] | NOTES/questions/Q-H2.md
 Q-H3 | decided | sign/normalization of P0 in check Z1 = P0/eps (not the H3 entries) | NOTES/questions/Q-H3.md
 Q-H2d5 | decided | convention for H2.d5 couplingPow: keep ρ^{−2ε}, S_ε as Q8, one-loop values now | NOTES/questions/Q-H2d5.md
 Q-B60-4q | decided-work-open | d-dim photon contraction across two open quark chains: (b) 4-d photon index across chains (lead 2026-12-09) | NOTES/questions/Q-B60-4q.md
+Q-B61-ends | open | pair projection on A ends ([GE.E10c]) vs H ends ([RG.11.d8] approxTerm): γ⁻/2 lands on T.amp | NOTES/questions/Q-B61-ends.md

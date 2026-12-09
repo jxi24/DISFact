@@ -90,6 +90,8 @@ import DISFact.Graphs.OpenTasks
 import DISFact.Graphs.TargetGluonD
 import DISFact.Graphs.MultiChainD
 import DISFact.Graphs.MultiChainDExamples
+import DISFact.Graphs.PairChainD
+import DISFact.Graphs.PairChainDExamples
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs

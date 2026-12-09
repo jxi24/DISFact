@@ -2718,7 +2718,8 @@ legs: for the antiquark this is `Σ_{ab} M_{ab} Φ̄_{ab}` with `a` the left (an
 transposed contraction of Agent H's check (#24); no extra sign (no closed loop, `Σ v v̄ = p̸`). `none` outside the scope of stage A:
 no such leg, a target with other than two legs, the walk not returning to the target, a
 non-target vertex off the chain or of a kind other than `qqg`/`current` or their counterterms
-`ctQuark`/`ctCurrent` ([GE.E24i]), pair projections, or a PDF term.
+`ctQuark`/`ctCurrent` ([GE.E24i]), pair projections (those go through [GE.E24u]), or a PDF
+term.
 
 Target legs, old → new (B60 option (a), project lead 2026-12-08): "a target with other than two
 legs" → "a target with other than two quark/antiquark legs, or with a leg that is neither a quark,
@@ -3219,9 +3220,99 @@ noncomputable def multiChainAmpD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d 
     else ∑ ρ : Fin 4, DiracModel4.η ρ * prodE .metric (some ρ)
   (-ab.1) * metric + ab.2 * prodE .momenta none
 
+/-! ### Pair-projected DIS terms (B61 option (a), project lead 2026-12-09) -/
+
+/-- **[GE.E24u] The chain of a pair-projected DIS term** (B61 option (a), project lead
+2026-12-09): for a term whose only pair projection is a quark projection `.quark hL hR` [GE.11d],
+the open chain [GE.E24] `h₀, …, h_k` of the same term without the projection, provided the two
+projected lines are the two target lines `h₀` and `h_k`: each of `hL`, `hR` is an end of one of
+them, in either order (the region terms [RG.11.d8] put the projection on the `H` ends; quark and
+antiquark targets). `none` otherwise: no or several pair projections, a gluon pair projection,
+the unprojected term outside [GE.E24], or a projection on other lines (a collinear subgraph larger
+than the target). [GE.E24] itself is unchanged (`none` on pair-projected terms). -/
+def pairChain (t : Term Γ) : Option (List (Fin Γ.g.nH)) :=
+  match t.pairProj with
+  | [.quark hL hR] =>
+    match openChain { t with pairProj := [] } with
+    | some hs =>
+      match hs.head?, hs.getLast? with
+      | some h0, some hk =>
+        let on0 : Fin Γ.g.nH → Bool := fun h => h == h0 || h == Γ.g.pair h0
+        let onk : Fin Γ.g.nH → Bool := fun h => h == hk || h == Γ.g.pair hk
+        if (on0 hL && onk hR) || (onk hL && on0 hR) then some hs else none
+      | _, _ => none
+    | none => none
+  | _ => none
+
+/-- **[GE.E24v] Spin part of the quark pair-projection factor** [GE.E10c] at the spin labels
+`sp`, copied from [GE.E10c]: `(γ⁻/2)[sp (pair hL), sp (pair hR)] · (L_R · γ⁺/2 · L_L)[sp hR, sp hL]`
+with `γ⁻ = γ(1, 0, 0_T)`, `γ⁺ = γ(0, 1, 0_T)` and the line matrices [GE.E10a] `L_L`, `L_R` at the
+physical loop momenta `ℓ`. In the scope of [GE.E24u] both lines are target lines, whose line
+matrices are the Dirac insertions only (no momentum, no `d`-dependence). The colour `δ`s of
+[GE.E10c] are not included (in `d` dimensions they are in [GE.E25]). `0` for a gluon projection. -/
+noncomputable def pairSpinFactor (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ)
+    (sp : Fin Γ.g.nH → Fin 4) : PairProj Γ → ℂ
+  | .quark hL hR =>
+    let gm : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
+    let gp : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)
+    gm (sp (Γ.g.pair hL)) (sp (Γ.g.pair hR)) *
+      (quarkLineMat t ℓ η (Γ.g.pair hR) * gp * quarkLineMat t ℓ η hL) (sp hR) (sp hL)
+  | .gluon _ _ => 0
+
+/-- **[GE.E24w] Flat line of the hard part of a chain** for a choice of gluon terms `ch`: the
+flat line [GE.E24d] without its two end lines (the target lines of [GE.E24u]),
+`V(vtx h_k) L(h_{k−1}) ⋯ L(h₁) V(vtx h₁)`, rows at the outgoing quark `h_k`, columns at the
+incoming quark `pair h₀`, times the choice's coefficients. -/
+noncomputable def pairHardLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) :
+    List (Chain.FTerm (Fin 4 → ℂ)) :=
+  fsmul (ch.map fun e => e.2.1).prod
+    ((((chainElemsD t H η pm hs ch).drop 1).dropLast).foldr fmul fone)
+
+/-- **[GE.E24x] Dirac matrix of the hard part of a chain** in `d` dimensions: as [GE.E24l], with
+the hard flat line [GE.E24w] in place of [GE.E24d]. -/
+noncomputable def pairHardMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4) : Matrix (Fin 4) (Fin 4) ℂ :=
+  flatMatD H d (((innerGluonReps (Γ := Γ)).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap fun ch =>
+        pairHardLineD t H η pm hs (ch ++ (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT)))
+
+/-- **[GE.E26c] The `d`-dimensional pre-integrand of a pair-projected DIS term** (B61 option (a),
+project lead 2026-12-09): the region terms `C_R Γ` [RG.11.d8] with a quark pair projection on the
+target lines [GE.E24u]. As [GE.E26] (labelling factor, `1/(4π)`, closed-loop sign, projector split
+[GE.E23b], sum over colour assignments and the target's Dirac indices of `colour × T.amp × …`),
+with the chain entry replaced by the contraction of the `d`-dimensional hard matrix
+`M = −a M^{g} + b M^{PP}` [GE.E24x] with the four-dimensional pair-projection factor [GE.E24v],
+exactly as [GE.13] contracts the hard vertex factors with [GE.E10c]: the hard Dirac labels `u`
+(at `h_k`) and `v` (at `pair h₀`) are summed, the target's labels are read from the assignment.
+`0` outside the scope of [GE.E24u]. -/
+noncomputable def preIntegrandPPD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
+  match pairChain t, t.pairProj,
+      (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
+  | some hs, [p], some vT =>
+    match hs.head?, hs.getLast? with
+    | some h0, some hk =>
+      let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
+      let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+      label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
+        ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+          let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1
+          let M : Matrix (Fin 4) (Fin 4) ℂ :=
+            (-ab.1) • pairHardMatD t H η d .metric hs μT + ab.2 • pairHardMatD t H η d .momenta hs μT
+          colorFactorD t σ * targetFactor t σ H.loops vT *
+            ∑ u : Fin 4, ∑ v : Fin 4, M u v *
+              pairSpinFactor t H.loops η
+                (Function.update (Function.update μT hk u) (Γ.g.pair h0) v) p
+    | _, _ => 0
+  | _, _, _ => 0
+
 /-- **[GE.E26b] The `d`-dimensional pre-integrand of a DIS term with several open chains**
 (B60 (a), Q-B60-4q (b)): as [GE.E26] with the amplitude [GE.E24t] of the chains [GE.E24n] in place
-of the single chain entry. `0` outside the scope of [GE.E24n]. -/
+of the single chain entry.
+
+Old → new (B61 option (a), project lead 2026-12-09): outside the scope of [GE.E24n] the value `0`
+→ the pair-projected pre-integrand [GE.E26c] (still `0` outside the scope of [GE.E24u]). Unchanged
+where [GE.E24n] has chains. -/
 noncomputable def preIntegrandMCD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   match openChains t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
   | some hss, some vT =>
@@ -3229,7 +3320,7 @@ noncomputable def preIntegrandMCD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
     label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
         colorFactorD t σ * targetFactor t σ H.loops vT * multiChainAmpD t H η d hss σ
-  | _, _ => 0
+  | _, _ => preIntegrandPPD t H η d
 
 /-- **[GE.E26] The `d`-dimensional pre-integrand** of a DIS term at the hard-loop split `H` and
 `i0 = η` (stage A of [GE.15]): labelling factor, `1/(4π)`, the projector split [GE.E23b] with the
@@ -3243,7 +3334,11 @@ matrix when the target has none).
 
 Old → new (B60 option (a), project lead 2026-12-08; Q-B60-4q (b), project lead 2026-12-09):
 outside the scope of [GE.E24] the value `0` → the several-chain pre-integrand [GE.E26b] (four-quark
-targets; still `0` outside the scope of [GE.E24n]). Unchanged where [GE.E24] is not `none`. -/
+targets; still `0` outside the scope of [GE.E24n]). Unchanged where [GE.E24] is not `none`.
+
+Old → new (B61 option (a), project lead 2026-12-09): through [GE.E26b], DIS terms with a quark
+pair projection on the target lines (the region terms `C_R Γ`) get the pre-integrand [GE.E26c]
+(old: `0`). -/
 noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   if t.kin.pdf.isSome then pdfPreIntegrandD t H η d else
   match openChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
@@ -4157,7 +4252,9 @@ term is not read ([GE.15f]). Other terms take [GE.15d].
 * gluon-operator PDF terms, and terms outside the chain scopes [GE.E24], [GE.E24n], [GE.E32] (since
   B60 (a), project lead 2026-12-08, [GE.E24] covers targets with gluon legs on the chain [GE.E24l];
   since Q-B60-4q (b), 2026-12-09, [GE.E24n] covers four-quark targets with several open chains,
-  [GE.E26b]; old: "four-quark targets are still outside");
+  [GE.E26b]; old: "four-quark targets are still outside"; since B61 (a), project lead 2026-12-09,
+  [GE.E24u] covers DIS terms with a quark pair projection on the target lines, [GE.E26c]; old:
+  "pair-projected terms are outside");
 * terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
 * terms whose cut lines cannot be solved (singular cut matrix, [GE.E14h]), and `hardPlus` terms
   outside the scope of [GE.E14m].

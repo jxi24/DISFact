@@ -101,11 +101,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35s.5a | `DISFact.tendsto_uvBarInput_compensated` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | The compensator lemma for one term |
 | P0.6g | `DISFact.DR.tendsto_radialDR_radialIntegral` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Dim-reg continuity for one integrand |
 | R.15a.3.h1 | `DISFact.remainderUVValueD_eq_of_isTop` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
-| R.15a.3.h2 | `DISFact.preIntegrandD_eq_zero_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
-| R.15a.3.h3 | `DISFact.uvBarInput_eq_zero_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
-| R.15a.3.h4 | `DISFact.differentiableAt_uvLogCoeff_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.h5 | `DISFact.approxTerm_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
-| R.15a.3.h6 | `DISFact.termUVValueD_eq_of_mem_approxTerm_of_pairProj` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.h7 | `DISFact.radialDimReg_uvSubtraction_apply` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.h8 | `DISFact.tendsto_uvSubtraction_sub_msbar` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.h9 | `DISFact.uvSubtraction_transverse_eq` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
@@ -115,7 +111,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.h13 | `DISFact.uvSubValueD_sub_pole_tendsto` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p1 | `DISFact.slash_smul_slash_mul_slash` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | The quark-field counterterm insertion on a line |
 | R.15a.3.p2a | `DISFact.openChain_of_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
-| R.15a.3.p2b | `DISFact.preIntegrandD_of_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p2c | `DISFact.termEvalDBare_of_preIntegrandD_eq_zero` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p2g | `DISFact.tendsto_integral_mul_div_add_I` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | The `iη` factor of a counterterm insertion drops out under the integral |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
@@ -1605,6 +1600,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E24r | `DISFact.GE.chainEntryD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Entry of a chain matrix at the target's Dirac indices |
 | GE.E24s | `DISFact.GE.photonCount` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of photon vertices |
 | GE.E24t | `DISFact.GE.multiChainAmpD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Amplitude of several chains |
+| GE.E24u | `DISFact.GE.pairChain` | `DISFact/Graphs/GraphExpr.lean` | def | def | The chain of a pair-projected DIS term |
+| GE.E24v | `DISFact.GE.pairSpinFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Spin part of the quark pair-projection factor |
+| GE.E24w | `DISFact.GE.pairHardLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Flat line of the hard part of a chain |
+| GE.E24x | `DISFact.GE.pairHardMatD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of the hard part of a chain |
+| GE.E26c | `DISFact.GE.preIntegrandPPD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a pair-projected DIS term |
 | GE.E26b | `DISFact.GE.preIntegrandMCD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a DIS term with several open chains |
 | GE.E26 | `DISFact.GE.preIntegrandD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand |
 | GE.15b | `DISFact.GE.drLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg integration of a one-loop reduced integrand |
@@ -1860,7 +1860,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.mc2 | `DISFact.GE.openChains_eq_none_of_ghost` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
 | GE.15.mc3 | `DISFact.GE.openChains_of_pairProj_ne_nil` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
 | GE.15.mc4 | `DISFact.GE.preIntegrandMCD_eq_zero_of_ghost` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
-| GE.15.mc5 | `DISFact.GE.preIntegrandMCD_of_pairProj_ne_nil` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
 | GE.15.mc6 | `DISFact.GE.multiChainAmpD_single` | `DISFact/Graphs/MultiChainD.lean` | theorem | proved |  |
 | GE.15.mc7 | `DISFact.GE.openChain_catEars` | `DISFact/Graphs/MultiChainDExamples.lean` | theorem | proved |  |
 | GE.15.mc8 | `DISFact.GE.openChains_catEars` | `DISFact/Graphs/MultiChainDExamples.lean` | theorem | proved |  |
@@ -1892,6 +1891,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.CZ5 | `DISFact.GE.evalD_disExpr_eq_zero_of_oneGluonBlob` | `DISFact/Graphs/OpenTasks.lean` | theorem | sorry | (TODO) A DIS graph with a one-gluon blob has expression value `0` |
 | GE.CZ6 | `DISFact.GE.evalD_disExpr_eq_zero_of_ghostTadpole` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved | A DIS graph with a ghost tadpole has expression value `0` |
 | GE.E33ab.v′ | `DISFact.GE.pdfGraphValue_bridge_eq_zero` | `DISFact/Graphs/OpenTasks.lean` | theorem | proved |  |
+| GE.15.pp1 | `DISFact.GE.pairFactor_quark_eq` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |
+| GE.15.pp2 | `DISFact.GE.pairChain_of_pairProj_nil` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |
+| GE.15.pp3 | `DISFact.GE.openChain_congr` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |
+| GE.15.pp4 | `DISFact.GE.openChain_eq_none_of_pairProj` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |
+| GE.15.pp5 | `DISFact.GE.pairChain_eq_none_of_ghost` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |
+| GE.15.pp6 | `DISFact.GE.preIntegrandPPD_of_pairChain_none` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |
+| GE.15.pp7 | `DISFact.GE.preIntegrandD_of_pairProj` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |
+| GE.15.pp8 | `DISFact.GE.preIntegrandD_of_pairProj_of_pairChain_none` | `DISFact/Graphs/PairChainD.lean` | theorem | proved |  |
+| GE.15.ppx1 | `DISFact.GE.handbag_quarkAttach` | `DISFact/Graphs/PairChainDExamples.lean` | theorem | proved |  |
+| GE.15.ppx2 | `DISFact.GE.handbag_approxTerm` | `DISFact/Graphs/PairChainDExamples.lean` | theorem | proved |  |
+| GE.15.ppx3 | `DISFact.GE.pairChain_handbag_approxTerm` | `DISFact/Graphs/PairChainDExamples.lean` | theorem | proved | The handbag region term has a chain |
 | G.37.R14.check | `DISFact.PartonicEval.realEmission_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.G9.check | `DISFact.PartonicEval.disOneLoop_gluon_twoCuts_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
