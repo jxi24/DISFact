@@ -62,3 +62,4 @@ B55 | resolved | B41 item (1): the expansion with the full regular multiplier un
 B59 | open | B41 item (2): the active one-loop PDF branches need contracted-numerator radial scaling | NOTES/blockers/B59.md
 B60 | decided-work-open | R.15c.1 false at k = 1 while [GE.15] gives target-gluon graphs d-value 0; decided (a): extend [GE.15]/[GE.E24] | NOTES/blockers/B60.md
 B61 | decided-work-open | R.15c.1 false at k = 0 (and k = 1): [GE.15] gives the pair-projected region term C_R Γ d-value 0; decided (a): evaluate pair projections in d | NOTES/blockers/B61.md
+B63 | open | R.15a.3.p2j needs off-target attachment projections; p2h omits reversed fermion flow; p2i needs evaluator transport | NOTES/blockers/B63.md

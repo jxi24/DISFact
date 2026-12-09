@@ -604,19 +604,82 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
           regionValueD ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr ε = 0) := by
   sorry
 
-/-- **[R.15a.3.p2f] (TODO) The counterterm graphs' own values and region terms cancel** (B53 route
-(i), B54; region terms added by B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09, old
-statement: the first conjunct only): for a
-valid MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` the dim-reg values
-[GE.17] of the DIS cut graphs with a counterterm vertex and `gPower = 2` sum to `0` near `ε = 0`.
-Route (B54 "Remaining work"): classification up to relabelling (handbag with `ctCurrent` at a
-photon vertex, `ctQuark` on a `k` line, `ctQuark` on the cut line with value `0` [GE.E27b], all
-others outside [GE.E24]); relabelling invariance of the value; the chain of the `ctQuark` graph is
-`−k²/(k² + iη)` times that of its `ctCurrent` partner at fixed `η`; `δ₁ = δ₂` ([H2.w]); dominated
-convergence in `η → 0` with `|k²/(k² + iη)| ≤ 1` and the [H3] decay bound. Remaining step: regroup
-the sum by [R.15a.3.p2h] (other graphs `0`), [R.15a.3.p2i] (each labelling class is `card × value`)
-and [R.15a.3.p2j] (partners cancel); the labelling sets are disjoint (different vertex kinds).
-The second conjunct, the region terms [R.15a.3.p2k], regroups the same way. -/
+/-- **[R.15a.3.p2f]** Relabelling preserves the DIS graph conditions used for the
+counterterm orbit sums. -/
+private theorem isDIS_relabel {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ.IsDIS)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
+    (Γ.relabel σV σH).IsDIS := by
+  have hcut (h : Fin Γ.g.nH) : (Γ.relabel σV σH).IsCut h ↔ Γ.IsCut (σH.symm h) := by
+    simp [CutGraph.IsCut, CutGraph.relabel]
+  obtain ⟨f, f', v₀, w₀, hvw, hv, hw, hl, hr, huniq⟩ := hΓ.currents
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h e
+    apply hΓ.wf.no_external (σH.symm h)
+    simpa [CutGraph.relabel] using congrArg σH.symm e
+  · intro h
+    simpa [CutGraph.relabel] using hΓ.wf.dual (σH.symm h)
+  · intro h
+    simpa [CutGraph.relabel] using hΓ.wf.no_target_selfloop (σH.symm h)
+  · intro v sig hs
+    have he : ((Γ.relabel σV σH).g.halfEdgesAt v).val.map (Γ.relabel σV σH).g.field =
+        (Γ.g.halfEdgesAt (σV.symm v)).val.map Γ.g.field := by
+      rw [CutGraph.halfEdgesAt_relabel]
+      simp [Finset.map_val, Multiset.map_map, CutGraph.relabel]
+    rw [he]
+    exact hΓ.wf.signature (σV.symm v) sig hs
+  · exact fun v => hΓ.wf.ct_pos (σV.symm v)
+  · intro (v : Fin Γ.g.nV) (w : Fin Γ.g.nV)
+    let step (a b : Fin Γ.g.nV) :=
+      ∃ h, (Γ.relabel σV σH).g.vtx h = a ∧
+        (Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair h) = b
+    have hp : Relation.ReflTransGen step (σV (σV.symm v)) (σV (σV.symm w)) :=
+      (hΓ.wf.connected (σV.symm v) (σV.symm w)).lift σV
+        (fun _ _ ⟨h, ha, hb⟩ => ⟨σH h, by rw [GE.relabel_vtx, ha],
+          by rw [GE.relabel_pair, GE.relabel_vtx, hb]⟩)
+    change Relation.ReflTransGen step v w
+    simpa only [Equiv.apply_symm_apply] using hp
+  · have he : (Finset.univ.filter fun v : Fin Γ.g.nV => Γ.g.kind (σV.symm v) = .target) =
+        (Γ.verticesOfKind .target).map σV.toEmbedding := by
+      ext v
+      simp [CutGraph.verticesOfKind]
+    change (Finset.univ.filter fun v : Fin Γ.g.nV => Γ.g.kind (σV.symm v) = .target).card = 1
+    rw [he, Finset.card_map]
+    exact hΓ.one_target
+  · refine ⟨f, f', σV v₀, σV w₀, fun e => hvw (σV.injective e), ?_, ?_, ?_, ?_, ?_⟩
+    · simpa using hv
+    · simpa using hw
+    · simpa using hl
+    · simpa using hr
+    · intro u a hu
+      rcases huniq (σV.symm u) a hu with he | he
+      · exact Or.inl ((Equiv.symm_apply_eq σV).mp he)
+      · exact Or.inr ((Equiv.symm_apply_eq σV).mp he)
+  · exact fun v => hΓ.no_eikonal (σV.symm v)
+  · exact fun v => hΓ.no_pdfOp (σV.symm v)
+  · exact fun h hh => hΓ.cut_ok (σH.symm h) ((hcut h).mp hh)
+  · exact fun v => hΓ.target_side (σV.symm v)
+  · intro (v : Fin Γ.g.nV) hv side
+    obtain ⟨h, hh, hs⟩ := hΓ.target_cut (σV.symm v) hv side
+    exact ⟨σH h, by rw [GE.relabel_vtx, hh, Equiv.apply_symm_apply], by simpa using hs⟩
+  · intro (v : Fin Γ.g.nV) hv
+    obtain ⟨w, f, hw, hp⟩ := hΓ.photon_reach (σV.symm v) hv
+    let step (a b : Fin Γ.g.nV) :=
+      (Γ.relabel σV σH).g.kind a ≠ .target ∧ (Γ.relabel σV σH).g.kind b ≠ .target ∧
+        ∃ h, (Γ.relabel σV σH).g.vtx h = a ∧
+          (Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair h) = b
+    have hp' : Relation.ReflTransGen step (σV (σV.symm v)) (σV w) :=
+      hp.lift σV (fun _ _ ⟨ha, hb, h, hh, hh'⟩ =>
+        ⟨by simpa using ha, by simpa using hb, σH h, by rw [GE.relabel_vtx, hh],
+          by rw [GE.relabel_pair, GE.relabel_vtx, hh']⟩)
+    have hp'' : Relation.ReflTransGen step v (σV w) := by
+      simpa only [Equiv.apply_symm_apply] using hp'
+    exact ⟨σV w, f, by simpa using hw, hp''⟩
+
+/-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel**
+(B53 route (i), B54, B61 decision (i)). The four handbag labelling classes per flavor are
+disjoint and lie in the counterterm graph sum. Restrict both sums to these classes by
+[R.15a.3.p2h], replace each summand by its representative's value by [R.15a.3.p2i], and
+cancel the resulting cardinality-weighted values by [R.15a.3.p2j]. -/
 theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
@@ -625,7 +688,107 @@ theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
           GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0) ∧
       ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
           regionValueD ren.ct T Γ i x Q μr ε = 0 := by
-  sorry
+  classical
+  let rep : Fin th.nf × Bool × Bool → CutGraph th.nf
+    | (f, true, false) => CtGraphs.ctCurrentLeft f
+    | (f, false, false) => CtGraphs.ctCurrentRight f
+    | (f, true, true) => CtGraphs.ctQuarkLeft f
+    | (f, false, true) => CtGraphs.ctQuarkRight f
+  let tag : Fin th.nf × Bool × Bool → VertexKind th.nf × Bool :=
+    fun (f, left, quark) => (if quark then .ctQuark f 1 else .ctCurrent f 1, left)
+  let orbit := fun a => CtGraphs.labellings (rep a)
+  let reps := (Finset.univ : Finset (Fin th.nf × Bool × Bool)).biUnion orbit
+  let all := (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true)
+  have htag : Function.Injective tag := by
+    rintro ⟨f, l, q⟩ ⟨f', l', q'⟩ h
+    cases q <;> cases q' <;> simp_all [tag]
+  have hkind (a) :
+      (∃ v, ((rep a).g.kind v).ctOrder.isSome = true) ∧
+      ∀ v, ((rep a).g.kind v).ctOrder.isSome = true →
+        ((rep a).g.kind v, (rep a).side v) = tag a := by
+    obtain ⟨f, l, q⟩ := a
+    cases l <;> cases q
+    all_goals
+      constructor
+      · first | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
+      · intro v hv
+        fin_cases v <;> first | exact rfl | contradiction
+  have hdis : Set.PairwiseDisjoint
+      (↑(Finset.univ : Finset (Fin th.nf × Bool × Bool))) orbit := by
+    intro a _ b _ hab
+    apply Finset.disjoint_left.mpr
+    intro Γ ha hb
+    have hvertex (c) (hc : Γ ∈ orbit c) :
+        (∃ w, (Γ.g.kind w).ctOrder.isSome = true) ∧
+        ∀ w, (Γ.g.kind w).ctOrder.isSome = true → (Γ.g.kind w, Γ.side w) = tag c := by
+      obtain ⟨⟨σV, σH⟩, -, rfl⟩ := Finset.mem_image.mp hc
+      obtain ⟨w, hw⟩ := (hkind c).1
+      refine ⟨⟨σV w, by simpa using hw⟩, fun u hu => ?_⟩
+      exact (hkind c).2 (σV.symm u) hu
+    obtain ⟨w, hw⟩ := (hvertex a ha).1
+    exact hab (htag (((hvertex a ha).2 w hw).symm.trans ((hvertex b hb).2 w hw)))
+  have hrep (a) : rep a ∈ disGraphs th.nf 2 := by
+    obtain ⟨f, l, q⟩ := a
+    cases l <;> cases q
+    · exact CtGraphs.ctCurrentRight_mem_disGraphs f
+    · exact CtGraphs.ctQuarkRight_mem_disGraphs f
+    · exact CtGraphs.ctCurrentLeft_mem_disGraphs f
+    · exact CtGraphs.ctQuarkLeft_mem_disGraphs f
+  have hsub : reps ⊆ all := by
+    intro Γ hΓ
+    obtain ⟨a, -, ha⟩ := Finset.mem_biUnion.mp hΓ
+    obtain ⟨⟨σV, σH⟩, -, rfl⟩ := Finset.mem_image.mp ha
+    have hr := hrep a
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hr
+    refine Finset.mem_filter.mpr ⟨?_, ?_⟩
+    · simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq,
+        CutGraph.gPower_relabel] using ⟨isDIS_relabel hr.1 σV σH, hr.2⟩
+    · rw [GE.hasCt_relabel]
+      obtain ⟨v, hv⟩ := (hkind a).1
+      exact List.any_eq_true.mpr ⟨v, List.mem_finRange _, hv⟩
+  have hpartners := Filter.eventually_all.mpr fun f : Fin th.nf =>
+    ctHandbag_partner_sum_eq_zero ren hren T hT f i x hμr
+  filter_upwards [hpartners] with Q hQ
+  filter_upwards [Filter.eventually_all.mpr hQ] with ε hε
+  let own := fun Γ => GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε
+  let region := fun Γ => regionValueD ren.ct T Γ i x Q μr ε
+  have hzero (Γ) (hΓ : Γ ∈ all) (hn : Γ ∉ reps) : own Γ = 0 ∧ region Γ = 0 := by
+    have hn' (a) : Γ ∉ orbit a := fun ha =>
+      hn (Finset.mem_biUnion.mpr ⟨a, Finset.mem_univ _, ha⟩)
+    exact evalD_disExpr_ct_of_not_mem_labellings ren T
+      (Finset.mem_filter.mp hΓ).1 (Finset.mem_filter.mp hΓ).2
+      (fun f => ⟨hn' (f, true, false), hn' (f, false, false),
+        hn' (f, true, true), hn' (f, false, true)⟩) i x Q μr ε
+  have hinv (a) (Γ) (hΓ : Γ ∈ orbit a) : own Γ = own (rep a) ∧ region Γ = region (rep a) := by
+    obtain ⟨⟨σV, σH⟩, -, rfl⟩ := Finset.mem_image.mp hΓ
+    obtain ⟨f, l, q⟩ := a
+    apply evalD_disExpr_ctHandbag_relabel ren T f _ σV σH i x Q μr ε
+    cases l <;> cases q <;> simp [rep]
+  have regroup (value : CutGraph th.nf → ℂ)
+      (hz : ∀ Γ ∈ all, Γ ∉ reps → value Γ = 0)
+      (hi : ∀ a, ∀ Γ ∈ orbit a, value Γ = value (rep a))
+      (hp : ∀ f l, (orbit (f, l, false)).card * value (rep (f, l, false)) +
+        (orbit (f, l, true)).card * value (rep (f, l, true)) = 0) :
+      ∑ Γ ∈ all, value Γ = 0 := by
+    rw [← Finset.sum_subset hsub hz, Finset.sum_biUnion hdis, Fintype.sum_prod_type]
+    refine Finset.sum_eq_zero fun f _ => ?_
+    rw [Fintype.sum_prod_type]
+    refine Finset.sum_eq_zero fun l _ => ?_
+    simp only [Finset.sum_congr rfl (hi _), Finset.sum_const, nsmul_eq_mul, Fintype.sum_bool]
+    rw [add_comm]
+    exact hp f l
+  refine ⟨regroup own (fun Γ h hn => (hzero Γ h hn).1)
+      (fun a Γ h => (hinv a Γ h).1) ?_,
+    regroup region (fun Γ h hn => (hzero Γ h hn).2)
+      (fun a Γ h => (hinv a Γ h).2) ?_⟩
+  · intro f l
+    cases l
+    · exact (hε f).2.1
+    · exact (hε f).1
+  · intro f l
+    cases l
+    · exact (hε f).2.2.2
+    · exact (hε f).2.2.1
 
 /-- **[R.15a.3.p2e] The region terms of the counterterm graphs cancel in the sum** (B54; restated
 by B61, decision (i), project lead 2026-12-09): for a valid MS-bar scheme and a target with [H3]
@@ -700,6 +863,25 @@ theorem tendsto_sum_nonCtGraphs_remainderUVValueD (ren : MSbarScheme th radialDi
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ GE.hasCt (Γ := Γ) = true),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+  classical
+  let graphs := (disGraphs th.nf k).filter (fun Γ => ¬ GE.hasCt (Γ := Γ) = true)
+  let pole (ε : ℂ) :=
+    FR.couplingFactor μr ε k * ((2 * Real.pi : ℂ) ^ (2 * ε) *
+      (Real.pi : ℂ) ^ (-ε) * ((μr : ℂ) ^ 2) ^ (-ε) *
+      (Real.pi : ℂ) * Complex.Gamma (1 + ε) / ε)
+  suffices ∀ᶠ Q in atTop, ∃ residue : CutGraph th.nf → ℂ,
+      (∑ Γ ∈ graphs, residue Γ) = 0 ∧
+      ∀ Γ ∈ graphs, Tendsto
+        (fun ε => remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε -
+          pole ε * residue Γ) (𝓝[≠] 0) (𝓝 0) by
+    filter_upwards [this] with Q hQ
+    obtain ⟨residue, hresidue, hterm⟩ := hQ
+    have hsum := tendsto_finsetSum graphs hterm
+    simp only [Finset.sum_const_zero] at hsum
+    convert hsum using 1
+    funext ε
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hresidue, mul_zero, sub_zero]
+  -- Identify the integrated residues using [R.15a.3.h13] and pair them by the Ward identity.
   sorry
 
 /-- **[R.15a.3] B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
