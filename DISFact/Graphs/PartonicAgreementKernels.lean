@@ -2,6 +2,7 @@ import DISFact.Graphs.PartonicValues
 import DISFact.Graphs.PartonicRealZ
 import DISFact.Graphs.PartonicLabellings
 import DISFact.Graphs.PartonicPhaseSpace
+import DISFact.Regions.TargetTop
 
 /-! # Graph-to-kernel obligations for the partonic agreement checks -/
 
@@ -12,6 +13,83 @@ open Set Complex MeasureTheory _root_.DISFact.GE
 /-- **[G.37.R14.check.k1]** The order-two DIS graphs with two cut lines. -/
 noncomputable abbrev twoBodyDISGraphs (nf : ℕ) :=
   (disGraphs nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2)
+
+/-- **[G.37.R14.check.k3]** A nonzero two-cut coefficient comes from a nonzero
+pinned two-body profile at some interior momentum fraction. -/
+private theorem exists_disTwoBody_of_nonzero (th : QCDTheory) (ct : CounterTerms th.nf)
+    (a : Parton th.nf) (Γ : CutGraph th.nf) (Q μ : ℝ) (ε : ℂ)
+    (hΓ : Γ ∈ twoBodyDISGraphs th.nf)
+    (hn : partonicDISValue th radialDimReg ct a Γ .F2 Q μ ε ≠ 0) :
+    ∃ (hQ : 0 < Q) (z : ℝ) (hz : 0 < z) (R : MomentumRouting Γ)
+        (hL hR h : Fin Γ.g.nH) (L : FullLoop Γ) (c : Fin Γ.g.loops → ℤ),
+      z < 1 ∧ Γ.IsDIS ∧ partonicTreeLegs Γ a ∧
+        disTwoBody (disTerm th ct R .F2 Q μ z hQ hz) a hL hR h L c z ε ≠ 0 := by
+  classical
+  obtain ⟨hm, hlen⟩ := Finset.mem_filter.mp hΓ
+  obtain ⟨h, k, hcut⟩ := List.length_eq_two.mp hlen
+  have hg : Γ.g.gPower = 2 := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hm
+    exact hm.2
+  by_contra hex
+  apply hn
+  simp only [partonicDISValue, hg, show (2 : ℕ) ≠ 0 by decide, ite_false, ite_true]
+  unfold disOneLoop
+  split
+  · rename_i hQ
+    split
+    · rename_i hadm
+      split
+      · rfl
+      · rename_i R _
+        dsimp only
+        split_ifs
+        · rfl
+        · simp only [hcut]
+          split
+          · rename_i j c _
+            let profile (a : Parton th.nf) (z : ℝ) : ℂ :=
+              if hz : 0 < z ∧ z < 1 then
+                let t := disTerm th ct R .F2 Q μ z hQ hz.1
+                match externalPoint R t.kin.q with
+                | some (hL, hR, L) => disTwoBody t a hL hR h L c z ε
+                | none => 0
+              else 0
+            have hp : profile a = 0 := by
+              funext z
+              change _ = 0
+              unfold profile
+              split_ifs with hz
+              · dsimp only
+                split
+                · rename_i hL hR L _
+                  by_contra hval
+                  exact hex ⟨hQ, z, hz.1, R, hL, hR, h, L, c, hz.2, hadm.1, hadm.2, hval⟩
+                · rfl
+              · rfl
+            have hdelta : DR.endpointRegAny (0 : ℝ → ℂ) 1 = 0 := by
+              unfold DR.endpointRegAny
+              split
+              · rw [DR.endpointReg_eq_integral _ (by norm_num) IntervalIntegrable.zero]
+                exact intervalIntegral.integral_zero
+              · rfl
+            cases a with
+            | quark f =>
+              change (⟨DR.endpointRegAny (profile (.quark f)) 1, profile (.quark f), 0⟩ :
+                CoeffFn) = 0
+              rw [hp, hdelta]
+              rfl
+            | antiquark f =>
+              change (⟨DR.endpointRegAny (profile (.antiquark f)) 1, profile (.antiquark f), 0⟩ :
+                CoeffFn) = 0
+              rw [hp, hdelta]
+              rfl
+            | gluon =>
+              change (⟨0, 0, profile .gluon⟩ : CoeffFn) = 0
+              rw [hp]
+              rfl
+          · rfl
+    · rfl
+  · rfl
 
 /-- **[G.37.R14.check.k2]** A labelled real-emission product. -/
 abbrev realEmissionLabelling {nf : ℕ} (f : Fin nf)
@@ -126,7 +204,28 @@ theorem realEmission_labellings (th : QCDTheory) (ct : CounterTerms th.nf) (f : 
       realEmissionLabelling f x.1 x.2) ∧
     (∀ Γ ∈ twoBodyDISGraphs th.nf, C Γ ≠ 0 → ∃ i σ, realEmissionLabelling f i σ = Γ) := by
   refine ⟨realEmissionLabelling_injective f, ?_⟩
-  sorry
+  intro Γ hΓ hn
+  obtain ⟨hQ, z, hz, R, hL, hR, h, L, c, hz₁, hadm, hlegs, hvalue⟩ :=
+    exists_disTwoBody_of_nonzero th ct (.quark f) Γ Q μ ε hΓ hn
+  cases hchain : openChain (disTerm th ct R .F2 Q μ z hQ hz) with
+  | none => exact (hvalue (disTwoBody_quark_of_openChain_none _ _ _ _ _ _ _ _ _ hchain)).elim
+  | some chain =>
+    clear hn hvalue
+    have hkind (v) (hv : Γ.g.kind v ≠ .target) :
+        (∃ f, Γ.g.kind v = .qqg f ∨ Γ.g.kind v = .current f) ∨
+          ∃ f j, Γ.g.kind v = .ctQuark f j ∨ Γ.g.kind v = .ctCurrent f j := by
+      unfold openChain at hchain
+      split at hchain
+      · contradiction
+      · split at hchain
+        · contradiction
+        · dsimp only at hchain
+          split_ifs at hchain with hvalid
+          · have hall := (Bool.and_eq_true_iff.mp hvalid).2
+            have hvertex := List.all_eq_true.mp hall v (List.mem_finRange v)
+            cases hk : Γ.g.kind v <;> simp_all
+    -- Recover both label permutations from the surviving open chain.
+    sorry
 
 set_option maxHeartbeats 2500000 in
 /-- **[G.37.G9.check.k3.inj]** The left quark cut anchors the fermion cycle.
@@ -245,7 +344,71 @@ theorem gluonFusion_labellings (th : QCDTheory) (ct : CounterTerms th.nf)
         gluonFusionLabelling x.1 x.2) ∧
     (∀ Γ ∈ twoBodyDISGraphs th.nf, C Γ ≠ 0 → ∃ i σ, gluonFusionLabelling i σ = Γ) := by
   refine ⟨gluonFusionLabelling_injective, ?_⟩
-  sorry
+  intro Γ hΓ hn
+  obtain ⟨hQ, z, hz, R, hL, hR, h, L, c, hz₁, hadm, hlegs, hvalue⟩ :=
+    exists_disTwoBody_of_nonzero th ct .gluon Γ Q μ ε hΓ hn
+  cases hcycle : fusionCycle Γ with
+  | none => exact (hvalue (disTwoBody_gluon_of_fusionCycle_none _ _ _ _ _ _ _ _ hcycle)).elim
+  | some cycle =>
+    clear hn hvalue
+    have hkind (v) (hv : Γ.g.kind v ≠ .target) :
+        (∃ f, Γ.g.kind v = .qqg f) ∨ ∃ f, Γ.g.kind v = .current f := by
+      unfold fusionCycle at hcycle
+      simp only [bind, Option.bind] at hcycle
+      split at hcycle
+      · contradiction
+      · dsimp only at hcycle
+        split at hcycle
+        · rename_i hvalid
+          obtain ⟨_, hall⟩ := Bool.and_eq_true_iff.mp hvalid
+          have hvertex := List.all_eq_true.mp hall v (List.mem_finRange v)
+          cases hk : Γ.g.kind v <;> simp_all
+        · contradiction
+    obtain ⟨vT, hvT⟩ := Finset.card_eq_one.mp hadm.one_target
+    have htarget : Γ.g.kind vT = .target := by
+      have hmem : vT ∈ Γ.verticesOfKind .target := by rw [hvT]; simp
+      simpa [CutGraph.verticesOfKind] using hmem
+    unfold partonicTreeLegs at hlegs
+    have hfield (e) (he : Γ.g.vtx e = vT) : Γ.g.field e = .gluon := by
+      let legs := (List.finRange Γ.g.nH).filter fun h => Γ.g.kind (Γ.g.vtx h) == .target
+      have hmem : e ∈ legs := by simp [legs, he, htarget]
+      have hm : (Γ.g.field e, Γ.side (Γ.g.vtx (Γ.g.pair e))) ∈
+          (↑(legs.map fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))) :
+            Multiset (FieldKind th.nf × Bool)) := List.mem_map.mpr ⟨e, hmem, rfl⟩
+      change (↑(legs.map fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))) :
+          Multiset (FieldKind th.nf × Bool)) = _ at hlegs
+      rw [hlegs] at hm
+      exact (Multiset.mem_cons.mp hm).elim (congrArg Prod.fst)
+        (fun hr => congrArg Prod.fst (Multiset.mem_singleton.mp hr))
+    obtain ⟨eL, heL, hsL⟩ := hadm.target_cut vT htarget true
+    obtain ⟨eR, heR, hsR⟩ := hadm.target_cut vT htarget false
+    have hattach (e) (he : Γ.g.vtx e = vT) :
+        ∃ f, Γ.g.kind (Γ.g.vtx (Γ.g.pair e)) = .qqg f := by
+      have ht := hadm.inner_of_gluon_leg (he ▸ htarget) (hfield e he)
+      rcases hkind _ ht.1.1 with hq | ⟨f, hf⟩
+      · exact hq
+      · simp [CutGraph.Inner, hf] at ht
+    obtain ⟨fL, hfL⟩ := hattach eL heL
+    obtain ⟨fR, hfR⟩ := hattach eR heR
+    let x := Γ.g.vtx (Γ.g.pair eL)
+    let y := Γ.g.vtx (Γ.g.pair eR)
+    have hxy : x ≠ y := fun eq => by
+      change Γ.side x = true at hsL
+      change Γ.side y = false at hsR
+      rw [eq, hsR] at hsL
+      contradiction
+    have hg : Γ.g.gPower ≤ 2 := by
+      have hm := (Finset.mem_filter.mp hΓ).1
+      simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hm
+      exact hm.2.le
+    have hx : Γ.Inner x := by change Γ.g.kind x = .qqg fL at hfL; simp [CutGraph.Inner, hfL]
+    have hy : Γ.Inner y := by change Γ.g.kind y = .qqg fR at hfR; simp [CutGraph.Inner, hfR]
+    have hqqg (u) (fu : Fin th.nf) (hu : Γ.g.kind u = .qqg fu) : u = x ∨ u = y := by
+      by_contra! h
+      have hi : Γ.Inner u := by simp [CutGraph.Inner, hu]
+      exact hadm.not_three_inner hg hi hx hy h.1 h.2 hxy
+    -- Recover the flavour and both label permutations from the surviving cycle.
+    sorry
 
 /-- **[G.37.R14.check.k4]** (TODO) Transport the real-emission routed chain. If the
 first cut changes, apply [G.37.R14.check.ps2] after matching the on-shell momenta. -/

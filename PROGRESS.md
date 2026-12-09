@@ -1912,9 +1912,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.V6.check | `DISFact.PartonicEval.disOneLoop_singleCut_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.V6.check | `DISFact.PartonicEval.vertex_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry | Counterexample in B58 |
-| G.37.R14.check.k3 | `DISFact.PartonicEval.realEmission_labellings` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Classify the nonzero support |
+| G.37.R14.check.k3 | `DISFact.PartonicEval.exists_disTwoBody_of_nonzero` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | proved | Extracts a nonzero two-cut profile on the open interval |
+| G.37.R14.check.k3 | `DISFact.PartonicEval.realEmission_labellings` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Classify the graphs with a surviving open chain |
 | G.37.R14.check.k3.inj | `DISFact.PartonicEval.realEmissionLabelling_injective` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | proved | The target quark anchors the labelling |
-| G.37.G9.check.k3 | `DISFact.PartonicEval.gluonFusion_labellings` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Classify the nonzero support |
+| G.37.G9.check.k3 | `DISFact.PartonicEval.gluonFusion_labellings` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Recover both permutations from the fusion cycle |
 | G.37.G9.check.k3.inj | `DISFact.PartonicEval.gluonFusionLabelling_injective` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | proved | The left quark cut anchors the labelling |
 | G.37.R14.check.k4 | `DISFact.PartonicEval.realEmission_relabel_value` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Transport the routings and open chains |
 | G.37.G9.check.k4 | `DISFact.PartonicEval.gluonFusion_relabel_value` | `DISFact/Graphs/PartonicAgreementKernels.lean` | theorem | sorry | TODO. Transport the routings and cyclic traces |
