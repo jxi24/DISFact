@@ -265,6 +265,215 @@ theorem flatMatD_fusionDensity_four (H : HardSplit Γ) (hzero : H.lsq = 0) (a : 
 
 end FlatContraction
 
+set_option maxHeartbeats 650000 in
+-- Elaborating the nested flat-line products exceeds the default limit.
+/-- **[GE.15.cl2.aux]** At zero regulated square, the physical trace of the closed DIS
+word depends on the split only through the common loop momenta. -/
+private theorem closedTraceD_physical_split (t : Term Γ) (H J : HardSplit Γ) (η : ℝ)
+    (hH : H.lsq = 0) (hJ : J.lsq = 0) (hloop : H.loops = J.loops)
+    (pm : PhotonMode) (cycle : List (Fin Γ.g.nH))
+    (choices : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) :
+    closedTraceD H 4 (closedDISWord t H η pm cycle choices) =
+      closedTraceD J 4 (closedDISWord t J η pm cycle choices) := by
+  classical
+  let physical : List (Chain.FTerm (Fin 4 → ℂ)) → List (Chain.FTerm (Fin 4 → ℂ)) :=
+    List.filter fun term => term.2.all (!Chain.Atom.isLT ·)
+  have hmul (ts us : List (Chain.FTerm (Fin 4 → ℂ))) :
+      physical (fmul ts us) = fmul (physical ts) (physical us) := by
+    induction ts with
+    | nil => rfl
+    | cons a ts ih =>
+      cases ha : a.2.all (!Chain.Atom.isLT ·) <;>
+        simp only [fmul, physical, List.filter_cons, List.flatMap_cons, List.filter_append,
+          List.filter_map, Function.comp_def, List.all_append, ha, Bool.true_and,
+          Bool.false_and, Bool.false_eq_true, ↓reduceIte, List.filter_false, List.map_nil,
+          List.nil_append] at ih ⊢ <;> rw [ih]
+  have hline (h : Fin Γ.g.nH) :
+      physical (quarkLineD t H η h) = physical (quarkLineD t J η h) := by
+    have hs : sqD t H h = sqD t J h := by simp [sqD, hH, hJ, hloop]
+    have hmom (j : Fin Γ.g.nH) :
+        physical (momLine t H j (t.propMom j H.loops)) =
+          physical (momLine t J j (t.propMom j J.loops)) := by
+      simp [physical, momLine, hloop, Chain.Atom.isLT]
+    have hscale (c : ℂ) (ts : List (Chain.FTerm (Fin 4 → ℂ))) :
+        physical (fsmul c ts) = fsmul c (physical ts) := by
+      simp [physical, fsmul, List.filter_map, Function.comp_def]
+    simp only [quarkLineD, hmul, hs]
+    split
+    · rfl
+    · split
+      · rw [hmom]
+      · rw [hscale, hscale, hmom]
+  have hprod (factors : List (List (Chain.FTerm (Fin 4 → ℂ)))) :
+      physical (factors.foldr fmul fone) = (factors.map physical).foldr fmul fone := by
+    induction factors with
+    | nil => rfl
+    | cons head tail ih =>
+      simp only [List.foldr_cons, List.map_cons, hmul, ih]
+  let reduced := (physical (closedDISWord t J η pm cycle choices)).filter fun t =>
+    decide (t.1 ≠ 0)
+  have hw : physical (closedDISWord t H η pm cycle choices) =
+      physical (closedDISWord t J η pm cycle choices) := by
+    simp only [closedDISWord, hprod, List.map_flatMap, List.map_cons, List.map_nil, hline]
+  have hlt : ∀ u ∈ reduced, Chain.ltCount u.2 = 0 := by
+    intro u hu
+    have hu' := (List.mem_filter.mp (List.mem_filter.mp hu).1).2
+    exact List.countP_eq_zero.mpr (fun x hx => by
+      simpa using List.all_eq_true.mp hu' x hx)
+  simp only [closedTraceD, hH, hJ, ite_true]
+  rw [List.filter_comm (q := fun u : Chain.FTerm (Fin 4 → ℂ) => decide (u.1 ≠ 0)),
+    List.filter_comm (q := fun u : Chain.FTerm (Fin 4 → ℂ) => decide (u.1 ≠ 0))]
+  change (flatMatD H 4 ((physical (closedDISWord t H η pm cycle choices)).filter _)).trace =
+    (flatMatD J 4 reduced).trace
+  rw [hw, flatMatD_physical H hH reduced hlt, flatMatD_physical J hJ reduced hlt]
+
+/-- **[GE.15.cl2.aux]** A nonzero product of flat terms is physical if both
+nonzero factors are physical. -/
+private theorem fmul_nonzero_physical (ts us : List (Chain.FTerm (Fin 4 → ℂ)))
+    (ht : ∀ u ∈ ts, u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true)
+    (hu : ∀ u ∈ us, u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true) :
+    ∀ u ∈ fmul ts us, u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true := by
+  intro u hmem hn
+  obtain ⟨a, ha, hb⟩ := List.mem_flatMap.mp hmem
+  obtain ⟨b, hbu, rfl⟩ := List.mem_map.mp hb
+  obtain ⟨hna, hnb⟩ := mul_ne_zero_iff.mp hn
+  simp only [List.all_append, ht a ha hna, hu b hbu hnb, Bool.and_self]
+
+/-- **[GE.15.cl2.aux]** With zero regulated direction the coefficient filter
+removes the regulated slash from the partonic word. -/
+private theorem closedTraceD_zero_dir (t : Term Γ) (J : HardSplit Γ)
+    (hJ : J.lsq = 0) (hdir : J.dir = 0) (η : ℝ) (pm : PhotonMode)
+    (cycle : List (Fin Γ.g.nH)) (choices : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd)))
+    (hvertex : ∀ v, ∀ u ∈ vertexLineD t pm choices v,
+      u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true) :
+    closedTraceD J 4 (closedDISWord t J η pm cycle choices) =
+      (flatMatD J 4 ((closedDISWord t J η pm cycle choices).filter
+        fun u => decide (u.1 ≠ 0))).trace := by
+  classical
+  have hunit : ∀ u ∈ (fone : List (Chain.FTerm (Fin 4 → ℂ))),
+      u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true := by
+    simp [fone]
+  have hmat (M : Matrix (Fin 4) (Fin 4) ℂ) :
+      ∀ u ∈ matLine M, u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true := by
+    unfold matLine
+    split
+    · exact hunit
+    · intro u hu _
+      obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hu
+      simp [Chain.Atom.isLT]
+  have hmom (h : Fin Γ.g.nH) (p : LC) (c : ℂ) :
+      ∀ u ∈ fsmul c (momLine t J h p), u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true := by
+    have hz : ltCoeff t J.dir h = 0 := by
+      simp [hdir, ltCoeff]
+    simp [fsmul, momLine, hz, Chain.Atom.isLT]
+  have hline (h : Fin Γ.g.nH) :
+      ∀ u ∈ quarkLineD t J η h, u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true := by
+    unfold quarkLineD
+    dsimp only
+    apply fmul_nonzero_physical _ _ (hmat _)
+    apply fmul_nonzero_physical _ _ _ (hmat _)
+    split
+    · exact hunit
+    · split
+      · simpa [fsmul] using hmom _ _ 1
+      · exact hmom _ _ _
+  have hword (edges : List (Fin Γ.g.nH)) :
+      ∀ u ∈ ((edges.flatMap fun h =>
+        [quarkLineD t J η h, vertexLineD t pm choices (Γ.g.vtx h)]).foldr fmul fone),
+        u.1 ≠ 0 → u.2.all (!Chain.Atom.isLT ·) = true := by
+    induction edges with
+    | nil => exact hunit
+    | cons h hs ih =>
+      simp only [List.flatMap_cons, List.cons_append, List.nil_append, List.foldr_cons]
+      exact fmul_nonzero_physical _ _ (hline h)
+        (fmul_nonzero_physical _ _ (hvertex _) ih)
+  simp only [closedTraceD, hJ, ite_true]
+  congr 2
+  apply List.filter_eq_self.mpr
+  intro u hu
+  obtain ⟨hm, hne⟩ := List.mem_filter.mp hu
+  exact hword cycle.reverse u hm (of_decide_eq_true hne)
+
+/-- **[GE.15.cl2.aux]** With singleton physical endpoint atoms, the two
+implementations of the photon substitution produce the same vertex line. -/
+private theorem vertexLineD_fusionPhoton (t : Term Γ) (l r : Fin Γ.g.nH)
+    (a b : Chain.Atom (Fin 4 → ℂ))
+    (ha : a.hasLabel Γ.g.nH = false) (hb : b.hasLabel Γ.g.nH = false)
+    (v : Fin Γ.g.nV) :
+    let choices := closedTargetChoices l r (.lin [(1, [a])]) (.lin [(1, [b])])
+    vertexLineD t .momenta choices v =
+      (vertexLineD t .metric choices v).map fun (c, atoms) =>
+        (c, atoms.map fun
+          | .idx j => if j = Γ.g.nH then .vec (cvec t.kin.T.P) else .idx j
+          | x => x) := by
+  let project : Chain.Atom (Fin 4 → ℂ) → Chain.Atom (Fin 4 → ℂ)
+    | .idx j => if j = Γ.g.nH then .vec (cvec t.kin.T.P) else .idx j
+    | x => x
+  have hfix (x : Chain.Atom (Fin 4 → ℂ)) (hx : x.hasLabel Γ.g.nH = false) :
+      project x = x := by
+    cases x with
+    | idx k =>
+      have hk : k ≠ Γ.g.nH := by simpa [Chain.Atom.hasLabel] using hx
+      simp [project, hk]
+    | vec _ | lT => rfl
+  dsimp only
+  change _ = List.map (fun u : Chain.FTerm (Fin 4 → ℂ) => (u.1, u.2.map project)) _
+  simp only [vertexLineD, closedTargetChoices, fsmul, List.map_map]
+  cases Γ.g.kind v
+  case current => simp [Function.comp_def, project]
+  all_goals
+    cases findField Γ v .gluon 0 with
+    | none => rfl
+    | some hg =>
+      simp only [List.find?_cons, List.find?_nil]
+      cases (Γ.g.pair l == hg || Γ.g.pair (Γ.g.pair l) == hg) <;>
+        cases (Γ.g.pair r == hg || Γ.g.pair (Γ.g.pair r) == hg) <;>
+        simp only [ite_self, List.map_cons, List.map_nil, Function.comp_def, hfix a ha, hfix b hb]
+
+/-- **[GE.15.cl2.aux]** The partonic projector with singleton physical
+endpoints uses the same closed word and trace as the hadronic fallback. -/
+private theorem fusionProjected_eq_closedTraceD (t : Term Γ) (J : HardSplit Γ)
+    (hJ : J.lsq = 0) (hdir : J.dir = 0) (η : ℝ) (pm : PhotonMode)
+    (cycle : List (Fin Γ.g.nH)) (l r : Fin Γ.g.nH) (a b : Chain.Atom (Fin 4 → ℂ))
+    (ha : a.isLT = false) (hb : b.isLT = false)
+    (ha' : a.hasLabel Γ.g.nH = false) (hb' : b.hasLabel Γ.g.nH = false) :
+    let choices := closedTargetChoices l r (.lin [(1, [a])]) (.lin [(1, [b])])
+    let word := (cycle.reverse.flatMap fun h =>
+      let vertex := vertexLineD t .metric
+        [(Γ.g.pair l, (1, .lin [(1, [a])], .lin [(1, [a])])),
+         (Γ.g.pair r, (1, .lin [(1, [b])], .lin [(1, [b])]))] (Γ.g.vtx h)
+      let vertex := match pm with
+        | .metric => vertex
+        | .momenta => vertex.map fun (c, atoms) =>
+          (c, atoms.map fun
+            | .idx j => if j = Γ.g.nH then .vec (cvec t.kin.T.P) else .idx j
+            | x => x)
+      [quarkLineD t J η h, vertex]).foldr fmul fone
+    (flatMatD J 4 (word.filter fun u => decide (u.1 ≠ 0))).trace =
+      closedTraceD J 4 (closedDISWord t J η pm cycle choices) := by
+  let choices := closedTargetChoices l r (.lin [(1, [a])]) (.lin [(1, [b])])
+  have hvertex (v : Fin Γ.g.nV) :
+      ∀ u ∈ vertexLineD t pm choices v, u.1 ≠ 0 →
+        u.2.all (!Chain.Atom.isLT ·) = true := by
+    simp only [vertexLineD, choices, closedTargetChoices, fsmul]
+    cases Γ.g.kind v
+    case current => cases pm <;> simp [Chain.Atom.isLT]
+    all_goals
+      cases findField Γ v .gluon 0 with
+      | none => simp
+      | some hg =>
+        simp only [List.find?_cons, List.find?_nil]
+        cases (Γ.g.pair l == hg || Γ.g.pair (Γ.g.pair l) == hg) <;>
+          cases (Γ.g.pair r == hg || Γ.g.pair (Γ.g.pair r) == hg) <;>
+          simp [ha, hb]
+  have htrace := closedTraceD_zero_dir t J hJ hdir η pm cycle choices hvertex
+  dsimp only
+  rw [htrace]
+  cases pm
+  · rfl
+  · simp only [closedDISWord, choices, vertexLineD_fusionPhoton t l r a b ha' hb']
+    rfl
+
 /-- **[GE.15.cl2]** With the physical gluon density inserted into the target
 amplitude and matched light-front momenta, the closed DIS fallback gives [G.37.E20] at
 `d = 4`. The partonic radius is placed along the first physical transverse axis. At
@@ -302,6 +511,42 @@ theorem preIntegrandD_fusion_four (t : Term Γ) (H K : HardSplit Γ) (vT : Fin �
             List.map_nil, List.sum_cons, List.sum_nil, add_zero]
           simp only [Fin.sum_univ_four]
           norm_num
+          generalize hrad : (⟨0, fun j =>
+            ⟨(K.loops j).plus, (K.loops j).minus,
+              (K.dir j : ℝ) • EuclideanSpace.single 0 (Real.sqrt (-K.lsq))⟩, 0, false⟩ :
+              HardSplit Γ) = radial
+          have hzero : radial.lsq = 0 := (congrArg HardSplit.lsq hrad).symm
+          have hdir : radial.dir = 0 := (congrArg HardSplit.dir hrad).symm
+          have hrloops : H.loops = radial.loops := hkin.trans (congrArg HardSplit.loops hrad)
+          simp only [closedTraceD_physical_split t H radial η hphysical hzero hrloops,
+            PartonicEval.fusionEnd, ← decide_not]
+          have hmetric (a b : Chain.Atom (Fin 4 → ℂ)) :=
+            fusionProjected_eq_closedTraceD t radial hzero hdir η .metric cycle l r a b
+          have hmomenta (a b : Chain.Atom (Fin 4 → ℂ)) :=
+            fusionProjected_eq_closedTraceD t radial hzero hdir η .momenta cycle l r a b
+          dsimp only at hmetric hmomenta
+          let trace (pm : PhotonMode) (a b : Chain.Atom (Fin 4 → ℂ)) :=
+            closedTraceD radial 4 (closedDISWord t radial η pm cycle
+              (closedTargetChoices l r (.lin [(1, [a])]) (.lin [(1, [b])])))
+          let g : Chain.Atom (Fin 4 → ℂ) := .idx (Γ.g.nH + 1)
+          let n : Chain.Atom (Fin 4 → ℂ) := .vec (cvec wilsonDir)
+          let nb : Chain.Atom (Fin 4 → ℂ) := .vec (cvec (PartonicEval.momentum 1))
+          let e₁ : Chain.Atom (Fin 4 → ℂ) := .vec (Chain.basisSlot 1)
+          let e₂ : Chain.Atom (Fin 4 → ℂ) := .vec (Chain.basisSlot 2)
+          have hg : g.hasLabel Γ.g.nH = false := by
+            simp [g, Chain.Atom.hasLabel]
+          rw [hmetric g g rfl rfl hg hg,
+            hmetric n nb rfl rfl rfl rfl, hmetric nb n rfl rfl rfl rfl]
+          erw [hmomenta g g rfl rfl hg hg,
+            hmomenta n nb rfl rfl rfl rfl, hmomenta nb n rfl rfl rfl rfl]
+          suffices h : ∀ pm, -trace pm g g + trace pm n nb + trace pm nb n =
+              trace pm e₁ e₁ + trace pm e₂ e₂ by
+            dsimp only [trace, g, n, nb, e₁, e₂] at h
+            dsimp only [g, n, nb]
+            linear_combination
+              ((photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1 / 16) * h .metric -
+              ((photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 / 16) * h .momenta
+          intro pm
           sorry
         · simp [hc, PartonicEval.gluonDensity]
 
