@@ -76,8 +76,8 @@ theorem pairChain_eq_none_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
         simp [hv] at this
   unfold pairChain
   split
-  · rw [hc]
   · rfl
+  · rw [hc]
 
 /-- **[GE.15.pp6]** Outside the scope of [GE.E24u] the pair-projected pre-integrand [GE.E26c]
 is `0`. -/
