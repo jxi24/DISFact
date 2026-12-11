@@ -1,4 +1,4 @@
-import DISFact.Regions.Hypotheses
+import DISFact.Assembly.DimRegOneGraph
 
 /-!
 # Open one-loop tasks: the H5 clause `dimReg` as a theorem ([R.15c])
@@ -30,7 +30,8 @@ def FGraph.GluonInitiated {nf : ℕ} (G : FGraph nf) : Prop :=
   ∃ h, G.kind (G.vtx h) = .target ∧ G.field h = .gluon
 
 /-- **[R.15c.1] (TODO)** The H5 clause `dimReg` for the forward graphs with `gPower = k ≤ 1` (the
-handbag at `k = 0`, the `O(g)` target-gluon graphs at `k = 1`): no loop beyond the target loops. -/
+handbag at `k = 0`, the `O(g)` target-gluon graphs at `k = 1`): no loop beyond the target loops.
+Reduced by [R.15c.1.h12] to the `ε → 0` limit of the summed `d`-extended remainder (B61). -/
 theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
     (hLR : LeadingRegions.InclusiveDIS ren T) {k : ℕ} (hk : k ≤ 1) (i : StructFn)
@@ -38,6 +39,8 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
     (hrem : ∀ᶠ Q in atTop, Integrable
       (sumCuts k G fun Γ => regionRemainder th ren.ct T Γ i x Q μr) (fwdMeasure G)) :
     DimRegContinuityAt ren T k i x μr G := by
+  -- one-graph reduction [R.15c.1.h12]; what remains is the `ε → 0` limit itself (B61)
+  refine dimRegContinuityAt_of_tendsto ?_
   sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at
