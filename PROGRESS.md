@@ -39,6 +39,19 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.c7 | `DISFact.CtGraphs.ctQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c8 | `DISFact.CtGraphs.ctQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c9 | `DISFact.CtGraphs.labellings` | `DISFact/Assembly/CtGraphs.lean` | def | def | The labellings of a counterterm handbag |
+| R.15c.1.h1 | `DISFact.DR.powerSum_map_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
+| R.15c.1.h2 | `DISFact.DR.powerSumIntegral_map_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
+| R.15c.1.h3 | `DISFact.DR.RadialAdmissible.constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | def | def |  |
+| R.15c.1.h4 | `DISFact.DR.radialDR_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
+| R.15c.1.h5 | `DISFact.DR.poles_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
+| R.15c.1.h6 | `DISFact.refAdm` | `DISFact/Assembly/DimRegOneGraph.lean` | abbrev | def |  |
+| R.15c.1.h7 | `DISFact.refValue` | `DISFact/Assembly/DimRegOneGraph.lean` | def | def |  |
+| R.15c.1.h8 | `DISFact.two_not_mem_closure_poles_refAdm` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
+| R.15c.1.h9 | `DISFact.integrableOn_refAdm` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
+| R.15c.1.h10 | `DISFact.refValue_two_ne_zero` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
+| R.15c.1.h11 | `DISFact.continuousAt_refValue` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
+| R.15c.1.h12 | `DISFact.dimRegContinuityAt_of_tendsto` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved | One-graph reduction of [R.15a.d4] |
+| R.15c.1.h13 | `DISFact.tendsto_sum_cuts_of_forall` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved | Cut by cut |
 | P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/Factorize.lean` | def | def | Parton of a field label |
 | P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
 | P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |

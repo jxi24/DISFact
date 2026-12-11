@@ -1,4 +1,4 @@
-- **Q-B61-antiq — Quark pair projection for antiquark targets (reversed fermion flow): which orientation does [GE.E10c] use? OPEN.**
+- **Q-B61-antiq — Quark pair projection for antiquark targets (reversed fermion flow): which orientation does [GE.E10c] use? DECIDED (a), work open (project lead, 2026-12-11).**
   Agent (agent-b61-pairext), 2026-12-11, found while extending [GE.E24u]/[GE.E26c] to pair projections
   on any chain line (B61 option (a), project lead 2026-12-09).
   - [GE.E10c] `pairFactor (.quark hL hR)` assumes the quark leaves `A` at `hL` (left) and enters `A` at
@@ -22,3 +22,10 @@
   Recommendation: (a) (Collins's trace form is defined along the fermion flow; charge conjugation of
   the antiquark target is already in `T.amp`'s orientation, Q-G8). Affects: [GE.E10c], [GE.E26d],
   [GE.E24y1], [R.15a.3.p2j] (antiquark-target partners), [R.15c.1].
+
+  **Decision (project lead, 2026-12-11): option (a).** [GE.E10c] uses the fermion-flow orientation
+  for both quark and antiquark targets (the `A` end where the quark leaves `A`, whichever side of the
+  cut): `tr(H γ⁻/2) · (… γ⁺/2 …)` along the quark flow. [GE.E26d] and [GE.E24y1] follow it, so that the
+  off-target antiquark case gets its `d`-value. Approved definition change of [GE.E10c], [GE.E26d],
+  [GE.E24y1]; not yet implemented.
+
