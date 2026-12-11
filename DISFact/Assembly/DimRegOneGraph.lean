@@ -195,4 +195,21 @@ theorem dimRegContinuityAt_of_tendsto {D : DimReg} {ren : MSbarScheme th D}
     obtain ⟨ha, hb⟩ := mul_ne_zero_iff.mp h2
     field_simp
 
+/-- **[R.15c.1.h13] Cut by cut:** if every cut of `G` has an integrable 4-d remainder [RG.15] whose
+integral is the `ε → 0` limit of its `d`-extended remainder [R.15a.d2], the summed statement of
+[R.15c.1.h12] holds. (Integrability of each cut separately is stronger than H5 `integrable`.) -/
+theorem tendsto_sum_cuts_of_forall {D : DimReg} {ct : CounterTerms th.nf}
+    {T : TargetSubgraph th.nf} {k : ℕ} {i : StructFn} {x Q μr : ℝ} {G : FGraph th.nf}
+    (hcut : ∀ s ∈ cutsOf th.nf k G,
+      Integrable (fun ℓ : FwdLoop G => regionRemainder th ct T ⟨G, s⟩ i x Q μr ℓ)
+          (fwdMeasure G) ∧
+        Tendsto (fun ε => remainderValueDExt D th ct T ⟨G, s⟩ i x Q μr ε) (𝓝[≠] 0)
+          (𝓝 (∫ ℓ : FwdLoop G, regionRemainder th ct T ⟨G, s⟩ i x Q μr ℓ ∂fwdMeasure G))) :
+    Tendsto (fun ε => ∑ s ∈ cutsOf th.nf k G, remainderValueDExt D th ct T ⟨G, s⟩ i x Q μr ε)
+      (𝓝[≠] 0)
+      (𝓝 (∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ct T Γ i x Q μr) ℓ ∂fwdMeasure G)) := by
+  unfold sumCuts
+  rw [integral_finsetSum _ fun s hs => (hcut s hs).1]
+  exact tendsto_finsetSum _ fun s hs => (hcut s hs).2
+
 end DISFact

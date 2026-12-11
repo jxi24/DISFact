@@ -15,6 +15,19 @@ R.15a.3.c6 | DISFact.CtGraphs.ctCurrentRight_mem_disGraphs | CtGraphs.lean:108 |
 R.15a.3.c7 | DISFact.CtGraphs.ctQuarkLeft_mem_disGraphs | CtGraphs.lean:143 | The left quark-counterterm handbag is a DIS cut graph with `gPower = 2`
 R.15a.3.c8 | DISFact.CtGraphs.ctQuarkRight_mem_disGraphs | CtGraphs.lean:180 | The right quark-counterterm handbag is a DIS cut graph with `gPower = 2`
 R.15a.3.c9 | DISFact.CtGraphs.labellings | CtGraphs.lean:219 | The labellings of a counterterm handbag `Γ₀`
+R.15c.1.h1 | DISFact.DR.powerSum_map_constMul | DimRegOneGraph.lean:25 | A power sum with all coefficients multiplied by `c` is `c` times the sum
+R.15c.1.h2 | DISFact.DR.powerSumIntegral_map_constMul | DimRegOneGraph.lean:32 | The closed-form IR integral of a power sum is linear in the coefficients
+R.15c.1.h3 | DISFact.DR.RadialAdmissible.constMul | DimRegOneGraph.lean:40 | Admissibility data of `c · f` from those of `f`
+R.15c.1.h4 | DISFact.DR.radialDR_constMul | DimRegOneGraph.lean:53 | The continuation [P0] is linear under `f ↦ c · f`
+R.15c.1.h5 | DISFact.DR.poles_constMul | DimRegOneGraph.lean:69 | Rescaling does not change the candidate poles
+R.15c.1.h6 | DISFact.refAdm | DimRegOneGraph.lean:83 | Reference admissibility data
+R.15c.1.h7 | DISFact.refValue | DimRegOneGraph.lean:87 | Reference transverse value `Ω_s · DR_s[(r² + 1)^{−2}]`
+R.15c.1.h8 | DISFact.two_not_mem_closure_poles_refAdm | DimRegOneGraph.lean:90 | `s = 2` is away from the candidate poles of the reference data
+R.15c.1.h9 | DISFact.integrableOn_refAdm | DimRegOneGraph.lean:100 | The reference radial integrand is integrable at `s = 2`
+R.15c.1.h10 | DISFact.refValue_two_ne_zero | DimRegOneGraph.lean:105 | The reference transverse value is nonzero at `s = 2`
+R.15c.1.h11 | DISFact.continuousAt_refValue | DimRegOneGraph.lean:122 | The reference transverse value is continuous at `s = 2`
+R.15c.1.h12 | DISFact.dimRegContinuityAt_of_tendsto | DimRegOneGraph.lean:131 | One-graph reduction of [R.15a.d4] (`NOTES/blockers/B61.md`)
+R.15c.1.h13 | DISFact.tendsto_sum_cuts_of_forall | DimRegOneGraph.lean:201 | Cut by cut
 P4.d1.d3 | DISFact.partonOfField | Factorize.lean:24 | Parton of a field label (quark and antiquark keep their flavor; every other s...
 P4.d1.d4 | DISFact.partonIn | Factorize.lean:32 | Parton entering `H` from `A`
 P4.d1.d5 | DISFact.collinearOrder | Factorize.lean:40 | Order of the collinear subgraph in powers of `a_s`
@@ -67,11 +80,11 @@ P5.1.h3 | DISFact.oneLoopCoeff_regular | OneLoopCoeff.lean:31 | Every order of `
 P5.1.h4 | DISFact.sum_conv_oneLoopCoeff_eq | OneLoopCoeff.lean:42 | Agreement in the `[P5.1a]` factorized sum
 R.15c.d1 | DISFact.FGraph.HasCtVertex | OpenTasks.lean:25 | A forward graph has a counterterm vertex
 R.15c.d2 | DISFact.FGraph.GluonInitiated | OpenTasks.lean:29 | A forward graph is gluon-initiated
-R.15c.1 | DISFact.dimRegContinuity_lowOrder | OpenTasks.lean:34 | [TODO-def] The H5 clause `dimReg` for the forward graphs with `gPower = k ≤ 1...
-R.15c.2 | DISFact.dimRegContinuity_counterterm | OpenTasks.lean:47 | The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at th...
-R.15c.3 | DISFact.dimRegContinuity_gluon | OpenTasks.lean:80 | [TODO-def] The H5 clause `dimReg` for the gluon-initiated one-loop forward gr...
-R.15c.4 | DISFact.dimRegContinuity_quark | OpenTasks.lean:93 | [TODO-def] The H5 clause `dimReg` for the quark-initiated one-loop forward gr...
-R.15c | DISFact.dimRegContinuity_oneLoop | OpenTasks.lean:107 | The H5 clause `dimReg` at one loop from the family statements [R.15c.1]–[R.15...
+R.15c.1 | DISFact.dimRegContinuity_lowOrder | OpenTasks.lean:35 | [TODO-def] The H5 clause `dimReg` for the forward graphs with `gPower = k ≤ 1...
+R.15c.2 | DISFact.dimRegContinuity_counterterm | OpenTasks.lean:50 | The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at th...
+R.15c.3 | DISFact.dimRegContinuity_gluon | OpenTasks.lean:83 | [TODO-def] The H5 clause `dimReg` for the gluon-initiated one-loop forward gr...
+R.15c.4 | DISFact.dimRegContinuity_quark | OpenTasks.lean:96 | [TODO-def] The H5 clause `dimReg` for the quark-initiated one-loop forward gr...
+R.15c | DISFact.dimRegContinuity_oneLoop | OpenTasks.lean:110 | The H5 clause `dimReg` at one loop from the family statements [R.15c.1]–[R.15...
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The target-leg loop [RG.11.d12] depends on the routing only
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:34 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c | DISFact.approxTerm_support_fields | RemainderPieces.lean:40 | Fields kept by the approximation (B21 (c2.iii))
