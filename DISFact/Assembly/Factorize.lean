@@ -578,8 +578,9 @@ The same partner identity holds for the region terms [R.15a.3.p2k] (B61, decisio
 its `ctQuark` partner has the regions `A = {target}` (the hard part sees `k̂ = (k̂⁺, 0, 0_T)`, so
 `k̸̂ k̸̂ = 0` and the value is `0`) and `A = {target, ctQuark}` (collinear factor
 `−δ₂ k²/(k² + iη) ×` the target, so `−δ₂ ×` the projected Born term after `η → 0`); the nested
-term has value `0`. Needs the `d`-dimensional value [GE.E24u] for a pair projection on lines other
-than the target legs (B61, not yet covered: the second region of the `ctQuark` graph). -/
+term has value `0`. The `d`-dimensional value of the second region of the `ctQuark` graph is
+[GE.E26e] (B61 (a) extension, [GE.15.pex3]); the nested term shares the right target line between
+its two projections and has `d`-value `0` (outside [GE.E24y3]). -/
 theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
