@@ -1729,10 +1729,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E24r | `DISFact.GE.chainEntryD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Entry of a chain matrix at the target's Dirac indices |
 | GE.E24s | `DISFact.GE.photonCount` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of photon vertices |
 | GE.E24t | `DISFact.GE.multiChainAmpD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Amplitude of several chains |
+| GE.E24y | `DISFact.GE.pairOnTargets` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target-line pair projection |
+| GE.E24y1 | `DISFact.GE.pairPos` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chain positions of a quark pair projection |
+| GE.E24y2 | `DISFact.GE.pairNested` | `DISFact/Graphs/GraphExpr.lean` | def | def | Strict nesting |
+| GE.E24y3 | `DISFact.GE.pairCuts` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut positions of the pair projections |
 | GE.E24u | `DISFact.GE.pairChain` | `DISFact/Graphs/GraphExpr.lean` | def | def | The chain of a pair-projected DIS term |
 | GE.E24v | `DISFact.GE.pairSpinFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Spin part of the quark pair-projection factor |
 | GE.E24w | `DISFact.GE.pairHardLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Flat line of the hard part of a chain |
 | GE.E24x | `DISFact.GE.pairHardMatD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of the hard part of a chain |
+| GE.E26d | `DISFact.GE.preIntegrandPPT` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a DIS term with a quark pair projection on the target lines |
+| GE.E24z | `DISFact.GE.gPlusLine` | `DISFact/Graphs/GraphExpr.lean` | def | def | The pair-projection matrices as flat lines |
+| GE.E24z0 | `DISFact.GE.gMinusLine` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E24z1 | `DISFact.GE.elemSlice` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slice |
+| GE.E24z2 | `DISFact.GE.pairPieceLines` | `DISFact/Graphs/GraphExpr.lean` | def | def | Flat lines of the pieces of a pair-projected chain |
+| GE.E24z3 | `DISFact.GE.labelsPaired` | `DISFact/Graphs/GraphExpr.lean` | def | def | Closed Lorentz labels |
+| GE.E24z4 | `DISFact.GE.pairNestAmpD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Amplitude of the pieces |
+| GE.E26e | `DISFact.GE.preIntegrandPPN` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a DIS term with nested quark pair projections on chain lines |
 | GE.E26c | `DISFact.GE.preIntegrandPPD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a pair-projected DIS term |
 | GE.E26b | `DISFact.GE.preIntegrandMCD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand of a DIS term with several open chains |
 | GE.E26 | `DISFact.GE.preIntegrandD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional pre-integrand |
@@ -2031,6 +2043,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.ppx1 | `DISFact.GE.handbag_quarkAttach` | `DISFact/Graphs/PairChainDExamples.lean` | theorem | proved |  |
 | GE.15.ppx2 | `DISFact.GE.handbag_approxTerm` | `DISFact/Graphs/PairChainDExamples.lean` | theorem | proved |  |
 | GE.15.ppx3 | `DISFact.GE.pairChain_handbag_approxTerm` | `DISFact/Graphs/PairChainDExamples.lean` | theorem | proved | The handbag region term has a chain |
+| GE.15.pe1 | `DISFact.GE.preIntegrandPPD_of_pairOnTargets` | `DISFact/Graphs/PairChainNest.lean` | theorem | proved |  |
+| GE.15.pe2 | `DISFact.GE.preIntegrandPPD_of_not_pairOnTargets` | `DISFact/Graphs/PairChainNest.lean` | theorem | proved |  |
+| GE.15.pe3 | `DISFact.GE.pairCuts_singleton` | `DISFact/Graphs/PairChainNest.lean` | theorem | proved |  |
+| GE.15.pe4 | `DISFact.GE.pairChain_eq_none_of_gluon` | `DISFact/Graphs/PairChainNest.lean` | theorem | proved |  |
+| GE.15.pe5 | `DISFact.GE.pairChain_of_pairCuts` | `DISFact/Graphs/PairChainNest.lean` | theorem | proved |  |
+| GE.15.pex1 | `DISFact.GE.ctQuarkLeft_quarkAttach` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved |  |
+| GE.15.pex2 | `DISFact.GE.ctQuarkLeft_approxTerm` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved |  |
+| GE.15.pex3 | `DISFact.GE.pairChain_ctQuarkLeft_approxTerm` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved | The region `{target, ctQuark}` term has a chain |
+| GE.15.pex4 | `DISFact.GE.ctQuarkRight_quarkAttach` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved |  |
+| GE.15.pex5 | `DISFact.GE.ctQuarkRight_approxTerm` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved |  |
+| GE.15.pex6 | `DISFact.GE.pairChain_ctQuarkRight_approxTerm` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved | The region `{target, ctQuark}` term has a chain |
+| GE.15.pex7 | `DISFact.GE.tgGluonGraph_quarkAttach` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved |  |
+| GE.15.pex8 | `DISFact.GE.tgGluonGraph_approxTerm` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved |  |
+| GE.15.pex9 | `DISFact.GE.pairChain_tgGluonGraph_approxTerm` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved | The region `{target, qqg}` term of the `k = 1` target-gluon graph has a chain |
 | G.37.R14.check | `DISFact.PartonicEval.realEmission_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.G9.check | `DISFact.PartonicEval.disOneLoop_gluon_twoCuts_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |

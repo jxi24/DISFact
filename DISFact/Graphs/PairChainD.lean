@@ -76,8 +76,8 @@ theorem pairChain_eq_none_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
         simp [hv] at this
   unfold pairChain
   split
-  · rw [hc]
   · rfl
+  · rw [hc]
 
 /-- **[GE.15.pp6]** Outside the scope of [GE.E24u] the pair-projected pre-integrand [GE.E26c]
 is `0`. -/
@@ -99,8 +99,9 @@ theorem preIntegrandD_of_pairProj (t : Term Γ) (hpdf : t.kin.pdf = none)
   simp [preIntegrandD, preIntegrandMCD, hpdf, openChain_eq_none_of_pairProj t h, hcs]
 
 /-- **[GE.15.pp8]** A DIS term with a pair projection outside the scope of [GE.E24u] (a gluon
-projection, several projections, a projection off the target lines, or an unprojected term
-outside [GE.E24]) has `d`-dimensional pre-integrand `0`. -/
+projection, projections off the chain or not strictly nested, the reversed flow of an antiquark
+target off the target lines, or an unprojected term outside [GE.E24]) has `d`-dimensional
+pre-integrand `0`. -/
 theorem preIntegrandD_of_pairProj_of_pairChain_none (t : Term Γ) (hpdf : t.kin.pdf = none)
     (h : t.pairProj ≠ []) (hc : pairChain t = none) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD t H η d = 0 := by

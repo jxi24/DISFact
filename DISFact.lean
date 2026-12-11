@@ -94,6 +94,8 @@ import DISFact.Graphs.MultiChainD
 import DISFact.Graphs.MultiChainDExamples
 import DISFact.Graphs.PairChainD
 import DISFact.Graphs.PairChainDExamples
+import DISFact.Graphs.PairChainNest
+import DISFact.Graphs.PairChainNestExamples
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
