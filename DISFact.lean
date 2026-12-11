@@ -97,6 +97,7 @@ import DISFact.Graphs.PairChainDExamples
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
+import DISFact.Assembly.DimRegOneGraph
 import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
