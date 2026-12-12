@@ -109,6 +109,7 @@ import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.PartnerIdentity
+import DISFact.Assembly.PartnerIdentityChain
 import DISFact.Assembly.PartnerIdentityRegroup
 import DISFact.Assembly.PartnerIdentityRouting
 import DISFact.Assembly.RemainderPieces
