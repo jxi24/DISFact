@@ -1,6 +1,7 @@
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderBubble
+import DISFact.Assembly.BubblePairs
 
 /-!
 # Open one-loop tasks: the H5 clause `dimReg` as a theorem ([R.15c])
@@ -94,6 +95,19 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
     hshape.elim (fun hbub => tendsto_term_photonBubble hk hΓ hbub (by rw [hkin]; rfl) hct hhas hos
       (huv.trans huv0)
       (GE.termEval_eq_zero_of_preIntegrand u (huv.trans huv0) (H.1 hbub))) H.2
+  refine ⟨fun hbub L η => ?_, ?_⟩
+  · -- bubble: `Tr tᵃ = 0` [R.15c.1.h82], gluon pair projections on gluon lines [R.15c.1.h84]
+    have hΓ' := hΓ
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ'
+    obtain ⟨hdis, hg⟩ := hΓ'
+    have hw := regionRemainderExpr_pairGluonWF th ren.ct T _ i x Q μr hR u hu
+    refine GE.preIntegrand_eq_zero_of_photonBubble hdis (hg ▸ hk) hbub u (by rw [hkin]; rfl)
+      (fun hL hR' h => ?_) L η
+    obtain ⟨h1, h2⟩ := hw hL hR' h
+    have h1' : G.field hL = .gluon := h1
+    have h2' : G.field hR' = .gluon := h2
+    simp [h1', h2', FieldKind.quarkLike]
+  -- tree shapes: open, (a)–(d) of [R.15c.1.h22] (B61, "Term by term")
   sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at

@@ -50,6 +50,7 @@ import DISFact.Graphs.GraphExpr
 import DISFact.Graphs.LegSymmetry
 import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderBubble
+import DISFact.Graphs.LowOrderBubbleColor
 import DISFact.Graphs.LowOrderUV
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.GraphExprExamples
@@ -106,6 +107,7 @@ import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.DimRegOneGraph
 import DISFact.Assembly.DimRegTermLimit
+import DISFact.Assembly.BubblePairs
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.Factorize
