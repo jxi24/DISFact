@@ -88,4 +88,30 @@ theorem tendsto_term_lowOrder (D : DimReg) (ct : CounterTerms th.nf) (T : Target
     | true => exact tendsto_term_of_onShell D u h4 (by rw [h2]; rfl) hhas hos
     | false => exact h R hR h1 h2 h3 h4 hhas hos
 
+/-- **[R.15c.1.h27] Coupling-power count:** a DIS cut graph with `gPower = k` has at most `k`
+vertices carrying a power of `g_s` ([G.8], [G.25]). At `k = 0` every vertex is the target or a
+current; at `k = 1` exactly one vertex is `qqg`, `ggg` or `ghost` (B61, "Scope check"). -/
+theorem card_gPower_pos_le {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k) :
+    (Finset.univ.filter fun v => 0 < (Γ.g.kind v).gPower).card ≤ k := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨-, rfl⟩ := hΓ
+  calc (Finset.univ.filter fun v => 0 < (Γ.g.kind v).gPower).card
+      = ∑ v ∈ Finset.univ.filter (fun v => 0 < (Γ.g.kind v).gPower), 1 := by simp
+    _ ≤ ∑ v ∈ Finset.univ.filter (fun v => 0 < (Γ.g.kind v).gPower), (Γ.g.kind v).gPower :=
+        Finset.sum_le_sum fun v hv => (Finset.mem_filter.mp hv).2
+    _ ≤ ∑ v, (Γ.g.kind v).gPower :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+          fun _ _ _ => Nat.zero_le _
+    _ = Γ.g.gPower := rfl
+
+/-- **[R.15c.1.h28] One vertex, one power:** in a DIS cut graph with `gPower = k`, every vertex
+carries at most `g_s^k` ([G.8]). At `k ≤ 1` this excludes `gggg` and every counterterm vertex. -/
+theorem gPower_kind_le {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k) (v : Fin Γ.g.nV) :
+    (Γ.g.kind v).gPower ≤ k := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨-, rfl⟩ := hΓ
+  unfold FGraph.gPower
+  exact Finset.single_le_sum (f := fun w => (Γ.g.kind w).gPower)
+    (fun _ _ => Nat.zero_le _) (Finset.mem_univ v)
+
 end DISFact
