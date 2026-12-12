@@ -8,7 +8,8 @@ In a DIS cut graph with `gPower ≤ 1` the vertices are the target `T`, the two 
 vertices (two quark-like legs each) and at most one vertex `N` carrying `g_s` (at most three legs).
 A circulation (antisymmetric under `pair`, conserved at every vertex) that vanishes on the
 target legs is `0`, except on the closed-quark-loop bubble (a photon vertex joined by both its
-lines to one vertex). Hence the target rows of every routing have trivial kernel and [GE.E27g] `hardShape R = .tree` off the bubble.
+lines to one vertex). Hence the target rows of every routing have trivial kernel and
+[GE.E27g] `hardShape R = .tree` off the bubble.
 -/
 
 namespace DISFact
@@ -73,12 +74,13 @@ theorem forall_of_closed (hwf : G.WellFormed) (W : Fin G.nV → Prop)
   exact key w (hwf.connected v w)
 
 /-- **[R.15c.1.h44] Closed-quark-loop bubble:** a photon vertex both of whose lines end on one
-vertex (two distinct half-edges `a`, `b` at a photon vertex with partners at the same vertex). At
-`gPower ≤ 1` this is the family "two quark lines from a current to `V`, the gluon of `V` to the
-target" (B61). -/
+vertex other than the target (two distinct half-edges `a`, `b` at a photon vertex with partners at
+the same non-target vertex; both lines at the target is the cat's-ears chain `T → L → T`, not a
+bubble). At `gPower ≤ 1` this is the family "two quark lines from a current to `V`, the gluon of
+`V` to the target" (B61). -/
 def PhotonBubble (G : FGraph nf) : Prop :=
   ∃ a b : Fin G.nH, a ≠ b ∧ G.vtx a = G.vtx b ∧ (G.kind (G.vtx a)).photonFlavor.isSome ∧
-    G.vtx (G.pair a) = G.vtx (G.pair b)
+    G.vtx (G.pair a) = G.vtx (G.pair b) ∧ G.kind (G.vtx (G.pair a)) ≠ .target
 
 end FGraph
 
@@ -321,7 +323,7 @@ theorem circulation_eq_zero_lowOrder {Γ : CutGraph nf} (hdis : Γ.IsDIS) (hk : 
       have := noself x' (by rw [hv]; exact hc2) (by rw [hv]; exact hxT)
       rwa [hv] at this
     have hAA : Γ.g.vtx (Γ.g.pair x) ≠ Γ.g.vtx (Γ.g.pair x') := fun h =>
-      hbub ⟨x, x', hne.symm, hv.symm, hP, h⟩
+      hbub ⟨x, x', hne.symm, hv.symm, hP, h, nt _ (ntp x hx)⟩
     rcases hsplit _ (nt _ (ntp x hx)) with h1 | h1 <;>
       rcases hsplit _ (nt _ (ntp x' hx'0)) with h2 | h2
     · rcases hthree _ _ _ hP h1 h2 hA.symm with h | h
@@ -461,6 +463,154 @@ theorem hardShape_eq_tree_of_mem_disGraphs {k : ℕ} (hk : k ≤ 1) {Γ : CutGra
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
   obtain ⟨hdis, hg⟩ := hΓ
   exact hardShape_eq_tree_lowOrder hdis (hg ▸ hk) hbub R
+
+/-- **[R.15c.1.h49] Shape of the bubble at `gPower ≤ 1`:** in a DIS cut graph with `gPower ≤ 1`,
+if the two lines `a`, `b` of a photon vertex end on one non-target vertex `N` ([R.15c.1.h44]),
+then `N` carries `g_s`, and `N` has a third line `e` that ends on the target: the closed quark loop
+`P ⇉ N` with `N`'s other leg attached to the target (B61, the family needing `Tr tᵃ = 0`). -/
+theorem photonBubble_shape {Γ : CutGraph nf} (hdis : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    {a b : Fin Γ.g.nH} (hab : a ≠ b) (hv : Γ.g.vtx a = Γ.g.vtx b)
+    (hP : (Γ.g.kind (Γ.g.vtx a)).photonFlavor.isSome)
+    (hN : Γ.g.vtx (Γ.g.pair a) = Γ.g.vtx (Γ.g.pair b))
+    (hNT : Γ.g.kind (Γ.g.vtx (Γ.g.pair a)) ≠ .target) :
+    0 < (Γ.g.kind (Γ.g.vtx (Γ.g.pair a))).gPower ∧
+      ∃ e, Γ.g.vtx e = Γ.g.vtx (Γ.g.pair a) ∧
+      e ≠ Γ.g.pair a ∧ e ≠ Γ.g.pair b ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair e)) = .target := by
+  classical
+  have hwf := hdis.wf
+  have hpdf : ∀ v a, Γ.g.kind v ≠ .pdfOp a := hdis.no_pdfOp
+  obtain ⟨T, hT⟩ : ∃ t, Γ.g.kind t = .target := by
+    obtain ⟨t, ht⟩ := Finset.card_pos.mp (hdis.one_target ▸ Nat.one_pos)
+    exact ⟨t, (Finset.mem_filter.mp ht).2⟩
+  have hle1 : ∀ v, (Γ.g.kind v).gPower ≤ 1 := fun v => (Γ.g.gPower_kind_le v).trans hk
+  have hmemL : ∀ z v, z ∈ Γ.g.halfEdgesAt v ↔ Γ.g.vtx z = v := fun z v => by
+    simp [FGraph.halfEdgesAt]
+  -- facts at a non-target vertex
+  have hfacts : ∀ v, Γ.g.kind v ≠ .target → ∃ sig, (Γ.g.kind v).signature = some sig ∧
+      (Γ.g.halfEdgesAt v).card = Multiset.card sig := by
+    intro v hv
+    obtain ⟨sig, hs, -⟩ := VertexKind.signature_card_le _ hv
+    refine ⟨sig, hs, ?_⟩
+    rcases hwf.signature v sig hs with h | ⟨c, hc, -⟩
+    · rw [← h, Multiset.card_map, Finset.card_val]
+    · exact absurd hc (hpdf _ c)
+  have hPT : Γ.g.kind (Γ.g.vtx a) ≠ .target := by
+    intro h; rw [h] at hP; simp at hP
+  obtain ⟨sigP, hsP, hcP⟩ := hfacts _ hPT
+  have FP := VertexKind.gPower_facts _ hsP (hwf.ct_pos _) (hpdf _)
+  have QP := VertexKind.quarkLike_facts _ hsP (hwf.ct_pos _) (hpdf _)
+  have hpb : Γ.g.pair a ≠ Γ.g.pair b := fun h => hab (by
+    rw [← Γ.g.pair_invol a, h, Γ.g.pair_invol])
+  -- the legs at `P`
+  have hlegP : Γ.g.halfEdgesAt (Γ.g.vtx a) = {a, b} := by
+    symm
+    refine Finset.eq_of_subset_of_card_le (fun z hz => ?_) ?_
+    · simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rw [hmemL]; rcases hz with rfl | rfl
+      · rfl
+      · exact hv.symm
+    · rw [hcP, FP.2.1 hP, Finset.card_pair hab]
+  have hatP : ∀ z, Γ.g.vtx z = Γ.g.vtx a → z = a ∨ z = b := fun z hz => by
+    have : z ∈ ({a, b} : Finset _) := by rw [← hlegP, hmemL]; exact hz
+    simpa using this
+  -- a third leg at `N`
+  obtain ⟨e, he, hea, heb⟩ :
+      ∃ e, Γ.g.vtx e = Γ.g.vtx (Γ.g.pair a) ∧ e ≠ Γ.g.pair a ∧ e ≠ Γ.g.pair b := by
+    by_contra hno
+    push Not at hno
+    have hW := FGraph.forall_of_closed hwf
+      (fun v => v = Γ.g.vtx a ∨ v = Γ.g.vtx (Γ.g.pair a)) (fun h hh => by
+        rcases hh with hh | hh
+        · right
+          rcases hatP h hh with rfl | rfl
+          · rfl
+          · exact hN.symm
+        · left
+          by_cases h1 : h = Γ.g.pair a
+          · rw [h1, Γ.g.pair_invol]
+          · rw [hno h hh h1, Γ.g.pair_invol]; exact hv.symm) (Or.inl rfl) T
+    rcases hW with h | h
+    · exact hPT (h ▸ hT)
+    · exact hNT (h ▸ hT)
+  obtain ⟨sigN, hsN, hcN⟩ := hfacts _ hNT
+  have FN := VertexKind.gPower_facts _ hsN (hwf.ct_pos _) (hpdf _)
+  have QN := VertexKind.quarkLike_facts _ hsN (hwf.ct_pos _) (hpdf _)
+  have hsub3 : ({Γ.g.pair a, Γ.g.pair b, e} : Finset _) ⊆
+      Γ.g.halfEdgesAt (Γ.g.vtx (Γ.g.pair a)) := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rw [hmemL]; rcases hz with rfl | rfl | rfl
+    · rfl
+    · exact hN.symm
+    · exact he
+  have hc3 : ({Γ.g.pair a, Γ.g.pair b, e} : Finset _).card = 3 :=
+    Finset.card_eq_three.mpr ⟨_, _, _, hpb, hea.symm, heb.symm, rfl⟩
+  have hgN : 0 < (Γ.g.kind (Γ.g.vtx (Γ.g.pair a))).gPower := by
+    by_contra h0
+    have := (Finset.card_le_card hsub3).trans_eq (hcN.trans (FN.2.1 (FN.1 (by omega))))
+    omega
+  refine ⟨hgN, e, he, hea, heb, ?_⟩
+  have hlegN : Γ.g.halfEdgesAt (Γ.g.vtx (Γ.g.pair a)) = {Γ.g.pair a, Γ.g.pair b, e} :=
+    (Finset.eq_of_subset_of_card_le hsub3 (by rw [hc3, hcN]; exact FN.2.2 (hle1 _))).symm
+  by_contra hQT
+  obtain ⟨sigQ, hsQ, hcQ⟩ := hfacts _ hQT
+  have FQ := VertexKind.gPower_facts _ hsQ (hwf.ct_pos _) (hpdf _)
+  -- photon legs are quark-like
+  have hqP : ∀ v, (Γ.g.kind v).photonFlavor.isSome → ∀ z, Γ.g.vtx z = v →
+      (Γ.g.field z).quarkLike = true := by
+    intro v hv z hz
+    have hvT : Γ.g.kind v ≠ .target := by intro h; rw [h] at hv; simp at hv
+    obtain ⟨sig, hs, hc⟩ := hfacts _ hvT
+    have Q := VertexKind.quarkLike_facts _ hs (hwf.ct_pos _) (hpdf _)
+    have F := VertexKind.gPower_facts _ hs (hwf.ct_pos _) (hpdf _)
+    have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset
+      (fun h => (Γ.g.field h).quarkLike = true) (Γ.g.halfEdgesAt v))
+      (by rw [FGraph.card_filter_quarkLike hwf hs (hpdf _), Q.2.1 hv, hc])
+    have : z ∈ (Γ.g.halfEdgesAt v).filter (fun h => (Γ.g.field h).quarkLike = true) := by
+      rw [heq, hmemL]; exact hz
+    exact (Finset.mem_filter.mp this).2
+  have hdq : ∀ z, (Γ.g.field z).quarkLike = true →
+      (Γ.g.field (Γ.g.pair z)).quarkLike = true :=
+    fun z hz => by rw [hwf.dual, FieldKind.quarkLike_dual]; exact hz
+  by_cases hQg : 0 < (Γ.g.kind (Γ.g.vtx (Γ.g.pair e))).gPower
+  · -- `pair e` at a `g_s` vertex: it is `N` (one such vertex), so `e` returns to `N`
+    have hQN : Γ.g.vtx (Γ.g.pair e) = Γ.g.vtx (Γ.g.pair a) := by
+      by_contra hne
+      have := GE.two_le_gPower_of_ne hne hQg hgN
+      omega
+    have : Γ.g.pair e ∈ ({Γ.g.pair a, Γ.g.pair b, e} : Finset _) := by
+      rw [← hlegN, hmemL]; exact hQN
+    simp only [Finset.mem_insert, Finset.mem_singleton] at this
+    rcases this with h | h | h
+    · have : e = a := by rw [← Γ.g.pair_invol e, h, Γ.g.pair_invol]
+      rw [this] at he
+      have := FP.1
+      have hP0 := QP.2.2 hP (hle1 _)
+      rw [he] at hP0; omega
+    · have : e = b := by rw [← Γ.g.pair_invol e, h, Γ.g.pair_invol]
+      rw [this, ← hv] at he
+      have hP0 := QP.2.2 hP (hle1 _)
+      rw [he] at hP0; omega
+    · exact hwf.no_external e h
+  · have hQp := FQ.1 (by omega)
+    by_cases hQP : Γ.g.vtx (Γ.g.pair e) = Γ.g.vtx a
+    · rcases hatP _ hQP with h | h
+      · exact hea (by rw [← h, Γ.g.pair_invol])
+      · exact heb (by rw [← h, Γ.g.pair_invol])
+    · -- three quark-like legs at `N`
+      have hq3 : ((Γ.g.halfEdgesAt (Γ.g.vtx (Γ.g.pair a))).filter
+          fun h => (Γ.g.field h).quarkLike = true) = {Γ.g.pair a, Γ.g.pair b, e} := by
+        rw [hlegN, Finset.filter_eq_self]
+        intro z hz
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+        rcases hz with h | h | h <;> rw [h]
+        · exact hdq _ (hqP _ hP a rfl)
+        · exact hdq _ (hqP _ hP b hv.symm)
+        · have := hdq _ (hqP _ hQp (Γ.g.pair e) rfl)
+          rwa [Γ.g.pair_invol] at this
+      have := QN.1
+      rw [← FGraph.card_filter_quarkLike hwf hsN (hpdf _), hq3, hc3] at this
+      omega
 
 end GE
 

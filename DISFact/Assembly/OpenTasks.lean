@@ -54,12 +54,13 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
   intro R hR hroute hkin huv hct hhas hos
   -- graph facts: no UV subtraction [R.15c.1.h38]; tree shape off the bubble [R.15c.1.h48]
   have huv0 : GE.uvSubsOf R = [] := uvSubsOf_eq_nil_of_lowOrder hk hΓ R
-  by_cases hbub : G.PhotonBubble
-  · -- open: the closed-quark-loop bubble [R.15c.1.h44], `G = 0` by `Tr tᵃ = 0` (B61)
-    sorry
-  · have htree : GE.hardShape R = .tree := GE.hardShape_eq_tree_of_mem_disGraphs hk hΓ hbub R
-    -- open: (a)–(d) of [R.15c.1.h22] (the [GE.E26]/[GE.E13] bridge, B61 "Term by term")
-    sorry
+  have hshape : G.PhotonBubble ∨ GE.hardShape R = .tree := by
+    by_cases hbub : G.PhotonBubble
+    · exact Or.inl hbub
+    · exact Or.inr (GE.hardShape_eq_tree_of_mem_disGraphs hk hΓ hbub R)
+  -- open: the closed-quark-loop bubble [R.15c.1.h44] (`G = 0` by `Tr tᵃ = 0`, `d`-side outside
+  -- [GE.E24n]) and (a)–(d) of [R.15c.1.h22] on the tree shapes (B61, "Term by term")
+  sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at
 the photon vertex, `ctQuark` on the quark line; [GE.15d] with the Q-H1 rules). Trivial with

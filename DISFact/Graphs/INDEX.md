@@ -738,6 +738,16 @@ LF.19b | DISFact.LF.lfPole_im_pos_iff | LightFrontLoop.lean:38 | For `η > 0` an
 LF.19c | DISFact.LF.lf_denom_eq | LightFrontLoop.lean:52 | Factorization of the light-front propagator denominator
 LF.20 | DISFact.LF.integral_lfLoop | LightFrontLoop.lean:63 | The `l⁻` integral of a virtual light-front loop at finite `η > 0`
 LF.21 | DISFact.LF.integral_lfLoop_eq_zero | LightFrontLoop.lean:89 | Light-front support property
+R.15c.1.h40 | DISFact.VertexKind.quarkLike_facts | LowOrderTree.lean:24 | Quark-like legs and photon vertices, by kind [G.7], [G.8], [G.9a]
+R.15c.1.h41 | DISFact.FieldKind.quarkLike_dual | LowOrderTree.lean:42 | Quark-likeness is preserved by `dual` [G.5]
+R.15c.1.h42 | DISFact.FGraph.card_filter_quarkLike | LowOrderTree.lean:52 | Quark-like legs through the signature [G.16]
+R.15c.1.h43 | DISFact.FGraph.forall_of_closed | LowOrderTree.lean:62 | Closed vertex sets
+R.15c.1.h44 | DISFact.FGraph.PhotonBubble | LowOrderTree.lean:81 | Closed-quark-loop bubble
+R.15c.1.h45 | DISFact.GE.circulation_eq_zero_lowOrder | LowOrderTree.lean:95 | Circulations at `gPower ≤ 1`
+R.15c.1.h46 | DISFact.GE.ker_targetRows_lowOrder | LowOrderTree.lean:430 | Trivial kernel of the target rows at `gPower ≤ 1`
+R.15c.1.h47 | DISFact.GE.hardShape_eq_tree_lowOrder | LowOrderTree.lean:454 | Tree shape at `gPower ≤ 1`
+R.15c.1.h48 | DISFact.GE.hardShape_eq_tree_of_mem_disGraphs | LowOrderTree.lean:460 | Tree shape for the `k ≤ 1` DIS graphs
+R.15c.1.h49 | DISFact.GE.photonBubble_shape | LowOrderTree.lean:471 | Shape of the bubble at `gPower ≤ 1`
 R.15c.1.h28 | DISFact.FieldKind.quarkLike | LowOrderUV.lean:21 | Quark-like species
 R.15c.1.h29 | DISFact.VertexKind.countP_facts | LowOrderUV.lean:29 | Signature counts, case by case [G.7], [G.8]
 R.15c.1.h35 | DISFact.VertexKind.gPower_facts | LowOrderUV.lean:53 | Leg counts by `g_s` power [G.7], [G.8], [G.9a]

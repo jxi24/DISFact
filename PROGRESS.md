@@ -1928,6 +1928,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
 | LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
 | LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
+| R.15c.1.h40 | `DISFact.VertexKind.quarkLike_facts` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-like legs and photon vertices, by kind |
+| R.15c.1.h41 | `DISFact.FieldKind.quarkLike_dual` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-likeness is preserved by `dual` |
+| R.15c.1.h42 | `DISFact.FGraph.card_filter_quarkLike` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-like legs through the signature |
+| R.15c.1.h43 | `DISFact.FGraph.forall_of_closed` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Closed vertex sets |
+| R.15c.1.h44 | `DISFact.FGraph.PhotonBubble` | `DISFact/Graphs/LowOrderTree.lean` | def | def | Closed-quark-loop bubble |
+| R.15c.1.h45 | `DISFact.GE.circulation_eq_zero_lowOrder` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Circulations at `gPower ≤ 1` |
+| R.15c.1.h46 | `DISFact.GE.ker_targetRows_lowOrder` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Trivial kernel of the target rows at `gPower ≤ 1` |
+| R.15c.1.h47 | `DISFact.GE.hardShape_eq_tree_lowOrder` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Tree shape at `gPower ≤ 1` |
+| R.15c.1.h48 | `DISFact.GE.hardShape_eq_tree_of_mem_disGraphs` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Tree shape for the `k ≤ 1` DIS graphs |
+| R.15c.1.h49 | `DISFact.GE.photonBubble_shape` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Shape of the bubble at `gPower ≤ 1` |
 | R.15c.1.h28 | `DISFact.FieldKind.quarkLike` | `DISFact/Graphs/LowOrderUV.lean` | def | def | Quark-like species |
 | R.15c.1.h29 | `DISFact.VertexKind.countP_facts` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | Signature counts, case by case |
 | R.15c.1.h35 | `DISFact.VertexKind.gPower_facts` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | Leg counts by `g_s` power |
