@@ -249,7 +249,7 @@ theorem routing_ctQuarkLeft (f : Fin nf) :
     have pu := congrFun (R.pair_loop 3) j0
     have qu := R.pair_q 3
     simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at el eq p2 q2 pu qu
-      hpm
+    try simp at hpm
     fin_cases h' <;> (try simp [Term.base] at H)
     all_goals
       rcases H with ⟨hl, hq⟩ | ⟨hl, hq⟩ <;> have := hl j0 <;> omega
@@ -283,7 +283,7 @@ theorem routing_ctQuarkRight (f : Fin nf) :
     have pu := congrFun (R.pair_loop 4) j0
     have qu := R.pair_q 4
     simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at el eq p2 q2 pu qu
-      hpm
+    try simp at hpm
     fin_cases h' <;> (try simp [Term.base] at H)
     all_goals
       rcases H with ⟨hl, hq⟩ | ⟨hl, hq⟩ <;> have := hl j0 <;> omega

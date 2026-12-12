@@ -143,18 +143,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2f.h14 | `DISFact.CtGraphs.sum_filter_eq_sum_labellings` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved | Regrouping by labelling class |
 | R.15a.3.p2f.h15 | `DISFact.CtGraphs.rep_cases` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h16 | `DISFact.CtGraphs.sum_filter_eq_zero_of_pairs` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved | The partner pairs cancel the regrouped sum |
-| R.15a.3.p2j.h4 | `DISFact.RegionB` | `DISFact/Assembly/PartnerIdentityRouting.lean` | def | def |  |
-| R.15a.3.p2j.h6 | `(instance)` | `DISFact/Assembly/PartnerIdentityRouting.lean` | instance | def |  |
-| R.15a.3.p2j.h7 | `DISFact.CutGraph.isRegion_iff_regionB` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
-| R.15a.3.p2j.h8 | `DISFact.CutGraph.regionUnion_eq_filter_regionB` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
-| R.15a.3.p2j.h9 | `DISFact.Matrix.rank_pos_of_entry_ne` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
-| R.15a.3.p2j.h10 | `DISFact.GE.onShellInsertion_eq_base` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
-| R.15a.3.p2j.h11 | `DISFact.GE.routing_tree_of` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Routing and tree shape from closed computations |
-| R.15a.3.p2j.h16 | `DISFact.GE.evalD_disExpr_of_tree` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | The dim-reg value of a tree DIS graph |
-| R.15a.3.p2j.h12 | `DISFact.CtGraphs.routing_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
-| R.15a.3.p2j.h13 | `DISFact.CtGraphs.routing_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
-| R.15a.3.p2j.h14 | `DISFact.CtGraphs.routing_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
-| R.15a.3.p2j.h15 | `DISFact.CtGraphs.routing_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h4 | `DISFact.Matrix.rank_pos_of_entry_ne` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h5 | `DISFact.GE.exists_routing_of_canonical` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h6 | `DISFact.GE.loopCoeff_ne_zero_of_pm` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h7 | `DISFact.GE.hardShape_eq_tree_of` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Tree shape of a one-loop routing |
+| R.15a.3.p2j.h8 | `DISFact.GE.onShellInsertion_eq_base` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h9 | `DISFact.GE.evalD_disExpr_of_tree` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | The dim-reg value of a tree DIS graph |
+| R.15a.3.p2j.h10 | `DISFact.CtGraphs.loopCoeff_pm_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h11 | `DISFact.CtGraphs.loopCoeff_pm_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h12 | `DISFact.CtGraphs.loopCoeff_pm_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h13 | `DISFact.CtGraphs.loopCoeff_pm_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
+| R.15a.3.p2j.h14 | `DISFact.CtGraphs.routing_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Routing of [R.15a.3.c1] |
+| R.15a.3.p2j.h15 | `DISFact.CtGraphs.routing_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Routing of [R.15a.3.c2] |
+| R.15a.3.p2j.h16 | `DISFact.CtGraphs.routing_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Routing of [R.15a.3.c3] |
+| R.15a.3.p2j.h17 | `DISFact.CtGraphs.routing_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Routing of [R.15a.3.c4] |
 | RG.11.d13a | `DISFact.targetLoop_congr_route` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13b | `DISFact.approxTerm_support_fields` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13d | `DISFact.approxTerm_approxTerm_hardPlus` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | `T_H` keeps the on-shell hard map |
