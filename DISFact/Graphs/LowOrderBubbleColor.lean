@@ -302,6 +302,108 @@ theorem vertexFactor_colShift_qqg_sum (t : Term Γ) (σ : Assign Γ) (ℓ : Full
     fun M hM => hM ▸ SU3.su3.traceless _, mul_zero]
   rfl
 
+/-- **[R.15c.1.h76]** The colour `δ` of a quark line through `k`, read at either end, vanishes when
+the two ends of the line carry different labels. -/
+theorem colDelta_ite_eq_zero (σ : Assign Γ) {k : Fin Γ.g.nH}
+    (hne : col3 (Γ.g.field k) (σ k).2 ≠ col3 (Γ.g.field (Γ.g.pair k)) (σ (Γ.g.pair k)).2)
+    (c : Prop) [Decidable c] :
+    (if col3 (Γ.g.field (Γ.g.pair (if c then k else Γ.g.pair k)))
+        (σ (Γ.g.pair (if c then k else Γ.g.pair k))).2 =
+      col3 (Γ.g.field (if c then k else Γ.g.pair k)) (σ (if c then k else Γ.g.pair k)).2
+      then (1 : ℂ) else 0) = 0 := by
+  by_cases hc : c
+  · rw [if_pos hc, if_neg (Ne.symm hne)]
+  · rw [if_neg hc, Γ.g.pair_invol, if_neg hne]
+
+/-- **[R.15c.1.h76] The colour `δ` of a quark line:** the line factor [GE.E10] of a quark-like
+half-edge whose two ends carry different colour labels is `0`. -/
+theorem lineFactor_eq_zero_of_col (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ)
+    {k : Fin Γ.g.nH} (hk : (Γ.g.field k).quarkLike = true)
+    (hne : col3 (Γ.g.field k) (σ k).2 ≠ col3 (Γ.g.field (Γ.g.pair k)) (σ (Γ.g.pair k)).2) :
+    lineFactor t σ ℓ η k = 0 := by
+  unfold lineFactor
+  dsimp only
+  split
+  all_goals first
+    | (rw [colDelta_ite_eq_zero σ hne, mul_zero])
+    | (exfalso; simp_all [FieldKind.quarkLike])
+
+/-- **[R.15c.1.h77] The colour `δ` of a pair projection:** a quark pair projection [GE.E10c] one
+of whose lines has ends with different colour labels gives `0`. -/
+theorem pairFactor_quark_eq_zero (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ)
+    (hL hR : Fin Γ.g.nH)
+    (hne : col3 (Γ.g.field (Γ.g.pair hL)) (σ (Γ.g.pair hL)).2 ≠ col3 (Γ.g.field hL) (σ hL).2 ∨
+      col3 (Γ.g.field (Γ.g.pair hR)) (σ (Γ.g.pair hR)).2 ≠ col3 (Γ.g.field hR) (σ hR).2) :
+    pairFactor t σ ℓ η (.quark hL hR) = 0 := by
+  unfold pairFactor quarkPairFactor
+  dsimp only
+  split <;> rcases hne with hne | hne <;> simp [hne]
+
+/-- **[R.15c.1.h78] Lines and pair projections force the colour `δ`:** if the gluon pair
+projections of `t` sit on non-quark lines, the product of the line factors and pair-projection
+factors of [GE.E13] vanishes at every `σ` whose labels differ at the two ends of a quark line. -/
+theorem linesPairs_eq_zero_of_col (hwf : Γ.g.WellFormed) (t : Term Γ) (σ : Assign Γ)
+    (ℓ : FullLoop Γ) (η : ℝ)
+    (hpp : ∀ hL hR, PairProj.gluon hL hR ∈ t.pairProj →
+      (Γ.g.field hL).quarkLike = false ∧ (Γ.g.field hR).quarkLike = false)
+    {k : Fin Γ.g.nH} (hk : (Γ.g.field k).quarkLike = true)
+    (hne : col3 (Γ.g.field k) (σ k).2 ≠ col3 (Γ.g.field (Γ.g.pair k)) (σ (Γ.g.pair k)).2) :
+    (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t),
+        lineFactor t σ ℓ η h) * (t.pairProj.map (pairFactor t σ ℓ η)).prod = 0 := by
+  have hql : ∀ x, (Γ.g.field (Γ.g.pair x)).quarkLike = (Γ.g.field x).quarkLike := fun x => by
+    rw [hwf.dual, FieldKind.quarkLike_dual]
+  have hpk : (Γ.g.field (Γ.g.pair k)).quarkLike = true := by rw [hql]; exact hk
+  have hne' : col3 (Γ.g.field (Γ.g.pair k)) (σ (Γ.g.pair k)).2 ≠
+      col3 (Γ.g.field (Γ.g.pair (Γ.g.pair k))) (σ (Γ.g.pair (Γ.g.pair k))).2 := by
+    rw [Γ.g.pair_invol]; exact Ne.symm hne
+  -- a pair projection containing a mismatched quark line vanishes
+  have hP : ∀ x, (Γ.g.field x).quarkLike = true →
+      col3 (Γ.g.field x) (σ x).2 ≠ col3 (Γ.g.field (Γ.g.pair x)) (σ (Γ.g.pair x)).2 →
+      ∀ p ∈ t.pairProj, x ∈ (match p with
+        | .quark hL hR => [hL, Γ.g.pair hL, hR, Γ.g.pair hR]
+        | .gluon hL hR => [hL, Γ.g.pair hL, hR, Γ.g.pair hR]) → pairFactor t σ ℓ η p = 0 := by
+    intro x hx hxne p hp hxp
+    cases p with
+    | quark hL hR =>
+      apply pairFactor_quark_eq_zero
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hxp
+      rcases hxp with rfl | rfl | rfl | rfl
+      · exact Or.inl (Ne.symm hxne)
+      · left; rw [Γ.g.pair_invol] at hxne; exact hxne
+      · exact Or.inr (Ne.symm hxne)
+      · right; rw [Γ.g.pair_invol] at hxne; exact hxne
+    | gluon hL hR =>
+      exfalso
+      obtain ⟨h1, h2⟩ := hpp hL hR hp
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hxp
+      rcases hxp with rfl | rfl | rfl | rfl
+      · rw [h1] at hx; exact Bool.false_ne_true hx
+      · rw [hql, h1] at hx; exact Bool.false_ne_true hx
+      · rw [h2] at hx; exact Bool.false_ne_true hx
+      · rw [hql, h2] at hx; exact Bool.false_ne_true hx
+  by_cases hm : k ∈ pairEdges t ∨ Γ.g.pair k ∈ pairEdges t
+  · apply mul_eq_zero_of_right
+    apply List.prod_eq_zero
+    simp only [pairEdges, List.mem_flatMap] at hm
+    rcases hm with ⟨p, hp, hkp⟩ | ⟨p, hp, hkp⟩
+    · exact List.mem_map.mpr ⟨p, hp, hP k hk hne p hp hkp⟩
+    · exact List.mem_map.mpr ⟨p, hp, hP _ hpk hne' p hp hkp⟩
+  · apply mul_eq_zero_of_left
+    push_neg at hm
+    have hkne : k ≠ Γ.g.pair k := by
+      intro h
+      have hd := hwf.dual k
+      rw [← h] at hd
+      revert hk hd
+      generalize Γ.g.field k = F
+      cases F <;> simp [FieldKind.dual, FieldKind.quarkLike]
+    rcases lt_or_gt_of_ne hkne with hlt | hlt
+    · exact Finset.prod_eq_zero (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlt, hm.1⟩)
+        (lineFactor_eq_zero_of_col t σ ℓ η hk hne)
+    · refine Finset.prod_eq_zero (i := Γ.g.pair k)
+        (Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [Γ.g.pair_invol]; exact hlt, hm.2⟩) ?_
+      exact lineFactor_eq_zero_of_col t σ ℓ η hpk hne'
+
 end GE
 
 end DISFact
