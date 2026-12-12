@@ -44,7 +44,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
 | R.15c.1.h27 | `DISFact.card_gPower_pos_le` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | Coupling-power count |
-| R.15c.1.h28 | `DISFact.gPower_kind_le` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | One vertex, one power |
 | R.15c.1.h1 | `DISFact.DR.powerSum_map_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
 | R.15c.1.h2 | `DISFact.DR.powerSumIntegral_map_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
 | R.15c.1.h3 | `DISFact.DR.RadialAdmissible.constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | def | def |  |

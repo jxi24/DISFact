@@ -104,14 +104,4 @@ theorem card_gPower_pos_le {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGrap
           fun _ _ _ => Nat.zero_le _
     _ = Γ.g.gPower := rfl
 
-/-- **[R.15c.1.h28] One vertex, one power:** in a DIS cut graph with `gPower = k`, every vertex
-carries at most `g_s^k` ([G.8]). At `k ≤ 1` this excludes `gggg` and every counterterm vertex. -/
-theorem gPower_kind_le {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k) (v : Fin Γ.g.nV) :
-    (Γ.g.kind v).gPower ≤ k := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
-  obtain ⟨-, rfl⟩ := hΓ
-  unfold FGraph.gPower
-  exact Finset.single_le_sum (f := fun w => (Γ.g.kind w).gPower)
-    (fun _ _ => Nat.zero_le _) (Finset.mem_univ v)
-
 end DISFact
