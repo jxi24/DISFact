@@ -47,6 +47,23 @@ theorem VertexKind.countP_facts (k : VertexKind nf) {sig : Multiset (FieldKind n
       Multiset.countP_zero]
     simp [FieldKind.quarkLike, VertexKind.gPower] <;> omega
 
+/-- **[R.15c.1.h35] Leg counts by `g_s` power** [G.7], [G.8], [G.9a]: a vertex kind other than
+`pdfOp` (counterterm orders `≥ 1`) without a power of `g_s` is a photon vertex; a photon vertex
+has two legs; a kind with at most one power of `g_s` has at most three legs. -/
+theorem VertexKind.gPower_facts (k : VertexKind nf) {sig : Multiset (FieldKind nf)}
+    (hsig : k.signature = some sig) (hct : ∀ j, k.ctOrder = some j → 1 ≤ j)
+    (hpdf : ∀ a, k ≠ .pdfOp a) :
+    (k.gPower = 0 → k.photonFlavor.isSome) ∧ (k.photonFlavor.isSome → Multiset.card sig = 2) ∧
+      (k.gPower ≤ 1 → Multiset.card sig ≤ 3) := by
+  cases k with
+  | pdfOp a => exact absurd rfl (hpdf a)
+  | target => simp [VertexKind.signature] at hsig
+  | _ =>
+    simp only [VertexKind.signature, Option.some.injEq] at hsig
+    subst hsig
+    simp only [VertexKind.ctOrder, Option.some.injEq, forall_eq'] at hct
+    simp [VertexKind.gPower] <;> omega
+
 namespace FGraph
 
 variable {G : FGraph nf}
@@ -272,6 +289,204 @@ theorem two_le_card_gPower_of_selfEnergy {Γ : CutGraph nf} (hwf : Γ.g.WellForm
     · rw [Γ.g.pair_invol]
   obtain ⟨t, ht⟩ := htgt
   exact hTa.1 (FGraph.eq_of_isolated hwf hiso t ▸ ht)
+
+/-- **[R.15c.1.h36] Two vertices with a power of `g_s`** give `gPower ≥ 2` [G.12]. -/
+theorem two_le_gPower_of_ne {G : FGraph nf} {x y : Fin G.nV} (hxy : x ≠ y)
+    (hx : 0 < (G.kind x).gPower) (hy : 0 < (G.kind y).gPower) : 2 ≤ G.gPower := by
+  classical
+  calc 2 ≤ ∑ v ∈ ({x, y} : Finset _), (G.kind v).gPower := by
+        rw [Finset.sum_pair hxy]; omega
+    _ ≤ ∑ v, (G.kind v).gPower :=
+        Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ => Nat.zero_le _
+    _ = G.gPower := rfl
+
+/-- **[R.15c.1.h37] No current-vertex UV entry at `gPower ≤ 1`:** a DIS cut graph with
+`gPower ≤ 1` has no `.vertex` entry in [GE.19a] `uvSubsOf R` (any routing `R`). The loop's three
+uncut lines off the target would have to end on the photon vertex `C` of one line and on the one
+vertex `N` carrying `g_s` (the other photon vertex is on the other side of the cut), and `C`, `N`
+have only `2 + 3 < 6` legs. -/
+theorem uvSub_kind_ne_vertex {Γ : CutGraph nf} (hdis : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (R : MomentumRouting Γ) {e : UVSub Γ} (he : e ∈ uvSubsOf R) : e.kind ≠ .vertex := by
+  classical
+  intro hkv
+  have hwf := hdis.wf
+  -- the loop's half-edges
+  obtain ⟨hnt, hside, hcard6, h0, hc0, hph0⟩ :
+      (∀ h, R.loopCoeff h e.loop ≠ 0 → Γ.g.kind (Γ.g.vtx h) ≠ .target) ∧
+      (∀ h, R.loopCoeff h e.loop ≠ 0 → Γ.side (Γ.g.vtx h) = Γ.side (Γ.g.vtx (Γ.g.pair h))) ∧
+      6 ≤ (Finset.univ.filter fun h => R.loopCoeff h e.loop ≠ 0).card ∧
+      ∃ h0, R.loopCoeff h0 e.loop ≠ 0 ∧ (Γ.g.kind (Γ.g.vtx h0)).photonFlavor.isSome := by
+    unfold uvSubsOf at he
+    obtain ⟨u, -, hu⟩ := List.mem_filterMap.mp he
+    dsimp only at hu
+    set L := (List.finRange Γ.g.nH).filter
+      (fun h => decide (h < Γ.g.pair h) && R.loopCoeff h u != 0) with hL
+    have hmem : ∀ h, h ∈ L ↔ h < Γ.g.pair h ∧ R.loopCoeff h u ≠ 0 := by
+      intro h
+      simp [hL]
+    split_ifs at hu with h1 h2 h3 <;> first | (simp at hu; done) | cases Option.some.inj hu
+    all_goals try (simp at hkv; done)
+    simp only [Bool.or_eq_true, List.any_eq_true, not_or, not_exists, not_and, beq_iff_eq]
+      at h1
+    simp only [Bool.and_eq_true, beq_iff_eq, List.any_eq_true, Bool.or_eq_true,
+      Option.isSome_iff_exists] at h3
+    obtain ⟨hlen, c, hcL, hcC⟩ := h3
+    have hpc : ∀ h, R.loopCoeff h u ≠ 0 → R.loopCoeff (Γ.g.pair h) u ≠ 0 := fun h hh => by
+      rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+    -- every half-edge of the loop is a line of `L` or the partner of one
+    have hLor : ∀ h, R.loopCoeff h u ≠ 0 → h ∈ L ∨ Γ.g.pair h ∈ L := by
+      intro h hh
+      rcases lt_trichotomy h (Γ.g.pair h) with hlt | heq | hgt
+      · exact Or.inl ((hmem h).mpr ⟨hlt, hh⟩)
+      · exact absurd heq.symm (hwf.no_external h)
+      · exact Or.inr ((hmem _).mpr ⟨by rwa [Γ.g.pair_invol], hpc h hh⟩)
+    refine ⟨fun h hh => ?_, fun h hh => ?_, ?_, ?_⟩
+    · rcases hLor h hh with hL' | hL'
+      · exact (h1.1 h hL').1
+      · have := (h1.1 _ hL').2
+        rwa [Γ.g.pair_invol] at this
+    · have key : ∀ h ∈ L, Γ.side (Γ.g.vtx h) = Γ.side (Γ.g.vtx (Γ.g.pair h)) := by
+        intro h hL'
+        have hcut := h1.2 h hL'
+        have hnt := h1.1 h hL'
+        simp only [Canon.isCut, Bool.and_eq_true, bne_iff_ne, ne_eq, not_and,
+          not_not] at hcut
+        exact hcut hnt
+      rcases hLor h hh with hL' | hL'
+      · exact key h hL'
+      · have := key _ hL'
+        rw [Γ.g.pair_invol] at this
+        exact this.symm
+    · have hnd : L.Nodup := (List.nodup_finRange _).filter _
+      have hinj : Function.Injective Γ.g.pair := fun x y hxy => by
+        rw [← Γ.g.pair_invol x, hxy, Γ.g.pair_invol]
+      have hdisj : Disjoint L.toFinset (L.toFinset.image Γ.g.pair) := by
+        rw [Finset.disjoint_left]
+        intro x hx hx'
+        obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hx'
+        rw [List.mem_toFinset] at hx hy
+        have h1 := ((hmem _).mp hx).1
+        have h2 := ((hmem _).mp hy).1
+        rw [Γ.g.pair_invol] at h1
+        exact absurd (h1.trans h2) (lt_irrefl _)
+      calc 6 = (L.toFinset ∪ L.toFinset.image Γ.g.pair).card := by
+            rw [Finset.card_union_of_disjoint hdisj, Finset.card_image_of_injective _ hinj,
+              List.toFinset_card_of_nodup hnd, hlen]
+        _ ≤ _ := Finset.card_le_card (by
+            intro x hx
+            simp only [Finset.mem_union, List.mem_toFinset, Finset.mem_image] at hx
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+            rcases hx with hx | ⟨y, hy, rfl⟩
+            · exact ((hmem x).mp hx).2
+            · exact hpc y ((hmem y).mp hy).2)
+    · have hcc := ((hmem c).mp hcL).2
+      rcases hcC with ⟨f, hf⟩ | ⟨f, hf⟩
+      · exact ⟨c, hcc, by rw [hf]; rfl⟩
+      · exact ⟨Γ.g.pair c, hpc c hcc, by rw [hf]; rfl⟩
+  set u := e.loop
+  -- local facts
+  have hpdf : ∀ v a, Γ.g.kind v ≠ .pdfOp a := hdis.no_pdfOp
+  have htgt : ∃ t, Γ.g.kind t = .target := by
+    obtain ⟨t, ht⟩ := Finset.card_pos.mp (hdis.one_target ▸ Nat.one_pos)
+    exact ⟨t, (Finset.mem_filter.mp ht).2⟩
+  have hle1 : ∀ v, (Γ.g.kind v).gPower ≤ 1 := fun v => (Γ.g.gPower_kind_le v).trans hk
+  have hone : ∀ x y, 0 < (Γ.g.kind x).gPower → 0 < (Γ.g.kind y).gPower → x = y := by
+    intro x y hx hy
+    by_contra hxy
+    have := two_le_gPower_of_ne hxy hx hy
+    omega
+  have hcardH : ∀ v sig, (Γ.g.kind v).signature = some sig →
+      (Γ.g.halfEdgesAt v).card = Multiset.card sig := by
+    intro v sig hsig
+    rcases hwf.signature v sig hsig with h | ⟨c, hc, -⟩
+    · rw [← h, Multiset.card_map, Finset.card_val]
+    · exact absurd hc (hpdf _ c)
+  have hphoton : ∀ x y, (Γ.g.kind x).photonFlavor.isSome → (Γ.g.kind y).photonFlavor.isSome →
+      x ≠ y → Γ.side x ≠ Γ.side y := by
+    obtain ⟨f, f', v, w, hvw, -, -, hsv, hsw, huniq⟩ := hdis.currents
+    intro x y hx hy hxy
+    obtain ⟨fx, hfx⟩ := Option.isSome_iff_exists.mp hx
+    obtain ⟨fy, hfy⟩ := Option.isSome_iff_exists.mp hy
+    rcases huniq x fx hfx with rfl | rfl <;> rcases huniq y fy hfy with rfl | rfl
+    · exact absurd rfl hxy
+    · rw [hsv, hsw]; decide
+    · rw [hsv, hsw]; decide
+    · exact absurd rfl hxy
+  have cons2 : ∀ h0, R.loopCoeff h0 u ≠ 0 →
+      ∃ h1, h1 ≠ h0 ∧ Γ.g.vtx h1 = Γ.g.vtx h0 ∧ R.loopCoeff h1 u ≠ 0 := by
+    intro h0 hc
+    by_contra hno
+    push Not at hno
+    have hsum := congrFun (R.cons_loop (Γ.g.vtx h0)) u
+    rw [Finset.sum_apply, Finset.sum_eq_single h0, Pi.zero_apply] at hsum
+    · exact hc hsum
+    · intro h1 hh1 hne
+      exact hno h1 hne (by simpa [FGraph.halfEdgesAt] using hh1)
+    · intro hn
+      simp [FGraph.halfEdgesAt] at hn
+  -- a loop line at a photon vertex ends on a vertex carrying `g_s`, on the same side
+  have P : ∀ h, R.loopCoeff h u ≠ 0 → (Γ.g.kind (Γ.g.vtx h)).photonFlavor.isSome →
+      0 < (Γ.g.kind (Γ.g.vtx (Γ.g.pair h))).gPower := by
+    intro h hh hph
+    obtain ⟨h1, hne, hv, -⟩ := cons2 h hh
+    obtain ⟨sig, hsig, -⟩ := VertexKind.signature_card_le _ (hnt h hh)
+    have F := VertexKind.gPower_facts _ hsig (hwf.ct_pos _) (hpdf _)
+    have hsub : ({h, h1} : Finset _) ⊆ Γ.g.halfEdgesAt (Γ.g.vtx h) := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl <;> simp [FGraph.halfEdgesAt, hv]
+    have heq := Finset.eq_of_subset_of_card_le hsub
+      (by rw [hcardH _ _ hsig, F.2.1 hph, Finset.card_pair hne.symm])
+    have hY : Γ.g.vtx (Γ.g.pair h) ≠ Γ.g.vtx h := by
+      intro hY
+      have hm : Γ.g.pair h ∈ ({h, h1} : Finset _) := by
+        rw [heq]; simp [FGraph.halfEdgesAt, hY]
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with hm | hm
+      · exact hwf.no_external h hm
+      · obtain ⟨t, ht⟩ := htgt
+        refine hnt h hh (FGraph.eq_of_isolated hwf (v := Γ.g.vtx h) (fun z hz => ?_) t ▸ ht)
+        have : z ∈ ({h, h1} : Finset _) := by rw [heq]; simp [FGraph.halfEdgesAt, hz]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at this
+        rcases this with rfl | rfl
+        · exact hY
+        · rw [← hm, Γ.g.pair_invol]
+    by_contra hg
+    obtain ⟨sigY, hsigY, -⟩ := VertexKind.signature_card_le _
+      (by have := hnt _ (by rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh)
+          exact this)
+    have FY := VertexKind.gPower_facts _ hsigY (hwf.ct_pos _) (hpdf _)
+    exact hphoton _ _ hph (FY.1 (by omega)) hY.symm (hside h hh)
+  -- every half-edge of the loop sits at `C` or at `N`
+  set C := Γ.g.vtx h0
+  set N := Γ.g.vtx (Γ.g.pair h0)
+  have hN := P h0 hc0 hph0
+  have hCN : Γ.side N = Γ.side C := (hside h0 hc0).symm
+  have hsub : (Finset.univ.filter fun h => R.loopCoeff h u ≠ 0) ⊆
+      Γ.g.halfEdgesAt C ∪ Γ.g.halfEdgesAt N := by
+    intro h hh
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hh
+    simp only [Finset.mem_union, FGraph.halfEdgesAt, Finset.mem_filter, Finset.mem_univ,
+      true_and]
+    by_cases hg : 0 < (Γ.g.kind (Γ.g.vtx h)).gPower
+    · exact Or.inr (hone _ _ hg hN)
+    obtain ⟨sig, hsig, -⟩ := VertexKind.signature_card_le _ (hnt h hh)
+    have F := VertexKind.gPower_facts _ hsig (hwf.ct_pos _) (hpdf _)
+    have hph := F.1 (by omega)
+    by_contra hno
+    push Not at hno
+    have hN' := P h hh hph
+    have := hone _ _ hN' hN
+    exact hphoton _ _ hph hph0 hno.1 (by rw [hside h hh, this, hCN])
+  obtain ⟨sigC, hsigC, -⟩ := VertexKind.signature_card_le _ (hnt h0 hc0)
+  obtain ⟨sigN, hsigN, -⟩ := VertexKind.signature_card_le _
+    (hnt _ (by rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hc0))
+  have FC := VertexKind.gPower_facts _ hsigC (hwf.ct_pos _) (hpdf _)
+  have FN := VertexKind.gPower_facts _ hsigN (hwf.ct_pos _) (hpdf _)
+  have := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+  rw [hcardH _ _ hsigC, hcardH _ _ hsigN, FC.2.1 hph0] at this
+  have := FN.2.2 (hle1 _)
+  omega
 
 end GE
 
