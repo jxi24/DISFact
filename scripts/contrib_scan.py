@@ -27,7 +27,7 @@ ATTR_RE = re.compile(r"@\[[^\]]*\b(command_elab|term_elab|tactic|macro|builtin_\
                      r"implemented_by|export|csimp|init|builtin_init)\b")
 SETOPT_RE = re.compile(r"\bset_option\s+([\w.]+)")
 IMPORT_RE = re.compile(r"^\s*(?:public\s+|meta\s+)*import\s+([\w.]+)", re.M)
-ALLOWED_OPTS = ("maxHeartbeats", "maxRecDepth", "synthInstance.")
+ALLOWED_OPTS = ("maxHeartbeats", "maxRecDepth", "synthInstance.", "linter.")
 
 
 def git(repo, *args):

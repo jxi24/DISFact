@@ -55,7 +55,7 @@ project lead. A public task is one declaration whose statement is frozen and who
 - Forbidden in added code: `sorry`, `axiom`, `admit`, `native_decide`, `implemented_by`,
   `#eval`, `run_cmd`, `initialize`, `macro`, `syntax`, `elab`, `notation` (and `infix`,
   `prefix`, `macro_rules`), `unsafe`, `extern`, `meta`, `#exit`, new imports outside `Mathlib`
-  and `DISFact`, and `set_option` other than `maxHeartbeats`, `maxRecDepth`, `synthInstance.*`.
+  and `DISFact`, and `set_option` other than `maxHeartbeats`, `maxRecDepth`, `synthInstance.*`, `linter.*` (linters only emit warnings).
   The CI scan rejects these.
 - Never invent Mathlib names. Search with `exact?`, `apply?`, `rw?`, and by grepping
   `.lake/packages/mathlib`; confirm every name by compiling.
