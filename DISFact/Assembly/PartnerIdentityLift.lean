@@ -619,6 +619,50 @@ theorem preIntegrandD_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
   rw [← sum_ctQuarkRight f k hk R H.loops]
   rfl
 
+/-- **[R.15a.3.p2j.h53] The fixed-`η` pre-integrand identity, left side** (B61 step 2): at
+regulated direction `0`, if the target legs and the cut lines of the two left handbags carry the
+same momenta, the pre-integrand [GE.E26] of the `ctQuark` handbag is `−k²/(k² + iη)` times that
+of its `ctCurrent` partner, up to the ratio of the labelling factors. -/
+theorem preIntegrandD_ctQuarkLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkLeft f)) (R' : MomentumRouting (ctCurrentLeft f))
+    (H : HardSplit (ctQuarkLeft f)) (H' : HardSplit (ctCurrentLeft f)) (hH : H.dir = 0) (hH' : H'.dir = 0)
+    (hm0 : (Term.base k R).vertexMom 0 H.loops = (Term.base k R').vertexMom 0 H'.loops)
+    (hm1 : (Term.base k R).vertexMom 1 H.loops = (Term.base k R').vertexMom 1 H'.loops)
+    (hcut : (Term.base k R).propMom 2 H.loops = (Term.base k R').propMom 2 H'.loops)
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+        (-selfRatio true ((Term.base k R).propMom 6 H.loops) η) *
+          preIntegrandD (Term.base k R') H' η d := by
+  rw [preIntegrandD_ctQuarkLeft f k hk R H hH, preIntegrandD_ctCurrentLeft f k hk R' H' hH', hm0, hm1, hcut]
+  simp only [Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  simp only [Nat.factorial, Nat.succ_eq_add_one]
+  push_cast
+  ring
+
+/-- **[R.15a.3.p2j.h54] The fixed-`η` pre-integrand identity, right side** (B61 step 2): at
+regulated direction `0`, if the target legs and the cut lines of the two right handbags carry the
+same momenta, the pre-integrand [GE.E26] of the `ctQuark` handbag is `−k²/(k² − iη)` times that
+of its `ctCurrent` partner, up to the ratio of the labelling factors. -/
+theorem preIntegrandD_ctQuarkRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkRight f)) (R' : MomentumRouting (ctCurrentRight f))
+    (H : HardSplit (ctQuarkRight f)) (H' : HardSplit (ctCurrentRight f)) (hH : H.dir = 0) (hH' : H'.dir = 0)
+    (hm0 : (Term.base k R).vertexMom 0 H.loops = (Term.base k R').vertexMom 0 H'.loops)
+    (hm1 : (Term.base k R).vertexMom 1 H.loops = (Term.base k R').vertexMom 1 H'.loops)
+    (hcut : (Term.base k R).propMom 2 H.loops = (Term.base k R').propMom 2 H'.loops)
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+        (-selfRatio false ((Term.base k R).propMom 4 H.loops) η) *
+          preIntegrandD (Term.base k R') H' η d := by
+  rw [preIntegrandD_ctQuarkRight f k hk R H hH, preIntegrandD_ctCurrentRight f k hk R' H' hH', hm0, hm1, hcut]
+  simp only [Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun x _ => ?_
+  simp only [Nat.factorial, Nat.succ_eq_add_one]
+  push_cast
+  ring
+
 end CtGraphs
 
 end DISFact
