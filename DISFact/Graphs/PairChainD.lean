@@ -22,18 +22,23 @@ namespace GE
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-/-- **[GE.15.pp1]** The four-dimensional quark pair-projection factor [GE.E10c] is its spin part
-[GE.E24v] at the assignment's spin labels times the colour `δ`s of the two lines. -/
+/-- **[GE.15.pp1]** The four-dimensional quark pair-projection factor [GE.E10c] is the spin part
+[GE.E24v] of its fermion-flow orientation [GE.E10c.h1] at the assignment's spin labels times the
+colour `δ`s of the two lines.
+
+Old → new (Q-B61-antiq (a), project lead 2026-12-11; helper statement adjusted): old right side
+`pairSpinFactor … (.quark hL hR) * …` (false for antiquark targets after the change of [GE.E10c])
+→ `pairSpinFactor … (pairFlow (.quark hL hR)) * …`; the same for quark targets. -/
 theorem pairFactor_quark_eq (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ)
     (hL hR : Fin Γ.g.nH) :
     pairFactor t σ ℓ η (.quark hL hR) =
-      pairSpinFactor t ℓ η (fun k => spin4 (Γ.g.field k) (σ k).1) (.quark hL hR) *
+      pairSpinFactor t ℓ η (fun k => spin4 (Γ.g.field k) (σ k).1) (pairFlow (.quark hL hR)) *
         ((if col3 (Γ.g.field (Γ.g.pair hL)) (σ (Γ.g.pair hL)).2 = col3 (Γ.g.field hL) (σ hL).2
             then 1 else 0) *
           (if col3 (Γ.g.field (Γ.g.pair hR)) (σ (Γ.g.pair hR)).2 = col3 (Γ.g.field hR) (σ hR).2
             then 1 else 0)) := by
-  simp only [pairFactor, pairSpinFactor]
-  ring
+  simp only [pairFactor, pairFlow]
+  split <;> simp only [quarkPairFactor, pairSpinFactor] <;> ring
 
 /-- **[GE.15.pp2]** A term without pair projection is outside the scope of [GE.E24u]. -/
 theorem pairChain_of_pairProj_nil (t : Term Γ) (h : t.pairProj = []) : pairChain t = none := by
