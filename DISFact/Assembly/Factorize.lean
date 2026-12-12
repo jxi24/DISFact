@@ -1,5 +1,6 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
+import DISFact.Assembly.PartnerIdentityRegroup
 import DISFact.Assembly.UVCancel
 import DISFact.Subtraction.Remainder
 import DISFact.Regions.TargetTop
@@ -605,7 +606,7 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
           regionValueD ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr ε = 0) := by
   sorry
 
-/-- **[R.15a.3.p2f] (TODO) The counterterm graphs' own values and region terms cancel** (B53 route
+/-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel** (B53 route
 (i), B54; region terms added by B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09, old
 statement: the first conjunct only): for a
 valid MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` the dim-reg values
@@ -626,7 +627,37 @@ theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
           GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0) ∧
       ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
           regionValueD ren.ct T Γ i x Q μr ε = 0 := by
-  sorry
+  classical
+  have hJ := Filter.eventually_all.mpr fun f => ctHandbag_partner_sum_eq_zero ren hren T hT f i x hμr
+  filter_upwards [hJ] with Q hQ
+  filter_upwards [Filter.eventually_all.mpr hQ] with ε hε
+  have hnot (Γ : CutGraph th.nf) (h : ∀ f c, Γ ∉ CtGraphs.labellings (CtGraphs.rep f c)) (f) :
+      Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentLeft f) ∧
+        Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentRight f) ∧
+        Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkLeft f) ∧
+        Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f) :=
+    ⟨h f 0, h f 1, h f 2, h f 3⟩
+  have hrel (f : Fin th.nf) (c : Fin 4) {Γ : CutGraph th.nf}
+      (hΓ : Γ ∈ CtGraphs.labellings (CtGraphs.rep f c)) :
+      ∃ σV σH, Γ = (CtGraphs.rep f c).relabel σV σH := by
+    obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp hΓ
+    exact ⟨σ.1, σ.2, rfl⟩
+  refine ⟨CtGraphs.sum_filter_eq_zero_of_pairs _ ?_ ?_ ?_,
+    CtGraphs.sum_filter_eq_zero_of_pairs _ ?_ ?_ ?_⟩
+  · intro Γ hΓ h
+    obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
+    exact (evalD_disExpr_ct_of_not_mem_labellings ren T hm hc (hnot Γ h) i x Q μr ε).1
+  · intro f c Γ hΓ
+    obtain ⟨σV, σH, rfl⟩ := hrel f c hΓ
+    exact (evalD_disExpr_ctHandbag_relabel ren T f (CtGraphs.rep_cases f c) σV σH i x Q μr ε).1
+  · exact fun f => ⟨(hε f).1, (hε f).2.1⟩
+  · intro Γ hΓ h
+    obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
+    exact (evalD_disExpr_ct_of_not_mem_labellings ren T hm hc (hnot Γ h) i x Q μr ε).2
+  · intro f c Γ hΓ
+    obtain ⟨σV, σH, rfl⟩ := hrel f c hΓ
+    exact (evalD_disExpr_ctHandbag_relabel ren T f (CtGraphs.rep_cases f c) σV σH i x Q μr ε).2
+  · exact fun f => ⟨(hε f).2.2.1, (hε f).2.2.2⟩
 
 /-- **[R.15a.3.p2e] The region terms of the counterterm graphs cancel in the sum** (B54; restated
 by B61, decision (i), project lead 2026-12-09): for a valid MS-bar scheme and a target with [H3]
