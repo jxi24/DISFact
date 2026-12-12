@@ -1,5 +1,6 @@
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.Factorize
+import DISFact.Graphs.LowOrderUV
 
 /-!
 # [R.15c.1] at `gPower ≤ 1`: the trivial terms
@@ -103,5 +104,21 @@ theorem card_gPower_pos_le {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGrap
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
           fun _ _ _ => Nat.zero_le _
     _ = Γ.g.gPower := rfl
+
+/-- **[R.15c.1.h34] No quark self-energy at `gPower ≤ 1`:** for a DIS cut graph with `k ≤ 1` and
+any routing `R`, no entry of [GE.19a] `uvSubsOf R` is a `.selfEnergy` (it would need two vertices
+carrying a power of `g_s`, [R.15c.1.h32], against [R.15c.1.h27]). -/
+theorem uvSubsOf_kind_ne_selfEnergy {nf k : ℕ} (hk : k ≤ 1) {Γ : CutGraph nf}
+    (hΓ : Γ ∈ disGraphs nf k) (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ}
+    (he : e ∈ GE.uvSubsOf R) : e.kind ≠ .selfEnergy := by
+  intro hse
+  have hcard := card_gPower_pos_le hΓ
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨hdis, -⟩ := hΓ
+  have htgt : ∃ t, Γ.g.kind t = .target := by
+    obtain ⟨t, ht⟩ := Finset.card_pos.mp (hdis.one_target ▸ Nat.one_pos)
+    exact ⟨t, (Finset.mem_filter.mp ht).2⟩
+  have := GE.two_le_card_gPower_of_selfEnergy hdis.wf htgt hdis.no_pdfOp R he hse
+  omega
 
 end DISFact
