@@ -60,6 +60,7 @@ import DISFact.Graphs.FermionChain
 import DISFact.Graphs.CDR
 import DISFact.Graphs.OfMatrix
 import DISFact.Graphs.Uncross
+import DISFact.Graphs.ElimPoly
 import DISFact.Graphs.CDREps
 import DISFact.Graphs.CDREpsMoments
 import DISFact.Graphs.Model.SM
