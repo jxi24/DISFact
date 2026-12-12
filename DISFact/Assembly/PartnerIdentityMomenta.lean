@@ -161,8 +161,449 @@ theorem termEvalDAt_base_of_oneCut (k : Kin nf) (R : MomentumRouting Γ) (c : Fi
     Complex.ofReal_one, one_mul]
   rw [volume_pi, Measure.pi_of_empty _ 0, integral_dirac]
 
+/-- **[R.15a.3.p2j.h64]** If every half-edge has loop-`j` coefficient `±` that of `h₀`, the
+coefficient of `h₀` is `±1` (the coordinate half-edge has coefficient `1`). -/
+theorem loopCoeff_eq_pm_one (R : MomentumRouting Γ) (j : Fin Γ.g.loops) (h₀ : Fin Γ.g.nH)
+    (hall : ∀ h, R.loopCoeff h j = R.loopCoeff h₀ j ∨ R.loopCoeff h j = -R.loopCoeff h₀ j) :
+    R.loopCoeff h₀ j = 1 ∨ R.loopCoeff h₀ j = -1 := by
+  have hc := congrFun (R.coord_loop j) j
+  simp only [Pi.single_eq_same] at hc
+  rcases hall (R.coord j) with h | h <;> omega
+
+/-- **[R.15a.3.p2j.h65]** Half-edges with equal coefficients carry equal momenta. -/
+theorem lineMomentum_congr (R : MomentumRouting Γ) (q : LC) (h h' : Fin Γ.g.nH)
+    (hl : ∀ j, R.loopCoeff h j = R.loopCoeff h' j) (hq : R.qCoeff h = R.qCoeff h')
+    (L : FullLoop Γ) : lineMomentum R q h L = lineMomentum R q h' L := by
+  have e : R.loopCoeff h = R.loopCoeff h' := funext hl
+  simp only [lineMomentum, e, hq]
+
+/-- **[R.15a.3.p2j.h66] Light-front part of a line momentum** at the light-front loop variables
+(it does not depend on the minus components). -/
+noncomputable def lfMom (R : MomentumRouting Γ) (q : LC) (h : Fin Γ.g.nH) (ℓ : LoopMomenta Γ) :
+    LF.Momentum :=
+  ((lineMomentum R q h (fullOf ℓ 0)).plus, (lineMomentum R q h (fullOf ℓ 0)).perp)
+
+/-- **[R.15a.3.p2j.h67]** With one loop, [R.15a.3.p2j.h66] is affine in the loop variables. -/
+theorem lfMom_eq (R : MomentumRouting Γ) (q : LC) (h : Fin Γ.g.nH) (j0 : Fin Γ.g.loops)
+    (hj : ∀ j, j = j0) (ℓ : LoopMomenta Γ) :
+    lfMom R q h ℓ = (R.loopCoeff h j0 : ℝ) • ℓ j0 + (R.qCoeff h : ℝ) • (q.plus, q.perp) := by
+  have hsum : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ.g.loops → M), ∑ j, g j = g j0 :=
+    fun _ _ g => Fintype.sum_eq_single j0 (fun j h => (h (hj j)).elim)
+  refine Prod.ext ?_ ?_ <;>
+    simp [lfMom, lineMomentum, lcAdd, zlin, lcZsmul, fullOf, hsum, smul_eq_mul]
+
+/-- **[R.15a.3.p2j.h68] Momenta of a handbag at the solved momenta:** the cut line (`c`) is on
+shell at the light-front part `p` of its momentum; the target legs `h0`, `h1` carry `p − q` and
+`−(p − q)` (conservation). -/
+theorem handbag_moms (k : Kin nf) (R : MomentumRouting Γ) (c h0 h1 : Fin Γ.g.nH)
+    (j0 : Fin Γ.g.loops) (hj : ∀ j, j = j0) (hc : cutReps (Γ := Γ) = [c])
+    (ha : R.loopCoeff c j0 = 1 ∨ R.loopCoeff c j0 = -1) (heik : eikCoord R j0 = false)
+    (hl1 : ∀ j, R.loopCoeff h1 j = -R.loopCoeff h0 j) (hq1 : R.qCoeff h1 = -R.qCoeff h0)
+    (hl0 : ∀ j, R.loopCoeff h0 j = R.loopCoeff c j) (hq0 : R.qCoeff h0 = R.qCoeff c + -1)
+    (ℓ : LoopMomenta Γ) :
+    (Term.base k R).propMom c (assembleD (Term.base k R) 0 0 ℓ 0) = LF.onShell (lfMom R k.q c ℓ) ∧
+    (Term.base k R).vertexMom h0 (assembleD (Term.base k R) 0 0 ℓ 0) =
+      lcAdd (LF.onShell (lfMom R k.q c ℓ)) (lcZsmul (-1) k.q) ∧
+    (Term.base k R).vertexMom h1 (assembleD (Term.base k R) 0 0 ℓ 0) =
+      lcNeg (lcAdd (LF.onShell (lfMom R k.q c ℓ)) (lcZsmul (-1) k.q)) := by
+  have hne : (Term.base k R).route.loopCoeff c j0 ≠ 0 := by
+    rcases ha with h | h <;> simp [Term.base, h]
+  have hp : lineMomentum R k.q c (assembleD (Term.base k R) 0 0 ℓ 0) =
+      LF.onShell (lfMom R k.q c ℓ) :=
+    lineMomentum_assembleD_of_oneCut (Term.base k R) c j0 hj hc hne heik 0 ℓ 0
+  have h0e : lineMomentum R k.q h0 (assembleD (Term.base k R) 0 0 ℓ 0) =
+      lcAdd (LF.onShell (lfMom R k.q c ℓ)) (lcZsmul (-1) k.q) := by
+    rw [lineMomentum_of_shift R k.q h0 c (-1) hl0 hq0, hp]
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [Term.propMom, Term.base, MomSub.id_apply] using hp
+  · simpa [Term.vertexMom, Term.base, MomSub.id_apply] using h0e
+  · simp only [Term.vertexMom, Term.base, MomSub.id_apply]
+    rw [lineMomentum_of_neg R k.q h1 h0 hl1 hq1]
+    exact congrArg lcNeg h0e
+
+/-- **[R.15a.3.p2j.h69] Affine change of variables** on one-point loop spaces: `ℓ ↦ ±ℓ + w`
+preserves Lebesgue measure. -/
+theorem integral_comp_affine_loop {ι ι' : Type*} [Fintype ι] [Fintype ι'] (i0 : ι)
+    (hi : ∀ i, i = i0) (i0' : ι') (hi' : ∀ i, i = i0') (G : (ι' → LF.Momentum) → ℂ) (s : ℝ)
+    (hs : s = 1 ∨ s = -1) (w : LF.Momentum) :
+    ∫ ℓ : ι → LF.Momentum, G (fun _ => s • ℓ i0 + w) = ∫ ℓ' : ι' → LF.Momentum, G ℓ' := by
+  letI : Unique ι := ⟨⟨i0⟩, hi⟩
+  letI : Unique ι' := ⟨⟨i0'⟩, hi'⟩
+  have e : (inferInstance : Fintype ι) = Unique.fintype := Subsingleton.elim _ _
+  have e' : (inferInstance : Fintype ι') = Unique.fintype := Subsingleton.elim _ _
+  subst e e'
+  have h1 : ∫ ℓ : ι → LF.Momentum, G (fun _ => s • ℓ i0 + w) =
+      ∫ x : LF.Momentum, G (fun _ => s • x + w) :=
+    (volume_preserving_funUnique ι LF.Momentum).integral_comp' (fun x => G (fun _ => s • x + w))
+  have h2 : ∫ ℓ' : ι' → LF.Momentum, G ℓ' = ∫ x : LF.Momentum, G (fun _ => x) := by
+    rw [← (volume_preserving_funUnique ι' LF.Momentum).integral_comp' (fun x => G (fun _ => x))]
+    congr 1
+    funext ℓ'
+    congr 1
+    funext i
+    rw [hi' i]
+    rfl
+  rw [h1, h2, Measure.volume_eq_prod]
+  rcases hs with rfl | rfl
+  · simp only [one_smul]
+    simp_rw [add_comm _ w]
+    exact integral_add_left_eq_self (fun y => G (fun _ => y)) w
+  · have hn := Measure.integral_comp_smul ((volume : Measure ℝ).prod
+      (volume : Measure (EuclideanSpace ℝ (Fin 2)))) (fun y => G (fun _ => y + w)) (-1)
+    simp only [abs_inv, abs_pow, abs_neg, abs_one, one_pow, inv_one, one_smul] at hn
+    rw [hn]
+    simp_rw [add_comm _ w]
+    exact integral_add_left_eq_self (fun y => G (fun _ => y)) w
+
 end OneCut
 
 end GE
+
+namespace CtGraphs
+
+open DISFact.GE MeasureTheory
+
+/-- **[R.15a.3.p2j.h70]** Any two loop indices of a one-loop graph agree. -/
+theorem loop_eq_of_loops_one {Γ : CutGraph nf} (hL : Γ.g.loops = 1) (j j' : Fin Γ.g.loops) :
+    j = j' := Fin.ext (by have := j.2; have := j'.2; omega)
+
+/-- **[R.15a.3.p2j.h71]** The cut line of each counterterm handbag is half-edge `2`. -/
+theorem cutReps_ctHandbags (f : Fin nf) :
+    cutReps (Γ := ctCurrentLeft f) = [2] ∧ cutReps (Γ := ctCurrentRight f) = [2] ∧
+      cutReps (Γ := ctQuarkLeft f) = [2] ∧ cutReps (Γ := ctQuarkRight f) = [2] := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    simp (config := {decide := true}) [cutReps, List.finRange_succ, Canon.isCut]
+
+/-- **[R.15a.3.p2j.h72]** No loop of a counterterm handbag is an eikonal-cut loop. -/
+theorem eikCoord_ctHandbags (f : Fin nf) :
+    (∀ (R : MomentumRouting (ctCurrentLeft f)) j, eikCoord R j = false) ∧
+    (∀ (R : MomentumRouting (ctCurrentRight f)) j, eikCoord R j = false) ∧
+    (∀ (R : MomentumRouting (ctQuarkLeft f)) j, eikCoord R j = false) ∧
+    (∀ (R : MomentumRouting (ctQuarkRight f)) j, eikCoord R j = false) := by
+  refine ⟨fun R j => ?_, fun R j => ?_, fun R j => ?_, fun R j => ?_⟩ <;>
+  · unfold eikCoord
+    generalize R.coord j = h
+    fin_cases h <;> simp
+
+/-- **[R.15a.3.p2j.h73] Conservation in the left `ctCurrent` handbag:** the target legs carry
+`ℓ₀` and `−ℓ₀`, the cut line `ℓ₀ + q`. -/
+theorem coeff_ctCurrentLeft (f : Fin nf) (R : MomentumRouting (ctCurrentLeft f)) :
+    (∀ j, R.loopCoeff 1 j = -R.loopCoeff 0 j) ∧ R.qCoeff 1 = -R.qCoeff 0 ∧
+      (∀ j, R.loopCoeff 0 j = R.loopCoeff 2 j) ∧ R.qCoeff 0 = R.qCoeff 2 + -1 := by
+  refine ⟨fun j => ?_, ?_, fun j => ?_, ?_⟩
+  · have e0 := congrFun (R.cons_loop 0) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e0 := R.cons_q 0
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e1 := congrFun (R.cons_loop 1) j
+    have p0 := congrFun (R.pair_loop 0) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e1 := R.cons_q 1
+    have p0 := R.pair_q 0
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+
+/-- **[R.15a.3.p2j.h74] Conservation in the right `ctCurrent` handbag** (as [h73]). -/
+theorem coeff_ctCurrentRight (f : Fin nf) (R : MomentumRouting (ctCurrentRight f)) :
+    (∀ j, R.loopCoeff 1 j = -R.loopCoeff 0 j) ∧ R.qCoeff 1 = -R.qCoeff 0 ∧
+      (∀ j, R.loopCoeff 0 j = R.loopCoeff 2 j) ∧ R.qCoeff 0 = R.qCoeff 2 + -1 := by
+  refine ⟨fun j => ?_, ?_, fun j => ?_, ?_⟩
+  · have e0 := congrFun (R.cons_loop 0) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e0 := R.cons_q 0
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e1 := congrFun (R.cons_loop 1) j
+    have p0 := congrFun (R.pair_loop 0) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e1 := R.cons_q 1
+    have p0 := R.pair_q 0
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+
+/-- **[R.15a.3.p2j.h75] Conservation in the left `ctQuark` handbag:** as [h73], and the line
+`ctQuark → photon` (half-edge `6`) carries the target-leg momentum. -/
+theorem coeff_ctQuarkLeft (f : Fin nf) (R : MomentumRouting (ctQuarkLeft f)) :
+    (∀ j, R.loopCoeff 1 j = -R.loopCoeff 0 j) ∧ R.qCoeff 1 = -R.qCoeff 0 ∧
+      (∀ j, R.loopCoeff 0 j = R.loopCoeff 2 j) ∧ R.qCoeff 0 = R.qCoeff 2 + -1 ∧
+      (∀ j, R.loopCoeff 6 j = R.loopCoeff 0 j) ∧ R.qCoeff 6 = R.qCoeff 0 := by
+  refine ⟨fun j => ?_, ?_, fun j => ?_, ?_, fun j => ?_, ?_⟩
+  · have e0 := congrFun (R.cons_loop 0) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e0 := R.cons_q 0
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e1 := congrFun (R.cons_loop 1) j
+    have e3 := congrFun (R.cons_loop 3) j
+    have p0 := congrFun (R.pair_loop 0) j
+    have p3 := congrFun (R.pair_loop 3) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e1 := R.cons_q 1
+    have e3 := R.cons_q 3
+    have p0 := R.pair_q 0
+    have p3 := R.pair_q 3
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e3 := congrFun (R.cons_loop 3) j
+    have p0 := congrFun (R.pair_loop 0) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e3 := R.cons_q 3
+    have p0 := R.pair_q 0
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+
+/-- **[R.15a.3.p2j.h76] Conservation in the right `ctQuark` handbag:** as [h73], and the line
+`photon → ctQuark` (half-edge `4`) carries the target-leg momentum. -/
+theorem coeff_ctQuarkRight (f : Fin nf) (R : MomentumRouting (ctQuarkRight f)) :
+    (∀ j, R.loopCoeff 1 j = -R.loopCoeff 0 j) ∧ R.qCoeff 1 = -R.qCoeff 0 ∧
+      (∀ j, R.loopCoeff 0 j = R.loopCoeff 2 j) ∧ R.qCoeff 0 = R.qCoeff 2 + -1 ∧
+      (∀ j, R.loopCoeff 4 j = R.loopCoeff 0 j) ∧ R.qCoeff 4 = R.qCoeff 0 := by
+  refine ⟨fun j => ?_, ?_, fun j => ?_, ?_, fun j => ?_, ?_⟩
+  · have e0 := congrFun (R.cons_loop 0) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e0 := R.cons_q 0
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e1 := congrFun (R.cons_loop 1) j
+    have p0 := congrFun (R.pair_loop 0) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e1 := R.cons_q 1
+    have p0 := R.pair_q 0
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e0 := congrFun (R.cons_loop 0) j
+    have e3 := congrFun (R.cons_loop 3) j
+    have p1 := congrFun (R.pair_loop 1) j
+    have p7 := congrFun (R.pair_loop 7) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+  · have e0 := R.cons_q 0
+    have e3 := R.cons_q 3
+    have p1 := R.pair_q 1
+    have p7 := R.pair_q 7
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at *
+    omega
+
+/-- **[R.15a.3.p2j.h77] Target-leg momentum of a handbag** at the light-front part `p` of the
+cut momentum: `p` put on shell, minus `q`. -/
+noncomputable def legMom (q : LC) (p : LF.Momentum) : LC := lcAdd (LF.onShell p) (lcZsmul (-1) q)
+
+/-- **[R.15a.3.p2j.h78] The partner identity at fixed light-front variables, left side**
+([GE.E29], B61 step 2 (c)): if the cut momenta of the two left handbags have the same light-front
+part `p`, the value of the `ctQuark` handbag is `−k²/(k² + iη)` (`k` the target-leg momentum)
+times that of its `ctCurrent` partner, up to the ratio of the labelling factors. -/
+theorem termEvalDAt_ctQuarkLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkLeft f)) (R' : MomentumRouting (ctCurrentLeft f))
+    (ℓ : LoopMomenta (ctQuarkLeft f)) (ℓ' : LoopMomenta (ctCurrentLeft f))
+    (hcut : lfMom R k.q 2 ℓ = lfMom R' k.q 2 ℓ') (η : ℝ) (ε : ℂ) :
+    termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
+      (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+        (-selfRatio true (legMom k.q (lfMom R' k.q 2 ℓ')) η) *
+          termEvalDAt (Term.base k R') false 0 0 ℓ' η ε := by
+  have hj := loop_eq_of_loops_one (Γ := ctQuarkLeft f) (by simp [FGraph.loops])
+  have hj' := loop_eq_of_loops_one (Γ := ctCurrentLeft f) (by simp [FGraph.loops])
+  set j0 : Fin (ctQuarkLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  set j0' : Fin (ctCurrentLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  obtain ⟨Q1, Q2, Q3, Q4, Q5, Q6⟩ := coeff_ctQuarkLeft f R
+  obtain ⟨C1, C2, C3, C4⟩ := coeff_ctCurrentLeft f R'
+  have haQ : R.loopCoeff 2 j0 = 1 ∨ R.loopCoeff 2 j0 = -1 := by
+    have := loopCoeff_eq_pm_one R j0 0 (loopCoeff_pm_ctQuarkLeft f R j0)
+    rwa [Q3] at this
+  have haC : R'.loopCoeff 2 j0' = 1 ∨ R'.loopCoeff 2 j0' = -1 := by
+    have := loopCoeff_eq_pm_one R' j0' 0 (loopCoeff_pm_ctCurrentLeft f R' j0')
+    rwa [C3] at this
+  have mQ := handbag_moms k R 2 0 1 j0 (hj · j0) (cutReps_ctHandbags f).2.2.1 haQ
+    ((eikCoord_ctHandbags f).2.2.1 R j0) Q1 Q2 Q3 Q4 ℓ
+  have mC := handbag_moms k R' 2 0 1 j0' (hj' · j0') (cutReps_ctHandbags f).1 haC
+    ((eikCoord_ctHandbags f).1 R' j0') C1 C2 C3 C4 ℓ'
+  rw [hcut] at mQ
+  have h6 : (Term.base k R).propMom 6 (assembleD (Term.base k R) 0 0 ℓ 0) =
+      legMom k.q (lfMom R' k.q 2 ℓ') := by
+    rw [legMom, ← mQ.2.1]
+    simp only [Term.propMom, Term.vertexMom, Term.base, MomSub.id_apply]
+    exact lineMomentum_congr R k.q 6 0 Q5 Q6 _
+  have hL : (ctQuarkLeft f).g.loops = (ctCurrentLeft f).g.loops := by
+    simp [FGraph.loops]
+  have hcf : (lineMomentum R k.q 2 (fullOf ℓ 0)).plus =
+      (lineMomentum R' k.q 2 (fullOf ℓ' 0)).plus := congrArg Prod.fst hcut
+  have hpre := preIntegrandD_ctQuarkLeft_eq f k hk R R'
+    ⟨0, assembleD (Term.base k R) 0 0 ℓ 0, 0, true⟩ ⟨0, assembleD (Term.base k R') 0 0 ℓ' 0, 0, true⟩
+    rfl rfl (mQ.2.1.trans mC.2.1.symm) (mQ.2.2.trans mC.2.2.symm) (mQ.1.trans mC.1.symm) η
+    (4 - 2 * ε)
+  rw [termEvalDAt_base_of_oneCut k R 2 j0 (hj · j0) (cutReps_ctHandbags f).2.2.1 haQ
+      ((eikCoord_ctHandbags f).2.2.1 R j0) ℓ η ε,
+    termEvalDAt_base_of_oneCut k R' 2 j0' (hj' · j0') (cutReps_ctHandbags f).1 haC
+      ((eikCoord_ctHandbags f).1 R' j0') ℓ' η ε,
+    hpre]
+  simp only [h6, hL, hcf]
+  ring
+
+/-- **[R.15a.3.p2j.h79] The partner identity at fixed light-front variables, right side** (as
+[h78], with `−k²/(k² − iη)`). -/
+theorem termEvalDAt_ctQuarkRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkRight f)) (R' : MomentumRouting (ctCurrentRight f))
+    (ℓ : LoopMomenta (ctQuarkRight f)) (ℓ' : LoopMomenta (ctCurrentRight f))
+    (hcut : lfMom R k.q 2 ℓ = lfMom R' k.q 2 ℓ') (η : ℝ) (ε : ℂ) :
+    termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
+      (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+        (-selfRatio false (legMom k.q (lfMom R' k.q 2 ℓ')) η) *
+          termEvalDAt (Term.base k R') false 0 0 ℓ' η ε := by
+  have hj := loop_eq_of_loops_one (Γ := ctQuarkRight f) (by simp [FGraph.loops])
+  have hj' := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  set j0 : Fin (ctQuarkRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  set j0' : Fin (ctCurrentRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  obtain ⟨Q1, Q2, Q3, Q4, Q5, Q6⟩ := coeff_ctQuarkRight f R
+  obtain ⟨C1, C2, C3, C4⟩ := coeff_ctCurrentRight f R'
+  have haQ : R.loopCoeff 2 j0 = 1 ∨ R.loopCoeff 2 j0 = -1 := by
+    have := loopCoeff_eq_pm_one R j0 0 (loopCoeff_pm_ctQuarkRight f R j0)
+    rwa [Q3] at this
+  have haC : R'.loopCoeff 2 j0' = 1 ∨ R'.loopCoeff 2 j0' = -1 := by
+    have := loopCoeff_eq_pm_one R' j0' 0 (loopCoeff_pm_ctCurrentRight f R' j0')
+    rwa [C3] at this
+  have mQ := handbag_moms k R 2 0 1 j0 (hj · j0) (cutReps_ctHandbags f).2.2.2 haQ
+    ((eikCoord_ctHandbags f).2.2.2 R j0) Q1 Q2 Q3 Q4 ℓ
+  have mC := handbag_moms k R' 2 0 1 j0' (hj' · j0') (cutReps_ctHandbags f).2.1 haC
+    ((eikCoord_ctHandbags f).2.1 R' j0') C1 C2 C3 C4 ℓ'
+  rw [hcut] at mQ
+  have h4 : (Term.base k R).propMom 4 (assembleD (Term.base k R) 0 0 ℓ 0) =
+      legMom k.q (lfMom R' k.q 2 ℓ') := by
+    rw [legMom, ← mQ.2.1]
+    simp only [Term.propMom, Term.vertexMom, Term.base, MomSub.id_apply]
+    exact lineMomentum_congr R k.q 4 0 Q5 Q6 _
+  have hL : (ctQuarkRight f).g.loops = (ctCurrentRight f).g.loops := by
+    simp [FGraph.loops]
+  have hcf : (lineMomentum R k.q 2 (fullOf ℓ 0)).plus =
+      (lineMomentum R' k.q 2 (fullOf ℓ' 0)).plus := congrArg Prod.fst hcut
+  have hpre := preIntegrandD_ctQuarkRight_eq f k hk R R'
+    ⟨0, assembleD (Term.base k R) 0 0 ℓ 0, 0, true⟩ ⟨0, assembleD (Term.base k R') 0 0 ℓ' 0, 0, true⟩
+    rfl rfl (mQ.2.1.trans mC.2.1.symm) (mQ.2.2.trans mC.2.2.symm) (mQ.1.trans mC.1.symm) η
+    (4 - 2 * ε)
+  rw [termEvalDAt_base_of_oneCut k R 2 j0 (hj · j0) (cutReps_ctHandbags f).2.2.2 haQ
+      ((eikCoord_ctHandbags f).2.2.2 R j0) ℓ η ε,
+    termEvalDAt_base_of_oneCut k R' 2 j0' (hj' · j0') (cutReps_ctHandbags f).2.1 haC
+      ((eikCoord_ctHandbags f).2.1 R' j0') ℓ' η ε,
+    hpre]
+  simp only [h4, hL, hcf]
+  ring
+
+/-- **[R.15a.3.p2j.h80] The partner identity under the loop integral, left side** ([GE.E29],
+[GE.E31a], B61 step 2 (c)) at fixed `η`: by the affine change of variables
+[R.15a.3.p2j.h69] matching the light-front parts of the two cut momenta. -/
+theorem integral_termEvalDAt_ctQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkLeft f)) (R' : MomentumRouting (ctCurrentLeft f)) (η : ℝ)
+    (ε : ℂ) :
+    ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε ∂pinMeasure (pinPlus (Term.base k R)) =
+      (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+        ∫ ℓ', -selfRatio true (legMom k.q (lfMom R' k.q 2 ℓ')) η *
+          termEvalDAt (Term.base k R') false 0 0 ℓ' η ε ∂pinMeasure (pinPlus (Term.base k R')) := by
+  have hj := loop_eq_of_loops_one (Γ := ctQuarkLeft f) (by simp [FGraph.loops])
+  have hj' := loop_eq_of_loops_one (Γ := ctCurrentLeft f) (by simp [FGraph.loops])
+  set j0 : Fin (ctQuarkLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  set j0' : Fin (ctCurrentLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  obtain ⟨-, -, Q3, -⟩ := coeff_ctQuarkLeft f R
+  obtain ⟨-, -, C3, -⟩ := coeff_ctCurrentLeft f R'
+  have haQ : R.loopCoeff 2 j0 = 1 ∨ R.loopCoeff 2 j0 = -1 := by
+    have := loopCoeff_eq_pm_one R j0 0 (loopCoeff_pm_ctQuarkLeft f R j0)
+    rwa [Q3] at this
+  have haC : R'.loopCoeff 2 j0' = 1 ∨ R'.loopCoeff 2 j0' = -1 := by
+    have := loopCoeff_eq_pm_one R' j0' 0 (loopCoeff_pm_ctCurrentLeft f R' j0')
+    rwa [C3] at this
+  have hs : ((R'.loopCoeff 2 j0' * R.loopCoeff 2 j0 : ℤ) : ℝ) = 1 ∨
+      ((R'.loopCoeff 2 j0' * R.loopCoeff 2 j0 : ℤ) : ℝ) = -1 := by
+    rcases haQ with h | h <;> rcases haC with h' | h' <;> simp [h, h']
+  have key : ∀ ℓ, lfMom R k.q 2 ℓ = lfMom R' k.q 2 (fun _ =>
+      ((R'.loopCoeff 2 j0' * R.loopCoeff 2 j0 : ℤ) : ℝ) • ℓ j0 +
+        ((R'.loopCoeff 2 j0' * (R.qCoeff 2 - R'.qCoeff 2) : ℤ) : ℝ) • (k.q.plus, k.q.perp)) := by
+    intro ℓ
+    rw [lfMom_eq R k.q 2 j0 (hj · j0), lfMom_eq R' k.q 2 j0' (hj' · j0')]
+    rcases haQ with h | h <;> rcases haC with h' | h' <;> simp only [h, h'] <;> push_cast <;>
+      module
+  rw [pinMeasure_of_none _ (pinPlus_dis _ hk), pinMeasure_of_none _ (pinPlus_dis _ hk),
+    ← integral_const_mul]
+  refine (integral_congr_ae (ae_of_all _ fun ℓ =>
+    (termEvalDAt_ctQuarkLeft_eq f k hk R R' ℓ _ (key ℓ) η ε).trans (mul_assoc _ _ _))).trans ?_
+  exact integral_comp_affine_loop j0 (hj · j0) j0' (hj' · j0') (fun ℓ' =>
+    (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+      (-selfRatio true (legMom k.q (lfMom R' k.q 2 ℓ')) η *
+        termEvalDAt (Term.base k R') false 0 0 ℓ' η ε)) _ hs _
+
+/-- **[R.15a.3.p2j.h81] The partner identity under the loop integral, right side** (as [h80]). -/
+theorem integral_termEvalDAt_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkRight f)) (R' : MomentumRouting (ctCurrentRight f)) (η : ℝ)
+    (ε : ℂ) :
+    ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε ∂pinMeasure (pinPlus (Term.base k R)) =
+      (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+        ∫ ℓ', -selfRatio false (legMom k.q (lfMom R' k.q 2 ℓ')) η *
+          termEvalDAt (Term.base k R') false 0 0 ℓ' η ε ∂pinMeasure (pinPlus (Term.base k R')) := by
+  have hj := loop_eq_of_loops_one (Γ := ctQuarkRight f) (by simp [FGraph.loops])
+  have hj' := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  set j0 : Fin (ctQuarkRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  set j0' : Fin (ctCurrentRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  obtain ⟨-, -, Q3, -⟩ := coeff_ctQuarkRight f R
+  obtain ⟨-, -, C3, -⟩ := coeff_ctCurrentRight f R'
+  have haQ : R.loopCoeff 2 j0 = 1 ∨ R.loopCoeff 2 j0 = -1 := by
+    have := loopCoeff_eq_pm_one R j0 0 (loopCoeff_pm_ctQuarkRight f R j0)
+    rwa [Q3] at this
+  have haC : R'.loopCoeff 2 j0' = 1 ∨ R'.loopCoeff 2 j0' = -1 := by
+    have := loopCoeff_eq_pm_one R' j0' 0 (loopCoeff_pm_ctCurrentRight f R' j0')
+    rwa [C3] at this
+  have hs : ((R'.loopCoeff 2 j0' * R.loopCoeff 2 j0 : ℤ) : ℝ) = 1 ∨
+      ((R'.loopCoeff 2 j0' * R.loopCoeff 2 j0 : ℤ) : ℝ) = -1 := by
+    rcases haQ with h | h <;> rcases haC with h' | h' <;> simp [h, h']
+  have key : ∀ ℓ, lfMom R k.q 2 ℓ = lfMom R' k.q 2 (fun _ =>
+      ((R'.loopCoeff 2 j0' * R.loopCoeff 2 j0 : ℤ) : ℝ) • ℓ j0 +
+        ((R'.loopCoeff 2 j0' * (R.qCoeff 2 - R'.qCoeff 2) : ℤ) : ℝ) • (k.q.plus, k.q.perp)) := by
+    intro ℓ
+    rw [lfMom_eq R k.q 2 j0 (hj · j0), lfMom_eq R' k.q 2 j0' (hj' · j0')]
+    rcases haQ with h | h <;> rcases haC with h' | h' <;> simp only [h, h'] <;> push_cast <;>
+      module
+  rw [pinMeasure_of_none _ (pinPlus_dis _ hk), pinMeasure_of_none _ (pinPlus_dis _ hk),
+    ← integral_const_mul]
+  refine (integral_congr_ae (ae_of_all _ fun ℓ =>
+    (termEvalDAt_ctQuarkRight_eq f k hk R R' ℓ _ (key ℓ) η ε).trans (mul_assoc _ _ _))).trans ?_
+  exact integral_comp_affine_loop j0 (hj · j0) j0' (hj' · j0') (fun ℓ' =>
+    (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+      (-selfRatio false (legMom k.q (lfMom R' k.q 2 ℓ')) η *
+        termEvalDAt (Term.base k R') false 0 0 ℓ' η ε)) _ hs _
+
+/-- **[R.15a.3.p2j.h82] Counterterm coefficients of the handbags** ([GE.15l], B61 step 2 (d)):
+`δ₁` for the `ctCurrent` handbags, `δ₂` for the `ctQuark` ones; each has total counterterm
+order `1`. -/
+theorem ctCoeff_ctHandbags (f : Fin nf) (ε : ℂ) :
+    (∀ t : Term (ctCurrentLeft f), ctCoeff t ε = t.kin.ct (.ctCurrent f 1) ε) ∧
+    (∀ t : Term (ctCurrentRight f), ctCoeff t ε = t.kin.ct (.ctCurrent f 1) ε) ∧
+    (∀ t : Term (ctQuarkLeft f), ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : Term (ctQuarkRight f), ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) := by
+  refine ⟨fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_⟩
+  · exact (ctCoeff_single t 1 rfl (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (ctCoeff_single t 2 rfl (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (ctCoeff_single t 3 rfl (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (ctCoeff_single t 3 rfl (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+
+/-- **[R.15a.3.p2j.h83]** With the Ward identity `δ₁ = δ₂` ([H2.w]) the partners have equal
+counterterm coefficients. -/
+theorem ctCoeff_ctQuark_eq_ctCurrent (f : Fin nf) (ε : ℂ) (k : Kin nf)
+    (hw : k.ct (.ctCurrent f 1) ε = k.ct (.ctQuark f 1) ε)
+    (R₁ : MomentumRouting (ctQuarkLeft f)) (R₁' : MomentumRouting (ctCurrentLeft f))
+    (R₂ : MomentumRouting (ctQuarkRight f)) (R₂' : MomentumRouting (ctCurrentRight f))
+    (u : List (UVSub (ctQuarkLeft f))) (u' : List (UVSub (ctCurrentLeft f)))
+    (v : List (UVSub (ctQuarkRight f))) (v' : List (UVSub (ctCurrentRight f))) :
+    ctCoeff { Term.base k R₁ with uvSub := u } ε = ctCoeff { Term.base k R₁' with uvSub := u' } ε ∧
+    ctCoeff { Term.base k R₂ with uvSub := v } ε =
+      ctCoeff { Term.base k R₂' with uvSub := v' } ε := by
+  obtain ⟨h1, h2, h3, h4⟩ := ctCoeff_ctHandbags f ε
+  exact ⟨by rw [h3, h1]; exact hw.symm, by rw [h4, h2]; exact hw.symm⟩
+
+end CtGraphs
 
 end DISFact
