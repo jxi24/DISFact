@@ -752,6 +752,35 @@ R.15c.1.h60 | DISFact.GE.termEvalDBare_radial_eq_zero | LowOrderBubble.lean:247 
 R.15c.1.h61 | DISFact.GE.preIntegrandD_eq_zero_of_photonBubble | LowOrderBubble.lean:273 | The `d`-dimensional pre-integrand of a bubble is `0`
 R.15c.1.h62 | DISFact.GE.termEvalD_radial_eq_zero_of_photonBubble | LowOrderBubble.lean:310 | The dim-reg value of a bubble term is `0`
 R.15c.1.h64 | DISFact.GE.termEval_eq_zero_of_preIntegrand | LowOrderBubble.lean:320 | The 4-d value from the pre-integrand
+R.15c.1.h65 | DISFact.GE.rotC | LowOrderBubbleColor.lean:26 | Colour rotation `c ↦ c + 1` of a fundamental quark or antiquark label; the id...
+R.15c.1.h65 | DISFact.GE.adjOf_rotC | LowOrderBubbleColor.lean:32 | The rotation does not change adjoint labels
+R.15c.1.h65 | DISFact.GE.col3_rotC | LowOrderBubbleColor.lean:36 | The rotation on the `Fin 3` label
+R.15c.1.h66 | DISFact.GE.colShift | LowOrderBubbleColor.lean:42 | Colour shift of an index assignment on a set `B` of half-edges
+R.15c.1.h66 | DISFact.GE.colPerm | LowOrderBubbleColor.lean:46 | The permutation of `Fin 3` labels induced at a half-edge
+R.15c.1.h66 | DISFact.GE.spin_colShift | LowOrderBubbleColor.lean:52 | The shift keeps spin labels
+R.15c.1.h66 | DISFact.GE.adj_colShift | LowOrderBubbleColor.lean:57 | The shift keeps adjoint labels
+R.15c.1.h66 | DISFact.GE.col_colShift | LowOrderBubbleColor.lean:64 | The shift on `Fin 3` labels
+R.15c.1.h66 | DISFact.GE.colShift_of_not | LowOrderBubbleColor.lean:73 | Off `B` the shift does nothing
+R.15c.1.h66 | DISFact.GE.colPerm_pair | LowOrderBubbleColor.lean:78 | If `B` is closed under `pair` on quark-like half-edges, the two ends of a lin...
+R.15c.1.h67 | DISFact.GE.lineFactor_colShift | LowOrderBubbleColor.lean:94 | Line factors are shift-invariant when `B` is closed under `pair` on quark-lik...
+R.15c.1.h67 | DISFact.GE.pairFactor_colShift | LowOrderBubbleColor.lean:103 | Pair-projection factors are shift-invariant, as [R.15c.1.h67]
+R.15c.1.h68 | DISFact.GE.targetFactorOn_congr | LowOrderBubbleColor.lean:113 | The target factor only reads the labels of its half-edges
+R.15c.1.h69 | DISFact.GE.vertexFactor_colShift_of_not | LowOrderBubbleColor.lean:125 | Vertex factors away from `B` are shift-invariant
+R.15c.1.h70 | DISFact.GE.slotHE_spec | LowOrderBubbleColor.lean:184 | The half-edge of a slot [GE.E6c] lies at the vertex and carries the slot's sp...
+R.15c.1.h71 | DISFact.GE.photon_kind | LowOrderBubbleColor.lean:198 | Kinds of a photon vertex
+R.15c.1.h72 | DISFact.GE.vertexFactor_colShift_photon | LowOrderBubbleColor.lean:204 | Photon vertices are shift-invariant when all their quark-like half-edges are...
+R.15c.1.h73 | DISFact.GE.vertexFactor_photon_ne_zero | LowOrderBubbleColor.lean:230 | The colour `δ` of a photon vertex
+R.15c.1.h74 | DISFact.GE.diag_rot_sum | LowOrderBubbleColor.lean:254 | The diagonal of a `3 × 3` matrix along a rotation orbit is its trace
+R.15c.1.h75 | DISFact.GE.vertexFactor_colShift_qqg_sum | LowOrderBubbleColor.lean:267 | `Tr tᵃ = 0` at a quark–gluon vertex
+R.15c.1.h76 | DISFact.GE.colDelta_ite_eq_zero | LowOrderBubbleColor.lean:307 | The colour `δ` of a quark line through `k`, read at either end, vanishes when...
+R.15c.1.h76 | DISFact.GE.lineFactor_eq_zero_of_col | LowOrderBubbleColor.lean:320 | The colour `δ` of a quark line
+R.15c.1.h77 | DISFact.GE.pairFactor_quark_eq_zero | LowOrderBubbleColor.lean:333 | The colour `δ` of a pair projection
+R.15c.1.h78 | DISFact.GE.linesPairs_eq_zero_of_col | LowOrderBubbleColor.lean:345 | Lines and pair projections force the colour `δ`
+R.15c.1.h79 | DISFact.GE.colShift_three | LowOrderBubbleColor.lean:408 | The colour shift has order three
+R.15c.1.h79 | DISFact.GE.colShift_bijective | LowOrderBubbleColor.lean:418 | The colour shift is a bijection of the index assignments
+R.15c.1.h80 | DISFact.GE.sum_bubble_eq_zero | LowOrderBubbleColor.lean:429 | The sum over index assignments of a bubble vanishes (abstract form)
+R.15c.1.h81 | DISFact.GE.VertexKind.eq_qqg_of_legs | LowOrderBubbleColor.lean:544 | The `g_s` vertex of a bubble is `qqg`
+R.15c.1.h82 | DISFact.GE.preIntegrand_eq_zero_of_photonBubble | LowOrderBubbleColor.lean:566 | The 4-d pre-integrand of a bubble is `0` (`Tr tᵃ = 0`)
 R.15c.1.h40 | DISFact.VertexKind.quarkLike_facts | LowOrderTree.lean:24 | Quark-like legs and photon vertices, by kind [G.7], [G.8], [G.9a]
 R.15c.1.h41 | DISFact.FieldKind.quarkLike_dual | LowOrderTree.lean:42 | Quark-likeness is preserved by `dual` [G.5]
 R.15c.1.h42 | DISFact.FGraph.card_filter_quarkLike | LowOrderTree.lean:52 | Quark-like legs through the signature [G.16]

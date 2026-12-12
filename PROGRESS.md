@@ -27,6 +27,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 
 | ID | Lean name | File | Kind | Status | Notes |
 |---|---|---|---|---|---|
+| R.15c.1.h83 | `DISFact.PairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | def | def |  |
+| R.15c.1.h83 | `DISFact.approxTerm_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | The approximation keeps gluon pair projections on gluon lines |
+| R.15c.1.h84 | `DISFact.regionRemainderExpr_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | Remainder terms keep gluon pair projections on gluon lines |
 | A.1 | `DISFact.coeff` | `DISFact/Assembly/Coefficient.lean` | def | TODO-def | TODO-def. Coefficient function |
 | A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) |
@@ -1993,6 +1996,33 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h61 | `DISFact.GE.preIntegrandD_eq_zero_of_photonBubble` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | The `d`-dimensional pre-integrand of a bubble is `0` |
 | R.15c.1.h62 | `DISFact.GE.termEvalD_radial_eq_zero_of_photonBubble` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | The dim-reg value of a bubble term is `0` |
 | R.15c.1.h64 | `DISFact.GE.termEval_eq_zero_of_preIntegrand` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | The 4-d value from the pre-integrand |
+| R.15c.1.h65 | `DISFact.GE.rotC` | `DISFact/Graphs/LowOrderBubbleColor.lean` | def | def | Colour rotation |
+| R.15c.1.h65 | `DISFact.GE.adjOf_rotC` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h65 | `DISFact.GE.col3_rotC` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h66 | `DISFact.GE.colShift` | `DISFact/Graphs/LowOrderBubbleColor.lean` | def | def | Colour shift |
+| R.15c.1.h66 | `DISFact.GE.colPerm` | `DISFact/Graphs/LowOrderBubbleColor.lean` | def | def |  |
+| R.15c.1.h66 | `DISFact.GE.col_colShift` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h66 | `DISFact.GE.colShift_of_not` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h66 | `DISFact.GE.colPerm_pair` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h67 | `DISFact.GE.lineFactor_colShift` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | Line factors are shift-invariant |
+| R.15c.1.h67 | `DISFact.GE.pairFactor_colShift` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h68 | `DISFact.GE.targetFactorOn_congr` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h69 | `DISFact.GE.vertexFactor_colShift_of_not` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | Vertex factors away from `B` are shift-invariant |
+| R.15c.1.h70 | `DISFact.GE.slotHE_spec` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h71 | `DISFact.GE.photon_kind` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | Kinds of a photon vertex |
+| R.15c.1.h72 | `DISFact.GE.vertexFactor_colShift_photon` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | Photon vertices are shift-invariant |
+| R.15c.1.h73 | `DISFact.GE.vertexFactor_photon_ne_zero` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | The colour `δ` of a photon vertex |
+| R.15c.1.h74 | `DISFact.GE.diag_rot_sum` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h75 | `DISFact.GE.vertexFactor_colShift_qqg_sum` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | `Tr tᵃ = 0` at a quark–gluon vertex |
+| R.15c.1.h76 | `DISFact.GE.colDelta_ite_eq_zero` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h76 | `DISFact.GE.lineFactor_eq_zero_of_col` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | The colour `δ` of a quark line |
+| R.15c.1.h77 | `DISFact.GE.pairFactor_quark_eq_zero` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | The colour `δ` of a pair projection |
+| R.15c.1.h78 | `DISFact.GE.linesPairs_eq_zero_of_col` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | Lines and pair projections force the colour `δ` |
+| R.15c.1.h79 | `DISFact.GE.colShift_three` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h79 | `DISFact.GE.colShift_bijective` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved |  |
+| R.15c.1.h80 | `DISFact.GE.sum_bubble_eq_zero` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | The sum over index assignments of a bubble vanishes |
+| R.15c.1.h81 | `DISFact.GE.VertexKind.eq_qqg_of_legs` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | The `g_s` vertex of a bubble is `qqg` |
+| R.15c.1.h82 | `DISFact.GE.preIntegrand_eq_zero_of_photonBubble` | `DISFact/Graphs/LowOrderBubbleColor.lean` | theorem | proved | The 4-d pre-integrand of a bubble is `0` |
 | R.15c.1.h40 | `DISFact.VertexKind.quarkLike_facts` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-like legs and photon vertices, by kind |
 | R.15c.1.h41 | `DISFact.FieldKind.quarkLike_dual` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-likeness is preserved by `dual` |
 | R.15c.1.h42 | `DISFact.FGraph.card_filter_quarkLike` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-like legs through the signature |
