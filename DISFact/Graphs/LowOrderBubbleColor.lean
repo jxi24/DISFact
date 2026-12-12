@@ -404,6 +404,140 @@ theorem linesPairs_eq_zero_of_col (hwf : Γ.g.WellFormed) (t : Term Γ) (σ : As
         (Finset.mem_filter.mpr ⟨Finset.mem_univ _, by rw [Γ.g.pair_invol]; exact hlt, hm.2⟩) ?_
       exact lineFactor_eq_zero_of_col t σ ℓ η hpk hne'
 
+/-- **[R.15c.1.h79]** The colour shift has order three. -/
+theorem colShift_three (σ : Assign Γ) : colShift B (colShift B (colShift B σ)) = σ := by
+  have hr : ∀ (f : FieldKind nf) (c : evColor f), rotC f (rotC f (rotC f c)) = c := by
+    have hq : ∀ c : Fin 3, finRotate 3 (finRotate 3 (finRotate 3 c)) = c := by decide
+    intro f c
+    cases f <;> first | exact hq c | rfl
+  funext k
+  unfold colShift
+  by_cases hk : B k <;> simp [hk, hr]
+
+/-- **[R.15c.1.h79]** The colour shift is a bijection of the index assignments. -/
+theorem colShift_bijective : Function.Bijective (colShift (Γ := Γ) B) :=
+  ⟨fun x y h => by rw [← colShift_three B x, ← colShift_three B y, h],
+    fun y => ⟨colShift B (colShift B y), colShift_three B y⟩⟩
+
+/-- **[R.15c.1.h80] The sum over index assignments of a bubble vanishes** (abstract form): let
+`P` be a photon vertex with exactly the legs `a`, `b`, whose lines end on the `qqg` vertex `N`,
+the quark-like legs of `N` being `pair a`, `pair b`; let `B` be the half-edges at `P` or `N`, the
+gluon pair projections of `t` sit on non-quark lines, and `T` be shift-invariant. Then the sum over
+`σ` of the product of the factors of [GE.E13] (with `T` for the target factor) is `0`: summed over
+the orbit `σ, sσ, s²σ` of the colour shift it is either `0` term by term (colour `δ`s,
+[R.15c.1.h73], [R.15c.1.h78]) or `Tr tᵃ = 0` times an invariant ([R.15c.1.h75]). -/
+theorem sum_bubble_eq_zero (hwf : Γ.g.WellFormed) (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ)
+    (ρL ρR : Fin 4) {a b : Fin Γ.g.nH} {P N : Fin Γ.g.nV} {f : Fin nf}
+    (hBdef : ∀ k, B k ↔ Γ.g.vtx k = P ∨ Γ.g.vtx k = N)
+    (hP : (Γ.g.kind P).photonFlavor.isSome) (hN : Γ.g.kind N = .qqg f)
+    (hlegP : ∀ k, Γ.g.vtx k = P → k = a ∨ k = b)
+    (hNq : ∀ k, Γ.g.vtx k = N → (Γ.g.field k).quarkLike = true → k = Γ.g.pair a ∨ k = Γ.g.pair b)
+    (ha : Γ.g.vtx a = P) (hb : Γ.g.vtx b = P) (hpa : Γ.g.vtx (Γ.g.pair a) = N)
+    (hpb : Γ.g.vtx (Γ.g.pair b) = N) (hqa : (Γ.g.field a).quarkLike = true)
+    (hqb : (Γ.g.field b).quarkLike = true)
+    (hB : ∀ k, (Γ.g.field k).quarkLike = true → (B (Γ.g.pair k) ↔ B k))
+    (hpp : ∀ hL hR, PairProj.gluon hL hR ∈ t.pairProj →
+      (Γ.g.field hL).quarkLike = false ∧ (Γ.g.field hR).quarkLike = false)
+    (T : Assign Γ → ℂ) (hT : ∀ σ, T (colShift B σ) = T σ) :
+    ∑ σ : Assign Γ, (∏ v, vertexFactor t σ ℓ ρL ρR v) *
+      (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t),
+        lineFactor t σ ℓ η h) * (t.pairProj.map (pairFactor t σ ℓ η)).prod * T σ = 0 := by
+  set body : Assign Γ → ℂ := fun σ => (∏ v, vertexFactor t σ ℓ ρL ρR v) *
+      (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t),
+        lineFactor t σ ℓ η h) * (t.pairProj.map (pairFactor t σ ℓ η)).prod * T σ with hbody
+  set X : Assign Γ → ℂ := fun σ => (∏ v ∈ Finset.univ.erase N, vertexFactor t σ ℓ ρL ρR v) *
+      (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t),
+        lineFactor t σ ℓ η h) * (t.pairProj.map (pairFactor t σ ℓ η)).prod * T σ with hXdef
+  have hsplit : ∀ σ, body σ = vertexFactor t σ ℓ ρL ρR N * X σ := by
+    intro σ
+    simp only [hbody, hXdef, ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ N)]
+    ring
+  have hX : ∀ σ, X (colShift B σ) = X σ := by
+    intro σ
+    simp only [hXdef]
+    have h1 : ∀ v ∈ Finset.univ.erase N,
+        vertexFactor t (colShift B σ) ℓ ρL ρR v = vertexFactor t σ ℓ ρL ρR v := by
+      intro v hv
+      have hvN := Finset.ne_of_mem_erase hv
+      by_cases hvP : v = P
+      · subst hvP
+        exact vertexFactor_colShift_photon B t σ ℓ ρL ρR v hP
+          (fun k hk _ => (hBdef k).2 (Or.inl hk))
+      · exact vertexFactor_colShift_of_not B t σ ℓ ρL ρR v
+          (fun k hk hBk => by
+            rcases (hBdef k).1 hBk with h | h
+            · exact hvP (hk ▸ h)
+            · exact hvN (hk ▸ h))
+    have h2 : pairFactor t (colShift B σ) ℓ η = pairFactor t σ ℓ η :=
+      funext fun p => pairFactor_colShift B hwf hB t σ ℓ η p
+    rw [Finset.prod_congr rfl h1, Finset.prod_congr rfl
+      (fun h _ => lineFactor_colShift B hwf hB t σ ℓ η h), h2, hT]
+  have hrot : ∀ k, (Γ.g.vtx k = P ∨ Γ.g.vtx k = N) → (Γ.g.field k).quarkLike = true →
+      colPerm B k = finRotate 3 := by
+    intro k hk hq
+    simp [colPerm, (hBdef k).2 hk, hq]
+  have hqpa : (Γ.g.field (Γ.g.pair a)).quarkLike = true := by
+    rw [hwf.dual, FieldKind.quarkLike_dual]; exact hqa
+  have hqpb : (Γ.g.field (Γ.g.pair b)).quarkLike = true := by
+    rw [hwf.dual, FieldKind.quarkLike_dual]; exact hqb
+  have hpres : ∀ σ, col3 (Γ.g.field (Γ.g.pair a)) (σ (Γ.g.pair a)).2 ≠
+      col3 (Γ.g.field (Γ.g.pair b)) (σ (Γ.g.pair b)).2 →
+      col3 (Γ.g.field (Γ.g.pair a)) (colShift B σ (Γ.g.pair a)).2 ≠
+      col3 (Γ.g.field (Γ.g.pair b)) (colShift B σ (Γ.g.pair b)).2 := by
+    intro σ hne
+    rw [col_colShift, col_colShift, hrot _ (Or.inr hpa) hqpa, hrot _ (Or.inr hpb) hqpb]
+    exact fun h => hne ((finRotate 3).injective h)
+  -- the colour `δ`s force equal labels at `N`
+  have hz : ∀ σ, col3 (Γ.g.field (Γ.g.pair a)) (σ (Γ.g.pair a)).2 ≠
+      col3 (Γ.g.field (Γ.g.pair b)) (σ (Γ.g.pair b)).2 → body σ = 0 := by
+    intro σ hne
+    simp only [hbody]
+    by_cases h1 : col3 (Γ.g.field a) (σ a).2 = col3 (Γ.g.field (Γ.g.pair a)) (σ (Γ.g.pair a)).2
+    · by_cases h2 : col3 (Γ.g.field b) (σ b).2 =
+          col3 (Γ.g.field (Γ.g.pair b)) (σ (Γ.g.pair b)).2
+      · have hPz : vertexFactor t σ ℓ ρL ρR P = 0 := by
+          by_contra h0
+          obtain ⟨hO, hI, vO, vI, ⟨g, fO, fI⟩, hcol⟩ :=
+            vertexFactor_photon_ne_zero t σ ℓ ρL ρR P hP h0
+          have hOI : hO ≠ hI := fun h => by rw [h, fI] at fO; exact absurd fO (by simp)
+          apply hne
+          rw [← h1, ← h2]
+          rcases hlegP hO vO with rfl | rfl <;> rcases hlegP hI vI with rfl | rfl
+          · exact absurd rfl hOI
+          · exact hcol
+          · exact hcol.symm
+          · exact absurd rfl hOI
+        rw [Finset.prod_eq_zero (Finset.mem_univ P) hPz]
+        ring
+      · rw [mul_assoc (∏ v, _), linesPairs_eq_zero_of_col hwf t σ ℓ η hpp hqb h2]
+        ring
+    · rw [mul_assoc (∏ v, _), linesPairs_eq_zero_of_col hwf t σ ℓ η hpp hqa h1]
+      ring
+  have horbit : ∀ σ, body σ + body (colShift B σ) + body (colShift B (colShift B σ)) = 0 := by
+    intro σ
+    by_cases hc : col3 (Γ.g.field (Γ.g.pair a)) (σ (Γ.g.pair a)).2 =
+        col3 (Γ.g.field (Γ.g.pair b)) (σ (Γ.g.pair b)).2
+    · rw [hsplit, hsplit, hsplit]
+      simp only [hX]
+      rw [← add_mul, ← add_mul]
+      rw [vertexFactor_colShift_qqg_sum B t σ ℓ ρL ρR N hN
+        (fun k hk _ => (hBdef k).2 (Or.inr hk)) ?_, zero_mul]
+      intro k k' hk hk' hq hq'
+      rcases hNq k hk hq with rfl | rfl <;> rcases hNq k' hk' hq' with rfl | rfl
+      exacts [rfl, hc, hc.symm, rfl]
+    · rw [hz σ hc, hz _ (hpres σ hc), hz _ (hpres _ (hpres σ hc))]
+      ring
+  have hsum : ∀ g : Assign Γ → ℂ, ∑ σ, g (colShift B σ) = ∑ σ, g σ := fun g =>
+    Function.Bijective.sum_comp (colShift_bijective B) g
+  have h3 : (3 : ℂ) * ∑ σ, body σ = 0 := by
+    calc (3 : ℂ) * ∑ σ, body σ
+        = ∑ σ, body σ + ∑ σ, body (colShift B σ) + ∑ σ, body (colShift B (colShift B σ)) := by
+          rw [hsum body, hsum (fun σ => body (colShift B σ)), hsum body]; ring
+      _ = 0 := by
+          rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+          exact Finset.sum_eq_zero fun σ _ => horbit σ
+  exact (mul_eq_zero.mp h3).resolve_left (by norm_num)
+
 end GE
 
 end DISFact
