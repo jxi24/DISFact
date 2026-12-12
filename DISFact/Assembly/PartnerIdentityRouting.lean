@@ -133,6 +133,36 @@ theorem routing_tree_of (Γ : CutGraph nf) (S : Finset (Fin Γ.g.nV))
     · rw [onShellInsertion_eq_base, ht]
       exact hO t.kin
 
+open Filter Topology in
+/-- **[R.15a.3.p2j.h16] The dim-reg value of a tree DIS graph** ([GE.17], [GE.15d]): when the
+routing is `R`, of tree shape, with no on-shell insertion, the value of the graph expression
+[GE.19] is the counterterm coefficient times the coupling factor times the `η → 0⁺` limit of the
+integral of [GE.E29] (no hard direction). -/
+theorem evalD_disExpr_of_tree {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (i : StructFn) (x Q μ : ℝ)
+    {R : MomentumRouting Γ} (hR : routing Γ = some R) (hS : hardShape R = .tree)
+    (hO : ∀ t : Term Γ, t.route = R → onShellInsertion t = false) (ε : ℂ) :
+    evalD D (disExpr th ct T Γ i x Q μ) ε =
+      ctCoeff { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R } ε *
+        FR.couplingFactor μ ε (Γ.g.gPower - 2 * ctOrderSum (Γ := Γ)) *
+        limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+          ∫ ℓ : LoopMomenta Γ,
+            termEvalDAt { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R }
+              false 0 0 ℓ η ε
+            ∂pinMeasure (pinPlus
+              { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R }) := by
+  rw [disExpr, hR]
+  simp only
+  rw [evalD_single, termEvalD_of_pdfCt_none _ _ rfl, one_smul]
+  set t : Term Γ := { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R } with ht
+  have hO' : onShellInsertion t = false := hO t rfl
+  have hS' : hardShape t.route = .tree := hS
+  have hP : t.pdfCt = none := rfl
+  unfold termEvalDBare
+  rw [hP, hO', hS']
+  simp only [Option.isSome_none, Bool.or_false, Bool.false_eq_true, ↓reduceIte]
+  rfl
+
 end GE
 
 namespace CtGraphs
