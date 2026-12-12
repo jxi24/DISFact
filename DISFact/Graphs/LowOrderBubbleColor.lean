@@ -538,6 +538,152 @@ theorem sum_bubble_eq_zero (hwf : Γ.g.WellFormed) (t : Term Γ) (ℓ : FullLoop
           exact Finset.sum_eq_zero fun σ _ => horbit σ
   exact (mul_eq_zero.mp h3).resolve_left (by norm_num)
 
+/-- **[R.15c.1.h81] The `g_s` vertex of a bubble is `qqg`:** a vertex kind (counterterm orders
+`≥ 1`, no PDF operator) with at most one power of `g_s`, three legs and two quark-like legs is a
+quark–gluon vertex. -/
+theorem VertexKind.eq_qqg_of_legs (k : VertexKind nf) {sig : Multiset (FieldKind nf)}
+    (hsig : k.signature = some sig) (hct : ∀ j, k.ctOrder = some j → 1 ≤ j)
+    (hpdf : ∀ a, k ≠ .pdfOp a) (hg : k.gPower ≤ 1) (hc : Multiset.card sig = 3)
+    (hq : sig.countP (fun x => x.quarkLike = true) = 2) : ∃ f, k = .qqg f := by
+  cases k with
+  | qqg f => exact ⟨f, rfl⟩
+  | pdfOp a => exact absurd rfl (hpdf a)
+  | target => simp [VertexKind.signature] at hsig
+  | _ =>
+    simp only [VertexKind.signature, Option.some.injEq] at hsig
+    subst hsig
+    simp only [VertexKind.ctOrder, Option.some.injEq, forall_eq'] at hct
+    simp only [Multiset.insert_eq_cons, Multiset.countP_cons, ← Multiset.cons_zero,
+      Multiset.countP_zero, Multiset.card_cons, Multiset.card_zero] at hq hc
+    simp [FieldKind.quarkLike, VertexKind.gPower] at hq hc hg hct ⊢ <;> omega
+
+/-- **[R.15c.1.h82] The 4-d pre-integrand of a bubble is `0`** (`Tr tᵃ = 0`): in a DIS cut graph
+with `gPower ≤ 1` and a [R.15c.1.h44] bubble `P ⇉ N`, a DIS term whose gluon pair projections sit
+on non-quark lines has pre-integrand [GE.E13] `0`: [R.15c.1.h80] with `B` the half-edges at `P`
+and `N` ([R.15c.1.h50]: `P` has the legs `a`, `b`, `N` the legs `pair a`, `pair b` and a non-quark
+leg; `N` is `qqg` by [R.15c.1.h81]) and the target factor, which reads the target's half-edges
+only ([R.15c.1.h68]). -/
+theorem preIntegrand_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (hbub : Γ.g.PhotonBubble) (t : Term Γ) (hpdf : t.kin.pdf = none)
+    (hpp : ∀ hL hR, PairProj.gluon hL hR ∈ t.pairProj →
+      (Γ.g.field hL).quarkLike = false ∧ (Γ.g.field hR).quarkLike = false)
+    (L : FullLoop Γ) (η : ℝ) : preIntegrand t L η = 0 := by
+  classical
+  obtain ⟨a, b, hab, hv, hP, hN, hNT⟩ := hbub
+  obtain ⟨hlegP, e, hlegN, he⟩ := photonBubble_legs hdis hk hab hv hP hN hNT
+  have hwf := hdis.wf
+  have hpdfK : ∀ v a, Γ.g.kind v ≠ .pdfOp a := hdis.no_pdfOp
+  have hmemL : ∀ z v, z ∈ Γ.g.halfEdgesAt v ↔ Γ.g.vtx z = v := fun z v => by
+    simp [FGraph.halfEdgesAt]
+  have hql : ∀ x, (Γ.g.field (Γ.g.pair x)).quarkLike = (Γ.g.field x).quarkLike := fun x => by
+    rw [hwf.dual, FieldKind.quarkLike_dual]
+  have hfacts : ∀ v, Γ.g.kind v ≠ .target → ∃ sig, (Γ.g.kind v).signature = some sig ∧
+      (Γ.g.halfEdgesAt v).card = Multiset.card sig := by
+    intro v hv
+    obtain ⟨sig, hs, -⟩ := VertexKind.signature_card_le _ hv
+    refine ⟨sig, hs, ?_⟩
+    rcases hwf.signature v sig hs with h | ⟨c, hc, -⟩
+    · rw [← h, Multiset.card_map, Finset.card_val]
+    · exact absurd hc (hpdfK _ c)
+  have hPT : Γ.g.kind (Γ.g.vtx a) ≠ .target := by
+    intro h; rw [h] at hP; simp at hP
+  -- the legs of `P` are quark-like
+  obtain ⟨sigP, hsP, hcP⟩ := hfacts _ hPT
+  have hqP : ∀ z, Γ.g.vtx z = Γ.g.vtx a → (Γ.g.field z).quarkLike = true := by
+    intro z hz
+    have Q := VertexKind.quarkLike_facts _ hsP (hwf.ct_pos _) (hpdfK _)
+    have heq := Finset.eq_of_subset_of_card_le (Finset.filter_subset
+      (fun h => (Γ.g.field h).quarkLike = true) (Γ.g.halfEdgesAt (Γ.g.vtx a)))
+      (by rw [FGraph.card_filter_quarkLike hwf hsP (hpdfK _), Q.2.1 hP, hcP])
+    have : z ∈ (Γ.g.halfEdgesAt (Γ.g.vtx a)).filter
+        (fun h => (Γ.g.field h).quarkLike = true) := by
+      rw [heq, hmemL]; exact hz
+    exact (Finset.mem_filter.mp this).2
+  have hqa := hqP a rfl
+  have hqb := hqP b hv.symm
+  have hlegP' : ∀ k, Γ.g.vtx k = Γ.g.vtx a → k = a ∨ k = b := by
+    intro k hk
+    have hm := (hmemL k _).2 hk
+    rw [hlegP] at hm
+    simpa using hm
+  have hlegN' : ∀ k, Γ.g.vtx k = Γ.g.vtx (Γ.g.pair a) →
+      k = Γ.g.pair a ∨ k = Γ.g.pair b ∨ k = e := by
+    intro k hk
+    have hm := (hmemL k _).2 hk
+    rw [hlegN] at hm
+    simpa using hm
+  have hNq : ∀ k, Γ.g.vtx k = Γ.g.vtx (Γ.g.pair a) → (Γ.g.field k).quarkLike = true →
+      k = Γ.g.pair a ∨ k = Γ.g.pair b := by
+    intro k hk hq
+    rcases hlegN' k hk with h | h | h
+    · exact Or.inl h
+    · exact Or.inr h
+    · rw [h, he] at hq; exact absurd hq Bool.false_ne_true
+  -- `N` is a `qqg` vertex
+  obtain ⟨sigN, hsN, hcN⟩ := hfacts _ hNT
+  have hpab : Γ.g.pair a ≠ Γ.g.pair b := fun h => hab (by
+    rw [← Γ.g.pair_invol a, h, Γ.g.pair_invol])
+  have hqpa : (Γ.g.field (Γ.g.pair a)).quarkLike = true := by rw [hql]; exact hqa
+  have hqpb : (Γ.g.field (Γ.g.pair b)).quarkLike = true := by rw [hql]; exact hqb
+  have hea : e ≠ Γ.g.pair a := fun h => by rw [h, hqpa] at he; simp at he
+  have heb : e ≠ Γ.g.pair b := fun h => by rw [h, hqpb] at he; simp at he
+  have hc3 : Multiset.card sigN = 3 := by
+    rw [← hcN, hlegN]
+    exact Finset.card_eq_three.mpr ⟨_, _, _, hpab, hea.symm, heb.symm, rfl⟩
+  have hq2 : sigN.countP (fun x => x.quarkLike = true) = 2 := by
+    rw [← FGraph.card_filter_quarkLike hwf hsN (hpdfK _), hlegN]
+    rw [Finset.filter_insert, Finset.filter_insert, Finset.filter_singleton]
+    simp [hqpa, hqpb, he, hpab]
+  obtain ⟨f, hNf⟩ := VertexKind.eq_qqg_of_legs _ hsN (hwf.ct_pos _) (hpdfK _)
+    ((Γ.g.gPower_kind_le _).trans hk) hc3 hq2
+  -- the shifted set: the half-edges at `P` and `N`
+  set B : Fin Γ.g.nH → Prop := fun k =>
+    Γ.g.vtx k = Γ.g.vtx a ∨ Γ.g.vtx k = Γ.g.vtx (Γ.g.pair a) with hBdef
+  have hc1 : ∀ k, (Γ.g.field k).quarkLike = true → B k → B (Γ.g.pair k) := by
+    intro k hq hk
+    rcases hk with hk | hk
+    · rcases hlegP' k hk with rfl | rfl
+      · exact Or.inr rfl
+      · exact Or.inr hN.symm
+    · rcases hNq k hk hq with rfl | rfl
+      · exact Or.inl (by rw [Γ.g.pair_invol])
+      · exact Or.inl (by rw [Γ.g.pair_invol, hv])
+  have hB : ∀ k, (Γ.g.field k).quarkLike = true → (B (Γ.g.pair k) ↔ B k) := by
+    intro k hq
+    refine ⟨fun h => ?_, hc1 k hq⟩
+    have := hc1 _ (by rw [hql]; exact hq) h
+    rwa [Γ.g.pair_invol] at this
+  -- the pre-integrand
+  unfold preIntegrand
+  simp only [hpdf]
+  rcases hvT : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with _ | vT
+  · have h0 : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor t σ L ρL ρR v) *
+        (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t),
+          lineFactor t σ L η h) * (t.pairProj.map (pairFactor t σ L η)).prod = 0 :=
+      fun ρL ρR => by
+        simpa using sum_bubble_eq_zero B hwf t L η ρL ρR (fun _ => Iff.rfl) hP hNf hlegP' hNq rfl
+          hv.symm rfl hN.symm hqa hqb hB hpp (fun _ => 1) (fun _ => rfl)
+    simp [h0]
+  · have hvT' : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
+    have hT : ∀ σ, targetFactor t (colShift B σ) L vT = targetFactor t σ L vT := by
+      intro σ
+      unfold targetFactor
+      refine targetFactorOn_congr t L _ fun k hk => colShift_of_not B σ ?_
+      have hk' : Γ.g.vtx k = vT := by
+        simp only [targetFactorEdges, hpdf, Option.isSome_none, Bool.false_eq_true,
+          ite_false] at hk
+        simpa [hList] using hk
+      rintro (h | h)
+      · exact hPT (h ▸ hk' ▸ hvT')
+      · exact hNT (h ▸ hk' ▸ hvT')
+    have h0 : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor t σ L ρL ρR v) *
+        (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t),
+          lineFactor t σ L η h) * (t.pairProj.map (pairFactor t σ L η)).prod *
+          targetFactor t σ L vT = 0 :=
+      fun ρL ρR => sum_bubble_eq_zero B hwf t L η ρL ρR (fun _ => Iff.rfl) hP hNf hlegP' hNq rfl
+        hv.symm rfl hN.symm hqa hqb hB hpp (fun σ => targetFactor t σ L vT) hT
+    simp [h0]
+
 end GE
 
 end DISFact
