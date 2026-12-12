@@ -129,6 +129,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h1 | `DISFact.CtGraphs.card_labellings_of_rigid` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h2 | `DISFact.CtGraphs.card_labellings_rep` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h3 | `DISFact.CtGraphs.card_labellings_rep_mul_label` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
+| R.15a.3.p2j.h18 | `DISFact.CtGraphs.flatMatD_metric_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h19 | `DISFact.CtGraphs.flatMatD_momenta_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h20 | `DISFact.CtGraphs.flatMatD_metric_ct_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h21 | `DISFact.CtGraphs.flatMatD_momenta_ct_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h22 | `DISFact.CtGraphs.photonChainMat` | `DISFact/Assembly/PartnerIdentityChain.lean` | def | def | Photon matrix of the Born chain |
+| R.15a.3.p2j.h23 | `DISFact.CtGraphs.openChain_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h24 | `DISFact.CtGraphs.openChain_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h25 | `DISFact.CtGraphs.chainMatTD_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h26 | `DISFact.CtGraphs.chainMatTD_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the left `ctQuark` handbag |
+| R.15a.3.p2j.h27 | `DISFact.CtGraphs.chainMatTD_ctQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | The fixed-`η` chain identity, left side |
 | R.15a.3.p2f.h1 | `DISFact.CutGraph.wellFormed_relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h2 | `DISFact.CutGraph.IsDIS.relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h3 | `DISFact.CtGraphs.rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
