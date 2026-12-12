@@ -1,4 +1,4 @@
-import DISFact.Assembly.DimRegTermLimit
+import DISFact.Assembly.DimRegLowOrder
 
 /-!
 # Open one-loop tasks: the H5 clause `dimReg` as a theorem ([R.15c])
@@ -32,7 +32,8 @@ def FGraph.GluonInitiated {nf : ℕ} (G : FGraph nf) : Prop :=
 /-- **[R.15c.1] (TODO)** The H5 clause `dimReg` for the forward graphs with `gPower = k ≤ 1` (the
 handbag at `k = 0`, the `O(g)` target-gluon graphs at `k = 1`): no loop beyond the target loops.
 Reduced by [R.15c.1.h19] (= [R.15c.1.h12] + [R.15c.1.h15]) to per-term integrability and the
-per-term `ε → 0` limit of the remainder expressions (B61, "Term by term"). -/
+per-term `ε → 0` limit of the remainder expressions, and by [R.15c.1.h26] to routed graphs and
+terms that are not on-shell insertions (B61, "Term by term"). -/
 theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (hfin : ren.FiniteFor T 2)
     (hLR : LeadingRegions.InclusiveDIS ren T) {k : ℕ} (hk : k ≤ 1) (i : StructFn)
@@ -43,7 +44,15 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
   -- one-graph reduction, term by term [R.15c.1.h19]; what remains is, per term of the remainder
   -- expressions, 4-d integrability and the `ε → 0` limit (B61, "Term by term"; tree terms:
   -- [R.15c.1.h18])
-  refine dimRegContinuityAt_of_terms ?_
+  -- trivial cases (no routing, on-shell insertions, no counterterm vertex): [R.15c.1.h26]
+  refine dimRegContinuityAt_of_terms (Eventually.of_forall fun Q s hs u hu => ?_)
+  have hΓ : (⟨G, s⟩ : CutGraph th.nf) ∈ disGraphs th.nf k := by
+    simp only [cutsOf, Finset.mem_filter, Finset.mem_univ, true_and] at hs
+    exact hs
+  refine tendsto_term_lowOrder radialDimReg ren.ct T hk hΓ i x Q μr hu ?_
+  intro R hR hroute hkin huv hct hhas hos
+  -- open: graph facts (`uvSubsOf R = []`, `hardShape R = .tree` off the closed-quark-loop family)
+  -- and (a)–(d) of [R.15c.1.h22] per shape; the closed-quark-loop family (B61, "Term by term")
   sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at
