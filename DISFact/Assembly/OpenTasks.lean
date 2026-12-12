@@ -1,4 +1,5 @@
 import DISFact.Assembly.DimRegLowOrder
+import DISFact.Graphs.LowOrderTree
 
 /-!
 # Open one-loop tasks: the H5 clause `dimReg` as a theorem ([R.15c])
@@ -51,9 +52,14 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
     exact hs
   refine tendsto_term_lowOrder radialDimReg ren.ct T hk hΓ i x Q μr hu ?_
   intro R hR hroute hkin huv hct hhas hos
-  -- open: graph facts (`uvSubsOf R = []`, `hardShape R = .tree` off the closed-quark-loop family)
-  -- and (a)–(d) of [R.15c.1.h22] per shape; the closed-quark-loop family (B61, "Term by term")
-  sorry
+  -- graph facts: no UV subtraction [R.15c.1.h38]; tree shape off the bubble [R.15c.1.h48]
+  have huv0 : GE.uvSubsOf R = [] := uvSubsOf_eq_nil_of_lowOrder hk hΓ R
+  by_cases hbub : G.PhotonBubble
+  · -- open: the closed-quark-loop bubble [R.15c.1.h44], `G = 0` by `Tr tᵃ = 0` (B61)
+    sorry
+  · have htree : GE.hardShape R = .tree := GE.hardShape_eq_tree_of_mem_disGraphs hk hΓ hbub R
+    -- open: (a)–(d) of [R.15c.1.h22] (the [GE.E26]/[GE.E13] bridge, B61 "Term by term")
+    sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at
 the photon vertex, `ctQuark` on the quark line; [GE.15d] with the Q-H1 rules). Trivial with
