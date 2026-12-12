@@ -314,6 +314,18 @@ theorem termEvalD_radial_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gP
   exact termEvalDBare_radial_eq_zero t
     (fun H η d => preIntegrandD_eq_zero_of_photonBubble hdis hk hbub t hpdf H η d) ε
 
+/-- **[R.15c.1.h64] The 4-d value from the pre-integrand:** a term without UV subtractions whose
+pre-integrand [GE.E13] vanishes identically has [GE.14] value `0`. (For a bubble the open input is
+`preIntegrand t L η = 0`, the colour trace `Tr tᵃ = 0` of the closed quark loop; B61.) -/
+theorem termEval_eq_zero_of_preIntegrand (t : Term Γ) (huv : t.uvSub = [])
+    (h0 : ∀ L η, preIntegrand t L η = 0) : termEval t = 0 := by
+  funext ℓ
+  simp only [termEval, huv, List.map_nil, List.sum_nil, sub_zero, Pi.zero_apply]
+  split_ifs
+  · rfl
+  · simp only [termEvalAt, h0, mul_zero, MeasureTheory.integral_zero]
+    exact tendsto_const_nhds.limUnder_eq
+
 end GE
 
 end DISFact

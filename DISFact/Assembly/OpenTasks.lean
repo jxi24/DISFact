@@ -84,14 +84,16 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
     by_cases hbub : G.PhotonBubble
     · exact Or.inl hbub
     · exact Or.inr (GE.hardShape_eq_tree_of_mem_disGraphs hk hΓ hbub R)
-  -- bubble [R.15c.1.h44]: the `d`-side is `0` [R.15c.1.h63]; open: the 4-d value `termEval u = 0`
-  -- (`Tr tᵃ = 0`). Tree shapes: open, (a)–(d) of [R.15c.1.h22] (B61, "Term by term")
-  suffices H : (G.PhotonBubble → GE.termEval u = 0) ∧ (GE.hardShape R = .tree →
+  -- bubble [R.15c.1.h44]: the `d`-side is `0` [R.15c.1.h63]; open: the 4-d pre-integrand is `0`
+  -- (`Tr tᵃ = 0`, then [R.15c.1.h64]). Tree shapes: open, (a)–(d) of [R.15c.1.h22]
+  -- (B61, "Term by term")
+  suffices H : (G.PhotonBubble → ∀ L η, GE.preIntegrand u L η = 0) ∧ (GE.hardShape R = .tree →
       Integrable (GE.termEval u) ∧
         Tendsto (fun ε => GE.termEvalD radialDimReg u ε - termUVValueD (th := th) radialDimReg u ε)
           (nhdsWithin 0 {0}ᶜ) (nhds (∫ ℓ, GE.termEval u ℓ))) from
     hshape.elim (fun hbub => tendsto_term_photonBubble hk hΓ hbub (by rw [hkin]; rfl) hct hhas hos
-      (huv.trans huv0) (H.1 hbub)) H.2
+      (huv.trans huv0)
+      (GE.termEval_eq_zero_of_preIntegrand u (huv.trans huv0) (H.1 hbub))) H.2
   sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at
