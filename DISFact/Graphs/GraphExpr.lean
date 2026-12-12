@@ -2140,26 +2140,56 @@ noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
       let hn := if eikNear h then h else h'
       Model.SM.eikonalProp left (LC.dot wilsonDir (t.propMom hn ℓ)) η * col
 
+/-- **[GE.E10c.h1] Fermion-flow orientation of a pair projection** (Q-B61-antiq (a), project lead
+2026-12-11): a quark projection `.quark hL hR` whose left `A` end `hL` is an antiquark half-edge
+(the quark enters `A` at `hL`: antiquark targets, Q-G8) becomes `.quark hR hL`, so that the first
+half-edge is always the `A` end where the quark leaves `A` and the second the `A` end where it
+enters `A`, whichever side of the cut. Every other projection is unchanged. -/
+def pairFlow : PairProj Γ → PairProj Γ
+  | .quark hL hR =>
+    match Γ.g.field hL with
+    | .antiquark _ => .quark hR hL
+    | _ => .quark hL hR
+  | .gluon hL hR => .gluon hL hR
+
+/-- **[GE.E10c.h2] Quark pair-projection factor along the quark flow** (the old [GE.E10c] quark
+body): with `hO` the `A` end where the quark leaves `A` and `hI` the `A` end where it enters `A`,
+`(γ⁻/2)[pair hO, pair hI] · (L_I · γ⁺/2 · L_O)[hI, hO]`, `L_O = L(hO)`, `L_I = L(pair hI)` the line
+matrices [GE.E10a] (both of outgoing quark half-edges), times the colour `δ`s of both lines. -/
+noncomputable def quarkPairFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ)
+    (hO hI : Fin Γ.g.nH) : ℂ :=
+  let sp : Fin Γ.g.nH → Fin 4 := fun k => spin4 (Γ.g.field k) (σ k).1
+  let cl : Fin Γ.g.nH → Fin 3 := fun k => col3 (Γ.g.field k) (σ k).2
+  -- `v̸ = γ⁺v⁻ + γ⁻v⁺ − γ_T·v_T`: `γ⁻ = n̸̄` with `n̄ = (1, 0, 0_T)`, `γ⁺ = n̸` with `n = (0, 1, 0_T)`
+  let gm : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
+  let gp : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)
+  gm (sp (Γ.g.pair hO)) (sp (Γ.g.pair hI)) *
+    (quarkLineMat t ℓ η (Γ.g.pair hI) * gp * quarkLineMat t ℓ η hO) (sp hI) (sp hO) *
+    (if cl (Γ.g.pair hO) = cl hO then 1 else 0) * (if cl (Γ.g.pair hI) = cl hI then 1 else 0)
+
 /-- **[GE.E10c] Collinear pair projection factor** [GE.11d] replacing the two lines of the
 attachments `hL` (left of the cut) and `hR` (right of the cut), with `hL`, `hR` the half-edges at
 the `A` ends (the hard ends are `pair hL`, `pair hR`):
-* quark (Collins's trace form, decision Q-I4): `(γ⁻/2)[pair hL, pair hR] · (L_R · γ⁺/2 · L_L)[hR, hL]`,
-  `L_L`, `L_R` the line matrices [GE.E10a] (the quark leaves `A` at `hL`, enters `A` at `hR`), times
-  the colour `δ`s of both lines;
+* quark (Collins's trace form, decision Q-I4), along the quark flow (Q-B61-antiq (a), project lead
+  2026-12-11): [GE.E10c.h2] `(γ⁻/2)[pair hO, pair hI] · (L_I · γ⁺/2 · L_O)[hI, hO]` with `hO` the
+  `A` end where the quark leaves `A` and `hI` the one where it enters `A` ([GE.E10c.h1]:
+  `(hO, hI) = (hL, hR)` for a quark target, `(hR, hL)` for an antiquark target, `hL` an antiquark
+  half-edge), times the colour `δ`s of both lines;
 * gluon (physical gluon, decision Q-I5): `g_T^{μν}/(d − 2)` on the hard labels times
   `∑_{α ∈ T} L_L(α) L_R(α)` (the `−g_{T,αβ}` contraction on the `A` side), `d = 4`, with the
-  colour `δ`s. Other species give `0`. -/
+  colour `δ`s. Other species give `0`.
+
+Old → new (Q-B61-antiq (a), project lead 2026-12-11): old quark body `(γ⁻/2)[pair hL, pair hR] ·
+(L(pair hR) · γ⁺/2 · L(hL))[hR, hL]` for both targets (for an antiquark target this called
+[GE.E10a] on the incoming half-edge `hL` and contracted the trace form transposed) → the same with
+`(hL, hR)` replaced by the fermion-flow pair `(hO, hI)`. Unchanged when `hL` is not an antiquark
+half-edge (quark targets), [GE.15.pf1]. -/
 noncomputable def pairFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ) :
     PairProj Γ → ℂ
   | .quark hL hR =>
-    let sp : Fin Γ.g.nH → Fin 4 := fun k => spin4 (Γ.g.field k) (σ k).1
-    let cl : Fin Γ.g.nH → Fin 3 := fun k => col3 (Γ.g.field k) (σ k).2
-    -- `v̸ = γ⁺v⁻ + γ⁻v⁺ − γ_T·v_T`: `γ⁻ = n̸̄` with `n̄ = (1, 0, 0_T)`, `γ⁺ = n̸` with `n = (0, 1, 0_T)`
-    let gm : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
-    let gp : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)
-    gm (sp (Γ.g.pair hL)) (sp (Γ.g.pair hR)) *
-      (quarkLineMat t ℓ η (Γ.g.pair hR) * gp * quarkLineMat t ℓ η hL) (sp hR) (sp hL) *
-      (if cl (Γ.g.pair hL) = cl hL then 1 else 0) * (if cl (Γ.g.pair hR) = cl hR then 1 else 0)
+    match Γ.g.field hL with
+    | .antiquark _ => quarkPairFactor t σ ℓ η hR hL
+    | _ => quarkPairFactor t σ ℓ η hL hR
   | .gluon hL hR =>
     let sp : Fin Γ.g.nH → Fin 4 := fun k => spin4 (Γ.g.field k) (σ k).1
     let ad : Fin Γ.g.nH → Model.SM.Adj := fun k => adjOf (Γ.g.field k) (σ k).2
@@ -3236,16 +3266,29 @@ def pairOnTargets (hs : List (Fin Γ.g.nH)) : List (PairProj Γ) → Bool
     | _, _ => false
   | _ => false
 
+/-- **[GE.E24y1.h1] Chain positions of a projected line pair along the quark flow** (the old
+[GE.E24y1] quark body): with `hO` (the `A` end where the quark leaves `A`) the outgoing half-edge
+`h_a` of the chain `hs` and `pair hI` (the hard end of the line where the quark enters `A`) the
+half-edge `h_b`, `a < b`: the pair `(a, b)`; `none` otherwise. -/
+def pairPosAt (hs : List (Fin Γ.g.nH)) (hO hI : Fin Γ.g.nH) : Option (ℕ × ℕ) :=
+  if hs.contains hO && hs.contains (Γ.g.pair hI) &&
+      decide (hs.idxOf hO < hs.idxOf (Γ.g.pair hI))
+  then some (hs.idxOf hO, hs.idxOf (Γ.g.pair hI)) else none
+
 /-- **[GE.E24y1] Chain positions of a quark pair projection** (B61 option (a), project lead
-2026-12-09): for `.quark hL hR` with `hL` (the `A` end where the quark leaves `A`, [GE.E10c]) the
-outgoing half-edge `h_a` of the chain `hs` and `pair hR` (the hard end of the line where the quark
-enters `A`) the half-edge `h_b`, `a < b`: the pair `(a, b)`. `none` otherwise: a gluon projection,
-a projected line off the chain, or the reversed fermion flow (antiquark targets, Q-B61-antiq). -/
+2026-12-09): for `.quark hL hR`, the positions [GE.E24y1.h1] of its fermion-flow orientation
+[GE.E10c.h1] `.quark hO hI` (`hO` the `A` end where the quark leaves `A`, [GE.E10c]). `none` for
+a gluon projection or a projected line off the chain.
+
+Old → new (Q-B61-antiq (a), project lead 2026-12-11): old: `(hL, hR)` in place of `(hO, hI)`,
+so the reversed fermion flow (antiquark targets, `hL` an antiquark half-edge) gave `none` (and the
+`d`-value `0` off the target lines) → the positions of `.quark hR hL` for antiquark targets.
+Unchanged for quark targets ([GE.15.pf4]). -/
 def pairPos (hs : List (Fin Γ.g.nH)) : PairProj Γ → Option (ℕ × ℕ)
   | .quark hL hR =>
-    if hs.contains hL && hs.contains (Γ.g.pair hR) &&
-        decide (hs.idxOf hL < hs.idxOf (Γ.g.pair hR))
-    then some (hs.idxOf hL, hs.idxOf (Γ.g.pair hR)) else none
+    match pairFlow (.quark hL hR) with
+    | .quark hO hI => pairPosAt hs hO hI
+    | .gluon _ _ => none
   | .gluon _ _ => none
 
 /-- **[GE.E24y2] Strict nesting** of chain positions `(a, b)` sorted by `a`: `a` increases and
@@ -3269,10 +3312,13 @@ def pairCuts (hs : List (Fin Γ.g.nH)) (ps : List (PairProj Γ)) : Option (List 
 2026-12-09): for a term with quark pair projections `.quark hL hR` [GE.11d], the open chain
 [GE.E24] `h₀, …, h_k` of the same term without the projections, provided either
 * there is one projection, on the two target lines [GE.E24y] (either end, either order), or
-* the projections sit on chain lines in the fermion-flow orientation of [GE.E10c] and are
-  strictly nested [GE.E24y3] (collinear subgraphs larger than the target, nested terms).
+* the projections sit on chain lines, read in the fermion-flow orientation of [GE.E10c]
+  ([GE.E24y1]), and are strictly nested [GE.E24y3] (collinear subgraphs larger than the target,
+  nested terms).
 `none` otherwise: no pair projection, a gluon pair projection, the unprojected term outside
-[GE.E24] (e.g. four-quark targets), or projections off the chain / not nested / reversed flow.
+[GE.E24] (e.g. four-quark targets), or projections off the chain / not nested. (The body is
+unchanged by Q-B61-antiq (a); through [GE.E24y1] antiquark-target projections off the target lines
+now have a chain, old `none`.)
 [GE.E24] itself is unchanged (`none` on pair-projected terms).
 
 Old → new (B61 option (a), project lead 2026-12-09, extension to any attachment lines): old
@@ -3323,9 +3369,14 @@ version of [GE.E26c], unchanged): the region terms `C_R Γ` [RG.11.d8] with `R =
 [GE.E26] (labelling factor, `1/(4π)`, closed-loop sign, projector split [GE.E23b], sum over colour
 assignments and the target's Dirac indices of `colour × T.amp × …`), with the chain entry replaced
 by the contraction of the `d`-dimensional hard matrix `M = −a M^{g} + b M^{PP}` [GE.E24x] with the
-four-dimensional pair-projection factor [GE.E24v], exactly as [GE.13] contracts the hard vertex
-factors with [GE.E10c]: the hard Dirac labels `u` (at `h_k`) and `v` (at `pair h₀`) are summed, the
-target's labels are read from the assignment. -/
+four-dimensional pair-projection factor [GE.E24v] of the fermion-flow orientation [GE.E10c.h1] of the projection, exactly as
+[GE.13] contracts the hard vertex factors with [GE.E10c]: the hard Dirac labels `u` (at `h_k`) and
+`v` (at `pair h₀`) are summed, the target's labels are read from the assignment; the hard part
+enters as `tr(M γ⁻/2)` along the quark flow for both targets ([GE.15.pf5]).
+
+Old → new (Q-B61-antiq (a), project lead 2026-12-11): old: [GE.E24v] of the projection `p` as
+stored (for an antiquark target the contraction `Σ M[u,v] (γ⁻/2)[u,v]`, transposed) → [GE.E24v] of
+`pairFlow p`. Unchanged for quark targets ([GE.15.pf6]). -/
 noncomputable def preIntegrandPPT (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hs : List (Fin Γ.g.nH)) (vT : Fin Γ.g.nV) : ℂ :=
   match t.pairProj, hs.head?, hs.getLast? with
@@ -3340,7 +3391,7 @@ noncomputable def preIntegrandPPT (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
         colorFactorD t σ * targetFactor t σ H.loops vT *
           ∑ u : Fin 4, ∑ v : Fin 4, M u v *
             pairSpinFactor t H.loops η
-              (Function.update (Function.update μT hk u) (Γ.g.pair h0) v) p
+              (Function.update (Function.update μT hk u) (Γ.g.pair h0) v) (pairFlow p)
   | _, _, _ => 0
 
 /-- **[GE.E24z] The pair-projection matrices as flat lines** (B61 option (a)): `γ⁺/2` and `γ⁻/2`
@@ -3412,7 +3463,11 @@ projections on chain lines** [GE.E24y3] (B61 option (a), project lead 2026-12-09
 (inner gluon lines [GE.E24k] by [GE.E23a], target gluons fixed by [GE.E24m]) times their
 coefficients, for each photon mode. `0` if a Lorentz label of some choice is shared between two
 pieces [GE.E24z3] (not covered: the index would have to be contracted across the projection), or
-outside the scope of [GE.E24y3]. -/
+outside the scope of [GE.E24y3].
+
+Old → new (Q-B61-antiq (a), project lead 2026-12-11): the body is unchanged; through the
+fermion-flow positions [GE.E24y1] antiquark-target projections off the target lines are now in
+its scope (old value `0`), e.g. [GE.15.pf8]. Unchanged for quark targets. -/
 noncomputable def preIntegrandPPN (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hs : List (Fin Γ.g.nH)) (vT : Fin Γ.g.nV) : ℂ :=
   match pairCuts hs t.pairProj, hs.head?, hs.getLast? with
