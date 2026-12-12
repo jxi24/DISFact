@@ -488,6 +488,50 @@ theorem uvSub_kind_ne_vertex {Γ : CutGraph nf} (hdis : Γ.IsDIS) (hk : Γ.g.gPo
   have := FN.2.2 (hle1 _)
   omega
 
+/-- **[R.15c.1.h39] Tree shape from the target rows:** if no nonzero loop-space vector `c` is
+annihilated by every target half-edge ([GE.E27f] `targetRows` has trivial kernel over `ℚ`), the
+routing has no hard direction [GE.E27d] and full target rank, so [GE.E27g] `hardShape R = .tree`. -/
+theorem hardShape_eq_tree_of_ker {Γ : CutGraph nf} (R : MomentumRouting Γ)
+    (hker : ∀ c : Fin Γ.g.loops → ℚ, (∀ h, Γ.g.kind (Γ.g.vtx h) = .target →
+      ∑ k, (R.loopCoeff h k : ℚ) * c k = 0) → c = 0) : hardShape R = .tree := by
+  classical
+  have hdirs : hardDirs R = [] := by
+    unfold hardDirs
+    rw [List.filter_eq_nil_iff]
+    intro c hc hann
+    have hc0 : c ≠ 0 := by
+      simp only [List.mem_append, List.mem_map, List.mem_flatMap, List.mem_filter,
+        List.mem_finRange, true_and, decide_eq_true_eq, List.mem_cons, List.not_mem_nil,
+        or_false] at hc
+      rcases hc with ⟨j, rfl⟩ | ⟨j, k, hjk, rfl | rfl⟩
+      · intro h
+        have := congrFun h j
+        simp at this
+      all_goals
+        intro h
+        have := congrFun h j
+        simp [ne_of_lt hjk] at this
+    apply hc0
+    have := hker (fun k => (c k : ℚ)) (by
+      intro h hh
+      simp only [annihTarget, List.all_eq_true, List.mem_finRange, Bool.or_eq_true,
+        bne_iff_ne, ne_eq, beq_iff_eq] at hann
+      rcases hann h trivial with h1 | h1
+      · exact absurd hh h1
+      · exact_mod_cast h1)
+    funext k
+    have hk := congrFun this k
+    simpa using hk
+  have hrank : (targetRows R).rank = Γ.g.loops := by
+    unfold Matrix.rank
+    rw [LinearMap.finrank_range_of_inj, Module.finrank_fin_fun]
+    refine LinearMap.ker_eq_bot.mp (LinearMap.ker_eq_bot'.mpr fun m hm => hker m fun h hh => ?_)
+    have := congrFun hm h
+    simpa [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, targetRows, hh] using this
+  unfold hardShape
+  rw [hdirs]
+  simp [hrank]
+
 end GE
 
 end DISFact
