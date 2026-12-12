@@ -52,6 +52,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h11 | `DISFact.continuousAt_refValue` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
 | R.15c.1.h12 | `DISFact.dimRegContinuityAt_of_tendsto` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved | One-graph reduction of [R.15a.d4] |
 | R.15c.1.h13 | `DISFact.tendsto_sum_cuts_of_forall` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved | Cut by cut |
+| R.15c.1.h14 | `DISFact.tendsto_limUnder_integral_of_dominated` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Double limit under the integral |
+| R.15c.1.h15 | `DISFact.tendsto_sum_cuts_of_terms` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Term by term |
+| R.15c.1.h19 | `DISFact.dimRegContinuityAt_of_terms` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | One-graph reduction, term by term |
+| R.15c.1.h16 | `DISFact.termEvalD_sub_termUVValueD_of_tree` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | The `d`-extended value of a tree term |
+| R.15c.1.h17 | `DISFact.termEval_of_uvSub_nil` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | The 4-d value of a tree term |
+| R.15c.1.h18 | `DISFact.tendsto_term_of_tree` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | One tree term, from the hypotheses of [R.15c.1.h14] |
+| R.15c.1.h20 | `DISFact.Subtraction.remainder_mem` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | The remainder stays in an invariant subgroup |
+| R.15c.1.h21 | `DISFact.regionRemainderExpr_support_fields` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Fields of the remainder terms |
+| R.15c.1.h22 | `DISFact.tendsto_term_of_remainder_tree` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Remainder terms of a tree graph |
 | P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/Factorize.lean` | def | def | Parton of a field label |
 | P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
 | P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |
