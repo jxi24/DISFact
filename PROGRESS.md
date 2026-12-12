@@ -103,7 +103,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Classification of the counterterm graphs at `gPower = 2` |
 | R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' values |
 | R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The partner identity |
-| R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The counterterm graphs' own values and region terms cancel |
+| R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The counterterm graphs' own values and region terms cancel |
 | R.15a.3.p2e | `DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The region terms of the counterterm graphs cancel in the sum |
 | R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Counterterm graphs cancel pairwise |
 | R.15a.3.p3 | `DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The UV subtractions of the graphs without counterterm vertices cancel in the limit |
@@ -123,6 +123,26 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.3 | `DISFact.dimRegContinuity_gluon` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c.4 | `DISFact.dimRegContinuity_quark` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c | `DISFact.dimRegContinuity_oneLoop` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved | The H5 clause `dimReg` at one loop |
+| R.15a.3.p2j.h1 | `DISFact.CtGraphs.card_labellings_of_rigid` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
+| R.15a.3.p2j.h2 | `DISFact.CtGraphs.card_labellings_rep` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
+| R.15a.3.p2j.h3 | `DISFact.CtGraphs.card_labellings_rep_mul_label` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
+| R.15a.3.p2f.h1 | `DISFact.CutGraph.wellFormed_relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h2 | `DISFact.CutGraph.IsDIS.relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h3 | `DISFact.CtGraphs.rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h4 | `DISFact.CtGraphs.HasVtx` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h5 | `DISFact.CtGraphs.hasVtx_relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h6 | `DISFact.CtGraphs.sigKind` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h7 | `DISFact.CtGraphs.sigSide` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h8 | `DISFact.CtGraphs.hasVtx_rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h9 | `DISFact.CtGraphs.hasVtx_rep_ct` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h9a | `DISFact.CtGraphs.eq_of_hasVtx_rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h10 | `DISFact.CtGraphs.eq_of_mem_labellings` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h11 | `DISFact.CtGraphs.labellings_subset_filter` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h12 | `DISFact.CtGraphs.rep_mem_disGraphs` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h13 | `DISFact.CtGraphs.hasCt_rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h14 | `DISFact.CtGraphs.sum_filter_eq_sum_labellings` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved | Regrouping by labelling class |
+| R.15a.3.p2f.h15 | `DISFact.CtGraphs.rep_cases` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h16 | `DISFact.CtGraphs.sum_filter_eq_zero_of_pairs` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved | The partner pairs cancel the regrouped sum |
 | RG.11.d13a | `DISFact.targetLoop_congr_route` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13b | `DISFact.approxTerm_support_fields` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13d | `DISFact.approxTerm_approxTerm_hardPlus` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | `T_H` keeps the on-shell hard map |
