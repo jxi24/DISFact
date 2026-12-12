@@ -63,4 +63,4 @@ Q-H3 | decided | sign/normalization of P0 in check Z1 = P0/eps (not the H3 entri
 Q-H2d5 | decided | convention for H2.d5 couplingPow: keep ρ^{−2ε}, S_ε as Q8, one-loop values now | NOTES/questions/Q-H2d5.md
 Q-B60-4q | decided-work-open | d-dim photon contraction across two open quark chains: (b) 4-d photon index across chains (lead 2026-12-09) | NOTES/questions/Q-B60-4q.md
 Q-B61-ends | decided-work-open | pair projection names the A ends: approxTerm [RG.11.d8] passes A ends (lead 2026-12-09) | NOTES/questions/Q-B61-ends.md
-Q-B61-antiq | decided-work-open | antiquark-target pair projection: [GE.E10c] uses the fermion-flow orientation (lead 2026-12-11) | NOTES/questions/Q-B61-antiq.md
+Q-B61-antiq | decided | antiquark-target pair projection: [GE.E10c] uses the fermion-flow orientation (lead 2026-12-11; implemented agent-antiq-flow, PR pending) | NOTES/questions/Q-B61-antiq.md

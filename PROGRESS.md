@@ -1658,6 +1658,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E10a | `DISFact.GE.quarkLineMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of a quark line |
 | GE.E10b | `DISFact.GE.gluonLineNum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Numerator-over-denominator of a gluon line |
 | GE.E10 | `DISFact.GE.lineFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line factor |
+| GE.E10c.h1 | `DISFact.GE.pairFlow` | `DISFact/Graphs/GraphExpr.lean` | def | def | Fermion-flow orientation of a pair projection |
+| GE.E10c.h2 | `DISFact.GE.quarkPairFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Quark pair-projection factor along the quark flow |
 | GE.E10c | `DISFact.GE.pairFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Collinear pair projection factor |
 | GE.E10d | `DISFact.GE.pairEdges` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E11a | `DISFact.GE.tLegs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target legs |
@@ -1739,6 +1741,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E24s | `DISFact.GE.photonCount` | `DISFact/Graphs/GraphExpr.lean` | def | def | Number of photon vertices |
 | GE.E24t | `DISFact.GE.multiChainAmpD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Amplitude of several chains |
 | GE.E24y | `DISFact.GE.pairOnTargets` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target-line pair projection |
+| GE.E24y1.h1 | `DISFact.GE.pairPosAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chain positions of a projected line pair along the quark flow |
 | GE.E24y1 | `DISFact.GE.pairPos` | `DISFact/Graphs/GraphExpr.lean` | def | def | Chain positions of a quark pair projection |
 | GE.E24y2 | `DISFact.GE.pairNested` | `DISFact/Graphs/GraphExpr.lean` | def | def | Strict nesting |
 | GE.E24y3 | `DISFact.GE.pairCuts` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut positions of the pair projections |
@@ -2066,6 +2069,21 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.pex7 | `DISFact.GE.tgGluonGraph_quarkAttach` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved |  |
 | GE.15.pex8 | `DISFact.GE.tgGluonGraph_approxTerm` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved |  |
 | GE.15.pex9 | `DISFact.GE.pairChain_tgGluonGraph_approxTerm` | `DISFact/Graphs/PairChainNestExamples.lean` | theorem | proved | The region `{target, qqg}` term of the `k = 1` target-gluon graph has a chain |
+| GE.15.pf0 | `DISFact.GE.pairFlow_quark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved |  |
+| GE.15.pf0a | `DISFact.GE.pairFactor_quark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved |  |
+| GE.15.pf3 | `DISFact.GE.pairFlow_quark_of_not_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved |  |
+| GE.15.pf3a | `DISFact.GE.pairFlow_quark_of_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved |  |
+| GE.15.pf1 | `DISFact.GE.pairFactor_quark_of_not_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | Quark targets: [GE.E10c] is unchanged |
+| GE.15.pf2 | `DISFact.GE.pairFactor_quark_of_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | Antiquark targets: [GE.E10c] along the quark flow |
+| GE.15.pf4 | `DISFact.GE.pairPos_quark_of_not_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | Quark targets: [GE.E24y1] is unchanged |
+| GE.15.pf4a | `DISFact.GE.pairPos_quark_of_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | Antiquark targets: [GE.E24y1] along the quark flow |
+| GE.15.pf5 | `DISFact.GE.sum_pairSpinFactor_update` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | The hard contraction of [GE.E26d] is a trace along the quark flow |
+| GE.15.pf7 | `DISFact.GE.sum_pairSpinFactor_pairFlow_of_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | Antiquark targets: the hard contraction of [GE.E26d] is `tr(M γ⁻/2)` |
+| GE.15.pf6 | `DISFact.GE.preIntegrandPPT_of_not_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | Quark targets: [GE.E26d] is unchanged |
+| GE.15.pf8.h1 | `DISFact.GE.ctQuarkLeftBar` | `DISFact/Graphs/PairFlowExamples.lean` | abbrev | def | The `ctQuark` handbag with the quark flow reversed |
+| GE.15.pf8.h2 | `DISFact.GE.ctQuarkLeftBar_quarkAttach` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | proved |  |
+| GE.15.pf8.h3 | `DISFact.GE.ctQuarkLeftBar_approxTerm` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | proved |  |
+| GE.15.pf8 | `DISFact.GE.pairChain_ctQuarkLeftBar_approxTerm` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | proved | Antiquark-target projection off the target lines |
 | G.37.R14.check | `DISFact.PartonicEval.realEmission_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.G9.check | `DISFact.PartonicEval.disOneLoop_gluon_twoCuts_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
