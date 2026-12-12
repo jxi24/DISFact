@@ -44,6 +44,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
 | R.15c.1.h27 | `DISFact.card_gPower_pos_le` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | Coupling-power count |
+| R.15c.1.h34 | `DISFact.uvSubsOf_kind_ne_selfEnergy` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No quark self-energy at `gPower ≤ 1` |
+| R.15c.1.h38 | `DISFact.uvSubsOf_eq_nil_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No UV subtraction at `gPower ≤ 1` |
 | R.15c.1.h1 | `DISFact.DR.powerSum_map_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
 | R.15c.1.h2 | `DISFact.DR.powerSumIntegral_map_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
 | R.15c.1.h3 | `DISFact.DR.RadialAdmissible.constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | def | def |  |
@@ -1940,6 +1942,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
 | LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
 | LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
+| R.15c.1.h28 | `DISFact.FieldKind.quarkLike` | `DISFact/Graphs/LowOrderUV.lean` | def | def | Quark-like species |
+| R.15c.1.h29 | `DISFact.VertexKind.countP_facts` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | Signature counts, case by case |
+| R.15c.1.h35 | `DISFact.VertexKind.gPower_facts` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | Leg counts by `g_s` power |
+| R.15c.1.h30 | `DISFact.FGraph.card_le_countP` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | Counting legs through the signature |
+| R.15c.1.h31 | `DISFact.FGraph.eq_of_isolated` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | Isolated vertices |
+| R.15c.1.h33 | `DISFact._root_.List.eq_or_eq_of_length_eq_two` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | A two-element list |
+| R.15c.1.h32 | `DISFact.GE.two_le_card_gPower_of_selfEnergy` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | No quark self-energy at `gPower ≤ 1` |
+| R.15c.1.h36 | `DISFact.GE.two_le_gPower_of_ne` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | Two vertices with a power of `g_s` |
+| R.15c.1.h37 | `DISFact.GE.uvSub_kind_ne_vertex` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | No current-vertex UV entry at `gPower ≤ 1` |
+| R.15c.1.h39 | `DISFact.GE.hardShape_eq_tree_of_ker` | `DISFact/Graphs/LowOrderUV.lean` | theorem | proved | Tree shape from the target rows |
 | N.R1 | `DISFact.Model.SM.slotKinds` | `DISFact/Graphs/Model/Rules.lean` | def | def | Slot species of a vertex kind |
 | N.R1 | `DISFact.Model.SM.slotKinds_signature` | `DISFact/Graphs/Model/Rules.lean` | theorem | proved |  |
 | N.R2 | `DISFact.Model.SM.lineRule` | `DISFact/Graphs/Model/Rules.lean` | def | def | Fermion-line vertex rules |

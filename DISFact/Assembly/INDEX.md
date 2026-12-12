@@ -15,11 +15,13 @@ R.15a.3.c6 | DISFact.CtGraphs.ctCurrentRight_mem_disGraphs | CtGraphs.lean:108 |
 R.15a.3.c7 | DISFact.CtGraphs.ctQuarkLeft_mem_disGraphs | CtGraphs.lean:143 | The left quark-counterterm handbag is a DIS cut graph with `gPower = 2`
 R.15a.3.c8 | DISFact.CtGraphs.ctQuarkRight_mem_disGraphs | CtGraphs.lean:180 | The right quark-counterterm handbag is a DIS cut graph with `gPower = 2`
 R.15a.3.c9 | DISFact.CtGraphs.labellings | CtGraphs.lean:219 | The labellings of a counterterm handbag `Γ₀`
-R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | DimRegLowOrder.lean:22 | No routing, no remainder
-R.15c.1.h24 | DISFact.tendsto_term_of_onShell | DimRegLowOrder.lean:39 | On-shell insertions are trivial
-R.15c.1.h25 | DISFact.hasCt_eq_false_of_lowOrder | DimRegLowOrder.lean:56 | No counterterm vertex at `gPower ≤ 1` ([R.15a.3.p2d])
-R.15c.1.h26 | DISFact.tendsto_term_lowOrder | DimRegLowOrder.lean:68 | The trivial cases at `gPower ≤ 1`
-R.15c.1.h27 | DISFact.card_gPower_pos_le | DimRegLowOrder.lean:94 | Coupling-power count
+R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | DimRegLowOrder.lean:23 | No routing, no remainder
+R.15c.1.h24 | DISFact.tendsto_term_of_onShell | DimRegLowOrder.lean:40 | On-shell insertions are trivial
+R.15c.1.h25 | DISFact.hasCt_eq_false_of_lowOrder | DimRegLowOrder.lean:57 | No counterterm vertex at `gPower ≤ 1` ([R.15a.3.p2d])
+R.15c.1.h26 | DISFact.tendsto_term_lowOrder | DimRegLowOrder.lean:69 | The trivial cases at `gPower ≤ 1`
+R.15c.1.h27 | DISFact.card_gPower_pos_le | DimRegLowOrder.lean:95 | Coupling-power count
+R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | DimRegLowOrder.lean:111 | No quark self-energy at `gPower ≤ 1`
+R.15c.1.h38 | DISFact.uvSubsOf_eq_nil_of_lowOrder | DimRegLowOrder.lean:128 | No UV subtraction at `gPower ≤ 1`
 R.15c.1.h1 | DISFact.DR.powerSum_map_constMul | DimRegOneGraph.lean:25 | A power sum with all coefficients multiplied by `c` is `c` times the sum
 R.15c.1.h2 | DISFact.DR.powerSumIntegral_map_constMul | DimRegOneGraph.lean:32 | The closed-form IR integral of a power sum is linear in the coefficients
 R.15c.1.h3 | DISFact.DR.RadialAdmissible.constMul | DimRegOneGraph.lean:40 | Admissibility data of `c · f` from those of `f`
