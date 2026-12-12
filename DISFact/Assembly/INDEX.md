@@ -119,6 +119,18 @@ R.15a.3.p2f.h13 | DISFact.CtGraphs.hasCt_rep | PartnerIdentityRegroup.lean:217 |
 R.15a.3.p2f.h14 | DISFact.CtGraphs.sum_filter_eq_sum_labellings | PartnerIdentityRegroup.lean:228 | Regrouping by labelling class
 R.15a.3.p2f.h15 | DISFact.CtGraphs.rep_cases | PartnerIdentityRegroup.lean:257 | Each `rep f c` is one of the four handbags
 R.15a.3.p2f.h16 | DISFact.CtGraphs.sum_filter_eq_zero_of_pairs | PartnerIdentityRegroup.lean:269 | The partner pairs cancel the regrouped sum
+R.15a.3.p2j.h5 | DISFact.CutGraph.RegionB | PartnerIdentityRouting.lean:45 | The region condition [RG.4] with the photon-vertex clause as a Boolean test o...
+R.15a.3.p2j.h6 | (instance) | PartnerIdentityRouting.lean:60 | [R.15a.3.p2j.h5] is decidable
+R.15a.3.p2j.h7 | DISFact.CutGraph.isRegion_iff_regionB | PartnerIdentityRouting.lean:64 | [R.15a.3.p2j.h5] is the region condition
+R.15a.3.p2j.h8 | DISFact.CutGraph.regionUnion_eq_filter_regionB | PartnerIdentityRouting.lean:74 | The region union [RG.D8] through [R.15a.3.p2j.h5]
+R.15a.3.p2j.h9 | DISFact.Matrix.rank_pos_of_entry_ne | PartnerIdentityRouting.lean:83 | A rational matrix with a nonzero entry has positive rank
+R.15a.3.p2j.h10 | DISFact.GE.onShellInsertion_eq_base | PartnerIdentityRouting.lean:94 | The on-shell test [GE.E27b] reads a term only through its routing
+R.15a.3.p2j.h11 | DISFact.GE.routing_tree_of | PartnerIdentityRouting.lean:101 | Routing and tree shape from closed computations
+R.15a.3.p2j.h16 | DISFact.GE.evalD_disExpr_of_tree | PartnerIdentityRouting.lean:141 | The dim-reg value of a tree DIS graph ([GE.17], [GE.15d])
+R.15a.3.p2j.h12 | DISFact.CtGraphs.routing_ctCurrentLeft | PartnerIdentityRouting.lean:186 | The routing of [R.15a.3.c1]
+R.15a.3.p2j.h13 | DISFact.CtGraphs.routing_ctCurrentRight | PartnerIdentityRouting.lean:208 | The routing of [R.15a.3.c2]
+R.15a.3.p2j.h14 | DISFact.CtGraphs.routing_ctQuarkLeft | PartnerIdentityRouting.lean:230 | The routing of [R.15a.3.c3]
+R.15a.3.p2j.h15 | DISFact.CtGraphs.routing_ctQuarkRight | PartnerIdentityRouting.lean:252 | The routing of [R.15a.3.c4]
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The target-leg loop [RG.11.d12] depends on the routing only
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:34 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c | DISFact.approxTerm_support_fields | RemainderPieces.lean:40 | Fields kept by the approximation (B21 (c2.iii))
