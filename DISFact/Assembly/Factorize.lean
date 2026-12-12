@@ -1,6 +1,6 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
-import DISFact.Assembly.PartnerIdentityRegroup
+import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.UVCancel
 import DISFact.Subtraction.Remainder
 import DISFact.Regions.TargetTop
