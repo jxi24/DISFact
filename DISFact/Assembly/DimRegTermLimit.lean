@@ -1,5 +1,6 @@
 import DISFact.Assembly.DimRegOneGraph
 import DISFact.Graphs.CounterTermValues
+import DISFact.Assembly.RemainderPieces
 
 /-!
 # [R.15c.1] helpers: the `ε → 0` limit term by term
@@ -15,7 +16,10 @@ term of the remainder expressions (`NOTES/blockers/B61.md`, "Term by term"):
   so the integrability of the summed remainder (H5 `integrable`, the hypothesis `hrem` of
   [R.15c.1]) is not used;
 * [R.15c.1.h16]–[R.15c.1.h18] the value of a tree term without UV subtractions on both sides, and
-  its limit from the hypotheses of [R.15c.1.h14] on `termEvalDAt` with `termEvalAt`.
+  its limit from the hypotheses of [R.15c.1.h14] on `termEvalDAt` with `termEvalAt`;
+* [R.15c.1.h20]–[R.15c.1.h22] every term of a remainder expression keeps the routing, kinematic
+  data, UV subtractions and PDF-counterterm data of the graph term, so [R.15c.1.h18] applies to all
+  of them for a tree graph without UV subgraphs and counterterm vertices.
 -/
 
 namespace DISFact
@@ -190,5 +194,79 @@ theorem tendsto_term_of_tree (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ)
   rw [e4]
   simp only [termEvalD_sub_termUVValueD_of_tree D t hct hpdf hhas hos huv htree]
   simpa using hcf.mul hlim
+
+/-- **[R.15c.1.h20] The remainder stays in an invariant subgroup:** if `Γ` lies in an additive
+subgroup `S` that every `T R` maps into itself, so do all subtraction terms [P2.d1] and the
+remainder [P2.d3]. -/
+theorem Subtraction.remainder_mem {ι M : Type*} [PartialOrder ι] [Fintype ι] [AddCommGroup M]
+    (S : AddSubgroup M) (T : ι → M →+ M) (hT : ∀ R, ∀ m ∈ S, T R m ∈ S) {Γ : M} (hΓ : Γ ∈ S) :
+    Subtraction.remainder T Γ ∈ S := by
+  classical
+  have key : ∀ R, Subtraction.subtractionTerm T Γ R ∈ S := by
+    intro R
+    refine (wellFounded_lt (α := ι)).induction
+      (C := fun R => Subtraction.subtractionTerm T Γ R ∈ S) R
+      fun R ih => ?_
+    rw [Subtraction.subtractionTerm_eq, Subtraction.beforeRegion]
+    exact hT R _ (S.sub_mem hΓ (S.sum_mem fun R' hR' => ih R' (Finset.mem_filter.mp hR').2))
+  exact S.sub_mem hΓ (S.sum_mem fun R _ => key R)
+
+/-- **[R.15c.1.h21] Fields of the remainder terms:** every term of the remainder expression
+[RG.15.d1] of a routed cut graph has the routing `R`, the kinematic data [GE.18], the UV
+subtractions [GE.19a] and the (empty) PDF-counterterm data of the graph term [GE.19] (by
+[RG.11.d13c] for each approximation). So [R.15c.1.h16]–[R.15c.1.h18] apply to the region terms
+as soon as they apply to the graph term. -/
+theorem regionRemainderExpr_support_fields (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ)
+    {R : GE.MomentumRouting Γ} (hR : GE.routing Γ = some R) :
+    ∀ u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support, u.route = R ∧
+      u.kin = GE.disKin th ct T i x Q μr ∧ u.uvSub = GE.uvSubsOf R ∧ u.pdfCt = none := by
+  set P : Set (GE.Term Γ) := {u | u.route = R ∧ u.kin = GE.disKin th ct T i x Q μr ∧
+    u.uvSub = GE.uvSubsOf R ∧ u.pdfCt = none} with hP
+  set S : AddSubgroup (GE.GraphExpr Γ) := (Finsupp.supported ℂ ℂ P).toAddSubgroup
+  have hT : ∀ R' : Region Γ, ∀ m ∈ S, (approx T Γ R' x Q).toAddMonoidHom m ∈ S := by
+    intro R' m hm
+    have hm' : m ∈ Finsupp.supported ℂ ℂ P := hm
+    change approx T Γ R' x Q m ∈ Finsupp.supported ℂ ℂ P
+    rw [approx, Finsupp.linearCombination_apply]
+    refine Submodule.sum_mem _ fun u hu => Submodule.smul_mem _ _ ?_
+    have huP : u ∈ P := (Finsupp.mem_supported ℂ m).mp hm' hu
+    refine (Finsupp.mem_supported ℂ _).2 fun v hv => ?_
+    obtain ⟨h1, -, h3, h4, h5⟩ := approxTerm_support_fields R'.A u v hv
+    exact ⟨h1.trans huP.1, h3.trans huP.2.1, h4.trans huP.2.2.1, h5.trans huP.2.2.2⟩
+  have hΓ : GE.disExpr th ct T Γ i x Q μr ∈ S := by
+    change _ ∈ Finsupp.supported ℂ ℂ P
+    rw [GE.disExpr, hR]
+    exact Finsupp.single_mem_supported ℂ _ (by simp [hP, GE.Term.base])
+  have hmem : regionRemainderExpr th ct T Γ i x Q μr ∈ Finsupp.supported ℂ ℂ P :=
+    Subtraction.remainder_mem S _ hT hΓ
+  exact fun u hu => (Finsupp.mem_supported ℂ _).mp hmem hu
+
+/-- **[R.15c.1.h22] Remainder terms of a tree graph:** for a routed cut graph without counterterm
+vertices, without one-loop UV subgraphs ([GE.19a] `uvSubsOf R = []`) and with tree hard shape, and
+`μr ≠ 0`, every term `u` of the remainder expression that is not an on-shell insertion satisfies
+the per-term statement of [R.15c.1.h15] under the hypotheses (a)–(d) of [R.15c.1.h18] on its
+integrand [GE.E29]. -/
+theorem tendsto_term_of_remainder_tree (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (i : StructFn) (x Q μr : ℝ)
+    {R : GE.MomentumRouting Γ} (hR : GE.routing Γ = some R) (hhas : GE.hasCt (Γ := Γ) = false)
+    (huv : GE.uvSubsOf R = []) (htree : GE.hardShape R = .tree) (hμ : μr ≠ 0)
+    {u : GE.Term Γ} (hu : u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support)
+    (hos : GE.onShellInsertion u = false)
+    {G : LoopMomenta Γ → ℂ → ℂ} {B : LoopMomenta Γ → ℝ} (hB : Integrable B)
+    (hmeas : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᶠ η in 𝓝[>] (0 : ℝ),
+      AEStronglyMeasurable (fun ℓ => GE.termEvalDAt u false 0 0 ℓ η ε))
+    (hbound : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ ℓ,
+      ‖GE.termEvalDAt u false 0 0 ℓ η ε‖ ≤ B ℓ)
+    (hη : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᵐ ℓ,
+      Tendsto (fun η => GE.termEvalDAt u false 0 0 ℓ η ε) (𝓝[>] 0) (𝓝 (G ℓ ε)))
+    (hε : ∀ᵐ ℓ, Tendsto (G ℓ) (𝓝[≠] 0)
+      (𝓝 (limUnder (𝓝[>] (0 : ℝ)) fun η => GE.termEvalAt u ℓ η))) :
+    Integrable (GE.termEval u) ∧
+      Tendsto (fun ε => GE.termEvalD D u ε - termUVValueD (th := th) D u ε) (𝓝[≠] 0)
+        (𝓝 (∫ ℓ, GE.termEval u ℓ)) := by
+  obtain ⟨h1, h2, h3, h4⟩ := regionRemainderExpr_support_fields th ct T Γ i x Q μr hR u hu
+  exact tendsto_term_of_tree D u h4 (by rw [h2]; rfl) hhas hos (h3.trans huv) (h1 ▸ htree)
+    (by rw [h2]; exact hμ) hB hmeas hbound hη hε
 
 end DISFact

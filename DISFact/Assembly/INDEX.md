@@ -28,12 +28,15 @@ R.15c.1.h10 | DISFact.refValue_two_ne_zero | DimRegOneGraph.lean:105 | The refer
 R.15c.1.h11 | DISFact.continuousAt_refValue | DimRegOneGraph.lean:122 | The reference transverse value is continuous at `s = 2`
 R.15c.1.h12 | DISFact.dimRegContinuityAt_of_tendsto | DimRegOneGraph.lean:131 | One-graph reduction of [R.15a.d4] (`NOTES/blockers/B61.md`)
 R.15c.1.h13 | DISFact.tendsto_sum_cuts_of_forall | DimRegOneGraph.lean:201 | Cut by cut
-R.15c.1.h14 | DISFact.tendsto_limUnder_integral_of_dominated | DimRegTermLimit.lean:31 | Double limit under the integral
-R.15c.1.h15 | DISFact.tendsto_sum_cuts_of_terms | DimRegTermLimit.lean:86 | Term by term
-R.15c.1.h19 | DISFact.dimRegContinuityAt_of_terms | DimRegTermLimit.lean:123 | One-graph reduction, term by term
-R.15c.1.h16 | DISFact.termEvalD_sub_termUVValueD_of_tree | DimRegTermLimit.lean:138 | The `d`-extended value of a tree term without UV subtractions
-R.15c.1.h17 | DISFact.termEval_of_uvSub_nil | DimRegTermLimit.lean:153 | The 4-d value of a tree term without UV subtractions ([GE.14])
-R.15c.1.h18 | DISFact.tendsto_term_of_tree | DimRegTermLimit.lean:164 | One tree term, from the hypotheses of [R.15c.1.h14]
+R.15c.1.h14 | DISFact.tendsto_limUnder_integral_of_dominated | DimRegTermLimit.lean:35 | Double limit under the integral
+R.15c.1.h15 | DISFact.tendsto_sum_cuts_of_terms | DimRegTermLimit.lean:90 | Term by term
+R.15c.1.h19 | DISFact.dimRegContinuityAt_of_terms | DimRegTermLimit.lean:127 | One-graph reduction, term by term
+R.15c.1.h16 | DISFact.termEvalD_sub_termUVValueD_of_tree | DimRegTermLimit.lean:142 | The `d`-extended value of a tree term without UV subtractions
+R.15c.1.h17 | DISFact.termEval_of_uvSub_nil | DimRegTermLimit.lean:157 | The 4-d value of a tree term without UV subtractions ([GE.14])
+R.15c.1.h18 | DISFact.tendsto_term_of_tree | DimRegTermLimit.lean:168 | One tree term, from the hypotheses of [R.15c.1.h14]
+R.15c.1.h20 | DISFact.Subtraction.remainder_mem | DimRegTermLimit.lean:201 | The remainder stays in an invariant subgroup
+R.15c.1.h21 | DISFact.regionRemainderExpr_support_fields | DimRegTermLimit.lean:219 | Fields of the remainder terms
+R.15c.1.h22 | DISFact.tendsto_term_of_remainder_tree | DimRegTermLimit.lean:250 | Remainder terms of a tree graph
 P4.d1.d3 | DISFact.partonOfField | Factorize.lean:24 | Parton of a field label (quark and antiquark keep their flavor; every other s...
 P4.d1.d4 | DISFact.partonIn | Factorize.lean:32 | Parton entering `H` from `A`
 P4.d1.d5 | DISFact.collinearOrder | Factorize.lean:40 | Order of the collinear subgraph in powers of `a_s`
