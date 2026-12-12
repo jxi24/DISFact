@@ -1,5 +1,6 @@
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Graphs.LowOrderTree
+import DISFact.Graphs.LowOrderBubble
 
 /-!
 # Open one-loop tasks: the H5 clause `dimReg` as a theorem ([R.15c])
@@ -30,6 +31,31 @@ def FGraph.HasCtVertex {nf : ℕ} (G : FGraph nf) : Prop :=
 def FGraph.GluonInitiated {nf : ℕ} (G : FGraph nf) : Prop :=
   ∃ h, G.kind (G.vtx h) = .target ∧ G.field h = .gluon
 
+open Topology in
+/-- **[R.15c.1.h63] Bubble terms reduce to the 4-d value:** for a term of a `k ≤ 1` DIS graph
+with a [R.15c.1.h44] bubble, without PDF data, counterterm vertices, on-shell insertion or UV
+subtraction, the `d`-side of [R.15c.1.h22] is `0` ([R.15c.1.h62], and [R.15a.d1a] has no
+`uvSub` entry), so the per-term claim of [R.15c.1.h19] follows from `termEval u = 0` (the
+`Tr tᵃ = 0` of the closed quark loop, open). -/
+theorem tendsto_term_photonBubble {k : ℕ} (hk : k ≤ 1) {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ disGraphs th.nf k) (hbub : Γ.g.PhotonBubble) {u : GE.Term Γ}
+    (hpdf : u.kin.pdf = none) (hpc : u.pdfCt = none) (hhas : GE.hasCt (Γ := Γ) = false)
+    (hos : GE.onShellInsertion u = false) (huv : u.uvSub = []) (h4 : GE.termEval u = 0) :
+    Integrable (GE.termEval u) ∧
+      Tendsto (fun ε => GE.termEvalD radialDimReg u ε - termUVValueD (th := th) radialDimReg u ε)
+        (𝓝[≠] 0) (𝓝 (∫ ℓ, GE.termEval u ℓ)) := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨hdis, hg⟩ := hΓ
+  have hd : ∀ ε, GE.termEvalD radialDimReg u ε = 0 :=
+    GE.termEvalD_radial_eq_zero_of_photonBubble hdis (hg ▸ hk) hbub u hpdf hpc
+  have hU : ∀ ε, termUVValueD (th := th) radialDimReg u ε = 0 := by
+    intro ε
+    simp [termUVValueD, hpdf, hpc, hhas, hos, huv]
+  rw [h4]
+  refine ⟨integrable_zero _ _ _, ?_⟩
+  simp only [hd, hU, sub_zero, Pi.zero_apply, integral_zero]
+  exact tendsto_const_nhds
+
 /-- **[R.15c.1] (TODO)** The H5 clause `dimReg` for the forward graphs with `gPower = k ≤ 1` (the
 handbag at `k = 0`, the `O(g)` target-gluon graphs at `k = 1`): no loop beyond the target loops.
 Reduced by [R.15c.1.h19] (= [R.15c.1.h12] + [R.15c.1.h15]) to per-term integrability and the
@@ -58,8 +84,16 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
     by_cases hbub : G.PhotonBubble
     · exact Or.inl hbub
     · exact Or.inr (GE.hardShape_eq_tree_of_mem_disGraphs hk hΓ hbub R)
-  -- open: the closed-quark-loop bubble [R.15c.1.h44] (`G = 0` by `Tr tᵃ = 0`, `d`-side outside
-  -- [GE.E24n]) and (a)–(d) of [R.15c.1.h22] on the tree shapes (B61, "Term by term")
+  -- bubble [R.15c.1.h44]: the `d`-side is `0` [R.15c.1.h63]; open: the 4-d pre-integrand is `0`
+  -- (`Tr tᵃ = 0`, then [R.15c.1.h64]). Tree shapes: open, (a)–(d) of [R.15c.1.h22]
+  -- (B61, "Term by term")
+  suffices H : (G.PhotonBubble → ∀ L η, GE.preIntegrand u L η = 0) ∧ (GE.hardShape R = .tree →
+      Integrable (GE.termEval u) ∧
+        Tendsto (fun ε => GE.termEvalD radialDimReg u ε - termUVValueD (th := th) radialDimReg u ε)
+          (nhdsWithin 0 {0}ᶜ) (nhds (∫ ℓ, GE.termEval u ℓ))) from
+    hshape.elim (fun hbub => tendsto_term_photonBubble hk hΓ hbub (by rw [hkin]; rfl) hct hhas hos
+      (huv.trans huv0)
+      (GE.termEval_eq_zero_of_preIntegrand u (huv.trans huv0) (H.1 hbub))) H.2
   sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at

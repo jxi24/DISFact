@@ -738,6 +738,20 @@ LF.19b | DISFact.LF.lfPole_im_pos_iff | LightFrontLoop.lean:38 | For `η > 0` an
 LF.19c | DISFact.LF.lf_denom_eq | LightFrontLoop.lean:52 | Factorization of the light-front propagator denominator
 LF.20 | DISFact.LF.integral_lfLoop | LightFrontLoop.lean:63 | The `l⁻` integral of a virtual light-front loop at finite `η > 0`
 LF.21 | DISFact.LF.integral_lfLoop_eq_zero | LightFrontLoop.lean:89 | Light-front support property
+R.15c.1.h50 | DISFact.GE.photonBubble_legs | LowOrderBubble.lean:29 | Legs of a bubble
+R.15c.1.h51 | DISFact.GE.findField_spec' | LowOrderBubble.lean:112 | A field slot selected at a vertex belongs to that vertex and carries the requ...
+R.15c.1.h52 | DISFact.GE.nextQuark_spec' | LowOrderBubble.lean:120 | A step of the quark walk [GE.E12] goes from a quark half-edge `h` to a quark...
+R.15c.1.h53 | DISFact.GE.walkQuark_avoid | LowOrderBubble.lean:129 | Quark walks avoid a closed vertex set
+R.15c.1.h54 | DISFact.GE.openChain_eq_none_of_avoid | LowOrderBubble.lean:149 | Under the hypotheses of [R.15c.1.h53], with the target outside `bad` and a no...
+R.15c.1.h55 | DISFact.GE.openChains_eq_none_of_avoid | LowOrderBubble.lean:176 | As [R.15c.1.h54] for the several-chain scope [GE.E24n]
+R.15c.1.h56 | DISFact.GE.pairChain_eq_none_of_avoid | LowOrderBubble.lean:198 | As [R.15c.1.h54] for the pair-projected scope [GE.E24u]
+R.15c.1.h57 | DISFact.GE.preIntegrandD_eq_zero_of_avoid | LowOrderBubble.lean:210 | Under the hypotheses of [R.15c.1.h54], the `d`-dimensional pre-integrand [GE....
+R.15c.1.h58 | DISFact.DR.splitDR_zero_fun | LowOrderBubble.lean:226 | The split continuation [P0.d38] of the zero integrand is `0` everywhere (both...
+R.15c.1.h59 | DISFact.DR.endpointRegAny_zero_fun | LowOrderBubble.lean:231 | The regulated endpoint integral of the zero function is `0`
+R.15c.1.h60 | DISFact.GE.termEvalDBare_radial_eq_zero | LowOrderBubble.lean:247 | With the radial functional, a term whose `d`-dimensional pre-integrand [GE.E2...
+R.15c.1.h61 | DISFact.GE.preIntegrandD_eq_zero_of_photonBubble | LowOrderBubble.lean:273 | The `d`-dimensional pre-integrand of a bubble is `0`
+R.15c.1.h62 | DISFact.GE.termEvalD_radial_eq_zero_of_photonBubble | LowOrderBubble.lean:310 | The dim-reg value of a bubble term is `0`
+R.15c.1.h64 | DISFact.GE.termEval_eq_zero_of_preIntegrand | LowOrderBubble.lean:320 | The 4-d value from the pre-integrand
 R.15c.1.h40 | DISFact.VertexKind.quarkLike_facts | LowOrderTree.lean:24 | Quark-like legs and photon vertices, by kind [G.7], [G.8], [G.9a]
 R.15c.1.h41 | DISFact.FieldKind.quarkLike_dual | LowOrderTree.lean:42 | Quark-likeness is preserved by `dual` [G.5]
 R.15c.1.h42 | DISFact.FGraph.card_filter_quarkLike | LowOrderTree.lean:52 | Quark-like legs through the signature [G.16]

@@ -120,6 +120,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.1.h4 | `DISFact.sum_conv_oneLoopCoeff_eq` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | R.15c.d1 | `DISFact.FGraph.HasCtVertex` | `DISFact/Assembly/OpenTasks.lean` | def | def |  |
 | R.15c.d2 | `DISFact.FGraph.GluonInitiated` | `DISFact/Assembly/OpenTasks.lean` | def | def |  |
+| R.15c.1.h63 | `DISFact.tendsto_term_photonBubble` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved | Bubble terms reduce to the 4-d value |
 | R.15c.1 | `DISFact.dimRegContinuity_lowOrder` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c.2 | `DISFact.dimRegContinuity_counterterm` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved |  |
 | R.15c.3 | `DISFact.dimRegContinuity_gluon` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
@@ -1952,6 +1953,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
 | LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
 | LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
+| R.15c.1.h50 | `DISFact.GE.photonBubble_legs` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | Legs of a bubble |
+| R.15c.1.h51 | `DISFact.GE.findField_spec'` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h52 | `DISFact.GE.nextQuark_spec'` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h53 | `DISFact.GE.walkQuark_avoid` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | Quark walks avoid a closed vertex set |
+| R.15c.1.h54 | `DISFact.GE.openChain_eq_none_of_avoid` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h55 | `DISFact.GE.openChains_eq_none_of_avoid` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h56 | `DISFact.GE.pairChain_eq_none_of_avoid` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h57 | `DISFact.GE.preIntegrandD_eq_zero_of_avoid` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h58 | `DISFact.DR.splitDR_zero_fun` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h59 | `DISFact.DR.endpointRegAny_zero_fun` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h60 | `DISFact.GE.termEvalDBare_radial_eq_zero` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
+| R.15c.1.h61 | `DISFact.GE.preIntegrandD_eq_zero_of_photonBubble` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | The `d`-dimensional pre-integrand of a bubble is `0` |
+| R.15c.1.h62 | `DISFact.GE.termEvalD_radial_eq_zero_of_photonBubble` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | The dim-reg value of a bubble term is `0` |
+| R.15c.1.h64 | `DISFact.GE.termEval_eq_zero_of_preIntegrand` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | The 4-d value from the pre-integrand |
 | R.15c.1.h40 | `DISFact.VertexKind.quarkLike_facts` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-like legs and photon vertices, by kind |
 | R.15c.1.h41 | `DISFact.FieldKind.quarkLike_dual` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-likeness is preserved by `dual` |
 | R.15c.1.h42 | `DISFact.FGraph.card_filter_quarkLike` | `DISFact/Graphs/LowOrderTree.lean` | theorem | proved | Quark-like legs through the signature |
