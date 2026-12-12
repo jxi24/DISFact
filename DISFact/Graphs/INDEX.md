@@ -738,6 +738,16 @@ LF.19b | DISFact.LF.lfPole_im_pos_iff | LightFrontLoop.lean:38 | For `η > 0` an
 LF.19c | DISFact.LF.lf_denom_eq | LightFrontLoop.lean:52 | Factorization of the light-front propagator denominator
 LF.20 | DISFact.LF.integral_lfLoop | LightFrontLoop.lean:63 | The `l⁻` integral of a virtual light-front loop at finite `η > 0`
 LF.21 | DISFact.LF.integral_lfLoop_eq_zero | LightFrontLoop.lean:89 | Light-front support property
+R.15c.1.h28 | DISFact.FieldKind.quarkLike | LowOrderUV.lean:21 | Quark-like species
+R.15c.1.h29 | DISFact.VertexKind.countP_facts | LowOrderUV.lean:29 | Signature counts, case by case [G.7], [G.8]
+R.15c.1.h35 | DISFact.VertexKind.gPower_facts | LowOrderUV.lean:53 | Leg counts by `g_s` power [G.7], [G.8], [G.9a]
+R.15c.1.h30 | DISFact.FGraph.card_le_countP | LowOrderUV.lean:74 | Counting legs through the signature [G.16]
+R.15c.1.h31 | DISFact.FGraph.eq_of_isolated | LowOrderUV.lean:87 | Isolated vertices
+R.15c.1.h33 | List.eq_or_eq_of_length_eq_two | LowOrderUV.lean:105 | A two-element list
+R.15c.1.h32 | DISFact.GE.two_le_card_gPower_of_selfEnergy | LowOrderUV.lean:116 | No quark self-energy at `gPower ≤ 1`
+R.15c.1.h36 | DISFact.GE.two_le_gPower_of_ne | LowOrderUV.lean:294 | Two vertices with a power of `g_s` give `gPower ≥ 2` [G.12]
+R.15c.1.h37 | DISFact.GE.uvSub_kind_ne_vertex | LowOrderUV.lean:308 | No current-vertex UV entry at `gPower ≤ 1`
+R.15c.1.h39 | DISFact.GE.hardShape_eq_tree_of_ker | LowOrderUV.lean:494 | Tree shape from the target rows
 N.R1 | DISFact.Model.SM.slotKinds | Model/Rules.lean:46 | Slot species of a vertex kind , in the order of the rule's slots (UFO particl...
 N.R1 | DISFact.Model.SM.slotKinds_signature | Model/Rules.lean:58 | The slot species agree with the field signature of the vertex kind ([G.7] `Ve...
 N.R2 | DISFact.Model.SM.lineRule | Model/Rules.lean:73 | Fermion-line vertex rules , keyed by vertex kind
