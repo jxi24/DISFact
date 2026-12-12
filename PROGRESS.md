@@ -139,6 +139,32 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h25 | `DISFact.CtGraphs.chainMatTD_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the left `ctCurrent` handbag |
 | R.15a.3.p2j.h26 | `DISFact.CtGraphs.chainMatTD_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the left `ctQuark` handbag |
 | R.15a.3.p2j.h27 | `DISFact.CtGraphs.chainMatTD_ctQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | The fixed-`η` chain identity, left side |
+| R.15a.3.p2j.h28 | `DISFact.CtGraphs.openChain_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h29 | `DISFact.CtGraphs.openChain_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h30 | `DISFact.CtGraphs.propMom_ctQuarkRight_six` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h31 | `DISFact.CtGraphs.chainMatTD_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h32 | `DISFact.CtGraphs.flatMatD_metric_ctR_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h33 | `DISFact.CtGraphs.flatMatD_momenta_ctR_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h34 | `DISFact.CtGraphs.chainMatTD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the right `ctQuark` handbag |
+| R.15a.3.p2j.h35 | `DISFact.CtGraphs.chainMatTD_ctQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | The fixed-`η` chain identity, right side |
+| R.15a.3.p2j.h36 | `DISFact.CtGraphs.handbagAmp` | `DISFact/Assembly/PartnerIdentityLift.lean` | def | def | Target amplitude of a handbag |
+| R.15a.3.p2j.h38 | `DISFact.CtGraphs.colAt` | `DISFact/Assembly/PartnerIdentityLift.lean` | def | def | Fundamental colour label |
+| R.15a.3.p2j.h39 | `DISFact.CtGraphs.colorFactorD_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved |  |
+| R.15a.3.p2j.h40 | `DISFact.CtGraphs.colorFactorD_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved |  |
+| R.15a.3.p2j.h41 | `DISFact.CtGraphs.colorFactorD_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved |  |
+| R.15a.3.p2j.h42 | `DISFact.CtGraphs.colorFactorD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved |  |
+| R.15a.3.p2j.h43 | `DISFact.CtGraphs.sum_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Index sum of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h44 | `DISFact.CtGraphs.sum_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Index sum of [R.15a.3.c2] |
+| R.15a.3.p2j.h45 | `DISFact.CtGraphs.sum_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Index sum of [R.15a.3.c3] |
+| R.15a.3.p2j.h46 | `DISFact.CtGraphs.sum_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Index sum of [R.15a.3.c4] |
+| R.15a.3.p2j.h47 | `DISFact.CtGraphs.handbagMat` | `DISFact/Assembly/PartnerIdentityLift.lean` | def | def | Projected Born matrix of a handbag |
+| R.15a.3.p2j.h52 | `DISFact.CtGraphs.selfRatio` | `DISFact/Assembly/PartnerIdentityLift.lean` | def | def | The ratio `k²/(k² ± iη)` |
+| R.15a.3.p2j.h48 | `DISFact.CtGraphs.preIntegrandD_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Pre-integrand of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h49 | `DISFact.CtGraphs.preIntegrandD_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Pre-integrand of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h50 | `DISFact.CtGraphs.preIntegrandD_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Pre-integrand of the left `ctQuark` handbag |
+| R.15a.3.p2j.h51 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Pre-integrand of the right `ctQuark` handbag |
+| R.15a.3.p2j.h53 | `DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | The fixed-`η` pre-integrand identity, left side |
+| R.15a.3.p2j.h54 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | The fixed-`η` pre-integrand identity, right side |
 | R.15a.3.p2f.h1 | `DISFact.CutGraph.wellFormed_relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h2 | `DISFact.CutGraph.IsDIS.relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h3 | `DISFact.CtGraphs.rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
