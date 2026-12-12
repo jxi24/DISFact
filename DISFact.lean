@@ -48,6 +48,7 @@ import DISFact.Graphs.PartonicAgreement
 import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
 import DISFact.Graphs.LegSymmetry
+import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderUV
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.GraphExprExamples
