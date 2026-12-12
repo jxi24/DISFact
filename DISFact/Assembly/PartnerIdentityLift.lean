@@ -458,6 +458,167 @@ theorem sum_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
   · intro x _ _
     exact hval x
 
+/-- **[R.15a.3.p2j.h47] Projected Born matrix of a handbag** [GE.E23b]: the photon split of
+[GE.E26] applied to the photon matrices [R.15a.3.p2j.h22] of the cut momentum `v`. -/
+noncomputable def handbagMat (k : Kin nf) (d : ℂ) (v : LC) : Matrix (Fin 4) (Fin 4) ℂ :=
+  (-(photonSplit d k.T.P k.q k.Q k.i).1) • photonChainMat d (cvec k.T.P) (cvec v) .metric +
+    (photonSplit d k.T.P k.q k.Q k.i).2 • photonChainMat d (cvec k.T.P) (cvec v) .momenta
+
+/-- **[R.15a.3.p2j.h52] The ratio `k²/(k² ± iη)`** of the `ctQuark` vertex and propagator
+([R.15a.3.p1]; `b` the side of the propagator, `Model.SM.feynmanDenom`). -/
+noncomputable def selfRatio (b : Bool) (v : LC) (η : ℝ) : ℂ :=
+  (LC.dot v v : ℝ) / Model.SM.feynmanDenom b (LC.dot v v : ℝ) η
+
+/-- **[R.15a.3.p2j.h48] Pre-integrand of the left `ctCurrent` handbag** [GE.E26] at regulated
+direction `0`. -/
+theorem preIntegrandD_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctCurrentLeft f)) (H : HardSplit (ctCurrentLeft f)) (hH : H.dir = 0)
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        ∑ x : Fin 3 × Fin 4 × Fin 4,
+          handbagAmp k f ((Term.base k R).vertexMom 0 H.loops)
+              (lcNeg ((Term.base k R).vertexMom 1 H.loops)) x *
+            (((k.charge f : ℂ) ^ 2) • handbagMat k d ((Term.base k R).propMom 2 H.loops))
+              x.2.2 x.2.1 := by
+  have hkin : (Term.base k R).kin = k := rfl
+  have hfind : (List.finRange (ctCurrentLeft f).g.nV).find?
+      (fun v => (ctCurrentLeft f).g.kind v == .target) = some 0 := by
+    simp (config := {decide := true}) [List.finRange_succ, List.find?]
+  have hcl : closedFermionLoops (Γ := ctCurrentLeft f) = 0 := by
+    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ, Canon.isCut]
+  have hM : ∀ μ μ' : Fin 6 → Fin 4,
+      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+          chainMatTD (Term.base k R) H η d .metric [0, 2, 4] μ +
+        (photonSplit d k.T.P k.q k.Q k.i).2 •
+          chainMatTD (Term.base k R) H η d .momenta [0, 2, 4] μ' =
+      ((k.charge f : ℂ) ^ 2) • handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
+    intro μ μ'
+    rw [chainMatTD_ctCurrentLeft f k R H hH, chainMatTD_ctCurrentLeft f k R H hH, handbagMat,
+      smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm ((k.charge f : ℂ) ^ 2),
+      mul_comm ((k.charge f : ℂ) ^ 2)]
+  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+    openChain_ctCurrentLeft f k hk R, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
+    List.getLast?_singleton, hM, pow_zero, mul_one]
+  rw [← sum_ctCurrentLeft f k hk R H.loops]
+  rfl
+
+/-- **[R.15a.3.p2j.h49] Pre-integrand of the right `ctCurrent` handbag** [GE.E26] at regulated
+direction `0`. -/
+theorem preIntegrandD_ctCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctCurrentRight f)) (H : HardSplit (ctCurrentRight f)) (hH : H.dir = 0)
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        ∑ x : Fin 3 × Fin 4 × Fin 4,
+          handbagAmp k f ((Term.base k R).vertexMom 0 H.loops)
+              (lcNeg ((Term.base k R).vertexMom 1 H.loops)) x *
+            (((k.charge f : ℂ) ^ 2) • handbagMat k d ((Term.base k R).propMom 2 H.loops))
+              x.2.2 x.2.1 := by
+  have hkin : (Term.base k R).kin = k := rfl
+  have hfind : (List.finRange (ctCurrentRight f).g.nV).find?
+      (fun v => (ctCurrentRight f).g.kind v == .target) = some 0 := by
+    simp (config := {decide := true}) [List.finRange_succ, List.find?]
+  have hcl : closedFermionLoops (Γ := ctCurrentRight f) = 0 := by
+    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ, Canon.isCut]
+  have hM : ∀ μ μ' : Fin 6 → Fin 4,
+      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+          chainMatTD (Term.base k R) H η d .metric [0, 2, 4] μ +
+        (photonSplit d k.T.P k.q k.Q k.i).2 •
+          chainMatTD (Term.base k R) H η d .momenta [0, 2, 4] μ' =
+      ((k.charge f : ℂ) ^ 2) • handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
+    intro μ μ'
+    rw [chainMatTD_ctCurrentRight f k R H hH, chainMatTD_ctCurrentRight f k R H hH, handbagMat,
+      smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm ((k.charge f : ℂ) ^ 2),
+      mul_comm ((k.charge f : ℂ) ^ 2)]
+  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+    openChain_ctCurrentRight f k hk R, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
+    List.getLast?_singleton, hM, pow_zero, mul_one]
+  rw [← sum_ctCurrentRight f k hk R H.loops]
+  rfl
+
+/-- **[R.15a.3.p2j.h50] Pre-integrand of the left `ctQuark` handbag** [GE.E26] at regulated
+direction `0`. -/
+theorem preIntegrandD_ctQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkLeft f)) (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0)
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      1 / ((Nat.factorial 4 : ℂ) * (Nat.factorial 8 : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        ∑ x : Fin 3 × Fin 4 × Fin 4,
+          handbagAmp k f ((Term.base k R).vertexMom 0 H.loops)
+              (lcNeg ((Term.base k R).vertexMom 1 H.loops)) x *
+            ((-((k.charge f : ℂ) ^ 2) * selfRatio true ((Term.base k R).propMom 6 H.loops) η) •
+              handbagMat k d ((Term.base k R).propMom 2 H.loops))
+              x.2.2 x.2.1 := by
+  have hkin : (Term.base k R).kin = k := rfl
+  have hfind : (List.finRange (ctQuarkLeft f).g.nV).find?
+      (fun v => (ctQuarkLeft f).g.kind v == .target) = some 0 := by
+    simp (config := {decide := true}) [List.finRange_succ, List.find?]
+  have hcl : closedFermionLoops (Γ := ctQuarkLeft f) = 0 := by
+    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ, Canon.isCut]
+  have hM : ∀ μ μ' : Fin 8 → Fin 4,
+      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+          chainMatTD (Term.base k R) H η d .metric [0, 6, 2, 4] μ +
+        (photonSplit d k.T.P k.q k.Q k.i).2 •
+          chainMatTD (Term.base k R) H η d .momenta [0, 6, 2, 4] μ' =
+      (-((k.charge f : ℂ) ^ 2) * selfRatio true ((Term.base k R).propMom 6 H.loops) η) •
+        handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
+    intro μ μ'
+    simp only [selfRatio]
+    rw [chainMatTD_ctQuarkLeft f k R H hH, chainMatTD_ctQuarkLeft f k R H hH]
+    set c : ℂ := -((k.charge f : ℂ) ^ 2) * ((LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) /
+      Model.SM.feynmanDenom true (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) η)
+    rw [handbagMat,
+      smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm c, mul_comm c]
+  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+    openChain_ctQuarkLeft f k hk R, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
+    List.getLast?_singleton, hM, pow_zero, mul_one]
+  rw [← sum_ctQuarkLeft f k hk R H.loops]
+  rfl
+
+/-- **[R.15a.3.p2j.h51] Pre-integrand of the right `ctQuark` handbag** [GE.E26] at regulated
+direction `0`. -/
+theorem preIntegrandD_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkRight f)) (H : HardSplit (ctQuarkRight f)) (hH : H.dir = 0)
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      1 / ((Nat.factorial 4 : ℂ) * (Nat.factorial 8 : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        ∑ x : Fin 3 × Fin 4 × Fin 4,
+          handbagAmp k f ((Term.base k R).vertexMom 0 H.loops)
+              (lcNeg ((Term.base k R).vertexMom 1 H.loops)) x *
+            ((-((k.charge f : ℂ) ^ 2) * selfRatio false ((Term.base k R).propMom 4 H.loops) η) •
+              handbagMat k d ((Term.base k R).propMom 2 H.loops))
+              x.2.2 x.2.1 := by
+  have hkin : (Term.base k R).kin = k := rfl
+  have hfind : (List.finRange (ctQuarkRight f).g.nV).find?
+      (fun v => (ctQuarkRight f).g.kind v == .target) = some 0 := by
+    simp (config := {decide := true}) [List.finRange_succ, List.find?]
+  have hcl : closedFermionLoops (Γ := ctQuarkRight f) = 0 := by
+    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ, Canon.isCut]
+  have hM : ∀ μ μ' : Fin 8 → Fin 4,
+      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+          chainMatTD (Term.base k R) H η d .metric [0, 2, 4, 6] μ +
+        (photonSplit d k.T.P k.q k.Q k.i).2 •
+          chainMatTD (Term.base k R) H η d .momenta [0, 2, 4, 6] μ' =
+      (-((k.charge f : ℂ) ^ 2) * selfRatio false ((Term.base k R).propMom 4 H.loops) η) •
+        handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
+    intro μ μ'
+    simp only [selfRatio]
+    rw [chainMatTD_ctQuarkRight f k R H hH, chainMatTD_ctQuarkRight f k R H hH]
+    set c : ℂ := -((k.charge f : ℂ) ^ 2) * ((LC.dot ((Term.base k R).propMom 4 H.loops) ((Term.base k R).propMom 4 H.loops) : ℝ) /
+      Model.SM.feynmanDenom false (LC.dot ((Term.base k R).propMom 4 H.loops) ((Term.base k R).propMom 4 H.loops) : ℝ) η)
+    rw [handbagMat,
+      smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm c, mul_comm c]
+  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+    openChain_ctQuarkRight f k hk R, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
+    List.getLast?_singleton, hM, pow_zero, mul_one]
+  rw [← sum_ctQuarkRight f k hk R H.loops]
+  rfl
+
 end CtGraphs
 
 end DISFact
