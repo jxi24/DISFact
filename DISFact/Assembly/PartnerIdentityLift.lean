@@ -153,6 +153,7 @@ theorem colorFactorD_ctQuarkRight (f : Fin nf) (k : Kin nf) (R : MomentumRouting
       not_false_eq_true, and_true, imp_false, not_not] at hne
     grind
 
+set_option linter.constructorNameAsVariable false in
 /-- **[R.15a.3.p2j.h43] Index sum of the left `ctCurrent` handbag** ([GE.E26], precedent
 [GE.E33w.h24]): for a matrix `N` independent of the assignment, the sum over the assignments with
 spin labels only at the target reduces to colour and Dirac labels of the target legs. -/
@@ -227,6 +228,7 @@ theorem sum_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
   · intro x _ _
     exact hval x
 
+set_option linter.constructorNameAsVariable false in
 /-- **[R.15a.3.p2j.h44] Index sum of [R.15a.3.c2]** ([GE.E26], precedent
 [GE.E33w.h24]): for a matrix `N` independent of the assignment, the sum over the assignments with
 spin labels only at the target reduces to colour and Dirac labels of the target legs. -/
@@ -300,6 +302,7 @@ theorem sum_ctCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
   · intro x _ _
     exact hval x
 
+set_option linter.constructorNameAsVariable false in
 /-- **[R.15a.3.p2j.h45] Index sum of [R.15a.3.c3]** ([GE.E26], precedent
 [GE.E33w.h24]): for a matrix `N` independent of the assignment, the sum over the assignments with
 spin labels only at the target reduces to colour and Dirac labels of the target legs. -/
@@ -377,6 +380,7 @@ theorem sum_ctQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
   · intro x _ _
     exact hval x
 
+set_option linter.constructorNameAsVariable false in
 /-- **[R.15a.3.p2j.h46] Index sum of [R.15a.3.c4]** ([GE.E26], precedent
 [GE.E33w.h24]): for a matrix `N` independent of the assignment, the sum over the assignments with
 spin labels only at the target reduces to colour and Dirac labels of the target legs. -/

@@ -129,18 +129,18 @@ R.15a.3.p2j.h39 | DISFact.CtGraphs.colorFactorD_ctCurrentLeft | PartnerIdentityL
 R.15a.3.p2j.h40 | DISFact.CtGraphs.colorFactorD_ctCurrentRight | PartnerIdentityLift.lean:55 | The colour factor [GE.E25] of [R.15a.3.c2]
 R.15a.3.p2j.h41 | DISFact.CtGraphs.colorFactorD_ctQuarkLeft | PartnerIdentityLift.lean:76 | The colour factor [GE.E25] of [R.15a.3.c3]
 R.15a.3.p2j.h42 | DISFact.CtGraphs.colorFactorD_ctQuarkRight | PartnerIdentityLift.lean:117 | The colour factor [GE.E25] of [R.15a.3.c4]
-R.15a.3.p2j.h43 | DISFact.CtGraphs.sum_ctCurrentLeft | PartnerIdentityLift.lean:159 | Index sum of the left `ctCurrent` handbag ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2j.h44 | DISFact.CtGraphs.sum_ctCurrentRight | PartnerIdentityLift.lean:233 | Index sum of [R.15a.3.c2] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2j.h45 | DISFact.CtGraphs.sum_ctQuarkLeft | PartnerIdentityLift.lean:306 | Index sum of [R.15a.3.c3] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2j.h46 | DISFact.CtGraphs.sum_ctQuarkRight | PartnerIdentityLift.lean:383 | Index sum of [R.15a.3.c4] ([GE.E26], precedent [GE.E33w.h24])
-R.15a.3.p2j.h47 | DISFact.CtGraphs.handbagMat | PartnerIdentityLift.lean:459 | Projected Born matrix of a handbag [GE.E23b]
-R.15a.3.p2j.h52 | DISFact.CtGraphs.selfRatio | PartnerIdentityLift.lean:465 | The ratio `k²/(k² ± iη)` of the `ctQuark` vertex and propagator ([R.15a.3.p1]...
-R.15a.3.p2j.h48 | DISFact.CtGraphs.preIntegrandD_ctCurrentLeft | PartnerIdentityLift.lean:470 | Pre-integrand of the left `ctCurrent` handbag [GE.E26] at regulated direction...
-R.15a.3.p2j.h49 | DISFact.CtGraphs.preIntegrandD_ctCurrentRight | PartnerIdentityLift.lean:505 | Pre-integrand of the right `ctCurrent` handbag [GE.E26] at regulated directio...
-R.15a.3.p2j.h50 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft | PartnerIdentityLift.lean:540 | Pre-integrand of the left `ctQuark` handbag [GE.E26] at regulated direction `0`
-R.15a.3.p2j.h51 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight | PartnerIdentityLift.lean:580 | Pre-integrand of the right `ctQuark` handbag [GE.E26] at regulated direction `0`
-R.15a.3.p2j.h53 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_eq | PartnerIdentityLift.lean:622 | The fixed-`η` pre-integrand identity, left side (B61 step 2)
-R.15a.3.p2j.h54 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_eq | PartnerIdentityLift.lean:644 | The fixed-`η` pre-integrand identity, right side (B61 step 2)
+R.15a.3.p2j.h43 | DISFact.CtGraphs.sum_ctCurrentLeft | PartnerIdentityLift.lean:160 | Index sum of the left `ctCurrent` handbag ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2j.h44 | DISFact.CtGraphs.sum_ctCurrentRight | PartnerIdentityLift.lean:235 | Index sum of [R.15a.3.c2] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2j.h45 | DISFact.CtGraphs.sum_ctQuarkLeft | PartnerIdentityLift.lean:309 | Index sum of [R.15a.3.c3] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2j.h46 | DISFact.CtGraphs.sum_ctQuarkRight | PartnerIdentityLift.lean:387 | Index sum of [R.15a.3.c4] ([GE.E26], precedent [GE.E33w.h24])
+R.15a.3.p2j.h47 | DISFact.CtGraphs.handbagMat | PartnerIdentityLift.lean:463 | Projected Born matrix of a handbag [GE.E23b]
+R.15a.3.p2j.h52 | DISFact.CtGraphs.selfRatio | PartnerIdentityLift.lean:469 | The ratio `k²/(k² ± iη)` of the `ctQuark` vertex and propagator ([R.15a.3.p1]...
+R.15a.3.p2j.h48 | DISFact.CtGraphs.preIntegrandD_ctCurrentLeft | PartnerIdentityLift.lean:474 | Pre-integrand of the left `ctCurrent` handbag [GE.E26] at regulated direction...
+R.15a.3.p2j.h49 | DISFact.CtGraphs.preIntegrandD_ctCurrentRight | PartnerIdentityLift.lean:509 | Pre-integrand of the right `ctCurrent` handbag [GE.E26] at regulated directio...
+R.15a.3.p2j.h50 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft | PartnerIdentityLift.lean:544 | Pre-integrand of the left `ctQuark` handbag [GE.E26] at regulated direction `0`
+R.15a.3.p2j.h51 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight | PartnerIdentityLift.lean:584 | Pre-integrand of the right `ctQuark` handbag [GE.E26] at regulated direction `0`
+R.15a.3.p2j.h53 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_eq | PartnerIdentityLift.lean:626 | The fixed-`η` pre-integrand identity, left side (B61 step 2)
+R.15a.3.p2j.h54 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_eq | PartnerIdentityLift.lean:648 | The fixed-`η` pre-integrand identity, right side (B61 step 2)
 R.15a.3.p2f.h1 | DISFact.CutGraph.wellFormed_relabel | PartnerIdentityRegroup.lean:22 | Relabelling preserves well-formedness
 R.15a.3.p2f.h2 | DISFact.CutGraph.IsDIS.relabel | PartnerIdentityRegroup.lean:57 | Relabelling preserves the DIS membership conditions [G.20]
 R.15a.3.p2f.h3 | DISFact.CtGraphs.rep | PartnerIdentityRegroup.lean:116 | The four counterterm handbags of flavor `f` ([R.15a.3.c1]–[R.15a.3.c4]), inde...
