@@ -30,9 +30,21 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h83 | `DISFact.PairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | def | def |  |
 | R.15c.1.h83 | `DISFact.approxTerm_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | The approximation keeps gluon pair projections on gluon lines |
 | R.15c.1.h84 | `DISFact.regionRemainderExpr_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | Remainder terms keep gluon pair projections on gluon lines |
-| A.1 | `DISFact.coeff` | `DISFact/Assembly/Coefficient.lean` | def | TODO-def | TODO-def. Coefficient function |
-| A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) The coefficient functions are regular |
-| A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | sorry | (TODO) |
+| A.1a | `DISFact.coeffGraphSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Plain sum of finitely many graph values |
+| A.1b | `DISFact.partonicDISSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Partonic structure function |
+| A.1c | `DISFact.partonicPDFSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Bare partonic PDF |
+| A.1d | `DISFact.partonicPDFRenConv` | `DISFact/Assembly/Coefficient.lean` | def | def | Renormalized partonic PDF paired with a test function |
+| A.1e | `DISFact.coeffEpsPairing` | `DISFact/Assembly/Coefficient.lean` | def | def | Subtracted `ε`-pairing |
+| A.1f | `DISFact.IsCoeffLimit` | `DISFact/Assembly/Coefficient.lean` | def | def | Limit predicate |
+| A.1g | `DISFact.chooseCoeff` | `DISFact/Assembly/Coefficient.lean` | def | def | Choice with tie-break |
+| A.1h | `DISFact.coeffRec` | `DISFact/Assembly/Coefficient.lean` | def | def | Coefficient functions of all orders below and at `j` |
+| A.1 | `DISFact.coeff` | `DISFact/Assembly/Coefficient.lean` | def | def | Coefficient function |
+| A.1i | `DISFact.chooseCoeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
+| A.1j | `DISFact.chooseCoeff_eq_delta` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
+| A.1k | `DISFact.isCoeffLimit_zero_iff` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
+| A.1l | `DISFact.partonicDISSum_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
+| A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | proved | The coefficient functions are regular |
+| A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
 | R.15a.3.c1 | `DISFact.CtGraphs.ctCurrentLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the current counterterm on the left |
 | R.15a.3.c2 | `DISFact.CtGraphs.ctCurrentRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the current counterterm on the right |
 | R.15a.3.c3 | `DISFact.CtGraphs.ctQuarkLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the quark counterterm on the left target line |
@@ -126,7 +138,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
 | P5.1.h1 | `DISFact.oneLoopCoeff` | `DISFact/Assembly/OneLoopCoeff.lean` | def | def |  |
-| P5.1.h2 | `DISFact.coeff_regular_oneLoop` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | sorry | (TODO) |
+| P5.1.h2 | `DISFact.coeff_regular_oneLoop` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | P5.1.h3 | `DISFact.oneLoopCoeff_regular` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | P5.1.h4 | `DISFact.sum_conv_oneLoopCoeff_eq` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | R.15c.d1 | `DISFact.FGraph.HasCtVertex` | `DISFact/Assembly/OpenTasks.lean` | def | def |  |

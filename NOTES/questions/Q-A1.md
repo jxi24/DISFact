@@ -54,3 +54,9 @@ chosen regular `CoeffFn` whose pairing with every smooth test function is the li
 `coeff_zero_gluon` can hold. Partonic sums at order 2n with n ≥ 2: the plain graph sum for now; the
 external-residue convention is left to the higher-order [G.37]/[G.38] work. Scales as the agent
 proposed (Q = 1, μ_r = rr, ρ = rf/rr).
+
+**Implemented (agent a1-coeff2, 2026-12-13, branch `agent-a1-coeff-def`).** `coeff` = `coeffRec`
+(strong recursion on `j`) of `chooseCoeff (IsCoeffLimit (coeffEpsPairing …))`. Test functions:
+`ContDiff ℝ ⊤` maps `ℝ → ℂ`, every `x ∈ (0,1)`. Partonic sums `partonicDISSum`/`partonicPDFSum`
+(order-two sums at `k = 2`, plain graph sums otherwise); renormalized partonic PDF paired with `φ`
+by nested `conv` (`partonicPDFRenConv`, mirrors `pdfRenEps`). [A.2], [A.3], [P5.1.h2] proved.
