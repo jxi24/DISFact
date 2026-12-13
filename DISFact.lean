@@ -127,6 +127,7 @@ import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLift
 import DISFact.Assembly.PartnerIdentityLimit
 import DISFact.Assembly.PartnerIdentityMomenta
+import DISFact.Assembly.PartnerIdentityRegions
 import DISFact.Assembly.PartnerIdentityRegroup
 import DISFact.Assembly.PartnerIdentityRouting
 import DISFact.Assembly.RemainderPieces
