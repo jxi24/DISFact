@@ -314,6 +314,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h156 | `DISFact.CtGraphs.termEvalD_eq_zero_of_preIntegrandD_dir` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
 | R.15a.3.p2j.h157 | `DISFact.CtGraphs.qCoeff_six_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
 | R.15a.3.p2j.h158 | `DISFact.CtGraphs.evalD_target_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved | The `A = {target}` term of the left `ctQuark` handbag vanishes |
+| R.15a.3.p2j.h159 | `DISFact.CtGraphs.pairHardMatD_ctQuarkRight_eq_zero` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved | Hard matrix of the right `ctQuark` handbag |
+| R.15a.3.p2j.h160 | `DISFact.CtGraphs.coeff_six_four_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
+| R.15a.3.p2j.h161 | `DISFact.CtGraphs.propMom_four_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
+| R.15a.3.p2j.h162 | `DISFact.CtGraphs.qCoeff_four_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
+| R.15a.3.p2j.h163 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_target` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
+| R.15a.3.p2j.h164 | `DISFact.CtGraphs.evalD_target_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved | The `A = {target}` term of the right `ctQuark` handbag vanishes |
 | RG.11.d13a | `DISFact.targetLoop_congr_route` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13b | `DISFact.approxTerm_support_fields` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13d | `DISFact.approxTerm_approxTerm_hardPlus` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | `T_H` keeps the on-shell hard map |
@@ -1889,7 +1895,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.12a | `DISFact.GE.Term.base` | `DISFact/Graphs/GraphExpr.lean` | def | def | The unmodified term |
 | GE.12b | `DISFact.GE.Term.vertexMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum seen by the vertex factor |
 | GE.12c | `DISFact.GE.Term.propMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum of the propagator |
-| GE.13 | `DISFact.GE.GraphExpr` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Graph expressions |
+| GE.12d | `DISFact.GE.Term.vertexMom_eq_propMom` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.12e | `DISFact.GE.GraphExpr` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def |  |
 | GE.E1 | `DISFact.GE.spinFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
 | GE.E1a | `DISFact.GE.spinDecEq` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
 | GE.E1b | `DISFact.GE.colorFintype` | `DISFact/Graphs/GraphExpr.lean` | instance | def |  |
