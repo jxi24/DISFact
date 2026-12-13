@@ -38,6 +38,11 @@ R.15c.1.h10 | DISFact.refValue_two_ne_zero | DimRegOneGraph.lean:105 | The refer
 R.15c.1.h11 | DISFact.continuousAt_refValue | DimRegOneGraph.lean:122 | The reference transverse value is continuous at `s = 2`
 R.15c.1.h12 | DISFact.dimRegContinuityAt_of_tendsto | DimRegOneGraph.lean:131 | One-graph reduction of [R.15a.d4] (`NOTES/blockers/B61.md`)
 R.15c.1.h13 | DISFact.tendsto_sum_cuts_of_forall | DimRegOneGraph.lean:201 | Cut by cut
+R.15c.1.h127 | DISFact.GE.regionTerm | DimRegRegionSplit.lean:29 | Integrated piece of the `ε`-split of a pair-projected term
+R.15c.1.h128 | DISFact.termEvalDAt_eq_split_region | DimRegRegionSplit.lean:38 | [GE.E29] of a pair-projected term is a finite `ε`-split
+R.15c.1.h129 | DISFact.tendsto_term_of_remainder_tree_region | DimRegRegionSplit.lean:58 | Pair-projected remainder terms of a tree graph
+R.15c.1.h133 | DISFact.GE.regionModeTerm | DimRegRegionSplit.lean:87 | Integrated photon-mode part at a fixed dimension
+R.15c.1.h133 | DISFact.GE.regionTerm_eq_sum | DimRegRegionSplit.lean:98 | The integrated pieces from finitely many fixed dimensions
 R.15c.1.h14 | DISFact.tendsto_limUnder_integral_of_dominated | DimRegTermLimit.lean:35 | Double limit under the integral
 R.15c.1.h15 | DISFact.tendsto_sum_cuts_of_terms | DimRegTermLimit.lean:90 | Term by term
 R.15c.1.h19 | DISFact.dimRegContinuityAt_of_terms | DimRegTermLimit.lean:127 | One-graph reduction, term by term

@@ -1243,6 +1243,48 @@ G.37.V5 | DISFact.PartonicV.endpointDR_vertexXIntegrand_closed | PartonicVertex.
 H.7 | DISFact.PartonicV.oneLoop_norm | PartonicVertex.lean:244 | One-loop normalization identity
 G.37.V6 | DISFact.PartonicV.vertexFormFactor | PartonicVertex.lean:275 | One-loop vertex form factor `F_V` in phase C, coefficient of `a_s = (g_s/4π)²`
 G.37.V7 | DISFact.PartonicV.vertexFormFactor_radialDimReg | PartonicVertex.lean:284 | The phase-C one-loop vertex form factor in closed form (`D = radialDimReg`, `...
+R.15c.1.h117 | DISFact.GE.PolyLE | RegionMatPoly.lean:34 | Polynomial of degree `≤ N` in `d`
+R.15c.1.h117 | DISFact.GE.PolyLE.mono | RegionMatPoly.lean:40 | Raising the degree bound
+R.15c.1.h117 | DISFact.GE.PolyLE.congr | RegionMatPoly.lean:45 | Pointwise equal functions
+R.15c.1.h117 | DISFact.GE.PolyLE.const | RegionMatPoly.lean:50 | Constants
+R.15c.1.h117 | DISFact.GE.PolyLE.add | RegionMatPoly.lean:54 | Sums
+R.15c.1.h117 | DISFact.GE.PolyLE.mul | RegionMatPoly.lean:61 | Products
+R.15c.1.h117 | DISFact.GE.PolyLE.const_mul | RegionMatPoly.lean:68 | Constant multiples
+R.15c.1.h117 | DISFact.GE.PolyLE.mul_const | RegionMatPoly.lean:72 | Multiplication by a constant on the right
+R.15c.1.h117 | DISFact.GE.PolyLE.finset_sum | RegionMatPoly.lean:76 | Finite sums
+R.15c.1.h117 | DISFact.GE.PolyLE.list_sum | RegionMatPoly.lean:87 | Sums over a list
+R.15c.1.h117 | DISFact.GE.PolyLE.list_prod | RegionMatPoly.lean:95 | Products over a list
+R.15c.1.h117 | DISFact.GE.PolyLE.ite | RegionMatPoly.lean:105 | A `d`-independent branch
+R.15c.1.h118 | DISFact.GE.interpCoeff | RegionMatPoly.lean:116 | Interpolation coefficients
+R.15c.1.h118 | DISFact.GE.PolyLE.eq_sum_interpCoeff | RegionMatPoly.lean:122 | A polynomial of degree `≤ N` is the sum of its interpolation coefficients
+R.15c.1.h119 | DISFact.GE.modePiece | RegionMatPoly.lean:143 | Pieces of the `ε`-split from photon-mode parts
+R.15c.1.h119 | DISFact.GE.preIntegrandD_eq_split_of_modes | RegionMatPoly.lean:152 | A pre-integrand `−a(d) F_g(d) + b(d) F_PP(d)` is a finite `ε`-split
+R.15c.1.h120 | DISFact.GE.ppTModeD | RegionMatPoly.lean:170 | Photon-mode part of [GE.E26d]
+R.15c.1.h120 | DISFact.GE.ppNestAmpD | RegionMatPoly.lean:186 | Photon-mode amplitude of [GE.E26e]
+R.15c.1.h120 | DISFact.GE.ppNModeD | RegionMatPoly.lean:201 | Photon-mode part of [GE.E26e]
+R.15c.1.h120 | DISFact.GE.ppModeD | RegionMatPoly.lean:213 | Photon-mode part of [GE.E26c]
+R.15c.1.h120 | DISFact.GE.preIntegrandPPT_eq_modes | RegionMatPoly.lean:220 | [GE.E26d] is `−a` times its `−g` part plus `b` times its `P P` part
+R.15c.1.h120 | DISFact.GE.preIntegrandPPN_eq_modes | RegionMatPoly.lean:235 | [GE.E26e] is `−a` times its `−g` part plus `b` times its `P P` part
+R.15c.1.h120 | DISFact.GE.preIntegrandPPD_eq_modes | RegionMatPoly.lean:251 | [GE.E26c] is `−a` times its `−g` part plus `b` times its `P P` part
+R.15c.1.h120 | DISFact.GE.openChain_eq_none_of_pairProj | RegionMatPoly.lean:265 | A term with a pair projection has no open chain [GE.E24]
+R.15c.1.h120 | DISFact.GE.openChains_eq_none_of_pairProj | RegionMatPoly.lean:276 | A term with a pair projection has no open chains [GE.E24n]
+R.15c.1.h120 | DISFact.GE.preIntegrandD_eq_PPD | RegionMatPoly.lean:286 | The pre-integrand [GE.E26] of a DIS term with a pair projection is [GE.E26c]
+R.15c.1.h121 | DISFact.GE.ppDeg | RegionMatPoly.lean:296 | Degree bound of a pair-projected term
+R.15c.1.h122 | DISFact.GE.chs_short | RegionMatPoly.lean:303 | The gluon choices of [GE.E24l] (inner gluon terms [GE.E23a], target gluons [G...
+R.15c.1.h123 | DISFact.GE.len_foldr_sublist | RegionMatPoly.lean:335 | The product of a sublist of the chain factors [GE.E24f] has words of length `...
+R.15c.1.h124 | DISFact.GE.list_sum_smul_apply | RegionMatPoly.lean:347 | Matrix entries of a list sum of scalar multiples
+R.15c.1.h124 | DISFact.GE.polyLE_flatMatD | RegionMatPoly.lean:355 | Entries of a flat-line reduction are polynomial in `d` at `dir = 0`, `l_reg²...
+R.15c.1.h124 | DISFact.GE.polyLE_pairHardMatD | RegionMatPoly.lean:368 | Entries of the hard matrix [GE.E24x] are polynomial in `d` of degree `≤ 18 |hs|`
+R.15c.1.h125 | DISFact.GE.len_pairPieceLines | RegionMatPoly.lean:380 | The pieces [GE.E24z2] have words of length `≤ 36 |hs| + 2`
+R.15c.1.h125 | DISFact.GE.length_pairPieceLines_le | RegionMatPoly.lean:401 | There are at most `|cs| + 2` pieces [GE.E24z2]
+R.15c.1.h125 | DISFact.GE.polyLE_pairNestAmpD | RegionMatPoly.lean:414 | The amplitude [GE.E24z4] is polynomial in `d`
+R.15c.1.h125 | DISFact.GE.polyLE_ppNestAmpD | RegionMatPoly.lean:449 | The photon-mode amplitude [R.15c.1.h120] of [GE.E26e] is polynomial in `d` of...
+R.15c.1.h125 | DISFact.GE.polyLE_ppModeD | RegionMatPoly.lean:465 | The photon-mode parts [R.15c.1.h120] of [GE.E26c] are polynomial in `d` at `d...
+R.15c.1.h126 | DISFact.GE.regionPiece | RegionMatPoly.lean:494 | Pieces of the `ε`-split of a pair-projected term
+R.15c.1.h126 | DISFact.GE.preIntegrandD_eq_split_region | RegionMatPoly.lean:502 | The pre-integrand of a pair-projected term is a finite `ε`-split
+R.15c.1.h132 | DISFact.GE.regionPiece_eq_sum | RegionMatPoly.lean:515 | Interpolation form of the pieces
+R.15c.1.h130 | DISFact.GE.photonWeight_eq_split | RegionMatPoly.lean:525 | The photon weight [GE.E7] is the projector split [GE.E23b]
+R.15c.1.h131 | DISFact.GE.sum_photonWeight_mul | RegionMatPoly.lean:534 | Photon layer of [GE.E13]
 GE.E33y | DISFact.CutGraph.relabel | RelabelValue.lean:13 | Relabelling of a cut graph by a permutation `σV` of the vertices and `σH` of...
 GE.E33ab.h8 | DISFact.CutGraph.halfEdgesAt_relabel | RelabelValue.lean:27 | The half-edges at a vertex of a relabelled graph are the images of those at t...
 GE.E33ab.h2 | DISFact.CutGraph.IsPDF.relabel | RelabelValue.lean:46 | Relabelling preserves the PDF membership conditions
