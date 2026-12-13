@@ -71,6 +71,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h20 | `DISFact.Subtraction.remainder_mem` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | The remainder stays in an invariant subgroup |
 | R.15c.1.h21 | `DISFact.regionRemainderExpr_support_fields` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Fields of the remainder terms |
 | R.15c.1.h22 | `DISFact.tendsto_term_of_remainder_tree` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Remainder terms of a tree graph |
+| R.15c.1.h85 | `DISFact.termEvalDAt_zero_eq_termEvalAt` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | The `d = 4` bridge, integrated |
+| R.15c.1.h86 | `DISFact.dominated_hyps_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Hypotheses of [R.15c.1.h14] from a finite `ε`-decomposition |
+| R.15c.1.h87 | `DISFact.tendsto_term_of_remainder_tree_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Remainder terms of a tree graph from a decomposition |
+| R.15c.1.h88 | `DISFact.termEvalDAt_eq_sum_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | The decomposition of [GE.E29] from the pre-integrand |
 | P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/Factorize.lean` | def | def | Parton of a field label |
 | P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
 | P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |
@@ -1466,6 +1470,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.24 | `DISFact.finite_pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | theorem | proved | Finitely many PDF cut graphs at each power of `g_s` |
 | G.25 | `DISFact.disGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.26 | `DISFact.pdfGraphs` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
+| R.15c.1.h89 | `DISFact.Chain.PTerm` | `DISFact/Graphs/ElimPoly.lean` | abbrev | def | A flat term with a polynomial coefficient |
+| R.15c.1.h89 | `DISFact.Chain.PTerm.eval` | `DISFact/Graphs/ElimPoly.lean` | def | def | Evaluation of a polynomial term |
+| R.15c.1.h90 | `DISFact.Chain.cpairRevP` | `DISFact/Graphs/ElimPoly.lean` | def | def | [N.U3] with polynomial coefficients |
+| R.15c.1.h90 | `DISFact.Chain.cpairRev_eq_map` | `DISFact/Graphs/ElimPoly.lean` | theorem | proved |  |
+| R.15c.1.h90 | `DISFact.Chain.natDegree_cpairRevP_le` | `DISFact/Graphs/ElimPoly.lean` | theorem | proved |  |
+| R.15c.1.h91 | `DISFact.Chain.elimTermP` | `DISFact/Graphs/ElimPoly.lean` | def | def | [N.U8] `elimTerm` with polynomial coefficients |
+| R.15c.1.h91 | `DISFact.Chain.elimTerm_eval` | `DISFact/Graphs/ElimPoly.lean` | theorem | proved |  |
+| R.15c.1.h91 | `DISFact.Chain.natDegree_elimTermP_le` | `DISFact/Graphs/ElimPoly.lean` | theorem | proved |  |
+| R.15c.1.h92 | `DISFact.Chain.elimNP` | `DISFact/Graphs/ElimPoly.lean` | def | def | [N.U8] `elimN` with polynomial coefficients |
+| R.15c.1.h92 | `DISFact.Chain.elimN_eval` | `DISFact/Graphs/ElimPoly.lean` | theorem | proved | The elimination is polynomial in `d` |
+| R.15c.1.h92 | `DISFact.Chain.natDegree_elimNP_le` | `DISFact/Graphs/ElimPoly.lean` | theorem | proved |  |
+| R.15c.1.h93 | `DISFact.Chain.elimN_const` | `DISFact/Graphs/ElimPoly.lean` | theorem | proved | A constant term |
 | N.C1 | `DISFact.Chain.DiracWord` | `DISFact/Graphs/FermionChain.lean` | inductive | def | Dirac word |
 | N.C1 | `DISFact.Chain.DiracWord.prod` | `DISFact/Graphs/FermionChain.lean` | def | def |  |
 | N.C2 | `DISFact.Chain.DiracWord.eval` | `DISFact/Graphs/FermionChain.lean` | def | def | Evaluation |
@@ -1533,6 +1549,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.34a | `DISFact.quarkSelfEnergy` | `DISFact/Graphs/FeynmanRules.lean` | def | def | One-loop renormalized off-shell quark self-energy |
 | G.37/G.38 | `DISFact.partonicTreeLegs` | `DISFact/Graphs/FeynmanRules.lean` | def | def | External pair of a partonic tree |
 | G.37/G.38 | `DISFact.partonicTreeDelta` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Endpoint term of one labelled graph |
+| R.15c.1.h94 | `DISFact.Chain.elimNP_shape` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | The atoms of `elimNP` do not depend on the coefficient |
+| R.15c.1.h95 | `DISFact.Chain.elimN_shape` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | The atoms of `elimN d n t` depend only on the atoms of `t` |
+| R.15c.1.h96 | `DISFact.Chain.flatMap_elimN_shape` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | Shape of a list after elimination |
+| R.15c.1.h96 | `DISFact.Chain.cdrTermEps_shape` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | CDR over the extra dimensions [N.E1] changes only coefficients with `d` |
+| R.15c.1.h96 | `DISFact.Chain.mapM_cdrTermEps_shape` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h97 | `DISFact.Chain.cdrTermEps_fst` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | The degree-`0` part of [N.E1] |
+| R.15c.1.h97 | `DISFact.Chain.mapM_cdrTermEps_fst` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h97 | `DISFact.Chain.uncrossSplitEps_isSome` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | Success of the pipeline [N.E2] does not depend on `d` |
+| R.15c.1.h97 | `DISFact.Chain.uncrossSplitEps_fst` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | Output of the pipeline [N.E2] |
+| R.15c.1.h98 | `DISFact.GE.flatMatD_eq_poly` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | The flat-line reduction is polynomial in `d` at `l_reg² = 0` |
 | G.1 | `DISFact.QCDTheory` | `DISFact/Graphs/Graph.lean` | structure | def | QCD with photon couplings |
 | G.2 | `DISFact.Parton` | `DISFact/Graphs/Graph.lean` | inductive | def | Parton species |
 | G.3 | `DISFact.StructFn` | `DISFact/Graphs/Graph.lean` | inductive | def | Structure-function label |
