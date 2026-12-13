@@ -259,6 +259,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h175 | `DISFact.CtGraphs.targetFactor_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
 | R.15a.3.p2j.h176 | `DISFact.CtGraphs.pairSpin_sum_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
 | R.15a.3.p2j.h177 | `DISFact.CtGraphs.preIntegrandD_ctCurrentLeft_target` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved | Pre-integrand of `T_{0}Γ` of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h178 | `DISFact.CtGraphs.projTr_add_smul` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved |  |
+| R.15a.3.p2j.h179 | `DISFact.CtGraphs.projTr_handbagMat` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved |  |
+| R.15a.3.p2j.h180 | `DISFact.CtGraphs.pairTermLeft` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | abbrev | def |  |
+| R.15a.3.p2j.h181 | `DISFact.CtGraphs.labelsPaired_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved |  |
+| R.15a.3.p2j.h182 | `DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_pair` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved | Pre-integrand of `T_{03}Γ` of the left `ctQuark` handbag |
+| R.15a.3.p2j.h183 | `DISFact.CtGraphs.preIntegrandD_pairTermLeft_eq` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved | Fixed-`η` pre-integrand identity for the projected left terms |
+| R.15a.3.p2j.h184 | `DISFact.CtGraphs.pairTermRight` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | abbrev | def |  |
+| R.15a.3.p2j.h185 | `DISFact.CtGraphs.labelsPaired_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved |  |
+| R.15a.3.p2j.h186 | `DISFact.CtGraphs.vertexMom_pairTermRight` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved |  |
+| R.15a.3.p2j.h187 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_pair` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved | Pre-integrand of `T_{03}Γ` of the right `ctQuark` handbag |
+| R.15a.3.p2j.h188 | `DISFact.CtGraphs.termEvalDAt_of_isEmpty` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved | Value at fixed light-front variables of a term without free loops |
 | R.15a.3.p2j.h126 | `DISFact.CtGraphs.isRegion_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h127 | `DISFact.CtGraphs.isRegion_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h128 | `DISFact.CtGraphs.isRegion_ctQuarkLeft_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
