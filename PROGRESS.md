@@ -1528,7 +1528,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h143 | `DISFact.GE.openChain_spec` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
 | R.15c.1.h143 | `DISFact.GE.preIntegrandD_four_eq_of_dirac` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved | The `d = 4` bridge from the Dirac identity |
 | R.15c.1.h144 | `DISFact.GE.antiHandbagB` | `DISFact/Graphs/BridgeCutSign.lean` | abbrev | def | The antiquark handbag |
-| R.15c.1.h144 | `DISFact.GE.antiHandbag_cut_slash` | `DISFact/Graphs/BridgeCutSign.lean` | theorem | proved | Opposite cut slashes at `d = 4` |
+| R.15c.1.h145 | `DISFact.GE.antiHandbag_flow_mom` | `DISFact/Graphs/BridgeCutSign.lean` | theorem | proved | The fermion-flow momentum on the antiquark cut line |
+| R.15c.1.h144 | `DISFact.GE.antiHandbag_cut_slash` | `DISFact/Graphs/BridgeCutSign.lean` | theorem | proved | Equal cut slashes at `d = 4` |
+| R.15c.1.h146 | `DISFact.Chain.cdrTermEps_snd_four` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h146 | `DISFact.Chain.mapM_cdrTermEps_snd_four` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h147 | `DISFact.Chain.elimN_zero_coeff` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h148 | `DISFact.Chain.eval_toWord_zero` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h149 | `DISFact.Chain.uncrossSplitEps_labelFree` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h149 | `DISFact.Chain.uncrossSplitEps_snd_four` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h150 | `DISFact.GE.flatMatD_four_extra` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved | [GE.E24g] at `d = 4`, scheme `r = 2` |
+| R.15c.1.h151 | `DISFact.GE.flatMatD_four_extra_semF` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved | [GE.E24g] at `d = 4` is the four-dimensional index sum |
 | N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
 | N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
 | N.D2 | `DISFact.Chain.Ctx.split` | `DISFact/Graphs/CDR.lean` | def | def |  |
