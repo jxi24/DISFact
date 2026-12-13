@@ -111,6 +111,7 @@ import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.DimRegOneGraph
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.DimRegTreeLimit
+import DISFact.Assembly.DimRegTreeSplit
 import DISFact.Assembly.BubblePairs
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Assembly.OneLoopCoeff

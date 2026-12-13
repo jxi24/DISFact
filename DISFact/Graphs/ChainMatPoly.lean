@@ -9,8 +9,8 @@ the chain [GE.E24l] have words of length at most `18 · |hs|` for every loop mom
 ([R.15c.1.h99]–h106), so [R.15c.1.h98] makes the chain matrix a polynomial in `d` of bounded
 degree with matrix coefficients ([R.15c.1.h107], h108). The pre-integrand [GE.E26] of a
 single-chain DIS term is then `∑ⱼ cⱼ(d) pⱼ(L, η)` with `cⱼ(d) = d^k · (∓ photonSplit d)`
-([R.15c.1.h109]–h111), and the coefficients at `d = 4 − 2ε` are continuous at `ε = 0`
-([R.15c.1.h112]).
+([R.15c.1.h109], h111–h113), and the coefficients at `d = 4 − 2ε` are continuous at `ε = 0`
+([R.15c.1.h110]).
 -/
 
 namespace DISFact
@@ -289,36 +289,60 @@ theorem continuousAt_splitCoeff (t : Term Γ) (j : Bool × ℕ) :
     simp only [div_eq_mul_inv, mul_inv, one_mul, Bool.false_eq_true, ↓reduceIte] <;>
     fun_prop (disch := norm_num)
 
-/-- **[R.15c.1.h111] The pre-integrand of a single-chain term is a finite `ε`-split:** for a
+/-- **[R.15c.1.h111] Coefficient matrices of the chain matrix** [R.15c.1.h108] (a choice):
+`chainMatTD = ∑_{k ≤ 18|hs|} d^k · chainCoeff k` at `dir = 0`, `l_reg² = 0`, scheme `r = 2`. -/
+noncomputable def chainCoeff (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4) : ℕ → Matrix (Fin 4) (Fin 4) ℂ :=
+  Classical.choose (chainMatTD_eq_sum_pow t L η pm hs μT)
+
+/-- **[R.15c.1.h111]** The defining property of [R.15c.1.h111] `chainCoeff`. -/
+theorem chainMatTD_eq_sum_chainCoeff (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4) (d : ℂ) :
+    chainMatTD t ⟨0, L, 0, true⟩ η d pm hs μT =
+      ∑ k ∈ Finset.range (18 * hs.length + 1), d ^ k • chainCoeff t L η pm hs μT k :=
+  Classical.choose_spec (chainMatTD_eq_sum_pow t L η pm hs μT) d
+
+/-- **[R.15c.1.h112] Pieces of the `ε`-split** of the pre-integrand [GE.E26] of a single-chain
+DIS term with open chain `hs`: [GE.E26] with the chain matrix of photon mode `−g` (`b = false`)
+or `P P` (`b = true`) replaced by its `d^k` coefficient [R.15c.1.h111]; `0` if the chain has no
+ends or there is no target. -/
+noncomputable def splitPiece (t : Term Γ) (hs : List (Fin Γ.g.nH)) (j : Bool × ℕ)
+    (L : FullLoop Γ) (η : ℝ) : ℂ :=
+  match (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target), hs.head?, hs.getLast? with
+  | some vT, some h0, some hk =>
+    (1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))) *
+      (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
+        ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+          colorFactorD t σ * targetFactor t σ L vT *
+            chainCoeff t L η (if j.1 then .momenta else .metric) hs
+              (fun h => spin4 (Γ.g.field h) (σ h).1) j.2
+              (spin4 (Γ.g.field (Γ.g.pair hk)) (σ (Γ.g.pair hk)).1)
+              (spin4 (Γ.g.field h0) (σ h0).1)
+  | _, _, _ => 0
+
+/-- **[R.15c.1.h113] The pre-integrand of a single-chain term is a finite `ε`-split:** for a
 DIS term (no PDF operator) whose open chain [GE.E24] is `hs`, the pre-integrand [GE.E26] at
 `dir = 0`, `l_reg² = 0`, scheme `r = 2`, `d = 4 − 2ε` is `∑ⱼ cⱼ(ε) pⱼ(L, η)` over
-`j ∈ Bool × {0, …, 18 |hs|}`, with the coefficients [R.15c.1.h109] and pieces `pⱼ` free of `ε`. -/
+`j ∈ Bool × {0, …, 18 |hs|}`, with the coefficients [R.15c.1.h109] and the pieces
+[R.15c.1.h112], which do not depend on `ε`. -/
 theorem preIntegrandD_eq_split (t : Term Γ) (hpdf : t.kin.pdf = none) {hs : List (Fin Γ.g.nH)}
-    (hoc : openChain t = some hs) :
-    ∃ p : Bool × ℕ → FullLoop Γ → ℝ → ℂ, ∀ (ε : ℂ) (L : FullLoop Γ) (η : ℝ),
-      preIntegrandD t ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        ∑ j ∈ (Finset.univ : Finset Bool) ×ˢ Finset.range (18 * hs.length + 1),
-          splitCoeff t j ε * p j L η := by
+    (hoc : openChain t = some hs) (ε : ℂ) (L : FullLoop Γ) (η : ℝ) :
+    preIntegrandD t ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+      ∑ j ∈ (Finset.univ : Finset Bool) ×ˢ Finset.range (18 * hs.length + 1),
+        splitCoeff t j ε * splitPiece t hs j L η := by
   classical
-  choose A hA using fun L η pm μT => chainMatTD_eq_sum_pow t L η pm hs μT
   rcases hv : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with _ | vT
   · exfalso
     unfold openChain at hoc
     simp [hv] at hoc
   rcases hh0 : hs.head? with _ | h0
-  · exact ⟨0, fun ε L η => by simp [preIntegrandD, hpdf, hoc, hv, hh0]⟩
+  · simp [preIntegrandD, splitPiece, hpdf, hoc, hv, hh0]
   rcases hhk : hs.getLast? with _ | hk
-  · exact ⟨0, fun ε L η => by simp [preIntegrandD, hpdf, hoc, hv, hh0, hhk]⟩
-  refine ⟨fun j L η => (1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))) *
-      (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
-        ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t σ * targetFactor t σ L vT *
-            A L η (if j.1 then .momenta else .metric) (fun h => spin4 (Γ.g.field h) (σ h).1) j.2
-              (spin4 (Γ.g.field (Γ.g.pair hk)) (σ (Γ.g.pair hk)).1)
-              (spin4 (Γ.g.field h0) (σ h0).1), fun ε L η => ?_⟩
-  simp only [preIntegrandD, hpdf, hoc, hv, hh0, hhk, Option.isSome_none, Bool.false_eq_true,
-    ↓reduceIte, hA, Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul,
-    Finset.sum_product, Fintype.sum_bool, splitCoeff]
+  · simp [preIntegrandD, splitPiece, hpdf, hoc, hv, hh0, hhk]
+  simp only [preIntegrandD, splitPiece, hpdf, hoc, hv, hh0, hhk, Option.isSome_none,
+    Bool.false_eq_true, ↓reduceIte, chainMatTD_eq_sum_chainCoeff, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul, Finset.sum_product, Fintype.sum_bool,
+    splitCoeff]
   simp only [Finset.mul_sum, mul_add, Finset.sum_add_distrib]
   rw [add_comm]
   congr 1 <;> rw [Finset.sum_comm] <;>
