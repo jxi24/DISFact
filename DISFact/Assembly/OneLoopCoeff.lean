@@ -20,11 +20,12 @@ noncomputable def oneLoopCoeff (ren : MSbarScheme th D) (j : ℕ) (i : StructFn)
     (a : Parton th.nf) (rr rf : ℝ) : CoeffFn :=
   if j ≤ 1 then coeff ren j i a rr rf else 0
 
-/-- **[P5.1.h2] (TODO)** Regularity of the coefficient functions at the two physical one-loop
+/-- **[P5.1.h2]** Regularity of the coefficient functions at the two physical one-loop
 orders `j ≤ 1` (`j = 0, 1`): replaces all-order `[A.3]` `coeff_regular` in `[P5.1]`. -/
 theorem coeff_regular_oneLoop (ren : MSbarScheme th D) (hren : ren.Valid) {j : ℕ} (hj : j ≤ 1)
     (i : StructFn) (a : Parton th.nf) (rr rf : ℝ) :
-    (coeff ren j i a rr rf).Regular := by sorry
+    (coeff ren j i a rr rf).Regular :=
+  coeff_regular ren hren j i a rr rf
 
 /-- **[P5.1.h3]** Every order of `oneLoopCoeff ren` is regular (`CoeffFn.Regular`): from
 `[P5.1.h2]` for `j ≤ 1` and `[R.5b]` `CoeffFn.regular_zero` above order `1`. -/
