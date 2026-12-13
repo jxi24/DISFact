@@ -262,7 +262,8 @@ theorem preIntegrandPPD_eq_modes (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d 
   · exact preIntegrandPPN_eq_modes t H η d hs vT
 
 /-- **[R.15c.1.h120]** A term with a pair projection has no open chain [GE.E24]. -/
-theorem openChain_eq_none_of_pairProj (t : Term Γ) (hpp : t.pairProj ≠ []) : openChain t = none := by
+theorem openChain_eq_none_of_pairProj (t : Term Γ) (hpp : t.pairProj ≠ []) :
+    openChain t = none := by
   have h' : t.pairProj.isEmpty = false := by simpa using hpp
   unfold openChain
   split
@@ -504,8 +505,44 @@ theorem preIntegrandD_eq_split_region (t : Term Γ) (hpdf : t.kin.pdf = none)
       ∑ j ∈ (Finset.univ : Finset Bool) ×ˢ Finset.range (ppDeg t + 1),
         splitCoeff t j ε * regionPiece t j L η :=
   preIntegrandD_eq_split_of_modes t _ _
-    (fun L η d => (preIntegrandD_eq_PPD t hpdf hpp _ η d).trans (preIntegrandPPD_eq_modes t _ η d))
+    (fun _ η d => (preIntegrandD_eq_PPD t hpdf hpp _ η d).trans (preIntegrandPPD_eq_modes t _ η d))
     (fun pm L η => polyLE_ppModeD t L η pm) ε L η
+
+/-- **[R.15c.1.h132] Interpolation form of the pieces:** each piece [R.15c.1.h126] is a fixed
+linear combination of the photon-mode parts [R.15c.1.h120] at `d = 0, 1, …, ppDeg t`, so
+measurability, bounds and `η`-limits of the pieces follow from those of the photon-mode parts at
+these finitely many fixed dimensions. -/
+theorem regionPiece_eq_sum (t : Term Γ) (j : Bool × ℕ) (L : FullLoop Γ) (η : ℝ) :
+    regionPiece t j L η = ∑ i ∈ Finset.range (ppDeg t + 1),
+      ppModeD t ⟨0, L, 0, true⟩ η (if j.1 then .momenta else .metric) i *
+        (Lagrange.basis (Finset.range (ppDeg t + 1)) (fun i : ℕ => (i : ℂ)) i).coeff j.2 :=
+  rfl
+
+/-! ### Toward the `d = 4` bridge: the photon layer -/
+
+/-- **[R.15c.1.h130] The photon weight [GE.E7] is the projector split [GE.E23b]:**
+`w_i(ρ, ρ') = a_i (−g_{ρρ'}) + b_i P_ρ P_{ρ'}` in every dimension `d`. -/
+theorem photonWeight_eq_split (d : ℂ) (P q : LC) (Q : ℝ) (i : StructFn) (ρ ρ' : Fin 4) :
+    photonWeight d P q Q i ρ ρ' =
+      (photonSplit d P q Q i).1 * (if ρ = ρ' then -DiracModel4.η ρ else 0) +
+        (photonSplit d P q Q i).2 * (cvec P ρ * cvec P ρ') := by
+  cases i <;> simp only [photonWeight, photonSplit, div_eq_mul_inv, mul_inv, ← inv_pow] <;> ring
+
+/-- **[R.15c.1.h131] Photon layer of [GE.E13]:** the contraction of the photon weight [GE.E7]
+with the hadronic tensor `X` of a DIS term is `a · (−g)·X + b · P P·X`, the form of [GE.E26]
+(`d = 4` in [GE.E13]). -/
+theorem sum_photonWeight_mul (d : ℂ) (P q : LC) (Q : ℝ) (i : StructFn) (X : Fin 4 → Fin 4 → ℂ) :
+    ∑ ρL : Fin 4, ∑ ρR : Fin 4, photonWeight d P q Q i ρL ρR * X ρL ρR =
+      (photonSplit d P q Q i).1 * ∑ ρ : Fin 4, -DiracModel4.η ρ * X ρ ρ +
+        (photonSplit d P q Q i).2 *
+          ∑ ρL : Fin 4, ∑ ρR : Fin 4, cvec P ρL * cvec P ρR * X ρL ρR := by
+  have h : ∀ ρL ρR, photonWeight d P q Q i ρL ρR * X ρL ρR =
+      (photonSplit d P q Q i).1 * (if ρL = ρR then -DiracModel4.η ρL * X ρL ρR else 0) +
+        (photonSplit d P q Q i).2 * (cvec P ρL * cvec P ρR * X ρL ρR) := fun ρL ρR => by
+    rw [photonWeight_eq_split]
+    split_ifs <;> ring
+  simp only [h, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq, Finset.mem_univ,
+    ↓reduceIte]
 
 end GE
 

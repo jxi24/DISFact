@@ -81,4 +81,33 @@ theorem tendsto_term_of_remainder_tree_region (D : DimReg) (ct : CounterTerms th
     (termEvalDAt_zero_eq_termEvalAt u hb) _ (termEvalDAt_eq_split_region u hpdf hpp hint)
     (fun j _ => GE.continuousAt_splitCoeff u j) hB hmeas hbound hlim
 
+/-- **[R.15c.1.h133] Integrated photon-mode part at a fixed dimension:** the value [GE.E15] (no
+hard direction, `l_reg² = 0`) of the photon-mode part [R.15c.1.h120] of [GE.E26c] at the fixed
+dimension `d = i`. -/
+noncomputable def GE.regionModeTerm {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ)
+    (pm : GE.PhotonMode) (i : ℕ) (ℓ : LoopMomenta Γ) (η : ℝ) : ℂ :=
+  ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (GE.cutJac t ℓ : ℂ) *
+    ∫ m : GE.FreeLoop t → ℝ,
+      ((GE.hardMap t 0 0 ℓ m).2 : ℂ) * GE.ppModeD t ⟨0, (GE.hardMap t 0 0 ℓ m).1, 0, true⟩ η pm i
+
+/-- **[R.15c.1.h133] The integrated pieces from finitely many fixed dimensions:** if the
+photon-mode part of the piece `j` is integrable over the free minus components at each node
+`d = 0, …, ppDeg t`, the integrated piece [R.15c.1.h127] is the fixed linear combination
+[R.15c.1.h132] of the integrated photon-mode parts [R.15c.1.h133] at these dimensions. Bounds,
+measurability and `η`-limits of `regionTerm` thus follow from those at fixed `d`. -/
+theorem GE.regionTerm_eq_sum {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ) (j : Bool × ℕ)
+    (ℓ : LoopMomenta Γ) (η : ℝ)
+    (hint : ∀ i ∈ Finset.range (GE.ppDeg t + 1), Integrable (fun m : GE.FreeLoop t → ℝ =>
+      ((GE.hardMap t 0 0 ℓ m).2 : ℂ) * GE.ppModeD t ⟨0, (GE.hardMap t 0 0 ℓ m).1, 0, true⟩ η
+        (if j.1 then .momenta else .metric) i)) :
+    GE.regionTerm t j ℓ η = ∑ i ∈ Finset.range (GE.ppDeg t + 1),
+      GE.regionModeTerm t (if j.1 then .momenta else .metric) i ℓ η *
+        (Lagrange.basis (Finset.range (GE.ppDeg t + 1)) (fun i : ℕ => (i : ℂ)) i).coeff j.2 := by
+  unfold GE.regionTerm GE.regionModeTerm
+  simp only [GE.regionPiece_eq_sum, Finset.mul_sum, ← mul_assoc]
+  rw [integral_finsetSum _ fun i hi => (hint i hi).mul_const _, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [integral_mul_const]
+  ring
+
 end DISFact
