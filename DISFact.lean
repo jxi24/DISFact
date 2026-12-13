@@ -120,6 +120,7 @@ import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityChain
 import DISFact.Assembly.PartnerIdentityLift
+import DISFact.Assembly.PartnerIdentityLimit
 import DISFact.Assembly.PartnerIdentityMomenta
 import DISFact.Assembly.PartnerIdentityRegroup
 import DISFact.Assembly.PartnerIdentityRouting
