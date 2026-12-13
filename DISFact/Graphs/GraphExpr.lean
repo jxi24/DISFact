@@ -1678,6 +1678,19 @@ noncomputable def Term.propMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH
     (ℓ : FullLoop Γ) : LC :=
   lineMomentum t.route t.kin.q h ((t.lsub h).apply ℓ)
 
+/-- **[GE.12d]** The vertex at `vtx h` and the line of `h` see the same momentum when the vertex
+substitution equals the line substitution (e.g. both projected by [RG.11.d5]). -/
+theorem Term.vertexMom_eq_propMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
+    (hv : t.vsub (Γ.g.vtx h) = t.lsub h) (ℓ : FullLoop Γ) : t.vertexMom h ℓ = t.propMom h ℓ := by
+  simp only [Term.vertexMom, Term.propMom, hv]
+
+/-- **[GE.12e]** On a base term [GE.12a] every vertex sees the momentum of its outgoing line
+(identity substitutions). -/
+@[simp] theorem Term.vertexMom_base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
+    (h : Fin Γ.g.nH) (ℓ : FullLoop Γ) :
+    (Term.base k R).vertexMom h ℓ = (Term.base k R).propMom h ℓ :=
+  rfl
+
 /-- **[GE.13] Graph expressions:** the free `ℂ`-module on factorized terms (interface N1). -/
 abbrev GraphExpr (Γ : CutGraph nf) : Type := Term Γ →₀ ℂ
 
@@ -2840,8 +2853,10 @@ noncomputable def vertexLineD (t : Term Γ) (pm : PhotonMode)
 [GE.15d], [GE.E14r]). The model layer's rules (Q-H1, [N.CT1], [N.CT2], `lineRule` with
 `ct = 1`, `e = 1`; no bare-coupling factor, [H.1]):
 * `ctQuark f j`: `+i p̸` (conjugated right of the cut), `p` the momentum leaving along the fermion
-  flow, i.e. the momentum of the line `ho` in `d` dimensions [GE.E21b] (the exact momentum: the
-  on-shell numerators of Q-G2 are for propagators, not vertices);
+  flow, as seen by the vertex: the vertex's own substitution `t.vertexMom ho` [GE.12b] (projected in
+  region terms when the vertex is outside `A`; on base terms it is the momentum of the line `ho`),
+  in `d` dimensions [GE.E21b] (the on-shell numerators of Q-G2 are for propagators, not vertices;
+  decision of the project lead, 2026-12-13, B61);
 * `ctCurrent f j`: `+i Q_f` (conjugated right of the cut) times the photon atom, as for
   `current f` [GE.E24c].
 Every other kind gives the empty line (`0`), so [GE.E24f] is unchanged on graphs without
@@ -2850,7 +2865,7 @@ noncomputable def ctVertexLineD (t : Term Γ) (H : HardSplit Γ) (pm : PhotonMod
     (ho : Fin Γ.g.nH) : List (Chain.FTerm (Fin 4 → ℂ)) :=
   let left := Γ.side (Γ.g.vtx ho)
   match Γ.g.kind (Γ.g.vtx ho) with
-  | .ctQuark _ _ => fsmul (Chain.sideConj left Complex.I) (momLine t H ho (t.propMom ho H.loops))
+  | .ctQuark _ _ => fsmul (Chain.sideConj left Complex.I) (momLine t H ho (t.vertexMom ho H.loops))
   | .ctCurrent f _ =>
     fsmul (Chain.sideConj left (Complex.I * 1 * (t.kin.charge f : ℂ)))
       (match pm with
