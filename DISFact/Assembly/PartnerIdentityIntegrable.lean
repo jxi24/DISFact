@@ -491,6 +491,115 @@ theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
       (ae_restrict_of_forall_mem hUm hbound)
   exact ((integrable_indicator_iff hUm).2 hOn).congr hae
 
+/-- **[R.15a.3.p2j.h120]** `−(−v) = v` for light-cone vectors. -/
+theorem lcNeg_lcNeg_eq (v : LC) : lcNeg (lcNeg v) = v := by
+  cases v; simp [lcNeg]
+
+/-- **[R.15a.3.p2j.h121] Integrability under an affine change of variables** on one-point loop
+spaces (integrable analogue of [R.15a.3.p2j.h69]): `ℓ ↦ G(s ℓ + w)`, `s ≠ 0`. -/
+theorem integrable_comp_affine_loop {ι : Type*} [Fintype ι] (i0 : ι) (hi : ∀ i, i = i0)
+    (G : LF.Momentum → ℂ) (hG : Integrable G) {s : ℝ} (hs : s ≠ 0) (w : LF.Momentum) :
+    Integrable (fun ℓ : ι → LF.Momentum => G (s • ℓ i0 + w)) := by
+  letI : Unique ι := ⟨⟨i0⟩, hi⟩
+  have e : (inferInstance : Fintype ι) = Unique.fintype := Subsingleton.elim _ _
+  subst e
+  have h1 : Integrable (fun x : LF.Momentum => G (s • x + w)) := by
+    rw [Measure.volume_eq_prod] at hG ⊢
+    exact ((hG.comp_add_left w).comp_smul hs).congr (ae_of_all _ fun x => by simp only [add_comm])
+  exact ((volume_preserving_funUnique ι LF.Momentum).integrable_comp_emb
+    (MeasurableEquiv.funUnique ι LF.Momentum).measurableEmbedding).2 h1
+
+/-- **[R.15a.3.p2j.h122] Integrability of the left `ctCurrent` value** [GE.E29] at `η = 0`:
+by [R.15a.3.p2j.h63], [R.15a.3.p2j.h48] and [R.15a.3.p2j.h68] it is a constant times
+[R.15a.3.p2j.h110] at the affine image [R.15a.3.p2j.h67] of the loop variable. -/
+theorem integrable_termEvalDAt_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (hT : k.T.CollinearScaling) (hA : k.q.plus < 0) (hqT : k.q.perp = 0)
+    (R' : MomentumRouting (ctCurrentLeft f)) (ε : ℂ) :
+    Integrable (fun ℓ' => termEvalDAt (Term.base k R') false 0 0 ℓ' 0 ε)
+      (pinMeasure (pinPlus (Term.base k R'))) := by
+  have hj' := loop_eq_of_loops_one (Γ := ctCurrentLeft f) (by simp [FGraph.loops])
+  set j0' : Fin (ctCurrentLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  obtain ⟨C1, C2, C3, C4⟩ := coeff_ctCurrentLeft f R'
+  have haC : R'.loopCoeff 2 j0' = 1 ∨ R'.loopCoeff 2 j0' = -1 := by
+    have := loopCoeff_eq_pm_one R' j0' 0 (loopCoeff_pm_ctCurrentLeft f R' j0')
+    rwa [C3] at this
+  have hval : ∀ ℓ', termEvalDAt (Term.base k R') false 0 0 ℓ' 0 ε =
+      ((2 * Real.pi : ℂ) ^ (4 * (ctCurrentLeft f).g.loops))⁻¹ *
+        (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ))) *
+        ctCurrentVal k f (4 - 2 * ε) (lfMom R' k.q 2 ℓ') := by
+    intro ℓ'
+    obtain ⟨m1, m2, m3⟩ := handbag_moms k R' 2 0 1 j0' (hj' · j0') (cutReps_ctHandbags f).1 haC
+      ((eikCoord_ctHandbags f).1 R' j0') C1 C2 C3 C4 ℓ'
+    rw [termEvalDAt_base_of_oneCut k R' 2 j0' (hj' · j0') (cutReps_ctHandbags f).1 haC
+      ((eikCoord_ctHandbags f).1 R' j0') ℓ' 0 ε, preIntegrandD_ctCurrentLeft f k hk R' _ rfl]
+    dsimp only
+    rw [m1, m2, m3, lcNeg_lcNeg_eq]
+    simp only [ctCurrentVal, legMom, lfMom]
+    ring
+  rw [pinMeasure_of_none _ (pinPlus_dis _ hk)]
+  simp_rw [hval, lfMom_eq R' k.q 2 j0' (hj' · j0')]
+  refine Integrable.const_mul ?_ _
+  exact integrable_comp_affine_loop j0' (hj' · j0') _ (integrable_ctCurrentVal k hT f _ hA hqT)
+    (by rcases haC with h | h <;> simp [h]) _
+
+/-- **[R.15a.3.p2j.h123] Integrability of the right `ctCurrent` value** (as [h122]). -/
+theorem integrable_termEvalDAt_ctCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (hT : k.T.CollinearScaling) (hA : k.q.plus < 0) (hqT : k.q.perp = 0)
+    (R' : MomentumRouting (ctCurrentRight f)) (ε : ℂ) :
+    Integrable (fun ℓ' => termEvalDAt (Term.base k R') false 0 0 ℓ' 0 ε)
+      (pinMeasure (pinPlus (Term.base k R'))) := by
+  have hj' := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  set j0' : Fin (ctCurrentRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  obtain ⟨C1, C2, C3, C4⟩ := coeff_ctCurrentRight f R'
+  have haC : R'.loopCoeff 2 j0' = 1 ∨ R'.loopCoeff 2 j0' = -1 := by
+    have := loopCoeff_eq_pm_one R' j0' 0 (loopCoeff_pm_ctCurrentRight f R' j0')
+    rwa [C3] at this
+  have hval : ∀ ℓ', termEvalDAt (Term.base k R') false 0 0 ℓ' 0 ε =
+      ((2 * Real.pi : ℂ) ^ (4 * (ctCurrentRight f).g.loops))⁻¹ *
+        (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ))) *
+        ctCurrentVal k f (4 - 2 * ε) (lfMom R' k.q 2 ℓ') := by
+    intro ℓ'
+    obtain ⟨m1, m2, m3⟩ := handbag_moms k R' 2 0 1 j0' (hj' · j0') (cutReps_ctHandbags f).2.1 haC
+      ((eikCoord_ctHandbags f).2.1 R' j0') C1 C2 C3 C4 ℓ'
+    rw [termEvalDAt_base_of_oneCut k R' 2 j0' (hj' · j0') (cutReps_ctHandbags f).2.1 haC
+      ((eikCoord_ctHandbags f).2.1 R' j0') ℓ' 0 ε, preIntegrandD_ctCurrentRight f k hk R' _ rfl]
+    dsimp only
+    rw [m1, m2, m3, lcNeg_lcNeg_eq]
+    simp only [ctCurrentVal, legMom, lfMom]
+    ring
+  rw [pinMeasure_of_none _ (pinPlus_dis _ hk)]
+  simp_rw [hval, lfMom_eq R' k.q 2 j0' (hj' · j0')]
+  refine Integrable.const_mul ?_ _
+  exact integrable_comp_affine_loop j0' (hj' · j0') _ (integrable_ctCurrentVal k hT f _ hA hqT)
+    (by rcases haC with h | h <;> simp [h]) _
+
+/-- **[R.15a.3.p2j.h124]** In the DIS frame [GE.3a], `q⁺ = −x_N P⁺ < 0` for `x > 0`. -/
+theorem disKin_q_plus_neg {th : QCDTheory} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (i : StructFn) {x : ℝ} (Q μ : ℝ) (hx : 0 < x) :
+    (disKin th ct T i x Q μ).q.plus < 0 := by
+  have hxN : 0 < xNachtmann T.m x Q := by
+    unfold xNachtmann
+    positivity
+  change -(xNachtmann T.m x Q * T.Pplus) < 0
+  exact neg_neg_of_pos (mul_pos hxN T.Pplus_pos)
+
+/-- **[R.15a.3.p2j.h125] The integrability input of [R.15a.3.p2j.h104]** for every `Q` and `ε`:
+the `ctCurrent` values [GE.E29] at `η = 0` are integrable on both sides, for a target with [H3]
+collinear scaling and `x > 0`. -/
+theorem integrable_ctCurrent_dis {th : QCDTheory} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf) (i : StructFn)
+    {x : ℝ} (hx : 0 < x) (Q μ : ℝ) (ε : ℂ) :
+    (∀ R' : MomentumRouting (ctCurrentLeft f), Integrable
+        (fun ℓ' => termEvalDAt (Term.base (disKin th ct T i x Q μ) R') false 0 0 ℓ' 0 ε)
+        (pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R')))) ∧
+      (∀ R' : MomentumRouting (ctCurrentRight f), Integrable
+        (fun ℓ' => termEvalDAt (Term.base (disKin th ct T i x Q μ) R') false 0 0 ℓ' 0 ε)
+        (pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R')))) :=
+  ⟨fun R' => integrable_termEvalDAt_ctCurrentLeft f _ rfl hT (disKin_q_plus_neg ct T i Q μ hx)
+      rfl R' ε,
+    fun R' => integrable_termEvalDAt_ctCurrentRight f _ rfl hT (disKin_q_plus_neg ct T i Q μ hx)
+      rfl R' ε⟩
+
 end CtGraphs
 
 end DISFact

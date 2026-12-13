@@ -119,6 +119,7 @@ import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityChain
+import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLift
 import DISFact.Assembly.PartnerIdentityLimit
 import DISFact.Assembly.PartnerIdentityMomenta
