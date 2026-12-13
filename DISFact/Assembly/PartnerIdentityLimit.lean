@@ -139,6 +139,108 @@ theorem uvSubsOf_eq_nil_of_target {Γ : CutGraph nf} (R : MomentumRouting Γ) (h
 theorem base_with_uvSub_nil {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) :
     ({ Term.base k R with uvSub := [] } : Term Γ) = Term.base k R := rfl
 
+/-- **[R.15a.3.p2j.h96]** The square of the target-leg momentum [R.15a.3.p2j.h77] is a
+measurable function of the light-front variables of the cut line. -/
+theorem measurable_legMom_sq (q : LC) :
+    Measurable fun p : LF.Momentum => LC.dot (legMom q p) (legMom q p) := by
+  simp only [LC.dot, legMom, lcAdd, lcZsmul, LF.onShell, LF.onShellMinus]
+  fun_prop
+
+/-- **[R.15a.3.p2j.h97]** With one loop, `k²` is a measurable function of the loop variables. -/
+theorem measurable_legMom_sq_lfMom {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC)
+    (h : Fin Γ.g.nH) (j0 : Fin Γ.g.loops) (hj : ∀ j, j = j0) :
+    Measurable fun ℓ : LoopMomenta Γ =>
+      LC.dot (legMom q (lfMom R q h ℓ)) (legMom q (lfMom R q h ℓ)) := by
+  have e : (fun ℓ : LoopMomenta Γ => lfMom R q h ℓ) = fun ℓ =>
+      (R.loopCoeff h j0 : ℝ) • ℓ j0 + (R.qCoeff h : ℝ) • (q.plus, q.perp) :=
+    funext (lfMom_eq R q h j0 hj)
+  have hm : Measurable fun ℓ : LoopMomenta Γ => lfMom R q h ℓ := by
+    rw [e]
+    fun_prop
+  exact (measurable_legMom_sq q).comp hm
+
+/-- **[R.15a.3.p2j.h98]** A measurable function on `ℝ × E` whose zero set meets every line
+`{(x, y) : x ∈ ℝ}` in a finite set is nonzero almost everywhere (Fubini). -/
+theorem ae_ne_zero_of_finite_slices {E : Type*} [MeasureSpace E]
+    [MeasureTheory.SFinite (volume : Measure E)] (G : ℝ × E → ℝ) (hG : Measurable G)
+    (hfin : ∀ y, {x | G (x, y) = 0}.Finite) : ∀ᵐ z ∂(volume : Measure (ℝ × E)), G z ≠ 0 := by
+  have hms : MeasurableSet {z : ℝ × E | G z ≠ 0} :=
+    ((measurableSet_singleton (0 : ℝ)).preimage hG).compl
+  rw [Measure.volume_eq_prod, Measure.ae_prod_iff_ae_ae hms,
+    Measure.ae_ae_comm (p := fun x y => G (x, y) ≠ 0) hms]
+  refine Eventually.of_forall fun y => ?_
+  rw [ae_iff]
+  simpa only [ne_eq, not_not] using (hfin y).measure_zero volume
+
+/-- **[R.15a.3.p2j.h99]** On a line of fixed transverse momentum, `k² = 0` has finitely many
+solutions in the plus component (`q_T = 0`, `q⁻ ≠ 0`): away from `p⁺ = 0`,
+`p⁺ k² = −2q⁻ p⁺² + 2q⁺q⁻ p⁺ − q⁺ p_T²` is a nonzero quadratic. -/
+theorem finite_legMom_sq_eq_zero (q : LC) (hq : q.perp = 0) (hm : q.minus ≠ 0) (s b : ℝ)
+    (hs : s ≠ 0) (pT : EuclideanSpace ℝ (Fin 2)) :
+    {x : ℝ | LC.dot (legMom q (s * x + b, pT)) (legMom q (s * x + b, pT)) = 0}.Finite := by
+  set A : ℝ := -2 * q.minus
+  set B : ℝ := 2 * q.plus * q.minus
+  set C0 : ℝ := -q.plus * ‖pT‖ ^ 2
+  set P : Polynomial ℝ := Polynomial.C A * Polynomial.X ^ 2 + Polynomial.C B * Polynomial.X +
+    Polynomial.C C0 with hP
+  have hev : ∀ t, P.eval t = A * t ^ 2 + B * t + C0 := by
+    intro t
+    simp [hP]
+  have hP0 : P ≠ 0 := by
+    intro h0
+    have e0 := hev 0
+    have e1 := hev 1
+    have e2 := hev (-1)
+    rw [h0, Polynomial.eval_zero] at e0 e1 e2
+    have : A = 0 := by linarith
+    exact hm (by simp only [A] at this; linarith)
+  have hZ : ({0} ∪ {t | P.IsRoot t} : Set ℝ).Finite :=
+    (Set.finite_singleton 0).union (Polynomial.finite_setOfPred_isRoot hP0)
+  have hinj : Function.Injective fun x : ℝ => s * x + b := by
+    intro x y hxy
+    have : s * x = s * y := by simpa using hxy
+    exact mul_left_cancel₀ hs this
+  refine (hZ.preimage hinj.injOn).subset fun x hx => ?_
+  simp only [Set.mem_ofPred_eq] at hx
+  simp only [Set.mem_preimage, Set.mem_union, Set.mem_singleton_iff, Set.mem_ofPred_eq,
+    Polynomial.IsRoot.def]
+  by_cases hp : s * x + b = 0
+  · exact Or.inl hp
+  · right
+    rw [hev]
+    have key : (s * x + b) * LC.dot (legMom q (s * x + b, pT)) (legMom q (s * x + b, pT)) =
+        A * (s * x + b) ^ 2 + B * (s * x + b) + C0 := by
+      simp only [LC.dot, legMom, lcAdd, lcZsmul, LF.onShell, LF.onShellMinus, hq, smul_zero,
+        add_zero, real_inner_self_eq_norm_sq, A, B, C0]
+      field_simp
+      push_cast
+      ring
+    rw [← key, hx, mul_zero]
+
+/-- **[R.15a.3.p2j.h100]** With one loop, `k² ≠ 0` almost everywhere in the loop variables
+(`q_T = 0`, `q⁻ ≠ 0`; [R.15a.3.p2j.h98], [R.15a.3.p2j.h99]). -/
+theorem ae_legMom_sq_ne_zero {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC)
+    (hq : q.perp = 0) (hm : q.minus ≠ 0) (h : Fin Γ.g.nH) (j0 : Fin Γ.g.loops)
+    (hj : ∀ j, j = j0) (hc : R.loopCoeff h j0 ≠ 0) :
+    ∀ᵐ ℓ ∂(volume : Measure (LoopMomenta Γ)),
+      LC.dot (legMom q (lfMom R q h ℓ)) (legMom q (lfMom R q h ℓ)) ≠ 0 := by
+  set G : LF.Momentum → ℝ := fun z =>
+    LC.dot (legMom q ((R.loopCoeff h j0 : ℝ) • z + (R.qCoeff h : ℝ) • (q.plus, q.perp)))
+      (legMom q ((R.loopCoeff h j0 : ℝ) • z + (R.qCoeff h : ℝ) • (q.plus, q.perp))) with hG
+  have hGm : Measurable G := (measurable_legMom_sq q).comp (by fun_prop)
+  have hGae : ∀ᵐ z ∂(volume : Measure LF.Momentum), G z ≠ 0 := by
+    refine ae_ne_zero_of_finite_slices G hGm fun y => ?_
+    have hc' : ((R.loopCoeff h j0 : ℤ) : ℝ) ≠ 0 := by exact_mod_cast hc
+    convert finite_legMom_sq_eq_zero q hq hm (R.loopCoeff h j0 : ℝ) ((R.qCoeff h : ℝ) * q.plus)
+      hc' ((R.loopCoeff h j0 : ℝ) • y + (R.qCoeff h : ℝ) • q.perp) using 3
+  rw [ae_iff] at hGae ⊢
+  have e : {ℓ : LoopMomenta Γ | ¬ LC.dot (legMom q (lfMom R q h ℓ)) (legMom q (lfMom R q h ℓ)) ≠ 0}
+      = (fun ℓ : LoopMomenta Γ => ℓ j0) ⁻¹' {z | ¬ G z ≠ 0} := by
+    ext ℓ
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, hG, lfMom_eq R q h j0 hj ℓ]
+  rw [e, volume_pi]
+  exact Measure.pi_eval_preimage_null _ hGae
+
 /-- **[R.15a.3.p2j.h94] The partner identity, left side, given the analytic inputs** (B61
 step 3): with `δ₁ = δ₂` at `ε` ([H2.w]), the integrability of the `ctCurrent` value [GE.E29]
 at `η = 0` and `k²` measurable and almost everywhere nonzero (for every routing), the summed values
@@ -253,6 +355,62 @@ theorem partner_sum_right_of {th : QCDTheory} (D : DimReg) (ct : CounterTerms th
   push_cast
   field_simp
   ring
+
+/-- **[R.15a.3.p2j.h101] The partner identity, left side, given integrability** ([R.15a.3.p2j.h94]
+with [R.15a.3.p2j.h97], [R.15a.3.p2j.h100]): with `δ₁ = δ₂` at `ε` ([H2.w]), `q⁻ ≠ 0` and the
+integrability of the `ctCurrent` value [GE.E29] at `η = 0`, the summed values of the left
+`ctCurrent` labelling class and of its `ctQuark` partner cancel. -/
+theorem partner_sum_left_of_integrable {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ)
+    (hw : ct (.ctCurrent f 1) ε = ct (.ctQuark f 1) ε)
+    (hm : (disKin th ct T i x Q μ).q.minus ≠ 0)
+    (hi : ∀ R' : MomentumRouting (ctCurrentLeft f),
+      Integrable (fun ℓ' => termEvalDAt (Term.base (disKin th ct T i x Q μ) R') false 0 0 ℓ' 0 ε)
+        (pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R')))) :
+    ((labellings (ctCurrentLeft f)).card : ℂ) *
+        evalD D (disExpr th ct T (ctCurrentLeft f) i x Q μ) ε +
+      ((labellings (ctQuarkLeft f)).card : ℂ) *
+        evalD D (disExpr th ct T (ctQuarkLeft f) i x Q μ) ε = 0 := by
+  have hj := loop_eq_of_loops_one (Γ := ctCurrentLeft f) (by simp [FGraph.loops])
+  set j0 : Fin (ctCurrentLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  have hc : ∀ R' : MomentumRouting (ctCurrentLeft f), R'.loopCoeff 2 j0 ≠ 0 := by
+    intro R'
+    have hnz := loopCoeff_ne_zero_of_pm R' j0 0 (loopCoeff_pm_ctCurrentLeft f R' j0)
+    rcases loopCoeff_pm_ctCurrentLeft f R' j0 2 with e | e <;> rw [e]
+    · exact hnz
+    · exact neg_ne_zero.mpr hnz
+  refine partner_sum_left_of D ct T f i x Q μ ε hw hi
+    (fun R' => measurable_legMom_sq_lfMom R' _ 2 j0 (hj · j0)) (fun R' => ?_)
+  rw [pinMeasure_of_none _ (pinPlus_dis _ rfl)]
+  exact ae_legMom_sq_ne_zero R' _ rfl hm 2 j0 (hj · j0) (hc R')
+
+/-- **[R.15a.3.p2j.h102] The partner identity, right side, given integrability** ([R.15a.3.p2j.h95]
+with [R.15a.3.p2j.h97], [R.15a.3.p2j.h100]): with `δ₁ = δ₂` at `ε` ([H2.w]), `q⁻ ≠ 0` and the
+integrability of the `ctCurrent` value [GE.E29] at `η = 0`, the summed values of the right
+`ctCurrent` labelling class and of its `ctQuark` partner cancel. -/
+theorem partner_sum_right_of_integrable {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ)
+    (hw : ct (.ctCurrent f 1) ε = ct (.ctQuark f 1) ε)
+    (hm : (disKin th ct T i x Q μ).q.minus ≠ 0)
+    (hi : ∀ R' : MomentumRouting (ctCurrentRight f),
+      Integrable (fun ℓ' => termEvalDAt (Term.base (disKin th ct T i x Q μ) R') false 0 0 ℓ' 0 ε)
+        (pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R')))) :
+    ((labellings (ctCurrentRight f)).card : ℂ) *
+        evalD D (disExpr th ct T (ctCurrentRight f) i x Q μ) ε +
+      ((labellings (ctQuarkRight f)).card : ℂ) *
+        evalD D (disExpr th ct T (ctQuarkRight f) i x Q μ) ε = 0 := by
+  have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  set j0 : Fin (ctCurrentRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  have hc : ∀ R' : MomentumRouting (ctCurrentRight f), R'.loopCoeff 2 j0 ≠ 0 := by
+    intro R'
+    have hnz := loopCoeff_ne_zero_of_pm R' j0 0 (loopCoeff_pm_ctCurrentRight f R' j0)
+    rcases loopCoeff_pm_ctCurrentRight f R' j0 2 with e | e <;> rw [e]
+    · exact hnz
+    · exact neg_ne_zero.mpr hnz
+  refine partner_sum_right_of D ct T f i x Q μ ε hw hi
+    (fun R' => measurable_legMom_sq_lfMom R' _ 2 j0 (hj · j0)) (fun R' => ?_)
+  rw [pinMeasure_of_none _ (pinPlus_dis _ rfl)]
+  exact ae_legMom_sq_ne_zero R' _ rfl hm 2 j0 (hj · j0) (hc R')
 
 end CtGraphs
 
