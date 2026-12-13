@@ -52,6 +52,7 @@ import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderBubble
 import DISFact.Graphs.LowOrderBubbleColor
 import DISFact.Graphs.LowOrderUV
+import DISFact.Graphs.BridgeColor
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.FlatMatPoly
 import DISFact.Graphs.ChainMatPoly
