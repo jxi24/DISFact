@@ -1,6 +1,7 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.PartnerIdentity
+import DISFact.Assembly.PartnerIdentityLimit
 import DISFact.Assembly.UVCancel
 import DISFact.Subtraction.Remainder
 import DISFact.Regions.TargetTop
@@ -604,6 +605,29 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
           regionValueD ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr ε +
         (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
           regionValueD ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr ε = 0) := by
+  -- Remaining (B61 step 3): integrability of the `ctCurrent` values from [H3] `hT`; the region
+  -- terms (step 4). The first two conjuncts follow from [R.15a.3.p2j.h104].
+  suffices hI : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ((∀ R' : GE.MomentumRouting (CtGraphs.ctCurrentLeft f), Integrable
+            (fun ℓ' => GE.termEvalDAt (GE.Term.base (GE.disKin th ren.ct T i x Q μr) R') false 0 0
+              ℓ' 0 ε)
+            (GE.pinMeasure (GE.pinPlus (GE.Term.base (GE.disKin th ren.ct T i x Q μr) R')))) ∧
+        (∀ R' : GE.MomentumRouting (CtGraphs.ctCurrentRight f), Integrable
+            (fun ℓ' => GE.termEvalDAt (GE.Term.base (GE.disKin th ren.ct T i x Q μr) R') false 0 0
+              ℓ' 0 ε)
+            (GE.pinMeasure (GE.pinPlus (GE.Term.base (GE.disKin th ren.ct T i x Q μr) R'))))) ∧
+      (((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
+          regionValueD ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr ε +
+        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
+          regionValueD ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr ε = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
+          regionValueD ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr ε +
+        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
+          regionValueD ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr ε = 0)) by
+    filter_upwards [CtGraphs.partner_sum_eventually_of_integrable radialDimReg ren.ct T f i μr
+      x.2.1 (hren.ct_ward f) (hI.mono fun _ hQ => hQ.mono fun _ h => h.1), hI] with Q h12 h34
+    filter_upwards [h12, h34] with ε h h'
+    exact ⟨h.1, h.2, h'.2.1, h'.2.2⟩
   sorry
 
 /-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel** (B53 route

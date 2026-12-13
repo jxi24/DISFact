@@ -175,6 +175,25 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h51 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Pre-integrand of the right `ctQuark` handbag |
 | R.15a.3.p2j.h53 | `DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | The fixed-`η` pre-integrand identity, left side |
 | R.15a.3.p2j.h54 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | The fixed-`η` pre-integrand identity, right side |
+| R.15a.3.p2j.h86 | `DISFact.CtGraphs.selfRatio_eq` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h87 | `DISFact.CtGraphs.tendsto_const_mul_integral_neg_selfRatio` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | The `η → 0⁺` limit of a partner-identity integral |
+| R.15a.3.p2j.h88 | `DISFact.CtGraphs.termEvalDAt_ctCurrentLeft_eta` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h89 | `DISFact.CtGraphs.termEvalDAt_ctCurrentRight_eta` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h90 | `DISFact.CtGraphs.tendsto_integral_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | The per-side `η → 0⁺` limit, left side |
+| R.15a.3.p2j.h91 | `DISFact.CtGraphs.tendsto_integral_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | The per-side `η → 0⁺` limit, right side |
+| R.15a.3.p2j.h92 | `DISFact.CtGraphs.uvSubsOf_eq_nil_of_target` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | No UV subtraction on a loop through the target |
+| R.15a.3.p2j.h93 | `DISFact.CtGraphs.base_with_uvSub_nil` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h96 | `DISFact.CtGraphs.measurable_legMom_sq` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h97 | `DISFact.CtGraphs.measurable_legMom_sq_lfMom` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h98 | `DISFact.CtGraphs.ae_ne_zero_of_finite_slices` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h99 | `DISFact.CtGraphs.finite_legMom_sq_eq_zero` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h100 | `DISFact.CtGraphs.ae_legMom_sq_ne_zero` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h94 | `DISFact.CtGraphs.partner_sum_left_of` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | The partner identity, left side, given the analytic inputs |
+| R.15a.3.p2j.h95 | `DISFact.CtGraphs.partner_sum_right_of` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | The partner identity, right side, given the analytic inputs |
+| R.15a.3.p2j.h101 | `DISFact.CtGraphs.partner_sum_left_of_integrable` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | The partner identity, left side, given integrability |
+| R.15a.3.p2j.h102 | `DISFact.CtGraphs.partner_sum_right_of_integrable` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | The partner identity, right side, given integrability |
+| R.15a.3.p2j.h103 | `DISFact.CtGraphs.disKin_q_minus_ne_zero` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h104 | `DISFact.CtGraphs.partner_sum_eventually_of_integrable` | `DISFact/Assembly/PartnerIdentityLimit.lean` | theorem | proved | The first two conjuncts of [R.15a.3.p2j] from the integrability of the `ctCurrent` values |
 | R.15a.3.p2j.h55 | `DISFact.GE.solveLoops_eq_of_oneCut` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Solve loops with one loop and one cut line |
 | R.15a.3.p2j.h56 | `DISFact.GE.cutIdx_val_eq_zero` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
 | R.15a.3.p2j.h57 | `DISFact.GE.cutReps_get_of_oneCut` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
