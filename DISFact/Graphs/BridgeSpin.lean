@@ -214,6 +214,152 @@ end Abstract
 
 variable {Γ : CutGraph nf}
 
+/-! ### The flat side as a matrix product with two photon vectors -/
+
+/-- **[R.15c.1.h173] Linear dependence on a vector:** `f u = Σ_ρ u_ρ f(e_ρ)`. -/
+def IsLinV (f : (Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ) : Prop :=
+  ∀ u, f u = ∑ ρ : Fin 4, u ρ • f (Pi.single ρ 1)
+
+/-- **[R.15c.1.h173]** A slashed vector is linear in the vector. -/
+theorem isLinV_smul_γ (c : ℂ) : IsLinV fun u => c • DiracModel4.γ u := by
+  intro u
+  have hu : u = ∑ ρ : Fin 4, u ρ • (Pi.single ρ (1 : ℂ) : Fin 4 → ℂ) := by
+    ext i
+    simp [Finset.sum_apply, Pi.single_apply]
+  dsimp only
+  conv_lhs => rw [hu]
+  rw [map_sum, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun ρ _ => ?_
+  rw [map_smul, smul_comm]
+
+/-- **[R.15c.1.h173]** -/
+theorem isLinV_const_mul (C : Matrix (Fin 4) (Fin 4) ℂ) {f : (Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ}
+    (hf : IsLinV f) : IsLinV fun u => C * f u := by
+  intro u
+  dsimp only
+  rw [hf u, Finset.mul_sum]
+  simp only [mul_smul_comm]
+
+/-- **[R.15c.1.h173]** -/
+theorem isLinV_mul_const (C : Matrix (Fin 4) (Fin 4) ℂ) {f : (Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ}
+    (hf : IsLinV f) : IsLinV fun u => f u * C := by
+  intro u
+  dsimp only
+  rw [hf u, Finset.sum_mul]
+  simp only [smul_mul_assoc]
+
+/-- **[R.15c.1.h173]** An ordered product with exactly one factor depending on the vector, that
+one linearly, is linear in the vector. -/
+theorem isLinV_prod {β : Type*} (fs : List β) (F : β → (Fin 4 → ℂ) → Matrix (Fin 4) (Fin 4) ℂ)
+    {b0 : β} (hb0 : b0 ∈ fs) (hnd : fs.Nodup)
+    (hconst : ∀ b ∈ fs, b ≠ b0 → ∀ u v, F b u = F b v) (hlin : IsLinV (F b0)) :
+    IsLinV fun u => (fs.map fun b => F b u).prod := by
+  obtain ⟨pre, post, rfl⟩ := List.append_of_mem hb0
+  have hb0n : b0 ∉ pre ++ post := (List.nodup_cons.1 (List.nodup_middle.1 hnd)).1
+  have hc : ∀ b ∈ pre ++ post, ∀ u, F b u = F b 0 := by
+    intro b hb u
+    refine hconst b ?_ (fun h => hb0n (h ▸ hb)) u 0
+    rcases List.mem_append.1 hb with h | h
+    · exact List.mem_append_left _ h
+    · exact List.mem_append_right _ (List.mem_cons_of_mem _ h)
+  obtain ⟨A, hA⟩ : ∃ A, ∀ u, (pre.map fun b => F b u).prod = A :=
+    ⟨_, fun u => congrArg List.prod
+      (List.map_congr_left fun b hb => hc b (List.mem_append_left _ hb) u)⟩
+  obtain ⟨B, hB⟩ : ∃ B, ∀ u, (post.map fun b => F b u).prod = B :=
+    ⟨_, fun u => congrArg List.prod
+      (List.map_congr_left fun b hb => hc b (List.mem_append_right _ hb) u)⟩
+  intro u
+  simp only [List.map_append, List.map_cons, List.prod_append, List.prod_cons, hA, hB]
+  rw [hlin u, Finset.sum_mul, Finset.mul_sum]
+  simp only [mul_smul_comm, smul_mul_assoc]
+
+open Chain in
+/-- **[R.15c.1.h174] Vertex shapes of the `k ≤ 1` chains:** a `current f` vertex, or a `qqg f`
+vertex whose gluon line enters the choice `ch` with a fixed slashed basis vector at both ends
+(the target gluon entries [GE.E24m]). -/
+def VtxOK (_t : Term Γ) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (v : Fin Γ.g.nV) : Prop :=
+  (∃ f, Γ.g.kind v = .current f) ∨
+    ∃ (f : Fin nf) (hg r : Fin Γ.g.nH) (μ : Fin 4), Γ.g.kind v = .qqg f ∧
+      findField Γ v .gluon 0 = some hg ∧
+      ch.find? (fun e => e.1 == hg || Γ.g.pair e.1 == hg) =
+        some (r, (1, GEnd.lin [(1, [Atom.vec (basisSlot μ)])],
+          GEnd.lin [(1, [Atom.vec (basisSlot μ)])]))
+
+/-- **[R.15c.1.h174] Photon vector of a mode:** the photon label's vector (metric) or `P`
+(momenta). -/
+noncomputable def photonVec (t : Term Γ) : PhotonMode → (ℕ → Fin 4 → ℂ) → Fin 4 → ℂ
+  | .metric, y => y Γ.g.nH
+  | .momenta, _ => cvec t.kin.T.P
+
+/-- **[R.15c.1.h174] Graph-side chain matrix with two photon vectors:** the ordered product of
+[R.15c.1.h160], with the left photon vertex slashing `uL` and the right one `uR`. -/
+noncomputable def chainMat4 (t : Term Γ) (L : FullLoop Γ) (η : ℝ)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (h0 : Fin Γ.g.nH) (rest : List (Fin Γ.g.nH))
+    (uL uR : Fin 4 → ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  (rest.reverse.map fun ho => quarkLineMat t L η ho *
+      fval0 (fun _ => if Γ.side (Γ.g.vtx ho) then uL else uR)
+        (vertexLineD t .metric ch (Γ.g.vtx ho))).prod * quarkLineMat t L η h0
+
+open Chain in
+/-- **[R.15c.1.h174]** A slashed fixed vector does not read the label vectors. -/
+theorem fval0_vec (y y' : ℕ → Fin 4 → ℂ) (c : ℂ) (v : Fin 4 → ℂ) :
+    fval0 y [(c, [Atom.vec v])] = fval0 y' [(c, [Atom.vec v])] := by
+  simp [fval0, fsum, wordEnv, Atom.vecOf]
+
+/-- **[R.15c.1.h174]** -/
+theorem fval0_nil (y : ℕ → Fin 4 → ℂ) : fval0 y [] = 0 := by
+  simp [fval0, Chain.fsum]
+
+/-- **[R.15c.1.h175] Vertex values through the photon vector:** at a vertex of shape
+[R.15c.1.h174] the value of the vertex line in mode `pm` is the metric-mode value with every label
+vector replaced by the photon vector of `pm`. -/
+theorem fval0_vertexLineD_vtxOK (t : Term Γ) (pm : PhotonMode)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) {v : Fin Γ.g.nV} (hv : VtxOK t ch v)
+    (y : ℕ → Fin 4 → ℂ) :
+    fval0 y (vertexLineD t pm ch v) =
+      fval0 (fun _ => photonVec t pm y) (vertexLineD t .metric ch v) := by
+  rcases hv with ⟨f, hf⟩ | ⟨f, hg, r, μ, hf, hgl, hfind⟩
+  · rw [fval0_vertexLineD_current y t pm ch hf, fval0_vertexLineD_current _ t .metric ch hf]
+    cases pm <;> rfl
+  · rw [fval0_vertexLineD_qqg y t pm ch hf hgl hfind,
+      fval0_vertexLineD_qqg _ t .metric ch hf hgl hfind, fval0_vec]
+
+/-- **[R.15c.1.h175]** At a vertex of shape [R.15c.1.h174] the value of the vertex line reads the
+label vectors only through the photon vector, and a `qqg` vertex not at all. -/
+theorem fval0_vertexLineD_qqg_indep (t : Term Γ) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd)))
+    {v : Fin Γ.g.nV} (hv : VtxOK t ch v) (hnc : ∀ f, Γ.g.kind v ≠ .current f)
+    (y y' : ℕ → Fin 4 → ℂ) :
+    fval0 y (vertexLineD t .metric ch v) = fval0 y' (vertexLineD t .metric ch v) := by
+  rcases hv with ⟨f, hf⟩ | ⟨f, hg, r, μ, hf, hgl, hfind⟩
+  · exact absurd hf (hnc f)
+  · rw [fval0_vertexLineD_qqg y t _ ch hf hgl hfind,
+      fval0_vertexLineD_qqg y' t _ ch hf hgl hfind, fval0_vec]
+
+/-- **[R.15c.1.h175]** -/
+theorem VtxOK.not_ct {t : Term Γ} {ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))} {v : Fin Γ.g.nV}
+    (hv : VtxOK t ch v) :
+    (∀ f j, Γ.g.kind v ≠ .ctQuark f j) ∧ ∀ f j, Γ.g.kind v ≠ .ctCurrent f j := by
+  rcases hv with ⟨f, hf⟩ | ⟨f, hg, r, μ, hf, -⟩ <;>
+    exact ⟨fun _ _ h => (by rw [hf] at h; cases h), fun _ _ h => (by rw [hf] at h; cases h)⟩
+
+/-- **[R.15c.1.h176] Flat side of the Dirac identity:** for a chain whose vertices have the shapes
+[R.15c.1.h174], the ordered product of [R.15c.1.h163] in mode `pm` is the chain matrix
+[R.15c.1.h174] with both photon vectors equal to the photon vector of `pm`. -/
+theorem chainProd_fval0_eq_chainMat4 (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : PhotonMode)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (h0 : Fin Γ.g.nH) (rest : List (Fin Γ.g.nH))
+    (hok : ∀ ho ∈ rest, VtxOK t ch (Γ.g.vtx ho)) (y : ℕ → Fin 4 → ℂ) :
+    (rest.reverse.map fun ho => quarkLineMat t L η ho *
+        (fval0 y (vertexLineD t pm ch (Γ.g.vtx ho)) +
+          fval0 y (ctVertexLineD t ⟨0, L, 0, true⟩ pm ho))).prod * quarkLineMat t L η h0 =
+      chainMat4 t L η ch h0 rest (photonVec t pm y) (photonVec t pm y) := by
+  unfold chainMat4
+  refine congrArg (· * quarkLineMat t L η h0)
+    (congrArg List.prod (List.map_congr_left fun ho hho => ?_))
+  have hv := hok ho (List.mem_reverse.1 hho)
+  rw [ctVertexLineD_eq_nil t _ pm ho hv.not_ct.1 hv.not_ct.2, fval0_nil, add_zero,
+    fval0_vertexLineD_vtxOK t pm ch hv y]
+  simp only [ite_self]
+
 /-- **[R.15c.1.h166] Species with a spin label:** quarks, antiquarks and gluons. -/
 def isSpinful : FieldKind nf → Bool
   | .quark _ => true
