@@ -308,6 +308,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h15 | `DISFact.CtGraphs.routing_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Routing of [R.15a.3.c2] |
 | R.15a.3.p2j.h16 | `DISFact.CtGraphs.routing_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Routing of [R.15a.3.c3] |
 | R.15a.3.p2j.h17 | `DISFact.CtGraphs.routing_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved | Routing of [R.15a.3.c4] |
+| R.15a.3.p2j.h153 | `DISFact.CtGraphs.pairHardMatD_ctQuarkLeft_eq_zero` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved | Hard matrix of the left `ctQuark` handbag |
+| R.15a.3.p2j.h154 | `DISFact.CtGraphs.dot_propMom_six_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
+| R.15a.3.p2j.h155 | `DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_target` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
+| R.15a.3.p2j.h156 | `DISFact.CtGraphs.termEvalD_eq_zero_of_preIntegrandD_dir` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
+| R.15a.3.p2j.h157 | `DISFact.CtGraphs.qCoeff_six_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
+| R.15a.3.p2j.h158 | `DISFact.CtGraphs.evalD_target_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved | The `A = {target}` term of the left `ctQuark` handbag vanishes |
 | RG.11.d13a | `DISFact.targetLoop_congr_route` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13b | `DISFact.approxTerm_support_fields` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13d | `DISFact.approxTerm_approxTerm_hardPlus` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | `T_H` keeps the on-shell hard map |
