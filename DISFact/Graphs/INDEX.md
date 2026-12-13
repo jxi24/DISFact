@@ -180,6 +180,31 @@ R.15c.1.h149 | DISFact.Chain.uncrossSplitEps_labelFree | BridgeFour.lean:78 | Th
 R.15c.1.h149 | DISFact.Chain.uncrossSplitEps_snd_four | BridgeFour.lean:91 | At `d = 4` the `l_ε²` part of [N.E2] has zero coefficients
 R.15c.1.h150 | DISFact.GE.flatMatD_four_extra | BridgeFour.lean:114 | [GE.E24g] at `d = 4`, scheme `r = 2`
 R.15c.1.h151 | DISFact.GE.flatMatD_four_extra_semF | BridgeFour.lean:127 | [GE.E24g] at `d = 4` is the four-dimensional index sum
+R.15c.1.h152 | DISFact.GE.fval0 | BridgeLine.lean:26 | Four-dimensional value of a flat line at `l̸_T = 0`
+R.15c.1.h152 | DISFact.GE.wordEnv_zero_of_ltCount | BridgeLine.lean:31 | A word with an `l̸_T` atom has value `0` at `l = 0`
+R.15c.1.h153 | DISFact.GE.fval0_filter | BridgeLine.lean:45 | The value at `l = 0` only sees the terms without `l̸_T` (the filter of [R.15c...
+R.15c.1.h154 | DISFact.GE.fval0_fmul | BridgeLine.lean:60 | The value of a product of flat lines [GE.E20] is the matrix product
+R.15c.1.h154 | DISFact.GE.fval0_fone | BridgeLine.lean:78 | The unit flat line [GE.E20a] has value `1`
+R.15c.1.h154 | DISFact.GE.fval0_fsmul | BridgeLine.lean:82 | Scalar multiples [GE.E20b]
+R.15c.1.h155 | DISFact.GE.fval0_matLine | BridgeLine.lean:91 | The flat line of a `4 × 4` matrix [GE.E20c] has value the matrix ([N.F4])
+R.15c.1.h155 | DISFact.GE.fval0_momLine | BridgeLine.lean:107 | A slashed line momentum [GE.E21b] has value the slash of its physical part (t...
+R.15c.1.h156 | DISFact.GE.ltCoeff_dir_zero | BridgeLine.lean:112 | At `dir = 0` (tree split) the regulated coefficient [GE.E21a] is `0`
+R.15c.1.h156 | DISFact.GE.sqD_dir_zero | BridgeLine.lean:116 | At `dir = 0` the squared momentum [GE.E21c] is the physical one
+R.15c.1.h157 | DISFact.GE.fval0_quarkLineD | BridgeLine.lean:124 | Goal (b3), line level
+R.15c.1.h157 | DISFact.GE.fval0_quarkLineD_filter | BridgeLine.lean:134 | The same for the terms without `l̸_T` (the filter of [R.15c.1.h150])
+R.15c.1.h158 | DISFact.GE.fval0_foldr_fmul | BridgeLine.lean:141 | Value of a fold of flat-line products [GE.E20]
+R.15c.1.h158 | DISFact.GE.fval0_append | BridgeLine.lean:149 | Value of a concatenation
+R.15c.1.h159 | DISFact.GE.fval0_chainLineD | BridgeLine.lean:155 | Value of the chain line [GE.E24d]
+R.15c.1.h160 | DISFact.GE.fval0_chainElemsD | BridgeLine.lean:165 | Goal (b3), chain level
+R.15c.1.h160 | DISFact.GE.ctVertexLineD_eq_nil | BridgeLine.lean:188 | Off the counterterm kinds the counterterm line [GE.E24i] is empty
+R.15c.1.h161 | DISFact.GE.flatMatD_four_semF_fval0 | BridgeLine.lean:204 | [GE.E24g] at `d = 4` as a contraction of the value at `l̸_T = 0`
+R.15c.1.h162 | DISFact.GE.chainMatTD_of_innerGluonReps_nil | BridgeLine.lean:223 | Without inner gluon lines [GE.E24k] (the chains of the `k ≤ 1` graphs
+R.15c.1.h162 | DISFact.GE.prod_tgtGluonEntry_coeff | BridgeLine.lean:231 | The target gluon entries [GE.E24m] have coefficient `1`
+R.15c.1.h163 | DISFact.GE.chainMatTD_four_tree | BridgeLine.lean:243 | Flat side of the Dirac identity of [R.15c.1.h143] (chains without inner gluon...
+R.15c.1.h164 | DISFact.GE.fval0_vertexLineD_current | BridgeLine.lean:273 | Photon vertex, flat side
+R.15c.1.h164 | DISFact.GE.vertexDirac_current | BridgeLine.lean:287 | Photon vertex, graph side
+R.15c.1.h165 | DISFact.GE.fval0_vertexLineD_qqg | BridgeLine.lean:301 | Quark–gluon vertex, flat side
+R.15c.1.h165 | DISFact.GE.vertexDirac_qqg | BridgeLine.lean:316 | Quark–gluon vertex, graph side
 N.D2 | DISFact.Chain.Ctx | CDR.lean:41 | One-hole context in a Dirac word
 N.D2 | DISFact.Chain.Ctx.apply | CDR.lean:53 | Filling the hole
 N.D2 | DISFact.Chain.Ctx.split | CDR.lean:61 | A context without a sandwich around its hole is `L · _ · R`
