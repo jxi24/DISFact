@@ -592,6 +592,37 @@ theorem diracSum_eq_of_graph (t : Term Γ) (σ : Assign Γ) (L : FullLoop Γ) (�
   simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul, neg_mul,
     mul_neg, Finset.sum_neg_distrib, Finset.mul_sum]
 
+/-- **[R.15c.1.h179]** An assignment in the fibre of `σ` is the lift of its spin function. -/
+theorem liftSpin_spinOf {σ σ' : Assign Γ} (hp : tgtProj σ' = σ) : liftSpin σ (spinOf σ') = σ' := by
+  funext h
+  by_cases ht : Γ.g.kind (Γ.g.vtx h) = .target
+  · simp only [liftSpin, ht, ↓reduceIte]
+    rw [← hp, tgtProj_of_target σ' ht]
+  · simp only [liftSpin, ht, ↓reduceIte, spinOf, ofSpin4_spin4]
+    rw [← hp, tgtProj_snd]
+
+/-- **[R.15c.1.h179] Graph side of the Dirac identity, from a per-assignment factorization:** if
+the free half-edges [R.15c.1.h166] are the `δ`-labels `gl` (chain ends of target gluon lines)
+and the junction labels `cs` of the chain, and at every lifted spin function the Dirac body
+[R.15c.1.h142] is `∏_{g ∈ gl} δ(s g, μ g)` times the path product [R.15c.1.h169] of the matrices
+`Ms`, then the fibre sum of the Dirac bodies is the entry `[a, b]` of `M₁ ⋯ M_m`. -/
+theorem fibreSum_diracBody_eq_prod (t : Term Γ) (σ : Assign Γ) (hσ : tgtSpinOnly σ)
+    (L : FullLoop Γ) (η : ℝ) (ρL ρR : Fin 4) (gl cs : List (Fin Γ.g.nH))
+    (μ : Fin Γ.g.nH → Fin 4) (Ms : List (Matrix (Fin 4) (Fin 4) ℂ)) (a b : Fin 4)
+    (hfree : freeHE (Γ := Γ) = (gl ++ cs).toFinset) (hnd : (gl ++ cs).Nodup)
+    (hl : cs.length + 1 = Ms.length)
+    (hBody : ∀ s ∈ freeSet (spinOf σ) (freeHE (Γ := Γ)),
+      diracBody t (liftSpin σ s) L η ρL ρR =
+        (gl.map fun g => if s g = μ g then (1 : ℂ) else 0).prod * pathProd s Ms cs a b) :
+    ∑ σ' ∈ univ.filter (fun σ' : Assign Γ => tgtProj σ' = σ), diracBody t σ' L η ρL ρR =
+      Ms.prod a b := by
+  refine ((sum_fibre_eq_sum_freeSet σ hσ (fun σ' => diracBody t σ' L η ρL ρR)
+    (fun s => diracBody t (liftSpin σ s) L η ρL ρR) fun σ' hp =>
+      (congrArg (fun x => diracBody t x L η ρL ρR) (liftSpin_spinOf hp)).symm).trans
+    (Finset.sum_congr rfl hBody)).trans ?_
+  rw [hfree]
+  exact sum_freeSet_deltas_pathProd_eq_prod μ cs gl Ms a b _ hnd hl
+
 end GE
 
 end DISFact
