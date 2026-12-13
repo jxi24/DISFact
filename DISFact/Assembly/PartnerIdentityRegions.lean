@@ -19,7 +19,7 @@ variable {nf : ℕ}
 
 namespace CtGraphs
 
-open GE
+open GE MeasureTheory Filter Topology
 
 /-- **[R.15a.3.p2j.h126]** `A = {target}` is a region of the left `ctCurrent` handbag. -/
 theorem isRegion_ctCurrentLeft (f : Fin nf) :
@@ -431,6 +431,181 @@ theorem sum_regionTerm_ctQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterT
   simp only [LinearMap.toAddMonoidHom_coe, map_add, map_sub, Pi.add_apply, Pi.sub_apply]
   rw [← add_sub_assoc]
   rfl
+
+/-- **[R.15a.3.p2j.h143]** The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c1]:
+the target legs `0` (left) and `1` (right), so [RG.11.d8] is the single term with the projection
+`.quark 0 1`. -/
+theorem ctCurrentLeft_approxTerm_target (f : Fin nf) (t : Term (ctCurrentLeft f)) :
+    approxTerm {0} t = Finsupp.single
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 := by
+  have h1 : quarkAttach (ctCurrentLeft f) ({0} : Finset (Fin 3)) true = {0} := by
+    ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  have h2 : quarkAttach (ctCurrentLeft f) ({0} : Finset (Fin 3)) false = {1} := by
+    ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  simp only [approxTerm, h1, h2, Finset.toList_singleton]
+
+/-- **[R.15a.3.p2j.h144]** The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c2]:
+the target legs `0` (left) and `1` (right), so [RG.11.d8] is the single term with the projection
+`.quark 0 1`. -/
+theorem ctCurrentRight_approxTerm_target (f : Fin nf) (t : Term (ctCurrentRight f)) :
+    approxTerm {0} t = Finsupp.single
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 := by
+  have h1 : quarkAttach (ctCurrentRight f) ({0} : Finset (Fin 3)) true = {0} := by
+    ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  have h2 : quarkAttach (ctCurrentRight f) ({0} : Finset (Fin 3)) false = {1} := by
+    ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  simp only [approxTerm, h1, h2, Finset.toList_singleton]
+
+/-- **[R.15a.3.p2j.h145]** The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c3]:
+the target legs `0` (left) and `1` (right), so [RG.11.d8] is the single term with the projection
+`.quark 0 1`. -/
+theorem ctQuarkLeft_approxTerm_target (f : Fin nf) (t : Term (ctQuarkLeft f)) :
+    approxTerm {0} t = Finsupp.single
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 := by
+  have h1 : quarkAttach (ctQuarkLeft f) ({0} : Finset (Fin 4)) true = {0} := by
+    ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  have h2 : quarkAttach (ctQuarkLeft f) ({0} : Finset (Fin 4)) false = {1} := by
+    ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  simp only [approxTerm, h1, h2, Finset.toList_singleton]
+
+/-- **[R.15a.3.p2j.h146]** The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c4]:
+the target legs `0` (left) and `1` (right), so [RG.11.d8] is the single term with the projection
+`.quark 0 1`. -/
+theorem ctQuarkRight_approxTerm_target (f : Fin nf) (t : Term (ctQuarkRight f)) :
+    approxTerm {0} t = Finsupp.single
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 := by
+  have h1 : quarkAttach (ctQuarkRight f) ({0} : Finset (Fin 4)) true = {0} := by
+    ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  have h2 : quarkAttach (ctQuarkRight f) ({0} : Finset (Fin 4)) false = {1} := by
+    ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  simp only [approxTerm, h1, h2, Finset.toList_singleton]
+
+/-- **[R.15a.3.p2j.h147]** Two quark pair projections with positions [GE.E24y1] `x`, `y`
+(`x.1 ≤ y.1`) that are not strictly nested [GE.E24y2] have no cut positions [GE.E24y3]. -/
+theorem pairCuts_pair_eq_none {Γ : CutGraph nf} (hs : List (Fin Γ.g.nH)) (p p' : PairProj Γ)
+    {x y : ℕ × ℕ} (hp : pairPos hs p = some x) (hp' : pairPos hs p' = some y)
+    (hle : x.1 ≤ y.1) (hn : ¬ (x.1 < y.1 ∧ y.2 < x.2)) : pairCuts hs [p, p'] = none := by
+  have hm : [x, y].mergeSort (fun x y => decide (x.1 ≤ y.1)) = [x, y] :=
+    List.mergeSort_of_pairwise (by simp [hle])
+  have hmap : [p, p'].mapM (pairPos hs) = some [x, y] := by
+    simp [List.mapM_cons, hp, hp']
+  have hN : pairNested [x, y] = false := by
+    simp only [pairNested, Bool.and_true, Bool.and_eq_false_iff, decide_eq_false_iff_not]
+    tauto
+  unfold pairCuts
+  rw [hmap]
+  dsimp only
+  rw [hm, hN]
+  simp
+
+/-- **[R.15a.3.p2j.h148]** A pair-projected DIS term whose unprojected chain is `hs` and whose
+projections are neither on the target lines [GE.E24y] nor nested [GE.E24y3] has no chain
+[GE.E24u]. -/
+theorem pairChain_eq_none_of {Γ : CutGraph nf} (w : Term Γ) (hs : List (Fin Γ.g.nH))
+    (hc : openChain { w with pairProj := [] } = some hs)
+    (hT : pairOnTargets hs w.pairProj = false) (hC : pairCuts hs w.pairProj = none) :
+    pairChain w = none := by
+  simp [pairChain, hc, hT, hC]
+
+/-- **[R.15a.3.p2j.h149]** A pair-projected DIS term without a chain [GE.E24u] has
+pre-integrand [GE.E26] `0`. -/
+theorem preIntegrandD_eq_zero_of_pairChain {Γ : CutGraph nf} (w : Term Γ)
+    (hpdf : w.kin.pdf = none) (hpp : w.pairProj ≠ []) (hc : pairChain w = none)
+    (H : HardSplit Γ) (η : ℝ) (d : ℂ) : preIntegrandD w H η d = 0 := by
+  rw [preIntegrandD_eq_PPD w hpdf hpp]
+  simp [preIntegrandPPD, hc]
+
+/-- **[R.15a.3.p2j.h150]** A tree term [GE.E27g] whose pre-integrand [GE.E26] vanishes has
+dim-reg value [GE.15] `0`. -/
+theorem termEvalD_eq_zero_of_preIntegrandD {Γ : CutGraph nf} (D : DimReg) (w : Term Γ)
+    (hct : w.pdfCt = none) (hS : hardShape w.route = .tree)
+    (h0 : ∀ H η d, preIntegrandD w H η d = 0) (ε : ℂ) : termEvalD D w ε = 0 := by
+  rw [termEvalD_of_pdfCt_none _ _ hct]
+  have hA : ∀ ℓ η, termEvalDAt w false 0 0 ℓ η ε = 0 := by
+    intro ℓ η; simp [termEvalDAt, h0]
+  have hl : limUnder (𝓝[>] (0 : ℝ)) (fun _ : ℝ => (0 : ℂ)) = 0 := tendsto_const_nhds.limUnder_eq
+  unfold termEvalDBare
+  rw [hS]
+  simp [hA, hl]
+
+/-- **[R.15a.3.p2j.h151] The nested term of the left `ctQuark` handbag vanishes**:
+`T_{0}T_{03}Γ` carries the projections `.quark 0 1` (positions `(0, 3)`) and `.quark 6 1`
+(`(1, 3)`) on the chain `[0, 6, 2, 4]`; they share the right target line, so they are not
+strictly nested [GE.E24y3], the term has no chain [GE.E24u] and its value is `0`. -/
+theorem evalD_nested_ctQuarkLeft (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
+      (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+        (disExpr th ct T (ctQuarkLeft f) i x Q μr))) ε = 0 := by
+  obtain ⟨R, hR, hS, -⟩ := routing_ctQuarkLeft f
+  have hc0 : openChain (Term.base (disKin th ct T i x Q μr) R) = some [0, 6, 2, 4] := by
+    simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
+      findField, List.finRange_succ, List.find?, List.filter, disKin]
+  rw [disExpr, hR]
+  dsimp only
+  rw [Finsupp.linearCombination_single, one_smul, ctQuarkLeft_approxTerm,
+    Finsupp.linearCombination_single, one_smul, ctQuarkLeft_approxTerm_target, evalD_single,
+    one_smul]
+  refine termEvalD_eq_zero_of_preIntegrandD D _ ?_ ?_ ?_ ε
+  · rfl
+  · exact hS
+  intro H η d
+  refine preIntegrandD_eq_zero_of_pairChain _ ?_ (List.cons_ne_nil _ _) ?_ H η d
+  · rfl
+  refine pairChain_eq_none_of _ [0, 6, 2, 4] ((openChain_congr _ _ rfl rfl).trans hc0) rfl ?_
+  exact pairCuts_pair_eq_none _ _ _ (x := (0, 3)) (y := (1, 3)) rfl rfl (by norm_num)
+    (by norm_num)
+
+/-- **[R.15a.3.p2j.h152] The nested term of the right `ctQuark` handbag vanishes**: the
+projections `.quark 0 1` (positions `(0, 3)`) and `.quark 0 7` (`(0, 2)`) on the chain
+`[0, 2, 4, 6]` share the left target line (as [R.15a.3.p2j.h151]). -/
+theorem evalD_nested_ctQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
+      (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+        (disExpr th ct T (ctQuarkRight f) i x Q μr))) ε = 0 := by
+  obtain ⟨R, hR, hS, -⟩ := routing_ctQuarkRight f
+  have hc0 : openChain (Term.base (disKin th ct T i x Q μr) R) = some [0, 2, 4, 6] := by
+    simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
+      findField, List.finRange_succ, List.find?, List.filter, disKin]
+  rw [disExpr, hR]
+  dsimp only
+  rw [Finsupp.linearCombination_single, one_smul, ctQuarkRight_approxTerm,
+    Finsupp.linearCombination_single, one_smul, ctQuarkRight_approxTerm_target, evalD_single,
+    one_smul]
+  refine termEvalD_eq_zero_of_preIntegrandD D _ ?_ ?_ ?_ ε
+  · rfl
+  · exact hS
+  intro H η d
+  refine preIntegrandD_eq_zero_of_pairChain _ ?_ (List.cons_ne_nil _ _) ?_ H η d
+  · rfl
+  refine pairChain_eq_none_of _ [0, 2, 4, 6] ((openChain_congr _ _ rfl rfl).trans hc0) rfl ?_
+  exact pairCuts_pair_eq_none _ _ _ (x := (0, 3)) (y := (0, 2)) rfl rfl (by norm_num)
+    (by norm_num)
 
 end CtGraphs
 
