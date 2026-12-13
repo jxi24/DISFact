@@ -261,7 +261,7 @@ end GE
 
 namespace CtGraphs
 
-open DISFact.GE MeasureTheory
+open DISFact.GE MeasureTheory Filter Topology
 
 /-- **[R.15a.3.p2j.h70]** Any two loop indices of a one-loop graph agree. -/
 theorem loop_eq_of_loops_one {Γ : CutGraph nf} (hL : Γ.g.loops = 1) (j j' : Fin Γ.g.loops) :
@@ -603,6 +603,48 @@ theorem ctCoeff_ctQuark_eq_ctCurrent (f : Fin nf) (ε : ℂ) (k : Kin nf)
       ctCoeff { Term.base k R₂' with uvSub := v' } ε := by
   obtain ⟨h1, h2, h3, h4⟩ := ctCoeff_ctHandbags f ε
   exact ⟨by rw [h3, h1]; exact hw.symm, by rw [h4, h2]; exact hw.symm⟩
+
+/-- **[R.15a.3.p2j.h84]** A pre-integrand that does not depend on `η` (at regulated direction
+`dir`) gives a value at fixed light-front variables [GE.E29] that does not depend on `η`. -/
+theorem termEvalDAt_eta_indep {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ)
+    (h : ∀ H : HardSplit Γ, H.dir = dir → ∀ (η η' : ℝ) (d : ℂ),
+      preIntegrandD t H η d = preIntegrandD t H η' d)
+    (hard : Bool) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η η' : ℝ) (ε : ℂ) :
+    termEvalDAt t hard dir lsq ℓ η ε = termEvalDAt t hard dir lsq ℓ η' ε := by
+  unfold termEvalDAt
+  refine congrArg (fun z => _ * z) (integral_congr_ae (ae_of_all _ fun m => ?_))
+  rw [h ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, true⟩ rfl η η']
+
+/-- **[R.15a.3.p2j.h85] The `±iη` factor drops out under the integral** ([R.15a.3.p2g] with the
+sign `s` of the `iη`): for an integrable `f` and a real `g` nonzero almost everywhere,
+`∫ f · g/(g + i s η) → ∫ f` as `η → 0⁺`. -/
+theorem tendsto_integral_mul_div_add_sI {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {f : α → ℂ} {g : α → ℝ} (s : ℝ) (hf : Integrable f μ) (hg : Measurable g)
+    (h0 : ∀ᵐ a ∂μ, g a ≠ 0) :
+    Tendsto (fun η : ℝ => ∫ a, f a * ((g a : ℂ) / ((g a : ℂ) + ((s * η : ℝ) : ℂ) * Complex.I)) ∂μ)
+      (𝓝[>] 0) (𝓝 (∫ a, f a ∂μ)) := by
+  have hle : ∀ (η : ℝ) (a : α), ‖(g a : ℂ) / ((g a : ℂ) + ((s * η : ℝ) : ℂ) * Complex.I)‖ ≤ 1 := by
+    intro η a
+    rw [norm_div]
+    refine div_le_one_of_le₀ ?_ (norm_nonneg _)
+    have := Complex.abs_re_le_norm ((g a : ℂ) + ((s * η : ℝ) : ℂ) * Complex.I)
+    simpa using this
+  refine tendsto_integral_filter_of_dominated_convergence (fun a => ‖f a‖) ?_ ?_ hf.norm ?_
+  · refine Eventually.of_forall fun η => hf.aestronglyMeasurable.mul ?_
+    exact (by fun_prop : Measurable fun a =>
+      (g a : ℂ) / ((g a : ℂ) + ((s * η : ℝ) : ℂ) * Complex.I)).aestronglyMeasurable
+  · refine Eventually.of_forall fun η => Eventually.of_forall fun a => ?_
+    rw [norm_mul]
+    exact mul_le_of_le_one_right (norm_nonneg _) (hle η a)
+  · filter_upwards [h0] with a ha
+    have hga : (g a : ℂ) ≠ 0 := by exact_mod_cast ha
+    have hden : Tendsto (fun η : ℝ => (g a : ℂ) + ((s * η : ℝ) : ℂ) * Complex.I) (𝓝 0)
+        (𝓝 (g a : ℂ)) := by
+      have hc : Continuous fun η : ℝ => (g a : ℂ) + ((s * η : ℝ) : ℂ) * Complex.I := by fun_prop
+      simpa using hc.tendsto 0
+    have hlim := ((tendsto_const_nhds (x := (g a : ℂ))).div hden hga).const_mul (f a)
+    rw [div_self hga, mul_one] at hlim
+    exact hlim.mono_left nhdsWithin_le_nhds
 
 end CtGraphs
 
