@@ -5,6 +5,7 @@ import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLimit
 import DISFact.Assembly.PartnerIdentityValues
 import DISFact.Assembly.UVCancel
+import DISFact.Assembly.UVCancelNonCt
 import DISFact.Subtraction.Remainder
 import DISFact.Regions.TargetTop
 
@@ -817,6 +818,13 @@ theorem tendsto_sum_nonCtGraphs_remainderUVValueD (ren : MSbarScheme th radialDi
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ GE.hasCt (Γ := Γ) = true),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+  rcases Nat.lt_or_ge k 2 with hk2 | hk2
+  · -- `k ≤ 1`: no `uvSub` entry, the sum is `0` for every `ε` [R.15a.3.p3.h3]
+    exact Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε =>
+      (sum_nonCtGraphs_remainderUVValueD_lowOrder radialDimReg ren.ct T (by omega) i x Q μr ε).symm
+  obtain rfl : k = 2 := le_antisymm hk hk2
+  -- `k = 2`: the vertex and self-energy poles cancel between partner graphs (B62);
+  -- closed form of each graph's value: [R.15a.3.p3.h2]
   sorry
 
 /-- **[R.15a.3] B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
