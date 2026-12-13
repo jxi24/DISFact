@@ -54,6 +54,7 @@ import DISFact.Graphs.LowOrderBubbleColor
 import DISFact.Graphs.LowOrderUV
 import DISFact.Graphs.BridgeColor
 import DISFact.Graphs.BridgeCutSign
+import DISFact.Graphs.BridgeFour
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.FlatMatPoly
 import DISFact.Graphs.ChainMatPoly
