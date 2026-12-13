@@ -1,4 +1,5 @@
 import DISFact.Graphs.BridgeLine
+import DISFact.Graphs.RegionMatPoly
 
 /-!
 # Bridge layer (b4): internal spin sums along a chain ([R.15c.1], B61)
@@ -448,6 +449,148 @@ theorem sum_fibre_eq_sum_freeSet (σ : Assign Γ) (hσ : tgtSpinOnly σ) (F : As
       · simp only [spinOf, liftSpin, ht, ↓reduceIte, spin4_ofSpin4 _ hsp]
   · intro σ' hσ'
     exact hFG σ' (Finset.mem_filter.1 hσ').2
+
+/-- **[R.15c.1.h177] Linearity in the left photon vector:** the left photon vertex `hL` is the
+only vertex of the chain that reads `uL`. -/
+theorem chainMat4_isLinV_left (t : Term Γ) (L : FullLoop Γ) (η : ℝ)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (h0 : Fin Γ.g.nH) (rest : List (Fin Γ.g.nH))
+    (hok : ∀ ho ∈ rest, VtxOK t ch (Γ.g.vtx ho)) (hnd : rest.Nodup) {hL : Fin Γ.g.nH}
+    (hLm : hL ∈ rest) (hLs : Γ.side (Γ.g.vtx hL) = true) {fL : Fin nf}
+    (hLc : Γ.g.kind (Γ.g.vtx hL) = .current fL)
+    (huL : ∀ ho ∈ rest, ho ≠ hL → (∃ f, Γ.g.kind (Γ.g.vtx ho) = .current f) →
+      Γ.side (Γ.g.vtx ho) = false) (uR : Fin 4 → ℂ) :
+    IsLinV fun uL => chainMat4 t L η ch h0 rest uL uR := by
+  unfold chainMat4
+  refine isLinV_mul_const _ (isLinV_prod rest.reverse (fun ho u => quarkLineMat t L η ho *
+    fval0 (fun _ => if Γ.side (Γ.g.vtx ho) then u else uR) (vertexLineD t .metric ch (Γ.g.vtx ho)))
+    (List.mem_reverse.2 hLm) (List.nodup_reverse.2 hnd) ?_ ?_)
+  · intro ho hho hne u v
+    have hm := List.mem_reverse.1 hho
+    by_cases hc : ∃ f, Γ.g.kind (Γ.g.vtx ho) = .current f
+    · simp only [huL ho hm hne hc, Bool.false_eq_true, ↓reduceIte]
+    · simp only [not_exists] at hc
+      rw [fval0_vertexLineD_qqg_indep t ch (hok ho hm) hc _
+        (fun _ => if Γ.side (Γ.g.vtx ho) then v else uR)]
+  · convert isLinV_const_mul (quarkLineMat t L η hL)
+      (isLinV_smul_γ (Chain.sideConj (Γ.side (Γ.g.vtx hL)) (Complex.I * 1 * (t.kin.charge fL : ℂ))))
+      using 1
+    funext u
+    rw [fval0_vertexLineD_current _ t .metric ch hLc]
+    simp only [hLs, ↓reduceIte]
+
+/-- **[R.15c.1.h177] Linearity in the right photon vector.** -/
+theorem chainMat4_isLinV_right (t : Term Γ) (L : FullLoop Γ) (η : ℝ)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (h0 : Fin Γ.g.nH) (rest : List (Fin Γ.g.nH))
+    (hok : ∀ ho ∈ rest, VtxOK t ch (Γ.g.vtx ho)) (hnd : rest.Nodup) {hR : Fin Γ.g.nH}
+    (hRm : hR ∈ rest) (hRs : Γ.side (Γ.g.vtx hR) = false) {fR : Fin nf}
+    (hRc : Γ.g.kind (Γ.g.vtx hR) = .current fR)
+    (huR : ∀ ho ∈ rest, ho ≠ hR → (∃ f, Γ.g.kind (Γ.g.vtx ho) = .current f) →
+      Γ.side (Γ.g.vtx ho) = true) (uL : Fin 4 → ℂ) :
+    IsLinV fun uR => chainMat4 t L η ch h0 rest uL uR := by
+  unfold chainMat4
+  refine isLinV_mul_const _ (isLinV_prod rest.reverse (fun ho u => quarkLineMat t L η ho *
+    fval0 (fun _ => if Γ.side (Γ.g.vtx ho) then uL else u) (vertexLineD t .metric ch (Γ.g.vtx ho)))
+    (List.mem_reverse.2 hRm) (List.nodup_reverse.2 hnd) ?_ ?_)
+  · intro ho hho hne u v
+    have hm := List.mem_reverse.1 hho
+    by_cases hc : ∃ f, Γ.g.kind (Γ.g.vtx ho) = .current f
+    · simp only [huR ho hm hne hc, ↓reduceIte]
+    · simp only [not_exists] at hc
+      rw [fval0_vertexLineD_qqg_indep t ch (hok ho hm) hc _
+        (fun _ => if Γ.side (Γ.g.vtx ho) then uL else v)]
+  · convert isLinV_const_mul (quarkLineMat t L η hR)
+      (isLinV_smul_γ (Chain.sideConj (Γ.side (Γ.g.vtx hR)) (Complex.I * 1 * (t.kin.charge fR : ℂ))))
+      using 1
+    funext u
+    rw [fval0_vertexLineD_current _ t .metric ch hRc]
+    simp only [hRs, Bool.false_eq_true, ↓reduceIte]
+
+/-- **[R.15c.1.h177] Bilinearity:** from the two linearities, the chain matrix at `(u, v)` is
+`Σ_{ρL ρR} u_{ρL} v_{ρR}` times its value at the basis vectors. -/
+theorem chainMat4_bilin (t : Term Γ) (L : FullLoop Γ) (η : ℝ)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (h0 : Fin Γ.g.nH) (rest : List (Fin Γ.g.nH))
+    (hlinL : ∀ uR, IsLinV fun uL => chainMat4 t L η ch h0 rest uL uR)
+    (hlinR : ∀ uL, IsLinV fun uR => chainMat4 t L η ch h0 rest uL uR) (u v : Fin 4 → ℂ) :
+    chainMat4 t L η ch h0 rest u v = ∑ ρL : Fin 4, ∑ ρR : Fin 4, (u ρL * v ρR) •
+      chainMat4 t L η ch h0 rest (Pi.single ρL 1) (Pi.single ρR 1) := by
+  have h1 := hlinL v u
+  simp only at h1
+  rw [h1]
+  refine Finset.sum_congr rfl fun ρL _ => ?_
+  have h2 := hlinR (Pi.single ρL 1) v
+  simp only at h2
+  rw [h2, Finset.smul_sum]
+  simp only [smul_smul]
+
+open Chain in
+/-- **[R.15c.1.h178] The Dirac identity of [R.15c.1.h143] from the graph-side chain identity**
+(chains without inner gluon lines, vertex shapes [R.15c.1.h174], one photon vertex on each side
+of the cut): if the fibre sum of the Dirac bodies at photon labels `(ρL, ρR)` is the entry of the
+chain matrix [R.15c.1.h174] at the basis vectors (the graph side, spin sums along the chain), and
+the pipeline hypotheses of [R.15c.1.h163] hold in both photon modes (label `nH` in the metric
+mode, none in the momentum mode), then the Dirac sum [R.15c.1.h142] is the entry of
+`−a · M_metric + b · M_momenta`. -/
+theorem diracSum_eq_of_graph (t : Term Γ) (σ : Assign Γ) (L : FullLoop Γ) (η : ℝ)
+    (h0 hk : Fin Γ.g.nH) (rest : List (Fin Γ.g.nH))
+    (hin : innerGluonReps (Γ := Γ) = [])
+    (hok : ∀ ho ∈ rest,
+      VtxOK t ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))) (Γ.g.vtx ho))
+    (hnd : rest.Nodup) {hL hR : Fin Γ.g.nH} (hLm : hL ∈ rest) (hRm : hR ∈ rest)
+    (hLs : Γ.side (Γ.g.vtx hL) = true) (hRs : Γ.side (Γ.g.vtx hR) = false) {fL fR : Fin nf}
+    (hLc : Γ.g.kind (Γ.g.vtx hL) = .current fL) (hRc : Γ.g.kind (Γ.g.vtx hR) = .current fR)
+    (hcur : ∀ ho ∈ rest, (∃ f, Γ.g.kind (Γ.g.vtx ho) = .current f) → ho = hL ∨ ho = hR)
+    {wM₀ wM₁ wP₀ wP₁ : List (FTerm (Fin 4 → ℂ))}
+    (hpM : uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 4
+      (chainLineD t ⟨0, L, 0, true⟩ η .metric (h0 :: rest)
+        ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ)))) = some (wM₀, wM₁))
+    (hpP : uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 4
+      (chainLineD t ⟨0, L, 0, true⟩ η .momenta (h0 :: rest)
+        ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ)))) = some (wP₀, wP₁))
+    (hcM : ∀ s ∈ chainLineD t ⟨0, L, 0, true⟩ η .metric (h0 :: rest)
+        ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))),
+      ltCount s.2 = 0 → ∀ k, labelCount k s.2 = if k ∈ [Γ.g.nH] then 2 else 0)
+    (hlenM : ∀ s ∈ chainLineD t ⟨0, L, 0, true⟩ η .metric (h0 :: rest)
+        ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))),
+      ltCount s.2 = 0 → [Γ.g.nH].length ≤ s.2.length)
+    (hcP : ∀ s ∈ chainLineD t ⟨0, L, 0, true⟩ η .momenta (h0 :: rest)
+        ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))),
+      ltCount s.2 = 0 → ∀ k, labelCount k s.2 = if k ∈ ([] : List ℕ) then 2 else 0)
+    (hGraph : ∀ ρL ρR : Fin 4,
+      ∑ σ' ∈ univ.filter (fun σ' : Assign Γ => tgtProj σ' = σ), diracBody t σ' L η ρL ρR =
+        chainMat4 t L η ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))) h0 rest
+          (Pi.single ρL 1) (Pi.single ρR 1) (spinOf σ (Γ.g.pair hk)) (spinOf σ h0)) :
+    diracSum t σ L η =
+      ((-(photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) •
+          chainMatTD t ⟨0, L, 0, true⟩ η 4 .metric (h0 :: rest) (spinOf σ) +
+        (photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 •
+          chainMatTD t ⟨0, L, 0, true⟩ η 4 .momenta (h0 :: rest) (spinOf σ))
+        (spinOf σ (Γ.g.pair hk)) (spinOf σ h0) := by
+  have hM := chainMatTD_four_tree t L η .metric h0 rest (spinOf σ) hin hpM [Γ.g.nH] (fun _ => 0)
+    (List.nodup_singleton _) hcM hlenM
+  have hP := chainMatTD_four_tree t L η .momenta h0 rest (spinOf σ) hin hpP [] (fun _ => 0)
+    List.nodup_nil hcP (fun _ _ _ => Nat.zero_le _)
+  simp only [chainProd_fval0_eq_chainMat4 t L η _ _ h0 rest hok, photonVec, semF,
+    Function.update_self] at hM hP
+  rw [hM, hP]
+  have hbil := chainMat4_bilin t L η ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))) h0
+    rest
+    (chainMat4_isLinV_left t L η _ h0 rest hok hnd hLm hLs hLc fun ho hm hne hc => by
+      rcases hcur ho hm hc with h | h
+      · exact absurd h hne
+      · rw [h, hRs])
+    (chainMat4_isLinV_right t L η _ h0 rest hok hnd hRm hRs hRc fun ho hm hne hc => by
+      rcases hcur ho hm hc with h | h
+      · rw [h, hLs]
+      · exact absurd h hne)
+  rw [hbil (cvec t.kin.T.P) (cvec t.kin.T.P)]
+  unfold diracSum
+  simp only [hGraph]
+  have hw := sum_photonWeight_mul 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i (fun ρL ρR =>
+    chainMat4 t L η ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))) h0 rest
+      (Pi.single ρL 1) (Pi.single ρR 1) (spinOf σ (Γ.g.pair hk)) (spinOf σ h0))
+  rw [hw]
+  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul, neg_mul,
+    mul_neg, Finset.sum_neg_distrib, Finset.mul_sum]
 
 end GE
 
