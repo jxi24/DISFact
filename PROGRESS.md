@@ -162,6 +162,27 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h33 | `DISFact.CtGraphs.flatMatD_momenta_ctR_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h34 | `DISFact.CtGraphs.chainMatTD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the right `ctQuark` handbag |
 | R.15a.3.p2j.h35 | `DISFact.CtGraphs.chainMatTD_ctQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | The fixed-`η` chain identity, right side |
+| R.15a.3.p2j.h105 | `DISFact.CtGraphs.lfDom` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | def | def | Dominating function |
+| R.15a.3.p2j.h106 | `DISFact.CtGraphs.integrable_lfDom` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h107 | `DISFact.CtGraphs.continuousAt_amp_of_holder` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Continuity of the target amplitude from [H3] `holder` |
+| R.15a.3.p2j.h108 | `DISFact.CtGraphs.one_add_le_of_decay` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Lower bound of the decay variable |
+| R.15a.3.p2j.h109 | `DISFact.CtGraphs.norm_cvec_le` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h110 | `DISFact.CtGraphs.ctCurrentVal` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | def | def | The `ctCurrent` handbag integrand |
+| R.15a.3.p2j.h111 | `DISFact.CtGraphs.exists_handbagMat_entry` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h112 | `DISFact.CtGraphs.handbag_ks_apply` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h113 | `DISFact.CtGraphs.interiorConserving_handbag` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Interior handbag configurations |
+| R.15a.3.p2j.h114 | `DISFact.CtGraphs.exists_handbagAmp_bound` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | [H3] decay at a handbag configuration |
+| R.15a.3.p2j.h115 | `DISFact.CtGraphs.legMom_comps` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h116 | `DISFact.CtGraphs.dot_legMom` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h117 | `DISFact.CtGraphs.volume_plus_eq` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h118 | `DISFact.CtGraphs.continuousAt_cvec_onShell` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h119 | `DISFact.CtGraphs.integrable_ctCurrentVal` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Integrability of the `ctCurrent` handbag integrand |
+| R.15a.3.p2j.h120 | `DISFact.CtGraphs.lcNeg_lcNeg_eq` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h121 | `DISFact.CtGraphs.integrable_comp_affine_loop` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Integrability under an affine change of variables |
+| R.15a.3.p2j.h122 | `DISFact.CtGraphs.integrable_termEvalDAt_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Integrability of the left `ctCurrent` value |
+| R.15a.3.p2j.h123 | `DISFact.CtGraphs.integrable_termEvalDAt_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Integrability of the right `ctCurrent` value |
+| R.15a.3.p2j.h124 | `DISFact.CtGraphs.disKin_q_plus_neg` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2j.h125 | `DISFact.CtGraphs.integrable_ctCurrent_dis` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | The integrability input of [R.15a.3.p2j.h104] |
 | R.15a.3.p2j.h36 | `DISFact.CtGraphs.handbagAmp` | `DISFact/Assembly/PartnerIdentityLift.lean` | def | def | Target amplitude of a handbag |
 | R.15a.3.p2j.h38 | `DISFact.CtGraphs.colAt` | `DISFact/Assembly/PartnerIdentityLift.lean` | def | def | Fundamental colour label |
 | R.15a.3.p2j.h39 | `DISFact.CtGraphs.colorFactorD_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved |  |
