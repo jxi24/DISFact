@@ -53,6 +53,7 @@ import DISFact.Graphs.LowOrderBubble
 import DISFact.Graphs.LowOrderBubbleColor
 import DISFact.Graphs.LowOrderUV
 import DISFact.Graphs.GraphValues
+import DISFact.Graphs.FlatMatPoly
 import DISFact.Graphs.GraphExprExamples
 import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.WilsonLine
@@ -60,6 +61,7 @@ import DISFact.Graphs.FermionChain
 import DISFact.Graphs.CDR
 import DISFact.Graphs.OfMatrix
 import DISFact.Graphs.Uncross
+import DISFact.Graphs.ElimPoly
 import DISFact.Graphs.CDREps
 import DISFact.Graphs.CDREpsMoments
 import DISFact.Graphs.Model.SM
@@ -107,6 +109,7 @@ import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.DimRegOneGraph
 import DISFact.Assembly.DimRegTermLimit
+import DISFact.Assembly.DimRegTreeLimit
 import DISFact.Assembly.BubblePairs
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Assembly.OneLoopCoeff

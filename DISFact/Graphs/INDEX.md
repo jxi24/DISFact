@@ -222,6 +222,18 @@ G.23 | DISFact.finite_disGraphs | CutGraph.lean:233 | Finitely many DIS cut grap
 G.24 | DISFact.finite_pdfGraphs | CutGraph.lean:258 | Finitely many PDF cut graphs at each power of `g_s`
 G.25 | DISFact.disGraphs | CutGraph.lean:281 | The finite set of DIS cut graphs with total `g_s` power `k` (decision Q-D6, 2...
 G.26 | DISFact.pdfGraphs | CutGraph.lean:285 | The finite set of PDF cut graphs for parton `a` with total `g_s` power `k` (d...
+R.15c.1.h89 | DISFact.Chain.PTerm | ElimPoly.lean:24 | A flat term with a polynomial coefficient in `d`
+R.15c.1.h89 | DISFact.Chain.PTerm.eval | ElimPoly.lean:27 | Evaluation of a polynomial term at `d`
+R.15c.1.h90 | DISFact.Chain.cpairRevP | ElimPoly.lean:30 | [N.U3] with polynomial coefficients
+R.15c.1.h90 | DISFact.Chain.cpairRev_eq_map | ElimPoly.lean:35 | `cpairRev d` is `cpairRevP` evaluated at `d`
+R.15c.1.h90 | DISFact.Chain.natDegree_cpairRevP_le | ElimPoly.lean:43 | The coefficients of `cpairRevP` have degree at most `1`
+R.15c.1.h91 | DISFact.Chain.elimTermP | ElimPoly.lean:56 | [N.U8] `elimTerm` with polynomial coefficients
+R.15c.1.h91 | DISFact.Chain.elimTerm_eval | ElimPoly.lean:62 | `elimTerm d` of an evaluated term is `elimTermP` evaluated at `d`
+R.15c.1.h91 | DISFact.Chain.natDegree_elimTermP_le | ElimPoly.lean:72 | One elimination raises the degree of the coefficient by at most `1`
+R.15c.1.h92 | DISFact.Chain.elimNP | ElimPoly.lean:86 | [N.U8] `elimN` with polynomial coefficients
+R.15c.1.h92 | DISFact.Chain.elimN_eval | ElimPoly.lean:95 | The elimination is polynomial in `d`
+R.15c.1.h92 | DISFact.Chain.natDegree_elimNP_le | ElimPoly.lean:108 | After `n` steps the coefficients have degree at most `n` more than the input's
+R.15c.1.h93 | DISFact.Chain.elimN_const | ElimPoly.lean:127 | A constant term
 N.C1 | DISFact.Chain.DiracWord | FermionChain.lean:42 | Dirac word
 N.C1 | DISFact.Chain.DiracWord.prod | FermionChain.lean:61 | The product of a list of words along the fermion flow (first element leftmost)
 N.C2 | DISFact.Chain.DiracWord.eval | FermionChain.lean:70 | Evaluation of a Dirac word in the Clifford algebra of `D`; `sandwich` is the...
@@ -289,6 +301,16 @@ G.34a.d1 | DISFact.seIntegrand | FeynmanRules.lean:311 | Light-front integrand o
 G.34a | DISFact.quarkSelfEnergy | FeynmanRules.lean:351 | One-loop renormalized off-shell quark self-energy of flavor `f` (decision of...
 G.37/G.38 | DISFact.partonicTreeLegs | FeynmanRules.lean:360 | External pair of a partonic tree
 G.37/G.38 | DISFact.partonicTreeDelta | FeynmanRules.lean:366 | Endpoint term of one labelled graph (Q-D2)
+R.15c.1.h94 | DISFact.Chain.elimNP_shape | FlatMatPoly.lean:23 | The atoms of `elimNP` do not depend on the coefficient
+R.15c.1.h95 | DISFact.Chain.elimN_shape | FlatMatPoly.lean:40 | The atoms of `elimN d n t` depend only on the atoms of `t` , not on `d` or on...
+R.15c.1.h96 | DISFact.Chain.flatMap_elimN_shape | FlatMatPoly.lean:53 | Shape of a list after elimination
+R.15c.1.h96 | DISFact.Chain.cdrTermEps_shape | FlatMatPoly.lean:72 | CDR over the extra dimensions [N.E1] changes only coefficients with `d`
+R.15c.1.h96 | DISFact.Chain.mapM_cdrTermEps_shape | FlatMatPoly.lean:83 | The same for a list of terms (`List.mapM`)
+R.15c.1.h97 | DISFact.Chain.cdrTermEps_fst | FlatMatPoly.lean:107 | The degree-`0` part of [N.E1] is `[t]` without `l̸_ε`, else `[]`
+R.15c.1.h97 | DISFact.Chain.mapM_cdrTermEps_fst | FlatMatPoly.lean:119 | The degree-`0` parts of a list
+R.15c.1.h97 | DISFact.Chain.uncrossSplitEps_isSome | FlatMatPoly.lean:141 | Success of the pipeline [N.E2] does not depend on `d`
+R.15c.1.h97 | DISFact.Chain.uncrossSplitEps_fst | FlatMatPoly.lean:168 | Output of the pipeline [N.E2]
+R.15c.1.h98 | DISFact.GE.flatMatD_eq_poly | FlatMatPoly.lean:186 | The flat-line reduction is polynomial in `d` at `l_reg² = 0`
 G.1 | DISFact.QCDTheory | Graph.lean:20 | QCD with photon couplings
 G.2 | DISFact.Parton | Graph.lean:29 | Parton species `a`
 G.3 | DISFact.StructFn | Graph.lean:36 | Structure-function label `i ∈ {1, 2}`
