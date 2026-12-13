@@ -412,6 +412,46 @@ theorem partner_sum_right_of_integrable {th : QCDTheory} (D : DimReg) (ct : Coun
   rw [pinMeasure_of_none _ (pinPlus_dis _ rfl)]
   exact ae_legMom_sq_ne_zero R' _ rfl hm 2 j0 (hj · j0) (hc R')
 
+/-- **[R.15a.3.p2j.h103]** In the DIS frame [GE.3a], `q⁻ = Q²/(2x_N P⁺) ≠ 0` for `x > 0`,
+`Q ≠ 0`. -/
+theorem disKin_q_minus_ne_zero {th : QCDTheory} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (i : StructFn) {x Q : ℝ} (μ : ℝ) (hx : 0 < x) (hQ : Q ≠ 0) :
+    (disKin th ct T i x Q μ).q.minus ≠ 0 := by
+  have hxN : 0 < xNachtmann T.m x Q := by
+    unfold xNachtmann
+    positivity
+  change Q ^ 2 / (2 * xNachtmann T.m x Q * T.Pplus) ≠ 0
+  exact div_ne_zero (pow_ne_zero 2 hQ) (by have := T.Pplus_pos; positivity)
+
+/-- **[R.15a.3.p2j.h104] The first two conjuncts of [R.15a.3.p2j] from the integrability of the
+`ctCurrent` values** ([R.15a.3.p2j.h101], [R.15a.3.p2j.h102], [R.15a.3.p2j.h103]): given the
+Ward identity near `ε = 0` ([H2.w]) and, for all large `Q` and `ε` near `0`, the integrability of
+the `ctCurrent` values [GE.E29] at `η = 0` on both sides, the partners cancel on both sides. -/
+theorem partner_sum_eventually_of_integrable {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn)
+    {x : ℝ} (μ : ℝ) (hx : 0 < x)
+    (hw : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ct (.ctCurrent f 1) ε = ct (.ctQuark f 1) ε)
+    (hI : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      (∀ R' : MomentumRouting (ctCurrentLeft f), Integrable
+          (fun ℓ' => termEvalDAt (Term.base (disKin th ct T i x Q μ) R') false 0 0 ℓ' 0 ε)
+          (pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R')))) ∧
+      (∀ R' : MomentumRouting (ctCurrentRight f), Integrable
+          (fun ℓ' => termEvalDAt (Term.base (disKin th ct T i x Q μ) R') false 0 0 ℓ' 0 ε)
+          (pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R'))))) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ((labellings (ctCurrentLeft f)).card * evalD D (disExpr th ct T (ctCurrentLeft f) i x Q μ) ε +
+        (labellings (ctQuarkLeft f)).card * evalD D (disExpr th ct T (ctQuarkLeft f) i x Q μ) ε
+          = 0) ∧
+      ((labellings (ctCurrentRight f)).card *
+          evalD D (disExpr th ct T (ctCurrentRight f) i x Q μ) ε +
+        (labellings (ctQuarkRight f)).card * evalD D (disExpr th ct T (ctQuarkRight f) i x Q μ) ε
+          = 0) := by
+  filter_upwards [hI, eventually_gt_atTop 0] with Q hQ hQ0
+  filter_upwards [hQ, hw] with ε hε hwε
+  have hm := disKin_q_minus_ne_zero ct T i μ hx hQ0.ne'
+  exact ⟨partner_sum_left_of_integrable D ct T f i x Q μ ε hwε hm hε.1,
+    partner_sum_right_of_integrable D ct T f i x Q μ ε hwε hm hε.2⟩
+
 end CtGraphs
 
 end DISFact
