@@ -246,6 +246,19 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h83 | `DISFact.CtGraphs.ctCoeff_ctQuark_eq_ctCurrent` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
 | R.15a.3.p2j.h84 | `DISFact.CtGraphs.termEvalDAt_eta_indep` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
 | R.15a.3.p2j.h85 | `DISFact.CtGraphs.tendsto_integral_mul_div_add_sI` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | The `±iη` factor drops out under the integral |
+| R.15a.3.p2j.h165 | `DISFact.CtGraphs.pairHardMatD_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved | Hard matrix of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h166 | `DISFact.CtGraphs.flatMatD_vec3_lT` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
+| R.15a.3.p2j.h167 | `DISFact.CtGraphs.gPlus_mul_slash_self` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
+| R.15a.3.p2j.h168 | `DISFact.CtGraphs.pairNestAmpD_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved | Pieces of `T_{03}Γ` of the left `ctQuark` handbag |
+| R.15a.3.p2j.h169 | `DISFact.CtGraphs.flatMatD_vec3_lT'` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
+| R.15a.3.p2j.h170 | `DISFact.CtGraphs.pairNestAmpD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved | Pieces of `T_{03}Γ` of the right `ctQuark` handbag |
+| R.15a.3.p2j.h171 | `DISFact.CtGraphs.projTr` | `DISFact/Assembly/PartnerIdentityProjected.lean` | def | def |  |
+| R.15a.3.p2j.h172 | `DISFact.CtGraphs.targetFactor_congr` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
+| R.15a.3.p2j.h173 | `DISFact.CtGraphs.colorFactorD_congr` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
+| R.15a.3.p2j.h174 | `DISFact.CtGraphs.colorFactorD_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
+| R.15a.3.p2j.h175 | `DISFact.CtGraphs.targetFactor_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
+| R.15a.3.p2j.h176 | `DISFact.CtGraphs.pairSpin_sum_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
+| R.15a.3.p2j.h177 | `DISFact.CtGraphs.preIntegrandD_ctCurrentLeft_target` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved | Pre-integrand of `T_{0}Γ` of the left `ctCurrent` handbag |
 | R.15a.3.p2j.h126 | `DISFact.CtGraphs.isRegion_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h127 | `DISFact.CtGraphs.isRegion_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h128 | `DISFact.CtGraphs.isRegion_ctQuarkLeft_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
