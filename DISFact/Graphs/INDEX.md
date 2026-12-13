@@ -159,7 +159,7 @@ R.15c.1.h136 | DISFact.GE.targetFactor_tgtProj | BridgeColor.lean:83 | The targe
 R.15c.1.h137 | DISFact.GE.vertexDirac | BridgeColor.lean:100 | Dirac/Lorentz part of a vertex factor [GE.E9]
 R.15c.1.h137 | DISFact.GE.vertexColor | BridgeColor.lean:133 | Colour part of a vertex factor
 R.15c.1.h138 | DISFact.GE.lineColor | BridgeColor.lean:167 | Colour part of a line factor
-R.15c.1.h138 | DISFact.GE.colorFactorD_eq_prod | BridgeColor.lean:180 | [GE.E25] is the product of the vertex and line colour parts
+R.15c.1.h138 | DISFact.GE.colorFactorD_eq_vertexLine | BridgeColor.lean:180 | [GE.E25] is the product of the vertex and line colour parts
 R.15c.1.h139 | DISFact.GE.lineFactor_mul_lineColor | BridgeColor.lean:188 | The line colour `δ` is already in the line factor
 R.15c.1.h140 | DISFact.GE.lineRule_eq_some_of | BridgeColor.lean:212 | The colour matrix of a fermion-line rule does not depend on the slots
 R.15c.1.h140 | DISFact.GE.lineRule_ne_none | BridgeColor.lean:222 | A vertex kind with slots and no bosonic rule has a fermion-line rule

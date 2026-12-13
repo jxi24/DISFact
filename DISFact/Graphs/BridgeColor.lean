@@ -177,7 +177,7 @@ def lineColor (σ : Assign Γ) (h : Fin Γ.g.nH) : ℂ :=
     else 0
 
 /-- **[R.15c.1.h138]** [GE.E25] is the product of the vertex and line colour parts. -/
-theorem colorFactorD_eq_prod (t : Term Γ) (σ : Assign Γ) :
+theorem colorFactorD_eq_vertexLine (t : Term Γ) (σ : Assign Γ) :
     colorFactorD t σ = (∏ v, vertexColor t σ v) *
       ∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), lineColor σ h :=
   rfl
@@ -290,7 +290,7 @@ theorem preIntegrand_eq_colorSplit (t : Term Γ) (hpdf : t.kin.pdf = none)
       targetFactor t σ ℓ vT =
       colorFactorD t (tgtProj σ) * targetFactor t (tgtProj σ) ℓ vT * diracBody t σ ℓ η ρL ρR := by
     intro ρL ρR σ
-    rw [colorFactorD_tgtProj, targetFactor_tgtProj t σ ℓ hT, colorFactorD_eq_prod, diracBody,
+    rw [colorFactorD_tgtProj, targetFactor_tgtProj t σ ℓ hT, colorFactorD_eq_vertexLine, diracBody,
       Finset.prod_congr rfl (fun v _ => vertexFactor_eq_mul t σ ℓ ρL ρR v (hk v)),
       Finset.prod_mul_distrib]
     conv_lhs => rw [← Finset.prod_congr rfl (fun h _ => lineFactor_mul_lineColor t σ ℓ η h),
