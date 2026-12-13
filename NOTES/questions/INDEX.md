@@ -64,3 +64,5 @@ Q-H2d5 | decided | convention for H2.d5 couplingPow: keep ρ^{−2ε}, S_ε as Q
 Q-B60-4q | decided-work-open | d-dim photon contraction across two open quark chains: (b) 4-d photon index across chains (lead 2026-12-09) | NOTES/questions/Q-B60-4q.md
 Q-B61-ends | decided-work-open | pair projection names the A ends: approxTerm [RG.11.d8] passes A ends (lead 2026-12-09) | NOTES/questions/Q-B61-ends.md
 Q-B61-antiq | decided | antiquark-target pair projection: [GE.E10c] uses the fermion-flow orientation (lead 2026-12-11; implemented agent-antiq-flow, PR pending) | NOTES/questions/Q-B61-antiq.md
+Q-A1 | open | A.1 coeff: meaning of ε → 0 for CoeffFn (distributional by choice vs componentwise + CoeffFn.mconv), partonic sums n ≥ 2, scales | NOTES/questions/Q-A1.md
+Q-H2d5-off | open | H2.d5 couplingPow off-diagonal m > j ≥ 1: Z_g from ct (vertex/flavor/sign) vs new za field vs keep TODO (not needed at k ≤ 2) | NOTES/questions/Q-H2d5-off.md
