@@ -250,6 +250,33 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h83 | `DISFact.CtGraphs.ctCoeff_ctQuark_eq_ctCurrent` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
 | R.15a.3.p2j.h84 | `DISFact.CtGraphs.termEvalDAt_eta_indep` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
 | R.15a.3.p2j.h85 | `DISFact.CtGraphs.tendsto_integral_mul_div_add_sI` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | The `±iη` factor drops out under the integral |
+| R.15a.3.p2j.h126 | `DISFact.CtGraphs.isRegion_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h127 | `DISFact.CtGraphs.isRegion_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h128 | `DISFact.CtGraphs.isRegion_ctQuarkLeft_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h129 | `DISFact.CtGraphs.isRegion_ctQuarkLeft_pair` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h130 | `DISFact.CtGraphs.isRegion_ctQuarkRight_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h131 | `DISFact.CtGraphs.isRegion_ctQuarkRight_pair` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h132 | `DISFact.CtGraphs.region_A_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h133 | `DISFact.CtGraphs.region_A_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h134 | `DISFact.CtGraphs.region_A_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h135 | `DISFact.CtGraphs.region_A_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h136 | `DISFact.CtGraphs.sum_subtractionTerm_one` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h137 | `DISFact.CtGraphs.sum_subtractionTerm_two` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h142 | `DISFact.CtGraphs.sum_evalD_regionTermExpr` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h138 | `DISFact.CtGraphs.sum_regionTerm_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h139 | `DISFact.CtGraphs.sum_regionTerm_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h140 | `DISFact.CtGraphs.sum_regionTerm_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the left `ctQuark` handbag |
+| R.15a.3.p2j.h141 | `DISFact.CtGraphs.sum_regionTerm_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the right `ctQuark` handbag |
+| R.15a.3.p2j.h143 | `DISFact.CtGraphs.ctCurrentLeft_approxTerm_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h144 | `DISFact.CtGraphs.ctCurrentRight_approxTerm_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h145 | `DISFact.CtGraphs.ctQuarkLeft_approxTerm_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h146 | `DISFact.CtGraphs.ctQuarkRight_approxTerm_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h147 | `DISFact.CtGraphs.pairCuts_pair_eq_none` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h148 | `DISFact.CtGraphs.pairChain_eq_none_of` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h149 | `DISFact.CtGraphs.preIntegrandD_eq_zero_of_pairChain` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h150 | `DISFact.CtGraphs.termEvalD_eq_zero_of_preIntegrandD` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h151 | `DISFact.CtGraphs.evalD_nested_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | The nested term of the left `ctQuark` handbag vanishes |
+| R.15a.3.p2j.h152 | `DISFact.CtGraphs.evalD_nested_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | The nested term of the right `ctQuark` handbag vanishes |
 | R.15a.3.p2f.h1 | `DISFact.CutGraph.wellFormed_relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h2 | `DISFact.CutGraph.IsDIS.relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h3 | `DISFact.CtGraphs.rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |

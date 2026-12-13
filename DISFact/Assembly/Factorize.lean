@@ -3,6 +3,7 @@ import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLimit
+import DISFact.Assembly.PartnerIdentityRegions
 import DISFact.Assembly.UVCancel
 import DISFact.Subtraction.Remainder
 import DISFact.Regions.TargetTop
@@ -642,7 +643,34 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
     filter_upwards [h34] with Q hQ
     filter_upwards [hQ] with ε hε
     exact ⟨CtGraphs.integrable_ctCurrent_dis ren.ct T hT f i x.2.1 Q μr ε, hε⟩
-  -- Remaining (B61 step 4): the region terms.
+  -- (ii) the regions [R.15a.3.p2j.h138]–[h141] (`ctCurrent`: `T_{0}Γ`; `ctQuark`:
+  -- `T_{03}Γ + T_{0}Γ − T_{0}T_{03}Γ`) and the vanishing nested terms [h151], [h152].
+  suffices hR : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
+            (GE.disExpr th ren.ct T (CtGraphs.ctCurrentLeft f) i x Q μr)) ε +
+        (CtGraphs.labellings (CtGraphs.ctQuarkLeft f)).card *
+          (GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr)) ε +
+            GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
+              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkLeft f) i x Q μr)) ε) = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.ctCurrentRight f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
+            (GE.disExpr th ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr)) ε +
+        (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
+          (GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr)) ε +
+            GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
+              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr)) ε) = 0) by
+    filter_upwards [hR] with Q hQ
+    filter_upwards [hQ] with ε hε
+    unfold regionValueD
+    rw [CtGraphs.sum_regionTerm_ctCurrentLeft, CtGraphs.sum_regionTerm_ctCurrentRight,
+      CtGraphs.sum_regionTerm_ctQuarkLeft, CtGraphs.sum_regionTerm_ctQuarkRight,
+      CtGraphs.evalD_nested_ctQuarkLeft, CtGraphs.evalD_nested_ctQuarkRight, sub_zero, sub_zero]
+    exact hε
+  -- Remaining (B61 step 4): the values of `T_{0}Γ` (`δ₁ ×` projected Born for `ctCurrent`, `0`
+  -- for `ctQuark`) and of `T_{03}Γ` (`−δ₂ ×` projected Born after `η → 0`).
   sorry
 
 /-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel** (B53 route
