@@ -1484,7 +1484,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h137 | `DISFact.GE.vertexDirac` | `DISFact/Graphs/BridgeColor.lean` | def | def | Dirac/Lorentz part of a vertex factor |
 | R.15c.1.h137 | `DISFact.GE.vertexColor` | `DISFact/Graphs/BridgeColor.lean` | def | def | Colour part of a vertex factor |
 | R.15c.1.h138 | `DISFact.GE.lineColor` | `DISFact/Graphs/BridgeColor.lean` | def | def | Colour part of a line factor |
-| R.15c.1.h138 | `DISFact.GE.colorFactorD_eq_prod` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h138 | `DISFact.GE.colorFactorD_eq_vertexLine` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
 | R.15c.1.h139 | `DISFact.GE.lineFactor_mul_lineColor` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved | The line colour `δ` is already in the line factor |
 | R.15c.1.h140 | `DISFact.GE.lineRule_eq_some_of` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
 | R.15c.1.h140 | `DISFact.GE.lineRule_ne_none` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
