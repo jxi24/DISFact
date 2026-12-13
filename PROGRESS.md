@@ -75,6 +75,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h86 | `DISFact.dominated_hyps_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Hypotheses of [R.15c.1.h14] from a finite `ε`-decomposition |
 | R.15c.1.h87 | `DISFact.tendsto_term_of_remainder_tree_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Remainder terms of a tree graph from a decomposition |
 | R.15c.1.h88 | `DISFact.termEvalDAt_eq_sum_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | The decomposition of [GE.E29] from the pre-integrand |
+| R.15c.1.h114 | `DISFact.GE.splitTerm` | `DISFact/Assembly/DimRegTreeSplit.lean` | def | def | Integrated piece of the `ε`-split |
+| R.15c.1.h115 | `DISFact.termEvalDAt_eq_split` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | [GE.E29] of a single-chain term is a finite `ε`-split |
+| R.15c.1.h116 | `DISFact.tendsto_term_of_remainder_tree_chain` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | Single-chain remainder terms of a tree graph |
 | P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/Factorize.lean` | def | def | Parton of a field label |
 | P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
 | P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |
@@ -1495,6 +1498,28 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | N.E5a | `DISFact.Chain.same_scheme_of_moments` | `DISFact/Graphs/CDREpsMoments.lean` | theorem | proved |  |
 | N.E5b | `DISFact.Chain.hardMoments` | `DISFact/Graphs/CDREpsMoments.lean` | def | def |  |
 | N.E5c | `DISFact.Chain.same_scheme_radialDimReg` | `DISFact/Graphs/CDREpsMoments.lean` | theorem | proved | Same scheme, with the moments computed by `radialDimReg` |
+| R.15c.1.h99 | `DISFact.GE.len_fmul` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved | Word lengths under [GE.E20] |
+| R.15c.1.h99 | `DISFact.GE.len_fsmul` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h99 | `DISFact.GE.len_foldr_fmul` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h100 | `DISFact.GE.len_matLine` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h100 | `DISFact.GE.len_momLine` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h101 | `DISFact.GE.len_quarkLineD` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h102 | `DISFact.GE.GEnd.short` | `DISFact/Graphs/ChainMatPoly.lean` | def | def | Gluon ends with short lines |
+| R.15c.1.h102 | `DISFact.GE.gluonTermsD_short` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h103 | `DISFact.GE.len_vertexLineD` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h103 | `DISFact.GE.len_ctVertexLineD` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h104 | `DISFact.GE.chainElemsD_bound` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h105 | `DISFact.GE.len_chainLineD` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h106 | `DISFact.GE.len_chainMatTD_line` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h107 | `DISFact.GE.list_sum_eval_smul` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h108 | `DISFact.GE.chainMatTD_eq_flat` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h108 | `DISFact.GE.chainMatTD_eq_sum_pow` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved | The chain matrix [GE.E24l] is a polynomial in `d` |
+| R.15c.1.h109 | `DISFact.GE.splitCoeff` | `DISFact/Graphs/ChainMatPoly.lean` | def | def | Coefficients of the `ε`-split |
+| R.15c.1.h110 | `DISFact.GE.continuousAt_splitCoeff` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved | The coefficients [R.15c.1.h109] are continuous at `ε = 0` |
+| R.15c.1.h111 | `DISFact.GE.chainCoeff` | `DISFact/Graphs/ChainMatPoly.lean` | def | def | Coefficient matrices of the chain matrix |
+| R.15c.1.h111 | `DISFact.GE.chainMatTD_eq_sum_chainCoeff` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h112 | `DISFact.GE.splitPiece` | `DISFact/Graphs/ChainMatPoly.lean` | def | def | Pieces of the `ε`-split |
+| R.15c.1.h113 | `DISFact.GE.preIntegrandD_eq_split` | `DISFact/Graphs/ChainMatPoly.lean` | theorem | proved | The pre-integrand of a single-chain term is a finite `ε`-split |
 | GE.15j | `DISFact.GE.ctOrder_eq_none_of_hasCt` | `DISFact/Graphs/CounterTermValues.lean` | theorem | proved |  |
 | GE.15k | `DISFact.GE.ctCoeff_mul_couplingFactor_of_hasCt` | `DISFact/Graphs/CounterTermValues.lean` | theorem | proved |  |
 | GE.15l | `DISFact.GE.ctCoeff_single` | `DISFact/Graphs/CounterTermValues.lean` | theorem | proved | A single counterterm vertex |
