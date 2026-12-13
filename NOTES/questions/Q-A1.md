@@ -47,3 +47,10 @@
 
   Not done (agent a1-coeff stopped here): `coeff` stays `sorry`, and [A.3] and [P5.1.h2] are
   open.
+
+**Decision (project lead, 2026-12-13): option (A), distributional limit by choice.** `coeff` is a
+chosen regular `CoeffFn` whose pairing with every smooth test function is the limit of the subtracted
+ε-pairing (else 0), with a tie-break that prefers the δ-only representative so that [A.2]
+`coeff_zero_gluon` can hold. Partonic sums at order 2n with n ≥ 2: the plain graph sum for now; the
+external-residue convention is left to the higher-order [G.37]/[G.38] work. Scales as the agent
+proposed (Q = 1, μ_r = rr, ρ = rf/rr).

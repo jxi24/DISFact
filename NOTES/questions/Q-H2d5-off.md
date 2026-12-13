@@ -35,3 +35,8 @@
   the higher-order `sorry` branches of [G.37]/[G.38] to its axioms. Then (i), once the lead fixes
   the vertex, flavor and `ct ↔ Z` sign conventions, because it uses only existing data. Not filled
   by agent a1-coeff.
+
+**Decision (project lead, 2026-12-13): option (iii), keep the TODO for now.** The off-diagonal branch
+of `couplingPow` stays `sorry` (not evaluated at k ≤ 2); P5.1 is not `sorry`-free until it is filled.
+Revisit with option (i) (`Z_g = Z_1F/(Z_2 Z_3^{1/2})` from `ct`) once the vertex, flavor and
+`ct ↔ Z` sign conventions are fixed.
