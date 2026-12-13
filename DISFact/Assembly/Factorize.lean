@@ -669,7 +669,7 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
       CtGraphs.sum_regionTerm_ctQuarkLeft, CtGraphs.sum_regionTerm_ctQuarkRight,
       CtGraphs.evalD_nested_ctQuarkLeft, CtGraphs.evalD_nested_ctQuarkRight, sub_zero, sub_zero]
     exact hε
-  -- (iii) `evalD(T_{0}Γ) = 0` for the left `ctQuark` handbag ([R.15a.3.p2j.h158], `k̸̂ k̸̂ = 0`).
+  -- (iii) `evalD(T_{0}Γ) = 0` for both `ctQuark` handbags ([R.15a.3.p2j.h158], [h164], `k̸̂ k̸̂ = 0`).
   suffices hR' : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ((CtGraphs.labellings (CtGraphs.ctCurrentLeft f)).card *
           GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
@@ -681,17 +681,14 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
           GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
             (GE.disExpr th ren.ct T (CtGraphs.ctCurrentRight f) i x Q μr)) ε +
         (CtGraphs.labellings (CtGraphs.ctQuarkRight f)).card *
-          (GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr)) ε +
-            GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
-              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr)) ε) = 0) by
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+              (GE.disExpr th ren.ct T (CtGraphs.ctQuarkRight f) i x Q μr)) ε = 0) by
     filter_upwards [hR'] with Q hQ
     filter_upwards [hQ] with ε hε
-    rw [CtGraphs.evalD_target_ctQuarkLeft, add_zero]
+    rw [CtGraphs.evalD_target_ctQuarkLeft, CtGraphs.evalD_target_ctQuarkRight, add_zero, add_zero]
     exact hε
   -- Remaining (B61 step 4): the values of `T_{0}Γ_cur` (`δ₁ ×` projected Born) and of `T_{03}Γ_q`
-  -- (`−δ₂ ×` projected Born after `η → 0`); right side: `T_{0}Γ_q` is not `0` with the current
-  -- [GE.E23a] vertex momentum (B61, "Progress (agent-p2j-regionvals)").
+  -- (`−δ₂ ×` projected Born after `η → 0`), on both sides.
   sorry
 
 /-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel** (B53 route
