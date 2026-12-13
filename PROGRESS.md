@@ -1544,6 +1544,31 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h149 | `DISFact.Chain.uncrossSplitEps_snd_four` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
 | R.15c.1.h150 | `DISFact.GE.flatMatD_four_extra` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved | [GE.E24g] at `d = 4`, scheme `r = 2` |
 | R.15c.1.h151 | `DISFact.GE.flatMatD_four_extra_semF` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved | [GE.E24g] at `d = 4` is the four-dimensional index sum |
+| R.15c.1.h152 | `DISFact.GE.fval0` | `DISFact/Graphs/BridgeLine.lean` | def | def | Four-dimensional value of a flat line at `l̸_T = 0` |
+| R.15c.1.h152 | `DISFact.GE.wordEnv_zero_of_ltCount` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h153 | `DISFact.GE.fval0_filter` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h154 | `DISFact.GE.fval0_fmul` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h154 | `DISFact.GE.fval0_fone` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h154 | `DISFact.GE.fval0_fsmul` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h155 | `DISFact.GE.fval0_matLine` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h155 | `DISFact.GE.fval0_momLine` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h156 | `DISFact.GE.ltCoeff_dir_zero` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h156 | `DISFact.GE.sqD_dir_zero` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h157 | `DISFact.GE.fval0_quarkLineD` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Goal (b3), line level |
+| R.15c.1.h157 | `DISFact.GE.fval0_quarkLineD_filter` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h158 | `DISFact.GE.fval0_foldr_fmul` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h158 | `DISFact.GE.fval0_append` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h159 | `DISFact.GE.fval0_chainLineD` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h160 | `DISFact.GE.fval0_chainElemsD` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Goal (b3), chain level |
+| R.15c.1.h160 | `DISFact.GE.ctVertexLineD_eq_nil` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h161 | `DISFact.GE.flatMatD_four_semF_fval0` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | [GE.E24g] at `d = 4` as a contraction of the value at `l̸_T = 0` |
+| R.15c.1.h162 | `DISFact.GE.chainMatTD_of_innerGluonReps_nil` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h162 | `DISFact.GE.prod_tgtGluonEntry_coeff` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
+| R.15c.1.h163 | `DISFact.GE.chainMatTD_four_tree` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Flat side of the Dirac identity of [R.15c.1.h143] |
+| R.15c.1.h164 | `DISFact.GE.fval0_vertexLineD_current` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Photon vertex, flat side |
+| R.15c.1.h164 | `DISFact.GE.vertexDirac_current` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Photon vertex, graph side |
+| R.15c.1.h165 | `DISFact.GE.fval0_vertexLineD_qqg` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Quark–gluon vertex, flat side |
+| R.15c.1.h165 | `DISFact.GE.vertexDirac_qqg` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Quark–gluon vertex, graph side |
 | N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
 | N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
 | N.D2 | `DISFact.Chain.Ctx.split` | `DISFact/Graphs/CDR.lean` | def | def |  |
