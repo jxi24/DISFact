@@ -145,6 +145,32 @@ H.B1 | DISFact.BornCheck.flatMatD_born_metric | BornCheck.lean:210 | The [GE.E24
 H.B1 | DISFact.BornCheck.born_metric_eq_pdf_junction | BornCheck.lean:226 | At leading power the projected DIS matrix is the tree operator matrix times t...
 H.B1 | DISFact.BornCheck.born_metric_eq_pdf_after_cut | BornCheck.lean:239 | Multiplication by the leading cut Jacobian gives the same coefficient `x e_f²...
 H.B1 | DISFact.BornCheck.born_check | BornCheck.lean:263 | [TODO-def] Born normalization check (Q-G5, Q-G8)
+R.15c.1.h134 | DISFact.GE.spin0 | BridgeColor.lean:27 | Zero spin label of a species
+R.15c.1.h134 | DISFact.GE.spin4_eq_zero_iff | BridgeColor.lean:36 | `spin4` vanishes exactly at the zero label
+R.15c.1.h134 | DISFact.GE.spin4_spin0 | BridgeColor.lean:40 | 
+R.15c.1.h135 | DISFact.GE.tgtProj | BridgeColor.lean:45 | Projection onto target-spin assignments
+R.15c.1.h135 | DISFact.GE.tgtProj_snd | BridgeColor.lean:49 | 
+R.15c.1.h135 | DISFact.GE.tgtProj_of_target | BridgeColor.lean:53 | 
+R.15c.1.h135 | DISFact.GE.tgtSpinOnly_tgtProj | BridgeColor.lean:58 | The projection lands in the target-spin assignments [GE.E25a]
+R.15c.1.h135 | DISFact.GE.tgtProj_eq_self | BridgeColor.lean:64 | and is the identity on them
+R.15c.1.h136 | DISFact.GE.colorFactorD_congr | BridgeColor.lean:72 | The colour factor [GE.E25] reads the colour labels only
+R.15c.1.h136 | DISFact.GE.colorFactorD_tgtProj | BridgeColor.lean:78 | 
+R.15c.1.h136 | DISFact.GE.targetFactor_tgtProj | BridgeColor.lean:83 | The target factor [GE.E11] reads the target's labels only
+R.15c.1.h137 | DISFact.GE.vertexDirac | BridgeColor.lean:100 | Dirac/Lorentz part of a vertex factor [GE.E9]
+R.15c.1.h137 | DISFact.GE.vertexColor | BridgeColor.lean:133 | Colour part of a vertex factor
+R.15c.1.h138 | DISFact.GE.lineColor | BridgeColor.lean:167 | Colour part of a line factor
+R.15c.1.h138 | DISFact.GE.colorFactorD_eq_prod | BridgeColor.lean:180 | [GE.E25] is the product of the vertex and line colour parts
+R.15c.1.h139 | DISFact.GE.lineFactor_mul_lineColor | BridgeColor.lean:188 | The line colour `δ` is already in the line factor
+R.15c.1.h140 | DISFact.GE.lineRule_eq_some_of | BridgeColor.lean:212 | The colour matrix of a fermion-line rule does not depend on the slots
+R.15c.1.h140 | DISFact.GE.lineRule_ne_none | BridgeColor.lean:222 | A vertex kind with slots and no bosonic rule has a fermion-line rule
+R.15c.1.h141 | DISFact.GE.vertexFactor_eq_mul | BridgeColor.lean:230 | Vertex factors split into Dirac/Lorentz and colour parts at a vertex without...
+R.15c.1.h142 | DISFact.GE.diracBody | BridgeColor.lean:258 | Dirac/Lorentz body of [GE.E13] at an assignment
+R.15c.1.h142 | DISFact.GE.diracSum | BridgeColor.lean:266 | Dirac sum at a target-spin assignment `σ`
+R.15c.1.h142 | DISFact.GE.preIntegrand_eq_colorSplit | BridgeColor.lean:274 | Colour × spin split of [GE.E13] (layer (b2) of the `d = 4` bridge)
+R.15c.1.h143 | DISFact.GE.openChain_spec | BridgeColor.lean:326 | In the scope of [GE.E24] (one open chain)
+R.15c.1.h143 | DISFact.GE.preIntegrandD_four_eq_of_dirac | BridgeColor.lean:347 | The `d = 4` bridge from the Dirac identity (single-chain DIS terms)
+R.15c.1.h144 | DISFact.GE.antiHandbagB | BridgeCutSign.lean:22 | The antiquark handbag
+R.15c.1.h144 | DISFact.GE.antiHandbag_cut_slash | BridgeCutSign.lean:29 | Opposite cut slashes at `d = 4`
 N.D2 | DISFact.Chain.Ctx | CDR.lean:41 | One-hole context in a Dirac word
 N.D2 | DISFact.Chain.Ctx.apply | CDR.lean:53 | Filling the hole
 N.D2 | DISFact.Chain.Ctx.split | CDR.lean:61 | A context without a sandwich around its hole is `L · _ · R`
