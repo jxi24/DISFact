@@ -198,6 +198,28 @@ N.E5 | DISFact.Chain.same_scheme | CDREps.lean:146 | Same scheme at `k_T = 0` (Q
 N.E5a | DISFact.Chain.same_scheme_of_moments | CDREpsMoments.lean:25 | `same_scheme` with the moments as hypotheses
 N.E5b | DISFact.Chain.hardMoments | CDREpsMoments.lean:44 | The Minkowski moments of the tadpole denominator in the hard-loop scheme
 N.E5c | DISFact.Chain.same_scheme_radialDimReg | CDREpsMoments.lean:53 | Same scheme, with the moments computed by `radialDimReg`
+R.15c.1.h99 | DISFact.GE.len_fmul | ChainMatPoly.lean:27 | Word lengths under [GE.E20]
+R.15c.1.h99 | DISFact.GE.len_fsmul | ChainMatPoly.lean:36 | A scalar multiple [GE.E20b] keeps the word lengths
+R.15c.1.h99 | DISFact.GE.len_foldr_fmul | ChainMatPoly.lean:44 | A product of flat lines with words of length `≤ K` each
+R.15c.1.h100 | DISFact.GE.len_matLine | ChainMatPoly.lean:56 | The Clifford-basis line [GE.E20c] has words of length `≤ 4`
+R.15c.1.h100 | DISFact.GE.len_momLine | ChainMatPoly.lean:69 | A momentum line [GE.E21b] has words of length `1`
+R.15c.1.h101 | DISFact.GE.len_quarkLineD | ChainMatPoly.lean:76 | A quark line [GE.E22] has words of length `≤ 9`
+R.15c.1.h102 | DISFact.GE.GEnd.short | ChainMatPoly.lean:91 | Gluon ends with short lines
+R.15c.1.h102 | DISFact.GE.gluonTermsD_short | ChainMatPoly.lean:96 | The gluon terms [GE.E23a] have short ends
+R.15c.1.h103 | DISFact.GE.len_vertexLineD | ChainMatPoly.lean:114 | The vertex line [GE.E24c] has words of length `≤ 1` when the chosen gluon ter...
+R.15c.1.h103 | DISFact.GE.len_ctVertexLineD | ChainMatPoly.lean:138 | The counterterm vertex line [GE.E24i] has words of length `≤ 1`
+R.15c.1.h104 | DISFact.GE.chainElemsD_bound | ChainMatPoly.lean:149 | The factors [GE.E24f] of a chain
+R.15c.1.h105 | DISFact.GE.len_chainLineD | ChainMatPoly.lean:175 | The flat line [GE.E24d] of a chain has words of length `≤ 18 |hs|`
+R.15c.1.h106 | DISFact.GE.len_chainMatTD_line | ChainMatPoly.lean:188 | The flat line reduced in [GE.E24l] has words of length `≤ 18 |hs|`, for every...
+R.15c.1.h107 | DISFact.GE.list_sum_eval_smul | ChainMatPoly.lean:229 | A polynomial-coefficient sum `∑ₛ Pₛ(d) Mₛ` with `deg Pₛ ≤ N` is `∑_{k ≤ N} d^...
+R.15c.1.h108 | DISFact.GE.chainMatTD_eq_flat | ChainMatPoly.lean:244 | Unfolding of [GE.E24l]
+R.15c.1.h108 | DISFact.GE.chainMatTD_eq_sum_pow | ChainMatPoly.lean:253 | The chain matrix [GE.E24l] is a polynomial in `d` at `dir = 0`, `l_reg² = 0`,...
+R.15c.1.h109 | DISFact.GE.splitCoeff | ChainMatPoly.lean:277 | Coefficients of the `ε`-split of [GE.E26]
+R.15c.1.h110 | DISFact.GE.continuousAt_splitCoeff | ChainMatPoly.lean:283 | The coefficients [R.15c.1.h109] are continuous at `ε = 0` (the poles of [GE.E...
+R.15c.1.h111 | DISFact.GE.chainCoeff | ChainMatPoly.lean:294 | Coefficient matrices of the chain matrix [R.15c.1.h108] (a choice)
+R.15c.1.h111 | DISFact.GE.chainMatTD_eq_sum_chainCoeff | ChainMatPoly.lean:299 | The defining property of [R.15c.1.h111] `chainCoeff`
+R.15c.1.h112 | DISFact.GE.splitPiece | ChainMatPoly.lean:309 | Pieces of the `ε`-split of the pre-integrand [GE.E26] of a single-chain DIS t...
+R.15c.1.h113 | DISFact.GE.preIntegrandD_eq_split | ChainMatPoly.lean:328 | The pre-integrand of a single-chain term is a finite `ε`-split
 GE.15j | DISFact.GE.ctOrder_eq_none_of_hasCt | CounterTermValues.lean:20 | Without counterterm vertices every vertex has `ctOrder = none`
 GE.15k | DISFact.GE.ctCoeff_mul_couplingFactor_of_hasCt | CounterTermValues.lean:29 | Without counterterm vertices the counterterm coefficient [GE.E14r] is `1` and...
 GE.15l | DISFact.GE.ctCoeff_single | CounterTermValues.lean:44 | A single counterterm vertex

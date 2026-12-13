@@ -51,6 +51,9 @@ R.15c.1.h85 | DISFact.termEvalDAt_zero_eq_termEvalAt | DimRegTreeLimit.lean:33 |
 R.15c.1.h86 | DISFact.dominated_hyps_of_decomp | DimRegTreeLimit.lean:46 | Hypotheses of [R.15c.1.h14] from a finite `ε`-decomposition
 R.15c.1.h87 | DISFact.tendsto_term_of_remainder_tree_decomp | DimRegTreeLimit.lean:101 | Remainder terms of a tree graph from a decomposition
 R.15c.1.h88 | DISFact.termEvalDAt_eq_sum_of_decomp | DimRegTreeLimit.lean:139 | The decomposition of [GE.E29] from the pre-integrand
+R.15c.1.h114 | DISFact.GE.splitTerm | DimRegTreeSplit.lean:28 | Integrated piece of the `ε`-split
+R.15c.1.h115 | DISFact.termEvalDAt_eq_split | DimRegTreeSplit.lean:37 | [GE.E29] of a single-chain term is a finite `ε`-split
+R.15c.1.h116 | DISFact.tendsto_term_of_remainder_tree_chain | DimRegTreeSplit.lean:55 | Single-chain remainder terms of a tree graph
 P4.d1.d3 | DISFact.partonOfField | Factorize.lean:25 | Parton of a field label (quark and antiquark keep their flavor; every other s...
 P4.d1.d4 | DISFact.partonIn | Factorize.lean:33 | Parton entering `H` from `A`
 P4.d1.d5 | DISFact.collinearOrder | Factorize.lean:41 | Order of the collinear subgraph in powers of `a_s`
