@@ -205,6 +205,47 @@ R.15c.1.h164 | DISFact.GE.fval0_vertexLineD_current | BridgeLine.lean:273 | Phot
 R.15c.1.h164 | DISFact.GE.vertexDirac_current | BridgeLine.lean:287 | Photon vertex, graph side
 R.15c.1.h165 | DISFact.GE.fval0_vertexLineD_qqg | BridgeLine.lean:301 | Quark–gluon vertex, flat side
 R.15c.1.h165 | DISFact.GE.vertexDirac_qqg | BridgeLine.lean:316 | Quark–gluon vertex, graph side
+R.15c.1.h166 | DISFact.GE.freeSet | BridgeSpin.lean:31 | Free spin functions
+R.15c.1.h166 | DISFact.GE.mem_freeSet | BridgeSpin.lean:35 | 
+R.15c.1.h166 | DISFact.GE.freeSet_empty | BridgeSpin.lean:40 | No free label
+R.15c.1.h167 | DISFact.GE.sum_freeSet_erase | BridgeSpin.lean:46 | Summing one free label
+R.15c.1.h168 | DISFact.GE.sum_freeSet_delta | BridgeSpin.lean:84 | A label fixed by a `δ`
+R.15c.1.h169 | DISFact.GE.pathProd | BridgeSpin.lean:95 | Alternating product of matrix entries along a path of junction labels
+R.15c.1.h169 | DISFact.GE.pathProd_cons_cons | BridgeSpin.lean:103 | 
+R.15c.1.h169 | DISFact.GE.pathProd_update | BridgeSpin.lean:110 | The path product reads `s` only at the junctions
+R.15c.1.h170 | DISFact.GE.sum_freeSet_pathProd | BridgeSpin.lean:128 | Contraction along a chain
+R.15c.1.h171 | DISFact.GE.sum_freeSet_insert_unused | BridgeSpin.lean:159 | Extra free labels that the summand does not read multiply by `4`
+R.15c.1.h172 | DISFact.GE.sum_freeSet_deltas_pathProd | BridgeSpin.lean:168 | Labels fixed by `δ`s, then the chain
+R.15c.1.h172 | DISFact.GE.sum_freeSet_deltas_pathProd_eq_prod | BridgeSpin.lean:205 | Fibre-free form
+R.15c.1.h173 | DISFact.GE.IsLinV | BridgeSpin.lean:221 | Linear dependence on a vector
+R.15c.1.h173 | DISFact.GE.isLinV_smul_γ | BridgeSpin.lean:225 | A slashed vector is linear in the vector
+R.15c.1.h173 | DISFact.GE.isLinV_const_mul | BridgeSpin.lean:237 | 
+R.15c.1.h173 | DISFact.GE.isLinV_mul_const | BridgeSpin.lean:245 | 
+R.15c.1.h173 | DISFact.GE.isLinV_prod | BridgeSpin.lean:254 | An ordered product with exactly one factor depending on the vector, that one...
+R.15c.1.h174 | DISFact.GE.VtxOK | BridgeSpin.lean:281 | Vertex shapes of the `k ≤ 1` chains
+R.15c.1.h174 | DISFact.GE.photonVec | BridgeSpin.lean:291 | Photon vector of a mode
+R.15c.1.h174 | DISFact.GE.chainMat4 | BridgeSpin.lean:297 | Graph-side chain matrix with two photon vectors
+R.15c.1.h174 | DISFact.GE.fval0_vec | BridgeSpin.lean:306 | A slashed fixed vector does not read the label vectors
+R.15c.1.h174 | DISFact.GE.fval0_nil | BridgeSpin.lean:311 | 
+R.15c.1.h175 | DISFact.GE.fval0_vertexLineD_vtxOK | BridgeSpin.lean:317 | Vertex values through the photon vector
+R.15c.1.h175 | DISFact.GE.fval0_vertexLineD_qqg_indep | BridgeSpin.lean:330 | At a vertex of shape [R.15c.1.h174] the value of the vertex line reads the la...
+R.15c.1.h175 | DISFact.GE.VtxOK.not_ct | BridgeSpin.lean:340 | 
+R.15c.1.h176 | DISFact.GE.chainProd_fval0_eq_chainMat4 | BridgeSpin.lean:349 | Flat side of the Dirac identity
+R.15c.1.h166 | DISFact.GE.isSpinful | BridgeSpin.lean:365 | Species with a spin label
+R.15c.1.h166 | DISFact.GE.ofSpin4 | BridgeSpin.lean:372 | Inverse of `spin4` on the species with a spin label
+R.15c.1.h166 | DISFact.GE.ofSpin4_spin4 | BridgeSpin.lean:381 | 
+R.15c.1.h166 | DISFact.GE.spin4_ofSpin4 | BridgeSpin.lean:385 | 
+R.15c.1.h166 | DISFact.GE.spin4_of_not_spinful | BridgeSpin.lean:390 | 
+R.15c.1.h166 | DISFact.GE.spinOf | BridgeSpin.lean:395 | Spin function of an assignment
+R.15c.1.h166 | DISFact.GE.freeHE | BridgeSpin.lean:398 | Free half-edges
+R.15c.1.h166 | DISFact.GE.liftSpin | BridgeSpin.lean:403 | The assignment with spin function `s` off the target and `σ`'s labels elsewhere
+R.15c.1.h167 | DISFact.GE.sum_fibre_eq_sum_freeSet | BridgeSpin.lean:410 | The fibre of `tgtProj` as free spin functions
+R.15c.1.h177 | DISFact.GE.chainMat4_isLinV_left | BridgeSpin.lean:455 | Linearity in the left photon vector
+R.15c.1.h177 | DISFact.GE.chainMat4_isLinV_right | BridgeSpin.lean:482 | Linearity in the right photon vector
+R.15c.1.h177 | DISFact.GE.chainMat4_bilin | BridgeSpin.lean:510 | Bilinearity
+R.15c.1.h178 | DISFact.GE.diracSum_eq_of_graph | BridgeSpin.lean:533 | The Dirac identity of [R.15c.1.h143] from the graph-side chain identity (chai...
+R.15c.1.h179 | DISFact.GE.liftSpin_spinOf | BridgeSpin.lean:596 | An assignment in the fibre of `σ` is the lift of its spin function
+R.15c.1.h179 | DISFact.GE.fibreSum_diracBody_eq_prod | BridgeSpin.lean:609 | Graph side of the Dirac identity, from a per-assignment factorization
 N.D2 | DISFact.Chain.Ctx | CDR.lean:41 | One-hole context in a Dirac word
 N.D2 | DISFact.Chain.Ctx.apply | CDR.lean:53 | Filling the hole
 N.D2 | DISFact.Chain.Ctx.split | CDR.lean:61 | A context without a sandwich around its hole is `L · _ · R`
