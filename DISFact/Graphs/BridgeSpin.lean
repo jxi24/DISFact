@@ -161,6 +161,55 @@ theorem sum_freeSet_insert_unused (s0 : ι → Fin 4) {F : Finset ι} {e : ι} (
   rw [sum_freeSet_erase s0 (Finset.mem_insert_self e F), Finset.erase_insert he]
   simp [hG, Finset.mul_sum]
 
+/-- **[R.15c.1.h172] Labels fixed by `δ`s, then the chain:** with free labels `gl ++ cs`
+(distinct), summing `∏_{g ∈ gl} δ(s g, μ g)` times a path product with junctions `cs` sums the
+`δ`-labels away. -/
+theorem sum_freeSet_deltas_pathProd (μ : ι → Fin 4) (cs : List ι)
+    (Ms : List (Matrix (Fin 4) (Fin 4) ℂ)) (a b : Fin 4) :
+    ∀ (gl : List ι) (s0 : ι → Fin 4), (gl ++ cs).Nodup →
+      ∑ s ∈ freeSet s0 (gl ++ cs).toFinset,
+          (gl.map fun g => if s g = μ g then (1 : ℂ) else 0).prod * pathProd s Ms cs a b =
+        ∑ s ∈ freeSet s0 cs.toFinset, pathProd s Ms cs a b
+  | [], s0, _ => by simp
+  | g :: gl, s0, hnd => by
+    rw [List.cons_append, List.nodup_cons] at hnd
+    have hsum : ∀ s : ι → Fin 4,
+        ((g :: gl).map fun g => if s g = μ g then (1 : ℂ) else 0).prod * pathProd s Ms cs a b =
+          if s g = μ g then
+            (gl.map fun g => if s g = μ g then (1 : ℂ) else 0).prod * pathProd s Ms cs a b
+          else 0 := by
+      intro s
+      rw [List.map_cons, List.prod_cons]
+      split_ifs <;> ring
+    simp only [List.cons_append, hsum]
+    rw [sum_freeSet_delta s0 (F := (g :: (gl ++ cs)).toFinset) (by simp), List.toFinset_cons,
+      Finset.erase_insert (by simpa using hnd.1)]
+    have hg : ∀ s : ι → Fin 4,
+        (gl.map fun g' => if Function.update s g (μ g) g' = μ g' then (1 : ℂ) else 0).prod *
+            pathProd (Function.update s g (μ g)) Ms cs a b =
+          (gl.map fun g' => if s g' = μ g' then (1 : ℂ) else 0).prod * pathProd s Ms cs a b := by
+      intro s
+      have hgl : (gl.map fun g' => if Function.update s g (μ g) g' = μ g' then (1 : ℂ) else 0) =
+          gl.map fun g' => if s g' = μ g' then (1 : ℂ) else 0 := by
+        refine List.map_congr_left fun g' hg' => ?_
+        have hne : g' ≠ g := fun h => hnd.1 (List.mem_append_left _ (h ▸ hg'))
+        rw [Function.update_of_ne hne]
+      rw [hgl, pathProd_update s g (μ g) Ms cs a b
+        fun h => hnd.1 (List.mem_append_right _ h)]
+    simp only [hg]
+    exact sum_freeSet_deltas_pathProd μ cs Ms a b gl s0 hnd.2
+
+/-- **[R.15c.1.h172] Fibre-free form:** free labels `gl ++ cs`, the `δ`-labels `gl` set to `μ`,
+the junction labels `cs` contracted: the entry `[a, b]` of the ordered product. -/
+theorem sum_freeSet_deltas_pathProd_eq_prod (μ : ι → Fin 4) (cs gl : List ι)
+    (Ms : List (Matrix (Fin 4) (Fin 4) ℂ)) (a b : Fin 4) (s0 : ι → Fin 4)
+    (hnd : (gl ++ cs).Nodup) (hl : cs.length + 1 = Ms.length) :
+    ∑ s ∈ freeSet s0 (gl ++ cs).toFinset,
+        (gl.map fun g => if s g = μ g then (1 : ℂ) else 0).prod * pathProd s Ms cs a b =
+      Ms.prod a b := by
+  rw [sum_freeSet_deltas_pathProd μ cs Ms a b gl s0 hnd,
+    sum_freeSet_pathProd Ms cs s0 a b (List.nodup_append.1 hnd).2.1 hl]
+
 end Abstract
 
 variable {Γ : CutGraph nf}
