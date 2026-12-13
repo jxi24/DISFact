@@ -62,6 +62,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h11 | `DISFact.continuousAt_refValue` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
 | R.15c.1.h12 | `DISFact.dimRegContinuityAt_of_tendsto` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved | One-graph reduction of [R.15a.d4] |
 | R.15c.1.h13 | `DISFact.tendsto_sum_cuts_of_forall` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved | Cut by cut |
+| R.15c.1.h127 | `DISFact.GE.regionTerm` | `DISFact/Assembly/DimRegRegionSplit.lean` | def | def | Integrated piece of the `ε`-split of a pair-projected term |
+| R.15c.1.h128 | `DISFact.termEvalDAt_eq_split_region` | `DISFact/Assembly/DimRegRegionSplit.lean` | theorem | proved | [GE.E29] of a pair-projected term is a finite `ε`-split |
+| R.15c.1.h129 | `DISFact.tendsto_term_of_remainder_tree_region` | `DISFact/Assembly/DimRegRegionSplit.lean` | theorem | proved | Pair-projected remainder terms of a tree graph |
+| R.15c.1.h133 | `DISFact.GE.regionModeTerm` | `DISFact/Assembly/DimRegRegionSplit.lean` | def | def | Integrated photon-mode part at a fixed dimension |
+| R.15c.1.h133 | `DISFact.GE.regionTerm_eq_sum` | `DISFact/Assembly/DimRegRegionSplit.lean` | theorem | proved | The integrated pieces from finitely many fixed dimensions |
 | R.15c.1.h14 | `DISFact.tendsto_limUnder_integral_of_dominated` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Double limit under the integral |
 | R.15c.1.h15 | `DISFact.tendsto_sum_cuts_of_terms` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Term by term |
 | R.15c.1.h19 | `DISFact.dimRegContinuityAt_of_terms` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | One-graph reduction, term by term |
@@ -2534,6 +2539,48 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.7 | `DISFact.PartonicV.oneLoop_norm` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | One-loop normalization identity |
 | G.37.V6 | `DISFact.PartonicV.vertexFormFactor` | `DISFact/Graphs/PartonicVertex.lean` | def | def | One-loop vertex form factor |
 | G.37.V7 | `DISFact.PartonicV.vertexFormFactor_radialDimReg` | `DISFact/Graphs/PartonicVertex.lean` | theorem | proved | The phase-C one-loop vertex form factor in closed form |
+| R.15c.1.h117 | `DISFact.GE.PolyLE` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Polynomial of degree `≤ N` in `d` |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.mono` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.congr` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.const` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.add` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.mul` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.const_mul` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.mul_const` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.finset_sum` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.list_sum` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.list_prod` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h117 | `DISFact.GE.PolyLE.ite` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h118 | `DISFact.GE.interpCoeff` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Interpolation coefficients |
+| R.15c.1.h118 | `DISFact.GE.PolyLE.eq_sum_interpCoeff` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | A polynomial of degree `≤ N` is the sum of its interpolation coefficients |
+| R.15c.1.h119 | `DISFact.GE.modePiece` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Pieces of the `ε`-split from photon-mode parts |
+| R.15c.1.h119 | `DISFact.GE.preIntegrandD_eq_split_of_modes` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | A pre-integrand `−a(d) F_g(d) + b(d) F_PP(d)` is a finite `ε`-split |
+| R.15c.1.h120 | `DISFact.GE.ppTModeD` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Photon-mode part of [GE.E26d] |
+| R.15c.1.h120 | `DISFact.GE.ppNestAmpD` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Photon-mode amplitude of [GE.E26e] |
+| R.15c.1.h120 | `DISFact.GE.ppNModeD` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Photon-mode part of [GE.E26e] |
+| R.15c.1.h120 | `DISFact.GE.ppModeD` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Photon-mode part of [GE.E26c] |
+| R.15c.1.h120 | `DISFact.GE.preIntegrandPPT_eq_modes` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h120 | `DISFact.GE.preIntegrandPPN_eq_modes` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h120 | `DISFact.GE.preIntegrandPPD_eq_modes` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h120 | `DISFact.GE.openChain_eq_none_of_pairProj` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h120 | `DISFact.GE.openChains_eq_none_of_pairProj` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h120 | `DISFact.GE.preIntegrandD_eq_PPD` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h121 | `DISFact.GE.ppDeg` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Degree bound of a pair-projected term |
+| R.15c.1.h122 | `DISFact.GE.chs_short` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h123 | `DISFact.GE.len_foldr_sublist` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h124 | `DISFact.GE.list_sum_smul_apply` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h124 | `DISFact.GE.polyLE_flatMatD` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | Entries of a flat-line reduction are polynomial in `d` |
+| R.15c.1.h124 | `DISFact.GE.polyLE_pairHardMatD` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h125 | `DISFact.GE.len_pairPieceLines` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h125 | `DISFact.GE.length_pairPieceLines_le` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h125 | `DISFact.GE.polyLE_pairNestAmpD` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | The amplitude [GE.E24z4] is polynomial in `d` |
+| R.15c.1.h125 | `DISFact.GE.polyLE_ppNestAmpD` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved |  |
+| R.15c.1.h125 | `DISFact.GE.polyLE_ppModeD` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | The photon-mode parts [R.15c.1.h120] of [GE.E26c] are polynomial in `d` |
+| R.15c.1.h126 | `DISFact.GE.regionPiece` | `DISFact/Graphs/RegionMatPoly.lean` | def | def | Pieces of the `ε`-split of a pair-projected term |
+| R.15c.1.h126 | `DISFact.GE.preIntegrandD_eq_split_region` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | The pre-integrand of a pair-projected term is a finite `ε`-split |
+| R.15c.1.h132 | `DISFact.GE.regionPiece_eq_sum` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | Interpolation form of the pieces |
+| R.15c.1.h130 | `DISFact.GE.photonWeight_eq_split` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | The photon weight [GE.E7] is the projector split [GE.E23b] |
+| R.15c.1.h131 | `DISFact.GE.sum_photonWeight_mul` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | Photon layer of [GE.E13] |
 | GE.E33y | `DISFact.CutGraph.relabel` | `DISFact/Graphs/RelabelValue.lean` | def | def | Relabelling of a cut graph |
 | GE.E33ab.h8 | `DISFact.CutGraph.halfEdgesAt_relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.h2 | `DISFact.CutGraph.IsPDF.relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
