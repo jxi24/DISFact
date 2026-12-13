@@ -42,13 +42,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.c7 | `DISFact.CtGraphs.ctQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c8 | `DISFact.CtGraphs.ctQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c9 | `DISFact.CtGraphs.labellings` | `DISFact/Assembly/CtGraphs.lean` | def | def | The labellings of a counterterm handbag |
-| R.15c.1.h23 | `DISFact.regionRemainderExpr_eq_zero_of_routing_none` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No routing, no remainder |
 | R.15c.1.h24 | `DISFact.tendsto_term_of_onShell` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | On-shell insertions are trivial |
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
-| R.15c.1.h27 | `DISFact.card_gPower_pos_le` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | Coupling-power count |
-| R.15c.1.h34 | `DISFact.uvSubsOf_kind_ne_selfEnergy` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No quark self-energy at `gPower ≤ 1` |
-| R.15c.1.h38 | `DISFact.uvSubsOf_eq_nil_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No UV subtraction at `gPower ≤ 1` |
 | R.15c.1.h1 | `DISFact.DR.powerSum_map_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
 | R.15c.1.h2 | `DISFact.DR.powerSumIntegral_map_constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | theorem | proved |  |
 | R.15c.1.h3 | `DISFact.DR.RadialAdmissible.constMul` | `DISFact/Assembly/DimRegOneGraph.lean` | def | def |  |
@@ -339,6 +335,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2a | `DISFact.openChain_of_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p2c | `DISFact.termEvalDBare_of_preIntegrandD_eq_zero` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p2g | `DISFact.tendsto_integral_mul_div_add_I` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | The `iη` factor of a counterterm insertion drops out under the integral |
+| R.15c.1.h23 | `DISFact.regionRemainderExpr_eq_zero_of_routing_none` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No routing, no remainder |
+| R.15c.1.h27 | `DISFact.card_gPower_pos_le` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Coupling-power count |
+| R.15c.1.h34 | `DISFact.uvSubsOf_kind_ne_selfEnergy` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No quark self-energy at `gPower ≤ 1` |
+| R.15c.1.h38 | `DISFact.uvSubsOf_eq_nil_of_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No UV subtraction at `gPower ≤ 1` |
+| R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
+| R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
+| R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |

@@ -18,21 +18,6 @@ open Filter MeasureTheory Set Topology
 
 variable {th : QCDTheory}
 
-/-- **[R.15c.1.h23] No routing, no remainder:** if `routing Γ = none`, the DIS expression
-[GE.19] of `Γ` is `0`, and so is its remainder expression [RG.15.d1]. -/
-theorem regionRemainderExpr_eq_zero_of_routing_none (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (i : StructFn) (x Q μr : ℝ)
-    (hR : GE.routing Γ = none) : regionRemainderExpr th ct T Γ i x Q μr = 0 := by
-  have h0 : GE.disExpr th ct T Γ i x Q μr = 0 := by
-    rw [GE.disExpr, hR]
-  have hS := Subtraction.remainder_mem (⊥ : AddSubgroup (GE.GraphExpr Γ))
-    (fun R' => (approx T Γ R' x Q).toAddMonoidHom)
-    (fun R' m hm => by
-      rw [AddSubgroup.mem_bot] at hm ⊢
-      rw [hm, map_zero])
-    (Γ := GE.disExpr th ct T Γ i x Q μr) (by rw [h0]; exact AddSubgroup.zero_mem _)
-  exact (AddSubgroup.mem_bot).mp hS
-
 /-- **[R.15c.1.h24] On-shell insertions are trivial:** a DIS term (no PDF counterterm, no PDF,
 no counterterm vertex) that is an on-shell insertion [GE.E27b] has 4-d value `0` ([GE.14]) and
 `termEvalD = termUVValueD = 0` ([GE.15d], [R.15a.d1b]), so it satisfies the per-term statement
@@ -88,53 +73,5 @@ theorem tendsto_term_lowOrder (D : DimReg) (ct : CounterTerms th.nf) (T : Target
     cases hos : GE.onShellInsertion u with
     | true => exact tendsto_term_of_onShell D u h4 (by rw [h2]; rfl) hhas hos
     | false => exact h R hR h1 h2 h3 h4 hhas hos
-
-/-- **[R.15c.1.h27] Coupling-power count:** a DIS cut graph with `gPower = k` has at most `k`
-vertices carrying a power of `g_s` ([G.8], [G.25]). At `k = 0` every vertex is the target or a
-current; at `k = 1` exactly one vertex is `qqg`, `ggg` or `ghost` (B61, "Scope check"). -/
-theorem card_gPower_pos_le {nf k : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf k) :
-    (Finset.univ.filter fun v => 0 < (Γ.g.kind v).gPower).card ≤ k := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
-  obtain ⟨-, rfl⟩ := hΓ
-  calc (Finset.univ.filter fun v => 0 < (Γ.g.kind v).gPower).card
-      = ∑ v ∈ Finset.univ.filter (fun v => 0 < (Γ.g.kind v).gPower), 1 := by simp
-    _ ≤ ∑ v ∈ Finset.univ.filter (fun v => 0 < (Γ.g.kind v).gPower), (Γ.g.kind v).gPower :=
-        Finset.sum_le_sum fun v hv => (Finset.mem_filter.mp hv).2
-    _ ≤ ∑ v, (Γ.g.kind v).gPower :=
-        Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
-          fun _ _ _ => Nat.zero_le _
-    _ = Γ.g.gPower := rfl
-
-/-- **[R.15c.1.h34] No quark self-energy at `gPower ≤ 1`:** for a DIS cut graph with `k ≤ 1` and
-any routing `R`, no entry of [GE.19a] `uvSubsOf R` is a `.selfEnergy` (it would need two vertices
-carrying a power of `g_s`, [R.15c.1.h32], against [R.15c.1.h27]). -/
-theorem uvSubsOf_kind_ne_selfEnergy {nf k : ℕ} (hk : k ≤ 1) {Γ : CutGraph nf}
-    (hΓ : Γ ∈ disGraphs nf k) (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ}
-    (he : e ∈ GE.uvSubsOf R) : e.kind ≠ .selfEnergy := by
-  intro hse
-  have hcard := card_gPower_pos_le hΓ
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
-  obtain ⟨hdis, -⟩ := hΓ
-  have htgt : ∃ t, Γ.g.kind t = .target := by
-    obtain ⟨t, ht⟩ := Finset.card_pos.mp (hdis.one_target ▸ Nat.one_pos)
-    exact ⟨t, (Finset.mem_filter.mp ht).2⟩
-  have := GE.two_le_card_gPower_of_selfEnergy hdis.wf htgt hdis.no_pdfOp R he hse
-  omega
-
-/-- **[R.15c.1.h38] No UV subtraction at `gPower ≤ 1`:** for a DIS cut graph with `k ≤ 1` and any
-routing `R`, [GE.19a] `uvSubsOf R` is empty (no quark self-energy, [R.15c.1.h34]; no current
-vertex entry, [R.15c.1.h37]). In particular the closed-quark-loop graphs carry no `uvSub` entry:
-their loop meets the cut. -/
-theorem uvSubsOf_eq_nil_of_lowOrder {nf k : ℕ} (hk : k ≤ 1) {Γ : CutGraph nf}
-    (hΓ : Γ ∈ disGraphs nf k) (R : GE.MomentumRouting Γ) : GE.uvSubsOf R = [] := by
-  rw [List.eq_nil_iff_forall_not_mem]
-  intro e he
-  have hse := uvSubsOf_kind_ne_selfEnergy hk hΓ R he
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
-  obtain ⟨hdis, hg⟩ := hΓ
-  have hv := GE.uvSub_kind_ne_vertex hdis (hg ▸ hk) R he
-  cases h : e.kind
-  · exact hv h
-  · exact hse h
 
 end DISFact
