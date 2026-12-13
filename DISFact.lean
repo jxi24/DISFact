@@ -54,6 +54,7 @@ import DISFact.Graphs.LowOrderBubbleColor
 import DISFact.Graphs.LowOrderUV
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.FlatMatPoly
+import DISFact.Graphs.ChainMatPoly
 import DISFact.Graphs.GraphExprExamples
 import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.WilsonLine
