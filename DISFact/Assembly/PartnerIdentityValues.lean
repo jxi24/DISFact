@@ -1,0 +1,170 @@
+import DISFact.Assembly.PartnerIdentityRegions
+
+/-!
+# The values of the region terms of the counterterm handbags ([R.15a.3.p2j], B61 step 4)
+
+The `A = {target}` term of the `ctQuark` handbags vanishes: its hard part contains the counterterm
+vertex `i k̸` next to the propagator `i k̸/(k² + iη)` at the projected momentum `k̂ = (k̂⁺, 0, 0_T)`
+of the line `ctQuark → photon`, and `k̸̂ k̸̂ = k̂² = 0`.
+-/
+
+namespace DISFact
+
+variable {nf : ℕ}
+
+namespace CtGraphs
+
+open GE MeasureTheory Filter Topology
+
+/-- **[R.15a.3.p2j.h153] Hard matrix of the left `ctQuark` handbag** [GE.E24x] at regulated
+direction `0` vanishes if the line `ctQuark → photon` (half-edge `6`) carries a light-like momentum
+(`k̸ k̸ = k² = 0`). -/
+theorem pairHardMatD_ctQuarkLeft_eq_zero (f : Fin nf) (t : Term (ctQuarkLeft f))
+    (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0)
+    (hw : LC.dot (t.propMom 6 H.loops) (t.propMom 6 H.loops) = 0) (η : ℝ) (d : ℂ)
+    (pm : PhotonMode) (μT : Fin 8 → Fin 4) :
+    pairHardMatD t H η d pm [0, 6, 2, 4] μT = 0 := by
+  have hl : ∀ h, ltCoeff t H.dir h = 0 := by
+    intro h; simp [ltCoeff, hH]
+  have hsq : sqD t H 6 = 0 := by
+    simp [sqD, hl, hw]
+  have hi : innerGluonReps (Γ := ctQuarkLeft f) = [] := by
+    simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ]
+  have ht : tgtGluonReps (Γ := ctQuarkLeft f) = [] := by
+    simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ]
+  have hww : DiracModel4.γ (cvec (t.propMom 6 H.loops)) * DiracModel4.γ (cvec (t.propMom 6 H.loops))
+      = 0 := by
+    rw [DiracModel4.slash_mul_self, g_cvec, hw]; simp
+  cases pm <;>
+  simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
+    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
+    findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq] <;>
+  first
+  | rw [flatMatD_metric_ct_lT]
+  | rw [flatMatD_momenta_ct_lT]
+  all_goals simp [mul_assoc, hww]
+
+/-- **[R.15a.3.p2j.h154]** In the `A = {target}` term of the left `ctQuark` handbag, the line
+`ctQuark → photon` (half-edge `6`) carries the projected momentum `(c ℓ⁺, 0, 0_T)` (no `q` on it,
+Q-I6), so its square vanishes. -/
+theorem dot_propMom_six_ctQuarkLeft (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (ctQuarkLeft f)) (hq : R.qCoeff 6 = 0)
+    (L : FullLoop (ctQuarkLeft f)) :
+    LC.dot ((addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R))))).propMom 6 L)
+      ((addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R))))).propMom 6 L) = 0 := by
+  have hin : ∀ j, j ∈ inflowLoops R {0} := by
+    intro j
+    simp only [inflowLoops, Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨7, by simp [hardAttach], ?_⟩
+    have e := congrFun (R.pair_loop 0) j
+    have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctQuarkLeft f R j)
+    change R.loopCoeff 7 j = -R.loopCoeff 0 j at e
+    rw [e]
+    exact neg_ne_zero.mpr h0
+  have hc : ∀ j k', ((hardSub R {0}).comp (MomSub.id _) j k').minus = 0 ∧
+      ((hardSub R {0}).comp (MomSub.id _) j k').perp = 0 := by
+    intro j k'
+    simp [MomSub.comp, hardSub, hin, apply_ite, CompScale.collinear]
+  have hls : (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))).lsub 6 =
+        (hardSub R {0}).comp (MomSub.id _) := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hm : ((addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))).propMom 6 L).minus = 0 := by
+    simp [Term.propMom, hls, lineMomentum, lcAdd, zlin, lcZsmul, MomSub.apply,
+      CompScale.apply, hc]
+    exact Or.inl hq
+  have hp : ((addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))).propMom 6 L).perp = 0 := by
+    simp [Term.propMom, hls, lineMomentum, lcAdd, zlin, lcZsmul, MomSub.apply,
+      CompScale.apply, hc]
+    exact Or.inl hq
+  simp [LC.dot, hm, hp]
+
+/-- **[R.15a.3.p2j.h155]** The pre-integrand [GE.E26] of the `A = {target}` term of the left
+`ctQuark` handbag vanishes at regulated direction `0`: [GE.E26d] with the hard matrix `0`
+([R.15a.3.p2j.h153], [R.15a.3.p2j.h154]). -/
+theorem preIntegrandD_ctQuarkLeft_target (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkLeft f)) (hq : R.qCoeff 6 = 0)
+    (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0) (η : ℝ) (d : ℂ) :
+    preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R))))) H η d = 0 := by
+  have hc0 := openChain_ctQuarkLeft f k hk R
+  have hc : openChain { addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R)))) with pairProj := [] } =
+        some [0, 6, 2, 4] :=
+    (openChain_congr _ (Term.base k R) rfl rfl).trans hc0
+  have hT : pairOnTargets (Γ := ctQuarkLeft f) [0, 6, 2, 4] [.quark 0 1] = true := rfl
+  have hp : (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))).pairProj = [.quark 0 1] := rfl
+  have hch : pairChain (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))) = some [0, 6, 2, 4] := by
+    simp only [pairChain, hp, hc, hT, List.isEmpty_cons, Bool.true_or, ite_true, Bool.false_eq_true,
+      ite_false]
+  have hfind : (List.finRange (ctQuarkLeft f).g.nV).find?
+      (fun v => (ctQuarkLeft f).g.kind v == .target) = some 0 := by
+    simp (config := {decide := true}) [List.finRange_succ, List.find?]
+  have hM : ∀ pm μT, pairHardMatD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))) H η d pm [0, 6, 2, 4] μT = 0 :=
+    fun pm μT => pairHardMatD_ctQuarkLeft_eq_zero f _ rfl H hH
+      (dot_propMom_six_ctQuarkLeft f k R hq H.loops) η d pm μT
+  rw [preIntegrandD_eq_PPD _ hk (List.cons_ne_nil _ _)]
+  unfold preIntegrandPPD
+  rw [hch, hfind]
+  simp only [hp, hT, ite_true]
+  unfold preIntegrandPPT
+  simp only [hp]
+  simp [hM]
+
+/-- **[R.15a.3.p2j.h156]** A tree term [GE.E27g] whose pre-integrand [GE.E26] vanishes at
+regulated direction `0` and `l_reg² = 0` has dim-reg value [GE.15] `0` (as
+[R.15a.3.p2j.h150]; the tree value reads only these). -/
+theorem termEvalD_eq_zero_of_preIntegrandD_dir {Γ : CutGraph nf} (D : DimReg) (w : Term Γ)
+    (hct : w.pdfCt = none) (hS : hardShape w.route = .tree)
+    (h0 : ∀ L η d, preIntegrandD w ⟨0, L, 0, true⟩ η d = 0) (ε : ℂ) : termEvalD D w ε = 0 := by
+  rw [termEvalD_of_pdfCt_none _ _ hct]
+  have hA : ∀ ℓ η, termEvalDAt w false 0 0 ℓ η ε = 0 := by
+    intro ℓ η; simp [termEvalDAt, h0]
+  have hl : limUnder (𝓝[>] (0 : ℝ)) (fun _ : ℝ => (0 : ℂ)) = 0 := tendsto_const_nhds.limUnder_eq
+  unfold termEvalDBare
+  rw [hS]
+  simp [hA, hl]
+
+/-- **[R.15a.3.p2j.h157]** `q` avoids the target legs of the left `ctQuark` handbag (Q-I6,
+[GE.7u]): the line `ctQuark → photon` carries no `q`. -/
+theorem qCoeff_six_ctQuarkLeft (f : Fin nf) (R : MomentumRouting (ctQuarkLeft f))
+    (hR : routing (ctQuarkLeft f) = some R) : R.qCoeff 6 = 0 := by
+  have hD := ctQuarkLeft_mem_disGraphs f
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr ⟨⟨{0}, isRegion_ctQuarkLeft_target f⟩,
+    Finset.mem_singleton_self _⟩)
+  rw [(coeff_ctQuarkLeft f R).2.2.2.2.2, h0]
+
+-- the `routing` match in `disExpr` and the projected term need extra unfolding
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p2j.h158] The `A = {target}` term of the left `ctQuark` handbag vanishes**:
+`evalD(T_{0}Γ) = 0` ([R.15a.3.p2j.h155], `k̸̂ k̸̂ = 0`). -/
+theorem evalD_target_ctQuarkLeft (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
+      (disExpr th ct T (ctQuarkLeft f) i x Q μr)) ε = 0 := by
+  obtain ⟨R, hR, hS, -⟩ := routing_ctQuarkLeft f
+  have hq := qCoeff_six_ctQuarkLeft f R hR
+  rw [disExpr, hR]
+  dsimp only
+  rw [Finsupp.linearCombination_single, one_smul, ctQuarkLeft_approxTerm_target, evalD_single,
+    one_smul]
+  refine termEvalD_eq_zero_of_preIntegrandD_dir D _ ?_ ?_ ?_ ε
+  · rfl
+  · exact hS
+  intro L η d
+  refine preIntegrandD_ctQuarkLeft_target f _ ?_ R hq _ ?_ η d
+  · rfl
+  · rfl
+
+end CtGraphs
+
+end DISFact
