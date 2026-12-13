@@ -1585,6 +1585,47 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h164 | `DISFact.GE.vertexDirac_current` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Photon vertex, graph side |
 | R.15c.1.h165 | `DISFact.GE.fval0_vertexLineD_qqg` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Quark–gluon vertex, flat side |
 | R.15c.1.h165 | `DISFact.GE.vertexDirac_qqg` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Quark–gluon vertex, graph side |
+| R.15c.1.h166 | `DISFact.GE.freeSet` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Free spin functions |
+| R.15c.1.h166 | `DISFact.GE.mem_freeSet` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h166 | `DISFact.GE.freeSet_empty` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h167 | `DISFact.GE.sum_freeSet_erase` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Summing one free label |
+| R.15c.1.h168 | `DISFact.GE.sum_freeSet_delta` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | A label fixed by a `δ` |
+| R.15c.1.h169 | `DISFact.GE.pathProd` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Alternating product of matrix entries |
+| R.15c.1.h169 | `DISFact.GE.pathProd_cons_cons` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h169 | `DISFact.GE.pathProd_update` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h170 | `DISFact.GE.sum_freeSet_pathProd` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Contraction along a chain |
+| R.15c.1.h171 | `DISFact.GE.sum_freeSet_insert_unused` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h172 | `DISFact.GE.sum_freeSet_deltas_pathProd` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Labels fixed by `δ`s, then the chain |
+| R.15c.1.h172 | `DISFact.GE.sum_freeSet_deltas_pathProd_eq_prod` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Fibre-free form |
+| R.15c.1.h173 | `DISFact.GE.IsLinV` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Linear dependence on a vector |
+| R.15c.1.h173 | `DISFact.GE.isLinV_smul_γ` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h173 | `DISFact.GE.isLinV_const_mul` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h173 | `DISFact.GE.isLinV_mul_const` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h173 | `DISFact.GE.isLinV_prod` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h174 | `DISFact.GE.VtxOK` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Vertex shapes of the `k ≤ 1` chains |
+| R.15c.1.h174 | `DISFact.GE.photonVec` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Photon vector of a mode |
+| R.15c.1.h174 | `DISFact.GE.chainMat4` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Graph-side chain matrix with two photon vectors |
+| R.15c.1.h174 | `DISFact.GE.fval0_vec` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h174 | `DISFact.GE.fval0_nil` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h175 | `DISFact.GE.fval0_vertexLineD_vtxOK` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Vertex values through the photon vector |
+| R.15c.1.h175 | `DISFact.GE.fval0_vertexLineD_qqg_indep` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h175 | `DISFact.GE.VtxOK.not_ct` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h176 | `DISFact.GE.chainProd_fval0_eq_chainMat4` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Flat side of the Dirac identity |
+| R.15c.1.h166 | `DISFact.GE.isSpinful` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Species with a spin label |
+| R.15c.1.h166 | `DISFact.GE.ofSpin4` | `DISFact/Graphs/BridgeSpin.lean` | def | def |  |
+| R.15c.1.h166 | `DISFact.GE.ofSpin4_spin4` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h166 | `DISFact.GE.spin4_ofSpin4` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h166 | `DISFact.GE.spin4_of_not_spinful` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h166 | `DISFact.GE.spinOf` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Spin function |
+| R.15c.1.h166 | `DISFact.GE.freeHE` | `DISFact/Graphs/BridgeSpin.lean` | def | def | Free half-edges |
+| R.15c.1.h166 | `DISFact.GE.liftSpin` | `DISFact/Graphs/BridgeSpin.lean` | def | def |  |
+| R.15c.1.h167 | `DISFact.GE.sum_fibre_eq_sum_freeSet` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | The fibre of `tgtProj` as free spin functions |
+| R.15c.1.h177 | `DISFact.GE.chainMat4_isLinV_left` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Linearity in the left photon vector |
+| R.15c.1.h177 | `DISFact.GE.chainMat4_isLinV_right` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Linearity in the right photon vector |
+| R.15c.1.h177 | `DISFact.GE.chainMat4_bilin` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Bilinearity |
+| R.15c.1.h178 | `DISFact.GE.diracSum_eq_of_graph` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | The Dirac identity of [R.15c.1.h143] from the graph-side chain identity |
+| R.15c.1.h179 | `DISFact.GE.liftSpin_spinOf` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved |  |
+| R.15c.1.h179 | `DISFact.GE.fibreSum_diracBody_eq_prod` | `DISFact/Graphs/BridgeSpin.lean` | theorem | proved | Graph side of the Dirac identity, from a per-assignment factorization |
 | N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
 | N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
 | N.D2 | `DISFact.Chain.Ctx.split` | `DISFact/Graphs/CDR.lean` | def | def |  |

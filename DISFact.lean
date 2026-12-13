@@ -56,6 +56,7 @@ import DISFact.Graphs.BridgeColor
 import DISFact.Graphs.BridgeCutSign
 import DISFact.Graphs.BridgeFour
 import DISFact.Graphs.BridgeLine
+import DISFact.Graphs.BridgeSpin
 import DISFact.Graphs.GraphValues
 import DISFact.Graphs.FlatMatPoly
 import DISFact.Graphs.ChainMatPoly
