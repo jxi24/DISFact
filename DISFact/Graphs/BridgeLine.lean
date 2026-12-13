@@ -267,6 +267,64 @@ theorem chainMatTD_four_tree (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : Ph
   rw [fval0_chainLineD, prod_tgtGluonEntry_coeff, one_smul,
     fval0_chainElemsD y t (H := ⟨0, L, 0, true⟩) rfl]
 
+/-- **[R.15c.1.h164] Photon vertex, flat side:** the value [R.15c.1.h152] of the vertex line
+[GE.E24c] at a `current f` vertex is `c γ(x)` with the side-conjugated coupling `c` of `+i e Q_f`
+(`e = 1`) and `x` the photon label's vector (metric mode) or `P` (momentum mode). -/
+theorem fval0_vertexLineD_current (y : ℕ → Fin 4 → ℂ) (t : Term Γ) (pm : PhotonMode)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) {v : Fin Γ.g.nV} {f : Fin nf}
+    (hv : Γ.g.kind v = .current f) :
+    fval0 y (vertexLineD t pm ch v) =
+      Chain.sideConj (Γ.side v) (Complex.I * 1 * (t.kin.charge f : ℂ)) •
+        DiracModel4.γ (match pm with
+          | .metric => y Γ.g.nH
+          | .momenta => cvec t.kin.T.P) := by
+  cases pm <;>
+    simp [vertexLineD, hv, Model.SM.lineRule, fval0, fsum, fsmul, wordEnv, Atom.vecOf, rules_γ]
+
+/-- **[R.15c.1.h164] Photon vertex, graph side:** the Dirac part [R.15c.1.h137] of a `current f`
+vertex is the entry `[out, in]` of `c γ(e_ρ)`, `c` as in the flat side and `ρ` the photon label of
+its side of the cut. -/
+theorem vertexDirac_current (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (ρL ρR : Fin 4)
+    {v : Fin Γ.g.nV} {f : Fin nf} (hv : Γ.g.kind v = .current f) {hOut hIn : Fin Γ.g.nH}
+    (h1 : slotHE Γ v [.antiquark f, .quark f] 1 = some hOut)
+    (h0 : slotHE Γ v [.antiquark f, .quark f] 0 = some hIn) :
+    vertexDirac t σ ℓ ρL ρR v =
+      (Chain.sideConj (Γ.side v) (Complex.I * 1 * (t.kin.charge f : ℂ)) •
+        DiracModel4.γ (Chain.basisSlot (if Γ.side v then ρL else ρR)))
+        (spin4 (Γ.g.field hOut) (σ hOut).1) (spin4 (Γ.g.field hIn) (σ hIn).1) := by
+  simp [vertexDirac, hv, isPdfOp, Model.SM.slotKinds, Model.SM.lineRule, h1, h0,
+    Chain.LineElem.toWord, rules_γ]
+
+/-- **[R.15c.1.h165] Quark–gluon vertex, flat side:** at a `qqg f` vertex whose gluon line enters
+the choice `ch` with the same flat line `w` at both ends (the target gluon entries [GE.E24m]),
+the vertex line [GE.E24c] has value `c · val(w)`, `c` the side-conjugated `+i g_s` (`g_s = 4π`). -/
+theorem fval0_vertexLineD_qqg (y : ℕ → Fin 4 → ℂ) (t : Term Γ) (pm : PhotonMode)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) {v : Fin Γ.g.nV} {f : Fin nf}
+    (hv : Γ.g.kind v = .qqg f) {hg r : Fin Γ.g.nH} {c : ℂ} {w : List (FTerm (Fin 4 → ℂ))}
+    (hgl : findField Γ v .gluon 0 = some hg)
+    (hfind : ch.find? (fun e => e.1 == hg || Γ.g.pair e.1 == hg) =
+      some (r, (c, GEnd.lin w, GEnd.lin w))) :
+    fval0 y (vertexLineD t pm ch v) =
+      Chain.sideConj (Γ.side v) (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) • fval0 y w := by
+  unfold vertexLineD
+  simp [hv, Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, hgl, hfind,
+    fval0_fsmul]
+
+/-- **[R.15c.1.h165] Quark–gluon vertex, graph side:** the Dirac part [R.15c.1.h137] of a `qqg f`
+vertex is the entry `[out, in]` of `c γ(e_μ)`, `c` as in the flat side and `μ` the Lorentz label of
+its gluon half-edge. -/
+theorem vertexDirac_qqg (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (ρL ρR : Fin 4)
+    {v : Fin Γ.g.nV} {f : Fin nf} (hv : Γ.g.kind v = .qqg f) {hOut hIn hg : Fin Γ.g.nH}
+    (h1 : slotHE Γ v [.antiquark f, .quark f, .gluon] 1 = some hOut)
+    (h0 : slotHE Γ v [.antiquark f, .quark f, .gluon] 0 = some hIn)
+    (h2 : slotHE Γ v [.antiquark f, .quark f, .gluon] 2 = some hg) :
+    vertexDirac t σ ℓ ρL ρR v =
+      (Chain.sideConj (Γ.side v) (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) •
+        DiracModel4.γ (Chain.basisSlot (spin4 (Γ.g.field hg) (σ hg).1)))
+        (spin4 (Γ.g.field hOut) (σ hOut).1) (spin4 (Γ.g.field hIn) (σ hIn).1) := by
+  simp [vertexDirac, hv, isPdfOp, Model.SM.slotKinds, Model.SM.lineRule, Model.SM.qqg,
+    Model.SM.V_74, Model.SM.GC_11, h1, h0, h2, Chain.LineElem.toWord, rules_γ]
+
 end GE
 
 end DISFact
