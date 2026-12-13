@@ -1471,6 +1471,31 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_junction` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.born_metric_eq_pdf_after_cut` | `DISFact/Graphs/BornCheck.lean` | theorem | proved |  |
 | H.B1 | `DISFact.BornCheck.born_check` | `DISFact/Graphs/BornCheck.lean` | theorem | sorry | (TODO) Born normalization check (Q-G5, Q-G8) |
+| R.15c.1.h134 | `DISFact.GE.spin0` | `DISFact/Graphs/BridgeColor.lean` | def | def | Zero spin label |
+| R.15c.1.h134 | `DISFact.GE.spin4_eq_zero_iff` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h134 | `DISFact.GE.spin4_spin0` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h135 | `DISFact.GE.tgtProj` | `DISFact/Graphs/BridgeColor.lean` | def | def | Projection onto target-spin assignments |
+| R.15c.1.h135 | `DISFact.GE.tgtProj_of_target` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h135 | `DISFact.GE.tgtSpinOnly_tgtProj` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h135 | `DISFact.GE.tgtProj_eq_self` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h136 | `DISFact.GE.colorFactorD_congr` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h136 | `DISFact.GE.colorFactorD_tgtProj` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h136 | `DISFact.GE.targetFactor_tgtProj` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h137 | `DISFact.GE.vertexDirac` | `DISFact/Graphs/BridgeColor.lean` | def | def | Dirac/Lorentz part of a vertex factor |
+| R.15c.1.h137 | `DISFact.GE.vertexColor` | `DISFact/Graphs/BridgeColor.lean` | def | def | Colour part of a vertex factor |
+| R.15c.1.h138 | `DISFact.GE.lineColor` | `DISFact/Graphs/BridgeColor.lean` | def | def | Colour part of a line factor |
+| R.15c.1.h138 | `DISFact.GE.colorFactorD_eq_vertexLine` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h139 | `DISFact.GE.lineFactor_mul_lineColor` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved | The line colour `δ` is already in the line factor |
+| R.15c.1.h140 | `DISFact.GE.lineRule_eq_some_of` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h140 | `DISFact.GE.lineRule_ne_none` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h141 | `DISFact.GE.vertexFactor_eq_mul` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved | Vertex factors split |
+| R.15c.1.h142 | `DISFact.GE.diracBody` | `DISFact/Graphs/BridgeColor.lean` | def | def | Dirac/Lorentz body |
+| R.15c.1.h142 | `DISFact.GE.diracSum` | `DISFact/Graphs/BridgeColor.lean` | def | def | Dirac sum |
+| R.15c.1.h142 | `DISFact.GE.preIntegrand_eq_colorSplit` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved | Colour × spin split of [GE.E13] |
+| R.15c.1.h143 | `DISFact.GE.openChain_spec` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved |  |
+| R.15c.1.h143 | `DISFact.GE.preIntegrandD_four_eq_of_dirac` | `DISFact/Graphs/BridgeColor.lean` | theorem | proved | The `d = 4` bridge from the Dirac identity |
+| R.15c.1.h144 | `DISFact.GE.antiHandbagB` | `DISFact/Graphs/BridgeCutSign.lean` | abbrev | def | The antiquark handbag |
+| R.15c.1.h144 | `DISFact.GE.antiHandbag_cut_slash` | `DISFact/Graphs/BridgeCutSign.lean` | theorem | proved | Opposite cut slashes at `d = 4` |
 | N.D2 | `DISFact.Chain.Ctx` | `DISFact/Graphs/CDR.lean` | inductive | def | One-hole context |
 | N.D2 | `DISFact.Chain.Ctx.apply` | `DISFact/Graphs/CDR.lean` | def | def |  |
 | N.D2 | `DISFact.Chain.Ctx.split` | `DISFact/Graphs/CDR.lean` | def | def |  |
