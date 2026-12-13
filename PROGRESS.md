@@ -168,6 +168,36 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h51 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | Pre-integrand of the right `ctQuark` handbag |
 | R.15a.3.p2j.h53 | `DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | The fixed-`η` pre-integrand identity, left side |
 | R.15a.3.p2j.h54 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityLift.lean` | theorem | proved | The fixed-`η` pre-integrand identity, right side |
+| R.15a.3.p2j.h55 | `DISFact.GE.solveLoops_eq_of_oneCut` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Solve loops with one loop and one cut line |
+| R.15a.3.p2j.h56 | `DISFact.GE.cutIdx_val_eq_zero` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h57 | `DISFact.GE.cutReps_get_of_oneCut` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h58 | `DISFact.GE.inv_mulVec_of_subsingleton` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h59 | `DISFact.GE.lineMomentum_assembleD_of_oneCut` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | The cut line is on shell |
+| R.15a.3.p2j.h61 | `DISFact.GE.lineMomentum_of_neg` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h62 | `DISFact.GE.lineMomentum_of_shift` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h63 | `DISFact.GE.termEvalDAt_base_of_oneCut` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Value at fixed light-front variables of a one-cut base term |
+| R.15a.3.p2j.h64 | `DISFact.GE.loopCoeff_eq_pm_one` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h65 | `DISFact.GE.lineMomentum_congr` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h66 | `DISFact.GE.lfMom` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | def | def | Light-front part of a line momentum |
+| R.15a.3.p2j.h67 | `DISFact.GE.lfMom_eq` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h68 | `DISFact.GE.handbag_moms` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Momenta of a handbag at the solved momenta |
+| R.15a.3.p2j.h69 | `DISFact.GE.integral_comp_affine_loop` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Affine change of variables |
+| R.15a.3.p2j.h70 | `DISFact.CtGraphs.loop_eq_of_loops_one` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h71 | `DISFact.CtGraphs.cutReps_ctHandbags` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h72 | `DISFact.CtGraphs.eikCoord_ctHandbags` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h73 | `DISFact.CtGraphs.coeff_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Conservation in the left `ctCurrent` handbag |
+| R.15a.3.p2j.h74 | `DISFact.CtGraphs.coeff_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Conservation in the right `ctCurrent` handbag |
+| R.15a.3.p2j.h75 | `DISFact.CtGraphs.coeff_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Conservation in the left `ctQuark` handbag |
+| R.15a.3.p2j.h76 | `DISFact.CtGraphs.coeff_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Conservation in the right `ctQuark` handbag |
+| R.15a.3.p2j.h77 | `DISFact.CtGraphs.legMom` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | def | def | Target-leg momentum of a handbag |
+| R.15a.3.p2j.h78 | `DISFact.CtGraphs.termEvalDAt_ctQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | The partner identity at fixed light-front variables, left side |
+| R.15a.3.p2j.h79 | `DISFact.CtGraphs.termEvalDAt_ctQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | The partner identity at fixed light-front variables, right side |
+| R.15a.3.p2j.h80 | `DISFact.CtGraphs.integral_termEvalDAt_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | The partner identity under the loop integral, left side |
+| R.15a.3.p2j.h81 | `DISFact.CtGraphs.integral_termEvalDAt_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | The partner identity under the loop integral, right side |
+| R.15a.3.p2j.h82 | `DISFact.CtGraphs.ctCoeff_ctHandbags` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | Counterterm coefficients of the handbags |
+| R.15a.3.p2j.h83 | `DISFact.CtGraphs.ctCoeff_ctQuark_eq_ctCurrent` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h84 | `DISFact.CtGraphs.termEvalDAt_eta_indep` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved |  |
+| R.15a.3.p2j.h85 | `DISFact.CtGraphs.tendsto_integral_mul_div_add_sI` | `DISFact/Assembly/PartnerIdentityMomenta.lean` | theorem | proved | The `±iη` factor drops out under the integral |
 | R.15a.3.p2f.h1 | `DISFact.CutGraph.wellFormed_relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h2 | `DISFact.CutGraph.IsDIS.relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h3 | `DISFact.CtGraphs.rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |

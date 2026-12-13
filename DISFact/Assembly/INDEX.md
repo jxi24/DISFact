@@ -144,6 +144,36 @@ R.15a.3.p2j.h50 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft | PartnerIdentityLi
 R.15a.3.p2j.h51 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight | PartnerIdentityLift.lean:584 | Pre-integrand of the right `ctQuark` handbag [GE.E26] at regulated direction `0`
 R.15a.3.p2j.h53 | DISFact.CtGraphs.preIntegrandD_ctQuarkLeft_eq | PartnerIdentityLift.lean:626 | The fixed-`η` pre-integrand identity, left side (B61 step 2)
 R.15a.3.p2j.h54 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_eq | PartnerIdentityLift.lean:648 | The fixed-`η` pre-integrand identity, right side (B61 step 2)
+R.15a.3.p2j.h55 | DISFact.GE.solveLoops_eq_of_oneCut | PartnerIdentityMomenta.lean:28 | Solve loops with one loop and one cut line
+R.15a.3.p2j.h56 | DISFact.GE.cutIdx_val_eq_zero | PartnerIdentityMomenta.lean:49 | With one cut line, the cut-line index type is a singleton
+R.15a.3.p2j.h57 | DISFact.GE.cutReps_get_of_oneCut | PartnerIdentityMomenta.lean:56 | With one cut line `c`, every cut-line index names `c`
+R.15a.3.p2j.h58 | DISFact.GE.inv_mulVec_of_subsingleton | PartnerIdentityMomenta.lean:63 | Inverse of a matrix on a one-point index type applied to a vector
+R.15a.3.p2j.h59 | DISFact.GE.lineMomentum_assembleD_of_oneCut | PartnerIdentityMomenta.lean:79 | The cut line is on shell at the solved momenta [GE.E14c] (four dimensions, `l...
+R.15a.3.p2j.h61 | DISFact.GE.lineMomentum_of_neg | PartnerIdentityMomenta.lean:115 | Line momenta of two half-edges with opposite coefficients are opposite
+R.15a.3.p2j.h62 | DISFact.GE.lineMomentum_of_shift | PartnerIdentityMomenta.lean:123 | Line momenta of two half-edges with equal loop coefficients differ by a multi...
+R.15a.3.p2j.h63 | DISFact.GE.termEvalDAt_base_of_oneCut | PartnerIdentityMomenta.lean:131 | Value at fixed light-front variables of a one-cut base term [GE.E29]
+R.15a.3.p2j.h64 | DISFact.GE.loopCoeff_eq_pm_one | PartnerIdentityMomenta.lean:166 | If every half-edge has loop-`j` coefficient `±` that of `h₀`, the coefficient...
+R.15a.3.p2j.h65 | DISFact.GE.lineMomentum_congr | PartnerIdentityMomenta.lean:174 | Half-edges with equal coefficients carry equal momenta
+R.15a.3.p2j.h66 | DISFact.GE.lfMom | PartnerIdentityMomenta.lean:182 | Light-front part of a line momentum at the light-front loop variables (it doe...
+R.15a.3.p2j.h67 | DISFact.GE.lfMom_eq | PartnerIdentityMomenta.lean:187 | With one loop, [R.15a.3.p2j.h66] is affine in the loop variables
+R.15a.3.p2j.h68 | DISFact.GE.handbag_moms | PartnerIdentityMomenta.lean:198 | Momenta of a handbag at the solved momenta
+R.15a.3.p2j.h69 | DISFact.GE.integral_comp_affine_loop | PartnerIdentityMomenta.lean:226 | Affine change of variables on one-point loop spaces
+R.15a.3.p2j.h70 | DISFact.CtGraphs.loop_eq_of_loops_one | PartnerIdentityMomenta.lean:267 | Any two loop indices of a one-loop graph agree
+R.15a.3.p2j.h71 | DISFact.CtGraphs.cutReps_ctHandbags | PartnerIdentityMomenta.lean:271 | The cut line of each counterterm handbag is half-edge `2`
+R.15a.3.p2j.h72 | DISFact.CtGraphs.eikCoord_ctHandbags | PartnerIdentityMomenta.lean:278 | No loop of a counterterm handbag is an eikonal-cut loop
+R.15a.3.p2j.h73 | DISFact.CtGraphs.coeff_ctCurrentLeft | PartnerIdentityMomenta.lean:290 | Conservation in the left `ctCurrent` handbag
+R.15a.3.p2j.h74 | DISFact.CtGraphs.coeff_ctCurrentRight | PartnerIdentityMomenta.lean:310 | Conservation in the right `ctCurrent` handbag (as [h73])
+R.15a.3.p2j.h75 | DISFact.CtGraphs.coeff_ctQuarkLeft | PartnerIdentityMomenta.lean:331 | Conservation in the left `ctQuark` handbag
+R.15a.3.p2j.h76 | DISFact.CtGraphs.coeff_ctQuarkRight | PartnerIdentityMomenta.lean:365 | Conservation in the right `ctQuark` handbag
+R.15a.3.p2j.h77 | DISFact.CtGraphs.legMom | PartnerIdentityMomenta.lean:399 | Target-leg momentum of a handbag at the light-front part `p` of the cut momentum
+R.15a.3.p2j.h78 | DISFact.CtGraphs.termEvalDAt_ctQuarkLeft_eq | PartnerIdentityMomenta.lean:405 | The partner identity at fixed light-front variables, left side ([GE.E29], B61...
+R.15a.3.p2j.h79 | DISFact.CtGraphs.termEvalDAt_ctQuarkRight_eq | PartnerIdentityMomenta.lean:453 | The partner identity at fixed light-front variables, right side (as [h78], wi...
+R.15a.3.p2j.h80 | DISFact.CtGraphs.integral_termEvalDAt_ctQuarkLeft | PartnerIdentityMomenta.lean:502 | The partner identity under the loop integral, left side ([GE.E29], [GE.E31a],...
+R.15a.3.p2j.h81 | DISFact.CtGraphs.integral_termEvalDAt_ctQuarkRight | PartnerIdentityMomenta.lean:541 | The partner identity under the loop integral, right side (as [h80])
+R.15a.3.p2j.h82 | DISFact.CtGraphs.ctCoeff_ctHandbags | PartnerIdentityMomenta.lean:582 | Counterterm coefficients of the handbags ([GE.15l], B61 step 2 (d))
+R.15a.3.p2j.h83 | DISFact.CtGraphs.ctCoeff_ctQuark_eq_ctCurrent | PartnerIdentityMomenta.lean:595 | With the Ward identity `δ₁ = δ₂` ([H2.w]) the partners have equal counterterm...
+R.15a.3.p2j.h84 | DISFact.CtGraphs.termEvalDAt_eta_indep | PartnerIdentityMomenta.lean:609 | A pre-integrand that does not depend on `η` (at regulated direction `dir`) gi...
+R.15a.3.p2j.h85 | DISFact.CtGraphs.tendsto_integral_mul_div_add_sI | PartnerIdentityMomenta.lean:621 | The `±iη` factor drops out under the integral ([R.15a.3.p2g] with the sign `s...
 R.15a.3.p2f.h1 | DISFact.CutGraph.wellFormed_relabel | PartnerIdentityRegroup.lean:22 | Relabelling preserves well-formedness
 R.15a.3.p2f.h2 | DISFact.CutGraph.IsDIS.relabel | PartnerIdentityRegroup.lean:57 | Relabelling preserves the DIS membership conditions [G.20]
 R.15a.3.p2f.h3 | DISFact.CtGraphs.rep | PartnerIdentityRegroup.lean:116 | The four counterterm handbags of flavor `f` ([R.15a.3.c1]–[R.15a.3.c4]), inde...
