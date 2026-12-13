@@ -39,7 +39,7 @@ theorem tendsto_const_mul_integral_neg_selfRatio {α : Type*} [MeasurableSpace �
     intro a
     rw [hF a η, selfRatio_eq]
     ring
-  show c * -(∫ a, F a 0 * (((LC.dot (V a) (V a) : ℝ) : ℂ) /
+  change c * -(∫ a, F a 0 * (((LC.dot (V a) (V a) : ℝ) : ℂ) /
       (((LC.dot (V a) (V a) : ℝ) : ℂ) + ((Chain.i0Sign b * η : ℝ) : ℂ) * Complex.I)) ∂μ) =
     c * ∫ a, -selfRatio b (V a) η * F a η ∂μ
   rw [← integral_neg]
@@ -51,7 +51,8 @@ theorem termEvalDAt_ctCurrentLeft_eta (f : Fin nf) (k : Kin nf) (hk : k.pdf = no
     (R : MomentumRouting (ctCurrentLeft f)) (ℓ : LoopMomenta (ctCurrentLeft f)) (η : ℝ) (ε : ℂ) :
     termEvalDAt (Term.base k R) false 0 0 ℓ η ε = termEvalDAt (Term.base k R) false 0 0 ℓ 0 ε :=
   termEvalDAt_eta_indep _ 0 (fun H hH η η' d => by
-    rw [preIntegrandD_ctCurrentLeft f k hk R H hH η d, preIntegrandD_ctCurrentLeft f k hk R H hH η' d])
+    rw [preIntegrandD_ctCurrentLeft f k hk R H hH η d,
+      preIntegrandD_ctCurrentLeft f k hk R H hH η' d])
     false 0 ℓ η 0 ε
 
 /-- **[R.15a.3.p2j.h89]** The value [GE.E29] of the right `ctCurrent` handbag does not depend on
@@ -112,6 +113,146 @@ theorem tendsto_integral_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = no
     (fun ℓ' η => termEvalDAt_ctCurrentRight_eta f k hk R' ℓ' η ε) hi hg h0
   exact L.congr' (Eventually.of_forall fun η =>
     (integral_termEvalDAt_ctQuarkRight f k hk R R' η ε).symm)
+
+/-- **[R.15a.3.p2j.h92] No UV subtraction on a loop through the target** ([GE.19a]): if a
+half-edge `h₀` at the target (with `h₀ < pair h₀`) has nonzero coefficient on every loop, then
+[GE.19a] `uvSubsOf R` is empty. -/
+theorem uvSubsOf_eq_nil_of_target {Γ : CutGraph nf} (R : MomentumRouting Γ) (h₀ : Fin Γ.g.nH)
+    (hT : Γ.g.kind (Γ.g.vtx h₀) = .target) (hlt : h₀ < Γ.g.pair h₀)
+    (hC : ∀ j, R.loopCoeff h₀ j ≠ 0) : uvSubsOf R = [] := by
+  unfold uvSubsOf
+  rw [List.filterMap_eq_nil_iff]
+  intro u _
+  dsimp only
+  split
+  · rfl
+  · rename_i hn
+    exfalso
+    apply hn
+    simp only [Bool.or_eq_true, List.any_eq_true]
+    left
+    refine ⟨h₀, ?_, ?_⟩
+    · simp [List.mem_filter, hlt, hC u]
+    · simp [hT]
+
+/-- **[R.15a.3.p2j.h93]** A base term with an empty `uvSub` list is the base term. -/
+theorem base_with_uvSub_nil {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) :
+    ({ Term.base k R with uvSub := [] } : Term Γ) = Term.base k R := rfl
+
+/-- **[R.15a.3.p2j.h94] The partner identity, left side, given the analytic inputs** (B61
+step 3): with `δ₁ = δ₂` at `ε` ([H2.w]), the integrability of the `ctCurrent` value [GE.E29]
+at `η = 0` and `k²` measurable and almost everywhere nonzero (for every routing), the summed values
+of the left `ctCurrent` labelling class and of its `ctQuark` partner cancel. -/
+theorem partner_sum_left_of {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ)
+    (hw : ct (.ctCurrent f 1) ε = ct (.ctQuark f 1) ε)
+    (hi : ∀ R' : MomentumRouting (ctCurrentLeft f),
+      Integrable (fun ℓ' => termEvalDAt (Term.base (disKin th ct T i x Q μ) R') false 0 0 ℓ' 0 ε)
+        (pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R'))))
+    (hg : ∀ R' : MomentumRouting (ctCurrentLeft f), Measurable fun ℓ' =>
+      LC.dot (legMom (disKin th ct T i x Q μ).q (lfMom R' (disKin th ct T i x Q μ).q 2 ℓ'))
+        (legMom (disKin th ct T i x Q μ).q (lfMom R' (disKin th ct T i x Q μ).q 2 ℓ')))
+    (h0 : ∀ R' : MomentumRouting (ctCurrentLeft f),
+      ∀ᵐ ℓ' ∂pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R')),
+      LC.dot (legMom (disKin th ct T i x Q μ).q (lfMom R' (disKin th ct T i x Q μ).q 2 ℓ'))
+        (legMom (disKin th ct T i x Q μ).q (lfMom R' (disKin th ct T i x Q μ).q 2 ℓ')) ≠ 0) :
+    ((labellings (ctCurrentLeft f)).card : ℂ) *
+        evalD D (disExpr th ct T (ctCurrentLeft f) i x Q μ) ε +
+      ((labellings (ctQuarkLeft f)).card : ℂ) *
+        evalD D (disExpr th ct T (ctQuarkLeft f) i x Q μ) ε = 0 := by
+  set k := disKin th ct T i x Q μ with hkdef
+  have hk : k.pdf = none := rfl
+  obtain ⟨R', hR', hS', hO'⟩ := routing_ctCurrentLeft f
+  obtain ⟨R, hR, hS, hO⟩ := routing_ctQuarkLeft f
+  have hu' : uvSubsOf R' = [] := uvSubsOf_eq_nil_of_target R' 0 rfl (by simp [Fin.lt_def])
+    (fun j => loopCoeff_ne_zero_of_pm R' j 0 (loopCoeff_pm_ctCurrentLeft f R' j))
+  have hu : uvSubsOf R = [] := uvSubsOf_eq_nil_of_target R 0 rfl (by simp [Fin.lt_def])
+    (fun j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctQuarkLeft f R j))
+  rw [evalD_disExpr_of_tree D ct T i x Q μ hR' hS' hO' ε,
+    evalD_disExpr_of_tree D ct T i x Q μ hR hS hO ε, hu, hu', base_with_uvSub_nil,
+    base_with_uvSub_nil]
+  set C := ∫ ℓ', termEvalDAt (Term.base k R') false 0 0 ℓ' 0 ε
+    ∂pinMeasure (pinPlus (Term.base k R')) with hCdef
+  have hC : limUnder (𝓝[>] (0 : ℝ))
+      (fun η : ℝ => ∫ ℓ', termEvalDAt (Term.base k R') false 0 0 ℓ' η ε
+      ∂pinMeasure (pinPlus (Term.base k R'))) = C := by
+    refine Tendsto.limUnder_eq (tendsto_const_nhds.congr' (Eventually.of_forall fun η => ?_))
+    exact integral_congr_ae (ae_of_all _ fun ℓ' =>
+      (termEvalDAt_ctCurrentLeft_eta f k hk R' ℓ' η ε).symm)
+  have hQ := (tendsto_integral_ctQuarkLeft f k hk R R' ε (hi R') (hg R') (h0 R')).limUnder_eq
+  rw [hC, hQ, (ctCoeff_ctHandbags f ε).1, (ctCoeff_ctHandbags f ε).2.2.1]
+  have hw' : (Term.base k R').kin.ct (.ctCurrent f 1) ε = (Term.base k R).kin.ct (.ctQuark f 1) ε :=
+    hw
+  have hcf : (ctCurrentLeft f).g.gPower - 2 * ctOrderSum (Γ := ctCurrentLeft f) =
+      (ctQuarkLeft f).g.gPower - 2 * ctOrderSum (Γ := ctQuarkLeft f) := by
+    simp [FGraph.gPower, ctOrderSum, Fin.sum_univ_succ, VertexKind.gPower, VertexKind.ctOrder]
+  have c1 : (labellings (ctCurrentLeft f)).card = Nat.factorial 3 * Nat.factorial 6 :=
+    card_labellings_rep f 0
+  have c2 : (labellings (ctQuarkLeft f)).card = Nat.factorial 4 * Nat.factorial 8 :=
+    card_labellings_rep f 2
+  rw [hw', hcf, c1, c2]
+  have h1 : (Nat.factorial 4 * Nat.factorial 8 : ℂ) ≠ 0 := by
+    exact_mod_cast (Nat.mul_pos (Nat.factorial_pos 4) (Nat.factorial_pos 8)).ne'
+  push_cast
+  field_simp
+  ring
+
+/-- **[R.15a.3.p2j.h95] The partner identity, right side, given the analytic inputs** (as
+[R.15a.3.p2j.h94]): under the same inputs, the summed values of the right `ctCurrent`
+labelling class and of its `ctQuark` partner cancel. -/
+theorem partner_sum_right_of {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μ : ℝ) (ε : ℂ)
+    (hw : ct (.ctCurrent f 1) ε = ct (.ctQuark f 1) ε)
+    (hi : ∀ R' : MomentumRouting (ctCurrentRight f),
+      Integrable (fun ℓ' => termEvalDAt (Term.base (disKin th ct T i x Q μ) R') false 0 0 ℓ' 0 ε)
+        (pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R'))))
+    (hg : ∀ R' : MomentumRouting (ctCurrentRight f), Measurable fun ℓ' =>
+      LC.dot (legMom (disKin th ct T i x Q μ).q (lfMom R' (disKin th ct T i x Q μ).q 2 ℓ'))
+        (legMom (disKin th ct T i x Q μ).q (lfMom R' (disKin th ct T i x Q μ).q 2 ℓ')))
+    (h0 : ∀ R' : MomentumRouting (ctCurrentRight f),
+      ∀ᵐ ℓ' ∂pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μ) R')),
+      LC.dot (legMom (disKin th ct T i x Q μ).q (lfMom R' (disKin th ct T i x Q μ).q 2 ℓ'))
+        (legMom (disKin th ct T i x Q μ).q (lfMom R' (disKin th ct T i x Q μ).q 2 ℓ')) ≠ 0) :
+    ((labellings (ctCurrentRight f)).card : ℂ) *
+        evalD D (disExpr th ct T (ctCurrentRight f) i x Q μ) ε +
+      ((labellings (ctQuarkRight f)).card : ℂ) *
+        evalD D (disExpr th ct T (ctQuarkRight f) i x Q μ) ε = 0 := by
+  set k := disKin th ct T i x Q μ with hkdef
+  have hk : k.pdf = none := rfl
+  obtain ⟨R', hR', hS', hO'⟩ := routing_ctCurrentRight f
+  obtain ⟨R, hR, hS, hO⟩ := routing_ctQuarkRight f
+  have hu' : uvSubsOf R' = [] := uvSubsOf_eq_nil_of_target R' 0 rfl (by simp [Fin.lt_def])
+    (fun j => loopCoeff_ne_zero_of_pm R' j 0 (loopCoeff_pm_ctCurrentRight f R' j))
+  have hu : uvSubsOf R = [] := uvSubsOf_eq_nil_of_target R 0 rfl (by simp [Fin.lt_def])
+    (fun j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctQuarkRight f R j))
+  rw [evalD_disExpr_of_tree D ct T i x Q μ hR' hS' hO' ε,
+    evalD_disExpr_of_tree D ct T i x Q μ hR hS hO ε, hu, hu', base_with_uvSub_nil,
+    base_with_uvSub_nil]
+  set C := ∫ ℓ', termEvalDAt (Term.base k R') false 0 0 ℓ' 0 ε
+    ∂pinMeasure (pinPlus (Term.base k R')) with hCdef
+  have hC : limUnder (𝓝[>] (0 : ℝ))
+      (fun η : ℝ => ∫ ℓ', termEvalDAt (Term.base k R') false 0 0 ℓ' η ε
+      ∂pinMeasure (pinPlus (Term.base k R'))) = C := by
+    refine Tendsto.limUnder_eq (tendsto_const_nhds.congr' (Eventually.of_forall fun η => ?_))
+    exact integral_congr_ae (ae_of_all _ fun ℓ' =>
+      (termEvalDAt_ctCurrentRight_eta f k hk R' ℓ' η ε).symm)
+  have hQ := (tendsto_integral_ctQuarkRight f k hk R R' ε (hi R') (hg R') (h0 R')).limUnder_eq
+  rw [hC, hQ, (ctCoeff_ctHandbags f ε).2.1, (ctCoeff_ctHandbags f ε).2.2.2]
+  have hw' : (Term.base k R').kin.ct (.ctCurrent f 1) ε = (Term.base k R).kin.ct (.ctQuark f 1) ε :=
+    hw
+  have hcf : (ctCurrentRight f).g.gPower - 2 * ctOrderSum (Γ := ctCurrentRight f) =
+      (ctQuarkRight f).g.gPower - 2 * ctOrderSum (Γ := ctQuarkRight f) := by
+    simp [FGraph.gPower, ctOrderSum, Fin.sum_univ_succ, VertexKind.gPower, VertexKind.ctOrder]
+  have c1 : (labellings (ctCurrentRight f)).card = Nat.factorial 3 * Nat.factorial 6 :=
+    card_labellings_rep f 1
+  have c2 : (labellings (ctQuarkRight f)).card = Nat.factorial 4 * Nat.factorial 8 :=
+    card_labellings_rep f 3
+  rw [hw', hcf, c1, c2]
+  have h1 : (Nat.factorial 4 * Nat.factorial 8 : ℂ) ≠ 0 := by
+    exact_mod_cast (Nat.mul_pos (Nat.factorial_pos 4) (Nat.factorial_pos 8)).ne'
+  push_cast
+  field_simp
+  ring
 
 end CtGraphs
 
