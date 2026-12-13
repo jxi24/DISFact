@@ -2049,17 +2049,21 @@ noncomputable def vertexFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ
       (Model.SM.bosonRule DiracModel4.g (4 * Real.pi) 1 (Γ.side v) (Γ.g.kind v) a x p).getD 0
 
 /-- **[GE.E10a] Dirac matrix of a quark line** whose outgoing half-edge (field `quark`) is `ho`:
-`ins(pair ho) · N · ins(ho)`, rows at the incoming end `pair ho` (see [GE.E10]). -/
+`ins(pair ho) · N · ins(ho)`, rows at the incoming end `pair ho` (see [GE.E10]).
+Cut numerator, old → new (B49 extension to [GE.E10a], project lead 2026-12-13): the slash of the
+outgoing-quark momentum `propMom ho` → the slash of the positive-energy momentum of the left
+half-edge [GE.E14f], whatever the fermion-flow orientation, as in [GE.E22]. -/
 noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     Matrix (Fin 4) (Fin 4) ℂ :=
   let hi := Γ.g.pair ho
   let tgt : Bool := Γ.g.kind (Γ.g.vtx ho) == .target || Γ.g.kind (Γ.g.vtx hi) == .target
   let cut : Bool := Canon.isCut Γ ho
   let left : Bool := Γ.side (Γ.g.vtx ho)
+  let hc := if left then ho else hi
   let pp : LC := t.propMom ho ℓ
   let N : Matrix (Fin 4) (Fin 4) ℂ :=
     if tgt then 1
-    else if cut then D4.γ (cvec pp)
+    else if cut then D4.γ (cvec (t.propMom hc ℓ))
     else (Chain.sideConj left Complex.I /
         Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pp)
   t.ins hi * N * t.ins ho
