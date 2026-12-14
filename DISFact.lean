@@ -63,6 +63,7 @@ import DISFact.Graphs.FlatMatPoly
 import DISFact.Graphs.ChainMatPoly
 import DISFact.Graphs.RegionMatPoly
 import DISFact.Graphs.GraphExprExamples
+import DISFact.Graphs.B58Check
 import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.WilsonLine
 import DISFact.Graphs.FermionChain
