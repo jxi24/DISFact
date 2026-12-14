@@ -55,6 +55,14 @@ theorem splitDR_const (r : ℕ) (c : ℂ) :
   splitDR_of_transverseDR_eq_zero fun s v => by
     rw [transverseDR, radialDRAny_const, mul_zero]
 
+/-- **[P0.U1e] (B37 (a2)) Integrands independent of the radial transverse variable are
+scaleless:** if `f(v, ρ) = g(v)` (e.g. a virtual-loop value independent of `l_T`), the regulated
+value is `0` off a discrete set. -/
+theorem splitDR_radial_const (r : ℕ) (g : EuclideanSpace ℝ (Fin r) → ℂ) :
+    splitDR r (fun v _ => g v) =ᶠ[codiscrete ℂ] fun _ => 0 :=
+  (splitDR_of_transverseDR_eq_zero fun s v => by
+    rw [transverseDR, radialDRAny_const, mul_zero]).2
+
 /-- **[P0.U1d]** Constants are good. -/
 theorem splitGood_const (r : ℕ) (c : ℂ) : SplitGood r (fun _ _ => c) :=
   ⟨⟨1, (splitDR_const r c).1⟩, fun _ => nonempty_radialAdmissible_const c⟩

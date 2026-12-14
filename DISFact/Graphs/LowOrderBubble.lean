@@ -248,7 +248,7 @@ theorem termEvalDBare_radial_eq_zero (t : Term Γ) (h0 : ∀ H η d, preIntegran
     (ε : ℂ) : termEvalDBare radialDimReg t ε = 0 := by
   have hA : ∀ hard dir lsq ℓ η ε, termEvalDAt t hard dir lsq ℓ η ε = 0 := by
     intro hard dir lsq ℓ η ε
-    simp only [termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero]
+    simp only [termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
   have hI : ∀ s, radialDimReg.integral s 2 (fun _ _ => (0 : ℂ)) = 0 := fun s =>
     congrFun (DR.splitDR_zero_fun 2) s
   unfold termEvalDBare
@@ -323,7 +323,7 @@ theorem termEval_eq_zero_of_preIntegrand (t : Term Γ) (huv : t.uvSub = [])
   simp only [termEval, huv, List.map_nil, List.sum_nil, sub_zero, Pi.zero_apply]
   split_ifs
   · rfl
-  · simp only [termEvalAt, h0, mul_zero, MeasureTheory.integral_zero]
+  · simp only [termEvalAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
     exact tendsto_const_nhds.limUnder_eq
 
 end GE

@@ -53,7 +53,32 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.c6 | `DISFact.CtGraphs.ctCurrentRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c7 | `DISFact.CtGraphs.ctQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c8 | `DISFact.CtGraphs.ctQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c10 | `DISFact.CtGraphs.antiCtCurrentLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow left current-counterterm handbag |
+| R.15a.3.c11 | `DISFact.CtGraphs.antiCtCurrentRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow right current-counterterm handbag |
+| R.15a.3.c12 | `DISFact.CtGraphs.antiCtQuarkLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow left quark-counterterm handbag |
+| R.15a.3.c13 | `DISFact.CtGraphs.antiCtQuarkRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow right quark-counterterm handbag |
+| R.15a.3.c14 | `DISFact.CtGraphs.antiCtCurrentLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c15 | `DISFact.CtGraphs.antiCtCurrentRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c16 | `DISFact.CtGraphs.antiCtQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c17 | `DISFact.CtGraphs.antiCtQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c9 | `DISFact.CtGraphs.labellings` | `DISFact/Assembly/CtGraphs.lean` | def | def | The labellings of a counterterm handbag |
+| R.15a.3.p2f.h17 | `DISFact.CtGraphs.repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h18 | `DISFact.CtGraphs.HasCtLeg` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h19 | `DISFact.CtGraphs.hasCtLeg_relabel` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h20 | `DISFact.CtGraphs.legKind` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h21 | `DISFact.CtGraphs.legSide` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h22 | `DISFact.CtGraphs.legField` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h23 | `DISFact.CtGraphs.hasCtLeg_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h24 | `DISFact.CtGraphs.hasCtLeg_repAll_ct` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h25 | `DISFact.CtGraphs.eq_of_hasCtLeg_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h26 | `DISFact.CtGraphs.eq_of_mem_labellings_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h27 | `DISFact.CtGraphs.repAll_mem_disGraphs` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h28 | `DISFact.CtGraphs.hasCt_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h29 | `DISFact.CtGraphs.sum_filter_eq_sum_labellings_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved | Regrouping by the eight labelling classes per flavor |
+| R.15a.3.p2f.h30 | `DISFact.CtGraphs.repAll_cases` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h31 | `DISFact.CtGraphs.sum_filter_eq_zero_of_pairs_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved | The partner pairs cancel the regrouped sum over eight classes |
+| R.15a.3.p2i.h1 | `DISFact.GE.ctOrderSum_relabel` | `DISFact/Assembly/CtHandbagRelabel.lean` | theorem | proved |  |
+| R.15a.3.p2i.h2 | `DISFact.GE.ctCoeff_relabel` | `DISFact/Assembly/CtHandbagRelabel.lean` | theorem | proved |  |
 | R.15c.1.h24 | `DISFact.tendsto_term_of_onShell` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | On-shell insertions are trivial |
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
@@ -128,6 +153,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Classification of the counterterm graphs at `gPower = 2` |
 | R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' values |
 | R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The partner identity |
+| R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The antiquark-flow partner identity |
 | R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The counterterm graphs' own values and region terms cancel |
 | R.15a.3.p2e | `DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The region terms of the counterterm graphs cancel in the sum |
 | R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Counterterm graphs cancel pairwise |
@@ -1273,6 +1299,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.U1b | `DISFact.DR.nonempty_radialAdmissible_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
 | P0.U1c | `DISFact.DR.radialDRAny_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
 | P0.U1 | `DISFact.DR.splitDR_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved | Constants are scaleless at every `r` |
+| P0.U1e | `DISFact.DR.splitDR_radial_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved | (B37 (a2)) Integrands independent of the radial transverse variable are scaleless |
 | P0.U1d | `DISFact.DR.splitGood_const` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
 | P0.U2a | `DISFact.DR.transverseDR_smul` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved |  |
 | P0.U2 | `DISFact.DR.splitGood_propagatorIntegrandC` | `DISFact/DimReg/SplitUVTerms.lean` | theorem | proved | Multiples of the translated complex-mass tadpole are good |
@@ -2139,6 +2166,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E13a | `DISFact.GE.opFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | PDF operator factor |
 | GE.E13 | `DISFact.GE.preIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The pre-integrand |
 | GE.E14b | `DISFact.GE.FreeLoop` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Free loops |
+| GE.E29g | `DISFact.GE.virtFree` | `DISFact/Graphs/GraphExpr.lean` | def | def | Virtual free loops |
 | GE.E14i | `DISFact.GE.freePart` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momenta before the cut step |
 | GE.E14 | `DISFact.GE.cutTarget` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell minus component of a cut line |
 | GE.E14h | `DISFact.GE.cutMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut matrix |
@@ -2155,6 +2183,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E14r | `DISFact.GE.ctCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Counterterm coefficient |
 | GE.E14s | `DISFact.GE.ctOrderSum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Total counterterm order |
 | GE.E15 | `DISFact.GE.termEvalAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d = 4` value at finite `i0 = η` |
+| GE.E15a | `DISFact.GE.termEvalAt_of_integrable` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E20 | `DISFact.GE.fmul` | `DISFact/Graphs/GraphExpr.lean` | def | def | Product of flat lines |
 | GE.E20a | `DISFact.GE.fone` | `DISFact/Graphs/GraphExpr.lean` | def | def | The unit flat line |
 | GE.E20b | `DISFact.GE.fsmul` | `DISFact/Graphs/GraphExpr.lean` | def | def | Scalar multiple of a flat line |
@@ -2242,6 +2271,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E31b | `DISFact.GE.pinMeasure_of_none` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E31c | `DISFact.GE.pinPlus_dis` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E29 | `DISFact.GE.termEvalDAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d`-dimensional value at fixed light-front variables and `i0 = η` |
+| GE.E29f | `DISFact.GE.termEvalDAt_of_integrable` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E29h | `DISFact.GE.termEvalDAt_of_virtFree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E30 | `DISFact.GE.uvRayInput` | `DISFact/Graphs/GraphExpr.lean` | def | def | Input `F` of the ray subtraction |
 | GE.E30a | `DISFact.GE.uvBarInput` | `DISFact/Graphs/GraphExpr.lean` | def | def | Input `Fbar` of the compensator |
 | GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Four-dimensional evaluation of one term |
@@ -2360,6 +2391,27 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | LF.19c | `DISFact.LF.lf_denom_eq` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved |  |
 | LF.20 | `DISFact.LF.integral_lfLoop` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | The `l⁻` integral of a virtual light-front loop |
 | LF.21 | `DISFact.LF.integral_lfLoop_eq_zero` | `DISFact/Graphs/LightFrontLoop.lean` | theorem | proved | Light-front support property |
+| LF.27 | `DISFact.LF.lfDamp` | `DISFact/Graphs/LightFrontMinus.lean` | def | def | Damping factor |
+| LF.27a | `DISFact.LF.minusValue` | `DISFact/Graphs/LightFrontMinus.lean` | def | def | The virtual-loop `l⁻` value |
+| LF.27b | `DISFact.LF.one_sub_ofReal_mul_I_ne_zero` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27c | `DISFact.LF.norm_one_sub_ofReal_mul_I_inv_le` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27d | `DISFact.LF.norm_lfDamp_le` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27d | `DISFact.LF.lfDamp_zero` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27d | `DISFact.LF.continuous_lfDamp_eps` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27d | `DISFact.LF.continuous_lfDamp_m` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27e | `DISFact.LF.tendsto_integral_lfDamp` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved | Integrable integrands |
+| LF.27e | `DISFact.LF.minusValue_eq_integral` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved | For an integrable integrand the virtual-loop value is the Lebesgue integral |
+| LF.27e | `DISFact.LF.minusValue_of_forall_false` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27e | `DISFact.LF.minusValue_of_isEmpty` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved | No free minus components |
+| LF.27f | `DISFact.LF.dampPole` | `DISFact/Graphs/LightFrontMinus.lean` | def | def | Pole of the damping factor |
+| LF.27f | `DISFact.LF.one_sub_eq_dampPole` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27g | `DISFact.LF.prod_erase_succ` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27g | `DISFact.LF.residue_cons_succ` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27h | `DISFact.LF.lfLoop_damped_eq` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved | The damped one-loop integrand |
+| LF.27i | `DISFact.LF.integral_lfLoop_damped` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved | The damped one-loop integral |
+| LF.27j | `DISFact.LF.tendsto_lfLoop_damped` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved | (B37 (a2)) The virtual-loop value of one light-front loop |
+| LF.27j | `DISFact.LF.minusValue_lfLoop` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
+| LF.27k | `DISFact.LF.minusValue_lfLoop_eq_integral` | `DISFact/Graphs/LightFrontMinus.lean` | theorem | proved |  |
 | R.15c.1.h50 | `DISFact.GE.photonBubble_legs` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved | Legs of a bubble |
 | R.15c.1.h51 | `DISFact.GE.findField_spec'` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
 | R.15c.1.h52 | `DISFact.GE.nextQuark_spec'` | `DISFact/Graphs/LowOrderBubble.lean` | theorem | proved |  |
@@ -2943,6 +2995,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33w.h13 | `DISFact.GE.pdfGraphValue_pdfTree_reduce` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved | The value of the tree graph as a `.tree` integral |
 | GE.E33w.h14 | `DISFact.GE.pinPlus_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
 | GE.E33w.h15 | `DISFact.GE.uniqueLoops_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | instance | def |  |
+| GE.E33w.h14a | `DISFact.GE.virtFree_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
 | GE.E33w.h16 | `DISFact.GE.cutReps_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
 | GE.E33w.h17 | `DISFact.GE.cutLoop_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |
 | GE.E33w.h18 | `DISFact.GE.cutJac_pdfTree` | `DISFact/Graphs/TreePdfCollins.lean` | theorem | proved |  |

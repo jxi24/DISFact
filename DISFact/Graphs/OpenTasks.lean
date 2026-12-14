@@ -81,7 +81,7 @@ theorem termEvalDBare_eq_zero_of_preIntegrandD (D : DimReg) (t : Term Γ)
   split_ifs
   · rfl
   · rw [htree]
-    simp only [termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero]
+    simp only [termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
     rw [tendsto_const_nhds.limUnder_eq, mul_zero]
 
 /-- **[GE.CZ2] A ghost tadpole has vanishing colour factor** (`f^{abb} = 0`): a ghost
