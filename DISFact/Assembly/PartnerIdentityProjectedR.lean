@@ -630,6 +630,153 @@ theorem hardMap_congr_of_oneCut {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term 
   rw [hp0', hαe, hct, hlm, hca, hL]
   simp
 
+/-- **[R.15a.3.p2j.h212]** On one-loop graphs, half-edges with equal coefficients carry equal
+momenta at equal loop momenta (cross-graph form of [R.15a.3.p2j.h65]). -/
+theorem lineMomentum_congr_oneLoop {Γ Γ' : CutGraph nf} (R : MomentumRouting Γ)
+    (R' : MomentumRouting Γ') (q : LC) (h : Fin Γ.g.nH) (h' : Fin Γ'.g.nH) (j0 : Fin Γ.g.loops)
+    (j0' : Fin Γ'.g.loops) (hj : ∀ j, j = j0) (hj' : ∀ j, j = j0')
+    (hl : R.loopCoeff h j0 = R'.loopCoeff h' j0') (hq : R.qCoeff h = R'.qCoeff h')
+    (L : FullLoop Γ) (L' : FullLoop Γ') (hL : L j0 = L' j0') :
+    lineMomentum R q h L = lineMomentum R' q h' L' := by
+  have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ.g.loops → M), ∑ j, g j = g j0 :=
+    fun _ _ g => Fintype.sum_eq_single j0 (fun j h => (h (hj j)).elim)
+  have hs' : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ'.g.loops → M), ∑ j, g j = g j0' :=
+    fun _ _ g => Fintype.sum_eq_single j0' (fun j h => (h (hj' j)).elim)
+  simp [lineMomentum, lcAdd, zlin, lcZsmul, hs, hs', hl, hq, hL]
+
+/-- **[R.15a.3.p2j.h213]** In `addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))` (the right `ctCurrent` projected term) the cut line `2` carries the
+collinear projection `(ℓ⁺, 0, 0_T)` of the loop momentum. -/
+theorem propMom_two_ctCurrentRight_h213 (f : Fin nf) (k : Kin nf) (R : MomentumRouting (ctCurrentRight f))
+    (L : FullLoop (ctCurrentRight f)) :
+    (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).propMom 2 L = lineMomentum R k.q 2 (fun j => ⟨(L j).plus, 0, 0⟩) := by
+  have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  have hin : ∀ j, j ∈ inflowLoops R {0} := by
+    intro j
+    simp only [inflowLoops, Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨3, by simp (config := {decide := true}) [hardAttach], ?_⟩
+    have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentRight f R j)
+    rcases loopCoeff_pm_ctCurrentRight f R j 3 with e | e <;> rw [e]
+    · exact h0
+    · exact neg_ne_zero.mpr h0
+  have hls : (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).lsub 2 = (hardSub R {0}).comp (MomSub.id _) := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hid : ∀ a b, MomSub.id (ctCurrentRight f) a b = if a = b then ⟨1, 1, 1⟩ else ⟨0, 0, 0⟩ := by
+    intro a b
+    rw [hj a b]
+    simp [MomSub.id]
+  have hr : (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).route = R := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hkq : (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin = k := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  rw [Term.propMom, hls, hr, hkq]
+  congr 1
+  funext j
+  have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin (ctCurrentRight f).g.loops → M), ∑ x, g x = g j :=
+    fun _ _ g => Fintype.sum_eq_single j (fun x h => (h (hj x j)).elim)
+  simp [MomSub.apply, CompScale.apply, MomSub.comp, hardSub, hin, CompScale.collinear, hid, hs]
+
+/-- **[R.15a.3.p2j.h214]** In `pairTermRight f k R` (the right `ctQuark` projected term) the cut line `2` carries the
+collinear projection `(ℓ⁺, 0, 0_T)` of the loop momentum. -/
+theorem propMom_two_ctQuarkRight_h214 (f : Fin nf) (k : Kin nf) (R : MomentumRouting (ctQuarkRight f))
+    (L : FullLoop (ctQuarkRight f)) :
+    (pairTermRight f k R).propMom 2 L = lineMomentum R k.q 2 (fun j => ⟨(L j).plus, 0, 0⟩) := by
+  have hj := loop_eq_of_loops_one (Γ := ctQuarkRight f) (by simp [FGraph.loops])
+  have hin : ∀ j, j ∈ inflowLoops R {0, 3} := by
+    intro j
+    simp only [inflowLoops, Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨3, by simp (config := {decide := true}) [hardAttach], ?_⟩
+    have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctQuarkRight f R j)
+    rcases loopCoeff_pm_ctQuarkRight f R j 3 with e | e <;> rw [e]
+    · exact h0
+    · exact neg_ne_zero.mpr h0
+  have hls : (pairTermRight f k R).lsub 2 = (hardSub R {0, 3}).comp (MomSub.id _) := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hid : ∀ a b, MomSub.id (ctQuarkRight f) a b = if a = b then ⟨1, 1, 1⟩ else ⟨0, 0, 0⟩ := by
+    intro a b
+    rw [hj a b]
+    simp [MomSub.id]
+  have hr : (pairTermRight f k R).route = R := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hkq : (pairTermRight f k R).kin = k := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  rw [Term.propMom, hls, hr, hkq]
+  congr 1
+  funext j
+  have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin (ctQuarkRight f).g.loops → M), ∑ x, g x = g j :=
+    fun _ _ g => Fintype.sum_eq_single j (fun x h => (h (hj x j)).elim)
+  simp [MomSub.apply, CompScale.apply, MomSub.comp, hardSub, hin, CompScale.collinear, hid, hs]
+
+/-- **[R.15a.3.p2j.h215] Pointwise partner identity of the projected right terms** ([GE.E29],
+[R.15a.3.p2j.h194], [R.15a.3.p2j.h211]): if the routings give the cut line `2` the same
+coefficients of the loop and of `q`, then at equal light-front loop variables the value of
+`T_{03}Γ` of the right `ctQuark` handbag is `−k²/(k² − iη)` times that of `T_{0}Γ` of its
+`ctCurrent` partner, up to the ratio of the labelling factors. -/
+theorem termEvalDAt_pairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (ctQuarkRight f)) (R' : MomentumRouting (ctCurrentRight f))
+    (j0 : Fin (ctQuarkRight f).g.loops) (j0' : Fin (ctCurrentRight f).g.loops)
+    (hca : R.loopCoeff 2 j0 = R'.loopCoeff 2 j0') (hcq : R.qCoeff 2 = R'.qCoeff 2)
+    (ℓ : LoopMomenta (ctQuarkRight f)) (ℓ' : LoopMomenta (ctCurrentRight f)) (hℓ : ℓ j0 = ℓ' j0')
+    (η : ℝ) (ε : ℂ) :
+    termEvalDAt (pairTermRight f k R) false 0 0 ℓ η ε =
+      (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
+        (-selfRatio false ((pairTermRight f k R).propMom 4
+          (hardMap (pairTermRight f k R) 0 0 ℓ 0).1) η) *
+          termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η ε := by
+  have hj := loop_eq_of_loops_one (Γ := ctQuarkRight f) (by simp [FGraph.loops])
+  have hj' := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  obtain ⟨C1, Q1, C3, Q3, -, -⟩ := coeff_ctQuarkRight f R
+  obtain ⟨C1', Q1', C3', Q3'⟩ := coeff_ctCurrentRight f R'
+  have ha : R.loopCoeff 2 j0 = 1 ∨ R.loopCoeff 2 j0 = -1 := by
+    have := loopCoeff_eq_pm_one R j0 0 (loopCoeff_pm_ctQuarkRight f R j0)
+    rwa [C3] at this
+  have hr : (pairTermRight f k R).route = R := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hr' : (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))).route = R' := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hkq : (pairTermRight f k R).kin = k := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hkq' : (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))).kin = k := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hα : plusCoeff (pairTermRight f k R) j0 2 ≠ 0 := by
+    rw [plusCoeff_pairTermRight]
+    rcases ha with h | h <;> simp [h]
+  have hαe : plusCoeff (pairTermRight f k R) j0 2 = plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) j0' 2 := by
+    rw [plusCoeff_pairTermRight, plusCoeff_target_ctCurrentRight, hca]
+  have hp0 : ∀ L L', (L j0).plus = 0 → (L' j0').plus = 0 →
+      (pairTermRight f k R).propMom 2 L = (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))).propMom 2 L' := by
+    intro L L' h1 h2
+    rw [propMom_two_ctQuarkRight_h214, propMom_two_ctCurrentRight_h213]
+    exact lineMomentum_congr_oneLoop R R' k.q 2 2 j0 j0' (hj · j0) (hj' · j0') hca hcq _ _
+      (by simp [h1, h2])
+  obtain ⟨h2eq, hLeq⟩ := hardMap_congr_of_oneCut (pairTermRight f k R) (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 2 2 j0 j0'
+    (hj · j0) (hj' · j0') (cutReps_ctHandbags f).2.2.2 (cutReps_ctHandbags f).2.1
+    (by rw [hr]; exact ha) (by rw [hr]; exact (eikCoord_ctHandbags f).2.2.2 R j0)
+    (by rw [hr']; exact (eikCoord_ctHandbags f).2.1 R' j0')
+    (hardPlus_pairTermRight f k R j0) (hardPlus_target_ctCurrentRight f k R' j0') hα hαe
+    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) hp0 ℓ ℓ' hℓ
+  have hvb : ∀ (Γ : CutGraph nf) (ρ : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
+    intro Γ ρ h L
+    simp [Term.vertexMom, Term.base, MomSub.id_apply]
+  have hm0 := lineMomentum_congr_oneLoop R R' k.q 0 0 j0 j0' (hj · j0) (hj' · j0')
+    (by rw [C3, C3', hca]) (by rw [Q3, Q3', hcq]) _ _ hLeq
+  have hm1 := lineMomentum_congr_oneLoop R R' k.q 1 1 j0 j0' (hj · j0) (hj' · j0')
+    (by rw [C1, C1', C3, C3', hca]) (by rw [Q1, Q1', Q3, Q3', hcq]) _ _ hLeq
+  have hcut := lineMomentum_congr_oneLoop R R' k.q 2 2 j0 j0' (hj · j0) (hj' · j0') hca hcq
+    (fun j => (⟨((hardMap (pairTermRight f k R) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
+    (fun j => (⟨((hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1 j).plus, 0, 0⟩ : LC)) (by simp [hLeq])
+  rw [termEvalDAt_pairTermRight, termEvalDAt_target_ctCurrentRight,
+    preIntegrandD_pairTermRight_eq f k hk R R' ⟨0, (hardMap (pairTermRight f k R) 0 0 ℓ 0).1, 0,
+      true⟩ ⟨0, (hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1, 0, true⟩ rfl rfl
+      (by rw [hvb, hvb]; exact hm0) (by rw [hvb, hvb]; exact hm1)
+      (by rw [propMom_two_ctQuarkRight_h214, propMom_two_ctCurrentRight_h213]; exact hcut),
+    h2eq]
+  have hpow : ((2 * Real.pi : ℂ) ^ (4 * (ctQuarkRight f).g.loops))⁻¹ =
+      ((2 * Real.pi : ℂ) ^ (4 * (ctCurrentRight f).g.loops))⁻¹ := by
+    simp [FGraph.loops]
+  rw [hpow]
+  ring
+
 end CtGraphs
 
 end DISFact
