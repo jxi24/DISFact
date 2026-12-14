@@ -4,6 +4,7 @@ import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLimit
+import DISFact.Assembly.PartnerIdentityProjectedHi
 import DISFact.Assembly.PartnerIdentityValues
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
@@ -581,7 +582,7 @@ theorem evalD_disExpr_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
       regionValueD ren.ct T Γ₀ i x Q μr ε := by
   sorry
 
-/-- **[R.15a.3.p2j] (TODO) The partner identity** (B53 route (i), B54 steps 3–4): for a valid
+/-- **[R.15a.3.p2j] The partner identity** (B53 route (i), B54 steps 3–4): for a valid
 MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` and `ε` near `0`, the
 labelling class of the `ctCurrent` handbag and that of its `ctQuark` partner (same side) have
 opposite summed values. Route: the chain of the `ctQuark` graph is `−k²/(k² + iη)` times the
@@ -698,9 +699,22 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
     filter_upwards [hQ] with ε hε
     rw [CtGraphs.evalD_target_ctQuarkLeft, CtGraphs.evalD_target_ctQuarkRight, add_zero, add_zero]
     exact hε
-  -- Remaining (B61 step 4): the values of `T_{0}Γ_cur` (`δ₁ ×` projected Born) and of `T_{03}Γ_q`
-  -- (`−δ₂ ×` projected Born after `η → 0`), on both sides.
-  sorry
+  -- (iv) the partner identity of the projected terms ([R.15a.3.p2j.h242], [h243]) with the
+  -- integrability of `T_{0}Γ_cur` ([R.15a.3.p2j.h252], [h255]) and `δ₁ = δ₂` ([H2.w]).
+  obtain ⟨Rl, hRl, -⟩ := CtGraphs.routing_ctQuarkLeft f
+  obtain ⟨Rr, hRr, -⟩ := CtGraphs.routing_ctQuarkRight f
+  obtain ⟨Rl', hRl', -⟩ := CtGraphs.routing_ctCurrentLeft f
+  obtain ⟨Rr', hRr', -⟩ := CtGraphs.routing_ctCurrentRight f
+  filter_upwards [eventually_ne_atTop (0 : ℝ)] with Q hQ
+  filter_upwards [hren.ct_ward f] with ε hw
+  have hA := neg_pos.2 (CtGraphs.disKin_q_plus_neg ren.ct T i Q μr x.2.1)
+  have hAP := CtGraphs.disKin_neg_q_plus_lt ren.ct T i Q μr x.2.1 x.2.2
+  exact ⟨CtGraphs.partner_sum_projected_left_of_integrable radialDimReg ren.ct T f i μr ε x.2.1 hQ
+      hw hRl hRl' (CtGraphs.integrable_termEvalDAt_target_ctCurrentLeft f _ rfl hT Rl' hRl' rfl hA
+        hAP ε),
+    CtGraphs.partner_sum_projected_right_of_integrable radialDimReg ren.ct T f i μr ε x.2.1 hQ
+      hw hRr hRr' (CtGraphs.integrable_termEvalDAt_target_ctCurrentRight f _ rfl hT Rr' hRr' rfl hA
+        hAP ε)⟩
 
 /-- **[R.15a.3.p2m] (TODO) The antiquark-flow partner identity** (B63, decision (A), project lead
 2026-12-14): [R.15a.3.p2j] for the antiquark-flow handbags [R.15a.3.c10]–[R.15a.3.c13]. Same route

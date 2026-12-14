@@ -152,7 +152,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2l | `DISFact.remainderUVValueD_ct_eq` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV value of a counterterm graph's remainder |
 | R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Classification of the counterterm graphs at `gPower = 2` |
 | R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' values |
-| R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The partner identity |
+| R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The partner identity |
 | R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The antiquark-flow partner identity |
 | R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The counterterm graphs' own values and region terms cancel |
 | R.15a.3.p2e | `DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The region terms of the counterterm graphs cancel in the sum |
@@ -297,6 +297,44 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h175 | `DISFact.CtGraphs.targetFactor_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
 | R.15a.3.p2j.h176 | `DISFact.CtGraphs.pairSpin_sum_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved |  |
 | R.15a.3.p2j.h177 | `DISFact.CtGraphs.preIntegrandD_ctCurrentLeft_target` | `DISFact/Assembly/PartnerIdentityProjected.lean` | theorem | proved | Pre-integrand of `T_{0}Γ` of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h244 | `DISFact.CtGraphs.lintegral_abs_deriv_inv_le` | `DISFact/Assembly/PartnerIdentityProjectedDecay.lean` | theorem | proved | One slice of the change of variables `p ↦ m = w/p + c` |
+| R.15a.3.p2j.h245 | `DISFact.CtGraphs.integrable_slope_slice` | `DISFact/Assembly/PartnerIdentityProjectedDecay.lean` | theorem | proved | Integrability of a slope-weighted slice family |
+| R.15a.3.p2j.h246 | `DISFact.CtGraphs.decay_two_le_prod` | `DISFact/Assembly/PartnerIdentityProjectedDecay.lean` | theorem | proved | The [H3] decay weight at `N = 2` of the handbag `![k̂, k̂]`, `k̂ = ⟨A, m, v⟩`, dominates a product |
+| R.15a.3.p2j.h247 | `DISFact.CtGraphs.integrable_slope_slice_of_decay` | `DISFact/Assembly/PartnerIdentityProjectedDecay.lean` | theorem | proved | Integrability of the projected handbag slice family from the decay bound |
+| R.15a.3.p2j.h248 | `DISFact.CtGraphs.continuous_handbagAmp_proj` | `DISFact/Assembly/PartnerIdentityProjectedDecay.lean` | theorem | proved | Continuity of the projected handbag amplitude |
+| R.15a.3.p2j.h249 | `DISFact.CtGraphs.exists_handbagAmp_proj_bound` | `DISFact/Assembly/PartnerIdentityProjectedDecay.lean` | theorem | proved | [H3] decay at the projected handbag |
+| R.15a.3.p2j.h250 | `DISFact.CtGraphs.hardMap_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2j.h251 | `DISFact.CtGraphs.hardMap_snd_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2j.h252 | `DISFact.CtGraphs.integrable_termEvalDAt_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved | Integrability of `T_{0}Γ` of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h253 | `DISFact.CtGraphs.hardMap_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2j.h254 | `DISFact.CtGraphs.hardMap_snd_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2j.h255 | `DISFact.CtGraphs.integrable_termEvalDAt_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved | Integrability of `T_{0}Γ` of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h256 | `DISFact.CtGraphs.disKin_neg_q_plus_lt` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2j.h219 | `DISFact.CtGraphs.qCoeff_two_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h220 | `DISFact.CtGraphs.qCoeff_two_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h221 | `DISFact.CtGraphs.termEvalDAt_target_ctCurrentRight_eta` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h222 | `DISFact.CtGraphs.evalD_target_ctCurrentRight_eq` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved | `T_{0}Γ` of the right `ctCurrent` handbag as a loop integral |
+| R.15a.3.p2j.h223 | `DISFact.CtGraphs.evalD_pairTermRight_eq` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved | `T_{03}Γ` of the right `ctQuark` handbag as a loop integral |
+| R.15a.3.p2j.h232 | `DISFact.CtGraphs.lineMomentum_congr_oneLoop_sign` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h233 | `DISFact.CtGraphs.assembleD_loop_congr_of_oneCut_sign` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h234 | `DISFact.CtGraphs.hardMap_congr_of_oneCut_sign` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h235 | `DISFact.CtGraphs.termEvalDAt_pairTermRight_eq_sign` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h236 | `DISFact.CtGraphs.termEvalDAt_pairTermLeft_eq_sign` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h237 | `DISFact.CtGraphs.propMom_four_hardMap_pairTermRight` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h238 | `DISFact.CtGraphs.measurable_projLeg_sq` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h239 | `DISFact.CtGraphs.finite_projLeg_sq_eq_zero` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h240 | `DISFact.CtGraphs.ae_projLeg_sq_ne_zero` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h224 | `DISFact.CtGraphs.integrable_of_comp_loop` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h225 | `DISFact.CtGraphs.partner_sum_projected_right_of` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved | The projected partner identity, right side, given the analytic inputs |
+| R.15a.3.p2j.h226 | `DISFact.CtGraphs.qCoeff_two_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h227 | `DISFact.CtGraphs.qCoeff_two_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h228 | `DISFact.CtGraphs.termEvalDAt_target_ctCurrentLeft_eta` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h229 | `DISFact.CtGraphs.evalD_target_ctCurrentLeft_eq` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved | `T_{0}Γ` of the left `ctCurrent` handbag as a loop integral |
+| R.15a.3.p2j.h230 | `DISFact.CtGraphs.evalD_pairTermLeft_eq` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved | `T_{03}Γ` of the left `ctQuark` handbag as a loop integral |
+| R.15a.3.p2j.h231 | `DISFact.CtGraphs.partner_sum_projected_left_of` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved | The projected partner identity, left side, given the analytic inputs |
+| R.15a.3.p2j.h241 | `DISFact.CtGraphs.propMom_six_hardMap_pairTermLeft` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h242 | `DISFact.CtGraphs.partner_sum_projected_right_of_integrable` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2j.h243 | `DISFact.CtGraphs.partner_sum_projected_left_of_integrable` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
 | R.15a.3.p2j.h178 | `DISFact.CtGraphs.projTr_add_smul` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved |  |
 | R.15a.3.p2j.h179 | `DISFact.CtGraphs.projTr_handbagMat` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved |  |
 | R.15a.3.p2j.h180 | `DISFact.CtGraphs.pairTermLeft` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | abbrev | def |  |
@@ -308,6 +346,36 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h186 | `DISFact.CtGraphs.vertexMom_pairTermRight` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved |  |
 | R.15a.3.p2j.h187 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_pair` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved | Pre-integrand of `T_{03}Γ` of the right `ctQuark` handbag |
 | R.15a.3.p2j.h188 | `DISFact.CtGraphs.termEvalDAt_of_isEmpty` | `DISFact/Assembly/PartnerIdentityProjectedQ.lean` | theorem | proved | Value at fixed light-front variables of a term without free loops |
+| R.15a.3.p2j.h189 | `DISFact.CtGraphs.pairHardMatD_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Hard matrix of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h190 | `DISFact.CtGraphs.colorFactorD_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h191 | `DISFact.CtGraphs.targetFactor_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h192 | `DISFact.CtGraphs.pairSpin_sum_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h193 | `DISFact.CtGraphs.preIntegrandD_ctCurrentRight_target` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Pre-integrand of `T_{0}Γ` of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h194 | `DISFact.CtGraphs.preIntegrandD_pairTermRight_eq` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Fixed-`η` pre-integrand identity for the projected right terms |
+| R.15a.3.p2j.h195 | `DISFact.CtGraphs.termEvalDAt_of_oneCut_hardPlus` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Value at fixed light-front variables of a one-cut `hardPlus` term |
+| R.15a.3.p2j.h196 | `DISFact.CtGraphs.hardPlus_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h197 | `DISFact.CtGraphs.plusCoeff_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h198 | `DISFact.CtGraphs.termEvalDAt_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Value at fixed light-front variables of `T_{0}Γ` of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h199 | `DISFact.CtGraphs.hardPlus_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h200 | `DISFact.CtGraphs.plusCoeff_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h201 | `DISFact.CtGraphs.termEvalDAt_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Value at fixed light-front variables of `T_{0}Γ` of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h202 | `DISFact.CtGraphs.hardPlus_pairTermLeft` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h203 | `DISFact.CtGraphs.plusCoeff_pairTermLeft` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h204 | `DISFact.CtGraphs.termEvalDAt_pairTermLeft` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Value at fixed light-front variables of `T_{03}Γ` of the left `ctQuark` handbag |
+| R.15a.3.p2j.h205 | `DISFact.CtGraphs.hardPlus_pairTermRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h206 | `DISFact.CtGraphs.plusCoeff_pairTermRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h207 | `DISFact.CtGraphs.termEvalDAt_pairTermRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Value at fixed light-front variables of `T_{03}Γ` of the right `ctQuark` handbag |
+| R.15a.3.p2j.h208 | `DISFact.CtGraphs.hardCut_isSome_of_oneCut` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h209 | `DISFact.CtGraphs.assembleD_loop_congr_of_oneCut` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h210 | `DISFact.CtGraphs.cutSlope_of_oneCut` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h211 | `DISFact.CtGraphs.hardMap_congr_of_oneCut` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Congruence of the on-shell hard kinematics |
+| R.15a.3.p2j.h212 | `DISFact.CtGraphs.lineMomentum_congr_oneLoop` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h213 | `DISFact.CtGraphs.propMom_two_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h214 | `DISFact.CtGraphs.propMom_two_pairTermRight` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h215 | `DISFact.CtGraphs.termEvalDAt_pairTermRight_eq` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Pointwise partner identity of the projected right terms |
+| R.15a.3.p2j.h216 | `DISFact.CtGraphs.propMom_two_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h217 | `DISFact.CtGraphs.propMom_two_pairTermLeft` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved |  |
+| R.15a.3.p2j.h218 | `DISFact.CtGraphs.termEvalDAt_pairTermLeft_eq` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Pointwise partner identity of the projected left terms |
 | R.15a.3.p2j.h126 | `DISFact.CtGraphs.isRegion_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h127 | `DISFact.CtGraphs.isRegion_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h128 | `DISFact.CtGraphs.isRegion_ctQuarkLeft_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
