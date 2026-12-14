@@ -3,6 +3,7 @@ name: disfact-routine
 description: Standing instructions for a DISFact agent doing routine work (bookkeeping, mechanical lemmas, index and notes upkeep, merges, easy proofs).
 model: sonnet
 effort: medium
+tools: Bash, Read, Edit, Write, Grep, Glob
 skills:
   - icer-build
   - pr-handoff
@@ -23,6 +24,6 @@ and the folder `CLAUDE.md` of the folder you edit. Your work reaches `main` only
 - Builds: only via skill `icer-build`; never `lake build` on the laptop, never the MCP `lean_build`.
 - Lookups: ask the `lean-explorer` agent ("where is X / signature of Y / lemma for Z") instead of reading large files;
   never read `GraphExpr.lean` or other large files whole. Read NOTES through `NOTES/*/INDEX.md`, then one entry.
-- Turn budget: aim for at most 60 tool calls; batch independent commands in one call. Then checkpoint with skill
+- Turn budget: at most 50 tool calls; batch independent commands and edits per build. At 50, checkpoint with skill
   `pr-handoff` (build, push, refresh the description) and stop with a report of at most 15 lines: pushed commits and
   build status, proved / sorry / TODO-def, how to resume, decisions needed (options + recommendation).
