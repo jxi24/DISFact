@@ -199,10 +199,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m.h21 | `DISFact.CtGraphs.antiCtQuarkRight_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h22 | `DISFact.CtGraphs.sum_regionTerm_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h23 | `DISFact.CtGraphs.sum_regionTerm_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h24 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h25 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h26 | `DISFact.CtGraphs.evalD_nested_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h27 | `DISFact.CtGraphs.evalD_nested_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h24 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved | Region sum of the left antiquark quark-counterterm handbag |
+| R.15a.3.p2m.h25 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved | Region sum of the right antiquark quark-counterterm handbag |
 | R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
 | R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
 | R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |

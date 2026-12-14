@@ -745,10 +745,8 @@ theorem ctHandbag_partner_sum_eq_zero_anti (ren : MSbarScheme th radialDimReg) (
     filter_upwards [hQ] with ε hε
     unfold regionValueD
     rw [CtGraphs.sum_regionTerm_antiCtCurrentLeft, CtGraphs.sum_regionTerm_antiCtCurrentRight,
-      CtGraphs.sum_regionTerm_antiCtQuarkLeft, CtGraphs.sum_regionTerm_antiCtQuarkRight,
-      CtGraphs.evalD_nested_antiCtQuarkLeft, CtGraphs.evalD_nested_antiCtQuarkRight,
-      CtGraphs.evalD_target_antiCtQuarkLeft, CtGraphs.evalD_target_antiCtQuarkRight]
-    simpa only [add_zero, sub_zero] using hε
+      CtGraphs.sum_regionTerm_antiCtQuarkLeft, CtGraphs.sum_regionTerm_antiCtQuarkRight]
+    exact hε
   have hP : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
           GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})

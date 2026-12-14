@@ -38,7 +38,8 @@ theorem isRegion_dual_fields (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) :
       attach_not_cut := fun s e he eq => h.attach_not_cut s e he ((hq e).mpr eq)
       target_one_quark := fun s e he e' he' eq eq' =>
         h.target_one_quark s e he e' he' ((hq e).mpr eq) ((hq e').mpr eq')
-      target_no_ghost := fun s e he eg => h.target_no_ghost s e he ((hg e).mpr eg) }
+      target_no_ghost := fun s e he eg => h.target_no_ghost s e he ((hg e).mpr eg)
+      no_target_selfEnergy := h.no_target_selfEnergy }
   · exact {
       target_mem := h.target_mem
       current_not_mem := h.current_not_mem
@@ -51,7 +52,8 @@ theorem isRegion_dual_fields (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) :
       attach_not_cut := fun s e he eq => h.attach_not_cut s e he ((hq e).mp eq)
       target_one_quark := fun s e he e' he' eq eq' =>
         h.target_one_quark s e he e' he' ((hq e).mp eq) ((hq e').mp eq')
-      target_no_ghost := fun s e he eg => h.target_no_ghost s e he ((hg e).mp eg) }
+      target_no_ghost := fun s e he eg => h.target_no_ghost s e he ((hg e).mp eg)
+      no_target_selfEnergy := h.no_target_selfEnergy }
 
 /-- **[R.15a.3.p2m.h17]** The geometric quark attachments do not depend on fermion-flow
 orientation. -/
@@ -295,9 +297,11 @@ theorem sum_regionTerm_antiCtCurrentLeft (D : DimReg) {th : QCDTheory} (ct : Cou
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
         (disExpr th ct T (antiCtCurrentLeft f) i x Q μr)) ε := by
   have hdual := CutGraph.isRegion_dual_fields (ctCurrentLeft f)
-  exact sum_regionTerm_of_one D ct T _ i x Q μr ε
-    ((hdual {0}).mpr (isRegion_ctCurrentLeft f))
-    (fun R => region_A_ctCurrentLeft f ⟨R.1, (hdual R.1).mp R.2⟩)
+  let r : Region (antiCtCurrentLeft f) := ⟨{0}, (hdual {0}).mpr (isRegion_ctCurrentLeft f)⟩
+  have hall : ∀ R : Region (antiCtCurrentLeft f), R = r := fun R =>
+    Subtype.ext (region_A_ctCurrentLeft f ⟨R.1, (hdual R.1).mp R.2⟩)
+  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_one _ _ r hall, LinearMap.toAddMonoidHom_coe]
+  rfl
 
 /-- **[R.15a.3.p2m.h23]** Sum of the region terms for [R.15a.3.c11]. -/
 theorem sum_regionTerm_antiCtCurrentRight (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
@@ -306,93 +310,43 @@ theorem sum_regionTerm_antiCtCurrentRight (D : DimReg) {th : QCDTheory} (ct : Co
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
         (disExpr th ct T (antiCtCurrentRight f) i x Q μr)) ε := by
   have hdual := CutGraph.isRegion_dual_fields (ctCurrentRight f)
-  exact sum_regionTerm_of_one D ct T _ i x Q μr ε
-    ((hdual {0}).mpr (isRegion_ctCurrentRight f))
-    (fun R => region_A_ctCurrentRight f ⟨R.1, (hdual R.1).mp R.2⟩)
+  let r : Region (antiCtCurrentRight f) := ⟨{0}, (hdual {0}).mpr (isRegion_ctCurrentRight f)⟩
+  have hall : ∀ R : Region (antiCtCurrentRight f), R = r := fun R =>
+    Subtype.ext (region_A_ctCurrentRight f ⟨R.1, (hdual R.1).mp R.2⟩)
+  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_one _ _ r hall, LinearMap.toAddMonoidHom_coe]
+  rfl
 
-/-- **[R.15a.3.p2m.h24]** Sum of the region terms for [R.15a.3.c12]. -/
+/-- **[R.15a.3.p2m.h24] Region sum of the left antiquark quark-counterterm handbag**
+[R.15a.3.c12]. Old → new (B65 (c), lead 2026-12-14): `T_{03}Γ + T_{0}Γ − T_{0}T_{03}Γ`
+→ `T_{03}Γ` (the target-only region `{0}` is excluded by [RG.5a], [R.15a.3.p2j.h128],
+[R.15a.3.p2j.h130]). -/
 theorem sum_regionTerm_antiCtQuarkLeft (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
     ∑ R, evalD D (regionTermExpr th ct T (antiCtQuarkLeft f) i x Q μr R) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-          (disExpr th ct T (antiCtQuarkLeft f) i x Q μr)) ε +
-        evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
-          (disExpr th ct T (antiCtQuarkLeft f) i x Q μr)) ε -
-        evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
-          (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-            (disExpr th ct T (antiCtQuarkLeft f) i x Q μr))) ε := by
+        (disExpr th ct T (antiCtQuarkLeft f) i x Q μr)) ε := by
   have hdual := CutGraph.isRegion_dual_fields (ctQuarkLeft f)
-  refine sum_regionTerm_of_two D ct T _ i x Q μr ε
-    ((hdual {0}).mpr (isRegion_ctQuarkLeft_target f))
-    ((hdual {0, 3}).mpr (isRegion_ctQuarkLeft_pair f)) ?_
-    (fun R => region_A_ctQuarkLeft f ⟨R.1, (hdual R.1).mp R.2⟩)
-  exact (by decide : ({0} : Finset (Fin 4)) ⊂ {0, 3})
+  let r : Region (antiCtQuarkLeft f) := ⟨{0, 3}, (hdual {0, 3}).mpr (isRegion_ctQuarkLeft_pair f)⟩
+  have hall : ∀ R : Region (antiCtQuarkLeft f), R = r := fun R =>
+    Subtype.ext (region_A_ctQuarkLeft f ⟨R.1, (hdual R.1).mp R.2⟩)
+  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_one _ _ r hall, LinearMap.toAddMonoidHom_coe]
+  rfl
 
-/-- **[R.15a.3.p2m.h25]** Sum of the region terms for [R.15a.3.c13]. -/
+/-- **[R.15a.3.p2m.h25] Region sum of the right antiquark quark-counterterm handbag**
+[R.15a.3.c13]. Old → new (B65 (c), lead 2026-12-14): `T_{03}Γ + T_{0}Γ − T_{0}T_{03}Γ`
+→ `T_{03}Γ` (the target-only region `{0}` is excluded by [RG.5a], [R.15a.3.p2j.h128],
+[R.15a.3.p2j.h130]). -/
 theorem sum_regionTerm_antiCtQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
     ∑ R, evalD D (regionTermExpr th ct T (antiCtQuarkRight f) i x Q μr R) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-          (disExpr th ct T (antiCtQuarkRight f) i x Q μr)) ε +
-        evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
-          (disExpr th ct T (antiCtQuarkRight f) i x Q μr)) ε -
-        evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
-          (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-            (disExpr th ct T (antiCtQuarkRight f) i x Q μr))) ε := by
+        (disExpr th ct T (antiCtQuarkRight f) i x Q μr)) ε := by
   have hdual := CutGraph.isRegion_dual_fields (ctQuarkRight f)
-  refine sum_regionTerm_of_two D ct T _ i x Q μr ε
-    ((hdual {0}).mpr (isRegion_ctQuarkRight_target f))
-    ((hdual {0, 3}).mpr (isRegion_ctQuarkRight_pair f)) ?_
-    (fun R => region_A_ctQuarkRight f ⟨R.1, (hdual R.1).mp R.2⟩)
-  exact (by decide : ({0} : Finset (Fin 4)) ⊂ {0, 3})
-
-set_option maxHeartbeats 1000000 in
-/-- **[R.15a.3.p2m.h26]** The nested antiquark approximation for [R.15a.3.c12] vanishes.
-Its two projections share a target line, so their flow positions are not strictly nested. -/
-theorem evalD_nested_antiCtQuarkLeft (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
-    evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
-      (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-        (disExpr th ct T (antiCtQuarkLeft f) i x Q μr))) ε = 0 := by
-  obtain ⟨R, hR, hS⟩ := routing_antiCtQuarkLeft f
-  have hc0 : openChain (Term.base (disKin th ct T i x Q μr) R) = some [1, 5, 3, 7] := by
-    simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
-      findField, List.finRange_succ, List.find?, List.filter, disKin, FieldKind.dual]
-  rw [disExpr, hR]
-  dsimp only
-  rw [Finsupp.linearCombination_single, one_smul, antiCtQuarkLeft_approxTerm,
-    Finsupp.linearCombination_single, one_smul, antiCtQuarkLeft_approxTerm_target, evalD_single, one_smul]
-  refine termEvalD_eq_zero_of_preIntegrandD D _ ?_ ?_ ?_ ε
-  · rfl
-  · exact hS
-  intro H η d
-  refine preIntegrandD_eq_zero_of_pairChain _ rfl (List.cons_ne_nil _ _) ?_ H η d
-  exact pairChain_eq_none_of _ [1, 5, 3, 7] ((openChain_congr _ _ rfl rfl).trans hc0) rfl
-    (pairCuts_nested_antiCtQuarkLeft f)
-
-set_option maxHeartbeats 1000000 in
-/-- **[R.15a.3.p2m.h27]** The nested antiquark approximation for [R.15a.3.c13] vanishes.
-Its two projections share a target line, so their flow positions are not strictly nested. -/
-theorem evalD_nested_antiCtQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
-    evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
-      (Finsupp.linearCombination ℂ (approxTerm {0, 3})
-        (disExpr th ct T (antiCtQuarkRight f) i x Q μr))) ε = 0 := by
-  obtain ⟨R, hR, hS⟩ := routing_antiCtQuarkRight f
-  have hc0 : openChain (Term.base (disKin th ct T i x Q μr) R) = some [1, 7, 5, 3] := by
-    simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
-      findField, List.finRange_succ, List.find?, List.filter, disKin, FieldKind.dual]
-  rw [disExpr, hR]
-  dsimp only
-  rw [Finsupp.linearCombination_single, one_smul, antiCtQuarkRight_approxTerm,
-    Finsupp.linearCombination_single, one_smul, antiCtQuarkRight_approxTerm_target, evalD_single, one_smul]
-  refine termEvalD_eq_zero_of_preIntegrandD D _ ?_ ?_ ?_ ε
-  · rfl
-  · exact hS
-  intro H η d
-  refine preIntegrandD_eq_zero_of_pairChain _ rfl (List.cons_ne_nil _ _) ?_ H η d
-  exact pairChain_eq_none_of _ [1, 7, 5, 3] ((openChain_congr _ _ rfl rfl).trans hc0) rfl
-    (pairCuts_nested_antiCtQuarkRight f)
+  let r : Region (antiCtQuarkRight f) := ⟨{0, 3}, (hdual {0, 3}).mpr (isRegion_ctQuarkRight_pair f)⟩
+  have hall : ∀ R : Region (antiCtQuarkRight f), R = r := fun R =>
+    Subtype.ext (region_A_ctQuarkRight f ⟨R.1, (hdual R.1).mp R.2⟩)
+  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_one _ _ r hall, LinearMap.toAddMonoidHom_coe]
+  rfl
 
 end CtGraphs
 
