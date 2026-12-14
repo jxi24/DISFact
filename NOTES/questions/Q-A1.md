@@ -60,3 +60,7 @@ proposed (Q = 1, μ_r = rr, ρ = rf/rr).
 `ContDiff ℝ ⊤` maps `ℝ → ℂ`, every `x ∈ (0,1)`. Partonic sums `partonicDISSum`/`partonicPDFSum`
 (order-two sums at `k = 2`, plain graph sums otherwise); renormalized partonic PDF paired with `φ`
 by nested `conv` (`partonicPDFRenConv`, mirrors `pdfRenEps`). [A.2], [A.3], [P5.1.h2] proved.
+
+**Approved (project lead, 2026-12-13):** the filled [A.1] `coeff` definition of PR #149 (`coeffRec` /
+`chooseCoeff` / `IsCoeffLimit`) is approved. With it, [A.3] and [P5.1.h2] hold by construction; the
+existence of the regular limit and the extension of the pairing to the PDFs (B37) are the content of [P4].
