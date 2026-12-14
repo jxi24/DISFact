@@ -213,6 +213,122 @@ theorem ctQuarkRight_mem_disGraphs (f : Fin nf) : ctQuarkRight f ∈ disGraphs n
       · exact ⟨2, f, rfl, .refl⟩
       · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 7, rfl, rfl⟩⟩ }
 
+/-- **[R.15a.3.c10] Antiquark-flow left current-counterterm handbag** for flavor `f`: the handbag
+[R.15a.3.c1] with the fermion flow reversed (every field replaced by its `dual`, same vertices,
+pairing and sides), as [H.B1] `antiHandbag` (B63, decision (A), project lead 2026-12-14). -/
+abbrev antiCtCurrentLeft (f : Fin nf) : CutGraph nf :=
+  ⟨{ (ctCurrentLeft f).g with field := fun h => ((ctCurrentLeft f).g.field h).dual }, (ctCurrentLeft f).side⟩
+
+/-- **[R.15a.3.c11] Antiquark-flow right current-counterterm handbag** for flavor `f`: the handbag
+[R.15a.3.c2] with the fermion flow reversed (every field replaced by its `dual`, same vertices,
+pairing and sides), as [H.B1] `antiHandbag` (B63, decision (A), project lead 2026-12-14). -/
+abbrev antiCtCurrentRight (f : Fin nf) : CutGraph nf :=
+  ⟨{ (ctCurrentRight f).g with field := fun h => ((ctCurrentRight f).g.field h).dual }, (ctCurrentRight f).side⟩
+
+/-- **[R.15a.3.c12] Antiquark-flow left quark-counterterm handbag** for flavor `f`: the handbag
+[R.15a.3.c3] with the fermion flow reversed (every field replaced by its `dual`, same vertices,
+pairing and sides), as [H.B1] `antiHandbag` (B63, decision (A), project lead 2026-12-14). -/
+abbrev antiCtQuarkLeft (f : Fin nf) : CutGraph nf :=
+  ⟨{ (ctQuarkLeft f).g with field := fun h => ((ctQuarkLeft f).g.field h).dual }, (ctQuarkLeft f).side⟩
+
+/-- **[R.15a.3.c13] Antiquark-flow right quark-counterterm handbag** for flavor `f`: the handbag
+[R.15a.3.c4] with the fermion flow reversed (every field replaced by its `dual`, same vertices,
+pairing and sides), as [H.B1] `antiHandbag` (B63, decision (A), project lead 2026-12-14). -/
+abbrev antiCtQuarkRight (f : Fin nf) : CutGraph nf :=
+  ⟨{ (ctQuarkRight f).g with field := fun h => ((ctQuarkRight f).g.field h).dual }, (ctQuarkRight f).side⟩
+
+/-- **[R.15a.3.c14]** The antiquark-flow left current-counterterm handbag [R.15a.3.c10] is a DIS cut
+graph with `gPower = 2`. -/
+theorem antiCtCurrentLeft_mem_disGraphs (f : Fin nf) : antiCtCurrentLeft f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    ctCurrentLeft_mem_disGraphs f : (ctCurrentLeft f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+          exact Multiset.cons_swap _ _ _
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+/-- **[R.15a.3.c15]** The antiquark-flow right current-counterterm handbag [R.15a.3.c11] is a DIS cut
+graph with `gPower = 2`. -/
+theorem antiCtCurrentRight_mem_disGraphs (f : Fin nf) : antiCtCurrentRight f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    ctCurrentRight_mem_disGraphs f : (ctCurrentRight f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+          exact Multiset.cons_swap _ _ _
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+/-- **[R.15a.3.c16]** The antiquark-flow left quark-counterterm handbag [R.15a.3.c12] is a DIS cut
+graph with `gPower = 2`. -/
+theorem antiCtQuarkLeft_mem_disGraphs (f : Fin nf) : antiCtQuarkLeft f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    ctQuarkLeft_mem_disGraphs f : (ctQuarkLeft f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+          exact Multiset.cons_swap _ _ _
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+/-- **[R.15a.3.c17]** The antiquark-flow right quark-counterterm handbag [R.15a.3.c13] is a DIS cut
+graph with `gPower = 2`. -/
+theorem antiCtQuarkRight_mem_disGraphs (f : Fin nf) : antiCtQuarkRight f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    ctQuarkRight_mem_disGraphs f : (ctQuarkRight f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+          exact Multiset.cons_swap _ _ _
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
 open Classical in
 /-- **[R.15a.3.c9] The labellings of a counterterm handbag** `Γ₀`: its relabellings [GE.E33y] by all
 vertex and half-edge permutations. -/
