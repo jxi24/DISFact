@@ -486,6 +486,76 @@ theorem integral_eq_of_lfMom_eq (R R' : MomentumRouting Γ) (q : LC) (c : Fin Γ
   exact (integral_congr_ae (ae_of_all _ fun ℓ => hF ℓ _ (hmatch ℓ))).trans
     (integral_comp_affine_loop j₀ hj j₀ hj F' s hs w)
 
+/-- **[R.15a.3.p2i.h27]** Transport of any half-edge of a species when its slot is unique. -/
+private theorem findField_unrelabel_of_le_one (v : Fin Γ.g.nV) (f : FieldKind nf) (n : ℕ)
+    (hu : ((hList Γ v).filter fun h => Γ.g.field h = f).length ≤ 1) :
+    findField (Γ.relabel σV σH) (σV v) f n = (findField Γ v f n).map σH := by
+  cases n with
+  | zero => exact findField_unrelabel v f hu
+  | succ n =>
+    have h := filter_perm_map (hList_relabel_perm Γ σV σH v)
+      (p := fun h => decide (Γ.g.field h = f))
+      (p' := fun h => decide ((Γ.relabel σV σH).g.field h = f))
+      (fun a => by erw [relabel_field])
+    have hl := h.length_eq.trans (List.length_map ..)
+    unfold findField
+    rw [List.getElem?_eq_none (by omega), List.getElem?_eq_none (by omega)]
+    rfl
+
+/-- **[R.15a.3.p2i.h28]** The slot half-edges [GE.E6b] of a vertex transport when every
+species occurs at most once there. -/
+theorem slotHE_unrelabel (v : Fin Γ.g.nV) (l : List (FieldKind nf)) (i : ℕ)
+    (hu : ∀ f, ((hList Γ v).filter fun h => Γ.g.field h = f).length ≤ 1) :
+    slotHE (Γ.relabel σV σH) (σV v) l i = (slotHE Γ v l i).map σH := by
+  unfold slotHE
+  cases l[i]? with
+  | none => rfl
+  | some f => exact findField_unrelabel_of_le_one v _ _ (hu _)
+
+/-- **[R.15a.3.p2i.h29]** The vertex colour factor [GE.E33ab.t27] at a transported assignment
+is the original one, at a vertex that is neither a PDF operator nor an eikonal vertex and
+carries each species at most once. -/
+theorem vertexColorFactor_unrelabel (t : Term Γ) (t' : Term (Γ.relabel σV σH))
+    (hkin : t'.kin = t.kin) (σ : Assign Γ) (v : Fin Γ.g.nV) (hop : isPdfOp (Γ := Γ) v = false)
+    (heik : Γ.g.kind v ≠ .eikonalG)
+    (hu : ∀ f, ((hList Γ v).filter fun h => Γ.g.field h = f).length ≤ 1) :
+    vertexColorFactor t' (fun e => σ (σH.symm e) : Assign (Γ.relabel σV σH)) (σV v) =
+      vertexColorFactor t σ v := by
+  have hop' : isPdfOp (Γ := Γ.relabel σV σH) (σV v) = false := by
+    unfold isPdfOp at hop ⊢
+    rw [relabel_kind]
+    exact hop
+  have hcol (e : Fin Γ.g.nH) :
+      col3 ((Γ.relabel σV σH).g.field (σH e)) (σ (σH.symm (σH e))).2 =
+        col3 (Γ.g.field e) (σ e).2 := by
+    change col3 (Γ.g.field (σH.symm (σH e))) (σ (σH.symm (σH e))).2 = _
+    rw [Equiv.symm_apply_apply]
+  have hadj (e : Fin Γ.g.nH) :
+      adjOf ((Γ.relabel σV σH).g.field (σH e)) (σ (σH.symm (σH e))).2 =
+        adjOf (Γ.g.field e) (σ e).2 := by
+    change adjOf (Γ.g.field (σH.symm (σH e))) (σ (σH.symm (σH e))).2 = _
+    rw [Equiv.symm_apply_apply]
+  unfold vertexColorFactor
+  rw [relabel_kind, relabel_side, hop', hop, hkin]
+  simp only [heik, ite_false, Bool.false_eq_true]
+  split_ifs with ht
+  · rfl
+  cases Model.SM.slotKinds (Γ.g.kind v) with
+  | none => rfl
+  | some l =>
+    dsimp only
+    rw [slotHE_unrelabel v l 1 hu, slotHE_unrelabel v l 0 hu]
+    generalize Model.SM.lineRule (V := Fin 4 → ℂ) ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
+      (4 * Real.pi) 1 0 (Γ.side v) (Γ.g.kind v) (fun _ => 0) (fun _ => 0) 0 = L
+    rcases L with _ | ⟨_, colF⟩ <;> cases slotHE Γ v l 1 <;> cases slotHE Γ v l 0 <;> try rfl
+    show colF _ _ _ = colF _ _ _
+    refine congr (congr (congrArg colF ?_) (hcol _)) (hcol _)
+    funext i
+    rw [slotHE_unrelabel v l i hu]
+    cases slotHE Γ v l i with
+    | none => rfl
+    | some h => exact hadj h
+
 end DISFact.GE
 
 namespace DISFact.CtGraphs
@@ -560,5 +630,73 @@ theorem closedFermionLoops_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : CutGr
     · intro h _
       simp [ha h]
   exact ⟨hzero _ hacyclic', hzero _ hacyclic⟩
+
+/-- **[R.15a.3.p2i.h34]** A list whose image is duplicate-free has at most one element of
+each image value. -/
+private theorem filter_length_le_one_of_nodup {α β : Type*} [DecidableEq β] (l : List α)
+    (g : α → β) (hn : (l.map g).Nodup) (b : β) :
+    (l.filter fun a => g a = b).length ≤ 1 := by
+  have h := List.nodup_iff_count_le_one.mp hn b
+  rw [List.count_eq_length_filter, List.filter_map, List.length_map] at h
+  exact (congrArg List.length (List.filter_congr fun a _ => by
+    by_cases hab : g a = b <;> simp [hab])).le.trans h
+
+/-- **[R.15a.3.p2i.h30]** Each line colour factor of a counterterm handbag is symmetric in
+the two half-edges of the line. -/
+theorem pairColorFactor_pair_ctHandbag {nf : ℕ} (f : Fin nf) {Γ : CutGraph nf}
+    (hΓ : Γ = ctCurrentLeft f ∨ Γ = ctCurrentRight f ∨ Γ = ctQuarkLeft f ∨ Γ = ctQuarkRight f ∨
+      Γ = antiCtCurrentLeft f ∨ Γ = antiCtCurrentRight f ∨ Γ = antiCtQuarkLeft f ∨
+      Γ = antiCtQuarkRight f)
+    (σ : Assign Γ) (h : Fin Γ.g.nH) :
+    pairColorFactor σ (Γ.g.pair h) = pairColorFactor σ h := by
+  rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    unfold pairColorFactor <;> fin_cases h <;> simp [FieldKind.dual] <;>
+    split_ifs <;> simp_all [eq_comm]
+
+/-- **[R.15a.3.p2i.h31]** The line part of the colour factor [GE.E25] of a relabelled
+counterterm handbag at the transported assignment is that of the handbag. -/
+theorem prod_pairColorFactor_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : CutGraph nf}
+    (hΓ : Γ = ctCurrentLeft f ∨ Γ = ctCurrentRight f ∨ Γ = ctQuarkLeft f ∨ Γ = ctQuarkRight f ∨
+      Γ = antiCtCurrentLeft f ∨ Γ = antiCtCurrentRight f ∨ Γ = antiCtQuarkLeft f ∨
+      Γ = antiCtQuarkRight f)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) (σ : Assign Γ) :
+    ∏ h ∈ Finset.univ.filter (fun h : Fin (Γ.relabel σV σH).g.nH =>
+      h < (Γ.relabel σV σH).g.pair h),
+        pairColorFactor (fun e => σ (σH.symm e) : Assign (Γ.relabel σV σH)) h =
+      ∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), pairColorFactor σ h := by
+  refine prod_pairColorFactor_unrelabel σ (fun h => ?_) (pairColorFactor_pair_ctHandbag f hΓ σ)
+  rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    fin_cases h <;> simp (config := {decide := true})
+
+/-- **[R.15a.3.p2i.h32]** Every vertex of a counterterm handbag carries each species at most
+once, and none is a PDF operator or an eikonal vertex. -/
+theorem slots_ctHandbag {nf : ℕ} (f : Fin nf) {Γ : CutGraph nf}
+    (hΓ : Γ = ctCurrentLeft f ∨ Γ = ctCurrentRight f ∨ Γ = ctQuarkLeft f ∨ Γ = ctQuarkRight f ∨
+      Γ = antiCtCurrentLeft f ∨ Γ = antiCtCurrentRight f ∨ Γ = antiCtQuarkLeft f ∨
+      Γ = antiCtQuarkRight f) (v : Fin Γ.g.nV) :
+    isPdfOp (Γ := Γ) v = false ∧ Γ.g.kind v ≠ .eikonalG ∧
+      ∀ f', ((hList Γ v).filter fun h => Γ.g.field h = f').length ≤ 1 := by
+  have hn : ((hList Γ v).map Γ.g.field).Nodup := by
+    rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      fin_cases v <;> simp (config := {decide := true}) [hList, List.finRange_succ, FieldKind.dual]
+  refine ⟨?_, ?_, filter_length_le_one_of_nodup _ _ hn⟩ <;>
+    rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    fin_cases v <;> simp (config := {decide := true}) [isPdfOp]
+
+/-- **[R.15a.3.p2i.h33]** The colour factor [GE.E25] of a relabelled counterterm handbag at
+the transported assignment is that of the handbag. -/
+theorem colorFactorD_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : CutGraph nf}
+    (hΓ : Γ = ctCurrentLeft f ∨ Γ = ctCurrentRight f ∨ Γ = ctQuarkLeft f ∨ Γ = ctQuarkRight f ∨
+      Γ = antiCtCurrentLeft f ∨ Γ = antiCtCurrentRight f ∨ Γ = antiCtQuarkLeft f ∨
+      Γ = antiCtQuarkRight f)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH))
+    (t : Term Γ) (t' : Term (Γ.relabel σV σH)) (hkin : t'.kin = t.kin) (σ : Assign Γ) :
+    colorFactorD t' (fun e => σ (σH.symm e) : Assign (Γ.relabel σV σH)) = colorFactorD t σ := by
+  refine (colorFactorD_eq_prod t' _).trans (Eq.trans ?_ (colorFactorD_eq_prod t σ).symm)
+  rw [prod_pairColorFactor_ctHandbag_relabel f hΓ]
+  congr 1
+  refine (Fintype.prod_equiv σV _ _ fun v => ?_).symm
+  obtain ⟨hop, heik, hu⟩ := slots_ctHandbag f hΓ v
+  exact (vertexColorFactor_unrelabel t t' hkin σ v hop heik hu).symm
 
 end DISFact.CtGraphs

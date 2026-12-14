@@ -100,9 +100,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2i.h21 | `DISFact.GE.pairColorFactor_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h22 | `DISFact.GE.prod_pairColorFactor_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h23 | `DISFact.GE.integral_eq_of_lfMom_eq` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h27 | `DISFact.GE.findField_unrelabel_of_le_one` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h28 | `DISFact.GE.slotHE_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h29 | `DISFact.GE.vertexColorFactor_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h24 | `DISFact.CtGraphs.quarkSlots_ctHandbag` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h25 | `DISFact.CtGraphs.openChain_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h26 | `DISFact.CtGraphs.closedFermionLoops_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h34 | `DISFact.CtGraphs.filter_length_le_one_of_nodup` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h30 | `DISFact.CtGraphs.pairColorFactor_pair_ctHandbag` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h31 | `DISFact.CtGraphs.prod_pairColorFactor_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h32 | `DISFact.CtGraphs.slots_ctHandbag` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h33 | `DISFact.CtGraphs.colorFactorD_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15c.1.h24 | `DISFact.tendsto_term_of_onShell` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | On-shell insertions are trivial |
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
