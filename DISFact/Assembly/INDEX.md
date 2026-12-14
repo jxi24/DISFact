@@ -627,3 +627,6 @@ R.15c.1.h38 | DISFact.uvSubsOf_eq_nil_of_lowOrder | UVCancelNonCt.lean:74 | No U
 R.15a.3.p3.h1 | DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil | UVCancelNonCt.lean:91 | No `uvSub` entry, no UV-subtraction value
 R.15a.3.p3.h2 | DISFact.remainderUVValueD_eq_sum_of_hasCt_false | UVCancelNonCt.lean:111 | Closed form of the UV-subtraction value without counterterm vertices
 R.15a.3.p3.h3 | DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder | UVCancelNonCt.lean:135 | The low-order case of [R.15a.3.p3]
+R.15a.3.p3.h5a | DISFact.uvSubValueD_congr | UVCancelTwo.lean:30 | Congruence of one UV subtraction value
+R.15a.3.p3.h5b | DISFact.uvSubValueD_eq_zero_of_not_integrable | UVCancelTwo.lean:43 | Non-integrable `l⁺` integrand, value `0`
+R.15a.3.E.h3 | DISFact.ct_oneLoop_eq_msbarDelta2 | UVCancelTwo.lean:56 | One-loop counterterm residues (counterterm side of the residue identity, B62...

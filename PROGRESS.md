@@ -650,6 +650,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
 | R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
 | R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
+| R.15a.3.p3.h5a | `DISFact.uvSubValueD_congr` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Congruence of one UV subtraction value |
+| R.15a.3.p3.h5b | `DISFact.uvSubValueD_eq_zero_of_not_integrable` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Non-integrable `l⁺` integrand, value `0` |
+| R.15a.3.E.h3 | `DISFact.ct_oneLoop_eq_msbarDelta2` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | One-loop counterterm residues |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
