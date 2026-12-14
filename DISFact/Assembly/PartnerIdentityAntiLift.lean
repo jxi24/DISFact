@@ -172,7 +172,7 @@ theorem sum_antiCtCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk, FieldKind.dual]
+          Term.base, hk, FieldKind.dual] <;> rfl
       unfold targetFactor
       rw [he]
       dsimp only [targetFactorOn]
@@ -247,7 +247,7 @@ theorem sum_antiCtCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk, FieldKind.dual]
+          Term.base, hk, FieldKind.dual] <;> rfl
       unfold targetFactor
       rw [he]
       dsimp only [targetFactorOn]
@@ -321,7 +321,7 @@ theorem sum_antiCtQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk, FieldKind.dual]
+          Term.base, hk, FieldKind.dual] <;> rfl
       unfold targetFactor
       rw [he]
       dsimp only [targetFactorOn]
@@ -399,7 +399,7 @@ theorem sum_antiCtQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk, FieldKind.dual]
+          Term.base, hk, FieldKind.dual] <;> rfl
       unfold targetFactor
       rw [he]
       dsimp only [targetFactorOn]
