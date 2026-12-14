@@ -36,6 +36,14 @@ def ftMap (t : FTerm V) : FTerm W := (t.1, t.2.map (Atom.map f))
 /-- **[G.38.E33]** Helper for the boost equivariance (`ftMap_snd`). -/
 @[simp] theorem ftMap_snd (t : FTerm V) : (ftMap f t).2 = t.2.map (Atom.map f) := rfl
 
+/-- **[G.38.E40]** Changing atom vectors preserves the nonzero-coefficient filter. -/
+theorem filter_ftMap (ts : List (FTerm V)) :
+    ((ts.map (ftMap f)).filter fun t => decide (t.1 ≠ 0)) =
+      (ts.filter fun t => decide (t.1 ≠ 0)).map (ftMap f) := by
+  rw [List.filter_map]
+  refine congrArg (fun p : FTerm V → Bool => (ts.filter p).map (ftMap f)) (funext fun t => ?_)
+  by_cases ht : t.1 = 0 <;> simp [Function.comp_def, ftMap_fst, ht]
+
 /-- **[G.38.E33]** `label?` does not see vectors. -/
 @[simp] theorem Atom.label?_map (a : Atom V) : (a.map f).label? = a.label? := by
   cases a <;> rfl
@@ -579,11 +587,14 @@ theorem flatMatD_weighted {V : Type*} (H : HardSplit Γ) (hx : H.extra = false) 
     (hk : ∀ t ∈ ts, (t.2.map (Chain.Atom.wt ω)).sum = k) :
     flatMatD H d (ts.map (Chain.ftMap fun x => ρ ^ ω x • Chain.boostV ρ (g x))) =
       ρ ^ k • (Chain.spinB ρ * flatMatD H d (ts.map (Chain.ftMap g)) * Chain.spinBinv ρ) := by
-  have h := Chain.uncrossSplit_weighted hρ d ω k g ts hk
-  simp only [flatMatD, hx, Bool.false_eq_true, if_false]
+  let ps := ts.filter fun t => decide (t.1 ≠ 0)
+  have h := Chain.uncrossSplit_weighted hρ d ω k g ps
+    (fun t ht => hk t (List.mem_of_mem_filter ht))
+  simp only [flatMatD, hx, Bool.false_eq_true, ite_false, Chain.filter_ftMap]
+  refold_let ps
   rcases hA : Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d
-      (ts.map (Chain.ftMap fun x => ρ ^ ω x • Chain.boostV ρ (g x))) with _ | ⟨a₀, a₁⟩ <;>
-    rcases hB : Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d (ts.map (Chain.ftMap g)) with
+      (ps.map (Chain.ftMap fun x => ρ ^ ω x • Chain.boostV ρ (g x))) with _ | ⟨a₀, a₁⟩ <;>
+    rcases hB : Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d (ps.map (Chain.ftMap g)) with
       _ | ⟨b₀, b₁⟩ <;>
     rw [hA, hB] at h <;>
     simp only [Option.map_none, Option.map_some, reduceCtorEq, Option.some.injEq,

@@ -1513,8 +1513,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | LF.18d | `DISFact.LF.log_ofReal_sub_eq` | `DISFact/Foundations/Residue.lean` | lemma | proved |  |
 | LF.16 | `DISFact.LF.tendsto_log_sub_log` | `DISFact/Foundations/Residue.lean` | theorem | proved | The symmetric integral of a single pole |
 | G.35b | `DISFact.LF.integral_rational_eq_residue_sum` | `DISFact/Foundations/Residue.lean` | theorem | proved | Real-line integral of a rational function by residues |
+| GE.E24g.b58 | `DISFact.GE.vertexCorrLeft_matrix` | `DISFact/Graphs/B58Check.lean` | theorem | proved |  |
 | G.38.E33 | `DISFact.Chain.Atom.map` | `DISFact/Graphs/BoostEquivariance.lean` | def | def |  |
 | G.38.E33 | `DISFact.Chain.ftMap` | `DISFact/Graphs/BoostEquivariance.lean` | def | def |  |
+| G.38.E33 | `DISFact.Chain.filter_ftMap` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved |  |
 | G.38.E33 | `DISFact.Chain.filterMap_label?_map` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved |  |
 | G.38.E33 | `DISFact.Chain.pickLabel_map` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved |  |
 | G.38.E33 | `DISFact.Chain.freshLabel_map` | `DISFact/Graphs/BoostEquivariance.lean` | theorem | proved |  |
@@ -1676,6 +1678,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h148 | `DISFact.Chain.eval_toWord_zero` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
 | R.15c.1.h149 | `DISFact.Chain.uncrossSplitEps_labelFree` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
 | R.15c.1.h149 | `DISFact.Chain.uncrossSplitEps_snd_four` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h150 | `DISFact.GE.mapM_sublist_of_some` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h150 | `DISFact.GE.uncrossSplitEps_isSome_of_sublist` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
+| R.15c.1.h150 | `DISFact.GE.eval_toWord_elim_filter_zero` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
 | R.15c.1.h150 | `DISFact.GE.flatMatD_four_extra` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved | [GE.E24g] at `d = 4`, scheme `r = 2` |
 | R.15c.1.h151 | `DISFact.GE.flatMatD_four_extra_semF` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved | [GE.E24g] at `d = 4` is the four-dimensional index sum |
 | R.15c.1.h152 | `DISFact.GE.fval0` | `DISFact/Graphs/BridgeLine.lean` | def | def | Four-dimensional value of a flat line at `l̸_T = 0` |
@@ -2198,7 +2203,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E24i | `DISFact.GE.ctVertexLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Counterterm vertex as a flat line |
 | GE.E24f | `DISFact.GE.chainElemsD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Factors of a piece of fermion chain |
 | GE.E24d | `DISFact.GE.chainLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The flat line of the chain |
-| GE.E24g | `DISFact.GE.flatMatD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Reduction of a flat line to a `4 × 4` matrix |
+| GE.E24g | `DISFact.GE.flatMatD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `4 × 4` Dirac matrix of a flat line |
 | GE.E24h | `DISFact.GE.flatMatD_vec` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | A single slashed vector passes the pipeline unchanged |
 | GE.E24e | `DISFact.GE.chainMatD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of the chain in `d` dimensions |
 | GE.E24j | `DISFact.GE.tgtGluonReps` | `DISFact/Graphs/GraphExpr.lean` | def | def | Gluon lines at the target |

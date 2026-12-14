@@ -59,9 +59,11 @@ B52 | open | Full-numerator quark real-emission and vertex checks still need gra
 B53 | decided-work-open | R.15a.3 pole cancellation: needs a closed form for counterterm-graph values and δ₁ = δ₂ per flavor (W.1 needs a single-flavor target); domination reduction proved (h11–h13) | NOTES/blockers/B53.md
 B54 | decided-work-open | R.15a.3.p2 counterterm graphs cancel only after η → 0 under the integral; false for an irregular target amplitude (needs hT : T.CollinearScaling) | NOTES/blockers/B54.md
 B55 | resolved | B41 item (1): the expansion with the full regular multiplier under the plus sign omits a finite endpoint delta | NOTES/blockers/B55.md
+B58 | decided-work-open | (b) [GE.E24g] drops zero-coefficient words for every caller (lead 2026-12-09, reconfirmed 2026-12-14); zero-weight longitudinal words make the Dirac reducer discard the Feynman-gauge vertex triangle | NOTES/blockers/B58.md
 B59 | resolved | B41 item (2): contracted-numerator radial scaling for the active one-loop PDF branches | NOTES/blockers/B59.md
 B60 | decided-work-open | R.15c.1 false at k = 1 while [GE.15] gives target-gluon graphs d-value 0; decided (a): extend [GE.15]/[GE.E24] | NOTES/blockers/B60.md
 B61 | decided-work-open | R.15c.1 / p2j: pair-projected region terms; decisions in B61.md, live progress in B61-p2j.md and B61-r15c1.md, history in NOTES/archive/B61-progress-2026-12.md | NOTES/blockers/B61.md
 
 B62 | decided-work-open | (b) uvSub only on unapproximated term (lead 2026-12-14); R.15a.3.p3 work plan: k ≤ 1 proved (h1–h3); k = 2 vertex/self-energy pole cancellation needs uvBarInput closed forms; paper check: region-term UV poles do not pair (T₁V rapidity 1/l⁺, T₀S/T₁S at k̂²=0 give 1/η); Lebesgue l⁻ integral of degree n−1 numerators is 0 (all k = 2 terms); options (b)/(c) | NOTES/blockers/B62.md
 B63 | decided-work-open | (A) antiquark ct handbags c10–c13 (lead 2026-12-14); R.15a.3.p2h false as stated: antiquark-flow counterterm handbags (fields dual) are not excluded by hnot and have nonzero value; Lean check in NOTES/blockers/B63/ | NOTES/blockers/B63.md
+B64 | open | N.U11 and N.E1 stop at four transverse slashes in the covariant-gauge vertex graph (off P5.1's path: Feynman gauge) | NOTES/blockers/B64.md
