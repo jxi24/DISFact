@@ -108,6 +108,69 @@ variable {nf : ℕ} {Γ : CutGraph nf}
 
 open Chain
 
+open scoped List
+
+/-- **[R.15c.1.h150]** A successful option traversal also succeeds on a sublist,
+and its results occur in the same order. -/
+private theorem mapM_sublist_of_some {α β : Type*} {f : α → Option β}
+    {xs ys : List α} (h : xs <+ ys) {zs : List β} (hm : ys.mapM f = some zs) :
+    ∃ ws, xs.mapM f = some ws ∧ ws <+ zs := by
+  induction h generalizing zs with
+  | slnil => cases hm; exact ⟨[], rfl, List.Sublist.slnil⟩
+  | cons a _ ih =>
+    simp only [List.mapM_cons, Option.bind_eq_bind, Option.bind_eq_some_iff,
+      Option.pure_def, Option.some.injEq] at hm
+    obtain ⟨b, _, bs, hbs, rfl⟩ := hm
+    obtain ⟨ws, hw, hs⟩ := ih hbs
+    exact ⟨ws, hw, hs.cons b⟩
+  | cons_cons a _ ih =>
+    simp only [List.mapM_cons, Option.bind_eq_bind, Option.bind_eq_some_iff,
+      Option.pure_def, Option.some.injEq] at hm
+    obtain ⟨b, hb, bs, hbs, rfl⟩ := hm
+    obtain ⟨ws, hw, hs⟩ := ih hbs
+    exact ⟨b :: ws, by simp [List.mapM_cons, hb, hw], hs.cons_cons b⟩
+
+/-- **[R.15c.1.h150]** Deleting terms cannot cause a successful reduction to fail. -/
+private theorem uncrossSplitEps_isSome_of_sublist {V : Type*} {n nb e₁ e₂ : V} {d : ℂ}
+    {xs ys : List (FTerm V)} (hs : xs <+ ys) {w₀ w₁ : List (FTerm V)}
+    (hy : uncrossSplitEps n nb e₁ e₂ d ys = some (w₀, w₁)) :
+    ∃ p, uncrossSplitEps n nb e₁ e₂ d xs = some p := by
+  unfold uncrossSplitEps at hy ⊢
+  rcases hm : ys.mapM (cdrTermEps n nb e₁ e₂ d) with _ | parts <;> rw [hm] at hy
+  · cases hy
+  obtain ⟨ps, hp, hps⟩ := mapM_sublist_of_some hs hm
+  rw [hp]
+  dsimp only at hy ⊢
+  split_ifs at hy with h
+  have sub (f : _ → List (FTerm V)) :
+      ((ps.map f).flatten.flatMap fun t => elimN d t.2.length t) <+
+        ((parts.map f).flatten.flatMap fun t => elimN d t.2.length t) :=
+    ((hps.map f).flatten).flatMap _
+  have hall := (List.all_eq_true.mp h)
+  have h' := List.all_eq_true.mpr fun t ht =>
+    hall t (((sub Prod.fst).append (sub Prod.snd)).subset ht)
+  rw [ite_eq_left h']
+  exact ⟨_, rfl⟩
+
+/-- **[R.15c.1.h150]** Pair elimination and evaluation are insensitive to
+zero coefficients in the input list. -/
+private theorem eval_toWord_elim_filter_zero {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {d : ℂ} {A : Type*} [Ring A] [Algebra ℂ A]
+    (D : DiracTraceRules d V A) (ts : List (FTerm V)) :
+    (toWord ((ts.filter fun t => decide (t.1 ≠ 0)).flatMap
+      fun t => elimN d t.2.length t)).eval D =
+    (toWord (ts.flatMap fun t => elimN d t.2.length t)).eval D := by
+  have evalAppend (xs ys : List (FTerm V)) :
+      (toWord (xs ++ ys)).eval D = (toWord xs).eval D + (toWord ys).eval D := by
+    simp [toWord, eval_wsum, List.sum_append]
+  induction ts with
+  | nil => rfl
+  | cons t ts ih =>
+    simp only [ne_eq, decide_not] at ih ⊢
+    by_cases ht : t.1 = 0
+    · simp [List.filter_cons, ht, evalAppend, eval_toWord_zero D _ (elimN_zero_coeff d _ t ht), ih]
+    · simp [List.filter_cons, ht, evalAppend, ih]
+
 /-- **[R.15c.1.h150] [GE.E24g] at `d = 4`, scheme `r = 2`:** when the pipeline succeeds, the
 flat-line reduction is the value of the pair elimination of the terms without `l̸_ε`; the
 `l_ε²` part drops out whatever `H.lsq`. -/
@@ -116,9 +179,19 @@ theorem flatMatD_four_extra (H : HardSplit Γ) (hx : H.extra = true)
     (h : uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 4 ts = some (w₀, w₁)) :
     flatMatD H 4 ts = (toWord ((ts.filter fun t => ltCount t.2 = 0).flatMap
       fun t => elimN 4 t.2.length t)).eval (DiracModelD.rules 4) := by
-  simp only [flatMatD, hx, ↓reduceIte, h]
-  rw [eval_toWord_zero _ w₁ (uncrossSplitEps_snd_four h), smul_zero, add_zero,
-    uncrossSplitEps_fst h]
+  let ps := ts.filter fun t => decide (t.1 ≠ 0)
+  obtain ⟨⟨u₀, u₁⟩, hu⟩ := uncrossSplitEps_isSome_of_sublist
+    (show ps <+ ts from List.filter_sublist) h
+  simp only [flatMatD, hx, ↓reduceIte]
+  refold_let ps
+  rw [hu]
+  dsimp only
+  rw [eval_toWord_zero _ u₁ (uncrossSplitEps_snd_four hu), smul_zero, add_zero,
+    uncrossSplitEps_fst hu]
+  have hf : ps.filter (fun t => decide (ltCount t.2 = 0)) =
+      (ts.filter fun t => decide (ltCount t.2 = 0)).filter (fun t => decide (t.1 ≠ 0)) := by
+    simp only [ps, List.filter_filter, Bool.and_comm]
+  rw [hf, eval_toWord_elim_filter_zero]
 
 /-- **[R.15c.1.h151] [GE.E24g] at `d = 4` is the four-dimensional index sum:** in the scheme
 `r = 2`, if the pipeline succeeds and every term without `l̸_ε` carries the labels `ℓs t`, each

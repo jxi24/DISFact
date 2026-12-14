@@ -30,8 +30,8 @@ theorem flatMatD_metric_lT {Γ : CutGraph nf} (H : HardSplit Γ) (j : ℕ) (d c 
     simp [Chain.elimN, Chain.pickLabel, List.filterMap, Chain.innermost, Chain.Atom.label?,
       Chain.elimTerm, Chain.splitPair, Chain.splitAux, Chain.Atom.hasLabel, Chain.cpair,
       Chain.cpairRev]
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
       Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, he, ← sub_smul,
       mul_sub, ← sub_eq_add_neg, List.countP_cons]
@@ -40,8 +40,8 @@ theorem flatMatD_metric_lT {Γ : CutGraph nf} (H : HardSplit Γ) (j : ℕ) (d c 
 theorem flatMatD_momenta_lT {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ) (P v : Fin 4 → ℂ) :
     flatMatD H d [(c, [.vec P, .vec v, .vec P]), (0, [.vec P, .lT, .vec P])] =
       c • (DiracModel4.γ P * DiracModel4.γ v * DiracModel4.γ P) := by
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
       Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
       Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,
@@ -58,8 +58,8 @@ theorem flatMatD_metric_ct_lT {Γ : CutGraph nf} (H : HardSplit Γ) (j : ℕ) (d
         (0, [.idx j, .lT, .idx j, .vec w, .lT]), (0, [.idx j, .lT, .idx j, .lT, .vec w]),
         (0, [.idx j, .lT, .idx j, .lT, .lT])] =
       (c * (2 - d)) • (DiracModel4.γ v * DiracModel4.γ w * DiracModel4.γ w) := by
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
       Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
       Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,
@@ -78,8 +78,8 @@ theorem flatMatD_momenta_ct_lT {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ)
         (0, [.vec P, .lT, .vec P, .lT, .lT])] =
       c • (DiracModel4.γ P * DiracModel4.γ v * DiracModel4.γ P * DiracModel4.γ w *
         DiracModel4.γ w) := by
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
       Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
       Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,
@@ -266,8 +266,8 @@ theorem flatMatD_metric_ctR_lT {Γ : CutGraph nf} (H : HardSplit Γ) (j : ℕ) (
         (0, [.lT, .vec w, .idx j, .lT, .idx j]), (0, [.lT, .lT, .idx j, .vec v, .idx j]),
         (0, [.lT, .lT, .idx j, .lT, .idx j])] =
       (c * (2 - d)) • (DiracModel4.γ w * DiracModel4.γ w * DiracModel4.γ v) := by
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
       Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
       Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,
@@ -286,8 +286,8 @@ theorem flatMatD_momenta_ctR_lT {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ
         (0, [.lT, .lT, .vec P, .lT, .vec P])] =
       c • (DiracModel4.γ w * DiracModel4.γ w * DiracModel4.γ P * DiracModel4.γ v *
         DiracModel4.γ P) := by
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
       Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
       Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,

@@ -53,8 +53,8 @@ theorem flatMatD_vec3_lT {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ) (a b 
     flatMatD H d [(c, [.vec a, .vec b, .vec e]), (0, [.vec a, .vec b, .lT]),
         (0, [.vec a, .lT, .vec e]), (0, [.vec a, .lT, .lT])] =
       c • (DiracModel4.γ a * DiracModel4.γ b * DiracModel4.γ e) := by
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
       Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
       Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,
@@ -120,8 +120,8 @@ theorem flatMatD_vec3_lT' {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ) (a b
     flatMatD H d [(c, [.vec a, .vec b, .vec e]), (0, [.vec a, .lT, .vec e]),
         (0, [.lT, .vec b, .vec e]), (0, [.lT, .lT, .vec e])] =
       c • (DiracModel4.γ a * DiracModel4.γ b * DiracModel4.γ e) := by
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
       Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
       Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,

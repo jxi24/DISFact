@@ -63,6 +63,7 @@ import DISFact.Graphs.FlatMatPoly
 import DISFact.Graphs.ChainMatPoly
 import DISFact.Graphs.RegionMatPoly
 import DISFact.Graphs.GraphExprExamples
+import DISFact.Graphs.B58Check
 import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.WilsonLine
 import DISFact.Graphs.FermionChain
@@ -129,6 +130,11 @@ import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.PartnerIdentity
+import DISFact.Assembly.PartnerIdentityAnti
+import DISFact.Assembly.PartnerIdentityAntiBare
+import DISFact.Assembly.PartnerIdentityAntiChain
+import DISFact.Assembly.PartnerIdentityAntiLift
+import DISFact.Assembly.PartnerIdentityAntiProjected
 import DISFact.Assembly.PartnerIdentityChain
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLift

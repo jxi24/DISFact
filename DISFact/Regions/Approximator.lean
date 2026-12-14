@@ -93,11 +93,32 @@ noncomputable def kGluonsExcept {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
 
 /-- **[RG.11.d7] Add a collinear pair projection to a term** ([GE.11d]; decisions of the project
 lead, 2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark; Q-I5: the
-transverse projection over `d − 2` dimensions for the physical gluon). The term keeps its earlier
-projections: the recursion applies `T_H` to `C_c Γ`, whose terms already carry the projection at
-the `A_c` attachments. -/
+transverse projection over `d − 2` dimensions for the physical gluon). Starting from a base term,
+approximation produces at most one pair projection: a nested approximation (the recursion applies `T_H` to `C_c Γ`, whose terms
+already carry the projection at the `A_c` attachments) keeps the earlier projection and adds none,
+and only re-projects the momenta ([RG.11.d8]).
+
+Old → new (B65 (n), lead 2026-12-14): old body `{ t with pairProj := p :: t.pairProj }` (the term
+kept its earlier projections and gained `p`, so a nested term carried the product of two pair
+factors [GE.E13]); new body: `p` is added only to a term without a projection. -/
 def addPair {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) : GE.Term Γ :=
-  { t with pairProj := p :: t.pairProj }
+  { t with pairProj := if t.pairProj.isEmpty then [p] else t.pairProj }
+
+/-- **[RG.11.d7a]** A pair projection of `addPair p t` is `p` or a projection of `t` (B65 (n)). -/
+theorem mem_addPair_pairProj {Γ : CutGraph nf} {p q : GE.PairProj Γ} {t : GE.Term Γ}
+    (h : q ∈ (addPair p t).pairProj) : q = p ∨ q ∈ t.pairProj := by
+  simp only [addPair] at h
+  split_ifs at h
+  · exact Or.inl (List.mem_singleton.mp h)
+  · exact Or.inr h
+
+/-- **[RG.11.d7b]** `addPair p t` carries a pair projection (B65 (n)). -/
+theorem addPair_pairProj_ne_nil {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) :
+    (addPair p t).pairProj ≠ [] := by
+  simp only [addPair]
+  split_ifs with he
+  · exact List.cons_ne_nil _ _
+  · simpa [List.isEmpty_iff] using he
 
 /-- **[RG.11.d9] Quark or antiquark attachments** of `A` on side `s` of the cut (`A` ends). -/
 noncomputable def quarkAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
@@ -154,16 +175,25 @@ accepted mapping (d), #11 comment 7430891784):
 
 A cut gluon attachment ([RG.5] allows it since B29 (a), decision of the project lead, 2026-12-06)
 is always a K-gluon, marked at its `H` end across the cut; it is never the physically polarized
-gluon (old body: the gluon choice ran over all of `gluonAttach`). -/
+gluon (old body: the gluon choice ran over all of `gluonAttach`).
+
+Nested approximation (B65 (n), lead 2026-12-14): if `t` already carries a pair projection (a term
+of `C_c Γ`), `approxTerm A t` re-projects `k` (momentum projection and on-shell hard map of `A`)
+and keeps that single projection: [RG.11.d7] `addPair` adds none, and in the gluon case every
+gluon attachment is a K-gluon, with no sum over the polarized gluon. Old → new: old, the nested
+term gained a second pair projection (the product of two pair factors in [GE.E13], read by
+[GE.E24y3] as strictly nested cut positions), and the gluon case summed over the polarized gluon
+also for a projected `t`. -/
 noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
     GE.GraphExpr Γ :=
   let t₁ := onShellHard (momProj A t)
   match (quarkAttach Γ A true).toList, (quarkAttach Γ A false).toList with
   | [hl], [hr] => Finsupp.single
       (addPair (.quark hl hr) (kGluonsExcept A ∅ t₁)) 1
-  | [], [] => ∑ gl ∈ physGluonAttach Γ A true, ∑ gr ∈ physGluonAttach Γ A false, Finsupp.single
-      (addPair (.gluon gl gr)
-        (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
+  | [], [] => if t.pairProj.isEmpty then
+      ∑ gl ∈ physGluonAttach Γ A true, ∑ gr ∈ physGluonAttach Γ A false, Finsupp.single
+        (addPair (.gluon gl gr) (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
+    else Finsupp.single (kGluonsExcept A ∅ t₁) 1
   | _, _ => Finsupp.single (kGluonsExcept A ∅ t₁) 1
 
 /-- **[RG.11.d8a] A cut `A`–`H` gluon is a K-gluon at its `H` end** (B29 (a), decision of the
@@ -191,12 +221,15 @@ theorem approxTerm_gnum_cut {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : G
   split at hu
   · obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
     exact key _ _ (Finset.notMem_empty _)
-  · obtain ⟨gl, hgl, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
-    obtain ⟨gr, hgr, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
-    obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
-    refine key _ _ ?_
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
-    exact ⟨hpair _ gl hgl, hpair _ gr hgr⟩
+  · split_ifs at hu
+    · obtain ⟨gl, hgl, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
+      obtain ⟨gr, hgr, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
+      obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
+      refine key _ _ ?_
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+      exact ⟨hpair _ gl hgl, hpair _ gr hgr⟩
+    · obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
+      exact key _ _ (Finset.notMem_empty _)
   · obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
     exact key _ _ (Finset.notMem_empty _)
 
@@ -229,8 +262,8 @@ theorem approxTerm_withBlob {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
     (b : Option (Fin Γ.g.nH)) (t : GE.Term Γ) :
     approxTerm A (withBlob b t) = Finsupp.mapDomain (withBlob b) (approxTerm A t) := by
   unfold approxTerm
-  split <;>
-  simp [Finsupp.mapDomain_single, Finsupp.mapDomain_finsetSum, withBlob, momProj,
+  split <;> by_cases hp : t.pairProj.isEmpty <;>
+  simp [hp, Finsupp.mapDomain_single, Finsupp.mapDomain_finsetSum, withBlob, momProj,
     kGluonsExcept, addPair, onShellHard, targetLoop]
 
 /-- **[RG.11.4] The approximator commutes with the B19 blob mapping** on graph expressions. -/
@@ -256,11 +289,15 @@ theorem approxTerm_hardPlus {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : G
   · have := Finsupp.support_single_subset ht'
     simp only [Finset.mem_singleton] at this
     subst this; rfl
-  · obtain ⟨gl, -, h1⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum ht')
-    obtain ⟨gr, -, h2⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum h1)
-    have := Finsupp.support_single_subset h2
-    simp only [Finset.mem_singleton] at this
-    subst this; rfl
+  · split_ifs at ht'
+    · obtain ⟨gl, -, h1⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum ht')
+      obtain ⟨gr, -, h2⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum h1)
+      have := Finsupp.support_single_subset h2
+      simp only [Finset.mem_singleton] at this
+      subst this; rfl
+    · have := Finsupp.support_single_subset ht'
+      simp only [Finset.mem_singleton] at this
+      subst this; rfl
   · have := Finsupp.support_single_subset ht'
     simp only [Finset.mem_singleton] at this
     subst this; rfl

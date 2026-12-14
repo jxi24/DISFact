@@ -5,7 +5,8 @@ import DISFact.Regions.Approximator
 # Chapter 5 — Regions: the target-only region is the top region (B32 (g), `gPower ≤ 2`)
 
 With the target condition of [RG.5] (decision of the project lead, 2026-12-07, B32 (g)): in a DIS
-graph, if some region exists then `{T}` is a region [RG.T8], hence the top region [RG.T9]; at
+graph, if some region exists and `{T}` satisfies the hard-part clause of [RG.5a], then
+`{T}` is a region [RG.T8] and the top region [RG.T9]. At
 `gPower ≤ 2` its approximation is a single term (`h1` of [P4.d1.17]) [RG.T10]. The core is
 [RG.T7]: if the target has only gluon legs, it has at most two of them (the photon vertices need
 a `qqg` vertex, which carries one gluon, and the only other inner vertex has `g_s` power `1`).
@@ -277,12 +278,15 @@ theorem IsDIS.no_three_gluon_legs (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {h₁
     rw [hp₁] at hm
     simp at hm
 
-/-- **[RG.T8] `{T}` is a region** of a DIS graph as soon as some region exists (B32 (g)): the
+/-- **[RG.T8] `{T}` is a region given a region and the hard-part clause [RG.5a].** The
 target legs satisfy the attachment clauses by the target condition of [RG.5], and the
 complement of `T` is connected because every vertex reaches a photon vertex (`photon_reach`) and
-`H(R)` joins the two photon vertices. -/
+`H(R)` joins the two photon vertices.
+Old → new (B65 (c), lead 2026-12-14): a region alone → a region and
+`Γ.NoTargetSelfEnergy {t}`. -/
 theorem IsDIS.isRegion_target (hD : Γ.IsDIS) {t : Fin Γ.g.nV}
-    (ht : ∀ v, Γ.g.kind v = .target ↔ v = t) (R : Region Γ) : Γ.IsRegion {t} := by
+    (ht : ∀ v, Γ.g.kind v = .target ↔ v = t) (R : Region Γ)
+    (hSE : Γ.NoTargetSelfEnergy {t}) : Γ.IsRegion {t} := by
   classical
   have htt : Γ.g.kind t = .target := (ht t).2 rfl
   have hA : ∀ s, Γ.attachments {t} s = Γ.targetLegs s := by
@@ -316,7 +320,8 @@ theorem IsDIS.isRegion_target (hD : Γ.IsDIS) {t : Fin Γ.g.nV}
     attach_not_cut := fun s h hh _ hc => by
       rw [hA] at hh; exact hc.1 (Finset.mem_filter.1 hh).2.1
     target_one_quark := R.2.target_one_quark
-    target_no_ghost := R.2.target_no_ghost }
+    target_no_ghost := R.2.target_no_ghost
+    no_target_selfEnergy := hSE }
   -- `H_connected`
   intro v hv w hw
   set r := fun a b => a ∈ ({t}ᶜ : Finset (Fin Γ.g.nV)) ∧ b ∈ ({t}ᶜ : Finset (Fin Γ.g.nV)) ∧
@@ -359,8 +364,11 @@ theorem IsDIS.exists_target (hD : Γ.IsDIS) : ∃ t, ∀ v, Γ.g.kind v = .targe
 /-- **[RG.T10] B32 (g): the top region is target-only, with one parton per side.** In a DIS
 graph with `gPower ≤ 2` that has a region, `{T}` is a region, it is the top region, and its
 approximation is a single term (`h1` of [P4.d1.17]): either the target has a quark-like leg, or
-it has only gluon legs and then exactly one on each side [RG.T7]. -/
-theorem IsDIS.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Region Γ) :
+it has only gluon legs and then exactly one on each side [RG.T7].
+Old → new (B65 (c), lead 2026-12-14): existence of a region → existence of a region
+plus the hard-part clause [RG.5a] at the singleton target. -/
+theorem IsDIS.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Region Γ)
+    (hSE : ∀ t, Γ.g.kind t = .target → Γ.NoTargetSelfEnergy {t}) :
     ∃ H : Region Γ, IsTop H ∧ (∀ v ∈ H.A, Γ.g.kind v = .target) ∧
       ((quarkAttach Γ H.A true).Nonempty ∨ (quarkAttach Γ H.A false).Nonempty ∨
         ((physGluonAttach Γ H.A true).card = 1 ∧ (physGluonAttach Γ H.A false).card = 1)) := by
@@ -375,7 +383,7 @@ theorem IsDIS.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Re
     · rintro ⟨h1, _, h3⟩; exact ⟨(ht _).2 h1, h3⟩
     · rintro ⟨h1, h3⟩
       exact ⟨(ht _).1 h1, fun h2 => hD.wf.no_target_selfloop h h1 ((ht _).2 h2), h3⟩
-  refine ⟨(⟨{t}, hD.isRegion_target ht R⟩ : Region Γ), fun R' => ?_, fun v hv => ?_, ?_⟩
+  refine ⟨(⟨{t}, hD.isRegion_target ht R (hSE t htt)⟩ : Region Γ), fun R' => ?_, fun v hv => ?_, ?_⟩
   · refine (Region.le_iff R' _).2 ?_
     intro v hv
     rw [Finset.mem_singleton.1 hv]

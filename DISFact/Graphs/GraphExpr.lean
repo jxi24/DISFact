@@ -2405,7 +2405,10 @@ assignments of the products of the vertex, line, pair-projection and target fact
 * DIS terms (`kin.pdf = none`): times the normalization `1/(4π)` of the hadronic tensor (Q9, Q-G5)
   and the projector weights [GE.E7] summed over the photon slots;
 * PDF terms: no `1/(4π)` and no photon weights (Agent H's Born ledger); times the operator
-  factor [GE.E13a]. -/
+  factor [GE.E13a].
+B65 (n), lead 2026-12-14: terms of [RG.11.d8] now carry at most one pair projection ([RG.11.d7]),
+old → new: the product of two pair factors in a nested approximator term → a single pair
+factor from the retained projection. -/
 noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : ℂ :=
   let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
   let vT : Option (Fin Γ.g.nV) := (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target
@@ -2915,13 +2918,13 @@ noncomputable def chainLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : P
     List (Chain.FTerm (Fin 4 → ℂ)) :=
   fsmul (ch.map fun e => e.2.1).prod ((chainElemsD t H η pm hs ch).foldr fmul fone)
 
-/-- **[GE.E24g] Reduction of a flat line to a `4 × 4` matrix** in `d` dimensions (the last step of
-[GE.E24e]): Agent N's pipeline (CDR of `l̸_T`, then elimination of every Lorentz pair, crossed or
-nested; Q-G6, Q-G7), evaluated in `DiracModelD.rules d` as `w₀ + l_reg² w₁`; scheme `r = 2`
-(`Chain.uncrossSplitEps` [N.E2]) or `r = 0` (`Chain.uncrossSplit` [N.U12]) by `H.extra`. `0` if the
-pipeline returns `none`. -/
+/-- **[GE.E24g] The `4 × 4` Dirac matrix of a flat line** in `d` dimensions ([GE.E24e]).
+B58 (b) removes zero-coefficient words before CDR [N.U11] and Lorentz-pair elimination [N.U8].
+`H.extra` selects the `r = 2` pipeline [N.E2] or the `r = 0` pipeline [N.U12] (Q-G6, Q-G7).
+Returns `w₀ + l_reg² w₁` in `DiracModelD.rules d`, or `0` when the pipeline returns `none`. -/
 noncomputable def flatMatD (H : HardSplit Γ) (d : ℂ) (ts : List (Chain.FTerm (Fin 4 → ℂ))) :
     Matrix (Fin 4) (Fin 4) ℂ :=
+  let ts := ts.filter fun t => decide (t.1 ≠ 0)
   let red := if H.extra then
       Chain.uncrossSplitEps Chain.FourD.nP Chain.FourD.nM Chain.FourD.e1 Chain.FourD.e2 d ts
     else Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d ts
@@ -2936,8 +2939,8 @@ noncomputable def flatMatD (H : HardSplit Γ) (d : ℂ) (ts : List (Chain.FTerm 
 theorem flatMatD_vec (H : HardSplit Γ) (d c : ℂ) (v : Fin 4 → ℂ) :
     flatMatD H d [(c, [Chain.Atom.vec v])] = c • DiracModel4.γ v := by
   have he : Chain.elimN d 1 (c, [Chain.Atom.vec v]) = [(c, [Chain.Atom.vec v])] := rfl
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps, Chain.cdrTerm,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps, Chain.cdrTerm,
       Chain.elimN, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.pickLabel,
       Chain.labelFree, Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, he]
 
@@ -3339,7 +3342,9 @@ def pairNested : List (ℕ × ℕ) → Bool
 /-- **[GE.E24y3] Cut positions of the pair projections** `ps` on the chain `hs` (B61 option (a),
 project lead 2026-12-09): their positions [GE.E24y1], outermost first, if every projection has a
 position and they are strictly nested [GE.E24y2] (a region term `C_R Γ` with `R` larger than the
-target, or a nested term `T_{R'} C_R Γ`); `none` otherwise or for no projection. -/
+target, or a nested term `T_{R'} C_R Γ`); `none` otherwise or for no projection.
+Old → new (B65 (n), lead 2026-12-14): two positions in a nested approximator term →
+the single projection of `C_R Γ` retained by [RG.11.d7]. -/
 def pairCuts (hs : List (Fin Γ.g.nH)) (ps : List (PairProj Γ)) : Option (List (ℕ × ℕ)) :=
   match ps.mapM (pairPos hs) with
   | some xs =>

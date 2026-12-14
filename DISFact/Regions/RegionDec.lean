@@ -216,6 +216,12 @@ instance (h : Fin Γ.g.nH) : Decidable (Γ.IsCut h) := by
   unfold IsCut; infer_instance
 
 set_option synthInstance.maxSize 512 in
+/-- **[RG.D7a]** The hard-part clause [RG.5a] is decidable by finite enumeration. -/
+instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.NoTargetSelfEnergy A) := by
+  unfold NoTargetSelfEnergy
+  exact Fintype.decidableForallFintype
+
+set_option synthInstance.maxSize 512 in
 /-- **[RG.D7] The region condition is decidable** (by [RG.D6a] for its connectedness clauses). -/
 instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.IsRegion A) :=
   decidable_of_iff
@@ -229,9 +235,10 @@ instance (A : Finset (Fin Γ.g.nV)) : Decidable (Γ.IsRegion A) :=
       (∀ s, ∀ h ∈ Γ.attachments A s, isQuarkLike (Γ.g.field h) → ¬ Γ.IsCut h) ∧
       (∀ s, ∀ h ∈ Γ.targetLegs s, ∀ h' ∈ Γ.targetLegs s,
         isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h') ∧
-      (∀ s, ∀ h ∈ Γ.targetLegs s, ¬ isGhostLike (Γ.g.field h)))
-    ⟨fun ⟨a, b, c, d, e, f, g, i, j, l⟩ => ⟨a, b, c, d, e, f, g, i, j, l⟩,
-      fun ⟨a, b, c, d, e, f, g, i, j, l⟩ => ⟨a, b, c, d, e, f, g, i, j, l⟩⟩
+      (∀ s, ∀ h ∈ Γ.targetLegs s, ¬ isGhostLike (Γ.g.field h)) ∧
+      Γ.NoTargetSelfEnergy A)
+    ⟨fun ⟨a, b, c, d, e, f, g, i, j, l, m⟩ => ⟨a, b, c, d, e, f, g, i, j, l, m⟩,
+      fun ⟨a, b, c, d, e, f, g, i, j, l, m⟩ => ⟨a, b, c, d, e, f, g, i, j, l, m⟩⟩
 
 variable (Γ)
 

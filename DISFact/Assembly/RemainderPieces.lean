@@ -47,9 +47,12 @@ theorem approxTerm_support_fields {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) 
     split
     · exact Finsupp.single_mem_supported ℂ _
         (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
-    · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
-        Finsupp.single_mem_supported ℂ _
-          (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
+    · split_ifs
+      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+          Finsupp.single_mem_supported ℂ _
+            (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
+      · exact Finsupp.single_mem_supported ℂ _
+          (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
     · exact Finsupp.single_mem_supported ℂ _
         (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
   intro u hu

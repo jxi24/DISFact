@@ -32,15 +32,20 @@ theorem approxTerm_pairGluonWF {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t 
   have hmem : approxTerm A t ∈ Finsupp.supported ℂ ℂ {u | PairGluonWF u} := by
     unfold approxTerm
     split
-    · exact Finsupp.single_mem_supported ℂ _ (by
-        simpa [PairGluonWF, addPair, kGluonsExcept, momProj, onShellHard] using ht)
-    · exact Submodule.sum_mem _ fun gl hgl => Submodule.sum_mem _ fun gr hgr =>
-        Finsupp.single_mem_supported ℂ _ (by
-          simp only [Set.mem_setOf_eq, PairGluonWF, addPair, kGluonsExcept, momProj,
-            onShellHard, List.mem_cons, GE.PairProj.gluon.injEq]
-          rintro hL hR (⟨rfl, rfl⟩ | h)
-          · exact ⟨hg _ _ hgl, hg _ _ hgr⟩
-          · exact ht hL hR h)
+    · refine Finsupp.single_mem_supported ℂ _ fun hL hR h => ?_
+      rcases mem_addPair_pairProj h with h | h
+      · exact absurd h (by simp)
+      · exact ht hL hR h
+    · split_ifs
+      · exact Submodule.sum_mem _ fun gl hgl => Submodule.sum_mem _ fun gr hgr =>
+          Finsupp.single_mem_supported ℂ _ fun hL hR h => by
+            rcases mem_addPair_pairProj h with h | h
+            · simp only [GE.PairProj.gluon.injEq] at h
+              obtain ⟨rfl, rfl⟩ := h
+              exact ⟨hg _ _ hgl, hg _ _ hgr⟩
+            · exact ht hL hR h
+      · exact Finsupp.single_mem_supported ℂ _ (by
+          simpa [PairGluonWF, kGluonsExcept, momProj, onShellHard] using ht)
     · exact Finsupp.single_mem_supported ℂ _ (by
         simpa [PairGluonWF, kGluonsExcept, momProj, onShellHard] using ht)
   intro u hu
