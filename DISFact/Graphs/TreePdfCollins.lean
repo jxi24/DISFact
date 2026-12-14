@@ -232,6 +232,31 @@ theorem pinPlus_pdfTree (k : Kin nf) (ξ : ℝ) (hk : k.pdf = some (a, ξ))
 /-- **[GE.E33w.h15]** The single loop of the tree graph. -/
 instance uniqueLoops_pdfTree : Unique (Fin (pdfTree a).g.loops) := by
   rw [loops_pdfTree]; infer_instance
+/-- **[GE.E33w.h14a]** The loop of the tree graph is a target-leg loop [GE.E8a] for every routing
+(its coefficient on the target half-edge `0` is `±1`), so it is not virtual [GE.E29g] (B37 (a2)). -/
+theorem virtFree_pdfTree (k : Kin nf) (R : MomentumRouting (pdfTree a))
+    (j : FreeLoop (Term.base k R)) : virtFree (Term.base k R) j = false := by
+  have hx : R.loopCoeff 0 j.1 ≠ 0 := by
+    intro h0
+    have e0 := congrFun (R.cons_loop 0) j.1
+    have e1 := congrFun (R.cons_loop 1) j.1
+    have e2 := congrFun (R.cons_loop 2) j.1
+    have p0 := congrFun (R.pair_loop 0) j.1
+    have p1 := congrFun (R.pair_loop 1) j.1
+    have p3 := congrFun (R.pair_loop 3) j.1
+    have c3 := congrFun (R.coord_loop j.1) j.1
+    simp (config := {decide := true}) [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ]
+      at e0 e1 e2
+    simp at p0 p1 p3 c3
+    have hall : ∀ h, R.loopCoeff h j.1 = 0 := by
+      intro h
+      fin_cases h <;> simp <;> omega
+    rw [hall] at c3
+    exact absurd c3 (by norm_num)
+  have ht : tgtLoop (Term.base k R) j.1 = true := by
+    simp only [tgtLoop, List.any_eq_true]
+    exact ⟨0, List.mem_finRange _, by simp [Term.base, hx]⟩
+  simp [virtFree, ht]
 /-- **[GE.E33w.h16]** The tree graph has no cut line [GE.E14f] besides the cut Wilson line. -/
 theorem cutReps_pdfTree : cutReps (Γ := pdfTree a) = [] := by
   simp (config := {decide := true}) [cutReps, List.finRange_succ, Canon.isCut]
@@ -460,6 +485,7 @@ theorem termEvalDAt_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : ℝ
       k.T.treeQuarkDensity f ⟨(ℓ default).1, x default, (ℓ default).2⟩ =
       ∫ y : ℝ, k.T.treeQuarkDensity f ⟨(ℓ default).1, y, (ℓ default).2⟩ :=
     integral_fun_unique_pdfTree (fun y => k.T.treeQuarkDensity f ⟨(ℓ default).1, y, (ℓ default).2⟩)
+  rw [termEvalDAt_of_virtFree _ _ _ _ _ _ _ (virtFree_pdfTree _ _ _)]
   simp only [termEvalDAt, hl, cutJac_pdfTree, hardMap_pdfTree,
     preIntegrandD_pdfTree_quark f k ξ hk R hc hq, Bool.false_eq_true, ite_false,
     Complex.ofReal_one, one_mul, mul_one, integral_const_mul]
@@ -696,6 +722,7 @@ theorem termEvalDAt_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ :
   have hU : ∫ x : FreeLoop (Term.base k R) → ℝ, ρ ⟨(ℓ default).1, x default, (ℓ default).2⟩ =
       ∫ y : ℝ, ρ ⟨(ℓ default).1, y, (ℓ default).2⟩ :=
     integral_fun_unique_pdfTree (fun y => ρ ⟨(ℓ default).1, y, (ℓ default).2⟩)
+  rw [termEvalDAt_of_virtFree _ _ _ _ _ _ _ (virtFree_pdfTree _ _ _)]
   simp only [termEvalDAt, hl, cutJac_pdfTree, hardMap_pdfTree,
     preIntegrandD_pdfTree_antiquark f k ξ hk R hc hq, ← hρ, Bool.false_eq_true, ite_false,
     Complex.ofReal_one, one_mul, mul_one, integral_const_mul]
@@ -1710,6 +1737,7 @@ theorem termEvalDAt_pdfTree_eq (b : Parton nf) (k : Kin nf) (R0 : MomentumRoutin
         (4 - 2 * ε) := by
   have hl : (2 * Real.pi : ℂ) ^ (4 * (pdfTree b).g.loops) = (2 * Real.pi : ℂ) ^ 4 := by
     rw [loops_pdfTree]
+  rw [termEvalDAt_of_virtFree _ _ _ _ _ _ _ (virtFree_pdfTree _ _ _)]
   simp only [termEvalDAt, hl, cutJac_pdfTree, hardMap_pdfTree, Bool.false_eq_true, ite_false,
     Complex.ofReal_one, one_mul, mul_one]
   congr 1
@@ -1729,6 +1757,16 @@ theorem termEvalDAt_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (k : Kin
   have hl : (2 * Real.pi : ℂ) ^ (4 * ((pdfTree b).relabel σV σH).g.loops) =
       (2 * Real.pi : ℂ) ^ 4 := by
     rw [show ((pdfTree b).relabel σV σH).g.loops = 1 from loops_pdfTree b]
+  have hv : ∀ j, virtFree (Term.base k R) j = false := by
+    intro j
+    have he : eikCoord R j.1 = true := by
+      refine (eikCoord_unrelabel R j.1).trans ?_
+      have h3 := unrelabel_coord_pdfTree hc j.1
+      simp only [eikCoord]
+      erw [h3]
+      simp (config := {decide := true}) [Canon.isCut]
+    simp [virtFree, Term.base, he]
+  rw [termEvalDAt_of_virtFree _ _ _ _ _ _ _ hv]
   simp only [termEvalDAt, hl, cutJac_relabel_pdfTree, hardMap_relabel_pdfTree, Bool.false_eq_true,
     ite_false, Complex.ofReal_one, one_mul, mul_one,
     preIntegrandD_relabel_pdfTree b hb k ξ hk R hc hq R0 hc0 hq0]

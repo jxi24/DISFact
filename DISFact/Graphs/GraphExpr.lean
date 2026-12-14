@@ -8,6 +8,7 @@ import DISFact.Graphs.CDREps
 import DISFact.Graphs.OfMatrix
 import DISFact.DimReg.UVSubtraction
 import DISFact.Regions.RegionDec
+import DISFact.Graphs.LightFrontMinus
 
 /-!
 # Chapter 3 — Structured graph expressions: `GraphExpr Γ`, `eval`, `evalD`, `MomentumRouting`
@@ -2426,6 +2427,10 @@ noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : �
 residues, target-leg loops and the eikonal-cut loop by Lebesgue, Q-G3). -/
 abbrev FreeLoop (t : Term Γ) : Type := {j : Fin Γ.g.loops // cutLoop t j = false}
 
+/-- **[GE.E29g] Virtual free loops** (B37 (a2)): the free loops that are neither target-leg
+loops [GE.E8a] nor eikonal-cut loops [GE.E8c]; their `l⁻` is damped in [LF.27a]. -/
+def virtFree (t : Term Γ) (j : FreeLoop t) : Bool := !tgtLoop t j.1 && !eikCoord t.route j.1
+
 /-- **[GE.E14i] Momenta before the cut step:** the light-front variables, the free minus
 components, and `0` for the minus components of the solve loops [GE.E14g]. -/
 noncomputable def freePart (t : Term Γ) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ :=
@@ -2589,12 +2594,25 @@ order `j` carries `g_s^{2j}` in [G.8] but no bare-coupling factor `μ^{2jε}` ([
 def ctOrderSum : ℕ := ∑ v, ((Γ.g.kind v).ctOrder.getD 0)
 
 /-- **[GE.E15] The `d = 4` value at finite `i0 = η`:** `(2π)^{−4·loops}`, the cut Jacobian
-[GE.E14a], and the Lebesgue integral over the free minus components of the pre-integrand at the
+[GE.E14a], and the virtual-loop value [LF.27a] over the free minus components (virtual loops
+[GE.E29g] damped; B37 (a2) and h85 (i), project lead 2026-12-14) of the pre-integrand at the
 solved momenta [GE.E14d], with the on-shell hard kinematics and its Jacobian factor for a term with
-`hardPlus` [GE.E14m] (B24 (a)). -/
+`hardPlus` [GE.E14m] (B24 (a)). For an integrable integrand it is the Lebesgue integral
+([LF.27e]). -/
 noncomputable def termEvalAt (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ) : ℂ :=
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJac t ℓ : ℂ) *
-    ∫ m : FreeLoop t → ℝ, ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η
+    LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
+      ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η
+
+/-- **[GE.E15a]** If the integrand over the free minus components is integrable, [GE.E15] is the
+Lebesgue integral ([LF.27e]). -/
+theorem termEvalAt_of_integrable (t : Term Γ) (ℓ : LoopMomenta Γ) (η : ℝ)
+    (hint : MeasureTheory.Integrable fun m : FreeLoop t → ℝ =>
+      ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η) :
+    termEvalAt t ℓ η = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJac t ℓ : ℂ) *
+      ∫ m : FreeLoop t → ℝ,
+        ((hardMap t 0 0 ℓ m).2 : ℂ) * preIntegrand t (hardMap t 0 0 ℓ m).1 η := by
+  rw [termEvalAt, LF.minusValue_eq_integral _ hint]
 
 /-! ### The `d`-dimensional chain layer of [GE.15]
 
@@ -3945,18 +3963,48 @@ theorem pinPlus_dis {Γ : CutGraph nf} (t : Term Γ) (h : t.kin.pdf = none) (k :
 
 /-- **[GE.E29] The `d`-dimensional value at fixed light-front variables and `i0 = η`.** It is the
 loop measure `(2π)^{−4}` per loop, times `(2π)^{2ε}` if there is a hard direction (`hard`; one
-`dᵈl/(2π)ᵈ`, Q4), times the cut Jacobians [GE.E14a], times the Lebesgue integral over the free
-minus components of the pre-integrand [GE.E26] in the scheme `r = 2` (Q-G9 (b)), with the
-regulated direction `dir` and `l_reg² = lsq`. For a hard loop, the `l⁻` Lebesgue integral at finite
-`η` is its residue sum ([LF.20]). A term with `hardPlus` is evaluated at the on-shell hard
+`dᵈl/(2π)ᵈ`, Q4), times the cut Jacobians [GE.E14a], times the virtual-loop value [LF.27a] over the
+free minus components of the pre-integrand [GE.E26] in the scheme `r = 2` (Q-G9 (b)), with the
+regulated direction `dir` and `l_reg² = lsq`. B37 (a2) (project lead 2026-12-14): for a virtual or
+hard loop the `l⁻` value at finite `η` is the [LF.20] residue sum, also for numerator degree
+`n − 1` (no arc term, [LF.27j]); for an integrable integrand it is the Lebesgue integral
+([LF.27e], [GE.E29f]). A term with `hardPlus` is evaluated at the on-shell hard
 kinematics, with its Jacobian factor [GE.E14m] (B24 (a)). -/
 noncomputable def termEvalDAt {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
     (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) : ℂ :=
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
     (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) * (cutJac t ℓ : ℂ) *
-    ∫ m : FreeLoop t → ℝ,
+    LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
       ((hardMap t dir lsq ℓ m).2 : ℂ) *
         preIntegrandD t ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, true⟩ η (4 - 2 * ε)
+
+/-- **[GE.E29f]** If the integrand over the free minus components is integrable, [GE.E29] is the
+Lebesgue integral ([LF.27e]). -/
+theorem termEvalDAt_of_integrable {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
+    (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ)
+    (hint : MeasureTheory.Integrable fun m : FreeLoop t → ℝ =>
+      ((hardMap t dir lsq ℓ m).2 : ℂ) *
+        preIntegrandD t ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, true⟩ η (4 - 2 * ε)) :
+    termEvalDAt t hard dir lsq ℓ η ε =
+      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+        (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) * (cutJac t ℓ : ℂ) *
+        ∫ m : FreeLoop t → ℝ,
+          ((hardMap t dir lsq ℓ m).2 : ℂ) *
+            preIntegrandD t ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, true⟩ η (4 - 2 * ε) := by
+  rw [termEvalDAt, LF.minusValue_eq_integral _ hint]
+
+/-- **[GE.E29h]** Without virtual free loops [GE.E29g] (all free loops target-leg or eikonal),
+[GE.E29] is the Lebesgue integral ([LF.27e]). -/
+theorem termEvalDAt_of_virtFree {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
+    (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ)
+    (hv : ∀ j, virtFree t j = false) :
+    termEvalDAt t hard dir lsq ℓ η ε =
+      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+        (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) * (cutJac t ℓ : ℂ) *
+        ∫ m : FreeLoop t → ℝ,
+          ((hardMap t dir lsq ℓ m).2 : ℂ) *
+            preIntegrandD t ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, true⟩ η (4 - 2 * ε) := by
+  rw [termEvalDAt, LF.minusValue_of_forall_false _ hv]
 
 /-- **[GE.E30] Input `F` of the ray subtraction** [G.35s.d9] for the `uvSub` entry on loop `u`:
 the term's 4-dimensional integrand at fixed light-front variables `ℓ` (all minus components
@@ -3970,6 +4018,8 @@ the angle-averaged `d`-dimensional family `Fbar ε t`, where `t = l_T,u²`.
 * It is the term's integrand at fixed `ℓ`, with loop `u`'s transverse momentum taken by the
   `r = 0` scheme: `l_T` entirely in Agent N's `l̸_T` atom, with `l_reg² = −t`, and the CDR over the
   `d − 2` transverse dimensions ([N.U12]).
+* The free minus components are integrated by the virtual-loop value [LF.27a] (B37 (a2), project
+  lead 2026-12-14: the [LF.20] residue sum up to numerator degree `n − 1`, no arc term).
 * Numerators are in `d = 4 − 2ε` (Q-M3). The measure factors are the 4-dimensional ones of
   [GE.E15], as in Agent M's specification on #14 / #22 ("the term's reduced integrand … with
   `d = 4 − 2ε` numerators").
@@ -3980,7 +4030,7 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
   limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
     ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
       (cutJac t ℓ0 : ℂ) *
-      ∫ m : FreeLoop t → ℝ,
+      LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
         ((hardMap t (Pi.single u 1) (-tt) ℓ0 m).2 : ℂ) *
           preIntegrandD t ⟨Pi.single u 1, (hardMap t (Pi.single u 1) (-tt) ℓ0 m).1, -tt, false⟩ η
             (4 - 2 * ε)
