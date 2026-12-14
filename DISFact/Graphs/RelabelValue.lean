@@ -405,7 +405,7 @@ theorem routing_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (σV : Equiv
 /-- **[GE.E33ab.h1]** The canonical tree already lists its target legs left first. -/
 theorem targetFactorEdges_pdfTree {nf : ℕ} (b : Parton nf) (t : Term (pdfTree b)) :
     targetFactorEdges t 0 = [0, 1] := by
-  unfold targetFactorEdges
+  dsimp only [targetFactorEdges]
   split <;> rfl
 
 /-- **[GE.E33ab.v1]** An antisymmetric, source-free flow is zero on a bridge.

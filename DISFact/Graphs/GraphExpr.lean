@@ -2254,10 +2254,12 @@ theorem blobMapMom_onShell (q k : LC) (hq : q.perp = 0) (h : k.minus + q.minus �
   ring
 
 /-- **[GE.E11] Half-edge order for the target factor.** PDF factors put the legs attached on
-the left of the cut first (B34 (a)). DIS factors use the half-edge order of [GE.E6]. -/
+the left of the cut first (B34 (a)). For two-leg DIS factors, old → new: [GE.E6] half-edge
+order → left before right, preserving the order within each side (B66 (A), lead 2026-12-14).
+Other DIS factors use [GE.E6] half-edge order. -/
 def targetFactorEdges (t : Term Γ) (vT : Fin Γ.g.nV) : List (Fin Γ.g.nH) :=
   let hs := hList Γ vT
-  if t.kin.pdf.isSome then
+  if t.kin.pdf.isSome || hs.length == 2 then
     let left := fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))
     hs.filter left ++ hs.filter (!left ·)
   else hs

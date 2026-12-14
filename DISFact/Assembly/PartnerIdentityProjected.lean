@@ -190,10 +190,12 @@ theorem targetFactor_congr {Γ : CutGraph nf} (t t' : Term Γ) (σ : Assign Γ) 
     targetFactor t σ L vT = targetFactor t' σ L vT := by
   have hmem : ∀ e ∈ targetFactorEdges t' vT, Γ.g.vtx e = vT := by
     intro e he
-    simp only [targetFactorEdges, hList] at he
-    split_ifs at he <;>
-      simp only [List.mem_append, List.mem_filter, List.mem_finRange, true_and,
-        decide_eq_true_eq] at he <;> tauto
+    have h' : e ∈ hList Γ vT := by
+      dsimp only [targetFactorEdges] at he
+      split_ifs at he
+      · rcases List.mem_append.1 he with h | h <;> exact List.mem_of_mem_filter h
+      · exact he
+    simpa [hList] using h'
   have he : targetFactorEdges t vT = targetFactorEdges t' vT := by
     simp only [targetFactorEdges, hk]
   unfold targetFactor targetFactorOn

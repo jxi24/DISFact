@@ -1535,8 +1535,7 @@ theorem filter_append_of_perm_pair {α : Type*} {l : List α} {a c : α} (hp : l
 theorem targetFactorEdges_relabelT (b : Parton nf) (t' : Term ((pdfTree b).relabel σV σH))
     (hpdf : t'.kin.pdf.isSome = true) :
     targetFactorEdges t' (σV 0) = [σH 0, σH 1] := by
-  unfold targetFactorEdges
-  rw [if_pos hpdf]
+  simp only [targetFactorEdges, hpdf, Bool.true_or, if_true]
   have hp : (hList ((pdfTree b).relabel σV σH) (σV 0)).Perm [σH 0, σH 1] :=
     (hList_relabel_perm (pdfTree b) σV σH 0).trans (List.Perm.of_eq rfl)
   refine filter_append_of_perm_pair hp _ ?_ ?_

@@ -87,7 +87,7 @@ theorem targetFactor_tgtProj (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
   apply targetFactorOn_congr
   intro k hk
   have hmem : k ∈ hList Γ vT := by
-    unfold targetFactorEdges at hk
+    dsimp only [targetFactorEdges] at hk
     split_ifs at hk
     · rcases List.mem_append.1 hk with h | h <;> exact List.mem_of_mem_filter h
     · exact hk
