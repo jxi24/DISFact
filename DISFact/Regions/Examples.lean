@@ -1,4 +1,4 @@
-import DISFact.Regions.Region
+import DISFact.Regions.RegionDec
 
 /-!
 # Chapters 3 and 5 — examples of DIS cut graphs and their regions (non-vacuity checks)
@@ -251,7 +251,8 @@ theorem realEmission_isRegion_hard (f : Fin nf) :
     target_no_ghost := by
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.isGhostLike] }
+        simp [CutGraph.isGhostLike]
+    no_target_selfEnergy := of_decide_eq_true rfl }
 
 /-- **[RG.ex2b] `{T, a}` is a region** of the real-emission graph (B29 option (a), decision of the
 project lead, 2026-12-06; old statement: `{T, a}` is not a region, by Q-D3): the cut gluon runs
@@ -298,7 +299,8 @@ theorem realEmission_isRegion_left (f : Fin nf) :
     target_no_ghost := by
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.isGhostLike] }
+        simp [CutGraph.isGhostLike]
+    no_target_selfEnergy := of_decide_eq_true rfl }
 
 /-- **[RG.ex2b']** Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old
 statement: not a region). -/
@@ -343,7 +345,8 @@ theorem realEmission_isRegion_right (f : Fin nf) :
     target_no_ghost := by
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.isGhostLike] }
+        simp [CutGraph.isGhostLike]
+    no_target_selfEnergy := of_decide_eq_true rfl }
 
 /-- **[RG.ex2c]** The collinear region `A = {target, both quark–gluon vertices}` of the
 real-emission graph. -/
@@ -386,7 +389,8 @@ theorem realEmission_isRegion_coll (f : Fin nf) :
     target_no_ghost := by
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.isGhostLike] }
+        simp [CutGraph.isGhostLike]
+    no_target_selfEnergy := of_decide_eq_true rfl }
 
 /-- **[RG.ex2] Regions of the real-emission graph** (decision Q-D3, 2026-12-02, relaxed by B29 (a),
 2026-12-06): every region is `{T}`, `{T, a}`, `{T, b}` or `{T, a, b}` (old statement: `{T}` or
@@ -405,6 +409,25 @@ theorem realEmission_regions (f : Fin nf) (R : Region (realEmission f)) :
   · left; ext v; fin_cases v <;> simp [h0, h1, h2, h3, h4]
 
 /-! ### The handbag graph has exactly one region -/
+
+-- B65 (c): for S, with 3 and 4 the self-energy vertices, only {0, 3, 4} survives.
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 2000000 in
+example :
+    let S : CutGraph 1 :=
+      { g :=
+          { nV := 5
+            nH := 12
+            vtx := ![0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4]
+            kind := ![.target, .current 0, .current 0, .qqg 0, .qqg 0]
+            pair := ![7, 4, 5, 10, 1, 2, 9, 0, 11, 6, 3, 8]
+            pair_invol := by decide
+            field := ![.quark 0, .antiquark 0, .quark 0, .antiquark 0,
+              .quark 0, .antiquark 0, .quark 0, .antiquark 0, .gluon,
+              .antiquark 0, .quark 0, .gluon] }
+        side := ![true, true, false, true, true] }
+    ∀ A, S.IsRegion A ↔ A = {0, 3, 4} := by
+  decide
 
 /-- **[RG.ex3a]** `A = {target}` is a region of the handbag graph. -/
 theorem handbag_isRegion (f : Fin nf) : (handbag f).IsRegion ({0} : Finset (Fin 3)) := by
@@ -442,7 +465,8 @@ theorem handbag_isRegion (f : Fin nf) : (handbag f).IsRegion ({0} : Finset (Fin 
     target_no_ghost := by
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
-        simp [CutGraph.isGhostLike] }
+        simp [CutGraph.isGhostLike]
+    no_target_selfEnergy := of_decide_eq_true rfl }
 
 /-- **[RG.ex3]** The handbag graph has exactly one region, `A = {target}`. -/
 theorem handbag_region_unique (f : Fin nf) (R : Region (handbag f)) :
@@ -608,7 +632,8 @@ theorem targetTadpole_isRegion (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_insert, Finset.mem_singleton] at hh
       · subst hh; simp [CutGraph.isGhostLike]
-      · rcases hh with rfl | rfl | rfl <;> simp [CutGraph.isGhostLike] }
+      · rcases hh with rfl | rfl | rfl <;> simp [CutGraph.isGhostLike]
+    no_target_selfEnergy := of_decide_eq_true rfl }
 
 /-- **[RG.ex5] The target tadpole has exactly one region, `A = {target, counterterm vertex}`**
 (B32): the counterterm vertex reaches the photon vertices only through the target, so it lies in

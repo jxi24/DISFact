@@ -2403,7 +2403,10 @@ assignments of the products of the vertex, line, pair-projection and target fact
 * DIS terms (`kin.pdf = none`): times the normalization `1/(4π)` of the hadronic tensor (Q9, Q-G5)
   and the projector weights [GE.E7] summed over the photon slots;
 * PDF terms: no `1/(4π)` and no photon weights (Agent H's Born ledger); times the operator
-  factor [GE.E13a]. -/
+  factor [GE.E13a].
+B65 (n), lead 2026-12-14: terms of [RG.11.d8] now carry at most one pair projection ([RG.11.d7]),
+old → new: the product of two pair factors in a nested approximator term → a single pair
+factor from the retained projection. -/
 noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : ℂ :=
   let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
   let vT : Option (Fin Γ.g.nV) := (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target
@@ -3337,7 +3340,9 @@ def pairNested : List (ℕ × ℕ) → Bool
 /-- **[GE.E24y3] Cut positions of the pair projections** `ps` on the chain `hs` (B61 option (a),
 project lead 2026-12-09): their positions [GE.E24y1], outermost first, if every projection has a
 position and they are strictly nested [GE.E24y2] (a region term `C_R Γ` with `R` larger than the
-target, or a nested term `T_{R'} C_R Γ`); `none` otherwise or for no projection. -/
+target, or a nested term `T_{R'} C_R Γ`); `none` otherwise or for no projection.
+Old → new (B65 (n), lead 2026-12-14): two positions in a nested approximator term →
+the single projection of `C_R Γ` retained by [RG.11.d7]. -/
 def pairCuts (hs : List (Fin Γ.g.nH)) (ps : List (PairProj Γ)) : Option (List (ℕ × ℕ)) :=
   match ps.mapM (pairPos hs) with
   | some xs =>

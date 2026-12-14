@@ -49,9 +49,11 @@ theorem approxTerm_pairProj_ne_nil {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
   have hs : approxTerm A t ∈ Finsupp.supported ℂ ℂ S := by
     unfold approxTerm
     split
-    · exact Finsupp.single_mem_supported ℂ _ (by simp [S, addPair])
-    · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
-        Finsupp.single_mem_supported ℂ _ (by simp [S, addPair])
+    · exact Finsupp.single_mem_supported ℂ _ (addPair_pairProj_ne_nil _ _)
+    · split_ifs
+      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+          Finsupp.single_mem_supported ℂ _ (addPair_pairProj_ne_nil _ _)
+      · exact Finsupp.single_mem_supported ℂ _ (by simpa [S, kGluonsExcept, momProj, onShellHard])
     · exact Finsupp.single_mem_supported ℂ _ (by simpa [S, kGluonsExcept, momProj, onShellHard])
   exact (Finsupp.mem_supported ℂ _).mp hs hu
 
