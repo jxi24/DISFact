@@ -182,6 +182,127 @@ theorem preIntegrandD_pairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
   push_cast
   ring
 
+/-- **[R.15a.3.p2j.h195] Value at fixed light-front variables of a one-cut `hardPlus` term**
+[GE.E29] (projected analogue of [R.15a.3.p2j.h63]): with one loop `j0`, one cut line `c` of loop
+coefficient `±1` whose substituted momentum depends on `ℓ_{j0}⁺`, and `hardPlus = some j0`, the
+free-loop integral is over a point and the cut Jacobian [GE.E14a] is `1` (the hard cut line is
+left out of the product, `|det A| = 1`); the value is `(2π)^{−4·loops}` times the factor of
+[GE.E14m] and the pre-integrand at its momenta. -/
+theorem termEvalDAt_of_oneCut_hardPlus {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.nH)
+    (j0 : Fin Γ.g.loops) (hj : ∀ j, j = j0) (hc : cutReps (Γ := Γ) = [c])
+    (ha : t.route.loopCoeff c j0 = 1 ∨ t.route.loopCoeff c j0 = -1)
+    (heik : eikCoord t.route j0 = false) (hp : t.hardPlus = some j0)
+    (hα : plusCoeff t j0 c ≠ 0) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) :
+    termEvalDAt t false 0 0 ℓ η ε =
+      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+        (((hardMap t 0 0 ℓ 0).2 : ℂ) *
+          preIntegrandD t ⟨0, (hardMap t 0 0 ℓ 0).1, 0, true⟩ η (4 - 2 * ε)) := by
+  have hne : t.route.loopCoeff c j0 ≠ 0 := by rcases ha with h | h <;> simp [h]
+  have hs := solveLoops_eq_of_oneCut t c j0 hj hc hne heik
+  have hcl : cutLoop t j0 = true := by simp [cutLoop, hs]
+  haveI : IsEmpty (FreeLoop t) :=
+    ⟨fun x => by have := x.2; rw [hj x.1, hcl] at this; exact absurd this (by simp)⟩
+  letI : Unique (Fin (cutReps (Γ := Γ)).length) :=
+    { default := ⟨0, by simp [hc]⟩
+      uniq := fun i => Fin.ext (cutIdx_val_eq_zero c hc i) }
+  have hmat : ∀ i i', cutMat t i i' = (t.route.loopCoeff c j0 : ℝ) := by
+    intro i i'
+    have h0 := cutIdx_val_eq_zero c hc i'
+    simp only [cutMat, hs, h0, cutReps_get_of_oneCut c hc i]
+    rfl
+  have hl : List.finRange (cutReps (Γ := Γ)).length = [default] := by
+    apply List.ext_get
+    · simp [hc]
+    · intro n h1 h2
+      exact Subsingleton.elim _ _
+  have hhc : hardCut t j0 = some default := by
+    unfold hardCut
+    simp only [hl, List.filter_cons, List.filter_nil, cutReps_get_of_oneCut c hc, ne_eq, hα,
+      not_false_eq_true, decide_true, ite_true, List.all_cons, List.all_nil, beq_self_eq_true,
+      Bool.true_or, Bool.and_true]
+  have hJ : cutJac t ℓ = 1 := by
+    rw [cutJac, Matrix.det_unique, hmat, Fintype.prod_subsingleton _ default]
+    have hh : hardCutOf t = some default := by
+      simp only [hardCutOf, hp, Option.bind_some, hhc]
+    simp only [hh, if_true, one_mul]
+    rcases ha with h | h <;> simp [h]
+  rw [termEvalDAt_of_isEmpty, hJ, Complex.ofReal_one, mul_one]
+
+/-- **[R.15a.3.p2j.h196]** `T_{0}Γ` of the right `ctCurrent` handbag has `hardPlus` the loop
+([RG.11.d13]: the target half-edge `0` depends on it). -/
+theorem hardPlus_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (ctCurrentRight f)) (j : Fin (ctCurrentRight f).g.loops) :
+    (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R))))).hardPlus = some j := by
+  have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentRight f R j)
+  have hl : List.finRange (ctCurrentRight f).g.loops = [j] :=
+    List.ext_get (by rw [List.length_finRange, List.length_singleton]; simp [FGraph.loops])
+      fun n _ _ => hj _ _
+  have ha : ((List.finRange (ctCurrentRight f).g.nH).any fun h =>
+      (ctCurrentRight f).g.kind ((ctCurrentRight f).g.vtx h) == .target &&
+        R.loopCoeff h j != 0) = true :=
+    List.any_eq_true.mpr ⟨0, List.mem_finRange _, by simp (config := {decide := true}) [h0]⟩
+  simp only [addPair, kGluonsExcept, onShellHard, targetLoop, momProj, Term.base, hl,
+    List.find?_cons, ha]
+
+/-- **[R.15a.3.p2j.h197]** In `T_{0}Γ` of the right `ctCurrent` handbag the cut line `2` (both ends
+outside `A`) sees the collinear projection of the loop: its plus coefficient [GE.E14l] is the
+loop coefficient. -/
+theorem plusCoeff_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (ctCurrentRight f)) (j : Fin (ctCurrentRight f).g.loops) :
+    plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R))))) j 2 = R.loopCoeff 2 j := by
+  have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  have hin : ∀ j, j ∈ inflowLoops R {0} := by
+    intro j
+    simp only [inflowLoops, Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨3, by simp [hardAttach], ?_⟩
+    have e := congrFun (R.pair_loop 0) j
+    have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentRight f R j)
+    change R.loopCoeff 3 j = -R.loopCoeff 0 j at e
+    rw [e]
+    exact neg_ne_zero.mpr h0
+  have hls : (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))).lsub 2 =
+        (hardSub R {0}).comp (MomSub.id _) := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hid : ∀ a b, (MomSub.id (ctCurrentRight f) a b).plus = 1 := by
+    intro a b
+    rw [hj a b]
+    simp [MomSub.id]
+  simp [plusCoeff, Term.propMom, hls, lineMomentum, lcAdd, zlin, lcZsmul, MomSub.apply,
+    CompScale.apply, MomSub.comp, hardSub, hin, CompScale.collinear, hj _ j, hid]
+  simp [FGraph.loops, addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+
+/-- **[R.15a.3.p2j.h198] Value at fixed light-front variables of `T_{0}Γ` of the right `ctCurrent`
+handbag** ([R.15a.3.p2j.h195]): `(2π)^{−4}` times the factor of [GE.E14m] and the pre-integrand at
+its momenta. -/
+theorem termEvalDAt_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (ctCurrentRight f)) (ℓ : LoopMomenta (ctCurrentRight f)) (η : ℝ)
+    (ε : ℂ) :
+    termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R))))) false 0 0 ℓ η ε =
+      ((2 * Real.pi : ℂ) ^ (4 * (ctCurrentRight f).g.loops))⁻¹ *
+        (((hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+            (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).2 : ℂ) *
+          preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+            (onShellHard (momProj {0} (Term.base k R))))) ⟨0, (hardMap (addPair (.quark 0 1)
+              (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).1, 0,
+              true⟩ η (4 - 2 * ε)) := by
+  have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  set j0 : Fin (ctCurrentRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
+  obtain ⟨-, -, C3, -⟩ := coeff_ctCurrentRight f R
+  have ha : R.loopCoeff 2 j0 = 1 ∨ R.loopCoeff 2 j0 = -1 := by
+    have := loopCoeff_eq_pm_one R j0 0 (loopCoeff_pm_ctCurrentRight f R j0)
+    rwa [C3] at this
+  have hα : plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))) j0 2 ≠ 0 := by
+    rw [plusCoeff_target_ctCurrentRight]
+    rcases ha with h | h <;> simp [h]
+  exact termEvalDAt_of_oneCut_hardPlus _ 2 j0 (hj · j0) (cutReps_ctHandbags f).2.1 ha
+    ((eikCoord_ctHandbags f).2.1 R j0) (hardPlus_target_ctCurrentRight f k R j0) hα ℓ η ε
+
 end CtGraphs
 
 end DISFact
