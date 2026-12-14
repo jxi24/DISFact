@@ -114,6 +114,7 @@ import DISFact.Graphs.PairFlow
 import DISFact.Graphs.PairFlowExamples
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
+import DISFact.Assembly.CtClassify
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.CtHandbagRelabel

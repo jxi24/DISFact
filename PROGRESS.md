@@ -45,6 +45,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | A.1l | `DISFact.partonicDISSum_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
 | A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | proved | The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
+| R.15a.3.p2h.h1 | `DISFact.CtGraphs.evalD_disExpr_and_regions_of_routing` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h2 | `DISFact.CtGraphs.evalD_disExpr_and_regions_of_onShellInsertion` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h3 | `DISFact.CtGraphs.termEvalDBare_eq_zero_of_termEvalDAt` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h4 | `DISFact.CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h5 | `DISFact.CtGraphs.evalD_disExpr_and_regions_of_opposite_cut_coeffs` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h6 | `DISFact.CtGraphs.onShellInsertion_of_matching_quark_lines` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h7 | `DISFact.CtGraphs.ctVertex_of_mem_disGraphs_two` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h8 | `DISFact.CtGraphs.routing_of_bivalent` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h9 | `DISFact.CtGraphs.evalD_disExpr_and_regions_of_bivalent_cut_vertex` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
 | R.15a.3.c1 | `DISFact.CtGraphs.ctCurrentLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the current counterterm on the left |
 | R.15a.3.c2 | `DISFact.CtGraphs.ctCurrentRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the current counterterm on the right |
 | R.15a.3.c3 | `DISFact.CtGraphs.ctQuarkLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the quark counterterm on the left target line |
