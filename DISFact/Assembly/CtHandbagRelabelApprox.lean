@@ -87,7 +87,8 @@ theorem targetLoop_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel 
     obtain ⟨a, rfl⟩ := σH.surjective h
     exact ⟨a, by simpa only [relabel_vtx, relabel_kind, MomentumRouting.unrelabel] using! hh⟩
   · rintro ⟨a, ha⟩
-    exact ⟨σH a, by simpa only [relabel_vtx, relabel_kind, MomentumRouting.unrelabel] using! ha⟩
+    exact ⟨σH a, by
+      simpa only [relabel_vtx, relabel_kind, MomentumRouting.unrelabel] using! ha⟩
 
 /-- **[R.15a.3.p2i.r1.h19]** The line substitution of the momentum projection [RG.11.d5] of a
 relabelled base term on the image of a half-edge is that of the pulled-back routing. -/
@@ -96,7 +97,8 @@ theorem lsub_momProj_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabe
     (momProj (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) (Term.base k R)).lsub (σH h) =
       (momProj A (Term.base k R.unrelabel)).lsub h := by
   have hc : ((Γ.relabel σV σH).g.vtx (σH h) ∉ A.map σV.toEmbedding ∧
-      (Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH h)) ∉ A.map σV.toEmbedding) ↔
+      (Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH h)) ∉
+        A.map σV.toEmbedding) ↔
         (Γ.g.vtx h ∉ A ∧ Γ.g.vtx (Γ.g.pair h) ∉ A) := by
     rw [relabel_pair, relabel_vtx, relabel_vtx]
     exact and_congr (not_congr (mem_map_relabel_iff (σV := σV) (σH := σH) A _))
@@ -139,7 +141,8 @@ theorem propMom_momProj_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.rel
 relabelled base term at the image of a half-edge is that of the pulled-back routing. -/
 theorem vertexMom_momProj_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
     (A : Finset (Fin Γ.g.nV)) (h : Fin Γ.g.nH) (L : FullLoop Γ) :
-    (momProj (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) (Term.base k R)).vertexMom (σH h) L =
+    (momProj (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) (Term.base k R)).vertexMom
+        (σH h) L =
       (momProj A (Term.base k R.unrelabel)).vertexMom h L := by
   have hv := vsub_momProj_base_unrelabel k R A (Γ.g.vtx h)
   simp only [Term.vertexMom, relabel_vtx] at hv ⊢
@@ -154,7 +157,8 @@ theorem approxTerm_map_of_quark (A : Finset (Fin Γ.g.nV)) {hl hr : Fin Γ.g.nH}
     (hL : quarkAttach Γ A true = {hl}) (hR : quarkAttach Γ A false = {hr})
     (t : Term (Γ.relabel σV σH)) :
     approxTerm (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) t =
-      Finsupp.single (addPair (Γ := Γ.relabel σV σH) (.quark (σH hl) (σH hr)) (kGluonsExcept (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) ∅
+      Finsupp.single (addPair (Γ := Γ.relabel σV σH) (.quark (σH hl) (σH hr))
+        (kGluonsExcept (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) ∅
         (onShellHard (momProj (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) t)))) 1 := by
   have h1 := (CutGraph.relabelIso Γ σV σH).quarkAttach_map A true
   have h2 := (CutGraph.relabelIso Γ σV σH).quarkAttach_map A false
@@ -163,7 +167,8 @@ theorem approxTerm_map_of_quark (A : Finset (Fin Γ.g.nV)) {hl hr : Fin Γ.g.nH}
   have h1' : (quarkAttach (Γ.relabel σV σH) (A.map σV.toEmbedding) true).toList = [σH hl] := by
     erw [h1, Finset.map_singleton, Finset.toList_singleton]
     rfl
-  have h2' : (quarkAttach (Γ.relabel σV σH) (A.map σV.toEmbedding) false).toList = [σH hr] := by
+  have h2' :
+      (quarkAttach (Γ.relabel σV σH) (A.map σV.toEmbedding) false).toList = [σH hr] := by
     erw [h2, Finset.map_singleton, Finset.toList_singleton]
     rfl
   unfold approxTerm
@@ -234,7 +239,7 @@ theorem pairOnTargets_relabel (hs : List (Fin Γ.g.nH)) (hL hR : Fin Γ.g.nH) :
   rename_i a b
   have hb : ∀ x y : Fin Γ.g.nH, (σH x == σH y) = (x == y) := fun x y => by
     by_cases h : x = y <;> simp [h, σH.injective.eq_iff]
-  show ((σH hL == σH a || σH hL == (Γ.relabel σV σH).g.pair (σH a)) &&
+  change ((σH hL == σH a || σH hL == (Γ.relabel σV σH).g.pair (σH a)) &&
       (σH hR == σH b || σH hR == (Γ.relabel σV σH).g.pair (σH b)) ||
       (σH hL == σH b || σH hL == (Γ.relabel σV σH).g.pair (σH b)) &&
       (σH hR == σH a || σH hR == (Γ.relabel σV σH).g.pair (σH a))) = _

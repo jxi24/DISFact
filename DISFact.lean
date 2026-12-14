@@ -120,6 +120,7 @@ import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.CtHandbagRelabel
 import DISFact.Assembly.CtHandbagRelabelRouting
 import DISFact.Assembly.CtHandbagRelabelApprox
+import DISFact.Assembly.CtHandbagRelabelPair
 import DISFact.Assembly.CtHandbagRelabelRegion
 import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.DimRegOneGraph
