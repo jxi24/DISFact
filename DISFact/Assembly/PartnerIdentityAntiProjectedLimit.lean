@@ -33,9 +33,10 @@ theorem qCoeff_two_antiCtQuarkLeft (f : Fin nf) (R : MomentumRouting (antiCtQuar
   have hD := antiCtQuarkLeft_mem_disGraphs f
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
   have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
-  have hRegion := (CutGraph.isRegion_dual_fields (ctQuarkLeft f) {0}).2 (isRegion_ctQuarkLeft_target f)
+  have hRegion :=
+    (CutGraph.isRegion_dual_fields (ctQuarkLeft f) {0, 3}).2 (isRegion_ctQuarkLeft_pair f)
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
-    ⟨⟨{0}, hRegion⟩, Finset.mem_singleton_self _⟩)
+    ⟨⟨{0, 3}, hRegion⟩, Finset.mem_insert_self _ _⟩)
   have := (coeff_ctQuarkLeft f (routingOfDualFields (ctQuarkLeft f) R)).2.2.2.1
   change R.qCoeff 0 = R.qCoeff 2 + -1 at this
   omega
@@ -336,9 +337,10 @@ theorem qCoeff_two_antiCtQuarkRight (f : Fin nf) (R : MomentumRouting (antiCtQua
   have hD := antiCtQuarkRight_mem_disGraphs f
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
   have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
-  have hRegion := (CutGraph.isRegion_dual_fields (ctQuarkRight f) {0}).2 (isRegion_ctQuarkRight_target f)
+  have hRegion :=
+    (CutGraph.isRegion_dual_fields (ctQuarkRight f) {0, 3}).2 (isRegion_ctQuarkRight_pair f)
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
-    ⟨⟨{0}, hRegion⟩, Finset.mem_singleton_self _⟩)
+    ⟨⟨{0, 3}, hRegion⟩, Finset.mem_insert_self _ _⟩)
   have := (coeff_ctQuarkRight f (routingOfDualFields (ctQuarkRight f) R)).2.2.2.1
   change R.qCoeff 0 = R.qCoeff 2 + -1 at this
   omega

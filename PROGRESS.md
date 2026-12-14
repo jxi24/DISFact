@@ -120,6 +120,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
 | P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |
 | P4.d1.d6 | `DISFact.CoeffFn.scale` | `DISFact/Assembly/Factorize.lean` | def | def | Scaled kernel |
+| P4.d1.d12 | `DISFact.targetSelfEnergyVertices` | `DISFact/Assembly/Factorize.lean` | def | def | Target-leg self-energy vertices |
 | P4.d1.d7 | `DISFact.pdfCtTerm` | `DISFact/Assembly/Factorize.lean` | def | def | MS-bar PDF counterterm of one term |
 | P4.d1.d8 | `DISFact.pdfCtMap` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm map |
 | P4.d1.d9 | `DISFact.regionTermExprRen` | `DISFact/Assembly/Factorize.lean` | def | def | Region term with the renormalizing approximator |
@@ -130,6 +131,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.d1.d10 | `DISFact.pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm terms |
 | P4.d1.5 | `DISFact.approx_mem_pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.d1.6 | `DISFact.pdfCtMap_mem_pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.d1.19 | `DISFact.pdfCtMap_eq_zero_of_order` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm at collinear order `0` |
 | P4.d1.9 | `DISFact.pdfCtMap_eq_zero_of_target` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm for the all-hard region |
 | P4.d1.10 | `DISFact.plusPart_hardSub_comp` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.d1.11 | `DISFact.termEvalD_kGluonsExcept_momProj` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One approximated piece of a PDF-counterterm term has the term's value |
@@ -143,8 +145,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.d1.7 | `DISFact.regionTermExpr_sub_ren_mem` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The PDF counterterm of a region term is the value of PDF-counterterm terms only |
 | P4.d1.8 | `DISFact.sum_regionPdfCt_eq_zero_of_isTop` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Reduction of [P4.d1.2] to the top region |
 | P4.d1.18 | `DISFact.sum_regionPdfCt_eq_zero_of_top_target` | `DISFact/Assembly/Factorize.lean` | theorem | proved | [P4.d1.2] at a target-only top region with one parton per side |
-| P4.d1.2 | `DISFact.sum_regionPdfCt_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The PDF counterterms cancel over the regions of a graph |
-| P4.d1.3 | `DISFact.sum_regionTermValue_add_remainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One-loop subtraction identity, per graph |
+| P4.d1.20 | `DISFact.regionPdfCt_eq_zero_of_pdfCtMap` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm in any region |
+| P4.d1.21 | `DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy` | `DISFact/Assembly/Factorize.lean` | theorem | proved | A target-leg self-energy carries most of the `g_s` power |
+| P4.d1.2 | `DISFact.sum_regionPdfCt_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF counterterm cancellation |
+| P4.d1.3 | `DISFact.sum_regionTermValue_add_remainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One-loop subtraction identity |
 | R.15a.1 | `DISFact.tendsto_sum_remainderValueDExt_of_dimReg` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) Dim-reg continuity of the remainder of one forward graph |
 | R.15a.2 | `DISFact.tendsto_sum_remainderValueDExt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) summed over graphs |
 | R.15a.3.p2d | `DISFact.two_le_of_mem_disGraphs_hasCt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | A counterterm graph has `gPower ≥ 2` |
@@ -199,10 +203,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m.h21 | `DISFact.CtGraphs.antiCtQuarkRight_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h22 | `DISFact.CtGraphs.sum_regionTerm_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h23 | `DISFact.CtGraphs.sum_regionTerm_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h24 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h25 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h26 | `DISFact.CtGraphs.evalD_nested_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h27 | `DISFact.CtGraphs.evalD_nested_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h24 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved | Region sum of the left antiquark quark-counterterm handbag |
+| R.15a.3.p2m.h25 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved | Region sum of the right antiquark quark-counterterm handbag |
 | R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
 | R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
 | R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
@@ -525,9 +527,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h218 | `DISFact.CtGraphs.termEvalDAt_pairTermLeft_eq` | `DISFact/Assembly/PartnerIdentityProjectedR.lean` | theorem | proved | Pointwise partner identity of the projected left terms |
 | R.15a.3.p2j.h126 | `DISFact.CtGraphs.isRegion_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h127 | `DISFact.CtGraphs.isRegion_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
-| R.15a.3.p2j.h128 | `DISFact.CtGraphs.isRegion_ctQuarkLeft_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h128 | `DISFact.CtGraphs.not_isRegion_ctQuarkLeft_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | The left quark-counterterm handbag excludes the target-only region |
 | R.15a.3.p2j.h129 | `DISFact.CtGraphs.isRegion_ctQuarkLeft_pair` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
-| R.15a.3.p2j.h130 | `DISFact.CtGraphs.isRegion_ctQuarkRight_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2j.h130 | `DISFact.CtGraphs.not_isRegion_ctQuarkRight_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | The right quark-counterterm handbag excludes the target-only region |
 | R.15a.3.p2j.h131 | `DISFact.CtGraphs.isRegion_ctQuarkRight_pair` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h132 | `DISFact.CtGraphs.region_A_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h133 | `DISFact.CtGraphs.region_A_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
@@ -536,12 +538,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h136 | `DISFact.CtGraphs.sum_subtractionTerm_one` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h137 | `DISFact.CtGraphs.sum_subtractionTerm_two` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h142 | `DISFact.CtGraphs.sum_evalD_regionTermExpr` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
-| R.15a.3.p2m.h6 | `DISFact.CtGraphs.sum_regionTerm_of_one` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
-| R.15a.3.p2m.h7 | `DISFact.CtGraphs.sum_regionTerm_of_two` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h138 | `DISFact.CtGraphs.sum_regionTerm_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the left `ctCurrent` handbag |
 | R.15a.3.p2j.h139 | `DISFact.CtGraphs.sum_regionTerm_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the right `ctCurrent` handbag |
-| R.15a.3.p2j.h140 | `DISFact.CtGraphs.sum_regionTerm_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the left `ctQuark` handbag |
-| R.15a.3.p2j.h141 | `DISFact.CtGraphs.sum_regionTerm_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the right `ctQuark` handbag |
+| R.15a.3.p2j.h140 | `DISFact.CtGraphs.sum_regionTerm_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region sum of the left quark-counterterm handbag |
+| R.15a.3.p2j.h141 | `DISFact.CtGraphs.sum_regionTerm_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region sum of the right quark-counterterm handbag |
 | R.15a.3.p2j.h143 | `DISFact.CtGraphs.ctCurrentLeft_approxTerm_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h144 | `DISFact.CtGraphs.ctCurrentRight_approxTerm_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h145 | `DISFact.CtGraphs.ctQuarkLeft_approxTerm_target` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
@@ -550,8 +550,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h148 | `DISFact.CtGraphs.pairChain_eq_none_of` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h149 | `DISFact.CtGraphs.preIntegrandD_eq_zero_of_pairChain` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h150 | `DISFact.CtGraphs.termEvalD_eq_zero_of_preIntegrandD` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
-| R.15a.3.p2j.h151 | `DISFact.CtGraphs.evalD_nested_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | The nested term of the left `ctQuark` handbag vanishes |
-| R.15a.3.p2j.h152 | `DISFact.CtGraphs.evalD_nested_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | The nested term of the right `ctQuark` handbag vanishes |
 | R.15a.3.p2f.h1 | `DISFact.CutGraph.wellFormed_relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h2 | `DISFact.CutGraph.IsDIS.relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h3 | `DISFact.CtGraphs.rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
@@ -3310,6 +3308,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d5 | `DISFact.momProj` | `DISFact/Regions/Approximator.lean` | def | def | Momentum projection of one term |
 | RG.11.d6 | `DISFact.kGluonsExcept` | `DISFact/Regions/Approximator.lean` | def | def | K-gluons of one term |
 | RG.11.d7 | `DISFact.addPair` | `DISFact/Regions/Approximator.lean` | def | def | Add a collinear pair projection to a term |
+| RG.11.d7a | `DISFact.mem_addPair_pairProj` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
+| RG.11.d7b | `DISFact.addPair_pairProj_ne_nil` | `DISFact/Regions/Approximator.lean` | theorem | proved |  |
 | RG.11.d9 | `DISFact.quarkAttach` | `DISFact/Regions/Approximator.lean` | def | def | Quark or antiquark attachments |
 | RG.11.d10 | `DISFact.gluonAttach` | `DISFact/Regions/Approximator.lean` | def | def | Gluon attachments |
 | RG.11.d14 | `DISFact.physGluonAttach` | `DISFact/Regions/Approximator.lean` | def | def | Candidates for the physically polarized gluon |
@@ -3433,6 +3433,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.4 | `DISFact.CutGraph.isQuarkLike` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.4a | `DISFact.CutGraph.isGhostLike` | `DISFact/Regions/Region.lean` | def | def |  |
 | RG.4b | `DISFact.CutGraph.targetLegs` | `DISFact/Regions/Region.lean` | def | def | Target legs on side `s` |
+| RG.5a | `DISFact.CutGraph.NoTargetSelfEnergy` | `DISFact/Regions/Region.lean` | def | def | Hard-part exclusion of target-leg self-energies |
 | RG.5 | `DISFact.CutGraph.IsRegion` | `DISFact/Regions/Region.lean` | structure | def | Region condition |
 | RG.6 | `DISFact.Region` | `DISFact/Regions/Region.lean` | def | def | Region |
 | RG.7 | `DISFact.Region.A` | `DISFact/Regions/Region.lean` | def | def |  |
@@ -3447,6 +3448,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.D5 | `DISFact.CutGraph.reach_complete` | `DISFact/Regions/RegionDec.lean` | theorem | proved | Completeness |
 | RG.D6 | `DISFact.CutGraph.connB` | `DISFact/Regions/RegionDec.lean` | def | def | Connectedness test |
 | RG.D6a | `DISFact.CutGraph.connB_iff` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
+| RG.D7a | `(instance)` | `DISFact/Regions/RegionDec.lean` | instance | def |  |
 | RG.D7 | `(instance)` | `DISFact/Regions/RegionDec.lean` | instance | def | The region condition is decidable |
 | RG.D8 | `DISFact.CutGraph.regionUnion` | `DISFact/Regions/RegionDec.lean` | def | def | Union of the collinear subgraphs |
 | RG.D8a | `DISFact.CutGraph.mem_regionUnion` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
@@ -3488,7 +3490,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.T6a | `DISFact.CutGraph.IsDIS.leg_ne_eikonal` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
 | RG.T7a | `DISFact.CutGraph.IsDIS.no_three_gluon_legs_aux` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
 | RG.T7 | `DISFact.CutGraph.IsDIS.no_three_gluon_legs` | `DISFact/Regions/TargetTop.lean` | theorem | proved | At `gPower ≤ 2` the target has at most two gluon legs |
-| RG.T8 | `DISFact.CutGraph.IsDIS.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region |
+| RG.T8 | `DISFact.CutGraph.IsDIS.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region given a region and the hard-part clause [RG.5a] |
 | RG.T9 | `DISFact.CutGraph.IsDIS.exists_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | The target vertex |
 | RG.T10 | `DISFact.CutGraph.IsDIS.exists_top_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | B32 (g): the top region is target-only, with one parton per side |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |

@@ -1,9 +1,10 @@
 import DISFact.Assembly.PartnerIdentityRegions
 
 /-!
-# The values of the region terms of the counterterm handbags ([R.15a.3.p2j], B61 step 4)
+# Values of the formal target-only approximation of the quark-counterterm handbags
 
-The `A = {target}` term of the `ctQuark` handbags vanishes: its hard part contains the counterterm
+The formal `A = {target}` approximation of the `ctQuark` handbags vanishes.
+B65 (c), lead 2026-12-14, excludes this vertex set from the region sum. Its hard part contains the counterterm
 vertex `i k̸` next to the propagator `i k̸/(k² + iη)` at the projected momentum `k̂ = (k̂⁺, 0, 0_T)`
 of the line `ctQuark → photon`, and `k̸̂ k̸̂ = k̂² = 0`.
 -/
@@ -143,14 +144,16 @@ theorem qCoeff_six_ctQuarkLeft (f : Fin nf) (R : MomentumRouting (ctQuarkLeft f)
   have hD := ctQuarkLeft_mem_disGraphs f
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
   have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
-  have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr ⟨⟨{0}, isRegion_ctQuarkLeft_target f⟩,
-    Finset.mem_singleton_self _⟩)
+  have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
+    ⟨⟨{0, 3}, isRegion_ctQuarkLeft_pair f⟩, by simp [Region.A]⟩)
   rw [(coeff_ctQuarkLeft f R).2.2.2.2.2, h0]
 
 -- the `routing` match in `disExpr` and the projected term need extra unfolding
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2j.h158] The `A = {target}` term of the left `ctQuark` handbag vanishes**:
-`evalD(T_{0}Γ) = 0` ([R.15a.3.p2j.h155], `k̸̂ k̸̂ = 0`). -/
+`evalD(T_{0}Γ) = 0` ([R.15a.3.p2j.h155], `k̸̂ k̸̂ = 0`).
+Old → new (B65 (c), lead 2026-12-14): target-only region term →
+formal target-only approximation, since the target-only vertex set fails [RG.5a]. -/
 theorem evalD_target_ctQuarkLeft (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
     evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
@@ -278,7 +281,7 @@ theorem qCoeff_four_ctQuarkRight (f : Fin nf) (R : MomentumRouting (ctQuarkRight
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
   have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
-    ⟨⟨{0}, isRegion_ctQuarkRight_target f⟩, Finset.mem_singleton_self _⟩)
+    ⟨⟨{0, 3}, isRegion_ctQuarkRight_pair f⟩, by simp [Region.A]⟩)
   rw [(coeff_ctQuarkRight f R).2.2.2.2.2, h0]
 
 /-- **[R.15a.3.p2j.h163]** The pre-integrand [GE.E26] of the `A = {target}` term of the right
@@ -321,7 +324,9 @@ theorem preIntegrandD_ctQuarkRight_target (f : Fin nf) (k : Kin nf) (hk : k.pdf 
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2j.h164] The `A = {target}` term of the right `ctQuark` handbag vanishes**:
 `evalD(T_{0}Γ) = 0` ([R.15a.3.p2j.h163], `k̸̂ k̸̂ = 0`; with [GE.E23a] reading the vertex
-momentum, decision of the project lead 2026-12-13). -/
+momentum, decision of the project lead 2026-12-13).
+Old → new (B65 (c), lead 2026-12-14): target-only region term →
+formal target-only approximation, since the target-only vertex set fails [RG.5a]. -/
 theorem evalD_target_ctQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
     evalD D (Finsupp.linearCombination ℂ (approxTerm {0})

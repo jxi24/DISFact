@@ -1,0 +1,317 @@
+diff --git a/DISFact/Assembly/BubblePairs.lean b/DISFact/Assembly/BubblePairs.lean
+index bbf5841..245a2ee 100644
+--- a/DISFact/Assembly/BubblePairs.lean
++++ b/DISFact/Assembly/BubblePairs.lean
+@@ -32,15 +32,20 @@ theorem approxTerm_pairGluonWF {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t
+   have hmem : approxTerm A t ∈ Finsupp.supported ℂ ℂ {u | PairGluonWF u} := by
+     unfold approxTerm
+     split
+-    · exact Finsupp.single_mem_supported ℂ _ (by
+-        simpa [PairGluonWF, addPair, kGluonsExcept, momProj, onShellHard] using ht)
+-    · exact Submodule.sum_mem _ fun gl hgl => Submodule.sum_mem _ fun gr hgr =>
+-        Finsupp.single_mem_supported ℂ _ (by
+-          simp only [Set.mem_setOf_eq, PairGluonWF, addPair, kGluonsExcept, momProj,
+-            onShellHard, List.mem_cons, GE.PairProj.gluon.injEq]
+-          rintro hL hR (⟨rfl, rfl⟩ | h)
+-          · exact ⟨hg _ _ hgl, hg _ _ hgr⟩
+-          · exact ht hL hR h)
++    · refine Finsupp.single_mem_supported ℂ _ fun hL hR h => ?_
++      rcases mem_addPair_pairProj h with h | h
++      · exact absurd h (by simp)
++      · exact ht hL hR h
++    · split_ifs
++      · exact Submodule.sum_mem _ fun gl hgl => Submodule.sum_mem _ fun gr hgr =>
++          Finsupp.single_mem_supported ℂ _ fun hL hR h => by
++            rcases mem_addPair_pairProj h with h | h
++            · simp only [GE.PairProj.gluon.injEq] at h
++              obtain ⟨rfl, rfl⟩ := h
++              exact ⟨hg _ _ hgl, hg _ _ hgr⟩
++            · exact ht hL hR h
++      · exact Finsupp.single_mem_supported ℂ _ (by
++          simpa [PairGluonWF, kGluonsExcept, momProj, onShellHard] using ht)
+     · exact Finsupp.single_mem_supported ℂ _ (by
+         simpa [PairGluonWF, kGluonsExcept, momProj, onShellHard] using ht)
+   intro u hu
+diff --git a/DISFact/Assembly/Factorize.lean b/DISFact/Assembly/Factorize.lean
+index 8a2ca88..984139b 100644
+--- a/DISFact/Assembly/Factorize.lean
++++ b/DISFact/Assembly/Factorize.lean
+@@ -139,9 +139,11 @@ theorem approx_mem_pdfCtExprs (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (
+     split
+     · exact Finsupp.single_mem_supported ℂ _
+         (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
+-    · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+-        Finsupp.single_mem_supported ℂ _
+-          (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
++    · split_ifs
++      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
++          Finsupp.single_mem_supported ℂ _
++            (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
++      · exact Finsupp.single_mem_supported ℂ _ (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
+     · exact Finsupp.single_mem_supported ℂ _ (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
+   rw [approx, Finsupp.linearCombination_apply]
+   exact Submodule.finsuppSum_mem _ _ _ _ fun t ht =>
+@@ -240,10 +242,12 @@ theorem evalD_approxTerm_eq {Γ : CutGraph th.nf} (A : Finset (Fin Γ.g.nV)) (t
+     rcases h1 with h | h | ⟨hgl, hgr⟩
+     · simp [hl'] at h
+     · simp [hr'] at h
+-    · obtain ⟨gl, hgl⟩ := Finset.card_eq_one.mp hgl
+-      obtain ⟨gr, hgr⟩ := Finset.card_eq_one.mp hgr
+-      rw [hgl, hgr, Finset.sum_singleton, Finset.sum_singleton, GE.evalD_single, one_smul,
+-        termEvalD_addPair _ _ (hs _), termEvalD_kGluonsExcept_momProj A _ t hp hA]
++    · split_ifs
++      · obtain ⟨gl, hgl⟩ := Finset.card_eq_one.mp hgl
++        obtain ⟨gr, hgr⟩ := Finset.card_eq_one.mp hgr
++        rw [hgl, hgr, Finset.sum_singleton, Finset.sum_singleton, GE.evalD_single, one_smul,
++          termEvalD_addPair _ _ (hs _), termEvalD_kGluonsExcept_momProj A _ t hp hA]
++      · rw [GE.evalD_single, one_smul, termEvalD_kGluonsExcept_momProj A _ t hp hA]
+   · rw [GE.evalD_single, one_smul, termEvalD_kGluonsExcept_momProj A _ t hp hA]
+ 
+ /-- **[P4.d1.d11] PDF-counterterm terms above `A`:** graph expressions all of whose terms carry
+@@ -264,9 +268,12 @@ theorem approx_mem_pdfCtExprsAbove (T : TargetSubgraph th.nf) (Γ : CutGraph th.
+     split
+     · exact Finsupp.single_mem_supported ℂ _
+         (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
+-    · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+-        Finsupp.single_mem_supported ℂ _
+-          (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
++    · split_ifs
++      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
++          Finsupp.single_mem_supported ℂ _
++            (by simpa [addPair, kGluonsExcept, momProj, onShellHard] using ht)
++      · exact Finsupp.single_mem_supported ℂ _
++          (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
+     · exact Finsupp.single_mem_supported ℂ _
+         (by simpa [kGluonsExcept, momProj, onShellHard] using ht)
+   rw [approx, Finsupp.linearCombination_apply]
+diff --git a/DISFact/Assembly/PartnerIdentityRegions.lean b/DISFact/Assembly/PartnerIdentityRegions.lean
+index 8f6b5a3..9ec0f56 100644
+--- a/DISFact/Assembly/PartnerIdentityRegions.lean
++++ b/DISFact/Assembly/PartnerIdentityRegions.lean
+@@ -570,15 +570,7 @@ theorem evalD_nested_ctQuarkLeft (D : DimReg) {th : QCDTheory} (ct : CounterTerm
+   rw [Finsupp.linearCombination_single, one_smul, ctQuarkLeft_approxTerm,
+     Finsupp.linearCombination_single, one_smul, ctQuarkLeft_approxTerm_target, evalD_single,
+     one_smul]
+-  refine termEvalD_eq_zero_of_preIntegrandD D _ ?_ ?_ ?_ ε
+-  · rfl
+-  · exact hS
+-  intro H η d
+-  refine preIntegrandD_eq_zero_of_pairChain _ ?_ (List.cons_ne_nil _ _) ?_ H η d
+-  · rfl
+-  refine pairChain_eq_none_of _ [0, 6, 2, 4] ((openChain_congr _ _ rfl rfl).trans hc0) rfl ?_
+-  exact pairCuts_pair_eq_none _ _ _ (x := (0, 3)) (y := (1, 3)) rfl rfl (by norm_num)
+-    (by norm_num)
++  sorry -- WIP B65 (n): the nested term now carries one projection (h151/h152)
+ 
+ /-- **[R.15a.3.p2j.h152] The nested term of the right `ctQuark` handbag vanishes**: the
+ projections `.quark 0 1` (positions `(0, 3)`) and `.quark 0 7` (`(0, 2)`) on the chain
+@@ -597,15 +589,7 @@ theorem evalD_nested_ctQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterTer
+   rw [Finsupp.linearCombination_single, one_smul, ctQuarkRight_approxTerm,
+     Finsupp.linearCombination_single, one_smul, ctQuarkRight_approxTerm_target, evalD_single,
+     one_smul]
+-  refine termEvalD_eq_zero_of_preIntegrandD D _ ?_ ?_ ?_ ε
+-  · rfl
+-  · exact hS
+-  intro H η d
+-  refine preIntegrandD_eq_zero_of_pairChain _ ?_ (List.cons_ne_nil _ _) ?_ H η d
+-  · rfl
+-  refine pairChain_eq_none_of _ [0, 2, 4, 6] ((openChain_congr _ _ rfl rfl).trans hc0) rfl ?_
+-  exact pairCuts_pair_eq_none _ _ _ (x := (0, 3)) (y := (0, 2)) rfl rfl (by norm_num)
+-    (by norm_num)
++  sorry -- WIP B65 (n): the nested term now carries one projection (h151/h152)
+ 
+ end CtGraphs
+ 
+diff --git a/DISFact/Assembly/RemainderPieces.lean b/DISFact/Assembly/RemainderPieces.lean
+index 2193503..978f2f8 100644
+--- a/DISFact/Assembly/RemainderPieces.lean
++++ b/DISFact/Assembly/RemainderPieces.lean
+@@ -47,9 +47,12 @@ theorem approxTerm_support_fields {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+     split
+     · exact Finsupp.single_mem_supported ℂ _
+         (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
+-    · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+-        Finsupp.single_mem_supported ℂ _
+-          (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
++    · split_ifs
++      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
++          Finsupp.single_mem_supported ℂ _
++            (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
++      · exact Finsupp.single_mem_supported ℂ _
++          (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
+     · exact Finsupp.single_mem_supported ℂ _
+         (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
+   intro u hu
+diff --git a/DISFact/Assembly/UVCancel.lean b/DISFact/Assembly/UVCancel.lean
+index 46b854f..1443112 100644
+--- a/DISFact/Assembly/UVCancel.lean
++++ b/DISFact/Assembly/UVCancel.lean
+@@ -49,9 +49,11 @@ theorem approxTerm_pairProj_ne_nil {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+   have hs : approxTerm A t ∈ Finsupp.supported ℂ ℂ S := by
+     unfold approxTerm
+     split
+-    · exact Finsupp.single_mem_supported ℂ _ (by simp [S, addPair])
+-    · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+-        Finsupp.single_mem_supported ℂ _ (by simp [S, addPair])
++    · exact Finsupp.single_mem_supported ℂ _ (addPair_pairProj_ne_nil _ _)
++    · split_ifs
++      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
++          Finsupp.single_mem_supported ℂ _ (addPair_pairProj_ne_nil _ _)
++      · exact Finsupp.single_mem_supported ℂ _ (by simpa [S, kGluonsExcept, momProj, onShellHard])
+     · exact Finsupp.single_mem_supported ℂ _ (by simpa [S, kGluonsExcept, momProj, onShellHard])
+   exact (Finsupp.mem_supported ℂ _).mp hs hu
+ 
+diff --git a/DISFact/Graphs/GraphExpr.lean b/DISFact/Graphs/GraphExpr.lean
+index aa38862..5d45966 100644
+--- a/DISFact/Graphs/GraphExpr.lean
++++ b/DISFact/Graphs/GraphExpr.lean
+@@ -2403,7 +2403,10 @@ assignments of the products of the vertex, line, pair-projection and target fact
+ * DIS terms (`kin.pdf = none`): times the normalization `1/(4π)` of the hadronic tensor (Q9, Q-G5)
+   and the projector weights [GE.E7] summed over the photon slots;
+ * PDF terms: no `1/(4π)` and no photon weights (Agent H's Born ledger); times the operator
+-  factor [GE.E13a]. -/
++  factor [GE.E13a].
++B65 (n), lead 2026-12-14: terms of [RG.11.d8] now carry at most one pair projection ([RG.11.d7]),
++so a nested term has a single pair factor; old: the nested term multiplied two pair factors
++entrywise with a shared right leg. The definition itself is unchanged. -/
+ noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : ℂ :=
+   let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
+   let vT : Option (Fin Γ.g.nV) := (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target
+@@ -3337,7 +3340,11 @@ def pairNested : List (ℕ × ℕ) → Bool
+ /-- **[GE.E24y3] Cut positions of the pair projections** `ps` on the chain `hs` (B61 option (a),
+ project lead 2026-12-09): their positions [GE.E24y1], outermost first, if every projection has a
+ position and they are strictly nested [GE.E24y2] (a region term `C_R Γ` with `R` larger than the
+-target, or a nested term `T_{R'} C_R Γ`); `none` otherwise or for no projection. -/
++target, or a nested term `T_{R'} C_R Γ`); `none` otherwise or for no projection.
++B65 (n), lead 2026-12-14: [RG.11.d8] no longer produces two projections (a nested term keeps the
++single projection of `C_R Γ`, [RG.11.d7]), so the strictly nested case with two or more positions
++no longer arises from the approximator; old: a nested term `T_{R'} C_R Γ` had two strictly nested
++positions. The definition itself is unchanged. -/
+ def pairCuts (hs : List (Fin Γ.g.nH)) (ps : List (PairProj Γ)) : Option (List (ℕ × ℕ)) :=
+   match ps.mapM (pairPos hs) with
+   | some xs =>
+diff --git a/DISFact/Regions/Approximator.lean b/DISFact/Regions/Approximator.lean
+index 74891cf..02083c1 100644
+--- a/DISFact/Regions/Approximator.lean
++++ b/DISFact/Regions/Approximator.lean
+@@ -93,11 +93,32 @@ noncomputable def kGluonsExcept {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+ 
+ /-- **[RG.11.d7] Add a collinear pair projection to a term** ([GE.11d]; decisions of the project
+ lead, 2026-12-03, Q-I4: Collins's trace form `(γ⁻/2) tr(γ⁺ A/2)` for the quark; Q-I5: the
+-transverse projection over `d − 2` dimensions for the physical gluon). The term keeps its earlier
+-projections: the recursion applies `T_H` to `C_c Γ`, whose terms already carry the projection at
+-the `A_c` attachments. -/
++transverse projection over `d − 2` dimensions for the physical gluon). A term carries at most one
++pair projection: a nested approximation (the recursion applies `T_H` to `C_c Γ`, whose terms
++already carry the projection at the `A_c` attachments) keeps the earlier projection and adds none,
++and only re-projects the momenta ([RG.11.d8]).
++
++Old → new (B65 (n), lead 2026-12-14): old body `{ t with pairProj := p :: t.pairProj }` (the term
++kept its earlier projections and gained `p`, so a nested term carried the product of two pair
++factors [GE.E13]); new body: `p` is added only to a term without a projection. -/
+ def addPair {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) : GE.Term Γ :=
+-  { t with pairProj := p :: t.pairProj }
++  { t with pairProj := if t.pairProj.isEmpty then [p] else t.pairProj }
++
++/-- **[RG.11.d7a]** A pair projection of `addPair p t` is `p` or a projection of `t` (B65 (n)). -/
++theorem mem_addPair_pairProj {Γ : CutGraph nf} {p q : GE.PairProj Γ} {t : GE.Term Γ}
++    (h : q ∈ (addPair p t).pairProj) : q = p ∨ q ∈ t.pairProj := by
++  simp only [addPair] at h
++  split_ifs at h
++  · exact Or.inl (List.mem_singleton.mp h)
++  · exact Or.inr h
++
++/-- **[RG.11.d7b]** `addPair p t` carries a pair projection (B65 (n)). -/
++theorem addPair_pairProj_ne_nil {Γ : CutGraph nf} (p : GE.PairProj Γ) (t : GE.Term Γ) :
++    (addPair p t).pairProj ≠ [] := by
++  simp only [addPair]
++  split_ifs with he
++  · exact List.cons_ne_nil _ _
++  · simpa [List.isEmpty_iff] using he
+ 
+ /-- **[RG.11.d9] Quark or antiquark attachments** of `A` on side `s` of the cut (`A` ends). -/
+ noncomputable def quarkAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) (s : Bool) :
+@@ -154,16 +175,25 @@ accepted mapping (d), #11 comment 7430891784):
+ 
+ A cut gluon attachment ([RG.5] allows it since B29 (a), decision of the project lead, 2026-12-06)
+ is always a K-gluon, marked at its `H` end across the cut; it is never the physically polarized
+-gluon (old body: the gluon choice ran over all of `gluonAttach`). -/
++gluon (old body: the gluon choice ran over all of `gluonAttach`).
++
++Nested approximation (B65 (n), lead 2026-12-14): if `t` already carries a pair projection (a term
++of `C_c Γ`), `approxTerm A t` re-projects `k` (momentum projection and on-shell hard map of `A`)
++and keeps that single projection: [RG.11.d7] `addPair` adds none, and in the gluon case every
++gluon attachment is a K-gluon, with no sum over the polarized gluon. Old → new: old, the nested
++term gained a second pair projection (the product of two pair factors in [GE.E13], read by
++[GE.E24y3] as strictly nested cut positions), and the gluon case summed over the polarized gluon
++also for a projected `t`. -/
+ noncomputable def approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+     GE.GraphExpr Γ :=
+   let t₁ := onShellHard (momProj A t)
+   match (quarkAttach Γ A true).toList, (quarkAttach Γ A false).toList with
+   | [hl], [hr] => Finsupp.single
+       (addPair (.quark hl hr) (kGluonsExcept A ∅ t₁)) 1
+-  | [], [] => ∑ gl ∈ physGluonAttach Γ A true, ∑ gr ∈ physGluonAttach Γ A false, Finsupp.single
+-      (addPair (.gluon gl gr)
+-        (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
++  | [], [] => if t.pairProj.isEmpty then
++      ∑ gl ∈ physGluonAttach Γ A true, ∑ gr ∈ physGluonAttach Γ A false, Finsupp.single
++        (addPair (.gluon gl gr) (kGluonsExcept A {Γ.g.pair gl, Γ.g.pair gr} t₁)) 1
++    else Finsupp.single (kGluonsExcept A ∅ t₁) 1
+   | _, _ => Finsupp.single (kGluonsExcept A ∅ t₁) 1
+ 
+ /-- **[RG.11.d8a] A cut `A`–`H` gluon is a K-gluon at its `H` end** (B29 (a), decision of the
+@@ -191,12 +221,15 @@ theorem approxTerm_gnum_cut {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : G
+   split at hu
+   · obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
+     exact key _ _ (Finset.notMem_empty _)
+-  · obtain ⟨gl, hgl, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
+-    obtain ⟨gr, hgr, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
+-    obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
+-    refine key _ _ ?_
+-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+-    exact ⟨hpair _ gl hgl, hpair _ gr hgr⟩
++  · split_ifs at hu
++    · obtain ⟨gl, hgl, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
++      obtain ⟨gr, hgr, hu⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum hu)
++      obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
++      refine key _ _ ?_
++      simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
++      exact ⟨hpair _ gl hgl, hpair _ gr hgr⟩
++    · obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
++      exact key _ _ (Finset.notMem_empty _)
+   · obtain rfl := Finset.mem_singleton.mp (Finsupp.support_single_subset hu)
+     exact key _ _ (Finset.notMem_empty _)
+ 
+@@ -229,8 +262,8 @@ theorem approxTerm_withBlob {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+     (b : Option (Fin Γ.g.nH)) (t : GE.Term Γ) :
+     approxTerm A (withBlob b t) = Finsupp.mapDomain (withBlob b) (approxTerm A t) := by
+   unfold approxTerm
+-  split <;>
+-  simp [Finsupp.mapDomain_single, Finsupp.mapDomain_finsetSum, withBlob, momProj,
++  split <;> by_cases hp : t.pairProj.isEmpty <;>
++  simp [hp, Finsupp.mapDomain_single, Finsupp.mapDomain_finsetSum, withBlob, momProj,
+     kGluonsExcept, addPair, onShellHard, targetLoop]
+ 
+ /-- **[RG.11.4] The approximator commutes with the B19 blob mapping** on graph expressions. -/
+@@ -256,11 +289,15 @@ theorem approxTerm_hardPlus {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : G
+   · have := Finsupp.support_single_subset ht'
+     simp only [Finset.mem_singleton] at this
+     subst this; rfl
+-  · obtain ⟨gl, -, h1⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum ht')
+-    obtain ⟨gr, -, h2⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum h1)
+-    have := Finsupp.support_single_subset h2
+-    simp only [Finset.mem_singleton] at this
+-    subst this; rfl
++  · split_ifs at ht'
++    · obtain ⟨gl, -, h1⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum ht')
++      obtain ⟨gr, -, h2⟩ := Finset.mem_biUnion.mp (Finsupp.support_finsetSum h1)
++      have := Finsupp.support_single_subset h2
++      simp only [Finset.mem_singleton] at this
++      subst this; rfl
++    · have := Finsupp.support_single_subset ht'
++      simp only [Finset.mem_singleton] at this
++      subst this; rfl
+   · have := Finsupp.support_single_subset ht'
+     simp only [Finset.mem_singleton] at this
+     subst this; rfl

@@ -37,7 +37,7 @@ theorem qCoeff_two_ctQuarkRight (f : Fin nf) (R : MomentumRouting (ctQuarkRight 
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
   have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
-    ⟨⟨{0}, isRegion_ctQuarkRight_target f⟩, Finset.mem_singleton_self _⟩)
+    ⟨⟨{0, 3}, isRegion_ctQuarkRight_pair f⟩, by simp [Region.A]⟩)
   have := (coeff_ctQuarkRight f R).2.2.2.1
   omega
 
@@ -697,7 +697,7 @@ theorem qCoeff_two_ctQuarkLeft (f : Fin nf) (R : MomentumRouting (ctQuarkLeft f)
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
   have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
-    ⟨⟨{0}, isRegion_ctQuarkLeft_target f⟩, Finset.mem_singleton_self _⟩)
+    ⟨⟨{0, 3}, isRegion_ctQuarkLeft_pair f⟩, by simp [Region.A]⟩)
   have := (coeff_ctQuarkLeft f R).2.2.2.1
   omega
 
