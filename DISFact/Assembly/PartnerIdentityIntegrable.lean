@@ -188,25 +188,34 @@ theorem handbag_ks_apply (f : Fin nf) (m : LC) (j : Fin (hbLegs f).length) :
     (![m, m] : Fin 2 → LC) j = m := by
   fin_cases j <;> rfl
 
-/-- **[R.15a.3.p2j.h113] Interior handbag configurations**: `![m, m]` is interior and momentum
-conserving at margin `δ` if `δ ≤ m⁺/P⁺ ≤ 1 − δ`. -/
-theorem interiorConserving_handbag (T : TargetSubgraph nf) (f : Fin nf) (m : LC) {δ : ℝ}
+/-- **[R.15a.3.p2m.h82]** The two-leg interior condition depends on the cut sides and momenta. -/
+theorem interiorConserving_two_leg_handbag (T : TargetSubgraph nf) (l r : FieldKind nf) (m : LC) {δ : ℝ}
     (h1 : δ ≤ m.plus / T.Pplus) (h2 : m.plus / T.Pplus ≤ 1 - δ) (hm : 0 < m.plus) :
-    T.InteriorConserving δ (hbLegs f) ![m, m] := by
+    T.InteriorConserving δ ([(l, true), (r, false)] : List (FieldKind nf × Bool)) ![m, m] := by
   have hP := T.Pplus_pos
-  have ht : (Finset.univ.filter fun j : Fin (hbLegs f).length => ((hbLegs f).get j).2 = true) =
+  have ht : (Finset.univ.filter fun j : Fin ([(l, true), (r, false)] : List (FieldKind nf × Bool)).length => (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).2 = true) =
       {⟨0, by simp⟩} := by
-    ext j; fin_cases j <;> simp (config := {decide := true}) [hbLegs, Fin.ext_iff]
-  have hf : (Finset.univ.filter fun j : Fin (hbLegs f).length => ((hbLegs f).get j).2 = false) =
+    ext j; fin_cases j <;> simp (config := {decide := true}) [Fin.ext_iff]
+  have hf : (Finset.univ.filter fun j : Fin ([(l, true), (r, false)] : List (FieldKind nf × Bool)).length => (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).2 = false) =
       {⟨1, by simp⟩} := by
-    ext j; fin_cases j <;> simp (config := {decide := true}) [hbLegs, Fin.ext_iff]
+    ext j; fin_cases j <;> simp (config := {decide := true}) [Fin.ext_iff]
+  have hks : ∀ j : Fin 2, (![m, m] : Fin 2 → LC) j = m := by
+    intro j
+    fin_cases j <;> rfl
   unfold TargetSubgraph.InteriorConserving
-  simp only [handbag_ks_apply, ht, hf, Finset.sum_singleton]
+  simp only [hks, ht, hf, Finset.sum_singleton]
   refine ⟨h1, h2, fun _ => ⟨?_, ?_⟩, trivial, trivial, trivial⟩
   · rw [abs_of_pos hm]
     exact (le_div_iff₀ hP).1 h1
   · rw [abs_of_pos hm]
     exact (div_le_iff₀ hP).1 h2
+
+/-- **[R.15a.3.p2j.h113] Interior handbag configurations**: `![m, m]` is interior and momentum
+conserving at margin `δ` if `δ ≤ m⁺/P⁺ ≤ 1 − δ`. -/
+theorem interiorConserving_handbag (T : TargetSubgraph nf) (f : Fin nf) (m : LC) {δ : ℝ}
+    (h1 : δ ≤ m.plus / T.Pplus) (h2 : m.plus / T.Pplus ≤ 1 - δ) (hm : 0 < m.plus) :
+    T.InteriorConserving δ (hbLegs f) ![m, m] :=
+  interiorConserving_two_leg_handbag T (.quark f) (.antiquark f) m h1 h2 hm
 
 /-- **[R.15a.3.p2j.h114] [H3] decay at a handbag configuration**: for each colour/Dirac label a
 constant `C` with `(|m⁺/P⁺|^{1−η})² ‖amp‖ ≤ C (b^{−3/2})²`, `b = 1 + (|m²| + ‖m_T‖²)/m_T²`. -/
@@ -266,12 +275,24 @@ theorem continuousAt_cvec_onShell (p0 : LF.Momentum) (hp : p0.1 ≠ 0) :
   · exact (continuousAt_fst.sub hm).div_const _
 
 set_option maxHeartbeats 1000000 in
-/-- **[R.15a.3.p2j.h119] Integrability of the `ctCurrent` handbag integrand**
-[R.15a.3.p2j.h110] from [H3]: it vanishes outside `0 < p⁺ ≤ P⁺ + q⁺` up to a null set
-(`leg_support`), is continuous inside (`holder`), and is dominated there by a multiple of
-[R.15a.3.p2j.h105] (`decay` at power `3/2`, [R.15a.3.p2j.h108]). -/
-theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fin nf) (d : ℂ)
-    (hA : k.q.plus < 0) (hqT : k.q.perp = 0) : Integrable (ctCurrentVal k f d) := by
+/-- **[R.15a.3.p2m.h81]** The one-cut handbag integral is integrable for a target contraction
+with [H3] support, interior continuity and decay, and any linear Born numerator. -/
+theorem integrable_handbag_cut (k : Kin nf)
+    (amp : LC → (Fin 3 × Fin 4 × Fin 4) → ℂ)
+    (φ : Fin 3 × Fin 4 × Fin 4 → (Fin 4 → ℂ) →L[ℂ] ℂ)
+    (hA : k.q.plus < 0) (hqT : k.q.perp = 0)
+    (hampSupp : ∀ m x, amp m x ≠ 0 → |m.plus| ≤ k.T.Pplus)
+    (hampCont : ∀ (x : Fin 3 × Fin 4 × Fin 4) (p : LF.Momentum), 0 < p.1 → p.1 < k.T.Pplus - (-k.q.plus) →
+      ContinuousAt (fun z => amp (legMom k.q z) x) p)
+    (hampBound : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧
+      ∀ x, ∃ C : ℝ, ∀ m : LC,
+        (|m.plus / k.T.Pplus| ^ (1 - η)) ^ 2 * ‖amp m x‖ ≤
+          C * ((1 + (|LC.dot m m| + ‖m.perp‖ ^ 2) / k.T.m ^ 2) ^ (-(3 / 2 : ℝ))) ^ 2) :
+    Integrable (fun p : LF.Momentum => (LF.cutFactor p.1 : ℂ) *
+      ∑ x, amp (legMom k.q p) x * φ x (cvec (LF.onShell p))) := by
+  let val := fun p : LF.Momentum => (LF.cutFactor p.1 : ℂ) *
+    ∑ x, amp (legMom k.q p) x * φ x (cvec (LF.onShell p))
+  change Integrable val
   set P := k.T.Pplus with hPdef
   set A := -k.q.plus with hAdef
   have hP : 0 < P := k.T.Pplus_pos
@@ -286,24 +307,22 @@ theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
   have hmp : ∀ p, (legMom k.q p).plus = p.1 + A := fun p => by
     rw [(legMom_comps k.q hqT p).1, hAdef]; ring
   -- zero outside `U` (up to the null hyperplane `p⁺ = a`)
-  have hzero : ∀ p, p.1 ≠ a → p ∉ U → ctCurrentVal k f d p = 0 := by
+  have hzero : ∀ p, p.1 ≠ a → p ∉ U → val p = 0 := by
     intro p hpa hpU
     by_cases h0 : 0 < p.1
     · have hgt : a < p.1 := by
         rcases lt_or_gt_of_ne hpa with h | h
         · exact absurd ⟨h0, h⟩ hpU
         · exact h
-      unfold ctCurrentVal
+      unfold val
       refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun x _ => ?_)
       refine mul_eq_zero_of_left ?_ _
       by_contra hne
-      unfold handbagAmp at hne
-      have hs := hT.leg_support _ _ _ _ hne ⟨0, Nat.zero_lt_succ _⟩
-      simp only [handbag_ks_apply] at hs
+      have hs := hampSupp _ x hne
       rw [hmp, abs_of_pos (by linarith)] at hs
       linarith
-    · simp [ctCurrentVal, LF.cutFactor, h0]
-  have hae : U.indicator (ctCurrentVal k f d) =ᵐ[volume] ctCurrentVal k f d := by
+    · simp [val, LF.cutFactor, h0]
+  have hae : U.indicator (val) =ᵐ[volume] val := by
     have hn : ∀ᵐ p : LF.Momentum, p.1 ≠ a := by
       rw [ae_iff]; simpa using volume_plus_eq a
     filter_upwards [hn] with p hp
@@ -311,19 +330,9 @@ theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
     · exact Set.indicator_of_mem hpU _
     · simp only [Set.indicator, hpU, ↓reduceIte]
       exact (hzero p hp hpU).symm
-  -- the entries of the Born matrix
-  obtain ⟨φ, hφ⟩ : ∃ φ : Fin 3 × Fin 4 × Fin 4 → (Fin 4 → ℂ) →L[ℂ] ℂ, ∀ x v,
-      (((k.charge f : ℂ) ^ 2) • handbagMat k d v) x.2.2 x.2.1 = φ x (cvec v) :=
-    ⟨fun x => (exists_handbagMat_entry k f d x.2.2 x.2.1).choose,
-      fun x => (exists_handbagMat_entry k f d x.2.2 x.2.1).choose_spec⟩
-  have hval : ctCurrentVal k f d = fun p => (LF.cutFactor p.1 : ℂ) *
-      ∑ x : Fin 3 × Fin 4 × Fin 4,
-        handbagAmp k f (legMom k.q p) (legMom k.q p) x * φ x (cvec (LF.onShell p)) := by
-    funext p; simp only [ctCurrentVal, hφ]
-  -- continuity on `U`
-  have hca : ∀ p0 ∈ U, ContinuousAt (ctCurrentVal k f d) p0 := by
+  have hca : ∀ p ∈ U, ContinuousAt val p := by
     intro p0 hp0
-    rw [hval]
+    unfold val
     refine ContinuousAt.mul ?_ ?_
     · have hev : (fun p : LF.Momentum => ((Real.pi / p.1 : ℝ) : ℂ)) =ᶠ[𝓝 p0]
           fun p => (LF.cutFactor p.1 : ℂ) := by
@@ -332,49 +341,13 @@ theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
       exact (Complex.continuous_ofReal.continuousAt.comp
         (continuousAt_const.div continuousAt_fst hp0.1.ne')).congr hev
     · refine tendsto_finsetSum _ fun x _ => ?_
-      refine ContinuousAt.mul ?_
+      exact (hampCont x p0 hp0.1 (by linarith [hp0.2])).mul
         ((φ x).continuous.continuousAt.comp (continuousAt_cvec_onShell p0 hp0.1.ne'))
-      set t0 := (legMom k.q p0).plus / P with ht0def
-      have ht0 : 0 < t0 ∧ t0 < 1 := by
-        rw [ht0def, hmp, lt_div_iff₀ hP, div_lt_one hP]
-        exact ⟨by linarith [hp0.1], by linarith [hp0.2]⟩
-      set δ := min t0 (1 - t0) / 2 with hδdef
-      have hδ : 0 < δ := half_pos (lt_min ht0.1 (by linarith))
-      have hδ1 : δ < t0 := by
-        have := min_le_left t0 (1 - t0); rw [hδdef]; linarith
-      have hδ2 : t0 < 1 - δ := by
-        have := min_le_right t0 (1 - t0); rw [hδdef]; linarith
-      have hct : ContinuousAt (fun p : LF.Momentum => (legMom k.q p).plus / P) p0 := by
-        simp only [hmp]; exact (continuousAt_fst.add continuousAt_const).div_const _
-      refine continuousAt_amp_of_holder hT (hbLegs f) _ _
-        (fun p => ![legMom k.q p, legMom k.q p]) p0 ?_ hδ ?_
-      · have hd : ContinuousAt (fun p : LF.Momentum => k.T.collinearDist (legs := hbLegs f)
-            ![legMom k.q p, legMom k.q p] ![legMom k.q p0, legMom k.q p0]) p0 := by
-          simp only [TargetSubgraph.collinearDist, handbag_ks_apply, Finset.sum_const,
-            Finset.card_univ, Fintype.card_fin, List.length_cons, List.length_nil,
-            (legMom_comps k.q hqT _).1, (legMom_comps k.q hqT _).2.1,
-            (legMom_comps k.q hqT _).2.2, LF.onShellMinus]
-          have hm0 := k.T.m_pos.ne'
-          have hm2 : k.T.m ^ 2 ≠ 0 := pow_ne_zero 2 hm0
-          have hp1 := hp0.1.ne'
-          have hp2 : 2 * p0.1 ≠ 0 := mul_ne_zero two_ne_zero hp1
-          fun_prop (disch := assumption)
-        have h0 : k.T.collinearDist (legs := hbLegs f) ![legMom k.q p0, legMom k.q p0]
-            ![legMom k.q p0, legMom k.q p0] = 0 := by
-          simp [TargetSubgraph.collinearDist]
-        have := hd.tendsto
-        rwa [h0] at this
-      · have h1 := hct.eventually_lt continuousAt_const hδ2
-        have h2 := continuousAt_const.eventually_lt hct hδ1
-        have h3 : ∀ᶠ p in 𝓝 p0, 0 < p.1 :=
-          continuousAt_const.eventually_lt continuousAt_fst hp0.1
-        filter_upwards [h1, h2, h3] with p hp1 hp2 hp3
-        exact interiorConserving_handbag k.T f _ hp2.le hp1.le (by rw [hmp]; linarith)
-  have hcon : ContinuousOn (ctCurrentVal k f d) U := fun p hp => (hca p hp).continuousWithinAt
-  have hmeas : AEStronglyMeasurable (ctCurrentVal k f d) (volume.restrict U) :=
+  have hcon : ContinuousOn (val) U := fun p hp => (hca p hp).continuousWithinAt
+  have hmeas : AEStronglyMeasurable (val) (volume.restrict U) :=
     hcon.aestronglyMeasurable hUm
   -- the bound on `U`
-  obtain ⟨η, hη0, hη1, hb⟩ := exists_handbagAmp_bound k hT f
+  obtain ⟨η, hη0, hη1, hb⟩ := hampBound
   choose C hC using hb
   set μm := k.T.m with hμdef
   have hμ : 0 < μm := k.T.m_pos
@@ -388,7 +361,7 @@ theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
   set ξ := (A / P) ^ (1 - η) with hξdef
   have hξ : 0 < ξ := Real.rpow_pos_of_pos (div_pos hA0 hP) _
   set K := Real.pi * (1 + a) * G ^ 3 / ξ ^ 2 * ∑ x, |C x| * ‖φ x‖ with hKdef
-  have hbound : ∀ p ∈ U, ‖ctCurrentVal k f d p‖ ≤ K * lfDom a p := by
+  have hbound : ∀ p ∈ U, ‖val p‖ ≤ K * lfDom a p := by
     intro p hp
     obtain ⟨hs, hsa⟩ := hp
     have hu : 0 ≤ ‖p.2‖ ^ 2 / p.1 := div_nonneg (sq_nonneg _) hs.le
@@ -421,7 +394,7 @@ theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
       change |s| + |LF.onShellMinus s v| + ‖v‖ ≤ (1 + a) * (1 + u)
       rw [abs_of_pos hs, e2]
       nlinarith [mul_le_mul_of_nonneg_right hsa.le hu]
-    have hampb : ∀ x, ‖handbagAmp k f (legMom k.q p) (legMom k.q p) x‖ ≤
+    have hampb : ∀ x, ‖amp (legMom k.q p) x‖ ≤
         |C x| * G ^ 3 / ξ ^ 2 * ((1 + u) ^ 3)⁻¹ := by
       intro x
       have hmpl : (legMom k.q p).plus = s + A := hmp p
@@ -457,23 +430,23 @@ theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
           (div_le_div_of_nonneg_right (by linarith) hP.le) (by linarith)
       have h := hC x m
       rw [hw] at h
-      have hn := norm_nonneg (handbagAmp k f m m x)
+      have hn := norm_nonneg (amp m x)
       have hξ2 : ξ ^ 2 ≤ (|m.plus / P| ^ (1 - η)) ^ 2 := pow_le_pow_left₀ hξ.le hξm 2
-      calc ‖handbagAmp k f m m x‖ = ξ ^ 2 * ‖handbagAmp k f m m x‖ / ξ ^ 2 :=
+      calc ‖amp m x‖ = ξ ^ 2 * ‖amp m x‖ / ξ ^ 2 :=
             (mul_div_cancel_left₀ _ (pow_ne_zero 2 hξ0)).symm
-        _ ≤ (|m.plus / P| ^ (1 - η)) ^ 2 * ‖handbagAmp k f m m x‖ / ξ ^ 2 :=
+        _ ≤ (|m.plus / P| ^ (1 - η)) ^ 2 * ‖amp m x‖ / ξ ^ 2 :=
             div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hξ2 hn) (sq_nonneg ξ)
         _ ≤ C x * (b ^ 3)⁻¹ / ξ ^ 2 := div_le_div_of_nonneg_right h (sq_nonneg ξ)
         _ ≤ |C x| * (G ^ 3 * ((1 + u) ^ 3)⁻¹) / ξ ^ 2 :=
             div_le_div_of_nonneg_right (mul_le_mul (le_abs_self _) hb3
               (inv_nonneg.2 (pow_nonneg hb0.le 3)) (abs_nonneg _)) (sq_nonneg ξ)
         _ = |C x| * G ^ 3 / ξ ^ 2 * ((1 + u) ^ 3)⁻¹ := by ring
-    have hvalp : ctCurrentVal k f d p = (LF.cutFactor s : ℂ) * ∑ x : Fin 3 × Fin 4 × Fin 4,
-        handbagAmp k f (legMom k.q p) (legMom k.q p) x * φ x (cvec (LF.onShell p)) := by
-      rw [hval]
+    have hvalp : val p = (LF.cutFactor s : ℂ) * ∑ x : Fin 3 × Fin 4 × Fin 4,
+        amp (legMom k.q p) x * φ x (cvec (LF.onShell p)) := by
+      rfl
     rw [hvalp, norm_mul, hcut, hdom]
     calc Real.pi / s * ‖∑ x : Fin 3 × Fin 4 × Fin 4,
-            handbagAmp k f (legMom k.q p) (legMom k.q p) x * φ x (cvec (LF.onShell p))‖
+            amp (legMom k.q p) x * φ x (cvec (LF.onShell p))‖
         ≤ Real.pi / s * ∑ x : Fin 3 × Fin 4 × Fin 4,
             (|C x| * G ^ 3 / ξ ^ 2 * ((1 + u) ^ 3)⁻¹) * (‖φ x‖ * ((1 + a) * (1 + u))) := by
           refine mul_le_mul_of_nonneg_left ?_ (div_pos Real.pi_pos hs).le
@@ -486,10 +459,101 @@ theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fi
           rw [hKdef, Finset.mul_sum, Finset.mul_sum, Finset.sum_mul]
           refine Finset.sum_congr rfl fun x _ => ?_
           field_simp
-  have hOn : IntegrableOn (ctCurrentVal k f d) U :=
+  have hOn : IntegrableOn (val) U :=
     Integrable.mono' ((integrable_lfDom a).const_mul K).integrableOn hmeas
       (ae_restrict_of_forall_mem hUm hbound)
   exact ((integrable_indicator_iff hUm).2 hOn).congr hae
+
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p2m.h83]** Apply the one-cut integrability estimate to a target's two-leg
+amplitude on opposite cut sides. The spin and colour labels may be chosen independently. -/
+theorem integrable_target_handbag_cut (k : Kin nf) (hT : k.T.CollinearScaling)
+    (l r : FieldKind nf)
+    (spins : (Fin 3 × Fin 4 × Fin 4) → ∀ j : Fin 2,
+      (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.spinIdx)
+    (colors : (Fin 3 × Fin 4 × Fin 4) → ∀ j : Fin 2,
+      (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.colorIdx)
+    (φ : Fin 3 × Fin 4 × Fin 4 → (Fin 4 → ℂ) →L[ℂ] ℂ)
+    (hA : k.q.plus < 0) (hqT : k.q.perp = 0) :
+    Integrable (fun p : LF.Momentum => (LF.cutFactor p.1 : ℂ) * ∑ x,
+      k.T.amp [(l, true), (r, false)] ![legMom k.q p, legMom k.q p] (spins x) (colors x) *
+        φ x (cvec (LF.onShell p))) := by
+  let legs := [(l, true), (r, false)]
+  have hks : ∀ (m : LC) (j : Fin 2), (![m, m] : Fin 2 → LC) j = m := by
+    intro m j
+    fin_cases j <;> rfl
+  refine integrable_handbag_cut k (fun m x => k.T.amp legs ![m, m] (spins x) (colors x))
+    φ hA hqT ?_ ?_ ?_
+  · intro m x hne
+    simpa only [hks] using hT.leg_support _ _ _ _ hne ⟨0, Nat.zero_lt_succ _⟩
+  · intro x p0 hpos hlt
+    have hP := k.T.Pplus_pos
+    have hmp : ∀ p, (legMom k.q p).plus = p.1 + (-k.q.plus) := fun p => by
+      rw [(legMom_comps k.q hqT p).1]
+      ring
+    set t0 := (legMom k.q p0).plus / k.T.Pplus with ht0def
+    have ht0 : 0 < t0 ∧ t0 < 1 := by
+      rw [ht0def, hmp, lt_div_iff₀ hP, div_lt_one hP]
+      exact ⟨by linarith [hpos], by linarith [hlt]⟩
+    set δ := min t0 (1 - t0) / 2 with hδdef
+    have hδ : 0 < δ := half_pos (lt_min ht0.1 (by linarith))
+    have hδ1 : δ < t0 := by
+      have := min_le_left t0 (1 - t0); rw [hδdef]; linarith
+    have hδ2 : t0 < 1 - δ := by
+      have := min_le_right t0 (1 - t0); rw [hδdef]; linarith
+    have hct : ContinuousAt (fun p : LF.Momentum => (legMom k.q p).plus / k.T.Pplus) p0 := by
+      simp only [hmp]; exact (continuousAt_fst.add continuousAt_const).div_const _
+    refine continuousAt_amp_of_holder hT legs (spins x) (colors x)
+      (fun p => ![legMom k.q p, legMom k.q p]) p0 ?_ hδ ?_
+    · have hd : ContinuousAt (fun p : LF.Momentum => k.T.collinearDist (legs := legs)
+          ![legMom k.q p, legMom k.q p] ![legMom k.q p0, legMom k.q p0]) p0 := by
+        simp only [TargetSubgraph.collinearDist, hks, Finset.sum_const,
+          Finset.card_univ, Fintype.card_fin, List.length_cons, List.length_nil,
+          (legMom_comps k.q hqT _).1, (legMom_comps k.q hqT _).2.1,
+          (legMom_comps k.q hqT _).2.2, LF.onShellMinus]
+        have hm0 := k.T.m_pos.ne'
+        have hm2 : k.T.m ^ 2 ≠ 0 := pow_ne_zero 2 hm0
+        have hp1 := hpos.ne'
+        have hp2 : 2 * p0.1 ≠ 0 := mul_ne_zero two_ne_zero hp1
+        fun_prop (disch := assumption)
+      have h0 : k.T.collinearDist (legs := legs) ![legMom k.q p0, legMom k.q p0]
+          ![legMom k.q p0, legMom k.q p0] = 0 := by
+        simp [TargetSubgraph.collinearDist]
+      have := hd.tendsto
+      rwa [h0] at this
+    · have h1 := hct.eventually_lt continuousAt_const hδ2
+      have h2 := continuousAt_const.eventually_lt hct hδ1
+      have h3 : ∀ᶠ p in 𝓝 p0, 0 < p.1 :=
+        continuousAt_const.eventually_lt continuousAt_fst hpos
+      filter_upwards [h1, h2, h3] with p hp1 hp2 hp3
+      exact interiorConserving_two_leg_handbag k.T l r _ hp2.le hp1.le (by rw [hmp]; linarith)
+  · obtain ⟨η, h0, h1, hdec⟩ := hT.decay
+    refine ⟨η, h0, h1, fun x => ?_⟩
+    obtain ⟨C, hC⟩ := hdec legs (spins x) (colors x) (3 / 2)
+    refine ⟨C, fun m => ?_⟩
+    have h := hC ![m, m]
+    simpa only [TargetSubgraph.decayWeight, hks, Finset.prod_const, Finset.card_univ,
+      Fintype.card_fin, List.length_cons, List.length_nil, legs] using h
+
+/-- **[R.15a.3.p2j.h119] Integrability of the `ctCurrent` handbag integrand**
+[R.15a.3.p2j.h110] from [H3]: it vanishes outside `0 < p⁺ ≤ P⁺ + q⁺` up to a null set
+(`leg_support`), is continuous inside (`holder`), and is dominated there by a multiple of
+[R.15a.3.p2j.h105] (`decay` at power `3/2`, [R.15a.3.p2j.h108]). -/
+theorem integrable_ctCurrentVal (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fin nf) (d : ℂ)
+    (hA : k.q.plus < 0) (hqT : k.q.perp = 0) : Integrable (ctCurrentVal k f d) := by
+  -- the entries of the Born matrix
+  obtain ⟨φ, hφ⟩ : ∃ φ : Fin 3 × Fin 4 × Fin 4 → (Fin 4 → ℂ) →L[ℂ] ℂ, ∀ x v,
+      (((k.charge f : ℂ) ^ 2) • handbagMat k d v) x.2.2 x.2.1 = φ x (cvec v) :=
+    ⟨fun x => (exists_handbagMat_entry k f d x.2.2 x.2.1).choose,
+      fun x => (exists_handbagMat_entry k f d x.2.2 x.2.1).choose_spec⟩
+  have hval : ctCurrentVal k f d = fun p => (LF.cutFactor p.1 : ℂ) *
+      ∑ x : Fin 3 × Fin 4 × Fin 4,
+        handbagAmp k f (legMom k.q p) (legMom k.q p) x * φ x (cvec (LF.onShell p)) := by
+    funext p; simp only [ctCurrentVal, hφ]
+  rw [hval]
+  exact integrable_target_handbag_cut k hT (.quark f) (.antiquark f)
+    (fun x => Fin.cons x.2.1 (Fin.cons x.2.2 finZeroElim))
+    (fun x => Fin.cons x.1 (Fin.cons x.1 finZeroElim)) φ hA hqT
 
 /-- **[R.15a.3.p2j.h120]** `−(−v) = v` for light-cone vectors. -/
 theorem lcNeg_lcNeg_eq (v : LC) : lcNeg (lcNeg v) = v := by
