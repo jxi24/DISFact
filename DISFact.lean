@@ -63,6 +63,7 @@ import DISFact.Graphs.FlatMatPoly
 import DISFact.Graphs.ChainMatPoly
 import DISFact.Graphs.RegionMatPoly
 import DISFact.Graphs.GraphExprExamples
+import DISFact.Graphs.B58Check
 import DISFact.Graphs.CounterTermValues
 import DISFact.Graphs.WilsonLine
 import DISFact.Graphs.FermionChain
@@ -115,6 +116,8 @@ import DISFact.Graphs.PairFlowExamples
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
+import DISFact.Assembly.CtGraphsRegroup
+import DISFact.Assembly.CtHandbagRelabel
 import DISFact.Assembly.DimRegOneGraph
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.DimRegTreeLimit

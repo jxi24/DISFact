@@ -1,5 +1,6 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
+import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLimit
@@ -538,18 +539,24 @@ theorem remainderUVValueD_ct_eq (ct : CounterTerms th.nf) (T : TargetSubgraph th
 
 /-- **[R.15a.3.p2h] (TODO) Classification of the counterterm graphs at `gPower = 2`** (B54, step 1):
 a DIS cut graph with a counterterm vertex and `gPower = 2` that is not a labelling [R.15a.3.c9] of
-one of the four counterterm handbags [R.15a.3.c1]–[R.15a.3.c4] has dim-reg value `0`: outside the
+one of the eight counterterm handbags [R.15a.3.c1]–[R.15a.3.c4], [R.15a.3.c10]–[R.15a.3.c13] has
+dim-reg value `0`: outside the
 chain scope [GE.E24] (`ctGluon`, `ctGhost`, four target legs), or an on-shell insertion [GE.E27b]
 (`ctQuark` on the cut line). Precedent: [GE.E33ac]. The same holds for its region terms
 [R.15a.3.p2k] (B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09; old statement: only
-the graph's own value `= 0`). -/
+the graph's own value `= 0`). The antiquark-flow handbags [R.15a.3.c10]–[c13] were added to `hnot`
+by B63, decision (A), project lead 2026-12-14 (old `hnot`: the quark-flow [c1]–[c4] only). -/
 theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimReg)
     (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2)
     (hct : GE.hasCt (Γ := Γ) = true)
     (hnot : ∀ f, Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentLeft f) ∧
       Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentRight f) ∧
       Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkLeft f) ∧
-      Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f))
+      Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f) ∧
+      Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f) ∧
+      Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentRight f) ∧
+      Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f) ∧
+      Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkRight f))
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
     GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 ∧
       regionValueD ren.ct T Γ i x Q μr ε = 0 := by
@@ -559,11 +566,14 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
 step 2): each labelling [R.15a.3.c9] of a counterterm handbag has the dim-reg value of the
 representative, and so has the sum of its region terms [R.15a.3.p2k] (B61, decision (i) for
 [R.15a.3.p2e], project lead 2026-12-09; old statement: only the graph's own value).
-Precedent: [GE.E33ab] `pdfTreeLabellings_value`. -/
+Precedent: [GE.E33ab] `pdfTreeLabellings_value`. `h₀` covers the antiquark-flow handbags
+[R.15a.3.c10]–[c13] since B63, decision (A), project lead 2026-12-14 (old: [c1]–[c4] only). -/
 theorem evalD_disExpr_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) {Γ₀ : CutGraph th.nf}
     (h₀ : Γ₀ = CtGraphs.ctCurrentLeft f ∨ Γ₀ = CtGraphs.ctCurrentRight f ∨
-      Γ₀ = CtGraphs.ctQuarkLeft f ∨ Γ₀ = CtGraphs.ctQuarkRight f)
+      Γ₀ = CtGraphs.ctQuarkLeft f ∨ Γ₀ = CtGraphs.ctQuarkRight f ∨
+      Γ₀ = CtGraphs.antiCtCurrentLeft f ∨ Γ₀ = CtGraphs.antiCtCurrentRight f ∨
+      Γ₀ = CtGraphs.antiCtQuarkLeft f ∨ Γ₀ = CtGraphs.antiCtQuarkRight f)
     (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
     GE.evalD radialDimReg (GE.disExpr th ren.ct T (Γ₀.relabel σV σH) i x Q μr) ε =
@@ -706,6 +716,36 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
       hw hRr hRr' (CtGraphs.integrable_termEvalDAt_target_ctCurrentRight f _ rfl hT Rr' hRr' rfl hA
         hAP ε)⟩
 
+/-- **[R.15a.3.p2m] (TODO) The antiquark-flow partner identity** (B63, decision (A), project lead
+2026-12-14): [R.15a.3.p2j] for the antiquark-flow handbags [R.15a.3.c10]–[R.15a.3.c13]. Same route
+as [R.15a.3.p2j]; the open chain is the antiquark one (`[1, 5, 3]`-type, as [H.B1]), the B49 sign
+decision applies. -/
+theorem ctHandbag_partner_sum_eq_zero_anti (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
+          GE.evalD radialDimReg
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr) ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr) ε
+          = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
+          GE.evalD radialDimReg
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr) ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
+          GE.evalD radialDimReg (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr) ε
+          = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
+          regionValueD ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
+          regionValueD ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr ε = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
+          regionValueD ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
+          regionValueD ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr ε = 0) := by
+  sorry
+
 /-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel** (B53 route
 (i), B54; region terms added by B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09, old
 statement: the first conjunct only): for a
@@ -717,7 +757,8 @@ others outside [GE.E24]); relabelling invariance of the value; the chain of the 
 `−k²/(k² + iη)` times that of its `ctCurrent` partner at fixed `η`; `δ₁ = δ₂` ([H2.w]); dominated
 convergence in `η → 0` with `|k²/(k² + iη)| ≤ 1` and the [H3] decay bound. Remaining step: regroup
 the sum by [R.15a.3.p2h] (other graphs `0`), [R.15a.3.p2i] (each labelling class is `card × value`)
-and [R.15a.3.p2j] (partners cancel); the labelling sets are disjoint (different vertex kinds).
+and [R.15a.3.p2j], [R.15a.3.p2m] (partners cancel); the labelling sets are disjoint (different
+counterterm legs). Eight classes per flavor since B63 (A) (proof only; statement unchanged).
 The second conjunct, the region terms [R.15a.3.p2k], regroups the same way. -/
 theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
@@ -729,35 +770,41 @@ theorem sum_ctGraphs_evalD_eq_zero (ren : MSbarScheme th radialDimReg)
           regionValueD ren.ct T Γ i x Q μr ε = 0 := by
   classical
   have hJ := Filter.eventually_all.mpr fun f => ctHandbag_partner_sum_eq_zero ren hren T hT f i x hμr
-  filter_upwards [hJ] with Q hQ
-  filter_upwards [Filter.eventually_all.mpr hQ] with ε hε
-  have hnot (Γ : CutGraph th.nf) (h : ∀ f c, Γ ∉ CtGraphs.labellings (CtGraphs.rep f c)) (f) :
+  have hJa := Filter.eventually_all.mpr fun f =>
+    ctHandbag_partner_sum_eq_zero_anti ren hren T hT f i x hμr
+  filter_upwards [hJ, hJa] with Q hQ hQa
+  filter_upwards [Filter.eventually_all.mpr hQ, Filter.eventually_all.mpr hQa] with ε hε hεa
+  have hnot (Γ : CutGraph th.nf) (h : ∀ f c, Γ ∉ CtGraphs.labellings (CtGraphs.repAll f c)) (f) :
       Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentLeft f) ∧
         Γ ∉ CtGraphs.labellings (CtGraphs.ctCurrentRight f) ∧
         Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkLeft f) ∧
-        Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f) :=
-    ⟨h f 0, h f 1, h f 2, h f 3⟩
-  have hrel (f : Fin th.nf) (c : Fin 4) {Γ : CutGraph th.nf}
-      (hΓ : Γ ∈ CtGraphs.labellings (CtGraphs.rep f c)) :
-      ∃ σV σH, Γ = (CtGraphs.rep f c).relabel σV σH := by
+        Γ ∉ CtGraphs.labellings (CtGraphs.ctQuarkRight f) ∧
+        Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f) ∧
+        Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentRight f) ∧
+        Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f) ∧
+        Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkRight f) :=
+    ⟨h f 0, h f 1, h f 2, h f 3, h f 4, h f 5, h f 6, h f 7⟩
+  have hrel (f : Fin th.nf) (c : Fin 8) {Γ : CutGraph th.nf}
+      (hΓ : Γ ∈ CtGraphs.labellings (CtGraphs.repAll f c)) :
+      ∃ σV σH, Γ = (CtGraphs.repAll f c).relabel σV σH := by
     obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp hΓ
     exact ⟨σ.1, σ.2, rfl⟩
-  refine ⟨CtGraphs.sum_filter_eq_zero_of_pairs _ ?_ ?_ ?_,
-    CtGraphs.sum_filter_eq_zero_of_pairs _ ?_ ?_ ?_⟩
+  refine ⟨CtGraphs.sum_filter_eq_zero_of_pairs_repAll _ ?_ ?_ ?_,
+    CtGraphs.sum_filter_eq_zero_of_pairs_repAll _ ?_ ?_ ?_⟩
   · intro Γ hΓ h
     obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
     exact (evalD_disExpr_ct_of_not_mem_labellings ren T hm hc (hnot Γ h) i x Q μr ε).1
   · intro f c Γ hΓ
     obtain ⟨σV, σH, rfl⟩ := hrel f c hΓ
-    exact (evalD_disExpr_ctHandbag_relabel ren T f (CtGraphs.rep_cases f c) σV σH i x Q μr ε).1
-  · exact fun f => ⟨(hε f).1, (hε f).2.1⟩
+    exact (evalD_disExpr_ctHandbag_relabel ren T f (CtGraphs.repAll_cases f c) σV σH i x Q μr ε).1
+  · exact fun f => ⟨⟨(hε f).1, (hε f).2.1⟩, (hεa f).1, (hεa f).2.1⟩
   · intro Γ hΓ h
     obtain ⟨hm, hc⟩ := Finset.mem_filter.mp hΓ
     exact (evalD_disExpr_ct_of_not_mem_labellings ren T hm hc (hnot Γ h) i x Q μr ε).2
   · intro f c Γ hΓ
     obtain ⟨σV, σH, rfl⟩ := hrel f c hΓ
-    exact (evalD_disExpr_ctHandbag_relabel ren T f (CtGraphs.rep_cases f c) σV σH i x Q μr ε).2
-  · exact fun f => ⟨(hε f).2.2.1, (hε f).2.2.2⟩
+    exact (evalD_disExpr_ctHandbag_relabel ren T f (CtGraphs.repAll_cases f c) σV σH i x Q μr ε).2
+  · exact fun f => ⟨⟨(hε f).2.2.1, (hε f).2.2.2⟩, (hεa f).2.2.1, (hεa f).2.2.2⟩
 
 /-- **[R.15a.3.p2e] The region terms of the counterterm graphs cancel in the sum** (B54; restated
 by B61, decision (i), project lead 2026-12-09): for a valid MS-bar scheme and a target with [H3]
