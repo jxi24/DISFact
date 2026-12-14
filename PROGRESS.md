@@ -103,6 +103,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2i.h27 | `DISFact.GE.findField_unrelabel_of_le_one` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h28 | `DISFact.GE.slotHE_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h29 | `DISFact.GE.vertexColorFactor_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h35 | `DISFact.GE.propMom_base_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h36 | `DISFact.GE.ltCoeff_base_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h37 | `DISFact.GE.quarkLineD_base_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h38 | `DISFact.GE.ctVertexLineD_base_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h39 | `DISFact.GE.vertexLineD_nil_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h40 | `DISFact.GE.chainElemsD_nil_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h41 | `DISFact.GE.gluonReps_eq_nil` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h42 | `DISFact.GE.chainMatTD_eq_of_noGluon` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h43 | `DISFact.GE.chainMatTD_base_unrelabel_of_noGluon` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h24 | `DISFact.CtGraphs.quarkSlots_ctHandbag` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h25 | `DISFact.CtGraphs.openChain_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h26 | `DISFact.CtGraphs.closedFermionLoops_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
@@ -111,6 +120,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2i.h31 | `DISFact.CtGraphs.prod_pairColorFactor_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h32 | `DISFact.CtGraphs.slots_ctHandbag` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h33 | `DISFact.CtGraphs.colorFactorD_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h44 | `DISFact.CtGraphs.preIntegrandD_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h45 | `DISFact.CtGraphs.termEvalDAt_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h46 | `DISFact.CtGraphs.exists_routing_relabel` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h47 | `DISFact.CtGraphs.uvSubsOf_eq_nil_of_target'` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h48 | `DISFact.CtGraphs.termEvalDAt_eq_of_lfMom_handbag` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved | [GE.E29] of a handbag at matching cut momenta |
+| R.15a.3.p2i.h49 | `DISFact.CtGraphs.integral_termEvalDAt_eq_handbag` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h50 | `DISFact.CtGraphs.evalD_disExpr_relabel_of_handbag` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved | Value of a relabelled one-loop handbag |
+| R.15a.3.p2i.h51 | `DISFact.CtGraphs.onShellInsertion_ctCurrentLeft` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h51 | `DISFact.CtGraphs.onShellInsertion_ctCurrentRight` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h52 | `DISFact.CtGraphs.onShellInsertion_ctQuarkLeft` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h52 | `DISFact.CtGraphs.onShellInsertion_ctQuarkRight` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h53 | `DISFact.CtGraphs.coeff_3_1_antiCtQuarkLeft` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h53 | `DISFact.CtGraphs.coeff_7_1_antiCtQuarkRight` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h54 | `DISFact.CtGraphs.coeff_antiCtQuarkLeft` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h54 | `DISFact.CtGraphs.coeff_antiCtQuarkRight` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved |  |
+| R.15a.3.p2i.h55 | `DISFact.CtGraphs.evalD_disExpr_ctHandbag_relabel_eq` | `DISFact/Assembly/CtHandbagRelabelValue.lean` | theorem | proved | Relabelling invariance of the dim-reg value of a counterterm handbag |
 | R.15c.1.h24 | `DISFact.tendsto_term_of_onShell` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | On-shell insertions are trivial |
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
@@ -187,7 +212,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2k | `DISFact.regionValueD` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of the region terms of a DIS cut graph |
 | R.15a.3.p2l | `DISFact.remainderUVValueD_ct_eq` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV value of a counterterm graph's remainder |
 | R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Classification of the counterterm graphs at `gPower = 2` |
-| R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' values |
+| R.15a.3.p2i.r1 | `DISFact.regionValueD_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' region terms |
+| R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Relabelling invariance of the counterterm handbags' values |
 | R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The partner identity |
 | R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The antiquark-flow partner identity |
 | R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The counterterm graphs' own values and region terms cancel |

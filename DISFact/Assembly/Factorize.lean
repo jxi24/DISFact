@@ -1,6 +1,7 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtGraphsRegroup
+import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAntiProjectedHi
 import DISFact.Assembly.PartnerIdentityIntegrable
@@ -651,7 +652,23 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
       regionValueD ren.ct T Γ i x Q μr ε = 0 := by
   sorry
 
-/-- **[R.15a.3.p2i] (TODO) Relabelling invariance of the counterterm handbags' values** (B54,
+/-- **[R.15a.3.p2i.r1] (TODO) Relabelling invariance of the counterterm handbags' region
+terms** (second conjunct of [R.15a.3.p2i]; B61 decision (i), B63 (A)): each labelling of a
+counterterm handbag has the region sum [R.15a.3.p2k] of the representative. Route: the
+bijection `Region Γ ≃ Region (Γ.relabel σV σH)` and compatibility of the approximators. -/
+theorem regionValueD_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) {Γ₀ : CutGraph th.nf}
+    (h₀ : Γ₀ = CtGraphs.ctCurrentLeft f ∨ Γ₀ = CtGraphs.ctCurrentRight f ∨
+      Γ₀ = CtGraphs.ctQuarkLeft f ∨ Γ₀ = CtGraphs.ctQuarkRight f ∨
+      Γ₀ = CtGraphs.antiCtCurrentLeft f ∨ Γ₀ = CtGraphs.antiCtCurrentRight f ∨
+      Γ₀ = CtGraphs.antiCtQuarkLeft f ∨ Γ₀ = CtGraphs.antiCtQuarkRight f)
+    (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
+    regionValueD ren.ct T (Γ₀.relabel σV σH) i x Q μr ε =
+      regionValueD ren.ct T Γ₀ i x Q μr ε := by
+  sorry
+
+/-- **[R.15a.3.p2i] Relabelling invariance of the counterterm handbags' values** (B54,
 step 2): each labelling [R.15a.3.c9] of a counterterm handbag has the dim-reg value of the
 representative, and so has the sum of its region terms [R.15a.3.p2k] (B61, decision (i) for
 [R.15a.3.p2e], project lead 2026-12-09; old statement: only the graph's own value).
@@ -668,8 +685,9 @@ theorem evalD_disExpr_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
     GE.evalD radialDimReg (GE.disExpr th ren.ct T (Γ₀.relabel σV σH) i x Q μr) ε =
       GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ₀ i x Q μr) ε ∧
     regionValueD ren.ct T (Γ₀.relabel σV σH) i x Q μr ε =
-      regionValueD ren.ct T Γ₀ i x Q μr ε := by
-  sorry
+      regionValueD ren.ct T Γ₀ i x Q μr ε :=
+  ⟨CtGraphs.evalD_disExpr_ctHandbag_relabel_eq radialDimReg ren.ct T f h₀ σV σH i x Q μr ε,
+    regionValueD_ctHandbag_relabel ren T f h₀ σV σH i x Q μr ε⟩
 
 /-- **[R.15a.3.p2j] The partner identity** (B53 route (i), B54 steps 3–4): for a valid
 MS-bar scheme and a target with [H3] collinear scaling, for all large `Q` and `ε` near `0`, the
