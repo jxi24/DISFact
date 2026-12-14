@@ -55,6 +55,10 @@ R.15a.3.p2f.h30 | DISFact.CtGraphs.repAll_cases | CtGraphsRegroup.lean:164 | Eac
 R.15a.3.p2f.h31 | DISFact.CtGraphs.sum_filter_eq_zero_of_pairs_repAll | CtGraphsRegroup.lean:182 | The partner pairs cancel the regrouped sum over eight classes
 R.15a.3.p2i.h1 | DISFact.GE.ctOrderSum_relabel | CtHandbagRelabel.lean:17 | The total counterterm order [GE.E14s] is relabelling invariant
 R.15a.3.p2i.h2 | DISFact.GE.ctCoeff_relabel | CtHandbagRelabel.lean:23 | The counterterm coefficient [GE.E14r] of a term of a relabelled graph is that...
+R.15a.3.p2i.h3 | DISFact.GE.onShellInsertion_unrelabel | CtHandbagRelabelRouting.lean:16 | The on-shell insertion test is invariant under pullback of the routing
+R.15a.3.p2i.h4 | DISFact.GE.hardShape_unrelabel | CtHandbagRelabelRouting.lean:37 | The hard shape, including its distinguished coordinate in the one-hard-loop c...
+R.15a.3.p2i.h5 | DISFact.GE.couplingFactor_relabel | CtHandbagRelabelRouting.lean:58 | Relabelling preserves the coupling factor of the bare dim-reg value
+R.15a.3.p2i.h6 | DISFact.GE.pinPlus_unrelabel | CtHandbagRelabelRouting.lean:65 | The pinned plus component agrees with that of the pulled-back routing
 R.15c.1.h24 | DISFact.tendsto_term_of_onShell | DimRegLowOrder.lean:25 | On-shell insertions are trivial
 R.15c.1.h25 | DISFact.hasCt_eq_false_of_lowOrder | DimRegLowOrder.lean:42 | No counterterm vertex at `gPower ≤ 1` ([R.15a.3.p2d])
 R.15c.1.h26 | DISFact.tendsto_term_lowOrder | DimRegLowOrder.lean:54 | The trivial cases at `gPower ≤ 1`

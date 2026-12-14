@@ -79,6 +79,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2f.h31 | `DISFact.CtGraphs.sum_filter_eq_zero_of_pairs_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved | The partner pairs cancel the regrouped sum over eight classes |
 | R.15a.3.p2i.h1 | `DISFact.GE.ctOrderSum_relabel` | `DISFact/Assembly/CtHandbagRelabel.lean` | theorem | proved |  |
 | R.15a.3.p2i.h2 | `DISFact.GE.ctCoeff_relabel` | `DISFact/Assembly/CtHandbagRelabel.lean` | theorem | proved |  |
+| R.15a.3.p2i.h3 | `DISFact.GE.onShellInsertion_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h4 | `DISFact.GE.hardShape_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h5 | `DISFact.GE.couplingFactor_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h6 | `DISFact.GE.pinPlus_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15c.1.h24 | `DISFact.tendsto_term_of_onShell` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | On-shell insertions are trivial |
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |

@@ -117,6 +117,7 @@ import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.CtHandbagRelabel
+import DISFact.Assembly.CtHandbagRelabelRouting
 import DISFact.Assembly.DimRegOneGraph
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.DimRegTreeLimit
