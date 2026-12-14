@@ -885,6 +885,28 @@ LF.19b | DISFact.LF.lfPole_im_pos_iff | LightFrontLoop.lean:38 | For `η > 0` an
 LF.19c | DISFact.LF.lf_denom_eq | LightFrontLoop.lean:52 | Factorization of the light-front propagator denominator
 LF.20 | DISFact.LF.integral_lfLoop | LightFrontLoop.lean:63 | The `l⁻` integral of a virtual light-front loop at finite `η > 0`
 LF.21 | DISFact.LF.integral_lfLoop_eq_zero | LightFrontLoop.lean:89 | Light-front support property
+LF.27 | DISFact.LF.lfDamp | LightFrontMinus.lean:26 | Damping factor `∏_{k ∈ S} (1 − iε mₖ)⁻¹` of the virtual-loop `l⁻` value on th...
+LF.27a | DISFact.LF.minusValue | LightFrontMinus.lean:33 | The virtual-loop `l⁻` value (B37 (a2), project lead 2026-12-14)
+LF.27b | DISFact.LF.one_sub_ofReal_mul_I_ne_zero | LightFrontMinus.lean:37 | `1 − ia ≠ 0` for real `a`
+LF.27c | DISFact.LF.norm_one_sub_ofReal_mul_I_inv_le | LightFrontMinus.lean:43 | `‖(1 − ia)⁻¹‖ ≤ 1` for real `a`
+LF.27d | DISFact.LF.norm_lfDamp_le | LightFrontMinus.lean:51 | Properties of the damping factor
+LF.27d | DISFact.LF.lfDamp_zero | LightFrontMinus.lean:60 | 
+LF.27d | DISFact.LF.continuous_lfDamp_eps | LightFrontMinus.lean:64 | 
+LF.27d | DISFact.LF.continuous_lfDamp_m | LightFrontMinus.lean:74 | 
+LF.27e | DISFact.LF.tendsto_integral_lfDamp | LightFrontMinus.lean:84 | Integrable integrands
+LF.27e | DISFact.LF.minusValue_eq_integral | LightFrontMinus.lean:98 | For an integrable integrand the virtual-loop value is the Lebesgue integral
+LF.27e | DISFact.LF.minusValue_zero | LightFrontMinus.lean:103 | The value of the zero integrand
+LF.27e | DISFact.LF.minusValue_of_forall_false | LightFrontMinus.lean:108 | No damped coordinate (no virtual loop)
+LF.27e | DISFact.LF.minusValue_of_isEmpty | LightFrontMinus.lean:118 | No free minus components
+LF.27f | DISFact.LF.dampPole | LightFrontMinus.lean:124 | Pole of the damping factor `1/(1 − iεt)`
+LF.27f | DISFact.LF.one_sub_eq_dampPole | LightFrontMinus.lean:127 | `1 − iεt = −iε (t − dampPole ε)`
+LF.27g | DISFact.LF.prod_erase_succ | LightFrontMinus.lean:136 | Erasing a successor index from a product over `Fin (n + 1)`
+LF.27g | DISFact.LF.residue_cons_succ | LightFrontMinus.lean:145 | Residue at a successor index of `Fin.cons w z`
+LF.27h | DISFact.LF.lfLoop_damped_eq | LightFrontMinus.lean:153 | The damped one-loop integrand is rational with one extra pole `dampPole ε`
+LF.27i | DISFact.LF.integral_lfLoop_damped | LightFrontMinus.lean:175 | The damped one-loop integral at `ε > 0` off finitely many values
+LF.27j | DISFact.LF.tendsto_lfLoop_damped | LightFrontMinus.lean:236 | (B37 (a2)) The virtual-loop value of one light-front loop with numerator degr...
+LF.27j | DISFact.LF.minusValue_lfLoop | LightFrontMinus.lean:267 | The same as a [LF.27a] value over one free minus component
+LF.27k | DISFact.LF.minusValue_lfLoop_eq_integral | LightFrontMinus.lean:294 | For numerator degree `≤ n − 2` the virtual-loop value is the Lebesgue integra...
 R.15c.1.h50 | DISFact.GE.photonBubble_legs | LowOrderBubble.lean:29 | Legs of a bubble
 R.15c.1.h51 | DISFact.GE.findField_spec' | LowOrderBubble.lean:112 | A field slot selected at a vertex belongs to that vertex and carries the requ...
 R.15c.1.h52 | DISFact.GE.nextQuark_spec' | LowOrderBubble.lean:120 | A step of the quark walk [GE.E12] goes from a quark half-edge `h` to a quark...
