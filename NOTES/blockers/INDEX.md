@@ -64,3 +64,4 @@ B60 | decided-work-open | R.15c.1 false at k = 1 while [GE.15] gives target-gluo
 B61 | decided-work-open | R.15c.1 / p2j: pair-projected region terms; decisions in B61.md, live progress in B61-p2j.md and B61-r15c1.md, history in NOTES/archive/B61-progress-2026-12.md | NOTES/blockers/B61.md
 
 B62 | revisit | R.15a.3.p3 work plan: k ≤ 1 proved (h1–h3); k = 2 vertex/self-energy pole cancellation needs uvBarInput closed forms; paper check: region-term UV poles do not pair (T₁V rapidity 1/l⁺, T₀S/T₁S at k̂²=0 give 1/η); Lebesgue l⁻ integral of degree n−1 numerators is 0 (all k = 2 terms); options (b)/(c) | NOTES/blockers/B62.md
+B63 | open | R.15a.3.p2h false as stated: antiquark-flow counterterm handbags (fields dual) are not excluded by hnot and have nonzero value; Lean check in NOTES/blockers/B63/ | NOTES/blockers/B63.md
