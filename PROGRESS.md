@@ -83,6 +83,26 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2i.h4 | `DISFact.GE.hardShape_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h5 | `DISFact.GE.couplingFactor_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15a.3.p2i.h6 | `DISFact.GE.pinPlus_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h7 | `DISFact.GE.targetFactorEdges_relabel_two` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h8 | `DISFact.GE.targetFactor_unrelabel_two` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h9 | `DISFact.GE.filter_perm_map` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h10 | `DISFact.GE.findField_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h11 | `DISFact.GE.nextQuark_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h12 | `DISFact.GE.walkQuark_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h13 | `DISFact.GE.findTarget_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h14 | `DISFact.GE.openChain_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h15 | `DISFact.GE.cutReps_relabel_singleton` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h16 | `DISFact.GE.spin4_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h17 | `DISFact.GE.tgtSpinOnly_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h18 | `DISFact.GE.sum_assign_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h19 | `DISFact.GE.assembleD_unrelabel_oneCut` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h20 | `DISFact.GE.termEvalDAt_unrelabel_oneCut` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h21 | `DISFact.GE.pairColorFactor_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h22 | `DISFact.GE.prod_pairColorFactor_unrelabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h23 | `DISFact.GE.integral_eq_of_lfMom_eq` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h24 | `DISFact.CtGraphs.quarkSlots_ctHandbag` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h25 | `DISFact.CtGraphs.openChain_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
+| R.15a.3.p2i.h26 | `DISFact.CtGraphs.closedFermionLoops_ctHandbag_relabel` | `DISFact/Assembly/CtHandbagRelabelRouting.lean` | theorem | proved |  |
 | R.15c.1.h24 | `DISFact.tendsto_term_of_onShell` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | On-shell insertions are trivial |
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
