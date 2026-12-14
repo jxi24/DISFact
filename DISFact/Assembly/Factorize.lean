@@ -2,6 +2,7 @@ import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.PartnerIdentity
+import DISFact.Assembly.PartnerIdentityAntiBare
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLimit
 import DISFact.Assembly.PartnerIdentityProjectedHi
@@ -777,8 +778,31 @@ theorem ctHandbag_partner_sum_eq_zero_anti (ren : MSbarScheme th radialDimReg) (
       CtGraphs.evalD_nested_antiCtQuarkLeft, CtGraphs.evalD_nested_antiCtQuarkRight,
       CtGraphs.evalD_target_antiCtQuarkLeft, CtGraphs.evalD_target_antiCtQuarkRight]
     simpa only [add_zero, sub_zero] using hε
-  -- The remaining goals are the bare and projected partner cancellations on each side (B63).
-  sorry
+  -- Bare conjuncts: [R.15a.3.p2m.h92], [h93] with [H3] integrability [h88], [h89] and [H2.w].
+  -- Projected conjuncts: the remaining `have hP` (B63, p2m resume checkpoint).
+  have hP : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr)) ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr)) ε = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr)) ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr)) ε = 0) := by
+    sorry
+  filter_upwards [hP, eventually_gt_atTop (0 : ℝ)] with Q hQ hQ0
+  filter_upwards [hQ, hren.ct_ward f] with ε hε hw
+  have hm := CtGraphs.disKin_q_minus_ne_zero ren.ct T i μr x.2.1 hQ0.ne'
+  have hA := CtGraphs.disKin_q_plus_neg ren.ct T i Q μr x.2.1
+  exact ⟨CtGraphs.partner_sum_bare_anti_left_of_integrable radialDimReg ren.ct T f i x Q μr ε hw hm
+      (fun R' => CtGraphs.integrable_termEvalDAt_antiCtCurrentLeft f _ rfl hT hA rfl R' ε),
+    CtGraphs.partner_sum_bare_anti_right_of_integrable radialDimReg ren.ct T f i x Q μr ε hw hm
+      (fun R' => CtGraphs.integrable_termEvalDAt_antiCtCurrentRight f _ rfl hT hA rfl R' ε),
+    hε.1, hε.2⟩
 
 /-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel** (B53 route
 (i), B54; region terms added by B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09, old

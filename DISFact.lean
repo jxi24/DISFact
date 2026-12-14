@@ -129,7 +129,10 @@ import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAnti
+import DISFact.Assembly.PartnerIdentityAntiBare
 import DISFact.Assembly.PartnerIdentityAntiChain
+import DISFact.Assembly.PartnerIdentityAntiLift
+import DISFact.Assembly.PartnerIdentityAntiProjected
 import DISFact.Assembly.PartnerIdentityChain
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLift
