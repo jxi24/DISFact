@@ -356,6 +356,40 @@ theorem sum_evalD_regionTermExpr {th : QCDTheory} (D : DimReg) (ct : CounterTerm
   rw [map_sum, Finset.sum_apply]
   rfl
 
+/-- **[R.15a.3.p2m.h6]** The region value of a graph with the sole region `A` is the value of
+its approximation at `A`. -/
+theorem sum_regionTerm_of_one (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ)
+    {A : Finset (Fin Γ.g.nV)} (hA : Γ.IsRegion A) (hall : ∀ R : Region Γ, R.A = A) :
+    ∑ R, evalD D (regionTermExpr th ct T Γ i x Q μr R) ε =
+      evalD D (Finsupp.linearCombination ℂ (approxTerm A) (disExpr th ct T Γ i x Q μr)) ε := by
+  let r : Region Γ := ⟨A, hA⟩
+  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_one _ _ r (fun R => Subtype.ext (hall R)),
+    LinearMap.toAddMonoidHom_coe]
+  rfl
+
+/-- **[R.15a.3.p2m.h7]** If the only regions are `A` and its strict superset `B`, the region
+value is the sum of both approximations minus the approximation at `A` of the one at `B`. -/
+theorem sum_regionTerm_of_two (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ)
+    {A B : Finset (Fin Γ.g.nV)} (hA : Γ.IsRegion A) (hB : Γ.IsRegion B) (hAB : A ⊂ B)
+    (hall : ∀ R : Region Γ, R.A = A ∨ R.A = B) :
+    ∑ R, evalD D (regionTermExpr th ct T Γ i x Q μr R) ε =
+      evalD D (Finsupp.linearCombination ℂ (approxTerm B) (disExpr th ct T Γ i x Q μr)) ε +
+        evalD D (Finsupp.linearCombination ℂ (approxTerm A) (disExpr th ct T Γ i x Q μr)) ε -
+        evalD D (Finsupp.linearCombination ℂ (approxTerm A)
+          (Finsupp.linearCombination ℂ (approxTerm B) (disExpr th ct T Γ i x Q μr))) ε := by
+  let a : Region Γ := ⟨B, hB⟩
+  let b : Region Γ := ⟨A, hA⟩
+  have hab : a < b := lt_of_le_not_ge ((Region.le_iff a b).2 hAB.subset)
+    (fun h => hAB.not_superset ((Region.le_iff b a).1 h))
+  have hregions : ∀ R : Region Γ, R = a ∨ R = b := fun R =>
+    (hall R).elim (fun h => .inr (Subtype.ext h)) (fun h => .inl (Subtype.ext h))
+  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_two _ _ hab hregions]
+  simp only [LinearMap.toAddMonoidHom_coe, map_add, map_sub, Pi.add_apply, Pi.sub_apply]
+  rw [← add_sub_assoc]
+  rfl
+
 /-- **[R.15a.3.p2j.h138] Region terms of the left `ctCurrent` handbag**: the summed dim-reg
 values of the subtraction terms [RG.13.d1] are the value of `T_{0}Γ` ([RG.11.d8] with
 `A = {target}`). -/
@@ -364,11 +398,8 @@ theorem sum_regionTerm_ctCurrentLeft (D : DimReg) {th : QCDTheory} (ct : Counter
     ∑ R, evalD D (regionTermExpr th ct T (ctCurrentLeft f) i x Q μr R) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
         (disExpr th ct T (ctCurrentLeft f) i x Q μr)) ε := by
-  let r : Region (ctCurrentLeft f) := Subtype.mk {0} (isRegion_ctCurrentLeft f)
-  have hall : ∀ R : Region (ctCurrentLeft f), R = r := fun R =>
-    Subtype.ext (region_A_ctCurrentLeft f R)
-  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_one _ _ r hall, LinearMap.toAddMonoidHom_coe]
-  rfl
+  exact sum_regionTerm_of_one D ct T _ i x Q μr ε (isRegion_ctCurrentLeft f)
+    (region_A_ctCurrentLeft f)
 
 /-- **[R.15a.3.p2j.h139] Region terms of the right `ctCurrent` handbag** (as [R.15a.3.p2j.h138]). -/
 theorem sum_regionTerm_ctCurrentRight (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
@@ -376,11 +407,8 @@ theorem sum_regionTerm_ctCurrentRight (D : DimReg) {th : QCDTheory} (ct : Counte
     ∑ R, evalD D (regionTermExpr th ct T (ctCurrentRight f) i x Q μr R) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
         (disExpr th ct T (ctCurrentRight f) i x Q μr)) ε := by
-  let r : Region (ctCurrentRight f) := Subtype.mk {0} (isRegion_ctCurrentRight f)
-  have hall : ∀ R : Region (ctCurrentRight f), R = r := fun R =>
-    Subtype.ext (region_A_ctCurrentRight f R)
-  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_one _ _ r hall, LinearMap.toAddMonoidHom_coe]
-  rfl
+  exact sum_regionTerm_of_one D ct T _ i x Q μr ε (isRegion_ctCurrentRight f)
+    (region_A_ctCurrentRight f)
 
 /-- **[R.15a.3.p2j.h140] Region terms of the left `ctQuark` handbag**: with `T_A` the linear
 extension of [RG.11.d8], the summed values are those of `T_{03}Γ`, `T_{0}Γ` and minus the nested
@@ -395,18 +423,9 @@ theorem sum_regionTerm_ctQuarkLeft (D : DimReg) {th : QCDTheory} (ct : CounterTe
         evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
           (Finsupp.linearCombination ℂ (approxTerm {0, 3})
             (disExpr th ct T (ctQuarkLeft f) i x Q μr))) ε := by
-  let a : Region (ctQuarkLeft f) := Subtype.mk {0, 3} (isRegion_ctQuarkLeft_pair f)
-  let b : Region (ctQuarkLeft f) := Subtype.mk {0} (isRegion_ctQuarkLeft_target f)
-  have hab : a < b := by
-    refine lt_of_le_of_ne ((Region.le_iff a b).2 (by simp [Region.A, a, b])) fun h => ?_
-    have := congrArg (fun R : Region (ctQuarkLeft f) => (3 : Fin 4) ∈ R.1) h
-    simp [a, b] at this
-  have hall : ∀ R : Region (ctQuarkLeft f), R = a ∨ R = b := fun R =>
-    (region_A_ctQuarkLeft f R).elim (fun h => .inr (Subtype.ext h)) fun h => .inl (Subtype.ext h)
-  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_two _ _ hab hall]
-  simp only [LinearMap.toAddMonoidHom_coe, map_add, map_sub, Pi.add_apply, Pi.sub_apply]
-  rw [← add_sub_assoc]
-  rfl
+  refine sum_regionTerm_of_two D ct T _ i x Q μr ε (isRegion_ctQuarkLeft_target f)
+    (isRegion_ctQuarkLeft_pair f) ?_ (region_A_ctQuarkLeft f)
+  exact (by decide : ({0} : Finset (Fin 4)) ⊂ {0, 3})
 
 /-- **[R.15a.3.p2j.h141] Region terms of the right `ctQuark` handbag** (as [R.15a.3.p2j.h140]). -/
 theorem sum_regionTerm_ctQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
@@ -419,18 +438,9 @@ theorem sum_regionTerm_ctQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterT
         evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
           (Finsupp.linearCombination ℂ (approxTerm {0, 3})
             (disExpr th ct T (ctQuarkRight f) i x Q μr))) ε := by
-  let a : Region (ctQuarkRight f) := Subtype.mk {0, 3} (isRegion_ctQuarkRight_pair f)
-  let b : Region (ctQuarkRight f) := Subtype.mk {0} (isRegion_ctQuarkRight_target f)
-  have hab : a < b := by
-    refine lt_of_le_of_ne ((Region.le_iff a b).2 (by simp [Region.A, a, b])) fun h => ?_
-    have := congrArg (fun R : Region (ctQuarkRight f) => (3 : Fin 4) ∈ R.1) h
-    simp [a, b] at this
-  have hall : ∀ R : Region (ctQuarkRight f), R = a ∨ R = b := fun R =>
-    (region_A_ctQuarkRight f R).elim (fun h => .inr (Subtype.ext h)) fun h => .inl (Subtype.ext h)
-  rw [sum_evalD_regionTermExpr, sum_subtractionTerm_two _ _ hab hall]
-  simp only [LinearMap.toAddMonoidHom_coe, map_add, map_sub, Pi.add_apply, Pi.sub_apply]
-  rw [← add_sub_assoc]
-  rfl
+  refine sum_regionTerm_of_two D ct T _ i x Q μr ε (isRegion_ctQuarkRight_target f)
+    (isRegion_ctQuarkRight_pair f) ?_ (region_A_ctQuarkRight f)
+  exact (by decide : ({0} : Finset (Fin 4)) ⊂ {0, 3})
 
 /-- **[R.15a.3.p2j.h143]** The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c1]:
 the target legs `0` (left) and `1` (right), so [RG.11.d8] is the single term with the projection

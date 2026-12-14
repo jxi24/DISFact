@@ -128,6 +128,8 @@ import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.PartnerIdentity
+import DISFact.Assembly.PartnerIdentityAnti
+import DISFact.Assembly.PartnerIdentityAntiChain
 import DISFact.Assembly.PartnerIdentityChain
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLift

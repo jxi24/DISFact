@@ -175,6 +175,45 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.3 | `DISFact.dimRegContinuity_gluon` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c.4 | `DISFact.dimRegContinuity_quark` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c | `DISFact.dimRegContinuity_oneLoop` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved | The H5 clause `dimReg` at one loop |
+| R.15a.3.p2m.h1 | `DISFact.CutGraph.isRegion_dual_fields` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h2 | `DISFact.CtGraphs.openChain_antiCtCurrent` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h3 | `DISFact.CtGraphs.openChain_antiCtQuark` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h4 | `DISFact.CtGraphs.cut_data_antiCtCurrent` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h5 | `DISFact.CtGraphs.cut_data_antiCtQuark` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h6 | `DISFact.CtGraphs.sum_regionTerm_of_one` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2m.h7 | `DISFact.CtGraphs.sum_regionTerm_of_two` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2m.h8 | `DISFact.CtGraphs.routingOfDualFields` | `DISFact/Assembly/PartnerIdentityAnti.lean` | def | def |  |
+| R.15a.3.p2m.h9 | `DISFact.CtGraphs.routing_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h10 | `DISFact.CtGraphs.routing_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h11 | `DISFact.CtGraphs.routing_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h12 | `DISFact.CtGraphs.routing_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h13 | `DISFact.CtGraphs.pairCuts_nested_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h14 | `DISFact.CtGraphs.pairCuts_nested_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h15 | `DISFact.CtGraphs.antiCtQuarkLeft_approxTerm` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h16 | `DISFact.CtGraphs.antiCtQuarkRight_approxTerm` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h17 | `DISFact.CutGraph.quarkAttach_dual_fields` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h18 | `DISFact.CtGraphs.antiCtCurrentLeft_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h19 | `DISFact.CtGraphs.antiCtCurrentRight_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h20 | `DISFact.CtGraphs.antiCtQuarkLeft_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h21 | `DISFact.CtGraphs.antiCtQuarkRight_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h22 | `DISFact.CtGraphs.sum_regionTerm_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h23 | `DISFact.CtGraphs.sum_regionTerm_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h24 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h25 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h26 | `DISFact.CtGraphs.evalD_nested_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h27 | `DISFact.CtGraphs.evalD_nested_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h28 | `DISFact.CtGraphs.chainMatTD_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h29 | `DISFact.CtGraphs.chainMatTD_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h30 | `DISFact.CtGraphs.pairHardMatD_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h31 | `DISFact.CtGraphs.pairHardMatD_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h32 | `DISFact.CtGraphs.pairHardMatD_antiCtQuarkLeft_eq_zero` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h33 | `DISFact.CtGraphs.pairHardMatD_antiCtQuarkRight_eq_zero` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h34 | `DISFact.CtGraphs.dot_propMom_momProj_eq_zero` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h35 | `DISFact.CtGraphs.coeff_seven_three_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h36 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft_target` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h37 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_target` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h38 | `DISFact.CtGraphs.evalD_target_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h39 | `DISFact.CtGraphs.evalD_target_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h1 | `DISFact.CtGraphs.card_labellings_of_rigid` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h2 | `DISFact.CtGraphs.card_labellings_rep` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h3 | `DISFact.CtGraphs.card_labellings_rep_mul_label` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |

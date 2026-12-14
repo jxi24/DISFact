@@ -744,6 +744,40 @@ theorem ctHandbag_partner_sum_eq_zero_anti (ren : MSbarScheme th radialDimReg) (
           regionValueD ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr ε +
         (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
           regionValueD ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr ε = 0) := by
+  suffices h : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
+          GE.evalD radialDimReg
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr) ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
+          GE.evalD radialDimReg
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr) ε = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
+          GE.evalD radialDimReg
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr) ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
+          GE.evalD radialDimReg
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr) ε = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentLeft f) i x Q μr)) ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkLeft f) i x Q μr)) ε = 0) ∧
+      ((CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtCurrentRight f) i x Q μr)) ε +
+        (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
+          GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
+            (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr)) ε = 0) by
+    filter_upwards [h] with Q hQ
+    filter_upwards [hQ] with ε hε
+    unfold regionValueD
+    rw [CtGraphs.sum_regionTerm_antiCtCurrentLeft, CtGraphs.sum_regionTerm_antiCtCurrentRight,
+      CtGraphs.sum_regionTerm_antiCtQuarkLeft, CtGraphs.sum_regionTerm_antiCtQuarkRight,
+      CtGraphs.evalD_nested_antiCtQuarkLeft, CtGraphs.evalD_nested_antiCtQuarkRight,
+      CtGraphs.evalD_target_antiCtQuarkLeft, CtGraphs.evalD_target_antiCtQuarkRight]
+    simpa only [add_zero, sub_zero] using hε
+  -- The remaining goals are the bare and projected partner cancellations on each side (B63).
   sorry
 
 /-- **[R.15a.3.p2f] The counterterm graphs' own values and region terms cancel** (B53 route
