@@ -1,5 +1,6 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
+import DISFact.Assembly.CtClassify
 import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.CtKeep
 import DISFact.Assembly.PartnerIdentity
@@ -661,7 +662,15 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
     GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 ∧
       regionValueD ren.ct T Γ i x Q μr ε = 0 := by
-  sorry
+  -- the unique counterterm vertex [R.15a.3.p2h.h7]
+  obtain ⟨v, hv, hpow⟩ := CtGraphs.ctVertex_of_mem_disGraphs_two hΓ hct
+  rcases hv with ⟨f, hvf⟩ | hvg
+  · -- `ctCurrent` / `ctQuark`: `target_cut` and `hkeep` give one quark-like target leg per
+    -- side; the B63 classification leaves the eight handbags (excluded by `hnot`) and the
+    -- cut-line insertion [R.15a.3.p2h.h2] (TODO, B63 "p2h plan" steps 3, 4, 6)
+    sorry
+  · -- `ctGluon` / `ctGhost`: outside every chain construction [R.15a.3.p2h.h4]
+    exact CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost ren.ct T i x Q μr ε v 1 hvg
 
 /-- **[R.15a.3.p2i] (TODO) Relabelling invariance of the counterterm handbags' values** (B54,
 step 2): each labelling [R.15a.3.c9] of a counterterm handbag has the dim-reg value of the
