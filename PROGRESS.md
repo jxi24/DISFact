@@ -153,7 +153,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Classification of the counterterm graphs at `gPower = 2` |
 | R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' values |
 | R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The partner identity |
-| R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The antiquark-flow partner identity |
+| R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The antiquark-flow partner identity |
 | R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The counterterm graphs' own values and region terms cancel |
 | R.15a.3.p2e | `DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The region terms of the counterterm graphs cancel in the sum |
 | R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Counterterm graphs cancel pairwise |
@@ -203,6 +203,35 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m.h25 | `DISFact.CtGraphs.sum_regionTerm_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h26 | `DISFact.CtGraphs.evalD_nested_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h27 | `DISFact.CtGraphs.evalD_nested_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h98 | `DISFact.CtGraphs.loopCoeff_pm_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h99 | `DISFact.CtGraphs.coeff_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h99 | `DISFact.CtGraphs.coeff_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h94 | `DISFact.CtGraphs.eikCoord_antiCtHandbags` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h70 | `DISFact.CtGraphs.selfRatio_neg_momentum` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h62 | `DISFact.CtGraphs.termEvalDAt_antiCtQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h64 | `DISFact.CtGraphs.integral_termEvalDAt_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h66 | `DISFact.CtGraphs.termEvalDAt_antiCtCurrentLeft_eta` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h68 | `DISFact.CtGraphs.tendsto_integral_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h63 | `DISFact.CtGraphs.termEvalDAt_antiCtQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h65 | `DISFact.CtGraphs.integral_termEvalDAt_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h67 | `DISFact.CtGraphs.termEvalDAt_antiCtCurrentRight_eta` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h69 | `DISFact.CtGraphs.tendsto_integral_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h95 | `DISFact.CtGraphs.ctCoeff_antiCtHandbags` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h96 | `DISFact.CtGraphs.antiCtCurrentVal` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | def | def |  |
+| R.15a.3.p2m.h97 | `DISFact.CtGraphs.integrable_antiCtCurrentVal` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h84 | `DISFact.CtGraphs.onShellInsertion_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h85 | `DISFact.CtGraphs.onShellInsertion_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h88 | `DISFact.CtGraphs.integrable_termEvalDAt_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h90 | `DISFact.CtGraphs.partner_sum_bare_anti_left_of` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h92 | `DISFact.CtGraphs.partner_sum_bare_anti_left_of_integrable` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h86 | `DISFact.CtGraphs.onShellInsertion_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h87 | `DISFact.CtGraphs.onShellInsertion_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h89 | `DISFact.CtGraphs.integrable_termEvalDAt_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h91 | `DISFact.CtGraphs.partner_sum_bare_anti_right_of` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h93 | `DISFact.CtGraphs.partner_sum_bare_anti_right_of_integrable` | `DISFact/Assembly/PartnerIdentityAntiBare.lean` | theorem | proved |  |
 | R.15a.3.p2m.h28 | `DISFact.CtGraphs.chainMatTD_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
 | R.15a.3.p2m.h29 | `DISFact.CtGraphs.chainMatTD_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
 | R.15a.3.p2m.h30 | `DISFact.CtGraphs.pairHardMatD_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
@@ -220,6 +249,79 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m.h42 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft_extended` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
 | R.15a.3.p2m.h43 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_extended` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
 | R.15a.3.p2m.h44 | `DISFact.CtGraphs.card_labellings_antiCt` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h45 | `DISFact.CtGraphs.antiHandbagAmp` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | def | def | Target amplitude of an antiquark handbag |
+| R.15a.3.p2m.h46 | `DISFact.CtGraphs.colorFactorD_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved |  |
+| R.15a.3.p2m.h47 | `DISFact.CtGraphs.colorFactorD_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved |  |
+| R.15a.3.p2m.h48 | `DISFact.CtGraphs.colorFactorD_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved |  |
+| R.15a.3.p2m.h49 | `DISFact.CtGraphs.colorFactorD_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved |  |
+| R.15a.3.p2m.h50 | `DISFact.CtGraphs.sum_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved | Index sum of the left `ctCurrent` handbag |
+| R.15a.3.p2m.h51 | `DISFact.CtGraphs.sum_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved | Index sum of [R.15a.3.c11] |
+| R.15a.3.p2m.h52 | `DISFact.CtGraphs.sum_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved | Index sum of [R.15a.3.c12] |
+| R.15a.3.p2m.h53 | `DISFact.CtGraphs.sum_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved | Index sum of [R.15a.3.c13] |
+| R.15a.3.p2m.h54 | `DISFact.CtGraphs.preIntegrandD_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved | Pre-integrand of the left `ctCurrent` handbag |
+| R.15a.3.p2m.h55 | `DISFact.CtGraphs.preIntegrandD_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved | Pre-integrand of the right `ctCurrent` handbag |
+| R.15a.3.p2m.h56 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved | Pre-integrand of the left `ctQuark` handbag |
+| R.15a.3.p2m.h57 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved | Pre-integrand of the right `ctQuark` handbag |
+| R.15a.3.p2m.h60 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved |  |
+| R.15a.3.p2m.h61 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityAntiLift.lean` | theorem | proved |  |
+| R.15a.3.p2m.h58 | `DISFact.CtGraphs.pairNestAmpD_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h59 | `DISFact.CtGraphs.pairNestAmpD_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h71 | `DISFact.CtGraphs.pairSpin_sum_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h73 | `DISFact.CtGraphs.preIntegrandD_antiCtCurrentLeft_target` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h75 | `DISFact.CtGraphs.antiPairTermLeft` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | abbrev | def |  |
+| R.15a.3.p2m.h77 | `DISFact.CtGraphs.labelsPaired_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h79 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft_pair` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h72 | `DISFact.CtGraphs.pairSpin_sum_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h74 | `DISFact.CtGraphs.preIntegrandD_antiCtCurrentRight_target` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h76 | `DISFact.CtGraphs.antiPairTermRight` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | abbrev | def |  |
+| R.15a.3.p2m.h78 | `DISFact.CtGraphs.labelsPaired_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h80 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_pair` | `DISFact/Assembly/PartnerIdentityAntiProjected.lean` | theorem | proved |  |
+| R.15a.3.p2m.h100 | `DISFact.CtGraphs.hardPlus_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h101 | `DISFact.CtGraphs.plusCoeff_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h102 | `DISFact.CtGraphs.propMom_two_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h103 | `DISFact.CtGraphs.termEvalDAt_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h104 | `DISFact.CtGraphs.hardPlus_antiPairTermLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h105 | `DISFact.CtGraphs.plusCoeff_antiPairTermLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h106 | `DISFact.CtGraphs.propMom_two_antiPairTermLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h107 | `DISFact.CtGraphs.termEvalDAt_antiPairTermLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h108 | `DISFact.CtGraphs.preIntegrandD_antiPairTermLeft_eq` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h109 | `DISFact.CtGraphs.termEvalDAt_antiPairTermLeft_eq_sign` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h110 | `DISFact.CtGraphs.hardPlus_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h111 | `DISFact.CtGraphs.plusCoeff_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h112 | `DISFact.CtGraphs.propMom_two_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h113 | `DISFact.CtGraphs.termEvalDAt_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h114 | `DISFact.CtGraphs.hardPlus_antiPairTermRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h115 | `DISFact.CtGraphs.plusCoeff_antiPairTermRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h116 | `DISFact.CtGraphs.propMom_two_antiPairTermRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h117 | `DISFact.CtGraphs.termEvalDAt_antiPairTermRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h118 | `DISFact.CtGraphs.preIntegrandD_antiPairTermRight_eq` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h119 | `DISFact.CtGraphs.termEvalDAt_antiPairTermRight_eq_sign` | `DISFact/Assembly/PartnerIdentityAntiProjectedCompare.lean` | theorem | proved |  |
+| R.15a.3.p2m.h144 | `DISFact.CtGraphs.antiHandbag_ks_apply` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h136 | `DISFact.CtGraphs.continuous_antiHandbagAmp_proj` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h137 | `DISFact.CtGraphs.exists_antiHandbagAmp_proj_bound` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h138 | `DISFact.CtGraphs.hardMap_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h139 | `DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h140 | `DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h141 | `DISFact.CtGraphs.hardMap_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h142 | `DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h143 | `DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h145 | `DISFact.CtGraphs.dot_lcNeg_self` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h120 | `DISFact.CtGraphs.qCoeff_two_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h121 | `DISFact.CtGraphs.qCoeff_two_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h122 | `DISFact.CtGraphs.termEvalDAt_target_antiCtCurrentLeft_eta` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h123 | `DISFact.CtGraphs.evalD_target_antiCtCurrentLeft_eq` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h124 | `DISFact.CtGraphs.evalD_antiPairTermLeft_eq` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h125 | `DISFact.CtGraphs.partner_sum_projected_anti_left_of` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h126 | `DISFact.CtGraphs.projLeg_hardMap_antiPairTermLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h127 | `DISFact.CtGraphs.partner_sum_projected_anti_left_of_integrable` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h128 | `DISFact.CtGraphs.qCoeff_two_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h129 | `DISFact.CtGraphs.qCoeff_two_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h130 | `DISFact.CtGraphs.termEvalDAt_target_antiCtCurrentRight_eta` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h131 | `DISFact.CtGraphs.evalD_target_antiCtCurrentRight_eq` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h132 | `DISFact.CtGraphs.evalD_antiPairTermRight_eq` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h133 | `DISFact.CtGraphs.partner_sum_projected_anti_right_of` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h134 | `DISFact.CtGraphs.projLeg_hardMap_antiPairTermRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
+| R.15a.3.p2m.h135 | `DISFact.CtGraphs.partner_sum_projected_anti_right_of_integrable` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
 | R.15a.3.p2j.h18 | `DISFact.CtGraphs.flatMatD_metric_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h19 | `DISFact.CtGraphs.flatMatD_momenta_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h20 | `DISFact.CtGraphs.flatMatD_metric_ct_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
@@ -246,12 +348,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h110 | `DISFact.CtGraphs.ctCurrentVal` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | def | def | The `ctCurrent` handbag integrand |
 | R.15a.3.p2j.h111 | `DISFact.CtGraphs.exists_handbagMat_entry` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
 | R.15a.3.p2j.h112 | `DISFact.CtGraphs.handbag_ks_apply` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2m.h82 | `DISFact.CtGraphs.interiorConserving_two_leg_handbag` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
 | R.15a.3.p2j.h113 | `DISFact.CtGraphs.interiorConserving_handbag` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Interior handbag configurations |
 | R.15a.3.p2j.h114 | `DISFact.CtGraphs.exists_handbagAmp_bound` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | [H3] decay at a handbag configuration |
 | R.15a.3.p2j.h115 | `DISFact.CtGraphs.legMom_comps` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
 | R.15a.3.p2j.h116 | `DISFact.CtGraphs.dot_legMom` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
 | R.15a.3.p2j.h117 | `DISFact.CtGraphs.volume_plus_eq` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
 | R.15a.3.p2j.h118 | `DISFact.CtGraphs.continuousAt_cvec_onShell` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2m.h81 | `DISFact.CtGraphs.integrable_handbag_cut` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
+| R.15a.3.p2m.h83 | `DISFact.CtGraphs.integrable_target_handbag_cut` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
 | R.15a.3.p2j.h119 | `DISFact.CtGraphs.integrable_ctCurrentVal` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Integrability of the `ctCurrent` handbag integrand |
 | R.15a.3.p2j.h120 | `DISFact.CtGraphs.lcNeg_lcNeg_eq` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
 | R.15a.3.p2j.h121 | `DISFact.CtGraphs.integrable_comp_affine_loop` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved | Integrability under an affine change of variables |

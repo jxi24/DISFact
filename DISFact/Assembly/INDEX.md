@@ -129,16 +129,16 @@ R.15a.3.p2l | DISFact.remainderUVValueD_ct_eq | Factorize.lean:522 | The UV valu
 R.15a.3.p2h | DISFact.evalD_disExpr_ct_of_not_mem_labellings | Factorize.lean:550 | [TODO-def] Classification of the counterterm graphs at `gPower = 2` (B54, ste...
 R.15a.3.p2i | DISFact.evalD_disExpr_ctHandbag_relabel | Factorize.lean:572 | [TODO-def] Relabelling invariance of the counterterm handbags' values (B54, s...
 R.15a.3.p2j | DISFact.ctHandbag_partner_sum_eq_zero | Factorize.lean:601 | The partner identity (B53 route (i), B54 steps 3–4)
-R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | Factorize.lean:724 | [TODO-def] The antiquark-flow partner identity (B63, decision (A), project le...
-R.15a.3.p2f | DISFact.sum_ctGraphs_evalD_eq_zero | Factorize.lean:821 | The counterterm graphs' own values and region terms cancel (B53 route (i), B5...
-R.15a.3.p2e | DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD | Factorize.lean:876 | The region terms of the counterterm graphs cancel in the sum (B54; restated b...
-R.15a.3.p2 | DISFact.sum_ctGraphs_remainderUVValueD_eq_zero | Factorize.lean:907 | Counterterm graphs cancel pairwise (B53 item 2, route (i))
-R.15a.3.p3 | DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD | Factorize.lean:932 | [TODO-def] The UV subtractions of the graphs without counterterm vertices can...
-R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:955 | B21 (c2.i)–(c2.iii)
-R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:994 | B21 condition 2
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1050 | Split of the structure function at one loop
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1078 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1098 | P5.1 for one instance, from [R.15], [P4] and [P3]
+R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | Factorize.lean:724 | The antiquark-flow partner identity (B63, decision (A), project lead 2026-12-14)
+R.15a.3.p2f | DISFact.sum_ctGraphs_evalD_eq_zero | Factorize.lean:832 | The counterterm graphs' own values and region terms cancel (B53 route (i), B5...
+R.15a.3.p2e | DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD | Factorize.lean:887 | The region terms of the counterterm graphs cancel in the sum (B54; restated b...
+R.15a.3.p2 | DISFact.sum_ctGraphs_remainderUVValueD_eq_zero | Factorize.lean:918 | Counterterm graphs cancel pairwise (B53 item 2, route (i))
+R.15a.3.p3 | DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD | Factorize.lean:943 | [TODO-def] The UV subtractions of the graphs without counterterm vertices can...
+R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:966 | B21 (c2.i)–(c2.iii)
+R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:1005 | B21 condition 2
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1061 | Split of the structure function at one loop
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1089 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1109 | P5.1 for one instance, from [R.15], [P4] and [P3]
 P5.1.h1 | DISFact.oneLoopCoeff | OneLoopCoeff.lean:19 | One-loop coefficient witness
 P5.1.h2 | DISFact.coeff_regular_oneLoop | OneLoopCoeff.lean:25 | Regularity of the coefficient functions at the two physical one-loop orders `...
 P5.1.h3 | DISFact.oneLoopCoeff_regular | OneLoopCoeff.lean:32 | Every order of `oneLoopCoeff ren` is regular (`CoeffFn.Regular`)
@@ -252,6 +252,52 @@ R.15a.3.p2m.h74 | DISFact.CtGraphs.preIntegrandD_antiCtCurrentRight_target | Par
 R.15a.3.p2m.h76 | DISFact.CtGraphs.antiPairTermRight | PartnerIdentityAntiProjected.lean:371 | The extended projection of the right antiquark quark counterterm
 R.15a.3.p2m.h78 | DISFact.CtGraphs.labelsPaired_antiCtQuarkRight | PartnerIdentityAntiProjected.lean:376 | The right antiquark pair pieces have closed Lorentz labels
 R.15a.3.p2m.h80 | DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_pair | PartnerIdentityAntiProjected.lean:390 | The projected right antiquark quark counterterm pre-integrand
+R.15a.3.p2m.h100 | DISFact.CtGraphs.hardPlus_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedCompare.lean:17 | The target projection selects the single loop for the hard plus coordinate
+R.15a.3.p2m.h101 | DISFact.CtGraphs.plusCoeff_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedCompare.lean:24 | The projected cut plus coefficient of the current counterterm
+R.15a.3.p2m.h102 | DISFact.CtGraphs.propMom_two_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedCompare.lean:31 | The hard cut line sees the collinear projection of the current-counterterm loop
+R.15a.3.p2m.h103 | DISFact.CtGraphs.termEvalDAt_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedCompare.lean:40 | The projected current-counterterm value at fixed light-front loop variables
+R.15a.3.p2m.h104 | DISFact.CtGraphs.hardPlus_antiPairTermLeft | PartnerIdentityAntiProjectedCompare.lean:66 | The extended projection selects the single loop for the hard plus coordinate
+R.15a.3.p2m.h105 | DISFact.CtGraphs.plusCoeff_antiPairTermLeft | PartnerIdentityAntiProjectedCompare.lean:72 | The projected cut plus coefficient of the quark counterterm
+R.15a.3.p2m.h106 | DISFact.CtGraphs.propMom_two_antiPairTermLeft | PartnerIdentityAntiProjectedCompare.lean:78 | The hard cut line sees the collinear projection of the quark-counterterm loop
+R.15a.3.p2m.h107 | DISFact.CtGraphs.termEvalDAt_antiPairTermLeft | PartnerIdentityAntiProjectedCompare.lean:85 | The projected quark-counterterm value at fixed light-front loop variables
+R.15a.3.p2m.h108 | DISFact.CtGraphs.preIntegrandD_antiPairTermLeft_eq | PartnerIdentityAntiProjectedCompare.lean:107 | The projected pre-integrands differ by the counterterm ratio and the labellin...
+R.15a.3.p2m.h109 | DISFact.CtGraphs.termEvalDAt_antiPairTermLeft_eq_sign | PartnerIdentityAntiProjectedCompare.lean:130 | The projected one-cut values at signed-equivalent loop variables
+R.15a.3.p2m.h110 | DISFact.CtGraphs.hardPlus_target_antiCtCurrentRight | PartnerIdentityAntiProjectedCompare.lean:217 | The target projection selects the single loop for the hard plus coordinate
+R.15a.3.p2m.h111 | DISFact.CtGraphs.plusCoeff_target_antiCtCurrentRight | PartnerIdentityAntiProjectedCompare.lean:224 | The projected cut plus coefficient of the current counterterm
+R.15a.3.p2m.h112 | DISFact.CtGraphs.propMom_two_target_antiCtCurrentRight | PartnerIdentityAntiProjectedCompare.lean:231 | The hard cut line sees the collinear projection of the current-counterterm loop
+R.15a.3.p2m.h113 | DISFact.CtGraphs.termEvalDAt_target_antiCtCurrentRight | PartnerIdentityAntiProjectedCompare.lean:240 | The projected current-counterterm value at fixed light-front loop variables
+R.15a.3.p2m.h114 | DISFact.CtGraphs.hardPlus_antiPairTermRight | PartnerIdentityAntiProjectedCompare.lean:266 | The extended projection selects the single loop for the hard plus coordinate
+R.15a.3.p2m.h115 | DISFact.CtGraphs.plusCoeff_antiPairTermRight | PartnerIdentityAntiProjectedCompare.lean:272 | The projected cut plus coefficient of the quark counterterm
+R.15a.3.p2m.h116 | DISFact.CtGraphs.propMom_two_antiPairTermRight | PartnerIdentityAntiProjectedCompare.lean:278 | The hard cut line sees the collinear projection of the quark-counterterm loop
+R.15a.3.p2m.h117 | DISFact.CtGraphs.termEvalDAt_antiPairTermRight | PartnerIdentityAntiProjectedCompare.lean:285 | The projected quark-counterterm value at fixed light-front loop variables
+R.15a.3.p2m.h118 | DISFact.CtGraphs.preIntegrandD_antiPairTermRight_eq | PartnerIdentityAntiProjectedCompare.lean:307 | The projected pre-integrands differ by the counterterm ratio and the labellin...
+R.15a.3.p2m.h119 | DISFact.CtGraphs.termEvalDAt_antiPairTermRight_eq_sign | PartnerIdentityAntiProjectedCompare.lean:330 | The projected one-cut values at signed-equivalent loop variables
+R.15a.3.p2m.h144 | DISFact.CtGraphs.antiHandbag_ks_apply | PartnerIdentityAntiProjectedHi.lean:16 | The two antiquark target-leg momenta coincide at the hard map
+R.15a.3.p2m.h136 | DISFact.CtGraphs.continuous_antiHandbagAmp_proj | PartnerIdentityAntiProjectedHi.lean:22 | H3 Hölder continuity at a fixed positive antiquark plus component
+R.15a.3.p2m.h137 | DISFact.CtGraphs.exists_antiHandbagAmp_proj_bound | PartnerIdentityAntiProjectedHi.lean:53 | H3 decay at a fixed positive antiquark plus component
+R.15a.3.p2m.h138 | DISFact.CtGraphs.hardMap_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:77 | The projected antiquark current-counterterm target-leg momenta at the hard map
+R.15a.3.p2m.h139 | DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:140 | The hard-map Jacobian for the projected antiquark current counterterm
+R.15a.3.p2m.h140 | DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft | PartnerIdentityAntiProjectedHi.lean:216 | H3 integrability for the projected antiquark current counterterm
+R.15a.3.p2m.h141 | DISFact.CtGraphs.hardMap_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:273 | The projected antiquark current-counterterm target-leg momenta at the hard map
+R.15a.3.p2m.h142 | DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:336 | The hard-map Jacobian for the projected antiquark current counterterm
+R.15a.3.p2m.h143 | DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentRight | PartnerIdentityAntiProjectedHi.lean:412 | H3 integrability for the projected antiquark current counterterm
+R.15a.3.p2m.h145 | DISFact.CtGraphs.dot_lcNeg_self | PartnerIdentityAntiProjectedLimit.lean:15 | The square of the self-energy momentum is orientation independent
+R.15a.3.p2m.h120 | DISFact.CtGraphs.qCoeff_two_antiCtCurrentLeft | PartnerIdentityAntiProjectedLimit.lean:19 | The routed current-counterterm cut carries the photon momentum once
+R.15a.3.p2m.h121 | DISFact.CtGraphs.qCoeff_two_antiCtQuarkLeft | PartnerIdentityAntiProjectedLimit.lean:31 | The routed quark-counterterm cut carries the photon momentum once
+R.15a.3.p2m.h122 | DISFact.CtGraphs.termEvalDAt_target_antiCtCurrentLeft_eta | PartnerIdentityAntiProjectedLimit.lean:44 | The projected current counterterm is independent of the regulator
+R.15a.3.p2m.h123 | DISFact.CtGraphs.evalD_target_antiCtCurrentLeft_eq | PartnerIdentityAntiProjectedLimit.lean:58 | The projected current counterterm as a regulated loop integral
+R.15a.3.p2m.h124 | DISFact.CtGraphs.evalD_antiPairTermLeft_eq | PartnerIdentityAntiProjectedLimit.lean:95 | The projected quark counterterm as a regulated loop integral
+R.15a.3.p2m.h125 | DISFact.CtGraphs.partner_sum_projected_anti_left_of | PartnerIdentityAntiProjectedLimit.lean:128 | The projected partners cancel given the integrability and regulator-limit inputs
+R.15a.3.p2m.h126 | DISFact.CtGraphs.projLeg_hardMap_antiPairTermLeft | PartnerIdentityAntiProjectedLimit.lean:227 | The self-energy line at the hard map carries the negative of the projected ta...
+R.15a.3.p2m.h127 | DISFact.CtGraphs.partner_sum_projected_anti_left_of_integrable | PartnerIdentityAntiProjectedLimit.lean:283 | The projected cancellation with the slice conditions discharged
+R.15a.3.p2m.h128 | DISFact.CtGraphs.qCoeff_two_antiCtCurrentRight | PartnerIdentityAntiProjectedLimit.lean:322 | The routed current-counterterm cut carries the photon momentum once
+R.15a.3.p2m.h129 | DISFact.CtGraphs.qCoeff_two_antiCtQuarkRight | PartnerIdentityAntiProjectedLimit.lean:334 | The routed quark-counterterm cut carries the photon momentum once
+R.15a.3.p2m.h130 | DISFact.CtGraphs.termEvalDAt_target_antiCtCurrentRight_eta | PartnerIdentityAntiProjectedLimit.lean:347 | The projected current counterterm is independent of the regulator
+R.15a.3.p2m.h131 | DISFact.CtGraphs.evalD_target_antiCtCurrentRight_eq | PartnerIdentityAntiProjectedLimit.lean:361 | The projected current counterterm as a regulated loop integral
+R.15a.3.p2m.h132 | DISFact.CtGraphs.evalD_antiPairTermRight_eq | PartnerIdentityAntiProjectedLimit.lean:398 | The projected quark counterterm as a regulated loop integral
+R.15a.3.p2m.h133 | DISFact.CtGraphs.partner_sum_projected_anti_right_of | PartnerIdentityAntiProjectedLimit.lean:431 | The projected partners cancel given the integrability and regulator-limit inputs
+R.15a.3.p2m.h134 | DISFact.CtGraphs.projLeg_hardMap_antiPairTermRight | PartnerIdentityAntiProjectedLimit.lean:530 | The self-energy line at the hard map carries the negative of the projected ta...
+R.15a.3.p2m.h135 | DISFact.CtGraphs.partner_sum_projected_anti_right_of_integrable | PartnerIdentityAntiProjectedLimit.lean:586 | The projected cancellation with the slice conditions discharged
 R.15a.3.p2j.h18 | DISFact.CtGraphs.flatMatD_metric_lT | PartnerIdentityChain.lean:24 | [GE.E24g] of the metric Born line `c γ^μ v̸ γ_μ` plus a zero `l̸_T` term
 R.15a.3.p2j.h19 | DISFact.CtGraphs.flatMatD_momenta_lT | PartnerIdentityChain.lean:40 | [GE.E24g] of the momenta Born line `c P̸ v̸ P̸` plus a zero `l̸_T` term
 R.15a.3.p2j.h20 | DISFact.CtGraphs.flatMatD_metric_ct_lT | PartnerIdentityChain.lean:53 | [GE.E24g] of the metric line `c γ^μ v̸ γ_μ w̸ w̸` plus the zero `l̸_T` terms...

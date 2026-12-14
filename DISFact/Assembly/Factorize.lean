@@ -2,7 +2,7 @@ import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.PartnerIdentity
-import DISFact.Assembly.PartnerIdentityAntiBare
+import DISFact.Assembly.PartnerIdentityAntiProjectedHi
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityLimit
 import DISFact.Assembly.PartnerIdentityProjectedHi
@@ -717,7 +717,7 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
       hw hRr hRr' (CtGraphs.integrable_termEvalDAt_target_ctCurrentRight f _ rfl hT Rr' hRr' rfl hA
         hAP ε)⟩
 
-/-- **[R.15a.3.p2m] (TODO) The antiquark-flow partner identity** (B63, decision (A), project lead
+/-- **[R.15a.3.p2m] The antiquark-flow partner identity** (B63, decision (A), project lead
 2026-12-14): [R.15a.3.p2j] for the antiquark-flow handbags [R.15a.3.c10]–[R.15a.3.c13]. Same route
 as [R.15a.3.p2j]; the open chain is the antiquark one (`[1, 5, 3]`-type, as [H.B1]), the B49 sign
 decision applies. -/
@@ -778,8 +778,6 @@ theorem ctHandbag_partner_sum_eq_zero_anti (ren : MSbarScheme th radialDimReg) (
       CtGraphs.evalD_nested_antiCtQuarkLeft, CtGraphs.evalD_nested_antiCtQuarkRight,
       CtGraphs.evalD_target_antiCtQuarkLeft, CtGraphs.evalD_target_antiCtQuarkRight]
     simpa only [add_zero, sub_zero] using hε
-  -- Bare conjuncts: [R.15a.3.p2m.h92], [h93] with [H3] integrability [h88], [h89] and [H2.w].
-  -- Projected conjuncts: the remaining `have hP` (B63, p2m resume checkpoint).
   have hP : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ((CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f)).card *
           GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0})
@@ -793,7 +791,20 @@ theorem ctHandbag_partner_sum_eq_zero_anti (ren : MSbarScheme th radialDimReg) (
         (CtGraphs.labellings (CtGraphs.antiCtQuarkRight f)).card *
           GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm {0, 3})
             (GE.disExpr th ren.ct T (CtGraphs.antiCtQuarkRight f) i x Q μr)) ε = 0) := by
-    sorry
+    obtain ⟨RL, hRL, _⟩ := CtGraphs.routing_antiCtQuarkLeft f
+    obtain ⟨RR, hRR, _⟩ := CtGraphs.routing_antiCtQuarkRight f
+    obtain ⟨RCL, hRCL, _⟩ := CtGraphs.routing_antiCtCurrentLeft f
+    obtain ⟨RCR, hRCR, _⟩ := CtGraphs.routing_antiCtCurrentRight f
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with Q hQ
+    filter_upwards [hren.ct_ward f] with ε hw
+    have hA := neg_pos.mpr (CtGraphs.disKin_q_plus_neg ren.ct T i Q μr x.2.1)
+    have hAP := CtGraphs.disKin_neg_q_plus_lt ren.ct T i Q μr x.2.1 x.2.2
+    exact ⟨CtGraphs.partner_sum_projected_anti_left_of_integrable radialDimReg ren.ct T f i μr ε
+        x.2.1 hQ.ne' hw hRL hRCL
+        (CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft f _ rfl hT RCL hRCL rfl hA hAP ε),
+      CtGraphs.partner_sum_projected_anti_right_of_integrable radialDimReg ren.ct T f i μr ε
+        x.2.1 hQ.ne' hw hRR hRCR
+        (CtGraphs.integrable_termEvalDAt_target_antiCtCurrentRight f _ rfl hT RCR hRCR rfl hA hAP ε)⟩
   filter_upwards [hP, eventually_gt_atTop (0 : ℝ)] with Q hQ hQ0
   filter_upwards [hQ, hren.ct_ward f] with ε hε hw
   have hm := CtGraphs.disKin_q_minus_ne_zero ren.ct T i μr x.2.1 hQ0.ne'
