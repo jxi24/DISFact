@@ -21,7 +21,7 @@ set -euo pipefail
 BRANCH=$1; PROMPT=$(realpath "$2"); BASE=${3:-origin/main}
 REPO=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 # Use the main checkout (the first worktree), even when called from inside another worktree.
-MAIN=$(git -C "$REPO" worktree list --porcelain | awk '/^worktree /{print $2; exit}')
+MAIN=$(git -C "$REPO" worktree list --porcelain | awk '/^worktree /&&!f{print $2; f=1}')
 WT="$MAIN/.claude/worktrees/$BRANCH"
 git -C "$MAIN" fetch -q origin
 if [ ! -d "$WT" ]; then
