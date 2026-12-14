@@ -53,7 +53,30 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.c6 | `DISFact.CtGraphs.ctCurrentRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c7 | `DISFact.CtGraphs.ctQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c8 | `DISFact.CtGraphs.ctQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c10 | `DISFact.CtGraphs.antiCtCurrentLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow left current-counterterm handbag |
+| R.15a.3.c11 | `DISFact.CtGraphs.antiCtCurrentRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow right current-counterterm handbag |
+| R.15a.3.c12 | `DISFact.CtGraphs.antiCtQuarkLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow left quark-counterterm handbag |
+| R.15a.3.c13 | `DISFact.CtGraphs.antiCtQuarkRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow right quark-counterterm handbag |
+| R.15a.3.c14 | `DISFact.CtGraphs.antiCtCurrentLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c15 | `DISFact.CtGraphs.antiCtCurrentRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c16 | `DISFact.CtGraphs.antiCtQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c17 | `DISFact.CtGraphs.antiCtQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c9 | `DISFact.CtGraphs.labellings` | `DISFact/Assembly/CtGraphs.lean` | def | def | The labellings of a counterterm handbag |
+| R.15a.3.p2f.h17 | `DISFact.CtGraphs.repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h18 | `DISFact.CtGraphs.HasCtLeg` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h19 | `DISFact.CtGraphs.hasCtLeg_relabel` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h20 | `DISFact.CtGraphs.legKind` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h21 | `DISFact.CtGraphs.legSide` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h22 | `DISFact.CtGraphs.legField` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
+| R.15a.3.p2f.h23 | `DISFact.CtGraphs.hasCtLeg_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h24 | `DISFact.CtGraphs.hasCtLeg_repAll_ct` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h25 | `DISFact.CtGraphs.eq_of_hasCtLeg_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h26 | `DISFact.CtGraphs.eq_of_mem_labellings_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h27 | `DISFact.CtGraphs.repAll_mem_disGraphs` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h28 | `DISFact.CtGraphs.hasCt_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h29 | `DISFact.CtGraphs.sum_filter_eq_sum_labellings_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved | Regrouping by the eight labelling classes per flavor |
+| R.15a.3.p2f.h30 | `DISFact.CtGraphs.repAll_cases` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h31 | `DISFact.CtGraphs.sum_filter_eq_zero_of_pairs_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved | The partner pairs cancel the regrouped sum over eight classes |
 | R.15c.1.h24 | `DISFact.tendsto_term_of_onShell` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | On-shell insertions are trivial |
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
@@ -128,6 +151,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Classification of the counterterm graphs at `gPower = 2` |
 | R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' values |
 | R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The partner identity |
+| R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The antiquark-flow partner identity |
 | R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The counterterm graphs' own values and region terms cancel |
 | R.15a.3.p2e | `DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The region terms of the counterterm graphs cancel in the sum |
 | R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Counterterm graphs cancel pairwise |
