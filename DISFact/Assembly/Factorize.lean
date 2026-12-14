@@ -1,6 +1,7 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtGraphsRegroup
+import DISFact.Assembly.CtHandbagRelabelRegion
 import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAntiProjectedHi
@@ -666,6 +667,13 @@ theorem regionValueD_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
     regionValueD ren.ct T (Γ₀.relabel σV σH) i x Q μr ε =
       regionValueD ren.ct T Γ₀ i x Q μr ε := by
+  -- both region sums are single approximated terms ([R.15a.3.p2i.r1.h14])
+  obtain ⟨A₀, -, h1, h2⟩ :=
+    CtGraphs.sum_regionTerm_ctHandbag_relabel radialDimReg ren.ct T f h₀ σV σH i x Q μr ε
+  unfold regionValueD
+  rw [h1, h2]
+  -- remaining: the dim-reg value of `T_{σV A₀}` of the labelling is that of `T_{A₀}Γ₀`
+  -- (pair-projected evaluator [GE.E26d] along the relabelling, B63 session 5)
   sorry
 
 /-- **[R.15a.3.p2i] Relabelling invariance of the counterterm handbags' values** (B54,
