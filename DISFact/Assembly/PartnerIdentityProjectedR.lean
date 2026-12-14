@@ -506,6 +506,130 @@ theorem termEvalDAt_pairTermRight (f : Fin nf) (k : Kin nf)
   exact termEvalDAt_of_oneCut_hardPlus _ 2 j0 (hj · j0) (cutReps_ctHandbags f).2.2.2 ha
     ((eikCoord_ctHandbags f).2.2.2 R j0) (hardPlus_pairTermRight f k R j0) hα ℓ η ε
 
+/-- **[R.15a.3.p2j.h208]** With one loop `j0`, one cut line `c` and `plusCoeff t j0 c ≠ 0`, the
+hard cut line [GE.E14n] exists (as in [R.15a.3.p2j.h195]). -/
+theorem hardCut_isSome_of_oneCut {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.nH)
+    (hc : cutReps (Γ := Γ) = [c]) (j0 : Fin Γ.g.loops) (hα : plusCoeff t j0 c ≠ 0) :
+    ∃ i, hardCut t j0 = some i := by
+  letI : Unique (Fin (cutReps (Γ := Γ)).length) :=
+    { default := ⟨0, by simp [hc]⟩
+      uniq := fun i => Fin.ext (cutIdx_val_eq_zero c hc i) }
+  have hl : List.finRange (cutReps (Γ := Γ)).length = [default] := by
+    apply List.ext_get
+    · simp [hc]
+    · intro n h1 h2
+      exact Subsingleton.elim _ _
+  refine ⟨default, ?_⟩
+  unfold hardCut
+  simp only [hl, List.filter_cons, List.filter_nil, cutReps_get_of_oneCut c hc, ne_eq, hα,
+    not_false_eq_true, decide_true, ite_true, List.all_cons, List.all_nil, beq_self_eq_true,
+    Bool.true_or, Bool.and_true]
+
+/-- **[R.15a.3.p2j.h209]** With one loop and one cut line `c` of coefficient `±1`, the solved
+momentum [GE.E14c] of the loop is fixed by the light-front loop variable, the coefficients of `c`
+and `q`: two such terms (possibly on different graphs) with equal data have equal solved loop
+momenta. -/
+theorem assembleD_loop_congr_of_oneCut {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term Γ')
+    (c : Fin Γ.g.nH) (c' : Fin Γ'.g.nH) (j0 : Fin Γ.g.loops) (j0' : Fin Γ'.g.loops)
+    (hj : ∀ j, j = j0) (hj' : ∀ j, j = j0') (hc : cutReps (Γ := Γ) = [c])
+    (hc' : cutReps (Γ := Γ') = [c'])
+    (ha : t.route.loopCoeff c j0 = 1 ∨ t.route.loopCoeff c j0 = -1)
+    (heik : eikCoord t.route j0 = false) (heik' : eikCoord t'.route j0' = false)
+    (hca : t.route.loopCoeff c j0 = t'.route.loopCoeff c' j0')
+    (hcq : t.route.qCoeff c = t'.route.qCoeff c') (hq : t.kin.q = t'.kin.q)
+    (ℓ : LoopMomenta Γ) (ℓ' : LoopMomenta Γ') (hℓ : ℓ j0 = ℓ' j0') :
+    lineMomentum t.route t.kin.q c (assembleD t 0 0 ℓ 0) =
+        lineMomentum t'.route t'.kin.q c' (assembleD t' 0 0 ℓ' 0) ∧
+      assembleD t 0 0 ℓ 0 j0 = assembleD t' 0 0 ℓ' 0 j0' := by
+  have hne : t.route.loopCoeff c j0 ≠ 0 := by rcases ha with h | h <;> simp [h]
+  have hne' : t'.route.loopCoeff c' j0' ≠ 0 := hca ▸ hne
+  have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ.g.loops → M), ∑ j, g j = g j0 :=
+    fun _ _ g => Fintype.sum_eq_single j0 (fun j h => (h (hj j)).elim)
+  have hs' : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ'.g.loops → M), ∑ j, g j = g j0' :=
+    fun _ _ g => Fintype.sum_eq_single j0' (fun j h => (h (hj' j)).elim)
+  have hlm : lineMomentum t.route t.kin.q c (assembleD t 0 0 ℓ 0) =
+      lineMomentum t'.route t'.kin.q c' (assembleD t' 0 0 ℓ' 0) := by
+    rw [lineMomentum_assembleD_of_oneCut t c j0 hj hc hne heik,
+      lineMomentum_assembleD_of_oneCut t' c' j0' hj' hc' hne' heik']
+    simp [lineMomentum, lcAdd, zlin, lcZsmul, fullOf, hs, hs', hca, hcq, hq, hℓ]
+  refine ⟨hlm, ?_⟩
+  have e := hlm
+  simp only [lineMomentum, lcAdd, zlin, lcZsmul, hs, hs', hca, hcq, hq, LC.mk.injEq] at e
+  obtain ⟨e1, e2, e3⟩ := e
+  have ha' : (t'.route.loopCoeff c' j0' : ℝ) ≠ 0 := by exact_mod_cast hne'
+  rcases hA : assembleD t 0 0 ℓ 0 j0 with ⟨x1, x2, x3⟩
+  rcases hB : assembleD t' 0 0 ℓ' 0 j0' with ⟨y1, y2, y3⟩
+  rw [hA, hB] at e1 e2 e3
+  simp only at e1 e2 e3
+  rw [LC.mk.injEq]
+  refine ⟨mul_left_cancel₀ ha' (by linarith), mul_left_cancel₀ ha' (by linarith),
+    smul_right_injective _ ha' (add_right_cancel e3)⟩
+
+/-- **[R.15a.3.p2j.h210]** With one loop and one cut line `c`, the slope [GE.E14l] is
+`−cutTarget/p⁺` of `c`. -/
+theorem cutSlope_of_oneCut {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.nH) (j0 : Fin Γ.g.loops)
+    (hj : ∀ j, j = j0) (hc : cutReps (Γ := Γ) = [c]) (hne : t.route.loopCoeff c j0 ≠ 0)
+    (heik : eikCoord t.route j0 = false) (L : FullLoop Γ) (k : Fin (cutReps (Γ := Γ)).length) :
+    cutSlope t 0 0 L j0 k =
+      -(cutTarget t 0 0 L c / (lineMomentum t.route t.kin.q c L).plus) := by
+  have hs := solveLoops_eq_of_oneCut t c j0 hj hc hne heik
+  haveI : Subsingleton (Fin (cutReps (Γ := Γ)).length) :=
+    ⟨fun a b => Fin.ext ((cutIdx_val_eq_zero c hc a).trans (cutIdx_val_eq_zero c hc b).symm)⟩
+  have hmat : cutMat t k k = (t.route.loopCoeff c j0 : ℝ) := by
+    have h0 := cutIdx_val_eq_zero c hc k
+    simp only [cutMat, hs, h0, cutReps_get_of_oneCut c hc k]
+    rfl
+  have hne' : (t.route.loopCoeff c j0 : ℝ) ≠ 0 := by exact_mod_cast hne
+  unfold cutSlope
+  rw [inv_mulVec_of_subsingleton _ k (by rw [hmat]; exact hne'), hmat]
+  simp only [cutReps_get_of_oneCut c hc k]
+  field_simp
+
+/-- **[R.15a.3.p2j.h211] Congruence of the on-shell hard kinematics** [GE.E14m] of two one-loop,
+one-cut `hardPlus` terms (possibly on different graphs): equal cut-line coefficients, equal `q`,
+equal plus coefficients and equal substituted cut momenta at `ℓ⁺ = 0` give equal Jacobian factors
+and equal hard loop momenta at equal light-front variables. -/
+theorem hardMap_congr_of_oneCut {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term Γ')
+    (c : Fin Γ.g.nH) (c' : Fin Γ'.g.nH) (j0 : Fin Γ.g.loops) (j0' : Fin Γ'.g.loops)
+    (hj : ∀ j, j = j0) (hj' : ∀ j, j = j0') (hc : cutReps (Γ := Γ) = [c])
+    (hc' : cutReps (Γ := Γ') = [c'])
+    (ha : t.route.loopCoeff c j0 = 1 ∨ t.route.loopCoeff c j0 = -1)
+    (heik : eikCoord t.route j0 = false) (heik' : eikCoord t'.route j0' = false)
+    (hp : t.hardPlus = some j0) (hp' : t'.hardPlus = some j0')
+    (hα : plusCoeff t j0 c ≠ 0) (hαe : plusCoeff t j0 c = plusCoeff t' j0' c')
+    (hca : t.route.loopCoeff c j0 = t'.route.loopCoeff c' j0')
+    (hcq : t.route.qCoeff c = t'.route.qCoeff c') (hq : t.kin.q = t'.kin.q)
+    (hp0 : ∀ L L', (L j0).plus = 0 → (L' j0').plus = 0 → t.propMom c L = t'.propMom c' L')
+    (ℓ : LoopMomenta Γ) (ℓ' : LoopMomenta Γ') (hℓ : ℓ j0 = ℓ' j0') :
+    (hardMap t 0 0 ℓ 0).2 = (hardMap t' 0 0 ℓ' 0).2 ∧
+      (hardMap t 0 0 ℓ 0).1 j0 = (hardMap t' 0 0 ℓ' 0).1 j0' := by
+  have hne : t.route.loopCoeff c j0 ≠ 0 := by rcases ha with h | h <;> simp [h]
+  have hne' : t'.route.loopCoeff c' j0' ≠ 0 := hca ▸ hne
+  obtain ⟨i, hi⟩ := hardCut_isSome_of_oneCut t c hc j0 hα
+  obtain ⟨i', hi'⟩ := hardCut_isSome_of_oneCut t' c' hc' j0' (hαe ▸ hα)
+  obtain ⟨hlm, hL⟩ := assembleD_loop_congr_of_oneCut t t' c c' j0 j0' hj hj' hc hc' ha heik
+    heik' hca hcq hq ℓ ℓ' hℓ
+  have hs := solveLoops_eq_of_oneCut t c j0 hj hc hne heik
+  have hs' := solveLoops_eq_of_oneCut t' c' j0' hj' hc' hne' heik'
+  have hcl : cutLoop t j0 = true := by simp [cutLoop, hs]
+  have hcl' : cutLoop t' j0' = true := by simp [cutLoop, hs']
+  have hidx : (solveLoops t).idxOf j0 < (cutReps (Γ := Γ)).length := by simp [hs, hc]
+  have hidx' : (solveLoops t').idxOf j0' < (cutReps (Γ := Γ')).length := by simp [hs', hc']
+  have hct : cutTarget t 0 0 (assembleD t 0 0 ℓ 0) c =
+      cutTarget t' 0 0 (assembleD t' 0 0 ℓ' 0) c' := by
+    simp only [cutTarget, hlm, mul_zero, zero_div]
+  have hp0' : t.propMom c (Function.update (assembleD t 0 0 ℓ 0) j0
+        ⟨0, (assembleD t 0 0 ℓ 0 j0).minus, (assembleD t 0 0 ℓ 0 j0).perp⟩) =
+      t'.propMom c' (Function.update (assembleD t' 0 0 ℓ' 0) j0'
+        ⟨0, (assembleD t' 0 0 ℓ' 0 j0').minus, (assembleD t' 0 0 ℓ' 0 j0').perp⟩) :=
+    hp0 _ _ (by simp) (by simp)
+  unfold hardMap
+  simp only [hp, hp', hi, hi', hcl, hcl', dif_pos hidx, dif_pos hidx', if_true,
+    cutReps_get_of_oneCut c hc, cutReps_get_of_oneCut c' hc',
+    cutSlope_of_oneCut t c j0 hj hc hne heik, cutSlope_of_oneCut t' c' j0' hj' hc' hne' heik']
+  rw [hp0', hαe, hct, hlm, hca, hL]
+  simp
+
 end CtGraphs
 
 end DISFact
