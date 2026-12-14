@@ -2895,13 +2895,13 @@ noncomputable def chainLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : P
     List (Chain.FTerm (Fin 4 → ℂ)) :=
   fsmul (ch.map fun e => e.2.1).prod ((chainElemsD t H η pm hs ch).foldr fmul fone)
 
-/-- **[GE.E24g] Reduction of a flat line to a `4 × 4` matrix** in `d` dimensions (the last step of
-[GE.E24e]): Agent N's pipeline (CDR of `l̸_T`, then elimination of every Lorentz pair, crossed or
-nested; Q-G6, Q-G7), evaluated in `DiracModelD.rules d` as `w₀ + l_reg² w₁`; scheme `r = 2`
-(`Chain.uncrossSplitEps` [N.E2]) or `r = 0` (`Chain.uncrossSplit` [N.U12]) by `H.extra`. `0` if the
-pipeline returns `none`. -/
+/-- **[GE.E24g] The `4 × 4` Dirac matrix of a flat line** in `d` dimensions ([GE.E24e]).
+B58 (b) removes zero-coefficient words before CDR [N.U11] and Lorentz-pair elimination [N.U8].
+`H.extra` selects the `r = 2` pipeline [N.E2] or the `r = 0` pipeline [N.U12] (Q-G6, Q-G7).
+Returns `w₀ + l_reg² w₁` in `DiracModelD.rules d`, or `0` when the pipeline returns `none`. -/
 noncomputable def flatMatD (H : HardSplit Γ) (d : ℂ) (ts : List (Chain.FTerm (Fin 4 → ℂ))) :
     Matrix (Fin 4) (Fin 4) ℂ :=
+  let ts := ts.filter fun t => decide (t.1 ≠ 0)
   let red := if H.extra then
       Chain.uncrossSplitEps Chain.FourD.nP Chain.FourD.nM Chain.FourD.e1 Chain.FourD.e2 d ts
     else Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d ts
@@ -2916,8 +2916,8 @@ noncomputable def flatMatD (H : HardSplit Γ) (d : ℂ) (ts : List (Chain.FTerm 
 theorem flatMatD_vec (H : HardSplit Γ) (d c : ℂ) (v : Fin 4 → ℂ) :
     flatMatD H d [(c, [Chain.Atom.vec v])] = c • DiracModel4.γ v := by
   have he : Chain.elimN d 1 (c, [Chain.Atom.vec v]) = [(c, [Chain.Atom.vec v])] := rfl
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps, Chain.cdrTerm,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps, Chain.cdrTerm,
       Chain.elimN, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.pickLabel,
       Chain.labelFree, Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, he]
 
