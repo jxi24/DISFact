@@ -175,13 +175,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.3 | `DISFact.dimRegContinuity_gluon` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c.4 | `DISFact.dimRegContinuity_quark` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c | `DISFact.dimRegContinuity_oneLoop` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved | The H5 clause `dimReg` at one loop |
+| R.15a.3.p2j.h1 | `DISFact.CtGraphs.card_labellings_of_rigid` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
+| R.15a.3.p2j.h2 | `DISFact.CtGraphs.card_labellings_rep` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
+| R.15a.3.p2j.h3 | `DISFact.CtGraphs.card_labellings_rep_mul_label` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2m.h1 | `DISFact.CutGraph.isRegion_dual_fields` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
+| R.15a.3.p2m.h17 | `DISFact.CutGraph.quarkAttach_dual_fields` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h2 | `DISFact.CtGraphs.openChain_antiCtCurrent` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h3 | `DISFact.CtGraphs.openChain_antiCtQuark` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h4 | `DISFact.CtGraphs.cut_data_antiCtCurrent` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h5 | `DISFact.CtGraphs.cut_data_antiCtQuark` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h6 | `DISFact.CtGraphs.sum_regionTerm_of_one` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
-| R.15a.3.p2m.h7 | `DISFact.CtGraphs.sum_regionTerm_of_two` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2m.h8 | `DISFact.CtGraphs.routingOfDualFields` | `DISFact/Assembly/PartnerIdentityAnti.lean` | def | def |  |
 | R.15a.3.p2m.h9 | `DISFact.CtGraphs.routing_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h10 | `DISFact.CtGraphs.routing_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
@@ -191,7 +193,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m.h14 | `DISFact.CtGraphs.pairCuts_nested_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h15 | `DISFact.CtGraphs.antiCtQuarkLeft_approxTerm` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h16 | `DISFact.CtGraphs.antiCtQuarkRight_approxTerm` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
-| R.15a.3.p2m.h17 | `DISFact.CutGraph.quarkAttach_dual_fields` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h18 | `DISFact.CtGraphs.antiCtCurrentLeft_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h19 | `DISFact.CtGraphs.antiCtCurrentRight_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
 | R.15a.3.p2m.h20 | `DISFact.CtGraphs.antiCtQuarkLeft_approxTerm_target` | `DISFact/Assembly/PartnerIdentityAnti.lean` | theorem | proved |  |
@@ -214,9 +215,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m.h37 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_target` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
 | R.15a.3.p2m.h38 | `DISFact.CtGraphs.evalD_target_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
 | R.15a.3.p2m.h39 | `DISFact.CtGraphs.evalD_target_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
-| R.15a.3.p2j.h1 | `DISFact.CtGraphs.card_labellings_of_rigid` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
-| R.15a.3.p2j.h2 | `DISFact.CtGraphs.card_labellings_rep` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
-| R.15a.3.p2j.h3 | `DISFact.CtGraphs.card_labellings_rep_mul_label` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
+| R.15a.3.p2m.h40 | `DISFact.CtGraphs.chainMatTD_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h41 | `DISFact.CtGraphs.chainMatTD_antiCtQuarkRight` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h42 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkLeft_extended` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h43 | `DISFact.CtGraphs.preIntegrandD_antiCtQuarkRight_extended` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
+| R.15a.3.p2m.h44 | `DISFact.CtGraphs.card_labellings_antiCt` | `DISFact/Assembly/PartnerIdentityAntiChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h18 | `DISFact.CtGraphs.flatMatD_metric_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h19 | `DISFact.CtGraphs.flatMatD_momenta_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h20 | `DISFact.CtGraphs.flatMatD_metric_ct_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
@@ -428,6 +431,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h136 | `DISFact.CtGraphs.sum_subtractionTerm_one` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h137 | `DISFact.CtGraphs.sum_subtractionTerm_two` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h142 | `DISFact.CtGraphs.sum_evalD_regionTermExpr` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2m.h6 | `DISFact.CtGraphs.sum_regionTerm_of_one` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
+| R.15a.3.p2m.h7 | `DISFact.CtGraphs.sum_regionTerm_of_two` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h138 | `DISFact.CtGraphs.sum_regionTerm_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the left `ctCurrent` handbag |
 | R.15a.3.p2j.h139 | `DISFact.CtGraphs.sum_regionTerm_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the right `ctCurrent` handbag |
 | R.15a.3.p2j.h140 | `DISFact.CtGraphs.sum_regionTerm_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved | Region terms of the left `ctQuark` handbag |

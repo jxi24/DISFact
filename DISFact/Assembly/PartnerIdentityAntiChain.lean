@@ -264,6 +264,7 @@ theorem preIntegrandD_antiCtQuarkLeft_target (f : Fin nf) (k : Kin nf) (hk : k.p
       Term.base]
     change lineMomentum R k.q 7 _ = lineMomentum R k.q 3 _
     rw [lineMomentum_congr R k.q 7 3 (congrFun hl) hq']
+    simp (config := {decide := true})
   have hM : ∀ pm μT, pairHardMatD t H η d pm [1, 5, 3, 7] μT = 0 :=
     fun pm μT => pairHardMatD_antiCtQuarkLeft_eq_zero f t rfl H hH hw hv η d pm μT
   change preIntegrandD t H η d = 0
@@ -325,6 +326,7 @@ theorem preIntegrandD_antiCtQuarkRight_target (f : Fin nf) (k : Kin nf) (hk : k.
   simp [show t.pairProj = [.quark 0 1] from hp, hM]
 
 set_option maxHeartbeats 1000000 in
+-- Reducing the routed expression and its approximation requires extra unfolding.
 /-- **[R.15a.3.p2m.h38]** The target-only approximation of the left antiquark
 quark-counterterm handbag has zero dim-reg value. -/
 theorem evalD_target_antiCtQuarkLeft (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
@@ -335,20 +337,26 @@ theorem evalD_target_antiCtQuarkLeft (D : DimReg) {th : QCDTheory} (ct : Counter
   have hD := antiCtQuarkLeft_mem_disGraphs f
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
   have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
-  have h7 : R.qCoeff 7 = 0 := hA 7 ((CutGraph.mem_regionUnion _).mpr
-    ⟨⟨{0, 3}, (CutGraph.isRegion_dual_fields (ctQuarkLeft f) _).mpr
-      (isRegion_ctQuarkLeft_pair f)⟩, by simp⟩)
+  have h7 : R.qCoeff 7 = 0 := by
+    refine hA 7 ((CutGraph.mem_regionUnion _).mpr
+      ⟨⟨{0, 3}, (CutGraph.isRegion_dual_fields (ctQuarkLeft f) _).mpr
+        (isRegion_ctQuarkLeft_pair f)⟩, ?_⟩)
+    change (3 : Fin 4) ∈ {0, 3}
+    simp
   have hq : R.qCoeff 3 = 0 :=
     (coeff_seven_three_antiCtQuarkLeft f R).2 ▸ h7
   rw [disExpr, hR]
   dsimp only
   rw [Finsupp.linearCombination_single, one_smul, antiCtQuarkLeft_approxTerm_target,
     evalD_single, one_smul]
-  refine termEvalD_eq_zero_of_preIntegrandD_dir D _ rfl hS ?_ ε
+  refine termEvalD_eq_zero_of_preIntegrandD_dir D _ ?_ ?_ ?_ ε
+  · rfl
+  · exact hS
   intro L η d
   exact preIntegrandD_antiCtQuarkLeft_target f _ rfl R hq _ rfl η d
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 2500000 in
+-- Reducing the routed expression and its approximation requires extra unfolding.
 /-- **[R.15a.3.p2m.h39]** The target-only approximation of the right antiquark
 quark-counterterm handbag has zero dim-reg value. -/
 theorem evalD_target_antiCtQuarkRight (D : DimReg) {th : QCDTheory} (ct : CounterTerms th.nf)
@@ -359,17 +367,172 @@ theorem evalD_target_antiCtQuarkRight (D : DimReg) {th : QCDTheory} (ct : Counte
   have hD := antiCtQuarkRight_mem_disGraphs f
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
   have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
-  have h7 : R.qCoeff 7 = 0 := hA 7 ((CutGraph.mem_regionUnion _).mpr
-    ⟨⟨{0, 3}, (CutGraph.isRegion_dual_fields (ctQuarkRight f) _).mpr
-      (isRegion_ctQuarkRight_pair f)⟩, by simp⟩)
-  have hq : R.qCoeff 7 = 0 := h7
+  have h7 : R.qCoeff 7 = 0 := by
+    refine hA 7 ((CutGraph.mem_regionUnion _).mpr
+      ⟨⟨{0, 3}, (CutGraph.isRegion_dual_fields (ctQuarkRight f) _).mpr
+        (isRegion_ctQuarkRight_pair f)⟩, ?_⟩)
+    change (3 : Fin 4) ∈ {0, 3}
+    simp
   rw [disExpr, hR]
   dsimp only
   rw [Finsupp.linearCombination_single, one_smul, antiCtQuarkRight_approxTerm_target,
     evalD_single, one_smul]
-  refine termEvalD_eq_zero_of_preIntegrandD_dir D _ rfl hS ?_ ε
+  refine termEvalD_eq_zero_of_preIntegrandD_dir D _ ?_ ?_ ?_ ε
+  · rfl
+  · exact hS
   intro L η d
-  exact preIntegrandD_antiCtQuarkRight_target f _ rfl R hq _ rfl η d
+  exact preIntegrandD_antiCtQuarkRight_target f _ rfl R h7 _ rfl η d
+
+/-- **[R.15a.3.p2m.h40]** The bare left antiquark quark-counterterm chain reduces to the
+charge-weighted physical cut matrix times the regulated counterterm ratio. -/
+theorem chainMatTD_antiCtQuarkLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting (antiCtQuarkLeft f))
+    (H : HardSplit (antiCtQuarkLeft f)) (hH : H.dir = 0) (η : ℝ) (d : ℂ) (pm : PhotonMode)
+    (μT : Fin 8 → Fin 4) :
+    chainMatTD (Term.base k R) H η d pm [1, 5, 3, 7] μT =
+      (-((k.charge f : ℂ) ^ 2) *
+          ((LC.dot ((Term.base k R).propMom 3 H.loops) ((Term.base k R).propMom 3 H.loops) : ℝ) /
+            Model.SM.feynmanDenom true
+              (LC.dot ((Term.base k R).propMom 3 H.loops) ((Term.base k R).propMom 3 H.loops) : ℝ)
+              η)) •
+        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+  have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
+    intro h; simp [ltCoeff, hH]
+  have hins : (Term.base k R).ins = fun _ => 1 := rfl
+  have hkin : (Term.base k R).kin = k := rfl
+  obtain ⟨hl73, hq73⟩ := coeff_seven_three_antiCtQuarkLeft f R
+  have h73 : (Term.base k R).propMom 7 H.loops = (Term.base k R).propMom 3 H.loops :=
+    lineMomentum_congr R k.q 7 3 (congrFun hl73) hq73 _
+  have hsq : sqD (Term.base k R) H 3 =
+      (LC.dot ((Term.base k R).propMom 3 H.loops) ((Term.base k R).propMom 3 H.loops) : ℝ) := by
+    simp [sqD, hl]
+  have hi : innerGluonReps (Γ := antiCtQuarkLeft f) = [] := by
+    simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
+  have ht : tgtGluonReps (Γ := antiCtQuarkLeft f) = [] := by
+    simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
+  cases pm <;>
+  simp (config := {decide := true}) [chainMatTD, hi, ht, chainLineD, chainElemsD, quarkLineD,
+    vertexLineD, ctVertexLineD, hins, hkin, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
+    findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq, h73] <;>
+  first
+  | rw [flatMatD_metric_ctR_lT, photonChainMat, smul_smul]
+  | rw [flatMatD_momenta_ctR_lT, photonChainMat]
+  all_goals
+    rw [DiracModel4.slash_mul_self, g_cvec]
+    simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, mul_assoc, ← neg_smul]
+    generalize (LC.dot ((Term.base k R).propMom 3 H.loops)
+      ((Term.base k R).propMom 3 H.loops) : ℝ) = s
+    refine congrArg (fun z : ℂ => z • _) ?_
+    simp only [div_eq_mul_inv]
+  · linear_combination ((1 - Complex.I ^ 2) * (k.charge f : ℂ) ^ 2 * (2 - d) * (s : ℂ) *
+      (Model.SM.feynmanDenom true s η)⁻¹) * Complex.I_sq
+  · linear_combination ((1 - Complex.I ^ 2) * (k.charge f : ℂ) ^ 2 * (s : ℂ) *
+      (Model.SM.feynmanDenom true s η)⁻¹) * Complex.I_sq
+
+/-- **[R.15a.3.p2m.h41]** The bare right antiquark quark-counterterm chain reduces to the
+charge-weighted physical cut matrix times the regulated counterterm ratio. -/
+theorem chainMatTD_antiCtQuarkRight (f : Fin nf) (k : Kin nf) (R : MomentumRouting (antiCtQuarkRight f))
+    (H : HardSplit (antiCtQuarkRight f)) (hH : H.dir = 0) (η : ℝ) (d : ℂ) (pm : PhotonMode)
+    (μT : Fin 8 → Fin 4) :
+    chainMatTD (Term.base k R) H η d pm [1, 7, 5, 3] μT =
+      (-((k.charge f : ℂ) ^ 2) *
+          ((LC.dot ((Term.base k R).propMom 7 H.loops) ((Term.base k R).propMom 7 H.loops) : ℝ) /
+            Model.SM.feynmanDenom false
+              (LC.dot ((Term.base k R).propMom 7 H.loops) ((Term.base k R).propMom 7 H.loops) : ℝ)
+              η)) •
+        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+  have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
+    intro h; simp [ltCoeff, hH]
+  have hins : (Term.base k R).ins = fun _ => 1 := rfl
+  have hkin : (Term.base k R).kin = k := rfl
+  have hsq : sqD (Term.base k R) H 7 =
+      (LC.dot ((Term.base k R).propMom 7 H.loops) ((Term.base k R).propMom 7 H.loops) : ℝ) := by
+    simp [sqD, hl]
+  have hi : innerGluonReps (Γ := antiCtQuarkRight f) = [] := by
+    simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
+  have ht : tgtGluonReps (Γ := antiCtQuarkRight f) = [] := by
+    simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
+  cases pm <;>
+  simp (config := {decide := true}) [chainMatTD, hi, ht, chainLineD, chainElemsD, quarkLineD,
+    vertexLineD, ctVertexLineD, hins, hkin, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut, FieldKind.dual,
+    findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq] <;>
+  first
+  | rw [flatMatD_metric_ct_lT, photonChainMat, smul_smul]
+  | rw [flatMatD_momenta_ct_lT, photonChainMat]
+  all_goals
+    simp only [mul_assoc, DiracModel4.slash_mul_self, g_cvec]
+    simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, mul_assoc, ← neg_smul]
+    generalize (LC.dot ((Term.base k R).propMom 7 H.loops)
+      ((Term.base k R).propMom 7 H.loops) : ℝ) = s
+    refine congrArg (fun z : ℂ => z • _) ?_
+    simp only [div_eq_mul_inv]
+  · linear_combination ((1 - Complex.I ^ 2) * (k.charge f : ℂ) ^ 2 * (2 - d) * (s : ℂ) *
+      (Model.SM.feynmanDenom false s η)⁻¹) * Complex.I_sq
+  · linear_combination ((1 - Complex.I ^ 2) * (k.charge f : ℂ) ^ 2 * (s : ℂ) *
+      (Model.SM.feynmanDenom false s η)⁻¹) * Complex.I_sq
+
+/-- **[R.15a.3.p2m.h42]** The extended left antiquark approximation evaluates through
+the pair nest with flow positions `(0, 2)`. -/
+theorem preIntegrandD_antiCtQuarkLeft_extended (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (antiCtQuarkLeft f)) (H : HardSplit (antiCtQuarkLeft f))
+    (η : ℝ) (d : ℂ) :
+    let t := addPair (.quark 6 1) (kGluonsExcept {0, 3} ∅
+      (onShellHard (momProj {0, 3} (Term.base k R))))
+    pairCuts [1, 5, 3, 7] t.pairProj = some [(0, 2)] ∧
+      preIntegrandD t H η d = preIntegrandPPN t H η d [1, 5, 3, 7] 0 := by
+  dsimp only
+  let t := addPair (.quark 6 1) (kGluonsExcept {0, 3} ∅
+    (onShellHard (momProj {0, 3} (Term.base k R))))
+  have hc0 : openChain (Term.base k R) = some [1, 5, 3, 7] := by
+    simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
+      findField, List.finRange_succ, List.find?, List.filter, hk, FieldKind.dual]
+  have hc : openChain { t with pairProj := [] } = some [1, 5, 3, 7] :=
+    (openChain_congr _ (Term.base k R) rfl rfl).trans hc0
+  have hp : t.pairProj = [.quark 6 1] := rfl
+  have hcut : pairCuts [1, 5, 3, 7] t.pairProj = some [(0, 2)] := by
+    rw [hp, pairCuts_singleton]
+    rfl
+  have hch := pairChain_of_pairCuts t _ _ hc hcut
+  have hon : pairOnTargets [1, 5, 3, 7] t.pairProj = false := rfl
+  refine ⟨hcut, ?_⟩
+  rw [preIntegrandD_eq_PPD t (show t.kin.pdf = none from hk) (by simp [hp])]
+  exact preIntegrandPPD_of_not_pairOnTargets t _ 0 hch rfl hon H η d
+
+/-- **[R.15a.3.p2m.h43]** The extended right antiquark approximation evaluates through
+the pair nest with flow positions `(1, 3)`. -/
+theorem preIntegrandD_antiCtQuarkRight_extended (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (antiCtQuarkRight f)) (H : HardSplit (antiCtQuarkRight f))
+    (η : ℝ) (d : ℂ) :
+    let t := addPair (.quark 0 7) (kGluonsExcept {0, 3} ∅
+      (onShellHard (momProj {0, 3} (Term.base k R))))
+    pairCuts [1, 7, 5, 3] t.pairProj = some [(1, 3)] ∧
+      preIntegrandD t H η d = preIntegrandPPN t H η d [1, 7, 5, 3] 0 := by
+  dsimp only
+  let t := addPair (.quark 0 7) (kGluonsExcept {0, 3} ∅
+    (onShellHard (momProj {0, 3} (Term.base k R))))
+  have hc0 : openChain (Term.base k R) = some [1, 7, 5, 3] := by
+    simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
+      findField, List.finRange_succ, List.find?, List.filter, hk, FieldKind.dual]
+  have hc : openChain { t with pairProj := [] } = some [1, 7, 5, 3] :=
+    (openChain_congr _ (Term.base k R) rfl rfl).trans hc0
+  have hp : t.pairProj = [.quark 0 7] := rfl
+  have hcut : pairCuts [1, 7, 5, 3] t.pairProj = some [(1, 3)] := by
+    rw [hp, pairCuts_singleton]
+    rfl
+  have hch := pairChain_of_pairCuts t _ _ hc hcut
+  have hon : pairOnTargets [1, 7, 5, 3] t.pairProj = false := rfl
+  refine ⟨hcut, ?_⟩
+  rw [preIntegrandD_eq_PPD t (show t.kin.pdf = none from hk) (by simp [hp])]
+  exact preIntegrandPPD_of_not_pairOnTargets t _ 0 hch rfl hon H η d
+
+/-- **[R.15a.3.p2m.h44]** The antiquark counterterm handbags are rigid, so each vertex and
+half-edge permutation contributes a distinct labelling. -/
+theorem card_labellings_antiCt (f : Fin nf) :
+    (labellings (antiCtCurrentLeft f)).card = Nat.factorial 3 * Nat.factorial 6 ∧
+    (labellings (antiCtCurrentRight f)).card = Nat.factorial 3 * Nat.factorial 6 ∧
+    (labellings (antiCtQuarkLeft f)).card = Nat.factorial 4 * Nat.factorial 8 ∧
+    (labellings (antiCtQuarkRight f)).card = Nat.factorial 4 * Nat.factorial 8 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> apply card_labellings_of_rigid
+  all_goals intro a b; fin_cases a <;> fin_cases b <;> simp [FieldKind.dual]
 
 end CtGraphs
 
