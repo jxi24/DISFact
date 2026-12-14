@@ -160,7 +160,15 @@ theorem termEvalDAt_eq_sum_of_decomp {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term 
       _ = _ := by
           rw [integral_finsetSum s fun j hj => (hint j hj η hη ℓ).const_mul (c j ε)]
           exact Finset.sum_congr rfl fun j _ => integral_const_mul _ _
-  simp only [GE.termEvalDAt, Bool.false_eq_true, ↓reduceIte, mul_one]
+  have hInt : Integrable (fun m : GE.FreeLoop t → ℝ => ((GE.hardMap t 0 0 ℓ m).2 : ℂ) *
+      GE.preIntegrandD t ⟨0, (GE.hardMap t 0 0 ℓ m).1, 0, true⟩ η (4 - 2 * ε)) := by
+    refine (integrable_finsetSum s fun j hj => (hint j hj η hη ℓ).const_mul (c j ε)).congr
+      (ae_of_all _ fun m => ?_)
+    simp only
+    rw [hε η hη, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  rw [GE.termEvalDAt_of_integrable t false 0 0 ℓ η ε hInt]
+  simp only [Bool.false_eq_true, ↓reduceIte, mul_one]
   rw [hI, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ => by ring
 

@@ -838,14 +838,15 @@ P0.U1a | DISFact.DR.splitDR_of_transverseDR_eq_zero | SplitUVTerms.lean:28 | An 
 P0.U1b | DISFact.DR.nonempty_radialAdmissible_const | SplitUVTerms.lean:40 | A constant radial profile is radially admissible (scaleless power `ρ^0`)
 P0.U1c | DISFact.DR.radialDRAny_const | SplitUVTerms.lean:46 | The radial continuation of a constant is `0` (scaleless)
 P0.U1 | DISFact.DR.splitDR_const | SplitUVTerms.lean:53 | Constants are scaleless at every `r`
-P0.U1d | DISFact.DR.splitGood_const | SplitUVTerms.lean:59 | Constants are good
-P0.U2a | DISFact.DR.transverseDR_smul | SplitUVTerms.lean:63 | The transverse continuation commutes with constant factors
-P0.U2 | DISFact.DR.splitGood_propagatorIntegrandC | SplitUVTerms.lean:72 | Multiples of the translated complex-mass tadpole are good , with value `c · π...
-P0.U3a | DISFact.DR.sq_mem_slitPlane | SplitUVTerms.lean:83 | `M²` lies in the slit plane for `M ≠ 0`
-P0.U3b | DISFact.DR.uvBump_eq_smul | SplitUVTerms.lean:88 | The bump as a tadpole
-P0.U3 | DISFact.DR.splitGood_uvBump | SplitUVTerms.lean:103 | The bump at `r ≥ 1` is good , with value `(M²/π) · π^{s/2} Γ(2 − s/2) M^{s−4}...
-P0.U5a | DISFact.DR.uvTermIntegrand | SplitUVTerms.lean:118 | The option (iii′) subtraction as an `r`-dimensional integrand , at fixed `l⁺`
-P0.U5 | DISFact.DR.splitGood_uvTermIntegrand | SplitUVTerms.lean:124 | The option (iii′) subtraction at `r ≥ 1` is good , and off a discrete set of...
+P0.U1e | DISFact.DR.splitDR_radial_const | SplitUVTerms.lean:61 | (B37 (a2)) Integrands independent of the radial transverse variable are scale...
+P0.U1d | DISFact.DR.splitGood_const | SplitUVTerms.lean:67 | Constants are good
+P0.U2a | DISFact.DR.transverseDR_smul | SplitUVTerms.lean:71 | The transverse continuation commutes with constant factors
+P0.U2 | DISFact.DR.splitGood_propagatorIntegrandC | SplitUVTerms.lean:80 | Multiples of the translated complex-mass tadpole are good , with value `c · π...
+P0.U3a | DISFact.DR.sq_mem_slitPlane | SplitUVTerms.lean:91 | `M²` lies in the slit plane for `M ≠ 0`
+P0.U3b | DISFact.DR.uvBump_eq_smul | SplitUVTerms.lean:96 | The bump as a tadpole
+P0.U3 | DISFact.DR.splitGood_uvBump | SplitUVTerms.lean:111 | The bump at `r ≥ 1` is good , with value `(M²/π) · π^{s/2} Γ(2 − s/2) M^{s−4}...
+P0.U5a | DISFact.DR.uvTermIntegrand | SplitUVTerms.lean:126 | The option (iii′) subtraction as an `r`-dimensional integrand , at fixed `l⁺`
+P0.U5 | DISFact.DR.splitGood_uvTermIntegrand | SplitUVTerms.lean:132 | The option (iii′) subtraction at `r ≥ 1` is good , and off a discrete set of...
 G.35s.d4 | DISFact.uvBump | UVSubtraction.lean:27 | Normalized bump `b(t) = μ²/(π(t + μ²)²)`
 G.35s.d5 | DISFact.uvLead | UVSubtraction.lean:30 | Degree-0 coefficient of the large-`t` expansion
 G.35s.d6 | DISFact.uvLogCoeff | UVSubtraction.lean:33 | `t⁻¹` coefficient of the large-`t` expansion
