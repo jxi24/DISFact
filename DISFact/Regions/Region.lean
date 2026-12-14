@@ -61,6 +61,18 @@ def targetLegs (s : Bool) : Finset (Fin Γ.g.nH) :=
   Finset.univ.filter fun h =>
     Γ.g.kind (Γ.g.vtx h) = .target ∧ Γ.side (Γ.g.vtx (Γ.g.pair h)) = s
 
+/-- **[RG.5a] Hard-part exclusion of target-leg self-energies.**
+An uncut line internal to the hard part cannot separate off a component
+without a photon vertex or a cut line into the collinear part. The half-edge `h` orients
+the line, and `W` is closed under all other hard lines (B65 (c), lead 2026-12-14). -/
+def NoTargetSelfEnergy (A : Finset (Fin Γ.g.nV)) : Prop :=
+  ∀ h, Γ.g.vtx h ∉ A → Γ.g.vtx (Γ.g.pair h) ∉ A → ¬ Γ.IsCut h →
+    ∀ W : Finset (Fin Γ.g.nV), W ⊆ Aᶜ → Γ.g.vtx h ∈ W → Γ.g.vtx (Γ.g.pair h) ∉ W →
+      (∀ e, e ≠ h → e ≠ Γ.g.pair h → Γ.g.vtx e ∈ W →
+        Γ.g.vtx (Γ.g.pair e) ∉ A → Γ.g.vtx (Γ.g.pair e) ∈ W) →
+      (∃ v ∈ W, (Γ.g.kind v).photonFlavor.isSome) ∨
+        (∃ e, Γ.g.vtx e ∈ W ∧ Γ.g.vtx (Γ.g.pair e) ∈ A ∧ Γ.IsCut e)
+
 /-- **[RG.5] Region condition** on the collinear vertex set `A`. The clause `attach_not_cut`
 (decision Q-D3, 2026-12-02) says that no quark or antiquark `A`–`H` propagator is a cut line.
 Gluon `A`–`H` propagators may be cut (decision of the project lead, 2026-12-06, B29 option (a);
@@ -73,7 +85,10 @@ The clauses `target_one_quark`, `target_no_ghost` (decision of the project lead,
 B32 (g); Collins Sec. 5.8 after (5.82): extra collinear lines into `H` are power suppressed except
 scalar-polarized gluons) say that on each side of the cut the target has at most one quark-like
 leg and no ghost leg; gluon legs are unrestricted. Graphs failing them have no region and stay in
-the remainder (H4/H5). -/
+the remainder (H4/H5).
+
+Old → new (B65 (c), lead 2026-12-14): the previous clauses are augmented by
+`no_target_selfEnergy` [RG.5a], placing target-leg self-energies in `A`. -/
 structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
   target_mem : ∀ v, Γ.g.kind v = .target → v ∈ A
   current_not_mem : ∀ v f, (Γ.g.kind v).photonFlavor = some f → v ∉ A
@@ -87,6 +102,7 @@ structure IsRegion (A : Finset (Fin Γ.g.nV)) : Prop where
   target_one_quark : ∀ s, ∀ h ∈ Γ.targetLegs s, ∀ h' ∈ Γ.targetLegs s,
     isQuarkLike (Γ.g.field h) → isQuarkLike (Γ.g.field h') → h = h'
   target_no_ghost : ∀ s, ∀ h ∈ Γ.targetLegs s, ¬ isGhostLike (Γ.g.field h)
+  no_target_selfEnergy : Γ.NoTargetSelfEnergy A
 
 end CutGraph
 

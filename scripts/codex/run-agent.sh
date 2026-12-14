@@ -9,7 +9,15 @@
 #   [base-ref]     default origin/main
 #
 # Environment:
-#   CODEX_MODEL=...      model for codex exec (default: Codex's configured default)
+#   CODEX_PROFILE=...    worker (default) | routine | explorer: the Codex equivalent of the Claude agent
+#                        of that name (.claude/agents/disfact-worker.md: Opus; disfact-routine.md: Sonnet,
+#                        medium; lean-explorer.md: Sonnet, low):
+#                          worker   -> gpt-6.2-astra, reasoning high (6.3-astra is not available
+#                                      with a ChatGPT-account login)
+#                          routine  -> gpt-6.2-sol,   reasoning medium
+#                          explorer -> gpt-6.2-sol,   reasoning low
+#   CODEX_MODEL=...      override the profile's model
+#   CODEX_EFFORT=...     override the profile's reasoning effort (low|medium|high|xhigh|max)
 #   CODEX_FULL=1         run without Codex's sandbox (needed if ssh to ICER or gh fail inside the
 #                        sandbox; only on this machine, which is the project lead's)
 #   DRY=1                print the codex command instead of running it
@@ -21,7 +29,7 @@ set -euo pipefail
 BRANCH=$1; PROMPT=$(realpath "$2"); BASE=${3:-origin/main}
 REPO=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 # Use the main checkout (the first worktree), even when called from inside another worktree.
-MAIN=$(git -C "$REPO" worktree list --porcelain | awk '/^worktree /{print $2; exit}')
+MAIN=$(git -C "$REPO" worktree list --porcelain | awk '/^worktree /&&!f{print $2; f=1}')
 WT="$MAIN/.claude/worktrees/$BRANCH"
 git -C "$MAIN" fetch -q origin
 if [ ! -d "$WT" ]; then
@@ -37,7 +45,13 @@ mkdir -p "$WT/.lake"
 [ -e "$WT/.lake/packages" ] || ln -s "$MAIN/.lake/packages" "$WT/.lake/packages"
 REPORT="$WT.codex-report.md"
 ARGS=(exec -C "$WT" -o "$REPORT")
-[ -n "${CODEX_MODEL:-}" ] && ARGS+=(-m "$CODEX_MODEL")
+case "${CODEX_PROFILE:-worker}" in
+  worker)   P_MODEL=gpt-6.2-astra; P_EFFORT=high ;;
+  routine)  P_MODEL=gpt-6.2-sol;   P_EFFORT=medium ;;
+  explorer) P_MODEL=gpt-6.2-sol;   P_EFFORT=low ;;
+  *) echo "unknown CODEX_PROFILE=${CODEX_PROFILE}" >&2; exit 2 ;;
+esac
+ARGS+=(-m "${CODEX_MODEL:-$P_MODEL}" -c "model_reasoning_effort=\"${CODEX_EFFORT:-$P_EFFORT}\"")
 if [ "${CODEX_FULL:-0}" = 1 ]; then
   ARGS+=(--dangerously-bypass-approvals-and-sandbox)
 else

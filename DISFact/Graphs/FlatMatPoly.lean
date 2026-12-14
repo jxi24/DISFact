@@ -189,21 +189,23 @@ theorem GE.flatMatD_eq_poly {nf : ℕ} {Γ : CutGraph nf} (H : GE.HardSplit Γ)
       ∀ d, GE.flatMatD H d ts = (W.map fun s => s.1.eval d •
         (s.2.map fun a => DiracModel4.γ (a.vecOf (fun _ => 0) 0)).prod).sum := by
   classical
-  by_cases h0 : (uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 0 ts).isSome
-  · refine ⟨(ts.filter fun t => ltCount t.2 = 0).flatMap
+  unfold GE.flatMatD
+  generalize hn : ts.filter (fun t => decide (t.1 ≠ 0)) = nonzero
+  by_cases h0 : (uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 0 nonzero).isSome
+  · refine ⟨(nonzero.filter fun t => ltCount t.2 = 0).flatMap
         fun t => elimNP t.2.length ((C t.1, t.2) : PTerm _), ?_, fun d => ?_⟩
     · intro s hs
       simp only [List.mem_flatMap, List.mem_filter] at hs
       obtain ⟨t, ⟨ht, -⟩, hs⟩ := hs
-      refine ⟨t, ht, ?_⟩
+      refine ⟨t, List.mem_of_mem_filter (hn.symm ▸ ht), ?_⟩
       simpa using natDegree_elimNP_le _ _ s hs
-    · have hd : (uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 d ts).isSome :=
-        (uncrossSplitEps_isSome _ _ _ _ d 0 ts).trans h0
+    · have hd : (uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 d nonzero).isSome :=
+        (uncrossSplitEps_isSome _ _ _ _ d 0 nonzero).trans h0
       obtain ⟨⟨w₀, w₁⟩, hw⟩ := Option.isSome_iff_exists.1 hd
       have hw0 := uncrossSplitEps_fst hw
       have hlf : ∀ t ∈ w₀, labelFree t.2 = true := by
         unfold uncrossSplitEps at hw
-        rcases h3 : (ts.mapM (cdrTermEps FourD.nP FourD.nM FourD.e1 FourD.e2 d)) with _ | parts <;>
+        rcases h3 : (nonzero.mapM (cdrTermEps FourD.nP FourD.nM FourD.e1 FourD.e2 d)) with _ | parts <;>
           rw [h3] at hw
         · cases hw
         · simp only at hw
@@ -211,7 +213,7 @@ theorem GE.flatMatD_eq_poly {nf : ℕ} {Γ : CutGraph nf} (H : GE.HardSplit Γ)
           cases hw
           intro t ht
           exact (List.all_eq_true.1 hc) t (List.mem_append_left _ ht)
-      simp only [GE.flatMatD, hx, ↓reduceIte, hw, hl, Complex.ofReal_zero, zero_smul, add_zero]
+      simp only [hx, ↓reduceIte, hw, hl, Complex.ofReal_zero, zero_smul, add_zero]
       rw [eval_toWord (DiracModelD.rules d) (fun _ => 0) 0 w₀ hlf, hw0]
       simp only [fsum, wordEnv, rules_γ]
       congr 1
@@ -221,9 +223,9 @@ theorem GE.flatMatD_eq_poly {nf : ℕ} {Γ : CutGraph nf} (H : GE.HardSplit Γ)
       rw [elimN_const, List.map_map]
       rfl
   · refine ⟨[], by simp, fun d => ?_⟩
-    have hd : (uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 d ts) = none := by
-      rw [← Option.not_isSome_iff_eq_none, uncrossSplitEps_isSome _ _ _ _ d 0 ts]
+    have hd : (uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 d nonzero) = none := by
+      rw [← Option.not_isSome_iff_eq_none, uncrossSplitEps_isSome _ _ _ _ d 0 nonzero]
       exact h0
-    simp [GE.flatMatD, hx, hd]
+    simp [hx, hd]
 
 end DISFact

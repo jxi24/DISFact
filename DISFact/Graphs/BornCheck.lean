@@ -214,8 +214,8 @@ theorem flatMatD_born_metric {nf : ℕ} {Γ : CutGraph nf} (H : HardSplit Γ)
       [(c * 2, [.vec v]), (c * -d, [.vec v])] := by
     simp [Chain.elimN, Chain.pickLabel, List.filterMap, Chain.innermost, Chain.Atom.label?, Chain.elimTerm,
       Chain.splitPair, Chain.splitAux, Chain.Atom.hasLabel, Chain.cpair, Chain.cpairRev]
-  cases hx : H.extra <;>
-    simp [flatMatD, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps, Chain.cdrTerm,
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps, Chain.cdrTerm,
       Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree, Chain.DiracWord.prod,
       Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, he, ← sub_smul, mul_sub, ← sub_eq_add_neg]
 

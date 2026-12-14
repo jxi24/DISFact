@@ -1,4 +1,5 @@
 import DISFact.Assembly.PartnerIdentityProjectedLimit
+import DISFact.Assembly.PartnerIdentityAntiChain
 import DISFact.Assembly.PartnerIdentityProjectedDecay
 
 /-!

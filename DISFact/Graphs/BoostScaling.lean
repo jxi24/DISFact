@@ -282,11 +282,20 @@ theorem flatMatD_rayTerm {V : Type*} (H : HardSplit Γ) (hx : H.extra = false) {
     (hρ : ρ ≠ 0) (d : ℂ) (ω : V → ℤ) (k : ℤ) (g : V → Fin 4 → ℂ) (ts : List (Chain.FTerm V)) :
     flatMatD H d (ts.map (Chain.rayTerm ω k ρ g)) =
       ρ ^ k • (Chain.spinB ρ * flatMatD H d (ts.map (Chain.ftMap g)) * Chain.spinBinv ρ) := by
-  have h := Chain.uncrossSplit_rayTerm hρ d ω k g ts
-  simp only [flatMatD, hx, Bool.false_eq_true, ite_false]
+  let ps := ts.filter fun t => decide (t.1 ≠ 0)
+  have h := Chain.uncrossSplit_rayTerm hρ d ω k g ps
+  have hray : (ts.map (Chain.rayTerm ω k ρ g)).filter (fun t => decide (t.1 ≠ 0)) =
+      ps.map (Chain.rayTerm ω k ρ g) := by
+    rw [List.filter_map]
+    refine congrArg (fun p : Chain.FTerm V → Bool => (ts.filter p).map
+      (Chain.rayTerm ω k ρ g)) (funext fun t => ?_)
+    by_cases ht : t.1 = 0 <;>
+      simp [Function.comp_def, Chain.rayTerm, Chain.ftMap, Chain.fscale, zpow_ne_zero _ hρ, ht]
+  simp only [flatMatD, hx, Bool.false_eq_true, ite_false, hray, Chain.filter_ftMap]
+  refold_let ps
   rcases hA : Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d
-      (ts.map (Chain.rayTerm ω k ρ g)) with _ | ⟨a₀, a₁⟩ <;>
-    rcases hB : Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d (ts.map (Chain.ftMap g)) with
+      (ps.map (Chain.rayTerm ω k ρ g)) with _ | ⟨a₀, a₁⟩ <;>
+    rcases hB : Chain.uncrossSplit Chain.FourD.nP Chain.FourD.nM d (ps.map (Chain.ftMap g)) with
       _ | ⟨b₀, b₁⟩ <;>
     rw [hA, hB] at h <;>
     simp only [Option.map_none, Option.map_some, reduceCtorEq, Option.some.injEq,
