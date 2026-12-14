@@ -159,7 +159,7 @@ theorem termEvalDAt_base_of_oneCut (k : Kin nf) (R : MomentumRouting Γ) (c : Fi
   rw [termEvalDAt, hJ]
   simp only [hardMap_of_none (Term.base k R) rfl, Bool.false_eq_true, if_false, mul_one,
     Complex.ofReal_one, one_mul]
-  rw [volume_pi, Measure.pi_of_empty _ 0, integral_dirac]
+  rw [LF.minusValue_of_isEmpty]
 
 /-- **[R.15a.3.p2j.h64]** If every half-edge has loop-`j` coefficient `±` that of `h₀`, the
 coefficient of `h₀` is `±1` (the coordinate half-edge has coefficient `1`). -/
@@ -612,7 +612,7 @@ theorem termEvalDAt_eta_indep {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.l
     (hard : Bool) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η η' : ℝ) (ε : ℂ) :
     termEvalDAt t hard dir lsq ℓ η ε = termEvalDAt t hard dir lsq ℓ η' ε := by
   unfold termEvalDAt
-  refine congrArg (fun z => _ * z) (integral_congr_ae (ae_of_all _ fun m => ?_))
+  refine congrArg (fun z => _ * z) (congrArg (LF.minusValue _) (funext fun m => ?_))
   rw [h ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, true⟩ rfl η η']
 
 /-- **[R.15a.3.p2j.h85] The `±iη` factor drops out under the integral** ([R.15a.3.p2g] with the

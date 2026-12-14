@@ -422,7 +422,7 @@ theorem termEvalDBare_of_preIntegrandD_eq_zero {Γ : CutGraph nf} (D : DimReg) (
   split_ifs
   · rfl
   · rw [htree]
-    simp only [GE.termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero]
+    simp only [GE.termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
     rw [tendsto_const_nhds.limUnder_eq, mul_zero]
 
 /-- **[R.15a.3.p2g] The `iη` factor of a counterterm insertion drops out under the integral**

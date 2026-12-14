@@ -273,7 +273,7 @@ theorem termEvalDAt_of_isEmpty {Γ : CutGraph nf} (t : Term Γ) [IsEmpty (FreeLo
           preIntegrandD t ⟨dir, (hardMap t dir lsq ℓ 0).1, lsq, true⟩ η (4 - 2 * ε)) := by
   rw [termEvalDAt]
   simp only [Bool.false_eq_true, if_false, mul_one]
-  rw [volume_pi, Measure.pi_of_empty _ 0, integral_dirac]
+  rw [LF.minusValue_of_isEmpty]
 
 end CtGraphs
 
