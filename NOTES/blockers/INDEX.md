@@ -65,3 +65,4 @@ B61 | decided-work-open | R.15c.1 / p2j: pair-projected region terms; decisions 
 
 B62 | decided-work-open | (b) uvSub only on unapproximated term (lead 2026-12-14); R.15a.3.p3 work plan: k ≤ 1 proved (h1–h3); k = 2 vertex/self-energy pole cancellation needs uvBarInput closed forms; paper check: region-term UV poles do not pair (T₁V rapidity 1/l⁺, T₀S/T₁S at k̂²=0 give 1/η); Lebesgue l⁻ integral of degree n−1 numerators is 0 (all k = 2 terms); options (b)/(c) | NOTES/blockers/B62.md
 B63 | decided-work-open | (A) antiquark ct handbags c10–c13 (lead 2026-12-14); R.15a.3.p2h false as stated: antiquark-flow counterterm handbags (fields dual) are not excluded by hnot and have nonzero value; Lean check in NOTES/blockers/B63/ | NOTES/blockers/B63.md
+B65 | open | B62 (b) makes RG.11.d13c and R.15c.1.h21 false as stated; consequential support-lemma and p3.h2 changes need approval | NOTES/blockers/B65.md
