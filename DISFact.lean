@@ -132,6 +132,7 @@ import DISFact.Assembly.PartnerIdentityLimit
 import DISFact.Assembly.PartnerIdentityMomenta
 import DISFact.Assembly.PartnerIdentityProjected
 import DISFact.Assembly.PartnerIdentityProjectedDecay
+import DISFact.Assembly.PartnerIdentityProjectedHi
 import DISFact.Assembly.PartnerIdentityProjectedQ
 import DISFact.Assembly.PartnerIdentityProjectedR
 import DISFact.Assembly.PartnerIdentityProjectedLimit
