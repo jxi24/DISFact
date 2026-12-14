@@ -556,6 +556,98 @@ theorem vertexColorFactor_unrelabel (t : Term Γ) (t' : Term (Γ.relabel σV σH
     | none => rfl
     | some h => exact hadj h
 
+/-- **[R.15a.3.p2i.h35]** The propagator momentum [GE.12c] of a relabelled base term on the image of a half-edge is that of the pulled-back routing. -/
+theorem propMom_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (h : Fin Γ.g.nH) (L : FullLoop Γ) :
+    (Term.base k R).propMom (σH h) L = (Term.base k R.unrelabel).propMom h L := by
+  simp only [Term.propMom, Term.base]
+  rfl
+
+/-- **[R.15a.3.p2i.h36]** The regulated coefficient [GE.E21a] transports along the half-edge permutation. -/
+theorem ltCoeff_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.g.nH) :
+    ltCoeff (Term.base k R) dir (σH h) = ltCoeff (Term.base k R.unrelabel) dir h := by
+  simp only [ltCoeff]
+  erw [propMom_base_unrelabel (σV := σV) k R h (fun _ => ⟨0, 0, 0⟩),
+    propMom_base_unrelabel (σV := σV) k R h
+      (fun j => ⟨0, 0, ((dir j : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩)]
+
+/-- **[R.15a.3.p2i.h37]** The quark line [GE.E22] of a relabelled base term on the image of a half-edge is that of the pulled-back routing. -/
+theorem quarkLineD_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (ho : Fin Γ.g.nH) :
+    quarkLineD (Term.base k R) H η (σH ho) = quarkLineD (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ η ho := by
+  have hpo := propMom_base_unrelabel (σV := σV) k R ho H.loops
+  have hlo := ltCoeff_base_unrelabel (σV := σV) k R H.dir ho
+  simp only [quarkLineD, relabel_pair, relabel_vtx, relabel_kind, relabel_side, isCut_relabel,
+    sqD, momLine]
+  cases hs : Γ.side (Γ.g.vtx ho) <;>
+    simp only [Bool.false_eq_true, ite_true, ite_false, hpo, hlo] <;> rfl
+
+/-- **[R.15a.3.p2i.h38]** The counterterm vertex line [GE.E24i] transports along the half-edge permutation. -/
+theorem ctVertexLineD_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (H : HardSplit (Γ.relabel σV σH)) (pm : PhotonMode) (ho : Fin Γ.g.nH) :
+    ctVertexLineD (Term.base k R) H pm (σH ho) =
+      ctVertexLineD (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ pm ho := by
+  have hvo : (Term.base k R).vertexMom (σH ho) H.loops =
+      (Term.base k R.unrelabel).vertexMom ho H.loops := by
+    simp only [Term.vertexMom, Term.base]
+    rfl
+  have hlo := ltCoeff_base_unrelabel (σV := σV) k R H.dir ho
+  simp only [ctVertexLineD, relabel_vtx, relabel_kind, relabel_side, momLine]
+  cases Γ.g.kind (Γ.g.vtx ho) <;> (try simp only [hvo, hlo]) <;> rfl
+
+/-- **[R.15a.3.p2i.h39]** Without gluon terms, the vertex line [GE.E24c] transports along the vertex permutation. -/
+theorem vertexLineD_nil_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (pm : PhotonMode) (v : Fin Γ.g.nV) :
+    vertexLineD (Term.base k R) pm [] (σV v) = vertexLineD (Term.base k R.unrelabel) pm [] v := by
+  simp only [vertexLineD, relabel_kind, relabel_side, List.find?_nil]
+  rcases Γ.g.kind v <;> try rfl
+  all_goals (congr 1; repeat' split)
+  all_goals rfl
+
+/-- **[R.15a.3.p2i.h40]** Without gluon terms, the chain factors [GE.E24f] along the transported flow are those of the pulled-back routing. -/
+theorem chainElemsD_nil_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (pm : PhotonMode) (hs : List (Fin Γ.g.nH)) :
+    chainElemsD (Term.base k R) H η pm (hs.map σH) [] =
+      chainElemsD (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ η pm hs [] := by
+  cases hs with
+  | nil => rfl
+  | cons h0 rest =>
+    show chainElemsD (Term.base k R) H η pm (σH h0 :: rest.map σH) [] = _
+    simp only [chainElemsD]
+    erw [← List.map_reverse, List.flatMap_map]
+    simp only [quarkLineD_base_unrelabel, ctVertexLineD_base_unrelabel,
+      relabel_vtx, vertexLineD_nil_unrelabel]
+
+
+/-- **[R.15a.3.p2i.h41]** A graph without gluon half-edges has no gluon representatives [GE.E24a]. -/
+theorem gluonReps_eq_nil (hg : ∀ h, Γ.g.field h ≠ .gluon) : gluonReps (Γ := Γ) = [] := by
+  simp only [gluonReps, List.filter_eq_nil_iff, Bool.and_eq_true, beq_iff_eq, not_and]
+  exact fun h _ _ => hg h
+
+/-- **[R.15a.3.p2i.h42]** Without gluon half-edges, the chain matrix [GE.E24l] is the matrix of the bare chain line. -/
+theorem chainMatTD_eq_of_noGluon (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (pm : PhotonMode) (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4)
+    (hg : ∀ h, Γ.g.field h ≠ .gluon) :
+    chainMatTD t H η d pm hs μT = flatMatD H d (chainLineD t H η pm hs []) := by
+  simp [chainMatTD, innerGluonReps, tgtGluonReps, gluonReps_eq_nil hg]
+
+/-- **[R.15a.3.p2i.h43]** Without gluon half-edges, the chain matrix [GE.E24l] of a relabelled base term along the transported flow is that of the pulled-back routing. -/
+theorem chainMatTD_base_unrelabel_of_noGluon (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (d : ℂ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4) (μT' : Fin Γ.g.nH → Fin 4)
+    (hg : ∀ h, Γ.g.field h ≠ .gluon) :
+    chainMatTD (Term.base k R) H η d pm (hs.map σH) μT =
+      chainMatTD (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ η d pm hs μT' := by
+  have e1 := chainMatTD_eq_of_noGluon (Term.base k R) H η d pm (hs.map σH) μT
+    (fun h => hg (σH.symm h) : ∀ h, (Γ.relabel σV σH).g.field h ≠ .gluon)
+  have e2 := chainMatTD_eq_of_noGluon (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩
+    η d pm hs μT' hg
+  refine e1.trans (Eq.trans ?_ e2.symm)
+  simp only [chainLineD]
+  erw [chainElemsD_nil_unrelabel]
+  rfl
+
 end DISFact.GE
 
 namespace DISFact.CtGraphs
@@ -698,5 +790,93 @@ theorem colorFactorD_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : CutGraph nf
   refine (Fintype.prod_equiv σV _ _ fun v => ?_).symm
   obtain ⟨hop, heik, hu⟩ := slots_ctHandbag f hΓ v
   exact (vertexColorFactor_unrelabel t t' hkin σ v hop heik hu).symm
+
+/-- **[R.15a.3.p2i.h44]** The pre-integrand [GE.E26] of a relabelled counterterm handbag equals that of the pulled-back routing at the same hard split. -/
+theorem preIntegrandD_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : CutGraph nf}
+    (hΓ : Γ = ctCurrentLeft f ∨ Γ = ctCurrentRight f ∨ Γ = ctQuarkLeft f ∨ Γ = ctQuarkRight f ∨
+      Γ = antiCtCurrentLeft f ∨ Γ = antiCtCurrentRight f ∨ Γ = antiCtQuarkLeft f ∨
+      Γ = antiCtQuarkRight f)
+    {σV : Equiv.Perm (Fin Γ.g.nV)} {σH : Equiv.Perm (Fin Γ.g.nH)}
+    (k : Kin nf) (hk : k.pdf = none) (R : MomentumRouting (Γ.relabel σV σH))
+    (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) H η d =
+      preIntegrandD (Term.base k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ η d := by
+  have hn : 0 < Γ.g.nV := by
+    rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp
+  let vT : Fin Γ.g.nV := ⟨0, hn⟩
+  have ht : ∀ v, Γ.g.kind v = .target ↔ v = vT := by
+    dsimp only [vT]
+    rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      intro v <;> fin_cases v <;> simp (config := {decide := true})
+  have hT : ∃ a c, (hList Γ vT).Perm [a, c] ∧ Γ.side (Γ.g.vtx (Γ.g.pair a)) = true ∧
+      Γ.side (Γ.g.vtx (Γ.g.pair c)) = false := by
+    dsimp only [vT]
+    rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact ⟨_, _, .refl _, by simp (config := {decide := true}), by simp (config := {decide := true})⟩
+  obtain ⟨a, c, hp, ha, hc⟩ := hT
+  have hg : ∀ h, Γ.g.field h ≠ .gluon := by
+    rcases hΓ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      intro h <;> fin_cases h <;> simp (config := {decide := true}) [FieldKind.dual]
+  obtain ⟨hs, h1, h2⟩ := openChain_ctHandbag_relabel f hΓ (σV := σV) k hk R
+  obtain ⟨hz1, hz2⟩ := closedFermionLoops_ctHandbag_relabel f hΓ σV σH
+  have hf1 := findTarget_relabel (σV := σV) (σH := σH) ht
+  have hf2 : ((List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target) = some vT :=
+    find?_eq_some_of_unique (List.mem_finRange _) (by simp [(ht vT).2 rfl])
+      (fun v _ hv => (ht v).1 (by simpa using hv))
+  unfold preIntegrandD
+  have hp1 : (Term.base k R).kin.pdf.isSome = false := by simp [Term.base, hk]
+  have hp2 : (Term.base k R.unrelabel).kin.pdf.isSome = false := by simp [Term.base, hk]
+  simp only [hp1, hp2, Bool.false_eq_true, ↓reduceIte]
+  rw [h1, h2, hf1, hf2]
+  dsimp only
+  erw [List.head?_map, List.getLast?_map]
+  cases hs.head? with
+  | none => rfl
+  | some h0 =>
+  cases hs.getLast? with
+  | none => rfl
+  | some hk' =>
+  rw [hz1, hz2]
+  split
+  rotate_left
+  · rename_i hne
+    exact (hne _ _ rfl rfl).elim
+  rename_i h0' hk'' e1 e2
+  obtain rfl : σH h0 = h0' := Option.some.inj e1
+  obtain rfl : σH hk' = hk'' := Option.some.inj e2
+  rw [sum_assign_unrelabel]
+  refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
+  rw [colorFactorD_ctHandbag_relabel f hΓ σV σH (Term.base k R.unrelabel) (Term.base k R) rfl σ,
+    targetFactor_unrelabel_two k R σ H.loops vT hp ha hc]
+  refine congrArg₂ (· * ·) rfl ?_
+  beta_reduce
+  have hM := fun pm => chainMatTD_base_unrelabel_of_noGluon (σV := σV) k R H η d pm hs
+    (fun h => spin4 ((Γ.relabel σV σH).g.field h) (σ (σH.symm h)).1)
+    (fun h => spin4 (Γ.g.field h) (σ h).1) hg
+  have key : ∀ (A₁ A₂ B₁ B₂ : Matrix (Fin 4) (Fin 4) ℂ) (i j i' j' : Fin 4) (c₁ c₂ : ℂ),
+      A₁ = B₁ → A₂ = B₂ → i = i' → j = j' →
+        ((-c₁) • A₁ + c₂ • A₂) i j = ((-c₁) • B₁ + c₂ • B₂) i' j' := by
+    rintro _ _ _ _ _ _ _ _ _ _ rfl rfl rfl rfl
+    rfl
+  exact key _ _ _ _ _ _ _ _ _ _ (hM .metric) (hM .momenta)
+    (by simp only [CutGraph.relabel]; repeat erw [Equiv.symm_apply_apply])
+    (by simp only [CutGraph.relabel]; repeat erw [Equiv.symm_apply_apply])
+
+/-- **[R.15a.3.p2i.h45]** [GE.E29] of a relabelled counterterm handbag at fixed loop momenta
+equals that of the pulled-back routing, for a one-cut, one-loop routing. -/
+theorem termEvalDAt_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : CutGraph nf}
+    (hΓ : Γ = ctCurrentLeft f ∨ Γ = ctCurrentRight f ∨ Γ = ctQuarkLeft f ∨ Γ = ctQuarkRight f ∨
+      Γ = antiCtCurrentLeft f ∨ Γ = antiCtCurrentRight f ∨ Γ = antiCtQuarkLeft f ∨
+      Γ = antiCtQuarkRight f)
+    {σV : Equiv.Perm (Fin Γ.g.nV)} {σH : Equiv.Perm (Fin Γ.g.nH)}
+    (k : Kin nf) (hk : k.pdf = none) (R : MomentumRouting (Γ.relabel σV σH))
+    (c : Fin Γ.g.nH) (j₀ : Fin Γ.g.loops) (hj : ∀ j, j = j₀)
+    (hc : cutReps (Γ := Γ) = [c])
+    (ha : R.loopCoeff (σH c) j₀ = 1 ∨ R.loopCoeff (σH c) j₀ = -1)
+    (heik : eikCoord R j₀ = false) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) :
+    termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
+      termEvalDAt (Term.base k R.unrelabel) false 0 0 ℓ η ε :=
+  termEvalDAt_unrelabel_oneCut k R c j₀ hj hc ha heik ℓ η ε fun L =>
+    preIntegrandD_ctHandbag_relabel f hΓ k hk R ⟨0, L, 0, true⟩ η (4 - 2 * ε)
 
 end DISFact.CtGraphs
