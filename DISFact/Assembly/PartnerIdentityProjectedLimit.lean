@@ -133,7 +133,7 @@ the integrability of `G` (converse of [R.15a.3.p2j.h121] at `s = 1`, `w = 0`). -
 theorem integrable_of_comp_loop {ι : Type*} [Fintype ι] (i0 : ι) (hi : ∀ i, i = i0)
     (G : LF.Momentum → ℂ) (hG : Integrable (fun ℓ : ι → LF.Momentum => G (ℓ i0))) :
     Integrable G := by
-  letI : Unique ι := ⟨⟨i0⟩, hi⟩
+  let _ : Unique ι := ⟨⟨i0⟩, hi⟩
   have e : (inferInstance : Fintype ι) = Unique.fintype := Subsingleton.elim _ _
   subst e
   exact ((volume_preserving_funUnique ι LF.Momentum).integrable_comp_emb
@@ -421,6 +421,144 @@ theorem partner_sum_projected_left_of {th : QCDTheory} (D : DimReg) (ct : Counte
   push_cast
   field_simp
   ring
+
+/-- **[R.15a.3.p2j.h232]** Sign form of [R.15a.3.p2j.h212]: on one-loop graphs, half-edges whose
+loop coefficients differ by a sign `s = ±1`, with equal `q` coefficients, carry equal momenta when
+the loop momenta differ by the same sign. -/
+theorem lineMomentum_congr_oneLoop_sign {Γ Γ' : CutGraph nf} (R : MomentumRouting Γ)
+    (R' : MomentumRouting Γ') (q : LC) (h : Fin Γ.g.nH) (h' : Fin Γ'.g.nH) (j0 : Fin Γ.g.loops)
+    (j0' : Fin Γ'.g.loops) (hj : ∀ j, j = j0) (hj' : ∀ j, j = j0') (s : ℤ) (hss : s * s = 1)
+    (hl : R.loopCoeff h j0 = s * R'.loopCoeff h' j0') (hq : R.qCoeff h = R'.qCoeff h')
+    (L : FullLoop Γ) (L' : FullLoop Γ') (hL : L j0 = lcZsmul s (L' j0')) :
+    lineMomentum R q h L = lineMomentum R' q h' L' := by
+  have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ.g.loops → M), ∑ j, g j = g j0 :=
+    fun _ _ g => Fintype.sum_eq_single j0 (fun j h => (h (hj j)).elim)
+  have hs' : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ'.g.loops → M), ∑ j, g j = g j0' :=
+    fun _ _ g => Fintype.sum_eq_single j0' (fun j h => (h (hj' j)).elim)
+  have hsR : (s : ℝ) * s = 1 := by exact_mod_cast hss
+  simp only [lineMomentum, lcAdd, zlin, lcZsmul, hs, hs', hl, hq, hL, LC.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩
+  · push_cast
+    linear_combination (R'.loopCoeff h' j0' : ℝ) * (L' j0').plus * hsR
+  · push_cast
+    linear_combination (R'.loopCoeff h' j0' : ℝ) * (L' j0').minus * hsR
+  · rw [smul_smul]
+    congr 2
+    push_cast
+    linear_combination (R'.loopCoeff h' j0' : ℝ) * hsR
+
+/-- **[R.15a.3.p2j.h233]** Sign form of [R.15a.3.p2j.h209]: with one loop and one cut line of
+coefficient `±1`, loop coefficients of the cut lines differing by `s = ±1`, equal `q` data and
+light-front loop variables differing by `s`, the cut momenta agree and the solved loop momenta
+differ by `s`. -/
+theorem assembleD_loop_congr_of_oneCut_sign {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term Γ')
+    (c : Fin Γ.g.nH) (c' : Fin Γ'.g.nH) (j0 : Fin Γ.g.loops) (j0' : Fin Γ'.g.loops)
+    (hj : ∀ j, j = j0) (hj' : ∀ j, j = j0') (hc : cutReps (Γ := Γ) = [c])
+    (hc' : cutReps (Γ := Γ') = [c'])
+    (ha : t.route.loopCoeff c j0 = 1 ∨ t.route.loopCoeff c j0 = -1)
+    (heik : eikCoord t.route j0 = false) (heik' : eikCoord t'.route j0' = false)
+    (s : ℤ) (hss : s * s = 1)
+    (hca : t.route.loopCoeff c j0 = s * t'.route.loopCoeff c' j0')
+    (hcq : t.route.qCoeff c = t'.route.qCoeff c') (hq : t.kin.q = t'.kin.q)
+    (ℓ : LoopMomenta Γ) (ℓ' : LoopMomenta Γ') (hℓ : ℓ j0 = (s : ℝ) • ℓ' j0') :
+    lineMomentum t.route t.kin.q c (assembleD t 0 0 ℓ 0) =
+        lineMomentum t'.route t'.kin.q c' (assembleD t' 0 0 ℓ' 0) ∧
+      assembleD t 0 0 ℓ 0 j0 = lcZsmul s (assembleD t' 0 0 ℓ' 0 j0') := by
+  have hne : t.route.loopCoeff c j0 ≠ 0 := by rcases ha with h | h <;> simp [h]
+  have hne' : t'.route.loopCoeff c' j0' ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hca; exact hne hca
+  have hsR : (s : ℝ) * s = 1 := by exact_mod_cast hss
+  have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ.g.loops → M), ∑ j, g j = g j0 :=
+    fun _ _ g => Fintype.sum_eq_single j0 (fun j h => (h (hj j)).elim)
+  have hs' : ∀ (M : Type) [AddCommMonoid M] (g : Fin Γ'.g.loops → M), ∑ j, g j = g j0' :=
+    fun _ _ g => Fintype.sum_eq_single j0' (fun j h => (h (hj' j)).elim)
+  have hlm : lineMomentum t.route t.kin.q c (assembleD t 0 0 ℓ 0) =
+      lineMomentum t'.route t'.kin.q c' (assembleD t' 0 0 ℓ' 0) := by
+    rw [lineMomentum_assembleD_of_oneCut t c j0 hj hc hne heik,
+      lineMomentum_assembleD_of_oneCut t' c' j0' hj' hc' hne' heik', hq,
+      lineMomentum_congr_oneLoop_sign t.route t'.route t'.kin.q c c' j0 j0' hj hj' s hss hca hcq
+        (fullOf ℓ 0) (fullOf ℓ' 0) (by simp [fullOf, lcZsmul, hℓ])]
+  refine ⟨hlm, ?_⟩
+  have e := hlm
+  simp only [lineMomentum, lcAdd, zlin, lcZsmul, hs, hs', hca, hcq, hq, LC.mk.injEq] at e
+  obtain ⟨e1, e2, e3⟩ := e
+  have ha' : (t'.route.loopCoeff c' j0' : ℝ) ≠ 0 := by exact_mod_cast hne'
+  rcases hA : assembleD t 0 0 ℓ 0 j0 with ⟨x1, x2, x3⟩
+  rcases hB : assembleD t' 0 0 ℓ' 0 j0' with ⟨y1, y2, y3⟩
+  rw [hA, hB] at e1 e2 e3
+  simp only at e1 e2 e3
+  push_cast at e1 e2 e3
+  simp only [lcZsmul, LC.mk.injEq]
+  refine ⟨mul_left_cancel₀ ha' ?_, mul_left_cancel₀ ha' ?_, smul_right_injective _ ha' ?_⟩
+  · linear_combination (s : ℝ) * e1 - (t'.route.loopCoeff c' j0' : ℝ) * x1 * hsR
+  · linear_combination (s : ℝ) * e2 - (t'.route.loopCoeff c' j0' : ℝ) * x2 * hsR
+  · have e3' := congrArg (fun v => (s : ℝ) • v) (add_right_cancel e3)
+    simp only [smul_smul] at e3'
+    have key : (s : ℝ) * ((s : ℝ) * (t'.route.loopCoeff c' j0' : ℝ)) =
+        (t'.route.loopCoeff c' j0' : ℝ) := by
+      linear_combination (t'.route.loopCoeff c' j0' : ℝ) * hsR
+    rw [key] at e3'
+    change (t'.route.loopCoeff c' j0' : ℝ) • x3 =
+      (t'.route.loopCoeff c' j0' : ℝ) • ((s : ℝ) • y3)
+    rw [e3', smul_smul, mul_comm]
+
+/-- **[R.15a.3.p2j.h234]** Sign form of [R.15a.3.p2j.h211]: for two one-loop, one-cut `hardPlus`
+terms whose cut-line loop coefficients and plus coefficients differ by `s = ±1` (equal `q` data,
+equal substituted cut momenta at `ℓ⁺ = 0`), light-front loop variables differing by `s` give
+equal Jacobian factors [GE.E14m] and hard loop momenta differing by `s`. -/
+theorem hardMap_congr_of_oneCut_sign {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term Γ')
+    (c : Fin Γ.g.nH) (c' : Fin Γ'.g.nH) (j0 : Fin Γ.g.loops) (j0' : Fin Γ'.g.loops)
+    (hj : ∀ j, j = j0) (hj' : ∀ j, j = j0') (hc : cutReps (Γ := Γ) = [c])
+    (hc' : cutReps (Γ := Γ') = [c'])
+    (ha : t.route.loopCoeff c j0 = 1 ∨ t.route.loopCoeff c j0 = -1)
+    (heik : eikCoord t.route j0 = false) (heik' : eikCoord t'.route j0' = false)
+    (hp : t.hardPlus = some j0) (hp' : t'.hardPlus = some j0') (s : ℤ) (hss : s * s = 1)
+    (hα : plusCoeff t j0 c ≠ 0) (hαe : plusCoeff t j0 c = s * plusCoeff t' j0' c')
+    (hca : t.route.loopCoeff c j0 = s * t'.route.loopCoeff c' j0')
+    (hcq : t.route.qCoeff c = t'.route.qCoeff c') (hq : t.kin.q = t'.kin.q)
+    (hp0 : ∀ L L', (L j0).plus = 0 → (L' j0').plus = 0 → t.propMom c L = t'.propMom c' L')
+    (ℓ : LoopMomenta Γ) (ℓ' : LoopMomenta Γ') (hℓ : ℓ j0 = (s : ℝ) • ℓ' j0') :
+    (hardMap t 0 0 ℓ 0).2 = (hardMap t' 0 0 ℓ' 0).2 ∧
+      (hardMap t 0 0 ℓ 0).1 j0 = lcZsmul s ((hardMap t' 0 0 ℓ' 0).1 j0') := by
+  have hne : t.route.loopCoeff c j0 ≠ 0 := by rcases ha with h | h <;> simp [h]
+  have hne' : t'.route.loopCoeff c' j0' ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hca; exact hne hca
+  have hα' : plusCoeff t' j0' c' ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hαe; exact hα hαe
+  obtain ⟨i, hi⟩ := hardCut_isSome_of_oneCut t c hc j0 hα
+  obtain ⟨i', hi'⟩ := hardCut_isSome_of_oneCut t' c' hc' j0' hα'
+  obtain ⟨hlm, hL⟩ := assembleD_loop_congr_of_oneCut_sign t t' c c' j0 j0' hj hj' hc hc' ha heik
+    heik' s hss hca hcq hq ℓ ℓ' hℓ
+  have hs := solveLoops_eq_of_oneCut t c j0 hj hc hne heik
+  have hs' := solveLoops_eq_of_oneCut t' c' j0' hj' hc' hne' heik'
+  have hcl : cutLoop t j0 = true := by simp [cutLoop, hs]
+  have hcl' : cutLoop t' j0' = true := by simp [cutLoop, hs']
+  have hidx : (solveLoops t).idxOf j0 < (cutReps (Γ := Γ)).length := by simp [hs, hc]
+  have hidx' : (solveLoops t').idxOf j0' < (cutReps (Γ := Γ')).length := by simp [hs', hc']
+  have hct : cutTarget t 0 0 (assembleD t 0 0 ℓ 0) c =
+      cutTarget t' 0 0 (assembleD t' 0 0 ℓ' 0) c' := by
+    simp only [cutTarget, hlm, mul_zero, zero_div]
+  have hp0' : t.propMom c (Function.update (assembleD t 0 0 ℓ 0) j0
+        ⟨0, (assembleD t 0 0 ℓ 0 j0).minus, (assembleD t 0 0 ℓ 0 j0).perp⟩) =
+      t'.propMom c' (Function.update (assembleD t' 0 0 ℓ' 0) j0'
+        ⟨0, (assembleD t' 0 0 ℓ' 0 j0').minus, (assembleD t' 0 0 ℓ' 0 j0').perp⟩) :=
+    hp0 _ _ (by simp) (by simp)
+  have hsR : (s : ℝ) * s = 1 := by exact_mod_cast hss
+  have habs : |(s : ℝ)| = 1 := by
+    have : |(s : ℝ)| * |(s : ℝ)| = 1 := by rw [← abs_mul, hsR, abs_one]
+    nlinarith [abs_nonneg (s : ℝ)]
+  unfold hardMap
+  simp only [hp, hp', hi, hi', hcl, hcl', dif_pos hidx, dif_pos hidx', if_true,
+    cutReps_get_of_oneCut c hc, cutReps_get_of_oneCut c' hc',
+    cutSlope_of_oneCut t c j0 hj hc hne heik, cutSlope_of_oneCut t' c' j0' hj' hc' hne' heik']
+  rw [hp0', hαe, hct, hlm, hca, hL]
+  have key : ∀ X a : ℝ, X / ((s : ℝ) * a) = (s : ℝ) * (X / a) := by
+    intro X a
+    rw [div_eq_mul_inv, mul_inv, inv_eq_of_mul_eq_one_right hsR]
+    ring
+  simp only [Function.update_self, lcZsmul, LC.mk.injEq, Int.cast_mul, abs_mul, habs, one_mul,
+    mul_zero, sub_zero, and_true, true_and]
+  exact key _ _
 
 end CtGraphs
 
