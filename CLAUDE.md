@@ -105,7 +105,13 @@ going. While a question is open, it keeps working on whatever does not depend on
   you need. Settled items are in `NOTES/archive/`.
 - Batch independent commands in one tool call. `scripts/icer/remote.sh` prints only errors and a summary;
   `FULL=1` gives the log tail; filter builds with `grep -E -A12 "^error|Build completed|build failed" | head -150`.
-- Aim for at most ~60 tool calls per task: then checkpoint (skill `pr-handoff`) and stop with a short report.
+- Stop at 50 tool calls per task: checkpoint (skill `pr-handoff`) and stop with a short report. Late turns
+  cost the most (each turn re-reads the whole context).
+- Read at most ~80 lines per `sed -n` / Read call; never `cat` a whole Lean or NOTES file. For a blocker with
+  live progress files (e.g. `B61-p2j.md`, `B61-r15c1.md`), read only the newest section for your topic;
+  history is in `NOTES/archive/`.
+- Agents get only Bash, Read, Edit, Write, Grep, Glob (`tools:` in `.claude/agents/*.md`): every extra tool
+  definition is re-read on every turn. Keep build output filtered to errors and the summary line.
 - Agents' reports and PR comments are short bullets; they do not restate the task.
 
 ## Outside contributions (project lead, 2026-12-05)
