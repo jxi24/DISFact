@@ -1,6 +1,7 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtClassify
+import DISFact.Assembly.CtClassifyLegs
 import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.CtKeep
 import DISFact.Assembly.PartnerIdentity
@@ -636,7 +637,8 @@ theorem remainderUVValueD_ct_eq (ct : CounterTerms th.nf) (T : TargetSubgraph th
   rw [h2, regionRemainderExpr, h3]
   simp [regionValueD, regionTermExpr, Finset.sum_apply]
 
-/-- **[R.15a.3.p2h] (TODO) Classification of the counterterm graphs at `gPower = 2`** (B54, step 1):
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p2h] Classification of the counterterm graphs at `gPower = 2`** (B54, step 1):
 a DIS cut graph with a counterterm vertex and `gPower = 2` that is not a labelling [R.15a.3.c9] of
 one of the eight counterterm handbags [R.15a.3.c1]–[R.15a.3.c4], [R.15a.3.c10]–[R.15a.3.c13] has
 dim-reg value `0`: outside the
@@ -666,9 +668,21 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
   obtain ⟨v, hv, hpow⟩ := CtGraphs.ctVertex_of_mem_disGraphs_two hΓ hct
   rcases hv with ⟨f, hvf⟩ | hvg
   · -- `ctCurrent` / `ctQuark`: `target_cut` and `hkeep` give one quark-like target leg per
-    -- side; the B63 classification leaves the eight handbags (excluded by `hnot`) and the
-    -- cut-line insertion [R.15a.3.p2h.h2] (TODO, B63 "p2h plan" steps 3, 4, 6)
-    sorry
+    -- side [R.15a.3.p2h.h12]; the classification leaves the eight handbags (excluded by `hnot`)
+    -- and the cut-line insertion [R.15a.3.p2h.h2]
+    obtain ⟨hD, -⟩ := (Set.Finite.mem_toFinset _).mp hΓ
+    rcases hvf with hvc | hvq
+    · exfalso
+      rcases CtGraphs.mem_labellings_of_ctCurrent hD hkeep v f hvc hpow with h | h | h | h
+      exacts [(hnot f).1 h, (hnot f).2.1 h, (hnot f).2.2.2.2.1 h, (hnot f).2.2.2.2.2.1 h]
+    · rcases CtGraphs.ctQuark_cases hD hkeep v f hvq hpow with h | h | h | h | h
+      · exact ((hnot f).2.2.1 h).elim
+      · exact ((hnot f).2.2.2.1 h).elim
+      · exact ((hnot f).2.2.2.2.2.2.1 h).elim
+      · exact ((hnot f).2.2.2.2.2.2.2 h).elim
+      · have hos := CtGraphs.evalD_disExpr_and_regions_of_onShellInsertion ren.ct T i x Q μr ε
+          (fun R _ => h (GE.disKin th ren.ct T i x Q μr) R)
+        exact hos
   · -- `ctGluon` / `ctGhost`: outside every chain construction [R.15a.3.p2h.h4]
     exact CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost ren.ct T i x Q μr ε v 1 hvg
 

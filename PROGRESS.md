@@ -54,6 +54,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2h.h7 | `DISFact.CtGraphs.ctVertex_of_mem_disGraphs_two` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
 | R.15a.3.p2h.h8 | `DISFact.CtGraphs.routing_of_bivalent` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
 | R.15a.3.p2h.h9 | `DISFact.CtGraphs.evalD_disExpr_and_regions_of_bivalent_cut_vertex` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
+| R.15a.3.p2h.h10 | `DISFact.CtGraphs.kind_of_ne_ctVertex` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h11 | `DISFact.CtGraphs.isQuarkLike_target_leg` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h12 | `DISFact.CtGraphs.card_targetLegs_eq_one` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h13 | `DISFact.CtGraphs.bivalent_partner` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h14 | `DISFact.CtGraphs.mem_labellings_of_bijective` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h15 | `DISFact.CtGraphs.eq_of_reach_closed` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h16 | `DISFact.CtGraphs.ctSetup` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h17 | `DISFact.CtGraphs.mem_labellings_of_ctCurrent` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h18 | `DISFact.CtGraphs.cover_two` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
+| R.15a.3.p2h.h19 | `DISFact.CtGraphs.ctQuark_cases` | `DISFact/Assembly/CtClassifyLegs.lean` | theorem | proved |  |
 | R.15a.3.c1 | `DISFact.CtGraphs.ctCurrentLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the current counterterm on the left |
 | R.15a.3.c2 | `DISFact.CtGraphs.ctCurrentRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the current counterterm on the right |
 | R.15a.3.c3 | `DISFact.CtGraphs.ctQuarkLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the quark counterterm on the left target line |
@@ -172,7 +182,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2k | `DISFact.regionValueD` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of the region terms of a DIS cut graph |
 | R.15a.3.keep.h7 | `DISFact.regionValueD_eq_zero_of_not_keep` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | R.15a.3.p2l | `DISFact.remainderUVValueD_ct_eq` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV value of a counterterm graph's remainder |
-| R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Classification of the counterterm graphs at `gPower = 2` |
+| R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Classification of the counterterm graphs at `gPower = 2` |
 | R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Relabelling invariance of the counterterm handbags' values |
 | R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The partner identity |
 | R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The antiquark-flow partner identity |
