@@ -428,7 +428,8 @@ theorem termEvalDAt_pairTermLeft (f : Fin nf) (k : Kin nf)
     termEvalDAt (pairTermLeft f k R) false 0 0 ℓ η ε =
       ((2 * Real.pi : ℂ) ^ (4 * (ctQuarkLeft f).g.loops))⁻¹ *
         (((hardMap (pairTermLeft f k R) 0 0 ℓ 0).2 : ℂ) *
-          preIntegrandD (pairTermLeft f k R) ⟨0, (hardMap (pairTermLeft f k R) 0 0 ℓ 0).1, 0, true⟩ η
+          preIntegrandD (pairTermLeft f k R)
+            ⟨0, (hardMap (pairTermLeft f k R) 0 0 ℓ 0).1, 0, true⟩ η
             (4 - 2 * ε)) := by
   have hj := loop_eq_of_loops_one (Γ := ctQuarkLeft f) (by simp [FGraph.loops])
   set j0 : Fin (ctQuarkLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
@@ -492,7 +493,8 @@ theorem termEvalDAt_pairTermRight (f : Fin nf) (k : Kin nf)
     termEvalDAt (pairTermRight f k R) false 0 0 ℓ η ε =
       ((2 * Real.pi : ℂ) ^ (4 * (ctQuarkRight f).g.loops))⁻¹ *
         (((hardMap (pairTermRight f k R) 0 0 ℓ 0).2 : ℂ) *
-          preIntegrandD (pairTermRight f k R) ⟨0, (hardMap (pairTermRight f k R) 0 0 ℓ 0).1, 0, true⟩ η
+          preIntegrandD (pairTermRight f k R)
+            ⟨0, (hardMap (pairTermRight f k R) 0 0 ℓ 0).1, 0, true⟩ η
             (4 - 2 * ε)) := by
   have hj := loop_eq_of_loops_one (Γ := ctQuarkRight f) (by simp [FGraph.loops])
   set j0 : Fin (ctQuarkRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
