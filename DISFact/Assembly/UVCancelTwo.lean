@@ -13,6 +13,9 @@ Helpers shared by [R.15a.3.p3] at `k = 2` (`Keep` graphs, no counterterm vertex,
   termwise route of h5 (B62, "Decided by agent").
 * [R.15a.3.p3.h5b] where the `l⁺` integrand is not integrable the value is `0` (Bochner
   convention); the terms `T₁V`, `T₀T₁V` (`A₀ ∼ 1/l⁺`, B65) are handled this way.
+* [R.15a.3.p3.h4a]–[R.15a.3.p3.h4d] (h4, shared entry shape at `k = 2`): every vertex carrying a
+  power of `g_s` lies on the loop of every [GE.19a] entry (the methods of [R.15c.1.h32] and
+  [R.15c.1.h37], with the two `g_s` vertices kept / the `gPower ≤ 1` bound used only on the loop).
 * [R.15a.3.E.h3] the counterterm side of the residue identity: under H2 (`Valid`) and [H1.fin]
   (`se_finite`), the one-loop current and quark-field counterterms of every flavor both equal the
   MS-bar `δ₂ = −ξ C_F S_ε/ε` [G.34a.4a] near `ε = 0` ([G.34a.5] and [H2.w]).
@@ -61,5 +64,450 @@ theorem ct_oneLoop_eq_msbarDelta2 (ren : MSbarScheme th radialDimReg) (hren : re
     (hfin.se_finite f (-1) 1 (by norm_num) one_pos)
   filter_upwards [hq, hren.ct_ward f] with ε h1 h2
   exact ⟨h2.trans h1, h1⟩
+
+namespace GE
+
+/-- **[R.15a.3.p3.h4a] Both `g_s` vertices of a quark self-energy entry lie on its loop** (the
+method of [R.15c.1.h32], with the two vertices kept): in a well-formed cut graph with a target
+vertex and no `pdfOp` vertex, a `.selfEnergy` entry of [GE.19a] `uvSubsOf R` has two distinct
+vertices carrying a power of `g_s`, each the vertex of a half-edge of the entry's loop. -/
+theorem exists_gVertex_pair_on_loop_of_selfEnergy {nf : ℕ} {Γ : CutGraph nf}
+    (hwf : Γ.g.WellFormed) (htgt : ∃ t, Γ.g.kind t = .target)
+    (hpdf : ∀ v a, Γ.g.kind v ≠ .pdfOp a)
+    (R : MomentumRouting Γ) {e : UVSub Γ} (he : e ∈ uvSubsOf R) (hk : e.kind = .selfEnergy) :
+    ∃ x y : Fin Γ.g.nV, x ≠ y ∧ 0 < (Γ.g.kind x).gPower ∧ 0 < (Γ.g.kind y).gPower ∧
+      (∃ h, R.loopCoeff h e.loop ≠ 0 ∧ Γ.g.vtx h = x) ∧
+      (∃ h, R.loopCoeff h e.loop ≠ 0 ∧ Γ.g.vtx h = y) := by
+  classical
+  -- the two lines of the loop
+  obtain ⟨a, b, hca, hcb, hqa, hgb, hS, hTa, hTb⟩ : ∃ a b : Fin Γ.g.nH,
+      R.loopCoeff a e.loop ≠ 0 ∧ R.loopCoeff b e.loop ≠ 0 ∧
+      (Γ.g.field a).quarkLike = true ∧ Γ.g.field b = .gluon ∧
+      (∀ h, R.loopCoeff h e.loop ≠ 0 →
+        h = a ∨ h = Γ.g.pair a ∨ h = b ∨ h = Γ.g.pair b) ∧
+      (Γ.g.kind (Γ.g.vtx a) ≠ .target ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair a)) ≠ .target) ∧
+      (Γ.g.kind (Γ.g.vtx b) ≠ .target ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) ≠ .target) := by
+    unfold uvSubsOf at he
+    obtain ⟨u, -, hu⟩ := List.mem_filterMap.mp he
+    dsimp only at hu
+    set L := (List.finRange Γ.g.nH).filter
+      (fun h => decide (h < Γ.g.pair h) && R.loopCoeff h u != 0) with hL
+    have hmem : ∀ h, h ∈ L ↔ h < Γ.g.pair h ∧ R.loopCoeff h u ≠ 0 := by
+      intro h
+      simp [hL]
+    split_ifs at hu with h1 h2 h3 <;> first | (simp at hu; done) | cases Option.some.inj hu
+    all_goals try (simp at hk; done)
+    simp only [Bool.or_eq_true, List.any_eq_true, not_or, not_exists, not_and, beq_iff_eq]
+      at h1
+    simp only [Bool.and_eq_true, beq_iff_eq, List.any_eq_true] at h2
+    obtain ⟨⟨hlen, a, haL, hqa⟩, b, hbL, hgb⟩ := h2
+    have hab : a ≠ b := by
+      rintro rfl
+      rw [hgb] at hqa
+      simp at hqa
+    have key : ∀ h, R.loopCoeff h u ≠ 0 → h < Γ.g.pair h → h = a ∨ h = b := fun h hc hlt =>
+      List.eq_or_eq_of_length_eq_two hlen haL hbL hab ((hmem h).mpr ⟨hlt, hc⟩)
+    refine ⟨a, b, ((hmem a).mp haL).2, ((hmem b).mp hbL).2, hqa, hgb, ?_, ?_, ?_⟩
+    · intro h hh
+      rcases lt_trichotomy h (Γ.g.pair h) with hlt | heq | hgt
+      · rcases key h hh hlt with rfl | rfl <;> simp
+      · exact absurd heq.symm (hwf.no_external h)
+      · have hc' : R.loopCoeff (Γ.g.pair h) u ≠ 0 := by
+          rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]
+          exact hh
+        have hlt' : Γ.g.pair h < Γ.g.pair (Γ.g.pair h) := by rwa [Γ.g.pair_invol]
+        rcases key _ hc' hlt' with h' | h'
+        · exact Or.inr (Or.inl (by rw [← h', Γ.g.pair_invol]))
+        · exact Or.inr (Or.inr (Or.inr (by rw [← h', Γ.g.pair_invol])))
+    · exact h1.1 a haL
+    · exact h1.1 b hbL
+  set u := e.loop
+  -- conservation: a line of the loop at `v` has a partner line of the loop at `v`
+  have cons2 : ∀ h0, R.loopCoeff h0 u ≠ 0 →
+      ∃ h1, h1 ≠ h0 ∧ Γ.g.vtx h1 = Γ.g.vtx h0 ∧ R.loopCoeff h1 u ≠ 0 := by
+    intro h0 hc
+    by_contra hno
+    push Not at hno
+    have hsum := congrFun (R.cons_loop (Γ.g.vtx h0)) u
+    rw [Finset.sum_apply, Finset.sum_eq_single h0, Pi.zero_apply] at hsum
+    · exact hc hsum
+    · intro h1 hh1 hne
+      exact hno h1 hne (by simpa [FGraph.halfEdgesAt] using hh1)
+    · intro hn
+      simp [FGraph.halfEdgesAt] at hn
+  have hqpa : (Γ.g.field (Γ.g.pair a)).quarkLike = true := by
+    rw [hwf.dual]
+    revert hqa
+    cases Γ.g.field a <;> simp [FieldKind.dual, FieldKind.quarkLike]
+  have hgpb : Γ.g.field (Γ.g.pair b) = .gluon := by rw [hwf.dual, hgb]; rfl
+  have hcpa : R.loopCoeff (Γ.g.pair a) u ≠ 0 := by
+    rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hca
+  have hcpb : R.loopCoeff (Γ.g.pair b) u ≠ 0 := by
+    rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hcb
+  have hQG : ∀ h, R.loopCoeff h u ≠ 0 →
+      (Γ.g.field h).quarkLike = true ∨ Γ.g.field h = .gluon := by
+    intro h hh
+    rcases hS h hh with rfl | rfl | rfl | rfl
+    · exact Or.inl hqa
+    · exact Or.inl hqpa
+    · exact Or.inr hgb
+    · exact Or.inr hgpb
+  -- a vertex where a gluon line of the loop ends carries a power of `g_s`
+  have gpos : ∀ h0, Γ.g.field h0 = .gluon → R.loopCoeff h0 u ≠ 0 →
+      Γ.g.kind (Γ.g.vtx h0) ≠ .target → 0 < (Γ.g.kind (Γ.g.vtx h0)).gPower := by
+    intro h0 hg hc hT
+    obtain ⟨h1, hne, hv, hc1⟩ := cons2 h0 hc
+    obtain ⟨sig, hsig, -⟩ := VertexKind.signature_card_le _ hT
+    have F := VertexKind.countP_facts _ hsig (hwf.ct_pos _)
+    apply F.1
+    · have := FGraph.card_le_countP hwf hsig (hpdf _) (· = .gluon) {h0} (by simp [hg])
+      simpa using this
+    · have := FGraph.card_le_countP hwf hsig (hpdf _)
+        (fun x => x.quarkLike = true ∨ x = .gluon) {h0, h1} (by
+          intro z hz
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+          rcases hz with rfl | rfl
+          · exact ⟨rfl, Or.inr hg⟩
+          · exact ⟨hv, hQG _ hc1⟩)
+      rwa [Finset.card_pair hne.symm] at this
+  have gx := gpos b hgb hcb hTb.1
+  have gx' := gpos (Γ.g.pair b) hgpb hcpb hTb.2
+  by_cases hxx : Γ.g.vtx b = Γ.g.vtx (Γ.g.pair b)
+  swap
+  · exact ⟨_, _, hxx, gx, gx', ⟨b, hcb, rfl⟩, ⟨Γ.g.pair b, hcpb, rfl⟩⟩
+  -- the gluon line is a tadpole at `x`
+  set x := Γ.g.vtx b with hx
+  obtain ⟨sig, hsig, -⟩ := VertexKind.signature_card_le _ hTb.1
+  have F := VertexKind.countP_facts _ hsig (hwf.ct_pos _)
+  have hg2 : 2 ≤ sig.countP (· = .gluon) := by
+    have := FGraph.card_le_countP hwf hsig (hpdf _) (· = .gluon) {b, Γ.g.pair b} (by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact ⟨rfl, hgb⟩
+      · exact ⟨hxx.symm, hgpb⟩)
+    rwa [Finset.card_pair (hwf.no_external b).symm] at this
+  have hya : Γ.g.vtx a ≠ x := by
+    intro hax
+    refine F.2.1 hg2 ?_
+    have := FGraph.card_le_countP hwf hsig (hpdf _) (fun x => x.quarkLike = true) {a}
+      (by simp [hax, hqa])
+    simpa using this
+  have hypa : Γ.g.vtx (Γ.g.pair a) ≠ x := by
+    intro hax
+    refine F.2.1 hg2 ?_
+    have := FGraph.card_le_countP hwf hsig (hpdf _) (fun x => x.quarkLike = true)
+      {Γ.g.pair a} (by simp [hax, hqpa])
+    simpa using this
+  -- the quark line is a tadpole at `y = vtx a`
+  have hpa : Γ.g.vtx (Γ.g.pair a) = Γ.g.vtx a := by
+    obtain ⟨h1, hne, hv, hc1⟩ := cons2 a hca
+    rcases hS h1 hc1 with rfl | rfl | rfl | rfl
+    · exact absurd rfl hne
+    · exact hv
+    · exact absurd hv.symm hya
+    · exact absurd (hv.symm.trans hxx.symm) hya
+  obtain ⟨sigy, hsigy, -⟩ := VertexKind.signature_card_le _ hTa.1
+  have Fy := VertexKind.countP_facts _ hsigy (hwf.ct_pos _)
+  have hq2 : 2 ≤ sigy.countP (fun x => x.quarkLike = true) := by
+    have := FGraph.card_le_countP hwf hsigy (hpdf _) (fun x => x.quarkLike = true)
+      {a, Γ.g.pair a} (by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact ⟨rfl, hqa⟩
+      · exact ⟨hpa, hqpa⟩)
+    rwa [Finset.card_pair (hwf.no_external a).symm] at this
+  rcases Fy.2.2 hq2 with hgy | hcard
+  · exact ⟨_, _, hya.symm, gx, hgy, ⟨b, hcb, rfl⟩, ⟨a, hca, rfl⟩⟩
+  -- `y` is a two-leg vertex: isolated, so it is the only vertex, against the target
+  exfalso
+  have hcardH : (Γ.g.halfEdgesAt (Γ.g.vtx a)).card = 2 := by
+    rcases hwf.signature _ sigy hsigy with h | ⟨c, hc, -⟩
+    · rw [← hcard, ← h, Multiset.card_map, Finset.card_val]
+    · exact absurd hc (hpdf _ c)
+  have hsub : ({a, Γ.g.pair a} : Finset _) ⊆ Γ.g.halfEdgesAt (Γ.g.vtx a) := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl <;> simp [FGraph.halfEdgesAt, hpa]
+  have heq := Finset.eq_of_subset_of_card_le hsub
+    (by rw [hcardH, Finset.card_pair (hwf.no_external a).symm])
+  have hiso : ∀ h, Γ.g.vtx h = Γ.g.vtx a → Γ.g.vtx (Γ.g.pair h) = Γ.g.vtx a := by
+    intro h hh
+    have : h ∈ ({a, Γ.g.pair a} : Finset _) := by
+      rw [heq]; simp [FGraph.halfEdgesAt, hh]
+    simp only [Finset.mem_insert, Finset.mem_singleton] at this
+    rcases this with rfl | rfl
+    · exact hpa
+    · rw [Γ.g.pair_invol]
+  obtain ⟨t, ht⟩ := htgt
+  exact hTa.1 (FGraph.eq_of_isolated hwf hiso t ▸ ht)
+
+end GE
+
+namespace GE
+
+/-- **[R.15a.3.p3.h4c] No current-vertex UV entry with one `g_s` vertex on its loop** (the method of
+[R.15c.1.h37], with the global `gPower ≤ 1` replaced by its use on the loop): in a DIS cut graph,
+a `.vertex` entry of [GE.19a] `uvSubsOf R` whose loop meets at most one vertex carrying `g_s`,
+with power `≤ 1`, does not exist (the loop's three lines would have only the `2 + 3 < 6` legs of
+the photon vertex and that vertex). -/
+theorem uvSub_kind_ne_vertex_of_loop {nf : ℕ} {Γ : CutGraph nf} (hdis : Γ.IsDIS)
+    (R : MomentumRouting Γ) {e : UVSub Γ} (he : e ∈ uvSubsOf R)
+    (hle : ∀ h, R.loopCoeff h e.loop ≠ 0 → (Γ.g.kind (Γ.g.vtx h)).gPower ≤ 1)
+    (hone : ∀ h h', R.loopCoeff h e.loop ≠ 0 → R.loopCoeff h' e.loop ≠ 0 →
+      0 < (Γ.g.kind (Γ.g.vtx h)).gPower → 0 < (Γ.g.kind (Γ.g.vtx h')).gPower →
+      Γ.g.vtx h = Γ.g.vtx h') :
+    e.kind ≠ .vertex := by
+  classical
+  intro hkv
+  have hwf := hdis.wf
+  -- the loop's half-edges
+  obtain ⟨hnt, hside, hcard6, h0, hc0, hph0⟩ :
+      (∀ h, R.loopCoeff h e.loop ≠ 0 → Γ.g.kind (Γ.g.vtx h) ≠ .target) ∧
+      (∀ h, R.loopCoeff h e.loop ≠ 0 → Γ.side (Γ.g.vtx h) = Γ.side (Γ.g.vtx (Γ.g.pair h))) ∧
+      6 ≤ (Finset.univ.filter fun h => R.loopCoeff h e.loop ≠ 0).card ∧
+      ∃ h0, R.loopCoeff h0 e.loop ≠ 0 ∧ (Γ.g.kind (Γ.g.vtx h0)).photonFlavor.isSome := by
+    unfold uvSubsOf at he
+    obtain ⟨u, -, hu⟩ := List.mem_filterMap.mp he
+    dsimp only at hu
+    set L := (List.finRange Γ.g.nH).filter
+      (fun h => decide (h < Γ.g.pair h) && R.loopCoeff h u != 0) with hL
+    have hmem : ∀ h, h ∈ L ↔ h < Γ.g.pair h ∧ R.loopCoeff h u ≠ 0 := by
+      intro h
+      simp [hL]
+    split_ifs at hu with h1 h2 h3 <;> first | (simp at hu; done) | cases Option.some.inj hu
+    all_goals try (simp at hkv; done)
+    simp only [Bool.or_eq_true, List.any_eq_true, not_or, not_exists, not_and, beq_iff_eq]
+      at h1
+    simp only [Bool.and_eq_true, beq_iff_eq, List.any_eq_true, Bool.or_eq_true,
+      Option.isSome_iff_exists] at h3
+    obtain ⟨hlen, c, hcL, hcC⟩ := h3
+    have hpc : ∀ h, R.loopCoeff h u ≠ 0 → R.loopCoeff (Γ.g.pair h) u ≠ 0 := fun h hh => by
+      rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+    -- every half-edge of the loop is a line of `L` or the partner of one
+    have hLor : ∀ h, R.loopCoeff h u ≠ 0 → h ∈ L ∨ Γ.g.pair h ∈ L := by
+      intro h hh
+      rcases lt_trichotomy h (Γ.g.pair h) with hlt | heq | hgt
+      · exact Or.inl ((hmem h).mpr ⟨hlt, hh⟩)
+      · exact absurd heq.symm (hwf.no_external h)
+      · exact Or.inr ((hmem _).mpr ⟨by rwa [Γ.g.pair_invol], hpc h hh⟩)
+    refine ⟨fun h hh => ?_, fun h hh => ?_, ?_, ?_⟩
+    · rcases hLor h hh with hL' | hL'
+      · exact (h1.1 h hL').1
+      · have := (h1.1 _ hL').2
+        rwa [Γ.g.pair_invol] at this
+    · have key : ∀ h ∈ L, Γ.side (Γ.g.vtx h) = Γ.side (Γ.g.vtx (Γ.g.pair h)) := by
+        intro h hL'
+        have hcut := h1.2 h hL'
+        have hnt := h1.1 h hL'
+        simp only [Canon.isCut, Bool.and_eq_true, bne_iff_ne, ne_eq, not_and,
+          not_not] at hcut
+        exact hcut hnt
+      rcases hLor h hh with hL' | hL'
+      · exact key h hL'
+      · have := key _ hL'
+        rw [Γ.g.pair_invol] at this
+        exact this.symm
+    · have hnd : L.Nodup := (List.nodup_finRange _).filter _
+      have hinj : Function.Injective Γ.g.pair := fun x y hxy => by
+        rw [← Γ.g.pair_invol x, hxy, Γ.g.pair_invol]
+      have hdisj : Disjoint L.toFinset (L.toFinset.image Γ.g.pair) := by
+        rw [Finset.disjoint_left]
+        intro x hx hx'
+        obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hx'
+        rw [List.mem_toFinset] at hx hy
+        have h1 := ((hmem _).mp hx).1
+        have h2 := ((hmem _).mp hy).1
+        rw [Γ.g.pair_invol] at h1
+        exact absurd (h1.trans h2) (lt_irrefl _)
+      calc 6 = (L.toFinset ∪ L.toFinset.image Γ.g.pair).card := by
+            rw [Finset.card_union_of_disjoint hdisj, Finset.card_image_of_injective _ hinj,
+              List.toFinset_card_of_nodup hnd, hlen]
+        _ ≤ _ := Finset.card_le_card (by
+            intro x hx
+            simp only [Finset.mem_union, List.mem_toFinset, Finset.mem_image] at hx
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+            rcases hx with hx | ⟨y, hy, rfl⟩
+            · exact ((hmem x).mp hx).2
+            · exact hpc y ((hmem y).mp hy).2)
+    · have hcc := ((hmem c).mp hcL).2
+      rcases hcC with ⟨f, hf⟩ | ⟨f, hf⟩
+      · exact ⟨c, hcc, by rw [hf]; rfl⟩
+      · exact ⟨Γ.g.pair c, hpc c hcc, by rw [hf]; rfl⟩
+  set u := e.loop
+  -- local facts
+  have hpdf : ∀ v a, Γ.g.kind v ≠ .pdfOp a := hdis.no_pdfOp
+  have htgt : ∃ t, Γ.g.kind t = .target := by
+    obtain ⟨t, ht⟩ := Finset.card_pos.mp (hdis.one_target ▸ Nat.one_pos)
+    exact ⟨t, (Finset.mem_filter.mp ht).2⟩
+  have hcardH : ∀ v sig, (Γ.g.kind v).signature = some sig →
+      (Γ.g.halfEdgesAt v).card = Multiset.card sig := by
+    intro v sig hsig
+    rcases hwf.signature v sig hsig with h | ⟨c, hc, -⟩
+    · rw [← h, Multiset.card_map, Finset.card_val]
+    · exact absurd hc (hpdf _ c)
+  have hphoton : ∀ x y, (Γ.g.kind x).photonFlavor.isSome → (Γ.g.kind y).photonFlavor.isSome →
+      x ≠ y → Γ.side x ≠ Γ.side y := by
+    obtain ⟨f, f', v, w, hvw, -, -, hsv, hsw, huniq⟩ := hdis.currents
+    intro x y hx hy hxy
+    obtain ⟨fx, hfx⟩ := Option.isSome_iff_exists.mp hx
+    obtain ⟨fy, hfy⟩ := Option.isSome_iff_exists.mp hy
+    rcases huniq x fx hfx with rfl | rfl <;> rcases huniq y fy hfy with rfl | rfl
+    · exact absurd rfl hxy
+    · rw [hsv, hsw]; decide
+    · rw [hsv, hsw]; decide
+    · exact absurd rfl hxy
+  have cons2 : ∀ h0, R.loopCoeff h0 u ≠ 0 →
+      ∃ h1, h1 ≠ h0 ∧ Γ.g.vtx h1 = Γ.g.vtx h0 ∧ R.loopCoeff h1 u ≠ 0 := by
+    intro h0 hc
+    by_contra hno
+    push Not at hno
+    have hsum := congrFun (R.cons_loop (Γ.g.vtx h0)) u
+    rw [Finset.sum_apply, Finset.sum_eq_single h0, Pi.zero_apply] at hsum
+    · exact hc hsum
+    · intro h1 hh1 hne
+      exact hno h1 hne (by simpa [FGraph.halfEdgesAt] using hh1)
+    · intro hn
+      simp [FGraph.halfEdgesAt] at hn
+  -- a loop line at a photon vertex ends on a vertex carrying `g_s`, on the same side
+  have P : ∀ h, R.loopCoeff h u ≠ 0 → (Γ.g.kind (Γ.g.vtx h)).photonFlavor.isSome →
+      0 < (Γ.g.kind (Γ.g.vtx (Γ.g.pair h))).gPower := by
+    intro h hh hph
+    obtain ⟨h1, hne, hv, -⟩ := cons2 h hh
+    obtain ⟨sig, hsig, -⟩ := VertexKind.signature_card_le _ (hnt h hh)
+    have F := VertexKind.gPower_facts _ hsig (hwf.ct_pos _) (hpdf _)
+    have hsub : ({h, h1} : Finset _) ⊆ Γ.g.halfEdgesAt (Γ.g.vtx h) := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl <;> simp [FGraph.halfEdgesAt, hv]
+    have heq := Finset.eq_of_subset_of_card_le hsub
+      (by rw [hcardH _ _ hsig, F.2.1 hph, Finset.card_pair hne.symm])
+    have hY : Γ.g.vtx (Γ.g.pair h) ≠ Γ.g.vtx h := by
+      intro hY
+      have hm : Γ.g.pair h ∈ ({h, h1} : Finset _) := by
+        rw [heq]; simp [FGraph.halfEdgesAt, hY]
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with hm | hm
+      · exact hwf.no_external h hm
+      · obtain ⟨t, ht⟩ := htgt
+        refine hnt h hh (FGraph.eq_of_isolated hwf (v := Γ.g.vtx h) (fun z hz => ?_) t ▸ ht)
+        have : z ∈ ({h, h1} : Finset _) := by rw [heq]; simp [FGraph.halfEdgesAt, hz]
+        simp only [Finset.mem_insert, Finset.mem_singleton] at this
+        rcases this with rfl | rfl
+        · exact hY
+        · rw [← hm, Γ.g.pair_invol]
+    by_contra hg
+    obtain ⟨sigY, hsigY, -⟩ := VertexKind.signature_card_le _
+      (by have := hnt _ (by rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh)
+          exact this)
+    have FY := VertexKind.gPower_facts _ hsigY (hwf.ct_pos _) (hpdf _)
+    exact hphoton _ _ hph (FY.1 (by omega)) hY.symm (hside h hh)
+  -- every half-edge of the loop sits at `C` or at `N`
+  set C := Γ.g.vtx h0
+  set N := Γ.g.vtx (Γ.g.pair h0)
+  have hN := P h0 hc0 hph0
+  have hc0' : R.loopCoeff (Γ.g.pair h0) u ≠ 0 := by
+    rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hc0
+  have hCN : Γ.side N = Γ.side C := (hside h0 hc0).symm
+  have hsub : (Finset.univ.filter fun h => R.loopCoeff h u ≠ 0) ⊆
+      Γ.g.halfEdgesAt C ∪ Γ.g.halfEdgesAt N := by
+    intro h hh
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hh
+    simp only [Finset.mem_union, FGraph.halfEdgesAt, Finset.mem_filter, Finset.mem_univ,
+      true_and]
+    by_cases hg : 0 < (Γ.g.kind (Γ.g.vtx h)).gPower
+    · exact Or.inr (hone _ _ hh hc0' hg hN)
+    obtain ⟨sig, hsig, -⟩ := VertexKind.signature_card_le _ (hnt h hh)
+    have F := VertexKind.gPower_facts _ hsig (hwf.ct_pos _) (hpdf _)
+    have hph := F.1 (by omega)
+    by_contra hno
+    push Not at hno
+    have hN' := P h hh hph
+    have := hone _ _ (by rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh) hc0' hN' hN
+    exact hphoton _ _ hph hph0 hno.1 (by rw [hside h hh, this, hCN])
+  obtain ⟨sigC, hsigC, -⟩ := VertexKind.signature_card_le _ (hnt h0 hc0)
+  obtain ⟨sigN, hsigN, -⟩ := VertexKind.signature_card_le _
+    (hnt _ (by rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hc0))
+  have FC := VertexKind.gPower_facts _ hsigC (hwf.ct_pos _) (hpdf _)
+  have FN := VertexKind.gPower_facts _ hsigN (hwf.ct_pos _) (hpdf _)
+  have := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+  rw [hcardH _ _ hsigC, hcardH _ _ hsigN, FC.2.1 hph0] at this
+  have := FN.2.2 (hle _ hc0')
+  omega
+
+
+end GE
+
+/-- **[R.15a.3.p3.h4b] At `k = 2` every `g_s` vertex lies on a self-energy entry's loop:** for a DIS
+cut graph of order `k = 2` and any routing `R`, every vertex carrying a power of `g_s` is the
+vertex of a half-edge of the loop of any `.selfEnergy` entry of [GE.19a] `uvSubsOf R`
+([R.15a.3.p3.h4a] and [R.15c.1.h27]: there are at most two such vertices). -/
+theorem gVertex_on_loop_of_selfEnergy_two {nf : ℕ} {Γ : CutGraph nf}
+    (hΓ : Γ ∈ disGraphs nf 2) (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ}
+    (he : e ∈ GE.uvSubsOf R) (hse : e.kind = .selfEnergy) (v : Fin Γ.g.nV)
+    (hv : 0 < (Γ.g.kind v).gPower) : ∃ h, R.loopCoeff h e.loop ≠ 0 ∧ Γ.g.vtx h = v := by
+  classical
+  have hcard := card_gPower_pos_le hΓ
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨hdis, -⟩ := hΓ
+  have htgt : ∃ t, Γ.g.kind t = .target := by
+    obtain ⟨t, ht⟩ := Finset.card_pos.mp (hdis.one_target ▸ Nat.one_pos)
+    exact ⟨t, (Finset.mem_filter.mp ht).2⟩
+  obtain ⟨x, y, hxy, hx, hy, hxL, hyL⟩ :=
+    GE.exists_gVertex_pair_on_loop_of_selfEnergy hdis.wf htgt hdis.no_pdfOp R he hse
+  by_cases hvx : v = x
+  · exact hvx ▸ hxL
+  by_cases hvy : v = y
+  · exact hvy ▸ hyL
+  exfalso
+  have h3 : ({x, y, v} : Finset _) ⊆ Finset.univ.filter fun v => 0 < (Γ.g.kind v).gPower := by
+    intro z hz
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl | rfl <;> simpa
+  have := Finset.card_le_card h3
+  rw [Finset.card_insert_of_notMem (by simp [hxy, Ne.symm hvx]),
+    Finset.card_pair (Ne.symm hvy)] at this
+  omega
+
+
+/-- **[R.15a.3.p3.h4d] At `k = 2` every `g_s` vertex lies on the loop of every UV entry:** for a DIS
+cut graph of order `k = 2`, any routing `R` and any entry `e` of [GE.19a] `uvSubsOf R`, every
+vertex carrying a power of `g_s` is the vertex of a half-edge of `e.loop` (self-energy:
+[R.15a.3.p3.h4b]; current vertex: otherwise the loop meets at most one `g_s` vertex, of power `≤ 1`,
+against [R.15a.3.p3.h4c]). This is the shared input of the `k = 2` classification (B62, h4). -/
+theorem gVertex_on_loop_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) (v : Fin Γ.g.nV)
+    (hv : 0 < (Γ.g.kind v).gPower) : ∃ h, R.loopCoeff h e.loop ≠ 0 ∧ Γ.g.vtx h = v := by
+  classical
+  by_cases hse : e.kind = .selfEnergy
+  · exact gVertex_on_loop_of_selfEnergy_two hΓ R he hse v hv
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨hdis, hg⟩ := hΓ
+  have hsum : ∀ s : Finset (Fin Γ.g.nV), ∑ w ∈ s, (Γ.g.kind w).gPower ≤ 2 := fun s => by
+    calc ∑ w ∈ s, (Γ.g.kind w).gPower ≤ ∑ w, (Γ.g.kind w).gPower :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+            fun _ _ _ => Nat.zero_le _
+      _ = Γ.g.gPower := rfl
+      _ = 2 := hg
+  by_contra hno
+  push Not at hno
+  have hle : ∀ h, R.loopCoeff h e.loop ≠ 0 → (Γ.g.kind (Γ.g.vtx h)).gPower ≤ 1 := by
+    intro h hh
+    have := hsum {Γ.g.vtx h, v}
+    rw [Finset.sum_pair (hno h hh)] at this
+    omega
+  have hone : ∀ h h', R.loopCoeff h e.loop ≠ 0 → R.loopCoeff h' e.loop ≠ 0 →
+      0 < (Γ.g.kind (Γ.g.vtx h)).gPower → 0 < (Γ.g.kind (Γ.g.vtx h')).gPower →
+      Γ.g.vtx h = Γ.g.vtx h' := by
+    intro h h' hh hh' hp hp'
+    by_contra hne
+    have := hsum {Γ.g.vtx h, Γ.g.vtx h', v}
+    rw [Finset.sum_insert (by simp [hne, hno h hh]), Finset.sum_pair (hno h' hh')] at this
+    omega
+  have hvx := GE.uvSub_kind_ne_vertex_of_loop hdis R he hle hone
+  cases h : e.kind
+  · exact hvx h
+  · exact hse h
 
 end DISFact
