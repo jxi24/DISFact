@@ -120,6 +120,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
 | P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |
 | P4.d1.d6 | `DISFact.CoeffFn.scale` | `DISFact/Assembly/Factorize.lean` | def | def | Scaled kernel |
+| P4.d1.d12 | `DISFact.targetSelfEnergyVertices` | `DISFact/Assembly/Factorize.lean` | def | def | Target-leg self-energy vertices |
 | P4.d1.d7 | `DISFact.pdfCtTerm` | `DISFact/Assembly/Factorize.lean` | def | def | MS-bar PDF counterterm of one term |
 | P4.d1.d8 | `DISFact.pdfCtMap` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm map |
 | P4.d1.d9 | `DISFact.regionTermExprRen` | `DISFact/Assembly/Factorize.lean` | def | def | Region term with the renormalizing approximator |
@@ -130,6 +131,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.d1.d10 | `DISFact.pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm terms |
 | P4.d1.5 | `DISFact.approx_mem_pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.d1.6 | `DISFact.pdfCtMap_mem_pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.d1.19 | `DISFact.pdfCtMap_eq_zero_of_order` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm at collinear order `0` |
 | P4.d1.9 | `DISFact.pdfCtMap_eq_zero_of_target` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm for the all-hard region |
 | P4.d1.10 | `DISFact.plusPart_hardSub_comp` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.d1.11 | `DISFact.termEvalD_kGluonsExcept_momProj` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One approximated piece of a PDF-counterterm term has the term's value |
@@ -143,7 +145,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.d1.7 | `DISFact.regionTermExpr_sub_ren_mem` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The PDF counterterm of a region term is the value of PDF-counterterm terms only |
 | P4.d1.8 | `DISFact.sum_regionPdfCt_eq_zero_of_isTop` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Reduction of [P4.d1.2] to the top region |
 | P4.d1.18 | `DISFact.sum_regionPdfCt_eq_zero_of_top_target` | `DISFact/Assembly/Factorize.lean` | theorem | proved | [P4.d1.2] at a target-only top region with one parton per side |
-| P4.d1.2 | `DISFact.sum_regionPdfCt_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) PDF counterterm cancellation |
+| P4.d1.20 | `DISFact.regionPdfCt_eq_zero_of_pdfCtMap` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm in any region |
+| P4.d1.21 | `DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy` | `DISFact/Assembly/Factorize.lean` | theorem | proved | A target-leg self-energy carries most of the `g_s` power |
+| P4.d1.2 | `DISFact.sum_regionPdfCt_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF counterterm cancellation |
 | P4.d1.3 | `DISFact.sum_regionTermValue_add_remainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One-loop subtraction identity |
 | R.15a.1 | `DISFact.tendsto_sum_remainderValueDExt_of_dimReg` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) Dim-reg continuity of the remainder of one forward graph |
 | R.15a.2 | `DISFact.tendsto_sum_remainderValueDExt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) summed over graphs |

@@ -52,19 +52,39 @@ def collinearOrder (Γ : CutGraph th.nf) (A : Finset (Fin Γ.g.nV)) : ℕ :=
 def CoeffFn.scale (c : ℂ) (Z : CoeffFn) : CoeffFn :=
   ⟨c * Z.delta, fun z => c * Z.plus z, fun z => c * Z.reg z⟩
 
+/-- **[P4.d1.d12] Target-leg self-energy vertices** of a cut graph: the vertices of the sets `W`
+that violate the hard-part clause [RG.5a] for the collinear set of the target vertices, i.e. a set
+of non-target vertices without a photon vertex, joined to the rest of the graph only by uncut lines
+to the target and by one uncut hard line `h` (a self-energy on a target leg). Introduced with the
+change of [P4.d1.d7] (B65 P4.d1.2 (B), project lead 2026-12-14). -/
+noncomputable def targetSelfEnergyVertices (Γ : CutGraph th.nf) : Finset (Fin Γ.g.nV) :=
+  open Classical in
+  let A₀ : Finset (Fin Γ.g.nV) := Finset.univ.filter fun v => Γ.g.kind v = .target
+  Finset.univ.filter fun v => ∃ h W, Γ.g.vtx h ∉ A₀ ∧ Γ.g.vtx (Γ.g.pair h) ∉ A₀ ∧ ¬ Γ.IsCut h ∧
+    W ⊆ A₀ᶜ ∧ Γ.g.vtx h ∈ W ∧ Γ.g.vtx (Γ.g.pair h) ∉ W ∧
+    (∀ e, e ≠ h → e ≠ Γ.g.pair h → Γ.g.vtx e ∈ W →
+      Γ.g.vtx (Γ.g.pair e) ∉ A₀ → Γ.g.vtx (Γ.g.pair e) ∈ W) ∧
+    ¬ ((∃ u ∈ W, (Γ.g.kind u).photonFlavor.isSome) ∨
+        (∃ e, Γ.g.vtx e ∈ W ∧ Γ.g.vtx (Γ.g.pair e) ∈ A₀ ∧ Γ.IsCut e)) ∧
+    v ∈ W
+
 /-- **[P4.d1.d7] MS-bar PDF counterterm of one term** for the collinear vertex set `A` at the
 factorization scale `μf` (Collins (2011) §10.1.4; [H2.d4] `pdfRenEps`): for `A` of order
 `m = collinearOrder A ≥ 1`, the sum over partons `b` of the term with `A` replaced by
 `[a_s(μf)^m]_{a_s(μr)^m} · Z^{(m)}_{ab}(ε)` convolved with the tree-level `A_b` ([GE.11c]); `a` is
 the parton entering `H` [P4.d1.d4]. `0` if `A` has no QCD vertex. The lower-order pieces
-`0 < j < m` of `pdfRenEps` do not occur at one loop (`m ≤ 1`). -/
+`0 < j < m` of `pdfRenEps` do not occur at one loop (`m ≤ 1`).
+Old → new (B65 P4.d1.2 (B), project lead 2026-12-14): `m = collinearOrder A` →
+`m = collinearOrder (A \ targetSelfEnergyVertices)` [P4.d1.d12], the collinear order of `A`
+without the target-leg self-energy vertices. -/
 noncomputable def pdfCtTerm (ren : MSbarScheme th D) (Γ : CutGraph th.nf)
     (A : Finset (Fin Γ.g.nV)) (μr μf : ℝ) (t : GE.Term Γ) : GE.GraphExpr Γ :=
-  if collinearOrder Γ A = 0 then 0 else
+  if collinearOrder Γ (A \ targetSelfEnergyVertices Γ) = 0 then 0 else
     ∑ b : Parton th.nf, Finsupp.single
       { t with pdfCt := some ⟨A, b, fun ε => CoeffFn.scale
-          (ren.couplingPow (collinearOrder Γ A) (collinearOrder Γ A) ε (μf / μr))
-          (ren.Z (collinearOrder Γ A) (partonIn Γ A) b ε)⟩ } 1
+          (ren.couplingPow (collinearOrder Γ (A \ targetSelfEnergyVertices Γ))
+            (collinearOrder Γ (A \ targetSelfEnergyVertices Γ)) ε (μf / μr))
+          (ren.Z (collinearOrder Γ (A \ targetSelfEnergyVertices Γ)) (partonIn Γ A) b ε)⟩ } 1
 
 /-- **[P4.d1.d8] PDF-counterterm map** `K_R` of region `R`: the linear extension of
 [P4.d1.d7] for `A(R)`. -/
@@ -163,18 +183,24 @@ theorem pdfCtMap_mem_pdfCtExprs (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (
   rw [pdfCtMap, Finsupp.linearCombination_apply]
   exact Submodule.finsuppSum_mem _ _ _ _ fun t _ => Submodule.smul_mem _ _ (hterm t)
 
-/-- **[P4.d1.9] No PDF counterterm for the all-hard region:** if `A(R)` consists of target
-vertices only, `collinearOrder A(R) = 0` and `K_R = 0` (hypothesis `hK` of [P4.d1.8]). -/
-theorem pdfCtMap_eq_zero_of_target (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
-    (μr μf : ℝ) (hR : ∀ v ∈ R.A, Γ.g.kind v = .target) : pdfCtMap ren Γ R μr μf = 0 := by
-  have h0 : collinearOrder Γ R.A = 0 := by
-    unfold collinearOrder
-    rw [Finset.sum_eq_zero fun v hv => by rw [hR v hv]; rfl, Nat.zero_div]
+/-- **[P4.d1.19] No PDF counterterm at collinear order `0`:** if `A(R)` without the target-leg
+self-energy vertices [P4.d1.d12] has collinear order `0`, then `K_R = 0`. -/
+theorem pdfCtMap_eq_zero_of_order (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
+    (μr μf : ℝ) (h0 : collinearOrder Γ (R.A \ targetSelfEnergyVertices Γ) = 0) :
+    pdfCtMap ren Γ R μr μf = 0 := by
   have ht : pdfCtTerm ren Γ R.A μr μf = 0 := by
     funext t
     simp [pdfCtTerm, h0]
   rw [pdfCtMap, ht]
   exact Finsupp.linearCombination_zero _ _ _
+
+/-- **[P4.d1.9] No PDF counterterm for the all-hard region:** if `A(R)` consists of target
+vertices only, `collinearOrder A(R) = 0` and `K_R = 0` (hypothesis `hK` of [P4.d1.8]). -/
+theorem pdfCtMap_eq_zero_of_target (ren : MSbarScheme th D) (Γ : CutGraph th.nf) (R : Region Γ)
+    (μr μf : ℝ) (hR : ∀ v ∈ R.A, Γ.g.kind v = .target) : pdfCtMap ren Γ R μr μf = 0 := by
+  refine pdfCtMap_eq_zero_of_order ren Γ R μr μf ?_
+  unfold collinearOrder
+  rw [Finset.sum_eq_zero fun v hv => by rw [hR v (Finset.mem_sdiff.mp hv).1]; rfl, Nat.zero_div]
 
 /-- **[P4.d1.10]** Composing with the hard-part substitution [RG.11.d4] keeps the plus part
 [GE.E33l] of a substitution: the plus entries of `hardSub` are those of the identity. -/
@@ -400,15 +426,81 @@ theorem sum_regionPdfCt_eq_zero_of_top_target (ren : MSbarScheme th D) (T : Targ
     (pdfCtMap_eq_zero_of_target ren Γ H μr μf htgt)
     fun e he => congrFun (evalD_approx_eq_of_above T Γ H x Q h1 he) ε
 
-/-- **[P4.d1.2] (TODO) PDF counterterm cancellation.** Old → new (B65 (c), lead
+/-- **[P4.d1.20] No PDF counterterm in any region:** if `K_R = 0` for every region, then
+`C_R = C_R^ren` and every PDF counterterm [P4.d1.1] vanishes. -/
+theorem regionPdfCt_eq_zero_of_pdfCtMap (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    (Γ : CutGraph th.nf) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ)
+    (hK : ∀ R : Region Γ, pdfCtMap ren Γ R μr μf = 0) (R : Region Γ) :
+    regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
+  have heq : (fun R' => (approx T Γ R' x Q + pdfCtMap ren Γ R' μr μf).toAddMonoidHom) =
+      fun R' => (approx T Γ R' x Q).toAddMonoidHom := by
+    funext R'
+    rw [hK R', add_zero]
+  rw [regionPdfCt, regionTermExprRen, heq, regionTermExpr, sub_self, map_zero]
+  rfl
+
+/-- **[P4.d1.21] A target-leg self-energy carries most of the `g_s` power:** in a DIS graph
+with `gPower ≤ 2` whose singleton target fails the hard-part clause [RG.5a], every `A(R)` without
+the target-leg self-energy vertices [P4.d1.d12] has collinear order `0`, so `K_R = 0`. -/
+theorem pdfCtMap_eq_zero_of_targetSelfEnergy (ren : MSbarScheme th D) {Γ : CutGraph th.nf}
+    (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {t : Fin Γ.g.nV}
+    (ht : ∀ v, Γ.g.kind v = .target ↔ v = t) (hSE : ¬ Γ.NoTargetSelfEnergy {t})
+    (μr μf : ℝ) (R : Region Γ) : pdfCtMap ren Γ R μr μf = 0 := by
+  classical
+  have hm : ∀ v, v ∈ ({t} : Finset (Fin Γ.g.nV)) ↔ Γ.g.kind v = .target := fun v => by
+    simp [ht v]
+  -- a target-leg self-energy vertex with positive `g_s` power
+  obtain ⟨v₀, hv₀, hp⟩ : ∃ v₀ ∈ targetSelfEnergyVertices Γ, 1 ≤ (Γ.g.kind v₀).gPower := by
+    by_contra hcon
+    refine hSE fun h h1 h2 h3 W hW h4 h5 h6 => ?_
+    by_contra hC
+    refine hcon ⟨Γ.g.vtx h, ?_, ?_⟩
+    · simp only [targetSelfEnergyVertices, Finset.mem_filter, Finset.mem_univ, true_and]
+      simp only [hm] at h1 h2 h6 hC
+      refine ⟨h, W, h1, h2, h3, fun u hu => ?_, h4, h5, h6, hC, h4⟩
+      have := hW hu
+      simp only [Finset.mem_compl, hm] at this
+      simpa using this
+    · have hnt : Γ.g.vtx h ≠ t := by simpa using h1
+      have hnp : ¬ ((Γ.g.kind (Γ.g.vtx h)).photonFlavor.isSome) := fun hp =>
+        hC (Or.inl ⟨_, h4, hp⟩)
+      have hct := hD.wf.ct_pos (Γ.g.vtx h)
+      have hpdf := hD.no_pdfOp (Γ.g.vtx h)
+      have htg : Γ.g.kind (Γ.g.vtx h) ≠ .target := fun he => hnt ((ht _).1 he)
+      cases hk' : Γ.g.kind (Γ.g.vtx h) <;>
+        simp_all [VertexKind.gPower, VertexKind.ctOrder, VertexKind.photonFlavor] <;> omega
+  refine pdfCtMap_eq_zero_of_order ren Γ R μr μf (Nat.div_eq_of_lt ?_)
+  have hsub : R.A \ targetSelfEnergyVertices Γ ⊆ Finset.univ.erase v₀ := fun v hv =>
+    Finset.mem_erase.mpr ⟨fun he => (Finset.mem_sdiff.mp hv).2 (he ▸ hv₀), Finset.mem_univ _⟩
+  have htot := Finset.add_sum_erase Finset.univ (fun v => (Γ.g.kind v).gPower) (Finset.mem_univ v₀)
+  have hle := Finset.sum_le_sum_of_subset (f := fun v => (Γ.g.kind v).gPower) hsub
+  have hG : Γ.g.gPower = ∑ v, (Γ.g.kind v).gPower := rfl
+  omega
+
+/-- **[P4.d1.2] PDF counterterm cancellation.** Old → new (B65 (c), lead
 2026-12-14): cancellation over the regions of a single graph → cancellation over
-the regions and cut graphs of a fixed order. [P4.d1.18] handles the graphs with
-a target-only top region. The remaining terms require the cross-graph cancellation
-between a target-leg self-energy and its counterterm graph. -/
+the regions and cut graphs of a fixed order. Proof graph by graph: a graph without regions has an
+empty sum; if the singleton target satisfies the hard-part clause [RG.5a], the top region is
+target-only ([RG.T10], [P4.d1.18]); otherwise the graph has a target-leg self-energy and every
+`K_R = 0` ([P4.d1.21], [P4.d1.20]; this uses [P4.d1.d7] as changed by B65 P4.d1.2 (B)). -/
 theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
     {k : ℕ} (hk : k ≤ 2) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
     ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ, regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
-  sorry
+  classical
+  refine Finset.sum_eq_zero fun Γ hΓ => ?_
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨hD, hkΓ⟩ := hΓ
+  have hk2 : Γ.g.gPower ≤ 2 := hkΓ ▸ hk
+  obtain ⟨t, ht⟩ := hD.exists_target
+  by_cases hSE : Γ.NoTargetSelfEnergy {t}
+  · rcases isEmpty_or_nonempty (Region Γ) with hR | hR
+    · simp
+    obtain ⟨R⟩ := hR
+    obtain ⟨H, hH, htgt, h1⟩ := hD.exists_top_target hk2 R fun t' ht' => by
+      rw [(ht t').1 ht']; exact hSE
+    exact sum_regionPdfCt_eq_zero_of_top_target ren T Γ i x Q μr μf ε hH htgt h1
+  · exact Finset.sum_eq_zero fun R _ => regionPdfCt_eq_zero_of_pdfCtMap ren T Γ i x Q μr μf ε
+      (pdfCtMap_eq_zero_of_targetSelfEnergy ren hD hk2 ht hSE μr μf) R
 
 /-- **[P4.d1.3] One-loop subtraction identity.** Old → new (B65 (c), lead 2026-12-14):
 the region values and remainder reproduce the graph value per graph → they
