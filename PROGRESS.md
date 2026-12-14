@@ -191,7 +191,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Counterterm graphs cancel pairwise |
 | R.15a.3.p3 | `DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The UV subtractions of the graphs without counterterm vertices cancel in the limit |
 | R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in the sum over graphs |
-| R.15a.3.E | `DISFact.tendsto_sum_notKeep_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The UV values of the graphs failing `Keep` vanish in the limit |
+| R.15a.3.E.h1 | `DISFact.sum_notKeep_remainderUVValueD_lowOrder` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The low-order case of [R.15a.3.E] |
+| R.15a.3.E.h2 | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The order-two case of [R.15a.3.E] |
+| R.15a.3.E | `DISFact.tendsto_sum_notKeep_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV values of the graphs failing `Keep` vanish in the limit |
 | R.15a | `DISFact.tendsto_sum_regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 condition 2: the dim-reg remainders tend to the 4-d remainders |
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |

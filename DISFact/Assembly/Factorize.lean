@@ -1120,12 +1120,47 @@ theorem tendsto_sum_remainderUVValueD (ren : MSbarScheme th radialDimReg)
   refine this.congr fun ε => ?_
   exact Finset.sum_filter_add_sum_filter_not _ _ _
 
-/-- **[R.15a.3.E] (TODO) The UV values of the graphs failing `Keep` vanish in the limit** (B67,
+/-- **[R.15a.3.E.h1] The low-order case of [R.15a.3.E]** (B67): at `gPower = k ≤ 1` a DIS cut
+graph has no counterterm vertex ([R.15a.3.p2d]) and no [GE.19a] entry ([R.15c.1.h38]), so the UV
+value [R.15a.d1] of every graph, in particular of every graph failing [R.15a.3.keep], is `0`
+([R.15a.3.p3.h1]) for every `ε`. -/
+theorem sum_notKeep_remainderUVValueD_lowOrder (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {k : ℕ} (hk : k ≤ 1) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
+      remainderUVValueD D th ct T Γ i x Q μr ε = 0 := by
+  refine Finset.sum_eq_zero fun Γ hΓ => ?_
+  have hm := (Finset.mem_filter.mp hΓ).1
+  have hc : GE.hasCt (Γ := Γ) = false := by
+    by_contra h
+    have := two_le_of_mem_disGraphs_hasCt hm (Bool.not_eq_false _ ▸ h)
+    omega
+  rw [remainderUVValueD_eq_zero_of_uvSubsOf_nil D ct T i x Q μr hc
+    fun R _ => uvSubsOf_eq_nil_of_lowOrder hk hm R]
+  rfl
+
+/-- **[R.15a.3.E.h2] (TODO) The order-two case of [R.15a.3.E]** (B67, "Scope of E"): for the
+hypotheses of [R.15a] and all large `Q`, the values [R.15a.d1] summed over the DIS cut graphs with
+`gPower = 2` failing [R.15a.3.keep] tend to `0`. These are the four-leg cat's-ears family [G.45]
+with a current vertex loop or a target-leg self-energy (ordinary graphs) or a `ctCurrent`/`ctQuark`
+insertion (counterterm graphs, nonzero pole by B67); the poles cancel only jointly, per UV
+subgraph, not identically. -/
+theorem tendsto_sum_notKeep_remainderUVValueD_two (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+  sorry
+
+/-- **[R.15a.3.E] The UV values of the graphs failing `Keep` vanish in the limit** (B67,
 Codex proposal approved by the project lead 2026-12-14, "Full-sum bridge"): for the hypotheses of
 [R.15a] and all large `Q`, the values [R.15a.d1] summed over the DIS cut graphs with `gPower = k`
 and more than one quark-like target leg on some side (the complement of [R.15a.3.keep]) tend to
-`0`. Planned route: joint UV matching of the omitted counterterm graphs and the ordinary four-leg
-graphs (fallback, per the decision: a power bound carried into [P5.1a] via [P3]). -/
+`0`. **Proof:** `0` for every `ε` at `k ≤ 1` ([R.15a.3.E.h1]); `k = 2` is [R.15a.3.E.h2] (TODO,
+planned route: joint UV matching of the omitted counterterm graphs and the ordinary four-leg graphs;
+fallback, per the decision: a power bound carried into [P5.1a] via [P3]). -/
 theorem tendsto_sum_notKeep_remainderUVValueD (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
@@ -1134,7 +1169,12 @@ theorem tendsto_sum_notKeep_remainderUVValueD (ren : MSbarScheme th radialDimReg
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
-  sorry
+  rcases Nat.lt_or_ge k 2 with hk2 | hk2
+  · refine Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_
+    exact (sum_notKeep_remainderUVValueD_lowOrder radialDimReg ren.ct T (by omega) i x Q μr
+      ε).symm
+  · obtain rfl : k = 2 := le_antisymm hk hk2
+    exact tendsto_sum_notKeep_remainderUVValueD_two ren hren T hT hfin hLR hPC i x hμr
 
 /-- **[R.15a] B21 condition 2: the dim-reg remainders tend to the 4-d remainders.** For a
 target obeying H3, H1 finiteness, H4 and H5, `k ≤ 2` and all large `Q`: the dim-reg values

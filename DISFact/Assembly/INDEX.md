@@ -167,11 +167,13 @@ R.15a.3.p2e | DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD | Factorize.le
 R.15a.3.p2 | DISFact.sum_ctGraphs_remainderUVValueD_eq_zero | Factorize.lean:1037 | Counterterm graphs cancel pairwise (B53 item 2, route (i))
 R.15a.3.p3 | DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD | Factorize.lean:1071 | [TODO-def] The UV subtractions of the graphs without counterterm vertices can...
 R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:1103 | B21 (c2.i)–(c2.iii)
-R.15a.3.E | DISFact.tendsto_sum_notKeep_remainderUVValueD | Factorize.lean:1129 | [TODO-def] The UV values of the graphs failing `Keep` vanish in the limit (B6...
-R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:1162 | B21 condition 2
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1225 | Split of the structure function at one loop
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1254 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1274 | P5.1 for one instance, from [R.15], [P4] and [P3]
+R.15a.3.E.h1 | DISFact.sum_notKeep_remainderUVValueD_lowOrder | Factorize.lean:1127 | The low-order case of [R.15a.3.E] (B67)
+R.15a.3.E.h2 | DISFact.tendsto_sum_notKeep_remainderUVValueD_two | Factorize.lean:1147 | [TODO-def] The order-two case of [R.15a.3.E] (B67, "Scope of E")
+R.15a.3.E | DISFact.tendsto_sum_notKeep_remainderUVValueD | Factorize.lean:1164 | The UV values of the graphs failing `Keep` vanish in the limit (B67, Codex pr...
+R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:1202 | B21 condition 2
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1265 | Split of the structure function at one loop
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1294 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1314 | P5.1 for one instance, from [R.15], [P4] and [P3]
 P5.1.h1 | DISFact.oneLoopCoeff | OneLoopCoeff.lean:19 | One-loop coefficient witness
 P5.1.h2 | DISFact.coeff_regular_oneLoop | OneLoopCoeff.lean:25 | Regularity of the coefficient functions at the two physical one-loop orders `...
 P5.1.h3 | DISFact.oneLoopCoeff_regular | OneLoopCoeff.lean:32 | Every order of `oneLoopCoeff ren` is regular (`CoeffFn.Regular`)
