@@ -674,4 +674,123 @@ theorem mem_antiSelfEnergyCutRight_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q
   · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
   · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
 
+/-- **[R.15a.3.p3.h7h] The triangle of a vertex entry, with its loop** ([R.15a.3.p3.h6y9] with the
+same proof): moreover the current's legs `c₁`, `c₂` carry `e.loop`. -/
+theorem GE.vertex_triangle_loop {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (hkeep : Keep Γ) (R : GE.MomentumRouting Γ)
+    {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) (hk : e.kind = .vertex) {w₁ w₂ : Fin Γ.g.nV}
+    (h12 : w₁ ≠ w₂) (hw₁ : 0 < (Γ.g.kind w₁).gPower) (hw₂ : 0 < (Γ.g.kind w₂).gPower)
+    (hall : ∀ w, (Γ.g.kind w).gPower ≠ 0 → w = w₁ ∨ w = w₂) {γ₁ γ₂ : Fin Γ.g.nH}
+    (hγ₁ : Γ.g.vtx γ₁ = w₁) (hγ₁f : Γ.g.field γ₁ = .gluon)
+    (hγ₂ : Γ.g.vtx γ₂ = w₂) (hγ₂f : Γ.g.field γ₂ = .gluon) :
+    ∃ c gc c₁ c₂ x₁ x₂, Γ.g.kind c = .current gc ∧ Γ.g.vtx c₁ = c ∧ Γ.g.vtx c₂ = c ∧
+      c₁ ≠ c₂ ∧ Γ.g.vtx x₁ = w₁ ∧ Γ.g.vtx x₂ = w₂ ∧ Γ.g.pair c₁ = x₁ ∧ Γ.g.pair c₂ = x₂ ∧
+      x₁ ≠ γ₁ ∧ x₂ ≠ γ₂ ∧ R.loopCoeff c₁ e.loop ≠ 0 ∧ R.loopCoeff c₂ e.loop ≠ 0 := by
+  classical
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  have hwf := hD.wf
+  have hγ := GE.gluon_pair_of_entry hΓ hct hkeep R he h12 hw₁ hw₂ hall hγ₁ hγ₁f hγ₂ hγ₂f
+  have hpγ : Γ.g.pair γ₂ = γ₁ := by rw [← hγ, Γ.g.pair_invol]
+  obtain ⟨hγ₁e, hγ₂e⟩ :=
+    GE.gluon_loop_of_entry hΓ hct hkeep R he h12 hw₁ hw₂ hall hγ₁ hγ₁f hγ₂ hγ₂f
+  have hpe : ∀ h, R.loopCoeff h e.loop ≠ 0 → R.loopCoeff (Γ.g.pair h) e.loop ≠ 0 :=
+    fun h hh => by rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+  have hA : ∀ w γ, 0 < (Γ.g.kind w).gPower → Γ.g.vtx γ = w → R.loopCoeff γ e.loop ≠ 0 →
+      ∃ x, x ≠ γ ∧ Γ.g.vtx x = w ∧
+        (Γ.g.halfEdgesAt w).filter (fun x => R.loopCoeff x e.loop ≠ 0) = {γ, x} := by
+    intro w γ hw hγw hγe
+    have hc2 := GE.card_loopLegs_gVertex_two hΓ R he w hw
+    have hmem : γ ∈ (Γ.g.halfEdgesAt w).filter fun x => R.loopCoeff x e.loop ≠ 0 := by
+      simp [FGraph.halfEdgesAt, hγw, hγe]
+    obtain ⟨a, b, hab, hAB⟩ := Finset.card_eq_two.mp hc2
+    have hb : b ∈ (Γ.g.halfEdgesAt w).filter fun x => R.loopCoeff x e.loop ≠ 0 := by
+      rw [hAB]; simp
+    have ha : a ∈ (Γ.g.halfEdgesAt w).filter fun x => R.loopCoeff x e.loop ≠ 0 := by
+      rw [hAB]; simp
+    simp only [Finset.mem_filter, FGraph.halfEdgesAt, Finset.mem_univ, true_and] at ha hb
+    rw [hAB] at hmem
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+    rcases hmem with h | h
+    · exact ⟨b, fun h' => hab (h.symm.trans h'.symm), hb.1, by rw [hAB, h]⟩
+    · exact ⟨a, fun h' => hab (h'.trans h), ha.1, by rw [hAB, h, Finset.pair_comm]⟩
+  obtain ⟨x₁, hx₁γ, hx₁w, hA₁⟩ := hA w₁ γ₁ hw₁ hγ₁ hγ₁e
+  obtain ⟨x₂, hx₂γ, hx₂w, hA₂⟩ := hA w₂ γ₂ hw₂ hγ₂ hγ₂e
+  obtain ⟨⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩⟩ := GE.qqg_of_entry hΓ hct R he h12 hw₁ hw₂ hall
+  obtain ⟨c, gc, hc, hat⟩ := (GE.entry_loopLegs_at hΓ hct R he h12 hw₁ hw₂ hall).2 hk
+  obtain ⟨-, -, x, hx, gx, hxg⟩ := (GE.uvSubsOf_card_loopLegs hwf R he).resolve_left
+    (fun ⟨hv, _⟩ => absurd (hk.symm.trans hv) (by decide))
+  have hwpf : ∀ w, (w = w₁ ∨ w = w₂) → (Γ.g.kind w).photonFlavor = none := by
+    intro w hw
+    rcases hw with h | h <;> rw [h] <;> simp [hg₁, hg₂, VertexKind.photonFlavor]
+  have hxc : Γ.g.vtx x = c := by
+    rcases hat x hx with h | h | h
+    · rw [hwpf _ (.inl h)] at hxg; cases hxg
+    · rw [hwpf _ (.inr h)] at hxg; cases hxg
+    · exact h
+  have hct' : Γ.g.kind c ≠ .target := by rw [hc]; simp
+  have hcw₁ : c ≠ w₁ := fun h => by rw [h, hg₁] at hc; cases hc
+  have hcw₂ : c ≠ w₂ := fun h => by rw [h, hg₂] at hc; cases hc
+  obtain ⟨hc2, -⟩ := GE.current_legs hD hc
+  obtain ⟨x', hx'x, hx'c, hHc, hvx'⟩ := GE.exists_other_of_card_two R hc2 hxc
+  have hx'e : R.loopCoeff x' e.loop ≠ 0 := by
+    rw [hvx', Pi.neg_apply, neg_ne_zero]; exact hx
+  have hto : ∀ h, Γ.g.vtx h = c → R.loopCoeff h e.loop ≠ 0 →
+      Γ.g.pair h = x₁ ∨ Γ.g.pair h = x₂ := fun h hh hhe => by
+    have hp := hpe h hhe
+    rcases hat _ hp with h' | h' | h'
+    · have hm : Γ.g.pair h ∈ (Γ.g.halfEdgesAt w₁).filter
+          fun x => R.loopCoeff x e.loop ≠ 0 := by
+        simp [FGraph.halfEdgesAt, h', hp]
+      rw [hA₁] at hm
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with h'' | h''
+      · exfalso
+        have : h = γ₂ := by rw [← Γ.g.pair_invol h, h'', hγ]
+        exact hcw₂ (by rw [← hh, this, hγ₂])
+      · exact .inl h''
+    · have hm : Γ.g.pair h ∈ (Γ.g.halfEdgesAt w₂).filter
+          fun x => R.loopCoeff x e.loop ≠ 0 := by
+        simp [FGraph.halfEdgesAt, h', hp]
+      rw [hA₂] at hm
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with h'' | h''
+      · exfalso
+        have : h = γ₁ := by rw [← Γ.g.pair_invol h, h'', hpγ]
+        exact hcw₁ (by rw [← hh, this, hγ₁])
+      · exact .inr h''
+    · exfalso
+      rcases hHc h hh with rfl | rfl
+      · exact GE.pair_vtx_ne_of_two hD hct' hHc hxc hx'c h'
+      · exact GE.pair_vtx_ne_of_two hD hct' (fun k hk => (hHc k hk).symm) hx'c hxc h'
+  have hne : Γ.g.pair x ≠ Γ.g.pair x' := fun h =>
+    hx'x (by rw [← Γ.g.pair_invol x', ← h, Γ.g.pair_invol])
+  rcases hto x hxc hx with h1 | h1 <;> rcases hto x' hx'c hx'e with h2 | h2
+  · exact absurd (h1.trans h2.symm) hne
+  · exact ⟨c, gc, x, x', x₁, x₂, hc, hxc, hx'c, hx'x.symm, hx₁w, hx₂w, h1, h2, hx₁γ, hx₂γ, hx, hx'e⟩
+  · exact ⟨c, gc, x', x, x₁, x₂, hc, hx'c, hxc, hx'x, hx₁w, hx₂w, h2, h1, hx₁γ, hx₂γ, hx'e, hx⟩
+  · exact absurd (h1.trans h2.symm) hne
+
+/-- **[R.15a.3.p3.h7i] Sides of a vertex entry's triangle** (B62 (b) step 3b): the loop lines
+`c₁x₁`, `c₂x₂` are uncut ([R.15a.3.p3.h6f]), so `w₁`, `w₂` lie on the side of the current `c`. -/
+theorem GE.vertex_triangle_sides {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (hkeep : Keep Γ) (R : GE.MomentumRouting Γ)
+    {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) (hk : e.kind = .vertex) {w₁ w₂ : Fin Γ.g.nV}
+    (h12 : w₁ ≠ w₂) (hw₁ : 0 < (Γ.g.kind w₁).gPower) (hw₂ : 0 < (Γ.g.kind w₂).gPower)
+    (hall : ∀ w, (Γ.g.kind w).gPower ≠ 0 → w = w₁ ∨ w = w₂) {γ₁ γ₂ : Fin Γ.g.nH}
+    (hγ₁ : Γ.g.vtx γ₁ = w₁) (hγ₁f : Γ.g.field γ₁ = .gluon)
+    (hγ₂ : Γ.g.vtx γ₂ = w₂) (hγ₂f : Γ.g.field γ₂ = .gluon) :
+    ∃ c gc c₁ c₂ x₁ x₂, Γ.g.kind c = .current gc ∧ Γ.g.vtx c₁ = c ∧ Γ.g.vtx c₂ = c ∧
+      c₁ ≠ c₂ ∧ Γ.g.vtx x₁ = w₁ ∧ Γ.g.vtx x₂ = w₂ ∧ Γ.g.pair c₁ = x₁ ∧ Γ.g.pair c₂ = x₂ ∧
+      x₁ ≠ γ₁ ∧ x₂ ≠ γ₂ ∧ Γ.side w₁ = Γ.side c ∧ Γ.side w₂ = Γ.side c := by
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  obtain ⟨c, gc, c₁, c₂, x₁, x₂, hc, hc₁, hc₂, h12', hx₁, hx₂, hp₁, hp₂, hxγ₁, hxγ₂, hl₁, hl₂⟩ :=
+    GE.vertex_triangle_loop hΓ hct hkeep R he hk h12 hw₁ hw₂ hall hγ₁ hγ₁f hγ₂ hγ₂f
+  have s₁ := GE.uvSubsOf_loop_side_eq hD.wf R he hl₁
+  have s₂ := GE.uvSubsOf_loop_side_eq hD.wf R he hl₂
+  rw [hc₁, hp₁, hx₁] at s₁
+  rw [hc₂, hp₂, hx₂] at s₂
+  exact ⟨c, gc, c₁, c₂, x₁, x₂, hc, hc₁, hc₂, h12', hx₁, hx₂, hp₁, hp₂, hxγ₁, hxγ₂, s₁.symm, s₂.symm⟩
+
 end DISFact.CtGraphs
