@@ -1,0 +1,280 @@
+import DISFact.Assembly.UVClassifyShape
+import DISFact.Assembly.CtClassifyLegs
+
+/-!
+# Labellings from leg adjacency ([R.15a.3.p3] h4 (ii), B62 (b) step 4)
+
+[R.15a.3.p3.h7a] `CtGraphs.LegAdj Γ a φ b`: vertex `a` has a leg of field `φ` whose line ends at
+`b`. [R.15a.3.p3.h7b] `CtGraphs.mem_labellings_of_legAdj`: a vertex bijection `V` with matching
+kinds and sides, under which every leg of the skeleton `Γ₀` has a matching leg of `Γ` (same field,
+far end the image of the far end), identifies a labelling, when half-edges are determined by vertex
+and field (in both graphs) and `Γ` has as many half-edges as `Γ₀`. The half-edge bijection is
+chosen, not written down (cf. [R.15a.3.p2h.h14]).
+-/
+
+namespace DISFact.CtGraphs
+
+variable {nf : ℕ}
+
+/-- **[R.15a.3.p3.h7a] Leg adjacency:** vertex `a` has a leg of field `φ` whose line ends at
+vertex `b`. -/
+def LegAdj (Γ : CutGraph nf) (a : Fin Γ.g.nV) (φ : FieldKind nf) (b : Fin Γ.g.nV) : Prop :=
+  ∃ x, Γ.g.vtx x = a ∧ Γ.g.field x = φ ∧ Γ.g.vtx (Γ.g.pair x) = b
+
+/-- **[R.15a.3.p3.h7a1] Leg adjacency is symmetric up to the dual field.** -/
+theorem LegAdj.symm {Γ : CutGraph nf} (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    {a b : Fin Γ.g.nV} {φ : FieldKind nf} (h : LegAdj Γ a φ b) : LegAdj Γ b φ.dual a := by
+  obtain ⟨x, hx, hf, hp⟩ := h
+  exact ⟨Γ.g.pair x, hp, by rw [hdual, hf], by rw [Γ.g.pair_invol, hx]⟩
+
+/-- **[R.15a.3.p3.h7b] Labellings from leg adjacency** (B62 (b) step 4). -/
+theorem mem_labellings_of_legAdj {Γ₀ Γ : CutGraph nf}
+    (V : Fin Γ₀.g.nV → Fin Γ.g.nV) (hV : Function.Bijective V) (hnH : Γ.g.nH = Γ₀.g.nH)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (huniq₀ : ∀ x y, Γ₀.g.vtx x = Γ₀.g.vtx y → Γ₀.g.field x = Γ₀.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (hdual₀ : ∀ h, Γ₀.g.field (Γ₀.g.pair h) = (Γ₀.g.field h).dual)
+    (hadj : ∀ h, LegAdj Γ (V (Γ₀.g.vtx h)) (Γ₀.g.field h) (V (Γ₀.g.vtx (Γ₀.g.pair h))))
+    (hkind : ∀ v, Γ.g.kind (V v) = Γ₀.g.kind v)
+    (hside : ∀ v, Γ.side (V v) = Γ₀.side v) :
+    Γ ∈ labellings Γ₀ := by
+  classical
+  choose H hHv hHf hHp using hadj
+  have hinj : Function.Injective H := by
+    intro i j hij
+    refine huniq₀ i j (hV.1 ?_) ?_
+    · rw [← hHv i, ← hHv j, hij]
+    · rw [← hHf i, ← hHf j, hij]
+  have hH : Function.Bijective H :=
+    (Fintype.bijective_iff_injective_and_card H).mpr ⟨hinj, by simp [hnH]⟩
+  refine mem_labellings_of_bijective V H hV hH hHv hkind (fun h => ?_) hHf hside
+  refine huniq _ _ ?_ ?_
+  · rw [hHp, hHv]
+  · rw [hdual, hHf, hHf, hdual₀]
+
+/-- **[R.15a.3.p3.h7c] Half-edges at a current or `qqg` vertex are determined by their field**
+(the vertex signature has no repeated field). -/
+theorem vtxField_inj {Γ : CutGraph nf} (hD : Γ.IsDIS) {v : Fin Γ.g.nV}
+    (hv : (∃ g, Γ.g.kind v = .current g) ∨ ∃ g, Γ.g.kind v = .qqg g) {x y : Fin Γ.g.nH}
+    (hx : Γ.g.vtx x = v) (hy : Γ.g.vtx y = v) (hf : Γ.g.field x = Γ.g.field y) : x = y := by
+  classical
+  obtain ⟨M, hM, hnd⟩ : ∃ M : Multiset (FieldKind nf), (Γ.g.kind v).signature = some M ∧ M.Nodup := by
+    rcases hv with ⟨g, hg⟩ | ⟨g, hg⟩
+    · exact ⟨{.quark g, .antiquark g}, by rw [hg]; rfl, by simp⟩
+    · exact ⟨{.quark g, .antiquark g, .gluon}, by rw [hg]; rfl, by simp⟩
+  have hmap : (Γ.g.halfEdgesAt v).val.map Γ.g.field = M := by
+    rcases hD.wf.signature v M hM with hm | ⟨a, ha, -⟩
+    · exact hm
+    · exact absurd ha (hD.no_pdfOp v a)
+  rw [← hmap] at hnd
+  exact Multiset.inj_on_of_nodup_map hnd x (by simpa [FGraph.halfEdgesAt] using hx) y
+    (by simpa [FGraph.halfEdgesAt] using hy) hf
+
+/-- **[R.15a.3.p3.h7d] Outer lines of a vertex entry** (B62 (b) step 3b): with the triangle
+`c`–`w₁`–`w₂` of [R.15a.3.p3.h6y9] (lines `c₁x₁`, `c₂x₂`, `γ₁γ₂`), the third legs `y₁`, `y₂` end
+one at the target `u` and one at the other current `c'`, and the other leg of `c'` ends at `u`. -/
+theorem vertex_outer {Γ : CutGraph nf} (hD : Γ.IsDIS) {u c c' w₁ w₂ : Fin Γ.g.nV}
+    (htgt : ∀ v, Γ.g.kind v = .target → v = u) (hu : Γ.g.kind u = .target)
+    (cover : ∀ v, v = u ∨ v = c ∨ v = c' ∨ v = w₁ ∨ v = w₂)
+    (huc : u ≠ c) (huc' : u ≠ c') (hcc' : c ≠ c') (hw₁u : w₁ ≠ u) (hw₁c : w₁ ≠ c)
+    (hw₁c' : w₁ ≠ c') (hw₂u : w₂ ≠ u) (hw₂c : w₂ ≠ c) (hw₂c' : w₂ ≠ c') (h12 : w₁ ≠ w₂)
+    {t₁ t₂ c₁ c₂ d₁ d₂ γ₁ x₁ y₁ γ₂ x₂ y₂ : Fin Γ.g.nH}
+    (hT : ∀ h, Γ.g.vtx h = u → h = t₁ ∨ h = t₂) (ht₁ : Γ.g.vtx t₁ = u)
+    (hc : ∀ h, Γ.g.vtx h = c → h = c₁ ∨ h = c₂) (hd : ∀ h, Γ.g.vtx h = c' → h = d₁ ∨ h = d₂)
+    (hW₁ : ∀ h, Γ.g.vtx h = w₁ → h = γ₁ ∨ h = x₁ ∨ h = y₁)
+    (hW₂ : ∀ h, Γ.g.vtx h = w₂ → h = γ₂ ∨ h = x₂ ∨ h = y₂)
+    (hc₁ : Γ.g.vtx c₁ = c) (hc₂ : Γ.g.vtx c₂ = c) (hd₁ : Γ.g.vtx d₁ = c') (hd₂ : Γ.g.vtx d₂ = c')
+    (hγ₁ : Γ.g.vtx γ₁ = w₁) (hx₁ : Γ.g.vtx x₁ = w₁) (hy₁ : Γ.g.vtx y₁ = w₁)
+    (hγ₂ : Γ.g.vtx γ₂ = w₂) (hx₂ : Γ.g.vtx x₂ = w₂) (hy₂ : Γ.g.vtx y₂ = w₂)
+    (hyx₁ : y₁ ≠ x₁) (hyx₂ : y₂ ≠ x₂) (hyγ₁ : y₁ ≠ γ₁) (hyγ₂ : y₂ ≠ γ₂)
+    (hγ : Γ.g.pair γ₁ = γ₂) (hcx₁ : Γ.g.pair c₁ = x₁) (hcx₂ : Γ.g.pair c₂ = x₂) :
+    (Γ.g.vtx (Γ.g.pair y₁) = u ∧ Γ.g.vtx (Γ.g.pair y₂) = c' ∧
+        ∀ d, Γ.g.vtx d = c' → d ≠ Γ.g.pair y₂ → Γ.g.vtx (Γ.g.pair d) = u) ∨
+      (Γ.g.vtx (Γ.g.pair y₂) = u ∧ Γ.g.vtx (Γ.g.pair y₁) = c' ∧
+        ∀ d, Γ.g.vtx d = c' → d ≠ Γ.g.pair y₁ → Γ.g.vtx (Γ.g.pair d) = u) := by
+  have pinv : ∀ h, Γ.g.pair (Γ.g.pair h) = h := Γ.g.pair_invol
+  have vx : ∀ a b, Γ.g.pair a = b → Γ.g.vtx a = Γ.g.vtx (Γ.g.pair b) := by
+    intro a b h; rw [← h, pinv]
+  have hxc₁ : Γ.g.pair x₁ = c₁ := by rw [← hcx₁, pinv]
+  have hxc₂ : Γ.g.pair x₂ = c₂ := by rw [← hcx₂, pinv]
+  have hγ' : Γ.g.pair γ₂ = γ₁ := by rw [← hγ, pinv]
+  have nself := hD.wf.no_external
+  have pinj : ∀ a b, Γ.g.pair a = b → a = Γ.g.pair b := fun a b h => by rw [← h, pinv]
+  have hcu : c ≠ u := huc.symm
+  have hc'u : c' ≠ u := huc'.symm
+  have hc'c : c' ≠ c := hcc'.symm
+  have huw₁ : u ≠ w₁ := hw₁u.symm
+  have huw₂ : u ≠ w₂ := hw₂u.symm
+  have hcw₁ : c ≠ w₁ := hw₁c.symm
+  have hcw₂ : c ≠ w₂ := hw₂c.symm
+  have hc'w₁ : c' ≠ w₁ := hw₁c'.symm
+  have hc'w₂ : c' ≠ w₂ := hw₂c'.symm
+  have h21 : w₂ ≠ w₁ := h12.symm
+  have hc't : Γ.g.kind c' ≠ .target := fun h => huc' (htgt c' h).symm
+  -- the pair of `y₁` (resp. `y₂`) is not at `c`, nor at `w₁`, `w₂` except as `y₂` (resp. `y₁`)
+  have yy : Γ.g.pair y₁ ≠ y₂ := by
+    intro hyy
+    have hyy' : Γ.g.pair y₂ = y₁ := by rw [← hyy, pinv]
+    refine GE.false_of_closed_cover hD
+      (fun h => Γ.g.vtx h = c ∨ Γ.g.vtx h = w₁ ∨ Γ.g.vtx h = w₂) (fun h hh => ?_)
+      (fun h hh => ?_) ⟨γ₁, .inr (.inl hγ₁)⟩ (fun h k hh hk => by rw [hk]; exact hh)
+    · rcases hh with hh | hh | hh
+      · rcases hc _ hh with rfl | rfl
+        · exact .inr (.inl (by rw [hcx₁, hx₁]))
+        · exact .inr (.inr (by rw [hcx₂, hx₂]))
+      · rcases hW₁ _ hh with rfl | rfl | rfl
+        · exact .inr (.inr (by rw [hγ, hγ₂]))
+        · exact .inl (by rw [hxc₁, hc₁])
+        · exact .inr (.inr (by rw [hyy, hy₂]))
+      · rcases hW₂ _ hh with rfl | rfl | rfl
+        · exact .inr (.inl (by rw [hγ', hγ₁]))
+        · exact .inl (by rw [hxc₂, hc₂])
+        · exact .inr (.inl (by rw [hyy', hy₁]))
+    · intro ht
+      rcases hh with hh | hh | hh <;> rw [hh] at ht
+      · exact huc (htgt c ht).symm
+      · exact hw₁u (htgt w₁ ht)
+      · exact hw₂u (htgt w₂ ht)
+  have yy' : Γ.g.pair y₂ ≠ y₁ := fun h => yy (by rw [← h, pinv])
+  have loc : ∀ z, z = y₁ ∨ z = y₂ → Γ.g.vtx (Γ.g.pair z) = u ∨ Γ.g.vtx (Γ.g.pair z) = c' := by
+    intro z hz
+    rcases cover (Γ.g.vtx (Γ.g.pair z)) with h | h | h | h | h
+    · exact .inl h
+    · exfalso
+      rcases hz with rfl | rfl <;> rcases hc _ h with h' | h'
+      all_goals first
+        | exact hyx₁ ((pinj _ _ h').trans hcx₁) | exact hyx₂ ((pinj _ _ h').trans hcx₂)
+        | (have e := vx _ _ h'; simp only [hcx₁, hcx₂, hx₁, hx₂, hy₁, hy₂] at e
+           first | exact absurd e ‹_› | exact absurd e.symm ‹_›)
+    · exact .inr h
+    · exfalso
+      rcases hz with rfl | rfl <;> rcases hW₁ _ h with h' | h' | h'
+      all_goals first
+        | exact nself _ h' | exact yy' h' | exact yy h'
+        | exact hyγ₁ ((pinj _ _ h').trans hγ') | exact hyγ₂ ((pinj _ _ h').trans hγ)
+        | (have e := vx _ _ h'
+           simp only [hγ, hγ', hγ₁, hγ₂, hxc₁, hxc₂, hc₁, hc₂, hy₁, hy₂] at e
+           first | exact absurd e ‹_› | exact absurd e.symm ‹_›)
+    · exfalso
+      rcases hz with rfl | rfl <;> rcases hW₂ _ h with h' | h' | h'
+      all_goals first
+        | exact nself _ h' | exact yy' h' | exact yy h'
+        | exact hyγ₁ ((pinj _ _ h').trans hγ') | exact hyγ₂ ((pinj _ _ h').trans hγ)
+        | (have e := vx _ _ h'
+           simp only [hγ, hγ', hγ₁, hγ₂, hxc₁, hxc₂, hc₁, hc₂, hy₁, hy₂] at e
+           first | exact absurd e ‹_› | exact absurd e.symm ‹_›)
+  -- a leg of `c'` other than the pairs of `y₁`, `y₂` ends at `u`
+  have dloc : ∀ d, Γ.g.vtx d = c' → d ≠ Γ.g.pair y₁ → d ≠ Γ.g.pair y₂ →
+      Γ.g.vtx (Γ.g.pair d) = u := by
+    intro d hdc n1 n2
+    rcases cover (Γ.g.vtx (Γ.g.pair d)) with h | h | h | h | h
+    · exact h
+    · rcases hc _ h with h' | h'
+      · have e := vx _ _ h'; rw [hcx₁, hx₁, hdc] at e; exact absurd e.symm hw₁c'
+      · have e := vx _ _ h'; rw [hcx₂, hx₂, hdc] at e; exact absurd e.symm hw₂c'
+    · exfalso
+      rcases hd _ hdc with rfl | rfl
+      · exact GE.pair_vtx_ne_of_two hD hc't hd hdc hd₂ h
+      · exact GE.pair_vtx_ne_of_two hD hc't (fun h hh => (hd h hh).symm) hdc hd₁ h
+    · rcases hW₁ _ h with h' | h' | h'
+      · have e := vx _ _ h'; rw [hγ, hγ₂, hdc] at e; exact absurd e hc'w₂
+      · have e := vx _ _ h'; rw [hxc₁, hc₁, hdc] at e; exact absurd e hc'c
+      · exact absurd (by rw [← h', pinv]) n1
+    · rcases hW₂ _ h with h' | h' | h'
+      · have e := vx _ _ h'; rw [hγ', hγ₁, hdc] at e; exact absurd e hc'w₁
+      · have e := vx _ _ h'; rw [hxc₂, hc₂, hdc] at e; exact absurd e hc'c
+      · exact absurd (by rw [← h', pinv]) n2
+  -- not both `y`'s at `u`, not both at `c'`
+  have ne12 : Γ.g.pair y₁ ≠ Γ.g.pair y₂ := fun h => by
+    have := congrArg Γ.g.vtx (show y₁ = y₂ by rw [← pinv y₁, h, pinv])
+    rw [hy₁, hy₂] at this; exact h12 this
+  rcases loc y₁ (.inl rfl) with a | a <;> rcases loc y₂ (.inr rfl) with b | b
+  · -- both at `u`: then the legs of `c'` have nowhere to go
+    have hT' : ∀ z, Γ.g.vtx z = u → z = Γ.g.pair y₁ ∨ z = Γ.g.pair y₂ := by
+      intro z hz
+      rcases hT _ a with h1 | h1 <;> rcases hT _ b with h2 | h2 <;> rcases hT _ hz with rfl | rfl
+      all_goals first | exact .inl h1.symm | exact .inr h2.symm | exact absurd (h1.trans h2.symm) ne12
+    have e := dloc d₁ hd₁ (fun h => hc'u (by rw [← hd₁, h, a]))
+      (fun h => hc'u (by rw [← hd₁, h, b]))
+    rcases hT' _ e with h | h
+    · have := congrArg Γ.g.vtx (show d₁ = y₁ by rw [← pinv d₁, h, pinv])
+      rw [hd₁, hy₁] at this; exact absurd this.symm hw₁c'
+    · have := congrArg Γ.g.vtx (show d₁ = y₂ by rw [← pinv d₁, h, pinv])
+      rw [hd₁, hy₂] at this; exact absurd this.symm hw₂c'
+  · exact .inl ⟨a, b, fun d hdc n2 => dloc d hdc (fun h => hc'u (by rw [← hdc, h, a])) n2⟩
+  · exact .inr ⟨b, a, fun d hdc n1 => dloc d hdc n1 (fun h => hc'u (by rw [← hdc, h, b]))⟩
+  · -- both at `c'`: the leg `t₁` of `u` has nowhere to go
+    have hD' : ∀ z, Γ.g.vtx z = c' → z = Γ.g.pair y₁ ∨ z = Γ.g.pair y₂ := by
+      intro z hz
+      rcases hd _ a with h1 | h1 <;> rcases hd _ b with h2 | h2 <;> rcases hd _ hz with rfl | rfl
+      all_goals first | exact .inl h1.symm | exact .inr h2.symm | exact absurd (h1.trans h2.symm) ne12
+    have nt := hD.wf.no_target_selfloop t₁ (by rw [ht₁]; exact hu)
+    rcases cover (Γ.g.vtx (Γ.g.pair t₁)) with h | h | h | h | h
+    · rw [h] at nt; exact (nt hu).elim
+    · rcases hc _ h with h' | h'
+      · have e := vx _ _ h'; rw [hcx₁, hx₁, ht₁] at e; exact absurd e.symm hw₁u
+      · have e := vx _ _ h'; rw [hcx₂, hx₂, ht₁] at e; exact absurd e.symm hw₂u
+    · rcases hD' _ h with h' | h'
+      · have := congrArg Γ.g.vtx (show t₁ = y₁ by rw [← pinv t₁, h', pinv])
+        rw [ht₁, hy₁] at this; exact absurd this.symm hw₁u
+      · have := congrArg Γ.g.vtx (show t₁ = y₂ by rw [← pinv t₁, h', pinv])
+        rw [ht₁, hy₂] at this; exact absurd this.symm hw₂u
+    · rcases hW₁ _ h with h' | h' | h'
+      · have e := vx _ _ h'; rw [hγ, hγ₂, ht₁] at e; exact absurd e huw₂
+      · have e := vx _ _ h'; rw [hxc₁, hc₁, ht₁] at e; exact absurd e huc
+      · have e := vx _ _ h'; rw [a, ht₁] at e; exact absurd e huc'
+    · rcases hW₂ _ h with h' | h' | h'
+      · have e := vx _ _ h'; rw [hγ', hγ₁, ht₁] at e; exact absurd e huw₁
+      · have e := vx _ _ h'; rw [hxc₂, hc₂, ht₁] at e; exact absurd e huc
+      · have e := vx _ _ h'; rw [b, ht₁] at e; exact absurd e huc'
+
+/-- **[R.15a.3.p3.h7e] Five distinct vertices covering the graph give a bijection from `Fin 5`.** -/
+theorem five_bijective {Γ : CutGraph nf} {a b c d e : Fin Γ.g.nV}
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hae : a ≠ e) (hbc : b ≠ c) (hbd : b ≠ d)
+    (hbe : b ≠ e) (hcd : c ≠ d) (hce : c ≠ e) (hde : d ≠ e)
+    (cover : ∀ v, v = a ∨ v = b ∨ v = c ∨ v = d ∨ v = e) :
+    Function.Bijective (![a, b, c, d, e] : Fin 5 → Fin Γ.g.nV) := by
+  refine ⟨fun i j hij => ?_, fun w => ?_⟩
+  · fin_cases i <;> fin_cases j <;> simp at hij ⊢ <;>
+      first
+      | exact hab hij | exact hac hij | exact had hij | exact hae hij | exact hbc hij
+      | exact hbd hij | exact hbe hij | exact hcd hij | exact hce hij | exact hde hij
+      | exact hab hij.symm | exact hac hij.symm | exact had hij.symm | exact hae hij.symm
+      | exact hbc hij.symm | exact hbd hij.symm | exact hbe hij.symm | exact hcd hij.symm
+      | exact hce hij.symm | exact hde hij.symm
+  · rcases cover w with rfl | rfl | rfl | rfl | rfl
+    exacts [⟨0, rfl⟩, ⟨1, rfl⟩, ⟨2, rfl⟩, ⟨3, rfl⟩, ⟨4, rfl⟩]
+
+/-- **[R.15a.3.p3.h7f] `vertexLeft` from its quark chain** (B62 (b) step 4): `u →q w₁ →q p →q w₂
+→q q →q u` with the gluon `w₁`–`w₂`, kinds and sides as in [R.15a.3.p3.h4r]. -/
+theorem mem_vertexLeft_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) w₁) (A2 : LegAdj Γ w₁ (.quark f) p)
+    (A3 : LegAdj Γ p (.quark f) w₂) (A4 : LegAdj Γ w₂ (.quark f) q)
+    (A5 : LegAdj Γ q (.quark f) u) (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings (vertexLeft f) := by
+  generalize hG : vertexLeft f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+end DISFact.CtGraphs

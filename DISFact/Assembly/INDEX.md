@@ -797,6 +797,13 @@ R.15a.3.p3.h6o2 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutRight | UVClass
 R.15a.3.p3.h6o3 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutLeft | UVClassify.lean:743 | Every term of [R.15a.3.p3.h6m] is an on-shell insertion [GE.E27b], as [R.15a....
 R.15a.3.p3.h6o4 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutRight | UVClassify.lean:766 | Every term of [R.15a.3.p3.h6n] is an on-shell insertion [GE.E27b], as [R.15a....
 R.15a.3.p3.h6p | DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy | UVClassify.lean:792 | The cut-line self-energy graphs contribute `0` (B68 option (a), as [R.15a.3.p...
+R.15a.3.p3.h7a | DISFact.CtGraphs.LegAdj | UVClassifyLabel.lean:21 | Leg adjacency
+R.15a.3.p3.h7a1 | DISFact.CtGraphs.LegAdj.symm | UVClassifyLabel.lean:25 | Leg adjacency is symmetric up to the dual field
+R.15a.3.p3.h7b | DISFact.CtGraphs.mem_labellings_of_legAdj | UVClassifyLabel.lean:31 | Labellings from leg adjacency (B62 (b) step 4)
+R.15a.3.p3.h7c | DISFact.CtGraphs.vtxField_inj | UVClassifyLabel.lean:57 | Half-edges at a current or `qqg` vertex are determined by their field (the ve...
+R.15a.3.p3.h7d | DISFact.CtGraphs.vertex_outer | UVClassifyLabel.lean:76 | Outer lines of a vertex entry (B62 (b) step 3b)
+R.15a.3.p3.h7e | DISFact.CtGraphs.five_bijective | UVClassifyLabel.lean:232 | Five distinct vertices covering the graph give a bijection from `Fin 5`
+R.15a.3.p3.h7f | DISFact.CtGraphs.mem_vertexLeft_of_adj | UVClassifyLabel.lean:250 | `vertexLeft` from its quark chain (B62 (b) step 4)
 R.15a.3.p3.h6y1 | DISFact.GE.qqg_legs | UVClassifyShape.lean:17 | Legs of a `qqg` vertex
 R.15a.3.p3.h6y2 | DISFact.GE.eq_of_gluon_qqg | UVClassifyShape.lean:38 | One gluon leg at a `qqg` vertex
 R.15a.3.p3.h6y6 | DISFact.GE.false_of_vertex_gluons_offLoop | UVClassifyShape.lean:65 | A vertex entry carries a gluon leg (B62 (b) step 3)
