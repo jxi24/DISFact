@@ -211,4 +211,52 @@ theorem GE.flatMatD_idx_vec3_lT {Γ : CutGraph nf} (H : GE.HardSplit Γ) (j : �
       he, mul_assoc] <;>
     module
 
+/-- **[R.15a.3.p3.h5zm]** [GE.E24g] ignores zero-coefficient terms: two lines with the same nonzero
+terms have the same flat matrix. -/
+theorem GE.flatMatD_filter_congr {Γ : CutGraph nf} (H : GE.HardSplit Γ) (d : ℂ)
+    {ts ts' : List (Chain.FTerm (Fin 4 → ℂ))}
+    (h : ts.filter (fun t => decide (t.1 ≠ 0)) = ts'.filter (fun t => decide (t.1 ≠ 0))) :
+    GE.flatMatD H d ts = GE.flatMatD H d ts' := by
+  simp only [GE.flatMatD, h]
+
+/-- **[R.15a.3.p3.h5zn]** [GE.E24g] of an eight-term line whose terms `2, 4, …, 8` vanish. -/
+theorem GE.flatMatD_eight_zero {Γ : CutGraph nf} (H : GE.HardSplit Γ) (d c c' : ℂ)
+    (w₁ w₂ w₃ w₄ w₅ w₆ w₇ w₈ : List (Chain.Atom (Fin 4 → ℂ))) :
+    GE.flatMatD H d [(c, w₁), (0, w₂), (c', w₃), (0, w₄), (0, w₅), (0, w₆), (0, w₇), (0, w₈)] =
+      GE.flatMatD H d [(c, w₁), (c', w₃)] :=
+  GE.flatMatD_filter_congr H d (by simp [List.filter_cons])
+
+/-- **[R.15a.3.p3.h5zo] The hard matrix of `T₁V` in closed form** ([R.15a.3.p3.h5z5]) on
+`vertexLeft`, metric photon mode, trivial insertions, no `l̸_T` on `L(5)`, `L(7)`
+([R.15a.3.p3.h5zk]), K-gluon end `−k̸` at vertex `4` ([R.15a.3.p3.h5z9]):
+`E[1..5] = V(2) L(7) V(4) L(5) V(1) = C γ^μ p̸₇ k̸ p̸₅ γ_μ` (`L(7)` is the cut line `4`–`2`, numerator
+only; `C = (i e_f)² (i g) (i/den(p₅))`), reduced in `d` dimensions by [R.15a.3.p3.h5zl]; the `l̸_T`
+part of `k̸` drops out. -/
+theorem vertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .metric [0, 2, 5, 7, 10]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone) =
+      (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+          (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η *
+            (Complex.I * (t.kin.charge f : ℂ))))) •
+        ((2 : ℂ) • (DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) *
+            DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k)) -
+          (2 : ℂ) • (DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) *
+            DiracModel4.γ (GE.cvec (t.propMom 5 H.loops))) +
+          (2 - d) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) *
+            DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)))) := by
+  generalize hY : (GE.elemSlice (GE.chainElemsD t H η .metric [0, 2, 5, 7, 10]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone = Y
+  simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
+      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
+      Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h5, h7] at hY
+  rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_idx_vec3_lT]
+  refine congrArg (fun z : ℂ => z • _) ?_
+  push_cast
+  ring
+
 end DISFact
