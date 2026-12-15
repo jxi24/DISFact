@@ -255,4 +255,73 @@ theorem vertexLeft_preIntegrandD_sub (f : Fin th.nf)
   simp only [vertexLeftS1, vertexLeftS2, Matrix.smul_apply, smul_eq_mul, hD]
   ring
 
+/-- **[R.15a.3.p3.h5zz20] The DIS base term satisfies the term hypotheses** (step 6 of the B62
+assembly): the term of [GE.19] is `Term.base` with the UV subtraction list set (`uvSub := uvSubsOf R`),
+so [R.15a.3.p3.h5zz9] holds for it as well (the update does not touch `pairProj`, `lsub`, `ins`,
+`gnum`); the hypotheses of [R.15a.3.p3.h5z9] (no K-mark at `4`), [R.15a.3.p3.h5zh] and
+[R.15a.3.p3.h5zz14]/[R.15a.3.p3.h5zz16] follow, and the DIS kinematics has no PDF. -/
+theorem GE.Term.base_uvSub_hyps {Γ : CutGraph nf} (k : GE.Kin nf) (R : GE.MomentumRouting Γ)
+    (U : List (GE.UVSub Γ)) :
+    ({ GE.Term.base k R with uvSub := U } : GE.Term Γ).pairProj = [] ∧
+      (∀ h, ({ GE.Term.base k R with uvSub := U } : GE.Term Γ).lsub h = GE.MomSub.id _) ∧
+      ({ GE.Term.base k R with uvSub := U } : GE.Term Γ).ins = (fun _ => 1) ∧
+      ∀ h, ({ GE.Term.base k R with uvSub := U } : GE.Term Γ).gnum h = .feynman :=
+  ⟨rfl, fun _ => rfl, rfl, fun _ => rfl⟩
+
+/-- **[R.15a.3.p3.h5zz21] The DIS kinematics has no PDF** ([GE.19]): the hypothesis `hpdf` of
+[R.15a.3.p3.h5u], [R.15a.3.p3.h5zz14], [R.15a.3.p3.h5zz16] for the base term of [GE.19]. -/
+theorem GE.disKin_pdf (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (i : StructFn)
+    (x Q μ : ℝ) : (GE.disKin th ct T i x Q μ).pdf = none :=
+  rfl
+
+/-- **[R.15a.3.p3.h5zz22] The four-gamma trace polynomial** of [R.15a.3.p3.h5zz6]:
+`4 (a·b c·e − a·c b·e + a·e b·c)` in light-cone dot products. -/
+noncomputable def lcTr4 (a b c e : LC) : ℂ :=
+  4 * ((LC.dot a b : ℂ) * (LC.dot c e : ℂ) - (LC.dot a c : ℂ) * (LC.dot b e : ℂ) +
+    (LC.dot a e : ℂ) * (LC.dot b c : ℂ))
+
+/-- **[R.15a.3.p3.h5zz22]** The six-gamma trace polynomial of [R.15a.3.p3.h5zz12]: expansion along
+`a` into four-gamma traces [R.15a.3.p3.h5zz11]. -/
+noncomputable def lcTr6 (a b c e f g : LC) : ℂ :=
+  (LC.dot a b : ℂ) * lcTr4 c e f g - (LC.dot a c : ℂ) * lcTr4 b e f g +
+    (LC.dot a e : ℂ) * lcTr4 b c f g - (LC.dot a f : ℂ) * lcTr4 b c e g +
+    (LC.dot a g : ℂ) * lcTr4 b c e f
+
+/-- **[R.15a.3.p3.h5zz22]** [R.15a.3.p3.h5zz6] and [R.15a.3.p3.h5zz12] with [R.15a.3.p3.h5zz22]'s
+polynomials. -/
+theorem trace_gamma_four_six (a b c e f g : LC) :
+    Matrix.trace (DiracModel4.γ (GE.cvec a) * DiracModel4.γ (GE.cvec b) *
+        DiracModel4.γ (GE.cvec c) * DiracModel4.γ (GE.cvec e)) = lcTr4 a b c e ∧
+    Matrix.trace (DiracModel4.γ (GE.cvec a) * DiracModel4.γ (GE.cvec b) *
+        DiracModel4.γ (GE.cvec c) * DiracModel4.γ (GE.cvec e) * DiracModel4.γ (GE.cvec f) *
+        DiracModel4.γ (GE.cvec g)) = lcTr6 a b c e f g :=
+  ⟨trace_gamma_four a b c e, trace_gamma_six a b c e f g⟩
+
+/-- **[R.15a.3.p3.h5zz23] The `T₁V` scalar in dot products** (assembly step A4, `T₁V` side):
+[R.15a.3.p3.h5zz17] with the traces evaluated by [R.15a.3.p3.h5zz22] (`n̄ = (1, 0, 0)`), at any `η`:
+`S₁ = c (−a C ½(2 tr₄(p₅,p₇,k,n̄) − 2 tr₄(k,p₇,p₅,n̄) + (2−d) tr₄(p₇,k,p₅,n̄)) +
+b C ½ tr₆(P,p₇,k,p₅,P,n̄)) · (i/den p₂)(i·4π)(n·p₂)`. -/
+theorem vertexLeftS1_eq (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (ab : ℂ × ℂ) :
+    vertexLeftS1 f t H η d c k ab =
+      c * ((-ab.1) * ((Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+            (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η *
+              (Complex.I * (t.kin.charge f : ℂ))))) *
+          ((1 / 2 : ℂ) * (2 * lcTr4 (t.propMom 5 H.loops) (t.propMom 7 H.loops) k ⟨1, 0, 0⟩ -
+            2 * lcTr4 k (t.propMom 7 H.loops) (t.propMom 5 H.loops) ⟨1, 0, 0⟩ +
+            (2 - d) * lcTr4 (t.propMom 7 H.loops) k (t.propMom 5 H.loops) ⟨1, 0, 0⟩))) +
+        ab.2 * ((Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+            (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η *
+              (Complex.I * (t.kin.charge f : ℂ))))) *
+          ((1 / 2 : ℂ) * lcTr6 t.kin.T.P (t.propMom 7 H.loops) k (t.propMom 5 H.loops) t.kin.T.P
+            ⟨1, 0, 0⟩))) *
+      (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η *
+        (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * (LC.dot wilsonDir (t.propMom 2 H.loops) : ℂ)) := by
+  have hD : GE.D4.γ = DiracModel4.γ := rfl
+  have h4 := fun a b c e => (trace_gamma_four_six a b c e a a).1
+  have h6 := fun a b c e f g => (trace_gamma_four_six a b c e f g).2
+  simp only [vertexLeftS1, hD, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul,
+    Matrix.add_mul, Matrix.sub_mul, Matrix.trace_add, Matrix.trace_sub, h4, h6, smul_eq_mul]
+  ring
+
 end DISFact
