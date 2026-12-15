@@ -30,6 +30,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h83 | `DISFact.PairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | def | def |  |
 | R.15c.1.h83 | `DISFact.approxTerm_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | The approximation keeps gluon pair projections on gluon lines |
 | R.15c.1.h84 | `DISFact.regionRemainderExpr_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | Remainder terms keep gluon pair projections on gluon lines |
+| R.15c.1.h180 | `DISFact.no_opposite_gluonAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h187 | `DISFact.even_card_quarkAttach_of_target_mem` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h181 | `DISFact.even_card_quarkAttach` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h182 | `DISFact.quarkAttach_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h183 | `DISFact.regionRemainderExpr_pairProj_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h184 | `DISFact.region_target_or_hard_photon_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h185 | `DISFact.exists_cut_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h186 | `DISFact.hard_halfEdges_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h188 | `DISFact.quarkAttach_one_at_target_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h189 | `DISFact.targetQuark_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h190 | `DISFact.openChain_target_guards_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | A.1a | `DISFact.coeffGraphSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Plain sum of finitely many graph values |
 | A.1b | `DISFact.partonicDISSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Partonic structure function |
 | A.1c | `DISFact.partonicPDFSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Bare partonic PDF |

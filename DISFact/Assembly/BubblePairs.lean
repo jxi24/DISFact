@@ -1,5 +1,6 @@
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Graphs.LowOrderBubbleColor
+import DISFact.Regions.TargetTop
 
 /-!
 # Gluon pair projections of the remainder terms ([R.15c.1], B61)
@@ -100,19 +101,21 @@ theorem no_opposite_gluonAttach_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS)
     (hD.one_le_gPower_of_inner ir)
   omega
 
-/-- **[R.15c.1.h181]** The number of quark attachments on the two sides together is even.
+/-- **[R.15c.1.h187]** The quark attachments of a vertex set containing the target have even
+total cardinality.
 Each hard vertex has even quark degree, and each internal hard quark line contributes twice. -/
-theorem even_card_quarkAttach {Γ : CutGraph nf} (hD : Γ.IsDIS) (r : Region Γ) :
-    Even ((quarkAttach Γ r.A true).card + (quarkAttach Γ r.A false).card) := by
+private theorem even_card_quarkAttach_of_target_mem {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (A : Finset (Fin Γ.g.nV)) (hA : ∀ v, Γ.g.kind v = .target → v ∈ A) :
+    Even ((quarkAttach Γ A true).card + (quarkAttach Γ A false).card) := by
   classical
   let q := Finset.univ.filter fun h => (Γ.g.field h).quarkLike = true
-  let hard := q.filter fun h => Γ.g.vtx h ∈ r.Aᶜ
+  let hard := q.filter fun h => Γ.g.vtx h ∈ Aᶜ
   have hhard : Even hard.card := by
     rw [show hard.card = _ from
-      (Finset.sum_card_fiberwise_eq_card_filter q r.Aᶜ Γ.g.vtx).symm]
+      (Finset.sum_card_fiberwise_eq_card_filter q Aᶜ Γ.g.vtx).symm]
     apply Finset.even_sum
     intro v hv
-    have hnt : Γ.g.kind v ≠ .target := fun h => (Finset.mem_compl.mp hv) (r.property.target_mem v h)
+    have hnt : Γ.g.kind v ≠ .target := fun h => (Finset.mem_compl.mp hv) (hA v h)
     obtain ⟨sig, hs, -⟩ := VertexKind.signature_card_le _ hnt
     have hf : q.filter (fun h => Γ.g.vtx h = v) =
         (Γ.g.halfEdgesAt v).filter fun h => (Γ.g.field h).quarkLike = true := by
@@ -120,38 +123,45 @@ theorem even_card_quarkAttach {Γ : CutGraph nf} (hD : Γ.IsDIS) (r : Region Γ)
       simp [q, FGraph.halfEdgesAt, and_comm]
     rw [hf, FGraph.card_filter_quarkLike hD.wf hs (hD.no_pdfOp _), Nat.even_iff]
     exact ((Γ.g.kind v).quarkLike_facts hs (hD.wf.ct_pos v) (hD.no_pdfOp v)).1
-  let inside := hard.filter fun h => Γ.g.vtx (Γ.g.pair h) ∉ r.A
-  let boundary := hard.filter fun h => Γ.g.vtx (Γ.g.pair h) ∈ r.A
+  let inside := hard.filter fun h => Γ.g.vtx (Γ.g.pair h) ∉ A
+  let boundary := hard.filter fun h => Γ.g.vtx (Γ.g.pair h) ∈ A
   let swap := Function.Involutive.toPerm _ Γ.g.pair_invol
+  have hswap (h : Fin Γ.g.nH) : swap h = Γ.g.pair h := rfl
   have hpart : inside.card + boundary.card = hard.card := by
     simpa [inside, boundary] using Finset.card_filter_add_card_filter_not
-      (s := hard) (fun h => Γ.g.vtx (Γ.g.pair h) ∉ r.A)
+      (s := hard) (fun h => Γ.g.vtx (Γ.g.pair h) ∉ A)
   have hi : Even inside.card := by
     let smaller := fun h => h < Γ.g.pair h
     have heq : (inside.filter smaller).card = (inside.filter fun h => ¬ smaller h).card := by
       apply Finset.card_equiv swap
       intro h
       have hne := hD.wf.no_external h
-      simp only [swap, Function.Involutive.coe_toPerm, smaller, inside, hard, q,
+      have hlt : h < Γ.g.pair h ↔ ¬ Γ.g.pair h < h := by omega
+      simp only [hswap, smaller, inside, hard, q,
         Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_compl, Γ.g.pair_invol,
         hD.wf.dual, FieldKind.quarkLike_dual]
-      grind
+      tauto
     have hc := Finset.card_filter_add_card_filter_not (s := inside) smaller
     exact ⟨_, hc.symm.trans (congrArg ((inside.filter smaller).card + ·) heq.symm)⟩
-  have hb (s : Bool) : (quarkAttach Γ r.A s).card =
+  have hb (s : Bool) : (quarkAttach Γ A s).card =
       (boundary.filter fun h => Γ.side (Γ.g.vtx h) = s).card := by
     apply Finset.card_equiv swap
     intro h
-    simp only [swap, Function.Involutive.coe_toPerm, boundary, hard, q, quarkAttach,
+    simp only [hswap, boundary, hard, q, quarkAttach,
       CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_compl,
       Γ.g.pair_invol, hD.wf.dual, FieldKind.quarkLike_dual]
     cases Γ.g.field h <;> simp [CutGraph.isQuarkLike, FieldKind.quarkLike] <;> tauto
-  rw [hb, hb]
+  rw [hb true, hb false]
   have hc := Finset.card_filter_add_card_filter_not (s := boundary) (fun h => Γ.side (Γ.g.vtx h) = true)
   simp only [Bool.not_eq_true] at hc
   rw [hc, Nat.even_iff]
   rw [Nat.even_iff] at hi hhard
   omega
+
+/-- **[R.15c.1.h181]** The number of quark attachments on the two sides together is even. -/
+theorem even_card_quarkAttach {Γ : CutGraph nf} (hD : Γ.IsDIS) (r : Region Γ) :
+    Even ((quarkAttach Γ r.A true).card + (quarkAttach Γ r.A false).card) :=
+  even_card_quarkAttach_of_target_mem hD r.A r.property.target_mem
 
 /-- **[R.15c.1.h182]** Each side of a low-order DIS region has exactly one quark attachment.
 The two counts are at most one and have even sum. If both vanished, both sides would
@@ -190,10 +200,10 @@ theorem regionRemainderExpr_pairProj_lowOrder (th : QCDTheory) (ct : CounterTerm
     (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting Γ} (hR : GE.routing Γ = some R)
     {u : GE.Term Γ} (hu : u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support) :
     u = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R } ∨
-      ∃ (r : Region Γ) hl hr, u.pairProj = [.quark hl hr] ∧
+      ∃ (r : Region Γ) (hl hr : Fin Γ.g.nH), u.pairProj = [.quark hl hr] ∧
         hl ∈ quarkAttach Γ r.A true ∧ hr ∈ quarkAttach Γ r.A false := by
   classical
-  let projected (ps : List (GE.PairProj Γ)) := ∃ (r : Region Γ) hl hr,
+  let projected (ps : List (GE.PairProj Γ)) := ∃ (r : Region Γ) (hl hr : Fin Γ.g.nH),
     ps = [.quark hl hr] ∧ hl ∈ quarkAttach Γ r.A true ∧ hr ∈ quarkAttach Γ r.A false
   let base := { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R }
   let P : Set (GE.Term Γ) := {t | t = base ∨ projected t.pairProj}
@@ -205,10 +215,12 @@ theorem regionRemainderExpr_pairProj_lowOrder (th : QCDTheory) (ct : CounterTerm
     apply Finsupp.single_mem_supported
     right
     change projected (if t.pairProj.isEmpty then _ else t.pairProj)
-    split
-    · exact ⟨r, hl, hr, rfl, by simp [hL], by simp [hR']⟩
-    · rcases ht with rfl | h
-      · contradiction
+    by_cases he : t.pairProj.isEmpty
+    · rw [ite_eq_left he]
+      exact ⟨r, hl, hr, rfl, by simp [hL], by simp [hR']⟩
+    · rw [ite_eq_right he]
+      rcases ht with rfl | h
+      · simp [base, GE.Term.base] at he
       · exact h
   have hA (r : Region Γ) (m : GE.GraphExpr Γ) (hm : m ∈ S) : approx T Γ r x Q m ∈ S := by
     rw [approx, Finsupp.linearCombination_apply]
@@ -219,5 +231,231 @@ theorem regionRemainderExpr_pairProj_lowOrder (th : QCDTheory) (ct : CounterTerm
   have hrem : regionRemainderExpr th ct T Γ i x Q μr ∈ S :=
     Subtraction.remainder_mem S.toAddSubgroup _ hA hbase
   exact (Finsupp.mem_supported ℂ _).mp hrem hu
+
+/-- **[R.15c.1.h184]** At order at most one, a region is either the target vertex set or
+contains the sole inner vertex. In the latter case, every hard vertex is a photon vertex. -/
+theorem region_target_or_hard_photon_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hk : Γ.g.gPower ≤ 1) (r : Region Γ) :
+    r.A = Finset.univ.filter (fun v => Γ.g.kind v = .target) ∨
+      ∀ v ∉ r.A, (Γ.g.kind v).photonFlavor ≠ none := by
+  classical
+  by_cases h : ∃ a ∈ r.A, Γ.Inner a
+  · obtain ⟨a, ha, hi⟩ := h
+    right
+    intro v hv hp
+    have hne : a ≠ v := fun e => hv (e ▸ ha)
+    have hvi : Γ.Inner v := ⟨fun ht => hv (r.property.target_mem v ht), hp⟩
+    have := GE.two_le_gPower_of_ne hne (hD.one_le_gPower_of_inner hi)
+      (hD.one_le_gPower_of_inner hvi)
+    omega
+  · left
+    ext v
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    refine ⟨?_, r.property.target_mem v⟩
+    intro hv
+    by_contra hnt
+    cases hp : (Γ.g.kind v).photonFlavor with
+    | none => exact h ⟨v, hv, hnt, hp⟩
+    | some f => exact r.property.current_not_mem v f hp hv
+
+/-- **[R.15c.1.h185]** When a low-order region contains more than the target, a cut quark
+line joins the photon vertices at the hard ends of its two quark attachments. -/
+theorem exists_cut_of_quarkAttach_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hk : Γ.g.gPower ≤ 1) (r : Region Γ)
+    (hA : r.A ≠ Finset.univ.filter (fun v => Γ.g.kind v = .target))
+    {hl hr : Fin Γ.g.nH} (hlmem : hl ∈ quarkAttach Γ r.A true)
+    (hrmem : hr ∈ quarkAttach Γ r.A false) :
+    ∃ e, Γ.g.vtx e = Γ.g.vtx (Γ.g.pair hl) ∧
+      Γ.g.vtx (Γ.g.pair e) = Γ.g.vtx (Γ.g.pair hr) ∧
+      Γ.IsCut e ∧ CutGraph.isQuarkLike (Γ.g.field e) := by
+  have hp := (region_target_or_hard_photon_lowOrder hD hk r).resolve_left hA
+  obtain ⟨fl, fr, vl, vr, hne, hfl, hfr, hsl, hsr, huniq⟩ := hD.currents
+  have hard (v : Fin Γ.g.nV) (hv : v ∉ r.A) : v = vl ∨ v = vr := by
+    cases hf : (Γ.g.kind v).photonFlavor with
+    | none => exact (hp v hv hf).elim
+    | some f => exact huniq v f hf
+  simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ,
+    true_and] at hlmem hrmem
+  have hlv : Γ.g.vtx (Γ.g.pair hl) = vl := by
+    refine (hard _ hlmem.1.2.1).resolve_right ?_
+    intro h
+    have hs := hlmem.1.2.2
+    simp [h, hsr] at hs
+  have hrv : Γ.g.vtx (Γ.g.pair hr) = vr := by
+    refine (hard _ hrmem.1.2.1).resolve_left ?_
+    intro h
+    have hs := hrmem.1.2.2
+    simp [h, hsl] at hs
+  have hlA := r.property.current_not_mem vl fl hfl
+  have hrA := r.property.current_not_mem vr fr hfr
+  have path := r.property.H_connected vl (Finset.mem_compl.mpr hlA) vr (Finset.mem_compl.mpr hrA)
+  obtain ⟨a, b, ⟨-, hb, e, hea, heb⟩, hal, hbl⟩ :=
+    CutGraph.exists_boundary_step path (· = vl) rfl hne.symm
+  have hel := hea.trans hal
+  have her := heb.trans ((hard b (Finset.mem_compl.mp hb)).resolve_left hbl)
+  refine ⟨e, hel.trans hlv.symm, her.trans hrv.symm, ?_,
+    CutGraph.isQuarkLike_of_photon hD.wf hfr her⟩
+  exact ⟨fun h => hlA (r.property.target_mem vl (hel ▸ h)),
+    fun h => hrA (r.property.target_mem vr (her ▸ h)), by rw [hel, her, hsl, hsr]; decide⟩
+
+/-- **[R.15c.1.h186]** For a low-order region larger than the target, the two hard photon
+vertices have exactly the attachment half-edge and the cut half-edge apiece. -/
+theorem hard_halfEdges_of_quarkAttach_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hk : Γ.g.gPower ≤ 1) (r : Region Γ)
+    (hA : r.A ≠ Finset.univ.filter (fun v => Γ.g.kind v = .target))
+    {hl hr : Fin Γ.g.nH} (hlmem : hl ∈ quarkAttach Γ r.A true)
+    (hrmem : hr ∈ quarkAttach Γ r.A false) :
+    ∃ e, Γ.IsCut e ∧
+      Γ.g.halfEdgesAt (Γ.g.vtx (Γ.g.pair hl)) = {Γ.g.pair hl, e} ∧
+      Γ.g.halfEdgesAt (Γ.g.vtx (Γ.g.pair hr)) = {Γ.g.pair hr, Γ.g.pair e} := by
+  classical
+  obtain ⟨e, hL, hR, hcut, -⟩ := exists_cut_of_quarkAttach_lowOrder hD hk r hA hlmem hrmem
+  have hp := (region_target_or_hard_photon_lowOrder hD hk r).resolve_left hA
+  simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ,
+    true_and] at hlmem hrmem
+  have legs (v : Fin Γ.g.nV) (hv : v ∉ r.A) (a b : Fin Γ.g.nH)
+      (ha : Γ.g.vtx a = v) (hb : Γ.g.vtx b = v) (hne : a ≠ b) :
+      Γ.g.halfEdgesAt v = {a, b} := by
+    have hnt : Γ.g.kind v ≠ .target := fun ht => hv (r.property.target_mem v ht)
+    obtain ⟨sig, hsig, -⟩ := VertexKind.signature_card_le _ hnt
+    have hsigCard := ((Γ.g.kind v).gPower_facts hsig (hD.wf.ct_pos v) (hD.no_pdfOp v)).2.1
+      (Option.isSome_iff_ne_none.mpr (hp v hv))
+    have hcard : (Γ.g.halfEdgesAt v).card = 2 := by
+      rcases hD.wf.signature v sig hsig with h | ⟨f, hf, -⟩
+      · rw [← hsigCard, ← h, Multiset.card_map, Finset.card_val]
+      · exact absurd hf (hD.no_pdfOp v f)
+    have hsub : ({a, b} : Finset _) ⊆ Γ.g.halfEdgesAt v := by
+      intro z hz
+      rcases Finset.mem_insert.mp hz with rfl | hz
+      · simp [FGraph.halfEdgesAt, ha]
+      · obtain rfl := Finset.mem_singleton.mp hz
+        simp [FGraph.halfEdgesAt, hb]
+    exact (Finset.eq_of_subset_of_card_le hsub (by rw [hcard, Finset.card_pair hne])).symm
+  have hneL : Γ.g.pair hl ≠ e := by
+    intro he
+    have hv := congrArg (Γ.g.vtx ∘ Γ.g.pair) he
+    simp only [Function.comp_apply, Γ.g.pair_invol, hR] at hv
+    exact hrmem.1.2.1 (hv ▸ hlmem.1.1)
+  have hneR : Γ.g.pair hr ≠ Γ.g.pair e := by
+    intro he
+    have hv := congrArg (Γ.g.vtx ∘ Γ.g.pair) he
+    simp only [Function.comp_apply, Γ.g.pair_invol, hL] at hv
+    exact hlmem.1.2.1 (hv ▸ hrmem.1.1)
+  exact ⟨e, hcut, legs _ hlmem.1.2.1 _ _ rfl hL hneL, legs _ hrmem.1.2.1 _ _ rfl hR hneR⟩
+
+/-- **[R.15c.1.h188]** At least one of the opposite-side quark attachments of a low-order
+region ends at the target. Otherwise the uncut attachments would require two inner vertices. -/
+theorem quarkAttach_one_at_target_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hk : Γ.g.gPower ≤ 1) (r : Region Γ) {hl hr : Fin Γ.g.nH}
+    (hlmem : hl ∈ quarkAttach Γ r.A true) (hrmem : hr ∈ quarkAttach Γ r.A false) :
+    Γ.g.kind (Γ.g.vtx hl) = .target ∨ Γ.g.kind (Γ.g.vtx hr) = .target := by
+  have inner (s : Bool) {h : Fin Γ.g.nH} (hm : h ∈ quarkAttach Γ r.A s)
+      (ht : Γ.g.kind (Γ.g.vtx h) ≠ .target) :
+      Γ.Inner (Γ.g.vtx h) ∧ Γ.side (Γ.g.vtx h) = s := by
+    obtain ⟨ha, hq⟩ := Finset.mem_filter.mp hm
+    have hu := r.property.attach_not_cut s h ha hq
+    simp only [CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and] at ha
+    have hht : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target :=
+      fun ht' => ha.2.1 (r.property.target_mem _ ht')
+    have hp : (Γ.g.kind (Γ.g.vtx h)).photonFlavor = none := by
+      cases hf : (Γ.g.kind (Γ.g.vtx h)).photonFlavor with
+      | none => rfl
+      | some f => exact (r.property.current_not_mem _ f hf ha.1).elim
+    refine ⟨⟨ht, hp⟩, ?_⟩
+    by_contra hs
+    exact hu ⟨ht, hht, fun hside => hs (hside.trans ha.2.2)⟩
+  by_contra hn
+  have hlt := fun hl => hn (Or.inl hl)
+  have hrt := fun hr => hn (Or.inr hr)
+  obtain ⟨hil, hsl⟩ := inner true hlmem hlt
+  obtain ⟨hir, hsr⟩ := inner false hrmem hrt
+  have hne : Γ.g.vtx hl ≠ Γ.g.vtx hr := by
+    intro he
+    simp [he, hsr] at hsl
+  have := GE.two_le_gPower_of_ne hne (hD.one_le_gPower_of_inner hil)
+    (hD.one_le_gPower_of_inner hir)
+  omega
+
+/-- **[R.15c.1.h189]** If a low-order DIS graph has a region, each side has exactly one
+quark-like target leg. The parity count applies to the target vertex set itself. -/
+theorem targetQuark_card_one_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (r : Region Γ) (s : Bool) :
+    ((Γ.targetLegs s).filter fun h => CutGraph.isQuarkLike (Γ.g.field h)).card = 1 := by
+  classical
+  let A := Finset.univ.filter fun v => Γ.g.kind v = .target
+  have hA (v : Fin Γ.g.nV) : v ∈ A ↔ Γ.g.kind v = .target := by simp [A]
+  have hlegs (b : Bool) : quarkAttach Γ A b =
+      (Γ.targetLegs b).filter fun h => CutGraph.isQuarkLike (Γ.g.field h) := by
+    ext h
+    simp only [quarkAttach, CutGraph.attachments, CutGraph.targetLegs, Finset.mem_filter,
+      Finset.mem_univ, true_and, hA]
+    constructor
+    · rintro ⟨⟨ht, -, hs⟩, hq⟩
+      exact ⟨⟨ht, hs⟩, hq⟩
+    · rintro ⟨⟨ht, hs⟩, hq⟩
+      exact ⟨⟨ht, hD.wf.no_target_selfloop h ht, hs⟩, hq⟩
+  have hle (b : Bool) : (quarkAttach Γ A b).card ≤ 1 := by
+    rw [hlegs b, Finset.card_le_one]
+    intro h hh h' hh'
+    exact r.property.target_one_quark b h (Finset.mem_filter.mp hh).1 h'
+      (Finset.mem_filter.mp hh').1 (Finset.mem_filter.mp hh).2 (Finset.mem_filter.mp hh').2
+  obtain ⟨hl, hlmem⟩ := Finset.card_pos.mp (quarkAttach_card_one_lowOrder hD hk r true ▸ Nat.one_pos)
+  obtain ⟨hr, hrmem⟩ := Finset.card_pos.mp (quarkAttach_card_one_lowOrder hD hk r false ▸ Nat.one_pos)
+  have hpos (b : Bool) {h : Fin Γ.g.nH} (hm : h ∈ quarkAttach Γ r.A b)
+      (ht : Γ.g.kind (Γ.g.vtx h) = .target) : 0 < (quarkAttach Γ A b).card := by
+    rw [hlegs b]
+    apply Finset.card_pos.mpr
+    simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ,
+      true_and] at hm
+    exact ⟨h, Finset.mem_filter.mpr ⟨by simp [CutGraph.targetLegs, ht, hm.1.2.2], hm.2⟩⟩
+  obtain ⟨n, hn⟩ := even_card_quarkAttach_of_target_mem hD A (fun v => (hA v).mpr)
+  have hleL := hle true
+  have hleR := hle false
+  rw [← hlegs s]
+  rcases quarkAttach_one_at_target_lowOrder hD hk r hlmem hrmem with ht | ht
+  · have := hpos true hlmem ht
+    cases s <;> omega
+  · have := hpos false hrmem ht
+    cases s <;> omega
+
+/-- **[R.15c.1.h190]** The target-leg length and species guards of [GE.E24] hold for low-order DIS graphs
+with a region: two quark-like legs, with any other legs gluons whose other ends are off the target. -/
+theorem openChain_target_guards_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (r : Region Γ) {vT : Fin Γ.g.nV} (ht : Γ.g.kind vT = .target) :
+    ((GE.hList Γ vT).filter fun h => (Γ.g.field h).quarkLike).length = 2 ∧
+      ((GE.hList Γ vT).all fun h => match Γ.g.field h with
+        | .quark _ | .antiquark _ => true
+        | .gluon => !(Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target)
+        | _ => false) = true := by
+  classical
+  obtain ⟨t, htgt⟩ := hD.exists_target
+  have htarget (v : Fin Γ.g.nV) : Γ.g.kind v = .target ↔ v = vT :=
+    (htgt v).trans (by rw [(htgt vT).mp ht])
+  constructor
+  · let S := (Γ.g.halfEdgesAt vT).filter fun h => (Γ.g.field h).quarkLike = true
+    have hs (b : Bool) : (S.filter fun h => Γ.side (Γ.g.vtx (Γ.g.pair h)) = b) =
+        (Γ.targetLegs b).filter fun h => CutGraph.isQuarkLike (Γ.g.field h) := by
+      ext h
+      simp only [S, FGraph.halfEdgesAt, CutGraph.targetLegs, Finset.mem_filter,
+        Finset.mem_univ, true_and, htarget]
+      cases Γ.g.field h <;> simp [FieldKind.quarkLike, CutGraph.isQuarkLike, and_comm]
+    have hc := Finset.card_filter_add_card_filter_not (s := S)
+      (fun h => Γ.side (Γ.g.vtx (Γ.g.pair h)) = true)
+    simp only [Bool.not_eq_true, hs, targetQuark_card_one_lowOrder hD hk r] at hc
+    have hnodup : ((GE.hList Γ vT).filter fun h => (Γ.g.field h).quarkLike).Nodup :=
+      ((List.nodup_finRange _).filter _).filter _
+    have hset : ((GE.hList Γ vT).filter fun h => (Γ.g.field h).quarkLike).toFinset = S := by
+      ext h
+      simp [S, FGraph.halfEdgesAt, GE.hList, and_comm]
+    rw [← List.toFinset_card_of_nodup hnodup, hset, ← hc]
+  · rw [List.all_eq_true]
+    intro h hh
+    have hv : Γ.g.vtx h = vT := by simpa [GE.hList] using hh
+    have ht' := (htarget _).mpr hv
+    have hg := r.property.target_no_ghost (Γ.side (Γ.g.vtx (Γ.g.pair h))) h
+      (by simp [CutGraph.targetLegs, ht'])
+    have he := hD.leg_ne_eikonal ht'
+    have hn := hD.wf.no_target_selfloop h ht'
+    cases hf : Γ.g.field h <;> simp_all [CutGraph.isGhostLike]
 
 end DISFact
