@@ -9,7 +9,8 @@ import DISFact.Assembly.CtClassifyLegs
 kinds and sides, under which every leg of the skeleton `Γ₀` has a matching leg of `Γ` (same field,
 far end the image of the far end), identifies a labelling, when half-edges are determined by vertex
 and field (in both graphs) and `Γ` has as many half-edges as `Γ₀`. The half-edge bijection is
-chosen, not written down (cf. [R.15a.3.p2h.h14]).
+chosen, not written down (cf. [R.15a.3.p2h.h14]). [R.15a.3.p3.h7f], [R.15a.3.p3.h7g1]–[h7g11]: each
+of the 12 `Keep` skeletons from its quark (antiquark) chain, gluon, kinds and sides.
 -/
 
 namespace DISFact.CtGraphs
@@ -270,6 +271,402 @@ theorem mem_vertexLeft_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ :
   · intro h; fin_cases h <;> simp [FieldKind.dual]
   · intro h
     fin_cases h <;> simp <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g1] `vertexRight` from its quark chain** (as [R.15a.3.p3.h7f]):
+`u → p → w₂ → q → w₁ → u` (quark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h4v]. -/
+theorem mem_vertexRight_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) p)
+    (A2 : LegAdj Γ p (.quark f) w₂)
+    (A3 : LegAdj Γ w₂ (.quark f) q)
+    (A4 : LegAdj Γ q (.quark f) w₁)
+    (A5 : LegAdj Γ w₁ (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings (vertexRight f) := by
+  generalize hG : vertexRight f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g2] `selfEnergyLeft` from its quark chain** (as [R.15a.3.p3.h7f]):
+`u → w₁ → w₂ → p → q → u` (quark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h4s]. -/
+theorem mem_selfEnergyLeft_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) w₁)
+    (A2 : LegAdj Γ w₁ (.quark f) w₂)
+    (A3 : LegAdj Γ w₂ (.quark f) p)
+    (A4 : LegAdj Γ p (.quark f) q)
+    (A5 : LegAdj Γ q (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings (selfEnergyLeft f) := by
+  generalize hG : selfEnergyLeft f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g3] `selfEnergyRight` from its quark chain** (as [R.15a.3.p3.h7f]):
+`u → p → q → w₂ → w₁ → u` (quark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h4w]. -/
+theorem mem_selfEnergyRight_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) p)
+    (A2 : LegAdj Γ p (.quark f) q)
+    (A3 : LegAdj Γ q (.quark f) w₂)
+    (A4 : LegAdj Γ w₂ (.quark f) w₁)
+    (A5 : LegAdj Γ w₁ (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings (selfEnergyRight f) := by
+  generalize hG : selfEnergyRight f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g4] `selfEnergyCutLeft` from its quark chain** (as [R.15a.3.p3.h7f]):
+`u → p → w₁ → w₂ → q → u` (quark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h6a]. -/
+theorem mem_selfEnergyCutLeft_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) p)
+    (A2 : LegAdj Γ p (.quark f) w₁)
+    (A3 : LegAdj Γ w₁ (.quark f) w₂)
+    (A4 : LegAdj Γ w₂ (.quark f) q)
+    (A5 : LegAdj Γ q (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings (selfEnergyCutLeft f) := by
+  generalize hG : selfEnergyCutLeft f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g5] `selfEnergyCutRight` from its quark chain** (as [R.15a.3.p3.h7f]):
+`u → p → w₁ → w₂ → q → u` (quark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h6b]. -/
+theorem mem_selfEnergyCutRight_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) p)
+    (A2 : LegAdj Γ p (.quark f) w₁)
+    (A3 : LegAdj Γ w₁ (.quark f) w₂)
+    (A4 : LegAdj Γ w₂ (.quark f) q)
+    (A5 : LegAdj Γ q (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings (selfEnergyCutRight f) := by
+  generalize hG : selfEnergyCutRight f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g6] `antiVertexLeft` from its antiquark chain** (as [R.15a.3.p3.h7f]):
+`u → w₁ → p → w₂ → q → u` (antiquark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h4z1]. -/
+theorem mem_antiVertexLeft_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) w₁)
+    (A2 : LegAdj Γ w₁ (.antiquark f) p)
+    (A3 : LegAdj Γ p (.antiquark f) w₂)
+    (A4 : LegAdj Γ w₂ (.antiquark f) q)
+    (A5 : LegAdj Γ q (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings (antiVertexLeft f) := by
+  generalize hG : antiVertexLeft f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g7] `antiVertexRight` from its antiquark chain** (as [R.15a.3.p3.h7f]):
+`u → p → w₂ → q → w₁ → u` (antiquark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h4z3]. -/
+theorem mem_antiVertexRight_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) p)
+    (A2 : LegAdj Γ p (.antiquark f) w₂)
+    (A3 : LegAdj Γ w₂ (.antiquark f) q)
+    (A4 : LegAdj Γ q (.antiquark f) w₁)
+    (A5 : LegAdj Γ w₁ (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings (antiVertexRight f) := by
+  generalize hG : antiVertexRight f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g8] `antiSelfEnergyLeft` from its antiquark chain** (as [R.15a.3.p3.h7f]):
+`u → w₁ → w₂ → p → q → u` (antiquark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h4z2]. -/
+theorem mem_antiSelfEnergyLeft_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) w₁)
+    (A2 : LegAdj Γ w₁ (.antiquark f) w₂)
+    (A3 : LegAdj Γ w₂ (.antiquark f) p)
+    (A4 : LegAdj Γ p (.antiquark f) q)
+    (A5 : LegAdj Γ q (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings (antiSelfEnergyLeft f) := by
+  generalize hG : antiSelfEnergyLeft f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g9] `antiSelfEnergyRight` from its antiquark chain** (as [R.15a.3.p3.h7f]):
+`u → p → q → w₂ → w₁ → u` (antiquark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h4z4]. -/
+theorem mem_antiSelfEnergyRight_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) p)
+    (A2 : LegAdj Γ p (.antiquark f) q)
+    (A3 : LegAdj Γ q (.antiquark f) w₂)
+    (A4 : LegAdj Γ w₂ (.antiquark f) w₁)
+    (A5 : LegAdj Γ w₁ (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings (antiSelfEnergyRight f) := by
+  generalize hG : antiSelfEnergyRight f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g10] `antiSelfEnergyCutLeft` from its antiquark chain** (as [R.15a.3.p3.h7f]):
+`u → p → w₁ → w₂ → q → u` (antiquark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h6m]. -/
+theorem mem_antiSelfEnergyCutLeft_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) p)
+    (A2 : LegAdj Γ p (.antiquark f) w₁)
+    (A3 : LegAdj Γ w₁ (.antiquark f) w₂)
+    (A4 : LegAdj Γ w₂ (.antiquark f) q)
+    (A5 : LegAdj Γ q (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings (antiSelfEnergyCutLeft f) := by
+  generalize hG : antiSelfEnergyCutLeft f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7g11] `antiSelfEnergyCutRight` from its antiquark chain** (as [R.15a.3.p3.h7f]):
+`u → p → w₁ → w₂ → q → u` (antiquark field) with the gluon `w₁`–`w₂`, kinds and sides as in
+[R.15a.3.p3.h6n]. -/
+theorem mem_antiSelfEnergyCutRight_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) p)
+    (A2 : LegAdj Γ p (.antiquark f) w₁)
+    (A3 : LegAdj Γ w₁ (.antiquark f) w₂)
+    (A4 : LegAdj Γ w₂ (.antiquark f) q)
+    (A5 : LegAdj Γ q (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings (antiSelfEnergyCutRight f) := by
+  generalize hG : antiSelfEnergyCutRight f = Γ₀
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
       first
       | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
       | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
