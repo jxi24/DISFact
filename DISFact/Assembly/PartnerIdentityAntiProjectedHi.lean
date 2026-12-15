@@ -216,8 +216,9 @@ theorem hardMap_snd_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf)
 /-- **[R.15a.3.p2m.h140]** H3 integrability for the projected antiquark current counterterm. -/
 theorem integrable_termEvalDAt_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf)
     (hk : k.pdf = none) (hT : k.T.CollinearScaling) (R : MomentumRouting (antiCtCurrentLeft f))
-    (hR : routing (antiCtCurrentLeft f) = some R) (hq : k.q.perp = 0) (hA : 0 < -k.q.plus)
-    (hAP : -k.q.plus < k.T.Pplus) (ε : ℂ) :
+    (hR : routing (antiCtCurrentLeft f) = some R) (hq : k.q.perp = 0)
+    (hA : 0 < -(factorKin k).q.plus)
+    (hAP : -(factorKin k).q.plus < k.T.Pplus) (ε : ℂ) :
     Integrable (fun ℓ => termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) false 0 0 ℓ 0 ε) := by
   have hj := loop_eq_of_loops_one (Γ := antiCtCurrentLeft f) (by simp [FGraph.loops])
@@ -227,13 +228,19 @@ theorem integrable_termEvalDAt_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf
     have := loopCoeff_eq_pm_one R j0 0 (loopCoeff_pm_antiCtCurrentLeft f R j0)
     rwa [C3] at this
   have hs : (R.loopCoeff 2 j0 : ℝ) ≠ 0 := by rcases ha with h | h <;> simp [h]
-  set c : Fin 3 × Fin 4 × Fin 4 → ℂ := fun x => (projTr (((k.charge f : ℂ) ^ 2) •
-    handbagMat k (4 - 2 * ε) (lineMomentum R k.q 2 (fun j => ⟨-k.q.plus * R.loopCoeff 2 j, 0, 0⟩)))
+  let qHard := (factorKin k).q
+  let P := (factorKin k).projectorP
+  let v := lineMomentum R qHard 2 (fun j => ⟨-qHard.plus * R.loopCoeff 2 j, 0, 0⟩)
+  let d := 4 - 2 * ε
+  let ab := photonSplit d P qHard k.Q k.i
+  let M := (-ab.1) • photonChainMat d (cvec P) (cvec v) .metric +
+    ab.2 • photonChainMat d (cvec P) (cvec v) .momenta
+  set c : Fin 3 × Fin 4 × Fin 4 → ℂ := fun x => (projTr (((k.charge f : ℂ) ^ 2) • M)
       • ((2⁻¹ : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩))) x.2.1 x.2.2 with hc
   set G : ℝ → EuclideanSpace ℝ (Fin 2) → ℂ := fun m v =>
-    ∑ x, antiHandbagAmp k f ⟨-k.q.plus, m, v⟩ ⟨-k.q.plus, m, v⟩ x * c x with hG
+    ∑ x, antiHandbagAmp k f ⟨-(factorKin k).q.plus, m, v⟩ ⟨-(factorKin k).q.plus, m, v⟩ x * c x with hG
   set K : ℂ := ((2 * Real.pi : ℂ) ^ (4 * (antiCtCurrentLeft f).g.loops))⁻¹ *
-    ((Real.pi * (if 0 < k.q.minus then 1 else 0) / |k.q.minus| : ℝ) : ℂ) *
+    ((Real.pi * (if 0 < qHard.minus then 1 else 0) / |qHard.minus| : ℝ) : ℂ) *
       (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ))) with hK
   have hGm : Measurable (Function.uncurry G) := by
     have : Continuous (Function.uncurry G) :=
@@ -242,11 +249,11 @@ theorem integrable_termEvalDAt_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf
     exact this.measurable
   choose C hC0 hCb using fun x => exists_antiHandbagAmp_proj_bound k hT f hA x
   have hGb : ∀ m v, ‖G m v‖ ≤ (∑ x, C x * ‖c x‖) *
-      ((1 + (|2 * -k.q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
+      ((1 + (|2 * -(factorKin k).q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
     intro m v
-    calc ‖G m v‖ ≤ ∑ x, ‖antiHandbagAmp k f ⟨-k.q.plus, m, v⟩ ⟨-k.q.plus, m, v⟩ x * c x‖ :=
+    calc ‖G m v‖ ≤ ∑ x, ‖antiHandbagAmp k f ⟨-(factorKin k).q.plus, m, v⟩ ⟨-(factorKin k).q.plus, m, v⟩ x * c x‖ :=
           norm_sum_le _ _
-      _ ≤ ∑ x, C x * ((1 + (|2 * -k.q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^
+      _ ≤ ∑ x, C x * ((1 + (|2 * -(factorKin k).q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^
             (-(2 : ℝ))) ^ 2 * ‖c x‖ :=
           Finset.sum_le_sum fun x _ => by
             rw [norm_mul]; exact mul_le_mul_of_nonneg_right (hCb x m v) (norm_nonneg _)
@@ -413,8 +420,9 @@ theorem hardMap_snd_target_antiCtCurrentRight (f : Fin nf) (k : Kin nf)
 /-- **[R.15a.3.p2m.h143]** H3 integrability for the projected antiquark current counterterm. -/
 theorem integrable_termEvalDAt_target_antiCtCurrentRight (f : Fin nf) (k : Kin nf)
     (hk : k.pdf = none) (hT : k.T.CollinearScaling) (R : MomentumRouting (antiCtCurrentRight f))
-    (hR : routing (antiCtCurrentRight f) = some R) (hq : k.q.perp = 0) (hA : 0 < -k.q.plus)
-    (hAP : -k.q.plus < k.T.Pplus) (ε : ℂ) :
+    (hR : routing (antiCtCurrentRight f) = some R) (hq : k.q.perp = 0)
+    (hA : 0 < -(factorKin k).q.plus)
+    (hAP : -(factorKin k).q.plus < k.T.Pplus) (ε : ℂ) :
     Integrable (fun ℓ => termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) false 0 0 ℓ 0 ε) := by
   have hj := loop_eq_of_loops_one (Γ := antiCtCurrentRight f) (by simp [FGraph.loops])
@@ -424,13 +432,19 @@ theorem integrable_termEvalDAt_target_antiCtCurrentRight (f : Fin nf) (k : Kin n
     have := loopCoeff_eq_pm_one R j0 0 (loopCoeff_pm_antiCtCurrentRight f R j0)
     rwa [C3] at this
   have hs : (R.loopCoeff 2 j0 : ℝ) ≠ 0 := by rcases ha with h | h <;> simp [h]
-  set c : Fin 3 × Fin 4 × Fin 4 → ℂ := fun x => (projTr (((k.charge f : ℂ) ^ 2) •
-    handbagMat k (4 - 2 * ε) (lineMomentum R k.q 2 (fun j => ⟨-k.q.plus * R.loopCoeff 2 j, 0, 0⟩)))
+  let qHard := (factorKin k).q
+  let P := (factorKin k).projectorP
+  let v := lineMomentum R qHard 2 (fun j => ⟨-qHard.plus * R.loopCoeff 2 j, 0, 0⟩)
+  let d := 4 - 2 * ε
+  let ab := photonSplit d P qHard k.Q k.i
+  let M := (-ab.1) • photonChainMat d (cvec P) (cvec v) .metric +
+    ab.2 • photonChainMat d (cvec P) (cvec v) .momenta
+  set c : Fin 3 × Fin 4 × Fin 4 → ℂ := fun x => (projTr (((k.charge f : ℂ) ^ 2) • M)
       • ((2⁻¹ : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩))) x.2.1 x.2.2 with hc
   set G : ℝ → EuclideanSpace ℝ (Fin 2) → ℂ := fun m v =>
-    ∑ x, antiHandbagAmp k f ⟨-k.q.plus, m, v⟩ ⟨-k.q.plus, m, v⟩ x * c x with hG
+    ∑ x, antiHandbagAmp k f ⟨-(factorKin k).q.plus, m, v⟩ ⟨-(factorKin k).q.plus, m, v⟩ x * c x with hG
   set K : ℂ := ((2 * Real.pi : ℂ) ^ (4 * (antiCtCurrentRight f).g.loops))⁻¹ *
-    ((Real.pi * (if 0 < k.q.minus then 1 else 0) / |k.q.minus| : ℝ) : ℂ) *
+    ((Real.pi * (if 0 < qHard.minus then 1 else 0) / |qHard.minus| : ℝ) : ℂ) *
       (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ))) with hK
   have hGm : Measurable (Function.uncurry G) := by
     have : Continuous (Function.uncurry G) :=
@@ -439,11 +453,11 @@ theorem integrable_termEvalDAt_target_antiCtCurrentRight (f : Fin nf) (k : Kin n
     exact this.measurable
   choose C hC0 hCb using fun x => exists_antiHandbagAmp_proj_bound k hT f hA x
   have hGb : ∀ m v, ‖G m v‖ ≤ (∑ x, C x * ‖c x‖) *
-      ((1 + (|2 * -k.q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
+      ((1 + (|2 * -(factorKin k).q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
     intro m v
-    calc ‖G m v‖ ≤ ∑ x, ‖antiHandbagAmp k f ⟨-k.q.plus, m, v⟩ ⟨-k.q.plus, m, v⟩ x * c x‖ :=
+    calc ‖G m v‖ ≤ ∑ x, ‖antiHandbagAmp k f ⟨-(factorKin k).q.plus, m, v⟩ ⟨-(factorKin k).q.plus, m, v⟩ x * c x‖ :=
           norm_sum_le _ _
-      _ ≤ ∑ x, C x * ((1 + (|2 * -k.q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^
+      _ ≤ ∑ x, C x * ((1 + (|2 * -(factorKin k).q.plus * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / k.T.m ^ 2) ^
             (-(2 : ℝ))) ^ 2 * ‖c x‖ :=
           Finset.sum_le_sum fun x _ => by
             rw [norm_mul]; exact mul_le_mul_of_nonneg_right (hCb x m v) (norm_nonneg _)

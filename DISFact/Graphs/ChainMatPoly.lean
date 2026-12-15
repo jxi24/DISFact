@@ -284,9 +284,11 @@ noncomputable def splitCoeff (t : Term Γ) (j : Bool × ℕ) (ε : ℂ) : ℂ :=
 theorem continuousAt_splitCoeff (t : Term Γ) (j : Bool × ℕ) :
     ContinuousAt (splitCoeff t j) 0 := by
   rcases j with ⟨b, k⟩
-  have hi : t.factorTerm.kin.i = t.kin.i := rfl
-  cases b <;> cases hs : t.kin.i <;>
-    simp only [splitCoeff, hi, hs, photonSplit, div_eq_mul_inv, mul_inv, one_mul,
+  unfold splitCoeff
+  dsimp only
+  generalize t.factorTerm.kin.i = i
+  cases b <;> cases i <;>
+    simp only [photonSplit, div_eq_mul_inv, mul_inv, one_mul,
       Bool.false_eq_true, ↓reduceIte] <;>
     fun_prop (disch := norm_num)
 
