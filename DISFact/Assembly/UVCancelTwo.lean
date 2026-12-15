@@ -1,3 +1,4 @@
+import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Graphs.SelfEnergy
 
@@ -509,5 +510,73 @@ theorem gVertex_on_loop_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraph
   cases h : e.kind
   · exact hvx h
   · exact hse h
+
+/-- **[R.15a.3.p3.h5c] [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`:** if, for
+almost every outer point `z = (b, l⁺)` and every `ε` in a fixed disc `‖ε‖ < r`, the UV coefficient
+[G.35s.d6] of the [GE.E30a] input is `A_ε(z) = Σ_j f_j(ε) c_j(z)` with each `f_j` complex
+differentiable at `0` and each `c_j` integrable, then the dim-reg value [R.15a.d1a] of the UV
+subtraction is the pole `P(ε)/ε · ∫ A₀` of [R.15a.3.h10] up to `o(1)`. All hypotheses of
+[R.15a.3.h13] are discharged, with `g = Σ_j ‖c_j‖`. The affine case of B62 is `f = (1, ε)`; the
+general form also covers the rational `ε`-factors of the photon projector [GE.E24] (`1/(d − 2)`,
+`(d − 1)/(d − 2)`), which multiply the chain's coefficient. -/
+theorem uvSubValueD_sub_pole_tendsto_of_sum {Γ : CutGraph th.nf} (t : GE.Term Γ)
+    (u : Fin Γ.g.loops) (hμ : 0 < t.kin.μ) {n : ℕ} (f : Fin n → ℂ → ℂ)
+    (c : Fin n → ({k // k ≠ u} → LF.Momentum) × ℝ → ℂ) (hf : ∀ j, DifferentiableAt ℂ (f j) 0)
+    (hc : ∀ j, Integrable (c j) ((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod volume)) {r : ℝ} (hr : 0 < r)
+    (hA : ∀ᵐ z ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod volume), ∀ ε : ℂ, ‖ε‖ < r →
+      uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) ε) = ∑ j, f j ε * c j z) :
+    Tendsto (fun ε => uvSubValueD radialDimReg t u ε -
+        (2 * Real.pi : ℂ) ^ (2 * ε) * (Real.pi : ℂ) ^ (-ε) * ((t.kin.μ : ℂ) ^ 2) ^ (-ε) *
+          (Real.pi : ℂ) * Complex.Gamma (1 + ε) / ε *
+          ∫ z, uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) 0) ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod volume))
+      (𝓝[≠] 0) (𝓝 0) := by
+  set A : ({k // k ≠ u} → LF.Momentum) × ℝ → ℂ → ℂ :=
+    fun z ε => uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) ε) with hAdef
+  have hball : Metric.ball (0 : ℂ) r ∈ 𝓝 (0 : ℂ) := Metric.ball_mem_nhds 0 hr
+  have hev : ∀ᵐ z ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod volume), A z =ᶠ[𝓝 0] fun ε => ∑ j, f j ε * c j z := by
+    filter_upwards [hA] with z hz
+    filter_upwards [hball] with ε hε
+    exact hz ε (by simpa using hε)
+  have hder : ∀ z, HasDerivAt (fun ε => ∑ j, f j ε * c j z) (∑ j, deriv (f j) 0 * c j z) 0 :=
+    fun z => HasDerivAt.fun_sum fun j _ => ((hf j).hasDerivAt).mul_const (c j z)
+  have hC : ∀ᵐ z ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod volume), uvCompensator (GE.uvBarInput t u (GE.withHard u z.1 z.2 0)) =
+      ∑ j, deriv (f j) 0 * c j z := by
+    filter_upwards [hev] with z hz
+    exact ((hder z).congr_of_eventuallyEq hz).deriv
+  have hint_sum : ∀ a : Fin n → ℂ, Integrable (fun z => ∑ j, a j * c j z) ((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod volume) :=
+    fun a => integrable_finsetSum _ fun j _ => (hc j).const_mul (a j)
+  have hAe : ∀ ε : ℂ, ‖ε‖ < r → (fun z => A z ε) =ᵐ[((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod volume)] fun z => ∑ j, f j ε * c j z := by
+    intro ε hε
+    filter_upwards [hA] with z hz
+    exact hz ε hε
+  have hslope : ∀ j, ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ‖(f j ε - f j 0) / ε - deriv (f j) 0‖ < 1 := by
+    intro j
+    have h := (hasDerivAt_iff_tendsto_slope.mp (hf j).hasDerivAt).sub_const (deriv (f j) 0)
+    rw [sub_self] at h
+    have h2 := h.norm.eventually (gt_mem_nhds (by simp : ‖(0 : ℂ)‖ < 1))
+    filter_upwards [h2] with ε hε
+    simpa [slope_def_field] using hε
+  refine uvSubValueD_sub_pole_tendsto t u hμ (fun z => ∑ j, ‖c j z‖) ?_ ?_ ?_ ?_ ?_ ?_
+  · exact (hint_sum fun j => f j 0).congr (hAe 0 (by simpa using hr)).symm
+  · filter_upwards [nhdsWithin_le_nhds hball] with ε hε
+    exact (hint_sum fun j => f j ε).aestronglyMeasurable.congr
+      (hAe ε (by simpa using hε)).symm
+  · exact (hint_sum fun j => deriv (f j) 0).aestronglyMeasurable.congr
+      (by filter_upwards [hC] with z hz; exact hz.symm)
+  · filter_upwards [hev] with z hz
+    exact ((hder z).congr_of_eventuallyEq hz).differentiableAt
+  · exact integrable_finsetSum _ fun j _ => (hc j).norm
+  · filter_upwards [nhdsWithin_le_nhds hball, (Filter.eventually_all.mpr hslope)] with ε hε hsl
+    filter_upwards [hA, hC] with z hz hzC
+    rw [hz ε (by simpa using hε), hz 0 (by simpa using hr), hzC]
+    have key : (∑ j, f j ε * c j z - ∑ j, f j 0 * c j z) / ε - ∑ j, deriv (f j) 0 * c j z =
+        ∑ j, ((f j ε - f j 0) / ε - deriv (f j) 0) * c j z := by
+      rw [← Finset.sum_sub_distrib, Finset.sum_div, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      ring
+    rw [key]
+    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+    rw [norm_mul]
+    exact mul_le_of_le_one_left (norm_nonneg _) (hsl j).le
 
 end DISFact
