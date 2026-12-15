@@ -173,6 +173,11 @@ import DISFact.Assembly.UVCancelVertexLeftMinus
 import DISFact.Assembly.UVCancelVertexLeftProduct
 import DISFact.Assembly.UVCancelVertexLeftS2
 import DISFact.Assembly.UVCancelVertexLeftScalar
+import DISFact.Assembly.UVClassify
+import DISFact.Assembly.UVClassifyShape
+import DISFact.Assembly.UVClassifyLabel
+import DISFact.Assembly.UVClassifySE
+import DISFact.Assembly.UVClassifyTadpole
 import DISFact.Assembly.UVSkeleton
 import DISFact.Main
 import DISFact.Examples.B12Report

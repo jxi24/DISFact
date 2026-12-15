@@ -879,6 +879,118 @@ R.15a.3.p3.h5zz22 | DISFact.lcTr4 | UVCancelVertexLeftScalar.lean:279 | The four
 R.15a.3.p3.h5zz22 | DISFact.lcTr6 | UVCancelVertexLeftScalar.lean:285 | The six-gamma trace polynomial of [R.15a.3.p3.h5zz12]
 R.15a.3.p3.h5zz22 | DISFact.trace_gamma_four_six | UVCancelVertexLeftScalar.lean:292 | [R.15a.3.p3.h5zz6] and [R.15a.3.p3.h5zz12] with [R.15a.3.p3.h5zz22]'s polynom...
 R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq | UVCancelVertexLeftScalar.lean:304 | The `T₁V` scalar in dot products (assembly step A4, `T₁V` side)
+R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B68) for flavor `f`
+R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B68)
+R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h6b1 | DISFact.CtGraphs.selfEnergyCutRight_mem_disGraphs | UVClassify.lean:89 | The right cut-line self-energy graph is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h6c | DISFact.CtGraphs.kind_of_gPower_zero_noCt | UVClassify.lean:130 | Without counterterm vertices, a DIS vertex carrying no power of `g_s` is the...
+R.15a.3.p3.h6d | DISFact.CtGraphs.noCtSetup | UVClassify.lean:142 | Setup of the no-counterterm classification (the analogue of [R.15a.3.p2h.h16]...
+R.15a.3.p3.h6e | DISFact.GE.card_loopLegs_gVertex_two | UVClassify.lean:175 | The entry loop meets each `g_s` vertex on exactly two legs (B62 (b), step 2)
+R.15a.3.p3.h6f | DISFact.GE.uvSubsOf_loop_side_eq | UVClassify.lean:195 | Entry lines are uncut
+R.15a.3.p3.h6g | DISFact.GE.uvSubsOf_card_loopLegs | UVClassify.lean:232 | Half-edge count of an entry loop
+R.15a.3.p3.h6h | DISFact.CtGraphs.kind_qqg_of_quarkLeg | UVClassify.lean:306 | A quark leg at a non-target, non-current vertex is at a `qqg` vertex (no coun...
+R.15a.3.p3.h6i | DISFact.GE.loopLeg_current_far_qqg | UVClassify.lean:334 | A loop leg at a current leaves it for a `qqg` vertex (B62 (b), step 2)
+R.15a.3.p3.h6j | DISFact.GE.exists_qqg_of_entry | UVClassify.lean:388 | An entry forces a `qqg` vertex (B62 (b), step 1)
+R.15a.3.p3.h6k | DISFact.GE.gPower_le_one_of_entry | UVClassify.lean:417 | No vertex carries `g_s²` (B62 (b), step 1)
+R.15a.3.p3.h6l | DISFact.GE.exists_two_gVertices_of_entry | UVClassify.lean:441 | Exactly two `g_s` vertices (B62 (b), step 1)
+R.15a.3.p3.h6q | DISFact.GE.entry_loopLegs_at | UVClassify.lean:477 | Where the entry loop runs (B62 (b), step 2)
+R.15a.3.p3.h6r | DISFact.GE.selfEnergy_tadpoles_of_not_qqg | UVClassify.lean:563 | Two-tadpole reduction (B62 (b), step 1)
+R.15a.3.p3.h6m | DISFact.CtGraphs.antiSelfEnergyCutLeft | UVClassify.lean:627 | Antiquark-flow cut-line self-energy, left (B68 option (a)) for flavor `f`
+R.15a.3.p3.h6n | DISFact.CtGraphs.antiSelfEnergyCutRight | UVClassify.lean:633 | Antiquark-flow cut-line self-energy, right (B68 option (a)) for flavor `f`
+R.15a.3.p3.h6m1 | DISFact.CtGraphs.antiSelfEnergyCutLeft_mem_disGraphs | UVClassify.lean:639 | The antiquark-flow graph [R.15a.3.p3.h6m] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h6n1 | DISFact.CtGraphs.antiSelfEnergyCutRight_mem_disGraphs | UVClassify.lean:666 | The antiquark-flow graph [R.15a.3.p3.h6n] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h6o1 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutLeft | UVClassify.lean:696 | Every term of [R.15a.3.p3.h6a] is an on-shell insertion [GE.E27b]
+R.15a.3.p3.h6o2 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutRight | UVClassify.lean:720 | Every term of [R.15a.3.p3.h6b] is an on-shell insertion [GE.E27b]
+R.15a.3.p3.h6o3 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutLeft | UVClassify.lean:743 | Every term of [R.15a.3.p3.h6m] is an on-shell insertion [GE.E27b], as [R.15a....
+R.15a.3.p3.h6o4 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutRight | UVClassify.lean:766 | Every term of [R.15a.3.p3.h6n] is an on-shell insertion [GE.E27b], as [R.15a....
+R.15a.3.p3.h6p | DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy | UVClassify.lean:792 | The cut-line self-energy graphs contribute `0` (B68 option (a), as [R.15a.3.p...
+R.15a.3.p3.h7a | DISFact.CtGraphs.LegAdj | UVClassifyLabel.lean:22 | Leg adjacency
+R.15a.3.p3.h7a1 | DISFact.CtGraphs.LegAdj.symm | UVClassifyLabel.lean:26 | Leg adjacency is symmetric up to the dual field
+R.15a.3.p3.h7b | DISFact.CtGraphs.mem_labellings_of_legAdj | UVClassifyLabel.lean:32 | Labellings from leg adjacency (B62 (b) step 4)
+R.15a.3.p3.h7c | DISFact.CtGraphs.vtxField_inj | UVClassifyLabel.lean:58 | Half-edges at a current or `qqg` vertex are determined by their field (the ve...
+R.15a.3.p3.h7d | DISFact.CtGraphs.vertex_outer | UVClassifyLabel.lean:77 | Outer lines of a vertex entry (B62 (b) step 3b)
+R.15a.3.p3.h7e | DISFact.CtGraphs.five_bijective | UVClassifyLabel.lean:233 | Five distinct vertices covering the graph give a bijection from `Fin 5`
+R.15a.3.p3.h7f | DISFact.CtGraphs.mem_vertexLeft_of_adj | UVClassifyLabel.lean:251 | `vertexLeft` from its quark chain (B62 (b) step 4)
+R.15a.3.p3.h7g1 | DISFact.CtGraphs.mem_vertexRight_of_adj | UVClassifyLabel.lean:284 | `vertexRight` from its quark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g2 | DISFact.CtGraphs.mem_selfEnergyLeft_of_adj | UVClassifyLabel.lean:320 | `selfEnergyLeft` from its quark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g3 | DISFact.CtGraphs.mem_selfEnergyRight_of_adj | UVClassifyLabel.lean:356 | `selfEnergyRight` from its quark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g4 | DISFact.CtGraphs.mem_selfEnergyCutLeft_of_adj | UVClassifyLabel.lean:392 | `selfEnergyCutLeft` from its quark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g5 | DISFact.CtGraphs.mem_selfEnergyCutRight_of_adj | UVClassifyLabel.lean:428 | `selfEnergyCutRight` from its quark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g6 | DISFact.CtGraphs.mem_antiVertexLeft_of_adj | UVClassifyLabel.lean:464 | `antiVertexLeft` from its antiquark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g7 | DISFact.CtGraphs.mem_antiVertexRight_of_adj | UVClassifyLabel.lean:500 | `antiVertexRight` from its antiquark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g8 | DISFact.CtGraphs.mem_antiSelfEnergyLeft_of_adj | UVClassifyLabel.lean:536 | `antiSelfEnergyLeft` from its antiquark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g9 | DISFact.CtGraphs.mem_antiSelfEnergyRight_of_adj | UVClassifyLabel.lean:572 | `antiSelfEnergyRight` from its antiquark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g10 | DISFact.CtGraphs.mem_antiSelfEnergyCutLeft_of_adj | UVClassifyLabel.lean:608 | `antiSelfEnergyCutLeft` from its antiquark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7g11 | DISFact.CtGraphs.mem_antiSelfEnergyCutRight_of_adj | UVClassifyLabel.lean:644 | `antiSelfEnergyCutRight` from its antiquark chain (as [R.15a.3.p3.h7f])
+R.15a.3.p3.h7r0 | DISFact.CtGraphs.mem_vertexLeft_of_adj' | UVClassifyLabel.lean:681 | [R.15a.3.p3.h7f] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r1 | DISFact.CtGraphs.mem_vertexRight_of_adj' | UVClassifyLabel.lean:715 | [R.15a.3.p3.h7g1] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r2 | DISFact.CtGraphs.mem_selfEnergyLeft_of_adj' | UVClassifyLabel.lean:752 | [R.15a.3.p3.h7g2] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r3 | DISFact.CtGraphs.mem_selfEnergyRight_of_adj' | UVClassifyLabel.lean:789 | [R.15a.3.p3.h7g3] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r4 | DISFact.CtGraphs.mem_selfEnergyCutLeft_of_adj' | UVClassifyLabel.lean:826 | [R.15a.3.p3.h7g4] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r5 | DISFact.CtGraphs.mem_selfEnergyCutRight_of_adj' | UVClassifyLabel.lean:863 | [R.15a.3.p3.h7g5] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r6 | DISFact.CtGraphs.mem_antiVertexLeft_of_adj' | UVClassifyLabel.lean:900 | [R.15a.3.p3.h7g6] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r7 | DISFact.CtGraphs.mem_antiVertexRight_of_adj' | UVClassifyLabel.lean:937 | [R.15a.3.p3.h7g7] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r8 | DISFact.CtGraphs.mem_antiSelfEnergyLeft_of_adj' | UVClassifyLabel.lean:974 | [R.15a.3.p3.h7g8] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r9 | DISFact.CtGraphs.mem_antiSelfEnergyRight_of_adj' | UVClassifyLabel.lean:1011 | [R.15a.3.p3.h7g9] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r10 | DISFact.CtGraphs.mem_antiSelfEnergyCutLeft_of_adj' | UVClassifyLabel.lean:1048 | [R.15a.3.p3.h7g10] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r11 | DISFact.CtGraphs.mem_antiSelfEnergyCutRight_of_adj' | UVClassifyLabel.lean:1085 | [R.15a.3.p3.h7g11] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7h | DISFact.CtGraphs.GE.vertex_triangle_loop | UVClassifyLabel.lean:1120 | The triangle of a vertex entry, with its loop ([R.15a.3.p3.h6y9] with the sam...
+R.15a.3.p3.h7i | DISFact.CtGraphs.GE.vertex_triangle_sides | UVClassifyLabel.lean:1217 | Sides of a vertex entry's triangle (B62 (b) step 3b)
+R.15a.3.p3.h7j | DISFact.CtGraphs.GE.current_pair_fields | UVClassifyLabel.lean:1239 | The two legs of a current (B62 (b) step 3b)
+R.15a.3.p3.h7k | DISFact.CtGraphs.GE.qqg_pair_fields | UVClassifyLabel.lean:1277 | The two quark legs of a `qqg` vertex (B62 (b) step 3b)
+R.15a.3.p3.h7l | DISFact.CtGraphs.GE.target_two_legs | UVClassifyLabel.lean:1298 | The two target legs (B62 (b) step 3b)
+R.15a.3.p3.h7m | DISFact.CtGraphs.nH_eq_twelve | UVClassifyLabel.lean:1324 | Twelve half-edges (B62 (b) step 4)
+R.15a.3.p3.h7n | DISFact.CtGraphs.huniq_of_target_legs | UVClassifyLabel.lean:1345 | Half-edges determined by vertex and field (B62 (b) step 4)
+R.15a.3.p3.h7o | DISFact.CtGraphs.GE.vertex_chain | UVClassifyLabel.lean:1364 | Fields along the chain of a vertex entry (B62 (b) step 3b)
+R.15a.3.p3.h7p | DISFact.CtGraphs.GE.qqg_third_leg | UVClassifyLabel.lean:1415 | The third leg of a `qqg` vertex (B62 (b) step 3b)
+R.15a.3.p3.h7q | DISFact.CtGraphs.GE.vertex_finish | UVClassifyLabel.lean:1435 | Vertex skeletons from the chain (B62 (b) step 4)
+R.15a.3.p3.h7s | DISFact.CtGraphs.legs_of_card_two | UVClassifyLabel.lean:1521 | Two legs exhaust a two-legged vertex (B62 (b) step 3b)
+R.15a.3.p3.h7t | DISFact.CtGraphs.GE.vertex_classify_chain | UVClassifyLabel.lean:1540 | A vertex entry from its chain data (B62 (b) step 4)
+R.15a.3.p3.h7u | DISFact.CtGraphs.GE.vertex_classify_core | UVClassifyLabel.lean:1573 | A vertex entry from its triangle (B62 (b) step 4)
+R.15a.3.p3.h7v | DISFact.CtGraphs.GE.vertex_classify | UVClassifyLabel.lean:1636 | Vertex entries at `k = 2` (B62 (b), h4 (ii))
+R.15a.3.p3.h7w1 | DISFact.CtGraphs.GE.false_of_closed_split | UVClassifySE.lean:21 | A proper closed set of half-edges is impossible (B62 (b) step 3b)
+R.15a.3.p3.h7w2 | DISFact.CtGraphs.three_third | UVClassifySE.lean:34 | A third element of a three-element set
+R.15a.3.p3.h7w3 | DISFact.CtGraphs.three_cover | UVClassifySE.lean:44 | Three distinct elements of a three-element set cover it
+R.15a.3.p3.h7w4 | DISFact.CtGraphs.qa_dual | UVClassifySE.lean:52 | The dual of a quark or antiquark field of flavor `g` is one too
+R.15a.3.p3.h7w5 | DISFact.CtGraphs.GE.thru_fields | UVClassifySE.lean:59 | Through legs of a current or a `qqg` vertex (B62 (b) step 3b)
+R.15a.3.p3.h7w6 | DISFact.CtGraphs.GE.cycle_chain | UVClassifySE.lean:74 | Fields along a 5-cycle through the target (B62 (b) step 3b, as [R.15a.3.p3.h7o])
+R.15a.3.p3.h7w7 | DISFact.CtGraphs.huniq_of_chain | UVClassifySE.lean:118 | Half-edges determined by vertex and field, from a chain through `u` ([R.15a.3...
+R.15a.3.p3.h7w8 | DISFact.CtGraphs.GE.selfEnergy_outer | UVClassifySE.lean:134 | Outer lines of a self-energy entry (B62 (b) step 3b, as [R.15a.3.p3.h7d])
+R.15a.3.p3.h7w9 | DISFact.CtGraphs.GE.selfEnergy_finish | UVClassifySE.lean:310 | Self-energy skeletons from the chain (B62 (b) step 4, as [R.15a.3.p3.h7q])
+R.15a.3.p3.h7w10 | DISFact.CtGraphs.GE.selfEnergy_classify_core | UVClassifySE.lean:364 | A self-energy entry from its bubble (B62 (b) step 4, as [R.15a.3.p3.h7u])
+R.15a.3.p3.h7w11 | DISFact.CtGraphs.GE.selfEnergy_classify | UVClassifySE.lean:530 | Self-energy entries at `k = 2` (B62 (b), h4 (ii), as [R.15a.3.p3.h7v])
+R.15a.3.p3.h7w12 | DISFact.CtGraphs.GE.entry_classify | UVClassifySE.lean:574 | Classification of the `k = 2` entries (B62 (b), h4 (ii), B68 (a))
+R.15a.3.p3.h6y1 | DISFact.GE.qqg_legs | UVClassifyShape.lean:17 | Legs of a `qqg` vertex
+R.15a.3.p3.h6y2 | DISFact.GE.eq_of_gluon_qqg | UVClassifyShape.lean:38 | One gluon leg at a `qqg` vertex
+R.15a.3.p3.h6y6 | DISFact.GE.false_of_vertex_gluons_offLoop | UVClassifyShape.lean:65 | A vertex entry carries a gluon leg (B62 (b) step 3)
+R.15a.3.p3.h6y3 | DISFact.GE.gluon_pair_of_entry | UVClassifyShape.lean:203 | The gluon legs pair with each other (B62 (b) step 3a, B68 (a))
+R.15a.3.p3.h6y4 | DISFact.GE.qqg_leg_cases | UVClassifyShape.lean:269 | Fields at a `qqg` vertex
+R.15a.3.p3.h6y5 | DISFact.GE.targetLegs_of_entry | UVClassifyShape.lean:287 | Target legs of the no-counterterm `k = 2` graphs with an entry (B62 (b) step 3b)
+R.15a.3.p3.h6y7 | DISFact.GE.gluon_loop_of_entry | UVClassifyShape.lean:348 | The gluon line carries the entry loop (B62 (b) step 3)
+R.15a.3.p3.h6y8 | DISFact.GE.selfEnergy_quarkLine | UVClassifyShape.lean:386 | The quark line of a self-energy entry (B62 (b) step 3b)
+R.15a.3.p3.h6y9 | DISFact.GE.vertex_triangle | UVClassifyShape.lean:440 | The triangle of a vertex entry (B62 (b) step 3b)
+R.15a.3.p3.h6s | DISFact.GE.MomentumRouting.coordSet | UVClassifyTadpole.lean:18 | Coordinate half-edges of a routing
+R.15a.3.p3.h6s1 | DISFact.GE.MomentumRouting.mem_coordSet | UVClassifyTadpole.lean:27 | Membership in [R.15a.3.p3.h6s] `coordSet`
+R.15a.3.p3.h6s2 | DISFact.GE.MomentumRouting.pair_mem_coordSet | UVClassifyTadpole.lean:39 | [R.15a.3.p3.h6s] `coordSet` is closed under `pair`
+R.15a.3.p3.h6s3 | DISFact.GE.MomentumRouting.loopCoeff_of_mem_coordSet | UVClassifyTadpole.lean:47 | A half-edge of [R.15a.3.p3.h6s] `coordSet` carries a single loop with coeffic...
+R.15a.3.p3.h6s4 | DISFact.GE.MomentumRouting.loopCoeff_eq_single_of_mem_coordSet | UVClassifyTadpole.lean:55 | A half-edge of [R.15a.3.p3.h6s] `coordSet` carrying loop `u` carries exactly...
+R.15a.3.p3.h6s5 | DISFact.GE.MomentumRouting.not_mem_coordSet_of_loopCoeff_eq_zero | UVClassifyTadpole.lean:65 | A half-edge carrying no loop is outside [R.15a.3.p3.h6s] `coordSet`
+R.15a.3.p3.h6s6 | DISFact.GE.MomentumRouting.eq_or_pair_of_mem_coordSet | UVClassifyTadpole.lean:73 | Two half-edges of [R.15a.3.p3.h6s] `coordSet` with equal or opposite loop coe...
+R.15a.3.p3.h6s7 | DISFact.GE.MomentumRouting.card_coordSet | UVClassifyTadpole.lean:98 | Coordinate half-edges number twice the loops
+R.15a.3.p3.h6s8 | DISFact.GE.MomentumRouting.card_compl_coordSet_le | UVClassifyTadpole.lean:127 | Few non-coordinate half-edges
+R.15a.3.p3.h6s9 | DISFact.FieldKind.quarkLike_dual_iff | UVClassifyTadpole.lean:141 | Quark-likeness is invariant under `dual`
+R.15a.3.p3.h6s10 | DISFact.GE.current_legs | UVClassifyTadpole.lean:146 | Legs of a current vertex
+R.15a.3.p3.h6s11 | DISFact.GE.exists_gluon_of_qqg | UVClassifyTadpole.lean:166 | A `qqg` vertex has a gluon leg
+R.15a.3.p3.h6s12 | DISFact.GE.selfLine_third | UVClassifyTadpole.lean:183 | A self-line at a vertex of at most three legs (DIS graph, vertex not the target)
+R.15a.3.p3.h6s13 | DISFact.GE.exists_other_of_card_two | UVClassifyTadpole.lean:218 | The other leg of a two-legged vertex carries the opposite loop coefficients
+R.15a.3.p3.h6s14 | DISFact.GE.pair_vtx_ne_of_two | UVClassifyTadpole.lean:239 | A two-legged non-target vertex has no self-line (DIS graph; else it is a clos...
+R.15a.3.p3.h6s15 | DISFact.GE.not_both_coordSet | UVClassifyTadpole.lean:256 | A two-legged non-target vertex has a non-coordinate leg
+R.15a.3.p3.h6t | DISFact.GE.false_of_selfEnergy_tadpoles | UVClassifyTadpole.lean:273 | No two-tadpole shape (B62 (b), step 1; B68 (a))
+R.15a.3.p3.h6u | GE.qqg_of_selfEnergy | UVClassifyTadpole.lean:540 | Both `g_s` vertices are `qqg` for a self-energy entry (B62 (b), step 1)
+R.15a.3.p3.h6v1 | GE.legs_of_three | UVClassifyTadpole.lean:557 | Three legs
+R.15a.3.p3.h6v | GE.false_of_vertex_tadpole | UVClassifyTadpole.lean:583 | No vertex-entry tadpole (B62 (b), step 1; B68 (a))
+R.15a.3.p3.h6w | GE.qqg_of_entry | UVClassifyTadpole.lean:855 | Both `g_s` vertices are `qqg` (B62 (b), step 1 done)
+R.15a.3.p3.h6x | GE.noCt_entry_vertices | UVClassifyTadpole.lean:878 | Vertex set of the no-counterterm `k = 2` graphs with an entry (B62 (b), start...
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
