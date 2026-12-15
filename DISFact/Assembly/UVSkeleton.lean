@@ -1,4 +1,5 @@
 import DISFact.Assembly.CtGraphs
+import DISFact.Regions.Approximator
 
 /-!
 # The `k = 2` UV skeletons of p3 ([R.15a.3.p3] h4 (ii), B62)
@@ -364,6 +365,64 @@ theorem antiSelfEnergyRight_mem_disGraphs (f : Fin nf) :
       connected := h.1.wf.connected }
   · intro i _
     fin_cases i <;> trivial
+
+/-! ### Inflow loops on `vertexLeft` ([R.15a.3.p3] h4 (ii) (c), B62) -/
+
+/-- **[R.15a.3.p3.h4z9] Inflow loops of the target on `vertexLeft`:** for any routing, the inflow
+loops [RG.11.d3] of `A₀ = {0}` (the target) are the loops in the momentum of the target line
+`0`–`3` (the other `A₀`–`H` line `0`–`2` carries minus that momentum, by conservation at `0`). -/
+theorem inflowLoops_vertexLeft_target (f : Fin nf) (R : GE.MomentumRouting (vertexLeft f)) :
+    inflowLoops R {0} = Finset.univ.filter fun j => R.loopCoeff 3 j ≠ 0 := by
+  have hA : hardAttach (vertexLeft f) {0} = {3, 10} := by
+    ext h; fin_cases h <;> simp [hardAttach]
+  ext j
+  have c0 : R.loopCoeff 0 j + R.loopCoeff 1 j = 0 := by
+    have h := congrFun (R.cons_loop 0) j
+    simp only [FGraph.halfEdgesAt, Finset.sum_apply, Finset.sum_filter, Fin.sum_univ_succ,
+      Fin.sum_univ_zero] at h
+    simp at h
+    exact h
+  have p0 : R.loopCoeff 3 j = -R.loopCoeff 0 j := congrFun (R.pair_loop 0) j
+  have p1 : R.loopCoeff 10 j = -R.loopCoeff 1 j := congrFun (R.pair_loop 1) j
+  have h10 : R.loopCoeff 10 j = -R.loopCoeff 3 j := by rw [p0, p1]; linarith
+  simp only [inflowLoops, hA, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+    Finset.mem_singleton, exists_eq_or_imp, exists_eq_left, h10, neg_ne_zero, or_self]
+
+/-- **[R.15a.3.p3.h4z10] Inflow loops of target plus vertex on `vertexLeft`:** for any routing, the
+inflow loops [RG.11.d3] of `A₁ = {0, 3}` are all loops: a loop absent from the `A₁`–`H` lines
+`3`–`1`, `3`–`4` (gluon), `0`–`2` would be absent from every line, contradicting its coordinate
+half-edge. -/
+theorem inflowLoops_vertexLeft_targetVertex (f : Fin nf) (R : GE.MomentumRouting (vertexLeft f)) :
+    inflowLoops R {0, 3} = Finset.univ := by
+  have hA : hardAttach (vertexLeft f) {0, 3} = {6, 9, 10} := by
+    ext h; fin_cases h <;> simp [hardAttach]
+  ext j
+  simp only [inflowLoops, hA, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+    Finset.mem_singleton, exists_eq_or_imp, exists_eq_left, iff_true]
+  by_contra hj
+  simp only [not_or, not_not] at hj
+  obtain ⟨h6, h9, h10⟩ := hj
+  have cv : ∀ v : Fin 5, ∑ h ∈ (vertexLeft f).g.halfEdgesAt v, R.loopCoeff h j = 0 := fun v => by
+    rw [← Finset.sum_apply]; exact congrFun (R.cons_loop v) j
+  have c0 := cv 0
+  have c1 := cv 1
+  have c2 := cv 2
+  have c3 := cv 3
+  have c4 := cv 4
+  simp only [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, Fin.sum_univ_zero]
+    at c0 c1 c2 c3 c4
+  simp at c0 c1 c2 c3 c4
+  have p0 : R.loopCoeff 3 j = -R.loopCoeff 0 j := congrFun (R.pair_loop 0) j
+  have p1 : R.loopCoeff 10 j = -R.loopCoeff 1 j := congrFun (R.pair_loop 1) j
+  have p2 : R.loopCoeff 6 j = -R.loopCoeff 2 j := congrFun (R.pair_loop 2) j
+  have p4 : R.loopCoeff 9 j = -R.loopCoeff 4 j := congrFun (R.pair_loop 4) j
+  have p5 : R.loopCoeff 8 j = -R.loopCoeff 5 j := congrFun (R.pair_loop 5) j
+  have p7 : R.loopCoeff 11 j = -R.loopCoeff 7 j := congrFun (R.pair_loop 7) j
+  have hz : ∀ h, R.loopCoeff h j = 0 := by
+    intro h; fin_cases h <;> simp <;> omega
+  have hc := congrFun (R.coord_loop j) j
+  rw [hz, Pi.single_eq_same] at hc
+  exact zero_ne_one hc
 
 end CtGraphs
 

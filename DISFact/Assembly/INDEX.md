@@ -751,38 +751,42 @@ R.15a.3.p3.h2 | DISFact.remainderUVValueD_eq_sum_of_hasCt_false | UVCancelNonCt.
 R.15a.3.p3.h3 | DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder | UVCancelNonCt.lean:135 | The low-order case of [R.15a.3.p3]
 R.15a.3.p3.h5a | DISFact.uvSubValueD_congr | UVCancelTwo.lean:34 | Congruence of one UV subtraction value
 R.15a.3.p3.h5b | DISFact.uvSubValueD_eq_zero_of_not_integrable | UVCancelTwo.lean:47 | Non-integrable `l⁺` integrand, value `0`
-R.15a.3.E.h3 | DISFact.ct_oneLoop_eq_msbarDelta2 | UVCancelTwo.lean:60 | One-loop counterterm residues (counterterm side of the residue identity, B62...
-R.15a.3.p3.h4a | DISFact.GE.exists_gVertex_pair_on_loop_of_selfEnergy | UVCancelTwo.lean:75 | Both `g_s` vertices of a quark self-energy entry lie on its loop (the method...
-R.15a.3.p3.h4c | DISFact.GE.uvSub_kind_ne_vertex_of_loop | UVCancelTwo.lean:256 | No current-vertex UV entry with one `g_s` vertex on its loop (the method of [...
-R.15a.3.p3.h4b | DISFact.gVertex_on_loop_of_selfEnergy_two | UVCancelTwo.lean:447 | At `k = 2` every `g_s` vertex lies on a self-energy entry's loop
-R.15a.3.p3.h4d | DISFact.gVertex_on_loop_two | UVCancelTwo.lean:480 | At `k = 2` every `g_s` vertex lies on the loop of every UV entry
-R.15a.3.p3.h4e | DISFact.GE.uvSubsOf_eq_of_loop_eq | UVCancelTwo.lean:516 | An entry is determined by its loop
-R.15a.3.p3.h4f | DISFact.GE.mem_of_closed | UVCancelTwo.lean:538 | Closed vertex sets are everything
-R.15a.3.p3.h4g | DISFact.GE.MomentumRouting.exists_ne_loopCoeff_ne_zero | UVCancelTwo.lean:551 | A loop momentum never ends at a vertex
-R.15a.3.p3.h4h | DISFact.GE.MomentumRouting.coord_sep | UVCancelTwo.lean:569 | The coordinate half-edge separates loops
-R.15a.3.p3.h4i | DISFact.GE.uvSubsOf_loop_ne_target | UVCancelTwo.lean:577 | Entry loops avoid the target
-R.15a.3.p3.h4j | DISFact.GE.MomentumRouting.loopCoeff_ne_zero_of_card_two | UVCancelTwo.lean:606 | A two-legged vertex on a loop carries it on both legs
-R.15a.3.p3.h4k | DISFact.GE.even_card_of_pair_closed | UVCancelTwo.lean:622 | Pair-closed half-edge sets are even
-R.15a.3.p3.h4l | DISFact.GE.false_of_closed_cover | UVCancelTwo.lean:645 | A covered, target-free half-edge set is empty
-R.15a.3.p3.h4m | DISFact.GE.exists_uncovered_of_two_entries | UVCancelTwo.lean:662 | Two entries leave a half-edge uncovered at a vertex of valence `≠ 2`
-R.15a.3.p3.h4n | DISFact.GE.card_halfEdgesAt_le_gPower_add_two | UVCancelTwo.lean:692 | Valence bound by the `g_s` power
-R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:719 | At `k = 2` two loops of entries meet each vertex of valence `≠ 2` in exactly...
-R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:848 | At `k = 2` all UV entries share one loop (B62, h4 (i))
-R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:939 | At `k = 2` there is at most one UV entry (B62, h4 (i))
-R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:952 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
-R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:23 | Vertex-correction handbag on the left for flavor `f`
-R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:38 | Self-energy handbag on the left for flavor `f`
-R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:51 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h4u | DISFact.CtGraphs.selfEnergyLeft_mem_disGraphs | UVSkeleton.lean:90 | The left self-energy handbag is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h4v | DISFact.CtGraphs.vertexRight | UVSkeleton.lean:132 | Vertex-correction handbag on the right for flavor `f`
-R.15a.3.p3.h4w | DISFact.CtGraphs.selfEnergyRight | UVSkeleton.lean:147 | Self-energy handbag on the right for flavor `f`
-R.15a.3.p3.h4x | DISFact.CtGraphs.vertexRight_mem_disGraphs | UVSkeleton.lean:161 | The right vertex-correction handbag is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h4y | DISFact.CtGraphs.selfEnergyRight_mem_disGraphs | UVSkeleton.lean:200 | The right self-energy handbag is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h4z1 | DISFact.CtGraphs.antiVertexLeft | UVSkeleton.lean:241 | Antiquark-flow `vertexLeft` for flavor `f`
-R.15a.3.p3.h4z2 | DISFact.CtGraphs.antiSelfEnergyLeft | UVSkeleton.lean:247 | Antiquark-flow `selfEnergyLeft` for flavor `f`
-R.15a.3.p3.h4z3 | DISFact.CtGraphs.antiVertexRight | UVSkeleton.lean:253 | Antiquark-flow `vertexRight` for flavor `f`
-R.15a.3.p3.h4z4 | DISFact.CtGraphs.antiSelfEnergyRight | UVSkeleton.lean:259 | Antiquark-flow `selfEnergyRight` for flavor `f`
-R.15a.3.p3.h4z5 | DISFact.CtGraphs.antiVertexLeft_mem_disGraphs | UVSkeleton.lean:265 | The antiquark-flow graph [R.15a.3.p3.h4z1] is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h4z6 | DISFact.CtGraphs.antiSelfEnergyLeft_mem_disGraphs | UVSkeleton.lean:291 | The antiquark-flow graph [R.15a.3.p3.h4z2] is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h4z7 | DISFact.CtGraphs.antiVertexRight_mem_disGraphs | UVSkeleton.lean:317 | The antiquark-flow graph [R.15a.3.p3.h4z3] is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h4z8 | DISFact.CtGraphs.antiSelfEnergyRight_mem_disGraphs | UVSkeleton.lean:343 | The antiquark-flow graph [R.15a.3.p3.h4z4] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h5d | DISFact.uvSubtraction_congr_of_tendsto | UVCancelTwo.lean:60 | The subtraction [G.35s.d8] sees only the UV coefficients
+R.15a.3.p3.h5e | DISFact.uvSubValueD_congr_of_tendsto | UVCancelTwo.lean:99 | Congruence of one UV subtraction value by UV coefficients
+R.15a.3.E.h3 | DISFact.ct_oneLoop_eq_msbarDelta2 | UVCancelTwo.lean:121 | One-loop counterterm residues (counterterm side of the residue identity, B62...
+R.15a.3.p3.h4a | DISFact.GE.exists_gVertex_pair_on_loop_of_selfEnergy | UVCancelTwo.lean:136 | Both `g_s` vertices of a quark self-energy entry lie on its loop (the method...
+R.15a.3.p3.h4c | DISFact.GE.uvSub_kind_ne_vertex_of_loop | UVCancelTwo.lean:317 | No current-vertex UV entry with one `g_s` vertex on its loop (the method of [...
+R.15a.3.p3.h4b | DISFact.gVertex_on_loop_of_selfEnergy_two | UVCancelTwo.lean:508 | At `k = 2` every `g_s` vertex lies on a self-energy entry's loop
+R.15a.3.p3.h4d | DISFact.gVertex_on_loop_two | UVCancelTwo.lean:541 | At `k = 2` every `g_s` vertex lies on the loop of every UV entry
+R.15a.3.p3.h4e | DISFact.GE.uvSubsOf_eq_of_loop_eq | UVCancelTwo.lean:577 | An entry is determined by its loop
+R.15a.3.p3.h4f | DISFact.GE.mem_of_closed | UVCancelTwo.lean:599 | Closed vertex sets are everything
+R.15a.3.p3.h4g | DISFact.GE.MomentumRouting.exists_ne_loopCoeff_ne_zero | UVCancelTwo.lean:612 | A loop momentum never ends at a vertex
+R.15a.3.p3.h4h | DISFact.GE.MomentumRouting.coord_sep | UVCancelTwo.lean:630 | The coordinate half-edge separates loops
+R.15a.3.p3.h4i | DISFact.GE.uvSubsOf_loop_ne_target | UVCancelTwo.lean:638 | Entry loops avoid the target
+R.15a.3.p3.h4j | DISFact.GE.MomentumRouting.loopCoeff_ne_zero_of_card_two | UVCancelTwo.lean:667 | A two-legged vertex on a loop carries it on both legs
+R.15a.3.p3.h4k | DISFact.GE.even_card_of_pair_closed | UVCancelTwo.lean:683 | Pair-closed half-edge sets are even
+R.15a.3.p3.h4l | DISFact.GE.false_of_closed_cover | UVCancelTwo.lean:706 | A covered, target-free half-edge set is empty
+R.15a.3.p3.h4m | DISFact.GE.exists_uncovered_of_two_entries | UVCancelTwo.lean:723 | Two entries leave a half-edge uncovered at a vertex of valence `≠ 2`
+R.15a.3.p3.h4n | DISFact.GE.card_halfEdgesAt_le_gPower_add_two | UVCancelTwo.lean:753 | Valence bound by the `g_s` power
+R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:780 | At `k = 2` two loops of entries meet each vertex of valence `≠ 2` in exactly...
+R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:909 | At `k = 2` all UV entries share one loop (B62, h4 (i))
+R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:1000 | At `k = 2` there is at most one UV entry (B62, h4 (i))
+R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:1013 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
+R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
+R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
+R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4u | DISFact.CtGraphs.selfEnergyLeft_mem_disGraphs | UVSkeleton.lean:91 | The left self-energy handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4v | DISFact.CtGraphs.vertexRight | UVSkeleton.lean:133 | Vertex-correction handbag on the right for flavor `f`
+R.15a.3.p3.h4w | DISFact.CtGraphs.selfEnergyRight | UVSkeleton.lean:148 | Self-energy handbag on the right for flavor `f`
+R.15a.3.p3.h4x | DISFact.CtGraphs.vertexRight_mem_disGraphs | UVSkeleton.lean:162 | The right vertex-correction handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4y | DISFact.CtGraphs.selfEnergyRight_mem_disGraphs | UVSkeleton.lean:201 | The right self-energy handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z1 | DISFact.CtGraphs.antiVertexLeft | UVSkeleton.lean:242 | Antiquark-flow `vertexLeft` for flavor `f`
+R.15a.3.p3.h4z2 | DISFact.CtGraphs.antiSelfEnergyLeft | UVSkeleton.lean:248 | Antiquark-flow `selfEnergyLeft` for flavor `f`
+R.15a.3.p3.h4z3 | DISFact.CtGraphs.antiVertexRight | UVSkeleton.lean:254 | Antiquark-flow `vertexRight` for flavor `f`
+R.15a.3.p3.h4z4 | DISFact.CtGraphs.antiSelfEnergyRight | UVSkeleton.lean:260 | Antiquark-flow `selfEnergyRight` for flavor `f`
+R.15a.3.p3.h4z5 | DISFact.CtGraphs.antiVertexLeft_mem_disGraphs | UVSkeleton.lean:266 | The antiquark-flow graph [R.15a.3.p3.h4z1] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z6 | DISFact.CtGraphs.antiSelfEnergyLeft_mem_disGraphs | UVSkeleton.lean:292 | The antiquark-flow graph [R.15a.3.p3.h4z2] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z7 | DISFact.CtGraphs.antiVertexRight_mem_disGraphs | UVSkeleton.lean:318 | The antiquark-flow graph [R.15a.3.p3.h4z3] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z8 | DISFact.CtGraphs.antiSelfEnergyRight_mem_disGraphs | UVSkeleton.lean:344 | The antiquark-flow graph [R.15a.3.p3.h4z4] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z9 | DISFact.CtGraphs.inflowLoops_vertexLeft_target | UVSkeleton.lean:374 | Inflow loops of the target on `vertexLeft`
+R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexLeft_targetVertex | UVSkeleton.lean:395 | Inflow loops of target plus vertex on `vertexLeft`

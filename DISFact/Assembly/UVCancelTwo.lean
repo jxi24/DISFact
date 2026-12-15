@@ -52,6 +52,67 @@ theorem uvSubValueD_eq_zero_of_not_integrable (D : DimReg) {Γ : CutGraph th.nf}
     uvSubValueD D t u ε = 0 := by
   rw [uvSubValueD, integral_eq_zero_of_ae (h.mono fun b hb => integral_undef hb), mul_zero]
 
+/-- **[R.15a.3.p3.h5d] The subtraction [G.35s.d8] sees only the UV coefficients:** if for every
+`ε` the input `F ε` has a degree-0 limit `L ε` and a `t⁻¹` coefficient `A ε` at `t → ∞`, and
+`t (F ε t − G ε t) → 0`, then `F` and `G` have the same subtraction term. The reduction of the
+cancellation lemma for `T₁V`, `T₀T₁V` (B62, lead ruling 2026-12-15): their [GE.E30a] inputs have
+equal UV coefficients `u⁰–u²`; the `O(u³)` difference is UV-finite and belongs to the remainder. -/
+theorem uvSubtraction_congr_of_tendsto {F G : ℂ → ℝ → ℂ} {L A : ℂ → ℂ}
+    (hL : ∀ ε, Tendsto (F ε) atTop (𝓝 (L ε)))
+    (hA : ∀ ε, Tendsto (fun t : ℝ => (t : ℂ) * (F ε t - L ε)) atTop (𝓝 (A ε)))
+    (hFG : ∀ ε, Tendsto (fun t : ℝ => (t : ℂ) * (F ε t - G ε t)) atTop (𝓝 0))
+    (μ : ℝ) (ε : ℂ) (t : ℝ) :
+    uvSubtraction F μ ε t = uvSubtraction G μ ε t := by
+  have hinv : Tendsto (fun t : ℝ => ((t : ℂ))⁻¹) atTop (𝓝 0) := by
+    have h := (Complex.continuous_ofReal.tendsto 0).comp (tendsto_inv_atTop_zero (𝕜 := ℝ))
+    simpa [Function.comp_def] using h
+  have hG : ∀ ε, Tendsto (G ε) atTop (𝓝 (L ε)) := by
+    intro ε
+    have h0 : Tendsto (fun t : ℝ => F ε t - G ε t) atTop (𝓝 0) := by
+      have h := hinv.mul (hFG ε)
+      rw [zero_mul] at h
+      refine h.congr' ?_
+      filter_upwards [eventually_ne_atTop 0] with t ht
+      have : (t : ℂ) ≠ 0 := by exact_mod_cast ht
+      field_simp
+    simpa using (hL ε).sub h0
+  have hGA : ∀ ε, Tendsto (fun t : ℝ => (t : ℂ) * (G ε t - L ε)) atTop (𝓝 (A ε)) := by
+    intro ε
+    have h := (hA ε).sub (hFG ε)
+    rw [sub_zero] at h
+    exact h.congr fun t => by ring
+  have hlF : ∀ ε, uvLead (F ε) = L ε := fun ε => (hL ε).limUnder_eq
+  have hlG : ∀ ε, uvLead (G ε) = L ε := fun ε => (hG ε).limUnder_eq
+  have hcF : ∀ ε, uvLogCoeff (F ε) = A ε := fun ε => by
+    rw [uvLogCoeff, hlF]; exact (hA ε).limUnder_eq
+  have hcG : ∀ ε, uvLogCoeff (G ε) = A ε := fun ε => by
+    rw [uvLogCoeff, hlG]; exact (hGA ε).limUnder_eq
+  have hC : uvCompensator F = uvCompensator G := by
+    simp only [uvCompensator, hcF, hcG]
+  simp only [uvSubtraction, hlF, hlG, hcF, hcG, hC]
+
+/-- **[R.15a.3.p3.h5e] Congruence of one UV subtraction value by UV coefficients:** two terms of
+the same graph with the same scale `μ` and pinned plus components [GE.E31a], whose [GE.E30a] inputs
+on loop `u` have, at every `ℓ`, the same UV coefficients in the sense of [R.15a.3.p3.h5d], have the
+same value [R.15a.d1a] for every `ε`. The form in which the `T₁V`/`T₀T₁V` cancellation lemma (B62,
+lead ruling 2026-12-15) enters next to the uses of [R.15a.3.p3.h5b]. -/
+theorem uvSubValueD_congr_of_tendsto (D : DimReg) {Γ : CutGraph th.nf} {t t' : GE.Term Γ}
+    (u : Fin Γ.g.loops) (hμ : t.kin.μ = t'.kin.μ) (hpin : ∀ k, GE.pinPlus t k = GE.pinPlus t' k)
+    (hbar : ∀ ℓ, ∃ L A : ℂ → ℂ, (∀ ε, Tendsto (GE.uvBarInput t u ℓ ε) atTop (𝓝 (L ε))) ∧
+      (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t u ℓ ε s - L ε)) atTop (𝓝 (A ε))) ∧
+      ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t u ℓ ε s - GE.uvBarInput t' u ℓ ε s))
+        atTop (𝓝 0))
+    (ε : ℂ) :
+    uvSubValueD D t u ε = uvSubValueD D t' u ε := by
+  have key : ∀ ℓ μ ε s, uvSubtraction (GE.uvBarInput t u ℓ) μ ε s =
+      uvSubtraction (GE.uvBarInput t' u ℓ) μ ε s := by
+    intro ℓ μ ε s
+    obtain ⟨L, A, h1, h2, h3⟩ := hbar ℓ
+    exact uvSubtraction_congr_of_tendsto h1 h2 h3 μ ε s
+  have hpin' : (fun k : {k // k ≠ u} => GE.pinPlus t k.1) =
+      fun k : {k // k ≠ u} => GE.pinPlus t' k.1 := funext fun k => hpin k.1
+  simp only [uvSubValueD, hμ, hpin', key]
+
 /-- **[R.15a.3.E.h3] One-loop counterterm residues** (counterterm side of the residue identity,
 B62 step 3, B67 "Scope of E"): for a valid MS-bar scheme (H2) that is finite for a target through
 any order (its `se_finite` field, [H1.fin]), the one-loop current and quark-field counterterms of
