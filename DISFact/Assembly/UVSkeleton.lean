@@ -236,6 +236,135 @@ theorem selfEnergyRight_mem_disGraphs (f : Fin nf) : selfEnergyRight f ∈ disGr
         ⟨by simp, by simp, 6, rfl, rfl⟩⟩
       · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 6, rfl, rfl⟩⟩ }
 
+/-- **[R.15a.3.p3.h4z1] Antiquark-flow `vertexLeft`** for flavor `f`: [R.15a.3.p3.h4r] with every
+field replaced by its `dual` (same vertices, pairing and sides), as [R.15a.3.c10]. -/
+abbrev antiVertexLeft (f : Fin nf) : CutGraph nf :=
+  ⟨{ (vertexLeft f).g with field := fun h => ((vertexLeft f).g.field h).dual },
+    (vertexLeft f).side⟩
+
+/-- **[R.15a.3.p3.h4z2] Antiquark-flow `selfEnergyLeft`** for flavor `f`: [R.15a.3.p3.h4s] with
+every field replaced by its `dual` (same vertices, pairing and sides), as [R.15a.3.c10]. -/
+abbrev antiSelfEnergyLeft (f : Fin nf) : CutGraph nf :=
+  ⟨{ (selfEnergyLeft f).g with field := fun h => ((selfEnergyLeft f).g.field h).dual },
+    (selfEnergyLeft f).side⟩
+
+/-- **[R.15a.3.p3.h4z3] Antiquark-flow `vertexRight`** for flavor `f`: [R.15a.3.p3.h4v] with every
+field replaced by its `dual` (same vertices, pairing and sides), as [R.15a.3.c10]. -/
+abbrev antiVertexRight (f : Fin nf) : CutGraph nf :=
+  ⟨{ (vertexRight f).g with field := fun h => ((vertexRight f).g.field h).dual },
+    (vertexRight f).side⟩
+
+/-- **[R.15a.3.p3.h4z4] Antiquark-flow `selfEnergyRight`** for flavor `f`: [R.15a.3.p3.h4w] with
+every field replaced by its `dual` (same vertices, pairing and sides), as [R.15a.3.c10]. -/
+abbrev antiSelfEnergyRight (f : Fin nf) : CutGraph nf :=
+  ⟨{ (selfEnergyRight f).g with field := fun h => ((selfEnergyRight f).g.field h).dual },
+    (selfEnergyRight f).side⟩
+
+/-- **[R.15a.3.p3.h4z5]** The antiquark-flow graph [R.15a.3.p3.h4z1] is a DIS cut graph with `gPower
+= 2`. -/
+theorem antiVertexLeft_mem_disGraphs (f : Fin nf) : antiVertexLeft f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    vertexLeft_mem_disGraphs f : (vertexLeft f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          first
+          | (change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+          | (change ({.antiquark f, .quark f, .gluon} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+/-- **[R.15a.3.p3.h4z6]** The antiquark-flow graph [R.15a.3.p3.h4z2] is a DIS cut graph with `gPower
+= 2`. -/
+theorem antiSelfEnergyLeft_mem_disGraphs (f : Fin nf) : antiSelfEnergyLeft f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    selfEnergyLeft_mem_disGraphs f : (selfEnergyLeft f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          first
+          | (change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+          | (change ({.antiquark f, .quark f, .gluon} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+/-- **[R.15a.3.p3.h4z7]** The antiquark-flow graph [R.15a.3.p3.h4z3] is a DIS cut graph with `gPower
+= 2`. -/
+theorem antiVertexRight_mem_disGraphs (f : Fin nf) : antiVertexRight f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    vertexRight_mem_disGraphs f : (vertexRight f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          first
+          | (change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+          | (change ({.antiquark f, .quark f, .gluon} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+/-- **[R.15a.3.p3.h4z8]** The antiquark-flow graph [R.15a.3.p3.h4z4] is a DIS cut graph with `gPower
+= 2`. -/
+theorem antiSelfEnergyRight_mem_disGraphs (f : Fin nf) :
+    antiSelfEnergyRight f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    selfEnergyRight_mem_disGraphs f : (selfEnergyRight f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          first
+          | (change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+          | (change ({.antiquark f, .quark f, .gluon} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
 end CtGraphs
 
 end DISFact

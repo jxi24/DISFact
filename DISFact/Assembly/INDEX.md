@@ -778,3 +778,11 @@ R.15a.3.p3.h4v | DISFact.CtGraphs.vertexRight | UVSkeleton.lean:132 | Vertex-cor
 R.15a.3.p3.h4w | DISFact.CtGraphs.selfEnergyRight | UVSkeleton.lean:147 | Self-energy handbag on the right for flavor `f`
 R.15a.3.p3.h4x | DISFact.CtGraphs.vertexRight_mem_disGraphs | UVSkeleton.lean:161 | The right vertex-correction handbag is a DIS cut graph with `gPower = 2`
 R.15a.3.p3.h4y | DISFact.CtGraphs.selfEnergyRight_mem_disGraphs | UVSkeleton.lean:200 | The right self-energy handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z1 | DISFact.CtGraphs.antiVertexLeft | UVSkeleton.lean:241 | Antiquark-flow `vertexLeft` for flavor `f`
+R.15a.3.p3.h4z2 | DISFact.CtGraphs.antiSelfEnergyLeft | UVSkeleton.lean:247 | Antiquark-flow `selfEnergyLeft` for flavor `f`
+R.15a.3.p3.h4z3 | DISFact.CtGraphs.antiVertexRight | UVSkeleton.lean:253 | Antiquark-flow `vertexRight` for flavor `f`
+R.15a.3.p3.h4z4 | DISFact.CtGraphs.antiSelfEnergyRight | UVSkeleton.lean:259 | Antiquark-flow `selfEnergyRight` for flavor `f`
+R.15a.3.p3.h4z5 | DISFact.CtGraphs.antiVertexLeft_mem_disGraphs | UVSkeleton.lean:265 | The antiquark-flow graph [R.15a.3.p3.h4z1] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z6 | DISFact.CtGraphs.antiSelfEnergyLeft_mem_disGraphs | UVSkeleton.lean:291 | The antiquark-flow graph [R.15a.3.p3.h4z2] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z7 | DISFact.CtGraphs.antiVertexRight_mem_disGraphs | UVSkeleton.lean:317 | The antiquark-flow graph [R.15a.3.p3.h4z3] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z8 | DISFact.CtGraphs.antiSelfEnergyRight_mem_disGraphs | UVSkeleton.lean:343 | The antiquark-flow graph [R.15a.3.p3.h4z4] is a DIS cut graph with `gPower = 2`
