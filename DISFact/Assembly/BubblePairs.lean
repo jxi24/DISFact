@@ -76,4 +76,148 @@ theorem regionRemainderExpr_pairGluonWF (th : QCDTheory) (ct : CounterTerms th.n
     Subtraction.remainder_mem S _ hT hΓ
   exact fun u hu => (Finsupp.mem_supported ℂ _).mp hmem hu
 
+/-- **[R.15c.1.h180]** At order at most one, a region cannot have gluon attachments on
+both hard sides. Each hard end would be an inner vertex carrying a power of the coupling. -/
+theorem no_opposite_gluonAttach_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hk : Γ.g.gPower ≤ 1) (r : Region Γ) {gl gr : Fin Γ.g.nH}
+    (hl : gl ∈ gluonAttach Γ r.A true) (hr : gr ∈ gluonAttach Γ r.A false) : False := by
+  have hardEnd (s : Bool) (e : Fin Γ.g.nH) (he : e ∈ gluonAttach Γ r.A s) :
+      Γ.Inner (Γ.g.vtx (Γ.g.pair e)) ∧ Γ.side (Γ.g.vtx (Γ.g.pair e)) = s := by
+    simp only [gluonAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ,
+      true_and] at he
+    refine ⟨⟨fun ht => he.1.2.1 (r.property.target_mem _ ht), ?_⟩, he.1.2.2⟩
+    cases hp : (Γ.g.kind (Γ.g.vtx (Γ.g.pair e))).photonFlavor with
+    | none => rfl
+    | some f =>
+      have hq := CutGraph.isQuarkLike_of_photon hD.wf hp (e := e) rfl
+      simp [he.2, CutGraph.isQuarkLike] at hq
+  obtain ⟨il, sl⟩ := hardEnd true gl hl
+  obtain ⟨ir, sr⟩ := hardEnd false gr hr
+  have hne : Γ.g.vtx (Γ.g.pair gl) ≠ Γ.g.vtx (Γ.g.pair gr) := by
+    intro h
+    simp [h, sr] at sl
+  have := GE.two_le_gPower_of_ne hne (hD.one_le_gPower_of_inner il)
+    (hD.one_le_gPower_of_inner ir)
+  omega
+
+/-- **[R.15c.1.h181]** The number of quark attachments on the two sides together is even.
+Each hard vertex has even quark degree, and each internal hard quark line contributes twice. -/
+theorem even_card_quarkAttach {Γ : CutGraph nf} (hD : Γ.IsDIS) (r : Region Γ) :
+    Even ((quarkAttach Γ r.A true).card + (quarkAttach Γ r.A false).card) := by
+  classical
+  let q := Finset.univ.filter fun h => (Γ.g.field h).quarkLike = true
+  let hard := q.filter fun h => Γ.g.vtx h ∈ r.Aᶜ
+  have hhard : Even hard.card := by
+    rw [show hard.card = _ from
+      (Finset.sum_card_fiberwise_eq_card_filter q r.Aᶜ Γ.g.vtx).symm]
+    apply Finset.even_sum
+    intro v hv
+    have hnt : Γ.g.kind v ≠ .target := fun h => (Finset.mem_compl.mp hv) (r.property.target_mem v h)
+    obtain ⟨sig, hs, -⟩ := VertexKind.signature_card_le _ hnt
+    have hf : q.filter (fun h => Γ.g.vtx h = v) =
+        (Γ.g.halfEdgesAt v).filter fun h => (Γ.g.field h).quarkLike = true := by
+      ext h
+      simp [q, FGraph.halfEdgesAt, and_comm]
+    rw [hf, FGraph.card_filter_quarkLike hD.wf hs (hD.no_pdfOp _), Nat.even_iff]
+    exact ((Γ.g.kind v).quarkLike_facts hs (hD.wf.ct_pos v) (hD.no_pdfOp v)).1
+  let inside := hard.filter fun h => Γ.g.vtx (Γ.g.pair h) ∉ r.A
+  let boundary := hard.filter fun h => Γ.g.vtx (Γ.g.pair h) ∈ r.A
+  let swap := Function.Involutive.toPerm _ Γ.g.pair_invol
+  have hpart : inside.card + boundary.card = hard.card := by
+    simpa [inside, boundary] using Finset.card_filter_add_card_filter_not
+      (s := hard) (fun h => Γ.g.vtx (Γ.g.pair h) ∉ r.A)
+  have hi : Even inside.card := by
+    let smaller := fun h => h < Γ.g.pair h
+    have heq : (inside.filter smaller).card = (inside.filter fun h => ¬ smaller h).card := by
+      apply Finset.card_equiv swap
+      intro h
+      have hne := hD.wf.no_external h
+      simp only [swap, Function.Involutive.coe_toPerm, smaller, inside, hard, q,
+        Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_compl, Γ.g.pair_invol,
+        hD.wf.dual, FieldKind.quarkLike_dual]
+      grind
+    have hc := Finset.card_filter_add_card_filter_not (s := inside) smaller
+    exact ⟨_, hc.symm.trans (congrArg ((inside.filter smaller).card + ·) heq.symm)⟩
+  have hb (s : Bool) : (quarkAttach Γ r.A s).card =
+      (boundary.filter fun h => Γ.side (Γ.g.vtx h) = s).card := by
+    apply Finset.card_equiv swap
+    intro h
+    simp only [swap, Function.Involutive.coe_toPerm, boundary, hard, q, quarkAttach,
+      CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_compl,
+      Γ.g.pair_invol, hD.wf.dual, FieldKind.quarkLike_dual]
+    cases Γ.g.field h <;> simp [CutGraph.isQuarkLike, FieldKind.quarkLike] <;> tauto
+  rw [hb, hb]
+  have hc := Finset.card_filter_add_card_filter_not (s := boundary) (fun h => Γ.side (Γ.g.vtx h) = true)
+  simp only [Bool.not_eq_true] at hc
+  rw [hc, Nat.even_iff]
+  rw [Nat.even_iff] at hi hhard
+  omega
+
+/-- **[R.15c.1.h182]** Each side of a low-order DIS region has exactly one quark attachment.
+The two counts are at most one and have even sum. If both vanished, both sides would
+have a gluon attachment, excluded by [R.15c.1.h180]. -/
+theorem quarkAttach_card_one_lowOrder {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (r : Region Γ) (s : Bool) : (quarkAttach Γ r.A s).card = 1 := by
+  have hle (b : Bool) : (quarkAttach Γ r.A b).card ≤ 1 := by
+    apply Finset.card_le_one.2
+    intro x hx y hy
+    obtain ⟨hx, hqx⟩ := Finset.mem_filter.mp hx
+    obtain ⟨hy, hqy⟩ := Finset.mem_filter.mp hy
+    exact r.property.attach_one_quark b x hx y hy hqx hqy
+  have hg (b : Bool) (hz : (quarkAttach Γ r.A b).card = 0) : (gluonAttach Γ r.A b).Nonempty := by
+    obtain ⟨h, hh⟩ := r.property.attach_nonempty b
+    have hnq : ¬ CutGraph.isQuarkLike (Γ.g.field h) := by
+      intro hq
+      have hm : h ∈ quarkAttach Γ r.A b := Finset.mem_filter.mpr ⟨hh, hq⟩
+      simp [Finset.card_eq_zero.mp hz] at hm
+    have hp := r.property.attach_parton b h hh
+    exact ⟨h, Finset.mem_filter.mpr ⟨hh, by
+      cases he : Γ.g.field h <;> simp_all [CutGraph.isQuarkLike, CutGraph.isParton]⟩⟩
+  have hpos : ¬ ((quarkAttach Γ r.A true).card = 0 ∧ (quarkAttach Γ r.A false).card = 0) := by
+    rintro ⟨hl, hr⟩
+    obtain ⟨gl, hgl⟩ := hg true hl
+    obtain ⟨gr, hgr⟩ := hg false hr
+    exact no_opposite_gluonAttach_lowOrder hD hk r hgl hgr
+  obtain ⟨n, hn⟩ := even_card_quarkAttach hD r
+  have hl := hle true
+  have hr := hle false
+  cases s <;> omega
+
+/-- **[R.15c.1.h183]** A low-order DIS remainder term is the base graph term or carries
+the single quark pair of some region. B65 (n) preserves its ends under further approximations. -/
+theorem regionRemainderExpr_pairProj_lowOrder (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting Γ} (hR : GE.routing Γ = some R)
+    {u : GE.Term Γ} (hu : u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support) :
+    u = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R } ∨
+      ∃ (r : Region Γ) hl hr, u.pairProj = [.quark hl hr] ∧
+        hl ∈ quarkAttach Γ r.A true ∧ hr ∈ quarkAttach Γ r.A false := by
+  classical
+  let projected (ps : List (GE.PairProj Γ)) := ∃ (r : Region Γ) hl hr,
+    ps = [.quark hl hr] ∧ hl ∈ quarkAttach Γ r.A true ∧ hr ∈ quarkAttach Γ r.A false
+  let base := { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R }
+  let P : Set (GE.Term Γ) := {t | t = base ∨ projected t.pairProj}
+  let S := Finsupp.supported ℂ ℂ P
+  have step (r : Region Γ) (t : GE.Term Γ) (ht : t ∈ P) : approxTerm r.A t ∈ S := by
+    obtain ⟨hl, hL⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD hk r true)
+    obtain ⟨hr, hR'⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD hk r false)
+    simp only [approxTerm, hL, hR', Finset.toList_singleton]
+    apply Finsupp.single_mem_supported
+    right
+    change projected (if t.pairProj.isEmpty then _ else t.pairProj)
+    split
+    · exact ⟨r, hl, hr, rfl, by simp [hL], by simp [hR']⟩
+    · rcases ht with rfl | h
+      · contradiction
+      · exact h
+  have hA (r : Region Γ) (m : GE.GraphExpr Γ) (hm : m ∈ S) : approx T Γ r x Q m ∈ S := by
+    rw [approx, Finsupp.linearCombination_apply]
+    exact S.sum_mem fun t ht => S.smul_mem _ (step r t ((Finsupp.mem_supported ℂ m).mp hm ht))
+  have hbase : GE.disExpr th ct T Γ i x Q μr ∈ S := by
+    rw [GE.disExpr, hR]
+    exact Finsupp.single_mem_supported ℂ _ (Or.inl rfl)
+  have hrem : regionRemainderExpr th ct T Γ i x Q μr ∈ S :=
+    Subtraction.remainder_mem S.toAddSubgroup _ hA hbase
+  exact (Finsupp.mem_supported ℂ _).mp hrem hu
+
 end DISFact
