@@ -101,4 +101,36 @@ theorem vertexLeft_ltCoeff_T0T1V (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (Ct
   rw [show b.route.loopCoeff 2 j = -b.route.loopCoeff 4 j by omega]
   ring
 
+/-- **[R.15a.3.p3.h5zz5] `ltCoeff` of the lines `3`–`1`, `3`–`4` at the `uvBarInput` direction**
+(`dir = Pi.single u 1`, [GE.E29]): on `T₀T₁V` it is the loop coefficient of `u` unless `u` flows in
+through the target line `0`–`3` ([R.15a.3.p3.h4z9]), where it vanishes; on `T₁V` (no substitution on
+these lines) it is the loop coefficient. -/
+theorem vertexLeft_ltCoeff_single (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (hbl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
+    (u : Fin (CtGraphs.vertexLeft f).g.loops) (h : Fin 12) (hh : h ∈ ({2, 4} : Finset (Fin 12))) :
+    GE.ltCoeff t₂ (Pi.single u 1) h =
+        (if b.route.loopCoeff 3 u = 0 then (b.route.loopCoeff h u : ℂ) else 0) ∧
+      GE.ltCoeff t₁ (Pi.single u 1) h = (b.route.loopCoeff h u : ℂ) := by
+  have e := vertexLeft_nested_term f hb h₀ h₁ h₂
+  have l1 := (approxTerm_support_subs _ b t₁ h₁).2
+  obtain ⟨r0, -⟩ := approxTerm_support_fields _ b t₀ h₀
+  obtain ⟨r1, -⟩ := approxTerm_support_fields _ b t₁ h₁
+  obtain ⟨r2, -⟩ := approxTerm_support_fields _ t₀ t₂ h₂
+  have hcid : ∀ σ : GE.MomSub (CtGraphs.vertexLeft f), σ.comp (GE.MomSub.id _) = σ := by
+    intro σ; funext j k
+    simp [GE.MomSub.comp, GE.MomSub.id, apply_ite GE.CompScale.plus, apply_ite GE.CompScale.minus,
+      apply_ite GE.CompScale.perp]
+  have s1 : t₁.lsub h = GE.MomSub.id _ := by
+    rw [l1]; simp at hh; rcases hh with rfl | rfl <;> simp [momProj, hbl]
+  have s2 : t₂.lsub h = hardSub b.route {0} := by
+    rw [e]; simp at hh; rcases hh with rfl | rfl <;> simp [s1, hcid]
+  constructor
+  · rw [GE.ltCoeff_of_hardSub _ _ _ _ _ s2, r2, r0, CtGraphs.inflowLoops_vertexLeft_target]
+    rw [Finset.sum_eq_single u (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp)]
+    by_cases hu : b.route.loopCoeff 3 u = 0 <;> simp [hu]
+  · rw [GE.ltCoeff_eq_sum _ _ _ s1, r1]
+    simp [Pi.single_apply]
+
 end DISFact
