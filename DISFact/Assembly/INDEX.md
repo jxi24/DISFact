@@ -643,4 +643,8 @@ R.15a.3.p3.h4j | DISFact.GE.MomentumRouting.loopCoeff_ne_zero_of_card_two | UVCa
 R.15a.3.p3.h4k | DISFact.GE.even_card_of_pair_closed | UVCancelTwo.lean:622 | Pair-closed half-edge sets are even
 R.15a.3.p3.h4l | DISFact.GE.false_of_closed_cover | UVCancelTwo.lean:645 | A covered, target-free half-edge set is empty
 R.15a.3.p3.h4m | DISFact.GE.exists_uncovered_of_two_entries | UVCancelTwo.lean:662 | Two entries leave a half-edge uncovered at a vertex of valence `≠ 2`
-R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:697 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
+R.15a.3.p3.h4n | DISFact.GE.card_halfEdgesAt_le_gPower_add_two | UVCancelTwo.lean:692 | Valence bound by the `g_s` power
+R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:719 | At `k = 2` two loops of entries meet each vertex of valence `≠ 2` in exactly...
+R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:848 | At `k = 2` all UV entries share one loop (B62, h4 (i))
+R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:939 | At `k = 2` there is at most one UV entry (B62, h4 (i))
+R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:952 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`

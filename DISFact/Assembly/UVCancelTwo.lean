@@ -702,29 +702,31 @@ theorem GE.card_halfEdgesAt_le_gPower_add_two {nf : ℕ} {G : FGraph nf} (hG : G
     | pdfOp a =>
       cases a <;> simp [VertexKind.signature] at hsig <;> subst hsig <;> simp [VertexKind.gPower]
     | _ =>
-      simp [VertexKind.signature] at hsig <;> subst hsig <;> simp [VertexKind.gPower] <;> omega
+      simp [VertexKind.signature] at hsig <;> subst hsig <;> simp [VertexKind.gPower]
   · have := congrArg Multiset.card h
     simp only [Multiset.card_map] at this
     rw [Finset.card_def, this]
     simp
 
-/-- **[R.15a.3.p3.h4o] At `k = 2` all UV entries share one loop** (B62, h4 (i)): for a DIS cut
-graph of order `k = 2`, any routing `R` and entries `e, e'` of [GE.19a] `uvSubsOf R`,
-`e.loop = e'.loop`. Proof: with `U` the half-edges carrying `e.loop` or `e'.loop`, every vertex
-touched by `U` has `≥ 2` `U`-legs ([R.15a.3.p3.h4g]); parity ([R.15a.3.p3.h4k]), the valence bound
-[R.15a.3.p3.h4n], `gPower = 2` and the uncovered vertex of [R.15a.3.p3.h4m] force exactly two
-`U`-legs at every vertex of valence `≠ 2`. Then the half-edges carrying `e.loop` but not `e'.loop`
-form a closed cover ([R.15a.3.p3.h4j] at two-leg vertices; at the others both loops would need
-a third `U`-leg by [R.15a.3.p3.h4d]), which [R.15a.3.p3.h4l] excludes; it is nonempty when
-`e.loop ≠ e'.loop` ([R.15a.3.p3.h4h]). -/
-theorem GE.uvSubsOf_loop_eq_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+/-- **[R.15a.3.p3.h4q] At `k = 2` two loops of entries meet each vertex of valence `≠ 2` in exactly
+two half-edges** (B62, h4 (i)/(ii)): for a DIS cut graph of order `k = 2`, any routing `R` and
+entries `e, e'` (possibly equal) of [GE.19a] `uvSubsOf R`, a vertex `v` of valence `≠ 2` with a
+half-edge carrying `e.loop` or `e'.loop` has exactly two such half-edges. Proof: every touched vertex
+has `≥ 2` of them ([R.15a.3.p3.h4g]); their total is even ([R.15a.3.p3.h4k], two-leg vertices give
+`2`); the valence bound [R.15a.3.p3.h4n], `gPower = 2` and the uncovered vertex of
+[R.15a.3.p3.h4m] leave no room for a third. With `e = e'` this says the entry's loop passes each
+`g_s` vertex on two legs (h4 (ii)). -/
+theorem GE.card_loopLegs_eq_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
     (R : GE.MomentumRouting Γ) {e e' : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R)
-    (he' : e' ∈ GE.uvSubsOf R) : e.loop = e'.loop := by
+    (he' : e' ∈ GE.uvSubsOf R) (v : Fin Γ.g.nV)
+    (hv : ∃ h, Γ.g.vtx h = v ∧ (R.loopCoeff h e.loop ≠ 0 ∨ R.loopCoeff h e'.loop ≠ 0))
+    (h2 : (Γ.g.halfEdgesAt v).card ≠ 2) :
+    ((Γ.g.halfEdgesAt v).filter
+      fun x => R.loopCoeff x e.loop ≠ 0 ∨ R.loopCoeff x e'.loop ≠ 0).card = 2 := by
   classical
   have hΓ' := hΓ
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ'
   obtain ⟨hdis, hg⟩ := hΓ'
-  by_contra hne
   obtain ⟨U, hU⟩ : ∃ U : Fin Γ.g.nH → Prop,
       ∀ h, U h ↔ (R.loopCoeff h e.loop ≠ 0 ∨ R.loopCoeff h e'.loop ≠ 0) :=
     ⟨_, fun _ => Iff.rfl⟩
@@ -830,6 +832,70 @@ theorem GE.uvSubsOf_loop_eq_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disG
     omega
   have hn2' : ∀ v ∈ V3, n v = 2 := fun v hv =>
     ((Finset.sum_eq_sum_iff_of_le fun v hv => hpos v ((hmemV v).mp hv).1).mp heq v hv).symm
+  obtain ⟨h, rfl, hh⟩ := hv
+  have := hn2' _ ((hmemV _).mpr ⟨by have := hn2 h ((hU h).mpr hh); omega, h2⟩)
+  rwa [hn, Finset.filter_congr (fun x _ => hU x)] at this
+
+/-- **[R.15a.3.p3.h4o] At `k = 2` all UV entries share one loop** (B62, h4 (i)): for a DIS cut
+graph of order `k = 2`, any routing `R` and entries `e, e'` of [GE.19a] `uvSubsOf R`,
+`e.loop = e'.loop`. Proof: with `U` the half-edges carrying `e.loop` or `e'.loop`, every vertex
+touched by `U` has `≥ 2` `U`-legs ([R.15a.3.p3.h4g]); parity ([R.15a.3.p3.h4k]), the valence bound
+[R.15a.3.p3.h4n], `gPower = 2` and the uncovered vertex of [R.15a.3.p3.h4m] force exactly two
+`U`-legs at every vertex of valence `≠ 2`. Then the half-edges carrying `e.loop` but not `e'.loop`
+form a closed cover ([R.15a.3.p3.h4j] at two-leg vertices; at the others both loops would need
+a third `U`-leg by [R.15a.3.p3.h4d]), which [R.15a.3.p3.h4l] excludes; it is nonempty when
+`e.loop ≠ e'.loop` ([R.15a.3.p3.h4h]). -/
+theorem GE.uvSubsOf_loop_eq_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (R : GE.MomentumRouting Γ) {e e' : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R)
+    (he' : e' ∈ GE.uvSubsOf R) : e.loop = e'.loop := by
+  classical
+  have hΓ' := hΓ
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ'
+  obtain ⟨hdis, hg⟩ := hΓ'
+  by_contra hne
+  obtain ⟨U, hU⟩ : ∃ U : Fin Γ.g.nH → Prop,
+      ∀ h, U h ↔ (R.loopCoeff h e.loop ≠ 0 ∨ R.loopCoeff h e'.loop ≠ 0) :=
+    ⟨_, fun _ => Iff.rfl⟩
+  obtain ⟨n, hn⟩ : ∃ n : Fin Γ.g.nV → ℕ, ∀ v, n v = ((Γ.g.halfEdgesAt v).filter U).card :=
+    ⟨_, fun _ => rfl⟩
+  have hmemF : ∀ v x, x ∈ (Γ.g.halfEdgesAt v).filter U ↔ Γ.g.vtx x = v ∧ U x := by
+    intro v x
+    simp [FGraph.halfEdgesAt]
+  have hpc : ∀ w h, R.loopCoeff h w ≠ 0 → R.loopCoeff (Γ.g.pair h) w ≠ 0 := fun w h hh => by
+    rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+  -- every vertex touched by `U` has at least two `U`-legs
+  have hn2 : ∀ h, U h → 2 ≤ n (Γ.g.vtx h) := by
+    intro h hh
+    have key : ∀ w, R.loopCoeff h w ≠ 0 → (∀ x, R.loopCoeff x w ≠ 0 → U x) →
+        2 ≤ n (Γ.g.vtx h) := by
+      intro w hw hwU
+      obtain ⟨h', hne', hv', hh'⟩ := R.exists_ne_loopCoeff_ne_zero w hw
+      have hsub : ({h, h'} : Finset _) ⊆ (Γ.g.halfEdgesAt (Γ.g.vtx h)).filter U := by
+        intro x hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rw [hmemF]
+        rcases hx with rfl | rfl
+        · exact ⟨rfl, hwU _ hw⟩
+        · exact ⟨hv', hwU _ hh'⟩
+      have := Finset.card_le_card hsub
+      rwa [Finset.card_pair hne'.symm, ← hn] at this
+    rcases (hU h).mp hh with hh | hh
+    · exact key _ hh fun x hx => (hU x).mpr (Or.inl hx)
+    · exact key _ hh fun x hx => (hU x).mpr (Or.inr hx)
+  have hnle : ∀ v, n v ≤ (Γ.g.halfEdgesAt v).card := fun v => by
+    rw [hn]; exact Finset.card_filter_le _ _
+  have hex : ∀ v, 0 < n v → ∃ x, Γ.g.vtx x = v ∧ U x := fun v hv => by
+    rw [hn] at hv
+    obtain ⟨x, hx⟩ := Finset.card_pos.mp hv
+    exact ⟨x, (hmemF v x).mp hx⟩
+  have hpos : ∀ v, 0 < n v → 2 ≤ n v := fun v hv => by
+    obtain ⟨x, rfl, hxU⟩ := hex v hv
+    exact hn2 x hxU
+  have hnt : ∀ v, 0 < n v → Γ.g.kind v ≠ .target := fun v hv => by
+    obtain ⟨x, rfl, hxU⟩ := hex v hv
+    rcases (hU x).mp hxU with hx | hx
+    · exact (GE.uvSubsOf_loop_ne_target hdis.wf R he hx).1
+    · exact (GE.uvSubsOf_loop_ne_target hdis.wf R he' hx).1
   -- the half-edges carrying `e.loop` but not `e'.loop` form a closed cover
   have hsep := R.coord_sep hne
   refine GE.false_of_closed_cover hdis
@@ -844,8 +910,9 @@ theorem GE.uvSubsOf_loop_eq_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disG
     exact R.loopCoeff_ne_zero_of_card_two _ hk' (by rw [hk]; exact h2) hk.symm hh.2
   · exfalso
     have hUh : U h := (hU h).mpr (Or.inl hh.1)
-    have hv3 : Γ.g.vtx h ∈ V3 := (hmemV _).mpr ⟨by have := hn2 h hUh; omega, h2⟩
-    have hnv := hn2' _ hv3
+    have hnv : n (Γ.g.vtx h) = 2 := by
+      rw [hn, Finset.filter_congr (fun x _ => hU x)]
+      exact GE.card_loopLegs_eq_two hΓ R he he' _ ⟨h, rfl, Or.inl hh.1⟩ h2
     have hgp : 0 < (Γ.g.kind (Γ.g.vtx h)).gPower := by
       have := GE.card_halfEdgesAt_le_gPower_add_two hdis.wf (Γ.g.vtx h) (hnt (Γ.g.vtx h) (by omega))
       have := hnle (Γ.g.vtx h)
