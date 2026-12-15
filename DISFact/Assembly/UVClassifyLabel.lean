@@ -674,6 +674,447 @@ theorem mem_antiSelfEnergyCutRight_of_adj {Γ : CutGraph nf} (f : Fin nf) {u p q
   · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
   · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
 
+/-- **[R.15a.3.p3.h7r0]** [R.15a.3.p3.h7f] with the skeleton generalized to `Γ₀`,
+`hG : vertexLeft f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (vertexLeft f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_vertexLeft_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : vertexLeft f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) w₁) (A2 : LegAdj Γ w₁ (.quark f) p)
+    (A3 : LegAdj Γ p (.quark f) w₂) (A4 : LegAdj Γ w₂ (.quark f) q)
+    (A5 : LegAdj Γ q (.quark f) u) (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r1]** [R.15a.3.p3.h7g1] with the skeleton generalized to `Γ₀`,
+`hG : vertexRight f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (vertexRight f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_vertexRight_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : vertexRight f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) p)
+    (A2 : LegAdj Γ p (.quark f) w₂)
+    (A3 : LegAdj Γ w₂ (.quark f) q)
+    (A4 : LegAdj Γ q (.quark f) w₁)
+    (A5 : LegAdj Γ w₁ (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r2]** [R.15a.3.p3.h7g2] with the skeleton generalized to `Γ₀`,
+`hG : selfEnergyLeft f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (selfEnergyLeft f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_selfEnergyLeft_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : selfEnergyLeft f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) w₁)
+    (A2 : LegAdj Γ w₁ (.quark f) w₂)
+    (A3 : LegAdj Γ w₂ (.quark f) p)
+    (A4 : LegAdj Γ p (.quark f) q)
+    (A5 : LegAdj Γ q (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r3]** [R.15a.3.p3.h7g3] with the skeleton generalized to `Γ₀`,
+`hG : selfEnergyRight f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (selfEnergyRight f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_selfEnergyRight_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : selfEnergyRight f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) p)
+    (A2 : LegAdj Γ p (.quark f) q)
+    (A3 : LegAdj Γ q (.quark f) w₂)
+    (A4 : LegAdj Γ w₂ (.quark f) w₁)
+    (A5 : LegAdj Γ w₁ (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r4]** [R.15a.3.p3.h7g4] with the skeleton generalized to `Γ₀`,
+`hG : selfEnergyCutLeft f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (selfEnergyCutLeft f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_selfEnergyCutLeft_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : selfEnergyCutLeft f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) p)
+    (A2 : LegAdj Γ p (.quark f) w₁)
+    (A3 : LegAdj Γ w₁ (.quark f) w₂)
+    (A4 : LegAdj Γ w₂ (.quark f) q)
+    (A5 : LegAdj Γ q (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r5]** [R.15a.3.p3.h7g5] with the skeleton generalized to `Γ₀`,
+`hG : selfEnergyCutRight f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (selfEnergyCutRight f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_selfEnergyCutRight_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : selfEnergyCutRight f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.quark f) p)
+    (A2 : LegAdj Γ p (.quark f) w₁)
+    (A3 : LegAdj Γ w₁ (.quark f) w₂)
+    (A4 : LegAdj Γ w₂ (.quark f) q)
+    (A5 : LegAdj Γ q (.quark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r6]** [R.15a.3.p3.h7g6] with the skeleton generalized to `Γ₀`,
+`hG : antiVertexLeft f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (antiVertexLeft f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_antiVertexLeft_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : antiVertexLeft f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) w₁)
+    (A2 : LegAdj Γ w₁ (.antiquark f) p)
+    (A3 : LegAdj Γ p (.antiquark f) w₂)
+    (A4 : LegAdj Γ w₂ (.antiquark f) q)
+    (A5 : LegAdj Γ q (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r7]** [R.15a.3.p3.h7g7] with the skeleton generalized to `Γ₀`,
+`hG : antiVertexRight f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (antiVertexRight f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_antiVertexRight_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : antiVertexRight f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) p)
+    (A2 : LegAdj Γ p (.antiquark f) w₂)
+    (A3 : LegAdj Γ w₂ (.antiquark f) q)
+    (A4 : LegAdj Γ q (.antiquark f) w₁)
+    (A5 : LegAdj Γ w₁ (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r8]** [R.15a.3.p3.h7g8] with the skeleton generalized to `Γ₀`,
+`hG : antiSelfEnergyLeft f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (antiSelfEnergyLeft f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_antiSelfEnergyLeft_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : antiSelfEnergyLeft f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) w₁)
+    (A2 : LegAdj Γ w₁ (.antiquark f) w₂)
+    (A3 : LegAdj Γ w₂ (.antiquark f) p)
+    (A4 : LegAdj Γ p (.antiquark f) q)
+    (A5 : LegAdj Γ q (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r9]** [R.15a.3.p3.h7g9] with the skeleton generalized to `Γ₀`,
+`hG : antiSelfEnergyRight f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (antiSelfEnergyRight f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_antiSelfEnergyRight_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : antiSelfEnergyRight f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) p)
+    (A2 : LegAdj Γ p (.antiquark f) q)
+    (A3 : LegAdj Γ q (.antiquark f) w₂)
+    (A4 : LegAdj Γ w₂ (.antiquark f) w₁)
+    (A5 : LegAdj Γ w₁ (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r10]** [R.15a.3.p3.h7g10] with the skeleton generalized to `Γ₀`,
+`hG : antiSelfEnergyCutLeft f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (antiSelfEnergyCutLeft f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_antiSelfEnergyCutLeft_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : antiSelfEnergyCutLeft f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) p)
+    (A2 : LegAdj Γ p (.antiquark f) w₁)
+    (A3 : LegAdj Γ w₁ (.antiquark f) w₂)
+    (A4 : LegAdj Γ w₂ (.antiquark f) q)
+    (A5 : LegAdj Γ q (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = true) (s₂ : Γ.side w₂ = true) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
+/-- **[R.15a.3.p3.h7r11]** [R.15a.3.p3.h7g11] with the skeleton generalized to `Γ₀`,
+`hG : antiSelfEnergyCutRight f = Γ₀`. Use this form: elaborating an application whose type is
+`Γ ∈ labellings (antiSelfEnergyCutRight f)` runs `whnf` through the abbrev and the permutation image
+(maximum recursion, B62 progress 7). -/
+theorem mem_antiSelfEnergyCutRight_of_adj' {Γ Γ₀ : CutGraph nf} (f : Fin nf) (hG : antiSelfEnergyCutRight f = Γ₀)
+    {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV)) (hnH : Γ.g.nH = 12)
+    (huniq : ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y)
+    (hdual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual)
+    (A1 : LegAdj Γ u (.antiquark f) p)
+    (A2 : LegAdj Γ p (.antiquark f) w₁)
+    (A3 : LegAdj Γ w₁ (.antiquark f) w₂)
+    (A4 : LegAdj Γ w₂ (.antiquark f) q)
+    (A5 : LegAdj Γ q (.antiquark f) u)
+    (A6 : LegAdj Γ w₁ .gluon w₂)
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current f) (kq : Γ.g.kind q = .current f)
+    (k₁ : Γ.g.kind w₁ = .qqg f) (k₂ : Γ.g.kind w₂ = .qqg f)
+    (su : Γ.side u = true) (sp : Γ.side p = true) (sq : Γ.side q = false)
+    (s₁ : Γ.side w₁ = false) (s₂ : Γ.side w₂ = false) :
+    Γ ∈ labellings Γ₀ := by
+  have h5 : Γ₀.g.nV = 5 := by subst hG; rfl
+  have h12 : Γ.g.nH = Γ₀.g.nH := by subst hG; exact hnH
+  refine mem_labellings_of_legAdj (fun i => ![u, p, q, w₁, w₂] (i.cast h5))
+    (hV.comp ⟨Fin.cast_injective h5, fun j => ⟨j.cast h5.symm, by simp⟩⟩) h12 huniq ?_ hdual
+    ?_ ?_ ?_ ?_ <;> subst hG
+  · intro x y hv hf
+    fin_cases x <;> fin_cases y <;> first | rfl | simp [FieldKind.dual] at hv hf
+  · intro h; fin_cases h <;> simp [FieldKind.dual]
+  · intro h
+    fin_cases h <;> simp [FieldKind.dual] <;>
+      first
+      | exact A1 | exact A2 | exact A3 | exact A4 | exact A5 | exact A6
+      | exact A1.symm hdual | exact A2.symm hdual | exact A3.symm hdual | exact A4.symm hdual
+      | exact A5.symm hdual | exact A6.symm hdual
+  · intro v; fin_cases v <;> simp [ku, kp, kq, k₁, k₂]
+  · intro v; fin_cases v <;> simp [su, sp, sq, s₁, s₂]
+
 /-- **[R.15a.3.p3.h7h] The triangle of a vertex entry, with its loop** ([R.15a.3.p3.h6y9] with the
 same proof): moreover the current's legs `c₁`, `c₂` carry `e.loop`. -/
 theorem GE.vertex_triangle_loop {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
@@ -984,5 +1425,95 @@ theorem GE.qqg_third_leg {Γ : CutGraph nf} (hD : Γ.IsDIS) (R : GE.MomentumRout
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hyn
   exact ⟨y, hy, hyn.1, hyn.2, (GE.legs_of_three R h3.le hγ hx hy (Ne.symm hxγ)
     (Ne.symm hyn.1) (Ne.symm hyn.2)).1⟩
+
+
+/-- **[R.15a.3.p3.h7q] Vertex skeletons from the chain** (B62 (b) step 4): the chain
+`u →φ a →φ C →φ b →φ C' →φ u` of [R.15a.3.p3.h7o] with the gluon `a`–`b`, `a`, `b` on the side
+of `C`, `C'` on the other side, is a labelling of `vertexLeft` (`C` left, `φ` quark),
+`antiVertexLeft` (`C` left, antiquark), `antiVertexRight` (`C` right, quark: the reversed chain)
+or `vertexRight` (`C` right, antiquark). -/
+theorem GE.vertex_finish {Γ : CutGraph nf} (hD : Γ.IsDIS) {u C C' a b : Fin Γ.g.nV} {g : Fin nf}
+    {φ : FieldKind nf} (hφ : φ = .quark g ∨ φ = .antiquark g)
+    (huC : u ≠ C) (huC' : u ≠ C') (hCC' : C ≠ C') (hau : a ≠ u) (haC : a ≠ C) (haC' : a ≠ C')
+    (hbu : b ≠ u) (hbC : b ≠ C) (hbC' : b ≠ C') (hab : a ≠ b)
+    (cover : ∀ v, v = u ∨ v = C ∨ v = C' ∨ v = a ∨ v = b)
+    (ku : Γ.g.kind u = .target) (kC : Γ.g.kind C = .current g) (kC' : Γ.g.kind C' = .current g)
+    (ka : Γ.g.kind a = .qqg g) (kb : Γ.g.kind b = .qqg g)
+    (su : Γ.side u = true) (sa : Γ.side a = Γ.side C) (sb : Γ.side b = Γ.side C)
+    (hs : Γ.side C ≠ Γ.side C') {t₁ t₂ : Fin Γ.g.nH} (ht₁ : Γ.g.vtx t₁ = u)
+    (ht₂ : Γ.g.vtx t₂ = u) (hT : ∀ h, Γ.g.vtx h = u → h = t₁ ∨ h = t₂)
+    (hf : Γ.g.field t₁ ≠ Γ.g.field t₂)
+    (Lu : LegAdj Γ u φ a) (La : LegAdj Γ a φ C) (LC : LegAdj Γ C φ b) (Lb : LegAdj Γ b φ C')
+    (LC' : LegAdj Γ C' φ u) (Lg : LegAdj Γ a .gluon b) :
+    ∃ f, Γ ∈ labellings (vertexLeft f) ∨ Γ ∈ labellings (antiVertexLeft f) ∨
+      Γ ∈ labellings (vertexRight f) ∨ Γ ∈ labellings (antiVertexRight f) := by
+  classical
+  refine ⟨g, ?_⟩
+  generalize hG1 : vertexLeft g = G1
+  generalize hG2 : antiVertexLeft g = G2
+  generalize hG3 : vertexRight g = G3
+  generalize hG4 : antiVertexRight g = G4
+  have hdual := hD.wf.dual
+  have hv : ∀ v, v ≠ u → (∃ g, Γ.g.kind v = .current g) ∨ ∃ g, Γ.g.kind v = .qqg g := by
+    intro v hv
+    rcases cover v with h | h | h | h | h <;> subst h
+    · exact absurd rfl hv
+    · exact .inl ⟨g, kC⟩
+    · exact .inl ⟨g, kC'⟩
+    · exact .inr ⟨g, ka⟩
+    · exact .inr ⟨g, kb⟩
+  have huniq := huniq_of_target_legs hD hv hT hf
+  have ht : t₁ ≠ t₂ := fun h => hf (h ▸ rfl)
+  have cu : (Γ.g.halfEdgesAt u).card = 2 := Finset.card_eq_two.mpr ⟨t₁, t₂, ht, by
+    ext h
+    simp only [FGraph.halfEdgesAt, Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_insert, Finset.mem_singleton]
+    exact ⟨hT h, fun h' => by rcases h' with rfl | rfl <;> assumption⟩⟩
+  have cC := (GE.current_legs hD kC).1
+  have cC' := (GE.current_legs hD kC').1
+  have ca := (GE.qqg_legs hD ka).1
+  have cb := (GE.qqg_legs hD kb).1
+  cases hsC : Γ.side C
+  · have sC' : Γ.side C' = true := by rw [hsC] at hs; simpa using hs.symm
+    have cover' : ∀ v, v = u ∨ v = C' ∨ v = C ∨ v = a ∨ v = b := by
+      intro v
+      rcases cover v with h | h | h | h | h
+      · exact .inl h
+      · exact .inr (.inr (.inl h))
+      · exact .inr (.inl h)
+      · exact .inr (.inr (.inr (.inl h)))
+      · exact .inr (.inr (.inr (.inr h)))
+    have hV : Function.Bijective (![u, C', C, a, b] : Fin 5 → Fin Γ.g.nV) :=
+      five_bijective huC' huC hau.symm hbu.symm hCC'.symm haC'.symm hbC'.symm
+        haC.symm hbC.symm hab cover'
+    have h12 := nH_eq_twelve hV cu cC' cC ca cb
+    have s₁ : Γ.side a = false := sa.trans hsC
+    have s₂ : Γ.side b = false := sb.trans hsC
+    rcases hφ with rfl | rfl
+    · have A1 : LegAdj Γ u (.antiquark g) C' := LC'.symm hdual
+      have A2 : LegAdj Γ C' (.antiquark g) b := Lb.symm hdual
+      have A3 : LegAdj Γ b (.antiquark g) C := LC.symm hdual
+      have A4 : LegAdj Γ C (.antiquark g) a := La.symm hdual
+      have A5 : LegAdj Γ a (.antiquark g) u := Lu.symm hdual
+      exact .inr (.inr (.inr (mem_antiVertexRight_of_adj' g hG4 hV h12 huniq hdual A1 A2 A3 A4 A5
+        Lg ku kC' kC ka kb su sC' hsC s₁ s₂)))
+    · have A1 : LegAdj Γ u (.quark g) C' := LC'.symm hdual
+      have A2 : LegAdj Γ C' (.quark g) b := Lb.symm hdual
+      have A3 : LegAdj Γ b (.quark g) C := LC.symm hdual
+      have A4 : LegAdj Γ C (.quark g) a := La.symm hdual
+      have A5 : LegAdj Γ a (.quark g) u := Lu.symm hdual
+      exact .inr (.inr (.inl (mem_vertexRight_of_adj' g hG3 hV h12 huniq hdual A1 A2 A3 A4 A5
+        Lg ku kC' kC ka kb su sC' hsC s₁ s₂)))
+  · have sC' : Γ.side C' = false := by rw [hsC] at hs; simpa using hs.symm
+    have hV := five_bijective huC huC' hau.symm hbu.symm hCC' haC.symm hbC.symm
+      haC'.symm hbC'.symm hab cover
+    have h12 := nH_eq_twelve hV cu cC cC' ca cb
+    have s₁ : Γ.side a = true := sa.trans hsC
+    have s₂ : Γ.side b = true := sb.trans hsC
+    rcases hφ with rfl | rfl
+    · exact .inl (mem_vertexLeft_of_adj' g hG1 hV h12 huniq hdual Lu La LC Lb LC' Lg ku kC kC'
+        ka kb su hsC sC' s₁ s₂)
+    · exact .inr (.inl (mem_antiVertexLeft_of_adj' g hG2 hV h12 huniq hdual Lu La LC Lb LC' Lg ku
+        kC kC' ka kb su hsC sC' s₁ s₂))
 
 end DISFact.CtGraphs
