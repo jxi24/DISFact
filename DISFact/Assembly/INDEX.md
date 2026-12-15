@@ -772,23 +772,29 @@ R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:780 | At `k 
 R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:909 | At `k = 2` all UV entries share one loop (B62, h4 (i))
 R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:1000 | At `k = 2` there is at most one UV entry (B62, h4 (i))
 R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:1013 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
-R.15a.3.p3.h5f | DISFact.GE.MomSub.comp_assoc | UVCancelVertexLeft.lean:22 | Composition of momentum substitutions is associative ([RG.11.d1])
-R.15a.3.p3.h5g | DISFact.hardSub_comp_hardSub_of_subset | UVCancelVertexLeft.lean:31 | Nested hard-part substitutions
-R.15a.3.p3.h5h | DISFact.uvSubValueD_congr_of_tendsto_ae | UVCancelVertexLeft.lean:51 | Congruence of one UV subtraction value by UV coefficients, almost everywhere
-R.15a.3.p3.h5i | DISFact.approxTerm_support_subs | UVCancelVertexLeft.lean:79 | Substitutions kept by the approximation
-R.15a.3.p3.h5j | DISFact.approxTerm_nested_subs | UVCancelVertexLeft.lean:100 | Nested approximation away from `A₁` (B62, cancellation lemma, step 1)
-R.15a.3.p3.h5k | DISFact.uvSubValueD_nested_congr_of_tendsto_ae | UVCancelVertexLeft.lean:128 | The `T₁`/`T₀T₁` UV subtraction values agree by UV coefficients
-R.15a.3.p3.h5l | DISFact.vertexLeft_nested_subs | UVCancelVertexLeft.lean:151 | `T₁V` and `T₀T₁V` away from `{0, 3}` on [R.15a.3.p3.h4r] `vertexLeft`
-R.15a.3.p3.h5m1 | DISFact.cutLine_data_congr | UVCancelVertexLeft.lean:170 | The cut-line data of [GE.E14] (propagator momentum, plus and transverse coeff...
-R.15a.3.p3.h5m2 | DISFact.cutFrame_congr | UVCancelVertexLeft.lean:190 | Solve loops, hard cut line and cut Jacobian ([GE.E14g], [GE.E14n], [GE.E14a])...
-R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:213 | Transport of [LF.27a] along equal free-loop predicates
-R.15a.3.p3.h5m | DISFact.uvBarInput_eq_frame | UVCancelVertexLeft.lean:227 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
-R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:270 | The cut line of `vertexLeft` is `4`–`2`
-R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarInput_frame | UVCancelVertexLeft.lean:285 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
-R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:312 | Quark attachments on `vertexLeft` ([RG.11.d9])
-R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:325 | The region terms of `{0}` and `{0, 3}` on `vertexLeft` are single terms with...
-R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:337 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without...
-R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:355 | `T₀T₁V` from `T₁V` on `vertexLeft` (base term without projection)
+R.15a.3.p3.h5f | DISFact.GE.MomSub.comp_assoc | UVCancelVertexLeft.lean:24 | Composition of momentum substitutions is associative ([RG.11.d1])
+R.15a.3.p3.h5g | DISFact.hardSub_comp_hardSub_of_subset | UVCancelVertexLeft.lean:33 | Nested hard-part substitutions
+R.15a.3.p3.h5h | DISFact.uvSubValueD_congr_of_tendsto_ae | UVCancelVertexLeft.lean:53 | Congruence of one UV subtraction value by UV coefficients, almost everywhere
+R.15a.3.p3.h5i | DISFact.approxTerm_support_subs | UVCancelVertexLeft.lean:81 | Substitutions kept by the approximation
+R.15a.3.p3.h5j | DISFact.approxTerm_nested_subs | UVCancelVertexLeft.lean:102 | Nested approximation away from `A₁` (B62, cancellation lemma, step 1)
+R.15a.3.p3.h5k | DISFact.uvSubValueD_nested_congr_of_tendsto_ae | UVCancelVertexLeft.lean:130 | The `T₁`/`T₀T₁` UV subtraction values agree by UV coefficients
+R.15a.3.p3.h5l | DISFact.vertexLeft_nested_subs | UVCancelVertexLeft.lean:153 | `T₁V` and `T₀T₁V` away from `{0, 3}` on [R.15a.3.p3.h4r] `vertexLeft`
+R.15a.3.p3.h5m1 | DISFact.cutLine_data_congr | UVCancelVertexLeft.lean:172 | The cut-line data of [GE.E14] (propagator momentum, plus and transverse coeff...
+R.15a.3.p3.h5m2 | DISFact.cutFrame_congr | UVCancelVertexLeft.lean:192 | Solve loops, hard cut line and cut Jacobian ([GE.E14g], [GE.E14n], [GE.E14a])...
+R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:215 | Transport of [LF.27a] along equal free-loop predicates
+R.15a.3.p3.h5m | DISFact.uvBarInput_eq_frame | UVCancelVertexLeft.lean:229 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
+R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:272 | The cut line of `vertexLeft` is `4`–`2`
+R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarInput_frame | UVCancelVertexLeft.lean:287 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
+R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:314 | Quark attachments on `vertexLeft` ([RG.11.d9])
+R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:327 | The region terms of `{0}` and `{0, 3}` on `vertexLeft` are single terms with...
+R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:339 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without...
+R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:357 | `T₀T₁V` from `T₁V` on `vertexLeft` (base term without projection)
+R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:384 | Unprojected chain of `vertexLeft` ([GE.E24])
+R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:394 | The two pre-integrands on `vertexLeft` ([GE.E26c])
+R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:432 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeft` (base term with...
+R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:458 | The pieces of `T₁V` ([GE.E24z2]) on the chain `0, 2, 5, 7, 10` of `vertexLeft...
+R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:473 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain `0, 2, 5, 7, 10` of `vertex...
+R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:486 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without pr...
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`

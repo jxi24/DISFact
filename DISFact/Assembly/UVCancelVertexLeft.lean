@@ -1,5 +1,7 @@
 import DISFact.Assembly.UVCancelTwo
 import DISFact.Assembly.UVSkeleton
+import DISFact.Graphs.PairChainNest
+import DISFact.Graphs.RegionMatPoly
 
 /-!
 # [R.15a.3.p3] The `T₁V`/`T₀T₁V` cancellation lemma: reductions (B62)
@@ -146,8 +148,8 @@ theorem uvSubValueD_nested_congr_of_tendsto_ae (D : DimReg) {Γ : CutGraph th.nf
 
 /-- **[R.15a.3.p3.h5l] `T₁V` and `T₀T₁V` away from `{0, 3}`** on [R.15a.3.p3.h4r] `vertexLeft`:
 [R.15a.3.p3.h5j] with `A₀ = {0}`, `A₁ = {0, 3}` ([R.15a.3.p3.h4z10]: all loops flow into `A₁`). The
-two terms differ only at vertex `3`, on the lines `3`–`1`, `3`–`4`, `0`–`3`, `0`–`2`, and in the pair
-projection (B62). -/
+two terms differ only at vertex `3`, on the lines `3`–`1`, `3`–`4`, and in the pair projection
+(B62; the lines `0`–`3`, `0`–`2` keep their momenta in both terms, [R.15a.3.p3.h5s]). -/
 theorem vertexLeft_nested_subs (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (h₀ : t₀ ∈ (approxTerm {0} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
@@ -374,5 +376,123 @@ theorem vertexLeft_nested_term (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGr
   · funext v; fin_cases v <;> simp [← GE.MomSub.comp_assoc, hc]
   · funext h; fin_cases h <;> simp [← GE.MomSub.comp_assoc, hc]
   · funext h; fin_cases h <;> simp [hardAttach]
+
+/-! ### The pre-integrands of the two terms (factor level) -/
+
+/-- **[R.15a.3.p3.h5t] Unprojected chain of `vertexLeft`** ([GE.E24]): for a DIS term without
+pair projection, the quark chain is `0, 2, 5, 7, 10` (target → `3` → `1` → `4` → `2` → target). -/
+theorem vertexLeft_openChain (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (hp : t.pairProj = []) (hpdf : t.kin.pdf = none) :
+    GE.openChain t = some [0, 2, 5, 7, 10] := by
+  simp (config := {decide := true}) [GE.openChain, GE.hList, GE.walkQuark, GE.nextQuark,
+    GE.findField, List.finRange_succ, List.find?, List.filter, hp, hpdf]
+
+/-- **[R.15a.3.p3.h5u] The two pre-integrands on `vertexLeft`** ([GE.E26c]): `T₁V`
+(projection `.quark 2 1` on the chain lines `3`–`1`, `2`–target, cut positions `(1, 4)`) is
+evaluated by the nested form [GE.E26e], `T₀T₁V` (projection `.quark 0 1` on the target lines) by
+the target-line form [GE.E26d], both on the chain `0, 2, 5, 7, 10` with target vertex `0`. -/
+theorem vertexLeft_preIntegrandD (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d : ℂ) :
+    GE.preIntegrandD t₁ H η d = GE.preIntegrandPPN t₁ H η d [0, 2, 5, 7, 10] 0 ∧
+      GE.preIntegrandD t₂ H η d = GE.preIntegrandPPT t₂ H η d [0, 2, 5, 7, 10] 0 := by
+  obtain ⟨p1, p2⟩ := vertexLeft_pairProj f hb h₀ h₁ h₂
+  obtain ⟨-, -, k0, -⟩ := approxTerm_support_fields {0} b t₀ h₀
+  obtain ⟨-, -, k1, -⟩ := approxTerm_support_fields {0, 3} b t₁ h₁
+  obtain ⟨-, -, k2, -⟩ := approxTerm_support_fields {0, 3} t₀ t₂ h₂
+  have hc := vertexLeft_openChain f b hb hpdf
+  have hc1 : GE.openChain { t₁ with pairProj := [] } = some [0, 2, 5, 7, 10] :=
+    (GE.openChain_congr _ b hb.symm (by simp [k1])).trans hc
+  have hc2 : GE.openChain { t₂ with pairProj := [] } = some [0, 2, 5, 7, 10] :=
+    (GE.openChain_congr _ b hb.symm (by simp [k2, k0])).trans hc
+  have hT : (List.finRange (CtGraphs.vertexLeft f).g.nV).find?
+      (fun v => (CtGraphs.vertexLeft f).g.kind v == .target) = some 0 := by
+    simp (config := {decide := true}) [List.finRange_succ]
+  have hcut : GE.pairCuts (Γ := CtGraphs.vertexLeft f) [0, 2, 5, 7, 10] [.quark 2 1] =
+      some [(1, 4)] := by
+    rw [GE.pairCuts_singleton]
+    rfl
+  have hpc1 : GE.pairChain t₁ = some [0, 2, 5, 7, 10] :=
+    GE.pairChain_of_pairCuts _ _ _ hc1 (p1 ▸ hcut)
+  have hon2 : GE.pairOnTargets (Γ := CtGraphs.vertexLeft f) [0, 2, 5, 7, 10] [.quark 0 1] = true :=
+    rfl
+  have hpc2 : GE.pairChain t₂ = some [0, 2, 5, 7, 10] := by
+    simp [GE.pairChain, p2, hc2, hon2]
+  constructor
+  · rw [GE.preIntegrandD_eq_PPD t₁ (by rw [k1, hpdf]) (by simp [p1])]
+    exact GE.preIntegrandPPD_of_not_pairOnTargets _ _ _ hpc1 hT (by rw [p1]; rfl) H η d
+  · rw [GE.preIntegrandD_eq_PPD t₂ (by rw [k2, k0, hpdf]) (by simp [p2])]
+    exact GE.preIntegrandPPD_of_pairOnTargets _ _ _ hpc2 hT (p2 ▸ hon2) H η d
+
+/-- **[R.15a.3.p3.h5v] Line and vertex momenta of `T₀T₁V` from `T₁V`** on `vertexLeft` (base term
+without projection, [R.15a.3.p3.h5s]): on the half-edges `2`, `6` (line `3`–`1`), `4`, `9` (gluon
+`3`–`4`) and at vertex `3` the momenta of `T₀T₁V` are those of `T₁V` after the extra target
+projection `hardSub {0}` (`k → k̂`); all other momenta agree. -/
+theorem vertexLeft_nested_moms (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
+    (h : Fin 12) (ℓ : GE.FullLoop (CtGraphs.vertexLeft f)) :
+    t₂.propMom h ℓ = (if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+        GE.lineMomentum t₁.route t₁.kin.q h ((hardSub b.route {0}).apply ((t₁.lsub h).apply ℓ))
+      else t₁.propMom h ℓ) ∧
+    t₂.vertexMom h ℓ = (if (CtGraphs.vertexLeft f).g.vtx h = 3 then
+        GE.lineMomentum t₁.route t₁.kin.q h
+          ((hardSub b.route {0}).apply ((t₁.vsub ((CtGraphs.vertexLeft f).g.vtx h)).apply ℓ))
+      else t₁.vertexMom h ℓ) := by
+  have e := vertexLeft_nested_term f hb h₀ h₁ h₂
+  constructor
+  · rw [e]
+    simp only [GE.Term.propMom]
+    split_ifs <;> simp [*, GE.MomSub.apply_comp]
+  · rw [e]
+    simp only [GE.Term.vertexMom]
+    split_ifs <;> simp [*, GE.MomSub.apply_comp]
+
+/-- **[R.15a.3.p3.h5w] The pieces of `T₁V`** ([GE.E24z2]) on the chain `0, 2, 5, 7, 10` of
+`vertexLeft` with the cut positions `(1, 4)` of `.quark 2 1`: with the factors
+`E = [L(10), V(2), L(7), V(4), L(5), V(1), L(2), V(3), L(0)]` [GE.E24f], the hard part is
+`E[1..5] = V(2) L(7) V(4) L(5) V(1)` and the outer collinear piece is
+`E[0..0] · γ⁺/2 · E[6..8] = L(10) · γ⁺/2 · L(2) V(3) L(0)` (vertex `3` and the line `3`–`1` sit in
+the collinear piece; in `T₀T₁V` [GE.E26d] they are in the hard line `E[1..7]`). -/
+theorem vertexLeft_pairPieceLines (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (pm : GE.PhotonMode)
+    (ch : List (Fin 12 × (ℂ × GE.GEnd × GE.GEnd))) :
+    GE.pairPieceLines t H η pm [0, 2, 5, 7, 10] [(1, 4)] ch =
+      [(GE.elemSlice (GE.chainElemsD t H η pm [0, 2, 5, 7, 10] ch) 1 5).foldr GE.fmul GE.fone,
+        GE.fmul ((GE.elemSlice (GE.chainElemsD t H η pm [0, 2, 5, 7, 10] ch) 0 0).foldr
+            GE.fmul GE.fone)
+          (GE.fmul GE.gPlusLine
+            ((GE.elemSlice (GE.chainElemsD t H η pm [0, 2, 5, 7, 10] ch) 6 8).foldr
+              GE.fmul GE.fone))] := rfl
+
+/-- **[R.15a.3.p3.h5x] The hard line of `T₀T₁V`** ([GE.E24w]) on the chain `0, 2, 5, 7, 10` of
+`vertexLeft`: `E[1..7] = V(2) L(7) V(4) L(5) V(1) L(2) V(3)` times the choice's coefficients (the
+factors `E` of [R.15a.3.p3.h5w]). Against [R.15a.3.p3.h5w], `T₀T₁V` carries `L(2) V(3)` in the
+hard trace and `T₁V` in the collinear piece. -/
+theorem vertexLeft_pairHardLineD (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (pm : GE.PhotonMode)
+    (ch : List (Fin 12 × (ℂ × GE.GEnd × GE.GEnd))) :
+    GE.pairHardLineD t H η pm [0, 2, 5, 7, 10] ch =
+      GE.fsmul (ch.map fun e => e.2.1).prod
+        ((GE.elemSlice (GE.chainElemsD t H η pm [0, 2, 5, 7, 10] ch) 1 7).foldr GE.fmul GE.fone) :=
+  rfl
+
+/-- **[R.15a.3.p3.h5y] The common factors of `T₁V` and `T₀T₁V`** on `vertexLeft` (base term
+without projection, [R.15a.3.p3.h5s]): the vertex lines [GE.E23] (they read only the kinematics
+and the gluon choice) and the quark lines [GE.E22] of the chain half-edges `0`, `5`, `7`, `10`
+(lines `0`–`3`, `1`–`4`, `4`–`2`, `2`–`0`) agree. Only `L(2)` (line `3`–`1`) and the gluon terms
+of the line `3`–`4` see `k̂` in `T₀T₁V` ([R.15a.3.p3.h5v]). -/
+theorem vertexLeft_common_factors (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) :
+    (∀ pm ch v, GE.vertexLineD t₂ pm ch v = GE.vertexLineD t₁ pm ch v) ∧
+      ∀ ho ∈ ({0, 5, 7, 10} : Finset (Fin 12)),
+        GE.quarkLineD t₂ H η ho = GE.quarkLineD t₁ H η ho := by
+  have e := vertexLeft_nested_term f hb h₀ h₁ h₂
+  refine ⟨fun pm ch v => by rw [e]; rfl, fun ho hho => ?_⟩
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hho
+  rcases hho with rfl | rfl | rfl | rfl <;> rw [e] <;> rfl
 
 end DISFact
