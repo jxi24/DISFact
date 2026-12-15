@@ -167,6 +167,7 @@ import DISFact.Assembly.UVCancelVertexLeftFactors
 import DISFact.Assembly.UVCancelVertexLeftFlat
 import DISFact.Assembly.UVCancelVertexLeftHard
 import DISFact.Assembly.UVCancelVertexLeftLimit
+import DISFact.Assembly.UVCancelVertexLeftProduct
 import DISFact.Assembly.UVSkeleton
 import DISFact.Main
 import DISFact.Examples.B12Report
