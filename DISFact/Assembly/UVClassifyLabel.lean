@@ -969,4 +969,20 @@ theorem GE.vertex_chain {Γ : CutGraph nf} (hD : Γ.IsDIS) {u C C' a b : Fin Γ.
     | exact ⟨_, .inr rfl, rfl, rfl, rfl, Lu, La, LC, Lb, LC', Lg,
         by rw [fpya, fpd₂, fa2, fc2]; simp [FieldKind.dual]⟩
 
+/-- **[R.15a.3.p3.h7p] The third leg of a `qqg` vertex** (B62 (b) step 3b): besides two distinct
+legs `γ`, `x` there is a third `y`, and these are all the legs. -/
+theorem GE.qqg_third_leg {Γ : CutGraph nf} (hD : Γ.IsDIS) (R : GE.MomentumRouting Γ)
+    {w : Fin Γ.g.nV} {g : Fin nf} (hw : Γ.g.kind w = .qqg g) {γ x : Fin Γ.g.nH}
+    (hγ : Γ.g.vtx γ = w) (hx : Γ.g.vtx x = w) (hxγ : x ≠ γ) :
+    ∃ y, Γ.g.vtx y = w ∧ y ≠ γ ∧ y ≠ x ∧ ∀ h, Γ.g.vtx h = w → h = γ ∨ h = x ∨ h = y := by
+  classical
+  have h3 := (GE.qqg_legs hD hw).1
+  obtain ⟨y, hy, hyn⟩ := Finset.exists_mem_notMem_of_card_lt_card
+    (s := {γ, x}) (t := Γ.g.halfEdgesAt w)
+    (by rw [h3]; exact lt_of_le_of_lt Finset.card_le_two (by norm_num))
+  simp only [FGraph.halfEdgesAt, Finset.mem_filter, Finset.mem_univ, true_and] at hy
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hyn
+  exact ⟨y, hy, hyn.1, hyn.2, (GE.legs_of_three R h3.le hγ hx hy (Ne.symm hxγ)
+    (Ne.symm hyn.1) (Ne.symm hyn.2)).1⟩
+
 end DISFact.CtGraphs
