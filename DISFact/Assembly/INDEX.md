@@ -779,6 +779,12 @@ R.15a.3.p3.h5i | DISFact.approxTerm_support_subs | UVCancelVertexLeft.lean:79 | 
 R.15a.3.p3.h5j | DISFact.approxTerm_nested_subs | UVCancelVertexLeft.lean:100 | Nested approximation away from `A₁` (B62, cancellation lemma, step 1)
 R.15a.3.p3.h5k | DISFact.uvSubValueD_nested_congr_of_tendsto_ae | UVCancelVertexLeft.lean:128 | The `T₁`/`T₀T₁` UV subtraction values agree by UV coefficients
 R.15a.3.p3.h5l | DISFact.vertexLeft_nested_subs | UVCancelVertexLeft.lean:151 | `T₁V` and `T₀T₁V` away from `{0, 3}` on [R.15a.3.p3.h4r] `vertexLeft`
+R.15a.3.p3.h5m1 | DISFact.cutLine_data_congr | UVCancelVertexLeft.lean:170 | The cut-line data of [GE.E14] (propagator momentum, plus and transverse coeff...
+R.15a.3.p3.h5m2 | DISFact.cutFrame_congr | UVCancelVertexLeft.lean:190 | Solve loops, hard cut line and cut Jacobian ([GE.E14g], [GE.E14n], [GE.E14a])...
+R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:213 | Transport of [LF.27a] along equal free-loop predicates
+R.15a.3.p3.h5m | DISFact.uvBarInput_eq_frame | UVCancelVertexLeft.lean:227 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
+R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:270 | The cut line of `vertexLeft` is `4`–`2`
+R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarInput_frame | UVCancelVertexLeft.lean:285 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
