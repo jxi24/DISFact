@@ -857,6 +857,31 @@ R.15a.3.p3.h5zz8 | DISFact.trace_T1V_hard | UVCancelVertexLeftProduct.lean:57 | 
 R.15a.3.p3.h5zz10 | DISFact.vertexLeft_pairHardMatD_T0T1V | UVCancelVertexLeftProduct.lean:84 | The `T₀T₁V` hard matrix with the gluon coefficient ([R.15a.3.p3.h5zc], [R.15a...
 R.15a.3.p3.h5zz11 | DISFact.DiracTraceRules.tr_six_expand | UVCancelVertexLeftProduct.lean:111 | Six-gamma trace by expansion along the first vector (assembly step A1, for `t...
 R.15a.3.p3.h5zz9 | DISFact.GE.Term.base_hyps | UVCancelVertexLeftProduct.lean:146 | The base term satisfies the term hypotheses of [R.15a.3.p3.h5z6], [R.15a.3.p3...
+R.15a.3.p3.h5zz35 | DISFact.GE.Canon.bfsStep_eq_ite | UVCancelVertexLeftRouting.lean:23 | One search sweep [GE.7a] without the `match`
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_bfsFrom | UVCancelVertexLeftRouting.lean:39 | The search on `vertexLeft f` agrees with the one on the `f`-free copy `vertex...
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_treePath | UVCancelVertexLeftRouting.lean:48 | Tree paths [GE.7q.h23] read the graph only through its vertex type
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_treeCoeff | UVCancelVertexLeftRouting.lean:58 | Tree-flow coefficients [GE.7q.h27] on `vertexLeft f` are the `f`-free ones
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_rootInit | UVCancelVertexLeftRouting.lean:65 | The root test does not see the flavour
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_atTarget | UVCancelVertexLeftRouting.lean:70 | The target-line test does not see the flavour
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_hasCutWilson | UVCancelVertexLeftRouting.lean:75 | `vertexLeft` has no cut Wilson line
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_up | UVCancelVertexLeftRouting.lean:80 | The spanning tree [GE.7c] of `vertexLeft f` is the `f`-free one
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft0_chords | UVCancelVertexLeftRouting.lean:90 | Chords of the `f`-free copy, by evaluation
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_chords | UVCancelVertexLeftRouting.lean:96 | (i) The chords of `vertexLeft` [GE.7e] are the half-edges `1` (line `0`–`2`)...
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_qUp | UVCancelVertexLeftRouting.lean:102 | The `q` search tree [GE.7c'] of `vertexLeft f` is the `f`-free one
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_qSource | UVCancelVertexLeftRouting.lean:108 | The `q` sources [GE.5] of `vertexLeft f` are the `f`-free ones
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft_qCoeff | UVCancelVertexLeftRouting.lean:114 | The candidate `q` coefficients [GE.7m] of `vertexLeft f` are the `f`-free ones
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexLeft0_qCoeff_sub | UVCancelVertexLeftRouting.lean:121 | Avoiding any part of `{0, 3}` does not change `q`'s path `1`–`4`–`2`
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexLeft_isDIS | UVCancelVertexLeftRouting.lean:134 | `vertexLeft` is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexLeft_regionUnion_subset | UVCancelVertexLeftRouting.lean:141 | The collinear vertices of `vertexLeft` lie in `{0, 3}` ([RG.D8])
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexLeft_loops | UVCancelVertexLeftRouting.lean:176 | `vertexLeft` has two loops
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexLeft_hlen | UVCancelVertexLeftRouting.lean:180 | The chord count of `vertexLeft` is its loop number
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexLeft_checks | UVCancelVertexLeftRouting.lean:186 | (ii) The routing checks [GE.7o] pass on `vertexLeft` for every avoided set `S...
+R.15a.3.p3.h5zz36 | DISFact.GE.routing_eq_of_canonical | UVCancelVertexLeftRouting.lean:200 | Without a cut Wilson line, a canonical routing avoiding `⋃_R A(R)` is the rou...
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexLeft_coord | UVCancelVertexLeftRouting.lean:209 | The canonical coordinates [GE.7n] of `vertexLeft` are the chords
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexLeft_routing | UVCancelVertexLeftRouting.lean:220 | The routing [GE.7] of `vertexLeft` is the canonical one
+R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeft_cutReps | UVCancelVertexLeftRouting.lean:236 | The only cut line of `vertexLeft` is `4`–`2` (representative `7`)
+R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeft_loopCoeff_seven | UVCancelVertexLeftRouting.lean:241 | In a routing with loop `0`'s coordinate on the target line `0`–`2`, the cut l...
+R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeft_solveLoops | UVCancelVertexLeftRouting.lean:257 | (iii) The cut solve on `vertexLeft` [GE.E14g]
 R.15a.3.p3.h5zz24 | DISFact.DiracTraceRules.tr_eight_expand | UVCancelVertexLeftS2.lean:20 | Eight-gamma trace by expansion along the first vector (assembly step A4, for...
 R.15a.3.p3.h5zz24 | DISFact.lcTr8 | UVCancelVertexLeftS2.lean:59 | The eight-gamma trace polynomial
 R.15a.3.p3.h5zz24 | DISFact.trace_gamma_eight | UVCancelVertexLeftS2.lean:66 | Eight-gamma trace of the `4 × 4` model in light-cone dot products
