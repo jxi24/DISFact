@@ -165,6 +165,7 @@ import DISFact.Assembly.UVCancelTwo
 import DISFact.Assembly.UVClassify
 import DISFact.Assembly.UVClassifyShape
 import DISFact.Assembly.UVClassifyLabel
+import DISFact.Assembly.UVClassifySE
 import DISFact.Assembly.UVClassifyTadpole
 import DISFact.Assembly.UVSkeleton
 import DISFact.Main

@@ -841,6 +841,18 @@ R.15a.3.p3.h7s | DISFact.CtGraphs.legs_of_card_two | UVClassifyLabel.lean:1521 |
 R.15a.3.p3.h7t | DISFact.CtGraphs.GE.vertex_classify_chain | UVClassifyLabel.lean:1540 | A vertex entry from its chain data (B62 (b) step 4)
 R.15a.3.p3.h7u | DISFact.CtGraphs.GE.vertex_classify_core | UVClassifyLabel.lean:1573 | A vertex entry from its triangle (B62 (b) step 4)
 R.15a.3.p3.h7v | DISFact.CtGraphs.GE.vertex_classify | UVClassifyLabel.lean:1636 | Vertex entries at `k = 2` (B62 (b), h4 (ii))
+R.15a.3.p3.h7w1 | DISFact.CtGraphs.GE.false_of_closed_split | UVClassifySE.lean:21 | A proper closed set of half-edges is impossible (B62 (b) step 3b)
+R.15a.3.p3.h7w2 | DISFact.CtGraphs.three_third | UVClassifySE.lean:34 | A third element of a three-element set
+R.15a.3.p3.h7w3 | DISFact.CtGraphs.three_cover | UVClassifySE.lean:44 | Three distinct elements of a three-element set cover it
+R.15a.3.p3.h7w4 | DISFact.CtGraphs.qa_dual | UVClassifySE.lean:52 | The dual of a quark or antiquark field of flavor `g` is one too
+R.15a.3.p3.h7w5 | DISFact.CtGraphs.GE.thru_fields | UVClassifySE.lean:59 | Through legs of a current or a `qqg` vertex (B62 (b) step 3b)
+R.15a.3.p3.h7w6 | DISFact.CtGraphs.GE.cycle_chain | UVClassifySE.lean:74 | Fields along a 5-cycle through the target (B62 (b) step 3b, as [R.15a.3.p3.h7o])
+R.15a.3.p3.h7w7 | DISFact.CtGraphs.huniq_of_chain | UVClassifySE.lean:118 | Half-edges determined by vertex and field, from a chain through `u` ([R.15a.3...
+R.15a.3.p3.h7w8 | DISFact.CtGraphs.GE.selfEnergy_outer | UVClassifySE.lean:134 | Outer lines of a self-energy entry (B62 (b) step 3b, as [R.15a.3.p3.h7d])
+R.15a.3.p3.h7w9 | DISFact.CtGraphs.GE.selfEnergy_finish | UVClassifySE.lean:310 | Self-energy skeletons from the chain (B62 (b) step 4, as [R.15a.3.p3.h7q])
+R.15a.3.p3.h7w10 | DISFact.CtGraphs.GE.selfEnergy_classify_core | UVClassifySE.lean:364 | A self-energy entry from its bubble (B62 (b) step 4, as [R.15a.3.p3.h7u])
+R.15a.3.p3.h7w11 | DISFact.CtGraphs.GE.selfEnergy_classify | UVClassifySE.lean:530 | Self-energy entries at `k = 2` (B62 (b), h4 (ii), as [R.15a.3.p3.h7v])
+R.15a.3.p3.h7w12 | DISFact.CtGraphs.GE.entry_classify | UVClassifySE.lean:574 | Classification of the `k = 2` entries (B62 (b), h4 (ii), B68 (a))
 R.15a.3.p3.h6y1 | DISFact.GE.qqg_legs | UVClassifyShape.lean:17 | Legs of a `qqg` vertex
 R.15a.3.p3.h6y2 | DISFact.GE.eq_of_gluon_qqg | UVClassifyShape.lean:38 | One gluon leg at a `qqg` vertex
 R.15a.3.p3.h6y6 | DISFact.GE.false_of_vertex_gluons_offLoop | UVClassifyShape.lean:65 | A vertex entry carries a gluon leg (B62 (b) step 3)
