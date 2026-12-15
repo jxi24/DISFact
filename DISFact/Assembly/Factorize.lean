@@ -704,16 +704,31 @@ theorem regionValueD_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
     regionValueD ren.ct T (Γ₀.relabel σV σH) i x Q μr ε =
       regionValueD ren.ct T Γ₀ i x Q μr ε := by
   -- both region sums are single approximated terms ([R.15a.3.p2i.r1.h14])
-  obtain ⟨A₀, -, h1, h2⟩ :=
+  obtain ⟨A₀, hA₀, h1, h2⟩ :=
     CtGraphs.sum_regionTerm_ctHandbag_relabel radialDimReg ren.ct T f h₀ σV σH i x Q μr ε
   unfold regionValueD
   rw [h1, h2]
-  -- remaining: the dim-reg value of `T_{σV A₀}` of the labelling is that of `T_{A₀}Γ₀`
-  -- (pair-projected evaluator [GE.E26d] along the relabelling, B63 session 5). Reduction done in
-  -- [R.15a.3.p2i.r1.h65] `CtGraphs.evalD_approx_relabel_of_handbag`; remaining per handbag: the
-  -- concrete `A₀`, `hl`, `hr`, `hardPlus`/`plusCoeff` of the approximated term and routing
-  -- independence of its integral (`hInt`, from h198/h201/h215/h218 and the p2m mirrors), B63 session 8
-  sorry
+  -- the dim-reg value of `T_{σV A₀}` of the labelling is that of `T_{A₀}Γ₀`
+  -- ([R.15a.3.p2i.r1.h65] with [R.15a.3.p2i.r1.h66], per handbag [R.15a.3.p2i.r1.h67]–[h70])
+  rcases h₀ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentLeft f ⟨A₀, hA₀⟩
+    subst hA
+    exact CtGraphs.evalD_approx_relabel_ctCurrentLeft radialDimReg ren.ct T f σV σH i x Q μr ε
+  · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentRight f ⟨A₀, hA₀⟩
+    subst hA
+    exact CtGraphs.evalD_approx_relabel_ctCurrentRight radialDimReg ren.ct T f σV σH i x Q μr ε
+  rotate_left 2
+  · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentLeft f
+      ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctCurrentLeft f) A₀).mp hA₀⟩
+    subst hA
+    exact CtGraphs.evalD_approx_relabel_antiCtCurrentLeft radialDimReg ren.ct T f σV σH i x Q μr ε
+  · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentRight f
+      ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctCurrentRight f) A₀).mp hA₀⟩
+    subst hA
+    exact CtGraphs.evalD_approx_relabel_antiCtCurrentRight radialDimReg ren.ct T f σV σH i x Q μr ε
+  -- remaining: the `ctQuark` handbags (region `{0, 3}`, pair terms of [R.15a.3.p2j.h215]/[h218]
+  -- and their p2m mirrors), as [R.15a.3.p2i.r1.h67] with `S = {0, 1, e}`, B63 session 9
+  all_goals sorry
 
 /-- **[R.15a.3.p2i] Relabelling invariance of the counterterm handbags' values** (B54,
 step 2): each labelling [R.15a.3.c9] of a counterterm handbag has the dim-reg value of the

@@ -1,5 +1,8 @@
 import DISFact.Assembly.CtHandbagRelabelPair
 import DISFact.Assembly.PartnerIdentityProjectedR
+import DISFact.Assembly.PartnerIdentityProjectedLimit
+import DISFact.Assembly.PartnerIdentityAntiProjectedCompare
+import DISFact.Assembly.PartnerIdentityRegroup
 
 /-!
 # Value at fixed loop momenta of the approximated terms along relabellings ([R.15a.3.p2i.r1])
@@ -165,6 +168,100 @@ theorem evalD_approx_disExpr_of_tree {th : QCDTheory} (D : DimReg) (ct : Counter
   simp only [Option.isSome_none, Bool.or_false, Bool.false_eq_true, ↓reduceIte]
   rfl
 
+/-- **[R.15a.3.p2i.r1.h66] Routing independence of the integral of an approximated handbag term**
+([R.15a.3.p2i.h23], [R.15a.3.p2j.h234]): for two routings with the same `q` coefficient of the
+cut line `c`, the integrals of [GE.E29] of `T_A` agree, given the `hardPlus` data, the collinear
+cut momentum and a pre-integrand that depends only on the momenta of the half-edges `S` (whose
+coefficients are affine in those of `c`) and on the cut momentum. -/
+theorem integral_termEvalDAt_approx_eq {Γ : CutGraph nf} (k : Kin nf) (A : Finset (Fin Γ.g.nV))
+    (hl hr c : Fin Γ.g.nH) (j0 : Fin Γ.g.loops) (hj : ∀ j, j = j0)
+    (hc : cutReps (Γ := Γ) = [c])
+    (ha : ∀ (R : MomentumRouting Γ) j, R.loopCoeff c j = 1 ∨ R.loopCoeff c j = -1)
+    (heik : ∀ (R : MomentumRouting Γ) j, eikCoord R j = false)
+    (hp : ∀ (R : MomentumRouting Γ) j, (addPair (.quark hl hr) (kGluonsExcept A ∅
+        (onShellHard (momProj A (Term.base k R))))).hardPlus = some j)
+    (hα : ∀ (R : MomentumRouting Γ) j, plusCoeff (addPair (.quark hl hr) (kGluonsExcept A ∅
+        (onShellHard (momProj A (Term.base k R))))) j c = R.loopCoeff c j)
+    (hpc : ∀ (R : MomentumRouting Γ) L, (addPair (.quark hl hr) (kGluonsExcept A ∅
+        (onShellHard (momProj A (Term.base k R))))).propMom c L =
+          lineMomentum R k.q c (fun j => ⟨(L j).plus, 0, 0⟩))
+    (S : Finset (Fin Γ.g.nH)) (a b : Fin Γ.g.nH → ℤ)
+    (hco : ∀ (R : MomentumRouting Γ) h, h ∈ S →
+      R.loopCoeff h j0 = a h * R.loopCoeff c j0 ∧ R.qCoeff h = a h * R.qCoeff c + b h)
+    (hF : ∀ (R R' : MomentumRouting Γ) (L L' : FullLoop Γ) (η : ℝ) (d : ℂ),
+      (∀ h ∈ S, lineMomentum R k.q h L = lineMomentum R' k.q h L') →
+      lineMomentum R k.q c (fun j => ⟨(L j).plus, 0, 0⟩) =
+        lineMomentum R' k.q c (fun j => ⟨(L' j).plus, 0, 0⟩) →
+      preIntegrandD (addPair (.quark hl hr) (kGluonsExcept A ∅
+          (onShellHard (momProj A (Term.base k R))))) ⟨0, L, 0, true⟩ η d =
+        preIntegrandD (addPair (.quark hl hr) (kGluonsExcept A ∅
+          (onShellHard (momProj A (Term.base k R'))))) ⟨0, L', 0, true⟩ η d)
+    (R R' : MomentumRouting Γ) (hq : R.qCoeff c = R'.qCoeff c) (η : ℝ) (ε : ℂ) :
+    ∫ ℓ, termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
+        (onShellHard (momProj A (Term.base k R))))) false 0 0 ℓ η ε =
+      ∫ ℓ, termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
+        (onShellHard (momProj A (Term.base k R'))))) false 0 0 ℓ η ε := by
+  refine integral_eq_of_lfMom_eq R R' k.q c j0 hj (ha R j0) (ha R' j0) _ _ fun ℓ ℓ' hm => ?_
+  set s : ℤ := R.loopCoeff c j0 * R'.loopCoeff c j0 with hs_def
+  have hss : s * s = 1 := by
+    rcases ha R j0 with h | h <;> rcases ha R' j0 with h' | h' <;> simp [s, h, h']
+  have hca : R.loopCoeff c j0 = s * R'.loopCoeff c j0 := by
+    rcases ha R j0 with h | h <;> rcases ha R' j0 with h' | h' <;> simp [s, h, h']
+  have hℓ : ℓ j0 = (s : ℝ) • ℓ' j0 := by
+    rw [lfMom_eq R k.q c j0 hj, lfMom_eq R' k.q c j0 hj, hq] at hm
+    have hm' := add_right_cancel hm
+    rcases ha R j0 with h | h <;> rcases ha R' j0 with h' | h' <;> simp [s, h, h'] at hm' ⊢ <;>
+      first | exact hm' | (rw [← hm', neg_neg]) | exact neg_eq_iff_eq_neg.mp hm' |
+        exact (neg_eq_iff_eq_neg.mp hm'.symm).symm
+  have hrt : ∀ ρ : MomentumRouting Γ, (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k ρ))))).route = ρ := fun ρ => by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hkq : ∀ ρ : MomentumRouting Γ, (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k ρ))))).kin = k := fun ρ => by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have hα' : ∀ ρ : MomentumRouting Γ, plusCoeff (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k ρ))))) j0 c ≠ 0 := fun ρ => by
+    rw [hα]; rcases ha ρ j0 with h | h <;> simp [h]
+  have hαe : plusCoeff (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k R))))) j0 c = s * plusCoeff (addPair (.quark hl hr)
+        (kGluonsExcept A ∅ (onShellHard (momProj A (Term.base k R'))))) j0 c := by
+    rw [hα, hα, hca]
+    exact Int.cast_mul _ _
+  have hp0 : ∀ L L', (L j0).plus = 0 → (L' j0).plus = 0 →
+      (addPair (.quark hl hr) (kGluonsExcept A ∅
+        (onShellHard (momProj A (Term.base k R))))).propMom c L = (addPair (.quark hl hr)
+          (kGluonsExcept A ∅ (onShellHard (momProj A (Term.base k R'))))).propMom c L' := by
+    intro L L' h1 h2
+    rw [hpc, hpc]
+    exact lineMomentum_congr_oneLoop_sign R R' k.q c c j0 j0 hj hj s hss hca hq _ _
+      (by simp [lcZsmul, h1, h2])
+  obtain ⟨h2eq, hLeq⟩ := hardMap_congr_of_oneCut_sign (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k R))))) (addPair (.quark hl hr)
+        (kGluonsExcept A ∅ (onShellHard (momProj A (Term.base k R'))))) c c j0 j0 hj hj hc hc
+    (by rw [hrt]; exact ha R j0) (by rw [hrt]; exact heik R j0) (by rw [hrt]; exact heik R' j0)
+    (hp R j0) (hp R' j0) s hss (hα' R) hαe (by rw [hrt, hrt]; exact hca) (by rw [hrt, hrt]; exact hq)
+    (by rw [hkq, hkq]) hp0 ℓ ℓ' hℓ
+  have hS : ∀ h ∈ S, lineMomentum R k.q h (hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k R))))) 0 0 ℓ 0).1 = lineMomentum R' k.q h
+        (hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
+          (onShellHard (momProj A (Term.base k R'))))) 0 0 ℓ' 0).1 := by
+    intro h hh
+    obtain ⟨e1, e2⟩ := hco R h hh
+    obtain ⟨e1', e2'⟩ := hco R' h hh
+    exact lineMomentum_congr_oneLoop_sign R R' k.q h h j0 j0 hj hj s hss
+      (by rw [e1, e1', hca]; ring) (by rw [e2, e2', hq]) _ _ hLeq
+  have hcut := lineMomentum_congr_oneLoop_sign R R' k.q c c j0 j0 hj hj s hss hca hq
+    (fun j => (⟨((hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k R))))) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
+    (fun j => (⟨((hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k R'))))) 0 0 ℓ' 0).1 j).plus, 0, 0⟩ : LC))
+    (by simp [hLeq, lcZsmul])
+  rw [termEvalDAt_of_oneCut_hardPlus _ c j0 hj hc (by rw [hrt]; exact ha R j0)
+      (by rw [hrt]; exact heik R j0) (hp R j0) (hα' R) ℓ η ε,
+    termEvalDAt_of_oneCut_hardPlus _ c j0 hj hc (by rw [hrt]; exact ha R' j0)
+      (by rw [hrt]; exact heik R' j0) (hp R' j0) (hα' R') ℓ' η ε, h2eq,
+    hF R R' _ _ η _ hS hcut]
+
 set_option maxHeartbeats 1000000 in
 open Filter Topology in
 /-- **[R.15a.3.p2i.r1.h65] Value of the approximated expression of a relabelled handbag**
@@ -191,7 +288,9 @@ theorem evalD_approx_relabel_of_handbag {th : QCDTheory} (D : DimReg) (ct : Coun
         (onShellHard (momProj A (Term.base k R))))).hardPlus = some j)
     (hα : ∀ (k : Kin th.nf) (R : MomentumRouting Γ) j, plusCoeff (addPair (.quark hl hr)
         (kGluonsExcept A ∅ (onShellHard (momProj A (Term.base k R))))) j c ≠ 0)
-    (hInt : ∀ k : Kin th.nf, k.pdf = none → ∀ (R R' : MomentumRouting Γ) (η : ℝ) (ε : ℂ),
+    (hD : Γ.IsDIS) (hg : Γ.g.gPower ≤ 2) (hA : Γ.IsRegion A)
+    (hInt : ∀ k : Kin th.nf, k.pdf = none → ∀ (R R' : MomentumRouting Γ),
+      R.qCoeff h0 = 0 → R'.qCoeff h0 = 0 → ∀ (η : ℝ) (ε : ℂ),
       ∫ ℓ, termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
           (onShellHard (momProj A (Term.base k R))))) false 0 0 ℓ η ε =
         ∫ ℓ, termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
@@ -237,6 +336,241 @@ theorem evalD_approx_relabel_of_handbag {th : QCDTheory} (D : DimReg) (ct : Coun
   refine (integral_congr_ae (ae_of_all _ fun ℓ => termEvalDAt_approx_ctHandbag_relabel f hΓ k hk R
     A hl hr c j0 hj0 hc (ha R.unrelabel j0) ((eikCoord_unrelabel R j0).trans
       (heik R.unrelabel j0)) (hp k R.unrelabel j0) (hα k R.unrelabel j0) ℓ η ε)).trans ?_
-  exact hInt k hk R.unrelabel R0 η ε
+  have hq0 : R0.qCoeff h0 = 0 := routing_qAvoids_regionUnion hD hg R0 hR0 h0
+    ((CutGraph.mem_regionUnion _).mpr ⟨⟨A, hA⟩, hA.target_mem _ hT⟩)
+  have hq1 : R.qCoeff (σH h0) = 0 := routing_qAvoids_regionUnion (hD.relabel σV σH)
+    (by rw [CutGraph.gPower_relabel]; exact hg) R hR (σH h0)
+    ((CutGraph.mem_regionUnion _).mpr ⟨⟨A.map σV.toEmbedding,
+      (CutGraph.relabelIso Γ σV σH).isRegion_map hA⟩, by
+        erw [relabel_vtx]; exact Finset.mem_map_of_mem _ (hA.target_mem _ hT)⟩)
+  exact hInt k hk R.unrelabel R0 hq1 hq0 η ε
+
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p2i.r1.h67] `T_{0}` of a labelling of the ctCurrentLeft handbag** ([R.15a.3.p2i.r1.h65]
+with [R.15a.3.p2i.r1.h66] and the data of [R.15a.3.p2j.h199]–[h201]). -/
+theorem evalD_approx_relabel_ctCurrentLeft {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (σV : Equiv.Perm (Fin (ctCurrentLeft f).g.nV))
+    (σH : Equiv.Perm (Fin (ctCurrentLeft f).g.nH)) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (Finsupp.linearCombination ℂ
+        (approxTerm (Γ := (ctCurrentLeft f).relabel σV σH)
+          (({0} : Finset (Fin (ctCurrentLeft f).g.nV)).map σV.toEmbedding))
+        (disExpr th ct T ((ctCurrentLeft f).relabel σV σH) i x Q μ)) ε =
+      evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
+        (disExpr th ct T (ctCurrentLeft f) i x Q μ)) ε := by
+  have hD := ctCurrentLeft_mem_disGraphs f
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hj := loop_eq_of_loops_one (Γ := ctCurrentLeft f) (by simp [FGraph.loops])
+  have ha : ∀ (R : MomentumRouting (ctCurrentLeft f)) j, R.loopCoeff 2 j = 1 ∨ R.loopCoeff 2 j = -1 :=
+    fun R j => by
+      have := loopCoeff_eq_pm_one R j 0 (loopCoeff_pm_ctCurrentLeft f R j)
+      rwa [(coeff_ctCurrentLeft f R).2.2.1 j] at this
+  have hvb : ∀ (k : Kin th.nf) (ρ : MomentumRouting (ctCurrentLeft f)) (h : Fin (ctCurrentLeft f).g.nH)
+      (L : FullLoop (ctCurrentLeft f)), (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
+    intro k ρ h L
+    simp [Term.vertexMom, Term.base, MomSub.id_apply]
+  refine evalD_approx_relabel_of_handbag D ct T f (Or.inl rfl) 2 0 (by simp [FGraph.loops])
+    (cutReps_ctHandbags f).1 ha (eikCoord_ctHandbags f).1 (fun R j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentLeft f R j))
+    rfl (by simp (config := {decide := true})) hD.1.wf (Nat.zero_lt_succ _)
+    (by simp [qSource, Fin.sum_univ_succ]) rfl (fun k R => onShellInsertion_ctCurrentLeft f k R) {0} 0 1
+    ?_ ?_ (fun k R j => hardPlus_target_ctCurrentLeft f k R j)
+    (fun k R j => by rw [plusCoeff_target_ctCurrentLeft]; rcases ha R j with h | h <;> simp [h])
+    hD.1 hD.2.le (isRegion_ctCurrentLeft f) ?_ σV σH i x Q μ ε
+  · ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  · ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  · intro k hk R R' hq0 hq0' η ε
+    have hq2 : ∀ ρ : MomentumRouting (ctCurrentLeft f), ρ.qCoeff 0 = 0 → ρ.qCoeff 2 = 1 := fun ρ h => by
+      have := (coeff_ctCurrentLeft f ρ).2.2.2
+      omega
+    refine integral_termEvalDAt_approx_eq k {0} 0 1 2 ⟨0, by simp [FGraph.loops]⟩ (hj · _)
+      (cutReps_ctHandbags f).1 ha (eikCoord_ctHandbags f).1 (fun R j => hardPlus_target_ctCurrentLeft f k R j)
+      (fun R j => plusCoeff_target_ctCurrentLeft f k R j) (fun R L => propMom_two_target_ctCurrentLeft f k R L)
+      {0, 1} (fun h => if h = 1 then -1 else 1) (fun h => if h = 1 then 1 else -1) ?_ ?_ R R'
+      ((hq2 R hq0).trans (hq2 R' hq0').symm) η ε
+    · intro ρ h hh
+      obtain ⟨C1, Q1, C3, Q3⟩ := coeff_ctCurrentLeft f ρ
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hh
+      rcases hh with rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3] <;> ring
+    · intro ρ ρ' L L' η d hS hcut
+      rw [preIntegrandD_ctCurrentLeft_target f k hk ρ _ rfl, preIntegrandD_ctCurrentLeft_target f k hk ρ' _ rfl]
+      dsimp only
+      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), propMom_two_target_ctCurrentLeft,
+        propMom_two_target_ctCurrentLeft, hcut]
+
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p2i.r1.h68] `T_{0}` of a labelling of the ctCurrentRight handbag** ([R.15a.3.p2i.r1.h65]
+with [R.15a.3.p2i.r1.h66] and the data of [R.15a.3.p2j.h198]). -/
+theorem evalD_approx_relabel_ctCurrentRight {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (σV : Equiv.Perm (Fin (ctCurrentRight f).g.nV))
+    (σH : Equiv.Perm (Fin (ctCurrentRight f).g.nH)) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (Finsupp.linearCombination ℂ
+        (approxTerm (Γ := (ctCurrentRight f).relabel σV σH)
+          (({0} : Finset (Fin (ctCurrentRight f).g.nV)).map σV.toEmbedding))
+        (disExpr th ct T ((ctCurrentRight f).relabel σV σH) i x Q μ)) ε =
+      evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
+        (disExpr th ct T (ctCurrentRight f) i x Q μ)) ε := by
+  have hD := ctCurrentRight_mem_disGraphs f
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
+  have ha : ∀ (R : MomentumRouting (ctCurrentRight f)) j, R.loopCoeff 2 j = 1 ∨ R.loopCoeff 2 j = -1 :=
+    fun R j => by
+      have := loopCoeff_eq_pm_one R j 0 (loopCoeff_pm_ctCurrentRight f R j)
+      rwa [(coeff_ctCurrentRight f R).2.2.1 j] at this
+  have hvb : ∀ (k : Kin th.nf) (ρ : MomentumRouting (ctCurrentRight f)) (h : Fin (ctCurrentRight f).g.nH)
+      (L : FullLoop (ctCurrentRight f)), (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
+    intro k ρ h L
+    simp [Term.vertexMom, Term.base, MomSub.id_apply]
+  refine evalD_approx_relabel_of_handbag D ct T f (Or.inr (Or.inl rfl)) 2 0 (by simp [FGraph.loops])
+    (cutReps_ctHandbags f).2.1 ha (eikCoord_ctHandbags f).2.1 (fun R j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentRight f R j))
+    rfl (by simp (config := {decide := true})) hD.1.wf (Nat.zero_lt_succ _)
+    (by simp [qSource, Fin.sum_univ_succ]) rfl (fun k R => onShellInsertion_ctCurrentRight f k R) {0} 0 1
+    ?_ ?_ (fun k R j => hardPlus_target_ctCurrentRight f k R j)
+    (fun k R j => by rw [plusCoeff_target_ctCurrentRight]; rcases ha R j with h | h <;> simp [h])
+    hD.1 hD.2.le (isRegion_ctCurrentRight f) ?_ σV σH i x Q μ ε
+  · ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  · ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike]
+  · intro k hk R R' hq0 hq0' η ε
+    have hq2 : ∀ ρ : MomentumRouting (ctCurrentRight f), ρ.qCoeff 0 = 0 → ρ.qCoeff 2 = 1 := fun ρ h => by
+      have := (coeff_ctCurrentRight f ρ).2.2.2
+      omega
+    refine integral_termEvalDAt_approx_eq k {0} 0 1 2 ⟨0, by simp [FGraph.loops]⟩ (hj · _)
+      (cutReps_ctHandbags f).2.1 ha (eikCoord_ctHandbags f).2.1 (fun R j => hardPlus_target_ctCurrentRight f k R j)
+      (fun R j => plusCoeff_target_ctCurrentRight f k R j) (fun R L => propMom_two_target_ctCurrentRight f k R L)
+      {0, 1} (fun h => if h = 1 then -1 else 1) (fun h => if h = 1 then 1 else -1) ?_ ?_ R R'
+      ((hq2 R hq0).trans (hq2 R' hq0').symm) η ε
+    · intro ρ h hh
+      obtain ⟨C1, Q1, C3, Q3⟩ := coeff_ctCurrentRight f ρ
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hh
+      rcases hh with rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3] <;> ring
+    · intro ρ ρ' L L' η d hS hcut
+      rw [preIntegrandD_ctCurrentRight_target f k hk ρ _ rfl, preIntegrandD_ctCurrentRight_target f k hk ρ' _ rfl]
+      dsimp only
+      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), propMom_two_target_ctCurrentRight,
+        propMom_two_target_ctCurrentRight, hcut]
+
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p2i.r1.h69] `T_{0}` of a labelling of the antiCtCurrentLeft handbag** ([R.15a.3.p2i.r1.h65]
+with [R.15a.3.p2i.r1.h66] and the data of [R.15a.3.p2m] (mirrors of [R.15a.3.p2j.h199]–[h201])). -/
+theorem evalD_approx_relabel_antiCtCurrentLeft {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (σV : Equiv.Perm (Fin (antiCtCurrentLeft f).g.nV))
+    (σH : Equiv.Perm (Fin (antiCtCurrentLeft f).g.nH)) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (Finsupp.linearCombination ℂ
+        (approxTerm (Γ := (antiCtCurrentLeft f).relabel σV σH)
+          (({0} : Finset (Fin (antiCtCurrentLeft f).g.nV)).map σV.toEmbedding))
+        (disExpr th ct T ((antiCtCurrentLeft f).relabel σV σH) i x Q μ)) ε =
+      evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
+        (disExpr th ct T (antiCtCurrentLeft f) i x Q μ)) ε := by
+  have hD := antiCtCurrentLeft_mem_disGraphs f
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hj := loop_eq_of_loops_one (Γ := antiCtCurrentLeft f) (by simp [FGraph.loops])
+  have ha : ∀ (R : MomentumRouting (antiCtCurrentLeft f)) j, R.loopCoeff 2 j = 1 ∨ R.loopCoeff 2 j = -1 :=
+    fun R j => by
+      have := loopCoeff_eq_pm_one R j 0 (loopCoeff_pm_antiCtCurrentLeft f R j)
+      rwa [(coeff_antiCtCurrentLeft f R).2.2.1 j] at this
+  have hvb : ∀ (k : Kin th.nf) (ρ : MomentumRouting (antiCtCurrentLeft f)) (h : Fin (antiCtCurrentLeft f).g.nH)
+      (L : FullLoop (antiCtCurrentLeft f)), (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
+    intro k ρ h L
+    simp [Term.vertexMom, Term.base, MomSub.id_apply]
+  refine evalD_approx_relabel_of_handbag D ct T f (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))) 2 0 (by simp [FGraph.loops])
+    (cut_data_antiCtCurrent f).2.2.1 ha (eikCoord_antiCtHandbags f).1 (fun R j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_antiCtCurrentLeft f R j))
+    rfl (by simp (config := {decide := true})) hD.1.wf (Nat.zero_lt_succ _)
+    (by simp [qSource, Fin.sum_univ_succ]) rfl (fun k R => onShellInsertion_antiCtCurrentLeft f k R) {0} 0 1
+    ?_ ?_ (fun k R j => hardPlus_target_antiCtCurrentLeft f k R j)
+    (fun k R j => by rw [plusCoeff_target_antiCtCurrentLeft]; rcases ha R j with h | h <;> simp [h])
+    hD.1 hD.2.le ((CutGraph.isRegion_dual_fields (ctCurrentLeft f) _).mpr (isRegion_ctCurrentLeft f)) ?_ σV σH i x Q μ ε
+  · ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike, FieldKind.dual]
+  · ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike, FieldKind.dual]
+  · intro k hk R R' hq0 hq0' η ε
+    have hq2 : ∀ ρ : MomentumRouting (antiCtCurrentLeft f), ρ.qCoeff 0 = 0 → ρ.qCoeff 2 = 1 := fun ρ h => by
+      have := (coeff_antiCtCurrentLeft f ρ).2.2.2
+      omega
+    refine integral_termEvalDAt_approx_eq k {0} 0 1 2 ⟨0, by simp [FGraph.loops]⟩ (hj · _)
+      (cut_data_antiCtCurrent f).2.2.1 ha (eikCoord_antiCtHandbags f).1 (fun R j => hardPlus_target_antiCtCurrentLeft f k R j)
+      (fun R j => plusCoeff_target_antiCtCurrentLeft f k R j) (fun R L => propMom_two_target_antiCtCurrentLeft f k R L)
+      {0, 1} (fun h => if h = 1 then -1 else 1) (fun h => if h = 1 then 1 else -1) ?_ ?_ R R'
+      ((hq2 R hq0).trans (hq2 R' hq0').symm) η ε
+    · intro ρ h hh
+      obtain ⟨C1, Q1, C3, Q3⟩ := coeff_antiCtCurrentLeft f ρ
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hh
+      rcases hh with rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3] <;> ring
+    · intro ρ ρ' L L' η d hS hcut
+      rw [preIntegrandD_antiCtCurrentLeft_target f k hk ρ _ rfl, preIntegrandD_antiCtCurrentLeft_target f k hk ρ' _ rfl]
+      dsimp only
+      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), propMom_two_target_antiCtCurrentLeft,
+        propMom_two_target_antiCtCurrentLeft, hcut]
+
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p2i.r1.h70] `T_{0}` of a labelling of the antiCtCurrentRight handbag** ([R.15a.3.p2i.r1.h65]
+with [R.15a.3.p2i.r1.h66] and the data of [R.15a.3.p2m] (mirrors of [R.15a.3.p2j.h198])). -/
+theorem evalD_approx_relabel_antiCtCurrentRight {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f : Fin th.nf) (σV : Equiv.Perm (Fin (antiCtCurrentRight f).g.nV))
+    (σH : Equiv.Perm (Fin (antiCtCurrentRight f).g.nH)) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (Finsupp.linearCombination ℂ
+        (approxTerm (Γ := (antiCtCurrentRight f).relabel σV σH)
+          (({0} : Finset (Fin (antiCtCurrentRight f).g.nV)).map σV.toEmbedding))
+        (disExpr th ct T ((antiCtCurrentRight f).relabel σV σH) i x Q μ)) ε =
+      evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
+        (disExpr th ct T (antiCtCurrentRight f) i x Q μ)) ε := by
+  have hD := antiCtCurrentRight_mem_disGraphs f
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hj := loop_eq_of_loops_one (Γ := antiCtCurrentRight f) (by simp [FGraph.loops])
+  have ha : ∀ (R : MomentumRouting (antiCtCurrentRight f)) j, R.loopCoeff 2 j = 1 ∨ R.loopCoeff 2 j = -1 :=
+    fun R j => by
+      have := loopCoeff_eq_pm_one R j 0 (loopCoeff_pm_antiCtCurrentRight f R j)
+      rwa [(coeff_antiCtCurrentRight f R).2.2.1 j] at this
+  have hvb : ∀ (k : Kin th.nf) (ρ : MomentumRouting (antiCtCurrentRight f)) (h : Fin (antiCtCurrentRight f).g.nH)
+      (L : FullLoop (antiCtCurrentRight f)), (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
+    intro k ρ h L
+    simp [Term.vertexMom, Term.base, MomSub.id_apply]
+  refine evalD_approx_relabel_of_handbag D ct T f (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))) 2 0 (by simp [FGraph.loops])
+    (cut_data_antiCtCurrent f).2.2.2 ha (eikCoord_antiCtHandbags f).2.1 (fun R j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_antiCtCurrentRight f R j))
+    rfl (by simp (config := {decide := true})) hD.1.wf (Nat.zero_lt_succ _)
+    (by simp [qSource, Fin.sum_univ_succ]) rfl (fun k R => onShellInsertion_antiCtCurrentRight f k R) {0} 0 1
+    ?_ ?_ (fun k R j => hardPlus_target_antiCtCurrentRight f k R j)
+    (fun k R j => by rw [plusCoeff_target_antiCtCurrentRight]; rcases ha R j with h | h <;> simp [h])
+    hD.1 hD.2.le ((CutGraph.isRegion_dual_fields (ctCurrentRight f) _).mpr (isRegion_ctCurrentRight f)) ?_ σV σH i x Q μ ε
+  · ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike, FieldKind.dual]
+  · ext h; fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+        Finset.mem_singleton, Finset.mem_insert] <;>
+      simp [CutGraph.isQuarkLike, FieldKind.dual]
+  · intro k hk R R' hq0 hq0' η ε
+    have hq2 : ∀ ρ : MomentumRouting (antiCtCurrentRight f), ρ.qCoeff 0 = 0 → ρ.qCoeff 2 = 1 := fun ρ h => by
+      have := (coeff_antiCtCurrentRight f ρ).2.2.2
+      omega
+    refine integral_termEvalDAt_approx_eq k {0} 0 1 2 ⟨0, by simp [FGraph.loops]⟩ (hj · _)
+      (cut_data_antiCtCurrent f).2.2.2 ha (eikCoord_antiCtHandbags f).2.1 (fun R j => hardPlus_target_antiCtCurrentRight f k R j)
+      (fun R j => plusCoeff_target_antiCtCurrentRight f k R j) (fun R L => propMom_two_target_antiCtCurrentRight f k R L)
+      {0, 1} (fun h => if h = 1 then -1 else 1) (fun h => if h = 1 then 1 else -1) ?_ ?_ R R'
+      ((hq2 R hq0).trans (hq2 R' hq0').symm) η ε
+    · intro ρ h hh
+      obtain ⟨C1, Q1, C3, Q3⟩ := coeff_antiCtCurrentRight f ρ
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hh
+      rcases hh with rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3] <;> ring
+    · intro ρ ρ' L L' η d hS hcut
+      rw [preIntegrandD_antiCtCurrentRight_target f k hk ρ _ rfl, preIntegrandD_antiCtCurrentRight_target f k hk ρ' _ rfl]
+      dsimp only
+      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), propMom_two_target_antiCtCurrentRight,
+        propMom_two_target_antiCtCurrentRight, hcut]
 
 end DISFact.CtGraphs
