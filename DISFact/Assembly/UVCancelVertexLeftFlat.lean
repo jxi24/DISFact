@@ -117,4 +117,47 @@ theorem vertexLeft_outer (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
   refine congrArg (fun z : ℂ => z • DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)) ?_
   ring
 
+/-- **[R.15a.3.p3.h5zg] The approximation keeps the insertions** ([RG.11.d8]): every term of
+`approxTerm A t` has `t`'s insertions `ins` (momentum projection, K-gluon marks, on-shell hard map
+and pair projection do not touch them). -/
+theorem approxTerm_support_ins {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+    ∀ u ∈ (approxTerm A t).support, u.ins = t.ins := by
+  set P : Set (GE.Term Γ) := {u | u.ins = t.ins} with hP
+  have hmem : approxTerm A t ∈ Finsupp.supported ℂ ℂ P := by
+    unfold approxTerm
+    split
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard])
+    · split_ifs
+      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+          Finsupp.single_mem_supported ℂ _
+            (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard])
+      · exact Finsupp.single_mem_supported ℂ _
+          (by simp [hP, kGluonsExcept, momProj, onShellHard])
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simp [hP, kGluonsExcept, momProj, onShellHard])
+  intro u hu
+  exact (Finsupp.mem_supported ℂ _).mp hmem hu
+
+/-- **[R.15a.3.p3.h5zh] Trivial insertions of `T₁V` and `T₀T₁V`** ([R.15a.3.p3.h5zg]): if the base
+term has `ins = 1` (as `Term.base`), so do `t₁ ∈ approxTerm A₁ b` and `t₂ ∈ approxTerm A₁ t₀`,
+`t₀ ∈ approxTerm A₀ b`. This discharges the hypothesis of [R.15a.3.p3.h5zf]. -/
+theorem approxTerm_nested_ins_one {Γ : CutGraph nf} {A₀ A₁ : Finset (Fin Γ.g.nV)}
+    {b t₀ t₁ t₂ : GE.Term Γ} (hb : b.ins = fun _ => 1)
+    (h₀ : t₀ ∈ (approxTerm A₀ b).support) (h₁ : t₁ ∈ (approxTerm A₁ b).support)
+    (h₂ : t₂ ∈ (approxTerm A₁ t₀).support) :
+    (∀ h, t₁.ins h = 1) ∧ ∀ h, t₂.ins h = 1 := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · rw [approxTerm_support_ins A₁ b t₁ h₁, hb]
+  · rw [approxTerm_support_ins A₁ t₀ t₂ h₂, approxTerm_support_ins A₀ b t₀ h₀, hb]
+
+/-- **[R.15a.3.p3.h5zi] The outer piece of `T₀T₁V`** ([R.15a.3.p3.h5z6]) on `vertexLeft` (trivial
+insertions): both quark lines `L(10)` (line `2`–`0`) and `L(0)` (line `0`–`3`) end at the target,
+so [GE.E10a] gives the unit matrix and `L(10) γ⁺/2 L(0) = γ⁺/2`. -/
+theorem vertexLeft_outer_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (ℓ : GE.FullLoop (CtGraphs.vertexLeft f)) (η : ℝ) (hins : ∀ h, t.ins h = 1) :
+    GE.quarkLineMat t ℓ η 10 * ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩)) *
+        GE.quarkLineMat t ℓ η 0 = (1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩) := by
+  simp (config := {decide := true}) [GE.quarkLineMat, hins]
+
 end DISFact
