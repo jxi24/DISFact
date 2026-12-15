@@ -797,6 +797,27 @@ R.15a.3.p3.h6o2 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutRight | UVClass
 R.15a.3.p3.h6o3 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutLeft | UVClassify.lean:743 | Every term of [R.15a.3.p3.h6m] is an on-shell insertion [GE.E27b], as [R.15a....
 R.15a.3.p3.h6o4 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutRight | UVClassify.lean:766 | Every term of [R.15a.3.p3.h6n] is an on-shell insertion [GE.E27b], as [R.15a....
 R.15a.3.p3.h6p | DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy | UVClassify.lean:792 | The cut-line self-energy graphs contribute `0` (B68 option (a), as [R.15a.3.p...
+R.15a.3.p3.h6s | DISFact.GE.MomentumRouting.coordSet | UVClassifyTadpole.lean:18 | Coordinate half-edges of a routing
+R.15a.3.p3.h6s1 | DISFact.GE.MomentumRouting.mem_coordSet | UVClassifyTadpole.lean:27 | Membership in [R.15a.3.p3.h6s] `coordSet`
+R.15a.3.p3.h6s2 | DISFact.GE.MomentumRouting.pair_mem_coordSet | UVClassifyTadpole.lean:39 | [R.15a.3.p3.h6s] `coordSet` is closed under `pair`
+R.15a.3.p3.h6s3 | DISFact.GE.MomentumRouting.loopCoeff_of_mem_coordSet | UVClassifyTadpole.lean:47 | A half-edge of [R.15a.3.p3.h6s] `coordSet` carries a single loop with coeffic...
+R.15a.3.p3.h6s4 | DISFact.GE.MomentumRouting.loopCoeff_eq_single_of_mem_coordSet | UVClassifyTadpole.lean:55 | A half-edge of [R.15a.3.p3.h6s] `coordSet` carrying loop `u` carries exactly...
+R.15a.3.p3.h6s5 | DISFact.GE.MomentumRouting.not_mem_coordSet_of_loopCoeff_eq_zero | UVClassifyTadpole.lean:65 | A half-edge carrying no loop is outside [R.15a.3.p3.h6s] `coordSet`
+R.15a.3.p3.h6s6 | DISFact.GE.MomentumRouting.eq_or_pair_of_mem_coordSet | UVClassifyTadpole.lean:73 | Two half-edges of [R.15a.3.p3.h6s] `coordSet` with equal or opposite loop coe...
+R.15a.3.p3.h6s7 | DISFact.GE.MomentumRouting.card_coordSet | UVClassifyTadpole.lean:98 | Coordinate half-edges number twice the loops
+R.15a.3.p3.h6s8 | DISFact.GE.MomentumRouting.card_compl_coordSet_le | UVClassifyTadpole.lean:127 | Few non-coordinate half-edges
+R.15a.3.p3.h6s9 | DISFact.FieldKind.quarkLike_dual_iff | UVClassifyTadpole.lean:141 | Quark-likeness is invariant under `dual`
+R.15a.3.p3.h6s10 | DISFact.GE.current_legs | UVClassifyTadpole.lean:146 | Legs of a current vertex
+R.15a.3.p3.h6s11 | DISFact.GE.exists_gluon_of_qqg | UVClassifyTadpole.lean:166 | A `qqg` vertex has a gluon leg
+R.15a.3.p3.h6s12 | DISFact.GE.selfLine_third | UVClassifyTadpole.lean:183 | A self-line at a vertex of at most three legs (DIS graph, vertex not the target)
+R.15a.3.p3.h6s13 | DISFact.GE.exists_other_of_card_two | UVClassifyTadpole.lean:218 | The other leg of a two-legged vertex carries the opposite loop coefficients
+R.15a.3.p3.h6s14 | DISFact.GE.pair_vtx_ne_of_two | UVClassifyTadpole.lean:239 | A two-legged non-target vertex has no self-line (DIS graph; else it is a clos...
+R.15a.3.p3.h6s15 | DISFact.GE.not_both_coordSet | UVClassifyTadpole.lean:256 | A two-legged non-target vertex has a non-coordinate leg
+R.15a.3.p3.h6t | DISFact.GE.false_of_selfEnergy_tadpoles | UVClassifyTadpole.lean:273 | No two-tadpole shape (B62 (b), step 1; B68 (a))
+R.15a.3.p3.h6u | GE.qqg_of_selfEnergy | UVClassifyTadpole.lean:540 | Both `g_s` vertices are `qqg` for a self-energy entry (B62 (b), step 1)
+R.15a.3.p3.h6v1 | GE.legs_of_three | UVClassifyTadpole.lean:557 | Three legs
+R.15a.3.p3.h6v | GE.false_of_vertex_tadpole | UVClassifyTadpole.lean:583 | No vertex-entry tadpole (B62 (b), step 1; B68 (a))
+R.15a.3.p3.h6w | GE.qqg_of_entry | UVClassifyTadpole.lean:855 | Both `g_s` vertices are `qqg` (B62 (b), step 1 done)
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
