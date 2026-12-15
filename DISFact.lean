@@ -163,6 +163,7 @@ import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.UVCancelTwo
 import DISFact.Assembly.UVCancelVertexLeft
+import DISFact.Assembly.UVCancelVertexLeftFactors
 import DISFact.Assembly.UVSkeleton
 import DISFact.Main
 import DISFact.Examples.B12Report
