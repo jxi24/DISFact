@@ -379,4 +379,58 @@ theorem GE.gluon_loop_of_entry {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
       (fun g h => by rw [hγ, hγ₂, hg₂] at h; cases h)
       (fun g h => by rw [hpγ, hγ₁, hg₁] at h; cases h)
 
+/-- **[R.15a.3.p3.h6y8] The quark line of a self-energy entry** (B62 (b) step 3b): in the setting
+of [R.15a.3.p3.h6y3], a self-energy entry's loop runs through the gluon line `γ₁`–`γ₂`
+([R.15a.3.p3.h6y7]) and one quark line `x₁`–`x₂` from `w₁` to `w₂` (the second loop leg at `w₁`,
+whose pair is a loop leg at `w₁` or `w₂`, [R.15a.3.p3.h6q]). -/
+theorem GE.selfEnergy_quarkLine {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (hkeep : Keep Γ) (R : GE.MomentumRouting Γ)
+    {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) (hk : e.kind = .selfEnergy) {w₁ w₂ : Fin Γ.g.nV}
+    (h12 : w₁ ≠ w₂) (hw₁ : 0 < (Γ.g.kind w₁).gPower) (hw₂ : 0 < (Γ.g.kind w₂).gPower)
+    (hall : ∀ w, (Γ.g.kind w).gPower ≠ 0 → w = w₁ ∨ w = w₂) {γ₁ γ₂ : Fin Γ.g.nH}
+    (hγ₁ : Γ.g.vtx γ₁ = w₁) (hγ₁f : Γ.g.field γ₁ = .gluon)
+    (hγ₂ : Γ.g.vtx γ₂ = w₂) (hγ₂f : Γ.g.field γ₂ = .gluon) :
+    ∃ x₁ x₂, Γ.g.vtx x₁ = w₁ ∧ Γ.g.vtx x₂ = w₂ ∧ Γ.g.pair x₁ = x₂ ∧ x₁ ≠ γ₁ ∧ x₂ ≠ γ₂ ∧
+      R.loopCoeff x₁ e.loop ≠ 0 ∧ R.loopCoeff x₂ e.loop ≠ 0 := by
+  classical
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  have hwf := hD.wf
+  have hγ := GE.gluon_pair_of_entry hΓ hct hkeep R he h12 hw₁ hw₂ hall hγ₁ hγ₁f hγ₂ hγ₂f
+  have hpγ : Γ.g.pair γ₂ = γ₁ := by rw [← hγ, Γ.g.pair_invol]
+  obtain ⟨hγ₁e, -⟩ := GE.gluon_loop_of_entry hΓ hct hkeep R he h12 hw₁ hw₂ hall hγ₁ hγ₁f hγ₂ hγ₂f
+  have hpe : ∀ h, R.loopCoeff h e.loop ≠ 0 → R.loopCoeff (Γ.g.pair h) e.loop ≠ 0 :=
+    fun h hh => by rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+  have hc2 := GE.card_loopLegs_gVertex_two hΓ R he w₁ hw₁
+  have hmem : γ₁ ∈ (Γ.g.halfEdgesAt w₁).filter fun x => R.loopCoeff x e.loop ≠ 0 := by
+    simp [FGraph.halfEdgesAt, hγ₁, hγ₁e]
+  obtain ⟨x₁, hx₁γ, hA⟩ : ∃ x₁, x₁ ≠ γ₁ ∧
+      (Γ.g.halfEdgesAt w₁).filter (fun x => R.loopCoeff x e.loop ≠ 0) = {γ₁, x₁} := by
+    obtain ⟨a, b, hab, hAB⟩ := Finset.card_eq_two.mp hc2
+    rw [hAB] at hmem
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+    rcases hmem with h | h
+    · exact ⟨b, fun h' => hab (h.symm.trans h'.symm), by rw [hAB, h]⟩
+    · exact ⟨a, fun h' => hab (h'.trans h), by rw [hAB, h, Finset.pair_comm]⟩
+  have hx₁ : x₁ ∈ (Γ.g.halfEdgesAt w₁).filter fun x => R.loopCoeff x e.loop ≠ 0 := by
+    rw [hA]; simp
+  simp only [Finset.mem_filter, FGraph.halfEdgesAt, Finset.mem_univ, true_and] at hx₁
+  have hpx := hpe x₁ hx₁.2
+  have hat := (GE.entry_loopLegs_at hΓ hct R he h12 hw₁ hw₂ hall).1 hk
+  have hpw₂ : Γ.g.vtx (Γ.g.pair x₁) = w₂ := by
+    rcases hat _ hpx with h | h
+    · exfalso
+      have hm : Γ.g.pair x₁ ∈ (Γ.g.halfEdgesAt w₁).filter
+          fun x => R.loopCoeff x e.loop ≠ 0 := by
+        simp [FGraph.halfEdgesAt, h, hpx]
+      rw [hA] at hm
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hm
+      rcases hm with h' | h'
+      · have : x₁ = γ₂ := by rw [← Γ.g.pair_invol x₁, h', hγ]
+        exact h12 (by rw [← hx₁.1, this, hγ₂])
+      · exact hwf.no_external _ h'
+    · exact h
+  refine ⟨x₁, _, hx₁.1, hpw₂, rfl, hx₁γ, fun h => hx₁γ ?_, hx₁.2, hpx⟩
+  rw [← Γ.g.pair_invol x₁, h, hpγ]
+
 end DISFact
