@@ -878,4 +878,41 @@ theorem GE.target_two_legs {Γ : CutGraph nf} {u : Fin Γ.g.nV}
     rw [ht₁] at this
     exact .inl (Finset.mem_singleton.mp this)
 
+/-- **[R.15a.3.p3.h7m] Twelve half-edges** (B62 (b) step 4): five vertices, bijectively labelled,
+with `2, 2, 2, 3, 3` legs. -/
+theorem nH_eq_twelve {Γ : CutGraph nf} {u p q w₁ w₂ : Fin Γ.g.nV}
+    (hV : Function.Bijective (![u, p, q, w₁, w₂] : Fin 5 → Fin Γ.g.nV))
+    (cu : (Γ.g.halfEdgesAt u).card = 2) (cp : (Γ.g.halfEdgesAt p).card = 2)
+    (cq : (Γ.g.halfEdgesAt q).card = 2) (c₁ : (Γ.g.halfEdgesAt w₁).card = 3)
+    (c₂ : (Γ.g.halfEdgesAt w₂).card = 3) : Γ.g.nH = 12 := by
+  classical
+  have h := Finset.card_eq_sum_card_fiberwise (f := Γ.g.vtx) (s := Finset.univ)
+    (t := Finset.univ) (fun _ _ => Finset.mem_coe.mpr (Finset.mem_univ _))
+  have e : ∀ v, (Finset.univ.filter fun a => Γ.g.vtx a = v).card =
+      (Γ.g.halfEdgesAt v).card := fun v => by
+    first | rfl | simp [FGraph.halfEdgesAt] | (unfold FGraph.halfEdgesAt; congr)
+  simp only [e] at h
+  rw [Finset.card_univ, Fintype.card_fin,
+    ← (Equiv.ofBijective _ hV).sum_comp (fun b => (Γ.g.halfEdgesAt b).card),
+    Fin.sum_univ_five] at h
+  simp [cu, cp, cq, c₁, c₂] at h
+  omega
+
+/-- **[R.15a.3.p3.h7n] Half-edges determined by vertex and field** (B62 (b) step 4): if every
+vertex other than the target `u` is a current or a `qqg` vertex ([R.15a.3.p3.h7c]) and the two
+legs `t₁`, `t₂` of `u` carry different fields. -/
+theorem huniq_of_target_legs {Γ : CutGraph nf} (hD : Γ.IsDIS) {u : Fin Γ.g.nV}
+    (hv : ∀ v, v ≠ u → (∃ g, Γ.g.kind v = .current g) ∨ ∃ g, Γ.g.kind v = .qqg g)
+    {t₁ t₂ : Fin Γ.g.nH} (hT : ∀ h, Γ.g.vtx h = u → h = t₁ ∨ h = t₂)
+    (hf : Γ.g.field t₁ ≠ Γ.g.field t₂) :
+    ∀ x y, Γ.g.vtx x = Γ.g.vtx y → Γ.g.field x = Γ.g.field y → x = y := by
+  intro x y hxy hfxy
+  by_cases hx : Γ.g.vtx x = u
+  · rcases hT x hx with rfl | rfl <;> rcases hT y (hxy ▸ hx) with rfl | rfl
+    · rfl
+    · exact absurd hfxy hf
+    · exact absurd hfxy.symm hf
+    · rfl
+  · exact vtxField_inj hD (hv _ hx) rfl hxy.symm hfxy
+
 end DISFact.CtGraphs
