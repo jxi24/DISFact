@@ -30,13 +30,13 @@ theorem hardMap_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
     (hq : k.q.perp = 0) (ℓ : LoopMomenta (ctCurrentRight f)) (j : Fin (ctCurrentRight f).g.loops) :
     ((hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).1 j).plus =
-          -k.q.plus * R.loopCoeff 2 j ∧
+          -(factorKin k).q.plus * R.loopCoeff 2 j ∧
     (Term.base k R).vertexMom 0 (hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).1 =
-      ⟨-k.q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ ∧
+      ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ ∧
     lcNeg ((Term.base k R).vertexMom 1 (hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).1) =
-      ⟨-k.q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
+      ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
   have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
   set j0 : Fin (ctCurrentRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
   obtain rfl := hj j j0
@@ -67,23 +67,24 @@ theorem hardMap_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
   simp only [legMom, lfMom, hvb]
   rw [← hasm]
   have hP2 : ∀ L, (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))).propMom ((cutReps (Γ := ctCurrentRight f)).get i)
-        L = lineMomentum R k.q 2 (fun j => ⟨(L j).plus, 0, 0⟩) := by
+      (onShellHard (momProj {0} (Term.base k R))))).factorTerm.propMom ((cutReps (Γ := ctCurrentRight f)).get i)
+        L = lineMomentum R (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) := by
     intro L
     rw [cutReps_get_of_oneCut 2 (cutReps_ctHandbags f).2.1 i]
-    exact propMom_two_target_ctCurrentRight f k R L
+    exact propMom_two_target_ctCurrentRight f (factorKin k) R L
   have hpc : plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))) j0 ((cutReps (Γ := ctCurrentRight f)).get i) =
         R.loopCoeff 2 j0 := by
     rw [cutReps_get_of_oneCut 2 (cutReps_ctHandbags f).2.1 i]
     exact plusCoeff_target_ctCurrentRight f k R j0
+  have hqFactor : (factorKin k).q.perp = 0 := rfl
   unfold hardMap
   simp only [hardPlus_target_ctCurrentRight f k R j0, hi, hP2, hpc]
   have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin (ctCurrentRight f).g.loops → M),
       ∑ x, g x = g j0 :=
     fun _ _ g => Fintype.sum_eq_single j0 (fun x h => (h (hj x j0)).elim)
   simp only [lineMomentum, lcAdd, zlin, lcZsmul, lcNeg, hs, Function.update_self, LC.mk.injEq,
-    C1 j0, C3 j0, Q1, Q3, hq2, hq]
+    C1 j0, C3 j0, Q1, Q3, hq2, hqFactor]
   rcases ha with h | h <;>
     simp [h]
 
@@ -96,7 +97,7 @@ theorem hardMap_snd_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
     (ℓ : LoopMomenta (ctCurrentRight f)) :
     (hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).2 =
-      Real.pi * (if 0 < k.q.minus then 1 else 0) / |k.q.minus| *
+      Real.pi * (if 0 < (factorKin k).q.minus then 1 else 0) / |(factorKin k).q.minus| *
         |‖(lfMom R k.q 2 ℓ).2‖ ^ 2 / 2 * (-((lfMom R k.q 2 ℓ).1 ^ 2)⁻¹)| := by
   have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
   set j0 : Fin (ctCurrentRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
@@ -135,11 +136,11 @@ theorem hardMap_snd_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
       ∑ x, g x = g j0 :=
     fun _ _ g => Fintype.sum_eq_single j0 (fun x h => (h (hj x j0)).elim)
   have hP2 : ∀ (L : FullLoop (ctCurrentRight f)) (m : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
-      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).propMom
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.propMom
         ((cutReps (Γ := ctCurrentRight f)).get i) (Function.update L j0 ⟨0, m, v⟩) =
-          ⟨k.q.plus, k.q.minus, k.q.perp⟩ := by
+          ⟨(factorKin k).q.plus, (factorKin k).q.minus, (factorKin k).q.perp⟩ := by
     intro L m v
-    rw [cutReps_get_of_oneCut 2 (cutReps_ctHandbags f).2.1 i, propMom_two_target_ctCurrentRight]
+    rw [cutReps_get_of_oneCut 2 (cutReps_ctHandbags f).2.1 i, propMom_two_target_ctCurrentRight f (factorKin k) R]
     simp [lineMomentum, lcAdd, zlin, lcZsmul, hs, hq2]
   have hpc : plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))) j0 ((cutReps (Γ := ctCurrentRight f)).get i) =
@@ -235,13 +236,13 @@ theorem hardMap_target_ctCurrentLeft (f : Fin nf) (k : Kin nf)
     (hq : k.q.perp = 0) (ℓ : LoopMomenta (ctCurrentLeft f)) (j : Fin (ctCurrentLeft f).g.loops) :
     ((hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).1 j).plus =
-          -k.q.plus * R.loopCoeff 2 j ∧
+          -(factorKin k).q.plus * R.loopCoeff 2 j ∧
     (Term.base k R).vertexMom 0 (hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).1 =
-      ⟨-k.q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ ∧
+      ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ ∧
     lcNeg ((Term.base k R).vertexMom 1 (hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).1) =
-      ⟨-k.q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
+      ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
   have hj := loop_eq_of_loops_one (Γ := ctCurrentLeft f) (by simp [FGraph.loops])
   set j0 : Fin (ctCurrentLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
   obtain rfl := hj j j0
@@ -272,23 +273,24 @@ theorem hardMap_target_ctCurrentLeft (f : Fin nf) (k : Kin nf)
   simp only [legMom, lfMom, hvb]
   rw [← hasm]
   have hP2 : ∀ L, (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))).propMom ((cutReps (Γ := ctCurrentLeft f)).get i)
-        L = lineMomentum R k.q 2 (fun j => ⟨(L j).plus, 0, 0⟩) := by
+      (onShellHard (momProj {0} (Term.base k R))))).factorTerm.propMom ((cutReps (Γ := ctCurrentLeft f)).get i)
+        L = lineMomentum R (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) := by
     intro L
     rw [cutReps_get_of_oneCut 2 (cutReps_ctHandbags f).1 i]
-    exact propMom_two_target_ctCurrentLeft f k R L
+    exact propMom_two_target_ctCurrentLeft f (factorKin k) R L
   have hpc : plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))) j0 ((cutReps (Γ := ctCurrentLeft f)).get i) =
         R.loopCoeff 2 j0 := by
     rw [cutReps_get_of_oneCut 2 (cutReps_ctHandbags f).1 i]
     exact plusCoeff_target_ctCurrentLeft f k R j0
+  have hqFactor : (factorKin k).q.perp = 0 := rfl
   unfold hardMap
   simp only [hardPlus_target_ctCurrentLeft f k R j0, hi, hP2, hpc]
   have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin (ctCurrentLeft f).g.loops → M),
       ∑ x, g x = g j0 :=
     fun _ _ g => Fintype.sum_eq_single j0 (fun x h => (h (hj x j0)).elim)
   simp only [lineMomentum, lcAdd, zlin, lcZsmul, lcNeg, hs, Function.update_self, LC.mk.injEq,
-    C1 j0, C3 j0, Q1, Q3, hq2, hq]
+    C1 j0, C3 j0, Q1, Q3, hq2, hqFactor]
   rcases ha with h | h <;>
     simp [h]
 
@@ -301,7 +303,7 @@ theorem hardMap_snd_target_ctCurrentLeft (f : Fin nf) (k : Kin nf)
     (ℓ : LoopMomenta (ctCurrentLeft f)) :
     (hardMap (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))) 0 0 ℓ 0).2 =
-      Real.pi * (if 0 < k.q.minus then 1 else 0) / |k.q.minus| *
+      Real.pi * (if 0 < (factorKin k).q.minus then 1 else 0) / |(factorKin k).q.minus| *
         |‖(lfMom R k.q 2 ℓ).2‖ ^ 2 / 2 * (-((lfMom R k.q 2 ℓ).1 ^ 2)⁻¹)| := by
   have hj := loop_eq_of_loops_one (Γ := ctCurrentLeft f) (by simp [FGraph.loops])
   set j0 : Fin (ctCurrentLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
@@ -340,11 +342,11 @@ theorem hardMap_snd_target_ctCurrentLeft (f : Fin nf) (k : Kin nf)
       ∑ x, g x = g j0 :=
     fun _ _ g => Fintype.sum_eq_single j0 (fun x h => (h (hj x j0)).elim)
   have hP2 : ∀ (L : FullLoop (ctCurrentLeft f)) (m : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
-      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).propMom
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.propMom
         ((cutReps (Γ := ctCurrentLeft f)).get i) (Function.update L j0 ⟨0, m, v⟩) =
-          ⟨k.q.plus, k.q.minus, k.q.perp⟩ := by
+          ⟨(factorKin k).q.plus, (factorKin k).q.minus, (factorKin k).q.perp⟩ := by
     intro L m v
-    rw [cutReps_get_of_oneCut 2 (cutReps_ctHandbags f).1 i, propMom_two_target_ctCurrentLeft]
+    rw [cutReps_get_of_oneCut 2 (cutReps_ctHandbags f).1 i, propMom_two_target_ctCurrentLeft f (factorKin k) R]
     simp [lineMomentum, lcAdd, zlin, lcZsmul, hs, hq2]
   have hpc : plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))) j0 ((cutReps (Γ := ctCurrentLeft f)).get i) =

@@ -203,12 +203,12 @@ theorem pdfGraphValue_pdfTree_reduce (th : QCDTheory) (D : DimReg) (ct : Counter
       pdfGraphValue th D ct T a (pdfTree a) ξ μ ε =
         limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
           ∫ ℓ, termEvalDAt
-              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R)
+              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ R)
             false 0 0 ℓ η ε ∂pinMeasure (pinPlus
-              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R)) := by
+              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ R)) := by
   obtain ⟨R, hR, hc, hq⟩ := routing_pdfTree a ha
   refine ⟨R, hc, hq, ?_⟩
-  set k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩
+  set k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩
   have hp : (Term.base k R).pdfCt = none := rfl
   have hr : (Term.base k R).route = R := rfl
   have hμ : (Term.base k R).kin.μ = μ := rfl
@@ -515,7 +515,7 @@ theorem pdfGraphValue_pdfTree_quark (th : QCDTheory) (D : DimReg) (ct : CounterT
   refine Filter.Tendsto.limUnder_eq (tendsto_const_nhds.congr fun η => ?_)
   symm
   refine (integral_congr_ae (ae_of_all _ fun ℓ => termEvalDAt_pdfTree_quark f
-    ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (.quark f, ξ)⟩ ξ rfl R hc hq ℓ η ε)).trans ?_
+    ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (.quark f, ξ), false⟩ ξ rfl R hc hq ℓ η ε)).trans ?_
   refine (integral_pin_pdfTree (ι := Fin (pdfTree (.quark f)).g.loops) (ξ * T.Pplus)
     (fun p : LF.Momentum => ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
       (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) *
@@ -745,7 +745,7 @@ theorem pdfGraphValue_pdfTree_antiquark_of (th : QCDTheory)
   refine Filter.Tendsto.limUnder_eq (tendsto_const_nhds.congr fun η => ?_)
   symm
   refine (integral_congr_ae (ae_of_all _ fun ℓ => termEvalDAt_pdfTree_antiquark f
-    ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (.antiquark f, ξ)⟩ ξ rfl R hc hq ρ hρ
+    ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (.antiquark f, ξ), false⟩ ξ rfl R hc hq ρ hρ
       ℓ η ε)).trans ?_
   refine (integral_pin_pdfTree (ι := Fin (pdfTree (.antiquark f)).g.loops) (ξ * T.Pplus)
     (fun p : LF.Momentum => ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
@@ -1011,13 +1011,13 @@ theorem pdfGraphValue_relabel_pdfTree_reduce (th : QCDTheory) (D : DimReg)
       pdfGraphValue th D ct T a ((pdfTree a).relabel σV σH) ξ μ ε =
         limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
           ∫ ℓ, termEvalDAt
-              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R)
+              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ R)
             false 0 0 ℓ η ε ∂pinMeasure (pinPlus
-              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R)) := by
+              (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ R)) := by
   obtain ⟨R, hR, hc, hq, -⟩ := routing_relabel_pdfTree_coeff a ha σV σH
   replace hR : routing ((pdfTree a).relabel σV σH) = some R := hR
   refine ⟨R, hc, hq, ?_⟩
-  set k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩
+  set k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩
   have hp : (Term.base k R).pdfCt = none := rfl
   have hr : (Term.base k R).route = R := rfl
   have hμ : (Term.base k R).kin.μ = μ := rfl
@@ -1811,7 +1811,7 @@ private theorem pdfGraphValue_eq_zero_of_pdfChain_none (th : QCDTheory) (D : Dim
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (b : Parton th.nf)
     (Γ : CutGraph th.nf) (ξ μ : ℝ) (ε : ℂ)
     (hc : ∀ R : MomentumRouting Γ,
-      pdfChain (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (b, ξ)⟩ R) = none)
+      pdfChain (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (b, ξ), false⟩ R) = none)
     (hh : ∀ (R : MomentumRouting Γ) j c, hardShape R ≠ .one j c) :
     pdfGraphValue th D ct T b Γ ξ μ ε = 0 := by
   unfold pdfGraphValue pdfExpr
@@ -1820,7 +1820,7 @@ private theorem pdfGraphValue_eq_zero_of_pdfChain_none (th : QCDTheory) (D : Dim
     split
     · simp
     · simp only [evalD_single, one_smul]
-      let k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (b, ξ)⟩
+      let k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (b, ξ), false⟩
       change termEvalD D (Term.base k R) ε = 0
       rw [termEvalD_of_pdfCt_none _ _ rfl]
       unfold termEvalDBare

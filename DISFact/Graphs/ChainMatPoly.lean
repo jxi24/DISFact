@@ -275,18 +275,19 @@ theorem chainMatTD_eq_sum_pow (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : P
 the `−g` part) or `b_i(d)` (`b = true`, the `P P` part) of the projector split [GE.E23b], at
 `d = 4 − 2ε`, for the index `j = (b, k)`. -/
 noncomputable def splitCoeff (t : Term Γ) (j : Bool × ℕ) (ε : ℂ) : ℂ :=
-  (if j.1 then (photonSplit (4 - 2 * ε) t.kin.T.P t.kin.q t.kin.Q t.kin.i).2
-    else -(photonSplit (4 - 2 * ε) t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) * (4 - 2 * ε) ^ j.2
+  let t := t.factorTerm
+  (if j.1 then (photonSplit (4 - 2 * ε) t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2
+    else -(photonSplit (4 - 2 * ε) t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1) * (4 - 2 * ε) ^ j.2
 
 /-- **[R.15c.1.h110] The coefficients [R.15c.1.h109] are continuous at `ε = 0`** (the poles of
 [GE.E23b] are at `d = 2`). -/
 theorem continuousAt_splitCoeff (t : Term Γ) (j : Bool × ℕ) :
     ContinuousAt (splitCoeff t j) 0 := by
-  unfold splitCoeff photonSplit
   rcases j with ⟨b, k⟩
-  generalize t.kin.i = i
-  cases b <;> cases i <;>
-    simp only [div_eq_mul_inv, mul_inv, one_mul, Bool.false_eq_true, ↓reduceIte] <;>
+  have hi : t.factorTerm.kin.i = t.kin.i := rfl
+  cases b <;> cases hs : t.kin.i <;>
+    simp only [splitCoeff, hi, hs, photonSplit, div_eq_mul_inv, mul_inv, one_mul,
+      Bool.false_eq_true, ↓reduceIte] <;>
     fun_prop (disch := norm_num)
 
 /-- **[R.15c.1.h111] Coefficient matrices of the chain matrix** [R.15c.1.h108] (a choice):
@@ -308,6 +309,7 @@ or `P P` (`b = true`) replaced by its `d^k` coefficient [R.15c.1.h111]; `0` if t
 ends or there is no target. -/
 noncomputable def splitPiece (t : Term Γ) (hs : List (Fin Γ.g.nH)) (j : Bool × ℕ)
     (L : FullLoop Γ) (η : ℝ) : ℂ :=
+  let t := t.factorTerm
   match (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target), hs.head?, hs.getLast? with
   | some vT, some h0, some hk =>
     (1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))) *

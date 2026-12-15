@@ -175,7 +175,7 @@ theorem preIntegrandPPT_of_not_antiquark (t : Term Γ) (H : HardSplit Γ) (η : 
       match hs.head?, hs.getLast? with
       | some h0, some hk =>
         let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-        let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+        let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
         label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
           ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
             let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1

@@ -184,7 +184,7 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
     (by rw [hr]; exact ha) (by rw [hr]; exact (eikCoord_antiCtHandbags f).2.2.1 R j0)
     (by rw [hr']; exact (eikCoord_antiCtHandbags f).1 R' j0')
     (hardPlus_antiPairTermLeft f k R j0) (hardPlus_target_antiCtCurrentLeft f k R' j0') s hss hα hαe
-    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) hp0 ℓ ℓ' hℓ
+    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) rfl hp0 ℓ ℓ' hℓ
   have hvb : ∀ (Γ : CutGraph nf) (ρ : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ),
       (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
     intro Γ ρ h L
@@ -384,7 +384,7 @@ theorem termEvalDAt_antiPairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.
     (by rw [hr]; exact ha) (by rw [hr]; exact (eikCoord_antiCtHandbags f).2.2.2 R j0)
     (by rw [hr']; exact (eikCoord_antiCtHandbags f).2.1 R' j0')
     (hardPlus_antiPairTermRight f k R j0) (hardPlus_target_antiCtCurrentRight f k R' j0') s hss hα hαe
-    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) hp0 ℓ ℓ' hℓ
+    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) rfl hp0 ℓ ℓ' hℓ
   have hvb : ∀ (Γ : CutGraph nf) (ρ : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ),
       (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
     intro Γ ρ h L

@@ -587,6 +587,29 @@ theorem cutSlope_of_oneCut {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.nH) (j
   simp only [cutReps_get_of_oneCut c hc k]
   field_simp
 
+/-- **[GE.E14m.h2]** Kinematics of the factor term obtained by the on-shell projection. -/
+abbrev factorKin (k : Kin nf) : Kin nf :=
+  { k with leadingPower := k.leadingPower || true }
+
+/-- **[GE.E14m.h1]** Equal substituted cut momenta remain equal after the same change
+to the photon contribution on both sides. -/
+theorem factorPropMom_eq {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term Γ')
+    (c : Fin Γ.g.nH) (c' : Fin Γ'.g.nH) (L : FullLoop Γ) (L' : FullLoop Γ')
+    (hcq : t.route.qCoeff c = t'.route.qCoeff c') (hq : t.kin.q = t'.kin.q)
+    (hqFactor : t.factorTerm.kin.q = t'.factorTerm.kin.q)
+    (h : t.propMom c L = t'.propMom c' L') :
+    t.factorTerm.propMom c L = t'.factorTerm.propMom c' L' := by
+  let a := zlin (t.route.loopCoeff c) ((t.lsub c).apply L)
+  let b := zlin (t'.route.loopCoeff c') ((t'.lsub c').apply L')
+  let p := lcZsmul (t'.route.qCoeff c') t'.kin.q
+  have he : lcAdd a p = lcAdd b p := by
+    simpa only [a, b, p, Term.propMom, lineMomentum, hcq, hq] using h
+  have hab : a = b := by
+    simpa [lcAdd, lcNeg, add_assoc] using congrArg (fun v => lcAdd v (lcNeg p)) he
+  change lcAdd a (lcZsmul (t.route.qCoeff c) t.factorTerm.kin.q) =
+    lcAdd b (lcZsmul (t'.route.qCoeff c') t'.factorTerm.kin.q)
+  rw [hab, hcq, hqFactor]
+
 /-- **[R.15a.3.p2j.h211] Congruence of the on-shell hard kinematics** [GE.E14m] of two one-loop,
 one-cut `hardPlus` terms (possibly on different graphs): equal cut-line coefficients, equal `q`,
 equal plus coefficients and equal substituted cut momenta at `ℓ⁺ = 0` give equal Jacobian factors
@@ -601,6 +624,7 @@ theorem hardMap_congr_of_oneCut {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term 
     (hα : plusCoeff t j0 c ≠ 0) (hαe : plusCoeff t j0 c = plusCoeff t' j0' c')
     (hca : t.route.loopCoeff c j0 = t'.route.loopCoeff c' j0')
     (hcq : t.route.qCoeff c = t'.route.qCoeff c') (hq : t.kin.q = t'.kin.q)
+    (hqFactor : t.factorTerm.kin.q = t'.factorTerm.kin.q)
     (hp0 : ∀ L L', (L j0).plus = 0 → (L' j0').plus = 0 → t.propMom c L = t'.propMom c' L')
     (ℓ : LoopMomenta Γ) (ℓ' : LoopMomenta Γ') (hℓ : ℓ j0 = ℓ' j0') :
     (hardMap t 0 0 ℓ 0).2 = (hardMap t' 0 0 ℓ' 0).2 ∧
@@ -620,11 +644,11 @@ theorem hardMap_congr_of_oneCut {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term 
   have hct : cutTarget t 0 0 (assembleD t 0 0 ℓ 0) c =
       cutTarget t' 0 0 (assembleD t' 0 0 ℓ' 0) c' := by
     simp only [cutTarget, hlm, mul_zero, zero_div]
-  have hp0' : t.propMom c (Function.update (assembleD t 0 0 ℓ 0) j0
+  have hp0' : t.factorTerm.propMom c (Function.update (assembleD t 0 0 ℓ 0) j0
         ⟨0, (assembleD t 0 0 ℓ 0 j0).minus, (assembleD t 0 0 ℓ 0 j0).perp⟩) =
-      t'.propMom c' (Function.update (assembleD t' 0 0 ℓ' 0) j0'
+      t'.factorTerm.propMom c' (Function.update (assembleD t' 0 0 ℓ' 0) j0'
         ⟨0, (assembleD t' 0 0 ℓ' 0 j0').minus, (assembleD t' 0 0 ℓ' 0 j0').perp⟩) :=
-    hp0 _ _ (by simp) (by simp)
+    factorPropMom_eq t t' c c' _ _ hcq hq hqFactor (hp0 _ _ (by simp) (by simp))
   unfold hardMap
   simp only [hp, hp', hi, hi', hcl, hcl', dif_pos hidx, dif_pos hidx', if_true,
     cutReps_get_of_oneCut c hc, cutReps_get_of_oneCut c' hc',
@@ -771,7 +795,7 @@ theorem termEvalDAt_pairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = non
     (by rw [hr]; exact ha) (by rw [hr]; exact (eikCoord_ctHandbags f).2.2.2 R j0)
     (by rw [hr']; exact (eikCoord_ctHandbags f).2.1 R' j0')
     (hardPlus_pairTermRight f k R j0) (hardPlus_target_ctCurrentRight f k R' j0') hα hαe
-    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) hp0 ℓ ℓ' hℓ
+    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) rfl hp0 ℓ ℓ' hℓ
   have hvb : ∀ (Γ : CutGraph nf) (ρ : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ),
       (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
     intro Γ ρ h L
@@ -924,7 +948,7 @@ theorem termEvalDAt_pairTermLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none
     (by rw [hr]; exact ha) (by rw [hr]; exact (eikCoord_ctHandbags f).2.2.1 R j0)
     (by rw [hr']; exact (eikCoord_ctHandbags f).1 R' j0')
     (hardPlus_pairTermLeft f k R j0) (hardPlus_target_ctCurrentLeft f k R' j0') hα hαe
-    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) hp0 ℓ ℓ' hℓ
+    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) rfl hp0 ℓ ℓ' hℓ
   have hvb : ∀ (Γ : CutGraph nf) (ρ : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ),
       (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
     intro Γ ρ h L

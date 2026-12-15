@@ -30,6 +30,7 @@ theorem hardMap_congr_of_oneCut_eq {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Te
     (hα : plusCoeff t j0 c ≠ 0) (hαe : plusCoeff t j0 c = plusCoeff t' j0' c')
     (hca : t.route.loopCoeff c j0 = t'.route.loopCoeff c' j0')
     (hcq : t.route.qCoeff c = t'.route.qCoeff c') (hq : t.kin.q = t'.kin.q)
+    (hqFactor : t.factorTerm.kin.q = t'.factorTerm.kin.q)
     (hp0 : ∀ L L', L j0 = L' j0' → t.propMom c L = t'.propMom c' L')
     (ℓ : LoopMomenta Γ) (ℓ' : LoopMomenta Γ') (hℓ : ℓ j0 = ℓ' j0') :
     (hardMap t 0 0 ℓ 0).2 = (hardMap t' 0 0 ℓ' 0).2 ∧
@@ -49,11 +50,11 @@ theorem hardMap_congr_of_oneCut_eq {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Te
   have hct : cutTarget t 0 0 (assembleD t 0 0 ℓ 0) c =
       cutTarget t' 0 0 (assembleD t' 0 0 ℓ' 0) c' := by
     simp only [cutTarget, hlm, mul_zero, zero_div]
-  have hp0' : t.propMom c (Function.update (assembleD t 0 0 ℓ 0) j0
+  have hp0' : t.factorTerm.propMom c (Function.update (assembleD t 0 0 ℓ 0) j0
         ⟨0, (assembleD t 0 0 ℓ 0 j0).minus, (assembleD t 0 0 ℓ 0 j0).perp⟩) =
-      t'.propMom c' (Function.update (assembleD t' 0 0 ℓ' 0) j0'
+      t'.factorTerm.propMom c' (Function.update (assembleD t' 0 0 ℓ' 0) j0'
         ⟨0, (assembleD t' 0 0 ℓ' 0 j0').minus, (assembleD t' 0 0 ℓ' 0 j0').perp⟩) :=
-    hp0 _ _ (by simp only [Function.update_self]; rw [hL])
+    factorPropMom_eq t t' c c' _ _ hcq hq hqFactor (hp0 _ _ (by simp only [Function.update_self]; rw [hL]))
   unfold hardMap
   simp only [hp, hp', hi, hi', hcl, hcl', dif_pos hidx, dif_pos hidx', if_true,
     cutReps_get_of_oneCut c hc, cutReps_get_of_oneCut c' hc',
@@ -68,7 +69,8 @@ same [GE.E29] at fixed loop momenta. -/
 theorem termEvalDAt_unrelabel_oneCut_hardPlus {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g.nV)}
     {σH : Equiv.Perm (Fin Γ.g.nH)} (t₀ : Term Γ) (tR : Term (Γ.relabel σV σH))
     (R : MomentumRouting (Γ.relabel σV σH)) (hr : tR.route = R) (hr₀ : t₀.route = R.unrelabel)
-    (hkin : tR.kin = t₀.kin) (c : Fin Γ.g.nH) (j0 : Fin Γ.g.loops) (hj : ∀ j, j = j0)
+    (hkin : tR.kin = t₀.kin) (hkinFactor : tR.factorTerm.kin = t₀.factorTerm.kin)
+    (c : Fin Γ.g.nH) (j0 : Fin Γ.g.loops) (hj : ∀ j, j = j0)
     (hc : cutReps (Γ := Γ) = [c])
     (ha : R.loopCoeff (σH c) j0 = 1 ∨ R.loopCoeff (σH c) j0 = -1)
     (heik : eikCoord R j0 = false)
@@ -92,7 +94,7 @@ theorem termEvalDAt_unrelabel_oneCut_hardPlus {Γ : CutGraph nf} {σV : Equiv.Pe
   have hcq : tR.route.qCoeff (σH c) = t₀.route.qCoeff c := by rw [hr, hr₀]; rfl
   have ha₀ : t₀.route.loopCoeff c j0 = 1 ∨ t₀.route.loopCoeff c j0 = -1 := hca ▸ haR'
   obtain ⟨h2, h1⟩ := hardMap_congr_of_oneCut_eq tR t₀ (σH c) c j0 j0 hj hj hcR hc haR heikR
-    heik₀ hpR hp₀ (hαe ▸ hα) hαe hca hcq (congrArg Kin.q hkin)
+    heik₀ hpR hp₀ (hαe ▸ hα) hαe hca hcq (congrArg Kin.q hkin) (congrArg Kin.q hkinFactor)
     (fun L L' hL => by
       have : L = L' := funext fun j => (hj j) ▸ hL
       subst this
@@ -128,7 +130,7 @@ theorem termEvalDAt_approx_ctHandbag_relabel (f : Fin nf) {Γ : CutGraph nf}
             (Term.base k R))))) false 0 0 ℓ η ε =
       termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
         (onShellHard (momProj A (Term.base k R.unrelabel))))) false 0 0 ℓ η ε :=
-  termEvalDAt_unrelabel_oneCut_hardPlus _ _ R rfl rfl rfl c j0 hj hc ha heik
+  termEvalDAt_unrelabel_oneCut_hardPlus _ _ R rfl rfl rfl rfl c j0 hj hc ha heik
     ((hardPlus_approx_relabel k R A hl hr).trans hp₀) hp₀ hα
     (fun h L => propMom_approx_relabel k R A hl hr h L) ℓ η ε
     (fun L => preIntegrandD_approx_ctHandbag_relabel f hΓ k hk R A hl hr ⟨0, L, 0, true⟩ η _)
@@ -240,7 +242,7 @@ theorem integral_termEvalDAt_approx_eq {Γ : CutGraph nf} (k : Kin nf) (A : Fins
         (kGluonsExcept A ∅ (onShellHard (momProj A (Term.base k R'))))) c c j0 j0 hj hj hc hc
     (by rw [hrt]; exact ha R j0) (by rw [hrt]; exact heik R j0) (by rw [hrt]; exact heik R' j0)
     (hp R j0) (hp R' j0) s hss (hα' R) hαe (by rw [hrt, hrt]; exact hca) (by rw [hrt, hrt]; exact hq)
-    (by rw [hkq, hkq]) hp0 ℓ ℓ' hℓ
+    (by rw [hkq, hkq]) rfl hp0 ℓ ℓ' hℓ
   have hS : ∀ h ∈ S, lineMomentum R k.q h (hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
       (onShellHard (momProj A (Term.base k R))))) 0 0 ℓ 0).1 = lineMomentum R' k.q h
         (hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅

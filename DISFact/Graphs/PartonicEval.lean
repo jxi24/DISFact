@@ -330,7 +330,7 @@ theorem disTerm_q (th : QCDTheory) (ct : CounterTerms th.nf)
     (disTerm th ct R i Q μ z hQ hz).kin.q = photonMom 1 0 z Q := by
   have hx : xNachtmann 0 z Q = z := by norm_num [xNachtmann]
   have hn : xNachtmann 1 1 Q ≠ 0 := by unfold xNachtmann; positivity
-  simp only [disTerm, Term.base, disKin, Kin.q, photonMom, carrierTarget, hx, mul_one]
+  simp only [disTerm, Term.base, disKin, Kin.q, Bool.false_eq_true, ↓reduceIte, photonMom, carrierTarget, hx, mul_one]
   simp only [mul_assoc, mul_div_cancel₀ _ hn]
 
 /-- **[G.37.E25]** External momentum constraint for a graph with a matched pair
@@ -566,7 +566,7 @@ noncomputable def fermionPDFOneLoop (th : QCDTheory) (D : DimReg) (ct : CounterT
     | some R, some w =>
       let carrier := carrierTarget th.nf 1 one_pos
       let atZ := fun z => Term.base
-        ⟨th.charge, th.gaugeParam, ct, carrier, .F2, 0, μ, μ, some (b, z)⟩ R
+        ⟨th.charge, th.gaugeParam, ct, carrier, .F2, 0, μ, μ, some (b, z), false⟩ R
       let t := atZ 1
       if externalInsertion R || onShellInsertion t then 0 else
       match externalPoint R t.kin.q, hardShape R with
@@ -659,7 +659,7 @@ noncomputable def linearGluonPDF (th : QCDTheory) (D : DimReg) (ct : CounterTerm
     | some R, some w, [h] =>
       let carrier := carrierTarget th.nf 1 one_pos
       let atZ := fun z => Term.base
-        ⟨th.charge, th.gaugeParam, ct, carrier, .F2, 0, μ, μ, some (.gluon, z)⟩ R
+        ⟨th.charge, th.gaugeParam, ct, carrier, .F2, 0, μ, μ, some (.gluon, z), false⟩ R
       let t := atZ 1
       if externalInsertion R || onShellInsertion t then 0 else
       match externalPoint R t.kin.q, hardShape R with
