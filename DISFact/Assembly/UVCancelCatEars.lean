@@ -1,0 +1,296 @@
+import DISFact.Assembly.CtKeep
+import DISFact.Assembly.CtClassify
+import DISFact.Assembly.UVCancelNonCt
+
+/-!
+# [R.15a.3.E.h2] Reductions for the order-two graphs failing `Keep`
+
+Helpers for [R.15a.3.E.h2] `tendsto_sum_notKeep_remainderUVValueD_two` (`Factorize.lean`; plan
+and progress in `NOTES/blockers/B67.md`, "E.h2 lemma plan"). A graph failing [R.15a.3.keep] has
+no region, so its remainder expression is its DIS expression ([R.15a.3.E.h2a]); a counterterm
+graph's UV value is then its own dim-reg value ([R.15a.3.E.h2c]), and the `ctGluon`/`ctGhost`
+graphs give `0` ([R.15a.3.E.h2d]). The order-two sum splits into the counterterm graphs and the
+graphs without counterterm vertex that have a [GE.19a] entry ([R.15a.3.E.h2e]).
+
+This file does not import `Factorize.lean`, so that `Factorize.lean` can import it.
+-/
+
+namespace DISFact
+
+open Filter MeasureTheory Set Topology
+
+variable {th : QCDTheory}
+
+/-- **[R.15a.3.E.h2a] No region, no subtraction:** a graph failing [R.15a.3.keep] has no region
+[RG.5] ([R.15a.3.keep.h5]), so its remainder expression [RG.15.d1] is its DIS expression [GE.19]. -/
+theorem regionRemainderExpr_eq_disExpr_of_not_keep (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hk : ¬ Keep Γ) (i : StructFn)
+    (x Q μr : ℝ) :
+    regionRemainderExpr th ct T Γ i x Q μr = GE.disExpr th ct T Γ i x Q μr := by
+  have : IsEmpty (Region Γ) := ⟨fun R => hk (keep_of_region R)⟩
+  simp [regionRemainderExpr, Subtraction.remainder]
+
+/-- **[R.15a.3.E.h2b]** For a graph failing [R.15a.3.keep], the UV value [R.15a.d1] of its
+remainder is the linear extension of [R.15a.d1b] to its DIS expression [GE.19] ([R.15a.3.E.h2a]). -/
+theorem remainderUVValueD_eq_of_not_keep (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hk : ¬ Keep Γ) (i : StructFn)
+    (x Q μr : ℝ) :
+    remainderUVValueD D th ct T Γ i x Q μr =
+      Finsupp.linearCombination ℂ (termUVValueD (th := th) D) (GE.disExpr th ct T Γ i x Q μr) := by
+  rw [remainderUVValueD, regionRemainderExpr_eq_disExpr_of_not_keep ct T hk]
+
+/-- **[R.15a.3.E.h2c] Counterterm graphs failing `Keep`:** for a graph failing [R.15a.3.keep]
+with a counterterm vertex, the UV value [R.15a.d1] of its remainder is its own dim-reg value
+[GE.17] ([R.15a.d1b] is the whole value of every term; no region terms, [R.15a.3.E.h2a]). -/
+theorem remainderUVValueD_eq_evalD_of_not_keep_hasCt (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hk : ¬ Keep Γ)
+    (hct : GE.hasCt (Γ := Γ) = true) (i : StructFn) (x Q μr : ℝ) :
+    remainderUVValueD D th ct T Γ i x Q μr = GE.evalD D (GE.disExpr th ct T Γ i x Q μr) := by
+  have h1 : termUVValueD (th := th) D (Γ := Γ) = GE.termEvalD D := by
+    funext t ε'
+    simp [termUVValueD, hct]
+  rw [remainderUVValueD_eq_of_not_keep D ct T hk, h1]
+  rfl
+
+/-- **[R.15a.3.E.h2d] `ctGluon`/`ctGhost` graphs failing `Keep` give `0`:** at `gPower = 2`, a
+counterterm graph failing [R.15a.3.keep] whose counterterm vertex is not of kind `ctCurrent` or
+`ctQuark` ([R.15a.3.p2h.h7]) has UV value [R.15a.d1] `0` for every `ε` ([R.15a.3.p2h.h4]). -/
+theorem remainderUVValueD_eq_zero_of_not_keep_ctGluon_or_ctGhost (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2) (hk : ¬ Keep Γ)
+    (hct : GE.hasCt (Γ := Γ) = true)
+    (hq : ∀ v f, Γ.g.kind v ≠ .ctCurrent f 1 ∧ Γ.g.kind v ≠ .ctQuark f 1)
+    (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    remainderUVValueD radialDimReg th ct T Γ i x Q μr ε = 0 := by
+  rw [remainderUVValueD_eq_evalD_of_not_keep_hasCt radialDimReg ct T hk hct]
+  obtain ⟨v, hv, -⟩ := CtGraphs.ctVertex_of_mem_disGraphs_two hΓ hct
+  rcases hv with ⟨f, hv | hv⟩ | hv
+  · exact absurd hv (hq v f).1
+  · exact absurd hv (hq v f).2
+  · exact (CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost ct T i x Q μr ε v 1 hv).1
+
+/-- **[R.15a.3.E.h2e] Splitting the order-two sum failing `Keep`:** the UV values [R.15a.d1]
+summed over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] are the dim-reg values
+[GE.17] of the counterterm graphs ([R.15a.3.E.h2c]) plus the UV values of the graphs without
+counterterm vertex that have a [GE.19a] entry (the others give `0`, [R.15a.3.p3.h1]). -/
+theorem sum_notKeep_remainderUVValueD_two_split (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+        remainderUVValueD D th ct T Γ i x Q μr ε =
+      ∑ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+          (fun Γ => GE.hasCt (Γ := Γ) = true),
+          GE.evalD D (GE.disExpr th ct T Γ i x Q μr) ε +
+        ∑ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+            (fun Γ => GE.hasCt (Γ := Γ) = false ∧
+              ((GE.routing Γ).any fun R => !(GE.uvSubsOf R).isEmpty) = true),
+          remainderUVValueD D th ct T Γ i x Q μr ε := by
+  rw [← Finset.sum_filter_add_sum_filter_not _ (fun Γ => GE.hasCt (Γ := Γ) = true)]
+  congr 1
+  · refine Finset.sum_congr rfl fun Γ hΓ => ?_
+    obtain ⟨hΓ, hct⟩ := Finset.mem_filter.mp hΓ
+    exact congrFun (remainderUVValueD_eq_evalD_of_not_keep_hasCt D ct T
+      (Finset.mem_filter.mp hΓ).2 hct i x Q μr) ε
+  · symm
+    refine Finset.sum_subset (fun Γ hΓ => ?_) fun Γ hΓ hΓ' => ?_
+    · obtain ⟨hΓ, hct, -⟩ := Finset.mem_filter.mp hΓ
+      exact Finset.mem_filter.mpr ⟨hΓ, by simp [hct]⟩
+    · obtain ⟨hΓ₀, hct⟩ := Finset.mem_filter.mp hΓ
+      have hct' : GE.hasCt (Γ := Γ) = false := by simpa using hct
+      refine congrFun (remainderUVValueD_eq_zero_of_uvSubsOf_nil D ct T i x Q μr hct'
+        fun R hR => ?_) ε
+      by_contra hne
+      exact hΓ' (Finset.mem_filter.mpr ⟨hΓ₀, hct', by simp [hR, hne]⟩)
+
+open Classical in
+/-- **[R.15a.3.E.h2f] Only `ctCurrent`/`ctQuark` counterterm graphs remain:** in the counterterm
+part of [R.15a.3.E.h2e], the graphs whose counterterm vertex is of kind `ctGluon`/`ctGhost` give
+`0` ([R.15a.3.E.h2d]), so the sum runs over the graphs with a `ctCurrent` or `ctQuark` vertex. -/
+theorem sum_notKeep_ct_two_eq_sum_quarkCt (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    ∑ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+        (fun Γ => GE.hasCt (Γ := Γ) = true),
+        GE.evalD radialDimReg (GE.disExpr th ct T Γ i x Q μr) ε =
+      ∑ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+          (fun Γ => ∃ v f, Γ.g.kind v = .ctCurrent f 1 ∨ Γ.g.kind v = .ctQuark f 1),
+        GE.evalD radialDimReg (GE.disExpr th ct T Γ i x Q μr) ε := by
+  have hsub : ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+      (fun Γ => ∃ v f, Γ.g.kind v = .ctCurrent f 1 ∨ Γ.g.kind v = .ctQuark f 1) ⊆
+      ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+        (fun Γ => GE.hasCt (Γ := Γ) = true) := by
+    intro Γ hΓ
+    obtain ⟨hΓ, v, f, hv⟩ := Finset.mem_filter.mp hΓ
+    refine Finset.mem_filter.mpr ⟨hΓ, List.any_eq_true.mpr ⟨v, List.mem_finRange v, ?_⟩⟩
+    rcases hv with hv | hv <;> simp [hv, VertexKind.ctOrder]
+  refine (Finset.sum_subset hsub fun Γ hΓ hΓ' => ?_).symm
+  obtain ⟨hΓ₀, hct⟩ := Finset.mem_filter.mp hΓ
+  obtain ⟨hΓ₁, hk⟩ := Finset.mem_filter.mp hΓ₀
+  have hq : ∀ v f, Γ.g.kind v ≠ .ctCurrent f 1 ∧ Γ.g.kind v ≠ .ctQuark f 1 := by
+    intro v f
+    by_contra h
+    rw [not_and_or, not_not, not_not] at h
+    exact hΓ' (Finset.mem_filter.mpr ⟨hΓ₀, v, f, h⟩)
+  rw [← remainderUVValueD_eq_evalD_of_not_keep_hasCt radialDimReg ct T hk hct]
+  exact remainderUVValueD_eq_zero_of_not_keep_ctGluon_or_ctGhost ct T hΓ₁ hk hct hq i x Q μr ε
+
+/-! ### The cat's-ears counterterm graphs ([R.15a.3.E.h2g]) -/
+
+/-- **[R.15a.3.E.h2g1] Cat's ears with the current counterterm on the left** for flavor `f`:
+[G.45] `catEars f` with the left `current f` replaced by `ctCurrent f 1` (B67). Vertices `0`
+target, `1` `ctCurrent f 1` (left), `2` current (right); lines target–`1` twice, target–`2` twice. -/
+abbrev catEarsCtCurrentLeft (f : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 3
+      nH := 8
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2]
+      kind := ![.target, .ctCurrent f 1, .current f]
+      pair := ![5, 4, 7, 6, 1, 0, 3, 2]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark f, .antiquark f, .quark f, .antiquark f,
+        .quark f, .antiquark f] }
+  side := ![true, true, false]
+
+/-- **[R.15a.3.E.h2g2] Cat's ears with the current counterterm on the right** for flavor `f`. -/
+abbrev catEarsCtCurrentRight (f : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 3
+      nH := 8
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2]
+      kind := ![.target, .current f, .ctCurrent f 1]
+      pair := ![5, 4, 7, 6, 1, 0, 3, 2]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark f, .antiquark f, .quark f, .antiquark f,
+        .quark f, .antiquark f] }
+  side := ![true, true, false]
+
+/-- **[R.15a.3.E.h2g3] Cat's ears with the quark counterterm on a left target leg** for flavor
+`f`: vertices `0` target, `1` current (left), `2` current (right), `3` `ctQuark f 1` (left) on
+the line target(`0`)–`3`–`1`(`5`). -/
+abbrev catEarsCtQuarkLeft (f : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current f, .current f, .ctQuark f 1]
+      pair := ![9, 4, 7, 6, 1, 8, 3, 2, 5, 0]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark f, .antiquark f, .quark f, .antiquark f,
+        .quark f, .antiquark f, .quark f, .antiquark f] }
+  side := ![true, true, false, true]
+
+/-- **[R.15a.3.E.h2g4]** The left current-counterterm cat's ears is a DIS cut graph with
+`gPower = 2` (B67). -/
+theorem catEarsCtCurrentLeft_mem_disGraphs (f : Fin nf) :
+    catEarsCtCurrentLeft f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+  exact
+  { wf :=
+      { no_external := by intro h; fin_cases h <;> simp
+        dual := by intro h; fin_cases h <;> rfl
+        no_target_selfloop := by intro h; fin_cases h <;> simp
+        signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+        ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+        connected := FGraph.connected_of_root _ 0 fun v => by
+          fin_cases v
+          · rfl
+          · exact .single ⟨0, rfl, rfl⟩
+          · exact .single ⟨2, rfl, rfl⟩ }
+    one_target := Finset.card_eq_one.mpr ⟨0, by
+      ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+    currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+      intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+    no_eikonal := by intro v; fin_cases v <;> simp
+    no_pdfOp := by intro v a; fin_cases v <;> simp
+    cut_ok := by intro h _; fin_cases h <;> trivial
+    target_side := by intro v hv; fin_cases v <;> simp_all
+    target_cut := by
+      intro v hv s; fin_cases v <;> simp at hv
+      cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+    photon_reach := by
+      intro v hv; fin_cases v
+      · simp at hv
+      · exact ⟨1, f, rfl, .refl⟩
+      · exact ⟨2, f, rfl, .refl⟩ }
+
+/-- **[R.15a.3.E.h2g5]** The right current-counterterm cat's ears is a DIS cut graph with
+`gPower = 2`. -/
+theorem catEarsCtCurrentRight_mem_disGraphs (f : Fin nf) :
+    catEarsCtCurrentRight f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+  exact
+  { wf :=
+      { no_external := by intro h; fin_cases h <;> simp
+        dual := by intro h; fin_cases h <;> rfl
+        no_target_selfloop := by intro h; fin_cases h <;> simp
+        signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+        ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+        connected := FGraph.connected_of_root _ 0 fun v => by
+          fin_cases v
+          · rfl
+          · exact .single ⟨0, rfl, rfl⟩
+          · exact .single ⟨2, rfl, rfl⟩ }
+    one_target := Finset.card_eq_one.mpr ⟨0, by
+      ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+    currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+      intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+    no_eikonal := by intro v; fin_cases v <;> simp
+    no_pdfOp := by intro v a; fin_cases v <;> simp
+    cut_ok := by intro h _; fin_cases h <;> trivial
+    target_side := by intro v hv; fin_cases v <;> simp_all
+    target_cut := by
+      intro v hv s; fin_cases v <;> simp at hv
+      cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+    photon_reach := by
+      intro v hv; fin_cases v
+      · simp at hv
+      · exact ⟨1, f, rfl, .refl⟩
+      · exact ⟨2, f, rfl, .refl⟩ }
+
+/-- **[R.15a.3.E.h2g6]** The left quark-counterterm cat's ears is a DIS cut graph with
+`gPower = 2`. -/
+theorem catEarsCtQuarkLeft_mem_disGraphs (f : Fin nf) :
+    catEarsCtQuarkLeft f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+  exact
+  { wf :=
+      { no_external := by intro h; fin_cases h <;> simp
+        dual := by intro h; fin_cases h <;> rfl
+        no_target_selfloop := by intro h; fin_cases h <;> simp
+        signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+        ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+        connected := FGraph.connected_of_root _ 0 fun v => by
+          fin_cases v
+          · rfl
+          · exact .single ⟨1, rfl, rfl⟩
+          · exact .single ⟨2, rfl, rfl⟩
+          · exact .single ⟨0, rfl, rfl⟩ }
+    one_target := Finset.card_eq_one.mpr ⟨0, by
+      ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+    currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+      intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+    no_eikonal := by intro v; fin_cases v <;> simp
+    no_pdfOp := by intro v a; fin_cases v <;> simp
+    cut_ok := by intro h _; fin_cases h <;> trivial
+    target_side := by intro v hv; fin_cases v <;> simp_all
+    target_cut := by
+      intro v hv s; fin_cases v <;> simp at hv
+      cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+    photon_reach := by
+      intro v hv; fin_cases v
+      · simp at hv
+      · exact ⟨1, f, rfl, .refl⟩
+      · exact ⟨2, f, rfl, .refl⟩
+      · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 8, rfl, rfl⟩⟩ }
+
+/-- **[R.15a.3.E.h2g7]** The cat's-ears counterterm graphs fail [R.15a.3.keep]: both left target
+legs are quark-like. -/
+theorem not_keep_catEarsCt (f : Fin nf) :
+    ¬ Keep (catEarsCtCurrentLeft f) ∧ ¬ Keep (catEarsCtCurrentRight f) ∧
+      ¬ Keep (catEarsCtQuarkLeft f) := by
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩ <;>
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+end DISFact
