@@ -1516,4 +1516,174 @@ theorem GE.vertex_finish {Γ : CutGraph nf} (hD : Γ.IsDIS) {u C C' a b : Fin Γ
     · exact .inr (.inl (mem_antiVertexLeft_of_adj' g hG2 hV h12 huniq hdual Lu La LC Lb LC' Lg ku
         kC kC' ka kb su hsC sC' s₁ s₂))
 
+/-- **[R.15a.3.p3.h7s] Two legs exhaust a two-legged vertex** (B62 (b) step 3b): if `v` has two
+half-edges and `a ≠ b` are at `v`, every half-edge at `v` is `a` or `b`. -/
+theorem legs_of_card_two {Γ : CutGraph nf} {v : Fin Γ.g.nV} (h2 : (Γ.g.halfEdgesAt v).card = 2)
+    {a b : Fin Γ.g.nH} (ha : Γ.g.vtx a = v) (hb : Γ.g.vtx b = v) (hab : a ≠ b) :
+    ∀ h, Γ.g.vtx h = v → h = a ∨ h = b := by
+  classical
+  intro h hh
+  by_contra hne
+  push_neg at hne
+  have hsub : ({h, a, b} : Finset (Fin Γ.g.nH)) ⊆ Γ.g.halfEdgesAt v := by
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    simp only [FGraph.halfEdgesAt, Finset.mem_filter, Finset.mem_univ, true_and]
+    rcases hx with rfl | rfl | rfl <;> assumption
+  have hle := Finset.card_le_card hsub
+  rw [Finset.card_insert_of_notMem (by simp [hne.1, hne.2]), Finset.card_pair hab] at hle
+  omega
+
+/-- **[R.15a.3.p3.h7t] A vertex entry from its chain data** (B62 (b) step 4): [R.15a.3.p3.h7o]
+along `u → a → C → b → C' → u` (the leg `ya` of `a` ends at `u`, `yb` of `b` at `C'`, the other
+leg of `C'` at `u`) followed by [R.15a.3.p3.h7q]. -/
+theorem GE.vertex_classify_chain {Γ : CutGraph nf} (hD : Γ.IsDIS) (R : GE.MomentumRouting Γ)
+    {u C C' a b : Fin Γ.g.nV} {g g' ga gb : Fin nf}
+    (huC : u ≠ C) (huC' : u ≠ C') (hCC' : C ≠ C') (hau : a ≠ u) (haC : a ≠ C) (haC' : a ≠ C')
+    (hbu : b ≠ u) (hbC : b ≠ C) (hbC' : b ≠ C') (hab : a ≠ b)
+    (cover : ∀ v, v = u ∨ v = C ∨ v = C' ∨ v = a ∨ v = b)
+    (ku : Γ.g.kind u = .target) (kC : Γ.g.kind C = .current g) (kC' : Γ.g.kind C' = .current g')
+    (ka : Γ.g.kind a = .qqg ga) (kb : Γ.g.kind b = .qqg gb)
+    (su : Γ.side u = true) (sa : Γ.side a = Γ.side C) (sb : Γ.side b = Γ.side C)
+    (hs : Γ.side C ≠ Γ.side C') (cu : (Γ.g.halfEdgesAt u).card = 2)
+    {c₁ c₂ γa xa ya γb xb yb : Fin Γ.g.nH}
+    (hc₁ : Γ.g.vtx c₁ = C) (hc₂ : Γ.g.vtx c₂ = C) (hc : c₁ ≠ c₂)
+    (hγa : Γ.g.vtx γa = a) (hxa : Γ.g.vtx xa = a) (hya : Γ.g.vtx ya = a)
+    (hγb : Γ.g.vtx γb = b) (hxb : Γ.g.vtx xb = b) (hyb : Γ.g.vtx yb = b)
+    (fγa : Γ.g.field γa = .gluon) (fγb : Γ.g.field γb = .gluon)
+    (xγa : xa ≠ γa) (yγa : ya ≠ γa) (xya : xa ≠ ya)
+    (xγb : xb ≠ γb) (yγb : yb ≠ γb) (xyb : xb ≠ yb)
+    (pγ : Γ.g.pair γa = γb) (p₁ : Γ.g.pair c₁ = xa) (p₂ : Γ.g.pair c₂ = xb)
+    (uya : Γ.g.vtx (Γ.g.pair ya) = u) (yC' : Γ.g.vtx (Γ.g.pair yb) = C')
+    (hd : ∀ d, Γ.g.vtx d = C' → d ≠ Γ.g.pair yb → Γ.g.vtx (Γ.g.pair d) = u) :
+    ∃ f, Γ ∈ labellings (vertexLeft f) ∨ Γ ∈ labellings (antiVertexLeft f) ∨
+      Γ ∈ labellings (vertexRight f) ∨ Γ ∈ labellings (antiVertexRight f) := by
+  obtain ⟨d₂, hd₂ne, hd₂, -, -⟩ := GE.exists_other_of_card_two R (GE.current_legs hD kC').1 yC'
+  have ud₂ := hd d₂ hd₂ hd₂ne
+  obtain ⟨φ, hφ, rfl, rfl, rfl, Lu, La, LC, Lb, LC', Lg, hf⟩ :=
+    GE.vertex_chain hD kC kC' ka kb hc₁ hc₂ hc yC' hd₂ hd₂ne.symm hγa hxa hya hγb hxb hyb fγa fγb
+      xγa yγa xya xγb yγb xyb pγ p₁ p₂ rfl uya ud₂
+  have hne : Γ.g.pair ya ≠ Γ.g.pair d₂ := fun h => hf (by rw [h])
+  exact GE.vertex_finish hD hφ huC huC' hCC' hau haC haC' hbu hbC hbC' hab cover ku kC kC' ka kb
+    su sa sb hs uya ud₂ (legs_of_card_two cu uya ud₂ hne) hf Lu La LC Lb LC' Lg
+
+/-- **[R.15a.3.p3.h7u] A vertex entry from its triangle** (B62 (b) step 4): with the triangle
+`c`–`w₁`–`w₂` ([R.15a.3.p3.h7i]), the gluon line `γ₁γ₂` and one target leg per side, the outer lines
+([R.15a.3.p3.h7d]) give the chain of [R.15a.3.p3.h7t] in one of the two orders of `w₁`, `w₂`. -/
+theorem GE.vertex_classify_core {Γ : CutGraph nf} (hD : Γ.IsDIS) (R : GE.MomentumRouting Γ)
+    {u c c' w₁ w₂ : Fin Γ.g.nV} {gc gc' g₁ g₂ : Fin nf}
+    (huc : u ≠ c) (huc' : u ≠ c') (hcc' : c ≠ c') (h1u : w₁ ≠ u) (h1c : w₁ ≠ c) (h1c' : w₁ ≠ c')
+    (h2u : w₂ ≠ u) (h2c : w₂ ≠ c) (h2c' : w₂ ≠ c') (h12 : w₁ ≠ w₂)
+    (cover : ∀ v, v = u ∨ v = c ∨ v = c' ∨ v = w₁ ∨ v = w₂)
+    (ku : Γ.g.kind u = .target) (kc : Γ.g.kind c = .current gc)
+    (kc' : Γ.g.kind c' = .current gc') (k₁ : Γ.g.kind w₁ = .qqg g₁) (k₂ : Γ.g.kind w₂ = .qqg g₂)
+    (su : Γ.side u = true) (sw₁ : Γ.side w₁ = Γ.side c) (sw₂ : Γ.side w₂ = Γ.side c)
+    (hs : Γ.side c ≠ Γ.side c') (htgt : ∀ v, Γ.g.kind v = .target → v = u)
+    (hcard : ∀ s, (Γ.targetLegs s).card = 1) {γ₁ γ₂ c₁ c₂ x₁ x₂ : Fin Γ.g.nH}
+    (hγ₁ : Γ.g.vtx γ₁ = w₁) (fγ₁ : Γ.g.field γ₁ = .gluon) (hγ₂ : Γ.g.vtx γ₂ = w₂)
+    (fγ₂ : Γ.g.field γ₂ = .gluon) (hγ : Γ.g.pair γ₁ = γ₂)
+    (hc₁ : Γ.g.vtx c₁ = c) (hc₂ : Γ.g.vtx c₂ = c) (hc : c₁ ≠ c₂)
+    (hx₁ : Γ.g.vtx x₁ = w₁) (hx₂ : Γ.g.vtx x₂ = w₂) (pc₁ : Γ.g.pair c₁ = x₁)
+    (pc₂ : Γ.g.pair c₂ = x₂) (xγ₁ : x₁ ≠ γ₁) (xγ₂ : x₂ ≠ γ₂) :
+    ∃ f, Γ ∈ labellings (vertexLeft f) ∨ Γ ∈ labellings (antiVertexLeft f) ∨
+      Γ ∈ labellings (vertexRight f) ∨ Γ ∈ labellings (antiVertexRight f) := by
+  classical
+  obtain ⟨y₁, hy₁, yγ₁, yx₁, hW₁⟩ := GE.qqg_third_leg hD R k₁ hγ₁ hx₁ xγ₁
+  obtain ⟨y₂, hy₂, yγ₂, yx₂, hW₂⟩ := GE.qqg_third_leg hD R k₂ hγ₂ hx₂ xγ₂
+  obtain ⟨t₁, t₂, ht₁, ht₂, st₁, st₂, hT⟩ := GE.target_two_legs htgt hcard
+  have hTu : ∀ h, Γ.g.vtx h = u → h = t₁ ∨ h = t₂ := fun h hh => hT h (by rw [hh, ku])
+  have ht : t₁ ≠ t₂ := fun h => by
+    subst h
+    rw [st₁] at st₂
+    exact absurd st₂ (by decide)
+  have cu : (Γ.g.halfEdgesAt u).card = 2 := Finset.card_eq_two.mpr ⟨t₁, t₂, ht, by
+    ext h
+    simp only [FGraph.halfEdgesAt, Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_insert, Finset.mem_singleton]
+    exact ⟨hTu h, fun h' => by rcases h' with rfl | rfl <;> assumption⟩⟩
+  have hcl := legs_of_card_two (GE.current_legs hD kc).1 hc₁ hc₂ hc
+  obtain ⟨d₁, d₂, hdne, hdeq⟩ := Finset.card_eq_two.mp (GE.current_legs hD kc').1
+  have hmem : ∀ h, h ∈ Γ.g.halfEdgesAt c' ↔ Γ.g.vtx h = c' := fun h => by
+    simp only [FGraph.halfEdgesAt, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hd₁ : Γ.g.vtx d₁ = c' := (hmem d₁).1 (by rw [hdeq]; simp)
+  have hd₂ : Γ.g.vtx d₂ = c' := (hmem d₂).1 (by rw [hdeq]; simp)
+  have hdl : ∀ h, Γ.g.vtx h = c' → h = d₁ ∨ h = d₂ := fun h hh => by
+    have := (hmem h).2 hh
+    rw [hdeq] at this
+    simpa using this
+  rcases vertex_outer hD htgt ku cover huc huc' hcc' h1u h1c h1c' h2u h2c h2c' h12 hTu ht₁ hcl hdl
+    hW₁ hW₂ hc₁ hc₂ hd₁ hd₂ hγ₁ hx₁ hy₁ hγ₂ hx₂ hy₂ yx₁ yx₂ yγ₁ yγ₂ hγ pc₁ pc₂ with
+    ⟨u1, c2, hd⟩ | ⟨u2, c1, hd⟩
+  · exact GE.vertex_classify_chain hD R huc huc' hcc' h1u h1c h1c' h2u h2c h2c' h12 cover ku kc kc'
+      k₁ k₂ su sw₁ sw₂ hs cu hc₁ hc₂ hc hγ₁ hx₁ hy₁ hγ₂ hx₂ hy₂ fγ₁ fγ₂ xγ₁ yγ₁ yx₁.symm xγ₂ yγ₂
+      yx₂.symm hγ pc₁ pc₂ u1 c2 hd
+  · have cover' : ∀ v, v = u ∨ v = c ∨ v = c' ∨ v = w₂ ∨ v = w₁ := fun v => by
+      rcases cover v with h | h | h | h | h
+      · exact .inl h
+      · exact .inr (.inl h)
+      · exact .inr (.inr (.inl h))
+      · exact .inr (.inr (.inr (.inr h)))
+      · exact .inr (.inr (.inr (.inl h)))
+    have hγ' : Γ.g.pair γ₂ = γ₁ := by rw [← hγ, Γ.g.pair_invol]
+    exact GE.vertex_classify_chain hD R huc huc' hcc' h2u h2c h2c' h1u h1c h1c' h12.symm cover' ku
+      kc kc' k₂ k₁ su sw₂ sw₁ hs cu hc₂ hc₁ hc.symm hγ₂ hx₂ hy₂ hγ₁ hx₁ hy₁ fγ₂ fγ₁ xγ₂ yγ₂
+      yx₂.symm xγ₁ yγ₁ yx₁.symm hγ' pc₂ pc₁ u2 c1 hd
+
+/-- **[R.15a.3.p3.h7v] Vertex entries at `k = 2`** (B62 (b), h4 (ii)): a `Keep` graph in
+`disGraphs nf 2` without counterterm vertices with a vertex entry is a labelling of `vertexLeft`,
+`antiVertexLeft`, `vertexRight` or `antiVertexRight` ([R.15a.3.p3.h6x], [R.15a.3.p3.h6y3],
+[R.15a.3.p3.h7i], [R.15a.3.p3.h6y5], [R.15a.3.p3.h7u]). -/
+theorem GE.vertex_classify {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (hkeep : Keep Γ) (R : GE.MomentumRouting Γ)
+    {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) (hk : e.kind = .vertex) :
+    ∃ f, Γ ∈ labellings (vertexLeft f) ∨ Γ ∈ labellings (antiVertexLeft f) ∨
+      Γ ∈ labellings (vertexRight f) ∨ Γ ∈ labellings (antiVertexRight f) := by
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  obtain ⟨u, p, q, w₁, w₂, gp, gq, g₁, g₂, ku, kp, kq, k₁, k₂, su, sp, sq, hup, huq, hpq, h1u,
+    h1p, h1q, h2u, h2p, h2q, h12, cover⟩ := GE.noCt_entry_vertices hΓ hct R he
+  have hw₁ : 0 < (Γ.g.kind w₁).gPower := by rw [k₁]; exact Nat.one_pos
+  have hw₂ : 0 < (Γ.g.kind w₂).gPower := by rw [k₂]; exact Nat.one_pos
+  have hall : ∀ w, (Γ.g.kind w).gPower ≠ 0 → w = w₁ ∨ w = w₂ := by
+    intro w hw
+    rcases cover w with h | h | h | h | h
+    · rw [h, ku] at hw; exact absurd rfl hw
+    · rw [h, kp] at hw; exact absurd rfl hw
+    · rw [h, kq] at hw; exact absurd rfl hw
+    · exact .inl h
+    · exact .inr h
+  have htgt : ∀ v, Γ.g.kind v = .target → v = u := by
+    intro v hv
+    rcases cover v with h | h | h | h | h
+    · exact h
+    · rw [h, kp] at hv; cases hv
+    · rw [h, kq] at hv; cases hv
+    · rw [h, k₁] at hv; cases hv
+    · rw [h, k₂] at hv; cases hv
+  obtain ⟨γ₁, hγ₁, fγ₁⟩ := GE.exists_gluon_of_qqg hD.wf hD k₁
+  obtain ⟨γ₂, hγ₂, fγ₂⟩ := GE.exists_gluon_of_qqg hD.wf hD k₂
+  have hγ := GE.gluon_pair_of_entry hΓ hct hkeep R he h12 hw₁ hw₂ hall hγ₁ fγ₁ hγ₂ fγ₂
+  obtain ⟨c, gc, c₁, c₂, x₁, x₂, kc, hc₁, hc₂, hc, hx₁, hx₂, pc₁, pc₂, xγ₁, xγ₂, sw₁, sw₂⟩ :=
+    GE.vertex_triangle_sides hΓ hct hkeep R he hk h12 hw₁ hw₂ hall hγ₁ fγ₁ hγ₂ fγ₂
+  have hcard := (GE.targetLegs_of_entry hΓ hct hkeep R he h12 hw₁ hw₂ hall).2
+  rcases cover c with h | h | h | h | h
+  · rw [h, ku] at kc; cases kc
+  · subst h
+    exact GE.vertex_classify_core hD R hup huq hpq h1u h1p h1q h2u h2p h2q h12 cover ku kc kq k₁ k₂
+      su sw₁ sw₂ (by rw [sp, sq]; decide) htgt hcard hγ₁ fγ₁ hγ₂ fγ₂ hγ hc₁ hc₂ hc hx₁ hx₂ pc₁ pc₂
+      xγ₁ xγ₂
+  · subst h
+    have cover' : ∀ v, v = u ∨ v = c ∨ v = p ∨ v = w₁ ∨ v = w₂ := fun v => by
+      rcases cover v with h | h | h | h | h
+      · exact .inl h
+      · exact .inr (.inr (.inl h))
+      · exact .inr (.inl h)
+      · exact .inr (.inr (.inr (.inl h)))
+      · exact .inr (.inr (.inr (.inr h)))
+    exact GE.vertex_classify_core hD R huq hup hpq.symm h1u h1q h1p h2u h2q h2p h12 cover' ku kc kp
+      k₁ k₂ su sw₁ sw₂ (by rw [sq, sp]; decide) htgt hcard hγ₁ fγ₁ hγ₂ fγ₂ hγ hc₁ hc₂ hc hx₁ hx₂
+      pc₁ pc₂ xγ₁ xγ₂
+  · rw [h, k₁] at kc; cases kc
+  · rw [h, k₂] at kc; cases kc
+
 end DISFact.CtGraphs

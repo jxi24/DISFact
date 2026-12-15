@@ -815,15 +815,32 @@ R.15a.3.p3.h7g8 | DISFact.CtGraphs.mem_antiSelfEnergyLeft_of_adj | UVClassifyLab
 R.15a.3.p3.h7g9 | DISFact.CtGraphs.mem_antiSelfEnergyRight_of_adj | UVClassifyLabel.lean:572 | `antiSelfEnergyRight` from its antiquark chain (as [R.15a.3.p3.h7f])
 R.15a.3.p3.h7g10 | DISFact.CtGraphs.mem_antiSelfEnergyCutLeft_of_adj | UVClassifyLabel.lean:608 | `antiSelfEnergyCutLeft` from its antiquark chain (as [R.15a.3.p3.h7f])
 R.15a.3.p3.h7g11 | DISFact.CtGraphs.mem_antiSelfEnergyCutRight_of_adj | UVClassifyLabel.lean:644 | `antiSelfEnergyCutRight` from its antiquark chain (as [R.15a.3.p3.h7f])
-R.15a.3.p3.h7h | DISFact.CtGraphs.GE.vertex_triangle_loop | UVClassifyLabel.lean:679 | The triangle of a vertex entry, with its loop ([R.15a.3.p3.h6y9] with the sam...
-R.15a.3.p3.h7i | DISFact.CtGraphs.GE.vertex_triangle_sides | UVClassifyLabel.lean:776 | Sides of a vertex entry's triangle (B62 (b) step 3b)
-R.15a.3.p3.h7j | DISFact.CtGraphs.GE.current_pair_fields | UVClassifyLabel.lean:798 | The two legs of a current (B62 (b) step 3b)
-R.15a.3.p3.h7k | DISFact.CtGraphs.GE.qqg_pair_fields | UVClassifyLabel.lean:836 | The two quark legs of a `qqg` vertex (B62 (b) step 3b)
-R.15a.3.p3.h7l | DISFact.CtGraphs.GE.target_two_legs | UVClassifyLabel.lean:857 | The two target legs (B62 (b) step 3b)
-R.15a.3.p3.h7m | DISFact.CtGraphs.nH_eq_twelve | UVClassifyLabel.lean:883 | Twelve half-edges (B62 (b) step 4)
-R.15a.3.p3.h7n | DISFact.CtGraphs.huniq_of_target_legs | UVClassifyLabel.lean:904 | Half-edges determined by vertex and field (B62 (b) step 4)
-R.15a.3.p3.h7o | DISFact.CtGraphs.GE.vertex_chain | UVClassifyLabel.lean:923 | Fields along the chain of a vertex entry (B62 (b) step 3b)
-R.15a.3.p3.h7p | DISFact.CtGraphs.GE.qqg_third_leg | UVClassifyLabel.lean:974 | The third leg of a `qqg` vertex (B62 (b) step 3b)
+R.15a.3.p3.h7r0 | DISFact.CtGraphs.mem_vertexLeft_of_adj' | UVClassifyLabel.lean:681 | [R.15a.3.p3.h7f] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r1 | DISFact.CtGraphs.mem_vertexRight_of_adj' | UVClassifyLabel.lean:715 | [R.15a.3.p3.h7g1] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r2 | DISFact.CtGraphs.mem_selfEnergyLeft_of_adj' | UVClassifyLabel.lean:752 | [R.15a.3.p3.h7g2] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r3 | DISFact.CtGraphs.mem_selfEnergyRight_of_adj' | UVClassifyLabel.lean:789 | [R.15a.3.p3.h7g3] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r4 | DISFact.CtGraphs.mem_selfEnergyCutLeft_of_adj' | UVClassifyLabel.lean:826 | [R.15a.3.p3.h7g4] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r5 | DISFact.CtGraphs.mem_selfEnergyCutRight_of_adj' | UVClassifyLabel.lean:863 | [R.15a.3.p3.h7g5] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r6 | DISFact.CtGraphs.mem_antiVertexLeft_of_adj' | UVClassifyLabel.lean:900 | [R.15a.3.p3.h7g6] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r7 | DISFact.CtGraphs.mem_antiVertexRight_of_adj' | UVClassifyLabel.lean:937 | [R.15a.3.p3.h7g7] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r8 | DISFact.CtGraphs.mem_antiSelfEnergyLeft_of_adj' | UVClassifyLabel.lean:974 | [R.15a.3.p3.h7g8] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r9 | DISFact.CtGraphs.mem_antiSelfEnergyRight_of_adj' | UVClassifyLabel.lean:1011 | [R.15a.3.p3.h7g9] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r10 | DISFact.CtGraphs.mem_antiSelfEnergyCutLeft_of_adj' | UVClassifyLabel.lean:1048 | [R.15a.3.p3.h7g10] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7r11 | DISFact.CtGraphs.mem_antiSelfEnergyCutRight_of_adj' | UVClassifyLabel.lean:1085 | [R.15a.3.p3.h7g11] with the skeleton generalized to `Γ₀`, `hG
+R.15a.3.p3.h7h | DISFact.CtGraphs.GE.vertex_triangle_loop | UVClassifyLabel.lean:1120 | The triangle of a vertex entry, with its loop ([R.15a.3.p3.h6y9] with the sam...
+R.15a.3.p3.h7i | DISFact.CtGraphs.GE.vertex_triangle_sides | UVClassifyLabel.lean:1217 | Sides of a vertex entry's triangle (B62 (b) step 3b)
+R.15a.3.p3.h7j | DISFact.CtGraphs.GE.current_pair_fields | UVClassifyLabel.lean:1239 | The two legs of a current (B62 (b) step 3b)
+R.15a.3.p3.h7k | DISFact.CtGraphs.GE.qqg_pair_fields | UVClassifyLabel.lean:1277 | The two quark legs of a `qqg` vertex (B62 (b) step 3b)
+R.15a.3.p3.h7l | DISFact.CtGraphs.GE.target_two_legs | UVClassifyLabel.lean:1298 | The two target legs (B62 (b) step 3b)
+R.15a.3.p3.h7m | DISFact.CtGraphs.nH_eq_twelve | UVClassifyLabel.lean:1324 | Twelve half-edges (B62 (b) step 4)
+R.15a.3.p3.h7n | DISFact.CtGraphs.huniq_of_target_legs | UVClassifyLabel.lean:1345 | Half-edges determined by vertex and field (B62 (b) step 4)
+R.15a.3.p3.h7o | DISFact.CtGraphs.GE.vertex_chain | UVClassifyLabel.lean:1364 | Fields along the chain of a vertex entry (B62 (b) step 3b)
+R.15a.3.p3.h7p | DISFact.CtGraphs.GE.qqg_third_leg | UVClassifyLabel.lean:1415 | The third leg of a `qqg` vertex (B62 (b) step 3b)
+R.15a.3.p3.h7q | DISFact.CtGraphs.GE.vertex_finish | UVClassifyLabel.lean:1435 | Vertex skeletons from the chain (B62 (b) step 4)
+R.15a.3.p3.h7s | DISFact.CtGraphs.legs_of_card_two | UVClassifyLabel.lean:1521 | Two legs exhaust a two-legged vertex (B62 (b) step 3b)
+R.15a.3.p3.h7t | DISFact.CtGraphs.GE.vertex_classify_chain | UVClassifyLabel.lean:1540 | A vertex entry from its chain data (B62 (b) step 4)
+R.15a.3.p3.h7u | DISFact.CtGraphs.GE.vertex_classify_core | UVClassifyLabel.lean:1573 | A vertex entry from its triangle (B62 (b) step 4)
+R.15a.3.p3.h7v | DISFact.CtGraphs.GE.vertex_classify | UVClassifyLabel.lean:1636 | Vertex entries at `k = 2` (B62 (b), h4 (ii))
 R.15a.3.p3.h6y1 | DISFact.GE.qqg_legs | UVClassifyShape.lean:17 | Legs of a `qqg` vertex
 R.15a.3.p3.h6y2 | DISFact.GE.eq_of_gluon_qqg | UVClassifyShape.lean:38 | One gluon leg at a `qqg` vertex
 R.15a.3.p3.h6y6 | DISFact.GE.false_of_vertex_gluons_offLoop | UVClassifyShape.lean:65 | A vertex entry carries a gluon leg (B62 (b) step 3)
