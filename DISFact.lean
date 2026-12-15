@@ -166,6 +166,7 @@ import DISFact.Assembly.UVCancelRemainderSupport
 import DISFact.Assembly.UVCancelVertexLeft
 import DISFact.Assembly.UVCancelVertexLeftFactors
 import DISFact.Assembly.UVCancelVertexLeftFlat
+import DISFact.Assembly.UVCancelVertexLeftFree
 import DISFact.Assembly.UVCancelVertexLeftHard
 import DISFact.Assembly.UVCancelVertexLeftLF
 import DISFact.Assembly.UVCancelVertexLeftRouting
