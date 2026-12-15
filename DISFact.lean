@@ -168,6 +168,7 @@ import DISFact.Assembly.UVCancelVertexLeftFactors
 import DISFact.Assembly.UVCancelVertexLeftFlat
 import DISFact.Assembly.UVCancelVertexLeftHard
 import DISFact.Assembly.UVCancelVertexLeftLimit
+import DISFact.Assembly.UVCancelVertexLeftMinus
 import DISFact.Assembly.UVCancelVertexLeftProduct
 import DISFact.Assembly.UVCancelVertexLeftS2
 import DISFact.Assembly.UVCancelVertexLeftScalar
