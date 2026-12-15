@@ -797,6 +797,15 @@ R.15a.3.p3.h6o2 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutRight | UVClass
 R.15a.3.p3.h6o3 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutLeft | UVClassify.lean:743 | Every term of [R.15a.3.p3.h6m] is an on-shell insertion [GE.E27b], as [R.15a....
 R.15a.3.p3.h6o4 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutRight | UVClassify.lean:766 | Every term of [R.15a.3.p3.h6n] is an on-shell insertion [GE.E27b], as [R.15a....
 R.15a.3.p3.h6p | DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy | UVClassify.lean:792 | The cut-line self-energy graphs contribute `0` (B68 option (a), as [R.15a.3.p...
+R.15a.3.p3.h6y1 | DISFact.GE.qqg_legs | UVClassifyShape.lean:17 | Legs of a `qqg` vertex
+R.15a.3.p3.h6y2 | DISFact.GE.eq_of_gluon_qqg | UVClassifyShape.lean:38 | One gluon leg at a `qqg` vertex
+R.15a.3.p3.h6y6 | DISFact.GE.false_of_vertex_gluons_offLoop | UVClassifyShape.lean:65 | A vertex entry carries a gluon leg (B62 (b) step 3)
+R.15a.3.p3.h6y3 | DISFact.GE.gluon_pair_of_entry | UVClassifyShape.lean:203 | The gluon legs pair with each other (B62 (b) step 3a, B68 (a))
+R.15a.3.p3.h6y4 | DISFact.GE.qqg_leg_cases | UVClassifyShape.lean:269 | Fields at a `qqg` vertex
+R.15a.3.p3.h6y5 | DISFact.GE.targetLegs_of_entry | UVClassifyShape.lean:287 | Target legs of the no-counterterm `k = 2` graphs with an entry (B62 (b) step 3b)
+R.15a.3.p3.h6y7 | DISFact.GE.gluon_loop_of_entry | UVClassifyShape.lean:348 | The gluon line carries the entry loop (B62 (b) step 3)
+R.15a.3.p3.h6y8 | DISFact.GE.selfEnergy_quarkLine | UVClassifyShape.lean:386 | The quark line of a self-energy entry (B62 (b) step 3b)
+R.15a.3.p3.h6y9 | DISFact.GE.vertex_triangle | UVClassifyShape.lean:440 | The triangle of a vertex entry (B62 (b) step 3b)
 R.15a.3.p3.h6s | DISFact.GE.MomentumRouting.coordSet | UVClassifyTadpole.lean:18 | Coordinate half-edges of a routing
 R.15a.3.p3.h6s1 | DISFact.GE.MomentumRouting.mem_coordSet | UVClassifyTadpole.lean:27 | Membership in [R.15a.3.p3.h6s] `coordSet`
 R.15a.3.p3.h6s2 | DISFact.GE.MomentumRouting.pair_mem_coordSet | UVClassifyTadpole.lean:39 | [R.15a.3.p3.h6s] `coordSet` is closed under `pair`
