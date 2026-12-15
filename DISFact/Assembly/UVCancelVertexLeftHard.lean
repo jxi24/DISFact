@@ -193,4 +193,33 @@ theorem vertexLeft_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
   push_cast
   ring
 
+/-- **[R.15a.3.p3.h5zw]** `η ↦ i / (p² + i0 η)` is continuous at `η = 0` when `p² ≠ 0`. -/
+theorem feynmanDenom_inv_continuousAt (left : Bool) (p2 : ℂ) (hp : p2 ≠ 0) :
+    ContinuousAt (fun η : ℝ => Complex.I / Model.SM.feynmanDenom left p2 η) 0 := by
+  unfold Model.SM.feynmanDenom
+  fun_prop (disch := simp [hp])
+
+/-- **[R.15a.3.p3.h5zw3]** Continuity at `η = 0` of the scalar shape of [R.15a.3.p3.h5zo]/
+[R.15a.3.p3.h5zv]: `c₁ (c₂ (i/den(p₅) c₄)) • A`, `p₅² ≠ 0`. -/
+theorem continuousAt_hard_shape1 (c₁ c₂ c₄ p5 : ℂ) (A : Matrix (Fin 4) (Fin 4) ℂ) (h5 : p5 ≠ 0) :
+    ContinuousAt (fun η : ℝ =>
+      (c₁ * (c₂ * (Complex.I / Model.SM.feynmanDenom true p5 η * c₄))) • A) 0 := by
+  unfold Model.SM.feynmanDenom
+  fun_prop (disch := simp [h5])
+
+/-- **[R.15a.3.p3.h5zz] The `η → 0` limit of the `T₁V` hard matrix** (both photon modes,
+[R.15a.3.p3.h5zo], [R.15a.3.p3.h5zv]): continuous at `η = 0` off `den(p₅) = 0`. -/
+theorem vertexLeft_hard_T1V_continuousAt (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) (hd5 : GE.sqD t H 5 ≠ 0)
+    (pm : GE.PhotonMode) :
+    ContinuousAt (fun η : ℝ => GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η pm [0, 2, 5, 7, 10]
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone)) 0 := by
+  cases pm
+  · simp only [vertexLeft_hard_T1V f t H _ d c k hins h5 h7]
+    exact continuousAt_hard_shape1 _ _ _ _ _ hd5
+  · simp only [vertexLeft_hard_T1V_momenta f t H _ d c k hins h5 h7]
+    exact continuousAt_hard_shape1 _ _ _ _ _ hd5
+
 end DISFact
