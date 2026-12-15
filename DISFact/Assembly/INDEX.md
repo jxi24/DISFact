@@ -864,6 +864,21 @@ R.15a.3.p3.h5zz29 | DISFact.GE.cutTarget_freePart | UVCancelVertexLeftMinus.lean
 R.15a.3.p3.h5zz29 | DISFact.GE.cutSolve_eq_sub | UVCancelVertexLeftMinus.lean:37 | The solved minus components are affine in the free ones [GE.E14j]
 R.15a.3.p3.h5zz29 | DISFact.GE.assembleD_eq_shift | UVCancelVertexLeftMinus.lean:55 | The full loop momenta are a minus shift of those at `m = 0` [GE.E14c]
 R.15a.3.p3.h5zz30 | DISFact.vertexLeft_targetLoop_isSome | UVCancelVertexLeftMinus.lean:81 | Terms on `vertexLeft` have a target loop [RG.11.d13], for any routing
+R.15a.3.p3.h5zz40 | DISFact.LC.minusShift | UVCancelVertexLeftPoly.lean:18 | Minus shift of a light-cone vector by `a`
+R.15a.3.p3.h5zz40 | DISFact.LC.dot_minusShift | UVCancelVertexLeftPoly.lean:22 | The dot product of two minus-shifted vectors is affine in the shift parameter
+R.15a.3.p3.h5zz40 | DISFact.lcDotPoly | UVCancelVertexLeftPoly.lean:30 | The dot-product polynomial of two minus-shifted vectors with slopes `s`, `u`
+R.15a.3.p3.h5zz40 | DISFact.lcDotPoly_eval | UVCancelVertexLeftPoly.lean:34 | Evaluation of [R.15a.3.p3.h5zz40] `lcDotPoly`
+R.15a.3.p3.h5zz40 | DISFact.lcDotPoly_natDegree | UVCancelVertexLeftPoly.lean:43 | `lcDotPoly` has degree at most one
+R.15a.3.p3.h5zz40 | DISFact.lcTr4Poly | UVCancelVertexLeftPoly.lean:51 | The four-gamma trace polynomial [R.15a.3.p3.h5zz22] of minus-shifted vectors...
+R.15a.3.p3.h5zz40 | DISFact.lcTr4Poly_eval | UVCancelVertexLeftPoly.lean:56 | Evaluation of `lcTr4Poly`
+R.15a.3.p3.h5zz40 | DISFact.lcTr4Poly_natDegree | UVCancelVertexLeftPoly.lean:63 | `lcTr4Poly` has degree at most two
+R.15a.3.p3.h5zz40 | DISFact.lcTr6Poly | UVCancelVertexLeftPoly.lean:75 | The six-gamma trace polynomial [R.15a.3.p3.h5zz22] of minus-shifted vectors (...
+R.15a.3.p3.h5zz40 | DISFact.lcTr6Poly_eval | UVCancelVertexLeftPoly.lean:83 | Evaluation of `lcTr6Poly`
+R.15a.3.p3.h5zz40 | DISFact.lcTr6Poly_natDegree | UVCancelVertexLeftPoly.lean:90 | `lcTr6Poly` has degree at most three
+R.15a.3.p3.h5zz41 | DISFact.lcDotPoly_coeff_one | UVCancelVertexLeftPoly.lean:101 | The linear coefficient of `lcDotPoly`
+R.15a.3.p3.h5zz41 | DISFact.lcTr4Poly_coeff_two | UVCancelVertexLeftPoly.lean:107 | The quadratic coefficient of `lcTr4Poly`
+R.15a.3.p3.h5zz41 | DISFact.lcTr6Poly_coeff_three | UVCancelVertexLeftPoly.lean:121 | The cubic coefficient of `lcTr6Poly`
+R.15a.3.p3.h5zz41 | DISFact.lcTr6Poly_natDegree_le_two | UVCancelVertexLeftPoly.lean:140 | Degree drop of the six-gamma trace
 R.15a.3.p3.h5zz6 | DISFact.trace_gamma_four | UVCancelVertexLeftProduct.lean:19 | Four-gamma trace of the `4 × 4` model ([F1.D4] for [GE.E5]) on slot vectors
 R.15a.3.p3.h5zz7 | DISFact.vertexLeft_amp_T1V | UVCancelVertexLeftProduct.lean:32 | The `T₁V` amplitude per gluon choice in closed form (metric photon mode, triv...
 R.15a.3.p3.h5zz8 | DISFact.trace_T1V_hard | UVCancelVertexLeftProduct.lean:57 | The trace of the `T₁V` hard matrix ([R.15a.3.p3.h5zz7]) by [R.15a.3.p3.h5zz6]...
