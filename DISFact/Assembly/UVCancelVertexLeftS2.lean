@@ -125,4 +125,29 @@ theorem vertexLeftS2_eq (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
   rw [vertexLeftC2]
   ring
 
+/-- **[R.15a.3.p3.h5zz28] Line momenta are affine in the loop minus components** (assembly step A5
+prep): shifting the minus components of the loop momenta by `δ` leaves a line's plus and transverse
+components unchanged and shifts its minus component by `Σ_j c_j Σ_k (lsub h)_{jk}⁻ δ_k` (the line
+substitution [GE.10b] scales each component separately, [GE.10a]). -/
+theorem GE.Term.propMom_shift_minus {Γ : CutGraph nf} (t : GE.Term Γ) (h : Fin Γ.g.nH)
+    (L : GE.FullLoop Γ) (δ : Fin Γ.g.loops → ℝ) :
+    t.propMom h (fun j => ⟨(L j).plus, (L j).minus + δ j, (L j).perp⟩) =
+      ⟨(t.propMom h L).plus, (t.propMom h L).minus +
+        ∑ j, (t.route.loopCoeff h j : ℝ) * ∑ k, (t.lsub h j k).minus * δ k,
+        (t.propMom h L).perp⟩ := by
+  simp only [GE.Term.propMom, GE.lineMomentum, GE.MomSub.apply, GE.CompScale.apply, GE.zlin,
+    GE.lcAdd, GE.lcZsmul, mul_add, Finset.sum_add_distrib]
+  ring_nf
+
+/-- **[R.15a.3.p3.h5zz28]** The squared physical momentum of a line under the shift of
+[R.15a.3.p3.h5zz28]: `p'·p' = p·p + 2 p⁺ Δ`, affine in the shift. -/
+theorem GE.Term.dot_propMom_shift_minus {Γ : CutGraph nf} (t : GE.Term Γ) (h : Fin Γ.g.nH)
+    (L : GE.FullLoop Γ) (δ : Fin Γ.g.loops → ℝ) :
+    LC.dot (t.propMom h (fun j => ⟨(L j).plus, (L j).minus + δ j, (L j).perp⟩))
+        (t.propMom h (fun j => ⟨(L j).plus, (L j).minus + δ j, (L j).perp⟩)) =
+      LC.dot (t.propMom h L) (t.propMom h L) + 2 * (t.propMom h L).plus *
+        ∑ j, (t.route.loopCoeff h j : ℝ) * ∑ k, (t.lsub h j k).minus * δ k := by
+  rw [GE.Term.propMom_shift_minus, LC.dot, LC.dot]
+  ring
+
 end DISFact
