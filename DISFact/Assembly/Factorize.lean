@@ -3,6 +3,7 @@ import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtClassify
 import DISFact.Assembly.CtClassifyLegs
 import DISFact.Assembly.CtGraphsRegroup
+import DISFact.Assembly.CtHandbagRelabelApproxEval
 import DISFact.Assembly.CtHandbagRelabelRegion
 import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.CtKeep
@@ -708,7 +709,10 @@ theorem regionValueD_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
   unfold regionValueD
   rw [h1, h2]
   -- remaining: the dim-reg value of `T_{σV A₀}` of the labelling is that of `T_{A₀}Γ₀`
-  -- (pair-projected evaluator [GE.E26d] along the relabelling, B63 session 5)
+  -- (pair-projected evaluator [GE.E26d] along the relabelling, B63 session 5). Reduction done in
+  -- [R.15a.3.p2i.r1.h65] `CtGraphs.evalD_approx_relabel_of_handbag`; remaining per handbag: the
+  -- concrete `A₀`, `hl`, `hr`, `hardPlus`/`plusCoeff` of the approximated term and routing
+  -- independence of its integral (`hInt`, from h198/h201/h215/h218 and the p2m mirrors), B63 session 8
   sorry
 
 /-- **[R.15a.3.p2i] Relabelling invariance of the counterterm handbags' values** (B54,
