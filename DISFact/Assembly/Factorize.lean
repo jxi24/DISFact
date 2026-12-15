@@ -689,7 +689,7 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
   · -- `ctGluon` / `ctGhost`: outside every chain construction [R.15a.3.p2h.h4]
     exact CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost ren.ct T i x Q μr ε v 1 hvg
 
-/-- **[R.15a.3.p2i.r1] (TODO) Relabelling invariance of the counterterm handbags' region
+/-- **[R.15a.3.p2i.r1] Relabelling invariance of the counterterm handbags' region
 terms** (second conjunct of [R.15a.3.p2i]; B61 decision (i), B63 (A)): each labelling of a
 counterterm handbag has the region sum [R.15a.3.p2k] of the representative. Route: the
 bijection `Region Γ ≃ Region (Γ.relabel σV σH)` and compatibility of the approximators. -/
@@ -717,7 +717,12 @@ theorem regionValueD_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
   · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentRight f ⟨A₀, hA₀⟩
     subst hA
     exact CtGraphs.evalD_approx_relabel_ctCurrentRight radialDimReg ren.ct T f σV σH i x Q μr ε
-  rotate_left 2
+  · have hA : A₀ = {0, 3} := CtGraphs.region_A_ctQuarkLeft f ⟨A₀, hA₀⟩
+    subst hA
+    exact CtGraphs.evalD_approx_relabel_ctQuarkLeft radialDimReg ren.ct T f σV σH i x Q μr ε
+  · have hA : A₀ = {0, 3} := CtGraphs.region_A_ctQuarkRight f ⟨A₀, hA₀⟩
+    subst hA
+    exact CtGraphs.evalD_approx_relabel_ctQuarkRight radialDimReg ren.ct T f σV σH i x Q μr ε
   · have hA : A₀ = {0} := CtGraphs.region_A_ctCurrentLeft f
       ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctCurrentLeft f) A₀).mp hA₀⟩
     subst hA
@@ -726,9 +731,14 @@ theorem regionValueD_ctHandbag_relabel (ren : MSbarScheme th radialDimReg)
       ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctCurrentRight f) A₀).mp hA₀⟩
     subst hA
     exact CtGraphs.evalD_approx_relabel_antiCtCurrentRight radialDimReg ren.ct T f σV σH i x Q μr ε
-  -- remaining: the `ctQuark` handbags (region `{0, 3}`, pair terms of [R.15a.3.p2j.h215]/[h218]
-  -- and their p2m mirrors), as [R.15a.3.p2i.r1.h67] with `S = {0, 1, e}`, B63 session 9
-  all_goals sorry
+  · have hA : A₀ = {0, 3} := CtGraphs.region_A_ctQuarkLeft f
+      ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctQuarkLeft f) A₀).mp hA₀⟩
+    subst hA
+    exact CtGraphs.evalD_approx_relabel_antiCtQuarkLeft radialDimReg ren.ct T f σV σH i x Q μr ε
+  · have hA : A₀ = {0, 3} := CtGraphs.region_A_ctQuarkRight f
+      ⟨A₀, (CutGraph.isRegion_dual_fields (CtGraphs.ctQuarkRight f) A₀).mp hA₀⟩
+    subst hA
+    exact CtGraphs.evalD_approx_relabel_antiCtQuarkRight radialDimReg ren.ct T f σV σH i x Q μr ε
 
 /-- **[R.15a.3.p2i] Relabelling invariance of the counterterm handbags' values** (B54,
 step 2): each labelling [R.15a.3.c9] of a counterterm handbag has the dim-reg value of the
