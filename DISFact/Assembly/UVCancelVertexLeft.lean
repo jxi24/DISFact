@@ -304,4 +304,75 @@ theorem vertexLeft_uvBarInput_frame (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term 
   rw [p2, p1]
   simp only [targetLoop, r0]
 
+/-! ### The two region terms on `vertexLeft` explicitly -/
+
+/-- **[R.15a.3.p3.h5p] Quark attachments on `vertexLeft`** ([RG.11.d9]): `A₀ = {0}` has the target
+ends `0` (line `0`–`3`, left) and `1` (line `0`–`2`, right); `A₁ = {0, 3}` has `2` (line `3`–`1`,
+left) and `1` (right). The gluon end `4` of `A₁` is not quark-like. -/
+theorem vertexLeft_quarkAttach (f : Fin th.nf) :
+    quarkAttach (CtGraphs.vertexLeft f) {0} true = {0} ∧
+      quarkAttach (CtGraphs.vertexLeft f) {0} false = {1} ∧
+      quarkAttach (CtGraphs.vertexLeft f) {0, 3} true = {2} ∧
+      quarkAttach (CtGraphs.vertexLeft f) {0, 3} false = {1} := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext h <;> fin_cases h <;>
+    simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+      Finset.mem_singleton, Finset.mem_insert] <;>
+    simp [CutGraph.isQuarkLike]
+
+/-- **[R.15a.3.p3.h5q] The region terms of `{0}` and `{0, 3}` on `vertexLeft`** are single terms
+with coefficient `1` and the quark pair projections `.quark 0 1` resp. `.quark 2 1`
+([RG.11.d8]). So the `Finsupp` coefficients of `T₁V` and `T₀T₁V` in `C_{0,3}` are `+1` and `−1`. -/
+theorem vertexLeft_approxTerm (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) :
+    approxTerm {0} t = Finsupp.single
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 ∧
+    approxTerm {0, 3} t = Finsupp.single
+      (addPair (.quark 2 1) (kGluonsExcept {0, 3} ∅ (onShellHard (momProj {0, 3} t)))) 1 := by
+  obtain ⟨h1, h2, h3, h4⟩ := vertexLeft_quarkAttach f
+  exact ⟨by simp only [approxTerm, h1, h2, Finset.toList_singleton],
+    by simp only [approxTerm, h3, h4, Finset.toList_singleton]⟩
+
+/-- **[R.15a.3.p3.h5r] The pair projections of `T₁V` and `T₀T₁V`** on `vertexLeft` (base term
+without projection): `T₁V` carries `.quark 2 1` (at `A₁`'s ends), `T₀T₁V` keeps `.quark 0 1` (at the
+target's ends, [RG.11.d7]). This is the pair-projection difference of [R.15a.3.p3.h5l]. -/
+theorem vertexLeft_pairProj (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
+    t₁.pairProj = [.quark 2 1] ∧ t₂.pairProj = [.quark 0 1] := by
+  have e₀ := (vertexLeft_approxTerm f b).1
+  have e₁ := (vertexLeft_approxTerm f b).2
+  have e₂ := (vertexLeft_approxTerm f t₀).2
+  rw [e₀, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₀
+  rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
+  rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
+  subst h₀ h₁ h₂
+  simp [addPair, kGluonsExcept, onShellHard, momProj, hb]
+
+/-- **[R.15a.3.p3.h5s] `T₀T₁V` from `T₁V` on `vertexLeft`** (base term without projection): the
+two terms differ exactly by the extra target projection `hardSub {0}` at vertex `3` and on the lines
+`3`–`1` (half-edges `2`, `6`) and `3`–`4` (`4`, `9`), and by the pair projection (`.quark 0 1` for
+`.quark 2 1`, [R.15a.3.p3.h5r]). All other fields agree; in particular the lines `0`–`3`, `0`–`2`
+keep their momenta in both terms. -/
+theorem vertexLeft_nested_term (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
+    t₂ = { t₁ with
+      vsub := fun v => if v = 3 then (hardSub b.route {0}).comp (t₁.vsub v) else t₁.vsub v
+      lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+        (hardSub b.route {0}).comp (t₁.lsub h) else t₁.lsub h
+      pairProj := [.quark 0 1] } := by
+  have hc := hardSub_comp_hardSub_of_subset b.route {0} {0, 3}
+    (by rw [CtGraphs.inflowLoops_vertexLeft_targetVertex]; exact Finset.subset_univ _)
+  have e₀ := (vertexLeft_approxTerm f b).1
+  have e₁ := (vertexLeft_approxTerm f b).2
+  have e₂ := (vertexLeft_approxTerm f t₀).2
+  rw [e₀, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₀
+  rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
+  rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
+  subst h₀ h₁ h₂
+  simp only [addPair, kGluonsExcept, onShellHard, momProj, hb, targetLoop]
+  congr 1
+  · funext v; fin_cases v <;> simp [← GE.MomSub.comp_assoc, hc]
+  · funext h; fin_cases h <;> simp [← GE.MomSub.comp_assoc, hc]
+  · funext h; fin_cases h <;> simp [hardAttach]
+
 end DISFact

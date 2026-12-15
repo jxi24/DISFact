@@ -785,6 +785,10 @@ R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:213
 R.15a.3.p3.h5m | DISFact.uvBarInput_eq_frame | UVCancelVertexLeft.lean:227 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
 R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:270 | The cut line of `vertexLeft` is `4`–`2`
 R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarInput_frame | UVCancelVertexLeft.lean:285 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
+R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:312 | Quark attachments on `vertexLeft` ([RG.11.d9])
+R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:325 | The region terms of `{0}` and `{0, 3}` on `vertexLeft` are single terms with...
+R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:337 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without...
+R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:355 | `T₀T₁V` from `T₁V` on `vertexLeft` (base term without projection)
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
