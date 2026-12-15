@@ -182,7 +182,7 @@ theorem sum_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk]
+          Term.base, hk] <;> rfl
       unfold targetFactor
       rw [he]
       dsimp only [targetFactorOn]
@@ -257,7 +257,7 @@ theorem sum_ctCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk]
+          Term.base, hk] <;> rfl
       unfold targetFactor
       rw [he]
       dsimp only [targetFactorOn]
@@ -331,7 +331,7 @@ theorem sum_ctQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk]
+          Term.base, hk] <;> rfl
       unfold targetFactor
       rw [he]
       dsimp only [targetFactorOn]
@@ -409,7 +409,7 @@ theorem sum_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
         ((Term.base k R).vertexMom 0 L) (lcNeg ((Term.base k R).vertexMom 1 L)) x := by
       have he : targetFactorEdges (Term.base k R) 0 = [0, 1] := by
         simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ,
-          Term.base, hk]
+          Term.base, hk] <;> rfl
       unfold targetFactor
       rw [he]
       dsimp only [targetFactorOn]
