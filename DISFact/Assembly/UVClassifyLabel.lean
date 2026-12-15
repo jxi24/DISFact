@@ -793,4 +793,89 @@ theorem GE.vertex_triangle_sides {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2
   rw [hc₂, hp₂, hx₂] at s₂
   exact ⟨c, gc, c₁, c₂, x₁, x₂, hc, hc₁, hc₂, h12', hx₁, hx₂, hp₁, hp₂, hxγ₁, hxγ₂, s₁.symm, s₂.symm⟩
 
+/-- **[R.15a.3.p3.h7j] The two legs of a current** (B62 (b) step 3b): two distinct legs `c₁`,
+`c₂` at a current of flavor `g` are all its legs, and carry the quark and the antiquark of `g`. -/
+theorem GE.current_pair_fields {Γ : CutGraph nf} (hD : Γ.IsDIS) {c : Fin Γ.g.nV} {g : Fin nf}
+    (hc : Γ.g.kind c = .current g) {c₁ c₂ : Fin Γ.g.nH} (hc₁ : Γ.g.vtx c₁ = c)
+    (hc₂ : Γ.g.vtx c₂ = c) (hne : c₁ ≠ c₂) :
+    (∀ h, Γ.g.vtx h = c → h = c₁ ∨ h = c₂) ∧
+      ((Γ.g.field c₁ = .quark g ∧ Γ.g.field c₂ = .antiquark g) ∨
+        (Γ.g.field c₁ = .antiquark g ∧ Γ.g.field c₂ = .quark g)) := by
+  classical
+  have hmap : (Γ.g.halfEdgesAt c).val.map Γ.g.field = {.quark g, .antiquark g} := by
+    rcases hD.wf.signature c ({.quark g, .antiquark g} : Multiset (FieldKind nf))
+        (by rw [hc]; rfl) with hm | ⟨a, ha, -⟩
+    · exact hm
+    · exact absurd ha (hD.no_pdfOp c a)
+  have hmem : ∀ h, Γ.g.vtx h = c → Γ.g.field h = .quark g ∨ Γ.g.field h = .antiquark g :=
+    fun h hh => by
+      have hm : Γ.g.field h ∈ (Γ.g.halfEdgesAt c).val.map Γ.g.field :=
+        Multiset.mem_map_of_mem _ (by simp [FGraph.halfEdgesAt, hh])
+      rw [hmap] at hm; simpa using hm
+  have hinj : Γ.g.field c₁ ≠ Γ.g.field c₂ := fun hf =>
+    hne (vtxField_inj hD (.inl ⟨g, hc⟩) hc₁ hc₂ hf)
+  refine ⟨fun h hh => ?_, ?_⟩
+  · by_contra hn
+    push_neg at hn
+    have hsub : ({h, c₁, c₂} : Finset _) ⊆ Γ.g.halfEdgesAt c := by
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl | rfl <;> simp [FGraph.halfEdgesAt, hh, hc₁, hc₂]
+    have := Finset.card_le_card hsub
+    rw [Finset.card_insert_of_notMem (by simp [hn.1, hn.2]), Finset.card_pair hne,
+      (GE.current_legs hD hc).1] at this
+    omega
+  · rcases hmem c₁ hc₁ with h1 | h1 <;> rcases hmem c₂ hc₂ with h2 | h2
+    · exact absurd (h1.trans h2.symm) hinj
+    · exact .inl ⟨h1, h2⟩
+    · exact .inr ⟨h1, h2⟩
+    · exact absurd (h1.trans h2.symm) hinj
+
+/-- **[R.15a.3.p3.h7k] The two quark legs of a `qqg` vertex** (B62 (b) step 3b): besides the
+gluon `γ`, two distinct legs `x`, `y` carry the quark and the antiquark of the vertex flavor. -/
+theorem GE.qqg_pair_fields {Γ : CutGraph nf} (hD : Γ.IsDIS) {w : Fin Γ.g.nV} {g : Fin nf}
+    (hw : Γ.g.kind w = .qqg g) {γ x y : Fin Γ.g.nH} (hγ : Γ.g.vtx γ = w)
+    (hγf : Γ.g.field γ = .gluon) (hx : Γ.g.vtx x = w) (hy : Γ.g.vtx y = w) (hxγ : x ≠ γ)
+    (hyγ : y ≠ γ) (hxy : x ≠ y) :
+    (Γ.g.field x = .quark g ∧ Γ.g.field y = .antiquark g) ∨
+      (Γ.g.field x = .antiquark g ∧ Γ.g.field y = .quark g) := by
+  have hinj : Γ.g.field x ≠ Γ.g.field y := fun hf =>
+    hxy (vtxField_inj hD (.inr ⟨g, hw⟩) hx hy hf)
+  rcases GE.qqg_leg_cases hD hw hx with h1 | h1 | h1 <;>
+    rcases GE.qqg_leg_cases hD hw hy with h2 | h2 | h2
+  · exact absurd (h1.trans h2.symm) hinj
+  · exact .inl ⟨h1, h2⟩
+  · exact absurd (GE.eq_of_gluon_qqg hD hw hy hγ h2 hγf) hyγ
+  · exact .inr ⟨h1, h2⟩
+  · exact absurd (h1.trans h2.symm) hinj
+  · exact absurd (GE.eq_of_gluon_qqg hD hw hy hγ h2 hγf) hyγ
+  all_goals exact absurd (GE.eq_of_gluon_qqg hD hw hx hγ h1 hγf) hxγ
+
+/-- **[R.15a.3.p3.h7l] The two target legs** (B62 (b) step 3b): with one target leg on each side
+of the cut ([R.15a.3.p3.h6y5]) and a unique target `u`, `u` has exactly two legs, `t₁` ending on
+the left and `t₂` on the right. -/
+theorem GE.target_two_legs {Γ : CutGraph nf} {u : Fin Γ.g.nV}
+    (htgt : ∀ v, Γ.g.kind v = .target → v = u) (hcard : ∀ s, (Γ.targetLegs s).card = 1) :
+    ∃ t₁ t₂, Γ.g.vtx t₁ = u ∧ Γ.g.vtx t₂ = u ∧ Γ.side (Γ.g.vtx (Γ.g.pair t₁)) = true ∧
+      Γ.side (Γ.g.vtx (Γ.g.pair t₂)) = false ∧ ∀ h, Γ.g.kind (Γ.g.vtx h) = .target →
+        h = t₁ ∨ h = t₂ := by
+  classical
+  obtain ⟨t₁, ht₁⟩ := Finset.card_eq_one.mp (hcard true)
+  obtain ⟨t₂, ht₂⟩ := Finset.card_eq_one.mp (hcard false)
+  have m₁ : t₁ ∈ Γ.targetLegs true := by rw [ht₁]; simp
+  have m₂ : t₂ ∈ Γ.targetLegs false := by rw [ht₂]; simp
+  simp only [CutGraph.targetLegs, Finset.mem_filter, Finset.mem_univ, true_and] at m₁ m₂
+  refine ⟨t₁, t₂, htgt _ m₁.1, htgt _ m₂.1, m₁.2, m₂.2, fun h hh => ?_⟩
+  cases hs : Γ.side (Γ.g.vtx (Γ.g.pair h))
+  · have : h ∈ Γ.targetLegs false := by
+      simp only [CutGraph.targetLegs, Finset.mem_filter, Finset.mem_univ, true_and]
+      exact ⟨hh, hs⟩
+    rw [ht₂] at this
+    exact .inr (Finset.mem_singleton.mp this)
+  · have : h ∈ Γ.targetLegs true := by
+      simp only [CutGraph.targetLegs, Finset.mem_filter, Finset.mem_univ, true_and]
+      exact ⟨hh, hs⟩
+    rw [ht₁] at this
+    exact .inl (Finset.mem_singleton.mp this)
+
 end DISFact.CtGraphs
