@@ -1,0 +1,302 @@
+import DISFact.Assembly.UVCancelTwo
+import DISFact.Assembly.UVSkeleton
+
+/-!
+# Toward the `k = 2` UV classification ([R.15a.3.p3] h4 (ii), B62 (b))
+
+Inputs for the classification "a `Keep` graph of `disGraphs nf 2` without counterterm vertex and
+with a [GE.19a] entry is a labelling of a `V`/`S` skeleton": the no-counterterm analogue of
+[R.15a.3.p2h.h16] `ctSetup` ([R.15a.3.p3.h6d]), the two loop legs at each `g_s` vertex
+([R.15a.3.p3.h6e]) and the uncut entry lines ([R.15a.3.p3.h6f]).
+
+The self-energy on the cut photon-to-photon line ([R.15a.3.p3.h6a], [R.15a.3.p3.h6b]) is a `Keep`
+graph of `disGraphs nf 2` with a self-energy entry that is none of the eight skeletons of
+`UVSkeleton.lean` (B68): its value is `0` by the LSZ amputation [GE.E27b], but it is in the set.
+-/
+
+namespace DISFact
+
+variable {nf : ℕ}
+
+namespace CtGraphs
+
+/-- **[R.15a.3.p3.h6a] Self-energy on the cut line, left of the cut** (B68) for flavor `f`: the quark
+line runs target → `1` (left current) → `3` → `4` → `2` (right current, across the cut `4`–`2`) →
+target, with the gluon `3`–`4`. Vertices and half-edge order as in [R.15a.3.p3.h4s]. -/
+abbrev selfEnergyCutLeft (f : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 5
+      nH := 12
+      vtx := ![0, 0, 1, 1, 3, 3, 3, 4, 4, 4, 2, 2]
+      kind := ![.target, .current f, .current f, .qqg f, .qqg f]
+      pair := ![3, 10, 5, 0, 8, 2, 9, 11, 4, 6, 1, 7]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark f, .antiquark f, .quark f, .antiquark f, .gluon,
+        .quark f, .antiquark f, .gluon, .quark f, .antiquark f] }
+  side := ![true, true, false, true, true]
+
+/-- **[R.15a.3.p3.h6b] Self-energy on the cut line, right of the cut** (B68): [R.15a.3.p3.h6a] with
+the self-energy vertices `3`, `4` on the right (the cut is `1`–`3`). -/
+abbrev selfEnergyCutRight (f : Fin nf) : CutGraph nf :=
+  { selfEnergyCutLeft f with side := ![true, true, false, false, false] }
+
+/-- **[R.15a.3.p3.h6a1]** The left cut-line self-energy graph is a DIS cut graph with
+`gPower = 2`. -/
+theorem selfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
+    selfEnergyCutLeft f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
+  exact
+  { wf :=
+      { no_external := by intro h; fin_cases h <;> simp
+        dual := by intro h; fin_cases h <;> rfl
+        no_target_selfloop := by intro h; fin_cases h <;> simp
+        signature := by
+          intro v sig hsig
+          fin_cases v <;> cases hsig <;> exact .inl rfl
+        ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+        connected := FGraph.connected_of_root _ 0 fun v => by
+          fin_cases v
+          · rfl
+          · exact .single ⟨0, rfl, rfl⟩
+          · exact .single ⟨1, rfl, rfl⟩
+          · exact .tail (.single ⟨0, rfl, rfl⟩) ⟨2, rfl, rfl⟩
+          · exact .tail (.tail (.single ⟨0, rfl, rfl⟩) ⟨2, rfl, rfl⟩) ⟨4, rfl, rfl⟩ }
+    one_target := Finset.card_eq_one.mpr ⟨0, by
+      ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+    currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+      intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+    no_eikonal := by intro v; fin_cases v <;> simp
+    no_pdfOp := by intro v a; fin_cases v <;> simp
+    cut_ok := by intro h _; fin_cases h <;> trivial
+    target_side := by intro v hv; fin_cases v <;> simp_all
+    target_cut := by
+      intro v hv s; fin_cases v <;> simp at hv
+      cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+    photon_reach := by
+      intro v hv; fin_cases v
+      · simp at hv
+      · exact ⟨1, f, rfl, .refl⟩
+      · exact ⟨2, f, rfl, .refl⟩
+      · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 5, rfl, rfl⟩⟩
+      · exact ⟨1, f, rfl, .tail (.single ⟨by simp, by simp, 8, rfl, rfl⟩)
+        ⟨by simp, by simp, 5, rfl, rfl⟩⟩ }
+
+/-- **[R.15a.3.p3.h6b1]** The right cut-line self-energy graph is a DIS cut graph with
+`gPower = 2`. -/
+theorem selfEnergyCutRight_mem_disGraphs (f : Fin nf) :
+    selfEnergyCutRight f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
+  exact
+  { wf :=
+      { no_external := by intro h; fin_cases h <;> simp
+        dual := by intro h; fin_cases h <;> rfl
+        no_target_selfloop := by intro h; fin_cases h <;> simp
+        signature := by
+          intro v sig hsig
+          fin_cases v <;> cases hsig <;> exact .inl rfl
+        ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+        connected := FGraph.connected_of_root _ 0 fun v => by
+          fin_cases v
+          · rfl
+          · exact .single ⟨0, rfl, rfl⟩
+          · exact .single ⟨1, rfl, rfl⟩
+          · exact .tail (.single ⟨0, rfl, rfl⟩) ⟨2, rfl, rfl⟩
+          · exact .tail (.tail (.single ⟨0, rfl, rfl⟩) ⟨2, rfl, rfl⟩) ⟨4, rfl, rfl⟩ }
+    one_target := Finset.card_eq_one.mpr ⟨0, by
+      ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+    currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+      intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+    no_eikonal := by intro v; fin_cases v <;> simp
+    no_pdfOp := by intro v a; fin_cases v <;> simp
+    cut_ok := by intro h _; fin_cases h <;> trivial
+    target_side := by intro v hv; fin_cases v <;> simp_all
+    target_cut := by
+      intro v hv s; fin_cases v <;> simp at hv
+      cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+    photon_reach := by
+      intro v hv; fin_cases v
+      · simp at hv
+      · exact ⟨1, f, rfl, .refl⟩
+      · exact ⟨2, f, rfl, .refl⟩
+      · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 5, rfl, rfl⟩⟩
+      · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 7, rfl, rfl⟩⟩ }
+
+/-- **[R.15a.3.p3.h6c]** Without counterterm vertices, a DIS vertex carrying no power of `g_s` is
+the target or a current (the no-counterterm analogue of [R.15a.3.p2h.h10]). -/
+theorem kind_of_gPower_zero_noCt {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (w : Fin Γ.g.nV)
+    (h0 : (Γ.g.kind w).gPower = 0) :
+    Γ.g.kind w = .target ∨ ∃ g, Γ.g.kind w = .current g := by
+  have h1 := hct w
+  have h2 := hD.no_eikonal w
+  have h3 := hD.no_pdfOp w
+  cases hk : Γ.g.kind w <;> simp_all [VertexKind.gPower, VertexKind.ctOrder]
+
+/-- **[R.15a.3.p3.h6d] Setup of the no-counterterm classification** (the analogue of
+[R.15a.3.p2h.h16] `ctSetup`): the unique target `u` (left), the left current `p`, the right
+current `q`, the photon vertices are exactly `p`, `q`, and every other vertex carries `g_s`. -/
+theorem noCtSetup {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) :
+    ∃ u p q, (∀ w, Γ.g.kind w = .target ↔ w = u) ∧ Γ.side u = true ∧
+      Γ.side p = true ∧ Γ.side q = false ∧ (∃ g, Γ.g.kind p = .current g) ∧
+      (∃ g, Γ.g.kind q = .current g) ∧
+      (∀ w g, (Γ.g.kind w).photonFlavor = some g → w = p ∨ w = q) ∧
+      (∀ w, w = u ∨ w = p ∨ w = q ∨ 0 < (Γ.g.kind w).gPower) := by
+  classical
+  obtain ⟨u, hu⟩ := Finset.card_eq_one.mp hD.one_target
+  have htgt : ∀ w, Γ.g.kind w = .target ↔ w = u := fun w => by
+    have : w ∈ Γ.verticesOfKind .target ↔ w ∈ ({u} : Finset _) := by rw [hu]
+    simpa [CutGraph.verticesOfKind] using this
+  obtain ⟨g1, g2, p, q, -, hp, hq, hps, hqs, huniq⟩ := hD.currents
+  have hcur : ∀ w g, (Γ.g.kind w).photonFlavor = some g → Γ.g.kind w = .current g := by
+    intro w g hw
+    have h1 := hct w
+    cases hk : Γ.g.kind w <;> simp_all [VertexKind.photonFlavor, VertexKind.ctOrder]
+  refine ⟨u, p, q, htgt, hD.target_side u ((htgt u).2 rfl), hps, hqs, ⟨g1, hcur p g1 hp⟩,
+    ⟨g2, hcur q g2 hq⟩, huniq, fun w => ?_⟩
+  rcases Nat.eq_zero_or_pos (Γ.g.kind w).gPower with h0 | h0
+  · rcases kind_of_gPower_zero_noCt hD hct w h0 with hk | ⟨g, hk⟩
+    · exact .inl ((htgt w).1 hk)
+    · rcases huniq w g (by simp [hk, VertexKind.photonFlavor]) with h | h
+      · exact .inr (.inl h)
+      · exact .inr (.inr (.inl h))
+  · exact .inr (.inr (.inr h0))
+
+end CtGraphs
+
+/-- **[R.15a.3.p3.h6e] The entry loop meets each `g_s` vertex on exactly two legs** (B62 (b),
+step 2): at `k = 2`, for an entry `e` of [GE.19a] `uvSubsOf R`, every vertex carrying `g_s` has
+exactly two half-edges carrying `e.loop` ([R.15a.3.p3.h4d], [R.15a.3.p3.h4q] with `e' = e`;
+[R.15a.3.p3.h4j] at valence two). -/
+theorem GE.card_loopLegs_gVertex_two {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) (v : Fin Γ.g.nV)
+    (hv : 0 < (Γ.g.kind v).gPower) :
+    ((Γ.g.halfEdgesAt v).filter fun x => R.loopCoeff x e.loop ≠ 0).card = 2 := by
+  classical
+  obtain ⟨h, hh, hvh⟩ := gVertex_on_loop_two hΓ R he v hv
+  by_cases h2 : (Γ.g.halfEdgesAt v).card = 2
+  · have hall : (Γ.g.halfEdgesAt v).filter (fun x => R.loopCoeff x e.loop ≠ 0) =
+        Γ.g.halfEdgesAt v := by
+      refine Finset.filter_true_of_mem fun x hx => ?_
+      have hx' : Γ.g.vtx x = v := by simpa [FGraph.halfEdgesAt] using hx
+      subst hvh
+      exact R.loopCoeff_ne_zero_of_card_two e.loop hh h2 hx'
+    rw [hall, h2]
+  · have := GE.card_loopLegs_eq_two hΓ R he he v ⟨h, hvh, .inl hh⟩ h2
+    simpa only [or_self] using this
+
+/-- **[R.15a.3.p3.h6f] Entry lines are uncut:** every half-edge carrying the loop of an entry of
+[GE.19a] `uvSubsOf R` has both ends on the same side of the cut (the `isCut` filter, with
+[R.15a.3.p3.h4i] for the target clause of `isCut`). -/
+theorem GE.uvSubsOf_loop_side_eq {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
+    (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) {h : Fin Γ.g.nH}
+    (hh : R.loopCoeff h e.loop ≠ 0) :
+    Γ.side (Γ.g.vtx h) = Γ.side (Γ.g.vtx (Γ.g.pair h)) := by
+  classical
+  obtain ⟨hn1, hn2⟩ := GE.uvSubsOf_loop_ne_target hwf R he hh
+  have hcut : ∀ x, GE.Canon.isCut Γ x = false → Γ.g.kind (Γ.g.vtx x) ≠ .target →
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair x)) ≠ .target →
+      Γ.side (Γ.g.vtx x) = Γ.side (Γ.g.vtx (Γ.g.pair x)) := by
+    intro x hx h1 h2
+    simpa [GE.Canon.isCut, h1, h2] using hx
+  unfold GE.uvSubsOf at he
+  obtain ⟨u, -, hu⟩ := List.mem_filterMap.mp he
+  dsimp only at hu
+  set L := (List.finRange Γ.g.nH).filter
+    (fun h => decide (h < Γ.g.pair h) && R.loopCoeff h u != 0) with hL
+  have hmem : ∀ h, h ∈ L ↔ h < Γ.g.pair h ∧ R.loopCoeff h u ≠ 0 := by
+    intro h
+    simp [hL]
+  split_ifs at hu with h1 h2 h3 <;> first | (simp at hu; done) | cases Option.some.inj hu
+  all_goals
+    simp only [Bool.or_eq_true, List.any_eq_true, not_or, not_exists, not_and, beq_iff_eq]
+      at h1
+    have hpc : ∀ h, R.loopCoeff h u ≠ 0 → R.loopCoeff (Γ.g.pair h) u ≠ 0 := fun h hh => by
+      rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+    rcases lt_trichotomy h (Γ.g.pair h) with hlt | heq | hgt
+    · exact hcut h (by simpa using h1.2 h ((hmem h).mpr ⟨hlt, hh⟩)) hn1 hn2
+    · exact absurd heq.symm (hwf.no_external h)
+    · have := hcut _ (by simpa using h1.2 _ ((hmem _).mpr ⟨by rwa [Γ.g.pair_invol], hpc h hh⟩))
+        hn2 (by rw [Γ.g.pair_invol]; exact hn1)
+      rw [Γ.g.pair_invol] at this
+      exact this.symm
+
+/-- **[R.15a.3.p3.h6g] Half-edge count of an entry loop:** for an entry `e` of [GE.19a]
+`uvSubsOf R`, a self-energy entry's loop is carried by exactly `4` half-edges (two lines), one of
+them a quark or antiquark and one a gluon; a vertex entry's loop by exactly `6` (three lines), one
+of them at a photon vertex. -/
+theorem GE.uvSubsOf_card_loopLegs {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
+    (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) :
+    (e.kind = .selfEnergy ∧
+        (Finset.univ.filter fun h => R.loopCoeff h e.loop ≠ 0).card = 4 ∧
+        (∃ h, R.loopCoeff h e.loop ≠ 0 ∧
+          ∃ g, Γ.g.field h = .quark g ∨ Γ.g.field h = .antiquark g) ∧
+        ∃ h, R.loopCoeff h e.loop ≠ 0 ∧ Γ.g.field h = .gluon) ∨
+      (e.kind = .vertex ∧
+        (Finset.univ.filter fun h => R.loopCoeff h e.loop ≠ 0).card = 6 ∧
+        ∃ h, R.loopCoeff h e.loop ≠ 0 ∧ ∃ g, (Γ.g.kind (Γ.g.vtx h)).photonFlavor = some g) := by
+  classical
+  unfold GE.uvSubsOf at he
+  obtain ⟨u, -, hu⟩ := List.mem_filterMap.mp he
+  dsimp only at hu
+  set L := (List.finRange Γ.g.nH).filter
+    (fun h => decide (h < Γ.g.pair h) && R.loopCoeff h u != 0) with hL
+  have hmem : ∀ h, h ∈ L ↔ h < Γ.g.pair h ∧ R.loopCoeff h u ≠ 0 := by
+    intro h
+    simp [hL]
+  have hpc : ∀ h, R.loopCoeff h u ≠ 0 → R.loopCoeff (Γ.g.pair h) u ≠ 0 := fun h hh => by
+    rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+  have pinv := Γ.g.pair_invol
+  set A := Finset.univ.filter fun h => h < Γ.g.pair h ∧ R.loopCoeff h u ≠ 0 with hA
+  have hLA : L.length = A.card := by
+    rw [← List.toFinset_card_of_nodup ((List.nodup_finRange _).filter _)]
+    congr 1
+    ext x
+    simp [hA]
+  let pe : Fin Γ.g.nH ↪ Fin Γ.g.nH := ⟨Γ.g.pair, Function.Involutive.injective pinv⟩
+  have hS : (Finset.univ.filter fun h => R.loopCoeff h u ≠ 0) = A ∪ A.map pe := by
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union, Finset.mem_map,
+      hA, pe, Function.Embedding.coeFn_mk]
+    constructor
+    · intro hx
+      rcases lt_trichotomy x (Γ.g.pair x) with hlt | heq | hgt
+      · exact .inl ⟨hlt, hx⟩
+      · exact absurd heq.symm (hwf.no_external x)
+      · exact .inr ⟨Γ.g.pair x, ⟨by rwa [pinv], hpc x hx⟩, pinv x⟩
+    · rintro (⟨-, hx⟩ | ⟨y, ⟨-, hy⟩, rfl⟩)
+      · exact hx
+      · exact hpc y hy
+  have hdisj : Disjoint A (A.map pe) := by
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    simp only [Finset.mem_map, hA, Finset.mem_filter, Finset.mem_univ, true_and, pe,
+      Function.Embedding.coeFn_mk] at hx hx'
+    obtain ⟨y, ⟨hy, -⟩, rfl⟩ := hx'
+    rw [pinv] at hx
+    exact absurd (hx.1.trans hy) (lt_irrefl _)
+  have hcard : (Finset.univ.filter fun h => R.loopCoeff h u ≠ 0).card = 2 * L.length := by
+    rw [hS, Finset.card_union_of_disjoint hdisj, Finset.card_map, hLA]; ring
+  split_ifs at hu with h1 h2 h3 <;> first | (simp at hu; done) | cases Option.some.inj hu
+  · simp only [Bool.and_eq_true, beq_iff_eq, List.any_eq_true] at h2
+    obtain ⟨⟨hlen, x, hxL, hx⟩, y, hyL, hy⟩ := h2
+    refine .inl ⟨rfl, by rw [hcard, hlen], ⟨x, ((hmem x).1 hxL).2, ?_⟩,
+      y, ((hmem y).1 hyL).2, hy⟩
+    clear hcard hS hdisj hLA
+    cases hf : Γ.g.field x
+    all_goals first
+      | exact ⟨_, .inl rfl⟩
+      | exact ⟨_, .inr rfl⟩
+      | (simp only [hf] at hx; simp at hx)
+  · simp only [Bool.and_eq_true, beq_iff_eq, List.any_eq_true] at h3
+    obtain ⟨hlen, x, hxL, hx⟩ := h3
+    refine .inr ⟨rfl, by rw [hcard, hlen], ?_⟩
+    have hx0 := ((hmem x).1 hxL).2
+    simp only [Bool.or_eq_true, Option.isSome_iff_exists] at hx
+    rcases hx with ⟨g, hg⟩ | ⟨g, hg⟩
+    · exact ⟨x, hx0, g, hg⟩
+    · exact ⟨Γ.g.pair x, hpc x hx0, g, hg⟩
+
+end DISFact
