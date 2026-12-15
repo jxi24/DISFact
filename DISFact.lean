@@ -121,6 +121,12 @@ import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtGraphsRegroup
 import DISFact.Assembly.CtKeep
 import DISFact.Assembly.CtHandbagRelabel
+import DISFact.Assembly.CtHandbagRelabelRouting
+import DISFact.Assembly.CtHandbagRelabelApprox
+import DISFact.Assembly.CtHandbagRelabelPair
+import DISFact.Assembly.CtHandbagRelabelApproxEval
+import DISFact.Assembly.CtHandbagRelabelRegion
+import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.DimRegOneGraph
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.DimRegTreeLimit
