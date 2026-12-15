@@ -785,6 +785,7 @@ R.15a.3.p3.h6h | DISFact.CtGraphs.kind_qqg_of_quarkLeg | UVClassify.lean:304 | A
 R.15a.3.p3.h6i | DISFact.GE.loopLeg_current_far_qqg | UVClassify.lean:332 | A loop leg at a current leaves it for a `qqg` vertex (B62 (b), step 2)
 R.15a.3.p3.h6j | DISFact.GE.exists_qqg_of_entry | UVClassify.lean:386 | An entry forces a `qqg` vertex (B62 (b), step 1)
 R.15a.3.p3.h6k | DISFact.GE.gPower_le_one_of_entry | UVClassify.lean:415 | No vertex carries `g_s²` (B62 (b), step 1)
+R.15a.3.p3.h6l | DISFact.GE.exists_two_gVertices_of_entry | UVClassify.lean:439 | Exactly two `g_s` vertices (B62 (b), step 1)
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`

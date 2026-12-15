@@ -433,4 +433,37 @@ theorem GE.gPower_le_one_of_entry {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 
     have h1 : (VertexKind.qqg g : VertexKind nf).gPower = 1 := rfl
     omega
 
+/-- **[R.15a.3.p3.h6l] Exactly two `g_s` vertices** (B62 (b), step 1): at `k = 2` without counterterm
+vertices, with an entry there are two distinct vertices of `gPower = 1` and no other vertex carries
+`g_s` ([R.15a.3.p3.h6k] and `gPower = 2`). -/
+theorem GE.exists_two_gVertices_of_entry {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ}
+    (he : e ∈ GE.uvSubsOf R) :
+    ∃ w₁ w₂, w₁ ≠ w₂ ∧ (Γ.g.kind w₁).gPower = 1 ∧ (Γ.g.kind w₂).gPower = 1 ∧
+      ∀ w, (Γ.g.kind w).gPower ≠ 0 → w = w₁ ∨ w = w₂ := by
+  classical
+  have hle := GE.gPower_le_one_of_entry hΓ hct R he
+  have hΓ' := hΓ
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ'
+  obtain ⟨-, hg2⟩ := hΓ'
+  set P := Finset.univ.filter fun w => (Γ.g.kind w).gPower ≠ 0 with hP
+  have hcard : P.card = 2 := by
+    have h1 : ∑ w ∈ P, (Γ.g.kind w).gPower = 2 := by
+      rw [hP, Finset.sum_filter_ne_zero]; exact hg2
+    have h2 : ∑ w ∈ P, (Γ.g.kind w).gPower = ∑ w ∈ P, 1 := by
+      refine Finset.sum_congr rfl fun w hw => ?_
+      have := (Finset.mem_filter.mp hw).2
+      have := hle w
+      omega
+    rw [h2, Finset.sum_const, smul_eq_mul, mul_one] at h1
+    exact h1
+  obtain ⟨w₁, w₂, h12, hPeq⟩ := Finset.card_eq_two.mp hcard
+  have hmemP : ∀ w, w ∈ P ↔ (Γ.g.kind w).gPower ≠ 0 := fun w => by simp [hP]
+  have hw1 : (Γ.g.kind w₁).gPower ≠ 0 := (hmemP w₁).1 (by rw [hPeq]; simp)
+  have hw2 : (Γ.g.kind w₂).gPower ≠ 0 := (hmemP w₂).1 (by rw [hPeq]; simp)
+  refine ⟨w₁, w₂, h12, by have := hle w₁; omega, by have := hle w₂; omega, fun w hw => ?_⟩
+  have := (hmemP w).2 hw
+  rw [hPeq] at this
+  simpa using this
+
 end DISFact
