@@ -686,6 +686,194 @@ theorem GE.exists_uncovered_of_two_entries {nf : ℕ} {Γ : CutGraph nf} (hdis :
       push Not at hk'
       exact h2 (hno h k hh hk hk')
 
+/-- **[R.15a.3.p3.h4n] Valence bound by the `g_s` power:** in a well-formed graph a non-target
+vertex has at most `gPower + 2` half-edges ([G.7], [G.8]: the three-leg vertices carry at least
+`g_s`, the four-leg ones at least `g_s²`; B62, h4 (i) kind split). -/
+theorem GE.card_halfEdgesAt_le_gPower_add_two {nf : ℕ} {G : FGraph nf} (hG : G.WellFormed)
+    (v : Fin G.nV) (hv : G.kind v ≠ .target) :
+    (G.halfEdgesAt v).card ≤ (G.kind v).gPower + 2 := by
+  obtain ⟨sig, hsig, -⟩ := (G.kind v).signature_card_le hv
+  rcases hG.signature v sig hsig with h | ⟨a, -, h⟩
+  · have := congrArg Multiset.card h
+    simp only [Multiset.card_map] at this
+    rw [Finset.card_def, this]
+    generalize G.kind v = k at hsig ⊢
+    cases k with
+    | pdfOp a =>
+      cases a <;> simp [VertexKind.signature] at hsig <;> subst hsig <;> simp [VertexKind.gPower]
+    | _ =>
+      simp [VertexKind.signature] at hsig <;> subst hsig <;> simp [VertexKind.gPower] <;> omega
+  · have := congrArg Multiset.card h
+    simp only [Multiset.card_map] at this
+    rw [Finset.card_def, this]
+    simp
+
+/-- **[R.15a.3.p3.h4o] At `k = 2` all UV entries share one loop** (B62, h4 (i)): for a DIS cut
+graph of order `k = 2`, any routing `R` and entries `e, e'` of [GE.19a] `uvSubsOf R`,
+`e.loop = e'.loop`. Proof: with `U` the half-edges carrying `e.loop` or `e'.loop`, every vertex
+touched by `U` has `≥ 2` `U`-legs ([R.15a.3.p3.h4g]); parity ([R.15a.3.p3.h4k]), the valence bound
+[R.15a.3.p3.h4n], `gPower = 2` and the uncovered vertex of [R.15a.3.p3.h4m] force exactly two
+`U`-legs at every vertex of valence `≠ 2`. Then the half-edges carrying `e.loop` but not `e'.loop`
+form a closed cover ([R.15a.3.p3.h4j] at two-leg vertices; at the others both loops would need
+a third `U`-leg by [R.15a.3.p3.h4d]), which [R.15a.3.p3.h4l] excludes; it is nonempty when
+`e.loop ≠ e'.loop` ([R.15a.3.p3.h4h]). -/
+theorem GE.uvSubsOf_loop_eq_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (R : GE.MomentumRouting Γ) {e e' : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R)
+    (he' : e' ∈ GE.uvSubsOf R) : e.loop = e'.loop := by
+  classical
+  have hΓ' := hΓ
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ'
+  obtain ⟨hdis, hg⟩ := hΓ'
+  by_contra hne
+  obtain ⟨U, hU⟩ : ∃ U : Fin Γ.g.nH → Prop,
+      ∀ h, U h ↔ (R.loopCoeff h e.loop ≠ 0 ∨ R.loopCoeff h e'.loop ≠ 0) :=
+    ⟨_, fun _ => Iff.rfl⟩
+  obtain ⟨n, hn⟩ : ∃ n : Fin Γ.g.nV → ℕ, ∀ v, n v = ((Γ.g.halfEdgesAt v).filter U).card :=
+    ⟨_, fun _ => rfl⟩
+  have hmemF : ∀ v x, x ∈ (Γ.g.halfEdgesAt v).filter U ↔ Γ.g.vtx x = v ∧ U x := by
+    intro v x
+    simp [FGraph.halfEdgesAt]
+  have hpc : ∀ w h, R.loopCoeff h w ≠ 0 → R.loopCoeff (Γ.g.pair h) w ≠ 0 := fun w h hh => by
+    rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+  -- every vertex touched by `U` has at least two `U`-legs
+  have hn2 : ∀ h, U h → 2 ≤ n (Γ.g.vtx h) := by
+    intro h hh
+    have key : ∀ w, R.loopCoeff h w ≠ 0 → (∀ x, R.loopCoeff x w ≠ 0 → U x) →
+        2 ≤ n (Γ.g.vtx h) := by
+      intro w hw hwU
+      obtain ⟨h', hne', hv', hh'⟩ := R.exists_ne_loopCoeff_ne_zero w hw
+      have hsub : ({h, h'} : Finset _) ⊆ (Γ.g.halfEdgesAt (Γ.g.vtx h)).filter U := by
+        intro x hx
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+        rw [hmemF]
+        rcases hx with rfl | rfl
+        · exact ⟨rfl, hwU _ hw⟩
+        · exact ⟨hv', hwU _ hh'⟩
+      have := Finset.card_le_card hsub
+      rwa [Finset.card_pair hne'.symm, ← hn] at this
+    rcases (hU h).mp hh with hh | hh
+    · exact key _ hh fun x hx => (hU x).mpr (Or.inl hx)
+    · exact key _ hh fun x hx => (hU x).mpr (Or.inr hx)
+  have hnle : ∀ v, n v ≤ (Γ.g.halfEdgesAt v).card := fun v => by
+    rw [hn]; exact Finset.card_filter_le _ _
+  have hex : ∀ v, 0 < n v → ∃ x, Γ.g.vtx x = v ∧ U x := fun v hv => by
+    rw [hn] at hv
+    obtain ⟨x, hx⟩ := Finset.card_pos.mp hv
+    exact ⟨x, (hmemF v x).mp hx⟩
+  have hpos : ∀ v, 0 < n v → 2 ≤ n v := fun v hv => by
+    obtain ⟨x, rfl, hxU⟩ := hex v hv
+    exact hn2 x hxU
+  have hnt : ∀ v, 0 < n v → Γ.g.kind v ≠ .target := fun v hv => by
+    obtain ⟨x, rfl, hxU⟩ := hex v hv
+    rcases (hU x).mp hxU with hx | hx
+    · exact (GE.uvSubsOf_loop_ne_target hdis.wf R he hx).1
+    · exact (GE.uvSubsOf_loop_ne_target hdis.wf R he' hx).1
+  -- parity of the number of `U`-legs
+  have heven : Even (∑ v, n v) := by
+    have h1 := GE.even_card_of_pair_closed hdis.wf (Finset.univ.filter U) (fun h hh => by
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, hU] at hh ⊢
+      exact hh.imp (hpc _ h) (hpc _ h))
+    rw [Finset.card_eq_sum_card_fiberwise (f := Γ.g.vtx) (t := Finset.univ)
+      (fun _ _ => Finset.mem_univ _)] at h1
+    have hfib : ∀ v, n v = ((Finset.univ.filter U).filter fun h => Γ.g.vtx h = v).card := by
+      intro v
+      rw [hn]
+      congr 1
+      ext x
+      simp [FGraph.halfEdgesAt, and_comm]
+    rwa [show (∑ v, n v) = ∑ v, ((Finset.univ.filter U).filter fun h => Γ.g.vtx h = v).card
+      from Finset.sum_congr rfl fun v _ => hfib v]
+  obtain ⟨V3, hV3⟩ : ∃ V3 : Finset (Fin Γ.g.nV),
+      V3 = Finset.univ.filter fun v => 0 < n v ∧ (Γ.g.halfEdgesAt v).card ≠ 2 := ⟨_, rfl⟩
+  have hmemV : ∀ v, v ∈ V3 ↔ 0 < n v ∧ (Γ.g.halfEdgesAt v).card ≠ 2 := fun v => by
+    simp [hV3]
+  have hV3even : Even (∑ v ∈ V3, n v) := by
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ
+      (fun v => 0 < n v ∧ (Γ.g.halfEdgesAt v).card ≠ 2), ← hV3] at heven
+    have h2 : Even (∑ v ∈ Finset.univ.filter
+        (fun v => ¬ (0 < n v ∧ (Γ.g.halfEdgesAt v).card ≠ 2)), n v) :=
+      Finset.even_sum _ fun v hv => by
+        have hv' := (Finset.mem_filter.mp hv).2
+        by_cases h0 : n v = 0
+        · rw [h0]; exact ⟨0, rfl⟩
+        · have hc : (Γ.g.halfEdgesAt v).card = 2 := by
+            by_contra hc; exact hv' ⟨Nat.pos_of_ne_zero h0, hc⟩
+          have := hnle v
+          have := hpos v (Nat.pos_of_ne_zero h0)
+          exact ⟨1, by omega⟩
+    exact (Nat.even_add.mp heven).mpr h2
+  -- counting: exactly two `U`-legs at every vertex of `V3`
+  obtain ⟨h0, k0, hh0, hk0, hnk0, hc0⟩ := GE.exists_uncovered_of_two_entries hdis R he he'
+  have hv0 : Γ.g.vtx h0 ∈ V3 := (hmemV _).mpr
+    ⟨by have := hn2 h0 ((hU h0).mpr hh0); omega, hc0⟩
+  have hlt : ∑ v ∈ V3, n v < ∑ v ∈ V3, (Γ.g.halfEdgesAt v).card := by
+    refine Finset.sum_lt_sum (fun v _ => hnle v) ⟨_, hv0, ?_⟩
+    rw [hn]
+    apply Finset.card_lt_card
+    rw [Finset.filter_ssubset]
+    exact ⟨k0, by simp [FGraph.halfEdgesAt, hk0], fun hu => hnk0 ((hU k0).mp hu)⟩
+  have hval : ∑ v ∈ V3, (Γ.g.halfEdgesAt v).card ≤ ∑ v ∈ V3, ((Γ.g.kind v).gPower + 2) :=
+    Finset.sum_le_sum fun v hv =>
+      GE.card_halfEdgesAt_le_gPower_add_two hdis.wf v (hnt v ((hmemV v).mp hv).1)
+  rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul] at hval
+  have hgs : ∑ v ∈ V3, (Γ.g.kind v).gPower ≤ 2 := by
+    calc ∑ v ∈ V3, (Γ.g.kind v).gPower ≤ ∑ v, (Γ.g.kind v).gPower :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+            fun _ _ _ => Nat.zero_le _
+      _ = Γ.g.gPower := rfl
+      _ = 2 := hg
+  have hge : ∑ v ∈ V3, (fun _ => 2) v ≤ ∑ v ∈ V3, n v :=
+    Finset.sum_le_sum fun v hv => hpos v ((hmemV v).mp hv).1
+  have heq : ∑ v ∈ V3, (fun _ => 2) v = ∑ v ∈ V3, n v := by
+    simp only [Finset.sum_const, smul_eq_mul] at hge ⊢
+    obtain ⟨m, hm⟩ := hV3even
+    omega
+  have hn2' : ∀ v ∈ V3, n v = 2 := fun v hv =>
+    ((Finset.sum_eq_sum_iff_of_le fun v hv => hpos v ((hmemV v).mp hv).1).mp heq v hv).symm
+  -- the half-edges carrying `e.loop` but not `e'.loop` form a closed cover
+  have hsep := R.coord_sep hne
+  refine GE.false_of_closed_cover hdis
+    (fun h => R.loopCoeff h e.loop ≠ 0 ∧ R.loopCoeff h e'.loop = 0)
+    (fun h hh => ⟨hpc _ h hh.1, by rw [R.pair_loop, Pi.neg_apply, hh.2, neg_zero]⟩)
+    (fun h hh => (GE.uvSubsOf_loop_ne_target hdis.wf R he hh.1).1)
+    ⟨R.coord e.loop, by rw [hsep.1, hsep.2]; exact ⟨one_ne_zero, rfl⟩⟩ ?_
+  intro h k hh hk
+  by_cases h2 : (Γ.g.halfEdgesAt (Γ.g.vtx h)).card = 2
+  · refine ⟨R.loopCoeff_ne_zero_of_card_two _ hh.1 h2 hk, ?_⟩
+    by_contra hk'
+    exact R.loopCoeff_ne_zero_of_card_two _ hk' (by rw [hk]; exact h2) hk.symm hh.2
+  · exfalso
+    have hUh : U h := (hU h).mpr (Or.inl hh.1)
+    have hv3 : Γ.g.vtx h ∈ V3 := (hmemV _).mpr ⟨by have := hn2 h hUh; omega, h2⟩
+    have hnv := hn2' _ hv3
+    have hgp : 0 < (Γ.g.kind (Γ.g.vtx h)).gPower := by
+      have := GE.card_halfEdgesAt_le_gPower_add_two hdis.wf (Γ.g.vtx h) (hnt (Γ.g.vtx h) (by omega))
+      have := hnle (Γ.g.vtx h)
+      omega
+    obtain ⟨x, hx, hxv⟩ := gVertex_on_loop_two hΓ R he' _ hgp
+    obtain ⟨x', hxx', hx'v, hx'⟩ := R.exists_ne_loopCoeff_ne_zero _ hx
+    have hsub : ({h, x, x'} : Finset _) ⊆ (Γ.g.halfEdgesAt (Γ.g.vtx h)).filter U := by
+      intro y hy
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+      rw [hmemF]
+      rcases hy with rfl | rfl | rfl
+      · exact ⟨rfl, hUh⟩
+      · exact ⟨hxv, (hU _).mpr (Or.inr hx)⟩
+      · exact ⟨hx'v.trans hxv, (hU _).mpr (Or.inr hx')⟩
+    have hcard := Finset.card_le_card hsub
+    rw [← hn, hnv, Finset.card_insert_of_notMem, Finset.card_pair hxx'.symm] at hcard
+    · omega
+    · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+      exact ⟨fun e => by subst e; exact hx hh.2, fun e => by subst e; exact hx' hh.2⟩
+
+/-- **[R.15a.3.p3.h4p] At `k = 2` there is at most one UV entry** (B62, h4 (i)): for a DIS cut
+graph of order `k = 2` and any routing `R`, two entries of [GE.19a] `uvSubsOf R` are equal
+([R.15a.3.p3.h4o], [R.15a.3.p3.h4e]). -/
+theorem GE.uvSubsOf_eq_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (R : GE.MomentumRouting Γ) {e e' : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R)
+    (he' : e' ∈ GE.uvSubsOf R) : e = e' :=
+  GE.uvSubsOf_eq_of_loop_eq R he he' (GE.uvSubsOf_loop_eq_two hΓ R he he')
+
 /-- **[R.15a.3.p3.h5c] [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`:** if, for
 almost every outer point `z = (b, l⁺)` and every `ε` in a fixed disc `‖ε‖ < r`, the UV coefficient
 [G.35s.d6] of the [GE.E30a] input is `A_ε(z) = Σ_j f_j(ε) c_j(z)` with each `f_j` complex
