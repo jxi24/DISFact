@@ -160,4 +160,55 @@ theorem vertexLeft_outer_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft
         GE.quarkLineMat t ℓ η 0 = (1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩) := by
   simp (config := {decide := true}) [GE.quarkLineMat, hins]
 
+/-- **[R.15a.3.p3.h5zj]** [GE.E21a] `ltCoeff` vanishes on a line whose substitution has zero
+transverse scales (the `l_T` direction of `dir` is projected away). -/
+theorem GE.ltCoeff_eq_zero_of_perp {Γ : CutGraph nf} (t : GE.Term Γ) (dir : Fin Γ.g.loops → ℤ)
+    (h : Fin Γ.g.nH) (hp : ∀ j k, (t.lsub h j k).perp = 0) : GE.ltCoeff t dir h = 0 := by
+  have key : ∀ ℓ ℓ' : GE.FullLoop Γ, (∀ k, (ℓ k).plus = 0) → (∀ k, (ℓ k).minus = 0) →
+      (∀ k, (ℓ' k).plus = 0) → (∀ k, (ℓ' k).minus = 0) → t.propMom h ℓ = t.propMom h ℓ' := by
+    intro ℓ ℓ' h1 h2 h3 h4
+    simp only [GE.Term.propMom]
+    congr 1
+    funext j
+    simp [GE.MomSub.apply, GE.CompScale.apply, hp, h1, h2, h3, h4]
+  have e1 := key (fun k => ⟨0, 0, ((dir k : ℤ) : ℝ) • EuclideanSpace.single 0 1⟩) (fun _ => ⟨0, 0, 0⟩)
+    (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+  simp only [GE.ltCoeff, e1, sub_self]
+  simp
+
+/-- **[R.15a.3.p3.h5zk] No `l̸_T` on the hard quark lines of `T₁V`, `T₀T₁V`** on `vertexLeft`
+([RG.11.d5], [R.15a.3.p3.h4z10]): in every term of `approxTerm {0, 3} t` the lines `1`–`4` (`L(5)`)
+and `4`–`2` (`L(7)`) carry the hard substitution on all loops (every loop flows into `{0, 3}`),
+which projects the transverse part away, so their `ltCoeff` vanishes. -/
+theorem vertexLeft_ltCoeff_hard (f : Fin nf) {t u : GE.Term (CtGraphs.vertexLeft f)}
+    (hu : u ∈ (approxTerm {0, 3} t).support) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) :
+    GE.ltCoeff u dir 5 = 0 ∧ GE.ltCoeff u dir 7 = 0 := by
+  have hl := (approxTerm_support_subs _ t u hu).2
+  have hI := CtGraphs.inflowLoops_vertexLeft_targetVertex f t.route
+  constructor <;> refine GE.ltCoeff_eq_zero_of_perp _ _ _ fun j k => ?_ <;>
+    simp (config := {decide := true}) [hl, momProj, GE.MomSub.comp, hardSub, hI,
+      GE.CompScale.collinear, apply_ite GE.CompScale.perp]
+
+/-- **[R.15a.3.p3.h5zl]** [GE.E24g] of the metric line `c γ^μ a̸ b̸ e̸ γ_μ` plus one `l̸_T` term in
+the middle (any coefficient; it drops out under CDR): `c (2 e̸a̸b̸ − 2 b̸a̸e̸ + (2 − d) a̸b̸e̸)`. -/
+theorem GE.flatMatD_idx_vec3_lT {Γ : CutGraph nf} (H : GE.HardSplit Γ) (j : ℕ) (d c c' : ℂ)
+    (a b e : Fin 4 → ℂ) :
+    GE.flatMatD H d [(c, [.idx j, .vec a, .vec b, .vec e, .idx j]),
+        (c', [.idx j, .vec a, .lT, .vec e, .idx j])] =
+      c • ((2 : ℂ) • (DiracModel4.γ e * DiracModel4.γ a * DiracModel4.γ b) -
+        (2 : ℂ) • (DiracModel4.γ b * DiracModel4.γ a * DiracModel4.γ e) +
+        (2 - d) • (DiracModel4.γ a * DiracModel4.γ b * DiracModel4.γ e)) := by
+  have he : Chain.elimN d 5 (c, [Chain.Atom.idx j, .vec a, .vec b, .vec e, .idx j]) =
+      [(c * 2, [.vec e, .vec a, .vec b]), (-(c * 2), [.vec b, .vec a, .vec e]),
+        (c * 2, [.vec a, .vec b, .vec e]), (-(c * d), [.vec a, .vec b, .vec e])] := by
+    simp [Chain.elimN, Chain.pickLabel, List.filterMap, Chain.innermost, Chain.Atom.label?,
+      Chain.elimTerm, Chain.splitPair, Chain.splitAux, Chain.Atom.hasLabel, Chain.cpair,
+      Chain.cpairRev, List.findSome?_cons]
+  by_cases hc : c = 0 <;> by_cases hc' : c' = 0 <;> cases hx : H.extra <;>
+    simp [GE.flatMatD, hc, hc', hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+      Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
+      Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
+      he, mul_assoc] <;>
+    module
+
 end DISFact
