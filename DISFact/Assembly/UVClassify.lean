@@ -1,5 +1,7 @@
 import DISFact.Assembly.UVCancelTwo
 import DISFact.Assembly.UVSkeleton
+import DISFact.Assembly.CtClassify
+import DISFact.Assembly.CtHandbagRelabelRouting
 
 /-!
 # Toward the `k = 2` UV classification ([R.15a.3.p3] h4 (ii), B62 (b))
@@ -465,5 +467,193 @@ theorem GE.exists_two_gVertices_of_entry {Γ : CutGraph nf} (hΓ : Γ ∈ disGra
   have := (hmemP w).2 hw
   rw [hPeq] at this
   simpa using this
+
+namespace CtGraphs
+
+/-- **[R.15a.3.p3.h6m] Antiquark-flow cut-line self-energy, left** (B68 option (a)) for flavor `f`:
+[R.15a.3.p3.h6a] with every field replaced by its `dual` (same vertices, pairing and sides), as
+[R.15a.3.p3.h4z1]. -/
+abbrev antiSelfEnergyCutLeft (f : Fin nf) : CutGraph nf :=
+  ⟨{ (selfEnergyCutLeft f).g with field := fun h => ((selfEnergyCutLeft f).g.field h).dual },
+    (selfEnergyCutLeft f).side⟩
+
+/-- **[R.15a.3.p3.h6n] Antiquark-flow cut-line self-energy, right** (B68 option (a)) for flavor
+`f`: [R.15a.3.p3.h6b] with every field replaced by its `dual` (same vertices, pairing and sides). -/
+abbrev antiSelfEnergyCutRight (f : Fin nf) : CutGraph nf :=
+  ⟨{ (selfEnergyCutRight f).g with field := fun h => ((selfEnergyCutRight f).g.field h).dual },
+    (selfEnergyCutRight f).side⟩
+
+/-- **[R.15a.3.p3.h6m1]** The antiquark-flow graph [R.15a.3.p3.h6m] is a DIS cut graph with
+`gPower = 2`. -/
+theorem antiSelfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
+    antiSelfEnergyCutLeft f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    selfEnergyCutLeft_mem_disGraphs f : (selfEnergyCutLeft f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          first
+          | (change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+          | (change ({.antiquark f, .quark f, .gluon} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+/-- **[R.15a.3.p3.h6n1]** The antiquark-flow graph [R.15a.3.p3.h6n] is a DIS cut graph with
+`gPower = 2`. -/
+theorem antiSelfEnergyCutRight_mem_disGraphs (f : Fin nf) :
+    antiSelfEnergyCutRight f ∈ disGraphs nf 2 := by
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
+    selfEnergyCutRight_mem_disGraphs f : (selfEnergyCutRight f).IsDIS ∧ _)
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  · exact {
+      no_external := by intro i; fin_cases i <;> simp
+      dual := by intro i; fin_cases i <;> rfl
+      no_target_selfloop := h.1.wf.no_target_selfloop
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig
+        all_goals
+          apply Or.inl
+          first
+          | (change ({.antiquark f, .quark f} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+          | (change ({.antiquark f, .quark f, .gluon} : Multiset (FieldKind nf)) = _
+             exact Multiset.cons_swap _ _ _)
+      ct_pos := h.1.wf.ct_pos
+      connected := h.1.wf.connected }
+  · intro i _
+    fin_cases i <;> trivial
+
+open DISFact.GE
+
+/-- **[R.15a.3.p3.h6o1]** Every term of [R.15a.3.p3.h6a] is an on-shell insertion [GE.E27b]: the
+uncut line `1`–`3` (half-edge `5`) carries the momentum of the cut line `4`–`2` (half-edge `11`), by
+conservation at the self-energy vertices `3`, `4`. -/
+theorem onShellInsertion_selfEnergyCutLeft (f : Fin nf) (t : Term (selfEnergyCutLeft f)) :
+    onShellInsertion t = true := by
+  refine onShellInsertion_of_matching_quark_lines t 5 11 rfl
+    rfl (by simp) (by simp) (by simp)
+    (by simp) (fun j => ?_) ?_
+  · have e3 := congrFun (t.route.cons_loop 3) j
+    have e4 := congrFun (t.route.cons_loop 4) j
+    have p4 := congrFun (t.route.pair_loop 4) j
+    have p6 := congrFun (t.route.pair_loop 6) j
+    have p7 := congrFun (t.route.pair_loop 7) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e3 e4 p4 p6 p7
+    omega
+  · have e3 := t.route.cons_q 3
+    have e4 := t.route.cons_q 4
+    have p4 := t.route.pair_q 4
+    have p6 := t.route.pair_q 6
+    have p7 := t.route.pair_q 7
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource,
+      VertexKind.photonFlavor] at e3 e4 p4 p6 p7
+    omega
+
+/-- **[R.15a.3.p3.h6o2]** Every term of [R.15a.3.p3.h6b] is an on-shell insertion [GE.E27b]: the
+uncut line `4`–`2` (half-edge `7`) carries the momentum of the cut line `1`–`3` (half-edge `2`), by
+conservation at the self-energy vertices `3`, `4`. -/
+theorem onShellInsertion_selfEnergyCutRight (f : Fin nf) (t : Term (selfEnergyCutRight f)) :
+    onShellInsertion t = true := by
+  refine onShellInsertion_of_matching_quark_lines t 7 2 rfl
+    rfl (by simp) (by simp) (by simp)
+    (by simp) (fun j => ?_) ?_
+  · have e3 := congrFun (t.route.cons_loop 3) j
+    have e4 := congrFun (t.route.cons_loop 4) j
+    have p4 := congrFun (t.route.pair_loop 4) j
+    have p6 := congrFun (t.route.pair_loop 6) j
+    have p7 := congrFun (t.route.pair_loop 2) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e3 e4 p4 p6 p7
+    omega
+  · have e3 := t.route.cons_q 3
+    have e4 := t.route.cons_q 4
+    have p4 := t.route.pair_q 4
+    have p6 := t.route.pair_q 6
+    have p7 := t.route.pair_q 2
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource,
+      VertexKind.photonFlavor] at e3 e4 p4 p6 p7
+    omega
+
+/-- **[R.15a.3.p3.h6o3]** Every term of [R.15a.3.p3.h6m] is an on-shell insertion [GE.E27b], as
+[R.15a.3.p3.h6o1]. -/
+theorem onShellInsertion_antiSelfEnergyCutLeft (f : Fin nf) (t : Term (antiSelfEnergyCutLeft f)) :
+    onShellInsertion t = true := by
+  refine onShellInsertion_of_matching_quark_lines t 5 11 rfl
+    rfl (by simp) (by simp) (by simp [FieldKind.dual])
+    (by simp [FieldKind.dual]) (fun j => ?_) ?_
+  · have e3 := congrFun (t.route.cons_loop 3) j
+    have e4 := congrFun (t.route.cons_loop 4) j
+    have p4 := congrFun (t.route.pair_loop 4) j
+    have p6 := congrFun (t.route.pair_loop 6) j
+    have p7 := congrFun (t.route.pair_loop 7) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e3 e4 p4 p6 p7
+    omega
+  · have e3 := t.route.cons_q 3
+    have e4 := t.route.cons_q 4
+    have p4 := t.route.pair_q 4
+    have p6 := t.route.pair_q 6
+    have p7 := t.route.pair_q 7
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource,
+      VertexKind.photonFlavor] at e3 e4 p4 p6 p7
+    omega
+
+/-- **[R.15a.3.p3.h6o4]** Every term of [R.15a.3.p3.h6n] is an on-shell insertion [GE.E27b], as
+[R.15a.3.p3.h6o2]. -/
+theorem onShellInsertion_antiSelfEnergyCutRight (f : Fin nf) (t : Term (antiSelfEnergyCutRight f)) :
+    onShellInsertion t = true := by
+  refine onShellInsertion_of_matching_quark_lines t 7 2 rfl
+    rfl (by simp) (by simp) (by simp [FieldKind.dual])
+    (by simp [FieldKind.dual]) (fun j => ?_) ?_
+  · have e3 := congrFun (t.route.cons_loop 3) j
+    have e4 := congrFun (t.route.cons_loop 4) j
+    have p4 := congrFun (t.route.pair_loop 4) j
+    have p6 := congrFun (t.route.pair_loop 6) j
+    have p7 := congrFun (t.route.pair_loop 2) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e3 e4 p4 p6 p7
+    omega
+  · have e3 := t.route.cons_q 3
+    have e4 := t.route.cons_q 4
+    have p4 := t.route.pair_q 4
+    have p6 := t.route.pair_q 6
+    have p7 := t.route.pair_q 2
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource,
+      VertexKind.photonFlavor] at e3 e4 p4 p6 p7
+    omega
+
+/-- **[R.15a.3.p3.h6p] The cut-line self-energy graphs contribute `0`** (B68 option (a), as
+[R.15a.3.p2h.h2]): for any labelling `G.relabel σV σH` of one of the four cut-line self-energy
+skeletons [R.15a.3.p3.h6a], [R.15a.3.p3.h6b], [R.15a.3.p3.h6m], [R.15a.3.p3.h6n], every term is an
+on-shell insertion [GE.E27b] ([R.15a.3.p3.h6o1]–[R.15a.3.p3.h6o4], [R.15a.3.p2i.h3]), so the graph
+and its region terms evaluate to `0`. -/
+theorem evalD_disExpr_and_regions_cutSelfEnergy {th : QCDTheory}
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {f : Fin th.nf} {G : CutGraph th.nf}
+    (hG : G = selfEnergyCutLeft f ∨ G = selfEnergyCutRight f ∨ G = antiSelfEnergyCutLeft f ∨
+      G = antiSelfEnergyCutRight f)
+    (σV : Equiv.Perm (Fin G.g.nV)) (σH : Equiv.Perm (Fin G.g.nH))
+    (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    evalD radialDimReg (disExpr th ct T (G.relabel σV σH) i x Q μr) ε = 0 ∧
+      (∑ A, evalD radialDimReg (regionTermExpr th ct T (G.relabel σV σH) i x Q μr A) ε) = 0 := by
+  refine evalD_disExpr_and_regions_of_onShellInsertion ct T i x Q μr ε fun R _ => ?_
+  rw [onShellInsertion_unrelabel]
+  rcases hG with rfl | rfl | rfl | rfl
+  · exact onShellInsertion_selfEnergyCutLeft f _
+  · exact onShellInsertion_selfEnergyCutRight f _
+  · exact onShellInsertion_antiSelfEnergyCutLeft f _
+  · exact onShellInsertion_antiSelfEnergyCutRight f _
+
+end CtGraphs
 
 end DISFact
