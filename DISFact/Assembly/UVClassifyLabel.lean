@@ -915,4 +915,58 @@ theorem huniq_of_target_legs {Γ : CutGraph nf} (hD : Γ.IsDIS) {u : Fin Γ.g.nV
     · rfl
   · exact vtxField_inj hD (hv _ hx) rfl hxy.symm hfxy
 
+/-- **[R.15a.3.p3.h7o] Fields along the chain of a vertex entry** (B62 (b) step 3b): the quark
+line `u – a – C – b – C' – u` (loop current `C` with legs `c₁`, `c₂` to `a`, `b`; `b`'s third leg
+`yb` to `C'`; the third leg `ya` of `a` and the other leg `d₂` of `C'` to `u`; gluon `a`–`b`)
+carries one field `φ`, the quark or the antiquark of the flavor of `C`, in one direction; all
+flavors agree and the two target legs carry different fields. -/
+theorem GE.vertex_chain {Γ : CutGraph nf} (hD : Γ.IsDIS) {u C C' a b : Fin Γ.g.nV}
+    {g g' ga gb : Fin nf} (kC : Γ.g.kind C = .current g) (kC' : Γ.g.kind C' = .current g')
+    (ka : Γ.g.kind a = .qqg ga) (kb : Γ.g.kind b = .qqg gb)
+    {c₁ c₂ d₁ d₂ γa xa ya γb xb yb : Fin Γ.g.nH}
+    (hc₁ : Γ.g.vtx c₁ = C) (hc₂ : Γ.g.vtx c₂ = C) (hc : c₁ ≠ c₂)
+    (hd₁ : Γ.g.vtx d₁ = C') (hd₂ : Γ.g.vtx d₂ = C') (hd : d₁ ≠ d₂)
+    (hγa : Γ.g.vtx γa = a) (hxa : Γ.g.vtx xa = a) (hya : Γ.g.vtx ya = a)
+    (hγb : Γ.g.vtx γb = b) (hxb : Γ.g.vtx xb = b) (hyb : Γ.g.vtx yb = b)
+    (fγa : Γ.g.field γa = .gluon) (fγb : Γ.g.field γb = .gluon)
+    (xγa : xa ≠ γa) (yγa : ya ≠ γa) (xya : xa ≠ ya)
+    (xγb : xb ≠ γb) (yγb : yb ≠ γb) (xyb : xb ≠ yb)
+    (pγ : Γ.g.pair γa = γb) (p₁ : Γ.g.pair c₁ = xa) (p₂ : Γ.g.pair c₂ = xb)
+    (pyb : Γ.g.pair yb = d₁) (uya : Γ.g.vtx (Γ.g.pair ya) = u)
+    (ud₂ : Γ.g.vtx (Γ.g.pair d₂) = u) :
+    ∃ φ : FieldKind nf, (φ = .quark g ∨ φ = .antiquark g) ∧ ga = g ∧ gb = g ∧ g' = g ∧
+      LegAdj Γ u φ a ∧ LegAdj Γ a φ C ∧ LegAdj Γ C φ b ∧ LegAdj Γ b φ C' ∧ LegAdj Γ C' φ u ∧
+      LegAdj Γ a .gluon b ∧ Γ.g.field (Γ.g.pair ya) ≠ Γ.g.field (Γ.g.pair d₂) := by
+  have hdual := hD.wf.dual
+  have pinv := Γ.g.pair_invol
+  have fxa : Γ.g.field xa = (Γ.g.field c₁).dual := by rw [← p₁, hdual]
+  have fxb : Γ.g.field xb = (Γ.g.field c₂).dual := by rw [← p₂, hdual]
+  have fd₁ : Γ.g.field d₁ = (Γ.g.field yb).dual := by rw [← pyb, hdual]
+  have fpya := hdual ya
+  have fpd₂ := hdual d₂
+  have Lg : LegAdj Γ a .gluon b := ⟨γa, hγa, fγa, by rw [pγ, hγb]⟩
+  have La : LegAdj Γ a (Γ.g.field xa) C := ⟨xa, hxa, rfl, by rw [← p₁, pinv, hc₁]⟩
+  have LC : LegAdj Γ C (Γ.g.field c₂) b := ⟨c₂, hc₂, rfl, by rw [p₂, hxb]⟩
+  have Lb : LegAdj Γ b (Γ.g.field yb) C' := ⟨yb, hyb, rfl, by rw [pyb, hd₁]⟩
+  have LC' : LegAdj Γ C' (Γ.g.field d₂) u := ⟨d₂, hd₂, rfl, ud₂⟩
+  have Lu : LegAdj Γ u (Γ.g.field (Γ.g.pair ya)) a := ⟨Γ.g.pair ya, uya, rfl, by rw [pinv, hya]⟩
+  rw [fpya] at Lu
+  obtain ⟨-, F⟩ := GE.current_pair_fields hD kC hc₁ hc₂ hc
+  obtain ⟨-, F'⟩ := GE.current_pair_fields hD kC' hd₁ hd₂ hd
+  have Fa := GE.qqg_pair_fields hD ka hγa fγa hxa hya xγa yγa xya
+  have Fb := GE.qqg_pair_fields hD kb hγb fγb hxb hyb xγb yγb xyb
+  rcases F with ⟨f1, f2⟩ | ⟨f1, f2⟩ <;>
+    rcases Fa with ⟨fa1, fa2⟩ | ⟨fa1, fa2⟩ <;> rcases Fb with ⟨fb1, fb2⟩ | ⟨fb1, fb2⟩ <;>
+    rcases F' with ⟨fc1, fc2⟩ | ⟨fc1, fc2⟩ <;>
+    rw [f1, fa1] at fxa <;> rw [f2] at fxb LC <;> rw [fb1] at fxb <;> rw [fb2, fc1] at fd₁ <;>
+    rw [fa2] at Lu <;> rw [fa1] at La <;> rw [fb2] at Lb <;> rw [fc2] at LC' <;>
+    simp only [FieldKind.dual, reduceCtorEq, FieldKind.quark.injEq,
+      FieldKind.antiquark.injEq] at fxa fxb fd₁ <;>
+    subst fxa fxb fd₁
+  all_goals first
+    | exact ⟨_, .inl rfl, rfl, rfl, rfl, Lu, La, LC, Lb, LC', Lg,
+        by rw [fpya, fpd₂, fa2, fc2]; simp [FieldKind.dual]⟩
+    | exact ⟨_, .inr rfl, rfl, rfl, rfl, Lu, La, LC, Lb, LC', Lg,
+        by rw [fpya, fpd₂, fa2, fc2]; simp [FieldKind.dual]⟩
+
 end DISFact.CtGraphs
