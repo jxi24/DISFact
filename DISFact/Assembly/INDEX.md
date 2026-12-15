@@ -772,20 +772,31 @@ R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:780 | At `k 
 R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:909 | At `k = 2` all UV entries share one loop (B62, h4 (i))
 R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:1000 | At `k = 2` there is at most one UV entry (B62, h4 (i))
 R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:1013 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
-R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:26 | Self-energy on the cut line, left of the cut (B68) for flavor `f`
-R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:40 | Self-energy on the cut line, right of the cut (B68)
-R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:45 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h6b1 | DISFact.CtGraphs.selfEnergyCutRight_mem_disGraphs | UVClassify.lean:87 | The right cut-line self-energy graph is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h6c | DISFact.CtGraphs.kind_of_gPower_zero_noCt | UVClassify.lean:128 | Without counterterm vertices, a DIS vertex carrying no power of `g_s` is the...
-R.15a.3.p3.h6d | DISFact.CtGraphs.noCtSetup | UVClassify.lean:140 | Setup of the no-counterterm classification (the analogue of [R.15a.3.p2h.h16]...
-R.15a.3.p3.h6e | DISFact.GE.card_loopLegs_gVertex_two | UVClassify.lean:173 | The entry loop meets each `g_s` vertex on exactly two legs (B62 (b), step 2)
-R.15a.3.p3.h6f | DISFact.GE.uvSubsOf_loop_side_eq | UVClassify.lean:193 | Entry lines are uncut
-R.15a.3.p3.h6g | DISFact.GE.uvSubsOf_card_loopLegs | UVClassify.lean:230 | Half-edge count of an entry loop
-R.15a.3.p3.h6h | DISFact.CtGraphs.kind_qqg_of_quarkLeg | UVClassify.lean:304 | A quark leg at a non-target, non-current vertex is at a `qqg` vertex (no coun...
-R.15a.3.p3.h6i | DISFact.GE.loopLeg_current_far_qqg | UVClassify.lean:332 | A loop leg at a current leaves it for a `qqg` vertex (B62 (b), step 2)
-R.15a.3.p3.h6j | DISFact.GE.exists_qqg_of_entry | UVClassify.lean:386 | An entry forces a `qqg` vertex (B62 (b), step 1)
-R.15a.3.p3.h6k | DISFact.GE.gPower_le_one_of_entry | UVClassify.lean:415 | No vertex carries `g_s²` (B62 (b), step 1)
-R.15a.3.p3.h6l | DISFact.GE.exists_two_gVertices_of_entry | UVClassify.lean:439 | Exactly two `g_s` vertices (B62 (b), step 1)
+R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B68) for flavor `f`
+R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B68)
+R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h6b1 | DISFact.CtGraphs.selfEnergyCutRight_mem_disGraphs | UVClassify.lean:89 | The right cut-line self-energy graph is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h6c | DISFact.CtGraphs.kind_of_gPower_zero_noCt | UVClassify.lean:130 | Without counterterm vertices, a DIS vertex carrying no power of `g_s` is the...
+R.15a.3.p3.h6d | DISFact.CtGraphs.noCtSetup | UVClassify.lean:142 | Setup of the no-counterterm classification (the analogue of [R.15a.3.p2h.h16]...
+R.15a.3.p3.h6e | DISFact.GE.card_loopLegs_gVertex_two | UVClassify.lean:175 | The entry loop meets each `g_s` vertex on exactly two legs (B62 (b), step 2)
+R.15a.3.p3.h6f | DISFact.GE.uvSubsOf_loop_side_eq | UVClassify.lean:195 | Entry lines are uncut
+R.15a.3.p3.h6g | DISFact.GE.uvSubsOf_card_loopLegs | UVClassify.lean:232 | Half-edge count of an entry loop
+R.15a.3.p3.h6h | DISFact.CtGraphs.kind_qqg_of_quarkLeg | UVClassify.lean:306 | A quark leg at a non-target, non-current vertex is at a `qqg` vertex (no coun...
+R.15a.3.p3.h6i | DISFact.GE.loopLeg_current_far_qqg | UVClassify.lean:334 | A loop leg at a current leaves it for a `qqg` vertex (B62 (b), step 2)
+R.15a.3.p3.h6j | DISFact.GE.exists_qqg_of_entry | UVClassify.lean:388 | An entry forces a `qqg` vertex (B62 (b), step 1)
+R.15a.3.p3.h6k | DISFact.GE.gPower_le_one_of_entry | UVClassify.lean:417 | No vertex carries `g_s²` (B62 (b), step 1)
+R.15a.3.p3.h6l | DISFact.GE.exists_two_gVertices_of_entry | UVClassify.lean:441 | Exactly two `g_s` vertices (B62 (b), step 1)
+R.15a.3.p3.h6q | DISFact.GE.entry_loopLegs_at | UVClassify.lean:477 | Where the entry loop runs (B62 (b), step 2)
+R.15a.3.p3.h6r | DISFact.GE.selfEnergy_tadpoles_of_not_qqg | UVClassify.lean:563 | Two-tadpole reduction (B62 (b), step 1)
+R.15a.3.p3.h6m | DISFact.CtGraphs.antiSelfEnergyCutLeft | UVClassify.lean:627 | Antiquark-flow cut-line self-energy, left (B68 option (a)) for flavor `f`
+R.15a.3.p3.h6n | DISFact.CtGraphs.antiSelfEnergyCutRight | UVClassify.lean:633 | Antiquark-flow cut-line self-energy, right (B68 option (a)) for flavor `f`
+R.15a.3.p3.h6m1 | DISFact.CtGraphs.antiSelfEnergyCutLeft_mem_disGraphs | UVClassify.lean:639 | The antiquark-flow graph [R.15a.3.p3.h6m] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h6n1 | DISFact.CtGraphs.antiSelfEnergyCutRight_mem_disGraphs | UVClassify.lean:666 | The antiquark-flow graph [R.15a.3.p3.h6n] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h6o1 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutLeft | UVClassify.lean:696 | Every term of [R.15a.3.p3.h6a] is an on-shell insertion [GE.E27b]
+R.15a.3.p3.h6o2 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutRight | UVClassify.lean:720 | Every term of [R.15a.3.p3.h6b] is an on-shell insertion [GE.E27b]
+R.15a.3.p3.h6o3 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutLeft | UVClassify.lean:743 | Every term of [R.15a.3.p3.h6m] is an on-shell insertion [GE.E27b], as [R.15a....
+R.15a.3.p3.h6o4 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutRight | UVClassify.lean:766 | Every term of [R.15a.3.p3.h6n] is an on-shell insertion [GE.E27b], as [R.15a....
+R.15a.3.p3.h6p | DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy | UVClassify.lean:792 | The cut-line self-energy graphs contribute `0` (B68 option (a), as [R.15a.3.p...
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
