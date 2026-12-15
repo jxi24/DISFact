@@ -871,4 +871,38 @@ theorem GE.qqg_of_entry {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
       push Not at h
       exact GE.false_of_vertex_tadpole hΓ hct R he hk h12.symm hw₂ hw₁ hall' h
 
+/-- **[R.15a.3.p3.h6x] Vertex set of the no-counterterm `k = 2` graphs with an entry** (B62 (b),
+start of step 3): the target `u` (left), the currents `p` (left) and `q` (right) and two `qqg`
+vertices `w₁ ≠ w₂` ([R.15a.3.p3.h6d], [R.15a.3.p3.h6l], [R.15a.3.p3.h6w]); these five are distinct
+and are all the vertices. -/
+theorem GE.noCt_entry_vertices {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ}
+    (he : e ∈ GE.uvSubsOf R) :
+    ∃ u p q w₁ w₂ : Fin Γ.g.nV, ∃ gp gq g₁ g₂ : Fin nf,
+      Γ.g.kind u = .target ∧ Γ.g.kind p = .current gp ∧ Γ.g.kind q = .current gq ∧
+      Γ.g.kind w₁ = .qqg g₁ ∧ Γ.g.kind w₂ = .qqg g₂ ∧
+      Γ.side u = true ∧ Γ.side p = true ∧ Γ.side q = false ∧
+      u ≠ p ∧ u ≠ q ∧ p ≠ q ∧ w₁ ≠ u ∧ w₁ ≠ p ∧ w₁ ≠ q ∧ w₂ ≠ u ∧ w₂ ≠ p ∧ w₂ ≠ q ∧
+      w₁ ≠ w₂ ∧ (∀ v, v = u ∨ v = p ∨ v = q ∨ v = w₁ ∨ v = w₂) := by
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  obtain ⟨u, p, q, htgt, hus, hps, hqs, ⟨gp, hp⟩, ⟨gq, hq⟩, -, hcov⟩ := CtGraphs.noCtSetup hD hct
+  obtain ⟨w₁, w₂, h12, hw₁, hw₂, hall⟩ := GE.exists_two_gVertices_of_entry hΓ hct R he
+  obtain ⟨⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩⟩ :=
+    GE.qqg_of_entry hΓ hct R he h12 (by omega) (by omega) hall
+  have hku : Γ.g.kind u = .target := (htgt u).2 rfl
+  refine ⟨u, p, q, w₁, w₂, gp, gq, g₁, g₂, hku, hp, hq, hg₁, hg₂, hus, hps, hqs,
+    (fun h => by rw [h, hp] at hku; cases hku), (fun h => by rw [h, hq] at hku; cases hku),
+    (fun h => by rw [h, hqs] at hps; cases hps), (fun h => by rw [h, hku] at hg₁; cases hg₁),
+    (fun h => by rw [h, hp] at hg₁; cases hg₁), (fun h => by rw [h, hq] at hg₁; cases hg₁),
+    (fun h => by rw [h, hku] at hg₂; cases hg₂), (fun h => by rw [h, hp] at hg₂; cases hg₂),
+    (fun h => by rw [h, hq] at hg₂; cases hg₂), h12, fun v => ?_⟩
+  rcases hcov v with h | h | h | h
+  · exact .inl h
+  · exact .inr (.inl h)
+  · exact .inr (.inr (.inl h))
+  · rcases hall v h.ne' with h' | h'
+    · exact .inr (.inr (.inr (.inl h')))
+    · exact .inr (.inr (.inr (.inr h')))
+
 end DISFact
