@@ -135,7 +135,8 @@ theorem sum_notKeep_ct_two_eq_sum_quarkCt (ct : CounterTerms th.nf) (T : TargetS
 
 /-- **[R.15a.3.E.h2g1] Cat's ears with the current counterterm on the left** for flavor `f`:
 [G.45] `catEars f` with the left `current f` replaced by `ctCurrent f 1` (B67). Vertices `0`
-target, `1` `ctCurrent f 1` (left), `2` current (right); lines target–`1` twice, target–`2` twice. -/
+target, `1` `ctCurrent f 1` (left), `2` current (right); lines target–`1` twice, target–`2`
+twice. -/
 abbrev catEarsCtCurrentLeft (f : Fin nf) : CutGraph nf where
   g :=
     { nV := 3
@@ -293,7 +294,8 @@ theorem not_keep_catEarsCt (f : Fin nf) :
       ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
     exact absurd (congrArg Fin.val this) (by simp)
 
-/-- **[R.15a.3.E.h2g8a] Cat's ears with the quark counterterm on the other left target leg (target(`1`)–`3`–`1`(`4`))** for flavor `f`; vertex `3` is
+/-- **[R.15a.3.E.h2g8a] Cat's ears with the quark counterterm on the other left target leg
+(target(`1`)–`3`–`1`(`4`))** for flavor `f`; vertex `3` is
 `ctQuark f 1`. -/
 abbrev catEarsCtQuarkLeft' (f : Fin nf) : CutGraph nf where
   g :=
@@ -348,7 +350,8 @@ theorem catEarsCtQuarkLeft'_mem_disGraphs (f : Fin nf) :
       ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
     exact absurd (congrArg Fin.val this) (by simp)
 
-/-- **[R.15a.3.E.h2g9a] Cat's ears with the quark counterterm on a right target leg (target(`2`)–`3`–`2`(`7`))** for flavor `f`; vertex `3` is
+/-- **[R.15a.3.E.h2g9a] Cat's ears with the quark counterterm on a right target leg
+(target(`2`)–`3`–`2`(`7`))** for flavor `f`; vertex `3` is
 `ctQuark f 1`. -/
 abbrev catEarsCtQuarkRight (f : Fin nf) : CutGraph nf where
   g :=
@@ -403,7 +406,8 @@ theorem catEarsCtQuarkRight_mem_disGraphs (f : Fin nf) :
       ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
     exact absurd (congrArg Fin.val this) (by simp)
 
-/-- **[R.15a.3.E.h2g10a] Cat's ears with the quark counterterm on the other right target leg (target(`3`)–`3`–`2`(`6`))** for flavor `f`; vertex `3` is
+/-- **[R.15a.3.E.h2g10a] Cat's ears with the quark counterterm on the other right target leg
+(target(`3`)–`3`–`2`(`6`))** for flavor `f`; vertex `3` is
 `ctQuark f 1`. -/
 abbrev catEarsCtQuarkRight' (f : Fin nf) : CutGraph nf where
   g :=
@@ -457,5 +461,23 @@ theorem catEarsCtQuarkRight'_mem_disGraphs (f : Fin nf) :
   · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
       ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
     exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2i1] Counterterm coefficients of the cat's-ears counterterm graphs**
+([GE.15l]): `δ₁ = ct(ctCurrent f 1)` for the `ctCurrent` graphs, `δ₂ = ct(ctQuark f 1)` for the
+four `ctQuark` graphs (B67; both `= −ξ C_F S_ε/ε` near `0` by [R.15a.3.E.h3]). -/
+theorem ctCoeff_catEarsCt (f : Fin nf) (ε : ℂ) :
+    (∀ t : GE.Term (catEarsCtCurrentLeft f), GE.ctCoeff t ε = t.kin.ct (.ctCurrent f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtCurrentRight f), GE.ctCoeff t ε = t.kin.ct (.ctCurrent f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkLeft f), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkLeft' f), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkRight f), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkRight' f), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) := by
+  refine ⟨fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_⟩
+  · exact (GE.ctCoeff_single t 1 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 2 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  all_goals exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
 
 end DISFact
