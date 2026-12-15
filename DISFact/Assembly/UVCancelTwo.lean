@@ -511,6 +511,181 @@ theorem gVertex_on_loop_two {nf : ℕ} {Γ : CutGraph nf} (hΓ : Γ ∈ disGraph
   · exact hvx h
   · exact hse h
 
+/-- **[R.15a.3.p3.h4e] An entry is determined by its loop:** two entries of [GE.19a] `uvSubsOf R`
+with the same loop index are equal (each loop index gives at most one entry). -/
+theorem GE.uvSubsOf_eq_of_loop_eq {nf : ℕ} {Γ : CutGraph nf} (R : GE.MomentumRouting Γ)
+    {e e' : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) (he' : e' ∈ GE.uvSubsOf R)
+    (hl : e.loop = e'.loop) : e = e' := by
+  classical
+  unfold GE.uvSubsOf at he he'
+  obtain ⟨u, -, hu⟩ := List.mem_filterMap.mp he
+  obtain ⟨u', -, hu'⟩ := List.mem_filterMap.mp he'
+  have h1 : e.loop = u := by
+    have h := hu
+    dsimp only at h
+    split_ifs at h <;> first | (simp at h; done) | (cases Option.some.inj h; rfl)
+  have h2 : e'.loop = u' := by
+    have h := hu'
+    dsimp only at h
+    split_ifs at h <;> first | (simp at h; done) | (cases Option.some.inj h; rfl)
+  have huu : u = u' := h1.symm.trans (hl.trans h2)
+  subst huu
+  exact Option.some.inj (hu.symm.trans hu')
+
+/-- **[R.15a.3.p3.h4f] Closed vertex sets are everything:** in a well-formed (hence connected)
+graph, a nonempty set of vertices that contains the far end of every half-edge leaving it
+contains every vertex (B62, h4 (i) step (b)). -/
+theorem GE.mem_of_closed {nf : ℕ} {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
+    (W : Set (Fin Γ.g.nV)) {v : Fin Γ.g.nV} (hv : v ∈ W)
+    (hcl : ∀ h, Γ.g.vtx h ∈ W → Γ.g.vtx (Γ.g.pair h) ∈ W) (w : Fin Γ.g.nV) : w ∈ W := by
+  have hr := hwf.connected v w
+  induction hr with
+  | refl => exact hv
+  | tail _ hab ih =>
+    obtain ⟨h, h1, h2⟩ := hab
+    exact h2 ▸ hcl h (h1 ▸ ih)
+
+/-- **[R.15a.3.p3.h4g] A loop momentum never ends at a vertex:** if a half-edge at `v` carries
+loop `u` (`loopCoeff ≠ 0`), another half-edge at `v` carries it too ([GE] `cons_loop`; B62,
+h4 (i) step (a)). -/
+theorem GE.MomentumRouting.exists_ne_loopCoeff_ne_zero {nf : ℕ} {Γ : CutGraph nf}
+    (R : GE.MomentumRouting Γ) (u : Fin Γ.g.loops) {h : Fin Γ.g.nH}
+    (hh : R.loopCoeff h u ≠ 0) :
+    ∃ h', h' ≠ h ∧ Γ.g.vtx h' = Γ.g.vtx h ∧ R.loopCoeff h' u ≠ 0 := by
+  classical
+  by_contra hno
+  push Not at hno
+  have hc := congrFun (R.cons_loop (Γ.g.vtx h)) u
+  rw [Finset.sum_apply, Finset.sum_eq_single h] at hc
+  · exact hh hc
+  · intro b hb hbh
+    by_contra hb0
+    exact hb0 (hno b hbh (Finset.mem_filter.mp hb).2)
+  · intro hn
+    exact absurd (by simp [FGraph.halfEdgesAt]) hn
+
+/-- **[R.15a.3.p3.h4h] The coordinate half-edge separates loops:** for `u ≠ u'`, the coordinate
+half-edge of loop `u` carries `u` and not `u'` ([GE] `coord_loop`; B62, h4 (i)). -/
+theorem GE.MomentumRouting.coord_sep {nf : ℕ} {Γ : CutGraph nf} (R : GE.MomentumRouting Γ)
+    {u u' : Fin Γ.g.loops} (hne : u ≠ u') :
+    R.loopCoeff (R.coord u) u = 1 ∧ R.loopCoeff (R.coord u) u' = 0 := by
+  rw [R.coord_loop u]
+  exact ⟨Pi.single_eq_same _ _, Pi.single_eq_of_ne' hne _⟩
+
+/-- **[R.15a.3.p3.h4i] Entry loops avoid the target:** every half-edge carrying the loop of an
+entry of [GE.19a] `uvSubsOf R` has both ends at non-target vertices (the `atT` filter). -/
+theorem GE.uvSubsOf_loop_ne_target {nf : ℕ} {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
+    (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) {h : Fin Γ.g.nH}
+    (hh : R.loopCoeff h e.loop ≠ 0) :
+    Γ.g.kind (Γ.g.vtx h) ≠ .target ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target := by
+  classical
+  unfold GE.uvSubsOf at he
+  obtain ⟨u, -, hu⟩ := List.mem_filterMap.mp he
+  dsimp only at hu
+  set L := (List.finRange Γ.g.nH).filter
+    (fun h => decide (h < Γ.g.pair h) && R.loopCoeff h u != 0) with hL
+  have hmem : ∀ h, h ∈ L ↔ h < Γ.g.pair h ∧ R.loopCoeff h u ≠ 0 := by
+    intro h
+    simp [hL]
+  split_ifs at hu with h1 h2 h3 <;> first | (simp at hu; done) | cases Option.some.inj hu
+  all_goals
+    simp only [Bool.or_eq_true, List.any_eq_true, not_or, not_exists, not_and, beq_iff_eq]
+      at h1
+    have hpc : ∀ h, R.loopCoeff h u ≠ 0 → R.loopCoeff (Γ.g.pair h) u ≠ 0 := fun h hh => by
+      rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+    rcases lt_trichotomy h (Γ.g.pair h) with hlt | heq | hgt
+    · exact h1.1 h ((hmem h).mpr ⟨hlt, hh⟩)
+    · exact absurd heq.symm (hwf.no_external h)
+    · have := h1.1 _ ((hmem _).mpr ⟨by rwa [Γ.g.pair_invol], hpc h hh⟩)
+      rw [Γ.g.pair_invol] at this
+      exact ⟨this.2, this.1⟩
+
+/-- **[R.15a.3.p3.h4j] A two-legged vertex on a loop carries it on both legs:** if `v` has
+exactly two half-edges and one of them carries loop `u`, every half-edge at `v` carries `u`
+([R.15a.3.p3.h4g]; used for the current vertices in B62, h4 (i)). -/
+theorem GE.MomentumRouting.loopCoeff_ne_zero_of_card_two {nf : ℕ} {Γ : CutGraph nf}
+    (R : GE.MomentumRouting Γ) (u : Fin Γ.g.loops) {h : Fin Γ.g.nH}
+    (hh : R.loopCoeff h u ≠ 0) (h2 : (Γ.g.halfEdgesAt (Γ.g.vtx h)).card = 2)
+    {k : Fin Γ.g.nH} (hk : Γ.g.vtx k = Γ.g.vtx h) : R.loopCoeff k u ≠ 0 := by
+  classical
+  obtain ⟨h', hne, hv', hh'⟩ := R.exists_ne_loopCoeff_ne_zero u hh
+  obtain ⟨x, y, hxy, hs⟩ := Finset.card_eq_two.mp h2
+  have hmem : ∀ j, Γ.g.vtx j = Γ.g.vtx h → j = x ∨ j = y := fun j hj => by
+    have : j ∈ Γ.g.halfEdgesAt (Γ.g.vtx h) := by simp [FGraph.halfEdgesAt, hj]
+    rw [hs] at this
+    simpa using this
+  rcases hmem k hk with rfl | rfl <;> rcases hmem h rfl with rfl | rfl <;>
+    rcases hmem h' hv' with rfl | rfl <;> first | assumption | exact absurd rfl hne
+
+/-- **[R.15a.3.p3.h4k] Pair-closed half-edge sets are even:** in a well-formed graph a set of
+half-edges closed under `pair` has even cardinality (the parity input of B62, h4 (i)). -/
+theorem GE.even_card_of_pair_closed {nf : ℕ} {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
+    (S : Finset (Fin Γ.g.nH)) (hS : ∀ h ∈ S, Γ.g.pair h ∈ S) : Even S.card := by
+  classical
+  set A := S.filter fun h => h < Γ.g.pair h with hA
+  have hB : S.filter (fun h => ¬ h < Γ.g.pair h) = A.image Γ.g.pair := by
+    ext h
+    simp only [Finset.mem_filter, Finset.mem_image, hA]
+    constructor
+    · rintro ⟨hS', hlt⟩
+      refine ⟨Γ.g.pair h, ⟨hS h hS', ?_⟩, Γ.g.pair_invol h⟩
+      rw [Γ.g.pair_invol]
+      exact lt_of_le_of_ne (not_lt.mp hlt) (hwf.no_external h)
+    · rintro ⟨k, ⟨hk, hlt⟩, rfl⟩
+      exact ⟨hS k hk, by rw [Γ.g.pair_invol]; exact not_lt.mpr hlt.le⟩
+  have hinj : Set.InjOn Γ.g.pair A := fun x _ y _ hxy => by
+    simpa [Γ.g.pair_invol] using congrArg Γ.g.pair hxy
+  rw [← Finset.card_filter_add_card_filter_not (s := S) (fun h => h < Γ.g.pair h), hB,
+    Finset.card_image_of_injOn hinj]
+  exact ⟨_, rfl⟩
+
+/-- **[R.15a.3.p3.h4l] A covered, target-free half-edge set is empty:** in a DIS graph, a
+nonempty, `pair`-closed set `U` of half-edges that avoids the target and contains every
+half-edge at each vertex it touches cannot exist (connectivity; B62, h4 (i) step (b)). -/
+theorem GE.false_of_closed_cover {nf : ℕ} {Γ : CutGraph nf} (hdis : Γ.IsDIS)
+    (U : Fin Γ.g.nH → Prop) (hU : ∀ h, U h → U (Γ.g.pair h))
+    (hUt : ∀ h, U h → Γ.g.kind (Γ.g.vtx h) ≠ .target) (h0 : ∃ h, U h)
+    (hcov : ∀ h k, U h → Γ.g.vtx k = Γ.g.vtx h → U k) : False := by
+  classical
+  obtain ⟨h0, hh0⟩ := h0
+  obtain ⟨t, ht⟩ := Finset.card_pos.mp (hdis.one_target ▸ Nat.one_pos)
+  have htk : Γ.g.kind t = .target := (Finset.mem_filter.mp ht).2
+  have hW := GE.mem_of_closed hdis.wf {v | ∃ h, Γ.g.vtx h = v ∧ U h}
+    (v := Γ.g.vtx h0) ⟨h0, rfl, hh0⟩ (fun h ⟨k, hk, hUk⟩ => ⟨_, rfl, hU h (hcov k h hUk hk.symm)⟩) t
+  obtain ⟨h, rfl, hUh⟩ := hW
+  exact hUt h hUh htk
+
+/-- **[R.15a.3.p3.h4m] Two entries leave a half-edge uncovered at a vertex of valence `≠ 2`:**
+for any two entries (possibly equal) of [GE.19a] `uvSubsOf R` of a DIS graph, some vertex
+`v` with `≠ 2` half-edges has a half-edge carrying `u` or `u'` and a half-edge carrying neither
+([R.15a.3.p3.h4i], [h4j], [h4l]). This reduces B62 h4 (i) to the `g_s` vertices of valence `≥ 3`. -/
+theorem GE.exists_uncovered_of_two_entries {nf : ℕ} {Γ : CutGraph nf} (hdis : Γ.IsDIS)
+    (R : GE.MomentumRouting Γ) {e e' : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R)
+    (he' : e' ∈ GE.uvSubsOf R) :
+    ∃ h k, (R.loopCoeff h e.loop ≠ 0 ∨ R.loopCoeff h e'.loop ≠ 0) ∧ Γ.g.vtx k = Γ.g.vtx h ∧
+      ¬ (R.loopCoeff k e.loop ≠ 0 ∨ R.loopCoeff k e'.loop ≠ 0) ∧
+      (Γ.g.halfEdgesAt (Γ.g.vtx h)).card ≠ 2 := by
+  classical
+  by_contra hno
+  push Not at hno
+  have hpc : ∀ u h, R.loopCoeff h u ≠ 0 → R.loopCoeff (Γ.g.pair h) u ≠ 0 := fun u h hh => by
+    rw [R.pair_loop, Pi.neg_apply, neg_ne_zero]; exact hh
+  refine GE.false_of_closed_cover hdis
+    (fun h => R.loopCoeff h e.loop ≠ 0 ∨ R.loopCoeff h e'.loop ≠ 0)
+    (fun h hh => hh.imp (hpc _ h) (hpc _ h)) (fun h hh => ?_) ⟨R.coord e.loop, Or.inl ?_⟩
+    (fun h k hh hk => ?_)
+  · rcases hh with hh | hh
+    · exact (GE.uvSubsOf_loop_ne_target hdis.wf R he hh).1
+    · exact (GE.uvSubsOf_loop_ne_target hdis.wf R he' hh).1
+  · rw [R.coord_loop]; simp
+  · by_cases h2 : (Γ.g.halfEdgesAt (Γ.g.vtx h)).card = 2
+    · rcases hh with hh | hh
+      · exact Or.inl (R.loopCoeff_ne_zero_of_card_two _ hh h2 hk)
+      · exact Or.inr (R.loopCoeff_ne_zero_of_card_two _ hh h2 hk)
+    · by_contra hk'
+      push Not at hk'
+      exact h2 (hno h k hh hk hk')
+
 /-- **[R.15a.3.p3.h5c] [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`:** if, for
 almost every outer point `z = (b, l⁺)` and every `ε` in a fixed disc `‖ε‖ < r`, the UV coefficient
 [G.35s.d6] of the [GE.E30a] input is `A_ε(z) = Σ_j f_j(ε) c_j(z)` with each `f_j` complex
