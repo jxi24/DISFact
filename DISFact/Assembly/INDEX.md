@@ -770,3 +770,11 @@ R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:719 | At `k 
 R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:848 | At `k = 2` all UV entries share one loop (B62, h4 (i))
 R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:939 | At `k = 2` there is at most one UV entry (B62, h4 (i))
 R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:952 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
+R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:23 | Vertex-correction handbag on the left for flavor `f`
+R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:38 | Self-energy handbag on the left for flavor `f`
+R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:51 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4u | DISFact.CtGraphs.selfEnergyLeft_mem_disGraphs | UVSkeleton.lean:90 | The left self-energy handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4v | DISFact.CtGraphs.vertexRight | UVSkeleton.lean:132 | Vertex-correction handbag on the right for flavor `f`
+R.15a.3.p3.h4w | DISFact.CtGraphs.selfEnergyRight | UVSkeleton.lean:147 | Self-energy handbag on the right for flavor `f`
+R.15a.3.p3.h4x | DISFact.CtGraphs.vertexRight_mem_disGraphs | UVSkeleton.lean:161 | The right vertex-correction handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4y | DISFact.CtGraphs.selfEnergyRight_mem_disGraphs | UVSkeleton.lean:200 | The right self-energy handbag is a DIS cut graph with `gPower = 2`
