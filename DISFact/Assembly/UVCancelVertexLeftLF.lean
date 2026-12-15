@@ -223,4 +223,29 @@ theorem minusValue_hardMap_lfLoop (t : Term Γ) [Unique (FreeLoop t)]
 
 end GE
 
+/-- **[R.15a.3.p3.h5zz34] Routing hypothesis (b) from the coordinates** ([GE.7], B62): on
+`vertexLeft`, a routing whose loop `0` has its coordinate on the target line `0`–`2` (half-edge `1`)
+carries no loop `1` on the target lines `0`–`3`, `0`–`2`
+and on the cut line `4`–`2` (half-edges `0, 3, 1, 10, 7, 11`): by momentum conservation these lines
+are in series. (By hand, the canonical tree [GE.7b''] from the root `1` is `3–1, 1–4, 4–2, 0–3`,
+so its chords [GE.7d] are the half-edges `1` and `4`; not yet checked in Lean.) -/
+theorem vertexLeft_loopCoeff_one_eq_zero {th : QCDTheory} (f : Fin th.nf)
+    (R : GE.MomentumRouting (CtGraphs.vertexLeft f))
+    (hc0 : R.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (h : Fin 12) (hh : h ∈ ({0, 3, 1, 10, 7, 11} : Finset (Fin 12))) :
+    R.loopCoeff h ⟨1, by simp [FGraph.loops]⟩ = 0 := by
+  have hj : (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ≠
+      ⟨0, by simp [FGraph.loops]⟩ := fun h => by simpa using congrArg Fin.val h
+  have a1 := congrFun (R.coord_loop ⟨0, by simp [FGraph.loops]⟩) ⟨1, by simp [FGraph.loops]⟩
+  rw [Pi.single_eq_of_ne hj] at a1
+  rw [hc0] at a1
+  have e0 := congrFun (R.cons_loop 0) ⟨1, by simp [FGraph.loops]⟩
+  have e2 := congrFun (R.cons_loop 2) ⟨1, by simp [FGraph.loops]⟩
+  have e4 := congrFun (R.cons_loop 4) ⟨1, by simp [FGraph.loops]⟩
+  have p0 := congrFun (R.pair_loop 0) ⟨1, by simp [FGraph.loops]⟩
+  have p1 := congrFun (R.pair_loop 1) ⟨1, by simp [FGraph.loops]⟩
+  have p7 := congrFun (R.pair_loop 7) ⟨1, by simp [FGraph.loops]⟩
+  simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e0 e2 e4 p0 p1 p7
+  fin_cases h <;> simp at hh ⊢ <;> omega
+
 end DISFact
