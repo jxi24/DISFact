@@ -781,6 +781,10 @@ R.15a.3.p3.h6d | DISFact.CtGraphs.noCtSetup | UVClassify.lean:140 | Setup of the
 R.15a.3.p3.h6e | DISFact.GE.card_loopLegs_gVertex_two | UVClassify.lean:173 | The entry loop meets each `g_s` vertex on exactly two legs (B62 (b), step 2)
 R.15a.3.p3.h6f | DISFact.GE.uvSubsOf_loop_side_eq | UVClassify.lean:193 | Entry lines are uncut
 R.15a.3.p3.h6g | DISFact.GE.uvSubsOf_card_loopLegs | UVClassify.lean:230 | Half-edge count of an entry loop
+R.15a.3.p3.h6h | DISFact.CtGraphs.kind_qqg_of_quarkLeg | UVClassify.lean:304 | A quark leg at a non-target, non-current vertex is at a `qqg` vertex (no coun...
+R.15a.3.p3.h6i | DISFact.GE.loopLeg_current_far_qqg | UVClassify.lean:332 | A loop leg at a current leaves it for a `qqg` vertex (B62 (b), step 2)
+R.15a.3.p3.h6j | DISFact.GE.exists_qqg_of_entry | UVClassify.lean:386 | An entry forces a `qqg` vertex (B62 (b), step 1)
+R.15a.3.p3.h6k | DISFact.GE.gPower_le_one_of_entry | UVClassify.lean:415 | No vertex carries `g_s²` (B62 (b), step 1)
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`

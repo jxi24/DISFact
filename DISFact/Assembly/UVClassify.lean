@@ -299,4 +299,138 @@ theorem GE.uvSubsOf_card_loopLegs {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
     · exact ⟨x, hx0, g, hg⟩
     · exact ⟨Γ.g.pair x, hpc x hx0, g, hg⟩
 
+/-- **[R.15a.3.p3.h6h] A quark leg at a non-target, non-current vertex is at a `qqg` vertex**
+(no counterterm vertex): the other kinds with a signature have no quark or antiquark slot. -/
+theorem CtGraphs.kind_qqg_of_quarkLeg {Γ : CutGraph nf} (hD : Γ.IsDIS)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) {x : Fin Γ.g.nH}
+    (hx : ∃ g, Γ.g.field x = .quark g ∨ Γ.g.field x = .antiquark g)
+    (ht : Γ.g.kind (Γ.g.vtx x) ≠ .target) (hcur : ∀ g, Γ.g.kind (Γ.g.vtx x) ≠ .current g) :
+    ∃ g, Γ.g.kind (Γ.g.vtx x) = .qqg g := by
+  classical
+  obtain ⟨g, hg⟩ := hx
+  have hmem : Γ.g.field x ∈ (Γ.g.halfEdgesAt (Γ.g.vtx x)).val.map Γ.g.field :=
+    Multiset.mem_map_of_mem _ (by simp [FGraph.halfEdgesAt])
+  have h1 := hct (Γ.g.vtx x)
+  have h2 := hD.no_eikonal (Γ.g.vtx x)
+  have h3 := hD.no_pdfOp (Γ.g.vtx x)
+  have hsig := hD.wf.signature (Γ.g.vtx x)
+  cases hk : Γ.g.kind (Γ.g.vtx x)
+  all_goals first
+    | exact ⟨_, rfl⟩
+    | (exfalso
+       rw [hk] at hsig
+       rcases hsig _ rfl with hm | ⟨a, ha, -⟩
+       · rw [hm] at hmem; rcases hg with hg | hg <;> simp [hg] at hmem
+       · cases ha)
+    | simp_all [VertexKind.ctOrder]
+
+/-- **[R.15a.3.p3.h6i] A loop leg at a current leaves it for a `qqg` vertex** (B62 (b), step 2):
+at `k = 2` without counterterm vertices, a half-edge `h` at a current carrying the loop of an
+entry ends at a different vertex, which is a `qqg` vertex (a current self-line would be a closed
+cover, [R.15a.3.p3.h4l]; the other current is across the cut, [R.15a.3.p3.h6f]; the target is
+excluded by [R.15a.3.p3.h4i]). -/
+theorem GE.loopLeg_current_far_qqg {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ}
+    (he : e ∈ GE.uvSubsOf R) {g : Fin nf} {h : Fin Γ.g.nH}
+    (hc : Γ.g.kind (Γ.g.vtx h) = .current g) (hh : R.loopCoeff h e.loop ≠ 0) :
+    Γ.g.vtx (Γ.g.pair h) ≠ Γ.g.vtx h ∧ ∃ g', Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .qqg g' := by
+  classical
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  have hmap : (Γ.g.halfEdgesAt (Γ.g.vtx h)).val.map Γ.g.field = {.quark g, .antiquark g} := by
+    have hsig := hD.wf.signature (Γ.g.vtx h)
+    rw [hc] at hsig
+    rcases hsig _ rfl with hm | ⟨a, ha, -⟩
+    · exact hm
+    · cases ha
+  have hcard : (Γ.g.halfEdgesAt (Γ.g.vtx h)).card = 2 := by
+    have := congrArg Multiset.card hmap
+    simpa using this
+  have hfh : Γ.g.field h = .quark g ∨ Γ.g.field h = .antiquark g := by
+    have : Γ.g.field h ∈ (Γ.g.halfEdgesAt (Γ.g.vtx h)).val.map Γ.g.field :=
+      Multiset.mem_map_of_mem _ (by simp [FGraph.halfEdgesAt])
+    rw [hmap] at this; simpa using this
+  have hne : Γ.g.vtx (Γ.g.pair h) ≠ Γ.g.vtx h := by
+    intro hpc
+    have hsub : ({h, Γ.g.pair h} : Finset _) ⊆ Γ.g.halfEdgesAt (Γ.g.vtx h) := by
+      intro x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+      rcases hx with rfl | rfl <;> simp [FGraph.halfEdgesAt, hpc]
+    have heq := Finset.eq_of_subset_of_card_le hsub
+      (by rw [hcard, Finset.card_pair (Ne.symm (hD.wf.no_external h))])
+    have hat : ∀ x, Γ.g.vtx x = Γ.g.vtx h → x = h ∨ x = Γ.g.pair h := fun x hx => by
+      have : x ∈ Γ.g.halfEdgesAt (Γ.g.vtx h) := by simp [FGraph.halfEdgesAt, hx]
+      rw [← heq] at this; simpa using this
+    refine GE.false_of_closed_cover hD (fun x => Γ.g.vtx x = Γ.g.vtx h) (fun x hx => ?_)
+      (fun x hx => by rw [hx, hc]; simp) ⟨h, rfl⟩ (fun x k hx hk => hk.trans hx)
+    rcases hat x hx with rfl | rfl
+    · exact hpc
+    · rw [Γ.g.pair_invol]
+  refine ⟨hne, CtGraphs.kind_qqg_of_quarkLeg hD hct ⟨g, ?_⟩
+    (GE.uvSubsOf_loop_ne_target hD.wf R he hh).2 ?_⟩
+  · rw [hD.wf.dual h]; rcases hfh with hf | hf <;> rw [hf] <;> simp [FieldKind.dual]
+  · intro g' hg'
+    obtain ⟨f1, f2, P, Q, -, -, -, hPs, hQs, huniq⟩ := hD.currents
+    have hside := GE.uvSubsOf_loop_side_eq hD.wf R he hh
+    rcases huniq (Γ.g.vtx h) g (by simp [hc, VertexKind.photonFlavor]) with h1 | h1 <;>
+      rcases huniq (Γ.g.vtx (Γ.g.pair h)) g' (by simp [hg', VertexKind.photonFlavor]) with h2 | h2
+    · exact hne (h2.trans h1.symm)
+    · rw [h1, h2, hPs, hQs] at hside; exact absurd hside (by decide)
+    · rw [h1, h2, hPs, hQs] at hside; exact absurd hside (by decide)
+    · exact hne (h2.trans h1.symm)
+
+/-- **[R.15a.3.p3.h6j] An entry forces a `qqg` vertex** (B62 (b), step 1): at `k = 2` without
+counterterm vertices, a graph with an entry of [GE.19a] `uvSubsOf R` has a `qqg` vertex (the quark
+line of a self-energy entry, or the line at the current of a vertex entry, ends at one:
+[R.15a.3.p3.h6g], [R.15a.3.p3.h6h], [R.15a.3.p3.h6i]). -/
+theorem GE.exists_qqg_of_entry {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ}
+    (he : e ∈ GE.uvSubsOf R) : ∃ v g, Γ.g.kind v = .qqg g := by
+  classical
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  have key : ∀ x, R.loopCoeff x e.loop ≠ 0 →
+      (∃ g, Γ.g.field x = .quark g ∨ Γ.g.field x = .antiquark g) ∨
+        (∃ g, (Γ.g.kind (Γ.g.vtx x)).photonFlavor = some g) → ∃ v g, Γ.g.kind v = .qqg g := by
+    intro x hx hq
+    by_cases hcur : ∃ g, Γ.g.kind (Γ.g.vtx x) = .current g
+    · obtain ⟨g, hg⟩ := hcur
+      exact ⟨_, (GE.loopLeg_current_far_qqg hΓ hct R he hg hx).2⟩
+    · simp only [not_exists] at hcur
+      rcases hq with hq | ⟨g, hg⟩
+      · exact ⟨_, CtGraphs.kind_qqg_of_quarkLeg hD hct hq
+          (GE.uvSubsOf_loop_ne_target hD.wf R he hx).1 hcur⟩
+      · exfalso
+        have h1 := hct (Γ.g.vtx x)
+        have h2 := hcur g
+        cases hk : Γ.g.kind (Γ.g.vtx x) <;>
+          simp_all [VertexKind.photonFlavor, VertexKind.ctOrder]
+  rcases GE.uvSubsOf_card_loopLegs hD.wf R he with ⟨-, -, ⟨x, hx, hq⟩, -⟩ | ⟨-, -, x, hx, hg⟩
+  · exact key x hx (.inl hq)
+  · exact key x hx (.inr hg)
+
+/-- **[R.15a.3.p3.h6k] No vertex carries `g_s²`** (B62 (b), step 1): at `k = 2` without counterterm
+vertices, with an entry every vertex has `gPower ≤ 1` (the `qqg` vertex of [R.15a.3.p3.h6j] already
+carries one power; a `gggg` would carry the other two). -/
+theorem GE.gPower_le_one_of_entry {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ}
+    (he : e ∈ GE.uvSubsOf R) (w : Fin Γ.g.nV) : (Γ.g.kind w).gPower ≤ 1 := by
+  classical
+  obtain ⟨v, g, hv⟩ := GE.exists_qqg_of_entry hΓ hct R he
+  have hΓ' := hΓ
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ'
+  obtain ⟨-, hg2⟩ := hΓ'
+  by_contra hlt
+  rw [not_le] at hlt
+  by_cases hvw : v = w
+  · subst hvw; rw [hv] at hlt; simp [VertexKind.gPower] at hlt
+  · have hsum : ∑ x ∈ ({v, w} : Finset _), (Γ.g.kind x).gPower ≤ 2 := by
+      calc ∑ x ∈ ({v, w} : Finset _), (Γ.g.kind x).gPower ≤ ∑ x, (Γ.g.kind x).gPower :=
+            Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+              fun _ _ _ => Nat.zero_le _
+        _ = 2 := hg2
+    rw [Finset.sum_pair hvw, hv] at hsum
+    have h1 : (VertexKind.qqg g : VertexKind nf).gPower = 1 := rfl
+    omega
+
 end DISFact
