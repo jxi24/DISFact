@@ -444,7 +444,7 @@ theorem propMom_four_hardMap_pairTermRight (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (ctQuarkRight f)) (hR : routing (ctQuarkRight f) = some R)
     (hq : k.q.perp = 0) (ℓ : LoopMomenta (ctQuarkRight f)) :
     (pairTermRight f k R).propMom 4 (hardMap (pairTermRight f k R) 0 0 ℓ 0).1 =
-      ⟨-k.q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
+      ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
   have hj := loop_eq_of_loops_one (Γ := ctQuarkRight f) (by simp [FGraph.loops])
   set j0 : Fin (ctQuarkRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
   obtain ⟨-, -, C3, Q3, C5, Q5⟩ := coeff_ctQuarkRight f R
@@ -476,15 +476,45 @@ theorem propMom_four_hardMap_pairTermRight (f : Fin nf) (k : Kin nf)
   rw [hr, hkq] at hasm
   simp only [legMom, lfMom]
   rw [← hasm, h4]
+  have hP2 : ∀ L, (pairTermRight f k R).factorTerm.propMom 2 L =
+      lineMomentum R (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) :=
+    fun L => propMom_two_pairTermRight f (factorKin k) R L
+  have hqF : (factorKin k).q.perp = 0 := rfl
   unfold hardMap
   simp only [hardPlus_pairTermRight f k R j0, hi, cutReps_get_of_oneCut 2
-    (cutReps_ctHandbags f).2.2.2, propMom_two_pairTermRight, plusCoeff_pairTermRight]
+    (cutReps_ctHandbags f).2.2.2, hP2, propMom_two_pairTermRight, plusCoeff_pairTermRight]
   have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin (ctQuarkRight f).g.loops → M),
       ∑ x, g x = g j0 :=
     fun _ _ g => Fintype.sum_eq_single j0 (fun x h => (h (hj x j0)).elim)
   simp only [lineMomentum, lcAdd, zlin, lcZsmul, hs, Function.update_self, LC.mk.injEq, C5 j0,
-    C3 j0, Q5, Q3, hq2, hq]
+    C3 j0, Q5, Q3, hq2, hq, hqF]
   rcases ha with h | h <;> simp [h] <;> ring_nf
+
+/-- **[GE.12.h3]** On a line with no photon component (`qCoeff = 0`) the factor term [GE.12.h1]
+has the same momentum as the term (the two differ only in the photon kinematics). -/
+theorem Term.factorTerm_propMom_of_qCoeff_zero {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
+    (hq : t.route.qCoeff h = 0) (L : FullLoop Γ) : t.factorTerm.propMom h L = t.propMom h L := by
+  have e : t.factorTerm.route = t.route := rfl
+  simp only [Term.propMom, lineMomentum, lcZsmul, e, hq, Int.cast_zero, zero_mul, zero_smul]
+  rfl
+
+/-- **[R.15a.3.p2j.h237.f]** [R.15a.3.p2j.h237] on the factor term [GE.12.h1] (B70 (A)): the
+factor term has the same routing and photon momentum, so the line momentum at the hard map is the
+same. -/
+theorem propMom_four_hardMap_pairTermRight_factorTerm (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (ctQuarkRight f)) (hR : routing (ctQuarkRight f) = some R)
+    (hq : k.q.perp = 0) (ℓ : LoopMomenta (ctQuarkRight f)) :
+    (pairTermRight f k R).factorTerm.propMom 4 (hardMap (pairTermRight f k R) 0 0 ℓ 0).1 =
+      ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus,
+        (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
+  obtain ⟨-, -, -, Q3, -, Q5⟩ := coeff_ctQuarkRight f R
+  have hq2 := qCoeff_two_ctQuarkRight f R hR
+  have hr : (pairTermRight f k R).route = R := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have h0 : (pairTermRight f k R).route.qCoeff 4 = 0 := by
+    rw [hr, Q5, Q3, hq2]; norm_num
+  rw [Term.factorTerm_propMom_of_qCoeff_zero _ _ h0]
+  exact propMom_four_hardMap_pairTermRight f k R hR hq ℓ
 
 /-- **[R.15a.3.p2j.h238]** The square of the target-leg momentum with its plus component fixed to
 `c₀` is a measurable function of the light-front variables of the cut line. -/
@@ -592,14 +622,14 @@ theorem partner_sum_projected_right_of {th : QCDTheory} (D : DimReg) (ct : Count
     (hi : Integrable (fun ℓ' => termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base (disKin th ct T i x Q μ) R'))))) false 0 0 ℓ' 0 ε))
     (hg : Measurable fun ℓ : LoopMomenta (ctQuarkRight f) =>
-      LC.dot ((pairTermRight f (disKin th ct T i x Q μ) R).propMom 4
+      LC.dot ((pairTermRight f (disKin th ct T i x Q μ) R).factorTerm.propMom 4
           (hardMap (pairTermRight f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1)
-        ((pairTermRight f (disKin th ct T i x Q μ) R).propMom 4
+        ((pairTermRight f (disKin th ct T i x Q μ) R).factorTerm.propMom 4
           (hardMap (pairTermRight f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1))
     (h0 : ∀ᵐ ℓ : LoopMomenta (ctQuarkRight f),
-      LC.dot ((pairTermRight f (disKin th ct T i x Q μ) R).propMom 4
+      LC.dot ((pairTermRight f (disKin th ct T i x Q μ) R).factorTerm.propMom 4
           (hardMap (pairTermRight f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1)
-        ((pairTermRight f (disKin th ct T i x Q μ) R).propMom 4
+        ((pairTermRight f (disKin th ct T i x Q μ) R).factorTerm.propMom 4
           (hardMap (pairTermRight f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1) ≠ 0) :
     ((labellings (ctCurrentRight f)).card : ℂ) *
         evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
@@ -803,14 +833,14 @@ theorem partner_sum_projected_left_of {th : QCDTheory} (D : DimReg) (ct : Counte
     (hi : Integrable (fun ℓ' => termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base (disKin th ct T i x Q μ) R'))))) false 0 0 ℓ' 0 ε))
     (hg : Measurable fun ℓ : LoopMomenta (ctQuarkLeft f) =>
-      LC.dot ((pairTermLeft f (disKin th ct T i x Q μ) R).propMom 6
+      LC.dot ((pairTermLeft f (disKin th ct T i x Q μ) R).factorTerm.propMom 6
           (hardMap (pairTermLeft f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1)
-        ((pairTermLeft f (disKin th ct T i x Q μ) R).propMom 6
+        ((pairTermLeft f (disKin th ct T i x Q μ) R).factorTerm.propMom 6
           (hardMap (pairTermLeft f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1))
     (h0 : ∀ᵐ ℓ : LoopMomenta (ctQuarkLeft f),
-      LC.dot ((pairTermLeft f (disKin th ct T i x Q μ) R).propMom 6
+      LC.dot ((pairTermLeft f (disKin th ct T i x Q μ) R).factorTerm.propMom 6
           (hardMap (pairTermLeft f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1)
-        ((pairTermLeft f (disKin th ct T i x Q μ) R).propMom 6
+        ((pairTermLeft f (disKin th ct T i x Q μ) R).factorTerm.propMom 6
           (hardMap (pairTermLeft f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1) ≠ 0) :
     ((labellings (ctCurrentLeft f)).card : ℂ) *
         evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
@@ -896,7 +926,7 @@ theorem propMom_six_hardMap_pairTermLeft (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (ctQuarkLeft f)) (hR : routing (ctQuarkLeft f) = some R)
     (hq : k.q.perp = 0) (ℓ : LoopMomenta (ctQuarkLeft f)) :
     (pairTermLeft f k R).propMom 6 (hardMap (pairTermLeft f k R) 0 0 ℓ 0).1 =
-      ⟨-k.q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
+      ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
   have hj := loop_eq_of_loops_one (Γ := ctQuarkLeft f) (by simp [FGraph.loops])
   set j0 : Fin (ctQuarkLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
   obtain ⟨-, -, C3, Q3, C6, Q6⟩ := coeff_ctQuarkLeft f R
@@ -928,15 +958,37 @@ theorem propMom_six_hardMap_pairTermLeft (f : Fin nf) (k : Kin nf)
   rw [hr, hkq] at hasm
   simp only [legMom, lfMom]
   rw [← hasm, h6]
+  have hP2 : ∀ L, (pairTermLeft f k R).factorTerm.propMom 2 L =
+      lineMomentum R (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) :=
+    fun L => propMom_two_pairTermLeft f (factorKin k) R L
+  have hqF : (factorKin k).q.perp = 0 := rfl
   unfold hardMap
   simp only [hardPlus_pairTermLeft f k R j0, hi, cutReps_get_of_oneCut 2
-    (cutReps_ctHandbags f).2.2.1, propMom_two_pairTermLeft, plusCoeff_pairTermLeft]
+    (cutReps_ctHandbags f).2.2.1, hP2, propMom_two_pairTermLeft, plusCoeff_pairTermLeft]
   have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin (ctQuarkLeft f).g.loops → M),
       ∑ x, g x = g j0 :=
     fun _ _ g => Fintype.sum_eq_single j0 (fun x h => (h (hj x j0)).elim)
   simp only [lineMomentum, lcAdd, zlin, lcZsmul, hs, Function.update_self, LC.mk.injEq, C6 j0,
-    C3 j0, Q6, Q3, hq2, hq]
+    C3 j0, Q6, Q3, hq2, hq, hqF]
   rcases ha with h | h <;> simp [h] <;> ring_nf
+
+/-- **[R.15a.3.p2j.h241.f]** [R.15a.3.p2j.h241] on the factor term [GE.12.h1] (B70 (A)): the
+factor term has the same routing and photon momentum, so the line momentum at the hard map is the
+same. -/
+theorem propMom_six_hardMap_pairTermLeft_factorTerm (f : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (ctQuarkLeft f)) (hR : routing (ctQuarkLeft f) = some R)
+    (hq : k.q.perp = 0) (ℓ : LoopMomenta (ctQuarkLeft f)) :
+    (pairTermLeft f k R).factorTerm.propMom 6 (hardMap (pairTermLeft f k R) 0 0 ℓ 0).1 =
+      ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus,
+        (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
+  obtain ⟨-, -, -, Q3, -, Q6⟩ := coeff_ctQuarkLeft f R
+  have hq2 := qCoeff_two_ctQuarkLeft f R hR
+  have hr : (pairTermLeft f k R).route = R := by
+    simp [addPair, kGluonsExcept, onShellHard, momProj, Term.base]
+  have h0 : (pairTermLeft f k R).route.qCoeff 6 = 0 := by
+    rw [hr, Q6, Q3, hq2]; norm_num
+  rw [Term.factorTerm_propMom_of_qCoeff_zero _ _ h0]
+  exact propMom_six_hardMap_pairTermLeft f k R hR hq ℓ
 
 /-- **[R.15a.3.p2j.h242]** [R.15a.3.p2j.h225] with the conditions on `k̂²` discharged
 ([R.15a.3.p2j.h238], [R.15a.3.p2j.h240], `k̂⁺ = −q⁺`): `0 < x`, `Q ≠ 0`. -/
@@ -965,17 +1017,23 @@ theorem partner_sum_projected_right_of_integrable {th : QCDTheory} (D : DimReg)
   set q := (disKin th ct T i x Q μ).q with hqdef
   have hqT : q.perp = 0 := rfl
   have hqm : q.minus ≠ 0 := disKin_q_minus_ne_zero ct T i μ hx hQ
-  have hc0 : -q.plus ≠ 0 := neg_ne_zero.mpr (disKin_q_plus_neg ct T i Q μ hx).ne
+  have hc0 : -(factorKin (disKin th ct T i x Q μ)).q.plus ≠ 0 := by
+    have hzero : xNachtmann 0 x Q = x := by norm_num [xNachtmann]
+    have hplus : -(factorKin (disKin th ct T i x Q μ)).q.plus = x * T.Pplus := by
+      first
+        | (show -(-(xNachtmann 0 x Q * T.Pplus)) = x * T.Pplus; rw [neg_neg, hzero])
+        | simp [Kin.q, photonMom, hzero, disKin]
+    rw [hplus]; exact (mul_pos hx T.Pplus_pos).ne'
   have hm : Measurable fun ℓ : LoopMomenta (ctQuarkRight f) => lfMom R q 2 ℓ := by
     rw [show (fun ℓ : LoopMomenta (ctQuarkRight f) => lfMom R q 2 ℓ) = fun ℓ =>
       (R.loopCoeff 2 j0 : ℝ) • ℓ j0 + (R.qCoeff 2 : ℝ) • (q.plus, q.perp) from
         funext (lfMom_eq R q 2 j0 (hj · j0))]
     fun_prop
   refine partner_sum_projected_right_of D ct T f i x Q μ ε hw hR hR' j0 j0' hi ?_ ?_
-  · simp only [propMom_four_hardMap_pairTermRight f _ R hR hqT]
-    exact (measurable_projLeg_sq q (-q.plus)).comp hm
-  · simp only [propMom_four_hardMap_pairTermRight f _ R hR hqT]
-    exact ae_projLeg_sq_ne_zero R q hqT hqm (-q.plus) hc0 2 j0 (hj · j0) hne
+  · simp only [propMom_four_hardMap_pairTermRight_factorTerm f _ R hR hqT]
+    exact (measurable_projLeg_sq q (-(factorKin (disKin th ct T i x Q μ)).q.plus)).comp hm
+  · simp only [propMom_four_hardMap_pairTermRight_factorTerm f _ R hR hqT]
+    exact ae_projLeg_sq_ne_zero R q hqT hqm (-(factorKin (disKin th ct T i x Q μ)).q.plus) hc0 2 j0 (hj · j0) hne
 
 /-- **[R.15a.3.p2j.h243]** [R.15a.3.p2j.h231] with the conditions on `k̂²` discharged
 ([R.15a.3.p2j.h238], [R.15a.3.p2j.h240], `k̂⁺ = −q⁺`): `0 < x`, `Q ≠ 0`. -/
@@ -1004,17 +1062,23 @@ theorem partner_sum_projected_left_of_integrable {th : QCDTheory} (D : DimReg)
   set q := (disKin th ct T i x Q μ).q with hqdef
   have hqT : q.perp = 0 := rfl
   have hqm : q.minus ≠ 0 := disKin_q_minus_ne_zero ct T i μ hx hQ
-  have hc0 : -q.plus ≠ 0 := neg_ne_zero.mpr (disKin_q_plus_neg ct T i Q μ hx).ne
+  have hc0 : -(factorKin (disKin th ct T i x Q μ)).q.plus ≠ 0 := by
+    have hzero : xNachtmann 0 x Q = x := by norm_num [xNachtmann]
+    have hplus : -(factorKin (disKin th ct T i x Q μ)).q.plus = x * T.Pplus := by
+      first
+        | (show -(-(xNachtmann 0 x Q * T.Pplus)) = x * T.Pplus; rw [neg_neg, hzero])
+        | simp [Kin.q, photonMom, hzero, disKin]
+    rw [hplus]; exact (mul_pos hx T.Pplus_pos).ne'
   have hm : Measurable fun ℓ : LoopMomenta (ctQuarkLeft f) => lfMom R q 2 ℓ := by
     rw [show (fun ℓ : LoopMomenta (ctQuarkLeft f) => lfMom R q 2 ℓ) = fun ℓ =>
       (R.loopCoeff 2 j0 : ℝ) • ℓ j0 + (R.qCoeff 2 : ℝ) • (q.plus, q.perp) from
         funext (lfMom_eq R q 2 j0 (hj · j0))]
     fun_prop
   refine partner_sum_projected_left_of D ct T f i x Q μ ε hw hR hR' j0 j0' hi ?_ ?_
-  · simp only [propMom_six_hardMap_pairTermLeft f _ R hR hqT]
-    exact (measurable_projLeg_sq q (-q.plus)).comp hm
-  · simp only [propMom_six_hardMap_pairTermLeft f _ R hR hqT]
-    exact ae_projLeg_sq_ne_zero R q hqT hqm (-q.plus) hc0 2 j0 (hj · j0) hne
+  · simp only [propMom_six_hardMap_pairTermLeft_factorTerm f _ R hR hqT]
+    exact (measurable_projLeg_sq q (-(factorKin (disKin th ct T i x Q μ)).q.plus)).comp hm
+  · simp only [propMom_six_hardMap_pairTermLeft_factorTerm f _ R hR hqT]
+    exact ae_projLeg_sq_ne_zero R q hqT hqm (-(factorKin (disKin th ct T i x Q μ)).q.plus) hc0 2 j0 (hj · j0) hne
 
 end CtGraphs
 
