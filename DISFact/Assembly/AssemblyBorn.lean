@@ -741,6 +741,47 @@ theorem sum_bornHandbag_collins (f : Fin nf) (t : Term (handbag f)) (u : Term (a
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     exact mul_comm _ _
 
+open _root_.DISFact.GE in
+/-- **[P4.h7.h20]** The canonical projected Born pre-integrands are the labelling factor times the
+Born photon trace times the Collins tree density ([P4.h7.h15], [P4.h7.h19]), when the right
+target leg carries the momentum of the left one. -/
+theorem bornHandbag_preIntegrandPPT_density (f : Fin nf) (t : Term (handbag f))
+    (u : Term (antiHandbagB f)) (ht : t.ins = fun _ => 1) (hu : u.ins = fun _ => 1)
+    (htp : t.pairProj = [.quark 0 1]) (hup : u.pairProj = [.quark 0 1])
+    (htb : t.blobMap = none) (hub : u.blobMap = none)
+    (H : HardSplit (handbag f)) (A : HardSplit (antiHandbagB f))
+    (hH : H.dir = 0) (hA : A.dir = 0) (η : ℝ) (d : ℂ)
+    (ht1 : lcNeg (t.vertexMom 1 H.loops) = t.vertexMom 0 H.loops)
+    (hu1 : lcNeg (u.vertexMom 1 A.loops) = u.vertexMom 0 A.loops) :
+    let bornMatrix (k : Kin nf) (p : LC) :=
+      let ab := photonSplit d k.projectorP k.q k.Q k.i
+      (-ab.1) • ((k.charge f : ℂ) ^ 2 •
+        CtGraphs.photonChainMat d (cvec k.projectorP) (cvec p) .metric) +
+        ab.2 • ((k.charge f : ℂ) ^ 2 •
+          CtGraphs.photonChainMat d (cvec k.projectorP) (cvec p) .momenta)
+    let bornTrace (k : Kin nf) (p : LC) :=
+      Matrix.trace (bornMatrix k p * ((1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)))
+    let label : ℂ := 1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ))
+    preIntegrandPPT t H η d [0, 2, 4] 0 = label *
+      (bornTrace t.factorTerm.kin (t.factorTerm.propMom 2 H.loops) *
+        t.kin.T.treeQuarkDensity f (t.vertexMom 0 H.loops)) ∧
+    preIntegrandPPT u A η d [1, 5, 3] 0 = label *
+      (bornTrace u.factorTerm.kin (u.factorTerm.propMom 2 A.loops) *
+        u.kin.T.treeAntiquarkDensity f (u.vertexMom 0 A.loops)) := by
+  have h := bornHandbag_preIntegrandPPT f t u ht hu htp hup H A hH hA η d
+  obtain ⟨s1, s2⟩ := sum_bornHandbag_collins f t u t.factorTerm u.factorTerm htb hub H.loops A.loops
+    ht1 hu1
+  have hg : D4.γ (cvec ⟨0, 1, 0⟩) = gammaPlus := gamma_cvec_n_eq_gammaPlus
+  dsimp only at h ⊢
+  rw [hg] at h
+  refine ⟨h.1.trans ?_, h.2.trans ?_⟩
+  · rw [← s1, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    ring
+  · rw [← s2, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    ring
+
 /-- **[P4.h8.h1]** On the factorized side at order one, the Born coefficients evaluate the
 bare PDFs at Bjorken `x`. The order-zero `Z` is the identity, so the PDF at this order
 has no MS-bar insertion. -/
