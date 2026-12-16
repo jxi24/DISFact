@@ -98,6 +98,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7.h59 | `DISFact.evalD_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornEval.lean` | theorem | proved |  |
 | P4.h7.h60 | `DISFact.lineMomentum_bornCut` | `DISFact/Assembly/AssemblyBornExplicit.lean` | theorem | proved |  |
 | P4.h7.h61 | `DISFact.factorKin_disKin_q_projectorP` | `DISFact/Assembly/AssemblyBornExplicit.lean` | theorem | proved |  |
+| P4.h7.h62.h1 | `DISFact.bornCut_weight_withLabelling` | `DISFact/Assembly/AssemblyBornExplicit.lean` | theorem | proved |  |
+| P4.h7.h62 | `DISFact.evalD_target_bornHandbag_explicit` | `DISFact/Assembly/AssemblyBornExplicit.lean` | theorem | proved |  |
+| P4.h7.h63 | `DISFact.evalD_target_bornAntiHandbag_explicit` | `DISFact/Assembly/AssemblyBornExplicit.lean` | theorem | proved |  |
+| P4.h7.h64 | `DISFact.openChain_born_relabel` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h65 | `DISFact.closedFermionLoops_born_relabel` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h66 | `DISFact.colorFactorD_born_relabel` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h67 | `DISFact.preIntegrandD_approx_bornHandbag_relabel` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved | Pre-integrand of a projected Born handbag |
+| P4.h7.h68 | `DISFact.termEvalDAt_approx_bornHandbag_relabel` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h69 | `DISFact.preIntegrandD_bornHandbag_routing` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h70 | `DISFact.preIntegrandD_bornAntiHandbag_routing` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h71 | `DISFact.integral_termEvalDAt_target_bornHandbag_routing` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h72 | `DISFact.integral_termEvalDAt_target_bornAntiHandbag_routing` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h74 | `DISFact.evalD_target_bornHandbag_relabel` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h75 | `DISFact.evalD_target_bornAntiHandbag_relabel` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h76.h1 | `DISFact.targetFinset_relabel_singleton` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h76 | `DISFact.sum_evalD_target_bornHandbag_labellings` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| P4.h7.h77 | `DISFact.sum_evalD_target_bornAntiHandbag_labellings` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
 | R.15c.1.h83 | `DISFact.PairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | def | def |  |
 | R.15c.1.h83 | `DISFact.approxTerm_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | The approximation keeps gluon pair projections on gluon lines |
 | R.15c.1.h84 | `DISFact.regionRemainderExpr_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | Remainder terms keep gluon pair projections on gluon lines |
@@ -208,6 +225,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.12.h4 | `DISFact.CtGraphs.factorTerm_target_base` | `DISFact/Assembly/CtHandbagRelabelApproxEval.lean` | theorem | proved |  |
 | GE.8a.h1 | `DISFact.CtGraphs.lineMomentum_congr_q` | `DISFact/Assembly/CtHandbagRelabelApproxEval.lean` | theorem | proved |  |
 | R.15a.3.p2i.r1.h66 | `DISFact.CtGraphs.integral_termEvalDAt_approx_eq` | `DISFact/Assembly/CtHandbagRelabelApproxEval.lean` | theorem | proved | Routing independence of the integral of an approximated handbag term |
+| P4.h7.h73 | `DISFact.CtGraphs.evalD_approx_relabel_of_tree` | `DISFact/Assembly/CtHandbagRelabelApproxEval.lean` | theorem | proved |  |
 | R.15a.3.p2i.r1.h65 | `DISFact.CtGraphs.evalD_approx_relabel_of_handbag` | `DISFact/Assembly/CtHandbagRelabelApproxEval.lean` | theorem | proved | Value of the approximated expression of a relabelled handbag |
 | R.15a.3.p2i.r1.h67 | `DISFact.CtGraphs.evalD_approx_relabel_ctCurrentLeft` | `DISFact/Assembly/CtHandbagRelabelApproxEval.lean` | theorem | proved | `T_{0}` of a labelling of the ctCurrentLeft handbag |
 | R.15a.3.p2i.r1.h68 | `DISFact.CtGraphs.evalD_approx_relabel_ctCurrentRight` | `DISFact/Assembly/CtHandbagRelabelApproxEval.lean` | theorem | proved | `T_{0}` of a labelling of the ctCurrentRight handbag |
