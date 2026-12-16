@@ -654,6 +654,97 @@ theorem openChains_complete (hD : Γ.IsDIS) {t : Term Γ} {hss : List (List (Fin
     refine List.mem_map.mpr ⟨h0, ?_, rfl⟩
     simp [hList, hv, hf]
 
+/-- **[R.15c.1.h241]** At low order off the photon bubble, a product over the lines (one
+representative `h < pair h` each) regroups as the quark lines along the open chains [GE.E24n]
+(each read at its outgoing quark half-edge) times the gluon lines ([R.15c.1.h199],
+[R.15c.1.h204], [R.15c.1.h240]). -/
+theorem prod_lines_openChains {M : Type*} [CommMonoid M] (hD : Γ.IsDIS)
+    (hk : Γ.g.gPower ≤ 1) (hbub : ¬ Γ.g.PhotonBubble) {t : Term Γ}
+    {hss : List (List (Fin Γ.g.nH))} (h : openChains t = some hss) (G : Fin Γ.g.nH → M) :
+    ∏ x ∈ Finset.univ.filter (fun x : Fin Γ.g.nH => x < Γ.g.pair x), G x =
+      (hss.flatten.map fun q => G (min q (Γ.g.pair q))).prod *
+        ∏ x ∈ Finset.univ.filter (fun x : Fin Γ.g.nH => x < Γ.g.pair x ∧
+          Γ.g.field x = .gluon), G x := by
+  classical
+  have hqa : ∀ x f, Γ.g.field x = .quark f → Γ.g.field (Γ.g.pair x) = .antiquark f :=
+    fun x f hx => by rw [hD.wf.dual, hx]; rfl
+  have haq : ∀ x f, Γ.g.field x = .antiquark f → Γ.g.field (Γ.g.pair x) = .quark f :=
+    fun x f hx => by rw [hD.wf.dual, hx]; rfl
+  obtain ⟨starts, hnd, htgt, hss_eq, -⟩ := openChains_spec h
+  -- the chain half-edges: distinct, of quark field, and all quark half-edges
+  have hQnd : hss.flatten.Nodup := by
+    rw [hss_eq, List.nodup_flatten, List.pairwise_map]
+    refine ⟨fun l hl => ?_, hnd.imp_of_mem fun ha hb hab => ?_⟩
+    · obtain ⟨h0, hh0, rfl⟩ := List.mem_map.mp hl
+      exact walkQuark_nodup_lowOrder hD hk _ fun hm =>
+        walkQuark_vtx_ne_target hm (htgt h0 hh0)
+    · intro q hq1 hq2
+      rcases List.mem_cons.mp hq1 with e1 | hq1 <;> rcases List.mem_cons.mp hq2 with e2 | hq2
+      · exact hab (e1.symm.trans e2)
+      · exact walkQuark_vtx_ne_target hq2 (e1 ▸ htgt _ ha)
+      · exact walkQuark_vtx_ne_target hq1 (e2 ▸ htgt _ hb)
+      · exact hab (walkQuark_target_unique hD hk (htgt _ ha) (htgt _ hb) _ _ hq1 hq2)
+  have hQq : ∀ q ∈ hss.flatten, ∃ f, Γ.g.field q = .quark f := by
+    intro q hq
+    obtain ⟨hs, hm, hqs⟩ := List.mem_flatten.mp hq
+    obtain ⟨h0, rfl, -, hf0⟩ := openChains_head_quark h hm
+    rcases List.mem_cons.mp hqs with rfl | hqs
+    · exact hf0
+    · obtain ⟨p, -, hp⟩ := walkQuark_exists_pred _ hqs
+      exact nextQuark_field hp
+  have hQall : ∀ q f, Γ.g.field q = .quark f → q ∈ hss.flatten := by
+    intro q f hq
+    obtain ⟨h0, ht0, hf0, hq0⟩ := quark_mem_target_walk_lowOrder hD hk hbub hq
+    exact List.mem_flatten.mpr ⟨_, openChains_complete hD h ht0 hf0, hq0⟩
+  have hne : ∀ q ∈ hss.flatten, q ≠ Γ.g.pair q := fun q hq e => by
+    obtain ⟨f, hf⟩ := hQq q hq
+    have := hqa q f hf
+    rw [← e, hf] at this
+    cases this
+  -- the representative of the line of `q`
+  have hinj : ∀ q ∈ hss.flatten, ∀ q' ∈ hss.flatten,
+      min q (Γ.g.pair q) = min q' (Γ.g.pair q') → q = q' := by
+    intro q hq q' hq' he
+    obtain ⟨f, hf⟩ := hQq q hq
+    obtain ⟨f', hf'⟩ := hQq q' hq'
+    rcases min_choice q (Γ.g.pair q) with e1 | e1 <;>
+      rcases min_choice q' (Γ.g.pair q') with e2 | e2 <;> rw [e1, e2] at he
+    · exact he
+    · have := hqa _ _ hf'; rw [← he, hf] at this; cases this
+    · have := hqa _ _ hf; rw [he, hf'] at this; cases this
+    · have := congrArg Γ.g.pair he; rwa [Γ.g.pair_invol, Γ.g.pair_invol] at this
+  rw [← Finset.prod_filter_mul_prod_filter_not
+    (Finset.univ.filter fun x : Fin Γ.g.nH => x < Γ.g.pair x) (fun x => Γ.g.field x = .gluon),
+    Finset.filter_filter, mul_comm]
+  congr 1
+  have e : (hss.flatten.map fun q => G (min q (Γ.g.pair q))) =
+      (hss.flatten.map fun q => min q (Γ.g.pair q)).map G := by
+    simp [List.map_map, Function.comp_def]
+  rw [e, ← List.prod_toFinset G (List.Nodup.map_on hinj hQnd), Finset.filter_filter]
+  congr 1
+  ext r
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, List.mem_toFinset, List.mem_map]
+  constructor
+  · rintro ⟨hr, hg⟩
+    rcases (line_species_lowOrder hD hk).1 r with hql | hgl
+    · revert hql
+      cases hfr : Γ.g.field r with
+      | quark f =>
+        intro _
+        refine ⟨r, hQall r f hfr, min_eq_left hr.le⟩
+      | antiquark f =>
+        intro _
+        refine ⟨Γ.g.pair r, hQall _ f (haq r f hfr), ?_⟩
+        rw [Γ.g.pair_invol]; exact min_eq_right hr.le
+      | _ => simp [FieldKind.quarkLike]
+    · exact absurd hgl hg
+  · rintro ⟨q, hq, rfl⟩
+    obtain ⟨f, hf⟩ := hQq q hq
+    rcases lt_or_gt_of_ne (hne q hq) with hlt | hlt
+    · rw [min_eq_left hlt.le]; exact ⟨hlt, by rw [hf]; simp⟩
+    · rw [min_eq_right hlt.le, Γ.g.pair_invol]
+      exact ⟨hlt, by rw [hqa q f hf]; simp⟩
+
 end GE
 
 end DISFact
