@@ -615,6 +615,45 @@ theorem prod_vertices_openChains {M : Type*} [CommMonoid M] (hD : Γ.IsDIS)
   · intro hv; exact hcov v (fun e => hv ((hT' v).mp e))
   · rintro ⟨q, hq, rfl⟩ e; exact hnt q hq ((hT' _).mpr e)
 
+/-- **[R.15c.1.h240]** Every open chain [GE.E24n] starts at a target half-edge of quark field. -/
+theorem openChains_head_quark {t : Term Γ} {hss : List (List (Fin Γ.g.nH))}
+    (h : openChains t = some hss) {hs : List (Fin Γ.g.nH)} (hm : hs ∈ hss) :
+    ∃ h0, hs = h0 :: walkQuark Γ.g.nH h0 ∧ Γ.g.kind (Γ.g.vtx h0) = .target ∧
+      ∃ f, Γ.g.field h0 = .quark f := by
+  unfold openChains at h
+  split at h
+  · cases h
+  · rename_i vT hvT
+    dsimp only at h
+    split_ifs at h with hc
+    injection h with h
+    subst h
+    have hvT' : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
+    obtain ⟨h0, hh0, rfl⟩ := List.mem_map.mp hm
+    obtain ⟨hmem, hq⟩ := List.mem_filter.mp hh0
+    have hv : Γ.g.vtx h0 = vT := by simpa [hList] using hmem
+    refine ⟨h0, rfl, hv ▸ hvT', ?_⟩
+    split at hq <;> first | exact ⟨_, by assumption⟩ | cases hq
+
+/-- **[R.15c.1.h240]** Every target half-edge of quark field starts an open chain. -/
+theorem openChains_complete (hD : Γ.IsDIS) {t : Term Γ} {hss : List (List (Fin Γ.g.nH))}
+    (h : openChains t = some hss) {h0 : Fin Γ.g.nH} {f : Fin nf}
+    (ht : Γ.g.kind (Γ.g.vtx h0) = .target) (hf : Γ.g.field h0 = .quark f) :
+    h0 :: walkQuark Γ.g.nH h0 ∈ hss := by
+  unfold openChains at h
+  split at h
+  · cases h
+  · rename_i vT hvT
+    dsimp only at h
+    split_ifs at h with hc
+    injection h with h
+    subst h
+    have hvT' : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
+    obtain ⟨vT', hT⟩ := hD.exists_target
+    have hv : Γ.g.vtx h0 = vT := ((hT _).mp ht).trans ((hT _).mp hvT').symm
+    refine List.mem_map.mpr ⟨h0, ?_, rfl⟩
+    simp [hList, hv, hf]
+
 end GE
 
 end DISFact
