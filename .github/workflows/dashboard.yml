@@ -1,14 +1,13 @@
 # GitHub Pages dashboard (https://jxi24.github.io/DISFact/): regenerates dashboard/status.json from
 # main (PROGRESS.md, NOTES/blockers/INDEX.md, open and merged PRs) and deploys dashboard/. No model involved.
+# (No pull_request_target trigger: the github-pages environment refuses deployments from it.)
 name: dashboard
 
 on:
   push:
     branches: [main]
-  pull_request_target:
-    types: [opened, closed, reopened, ready_for_review, converted_to_draft]
   schedule:
-    - cron: "17 * * * *"   # hourly, for CI states of open PRs
+    - cron: "17 * * * *"   # hourly, for open PRs and their CI states
   workflow_dispatch:
 
 permissions:
