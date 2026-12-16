@@ -171,13 +171,15 @@ noncomputable def ppTModeD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (hs : Lis
     (vT : Fin Γ.g.nV) (pm : PhotonMode) (d : ℂ) : ℂ :=
   match t.pairProj, hs.head?, hs.getLast? with
   | [p], some h0, some hk =>
+    let tE := t
+    let t := t.factorTerm
     1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
       (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-        colorFactorD t σ * targetFactor t σ H.loops vT *
+        colorFactorD t σ * targetFactor tE σ H.loops vT *
           ∑ u : Fin 4, ∑ v : Fin 4,
             pairHardMatD t H η d pm hs (fun h => spin4 (Γ.g.field h) (σ h).1) u v *
-              pairSpinFactor t H.loops η (Function.update (Function.update
+              pairSpinFactor tE H.loops η (Function.update (Function.update
                 (fun h => spin4 (Γ.g.field h) (σ h).1) hk u) (Γ.g.pair h0) v) (pairFlow p)
   | _, _, _ => 0
 
@@ -202,10 +204,12 @@ noncomputable def ppNModeD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (hs : Lis
     (vT : Fin Γ.g.nV) (pm : PhotonMode) (d : ℂ) : ℂ :=
   match pairCuts hs t.pairProj, hs.head?, hs.getLast? with
   | some cs, some h0, some hk =>
+    let tE := t
+    let t := t.factorTerm
     1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
       (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-        colorFactorD t σ * targetFactor t σ H.loops vT * ppNestAmpD t H η hs cs σ h0 hk pm d
+        colorFactorD t σ * targetFactor tE σ H.loops vT * ppNestAmpD t H η hs cs σ h0 hk pm d
   | _, _, _ => 0
 
 /-- **[R.15c.1.h120] Photon-mode part of [GE.E26c]**: [R.15c.1.h120] `ppTModeD` or `ppNModeD` as
@@ -213,16 +217,16 @@ in [GE.E26c]. -/
 noncomputable def ppModeD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm : PhotonMode) (d : ℂ) : ℂ :=
   match pairChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
   | some hs, some vT =>
-    if pairOnTargets hs t.pairProj then ppTModeD t.factorTerm H η hs vT pm d
-    else ppNModeD t.factorTerm H η hs vT pm d
+    if pairOnTargets hs t.pairProj then ppTModeD t H η hs vT pm d
+    else ppNModeD t H η hs vT pm d
   | _, _ => 0
 
 /-- **[R.15c.1.h120]** [GE.E26d] is `−a` times its `−g` part plus `b` times its `P P` part. -/
 theorem preIntegrandPPT_eq_modes (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hs : List (Fin Γ.g.nH)) (vT : Fin Γ.g.nV) :
     preIntegrandPPT t H η d hs vT =
-      -(photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1 * ppTModeD t H η hs vT .metric d +
-        (photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2 * ppTModeD t H η hs vT .momenta d := by
+      -(photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i).1 * ppTModeD t H η hs vT .metric d +
+        (photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i).2 * ppTModeD t H η hs vT .momenta d := by
   unfold preIntegrandPPT ppTModeD
   rcases t.pairProj with _ | ⟨p, _ | ⟨p', ps⟩⟩ <;> rcases hs.head? with _ | h0 <;>
     rcases hs.getLast? with _ | hk <;> try (simp; done)
@@ -236,8 +240,8 @@ theorem preIntegrandPPT_eq_modes (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d 
 theorem preIntegrandPPN_eq_modes (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hs : List (Fin Γ.g.nH)) (vT : Fin Γ.g.nV) :
     preIntegrandPPN t H η d hs vT =
-      -(photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1 * ppNModeD t H η hs vT .metric d +
-        (photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2 * ppNModeD t H η hs vT .momenta d := by
+      -(photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i).1 * ppNModeD t H η hs vT .metric d +
+        (photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i).2 * ppNModeD t H η hs vT .momenta d := by
   unfold preIntegrandPPN ppNModeD
   rcases pairCuts hs t.pairProj with _ | cs <;> rcases hs.head? with _ | h0 <;>
     rcases hs.getLast? with _ | hk <;> try (simp; done)
@@ -259,8 +263,8 @@ theorem preIntegrandPPD_eq_modes (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d 
     try (simp; done)
   dsimp only
   split_ifs
-  · exact preIntegrandPPT_eq_modes t.factorTerm H η d hs vT
-  · exact preIntegrandPPN_eq_modes t.factorTerm H η d hs vT
+  · exact preIntegrandPPT_eq_modes t H η d hs vT
+  · exact preIntegrandPPN_eq_modes t H η d hs vT
 
 /-- **[R.15c.1.h120]** A term with a pair projection has no open chain [GE.E24]. -/
 theorem openChain_eq_none_of_pairProj (t : Term Γ) (hpp : t.pairProj ≠ []) :

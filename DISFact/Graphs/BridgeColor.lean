@@ -280,7 +280,7 @@ theorem preIntegrand_eq_colorSplit (t : Term Γ) (hpdf : t.kin.pdf = none)
       1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
         (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t.factorTerm σ * targetFactor t.factorTerm σ ℓ vT * diracSum t.factorTerm σ ℓ η := by
+          colorFactorD t.factorTerm σ * targetFactor t σ ℓ vT * diracSum t.factorTerm σ ℓ η := by
   unfold preIntegrand
   have hpdf' : t.factorTerm.kin.pdf = none := hpdf
   have hpp' : t.factorTerm.pairProj = [] := hpp
@@ -291,10 +291,10 @@ theorem preIntegrand_eq_colorSplit (t : Term Γ) (hpdf : t.kin.pdf = none)
     simp [pairEdges, hpp']
   have hbody : ∀ ρL ρR σ, (∏ v, vertexFactor t' σ ℓ ρL ρR v) *
       (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), lineFactor t' σ ℓ η h) *
-      targetFactor t' σ ℓ vT =
-      colorFactorD t' (tgtProj σ) * targetFactor t' (tgtProj σ) ℓ vT * diracBody t' σ ℓ η ρL ρR := by
+      targetFactor t σ ℓ vT =
+      colorFactorD t' (tgtProj σ) * targetFactor t (tgtProj σ) ℓ vT * diracBody t' σ ℓ η ρL ρR := by
     intro ρL ρR σ
-    rw [colorFactorD_tgtProj, targetFactor_tgtProj t' σ ℓ hT, colorFactorD_eq_vertexLine, diracBody,
+    rw [colorFactorD_tgtProj, targetFactor_tgtProj t σ ℓ hT, colorFactorD_eq_vertexLine, diracBody,
       Finset.prod_congr rfl (fun v _ => vertexFactor_eq_mul t' σ ℓ ρL ρR v (hk v)),
       Finset.prod_mul_distrib]
     conv_lhs => rw [← Finset.prod_congr rfl (fun h _ => lineFactor_mul_lineColor t' σ ℓ η h),
@@ -302,9 +302,9 @@ theorem preIntegrand_eq_colorSplit (t : Term Γ) (hpdf : t.kin.pdf = none)
     ring
   have hfib : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor t' σ ℓ ρL ρR v) *
       (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), lineFactor t' σ ℓ η h) *
-      targetFactor t' σ ℓ vT =
+      targetFactor t σ ℓ vT =
       ∑ τ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-        colorFactorD t' τ * targetFactor t' τ ℓ vT *
+        colorFactorD t' τ * targetFactor t τ ℓ vT *
           ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtProj σ = τ), diracBody t' σ ℓ η ρL ρR := by
     intro ρL ρR
     rw [Finset.sum_congr rfl (fun σ _ => hbody ρL ρR σ),
@@ -367,8 +367,8 @@ theorem preIntegrandD_four_eq_of_dirac (t : Term Γ) (hpdf : t.kin.pdf = none)
   rw [preIntegrand_eq_colorSplit t hpdf hpp hkind hvT L η]
   let t' := t.factorTerm
   have hsum : ∀ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-      colorFactorD t' σ * targetFactor t' σ L vT * diracSum t' σ L η =
-      colorFactorD t' σ * targetFactor t' σ L vT *
+      colorFactorD t' σ * targetFactor t σ L vT * diracSum t' σ L η =
+      colorFactorD t' σ * targetFactor t σ L vT *
         ((-(photonSplit 4 t'.kin.projectorP t'.kin.q t'.kin.Q t'.kin.i).1) •
             chainMatTD t' ⟨0, L, 0, true⟩ η 4 .metric hs
               (fun h => spin4 (Γ.g.field h) (σ h).1) +

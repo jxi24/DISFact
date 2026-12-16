@@ -174,6 +174,8 @@ theorem preIntegrandPPT_of_not_antiquark (t : Term Γ) (H : HardSplit Γ) (η : 
     preIntegrandPPT t H η d hs vT =
       match hs.head?, hs.getLast? with
       | some h0, some hk =>
+        let tE := t
+        let t := t.factorTerm
         let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
         let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
         label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
@@ -182,9 +184,9 @@ theorem preIntegrandPPT_of_not_antiquark (t : Term Γ) (H : HardSplit Γ) (η : 
             let M : Matrix (Fin 4) (Fin 4) ℂ :=
               (-ab.1) • pairHardMatD t H η d .metric hs μT +
                 ab.2 • pairHardMatD t H η d .momenta hs μT
-            colorFactorD t σ * targetFactor t σ H.loops vT *
+            colorFactorD t σ * targetFactor tE σ H.loops vT *
               ∑ u : Fin 4, ∑ v : Fin 4, M u v *
-                pairSpinFactor t H.loops η
+                pairSpinFactor tE H.loops η
                   (Function.update (Function.update μT hk u) (Γ.g.pair h0) v) (.quark hL hR)
       | _, _ => 0 := by
   unfold preIntegrandPPT
