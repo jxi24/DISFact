@@ -414,7 +414,7 @@ theorem integrable_termEvalDAt_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
   have hpp : (legMom k.q (lfMom R k.q 2 ℓ)).perp = (lfMom R k.q 2 ℓ).2 := by
     simp [legMom, lcAdd, lcZsmul, LF.onShell, hq]
   rw [hmn, hpp, hK, hG, hc, Complex.ofReal_mul]
-  simp only [M, ab, P, v, d, qHard]
+  simp only [M, ab, P, v, d, qHard, handbagMat]
   ring
 
 /-- **[R.15a.3.p2j.h255] Integrability of `T_{0}Γ` of the left `ctCurrent` handbag** at `η = 0`
@@ -484,7 +484,7 @@ theorem integrable_termEvalDAt_target_ctCurrentLeft (f : Fin nf) (k : Kin nf)
   have hpp : (legMom k.q (lfMom R k.q 2 ℓ)).perp = (lfMom R k.q 2 ℓ).2 := by
     simp [legMom, lcAdd, lcZsmul, LF.onShell, hq]
   rw [hmn, hpp, hK, hG, hc, Complex.ofReal_mul]
-  simp only [M, ab, P, v, d, qHard]
+  simp only [M, ab, P, v, d, qHard, handbagMat]
   ring
 
 end B69

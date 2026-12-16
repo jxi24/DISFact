@@ -186,7 +186,8 @@ theorem hardMap_snd_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf)
         ((cutReps (Γ := antiCtCurrentLeft f)).get i) (Function.update L j0 ⟨0, m, v⟩) =
           ⟨(factorKin k).q.plus, (factorKin k).q.minus, (factorKin k).q.perp⟩ := by
     intro L m v
-    rw [cutReps_get_of_oneCut 2 (cut_data_antiCtCurrent f).2.2.1 i, propMom_two_target_antiCtCurrentLeft f (factorKin k) R]
+    rw [cutReps_get_of_oneCut 2 (cut_data_antiCtCurrent f).2.2.1 i]
+    refine (propMom_two_target_antiCtCurrentLeft f (factorKin k) R _).trans ?_
     simp [lineMomentum, lcAdd, zlin, lcZsmul, hs, hq2]
   have hpc : plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))) j0 ((cutReps (Γ := antiCtCurrentLeft f)).get i) =
@@ -326,7 +327,8 @@ theorem hardMap_snd_target_antiCtCurrentRight (f : Fin nf) (k : Kin nf)
         ((cutReps (Γ := antiCtCurrentRight f)).get i) (Function.update L j0 ⟨0, m, v⟩) =
           ⟨(factorKin k).q.plus, (factorKin k).q.minus, (factorKin k).q.perp⟩ := by
     intro L m v
-    rw [cutReps_get_of_oneCut 2 (cut_data_antiCtCurrent f).2.2.2 i, propMom_two_target_antiCtCurrentRight f (factorKin k) R]
+    rw [cutReps_get_of_oneCut 2 (cut_data_antiCtCurrent f).2.2.2 i]
+    refine (propMom_two_target_antiCtCurrentRight f (factorKin k) R _).trans ?_
     simp [lineMomentum, lcAdd, zlin, lcZsmul, hs, hq2]
   have hpc : plusCoeff (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))) j0 ((cutReps (Γ := antiCtCurrentRight f)).get i) =
@@ -375,7 +377,7 @@ theorem integrable_termEvalDAt_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf
   have hs : (R.loopCoeff 2 j0 : ℝ) ≠ 0 := by rcases ha with h | h <;> simp [h]
   let qHard := (factorKin k).q
   let P := (factorKin k).projectorP
-  let v := lineMomentum R qHard 2 (fun j => ⟨-qHard.plus * R.loopCoeff 2 j, 0, 0⟩)
+  let v := lineMomentum R qHard 2 (fun j => ⟨-(qHard.plus * R.loopCoeff 2 j), 0, 0⟩)
   let d := 4 - 2 * ε
   let ab := photonSplit d P qHard k.Q k.i
   let M := (-ab.1) • photonChainMat d (cvec P) (cvec v) .metric +
@@ -422,6 +424,7 @@ theorem integrable_termEvalDAt_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf
   have hpp : (legMom k.q (lfMom R k.q 2 ℓ)).perp = (lfMom R k.q 2 ℓ).2 := by
     simp [legMom, lcAdd, lcZsmul, LF.onShell, hq]
   rw [hmn, hpp, hK, hG, hc, Complex.ofReal_mul]
+  simp only [M, ab, P, v, d, qHard, handbagMat]
   ring
 
 /-- **[R.15a.3.p2m.h143]** H3 integrability for the projected antiquark current counterterm. -/
@@ -441,7 +444,7 @@ theorem integrable_termEvalDAt_target_antiCtCurrentRight (f : Fin nf) (k : Kin n
   have hs : (R.loopCoeff 2 j0 : ℝ) ≠ 0 := by rcases ha with h | h <;> simp [h]
   let qHard := (factorKin k).q
   let P := (factorKin k).projectorP
-  let v := lineMomentum R qHard 2 (fun j => ⟨-qHard.plus * R.loopCoeff 2 j, 0, 0⟩)
+  let v := lineMomentum R qHard 2 (fun j => ⟨-(qHard.plus * R.loopCoeff 2 j), 0, 0⟩)
   let d := 4 - 2 * ε
   let ab := photonSplit d P qHard k.Q k.i
   let M := (-ab.1) • photonChainMat d (cvec P) (cvec v) .metric +
@@ -488,6 +491,7 @@ theorem integrable_termEvalDAt_target_antiCtCurrentRight (f : Fin nf) (k : Kin n
   have hpp : (legMom k.q (lfMom R k.q 2 ℓ)).perp = (lfMom R k.q 2 ℓ).2 := by
     simp [legMom, lcAdd, lcZsmul, LF.onShell, hq]
   rw [hmn, hpp, hK, hG, hc, Complex.ofReal_mul]
+  simp only [M, ab, P, v, d, qHard, handbagMat]
   ring
 
 end B69
