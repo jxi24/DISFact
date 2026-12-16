@@ -1,7 +1,7 @@
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderBubble
-import DISFact.Assembly.LowOrderChainD4
+import DISFact.Assembly.LowOrderChainDirac
 
 /-!
 # Open one-loop tasks: the H5 clause `dimReg` as a theorem ([R.15c])
