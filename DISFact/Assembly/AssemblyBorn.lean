@@ -1,5 +1,12 @@
 import DISFact.Assembly.Coefficient
+import DISFact.Assembly.PartnerIdentity
+import DISFact.Graphs.PairChainDExamples
+import DISFact.Graphs.PairChainNest
+import DISFact.Graphs.PairFlow
+import DISFact.Graphs.BridgeCutSign
 import DISFact.Graphs.TreePdfCollins
+import Mathlib.Data.List.FinRange
+import Mathlib.MeasureTheory.Function.JacobianOneDim
 
 /-!
 # Born matching in P4
@@ -206,11 +213,361 @@ theorem bornHardPhotonTrace (Pplus x Q : ℝ) (i : StructFn) (d : ℂ)
   have hqm : (qm : ℂ) ≠ 0 := by
     rw [hqm_def]
     exact_mod_cast div_ne_zero (pow_ne_zero 2 hQ) (mul_ne_zero (mul_ne_zero two_ne_zero hx) hP)
-  rw [bornHardPhotonSplit_metric Pplus x Q i d hP hx hQ,
-    bornHardPhotonSplit_momenta Pplus qm, add_mul]
-  simp only [smul_mul_assoc, map_add, map_smul, smul_eq_mul, GE.D4.tr_two, GE.g_cvec, LC.dot,
-    mul_zero, zero_mul, add_zero, zero_add, mul_one, inner_zero_left, sub_zero,
-    Complex.ofReal_zero]
-  cases i <;> simp <;> field_simp <;> ring
+  have hmom : GE.D4.γ (GE.cvec ⟨Pplus, 0, 0⟩) * GE.D4.γ (GE.cvec ⟨0, qm, 0⟩) *
+      GE.D4.γ (GE.cvec ⟨Pplus, 0, 0⟩) =
+      (2 * (Pplus : ℂ) * qm) • GE.D4.γ (GE.cvec ⟨Pplus, 0, 0⟩) :=
+    bornHardPhotonSplit_momenta Pplus qm
+  have hv : GE.D4.g (GE.cvec ⟨0, qm, 0⟩) (GE.cvec ⟨1, 0, 0⟩) = (qm : ℂ) := by
+    change DiracModel4.g _ _ = _
+    simp [GE.g_cvec, LC.dot]
+  have hp : GE.D4.g (GE.cvec ⟨Pplus, 0, 0⟩) (GE.cvec ⟨1, 0, 0⟩) = 0 := by
+    change DiracModel4.g _ _ = _
+    simp [GE.g_cvec, LC.dot]
+  rw [bornHardPhotonSplit_metric Pplus x Q i d hP hx hQ, hmom, add_mul]
+  simp only [smul_mul_assoc, map_add, map_smul, smul_eq_mul, GE.D4.tr_two, hv, hp, mul_zero,
+    add_zero]
+  cases i <;> simp <;> field_simp [hqm, sub_ne_zero.mpr hd] <;> ring
+
+open _root_.DISFact.GE in
+/-- **[P4.h7.h6]** The canonical antiquark handbag selects the pair of target legs `0`, `1`
+and traverses the physical cut in the reverse fermion-flow direction. -/
+theorem antiHandbag_approxTerm_chain (f : Fin nf) (k : GE.Kin nf) (hk : k.pdf = none)
+    (R : GE.MomentumRouting (GE.antiHandbagB f)) :
+    let t := GE.Term.base k R
+    let u := addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))
+    approxTerm {0} t = Finsupp.single u 1 ∧ GE.pairChain u = some [1, 5, 3] := by
+  dsimp only
+  have ⟨hL, hR⟩ : quarkAttach (antiHandbagB f) {0} true = {0} ∧
+      quarkAttach (antiHandbagB f) {0} false = {1} := by
+    constructor <;> ext h <;> fin_cases h <;>
+      simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ,
+        true_and, Finset.mem_singleton] <;>
+      simp [CutGraph.isQuarkLike, FieldKind.dual]
+  constructor
+  · simp only [approxTerm, hL, hR, Finset.toList_singleton]
+  · let u := addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))
+    have hc : openChain (Term.base k R) = some [1, 5, 3] := by
+      simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
+        findField, List.finRange_succ, List.find?, List.filter, hk, FieldKind.dual]
+    have hu : openChain {u with pairProj := []} = some [1, 5, 3] :=
+      (openChain_congr _ (Term.base k R) rfl rfl).trans hc
+    change pairChain u = _
+    have hp : u.pairProj = [.quark 0 1] := rfl
+    simp only [pairChain, hp, hu]
+    rfl
+
+/-- **[P4.h7.h7]** The two canonical Born handbags each have `3! · 6!` labellings. -/
+theorem card_bornHandbagLabellings (f : Fin nf) :
+    (CtGraphs.labellings (handbag f)).card = Nat.factorial 3 * Nat.factorial 6 ∧
+    (CtGraphs.labellings (GE.antiHandbagB f)).card = Nat.factorial 3 * Nat.factorial 6 := by
+  constructor <;> apply CtGraphs.card_labellings_of_rigid
+  all_goals intro a b; fin_cases a <;> fin_cases b <;> simp [FieldKind.dual]
+
+/-- **[P4.h7.h8]** Relabelling preserves the external-leg test for a Born coefficient. -/
+theorem partonicTreeLegs_relabel {Γ : CutGraph nf} (a : Parton nf)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
+    partonicTreeLegs (Γ.relabel σV σH) a ↔ partonicTreeLegs Γ a := by
+  let p (h : Fin Γ.g.nH) := Γ.g.kind (Γ.g.vtx h) == .target
+  let g (h : Fin Γ.g.nH) := (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))
+  have hp := ((Equiv.Perm.map_finRange_perm σH.symm).filter p).map g
+  have he := Multiset.coe_eq_coe.mpr hp
+  simp only [List.filter_map, List.map_map, Function.comp_def] at he
+  unfold partonicTreeLegs
+  simpa [CutGraph.relabel, p, g] using congrArg
+    (fun m : Multiset (FieldKind nf × Bool) => m = {(a.toField, true), (a.toField.dual, false)}) he
+
+/-- **[P4.h7.h9]** For the canonical quark and antiquark handbags, summing the labelled
+partonic endpoints cancels the factorials in each endpoint weight. -/
+theorem sum_bornHandbagLabellings_delta (th : QCDTheory) (f : Fin th.nf) (i : StructFn) :
+    let c := (th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1)
+    (∑ Γ ∈ CtGraphs.labellings (handbag f),
+      (PartonicEval.disTree th (.quark f) Γ i).delta) = c ∧
+    (∑ Γ ∈ CtGraphs.labellings (GE.antiHandbagB f),
+      (PartonicEval.disTree th (.antiquark f) Γ i).delta) = c := by
+  classical
+  dsimp only
+  have hsum (Γ : CutGraph th.nf) (hΓ : Γ.IsDIS) (a : Parton th.nf)
+      (ha : a = .quark f ∨ a = .antiquark f) (hlegs : partonicTreeLegs Γ a)
+      (hcard : (CtGraphs.labellings Γ).card = Γ.g.nV.factorial * Γ.g.nH.factorial) :
+      (∑ Γ' ∈ CtGraphs.labellings Γ, (PartonicEval.disTree th a Γ' i).delta) =
+        (th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1) := by
+    have hcon : ∀ Γ' ∈ CtGraphs.labellings Γ, (PartonicEval.disTree th a Γ' i).delta =
+        ((th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1)) /
+          ((Γ.g.nV.factorial : ℂ) * (Γ.g.nH.factorial : ℂ)) := by
+      intro Γ' hΓ'
+      simp only [CtGraphs.labellings, Finset.mem_image] at hΓ'
+      rcases hΓ' with ⟨⟨σV, σH⟩, -, rfl⟩
+      have hh := (partonicTreeLegs_relabel a σV σH).mpr hlegs
+      rw [PartonicEval.disTree.eq_def, if_pos ⟨hΓ.relabel σV σH, hh⟩]
+      rcases ha with rfl | rfl <;> cases i <;> norm_num [partonicTreeDelta, CutGraph.relabel]
+    rw [Finset.sum_congr rfl hcon, Finset.sum_const, hcard, nsmul_eq_mul, Nat.cast_mul]
+    have hv : (Γ.g.nV.factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
+    have hh : (Γ.g.nH.factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
+    field_simp
+  exact ⟨hsum _ (handbag_isDIS f) _ (Or.inl rfl) rfl (card_bornHandbagLabellings f).1,
+    hsum _ ((Set.Finite.mem_toFinset _).mp (BornCheck.antiHandbag_mem_disGraphs f)).1 _
+      (Or.inr rfl) rfl (card_bornHandbagLabellings f).2⟩
+
+open _root_.DISFact.GE in
+/-- **[P4.h7.h10]** The two canonical projected Born pre-integrands use the target-line
+contraction at leading power. Both have target vertex `0`, with opposite chain orientations. -/
+theorem bornHandbag_preIntegrandD (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (handbag f)) (S : MomentumRouting (antiHandbagB f))
+    (H : HardSplit (handbag f)) (A : HardSplit (antiHandbagB f)) (η : ℝ) (d : ℂ) :
+    let t := addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k R))))
+    let u := addPair (.quark 0 1) (kGluonsExcept {0} ∅
+      (onShellHard (momProj {0} (Term.base k S))))
+    preIntegrandD t H η d = preIntegrandPPT t.factorTerm H η d [0, 2, 4] 0 ∧
+    preIntegrandD u A η d = preIntegrandPPT u.factorTerm A η d [1, 5, 3] 0 := by
+  intro t u
+  have ht : pairChain t = some [0, 2, 4] := by
+    apply pairChain_handbag_approxTerm f k hk R
+    rw [handbag_approxTerm, Finsupp.support_single _ one_ne_zero]
+    exact Finset.mem_singleton_self _
+  have hu : pairChain u = some [1, 5, 3] := (antiHandbag_approxTerm_chain f k hk S).2
+  constructor
+  · rw [preIntegrandD_of_pairProj t hk (List.cons_ne_nil _ _)]
+    exact preIntegrandPPD_of_pairOnTargets t _ 0 ht rfl rfl H η d
+  · rw [preIntegrandD_of_pairProj u hk (List.cons_ne_nil _ _)]
+    exact preIntegrandPPD_of_pairOnTargets u _ 0 hu rfl rfl A η d
+
+set_option maxHeartbeats 500000 in
+open _root_.DISFact.GE in
+/-- **[P4.h7.h11]** Both canonical Born hard matrices use the left, positive-energy
+cut slash. The two photon vertices contribute the same charge squared in either orientation. -/
+theorem bornHandbag_pairHardMatD (f : Fin nf) (t : Term (handbag f)) (u : Term (antiHandbagB f))
+    (ht : t.ins = fun _ => 1) (hu : u.ins = fun _ => 1)
+    (H : HardSplit (handbag f)) (A : HardSplit (antiHandbagB f))
+    (hH : H.dir = 0) (hA : A.dir = 0) (η : ℝ) (d : ℂ) (pm : PhotonMode)
+    (μT : Fin 6 → Fin 4) :
+    pairHardMatD t H η d pm [0, 2, 4] μT = (t.kin.charge f : ℂ) ^ 2 •
+      CtGraphs.photonChainMat d (cvec t.kin.projectorP) (cvec (t.propMom 2 H.loops)) pm ∧
+    pairHardMatD u A η d pm [1, 5, 3] μT = (u.kin.charge f : ℂ) ^ 2 •
+      CtGraphs.photonChainMat d (cvec u.kin.projectorP) (cvec (u.propMom 2 A.loops)) pm := by
+  have hl : ∀ h, ltCoeff t H.dir h = 0 := fun _ => by simp [ltCoeff, hH]
+  have hla : ∀ h, ltCoeff u A.dir h = 0 := fun _ => by simp [ltCoeff, hA]
+  have hg : innerGluonReps (Γ := handbag f) = [] ∧ tgtGluonReps (Γ := handbag f) = [] := by
+    simp (config := {decide := true}) [innerGluonReps, tgtGluonReps, gluonReps,
+      List.finRange_succ]
+  have hga : innerGluonReps (Γ := antiHandbagB f) = [] ∧
+      tgtGluonReps (Γ := antiHandbagB f) = [] := by
+    simp (config := {decide := true}) [innerGluonReps, tgtGluonReps, gluonReps,
+      List.finRange_succ, FieldKind.dual]
+  constructor <;> cases pm <;>
+    simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hg, hga, chainElemsD,
+      quarkLineD, vertexLineD, ctVertexLineD, ht, hu, matLine, fone, fmul, fsmul, momLine, hl, hla,
+      Canon.isCut, FieldKind.dual, findField, Model.SM.lineRule, hList, List.finRange_succ,
+      Chain.sideConj] <;>
+    first
+    | rw [CtGraphs.flatMatD_metric_lT, CtGraphs.photonChainMat, smul_smul]
+    | rw [CtGraphs.flatMatD_momenta_lT, CtGraphs.photonChainMat]
+  all_goals
+    congr 1
+    ring_nf
+    norm_num [Complex.I_sq] <;> ring
+
+open MeasureTheory Set in
+/-- **[P4.h7.h12]** At fixed nonzero transverse momentum, the exact Born cut maps the
+two plus branches onto the full target minus integration domain up to one null point. -/
+theorem integral_bornCutMinus (w c : ℝ) (hw : w ≠ 0) (g : ℝ → ℂ) :
+    (∫ p : ℝ, |w * (-(p ^ 2)⁻¹)| • g (w * p⁻¹ + c)) = ∫ m : ℝ, g m := by
+  let f (p : ℝ) := w * p⁻¹ + c
+  have himage : f '' ({0}ᶜ : Set ℝ) = ({c}ᶜ : Set ℝ) := by
+    ext m
+    simp only [mem_image, mem_compl_iff, mem_singleton_iff]
+    constructor
+    · rintro ⟨p, hp, rfl⟩ he
+      exact mul_ne_zero hw (inv_ne_zero hp) (add_left_injective c (by simpa [f] using he))
+    · intro hm
+      have hmc : m - c ≠ 0 := sub_ne_zero.mpr hm
+      refine ⟨w / (m - c), div_ne_zero hw hmc, ?_⟩
+      dsimp [f]
+      rw [inv_div]
+      field_simp
+      <;> ring
+  have hjac := integral_image_eq_integral_abs_deriv_smul
+    (f := f) (f' := fun p => w * (-(p ^ 2)⁻¹))
+    (measurableSet_singleton (0 : ℝ)).compl
+    (fun p hp => (((hasDerivAt_inv (by simpa using hp)).const_mul w).add_const c).hasDerivWithinAt)
+    (fun p _ r _ he => inv_injective (mul_left_cancel₀ hw (add_right_cancel he))) g
+  have hae (m : ℝ) : ({m}ᶜ : Set ℝ) =ᵐ[(volume : Measure ℝ)] univ := by
+    rw [ae_eq_univ, compl_compl, measure_singleton]
+  rwa [himage, setIntegral_congr_set (hae c), setIntegral_congr_set (hae 0),
+    setIntegral_univ, setIntegral_univ, eq_comm] at hjac
+
+open _root_.DISFact.GE in
+/-- **[P4.h7.h13]** The leading hard cut and the projected hard matrix give the
+Born endpoint weight times `StructFn.weight`, before the graph factorial. -/
+theorem bornHardMatrix_cut_weight (Pplus x Q : ℝ) (i : StructFn) (d e : ℂ)
+    (hP : Pplus ≠ 0) (hx : x ≠ 0) (hQ : Q ≠ 0) (hd : d ≠ 2) :
+    let qm := Q ^ 2 / (2 * x * Pplus)
+    let P := cvec ⟨Pplus, 0, 0⟩
+    let v := cvec ⟨0, qm, 0⟩
+    let n := cvec ⟨1, 0, 0⟩
+    let ab := photonSplit d ⟨Pplus, 0, 0⟩ ⟨-(x * Pplus), qm, 0⟩ Q i
+    let M := (-ab.1) • CtGraphs.photonChainMat d P v .metric +
+      ab.2 • CtGraphs.photonChainMat d P v .momenta
+    ((Real.pi : ℂ) / qm) * (1 / (4 * Real.pi : ℂ)) *
+      Matrix.trace ((e ^ 2 • M) * ((1 / 2 : ℂ) • D4.γ n)) =
+        (i.weight x : ℂ) * (e ^ 2 * (if i = .F1 then 1 / 2 else 1)) := by
+  have ht := bornHardPhotonTrace Pplus x Q i d hP hx hQ hd
+  dsimp only at ht ⊢
+  have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_pos.ne'
+  have hqm : ((Q ^ 2 / (2 * x * Pplus) : ℝ) : ℂ) ≠ 0 := by
+    exact_mod_cast div_ne_zero (pow_ne_zero 2 hQ) (mul_ne_zero (mul_ne_zero two_ne_zero hx) hP)
+  simp only [smul_mul_assoc, mul_smul_comm, Matrix.trace_smul, smul_eq_mul,
+    CtGraphs.photonChainMat]
+  have htrace (M : Matrix (Fin 4) (Fin 4) ℂ) : Matrix.trace M = D4.tr M := rfl
+  simp only [htrace, show D4.γ = DiracModel4.γ from rfl] at ht ⊢
+  convert congrArg (fun z : ℂ => e ^ 2 * z) ht using 1
+  · field_simp [hπ, hqm]
+    ring
+  · cases i <;> simp [StructFn.weight] <;> ring
+
+open MeasureTheory in
+/-- **[P4.h7.h14]** For an integrable Born integrand, the exact cut Jacobian transforms
+the plus and transverse integral into the target minus and transverse slices. -/
+theorem integral_bornCut_slices (c : ℝ) (g : ℝ → EuclideanSpace ℝ (Fin 2) → ℂ)
+    (hg : Integrable (fun p : ℝ × EuclideanSpace ℝ (Fin 2) =>
+      |‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| • g (‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c) p.2)) :
+    (∫ p : ℝ × EuclideanSpace ℝ (Fin 2),
+      |‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| • g (‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c) p.2) =
+      ∫ v : EuclideanSpace ℝ (Fin 2), ∫ m : ℝ, g m v := by
+  rw [Measure.volume_eq_prod] at hg ⊢
+  rw [integral_prod_symm _ hg]
+  apply integral_congr_ae
+  have hv : ∀ᵐ v : EuclideanSpace ℝ (Fin 2), v ≠ 0 := by
+    rw [ae_iff]
+    simp
+  filter_upwards [hv] with v hv
+  exact integral_bornCutMinus _ c (div_ne_zero (pow_ne_zero 2 (norm_ne_zero_iff.mpr hv))
+    two_ne_zero) (g · v)
+
+set_option maxHeartbeats 600000 in
+open _root_.DISFact.GE in
+/-- **[P4.h7.h15]** The spin sum in each canonical projected pre-integrand contracts the
+hard matrix with `γ⁻/2` and the target with `γ⁺/2` in the Collins index order for that parton. -/
+theorem bornHandbag_preIntegrandPPT (f : Fin nf) (t : Term (handbag f)) (u : Term (antiHandbagB f))
+    (ht : t.ins = fun _ => 1) (hu : u.ins = fun _ => 1)
+    (htp : t.pairProj = [.quark 0 1]) (hup : u.pairProj = [.quark 0 1])
+    (H : HardSplit (handbag f)) (A : HardSplit (antiHandbagB f))
+    (hH : H.dir = 0) (hA : A.dir = 0) (η : ℝ) (d : ℂ) :
+    let gp := (1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)
+    let bornMatrix (k : Kin nf) (p : LC) :=
+      let ab := photonSplit d k.projectorP k.q k.Q k.i
+      (-ab.1) • ((k.charge f : ℂ) ^ 2 •
+        CtGraphs.photonChainMat d (cvec k.projectorP) (cvec p) .metric) +
+        ab.2 • ((k.charge f : ℂ) ^ 2 •
+          CtGraphs.photonChainMat d (cvec k.projectorP) (cvec p) .momenta)
+    let bornTrace (k : Kin nf) (p : LC) :=
+      Matrix.trace (bornMatrix k p * ((1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)))
+    let label : ℂ := 1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ))
+    preIntegrandPPT t H η d [0, 2, 4] 0 = label *
+      ∑ σ ∈ Finset.univ.filter (fun σ : Assign (handbag f) => tgtSpinOnly σ),
+        colorFactorD t σ * targetFactor t σ H.loops 0 *
+          (bornTrace t.kin (t.propMom 2 H.loops) *
+            gp (spin4 (FieldKind.antiquark f) (σ 1).1) (spin4 (FieldKind.quark f) (σ 0).1)) ∧
+    preIntegrandPPT u A η d [1, 5, 3] 0 = label *
+      ∑ σ ∈ Finset.univ.filter (fun σ : Assign (antiHandbagB f) => tgtSpinOnly σ),
+        colorFactorD u σ * targetFactor u σ A.loops 0 *
+          (bornTrace u.kin (u.propMom 2 A.loops) *
+            gp (spin4 (FieldKind.antiquark f) (σ 0).1) (spin4 (FieldKind.quark f) (σ 1).1)) := by
+  intro gp bornMatrix bornTrace label
+  have hm pm μT := bornHandbag_pairHardMatD f t u ht hu H A hH hA η d pm μT
+  have hcl : closedFermionLoops (Γ := handbag f) = 0 := by
+    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ, Canon.isCut]
+  have hcla : closedFermionLoops (Γ := antiHandbagB f) = 0 := by
+    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ, Canon.isCut, FieldKind.dual]
+  constructor
+  · simp only [preIntegrandPPT, htp, hcl, pow_zero, mul_one, List.head?_cons,
+      List.getLast?_cons_cons, List.getLast?_singleton]
+    refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
+    let μT (h : Fin 6) := spin4 ((handbag f).g.field h) (σ h).1
+    rw [(hm .metric μT).1, (hm .momenta μT).1]
+    refine congrArg (fun z => colorFactorD t σ * targetFactor t σ H.loops 0 * z) ?_
+    rw [show pairFlow (.quark 0 1 : PairProj (handbag f)) = .quark 0 1 from rfl]
+    have h4 : quarkLineMat t H.loops η 4 = 1 := by
+      change t.ins 1 * 1 * t.ins 4 = 1
+      simp only [ht, mul_one]
+    have h0 : quarkLineMat t H.loops η 0 = 1 := by
+      change t.ins 3 * 1 * t.ins 0 = 1
+      simp only [ht, mul_one]
+    have hs := sum_pairSpinFactor_update t H.loops η μT
+      (bornMatrix t.kin (t.propMom 2 H.loops)) 0 1
+      (by change (4 : Fin 6) ≠ 3; decide) (by change (1 : Fin 6) ≠ 4; decide)
+      (by change (1 : Fin 6) ≠ 3; decide) (by change (0 : Fin 6) ≠ 4; decide)
+      (by change (0 : Fin 6) ≠ 3; decide)
+    change quarkLineMat t H.loops η ((handbag f).g.pair 1) = 1 at h4
+    rw [h4, h0, one_mul, mul_one] at hs
+    exact hs
+  · simp only [preIntegrandPPT, hup, hcla, pow_zero, mul_one, List.head?_cons,
+      List.getLast?_cons_cons, List.getLast?_singleton]
+    refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
+    let μT (h : Fin 6) := spin4 ((antiHandbagB f).g.field h) (σ h).1
+    rw [(hm .metric μT).2, (hm .momenta μT).2]
+    refine congrArg (fun z => colorFactorD u σ * targetFactor u σ A.loops 0 * z) ?_
+    have h3 : quarkLineMat u A.loops η ((antiHandbagB f).g.pair 0) = 1 := by
+      change u.ins 0 * 1 * u.ins 3 = 1
+      simp only [hu, mul_one]
+    have h1 : quarkLineMat u A.loops η 1 = 1 := by
+      change u.ins 4 * 1 * u.ins 1 = 1
+      simp only [hu, mul_one]
+    have hs := sum_pairSpinFactor_pairFlow_of_antiquark u A.loops η μT
+      (bornMatrix u.kin (u.propMom 2 A.loops)) 0 1 f rfl
+      (by change (3 : Fin 6) ≠ 4; decide) (by change (0 : Fin 6) ≠ 3; decide)
+      (by change (0 : Fin 6) ≠ 4; decide) (by change (1 : Fin 6) ≠ 3; decide)
+      (by change (1 : Fin 6) ≠ 4; decide)
+    rw [h3, h1, one_mul, mul_one] at hs
+    exact hs
+
+open _root_.DISFact.GE in
+/-- **[P4.h7.h16]** The canonical Born amplitudes read the target momenta and labels in
+left–right order, with the right momentum directed into the target in both cases. -/
+theorem bornHandbag_targetFactor (f : Fin nf) (t : Term (handbag f)) (u : Term (antiHandbagB f))
+    (ht : t.blobMap = none) (hu : u.blobMap = none)
+    (L : FullLoop (handbag f)) (K : FullLoop (antiHandbagB f))
+    (σ : Assign (handbag f)) (τ : Assign (antiHandbagB f)) :
+    targetFactor t σ L 0 = t.kin.T.amp [(.quark f, true), (.antiquark f, false)]
+      ![t.vertexMom 0 L, lcNeg (t.vertexMom 1 L)]
+      (Fin.cons (σ 0).1 (Fin.cons (σ 1).1 finZeroElim))
+      (Fin.cons (toColorIdx _ (σ 0).2) (Fin.cons (toColorIdx _ (σ 1).2) finZeroElim)) ∧
+    targetFactor u τ K 0 = u.kin.T.amp [(.antiquark f, true), (.quark f, false)]
+      ![u.vertexMom 0 K, lcNeg (u.vertexMom 1 K)]
+      (Fin.cons (τ 0).1 (Fin.cons (τ 1).1 finZeroElim))
+      (Fin.cons (toColorIdx _ (τ 0).2) (Fin.cons (toColorIdx _ (τ 1).2) finZeroElim)) := by
+  have ht' : targetFactorEdges t 0 = [0, 1] := by
+    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
+  have hu' : targetFactorEdges u 0 = [0, 1] := by
+    simp (config := {decide := true}) [targetFactorEdges, hList, List.finRange_succ] <;> rfl
+  constructor
+  · rw [targetFactor, ht']
+    simp only [targetFactorOn, ht, reduceCtorEq, ↓reduceIte]
+    congr 1
+    all_goals funext j; fin_cases j <;> rfl
+  · rw [targetFactor, hu']
+    simp only [targetFactorOn, hu, reduceCtorEq, ↓reduceIte]
+    congr 1
+    all_goals funext j; fin_cases j <;> rfl
+
+/-- **[P4.h8.h1]** On the factorized side at order one, the Born coefficients evaluate the
+bare PDFs at Bjorken `x`. The order-zero `Z` is the identity, so the PDF at this order
+has no MS-bar insertion. -/
+theorem conv_coeff_tree_pdfRenEps_one (ren : MSbarScheme th D) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (i : StructFn) (x μf μr rr rf : ℝ) (ε : ℂ) :
+    (∑ a, conv (coeff ren 0 i a rr rf) (ren.pdfRenEps T 1 a μf μr ε) x) =
+      ∑ a, (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th a Γ i).delta) *
+        ren.pdfBare T 1 a μr ε x := by
+  classical
+  refine Finset.sum_congr rfl fun a _ => ?_
+  simp [coeff_tree_eq_delta, conv]
+  rw [ren.pdfRenEps_of_lt_two T (by decide), Finset.sum_eq_single a]
+  · simp [hren.Z_zero, conv_deltaOne]
+  · intro b _ hab
+    simp [hren.Z_zero, Ne.symm hab, conv_zero]
+  · simp
 
 end DISFact

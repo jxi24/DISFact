@@ -149,14 +149,14 @@ H.B1 | DISFact.BornCheck.born_metric_eq_pdf_after_cut | BornCheck.lean:239 | Mul
 H.B1 | DISFact.BornCheck.born_check | BornCheck.lean:263 | [TODO-def] Born normalization check (Q-G5, Q-G8)
 R.15c.1.h134 | DISFact.GE.spin0 | BridgeColor.lean:27 | Zero spin label of a species
 R.15c.1.h134 | DISFact.GE.spin4_eq_zero_iff | BridgeColor.lean:36 | `spin4` vanishes exactly at the zero label
-R.15c.1.h134 | DISFact.GE.spin4_spin0 | BridgeColor.lean:40 | 
+R.15c.1.h134 | DISFact.GE.spin4_spin0 | BridgeColor.lean:40 |
 R.15c.1.h135 | DISFact.GE.tgtProj | BridgeColor.lean:45 | Projection onto target-spin assignments
-R.15c.1.h135 | DISFact.GE.tgtProj_snd | BridgeColor.lean:49 | 
-R.15c.1.h135 | DISFact.GE.tgtProj_of_target | BridgeColor.lean:53 | 
+R.15c.1.h135 | DISFact.GE.tgtProj_snd | BridgeColor.lean:49 |
+R.15c.1.h135 | DISFact.GE.tgtProj_of_target | BridgeColor.lean:53 |
 R.15c.1.h135 | DISFact.GE.tgtSpinOnly_tgtProj | BridgeColor.lean:58 | The projection lands in the target-spin assignments [GE.E25a]
 R.15c.1.h135 | DISFact.GE.tgtProj_eq_self | BridgeColor.lean:64 | and is the identity on them
 R.15c.1.h136 | DISFact.GE.colorFactorD_congr | BridgeColor.lean:72 | The colour factor [GE.E25] reads the colour labels only
-R.15c.1.h136 | DISFact.GE.colorFactorD_tgtProj | BridgeColor.lean:78 | 
+R.15c.1.h136 | DISFact.GE.colorFactorD_tgtProj | BridgeColor.lean:78 |
 R.15c.1.h136 | DISFact.GE.targetFactor_tgtProj | BridgeColor.lean:83 | The target factor [GE.E11] reads the target's labels only
 R.15c.1.h137 | DISFact.GE.vertexDirac | BridgeColor.lean:100 | Dirac/Lorentz part of a vertex factor [GE.E9]
 R.15c.1.h137 | DISFact.GE.vertexColor | BridgeColor.lean:133 | Colour part of a vertex factor
@@ -169,8 +169,8 @@ R.15c.1.h141 | DISFact.GE.vertexFactor_eq_mul | BridgeColor.lean:230 | Vertex fa
 R.15c.1.h142 | DISFact.GE.diracBody | BridgeColor.lean:258 | Dirac/Lorentz body of [GE.E13] at an assignment
 R.15c.1.h142 | DISFact.GE.diracSum | BridgeColor.lean:266 | Dirac sum at a target-spin assignment `σ`
 R.15c.1.h142 | DISFact.GE.preIntegrand_eq_colorSplit | BridgeColor.lean:274 | Colour × spin split of [GE.E13] (layer (b2) of the `d = 4` bridge)
-R.15c.1.h143 | DISFact.GE.openChain_spec | BridgeColor.lean:326 | In the scope of [GE.E24] (one open chain)
-R.15c.1.h143 | DISFact.GE.preIntegrandD_four_eq_of_dirac | BridgeColor.lean:347 | The `d = 4` bridge from the Dirac identity (single-chain DIS terms)
+R.15c.1.h143 | DISFact.GE.openChain_spec | BridgeColor.lean:329 | In the scope of [GE.E24] (one open chain)
+R.15c.1.h143 | DISFact.GE.preIntegrandD_four_eq_of_dirac | BridgeColor.lean:350 | The `d = 4` bridge from the Dirac identity (single-chain DIS terms)
 R.15c.1.h144 | DISFact.GE.antiHandbagB | BridgeCutSign.lean:23 | The antiquark handbag
 R.15c.1.h145 | DISFact.GE.antiHandbag_flow_mom | BridgeCutSign.lean:29 | The fermion-flow momentum on the antiquark cut line is minus the positive-ene...
 R.15c.1.h144 | DISFact.GE.antiHandbag_cut_slash | BridgeCutSign.lean:43 | Equal cut slashes at `d = 4` (old
@@ -1397,28 +1397,28 @@ R.15c.1.h120 | DISFact.GE.ppTModeD | RegionMatPoly.lean:170 | Photon-mode part o
 R.15c.1.h120 | DISFact.GE.ppNestAmpD | RegionMatPoly.lean:186 | Photon-mode amplitude of [GE.E26e]
 R.15c.1.h120 | DISFact.GE.ppNModeD | RegionMatPoly.lean:201 | Photon-mode part of [GE.E26e]
 R.15c.1.h120 | DISFact.GE.ppModeD | RegionMatPoly.lean:213 | Photon-mode part of [GE.E26c]
-R.15c.1.h120 | DISFact.GE.preIntegrandPPT_eq_modes | RegionMatPoly.lean:220 | [GE.E26d] is `−a` times its `−g` part plus `b` times its `P P` part
-R.15c.1.h120 | DISFact.GE.preIntegrandPPN_eq_modes | RegionMatPoly.lean:235 | [GE.E26e] is `−a` times its `−g` part plus `b` times its `P P` part
-R.15c.1.h120 | DISFact.GE.preIntegrandPPD_eq_modes | RegionMatPoly.lean:251 | [GE.E26c] is `−a` times its `−g` part plus `b` times its `P P` part
-R.15c.1.h120 | DISFact.GE.openChain_eq_none_of_pairProj | RegionMatPoly.lean:265 | A term with a pair projection has no open chain [GE.E24]
-R.15c.1.h120 | DISFact.GE.openChains_eq_none_of_pairProj | RegionMatPoly.lean:276 | A term with a pair projection has no open chains [GE.E24n]
-R.15c.1.h120 | DISFact.GE.preIntegrandD_eq_PPD | RegionMatPoly.lean:286 | The pre-integrand [GE.E26] of a DIS term with a pair projection is [GE.E26c]
-R.15c.1.h121 | DISFact.GE.ppDeg | RegionMatPoly.lean:296 | Degree bound of a pair-projected term
-R.15c.1.h122 | DISFact.GE.chs_short | RegionMatPoly.lean:303 | The gluon choices of [GE.E24l] (inner gluon terms [GE.E23a], target gluons [G...
-R.15c.1.h123 | DISFact.GE.len_foldr_sublist | RegionMatPoly.lean:335 | The product of a sublist of the chain factors [GE.E24f] has words of length `...
-R.15c.1.h124 | DISFact.GE.list_sum_smul_apply | RegionMatPoly.lean:347 | Matrix entries of a list sum of scalar multiples
-R.15c.1.h124 | DISFact.GE.polyLE_flatMatD | RegionMatPoly.lean:355 | Entries of a flat-line reduction are polynomial in `d` at `dir = 0`, `l_reg²...
-R.15c.1.h124 | DISFact.GE.polyLE_pairHardMatD | RegionMatPoly.lean:368 | Entries of the hard matrix [GE.E24x] are polynomial in `d` of degree `≤ 18 |hs|`
-R.15c.1.h125 | DISFact.GE.len_pairPieceLines | RegionMatPoly.lean:380 | The pieces [GE.E24z2] have words of length `≤ 36 |hs| + 2`
-R.15c.1.h125 | DISFact.GE.length_pairPieceLines_le | RegionMatPoly.lean:401 | There are at most `|cs| + 2` pieces [GE.E24z2]
-R.15c.1.h125 | DISFact.GE.polyLE_pairNestAmpD | RegionMatPoly.lean:414 | The amplitude [GE.E24z4] is polynomial in `d`
-R.15c.1.h125 | DISFact.GE.polyLE_ppNestAmpD | RegionMatPoly.lean:449 | The photon-mode amplitude [R.15c.1.h120] of [GE.E26e] is polynomial in `d` of...
-R.15c.1.h125 | DISFact.GE.polyLE_ppModeD | RegionMatPoly.lean:465 | The photon-mode parts [R.15c.1.h120] of [GE.E26c] are polynomial in `d` at `d...
-R.15c.1.h126 | DISFact.GE.regionPiece | RegionMatPoly.lean:494 | Pieces of the `ε`-split of a pair-projected term
-R.15c.1.h126 | DISFact.GE.preIntegrandD_eq_split_region | RegionMatPoly.lean:502 | The pre-integrand of a pair-projected term is a finite `ε`-split
-R.15c.1.h132 | DISFact.GE.regionPiece_eq_sum | RegionMatPoly.lean:515 | Interpolation form of the pieces
-R.15c.1.h130 | DISFact.GE.photonWeight_eq_split | RegionMatPoly.lean:525 | The photon weight [GE.E7] is the projector split [GE.E23b]
-R.15c.1.h131 | DISFact.GE.sum_photonWeight_mul | RegionMatPoly.lean:534 | Photon layer of [GE.E13]
+R.15c.1.h120 | DISFact.GE.preIntegrandPPT_eq_modes | RegionMatPoly.lean:221 | [GE.E26d] is `−a` times its `−g` part plus `b` times its `P P` part
+R.15c.1.h120 | DISFact.GE.preIntegrandPPN_eq_modes | RegionMatPoly.lean:236 | [GE.E26e] is `−a` times its `−g` part plus `b` times its `P P` part
+R.15c.1.h120 | DISFact.GE.preIntegrandPPD_eq_modes | RegionMatPoly.lean:252 | [GE.E26c] is `−a` times its `−g` part plus `b` times its `P P` part
+R.15c.1.h120 | DISFact.GE.openChain_eq_none_of_pairProj | RegionMatPoly.lean:266 | A term with a pair projection has no open chain [GE.E24]
+R.15c.1.h120 | DISFact.GE.openChains_eq_none_of_pairProj | RegionMatPoly.lean:277 | A term with a pair projection has no open chains [GE.E24n]
+R.15c.1.h120 | DISFact.GE.preIntegrandD_eq_PPD | RegionMatPoly.lean:287 | The pre-integrand [GE.E26] of a DIS term with a pair projection is [GE.E26c]
+R.15c.1.h121 | DISFact.GE.ppDeg | RegionMatPoly.lean:297 | Degree bound of a pair-projected term
+R.15c.1.h122 | DISFact.GE.chs_short | RegionMatPoly.lean:304 | The gluon choices of [GE.E24l] (inner gluon terms [GE.E23a], target gluons [G...
+R.15c.1.h123 | DISFact.GE.len_foldr_sublist | RegionMatPoly.lean:336 | The product of a sublist of the chain factors [GE.E24f] has words of length `...
+R.15c.1.h124 | DISFact.GE.list_sum_smul_apply | RegionMatPoly.lean:348 | Matrix entries of a list sum of scalar multiples
+R.15c.1.h124 | DISFact.GE.polyLE_flatMatD | RegionMatPoly.lean:356 | Entries of a flat-line reduction are polynomial in `d` at `dir = 0`, `l_reg²...
+R.15c.1.h124 | DISFact.GE.polyLE_pairHardMatD | RegionMatPoly.lean:369 | Entries of the hard matrix [GE.E24x] are polynomial in `d` of degree `≤ 18 |hs|`
+R.15c.1.h125 | DISFact.GE.len_pairPieceLines | RegionMatPoly.lean:381 | The pieces [GE.E24z2] have words of length `≤ 36 |hs| + 2`
+R.15c.1.h125 | DISFact.GE.length_pairPieceLines_le | RegionMatPoly.lean:402 | There are at most `|cs| + 2` pieces [GE.E24z2]
+R.15c.1.h125 | DISFact.GE.polyLE_pairNestAmpD | RegionMatPoly.lean:415 | The amplitude [GE.E24z4] is polynomial in `d`
+R.15c.1.h125 | DISFact.GE.polyLE_ppNestAmpD | RegionMatPoly.lean:450 | The photon-mode amplitude [R.15c.1.h120] of [GE.E26e] is polynomial in `d` of...
+R.15c.1.h125 | DISFact.GE.polyLE_ppModeD | RegionMatPoly.lean:466 | The photon-mode parts [R.15c.1.h120] of [GE.E26c] are polynomial in `d` at `d...
+R.15c.1.h126 | DISFact.GE.regionPiece | RegionMatPoly.lean:497 | Pieces of the `ε`-split of a pair-projected term
+R.15c.1.h126 | DISFact.GE.preIntegrandD_eq_split_region | RegionMatPoly.lean:505 | The pre-integrand of a pair-projected term is a finite `ε`-split
+R.15c.1.h132 | DISFact.GE.regionPiece_eq_sum | RegionMatPoly.lean:518 | Interpolation form of the pieces
+R.15c.1.h130 | DISFact.GE.photonWeight_eq_split | RegionMatPoly.lean:528 | The photon weight [GE.E7] is the projector split [GE.E23b]
+R.15c.1.h131 | DISFact.GE.sum_photonWeight_mul | RegionMatPoly.lean:537 | Photon layer of [GE.E13]
 GE.E33y | DISFact.CutGraph.relabel | RelabelValue.lean:13 | Relabelling of a cut graph by a permutation `σV` of the vertices and `σH` of...
 GE.E33ab.h8 | DISFact.CutGraph.halfEdgesAt_relabel | RelabelValue.lean:27 | The half-edges at a vertex of a relabelled graph are the images of those at t...
 GE.E33ab.h2 | DISFact.CutGraph.IsPDF.relabel | RelabelValue.lean:46 | Relabelling preserves the PDF membership conditions
@@ -1526,91 +1526,91 @@ GE.E33w.h22 | DISFact.GE.treeIdx | TreePdfCollins.lean:332 | Label of a half-edg
 GE.E33w.h23 | DISFact.GE.colorFactorD_pdfTree_quark | TreePdfCollins.lean:342 | The colour factor [GE.E25] of the quark tree graph
 GE.E33w.h24 | DISFact.GE.sum_pdfTree_quark | TreePdfCollins.lean:362 | The sum over index assignments [GE.E26a] of the quark tree graph is the densi...
 GE.E33w.h26 | DISFact.GE.preIntegrandD_pdfTree_quark | TreePdfCollins.lean:442 | The pre-integrand [GE.E26] of the quark tree graph
-GE.E33w.h25 | DISFact.GE.integral_fun_unique_pdfTree | TreePdfCollins.lean:467 | Integral over functions on a one-point type
-GE.E33w.h27 | DISFact.GE.termEvalDAt_pdfTree_quark | TreePdfCollins.lean:475 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the quar...
-GE.E33w.h28 | DISFact.GE.integral_pin_pdfTree | TreePdfCollins.lean:496 | Integral against the pinned measure [GE.E31a] on a one-point type
-GE.E33w | DISFact.GE.pdfGraphValue_pdfTree_quark | TreePdfCollins.lean:508 | The [G.36] value of the quark tree graph in correlator form
-GE.E33x.h1 | DISFact.GE.pdfChain_pdfTree_antiquark | TreePdfCollins.lean:529 | The PDF chain of the antiquark tree graph [GE.E32]
-GE.E33x.h2 | DISFact.GE.pdfMatD_pdfTree_antiquark | TreePdfCollins.lean:538 | The PDF chain matrix of the antiquark tree graph is the operator's `s γ⁺/2` [...
-GE.E33x.h3 | DISFact.GE.targetFactor_pdfTree_antiquark | TreePdfCollins.lean:549 | The target factor [GE.E11] of the antiquark tree graph
-GE.E33x.h4 | DISFact.GE.colorFactorD_pdfTree_antiquark | TreePdfCollins.lean:573 | The colour factor [GE.E25] of the antiquark tree graph
-GE.E33x.h5 | DISFact.GE.sum_pdfTree_antiquark | TreePdfCollins.lean:594 | The sum over index assignments [GE.E26a] of the antiquark tree graph, with th...
-GE.E33x.h6 | DISFact.GE.preIntegrandD_pdfTree_antiquark | TreePdfCollins.lean:679 | The pre-integrand [GE.E26] of the antiquark tree graph
-GE.E33x.h7 | DISFact.GE.termEvalDAt_pdfTree_antiquark | TreePdfCollins.lean:710 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the anti...
-GE.E33x.h8 | DISFact.GE.pdfGraphValue_pdfTree_antiquark_of | TreePdfCollins.lean:734 | The [G.36] value of the antiquark tree graph in correlator form , for the den...
-GE.E33x | DISFact.GE.pdfGraphValue_pdfTree_antiquark | TreePdfCollins.lean:760 | The [G.36] value of the antiquark tree graph in correlator form
-GE.E33aa.h1 | DISFact.GE.pdfTree_vertex_inj | TreePdfCollins.lean:769 | A vertex of the tree graph is determined by its kind and its side
-GE.E33aa.h2 | DISFact.GE.pdfTree_halfEdge_inj | TreePdfCollins.lean:776 | A half-edge of the tree graph is determined by its vertex and the vertex of i...
-GE.E33aa.h3 | DISFact.GE.relabel_pdfTree_injective | TreePdfCollins.lean:785 | The tree graph has no automorphism
-GE.E33aa | DISFact.GE.card_pdfTreeLabellings | TreePdfCollins.lean:809 | The tree graph has `3!·6!` distinct labellings (it has no automorphism
-GE.E33ac.h1 | DISFact.GE.nV_of_mem_pdfGraphs_zero | TreePdfCollins.lean:818 | An order-0 PDF graph has three vertices
-GE.E33ab.h10 | DISFact.GE.loopCoeff_relabel_pdfTree | TreePdfCollins.lean:855 | Loop coefficients of the routing of a labelling of the tree graph
-GE.E33ab.h11 | DISFact.GE.routing_relabel_pdfTree_coeff | TreePdfCollins.lean:865 | The routing of a labelling of the tree graph [GE.7]
-GE.E33ab.t0 | DISFact.GE.relabelT_vtx | TreePdfCollins.lean:880 | [GE.E33ab.r1]–[GE.E33ab.r6] for the tree graph (`Fin 3`, `Fin 6`)
-GE.E33ab.t0 | DISFact.GE.relabelT_pair | TreePdfCollins.lean:884 | 
-GE.E33ab.t0 | DISFact.GE.relabelT_field | TreePdfCollins.lean:888 | 
-GE.E33ab.t0 | DISFact.GE.relabelT_kind | TreePdfCollins.lean:892 | 
-GE.E33ab.t0 | DISFact.GE.relabelT_side | TreePdfCollins.lean:896 | 
-GE.E33ab.t0 | DISFact.GE.relabelT_isCut | TreePdfCollins.lean:900 | 
-GE.E33ab.t1 | DISFact.GE.uniqueLoops_relabel_pdfTree | TreePdfCollins.lean:905 | A labelling of the tree graph has one loop
-GE.E33ab.t2 | DISFact.GE.hasCt_relabel_pdfTree | TreePdfCollins.lean:909 | A labelling of the tree graph has no counterterm vertex
-GE.E33ab.t3 | DISFact.GE.onShellInsertion_relabel_pdfTree | TreePdfCollins.lean:913 | No term of a labelling of the tree graph is an on-shell insertion
-GE.E33ab.t4 | DISFact.GE.cutReps_relabel_pdfTree | TreePdfCollins.lean:927 | A labelling of the tree graph has no cut line [GE.E14f]
-GE.E33ab.t5 | DISFact.GE.cutLoop_relabel_pdfTree | TreePdfCollins.lean:931 | No loop of a labelling of the tree graph is a solve loop [GE.E8]
-GE.E33ab.t6 | DISFact.GE.cutJac_relabel_pdfTree | TreePdfCollins.lean:936 | The cut Jacobian [GE.E14a] of a labelling of the tree graph is `1`
-GE.E33ab.t7 | DISFact.GE.uniqueFreeLoop_relabel_pdfTree | TreePdfCollins.lean:943 | The single free loop [GE.E14b] of a term of a labelling of the tree graph
-GE.E33ab.t8 | DISFact.GE.hardMap_relabel_pdfTree | TreePdfCollins.lean:949 | The momenta of the base term of a labelling of the tree graph [GE.E14m]
-GE.E33ab.t9 | DISFact.GE.unrelabel_coord_pdfTree | TreePdfCollins.lean:963 | The pull-back of a routing with coordinate `σH 3` has coordinate `3`
-GE.E33ab.t10 | DISFact.GE.hardShape_relabel_pdfTree | TreePdfCollins.lean:969 | A labelling of the tree graph has the tree shape [GE.E27g]
-GE.E33ab.t11 | DISFact.GE.pinPlus_relabel_pdfTree | TreePdfCollins.lean:975 | The loop of a labelling of the tree graph is pinned at `ℓ⁺ = ξP⁺` [GE.E31]
-GE.E33ab.t12 | DISFact.GE.lineMomentum_relabel_pdfTree | TreePdfCollins.lean:992 | Line momenta of a labelling of the tree graph
-GE.E33ab.t13 | DISFact.GE.pdfGraphValue_relabel_pdfTree_reduce | TreePdfCollins.lean:1006 | The value of a labelling of the tree graph as a `.tree` integral ([GE.E33w.h1...
-GE.E33ab.t14 | DISFact.GE.filter_hList_relabelT | TreePdfCollins.lean:1039 | Half-edges at a relabelled vertex of the tree graph filtered by species
-GE.E33ab.t15 | DISFact.GE.filter_hList_relabelT_single | TreePdfCollins.lean:1050 | [GE.E33ab.t14] when the tree has one half-edge of the species there
-GE.E33ab.t15 | DISFact.GE.filter_hList_relabelT_nil | TreePdfCollins.lean:1059 | [GE.E33ab.t14] when the tree has no half-edge of the species there
-GE.E33ab.t16 | DISFact.GE.findTarget_relabelT | TreePdfCollins.lean:1068 | The target of a labelling of the tree graph is `σV 0`
-GE.E33ab.t17 | DISFact.GE.isPdfOp_relabelT | TreePdfCollins.lean:1082 | The operator vertices of a labelling of the tree graph
-GE.E33ab.t17 | DISFact.GE.ops_relabelT | TreePdfCollins.lean:1089 | 
-GE.E33ab.t18 | DISFact.GE.col3_relabelT | TreePdfCollins.lean:1114 | The colour label of a half-edge of a labelling, for the transported assignmen...
-GE.E33ab.t18 | DISFact.GE.spin4_relabelT | TreePdfCollins.lean:1122 | The spin label, as [GE.E33ab.t18]
-GE.E33ab.t19 | DISFact.GE.pairColorFactor | TreePdfCollins.lean:1133 | The line factor of the colour factor [GE.E25] at a half-edge (the factor of t...
-GE.E33ab.t19 | DISFact.GE.pairColorFactor_mul_self | TreePdfCollins.lean:1146 | The line factor is `0` or `1`
-GE.E33ab.t20 | DISFact.GE.prod_filter_lt_pair | TreePdfCollins.lean:1153 | A product over one half-edge of each pair is the product over all half-edges,...
-GE.E33ab.t21 | DISFact.GE.findField_relabelT | TreePdfCollins.lean:1175 | `findField` [GE.E6a] at a relabelled vertex of the tree graph, one half-edge...
-GE.E33ab.t21 | DISFact.GE.findField_relabelT_nil | TreePdfCollins.lean:1184 | `findField` at a relabelled vertex, no half-edge of the species
-GE.E33ab.t21 | DISFact.GE.nextQuark_relabelT | TreePdfCollins.lean:1196 | The next quark line from a half-edge of a labelling of the tree graph
-GE.E33ab.t22 | DISFact.GE.pdfChain_relabel_pdfTree_quark | TreePdfCollins.lean:1208 | The PDF chain of a labelling of the quark tree graph
-GE.E33ab.t34 | DISFact.GE.pdfChain_relabel_pdfTree_antiquark | TreePdfCollins.lean:1265 | The PDF chain of a labelling of the antiquark tree graph
-GE.E33ab.t23 | DISFact.GE.closedFermionLoops_relabelT | TreePdfCollins.lean:1321 | A labelling of the tree graph has no closed fermion loop [GE.E12b]
-GE.E33ab.t24 | DISFact.GE.eikLinesD_relabelT | TreePdfCollins.lean:1336 | The eikonal propagators [GE.E32d] of a labelling of the tree graph
-GE.E33ab.t25 | DISFact.GE.pairColorFactor_relabelT | TreePdfCollins.lean:1352 | The line colour factor at a relabelled half-edge, for the transported assignment
-GE.E33ab.t25 | DISFact.GE.pairColorFactor_pair_pdfTree | TreePdfCollins.lean:1366 | The line colour factor of the tree graph is symmetric under `pair`
-GE.E33ab.t26 | DISFact.GE.prod_pairColorFactor_relabelT | TreePdfCollins.lean:1374 | The line part of the colour factor [GE.E25] of a labelling of the tree graph...
-GE.E33ab.t27 | DISFact.GE.vertexColorFactor | TreePdfCollins.lean:1397 | The vertex factor of the colour factor [GE.E25] at a vertex (the factor of th...
-GE.E33ab.t27 | DISFact.GE.colorFactorD_eq_prod | TreePdfCollins.lean:1431 | The colour factor [GE.E25] splits into vertex and line factors
-GE.E33ab.t28 | DISFact.GE.vertexColorFactor_relabelT_target | TreePdfCollins.lean:1441 | The vertex colour factor at the relabelled target
-GE.E33ab.t28 | DISFact.GE.vertexColorFactor_relabelT_op | TreePdfCollins.lean:1451 | The vertex colour factor at a relabelled operator vertex `v` (with Wilson-lin...
-GE.E33ab.t29 | DISFact.GE.colorFactorD_relabelT | TreePdfCollins.lean:1480 | The colour factor [GE.E25] of a labelling of the tree graph at the transporte...
-GE.E33ab.t29 | DISFact.GE.tgtSpinOnly_relabelT | TreePdfCollins.lean:1509 | The transported assignment carries spin labels only on the target's half-edge...
-GE.E33ab.t30 | DISFact.GE.filter_append_of_perm_pair | TreePdfCollins.lean:1524 | Filtering a list that is a permutation of `[a, b]`, `a` passing and `b` faili...
-GE.E33ab.t30 | DISFact.GE.targetFactorEdges_relabelT | TreePdfCollins.lean:1535 | The target legs of a labelling of the tree graph in PDF order [GE.E11]
-GE.E33ab.t31 | DISFact.GE.targetFactorOn_pair | TreePdfCollins.lean:1546 | The target amplitude on two legs [GE.E11] for a base term
-GE.E33ab.t32 | DISFact.GE.targetFactor_relabelT | TreePdfCollins.lean:1562 | The target factor [GE.E11] of a labelling of the tree graph at the transporte...
-GE.E33ab.t33 | DISFact.GE.pdfMatD_relabelT | TreePdfCollins.lean:1600 | The PDF chain matrix [GE.E32f] of a labelling of the tree graph with target-l...
-GE.E33ab.t35 | DISFact.GE.preIntegrandD_relabel_pdfTree | TreePdfCollins.lean:1648 | The pre-integrand [GE.E26a] of a labelling of the tree graph is the tree grap...
-GE.E33ab.t36 | DISFact.GE.termEvalDAt_pdfTree_eq | TreePdfCollins.lean:1732 | The value at fixed light-front variables [GE.E29] of the tree graph as a `k⁻`...
-GE.E33ab.t36 | DISFact.GE.termEvalDAt_relabel_pdfTree | TreePdfCollins.lean:1748 | The value at fixed light-front variables [GE.E29] of a labelling of the tree...
-GE.E33ab.t37 | DISFact.GE.pdfGraphValue_relabel_pdfTree | TreePdfCollins.lean:1779 | A labelling of the tree graph has the tree graph's [G.36] value (for a quark...
-GE.E33ab | DISFact.GE.pdfTreeLabellings_value | TreePdfCollins.lean:1797 | The labellings of the tree graph are order-0 PDF graphs with the tree graph's...
-GE.E33ac.h2 | DISFact.GE.pdfGraphValue_eq_zero_of_pdfChain_none | TreePdfCollins.lean:1810 | A PDF graph has zero value when its base terms have no PDF chain and their ro...
-GE.E33ac.h3 | DISFact.GE.pdfOp_halfEdges | TreePdfCollins.lean:1845 | A PDF operator has one non-eikonal leg and one eikonal leg
-GE.E33ac.h4 | DISFact.GE.hardDirs_eq_nil_of_operator_attachments | TreePdfCollins.lean:1873 | With only the two bivalent operators outside the target, an eikonal attachmen...
-GE.E33ac.h5 | DISFact.GE.pdfChain_none_of_target_eikonal | TreePdfCollins.lean:1923 | Two eikonal target legs exclude the quark chain
-GE.E33ac.h6 | DISFact.GE.mem_pdfTreeLabellings_of_bijective | TreePdfCollins.lean:1974 | Bijections preserving the tree's incidence, fields and cut identify a labelli...
-GE.E33ac | DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings | TreePdfCollins.lean:2027 | The other order-0 PDF graphs have value `0` (for a quark or an antiquark)
-GE.E33af | DISFact.GE.treePdfD_eq_pdfTree | TreePdfCollins.lean:2200 | The order-0 PDF is `3!·6!` times the value of the tree graph (for a quark or...
-GE.E33ad | DISFact.GE.treePdfD_quark_eq_collins | TreePdfCollins.lean:2218 | The order-0 quark PDF is Collins's definition (6.31) at lowest order (B30 Q2,...
-GE.E33ae | DISFact.GE.treePdfD_antiquark_eq_collins | TreePdfCollins.lean:2226 | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order (B30...
+GE.E33w.h25 | DISFact.GE.integral_fun_unique_pdfTree | TreePdfCollins.lean:468 | Integral over functions on a one-point type
+GE.E33w.h27 | DISFact.GE.termEvalDAt_pdfTree_quark | TreePdfCollins.lean:476 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the quar...
+GE.E33w.h28 | DISFact.GE.integral_pin_pdfTree | TreePdfCollins.lean:497 | Integral against the pinned measure [GE.E31a] on a one-point type
+GE.E33w | DISFact.GE.pdfGraphValue_pdfTree_quark | TreePdfCollins.lean:509 | The [G.36] value of the quark tree graph in correlator form
+GE.E33x.h1 | DISFact.GE.pdfChain_pdfTree_antiquark | TreePdfCollins.lean:530 | The PDF chain of the antiquark tree graph [GE.E32]
+GE.E33x.h2 | DISFact.GE.pdfMatD_pdfTree_antiquark | TreePdfCollins.lean:539 | The PDF chain matrix of the antiquark tree graph is the operator's `s γ⁺/2` [...
+GE.E33x.h3 | DISFact.GE.targetFactor_pdfTree_antiquark | TreePdfCollins.lean:550 | The target factor [GE.E11] of the antiquark tree graph
+GE.E33x.h4 | DISFact.GE.colorFactorD_pdfTree_antiquark | TreePdfCollins.lean:574 | The colour factor [GE.E25] of the antiquark tree graph
+GE.E33x.h5 | DISFact.GE.sum_pdfTree_antiquark | TreePdfCollins.lean:595 | The sum over index assignments [GE.E26a] of the antiquark tree graph, with th...
+GE.E33x.h6 | DISFact.GE.preIntegrandD_pdfTree_antiquark | TreePdfCollins.lean:680 | The pre-integrand [GE.E26] of the antiquark tree graph
+GE.E33x.h7 | DISFact.GE.termEvalDAt_pdfTree_antiquark | TreePdfCollins.lean:712 | The `d`-dimensional value at fixed light-front variables [GE.E29] of the anti...
+GE.E33x.h8 | DISFact.GE.pdfGraphValue_pdfTree_antiquark_of | TreePdfCollins.lean:736 | The [G.36] value of the antiquark tree graph in correlator form , for the den...
+GE.E33x | DISFact.GE.pdfGraphValue_pdfTree_antiquark | TreePdfCollins.lean:762 | The [G.36] value of the antiquark tree graph in correlator form
+GE.E33aa.h1 | DISFact.GE.pdfTree_vertex_inj | TreePdfCollins.lean:771 | A vertex of the tree graph is determined by its kind and its side
+GE.E33aa.h2 | DISFact.GE.pdfTree_halfEdge_inj | TreePdfCollins.lean:778 | A half-edge of the tree graph is determined by its vertex and the vertex of i...
+GE.E33aa.h3 | DISFact.GE.relabel_pdfTree_injective | TreePdfCollins.lean:787 | The tree graph has no automorphism
+GE.E33aa | DISFact.GE.card_pdfTreeLabellings | TreePdfCollins.lean:811 | The tree graph has `3!·6!` distinct labellings (it has no automorphism
+GE.E33ac.h1 | DISFact.GE.nV_of_mem_pdfGraphs_zero | TreePdfCollins.lean:820 | An order-0 PDF graph has three vertices
+GE.E33ab.h10 | DISFact.GE.loopCoeff_relabel_pdfTree | TreePdfCollins.lean:857 | Loop coefficients of the routing of a labelling of the tree graph
+GE.E33ab.h11 | DISFact.GE.routing_relabel_pdfTree_coeff | TreePdfCollins.lean:867 | The routing of a labelling of the tree graph [GE.7]
+GE.E33ab.t0 | DISFact.GE.relabelT_vtx | TreePdfCollins.lean:882 | [GE.E33ab.r1]–[GE.E33ab.r6] for the tree graph (`Fin 3`, `Fin 6`)
+GE.E33ab.t0 | DISFact.GE.relabelT_pair | TreePdfCollins.lean:886 |
+GE.E33ab.t0 | DISFact.GE.relabelT_field | TreePdfCollins.lean:890 |
+GE.E33ab.t0 | DISFact.GE.relabelT_kind | TreePdfCollins.lean:894 |
+GE.E33ab.t0 | DISFact.GE.relabelT_side | TreePdfCollins.lean:898 |
+GE.E33ab.t0 | DISFact.GE.relabelT_isCut | TreePdfCollins.lean:902 |
+GE.E33ab.t1 | DISFact.GE.uniqueLoops_relabel_pdfTree | TreePdfCollins.lean:907 | A labelling of the tree graph has one loop
+GE.E33ab.t2 | DISFact.GE.hasCt_relabel_pdfTree | TreePdfCollins.lean:911 | A labelling of the tree graph has no counterterm vertex
+GE.E33ab.t3 | DISFact.GE.onShellInsertion_relabel_pdfTree | TreePdfCollins.lean:915 | No term of a labelling of the tree graph is an on-shell insertion
+GE.E33ab.t4 | DISFact.GE.cutReps_relabel_pdfTree | TreePdfCollins.lean:929 | A labelling of the tree graph has no cut line [GE.E14f]
+GE.E33ab.t5 | DISFact.GE.cutLoop_relabel_pdfTree | TreePdfCollins.lean:933 | No loop of a labelling of the tree graph is a solve loop [GE.E8]
+GE.E33ab.t6 | DISFact.GE.cutJac_relabel_pdfTree | TreePdfCollins.lean:938 | The cut Jacobian [GE.E14a] of a labelling of the tree graph is `1`
+GE.E33ab.t7 | DISFact.GE.uniqueFreeLoop_relabel_pdfTree | TreePdfCollins.lean:945 | The single free loop [GE.E14b] of a term of a labelling of the tree graph
+GE.E33ab.t8 | DISFact.GE.hardMap_relabel_pdfTree | TreePdfCollins.lean:951 | The momenta of the base term of a labelling of the tree graph [GE.E14m]
+GE.E33ab.t9 | DISFact.GE.unrelabel_coord_pdfTree | TreePdfCollins.lean:965 | The pull-back of a routing with coordinate `σH 3` has coordinate `3`
+GE.E33ab.t10 | DISFact.GE.hardShape_relabel_pdfTree | TreePdfCollins.lean:971 | A labelling of the tree graph has the tree shape [GE.E27g]
+GE.E33ab.t11 | DISFact.GE.pinPlus_relabel_pdfTree | TreePdfCollins.lean:977 | The loop of a labelling of the tree graph is pinned at `ℓ⁺ = ξP⁺` [GE.E31]
+GE.E33ab.t12 | DISFact.GE.lineMomentum_relabel_pdfTree | TreePdfCollins.lean:994 | Line momenta of a labelling of the tree graph
+GE.E33ab.t13 | DISFact.GE.pdfGraphValue_relabel_pdfTree_reduce | TreePdfCollins.lean:1008 | The value of a labelling of the tree graph as a `.tree` integral ([GE.E33w.h1...
+GE.E33ab.t14 | DISFact.GE.filter_hList_relabelT | TreePdfCollins.lean:1041 | Half-edges at a relabelled vertex of the tree graph filtered by species
+GE.E33ab.t15 | DISFact.GE.filter_hList_relabelT_single | TreePdfCollins.lean:1052 | [GE.E33ab.t14] when the tree has one half-edge of the species there
+GE.E33ab.t15 | DISFact.GE.filter_hList_relabelT_nil | TreePdfCollins.lean:1061 | [GE.E33ab.t14] when the tree has no half-edge of the species there
+GE.E33ab.t16 | DISFact.GE.findTarget_relabelT | TreePdfCollins.lean:1070 | The target of a labelling of the tree graph is `σV 0`
+GE.E33ab.t17 | DISFact.GE.isPdfOp_relabelT | TreePdfCollins.lean:1084 | The operator vertices of a labelling of the tree graph
+GE.E33ab.t17 | DISFact.GE.ops_relabelT | TreePdfCollins.lean:1091 |
+GE.E33ab.t18 | DISFact.GE.col3_relabelT | TreePdfCollins.lean:1116 | The colour label of a half-edge of a labelling, for the transported assignmen...
+GE.E33ab.t18 | DISFact.GE.spin4_relabelT | TreePdfCollins.lean:1124 | The spin label, as [GE.E33ab.t18]
+GE.E33ab.t19 | DISFact.GE.pairColorFactor | TreePdfCollins.lean:1135 | The line factor of the colour factor [GE.E25] at a half-edge (the factor of t...
+GE.E33ab.t19 | DISFact.GE.pairColorFactor_mul_self | TreePdfCollins.lean:1148 | The line factor is `0` or `1`
+GE.E33ab.t20 | DISFact.GE.prod_filter_lt_pair | TreePdfCollins.lean:1155 | A product over one half-edge of each pair is the product over all half-edges,...
+GE.E33ab.t21 | DISFact.GE.findField_relabelT | TreePdfCollins.lean:1177 | `findField` [GE.E6a] at a relabelled vertex of the tree graph, one half-edge...
+GE.E33ab.t21 | DISFact.GE.findField_relabelT_nil | TreePdfCollins.lean:1186 | `findField` at a relabelled vertex, no half-edge of the species
+GE.E33ab.t21 | DISFact.GE.nextQuark_relabelT | TreePdfCollins.lean:1198 | The next quark line from a half-edge of a labelling of the tree graph
+GE.E33ab.t22 | DISFact.GE.pdfChain_relabel_pdfTree_quark | TreePdfCollins.lean:1210 | The PDF chain of a labelling of the quark tree graph
+GE.E33ab.t34 | DISFact.GE.pdfChain_relabel_pdfTree_antiquark | TreePdfCollins.lean:1267 | The PDF chain of a labelling of the antiquark tree graph
+GE.E33ab.t23 | DISFact.GE.closedFermionLoops_relabelT | TreePdfCollins.lean:1323 | A labelling of the tree graph has no closed fermion loop [GE.E12b]
+GE.E33ab.t24 | DISFact.GE.eikLinesD_relabelT | TreePdfCollins.lean:1338 | The eikonal propagators [GE.E32d] of a labelling of the tree graph
+GE.E33ab.t25 | DISFact.GE.pairColorFactor_relabelT | TreePdfCollins.lean:1354 | The line colour factor at a relabelled half-edge, for the transported assignment
+GE.E33ab.t25 | DISFact.GE.pairColorFactor_pair_pdfTree | TreePdfCollins.lean:1368 | The line colour factor of the tree graph is symmetric under `pair`
+GE.E33ab.t26 | DISFact.GE.prod_pairColorFactor_relabelT | TreePdfCollins.lean:1376 | The line part of the colour factor [GE.E25] of a labelling of the tree graph...
+GE.E33ab.t27 | DISFact.GE.vertexColorFactor | TreePdfCollins.lean:1399 | The vertex factor of the colour factor [GE.E25] at a vertex (the factor of th...
+GE.E33ab.t27 | DISFact.GE.colorFactorD_eq_prod | TreePdfCollins.lean:1433 | The colour factor [GE.E25] splits into vertex and line factors
+GE.E33ab.t28 | DISFact.GE.vertexColorFactor_relabelT_target | TreePdfCollins.lean:1443 | The vertex colour factor at the relabelled target
+GE.E33ab.t28 | DISFact.GE.vertexColorFactor_relabelT_op | TreePdfCollins.lean:1453 | The vertex colour factor at a relabelled operator vertex `v` (with Wilson-lin...
+GE.E33ab.t29 | DISFact.GE.colorFactorD_relabelT | TreePdfCollins.lean:1482 | The colour factor [GE.E25] of a labelling of the tree graph at the transporte...
+GE.E33ab.t29 | DISFact.GE.tgtSpinOnly_relabelT | TreePdfCollins.lean:1511 | The transported assignment carries spin labels only on the target's half-edge...
+GE.E33ab.t30 | DISFact.GE.filter_append_of_perm_pair | TreePdfCollins.lean:1526 | Filtering a list that is a permutation of `[a, b]`, `a` passing and `b` faili...
+GE.E33ab.t30 | DISFact.GE.targetFactorEdges_relabelT | TreePdfCollins.lean:1537 | The target legs of a labelling of the tree graph in PDF order [GE.E11]
+GE.E33ab.t31 | DISFact.GE.targetFactorOn_pair | TreePdfCollins.lean:1548 | The target amplitude on two legs [GE.E11] for a base term
+GE.E33ab.t32 | DISFact.GE.targetFactor_relabelT | TreePdfCollins.lean:1564 | The target factor [GE.E11] of a labelling of the tree graph at the transporte...
+GE.E33ab.t33 | DISFact.GE.pdfMatD_relabelT | TreePdfCollins.lean:1602 | The PDF chain matrix [GE.E32f] of a labelling of the tree graph with target-l...
+GE.E33ab.t35 | DISFact.GE.preIntegrandD_relabel_pdfTree | TreePdfCollins.lean:1650 | The pre-integrand [GE.E26a] of a labelling of the tree graph is the tree grap...
+GE.E33ab.t36 | DISFact.GE.termEvalDAt_pdfTree_eq | TreePdfCollins.lean:1735 | The value at fixed light-front variables [GE.E29] of the tree graph as a `k⁻`...
+GE.E33ab.t36 | DISFact.GE.termEvalDAt_relabel_pdfTree | TreePdfCollins.lean:1751 | The value at fixed light-front variables [GE.E29] of a labelling of the tree...
+GE.E33ab.t37 | DISFact.GE.pdfGraphValue_relabel_pdfTree | TreePdfCollins.lean:1782 | A labelling of the tree graph has the tree graph's [G.36] value (for a quark...
+GE.E33ab | DISFact.GE.pdfTreeLabellings_value | TreePdfCollins.lean:1800 | The labellings of the tree graph are order-0 PDF graphs with the tree graph's...
+GE.E33ac.h2 | DISFact.GE.pdfGraphValue_eq_zero_of_pdfChain_none | TreePdfCollins.lean:1813 | A PDF graph has zero value when its base terms have no PDF chain and their ro...
+GE.E33ac.h3 | DISFact.GE.pdfOp_halfEdges | TreePdfCollins.lean:1848 | A PDF operator has one non-eikonal leg and one eikonal leg
+GE.E33ac.h4 | DISFact.GE.hardDirs_eq_nil_of_operator_attachments | TreePdfCollins.lean:1876 | With only the two bivalent operators outside the target, an eikonal attachmen...
+GE.E33ac.h5 | DISFact.GE.pdfChain_none_of_target_eikonal | TreePdfCollins.lean:1926 | Two eikonal target legs exclude the quark chain
+GE.E33ac.h6 | DISFact.GE.mem_pdfTreeLabellings_of_bijective | TreePdfCollins.lean:1977 | Bijections preserving the tree's incidence, fields and cut identify a labelli...
+GE.E33ac | DISFact.GE.pdfGraphValue_of_not_mem_pdfTreeLabellings | TreePdfCollins.lean:2030 | The other order-0 PDF graphs have value `0` (for a quark or an antiquark)
+GE.E33af | DISFact.GE.treePdfD_eq_pdfTree | TreePdfCollins.lean:2203 | The order-0 PDF is `3!·6!` times the value of the tree graph (for a quark or...
+GE.E33ad | DISFact.GE.treePdfD_quark_eq_collins | TreePdfCollins.lean:2221 | The order-0 quark PDF is Collins's definition (6.31) at lowest order (B30 Q2,...
+GE.E33ae | DISFact.GE.treePdfD_antiquark_eq_collins | TreePdfCollins.lean:2229 | The order-0 antiquark PDF is Collins's definition (6.33) at lowest order (B30...
 N.U1 | DISFact.Chain.Atom | Uncross.lean:38 | Atom of a flat fermion line
 N.U1 | DISFact.Chain.FTerm | Uncross.lean:45 | A term of a flat line
 N.U1 | DISFact.Chain.Atom.vecOf | Uncross.lean:52 | The vector of an atom, for given label vectors `x` and loop momentum `l`

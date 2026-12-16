@@ -448,6 +448,7 @@ theorem preIntegrandD_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : �
   have hs : (Term.base k R).kin.pdf.isSome := by simp [Term.base, hk]
   rw [preIntegrandD, if_pos hs]
   unfold pdfPreIntegrandD
+  simp only [Term.factorTerm_base]
   rw [pdfChain_pdfTree_quark f k ξ hk R]
   have hT : (List.finRange (pdfTree (.quark f)).g.nV).find?
       (fun v => (pdfTree (.quark f)).g.kind v == .target) = some 0 := by
@@ -688,6 +689,7 @@ theorem preIntegrandD_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ
   have hs : (Term.base k R).kin.pdf.isSome := by simp [Term.base, hk]
   rw [preIntegrandD, if_pos hs]
   unfold pdfPreIntegrandD
+  simp only [Term.factorTerm_base]
   rw [pdfChain_pdfTree_antiquark f k ξ hk R]
   have hT : (List.finRange (pdfTree (.antiquark f)).g.nV).find?
       (fun v => (pdfTree (.antiquark f)).g.kind v == .target) = some 0 := by
@@ -1684,6 +1686,7 @@ theorem preIntegrandD_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (k : K
   have hs0 : (Term.base k R0).kin.pdf.isSome := by simp [Term.base, hk]
   simp only [preIntegrandD, hs, hs0, ite_true]
   unfold pdfPreIntegrandD
+  simp only [Term.factorTerm_base]
   have hT : (List.finRange (pdfTree b).g.nV).find?
       (fun v => (pdfTree b).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ]

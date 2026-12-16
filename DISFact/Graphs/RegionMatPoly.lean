@@ -158,7 +158,7 @@ theorem preIntegrandD_eq_split_of_modes (t : Term Γ) (F : PhotonMode → FullLo
       ∑ j ∈ (Finset.univ : Finset Bool) ×ˢ Finset.range (N + 1),
         splitCoeff t j ε * modePiece F N j L η := by
   rw [hF, (hpoly .metric L η).eq_sum_interpCoeff, (hpoly .momenta L η).eq_sum_interpCoeff]
-  simp only [Finset.sum_product, Fintype.sum_bool, splitCoeff, modePiece, ↓reduceIte,
+  simp only [Finset.sum_product, Fintype.sum_bool, splitCoeff, Term.factorTerm, modePiece, ↓reduceIte,
     Bool.false_eq_true, Finset.mul_sum]
   rw [add_comm]
   congr 1 <;> exact Finset.sum_congr rfl fun _ _ => by ring
@@ -473,6 +473,7 @@ theorem polyLE_ppModeD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : PhotonMo
   dsimp only
   refine PolyLE.ite _ ?_ ?_
   · unfold ppTModeD
+    simp only [show t.factorTerm.pairProj = t.pairProj from rfl]
     rcases t.pairProj with _ | ⟨p, _ | ⟨p', ps⟩⟩ <;> rcases hs.head? with _ | h0 <;>
       rcases hs.getLast? with _ | hk <;> try exact PolyLE.const _ 0
     dsimp only
@@ -481,6 +482,7 @@ theorem polyLE_ppModeD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : PhotonMo
         PolyLE.mul_const _ (polyLE_pairHardMatD t.factorTerm L η pm hs _ u v)))).mono ?_
     nlinarith
   · unfold ppNModeD
+    simp only [show t.factorTerm.pairProj = t.pairProj from rfl]
     rcases hc : pairCuts hs t.pairProj with _ | cs <;> rcases hs.head? with _ | h0 <;>
       rcases hs.getLast? with _ | hk <;> try exact PolyLE.const _ 0
     dsimp only

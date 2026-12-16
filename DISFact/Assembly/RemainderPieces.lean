@@ -34,14 +34,13 @@ theorem targetLoop_congr_route {Γ : CutGraph nf} {t t' : GE.Term Γ} (h : t'.ro
 @[simp] theorem onShellHard_onShellHard {Γ : CutGraph nf} (t : GE.Term Γ) :
     onShellHard (onShellHard t) = onShellHard t := rfl
 
-/-- **[RG.11.d13c] Fields kept by the approximation** (B21 (c2.iii)): every term of
-[RG.11.d8] `approxTerm A t` has `t`'s routing, kinematic data, UV subtractions and PDF-counterterm
-data, and its on-shell hard loop is `t`'s target-leg loop [RG.11.d12]. -/
-theorem approxTerm_support_fields {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+/-- **[RG.11.d13c.h1]** Approximation sets the leading-power flag alongside the on-shell loop. -/
+private theorem approxTerm_support_kinematics {Γ : CutGraph nf}
+    (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
     ∀ u ∈ (approxTerm A t).support, u.route = t.route ∧ u.hardPlus = targetLoop t ∧
-      u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt := by
+      u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt ∧ u.leadingPower = true := by
   set P : Set (GE.Term Γ) := {u | u.route = t.route ∧ u.hardPlus = targetLoop t ∧
-      u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt} with hP
+      u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt ∧ u.leadingPower = true} with hP
   have hmem : approxTerm A t ∈ Finsupp.supported ℂ ℂ P := by
     unfold approxTerm
     split
@@ -57,6 +56,16 @@ theorem approxTerm_support_fields {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) 
         (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
   intro u hu
   exact (Finsupp.mem_supported ℂ _).mp hmem hu
+
+/-- **[RG.11.d13c] Fields kept by the approximation** (B21 (c2.iii)): every term of
+[RG.11.d8] `approxTerm A t` has `t`'s routing, kinematic data, UV subtractions and PDF-counterterm
+data, and its on-shell hard loop is `t`'s target-leg loop [RG.11.d12]. -/
+theorem approxTerm_support_fields {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+    ∀ u ∈ (approxTerm A t).support, u.route = t.route ∧ u.hardPlus = targetLoop t ∧
+      u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt := by
+  intro u hu
+  obtain ⟨hr, hh, hk, hs, hc, -⟩ := approxTerm_support_kinematics A t u hu
+  exact ⟨hr, hh, hk, hs, hc⟩
 
 /-- **[RG.11.d13d] `T_H` keeps the on-shell hard map** (B21 (c2.iii)): for a term `u` of
 `approxTerm A t` (e.g. `C_c Γ`) and a term `u'` of `approxTerm A' u` (e.g. `T_H C_c Γ`), the
@@ -80,10 +89,10 @@ identity on the hard kinematics of the terms of `approxTerm A t`. -/
 theorem onShellHard_of_mem_approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
     (t : GE.Term Γ) {u : GE.Term Γ} (hu : u ∈ (approxTerm A t).support) :
     onShellHard u = u := by
-  obtain ⟨-, hh, -⟩ := approxTerm_support_fields A t u hu
+  obtain ⟨hr, hh, -, -, -, hp⟩ := approxTerm_support_kinematics A t u hu
   have : targetLoop u = u.hardPlus := by
-    rw [hh]; exact targetLoop_congr_route (approxTerm_support_fields A t u hu).1
-  simp only [onShellHard, this]
+    rw [hh]; exact targetLoop_congr_route hr
+  simp only [onShellHard, this, ← hp]
 
 /-- **[G.35s.5a] The compensator lemma for one term** (B21 (c2.i), (c2.ii)): for the
 angle-averaged input [GE.E30a] of the `uvSub` entry on loop `j` of a term `u` at the point `ℓ`,

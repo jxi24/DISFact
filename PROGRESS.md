@@ -318,6 +318,29 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.E | `DISFact.tendsto_sum_notKeep_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV values of the graphs failing `Keep` vanish in the limit |
 | R.15a | `DISFact.tendsto_sum_regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 condition 2: the dim-reg remainders tend to the 4-d remainders |
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
+| P4.h1 | `DISFact.bornCutFraction_lt_bjorken` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h2 | `DISFact.partonicDISSum_tree_eq_delta` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h3 | `DISFact.coeff_tree_eq_delta` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h4 | `DISFact.pdf_tree_eq_collins` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h5 | `DISFact.tendsto_sum_conv_coeff_tree` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h6 | `DISFact.pdfRenEps_two_eq_bare_add_ct` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h1 | `DISFact.bornHardPhoton` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h2 | `DISFact.bornHardMap_eq_bjorken` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h3 | `DISFact.bornHardPhotonSplit_metric` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h4 | `DISFact.bornHardPhotonSplit_momenta` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h5 | `DISFact.bornHardPhotonTrace` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h6 | `DISFact.antiHandbag_approxTerm_chain` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h7 | `DISFact.card_bornHandbagLabellings` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h8 | `DISFact.partonicTreeLegs_relabel` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h9 | `DISFact.sum_bornHandbagLabellings_delta` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h10 | `DISFact.bornHandbag_preIntegrandD` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h11 | `DISFact.bornHandbag_pairHardMatD` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h12 | `DISFact.integral_bornCutMinus` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h13 | `DISFact.bornHardMatrix_cut_weight` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h14 | `DISFact.integral_bornCut_slices` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h15 | `DISFact.bornHandbag_preIntegrandPPT` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h16 | `DISFact.bornHandbag_targetFactor` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h8.h1 | `DISFact.conv_coeff_tree_pdfRenEps_one` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
 | P5.1.h1 | `DISFact.oneLoopCoeff` | `DISFact/Assembly/OneLoopCoeff.lean` | def | def |  |
@@ -456,10 +479,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m.h137 | `DISFact.CtGraphs.exists_antiHandbagAmp_proj_bound` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
 | R.15a.3.p2m.h138 | `DISFact.CtGraphs.hardMap_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
 | R.15a.3.p2m.h139 | `DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
-| R.15a.3.p2m.h140 | `DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h140 | `DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft` | `NOTES/blockers/B70-integrability.lean` | theorem | stated | Unimported B69 draft pending B70 |
 | R.15a.3.p2m.h141 | `DISFact.CtGraphs.hardMap_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
 | R.15a.3.p2m.h142 | `DISFact.CtGraphs.hardMap_snd_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
-| R.15a.3.p2m.h143 | `DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedHi.lean` | theorem | proved |  |
+| R.15a.3.p2m.h143 | `DISFact.CtGraphs.integrable_termEvalDAt_target_antiCtCurrentRight` | `NOTES/blockers/B70-integrability.lean` | theorem | stated | Unimported B69 draft pending B70 |
 | R.15a.3.p2m.h145 | `DISFact.CtGraphs.dot_lcNeg_self` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
 | R.15a.3.p2m.h120 | `DISFact.CtGraphs.qCoeff_two_antiCtCurrentLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
 | R.15a.3.p2m.h121 | `DISFact.CtGraphs.qCoeff_two_antiCtQuarkLeft` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
@@ -477,23 +500,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2m.h133 | `DISFact.CtGraphs.partner_sum_projected_anti_right_of` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
 | R.15a.3.p2m.h134 | `DISFact.CtGraphs.projLeg_hardMap_antiPairTermRight` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
 | R.15a.3.p2m.h135 | `DISFact.CtGraphs.partner_sum_projected_anti_right_of_integrable` | `DISFact/Assembly/PartnerIdentityAntiProjectedLimit.lean` | theorem | proved |  |
-| R.15a.3.p2j.h18 | `DISFact.CtGraphs.flatMatD_metric_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
-| R.15a.3.p2j.h19 | `DISFact.CtGraphs.flatMatD_momenta_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
+| R.15a.3.p2j.h18 | `DISFact.CtGraphs.flatMatD_metric_lT` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
+| R.15a.3.p2j.h19 | `DISFact.CtGraphs.flatMatD_momenta_lT` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h20 | `DISFact.CtGraphs.flatMatD_metric_ct_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h21 | `DISFact.CtGraphs.flatMatD_momenta_ct_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
-| R.15a.3.p2j.h22 | `DISFact.CtGraphs.photonChainMat` | `DISFact/Assembly/PartnerIdentityChain.lean` | def | def | Photon matrix of the Born chain |
+| R.15a.3.p2j.h22 | `DISFact.CtGraphs.photonChainMat` | `DISFact/Assembly/PartnerIdentity.lean` | def | def | Photon matrix of the Born chain |
 | R.15a.3.p2j.h23 | `DISFact.CtGraphs.openChain_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h24 | `DISFact.CtGraphs.openChain_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
-| R.15a.3.p2j.h25 | `DISFact.CtGraphs.chainMatTD_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the left `ctCurrent` handbag |
-| R.15a.3.p2j.h26 | `DISFact.CtGraphs.chainMatTD_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the left `ctQuark` handbag |
+| R.15a.3.p2j.h25 | `DISFact.CtGraphs.chainMatTD_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | stated | Blocked by B70 |
+| R.15a.3.p2j.h26 | `DISFact.CtGraphs.chainMatTD_ctQuarkLeft` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | stated | Blocked by B70 |
 | R.15a.3.p2j.h27 | `DISFact.CtGraphs.chainMatTD_ctQuarkLeft_eq` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | The fixed-`η` chain identity, left side |
 | R.15a.3.p2j.h28 | `DISFact.CtGraphs.openChain_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h29 | `DISFact.CtGraphs.openChain_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h30 | `DISFact.CtGraphs.propMom_ctQuarkRight_six` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
-| R.15a.3.p2j.h31 | `DISFact.CtGraphs.chainMatTD_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h31 | `DISFact.CtGraphs.chainMatTD_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | stated | Blocked by B70 |
 | R.15a.3.p2j.h32 | `DISFact.CtGraphs.flatMatD_metric_ctR_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
 | R.15a.3.p2j.h33 | `DISFact.CtGraphs.flatMatD_momenta_ctR_lT` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved |  |
-| R.15a.3.p2j.h34 | `DISFact.CtGraphs.chainMatTD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | Chain matrix of the right `ctQuark` handbag |
+| R.15a.3.p2j.h34 | `DISFact.CtGraphs.chainMatTD_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | stated | Blocked by B70 |
 | R.15a.3.p2j.h35 | `DISFact.CtGraphs.chainMatTD_ctQuarkRight_eq` | `DISFact/Assembly/PartnerIdentityChain.lean` | theorem | proved | The fixed-`η` chain identity, right side |
 | R.15a.3.p2j.h105 | `DISFact.CtGraphs.lfDom` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | def | def | Dominating function |
 | R.15a.3.p2j.h106 | `DISFact.CtGraphs.integrable_lfDom` | `DISFact/Assembly/PartnerIdentityIntegrable.lean` | theorem | proved |  |
@@ -607,10 +630,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h249 | `DISFact.CtGraphs.exists_handbagAmp_proj_bound` | `DISFact/Assembly/PartnerIdentityProjectedDecay.lean` | theorem | proved | [H3] decay at the projected handbag |
 | R.15a.3.p2j.h250 | `DISFact.CtGraphs.hardMap_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
 | R.15a.3.p2j.h251 | `DISFact.CtGraphs.hardMap_snd_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
-| R.15a.3.p2j.h252 | `DISFact.CtGraphs.integrable_termEvalDAt_target_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved | Integrability of `T_{0}Γ` of the right `ctCurrent` handbag |
+| R.15a.3.p2j.h252 | `DISFact.CtGraphs.integrable_termEvalDAt_target_ctCurrentRight` | `NOTES/blockers/B70-integrability.lean` | theorem | stated | Unimported B69 draft pending B70 |
 | R.15a.3.p2j.h253 | `DISFact.CtGraphs.hardMap_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
 | R.15a.3.p2j.h254 | `DISFact.CtGraphs.hardMap_snd_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
-| R.15a.3.p2j.h255 | `DISFact.CtGraphs.integrable_termEvalDAt_target_ctCurrentLeft` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved | Integrability of `T_{0}Γ` of the left `ctCurrent` handbag |
+| R.15a.3.p2j.h255 | `DISFact.CtGraphs.integrable_termEvalDAt_target_ctCurrentLeft` | `NOTES/blockers/B70-integrability.lean` | theorem | stated | Unimported B69 draft pending B70 |
 | R.15a.3.p2j.h256 | `DISFact.CtGraphs.disKin_neg_q_plus_lt` | `DISFact/Assembly/PartnerIdentityProjectedHi.lean` | theorem | proved |  |
 | R.15a.3.p2j.h219 | `DISFact.CtGraphs.qCoeff_two_ctCurrentRight` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
 | R.15a.3.p2j.h220 | `DISFact.CtGraphs.qCoeff_two_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityProjectedLimit.lean` | theorem | proved |  |
@@ -2004,7 +2027,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h162 | `DISFact.GE.chainMatTD_of_innerGluonReps_nil` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
 | R.15c.1.h162 | `DISFact.GE.prod_tgtGluonEntry_coeff` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
 | R.15c.1.h163 | `DISFact.GE.chainMatTD_four_tree` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Flat side of the Dirac identity of [R.15c.1.h143] |
-| R.15c.1.h164 | `DISFact.GE.fval0_vertexLineD_current` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Photon vertex, flat side |
+| R.15c.1.h164 | `DISFact.GE.fval0_vertexLineD_current` | `DISFact/Graphs/BridgeLine.lean` | theorem | stated | Blocked by B71 |
 | R.15c.1.h164 | `DISFact.GE.vertexDirac_current` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Photon vertex, graph side |
 | R.15c.1.h165 | `DISFact.GE.fval0_vertexLineD_qqg` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Quark–gluon vertex, flat side |
 | R.15c.1.h165 | `DISFact.GE.vertexDirac_qqg` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved | Quark–gluon vertex, graph side |
@@ -2955,7 +2978,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.pf8.h1 | `DISFact.GE.ctQuarkLeftBar` | `DISFact/Graphs/PairFlowExamples.lean` | abbrev | def | The `ctQuark` handbag with the quark flow reversed |
 | GE.15.pf8.h2 | `DISFact.GE.ctQuarkLeftBar_quarkAttach` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | proved |  |
 | GE.15.pf8.h3 | `DISFact.GE.ctQuarkLeftBar_approxTerm` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | proved |  |
-| GE.15.pf8 | `DISFact.GE.pairChain_ctQuarkLeftBar_approxTerm` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | proved | Antiquark-target projection off the target lines |
+| GE.15.pf8 | `DISFact.GE.pairChain_ctQuarkLeftBar_approxTerm` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | stated | Blocked by B70 |
 | G.37.R14.check | `DISFact.PartonicEval.realEmission_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |
 | G.37.G9.check | `DISFact.PartonicEval.disOneLoop_gluon_twoCuts_parts` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | proved |  |
 | G.37.G9.check | `DISFact.PartonicEval.gluonFusion_agreement` | `DISFact/Graphs/PartonicAgreement.lean` | theorem | sorry |  |

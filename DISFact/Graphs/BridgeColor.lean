@@ -281,9 +281,10 @@ theorem preIntegrand_eq_colorSplit (t : Term Γ) (hpdf : t.kin.pdf = none)
         (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
           colorFactorD t.factorTerm σ * targetFactor t.factorTerm σ ℓ vT * diracSum t.factorTerm σ ℓ η := by
-  let t' := t.factorTerm
-  have hpdf' : t'.kin.pdf = none := hpdf
-  have hpp' : t'.pairProj = [] := hpp
+  unfold preIntegrand
+  have hpdf' : t.factorTerm.kin.pdf = none := hpdf
+  have hpp' : t.factorTerm.pairProj = [] := hpp
+  generalize t.factorTerm = t' at hpdf' hpp' ⊢
   have hT : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
   have hfilt : Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t') =
       Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h) := by
@@ -308,13 +309,12 @@ theorem preIntegrand_eq_colorSplit (t : Term Γ) (hpdf : t.kin.pdf = none)
     intro ρL ρR
     rw [Finset.sum_congr rfl (fun σ _ => hbody ρL ρR σ),
       ← Finset.sum_fiberwise_of_maps_to (s := Finset.univ)
-        (t' := Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ)) (g := tgtProj)
+        (t := Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ)) (g := tgtProj)
         (fun σ _ => by simpa using tgtSpinOnly_tgtProj σ)]
     refine Finset.sum_congr rfl fun τ _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun σ hσ => ?_
     rw [(Finset.mem_filter.1 hσ).2]
-  unfold preIntegrand
   simp only [hpdf', hvT, hpp', List.map_nil, List.prod_nil, mul_one, hfilt]
   congr 1
   simp only [hfib, diracSum, Finset.mul_sum]
@@ -383,7 +383,7 @@ theorem preIntegrandD_four_eq_of_dirac (t : Term Γ) (hpdf : t.kin.pdf = none)
     · rw [hD σ (Finset.mem_filter.1 hσ).2 hc]
   rw [Finset.sum_congr rfl hsum]
   unfold preIntegrandD
-  simp only [hpdf, Option.isSome_none, Bool.false_eq_true, ↓reduceIte, hoc, hvT, hh0, hhk]
+  simp only [hpdf, Option.isSome_none, Bool.false_eq_true, ↓reduceIte, hoc, hvT, hh0, hhk] <;> rfl
 
 end GE
 

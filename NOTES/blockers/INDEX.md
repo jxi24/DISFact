@@ -73,3 +73,4 @@ B66 | decided (A), implemented (codex-p2i) | R.15a.3.p2i first conjunct fails wh
 B68 | decided (A) | P4 Born matching: the approximated handbag samples the target at x_N = 2x/(1+√(1+4x²m²/Q²)) ≠ x at finite Q (massive target, exact Q9 photon); decision (A) massless projectors in the hard part / (B) massive assembly + power bound | NOTES/blockers/B68.md
 B69 | decided (A) | B68 (A): four projected current-handbag integrability helpers bound the exact Nachtmann fraction, allowing Bjorken x = 1 where H3 does not imply measurability | NOTES/blockers/B69.md
 B70 | open | B68 (A) changes the projected current-counterterm hard trace; old projected pre-integrand statements keep the massive photon, cut slash and projector | NOTES/blockers/B70.md
+B71 | open | The generic flat current-vertex bridge [R.15c.1.h164] uses the massive projector in momentum mode even for leading-power terms | NOTES/blockers/B71.md
