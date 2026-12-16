@@ -361,6 +361,87 @@ theorem photonCount_sum_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) {t : T
       · simp [hc]
       · simp [hc] at hg
 
+/-- **[R.15c.1.h233]** At low order, if one open chain carries both photon vertices, every
+open chain carries zero or two ([R.15c.1.h232]). -/
+theorem photonCount_zero_or_two_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) {t : Term Γ}
+    {hss : List (List (Fin Γ.g.nH))} (h : openChains t = some hss)
+    (hany : ∃ hs₀ ∈ hss, 2 ≤ photonCount (Γ := Γ) hs₀) {hs : List (Fin Γ.g.nH)}
+    (hm : hs ∈ hss) : photonCount (Γ := Γ) hs = 0 ∨ photonCount (Γ := Γ) hs = 2 := by
+  classical
+  have hsum := photonCount_sum_lowOrder hD hk h
+  obtain ⟨hs₀, hm₀, h2⟩ := hany
+  have hle : ∀ c ∈ hss, photonCount (Γ := Γ) c ≤ 2 := fun c hc => by
+    have := List.le_sum_of_mem
+      (List.mem_map_of_mem (f := fun c : List (Fin Γ.g.nH) => photonCount (Γ := Γ) c) hc)
+    rw [hsum] at this
+    exact this
+  by_cases he : hs = hs₀
+  · subst he; exact Or.inr (le_antisymm (hle _ hm) h2)
+  · left
+    have hp := ((List.perm_cons_erase hm₀).map fun c => photonCount (Γ := Γ) c).sum_eq
+    rw [hsum, List.map_cons, List.sum_cons] at hp
+    have h3 := List.le_sum_of_mem (List.mem_map_of_mem
+      (f := fun c : List (Fin Γ.g.nH) => photonCount (Γ := Γ) c) ((List.mem_erase_of_ne he).mpr hm))
+    omega
+
+open Chain in
+/-- **[R.15c.1.h234]** The amplitude of the open chains [GE.E24t] at low order, the tree split
+and `d = 4`, chain by chain ([R.15c.1.h225], [R.15c.1.h226], [R.15c.1.h229], [R.15c.1.h233]):
+metric part with both photon vertices on one chain: that chain contracts the photon label `nH`
+in four dimensions, the others are plain values; photon joining two chains: the four
+basis slots of the photon label; momentum part: plain values. -/
+theorem multiChainAmpD_four_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) (t : Term Γ)
+    (L : FullLoop Γ) (η : ℝ) {hss : List (List (Fin Γ.g.nH))} (h : openChains t = some hss)
+    (σ : Assign Γ) (x : ℕ → Fin 4 → ℂ) :
+    multiChainAmpD t ⟨0, L, 0, true⟩ η 4 hss σ =
+      (-(photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) *
+        (if hss.any (fun hs => decide (2 ≤ photonCount (Γ := Γ) hs)) then
+          (hss.map fun hs => chainEntryD
+            (semF (if photonCount (Γ := Γ) hs = 2 then [Γ.g.nH] else [])
+              (fun y => fval0 y (chainLineD t ⟨0, L, 0, true⟩ η .metric hs
+                ((tgtGluonReps (Γ := Γ)).map
+                  (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) x) σ hs).prod
+        else ∑ ρ : Fin 4, DiracModel4.η ρ *
+          (hss.map fun hs => chainEntryD (fval0 (Function.update x Γ.g.nH (basisSlot ρ))
+            (chainLineD t ⟨0, L, 0, true⟩ η .metric hs
+              ((tgtGluonReps (Γ := Γ)).map
+                (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) σ hs).prod) +
+      (photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 *
+        (hss.map fun hs => chainEntryD (fval0 x (chainLineD t ⟨0, L, 0, true⟩ η .momenta hs
+          ((tgtGluonReps (Γ := Γ)).map
+            (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) σ hs).prod := by
+  have hshape : ∀ hs ∈ hss, ∃ h0 rest, hs = h0 :: rest ∧
+      ∀ ho ∈ rest, Γ.g.kind (Γ.g.vtx ho) ≠ .target := fun hs hm => by
+    obtain ⟨h0, rfl⟩ := openChains_mem_walk h hm
+    exact ⟨h0, _, rfl, fun ho hho => walkQuark_vtx_ne_target hho⟩
+  rw [multiChainAmpD]
+  dsimp only
+  congr 2
+  · split_ifs with hany
+    · have hany' : ∃ hs₀ ∈ hss, 2 ≤ photonCount (Γ := Γ) hs₀ := by
+        obtain ⟨hs₀, hm₀, h2⟩ := List.any_eq_true.mp hany
+        exact ⟨hs₀, hm₀, of_decide_eq_true h2⟩
+      refine congrArg List.prod (List.map_congr_left fun hs hm => ?_)
+      have h02 := photonCount_zero_or_two_lowOrder hD hk h hany' hm
+      obtain ⟨h0, rest, rfl, hrest⟩ := hshape hs hm
+      have hc := photonLabelsOn_metric_lowOrder hD hk (h0 :: rest) hrest
+      simp only [List.tail_cons] at hc
+      by_cases h2 : photonCount (Γ := Γ) (h0 :: rest) = 2
+      · rw [ite_eq_left h2, chainMatMD_none_four_lowOrder hD hk t L η .metric h0 rest _ hrest
+          [Γ.g.nH] x (Or.inr ⟨rfl, hc.trans h2⟩)]
+      · rw [ite_eq_right h2, chainMatMD_none_four_lowOrder hD hk t L η .metric h0 rest _ hrest
+          [] x (Or.inl ⟨rfl, hc.trans (h02.resolve_right h2)⟩)]
+    · refine Finset.sum_congr rfl fun ρ _ => congrArg _ (congrArg List.prod
+        (List.map_congr_left fun hs hm => ?_))
+      obtain ⟨h0, rest, rfl, hrest⟩ := hshape hs hm
+      rw [chainMatMD_some_four_lowOrder hD hk t L η .metric h0 rest _ hrest ρ x,
+        fval0_photonSubst]
+  · refine congrArg List.prod (List.map_congr_left fun hs hm => ?_)
+    obtain ⟨h0, rest, rfl, hrest⟩ := hshape hs hm
+    rw [chainMatMD_none_four_lowOrder hD hk t L η .momenta h0 rest _ hrest [] x
+      (Or.inl ⟨rfl, photonLabelsOn_momenta rest⟩)]
+    rfl
+
 end GE
 
 end DISFact
