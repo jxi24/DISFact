@@ -138,6 +138,7 @@ import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.AssemblyBorn
 import DISFact.Assembly.AssemblyBornCut
 import DISFact.Assembly.AssemblyBornCutAnti
+import DISFact.Assembly.AssemblyBornEval
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.PartnerIdentity
