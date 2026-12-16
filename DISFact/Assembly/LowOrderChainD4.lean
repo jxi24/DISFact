@@ -394,7 +394,7 @@ theorem multiChainAmpD_four_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) (t
     (L : FullLoop Γ) (η : ℝ) {hss : List (List (Fin Γ.g.nH))} (h : openChains t = some hss)
     (σ : Assign Γ) (x : ℕ → Fin 4 → ℂ) :
     multiChainAmpD t ⟨0, L, 0, true⟩ η 4 hss σ =
-      (-(photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) *
+      (-(photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1) *
         (if hss.any (fun hs => decide (2 ≤ photonCount (Γ := Γ) hs)) then
           (hss.map fun hs => chainEntryD
             (semF (if photonCount (Γ := Γ) hs = 2 then [Γ.g.nH] else [])
@@ -406,7 +406,7 @@ theorem multiChainAmpD_four_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) (t
             (chainLineD t ⟨0, L, 0, true⟩ η .metric hs
               ((tgtGluonReps (Γ := Γ)).map
                 (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) σ hs).prod) +
-      (photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 *
+      (photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2 *
         (hss.map fun hs => chainEntryD (fval0 x (chainLineD t ⟨0, L, 0, true⟩ η .momenta hs
           ((tgtGluonReps (Γ := Γ)).map
             (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) σ hs).prod := by
@@ -507,13 +507,13 @@ theorem multiChainAmpD_four_lowOrder_contract (hD : Γ.IsDIS) (hk : Γ.g.gPower 
     (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {hss : List (List (Fin Γ.g.nH))}
     (h : openChains t = some hss) (σ : Assign Γ) (x : ℕ → Fin 4 → ℂ) :
     multiChainAmpD t ⟨0, L, 0, true⟩ η 4 hss σ =
-      (-(photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) *
+      (-(photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1) *
         ∑ ρ : Fin 4, DiracModel4.η ρ *
           (hss.map fun hs => chainEntryD (fval0 (Function.update x Γ.g.nH (basisSlot ρ))
             (chainLineD t ⟨0, L, 0, true⟩ η .metric hs
               ((tgtGluonReps (Γ := Γ)).map
                 (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) σ hs).prod +
-      (photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 *
+      (photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2 *
         (hss.map fun hs => chainEntryD (fval0 x (chainLineD t ⟨0, L, 0, true⟩ η .momenta hs
           ((tgtGluonReps (Γ := Γ)).map
             (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) σ hs).prod := by
