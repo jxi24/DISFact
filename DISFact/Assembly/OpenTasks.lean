@@ -1,7 +1,7 @@
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderBubble
-import DISFact.Assembly.LowOrderChainDirac
+import DISFact.Assembly.LowOrderChainBridge
 
 /-!
 # Open one-loop tasks: the H5 clause `dimReg` as a theorem ([R.15c])
@@ -98,14 +98,17 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
     simp [h1', h2', FieldKind.quarkLike]
   · have htree := GE.hardShape_eq_tree_of_mem_disGraphs hk hΓ hbub R
     have hcoverage :
-        (u.pairProj = [] ∧ ∃ hss, GE.openChains u = some hss) ∨
+        (u.pairProj = [] ∧ ∃ hss, GE.openChains u = some hss ∧
+          ∀ L η, GE.preIntegrandD u ⟨0, L, 0, true⟩ η 4 = GE.preIntegrand u L η) ∨
           ∃ hs, GE.pairChain u = some hs := by
       rcases regionRemainderExpr_pairProj_lowOrder th ren.ct T hdis hlow i x Q μr hR hu with
         hbase | ⟨r, hl, hr, hp, hL, hR'⟩
       · have hp : u.pairProj = [] := by rw [hbase]; rfl
-        exact Or.inl ⟨hp, GE.openChains_of_lowOrder hdis hlow hbub u hp hpdf⟩
+        obtain ⟨hss, hchains⟩ := GE.openChains_of_lowOrder hdis hlow hbub u hp hpdf
+        exact Or.inl ⟨hp, hss, hchains,
+          GE.preIntegrandD_four_eq_of_openChains hdis hlow hbub u hpdf hp hchains⟩
       · exact Or.inr (GE.pairChain_of_region_lowOrder hdis hlow hbub r u hpdf hp hL hR')
-    -- The graph-side bridge at d = 4 and the analytic limits of [R.15c.1.h22] remain.
+    -- The pair-projected bridge at d = 4 and the analytic limits of [R.15c.1.h22] remain.
     sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at

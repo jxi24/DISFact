@@ -435,6 +435,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h220 | `DISFact.GE.vtxOK_tgtGluonEntries_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
 | R.15c.1.h221 | `DISFact.GE.chainLineD_labelCount_tree` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
 | R.15c.1.h218 | `DISFact.GE.lineFactor_quark_of_pair` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h259 | `DISFact.GE.chainPathMatrices_prod` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h259 | `DISFact.GE.chainPathMatrices_prod_eq_chainMat4` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h260 | `DISFact.GE.openChainMat4Entry` | `DISFact/Assembly/LowOrderChainBridge.lean` | def | def |  |
+| R.15c.1.h260 | `DISFact.GE.fibreSum_diracBody_eq_openChainMat4Entry` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h260 | `DISFact.GE.chainEntryD_fval0_chainLineD_eq_openChainMat4Entry` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h261 | `DISFact.GE.openChains_current_side` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h262 | `DISFact.GE.prod_openChainMat4Entry_linear` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h263 | `DISFact.GE.diracSum_eq_multiChainAmpD_four` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h264 | `DISFact.GE.openChains_eq_single_of_openChain` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h265 | `DISFact.GE.preIntegrandD_four_eq_of_openChains` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h266 | `DISFact.GE.lineColor_min_of_quarkLike` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h266 | `DISFact.GE.pairFactor_eq_pairSpinFactor_lineColors` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h267 | `DISFact.GE.prod_lineFactor_mul_pairFactor_eq_colorSpin` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h268 | `DISFact.GE.diracBodyPair` | `DISFact/Assembly/LowOrderChainBridge.lean` | def | def |  |
+| R.15c.1.h268 | `DISFact.GE.diracSumPair` | `DISFact/Assembly/LowOrderChainBridge.lean` | def | def |  |
+| R.15c.1.h268 | `DISFact.GE.preIntegrand_eq_colorSplit_pair` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
 | R.15c.1.h222 | `DISFact.GE.walkQuark_vtx_ne_target` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h227 | `DISFact.GE.openChains_mem_walk` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h227 | `DISFact.GE.openChains_tail_ne_target` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
@@ -462,6 +478,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h239 | `DISFact.GE.prod_vertices_openChains` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h240 | `DISFact.GE.openChains_head_quark` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h240 | `DISFact.GE.openChains_complete` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h252 | `DISFact.GE.openChains_flatten_nodup` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h241 | `DISFact.GE.prod_lines_openChains` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h244 | `DISFact.GE.PathData` | `DISFact/Assembly/LowOrderChainDirac.lean` | structure | def | Data of one chain |
 | R.15c.1.h244 | `DISFact.GE.sum_freeSet_pathProd_mul` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
@@ -475,6 +492,26 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h247 | `DISFact.GE.findField_zero_of_unique` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
 | R.15c.1.h248 | `DISFact.GE.chainVtxMat` | `DISFact/Assembly/LowOrderChainDirac.lean` | def | def | Dirac matrix of a chain vertex |
 | R.15c.1.h248 | `DISFact.GE.vertexDirac_chain_lowOrder` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved | Dirac part of a chain vertex |
+| R.15c.1.h249 | `DISFact.GE.findField_gluon_of_qqg` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h249 | `DISFact.GE.vertexDirac_chain_of_next` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h250 | `DISFact.GE.lineFactor_gluon_lowOrder` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h251 | `DISFact.GE.lineColor_liftSpin_eq_one` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h251 | `DISFact.GE.spinOf_liftSpin_of_mem_freeSet` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h253 | `DISFact.GE.freeGluons` | `DISFact/Assembly/LowOrderChainDirac.lean` | def | def |  |
+| R.15c.1.h253 | `DISFact.GE.freeHE_openChains_lowOrder` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h254 | `DISFact.GE.prod_lineFactor_gluon_freeGluons` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h255 | `DISFact.GE.pathProd_append_join` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h255 | `DISFact.GE.chainPathMatrices` | `DISFact/Assembly/LowOrderChainDirac.lean` | def | def |  |
+| R.15c.1.h255 | `DISFact.GE.chainJunctions` | `DISFact/Assembly/LowOrderChainDirac.lean` | def | def |  |
+| R.15c.1.h255 | `DISFact.GE.chainPathMatrices_length` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h255 | `DISFact.GE.chainJunctions_perm` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h255 | `DISFact.GE.pathProd_chainPathMatrices` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h256 | `DISFact.GE.openChainPath` | `DISFact/Assembly/LowOrderChainDirac.lean` | def | def |  |
+| R.15c.1.h256 | `DISFact.GE.openChainPath_junctions_perm` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h256 | `DISFact.GE.chainVtxMat_liftSpin_target` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h256 | `DISFact.GE.prod_vertexDirac_walk` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h257 | `DISFact.GE.diracBody_liftSpin_eq_paths` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h258 | `DISFact.GE.fibreSum_diracBody_openChains` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
 | P5.1.h1 | `DISFact.oneLoopCoeff` | `DISFact/Assembly/OneLoopCoeff.lean` | def | def |  |
 | P5.1.h2 | `DISFact.coeff_regular_oneLoop` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | P5.1.h3 | `DISFact.oneLoopCoeff_regular` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |

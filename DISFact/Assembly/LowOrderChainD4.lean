@@ -654,6 +654,22 @@ theorem openChains_complete (hD : Γ.IsDIS) {t : Term Γ} {hss : List (List (Fin
     refine List.mem_map.mpr ⟨h0, ?_, rfl⟩
     simp [hList, hv, hf]
 
+/-- **[R.15c.1.h252]** The outgoing half-edges of all open chains occur only once. -/
+theorem openChains_flatten_nodup (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) {t : Term Γ}
+    {hss : List (List (Fin Γ.g.nH))} (h : openChains t = some hss) : hss.flatten.Nodup := by
+  obtain ⟨starts, hnd, htgt, hss_eq, -⟩ := openChains_spec h
+  rw [hss_eq, List.nodup_flatten, List.pairwise_map]
+  refine ⟨fun l hl => ?_, hnd.imp_of_mem fun ha hb hab => ?_⟩
+  · obtain ⟨h0, hh0, rfl⟩ := List.mem_map.mp hl
+    exact walkQuark_nodup_lowOrder hD hk _ fun hm =>
+      walkQuark_vtx_ne_target hm (htgt h0 hh0)
+  · intro q hq1 hq2
+    rcases List.mem_cons.mp hq1 with e1 | hq1 <;> rcases List.mem_cons.mp hq2 with e2 | hq2
+    · exact hab (e1.symm.trans e2)
+    · exact walkQuark_vtx_ne_target hq2 (e1 ▸ htgt _ ha)
+    · exact walkQuark_vtx_ne_target hq1 (e2 ▸ htgt _ hb)
+    · exact hab (walkQuark_target_unique hD hk (htgt _ ha) (htgt _ hb) _ _ hq1 hq2)
+
 /-- **[R.15c.1.h241]** At low order off the photon bubble, a product over the lines (one
 representative `h < pair h` each) regroups as the quark lines along the open chains [GE.E24n]
 (each read at its outgoing quark half-edge) times the gluon lines ([R.15c.1.h199],
@@ -670,20 +686,7 @@ theorem prod_lines_openChains {M : Type*} [CommMonoid M] (hD : Γ.IsDIS)
     fun x f hx => by rw [hD.wf.dual, hx]; rfl
   have haq : ∀ x f, Γ.g.field x = .antiquark f → Γ.g.field (Γ.g.pair x) = .quark f :=
     fun x f hx => by rw [hD.wf.dual, hx]; rfl
-  obtain ⟨starts, hnd, htgt, hss_eq, -⟩ := openChains_spec h
-  -- the chain half-edges: distinct, of quark field, and all quark half-edges
-  have hQnd : hss.flatten.Nodup := by
-    rw [hss_eq, List.nodup_flatten, List.pairwise_map]
-    refine ⟨fun l hl => ?_, hnd.imp_of_mem fun ha hb hab => ?_⟩
-    · obtain ⟨h0, hh0, rfl⟩ := List.mem_map.mp hl
-      exact walkQuark_nodup_lowOrder hD hk _ fun hm =>
-        walkQuark_vtx_ne_target hm (htgt h0 hh0)
-    · intro q hq1 hq2
-      rcases List.mem_cons.mp hq1 with e1 | hq1 <;> rcases List.mem_cons.mp hq2 with e2 | hq2
-      · exact hab (e1.symm.trans e2)
-      · exact walkQuark_vtx_ne_target hq2 (e1 ▸ htgt _ ha)
-      · exact walkQuark_vtx_ne_target hq1 (e2 ▸ htgt _ hb)
-      · exact hab (walkQuark_target_unique hD hk (htgt _ ha) (htgt _ hb) _ _ hq1 hq2)
+  have hQnd := openChains_flatten_nodup hD hk h
   have hQq : ∀ q ∈ hss.flatten, ∃ f, Γ.g.field q = .quark f := by
     intro q hq
     obtain ⟨hs, hm, hqs⟩ := List.mem_flatten.mp hq
