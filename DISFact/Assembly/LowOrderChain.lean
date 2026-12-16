@@ -1290,6 +1290,41 @@ theorem chainLineD_labelCount_tree (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (p
     List.sum_nil, hs]
   simp [n, List.sum_reverse]
 
+/-- **[R.15c.1.h218]** The graph-side quark line reads the outgoing-flow matrix entry in
+either choice of representative, with the same line colour factor. -/
+theorem lineFactor_quark_of_pair (hD : Γ.IsDIS) (t : Term Γ) (σ : Assign Γ)
+    (L : FullLoop Γ) (η : ℝ) {q : Fin Γ.g.nH} {f : Fin nf}
+    (hq : Γ.g.field q = .quark f) {h : Fin Γ.g.nH} (hh : h = q ∨ h = Γ.g.pair q) :
+    lineFactor t σ L η h =
+      quarkLineMat t L η q (spinOf σ (Γ.g.pair q)) (spinOf σ q) * lineColor σ h := by
+  rcases hh with rfl | hh
+  · simp only [lineFactor, lineColor, hq, spinOf, ↓reduceIte]
+    first
+    | (generalize hx : (if (match Γ.g.field h with | .quark _ => true | _ => false) = true then h else Γ.g.pair h) = x
+       have hxq : x = h := by rw [← hx]; simp [hq]
+       subst hxq
+       first | (congr 1 <;> first | rfl | exact if_congr eq_comm rfl rfl) | rw [if_congr eq_comm rfl rfl])
+    | (generalize hx : @ite (Fin Γ.g.nH) (_ = true) (instDecidableEqBool _ true) h (Γ.g.pair h) = x
+       have hxq : x = h := by rw [← hx]; simp [hq]
+       subst hxq
+       first | (congr 1 <;> first | rfl | exact if_congr eq_comm rfl rfl) | rw [if_congr eq_comm rfl rfl])
+  · have hq2 : q = Γ.g.pair h := by rw [hh, Γ.g.pair_invol]
+    subst hq2
+    have ha : Γ.g.field h = .antiquark f := by
+      have := hD.wf.dual (Γ.g.pair h)
+      rw [Γ.g.pair_invol, hq] at this
+      exact this
+    have hc : col3 (Γ.g.field (Γ.g.pair (Γ.g.pair h))) (σ (Γ.g.pair (Γ.g.pair h))).2 =
+        col3 (Γ.g.field h) (σ h).2 :=
+      congrArg (fun x => col3 (Γ.g.field x) (σ x).2) (Γ.g.pair_invol h)
+    simp only [lineFactor, lineColor, ha, spinOf]
+    generalize hx : (if (match Γ.g.field h with | .quark _ => true | _ => false) = true then h
+      else Γ.g.pair h) = x
+    have hxq : x = Γ.g.pair h := by rw [← hx]; simp [ha]
+    subst hxq
+    rw [hc]
+    first | simp only [Bool.false_eq_true, ↓reduceIte] | rfl | simp
+
 end GE
 
 end DISFact
