@@ -74,3 +74,4 @@ B68 | decided (A) | P4 Born matching: the approximated handbag samples the targe
 B69 | decided (A) | B68 (A): four projected current-handbag integrability helpers bound the exact Nachtmann fraction, allowing Bjorken x = 1 where H3 does not imply measurability | NOTES/blockers/B69.md
 B70 | open | B68 (A) changes the projected current-counterterm hard trace; old projected pre-integrand statements keep the massive photon, cut slash and projector | NOTES/blockers/B70.md
 B71 | open | The generic flat current-vertex bridge [R.15c.1.h164] uses the massive projector in momentum mode even for leading-power terms | NOTES/blockers/B71.md
+R13 | work note | R.13 and R.14 PDF renormalization proofs and build checkpoint | NOTES/blockers/R13.md
