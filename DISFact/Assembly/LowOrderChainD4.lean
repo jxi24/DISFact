@@ -194,6 +194,173 @@ theorem fval0_photonSubst (n : ℕ) (r : Fin 4) (x : ℕ → Fin 4 → ℂ)
   | idx k => by_cases hkn : k = n <;> simp [hkn, Atom.vecOf]
   | _ => simp [Atom.vecOf]
 
+/-- **[R.15c.1.h230]** A walk step lands on a quark half-edge. -/
+theorem nextQuark_field {p q : Fin Γ.g.nH} (hp : nextQuark p = some q) :
+    ∃ f, Γ.g.field q = .quark f := by
+  obtain ⟨-, f, hf⟩ := nextQuark_spec' p q hp
+  unfold nextQuark at hp
+  by_cases ht : Γ.g.kind (Γ.g.vtx (Γ.g.pair p)) = .target
+  · simp [ht] at hp
+  · simp only [ht, ↓reduceIte, hf] at hp
+    exact ⟨f, (findField_spec' _ _ _ hp).2⟩
+
+/-- **[R.15c.1.h230]** The predecessor of a half-edge on a walk of `n + 1` steps lies on the
+walk of `n` steps (or is its start). -/
+theorem walkQuark_exists_pred_succ (n : ℕ) {h q : Fin Γ.g.nH}
+    (hq : q ∈ walkQuark (n + 1) h) : ∃ p ∈ h :: walkQuark n h, nextQuark p = some q := by
+  induction n generalizing h with
+  | zero =>
+    cases hs : nextQuark h with
+    | none => simp [walkQuark, hs] at hq
+    | some k =>
+      simp only [walkQuark, hs, List.mem_singleton] at hq
+      exact ⟨h, by simp, by rw [hq]; exact hs⟩
+  | succ n ih =>
+    cases hs : nextQuark h with
+    | none => simp [walkQuark, hs] at hq
+    | some k =>
+      rw [walkQuark, hs] at hq
+      rcases List.mem_cons.mp hq with rfl | hq
+      · exact ⟨h, by simp, hs⟩
+      · obtain ⟨p, hp, hps⟩ := ih hq
+        refine ⟨p, ?_, hps⟩
+        rw [walkQuark, hs]
+        exact List.mem_cons_of_mem _ hp
+
+/-- **[R.15c.1.h230]** At low order, two quark walks from target half-edges that share a
+half-edge start at the same half-edge (the walk step is injective, [R.15c.1.h194]). -/
+theorem walkQuark_target_unique (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) {h h' : Fin Γ.g.nH}
+    (hh : Γ.g.kind (Γ.g.vtx h) = .target) (hh' : Γ.g.kind (Γ.g.vtx h') = .target)
+    (n m : ℕ) {q : Fin Γ.g.nH} (hq : q ∈ walkQuark n h) (hq' : q ∈ walkQuark m h') :
+    h = h' := by
+  induction n generalizing q with
+  | zero => simp [walkQuark] at hq
+  | succ n ih =>
+    obtain ⟨p, hp, hpq⟩ := walkQuark_exists_pred_succ n hq
+    obtain ⟨p', hp', hpq'⟩ := walkQuark_exists_pred m hq'
+    have hpp := (nextQuark_inj_lowOrder hD hk hpq hpq').1
+    subst hpp
+    rcases List.mem_cons.mp hp with hph | hp
+    · rcases List.mem_cons.mp hp' with e | hp'
+      · rw [← hph, e]
+      · exact absurd (hph ▸ hh) (walkQuark_vtx_ne_target hp')
+    · rcases List.mem_cons.mp hp' with e | hp'
+      · exact absurd (e ▸ hh') (walkQuark_vtx_ne_target hp)
+      · exact ih hp hp'
+
+/-- **[R.15c.1.h231]** Shape of the open chains [GE.E24n]: walks from distinct target quark
+half-edges that cover every non-target vertex. -/
+theorem openChains_spec {t : Term Γ} {hss : List (List (Fin Γ.g.nH))}
+    (h : openChains t = some hss) :
+    ∃ starts : List (Fin Γ.g.nH), starts.Nodup ∧
+      (∀ h0 ∈ starts, Γ.g.kind (Γ.g.vtx h0) = .target) ∧
+      hss = starts.map (fun h0 => h0 :: walkQuark Γ.g.nH h0) ∧
+      ∀ v, Γ.g.kind v ≠ .target → ∃ hs ∈ hss, ∃ ho ∈ hs.tail, Γ.g.vtx ho = v := by
+  unfold openChains at h
+  split at h
+  · cases h
+  · rename_i vT hvT
+    dsimp only at h
+    split_ifs at h with hc
+    injection h with h
+    subst h
+    have hvT' : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
+    refine ⟨_, ((List.nodup_finRange _).filter _).filter _, fun h0 hh0 => ?_, rfl,
+      fun v hv => ?_⟩
+    · simp only [List.mem_filter, decide_eq_true_eq] at hh0
+      rw [hh0.1.2]; exact hvT'
+    · simp only [Bool.and_eq_true, List.all_eq_true] at hc
+      have := hc.2 v (List.mem_finRange v)
+      simp only [Bool.or_eq_true, beq_iff_eq, hv, false_or, Bool.and_eq_true,
+        List.any_eq_true] at this
+      obtain ⟨⟨hs, hm, hon⟩, -⟩ := this
+      exact ⟨hs, hm, hon⟩
+
+/-- **[R.15c.1.h232]** A list of half-edges at pairwise distinct vertices whose vertex set is
+`{v, w}` with `v ≠ w` has length two. -/
+theorem length_eq_two_of_vtx {F : List (Fin Γ.g.nH)} {v w : Fin Γ.g.nV} (hvw : v ≠ w)
+    (hF : F.Nodup) (hinj : ∀ q ∈ F, ∀ q' ∈ F, Γ.g.vtx q = Γ.g.vtx q' → q = q')
+    (hmem : ∀ u, (∃ q ∈ F, Γ.g.vtx q = u) ↔ u = v ∨ u = w) : F.length = 2 := by
+  classical
+  have hl : F.length = (F.map Γ.g.vtx).length := by simp
+  rw [hl, ← List.toFinset_card_of_nodup (List.Nodup.map_on hinj hF)]
+  have : (F.map Γ.g.vtx).toFinset = {v, w} := by
+    ext u
+    simp [List.mem_toFinset, List.mem_map, hmem]
+  rw [this, Finset.card_pair hvw]
+
+/-- **[R.15c.1.h232]** At low order the photon counts [GE.E24s] of the open chains add up
+to two: each photon vertex of `IsDIS.currents` lies on exactly one chain, once. -/
+theorem photonCount_sum_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) {t : Term Γ}
+    {hss : List (List (Fin Γ.g.nH))} (h : openChains t = some hss) :
+    (hss.map fun hs => photonCount (Γ := Γ) hs).sum = 2 := by
+  classical
+  obtain ⟨starts, hnd, htgt, rfl, hcov⟩ := openChains_spec h
+  obtain ⟨f, f', v, w, hvw, hv, hw, -, -, huniq⟩ := hD.currents
+  have hvT : Γ.g.kind v ≠ .target := fun e => by simp [e] at hv
+  obtain ⟨hs, hm, x, -, -⟩ := hcov v hvT
+  -- the sum is the photon count of the concatenated walks
+  have hsum : ∀ (s : List (Fin Γ.g.nH)),
+      ((s.map fun h0 => h0 :: walkQuark Γ.g.nH h0).map fun hs => photonCount (Γ := Γ) hs).sum =
+        photonCount (Γ := Γ) (x :: s.flatMap fun h0 => walkQuark Γ.g.nH h0) := by
+    intro s
+    induction s with
+    | nil => rfl
+    | cons a s ih =>
+      rw [List.map_cons, List.map_cons, List.sum_cons, ih, List.flatMap_cons]
+      simp [photonCount, List.filter_append]
+  rw [hsum, photonCount, List.tail_cons]
+  set L := starts.flatMap fun h0 => walkQuark Γ.g.nH h0 with hL
+  have hmemL : ∀ q ∈ L, ∃ h0 ∈ starts, q ∈ walkQuark Γ.g.nH h0 := by
+    intro q hq; simpa [hL] using hq
+  have hLnd : L.Nodup := by
+    rw [hL, List.nodup_flatMap]
+    refine ⟨fun h0 hh0 => ?_, hnd.imp_of_mem fun ha hb hab => ?_⟩
+    · have hn : h0 ∉ walkQuark Γ.g.nH h0 := fun hm =>
+        walkQuark_vtx_ne_target hm (htgt h0 hh0)
+      exact (List.nodup_cons.mp (walkQuark_nodup_lowOrder hD hk _ hn)).2
+    · intro q h1 h2
+      exact hab (walkQuark_target_unique hD hk (htgt _ ha) (htgt _ hb) _ _ h1 h2)
+  -- every half-edge of `L` is the outgoing quark at a non-target vertex
+  have hq : ∀ q ∈ L, (∃ g, Γ.g.field q = .quark g) ∧ Γ.g.kind (Γ.g.vtx q) ≠ .target := by
+    intro q hq
+    obtain ⟨h0, -, hq0⟩ := hmemL q hq
+    obtain ⟨p, -, hp⟩ := walkQuark_exists_pred _ hq0
+    exact ⟨nextQuark_field hp, walkQuark_vtx_ne_target hq0⟩
+  have hinjL : ∀ q ∈ L, ∀ q' ∈ L, Γ.g.vtx q = Γ.g.vtx q' → q = q' := by
+    intro q hqL q' hqL' he
+    obtain ⟨⟨g, hg⟩, hnt⟩ := hq q hqL
+    obtain ⟨⟨g', hg'⟩, -⟩ := hq q' hqL'
+    obtain ⟨_, b, a, hbv, hav, hb, ha, hu⟩ := lowOrder_quark_slots hD hk hnt
+    have e1 := (hu q rfl (by simp [hg, FieldKind.quarkLike])).resolve_right
+      (fun e => by simp [e, ha] at hg)
+    have e2 := (hu q' he.symm (by simp [hg', FieldKind.quarkLike])).resolve_right
+      (fun e => by simp [e, ha] at hg')
+    rw [e1, e2]
+  apply length_eq_two_of_vtx hvw (hLnd.filter _)
+  · intro q hq1 q' hq2 he
+    exact hinjL q (List.mem_of_mem_filter hq1) q' (List.mem_of_mem_filter hq2) he
+  · intro u
+    constructor
+    · rintro ⟨q, hqF, rfl⟩
+      rw [List.mem_filter] at hqF
+      obtain ⟨g, hc | hc⟩ := lowOrder_nonTarget_kind hD hk (hq q hqF.1).2
+      · exact huniq _ g (by simp [hc])
+      · have := hqF.2
+        simp [hc] at this
+    · intro hu
+      have hph : ∃ g, (Γ.g.kind u).photonFlavor = some g := by
+        rcases hu with rfl | rfl
+        exacts [⟨f, hv⟩, ⟨f', hw⟩]
+      obtain ⟨g, hg⟩ := hph
+      have huT : Γ.g.kind u ≠ .target := fun e => by simp [e] at hg
+      obtain ⟨hs, hm, ho, hho, rfl⟩ := hcov u huT
+      obtain ⟨h0, hh0, rfl⟩ := List.mem_map.mp hm
+      refine ⟨ho, List.mem_filter.mpr ⟨List.mem_flatMap.mpr ⟨h0, hh0, hho⟩, ?_⟩, rfl⟩
+      obtain ⟨g', hc | hc⟩ := lowOrder_nonTarget_kind hD hk huT
+      · simp [hc]
+      · simp [hc] at hg
+
 end GE
 
 end DISFact
