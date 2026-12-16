@@ -541,6 +541,80 @@ theorem multiChainAmpD_four_lowOrder_contract (hD : Γ.IsDIS) (hk : Γ.g.gPower 
       exact chainEntryD_sum_smul _ _ σ _
   · rfl
 
+/-- **[R.15c.1.h238]** At low order the tails of the open chains [GE.E24n] list every
+non-target vertex exactly once, by its outgoing quark half-edge ([R.15c.1.h230],
+[R.15c.1.h231]). -/
+theorem openChains_tails_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) {t : Term Γ}
+    {hss : List (List (Fin Γ.g.nH))} (h : openChains t = some hss) :
+    (hss.flatMap List.tail).Nodup ∧
+      (∀ q ∈ hss.flatMap List.tail, ∀ q' ∈ hss.flatMap List.tail,
+        Γ.g.vtx q = Γ.g.vtx q' → q = q') ∧
+      (∀ q ∈ hss.flatMap List.tail, Γ.g.kind (Γ.g.vtx q) ≠ .target) ∧
+      ∀ v, Γ.g.kind v ≠ .target → ∃ q ∈ hss.flatMap List.tail, Γ.g.vtx q = v := by
+  classical
+  obtain ⟨starts, hnd, htgt, rfl, hcov⟩ := openChains_spec h
+  have hLeq : ∀ s : List (Fin Γ.g.nH),
+      (s.map fun h0 => h0 :: walkQuark Γ.g.nH h0).flatMap List.tail =
+        s.flatMap fun h0 => walkQuark Γ.g.nH h0 := by
+    intro s
+    induction s with
+    | nil => rfl
+    | cons a s ih => rw [List.map_cons, List.flatMap_cons, List.flatMap_cons, ih, List.tail_cons]
+  rw [hLeq]
+  have hmemL : ∀ q ∈ starts.flatMap (fun h0 => walkQuark Γ.g.nH h0),
+      ∃ h0 ∈ starts, q ∈ walkQuark Γ.g.nH h0 := by
+    intro q hq; simpa using hq
+  have hq : ∀ q ∈ starts.flatMap (fun h0 => walkQuark Γ.g.nH h0),
+      (∃ g, Γ.g.field q = .quark g) ∧ Γ.g.kind (Γ.g.vtx q) ≠ .target := by
+    intro q hq
+    obtain ⟨h0, -, hq0⟩ := hmemL q hq
+    obtain ⟨p, -, hp⟩ := walkQuark_exists_pred _ hq0
+    exact ⟨nextQuark_field hp, walkQuark_vtx_ne_target hq0⟩
+  refine ⟨?_, ?_, fun q hq' => (hq q hq').2, fun v hv => ?_⟩
+  · rw [List.nodup_flatMap]
+    refine ⟨fun h0 hh0 => ?_, hnd.imp_of_mem fun ha hb hab => ?_⟩
+    · have hn : h0 ∉ walkQuark Γ.g.nH h0 := fun hm =>
+        walkQuark_vtx_ne_target hm (htgt h0 hh0)
+      exact (List.nodup_cons.mp (walkQuark_nodup_lowOrder hD hk _ hn)).2
+    · intro q h1 h2
+      exact hab (walkQuark_target_unique hD hk (htgt _ ha) (htgt _ hb) _ _ h1 h2)
+  · intro q hqL q' hqL' he
+    obtain ⟨⟨g, hg⟩, hnt⟩ := hq q hqL
+    obtain ⟨⟨g', hg'⟩, -⟩ := hq q' hqL'
+    obtain ⟨_, b, a, hbv, hav, hb, ha, hu⟩ := lowOrder_quark_slots hD hk hnt
+    have e1 := (hu q rfl (by simp [hg, FieldKind.quarkLike])).resolve_right
+      (fun e => by simp [e, ha] at hg)
+    have e2 := (hu q' he.symm (by simp [hg', FieldKind.quarkLike])).resolve_right
+      (fun e => by simp [e, ha] at hg')
+    rw [e1, e2]
+  · obtain ⟨hs, hm, ho, hho, rfl⟩ := hcov v hv
+    obtain ⟨h0, hh0, rfl⟩ := List.mem_map.mp hm
+    exact ⟨ho, List.mem_flatMap.mpr ⟨h0, hh0, hho⟩, rfl⟩
+
+/-- **[R.15c.1.h239]** At low order a product over the vertices regroups as the target vertex
+times the vertices along the open chains, in chain order ([R.15c.1.h238]). -/
+theorem prod_vertices_openChains {M : Type*} [CommMonoid M] (hD : Γ.IsDIS)
+    (hk : Γ.g.gPower ≤ 1) {t : Term Γ} {hss : List (List (Fin Γ.g.nH))}
+    (h : openChains t = some hss) {vT : Fin Γ.g.nV} (hvT : Γ.g.kind vT = .target)
+    (F : Fin Γ.g.nV → M) :
+    ∏ v, F v = F vT * ((hss.flatMap List.tail).map fun q => F (Γ.g.vtx q)).prod := by
+  classical
+  obtain ⟨hnd, hinj, hnt, hcov⟩ := openChains_tails_lowOrder hD hk h
+  obtain ⟨vT', hT⟩ := hD.exists_target
+  have hT' : ∀ v, Γ.g.kind v = .target ↔ v = vT := fun v =>
+    (hT v).trans (by rw [(hT vT).mp hvT])
+  rw [← Finset.mul_prod_erase Finset.univ F (Finset.mem_univ vT)]
+  congr 1
+  have e : ((hss.flatMap List.tail).map fun q => F (Γ.g.vtx q)) =
+      ((hss.flatMap List.tail).map Γ.g.vtx).map F := by simp [List.map_map, Function.comp_def]
+  rw [e, ← List.prod_toFinset F (List.Nodup.map_on hinj hnd)]
+  congr 1
+  ext v
+  simp only [Finset.mem_erase, Finset.mem_univ, and_true, List.mem_toFinset, List.mem_map]
+  constructor
+  · intro hv; exact hcov v (fun e => hv ((hT' v).mp e))
+  · rintro ⟨q, hq, rfl⟩ e; exact hnt q hq ((hT' _).mpr e)
+
 end GE
 
 end DISFact
