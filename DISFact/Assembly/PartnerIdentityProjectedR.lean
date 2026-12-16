@@ -120,7 +120,7 @@ theorem preIntegrandD_ctCurrentRight_target (f : Fin nf) (k : Kin nf) (hk : k.pd
       List.finRange_succ, Canon.isCut]
   have hM := pairHardMatD_ctCurrentRight f (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl H hH η d
   have hcol : ∀ σ, colorFactorD (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm σ = colorFactorD (Term.base k R) σ :=
-    fun σ => colorFactorD_congr _ _ σ rfl
+    fun σ => (colorFactorD_factorTerm _ σ).trans (colorFactorD_congr _ _ σ rfl)
   have hMM : ∀ μ μ' : Fin 6 → Fin 4,
       (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.Q
           (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.i).1) • pairHardMatD (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm H η d .metric [0, 2, 4] μ +
@@ -592,7 +592,10 @@ theorem factorPropMom_eq {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Term Γ')
   have he : lcAdd a p = lcAdd b p := by
     simpa only [a, b, p, Term.propMom, lineMomentum, hcq, hq] using h
   have hab : a = b := by
-    simpa [lcAdd, lcNeg, add_assoc] using congrArg (fun v => lcAdd v (lcNeg p)) he
+    obtain ⟨e1, e2, e3⟩ : a.plus = b.plus ∧ a.minus = b.minus ∧ a.perp = b.perp := by
+      simpa [lcAdd, lcNeg, add_assoc] using congrArg (fun v => lcAdd v (lcNeg p)) he
+    show (⟨a.plus, a.minus, a.perp⟩ : LC) = ⟨b.plus, b.minus, b.perp⟩
+    rw [e1, e2, e3]
   change lcAdd a (lcZsmul (t.route.qCoeff c) t.factorTerm.kin.q) =
     lcAdd b (lcZsmul (t'.route.qCoeff c') t'.factorTerm.kin.q)
   rw [hab, hcq, hqFactor]
@@ -741,7 +744,7 @@ theorem termEvalDAt_pairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = non
     (η : ℝ) (ε : ℂ) :
     termEvalDAt (pairTermRight f k R) false 0 0 ℓ η ε =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio false ((pairTermRight f k R).propMom 4
+        (-selfRatio false ((pairTermRight f k R).factorTerm.propMom 4
           (hardMap (pairTermRight f k R) 0 0 ℓ 0).1) η) *
           termEvalDAt (addPair (.quark 0 1)
               (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η
@@ -894,7 +897,7 @@ theorem termEvalDAt_pairTermLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none
     (η : ℝ) (ε : ℂ) :
     termEvalDAt (pairTermLeft f k R) false 0 0 ℓ η ε =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio true ((pairTermLeft f k R).propMom 6
+        (-selfRatio true ((pairTermLeft f k R).factorTerm.propMom 6
           (hardMap (pairTermLeft f k R) 0 0 ℓ 0).1) η) *
           termEvalDAt (addPair (.quark 0 1)
               (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η

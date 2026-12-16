@@ -280,7 +280,7 @@ theorem termEvalDAt_pairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.pdf 
     (η : ℝ) (ε : ℂ) :
     termEvalDAt (pairTermRight f k R) false 0 0 ℓ η ε =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio false ((pairTermRight f k R).propMom 4
+        (-selfRatio false ((pairTermRight f k R).factorTerm.propMom 4
           (hardMap (pairTermRight f k R) 0 0 ℓ 0).1) η) *
           termEvalDAt (addPair (.quark 0 1)
               (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η
@@ -365,7 +365,7 @@ theorem termEvalDAt_pairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.pdf =
     (η : ℝ) (ε : ℂ) :
     termEvalDAt (pairTermLeft f k R) false 0 0 ℓ η ε =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio true ((pairTermLeft f k R).propMom 6
+        (-selfRatio true ((pairTermLeft f k R).factorTerm.propMom 6
           (hardMap (pairTermLeft f k R) 0 0 ℓ 0).1) η) *
           termEvalDAt (addPair (.quark 0 1)
               (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η
@@ -631,7 +631,7 @@ theorem partner_sum_projected_right_of {th : QCDTheory} (D : DimReg) (ct : Count
     termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η ε with hF
   set V : LoopMomenta (ctQuarkRight f) → LC := fun ℓ =>
-    (pairTermRight f k R).propMom 4 (hardMap (pairTermRight f k R) 0 0 ℓ 0).1 with hV
+    (pairTermRight f k R).factorTerm.propMom 4 (hardMap (pairTermRight f k R) 0 0 ℓ 0).1 with hV
   set c : ℂ := (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8)
     with hc
   set e : LoopMomenta (ctQuarkRight f) → LoopMomenta (ctCurrentRight f) :=
@@ -842,7 +842,7 @@ theorem partner_sum_projected_left_of {th : QCDTheory} (D : DimReg) (ct : Counte
     termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η ε with hF
   set V : LoopMomenta (ctQuarkLeft f) → LC := fun ℓ =>
-    (pairTermLeft f k R).propMom 6 (hardMap (pairTermLeft f k R) 0 0 ℓ 0).1 with hV
+    (pairTermLeft f k R).factorTerm.propMom 6 (hardMap (pairTermLeft f k R) 0 0 ℓ 0).1 with hV
   set c : ℂ := (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8)
     with hc
   set e : LoopMomenta (ctQuarkLeft f) → LoopMomenta (ctCurrentLeft f) :=

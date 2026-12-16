@@ -137,7 +137,7 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
     (η : ℝ) (ε : ℂ) :
     termEvalDAt (antiPairTermLeft f k R) false 0 0 ℓ η ε =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio true ((antiPairTermLeft f k R).propMom 3
+        (-selfRatio true ((antiPairTermLeft f k R).factorTerm.propMom 3
           (hardMap (antiPairTermLeft f k R) 0 0 ℓ 0).1) η) *
           termEvalDAt (addPair (.quark 0 1)
               (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η
@@ -337,7 +337,7 @@ theorem termEvalDAt_antiPairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.
     (η : ℝ) (ε : ℂ) :
     termEvalDAt (antiPairTermRight f k R) false 0 0 ℓ η ε =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio false ((antiPairTermRight f k R).propMom 7
+        (-selfRatio false ((antiPairTermRight f k R).factorTerm.propMom 7
           (hardMap (antiPairTermRight f k R) 0 0 ℓ 0).1) η) *
           termEvalDAt (addPair (.quark 0 1)
               (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η
