@@ -12,6 +12,26 @@ definitions in `.claude/agents/` and `.claude/skills/` (it reads the skill files
 4. Read the report (`.claude/worktrees/<branch>.codex-report.md`) and the PR. Codex PRs are
    reviewed and merged like any agent PR (diffstat check, ICER build, CI).
 
+## Chained runs without an orchestrator (scripts/codex/chain.sh)
+
+`MAX_RUNS=4 scripts/codex/chain.sh <branch> <prompt-file> [base-ref]` repeats run-agent.sh on one
+branch with the same prompt (write prompts as "read the Resume section of <notes file> and continue").
+Each round it merges origin/main (regenerating INDEX/PROGRESS on conflict), runs Codex, builds
+(ICER, else lake-capped), commits with the `Agent: Codex (<model>)` trailer, pushes, opens a draft PR
+or posts the report as a collapsed PR comment. It waits out Codex credit resets (`WAIT_CREDITS`,
+default 5 h, `MAX_WAITS`) and stops on a new OPEN blocker, two failing builds, a run with no changes,
+or a non-generated merge conflict. State: `.claude/worktrees/<branch>.chain-status` (last line) and
+`.claude/handoff/codex-chain.log`. Launch two chains a minute apart (they share `git fetch`).
+
+## Lead scripts (scripts/lead/)
+
+- `premerge.sh <pr>`: CI, large deletions, declarations removed for real, changed headers, sorry count,
+  new blockers. Read-only; replaces reading the diff before a merge.
+- `postmerge.sh [--pr]`: pull main, regenerate INDEX/PROGRESS (optionally as a PR), print the counts
+  and the artifact's `chapters` array.
+- `status_json.py` / `status_cron.sh`: the artifact's live data file (cron, no model); the page
+  fetches its own `status.json`. Uploading it needs one publish_files call from an interactive session.
+
 Run at most 2–3 agents at once in total (Claude and Codex together): they share the ICER queue,
 which takes one job at a time. Do not point two agents at the same branch.
 
