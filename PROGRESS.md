@@ -49,10 +49,69 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7.h14 | `DISFact.integral_bornCut_slices` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
 | P4.h7.h15 | `DISFact.bornHandbag_preIntegrandPPT` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
 | P4.h7.h16 | `DISFact.bornHandbag_targetFactor` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h17 | `DISFact.bornHandbag_colorFactorD` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h17a | `DISFact.bornAntiHandbag_colorFactorD` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h18 | `DISFact.sum_bornHandbag` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h19 | `DISFact.sum_bornHandbag_collins` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h20 | `DISFact.bornHandbag_preIntegrandPPT_density` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
 | P4.h8.h1 | `DISFact.conv_coeff_tree_pdfRenEps_one` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h21a | `DISFact.cutReps_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h21b | `DISFact.eikCoord_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h21 | `DISFact.loopCoeff_pm_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h22 | `DISFact.coeff_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h23 | `DISFact.qCoeff_two_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h24 | `DISFact.hardPlus_target_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h25 | `DISFact.plusCoeff_target_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h26 | `DISFact.termEvalDAt_target_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h27 | `DISFact.propMom_two_target_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h28 | `DISFact.hardMap_target_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h29 | `DISFact.hardMap_snd_target_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h30 | `DISFact.vertexMom_target_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h31 | `DISFact.termEvalDAt_bornHandbag_density` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h32 | `DISFact.integral_termEvalDAt_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h33 | `DISFact.integrable_slope_slice_of_sum` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h34 | `DISFact.treeQuarkDensity_eq_sum_handbagAmp` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h35 | `DISFact.treeAntiquarkDensity_eq_sum_antiHandbagAmp` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h36 | `DISFact.integrable_treeQuarkDensity_slice` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h37 | `DISFact.integrable_treeAntiquarkDensity_slice` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h38 | `DISFact.integral_termEvalDAt_bornHandbag_of_H3` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
+| P4.h7.h41a | `DISFact.cutReps_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h41b | `DISFact.eikCoord_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h41 | `DISFact.loopCoeff_pm_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h42 | `DISFact.coeff_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h43 | `DISFact.qCoeff_two_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h44 | `DISFact.hardPlus_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h45 | `DISFact.plusCoeff_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h46 | `DISFact.termEvalDAt_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h47 | `DISFact.propMom_two_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h48 | `DISFact.hardMap_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h49 | `DISFact.hardMap_snd_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h50 | `DISFact.vertexMom_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h51 | `DISFact.termEvalDAt_bornAntiHandbag_density` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h52 | `DISFact.integral_termEvalDAt_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h53 | `DISFact.integral_termEvalDAt_bornAntiHandbag_of_H3` | `DISFact/Assembly/AssemblyBornCutAnti.lean` | theorem | proved |  |
+| P4.h7.h54 | `DISFact.routing_bornHandbag` | `DISFact/Assembly/AssemblyBornEval.lean` | theorem | proved |  |
+| P4.h7.h55 | `DISFact.evalD_target_bornHandbag_eq` | `DISFact/Assembly/AssemblyBornEval.lean` | theorem | proved |  |
+| P4.h7.h56 | `DISFact.evalD_target_bornHandbag` | `DISFact/Assembly/AssemblyBornEval.lean` | theorem | proved |  |
+| P4.h7.h57 | `DISFact.routing_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornEval.lean` | theorem | proved |  |
+| P4.h7.h58 | `DISFact.evalD_target_bornAntiHandbag_eq` | `DISFact/Assembly/AssemblyBornEval.lean` | theorem | proved |  |
+| P4.h7.h59 | `DISFact.evalD_target_bornAntiHandbag` | `DISFact/Assembly/AssemblyBornEval.lean` | theorem | proved |  |
+| P4.h7.h60 | `DISFact.lineMomentum_bornCut` | `DISFact/Assembly/AssemblyBornExplicit.lean` | theorem | proved |  |
+| P4.h7.h61 | `DISFact.factorKin_disKin_q_projectorP` | `DISFact/Assembly/AssemblyBornExplicit.lean` | theorem | proved |  |
 | R.15c.1.h83 | `DISFact.PairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | def | def |  |
 | R.15c.1.h83 | `DISFact.approxTerm_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | The approximation keeps gluon pair projections on gluon lines |
 | R.15c.1.h84 | `DISFact.regionRemainderExpr_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | Remainder terms keep gluon pair projections on gluon lines |
+| R.15c.1.h180 | `DISFact.no_opposite_gluonAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h187 | `DISFact.even_card_quarkAttach_of_target_mem` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h181 | `DISFact.even_card_quarkAttach` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h182 | `DISFact.quarkAttach_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h183 | `DISFact.regionRemainderExpr_pairProj_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h184 | `DISFact.region_target_or_hard_photon_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h185 | `DISFact.exists_cut_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h186 | `DISFact.hard_halfEdges_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h188 | `DISFact.quarkAttach_one_at_target_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h189 | `DISFact.targetQuark_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h190 | `DISFact.openChain_target_guards_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | A.1a | `DISFact.coeffGraphSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Plain sum of finitely many graph values |
 | A.1b | `DISFact.partonicDISSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Partonic structure function |
 | A.1c | `DISFact.partonicPDFSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Bare partonic PDF |
@@ -345,6 +404,77 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
+| R.15c.1.h191 | `DISFact.lowOrder_nonTarget_kind` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h192 | `DISFact.lowOrder_quark_slots` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h193 | `DISFact.GE.nextQuark_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h194 | `DISFact.GE.nextQuark_inj_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h195 | `DISFact.GE.walkQuark_exists_pred` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h196 | `DISFact.GE.walkQuark_nodup_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h197 | `DISFact.GE.walkQuark_closed_of_short` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h198 | `DISFact.GE.target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h199 | `DISFact.GE.quark_mem_target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h201 | `DISFact.GE.openChain_cover_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h200 | `DISFact.GE.openChain_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h202 | `DISFact.GE.pairPosAt_of_target_end_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h203 | `DISFact.GE.pairChain_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h204 | `DISFact.GE.line_species_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h205 | `DISFact.GE.innerGluonReps_nil_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h206 | `DISFact.GE.target_quark_count_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h207 | `DISFact.GE.openChains_of_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h208 | `DISFact.GE.virtFree_eq_false_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h209 | `DISFact.GE.walkQuark_next_of_mem_dropLast` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h210 | `DISFact.GE.freeHE_target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h211 | `DISFact.Chain.elimN_labelFree_of_paired` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h212 | `DISFact.Chain.uncrossSplitEps_of_paired_no_lt` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h213 | `DISFact.GE.flatMatD_four_of_paired_no_lt` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h214 | `DISFact.GE.quarkLineD_labelFree_of_dir_zero` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h215 | `DISFact.GE.flatMatD_quarkLineD_four_tree` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h216 | `DISFact.GE.foldr_fmul_labelCount` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h217 | `DISFact.GE.vertexLineD_labelCount_of_vtxOK` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h219 | `DISFact.GE.find_tgtGluonEntry_of_chain_end` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h220 | `DISFact.GE.vtxOK_tgtGluonEntries_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h221 | `DISFact.GE.chainLineD_labelCount_tree` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h218 | `DISFact.GE.lineFactor_quark_of_pair` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h222 | `DISFact.GE.walkQuark_vtx_ne_target` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h227 | `DISFact.GE.openChains_mem_walk` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h227 | `DISFact.GE.openChains_tail_ne_target` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h223 | `DISFact.GE.photonLabelsOn` | `DISFact/Assembly/LowOrderChainD4.lean` | def | def |  |
+| R.15c.1.h223 | `DISFact.GE.chainLineD_counts_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h224 | `DISFact.GE.chainGluonReps_nil_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h225 | `DISFact.GE.chainMatMD_none_four_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h226 | `DISFact.GE.chainMatMD_some_four_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h228 | `DISFact.GE.photonLabelsOn_metric_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h228 | `DISFact.GE.photonLabelsOn_momenta` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h229 | `DISFact.GE.fval0_photonSubst` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h230 | `DISFact.GE.nextQuark_field` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h230 | `DISFact.GE.walkQuark_exists_pred_succ` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h230 | `DISFact.GE.walkQuark_target_unique` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h231 | `DISFact.GE.openChains_spec` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h232 | `DISFact.GE.length_eq_two_of_vtx` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h232 | `DISFact.GE.photonCount_sum_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h233 | `DISFact.GE.photonCount_zero_or_two_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h234 | `DISFact.GE.multiChainAmpD_four_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h235 | `DISFact.GE.fval0_update_chainLineD_of_zero` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h235 | `DISFact.GE.chainEntryD_sum_smul` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h236 | `DISFact.GE.prod_contract_of_sum_two` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h237 | `DISFact.GE.multiChainAmpD_four_lowOrder_contract` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h238 | `DISFact.GE.openChains_tails_lowOrder` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h239 | `DISFact.GE.prod_vertices_openChains` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h240 | `DISFact.GE.openChains_head_quark` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h240 | `DISFact.GE.openChains_complete` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h241 | `DISFact.GE.prod_lines_openChains` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
+| R.15c.1.h244 | `DISFact.GE.PathData` | `DISFact/Assembly/LowOrderChainDirac.lean` | structure | def | Data of one chain |
+| R.15c.1.h244 | `DISFact.GE.sum_freeSet_pathProd_mul` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h245 | `DISFact.GE.sum_freeSet_prod_pathProd_mul` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved | Several chains beside a spectator factor |
+| R.15c.1.h245 | `DISFact.GE.sum_freeSet_deltas` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h245 | `DISFact.GE.sum_freeSet_deltas_prod_pathProd` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved | `δ`-labels and several chains |
+| R.15c.1.h246 | `DISFact.GE.fibreSum_diracBody_eq_prodChains` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved | Graph side of the Dirac identity, several chains |
+| R.15c.1.h242 | `DISFact.GE.openChains_flatten_quark` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h243 | `DISFact.GE.diracBody_openChains` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved | The Dirac body along the open chains |
+| R.15c.1.h247 | `DISFact.GE.lowOrder_quark_slots_kind` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h247 | `DISFact.GE.findField_zero_of_unique` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| R.15c.1.h248 | `DISFact.GE.chainVtxMat` | `DISFact/Assembly/LowOrderChainDirac.lean` | def | def | Dirac matrix of a chain vertex |
+| R.15c.1.h248 | `DISFact.GE.vertexDirac_chain_lowOrder` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved | Dirac part of a chain vertex |
 | P5.1.h1 | `DISFact.oneLoopCoeff` | `DISFact/Assembly/OneLoopCoeff.lean` | def | def |  |
 | P5.1.h2 | `DISFact.coeff_regular_oneLoop` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | P5.1.h3 | `DISFact.oneLoopCoeff_regular` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
