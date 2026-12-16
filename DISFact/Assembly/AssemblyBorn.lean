@@ -1,5 +1,7 @@
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.PartnerIdentity
+import DISFact.Assembly.PartnerIdentityAntiLift
+import DISFact.Assembly.PartnerIdentityLift
 import DISFact.Graphs.PairChainDExamples
 import DISFact.Graphs.PairChainNest
 import DISFact.Graphs.PairFlow
@@ -552,6 +554,192 @@ theorem bornHandbag_targetFactor (f : Fin nf) (t : Term (handbag f)) (u : Term (
     simp only [targetFactorOn, hu, reduceCtorEq, ↓reduceIte]
     congr 1
     all_goals funext j; fin_cases j <;> rfl
+
+open _root_.DISFact.GE _root_.DISFact.CtGraphs in
+/-- **[P4.h7.h17]** The colour factors of the two canonical Born handbags are the `δ`s of their
+lines and current vertices: a single common colour on the six half-edges. -/
+theorem bornHandbag_colorFactorD (f : Fin nf) (t : Term (handbag f)) (σ : Assign (handbag f)) :
+    colorFactorD t σ = (if colAt σ 0 = colAt σ 3 ∧ colAt σ 1 = colAt σ 4 ∧
+        colAt σ 2 = colAt σ 5 ∧ colAt σ 2 = colAt σ 3 ∧ colAt σ 4 = colAt σ 5 then 1 else 0) := by
+  · simp (config := {decide := true}) [colorFactorD, Fin.prod_univ_succ, Finset.prod_filter,
+      isPdfOp, findField, hList, List.finRange_succ, slotHE, Model.SM.slotKinds,
+      Model.SM.lineRule, slotField, Matrix.one_apply]
+    have c0 : col3 (FieldKind.quark f) (σ 0).2 = colAt σ 0 := rfl
+    have c1 : col3 (FieldKind.antiquark f) (σ 1).2 = colAt σ 1 := rfl
+    have c2 : col3 (FieldKind.quark f) (σ 2).2 = colAt σ 2 := rfl
+    have c3 : col3 (FieldKind.antiquark f) (σ 3).2 = colAt σ 3 := rfl
+    have c4 : col3 (FieldKind.quark f) (σ 4).2 = colAt σ 4 := rfl
+    have c5 : col3 (FieldKind.antiquark f) (σ 5).2 = colAt σ 5 := rfl
+    simp only [c0, c1, c2, c3, c4, c5]
+    split_ifs <;> grind
+
+open _root_.DISFact.GE _root_.DISFact.CtGraphs in
+/-- **[P4.h7.h17a]** The colour factor of the canonical antiquark Born handbag: a single common
+colour on the six half-edges, as in [P4.h7.h17]. -/
+theorem bornAntiHandbag_colorFactorD (f : Fin nf) (u : Term (antiHandbagB f))
+    (τ : Assign (antiHandbagB f)) :
+    colorFactorD u τ = (if colAt τ 0 = colAt τ 3 ∧ colAt τ 1 = colAt τ 4 ∧
+        colAt τ 2 = colAt τ 5 ∧ colAt τ 2 = colAt τ 3 ∧ colAt τ 4 = colAt τ 5 then 1 else 0) := by
+  · simp (config := {decide := true}) [colorFactorD, Fin.prod_univ_succ, Finset.prod_filter,
+      isPdfOp, findField, hList, List.finRange_succ, slotHE, Model.SM.slotKinds,
+      Model.SM.lineRule, slotField, Matrix.one_apply, FieldKind.dual]
+    have c0 : col3 (FieldKind.antiquark f) (τ 0).2 = colAt τ 0 := rfl
+    have c1 : col3 (FieldKind.quark f) (τ 1).2 = colAt τ 1 := rfl
+    have c2 : col3 (FieldKind.antiquark f) (τ 2).2 = colAt τ 2 := rfl
+    have c3 : col3 (FieldKind.quark f) (τ 3).2 = colAt τ 3 := rfl
+    have c4 : col3 (FieldKind.antiquark f) (τ 4).2 = colAt τ 4 := rfl
+    have c5 : col3 (FieldKind.quark f) (τ 5).2 = colAt τ 5 := rfl
+    simp only [c0, c1, c2, c3, c4, c5]
+    split_ifs <;> grind
+
+set_option linter.constructorNameAsVariable false in
+open _root_.DISFact.GE _root_.DISFact.CtGraphs in
+/-- **[P4.h7.h18]** Index sums of the two canonical Born handbags ([GE.E26], precedent
+[R.15a.3.p2j.h43]): for a matrix `N` independent of the assignment, the sum over the assignments
+with spin labels only at the target reduces to the colour and Dirac labels of the target legs. -/
+theorem sum_bornHandbag (f : Fin nf) (t : Term (handbag f)) (u : Term (antiHandbagB f))
+    (t' : Term (handbag f)) (u' : Term (antiHandbagB f))
+    (ht : t.blobMap = none) (hu : u.blobMap = none)
+    (L : FullLoop (handbag f)) (K : FullLoop (antiHandbagB f)) (N : Matrix (Fin 4) (Fin 4) ℂ) :
+    ∑ σ ∈ Finset.univ.filter (fun σ : Assign (handbag f) => tgtSpinOnly σ),
+      colorFactorD t' σ * targetFactor t σ L 0 *
+        N (spin4 (FieldKind.antiquark f) (σ 1).1) (spin4 (FieldKind.quark f) (σ 0).1) =
+      ∑ x : Fin 3 × Fin 4 × Fin 4,
+        handbagAmp t.kin f (t.vertexMom 0 L) (lcNeg (t.vertexMom 1 L)) x * N x.2.2 x.2.1 ∧
+    ∑ σ ∈ Finset.univ.filter (fun σ : Assign (antiHandbagB f) => tgtSpinOnly σ),
+      colorFactorD u' σ * targetFactor u σ K 0 *
+        N (spin4 (FieldKind.antiquark f) (σ 0).1) (spin4 (FieldKind.quark f) (σ 1).1) =
+      ∑ x : Fin 3 × Fin 4 × Fin 4,
+        antiHandbagAmp u.kin f (u.vertexMom 0 K) (lcNeg (u.vertexMom 1 K)) x * N x.2.1 x.2.2 := by
+  constructor
+  · let φ : Fin 3 × Fin 4 × Fin 4 → Assign (handbag f) := fun x h =>
+      treeIdx ((handbag f).g.field h) (![x.2.1, x.2.2, 0, 0, 0, 0] h) x.1
+    symm
+    have hval : ∀ x, handbagAmp t.kin f (t.vertexMom 0 L) (lcNeg (t.vertexMom 1 L)) x *
+        N x.2.2 x.2.1 = colorFactorD t' (φ x) * targetFactor t (φ x) L 0 *
+          N (spin4 (FieldKind.antiquark f) (φ x 1).1) (spin4 (FieldKind.quark f) (φ x 0).1) := by
+      intro x
+      have h1 : colorFactorD t' (φ x) = 1 :=
+        (bornHandbag_colorFactorD f t' (φ x)).trans
+          (ite_eq_left ⟨rfl, rfl, rfl, rfl, rfl⟩)
+      rw [h1, one_mul, (bornHandbag_targetFactor f t u ht hu L K (φ x)
+        (fun h => treeIdx ((antiHandbagB f).g.field h) 0 0)).1]
+      rfl
+    refine Finset.sum_bij_ne_zero (fun x _ _ => φ x) ?_ ?_ ?_ ?_
+    · intro x _ _
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      intro h hh
+      fin_cases h <;> first | rfl | exact absurd rfl hh
+    · intro x _ _ y _ _ hxy
+      have h0 : (x.2.1, x.1) = (y.2.1, y.1) := congrFun hxy 0
+      have h1 : (x.2.2, x.1) = (y.2.2, y.1) := congrFun hxy 1
+      simp only [Prod.mk.injEq] at h0 h1
+      exact Prod.ext h0.2 (Prod.ext h0.1 h1.1)
+    · intro σ hσ hne
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hσ
+      have hcf : colorFactorD t' σ ≠ 0 := left_ne_zero_of_mul (left_ne_zero_of_mul hne)
+      rw [(bornHandbag_colorFactorD f t' σ)] at hcf
+      obtain ⟨e03, e14, e25, e23, e45⟩ : colAt σ 0 = colAt σ 3 ∧ colAt σ 1 = colAt σ 4 ∧
+          colAt σ 2 = colAt σ 5 ∧ colAt σ 2 = colAt σ 3 ∧ colAt σ 4 = colAt σ 5 := by
+        by_contra h; exact hcf (ite_eq_right h)
+      have s2 : @Eq (Fin 4) (σ 2).1 0 := hσ 2 (by simp)
+      have s3 : @Eq (Fin 4) (σ 3).1 0 := hσ 3 (by simp)
+      have s4 : @Eq (Fin 4) (σ 4).1 0 := hσ 4 (by simp)
+      have s5 : @Eq (Fin 4) (σ 5).1 0 := hσ 5 (by simp)
+      have hφ : φ ((σ 0).2, (σ 0).1, (σ 1).1) = σ := by
+        funext h
+        fin_cases h
+        · rfl
+        · exact Prod.ext rfl (e03.trans (e23.symm.trans (e25.trans (e45.symm.trans e14.symm))))
+        · exact Prod.ext s2.symm (e03.trans e23.symm)
+        · exact Prod.ext s3.symm e03
+        · exact Prod.ext s4.symm (e03.trans (e23.symm.trans (e25.trans e45.symm)))
+        · exact Prod.ext s5.symm (e03.trans (e23.symm.trans e25))
+      refine ⟨_, Finset.mem_univ _, ?_, hφ⟩
+      rw [hval, hφ]
+      exact hne
+    · intro x _ _
+      exact hval x
+  · let φ : Fin 3 × Fin 4 × Fin 4 → Assign (antiHandbagB f) := fun x h =>
+      treeIdx ((antiHandbagB f).g.field h) (![x.2.1, x.2.2, 0, 0, 0, 0] h) x.1
+    symm
+    have hval : ∀ x, antiHandbagAmp u.kin f (u.vertexMom 0 K) (lcNeg (u.vertexMom 1 K)) x *
+        N x.2.1 x.2.2 = colorFactorD u' (φ x) * targetFactor u (φ x) K 0 *
+          N (spin4 (FieldKind.antiquark f) (φ x 0).1) (spin4 (FieldKind.quark f) (φ x 1).1) := by
+      intro x
+      have h1 : colorFactorD u' (φ x) = 1 :=
+        (bornAntiHandbag_colorFactorD f u' (φ x)).trans
+          (ite_eq_left ⟨rfl, rfl, rfl, rfl, rfl⟩)
+      rw [h1, one_mul, (bornHandbag_targetFactor f t u ht hu L K
+        (fun h => treeIdx ((handbag f).g.field h) 0 0) (φ x)).2]
+      rfl
+    refine Finset.sum_bij_ne_zero (fun x _ _ => φ x) ?_ ?_ ?_ ?_
+    · intro x _ _
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      intro h hh
+      fin_cases h <;> first | rfl | exact absurd rfl hh
+    · intro x _ _ y _ _ hxy
+      have h0 : (x.2.1, x.1) = (y.2.1, y.1) := congrFun hxy 0
+      have h1 : (x.2.2, x.1) = (y.2.2, y.1) := congrFun hxy 1
+      simp only [Prod.mk.injEq] at h0 h1
+      exact Prod.ext h0.2 (Prod.ext h0.1 h1.1)
+    · intro σ hσ hne
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hσ
+      have hcf : colorFactorD u' σ ≠ 0 := left_ne_zero_of_mul (left_ne_zero_of_mul hne)
+      rw [(bornAntiHandbag_colorFactorD f u' σ)] at hcf
+      obtain ⟨e03, e14, e25, e23, e45⟩ : colAt σ 0 = colAt σ 3 ∧ colAt σ 1 = colAt σ 4 ∧
+          colAt σ 2 = colAt σ 5 ∧ colAt σ 2 = colAt σ 3 ∧ colAt σ 4 = colAt σ 5 := by
+        by_contra h; exact hcf (ite_eq_right h)
+      have s2 : @Eq (Fin 4) (σ 2).1 0 := hσ 2 (by simp)
+      have s3 : @Eq (Fin 4) (σ 3).1 0 := hσ 3 (by simp)
+      have s4 : @Eq (Fin 4) (σ 4).1 0 := hσ 4 (by simp)
+      have s5 : @Eq (Fin 4) (σ 5).1 0 := hσ 5 (by simp)
+      have hφ : φ ((σ 0).2, (σ 0).1, (σ 1).1) = σ := by
+        funext h
+        fin_cases h
+        · rfl
+        · exact Prod.ext rfl (e03.trans (e23.symm.trans (e25.trans (e45.symm.trans e14.symm))))
+        · exact Prod.ext s2.symm (e03.trans e23.symm)
+        · exact Prod.ext s3.symm e03
+        · exact Prod.ext s4.symm (e03.trans (e23.symm.trans (e25.trans e45.symm)))
+        · exact Prod.ext s5.symm (e03.trans (e23.symm.trans e25))
+      refine ⟨_, Finset.mem_univ _, ?_, hφ⟩
+      rw [hval, hφ]
+      exact hne
+    · intro x _ _
+      exact hval x
+
+open _root_.DISFact.GE in
+/-- **[P4.h7.h19]** With the Collins projector `γ⁺/2`, the index sums of the canonical Born handbags
+are the tree-level quark and antiquark densities [H3.d4], [GE.E33t] at the left target-leg momentum,
+when the right leg carries the same momentum. -/
+theorem sum_bornHandbag_collins (f : Fin nf) (t : Term (handbag f)) (u : Term (antiHandbagB f))
+    (t' : Term (handbag f)) (u' : Term (antiHandbagB f))
+    (ht : t.blobMap = none) (hu : u.blobMap = none)
+    (L : FullLoop (handbag f)) (K : FullLoop (antiHandbagB f))
+    (ht1 : lcNeg (t.vertexMom 1 L) = t.vertexMom 0 L) (hu1 : lcNeg (u.vertexMom 1 K) = u.vertexMom 0 K) :
+    ∑ σ ∈ Finset.univ.filter (fun σ : Assign (handbag f) => tgtSpinOnly σ),
+      colorFactorD t' σ * targetFactor t σ L 0 *
+        ((1 / 2 : ℂ) • gammaPlus) (spin4 (FieldKind.antiquark f) (σ 1).1)
+          (spin4 (FieldKind.quark f) (σ 0).1) =
+      t.kin.T.treeQuarkDensity f (t.vertexMom 0 L) ∧
+    ∑ σ ∈ Finset.univ.filter (fun σ : Assign (antiHandbagB f) => tgtSpinOnly σ),
+      colorFactorD u' σ * targetFactor u σ K 0 *
+        ((1 / 2 : ℂ) • gammaPlus) (spin4 (FieldKind.antiquark f) (σ 0).1)
+          (spin4 (FieldKind.quark f) (σ 1).1) =
+      u.kin.T.treeAntiquarkDensity f (u.vertexMom 0 K) := by
+  obtain ⟨hq, ha⟩ := sum_bornHandbag f t u t' u' ht hu L K ((1 / 2 : ℂ) • gammaPlus)
+  refine ⟨hq.trans ?_, ha.trans ?_⟩
+  · rw [ht1, TargetSubgraph.treeQuarkDensity, Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    exact mul_comm _ _
+  · rw [hu1, TargetSubgraph.treeAntiquarkDensity, Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    exact mul_comm _ _
 
 /-- **[P4.h8.h1]** On the factorized side at order one, the Born coefficients evaluate the
 bare PDFs at Bjorken `x`. The order-zero `Z` is the identity, so the PDF at this order
