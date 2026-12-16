@@ -30,6 +30,7 @@ theorem hardMap_congr_of_oneCut_eq {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Te
     (hα : plusCoeff t j0 c ≠ 0) (hαe : plusCoeff t j0 c = plusCoeff t' j0' c')
     (hca : t.route.loopCoeff c j0 = t'.route.loopCoeff c' j0')
     (hcq : t.route.qCoeff c = t'.route.qCoeff c') (hq : t.kin.q = t'.kin.q)
+    (hqFactor : t.factorTerm.kin.q = t'.factorTerm.kin.q)
     (hp0 : ∀ L L', L j0 = L' j0' → t.propMom c L = t'.propMom c' L')
     (ℓ : LoopMomenta Γ) (ℓ' : LoopMomenta Γ') (hℓ : ℓ j0 = ℓ' j0') :
     (hardMap t 0 0 ℓ 0).2 = (hardMap t' 0 0 ℓ' 0).2 ∧
@@ -49,11 +50,11 @@ theorem hardMap_congr_of_oneCut_eq {Γ Γ' : CutGraph nf} (t : Term Γ) (t' : Te
   have hct : cutTarget t 0 0 (assembleD t 0 0 ℓ 0) c =
       cutTarget t' 0 0 (assembleD t' 0 0 ℓ' 0) c' := by
     simp only [cutTarget, hlm, mul_zero, zero_div]
-  have hp0' : t.propMom c (Function.update (assembleD t 0 0 ℓ 0) j0
+  have hp0' : t.factorTerm.propMom c (Function.update (assembleD t 0 0 ℓ 0) j0
         ⟨0, (assembleD t 0 0 ℓ 0 j0).minus, (assembleD t 0 0 ℓ 0 j0).perp⟩) =
-      t'.propMom c' (Function.update (assembleD t' 0 0 ℓ' 0) j0'
+      t'.factorTerm.propMom c' (Function.update (assembleD t' 0 0 ℓ' 0) j0'
         ⟨0, (assembleD t' 0 0 ℓ' 0 j0').minus, (assembleD t' 0 0 ℓ' 0 j0').perp⟩) :=
-    hp0 _ _ (by simp only [Function.update_self]; rw [hL])
+    factorPropMom_eq t t' c c' _ _ hcq hq hqFactor (hp0 _ _ (by simp only [Function.update_self]; rw [hL]))
   unfold hardMap
   simp only [hp, hp', hi, hi', hcl, hcl', dif_pos hidx, dif_pos hidx', if_true,
     cutReps_get_of_oneCut c hc, cutReps_get_of_oneCut c' hc',
@@ -68,7 +69,8 @@ same [GE.E29] at fixed loop momenta. -/
 theorem termEvalDAt_unrelabel_oneCut_hardPlus {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g.nV)}
     {σH : Equiv.Perm (Fin Γ.g.nH)} (t₀ : Term Γ) (tR : Term (Γ.relabel σV σH))
     (R : MomentumRouting (Γ.relabel σV σH)) (hr : tR.route = R) (hr₀ : t₀.route = R.unrelabel)
-    (hkin : tR.kin = t₀.kin) (c : Fin Γ.g.nH) (j0 : Fin Γ.g.loops) (hj : ∀ j, j = j0)
+    (hkin : tR.kin = t₀.kin) (hkinFactor : tR.factorTerm.kin = t₀.factorTerm.kin)
+    (c : Fin Γ.g.nH) (j0 : Fin Γ.g.loops) (hj : ∀ j, j = j0)
     (hc : cutReps (Γ := Γ) = [c])
     (ha : R.loopCoeff (σH c) j0 = 1 ∨ R.loopCoeff (σH c) j0 = -1)
     (heik : eikCoord R j0 = false)
@@ -92,7 +94,7 @@ theorem termEvalDAt_unrelabel_oneCut_hardPlus {Γ : CutGraph nf} {σV : Equiv.Pe
   have hcq : tR.route.qCoeff (σH c) = t₀.route.qCoeff c := by rw [hr, hr₀]; rfl
   have ha₀ : t₀.route.loopCoeff c j0 = 1 ∨ t₀.route.loopCoeff c j0 = -1 := hca ▸ haR'
   obtain ⟨h2, h1⟩ := hardMap_congr_of_oneCut_eq tR t₀ (σH c) c j0 j0 hj hj hcR hc haR heikR
-    heik₀ hpR hp₀ (hαe ▸ hα) hαe hca hcq (congrArg Kin.q hkin)
+    heik₀ hpR hp₀ (hαe ▸ hα) hαe hca hcq (congrArg Kin.q hkin) (congrArg Kin.q hkinFactor)
     (fun L L' hL => by
       have : L = L' := funext fun j => (hj j) ▸ hL
       subst this
@@ -128,7 +130,7 @@ theorem termEvalDAt_approx_ctHandbag_relabel (f : Fin nf) {Γ : CutGraph nf}
             (Term.base k R))))) false 0 0 ℓ η ε =
       termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
         (onShellHard (momProj A (Term.base k R.unrelabel))))) false 0 0 ℓ η ε :=
-  termEvalDAt_unrelabel_oneCut_hardPlus _ _ R rfl rfl rfl c j0 hj hc ha heik
+  termEvalDAt_unrelabel_oneCut_hardPlus _ _ R rfl rfl rfl rfl c j0 hj hc ha heik
     ((hardPlus_approx_relabel k R A hl hr).trans hp₀) hp₀ hα
     (fun h L => propMom_approx_relabel k R A hl hr h L) ℓ η ε
     (fun L => preIntegrandD_approx_ctHandbag_relabel f hΓ k hk R A hl hr ⟨0, L, 0, true⟩ η _)
@@ -168,6 +170,27 @@ theorem evalD_approx_disExpr_of_tree {th : QCDTheory} (D : DimReg) (ct : Counter
   simp only [Option.isSome_none, Bool.or_false, Bool.false_eq_true, ↓reduceIte]
   rfl
 
+/-- **[GE.12.h4]** The factor term [GE.12.h1] of the approximated base term is the approximated
+base term at the factor kinematics [GE.E14m.h2]. -/
+theorem factorTerm_target_base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
+    (A : Finset (Fin Γ.g.nV)) (hl hr : Fin Γ.g.nH) :
+    (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k R))))).factorTerm =
+    addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base (factorKin k) R)))) := rfl
+
+/-- **[GE.8a.h1]** Two line momenta with the same photon coefficient that agree at one photon
+momentum agree at every photon momentum. -/
+theorem lineMomentum_congr_q {Γ : CutGraph nf} (R R' : MomentumRouting Γ) (q q' : LC)
+    (h h' : Fin Γ.g.nH) (L L' : FullLoop Γ) (hc : R.qCoeff h = R'.qCoeff h')
+    (he : lineMomentum R q h L = lineMomentum R' q h' L') :
+    lineMomentum R q' h L = lineMomentum R' q' h' L' := by
+  unfold lineMomentum at *
+  rw [hc] at he ⊢
+  simp only [lcAdd, lcZsmul, LC.mk.injEq] at he ⊢
+  obtain ⟨h1, h2, h3⟩ := he
+  exact ⟨by linarith, by linarith, by rw [add_right_cancel h3]⟩
+
 /-- **[R.15a.3.p2i.r1.h66] Routing independence of the integral of an approximated handbag term**
 ([R.15a.3.p2i.h23], [R.15a.3.p2j.h234]): for two routings with the same `q` coefficient of the
 cut line `c`, the integrals of [GE.E29] of `T_A` agree, given the `hardPlus` data, the collinear
@@ -192,6 +215,9 @@ theorem integral_termEvalDAt_approx_eq {Γ : CutGraph nf} (k : Kin nf) (A : Fins
       (∀ h ∈ S, lineMomentum R k.q h L = lineMomentum R' k.q h L') →
       lineMomentum R k.q c (fun j => ⟨(L j).plus, 0, 0⟩) =
         lineMomentum R' k.q c (fun j => ⟨(L' j).plus, 0, 0⟩) →
+      lineMomentum R (factorKin k).q c (fun j => ⟨(L j).plus, 0, 0⟩) =
+        lineMomentum R' (factorKin k).q c (fun j => ⟨(L' j).plus, 0, 0⟩) →
+      R.qCoeff c = R'.qCoeff c →
       preIntegrandD (addPair (.quark hl hr) (kGluonsExcept A ∅
           (onShellHard (momProj A (Term.base k R))))) ⟨0, L, 0, true⟩ η d =
         preIntegrandD (addPair (.quark hl hr) (kGluonsExcept A ∅
@@ -240,7 +266,7 @@ theorem integral_termEvalDAt_approx_eq {Γ : CutGraph nf} (k : Kin nf) (A : Fins
         (kGluonsExcept A ∅ (onShellHard (momProj A (Term.base k R'))))) c c j0 j0 hj hj hc hc
     (by rw [hrt]; exact ha R j0) (by rw [hrt]; exact heik R j0) (by rw [hrt]; exact heik R' j0)
     (hp R j0) (hp R' j0) s hss (hα' R) hαe (by rw [hrt, hrt]; exact hca) (by rw [hrt, hrt]; exact hq)
-    (by rw [hkq, hkq]) hp0 ℓ ℓ' hℓ
+    (by rw [hkq, hkq]) rfl hp0 ℓ ℓ' hℓ
   have hS : ∀ h ∈ S, lineMomentum R k.q h (hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
       (onShellHard (momProj A (Term.base k R))))) 0 0 ℓ 0).1 = lineMomentum R' k.q h
         (hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
@@ -256,11 +282,17 @@ theorem integral_termEvalDAt_approx_eq {Γ : CutGraph nf} (k : Kin nf) (A : Fins
     (fun j => (⟨((hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
       (onShellHard (momProj A (Term.base k R'))))) 0 0 ℓ' 0).1 j).plus, 0, 0⟩ : LC))
     (by simp [hLeq, lcZsmul])
+  have hcutF := lineMomentum_congr_oneLoop_sign R R' (factorKin k).q c c j0 j0 hj hj s hss hca hq
+    (fun j => (⟨((hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k R))))) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
+    (fun j => (⟨((hardMap (addPair (.quark hl hr) (kGluonsExcept A ∅
+      (onShellHard (momProj A (Term.base k R'))))) 0 0 ℓ' 0).1 j).plus, 0, 0⟩ : LC))
+    (by simp [hLeq, lcZsmul])
   rw [termEvalDAt_of_oneCut_hardPlus _ c j0 hj hc (by rw [hrt]; exact ha R j0)
       (by rw [hrt]; exact heik R j0) (hp R j0) (hα' R) ℓ η ε,
     termEvalDAt_of_oneCut_hardPlus _ c j0 hj hc (by rw [hrt]; exact ha R' j0)
       (by rw [hrt]; exact heik R' j0) (hp R' j0) (hα' R') ℓ' η ε, h2eq,
-    hF R R' _ _ η _ hS hcut]
+    hF R R' _ _ η _ hS hcut hcutF hq]
 
 set_option maxHeartbeats 1000000 in
 open Filter Topology in
@@ -396,11 +428,11 @@ theorem evalD_approx_relabel_ctCurrentLeft {th : QCDTheory} (D : DimReg) (ct : C
       obtain ⟨C1, Q1, C3, Q3⟩ := coeff_ctCurrentLeft f ρ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hh
       rcases hh with rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3] <;> ring
-    · intro ρ ρ' L L' η d hS hcut
+    · intro ρ ρ' L L' η d hS hcut hcutF hqc
       rw [preIntegrandD_ctCurrentLeft_target f k hk ρ _ rfl, preIntegrandD_ctCurrentLeft_target f k hk ρ' _ rfl]
       dsimp only
-      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), propMom_two_target_ctCurrentLeft,
-        propMom_two_target_ctCurrentLeft, hcut]
+      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), factorTerm_target_base, factorTerm_target_base,
+        propMom_two_target_ctCurrentLeft, propMom_two_target_ctCurrentLeft, hcutF]
 
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2i.r1.h68] `T_{0}` of a labelling of the ctCurrentRight handbag** ([R.15a.3.p2i.r1.h65]
@@ -453,11 +485,11 @@ theorem evalD_approx_relabel_ctCurrentRight {th : QCDTheory} (D : DimReg) (ct : 
       obtain ⟨C1, Q1, C3, Q3⟩ := coeff_ctCurrentRight f ρ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hh
       rcases hh with rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3] <;> ring
-    · intro ρ ρ' L L' η d hS hcut
+    · intro ρ ρ' L L' η d hS hcut hcutF hqc
       rw [preIntegrandD_ctCurrentRight_target f k hk ρ _ rfl, preIntegrandD_ctCurrentRight_target f k hk ρ' _ rfl]
       dsimp only
-      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), propMom_two_target_ctCurrentRight,
-        propMom_two_target_ctCurrentRight, hcut]
+      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), factorTerm_target_base, factorTerm_target_base,
+        propMom_two_target_ctCurrentRight, propMom_two_target_ctCurrentRight, hcutF]
 
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2i.r1.h69] `T_{0}` of a labelling of the antiCtCurrentLeft handbag** ([R.15a.3.p2i.r1.h65]
@@ -510,11 +542,11 @@ theorem evalD_approx_relabel_antiCtCurrentLeft {th : QCDTheory} (D : DimReg) (ct
       obtain ⟨C1, Q1, C3, Q3⟩ := coeff_antiCtCurrentLeft f ρ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hh
       rcases hh with rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3] <;> ring
-    · intro ρ ρ' L L' η d hS hcut
+    · intro ρ ρ' L L' η d hS hcut hcutF hqc
       rw [preIntegrandD_antiCtCurrentLeft_target f k hk ρ _ rfl, preIntegrandD_antiCtCurrentLeft_target f k hk ρ' _ rfl]
       dsimp only
-      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), propMom_two_target_antiCtCurrentLeft,
-        propMom_two_target_antiCtCurrentLeft, hcut]
+      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), factorTerm_target_base, factorTerm_target_base,
+        propMom_two_target_antiCtCurrentLeft, propMom_two_target_antiCtCurrentLeft, hcutF]
 
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2i.r1.h70] `T_{0}` of a labelling of the antiCtCurrentRight handbag** ([R.15a.3.p2i.r1.h65]
@@ -567,11 +599,11 @@ theorem evalD_approx_relabel_antiCtCurrentRight {th : QCDTheory} (D : DimReg) (c
       obtain ⟨C1, Q1, C3, Q3⟩ := coeff_antiCtCurrentRight f ρ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hh
       rcases hh with rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3] <;> ring
-    · intro ρ ρ' L L' η d hS hcut
+    · intro ρ ρ' L L' η d hS hcut hcutF hqc
       rw [preIntegrandD_antiCtCurrentRight_target f k hk ρ _ rfl, preIntegrandD_antiCtCurrentRight_target f k hk ρ' _ rfl]
       dsimp only
-      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), propMom_two_target_antiCtCurrentRight,
-        propMom_two_target_antiCtCurrentRight, hcut]
+      rw [hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), factorTerm_target_base, factorTerm_target_base,
+        propMom_two_target_antiCtCurrentRight, propMom_two_target_antiCtCurrentRight, hcutF]
 
 
 set_option maxHeartbeats 1000000 in
@@ -639,11 +671,22 @@ theorem evalD_approx_relabel_ctQuarkLeft {th : QCDTheory} (D : DimReg) (ct : Cou
       obtain ⟨C1, Q1, C3, Q3, C6, Q6⟩ := hco ρ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hh
       rcases hh with rfl | rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3, C6, Q6] <;> ring
-    · intro ρ ρ' L L' η d hS hcut
+    · intro ρ ρ' L L' η d hS hcut hcutF hqc
       rw [preIntegrandD_ctQuarkLeft_pair f k hk ρ _ rfl, preIntegrandD_ctQuarkLeft_pair f k hk ρ' _ rfl]
       dsimp only
-      rw [he, he, hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), hS 6 (by simp),
-        propMom_two_pairTermLeft, propMom_two_pairTermLeft, hcut]
+      have h6F : lineMomentum ρ (factorKin k).q 6 L = lineMomentum ρ' (factorKin k).q 6 L' := by
+        refine lineMomentum_congr_q ρ ρ' k.q _ 6 6 L L' ?_ (hS 6 (by simp))
+        obtain ⟨-, -, -, Q3, -, Qa⟩ := hco ρ
+        obtain ⟨-, -, -, Q3', -, Qa'⟩ := hco ρ'
+        rw [Qa, Qa', Q3, Q3', hqc]
+      have heF : ∀ (ρ : MomentumRouting (ctQuarkLeft f)) (L : FullLoop (ctQuarkLeft f)),
+          (pairTermLeft f k ρ).factorTerm.propMom 6 L = lineMomentum ρ (factorKin k).q 6 L :=
+        fun ρ L => he (factorKin k) ρ L
+      have hP2F : ∀ (ρ : MomentumRouting (ctQuarkLeft f)) (L : FullLoop (ctQuarkLeft f)),
+          (pairTermLeft f k ρ).factorTerm.propMom 2 L =
+            lineMomentum ρ (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) :=
+        fun ρ L => propMom_two_pairTermLeft f (factorKin k) ρ L
+      rw [heF, heF, hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), h6F, hP2F, hP2F, hcutF]
 
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2i.r1.h72] `T_{03}` of a labelling of the ctQuarkRight handbag** ([R.15a.3.p2i.r1.h65]
@@ -710,11 +753,22 @@ theorem evalD_approx_relabel_ctQuarkRight {th : QCDTheory} (D : DimReg) (ct : Co
       obtain ⟨C1, Q1, C3, Q3, C6, Q6⟩ := hco ρ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hh
       rcases hh with rfl | rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3, C6, Q6] <;> ring
-    · intro ρ ρ' L L' η d hS hcut
+    · intro ρ ρ' L L' η d hS hcut hcutF hqc
       rw [preIntegrandD_ctQuarkRight_pair f k hk ρ _ rfl, preIntegrandD_ctQuarkRight_pair f k hk ρ' _ rfl]
       dsimp only
-      rw [he, he, hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), hS 4 (by simp),
-        propMom_two_pairTermRight, propMom_two_pairTermRight, hcut]
+      have h4F : lineMomentum ρ (factorKin k).q 4 L = lineMomentum ρ' (factorKin k).q 4 L' := by
+        refine lineMomentum_congr_q ρ ρ' k.q _ 4 4 L L' ?_ (hS 4 (by simp))
+        obtain ⟨-, -, -, Q3, -, Qa⟩ := hco ρ
+        obtain ⟨-, -, -, Q3', -, Qa'⟩ := hco ρ'
+        rw [Qa, Qa', Q3, Q3', hqc]
+      have heF : ∀ (ρ : MomentumRouting (ctQuarkRight f)) (L : FullLoop (ctQuarkRight f)),
+          (pairTermRight f k ρ).factorTerm.propMom 4 L = lineMomentum ρ (factorKin k).q 4 L :=
+        fun ρ L => he (factorKin k) ρ L
+      have hP2F : ∀ (ρ : MomentumRouting (ctQuarkRight f)) (L : FullLoop (ctQuarkRight f)),
+          (pairTermRight f k ρ).factorTerm.propMom 2 L =
+            lineMomentum ρ (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) :=
+        fun ρ L => propMom_two_pairTermRight f (factorKin k) ρ L
+      rw [heF, heF, hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), h4F, hP2F, hP2F, hcutF]
 
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2i.r1.h73] `T_{03}` of a labelling of the antiCtQuarkLeft handbag** ([R.15a.3.p2i.r1.h65]
@@ -783,11 +837,22 @@ theorem evalD_approx_relabel_antiCtQuarkLeft {th : QCDTheory} (D : DimReg) (ct :
       obtain ⟨C1, Q1, C3, Q3, C6, Q6⟩ := hco ρ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hh
       rcases hh with rfl | rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3, C6, Q6] <;> ring
-    · intro ρ ρ' L L' η d hS hcut
+    · intro ρ ρ' L L' η d hS hcut hcutF hqc
       rw [preIntegrandD_antiCtQuarkLeft_pair f k hk ρ _ rfl, preIntegrandD_antiCtQuarkLeft_pair f k hk ρ' _ rfl]
       dsimp only
-      rw [he, he, hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), hS 3 (by simp),
-        propMom_two_antiPairTermLeft, propMom_two_antiPairTermLeft, hcut]
+      have h3F : lineMomentum ρ (factorKin k).q 3 L = lineMomentum ρ' (factorKin k).q 3 L' := by
+        refine lineMomentum_congr_q ρ ρ' k.q _ 3 3 L L' ?_ (hS 3 (by simp))
+        obtain ⟨-, -, -, Q3, -, Qa⟩ := hco ρ
+        obtain ⟨-, -, -, Q3', -, Qa'⟩ := hco ρ'
+        rw [Qa, Qa', Q3, Q3', hqc]
+      have heF : ∀ (ρ : MomentumRouting (antiCtQuarkLeft f)) (L : FullLoop (antiCtQuarkLeft f)),
+          (antiPairTermLeft f k ρ).factorTerm.propMom 3 L = lineMomentum ρ (factorKin k).q 3 L :=
+        fun ρ L => he (factorKin k) ρ L
+      have hP2F : ∀ (ρ : MomentumRouting (antiCtQuarkLeft f)) (L : FullLoop (antiCtQuarkLeft f)),
+          (antiPairTermLeft f k ρ).factorTerm.propMom 2 L =
+            lineMomentum ρ (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) :=
+        fun ρ L => propMom_two_antiPairTermLeft f (factorKin k) ρ L
+      rw [heF, heF, hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), h3F, hP2F, hP2F, hcutF]
 
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2i.r1.h74] `T_{03}` of a labelling of the antiCtQuarkRight handbag** ([R.15a.3.p2i.r1.h65]
@@ -856,10 +921,21 @@ theorem evalD_approx_relabel_antiCtQuarkRight {th : QCDTheory} (D : DimReg) (ct 
       obtain ⟨C1, Q1, C3, Q3, C6, Q6⟩ := hco ρ
       simp only [Finset.mem_insert, Finset.mem_singleton] at hh
       rcases hh with rfl | rfl | rfl <;> refine ⟨?_, ?_⟩ <;> simp [C1, C3, Q1, Q3, C6, Q6] <;> ring
-    · intro ρ ρ' L L' η d hS hcut
+    · intro ρ ρ' L L' η d hS hcut hcutF hqc
       rw [preIntegrandD_antiCtQuarkRight_pair f k hk ρ _ rfl, preIntegrandD_antiCtQuarkRight_pair f k hk ρ' _ rfl]
       dsimp only
-      rw [he, he, hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), hS 7 (by simp),
-        propMom_two_antiPairTermRight, propMom_two_antiPairTermRight, hcut]
+      have h7F : lineMomentum ρ (factorKin k).q 7 L = lineMomentum ρ' (factorKin k).q 7 L' := by
+        refine lineMomentum_congr_q ρ ρ' k.q _ 7 7 L L' ?_ (hS 7 (by simp))
+        obtain ⟨-, -, -, Q3, -, Qa⟩ := hco ρ
+        obtain ⟨-, -, -, Q3', -, Qa'⟩ := hco ρ'
+        rw [Qa, Qa', Q3, Q3', hqc]
+      have heF : ∀ (ρ : MomentumRouting (antiCtQuarkRight f)) (L : FullLoop (antiCtQuarkRight f)),
+          (antiPairTermRight f k ρ).factorTerm.propMom 7 L = lineMomentum ρ (factorKin k).q 7 L :=
+        fun ρ L => he (factorKin k) ρ L
+      have hP2F : ∀ (ρ : MomentumRouting (antiCtQuarkRight f)) (L : FullLoop (antiCtQuarkRight f)),
+          (antiPairTermRight f k ρ).factorTerm.propMom 2 L =
+            lineMomentum ρ (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) :=
+        fun ρ L => propMom_two_antiPairTermRight f (factorKin k) ρ L
+      rw [heF, heF, hvb, hvb, hvb, hvb, hS 0 (by simp), hS 1 (by simp), h7F, hP2F, hP2F, hcutF]
 
 end DISFact.CtGraphs

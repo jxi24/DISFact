@@ -654,15 +654,19 @@ theorem preIntegrand_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gPower
     have := hc1 _ (by rw [hql]; exact hq) h
     rwa [Γ.g.pair_invol] at this
   -- the pre-integrand
+  have hpdf' : t.factorTerm.kin.pdf = none := hpdf
+  have hpp' : ∀ hL hR, PairProj.gluon hL hR ∈ t.factorTerm.pairProj →
+      (Γ.g.field hL).quarkLike = false ∧ (Γ.g.field hR).quarkLike = false := hpp
   unfold preIntegrand
-  simp only [hpdf]
+  generalize t.factorTerm = s at hpdf' hpp' ⊢
+  simp only [hpdf']
   rcases hvT : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with _ | vT
-  · have h0 : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor t σ L ρL ρR v) *
-        (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t),
-          lineFactor t σ L η h) * (t.pairProj.map (pairFactor t σ L η)).prod = 0 :=
+  · have h0 : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor s σ L ρL ρR v) *
+        (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges s),
+          lineFactor s σ L η h) * (s.pairProj.map (pairFactor s σ L η)).prod = 0 :=
       fun ρL ρR => by
-        simpa using sum_bubble_eq_zero B hwf t L η ρL ρR (fun _ => Iff.rfl) hP hNf hlegP' hNq rfl
-          hv.symm rfl hN.symm hqa hqb hB hpp (fun _ => 1) (fun _ => rfl)
+        simpa using sum_bubble_eq_zero B hwf s L η ρL ρR (fun _ => Iff.rfl) hP hNf hlegP' hNq rfl
+          hv.symm rfl hN.symm hqa hqb hB hpp' (fun _ => 1) (fun _ => rfl)
     simp [h0]
   · have hvT' : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
     have hT : ∀ σ, targetFactor t (colShift B σ) L vT = targetFactor t σ L vT := by
@@ -679,12 +683,12 @@ theorem preIntegrand_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gPower
       rintro (h | h)
       · exact hPT (h ▸ hk' ▸ hvT')
       · exact hNT (h ▸ hk' ▸ hvT')
-    have h0 : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor t σ L ρL ρR v) *
-        (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t),
-          lineFactor t σ L η h) * (t.pairProj.map (pairFactor t σ L η)).prod *
+    have h0 : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor s σ L ρL ρR v) *
+        (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges s),
+          lineFactor s σ L η h) * (s.pairProj.map (pairFactor s σ L η)).prod *
           targetFactor t σ L vT = 0 :=
-      fun ρL ρR => sum_bubble_eq_zero B hwf t L η ρL ρR (fun _ => Iff.rfl) hP hNf hlegP' hNq rfl
-        hv.symm rfl hN.symm hqa hqb hB hpp (fun σ => targetFactor t σ L vT) hT
+      fun ρL ρR => sum_bubble_eq_zero B hwf s L η ρL ρR (fun _ => Iff.rfl) hP hNf hlegP' hNq rfl
+        hv.symm rfl hN.symm hqa hqb hB hpp' (fun σ => targetFactor t σ L vT) hT
     simp [h0]
 
 end GE

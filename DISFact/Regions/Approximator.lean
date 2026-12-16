@@ -149,12 +149,13 @@ def targetLoop {Γ : CutGraph nf} (t : GE.Term Γ) : Option (Fin Γ.g.loops) :=
 
 /-- **[RG.11.d13] On-shell hard kinematics of an approximated term** (B24 (a), decision of the
 project lead, 2026-12-04; mapping (d) accepted on #11, comment 7430891784): `hardPlus` [GE.12] is
-set to the target-leg loop [RG.11.d12]. The evaluator [GE.E14m] then fixes `k̂⁺` by putting the
+set to the target-leg loop [RG.11.d12] and the hard factors use leading-power kinematics (B68 (A)).
+The evaluator [GE.E14m] then fixes `k̂⁺` by putting the
 hard part's cut final state on shell (`−q⁺` for the virtual cut, `−q⁺ + l⁺ + l_T²/(2(q⁻ − l⁻))`
 for the real cut), evaluates the blob at `(k̂⁺, k⁻_exact, k_T)` with the Jacobian, and leaves
 `blobMap` unset. The route is unchanged, so nested approximations set the same loop. -/
 def onShellHard {Γ : CutGraph nf} (t : GE.Term Γ) : GE.Term Γ :=
-  { t with hardPlus := targetLoop t }
+  { t with hardPlus := targetLoop t, leadingPower := true }
 
 /-- **[RG.11.d8] Approximation of one term** for the collinear vertex set `A` (Q13; decisions
 Q-I4, Q-I5, Q-I8 of the project lead, 2026-12-03), after the momentum projection [RG.11.d5] and

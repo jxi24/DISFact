@@ -1568,9 +1568,16 @@ structure Kin (nf : ℕ) where
   μ : ℝ
   /-- PDF graphs: the parton and the momentum fraction `ξ` -/
   pdf : Option (Parton nf × ℝ)
+  /-- Use the massless target frame when evaluating the hard factors (B68 (A)). -/
+  leadingPower : Bool := false
 
 /-- **[GE.11b]** The photon momentum of the kinematic data [GE.3a]. -/
-noncomputable def Kin.q (k : Kin nf) : LC := photonMom k.T.Pplus k.T.m k.x k.Q
+noncomputable def Kin.q (k : Kin nf) : LC :=
+  photonMom k.T.Pplus (if k.leadingPower then 0 else k.T.m) k.x k.Q
+
+/-- **[GE.11b.h1]** Target vector in the structure-function projector (B68 (A)). -/
+noncomputable def Kin.projectorP (k : Kin nf) : LC :=
+  if k.leadingPower then ⟨k.T.Pplus, 0, 0⟩ else k.T.P
 
 /-- **[GE.11c] MS-bar PDF-counterterm replacement** (Collins §10.1.4; interface N5): the
 collinear subgraph on the vertex set `A` is replaced by the kernel `kernel ε`, read literally (no
@@ -1653,6 +1660,8 @@ structure Term (Γ : CutGraph nf) where
   component the hard factors see as `k̂⁺`, fixed by putting the hard part's cut final state on
   shell [GE.E14m]. The blob sees `(k̂⁺, k⁻_exact, k_T)`. `none`: exact kinematics. -/
   hardPlus : Option (Fin Γ.g.loops) := none
+  /-- B68 (A): use leading-power kinematics in the factors; the exact cut still uses [GE.11b]. -/
+  leadingPower : Bool := false
 
 /-- **[GE.12a] The unmodified term** of a cut graph: identity substitutions, no insertions,
 Feynman-gauge gluon numerators, no PDF counterterm. -/
@@ -1668,6 +1677,20 @@ def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ
   uvSub := []
   blobMap := none
   hardPlus := none
+
+/-- **[GE.12.h1]** The term used in the factors. The original term supplies the exact cut data. -/
+def Term.factorTerm {Γ : CutGraph nf} (t : Term Γ) : Term Γ :=
+  { t with kin := { t.kin with leadingPower := t.kin.leadingPower || t.leadingPower } }
+
+/-- **[GE.12.h2]** A base term already has its factor kinematics. -/
+@[simp] theorem Term.factorTerm_base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) :
+    (Term.base k R).factorTerm = Term.base k R := by
+  simp [Term.factorTerm, Term.base]
+
+/-- **[GE.12.h3]** Reading the hard kinematics twice gives the same factor term. -/
+@[simp] theorem Term.factorTerm_factorTerm {Γ : CutGraph nf} (t : Term Γ) :
+    t.factorTerm.factorTerm = t.factorTerm := by
+  simp [Term.factorTerm, Bool.or_assoc]
 
 /-- **[GE.12b] Momentum seen by the vertex factor** at `vtx h` for its half-edge `h`. -/
 noncomputable def Term.vertexMom {Γ : CutGraph nf} (t : Term Γ) (h : Fin Γ.g.nH)
@@ -2410,6 +2433,8 @@ B65 (n), lead 2026-12-14: terms of [RG.11.d8] now carry at most one pair project
 old → new: the product of two pair factors in a nested approximator term → a single pair
 factor from the retained projection. -/
 noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : ℂ :=
+  let tE := t
+  let t := t.factorTerm
   let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
   let vT : Option (Fin Γ.g.nV) := (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target
   let body : Fin 4 → Fin 4 → Assign Γ → ℂ := fun ρL ρR σ =>
@@ -2418,13 +2443,13 @@ noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : �
         h < Γ.g.pair h ∧ h ∉ pairEdges t), lineFactor t σ ℓ η h) *
     (t.pairProj.map (pairFactor t σ ℓ η)).prod *
     (match vT with
-      | some v => targetFactor t σ ℓ v
+      | some v => targetFactor tE σ ℓ v
       | none => 1)
   match t.kin.pdf with
   | none =>
     label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ ρL : Fin 4, ∑ ρR : Fin 4,
-        photonWeight 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i ρL ρR * ∑ σ : Assign Γ, body ρL ρR σ
+        photonWeight 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i ρL ρR * ∑ σ : Assign Γ, body ρL ρR σ
   | some _ =>
     label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * ∑ σ : Assign Γ, body 0 0 σ * opFactor σ
 
@@ -2534,12 +2559,12 @@ multiplies the cut Jacobian [GE.E14a].
 * `hardPlus = some k`, with hard cut line `c*` [GE.E14n] (plus coefficient `α` of loop `k` in its
   substituted momentum [GE.E29a], coefficient `a` in its exact momentum):
   - The hard part's cut final state is put on shell: `p̂² + c² l_reg² = 0` for `c*` (`c` from
-    [GE.E21a]), solved for `k̂⁺ = ((p̂_T² − c² l_reg²)/(2p̂⁻) − p̂⁺|_{k̂⁺=0})/α`. With the region
+    [GE.E21a]), using the factor term [GE.12.h1] (B68 (A)), solved for `k̂⁺ = ((p̂_T² − c² l_reg²)/(2p̂⁻) − p̂⁺|_{k̂⁺=0})/α`. With the region
     projection `k̂ = (k̂⁺, 0, 0_T)` in `lsub`, the virtual cut gives `k̂⁺ = −q⁺`, and the real cut
     `k̂⁺ = −q⁺ + l⁺ + l_T²/(2(q⁻ − l⁻))` (non-affine).
   - The momenta are the solved ones [GE.E14c] with loop `k`'s plus component replaced by `k̂⁺`. The
     hard factors, through `vsub`/`lsub`, see `k̂⁺`; the blob sees `(k̂⁺, k⁻_exact, k_T)`, with
-    `k⁻_exact` from the exact solve at the coordinate `ℓₖ⁺`.
+    `k⁻_exact` from the exact Q9 solve at the coordinate `ℓₖ⁺`.
   - The Jacobian factor replaces `c*`'s exact factor `π θ(p⁺)/p⁺ · 1/|a|` (left out of [GE.E14a];
     the column of loop `k` in the cut matrix has the single entry `a`, so `|det A| = |a| |det A'|`)
     by the hard one, `π θ(p̂⁻)/(|α| |p̂⁻|)` (`∫ dk̂⁺ 2π δ(p̂²)`), times `|∂k⁻_exact/∂ℓₖ⁺|` [GE.E14l]:
@@ -2564,7 +2589,7 @@ noncomputable def hardMap (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : �
     | some i =>
       let h := (cutReps (Γ := Γ)).get i
       let L0 : FullLoop Γ := Function.update L k ⟨0, (L k).minus, (L k).perp⟩
-      let p0 := t.propMom h L0
+      let p0 := t.factorTerm.propMom h L0
       let α := plusCoeff t k h
       let khat : ℝ :=
         ((‖p0.perp‖ ^ 2 - (ltCoeff t dir h).re ^ 2 * lsq) / (2 * p0.minus) - p0.plus) / α
@@ -2855,7 +2880,7 @@ noncomputable def vertexLineD (t : Term Γ) (pm : PhotonMode)
     | .current _ =>
       match pm with
       | .metric => [(1, [Chain.Atom.idx Γ.g.nH])]
-      | .momenta => [(1, [Chain.Atom.vec (cvec t.kin.T.P)])]
+      | .momenta => [(1, [Chain.Atom.vec (cvec t.kin.projectorP)])]
     | _ =>
       match findField Γ v .gluon 0 with
       | none => []
@@ -2893,7 +2918,7 @@ noncomputable def ctVertexLineD (t : Term Γ) (H : HardSplit Γ) (pm : PhotonMod
     fsmul (Chain.sideConj left (Complex.I * 1 * (t.kin.charge f : ℂ)))
       (match pm with
         | .metric => [(1, [Chain.Atom.idx Γ.g.nH])]
-        | .momenta => [(1, [Chain.Atom.vec (cvec t.kin.T.P)])])
+        | .momenta => [(1, [Chain.Atom.vec (cvec t.kin.projectorP)])])
   | _ => []
 
 
@@ -3170,12 +3195,14 @@ noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (
   | some (hs₁, hs₂, s), some vT =>
     match hs₁.head?, hs₂.getLast? with
     | some h0, some hk =>
+      let tE := t
+      let t := t.factorTerm
       let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
       let M : Matrix (Fin 4) (Fin 4) ℂ := pdfMatD t H η d hs₁ hs₂ s
       let hT := Γ.g.pair hk
       label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * eikLinesD t H η *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t σ * targetFactor t σ H.loops vT *
+          colorFactorD t σ * targetFactor tE σ H.loops vT *
             M (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
     | _, _ => 0
   | _, _ => 0
@@ -3283,7 +3310,7 @@ No fermion-ordering sign beyond [GE.E26]'s closed-loop sign: the four-dimensiona
 contracts the Dirac indices with `T.amp` in the same way. -/
 noncomputable def multiChainAmpD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hss : List (List (Fin Γ.g.nH))) (σ : Assign Γ) : ℂ :=
-  let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+  let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
   let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1
   let prodE : PhotonMode → Option (Fin 4) → ℂ := fun pm ρ =>
     (hss.map fun hs => chainEntryD (chainMatMD t H η d pm hs μT ρ) σ hs).prod
@@ -3425,16 +3452,18 @@ noncomputable def preIntegrandPPT (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
     (hs : List (Fin Γ.g.nH)) (vT : Fin Γ.g.nV) : ℂ :=
   match t.pairProj, hs.head?, hs.getLast? with
   | [p], some h0, some hk =>
+    let tE := t
+    let t := t.factorTerm
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-    let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+    let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
     label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
         let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1
         let M : Matrix (Fin 4) (Fin 4) ℂ :=
           (-ab.1) • pairHardMatD t H η d .metric hs μT + ab.2 • pairHardMatD t H η d .momenta hs μT
-        colorFactorD t σ * targetFactor t σ H.loops vT *
+        colorFactorD t σ * targetFactor tE σ H.loops vT *
           ∑ u : Fin 4, ∑ v : Fin 4, M u v *
-            pairSpinFactor t H.loops η
+            pairSpinFactor tE H.loops η
               (Function.update (Function.update μT hk u) (Γ.g.pair h0) v) (pairFlow p)
   | _, _, _ => 0
 
@@ -3516,8 +3545,10 @@ noncomputable def preIntegrandPPN (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
     (hs : List (Fin Γ.g.nH)) (vT : Fin Γ.g.nV) : ℂ :=
   match pairCuts hs t.pairProj, hs.head?, hs.getLast? with
   | some cs, some h0, some hk =>
+    let tE := t
+    let t := t.factorTerm
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-    let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+    let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
     label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
         let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1
@@ -3531,7 +3562,7 @@ noncomputable def preIntegrandPPN (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
             (chs.map fun ch => (ch.map fun e => e.2.1).prod *
               pairNestAmpD H d (pairPieceLines t H η pm hs cs ch) a₀ b₀).sum
           else 0
-        colorFactorD t σ * targetFactor t σ H.loops vT * ((-ab.1) * amp .metric + ab.2 * amp .momenta)
+        colorFactorD t σ * targetFactor tE σ H.loops vT * ((-ab.1) * amp .metric + ab.2 * amp .momenta)
   | _, _, _ => 0
 
 /-- **[GE.E26c] The `d`-dimensional pre-integrand of a pair-projected DIS term** (B61 option (a),
@@ -3559,10 +3590,12 @@ where [GE.E24n] has chains. -/
 noncomputable def preIntegrandMCD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   match openChains t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
   | some hss, some vT =>
+    let tE := t
+    let t := t.factorTerm
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
     label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-        colorFactorD t σ * targetFactor t σ H.loops vT * multiChainAmpD t H η d hss σ
+        colorFactorD t σ * targetFactor tE σ H.loops vT * multiChainAmpD t H η d hss σ
   | _, _ => preIntegrandPPD t H η d
 
 /-- **[GE.E26] The `d`-dimensional pre-integrand** of a DIS term at the hard-loop split `H` and
@@ -3588,15 +3621,17 @@ noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d :
   | some hs, some vT =>
     match hs.head?, hs.getLast? with
     | some h0, some hk =>
+      let tE := t
+      let t := t.factorTerm
       let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-      let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+      let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
       let M : Assign Γ → Matrix (Fin 4) (Fin 4) ℂ := fun σ =>
         let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1
         (-ab.1) • chainMatTD t H η d .metric hs μT + ab.2 • chainMatTD t H η d .momenta hs μT
       let hT := Γ.g.pair hk
       label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t σ * targetFactor t σ H.loops vT *
+          colorFactorD t σ * targetFactor tE σ H.loops vT *
             M σ (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
     | _, _ => 0
   | _, _ => preIntegrandMCD t H η d
@@ -3880,25 +3915,30 @@ theorem sqD_hardMap {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → �
     (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) (extra : Bool) (k : Fin Γ.g.loops)
     (i : Fin (cutReps (Γ := Γ)).length) (hk : t.hardPlus = some k) (hi : hardCut t k = some i)
     (hα : plusCoeff t k ((cutReps (Γ := Γ)).get i) ≠ 0)
-    (hm : (t.propMom ((cutReps (Γ := Γ)).get i)
+    (hm : (t.factorTerm.propMom ((cutReps (Γ := Γ)).get i)
       (Function.update (assembleD t dir lsq ℓ m) k
         ⟨0, (assembleD t dir lsq ℓ m k).minus, (assembleD t dir lsq ℓ m k).perp⟩)).minus ≠ 0) :
-    sqD t ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, extra⟩ ((cutReps (Γ := Γ)).get i) = 0 := by
+    sqD t.factorTerm ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, extra⟩ ((cutReps (Γ := Γ)).get i) = 0 := by
   set L := assembleD t dir lsq ℓ m with hL
   set h := (cutReps (Γ := Γ)).get i with hh
-  have hmap : (hardMap t dir lsq ℓ m).1 = Function.update L k ⟨((‖(t.propMom h
+  have hmap : (hardMap t dir lsq ℓ m).1 = Function.update L k ⟨((‖(t.factorTerm.propMom h
       (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).perp‖ ^ 2 -
         (ltCoeff t dir h).re ^ 2 * lsq) /
-      (2 * (t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).minus) -
-      (t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).plus) /
+      (2 * (t.factorTerm.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).minus) -
+      (t.factorTerm.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)).plus) /
         plusCoeff t k h, (L k).minus, (L k).perp⟩ := by
     simp only [hardMap, hk, hi] <;> rfl
   simp only [sqD, hmap]
   rw [propMom_update_plus]
-  set p0 := t.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)
+  set p0 := t.factorTerm.propMom h (Function.update L k ⟨0, (L k).minus, (L k).perp⟩)
   set r : ℝ := (ltCoeff t dir h).re with hr
-  have hlt : ltCoeff t dir h = (r : ℂ) := by simp only [hr, ltCoeff, Complex.ofReal_re]
-  rw [hlt]
+  have hlt : ltCoeff t.factorTerm dir h = (r : ℂ) := by
+    change ltCoeff t dir h = (r : ℂ)
+    simp only [hr, ltCoeff, Complex.ofReal_re]
+  have hpc : plusCoeff t.factorTerm k h = plusCoeff t k h := by
+    simp only [plusCoeff, Term.propMom, lineMomentum, lcAdd, add_sub_add_right_eq_sub]
+    rfl
+  rw [hlt, hpc]
   simp only [LC.dot, real_inner_self_eq_norm_sq]
   have e : (p0.plus + (((‖p0.perp‖ ^ 2 - r ^ 2 * lsq) / (2 * p0.minus) - p0.plus) /
       plusCoeff t k h) * plusCoeff t k h) * p0.minus +
@@ -4086,7 +4126,7 @@ noncomputable def breakpoints {Γ : CutGraph nf} (t : Term Γ) (j : Fin Γ.g.loo
     (ℓ : LoopMomenta Γ) : List ℝ :=
   let ℓ0 : FullLoop Γ := fun k => if k = j then ⟨0, 0, 0⟩ else ⟨(ℓ k).1, 0, (ℓ k).2⟩
   (((List.finRange Γ.g.nH).filter fun h => plusCoeff t j h != 0).map fun h =>
-      -(t.propMom h ℓ0).plus / plusCoeff t j h).dedup.insertionSort (· ≤ ·)
+      -(t.factorTerm.propMom h ℓ0).plus / plusCoeff t j h).dedup.insertionSort (· ≤ ·)
 
 /-- **[GE.E29c] Loop momenta** from the other loops' variables and the hard loop's `(l⁺, l_T)`. -/
 def withHard {Γ : CutGraph nf} (j : Fin Γ.g.loops) (b : {k // k ≠ j} → LF.Momentum) (lp : ℝ)
@@ -4112,7 +4152,7 @@ noncomputable def hardPlusIntegrand {Γ : CutGraph nf} (D : DimReg) (t : Term Γ
 [GE.E14m], the hard factors at `k̂⁺` (cut final state on shell, `K̂⁺ = 0`), the blob at
 `(k̂⁺, k⁻_exact, k_T)`. -/
 def Term.withHardPlus {Γ : CutGraph nf} (t : Term Γ) (k : Fin Γ.g.loops) : Term Γ :=
-  { t with hardPlus := some k }
+  { t with hardPlus := some k, leadingPower := true }
 
 /-- **[GE.E29h] The on-shell hard-loop integrand** (B24 (a); B27 (a), for the partonic-values
 agent's vertex agreement lemma on #12): [GE.E29e] for the term [GE.E29g], i.e. at the blob
@@ -4193,7 +4233,7 @@ noncomputable def termEvalDBare {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : 
 /-- **[GE.18] Kinematic data of a DIS graph value.** -/
 def disKin (th : QCDTheory) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (i : StructFn)
     (x Q μ : ℝ) : Kin th.nf :=
-  ⟨th.charge, th.gaugeParam, ct, T, i, x, Q, μ, none⟩
+  ⟨th.charge, th.gaugeParam, ct, T, i, x, Q, μ, none, false⟩
 
 /-- **[GE.19a] The one-loop UV-divergent subgraphs** of a routed graph (G.35: the current vertex
 and the quark self-energy), as `uvSub` entries [GE.11f]: a loop whose lines are all uncut and none
@@ -4243,7 +4283,7 @@ noncomputable def pdfExpr (th : QCDTheory) (ct : CounterTerms th.nf) (T : Target
     open Classical in
     if ∃ h, Γ.IsCutEikonal h ∧ R.loopCoeff h = 0 ∧ R.qCoeff h = 0 ∧ ξ * T.Pplus ≠ 0 then 0
     else Finsupp.single
-      (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ)⟩ R) 1
+      (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ R) 1
   | none => 0
 
 
@@ -4417,7 +4457,7 @@ noncomputable def hardPreD (t : Term Γ) (fromLeft : Bool) (hs : List (Fin Γ.g.
     (L : FullLoop Γ) (η : ℝ) (d : ℂ) : ℂ :=
   let H : HardSplit Γ := ⟨0, L, 0, true⟩
   let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-  let ab := photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i
+  let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
   let M : Matrix (Fin 4) (Fin 4) ℂ :=
     (-ab.1) • flatMatD H d (hardLineD t H η .metric hs) +
       ab.2 • flatMatD H d (hardLineD t H η .momenta hs)
@@ -4436,7 +4476,7 @@ the Dirac insertions and the gluon numerators. Everything at `A` and its attachm
 substitutions (the chain's vertex factors do not depend on momenta), the pair projections, the UV
 subtractions, `blobMap` and `hardPlus` are dropped. -/
 def hardTerm (t : Term Γ) (A : Finset (Fin Γ.g.nV)) : Term Γ where
-  kin := t.kin
+  kin := { t.kin with leadingPower := true }
   route := t.route
   vsub := fun _ => MomSub.id Γ
   lsub := fun h => if hardLine A h then (t.lsub h).plusPart else MomSub.id Γ

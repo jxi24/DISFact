@@ -846,6 +846,7 @@ theorem preIntegrandD_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : CutGraph n
   obtain rfl : σH hk' = hk'' := Option.some.inj e2
   rw [sum_assign_unrelabel]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
+  simp only [Term.factorTerm_base]
   rw [colorFactorD_ctHandbag_relabel f hΓ σV σH (Term.base k R.unrelabel) (Term.base k R) rfl σ,
     targetFactor_unrelabel_two k R σ H.loops vT hp ha hc]
   refine congrArg₂ (· * ·) rfl ?_

@@ -861,8 +861,8 @@ theorem ctHandbag_partner_sum_eq_zero (ren : MSbarScheme th radialDimReg) (hren 
   obtain ⟨Rr', hRr', -⟩ := CtGraphs.routing_ctCurrentRight f
   filter_upwards [eventually_ne_atTop (0 : ℝ)] with Q hQ
   filter_upwards [hren.ct_ward f] with ε hw
-  have hA := neg_pos.2 (CtGraphs.disKin_q_plus_neg ren.ct T i Q μr x.2.1)
-  have hAP := CtGraphs.disKin_neg_q_plus_lt ren.ct T i Q μr x.2.1 x.2.2
+  obtain ⟨hA, hAP⟩ := CtGraphs.factorKin_neg_q_plus_mem (GE.disKin th ren.ct T i x Q μr)
+    x.2.1 x.2.2
   exact ⟨CtGraphs.partner_sum_projected_left_of_integrable radialDimReg ren.ct T f i μr ε x.2.1 hQ
       hw hRl hRl' (CtGraphs.integrable_termEvalDAt_target_ctCurrentLeft f _ rfl hT Rl' hRl' rfl hA
         hAP ε),
@@ -948,8 +948,8 @@ theorem ctHandbag_partner_sum_eq_zero_anti (ren : MSbarScheme th radialDimReg) (
     obtain ⟨RCR, hRCR, _⟩ := CtGraphs.routing_antiCtCurrentRight f
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with Q hQ
     filter_upwards [hren.ct_ward f] with ε hw
-    have hA := neg_pos.mpr (CtGraphs.disKin_q_plus_neg ren.ct T i Q μr x.2.1)
-    have hAP := CtGraphs.disKin_neg_q_plus_lt ren.ct T i Q μr x.2.1 x.2.2
+    obtain ⟨hA, hAP⟩ := CtGraphs.factorKin_neg_q_plus_mem (GE.disKin th ren.ct T i x Q μr)
+      x.2.1 x.2.2
     exact ⟨CtGraphs.partner_sum_projected_anti_left_of_integrable radialDimReg ren.ct T f i μr ε
         x.2.1 hQ.ne' hw hRL hRCL
         (CtGraphs.integrable_termEvalDAt_target_antiCtCurrentLeft f _ rfl hT RCL hRCL rfl hA hAP ε),

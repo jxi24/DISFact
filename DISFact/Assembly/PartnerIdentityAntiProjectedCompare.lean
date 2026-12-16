@@ -110,12 +110,12 @@ theorem preIntegrandD_antiPairTermLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf 
     (hH' : H'.dir = 0)
     (hm0 : (Term.base k R).vertexMom 0 H.loops = (Term.base k R').vertexMom 0 H'.loops)
     (hm1 : (Term.base k R).vertexMom 1 H.loops = (Term.base k R').vertexMom 1 H'.loops)
-    (hcut : (antiPairTermLeft f k R).propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R'))))).propMom 2 H'.loops)
+    (hcut : (antiPairTermLeft f k R).factorTerm.propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R'))))).factorTerm.propMom 2 H'.loops)
     (η : ℝ) (d : ℂ) :
     preIntegrandD (antiPairTermLeft f k R) H η d =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio true ((antiPairTermLeft f k R).propMom 3 H.loops) η) *
+        (-selfRatio true ((antiPairTermLeft f k R).factorTerm.propMom 3 H.loops) η) *
           preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
             (onShellHard (momProj {0} (Term.base k R'))))) H' η d := by
   rw [preIntegrandD_antiCtQuarkLeft_pair f k hk R H hH,
@@ -137,7 +137,7 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
     (η : ℝ) (ε : ℂ) :
     termEvalDAt (antiPairTermLeft f k R) false 0 0 ℓ η ε =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio true ((antiPairTermLeft f k R).propMom 3
+        (-selfRatio true ((antiPairTermLeft f k R).factorTerm.propMom 3
           (hardMap (antiPairTermLeft f k R) 0 0 ℓ 0).1) η) *
           termEvalDAt (addPair (.quark 0 1)
               (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η
@@ -184,7 +184,7 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
     (by rw [hr]; exact ha) (by rw [hr]; exact (eikCoord_antiCtHandbags f).2.2.1 R j0)
     (by rw [hr']; exact (eikCoord_antiCtHandbags f).1 R' j0')
     (hardPlus_antiPairTermLeft f k R j0) (hardPlus_target_antiCtCurrentLeft f k R' j0') s hss hα hαe
-    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) hp0 ℓ ℓ' hℓ
+    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) rfl hp0 ℓ ℓ' hℓ
   have hvb : ∀ (Γ : CutGraph nf) (ρ : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ),
       (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
     intro Γ ρ h L
@@ -193,7 +193,7 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
     (by rw [C3, C3', hca]) (by rw [Q3, Q3', hcq]) _ _ hLeq
   have hm1 := lineMomentum_congr_oneLoop_sign R R' k.q 1 1 j0 j0' (hj · j0) (hj' · j0') s hss
     (by rw [C1, C1', C3, C3', hca]; ring) (by rw [Q1, Q1', Q3, Q3', hcq]) _ _ hLeq
-  have hcut := lineMomentum_congr_oneLoop_sign R R' k.q 2 2 j0 j0' (hj · j0) (hj' · j0') s hss
+  have hcut := lineMomentum_congr_oneLoop_sign R R' (factorKin k).q 2 2 j0 j0' (hj · j0) (hj' · j0') s hss
     hca hcq
     (fun j => (⟨((hardMap (antiPairTermLeft f k R) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
     (fun j => (⟨((hardMap (addPair (.quark 0 1)
@@ -205,7 +205,7 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1, 0,
               true⟩ rfl rfl
       (by rw [hvb, hvb]; exact hm0) (by rw [hvb, hvb]; exact hm1)
-      (by rw [propMom_two_antiPairTermLeft, propMom_two_target_antiCtCurrentLeft]; exact hcut),
+      (by exact (propMom_two_antiPairTermLeft f (factorKin k) R _).trans (hcut.trans (propMom_two_target_antiCtCurrentLeft f (factorKin k) R' _).symm)),
     h2eq]
   have hpow : ((2 * Real.pi : ℂ) ^ (4 * (antiCtQuarkLeft f).g.loops))⁻¹ =
       ((2 * Real.pi : ℂ) ^ (4 * (antiCtCurrentLeft f).g.loops))⁻¹ := by
@@ -310,12 +310,12 @@ theorem preIntegrandD_antiPairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf
     (hH' : H'.dir = 0)
     (hm0 : (Term.base k R).vertexMom 0 H.loops = (Term.base k R').vertexMom 0 H'.loops)
     (hm1 : (Term.base k R).vertexMom 1 H.loops = (Term.base k R').vertexMom 1 H'.loops)
-    (hcut : (antiPairTermRight f k R).propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R'))))).propMom 2 H'.loops)
+    (hcut : (antiPairTermRight f k R).factorTerm.propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R'))))).factorTerm.propMom 2 H'.loops)
     (η : ℝ) (d : ℂ) :
     preIntegrandD (antiPairTermRight f k R) H η d =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio false ((antiPairTermRight f k R).propMom 7 H.loops) η) *
+        (-selfRatio false ((antiPairTermRight f k R).factorTerm.propMom 7 H.loops) η) *
           preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
             (onShellHard (momProj {0} (Term.base k R'))))) H' η d := by
   rw [preIntegrandD_antiCtQuarkRight_pair f k hk R H hH,
@@ -337,7 +337,7 @@ theorem termEvalDAt_antiPairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.
     (η : ℝ) (ε : ℂ) :
     termEvalDAt (antiPairTermRight f k R) false 0 0 ℓ η ε =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio false ((antiPairTermRight f k R).propMom 7
+        (-selfRatio false ((antiPairTermRight f k R).factorTerm.propMom 7
           (hardMap (antiPairTermRight f k R) 0 0 ℓ 0).1) η) *
           termEvalDAt (addPair (.quark 0 1)
               (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η
@@ -384,7 +384,7 @@ theorem termEvalDAt_antiPairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.
     (by rw [hr]; exact ha) (by rw [hr]; exact (eikCoord_antiCtHandbags f).2.2.2 R j0)
     (by rw [hr']; exact (eikCoord_antiCtHandbags f).2.1 R' j0')
     (hardPlus_antiPairTermRight f k R j0) (hardPlus_target_antiCtCurrentRight f k R' j0') s hss hα hαe
-    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) hp0 ℓ ℓ' hℓ
+    (by rw [hr, hr']; exact hca) (by rw [hr, hr']; exact hcq) (by rw [hkq, hkq']) rfl hp0 ℓ ℓ' hℓ
   have hvb : ∀ (Γ : CutGraph nf) (ρ : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ),
       (Term.base k ρ).vertexMom h L = lineMomentum ρ k.q h L := by
     intro Γ ρ h L
@@ -393,7 +393,7 @@ theorem termEvalDAt_antiPairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.
     (by rw [C3, C3', hca]) (by rw [Q3, Q3', hcq]) _ _ hLeq
   have hm1 := lineMomentum_congr_oneLoop_sign R R' k.q 1 1 j0 j0' (hj · j0) (hj' · j0') s hss
     (by rw [C1, C1', C3, C3', hca]; ring) (by rw [Q1, Q1', Q3, Q3', hcq]) _ _ hLeq
-  have hcut := lineMomentum_congr_oneLoop_sign R R' k.q 2 2 j0 j0' (hj · j0) (hj' · j0') s hss
+  have hcut := lineMomentum_congr_oneLoop_sign R R' (factorKin k).q 2 2 j0 j0' (hj · j0) (hj' · j0') s hss
     hca hcq
     (fun j => (⟨((hardMap (antiPairTermRight f k R) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
     (fun j => (⟨((hardMap (addPair (.quark 0 1)
@@ -405,7 +405,7 @@ theorem termEvalDAt_antiPairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1, 0,
               true⟩ rfl rfl
       (by rw [hvb, hvb]; exact hm0) (by rw [hvb, hvb]; exact hm1)
-      (by rw [propMom_two_antiPairTermRight, propMom_two_target_antiCtCurrentRight]; exact hcut),
+      (by exact (propMom_two_antiPairTermRight f (factorKin k) R _).trans (hcut.trans (propMom_two_target_antiCtCurrentRight f (factorKin k) R' _).symm)),
     h2eq]
   have hpow : ((2 * Real.pi : ℂ) ^ (4 * (antiCtQuarkRight f).g.loops))⁻¹ =
       ((2 * Real.pi : ℂ) ^ (4 * (antiCtCurrentRight f).g.loops))⁻¹ := by
