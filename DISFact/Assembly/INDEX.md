@@ -366,6 +366,18 @@ R.15c.1.h239 | DISFact.GE.prod_vertices_openChains | LowOrderChainD4.lean:596 | 
 R.15c.1.h240 | DISFact.GE.openChains_head_quark | LowOrderChainD4.lean:619 | Every open chain [GE.E24n] starts at a target half-edge of quark field
 R.15c.1.h240 | DISFact.GE.openChains_complete | LowOrderChainD4.lean:639 | Every target half-edge of quark field starts an open chain
 R.15c.1.h241 | DISFact.GE.prod_lines_openChains | LowOrderChainD4.lean:661 | At low order off the photon bubble, a product over the lines (one representat...
+R.15c.1.h244 | DISFact.GE.PathData | LowOrderChainDirac.lean:26 | Data of one chain for a path product [R.15c.1.h169]
+R.15c.1.h244 | DISFact.GE.sum_freeSet_pathProd_mul | LowOrderChainDirac.lean:39 | Contraction along one chain beside a spectator factor
+R.15c.1.h245 | DISFact.GE.sum_freeSet_prod_pathProd_mul | LowOrderChainDirac.lean:81 | Several chains beside a spectator factor
+R.15c.1.h245 | DISFact.GE.sum_freeSet_deltas | LowOrderChainDirac.lean:115 | `δ`-labels alone sum to `1`
+R.15c.1.h245 | DISFact.GE.sum_freeSet_deltas_prod_pathProd | LowOrderChainDirac.lean:130 | `δ`-labels and several chains
+R.15c.1.h246 | DISFact.GE.fibreSum_diracBody_eq_prodChains | LowOrderChainDirac.lean:156 | Graph side of the Dirac identity, several chains
+R.15c.1.h242 | DISFact.GE.openChains_flatten_quark | LowOrderChainDirac.lean:176 | The half-edges of the open chains [GE.E24n] carry quark field
+R.15c.1.h243 | DISFact.GE.diracBody_openChains | LowOrderChainDirac.lean:191 | The Dirac body along the open chains
+R.15c.1.h247 | DISFact.GE.lowOrder_quark_slots_kind | LowOrderChainDirac.lean:214 | The unique quark and antiquark slots at a non-target low-order vertex [R.15c....
+R.15c.1.h247 | DISFact.GE.findField_zero_of_unique | LowOrderChainDirac.lean:243 | The first half-edge of a species at a vertex, when it is the only one
+R.15c.1.h248 | DISFact.GE.chainVtxMat | LowOrderChainDirac.lean:263 | Dirac matrix of a chain vertex (helper)
+R.15c.1.h248 | DISFact.GE.vertexDirac_chain_lowOrder | LowOrderChainDirac.lean:278 | Dirac part of a chain vertex
 P5.1.h1 | DISFact.oneLoopCoeff | OneLoopCoeff.lean:19 | One-loop coefficient witness
 P5.1.h2 | DISFact.coeff_regular_oneLoop | OneLoopCoeff.lean:25 | Regularity of the coefficient functions at the two physical one-loop orders `...
 P5.1.h3 | DISFact.oneLoopCoeff_regular | OneLoopCoeff.lean:32 | Every order of `oneLoopCoeff ren` is regular (`CoeffFn.Regular`)

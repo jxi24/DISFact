@@ -209,6 +209,113 @@ theorem diracBody_openChains (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) (hbub : ¬
   unfold diracBody
   rw [prod_vertices_openChains hD hk h hvT, prod_lines_openChains hD hk hbub h, h1, one_mul, hl]
 
+/-- **[R.15c.1.h247]** The unique quark and antiquark slots at a non-target low-order vertex
+[R.15c.1.h192], with the flavour of the vertex kind. -/
+theorem lowOrder_quark_slots_kind (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    {v : Fin Γ.g.nV} (hv : Γ.g.kind v ≠ .target) :
+    ∃ (f : Fin nf) (q a : Fin Γ.g.nH), (Γ.g.kind v = .current f ∨ Γ.g.kind v = .qqg f) ∧
+      Γ.g.vtx q = v ∧ Γ.g.vtx a = v ∧
+      Γ.g.field q = .quark f ∧ Γ.g.field a = .antiquark f ∧
+      ∀ h, Γ.g.vtx h = v → (Γ.g.field h).quarkLike → h = q ∨ h = a := by
+  classical
+  obtain ⟨f, hc | hc⟩ := lowOrder_nonTarget_kind hD hk hv
+  all_goals
+    have hs := hD.wf.signature v _ (by rw [hc]; rfl)
+    rcases hs with hs | ⟨b, h, _⟩
+    · have hq : FieldKind.quark f ∈ (Γ.g.halfEdgesAt v).val.map Γ.g.field := by rw [hs]; simp
+      have ha : FieldKind.antiquark f ∈ (Γ.g.halfEdgesAt v).val.map Γ.g.field := by rw [hs]; simp
+      obtain ⟨q, hqv, hq⟩ := Multiset.mem_map.mp hq
+      obtain ⟨a, hav, ha⟩ := Multiset.mem_map.mp ha
+      have hinj := Multiset.inj_on_of_nodup_map (f := Γ.g.field)
+        (s := (Γ.g.halfEdgesAt v).val) (by rw [hs]; simp)
+      refine ⟨f, q, a, by simp [hc], by simpa [FGraph.halfEdgesAt] using hqv,
+        by simpa [FGraph.halfEdgesAt] using hav, hq, ha, fun h hh hlike => ?_⟩
+      have hm : h ∈ (Γ.g.halfEdgesAt v).val := by simp [FGraph.halfEdgesAt, hh]
+      have hf := Multiset.mem_map_of_mem Γ.g.field hm
+      rw [hs] at hf
+      rcases (show Γ.g.field h = .quark f ∨ Γ.g.field h = .antiquark f by
+        cases he : Γ.g.field h <;> simp_all [FieldKind.quarkLike]) with he | he
+      · exact Or.inl (hinj h hm q hqv (he.trans hq.symm))
+      · exact Or.inr (hinj h hm a hav (he.trans ha.symm))
+    · exact (hD.no_pdfOp _ _ h).elim
+
+/-- **[R.15c.1.h247]** The first half-edge of a species at a vertex, when it is the only one. -/
+theorem findField_zero_of_unique {v : Fin Γ.g.nV} {f : FieldKind nf} {h : Fin Γ.g.nH}
+    (hv : Γ.g.vtx h = v) (hf : Γ.g.field h = f)
+    (hu : ∀ h', Γ.g.vtx h' = v → Γ.g.field h' = f → h' = h) : findField Γ v f 0 = some h := by
+  unfold findField
+  have hm : h ∈ (hList Γ v).filter (fun h => Γ.g.field h = f) := by
+    simp only [hList, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq]
+    exact ⟨hv, hf⟩
+  generalize hl : (hList Γ v).filter (fun h => Γ.g.field h = f) = l at hm ⊢
+  cases l with
+  | nil => simp at hm
+  | cons x xs =>
+    have hx : x ∈ (hList Γ v).filter (fun h => Γ.g.field h = f) := hl ▸ List.mem_cons_self ..
+    simp only [hList, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq] at hx
+    rw [hu x hx.1 hx.2]
+    rfl
+
+/-- **[R.15c.1.h248] Dirac matrix of a chain vertex** (helper): at a `current f` vertex
+`c γ(e_ρ)` (`ρ` the photon label of its side of the cut), at a `qqg f` vertex `c γ(e_μ)` (`μ` the
+spin label of its gluon half-edge under `σ`), with the constants of [R.15c.1.h164] and
+[R.15c.1.h165]; `0` otherwise. -/
+noncomputable def chainVtxMat (t : Term Γ) (σ : Assign Γ) (ρL ρR : Fin 4) (v : Fin Γ.g.nV) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  match Γ.g.kind v with
+  | .current f => Chain.sideConj (Γ.side v) (Complex.I * 1 * (t.kin.charge f : ℂ)) •
+      DiracModel4.γ (Chain.basisSlot (if Γ.side v then ρL else ρR))
+  | .qqg _ => match findField Γ v .gluon 0 with
+    | some hg => Chain.sideConj (Γ.side v) (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) •
+        DiracModel4.γ (Chain.basisSlot (spinOf σ hg))
+    | none => 0
+  | _ => 0
+
+/-- **[R.15c.1.h248] Dirac part of a chain vertex:** at low order, the vertex reached by a walk
+step `p → q` has Dirac part [R.15c.1.h137] the entry `[s q, s (pair p)]` of its chain-vertex
+matrix (outgoing quark `q`, incoming antiquark `pair p`). Premise `hgl`: a `qqg` vertex has its
+gluon slot (to be discharged from the vertex signature). -/
+theorem vertexDirac_chain_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) (t : Term Γ)
+    {p q : Fin Γ.g.nH} (hpq : nextQuark p = some q)
+    (hgl : ∀ f, Γ.g.kind (Γ.g.vtx q) = .qqg f → ∃ hg, findField Γ (Γ.g.vtx q) .gluon 0 = some hg)
+    (σ : Assign Γ) (ℓ : FullLoop Γ) (ρL ρR : Fin 4) :
+    vertexDirac t σ ℓ ρL ρR (Γ.g.vtx q) =
+      chainVtxMat t σ ρL ρR (Γ.g.vtx q) (spinOf σ q) (spinOf σ (Γ.g.pair p)) := by
+  obtain ⟨hvq, g, hpf⟩ := nextQuark_spec' p q hpq
+  have hvt := (nextQuark_inj_lowOrder hD hk hpq hpq).2
+  obtain ⟨f, qq, a, hc, hqv, hav, hqf, haf, hu⟩ := lowOrder_quark_slots_kind hD hk hvt
+  obtain ⟨g', hqg⟩ := nextQuark_field hpq
+  have hqq : q = qq := by
+    rcases hu q rfl (by simp [hqg, FieldKind.quarkLike]) with h | h
+    · exact h
+    · rw [h, haf] at hqg; cases hqg
+  have hpa : Γ.g.pair p = a := by
+    have hpf' : Γ.g.field (Γ.g.pair p) = .antiquark g := by rw [hD.wf.dual, hpf]; rfl
+    rcases hu (Γ.g.pair p) hvq.symm (by simp [hpf', FieldKind.quarkLike]) with h | h
+    · rw [h, hqf] at hpf'; cases hpf'
+    · exact h
+  subst hqq hpa
+  have hQ : findField Γ (Γ.g.vtx q) (.quark f) 0 = some q :=
+    findField_zero_of_unique rfl hqf fun h' hv' hf' => by
+      rcases hu h' hv' (by simp [hf', FieldKind.quarkLike]) with h | h
+      · exact h
+      · rw [h, haf] at hf'; cases hf'
+  have hA : findField Γ (Γ.g.vtx q) (.antiquark f) 0 = some (Γ.g.pair p) :=
+    findField_zero_of_unique hav haf fun h' hv' hf' => by
+      rcases hu h' hv' (by simp [hf', FieldKind.quarkLike]) with h | h
+      · rw [h, hqf] at hf'; cases hf'
+      · exact h
+  rcases hc with hc | hc
+  · rw [vertexDirac_current t σ ℓ ρL ρR hc (hOut := q) (hIn := Γ.g.pair p)
+      (by simp [slotHE, slotField, hQ])
+      (by simp [slotHE, slotField, hA])]
+    simp only [chainVtxMat, hc, spinOf]
+  · obtain ⟨hg', hg⟩ := hgl f hc
+    rw [vertexDirac_qqg t σ ℓ ρL ρR hc (hOut := q) (hIn := Γ.g.pair p)
+      (by simp [slotHE, slotField, hQ])
+      (by simp [slotHE, slotField, hA]) (hg := hg') (by simp [slotHE, slotField, hg])]
+    simp only [chainVtxMat, hc, hg, spinOf]
+
 end GE
 
 end DISFact
