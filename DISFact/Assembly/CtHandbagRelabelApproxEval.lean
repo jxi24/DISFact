@@ -295,6 +295,83 @@ theorem integral_termEvalDAt_approx_eq {Γ : CutGraph nf} (k : Kin nf) (A : Fins
     hF R R' _ _ η _ hS hcut hcutF hq]
 
 set_option maxHeartbeats 1000000 in
+-- The labelled and canonical projected DIS expressions require dependent routing reductions.
+open Filter Topology in
+/-- **[P4.h7.h73]** A projected DIS tree value transports across a relabelling if its
+fixed-loop evaluator transports to the pulled-back routing and its integral is routing independent
+for the permitted photon coefficients. -/
+theorem evalD_approx_relabel_of_tree {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf}
+    (h0 : Fin Γ.g.nH) (hL : Γ.g.loops = 1)
+    (hne : ∀ (R : MomentumRouting Γ) j, R.loopCoeff h0 j ≠ 0)
+    (hT : Γ.g.kind (Γ.g.vtx h0) = .target) (hfix : Γ.g.pair h0 ≠ h0)
+    (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSource Γ v = 0)
+    (hW : Canon.hasCutWilson Γ = false)
+    (hOn : ∀ (k : Kin th.nf) (R : MomentumRouting Γ), onShellInsertion (Term.base k R) = false)
+    (A : Finset (Fin Γ.g.nV)) (hl hr : Fin Γ.g.nH)
+    (hAl : quarkAttach Γ A true = {hl}) (hAr : quarkAttach Γ A false = {hr})
+    (hD : Γ.IsDIS) (hg : Γ.g.gPower ≤ 2) (hA : Γ.IsRegion A)
+    (hInt : ∀ k : Kin th.nf, k.pdf = none → ∀ (R R' : MomentumRouting Γ),
+      R.qCoeff h0 = 0 → R'.qCoeff h0 = 0 → ∀ (η : ℝ) (ε : ℂ),
+      ∫ ℓ, termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
+          (onShellHard (momProj A (Term.base k R))))) false 0 0 ℓ η ε =
+        ∫ ℓ, termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
+          (onShellHard (momProj A (Term.base k R'))))) false 0 0 ℓ η ε)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH))
+    (htransport : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting (Γ.relabel σV σH)) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ),
+        termEvalDAt (addPair (Γ := Γ.relabel σV σH) (.quark (σH hl) (σH hr))
+          (kGluonsExcept (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) ∅
+            (onShellHard (momProj (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding)
+              (Term.base k R))))) false 0 0 ℓ η ε =
+        termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
+          (onShellHard (momProj A (Term.base k R.unrelabel))))) false 0 0 ℓ η ε)
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (Finsupp.linearCombination ℂ
+        (approxTerm (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding))
+        (disExpr th ct T (Γ.relabel σV σH) i x Q μ)) ε =
+      evalD D (Finsupp.linearCombination ℂ (approxTerm A) (disExpr th ct T Γ i x Q μ)) ε := by
+  let k := disKin th ct T i x Q μ
+  have hk : k.pdf = none := rfl
+  obtain ⟨R0, hR0⟩ := exists_routing_of_canonical Γ hW (canonicalRouting_isSome Γ hwf hV hq)
+  obtain ⟨R, hR⟩ := exists_routing_relabel hwf hV hq hW σV σH
+  have hS0 := hardShape_eq_tree_of R0 hL h0 hT (hne R0)
+  have hS : hardShape R = .tree :=
+    (hardShape_unrelabel R).trans (hardShape_eq_tree_of R.unrelabel hL h0 hT (hne R.unrelabel))
+  have hu0 := uvSubsOf_eq_nil_of_target' R0 h0 hT hfix (hne R0)
+  have hu : uvSubsOf R = [] := uvSubsOf_eq_nil_of_target' R (σH h0)
+    (by erw [relabel_vtx, relabel_kind]; exact hT)
+    (by erw [relabel_pair]; exact fun h => hfix (σH.injective h)) (hne R.unrelabel)
+  have h1 := (CutGraph.relabelIso Γ σV σH).quarkAttach_map A true
+  have h2 := (CutGraph.relabelIso Γ σV σH).quarkAttach_map A false
+  rw [hAl] at h1
+  rw [hAr] at h2
+  have h1' : (quarkAttach (Γ.relabel σV σH) (A.map σV.toEmbedding) true).toList = [σH hl] := by
+    erw [h1, Finset.map_singleton, Finset.toList_singleton]
+    rfl
+  have h2' :
+      (quarkAttach (Γ.relabel σV σH) (A.map σV.toEmbedding) false).toList = [σH hr] := by
+    erw [h2, Finset.map_singleton, Finset.toList_singleton]
+    rfl
+  have h10 : (quarkAttach Γ A true).toList = [hl] := by rw [hAl, Finset.toList_singleton]
+  have h20 : (quarkAttach Γ A false).toList = [hr] := by rw [hAr, Finset.toList_singleton]
+  rw [evalD_approx_disExpr_of_tree D ct T i x Q μ hR hS hu _ (σH hl) (σH hr) h1' h2'
+      (by rw [onShellInsertion_unrelabel]; exact hOn _ _) ε,
+    evalD_approx_disExpr_of_tree D ct T i x Q μ hR0 hS0 hu0 A hl hr h10 h20 (hOn _ _) ε,
+    ctCoeff_relabel Γ σV σH (Term.base k R) (Term.base k R0) rfl, couplingFactor_relabel]
+  refine congrArg₂ (· * ·) rfl (congrArg (limUnder (𝓝[>] (0 : ℝ))) (funext fun η => ?_))
+  rw [pinMeasure_of_none _ (pinPlus_dis _ hk), pinMeasure_of_none _ (pinPlus_dis _ hk)]
+  refine (integral_congr_ae (ae_of_all _ fun ℓ => htransport k hk R ℓ η ε)).trans ?_
+  have hq0 : R0.qCoeff h0 = 0 := routing_qAvoids_regionUnion hD hg R0 hR0 h0
+    ((CutGraph.mem_regionUnion _).mpr ⟨⟨A, hA⟩, hA.target_mem _ hT⟩)
+  have hq1 : R.qCoeff (σH h0) = 0 := routing_qAvoids_regionUnion (hD.relabel σV σH)
+    (by rw [CutGraph.gPower_relabel]; exact hg) R hR (σH h0)
+    ((CutGraph.mem_regionUnion _).mpr ⟨⟨A.map σV.toEmbedding,
+      (CutGraph.relabelIso Γ σV σH).isRegion_map hA⟩, by
+        erw [relabel_vtx]; exact Finset.mem_map_of_mem _ (hA.target_mem _ hT)⟩)
+  exact hInt k hk R.unrelabel R0 hq1 hq0 η ε
+
+set_option maxHeartbeats 1000000 in
 open Filter Topology in
 /-- **[R.15a.3.p2i.r1.h65] Value of the approximated expression of a relabelled handbag**
 (approximator analogue of [R.15a.3.p2i.h50]): given, for every routing of the handbag, the
@@ -333,49 +410,13 @@ theorem evalD_approx_relabel_of_handbag {th : QCDTheory} (D : DimReg) (ct : Coun
         (approxTerm (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding))
         (disExpr th ct T (Γ.relabel σV σH) i x Q μ)) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm A) (disExpr th ct T Γ i x Q μ)) ε := by
-  let k := disKin th ct T i x Q μ
-  have hk : k.pdf = none := rfl
   let j0 : Fin Γ.g.loops := ⟨0, by omega⟩
   have hj0 : ∀ j, j = j0 := fun j => loop_eq_of_loops_one hL j j0
-  obtain ⟨R0, hR0⟩ := exists_routing_of_canonical Γ hW (canonicalRouting_isSome Γ hwf hV hq)
-  obtain ⟨R, hR⟩ := exists_routing_relabel hwf hV hq hW σV σH
-  have hS0 := hardShape_eq_tree_of R0 hL h0 hT (hne R0)
-  have hS : hardShape R = .tree :=
-    (hardShape_unrelabel R).trans (hardShape_eq_tree_of R.unrelabel hL h0 hT (hne R.unrelabel))
-  have hu0 := uvSubsOf_eq_nil_of_target' R0 h0 hT hfix (hne R0)
-  have hu : uvSubsOf R = [] := uvSubsOf_eq_nil_of_target' R (σH h0)
-    (by erw [relabel_vtx, relabel_kind]; exact hT)
-    (by erw [relabel_pair]; exact fun h => hfix (σH.injective h)) (hne R.unrelabel)
-  have h1 := (CutGraph.relabelIso Γ σV σH).quarkAttach_map A true
-  have h2 := (CutGraph.relabelIso Γ σV σH).quarkAttach_map A false
-  rw [hAl] at h1
-  rw [hAr] at h2
-  have h1' : (quarkAttach (Γ.relabel σV σH) (A.map σV.toEmbedding) true).toList = [σH hl] := by
-    erw [h1, Finset.map_singleton, Finset.toList_singleton]
-    rfl
-  have h2' :
-      (quarkAttach (Γ.relabel σV σH) (A.map σV.toEmbedding) false).toList = [σH hr] := by
-    erw [h2, Finset.map_singleton, Finset.toList_singleton]
-    rfl
-  have h10 : (quarkAttach Γ A true).toList = [hl] := by rw [hAl, Finset.toList_singleton]
-  have h20 : (quarkAttach Γ A false).toList = [hr] := by rw [hAr, Finset.toList_singleton]
-  rw [evalD_approx_disExpr_of_tree D ct T i x Q μ hR hS hu _ (σH hl) (σH hr) h1' h2'
-      (by rw [onShellInsertion_unrelabel]; exact hOn _ _) ε,
-    evalD_approx_disExpr_of_tree D ct T i x Q μ hR0 hS0 hu0 A hl hr h10 h20 (hOn _ _) ε,
-    ctCoeff_relabel Γ σV σH (Term.base k R) (Term.base k R0) rfl, couplingFactor_relabel]
-  refine congrArg₂ (· * ·) rfl (congrArg (limUnder (𝓝[>] (0 : ℝ))) (funext fun η => ?_))
-  rw [pinMeasure_of_none _ (pinPlus_dis _ hk), pinMeasure_of_none _ (pinPlus_dis _ hk)]
-  refine (integral_congr_ae (ae_of_all _ fun ℓ => termEvalDAt_approx_ctHandbag_relabel f hΓ k hk R
-    A hl hr c j0 hj0 hc (ha R.unrelabel j0) ((eikCoord_unrelabel R j0).trans
-      (heik R.unrelabel j0)) (hp k R.unrelabel j0) (hα k R.unrelabel j0) ℓ η ε)).trans ?_
-  have hq0 : R0.qCoeff h0 = 0 := routing_qAvoids_regionUnion hD hg R0 hR0 h0
-    ((CutGraph.mem_regionUnion _).mpr ⟨⟨A, hA⟩, hA.target_mem _ hT⟩)
-  have hq1 : R.qCoeff (σH h0) = 0 := routing_qAvoids_regionUnion (hD.relabel σV σH)
-    (by rw [CutGraph.gPower_relabel]; exact hg) R hR (σH h0)
-    ((CutGraph.mem_regionUnion _).mpr ⟨⟨A.map σV.toEmbedding,
-      (CutGraph.relabelIso Γ σV σH).isRegion_map hA⟩, by
-        erw [relabel_vtx]; exact Finset.mem_map_of_mem _ (hA.target_mem _ hT)⟩)
-  exact hInt k hk R.unrelabel R0 hq1 hq0 η ε
+  refine evalD_approx_relabel_of_tree D ct T h0 hL hne hT hfix hwf hV hq hW hOn A hl hr
+    hAl hAr hD hg hA hInt σV σH (fun k hk R ℓ η' ε' => ?_) i x Q μ ε
+  exact termEvalDAt_approx_ctHandbag_relabel f hΓ k hk R A hl hr c j0 hj0 hc
+    (ha R.unrelabel j0) ((eikCoord_unrelabel R j0).trans (heik R.unrelabel j0))
+    (hp k R.unrelabel j0) (hα k R.unrelabel j0) ℓ η' ε'
 
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2i.r1.h67] `T_{0}` of a labelling of the ctCurrentLeft handbag** ([R.15a.3.p2i.r1.h65]
