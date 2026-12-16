@@ -136,6 +136,7 @@ import DISFact.Assembly.BubblePairs
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Assembly.OneLoopCoeff
 import DISFact.Assembly.AssemblyBorn
+import DISFact.Assembly.AssemblyBornCut
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.PartnerIdentity
