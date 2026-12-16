@@ -1,5 +1,6 @@
 import DISFact.Assembly.AssemblyBorn
 import DISFact.Assembly.PartnerIdentityProjectedHi
+import DISFact.Assembly.PartnerIdentityAntiProjectedHi
 
 /-!
 # Born handbag cut kinematics ([P4.h7.h21]–)
@@ -448,5 +449,103 @@ theorem integral_termEvalDAt_bornHandbag (f : Fin nf) (k : Kin nf) (hk : k.pdf =
     (volume_preserving_funUnique Unit LF.Momentum).integral_comp' F]
   simp only [F, integral_const_mul]
   rw [integral_bornCut_slices (-k.q.minus) g hint]
+
+/-- **[P4.h7.h33]** Integrability of the cut-slice integrand of a finite sum of weighted
+continuous amplitudes with the [H3] decay bound at `N = 2` ([R.15a.3.p2j.h247]). -/
+theorem integrable_slope_slice_of_sum {A M : ℝ} (hA : 0 < A) (hM : M ≠ 0)
+    (a : Fin 3 × Fin 4 × Fin 4 → ℝ × EuclideanSpace ℝ (Fin 2) → ℂ)
+    (w : Fin 3 × Fin 4 × Fin 4 → ℂ) (ha : ∀ x, Continuous (a x))
+    (hb : ∀ x, ∃ C : ℝ, 0 ≤ C ∧ ∀ (m : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
+      ‖a x (m, v)‖ ≤ C * ((1 + (|2 * A * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / M ^ 2) ^ (-(2 : ℝ))) ^ 2)
+    (c : ℝ) :
+    Integrable (fun p : ℝ × EuclideanSpace ℝ (Fin 2) =>
+      |‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| • ∑ x, w x * a x (‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c, p.2)) := by
+  choose C hC0 hCb using hb
+  let G : ℝ → EuclideanSpace ℝ (Fin 2) → ℂ := fun m v => ∑ x, w x * a x (m, v)
+  have hGm : Measurable (Function.uncurry G) :=
+    (continuous_finsetSum _ fun x _ => continuous_const.mul (ha x)).measurable
+  have hGb : ∀ m v, ‖G m v‖ ≤ (∑ x, ‖w x‖ * C x) *
+      ((1 + (|2 * A * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / M ^ 2) ^ (-(2 : ℝ))) ^ 2 := by
+    intro m v
+    calc ‖G m v‖ ≤ ∑ x, ‖w x * a x (m, v)‖ := norm_sum_le _ _
+      _ ≤ ∑ x, ‖w x‖ * (C x * ((1 + (|2 * A * m - ‖v‖ ^ 2| + ‖v‖ ^ 2) / M ^ 2) ^
+            (-(2 : ℝ))) ^ 2) :=
+          Finset.sum_le_sum fun x _ => by
+            rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hCb x m v) (norm_nonneg _)
+      _ = _ := by rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun x _ => by ring
+  have h := integrable_slope_slice_of_decay hGm hA hM
+    (Finset.sum_nonneg fun x _ => mul_nonneg (norm_nonneg _) (hC0 x)) hGb c
+  simp only [Complex.real_smul]
+  exact h
+
+/-- **[P4.h7.h34]** The Collins tree quark density [H3.d4] on a fixed-plus slice `⟨A, m, v⟩` as a
+weighted sum of projected handbag amplitudes [R.15a.3.p2j.h36]. -/
+theorem treeQuarkDensity_eq_sum_handbagAmp (k : Kin nf) (f : Fin nf) (A m : ℝ)
+    (v : EuclideanSpace ℝ (Fin 2)) :
+    k.T.treeQuarkDensity f ⟨A, m, v⟩ = ∑ x : Fin 3 × Fin 4 × Fin 4,
+      ((1 / 2 : ℂ) • gammaPlus) x.2.2 x.2.1 * handbagAmp k f ⟨A, m, v⟩ ⟨A, m, v⟩ x := by
+  simp only [TargetSubgraph.treeQuarkDensity, handbagAmp, Fintype.sum_prod_type]
+
+/-- **[P4.h7.h35]** The Collins tree antiquark density [GE.E33u] on a fixed-plus slice as a
+weighted sum of projected antiquark handbag amplitudes [R.15a.3.p2m.h45]. -/
+theorem treeAntiquarkDensity_eq_sum_antiHandbagAmp (k : Kin nf) (f : Fin nf) (A m : ℝ)
+    (v : EuclideanSpace ℝ (Fin 2)) :
+    k.T.treeAntiquarkDensity f ⟨A, m, v⟩ = ∑ x : Fin 3 × Fin 4 × Fin 4,
+      ((1 / 2 : ℂ) • gammaPlus) x.2.1 x.2.2 * antiHandbagAmp k f ⟨A, m, v⟩ ⟨A, m, v⟩ x := by
+  simp only [TargetSubgraph.treeAntiquarkDensity, antiHandbagAmp, Fintype.sum_prod_type]
+
+/-- **[P4.h7.h36]** Integrability of the Born cut-slice integrand of the tree quark density from
+[H3] (`0 < A < P⁺`; [P4.h7.h33], [P4.h7.h34], [R.15a.3.p2j.h248], [R.15a.3.p2j.h249]). -/
+theorem integrable_treeQuarkDensity_slice (k : Kin nf) (hT : k.T.CollinearScaling) (f : Fin nf)
+    {A : ℝ} (hA : 0 < A) (hAP : A < k.T.Pplus) (c : ℝ) :
+    Integrable (fun p : ℝ × EuclideanSpace ℝ (Fin 2) =>
+      |‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| •
+        k.T.treeQuarkDensity f ⟨A, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c, p.2⟩) := by
+  simp only [treeQuarkDensity_eq_sum_handbagAmp]
+  exact integrable_slope_slice_of_sum hA k.T.m_pos.ne'
+    (fun x z => handbagAmp k f ⟨A, z.1, z.2⟩ ⟨A, z.1, z.2⟩ x)
+    (fun x => ((1 / 2 : ℂ) • gammaPlus) x.2.2 x.2.1)
+    (fun x => continuous_handbagAmp_proj k hT f hA hAP x)
+    (fun x => exists_handbagAmp_proj_bound k hT f hA x) c
+
+/-- **[P4.h7.h37]** Integrability of the Born cut-slice integrand of the tree antiquark density
+from [H3] (`0 < A < P⁺`; [P4.h7.h33], [P4.h7.h35], [R.15a.3.p2m.h136]). -/
+theorem integrable_treeAntiquarkDensity_slice (k : Kin nf) (hT : k.T.CollinearScaling)
+    (f : Fin nf) {A : ℝ} (hA : 0 < A) (hAP : A < k.T.Pplus) (c : ℝ) :
+    Integrable (fun p : ℝ × EuclideanSpace ℝ (Fin 2) =>
+      |‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| •
+        k.T.treeAntiquarkDensity f ⟨A, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c, p.2⟩) := by
+  simp only [treeAntiquarkDensity_eq_sum_antiHandbagAmp]
+  exact integrable_slope_slice_of_sum hA k.T.m_pos.ne'
+    (fun x z => antiHandbagAmp k f ⟨A, z.1, z.2⟩ ⟨A, z.1, z.2⟩ x)
+    (fun x => ((1 / 2 : ℂ) • gammaPlus) x.2.1 x.2.2)
+    (fun x => continuous_antiHandbagAmp_proj k hT f hA hAP x)
+    (fun x => exists_antiHandbagAmp_proj_bound k hT f hA x) c
+
+/-- **[P4.h7.h38]** [P4.h7.h32] with the integrability premise discharged from [H3]
+([P4.h7.h36]; `q_T = 0`, `0 < −q̂⁺ < P⁺`). -/
+theorem integral_termEvalDAt_bornHandbag_of_H3 (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (hT : k.T.CollinearScaling) (R : MomentumRouting (handbag f))
+    (hR : routing (handbag f) = some R) (hq : k.q.perp = 0)
+    (hA : 0 < -(factorKin k).q.plus) (hAP : -(factorKin k).q.plus < k.T.Pplus) (η : ℝ) (ε : ℂ) :
+    let d : ℂ := 4 - 2 * ε
+    let ab := photonSplit d (factorKin k).projectorP (factorKin k).q (factorKin k).Q (factorKin k).i
+    let v := lineMomentum R (factorKin k).q 2
+      (fun j => ⟨-(factorKin k).q.plus * R.loopCoeff 2 j, 0, 0⟩)
+    let M := (-ab.1) • (((factorKin k).charge f : ℂ) ^ 2 •
+        CtGraphs.photonChainMat d (cvec (factorKin k).projectorP) (cvec v) .metric) +
+      ab.2 • (((factorKin k).charge f : ℂ) ^ 2 •
+        CtGraphs.photonChainMat d (cvec (factorKin k).projectorP) (cvec v) .momenta)
+    ∫ ℓ, termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R))))) false 0 0 ℓ η ε =
+      ((2 * Real.pi : ℂ) ^ 4)⁻¹ *
+        (((Real.pi * (if 0 < (factorKin k).q.minus then 1 else 0) / |(factorKin k).q.minus| : ℝ) :
+            ℂ) *
+          (1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+            Matrix.trace (M * ((1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩))))) *
+        ∫ kT : EuclideanSpace ℝ (Fin 2), ∫ m : ℝ,
+          k.T.treeQuarkDensity f ⟨-(factorKin k).q.plus, m, kT⟩ :=
+  integral_termEvalDAt_bornHandbag f k hk R hR hq η ε
+    (integrable_treeQuarkDensity_slice k hT f hA hAP (-k.q.minus))
 
 end DISFact
