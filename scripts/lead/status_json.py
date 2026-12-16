@@ -1,20 +1,20 @@
-"""Write the proof-status data the artifact page renders (status.json), without any LLM.
+"""Write the proof-status data of the GitHub Pages dashboard (dashboard/status.json), without any LLM.
 
-Usage: python3 scripts/lead/status_json.py [OUT]   (default: <main checkout>/.claude/status/status.json)
+Usage: python3 scripts/lead/status_json.py [OUT]   (default: <main checkout>/dashboard/status.json)
 
 Collects: counts per chapter from PROGRESS.md on origin/main; open sorry / TODO-def items; open PRs
-with CI state (gh); the last merged PRs; open blockers (NOTES/blockers/INDEX.md); Codex chain states
-(.claude/worktrees/*.chain-status, last line). Writes only if the content (ignoring the timestamp)
-changed; exit status 0 = written, 3 = unchanged.
+with CI state (gh); the last merged PRs; open blockers (NOTES/blockers/INDEX.md). Writes only if the
+content (ignoring the timestamp) changed; exit status 0 = written, 3 = unchanged. Used by the
+GitHub Pages dashboard workflow (.github/workflows/dashboard.yml), which serves dashboard/.
 """
-import collections, datetime, glob, json, os, subprocess, sys
+import collections, datetime, json, os, subprocess, sys
 
 def sh(*a, cwd=None):
     return subprocess.run(a, cwd=cwd, capture_output=True, text=True).stdout
 
 repo = sh("git", "-C", os.path.dirname(os.path.abspath(__file__)), "rev-parse", "--show-toplevel").strip()
 main = sh("git", "-C", repo, "worktree", "list", "--porcelain").split("\n")[0].split(" ", 1)[1]
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(main, ".claude/status/status.json")
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(main, "dashboard/status.json")
 sh("git", "-C", main, "fetch", "-q", "origin", "main")
 sha = sh("git", "-C", main, "rev-parse", "--short", "origin/main").strip()
 show = lambda path: sh("git", "-C", main, "show", f"origin/main:{path}")
@@ -58,16 +58,9 @@ for line in show("NOTES/blockers/INDEX.md").splitlines():
     if len(f) >= 3 and f[0].startswith("B") and f[1].lower().startswith("open"):
         blockers.append({"id": f[0], "summary": f[2][:120]})
 
-agents = []
-for st in sorted(glob.glob(os.path.join(main, ".claude/worktrees/*.chain-status"))):
-    lines = [l for l in open(st).read().splitlines() if l.strip()]
-    if lines:
-        agents.append({"branch": os.path.basename(st)[: -len(".chain-status")], "last": lines[-1][:160],
-                       "running": not lines[-1].split(" ", 2)[-1].startswith("STOP")})
-
 data = {"main": sha, "totals": {k: tot[k] for k in cols},
         "chapters": [[ch] + [per[ch][k] for k in cols] for ch in order if ch in per],
-        "open_items": open_items, "prs": prs, "merged": merged, "blockers": blockers, "agents": agents}
+        "open_items": open_items, "prs": prs, "merged": merged, "blockers": blockers}
 old = None
 if os.path.exists(out):
     try:

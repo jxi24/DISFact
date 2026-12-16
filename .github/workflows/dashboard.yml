@@ -1,0 +1,45 @@
+# GitHub Pages dashboard (https://jxi24.github.io/DISFact/): regenerates dashboard/status.json from
+# main (PROGRESS.md, NOTES/blockers/INDEX.md, open and merged PRs) and deploys dashboard/. No model involved.
+name: dashboard
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, closed, reopened, ready_for_review, converted_to_draft]
+  schedule:
+    - cron: "17 * * * *"   # hourly, for CI states of open PRs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      # Always the base repository's main: never checks out or runs code from a PR.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Generate status.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/lead/status_json.py dashboard/status.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard
+      - id: deploy
+        uses: actions/deploy-pages@v4

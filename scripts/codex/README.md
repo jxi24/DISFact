@@ -21,7 +21,7 @@ Each round it merges origin/main (regenerating INDEX/PROGRESS on conflict), runs
 or posts the report as a collapsed PR comment. It waits out Codex credit resets (`WAIT_CREDITS`,
 default 5 h, `MAX_WAITS`) and stops on a new OPEN blocker, two failing builds, a run with no changes,
 or a non-generated merge conflict. State: `.claude/worktrees/<branch>.chain-status` (last line) and
-`.claude/handoff/codex-chain.log`. Launch two chains a minute apart (they share `git fetch`).
+`.claude/handoff/codex-chain.log` (local only). Launch two chains a minute apart (they share `git fetch`).
 
 ## Lead scripts (scripts/lead/)
 
@@ -29,8 +29,8 @@ or a non-generated merge conflict. State: `.claude/worktrees/<branch>.chain-stat
   new blockers. Read-only; replaces reading the diff before a merge.
 - `postmerge.sh [--pr]`: pull main, regenerate INDEX/PROGRESS (optionally as a PR), print the counts
   and the artifact's `chapters` array.
-- `status_json.py` / `status_cron.sh`: the artifact's live data file (cron, no model); the page
-  fetches its own `status.json`. Uploading it needs one publish_files call from an interactive session.
+- `status_json.py`: the data of the GitHub Pages dashboard (https://jxi24.github.io/DISFact/), built and
+  deployed by `.github/workflows/dashboard.yml` on every push to main, PR open/close and hourly. No model.
 
 Run at most 2–3 agents at once in total (Claude and Codex together): they share the ICER queue,
 which takes one job at a time. Do not point two agents at the same branch.

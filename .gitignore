@@ -5,5 +5,5 @@ __pycache__/
 /.claude/worktrees/
 /.claude/handoff/
 /.claude/status-page/
-/.claude/status/
+/dashboard/status.json
 /.claude/settings.local.json
