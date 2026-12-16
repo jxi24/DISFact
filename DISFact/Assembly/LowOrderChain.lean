@@ -1148,23 +1148,11 @@ theorem vertexLineD_labelCount_of_vtxOK (t : Term Γ) (pm : PhotonMode)
   rcases hv with ⟨f, hf⟩ | ⟨f, hg, r, μ, hf, hgl, hfind⟩
   · cases pm <;>
       simp only [vertexLineD, hf, fsmul, List.map_cons, List.map_nil, List.mem_singleton] at hw <;>
-      subst w <;> simp [hf, ltCount, labelCount, Atom.isLT, Atom.hasLabel]
+      subst w <;> simp [hf, ltCount, labelCount, Atom.isLT, Atom.hasLabel, @eq_comm _ Γ.g.nH]
   · simp only [vertexLineD, hf, hgl, hfind, ite_self, fsmul, List.map_cons, List.map_nil,
       List.mem_singleton] at hw
     subst w
     cases pm <;> simp [hf, ltCount, labelCount, Atom.isLT, Atom.hasLabel]
-
-/-- **[R.15c.1.h218]** The graph-side quark line reads the outgoing-flow matrix entry in
-either choice of representative, with the same line colour factor. -/
-theorem lineFactor_quark_of_pair (hD : Γ.IsDIS) (t : Term Γ) (σ : Assign Γ)
-    (L : FullLoop Γ) (η : ℝ) {q : Fin Γ.g.nH} {f : Fin nf}
-    (hq : Γ.g.field q = .quark f) {h : Fin Γ.g.nH} (hh : h = q ∨ h = Γ.g.pair q) :
-    lineFactor t σ L η h =
-      quarkLineMat t L η q (spinOf σ (Γ.g.pair q)) (spinOf σ q) * lineColor σ h := by
-  have ha : Γ.g.field (Γ.g.pair q) = .antiquark f := by rw [hD.wf.dual, hq]; rfl
-  rcases hh with rfl | rfl
-  · simp [lineFactor, lineColor, hq, spinOf, eq_comm]
-  · simp [lineFactor, lineColor, ha, spinOf, Γ.g.pair_invol]
 
 open Chain in
 /-- **[R.15c.1.h219]** At the chain end of a target gluon, the selected flat line slashes the
@@ -1190,21 +1178,22 @@ theorem find_tgtGluonEntry_of_chain_end (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
     have hn := List.find?_eq_none.mp he
     rcases lt_or_gt_of_ne (Ne.symm (hD.wf.no_external g)) with hh | hh
     · exact (hn (tgtGluonEntry μ g)
-        (List.mem_map_of_mem _ (hrep hh hg (Or.inr ht))) (by simp [tgtGluonEntry])).elim
+        (List.mem_map_of_mem (hrep hh hg (Or.inr ht))) (by simp [tgtGluonEntry])).elim
     · have hh' : Γ.g.pair g < Γ.g.pair (Γ.g.pair g) := by rwa [Γ.g.pair_invol]
       exact (hn (tgtGluonEntry μ (Γ.g.pair g))
-        (List.mem_map_of_mem _ (hrep hh' hgp (Or.inl ht)))
+        (List.mem_map_of_mem (hrep hh' hgp (Or.inl ht)))
         (by simp [tgtGluonEntry, Γ.g.pair_invol])).elim
   | some e =>
     have hp := List.find?_some he
     obtain ⟨r, _, rfl⟩ := List.mem_map.mp (List.mem_of_find?_eq_some he)
     change (r == g || Γ.g.pair r == g) = true at hp
     simp only [Bool.or_eq_true, beq_iff_eq] at hp
-    rcases hp with rfl | hp
-    · exact ⟨g, by simp [tgtGluonEntry, hnt]⟩
+    rcases hp with hp | hp
+    · subst hp
+      exact ⟨r, by simp [tgtGluonEntry, hnt]⟩
     · have er : r = Γ.g.pair g := by rw [← hp, Γ.g.pair_invol]
       subst r
-      exact ⟨_, by simp [tgtGluonEntry, ht]⟩
+      exact ⟨Γ.g.pair g, by simp [tgtGluonEntry, ht, Γ.g.pair_invol]⟩
 
 /-- **[R.15c.1.h220]** Every non-target vertex of a low-order DIS graph has a supported
 four-dimensional vertex line, with the gluon choice supplied by its target end. -/
@@ -1221,9 +1210,85 @@ theorem vtxOK_tgtGluonEntries_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
       exact ⟨g, by simpa [FGraph.halfEdgesAt] using hgv, hg⟩
     · exact (hD.no_pdfOp v a ha).elim
   obtain ⟨g, hgv, hg⟩ := hh
-  have hs := findField_gluon_of_emission hD.wf g hg (Or.inl ⟨f, hgv.trans hf⟩)
-  obtain ⟨r, hr⟩ := find_tgtGluonEntry_of_chain_end hD hk μ hg (hgv ▸ hv)
-  exact Or.inr ⟨f, g, r, μ (Γ.g.pair g), hf, hgv ▸ hs, hr⟩
+  subst hgv
+  have hs := findField_gluon_of_emission hD.wf g hg (Or.inl ⟨f, hf⟩)
+  obtain ⟨r, hr⟩ := find_tgtGluonEntry_of_chain_end hD hk μ hg hv
+  exact Or.inr ⟨f, g, r, μ (Γ.g.pair g), hf, hs, hr⟩
+
+open Chain in
+/-- **[R.15c.1.h221]** At the tree split, every nonzero word of a chain line whose interior
+vertices are supported ([R.15c.1.h220]) has no transverse atom; its Lorentz labels are those
+of the metric photon vertices along the chain ([R.15c.1.h214], [R.15c.1.h216],
+[R.15c.1.h217]). -/
+theorem chainLineD_labelCount_tree (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : PhotonMode)
+    (h0 : Fin Γ.g.nH) (rest : List (Fin Γ.g.nH))
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd)))
+    (hok : ∀ ho ∈ rest, VtxOK t ch (Γ.g.vtx ho)) :
+    ∀ w ∈ chainLineD t ⟨0, L, 0, true⟩ η pm (h0 :: rest) ch, w.1 ≠ 0 →
+      ltCount w.2 = 0 ∧ ∀ a, labelCount a w.2 =
+        (rest.map fun ho => match pm, Γ.g.kind (Γ.g.vtx ho) with
+          | .metric, .current _ => if a = Γ.g.nH then 1 else 0
+          | _, _ => 0).sum := by
+  classical
+  let H : HardSplit Γ := ⟨0, L, 0, true⟩
+  let vc : Fin Γ.g.nH → ℕ → ℕ := fun ho a => match pm, Γ.g.kind (Γ.g.vtx ho) with
+    | .metric, .current _ => if a = Γ.g.nH then 1 else 0
+    | _, _ => 0
+  let is : List (Fin Γ.g.nH × Bool) :=
+    (rest.reverse.flatMap fun ho => [(ho, false), (ho, true)]) ++ [(h0, false)]
+  let f : Fin Γ.g.nH × Bool → List (FTerm (Fin 4 → ℂ)) := fun i =>
+    if i.2 then vertexLineD t pm ch (Γ.g.vtx i.1) ++ ctVertexLineD t H pm i.1
+    else quarkLineD t H η i.1
+  let n : Fin Γ.g.nH × Bool → ℕ → ℕ := fun i a => if i.2 then vc i.1 a else 0
+  have he : chainElemsD t H η pm (h0 :: rest) ch = is.map f := by
+    simp [chainElemsD, is, f, List.map_flatMap]
+  have hq (ho : Fin Γ.g.nH) : ∀ w ∈ quarkLineD t H η ho, w.1 ≠ 0 →
+      ltCount w.2 = 0 ∧ ∀ a, labelCount a w.2 = 0 := by
+    intro w hw hn
+    have hword := quarkLineD_labelFree_of_dir_zero t (H := H) rfl η ho w hw hn
+    have hvec {x : Atom (Fin 4 → ℂ)} (hx : x ∈ w.2) : ∃ v, x = .vec v := by
+      have hh := List.all_eq_true.mp hword x hx
+      cases x with
+      | vec v => exact ⟨v, rfl⟩
+      | idx _ => cases hh
+      | lT => cases hh
+    refine ⟨List.countP_eq_zero.mpr fun x hx => ?_,
+      fun a => List.countP_eq_zero.mpr fun x hx => ?_⟩
+    · obtain ⟨v, rfl⟩ := hvec hx
+      simp [Atom.isLT]
+    · obtain ⟨v, rfl⟩ := hvec hx
+      simp [Atom.hasLabel]
+  have hf : ∀ i ∈ is, ∀ w ∈ f i, w.1 ≠ 0 →
+      ltCount w.2 = 0 ∧ ∀ a, labelCount a w.2 = n i a := by
+    rintro ⟨ho, b⟩ hi w hw hn
+    cases b
+    · exact hq ho w hw hn
+    · have hmem : ho ∈ rest := by simpa [is] using hi
+      have hv := hok ho hmem
+      have hct : ctVertexLineD t H pm ho = [] := by
+        rcases hv with ⟨g, hg⟩ | ⟨g, -, -, -, hg, -⟩ <;> simp [ctVertexLineD, hg]
+      have hw' : w ∈ vertexLineD t pm ch (Γ.g.vtx ho) := by
+        simpa [f, hct] using hw
+      exact vertexLineD_labelCount_of_vtxOK t pm ch hv w hw'
+  have hs (a : ℕ) : ∀ l : List (Fin Γ.g.nH),
+      ((l.flatMap fun ho => [(ho, false), (ho, true)]).map fun i => n i a).sum =
+        (l.map fun ho => vc ho a).sum := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons x l ih => simp [List.flatMap_cons, n, ih]
+  intro w hw hn
+  simp only [chainLineD, fsmul, List.mem_map] at hw
+  obtain ⟨u, hu, rfl⟩ := hw
+  have hu' : u ∈ (is.map f).foldr fmul fone := by
+    rw [← he]
+    exact hu
+  obtain ⟨h1, h2⟩ := foldr_fmul_labelCount is f n hf u hu' (fun h => hn (by simp [h]))
+  refine ⟨h1, fun a => (h2 a).trans ?_⟩
+  change _ = (rest.map fun ho => vc ho a).sum
+  simp only [is, List.map_append, List.sum_append, List.map_cons, List.map_nil, List.sum_cons,
+    List.sum_nil, hs]
+  simp [n, List.sum_reverse]
 
 end GE
 
