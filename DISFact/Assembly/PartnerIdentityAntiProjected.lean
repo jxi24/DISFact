@@ -234,15 +234,16 @@ theorem preIntegrandD_antiCtQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf
     simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
   have ht : tgtGluonReps (Γ := antiCtQuarkLeft f) = [] := by
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
-  have hv : (antiPairTermLeft f k R).vertexMom 7 H.loops = (antiPairTermLeft f k R).propMom 3 H.loops := by
+  have hv : (antiPairTermLeft f k R).factorTerm.vertexMom 7 H.loops =
+      (antiPairTermLeft f k R).factorTerm.propMom 3 H.loops := by
     obtain ⟨hl, hq⟩ := coeff_seven_three_antiCtQuarkLeft f R
-    simp only [antiPairTermLeft, Term.vertexMom, Term.propMom, addPair, kGluonsExcept, onShellHard,
+    simp only [antiPairTermLeft, Term.factorTerm, Term.vertexMom, Term.propMom, addPair, kGluonsExcept, onShellHard,
       momProj, Term.base]
     first
-      | (change lineMomentum R k.q 7 _ = lineMomentum R k.q 3 _
-         rw [lineMomentum_congr R k.q 7 3 (congrFun hl) hq]
+      | (change lineMomentum R (factorKin k).q 7 _ = lineMomentum R (factorKin k).q 3 _
+         rw [lineMomentum_congr R (factorKin k).q 7 3 (congrFun hl) hq]
          simp (config := {decide := true}))
-      | simp (config := {decide := true}) [lineMomentum_congr R k.q 7 3 (congrFun hl) hq]
+      | simp (config := {decide := true}) [lineMomentum_congr R (factorKin k).q 7 3 (congrFun hl) hq]
   have hP : ∀ pm, (pairPieceLines (antiPairTermLeft f k R).factorTerm H η pm [1, 5, 3, 7] [(0, 2)] []).all
       labelsPaired = true := fun pm => labelsPaired_antiCtQuarkLeft f _ rfl H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
@@ -271,7 +272,7 @@ theorem preIntegrandD_antiCtQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf
     List.getLast?_cons_cons, List.getLast?_singleton]
   rw [← sum_antiCtQuarkLeft f k hk R H.loops]
   refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [htf, colorFactorD_congr (antiPairTermLeft f k R).factorTerm (Term.base k R) σ rfl, hkin,
+  rw [htf, colorFactorD_factorTerm (antiPairTermLeft f k R) σ, colorFactorD_congr (antiPairTermLeft f k R) (Term.base k R) σ rfl, hkin,
     ← projTr_handbagMat (factorKin k)]
   simp only [Matrix.smul_apply, smul_eq_mul, hp, Matrix.cons_val]
   ring
@@ -433,7 +434,7 @@ theorem preIntegrandD_antiCtQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pd
     List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton]
   rw [← sum_antiCtQuarkRight f k hk R H.loops]
   refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [htf, colorFactorD_congr (antiPairTermRight f k R).factorTerm (Term.base k R) σ rfl, hkin,
+  rw [htf, colorFactorD_factorTerm (antiPairTermRight f k R) σ, colorFactorD_congr (antiPairTermRight f k R) (Term.base k R) σ rfl, hkin,
     ← projTr_handbagMat (factorKin k)]
   simp only [Matrix.smul_apply, smul_eq_mul, hp, Matrix.cons_val]
   ring

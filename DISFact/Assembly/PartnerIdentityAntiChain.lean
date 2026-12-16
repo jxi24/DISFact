@@ -314,7 +314,7 @@ theorem preIntegrandD_antiCtQuarkRight_target (f : Fin nf) (k : Kin nf) (hk : k.
   have hw : LC.dot (t.factorTerm.propMom 7 H.loops) (t.factorTerm.propMom 7 H.loops) = 0 :=
     dot_propMom_momProj_eq_zero (factorKin k) R {0} 7 H.loops (by simp) hin hq
   have hv : t.factorTerm.vertexMom 7 H.loops = t.factorTerm.propMom 7 H.loops := Term.vertexMom_eq_propMom _ 7 (by
-    simp [t, addPair, kGluonsExcept, onShellHard, momProj, Term.base]) H.loops
+    simp [t, addPair, kGluonsExcept, onShellHard, momProj, Term.base, Term.factorTerm]) H.loops
   have hM : ∀ pm μT, pairHardMatD t.factorTerm H η d pm [1, 7, 5, 3] μT = 0 :=
     fun pm μT => pairHardMatD_antiCtQuarkRight_eq_zero f t.factorTerm rfl H hH hw hv η d pm μT
   change preIntegrandD t H η d = 0

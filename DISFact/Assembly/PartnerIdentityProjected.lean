@@ -205,6 +205,11 @@ theorem targetFactor_congr {Γ : CutGraph nf} (t t' : Term Γ) (σ : Assign Γ) 
   funext j
   rw [hv _ (hmem _ (List.get_mem _ _))]
 
+/-- **[GE.E14m.h3]** The colour factor reads only the charges and the gauge parameter, which the
+factor term [GE.E14m] keeps. -/
+theorem colorFactorD_factorTerm {Γ : CutGraph nf} (t : Term Γ) (σ : Assign Γ) :
+    colorFactorD t.factorTerm σ = colorFactorD t σ := rfl
+
 /-- **[R.15a.3.p2j.h173]** The colour factor [GE.E25] reads only the kinematics. -/
 theorem colorFactorD_congr {Γ : CutGraph nf} (t t' : Term Γ) (σ : Assign Γ) (hk : t.kin = t'.kin) :
     colorFactorD t σ = colorFactorD t' σ := by

@@ -87,9 +87,10 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
     simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ]
   have ht : tgtGluonReps (Γ := ctQuarkLeft f) = [] := by
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ]
-  have hv : (pairTermLeft f k R).vertexMom 6 H.loops = (pairTermLeft f k R).propMom 6 H.loops :=
+  have hv : (pairTermLeft f k R).factorTerm.vertexMom 6 H.loops =
+      (pairTermLeft f k R).factorTerm.propMom 6 H.loops :=
     Term.vertexMom_eq_propMom _ 6 (by simp [addPair, kGluonsExcept, onShellHard, momProj,
-      Term.base]) H.loops
+      Term.base, Term.factorTerm]) H.loops
   have hP : ∀ pm, (pairPieceLines (pairTermLeft f k R).factorTerm H η pm [0, 6, 2, 4] [(1, 3)] []).all
       labelsPaired = true := fun pm => labelsPaired_ctQuarkLeft f _ rfl H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
@@ -122,7 +123,7 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
     List.getLast?_cons_cons, List.getLast?_singleton]
   rw [← sum_ctQuarkLeft f k hk R H.loops]
   refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [htf, colorFactorD_congr (pairTermLeft f k R).factorTerm (Term.base k R) σ rfl, hkin,
+  rw [htf, colorFactorD_factorTerm (pairTermLeft f k R) σ, colorFactorD_congr (pairTermLeft f k R) (Term.base k R) σ rfl, hkin,
     ← projTr_handbagMat (factorKin k)]
   simp only [Matrix.smul_apply, smul_eq_mul, hp4, e4, Matrix.cons_val]
   ring
@@ -256,7 +257,7 @@ theorem preIntegrandD_ctQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
     List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton]
   rw [← sum_ctQuarkRight f k hk R H.loops]
   refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [htf, colorFactorD_congr (pairTermRight f k R).factorTerm (Term.base k R) σ rfl, hkin,
+  rw [htf, colorFactorD_factorTerm (pairTermRight f k R) σ, colorFactorD_congr (pairTermRight f k R) (Term.base k R) σ rfl, hkin,
     ← projTr_handbagMat (factorKin k)]
   simp only [Matrix.smul_apply, smul_eq_mul, hp6, e6, Matrix.cons_val]
   ring
