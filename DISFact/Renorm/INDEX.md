@@ -39,8 +39,8 @@ R.9 | DISFact.conv_deltaOne | MSbar.lean:166 | `δ(1 − z)` is the identity for
 R.10 | DISFact.conv_zero | MSbar.lean:170 | Convolution with the zero coefficient vanishes
 R.11 | DISFact.pdf | PDF.lean:23 | Renormalized PDF at `g_s` power `k`
 R.12 | DISFact.F | PDF.lean:30 | Structure function at `g_s` power `k`
-R.13 | DISFact.tendsto_pdfRenEps | PDF.lean:36 | [TODO-def] Renormalized PDFs have the convolution form `Z ⊗ f`
-R.14 | DISFact.pdf_zero | PDF.lean:45 | [TODO-def] The `g_s^0` PDF is the bare tree-level PDF (index `k = 0` counts p...
+R.13 | DISFact.tendsto_pdfRenEps | PDF.lean:36 | Renormalized PDFs have the convolution form `Z ⊗ f`
+R.14 | DISFact.pdf_zero | PDF.lean:47 | The `g_s^0` PDF is the bare tree-level PDF (index `k = 0` counts powers of `g...
 H2.v2 | DISFact.msbarFactor_natCast | Vacuity.lean:23 | `S_n = 0` for every natural number `n ≥ 1`
 H2.v3 | DISFact.eq_zero_of_isPurePole_div_msbarFactor_pow | Vacuity.lean:30 | The global pure-pole-quotient form forces the numerator to vanish (defect B9...
 H2.v8 | DISFact.msbarFactor_mul_inv_neg_one_ne_zero | Vacuity.lean:50 | The counterterm `S_ε / ε` is not identically zero

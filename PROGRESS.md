@@ -3715,8 +3715,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.10 | `DISFact.conv_zero` | `DISFact/Renorm/MSbar.lean` | theorem | proved |  |
 | R.11 | `DISFact.pdf` | `DISFact/Renorm/PDF.lean` | def | def | Renormalized PDF at `g_s` power `k` |
 | R.12 | `DISFact.F` | `DISFact/Renorm/PDF.lean` | def | def | Structure function at `g_s` power `k` |
-| R.13 | `DISFact.tendsto_pdfRenEps` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) Renormalized PDFs have the convolution form `Z ⊗ f` |
-| R.14 | `DISFact.pdf_zero` | `DISFact/Renorm/PDF.lean` | theorem | sorry | (TODO) The `g_s^0` PDF is the bare tree-level PDF |
+| R.13 | `DISFact.tendsto_pdfRenEps` | `DISFact/Renorm/PDF.lean` | theorem | proved | Renormalized PDFs have the convolution form `Z ⊗ f` |
+| R.14 | `DISFact.pdf_zero` | `DISFact/Renorm/PDF.lean` | theorem | proved | The `g_s^0` PDF is the bare tree-level PDF |
 | H2.v2 | `DISFact.msbarFactor_natCast` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
 | H2.v3 | `DISFact.eq_zero_of_isPurePole_div_msbarFactor_pow` | `DISFact/Renorm/Vacuity.lean` | theorem | proved | The global pure-pole-quotient form forces the numerator to vanish |
 | H2.v8 | `DISFact.msbarFactor_mul_inv_neg_one_ne_zero` | `DISFact/Renorm/Vacuity.lean` | theorem | proved |  |
