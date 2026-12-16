@@ -27,10 +27,10 @@ theorem projTr_add_smul (a b : ℂ) (M N : Matrix (Fin 4) (Fin 4) ℂ) :
 /-- **[R.15a.3.p2j.h179]** The photon split of `projTr` of the `ctCurrent` hard matrices is
 `projTr` of `Q_f²` times the projected Born matrix [R.15a.3.p2j.h47]. -/
 theorem projTr_handbagMat (k : Kin nf) (f : Fin nf) (d : ℂ) (v : LC) :
-    (-(photonSplit d k.T.P k.q k.Q k.i).1) *
-        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.T.P) (cvec v) .metric) +
-      (photonSplit d k.T.P k.q k.Q k.i).2 *
-        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.T.P) (cvec v) .momenta) =
+    (-(photonSplit d k.projectorP k.q k.Q k.i).1) *
+        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.projectorP) (cvec v) .metric) +
+      (photonSplit d k.projectorP k.q k.Q k.i).2 *
+        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.projectorP) (cvec v) .momenta) =
       projTr (((k.charge f : ℂ) ^ 2) • handbagMat k d v) := by
   rw [handbagMat, smul_add, smul_smul, smul_smul, mul_comm ((k.charge f : ℂ) ^ 2),
     mul_comm ((k.charge f : ℂ) ^ 2), ← smul_smul, ← smul_smul, projTr_add_smul]
@@ -94,7 +94,7 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
       labelsPaired = true := fun pm => labelsPaired_ctQuarkLeft f _ rfl H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
       (pairPieceLines (pairTermLeft f k R) H η pm [0, 6, 2, 4] [(1, 3)] []) a b =
-        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.T.P)
+        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.projectorP)
             (cvec ((pairTermLeft f k R).propMom 2 H.loops)) pm) *
           (-selfRatio true ((pairTermLeft f k R).propMom 6 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=
@@ -226,7 +226,7 @@ theorem preIntegrandD_ctQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
       labelsPaired = true := fun pm => labelsPaired_ctQuarkRight f _ rfl H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
       (pairPieceLines (pairTermRight f k R) H η pm [0, 2, 4, 6] [(0, 2)] []) a b =
-        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.T.P)
+        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.projectorP)
             (cvec ((pairTermRight f k R).propMom 2 H.loops)) pm) *
           (-selfRatio false ((pairTermRight f k R).propMom 4 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=

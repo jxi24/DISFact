@@ -76,7 +76,7 @@ theorem chainMatTD_ctCurrentLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting 
     (μT : Fin 6 → Fin 4) :
     chainMatTD (Term.base k R) H η d pm [0, 2, 4] μT =
       ((k.charge f : ℂ) ^ 2) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -111,7 +111,7 @@ theorem chainMatTD_ctQuarkLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting (c
             Model.SM.feynmanDenom true
               (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ)
               η)) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -137,8 +137,8 @@ theorem chainMatTD_ctQuarkLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting (c
     simp only [div_eq_mul_inv]
     linear_combination (-(Complex.I ^ 2 - 1) * ((k.charge f : ℂ) ^ 2 * (2 - d) *
       (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) * (Model.SM.feynmanDenom true (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) η)⁻¹)) * Complex.I_sq
-  · refine congrArg (fun z : ℂ => z • (DiracModel4.γ (cvec k.T.P) *
-      (DiracModel4.γ (cvec ((Term.base k R).propMom 2 H.loops)) * DiracModel4.γ (cvec k.T.P)))) ?_
+  · refine congrArg (fun z : ℂ => z • (DiracModel4.γ (cvec k.projectorP) *
+      (DiracModel4.γ (cvec ((Term.base k R).propMom 2 H.loops)) * DiracModel4.γ (cvec k.projectorP)))) ?_
     simp only [div_eq_mul_inv]
     linear_combination (-(Complex.I ^ 2 - 1) * ((k.charge f : ℂ) ^ 2 *
       (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) * (Model.SM.feynmanDenom true (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) η)⁻¹)) * Complex.I_sq
@@ -199,7 +199,7 @@ theorem chainMatTD_ctCurrentRight (f : Fin nf) (k : Kin nf) (R : MomentumRouting
     (μT : Fin 6 → Fin 4) :
     chainMatTD (Term.base k R) H η d pm [0, 2, 4] μT =
       ((k.charge f : ℂ) ^ 2) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -272,7 +272,7 @@ theorem chainMatTD_ctQuarkRight (f : Fin nf) (k : Kin nf) (R : MomentumRouting (
             Model.SM.feynmanDenom false
               (LC.dot ((Term.base k R).propMom 4 H.loops) ((Term.base k R).propMom 4 H.loops) : ℝ)
               η)) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl

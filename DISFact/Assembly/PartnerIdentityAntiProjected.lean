@@ -22,7 +22,7 @@ theorem pairNestAmpD_antiCtQuarkLeft (f : Fin nf) (t : Term (antiCtQuarkLeft f))
     pairNestAmpD H d (pairPieceLines t H η pm [1, 5, 3, 7] [(0, 2)] []) a b =
       (∑ u : Fin 4, ∑ v : Fin 4,
           (((t.kin.charge f : ℂ) ^ 2) •
-            photonChainMat d (cvec t.kin.T.P) (cvec (t.propMom 2 H.loops)) pm) u v *
+            photonChainMat d (cvec t.kin.projectorP) (cvec (t.propMom 2 H.loops)) pm) u v *
           (2⁻¹ * D4.γ (cvec ⟨1, 0, 0⟩) v u)) *
         (-selfRatio true (t.propMom 3 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) := by
@@ -32,12 +32,12 @@ theorem pairNestAmpD_antiCtQuarkLeft (f : Fin nf) (t : Term (antiCtQuarkLeft f))
     linear_combination (-(t.kin.charge f : ℂ) ^ 2) * Complex.I_sq
   have hM1 : ∀ v : Fin 4 → ℂ,
       (-(Complex.I * (t.kin.charge f : ℂ) * (Complex.I * (t.kin.charge f : ℂ))) * (2 - d)) •
-        DiracModel4.γ v = ((t.kin.charge f : ℂ) ^ 2) • photonChainMat d (cvec t.kin.T.P) v .metric := by
+        DiracModel4.γ v = ((t.kin.charge f : ℂ) ^ 2) • photonChainMat d (cvec t.kin.projectorP) v .metric := by
     intro v; rw [hQ, photonChainMat, smul_smul]
   have hM2 : ∀ v : Fin 4 → ℂ,
       (-(Complex.I * (t.kin.charge f : ℂ) * (Complex.I * (t.kin.charge f : ℂ)))) •
-        (DiracModel4.γ (cvec t.kin.T.P) * DiracModel4.γ v * DiracModel4.γ (cvec t.kin.T.P)) =
-        ((t.kin.charge f : ℂ) ^ 2) • photonChainMat d (cvec t.kin.T.P) v .momenta := by
+        (DiracModel4.γ (cvec t.kin.projectorP) * DiracModel4.γ v * DiracModel4.γ (cvec t.kin.projectorP)) =
+        ((t.kin.charge f : ℂ) ^ 2) • photonChainMat d (cvec t.kin.projectorP) v .momenta := by
     intro v; rw [hQ, photonChainMat]
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
@@ -71,7 +71,7 @@ theorem pairNestAmpD_antiCtQuarkRight (f : Fin nf) (t : Term (antiCtQuarkRight f
     pairNestAmpD H d (pairPieceLines t H η pm [1, 7, 5, 3] [(1, 3)] []) a b =
       (∑ u : Fin 4, ∑ v : Fin 4,
           (((t.kin.charge f : ℂ) ^ 2) •
-            photonChainMat d (cvec t.kin.T.P) (cvec (t.propMom 2 H.loops)) pm) u v *
+            photonChainMat d (cvec t.kin.projectorP) (cvec (t.propMom 2 H.loops)) pm) u v *
           (2⁻¹ * D4.γ (cvec ⟨1, 0, 0⟩) v u)) *
         (-selfRatio false (t.propMom 7 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) := by
@@ -81,12 +81,12 @@ theorem pairNestAmpD_antiCtQuarkRight (f : Fin nf) (t : Term (antiCtQuarkRight f
     linear_combination (-(t.kin.charge f : ℂ) ^ 2) * Complex.I_sq
   have hM1 : ∀ v : Fin 4 → ℂ,
       (-(Complex.I * (t.kin.charge f : ℂ) * (Complex.I * (t.kin.charge f : ℂ))) * (2 - d)) •
-        DiracModel4.γ v = ((t.kin.charge f : ℂ) ^ 2) • photonChainMat d (cvec t.kin.T.P) v .metric := by
+        DiracModel4.γ v = ((t.kin.charge f : ℂ) ^ 2) • photonChainMat d (cvec t.kin.projectorP) v .metric := by
     intro v; rw [hQ, photonChainMat, smul_smul]
   have hM2 : ∀ v : Fin 4 → ℂ,
       (-(Complex.I * (t.kin.charge f : ℂ) * (Complex.I * (t.kin.charge f : ℂ)))) •
-        (DiracModel4.γ (cvec t.kin.T.P) * DiracModel4.γ v * DiracModel4.γ (cvec t.kin.T.P)) =
-        ((t.kin.charge f : ℂ) ^ 2) • photonChainMat d (cvec t.kin.T.P) v .momenta := by
+        (DiracModel4.γ (cvec t.kin.projectorP) * DiracModel4.γ v * DiracModel4.γ (cvec t.kin.projectorP)) =
+        ((t.kin.charge f : ℂ) ^ 2) • photonChainMat d (cvec t.kin.projectorP) v .momenta := by
     intro v; rw [hQ, photonChainMat]
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
@@ -160,11 +160,11 @@ theorem preIntegrandD_antiCtCurrentLeft_target (f : Fin nf) (k : Kin nf) (hk : k
   have hM := pairHardMatD_antiCtCurrentLeft f (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))) rfl H hH η d
   have hMM : ∀ μ μ' : Fin 6 → Fin 4,
-      (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.T.P (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
+      (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
           (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.i).1) • pairHardMatD (addPair (.quark 0 1)
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) H η d .metric
           [1, 5, 3] μ +
-        (photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.T.P (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
+        (photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
           (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.i).2 • pairHardMatD (addPair (.quark 0 1)
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) H η d .momenta
           [1, 5, 3] μ' =
@@ -247,7 +247,7 @@ theorem preIntegrandD_antiCtQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf
       labelsPaired = true := fun pm => labelsPaired_antiCtQuarkLeft f _ rfl H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
       (pairPieceLines (antiPairTermLeft f k R) H η pm [1, 5, 3, 7] [(0, 2)] []) a b =
-        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.T.P)
+        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.projectorP)
             (cvec ((antiPairTermLeft f k R).propMom 2 H.loops)) pm) *
           (-selfRatio true ((antiPairTermLeft f k R).propMom 3 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=
@@ -330,11 +330,11 @@ theorem preIntegrandD_antiCtCurrentRight_target (f : Fin nf) (k : Kin nf) (hk : 
   have hM := pairHardMatD_antiCtCurrentRight f (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R))))) rfl H hH η d
   have hMM : ∀ μ μ' : Fin 6 → Fin 4,
-      (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.T.P (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
+      (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
           (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.i).1) • pairHardMatD (addPair (.quark 0 1)
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) H η d .metric
           [1, 5, 3] μ +
-        (photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.T.P (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
+        (photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
           (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.i).2 • pairHardMatD (addPair (.quark 0 1)
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) H η d .momenta
           [1, 5, 3] μ' =
@@ -409,7 +409,7 @@ theorem preIntegrandD_antiCtQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pd
       labelsPaired = true := fun pm => labelsPaired_antiCtQuarkRight f _ rfl H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
       (pairPieceLines (antiPairTermRight f k R) H η pm [1, 7, 5, 3] [(1, 3)] []) a b =
-        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.T.P)
+        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.projectorP)
             (cvec ((antiPairTermRight f k R).propMom 2 H.loops)) pm) *
           (-selfRatio false ((antiPairTermRight f k R).propMom 7 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=

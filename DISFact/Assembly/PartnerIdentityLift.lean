@@ -461,8 +461,8 @@ theorem sum_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
 /-- **[R.15a.3.p2j.h47] Projected Born matrix of a handbag** [GE.E23b]: the photon split of
 [GE.E26] applied to the photon matrices [R.15a.3.p2j.h22] of the cut momentum `v`. -/
 noncomputable def handbagMat (k : Kin nf) (d : ℂ) (v : LC) : Matrix (Fin 4) (Fin 4) ℂ :=
-  (-(photonSplit d k.T.P k.q k.Q k.i).1) • photonChainMat d (cvec k.T.P) (cvec v) .metric +
-    (photonSplit d k.T.P k.q k.Q k.i).2 • photonChainMat d (cvec k.T.P) (cvec v) .momenta
+  (-(photonSplit d k.projectorP k.q k.Q k.i).1) • photonChainMat d (cvec k.projectorP) (cvec v) .metric +
+    (photonSplit d k.projectorP k.q k.Q k.i).2 • photonChainMat d (cvec k.projectorP) (cvec v) .momenta
 
 /-- **[R.15a.3.p2j.h52] The ratio `k²/(k² ± iη)`** of the `ctQuark` vertex and propagator
 ([R.15a.3.p1]; `b` the side of the propagator, `Model.SM.feynmanDenom`). -/
@@ -489,9 +489,9 @@ theorem preIntegrandD_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none
     simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM : ∀ μ μ' : Fin 6 → Fin 4,
-      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+      (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
           chainMatTD (Term.base k R) H η d .metric [0, 2, 4] μ +
-        (photonSplit d k.T.P k.q k.Q k.i).2 •
+        (photonSplit d k.projectorP k.q k.Q k.i).2 •
           chainMatTD (Term.base k R) H η d .momenta [0, 2, 4] μ' =
       ((k.charge f : ℂ) ^ 2) • handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
     intro μ μ'
@@ -524,9 +524,9 @@ theorem preIntegrandD_ctCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = non
     simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM : ∀ μ μ' : Fin 6 → Fin 4,
-      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+      (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
           chainMatTD (Term.base k R) H η d .metric [0, 2, 4] μ +
-        (photonSplit d k.T.P k.q k.Q k.i).2 •
+        (photonSplit d k.projectorP k.q k.Q k.i).2 •
           chainMatTD (Term.base k R) H η d .momenta [0, 2, 4] μ' =
       ((k.charge f : ℂ) ^ 2) • handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
     intro μ μ'
@@ -560,9 +560,9 @@ theorem preIntegrandD_ctQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM : ∀ μ μ' : Fin 8 → Fin 4,
-      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+      (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
           chainMatTD (Term.base k R) H η d .metric [0, 6, 2, 4] μ +
-        (photonSplit d k.T.P k.q k.Q k.i).2 •
+        (photonSplit d k.projectorP k.q k.Q k.i).2 •
           chainMatTD (Term.base k R) H η d .momenta [0, 6, 2, 4] μ' =
       (-((k.charge f : ℂ) ^ 2) * selfRatio true ((Term.base k R).propMom 6 H.loops) η) •
         handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
@@ -600,9 +600,9 @@ theorem preIntegrandD_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM : ∀ μ μ' : Fin 8 → Fin 4,
-      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+      (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
           chainMatTD (Term.base k R) H η d .metric [0, 2, 4, 6] μ +
-        (photonSplit d k.T.P k.q k.Q k.i).2 •
+        (photonSplit d k.projectorP k.q k.Q k.i).2 •
           chainMatTD (Term.base k R) H η d .momenta [0, 2, 4, 6] μ' =
       (-((k.charge f : ℂ) ^ 2) * selfRatio false ((Term.base k R).propMom 4 H.loops) η) •
         handbagMat k d ((Term.base k R).propMom 2 H.loops) := by

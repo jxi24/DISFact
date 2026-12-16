@@ -553,6 +553,99 @@ theorem bornHandbag_targetFactor (f : Fin nf) (t : Term (handbag f)) (u : Term (
     congr 1
     all_goals funext j; fin_cases j <;> rfl
 
+/-- **[P4.h7.h17]** The fundamental colour deltas of the two Born handbags require a single
+common colour on the six half-edges. -/
+private theorem bornHandbag_colorFactorD {nf : ℕ} (f : Fin nf)
+    (t : GE.Term (handbag f)) (u : GE.Term (GE.antiHandbagB f))
+    (σ : GE.Assign (handbag f)) (τ : GE.Assign (GE.antiHandbagB f)) :
+    GE.colorFactorD t σ = (if ∀ h : Fin 6, (σ h).2 = (σ 0).2 then 1 else 0) ∧
+    GE.colorFactorD u τ = (if ∀ h : Fin 6, (τ h).2 = (τ 0).2 then 1 else 0) := by
+  constructor
+  all_goals
+    simp (config := {decide := true}) [GE.colorFactorD, Fin.prod_univ_succ, Finset.prod_filter,
+      GE.isPdfOp, GE.findField, GE.hList, List.finRange_succ, GE.slotHE, Model.SM.slotKinds,
+      Model.SM.lineRule, GE.slotField, Matrix.one_apply, GE.antiHandbagB, FieldKind.dual,
+      GE.col3, Fin.forall_fin_succ]
+    split_ifs <;> grind
+
+/-- **[P4.h7.h18]** Summing over a common colour and retaining the two target spins gives the
+three finite sums of a Collins tree density. -/
+private theorem sum_bornHandbag_indices (F : Fin 3 → Fin 4 → Fin 4 → ℂ) :
+    ∑ σ ∈ Finset.univ.filter (fun σ : Fin 6 → Fin 4 × Fin 3 =>
+        ∀ h : Fin 6, h ≠ 0 → h ≠ 1 → (σ h).1 = 0),
+      (if ∀ h : Fin 6, (σ h).2 = (σ 0).2 then 1 else 0) * F (σ 0).2 (σ 0).1 (σ 1).1 =
+      ∑ c, ∑ a, ∑ b, F c a b := by
+  classical
+  rw [← Fintype.sum_prod_type, ← Fintype.sum_prod_type]
+  symm
+  let assign (x : Fin 3 × Fin 4 × Fin 4) (h : Fin 6) : Fin 4 × Fin 3 :=
+    (![x.2.1, x.2.2, 0, 0, 0, 0] h, x.1)
+  refine Finset.sum_bij_ne_zero (fun x _ _ => assign x) ?_ ?_ ?_ ?_
+  · intro x _ _
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    intro h h0 h1
+    fin_cases h <;> first | rfl | exact absurd rfl h0 | exact absurd rfl h1
+  · intro x _ _ y _ _ h
+    have left : (x.2.1, x.1) = (y.2.1, y.1) := congrFun h 0
+    have right : (x.2.2, x.1) = (y.2.2, y.1) := congrFun h 1
+    exact Prod.ext (congrArg Prod.snd left) (Prod.ext (congrArg Prod.fst left) (congrArg Prod.fst right))
+  · intro σ hσ hn
+    obtain ⟨-, hspin⟩ := Finset.mem_filter.mp hσ
+    have hcolour : ∀ h, (σ h).2 = (σ 0).2 := by
+      by_contra hc
+      simp [hc] at hn
+    have he : assign ((σ 0).2, (σ 0).1, (σ 1).1) = σ := by
+      funext h
+      refine Prod.ext ?_ (hcolour h).symm
+      fin_cases h <;> first | rfl | exact (hspin _ (by decide) (by decide)).symm
+    refine ⟨_, Finset.mem_univ _, ?_, he⟩
+    simpa [hcolour] using hn
+  · intro x _ _
+    simp [assign]
+
+/-- **[P4.h7.h19]** The weighted index sums of the canonical Born handbags give the two Collins
+correlators at the common target-leg momentum. -/
+theorem bornHandbag_sum_collins {nf : ℕ} (f : Fin nf)
+    (t : GE.Term (handbag f)) (u : GE.Term (GE.antiHandbagB f))
+    (ht : t.blobMap = none) (hu : u.blobMap = none)
+    (L : GE.FullLoop (handbag f)) (K : GE.FullLoop (GE.antiHandbagB f)) (m n : LC)
+    (ht0 : t.vertexMom 0 L = m) (ht1 : lcNeg (t.vertexMom 1 L) = m)
+    (hu0 : u.vertexMom 0 K = n) (hu1 : lcNeg (u.vertexMom 1 K) = n) :
+    (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (handbag f) => GE.tgtSpinOnly σ),
+      GE.colorFactorD t σ * GE.targetFactor t σ L 0 * ((1 / 2 : ℂ) • gammaPlus) (σ 1).1 (σ 0).1) =
+        t.kin.T.treeQuarkDensity f m ∧
+    (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (GE.antiHandbagB f) => GE.tgtSpinOnly σ),
+      GE.colorFactorD u σ * GE.targetFactor u σ K 0 * ((1 / 2 : ℂ) • gammaPlus) (σ 0).1 (σ 1).1) =
+        u.kin.T.treeAntiquarkDensity f n := by
+  classical
+  let S (σ : Fin 6 → Fin 4 × Fin 3) := ∀ h : Fin 6, h ≠ 0 → h ≠ 1 → (σ h).1 = 0
+  have hcol (σ : GE.Assign (handbag f)) (τ : GE.Assign (GE.antiHandbagB f)) :=
+    bornHandbag_colorFactorD f t u σ τ
+  have htS (σ : GE.Assign (handbag f)) : GE.tgtSpinOnly σ = S σ := by
+    apply propext
+    simp (config := {decide := true}) [GE.tgtSpinOnly, S, Fin.forall_fin_succ, GE.spin4]
+  have huS (σ : GE.Assign (GE.antiHandbagB f)) : GE.tgtSpinOnly σ = S σ := by
+    apply propext
+    simp (config := {decide := true}) [GE.tgtSpinOnly, S, Fin.forall_fin_succ, GE.spin4,
+      GE.antiHandbagB, FieldKind.dual]
+  constructor
+  · simp only [htS]
+    unfold TargetSubgraph.treeQuarkDensity
+    rw [← sum_bornHandbag_indices]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    rw [(hcol σ σ).1, (bornHandbag_targetFactor f t u ht hu L K σ σ).1, ht0, ht1]
+    by_cases hc : ∀ h : Fin 6, (σ h).2 = (σ 0).2
+    · simp [hc, GE.toColorIdx, hc 1, mul_comm]
+    · simp [hc]
+  · simp only [huS]
+    unfold TargetSubgraph.treeAntiquarkDensity
+    rw [← sum_bornHandbag_indices]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    rw [(hcol σ σ).2, (bornHandbag_targetFactor f t u ht hu L K σ σ).2, hu0, hu1]
+    by_cases hc : ∀ h : Fin 6, (σ h).2 = (σ 0).2
+    · simp [hc, GE.toColorIdx, hc 1, mul_comm]
+    · simp [hc]
+
 /-- **[P4.h8.h1]** On the factorized side at order one, the Born coefficients evaluate the
 bare PDFs at Bjorken `x`. The order-zero `Z` is the identity, so the PDF at this order
 has no MS-bar insertion. -/
