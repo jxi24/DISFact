@@ -90,31 +90,26 @@ theorem pairSpin_sum_ctCurrentRight (f : Fin nf) (t : Term (ctCurrentRight f))
 -- the projected term and the `pairChain` match need extra unfolding
 set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p2j.h193] Pre-integrand of `T_{0}Γ` of the right `ctCurrent` handbag** [GE.E26d] at
-regulated direction `0`: the target amplitude at the target-leg momenta contracted with
-`tr(Q_f² M̂ γ⁻/2) γ⁺/2`, `M̂` the projected Born matrix [R.15a.3.p2j.h47] of the projected cut
-momentum. -/
+regulated direction `0`: the target amplitude at the exact target-leg momenta (B72 (B)) contracted
+with `tr(Q_f² M̂ γ⁻/2) γ⁺/2`, `M̂` the projected Born matrix [R.15a.3.p2j.h47] of the factor term's
+cut momentum at the factor kinematics (B70 (A): `factorKin k`, `t.factorTerm.propMom`). -/
 theorem preIntegrandD_ctCurrentRight_target (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     (R : MomentumRouting (ctCurrentRight f)) (H : HardSplit (ctCurrentRight f)) (hH : H.dir = 0)
     (η : ℝ) (d : ℂ) :
-    preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R))))) H η d =
+    preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) H η d =
       1 / ((Nat.factorial 3 : ℂ) * (Nat.factorial 6 : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
         ∑ x : Fin 3 × Fin 4 × Fin 4,
           handbagAmp k f ((Term.base k R).vertexMom 0 H.loops)
               (lcNeg ((Term.base k R).vertexMom 1 H.loops)) x *
-            (projTr (((k.charge f : ℂ) ^ 2) • handbagMat k d ((addPair (.quark 0 1)
-                (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).propMom 2
-                  H.loops)) • ((2⁻¹ : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩))) x.2.2 x.2.1 := by
+            (projTr (((k.charge f : ℂ) ^ 2) • handbagMat (factorKin k) d
+                ((addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.propMom 2 H.loops)) •
+              ((2⁻¹ : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩))) x.2.2 x.2.1 := by
   have hc0 := openChain_ctCurrentRight f k hk R
-  have hc : openChain { addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R)))) with pairProj := [] } =
-        some [0, 2, 4] :=
+  have hc : openChain { (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) with pairProj := [] } = some [0, 2, 4] :=
     (openChain_congr _ (Term.base k R) rfl rfl).trans hc0
   have hT : pairOnTargets (Γ := ctCurrentRight f) [0, 2, 4] [.quark 0 1] = true := rfl
-  have hp : (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))).pairProj = [.quark 0 1] := rfl
-  have hch : pairChain (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))) = some [0, 2, 4] := by
+  have hp : (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).pairProj = [.quark 0 1] := rfl
+  have hch : pairChain (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) = some [0, 2, 4] := by
     simp only [pairChain, hp, hc, hT, List.isEmpty_cons, Bool.true_or, ite_true, Bool.false_eq_true,
       ite_false]
   have hfind : (List.finRange (ctCurrentRight f).g.nV).find?
@@ -123,19 +118,15 @@ theorem preIntegrandD_ctCurrentRight_target (f : Fin nf) (k : Kin nf) (hk : k.pd
   have hcl : closedFermionLoops (Γ := ctCurrentRight f) = 0 := by
     simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
-  have hM := pairHardMatD_ctCurrentRight f (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))) rfl H hH η d
+  have hM := pairHardMatD_ctCurrentRight f (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl H hH η d
+  have hcol : ∀ σ, colorFactorD (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm σ = colorFactorD (Term.base k R) σ :=
+    fun σ => colorFactorD_congr _ _ σ rfl
   have hMM : ∀ μ μ' : Fin 6 → Fin 4,
-      (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
-          (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.i).1) • pairHardMatD (addPair (.quark 0 1)
-          (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) H η d .metric
-          [0, 2, 4] μ +
-        (photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.q
-          (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).kin.i).2 • pairHardMatD (addPair (.quark 0 1)
-          (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))) H η d .momenta
-          [0, 2, 4] μ' =
-      ((k.charge f : ℂ) ^ 2) • handbagMat k d ((addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R))))).propMom 2 H.loops) := by
+      (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.Q
+          (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.i).1) • pairHardMatD (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm H η d .metric [0, 2, 4] μ +
+        (photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.Q
+          (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.i).2 • pairHardMatD (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm H η d .momenta [0, 2, 4] μ' =
+      ((k.charge f : ℂ) ^ 2) • handbagMat (factorKin k) d ((addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.propMom 2 H.loops) := by
     intro μ μ'
     rw [hM, hM, handbagMat, smul_add, smul_smul, smul_smul, smul_smul, smul_smul,
       mul_comm ((k.charge f : ℂ) ^ 2), mul_comm ((k.charge f : ℂ) ^ 2)]
@@ -149,7 +140,7 @@ theorem preIntegrandD_ctCurrentRight_target (f : Fin nf) (k : Kin nf) (hk : k.pd
   simp only [hp, hcl, pow_zero, mul_one, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton]
   refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [targetFactor_target_ctCurrentRight, colorFactorD_target_ctCurrentRight]
+  rw [targetFactor_target_ctCurrentRight, hcol]
   refine congrArg (HMul.hMul (colorFactorD (Term.base k R) σ *
     targetFactor (Term.base k R) σ H.loops 0)) ?_
   rw [hMM]
@@ -166,12 +157,12 @@ theorem preIntegrandD_pairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
     (hH' : H'.dir = 0)
     (hm0 : (Term.base k R).vertexMom 0 H.loops = (Term.base k R').vertexMom 0 H'.loops)
     (hm1 : (Term.base k R).vertexMom 1 H.loops = (Term.base k R').vertexMom 1 H'.loops)
-    (hcut : (pairTermRight f k R).propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R'))))).propMom 2 H'.loops)
+    (hcut : (pairTermRight f k R).factorTerm.propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R'))))).factorTerm.propMom 2 H'.loops)
     (η : ℝ) (d : ℂ) :
     preIntegrandD (pairTermRight f k R) H η d =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio false ((pairTermRight f k R).propMom 4 H.loops) η) *
+        (-selfRatio false ((pairTermRight f k R).factorTerm.propMom 4 H.loops) η) *
           preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
             (onShellHard (momProj {0} (Term.base k R'))))) H' η d := by
   rw [preIntegrandD_ctQuarkRight_pair f k hk R H hH,
@@ -586,10 +577,6 @@ theorem cutSlope_of_oneCut {Γ : CutGraph nf} (t : Term Γ) (c : Fin Γ.g.nH) (j
   rw [inv_mulVec_of_subsingleton _ k (by rw [hmat]; exact hne'), hmat]
   simp only [cutReps_get_of_oneCut c hc k]
   field_simp
-
-/-- **[GE.E14m.h2]** Kinematics of the factor term obtained by the on-shell projection. -/
-abbrev factorKin (k : Kin nf) : Kin nf :=
-  { k with leadingPower := k.leadingPower || true }
 
 /-- **[GE.E14m.h1]** Equal substituted cut momenta remain equal after the same change
 to the photon contribution on both sides. -/

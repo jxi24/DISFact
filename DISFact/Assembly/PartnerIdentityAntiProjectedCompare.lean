@@ -110,12 +110,12 @@ theorem preIntegrandD_antiPairTermLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf 
     (hH' : H'.dir = 0)
     (hm0 : (Term.base k R).vertexMom 0 H.loops = (Term.base k R').vertexMom 0 H'.loops)
     (hm1 : (Term.base k R).vertexMom 1 H.loops = (Term.base k R').vertexMom 1 H'.loops)
-    (hcut : (antiPairTermLeft f k R).propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R'))))).propMom 2 H'.loops)
+    (hcut : (antiPairTermLeft f k R).factorTerm.propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R'))))).factorTerm.propMom 2 H'.loops)
     (η : ℝ) (d : ℂ) :
     preIntegrandD (antiPairTermLeft f k R) H η d =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio true ((antiPairTermLeft f k R).propMom 3 H.loops) η) *
+        (-selfRatio true ((antiPairTermLeft f k R).factorTerm.propMom 3 H.loops) η) *
           preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
             (onShellHard (momProj {0} (Term.base k R'))))) H' η d := by
   rw [preIntegrandD_antiCtQuarkLeft_pair f k hk R H hH,
@@ -310,12 +310,12 @@ theorem preIntegrandD_antiPairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf
     (hH' : H'.dir = 0)
     (hm0 : (Term.base k R).vertexMom 0 H.loops = (Term.base k R').vertexMom 0 H'.loops)
     (hm1 : (Term.base k R).vertexMom 1 H.loops = (Term.base k R').vertexMom 1 H'.loops)
-    (hcut : (antiPairTermRight f k R).propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R'))))).propMom 2 H'.loops)
+    (hcut : (antiPairTermRight f k R).factorTerm.propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R'))))).factorTerm.propMom 2 H'.loops)
     (η : ℝ) (d : ℂ) :
     preIntegrandD (antiPairTermRight f k R) H η d =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio false ((antiPairTermRight f k R).propMom 7 H.loops) η) *
+        (-selfRatio false ((antiPairTermRight f k R).factorTerm.propMom 7 H.loops) η) *
           preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
             (onShellHard (momProj {0} (Term.base k R'))))) H' η d := by
   rw [preIntegrandD_antiCtQuarkRight_pair f k hk R H hH,

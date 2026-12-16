@@ -2433,6 +2433,7 @@ B65 (n), lead 2026-12-14: terms of [RG.11.d8] now carry at most one pair project
 old → new: the product of two pair factors in a nested approximator term → a single pair
 factor from the retained projection. -/
 noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : ℂ :=
+  let tE := t
   let t := t.factorTerm
   let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
   let vT : Option (Fin Γ.g.nV) := (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target
@@ -2442,7 +2443,7 @@ noncomputable def preIntegrand (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) : �
         h < Γ.g.pair h ∧ h ∉ pairEdges t), lineFactor t σ ℓ η h) *
     (t.pairProj.map (pairFactor t σ ℓ η)).prod *
     (match vT with
-      | some v => targetFactor t σ ℓ v
+      | some v => targetFactor tE σ ℓ v
       | none => 1)
   match t.kin.pdf with
   | none =>
@@ -3194,13 +3195,14 @@ noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (
   | some (hs₁, hs₂, s), some vT =>
     match hs₁.head?, hs₂.getLast? with
     | some h0, some hk =>
+      let tE := t
       let t := t.factorTerm
       let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
       let M : Matrix (Fin 4) (Fin 4) ℂ := pdfMatD t H η d hs₁ hs₂ s
       let hT := Γ.g.pair hk
       label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * eikLinesD t H η *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t σ * targetFactor t σ H.loops vT *
+          colorFactorD t σ * targetFactor tE σ H.loops vT *
             M (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
     | _, _ => 0
   | _, _ => 0
@@ -3450,6 +3452,8 @@ noncomputable def preIntegrandPPT (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
     (hs : List (Fin Γ.g.nH)) (vT : Fin Γ.g.nV) : ℂ :=
   match t.pairProj, hs.head?, hs.getLast? with
   | [p], some h0, some hk =>
+    let tE := t
+    let t := t.factorTerm
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
     let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
     label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
@@ -3457,9 +3461,9 @@ noncomputable def preIntegrandPPT (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
         let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1
         let M : Matrix (Fin 4) (Fin 4) ℂ :=
           (-ab.1) • pairHardMatD t H η d .metric hs μT + ab.2 • pairHardMatD t H η d .momenta hs μT
-        colorFactorD t σ * targetFactor t σ H.loops vT *
+        colorFactorD t σ * targetFactor tE σ H.loops vT *
           ∑ u : Fin 4, ∑ v : Fin 4, M u v *
-            pairSpinFactor t H.loops η
+            pairSpinFactor tE H.loops η
               (Function.update (Function.update μT hk u) (Γ.g.pair h0) v) (pairFlow p)
   | _, _, _ => 0
 
@@ -3541,6 +3545,8 @@ noncomputable def preIntegrandPPN (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
     (hs : List (Fin Γ.g.nH)) (vT : Fin Γ.g.nV) : ℂ :=
   match pairCuts hs t.pairProj, hs.head?, hs.getLast? with
   | some cs, some h0, some hk =>
+    let tE := t
+    let t := t.factorTerm
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
     let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
     label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
@@ -3556,7 +3562,7 @@ noncomputable def preIntegrandPPN (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
             (chs.map fun ch => (ch.map fun e => e.2.1).prod *
               pairNestAmpD H d (pairPieceLines t H η pm hs cs ch) a₀ b₀).sum
           else 0
-        colorFactorD t σ * targetFactor t σ H.loops vT * ((-ab.1) * amp .metric + ab.2 * amp .momenta)
+        colorFactorD t σ * targetFactor tE σ H.loops vT * ((-ab.1) * amp .metric + ab.2 * amp .momenta)
   | _, _, _ => 0
 
 /-- **[GE.E26c] The `d`-dimensional pre-integrand of a pair-projected DIS term** (B61 option (a),
@@ -3570,8 +3576,8 @@ several nested projections; old value `0`). -/
 noncomputable def preIntegrandPPD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   match pairChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
   | some hs, some vT =>
-    if pairOnTargets hs t.pairProj then preIntegrandPPT t.factorTerm H η d hs vT
-    else preIntegrandPPN t.factorTerm H η d hs vT
+    if pairOnTargets hs t.pairProj then preIntegrandPPT t H η d hs vT
+    else preIntegrandPPN t H η d hs vT
   | _, _ => 0
 
 /-- **[GE.E26b] The `d`-dimensional pre-integrand of a DIS term with several open chains**
@@ -3584,11 +3590,12 @@ where [GE.E24n] has chains. -/
 noncomputable def preIntegrandMCD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   match openChains t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
   | some hss, some vT =>
+    let tE := t
     let t := t.factorTerm
     let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
     label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-        colorFactorD t σ * targetFactor t σ H.loops vT * multiChainAmpD t H η d hss σ
+        colorFactorD t σ * targetFactor tE σ H.loops vT * multiChainAmpD t H η d hss σ
   | _, _ => preIntegrandPPD t H η d
 
 /-- **[GE.E26] The `d`-dimensional pre-integrand** of a DIS term at the hard-loop split `H` and
@@ -3614,6 +3621,7 @@ noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d :
   | some hs, some vT =>
     match hs.head?, hs.getLast? with
     | some h0, some hk =>
+      let tE := t
       let t := t.factorTerm
       let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
       let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
@@ -3623,7 +3631,7 @@ noncomputable def preIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d :
       let hT := Γ.g.pair hk
       label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t σ * targetFactor t σ H.loops vT *
+          colorFactorD t σ * targetFactor tE σ H.loops vT *
             M σ (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
     | _, _ => 0
   | _, _ => preIntegrandMCD t H η d

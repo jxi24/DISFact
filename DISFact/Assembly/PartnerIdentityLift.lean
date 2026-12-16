@@ -464,6 +464,10 @@ noncomputable def handbagMat (k : Kin nf) (d : ℂ) (v : LC) : Matrix (Fin 4) (F
   (-(photonSplit d k.projectorP k.q k.Q k.i).1) • photonChainMat d (cvec k.projectorP) (cvec v) .metric +
     (photonSplit d k.projectorP k.q k.Q k.i).2 • photonChainMat d (cvec k.projectorP) (cvec v) .momenta
 
+/-- **[GE.E14m.h2]** Kinematics of the factor term obtained by the on-shell projection. -/
+abbrev factorKin (k : Kin nf) : Kin nf :=
+  { k with leadingPower := k.leadingPower || true }
+
 /-- **[R.15a.3.p2j.h52] The ratio `k²/(k² ± iη)`** of the `ctQuark` vertex and propagator
 ([R.15a.3.p1]; `b` the side of the propagator, `Model.SM.feynmanDenom`). -/
 noncomputable def selfRatio (b : Bool) (v : LC) (η : ℝ) : ℂ :=

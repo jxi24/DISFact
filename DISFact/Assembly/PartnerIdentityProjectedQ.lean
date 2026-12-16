@@ -70,8 +70,8 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
           handbagAmp k f ((Term.base k R).vertexMom 0 H.loops)
               (lcNeg ((Term.base k R).vertexMom 1 H.loops)) x *
             ((projTr (((k.charge f : ℂ) ^ 2) •
-                handbagMat k d ((pairTermLeft f k R).propMom 2 H.loops)) *
-              -selfRatio true ((pairTermLeft f k R).propMom 6 H.loops) η) •
+                handbagMat (factorKin k) d ((pairTermLeft f k R).factorTerm.propMom 2 H.loops)) *
+              -selfRatio true ((pairTermLeft f k R).factorTerm.propMom 6 H.loops) η) •
               ((2⁻¹ : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩))) x.2.2 x.2.1 := by
   have hmem : pairTermLeft f k R ∈ (approxTerm {0, 3} (Term.base k R)).support := by
     rw [ctQuarkLeft_approxTerm, Finsupp.support_single _ one_ne_zero]
@@ -90,18 +90,18 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
   have hv : (pairTermLeft f k R).vertexMom 6 H.loops = (pairTermLeft f k R).propMom 6 H.loops :=
     Term.vertexMom_eq_propMom _ 6 (by simp [addPair, kGluonsExcept, onShellHard, momProj,
       Term.base]) H.loops
-  have hP : ∀ pm, (pairPieceLines (pairTermLeft f k R) H η pm [0, 6, 2, 4] [(1, 3)] []).all
+  have hP : ∀ pm, (pairPieceLines (pairTermLeft f k R).factorTerm H η pm [0, 6, 2, 4] [(1, 3)] []).all
       labelsPaired = true := fun pm => labelsPaired_ctQuarkLeft f _ rfl H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
-      (pairPieceLines (pairTermLeft f k R) H η pm [0, 6, 2, 4] [(1, 3)] []) a b =
-        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.projectorP)
-            (cvec ((pairTermLeft f k R).propMom 2 H.loops)) pm) *
-          (-selfRatio true ((pairTermLeft f k R).propMom 6 H.loops) η) *
+      (pairPieceLines (pairTermLeft f k R).factorTerm H η pm [0, 6, 2, 4] [(1, 3)] []) a b =
+        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec (factorKin k).projectorP)
+            (cvec ((pairTermLeft f k R).factorTerm.propMom 2 H.loops)) pm) *
+          (-selfRatio true ((pairTermLeft f k R).factorTerm.propMom 6 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=
     fun pm a b => pairNestAmpD_ctQuarkLeft f _ rfl H hH hv η d pm a b
   have hp4 : (ctQuarkLeft f).g.pair 4 = 1 := rfl
   have e4 : (![7, 4, 5, 6, 1, 2, 3, 0] : Fin 8 → Fin 8) 4 = 1 := rfl
-  have hkin : (pairTermLeft f k R).kin = k := rfl
+  have hkin : (pairTermLeft f k R).factorTerm.kin = factorKin k := rfl
   have htf : ∀ σ, targetFactor (pairTermLeft f k R) σ H.loops 0 =
       targetFactor (Term.base k R) σ H.loops 0 := by
     intro σ
@@ -122,8 +122,8 @@ theorem preIntegrandD_ctQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
     List.getLast?_cons_cons, List.getLast?_singleton]
   rw [← sum_ctQuarkLeft f k hk R H.loops]
   refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [htf, colorFactorD_congr (pairTermLeft f k R) (Term.base k R) σ rfl, hkin,
-    ← projTr_handbagMat]
+  rw [htf, colorFactorD_congr (pairTermLeft f k R).factorTerm (Term.base k R) σ rfl, hkin,
+    ← projTr_handbagMat (factorKin k)]
   simp only [Matrix.smul_apply, smul_eq_mul, hp4, e4, Matrix.cons_val]
   ring
 
@@ -137,12 +137,12 @@ theorem preIntegrandD_pairTermLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = no
     (hH' : H'.dir = 0)
     (hm0 : (Term.base k R).vertexMom 0 H.loops = (Term.base k R').vertexMom 0 H'.loops)
     (hm1 : (Term.base k R).vertexMom 1 H.loops = (Term.base k R').vertexMom 1 H'.loops)
-    (hcut : (pairTermLeft f k R).propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R'))))).propMom 2 H'.loops)
+    (hcut : (pairTermLeft f k R).factorTerm.propMom 2 H.loops = (addPair (.quark 0 1) (kGluonsExcept {0} ∅
+        (onShellHard (momProj {0} (Term.base k R'))))).factorTerm.propMom 2 H'.loops)
     (η : ℝ) (d : ℂ) :
     preIntegrandD (pairTermLeft f k R) H η d =
       (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8) *
-        (-selfRatio true ((pairTermLeft f k R).propMom 6 H.loops) η) *
+        (-selfRatio true ((pairTermLeft f k R).factorTerm.propMom 6 H.loops) η) *
           preIntegrandD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
             (onShellHard (momProj {0} (Term.base k R'))))) H' η d := by
   rw [preIntegrandD_ctQuarkLeft_pair f k hk R H hH,
@@ -205,8 +205,8 @@ theorem preIntegrandD_ctQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
           handbagAmp k f ((Term.base k R).vertexMom 0 H.loops)
               (lcNeg ((Term.base k R).vertexMom 1 H.loops)) x *
             ((projTr (((k.charge f : ℂ) ^ 2) •
-                handbagMat k d ((pairTermRight f k R).propMom 2 H.loops)) *
-              -selfRatio false ((pairTermRight f k R).propMom 4 H.loops) η) •
+                handbagMat (factorKin k) d ((pairTermRight f k R).factorTerm.propMom 2 H.loops)) *
+              -selfRatio false ((pairTermRight f k R).factorTerm.propMom 4 H.loops) η) •
               ((2⁻¹ : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩))) x.2.2 x.2.1 := by
   have hmem : pairTermRight f k R ∈ (approxTerm {0, 3} (Term.base k R)).support := by
     rw [ctQuarkRight_approxTerm, Finsupp.support_single _ one_ne_zero]
@@ -222,19 +222,20 @@ theorem preIntegrandD_ctQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
     simp (config := {decide := true}) [innerGluonReps, gluonReps, List.finRange_succ]
   have ht : tgtGluonReps (Γ := ctQuarkRight f) = [] := by
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ]
-  have hP : ∀ pm, (pairPieceLines (pairTermRight f k R) H η pm [0, 2, 4, 6] [(0, 2)] []).all
-      labelsPaired = true := fun pm => labelsPaired_ctQuarkRight f _ rfl H hH η pm
+  have hfac : (pairTermRight f k R).factorTerm = pairTermRight f (factorKin k) R := rfl
+  have hP : ∀ pm, (pairPieceLines (pairTermRight f k R).factorTerm H η pm [0, 2, 4, 6] [(0, 2)]
+      []).all labelsPaired = true := fun pm => labelsPaired_ctQuarkRight f _ rfl H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
-      (pairPieceLines (pairTermRight f k R) H η pm [0, 2, 4, 6] [(0, 2)] []) a b =
-        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec k.projectorP)
-            (cvec ((pairTermRight f k R).propMom 2 H.loops)) pm) *
-          (-selfRatio false ((pairTermRight f k R).propMom 4 H.loops) η) *
+      (pairPieceLines (pairTermRight f k R).factorTerm H η pm [0, 2, 4, 6] [(0, 2)] []) a b =
+        projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec (factorKin k).projectorP)
+            (cvec ((pairTermRight f k R).factorTerm.propMom 2 H.loops)) pm) *
+          (-selfRatio false ((pairTermRight f k R).factorTerm.propMom 4 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=
-    fun pm a b => pairNestAmpD_ctQuarkRight f _ rfl H hH (vertexMom_pairTermRight f k R H.loops)
-      η d pm a b
+    fun pm a b => pairNestAmpD_ctQuarkRight f _ rfl H hH
+      (by rw [hfac]; exact vertexMom_pairTermRight f (factorKin k) R H.loops) η d pm a b
   have hp6 : (ctQuarkRight f).g.pair 6 = 1 := rfl
   have e6 : (![3, 6, 5, 0, 7, 2, 1, 4] : Fin 8 → Fin 8) 6 = 1 := rfl
-  have hkin : (pairTermRight f k R).kin = k := rfl
+  have hkin : (pairTermRight f k R).factorTerm.kin = factorKin k := rfl
   have htf : ∀ σ, targetFactor (pairTermRight f k R) σ H.loops 0 =
       targetFactor (Term.base k R) σ H.loops 0 := by
     intro σ
@@ -255,8 +256,8 @@ theorem preIntegrandD_ctQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
     List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton]
   rw [← sum_ctQuarkRight f k hk R H.loops]
   refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [htf, colorFactorD_congr (pairTermRight f k R) (Term.base k R) σ rfl, hkin,
-    ← projTr_handbagMat]
+  rw [htf, colorFactorD_congr (pairTermRight f k R).factorTerm (Term.base k R) σ rfl, hkin,
+    ← projTr_handbagMat (factorKin k)]
   simp only [Matrix.smul_apply, smul_eq_mul, hp6, e6, Matrix.cons_val]
   ring
 
