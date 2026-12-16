@@ -442,6 +442,105 @@ theorem multiChainAmpD_four_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) (t
       (Or.inl ⟨rfl, photonLabelsOn_momenta rest⟩)]
     rfl
 
+open Chain in
+/-- **[R.15c.1.h235]** A low-order chain line without photon label does not depend on the
+vector of the photon label `nH` ([R.15c.1.h223]). -/
+theorem fval0_update_chainLineD_of_zero (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1) (t : Term Γ)
+    (L : FullLoop Γ) (η : ℝ) (pm : PhotonMode) (h0 : Fin Γ.g.nH) (rest : List (Fin Γ.g.nH))
+    (μT : Fin Γ.g.nH → Fin 4) (hrest : ∀ ho ∈ rest, Γ.g.kind (Γ.g.vtx ho) ≠ .target)
+    (h0c : photonLabelsOn pm rest = 0) (x : ℕ → Fin 4 → ℂ) (v : Fin 4 → ℂ) :
+    fval0 (Function.update x Γ.g.nH v) (chainLineD t ⟨0, L, 0, true⟩ η pm (h0 :: rest)
+        ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT))) =
+      fval0 x (chainLineD t ⟨0, L, 0, true⟩ η pm (h0 :: rest)
+        ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT))) := by
+  have hc := chainLineD_counts_lowOrder hD hk t L η pm h0 rest μT hrest
+  simp only [fval0, fsum]
+  congr 1
+  apply List.map_congr_left
+  intro w hw
+  by_cases hw0 : w.1 = 0
+  · simp [hw0]
+  · have hl : labelCount Γ.g.nH w.2 = 0 := by rw [(hc w hw hw0).2, ite_eq_left rfl, h0c]
+    rw [wordEnv_update (DiracModelD.rules 4) Γ.g.nH v x 0 w.2 hl]
+
+/-- **[R.15c.1.h235]** The chain entry [GE.E24r] is linear in the chain matrix. -/
+theorem chainEntryD_sum_smul (c : Fin 4 → ℂ) (M : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ)
+    (σ : Assign Γ) (hs : List (Fin Γ.g.nH)) :
+    chainEntryD (∑ μ, c μ • M μ) σ hs = ∑ μ, c μ * chainEntryD (M μ) σ hs := by
+  unfold chainEntryD
+  split <;> simp [Matrix.sum_apply]
+
+/-- **[R.15c.1.h236]** A product over factors of which those with weight `2` are
+contractions `Σ_μ c_μ G_i(μ)` and those with weight `0` do not depend on `μ`, with weights
+adding up to two, is the contraction of the product. -/
+theorem prod_contract_of_sum_two {ι : Type*} (l : List ι) (n : ι → ℕ) (E : ι → ℂ)
+    (G : ι → Fin 4 → ℂ) (c : Fin 4 → ℂ) (hl : (l.map n).sum = 2)
+    (h : ∀ i ∈ l, (n i = 2 ∧ E i = ∑ μ, c μ * G i μ) ∨ (n i = 0 ∧ ∀ μ, E i = G i μ)) :
+    (l.map E).prod = ∑ μ, c μ * (l.map fun i => G i μ).prod := by
+  induction l with
+  | nil => simp at hl
+  | cons a l ih =>
+    rw [List.map_cons, List.sum_cons] at hl
+    rcases h a (by simp) with ⟨ha2, hE⟩ | ⟨ha0, hE⟩
+    · have hz : ∀ i ∈ l, ∀ μ, E i = G i μ := by
+        intro i hi
+        have hni : n i = 0 :=
+          List.sum_eq_zero_iff.mp (by omega) _ (List.mem_map_of_mem (f := n) hi)
+        rcases h i (List.mem_cons_of_mem _ hi) with ⟨h2, -⟩ | ⟨-, hG⟩
+        · omega
+        · exact hG
+      simp only [List.map_cons, List.prod_cons, hE, Finset.sum_mul]
+      refine Finset.sum_congr rfl fun μ _ => ?_
+      rw [List.map_congr_left (fun i hi => hz i hi μ), mul_assoc]
+    · rw [List.map_cons, List.prod_cons,
+        ih (by omega) fun i hi => h i (List.mem_cons_of_mem _ hi), Finset.mul_sum]
+      refine Finset.sum_congr rfl fun μ _ => ?_
+      rw [List.map_cons, List.prod_cons, hE μ]
+      ring
+
+open Chain in
+/-- **[R.15c.1.h237]** The amplitude of the open chains [GE.E24t] at low order, the tree split
+and `d = 4` ([R.15c.1.h234]) with the metric part in the single form
+`Σ_ρ η^{ρρ} ∏_c M_c(e_ρ)` in both photon placements ([R.15c.1.h233], [R.15c.1.h235],
+[R.15c.1.h236]). -/
+theorem multiChainAmpD_four_lowOrder_contract (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {hss : List (List (Fin Γ.g.nH))}
+    (h : openChains t = some hss) (σ : Assign Γ) (x : ℕ → Fin 4 → ℂ) :
+    multiChainAmpD t ⟨0, L, 0, true⟩ η 4 hss σ =
+      (-(photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) *
+        ∑ ρ : Fin 4, DiracModel4.η ρ *
+          (hss.map fun hs => chainEntryD (fval0 (Function.update x Γ.g.nH (basisSlot ρ))
+            (chainLineD t ⟨0, L, 0, true⟩ η .metric hs
+              ((tgtGluonReps (Γ := Γ)).map
+                (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) σ hs).prod +
+      (photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 *
+        (hss.map fun hs => chainEntryD (fval0 x (chainLineD t ⟨0, L, 0, true⟩ η .momenta hs
+          ((tgtGluonReps (Γ := Γ)).map
+            (tgtGluonEntry fun h => spin4 (Γ.g.field h) (σ h).1)))) σ hs).prod := by
+  rw [multiChainAmpD_four_lowOrder hD hk t L η h σ x]
+  congr 2
+  split_ifs with hany
+  · have hany' : ∃ hs₀ ∈ hss, 2 ≤ photonCount (Γ := Γ) hs₀ := by
+      obtain ⟨hs₀, hm₀, h2⟩ := List.any_eq_true.mp hany
+      exact ⟨hs₀, hm₀, of_decide_eq_true h2⟩
+    refine prod_contract_of_sum_two hss (fun hs => photonCount (Γ := Γ) hs) _ _ _
+      (photonCount_sum_lowOrder hD hk h) fun hs hm => ?_
+    have h02 := photonCount_zero_or_two_lowOrder hD hk h hany' hm
+    obtain ⟨h0, rest, rfl⟩ := openChains_mem_walk h hm
+    have hrest : ∀ ho ∈ walkQuark Γ.g.nH h0, Γ.g.kind (Γ.g.vtx ho) ≠ .target :=
+      fun ho hho => walkQuark_vtx_ne_target hho
+    have hc := photonLabelsOn_metric_lowOrder hD hk (h0 :: walkQuark Γ.g.nH h0) hrest
+    simp only [List.tail_cons] at hc
+    rcases h02 with h0' | h2
+    · refine Or.inr ⟨h0', fun μ => ?_⟩
+      simp only [h0', OfNat.zero_ne_ofNat, ite_false]
+      rw [fval0_update_chainLineD_of_zero hD hk t L η .metric h0 _ _ hrest (hc.trans h0')]
+      rfl
+    · refine Or.inl ⟨h2, ?_⟩
+      simp only [h2, ite_true]
+      exact chainEntryD_sum_smul _ _ σ _
+  · rfl
+
 end GE
 
 end DISFact
