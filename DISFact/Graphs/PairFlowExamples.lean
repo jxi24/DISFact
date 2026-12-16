@@ -65,7 +65,7 @@ theorem pairChain_ctQuarkLeftBar_approxTerm (f : Fin nf) (k : Kin nf) (hk : k.pd
         pairChain u = some [1, 5, 3, 7] ∧ pairOnTargets [1, 5, 3, 7] u.pairProj = false ∧
         pairCuts [1, 5, 3, 7] u.pairProj = some [(0, 2)] ∧
         ∀ (H : HardSplit (ctQuarkLeftBar f)) (η : ℝ) (d : ℂ),
-          preIntegrandPPD u H η d = preIntegrandPPN u.factorTerm H η d [1, 5, 3, 7] 0 := by
+          preIntegrandPPD u H η d = preIntegrandPPN u H η d [1, 5, 3, 7] 0 := by
   intro u hu
   rw [ctQuarkLeftBar_approxTerm, Finsupp.support_single _ one_ne_zero,
     Finset.mem_singleton] at hu

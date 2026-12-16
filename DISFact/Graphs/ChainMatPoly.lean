@@ -311,13 +311,14 @@ or `P P` (`b = true`) replaced by its `d^k` coefficient [R.15c.1.h111]; `0` if t
 ends or there is no target. -/
 noncomputable def splitPiece (t : Term Γ) (hs : List (Fin Γ.g.nH)) (j : Bool × ℕ)
     (L : FullLoop Γ) (η : ℝ) : ℂ :=
+  let tE := t
   let t := t.factorTerm
   match (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target), hs.head?, hs.getLast? with
   | some vT, some h0, some hk =>
     (1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))) *
       (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t σ * targetFactor t σ L vT *
+          colorFactorD t σ * targetFactor tE σ L vT *
             chainCoeff t L η (if j.1 then .momenta else .metric) hs
               (fun h => spin4 (Γ.g.field h) (σ h).1) j.2
               (spin4 (Γ.g.field (Γ.g.pair hk)) (σ (Γ.g.pair hk)).1)

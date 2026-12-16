@@ -319,8 +319,8 @@ theorem bornHandbag_preIntegrandD (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       (onShellHard (momProj {0} (Term.base k R))))
     let u := addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k S))))
-    preIntegrandD t H η d = preIntegrandPPT t.factorTerm H η d [0, 2, 4] 0 ∧
-    preIntegrandD u A η d = preIntegrandPPT u.factorTerm A η d [1, 5, 3] 0 := by
+    preIntegrandD t H η d = preIntegrandPPT t H η d [0, 2, 4] 0 ∧
+    preIntegrandD u A η d = preIntegrandPPT u A η d [1, 5, 3] 0 := by
   intro t u
   have ht : pairChain t = some [0, 2, 4] := by
     apply pairChain_handbag_approxTerm f k hk R

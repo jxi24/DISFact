@@ -669,10 +669,10 @@ theorem preIntegrand_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gPower
           hv.symm rfl hN.symm hqa hqb hB hpp' (fun _ => 1) (fun _ => rfl)
     simp [h0]
   · have hvT' : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
-    have hT : ∀ σ, targetFactor s (colShift B σ) L vT = targetFactor s σ L vT := by
+    have hT : ∀ σ, targetFactor t (colShift B σ) L vT = targetFactor t σ L vT := by
       intro σ
       unfold targetFactor
-      refine targetFactorOn_congr s L _ fun k hk => colShift_of_not B σ ?_
+      refine targetFactorOn_congr t L _ fun k hk => colShift_of_not B σ ?_
       have hk' : Γ.g.vtx k = vT := by
         have hmem : k ∈ hList Γ vT := by
           dsimp only [targetFactorEdges] at hk
@@ -686,9 +686,9 @@ theorem preIntegrand_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gPower
     have h0 : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor s σ L ρL ρR v) *
         (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges s),
           lineFactor s σ L η h) * (s.pairProj.map (pairFactor s σ L η)).prod *
-          targetFactor s σ L vT = 0 :=
+          targetFactor t σ L vT = 0 :=
       fun ρL ρR => sum_bubble_eq_zero B hwf s L η ρL ρR (fun _ => Iff.rfl) hP hNf hlegP' hNq rfl
-        hv.symm rfl hN.symm hqa hqb hB hpp' (fun σ => targetFactor s σ L vT) hT
+        hv.symm rfl hN.symm hqa hqb hB hpp' (fun σ => targetFactor t σ L vT) hT
     simp [h0]
 
 end GE

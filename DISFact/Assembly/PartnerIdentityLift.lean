@@ -502,7 +502,7 @@ theorem preIntegrandD_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none
     rw [chainMatTD_ctCurrentLeft f k R H hH, chainMatTD_ctCurrentLeft f k R H hH, handbagMat,
       smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm ((k.charge f : ℂ) ^ 2),
       mul_comm ((k.charge f : ℂ) ^ 2)]
-  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+  simp only [preIntegrandD, Term.factorTerm_base, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
     openChain_ctCurrentLeft f k hk R, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton, hM, pow_zero, mul_one]
   rw [← sum_ctCurrentLeft f k hk R H.loops]
@@ -537,7 +537,7 @@ theorem preIntegrandD_ctCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = non
     rw [chainMatTD_ctCurrentRight f k R H hH, chainMatTD_ctCurrentRight f k R H hH, handbagMat,
       smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm ((k.charge f : ℂ) ^ 2),
       mul_comm ((k.charge f : ℂ) ^ 2)]
-  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+  simp only [preIntegrandD, Term.factorTerm_base, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
     openChain_ctCurrentRight f k hk R, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton, hM, pow_zero, mul_one]
   rw [← sum_ctCurrentRight f k hk R H.loops]
@@ -577,7 +577,7 @@ theorem preIntegrandD_ctQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       Model.SM.feynmanDenom true (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) η)
     rw [handbagMat,
       smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm c, mul_comm c]
-  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+  simp only [preIntegrandD, Term.factorTerm_base, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
     openChain_ctQuarkLeft f k hk R, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton, hM, pow_zero, mul_one]
   rw [← sum_ctQuarkLeft f k hk R H.loops]
@@ -617,7 +617,7 @@ theorem preIntegrandD_ctQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
       Model.SM.feynmanDenom false (LC.dot ((Term.base k R).propMom 4 H.loops) ((Term.base k R).propMom 4 H.loops) : ℝ) η)
     rw [handbagMat,
       smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm c, mul_comm c]
-  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+  simp only [preIntegrandD, Term.factorTerm_base, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
     openChain_ctQuarkRight f k hk R, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton, hM, pow_zero, mul_one]
   rw [← sum_ctQuarkRight f k hk R H.loops]

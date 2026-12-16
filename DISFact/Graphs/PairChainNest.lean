@@ -27,7 +27,7 @@ theorem preIntegrandPPD_of_pairOnTargets (t : Term Γ) (hs : List (Fin Γ.g.nH))
     (vT : Fin Γ.g.nV) (hc : pairChain t = some hs)
     (hT : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) = some vT)
     (ho : pairOnTargets hs t.pairProj = true) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
-    preIntegrandPPD t H η d = preIntegrandPPT t.factorTerm H η d hs vT := by
+    preIntegrandPPD t H η d = preIntegrandPPT t H η d hs vT := by
   simp [preIntegrandPPD, hc, hT, ho]
 
 /-- **[GE.15.pe2]** In the scope of [GE.E24u], projections not on the target lines are evaluated
@@ -36,7 +36,7 @@ theorem preIntegrandPPD_of_not_pairOnTargets (t : Term Γ) (hs : List (Fin Γ.g.
     (vT : Fin Γ.g.nV) (hc : pairChain t = some hs)
     (hT : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) = some vT)
     (ho : pairOnTargets hs t.pairProj = false) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
-    preIntegrandPPD t H η d = preIntegrandPPN t.factorTerm H η d hs vT := by
+    preIntegrandPPD t H η d = preIntegrandPPN t H η d hs vT := by
   simp [preIntegrandPPD, hc, hT, ho]
 
 /-- **[GE.15.pe3]** The cut positions [GE.E24y3] of a single projection are its chain position
