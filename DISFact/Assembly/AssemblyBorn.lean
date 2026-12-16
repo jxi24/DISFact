@@ -553,11 +553,6 @@ theorem bornHandbag_targetFactor (f : Fin nf) (t : Term (handbag f)) (u : Term (
     congr 1
     all_goals funext j; fin_cases j <;> rfl
 
-    rw [(hcol σ σ).2, (bornHandbag_targetFactor f t u ht hu L K σ σ).2, hu0, hu1]
-    by_cases hc : ∀ h : Fin 6, (σ h).2 = (σ 0).2
-    · simp [hc, GE.toColorIdx, hc 1, mul_comm]
-    · simp [hc]
-
 /-- **[P4.h8.h1]** On the factorized side at order one, the Born coefficients evaluate the
 bare PDFs at Bjorken `x`. The order-zero `Z` is the identity, so the PDF at this order
 has no MS-bar insertion. -/
