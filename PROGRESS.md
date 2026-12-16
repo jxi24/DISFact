@@ -30,6 +30,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h83 | `DISFact.PairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | def | def |  |
 | R.15c.1.h83 | `DISFact.approxTerm_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | The approximation keeps gluon pair projections on gluon lines |
 | R.15c.1.h84 | `DISFact.regionRemainderExpr_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | Remainder terms keep gluon pair projections on gluon lines |
+| R.15c.1.h180 | `DISFact.no_opposite_gluonAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h187 | `DISFact.even_card_quarkAttach_of_target_mem` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h181 | `DISFact.even_card_quarkAttach` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h182 | `DISFact.quarkAttach_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h183 | `DISFact.regionRemainderExpr_pairProj_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h184 | `DISFact.region_target_or_hard_photon_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h185 | `DISFact.exists_cut_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h186 | `DISFact.hard_halfEdges_of_quarkAttach_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h188 | `DISFact.quarkAttach_one_at_target_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h189 | `DISFact.targetQuark_card_one_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
+| R.15c.1.h190 | `DISFact.openChain_target_guards_lowOrder` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved |  |
 | A.1a | `DISFact.coeffGraphSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Plain sum of finitely many graph values |
 | A.1b | `DISFact.partonicDISSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Partonic structure function |
 | A.1c | `DISFact.partonicPDFSum` | `DISFact/Assembly/Coefficient.lean` | def | def | Bare partonic PDF |
@@ -320,6 +331,31 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
+| R.15c.1.h191 | `DISFact.lowOrder_nonTarget_kind` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h192 | `DISFact.lowOrder_quark_slots` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h193 | `DISFact.GE.nextQuark_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h194 | `DISFact.GE.nextQuark_inj_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h195 | `DISFact.GE.walkQuark_exists_pred` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h196 | `DISFact.GE.walkQuark_nodup_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h197 | `DISFact.GE.walkQuark_closed_of_short` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h198 | `DISFact.GE.target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h199 | `DISFact.GE.quark_mem_target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h201 | `DISFact.GE.openChain_cover_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h200 | `DISFact.GE.openChain_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h202 | `DISFact.GE.pairPosAt_of_target_end_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h203 | `DISFact.GE.pairChain_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h204 | `DISFact.GE.line_species_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h205 | `DISFact.GE.innerGluonReps_nil_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h206 | `DISFact.GE.target_quark_count_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h207 | `DISFact.GE.openChains_of_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h208 | `DISFact.GE.virtFree_eq_false_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h209 | `DISFact.GE.walkQuark_next_of_mem_dropLast` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h210 | `DISFact.GE.freeHE_target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h211 | `DISFact.Chain.elimN_labelFree_of_paired` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h212 | `DISFact.Chain.uncrossSplitEps_of_paired_no_lt` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h213 | `DISFact.GE.flatMatD_four_of_paired_no_lt` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h214 | `DISFact.GE.quarkLineD_labelFree_of_dir_zero` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h215 | `DISFact.GE.flatMatD_quarkLineD_four_tree` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
 | P5.1.h1 | `DISFact.oneLoopCoeff` | `DISFact/Assembly/OneLoopCoeff.lean` | def | def |  |
 | P5.1.h2 | `DISFact.coeff_regular_oneLoop` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | P5.1.h3 | `DISFact.oneLoopCoeff_regular` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
