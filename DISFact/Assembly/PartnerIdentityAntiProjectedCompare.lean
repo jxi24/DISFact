@@ -193,7 +193,7 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
     (by rw [C3, C3', hca]) (by rw [Q3, Q3', hcq]) _ _ hLeq
   have hm1 := lineMomentum_congr_oneLoop_sign R R' k.q 1 1 j0 j0' (hj · j0) (hj' · j0') s hss
     (by rw [C1, C1', C3, C3', hca]; ring) (by rw [Q1, Q1', Q3, Q3', hcq]) _ _ hLeq
-  have hcut := lineMomentum_congr_oneLoop_sign R R' k.q 2 2 j0 j0' (hj · j0) (hj' · j0') s hss
+  have hcut := lineMomentum_congr_oneLoop_sign R R' (factorKin k).q 2 2 j0 j0' (hj · j0) (hj' · j0') s hss
     hca hcq
     (fun j => (⟨((hardMap (antiPairTermLeft f k R) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
     (fun j => (⟨((hardMap (addPair (.quark 0 1)
@@ -205,7 +205,7 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1, 0,
               true⟩ rfl rfl
       (by rw [hvb, hvb]; exact hm0) (by rw [hvb, hvb]; exact hm1)
-      (by rw [propMom_two_antiPairTermLeft, propMom_two_target_antiCtCurrentLeft]; exact hcut),
+      (by exact (propMom_two_antiPairTermLeft f (factorKin k) R _).trans (hcut.trans (propMom_two_target_antiCtCurrentLeft f (factorKin k) R' _).symm)),
     h2eq]
   have hpow : ((2 * Real.pi : ℂ) ^ (4 * (antiCtQuarkLeft f).g.loops))⁻¹ =
       ((2 * Real.pi : ℂ) ^ (4 * (antiCtCurrentLeft f).g.loops))⁻¹ := by
@@ -393,7 +393,7 @@ theorem termEvalDAt_antiPairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.
     (by rw [C3, C3', hca]) (by rw [Q3, Q3', hcq]) _ _ hLeq
   have hm1 := lineMomentum_congr_oneLoop_sign R R' k.q 1 1 j0 j0' (hj · j0) (hj' · j0') s hss
     (by rw [C1, C1', C3, C3', hca]; ring) (by rw [Q1, Q1', Q3, Q3', hcq]) _ _ hLeq
-  have hcut := lineMomentum_congr_oneLoop_sign R R' k.q 2 2 j0 j0' (hj · j0) (hj' · j0') s hss
+  have hcut := lineMomentum_congr_oneLoop_sign R R' (factorKin k).q 2 2 j0 j0' (hj · j0) (hj' · j0') s hss
     hca hcq
     (fun j => (⟨((hardMap (antiPairTermRight f k R) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
     (fun j => (⟨((hardMap (addPair (.quark 0 1)
@@ -405,7 +405,7 @@ theorem termEvalDAt_antiPairTermRight_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1, 0,
               true⟩ rfl rfl
       (by rw [hvb, hvb]; exact hm0) (by rw [hvb, hvb]; exact hm1)
-      (by rw [propMom_two_antiPairTermRight, propMom_two_target_antiCtCurrentRight]; exact hcut),
+      (by exact (propMom_two_antiPairTermRight f (factorKin k) R _).trans (hcut.trans (propMom_two_target_antiCtCurrentRight f (factorKin k) R' _).symm)),
     h2eq]
   have hpow : ((2 * Real.pi : ℂ) ^ (4 * (antiCtQuarkRight f).g.loops))⁻¹ =
       ((2 * Real.pi : ℂ) ^ (4 * (antiCtCurrentRight f).g.loops))⁻¹ := by

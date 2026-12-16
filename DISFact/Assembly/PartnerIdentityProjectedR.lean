@@ -791,7 +791,7 @@ theorem termEvalDAt_pairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = non
     (by rw [C3, C3', hca]) (by rw [Q3, Q3', hcq]) _ _ hLeq
   have hm1 := lineMomentum_congr_oneLoop R R' k.q 1 1 j0 j0' (hj · j0) (hj' · j0')
     (by rw [C1, C1', C3, C3', hca]) (by rw [Q1, Q1', Q3, Q3', hcq]) _ _ hLeq
-  have hcut := lineMomentum_congr_oneLoop R R' k.q 2 2 j0 j0' (hj · j0) (hj' · j0') hca hcq
+  have hcut := lineMomentum_congr_oneLoop R R' (factorKin k).q 2 2 j0 j0' (hj · j0) (hj' · j0') hca hcq
     (fun j => (⟨((hardMap (pairTermRight f k R) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
     (fun j => (⟨((hardMap (addPair (.quark 0 1)
         (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1 j).plus,
@@ -802,7 +802,7 @@ theorem termEvalDAt_pairTermRight_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = non
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1, 0,
               true⟩ rfl rfl
       (by rw [hvb, hvb]; exact hm0) (by rw [hvb, hvb]; exact hm1)
-      (by rw [propMom_two_pairTermRight, propMom_two_target_ctCurrentRight]; exact hcut),
+      (by exact (propMom_two_pairTermRight f (factorKin k) R _).trans (hcut.trans (propMom_two_target_ctCurrentRight f (factorKin k) R' _).symm)),
     h2eq]
   have hpow : ((2 * Real.pi : ℂ) ^ (4 * (ctQuarkRight f).g.loops))⁻¹ =
       ((2 * Real.pi : ℂ) ^ (4 * (ctCurrentRight f).g.loops))⁻¹ := by
@@ -944,7 +944,7 @@ theorem termEvalDAt_pairTermLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none
     (by rw [C3, C3', hca]) (by rw [Q3, Q3', hcq]) _ _ hLeq
   have hm1 := lineMomentum_congr_oneLoop R R' k.q 1 1 j0 j0' (hj · j0) (hj' · j0')
     (by rw [C1, C1', C3, C3', hca]) (by rw [Q1, Q1', Q3, Q3', hcq]) _ _ hLeq
-  have hcut := lineMomentum_congr_oneLoop R R' k.q 2 2 j0 j0' (hj · j0) (hj' · j0') hca hcq
+  have hcut := lineMomentum_congr_oneLoop R R' (factorKin k).q 2 2 j0 j0' (hj · j0) (hj' · j0') hca hcq
     (fun j => (⟨((hardMap (pairTermLeft f k R) 0 0 ℓ 0).1 j).plus, 0, 0⟩ : LC))
     (fun j => (⟨((hardMap (addPair (.quark 0 1)
         (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1 j).plus,
@@ -955,7 +955,7 @@ theorem termEvalDAt_pairTermLeft_eq (f : Fin nf) (k : Kin nf) (hk : k.pdf = none
           (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R'))))) 0 0 ℓ' 0).1, 0,
               true⟩ rfl rfl
       (by rw [hvb, hvb]; exact hm0) (by rw [hvb, hvb]; exact hm1)
-      (by rw [propMom_two_pairTermLeft, propMom_two_target_ctCurrentLeft]; exact hcut),
+      (by exact (propMom_two_pairTermLeft f (factorKin k) R _).trans (hcut.trans (propMom_two_target_ctCurrentLeft f (factorKin k) R' _).symm)),
     h2eq]
   have hpow : ((2 * Real.pi : ℂ) ^ (4 * (ctQuarkLeft f).g.loops))⁻¹ =
       ((2 * Real.pi : ℂ) ^ (4 * (ctCurrentLeft f).g.loops))⁻¹ := by
