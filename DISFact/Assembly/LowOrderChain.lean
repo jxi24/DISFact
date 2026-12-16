@@ -1110,6 +1110,121 @@ theorem flatMatD_quarkLineD_four_tree (t : Term Γ) (L : FullLoop Γ) (η : ℝ)
     [] (fun _ => 0) List.nodup_nil hc
   exact hb.trans (fval0_quarkLineD _ t (H := H) rfl η ho)
 
+open Chain in
+/-- **[R.15c.1.h216]** In an ordered product of flat lines, a nonzero word inherits the
+absence of transverse atoms and the sum of the label counts of the factors. -/
+theorem foldr_fmul_labelCount {V ι : Type*} (is : List ι)
+    (f : ι → List (FTerm V)) (n : ι → ℕ → ℕ)
+    (hf : ∀ i ∈ is, ∀ w ∈ f i, w.1 ≠ 0 →
+      ltCount w.2 = 0 ∧ ∀ a, labelCount a w.2 = n i a) :
+    ∀ w ∈ (is.map f).foldr fmul fone, w.1 ≠ 0 →
+      ltCount w.2 = 0 ∧ ∀ a, labelCount a w.2 = (is.map fun i => n i a).sum := by
+  induction is with
+  | nil => simp [fone, ltCount, labelCount]
+  | cons i is ih =>
+    intro w hw hn
+    simp only [List.map_cons, List.foldr_cons, fmul, List.mem_flatMap, List.mem_map] at hw
+    obtain ⟨v, hv, u, hu, rfl⟩ := hw
+    have hv' := hf i List.mem_cons_self v hv (fun h => hn (by simp [h]))
+    have hu' := ih (fun j hj => hf j (List.mem_cons_of_mem _ hj)) u hu
+      (fun h => hn (by simp [h]))
+    refine ⟨?_, fun a => ?_⟩
+    · simpa only [ltCount, List.countP_append, Nat.zero_add] using
+        congrArg₂ (· + ·) hv'.1 hu'.1
+    · simpa only [labelCount, List.countP_append, List.map_cons, List.sum_cons] using
+        congrArg₂ (· + ·) (hv'.2 a) (hu'.2 a)
+
+open Chain in
+/-- **[R.15c.1.h217]** At a supported low-order vertex, only the metric photon mode contributes
+a Lorentz label. The momentum-mode vector need not be identified. -/
+theorem vertexLineD_labelCount_of_vtxOK (t : Term Γ) (pm : PhotonMode)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) {v : Fin Γ.g.nV} (hv : VtxOK t ch v) :
+    ∀ w ∈ vertexLineD t pm ch v, ltCount w.2 = 0 ∧ ∀ a,
+      labelCount a w.2 =
+        match pm, Γ.g.kind v with
+        | .metric, .current _ => if a = Γ.g.nH then 1 else 0
+        | _, _ => 0 := by
+  intro w hw
+  rcases hv with ⟨f, hf⟩ | ⟨f, hg, r, μ, hf, hgl, hfind⟩
+  · cases pm <;>
+      simp only [vertexLineD, hf, fsmul, List.map_cons, List.map_nil, List.mem_singleton] at hw <;>
+      subst w <;> simp [hf, ltCount, labelCount, Atom.isLT, Atom.hasLabel]
+  · simp only [vertexLineD, hf, hgl, hfind, ite_self, fsmul, List.map_cons, List.map_nil,
+      List.mem_singleton] at hw
+    subst w
+    cases pm <;> simp [hf, ltCount, labelCount, Atom.isLT, Atom.hasLabel]
+
+/-- **[R.15c.1.h218]** The graph-side quark line reads the outgoing-flow matrix entry in
+either choice of representative, with the same line colour factor. -/
+theorem lineFactor_quark_of_pair (hD : Γ.IsDIS) (t : Term Γ) (σ : Assign Γ)
+    (L : FullLoop Γ) (η : ℝ) {q : Fin Γ.g.nH} {f : Fin nf}
+    (hq : Γ.g.field q = .quark f) {h : Fin Γ.g.nH} (hh : h = q ∨ h = Γ.g.pair q) :
+    lineFactor t σ L η h =
+      quarkLineMat t L η q (spinOf σ (Γ.g.pair q)) (spinOf σ q) * lineColor σ h := by
+  have ha : Γ.g.field (Γ.g.pair q) = .antiquark f := by rw [hD.wf.dual, hq]; rfl
+  rcases hh with rfl | rfl
+  · simp [lineFactor, lineColor, hq, spinOf, eq_comm]
+  · simp [lineFactor, lineColor, ha, spinOf, Γ.g.pair_invol]
+
+open Chain in
+/-- **[R.15c.1.h219]** At the chain end of a target gluon, the selected flat line slashes the
+target spin label. The choice has coefficient one and is independent of representative order. -/
+theorem find_tgtGluonEntry_of_chain_end (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (μ : Fin Γ.g.nH → Fin 4) {g : Fin Γ.g.nH} (hg : Γ.g.field g = .gluon)
+    (hnt : Γ.g.kind (Γ.g.vtx g) ≠ .target) :
+    ∃ r, ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μ)).find?
+        (fun e => e.1 == g || Γ.g.pair e.1 == g) =
+      some (r, (1, GEnd.lin [(1, [Atom.vec (basisSlot (μ (Γ.g.pair g)))])],
+        GEnd.lin [(1, [Atom.vec (basisSlot (μ (Γ.g.pair g)))])])) := by
+  classical
+  let ch := (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μ)
+  have ht := ((line_species_lowOrder hD hk).2 g hg).resolve_left hnt
+  have hgp : Γ.g.field (Γ.g.pair g) = .gluon := by rw [hD.wf.dual, hg]; rfl
+  have hrep {r : Fin Γ.g.nH} (hr : r < Γ.g.pair r) (hf : Γ.g.field r = .gluon)
+      (hT : Γ.g.kind (Γ.g.vtx r) = .target ∨ Γ.g.kind (Γ.g.vtx (Γ.g.pair r)) = .target) :
+      r ∈ tgtGluonReps (Γ := Γ) := by
+    rcases hT with hT | hT <;> simp [tgtGluonReps, gluonReps, hr, hf, hT]
+  change ∃ r, ch.find? _ = _
+  cases he : ch.find? (fun e => e.1 == g || Γ.g.pair e.1 == g) with
+  | none =>
+    have hn := List.find?_eq_none.mp he
+    rcases lt_or_gt_of_ne (Ne.symm (hD.wf.no_external g)) with hh | hh
+    · exact (hn (tgtGluonEntry μ g)
+        (List.mem_map_of_mem _ (hrep hh hg (Or.inr ht))) (by simp [tgtGluonEntry])).elim
+    · have hh' : Γ.g.pair g < Γ.g.pair (Γ.g.pair g) := by rwa [Γ.g.pair_invol]
+      exact (hn (tgtGluonEntry μ (Γ.g.pair g))
+        (List.mem_map_of_mem _ (hrep hh' hgp (Or.inl ht)))
+        (by simp [tgtGluonEntry, Γ.g.pair_invol])).elim
+  | some e =>
+    have hp := List.find?_some he
+    obtain ⟨r, _, rfl⟩ := List.mem_map.mp (List.mem_of_find?_eq_some he)
+    change (r == g || Γ.g.pair r == g) = true at hp
+    simp only [Bool.or_eq_true, beq_iff_eq] at hp
+    rcases hp with rfl | hp
+    · exact ⟨g, by simp [tgtGluonEntry, hnt]⟩
+    · have er : r = Γ.g.pair g := by rw [← hp, Γ.g.pair_invol]
+      subst r
+      exact ⟨_, by simp [tgtGluonEntry, ht]⟩
+
+/-- **[R.15c.1.h220]** Every non-target vertex of a low-order DIS graph has a supported
+four-dimensional vertex line, with the gluon choice supplied by its target end. -/
+theorem vtxOK_tgtGluonEntries_lowOrder (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (t : Term Γ) (μ : Fin Γ.g.nH → Fin 4) {v : Fin Γ.g.nV}
+    (hv : Γ.g.kind v ≠ .target) :
+    VtxOK t ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μ)) v := by
+  obtain ⟨f, hf | hf⟩ := lowOrder_nonTarget_kind hD hk hv
+  · exact Or.inl ⟨f, hf⟩
+  have hh : ∃ g, Γ.g.vtx g = v ∧ Γ.g.field g = .gluon := by
+    rcases hD.wf.signature v _ (by rw [hf]; rfl) with hs | ⟨a, ha, _⟩
+    · have hm : FieldKind.gluon ∈ (Γ.g.halfEdgesAt v).val.map Γ.g.field := by rw [hs]; simp
+      obtain ⟨g, hgv, hg⟩ := Multiset.mem_map.mp hm
+      exact ⟨g, by simpa [FGraph.halfEdgesAt] using hgv, hg⟩
+    · exact (hD.no_pdfOp v a ha).elim
+  obtain ⟨g, hgv, hg⟩ := hh
+  have hs := findField_gluon_of_emission hD.wf g hg (Or.inl ⟨f, hgv.trans hf⟩)
+  obtain ⟨r, hr⟩ := find_tgtGluonEntry_of_chain_end hD hk μ hg (hgv ▸ hv)
+  exact Or.inr ⟨f, g, r, μ (Γ.g.pair g), hf, hgv ▸ hs, hr⟩
+
 end GE
 
 end DISFact
