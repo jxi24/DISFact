@@ -331,6 +331,31 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
+| R.15c.1.h191 | `DISFact.lowOrder_nonTarget_kind` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h192 | `DISFact.lowOrder_quark_slots` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h193 | `DISFact.GE.nextQuark_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h194 | `DISFact.GE.nextQuark_inj_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h195 | `DISFact.GE.walkQuark_exists_pred` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h196 | `DISFact.GE.walkQuark_nodup_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h197 | `DISFact.GE.walkQuark_closed_of_short` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h198 | `DISFact.GE.target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h199 | `DISFact.GE.quark_mem_target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h201 | `DISFact.GE.openChain_cover_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h200 | `DISFact.GE.openChain_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h202 | `DISFact.GE.pairPosAt_of_target_end_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h203 | `DISFact.GE.pairChain_of_region_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h204 | `DISFact.GE.line_species_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h205 | `DISFact.GE.innerGluonReps_nil_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h206 | `DISFact.GE.target_quark_count_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h207 | `DISFact.GE.openChains_of_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h208 | `DISFact.GE.virtFree_eq_false_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h209 | `DISFact.GE.walkQuark_next_of_mem_dropLast` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h210 | `DISFact.GE.freeHE_target_walk_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h211 | `DISFact.Chain.elimN_labelFree_of_paired` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h212 | `DISFact.Chain.uncrossSplitEps_of_paired_no_lt` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h213 | `DISFact.GE.flatMatD_four_of_paired_no_lt` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h214 | `DISFact.GE.quarkLineD_labelFree_of_dir_zero` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
+| R.15c.1.h215 | `DISFact.GE.flatMatD_quarkLineD_four_tree` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
 | P5.1.h1 | `DISFact.oneLoopCoeff` | `DISFact/Assembly/OneLoopCoeff.lean` | def | def |  |
 | P5.1.h2 | `DISFact.coeff_regular_oneLoop` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | P5.1.h3 | `DISFact.oneLoopCoeff_regular` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
