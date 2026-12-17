@@ -6,6 +6,7 @@ import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.PartnerIdentityIntegrable
 import DISFact.Assembly.PartnerIdentityProjectedDecay
 import DISFact.Graphs.LowOrderBubble
+import DISFact.Graphs.PairFlow
 import DISFact.Graphs.RegionMatPoly
 import DISFact.Regions.SpacelikeWitness
 
@@ -168,14 +169,30 @@ private theorem target_or_cut_of_order_zero (hD : Γ.IsDIS) (horder : Γ.g.gPowe
     · exact (hne (hv.trans hw.symm)).elim
   simp [Canon.isCut, hl, hr, hsides]
 
-/-- **[P5.V.d1]** When a Born graph matches the witness leg list, the two target lines
-and the one cut line form a triangle. Its cut fixes the sole loop's minus component. -/
-private theorem born_witness_cut_and_chain (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
+/-- **[P5.V.d1]** The cut and target coordinates of a Born graph that matches the witness.
+Conservation relates their momenta in any routing. The hard chain follows the quark flow
+from the left target leg through the cut to the right target leg. -/
+private theorem born_witness_cut_data (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
     (t : Term Γ) (f : Fin nf) {vT : Fin Γ.g.nV} (hvT : Γ.g.kind vT = .target)
     (hlegs : (targetFactorEdges t vT).map
       (fun e => (Γ.g.field e, Γ.side (Γ.g.vtx (Γ.g.pair e)))) =
         [(.quark f, true), (.antiquark f, false)]) :
-    IsEmpty (FreeLoop t) ∧ (t.kin.pdf = none → t.pairProj = [] → ∃ hs, openChain t = some hs) := by
+    ∃ (a b c : Fin Γ.g.nH) (j : Fin Γ.g.loops),
+      IsEmpty (FreeLoop t) ∧ targetFactorEdges t vT = [a, b] ∧
+      Γ.g.field a = .quark f ∧ Γ.g.field b = .antiquark f ∧
+      Γ.side (Γ.g.vtx (Γ.g.pair a)) = true ∧ Γ.side (Γ.g.vtx (Γ.g.pair b)) = false ∧
+      Γ.g.vtx a = vT ∧ Γ.g.vtx b = vT ∧
+      Γ.g.kind (Γ.g.vtx c) = .current f ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .current f ∧
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target ∧
+      Canon.isCut Γ c = true ∧ Γ.side (Γ.g.vtx c) = true ∧
+      (∀ i, i = j) ∧ cutReps (Γ := Γ) = [c] ∧
+      (t.route.loopCoeff c j = 1 ∨ t.route.loopCoeff c j = -1) ∧
+      eikCoord t.route j = false ∧
+      (∀ i, t.route.loopCoeff b i = -t.route.loopCoeff a i) ∧
+      t.route.qCoeff b = -t.route.qCoeff a ∧
+      (∀ i, t.route.loopCoeff a i = t.route.loopCoeff c i) ∧
+      t.route.qCoeff a = t.route.qCoeff c + -1 ∧
+      (t.kin.pdf = none → t.pairProj = [] → openChain t = some [a, c, Γ.g.pair b]) := by
   classical
   obtain ⟨v, ht⟩ := hD.exists_target
   have hvt := (ht vT).mp hvT
@@ -325,8 +342,6 @@ private theorem born_witness_cut_and_chain (hD : Γ.IsDIS) (horder : Γ.g.gPower
   have hne := loopCoeff_ne_zero_of_pm t.route j c (hcoef ·)
   have heik : eikCoord t.route j = false := by simp [eikCoord, hnEik]
   have hsolve := solveLoops_eq_of_oneCut t c j hj hcutReps hne heik
-  refine ⟨⟨fun i => by simpa [cutLoop, hsolve, hj i.1] using i.2⟩, ?_⟩
-  intro hpdf hpp
   have hlow : Γ.g.gPower ≤ 1 := by omega
   have hpFa : Γ.g.field (Γ.g.pair a) = .antiquark f := by rw [hD.wf.dual, haf]; rfl
   obtain ⟨q, hnextA, hqv, hqf⟩ :=
@@ -343,6 +358,56 @@ private theorem born_witness_cut_and_chain (hD : Γ.IsDIS) (horder : Γ.g.gPower
     exact hm.resolve_right (fun he => by rw [he, hD.wf.dual, hqf] at hqf'; cases hqf')
   subst q
   have hvb := (hslot b).2 (Or.inr rfl)
+  have hva := (hslot a).2 (Or.inl rfl)
+  have hc_kind (e : Fin Γ.g.nH) (he : Γ.g.kind (Γ.g.vtx e) ≠ .target)
+      (hf : Γ.g.field e = .quark f) : Γ.g.kind (Γ.g.vtx e) = .current f := by
+    obtain ⟨g, hg | hg⟩ := lowOrder_nonTarget_kind hD hlow he
+    · rcases hD.wf.signature _ _ (by rw [hg]; rfl) with hsig | ⟨p, hp, _⟩
+      · have hm : e ∈ (Γ.g.halfEdgesAt (Γ.g.vtx e)).val := by simp [FGraph.halfEdgesAt]
+        have hmem := Multiset.mem_map_of_mem Γ.g.field hm
+        rw [hsig, hf] at hmem
+        have hfg : f = g := by simpa using hmem
+        exact hfg.symm ▸ hg
+      · exact (hD.no_pdfOp _ p hp).elim
+    · have h := Γ.g.gPower_kind_le (Γ.g.vtx e)
+      rw [hg, horder] at h
+      simp [VertexKind.gPower] at h
+  have hcnt' : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) ≠ .target := by
+    rw [hbp]
+    exact fun he => hTR ((ht vR).mp he).symm
+  have hcurrL := hc_kind c hcnt hqf
+  have hcurrR := hc_kind (Γ.g.pair b) hcnt' hqf'
+  have hloopT (i) : t.route.loopCoeff b i = -t.route.loopCoeff a i := by
+    have h := congrFun (t.route.cons_loop vT) i
+    rw [Finset.sum_apply, hTc, Finset.sum_pair hab'] at h
+    change t.route.loopCoeff a i + t.route.loopCoeff b i = 0 at h
+    omega
+  have hqT : t.route.qCoeff b = -t.route.qCoeff a := by
+    have h := t.route.cons_q vT
+    rw [hTc, Finset.sum_pair hab'] at h
+    simp [qSource, hvT, VertexKind.photonFlavor] at h
+    omega
+  have hloopL (i) : t.route.loopCoeff a i = t.route.loopCoeff c i := by
+    have h := congrFun (t.route.cons_loop vL) i
+    rw [Finset.sum_apply, hLc, Finset.sum_pair hcne.symm] at h
+    change t.route.loopCoeff (Γ.g.pair a) i + t.route.loopCoeff c i = 0 at h
+    have he : t.route.loopCoeff (Γ.g.pair a) i = -t.route.loopCoeff a i :=
+      congrFun (t.route.pair_loop a) i
+    rw [he] at h
+    omega
+  have hqL : t.route.qCoeff a = t.route.qCoeff c + -1 := by
+    have h := t.route.cons_q vL
+    rw [hLc, Finset.sum_pair hcne.symm, t.route.pair_q a] at h
+    have hsrc : qSource Γ vL = 1 := by
+      unfold qSource
+      rw [hFL, hL]
+      rfl
+    rw [hsrc] at h
+    omega
+  refine ⟨a, b, c, j, ⟨fun i => by simpa [cutLoop, hsolve, hj i.1] using i.2⟩,
+    hab, haf, hbf, has, hbs, hva, hvb, hcurrL, hcurrR, hcpt, hcut, by rw [hcv, hL], hj, hcutReps,
+    loopCoeff_eq_pm_one t.route j c (hcoef ·), heik, hloopT, hqT, hloopL, hqL, ?_⟩
+  intro hpdf hpp
   have hnextB : nextQuark (Γ.g.pair b) = none := by
     simp [nextQuark, Γ.g.pair_invol, hvb, hvT]
   have hwalk : walkQuark Γ.g.nH a = [c, Γ.g.pair b] := by
@@ -379,7 +444,6 @@ private theorem born_witness_cut_and_chain (hD : Γ.IsDIS) (horder : Γ.g.gPower
     rw [← List.toFinset_card_of_nodup hnd]
     have he : (hList Γ vT).toFinset = Γ.g.halfEdgesAt vT := by ext h; simp [hList, FGraph.halfEdgesAt]
     rw [he, hTc, Finset.card_pair hab']
-  refine ⟨[a, c, Γ.g.pair b], ?_⟩
   unfold openChain
   rw [hfind]
   dsimp only
@@ -409,6 +473,156 @@ private theorem born_witness_cut_and_chain (hD : Γ.IsDIS) (horder : Γ.g.gPower
   erw [hfilt, hallowed, hwalk]
   erw [hon]
   simp [hlen, hpdf, hpp, Γ.g.pair_invol, hvb, hvT]
+
+/-- **[P5.V.d1]** When a Born graph matches the witness leg list, the two target lines
+and the one cut line form a triangle. Its cut fixes the sole loop's minus component. -/
+private theorem born_witness_cut_and_chain (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
+    (t : Term Γ) (f : Fin nf) {vT : Fin Γ.g.nV} (hvT : Γ.g.kind vT = .target)
+    (hlegs : (targetFactorEdges t vT).map
+      (fun e => (Γ.g.field e, Γ.side (Γ.g.vtx (Γ.g.pair e)))) =
+        [(.quark f, true), (.antiquark f, false)]) :
+    IsEmpty (FreeLoop t) ∧ (t.kin.pdf = none → t.pairProj = [] → ∃ hs, openChain t = some hs) := by
+  obtain ⟨a, b, c, _, hfree, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hchain⟩ :=
+    born_witness_cut_data hD horder t f hvT hlegs
+  exact ⟨hfree, fun hpdf hpp => ⟨[a, c, Γ.g.pair b], hchain hpdf hpp⟩⟩
+
+/-- **[P5.V.d1]** The Born hard path is a slash between two currents in each photon
+mode. Amputation of the target lines gives the same matrices for the full and
+pair-projected chains. -/
+private theorem born_cut_chain_matrices (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
+    (t : Term Γ) (f : Fin nf) (a b c : Fin Γ.g.nH)
+    (ha : Γ.g.kind (Γ.g.vtx a) = .target)
+    (hb : Γ.g.kind (Γ.g.vtx b) = .target)
+    (hc : Γ.g.kind (Γ.g.vtx c) = .current f)
+    (hpc : Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target)
+    (hr : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .current f)
+    (hcut : Canon.isCut Γ c = true) (hl : Γ.side (Γ.g.vtx c) = true)
+    (hside : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
+    (hins : t.ins = fun _ => 1) (L : FullLoop Γ) (η : ℝ) (d : ℂ)
+    (pm : PhotonMode) (μT : Fin Γ.g.nH → Fin 4) :
+    let H : HardSplit Γ := ⟨0, L, 0, true⟩
+    let M := (t.kin.charge f : ℂ) ^ 2 •
+      CtGraphs.photonChainMat d (cvec t.kin.projectorP) (cvec (t.propMom c L)) pm
+    chainMatTD t H η d pm [a, c, Γ.g.pair b] μT = M ∧
+      pairHardMatD t H η d pm [a, c, Γ.g.pair b] μT = M := by
+  have hsp (e : Fin Γ.g.nH) : Γ.g.field e ≠ .gluon := by
+    intro he
+    by_cases h : Γ.g.kind (Γ.g.vtx e) = .target
+    · obtain ⟨g, hg⟩ := order_zero_current hD horder (hD.wf.no_target_selfloop e h)
+      have hq := CutGraph.isQuarkLike_of_photon hD.wf hg (e := e) rfl
+      simp [he, CutGraph.isQuarkLike] at hq
+    · obtain ⟨g, hg⟩ := order_zero_current hD horder h
+      have hq := CutGraph.isQuarkLike_of_photon hD.wf hg (e := Γ.g.pair e)
+        (congrArg Γ.g.vtx (Γ.g.pair_invol e))
+      rw [hD.wf.dual, he] at hq
+      simp [FieldKind.dual, CutGraph.isQuarkLike] at hq
+  have hgl : gluonReps (Γ := Γ) = [] := by simp [gluonReps, hsp]
+  have hg : innerGluonReps (Γ := Γ) = [] := by simp [innerGluonReps, hgl]
+  have hgt : tgtGluonReps (Γ := Γ) = [] := by simp [tgtGluonReps, hgl]
+  have hlt : ltCoeff t 0 c = 0 := by simp [ltCoeff]
+  constructor <;> cases pm
+  all_goals
+    simp [chainMatTD, chainLineD, pairHardMatD, pairHardLineD, hg, hgt, chainElemsD,
+      quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hlt,
+      ha, hb, hc, hpc, hr, hcut, hl, hside, Γ.g.pair_invol, Model.SM.lineRule, Chain.sideConj]
+    first
+    | rw [CtGraphs.flatMatD_metric_lT, CtGraphs.photonChainMat, smul_smul]
+    | rw [CtGraphs.flatMatD_momenta_lT, CtGraphs.photonChainMat]
+  all_goals
+    congr 1
+    ring_nf
+    norm_num [Complex.I_sq]
+
+/-- **[P5.V.d1]** A Born photon matrix entry in a fixed mode is a continuous
+complex-linear form in the cut momentum vector. -/
+private theorem exists_born_photon_entry (d : ℂ) (P : Fin 4 → ℂ) (pm : PhotonMode)
+    (r s : Fin 4) : ∃ φ : (Fin 4 → ℂ) →L[ℂ] ℂ, ∀ v,
+      φ v = CtGraphs.photonChainMat d P v pm r s := by
+  cases pm
+  · refine ⟨((Matrix.entryLinearMap ℂ ℂ r s) ∘ₗ ((2 - d) • DiracModel4.γ))
+      |>.toContinuousLinearMap, fun v => ?_⟩
+    simp [CtGraphs.photonChainMat, Matrix.smul_apply]
+  · refine ⟨((Matrix.entryLinearMap ℂ ℂ r s) ∘ₗ
+      (LinearMap.mulRight ℂ (DiracModel4.γ P) ∘ₗ
+        (LinearMap.mulLeft ℂ (DiracModel4.γ P) ∘ₗ DiracModel4.γ)))
+      |>.toContinuousLinearMap, fun v => ?_⟩
+    simp [CtGraphs.photonChainMat, LinearMap.mulRight_apply, LinearMap.mulLeft_apply]
+
+/-- **[P5.V.d1]** The projected Born photon-mode part factors into its hard trace
+and a target amplitude contracted with the plus projector. -/
+private theorem ppModeD_born_eq_trace (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
+    (t : Term Γ) (f : Fin nf) (a b c : Fin Γ.g.nH) (vT : Fin Γ.g.nV)
+    (ha : Γ.g.kind (Γ.g.vtx a) = .target) (hb : Γ.g.kind (Γ.g.vtx b) = .target)
+    (haf : Γ.g.field a = .quark f) (hab : a ≠ b)
+    (hc : Γ.g.kind (Γ.g.vtx c) = .current f)
+    (hpc : Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target)
+    (hr : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .current f)
+    (hcut : Canon.isCut Γ c = true) (hl : Γ.side (Γ.g.vtx c) = true)
+    (hside : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
+    (hins : t.ins = fun _ => 1) (hp : t.pairProj = [.quark a b])
+    (hchain : pairChain t = some [a, c, Γ.g.pair b])
+    (hfind : ((List.finRange Γ.g.nV).find? fun w => Γ.g.kind w == .target) = some vT)
+    (L : FullLoop Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode) :
+    let gp := (1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)
+    let gm := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
+    let k := t.factorTerm.kin
+    let M := (k.charge f : ℂ) ^ 2 •
+      CtGraphs.photonChainMat d (cvec k.projectorP) (cvec (t.factorTerm.propMom c L)) pm
+    ppModeD t ⟨0, L, 0, true⟩ η pm d =
+      (1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
+          ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+            colorFactorD t.factorTerm σ * targetFactor t σ L vT *
+              (Matrix.trace (M * gm) * gp (spinOf σ b) (spinOf σ a)) := by
+  dsimp only
+  have hOn : pairOnTargets [a, c, Γ.g.pair b] t.pairProj = true := by
+    simp [pairOnTargets, hp, Γ.g.pair_invol]
+  simp only [ppModeD, hchain, hfind, hOn, ↓reduceIte, ppTModeD, hp, List.head?_cons,
+    List.getLast?_cons_cons, List.getLast?_singleton]
+  congr 1
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [(born_cut_chain_matrices hD horder t.factorTerm f a b c ha hb hc hpc hr hcut hl hside
+    hins L η d pm _).2]
+  have hpair (i j : Fin Γ.g.nH) (hi : Γ.g.kind (Γ.g.vtx i) = .target)
+      (hj : Γ.g.kind (Γ.g.vtx j) = .target) : i ≠ Γ.g.pair j := by
+    intro he
+    exact hD.wf.no_target_selfloop j hj (he ▸ hi)
+  have hne : Γ.g.pair b ≠ Γ.g.pair a :=
+    fun he => hab ((Γ.g.pair_invol.injective he).symm)
+  have hflow : pairFlow (.quark a b : PairProj Γ) = .quark a b := by simp [pairFlow, haf]
+  rw [hflow, sum_pairSpinFactor_update _ _ _ _ _ a b hne (hpair b b hb hb)
+    (hpair b a hb ha) (hpair a b ha hb) (hpair a a ha ha)]
+  have hqa : quarkLineMat t L η a = 1 := by simp [quarkLineMat, ha, hins]
+  have hqb : quarkLineMat t L η (Γ.g.pair b) = 1 := by
+    simp [quarkLineMat, hb, Γ.g.pair_invol, hins]
+  simp [hqa, hqb, spinOf]
+
+open Polynomial in
+/-- **[P5.V.d1]** The exact chain coefficient is determined by its matrix entry at
+the same finite interpolation nodes used for the projected pieces. -/
+private theorem chainCoeff_entry_eq_interp (t : Term Γ) (L : FullLoop Γ) (η : ℝ)
+    (pm : PhotonMode) (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4)
+    (r s : Fin 4) {k : ℕ} (hk : k ∈ Finset.range (18 * hs.length + 1)) :
+    chainCoeff t L η pm hs μT k r s =
+      interpCoeff (18 * hs.length) (fun d => chainMatTD t ⟨0, L, 0, true⟩ η d pm hs μT r s) k := by
+  let I := Finset.range (18 * hs.length + 1)
+  let p : ℂ[X] := ∑ j ∈ I, C (chainCoeff t L η pm hs μT j r s) * X ^ j
+  have hcoeff : p.coeff k = chainCoeff t L η pm hs μT k r s := by
+    simp [p, I, hk]
+  have hdeg : p.degree < I.card := by
+    refine (degree_le_of_natDegree_le (n := 18 * hs.length) ?_).trans_lt ?_
+    · exact natDegree_sum_le_of_forall_le I _ fun j hj =>
+        (natDegree_C_mul_X_pow_le _ _).trans (Nat.le_of_lt_succ (Finset.mem_range.mp hj))
+    · simpa only [I, Finset.card_range, Nat.cast_lt] using Nat.lt_succ_self (18 * hs.length)
+  have heval (d : ℂ) : p.eval d = chainMatTD t ⟨0, L, 0, true⟩ η d pm hs μT r s := by
+    rw [chainMatTD_eq_sum_chainCoeff]
+    simp only [p, I, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X, Matrix.sum_apply,
+      Matrix.smul_apply, smul_eq_mul]
+    exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+  have hinj : Set.InjOn (fun i : ℕ => (i : ℂ)) (I : Set ℕ) :=
+    fun a _ b _ h => Nat.cast_injective (R := ℂ) (show (a : ℂ) = (b : ℂ) from h)
+  rw [← hcoeff, Lagrange.eq_interpolate hinj hdeg]
+  simp [Lagrange.interpolate_apply, coeff_C_mul, interpCoeff, heval, I]
 
 /-- **[P5.V.d1]** The four-dimensional Born pre-integrand is independent of `η`. The target
 lines are amputated in the evaluator and the remaining propagators are cut. -/
@@ -586,6 +800,152 @@ theorem integrable_spacelikeWitness_projected_cut (ct : CounterTerms th.nf) (f :
     (CtGraphs.continuous_handbagAmp_proj k hT f hA hAP j).measurable
     hA k.T.m_pos.ne' hC hdecay c
 
+/-- **[P5.V.d1]** A single spin-colour contraction of the exact cut is integrable.
+The one-cut estimate applies to each assignment before the finite spin sum. -/
+private theorem integrable_exact_cut_assignment {nf : ℕ} (k : GE.Kin nf)
+    (hT : k.T.CollinearScaling) (hq : k.q.plus < 0) (hqT : k.q.perp = 0)
+    (l r : FieldKind nf)
+    (spins : ∀ j : Fin 2, (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.spinIdx)
+    (colors : ∀ j : Fin 2, (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.colorIdx)
+    (φ : (Fin 4 → ℂ) →L[ℂ] ℂ) :
+    Integrable (fun p : LF.Momentum => (LF.cutFactor p.1 : ℂ) *
+      (k.T.amp [(l, true), (r, false)] ![CtGraphs.legMom k.q p, CtGraphs.legMom k.q p]
+        spins colors * φ (GE.cvec (LF.onShell p)))) := by
+  let σ : Fin 3 × Fin 4 × Fin 4 := (0, 0, 0)
+  have hI := CtGraphs.integrable_target_handbag_cut k hT l r (fun _ => spins) (fun _ => colors)
+    (fun i => if i = σ then φ else 0) hq hqT
+  refine hI.congr (ae_of_all _ fun p => congrArg ((LF.cutFactor p.1 : ℂ) * ·) ?_)
+  rw [Finset.sum_eq_single σ]
+  · simp
+  · intro b _ hb
+    simp [hb]
+  · simp
+
+set_option maxHeartbeats 1500000 in
+open _root_.DISFact.GE in
+/-- **[P5.V.d1]** Every exact Born interpolation piece is integrable in the original
+loop coordinate. The one-cut solve changes variables affinely and puts the cut
+slash on shell. -/
+private theorem integrable_born_base_splitPiece {nf : ℕ} {Γ : CutGraph nf}
+    (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0) (k : Kin nf) (R : MomentumRouting Γ)
+    (hT : k.T.CollinearScaling) (hq : k.q.plus < 0) (hqT : k.q.perp = 0)
+    (f : Fin nf) {vT : Fin Γ.g.nV} (hvT : Γ.g.kind vT = .target) (hpdf : k.pdf = none)
+    (hlegs : (targetFactorEdges (Term.base k R) vT).map
+      (fun e => (Γ.g.field e, Γ.side (Γ.g.vtx (Γ.g.pair e)))) =
+        [(.quark f, true), (.antiquark f, false)])
+    (j : Bool × ℕ) (hj : j.2 ∈ Finset.range
+      (18 * ((openChain (Term.base k R)).getD []).length + 1)) :
+    Integrable (fun ℓ : LoopMomenta Γ =>
+      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (cutJac (Term.base k R) ℓ : ℂ) *
+        splitPiece (Term.base k R) ((openChain (Term.base k R)).getD []) j
+          (assembleD (Term.base k R) 0 0 ℓ 0) 0) := by
+  classical
+  let t := Term.base k R
+  obtain ⟨a, b, c, j₀, _, hab, _, _, hsa, hsb, hta, htb, hCL, hCR, hpc, hcut, hl,
+    hloop, hreps, ha, heik, hla, hqa, hlc, hqc, hopen⟩ :=
+    born_witness_cut_data hD horder t f hvT hlegs
+  change R.loopCoeff c j₀ = 1 ∨ R.loopCoeff c j₀ = -1 at ha
+  have hc₀ : R.loopCoeff c j₀ ≠ 0 := by rcases ha with h | h <;> simp [h]
+  have hs := solveLoops_eq_of_oneCut t c j₀ hloop hreps hc₀ heik
+  have hcutJac (ℓ : LoopMomenta Γ) : cutJac t ℓ = LF.cutFactor (lfMom R k.q c ℓ).1 := by
+    let : Unique (Fin (cutReps (Γ := Γ)).length) :=
+      ⟨⟨0, by simp [hreps]⟩, fun i => Fin.ext (cutIdx_val_eq_zero c hreps i)⟩
+    have hmat (i i' : Fin (cutReps (Γ := Γ)).length) :
+        cutMat t i i' = (R.loopCoeff c j₀ : ℝ) := by
+      simp only [cutMat, hs, cutIdx_val_eq_zero c hreps i', cutReps_get_of_oneCut c hreps i]
+      rfl
+    have hh : hardCutOf t = none := rfl
+    rw [cutJac, hh, Matrix.det_unique, hmat, Fintype.prod_subsingleton _ default]
+    simp only [reduceCtorEq, ite_false, cutReps_get_of_oneCut c hreps]
+    change LF.cutFactor (lfMom R k.q c ℓ).1 * |(R.loopCoeff c j₀ : ℝ)|⁻¹ = _
+    rcases ha with e | e <;> simp [e]
+  have hopen' : openChain t = some [a, c, Γ.g.pair b] := hopen hpdf rfl
+  have hfind : ((List.finRange Γ.g.nV).find? fun w => Γ.g.kind w == .target) = some vT := by
+    obtain ⟨v, hv⟩ := hD.exists_target
+    cases he : ((List.finRange Γ.g.nV).find? fun w => Γ.g.kind w == .target) with
+    | none =>
+      have hn := List.find?_eq_none.mp he vT (List.mem_finRange _)
+      simp [hvT] at hn
+    | some w => exact congrArg some (((hv _).mp (by simpa using List.find?_some he)).trans
+        ((hv _).mp hvT).symm)
+  let pm := if j.1 then PhotonMode.momenta else PhotonMode.metric
+  let p (ℓ : LoopMomenta Γ) := lfMom R k.q c ℓ
+  let L (ℓ : LoopMomenta Γ) := assembleD t 0 0 ℓ 0
+  let S := Finset.univ.filter fun σ : Assign Γ => tgtSpinOnly σ
+  let C : ℂ := ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+    (1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))) *
+    (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ)
+  let W (m : ℕ) : ℂ :=
+    (Lagrange.basis (Finset.range (18 * ([a, c, Γ.g.pair b] : List _).length + 1))
+      (fun i : ℕ => (i : ℂ)) m).coeff j.2
+  let A (σ : Assign Γ) := spin4 (Γ.g.field b) (σ b).1
+  let B (σ : Assign Γ) := spin4 (Γ.g.field a) (σ a).1
+  have hmom (ℓ : LoopMomenta Γ) := handbag_moms k R c a b j₀ hloop hreps ha heik hla hqa hlc hqc ℓ
+  have hI (σ : Assign Γ) (m : ℕ) :
+      Integrable (fun ℓ : LoopMomenta Γ => (LF.cutFactor (p ℓ).1 : ℂ) *
+        (targetFactor t σ (L ℓ) vT *
+          CtGraphs.photonChainMat m (cvec k.projectorP) (cvec (LF.onShell (p ℓ))) pm (A σ) (B σ))) := by
+    obtain ⟨φ, hφ⟩ := exists_born_photon_entry m (cvec k.projectorP) pm (A σ) (B σ)
+    let spins : ∀ i : Fin 2,
+        (([(Γ.g.field a, true), (Γ.g.field b, false)] : List (FieldKind nf × Bool)).get i).1.spinIdx :=
+      Fin.cons (σ a).1 (Fin.cons (σ b).1 finZeroElim)
+    let colors : ∀ i : Fin 2,
+        (([(Γ.g.field a, true), (Γ.g.field b, false)] : List (FieldKind nf × Bool)).get i).1.colorIdx :=
+      Fin.cons (toColorIdx _ (σ a).2) (Fin.cons (toColorIdx _ (σ b).2) finZeroElim)
+    let F (p : LF.Momentum) :=
+      (LF.cutFactor p.1 : ℂ) *
+        (k.T.amp [(Γ.g.field a, true), (Γ.g.field b, false)]
+          ![CtGraphs.legMom k.q p, CtGraphs.legMom k.q p] spins colors * φ (cvec (LF.onShell p)))
+    have hF : Integrable F :=
+      integrable_exact_cut_assignment k hT hq hqT _ _ spins colors φ
+    have hne : ((R.loopCoeff c j₀ : ℤ) : ℝ) ≠ 0 := by exact_mod_cast hc₀
+    refine (CtGraphs.integrable_comp_affine_loop j₀ hloop F hF hne
+      ((R.qCoeff c : ℝ) • (k.q.plus, k.q.perp))).congr (ae_of_all _ fun ℓ => ?_)
+    dsimp only
+    rw [← lfMom_eq R k.q c j₀ hloop]
+    change F (p ℓ) = _
+    rw [targetFactor, hab]
+    change _ = _ * (targetFactorOn (Term.base k R) σ (assembleD (Term.base k R) 0 0 ℓ 0)
+      [a, b] * _)
+    rw [targetFactorOn_pair k R]
+    generalize hsa' : Γ.side (Γ.g.vtx (Γ.g.pair a)) = sa
+    generalize hsb' : Γ.side (Γ.g.vtx (Γ.g.pair b)) = sb
+    cases hsa'.symm.trans hsa
+    cases hsb'.symm.trans hsb
+    simp only [Bool.false_eq_true, ↓reduceIte, (hmom ℓ).2.1, (hmom ℓ).2.2,
+      CtGraphs.lcNeg_lcNeg_eq]
+    simp only [F, spins, colors, CtGraphs.legMom, hφ]
+    rfl
+  let U (σ : Assign Γ) (m : ℕ) (ℓ : LoopMomenta Γ) :=
+    ((C * colorFactorD t σ * (k.charge f : ℂ) ^ 2) * W m) *
+      ((LF.cutFactor (p ℓ).1 : ℂ) *
+        (targetFactor t σ (L ℓ) vT *
+          CtGraphs.photonChainMat m (cvec k.projectorP) (cvec (LF.onShell (p ℓ))) pm (A σ) (B σ)))
+  have hU : Integrable (fun ℓ : LoopMomenta Γ =>
+      ∑ σ ∈ S, ∑ m ∈ Finset.range (18 * ([a, c, Γ.g.pair b] : List _).length + 1), U σ m ℓ) :=
+    integrable_finsetSum S fun σ _ => integrable_finsetSum _ fun m _ => (hI σ m).const_mul _
+  refine hU.congr (ae_of_all _ fun ℓ => ?_)
+  change _ = _ * (cutJac t ℓ : ℂ) * splitPiece t ((openChain t).getD []) j (L ℓ) 0
+  change j.2 ∈ Finset.range (18 * ((openChain t).getD []).length + 1) at hj
+  rw [hopen'] at hj ⊢
+  dsimp only [Option.getD_some] at hj
+  simp only [Option.getD_some, splitPiece, hfind, List.head?_cons, List.getLast?_cons_cons,
+    List.getLast?_singleton, hcutJac]
+  have hfactor : t.factorTerm = t := Term.factorTerm_base _ _
+  simp only [hfactor]
+  simp only [← mul_assoc, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [chainCoeff_entry_eq_interp _ _ _ _ _ _ _ _ hj]
+  simp only [interpCoeff, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [(born_cut_chain_matrices hD horder t f a b c (by rw [hta, hvT]) (by rw [htb, hvT])
+    hCL hpc hCR hcut hl hsb rfl (L ℓ) 0 m pm _).1]
+  simp only [U, C, W, Matrix.smul_apply, smul_eq_mul, A, B]
+  have hprop : t.propMom c (L ℓ) = LF.onShell (p ℓ) := (hmom ℓ).1
+  rw [hprop]
+  simp only [show t.kin = k from rfl]
+  ac_rfl
+
 /-- **[P5.V.d1]** A DIS remainder term with a vanishing witness factor has zero 4-d and
 dim-reg values, including the UV subtractions. -/
 private theorem tendsto_spacelikeWitness_zero_term (ct : CounterTerms th.nf) (f : Fin th.nf)
@@ -706,6 +1066,7 @@ theorem dimRegContinuity_spacelikeWitness_order_two_gluon (ren : MSbarScheme th 
     DimRegContinuityAt ren (spacelikeQuarkTarget th.nf f) 2 i x μr G :=
   dimRegContinuity_spacelikeWitness_gluon ren f i x μr hg
 
+set_option maxHeartbeats 750000 in
 /-- **[P5.V.d1] (TODO)** The H5 clause `dimReg` at `gPower ≤ 1` for the spacelike
 quark-only witness [H3.1.d4]. The target satisfies H3 by [H3.1.h]. The pointwise spacelike
 support [H3.1.i] and the absence of gluon target amplitudes specialize the claims needed for
@@ -786,9 +1147,127 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder (ren : MSbarScheme th radialD
       obtain ⟨hF, hb_proj⟩ : (∀ j ∈ J, Integrable (F j)) ∧
           (t.pairProj ≠ [] →
             ∀ᵐ ℓ, GE.termEvalDAt t false 0 0 ℓ 0 0 = GE.termEvalAt t ℓ 0) := by
-        -- Identify the fixed pieces with integrable cut-coordinate functions and
-        -- match the projected evaluator at d = 4.
-        sorry
+        rcases regionRemainderExpr_pairProj_lowOrder th ren.ct _ hD (horder ▸ hk)
+            i x Q μr hR ht with hbase | ⟨r, hL, hR', hpair, hl, hr⟩
+        · have htbase : t =
+              GE.Term.base (GE.disKin th ren.ct (spacelikeQuarkTarget th.nf f) i x Q μr) R := by
+            rw [hbase, huv]
+            rfl
+          constructor
+          · intro j hj
+            have hp : t.pairProj = [] := by rw [htbase]; rfl
+            have hj' : j.2 ∈ Finset.range (18 * hs.length + 1) := by
+              simpa [J, hp] using (Finset.mem_product.mp hj).2
+            have hi := integrable_born_base_splitPiece hD hborn
+              (GE.disKin th ren.ct (spacelikeQuarkTarget th.nf f) i x Q μr) R
+              (spacelikeQuarkTarget_collinearScaling th.nf f)
+              (CtGraphs.disKin_q_plus_neg ren.ct _ i Q μr x.2.1) rfl f ((hvT vT).mpr rfl) rfl
+              (by rw [← htbase]; exact hlegs) j (by rw [← htbase]; exact hj')
+            have hmap (ℓ) : GE.hardMap t 0 0 ℓ 0 = (GE.assembleD t 0 0 ℓ 0, 1) :=
+              GE.hardMap_of_none t (by rw [htbase]; rfl) _ _ _ _
+            rw [← htbase] at hi
+            refine hi.congr (ae_of_all _ fun ℓ => ?_)
+            change _ = F j ℓ
+            simp only [F, piece, hp, ↓reduceIte, hmap, Complex.ofReal_one, one_mul, hs]
+          · intro hpp
+            exact (hpp (by rw [htbase]; rfl)).elim
+        · let u := { t with pairProj := [] }
+          obtain ⟨a, b, c, j₀, _, hab, haf, hbf, hsa, hsb, hta, htb, hCL, hCR, hpc, hcut, hcs,
+              hloop, hreps, ha, heik, hla, hqa, hlc, hqc, hchain⟩ :=
+            GE.born_witness_cut_data hD hborn u f ((hvT vT).mpr rfl) hlegs
+          have hA (r' : Region (⟨G, s⟩ : CutGraph th.nf)) : r'.A = {vT} := by
+            ext v
+            rw [Finset.mem_singleton]
+            constructor
+            · intro hv
+              by_contra hne
+              have hnt := fun h => hne ((hvT v).mp h)
+              obtain ⟨g, hg⟩ := GE.order_zero_current hD hborn hnt
+              exact r'.property.current_not_mem v g hg hv
+            · rintro rfl
+              exact r'.property.target_mem vT ((hvT vT).mpr rfl)
+          have hAttach (e : Fin G.nH) (side : Bool) (he : e ∈ quarkAttach _ r.A side) :
+              e ∈ [a, b] ∧ s (G.vtx (G.pair e)) = side := by
+            simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ,
+              true_and, hA r, Finset.mem_singleton] at he
+            exact ⟨hab ▸ GE.mem_targetFactorEdges u vT he.1.1, he.1.2.2⟩
+          have hleft : hL = a := by
+            obtain ⟨hm, hside⟩ := hAttach _ _ hl
+            simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
+            rcases hm with rfl | rfl
+            · rfl
+            · exact (Bool.noConfusion (hsb.symm.trans hside))
+          have hright : hR' = b := by
+            obtain ⟨hm, hside⟩ := hAttach _ _ hr
+            simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
+            rcases hm with rfl | rfl
+            · exact (Bool.noConfusion (hsa.symm.trans hside))
+            · rfl
+          rw [hleft, hright] at hpair
+          have hOpen : GE.openChain u = some [a, c, G.pair b] := hchain hpdf rfl
+          have hOn : GE.pairOnTargets [a, c, G.pair b] t.pairProj = true := by
+            simp [GE.pairOnTargets, hpair, G.pair_invol]
+          have hPairChain : GE.pairChain t = some [a, c, G.pair b] := by
+            unfold GE.pairChain
+            have hne : t.pairProj.isEmpty = false := by rw [hpair]; rfl
+            simp only [hne, Bool.false_eq_true, ↓reduceIte]
+            change (match GE.openChain u with
+              | some hs => if GE.pairOnTargets hs t.pairProj || (GE.pairCuts hs t.pairProj).isSome
+                then some hs else none
+              | none => none) = _
+            simp [hOpen, hOn]
+          let T := spacelikeQuarkTarget th.nf f
+          let b₀ := GE.Term.base (GE.disKin th ren.ct T i x Q μr) R
+          let b₁ := addPair (.quark a b) (kGluonsExcept {vT} ∅ (onShellHard (momProj {vT} b₀)))
+          have heq (r' : Region (⟨G, s⟩ : CutGraph th.nf)) : r' = r :=
+            Subtype.ext ((hA r').trans (hA r).symm)
+          have hAttL : quarkAttach _ r.A true = {a} := by
+            obtain ⟨a', ha'⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD
+              (horder ▸ hk) r true)
+            have hm : a ∈ quarkAttach _ r.A true := hleft ▸ hl
+            rw [ha'] at hm
+            rw [ha', Finset.mem_singleton.mp hm]
+          have hAttR : quarkAttach _ r.A false = {b} := by
+            obtain ⟨b', hb'⟩ := Finset.card_eq_one.mp (quarkAttach_card_one_lowOrder hD
+              (horder ▸ hk) r false)
+            have hm : b ∈ quarkAttach _ r.A false := hright ▸ hr
+            rw [hb'] at hm
+            rw [hb', Finset.mem_singleton.mp hm]
+          have hbaseExpr : GE.disExpr th ren.ct T _ i x Q μr = Finsupp.single b₀ 1 := by
+            rw [GE.disExpr, hR]
+            change Finsupp.single { b₀ with uvSub := GE.uvSubsOf R } 1 = _
+            rw [huv]
+            rfl
+          have hprojExpr : approxTerm r.A b₀ = Finsupp.single b₁ 1 := by
+            simp only [approxTerm, hAttL, hAttR, Finset.toList_singleton, b₁]
+            rw [hA r]
+          have htproj : t = b₁ := by
+            have hTop : IsTop r := fun r' => (heq r').le
+            have hMin : IsMin r := fun r' _ => (heq r').symm.le
+            have hne : t ≠ b₀ := by
+              intro he
+              have hn : t.pairProj ≠ [] := by rw [hpair]; exact List.cons_ne_nil _ _
+              exact hn (congrArg GE.Term.pairProj he)
+            by_contra ht'
+            unfold regionRemainderExpr at ht
+            rw [Subtraction.remainder_eq_of_isTop _ _ hTop,
+              Subtraction.beforeRegion_eq_of_isMin _ _ hMin, hbaseExpr] at ht
+            change t ∈ (Finsupp.single b₀ 1 - approx T _ r x Q (Finsupp.single b₀ 1)).support at ht
+            rw [approx_single, one_smul, hprojExpr, Finsupp.mem_support_iff, Finsupp.sub_apply] at ht
+            exact ht (by simp [Finsupp.single_apply_eq_zero.mpr, hne, ht'])
+          have hfind : ((List.finRange G.nV).find? fun w => G.kind w == .target) = some vT := by
+            cases he : ((List.finRange G.nV).find? fun w => G.kind w == .target) with
+            | none =>
+              have hn := List.find?_eq_none.mp he vT (List.mem_finRange _)
+              simp [(hvT vT).mpr rfl] at hn
+            | some w => exact congrArg some ((hvT w).mp (by simpa using List.find?_some he))
+          have hIns : t.ins = fun _ => 1 := by rw [htproj]; rfl
+          have hne : a ≠ b := by intro e; rw [e, hbf] at haf; cases haf
+          have hmode L d pm := GE.ppModeD_born_eq_trace hD hborn t f a b c vT
+            (by rw [hta, (hvT vT).mpr rfl]) (by rw [htb, (hvT vT).mpr rfl]) haf hne
+            hCL hpc hCR hcut hcs hsb hIns hpair hPairChain hfind L 0 d pm
+          -- Use hmode at the interpolation nodes and establish the four-dimensional trace.
+          sorry
       have hb : ∀ᵐ ℓ, GE.termEvalDAt t false 0 0 ℓ 0 0 = GE.termEvalAt t ℓ 0 := by
         by_cases hp : t.pairProj = []
         · exact ae_of_all _ (hb_exact hp)
