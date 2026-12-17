@@ -130,6 +130,7 @@ import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.DimRegOneGraph
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.DimRegTreeLimit
+import DISFact.Assembly.DimRegTreePole
 import DISFact.Assembly.DimRegTreeSplit
 import DISFact.Assembly.DimRegRegionSplit
 import DISFact.Assembly.BubblePairs

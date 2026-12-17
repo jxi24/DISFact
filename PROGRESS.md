@@ -363,6 +363,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h86 | `DISFact.dominated_hyps_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Hypotheses of [R.15c.1.h14] from a finite `ε`-decomposition |
 | R.15c.1.h87 | `DISFact.tendsto_term_of_remainder_tree_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Remainder terms of a tree graph from a decomposition |
 | R.15c.1.h88 | `DISFact.termEvalDAt_eq_sum_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | The decomposition of [GE.E29] from the pre-integrand |
+| R.15c.1.h271 | `DISFact.norm_treePole_subtracted_le` | `DISFact/Assembly/DimRegTreePole.lean` | theorem | proved |  |
+| R.15c.1.h272 | `DISFact.integrableOn_treePole_majorant` | `DISFact/Assembly/DimRegTreePole.lean` | theorem | proved |  |
+| R.15c.1.h273 | `DISFact.tendsto_integral_treePole_residue` | `DISFact/Assembly/DimRegTreePole.lean` | theorem | proved |  |
+| R.15c.1.h274 | `DISFact.isBigO_treePole_B75_residue` | `DISFact/Assembly/DimRegTreePole.lean` | theorem | proved |  |
 | R.15c.1.h114 | `DISFact.GE.splitTerm` | `DISFact/Assembly/DimRegTreeSplit.lean` | def | def | Integrated piece of the `ε`-split |
 | R.15c.1.h115 | `DISFact.termEvalDAt_eq_split` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | [GE.E29] of a single-chain term is a finite `ε`-split |
 | R.15c.1.h116 | `DISFact.tendsto_term_of_remainder_tree_chain` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | Single-chain remainder terms of a tree graph |

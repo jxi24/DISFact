@@ -339,6 +339,10 @@ R.15c.1.h85 | DISFact.termEvalDAt_zero_eq_termEvalAt | DimRegTreeLimit.lean:33 |
 R.15c.1.h86 | DISFact.dominated_hyps_of_decomp | DimRegTreeLimit.lean:46 | Hypotheses of [R.15c.1.h14] from a finite `ε`-decomposition
 R.15c.1.h87 | DISFact.tendsto_term_of_remainder_tree_decomp | DimRegTreeLimit.lean:101 | Remainder terms of a tree graph from a decomposition
 R.15c.1.h88 | DISFact.termEvalDAt_eq_sum_of_decomp | DimRegTreeLimit.lean:139 | The decomposition of [GE.E29] from the pre-integrand
+R.15c.1.h271 | DISFact.norm_treePole_subtracted_le | DimRegTreePole.lean:20 | A Hölder numerator with its value at the pole subtracted has the regulator-in...
+R.15c.1.h272 | DISFact.integrableOn_treePole_majorant | DimRegTreePole.lean:32 | The local Hölder majorant for the subtracted pole is integrable in the normal...
+R.15c.1.h273 | DISFact.tendsto_integral_treePole_residue | DimRegTreePole.lean:61 | The separate even cutoff term at an interior tree pole has limit `iπ c`
+R.15c.1.h274 | DISFact.isBigO_treePole_B75_residue | DimRegTreePole.lean:152 | In the B75 witness, the pole coefficient left by the two photon modes produce...
 R.15c.1.h114 | DISFact.GE.splitTerm | DimRegTreeSplit.lean:28 | Integrated piece of the `ε`-split
 R.15c.1.h115 | DISFact.termEvalDAt_eq_split | DimRegTreeSplit.lean:37 | [GE.E29] of a single-chain term is a finite `ε`-split
 R.15c.1.h116 | DISFact.tendsto_term_of_remainder_tree_chain | DimRegTreeSplit.lean:55 | Single-chain remainder terms of a tree graph

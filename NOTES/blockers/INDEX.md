@@ -78,3 +78,4 @@ R13 | work note | R.13 and R.14 PDF renormalization proofs and build checkpoint 
 B72 | decided (B) | B70 projected closed forms preserve exact target momenta for canonical routes, but arbitrary routes may carry the projected photon through the target | NOTES/blockers/B72.md
 B73 | decided-work-open (A) | R.15c.1 per-term route: H3 allows nonintegrable zero-plus slices and an interior uncut-quark pole in the exact target-gluon term | NOTES/blockers/B73.md
 B75 | decided-work-open (A) | R.15c.1 summed route: the 4D target-side residue can vanish under hrem while the d-extended sum retains the pole | NOTES/blockers/B75.md
+B77 | open | R.15c.1: H3's interior Hölder bound allows the subtracted tree pole to diverge at the zero-plus boundary | NOTES/blockers/B77.md
