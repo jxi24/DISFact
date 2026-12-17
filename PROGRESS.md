@@ -996,6 +996,24 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
 | R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
 | R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
+| P5.V.d1 | `DISFact.spacelikeQuarkTarget_legs_of_amp_ne_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.norm_spacelikeCutoff_div_le` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.mem_targetFactorEdges` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.targetFactor_spacelike_eq_zero_of_legs` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.targetFactor_spacelike_eq_zero_of_gluon` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.exists_target_gluon_of_order_one` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.order_zero_current` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.target_or_cut_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.preIntegrand_eta_indep_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.preIntegrandD_eta_indep_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.tendsto_regulator_born` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.onShellInsertion_eq_false_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.preIntegrands_eq_zero_of_targetFactor` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.tendsto_spacelikeWitness_zero_term` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.tendsto_spacelikeWitness_gluon_term` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_gluon` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_order_one` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_lowOrder` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | sorry | (TODO) |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
