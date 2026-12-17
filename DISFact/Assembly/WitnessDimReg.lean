@@ -4,7 +4,8 @@ import DISFact.Assembly.LowOrderChainBridge
 import DISFact.Assembly.DimRegTreePole
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.PartnerIdentityIntegrable
-import DISFact.Assembly.PartnerIdentityProjectedDecay
+import DISFact.Assembly.PartnerIdentityProjectedHi
+import DISFact.Assembly.CtHandbagRelabelPair
 import DISFact.Graphs.LowOrderBubble
 import DISFact.Graphs.PairFlow
 import DISFact.Graphs.RegionMatPoly
@@ -605,6 +606,223 @@ private theorem ppModeD_born_eq_trace (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
     simp [quarkLineMat, hb, Γ.g.pair_invol, hins]
   simp [hqa, hqb, spinOf]
 
+open Chain in
+/-- **[P5.V.d1]** Contracting the two Born photon slots yields the two photon-mode
+matrices at dimension four. -/
+private theorem sum_born_photon_trace (k : Kin nf) (v : Fin 4 → ℂ)
+    (B : Matrix (Fin 4) (Fin 4) ℂ) :
+    let D := photonSplit 4 k.projectorP k.q k.Q k.i
+    let T (u w : Fin 4 → ℂ) := Matrix.trace ((D4.γ w * D4.γ v * D4.γ u) * B)
+    ∑ ρ : Fin 4, ∑ σ : Fin 4, photonWeight 4 k.projectorP k.q k.Q k.i ρ σ *
+      T (basisSlot ρ) (basisSlot σ) =
+      -D.1 * Matrix.trace (CtGraphs.photonChainMat 4 (cvec k.projectorP) v .metric * B) +
+      D.2 * Matrix.trace (CtGraphs.photonChainMat 4 (cvec k.projectorP) v .momenta * B) := by
+  intro D T
+  let P := cvec k.projectorP
+  have hvec : ∑ ρ : Fin 4, P ρ • basisSlot ρ = P := by
+    ext j
+    simp [basisSlot, Finset.sum_apply, Pi.smul_apply, Pi.single_apply, mul_ite]
+  have hγ : ∑ ρ : Fin 4, P ρ • D4.γ (basisSlot ρ) = D4.γ P := by
+    conv_rhs => rw [← hvec, map_sum]
+    simp only [map_smul]
+  have hmetric :
+      (∑ ρ : Fin 4, DiracModel4.η ρ • (D4.γ (basisSlot ρ) * D4.γ v * D4.γ (basisSlot ρ))) =
+        CtGraphs.photonChainMat 4 P v .metric := by
+    simpa only [CtGraphs.photonChainMat, show (2 - 4 : ℂ) = -2 by norm_num] using
+      DiracModel4.contract_sandwich_slash v
+  have hM :
+      ∑ ρ : Fin 4, ∑ σ : Fin 4, P ρ * P σ * T (basisSlot ρ) (basisSlot σ) =
+        Matrix.trace (CtGraphs.photonChainMat 4 P v .momenta * B) := by
+    rw [CtGraphs.photonChainMat]
+    conv_rhs => rw [← hγ]
+    simp only [T, Finset.sum_mul, Finset.mul_sum, Matrix.trace_sum, smul_mul_assoc, mul_smul_comm,
+      Matrix.trace_smul, smul_eq_mul, smul_smul]
+    exact Finset.sum_congr rfl fun ρ _ => Finset.sum_congr rfl fun σ _ => by ring
+  rw [sum_photonWeight_mul]
+  change D.1 * (∑ ρ : Fin 4, -DiracModel4.η ρ * T (basisSlot ρ) (basisSlot ρ)) +
+    D.2 * _ = _
+  rw [hM, ← hmetric]
+  simp only [T, Finset.sum_mul, Matrix.trace_sum, smul_mul_assoc, Matrix.trace_smul,
+    smul_eq_mul, neg_mul, Finset.sum_neg_distrib, mul_neg]
+
+set_option maxHeartbeats 450000 in
+open Chain in
+/-- **[P5.V.d1]** For a projected Born chain the four free spin labels close its
+hard path to a trace. The two target labels retain the plus projector. -/
+private theorem born_projected_dirac_sum (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
+    (hbub : ¬ Γ.g.PhotonBubble) (t : Term Γ) (f : Fin nf) (a b c : Fin Γ.g.nH)
+    (hss : openChains {t with pairProj := []} = some [[a, c, Γ.g.pair b]])
+    (ha : Γ.g.kind (Γ.g.vtx a) = .target) (hb : Γ.g.kind (Γ.g.vtx b) = .target)
+    (haf : Γ.g.field a = .quark f) (hbf : Γ.g.field b = .antiquark f)
+    (hCL : Γ.g.kind (Γ.g.vtx c) = .current f)
+    (hCR : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .current f)
+    (hcut : Canon.isCut Γ c = true) (hcs : Γ.side (Γ.g.vtx c) = true)
+    (hsb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
+    (hIns : t.ins = fun _ => 1) (hp : t.pairProj = [.quark a b])
+    (σ : Assign Γ) (hσ : tgtSpinOnly σ) (hcolor : colorFactorD t σ ≠ 0)
+    (L : FullLoop Γ) (η : ℝ) :
+    let gp := (1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)
+    let gm := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
+    let k := t.kin
+    let P := cvec k.projectorP
+    let v := cvec (t.propMom c L)
+    let D := photonSplit 4 k.projectorP k.q k.Q k.i
+    diracSumPair t σ L η (.quark a b) =
+      -D.1 * (Matrix.trace (((k.charge f : ℂ) ^ 2 • CtGraphs.photonChainMat 4 P v .metric) * gm) *
+        gp (spinOf σ b) (spinOf σ a)) +
+      D.2 * (Matrix.trace (((k.charge f : ℂ) ^ 2 • CtGraphs.photonChainMat 4 P v .momenta) * gm) *
+        gp (spinOf σ b) (spinOf σ a)) := by
+  intro gp gm k P v D
+  have hk : Γ.g.gPower ≤ 1 := by omega
+  let e := Γ.g.pair b
+  let j := Γ.g.pair c
+  let i := Γ.g.pair a
+  have hqA : (Γ.g.field a).quarkLike := by simp [haf, FieldKind.quarkLike]
+  have hqB : (Γ.g.field b).quarkLike := by simp [hbf, FieldKind.quarkLike]
+  have hno (g : Fin Γ.g.nH) : Γ.g.field g ≠ .gluon := by
+    intro hg
+    by_cases h : Γ.g.kind (Γ.g.vtx g) = .target
+    · obtain ⟨f', hf'⟩ := order_zero_current hD horder (hD.wf.no_target_selfloop g h)
+      have hq := CutGraph.isQuarkLike_of_photon hD.wf hf' (e := g) rfl
+      simp [hg, CutGraph.isQuarkLike] at hq
+    · obtain ⟨f', hf'⟩ := order_zero_current hD horder h
+      have hq := CutGraph.isQuarkLike_of_photon hD.wf hf' (e := Γ.g.pair g)
+        (congrArg Γ.g.vtx (Γ.g.pair_invol g))
+      rw [hD.wf.dual, hg] at hq
+      simp [FieldKind.dual, CutGraph.isQuarkLike] at hq
+  have hfg : freeGluons (Γ := Γ) = [] := by simp [freeGluons, hno]
+  have ⟨hfree, hnd⟩ := freeHE_openChains_lowOrder hD hk hbub hss
+  simp only [hfg, List.nil_append, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+    List.tail_cons, List.dropLast_cons_cons, List.dropLast_singleton, List.map_cons,
+    List.map_nil] at hfree hnd
+  have hnd' : [e, j, c, i].Nodup := by
+    simp only [e, j, i, List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
+      not_or, List.nodup_nil, and_true] at hnd ⊢
+    tauto
+  have hfree' : freeHE (Γ := Γ) = [e, j, c, i].toFinset := by
+    rw [hfree]
+    ext x
+    simp only [e, j, i, List.mem_toFinset, List.mem_cons, List.not_mem_nil, or_false]
+    tauto
+  obtain ⟨a', hwalk⟩ := openChains_mem_walk hss (by simp : [a, c, e] ∈ [[a, c, e]])
+  have ha' : a = a' := (List.cons.inj hwalk).1
+  subst a'
+  have hnext : nextQuark a = some c ∧ nextQuark c = some e := by
+    have hw := (List.cons.inj hwalk).2.symm
+    rcases hn : Γ.g.nH with _ | n
+    · simp [hn, walkQuark] at hw
+    · rw [hn, walkQuark] at hw
+      split at hw
+      · cases hw
+      · rename_i g hg
+        obtain ⟨rfl, hw⟩ := List.cons.inj hw
+        cases n with
+        | zero => simp [walkQuark] at hw
+        | succ n =>
+          rw [walkQuark] at hw
+          split at hw
+          · cases hw
+          · rename_i g' hg'
+            exact ⟨hg, hg'.trans (congrArg some (List.cons.inj hw).1)⟩
+  have hcfield := (nextQuark_field hnext.1)
+  have hqC : (Γ.g.field c).quarkLike := by
+    obtain ⟨g, hg⟩ := hcfield
+    simp [hg, FieldKind.quarkLike]
+  have hδ (s : Fin Γ.g.nH → Fin 4) :
+      lineColor (liftSpin σ s) (min c (Γ.g.pair c)) = 1 := by
+    apply lineColor_liftSpin_eq_one t _ _ hcolor
+    rcases lt_or_gt_of_ne (hD.wf.no_external c).symm with h | h
+    · simpa [min_eq_left h.le] using h
+    · simpa [min_eq_right h.le, Γ.g.pair_invol] using h
+  have hnoG (τ : Assign Γ) :
+      (∏ x ∈ Finset.univ.filter (fun x : Fin Γ.g.nH => x < Γ.g.pair x ∧
+        Γ.g.field x = .gluon), lineFactor t τ L η x) = 1 := by simp [hno]
+  have hpair : pairFlow (.quark a b : PairProj Γ) = .quark a b := by simp [pairFlow, haf]
+  have hA : quarkLineMat t L η a = 1 := by simp [quarkLineMat, ha, hIns]
+  have hB : quarkLineMat t L η e = 1 := by simp [e, quarkLineMat, hb, hIns, Γ.g.pair_invol]
+  have hnc : Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target := by
+    rw [← (nextQuark_spec' _ _ hnext.2).1]
+    simp [e, hCR]
+  have hC : quarkLineMat t L η c = D4.γ v := by
+    simp [quarkLineMat, hCL, hnc, hcut, hcs, hIns, v]
+  have hcPair : min c (Γ.g.pair c) ∉ pairEdges t := by
+    simp only [pairEdges, hp, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+      List.mem_cons, List.not_mem_nil, or_false]
+    have hct : Γ.g.kind (Γ.g.vtx c) ≠ .target := by simp [hCL]
+    have hd : c ≠ i ∧ c ≠ e ∧ j ≠ i ∧ j ≠ e := by
+      dsimp only [i, j, e] at hnd' ⊢
+      simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
+        not_or, List.nodup_nil, and_true] at hnd'
+      tauto
+    rcases min_choice c (Γ.g.pair c) with hh | hh
+    · rw [hh]
+      exact fun h => h.elim (fun he => hct (he ▸ ha)) fun h =>
+        h.elim hd.1 fun h => h.elim (fun he => hct (he ▸ hb)) hd.2.1
+    · rw [hh]
+      exact fun h => h.elim (fun he => hnc (he ▸ ha)) fun h =>
+        h.elim hd.2.2.1 fun h => h.elim (fun he => hnc (he ▸ hb)) hd.2.2.2
+  let V (ρ : Fin 4) := (Complex.I * 1 * (k.charge f : ℂ)) • D4.γ (basisSlot ρ)
+  let U (ρ : Fin 4) := Chain.sideConj false (Complex.I * 1 * (k.charge f : ℂ)) •
+    D4.γ (basisSlot ρ)
+  have hVL (τ : Assign Γ) (ρL ρR : Fin 4) :
+      vertexDirac t τ L ρL ρR (Γ.g.vtx c) = V ρL (spinOf τ c) (spinOf τ i) := by
+    rw [vertexDirac_chain_lowOrder hD hk t hnext.1
+      (fun g hg => by rw [hCL] at hg; cases hg) τ L ρL ρR]
+    simp [chainVtxMat, hCL, hcs, V, i, Chain.sideConj]
+  have hVR (τ : Assign Γ) (ρL ρR : Fin 4) :
+      vertexDirac t τ L ρL ρR (Γ.g.vtx e) = U ρR (spinOf τ e) (spinOf τ j) := by
+    rw [vertexDirac_chain_lowOrder hD hk t hnext.2
+      (fun g hg => by rw [hCR] at hg; cases hg) τ L ρL ρR]
+    simp [chainVtxMat, hCR, hsb, U, e, j]
+  let O : PathData (Fin Γ.g.nH) := ⟨[gp], [], spinOf σ b, spinOf σ a⟩
+  have htrace (ρL ρR : Fin 4) :
+      (∑ τ ∈ Finset.univ.filter (fun τ : Assign Γ => tgtProj τ = σ),
+        diracBodyPair t τ L η ρL ρR (.quark a b)) =
+        Matrix.trace ((U ρR * D4.γ v * V ρL) * gm) * gp (spinOf σ b) (spinOf σ a) := by
+    let F (s : Fin Γ.g.nH → Fin 4) :=
+      pathProd s [U ρR, D4.γ v, V ρL, gm] [j, c, i] (s e) (s e) *
+        pathProd s O.Ms O.cs O.a O.b
+    have hf := sum_freeSet_projected_paths (spinOf σ) (spinOf σ) [] e
+      [U ρR, D4.γ v, V ρL] [j, c, i] O hnd' rfl rfl
+    have hf' : (∑ s ∈ freeSet (spinOf σ) (freeHE (Γ := Γ)), F s) =
+        Matrix.trace ((U ρR * D4.γ v * V ρL) * gm) * gp (spinOf σ b) (spinOf σ a) := by
+      rw [hfree']
+      simpa only [F, O, List.map_nil, List.prod_nil, one_mul, List.prod_cons, List.prod_nil,
+        mul_one, mul_assoc] using hf
+    rw [← hf']
+    refine sum_fibre_eq_sum_freeSet σ hσ _ F fun τ hτ => ?_
+    have hla : spinOf τ a = spinOf σ a := by rw [← hτ]; simp [spinOf, tgtProj_of_target τ ha]
+    have hlb : spinOf τ b = spinOf σ b := by rw [← hτ]; simp [spinOf, tgtProj_of_target τ hb]
+    have hτ' : liftSpin σ (spinOf τ) = τ := liftSpin_spinOf hτ
+    have hδ' := hδ (spinOf τ)
+    rw [hτ'] at hδ'
+    have haMem : min a (Γ.g.pair a) ∈ pairEdges t := by
+      rcases min_choice a (Γ.g.pair a) with h | h <;> simp [h, pairEdges, hp]
+    have hbMem : min e (Γ.g.pair e) ∈ pairEdges t := by
+      rcases min_choice e (Γ.g.pair e) with h | h <;> simp [h, e, Γ.g.pair_invol, pairEdges, hp]
+    rw [diracBodyPair_openChains hD hk hbub hss hp hqA hqB]
+    simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.tail_cons, List.map_cons,
+      List.map_nil, List.prod_cons, List.prod_nil, List.flatten_cons, List.flatten_nil, hnoG,
+      List.filter_cons, haMem, hbMem, hcPair, decide_true, decide_false, ite_true, ite_false,
+      not_true_eq_false, not_false_eq_true, hVL, hVR, hδ', hpair, pairSpinFactor, hA, hB, hC, hla,
+      hlb, one_mul, mul_one]
+    dsimp only [F, O, pathProd, e, j, i, gm, gp]
+    ring
+  have hphase (ρL ρR : Fin 4) :
+      U ρR * D4.γ v * V ρL =
+        (k.charge f : ℂ) ^ 2 • (D4.γ (basisSlot ρR) * D4.γ v * D4.γ (basisSlot ρL)) := by
+    simp only [U, V, Chain.sideConj, mul_one, smul_mul_assoc, mul_smul_comm, smul_smul,
+      map_mul, Complex.conj_I, Complex.conj_ofReal]
+    congr 1
+    ring_nf
+    norm_num [Complex.I_sq]
+  have hs := sum_born_photon_trace k v gm
+  simp only [diracSumPair, htrace, hphase, smul_mul_assoc, Matrix.trace_smul, smul_eq_mul]
+  simp only [mul_left_comm _ ((k.charge f : ℂ) ^ 2), ← mul_assoc _ _ (gp _ _),
+    ← Finset.sum_mul, ← Finset.mul_sum, ← mul_add]
+  have h := congrArg (fun z : ℂ => (k.charge f : ℂ) ^ 2 * z * gp (spinOf σ b) (spinOf σ a)) hs
+  linear_combination h
+
 open Polynomial in
 /-- **[P5.V.d1]** The exact chain coefficient is determined by its matrix entry at
 the same finite interpolation nodes used for the projected pieces. -/
@@ -883,6 +1101,366 @@ private theorem integrable_born_exact_cut_node {nf : ℕ} {Γ : CutGraph nf}
   simp only [F, spins, colors, CtGraphs.legMom, hφ]
   rfl
 
+set_option maxHeartbeats 1500000 in
+open _root_.DISFact.GE in
+/-- **[P5.V.d1]** The exact Born piece is integrable after finite interpolation
+of the one-cut matrix entries. -/
+private theorem integrable_born_exact_piece {nf : ℕ} {Γ : CutGraph nf}
+    (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0) (k : Kin nf) (R : MomentumRouting Γ)
+    (hT : k.T.CollinearScaling) (hq : k.q.plus < 0) (hqT : k.q.perp = 0)
+    (f : Fin nf) (a b c : Fin Γ.g.nH) (j₀ : Fin Γ.g.loops) (vT : Fin Γ.g.nV)
+    (hfind : ((List.finRange Γ.g.nV).find? fun w => Γ.g.kind w == .target) = some vT)
+    (hab : targetFactorEdges (Term.base k R) vT = [a, b])
+    (hta : Γ.g.kind (Γ.g.vtx a) = .target) (htb : Γ.g.kind (Γ.g.vtx b) = .target)
+    (hCL : Γ.g.kind (Γ.g.vtx c) = .current f)
+    (hpc : Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target)
+    (hCR : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .current f)
+    (hcut : Canon.isCut Γ c = true) (hcs : Γ.side (Γ.g.vtx c) = true)
+    (hsa : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true)
+    (hsb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
+    (hloop : ∀ i, i = j₀) (hreps : cutReps (Γ := Γ) = [c])
+    (ha : R.loopCoeff c j₀ = 1 ∨ R.loopCoeff c j₀ = -1) (heik : eikCoord R j₀ = false)
+    (hla : ∀ i, R.loopCoeff b i = -R.loopCoeff a i) (hqa : R.qCoeff b = -R.qCoeff a)
+    (hlc : ∀ i, R.loopCoeff a i = R.loopCoeff c i) (hqc : R.qCoeff a = R.qCoeff c + -1)
+    (j : Bool × ℕ) (hj : j.2 ∈ Finset.range (18 * [a, c, Γ.g.pair b].length + 1)) :
+    let t := Term.base k R
+    Integrable (fun ℓ : LoopMomenta Γ => (cutJac t ℓ : ℂ) *
+      splitPiece t [a, c, Γ.g.pair b] j (assembleD t 0 0 ℓ 0) 0) := by
+  intro t
+  have hne : R.loopCoeff c j₀ ≠ 0 := by rcases ha with h | h <;> simp [h]
+  have hs := solveLoops_eq_of_oneCut t c j₀ hloop hreps hne heik
+  let : Unique (Fin (cutReps (Γ := Γ)).length) :=
+    ⟨⟨⟨0, by simp [hreps]⟩⟩, fun i => Fin.ext (cutIdx_val_eq_zero c hreps i)⟩
+  have hmat : ∀ i i', cutMat t i i' = (R.loopCoeff c j₀ : ℝ) := by
+    intro i i'
+    simp only [cutMat, hs, cutIdx_val_eq_zero c hreps i',
+      cutReps_get_of_oneCut c hreps i]
+    rfl
+  have hJ (ℓ : LoopMomenta Γ) : cutJac t ℓ = LF.cutFactor (lfMom R k.q c ℓ).1 := by
+    rw [cutJac, show hardCutOf t = none from rfl, Matrix.det_unique, hmat,
+      Fintype.prod_subsingleton _ default]
+    simp only [reduceCtorEq, ite_false, cutReps_get_of_oneCut c hreps, lfMom]
+    rcases ha with h | h <;> simp [h, t, Term.base]
+  let S := [a, c, Γ.g.pair b]
+  let I := Finset.range (18 * S.length + 1)
+  let w (m : ℕ) := (Lagrange.basis I (fun i : ℕ => (i : ℂ)) m).coeff j.2
+  let pm : PhotonMode := if j.1 then .momenta else .metric
+  let C := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ)) *
+    (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ)
+  let A (σ : Assign Γ) (m : ℕ) (ℓ : LoopMomenta Γ) :=
+    (LF.cutFactor (lfMom R k.q c ℓ).1 : ℂ) *
+      (targetFactor t σ (assembleD t 0 0 ℓ 0) vT *
+        CtGraphs.photonChainMat m (cvec k.projectorP) (cvec (LF.onShell (lfMom R k.q c ℓ)))
+          pm (spinOf σ b) (spinOf σ a))
+  let B (σ : Assign Γ) (m : ℕ) := colorFactorD t σ * (k.charge f : ℂ) ^ 2 * w m
+  have hA (σ : Assign Γ) (m : ℕ) : Integrable (A σ m) :=
+    integrable_born_exact_cut_node k R hT hq hqT a b c j₀ vT hab hsa hsb hloop hreps ha
+      heik hla hqa hlc hqc σ m pm
+  have hI : Integrable (fun ℓ => C * ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+      ∑ m ∈ I, B σ m * A σ m ℓ) :=
+    (integrable_finsetSum _ fun σ _ =>
+      integrable_finsetSum I fun m _ => (hA σ m).const_mul (B σ m)).const_mul C
+  refine hI.congr (ae_of_all _ fun ℓ => ?_)
+  have hmom := (handbag_moms k R c a b j₀ hloop hreps ha heik hla hqa hlc hqc ℓ).1
+  have hc (σ : Assign Γ) (m : ℕ) :
+      chainMatTD t ⟨0, assembleD t 0 0 ℓ 0, 0, true⟩ 0 m pm S (spinOf σ)
+          (spinOf σ b) (spinOf σ a) =
+        (k.charge f : ℂ) ^ 2 * CtGraphs.photonChainMat m (cvec k.projectorP)
+          (cvec (LF.onShell (lfMom R k.q c ℓ))) pm (spinOf σ b) (spinOf σ a) := by
+    rw [(GE.born_cut_chain_matrices hD horder t f a b c hta htb hCL hpc hCR hcut hcs hsb
+      rfl _ 0 m pm _).1, Matrix.smul_apply, smul_eq_mul]
+    change _ * CtGraphs.photonChainMat _ _ (cvec ((Term.base k R).propMom c _)) _ _ _ = _
+    rw [hmom]
+    rfl
+  have hpiece : splitPiece t S j (assembleD t 0 0 ℓ 0) 0 =
+      C * ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+        colorFactorD t σ * targetFactor t σ (assembleD t 0 0 ℓ 0) vT *
+          chainCoeff t (assembleD t 0 0 ℓ 0) 0 pm S (spinOf σ) j.2 (spinOf σ b) (spinOf σ a) := by
+    have hfactor : t.factorTerm = t := Term.factorTerm_base k R
+    simp only [splitPiece, hfind, S, List.head?_cons, List.getLast?_cons_cons,
+      List.getLast?_singleton, Γ.g.pair_invol, hfactor]
+    rfl
+  change (C * ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+    ∑ m ∈ I, B σ m * A σ m ℓ) = (cutJac t ℓ : ℂ) * splitPiece t S j (assembleD t 0 0 ℓ 0) 0
+  rw [hpiece, hJ, mul_left_comm _ C, Finset.mul_sum]
+  congr 1
+  refine Finset.sum_congr rfl fun σ _ => ?_
+  rw [GE.chainCoeff_entry_eq_interp t _ 0 pm S (spinOf σ) _ _ hj, interpCoeff,
+    mul_assoc, mul_assoc, Finset.mul_sum, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun m _ => by rw [hc]; dsimp only [A, B, w]; ring
+
+set_option maxHeartbeats 500000 in
+open _root_.DISFact.GE _root_.DISFact.CtGraphs in
+/-- **[P5.V.d1]** The projected Born cut has a constant hard momentum, a target
+slice at the Bjorken plus fraction, and the exact minus-slope weight. -/
+private theorem born_projected_cut_kinematics {nf : ℕ} {Γ : CutGraph nf}
+    (k : Kin nf) (R : MomentumRouting Γ) (a b c : Fin Γ.g.nH)
+    (vT : Fin Γ.g.nV) (j₀ : Fin Γ.g.loops)
+    (hvT : Γ.g.kind vT = .target) (hta : Γ.g.vtx a = vT) (htb : Γ.g.vtx b = vT)
+    (hpa : Γ.g.vtx (Γ.g.pair a) ≠ vT) (htc : Γ.g.vtx c ≠ vT)
+    (hpc : Γ.g.vtx (Γ.g.pair c) ≠ vT)
+    (hloop : ∀ j, j = j₀) (hreps : cutReps (Γ := Γ) = [c])
+    (ha : R.loopCoeff c j₀ = 1 ∨ R.loopCoeff c j₀ = -1) (heik : eikCoord R j₀ = false)
+    (hla : ∀ i, R.loopCoeff b i = -R.loopCoeff a i) (hqa : R.qCoeff b = -R.qCoeff a)
+    (hlc : ∀ i, R.loopCoeff a i = R.loopCoeff c i) (hq0 : R.qCoeff a = 0)
+    (hq1 : R.qCoeff c = 1) (hqT : k.q.perp = 0) (hqFT : (factorKin k).q.perp = 0)
+    (ℓ : LoopMomenta Γ) :
+    let t := addPair (.quark a b) (kGluonsExcept {vT} ∅ (onShellHard (momProj {vT} (Term.base k R))))
+    let L := (hardMap t 0 0 ℓ 0).1
+    let p := lfMom R k.q c ℓ
+    let K : LC := ⟨-(factorKin k).q.plus, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ - k.q.minus, p.2⟩
+    t.vertexMom a L = K ∧ t.vertexMom b L = lcNeg K ∧
+      t.factorTerm.propMom c L = ⟨0, (factorKin k).q.minus, 0⟩ ∧
+      cutJac t ℓ = 1 ∧
+      (hardMap t 0 0 ℓ 0).2 =
+        Real.pi * (if 0 < (factorKin k).q.minus then 1 else 0) / |(factorKin k).q.minus| *
+          |‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| := by
+  intro t L p K
+  let q := (factorKin k).q
+  let α : ℝ := R.loopCoeff c j₀
+  have hn : R.loopCoeff c j₀ ≠ 0 := by rcases ha with h | h <;> simp [h]
+  have hα : α ≠ 0 := by dsimp [α]; exact_mod_cast hn
+  have habs : |α| = 1 := by rcases ha with h | h <;> simp [α, h]
+  have hna : R.loopCoeff a j₀ ≠ 0 := hlc j₀ ▸ hn
+  have hl : (List.finRange Γ.g.loops) = [j₀] := by
+    let : Unique (Fin Γ.g.loops) := ⟨⟨j₀⟩, hloop⟩
+    have hcard : Γ.g.loops = 1 := (Fintype.card_fin _).symm.trans Fintype.card_unique
+    exact List.ext_get (by simp [hcard]) fun n hn hn' =>
+      (hloop _).trans (hloop _).symm
+  have hj : t.hardPlus = some j₀ := by
+    have hw : ((List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target &&
+        R.loopCoeff h j₀ != 0) = true :=
+      List.any_eq_true.mpr ⟨a, List.mem_finRange _, by simp [hta, hvT, hna]⟩
+    simp only [t, addPair, kGluonsExcept, onShellHard, targetLoop, momProj, Term.base, hl,
+      List.find?_cons, hw]
+  have hin : j₀ ∈ inflowLoops R {vT} := by
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, Γ.g.pair a, ?_, ?_⟩
+    · simp [hardAttach, hpa, hta, Γ.g.pair_invol]
+    · exact (congrFun (R.pair_loop a) j₀).trans_ne (neg_ne_zero.mpr hna)
+  have hs {M : Type} [AddCommMonoid M] (g : Fin Γ.g.loops → M) : ∑ j, g j = g j₀ :=
+    Fintype.sum_eq_single j₀ (fun j h => (h (hloop j)).elim)
+  have hP (k' : Kin nf) (X : FullLoop Γ) :
+      (addPair (.quark a b) (kGluonsExcept {vT} ∅
+        (onShellHard (momProj {vT} (Term.base k' R))))).propMom c X =
+      ⟨α * (X j₀).plus + k'.q.plus, k'.q.minus, k'.q.perp⟩ := by
+    simp [Term.propMom, addPair, kGluonsExcept, onShellHard, momProj, Term.base, htc, hpc,
+      MomSub.apply, MomSub.comp, MomSub.id, CompScale.apply, hardSub, hin, hs, CompScale.collinear,
+      lineMomentum, lcAdd, zlin, lcZsmul, α, hq1]
+  have hPF (X : FullLoop Γ) :
+      t.factorTerm.propMom c X = ⟨α * (X j₀).plus + q.plus, q.minus, 0⟩ := by
+    change (addPair (.quark a b) (kGluonsExcept {vT} ∅
+      (onShellHard (momProj {vT} (Term.base (factorKin k) R))))).propMom c X = _
+    rw [hP, hqFT]
+  have hpC : plusCoeff t j₀ c = α := by
+    change ((addPair (.quark a b) (kGluonsExcept {vT} ∅
+      (onShellHard (momProj {vT} (Term.base k R))))).propMom c
+      (fun j => if j = j₀ then ⟨1, 0, 0⟩ else ⟨0, 0, 0⟩)).plus -
+      (t.propMom c (fun _ => ⟨0, 0, 0⟩)).plus = α
+    change ((t.propMom c _).plus - (t.propMom c _).plus) = _
+    simp only [t, hP, ite_true, mul_one, mul_zero, zero_add, add_sub_cancel_right]
+  obtain ⟨ix, hix⟩ := hardCut_isSome_of_oneCut t c hreps j₀ (hpC ▸ hα)
+  have hc := cutReps_get_of_oneCut c hreps ix
+  have hsl := solveLoops_eq_of_oneCut t c j₀ hloop hreps hn heik
+  have hcl : cutLoop t j₀ = true := by simp [cutLoop, hsl]
+  have hidx : (solveLoops t).idxOf j₀ < (cutReps (Γ := Γ)).length := by simp [hsl, hreps]
+  have hcutJac : cutJac t ℓ = 1 := by
+    let : Unique (Fin (cutReps (Γ := Γ)).length) := ⟨⟨ix⟩, fun j => Fin.ext
+      ((cutIdx_val_eq_zero c hreps j).trans (cutIdx_val_eq_zero c hreps ix).symm)⟩
+    rw [cutJac, Fintype.prod_subsingleton _ ix, Matrix.det_unique]
+    change (if hardCutOf t = some ix then 1 else _) * |cutMat t ix ix|⁻¹ = _
+    have ho : hardCutOf t = some ix := by simp [hardCutOf, hj, hix]
+    rw [if_pos ho]
+    simp only [cutMat, hsl, cutIdx_val_eq_zero c hreps ix, hc, List.getElem?_cons_zero, one_mul]
+    exact (congrArg Inv.inv habs).trans inv_one
+  have hsumMom (X : FullLoop Γ) :
+      lineMomentum R k.q c X = lcAdd (zlin (R.loopCoeff c) X) k.q := by
+    simp [lineMomentum, hq1, lcZsmul]
+  let E := assembleD t 0 0 ℓ 0
+  have hE : lineMomentum R k.q c E = LF.onShell p :=
+    lineMomentum_assembleD_of_oneCut t c j₀ hloop hreps hn heik 0 ℓ 0
+  have hEm : α * (E j₀).minus = ‖p.2‖ ^ 2 / 2 * p.1⁻¹ - k.q.minus := by
+    have h := congrArg LC.minus hE
+    simp only [hsumMom, lcAdd, zlin, lcZsmul, hs, LF.onShell, LF.onShellMinus] at h
+    dsimp only [α]
+    rw [eq_sub_iff_add_eq]
+    convert h using 1 <;> ring
+  have hEt : α • (E j₀).perp = p.2 := by
+    have h := congrArg LC.perp hE
+    simpa only [hsumMom, lcAdd, zlin, lcZsmul, hs, hqT, add_zero, LF.onShell] using h
+  have hAx (X : FullLoop Γ) : t.vertexMom a X = ⟨α * (X j₀).plus, α * (X j₀).minus,
+      α • (X j₀).perp⟩ := by
+    simp [t, Term.vertexMom, addPair, kGluonsExcept, onShellHard, momProj, Term.base,
+      hta, MomSub.id_apply, lineMomentum, lcAdd, zlin, lcZsmul, hs, α, hlc, hq0]
+  have hBx (X : FullLoop Γ) : t.vertexMom b X = lcNeg (t.vertexMom a X) := by
+    have hv (e : Fin Γ.g.nH) (he : Γ.g.vtx e = vT) :
+        t.vertexMom e X = lineMomentum R k.q e X := by
+      simp [t, Term.vertexMom, addPair, kGluonsExcept, onShellHard, momProj, Term.base, he,
+        MomSub.id_apply]
+    rw [hv a hta, hv b htb]
+    exact lineMomentum_of_neg R k.q b a hla hqa X
+  have hL0 : t.factorTerm.propMom c
+      (Function.update E j₀ ⟨0, (E j₀).minus, (E j₀).perp⟩) = ⟨q.plus, q.minus, 0⟩ := by
+    rw [hPF, Function.update_self]
+    simp
+  have hmap : L j₀ = ⟨-q.plus / α, (E j₀).minus, (E j₀).perp⟩ := by
+    simp only [L, hardMap, hj, hix, hc, ← show E = assembleD t 0 0 ℓ 0 from rfl,
+      hL0, hpC, norm_zero, zero_pow, OfNat.ofNat_ne_zero, mul_zero, sub_zero, zero_div,
+      zero_sub, Function.update_self]
+  have hLplus : α * (L j₀).plus = -q.plus := by
+    rw [hmap, ← mul_div_assoc, mul_comm α, mul_div_cancel_right₀ _ hα]
+  have hK : t.vertexMom a L = K := by
+    rw [hAx, hLplus, hmap]
+    exact congrArg₂ (LC.mk (-q.plus)) hEm hEt
+  refine ⟨hK, (hBx L).trans (congrArg lcNeg hK), ?_, hcutJac, ?_⟩
+  · rw [hPF, hLplus, neg_add_cancel]
+  have hSlope : ∀ ix', cutSlope t 0 0 E j₀ ix' = ‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹) := by
+    intro ix'
+    rw [cutSlope_of_oneCut t c j₀ hloop hreps hn heik E ix']
+    simp only [cutTarget, show t.route = R from rfl, show t.kin = k from rfl, hE, LF.onShell,
+      LF.onShellMinus, mul_zero, sub_zero]
+    ring
+  simp only [hardMap, hj, hix, hc, ← show E = assembleD t 0 0 ℓ 0 from rfl, hL0,
+    hpC, hcl, hidx, dite_true, hSlope, ← show α = (t.route.loopCoeff c j₀ : ℝ) from rfl,
+    habs, one_mul]
+  ring
+
+open _root_.DISFact.GE in
+/-- **[P5.V.d1]** A fixed-spin and fixed-colour target slice is integrable with
+the Born cut-slope weight. -/
+private theorem integrable_projected_cut_assignment {nf : ℕ} (k : Kin nf)
+    (hT : k.T.CollinearScaling) (l r : FieldKind nf)
+    (spins : ∀ j : Fin 2, (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.spinIdx)
+    (colors : ∀ j : Fin 2, (([(l, true), (r, false)] : List (FieldKind nf × Bool)).get j).1.colorIdx)
+    {A : ℝ} (hA : 0 < A) (hAP : A < k.T.Pplus) (c : ℝ) :
+    let U (m : ℝ) (v : EuclideanSpace ℝ (Fin 2)) :=
+      k.T.amp [(l, true), (r, false)] ![⟨A, m, v⟩, ⟨A, m, v⟩] spins colors
+    Integrable (fun p : LF.Momentum =>
+      ((|‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| : ℝ) : ℂ) * U (‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c) p.2) := by
+  intro U
+  let legs := [(l, true), (r, false)]
+  have hks (m : LC) (j : Fin 2) : (![m, m] : Fin 2 → LC) j = m := by fin_cases j <;> rfl
+  have hP := k.T.Pplus_pos
+  have h0 : 0 < A / k.T.Pplus := div_pos hA hP
+  have h1 : A / k.T.Pplus < 1 := (div_lt_one hP).2 hAP
+  let δ := min (A / k.T.Pplus) (1 - A / k.T.Pplus) / 2
+  have hδ : 0 < δ := half_pos (lt_min h0 (by linarith))
+  have hδL : δ ≤ A / k.T.Pplus := by
+    dsimp [δ]; linarith [min_le_left (A / k.T.Pplus) (1 - A / k.T.Pplus)]
+  have hδR : A / k.T.Pplus ≤ 1 - δ := by
+    dsimp [δ]; linarith [min_le_right (A / k.T.Pplus) (1 - A / k.T.Pplus)]
+  have hU : Continuous (Function.uncurry U) := by
+    refine continuous_iff_continuousAt.2 fun z₀ => ?_
+    apply CtGraphs.continuousAt_amp_of_holder hT legs spins colors
+      (fun z : ℝ × EuclideanSpace ℝ (Fin 2) => ![(⟨A, z.1, z.2⟩ : LC), ⟨A, z.1, z.2⟩]) z₀
+      ?_ hδ (Eventually.of_forall fun z =>
+        CtGraphs.interiorConserving_two_leg_handbag k.T l r ⟨A, z.1, z.2⟩ hδL hδR hA)
+    have hd : Continuous (fun z : ℝ × EuclideanSpace ℝ (Fin 2) =>
+        k.T.collinearDist (legs := legs)
+          ![(⟨A, z.1, z.2⟩ : LC), ⟨A, z.1, z.2⟩]
+          ![(⟨A, z₀.1, z₀.2⟩ : LC), ⟨A, z₀.1, z₀.2⟩]) := by
+      simp only [TargetSubgraph.collinearDist, legs, List.length_cons, List.length_nil, hks,
+        Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+      fun_prop
+    simpa [TargetSubgraph.collinearDist] using hd.tendsto z₀
+  obtain ⟨η, _, _, hdec⟩ := hT.decay
+  obtain ⟨C, hC⟩ := hdec legs spins colors 2
+  let W := (|A / k.T.Pplus| ^ (1 - η)) ^ 2
+  have hW : 0 < W := by dsimp [W]; positivity
+  refine CtGraphs.integrable_slope_slice_of_decay hU.measurable hA k.T.m_pos.ne'
+    (C := max C 0 / W) (by positivity) (fun m v => ?_) c
+  have hm := hC ![⟨A, m, v⟩, ⟨A, m, v⟩]
+  simp only [legs, TargetSubgraph.decayWeight, List.length_cons, List.length_nil, hks,
+    Finset.prod_const, Finset.card_univ, Fintype.card_fin] at hm
+  have hd : LC.dot ⟨A, m, v⟩ ⟨A, m, v⟩ = 2 * A * m - ‖v‖ ^ 2 := by
+    simp only [LC.dot, real_inner_self_eq_norm_sq]; ring
+  rw [hd] at hm
+  rw [div_mul_eq_mul_div, le_div_iff₀ hW, mul_comm]
+  exact hm.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _))
+
+set_option maxHeartbeats 400000 in
+open _root_.DISFact.GE _root_.DISFact.CtGraphs in
+/-- **[P5.V.d1]** The projected target factor times its slope is integrable
+in the original loop variables, for each assignment separately. -/
+private theorem integrable_born_projected_target {nf : ℕ} {Γ : CutGraph nf}
+    (t : Term Γ) (k : Kin nf) (R : MomentumRouting Γ) (hkin : t.kin = k)
+    (hT : k.T.CollinearScaling) (a b c : Fin Γ.g.nH) (j₀ : Fin Γ.g.loops) (vT : Fin Γ.g.nV)
+    (hab : targetFactorEdges t vT = [a, b]) (hblob : t.blobMap = none)
+    (hsa : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true)
+    (hsb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
+    (hloop : ∀ j, j = j₀) (ha : R.loopCoeff c j₀ ≠ 0)
+    {A : ℝ} (hA : 0 < A) (hAP : A < k.T.Pplus)
+    (hmom : ∀ ℓ, let L := (hardMap t 0 0 ℓ 0).1
+      let p := lfMom R k.q c ℓ
+      let K : LC := ⟨A, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ - k.q.minus, p.2⟩
+      t.vertexMom a L = K ∧ t.vertexMom b L = lcNeg K)
+    (σ : Assign Γ) :
+    Integrable (fun ℓ : LoopMomenta Γ =>
+      (let p := lfMom R k.q c ℓ
+       ((|‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| : ℝ) : ℂ)) *
+        targetFactor t σ (hardMap t 0 0 ℓ 0).1 vT) := by
+  let sa := Γ.side (Γ.g.vtx (Γ.g.pair a))
+  let sb := Γ.side (Γ.g.vtx (Γ.g.pair b))
+  have key (s₁ s₂ : Bool) (h₁ : sa = s₁) (h₂ : sb = s₂) (ℓ : LoopMomenta Γ) :
+      (let p := lfMom R k.q c ℓ
+       ((|‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| : ℝ) : ℂ)) *
+        targetFactor t σ (hardMap t 0 0 ℓ 0).1 vT =
+      let p := lfMom R k.q c ℓ
+      let K : LC := ⟨A, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ - k.q.minus, p.2⟩
+      ((|‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| : ℝ) : ℂ) *
+        k.T.amp [(Γ.g.field a, s₁), (Γ.g.field b, s₂)]
+          ![if s₁ then K else lcNeg K, if s₂ then lcNeg K else lcNeg (lcNeg K)]
+          (Fin.cons (σ a).1 (Fin.cons (σ b).1 finZeroElim))
+          (Fin.cons (toColorIdx _ (σ a).2) (Fin.cons (toColorIdx _ (σ b).2) finZeroElim)) := by
+    subst s₁; subst s₂
+    rw [targetFactor, hab, targetFactorOn_pair_of t hblob, hkin, (hmom ℓ).1, (hmom ℓ).2]
+  let F (p : LF.Momentum) :=
+    let K : LC := ⟨A, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ - k.q.minus, p.2⟩
+    ((|‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| : ℝ) : ℂ) *
+      k.T.amp [(Γ.g.field a, true), (Γ.g.field b, false)] ![K, K]
+        (Fin.cons (σ a).1 (Fin.cons (σ b).1 finZeroElim))
+        (Fin.cons (toColorIdx _ (σ a).2) (Fin.cons (toColorIdx _ (σ b).2) finZeroElim))
+  have hF : Integrable F := by
+    simpa only [F, sub_eq_add_neg] using integrable_projected_cut_assignment k hT
+      (Γ.g.field a) (Γ.g.field b)
+      (Fin.cons (σ a).1 (Fin.cons (σ b).1 finZeroElim))
+      (Fin.cons (toColorIdx _ (σ a).2) (Fin.cons (toColorIdx _ (σ b).2) finZeroElim))
+      hA hAP (-k.q.minus)
+  have ha' : (R.loopCoeff c j₀ : ℝ) ≠ 0 := by exact_mod_cast ha
+  refine (integrable_comp_affine_loop j₀ hloop F hF ha'
+    ((R.qCoeff c : ℝ) • (k.q.plus, k.q.perp))).congr (ae_of_all _ fun ℓ => ?_)
+  rw [← lfMom_eq R k.q c j₀ hloop, key true false hsa hsb]
+  simp only [F, ite_true, Bool.false_eq_true, ite_false, lcNeg_lcNeg_eq]
+
+open _root_.DISFact.GE in
+/-- **[P5.V.d1]** Fixed projected photon matrices and the slope control every
+interpolation coefficient of a pair-projected Born cut. -/
+private theorem integrable_born_projected_piece {nf : ℕ} {Γ : CutGraph nf}
+    (t : Term Γ) (vT : Fin Γ.g.nV) (j : Bool × ℕ)
+    (S : LoopMomenta Γ → ℝ) (C : ℝ) (W : ℕ → Assign Γ → ℂ)
+    (hJ : ∀ ℓ, (hardMap t 0 0 ℓ 0).2 = C * S ℓ)
+    (hI : ∀ σ : Assign Γ, Integrable (fun ℓ : LoopMomenta Γ =>
+      (S ℓ : ℂ) * targetFactor t σ (hardMap t 0 0 ℓ 0).1 vT))
+    (hmode : ∀ (m : ℕ) (ℓ : LoopMomenta Γ),
+      ppModeD t ⟨0, (hardMap t 0 0 ℓ 0).1, 0, true⟩ 0 (if j.1 then .momenta else .metric) m =
+        ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+          W m σ * targetFactor t σ (hardMap t 0 0 ℓ 0).1 vT) :
+    Integrable (fun ℓ : LoopMomenta Γ =>
+      ((hardMap t 0 0 ℓ 0).2 : ℂ) * regionPiece t j (hardMap t 0 0 ℓ 0).1 0) := by
+  let N := Finset.range (ppDeg t + 1)
+  let w (m : ℕ) := (Lagrange.basis N (fun i : ℕ => (i : ℂ)) m).coeff j.2
+  have h : Integrable (fun ℓ : LoopMomenta Γ => (C : ℂ) * ∑ m ∈ N, ∑ σ ∈
+      Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+        (W m σ * w m) * ((S ℓ : ℂ) * targetFactor t σ (hardMap t 0 0 ℓ 0).1 vT)) :=
+    (integrable_finsetSum N fun m _ =>
+      integrable_finsetSum _ fun σ _ => (hI σ).const_mul (W m σ * w m)).const_mul C
+  refine h.congr (ae_of_all _ fun ℓ => ?_)
+  simp only [regionPiece_eq_sum, hJ, Complex.ofReal_mul, hmode, mul_assoc (C : ℂ), Finset.mul_sum,
+    Finset.sum_mul]
+  congr 1
+  refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun σ _ => ?_
+  dsimp only [w, N]
+  ring
+
 /-- **[P5.V.d1]** A DIS remainder term with a vanishing witness factor has zero 4-d and
 dim-reg values, including the UV subtractions. -/
 private theorem tendsto_spacelikeWitness_zero_term (ct : CounterTerms th.nf) (f : Fin th.nf)
@@ -1092,8 +1670,32 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder (ren : MSbarScheme th radialD
             rfl
           have hmap (ℓ) : GE.hardMap t 0 0 ℓ 0 = (GE.assembleD t 0 0 ℓ 0, 1) :=
             GE.hardMap_of_none t (by rw [htbase]; rfl) _ _ _ _
-          -- Sum the integrable exact cut contractions at the interpolation nodes.
-          sorry
+          have hp : t.pairProj = [] := by rw [htbase]; rfl
+          obtain ⟨a, b, c, j₀, _, hab, _, _, hsa, hsb, hta, htb, hCL, hCR, hpc, hcut, hcs,
+            hloop, hreps, ha, heik, hla, hqa, hlc, hqc, hpath⟩ :=
+            GE.born_witness_cut_data hD hborn t f ((hvT vT).mpr rfl) hlegs
+          have hfind : ((List.finRange G.nV).find? fun w => G.kind w == .target) = some vT := by
+            cases he : ((List.finRange G.nV).find? fun w => G.kind w == .target) with
+            | none =>
+              have hn := List.find?_eq_none.mp he vT (List.mem_finRange _)
+              exact (by simpa using hn : G.kind vT ≠ .target).elim ((hvT vT).mpr rfl)
+            | some w => exact congrArg some ((hvT w).mp (by simpa using List.find?_some he))
+          have hhs : hs = [a, c, G.pair b] := by simp [hs, hpath hpdf hp]
+          refine ⟨?_, fun hn => (hn hp).elim⟩
+          intro j hj
+          have hj' : j.2 ∈ Finset.range (18 * [a, c, G.pair b].length + 1) := by
+            simpa only [J, Finset.mem_product, Finset.mem_univ, true_and, hp, ite_true, hhs] using hj
+          have hI : Integrable (fun ℓ => (GE.cutJac t ℓ : ℂ) *
+              GE.splitPiece t [a, c, G.pair b] j (GE.assembleD t 0 0 ℓ 0) 0) := by
+            rw [htbase]
+            rw [htbase] at hab ha heik hla hqa hlc hqc
+            exact integrable_born_exact_piece hD hborn _
+              R (spacelikeQuarkTarget_collinearScaling th.nf f)
+              (CtGraphs.disKin_q_plus_neg ren.ct _ i Q μr x.2.1) rfl f a b c j₀ vT hfind
+              hab (hta ▸ (hvT vT).mpr rfl) (htb ▸ (hvT vT).mpr rfl) hCL hpc hCR hcut hcs
+              hsa hsb hloop hreps ha heik hla hqa hlc hqc j hj'
+          refine (hI.const_mul (((2 * Real.pi : ℂ) ^ (4 * G.loops))⁻¹)).congr (ae_of_all _ fun ℓ => ?_)
+          simp only [F, piece, hp, ite_true, hhs, hmap, Complex.ofReal_one, one_mul, mul_assoc]
         · let u := { t with pairProj := [] }
           obtain ⟨a, b, c, j₀, _, hab, haf, hbf, hsa, hsb, hta, htb, hCL, hCR, hpc, hcut, hcs,
               hloop, hreps, ha, heik, hla, hqa, hlc, hqc, hchain⟩ :=
@@ -1184,8 +1786,94 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder (ren : MSbarScheme th radialD
           have hmode L d pm := GE.ppModeD_born_eq_trace hD hborn t f a b c vT
             (by rw [hta, (hvT vT).mpr rfl]) (by rw [htb, (hvT vT).mpr rfl]) haf hne
             hCL hpc hCR hcut hcs hsb hIns hpair hPairChain hfind L 0 d pm
-          -- Use hmode at the interpolation nodes and establish the four-dimensional trace.
-          sorry
+          have hlegs' : GE.targetFactorEdges t vT = [a, b] := hab
+          have hroute : t.route = R := by rw [htproj]; rfl
+          have hk' : t.kin = b₀.kin := by rw [htproj]; rfl
+          rw [hroute] at ha heik hla hqa hlc hqc
+          have hq0 : R.qCoeff a = 0 :=
+            GE.routing_qAvoids_regionUnion hD (by omega) R hR a
+              ((CutGraph.mem_regionUnion _).mpr ⟨r, by rw [hta, hA r]; simp⟩)
+          have hq1 : R.qCoeff c = 1 := by omega
+          have hkt := born_projected_cut_kinematics b₀.kin R a b c vT j₀
+            ((hvT vT).mpr rfl) hta htb
+            (fun he => hD.wf.no_target_selfloop a (hta ▸ (hvT vT).mpr rfl) (he ▸ (hvT vT).mpr rfl))
+            (fun he => by rw [he, (hvT vT).mpr rfl] at hCL; cases hCL)
+            (fun he => hpc (he ▸ (hvT vT).mpr rfl))
+            hloop hreps ha heik hla hqa hlc hq0 hq1 rfl rfl
+          have hkine (ℓ) :
+              let L := (GE.hardMap t 0 0 ℓ 0).1
+              let p := GE.lfMom R b₀.kin.q c ℓ
+              let q := CtGraphs.factorKin b₀.kin |>.q
+              let K : LC := ⟨-q.plus, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ - b₀.kin.q.minus, p.2⟩
+              t.vertexMom a L = K ∧ t.vertexMom b L = GE.lcNeg K ∧
+                t.factorTerm.propMom c L = ⟨0, q.minus, 0⟩ ∧ GE.cutJac t ℓ = 1 ∧
+                (GE.hardMap t 0 0 ℓ 0).2 =
+                  Real.pi * (if 0 < q.minus then 1 else 0) / |q.minus| *
+                    |‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| := by
+            rw [htproj]
+            exact hkt ℓ
+          have hqmem := CtGraphs.factorKin_neg_q_plus_mem b₀.kin x.2.1 x.2.2
+          have hI (σ : GE.Assign (⟨G, s⟩ : CutGraph th.nf)) :=
+            integrable_born_projected_target t b₀.kin R hk'
+              (spacelikeQuarkTarget_collinearScaling th.nf f) a b c j₀ vT hlegs'
+              (by rw [htproj]; rfl) hsa hsb hloop (by rcases ha with h | h <;> simp [h])
+              hqmem.1 hqmem.2 (fun ℓ => ⟨(hkine ℓ).1, (hkine ℓ).2.1⟩) σ
+          have hn : t.pairProj ≠ [] := by rw [hpair]; exact List.cons_ne_nil _ _
+          refine ⟨?_, ?_⟩
+          · intro j _
+            let q := (CtGraphs.factorKin b₀.kin).q
+            let pm : GE.PhotonMode := if j.1 then .momenta else .metric
+            let S (ℓ : LoopMomenta (⟨G, s⟩ : CutGraph th.nf)) :=
+              let p := GE.lfMom R b₀.kin.q c ℓ
+              |‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)|
+            let C := Real.pi * (if 0 < q.minus then 1 else 0) / |q.minus|
+            let gp := (1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩)
+            let gm := (1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨1, 0, 0⟩)
+            let W (m : ℕ) (σ : GE.Assign (⟨G, s⟩ : CutGraph th.nf)) :=
+              let k := t.factorTerm.kin
+              let M := (k.charge f : ℂ) ^ 2 • CtGraphs.photonChainMat m (GE.cvec k.projectorP)
+                (GE.cvec ⟨0, q.minus, 0⟩) pm
+              (1 / ((Nat.factorial G.nV : ℂ) * (Nat.factorial G.nH : ℂ))) *
+                (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ GE.closedFermionLoops (Γ := ⟨G, s⟩) *
+                (GE.colorFactorD t.factorTerm σ *
+                  (Matrix.trace (M * gm) * gp (GE.spinOf σ b) (GE.spinOf σ a)))
+            have hInt := integrable_born_projected_piece t vT j S C W
+              (fun ℓ => (hkine ℓ).2.2.2.2) hI (fun m ℓ => by
+                rw [hmode]
+                simp only [(hkine ℓ).2.2.1, Finset.mul_sum]
+                exact Finset.sum_congr rfl fun σ _ => by dsimp only [W, gp, gm, pm]; ring)
+            refine (hInt.const_mul (((2 * Real.pi : ℂ) ^ (4 * G.loops))⁻¹)).congr (ae_of_all _ fun ℓ => ?_)
+            simp only [F, piece, hn, ite_false, (hkine ℓ).2.2.2.1, Complex.ofReal_one, mul_one]
+          · intro _
+            refine ae_of_all _ fun ℓ => termEvalDAt_zero_eq_termEvalAt t (fun L η => ?_) ℓ 0
+            have hta' : G.kind (G.vtx a) = .target := hta ▸ (hvT vT).mpr rfl
+            have htb' : G.kind (G.vtx b) = .target := htb ▸ (hvT vT).mpr rfl
+            have hnp : a ≠ G.pair b := fun he => hD.wf.no_target_selfloop b htb' (he ▸ hta')
+            have hqA : (G.field a).quarkLike := by simp [haf, FieldKind.quarkLike]
+            have hqB : (G.field b).quarkLike := by simp [hbf, FieldKind.quarkLike]
+            let uF := { t.factorTerm with pairProj := [] }
+            have hoc : GE.openChain uF = some [a, c, G.pair b] := hOpen
+            obtain ⟨hss, he⟩ := GE.openChains_of_lowOrder hD (by omega) hbub uF rfl hpdf
+            have hchains : GE.openChains uF = some [[a, c, G.pair b]] :=
+              he.trans (congrArg some (GE.openChains_eq_single_of_openChain hD (by omega) he hoc))
+            have hmodeη (pm : GE.PhotonMode) :
+                GE.ppModeD t ⟨0, L, 0, true⟩ η pm 4 = GE.ppModeD t ⟨0, L, 0, true⟩ 0 pm 4 := by
+              have eqMode (n : ℝ) := GE.ppModeD_born_eq_trace hD hborn t f a b c vT hta' htb'
+                haf hne hCL hpc hCR hcut hcs hsb hIns hpair hPairChain hfind L n 4 pm
+              exact (eqMode η).trans (eqMode 0).symm
+            rw [GE.preIntegrandD_eq_PPD t hpdf hn, GE.preIntegrandPPD_eq_modes,
+              GE.preIntegrand_eq_colorSplit_pair hD (by omega) t hpdf hpair hqA hqB hne hnp hfind,
+              hmodeη .metric, hmodeη .momenta, hmode L 4 .metric, hmode L 4 .momenta]
+            dsimp only
+            simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+            refine Finset.sum_congr rfl fun σ hσ => ?_
+            by_cases hc : GE.colorFactorD t.factorTerm σ = 0
+            · simp [hc]
+            · rw [GE.born_projected_dirac_sum hD hborn hbub t.factorTerm f a b c
+                hchains hta' htb' haf hbf hCL hCR hcut hcs hsb hIns hpair σ
+                (Finset.mem_filter.mp hσ).2 hc L η]
+              dsimp only
+              ring
       have hb : ∀ᵐ ℓ, GE.termEvalDAt t false 0 0 ℓ 0 0 = GE.termEvalAt t ℓ 0 := by
         by_cases hp : t.pairProj = []
         · exact ae_of_all _ (hb_exact hp)
