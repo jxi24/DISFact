@@ -469,6 +469,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h268 | `DISFact.GE.diracBodyPair` | `DISFact/Assembly/LowOrderChainBridge.lean` | def | def |  |
 | R.15c.1.h268 | `DISFact.GE.diracSumPair` | `DISFact/Assembly/LowOrderChainBridge.lean` | def | def |  |
 | R.15c.1.h268 | `DISFact.GE.preIntegrand_eq_colorSplit_pair` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h269 | `DISFact.GE.diracBodyPair_openChains` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h270 | `DISFact.GE.sum_freeSet_projected_paths` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
 | R.15c.1.h222 | `DISFact.GE.walkQuark_vtx_ne_target` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h227 | `DISFact.GE.openChains_mem_walk` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h227 | `DISFact.GE.openChains_tail_ne_target` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
