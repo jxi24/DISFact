@@ -76,3 +76,4 @@ B70 | decided (A) | B68 (A) changes the projected current-counterterm hard trace
 B71 | decided (A) | The generic flat current-vertex bridge [R.15c.1.h164] uses the massive projector in momentum mode even for leading-power terms | NOTES/blockers/B71.md
 R13 | work note | R.13 and R.14 PDF renormalization proofs and build checkpoint | NOTES/blockers/R13.md
 B72 | decided (B) | B70 projected closed forms preserve exact target momenta for canonical routes, but arbitrary routes may carry the projected photon through the target | NOTES/blockers/B72.md
+B73 | open | R.15c.1 per-term route: H3 allows nonintegrable zero-plus slices and an interior uncut-quark pole in the exact target-gluon term | NOTES/blockers/B73.md
