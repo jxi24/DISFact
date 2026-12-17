@@ -78,3 +78,4 @@ R13 | work note | R.13 and R.14 PDF renormalization proofs and build checkpoint 
 B72 | decided (B) | B70 projected closed forms preserve exact target momenta for canonical routes, but arbitrary routes may carry the projected photon through the target | NOTES/blockers/B72.md
 B74 | decided-work-open (A) | P4.h8: pdfChain discards all odd-degree targets at order one, and the projected DIS target gluon entry ignores its K mark | NOTES/blockers/B74.md
 B76 | decided-work-open (A) | P4.h8: the order-one Wilson segment denominator and the DIS Ward denominator have distinct poles at positive x | NOTES/blockers/B76.md
+B78 | open | B76 (A) invalidates the routed-momentum premises of the two [G.38.E63] Wilson-product lemmas | NOTES/blockers/B78.md
