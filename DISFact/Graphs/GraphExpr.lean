@@ -3004,6 +3004,25 @@ noncomputable def tgtGluonEntry (μT : Fin Γ.g.nH → Fin 4) (h : Fin Γ.g.nH) 
   let e : GEnd := .lin [(1, [Chain.Atom.vec (Chain.basisSlot (μT hT))])]
   (h, (1, e, e))
 
+/-- **[GE.E24m]** On a K-marked target gluon the hard end receives the slash of its
+projected momentum. The coefficient contracts the target's covariant slot with `n` and
+divides by `n·k`, using the same momentum `k` as in the slash. The target leg carries no
+propagator (Q-G4). Without a hard-end mark the entry is the ordinary target slot. -/
+noncomputable def tgtGluonKEntry (t : Term Γ) (H : HardSplit Γ)
+    (μT : Fin Γ.g.nH → Fin 4) (h : Fin Γ.g.nH) : Fin Γ.g.nH × (ℂ × GEnd × GEnd) :=
+  let targetFirst := Γ.g.kind (Γ.g.vtx h) == .target
+  let hT := if targetFirst then h else Γ.g.pair h
+  let hH := if targetFirst then Γ.g.pair h else h
+  match t.gnum hH with
+  | .kGluon =>
+    let k := t.vertexMom hH H.loops
+    let slot := Chain.basisSlot (μT hT)
+    let c := DiracModel4.g (cvec wilsonDir) slot / (LC.dot wilsonDir k : ℂ)
+    let eT : GEnd := .lin [(1, [Chain.Atom.vec slot])]
+    let eH : GEnd := .lin [(1, [Chain.Atom.vec (cvec k)])]
+    if targetFirst then (h, (c, eT, eH)) else (h, (c, eH, eT))
+  | _ => tgtGluonEntry μT h
+
 /-- **[GE.E24l] Dirac matrix of the chain with target gluon legs** (B60 (a), project lead
 2026-12-08): as [GE.E24e], summing over the gluon terms [GE.E23a] of the inner gluon lines
 [GE.E24k] only; each target gluon line [GE.E24j] enters with its fixed entry [GE.E24m] for the
@@ -3017,6 +3036,18 @@ noncomputable def chainMatTD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : �
 
 /-! ### PDF terms in `d` dimensions (quark and antiquark operators; Q7, Q-G8, B22 (a)) -/
 
+/-- **[GE.E32]** The additional target supported at order one has a quark, an antiquark
+and one gluon attached outside the target (B74 (A)). -/
+def pdfThreeLegTarget (vT : Fin Γ.g.nV) : Bool :=
+  let hs := hList Γ vT
+  Γ.g.gPower == 1 && hs.length == 3 &&
+    hs.all (fun h => match Γ.g.field h with
+      | .quark _ | .antiquark _ | .gluon => true
+      | _ => false) &&
+    hs.any (fun h => match Γ.g.field h with | .quark _ => true | _ => false) &&
+    hs.any (fun h => match Γ.g.field h with | .antiquark _ => true | _ => false) &&
+    hs.any (fun h => Γ.g.field h == .gluon && Γ.g.vtx (Γ.g.pair h) != vT)
+
 /-- **[GE.E32] The quark chain of a PDF term:** `(hs₁, hs₂, s)`.
 * `hs₁` is the fermion flow from the target's quark leg to the first operator vertex `v₁` it
   reaches. For a quark operator `v₁` is the left operator (its parton half-edge is `a.dual`, so the
@@ -3028,8 +3059,9 @@ noncomputable def chainMatTD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : �
 The operator's `γ⁺/2` joins the two pieces [GE.E32c] as
 `(γ⁺/2)[row at v₂'s outgoing quark, column at the quark entering v₁]`. This is [GE.E13a]'s
 `(γ⁺/2)[hR, hL]` for a quark and `s · (γ⁺/2)[hL, hR]` for an antiquark.
-`none` outside the scope: not a PDF term, the gluon operator (TODO), a target with other than two
-legs, pair projections, other than two operator vertices, walks that do not end at an operator of
+`none` outside the scope: not a PDF term, the gluon operator (TODO), a target with neither two legs
+nor the order-one shape [GE.E32] `pdfThreeLegTarget`, pair projections, other than two operator vertices,
+walks that do not end at an operator of
 parton `a` and at the target, or a vertex that is neither the target, an operator, an eikonal
 vertex, nor a `qqg` vertex on the chain. -/
 def pdfChain (t : Term Γ) : Option (List (Fin Γ.g.nH) × List (Fin Γ.g.nH) × ℂ) :=
@@ -3056,7 +3088,8 @@ def pdfChain (t : Term Γ) : Option (List (Fin Γ.g.nH) × List (Fin Γ.g.nH) ×
             match Γ.g.kind v with
             | .qqg _ => true
             | _ => false
-          if (hList Γ vT).length == 2 && t.pairProj.isEmpty && ops.length == 2 &&
+          if ((hList Γ vT).length == 2 || pdfThreeLegTarget vT) &&
+              t.pairProj.isEmpty && ops.length == 2 &&
               Γ.g.kind v1 == .pdfOp a && Γ.g.kind v2 == .pdfOp a &&
               Γ.g.kind (Γ.g.vtx (Γ.g.pair (hs2.getLast?.getD g0))) == .target &&
               (List.finRange Γ.g.nV).all (fun v => Γ.g.kind v == .target || isPdfOp v ||
@@ -3128,6 +3161,15 @@ noncomputable def pdfMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
   flatMatD H d (((gluonReps (Γ := Γ)).map fun h =>
       (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (pdfLineD t H η hs₁ hs₂ s))
 
+/-- **[GE.E26a]** The three-leg PDF matrix uses the unamputated target gluon slot in both
+the quark-gluon and Wilson-line vertices (Q-G4, Q7, B74 (A)). -/
+noncomputable def pdfTargetMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
+    (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ) (μT : Fin Γ.g.nH → Fin 4) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  flatMatD H d (((innerGluonReps (Γ := Γ)).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap fun ch =>
+        pdfLineD t H η hs₁ hs₂ s (ch ++ (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT)))
+
 /-- **[GE.E25] Colour factor** of an index assignment (colour part only): the colour matrices of
 the vertices from `lineRule` (row = outgoing quark), and `δ`s along quark, gluon, ghost and eikonal lines.
 PDF graphs (Q7, as in [GE.E9]): an operator vertex gives the `δ` between its parton and its Wilson
@@ -3188,7 +3230,8 @@ instance (σ : Assign Γ) : Decidable (tgtSpinOnly σ) := by
 the labelling factor, the sign of closed fermion loops, the eikonal propagators [GE.E32d], and the
 sum over colour assignments and the target's Dirac indices of
 `colour × T.amp × M[row at the end of hs₂, column at the start of hs₁]`, `M` the PDF chain
-[GE.E32f]. As in four dimensions ([GE.E13]): no `1/(4π)` and no photon weights (Agent H's Born
+[GE.E32f], using the same assignment's unamputated gluon slot on the three-leg target. As in four
+dimensions ([GE.E13]): no `1/(4π)` and no photon weights (Agent H's Born
 ledger). `0` outside the scope of [GE.E32]. -/
 noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   match pdfChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
@@ -3198,10 +3241,12 @@ noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (
       let tE := t
       let t := t.factorTerm
       let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
-      let M : Matrix (Fin 4) (Fin 4) ℂ := pdfMatD t H η d hs₁ hs₂ s
       let hT := Γ.g.pair hk
       label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * eikLinesD t H η *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+          let M := if pdfThreeLegTarget vT then
+              pdfTargetMatD t H η d hs₁ hs₂ s (fun h => spin4 (Γ.g.field h) (σ h).1)
+            else pdfMatD t H η d hs₁ hs₂ s
           colorFactorD t σ * targetFactor tE σ H.loops vT *
             M (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
     | _, _ => 0
@@ -3427,12 +3472,12 @@ noncomputable def pairHardLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (pm 
     ((((chainElemsD t H η pm hs ch).drop 1).dropLast).foldr fmul fone)
 
 /-- **[GE.E24x] Dirac matrix of the hard part of a chain** in `d` dimensions: as [GE.E24l], with
-the hard flat line [GE.E24w] in place of [GE.E24d]. -/
+the hard flat line [GE.E24w] in place of [GE.E24d] and the K-aware target slots [GE.E24m]. -/
 noncomputable def pairHardMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4) : Matrix (Fin 4) (Fin 4) ℂ :=
   flatMatD H d (((innerGluonReps (Γ := Γ)).map fun h =>
       (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap fun ch =>
-        pairHardLineD t H η pm hs (ch ++ (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT)))
+        pairHardLineD t H η pm hs (ch ++ (tgtGluonReps (Γ := Γ)).map (tgtGluonKEntry t H μT)))
 
 /-- **[GE.E26d] The `d`-dimensional pre-integrand of a DIS term with a quark pair projection on
 the target lines** [GE.E24y] (B61 option (a), project lead 2026-12-09; the body of the first
