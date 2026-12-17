@@ -3,7 +3,10 @@ import DISFact.Assembly.DimRegTreeLimit
 import DISFact.Assembly.LowOrderChainBridge
 import DISFact.Assembly.DimRegTreePole
 import DISFact.Assembly.UVCancelNonCt
+import DISFact.Assembly.PartnerIdentityIntegrable
+import DISFact.Assembly.PartnerIdentityProjectedDecay
 import DISFact.Graphs.LowOrderBubble
+import DISFact.Graphs.RegionMatPoly
 import DISFact.Regions.SpacelikeWitness
 
 /-! # Dimensional-regularization continuity for the spacelike witness -/
@@ -113,6 +116,19 @@ private theorem order_zero_current (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
   · have hp := Γ.g.gPower_kind_le v
     simp [hf, horder, VertexKind.gPower] at hp
 
+/-- **[P5.V.d1]** Each Born current has exactly two half-edges. -/
+private theorem card_halfEdgesAt_born_current (hD : Γ.IsDIS)
+    {v : Fin Γ.g.nV} {f : Fin nf} (hf : (Γ.g.kind v).photonFlavor = some f) :
+    (Γ.g.halfEdgesAt v).card = 2 := by
+  have hnt : Γ.g.kind v ≠ .target := by intro he; simp [he, VertexKind.photonFlavor] at hf
+  obtain ⟨sig, hs, _⟩ := VertexKind.signature_card_le _ hnt
+  rcases hD.wf.signature _ _ hs with hs' | ⟨a, ha, _⟩
+  · have hc := congrArg Multiset.card hs'
+    rw [Multiset.card_map, Finset.card_val] at hc
+    have hk := (Γ.g.kind v).gPower_facts hs (hD.wf.ct_pos _) (hD.no_pdfOp _)
+    exact hc.trans (hk.2.1 (hf ▸ rfl))
+  · exact (hD.no_pdfOp _ a ha).elim
+
 /-- **[P5.V.d1]** At order zero every line either has a target endpoint or is cut.
 A self-loop at a current would use up both its slots and isolate it. -/
 private theorem target_or_cut_of_order_zero (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
@@ -130,14 +146,7 @@ private theorem target_or_cut_of_order_zero (hD : Γ.IsDIS) (horder : Γ.g.gPowe
   obtain ⟨fL, fR, vL, vR, _, _, _, hL, hR, hu⟩ := hD.currents
   have hne : Γ.g.vtx h ≠ Γ.g.vtx (Γ.g.pair h) := by
     intro hv
-    obtain ⟨sig, hs, _⟩ := VertexKind.signature_card_le _ hl
-    have hcard : (Γ.g.halfEdgesAt (Γ.g.vtx h)).card = 2 := by
-      rcases hD.wf.signature _ _ hs with hs' | ⟨a, ha, _⟩
-      · have hc := congrArg Multiset.card hs'
-        rw [Multiset.card_map, Finset.card_val] at hc
-        have hkind := (Γ.g.kind (Γ.g.vtx h)).gPower_facts hs (hD.wf.ct_pos _) (hD.no_pdfOp _)
-        exact hc.trans (hkind.2.1 (hf ▸ rfl))
-      · exact (hD.no_pdfOp _ a ha).elim
+    have hcard := card_halfEdgesAt_born_current hD hf
     have hlegs : Γ.g.halfEdgesAt (Γ.g.vtx h) = {h, Γ.g.pair h} := by
       symm
       apply Finset.eq_of_subset_of_card_le
@@ -158,6 +167,248 @@ private theorem target_or_cut_of_order_zero (hD : Γ.IsDIS) (horder : Γ.g.gPowe
     · simp [hv, hw, hL, hR]
     · exact (hne (hv.trans hw.symm)).elim
   simp [Canon.isCut, hl, hr, hsides]
+
+/-- **[P5.V.d1]** When a Born graph matches the witness leg list, the two target lines
+and the one cut line form a triangle. Its cut fixes the sole loop's minus component. -/
+private theorem born_witness_cut_and_chain (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
+    (t : Term Γ) (f : Fin nf) {vT : Fin Γ.g.nV} (hvT : Γ.g.kind vT = .target)
+    (hlegs : (targetFactorEdges t vT).map
+      (fun e => (Γ.g.field e, Γ.side (Γ.g.vtx (Γ.g.pair e)))) =
+        [(.quark f, true), (.antiquark f, false)]) :
+    IsEmpty (FreeLoop t) ∧ (t.kin.pdf = none → t.pairProj = [] → ∃ hs, openChain t = some hs) := by
+  classical
+  obtain ⟨v, ht⟩ := hD.exists_target
+  have hvt := (ht vT).mp hvT
+  subst v
+  obtain ⟨fL, fR, vL, vR, hLR, hFL, hFR, hL, hR, hcurr⟩ := hD.currents
+  have hTL : vT ≠ vL := by rintro rfl; simp [hvT, VertexKind.photonFlavor] at hFL
+  have hTR : vT ≠ vR := by rintro rfl; simp [hvT, VertexKind.photonFlavor] at hFR
+  have hV (w : Fin Γ.g.nV) : w = vT ∨ w = vL ∨ w = vR := by
+    by_cases hw : Γ.g.kind w = .target
+    · exact Or.inl ((ht w).mp hw)
+    · obtain ⟨g, hg⟩ := order_zero_current hD horder hw
+      exact Or.inr (hcurr w g hg)
+  obtain ⟨a, b, hab⟩ : ∃ a b, targetFactorEdges t vT = [a, b] :=
+    List.length_eq_two.mp (by simpa using congrArg List.length hlegs)
+  have hslot (e : Fin Γ.g.nH) : Γ.g.vtx e = vT ↔ e = a ∨ e = b := by
+    constructor
+    · intro he
+      simpa [hab] using mem_targetFactorEdges t vT he
+    · intro he
+      have hm : e ∈ targetFactorEdges t vT := by simpa [hab] using he
+      dsimp only [targetFactorEdges] at hm
+      split at hm
+      · simp only [List.mem_append, List.mem_filter] at hm
+        simpa [hList] using hm.elim And.left And.left
+      · simpa [hList] using hm
+  simp only [hab, List.map_cons, List.map_nil, List.cons.injEq, Prod.mk.injEq, and_true] at hlegs
+  obtain ⟨⟨haf, has⟩, hbf, hbs⟩ := hlegs
+  have hab' : a ≠ b := by rintro rfl; simp_all
+  have hap : Γ.g.vtx (Γ.g.pair a) = vL := by
+    rcases hV (Γ.g.vtx (Γ.g.pair a)) with he | he | he
+    · exact (hD.wf.no_target_selfloop a ((hslot a).2 (Or.inl rfl) ▸ hvT) (he ▸ hvT)).elim
+    · exact he
+    · simp [he, hR] at has
+  have hbp : Γ.g.vtx (Γ.g.pair b) = vR := by
+    rcases hV (Γ.g.vtx (Γ.g.pair b)) with he | he | he
+    · exact (hD.wf.no_target_selfloop b ((hslot b).2 (Or.inr rfl) ▸ hvT) (he ▸ hvT)).elim
+    · simp [he, hL] at hbs
+    · exact he
+  have hcardL := card_halfEdgesAt_born_current hD hFL
+  have hcardR := card_halfEdgesAt_born_current hD hFR
+  obtain ⟨c, hcv, hcne⟩ : ∃ c, Γ.g.vtx c = vL ∧ c ≠ Γ.g.pair a := by
+    obtain ⟨u, w, huw, he⟩ := Finset.card_eq_two.mp hcardL
+    have hp : Γ.g.pair a ∈ Γ.g.halfEdgesAt vL := by simp [FGraph.halfEdgesAt, hap]
+    rw [he, Finset.mem_insert, Finset.mem_singleton] at hp
+    rcases hp with rfl | rfl
+    · have hm : w ∈ Γ.g.halfEdgesAt vL := by rw [he]; simp
+      exact ⟨w, by simpa [FGraph.halfEdgesAt] using hm, huw.symm⟩
+    · have hm : u ∈ Γ.g.halfEdgesAt vL := by rw [he]; simp
+      exact ⟨u, by simpa [FGraph.halfEdgesAt] using hm, huw⟩
+  have hcpt : Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target := by
+    intro hc
+    rcases (hslot _).1 ((ht _).mp hc) with he | he
+    · exact hcne (by simpa only [Γ.g.pair_invol] using congrArg Γ.g.pair he)
+    · have he' : c = Γ.g.pair b := by simpa only [Γ.g.pair_invol] using congrArg Γ.g.pair he
+      exact hLR (hcv.symm.trans (he' ▸ hbp))
+  have hcnt : Γ.g.kind (Γ.g.vtx c) ≠ .target := by
+    intro hc
+    exact hTL (((ht _).mp hc).symm.trans hcv)
+  have hcut := (target_or_cut_of_order_zero hD horder c).resolve_left hcnt |>.resolve_left hcpt
+  have hcpv : Γ.g.vtx (Γ.g.pair c) = vR := by
+    rcases hV (Γ.g.vtx (Γ.g.pair c)) with he | he | he
+    · exact (hcpt (he ▸ hvT)).elim
+    · simp [Canon.isCut, hcv, he, hL] at hcut
+    · exact he
+  have hTc : Γ.g.halfEdgesAt vT = {a, b} := by
+    ext e
+    simpa [FGraph.halfEdgesAt] using hslot e
+  have hLc : Γ.g.halfEdgesAt vL = {Γ.g.pair a, c} := by
+    symm
+    apply Finset.eq_of_subset_of_card_le
+    · simp [Finset.insert_subset_iff, FGraph.halfEdgesAt, hap, hcv]
+    · rw [hcardL, Finset.card_pair hcne.symm]
+  have hcne' : Γ.g.pair b ≠ Γ.g.pair c := by
+    intro he
+    have he' := (Γ.g.pair_invol b).symm.trans ((congrArg Γ.g.pair he).trans (Γ.g.pair_invol c))
+    exact hTL (((hslot b).2 (Or.inr rfl)).symm.trans (he' ▸ hcv))
+  have hRc : Γ.g.halfEdgesAt vR = {Γ.g.pair b, Γ.g.pair c} := by
+    symm
+    apply Finset.eq_of_subset_of_card_le
+    · simp [Finset.insert_subset_iff, FGraph.halfEdgesAt, hbp, hcpv]
+    · rw [hcardR, Finset.card_pair hcne']
+  have hall (e : Fin Γ.g.nH) :
+      e = a ∨ e = b ∨ e = Γ.g.pair a ∨ e = Γ.g.pair b ∨ e = c ∨ e = Γ.g.pair c := by
+    rcases hV (Γ.g.vtx e) with he | he | he
+    · exact (hslot e).1 he |>.imp_right Or.inl
+    · have hm : e ∈ Γ.g.halfEdgesAt vL := by simp [FGraph.halfEdgesAt, he]
+      rw [hLc, Finset.mem_insert, Finset.mem_singleton] at hm
+      exact Or.inr (Or.inr (hm.imp_right fun hc => Or.inr (Or.inl hc)))
+    · have hm : e ∈ Γ.g.halfEdgesAt vR := by simp [FGraph.halfEdgesAt, he]
+      rw [hRc, Finset.mem_insert, Finset.mem_singleton] at hm
+      exact Or.inr (Or.inr (Or.inr (hm.imp_right Or.inr)))
+  have hnV : Γ.g.nV = 3 := by
+    have he : (Finset.univ : Finset (Fin Γ.g.nV)) = {vT, vL, vR} := by
+      ext w; simp [hV w]
+    simpa [Finset.card_insert_of_notMem, hTL, hTR, hLR] using congrArg Finset.card he
+  have hnH : Γ.g.nH = 6 := by
+    have hc (w : Fin Γ.g.nV) : (Γ.g.halfEdgesAt w).card = 2 := by
+      rcases hV w with rfl | rfl | rfl
+      · rw [hTc, Finset.card_pair hab']
+      · exact hcardL
+      · exact hcardR
+    have he := Finset.sum_card_fiberwise_eq_card_filter
+      (Finset.univ : Finset (Fin Γ.g.nH)) (Finset.univ : Finset (Fin Γ.g.nV)) Γ.g.vtx
+    change (∑ w, (Γ.g.halfEdgesAt w).card) = _ at he
+    simpa [hc, hnV] using he.symm
+  have hloops : Γ.g.loops = 1 := by simp [FGraph.loops, hnH, hnV]
+  let j : Fin Γ.g.loops := ⟨0, by omega⟩
+  have hj (i : Fin Γ.g.loops) : i = j := Fin.ext (by have := i.isLt; omega)
+  have hnEik (e : Fin Γ.g.nH) : Γ.g.field e ≠ .eikonal := by
+    have hs := (line_species_lowOrder hD (by omega)).1 e
+    intro he
+    simp [he, FieldKind.quarkLike] at hs
+  have hcutReps : cutReps (Γ := Γ) = [c] := by
+    have hnd : (cutReps (Γ := Γ)).Nodup := (List.nodup_finRange _).filter _
+    apply List.Perm.eq_singleton
+    rw [List.perm_ext_iff_of_nodup hnd (by simp)]
+    intro e
+    rw [List.mem_singleton]
+    refine ⟨fun he => ?_, fun he => by rw [he]; simp [cutReps, hcut, hcv, hL, hnEik]⟩
+    simp only [cutReps, List.mem_filter, List.mem_finRange, true_and, Bool.and_eq_true] at he
+    have hat := (hslot a).2 (Or.inl rfl)
+    have hbt := (hslot b).2 (Or.inr rfl)
+    rcases hall e with rfl | rfl | rfl | rfl | rfl | rfl
+    · simp [Canon.isCut, hat, hvT] at he
+    · simp [Canon.isCut, hbt, hvT] at he
+    · simp [Canon.isCut, Γ.g.pair_invol, hat, hvT] at he
+    · simp [Canon.isCut, Γ.g.pair_invol, hbt, hvT] at he
+    · rfl
+    · simp [hcpv, hR] at he
+  have hcoef : ∀ e, t.route.loopCoeff e j = t.route.loopCoeff c j ∨
+      t.route.loopCoeff e j = -t.route.loopCoeff c j := by
+    intro e
+    have ha := congrFun (t.route.cons_loop vL) j
+    have hb := congrFun (t.route.cons_loop vT) j
+    rw [Finset.sum_apply, hLc, Finset.sum_insert (Finset.notMem_singleton.mpr hcne.symm),
+      Finset.sum_singleton] at ha
+    rw [Finset.sum_apply, hTc, Finset.sum_insert (Finset.notMem_singleton.mpr hab'),
+      Finset.sum_singleton] at hb
+    change t.route.loopCoeff (Γ.g.pair a) j + t.route.loopCoeff c j = 0 at ha
+    change t.route.loopCoeff a j + t.route.loopCoeff b j = 0 at hb
+    have hpair (x : Fin Γ.g.nH) : t.route.loopCoeff (Γ.g.pair x) j = -t.route.loopCoeff x j :=
+      congrFun (t.route.pair_loop x) j
+    have hpa := hpair a
+    have hpb := hpair b
+    have hpc := hpair c
+    rcases hall e with he | he | he | he | he | he <;> rw [he] <;> omega
+  have hne := loopCoeff_ne_zero_of_pm t.route j c (hcoef ·)
+  have heik : eikCoord t.route j = false := by simp [eikCoord, hnEik]
+  have hsolve := solveLoops_eq_of_oneCut t c j hj hcutReps hne heik
+  refine ⟨⟨fun i => by simpa [cutLoop, hsolve, hj i.1] using i.2⟩, ?_⟩
+  intro hpdf hpp
+  have hlow : Γ.g.gPower ≤ 1 := by omega
+  have hpFa : Γ.g.field (Γ.g.pair a) = .antiquark f := by rw [hD.wf.dual, haf]; rfl
+  obtain ⟨q, hnextA, hqv, hqf⟩ :=
+    nextQuark_lowOrder hD hlow haf (hap ▸ fun he => hTL ((ht vL).mp he).symm)
+  have hqc : q = c := by
+    have hm : q ∈ Γ.g.halfEdgesAt vL := by simp [FGraph.halfEdgesAt, hqv, hap]
+    rw [hLc, Finset.mem_insert, Finset.mem_singleton] at hm
+    exact hm.resolve_left (fun he => by simp [he, hpFa] at hqf)
+  subst q
+  obtain ⟨q, hnextC, hqv, hqf'⟩ := nextQuark_lowOrder hD hlow hqf hcpt
+  have hqp : q = Γ.g.pair b := by
+    have hm : q ∈ Γ.g.halfEdgesAt vR := by simp [FGraph.halfEdgesAt, hqv, hcpv]
+    rw [hRc, Finset.mem_insert, Finset.mem_singleton] at hm
+    exact hm.resolve_right (fun he => by rw [he, hD.wf.dual, hqf] at hqf'; cases hqf')
+  subst q
+  have hvb := (hslot b).2 (Or.inr rfl)
+  have hnextB : nextQuark (Γ.g.pair b) = none := by
+    simp [nextQuark, Γ.g.pair_invol, hvb, hvT]
+  have hwalk : walkQuark Γ.g.nH a = [c, Γ.g.pair b] := by
+    simp [hnH, walkQuark, hnextA, hnextC, hnextB]
+  have hfind : ((List.finRange Γ.g.nV).find? fun w => Γ.g.kind w == .target) = some vT := by
+    cases he : ((List.finRange Γ.g.nV).find? fun w => Γ.g.kind w == .target) with
+    | none =>
+      have hn := List.find?_eq_none.mp he vT (List.mem_finRange _)
+      simp [hvT] at hn
+    | some w => exact congrArg some ((ht w).mp (by simpa using List.find?_some he))
+  have hstart : ((hList Γ vT).find? (fun h => match Γ.g.field h with
+      | .quark _ => true | _ => false)) = some a := by
+    generalize hp : (fun h => match Γ.g.field h with
+      | .quark _ => true | _ => false) = P
+    cases he : (hList Γ vT).find? P with
+    | none =>
+      have hm : a ∈ hList Γ vT := by simp [hList, (hslot a).2 (Or.inl rfl)]
+      have hn := List.find?_eq_none.mp he a hm
+      simp [← hp, haf] at hn
+    | some h =>
+      have hm : Γ.g.vtx h = vT := by simpa [hList] using List.mem_of_find?_eq_some he
+      have hP := List.find?_some he
+      rcases (hslot h).mp hm with rfl | rfl
+      · rfl
+      · simp [← hp, hbf] at hP
+  have hfilt : ((hList Γ vT).filter fun h => match Γ.g.field h with
+      | .quark _ | .antiquark _ => true | _ => false) = hList Γ vT := by
+    apply List.filter_eq_self.mpr
+    intro h hm
+    have hhv : Γ.g.vtx h = vT := by simpa [hList] using hm
+    rcases (hslot h).mp hhv with rfl | rfl <;> simp [haf, hbf]
+  have hlen : (hList Γ vT).length = 2 := by
+    have hnd : (hList Γ vT).Nodup := (List.nodup_finRange _).filter _
+    rw [← List.toFinset_card_of_nodup hnd]
+    have he : (hList Γ vT).toFinset = Γ.g.halfEdgesAt vT := by ext h; simp [hList, FGraph.halfEdgesAt]
+    rw [he, hTc, Finset.card_pair hab']
+  refine ⟨[a, c, Γ.g.pair b], ?_⟩
+  unfold openChain
+  rw [hfind]
+  dsimp only
+  erw [hstart]
+  dsimp only
+  have hallowed : (hList Γ vT).all (fun h => match Γ.g.field h with
+      | .quark _ | .antiquark _ => true
+      | .gluon => !(Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target)
+      | _ => false) = true := by
+    apply List.all_eq_true.mpr
+    intro h hh
+    have hhv : Γ.g.vtx h = vT := by simpa [hList] using hh
+    rcases (hslot h).mp hhv with rfl | rfl <;> simp [haf, hbf]
+  have hon : (List.finRange Γ.g.nV).all
+      (fun w => Γ.g.kind w == .target ||
+        ([c, Γ.g.pair b].any fun h => Γ.g.vtx h == w) &&
+          (match Γ.g.kind w with
+           | .qqg _ | .current _ | .ctQuark _ _ | .ctCurrent _ _ => true
+           | _ => false)) = true := by
+    apply List.all_eq_true.mpr
+    intro w _
+    by_cases hw : Γ.g.kind w = .target
+    · simp [hw]
+    · obtain ⟨g, hg | hg⟩ := lowOrder_nonTarget_kind hD hlow hw <;>
+        rcases (hV w).resolve_left (fun he => hw (he ▸ hvT)) with rfl | rfl <;>
+        simp [hg, hcv, hbp]
+  erw [hfilt, hallowed, hwalk]
+  erw [hon]
+  simp [hlen, hpdf, hpp, Γ.g.pair_invol, hvb, hvT]
 
 /-- **[P5.V.d1]** The four-dimensional Born pre-integrand is independent of `η`. The target
 lines are amputated in the evaluator and the remaining propagators are cut. -/
@@ -278,6 +529,63 @@ end GE
 
 variable {th : QCDTheory}
 
+/-- **[P5.V.d1]** On the positive Born cut the target-leg cutoff divided by the regulated
+quark pole has one bound across the cut. The exact photon supplies the lower plus margin. -/
+theorem norm_spacelikeWitness_exact_cut_pole_le (ct : CounterTerms th.nf) (f : Fin th.nf)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μ : ℝ) (p : LF.Momentum) (hp : 0 < p.1) (η : ℝ) :
+    let q := (GE.disKin th ct (spacelikeQuarkTarget th.nf f) i x Q μ).q
+    let k := CtGraphs.legMom q p
+    ‖(spacelikeCutoff k.minus : ℂ) / ((LC.dot k k : ℂ) - (η : ℂ) * Complex.I)‖ ≤
+      (2 * (-q.plus))⁻¹ := by
+  intro q k
+  have hq : q.plus < 0 :=
+    CtGraphs.disKin_q_plus_neg ct (spacelikeQuarkTarget th.nf f) i Q μ x.2.1
+  have hk : k.plus = p.1 - q.plus := (CtGraphs.legMom_comps q rfl p).1
+  have hkp : 0 < k.plus := by linarith
+  refine (norm_spacelikeCutoff_div_le k hkp η).trans ?_
+  exact inv_anti₀ (by linarith) (by linarith)
+
+/-- **[P5.V.d1]** The exact Born witness cut is integrable in the cut coordinates
+when its spin and colour contributions are contracted against linear forms in the cut slash.
+The Q9 photon keeps the target plus component away from zero on the positive cut. -/
+theorem integrable_spacelikeWitness_exact_cut (ct : CounterTerms th.nf) (f : Fin th.nf)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μ : ℝ)
+    (spins : (Fin 3 × Fin 4 × Fin 4) → ∀ j : Fin 2,
+      (([(.quark f, true), (.antiquark f, false)] : List (FieldKind th.nf × Bool)).get j).1.spinIdx)
+    (colors : (Fin 3 × Fin 4 × Fin 4) → ∀ j : Fin 2,
+      (([(.quark f, true), (.antiquark f, false)] : List (FieldKind th.nf × Bool)).get j).1.colorIdx)
+    (φ : Fin 3 × Fin 4 × Fin 4 → (Fin 4 → ℂ) →L[ℂ] ℂ) :
+    let T := spacelikeQuarkTarget th.nf f
+    let q := (GE.disKin th ct T i x Q μ).q
+    Integrable (fun p : LF.Momentum => (LF.cutFactor p.1 : ℂ) * ∑ j,
+      T.amp [(.quark f, true), (.antiquark f, false)]
+        ![CtGraphs.legMom q p, CtGraphs.legMom q p] (spins j) (colors j) *
+          φ j (GE.cvec (LF.onShell p))) := by
+  let T := spacelikeQuarkTarget th.nf f
+  exact CtGraphs.integrable_target_handbag_cut (GE.disKin th ct T i x Q μ)
+    (spacelikeQuarkTarget_collinearScaling th.nf f) (.quark f) (.antiquark f)
+    spins colors φ (CtGraphs.disKin_q_plus_neg ct T i Q μ x.2.1) rfl
+
+/-- **[P5.V.d1]** The projected Born witness slice, including the exact cut Jacobian,
+is integrable at a fixed interior plus fraction. The decay estimate applies across the
+minus and transverse edges of the cut. -/
+theorem integrable_spacelikeWitness_projected_cut (ct : CounterTerms th.nf) (f : Fin th.nf)
+    (i : StructFn) (x Q μ : ℝ) (j : Fin 3 × Fin 4 × Fin 4)
+    {A : ℝ} (hA : 0 < A) (hAP : A < 1) (c : ℝ) :
+    let k := GE.disKin th ct (spacelikeQuarkTarget th.nf f) i x Q μ
+    Integrable (fun p : LF.Momentum =>
+      ((|‖p.2‖ ^ 2 / 2 * (-(p.1 ^ 2)⁻¹)| : ℝ) : ℂ) *
+        CtGraphs.handbagAmp k f
+          ⟨A, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c, p.2⟩
+          ⟨A, ‖p.2‖ ^ 2 / 2 * p.1⁻¹ + c, p.2⟩ j) := by
+  let k := GE.disKin th ct (spacelikeQuarkTarget th.nf f) i x Q μ
+  have hT : k.T.CollinearScaling := spacelikeQuarkTarget_collinearScaling th.nf f
+  obtain ⟨C, hC, hdecay⟩ := CtGraphs.exists_handbagAmp_proj_bound k hT f hA j
+  exact CtGraphs.integrable_slope_slice_of_decay
+    (G := fun m v => CtGraphs.handbagAmp k f ⟨A, m, v⟩ ⟨A, m, v⟩ j)
+    (CtGraphs.continuous_handbagAmp_proj k hT f hA hAP j).measurable
+    hA k.T.m_pos.ne' hC hdecay c
+
 /-- **[P5.V.d1]** A DIS remainder term with a vanishing witness factor has zero 4-d and
 dim-reg values, including the UV subtractions. -/
 private theorem tendsto_spacelikeWitness_zero_term (ct : CounterTerms th.nf) (f : Fin th.nf)
@@ -389,6 +697,15 @@ theorem dimRegContinuity_spacelikeWitness_order_one (ren : MSbarScheme th radial
   exact dimRegContinuity_spacelikeWitness_gluon ren f i x μr
     (GE.exists_target_gluon_of_order_one hΓ.1 hΓ.2)
 
+/-- **[P5.V.d1]** Witness case of [R.15c.3]: the gluon-initiated order-two cuts vanish,
+including the UV contributions. -/
+theorem dimRegContinuity_spacelikeWitness_order_two_gluon (ren : MSbarScheme th radialDimReg)
+    (f : Fin th.nf) (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ) {G : FGraph th.nf}
+    (_hG : G ∈ forwardGraphs th.nf 2)
+    (hg : ∃ h, G.kind (G.vtx h) = .target ∧ G.field h = .gluon) :
+    DimRegContinuityAt ren (spacelikeQuarkTarget th.nf f) 2 i x μr G :=
+  dimRegContinuity_spacelikeWitness_gluon ren f i x μr hg
+
 /-- **[P5.V.d1] (TODO)** The H5 clause `dimReg` at `gPower ≤ 1` for the spacelike
 quark-only witness [H3.1.d4]. The target satisfies H3 by [H3.1.h]. The pointwise spacelike
 support [H3.1.i] and the absence of gluon target amplitudes specialize the claims needed for
@@ -421,6 +738,8 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder (ren : MSbarScheme th radialD
       obtain ⟨_, hkin, _, _⟩ := regionRemainderExpr_support_fields th ren.ct _ _ i x Q μr hR t ht
       have hpdf : t.kin.pdf = none := by rw [hkin]; rfl
       have hborn := horder.trans hk0
+      obtain ⟨hfree, hchain⟩ := GE.born_witness_cut_and_chain hD hborn t f ((hvT vT).mpr rfl) hlegs
+      let _ : IsEmpty (GE.FreeLoop t) := hfree
       have hη (ε : ℂ) := GE.tendsto_regulator_born hD hborn t hpdf ε
       have hos := GE.onShellInsertion_eq_false_of_order_zero hD hborn t
       have hhas : GE.hasCt (Γ := (⟨G, s⟩ : CutGraph th.nf)) = false := by
@@ -444,26 +763,48 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder (ren : MSbarScheme th radialD
         obtain ⟨_, hchains⟩ := GE.openChains_of_lowOrder hD (horder ▸ hk) hbub t hp hpdf
         exact termEvalDAt_zero_eq_termEvalAt t
           (GE.preIntegrandD_four_eq_of_openChains hD (horder ▸ hk) hbub t hpdf hp hchains) ℓ 0
-      obtain ⟨B, hB, hnear, hε⟩ : ∃ B : LoopMomenta (⟨G, s⟩ : CutGraph th.nf) → ℝ,
-          Integrable B ∧
-          (∀ᶠ ε in 𝓝[≠] (0 : ℂ),
-            AEStronglyMeasurable (fun ℓ => GE.termEvalDAt t false 0 0 ℓ 0 ε) ∧
-            ∀ ℓ, ‖GE.termEvalDAt t false 0 0 ℓ 0 ε‖ ≤ B ℓ) ∧
-          (∀ᵐ ℓ, Tendsto (fun ε => GE.termEvalDAt t false 0 0 ℓ 0 ε)
-            (𝓝[≠] (0 : ℂ)) (𝓝 (GE.termEvalAt t ℓ 0))) := by
-        -- Match the Born evaluators at d = 4 and dominate the ε-family on the cut.
+      let hs := (GE.openChain t).getD []
+      let J : Finset (Bool × ℕ) :=
+        Finset.univ ×ˢ Finset.range ((if t.pairProj = [] then 18 * hs.length else GE.ppDeg t) + 1)
+      let piece (j : Bool × ℕ) (L : GE.FullLoop (⟨G, s⟩ : CutGraph th.nf)) :=
+        if t.pairProj = [] then GE.splitPiece t hs j L 0 else GE.regionPiece t j L 0
+      have hsplit (ε : ℂ) (L : GE.FullLoop (⟨G, s⟩ : CutGraph th.nf)) :
+          GE.preIntegrandD t ⟨0, L, 0, true⟩ 0 (4 - 2 * ε) =
+            ∑ j ∈ J, GE.splitCoeff t j ε * piece j L := by
+        by_cases hp : t.pairProj = []
+        · obtain ⟨chain, hc⟩ := hchain hpdf hp
+          simpa [J, piece, hp, hs, hc] using GE.preIntegrandD_eq_split t hpdf hc ε L 0
+        · simpa [J, piece, hp] using GE.preIntegrandD_eq_split_region t hpdf hp ε L 0
+      let F (j : Bool × ℕ) (ℓ : LoopMomenta (⟨G, s⟩ : CutGraph th.nf)) :=
+        ((2 * Real.pi : ℂ) ^ (4 * G.loops))⁻¹ * (GE.cutJac t ℓ : ℂ) *
+          (((GE.hardMap t 0 0 ℓ 0).2 : ℂ) * piece j (GE.hardMap t 0 0 ℓ 0).1)
+      have hdec (ε : ℂ) (ℓ) :
+          GE.termEvalDAt t false 0 0 ℓ 0 ε = ∑ j ∈ J, GE.splitCoeff t j ε * F j ℓ := by
+        simp only [GE.termEvalDAt, Bool.false_eq_true, ite_false, mul_one, LF.minusValue_of_isEmpty,
+          hsplit, Finset.mul_sum, F]
+        exact Finset.sum_congr rfl fun j _ => by ring
+      obtain ⟨hF, hb_proj⟩ : (∀ j ∈ J, Integrable (F j)) ∧
+          (t.pairProj ≠ [] →
+            ∀ᵐ ℓ, GE.termEvalDAt t false 0 0 ℓ 0 0 = GE.termEvalAt t ℓ 0) := by
+        -- Identify the fixed pieces with integrable cut-coordinate functions and
+        -- match the projected evaluator at d = 4.
         sorry
+      have hb : ∀ᵐ ℓ, GE.termEvalDAt t false 0 0 ℓ 0 0 = GE.termEvalAt t ℓ 0 := by
+        by_cases hp : t.pairProj = []
+        · exact ae_of_all _ (hb_exact hp)
+        · exact hb_proj hp
+      obtain ⟨hB, hm, hbound, hlimη, hlimε⟩ := dominated_hyps_of_decomp J
+        (g := fun ℓ η ε => GE.termEvalDAt t false 0 0 ℓ η ε)
+        (c := GE.splitCoeff t) (F := fun j ℓ _ => F j ℓ) (F0 := F)
+        (Eventually.of_forall fun ε η _ ℓ => ((hη ε).2.1 ℓ η).trans (hdec ε ℓ))
+        (fun j _ => GE.continuousAt_splitCoeff t j) (fun j hj => (hF j hj).norm)
+        (fun j hj => Eventually.of_forall fun _ => (hF j hj).aestronglyMeasurable)
+        (fun _ _ => Eventually.of_forall fun _ _ => le_rfl)
+        (fun _ _ => ae_of_all _ fun _ => tendsto_const_nhds)
       refine tendsto_term_of_remainder_tree radialDimReg ren.ct _ i x Q μr hR hhas huv htree
-        hμr.ne' ht hos (G := fun ℓ ε => GE.termEvalDAt t false 0 0 ℓ 0 ε) hB ?_ ?_ ?_ ?_
-      · exact hnear.mono fun ε he => Eventually.of_forall fun η => by
-          simpa only [(hη ε).2.1] using he.1
-      · exact hnear.mono fun ε he => Eventually.of_forall fun η => by
-          simpa only [(hη ε).2.1] using he.2
-      · exact Eventually.of_forall fun ε => ae_of_all _ fun ℓ => by
-          simp only [(hη ε).2.1]
-          exact tendsto_const_nhds
-      · filter_upwards [hε] with ℓ hℓ
-        rwa [((hη 0).1 ℓ).limUnder_eq]
+        hμr.ne' ht hos hB hm hbound hlimη ?_
+      filter_upwards [hb, hlimε] with ℓ hℓ hlim
+      rwa [((hη 0).1 ℓ).limUnder_eq, ← hℓ, hdec 0 ℓ]
   · exact tendsto_spacelikeWitness_zero_term ren.ct f hD i x Q μr ht fun hT v hv σ L => by
       have he := (hvT v).mp hv
       subst v
