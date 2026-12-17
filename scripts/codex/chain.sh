@@ -72,7 +72,7 @@ while [ "$run" -lt "$MAX_RUNS" ]; do
     sleep 30; "$HERE/run-agent.sh" "$BRANCH" "$PROMPT" "$BASE" > "$alog" 2>&1
   fi
   model=$(grep -m1 '^model:' "$alog" | awk '{print $2}'); model=${model:-codex}
-  credits=0; grep -qiE "out of credits|usage limit" "$alog" && credits=1
+  credits=0; grep -qiE "^ERROR:.*(out of credits|usage limit)" "$alog" && credits=1
   if [ -z "$(git -C "$WT" status --porcelain)" ]; then
     if [ "$credits" = 1 ] && [ "$waits" -lt "$MAX_WAITS" ] && [ "$WAIT_CREDITS" -gt 0 ]; then
       waits=$((waits+1)); note "out of credits, no changes; waiting ${WAIT_CREDITS}s ($waits/$MAX_WAITS)"
