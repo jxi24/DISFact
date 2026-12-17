@@ -79,4 +79,4 @@ B72 | decided (B) | B70 projected closed forms preserve exact target momenta for
 B74 | decided-work-open (A) | P4.h8: pdfChain discards all odd-degree targets at order one, and the projected DIS target gluon entry ignores its K mark | NOTES/blockers/B74.md
 B76 | decided (A), implemented | P4.h8: separated Wilson plus from the Fourier measurement and aligned the quark poles; labelled matching blocked by B80 | NOTES/blockers/B76.md
 B78 | resolved (A) | Both [G.38.E63] premises and the scaleless proof use the actual Wilson plus component | NOTES/blockers/B78.md
-B80 | open | P4.h8: the right Wilson placement transposes the DIS quark generator and some DIS labellings choose a target loop missing the cut | NOTES/blockers/B80.md
+B80 | decided-work-open (A) | P4.h8: the right Wilson placement transposes the DIS quark generator and some DIS labellings choose a target loop missing the cut | NOTES/blockers/B80.md
