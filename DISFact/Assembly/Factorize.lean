@@ -1,3 +1,5 @@
+import DISFact.Assembly.AssemblyBornClassify
+import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Coefficient
 import DISFact.Assembly.CtGraphs
 import DISFact.Assembly.CtClassify
@@ -1340,6 +1342,105 @@ theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
   rw [← sum_regionTermValue_add_remainderValue ren T hk i x Q μr μf ε]
   ring
 
+/-- **[P4.h8.h2]** A graph below order two carries no PDF counterterm in any region,
+since every collinear vertex set has total coupling power below two. -/
+theorem regionPdfCt_eq_zero_of_gPower_lt_two (ren : MSbarScheme th D) (T : TargetSubgraph th.nf)
+    {Γ : CutGraph th.nf} (hΓ : Γ.g.gPower < 2) (i : StructFn)
+    (x Q μr μf : ℝ) (ε : ℂ) (R : Region Γ) : regionPdfCt ren T Γ i x Q μr μf R ε = 0 := by
+  classical
+  refine regionPdfCt_eq_zero_of_pdfCtMap ren T Γ i x Q μr μf ε (fun S => ?_) R
+  apply pdfCtMap_eq_zero_of_order
+  unfold collinearOrder
+  apply Nat.div_eq_of_lt
+  exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+    (fun v _ _ => Nat.zero_le (Γ.g.kind v).gPower)).trans_lt hΓ
+
+/-- **[P4.h7.h93]** A Born labelling has one subtraction term, its target projection.
+The target has zero collinear order, so the PDF counterterm vanishes. -/
+private theorem sum_regionTermValue_of_mem_bornLabellings (ren : MSbarScheme th D)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} {a : Parton th.nf}
+    (hΓ : Γ ∈ bornLabellings a) (i : StructFn) (x Q μr μf : ℝ) (ε : ℂ) :
+    (∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+      GE.evalD D (Finsupp.linearCombination ℂ
+        (approxTerm (Finset.univ.filter fun v => Γ.g.kind v = .target))
+        (GE.disExpr th ren.ct T Γ i x Q μr)) ε := by
+  classical
+  have h0 := bornLabellings_subset a hΓ
+  obtain ⟨r⟩ := nonempty_region_of_mem_bornLabellings hΓ
+  have hall (R : Region Γ) : R = r :=
+    Subtype.ext ((born_region_eq_target h0 R).trans (born_region_eq_target h0 r).symm)
+  have hp : Γ.g.gPower < 2 := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at h0
+    omega
+  simp only [regionTermValue, regionPdfCt_eq_zero_of_gPower_lt_two ren T hp, sub_zero]
+  rw [CtGraphs.sum_evalD_regionTermExpr, CtGraphs.sum_subtractionTerm_one _ _ r hall,
+    LinearMap.toAddMonoidHom_coe, born_region_eq_target h0 r]
+
+/-- **[P4.h7]** The weighted Born convolution equals the order-zero region sum at positive
+Bjorken fraction and nonzero hard scale, away from the pole of the Born projector. -/
+theorem sum_regionTermValue_born (ren : MSbarScheme th D) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) {Q : ℝ} (hQ : Q ≠ 0) (μr μf : ℝ) {ε : ℂ}
+    (hε : (4 - 2 * ε : ℂ) ≠ 2) :
+    (∑ Γ ∈ disGraphs th.nf 0, ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+      (i.weight x : ℂ) * ∑ a : Parton th.nf,
+        conv (coeff ren 0 i a (μr / Q) (μf / Q)) (pdf ren T 0 a μf μr) x := by
+  classical
+  let V (Γ : CutGraph th.nf) := ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε
+  have hsum : ∑ Γ ∈ disGraphs th.nf 0, V Γ = ∑ a : Parton th.nf, ∑ Γ ∈ bornLabellings a, V Γ := by
+    rw [← Finset.sum_biUnion]
+    · symm
+      refine Finset.sum_subset (fun Γ hΓ => ?_) (fun Γ hΓ hout => ?_)
+      · obtain ⟨a, -, ha⟩ := Finset.mem_biUnion.mp hΓ
+        exact bornLabellings_subset a ha
+      · apply Finset.sum_eq_zero
+        intro R _
+        obtain ⟨f, hf | hf⟩ := born_labellings_of_region hΓ R
+        · exact (hout (Finset.mem_biUnion.mpr ⟨.quark f, Finset.mem_univ _, hf⟩)).elim
+        · exact (hout (Finset.mem_biUnion.mpr ⟨.antiquark f, Finset.mem_univ _, hf⟩)).elim
+    · intro a _ b _ hab
+      exact Finset.disjoint_left.mpr fun Γ ha hb => hab (eq_of_mem_bornLabellings ha hb)
+  change ∑ Γ ∈ disGraphs th.nf 0, V Γ = _
+  rw [hsum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  simp only [coeff_tree_eq_delta, conv, Pi.zero_apply, zero_mul, zero_div,
+    intervalIntegral.integral_zero, mul_zero, add_zero, sub_zero, sum_disTree_eq_sum_bornLabellings]
+  simp only [V]
+  cases a with
+  | quark f =>
+      rw [show bornLabellings (.quark f) = CtGraphs.labellings (handbag f) from rfl,
+        (sum_bornHandbagLabellings_delta th f i).1, (pdf_tree_eq_collins ren hren T f μf μr x).1,
+        Finset.sum_congr rfl (fun Γ (hΓ : Γ ∈ CtGraphs.labellings (handbag f)) =>
+          sum_regionTermValue_of_mem_bornLabellings ren T (a := .quark f) hΓ i x Q μr μf ε),
+        sum_evalD_target_bornHandbag_labellings D ren.ct T hT f i μr ε x.2.1 x.2.2 hQ hε,
+        mul_assoc]
+  | antiquark f =>
+      rw [show bornLabellings (.antiquark f) = CtGraphs.labellings (GE.antiHandbagB f) from rfl,
+        (sum_bornHandbagLabellings_delta th f i).2, (pdf_tree_eq_collins ren hren T f μf μr x).2,
+        Finset.sum_congr rfl (fun Γ (hΓ : Γ ∈ CtGraphs.labellings (GE.antiHandbagB f)) =>
+          sum_regionTermValue_of_mem_bornLabellings ren T (a := .antiquark f) hΓ i x Q μr μf ε),
+        sum_evalD_target_bornAntiHandbag_labellings D ren.ct T hT f i μr ε x.2.1 x.2.2 hQ hε,
+        mul_assoc]
+  | gluon => simp [bornLabellings]
+
+/-- **[P4.h7.h94]** The Born case of P4 follows from the exact matching near zero regulator. -/
+theorem tendsto_sum_regionTermValue_born (ren : MSbarScheme th D) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf 0, ∑ R : Region Γ,
+          regionTermValue ren T Γ i x Q μr μf R ε) (𝓝[≠] 0)
+        (𝓝 ((i.weight x : ℂ) * ∑ a : Parton th.nf,
+          conv (coeff ren 0 i a (μr / Q) (μf / Q)) (pdf ren T 0 a μf μr) x)) := by
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with Q hQ
+  apply Filter.EventuallyEq.tendsto
+  filter_upwards [eventually_ne_nhdsWithin (s := ({0} : Set ℂ)ᶜ)
+    (show (0 : ℂ) ≠ 1 by norm_num)] with ε hε
+  apply sum_regionTermValue_born ren hren T hT i x hQ.ne' μr μf
+  intro he
+  apply hε
+  linear_combination -(1 / 2 : ℂ) * he
+
 /-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the
 sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar PDF
 renormalization at `μf`) tends, as `ε → 0`, to the `(g_s/4π)^k` term of the product of
@@ -1354,7 +1455,11 @@ theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,
           regionTermValue ren T Γ i x Q μr μf R ε) (𝓝[≠] 0)
         (𝓝 ((i.weight x : ℂ) * ∑ j ∈ Finset.range (k / 2 + 1), ∑ a : Parton th.nf,
-          conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)) := by sorry
+          conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)) := by
+  by_cases h0 : k = 0
+  · subst k
+    simpa using tendsto_sum_regionTermValue_born ren hren T hT i x μr μf
+  · sorry
 
 
 /-- **[P5.1a] P5.1 for one instance, from [R.15], [P4] and [P3].** For one target obeying H3, H1

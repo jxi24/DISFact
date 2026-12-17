@@ -55,6 +55,21 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7.h19 | `DISFact.sum_bornHandbag_collins` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
 | P4.h7.h20 | `DISFact.bornHandbag_preIntegrandPPT_density` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
 | P4.h8.h1 | `DISFact.conv_coeff_tree_pdfRenEps_one` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
+| P4.h7.h78 | `DISFact.born_vertex_kind` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h79 | `DISFact.born_current_partner` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h80 | `DISFact.born_labellings_of_targetLegs` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h81 | `DISFact.born_labellings_of_region` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h82 | `DISFact.targetLegs_card_of_partonicTreeLegs` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h83 | `DISFact.bornLabellings` | `DISFact/Assembly/AssemblyBornClassify.lean` | def | def |  |
+| P4.h7.h84 | `DISFact.partonicTreeLegs_handbag_iff` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h85 | `DISFact.partonicTreeLegs_antiHandbag_iff` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h86 | `DISFact.bornLabellings_subset` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h87 | `DISFact.partonicTreeLegs_iff_mem_bornLabellings` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h88 | `DISFact.eq_of_mem_bornLabellings` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h89 | `DISFact.sum_disTree_eq_sum_bornLabellings` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h90 | `DISFact.antiHandbag_isRegion` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h91 | `DISFact.born_region_eq_target` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
+| P4.h7.h92 | `DISFact.nonempty_region_of_mem_bornLabellings` | `DISFact/Assembly/AssemblyBornClassify.lean` | theorem | proved |  |
 | P4.h7.h21a | `DISFact.cutReps_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
 | P4.h7.h21b | `DISFact.eikCoord_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
 | P4.h7.h21 | `DISFact.loopCoeff_pm_bornHandbag` | `DISFact/Assembly/AssemblyBornCut.lean` | theorem | proved |  |
@@ -420,6 +435,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.E | `DISFact.tendsto_sum_notKeep_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV values of the graphs failing `Keep` vanish in the limit |
 | R.15a | `DISFact.tendsto_sum_regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 condition 2: the dim-reg remainders tend to the 4-d remainders |
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
+| P4.h8.h2 | `DISFact.regionPdfCt_eq_zero_of_gPower_lt_two` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.h7.h93 | `DISFact.sum_regionTermValue_of_mem_bornLabellings` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.h7 | `DISFact.sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.h7.h94 | `DISFact.tendsto_sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
 | R.15c.1.h191 | `DISFact.lowOrder_nonTarget_kind` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
