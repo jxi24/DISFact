@@ -3132,16 +3132,36 @@ noncomputable def eikVertexD (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) 
 noncomputable def pdfJunction (s : ℂ) : List (Chain.FTerm (Fin 4 → ℂ)) :=
   [(s / 2, [Chain.Atom.vec (cvec ⟨0, 1, 0⟩)])]
 
-/-- **[GE.E32d] Eikonal propagators** of a PDF term (Q7, [N.W2]): `±i/(n·p ± iη)` on each uncut
-eikonal line, `p` flowing towards `∞` [GE.E9a], and `1` on the cut eikonal line (its
-`δ(p⁺ − ξP⁺)` is in the measure, [GE.E31]). `n·p = p⁺` does not see the regulated transverse
-momentum. -/
+/-- **[GE.E32d]** The half-edge supplying the plus component of the uncut Wilson propagator.
+For one emission from a three-leg target (B76 (A), Q7), use the gluon momentum with the
+Fourier sign of the Wilson integral: `−g⁺` on the left and `g⁺` on the right for `g` flowing
+out of the target. Otherwise use the near end of the Wilson segment. -/
+def eikPropagatorEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH :=
+  let near := if eikNear h then h else Γ.g.pair h
+  let v := Γ.g.vtx (Γ.g.pair near)
+  if Γ.g.kind v == .eikonalG then
+    match findField Γ v .gluon 0 with
+    | some hg =>
+      let hT := Γ.g.pair hg
+      let vT := Γ.g.vtx hT
+      if Γ.g.kind vT == .target && pdfThreeLegTarget vT then
+        if Γ.side v then hg else hT
+      else near
+    | none => near
+  else near
+
+/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator. -/
+noncomputable def eikPropagatorPlus (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) : ℝ :=
+  (t.propMom (eikPropagatorEnd h) H.loops).plus
+
+/-- **[GE.E32d] Eikonal propagators** of a PDF term (Q7, [N.W2]): `±i/(p⁺ ± iη)` on each uncut
+eikonal line, with `p⁺` from `eikPropagatorPlus`, and `1` on the cut eikonal line (its
+`δ(p⁺ − ξP⁺)` is in the measure, [GE.E31]). -/
 noncomputable def eikLinesD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) : ℂ :=
   ∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH =>
       h < Γ.g.pair h ∧ (Γ.g.field h == .eikonal) = true),
     if Canon.isCut Γ h then 1 else
-      let hn := if eikNear h then h else Γ.g.pair h
-      Model.SM.eikonalProp (Γ.side (Γ.g.vtx h)) (LC.dot wilsonDir (t.propMom hn H.loops)) η
+      Model.SM.eikonalProp (Γ.side (Γ.g.vtx h)) (eikPropagatorPlus t H h) η
 
 /-- **[GE.E32e] The flat line of a PDF chain** for a choice `ch` of gluon terms:
 `L(hs₂) · (s γ⁺/2) · L(hs₁)` (rows at the end of `hs₂`, [GE.E24f]), times the choice's
@@ -3222,7 +3242,7 @@ chain's Dirac indices are contracted by the matrix product of [GE.E24e]). -/
 def tgtSpinOnly (σ : Assign Γ) : Prop :=
   ∀ h, Γ.g.kind (Γ.g.vtx h) ≠ .target → spin4 (Γ.g.field h) (σ h).1 = 0
 
-/-- **[GE.E25b]** -/
+/-- **[GE.E25b]** Decidable test for target-only spin assignments. -/
 instance (σ : Assign Γ) : Decidable (tgtSpinOnly σ) := by
   unfold tgtSpinOnly; infer_instance
 

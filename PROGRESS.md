@@ -2755,6 +2755,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E32a | `DISFact.GE.ndotLine` | `DISFact/Graphs/GraphExpr.lean` | def | def | A slashed vector contracted with `n` |
 | GE.E32b | `DISFact.GE.eikVertexD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Eikonal vertex |
 | GE.E32c | `DISFact.GE.pdfJunction` | `DISFact/Graphs/GraphExpr.lean` | def | def | The operator vertex in the chain |
+| GE.E32d | `DISFact.GE.eikPropagatorEnd` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E32d | `DISFact.GE.eikPropagatorPlus` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E32d | `DISFact.GE.eikLinesD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Eikonal propagators |
 | GE.E32e | `DISFact.GE.pdfLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The flat line of a PDF chain |
 | GE.E32f | `DISFact.GE.pdfMatD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of a PDF chain in `d` dimensions |

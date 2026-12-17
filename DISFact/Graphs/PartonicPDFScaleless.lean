@@ -132,7 +132,7 @@ has nonzero plus momentum. -/
 theorem eikLinesD_continuousAt_zero (t : Term Γ) (H : HardSplit Γ)
     (hn : ∀ h : Fin Γ.g.nH, h < Γ.g.pair h → Γ.g.field h = .eikonal →
       Canon.isCut Γ h = false →
-      (t.propMom (if eikNear h then h else Γ.g.pair h) H.loops).plus ≠ 0) :
+      eikPropagatorPlus t H h ≠ 0) :
     ContinuousAt (eikLinesD t H) 0 := by
   unfold eikLinesD
   apply tendsto_finsetProd
@@ -141,7 +141,7 @@ theorem eikLinesD_continuousAt_zero (t : Term Γ) (H : HardSplit Γ)
   by_cases hc : Canon.isCut Γ h = true
   · simp [hc]
   · have hfalse : Canon.isCut Γ h = false := by simpa using hc
-    simp only [hfalse, Bool.false_eq_true, ite_false, dot_wilsonDir]
+    simp only [hfalse, Bool.false_eq_true, ite_false]
     exact eikonalProp_continuousAt_zero _ (hn h hlt (by simpa using hf) hfalse)
 
 /-- **[G.38.E63]** The zero-regulator Wilson product is nonzero when all
@@ -149,7 +149,7 @@ uncut Wilson lines carry nonzero plus momentum. -/
 theorem eikLinesD_zero_ne_zero (t : Term Γ) (H : HardSplit Γ)
     (hn : ∀ h : Fin Γ.g.nH, h < Γ.g.pair h → Γ.g.field h = .eikonal →
       Canon.isCut Γ h = false →
-      (t.propMom (if eikNear h then h else Γ.g.pair h) H.loops).plus ≠ 0) :
+      eikPropagatorPlus t H h ≠ 0) :
     eikLinesD t H 0 ≠ 0 := by
   unfold eikLinesD
   apply Finset.prod_ne_zero_iff.mpr
@@ -159,7 +159,7 @@ theorem eikLinesD_zero_ne_zero (t : Term Γ) (H : HardSplit Γ)
   · simp [hc]
   · have hfalse : Canon.isCut Γ h = false := by simpa using hc
     have hp := hn h hlt (by simpa using hf) hfalse
-    simp only [hfalse, Bool.false_eq_true, ite_false, dot_wilsonDir, Model.SM.eikonalProp,
+    simp only [hfalse, Bool.false_eq_true, ite_false, Model.SM.eikonalProp,
       mul_zero, Complex.ofReal_zero, zero_mul, add_zero]
     have hc : Chain.sideConj (Γ.side (Γ.g.vtx h)) Complex.I ≠ 0 := by
       cases Γ.side (Γ.g.vtx h) <;> simp [Chain.sideConj, Complex.I_ne_zero]
@@ -178,7 +178,7 @@ theorem eikLinesD_ray (t : Term Γ) (L : FullLoop Γ) (c : Fin Γ.g.loops → �
         (t.propMom h (hardPoint L c lp 0 1).loops).plus := by
     rw [pdfPropMom_radial t L c h lp m ρ (hl h) hq hL,
       pdfPropMom_radial t L c h lp 0 1 (hl h) hq hL]
-  simp only [eikLinesD, dot_wilsonDir, hplus]
+  simp only [eikLinesD, eikPropagatorPlus, hplus]
 
 /-- **[G.38.E72]** On the ray each Wilson denominator with zero plus
 momentum is exactly linear in the regulator. Extract those inverse
@@ -189,8 +189,7 @@ private theorem eikLinesD_factor_regulator (t : Term Γ) (H : HardSplit Γ) :
   classical
   let S := Finset.univ.filter (fun h : Fin Γ.g.nH =>
     h < Γ.g.pair h ∧ (Γ.g.field h == .eikonal) = true)
-  let p := fun h : Fin Γ.g.nH =>
-    (t.propMom (if eikNear h then h else Γ.g.pair h) H.loops).plus
+  let p := eikPropagatorPlus t H
   let side := fun h : Fin Γ.g.nH => Γ.side (Γ.g.vtx h)
   let singular := fun h : Fin Γ.g.nH => Canon.isCut Γ h = false ∧ p h = 0
   let factor := fun (h : Fin Γ.g.nH) (η : ℝ) =>
@@ -226,11 +225,8 @@ private theorem eikLinesD_factor_regulator (t : Term Γ) (H : HardSplit Γ) :
               div_eq_mul_inv, mul_comm] <;> rw [← mul_assoc, Complex.I_mul_I] <;> simp
         · simp [factor, hc', singular, hp]
     change (∏ h ∈ S, if Canon.isCut Γ h then 1 else
-      Model.SM.eikonalProp (side h) (LC.dot wilsonDir
-        (t.propMom (if eikNear h then h else Γ.g.pair h) H.loops)) η) = _
-    simp_rw [dot_wilsonDir, ← show ∀ h, p h =
-      (t.propMom (if eikNear h then h else Γ.g.pair h) H.loops).plus from fun _ => rfl,
-      hf, Finset.prod_mul_distrib, ← Finset.prod_filter, Finset.prod_const]
+      Model.SM.eikonalProp (side h) (p h) η) = _
+    simp_rw [hf, Finset.prod_mul_distrib, ← Finset.prod_filter, Finset.prod_const]
 
 /-- **[G.38.E73]** Multiplying by an inverse regulator power decreases
 the radial degree by twice that power when the regulator scales as `ρ²`. -/

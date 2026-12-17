@@ -77,5 +77,6 @@ B71 | decided (A) | The generic flat current-vertex bridge [R.15c.1.h164] uses t
 R13 | work note | R.13 and R.14 PDF renormalization proofs and build checkpoint | NOTES/blockers/R13.md
 B72 | decided (B) | B70 projected closed forms preserve exact target momenta for canonical routes, but arbitrary routes may carry the projected photon through the target | NOTES/blockers/B72.md
 B74 | decided-work-open (A) | P4.h8: pdfChain discards all odd-degree targets at order one, and the projected DIS target gluon entry ignores its K mark | NOTES/blockers/B74.md
-B76 | decided-work-open (A) | P4.h8: the order-one Wilson segment denominator and the DIS Ward denominator have distinct poles at positive x | NOTES/blockers/B76.md
-B78 | decided-work-open (A) | B76 (A) invalidates the routed-momentum premises of the two [G.38.E63] Wilson-product lemmas | NOTES/blockers/B78.md
+B76 | decided (A), implemented | P4.h8: separated Wilson plus from the Fourier measurement and aligned the quark poles; labelled matching blocked by B80 | NOTES/blockers/B76.md
+B78 | resolved (A) | Both [G.38.E63] premises and the scaleless proof use the actual Wilson plus component | NOTES/blockers/B78.md
+B80 | open | P4.h8: the right Wilson placement transposes the DIS quark generator and some DIS labellings choose a target loop missing the cut | NOTES/blockers/B80.md
