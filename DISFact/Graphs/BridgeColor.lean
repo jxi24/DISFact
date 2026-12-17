@@ -143,10 +143,9 @@ noncomputable def vertexColor (t : Term Γ) (σ : Assign Γ) (v : Fin Γ.g.nV) :
     else if Γ.g.kind v = .eikonalG then
       match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
       | some e1, some e2, some hg =>
-        let eInf := if eikNear e1 then e1 else e2
-        let eOp := if eikNear e1 then e2 else e1
+        let (eOut, eIn) := eikonalColorSlots (Γ := Γ) e1 e2
         Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eInf) (σ eInf).2) (col3 (Γ.g.field eOp) (σ eOp).2)
+          (col3 (Γ.g.field eOut) (σ eOut).2) (col3 (Γ.g.field eIn) (σ eIn).2)
       | _, _, _ => 0
     else
     match Model.SM.slotKinds (Γ.g.kind v) with

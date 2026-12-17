@@ -226,16 +226,14 @@ theorem hardPlus_target_ctCurrentRight (f : Fin nf) (k : Kin nf)
     (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))).hardPlus = some j := by
   have hj := loop_eq_of_loops_one (Γ := ctCurrentRight f) (by simp [FGraph.loops])
-  have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentRight f R j)
   have hl : List.finRange (ctCurrentRight f).g.loops = [j] :=
     List.ext_get (by rw [List.length_finRange, List.length_singleton]; simp [FGraph.loops])
       fun n _ _ => hj _ _
-  have ha : ((List.finRange (ctCurrentRight f).g.nH).any fun h =>
-      (ctCurrentRight f).g.kind ((ctCurrentRight f).g.vtx h) == .target &&
-        R.loopCoeff h j != 0) = true :=
-    List.any_eq_true.mpr ⟨0, List.mem_finRange _, by simp (config := {decide := true}) [h0]⟩
-  simp only [addPair, kGluonsExcept, onShellHard, targetLoop, momProj, Term.base, hl,
-    List.find?_cons, ha]
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← (coeff_ctCurrentRight f R).2.2.1 j]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentRight f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_of_oneCut_oneLoop _ ((cutReps_ctHandbags f).2.1) hl ha (((eikCoord_ctHandbags f).2.1) R j)
 
 /-- **[R.15a.3.p2j.h197]** In `T_{0}Γ` of the right `ctCurrent` handbag the cut line `2` (both ends
 outside `A`) sees the collinear projection of the loop: its plus coefficient [GE.E14l] is the
@@ -301,16 +299,14 @@ theorem hardPlus_target_ctCurrentLeft (f : Fin nf) (k : Kin nf)
     (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))).hardPlus = some j := by
   have hj := loop_eq_of_loops_one (Γ := ctCurrentLeft f) (by simp [FGraph.loops])
-  have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentLeft f R j)
   have hl : List.finRange (ctCurrentLeft f).g.loops = [j] :=
     List.ext_get (by rw [List.length_finRange, List.length_singleton]; simp [FGraph.loops])
       fun n _ _ => hj _ _
-  have ha : ((List.finRange (ctCurrentLeft f).g.nH).any fun h =>
-      (ctCurrentLeft f).g.kind ((ctCurrentLeft f).g.vtx h) == .target &&
-        R.loopCoeff h j != 0) = true :=
-    List.any_eq_true.mpr ⟨0, List.mem_finRange _, by simp (config := {decide := true}) [h0]⟩
-  simp only [addPair, kGluonsExcept, onShellHard, targetLoop, momProj, Term.base, hl,
-    List.find?_cons, ha]
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← (coeff_ctCurrentLeft f R).2.2.1 j]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctCurrentLeft f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_of_oneCut_oneLoop _ ((cutReps_ctHandbags f).1) hl ha (((eikCoord_ctHandbags f).1) R j)
 
 /-- **[R.15a.3.p2j.h200]** In `T_{0}Γ` of the left `ctCurrent` handbag the cut line `2` (both ends
 outside `A`) sees the collinear projection of the loop: its plus coefficient [GE.E14l] is the
@@ -375,16 +371,14 @@ theorem hardPlus_pairTermLeft (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (ctQuarkLeft f)) (j : Fin (ctQuarkLeft f).g.loops) :
     (pairTermLeft f k R).hardPlus = some j := by
   have hj := loop_eq_of_loops_one (Γ := ctQuarkLeft f) (by simp [FGraph.loops])
-  have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctQuarkLeft f R j)
   have hl : List.finRange (ctQuarkLeft f).g.loops = [j] :=
     List.ext_get (by rw [List.length_finRange, List.length_singleton]; simp [FGraph.loops])
       fun n _ _ => hj _ _
-  have ha : ((List.finRange (ctQuarkLeft f).g.nH).any fun h =>
-      (ctQuarkLeft f).g.kind ((ctQuarkLeft f).g.vtx h) == .target &&
-        R.loopCoeff h j != 0) = true :=
-    List.any_eq_true.mpr ⟨0, List.mem_finRange _, by simp (config := {decide := true}) [h0]⟩
-  simp only [pairTermLeft, addPair, kGluonsExcept, onShellHard, targetLoop, momProj, Term.base, hl,
-    List.find?_cons, ha]
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← (coeff_ctQuarkLeft f R).2.2.1 j]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctQuarkLeft f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_of_oneCut_oneLoop _ ((cutReps_ctHandbags f).2.2.1) hl ha (((eikCoord_ctHandbags f).2.2.1) R j)
 
 /-- **[R.15a.3.p2j.h203]** In `T_{03}Γ` of the left `ctQuark` handbag the cut line `2` (both ends
 outside `A = {0, 3}`) sees the collinear projection of the loop, which flows into `H` through the
@@ -440,16 +434,14 @@ theorem hardPlus_pairTermRight (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (ctQuarkRight f)) (j : Fin (ctQuarkRight f).g.loops) :
     (pairTermRight f k R).hardPlus = some j := by
   have hj := loop_eq_of_loops_one (Γ := ctQuarkRight f) (by simp [FGraph.loops])
-  have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctQuarkRight f R j)
   have hl : List.finRange (ctQuarkRight f).g.loops = [j] :=
     List.ext_get (by rw [List.length_finRange, List.length_singleton]; simp [FGraph.loops])
       fun n _ _ => hj _ _
-  have ha : ((List.finRange (ctQuarkRight f).g.nH).any fun h =>
-      (ctQuarkRight f).g.kind ((ctQuarkRight f).g.vtx h) == .target &&
-        R.loopCoeff h j != 0) = true :=
-    List.any_eq_true.mpr ⟨0, List.mem_finRange _, by simp (config := {decide := true}) [h0]⟩
-  simp only [pairTermRight, addPair, kGluonsExcept, onShellHard, targetLoop, momProj, Term.base, hl,
-    List.find?_cons, ha]
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← (coeff_ctQuarkRight f R).2.2.1 j]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_ctQuarkRight f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_of_oneCut_oneLoop _ ((cutReps_ctHandbags f).2.2.2) hl ha (((eikCoord_ctHandbags f).2.2.2) R j)
 
 /-- **[R.15a.3.p2j.h206]** In `T_{03}Γ` of the right `ctQuark` handbag the cut line `2` (both ends
 outside `A = {0, 3}`) sees the collinear projection of the loop, which flows into `H` through the

@@ -2027,6 +2027,20 @@ def eikNear (h : Fin Γ.g.nH) : Bool :=
     | some e0 => (eikChain Γ.g.nH e0).contains h
     | none => false
 
+/-- **[GE.E9e] Wilson generator slots** in Q-FLOW matrix order (row, column).
+The Wilson line carries the quark towards the operator whose parton slot
+emits a quark, and away from the other operator. This exchanges which side
+uses the operator-side row when the operator parton is charge conjugated. -/
+def eikonalColorSlots (e₁ e₂ : Fin Γ.g.nH) : Fin Γ.g.nH × Fin Γ.g.nH :=
+  let (eInf, eOp) := if eikNear e₁ then (e₁, e₂) else (e₂, e₁)
+  let towardsOp := (List.finRange Γ.g.nV).any fun v =>
+    match Γ.g.kind v with
+    | .pdfOp (.quark _) | .pdfOp (.antiquark _) =>
+      (hList Γ v).any (fun h => match Γ.g.field h with | .quark _ => true | _ => false) &&
+        (findField Γ v .eikonal 0).any fun e => (eikChain Γ.g.nH e).contains eInf
+    | _ => false
+  if towardsOp then (eOp, eInf) else (eInf, eOp)
+
 /-- **[GE.E9] Vertex factor** at index assignment `σ`, full loop momenta `ℓ`, photon slots `ρL`
 (left) and `ρR` (right): the model layer's rule (`Model.SM.lineRule` for fermion lines, as a
 `Fin 4 × Fin 4` Dirac component times a colour component, rows = outgoing quark; `bosonRule`
@@ -2034,7 +2048,7 @@ for gluon and ghost vertices), with `g_s = 4π` (so that the value is the coeffi
 `(g_s/4π)^{gPower}`, Q-D6), `e = 1` (charges kept, Q-G5), counterterm coefficient `0` (counterterm
 graphs give `0` in `termEval`), outgoing momenta `vertexMom` (Q-UFO). The target vertex gives
 `1` (its amplitude is [GE.E11]). Eikonal vertices (Q7): `±i g_s Tᵃ n^μ` ([N.W1]), with `Tᵃ` from the
-`∞` side of the Wilson line (row) to the operator side (column) [GE.E9a]. A PDF operator vertex
+end of the quark colour flow (row) to its start (column) [GE.E9e]. A PDF operator vertex
 gives the colour `δ` between its parton and its Wilson line; its Dirac factor `γ⁺/2` is the joint
 factor [GE.E13a]. Other vertex kinds without a rule give `0`. -/
 noncomputable def vertexFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (ρL ρR : Fin 4)
@@ -2049,13 +2063,11 @@ noncomputable def vertexFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ
   else if Γ.g.kind v = .eikonalG then
     match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
     | some e1, some e2, some hg =>
-      -- the half-edge towards `∞` is the operator-side end of its line
-      let eInf := if eikNear e1 then e1 else e2
-      let eOp := if eikNear e1 then e2 else e1
+      let (eOut, eIn) := eikonalColorSlots (Γ := Γ) e1 e2
       Model.SM.eikonalVertex DiracModel4.g (Γ.side v) (4 * Real.pi) (cvec wilsonDir)
           (Chain.basisSlot (spin4 (Γ.g.field hg) (σ hg).1)) *
         Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eInf) (σ eInf).2) (col3 (Γ.g.field eOp) (σ eOp).2)
+          (col3 (Γ.g.field eOut) (σ eOut).2) (col3 (Γ.g.field eIn) (σ eIn).2)
     | _, _, _ => 0
   else
   match Model.SM.slotKinds (Γ.g.kind v) with
@@ -3193,7 +3205,7 @@ noncomputable def pdfTargetMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d :
 /-- **[GE.E25] Colour factor** of an index assignment (colour part only): the colour matrices of
 the vertices from `lineRule` (row = outgoing quark), and `δ`s along quark, gluon, ghost and eikonal lines.
 PDF graphs (Q7, as in [GE.E9]): an operator vertex gives the `δ` between its parton and its Wilson
-line, an eikonal vertex `Tᵃ` from the `∞` side (row) to the operator side (column). -/
+line, and a Wilson emission uses the quark colour flow [GE.E9e]. -/
 noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
   let th : QCDTheory := ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
   let zero : ℕ → (Fin 4 → ℂ) := fun _ => 0
@@ -3207,10 +3219,9 @@ noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
     else if Γ.g.kind v = .eikonalG then
       match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
       | some e1, some e2, some hg =>
-        let eInf := if eikNear e1 then e1 else e2
-        let eOp := if eikNear e1 then e2 else e1
+        let (eOut, eIn) := eikonalColorSlots (Γ := Γ) e1 e2
         Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eInf) (σ eInf).2) (col3 (Γ.g.field eOp) (σ eOp).2)
+          (col3 (Γ.g.field eOut) (σ eOut).2) (col3 (Γ.g.field eIn) (σ eIn).2)
       | _, _, _ => 0
     else
     match Model.SM.slotKinds (Γ.g.kind v) with
@@ -4515,10 +4526,10 @@ noncomputable def hardColor (t : Term Γ) (hs : List (Fin Γ.g.nH)) : ℂ :=
 /-- **[GE.E33k] The hard pre-integrand** at loop momenta `L` and `i0 = η` in `d` dimensions: the
 labelling factor of `Γ` (Q-D2), the `1/(4π)` of the hadronic tensor (Q9), the colour factor
 [GE.E33j], and the projector split [GE.E23b] of the hard chain [GE.E33h] contracted with the quark
-pair projection `γ⁻/2` on the `H` ends of the attachments, `(γ⁻/2)[H end of hL, H end of hR]`
-([GE.E10c]): `tr((γ⁻/2) M)` if the flow enters `H` at `hL`, `tr((γ⁻/2)ᵀ M)` if it enters at `hR`
-(`M` has its rows at the end of the flow). No regulated direction: the hard part is a tree. -/
-noncomputable def hardPreD (t : Term Γ) (fromLeft : Bool) (hs : List (Fin Γ.g.nH))
+pair projection [GE.E10c.h1] on the `H` ends of the attachments. Q-FLOW orders the hard trace
+`tr((γ⁻/2) M)` in the fermion-flow orientation for either cut side, as in [GE.15.pf5].
+No regulated direction: the hard part is a tree. -/
+noncomputable def hardPreD (t : Term Γ) (_fromLeft : Bool) (hs : List (Fin Γ.g.nH))
     (L : FullLoop Γ) (η : ℝ) (d : ℂ) : ℂ :=
   let H : HardSplit Γ := ⟨0, L, 0, true⟩
   let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
@@ -4528,7 +4539,7 @@ noncomputable def hardPreD (t : Term Γ) (fromLeft : Bool) (hs : List (Fin Γ.g.
       ab.2 • flatMatD H d (hardLineD t H η .momenta hs)
   let gm : Matrix (Fin 4) (Fin 4) ℂ := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
   label * (1 / (4 * Real.pi : ℂ)) * hardColor t hs *
-    Matrix.trace ((if fromLeft then gm else gm.transpose) * M)
+    Matrix.trace (gm * M)
 
 /-- **[GE.E33l] Plus part of a momentum substitution:** the entries `(σⱼₖ⁺, 0, 0)`. On collinear
 loop momenta it acts as `σ` does ([GE.E33q]). -/

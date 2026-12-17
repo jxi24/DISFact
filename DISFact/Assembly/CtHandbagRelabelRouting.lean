@@ -325,10 +325,9 @@ theorem openChain_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σ
     exact congrArg (Option.map (List.map σH)) ho
   · contradiction
 
-/-- **[R.15a.3.p2i.h15]** A single physical cut keeps its left-to-right orientation under
-relabelling. -/
-theorem cutReps_relabel_singleton {c : Fin Γ.g.nH} (hc : cutReps (Γ := Γ) = [c]) :
-    cutReps (Γ := Γ.relabel σV σH) = [σH c] := by
+/-- **[RG.11.d12b]** Relabelling reorders the left-to-right cut representatives. -/
+theorem cutReps_relabel_perm :
+    (cutReps (Γ := Γ.relabel σV σH)).Perm ((cutReps (Γ := Γ)).map σH) := by
   let p (G : CutGraph nf) (h : Fin G.g.nH) :=
     Canon.isCut G h && G.side (G.g.vtx h) && G.g.field h != .eikonal
   have h : (List.finRange (Γ.relabel σV σH).g.nH).Perm ((List.finRange Γ.g.nH).map σH) := by
@@ -337,10 +336,15 @@ theorem cutReps_relabel_singleton {c : Fin Γ.g.nH} (hc : cutReps (Γ := Γ) = [
     intro h
     obtain ⟨a, rfl⟩ := σH.surjective h
     exact iff_of_true (List.mem_finRange _) (List.mem_map_of_mem (List.mem_finRange _))
-  have e := filter_perm_map h (p := p Γ) (p' := p (Γ.relabel σV σH)) (fun a => by
+  exact filter_perm_map h (p := p Γ) (p' := p (Γ.relabel σV σH)) (fun a => by
     dsimp only [p]
     erw [isCut_relabel, relabel_vtx, relabel_side, relabel_field])
-  change (cutReps (Γ := Γ.relabel σV σH)).Perm ((cutReps (Γ := Γ)).map σH) at e
+
+/-- **[R.15a.3.p2i.h15]** A single physical cut keeps its left-to-right orientation under
+relabelling. -/
+theorem cutReps_relabel_singleton {c : Fin Γ.g.nH} (hc : cutReps (Γ := Γ) = [c]) :
+    cutReps (Γ := Γ.relabel σV σH) = [σH c] := by
+  have e := cutReps_relabel_perm (Γ := Γ) (σV := σV) (σH := σH)
   rw [hc] at e
   exact List.perm_singleton.mp e
 

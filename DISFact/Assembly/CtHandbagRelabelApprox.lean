@@ -73,15 +73,37 @@ theorem hardSub_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) (A : Finset
     · exact (ite_eq_right (mt hc.1 hm)).trans (ite_eq_right hm).symm
   · exact (ite_eq_right hjk).trans (ite_eq_right hjk).symm
 
-/-- **[R.15a.3.p2i.r1.h18]** The target-leg loop [RG.11.d12] of a relabelled base term is that of
+/-- **[RG.11.d12c]** The coordinate test for a cut line commutes with relabelling. -/
+private theorem coordLoop_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (c : Fin Γ.g.nH) :
+    coordLoop (Term.base k R) (σH c) = coordLoop (Term.base k R.unrelabel) c := by
+  unfold coordLoop
+  apply List.find?_congr
+  intro j _
+  have hc (h : Fin Γ.g.nH) : (R.coord j == σH h) = (R.unrelabel.coord j == h) := by
+    apply Bool.eq_iff_iff.mpr
+    simp only [beq_iff_eq, MomentumRouting.unrelabel, Equiv.symm_apply_eq]
+  simp only [Term.base, relabel_pair, hc, eikCoord_unrelabel]
+  rfl
+
+/-- **[R.15a.3.p2i.r1.h18]** The hard-cut coordinate [RG.11.d12] of a relabelled base term is that of
 the pulled-back routing. -/
 theorem targetLoop_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH)) :
     targetLoop (Term.base k R) = targetLoop (Term.base k R.unrelabel) := by
-  unfold targetLoop
+  have hlen := (cutReps_relabel_perm (Γ := Γ) (σV := σV) (σH := σH)).length_eq
+  rw [List.length_map] at hlen
+  simp only [targetLoop, hlen]
+  split
+  · rename_i hc
+    obtain ⟨c, hc⟩ := List.length_eq_one_iff.mp hc
+    rw [cutReps_relabel_singleton (σV := σV) (σH := σH) hc, hc]
+    simp only [solveLoops, List.filterMap_cons, List.filterMap_nil, List.foldl_cons, List.foldl_nil,
+      solveStep, coordLoop_base_unrelabel, Term.base, eikCoord_unrelabel]
+    rfl
   apply List.find?_congr
   intro j _
   apply Bool.eq_iff_iff.mpr
-  simp only [Term.base, Bool.and_eq_true, List.any_eq_true, List.mem_finRange, true_and]
+  simp only [tgtLoop, Term.base, Bool.and_eq_true, List.any_eq_true, List.mem_finRange, true_and]
   constructor
   · rintro ⟨h, hh⟩
     obtain ⟨a, rfl⟩ := σH.surjective h

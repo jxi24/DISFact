@@ -24,11 +24,16 @@ open Filter Topology Complex Set MeasureTheory
 
 variable {nf : ℕ}
 
-/-- **[RG.11.d13a]** The target-leg loop [RG.11.d12] depends on the routing only. -/
+/-- **[RG.11.d13a]** The hard-cut coordinate [RG.11.d12] depends on the routing only. -/
 theorem targetLoop_congr_route {Γ : CutGraph nf} {t t' : GE.Term Γ} (h : t'.route = t.route) :
     targetLoop t' = targetLoop t := by
-  unfold targetLoop
-  rw [h]
+  have hcoord : GE.coordLoop t' = GE.coordLoop t := by
+    funext c
+    simp only [GE.coordLoop, h]
+  have hstep (taken : List (Fin Γ.g.loops)) : GE.solveStep t' taken = GE.solveStep t taken := by
+    funext acc c
+    simp only [GE.solveStep, hcoord, h]
+  simp only [targetLoop, GE.solveLoops, hcoord, hstep, GE.tgtLoop, h]
 
 /-- **[RG.11.d13b]** The on-shell hard map [RG.11.d13] is idempotent. -/
 @[simp] theorem onShellHard_onShellHard {Γ : CutGraph nf} (t : GE.Term Γ) :
@@ -45,15 +50,15 @@ private theorem approxTerm_support_kinematics {Γ : CutGraph nf}
     unfold approxTerm
     split
     · exact Finsupp.single_mem_supported ℂ _
-        (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
+        (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard]; rfl)
     · split_ifs
       · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
           Finsupp.single_mem_supported ℂ _
-            (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
+            (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard]; rfl)
       · exact Finsupp.single_mem_supported ℂ _
-          (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
+          (by simp [hP, kGluonsExcept, momProj, onShellHard]; rfl)
     · exact Finsupp.single_mem_supported ℂ _
-        (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
+        (by simp [hP, kGluonsExcept, momProj, onShellHard]; rfl)
   intro u hu
   exact (Finsupp.mem_supported ℂ _).mp hmem hu
 

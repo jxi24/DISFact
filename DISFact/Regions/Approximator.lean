@@ -140,16 +140,32 @@ noncomputable def physGluonAttach (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) 
   open Classical in
   (gluonAttach Γ A s).filter fun h => ¬ Γ.IsCut h
 
-/-- **[RG.11.d12] Target-leg loop of a term:** the first loop on which a half-edge at the target
-depends (the test of [GE.E8a] `tgtLoop`, read from the route only). With the canonical routing [GE.7b''] the target is reached last, so
-one target leg is a chord and both legs carry `±k` of this single loop. -/
+/-- **[RG.11.d12] Hard-cut coordinate of a term.** For a single ordinary cut, use its
+solve loop [GE.E14g] (B80 (A)). For other cut counts, use the first loop on which a
+half-edge at the target depends, as in [GE.E8a]. Both choices depend only on the route. -/
 def targetLoop {Γ : CutGraph nf} (t : GE.Term Γ) : Option (Fin Γ.g.loops) :=
-  (List.finRange Γ.g.loops).find? fun j => (List.finRange Γ.g.nH).any fun h =>
-    Γ.g.kind (Γ.g.vtx h) == .target && t.route.loopCoeff h j != 0
+  if (GE.cutReps (Γ := Γ)).length = 1 then (GE.solveLoops t).head?
+  else (List.finRange Γ.g.loops).find? fun j => GE.tgtLoop t j
+
+/-- **[RG.11.d12a]** For a single ordinary cut and a single coordinate that
+enters it, the approximator chooses that coordinate for the hard cut. -/
+theorem targetLoop_of_oneCut_oneLoop {Γ : CutGraph nf} (t : GE.Term Γ)
+    {c : Fin Γ.g.nH} {j : Fin Γ.g.loops} (hc : GE.cutReps (Γ := Γ) = [c])
+    (hj : List.finRange Γ.g.loops = [j]) (ha : t.route.loopCoeff c j ≠ 0)
+    (he : GE.eikCoord t.route j = false) : targetLoop t = some j := by
+  simp only [targetLoop, hc, List.length_singleton, GE.solveLoops,
+    List.foldl_cons, List.foldl_nil, GE.solveStep]
+  cases hcoord : GE.coordLoop t c with
+  | none => simp [hcoord, hj, ha, he]
+  | some k =>
+    have hk := List.mem_of_find?_eq_some (by simpa only [GE.coordLoop] using hcoord)
+    rw [hj] at hk
+    obtain rfl := List.mem_singleton.mp hk
+    simp
 
 /-- **[RG.11.d13] On-shell hard kinematics of an approximated term** (B24 (a), decision of the
 project lead, 2026-12-04; mapping (d) accepted on #11, comment 7430891784): `hardPlus` [GE.12] is
-set to the target-leg loop [RG.11.d12] and the hard factors use leading-power kinematics (B68 (A)).
+set to the coordinate [RG.11.d12] and the hard factors use leading-power kinematics (B68 (A)).
 The evaluator [GE.E14m] then fixes `k̂⁺` by putting the
 hard part's cut final state on shell (`−q⁺` for the virtual cut, `−q⁺ + l⁺ + l_T²/(2(q⁻ − l⁻))`
 for the real cut), evaluates the blob at `(k̂⁺, k⁻_exact, k_T)` with the Jacobian, and leaves
@@ -265,7 +281,7 @@ theorem approxTerm_withBlob {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
   unfold approxTerm
   split <;> by_cases hp : t.pairProj.isEmpty <;>
   simp [hp, Finsupp.mapDomain_single, Finsupp.mapDomain_finsetSum, withBlob, momProj,
-    kGluonsExcept, addPair, onShellHard, targetLoop]
+    kGluonsExcept, addPair, onShellHard] <;> rfl
 
 /-- **[RG.11.4] The approximator commutes with the B19 blob mapping** on graph expressions. -/
 theorem approx_mapDomain_withBlob (T : TargetSubgraph nf) (Γ : CutGraph nf) (R : Region Γ)
@@ -280,7 +296,7 @@ theorem approx_mapDomain_withBlob (T : TargetSubgraph nf) (Γ : CutGraph nf) (R 
       Finsupp.mapDomain_smul]
 
 /-- **[RG.11.8] Approximated terms carry the on-shell hard kinematics** (B24 (a), mapping (d)):
-every term of `approxTerm A t` has `hardPlus` equal to the target-leg loop [RG.11.d12] of `t`. -/
+every term of `approxTerm A t` has `hardPlus` equal to the coordinate [RG.11.d12] of `t`. -/
 theorem approxTerm_hardPlus {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
     ∀ t' ∈ (approxTerm A t).support, t'.hardPlus = targetLoop t := by
   classical

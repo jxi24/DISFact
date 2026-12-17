@@ -76,16 +76,14 @@ theorem hardPlus_target_bornAntiHandbag (f : Fin nf) (k : Kin nf)
     (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base k R))))).hardPlus = some j := by
   have hj := loop_eq_of_loops_one (Γ := antiHandbagB f) (by simp [FGraph.loops])
-  have h0 := loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_bornAntiHandbag f R j)
   have hl : List.finRange (antiHandbagB f).g.loops = [j] :=
     List.ext_get (by rw [List.length_finRange, List.length_singleton]; simp [FGraph.loops])
       fun n _ _ => hj _ _
-  have ha : ((List.finRange (antiHandbagB f).g.nH).any fun h =>
-      (antiHandbagB f).g.kind ((antiHandbagB f).g.vtx h) == .target &&
-        R.loopCoeff h j != 0) = true :=
-    List.any_eq_true.mpr ⟨0, List.mem_finRange _, by simp (config := {decide := true}) [h0]⟩
-  simp only [addPair, kGluonsExcept, onShellHard, targetLoop, momProj, Term.base, hl,
-    List.find?_cons, ha]
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← (coeff_bornAntiHandbag f R).2.2.1 j]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_bornAntiHandbag f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_of_oneCut_oneLoop _ (cutReps_bornAntiHandbag f) hl ha ((eikCoord_bornAntiHandbag f) R j)
 
 /-- **[P4.h7.h45]** In `T_{0}Γ` of the Born antiquark handbag the plus coefficient of the cut line `2` is its loop coefficient (as [R.15a.3.p2j.h197]). -/
 theorem plusCoeff_target_bornAntiHandbag (f : Fin nf) (k : Kin nf)
