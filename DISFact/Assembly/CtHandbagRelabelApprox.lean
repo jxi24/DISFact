@@ -81,25 +81,50 @@ private theorem coordLoop_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.r
   apply List.find?_congr
   intro j _
   have hc (h : Fin Γ.g.nH) : (R.coord j == σH h) = (R.unrelabel.coord j == h) := by
-    apply Bool.eq_iff_iff.mpr
-    simp only [beq_iff_eq, MomentumRouting.unrelabel, Equiv.symm_apply_eq]
-  simp only [Term.base, relabel_pair, hc, eikCoord_unrelabel]
-  rfl
+    obtain ⟨y, hy⟩ := σH.surjective (R.coord j)
+    show (@BEq.beq (Fin Γ.g.nH) _ (R.coord j) (σH h)) = (σH.symm (R.coord j) == h)
+    rw [← hy, Equiv.symm_apply_apply]
+    exact Bool.eq_iff_iff.mpr (by simp only [beq_iff_eq]; exact σH.injective.eq_iff)
+  simp only [Term.base, relabel_pair, hc]
+  rw [eikCoord_unrelabel R j]
+  try rfl
+
+/-- **[GE.E14g4]** With a single cut line, the solve loops are its single solve step. -/
+private theorem solveLoops_single {G : CutGraph nf} (t : Term G) {x : Fin G.g.nH}
+    (hx : cutReps (Γ := G) = [x]) :
+    solveLoops t = solveStep t (coordLoop t x).toList [] x := by
+  simp only [solveLoops, hx, List.foldl_cons, List.foldl_nil, List.filterMap_cons,
+    List.filterMap_nil]
+  cases h : coordLoop t x <;> simp [h]
 
 /-- **[R.15a.3.p2i.r1.h18]** The hard-cut coordinate [RG.11.d12] of a relabelled base term is that of
 the pulled-back routing. -/
 theorem targetLoop_base_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH)) :
     targetLoop (Term.base k R) = targetLoop (Term.base k R.unrelabel) := by
-  have hlen := (cutReps_relabel_perm (Γ := Γ) (σV := σV) (σH := σH)).length_eq
-  rw [List.length_map] at hlen
+  have hlen : (cutReps (Γ := Γ.relabel σV σH)).length = (cutReps (Γ := Γ)).length :=
+    (cutReps_relabel_perm (Γ := Γ) (σV := σV) (σH := σH)).length_eq.trans (List.length_map _)
+  have he : eikCoord R = eikCoord R.unrelabel := funext fun j => eikCoord_unrelabel R j
   simp only [targetLoop, hlen]
   split
-  · rename_i hc
-    obtain ⟨c, hc⟩ := List.length_eq_one_iff.mp hc
-    rw [cutReps_relabel_singleton (σV := σV) (σH := σH) hc, hc]
-    simp only [solveLoops, List.filterMap_cons, List.filterMap_nil, List.foldl_cons, List.foldl_nil,
-      solveStep, coordLoop_base_unrelabel, Term.base, eikCoord_unrelabel]
-    rfl
+  · rename_i hc1
+    obtain ⟨c, hc⟩ := List.length_eq_one_iff.mp hc1
+    have hc' : cutReps (Γ := Γ.relabel σV σH) = [(σH c : Fin (Γ.relabel σV σH).g.nH)] :=
+      cutReps_relabel_singleton (σV := σV) (σH := σH) hc
+    rw [solveLoops_single _ hc', solveLoops_single _ hc]
+    unfold solveStep
+    rw [coordLoop_base_unrelabel]
+    generalize coordLoop (Term.base k R.unrelabel) c = o
+    cases o with
+    | some j => first | rfl | simp
+    | none =>
+      simp only [Term.base, he]
+      split
+      · rename_i j hj
+        erw [hj]
+        try rfl
+      · rename_i hj
+        erw [hj]
+        try rfl
   apply List.find?_congr
   intro j _
   apply Bool.eq_iff_iff.mpr
