@@ -2016,4 +2016,74 @@ theorem spacelikeWitness_remainder_eq_supported_sum (ct : CounterTerms th.nf) (f
     refine Finset.sum_subset hsubset fun t ht hn => ?_
     rw [(hzero t ht hn).2, mul_zero]
 
+/-- **[P5.V.d1]** The witness clause for one forward graph follows from the limit
+of the sum over supported terms and cuts. In particular, the real and virtual cuts of
+a quark-initiated order-two graph can be kept in the same sum. -/
+theorem dimRegContinuity_spacelikeWitness_of_supported_sum
+    (ren : MSbarScheme th radialDimReg) (f : Fin th.nf) (k : ℕ)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ) (G : FGraph th.nf) :
+    let e := fun (s : Fin G.nV → Bool) Q =>
+      regionRemainderExpr th ren.ct (spacelikeQuarkTarget th.nf f) ⟨G, s⟩ i x Q μr
+    (∀ᶠ Q in atTop,
+        Tendsto (fun ε => ∑ s ∈ cutsOf th.nf k G, ∑ t ∈ spacelikeWitnessSupportedTerms f (e s Q),
+          e s Q t * (GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε))
+          (𝓝[≠] 0)
+          (𝓝 (∫ ℓ, ∑ s ∈ cutsOf th.nf k G, ∑ t ∈ spacelikeWitnessSupportedTerms f (e s Q),
+            e s Q t * GE.termEval t ℓ ∂fwdMeasure G))) →
+      DimRegContinuityAt ren (spacelikeQuarkTarget th.nf f) k i x μr G := by
+  intro e h
+  have hcut (s) (hs : s ∈ cutsOf th.nf k G) : (⟨G, s⟩ : CutGraph th.nf).IsDIS := by
+    have hΓ : (⟨G, s⟩ : CutGraph th.nf) ∈ disGraphs th.nf k := by
+      simpa only [cutsOf, Finset.mem_filter, Finset.mem_univ, true_and] using hs
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+    exact hΓ.1
+  have hfour (Q : ℝ) (ℓ : FwdLoop G) :
+      sumCuts k G
+          (fun Γ => regionRemainder th ren.ct (spacelikeQuarkTarget th.nf f) Γ i x Q μr) ℓ =
+        ∑ s ∈ cutsOf th.nf k G, ∑ t ∈ spacelikeWitnessSupportedTerms f (e s Q),
+          e s Q t * GE.termEval t ℓ := by
+    exact Finset.sum_congr rfl fun s hs =>
+      (spacelikeWitness_remainder_eq_supported_sum ren.ct f (hcut s hs) i x Q μr).1 ℓ
+  have hdim (Q : ℝ) (ε : ℂ) :
+      (∑ s ∈ cutsOf th.nf k G,
+          remainderValueDExt radialDimReg th ren.ct (spacelikeQuarkTarget th.nf f)
+            ⟨G, s⟩ i x Q μr ε) =
+        ∑ s ∈ cutsOf th.nf k G, ∑ t ∈ spacelikeWitnessSupportedTerms f (e s Q),
+          e s Q t * (GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε) := by
+    exact Finset.sum_congr rfl fun s hs =>
+      (spacelikeWitness_remainder_eq_supported_sum ren.ct f (hcut s hs) i x Q μr).2 ε
+  refine dimRegContinuityAt_of_tendsto (h.mono fun Q hQ => ?_)
+  simpa only [hfour, hdim] using hQ
+
+/-- **[P5.V.d1]** A forward graph without a target quark of the witness flavour has
+dim-reg continuity by vanishing of every supported sum. This also applies to
+quark-initiated order-two graphs of other flavours. -/
+theorem dimRegContinuity_spacelikeWitness_of_no_target_quark
+    (ren : MSbarScheme th radialDimReg) (f : Fin th.nf) (k : ℕ)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ) (G : FGraph th.nf)
+    (hG : ¬ ∃ h, G.kind (G.vtx h) = .target ∧ G.field h = .quark f) :
+    DimRegContinuityAt ren (spacelikeQuarkTarget th.nf f) k i x μr G := by
+  classical
+  apply dimRegContinuity_spacelikeWitness_of_supported_sum ren f k i x μr G
+  have hnone (s : Fin G.nV → Bool) (e : GE.GraphExpr (⟨G, s⟩ : CutGraph th.nf)) :
+      spacelikeWitnessSupportedTerms f e = ∅ := by
+    refine Finset.eq_empty_iff_forall_notMem.mpr fun t ht => ?_
+    obtain ⟨_, _, v, hv, hlegs⟩ := Finset.mem_filter.mp ht
+    have hq : (.quark f, true) ∈ (GE.targetFactorEdges t v).map
+        (fun e => (G.field e, s (G.vtx (G.pair e)))) := by
+      rw [hlegs]
+      simp
+    obtain ⟨h, hh, he⟩ := List.mem_map.mp hq
+    have hvtx : G.vtx h = v := by
+      dsimp only [GE.targetFactorEdges] at hh
+      split at hh
+      · rcases List.mem_append.mp hh with hl | hr
+        · simpa [GE.hList] using (List.mem_filter.mp hl).1
+        · simpa [GE.hList] using (List.mem_filter.mp hr).1
+      · simpa [GE.hList] using hh
+    exact hG ⟨h, hvtx ▸ hv, congrArg Prod.fst he⟩
+  exact Eventually.of_forall fun Q => by
+    simpa only [hnone, Finset.sum_empty, Finset.sum_const_zero, integral_zero] using
+      (tendsto_const_nhds : Tendsto (fun _ : ℂ => (0 : ℂ)) (𝓝[≠] 0) (𝓝 0))
+
 end DISFact
