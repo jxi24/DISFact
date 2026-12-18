@@ -84,5 +84,6 @@ B77 | revisit (C) | R.15c.1: H3's interior Hölder bound allows the subtracted t
 B78 | resolved (A) | Both [G.38.E63] premises and the scaleless proof use the actual Wilson plus component | NOTES/blockers/B78.md
 B80 | decided-work-open (A) | P4.h8: Wilson colour ordering and single-cut coordinate changes implemented, full Ward sum open | NOTES/blockers/B80.md
 B81 | decided-work-open (A) | P4.h8: shared side/species order implemented for the three-leg target, full Ward sum open | NOTES/blockers/B81.md
-B82 | decided-work-open (A′) | P4.h8: H3 allows one-sided support at zero gluon plus; the Wilson imaginary-regulator integral diverges logarithmically | NOTES/blockers/B82.md
-B83 | decided-work-open (B) | H3.3: a bounded weight constant on every old interior margin can change the amplitude at zero gluon plus, violating B82 (A′) | NOTES/blockers/B83.md
+B82 | decided (A′), implemented | P4.h8: H3 allows one-sided support at zero gluon plus; the Wilson imaginary-regulator integral diverges logarithmically | NOTES/blockers/B82.md
+B83 | decided (B), implemented (see B84) | H3.3: a bounded weight constant on every old interior margin can change the amplitude at zero gluon plus, violating B82 (A′) | NOTES/blockers/B83.md
+B84 | open | H3.3 (B83 B): product proof needs the amplitude decay bound on the gluon-endpoint domain; extra premise hA added | NOTES/blockers/B84.md

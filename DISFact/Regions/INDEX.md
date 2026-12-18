@@ -116,21 +116,22 @@ H3.1.c8 | DISFact.lc_weight_le | Hypotheses.lean:526 | Old decay weight against 
 H3.1.c9 | DISFact.lc_prod_weight_le | Hypotheses.lean:563 | Product form of [H3.1.c8]
 H3.1.c10 | DISFact.gaussTarget_leg_le | Hypotheses.lean:572 | A nonzero `gaussTarget` amplitude has every leg with `|kⱼ⁺| ≤ P⁺ = 1`
 H3.1.a1 | DISFact.gaussTarget_norm_amp_le | Hypotheses.lean:583 | Pointwise bound of `gaussTarget`
-H3.1.b | DISFact.gaussTarget_collinearScaling | Hypotheses.lean:600 | `gaussTarget` obeys H3 (`CollinearScaling`)
-H3.1 | DISFact.exists_collinearScaling_nontrivial | Hypotheses.lean:706 | H3 is not vacuous
-H3.d5 | DISFact.gammaPlus | Hypotheses.lean:727 | Light-cone Dirac matrices `γ^± = (γ⁰ ± γ³)/√2` (contravariant components, the...
-H3.d5a | DISFact.gammaMinus | Hypotheses.lean:731 | `γ⁻ = (γ⁰ − γ³)/√2`
-H3.d4 | DISFact.TargetSubgraph.treeQuarkDensity | Hypotheses.lean:739 | Integrand of the tree-level quark density of flavor `f` at leg momentum `k`
-H3.d6 | DISFact.TargetSubgraph.mulWeight | Hypotheses.lean:747 | Target with a reweighted amplitude
-H3.2 | DISFact.TargetSubgraph.CollinearScaling.mulWeight | Hypotheses.lean:758 | H3 is preserved by a bounded momentum-independent weight
-H3.1.d2 | DISFact.quarkPairWeight | Hypotheses.lean:807 | Weight of the quark-only witness for flavor `f`
-H3.1.d2a | DISFact.quarkPairWeight_exchange | Hypotheses.lean:819 | The quark-pair weight is invariant under identical same-side swaps
-H3.1.c11 | DISFact.norm_quarkPairWeight_le | Hypotheses.lean:834 | The quark-only weight is bounded by `Σᵢⱼ ‖(γ⁻)ᵢⱼ‖`
-H3.1.d3 | DISFact.gaussQuarkTarget | Hypotheses.lean:854 | Quark-only witness target of flavor `f`
-H3.1.e | DISFact.gaussQuarkTarget_collinearScaling | Hypotheses.lean:858 | The quark-only witness obeys H3 ([H3.2] with [H3.1.b] and [H3.1.c11])
-H3.1.c12 | DISFact.trace_half_gammaPlus_mul_gammaMinus | Hypotheses.lean:865 | `tr[(γ⁺/2) γ⁻] = 2` (`tr(γ⁺γ⁻) = 4 g^{+−} = 4`)
-H3.1.f | DISFact.gaussQuarkTarget_treeQuarkDensity | Hypotheses.lean:879 | The witness has a nonzero tree-level quark density
-H3.1.g | DISFact.exists_collinearScaling_quarkDensity_ne_zero | Hypotheses.lean:903 | Quark-only witness, summary
+H3.1.c18 | DISFact.gaussTarget_holder_on | Hypotheses.lean:599 | Hölder core of `gaussTarget`
+H3.1.b | DISFact.gaussTarget_collinearScaling | Hypotheses.lean:674 | `gaussTarget` obeys H3 (`CollinearScaling`)
+H3.1 | DISFact.exists_collinearScaling_nontrivial | Hypotheses.lean:735 | H3 is not vacuous
+H3.d5 | DISFact.gammaPlus | Hypotheses.lean:756 | Light-cone Dirac matrices `γ^± = (γ⁰ ± γ³)/√2` (contravariant components, the...
+H3.d5a | DISFact.gammaMinus | Hypotheses.lean:760 | `γ⁻ = (γ⁰ − γ³)/√2`
+H3.d4 | DISFact.TargetSubgraph.treeQuarkDensity | Hypotheses.lean:768 | Integrand of the tree-level quark density of flavor `f` at leg momentum `k`
+H3.d6 | DISFact.TargetSubgraph.mulWeight | Hypotheses.lean:776 | Target with a reweighted amplitude
+H3.2 | DISFact.TargetSubgraph.CollinearScaling.mulWeight | Hypotheses.lean:787 | H3 is preserved by a bounded momentum-independent weight
+H3.1.d2 | DISFact.quarkPairWeight | Hypotheses.lean:851 | Weight of the quark-only witness for flavor `f`
+H3.1.d2a | DISFact.quarkPairWeight_exchange | Hypotheses.lean:863 | The quark-pair weight is invariant under identical same-side swaps
+H3.1.c11 | DISFact.norm_quarkPairWeight_le | Hypotheses.lean:878 | The quark-only weight is bounded by `Σᵢⱼ ‖(γ⁻)ᵢⱼ‖`
+H3.1.d3 | DISFact.gaussQuarkTarget | Hypotheses.lean:898 | Quark-only witness target of flavor `f`
+H3.1.e | DISFact.gaussQuarkTarget_collinearScaling | Hypotheses.lean:902 | The quark-only witness obeys H3 ([H3.2] with [H3.1.b] and [H3.1.c11])
+H3.1.c12 | DISFact.trace_half_gammaPlus_mul_gammaMinus | Hypotheses.lean:909 | `tr[(γ⁺/2) γ⁻] = 2` (`tr(γ⁺γ⁻) = 4 g^{+−} = 4`)
+H3.1.f | DISFact.gaussQuarkTarget_treeQuarkDensity | Hypotheses.lean:923 | The witness has a nonzero tree-level quark density
+H3.1.g | DISFact.exists_collinearScaling_quarkDensity_ne_zero | Hypotheses.lean:947 | Quark-only witness, summary
 RG.1 | DISFact.FGraph.InducedConnected | Region.lean:27 | The vertex set `S` induces a connected subgraph
 RG.2 | DISFact.CutGraph.attachments | Region.lean:39 | Half-edges on the `A` end of `A`–`H` propagators whose `H` end is on side `s`...
 RG.3 | DISFact.CutGraph.isParton | Region.lean:44 | A species is a parton (quark, antiquark or gluon)
@@ -170,21 +171,21 @@ H3.d7 | DISFact.TargetSubgraph.mulMomWeight | SpacelikeWitness.lean:28 | Target 
 H3.3.a | DISFact.le_max_mul_rpow_mul_of_le | SpacelikeWitness.lean:40 | Lowering a Hölder exponent
 H3.3.b | DISFact.TargetSubgraph.interior_prod_plus_ge | SpacelikeWitness.lean:57 | Interior lower bound of the small-`k⁺` factor
 H3.3.c | DISFact.TargetSubgraph.CollinearScaling.interior_amp_le | SpacelikeWitness.lean:71 | Interior bound of an H3 amplitude
-H3.3 | DISFact.TargetSubgraph.CollinearScaling.mulMomWeight | SpacelikeWitness.lean:97 | H3 is preserved by a bounded Hölder momentum-dependent weight
-H3.3.d | DISFact.abs_prod_sub_prod_le_sum | SpacelikeWitness.lean:189 | For factors with `|aⱼ|, |bⱼ| ≤ 1`, `|∏ⱼ aⱼ − ∏ⱼ bⱼ| ≤ Σⱼ |aⱼ − bⱼ|`
-H3.1.d5 | DISFact.spacelikeCutoff | SpacelikeWitness.lean:216 | Spacelike cutoff `ψ(u) = min(1, max(0, −u))`
-H3.1.c13 | DISFact.abs_spacelikeCutoff_le | SpacelikeWitness.lean:219 | `0 ≤ ψ ≤ 1`, so `|ψ(u)| ≤ 1`
-H3.1.c14 | DISFact.abs_spacelikeCutoff_sub_le | SpacelikeWitness.lean:225 | `ψ` is 1-Lipschitz
-H3.1.c15 | DISFact.neg_of_spacelikeCutoff_ne_zero | SpacelikeWitness.lean:235 | `ψ(u) ≠ 0` implies `u < 0`
-H3.1.c16 | DISFact.spacelikeCutoff_neg_one | SpacelikeWitness.lean:243 | `ψ(−1) = 1`
-H3.1.d6 | DISFact.spacelikeWeight | SpacelikeWitness.lean:248 | Spacelike weight
-H3.1.d6a | DISFact.spacelikeWeight_exchange | SpacelikeWitness.lean:254 | The spacelike weight is invariant under identical same-side swaps
-H3.1.d4 | DISFact.spacelikeQuarkTarget | SpacelikeWitness.lean:265 | Spacelike quark-only witness target of flavor `f` (decision of the project le...
-H3.1.h | DISFact.spacelikeQuarkTarget_collinearScaling | SpacelikeWitness.lean:270 | The spacelike witness obeys H3 ([H3.3] with [H3.1.e]
-H3.1.c17 | DISFact.eq_of_quarkPairWeight_ne_zero | SpacelikeWitness.lean:288 | The quark-only weight [H3.1.d2] vanishes on every leg list other than the qua...
-H3.1.i | DISFact.spacelikeQuarkTarget_leg_spacelike | SpacelikeWitness.lean:302 | Every leg on the support of the spacelike witness is spacelike
-H3.1.j | DISFact.spacelikeQuarkTarget_treeQuarkDensity | SpacelikeWitness.lean:339 | The spacelike witness has a nonzero tree-level quark density
-H3.1.k | DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero | SpacelikeWitness.lean:375 | Spacelike witness, summary
+H3.3 | DISFact.TargetSubgraph.CollinearScaling.mulMomWeight | SpacelikeWitness.lean:99 | H3 is preserved by a bounded Hölder momentum-dependent weight
+H3.3.d | DISFact.abs_prod_sub_prod_le_sum | SpacelikeWitness.lean:253 | For factors with `|aⱼ|, |bⱼ| ≤ 1`, `|∏ⱼ aⱼ − ∏ⱼ bⱼ| ≤ Σⱼ |aⱼ − bⱼ|`
+H3.1.d5 | DISFact.spacelikeCutoff | SpacelikeWitness.lean:280 | Spacelike cutoff `ψ(u) = min(1, max(0, −u))`
+H3.1.c13 | DISFact.abs_spacelikeCutoff_le | SpacelikeWitness.lean:283 | `0 ≤ ψ ≤ 1`, so `|ψ(u)| ≤ 1`
+H3.1.c14 | DISFact.abs_spacelikeCutoff_sub_le | SpacelikeWitness.lean:289 | `ψ` is 1-Lipschitz
+H3.1.c15 | DISFact.neg_of_spacelikeCutoff_ne_zero | SpacelikeWitness.lean:299 | `ψ(u) ≠ 0` implies `u < 0`
+H3.1.c16 | DISFact.spacelikeCutoff_neg_one | SpacelikeWitness.lean:307 | `ψ(−1) = 1`
+H3.1.d6 | DISFact.spacelikeWeight | SpacelikeWitness.lean:312 | Spacelike weight
+H3.1.d6a | DISFact.spacelikeWeight_exchange | SpacelikeWitness.lean:318 | The spacelike weight is invariant under identical same-side swaps
+H3.1.d4 | DISFact.spacelikeQuarkTarget | SpacelikeWitness.lean:329 | Spacelike quark-only witness target of flavor `f` (decision of the project le...
+H3.1.c17 | DISFact.eq_of_quarkPairWeight_ne_zero | SpacelikeWitness.lean:334 | The quark-only weight [H3.1.d2] vanishes on every leg list other than the qua...
+H3.1.h | DISFact.spacelikeQuarkTarget_collinearScaling | SpacelikeWitness.lean:348 | The spacelike witness obeys H3 ([H3.3] with [H3.1.e]
+H3.1.i | DISFact.spacelikeQuarkTarget_leg_spacelike | SpacelikeWitness.lean:382 | Every leg on the support of the spacelike witness is spacelike
+H3.1.j | DISFact.spacelikeQuarkTarget_treeQuarkDensity | SpacelikeWitness.lean:419 | The spacelike witness has a nonzero tree-level quark density
+H3.1.k | DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero | SpacelikeWitness.lean:455 | Spacelike witness, summary
 RG.T1 | DISFact.CutGraph.IsDIS.field_mem_sig | TargetTop.lean:25 | In a DIS graph, the species of a half-edge at a vertex with a signature belon...
 RG.T2 | DISFact.CutGraph.IsDIS.card_le_count | TargetTop.lean:35 | In a DIS graph, the number of half-edges of species `φ` at a vertex is at mos...
 RG.T3 | DISFact.CutGraph.gPower_add_le | TargetTop.lean:48 | Two distinct vertices carry at most the total `g_s` power
