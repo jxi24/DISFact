@@ -363,6 +363,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h86 | `DISFact.dominated_hyps_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Hypotheses of [R.15c.1.h14] from a finite `ε`-decomposition |
 | R.15c.1.h87 | `DISFact.tendsto_term_of_remainder_tree_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Remainder terms of a tree graph from a decomposition |
 | R.15c.1.h88 | `DISFact.termEvalDAt_eq_sum_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | The decomposition of [GE.E29] from the pre-integrand |
+| R.15c.1.h271 | `DISFact.norm_treePole_subtracted_le` | `DISFact/Assembly/DimRegTreePole.lean` | theorem | proved |  |
+| R.15c.1.h272 | `DISFact.integrableOn_treePole_majorant` | `DISFact/Assembly/DimRegTreePole.lean` | theorem | proved |  |
+| R.15c.1.h273 | `DISFact.tendsto_integral_treePole_residue` | `DISFact/Assembly/DimRegTreePole.lean` | theorem | proved |  |
+| R.15c.1.h274 | `DISFact.isBigO_treePole_B75_residue` | `DISFact/Assembly/DimRegTreePole.lean` | theorem | proved |  |
 | R.15c.1.h114 | `DISFact.GE.splitTerm` | `DISFact/Assembly/DimRegTreeSplit.lean` | def | def | Integrated piece of the `ε`-split |
 | R.15c.1.h115 | `DISFact.termEvalDAt_eq_split` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | [GE.E29] of a single-chain term is a finite `ε`-split |
 | R.15c.1.h116 | `DISFact.tendsto_term_of_remainder_tree_chain` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | Single-chain remainder terms of a tree graph |
@@ -469,6 +473,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h268 | `DISFact.GE.diracBodyPair` | `DISFact/Assembly/LowOrderChainBridge.lean` | def | def |  |
 | R.15c.1.h268 | `DISFact.GE.diracSumPair` | `DISFact/Assembly/LowOrderChainBridge.lean` | def | def |  |
 | R.15c.1.h268 | `DISFact.GE.preIntegrand_eq_colorSplit_pair` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h269 | `DISFact.GE.diracBodyPair_openChains` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
+| R.15c.1.h270 | `DISFact.GE.sum_freeSet_projected_paths` | `DISFact/Assembly/LowOrderChainBridge.lean` | theorem | proved |  |
 | R.15c.1.h222 | `DISFact.GE.walkQuark_vtx_ne_target` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h227 | `DISFact.GE.openChains_mem_walk` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
 | R.15c.1.h227 | `DISFact.GE.openChains_tail_ne_target` | `DISFact/Assembly/LowOrderChainD4.lean` | theorem | proved |  |
@@ -990,6 +996,59 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
 | R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
 | R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
+| P5.V.d1 | `DISFact.spacelikeQuarkTarget_legs_of_amp_ne_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.norm_spacelikeCutoff_div_le` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.mem_targetFactorEdges` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.targetFactor_spacelike_eq_zero_of_legs` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.targetFactor_spacelike_eq_zero_of_gluon` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.exists_target_gluon_of_order_one` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.order_zero_current` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.card_halfEdgesAt_born_current` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.target_or_cut_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.born_witness_cut_data` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.born_witness_cut_and_chain` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.born_cut_chain_matrices` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.exists_born_photon_entry` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.ppModeD_born_eq_trace` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.sum_born_photon_trace` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.born_projected_dirac_sum` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.chainCoeff_entry_eq_interp` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.preIntegrand_eta_indep_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.preIntegrandD_eta_indep_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.tendsto_regulator_born` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.onShellInsertion_eq_false_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.preIntegrands_eq_zero_of_targetFactor` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.norm_spacelikeWitness_exact_cut_pole_le` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_spacelikeWitness_exact_cut` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_spacelikeWitness_projected_cut` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_exact_cut_assignment` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_born_exact_cut_node` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_born_exact_piece` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.born_projected_cut_kinematics` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_projected_cut_assignment` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_born_projected_target` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_born_projected_piece` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.spacelikeWitness_zero_term_values` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.tendsto_spacelikeWitness_zero_term` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.tendsto_spacelikeWitness_gluon_term` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_gluon` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_order_one` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_order_two_gluon` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_lowOrder` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.spacelikeWitnessSupportedTerms` | `DISFact/Assembly/WitnessDimReg.lean` | def | def |  |
+| P5.V.d1 | `DISFact.spacelikeWitness_remainder_eq_supported_sum` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_of_supported_sum` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_of_no_target_quark` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.endpointDR_sum_eq_integral_of_spacelikeWitness_group` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.measurable_cutFactor` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_cutFactor_bounded_onShell` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.spacelikeWitness_real_cut_support` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.norm_spacelikeWitness_real_cut_shiftedPole_le` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.spacelikeWitness_real_cut_pair_virtuality` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.measurableSet_spacelikeWitness_real_cut` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.integrable_spacelikeWitness_real_cutJacobian` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.tendsto_spacelikeWitness_real_cut_targetPole` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |

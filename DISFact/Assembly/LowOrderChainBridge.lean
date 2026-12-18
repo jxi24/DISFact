@@ -512,6 +512,92 @@ theorem preIntegrand_eq_colorSplit_pair (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
     Finset.sum_congr rfl fun ρR _ => Finset.sum_congr rfl fun σ _ => ?_
   ring
 
+/-- **[R.15c.1.h269]** In the projected Dirac body the chain product omits precisely the
+ordinary line factors on the projected edges. The gluon factors are untouched by a quark
+projection. -/
+theorem diracBodyPair_openChains (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 1)
+    (hbub : ¬ Γ.g.PhotonBubble) {t : Term Γ} {hss : List (List (Fin Γ.g.nH))}
+    (h : openChains {t with pairProj := []} = some hss)
+    {hL hR : Fin Γ.g.nH} (hp : t.pairProj = [.quark hL hR])
+    (hqL : (Γ.g.field hL).quarkLike) (hqR : (Γ.g.field hR).quarkLike)
+    (σ : Assign Γ) (L : FullLoop Γ) (η : ℝ) (ρL ρR : Fin 4) :
+    diracBodyPair t σ L η ρL ρR (.quark hL hR) =
+      ((hss.flatMap List.tail).map fun q => vertexDirac t σ L ρL ρR (Γ.g.vtx q)).prod *
+        (((hss.flatten.filter fun q => min q (Γ.g.pair q) ∉ pairEdges t).map fun q =>
+            quarkLineMat t L η q (spinOf σ (Γ.g.pair q)) (spinOf σ q) *
+              lineColor σ (min q (Γ.g.pair q))).prod *
+          ∏ x ∈ Finset.univ.filter (fun x : Fin Γ.g.nH => x < Γ.g.pair x ∧
+            Γ.g.field x = .gluon), lineFactor t σ L η x) *
+        pairSpinFactor t L η (spinOf σ) (pairFlow (.quark hL hR)) := by
+  classical
+  obtain ⟨vT, hT⟩ := hD.exists_target
+  have hvT : Γ.g.kind vT = .target := (hT vT).mpr rfl
+  have hv : vertexDirac t σ L ρL ρR vT = 1 := by simp [vertexDirac, hvT]
+  have hng (x : Fin Γ.g.nH) (hg : Γ.g.field x = .gluon) : x ∉ pairEdges t := by
+    have hqLp : (Γ.g.field (Γ.g.pair hL)).quarkLike := by
+      simpa [hD.wf.dual, FieldKind.quarkLike_dual] using hqL
+    have hqRp : (Γ.g.field (Γ.g.pair hR)).quarkLike := by
+      simpa [hD.wf.dual, FieldKind.quarkLike_dual] using hqR
+    simp only [pairEdges, hp, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+      List.mem_cons, List.not_mem_nil, or_false]
+    rintro (rfl | rfl | rfl | rfl) <;> simp_all [FieldKind.quarkLike]
+  unfold diracBodyPair
+  rw [prod_vertices_openChains hD hk h hvT, hv, one_mul, ← Finset.filter_filter,
+    Finset.prod_filter, prod_lines_openChains hD hk hbub h]
+  congr 1
+  congr 1
+  rw [List.prod_map_ite, List.map_const', List.prod_replicate, one_pow, mul_one]
+  congr 1
+  · refine congrArg List.prod (List.map_congr_left fun q hq => ?_)
+    obtain ⟨f, hf⟩ := openChains_flatten_quark h (List.mem_filter.mp hq).1
+    exact lineFactor_quark_of_pair hD t σ L η hf (min_choice q (Γ.g.pair q))
+  · exact Finset.prod_congr rfl fun x hx => ite_eq_left (hng x (Finset.mem_filter.mp hx).2.2)
+
+/-- **[R.15c.1.h270]** Closing the hard path with the minus projector contracts it to a
+trace. The outer path contains the plus projector and retains its two target spin indices.
+The list of delta labels includes the off-target ends of the target gluon lines. -/
+theorem sum_freeSet_projected_paths {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (s₀ μ : ι → Fin 4) (gl : List ι) (e : ι)
+    (hard : List (Matrix (Fin 4) (Fin 4) ℂ)) (cs : List ι) (outer : PathData ι)
+    (hnd : (e :: (gl ++ (cs ++ outer.cs))).Nodup)
+    (hh : cs.length + 1 = (hard ++ [((1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩))]).length)
+    (ho : outer.cs.length + 1 = outer.Ms.length) :
+    (∑ s ∈ freeSet s₀ (e :: (gl ++ (cs ++ outer.cs))).toFinset,
+      (gl.map fun g => if s g = μ g then (1 : ℂ) else 0).prod *
+        (pathProd s (hard ++ [((1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩))]) cs (s e) (s e) *
+          pathProd s outer.Ms outer.cs outer.a outer.b)) =
+      Matrix.trace (hard.prod * ((1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩))) *
+        outer.Ms.prod outer.a outer.b := by
+  let gm := (1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)
+  let F := (gl ++ (cs ++ outer.cs)).toFinset
+  have heF : e ∉ F := by
+    simpa [F] using (List.nodup_cons.mp hnd).1
+  rw [List.toFinset_cons, sum_freeSet_erase s₀ (Finset.mem_insert_self e F),
+    Finset.erase_insert heF, Finset.sum_comm]
+  simp only [Matrix.trace, Matrix.diag, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  let p : PathData ι := ⟨hard ++ [gm], cs, a, a⟩
+  have hlen : ∀ q ∈ [p, outer], q.cs.length + 1 = q.Ms.length := by
+    intro q hq
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
+    rcases hq with rfl | rfl
+    · exact hh
+    · exact ho
+  have hpaths := sum_freeSet_deltas_prod_pathProd μ gl [p, outer] s₀
+    (by simpa [p] using (List.nodup_cons.mp hnd).2) hlen
+  have hgl : e ∉ gl := fun hg => heF (by simp [F, hg])
+  have hcs : e ∉ cs := fun hc => heF (by simp [F, hc])
+  have houter : e ∉ outer.cs := fun hc => heF (by simp [F, hc])
+  have hδ (s : ι → Fin 4) :
+      (gl.map fun g => if Function.update s e a g = μ g then (1 : ℂ) else 0).prod =
+        (gl.map fun g => if s g = μ g then (1 : ℂ) else 0).prod := by
+    refine congrArg List.prod (List.map_congr_left fun g hg => ?_)
+    have hne : g ≠ e := fun h => hgl (h ▸ hg)
+    rw [Function.update_of_ne hne]
+  simpa only [p, gm, Function.update_self, hδ, pathProd_update _ _ _ _ _ _ _ hcs,
+    pathProd_update _ _ _ _ _ _ _ houter, List.flatMap_cons, List.flatMap_nil, List.append_nil,
+    List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.prod_append, mul_one] using hpaths
+
 end GE
 
 end DISFact
