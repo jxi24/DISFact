@@ -1495,17 +1495,15 @@ private theorem integrable_born_projected_piece {nf : ℕ} {Γ : CutGraph nf}
   dsimp only [w, N]
   ring
 
-/-- **[P5.V.d1]** A DIS remainder term with a vanishing witness factor has zero 4-d and
-dim-reg values, including the UV subtractions. -/
-private theorem tendsto_spacelikeWitness_zero_term (ct : CounterTerms th.nf) (f : Fin th.nf)
+/-- **[P5.V.d1]** A vanishing witness factor gives zero 4-d and UV-subtracted dim-reg values. -/
+private theorem spacelikeWitness_zero_term_values (ct : CounterTerms th.nf) (f : Fin th.nf)
     {Γ : CutGraph th.nf} (hD : Γ.IsDIS) (i : StructFn) (x Q μr : ℝ)
     {t : GE.Term Γ}
     (ht : t ∈ (regionRemainderExpr th ct (spacelikeQuarkTarget th.nf f) Γ i x Q μr).support)
     (hzero : t.kin.T = spacelikeQuarkTarget th.nf f → ∀ v, Γ.g.kind v = .target →
       ∀ σ L, GE.targetFactor t σ L v = 0) :
-    Integrable (GE.termEval t) ∧
-      Tendsto (fun ε => GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε)
-        (𝓝[≠] 0) (𝓝 (∫ ℓ, GE.termEval t ℓ)) := by
+    GE.termEval t = 0 ∧
+      ∀ ε, GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε = 0 := by
   cases hR : GE.routing Γ with
   | none => simp [regionRemainderExpr_eq_zero_of_routing_none ct _ i x Q μr hR] at ht
   | some R =>
@@ -1563,10 +1561,25 @@ private theorem tendsto_spacelikeWitness_zero_term (ct : CounterTerms th.nf) (f 
         simp [uvSubtraction, hε, hlead, hlog, hcomp]
       simp only [uvSubValueD, hsub0, show ∀ s, radialDimReg.integral s 0 (fun _ _ => 0) = 0 from
         fun s => congrFun (DR.splitDR_zero_fun 0) s, integral_zero, mul_zero]
-    refine ⟨heval4 ▸ integrable_zero _ _ _, ?_⟩
-    simp only [heval4, hevald, termUVValueD, hsub, List.map_const', List.sum_replicate,
-      nsmul_zero, mul_zero, ite_self, sub_zero, Pi.zero_apply, integral_zero]
-    exact tendsto_const_nhds
+    refine ⟨heval4, fun ε => ?_⟩
+    simp only [hevald, termUVValueD, hsub, List.map_const', List.sum_replicate,
+      nsmul_zero, mul_zero, ite_self, sub_zero]
+
+/-- **[P5.V.d1]** A DIS remainder term with a vanishing witness factor is integrable
+and satisfies the dim-reg limit. -/
+private theorem tendsto_spacelikeWitness_zero_term (ct : CounterTerms th.nf) (f : Fin th.nf)
+    {Γ : CutGraph th.nf} (hD : Γ.IsDIS) (i : StructFn) (x Q μr : ℝ)
+    {t : GE.Term Γ}
+    (ht : t ∈ (regionRemainderExpr th ct (spacelikeQuarkTarget th.nf f) Γ i x Q μr).support)
+    (hzero : t.kin.T = spacelikeQuarkTarget th.nf f → ∀ v, Γ.g.kind v = .target →
+      ∀ σ L, GE.targetFactor t σ L v = 0) :
+    Integrable (GE.termEval t) ∧
+      Tendsto (fun ε => GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε)
+        (𝓝[≠] 0) (𝓝 (∫ ℓ, GE.termEval t ℓ)) := by
+  obtain ⟨h4, hd⟩ := spacelikeWitness_zero_term_values ct f hD i x Q μr ht hzero
+  refine ⟨h4 ▸ integrable_zero _ _ _, ?_⟩
+  simp only [h4, hd, Pi.zero_apply, integral_zero]
+  exact tendsto_const_nhds
 
 /-- **[P5.V.d1]** A target gluon places a remainder term outside the support of the witness. -/
 private theorem tendsto_spacelikeWitness_gluon_term (ct : CounterTerms th.nf) (f : Fin th.nf)
@@ -1942,5 +1955,65 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder (ren : MSbarScheme th radialD
       regionRemainder th ren.ct (spacelikeQuarkTarget th.nf f) Γ i x Q μr) (fwdMeasure G)) :
     DimRegContinuityAt ren (spacelikeQuarkTarget th.nf f) k i x μr G :=
   dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph ren f hk i x hμr hG
+
+/-- **[P5.V.d1]** Remainder terms that can contribute for the witness: the target legs
+match its flavour and cut sides, and the evaluator does not amputate the term as an on-shell
+insertion. -/
+noncomputable def spacelikeWitnessSupportedTerms {nf : ℕ} {Γ : CutGraph nf} (f : Fin nf)
+    (e : GE.GraphExpr Γ) : Finset (GE.Term Γ) := by
+  classical
+  exact e.support.filter fun t => GE.onShellInsertion t = false ∧
+    ∃ v, Γ.g.kind v = .target ∧
+      (GE.targetFactorEdges t v).map (fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))) =
+        [(.quark f, true), (.antiquark f, false)]
+
+/-- **[P5.V.d1]** Discarding unsupported and on-shell terms preserves the full remainder of
+each cut in four dimensions and with UV-subtracted dim reg. The surviving terms can be estimated
+together, as needed for the order-two virtual endpoint cancellations. -/
+theorem spacelikeWitness_remainder_eq_supported_sum (ct : CounterTerms th.nf) (f : Fin th.nf)
+    {Γ : CutGraph th.nf} (hD : Γ.IsDIS) (i : StructFn) (x Q μr : ℝ) :
+    let T := spacelikeQuarkTarget th.nf f
+    let e := regionRemainderExpr th ct T Γ i x Q μr
+    (∀ ℓ, regionRemainder th ct T Γ i x Q μr ℓ =
+      ∑ t ∈ spacelikeWitnessSupportedTerms f e, e t * GE.termEval t ℓ) ∧
+    ∀ ε, remainderValueDExt radialDimReg th ct T Γ i x Q μr ε =
+      ∑ t ∈ spacelikeWitnessSupportedTerms f e,
+        e t * (GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε) := by
+  classical
+  intro T e
+  have hsubset : spacelikeWitnessSupportedTerms f e ⊆ e.support :=
+    Finset.filter_subset _ _
+  have hzero (t : GE.Term Γ) (ht : t ∈ e.support) (hn : t ∉ spacelikeWitnessSupportedTerms f e) :
+      GE.termEval t = 0 ∧
+        ∀ ε, GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε = 0 := by
+    cases hos : GE.onShellInsertion t with
+    | true =>
+      refine ⟨funext fun ℓ => by simp [GE.termEval, hos], fun ε => ?_⟩
+      cases hpc : t.pdfCt with
+      | none =>
+        have hd : GE.termEvalD radialDimReg t ε = 0 := by
+          simp [GE.termEvalD, GE.termEvalDBare, hpc, hos]
+        simp [termUVValueD, hd, hos]
+      | some p => simp [termUVValueD, hpc]
+    | false =>
+      exact spacelikeWitness_zero_term_values ct f hD i x Q μr ht fun hT v hv σ L =>
+        GE.targetFactor_spacelike_eq_zero_of_legs t f hT σ L v fun hlegs =>
+          hn (Finset.mem_filter.mpr ⟨ht, hos, v, hv, hlegs⟩)
+  constructor
+  · intro ℓ
+    change GE.eval e ℓ = _
+    simp only [GE.eval, Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply,
+      Pi.smul_apply, smul_eq_mul]
+    symm
+    refine Finset.sum_subset hsubset fun t ht hn => ?_
+    rw [(hzero t ht hn).1, Pi.zero_apply, mul_zero]
+  · intro ε
+    change GE.evalD radialDimReg e ε -
+      (Finsupp.linearCombination ℂ (termUVValueD (th := th) radialDimReg) e) ε = _
+    simp only [GE.evalD, Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply,
+      Pi.smul_apply, smul_eq_mul, ← Finset.sum_sub_distrib, ← mul_sub]
+    symm
+    refine Finset.sum_subset hsubset fun t ht hn => ?_
+    rw [(hzero t ht hn).2, mul_zero]
 
 end DISFact
