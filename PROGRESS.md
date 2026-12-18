@@ -217,6 +217,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2i.r1.h16 | `DISFact.GE.mem_inflowLoops_unrelabel` | `DISFact/Assembly/CtHandbagRelabelApprox.lean` | theorem | proved |  |
 | R.15a.3.p2i.r1.h17 | `DISFact.GE.hardSub_unrelabel` | `DISFact/Assembly/CtHandbagRelabelApprox.lean` | theorem | proved |  |
 | RG.11.d12c | `DISFact.GE.coordLoop_base_unrelabel` | `DISFact/Assembly/CtHandbagRelabelApprox.lean` | theorem | proved |  |
+| GE.E14g4 | `DISFact.GE.solveLoops_single` | `DISFact/Assembly/CtHandbagRelabelApprox.lean` | theorem | proved |  |
 | R.15a.3.p2i.r1.h18 | `DISFact.GE.targetLoop_base_unrelabel` | `DISFact/Assembly/CtHandbagRelabelApprox.lean` | theorem | proved |  |
 | R.15a.3.p2i.r1.h19 | `DISFact.GE.lsub_momProj_base_unrelabel` | `DISFact/Assembly/CtHandbagRelabelApprox.lean` | theorem | proved |  |
 | R.15a.3.p2i.r1.h20 | `DISFact.GE.vsub_momProj_base_unrelabel` | `DISFact/Assembly/CtHandbagRelabelApprox.lean` | theorem | proved |  |
