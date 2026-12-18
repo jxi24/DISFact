@@ -246,7 +246,7 @@ private theorem pdfRegulatorPow_scale {ρ : ℝ} (hρ : ρ ≠ 0) (η : ℝ) (n 
 coordinates of the index assignment. -/
 private theorem colorFactorD_congr_color (t : Term Γ) (σ τ : Assign Γ)
     (h : ∀ e, (σ e).2 = (τ e).2) : colorFactorD t σ = colorFactorD t τ := by
-  simp only [colorFactorD, h]
+  simp only [colorFactorD, eikonalVertexColor, h]
 
 /-- **[G.38.E66]** Transpose two spin labels where the species carries a
 four-component spin index. -/

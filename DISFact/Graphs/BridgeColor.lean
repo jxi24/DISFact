@@ -71,8 +71,7 @@ theorem tgtProj_eq_self {σ : Assign Γ} (hσ : tgtSpinOnly σ) : tgtProj σ = �
 /-- **[R.15c.1.h136]** The colour factor [GE.E25] reads the colour labels only. -/
 theorem colorFactorD_congr (t : Term Γ) {σ σ' : Assign Γ} (hc : ∀ k, (σ' k).2 = (σ k).2) :
     colorFactorD t σ' = colorFactorD t σ := by
-  unfold colorFactorD
-  simp only [hc]
+  simp only [colorFactorD, eikonalVertexColor, hc]
 
 /-- **[R.15c.1.h136]** -/
 theorem colorFactorD_tgtProj (t : Term Γ) (σ : Assign Γ) :
@@ -86,11 +85,7 @@ theorem targetFactor_tgtProj (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
   unfold targetFactor
   apply targetFactorOn_congr
   intro k hk
-  have hmem : k ∈ hList Γ vT := by
-    dsimp only [targetFactorEdges] at hk
-    split_ifs at hk
-    · rcases List.mem_append.1 hk with h | h <;> exact List.mem_of_mem_filter h
-    · exact hk
+  have hmem := (mem_targetFactorEdges t vT k).mp hk
   have hv : Γ.g.vtx k = vT := by
     simpa [hList] using hmem
   exact tgtProj_of_target σ (by rw [hv, hvT])
@@ -143,9 +138,7 @@ noncomputable def vertexColor (t : Term Γ) (σ : Assign Γ) (v : Fin Γ.g.nV) :
     else if Γ.g.kind v = .eikonalG then
       match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
       | some e1, some e2, some hg =>
-        let (eOut, eIn) := eikonalColorSlots (Γ := Γ) e1 e2
-        Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eOut) (σ eOut).2) (col3 (Γ.g.field eIn) (σ eIn).2)
+        eikonalVertexColor σ e1 e2 hg
       | _, _, _ => 0
     else
     match Model.SM.slotKinds (Γ.g.kind v) with

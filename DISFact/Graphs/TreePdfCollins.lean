@@ -1412,9 +1412,7 @@ noncomputable def vertexColorFactor {Γ : CutGraph nf} (t : Term Γ) (σ : Assig
     else if Γ.g.kind v = .eikonalG then
       match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
       | some e1, some e2, some hg =>
-        let (eOut, eIn) := eikonalColorSlots (Γ := Γ) e1 e2
-        Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eOut) (σ eOut).2) (col3 (Γ.g.field eIn) (σ eIn).2)
+        eikonalVertexColor σ e1 e2 hg
       | _, _, _ => 0
     else
     match Model.SM.slotKinds (Γ.g.kind v) with
@@ -1538,9 +1536,11 @@ theorem filter_append_of_perm_pair {α : Type*} {l : List α} {a c : α} (hp : l
 theorem targetFactorEdges_relabelT (b : Parton nf) (t' : Term ((pdfTree b).relabel σV σH))
     (hpdf : t'.kin.pdf.isSome = true) :
     targetFactorEdges t' (σV 0) = [σH 0, σH 1] := by
-  simp only [targetFactorEdges, hpdf, Bool.true_or, if_true]
   have hp : (hList ((pdfTree b).relabel σV σH) (σV 0)).Perm [σH 0, σH 1] :=
     (hList_relabel_perm (pdfTree b) σV σH 0).trans (List.Perm.of_eq rfl)
+  have hl : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 := hp.length_eq
+  simp only [targetFactorEdges, hl, hpdf, show ((2 : ℕ) == 3) = false from rfl,
+    Bool.false_eq_true, ite_false, Bool.true_or, ite_true]
   refine filter_append_of_perm_pair hp _ ?_ ?_
   · erw [relabelT_pair, side_vtx_relabel]; rfl
   · erw [relabelT_pair, side_vtx_relabel]; rfl

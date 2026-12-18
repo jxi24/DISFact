@@ -2041,6 +2041,28 @@ def eikonalColorSlots (e₁ e₂ : Fin Γ.g.nH) : Fin Γ.g.nH × Fin Γ.g.nH :=
     | _ => false
   if towardsOp then (eOp, eInf) else (eInf, eOp)
 
+/-- **[GE.E9e]** Wilson colour-flow orientation selects one of the two slot orders. -/
+theorem eikonalColorSlots_eq (e₁ e₂ : Fin Γ.g.nH) :
+    eikonalColorSlots e₁ e₂ = (e₁, e₂) ∨ eikonalColorSlots e₁ e₂ = (e₂, e₁) := by
+  unfold eikonalColorSlots
+  cases he : eikNear e₁ <;>
+    simp only [he, Bool.false_eq_true, ite_false, ite_true] <;>
+    split <;> simp
+
+/-- **[GE.E9e]** Wilson generator in fermion-flow slots. Q7 uses the dual
+representation on an antiquark Wilson line: its generator in antiquark-flow
+slots is `−(Tᵃ)ᵀ`, hence `−Tᵃ` when the indices are read in quark flow. -/
+noncomputable def eikonalVertexColor (σ : Assign Γ) (e₁ e₂ hg : Fin Γ.g.nH) : ℂ :=
+  let eInf := if eikNear e₁ then e₁ else e₂
+  let anti := (List.finRange Γ.g.nV).any fun v =>
+    match Γ.g.kind v with
+    | .pdfOp (.antiquark _) =>
+      (findField Γ v .eikonal 0).any fun e => (eikChain Γ.g.nH e).contains eInf
+    | _ => false
+  let (eOut, eIn) := eikonalColorSlots e₁ e₂
+  (if anti then -1 else 1) * Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
+    (col3 (Γ.g.field eOut) (σ eOut).2) (col3 (Γ.g.field eIn) (σ eIn).2)
+
 /-- **[GE.E9] Vertex factor** at index assignment `σ`, full loop momenta `ℓ`, photon slots `ρL`
 (left) and `ρR` (right): the model layer's rule (`Model.SM.lineRule` for fermion lines, as a
 `Fin 4 × Fin 4` Dirac component times a colour component, rows = outgoing quark; `bosonRule`
@@ -2063,11 +2085,9 @@ noncomputable def vertexFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ
   else if Γ.g.kind v = .eikonalG then
     match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
     | some e1, some e2, some hg =>
-      let (eOut, eIn) := eikonalColorSlots (Γ := Γ) e1 e2
       Model.SM.eikonalVertex DiracModel4.g (Γ.side v) (4 * Real.pi) (cvec wilsonDir)
           (Chain.basisSlot (spin4 (Γ.g.field hg) (σ hg).1)) *
-        Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eOut) (σ eOut).2) (col3 (Γ.g.field eIn) (σ eIn).2)
+        eikonalVertexColor σ e1 e2 hg
     | _, _, _ => 0
   else
   match Model.SM.slotKinds (Γ.g.kind v) with
@@ -2288,16 +2308,42 @@ theorem blobMapMom_onShell (q k : LC) (hq : q.perp = 0) (h : k.minus + q.minus �
   field_simp
   ring
 
-/-- **[GE.E11] Half-edge order for the target factor.** PDF factors put the legs attached on
-the left of the cut first (B34 (a)). For two-leg DIS factors, old → new: [GE.E6] half-edge
-order → left before right, preserving the order within each side (B66 (A), lead 2026-12-14).
-Other DIS factors use [GE.E6] half-edge order. -/
+/-- **[GE.E11]** The three-leg target ordering key (B81 (A)): cut side, then
+species, then flavour within each quark species. -/
+def targetLegOrderKey (h : Fin Γ.g.nH) : ℕ :=
+  let sideRank := if Γ.side (Γ.g.vtx (Γ.g.pair h)) then 0 else 2 * nf + 4
+  let speciesRank := match Γ.g.field h with
+    | .quark f => f.val
+    | .antiquark f => nf + f.val
+    | .gluon => 2 * nf
+    | .ghost => 2 * nf + 1
+    | .antighost => 2 * nf + 2
+    | .eikonal => 2 * nf + 3
+  sideRank + speciesRank
+
+/-- **[GE.E11] Half-edge order for the target factor.** For three legs, both DIS and PDF
+put the left of the cut first, then sort by species (quark, antiquark, gluon) within
+each side (B81 (A)). Flavour orders distinct species of the same quark kind.
+PDF factors of other sizes and two-leg DIS factors put left before right while
+preserving order within each side (B34 (a), B66 (A)). Other DIS factors use [GE.E6] order. -/
 def targetFactorEdges (t : Term Γ) (vT : Fin Γ.g.nV) : List (Fin Γ.g.nH) :=
   let hs := hList Γ vT
-  if t.kin.pdf.isSome || hs.length == 2 then
-    let left := fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))
+  let left := fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))
+  if hs.length == 3 then
+    hs.mergeSort fun a b => decide (targetLegOrderKey (Γ := Γ) a ≤ targetLegOrderKey b)
+  else if t.kin.pdf.isSome || hs.length == 2 then
     hs.filter left ++ hs.filter (!left ·)
   else hs
+
+/-- **[GE.E11]** Ordering the target slots preserves their underlying half-edges. -/
+theorem mem_targetFactorEdges (t : Term Γ) (vT : Fin Γ.g.nV) (h : Fin Γ.g.nH) :
+    h ∈ targetFactorEdges t vT ↔ h ∈ hList Γ vT := by
+  dsimp only [targetFactorEdges]
+  split
+  · exact List.mem_mergeSort
+  · split
+    · by_cases hl : Γ.side (Γ.g.vtx (Γ.g.pair h)) <;> simp [hl]
+    · rfl
 
 /-- **[GE.E11] Target amplitude on an ordered list of half-edges**, with the leg
 momenta flowing out of `T` on the left of the cut and into `T` on the right (G.29), the leg
@@ -3219,9 +3265,7 @@ noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
     else if Γ.g.kind v = .eikonalG then
       match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
       | some e1, some e2, some hg =>
-        let (eOut, eIn) := eikonalColorSlots (Γ := Γ) e1 e2
-        Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eOut) (σ eOut).2) (col3 (Γ.g.field eIn) (σ eIn).2)
+        eikonalVertexColor σ e1 e2 hg
       | _, _, _ => 0
     else
     match Model.SM.slotKinds (Γ.g.kind v) with

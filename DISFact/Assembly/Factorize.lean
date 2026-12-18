@@ -9,6 +9,7 @@ import DISFact.Assembly.CtHandbagRelabelApproxEval
 import DISFact.Assembly.CtHandbagRelabelRegion
 import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.CtKeep
+import DISFact.Assembly.OrderOneWard
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAntiProjectedHi
 import DISFact.Assembly.PartnerIdentityIntegrable
@@ -1440,6 +1441,28 @@ theorem tendsto_sum_regionTermValue_born (ren : MSbarScheme th D) (hren : ren.Va
   intro he
   apply hε
   linear_combination -(1 / 2 : ℂ) * he
+
+/-- **[P4.h8.h16]** Once the order-one region sum has been identified with the
+Born pairing with the bare order-one PDF, [P4.h5] gives its regulator limit. -/
+theorem tendsto_sum_regionTermValue_one_of_ward (ren : MSbarScheme th D) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) {K : ℕ} (hfin : ren.FiniteFor T K)
+    (hk : 1 ≤ K) (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ}
+    (hμr : 0 < μr) (hμf : 0 < μf)
+    (hward : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      (∑ Γ ∈ disGraphs th.nf 1, ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+        (i.weight x : ℂ) * ∑ a : Parton th.nf,
+          (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th a Γ i).delta) *
+            ren.pdfBare T 1 a μr ε x) :
+    ∀ᶠ Q in atTop,
+      Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf 1, ∑ R : Region Γ,
+          regionTermValue ren T Γ i x Q μr μf R ε) (𝓝[≠] 0)
+        (𝓝 ((i.weight x : ℂ) * ∑ a : Parton th.nf,
+          conv (coeff ren 0 i a (μr / Q) (μf / Q)) (pdf ren T 1 a μf μr) x)) := by
+  filter_upwards [hward] with Q hQ
+  refine ((tendsto_sum_conv_coeff_tree ren hren T hT hfin hk i x (μr / Q) (μf / Q)
+    hμf hμr).const_mul (i.weight x : ℂ)).congr' ?_
+  filter_upwards [hQ] with ε hε
+  rw [conv_coeff_tree_pdfRenEps_one ren hren T i x μf μr (μr / Q) (μf / Q) ε, hε]
 
 /-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the
 sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar PDF
