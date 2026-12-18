@@ -2086,4 +2086,41 @@ theorem dimRegContinuity_spacelikeWitness_of_no_target_quark
     simpa only [hnone, Finset.sum_empty, Finset.sum_const_zero, integral_zero] using
       (tendsto_const_nhds : Tendsto (fun _ : ℂ => (0 : ℂ)) (𝓝[≠] 0) (𝓝 0))
 
+/-- **[P5.V.d1]** On a common plus interval, the signed sum of the dimensionally continued
+endpoint values equals the ordinary integral when the combined kernel is integrable.
+Only the sum needs interval integrability; each term needs endpoint data at the given dimension. -/
+theorem endpointDR_sum_eq_integral_of_spacelikeWitness_group
+    {ι : Type*} (s : Finset ι) (c : ι → ℂ) (g : ι → ℂ → ℝ → ℂ) {L : ℝ}
+    (hL : 0 < L) (ε : ℂ) (hg : ∀ t ∈ s, Nonempty (DR.EndpointData (g t ε) L))
+    (hi : IntervalIntegrable (fun x => ∑ t ∈ s, c t * g t ε x) volume 0 L) :
+    (∑ t ∈ s, c t * DR.endpointDR (g t) L ε) =
+      ∫ x in (0 : ℝ)..L, ∑ t ∈ s, c t * g t ε x := by
+  classical
+  let E : DR.IRExpansion (fun _ => (0 : ℂ)) :=
+    ⟨[], 0, by
+      simp only [DR.powerSum, List.map_nil, List.sum_nil, sub_zero]
+      exact Asymptotics.isBigO_zero _ _⟩
+  have hsum : ∃ D : DR.EndpointData (fun x => ∑ t ∈ s, c t * g t ε x) L,
+      DR.endpointRegAny (fun x => ∑ t ∈ s, c t * g t ε x) L =
+        ∑ t ∈ s, c t * DR.endpointRegAny (g t ε) L := by
+    clear hi
+    induction s using Finset.induction_on with
+    | empty =>
+      simp only [Finset.sum_empty]
+      exact ⟨⟨hL, continuousOn_const, E, by norm_num [E], E, by norm_num [E]⟩,
+        DR.endpointRegAny_zero_fun L⟩
+    | @insert t s ht ih =>
+      obtain ⟨Dt⟩ := hg t (Finset.mem_insert_self _ _)
+      obtain ⟨Ds, hDs⟩ := ih (fun u hu => hg u (Finset.mem_insert_of_mem hu))
+      have hfun : (fun x => ∑ u ∈ insert t s, c u * g u ε x) =
+          fun x => c t * g t ε x + ∑ u ∈ s, c u * g u ε x :=
+        funext fun _ => Finset.sum_insert ht
+      rw [hfun, Finset.sum_insert ht]
+      refine ⟨(Dt.smul (c t)).add Ds, ?_⟩
+      rw [DR.endpointRegAny_add (Dt.smul (c t)) Ds, DR.endpointRegAny_smul Dt, hDs]
+  obtain ⟨D, hD⟩ := hsum
+  simp only [DR.endpointDR]
+  rw [← hD, DR.endpointRegAny_eq D]
+  exact DR.endpointReg_eq_integral D ⟨by linarith, by linarith⟩ hi
+
 end DISFact
