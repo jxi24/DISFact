@@ -82,3 +82,4 @@ B78 | resolved (A) | Both [G.38.E63] premises and the scaleless proof use the ac
 B80 | decided-work-open (A) | P4.h8: Wilson colour ordering and single-cut coordinate changes implemented, full Ward sum open | NOTES/blockers/B80.md
 B81 | decided-work-open (A) | P4.h8: shared side/species order implemented for the three-leg target, full Ward sum open | NOTES/blockers/B81.md
 B82 | decided-work-open (A′) | P4.h8: H3 allows one-sided support at zero gluon plus; the Wilson imaginary-regulator integral diverges logarithmically | NOTES/blockers/B82.md
+B83 | open | H3.3: a bounded weight constant on every old interior margin can change the amplitude at zero gluon plus, violating B82 (A′) | NOTES/blockers/B83.md
