@@ -13,12 +13,28 @@ open scoped BigOperators
 
 variable {nf : ℕ}
 
+/-- **[R.15a.3.p2m.h100a]** The single non-eikonal loop of a counterterm
+handbag solves its hard cut when the cut line carries that loop. -/
+private theorem targetLoop_antiHandbag {Γ : CutGraph nf} (k : Kin nf)
+    (R : MomentumRouting Γ) (j : Fin Γ.g.loops) (hn : Γ.g.loops = 1)
+    {c : Fin Γ.g.nH} (hc : cutReps (Γ := Γ) = [c]) (ha : R.loopCoeff c j ≠ 0)
+    (he : eikCoord R j = false) : targetLoop (Term.base k R) = some j := by
+  have hs := solveLoops_eq_of_oneCut (Term.base k R) c j
+    (fun i => loop_eq_of_loops_one hn i j) hc ha he
+  simp [targetLoop, hc, hs]
+
 /-- **[R.15a.3.p2m.h100]** The target projection selects the single loop for the hard plus coordinate. -/
 theorem hardPlus_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (antiCtCurrentLeft f)) (j : Fin (antiCtCurrentLeft f).g.loops) :
     (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R))))).hardPlus = some j :=
-  hardPlus_target_ctCurrentLeft f k (routingOfDualFields (ctCurrentLeft f) R) j
+        (onShellHard (momProj {0} (Term.base k R))))).hardPlus = some j := by
+  have hcoeff : R.loopCoeff 0 j = R.loopCoeff 2 j := (coeff_antiCtCurrentLeft f R).2.2.1 j
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← hcoeff]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_antiCtCurrentLeft f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_antiHandbag k R j (by simp [FGraph.loops])
+    (cut_data_antiCtCurrent f).2.2.1 ha ((eikCoord_antiCtHandbags f).1 R j)
 
 /-- **[R.15a.3.p2m.h101]** The projected cut plus coefficient of the current counterterm. -/
 theorem plusCoeff_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf)
@@ -65,8 +81,14 @@ theorem termEvalDAt_target_antiCtCurrentLeft (f : Fin nf) (k : Kin nf)
 /-- **[R.15a.3.p2m.h104]** The extended projection selects the single loop for the hard plus coordinate. -/
 theorem hardPlus_antiPairTermLeft (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (antiCtQuarkLeft f)) (j : Fin (antiCtQuarkLeft f).g.loops) :
-    (antiPairTermLeft f k R).hardPlus = some j :=
-  hardPlus_pairTermLeft f k (routingOfDualFields (ctQuarkLeft f) R) j
+    (antiPairTermLeft f k R).hardPlus = some j := by
+  have hcoeff : R.loopCoeff 0 j = R.loopCoeff 2 j := (coeff_ctQuarkLeft f (routingOfDualFields (ctQuarkLeft f) R)).2.2.1 j
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← hcoeff]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_antiCtQuarkLeft f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_antiHandbag k R j (by simp [FGraph.loops])
+    (cut_data_antiCtQuark f).2.2.1 ha ((eikCoord_antiCtHandbags f).2.2.1 R j)
 
 /-- **[R.15a.3.p2m.h105]** The projected cut plus coefficient of the quark counterterm. -/
 theorem plusCoeff_antiPairTermLeft (f : Fin nf) (k : Kin nf)
@@ -217,8 +239,14 @@ theorem termEvalDAt_antiPairTermLeft_eq_sign (f : Fin nf) (k : Kin nf) (hk : k.p
 theorem hardPlus_target_antiCtCurrentRight (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (antiCtCurrentRight f)) (j : Fin (antiCtCurrentRight f).g.loops) :
     (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-        (onShellHard (momProj {0} (Term.base k R))))).hardPlus = some j :=
-  hardPlus_target_ctCurrentRight f k (routingOfDualFields (ctCurrentRight f) R) j
+        (onShellHard (momProj {0} (Term.base k R))))).hardPlus = some j := by
+  have hcoeff : R.loopCoeff 0 j = R.loopCoeff 2 j := (coeff_antiCtCurrentRight f R).2.2.1 j
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← hcoeff]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_antiCtCurrentRight f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_antiHandbag k R j (by simp [FGraph.loops])
+    (cut_data_antiCtCurrent f).2.2.2 ha ((eikCoord_antiCtHandbags f).2.1 R j)
 
 /-- **[R.15a.3.p2m.h111]** The projected cut plus coefficient of the current counterterm. -/
 theorem plusCoeff_target_antiCtCurrentRight (f : Fin nf) (k : Kin nf)
@@ -265,8 +293,14 @@ theorem termEvalDAt_target_antiCtCurrentRight (f : Fin nf) (k : Kin nf)
 /-- **[R.15a.3.p2m.h114]** The extended projection selects the single loop for the hard plus coordinate. -/
 theorem hardPlus_antiPairTermRight (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (antiCtQuarkRight f)) (j : Fin (antiCtQuarkRight f).g.loops) :
-    (antiPairTermRight f k R).hardPlus = some j :=
-  hardPlus_pairTermRight f k (routingOfDualFields (ctQuarkRight f) R) j
+    (antiPairTermRight f k R).hardPlus = some j := by
+  have hcoeff : R.loopCoeff 0 j = R.loopCoeff 2 j := (coeff_ctQuarkRight f (routingOfDualFields (ctQuarkRight f) R)).2.2.1 j
+  have ha : R.loopCoeff 2 j ≠ 0 := by
+    rw [← hcoeff]
+    exact loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_antiCtQuarkRight f R j)
+  change targetLoop (Term.base k R) = some j
+  exact targetLoop_antiHandbag k R j (by simp [FGraph.loops])
+    (cut_data_antiCtQuark f).2.2.2 ha ((eikCoord_antiCtHandbags f).2.2.2 R j)
 
 /-- **[R.15a.3.p2m.h115]** The projected cut plus coefficient of the quark counterterm. -/
 theorem plusCoeff_antiPairTermRight (f : Fin nf) (k : Kin nf)

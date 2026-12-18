@@ -196,6 +196,26 @@ def InteriorConserving (δ : ℝ) (legs : List (FieldKind nf × Bool))
       (∑ j with (legs.get j).2 = true, (ks j).perp) =
         ∑ j with (legs.get j).2 = false, (ks j).perp
 
+/-- **[H3.d3g] Gluon-endpoint, momentum-conserving leg configurations** at margin `δ` around the
+gluon leg `i` (decision B82, option (A′), project lead 2026-12-18): leg `i` is a gluon whose plus
+momentum may take any value with `|kᵢ⁺| ≤ (1 − δ) P⁺`, including `kᵢ⁺ = 0` and both signs; every
+other leg is interior (`δ P⁺ ≤ |kⱼ⁺| ≤ (1 − δ) P⁺`); momentum is conserved across the cut and the
+total left plus fraction lies in `[δ, 1 − δ]`. This is a two-sided neighbourhood of the
+configurations with a zero-plus gluon and interior other legs. -/
+def GluonEndpointConserving (δ : ℝ) (legs : List (FieldKind nf × Bool)) (i : Fin legs.length)
+    (ks : Fin legs.length → LC) : Prop :=
+  (legs.get i).1 = FieldKind.gluon ∧
+    δ ≤ (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ∧
+    (∑ j with (legs.get j).2 = true, (ks j).plus) / T.Pplus ≤ 1 - δ ∧
+    (∀ j, |(ks j).plus| ≤ (1 - δ) * T.Pplus) ∧
+    (∀ j, j ≠ i → δ * T.Pplus ≤ |(ks j).plus|) ∧
+    (∑ j with (legs.get j).2 = true, (ks j).plus) =
+        ∑ j with (legs.get j).2 = false, (ks j).plus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).minus) =
+        ∑ j with (legs.get j).2 = false, (ks j).minus ∧
+      (∑ j with (legs.get j).2 = true, (ks j).perp) =
+        ∑ j with (legs.get j).2 = false, (ks j).perp
+
 /-- **[H3] Collinear scaling of the target subgraph** (DRAFT, for review). Under the boost
 `k ↦ (λk⁺, k⁻/λ, k_T)` of all legs together with `P⁺ ↦ λP⁺` the amplitude is invariant
 (boost covariance: not needed at one loop, since the decay variable is boost invariant and `P⁺`
@@ -271,6 +291,15 @@ structure CollinearScaling : Prop where
   configurations -/
   holder : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ, ∃ C : ℝ,
     ∀ ks ks', T.InteriorConserving δ legs ks → T.InteriorConserving δ legs ks' →
+      ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
+        C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
+  /-- Hölder continuity across zero gluon plus momentum (decision of the project lead, 2026-12-18,
+  B82, option (A′)): the same estimate, two-sided and with no jump at `kᵢ⁺ = 0`, for pairs of
+  configurations in the gluon-endpoint neighbourhood [H3.d3g] of a gluon leg `i` (the zero-plus
+  configuration itself included) -/
+  holder_gluon : ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ legs spins colors, ∀ δ : ℝ, 0 < δ → ∀ N : ℝ,
+    ∃ C : ℝ, ∀ (i : Fin legs.length) ks ks', T.GluonEndpointConserving δ legs i ks →
+      T.GluonEndpointConserving δ legs i ks' →
       ‖T.amp legs ks spins colors - T.amp legs ks' spins colors‖ ≤
         C * T.collinearDist ks ks' ^ α * (T.decayWeight N ks + T.decayWeight N ks')
 

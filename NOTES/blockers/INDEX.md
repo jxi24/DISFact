@@ -77,5 +77,13 @@ B71 | decided (A) | The generic flat current-vertex bridge [R.15c.1.h164] uses t
 R13 | work note | R.13 and R.14 PDF renormalization proofs and build checkpoint | NOTES/blockers/R13.md
 B72 | decided (B) | B70 projected closed forms preserve exact target momenta for canonical routes, but arbitrary routes may carry the projected photon through the target | NOTES/blockers/B72.md
 B73 | revisit (B77 C) | R.15c.1 per-term route: H3 allows nonintegrable zero-plus slices and an interior uncut-quark pole in the exact target-gluon term | NOTES/blockers/B73.md
+B74 | decided-work-open (A) | P4.h8: pdfChain discards all odd-degree targets at order one, and the projected DIS target gluon entry ignores its K mark | NOTES/blockers/B74.md
 B75 | revisit (B77 C) | R.15c.1 summed route: the 4D target-side residue can vanish under hrem while the d-extended sum retains the pole | NOTES/blockers/B75.md
+B76 | decided (A), implemented | P4.h8: separated Wilson plus from the Fourier measurement and aligned the quark poles; labelled matching blocked by B80 | NOTES/blockers/B76.md
 B77 | revisit (C) | R.15c.1: H3's interior Hölder bound allows the subtracted tree pole to diverge at the zero-plus boundary | NOTES/blockers/B77.md
+B78 | resolved (A) | Both [G.38.E63] premises and the scaleless proof use the actual Wilson plus component | NOTES/blockers/B78.md
+B80 | decided-work-open (A) | P4.h8: Wilson colour ordering and single-cut coordinate changes implemented, full Ward sum open | NOTES/blockers/B80.md
+B81 | decided-work-open (A) | P4.h8: shared side/species order implemented for the three-leg target, full Ward sum open | NOTES/blockers/B81.md
+B82 | decided (A′), implemented | P4.h8: H3 allows one-sided support at zero gluon plus; the Wilson imaginary-regulator integral diverges logarithmically | NOTES/blockers/B82.md
+B83 | decided (B), implemented (see B84) | H3.3: a bounded weight constant on every old interior margin can change the amplitude at zero gluon plus, violating B82 (A′) | NOTES/blockers/B83.md
+B84 | decided (A), implemented | H3.3 (B83 B): product proof needs the amplitude decay bound on the gluon-endpoint domain; extra premise hA added | NOTES/blockers/B84.md

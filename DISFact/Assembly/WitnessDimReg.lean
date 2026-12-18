@@ -57,13 +57,9 @@ namespace GE
 variable {nf : ℕ} {Γ : CutGraph nf}
 
 /-- **[P5.V.d1]** The two possible target-leg orders both include every target half-edge. -/
-private theorem mem_targetFactorEdges (t : Term Γ) (v : Fin Γ.g.nV) {h : Fin Γ.g.nH}
-    (hv : Γ.g.vtx h = v) : h ∈ targetFactorEdges t v := by
-  have hh : h ∈ hList Γ v := by simp [hList, hv]
-  dsimp only [targetFactorEdges]
-  split
-  · cases hs : Γ.side (Γ.g.vtx (Γ.g.pair h)) <;> simp [hh, hs]
-  · exact hh
+private theorem mem_targetFactorEdges_of_vtx (t : Term Γ) (v : Fin Γ.g.nV) {h : Fin Γ.g.nH}
+    (hv : Γ.g.vtx h = v) : h ∈ targetFactorEdges t v :=
+  (mem_targetFactorEdges t v h).2 (by simp [hList, hv])
 
 /-- **[P5.V.d1]** The witness factor vanishes outside its leg list in the evaluator's
 left-before-right order. -/
@@ -87,7 +83,7 @@ private theorem targetFactor_spacelike_eq_zero_of_gluon (t : Term Γ) (f : Fin n
   intro hlegs
   have hm : (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h))) ∈
       (targetFactorEdges t v).map (fun e => (Γ.g.field e, Γ.side (Γ.g.vtx (Γ.g.pair e)))) :=
-    List.mem_map.mpr ⟨h, mem_targetFactorEdges t v hv, rfl⟩
+    List.mem_map.mpr ⟨h, mem_targetFactorEdges_of_vtx t v hv, rfl⟩
   rw [hlegs, hg] at hm
   simp at hm
 
@@ -210,14 +206,10 @@ private theorem born_witness_cut_data (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
   have hslot (e : Fin Γ.g.nH) : Γ.g.vtx e = vT ↔ e = a ∨ e = b := by
     constructor
     · intro he
-      simpa [hab] using mem_targetFactorEdges t vT he
+      simpa [hab] using mem_targetFactorEdges_of_vtx t vT he
     · intro he
       have hm : e ∈ targetFactorEdges t vT := by simpa [hab] using he
-      dsimp only [targetFactorEdges] at hm
-      split at hm
-      · simp only [List.mem_append, List.mem_filter] at hm
-        simpa [hList] using hm.elim And.left And.left
-      · simpa [hList] using hm
+      simpa [hList] using (mem_targetFactorEdges t vT e).1 hm
   simp only [hab, List.map_cons, List.map_nil, List.cons.injEq, Prod.mk.injEq, and_true] at hlegs
   obtain ⟨⟨haf, has⟩, hbf, hbs⟩ := hlegs
   have hab' : a ≠ b := by rintro rfl; simp_all
@@ -1249,11 +1241,8 @@ private theorem born_projected_cut_kinematics {nf : ℕ} {Γ : CutGraph nf}
     exact List.ext_get (by simp [hcard]) fun n hn hn' =>
       (hloop _).trans (hloop _).symm
   have hj : t.hardPlus = some j₀ := by
-    have hw : ((List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target &&
-        R.loopCoeff h j₀ != 0) = true :=
-      List.any_eq_true.mpr ⟨a, List.mem_finRange _, by simp [hta, hvT, hna]⟩
-    simp only [t, addPair, kGluonsExcept, onShellHard, targetLoop, momProj, Term.base, hl,
-      List.find?_cons, hw]
+    have := targetLoop_of_oneCut_oneLoop (momProj {vT} (Term.base k R)) hreps hl hn heik
+    simpa only [t, addPair, kGluonsExcept, onShellHard] using this
   have hin : j₀ ∈ inflowLoops R {vT} := by
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, Γ.g.pair a, ?_, ?_⟩
     · simp [hardAttach, hpa, hta, Γ.g.pair_invol]
@@ -1757,7 +1746,7 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
               e ∈ [a, b] ∧ s (G.vtx (G.pair e)) = side := by
             simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ,
               true_and, hA r, Finset.mem_singleton] at he
-            exact ⟨hab ▸ GE.mem_targetFactorEdges u vT he.1.1, he.1.2.2⟩
+            exact ⟨hab ▸ GE.mem_targetFactorEdges_of_vtx u vT he.1.1, he.1.2.2⟩
           have hleft : hL = a := by
             obtain ⟨hm, hside⟩ := hAttach _ _ hl
             simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
@@ -2075,12 +2064,7 @@ theorem dimRegContinuity_spacelikeWitness_of_no_target_quark
       simp
     obtain ⟨h, hh, he⟩ := List.mem_map.mp hq
     have hvtx : G.vtx h = v := by
-      dsimp only [GE.targetFactorEdges] at hh
-      split at hh
-      · rcases List.mem_append.mp hh with hl | hr
-        · simpa [GE.hList] using (List.mem_filter.mp hl).1
-        · simpa [GE.hList] using (List.mem_filter.mp hr).1
-      · simpa [GE.hList] using hh
+      simpa [GE.hList] using (GE.mem_targetFactorEdges t v h).1 hh
     exact hG ⟨h, hvtx ▸ hv, congrArg Prod.fst he⟩
   exact Eventually.of_forall fun Q => by
     simpa only [hnone, Finset.sum_empty, Finset.sum_const_zero, integral_zero] using

@@ -158,14 +158,18 @@ theorem vertexFactor_colShift_of_not (t : Term Γ) (σ : Assign Γ) (ℓ : FullL
     dsimp only
     have h1' := hF _ _ _ e1
     have h2' := hF _ _ _ e2
-    generalize hx : (if eikNear e1' = true then e1' else e2') = x
-    generalize hy : (if eikNear e1' = true then e2' else e1') = y
-    have hz : ∀ z, z = e1' ∨ z = e2' → colShift B σ z = σ z := by
-      rintro z (rfl | rfl)
+    have h3' := hF _ _ _ e3
+    have hslots : ∀ h, h = e1' ∨ h = e2' → colShift B σ h = σ h := by
+      rintro h (rfl | rfl)
       exacts [h1', h2']
-    have hx' : colShift B σ x = σ x := hz x (by rw [← hx]; split_ifs <;> simp)
-    have hy' : colShift B σ y = σ y := hz y (by rw [← hy]; split_ifs <;> simp)
-    rw [hx', hy']
+    have hs := eikonalColorSlots_eq (Γ := Γ) e1' e2'
+    have hOut := hslots (eikonalColorSlots e1' e2').1
+      (hs.elim (fun h => Or.inl (congrArg Prod.fst h)) (fun h => Or.inr (congrArg Prod.fst h)))
+    have hIn := hslots (eikonalColorSlots e1' e2').2
+      (hs.elim (fun h => Or.inr (congrArg Prod.snd h)) (fun h => Or.inl (congrArg Prod.snd h)))
+    unfold eikonalVertexColor
+    dsimp only
+    erw [hOut, hIn, h3']
   all_goals
     rcases hk : Model.SM.slotKinds (Γ.g.kind v) with _ | l
     · rfl
@@ -674,11 +678,7 @@ theorem preIntegrand_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gPower
       unfold targetFactor
       refine targetFactorOn_congr t L _ fun k hk => colShift_of_not B σ ?_
       have hk' : Γ.g.vtx k = vT := by
-        have hmem : k ∈ hList Γ vT := by
-          dsimp only [targetFactorEdges] at hk
-          split_ifs at hk
-          · rcases List.mem_append.1 hk with h | h <;> exact List.mem_of_mem_filter h
-          · exact hk
+        have hmem := (mem_targetFactorEdges t vT k).mp hk
         simpa [hList] using hmem
       rintro (h | h)
       · exact hPT (h ▸ hk' ▸ hvT')

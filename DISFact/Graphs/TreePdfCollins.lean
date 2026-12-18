@@ -458,7 +458,8 @@ theorem preIntegrandD_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : �
   have he : eikLinesD (Term.base k R) H η = 1 := by
     simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
       Parton.toField, FieldKind.dual]
-  simp only [hT, List.head?_cons, List.getLast?_singleton, hcl, he,
+  simp only [hT, show pdfThreeLegTarget (Γ := pdfTree (.quark f)) 0 = false from rfl,
+    Bool.false_eq_true, ite_false, List.head?_cons, List.getLast?_singleton, hcl, he,
     pdfMatD_pdfTree_quark f k R H η d 1, gamma_cvec_n_eq_gammaPlus, pow_zero, mul_one]
   rw [← sum_pdfTree_quark f k R hc hq H.loops]
   refine congrArg (HMul.hMul _) (Finset.sum_congr rfl fun σ _ => ?_)
@@ -699,7 +700,8 @@ theorem preIntegrandD_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ
   have he : eikLinesD (Term.base k R) H η = 1 := by
     simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
       Parton.toField, FieldKind.dual]
-  simp only [hT, List.head?_cons, List.getLast?_singleton, hcl, he,
+  simp only [hT, show pdfThreeLegTarget (Γ := pdfTree (.antiquark f)) 0 = false from rfl,
+    Bool.false_eq_true, ite_false, List.head?_cons, List.getLast?_singleton, hcl, he,
     pdfMatD_pdfTree_antiquark f k R H η d antiquarkOpSign, gamma_cvec_n_eq_gammaPlus, pow_zero,
     mul_one]
   rw [show (antiquarkOpSign / 2 : ℂ) = 1 / 2 by simp [antiquarkOpSign]]
@@ -1248,7 +1250,7 @@ theorem pdfChain_relabel_pdfTree_quark (f : Fin nf) (k : Kin nf) (ξ : ℝ)
   unfold pdfChain
   simp only [Term.base, hk]
   rw [findTarget_relabelT]
-  simp only [hlen, hops.length_eq]
+  simp only [hlen, beq_self_eq_true, Bool.true_or, hops.length_eq]
   erw [hq0]; simp only [hw]; erw [hv0, h2]; simp only; erw [hq4]
   simp only [hw, List.nil_append, List.any_nil, Bool.false_and, Bool.or_false]
   erw [hv4, hk0, hk1, hk2]
@@ -1305,7 +1307,7 @@ theorem pdfChain_relabel_pdfTree_antiquark (f : Fin nf) (k : Kin nf) (ξ : ℝ)
   unfold pdfChain
   simp only [Term.base, hk]
   rw [findTarget_relabelT]
-  simp only [hlen, hops.length_eq]
+  simp only [hlen, beq_self_eq_true, Bool.true_or, hops.length_eq]
   erw [hq0]; simp only [hw]; erw [hv0, h2]; simp only; erw [hq4]
   simp only [hw, List.nil_append, List.any_nil, Bool.false_and, Bool.or_false]
   erw [hv4, hk0, hk1, hk2]
@@ -1410,10 +1412,7 @@ noncomputable def vertexColorFactor {Γ : CutGraph nf} (t : Term Γ) (σ : Assig
     else if Γ.g.kind v = .eikonalG then
       match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
       | some e1, some e2, some hg =>
-        let eInf := if eikNear e1 then e1 else e2
-        let eOp := if eikNear e1 then e2 else e1
-        Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eInf) (σ eInf).2) (col3 (Γ.g.field eOp) (σ eOp).2)
+        eikonalVertexColor σ e1 e2 hg
       | _, _, _ => 0
     else
     match Model.SM.slotKinds (Γ.g.kind v) with
@@ -1537,9 +1536,11 @@ theorem filter_append_of_perm_pair {α : Type*} {l : List α} {a c : α} (hp : l
 theorem targetFactorEdges_relabelT (b : Parton nf) (t' : Term ((pdfTree b).relabel σV σH))
     (hpdf : t'.kin.pdf.isSome = true) :
     targetFactorEdges t' (σV 0) = [σH 0, σH 1] := by
-  simp only [targetFactorEdges, hpdf, Bool.true_or, if_true]
   have hp : (hList ((pdfTree b).relabel σV σH) (σV 0)).Perm [σH 0, σH 1] :=
     (hList_relabel_perm (pdfTree b) σV σH 0).trans (List.Perm.of_eq rfl)
+  have hl : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 := hp.length_eq
+  simp only [targetFactorEdges, hl, hpdf, show ((2 : ℕ) == 3) = false from rfl,
+    Bool.false_eq_true, ite_false, Bool.true_or, ite_true]
   refine filter_append_of_perm_pair hp _ ?_ ?_
   · erw [relabelT_pair, side_vtx_relabel]; rfl
   · erw [relabelT_pair, side_vtx_relabel]; rfl
@@ -1644,6 +1645,7 @@ theorem pdfMatD_relabelT (b : Parton nf) (hb : b ≠ .gluon) (k : Kin nf)
     pdfJunction, flatMatD_vec]
 
 
+set_option maxHeartbeats 400000 in
 /-- **[GE.E33ab.t35] The pre-integrand** [GE.E26a] **of a labelling of the tree graph** is the tree
 graph's (for a quark or an antiquark), at the same loop momenta: the sum over index assignments is
 reindexed by `σ ↦ σ ∘ σH⁻¹` ([GE.E33ab.t16]–t33). -/
@@ -1695,12 +1697,19 @@ theorem preIntegrandD_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (k : K
     simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark,
       nextQuark, Parton.toField, FieldKind.dual]
   rw [findTarget_relabelT, hT]
+  have hthree : pdfThreeLegTarget (Γ := (pdfTree b).relabel σV σH) (σV 0) = false := by
+    have hlen : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 :=
+      (hList_relabel_perm (pdfTree b) σV σH 0).length_eq.trans rfl
+    simp [pdfThreeLegTarget, hlen]
+  have hthree₀ : pdfThreeLegTarget (Γ := pdfTree b) 0 = false := by
+    cases b <;> rfl
   cases b with
   | quark f =>
     rw [pdfChain_relabel_pdfTree_quark f k ξ hk R, pdfChain_pdfTree_quark f k ξ hk R0]
     have hp4 : ((pdfTree (.quark f)).relabel σV σH).g.pair (σH 4) = σH 1 := by
       erw [relabelT_pair]; rfl
-    simp only [List.head?_cons, List.getLast?_singleton, closedFermionLoops_relabelT, hcl,
+    simp only [List.head?_cons, List.getLast?_singleton, hthree, hthree₀, Bool.false_eq_true,
+      ite_false, closedFermionLoops_relabelT, hcl,
       eikLinesD_relabelT, pdfMatD_relabelT (.quark f) hb k R H η d 1 0 4 (Or.inl rfl) (Or.inr rfl),
       pdfMatD_pdfTree_quark f k R0 _ η d 1, pow_zero, mul_one]
     rw [show ([σH 0] : List (Fin ((pdfTree (.quark f)).relabel σV σH).g.nH)).head? = some (σH 0) from rfl,
@@ -1715,7 +1724,8 @@ theorem preIntegrandD_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (k : K
     rw [pdfChain_relabel_pdfTree_antiquark f k ξ hk R, pdfChain_pdfTree_antiquark f k ξ hk R0]
     have hp2 : ((pdfTree (.antiquark f)).relabel σV σH).g.pair (σH 2) = σH 0 := by
       erw [relabelT_pair]; rfl
-    simp only [List.head?_cons, List.getLast?_singleton, closedFermionLoops_relabelT, hcl,
+    simp only [List.head?_cons, List.getLast?_singleton, hthree, hthree₀, Bool.false_eq_true,
+      ite_false, closedFermionLoops_relabelT, hcl,
       eikLinesD_relabelT, pdfMatD_relabelT (.antiquark f) hb k R H η d _ 1 2 (Or.inl rfl)
         (Or.inr rfl), pdfMatD_pdfTree_antiquark f k R0 _ η d, pow_zero, mul_one]
     rw [show ([σH 1] : List (Fin ((pdfTree (.antiquark f)).relabel σV σH).g.nH)).head? = some (σH 1) from rfl,
@@ -1965,10 +1975,16 @@ private theorem pdfChain_none_of_target_eikonal {Γ : CutGraph nf} (s : Term Γ)
     | none => simp [pdfChain, hk]
     | some k =>
       obtain ⟨a, ξ⟩ := k
+      have hthree : pdfThreeLegTarget t = false := by
+        cases h : pdfThreeLegTarget t
+        · rfl
+        · simp only [pdfThreeLegTarget, Bool.and_eq_true] at h
+          have hallowed := List.all_eq_true.mp h.1.1.1.2 e (by simp [hList, he])
+          simp [heik] at hallowed
       simp only [pdfChain, hk, htfind]
       split
       · split
-        · split <;> simp [hlen]
+        · split <;> simp [hlen, hthree]
         · rfl
       · rfl
 

@@ -378,7 +378,17 @@ theorem polyLE_pairHardMatD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : Pho
   intro s hs'
   rw [List.mem_flatMap] at hs'
   obtain ⟨ch, hch, hs'⟩ := hs'
-  exact len_fsmul (len_foldr_sublist t _ η pm hs _ (chs_short t _ η μT hch)
+  have hshort : ∀ e ∈ ch ++ tgtGluonReps.map (tgtGluonKEntry t ⟨0, L, 0, true⟩ μT),
+      e.2.2.1.short ∧ e.2.2.2.short := by
+    intro e he
+    rcases List.mem_append.mp he with he | he
+    · exact chs_short t _ η μT hch e (List.mem_append_left _ he)
+    · obtain ⟨h, -, rfl⟩ := List.mem_map.mp he
+      dsimp only [tgtGluonKEntry]
+      split
+      · split <;> simp [GEnd.short]
+      · simp [tgtGluonEntry, GEnd.short]
+  exact len_fsmul (len_foldr_sublist t _ η pm hs _ hshort
     ((List.dropLast_sublist _).trans (List.drop_sublist _ _))) s hs'
 
 /-- **[R.15c.1.h125]** The pieces [GE.E24z2] have words of length `≤ 36 |hs| + 2`. -/
