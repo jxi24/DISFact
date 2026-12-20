@@ -480,4 +480,74 @@ theorem ctCoeff_catEarsCt (f : Fin nf) (ε : ℂ) :
   all_goals exact (GE.ctCoeff_single t 3 rfl
       (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
 
+/-! ### Counterexample to the h2h list of the B67 plan ([R.15a.3.E.h2g11]) -/
+
+/-- **[R.15a.3.E.h2g11] Cat's ears with the quark counterterm on the right target leg, on the
+left of the cut, mixed flavors** (B67, h2h correction): vertices `0` target, `1` current `g`
+(left), `2` current `f` (right), `3` `ctQuark f 1` on the line target(`2`)–`3`–`2`(`7`), with
+`3` on the left side. The only line between non-target vertices is the cut line `3`–`2`, so no
+term is an on-shell insertion ([GE.E27b]); the left chain's flavor `g` is independent of `f`. -/
+abbrev catEarsCtQuarkRightCut (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current g, .current f, .ctQuark f 1]
+      pair := ![5, 4, 9, 6, 1, 0, 3, 8, 7, 2]
+      pair_invol := by decide
+      field := ![.quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g,
+        .quark f, .antiquark f, .quark f, .antiquark f] }
+  side := ![true, true, false, true]
+
+/-- **[R.15a.3.E.h2g12]** `catEarsCtQuarkRightCut f g` is a DIS cut graph with `gPower = 2`
+and fails [R.15a.3.keep] (B67: a not-Keep counterterm graph missing from the plan's h2h list). -/
+theorem catEarsCtQuarkRightCut_mem_disGraphs (f g : Fin nf) :
+    catEarsCtQuarkRightCut f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtQuarkRightCut f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨3, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨g, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨3, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, g, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 8, rfl, rfl⟩⟩ }
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g13]** No term of `catEarsCtQuarkRightCut f g` is an on-shell insertion
+([GE.E27b]): every line between two non-target vertices is cut. So the zero lemmas named in the
+B67 h2h plan ([R.15a.3.p2h] `…_of_onShellInsertion`) do not apply to it. -/
+theorem onShellInsertion_catEarsCtQuarkRightCut (f g : Fin nf)
+    (t : GE.Term (catEarsCtQuarkRightCut f g)) : GE.onShellInsertion t = false := by
+  unfold GE.onShellInsertion
+  simp only [List.any_eq_false, List.mem_finRange, true_implies]
+  intro h
+  fin_cases h <;> simp [GE.Canon.isCut]
+
 end DISFact
