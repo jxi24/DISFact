@@ -221,4 +221,245 @@ theorem vertexLeftS2k_hdeg (a q d lam : ℂ) (k P p2 p5 p7 : LC) (sk s2 : ℝ) (
     (vertexLeftN2k_natDegree_le_one q d lam k P p2 p5 p7 sk s2 ab)
   omega
 
+
+/-! ### [R.15a.3.p3.h5zz48] `hG` with a moving `k` -/
+
+/-- **[R.15a.3.p3.h5zz48] `hG` for `S₁` with `k = p₄`** ([R.15a.3.p3.h5zz47] `vertexLeftS1_hG` with
+the gluon momentum `k = p₄(m)` moving; `c = c₀ / den p₄`): numerator `C (c₀ / den p₅) · N₁ₖ`. -/
+theorem vertexLeftS1_hG_k {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    [Unique (GE.FreeLoop t)] (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (e : Bool) {k₀ : Fin (CtGraphs.vertexLeft f).g.loops}
+    {i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length} (hk : t.hardPlus = some k₀)
+    (hi : GE.hardCut t k₀ = some i)
+    (hfree : ∀ (i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length)
+      (j : Fin (CtGraphs.vertexLeft f).g.loops), GE.cutLoop t j = false →
+      t.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j = 0)
+    (hlsub : ∀ j', GE.cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j : ℝ) *
+        (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
+    (hs5 : GE.freeSlope t 5 (default : GE.FreeLoop t).1 = 0)
+    (hs7 : GE.freeSlope t 7 (default : GE.FreeLoop t).1 = 0)
+    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (m : GE.FreeLoop t → ℝ) :
+    vertexLeftS1 f t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, e⟩ η d
+        (c₀ * (Model.SM.feynmanDenom true
+          (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, e⟩ 4) η)⁻¹)
+        (t.propMom 4 (GE.hardMap t dir lsq ℓ m).1) ab =
+      (C (c₀ * (Model.SM.feynmanDenom true
+          (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ 0).1, lsq, e⟩ 5) η)⁻¹) *
+        vertexLeftN1k (t.kin.charge f) d (t.propMom 4 (GE.hardMap t dir lsq ℓ 0).1)
+          t.kin.projectorP
+          (t.propMom 2 (GE.hardMap t dir lsq ℓ 0).1) (t.propMom 5 (GE.hardMap t dir lsq ℓ 0).1)
+          (t.propMom 7 (GE.hardMap t dir lsq ℓ 0).1)
+          (GE.freeSlope t 4 (default : GE.FreeLoop t).1) 0 0 ab).eval ((m default : ℝ) : ℂ) /
+        ∏ j, Model.SM.feynmanDenom true
+          (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, e⟩ (vertexLeftDenLines f j)) η := by
+  rw [vertexLeftS1_hardMap_k f t dir lsq ℓ hk hi hfree hlsub m
+      ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, e⟩ rfl, hs5, hs7,
+    sqD_hardMap_of_freeSlope_zero t dir lsq ℓ e hk hi hfree hlsub 5 hs5 m]
+  simp only [Fin.prod_univ_two, vertexLeftDenLines, Matrix.cons_val_zero, Matrix.cons_val_one,
+    eval_mul, eval_C, div_eq_mul_inv, mul_inv]
+  ring
+
+/-- **[R.15a.3.p3.h5zz48] `hG` for `S₂` with `k = p₄`** ([R.15a.3.p3.h5zz47] `vertexLeftS2_hG` with
+the gluon momentum `k = p₄(m)` moving; `c = c₀ / den p₄`): numerator `C (c₀ / den p₅) · N₂ₖ`. -/
+theorem vertexLeftS2_hG_k {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    [Unique (GE.FreeLoop t)] (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) {k₀ : Fin (CtGraphs.vertexLeft f).g.loops}
+    {i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length} (hk : t.hardPlus = some k₀)
+    (hi : GE.hardCut t k₀ = some i)
+    (hfree : ∀ (i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length)
+      (j : Fin (CtGraphs.vertexLeft f).g.loops), GE.cutLoop t j = false →
+      t.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j = 0)
+    (hlsub : ∀ j', GE.cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j : ℝ) *
+        (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
+    (hs5 : GE.freeSlope t 5 (default : GE.FreeLoop t).1 = 0)
+    (hs7 : GE.freeSlope t 7 (default : GE.FreeLoop t).1 = 0)
+    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1)
+    (h5 : GE.ltCoeff t dir 5 = 0) (h7 : GE.ltCoeff t dir 7 = 0) (m : GE.FreeLoop t → ℝ) :
+    vertexLeftS2 f t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ η d
+        (c₀ * (Model.SM.feynmanDenom true
+          (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹)
+        (t.propMom 4 (GE.hardMap t dir lsq ℓ m).1) ab =
+      (C (c₀ * (Model.SM.feynmanDenom true
+          (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ 0).1, lsq, false⟩ 5) η)⁻¹) *
+        vertexLeftN2k (t.kin.charge f) d
+          ((lsq : ℂ) * (GE.ltCoeff t dir 4 * GE.ltCoeff t dir 2 / (d - 2)))
+          (t.propMom 4 (GE.hardMap t dir lsq ℓ 0).1) t.kin.projectorP
+          (t.propMom 2 (GE.hardMap t dir lsq ℓ 0).1) (t.propMom 5 (GE.hardMap t dir lsq ℓ 0).1)
+          (t.propMom 7 (GE.hardMap t dir lsq ℓ 0).1)
+          (GE.freeSlope t 4 (default : GE.FreeLoop t).1)
+          (GE.freeSlope t 2 (default : GE.FreeLoop t).1) 0 0 ab).eval ((m default : ℝ) : ℂ) /
+        ∏ j, Model.SM.feynmanDenom true
+          (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ (vertexLeftDenLines f j)) η := by
+  rw [vertexLeftS2_hardMap_k f t dir lsq ℓ hk hi hfree hlsub m
+      ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ rfl rfl η d
+      (c₀ * (Model.SM.feynmanDenom true
+        (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) ab hins h5 h7, hs5, hs7,
+    sqD_hardMap_of_freeSlope_zero t dir lsq ℓ false hk hi hfree hlsub 5 hs5 m]
+  simp only [Fin.prod_univ_two, vertexLeftDenLines, Matrix.cons_val_zero, Matrix.cons_val_one,
+    eval_mul, eval_C, div_eq_mul_inv, mul_inv]
+  ring
+
+/-- **[R.15a.3.p3.h5zz48] `hG` for `S₁` with `k = p₄` on an approximated term** (`vertexLeftS1_hG_k`
+with `hs5`, `hs7` discharged by `vertexLeft_approxTerm_freeSlope`). -/
+theorem vertexLeftS1_hG_approx_k {th : QCDTheory} (f : Fin th.nf) (t₀ : GE.Term (CtGraphs.vertexLeft f))
+    (hc0 : t₀.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t₀.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4)
+    (u : GE.Term (CtGraphs.vertexLeft f)) (hu : u ∈ (approxTerm {0, 3} t₀).support)
+    [Unique (GE.FreeLoop u.factorTerm)] (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (e : Bool) {k₀ : Fin (CtGraphs.vertexLeft f).g.loops}
+    {i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length} (hk : u.factorTerm.hardPlus = some k₀)
+    (hi : GE.hardCut u.factorTerm k₀ = some i)
+    (hfree : ∀ (i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length)
+      (j : Fin (CtGraphs.vertexLeft f).g.loops), GE.cutLoop u.factorTerm j = false →
+      u.factorTerm.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j = 0)
+    (hlsub : ∀ j', GE.cutLoop u.factorTerm j' = false →
+      ∑ j, (u.factorTerm.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j : ℝ) *
+        (u.factorTerm.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
+    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (m : GE.FreeLoop u.factorTerm → ℝ) :
+    vertexLeftS1 f u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, e⟩ η d
+        (c₀ * (Model.SM.feynmanDenom true
+          (GE.sqD u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, e⟩ 4) η)⁻¹)
+        (u.factorTerm.propMom 4 (GE.hardMap u.factorTerm dir lsq ℓ m).1) ab =
+      (C (c₀ * (Model.SM.feynmanDenom true
+          (GE.sqD u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ 0).1, lsq, e⟩ 5) η)⁻¹) *
+        vertexLeftN1k (u.factorTerm.kin.charge f) d (u.factorTerm.propMom 4 (GE.hardMap u.factorTerm dir lsq ℓ 0).1)
+          u.factorTerm.kin.projectorP
+          (u.factorTerm.propMom 2 (GE.hardMap u.factorTerm dir lsq ℓ 0).1) (u.factorTerm.propMom 5 (GE.hardMap u.factorTerm dir lsq ℓ 0).1)
+          (u.factorTerm.propMom 7 (GE.hardMap u.factorTerm dir lsq ℓ 0).1)
+          (GE.freeSlope u.factorTerm 4 (default : GE.FreeLoop u.factorTerm).1) 0 0 ab).eval ((m default : ℝ) : ℂ) /
+        ∏ j, Model.SM.feynmanDenom true
+          (GE.sqD u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, e⟩ (vertexLeftDenLines f j)) η :=
+  vertexLeftS1_hG_k f u.factorTerm dir lsq ℓ e hk hi hfree hlsub
+    (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 5 (by decide) _)
+    (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 7 (by decide) _) η d c₀ ab m
+
+/-- **[R.15a.3.p3.h5zz48] `hG` for `S₂` with `k = p₄` on an approximated term** (`vertexLeftS2_hG_k`
+with `hs5`, `hs7` discharged by `vertexLeft_approxTerm_freeSlope`). -/
+theorem vertexLeftS2_hG_approx_k {th : QCDTheory} (f : Fin th.nf) (t₀ : GE.Term (CtGraphs.vertexLeft f))
+    (hc0 : t₀.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t₀.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4)
+    (u : GE.Term (CtGraphs.vertexLeft f)) (hu : u ∈ (approxTerm {0, 3} t₀).support)
+    [Unique (GE.FreeLoop u.factorTerm)] (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) {k₀ : Fin (CtGraphs.vertexLeft f).g.loops}
+    {i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length} (hk : u.factorTerm.hardPlus = some k₀)
+    (hi : GE.hardCut u.factorTerm k₀ = some i)
+    (hfree : ∀ (i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length)
+      (j : Fin (CtGraphs.vertexLeft f).g.loops), GE.cutLoop u.factorTerm j = false →
+      u.factorTerm.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j = 0)
+    (hlsub : ∀ j', GE.cutLoop u.factorTerm j' = false →
+      ∑ j, (u.factorTerm.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j : ℝ) *
+        (u.factorTerm.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
+    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, u.factorTerm.ins h = 1)
+    (h5 : GE.ltCoeff u.factorTerm dir 5 = 0) (h7 : GE.ltCoeff u.factorTerm dir 7 = 0)
+    (m : GE.FreeLoop u.factorTerm → ℝ) :
+    vertexLeftS2 f u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, false⟩ η d
+        (c₀ * (Model.SM.feynmanDenom true
+          (GE.sqD u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹)
+        (u.factorTerm.propMom 4 (GE.hardMap u.factorTerm dir lsq ℓ m).1) ab =
+      (C (c₀ * (Model.SM.feynmanDenom true
+          (GE.sqD u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ 0).1, lsq, false⟩ 5) η)⁻¹) *
+        vertexLeftN2k (u.factorTerm.kin.charge f) d
+          ((lsq : ℂ) * (GE.ltCoeff u.factorTerm dir 4 * GE.ltCoeff u.factorTerm dir 2 / (d - 2)))
+          (u.factorTerm.propMom 4 (GE.hardMap u.factorTerm dir lsq ℓ 0).1) u.factorTerm.kin.projectorP
+          (u.factorTerm.propMom 2 (GE.hardMap u.factorTerm dir lsq ℓ 0).1) (u.factorTerm.propMom 5 (GE.hardMap u.factorTerm dir lsq ℓ 0).1)
+          (u.factorTerm.propMom 7 (GE.hardMap u.factorTerm dir lsq ℓ 0).1)
+          (GE.freeSlope u.factorTerm 4 (default : GE.FreeLoop u.factorTerm).1)
+          (GE.freeSlope u.factorTerm 2 (default : GE.FreeLoop u.factorTerm).1) 0 0 ab).eval ((m default : ℝ) : ℂ) /
+        ∏ j, Model.SM.feynmanDenom true
+          (GE.sqD u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, false⟩ (vertexLeftDenLines f j)) η :=
+  vertexLeftS2_hG_k f u.factorTerm dir lsq ℓ hk hi hfree hlsub
+    (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 5 (by decide) _)
+    (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 7 (by decide) _) η d c₀ ab hins h5 h7 m
+
+
+/-! ### [R.15a.3.p3.A6.2] The σ sum as a common factor of `S₁` and `S₂` -/
+
+/-- **[R.15a.3.p3.A6.2] `T₁V` pre-integrand, `S₁` factored out of the σ sum**
+([R.15a.3.p3.h5zz14], [R.15a.3.p3.h5zz17]): `S₁` does not depend on the assignment, so
+`preIntegrandD t₁ = K · (∑σ colour · target · γ⁺[σ 1, σ 0]) · S₁`. -/
+theorem vertexLeft_preIntegrandD_T1V_S1 {th : QCDTheory} (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC)
+    (hins : ∀ h, t₁.ins h = 1) (h5 : GE.ltCoeff t₁.factorTerm H.dir 5 = 0)
+    (h7 : GE.ltCoeff t₁.factorTerm H.dir 7 = 0)
+    (hg : GE.gluonTermsD t₁.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t₁.factorTerm H 4 k)))]) :
+    GE.preIntegrandD t₁ H η d =
+      1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H.loops 0 *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) *
+        vertexLeftS1 f t₁.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) := by
+  rw [vertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c k hins h5 h7 hg,
+    mul_assoc _ _ (vertexLeftS1 f t₁.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i)), Finset.sum_mul,
+    ← sub_eq_zero, ← mul_sub, ← Finset.sum_sub_distrib]
+  refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun σ _ => ?_)
+  rw [sub_eq_zero]
+  have hD : GE.D4.γ = DiracModel4.γ := rfl
+  simp only [vertexLeftS1, Matrix.smul_apply, smul_eq_mul, hD]
+  ring
+
+/-- **[R.15a.3.p3.A6.2] `T₀T₁V` pre-integrand, `S₂ / 2` factored out of the σ sum**
+([R.15a.3.p3.h5zz16], [R.15a.3.p3.h5zz18]), with the same σ sum as `vertexLeft_preIntegrandD_T1V_S1`. -/
+theorem vertexLeft_preIntegrandD_T0T1V_S2 {th : QCDTheory} (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
+    (hins₁ : ∀ h, t₁.ins h = 1) (hins₂ : ∀ h, t₂.ins h = 1)
+    (h5 : GE.ltCoeff t₂.factorTerm H.dir 5 = 0) (h7 : GE.ltCoeff t₂.factorTerm H.dir 7 = 0)
+    (hg : GE.gluonTermsD t₂.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k)))]) :
+    GE.preIntegrandD t₂ H η d =
+      1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H.loops 0 *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) *
+        (vertexLeftS2 f t₂.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2) := by
+  rw [vertexLeft_preIntegrandD_T0T1V_scalar f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hins₂ h5 h7 hg,
+    mul_assoc _ _ (vertexLeftS2 f t₂.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2), Finset.sum_mul,
+    ← sub_eq_zero, ← mul_sub, ← Finset.sum_sub_distrib]
+  refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun σ _ => ?_)
+  rw [sub_eq_zero]
+  have hD : GE.D4.γ = DiracModel4.γ := rfl
+  simp only [vertexLeftS2, Matrix.smul_apply, smul_eq_mul, hD]
+  ring
+
+
+/-! ### [R.15a.3.p3.A6.2] The factor term's momenta at the hard map of the term -/
+
+/-- **[R.15a.3.p3.A6.2] Factor-term line momenta at the term's hard map are minus shifts**
+([R.15a.3.p3.h5zz43] `propMom_hardMap_minusShift` read with `t.factorTerm.propMom`): `factorTerm`
+changes only the kinematics, so the loop part (routing, substitutions) and hence the shift by
+`m · freeSlope` are those of `t`. (`hardMap t` itself is not `hardMap t.factorTerm`: the exact cut solve
+reads `t.kin`.) -/
+theorem GE.propMom_factorTerm_hardMap_minusShift {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ)
+    [Unique (GE.FreeLoop t)] (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    {k : Fin Γ.g.loops} {i : Fin (GE.cutReps (Γ := Γ)).length} (hk : t.hardPlus = some k)
+    (hi : GE.hardCut t k = some i)
+    (hfree : ∀ (i : Fin (GE.cutReps (Γ := Γ)).length) (j : Fin Γ.g.loops), GE.cutLoop t j = false →
+      t.route.loopCoeff ((GE.cutReps (Γ := Γ)).get i) j = 0)
+    (hlsub : ∀ j', GE.cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((GE.cutReps (Γ := Γ)).get i) j : ℝ) *
+        (t.lsub ((GE.cutReps (Γ := Γ)).get i) j j').minus = 0)
+    (m : GE.FreeLoop t → ℝ) (h : Fin Γ.g.nH) :
+    t.factorTerm.propMom h (GE.hardMap t dir lsq ℓ m).1 =
+      (t.factorTerm.propMom h (GE.hardMap t dir lsq ℓ 0).1).minusShift
+        (m default * GE.freeSlope t h (default : GE.FreeLoop t).1) := by
+  rw [GE.hardMap_eq_freeShift t dir lsq ℓ hk hi hfree hlsub m, GE.Term.propMom_shift_minus,
+    ← GE.sum_lsub_freeShift t h m]
+  rfl
+
 end DISFact
