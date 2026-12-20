@@ -253,4 +253,166 @@ theorem GE.vertex_triangle_of_pair {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf
   · exact ⟨c, gc, x', x, x₁, x₂, hc, hx'c, hxc, hx'x, hx₁w, hx₂w, h2, h1, hx₁γ, hx₂γ⟩
   · exact absurd (h1.trans h2.symm) hne
 
+/-- **[R.15a.3.E.h2j17] No vertex entry avoids the gluon line** (B67, h2j; `Keep`-free variant of
+[R.15a.3.p3.h6y6]): if the gluon legs form the line `γ₁`–`γ₂`, a vertex entry whose loop avoids
+both is impossible: as in [R.15a.3.p3.h6y6] both lines of the other current `c'` end at the target,
+and a target leg into the other side of the cut (`target_cut`) would end at `c`, `w₁` or `w₂`,
+whose legs are loop legs or the gluon line. This discharges `hoff` of [R.15a.3.E.h2j14],
+[R.15a.3.E.h2j16]. -/
+theorem GE.false_of_vertex_gluons_offLoop_of_line {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (R : GE.MomentumRouting Γ)
+    {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) (hk : e.kind = .vertex) {w₁ w₂ : Fin Γ.g.nV}
+    (h12 : w₁ ≠ w₂) (hw₁ : 0 < (Γ.g.kind w₁).gPower) (hw₂ : 0 < (Γ.g.kind w₂).gPower)
+    (hall : ∀ w, (Γ.g.kind w).gPower ≠ 0 → w = w₁ ∨ w = w₂) {γ₁ γ₂ : Fin Γ.g.nH}
+    (hγ₁ : Γ.g.vtx γ₁ = w₁) (hγ₂ : Γ.g.vtx γ₂ = w₂) (hγ₁0 : R.loopCoeff γ₁ e.loop = 0)
+    (hγ₂0 : R.loopCoeff γ₂ e.loop = 0)
+    (hγ₁c : ∀ g, Γ.g.kind (Γ.g.vtx (Γ.g.pair γ₁)) ≠ .current g)
+    (hγ₂c : ∀ g, Γ.g.kind (Γ.g.vtx (Γ.g.pair γ₂)) ≠ .current g)
+    (hγ : Γ.g.pair γ₁ = γ₂) : False := by
+  classical
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  have hwf := hD.wf
+  obtain ⟨⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩⟩ := GE.qqg_of_entry hΓ hct R he h12 hw₁ hw₂ hall
+  obtain ⟨u, p, q, htgt, -, hps, hqs, ⟨gp, hp⟩, ⟨gq, hq⟩, huniq, hcov⟩ :=
+    CtGraphs.noCtSetup hD hct
+  have hku : Γ.g.kind u = .target := (htgt u).2 rfl
+  have hnc : ∀ w, 0 < (Γ.g.kind w).gPower → ∀ g, Γ.g.kind w ≠ .current g := fun w hw g h => by
+    rw [h] at hw; simp [VertexKind.gPower] at hw
+  have hP : ∀ {a b : Fin Γ.g.nH}, Γ.g.pair a = b → a = Γ.g.pair b := fun h => by
+    rw [← h, Γ.g.pair_invol]
+  have hpe0 : ∀ h, R.loopCoeff h e.loop = 0 → R.loopCoeff (Γ.g.pair h) e.loop = 0 :=
+    fun h hh => by rw [R.pair_loop, Pi.neg_apply, hh, neg_zero]
+  obtain ⟨-, -, x, hx, gx, hxg⟩ := (GE.uvSubsOf_card_loopLegs hwf R he).resolve_left
+    (fun ⟨hv, _⟩ => absurd (hk.symm.trans hv) (by decide))
+  obtain ⟨c, gc, hc, hat⟩ := (GE.entry_loopLegs_at hΓ hct R he h12 hw₁ hw₂ hall).2 hk
+  have hwpf : ∀ w, (w = w₁ ∨ w = w₂) → (Γ.g.kind w).photonFlavor = none := by
+    intro w hw
+    rcases hw with h | h <;> rw [h] <;> simp [hg₁, hg₂, VertexKind.photonFlavor]
+  have hxc : Γ.g.vtx x = c := by
+    rcases hat x hx with h | h | h
+    · rw [hwpf _ (.inl h)] at hxg; cases hxg
+    · rw [hwpf _ (.inr h)] at hxg; cases hxg
+    · exact h
+  obtain ⟨hc2, -⟩ := GE.current_legs hD hc
+  obtain ⟨x', -, -, hHc, hvx'⟩ := GE.exists_other_of_card_two R hc2 hxc
+  have hx'e : R.loopCoeff x' e.loop ≠ 0 := by
+    rw [hvx', Pi.neg_apply, neg_ne_zero]; exact hx
+  have hcloop : ∀ h, Γ.g.vtx h = c → R.loopCoeff h e.loop ≠ 0 := fun h hh => by
+    rcases hHc h hh with rfl | rfl
+    · exact hx
+    · exact hx'e
+  -- the other current
+  have hcf : (Γ.g.kind c).photonFlavor = some gc := by rw [hc]; rfl
+  obtain ⟨c', g', hc', hcc'⟩ : ∃ c' g', Γ.g.kind c' = .current g' ∧ c' ≠ c := by
+    rcases huniq c gc hcf with h | h
+    · refine ⟨q, gq, hq, fun h' => ?_⟩
+      have := hqs; rw [h', h, hps] at this; cases this
+    · refine ⟨p, gp, hp, fun h' => ?_⟩
+      have := hps; rw [h', h, hqs] at this; cases this
+  have hcf' : (Γ.g.kind c').photonFlavor = some g' := by rw [hc']; rfl
+  have hc'w₁ : c' ≠ w₁ := fun h => hnc w₁ hw₁ g' (by rw [← h]; exact hc')
+  have hc'w₂ : c' ≠ w₂ := fun h => hnc w₂ hw₂ g' (by rw [← h]; exact hc')
+  have hc'0 : ∀ h, Γ.g.vtx h = c' → R.loopCoeff h e.loop = 0 := fun h hh => by
+    by_contra h0
+    rcases hat h h0 with h' | h' | h'
+    · exact hc'w₁ (hh.symm.trans h')
+    · exact hc'w₂ (hh.symm.trans h')
+    · exact hcc' (hh.symm.trans h')
+  have hct'' : Γ.g.kind c' ≠ .target := by rw [hc']; simp
+  obtain ⟨hc'2, hc'Q⟩ := GE.current_legs hD hc'
+  have hV : ∀ v, v = u ∨ v = c ∨ v = c' ∨ v = w₁ ∨ v = w₂ := fun v => by
+    rcases hcov v with h | h | h | h
+    · exact .inl h
+    · rcases huniq c gc hcf with h1 | h1 <;> rcases huniq c' g' hcf' with h2 | h2
+      · exact absurd (h2.trans h1.symm) hcc'
+      · exact .inr (.inl (h.trans h1.symm))
+      · exact .inr (.inr (.inl (h.trans h2.symm)))
+      · exact absurd (h2.trans h1.symm) hcc'
+    · rcases huniq c gc hcf with h1 | h1 <;> rcases huniq c' g' hcf' with h2 | h2
+      · exact absurd (h2.trans h1.symm) hcc'
+      · exact .inr (.inr (.inl (h.trans h2.symm)))
+      · exact .inr (.inl (h.trans h1.symm))
+      · exact absurd (h2.trans h1.symm) hcc'
+    · rcases hall v h.ne' with h' | h'
+      · exact .inr (.inr (.inr (.inl h')))
+      · exact .inr (.inr (.inr (.inr h')))
+  -- at `w₁`, `w₂` the only loop-free leg is the gluon
+  have hwlegs : ∀ w γ, (w = w₁ ∨ w = w₂) → Γ.g.vtx γ = w → R.loopCoeff γ e.loop = 0 →
+      ∀ y, Γ.g.vtx y = w → R.loopCoeff y e.loop = 0 → y = γ := by
+    intro w γ hw hγw hγ0' y hy hy0
+    have hpos : 0 < (Γ.g.kind w).gPower := by
+      rcases hw with h | h <;> rw [h] <;> assumption
+    have h3 : (Γ.g.halfEdgesAt w).card ≤ 3 := by
+      rcases hw with h | h <;> rw [h]
+      · exact (GE.qqg_legs hD hg₁).1.le
+      · exact (GE.qqg_legs hD hg₂).1.le
+    have hc2' := GE.card_loopLegs_gVertex_two hΓ R he w hpos
+    obtain ⟨a, b, hab, hAB⟩ := Finset.card_eq_two.mp hc2'
+    have ha : a ∈ (Γ.g.halfEdgesAt w).filter fun x => R.loopCoeff x e.loop ≠ 0 := by
+      rw [hAB]; simp
+    have hb : b ∈ (Γ.g.halfEdgesAt w).filter fun x => R.loopCoeff x e.loop ≠ 0 := by
+      rw [hAB]; simp
+    simp only [Finset.mem_filter, FGraph.halfEdgesAt, Finset.mem_univ, true_and] at ha hb
+    have hγa : a ≠ γ := fun h => ha.2 (by rw [h]; exact hγ0')
+    have hγb : b ≠ γ := fun h => hb.2 (by rw [h]; exact hγ0')
+    rcases (GE.legs_of_three R h3 ha.1 hb.1 hγw hab hγa hγb).1 y hy with rfl | rfl | rfl
+    · exact absurd hy0 ha.2
+    · exact absurd hy0 hb.2
+    · rfl
+  -- the lines of `c'` end at the target
+  have hfar' : ∀ z, Γ.g.vtx z = c' → Γ.g.vtx (Γ.g.pair z) = u := fun z hz => by
+    have hpz0 := hpe0 z (hc'0 z hz)
+    rcases hV (Γ.g.vtx (Γ.g.pair z)) with h | h | h | h | h
+    · exact h
+    · exact absurd hpz0 (hcloop _ h)
+    · exfalso
+      obtain ⟨t, -, htc, hH, -⟩ := GE.exists_other_of_card_two R hc'2 hz
+      exact GE.pair_vtx_ne_of_two hD hct'' hH hz htc h
+    · exfalso
+      have h1 := hwlegs w₁ γ₁ (.inl rfl) hγ₁ hγ₁0 _ h hpz0
+      apply hγ₁c g'; rw [← h1, Γ.g.pair_invol, hz]; exact hc'
+    · exfalso
+      have h1 := hwlegs w₂ γ₂ (.inr rfl) hγ₂ hγ₂0 _ h hpz0
+      apply hγ₂c g'; rw [← h1, Γ.g.pair_invol, hz]; exact hc'
+  -- a target leg into the other side of the cut has no far end
+  have hpγ' : Γ.g.pair γ₂ = γ₁ := by rw [← hγ, Γ.g.pair_invol]
+  obtain ⟨t₀, htu, hts⟩ := hD.target_cut u hku (!Γ.side c')
+  have hloop : R.loopCoeff (Γ.g.pair t₀) e.loop ≠ 0 → False := fun hne => by
+    have h' : R.loopCoeff t₀ e.loop ≠ 0 := fun h0 => hne (hpe0 t₀ h0)
+    exact (GE.uvSubsOf_loop_ne_target hwf R he h').1 (by rw [htu]; exact hku)
+  rcases hV (Γ.g.vtx (Γ.g.pair t₀)) with hv | hv | hv | hv | hv
+  · exact hwf.no_target_selfloop t₀ (by rw [htu]; exact hku) (by rw [hv]; exact hku)
+  · exact hloop (hcloop _ hv)
+  · rw [hv] at hts; revert hts; cases Γ.side c' <;> decide
+  · by_cases h0 : R.loopCoeff (Γ.g.pair t₀) e.loop = 0
+    · have h1 := hwlegs w₁ γ₁ (.inl rfl) hγ₁ hγ₁0 _ hv h0
+      have e1 : t₀ = γ₂ := by rw [← hγ, ← h1, Γ.g.pair_invol]
+      have hw := htu; rw [e1, hγ₂] at hw
+      rw [hw, hku] at hg₂; cases hg₂
+    · exact hloop h0
+  · by_cases h0 : R.loopCoeff (Γ.g.pair t₀) e.loop = 0
+    · have h1 := hwlegs w₂ γ₂ (.inr rfl) hγ₂ hγ₂0 _ hv h0
+      have e1 : t₀ = γ₁ := by rw [← hpγ', ← h1, Γ.g.pair_invol]
+      have hw := htu; rw [e1, hγ₁] at hw
+      rw [hw, hku] at hg₁; cases hg₁
+    · exact hloop h0
+
+/-- **[R.15a.3.E.h2j18] `hoff` from the gluon line** (B67, h2j): the hypothesis `hoff` of
+[R.15a.3.E.h2j14], [R.15a.3.E.h2j16] holds whenever the gluon legs form one line
+([R.15a.3.E.h2j17]). -/
+theorem GE.hoff_of_line {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (R : GE.MomentumRouting Γ)
+    {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R) {w₁ w₂ : Fin Γ.g.nV} (h12 : w₁ ≠ w₂)
+    (hw₁ : 0 < (Γ.g.kind w₁).gPower) (hw₂ : 0 < (Γ.g.kind w₂).gPower)
+    (hall : ∀ w, (Γ.g.kind w).gPower ≠ 0 → w = w₁ ∨ w = w₂) {γ₁ γ₂ : Fin Γ.g.nH}
+    (hγ₁ : Γ.g.vtx γ₁ = w₁) (hγ₂ : Γ.g.vtx γ₂ = w₂) (hγ : Γ.g.pair γ₁ = γ₂) :
+    e.kind = .vertex → R.loopCoeff γ₁ e.loop = 0 → R.loopCoeff γ₂ e.loop = 0 → False := by
+  intro hk h0 h20
+  obtain ⟨⟨g₁, hg₁⟩, ⟨g₂, hg₂⟩⟩ := GE.qqg_of_entry hΓ hct R he h12 hw₁ hw₂ hall
+  have hpγ : Γ.g.pair γ₂ = γ₁ := by rw [← hγ, Γ.g.pair_invol]
+  exact GE.false_of_vertex_gluons_offLoop_of_line hΓ hct R he hk h12 hw₁ hw₂ hall hγ₁ hγ₂ h0 h20
+    (fun g h => by rw [hγ, hγ₂, hg₂] at h; cases h)
+    (fun g h => by rw [hpγ, hγ₁, hg₁] at h; cases h) hγ
+
 end DISFact.CtGraphs
