@@ -415,4 +415,34 @@ theorem GE.hoff_of_line {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
     (fun g h => by rw [hγ, hγ₂, hg₂] at h; cases h)
     (fun g h => by rw [hpγ, hγ₁, hg₁] at h; cases h) hγ
 
+/-- **[R.15a.3.E.h2j22] No self-energy entry when both gluons end at the target** (B67, h2j
+step 3): with vertices target `u`, currents `p`, `q` and `qqg` vertices `w₁`, `w₂`, if the gluon
+legs `γ₁` at `w₁` and `γ₂` at `w₂` both end at the target, no entry of [GE.19a] is a self-energy:
+its loop carries a gluon half-edge ([R.15a.3.p3.h6g]) with both ends off the target
+([R.15a.3.p3.h4i]), but the only gluon legs off the target are `γ₁`, `γ₂`. -/
+theorem GE.false_of_selfEnergy_gluons_target {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
+    (R : GE.MomentumRouting Γ) {e : GE.UVSub Γ} (he : e ∈ GE.uvSubsOf R)
+    (hk : e.kind = .selfEnergy) {u p q w₁ w₂ : Fin Γ.g.nV} {gp gq g₁ g₂ : Fin nf}
+    (ku : Γ.g.kind u = .target) (kp : Γ.g.kind p = .current gp)
+    (kq : Γ.g.kind q = .current gq) (k₁ : Γ.g.kind w₁ = .qqg g₁) (k₂ : Γ.g.kind w₂ = .qqg g₂)
+    (cover : ∀ v, v = u ∨ v = p ∨ v = q ∨ v = w₁ ∨ v = w₂) {γ₁ γ₂ : Fin Γ.g.nH}
+    (hγ₁ : Γ.g.vtx γ₁ = w₁) (fγ₁ : Γ.g.field γ₁ = .gluon)
+    (hγ₂ : Γ.g.vtx γ₂ = w₂) (fγ₂ : Γ.g.field γ₂ = .gluon)
+    (h₁ : Γ.g.vtx (Γ.g.pair γ₁) = u) (h₂ : Γ.g.vtx (Γ.g.pair γ₂) = u) : False := by
+  have hD : Γ.IsDIS := by
+    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ; exact hΓ.1
+  rcases GE.uvSubsOf_card_loopLegs hD.wf R he with ⟨-, -, -, h, hh, hf⟩ | ⟨hv, -⟩
+  · obtain ⟨hnt, hnt'⟩ := GE.uvSubsOf_loop_ne_target hD.wf R he hh
+    rcases cover (Γ.g.vtx h) with e | e | e | e | e
+    · exact hnt (by rw [e]; exact ku)
+    · obtain ⟨g'', hg | hg⟩ := (GE.current_legs hD kp).2 _ e <;> rw [hg] at hf <;> cases hf
+    · obtain ⟨g'', hg | hg⟩ := (GE.current_legs hD kq).2 _ e <;> rw [hg] at hf <;> cases hf
+    · have hx := GE.eq_of_gluon_qqg hD k₁ e hγ₁ hf fγ₁
+      rw [hx] at hnt'
+      exact hnt' (by rw [h₁]; exact ku)
+    · have hx := GE.eq_of_gluon_qqg hD k₂ e hγ₂ hf fγ₂
+      rw [hx] at hnt'
+      exact hnt' (by rw [h₂]; exact ku)
+  · rw [hk] at hv; cases hv
+
 end DISFact.CtGraphs

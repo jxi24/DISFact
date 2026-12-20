@@ -175,6 +175,7 @@ import DISFact.Assembly.UVCancelCatEars
 import DISFact.Assembly.UVCancelCatEarsClassify
 import DISFact.Assembly.UVCatEarsOrdinary
 import DISFact.Assembly.UVCatEarsOrdinaryClassify
+import DISFact.Assembly.UVCatEarsOrdinaryLabel
 import DISFact.Assembly.UVCancelRemainderSupport
 import DISFact.Assembly.UVCancelVertexLeft
 import DISFact.Assembly.UVCancelVertexLeftFactors

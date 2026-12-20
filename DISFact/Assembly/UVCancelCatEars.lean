@@ -1064,4 +1064,42 @@ theorem catEarsCtFG_self (f : Fin nf) :
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 
+/-- **[R.15a.3.E.h2i2] Counterterm coefficients of the two-flavor cat's-ears counterterm
+families** ([GE.15l], B67 h2i): `δ₁ = ct(ctCurrent f 1)` for `catEarsCtCurrent{Left,Right}FG f g`,
+`δ₂ = ct(ctQuark f 1)` for the eight `catEarsCtQuark…{FG,Cut} f g` (each has a single counterterm
+vertex, as [R.15a.3.E.h2i1]). -/
+theorem ctCoeff_catEarsCtFG (f g : Fin nf) (ε : ℂ) :
+    (∀ t : GE.Term (catEarsCtCurrentLeftFG f g), GE.ctCoeff t ε = t.kin.ct (.ctCurrent f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtCurrentRightFG f g), GE.ctCoeff t ε = t.kin.ct (.ctCurrent f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkLeftFG f g), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkLeft'FG f g), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkRightFG f g), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkRight'FG f g), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkLeftCut f g), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkLeft'Cut f g), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkRightCut f g), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) ∧
+    (∀ t : GE.Term (catEarsCtQuarkRight'Cut f g), GE.ctCoeff t ε = t.kin.ct (.ctQuark f 1) ε) := by
+  refine ⟨fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_,
+    fun t => ?_, fun t => ?_, fun t => ?_, fun t => ?_⟩
+  · exact (GE.ctCoeff_single t 1 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 2 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+  · exact (GE.ctCoeff_single t 3 rfl
+      (fun v hv => by fin_cases v <;> simp_all [VertexKind.ctOrder]) ε).1
+
 end DISFact
