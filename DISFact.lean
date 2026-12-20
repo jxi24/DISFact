@@ -164,6 +164,7 @@ import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.UVCancelTwo
 import DISFact.Assembly.UVCancelCatEars
 import DISFact.Assembly.UVCancelCatEarsClassify
+import DISFact.Assembly.UVCatEarsOrdinary
 import DISFact.Assembly.UVCancelRemainderSupport
 import DISFact.Assembly.UVCancelVertexLeft
 import DISFact.Assembly.UVCancelVertexLeftFactors
