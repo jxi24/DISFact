@@ -10,8 +10,8 @@ The two-flavor `ctCurrent` cat's ears `catEarsCtCurrent{Left,Right}FG f g` have 
 counterterm coefficient `δ₁(ε) = ct(ctCurrent f 1)(ε)` times the tree value `T_G(ε)` (coupling
 factor times the `η → 0⁺` limit of the loop integral of [GE.E29] with unit counterterm
 coefficient), by [R.15a.3.p2j.h9] and [R.15a.3.E.h2i2]. The four `ctQuark` FG families have tree
-shape too ([R.15a.3.E.h2i7], [R.15a.3.E.h2i8]); their on-shell test needs the routing coefficients
-(B67, E.h2j progress 4).
+shape too ([R.15a.3.E.h2i7], [R.15a.3.E.h2i8]); they have no cut line off the target, hence no on-shell
+insertion ([R.15a.3.E.h2i9]), and `evalD = ct(ctQuark f 1)(ε) · T_G(ε)` ([R.15a.3.E.h2i10]).
 -/
 
 namespace DISFact
@@ -221,6 +221,158 @@ theorem routing_catEarsCtQuarkRight'FG (f g : Fin nf) :
       (by simp [qSource, Fin.sum_univ_succ]))
   refine ⟨R, hR, GE.hardShape_eq_tree_of_target_lines' R (v := 3) (a := 8) (b := 9)
     (by simp) (fun x => by fin_cases x <;> simp) (by simp) (fun h => by fin_cases h <;> simp)⟩
+
+/-- **[R.15a.3.E.h2i9]** `catEarsCtQuarkLeftFG f g` has no on-shell insertion: it has no cut line off the
+target (the only line between non-target vertices, `5`–`8` (vertices `1`, `3`, both on the left), does not cross the cut). -/
+theorem onShellInsertion_catEarsCtQuarkLeftFG (f g : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (catEarsCtQuarkLeftFG f g)) :
+    onShellInsertion (Term.base k R) = false := by
+  rw [Bool.eq_false_iff]
+  intro H
+  simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and,
+    Bool.and_eq_true] at H
+  obtain ⟨-, -, h', ⟨hc, -⟩, -⟩ := H
+  fin_cases h' <;> simp [Canon.isCut] at hc
+
+/-- **[R.15a.3.E.h2i9]** `catEarsCtQuarkLeft'FG f g` has no on-shell insertion: it has no cut line off the
+target (the only line between non-target vertices, `1`–`8` (vertices `1`, `3`, both on the left), does not cross the cut). -/
+theorem onShellInsertion_catEarsCtQuarkLeft'FG (f g : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (catEarsCtQuarkLeft'FG f g)) :
+    onShellInsertion (Term.base k R) = false := by
+  rw [Bool.eq_false_iff]
+  intro H
+  simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and,
+    Bool.and_eq_true] at H
+  obtain ⟨-, -, h', ⟨hc, -⟩, -⟩ := H
+  fin_cases h' <;> simp [Canon.isCut] at hc
+
+/-- **[R.15a.3.E.h2i9]** `catEarsCtQuarkRightFG f g` has no on-shell insertion: it has no cut line off the
+target (the only line between non-target vertices, `7`–`8` (vertices `2`, `3`, both on the right), does not cross the cut). -/
+theorem onShellInsertion_catEarsCtQuarkRightFG (f g : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (catEarsCtQuarkRightFG f g)) :
+    onShellInsertion (Term.base k R) = false := by
+  rw [Bool.eq_false_iff]
+  intro H
+  simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and,
+    Bool.and_eq_true] at H
+  obtain ⟨-, -, h', ⟨hc, -⟩, -⟩ := H
+  fin_cases h' <;> simp [Canon.isCut] at hc
+
+/-- **[R.15a.3.E.h2i9]** `catEarsCtQuarkRight'FG f g` has no on-shell insertion: it has no cut line off the
+target (the only line between non-target vertices, `3`–`8` (vertices `2`, `3`, both on the right), does not cross the cut). -/
+theorem onShellInsertion_catEarsCtQuarkRight'FG (f g : Fin nf) (k : Kin nf)
+    (R : MomentumRouting (catEarsCtQuarkRight'FG f g)) :
+    onShellInsertion (Term.base k R) = false := by
+  rw [Bool.eq_false_iff]
+  intro H
+  simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and,
+    Bool.and_eq_true] at H
+  obtain ⟨-, -, h', ⟨hc, -⟩, -⟩ := H
+  fin_cases h' <;> simp [Canon.isCut] at hc
+
+/-- **[R.15a.3.E.h2i10] `evalD = δ₂ · T_G` for `catEarsCtQuarkLeftFG`** (B67, h2i): the dim-reg value is
+`ct(ctQuark f 1)(ε)` times the tree value (coupling factor times the `η → 0⁺` limit of the loop
+integral of [GE.E29]). -/
+theorem evalD_disExpr_catEarsCtQuarkLeftFG {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) :
+    ∃ R, routing (catEarsCtQuarkLeftFG f g) = some R ∧ ∀ ε,
+      evalD D (disExpr th ct T (catEarsCtQuarkLeftFG f g) i x Q μ) ε =
+        ct (.ctQuark f 1) ε *
+          (FR.couplingFactor μ ε ((catEarsCtQuarkLeftFG f g).g.gPower -
+              2 * ctOrderSum (Γ := catEarsCtQuarkLeftFG f g)) *
+            limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+              ∫ ℓ, termEvalDAt { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R }
+                  false 0 0 ℓ η ε
+                ∂pinMeasure (pinPlus
+                  { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R })) := by
+  obtain ⟨R, hR, hS⟩ := routing_catEarsCtQuarkLeftFG f g
+  refine ⟨R, hR, fun ε => ?_⟩
+  have hO : ∀ t : Term (catEarsCtQuarkLeftFG f g), t.route = R →
+      onShellInsertion t = false := by
+    intro t ht
+    rw [onShellInsertion_eq_base, ht]
+    exact onShellInsertion_catEarsCtQuarkLeftFG f g t.kin R
+  rw [evalD_disExpr_of_tree D ct T i x Q μ hR hS hO ε, (ctCoeff_catEarsCtFG f g ε).2.2.1, mul_assoc]
+  rfl
+
+/-- **[R.15a.3.E.h2i10] `evalD = δ₂ · T_G` for `catEarsCtQuarkLeft'FG`** (B67, h2i): the dim-reg value is
+`ct(ctQuark f 1)(ε)` times the tree value (coupling factor times the `η → 0⁺` limit of the loop
+integral of [GE.E29]). -/
+theorem evalD_disExpr_catEarsCtQuarkLeft'FG {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) :
+    ∃ R, routing (catEarsCtQuarkLeft'FG f g) = some R ∧ ∀ ε,
+      evalD D (disExpr th ct T (catEarsCtQuarkLeft'FG f g) i x Q μ) ε =
+        ct (.ctQuark f 1) ε *
+          (FR.couplingFactor μ ε ((catEarsCtQuarkLeft'FG f g).g.gPower -
+              2 * ctOrderSum (Γ := catEarsCtQuarkLeft'FG f g)) *
+            limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+              ∫ ℓ, termEvalDAt { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R }
+                  false 0 0 ℓ η ε
+                ∂pinMeasure (pinPlus
+                  { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R })) := by
+  obtain ⟨R, hR, hS⟩ := routing_catEarsCtQuarkLeft'FG f g
+  refine ⟨R, hR, fun ε => ?_⟩
+  have hO : ∀ t : Term (catEarsCtQuarkLeft'FG f g), t.route = R →
+      onShellInsertion t = false := by
+    intro t ht
+    rw [onShellInsertion_eq_base, ht]
+    exact onShellInsertion_catEarsCtQuarkLeft'FG f g t.kin R
+  rw [evalD_disExpr_of_tree D ct T i x Q μ hR hS hO ε, (ctCoeff_catEarsCtFG f g ε).2.2.2.1, mul_assoc]
+  rfl
+
+/-- **[R.15a.3.E.h2i10] `evalD = δ₂ · T_G` for `catEarsCtQuarkRightFG`** (B67, h2i): the dim-reg value is
+`ct(ctQuark f 1)(ε)` times the tree value (coupling factor times the `η → 0⁺` limit of the loop
+integral of [GE.E29]). -/
+theorem evalD_disExpr_catEarsCtQuarkRightFG {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) :
+    ∃ R, routing (catEarsCtQuarkRightFG f g) = some R ∧ ∀ ε,
+      evalD D (disExpr th ct T (catEarsCtQuarkRightFG f g) i x Q μ) ε =
+        ct (.ctQuark f 1) ε *
+          (FR.couplingFactor μ ε ((catEarsCtQuarkRightFG f g).g.gPower -
+              2 * ctOrderSum (Γ := catEarsCtQuarkRightFG f g)) *
+            limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+              ∫ ℓ, termEvalDAt { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R }
+                  false 0 0 ℓ η ε
+                ∂pinMeasure (pinPlus
+                  { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R })) := by
+  obtain ⟨R, hR, hS⟩ := routing_catEarsCtQuarkRightFG f g
+  refine ⟨R, hR, fun ε => ?_⟩
+  have hO : ∀ t : Term (catEarsCtQuarkRightFG f g), t.route = R →
+      onShellInsertion t = false := by
+    intro t ht
+    rw [onShellInsertion_eq_base, ht]
+    exact onShellInsertion_catEarsCtQuarkRightFG f g t.kin R
+  rw [evalD_disExpr_of_tree D ct T i x Q μ hR hS hO ε, (ctCoeff_catEarsCtFG f g ε).2.2.2.2.1, mul_assoc]
+  rfl
+
+/-- **[R.15a.3.E.h2i10] `evalD = δ₂ · T_G` for `catEarsCtQuarkRight'FG`** (B67, h2i): the dim-reg value is
+`ct(ctQuark f 1)(ε)` times the tree value (coupling factor times the `η → 0⁺` limit of the loop
+integral of [GE.E29]). -/
+theorem evalD_disExpr_catEarsCtQuarkRight'FG {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) :
+    ∃ R, routing (catEarsCtQuarkRight'FG f g) = some R ∧ ∀ ε,
+      evalD D (disExpr th ct T (catEarsCtQuarkRight'FG f g) i x Q μ) ε =
+        ct (.ctQuark f 1) ε *
+          (FR.couplingFactor μ ε ((catEarsCtQuarkRight'FG f g).g.gPower -
+              2 * ctOrderSum (Γ := catEarsCtQuarkRight'FG f g)) *
+            limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+              ∫ ℓ, termEvalDAt { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R }
+                  false 0 0 ℓ η ε
+                ∂pinMeasure (pinPlus
+                  { Term.base (disKin th ct T i x Q μ) R with uvSub := uvSubsOf R })) := by
+  obtain ⟨R, hR, hS⟩ := routing_catEarsCtQuarkRight'FG f g
+  refine ⟨R, hR, fun ε => ?_⟩
+  have hO : ∀ t : Term (catEarsCtQuarkRight'FG f g), t.route = R →
+      onShellInsertion t = false := by
+    intro t ht
+    rw [onShellInsertion_eq_base, ht]
+    exact onShellInsertion_catEarsCtQuarkRight'FG f g t.kin R
+  rw [evalD_disExpr_of_tree D ct T i x Q μ hR hS hO ε, (ctCoeff_catEarsCtFG f g ε).2.2.2.2.2.1, mul_assoc]
+  rfl
 
 end CtGraphs
 

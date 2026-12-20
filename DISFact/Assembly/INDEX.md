@@ -1067,6 +1067,14 @@ R.15a.3.E.h2i8 | DISFact.CtGraphs.routing_catEarsCtQuarkLeftFG | UVCancelCatEars
 R.15a.3.E.h2i8 | DISFact.CtGraphs.routing_catEarsCtQuarkLeft'FG | UVCancelCatEarsCtValue.lean:191 | `catEarsCtQuarkLeft'FG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] at...
 R.15a.3.E.h2i8 | DISFact.CtGraphs.routing_catEarsCtQuarkRightFG | UVCancelCatEarsCtValue.lean:203 | `catEarsCtQuarkRightFG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] at...
 R.15a.3.E.h2i8 | DISFact.CtGraphs.routing_catEarsCtQuarkRight'FG | UVCancelCatEarsCtValue.lean:215 | `catEarsCtQuarkRight'FG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] a...
+R.15a.3.E.h2i9 | DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkLeftFG | UVCancelCatEarsCtValue.lean:227 | `catEarsCtQuarkLeftFG f g` has no on-shell insertion
+R.15a.3.E.h2i9 | DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkLeft'FG | UVCancelCatEarsCtValue.lean:239 | `catEarsCtQuarkLeft'FG f g` has no on-shell insertion
+R.15a.3.E.h2i9 | DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkRightFG | UVCancelCatEarsCtValue.lean:251 | `catEarsCtQuarkRightFG f g` has no on-shell insertion
+R.15a.3.E.h2i9 | DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkRight'FG | UVCancelCatEarsCtValue.lean:263 | `catEarsCtQuarkRight'FG f g` has no on-shell insertion
+R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkLeftFG | UVCancelCatEarsCtValue.lean:276 | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeftFG` (B67, h2i)
+R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkLeft'FG | UVCancelCatEarsCtValue.lean:302 | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeft'FG` (B67, h2i)
+R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkRightFG | UVCancelCatEarsCtValue.lean:328 | `evalD = δ₂ · T_G` for `catEarsCtQuarkRightFG` (B67, h2i)
+R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkRight'FG | UVCancelCatEarsCtValue.lean:354 | `evalD = δ₂ · T_G` for `catEarsCtQuarkRight'FG` (B67, h2i)
 R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | UVCancelNonCt.lean:24 | No routing, no remainder
 R.15c.1.h27 | DISFact.card_gPower_pos_le | UVCancelNonCt.lean:41 | Coupling-power count
 R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | UVCancelNonCt.lean:57 | No quark self-energy at `gPower ≤ 1`
