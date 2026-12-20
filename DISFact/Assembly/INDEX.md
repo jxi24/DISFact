@@ -1254,6 +1254,16 @@ R.15a.3.p3.h5zz22 | DISFact.lcTr4 | UVCancelVertexLeftScalar.lean:281 | The four
 R.15a.3.p3.h5zz22 | DISFact.lcTr6 | UVCancelVertexLeftScalar.lean:287 | The six-gamma trace polynomial of [R.15a.3.p3.h5zz12]
 R.15a.3.p3.h5zz22 | DISFact.trace_gamma_four_six | UVCancelVertexLeftScalar.lean:294 | [R.15a.3.p3.h5zz6] and [R.15a.3.p3.h5zz12] with [R.15a.3.p3.h5zz22]'s polynom...
 R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq | UVCancelVertexLeftScalar.lean:306 | The `T₁V` scalar in dot products (assembly step A4, `T₁V` side)
+R.15a.3.p3.h5zz52 | DISFact.GE.plusCoeff_factorTerm | UVCancelVertexLeftZero.lean:23 | The plus coefficient [GE.E29a] does not see the factor kinematics
+R.15a.3.p3.h5zz52 | DISFact.GE.hardMap_snd_eq_zero | UVCancelVertexLeftZero.lean:31 | The factor `θ(p̂⁻)` of [GE.E14m]
+R.15a.3.p3.h5zz52 | DISFact.GE.frame_eq_zero_of_hardMap_snd | UVCancelVertexLeftZero.lean:41 | A frame of [GE.E30a] whose hard-cut factor vanishes is `0`
+R.15a.3.p3.h5zz52 | DISFact.vertexLeft_routing_eq | UVCancelVertexLeftZero.lean:55 | The routing of `vertexLeft`
+R.15a.3.p3.h5zz52 | DISFact.vertexLeft_routing_qCoeff | UVCancelVertexLeftZero.lean:80 | `q` on lines `2`, `4`, `7` of the routing of `vertexLeft` (`q` runs `1`–`4`–`2`)
+R.15a.3.p3.h5zz52 | DISFact.vertexLeft_plusCoeff_seven | UVCancelVertexLeftZero.lean:95 | The hard cut line's loop-`0` plus coefficient on `t₁`
+R.15a.3.p3.h5zz52 | DISFact.vertexLeft_hardMap_plus_zero_eq | UVCancelVertexLeftZero.lean:107 | `k̂⁺` explicitly
+R.15a.3.p3.h5zz52 | DISFact.vertexLeftFrameL | UVCancelVertexLeftZero.lean:149 | Momenta of the frame of [GE.E30a] for `t₁` on `vertexLeft` at the pinned blob...
+R.15a.3.p3.h5zz52 | DISFact.vertexLeft_hbar | UVCancelVertexLeftZero.lean:162 | The `hbar` hypothesis of [R.15a.3.p3.h5k] on `vertexLeft` (UV loop `1`, the g...
+R.15a.3.p3.h5zz52 | DISFact.vertexLeft_uvSubsOf_loop | UVCancelVertexLeftZero.lean:268 | The UV loop of `vertexLeft` is the gluon loop
 R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B85) for flavor `f`
 R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B85)
 R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
