@@ -150,4 +150,61 @@ theorem lcTr6Poly_natDegree_le_two (a b c e f g : LC) (sa sc se : ℝ) (hf : f.p
   · obtain rfl : i = 3 := by omega
     exact h3
 
+/-- **[R.15a.3.p3.h5zz42] The eight-gamma trace polynomial** [R.15a.3.p3.h5zz24] of minus-shifted
+vectors (expansion along `a`). -/
+noncomputable def lcTr8Poly (a b c e f g h i : LC) (sa sb sc se sf sg sh si : ℝ) : ℂ[X] :=
+  lcDotPoly a b sa sb * lcTr6Poly c e f g h i sc se sf sg sh si -
+    lcDotPoly a c sa sc * lcTr6Poly b e f g h i sb se sf sg sh si +
+    lcDotPoly a e sa se * lcTr6Poly b c f g h i sb sc sf sg sh si -
+    lcDotPoly a f sa sf * lcTr6Poly b c e g h i sb sc se sg sh si +
+    lcDotPoly a g sa sg * lcTr6Poly b c e f h i sb sc se sf sh si -
+    lcDotPoly a h sa sh * lcTr6Poly b c e f g i sb sc se sf sg si +
+    lcDotPoly a i sa si * lcTr6Poly b c e f g h sb sc se sf sg sh
+
+/-- **[R.15a.3.p3.h5zz42]** Evaluation of `lcTr8Poly`: the trace of the shifted vectors. -/
+theorem lcTr8Poly_eval (a b c e f g h i : LC) (sa sb sc se sf sg sh si m : ℝ) :
+    (lcTr8Poly a b c e f g h i sa sb sc se sf sg sh si).eval (m : ℂ) =
+      lcTr8 (a.minusShift (m * sa)) (b.minusShift (m * sb)) (c.minusShift (m * sc))
+        (e.minusShift (m * se)) (f.minusShift (m * sf)) (g.minusShift (m * sg))
+        (h.minusShift (m * sh)) (i.minusShift (m * si)) := by
+  simp only [lcTr8Poly, lcTr8, eval_mul, eval_add, eval_sub, lcDotPoly_eval, lcTr6Poly_eval]
+
+/-- **[R.15a.3.p3.h5zz42]** A polynomial whose values at real points are those of a quadratic
+function (interpolated at `0, ±1`) has degree at most two. -/
+theorem natDegree_le_two_of_eval_real (Q : ℂ[X]) (F : ℝ → ℂ)
+    (hQ : ∀ m : ℝ, Q.eval (m : ℂ) = F m)
+    (hF : ∀ m : ℝ, F m = ((F 1 + F (-1)) / 2 - F 0) * (m : ℂ) ^ 2 +
+      ((F 1 - F (-1)) / 2) * (m : ℂ) + F 0) :
+    Q.natDegree ≤ 2 := by
+  have hEq : Q = C ((F 1 + F (-1)) / 2 - F 0) * X ^ 2 + C ((F 1 - F (-1)) / 2) * X + C (F 0) := by
+    refine eq_of_infinite_eval_eq _ _ ((Set.infinite_range_of_injective
+      Complex.ofReal_injective).mono ?_)
+    rintro _ ⟨m, rfl⟩
+    simp only [Set.mem_ofPred_eq, hQ, eval_add, eval_mul, eval_C, eval_pow, eval_X]
+    exact hF m
+  rw [hEq]
+  exact natDegree_quadratic_le
+
+/-- **[R.15a.3.p3.h5zz42]** The Wilson-line direction `n = (0, 1, 0)` against any vector: `n·p = p⁺`. -/
+theorem LC.dot_wilsonDir_left (p : LC) : LC.dot wilsonDir p = p.plus := by
+  simp [LC.dot, wilsonDir]
+
+/-- **[R.15a.3.p3.h5zz42]** `p·n = p⁺`. -/
+theorem LC.dot_wilsonDir_right (p : LC) : LC.dot p wilsonDir = p.plus := by
+  simp [LC.dot, wilsonDir]
+
+/-- **[R.15a.3.p3.h5zz42] Degree drop of the eight-gamma trace:** with `a, c, f, i` unshifted and
+`h = n` (the Wilson-line direction, which is also the shift direction), the cubic coefficient is
+`s_b s_e s_g tr(a̸ n̸ c̸ n̸ f̸ n̸ n̸ i̸) = 0` (`n̸ n̸ = n² = 0`), so the trace has degree at most two
+(the `S₂` word `tr(P̸ p̸₇ k̸ p̸₅ P̸ p̸₂ n̸ n̸̄)`). -/
+theorem lcTr8Poly_natDegree_le_two (a b c e f g i : LC) (sb se sg : ℝ) :
+    (lcTr8Poly a b c e f g wilsonDir i 0 sb 0 se 0 sg 0 0).natDegree ≤ 2 := by
+  refine natDegree_le_two_of_eval_real _ _ (lcTr8Poly_eval a b c e f g wilsonDir i 0 sb 0 se 0 sg
+    0 0) fun m => ?_
+  have hn : wilsonDir.plus = 0 := rfl
+  simp only [lcTr8, lcTr6, lcTr4, LC.dot_minusShift, LC.dot_wilsonDir_left,
+    LC.dot_wilsonDir_right, hn]
+  push_cast
+  ring
+
 end DISFact
