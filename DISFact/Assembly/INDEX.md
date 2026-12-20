@@ -1074,6 +1074,18 @@ R.15a.3.p3.A6.2 | DISFact.vertexLeft_hardMap_lsq | UVCancelVertexLeftA6.lean:158
 R.15a.3.p3.A6.2 | DISFact.vertexLeftFrameL_tt | UVCancelVertexLeftA6.lean:170 | The frame momenta of `vertexLeft_hbar` do not depend on `tt`
 R.15a.3.p3.A6.2 | DISFact.vertexLeft_sqD_frame_tt | UVCancelVertexLeftA6.lean:181 | `vertexLeft_den_affine_tt`
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_tt | UVCancelVertexLeftA6.lean:197 | (first step) On `vertexLeft`, `tt` enters the compensator input [GE.E30a] of...
+R.15a.3.p3.A6.1 | DISFact.residue_fin_two | UVCancelVertexLeftA6Res.lean:20 | The residue [LF.12a] for two poles
+R.15a.3.p3.A6.1 | DISFact.tendsto_residue_fin_two | UVCancelVertexLeftA6Res.lean:26 | Continuity of the two-pole residue in the poles at distinct poles
+R.15a.3.p3.A6.1 | DISFact.tendsto_lfPole_eta | UVCancelVertexLeftA6Res.lean:37 | The light-front pole [LF.20] is continuous in `η`
+R.15a.3.p3.A6.1 | DISFact.twoPoleG | UVCancelVertexLeftA6Res.lean:47 | The large-`tt` form of the two-pole residue sum, as a function of `y = 1/tt`
+R.15a.3.p3.A6.1 | DISFact.twoPoleG_zero | UVCancelVertexLeftA6Res.lean:52 | `twoPoleG` at `y = 0`
+R.15a.3.p3.A6.3 | DISFact.differentiableAt_twoPoleG | UVCancelVertexLeftA6Res.lean:57 | `twoPoleG` is differentiable at `0` when `x₀ ≠ x₁`
+R.15a.3.p3.A6.1 | DISFact.twoPole_term | UVCancelVertexLeftA6Res.lean:82 | One residue term in the `y = 1/tt` form (scalar identity)
+R.15a.3.p3.A6.1 | DISFact.eventually_affine_ne_zero | UVCancelVertexLeftA6Res.lean:97 | A real affine function with nonzero slope is eventually nonzero
+R.15a.3.p3.A6.1 | DISFact.tendsto_residue_sum_twoPoleG | UVCancelVertexLeftA6Res.lean:109 | The `η → 0⁺` limit of the two-pole residue sum, in `y = 1/tt` form
+R.15a.3.p3.h5zz53 | DISFact.vertexLeft_hardPlus_approx | UVCancelVertexLeftA6Res.lean:176 | `hk` of `vertexLeft_hbar`
+R.15a.3.p3.h5zz53 | DISFact.vertexLeft_hardCut_approx | UVCancelVertexLeftA6Res.lean:186 | `hi` of `vertexLeft_hbar`
+R.15a.3.p3.h5zz53 | DISFact.vertexLeft_hbar' | UVCancelVertexLeftA6Res.lean:200 | `vertexLeft_hbar` without `hk`, `hi` (discharged by `vertexLeft_hardPlus_appr...
 R.15a.3.p3.h5zz51 | DISFact.ae_ae_of_ne_ne | UVCancelVertexLeftAE.lean:19 | A.e
 R.15a.3.p3.h5zz51 | DISFact.GE.hardMap_fst_plus_of_ne | UVCancelVertexLeftAE.lean:35 | At the hard-cut kinematics [GE.E14m] every loop other than the hard loop keep...
 R.15a.3.p3.h5zz51 | DISFact.GE.propMom_plus_of_plusDiag | UVCancelVertexLeftAE.lean:43 | A line whose substitution has the identity plus scales has plus component `∑ⱼ...
