@@ -290,7 +290,7 @@ def VtxOK (_t : Term Γ) (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (v :
 (momenta). -/
 noncomputable def photonVec (t : Term Γ) : PhotonMode → (ℕ → Fin 4 → ℂ) → Fin 4 → ℂ
   | .metric, y => y Γ.g.nH
-  | .momenta, _ => cvec t.kin.T.P
+  | .momenta, _ => cvec t.kin.projectorP
 
 /-- **[R.15c.1.h174] Graph-side chain matrix with two photon vectors:** the ordered product of
 [R.15c.1.h160], with the left photon vertex slashing `uL` and the right one `uR`. -/
@@ -560,9 +560,9 @@ theorem diracSum_eq_of_graph (t : Term Γ) (σ : Assign Γ) (L : FullLoop Γ) (�
         chainMat4 t L η ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))) h0 rest
           (Pi.single ρL 1) (Pi.single ρR 1) (spinOf σ (Γ.g.pair hk)) (spinOf σ h0)) :
     diracSum t σ L η =
-      ((-(photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) •
+      ((-(photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1) •
           chainMatTD t ⟨0, L, 0, true⟩ η 4 .metric (h0 :: rest) (spinOf σ) +
-        (photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 •
+        (photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2 •
           chainMatTD t ⟨0, L, 0, true⟩ η 4 .momenta (h0 :: rest) (spinOf σ))
         (spinOf σ (Γ.g.pair hk)) (spinOf σ h0) := by
   have hM := chainMatTD_four_tree t L η .metric h0 rest (spinOf σ) hin hpM [Γ.g.nH] (fun _ => 0)
@@ -582,10 +582,10 @@ theorem diracSum_eq_of_graph (t : Term Γ) (σ : Assign Γ) (L : FullLoop Γ) (�
       rcases hcur ho hm hc with h | h
       · rw [h, hLs]
       · exact absurd h hne)
-  rw [hbil (cvec t.kin.T.P) (cvec t.kin.T.P)]
+  rw [hbil (cvec t.kin.projectorP) (cvec t.kin.projectorP)]
   unfold diracSum
   simp only [hGraph]
-  have hw := sum_photonWeight_mul 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i (fun ρL ρR =>
+  have hw := sum_photonWeight_mul 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i (fun ρL ρR =>
     chainMat4 t L η ((tgtGluonReps (Γ := Γ)).map (tgtGluonEntry (spinOf σ))) h0 rest
       (Pi.single ρL 1) (Pi.single ρR 1) (spinOf σ (Γ.g.pair hk)) (spinOf σ h0))
   rw [hw]

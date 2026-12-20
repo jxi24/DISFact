@@ -31,20 +31,29 @@ noncomputable def F (ren : MSbarScheme th D) (T : TargetSubgraph th.nf) (k : ℕ
     (x Q μr : ℝ) : ℂ :=
   limUnder (𝓝[≠] (0 : ℂ)) (ren.disSum T k i x Q μr)
 
-/-- **[R.13] (TODO) Renormalized PDFs have the convolution form `Z ⊗ f`:** under H2 the
+/-- **[R.13] Renormalized PDFs have the convolution form `Z ⊗ f`:** under H2 the
 regulated renormalized PDF converges to `pdf`. -/
 theorem tendsto_pdfRenEps (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) {K : ℕ} (hfin : ren.FiniteFor T K)
     {k : ℕ} (hk : k ≤ K) (a : Parton th.nf)
     {μf μr ξ : ℝ} (hξ₀ : 0 < ξ) (hξ₁ : ξ ≤ 1) (hμf : 0 < μf) (hμr : 0 < μr) :
     Tendsto (fun ε => ren.pdfRenEps T k a μf μr ε ξ) (𝓝[≠] 0)
-      (𝓝 (pdf ren T k a μf μr ξ)) := by sorry
+      (𝓝 (pdf ren T k a μf μr ξ)) :=
+  tendsto_nhds_limUnder (hfin.pdf_finite k hk a μf μr ξ hξ₀ hξ₁ hμf hμr)
 
-/-- **[R.14] (TODO) The `g_s^0` PDF is the bare tree-level PDF** (index `k = 0` counts powers of
-`g_s`, decision Q-D6, 2026-12-02). -/
+/-- **[R.14] The `g_s^0` PDF is the bare tree-level PDF** (index `k = 0` counts powers of
+`g_s`, decision Q-D6, 2026-12-02). For quarks and antiquarks, [GE.E33ab/ac] identify the
+contributing tree labellings in this bare sum, yielding Collins (6.31)/(6.33) by [GE.E33ad/ae]. -/
 theorem pdf_zero (ren : MSbarScheme th D) (hren : ren.Valid) (T : TargetSubgraph th.nf)
     (a : Parton th.nf) (μf μr ξ : ℝ) :
     pdf ren T 0 a μf μr ξ = limUnder (𝓝[≠] (0 : ℂ)) fun ε => ren.pdfBare T 0 a μr ε ξ := by
-  sorry
+  unfold pdf
+  apply congrArg (limUnder (𝓝[≠] (0 : ℂ)))
+  funext ε
+  rw [ren.pdfRenEps_of_lt_two T (by decide : 0 < 2), Finset.sum_eq_single a]
+  · simp [hren.Z_zero, conv_deltaOne]
+  · intro b _ hba
+    simp [hren.Z_zero, Ne.symm hba, conv_zero]
+  · simp
 
 end DISFact

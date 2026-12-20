@@ -149,13 +149,13 @@ theorem vertexLeft_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.ver
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) =
       (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η) * (Complex.I * (t.kin.charge f : ℂ)) *
-        (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) • (γ (GE.cvec t.kin.T.P) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.T.P) * γ (GE.cvec (t.propMom 2 H.loops)) * γ (GE.cvec wilsonDir)) +
+        (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 2 H.loops)) * γ (GE.cvec wilsonDir)) +
         (H.lsq : ℂ) • (((Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η) * (Complex.I * (t.kin.charge f : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) * GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2) / (d - 2)) •
-          ((2 : ℂ) • (γ (GE.cvec t.kin.T.P) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec t.kin.T.P) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec wilsonDir)) + (d - 2) • (γ (GE.cvec t.kin.T.P) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.T.P) * γ (GE.cvec wilsonDir)) -
-            γ (GE.cvec t.kin.T.P) * γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nP * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.T.P) * γ FourD.nM * γ (GE.cvec wilsonDir) -
-            γ (GE.cvec t.kin.T.P) * γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nM * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.T.P) * γ FourD.nP * γ (GE.cvec wilsonDir)) := by
+          ((2 : ℂ) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec wilsonDir)) + (d - 2) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ (GE.cvec wilsonDir)) -
+            γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nP * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ FourD.nM * γ (GE.cvec wilsonDir) -
+            γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nM * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ FourD.nP * γ (GE.cvec wilsonDir)) := by
   generalize hY : (GE.elemSlice (GE.chainElemsD t H η .momenta [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone = Y
@@ -180,7 +180,7 @@ theorem vertexLeft_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone) =
       (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
           (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η *
-            (Complex.I * (t.kin.charge f : ℂ))))) • (γ (GE.cvec t.kin.T.P) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.T.P)) := by
+            (Complex.I * (t.kin.charge f : ℂ))))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP)) := by
   generalize hY : (GE.elemSlice (GE.chainElemsD t H η .momenta [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone = Y

@@ -71,9 +71,9 @@ theorem multiChainAmpD_single (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : �
     (hp : 2 ≤ photonCount (Γ := Γ) hs) {h0 hk : Fin Γ.g.nH}
     (h0e : hs.head? = some h0) (hke : hs.getLast? = some hk) :
     multiChainAmpD t H η d [hs] σ =
-      ((-(photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) •
+      ((-(photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1) •
           chainMatTD t H η d .metric hs (fun h => spin4 (Γ.g.field h) (σ h).1) +
-        (photonSplit d t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 •
+        (photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2 •
           chainMatTD t H η d .momenta hs (fun h => spin4 (Γ.g.field h) (σ h).1))
         (spin4 (Γ.g.field (Γ.g.pair hk)) (σ (Γ.g.pair hk)).1) (spin4 (Γ.g.field h0) (σ h0).1) := by
   simp [multiChainAmpD, chainEntryD, chainMatMD, chainMatTD, hg, hp, h0e, hke]

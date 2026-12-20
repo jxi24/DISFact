@@ -170,9 +170,9 @@ theorem exists_handbagMat_entry (k : Kin nf) (f : Fin nf) (d : ℂ) (i j : Fin 4
     ∃ φ : (Fin 4 → ℂ) →L[ℂ] ℂ, ∀ v : LC,
       (((k.charge f : ℂ) ^ 2) • handbagMat k d v) i j = φ (cvec v) := by
   refine ⟨LinearMap.toContinuousLinearMap ((Matrix.entryLinearMap ℂ ℂ i j) ∘ₗ
-    (((k.charge f : ℂ) ^ 2) • ((-(photonSplit d k.T.P k.q k.Q k.i).1 * (2 - d)) • DiracModel4.γ +
-      (photonSplit d k.T.P k.q k.Q k.i).2 • (LinearMap.mulRight ℂ (DiracModel4.γ (cvec k.T.P)) ∘ₗ
-        LinearMap.mulLeft ℂ (DiracModel4.γ (cvec k.T.P)) ∘ₗ DiracModel4.γ)))), fun v => ?_⟩
+    (((k.charge f : ℂ) ^ 2) • ((-(photonSplit d k.projectorP k.q k.Q k.i).1 * (2 - d)) • DiracModel4.γ +
+      (photonSplit d k.projectorP k.q k.Q k.i).2 • (LinearMap.mulRight ℂ (DiracModel4.γ (cvec k.projectorP)) ∘ₗ
+        LinearMap.mulLeft ℂ (DiracModel4.γ (cvec k.projectorP)) ∘ₗ DiracModel4.γ)))), fun v => ?_⟩
   simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.smul_apply,
     LinearMap.add_apply, LinearMap.mulRight_apply, LinearMap.mulLeft_apply,
     Matrix.entryLinearMap_apply, handbagMat, photonChainMat, Matrix.smul_apply, Matrix.add_apply,

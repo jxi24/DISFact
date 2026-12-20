@@ -123,8 +123,8 @@ theorem eikLinesD_oneEmissionPdf_relabel
   have distinct : (3 : Fin 12) ∉ ({5} : Finset (Fin 12)) := by decide
   rw [original, relabelled]
   simp only [Finset.prod_insert distinct, Finset.prod_singleton]
-  change Model.SM.eikonalProp true (LC.dot wilsonDir (t.propMom 3 H.loops)) η * 1 =
-    Model.SM.eikonalProp true (LC.dot wilsonDir (t'.propMom (6 : Fin 12) H'.loops)) η * 1
+  change Model.SM.eikonalProp true (t.propMom 3 H.loops).plus η * 1 =
+    Model.SM.eikonalProp true (t'.propMom (6 : Fin 12) H'.loops).plus η * 1
   rw [hmom]
 
 /-- **[G.21]** A tree quark PDF with an eikonal cycle attached to the target

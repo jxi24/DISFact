@@ -1,7 +1,7 @@
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderBubble
-import DISFact.Assembly.BubblePairs
+import DISFact.Assembly.LowOrderChainBridge
 
 /-!
 # Open one-loop tasks: the H5 clause `dimReg` as a theorem ([R.15c])
@@ -79,36 +79,37 @@ theorem dimRegContinuity_lowOrder (ren : MSbarScheme th radialDimReg) (hren : re
     exact hs
   refine tendsto_term_lowOrder radialDimReg ren.ct T hk hΓ i x Q μr hu ?_
   intro R hR hroute hkin huv hct hhas hos
-  -- graph facts: no UV subtraction [R.15c.1.h38]; tree shape off the bubble [R.15c.1.h48]
   have huv0 : GE.uvSubsOf R = [] := uvSubsOf_eq_nil_of_lowOrder hk hΓ R
-  have hshape : G.PhotonBubble ∨ GE.hardShape R = .tree := by
-    by_cases hbub : G.PhotonBubble
-    · exact Or.inl hbub
-    · exact Or.inr (GE.hardShape_eq_tree_of_mem_disGraphs hk hΓ hbub R)
-  -- bubble [R.15c.1.h44]: the `d`-side is `0` [R.15c.1.h63]; open: the 4-d pre-integrand is `0`
-  -- (`Tr tᵃ = 0`, then [R.15c.1.h64]). Tree shapes: open, (a)–(d) of [R.15c.1.h22]
-  -- (B61, "Term by term")
-  suffices H : (G.PhotonBubble → ∀ L η, GE.preIntegrand u L η = 0) ∧ (GE.hardShape R = .tree →
-      Integrable (GE.termEval u) ∧
-        Tendsto (fun ε => GE.termEvalD radialDimReg u ε - termUVValueD (th := th) radialDimReg u ε)
-          (nhdsWithin 0 {0}ᶜ) (nhds (∫ ℓ, GE.termEval u ℓ))) from
-    hshape.elim (fun hbub => tendsto_term_photonBubble hk hΓ hbub (by rw [hkin]; rfl) hct hhas hos
-      (huv.trans huv0)
-      (GE.termEval_eq_zero_of_preIntegrand u (huv.trans huv0) (H.1 hbub))) H.2
-  refine ⟨fun hbub L η => ?_, ?_⟩
-  · -- bubble: `Tr tᵃ = 0` [R.15c.1.h82], gluon pair projections on gluon lines [R.15c.1.h84]
-    have hΓ' := hΓ
-    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ'
-    obtain ⟨hdis, hg⟩ := hΓ'
+  have hΓ' := hΓ
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ'
+  obtain ⟨hdis, hg⟩ := hΓ'
+  have hlow : G.gPower ≤ 1 := hg ▸ hk
+  have hpdf : u.kin.pdf = none := by rw [hkin]; rfl
+  by_cases hbub : G.PhotonBubble
+  · -- Bubble: `Tr tᵃ = 0` [R.15c.1.h82] and gluon projections on gluon lines [R.15c.1.h84].
+    refine tendsto_term_photonBubble hk hΓ hbub hpdf hct hhas hos (huv.trans huv0)
+      (GE.termEval_eq_zero_of_preIntegrand u (huv.trans huv0) fun L η => ?_)
     have hw := regionRemainderExpr_pairGluonWF th ren.ct T _ i x Q μr hR u hu
-    refine GE.preIntegrand_eq_zero_of_photonBubble hdis (hg ▸ hk) hbub u (by rw [hkin]; rfl)
+    refine GE.preIntegrand_eq_zero_of_photonBubble hdis hlow hbub u hpdf
       (fun hL hR' h => ?_) L η
     obtain ⟨h1, h2⟩ := hw hL hR' h
     have h1' : G.field hL = .gluon := h1
     have h2' : G.field hR' = .gluon := h2
     simp [h1', h2', FieldKind.quarkLike]
-  -- tree shapes: open, (a)–(d) of [R.15c.1.h22] (B61, "Term by term")
-  sorry
+  · have htree := GE.hardShape_eq_tree_of_mem_disGraphs hk hΓ hbub R
+    have hcoverage :
+        (u.pairProj = [] ∧ ∃ hss, GE.openChains u = some hss ∧
+          ∀ L η, GE.preIntegrandD u ⟨0, L, 0, true⟩ η 4 = GE.preIntegrand u L η) ∨
+          ∃ hs, GE.pairChain u = some hs := by
+      rcases regionRemainderExpr_pairProj_lowOrder th ren.ct T hdis hlow i x Q μr hR hu with
+        hbase | ⟨r, hl, hr, hp, hL, hR'⟩
+      · have hp : u.pairProj = [] := by rw [hbase]; rfl
+        obtain ⟨hss, hchains⟩ := GE.openChains_of_lowOrder hdis hlow hbub u hp hpdf
+        exact Or.inl ⟨hp, hss, hchains,
+          GE.preIntegrandD_four_eq_of_openChains hdis hlow hbub u hpdf hp hchains⟩
+      · exact Or.inr (GE.pairChain_of_region_lowOrder hdis hlow hbub r u hpdf hp hL hR')
+    -- The pair-projected bridge at d = 4 and the analytic limits of [R.15c.1.h22] remain.
+    sorry
 
 /-- **[R.15c.2]** The H5 clause `dimReg` for the one-loop counterterm graphs (`ctCurrent` at
 the photon vertex, `ctQuark` on the quark line; [GE.15d] with the Q-H1 rules). Trivial with

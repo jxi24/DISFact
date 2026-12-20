@@ -70,4 +70,21 @@ B67 | decided (B), Codex proposal approved | R.15a.3.p2h: current-counterterm ca
 B64 | open | N.U11 and N.E1 stop at four transverse slashes in the covariant-gauge vertex graph (off P5.1's path: Feynman gauge) | NOTES/blockers/B64.md
 B65 | decided (n)+(c); (n)+(c) check PASS; P4.d1.2: lead decision (B) implemented, P4.d1.2 proved | B62 (b) makes RG.11.d13c and R.15c.1.h21 false as stated; consequential support-lemma and p3.h2 changes need approval; (a)+(c) check: fails (H5 via nested T₀T₁V l⁺ endpoint; (c) breaks RG.T8/T10, P4.d1.2 proof) | NOTES/blockers/B65.md
 B66 | decided (A), implemented (codex-p2i) | R.15a.3.p2i first conjunct fails when a DIS relabelling reverses the target leg order; [G.29g] only exchanges identical same-side slots | NOTES/blockers/B66.md
-B68 | decided (a), lead | R.15a.3.p3 h4 (ii): k = 2 Keep classification into 12 skeletons (8 V/S + cut-line SE left/right x quark/antiquark); cut-line SE graphs contribute 0 by [GE.E27b] (h6m-h6p proved) | NOTES/blockers/B68.md
+B68 | decided (A) | P4 Born matching: the approximated handbag samples the target at x_N = 2x/(1+√(1+4x²m²/Q²)) ≠ x at finite Q (massive target, exact Q9 photon); decision (A) massless projectors in the hard part / (B) massive assembly + power bound | NOTES/blockers/B68.md
+B69 | decided (A) | B68 (A): four projected current-handbag integrability helpers bound the exact Nachtmann fraction, allowing Bjorken x = 1 where H3 does not imply measurability | NOTES/blockers/B69.md
+B70 | decided (A) | B68 (A) changes the projected current-counterterm hard trace; old projected pre-integrand statements keep the massive photon, cut slash and projector | NOTES/blockers/B70.md
+B71 | decided (A) | The generic flat current-vertex bridge [R.15c.1.h164] uses the massive projector in momentum mode even for leading-power terms | NOTES/blockers/B71.md
+R13 | work note | R.13 and R.14 PDF renormalization proofs and build checkpoint | NOTES/blockers/R13.md
+B72 | decided (B) | B70 projected closed forms preserve exact target momenta for canonical routes, but arbitrary routes may carry the projected photon through the target | NOTES/blockers/B72.md
+B73 | revisit (B77 C) | R.15c.1 per-term route: H3 allows nonintegrable zero-plus slices and an interior uncut-quark pole in the exact target-gluon term | NOTES/blockers/B73.md
+B74 | decided-work-open (A) | P4.h8: pdfChain discards all odd-degree targets at order one, and the projected DIS target gluon entry ignores its K mark | NOTES/blockers/B74.md
+B75 | revisit (B77 C) | R.15c.1 summed route: the 4D target-side residue can vanish under hrem while the d-extended sum retains the pole | NOTES/blockers/B75.md
+B76 | decided (A), implemented | P4.h8: separated Wilson plus from the Fourier measurement and aligned the quark poles; labelled matching blocked by B80 | NOTES/blockers/B76.md
+B77 | revisit (C) | R.15c.1: H3's interior Hölder bound allows the subtracted tree pole to diverge at the zero-plus boundary | NOTES/blockers/B77.md
+B78 | resolved (A) | Both [G.38.E63] premises and the scaleless proof use the actual Wilson plus component | NOTES/blockers/B78.md
+B80 | decided-work-open (A) | P4.h8: Wilson colour ordering and single-cut coordinate changes implemented, full Ward sum open | NOTES/blockers/B80.md
+B81 | decided-work-open (A) | P4.h8: shared side/species order implemented for the three-leg target, full Ward sum open | NOTES/blockers/B81.md
+B82 | decided (A′), implemented | P4.h8: H3 allows one-sided support at zero gluon plus; the Wilson imaginary-regulator integral diverges logarithmically | NOTES/blockers/B82.md
+B83 | decided (B), implemented (see B84) | H3.3: a bounded weight constant on every old interior margin can change the amplitude at zero gluon plus, violating B82 (A′) | NOTES/blockers/B83.md
+B84 | decided (A), implemented | H3.3 (B83 B): product proof needs the amplitude decay bound on the gluon-endpoint domain; extra premise hA added | NOTES/blockers/B84.md
+B85 | decided (a), lead | R.15a.3.p3 h4 (ii): k = 2 Keep classification into 12 skeletons (8 V/S + cut-line SE left/right x quark/antiquark); cut-line SE graphs contribute 0 by [GE.E27b] (h6m-h6p proved) | NOTES/blockers/B85.md

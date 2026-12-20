@@ -19,35 +19,6 @@ namespace CtGraphs
 
 open DISFact.GE
 
-/-- **[R.15a.3.p2j.h18]** [GE.E24g] of the metric Born line `c γ^μ v̸ γ_μ` plus a zero `l̸_T`
-term: `c (2 − d) v̸`. -/
-theorem flatMatD_metric_lT {Γ : CutGraph nf} (H : HardSplit Γ) (j : ℕ) (d c : ℂ)
-    (v : Fin 4 → ℂ) :
-    flatMatD H d [(c, [.idx j, .vec v, .idx j]), (0, [.idx j, .lT, .idx j])] =
-      (c * (2 - d)) • DiracModel4.γ v := by
-  have he : Chain.elimN d 3 (c, [Chain.Atom.idx j, .vec v, .idx j]) =
-      [(c * 2, [.vec v]), (c * -d, [.vec v])] := by
-    simp [Chain.elimN, Chain.pickLabel, List.filterMap, Chain.innermost, Chain.Atom.label?,
-      Chain.elimTerm, Chain.splitPair, Chain.splitAux, Chain.Atom.hasLabel, Chain.cpair,
-      Chain.cpairRev]
-  by_cases hc : c = 0 <;> cases hx : H.extra <;>
-    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
-      Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
-      Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, he, ← sub_smul,
-      mul_sub, ← sub_eq_add_neg, List.countP_cons]
-
-/-- **[R.15a.3.p2j.h19]** [GE.E24g] of the momenta Born line `c P̸ v̸ P̸` plus a zero `l̸_T` term. -/
-theorem flatMatD_momenta_lT {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ) (P v : Fin 4 → ℂ) :
-    flatMatD H d [(c, [.vec P, .vec v, .vec P]), (0, [.vec P, .lT, .vec P])] =
-      c • (DiracModel4.γ P * DiracModel4.γ v * DiracModel4.γ P) := by
-  by_cases hc : c = 0 <;> cases hx : H.extra <;>
-    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
-      Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
-      Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
-      Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,
-      Chain.innermost, Chain.Atom.label?, Chain.elimTerm, Chain.splitPair, Chain.splitAux,
-      Chain.Atom.hasLabel, Chain.cpair, Chain.cpairRev, Chain.splitLT, mul_assoc, List.findSome?_cons]
-
 /-- **[R.15a.3.p2j.h20]** [GE.E24g] of the metric line `c γ^μ v̸ γ_μ w̸ w̸` plus the zero `l̸_T`
 terms of the `ctQuark` handbag: `c (2 − d) v̸ w̸ w̸`. -/
 theorem flatMatD_metric_ct_lT {Γ : CutGraph nf} (H : HardSplit Γ) (j : ℕ) (d c : ℂ)
@@ -86,12 +57,6 @@ theorem flatMatD_momenta_ct_lT {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ)
       Chain.innermost, Chain.Atom.label?, Chain.elimTerm, Chain.splitPair, Chain.splitAux,
       Chain.Atom.hasLabel, Chain.cpair, Chain.cpairRev, Chain.splitLT, mul_assoc, List.findSome?_cons]
 
-/-- **[R.15a.3.p2j.h22] Photon matrix of the Born chain** in a photon mode [GE.E24b]: `(2 − d) v̸`
-(metric) or `P̸ v̸ P̸` (momenta), `v` the cut momentum. -/
-noncomputable def photonChainMat (d : ℂ) (P v : Fin 4 → ℂ) : PhotonMode → Matrix (Fin 4) (Fin 4) ℂ
-  | .metric => (2 - d) • DiracModel4.γ v
-  | .momenta => DiracModel4.γ P * DiracModel4.γ v * DiracModel4.γ P
-
 /-- **[R.15a.3.p2j.h23]** The open chain [GE.E24] of the left `ctCurrent` handbag. -/
 theorem openChain_ctCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
     (R : MomentumRouting (ctCurrentLeft f)) : openChain (Term.base k R) = some [0, 2, 4] := by
@@ -111,7 +76,7 @@ theorem chainMatTD_ctCurrentLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting 
     (μT : Fin 6 → Fin 4) :
     chainMatTD (Term.base k R) H η d pm [0, 2, 4] μT =
       ((k.charge f : ℂ) ^ 2) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -146,7 +111,7 @@ theorem chainMatTD_ctQuarkLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting (c
             Model.SM.feynmanDenom true
               (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ)
               η)) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -172,8 +137,8 @@ theorem chainMatTD_ctQuarkLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting (c
     simp only [div_eq_mul_inv]
     linear_combination (-(Complex.I ^ 2 - 1) * ((k.charge f : ℂ) ^ 2 * (2 - d) *
       (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) * (Model.SM.feynmanDenom true (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) η)⁻¹)) * Complex.I_sq
-  · refine congrArg (fun z : ℂ => z • (DiracModel4.γ (cvec k.T.P) *
-      (DiracModel4.γ (cvec ((Term.base k R).propMom 2 H.loops)) * DiracModel4.γ (cvec k.T.P)))) ?_
+  · refine congrArg (fun z : ℂ => z • (DiracModel4.γ (cvec k.projectorP) *
+      (DiracModel4.γ (cvec ((Term.base k R).propMom 2 H.loops)) * DiracModel4.γ (cvec k.projectorP)))) ?_
     simp only [div_eq_mul_inv]
     linear_combination (-(Complex.I ^ 2 - 1) * ((k.charge f : ℂ) ^ 2 *
       (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) * (Model.SM.feynmanDenom true (LC.dot ((Term.base k R).propMom 6 H.loops) ((Term.base k R).propMom 6 H.loops) : ℝ) η)⁻¹)) * Complex.I_sq
@@ -234,7 +199,7 @@ theorem chainMatTD_ctCurrentRight (f : Fin nf) (k : Kin nf) (R : MomentumRouting
     (μT : Fin 6 → Fin 4) :
     chainMatTD (Term.base k R) H η d pm [0, 2, 4] μT =
       ((k.charge f : ℂ) ^ 2) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -307,7 +272,7 @@ theorem chainMatTD_ctQuarkRight (f : Fin nf) (k : Kin nf) (R : MomentumRouting (
             Model.SM.feynmanDenom false
               (LC.dot ((Term.base k R).propMom 4 H.loops) ((Term.base k R).propMom 4 H.loops) : ℝ)
               η)) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl

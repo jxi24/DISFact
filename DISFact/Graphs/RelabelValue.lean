@@ -405,8 +405,10 @@ theorem routing_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (σV : Equiv
 /-- **[GE.E33ab.h1]** The canonical tree already lists its target legs left first. -/
 theorem targetFactorEdges_pdfTree {nf : ℕ} (b : Parton nf) (t : Term (pdfTree b)) :
     targetFactorEdges t 0 = [0, 1] := by
-  dsimp only [targetFactorEdges]
-  split <;> rfl
+  have h : (hList (pdfTree b) 0).length = 2 := rfl
+  simp only [targetFactorEdges, h, show ((2 : ℕ) == 3) = false from rfl,
+    Bool.false_eq_true, ite_false, beq_self_eq_true, Bool.or_true, ite_true]
+  rfl
 
 /-- **[GE.E33ab.v1]** An antisymmetric, source-free flow is zero on a bridge.
 The vertex set `S` is the component on the half-edge's side after deleting the bridge. -/
@@ -665,6 +667,50 @@ theorem hList_relabel_perm (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV))
     simp only [decide_eq_true_eq]
     have h3 : Γ.g.vtx z = v := by simpa using h
     exact (relabel_vtx Γ σV σH z).trans (congrArg σV h3)
+
+/-- **[GE.E11]** The three-leg ordering key is independent of half-edge labels. -/
+theorem targetLegOrderKey_relabel (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV))
+    (σH : Equiv.Perm (Fin Γ.g.nH)) (h : Fin Γ.g.nH) :
+    targetLegOrderKey (Γ := Γ.relabel σV σH) (σH h) = targetLegOrderKey h := by
+  simp only [targetLegOrderKey, relabel_pair, relabel_field, side_vtx_relabel]
+
+/-- **[GE.E11]** For a three-leg target with distinct side/species keys, the
+ordered slots are transported by any relabelling in either evaluator. -/
+theorem targetFactorEdges_relabel_three {Γ : CutGraph nf}
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH))
+    (t : Term Γ) (t' : Term (Γ.relabel σV σH)) (vT : Fin Γ.g.nV)
+    (hlen : (hList Γ vT).length = 3)
+    (hkey : ∀ a ∈ hList Γ vT, ∀ b ∈ hList Γ vT,
+      targetLegOrderKey a = targetLegOrderKey b → a = b) :
+    targetFactorEdges t' (σV vT) = (targetFactorEdges t vT).map σH := by
+  have hp := hList_relabel_perm Γ σV σH vT
+  have hlen' : (hList (Γ.relabel σV σH) (σV vT)).length = 3 := by
+    exact hp.length_eq.trans ((List.length_map (as := hList Γ vT) σH).trans hlen)
+  simp only [targetFactorEdges, hlen, hlen', beq_self_eq_true, ite_true]
+  let le {G : CutGraph nf} (a b : Fin G.g.nH) : Bool :=
+    decide (targetLegOrderKey (Γ := G) a ≤ targetLegOrderKey b)
+  have sorted {G : CutGraph nf} (xs : List (Fin G.g.nH)) :
+      (xs.mergeSort (le (G := G))).Pairwise (fun a b => le (G := G) a b = true) := by
+    apply List.pairwise_mergeSort
+    · intro a b c
+      simp only [le, decide_eq_true_eq]
+      exact le_trans
+    · intro a b
+      simp only [le, Bool.or_eq_true, decide_eq_true_eq]
+      exact le_total _ _
+  refine List.Perm.eq_of_pairwise (le := fun a b => le (G := Γ.relabel σV σH) a b = true)
+    ?_ (sorted _) (List.pairwise_map.mpr ?_) ?_
+  · intro a b ha hb hab hba
+    obtain ⟨a, rfl⟩ := σH.surjective a
+    obtain ⟨b', hb', rfl⟩ := List.mem_map.mp hb
+    have ha' : a ∈ hList Γ vT := by
+      obtain ⟨a', ha', he⟩ := List.mem_map.mp (hp.mem_iff.mp (List.mem_mergeSort.mp ha))
+      exact (σH.injective he) ▸ ha'
+    simp only [le, decide_eq_true_eq, targetLegOrderKey_relabel] at hab hba
+    exact congrArg σH (hkey a ha' b' (List.mem_mergeSort.mp hb') (le_antisymm hab hba))
+  · exact (sorted (hList Γ vT)).imp fun h => by
+      simpa only [le, targetLegOrderKey_relabel] using h
+  · exact (List.mergeSort_perm _ _).trans (hp.trans ((List.mergeSort_perm _ _).map σH).symm)
 
 
 end GE

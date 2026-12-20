@@ -1,7 +1,7 @@
 import DISFact.Assembly.UVClassify
 
 /-!
-# Two-tadpole exclusion for the `k = 2` UV classification (B62 (b), B68 (a))
+# Two-tadpole exclusion for the `k = 2` UV classification (B62 (b), B85 (a))
 
 [R.15a.3.p3.h6s]–[R.15a.3.p3.h6t]: the coordinate half-edges of a momentum routing and the
 count of the half-edges outside them (`2 nV − 2`, the lines of a spanning tree); with it, the
@@ -263,7 +263,7 @@ theorem GE.not_both_coordSet {Γ : CutGraph nf} (hD : Γ.IsDIS) (R : GE.Momentum
   · exact hts h
   · exact GE.pair_vtx_ne_of_two hD hvt hH hs ht (by rw [← h]; exact ht)
 
-/-- **[R.15a.3.p3.h6t] No two-tadpole shape** (B62 (b), step 1; B68 (a)): in the setting of
+/-- **[R.15a.3.p3.h6t] No two-tadpole shape** (B62 (b), step 1; B85 (a)): in the setting of
 [R.15a.3.p3.h6r], a self-energy entry forces `w₁` to be a `qqg` vertex. Otherwise ([R.15a.3.p3.h6r])
 the entry loop runs through a self-line at each of `w₁`, `w₂`; their third legs carry no loop and
 end at the target (not at a current: no gluon slot; not at each other: [R.15a.3.p3.h4l]). At most
@@ -575,7 +575,7 @@ theorem GE.legs_of_three {Γ : CutGraph nf} (R : GE.MomentumRouting Γ) {w : Fin
   · have hc := R.cons_loop w
     rwa [← hEq, Finset.sum_insert hnm, Finset.sum_pair hby] at hc
 
-/-- **[R.15a.3.p3.h6v] No vertex-entry tadpole** (B62 (b), step 1; B68 (a)): in the setting of
+/-- **[R.15a.3.p3.h6v] No vertex-entry tadpole** (B62 (b), step 1; B85 (a)): in the setting of
 [R.15a.3.p3.h6q], a vertex entry forces `w₁` to be a `qqg` vertex. Otherwise the current `c` of
 [R.15a.3.p3.h6q] has both legs on the loop with both lines ending at `w₂` (not at `w₁`, which has
 no quark slot), so the loop meets `w₁` in a self-line; the third legs carry no loop and end at the

@@ -13,7 +13,7 @@ with a [GE.19a] entry is a labelling of a `V`/`S` skeleton": the no-counterterm 
 
 The self-energy on the cut photon-to-photon line ([R.15a.3.p3.h6a], [R.15a.3.p3.h6b]) is a `Keep`
 graph of `disGraphs nf 2` with a self-energy entry that is none of the eight skeletons of
-`UVSkeleton.lean` (B68): its value is `0` by the LSZ amputation [GE.E27b], but it is in the set.
+`UVSkeleton.lean` (B85): its value is `0` by the LSZ amputation [GE.E27b], but it is in the set.
 -/
 
 namespace DISFact
@@ -22,7 +22,7 @@ variable {nf : ℕ}
 
 namespace CtGraphs
 
-/-- **[R.15a.3.p3.h6a] Self-energy on the cut line, left of the cut** (B68) for flavor `f`: the quark
+/-- **[R.15a.3.p3.h6a] Self-energy on the cut line, left of the cut** (B85) for flavor `f`: the quark
 line runs target → `1` (left current) → `3` → `4` → `2` (right current, across the cut `4`–`2`) →
 target, with the gluon `3`–`4`. Vertices and half-edge order as in [R.15a.3.p3.h4s]. -/
 abbrev selfEnergyCutLeft (f : Fin nf) : CutGraph nf where
@@ -37,7 +37,7 @@ abbrev selfEnergyCutLeft (f : Fin nf) : CutGraph nf where
         .quark f, .antiquark f, .gluon, .quark f, .antiquark f] }
   side := ![true, true, false, true, true]
 
-/-- **[R.15a.3.p3.h6b] Self-energy on the cut line, right of the cut** (B68): [R.15a.3.p3.h6a] with
+/-- **[R.15a.3.p3.h6b] Self-energy on the cut line, right of the cut** (B85): [R.15a.3.p3.h6a] with
 the self-energy vertices `3`, `4` on the right (the cut is `1`–`3`). -/
 abbrev selfEnergyCutRight (f : Fin nf) : CutGraph nf :=
   { selfEnergyCutLeft f with side := ![true, true, false, false, false] }
@@ -621,14 +621,14 @@ theorem GE.selfEnergy_tadpoles_of_not_qqg {Γ : CutGraph nf} (hΓ : Γ ∈ disGr
 
 namespace CtGraphs
 
-/-- **[R.15a.3.p3.h6m] Antiquark-flow cut-line self-energy, left** (B68 option (a)) for flavor `f`:
+/-- **[R.15a.3.p3.h6m] Antiquark-flow cut-line self-energy, left** (B85 option (a)) for flavor `f`:
 [R.15a.3.p3.h6a] with every field replaced by its `dual` (same vertices, pairing and sides), as
 [R.15a.3.p3.h4z1]. -/
 abbrev antiSelfEnergyCutLeft (f : Fin nf) : CutGraph nf :=
   ⟨{ (selfEnergyCutLeft f).g with field := fun h => ((selfEnergyCutLeft f).g.field h).dual },
     (selfEnergyCutLeft f).side⟩
 
-/-- **[R.15a.3.p3.h6n] Antiquark-flow cut-line self-energy, right** (B68 option (a)) for flavor
+/-- **[R.15a.3.p3.h6n] Antiquark-flow cut-line self-energy, right** (B85 option (a)) for flavor
 `f`: [R.15a.3.p3.h6b] with every field replaced by its `dual` (same vertices, pairing and sides). -/
 abbrev antiSelfEnergyCutRight (f : Fin nf) : CutGraph nf :=
   ⟨{ (selfEnergyCutRight f).g with field := fun h => ((selfEnergyCutRight f).g.field h).dual },
@@ -784,7 +784,7 @@ theorem onShellInsertion_antiSelfEnergyCutRight (f : Fin nf) (t : Term (antiSelf
       VertexKind.photonFlavor] at e3 e4 p4 p6 p7
     omega
 
-/-- **[R.15a.3.p3.h6p] The cut-line self-energy graphs contribute `0`** (B68 option (a), as
+/-- **[R.15a.3.p3.h6p] The cut-line self-energy graphs contribute `0`** (B85 option (a), as
 [R.15a.3.p2h.h2]): for any labelling `G.relabel σV σH` of one of the four cut-line self-energy
 skeletons [R.15a.3.p3.h6a], [R.15a.3.p3.h6b], [R.15a.3.p3.h6m], [R.15a.3.p3.h6n], every term is an
 on-shell insertion [GE.E27b] ([R.15a.3.p3.h6o1]–[R.15a.3.p3.h6o4], [R.15a.3.p2i.h3]), so the graph

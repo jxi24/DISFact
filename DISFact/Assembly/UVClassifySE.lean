@@ -8,7 +8,7 @@ The self-energy analogue of the vertex classification of `UVClassifyLabel.lean`:
 target `u` and the two currents, into a 5-cycle ([R.15a.3.p3.h7w8]); the fields along the cycle are
 one quark or antiquark field ([R.15a.3.p3.h7w6]); the 8 self-energy skeletons follow from the
 `_of_adj'` lemmas ([R.15a.3.p3.h7w9]). [R.15a.3.p3.h7w11] `GE.selfEnergy_classify`;
-[R.15a.3.p3.h7w12] `GE.entry_classify`: the 12 `Keep` skeletons at `k = 2` (B68 (a)).
+[R.15a.3.p3.h7w12] `GE.entry_classify`: the 12 `Keep` skeletons at `k = 2` (B85 (a)).
 -/
 
 namespace DISFact.CtGraphs
@@ -525,7 +525,7 @@ theorem GE.selfEnergy_classify_core {Γ : CutGraph nf} (hD : Γ.IsDIS) (R : GE.M
 /-- **[R.15a.3.p3.h7w11] Self-energy entries at `k = 2`** (B62 (b), h4 (ii), as
 [R.15a.3.p3.h7v]): a `Keep` graph in `disGraphs nf 2` without counterterm vertices with a
 self-energy entry is a labelling of one of the 8 self-energy skeletons, the 4 cut-line ones
-included (B68 (a)) ([R.15a.3.p3.h6x], [R.15a.3.p3.h6y3], [R.15a.3.p3.h6y8], [R.15a.3.p3.h6y5],
+included (B85 (a)) ([R.15a.3.p3.h6x], [R.15a.3.p3.h6y3], [R.15a.3.p3.h6y8], [R.15a.3.p3.h6y5],
 [R.15a.3.p3.h7w10]). -/
 theorem GE.selfEnergy_classify {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
     (hct : ∀ v, (Γ.g.kind v).ctOrder = none) (hkeep : Keep Γ) (R : GE.MomentumRouting Γ)
@@ -567,7 +567,7 @@ theorem GE.selfEnergy_classify {Γ : CutGraph nf} (hΓ : Γ ∈ disGraphs nf 2)
   exact GE.selfEnergy_classify_core hD R hup huq hpq h1u h1p h1q h2u h2p h2q h12 cover ku kp kq k₁
     k₂ su sp sq s12 htgt hcard hγ₁ fγ₁ hγ₂ fγ₂ hγ hx₁ hx₂ hx xγ₁ xγ₂
 
-/-- **[R.15a.3.p3.h7w12] Classification of the `k = 2` entries** (B62 (b), h4 (ii), B68 (a)): a
+/-- **[R.15a.3.p3.h7w12] Classification of the `k = 2` entries** (B62 (b), h4 (ii), B85 (a)): a
 `Keep` graph in `disGraphs nf 2` without counterterm vertices with a vertex or self-energy entry
 is a labelling of one of the 12 `Keep` skeletons: the 4 vertex skeletons ([R.15a.3.p3.h7v]) or
 the 8 self-energy skeletons, the 4 cut-line ones included ([R.15a.3.p3.h7w11]). -/

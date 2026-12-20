@@ -269,7 +269,7 @@ theorem chainMatTD_four_tree (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (pm : Ph
 
 /-- **[R.15c.1.h164] Photon vertex, flat side:** the value [R.15c.1.h152] of the vertex line
 [GE.E24c] at a `current f` vertex is `c γ(x)` with the side-conjugated coupling `c` of `+i e Q_f`
-(`e = 1`) and `x` the photon label's vector (metric mode) or `P` (momentum mode). -/
+(`e = 1`) and `x` the photon label's vector (metric mode) or `t.kin.projectorP` (momentum mode). -/
 theorem fval0_vertexLineD_current (y : ℕ → Fin 4 → ℂ) (t : Term Γ) (pm : PhotonMode)
     (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) {v : Fin Γ.g.nV} {f : Fin nf}
     (hv : Γ.g.kind v = .current f) :
@@ -277,7 +277,7 @@ theorem fval0_vertexLineD_current (y : ℕ → Fin 4 → ℂ) (t : Term Γ) (pm 
       Chain.sideConj (Γ.side v) (Complex.I * 1 * (t.kin.charge f : ℂ)) •
         DiracModel4.γ (match pm with
           | .metric => y Γ.g.nH
-          | .momenta => cvec t.kin.T.P) := by
+          | .momenta => cvec t.kin.projectorP) := by
   cases pm <;>
     simp [vertexLineD, hv, Model.SM.lineRule, fval0, fsum, fsmul, wordEnv, Atom.vecOf, rules_γ]
 

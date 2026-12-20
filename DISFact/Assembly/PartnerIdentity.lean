@@ -16,11 +16,53 @@ variable {nf : ℕ}
 
 namespace CtGraphs
 
-/-- **[R.15a.3.p2j.h1]** A graph whose vertices are told apart by (kind, side) and whose
-half-edges by (vertex, species) has `nV! · nH!` labellings. -/
-theorem card_labellings_of_rigid (Γ₀ : CutGraph nf)
+section
+
+open _root_.DISFact.GE
+
+/-- **[R.15a.3.p2j.h18]** [GE.E24g] of the metric Born line `c γ^μ v̸ γ_μ` plus a zero `l̸_T`
+term: `c (2 − d) v̸`. -/
+theorem flatMatD_metric_lT {Γ : CutGraph nf} (H : HardSplit Γ) (j : ℕ) (d c : ℂ)
+    (v : Fin 4 → ℂ) :
+    flatMatD H d [(c, [.idx j, .vec v, .idx j]), (0, [.idx j, .lT, .idx j])] =
+      (c * (2 - d)) • DiracModel4.γ v := by
+  have he : Chain.elimN d 3 (c, [Chain.Atom.idx j, .vec v, .idx j]) =
+      [(c * 2, [.vec v]), (c * -d, [.vec v])] := by
+    simp [Chain.elimN, Chain.pickLabel, List.filterMap, Chain.innermost, Chain.Atom.label?,
+      Chain.elimTerm, Chain.splitPair, Chain.splitAux, Chain.Atom.hasLabel, Chain.cpair,
+      Chain.cpairRev]
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+      Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
+      Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, he, ← sub_smul,
+      mul_sub, ← sub_eq_add_neg, List.countP_cons]
+
+/-- **[R.15a.3.p2j.h19]** [GE.E24g] of the momenta Born line `c P̸ v̸ P̸` plus a zero `l̸_T` term. -/
+theorem flatMatD_momenta_lT {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ) (P v : Fin 4 → ℂ) :
+    flatMatD H d [(c, [.vec P, .vec v, .vec P]), (0, [.vec P, .lT, .vec P])] =
+      c • (DiracModel4.γ P * DiracModel4.γ v * DiracModel4.γ P) := by
+  by_cases hc : c = 0 <;> cases hx : H.extra <;>
+    simp [flatMatD, hc, hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
+      Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
+      Chain.DiracWord.prod, Chain.rules_γ, Chain.Atom.isLT, Chain.LPoly.zeroW, List.countP_cons,
+      Chain.splitLT2, Chain.freshLabel, Chain.elimN, Chain.pickLabel, List.filterMap,
+      Chain.innermost, Chain.Atom.label?, Chain.elimTerm, Chain.splitPair, Chain.splitAux,
+      Chain.Atom.hasLabel, Chain.cpair, Chain.cpairRev, Chain.splitLT, mul_assoc, List.findSome?_cons]
+
+/-- **[R.15a.3.p2j.h22] Photon matrix of the Born chain** in a photon mode [GE.E24b]: `(2 − d) v̸`
+(metric) or `P̸ v̸ P̸` (momenta), `v` the cut momentum. -/
+noncomputable def photonChainMat (d : ℂ) (P v : Fin 4 → ℂ) : PhotonMode → Matrix (Fin 4) (Fin 4) ℂ
+  | .metric => (2 - d) • DiracModel4.γ v
+  | .momenta => DiracModel4.γ P * DiracModel4.γ v * DiracModel4.γ P
+
+end
+
+/-- **[P4.h8.h3]** A graph with vertices distinguished by kind and cut side, and
+half-edges distinguished by both endpoints and species, has `nV! · nH!` labellings. -/
+theorem card_labellings_of_rigid_incidence (Γ₀ : CutGraph nf)
     (hV : ∀ v w, Γ₀.g.kind v = Γ₀.g.kind w → Γ₀.side v = Γ₀.side w → v = w)
-    (hH : ∀ a b, Γ₀.g.vtx a = Γ₀.g.vtx b → Γ₀.g.field a = Γ₀.g.field b → a = b) :
+    (hH : ∀ a b, Γ₀.g.vtx a = Γ₀.g.vtx b →
+      Γ₀.g.vtx (Γ₀.g.pair a) = Γ₀.g.vtx (Γ₀.g.pair b) → Γ₀.g.field a = Γ₀.g.field b → a = b) :
     (labellings Γ₀).card = Nat.factorial Γ₀.g.nV * Nat.factorial Γ₀.g.nH := by
   have inj : Function.Injective
       fun σ : Equiv.Perm (Fin Γ₀.g.nV) × Equiv.Perm (Fin Γ₀.g.nH) => Γ₀.relabel σ.1 σ.2 := by
@@ -29,7 +71,8 @@ theorem card_labellings_of_rigid (Γ₀ : CutGraph nf)
     have hv := congrArg (fun Γ' : CutGraph nf => fun n : ℕ =>
       if h : n < Γ'.g.nV then some (Γ'.g.kind ⟨n, h⟩, Γ'.side ⟨n, h⟩) else none) heq
     have hh := congrArg (fun Γ' : CutGraph nf => fun n : ℕ =>
-      if h : n < Γ'.g.nH then some ((Γ'.g.vtx ⟨n, h⟩ : ℕ), Γ'.g.field ⟨n, h⟩) else none) heq
+      if h : n < Γ'.g.nH then some ((Γ'.g.vtx ⟨n, h⟩ : ℕ),
+        (Γ'.g.vtx (Γ'.g.pair ⟨n, h⟩) : ℕ), Γ'.g.field ⟨n, h⟩) else none) heq
     have hV' : σV.symm = τV.symm := by
       ext u
       have hu : (u : ℕ) < Γ₀.g.nV := u.isLt
@@ -45,13 +88,21 @@ theorem card_labellings_of_rigid (Γ₀ : CutGraph nf)
       have hu : (h : ℕ) < Γ₀.g.nH := h.isLt
       have := congrFun hh h.val
       simp only [CutGraph.relabel, hu, ↓reduceDIte, Fin.eta, Option.some.injEq,
-        Prod.mk.injEq, Fin.val_inj, EmbeddingLike.apply_eq_iff_eq] at this
-      exact congrArg Fin.val (hH _ _ this.1 this.2)
+        Prod.mk.injEq, Equiv.symm_apply_apply, Fin.val_inj, EmbeddingLike.apply_eq_iff_eq] at this
+      exact congrArg Fin.val (hH _ _ this.1 this.2.1 this.2.2)
     have hσH : σH = τH := by
       rw [← σH.symm_symm, hH', τH.symm_symm]
     rw [hσH]
   rw [labellings, Finset.card_image_of_injective _ inj, Finset.card_univ, Fintype.card_prod,
     Fintype.card_perm, Fintype.card_perm, Fintype.card_fin, Fintype.card_fin]
+
+/-- **[R.15a.3.p2j.h1]** A graph whose vertices are told apart by (kind, side) and whose
+half-edges by (vertex, species) has `nV! · nH!` labellings. -/
+theorem card_labellings_of_rigid (Γ₀ : CutGraph nf)
+    (hV : ∀ v w, Γ₀.g.kind v = Γ₀.g.kind w → Γ₀.side v = Γ₀.side w → v = w)
+    (hH : ∀ a b, Γ₀.g.vtx a = Γ₀.g.vtx b → Γ₀.g.field a = Γ₀.g.field b → a = b) :
+    (labellings Γ₀).card = Nat.factorial Γ₀.g.nV * Nat.factorial Γ₀.g.nH :=
+  card_labellings_of_rigid_incidence Γ₀ hV (fun a b hv _ hf => hH a b hv hf)
 
 /-- **[R.15a.3.p2j.h2]** Each counterterm handbag has `nV! · nH!` labellings (no nontrivial
 automorphism). -/

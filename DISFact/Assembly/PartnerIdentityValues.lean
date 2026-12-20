@@ -110,11 +110,11 @@ theorem preIntegrandD_ctQuarkLeft_target (f : Fin nf) (k : Kin nf) (hk : k.pdf =
       (fun v => (ctQuarkLeft f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hM : ∀ pm μT, pairHardMatD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))) H η d pm [0, 6, 2, 4] μT = 0 :=
+      (onShellHard (momProj {0} (Term.base k R))))).factorTerm H η d pm [0, 6, 2, 4] μT = 0 :=
     fun pm μT => pairHardMatD_ctQuarkLeft_eq_zero f _ rfl H hH
-      (dot_propMom_six_ctQuarkLeft f k R hq H.loops)
+      (dot_propMom_six_ctQuarkLeft f (factorKin k) R hq H.loops)
       (Term.vertexMom_eq_propMom _ 6 (by simp [addPair, kGluonsExcept, onShellHard, momProj,
-        Term.base]) H.loops) η d pm μT
+        Term.base, Term.factorTerm]) H.loops) η d pm μT
   rw [preIntegrandD_eq_PPD _ hk (List.cons_ne_nil _ _)]
   unfold preIntegrandPPD
   rw [hch, hfind]
@@ -308,10 +308,10 @@ theorem preIntegrandD_ctQuarkRight_target (f : Fin nf) (k : Kin nf) (hk : k.pdf 
       (fun v => (ctQuarkRight f).g.kind v == .target) = some 0 := by
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hM : ∀ pm μT, pairHardMatD (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))) H η d pm [0, 2, 4, 6] μT = 0 :=
+      (onShellHard (momProj {0} (Term.base k R))))).factorTerm H η d pm [0, 2, 4, 6] μT = 0 :=
     fun pm μT => pairHardMatD_ctQuarkRight_eq_zero f _ rfl H hH
-      (propMom_four_ctQuarkRight f k R hq H.loops).1
-      (propMom_four_ctQuarkRight f k R hq H.loops).2 η d pm μT
+      (propMom_four_ctQuarkRight f (factorKin k) R hq H.loops).1
+      (propMom_four_ctQuarkRight f (factorKin k) R hq H.loops).2 η d pm μT
   rw [preIntegrandD_eq_PPD _ hk (List.cons_ne_nil _ _)]
   unfold preIntegrandPPD
   rw [hch, hfind]

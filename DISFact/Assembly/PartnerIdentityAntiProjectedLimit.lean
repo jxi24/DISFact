@@ -135,14 +135,14 @@ theorem partner_sum_projected_anti_left_of {th : QCDTheory} (D : DimReg) (ct : C
     (hi : Integrable (fun ℓ' => termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base (disKin th ct T i x Q μ) R'))))) false 0 0 ℓ' 0 ε))
     (hg : Measurable fun ℓ : LoopMomenta (antiCtQuarkLeft f) =>
-      LC.dot ((antiPairTermLeft f (disKin th ct T i x Q μ) R).propMom 3
+      LC.dot ((antiPairTermLeft f (disKin th ct T i x Q μ) R).factorTerm.propMom 3
           (hardMap (antiPairTermLeft f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1)
-        ((antiPairTermLeft f (disKin th ct T i x Q μ) R).propMom 3
+        ((antiPairTermLeft f (disKin th ct T i x Q μ) R).factorTerm.propMom 3
           (hardMap (antiPairTermLeft f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1))
     (h0 : ∀ᵐ ℓ : LoopMomenta (antiCtQuarkLeft f),
-      LC.dot ((antiPairTermLeft f (disKin th ct T i x Q μ) R).propMom 3
+      LC.dot ((antiPairTermLeft f (disKin th ct T i x Q μ) R).factorTerm.propMom 3
           (hardMap (antiPairTermLeft f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1)
-        ((antiPairTermLeft f (disKin th ct T i x Q μ) R).propMom 3
+        ((antiPairTermLeft f (disKin th ct T i x Q μ) R).factorTerm.propMom 3
           (hardMap (antiPairTermLeft f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1) ≠ 0) :
     ((labellings (antiCtCurrentLeft f)).card : ℂ) *
         evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
@@ -175,7 +175,7 @@ theorem partner_sum_projected_anti_left_of {th : QCDTheory} (D : DimReg) (ct : C
     termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η ε with hF
   set V : LoopMomenta (antiCtQuarkLeft f) → LC := fun ℓ =>
-    (antiPairTermLeft f k R).propMom 3 (hardMap (antiPairTermLeft f k R) 0 0 ℓ 0).1 with hV
+    (antiPairTermLeft f k R).factorTerm.propMom 3 (hardMap (antiPairTermLeft f k R) 0 0 ℓ 0).1 with hV
   set c : ℂ := (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8)
     with hc
   set e : LoopMomenta (antiCtQuarkLeft f) → LoopMomenta (antiCtCurrentLeft f) :=
@@ -228,8 +228,8 @@ of the projected target momentum. -/
 theorem projLeg_hardMap_antiPairTermLeft (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (antiCtQuarkLeft f)) (hR : routing (antiCtQuarkLeft f) = some R)
     (hq : k.q.perp = 0) (ℓ : LoopMomenta (antiCtQuarkLeft f)) :
-    (antiPairTermLeft f k R).propMom 3 (hardMap (antiPairTermLeft f k R) 0 0 ℓ 0).1 =
-      lcNeg ⟨-k.q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
+    (antiPairTermLeft f k R).factorTerm.propMom 3 (hardMap (antiPairTermLeft f k R) 0 0 ℓ 0).1 =
+      lcNeg ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
   have hj := loop_eq_of_loops_one (Γ := antiCtQuarkLeft f) (by simp [FGraph.loops])
   set j0 : Fin (antiCtQuarkLeft f).g.loops := ⟨0, by simp [FGraph.loops]⟩
   obtain ⟨-, -, C3, Q3, C6, Q6⟩ := coeff_ctQuarkLeft f (routingOfDualFields (ctQuarkLeft f) R)
@@ -250,8 +250,9 @@ theorem projLeg_hardMap_antiPairTermLeft (f : Fin nf) (k : Kin nf)
     rw [plusCoeff_antiPairTermLeft]; exact_mod_cast hne
   obtain ⟨i, hi⟩ := hardCut_isSome_of_oneCut (antiPairTermLeft f k R) 2
     (cut_data_antiCtQuark f).2.2.1 j0 hα
-  have h6 : ∀ L, (antiPairTermLeft f k R).propMom 3 L = lcNeg (lineMomentum R k.q 6 L) := by
-    intro L
+  have h6k : ∀ (k : Kin nf) L, (antiPairTermLeft f k R).propMom 3 L =
+      lcNeg (lineMomentum R k.q 6 L) := by
+    intro k L
     have e2 : (antiPairTermLeft f k R).propMom 3 L = (Term.base k R).propMom 3 L := by
       simp only [Term.propMom, momProj, addPair, kGluonsExcept, onShellHard]
       split_ifs with hc
@@ -263,6 +264,15 @@ theorem projLeg_hardMap_antiPairTermLeft (f : Fin nf) (k : Kin nf)
     · intro j
       exact congrFun (R.pair_loop (6 : Fin 8)) j
     · exact R.pair_q (6 : Fin 8)
+  have h6 : ∀ L, (antiPairTermLeft f k R).factorTerm.propMom 3 L =
+      lcNeg (lineMomentum R k.q 6 L) := by
+    intro L
+    rw [show (antiPairTermLeft f k R).factorTerm = antiPairTermLeft f (factorKin k) R from rfl, h6k]
+    simp [lineMomentum, lcZsmul, Q6, Q3, hq2]
+  have hP2 : ∀ L, (antiPairTermLeft f k R).factorTerm.propMom 2 L =
+      lineMomentum R (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) :=
+    fun L => propMom_two_antiPairTermLeft f (factorKin k) R L
+  have hqF : (factorKin k).q.perp = 0 := rfl
   have hasm := lineMomentum_assembleD_of_oneCut (antiPairTermLeft f k R) 2 j0 (hj · j0)
     (cut_data_antiCtQuark f).2.2.1 (by rw [hr]; exact hne)
     (by rw [hr]; exact (eikCoord_antiCtHandbags f).2.2.1 R j0) 0 ℓ 0
@@ -271,13 +281,13 @@ theorem projLeg_hardMap_antiPairTermLeft (f : Fin nf) (k : Kin nf)
   rw [← hasm, h6]
   unfold hardMap
   simp only [hardPlus_antiPairTermLeft f k R j0, hi, cutReps_get_of_oneCut 2
-    (cut_data_antiCtQuark f).2.2.1, propMom_two_antiPairTermLeft, plusCoeff_antiPairTermLeft]
+    (cut_data_antiCtQuark f).2.2.1, hP2, propMom_two_antiPairTermLeft, plusCoeff_antiPairTermLeft]
   have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin (antiCtQuarkLeft f).g.loops → M),
       ∑ x, g x = g j0 :=
     fun _ _ g => Fintype.sum_eq_single j0 (fun x h => (h (hj x j0)).elim)
   apply congrArg lcNeg
   simp only [lineMomentum, lcAdd, zlin, lcZsmul, hs, Function.update_self, LC.mk.injEq, C6 j0,
-    C3 j0, Q6, Q3, hq2, hq]
+    C3 j0, Q6, Q3, hq2, hq, hqF]
   rcases ha with h | h <;> simp [h]
 
 /-- **[R.15a.3.p2m.h127]** The projected cancellation with the slice conditions discharged. -/
@@ -307,7 +317,13 @@ theorem partner_sum_projected_anti_left_of_integrable {th : QCDTheory} (D : DimR
   set q := (disKin th ct T i x Q μ).q with hqdef
   have hqT : q.perp = 0 := rfl
   have hqm : q.minus ≠ 0 := disKin_q_minus_ne_zero ct T i μ hx hQ
-  have hc0 : -q.plus ≠ 0 := neg_ne_zero.mpr (disKin_q_plus_neg ct T i Q μ hx).ne
+  have hc0 : -(factorKin (disKin th ct T i x Q μ)).q.plus ≠ 0 := by
+    have hzero : xNachtmann 0 x Q = x := by norm_num [xNachtmann]
+    have hplus : -(factorKin (disKin th ct T i x Q μ)).q.plus = x * T.Pplus := by
+      first
+        | (show -(-(xNachtmann 0 x Q * T.Pplus)) = x * T.Pplus; rw [neg_neg, hzero])
+        | simp [Kin.q, photonMom, hzero, disKin]
+    rw [hplus]; exact (mul_pos hx T.Pplus_pos).ne'
   have hm : Measurable fun ℓ : LoopMomenta (antiCtQuarkLeft f) => lfMom R q 2 ℓ := by
     rw [show (fun ℓ : LoopMomenta (antiCtQuarkLeft f) => lfMom R q 2 ℓ) = fun ℓ =>
       (R.loopCoeff 2 j0 : ℝ) • ℓ j0 + (R.qCoeff 2 : ℝ) • (q.plus, q.perp) from
@@ -315,9 +331,9 @@ theorem partner_sum_projected_anti_left_of_integrable {th : QCDTheory} (D : DimR
     fun_prop
   refine partner_sum_projected_anti_left_of D ct T f i x Q μ ε hw hR hR' j0 j0' hi ?_ ?_
   · simp only [projLeg_hardMap_antiPairTermLeft f _ R hR hqT, dot_lcNeg_self]
-    exact (measurable_projLeg_sq q (-q.plus)).comp hm
+    exact (measurable_projLeg_sq q (-(factorKin (disKin th ct T i x Q μ)).q.plus)).comp hm
   · simp only [projLeg_hardMap_antiPairTermLeft f _ R hR hqT, dot_lcNeg_self]
-    exact ae_projLeg_sq_ne_zero R q hqT hqm (-q.plus) hc0 2 j0 (hj · j0) hne
+    exact ae_projLeg_sq_ne_zero R q hqT hqm (-(factorKin (disKin th ct T i x Q μ)).q.plus) hc0 2 j0 (hj · j0) hne
 
 /-- **[R.15a.3.p2m.h128]** The routed current-counterterm cut carries the photon momentum once. -/
 theorem qCoeff_two_antiCtCurrentRight (f : Fin nf) (R : MomentumRouting (antiCtCurrentRight f))
@@ -439,14 +455,14 @@ theorem partner_sum_projected_anti_right_of {th : QCDTheory} (D : DimReg) (ct : 
     (hi : Integrable (fun ℓ' => termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
         (onShellHard (momProj {0} (Term.base (disKin th ct T i x Q μ) R'))))) false 0 0 ℓ' 0 ε))
     (hg : Measurable fun ℓ : LoopMomenta (antiCtQuarkRight f) =>
-      LC.dot ((antiPairTermRight f (disKin th ct T i x Q μ) R).propMom 7
+      LC.dot ((antiPairTermRight f (disKin th ct T i x Q μ) R).factorTerm.propMom 7
           (hardMap (antiPairTermRight f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1)
-        ((antiPairTermRight f (disKin th ct T i x Q μ) R).propMom 7
+        ((antiPairTermRight f (disKin th ct T i x Q μ) R).factorTerm.propMom 7
           (hardMap (antiPairTermRight f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1))
     (h0 : ∀ᵐ ℓ : LoopMomenta (antiCtQuarkRight f),
-      LC.dot ((antiPairTermRight f (disKin th ct T i x Q μ) R).propMom 7
+      LC.dot ((antiPairTermRight f (disKin th ct T i x Q μ) R).factorTerm.propMom 7
           (hardMap (antiPairTermRight f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1)
-        ((antiPairTermRight f (disKin th ct T i x Q μ) R).propMom 7
+        ((antiPairTermRight f (disKin th ct T i x Q μ) R).factorTerm.propMom 7
           (hardMap (antiPairTermRight f (disKin th ct T i x Q μ) R) 0 0 ℓ 0).1) ≠ 0) :
     ((labellings (antiCtCurrentRight f)).card : ℂ) *
         evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
@@ -479,7 +495,7 @@ theorem partner_sum_projected_anti_right_of {th : QCDTheory} (D : DimReg) (ct : 
     termEvalDAt (addPair (.quark 0 1) (kGluonsExcept {0} ∅
       (onShellHard (momProj {0} (Term.base k R'))))) false 0 0 ℓ' η ε with hF
   set V : LoopMomenta (antiCtQuarkRight f) → LC := fun ℓ =>
-    (antiPairTermRight f k R).propMom 7 (hardMap (antiPairTermRight f k R) 0 0 ℓ 0).1 with hV
+    (antiPairTermRight f k R).factorTerm.propMom 7 (hardMap (antiPairTermRight f k R) 0 0 ℓ 0).1 with hV
   set c : ℂ := (Nat.factorial 3 * Nat.factorial 6 : ℂ) / (Nat.factorial 4 * Nat.factorial 8)
     with hc
   set e : LoopMomenta (antiCtQuarkRight f) → LoopMomenta (antiCtCurrentRight f) :=
@@ -532,8 +548,8 @@ of the projected target momentum. -/
 theorem projLeg_hardMap_antiPairTermRight (f : Fin nf) (k : Kin nf)
     (R : MomentumRouting (antiCtQuarkRight f)) (hR : routing (antiCtQuarkRight f) = some R)
     (hq : k.q.perp = 0) (ℓ : LoopMomenta (antiCtQuarkRight f)) :
-    (antiPairTermRight f k R).propMom 7 (hardMap (antiPairTermRight f k R) 0 0 ℓ 0).1 =
-      lcNeg ⟨-k.q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
+    (antiPairTermRight f k R).factorTerm.propMom 7 (hardMap (antiPairTermRight f k R) 0 0 ℓ 0).1 =
+      lcNeg ⟨-(factorKin k).q.plus, (legMom k.q (lfMom R k.q 2 ℓ)).minus, (legMom k.q (lfMom R k.q 2 ℓ)).perp⟩ := by
   have hj := loop_eq_of_loops_one (Γ := antiCtQuarkRight f) (by simp [FGraph.loops])
   set j0 : Fin (antiCtQuarkRight f).g.loops := ⟨0, by simp [FGraph.loops]⟩
   obtain ⟨-, -, C3, Q3, C5, Q5⟩ := coeff_ctQuarkRight f (routingOfDualFields (ctQuarkRight f) R)
@@ -554,8 +570,9 @@ theorem projLeg_hardMap_antiPairTermRight (f : Fin nf) (k : Kin nf)
     rw [plusCoeff_antiPairTermRight]; exact_mod_cast hne
   obtain ⟨i, hi⟩ := hardCut_isSome_of_oneCut (antiPairTermRight f k R) 2
     (cut_data_antiCtQuark f).2.2.2 j0 hα
-  have h4 : ∀ L, (antiPairTermRight f k R).propMom 7 L = lcNeg (lineMomentum R k.q 4 L) := by
-    intro L
+  have h4k : ∀ (k : Kin nf) L, (antiPairTermRight f k R).propMom 7 L =
+      lcNeg (lineMomentum R k.q 4 L) := by
+    intro k L
     have e2 : (antiPairTermRight f k R).propMom 7 L = (Term.base k R).propMom 7 L := by
       simp only [Term.propMom, momProj, addPair, kGluonsExcept, onShellHard]
       split_ifs with hc
@@ -567,6 +584,15 @@ theorem projLeg_hardMap_antiPairTermRight (f : Fin nf) (k : Kin nf)
     · intro j
       exact congrFun (R.pair_loop (4 : Fin 8)) j
     · exact R.pair_q (4 : Fin 8)
+  have h4 : ∀ L, (antiPairTermRight f k R).factorTerm.propMom 7 L =
+      lcNeg (lineMomentum R k.q 4 L) := by
+    intro L
+    rw [show (antiPairTermRight f k R).factorTerm = antiPairTermRight f (factorKin k) R from rfl, h4k]
+    simp [lineMomentum, lcZsmul, Q5, Q3, hq2]
+  have hP2 : ∀ L, (antiPairTermRight f k R).factorTerm.propMom 2 L =
+      lineMomentum R (factorKin k).q 2 (fun j => ⟨(L j).plus, 0, 0⟩) :=
+    fun L => propMom_two_antiPairTermRight f (factorKin k) R L
+  have hqF : (factorKin k).q.perp = 0 := rfl
   have hasm := lineMomentum_assembleD_of_oneCut (antiPairTermRight f k R) 2 j0 (hj · j0)
     (cut_data_antiCtQuark f).2.2.2 (by rw [hr]; exact hne)
     (by rw [hr]; exact (eikCoord_antiCtHandbags f).2.2.2 R j0) 0 ℓ 0
@@ -575,13 +601,13 @@ theorem projLeg_hardMap_antiPairTermRight (f : Fin nf) (k : Kin nf)
   rw [← hasm, h4]
   unfold hardMap
   simp only [hardPlus_antiPairTermRight f k R j0, hi, cutReps_get_of_oneCut 2
-    (cut_data_antiCtQuark f).2.2.2, propMom_two_antiPairTermRight, plusCoeff_antiPairTermRight]
+    (cut_data_antiCtQuark f).2.2.2, hP2, propMom_two_antiPairTermRight, plusCoeff_antiPairTermRight]
   have hs : ∀ (M : Type) [AddCommMonoid M] (g : Fin (antiCtQuarkRight f).g.loops → M),
       ∑ x, g x = g j0 :=
     fun _ _ g => Fintype.sum_eq_single j0 (fun x h => (h (hj x j0)).elim)
   apply congrArg lcNeg
   simp only [lineMomentum, lcAdd, zlin, lcZsmul, hs, Function.update_self, LC.mk.injEq, C5 j0,
-    C3 j0, Q5, Q3, hq2, hq]
+    C3 j0, Q5, Q3, hq2, hq, hqF]
   rcases ha with h | h <;> simp [h]
 
 /-- **[R.15a.3.p2m.h135]** The projected cancellation with the slice conditions discharged. -/
@@ -611,7 +637,13 @@ theorem partner_sum_projected_anti_right_of_integrable {th : QCDTheory} (D : Dim
   set q := (disKin th ct T i x Q μ).q with hqdef
   have hqT : q.perp = 0 := rfl
   have hqm : q.minus ≠ 0 := disKin_q_minus_ne_zero ct T i μ hx hQ
-  have hc0 : -q.plus ≠ 0 := neg_ne_zero.mpr (disKin_q_plus_neg ct T i Q μ hx).ne
+  have hc0 : -(factorKin (disKin th ct T i x Q μ)).q.plus ≠ 0 := by
+    have hzero : xNachtmann 0 x Q = x := by norm_num [xNachtmann]
+    have hplus : -(factorKin (disKin th ct T i x Q μ)).q.plus = x * T.Pplus := by
+      first
+        | (show -(-(xNachtmann 0 x Q * T.Pplus)) = x * T.Pplus; rw [neg_neg, hzero])
+        | simp [Kin.q, photonMom, hzero, disKin]
+    rw [hplus]; exact (mul_pos hx T.Pplus_pos).ne'
   have hm : Measurable fun ℓ : LoopMomenta (antiCtQuarkRight f) => lfMom R q 2 ℓ := by
     rw [show (fun ℓ : LoopMomenta (antiCtQuarkRight f) => lfMom R q 2 ℓ) = fun ℓ =>
       (R.loopCoeff 2 j0 : ℝ) • ℓ j0 + (R.qCoeff 2 : ℝ) • (q.plus, q.perp) from
@@ -619,9 +651,9 @@ theorem partner_sum_projected_anti_right_of_integrable {th : QCDTheory} (D : Dim
     fun_prop
   refine partner_sum_projected_anti_right_of D ct T f i x Q μ ε hw hR hR' j0 j0' hi ?_ ?_
   · simp only [projLeg_hardMap_antiPairTermRight f _ R hR hqT, dot_lcNeg_self]
-    exact (measurable_projLeg_sq q (-q.plus)).comp hm
+    exact (measurable_projLeg_sq q (-(factorKin (disKin th ct T i x Q μ)).q.plus)).comp hm
   · simp only [projLeg_hardMap_antiPairTermRight f _ R hR hqT, dot_lcNeg_self]
-    exact ae_projLeg_sq_ne_zero R q hqT hqm (-q.plus) hc0 2 j0 (hj · j0) hne
+    exact ae_projLeg_sq_ne_zero R q hqT hqm (-(factorKin (disKin th ct T i x Q μ)).q.plus) hc0 2 j0 (hj · j0) hne
 
 end CtGraphs
 
