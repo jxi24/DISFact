@@ -784,10 +784,12 @@ R.15a.3.E.h2g21b | DISFact.catEarsCtQuarkLeft'Cut_mem_disGraphs | UVCancelCatEar
 R.15a.3.E.h2g22a | DISFact.catEarsCtQuarkRight'Cut | UVCancelCatEars.lean:1002 | Two-flavor cat's ears with the quark counterterm `3` on the other right targe...
 R.15a.3.E.h2g22b | DISFact.catEarsCtQuarkRight'Cut_mem_disGraphs | UVCancelCatEars.lean:1016 | `catEarsCtQuarkRight'Cut f g` is a DIS cut graph with `gPower = 2` and fails...
 R.15a.3.E.h2g23 | DISFact.catEarsCtFG_self | UVCancelCatEars.lean:1057 | The single-flavor cat's-ears counterterm graphs are the `f = g` case of the t...
-R.15a.3.E.h2h1 | DISFact.CtGraphs.three_legs_of_not_keep | UVCancelCatEarsClassify.lean:24 | Three target legs without `Keep`
-R.15a.3.E.h2h2 | DISFact.CtGraphs.ear_of_two_legs | UVCancelCatEarsClassify.lean:44 | An ear
-R.15a.3.E.h2h3 | DISFact.CtGraphs.second_leg | UVCancelCatEarsClassify.lean:78 | The second ear
-R.15a.3.E.h2h4 | DISFact.CtGraphs.mem_labellings_catEarsCtCurrent_of_not_keep | UVCancelCatEarsClassify.lean:107 | `ctCurrent` graphs failing `Keep` are two-flavor cat's ears
+R.15a.3.E.h2h1 | DISFact.CtGraphs.three_legs_of_not_keep | UVCancelCatEarsClassify.lean:26 | Three target legs without `Keep`
+R.15a.3.E.h2h2 | DISFact.CtGraphs.ear_of_two_legs | UVCancelCatEarsClassify.lean:46 | An ear
+R.15a.3.E.h2h3 | DISFact.CtGraphs.second_leg | UVCancelCatEarsClassify.lean:80 | The second ear
+R.15a.3.E.h2h4 | DISFact.CtGraphs.mem_labellings_catEarsCtCurrent_of_not_keep | UVCancelCatEarsClassify.lean:109 | `ctCurrent` graphs failing `Keep` are two-flavor cat's ears
+R.15a.3.E.h2h5 | DISFact.CtGraphs.quark_chain | UVCancelCatEarsClassify.lean:262 | The counterterm chain
+R.15a.3.E.h2h6 | DISFact.CtGraphs.mem_labellings_catEarsCtQuark_of_not_keep | UVCancelCatEarsClassify.lean:438 | `ctQuark` graphs failing `Keep` are two-flavor cat's ears
 R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | UVCancelNonCt.lean:24 | No routing, no remainder
 R.15c.1.h27 | DISFact.card_gPower_pos_le | UVCancelNonCt.lean:41 | Coupling-power count
 R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | UVCancelNonCt.lean:57 | No quark self-energy at `gPower ≤ 1`
