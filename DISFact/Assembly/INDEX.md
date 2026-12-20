@@ -1055,6 +1055,18 @@ R.15a.3.E.h2h3 | DISFact.CtGraphs.second_leg | UVCancelCatEarsClassify.lean:80 |
 R.15a.3.E.h2h4 | DISFact.CtGraphs.mem_labellings_catEarsCtCurrent_of_not_keep | UVCancelCatEarsClassify.lean:109 | `ctCurrent` graphs failing `Keep` are two-flavor cat's ears
 R.15a.3.E.h2h5 | DISFact.CtGraphs.quark_chain | UVCancelCatEarsClassify.lean:262 | The counterterm chain
 R.15a.3.E.h2h6 | DISFact.CtGraphs.mem_labellings_catEarsCtQuark_of_not_keep | UVCancelCatEarsClassify.lean:438 | `ctQuark` graphs failing `Keep` are two-flavor cat's ears
+R.15a.3.E.h2i3 | DISFact.CtGraphs.GE.hardShape_eq_tree_of_target_lines | UVCancelCatEarsCtValue.lean:28 | Tree shape when every line touches the target (B67, h2i)
+R.15a.3.E.h2i7 | DISFact.CtGraphs.GE.hardShape_eq_tree_of_target_lines' | UVCancelCatEarsCtValue.lean:43 | Tree shape with one bivalent vertex off the target (B67, h2i)
+R.15a.3.E.h2i4 | DISFact.CtGraphs.routing_catEarsCtCurrentLeftFG | UVCancelCatEarsCtValue.lean:86 | `catEarsCtCurrentLeftFG f g` has a routing, of tree shape
+R.15a.3.E.h2i4 | DISFact.CtGraphs.routing_catEarsCtCurrentRightFG | UVCancelCatEarsCtValue.lean:96 | `catEarsCtCurrentRightFG f g` has a routing, of tree shape
+R.15a.3.E.h2i5 | DISFact.CtGraphs.onShellInsertion_catEarsCtCurrentLeftFG | UVCancelCatEarsCtValue.lean:106 | `catEarsCtCurrentLeftFG f g` has no on-shell insertion
+R.15a.3.E.h2i5 | DISFact.CtGraphs.onShellInsertion_catEarsCtCurrentRightFG | UVCancelCatEarsCtValue.lean:117 | `catEarsCtCurrentRightFG f g` has no on-shell insertion
+R.15a.3.E.h2i6 | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentLeftFG | UVCancelCatEarsCtValue.lean:130 | `evalD = δ₁ · T_G` for `catEarsCtCurrentLeftFG` (B67, h2i)
+R.15a.3.E.h2i6 | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentRightFG | UVCancelCatEarsCtValue.lean:154 | `evalD = δ₁ · T_G` for `catEarsCtCurrentRightFG` (B67, h2i)
+R.15a.3.E.h2i8 | DISFact.CtGraphs.routing_catEarsCtQuarkLeftFG | UVCancelCatEarsCtValue.lean:179 | `catEarsCtQuarkLeftFG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] at...
+R.15a.3.E.h2i8 | DISFact.CtGraphs.routing_catEarsCtQuarkLeft'FG | UVCancelCatEarsCtValue.lean:191 | `catEarsCtQuarkLeft'FG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] at...
+R.15a.3.E.h2i8 | DISFact.CtGraphs.routing_catEarsCtQuarkRightFG | UVCancelCatEarsCtValue.lean:203 | `catEarsCtQuarkRightFG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] at...
+R.15a.3.E.h2i8 | DISFact.CtGraphs.routing_catEarsCtQuarkRight'FG | UVCancelCatEarsCtValue.lean:215 | `catEarsCtQuarkRight'FG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] a...
 R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | UVCancelNonCt.lean:24 | No routing, no remainder
 R.15c.1.h27 | DISFact.card_gPower_pos_le | UVCancelNonCt.lean:41 | Coupling-power count
 R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | UVCancelNonCt.lean:57 | No quark self-energy at `gPower ≤ 1`
