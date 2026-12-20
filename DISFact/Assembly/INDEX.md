@@ -1318,6 +1318,12 @@ R.15a.3.E.h2j28 | DISFact.CtGraphs.GE.false_of_closed_photonless | UVCatEarsOrdi
 R.15a.3.E.h2j29 | DISFact.CtGraphs.GE.triangle_of_gluons_target | UVCatEarsOrdinaryN2.lean:42 | The quark triangle of a vertex entry with both gluons at the target (B67, h2j...
 R.15a.3.E.h2j30 | DISFact.CtGraphs.GE.catEarsTriangle_inner | UVCatEarsOrdinaryN2.lean:206 | N2 from its oriented triangle (B67, h2j step 3)
 R.15a.3.E.h2j31 | DISFact.CtGraphs.GE.catEarsTriangle_classify | UVCatEarsOrdinaryN2.lean:373 | Vertex entries with both gluons at the target are N2 (B67, h2j step 3)
+R.15a.3.E.h2j32 | DISFact.CtGraphs.catEarsN4 | UVCatEarsOrdinaryN4.lean:20 | The N4 labelling classes (B67, h2j step 2b)
+R.15a.3.E.h2j33 | DISFact.CtGraphs.GE.false_of_bubble_closed | UVCatEarsOrdinaryN4.lean:30 | A closed bubble is impossible (B67, h2j step 2b)
+R.15a.3.E.h2j34 | DISFact.CtGraphs.GE.catEarsSelfEnergy_inner | UVCatEarsOrdinaryN4.lean:67 | A self-energy entry from its chained current (B67, h2j step 2b)
+R.15a.3.E.h2j35 | DISFact.CtGraphs.GE.catEarsSelfEnergy_half | UVCatEarsOrdinaryN4.lean:305 | A self-energy entry with a chained third leg (B67, h2j step 2b)
+R.15a.3.E.h2j36 | DISFact.CtGraphs.GE.catEarsSelfEnergy_classify | UVCatEarsOrdinaryN4.lean:356 | Self-energy entries on the gluon line are N4 (B67, h2j step 2b)
+R.15a.3.E.h2j37 | DISFact.CtGraphs.GE.catEars_ordinary_classify | UVCatEarsOrdinaryN4.lean:411 | Ordinary classification at `k = 2` (B67, h2j)
 R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B85) for flavor `f`
 R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B85)
 R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
