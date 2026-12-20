@@ -374,6 +374,16 @@ theorem evalD_disExpr_catEarsCtQuarkRight'FG {th : QCDTheory} (D : DimReg)
   rw [evalD_disExpr_of_tree D ct T i x Q μ hR hS hO ε, (ctCoeff_catEarsCtFG f g ε).2.2.2.2.2.1, mul_assoc]
   rfl
 
+/-- **[R.15a.3.E.h2i11] `F1` projector split scales as `1/(d − 2)`** (B67, E.h2j progress 6): both
+components of [GE.E23b] for `F1` are `2/(d − 2)` times their `d = 4` values. In the cat's-ears
+counterterm graphs the chains are `d`-independent at tree level (`dir = 0`, `lsq = 0`) and the photon
+index across the two chains is summed over four dimensions (Q-B60-4q (b)), so this is the whole
+`ε`-dependence of `T_G` for `F1`: `(1 − ε) T_G(ε)` is constant. -/
+theorem photonSplit_F1_eq_smul (d : ℂ) (P q : LC) (Q : ℝ) :
+    photonSplit d P q Q .F1 = (2 / (d - 2)) • photonSplit 4 P q Q .F1 := by
+  simp only [photonSplit]
+  refine Prod.ext ?_ ?_ <;> simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, one_div, mul_inv] <;> ring
+
 end CtGraphs
 
 end DISFact
