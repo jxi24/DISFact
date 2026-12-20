@@ -72,6 +72,12 @@ theorem approxTerm_support_fields {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) 
   obtain ⟨hr, hh, hk, hs, hc, -⟩ := approxTerm_support_kinematics A t u hu
   exact ⟨hr, hh, hk, hs, hc⟩
 
+/-- **[R.15a.3.p3.h5m0] Approximated terms are at leading power:** every term of `approxTerm A t`
+has `leadingPower = true` ([RG.11] after B68 (A)). -/
+theorem approxTerm_support_leadingPower {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
+    (t : GE.Term Γ) : ∀ u ∈ (approxTerm A t).support, u.leadingPower = true :=
+  fun u hu => (approxTerm_support_kinematics A t u hu).2.2.2.2.2
+
 /-- **[RG.11.d13d] `T_H` keeps the on-shell hard map** (B21 (c2.iii)): for a term `u` of
 `approxTerm A t` (e.g. `C_c Γ`) and a term `u'` of `approxTerm A' u` (e.g. `T_H C_c Γ`), the
 second approximation puts the same loop on shell, `u'.hardPlus = u.hardPlus`, with the same

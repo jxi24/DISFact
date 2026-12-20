@@ -100,10 +100,11 @@ theorem hardMap_eq_freeShift (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq :
       calc _ = (∑ j, (t.route.loopCoeff h j : ℝ) * (t.lsub h j j').minus) * freeShift t m j' := by
             rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring
         _ = 0 := by rw [this, zero_mul]
-  have hp0 : t.propMom h (Function.update (assembleD t dir lsq ℓ m) k
+  have hp0 : t.factorTerm.propMom h (Function.update (assembleD t dir lsq ℓ m) k
         ⟨0, (assembleD t dir lsq ℓ m k).minus, (assembleD t dir lsq ℓ m k).perp⟩) =
-      t.propMom h (Function.update L0 k ⟨0, (L0 k).minus, (L0 k).perp⟩) := by
-    rw [hupd, Term.propMom_shift_minus, hzero, add_zero]
+      t.factorTerm.propMom h (Function.update L0 k ⟨0, (L0 k).minus, (L0 k).perp⟩) := by
+    rw [hupd, Term.propMom_shift_minus]
+    simp only [Term.factorTerm, hzero, add_zero]
   have hslope : cutSlope t dir lsq (assembleD t dir lsq ℓ m) k = cutSlope t dir lsq L0 k := by
     rw [hL, cutSlope_shift_minus]
   simp only [hardMap, hk, hi]

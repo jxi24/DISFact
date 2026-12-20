@@ -80,14 +80,31 @@ multiple (`0`, `±1`) of the gluon's, so the two loops could not both have coord
 [RG.11.1]) have `hardPlus = some k`, and [GE.E14m] uses the hard-cut branch, not `(assembleD, 1)`. -/
 theorem vertexLeft_targetLoop_isSome {th : QCDTheory} (f : Fin th.nf)
     (t : GE.Term (CtGraphs.vertexLeft f)) : (targetLoop t).isSome = true := by
+  have hcr : GE.cutReps (Γ := CtGraphs.vertexLeft f) = [7] := by
+    simp (config := {decide := true}) [GE.cutReps, GE.Canon.isCut, List.finRange_succ]
   by_contra hn
-  rw [Option.not_isSome_iff_eq_none, targetLoop, List.find?_eq_none] at hn
+  rw [Option.not_isSome_iff_eq_none, targetLoop, hcr] at hn
+  simp only [List.length_singleton, ↓reduceIte] at hn
+  have h0 : ∀ j, t.route.loopCoeff 7 j = 0 := by
+    intro j
+    by_contra hj
+    have hfe : (CtGraphs.vertexLeft f).g.field (t.route.coord j) ≠ .eikonal := by
+      generalize t.route.coord j = x
+      fin_cases x <;> (intro h; cases h)
+    have heik : GE.eikCoord t.route j = false := by simp [GE.eikCoord, hfe]
+    unfold GE.solveLoops at hn
+    rw [hcr] at hn
+    cases hco : GE.coordLoop t 7 with
+    | some j' => simp [GE.solveStep, hco] at hn
+    | none =>
+      simp only [List.foldl_cons, List.foldl_nil, GE.solveStep, hco, List.filterMap_cons,
+        List.filterMap_nil] at hn
+      split at hn
+      · simp at hn
+      · rename_i hnone
+        rw [List.find?_eq_none] at hnone
+        exact hnone j (List.mem_finRange _) (by simp [hj, heik])
   set R := t.route with hR
-  have h0 : ∀ j, R.loopCoeff 0 j = 0 := fun j => by
-    have := hn j (List.mem_finRange j)
-    simp only [List.any_eq_true, List.mem_finRange, true_and, Bool.and_eq_true, beq_iff_eq,
-      bne_iff_ne, ne_eq, not_exists, not_and, not_not] at this
-    exact this 0 rfl
   have hs : ∀ h j, R.loopCoeff h j =
       (![0, 0, -1, 0, 1, -1, 1, 0, 1, -1, 0, 0] : Fin 12 → ℤ) h * R.loopCoeff 4 j := by
     intro h j

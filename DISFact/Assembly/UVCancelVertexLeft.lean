@@ -228,6 +228,7 @@ cut lines [GE.E14f], the free loops, the cut Jacobian [GE.E14a] and the on-shell
 `t₂`'s pre-integrand [GE.E26]. -/
 theorem uvBarInput_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
     (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h)
+    (hlp : t₂.leadingPower = t₁.leadingPower)
     (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) (ε : ℂ) (tt : ℝ) :
     GE.uvBarInput t₂ u ℓ ε tt = limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
       ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
@@ -250,13 +251,18 @@ theorem uvBarInput_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.r
   have hA : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.assembleD t₂ dir lsq ℓ m =
       GE.assembleD t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m; funext j; simp only [GE.assembleD, hFL, hS, hCS]
+  have hFT : ∀ (i : Fin (GE.cutReps (Γ := Γ)).length) (L : GE.FullLoop Γ),
+      t₂.factorTerm.propMom ((GE.cutReps (Γ := Γ)).get i) L =
+        t₁.factorTerm.propMom ((GE.cutReps (Γ := Γ)).get i) L := by
+    intro i L
+    simp only [GE.Term.factorTerm, GE.Term.propMom, hk, hlp, hr, hl _ (List.get_mem _ _)]
   have hCSl : GE.cutSlope t₂ = GE.cutSlope t₁ := by
     funext dir lsq L k; simp only [GE.cutSlope, hMat, fun i => (hD i).2.2.2, hr, hk]
   have hM : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.hardMap t₂ dir lsq ℓ m =
       GE.hardMap t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m
     simp only [GE.hardMap, hA, hp, hH, fun i => (hD i).1, fun i => (hD i).2.1,
-      fun i => (hD i).2.2.1, hFL, hS, hCSl, hr]
+      fun i => (hD i).2.2.1, hFL, hS, hCSl, hr, hFT]
   simp only [GE.uvBarInput, hJ, hM]
   congr 1; funext η; congr 1
   exact minusValue_subtype_congr hFL _ _ (fun j => by simp only [GE.virtFree, GE.tgtLoop, hr])
@@ -302,9 +308,11 @@ theorem vertexLeft_uvBarInput_frame (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term 
   have hsub := vertexLeft_nested_subs f h₀ h₁ h₂
   refine uvBarInput_eq_frame (by rw [k2, k1, k0]) (by rw [r2, r1, r0]) ?_
     (fun h hh => hsub.2 h (vertexLeft_cutReps_outside f h hh).1
-      (vertexLeft_cutReps_outside f h hh).2) u ℓ ε tt
+      (vertexLeft_cutReps_outside f h hh).2)
+    (by rw [approxTerm_support_leadingPower {0, 3} t₀ t₂ h₂,
+      approxTerm_support_leadingPower {0, 3} b t₁ h₁]) u ℓ ε tt
   rw [p2, p1]
-  simp only [targetLoop, r0]
+  exact targetLoop_congr_route r0
 
 /-! ### The two region terms on `vertexLeft` explicitly -/
 

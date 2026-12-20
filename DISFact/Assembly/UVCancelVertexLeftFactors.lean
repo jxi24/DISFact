@@ -99,11 +99,11 @@ theorem vertexLeft_preIntegrandD_trace (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Te
         ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
           GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H.loops 0 *
             (Matrix.trace
-                (((-(GE.photonSplit d t₁.kin.T.P t₁.kin.q t₁.kin.Q t₁.kin.i).1) •
-                    GE.pairHardMatD t₂ H η d .metric [0, 2, 5, 7, 10]
+                (((-(GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i).1) •
+                    GE.pairHardMatD t₂.factorTerm H η d .metric [0, 2, 5, 7, 10]
                       (fun h => GE.spin4 ((CtGraphs.vertexLeft f).g.field h) (σ h).1) +
-                  (GE.photonSplit d t₁.kin.T.P t₁.kin.q t₁.kin.Q t₁.kin.i).2 •
-                    GE.pairHardMatD t₂ H η d .momenta [0, 2, 5, 7, 10]
+                  (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i).2 •
+                    GE.pairHardMatD t₂.factorTerm H η d .momenta [0, 2, 5, 7, 10]
                       (fun h => GE.spin4 ((CtGraphs.vertexLeft f).g.field h) (σ h).1)) *
                   ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨1, 0, 0⟩))) *
               (GE.quarkLineMat t₁ H.loops η 10 * ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩)) *
@@ -116,6 +116,9 @@ theorem vertexLeft_preIntegrandD_trace (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Te
   have h03 : (CtGraphs.vertexLeft f).g.pair 0 = 3 := rfl
   have hf : (CtGraphs.vertexLeft f).g.field 0 = .quark f := rfl
   have hk : t₂.kin = t₁.kin := by rw [e]
+  have hkf : t₂.factorTerm.kin = t₁.factorTerm.kin := by
+    simp only [GE.Term.factorTerm, hk, approxTerm_support_leadingPower {0, 3} t₀ t₂ h₂,
+      approxTerm_support_leadingPower {0, 3} b t₁ h₁]
   rw [(vertexLeft_preIntegrandD f hb hpdf h₀ h₁ h₂ H η d).2,
     GE.preIntegrandPPT_of_not_antiquark _ _ _ _ _ _ 0 1 p2 (fun _ h => by rw [hf] at h; cases h)]
   have C1 := fun σ => (vertexLeft_scalar_factors f hb h₀ h₁ h₂ σ H.loops).1
@@ -133,8 +136,9 @@ theorem vertexLeft_preIntegrandD_trace (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Te
     have q10 : GE.quarkLineMat t₂ H.loops η 10 = GE.quarkLineMat t₁ H.loops η 10 := by rw [e]; rfl
     have q0 : GE.quarkLineMat t₂ H.loops η 0 = GE.quarkLineMat t₁ H.loops η 0 := by rw [e]; rfl
     rw [hs, q10, q0]
-  simp only [List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton, hk,
-    Matrix.cons_val_zero, C1, C2, hS]
+  simp only [List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton, hkf, hk,
+    CtGraphs.colorFactorD_factorTerm, Matrix.cons_val_zero, C1, C2, hS]
+  rfl
 
 /-- **[R.15a.3.p3.h5z7] Gluon terms of an uncut K-gluon line marked at `pair h`** ([GE.E23a]): the
 single term `s/(n·(−k)) · (n^μ, −k̸)`, `k` the propagator momentum of the line of `h`

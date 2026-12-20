@@ -63,36 +63,36 @@ theorem vertexLeft_preIntegrandD_T1V_scalar (f : Fin th.nf)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t₁.ins h = 1) (h5 : GE.ltCoeff t₁ H.dir 5 = 0) (h7 : GE.ltCoeff t₁ H.dir 7 = 0)
-    (hg : GE.gluonTermsD t₁ H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t₁ H 4 k)))]) :
+    (hins : ∀ h, t₁.ins h = 1) (h5 : GE.ltCoeff t₁.factorTerm H.dir 5 = 0) (h7 : GE.ltCoeff t₁.factorTerm H.dir 7 = 0)
+    (hg : GE.gluonTermsD t₁.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t₁.factorTerm H 4 k)))]) :
     GE.preIntegrandD t₁ H η d =
       1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
           (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
         (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
         ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
           GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H.loops 0 *
-            (c * ((-(GE.photonSplit d t₁.kin.T.P t₁.kin.q t₁.kin.Q t₁.kin.i).1) *
-                Matrix.trace (((Complex.I * (t₁.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
-                    (Complex.I / Model.SM.feynmanDenom true (GE.sqD t₁ H 5) η *
-                      (Complex.I * (t₁.kin.charge f : ℂ))))) •
-                  ((2 : ℂ) • (DiracModel4.γ (GE.cvec (t₁.propMom 5 H.loops)) *
-                      DiracModel4.γ (GE.cvec (t₁.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k)) -
-                    (2 : ℂ) • (DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t₁.propMom 7 H.loops)) *
-                      DiracModel4.γ (GE.cvec (t₁.propMom 5 H.loops))) +
-                    (2 - d) • (DiracModel4.γ (GE.cvec (t₁.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) *
-                      DiracModel4.γ (GE.cvec (t₁.propMom 5 H.loops))))) *
+            (c * ((-(GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i).1) *
+                Matrix.trace (((Complex.I * (t₁.factorTerm.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+                    (Complex.I / Model.SM.feynmanDenom true (GE.sqD t₁.factorTerm H 5) η *
+                      (Complex.I * (t₁.factorTerm.kin.charge f : ℂ))))) •
+                  ((2 : ℂ) • (DiracModel4.γ (GE.cvec (t₁.factorTerm.propMom 5 H.loops)) *
+                      DiracModel4.γ (GE.cvec (t₁.factorTerm.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k)) -
+                    (2 : ℂ) • (DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t₁.factorTerm.propMom 7 H.loops)) *
+                      DiracModel4.γ (GE.cvec (t₁.factorTerm.propMom 5 H.loops))) +
+                    (2 - d) • (DiracModel4.γ (GE.cvec (t₁.factorTerm.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) *
+                      DiracModel4.γ (GE.cvec (t₁.factorTerm.propMom 5 H.loops))))) *
                   ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨1, 0, 0⟩))) +
-              (GE.photonSplit d t₁.kin.T.P t₁.kin.q t₁.kin.Q t₁.kin.i).2 *
-                Matrix.trace (((Complex.I * (t₁.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
-                    (Complex.I / Model.SM.feynmanDenom true (GE.sqD t₁ H 5) η *
-                      (Complex.I * (t₁.kin.charge f : ℂ))))) •
-                  (DiracModel4.γ (GE.cvec t₁.kin.T.P) * DiracModel4.γ (GE.cvec (t₁.propMom 7 H.loops)) *
-                    DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t₁.propMom 5 H.loops)) *
-                    DiracModel4.γ (GE.cvec t₁.kin.T.P))) *
+              (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i).2 *
+                Matrix.trace (((Complex.I * (t₁.factorTerm.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
+                    (Complex.I / Model.SM.feynmanDenom true (GE.sqD t₁.factorTerm H 5) η *
+                      (Complex.I * (t₁.factorTerm.kin.charge f : ℂ))))) •
+                  (DiracModel4.γ (GE.cvec t₁.factorTerm.kin.projectorP) * DiracModel4.γ (GE.cvec (t₁.factorTerm.propMom 7 H.loops)) *
+                    DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t₁.factorTerm.propMom 5 H.loops)) *
+                    DiracModel4.γ (GE.cvec t₁.factorTerm.kin.projectorP))) *
                   ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨1, 0, 0⟩)))) *
-              ((Complex.I / Model.SM.feynmanDenom true (GE.sqD t₁ H 2) η *
-                (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * (LC.dot wilsonDir (t₁.propMom 2 H.loops) : ℂ)) •
+              ((Complex.I / Model.SM.feynmanDenom true (GE.sqD t₁.factorTerm H 2) η *
+                (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * (LC.dot wilsonDir (t₁.factorTerm.propMom 2 H.loops) : ℂ)) •
               DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩))
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) := by
@@ -107,13 +107,15 @@ theorem vertexLeft_preIntegrandD_T1V_scalar (f : Fin th.nf)
   rw [Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [show (![3, 10, 6, 0, 9, 8, 2, 11, 5, 4, 1, 7] : Fin 12 → Fin 12) 10 = 1 from rfl]
-  rw [vertexLeft_chs f t₁ H η _ hg]
-  simp only [List.all_cons, List.all_nil, vertexLeft_labelsPaired_T1V f t₁ H η _ c k hins h5 h7,
+  rw [vertexLeft_chs f t₁.factorTerm H η _ hg]
+  simp only [List.all_cons, List.all_nil, vertexLeft_labelsPaired_T1V f t₁.factorTerm H η _ c k hins h5 h7,
     Bool.and_true, if_true, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
     List.sum_cons, List.sum_nil, add_zero]
-  rw [vertexLeft_pairNestAmpD, vertexLeft_pairNestAmpD, vertexLeft_hard_T1V f t₁ H η d c k hins h5 h7,
-    vertexLeft_hard_T1V_momenta f t₁ H η d c k hins h5 h7, vertexLeft_outer f t₁ H η d .metric c _ hins,
-    vertexLeft_outer f t₁ H η d .momenta c _ hins]
+  rw [vertexLeft_pairNestAmpD, vertexLeft_pairNestAmpD, vertexLeft_hard_T1V f t₁.factorTerm H η d c k hins h5 h7,
+    vertexLeft_hard_T1V_momenta f t₁.factorTerm H η d c k hins h5 h7, vertexLeft_outer f t₁.factorTerm H η d .metric c _ hins,
+    vertexLeft_outer f t₁.factorTerm H η d .momenta c _ hins]
+  try simp only [CtGraphs.colorFactorD_factorTerm, show t₁.factorTerm.kin.Q = t₁.kin.Q from rfl,
+    show t₁.factorTerm.kin.i = t₁.kin.i from rfl]
   ring
 
 set_option maxHeartbeats 1600000 in
@@ -153,33 +155,33 @@ theorem vertexLeft_preIntegrandD_T0T1V_scalar (f : Fin th.nf)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins₁ : ∀ h, t₁.ins h = 1) (hins : ∀ h, t₂.ins h = 1) (h5 : GE.ltCoeff t₂ H.dir 5 = 0)
-    (h7 : GE.ltCoeff t₂ H.dir 7 = 0)
-    (hg : GE.gluonTermsD t₂ H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t₂ H 4 k)))]) :
+    (hins₁ : ∀ h, t₁.ins h = 1) (hins : ∀ h, t₂.ins h = 1) (h5 : GE.ltCoeff t₂.factorTerm H.dir 5 = 0)
+    (h7 : GE.ltCoeff t₂.factorTerm H.dir 7 = 0)
+    (hg : GE.gluonTermsD t₂.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k)))]) :
     GE.preIntegrandD t₂ H η d =
       1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
           (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
         (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
         ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
           GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H.loops 0 *
-            (c * ((-(GE.photonSplit d t₁.kin.T.P t₁.kin.q t₁.kin.Q t₁.kin.i).1) *
-                Matrix.trace (GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t₂ H η .metric [0, 2, 5, 7, 10]
+            (c * ((-(GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i).1) *
+                Matrix.trace (GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t₂.factorTerm H η .metric [0, 2, 5, 7, 10]
                     [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-                      .lin (GE.fsmul (-1) (GE.momLine t₂ H 4 k))))]) 1 7).foldr GE.fmul GE.fone) *
+                      .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k))))]) 1 7).foldr GE.fmul GE.fone) *
                   ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨1, 0, 0⟩))) +
-              (GE.photonSplit d t₁.kin.T.P t₁.kin.q t₁.kin.Q t₁.kin.i).2 *
-                Matrix.trace (GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t₂ H η .momenta [0, 2, 5, 7, 10]
+              (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i).2 *
+                Matrix.trace (GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t₂.factorTerm H η .momenta [0, 2, 5, 7, 10]
                     [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-                      .lin (GE.fsmul (-1) (GE.momLine t₂ H 4 k))))]) 1 7).foldr GE.fmul GE.fone) *
+                      .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k))))]) 1 7).foldr GE.fmul GE.fone) *
                   ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨1, 0, 0⟩)))) *
               ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩))
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) := by
   rw [vertexLeft_preIntegrandD_trace f hb hpdf h₀ h₁ h₂ H η d, Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
-  rw [vertexLeft_pairHardMatD_T0T1V f t₂ H hx η d c k hins h5 h7 hg,
-    vertexLeft_pairHardMatD_T0T1V_momenta f t₂ H hx η d c k hins h5 h7 hg,
+  rw [vertexLeft_pairHardMatD_T0T1V f t₂.factorTerm H hx η d c k hins h5 h7 hg,
+    vertexLeft_pairHardMatD_T0T1V_momenta f t₂.factorTerm H hx η d c k hins h5 h7 hg,
     vertexLeft_outer_T0T1V f t₁ H.loops η hins₁]
   simp only [Matrix.add_mul, Matrix.smul_mul, Matrix.trace_add, Matrix.trace_smul, smul_eq_mul]
   ring
@@ -198,9 +200,9 @@ noncomputable def vertexLeftS1 (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft
         (2 - d) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) *
           DiracModel4.γ (GE.cvec (t.propMom 5 H.loops))))) *
         ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨1, 0, 0⟩))) +
-      ab.2 * Matrix.trace ((C • (DiracModel4.γ (GE.cvec t.kin.T.P) *
+      ab.2 * Matrix.trace ((C • (DiracModel4.γ (GE.cvec t.kin.projectorP) *
           DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) *
-          DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec t.kin.T.P))) *
+          DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec t.kin.projectorP))) *
         ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨1, 0, 0⟩)))) *
     (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η *
       (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * (LC.dot wilsonDir (t.propMom 2 H.loops) : ℂ))
@@ -229,21 +231,21 @@ theorem vertexLeft_preIntegrandD_sub (f : Fin th.nf)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c₁ c₂ : ℂ)
     (k₁ k₂ : LC) (hins₁ : ∀ h, t₁.ins h = 1) (hins₂ : ∀ h, t₂.ins h = 1)
-    (h5₁ : GE.ltCoeff t₁ H.dir 5 = 0) (h7₁ : GE.ltCoeff t₁ H.dir 7 = 0)
-    (h5₂ : GE.ltCoeff t₂ H.dir 5 = 0) (h7₂ : GE.ltCoeff t₂ H.dir 7 = 0)
-    (hg₁ : GE.gluonTermsD t₁ H η 4 = [(c₁, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t₁ H 4 k₁)))])
-    (hg₂ : GE.gluonTermsD t₂ H η 4 = [(c₂, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t₂ H 4 k₂)))]) :
+    (h5₁ : GE.ltCoeff t₁.factorTerm H.dir 5 = 0) (h7₁ : GE.ltCoeff t₁.factorTerm H.dir 7 = 0)
+    (h5₂ : GE.ltCoeff t₂.factorTerm H.dir 5 = 0) (h7₂ : GE.ltCoeff t₂.factorTerm H.dir 7 = 0)
+    (hg₁ : GE.gluonTermsD t₁.factorTerm H η 4 = [(c₁, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t₁.factorTerm H 4 k₁)))])
+    (hg₂ : GE.gluonTermsD t₂.factorTerm H η 4 = [(c₂, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k₂)))]) :
     GE.preIntegrandD t₁ H η d - GE.preIntegrandD t₂ H η d =
       1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
           (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
         (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
         ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
           GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H.loops 0 *
-            ((vertexLeftS1 f t₁ H η d c₁ k₁ (GE.photonSplit d t₁.kin.T.P t₁.kin.q t₁.kin.Q t₁.kin.i) -
-                vertexLeftS2 f t₂ H η d c₂ k₂
-                  (GE.photonSplit d t₁.kin.T.P t₁.kin.q t₁.kin.Q t₁.kin.i) / 2) *
+            ((vertexLeftS1 f t₁.factorTerm H η d c₁ k₁ (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) -
+                vertexLeftS2 f t₂.factorTerm H η d c₂ k₂
+                  (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2) *
               DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) := by
@@ -313,7 +315,7 @@ theorem vertexLeftS1_eq (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
         ab.2 * ((Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
             (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η *
               (Complex.I * (t.kin.charge f : ℂ))))) *
-          ((1 / 2 : ℂ) * lcTr6 t.kin.T.P (t.propMom 7 H.loops) k (t.propMom 5 H.loops) t.kin.T.P
+          ((1 / 2 : ℂ) * lcTr6 t.kin.projectorP (t.propMom 7 H.loops) k (t.propMom 5 H.loops) t.kin.projectorP
             ⟨1, 0, 0⟩))) *
       (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η *
         (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * (LC.dot wilsonDir (t.propMom 2 H.loops) : ℂ)) := by

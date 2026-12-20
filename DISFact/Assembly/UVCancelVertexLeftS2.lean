@@ -110,10 +110,10 @@ theorem vertexLeftS2_eq (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
             2 * lcTr6 ⟨0, √2, 0⟩ (t.propMom 7 H.loops) (t.propMom 5 H.loops) ⟨(√2)⁻¹, 0, 0⟩ wilsonDir ⟨1, 0, 0⟩ + (d - 2) * lcTr6 (t.propMom 7 H.loops) ⟨0, √2, 0⟩ (t.propMom 5 H.loops) ⟨(√2)⁻¹, 0, 0⟩ wilsonDir ⟨1, 0, 0⟩ -
             2 * lcTr6 (t.propMom 5 H.loops) (t.propMom 7 H.loops) ⟨(√2)⁻¹, 0, 0⟩ ⟨0, √2, 0⟩ wilsonDir ⟨1, 0, 0⟩ + 2 * lcTr6 ⟨(√2)⁻¹, 0, 0⟩ (t.propMom 7 H.loops) (t.propMom 5 H.loops) ⟨0, √2, 0⟩ wilsonDir ⟨1, 0, 0⟩ +
             (d - 2) * lcTr6 (t.propMom 7 H.loops) ⟨(√2)⁻¹, 0, 0⟩ (t.propMom 5 H.loops) ⟨0, √2, 0⟩ wilsonDir ⟨1, 0, 0⟩))) +
-        ab.2 * ((1 / 2 : ℂ) * (vertexLeftC2 f t H η * lcTr8 t.kin.T.P (t.propMom 7 H.loops) k (t.propMom 5 H.loops) t.kin.T.P (t.propMom 2 H.loops) wilsonDir ⟨1, 0, 0⟩ +
-          (H.lsq : ℂ) * (vertexLeftC2 f t H η * (GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2 / (d - 2))) * (2 * lcTr6 t.kin.T.P (t.propMom 7 H.loops) t.kin.T.P (t.propMom 5 H.loops) wilsonDir ⟨1, 0, 0⟩ +
-            (d - 2) * lcTr6 t.kin.T.P (t.propMom 7 H.loops) (t.propMom 5 H.loops) t.kin.T.P wilsonDir ⟨1, 0, 0⟩ - lcTr8 t.kin.T.P (t.propMom 7 H.loops) ⟨0, √2, 0⟩ (t.propMom 5 H.loops) t.kin.T.P ⟨(√2)⁻¹, 0, 0⟩ wilsonDir ⟨1, 0, 0⟩ -
-            lcTr8 t.kin.T.P (t.propMom 7 H.loops) ⟨(√2)⁻¹, 0, 0⟩ (t.propMom 5 H.loops) t.kin.T.P ⟨0, √2, 0⟩ wilsonDir ⟨1, 0, 0⟩)))) := by
+        ab.2 * ((1 / 2 : ℂ) * (vertexLeftC2 f t H η * lcTr8 t.kin.projectorP (t.propMom 7 H.loops) k (t.propMom 5 H.loops) t.kin.projectorP (t.propMom 2 H.loops) wilsonDir ⟨1, 0, 0⟩ +
+          (H.lsq : ℂ) * (vertexLeftC2 f t H η * (GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2 / (d - 2))) * (2 * lcTr6 t.kin.projectorP (t.propMom 7 H.loops) t.kin.projectorP (t.propMom 5 H.loops) wilsonDir ⟨1, 0, 0⟩ +
+            (d - 2) * lcTr6 t.kin.projectorP (t.propMom 7 H.loops) (t.propMom 5 H.loops) t.kin.projectorP wilsonDir ⟨1, 0, 0⟩ - lcTr8 t.kin.projectorP (t.propMom 7 H.loops) ⟨0, √2, 0⟩ (t.propMom 5 H.loops) t.kin.projectorP ⟨(√2)⁻¹, 0, 0⟩ wilsonDir ⟨1, 0, 0⟩ -
+            lcTr8 t.kin.projectorP (t.propMom 7 H.loops) ⟨(√2)⁻¹, 0, 0⟩ (t.propMom 5 H.loops) t.kin.projectorP ⟨0, √2, 0⟩ wilsonDir ⟨1, 0, 0⟩)))) := by
   obtain ⟨hP, hM⟩ := FourD.nP_nM_eq_cvec
   have hD : GE.D4.γ = DiracModel4.γ := rfl
   have h4 := fun a b c e => (trace_gamma_four_six a b c e a a).1

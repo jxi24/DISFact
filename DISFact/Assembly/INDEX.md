@@ -988,10 +988,11 @@ RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The hard
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:39 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:43 | Approximation sets the leading-power flag alongside the on-shell loop
 RG.11.d13c | DISFact.approxTerm_support_fields | RemainderPieces.lean:68 | Fields kept by the approximation (B21 (c2.iii))
-RG.11.d13d | DISFact.approxTerm_approxTerm_hardPlus | RemainderPieces.lean:81 | `T_H` keeps the on-shell hard map (B21 (c2.iii))
-RG.11.d13e | DISFact.onShellHard_of_mem_approxTerm | RemainderPieces.lean:94 | The approximation of an on-shell term (`hardPlus` already set by a first appr...
-G.35s.5a | DISFact.tendsto_uvBarInput_compensated | RemainderPieces.lean:111 | The compensator lemma for one term (B21 (c2.i), (c2.ii))
-P0.6g | DISFact.DR.tendsto_radialDR_radialIntegral | RemainderPieces.lean:125 | Dim-reg continuity for one integrand (B21 (c2.0), fixed integrand)
+R.15a.3.p3.h5m0 | DISFact.approxTerm_support_leadingPower | RemainderPieces.lean:77 | Approximated terms are at leading power
+RG.11.d13d | DISFact.approxTerm_approxTerm_hardPlus | RemainderPieces.lean:87 | `T_H` keeps the on-shell hard map (B21 (c2.iii))
+RG.11.d13e | DISFact.onShellHard_of_mem_approxTerm | RemainderPieces.lean:100 | The approximation of an on-shell term (`hardPlus` already set by a first appr...
+G.35s.5a | DISFact.tendsto_uvBarInput_compensated | RemainderPieces.lean:117 | The compensator lemma for one term (B21 (c2.i), (c2.ii))
+P0.6g | DISFact.DR.tendsto_radialDR_radialIntegral | RemainderPieces.lean:131 | Dim-reg continuity for one integrand (B21 (c2.0), fixed integrand)
 R.15a.3.h1 | DISFact.remainderUVValueD_eq_of_isTop | UVCancel.lean:25 | At a top region, the UV-subtraction value is the value of `(1 − T_H) Γ` minus...
 R.15a.3.h5 | DISFact.approxTerm_pairProj_ne_nil | UVCancel.lean:45 | A further approximation preserves the presence of a pair projection
 R.15a.3.h7 | DISFact.radialDimReg_uvSubtraction_apply | UVCancel.lean:63 | At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]...
@@ -1048,27 +1049,27 @@ R.15a.3.p3.h5m1 | DISFact.cutLine_data_congr | UVCancelVertexLeft.lean:172 | The
 R.15a.3.p3.h5m2 | DISFact.cutFrame_congr | UVCancelVertexLeft.lean:192 | Solve loops, hard cut line and cut Jacobian ([GE.E14g], [GE.E14n], [GE.E14a])...
 R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:215 | Transport of [LF.27a] along equal free-loop predicates
 R.15a.3.p3.h5m | DISFact.uvBarInput_eq_frame | UVCancelVertexLeft.lean:229 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
-R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:272 | The cut line of `vertexLeft` is `4`–`2`
-R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarInput_frame | UVCancelVertexLeft.lean:287 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
-R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:314 | Quark attachments on `vertexLeft` ([RG.11.d9])
-R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:327 | The region terms of `{0}` and `{0, 3}` on `vertexLeft` are single terms with...
-R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:339 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without...
-R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:357 | `T₀T₁V` from `T₁V` on `vertexLeft` (base term without projection)
-R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:384 | Unprojected chain of `vertexLeft` ([GE.E24])
-R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:394 | The two pre-integrands on `vertexLeft` ([GE.E26c])
-R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:432 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeft` (base term with...
-R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:458 | The pieces of `T₁V` ([GE.E24z2]) on the chain `0, 2, 5, 7, 10` of `vertexLeft...
-R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:473 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain `0, 2, 5, 7, 10` of `vertex...
-R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:486 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without pr...
+R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:278 | The cut line of `vertexLeft` is `4`–`2`
+R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarInput_frame | UVCancelVertexLeft.lean:293 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
+R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:322 | Quark attachments on `vertexLeft` ([RG.11.d9])
+R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:335 | The region terms of `{0}` and `{0, 3}` on `vertexLeft` are single terms with...
+R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:347 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without...
+R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:365 | `T₀T₁V` from `T₁V` on `vertexLeft` (base term without projection)
+R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:392 | Unprojected chain of `vertexLeft` ([GE.E24])
+R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:402 | The two pre-integrands on `vertexLeft` ([GE.E26c])
+R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:440 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeft` (base term with...
+R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:466 | The pieces of `T₁V` ([GE.E24z2]) on the chain `0, 2, 5, 7, 10` of `vertexLeft...
+R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:481 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain `0, 2, 5, 7, 10` of `vertex...
+R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:494 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without pr...
 R.15a.3.p3.h5z1 | DISFact.vertexLeft_scalar_factors | UVCancelVertexLeftFactors.lean:24 | Colour and target factors of `T₁V` and `T₀T₁V` agree on `vertexLeft` (base te...
 R.15a.3.p3.h5z2 | DISFact.GE.gluonTermsD_congr | UVCancelVertexLeftFactors.lean:38 | Gluon terms [GE.E23a] read only the kinematics, the gluon marks at both ends...
 R.15a.3.p3.h5z3 | DISFact.vertexLeft_gluonTermsD | UVCancelVertexLeftFactors.lean:49 | Gluon terms of `T₁V` and `T₀T₁V` off the line `3`–`4` on `vertexLeft`
 R.15a.3.p3.h5z4 | DISFact.GE.pairNestAmpD_two | UVCancelVertexLeftFactors.lean:62 | Nested amplitude [GE.E24z4] of two pieces (one projection)
 R.15a.3.p3.h5z5 | DISFact.vertexLeft_pairNestAmpD | UVCancelVertexLeftFactors.lean:73 | The amplitude of `T₁V` per gluon choice ([GE.E26e] with [R.15a.3.p3.h5w], [R....
 R.15a.3.p3.h5z6 | DISFact.vertexLeft_preIntegrandD_trace | UVCancelVertexLeftFactors.lean:91 | `T₀T₁V` as a trace ([GE.E26d], [GE.15.pf5]) on `vertexLeft` (base term withou...
-R.15a.3.p3.h5z7 | DISFact.GE.gluonTermsD_kGluon_pair | UVCancelVertexLeftFactors.lean:142 | Gluon terms of an uncut K-gluon line marked at `pair h` ([GE.E23a])
-R.15a.3.p3.h5z8 | DISFact.vertexLeft_gnum | UVCancelVertexLeftFactors.lean:158 | Gluon marks of `T₁V` on the line `3`–`4` ([RG.11.d7])
-R.15a.3.p3.h5z9 | DISFact.vertexLeft_gluonTermsD_line34 | UVCancelVertexLeftFactors.lean:171 | The gluon `3`–`4` in `T₁V` and `T₀T₁V` on `vertexLeft` (base mark at `4` not...
+R.15a.3.p3.h5z7 | DISFact.GE.gluonTermsD_kGluon_pair | UVCancelVertexLeftFactors.lean:146 | Gluon terms of an uncut K-gluon line marked at `pair h` ([GE.E23a])
+R.15a.3.p3.h5z8 | DISFact.vertexLeft_gnum | UVCancelVertexLeftFactors.lean:162 | Gluon marks of `T₁V` on the line `3`–`4` ([RG.11.d7])
+R.15a.3.p3.h5z9 | DISFact.vertexLeft_gluonTermsD_line34 | UVCancelVertexLeftFactors.lean:175 | The gluon `3`–`4` in `T₁V` and `T₀T₁V` on `vertexLeft` (base mark at `4` not...
 R.15a.3.p3.h5za | DISFact.vertexLeft_gluonReps | UVCancelVertexLeftFlat.lean:19 | Gluon lines of `vertexLeft` ([GE.E24a], [GE.E24j], [GE.E24k])
 R.15a.3.p3.h5zb | DISFact.vertexLeft_chs | UVCancelVertexLeftFlat.lean:29 | The choice list `chs` of [GE.E26d]/[GE.E26e] on `vertexLeft` when the gluon l...
 R.15a.3.p3.h5zc | DISFact.vertexLeft_pairHardMatD | UVCancelVertexLeftFlat.lean:42 | The hard matrix [GE.E24x] on `vertexLeft` with a single gluon term `x` at `4`
@@ -1111,12 +1112,12 @@ R.15a.3.p3.h5zz31 | DISFact.GE.freeShift | UVCancelVertexLeftLF.lean:26 | The sh
 R.15a.3.p3.h5zz31 | DISFact.GE.cutSlope_shift_minus | UVCancelVertexLeftLF.lean:31 | The derivative of the exact solve in a plus component [GE.E14l] reads only pl...
 R.15a.3.p3.h5zz31 | DISFact.GE.assembleD_eq_freeShift | UVCancelVertexLeftLF.lean:40 | Exact solve as a free shift [GE.E14c]
 R.15a.3.p3.h5zz31 | DISFact.GE.hardMap_eq_freeShift | UVCancelVertexLeftLF.lean:65 | The hard-cut kinematics as a free shift [GE.E14m]
-R.15a.3.p3.h5zz32 | DISFact.GE.sqD_im | UVCancelVertexLeftLF.lean:118 | The `d`-dimensional squared momentum [GE.E21c] is real
-R.15a.3.p3.h5zz32 | DISFact.GE.sqD_shift_minus | UVCancelVertexLeftLF.lean:123 | `sqD` under a minus shift [R.15a.3.p3.h5zz28]
-R.15a.3.p3.h5zz32 | DISFact.GE.freeSlope | UVCancelVertexLeftLF.lean:134 | Slope of line `h` in the free loop `u`
-R.15a.3.p3.h5zz32 | DISFact.GE.feynmanDenom_freeShift | UVCancelVertexLeftLF.lean:140 | The Feynman denominator in [LF.27j] form
-R.15a.3.p3.h5zz33 | DISFact.GE.minusValue_hardMap_lfLoop | UVCancelVertexLeftLF.lean:177 | A5
-R.15a.3.p3.h5zz34 | DISFact.vertexLeft_loopCoeff_one_eq_zero | UVCancelVertexLeftLF.lean:232 | Routing hypothesis (b) from the coordinates ([GE.7], B62)
+R.15a.3.p3.h5zz32 | DISFact.GE.sqD_im | UVCancelVertexLeftLF.lean:119 | The `d`-dimensional squared momentum [GE.E21c] is real
+R.15a.3.p3.h5zz32 | DISFact.GE.sqD_shift_minus | UVCancelVertexLeftLF.lean:124 | `sqD` under a minus shift [R.15a.3.p3.h5zz28]
+R.15a.3.p3.h5zz32 | DISFact.GE.freeSlope | UVCancelVertexLeftLF.lean:135 | Slope of line `h` in the free loop `u`
+R.15a.3.p3.h5zz32 | DISFact.GE.feynmanDenom_freeShift | UVCancelVertexLeftLF.lean:141 | The Feynman denominator in [LF.27j] form
+R.15a.3.p3.h5zz33 | DISFact.GE.minusValue_hardMap_lfLoop | UVCancelVertexLeftLF.lean:178 | A5
+R.15a.3.p3.h5zz34 | DISFact.vertexLeft_loopCoeff_one_eq_zero | UVCancelVertexLeftLF.lean:233 | Routing hypothesis (b) from the coordinates ([GE.7], B62)
 R.15a.3.p3.h5zz1 | DISFact.continuousAt_hard_shape2 | UVCancelVertexLeftLimit.lean:20 | Continuity at `η = 0` of the scalar shape of [R.15a.3.p3.h5zt]/ [R.15a.3.p3.h...
 R.15a.3.p3.h5zz2 | DISFact.vertexLeft_hard_T0T1V_continuousAt | UVCancelVertexLeftLimit.lean:32 | The `η → 0` limit of the `T₀T₁V` hard matrix (both photon modes, [R.15a.3.p3....
 R.15a.3.p3.h5zz3 | DISFact.GE.ltCoeff_of_hardSub | UVCancelVertexLeftLimit.lean:50 | [GE.E21a] on a line with the hard-part substitution [RG.11.d4]
@@ -1202,19 +1203,19 @@ R.15a.3.p3.h5zz28 | DISFact.GE.Term.dot_propMom_shift_minus | UVCancelVertexLeft
 R.15a.3.p3.h5zz12 | DISFact.trace_gamma_six | UVCancelVertexLeftScalar.lean:19 | Six-gamma trace of the `4 × 4` model (assembly step A1, [R.15a.3.p3.h5zz11] w...
 R.15a.3.p3.h5zz13 | DISFact.vertexLeft_labelsPaired_T1V | UVCancelVertexLeftScalar.lean:41 | The `labelsPaired` guard of [GE.E26e] for `T₁V` on `vertexLeft` (single gluon...
 R.15a.3.p3.h5zz14 | DISFact.vertexLeft_preIntegrandD_T1V_scalar | UVCancelVertexLeftScalar.lean:61 | The `T₁V` pre-integrand per assignment (assembly step A2) on `vertexLeft` ([R...
-R.15a.3.p3.h5zz15 | DISFact.vertexLeft_pairHardMatD_T0T1V_momenta | UVCancelVertexLeftScalar.lean:122 | The `T₀T₁V` hard matrix with the gluon coefficient, momenta photon mode (as [...
-R.15a.3.p3.h5zz16 | DISFact.vertexLeft_preIntegrandD_T0T1V_scalar | UVCancelVertexLeftScalar.lean:151 | The `T₀T₁V` pre-integrand per assignment (assembly step A3) on `vertexLeft` (...
-R.15a.3.p3.h5zz17 | DISFact.vertexLeftS1 | UVCancelVertexLeftScalar.lean:190 | The `T₁V` scalar per assignment ([R.15a.3.p3.h5zz14])
-R.15a.3.p3.h5zz18 | DISFact.vertexLeftS2 | UVCancelVertexLeftScalar.lean:211 | The `T₀T₁V` scalar per assignment ([R.15a.3.p3.h5zz16])
-R.15a.3.p3.h5zz19 | DISFact.vertexLeft_preIntegrandD_sub | UVCancelVertexLeftScalar.lean:226 | `F − G` per assignment (assembly step A4, first part) on `vertexLeft`
-R.15a.3.p3.h5zz20 | DISFact.GE.Term.base_uvSub_hyps | UVCancelVertexLeftScalar.lean:263 | The DIS base term satisfies the term hypotheses (step 6 of the B62 assembly)
-R.15a.3.p3.h5zz21 | DISFact.GE.disKin_pdf | UVCancelVertexLeftScalar.lean:273 | The DIS kinematics has no PDF ([GE.19])
-R.15a.3.p3.h5zz22 | DISFact.lcTr4 | UVCancelVertexLeftScalar.lean:279 | The four-gamma trace polynomial of [R.15a.3.p3.h5zz6]
-R.15a.3.p3.h5zz22 | DISFact.lcTr6 | UVCancelVertexLeftScalar.lean:285 | The six-gamma trace polynomial of [R.15a.3.p3.h5zz12]
-R.15a.3.p3.h5zz22 | DISFact.trace_gamma_four_six | UVCancelVertexLeftScalar.lean:292 | [R.15a.3.p3.h5zz6] and [R.15a.3.p3.h5zz12] with [R.15a.3.p3.h5zz22]'s polynom...
-R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq | UVCancelVertexLeftScalar.lean:304 | The `T₁V` scalar in dot products (assembly step A4, `T₁V` side)
-R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B68) for flavor `f`
-R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B68)
+R.15a.3.p3.h5zz15 | DISFact.vertexLeft_pairHardMatD_T0T1V_momenta | UVCancelVertexLeftScalar.lean:124 | The `T₀T₁V` hard matrix with the gluon coefficient, momenta photon mode (as [...
+R.15a.3.p3.h5zz16 | DISFact.vertexLeft_preIntegrandD_T0T1V_scalar | UVCancelVertexLeftScalar.lean:153 | The `T₀T₁V` pre-integrand per assignment (assembly step A3) on `vertexLeft` (...
+R.15a.3.p3.h5zz17 | DISFact.vertexLeftS1 | UVCancelVertexLeftScalar.lean:192 | The `T₁V` scalar per assignment ([R.15a.3.p3.h5zz14])
+R.15a.3.p3.h5zz18 | DISFact.vertexLeftS2 | UVCancelVertexLeftScalar.lean:213 | The `T₀T₁V` scalar per assignment ([R.15a.3.p3.h5zz16])
+R.15a.3.p3.h5zz19 | DISFact.vertexLeft_preIntegrandD_sub | UVCancelVertexLeftScalar.lean:228 | `F − G` per assignment (assembly step A4, first part) on `vertexLeft`
+R.15a.3.p3.h5zz20 | DISFact.GE.Term.base_uvSub_hyps | UVCancelVertexLeftScalar.lean:265 | The DIS base term satisfies the term hypotheses (step 6 of the B62 assembly)
+R.15a.3.p3.h5zz21 | DISFact.GE.disKin_pdf | UVCancelVertexLeftScalar.lean:275 | The DIS kinematics has no PDF ([GE.19])
+R.15a.3.p3.h5zz22 | DISFact.lcTr4 | UVCancelVertexLeftScalar.lean:281 | The four-gamma trace polynomial of [R.15a.3.p3.h5zz6]
+R.15a.3.p3.h5zz22 | DISFact.lcTr6 | UVCancelVertexLeftScalar.lean:287 | The six-gamma trace polynomial of [R.15a.3.p3.h5zz12]
+R.15a.3.p3.h5zz22 | DISFact.trace_gamma_four_six | UVCancelVertexLeftScalar.lean:294 | [R.15a.3.p3.h5zz6] and [R.15a.3.p3.h5zz12] with [R.15a.3.p3.h5zz22]'s polynom...
+R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq | UVCancelVertexLeftScalar.lean:306 | The `T₁V` scalar in dot products (assembly step A4, `T₁V` side)
+R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B85) for flavor `f`
+R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B85)
 R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
 R.15a.3.p3.h6b1 | DISFact.CtGraphs.selfEnergyCutRight_mem_disGraphs | UVClassify.lean:89 | The right cut-line self-energy graph is a DIS cut graph with `gPower = 2`
 R.15a.3.p3.h6c | DISFact.CtGraphs.kind_of_gPower_zero_noCt | UVClassify.lean:130 | Without counterterm vertices, a DIS vertex carrying no power of `g_s` is the...
@@ -1229,15 +1230,15 @@ R.15a.3.p3.h6k | DISFact.GE.gPower_le_one_of_entry | UVClassify.lean:417 | No ve
 R.15a.3.p3.h6l | DISFact.GE.exists_two_gVertices_of_entry | UVClassify.lean:441 | Exactly two `g_s` vertices (B62 (b), step 1)
 R.15a.3.p3.h6q | DISFact.GE.entry_loopLegs_at | UVClassify.lean:477 | Where the entry loop runs (B62 (b), step 2)
 R.15a.3.p3.h6r | DISFact.GE.selfEnergy_tadpoles_of_not_qqg | UVClassify.lean:563 | Two-tadpole reduction (B62 (b), step 1)
-R.15a.3.p3.h6m | DISFact.CtGraphs.antiSelfEnergyCutLeft | UVClassify.lean:627 | Antiquark-flow cut-line self-energy, left (B68 option (a)) for flavor `f`
-R.15a.3.p3.h6n | DISFact.CtGraphs.antiSelfEnergyCutRight | UVClassify.lean:633 | Antiquark-flow cut-line self-energy, right (B68 option (a)) for flavor `f`
+R.15a.3.p3.h6m | DISFact.CtGraphs.antiSelfEnergyCutLeft | UVClassify.lean:627 | Antiquark-flow cut-line self-energy, left (B85 option (a)) for flavor `f`
+R.15a.3.p3.h6n | DISFact.CtGraphs.antiSelfEnergyCutRight | UVClassify.lean:633 | Antiquark-flow cut-line self-energy, right (B85 option (a)) for flavor `f`
 R.15a.3.p3.h6m1 | DISFact.CtGraphs.antiSelfEnergyCutLeft_mem_disGraphs | UVClassify.lean:639 | The antiquark-flow graph [R.15a.3.p3.h6m] is a DIS cut graph with `gPower = 2`
 R.15a.3.p3.h6n1 | DISFact.CtGraphs.antiSelfEnergyCutRight_mem_disGraphs | UVClassify.lean:666 | The antiquark-flow graph [R.15a.3.p3.h6n] is a DIS cut graph with `gPower = 2`
 R.15a.3.p3.h6o1 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutLeft | UVClassify.lean:696 | Every term of [R.15a.3.p3.h6a] is an on-shell insertion [GE.E27b]
 R.15a.3.p3.h6o2 | DISFact.CtGraphs.onShellInsertion_selfEnergyCutRight | UVClassify.lean:720 | Every term of [R.15a.3.p3.h6b] is an on-shell insertion [GE.E27b]
 R.15a.3.p3.h6o3 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutLeft | UVClassify.lean:743 | Every term of [R.15a.3.p3.h6m] is an on-shell insertion [GE.E27b], as [R.15a....
 R.15a.3.p3.h6o4 | DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutRight | UVClassify.lean:766 | Every term of [R.15a.3.p3.h6n] is an on-shell insertion [GE.E27b], as [R.15a....
-R.15a.3.p3.h6p | DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy | UVClassify.lean:792 | The cut-line self-energy graphs contribute `0` (B68 option (a), as [R.15a.3.p...
+R.15a.3.p3.h6p | DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy | UVClassify.lean:792 | The cut-line self-energy graphs contribute `0` (B85 option (a), as [R.15a.3.p...
 R.15a.3.p3.h7a | DISFact.CtGraphs.LegAdj | UVClassifyLabel.lean:22 | Leg adjacency
 R.15a.3.p3.h7a1 | DISFact.CtGraphs.LegAdj.symm | UVClassifyLabel.lean:26 | Leg adjacency is symmetric up to the dual field
 R.15a.3.p3.h7b | DISFact.CtGraphs.mem_labellings_of_legAdj | UVClassifyLabel.lean:32 | Labellings from leg adjacency (B62 (b) step 4)
@@ -1293,11 +1294,11 @@ R.15a.3.p3.h7w8 | DISFact.CtGraphs.GE.selfEnergy_outer | UVClassifySE.lean:134 |
 R.15a.3.p3.h7w9 | DISFact.CtGraphs.GE.selfEnergy_finish | UVClassifySE.lean:310 | Self-energy skeletons from the chain (B62 (b) step 4, as [R.15a.3.p3.h7q])
 R.15a.3.p3.h7w10 | DISFact.CtGraphs.GE.selfEnergy_classify_core | UVClassifySE.lean:364 | A self-energy entry from its bubble (B62 (b) step 4, as [R.15a.3.p3.h7u])
 R.15a.3.p3.h7w11 | DISFact.CtGraphs.GE.selfEnergy_classify | UVClassifySE.lean:530 | Self-energy entries at `k = 2` (B62 (b), h4 (ii), as [R.15a.3.p3.h7v])
-R.15a.3.p3.h7w12 | DISFact.CtGraphs.GE.entry_classify | UVClassifySE.lean:574 | Classification of the `k = 2` entries (B62 (b), h4 (ii), B68 (a))
+R.15a.3.p3.h7w12 | DISFact.CtGraphs.GE.entry_classify | UVClassifySE.lean:574 | Classification of the `k = 2` entries (B62 (b), h4 (ii), B85 (a))
 R.15a.3.p3.h6y1 | DISFact.GE.qqg_legs | UVClassifyShape.lean:17 | Legs of a `qqg` vertex
 R.15a.3.p3.h6y2 | DISFact.GE.eq_of_gluon_qqg | UVClassifyShape.lean:38 | One gluon leg at a `qqg` vertex
 R.15a.3.p3.h6y6 | DISFact.GE.false_of_vertex_gluons_offLoop | UVClassifyShape.lean:65 | A vertex entry carries a gluon leg (B62 (b) step 3)
-R.15a.3.p3.h6y3 | DISFact.GE.gluon_pair_of_entry | UVClassifyShape.lean:203 | The gluon legs pair with each other (B62 (b) step 3a, B68 (a))
+R.15a.3.p3.h6y3 | DISFact.GE.gluon_pair_of_entry | UVClassifyShape.lean:203 | The gluon legs pair with each other (B62 (b) step 3a, B85 (a))
 R.15a.3.p3.h6y4 | DISFact.GE.qqg_leg_cases | UVClassifyShape.lean:269 | Fields at a `qqg` vertex
 R.15a.3.p3.h6y5 | DISFact.GE.targetLegs_of_entry | UVClassifyShape.lean:287 | Target legs of the no-counterterm `k = 2` graphs with an entry (B62 (b) step 3b)
 R.15a.3.p3.h6y7 | DISFact.GE.gluon_loop_of_entry | UVClassifyShape.lean:348 | The gluon line carries the entry loop (B62 (b) step 3)
@@ -1319,10 +1320,10 @@ R.15a.3.p3.h6s12 | DISFact.GE.selfLine_third | UVClassifyTadpole.lean:183 | A se
 R.15a.3.p3.h6s13 | DISFact.GE.exists_other_of_card_two | UVClassifyTadpole.lean:218 | The other leg of a two-legged vertex carries the opposite loop coefficients
 R.15a.3.p3.h6s14 | DISFact.GE.pair_vtx_ne_of_two | UVClassifyTadpole.lean:239 | A two-legged non-target vertex has no self-line (DIS graph; else it is a clos...
 R.15a.3.p3.h6s15 | DISFact.GE.not_both_coordSet | UVClassifyTadpole.lean:256 | A two-legged non-target vertex has a non-coordinate leg
-R.15a.3.p3.h6t | DISFact.GE.false_of_selfEnergy_tadpoles | UVClassifyTadpole.lean:273 | No two-tadpole shape (B62 (b), step 1; B68 (a))
+R.15a.3.p3.h6t | DISFact.GE.false_of_selfEnergy_tadpoles | UVClassifyTadpole.lean:273 | No two-tadpole shape (B62 (b), step 1; B85 (a))
 R.15a.3.p3.h6u | GE.qqg_of_selfEnergy | UVClassifyTadpole.lean:540 | Both `g_s` vertices are `qqg` for a self-energy entry (B62 (b), step 1)
 R.15a.3.p3.h6v1 | GE.legs_of_three | UVClassifyTadpole.lean:557 | Three legs
-R.15a.3.p3.h6v | GE.false_of_vertex_tadpole | UVClassifyTadpole.lean:583 | No vertex-entry tadpole (B62 (b), step 1; B68 (a))
+R.15a.3.p3.h6v | GE.false_of_vertex_tadpole | UVClassifyTadpole.lean:583 | No vertex-entry tadpole (B62 (b), step 1; B85 (a))
 R.15a.3.p3.h6w | GE.qqg_of_entry | UVClassifyTadpole.lean:855 | Both `g_s` vertices are `qqg` (B62 (b), step 1 done)
 R.15a.3.p3.h6x | GE.noCt_entry_vertices | UVClassifyTadpole.lean:878 | Vertex set of the no-counterterm `k = 2` graphs with an entry (B62 (b), start...
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`

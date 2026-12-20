@@ -128,7 +128,7 @@ theorem vertexLeftS1_hardMap {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGr
     (m : GE.FreeLoop t → ℝ) (H : GE.HardSplit (CtGraphs.vertexLeft f))
     (hH : H.loops = (GE.hardMap t dir lsq ℓ m).1) (η : ℝ) (d c : ℂ) (k : LC) (ab : ℂ × ℂ) :
     vertexLeftS1 f t H η d c k ab =
-      c * (vertexLeftN1 (t.kin.charge f) d k t.kin.T.P
+      c * (vertexLeftN1 (t.kin.charge f) d k t.kin.projectorP
           (t.propMom 2 (GE.hardMap t dir lsq ℓ 0).1) (t.propMom 5 (GE.hardMap t dir lsq ℓ 0).1)
           (t.propMom 7 (GE.hardMap t dir lsq ℓ 0).1)
           (GE.freeSlope t 5 (default : GE.FreeLoop t).1)
@@ -212,7 +212,7 @@ theorem vertexLeftS2_hardMap {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGr
     (h7 : GE.ltCoeff t H.dir 7 = 0) :
     vertexLeftS2 f t H η d c k ab =
       c * (vertexLeftN2 (t.kin.charge f) d
-          ((H.lsq : ℂ) * (GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2 / (d - 2))) k t.kin.T.P
+          ((H.lsq : ℂ) * (GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2 / (d - 2))) k t.kin.projectorP
           (t.propMom 2 (GE.hardMap t dir lsq ℓ 0).1) (t.propMom 5 (GE.hardMap t dir lsq ℓ 0).1)
           (t.propMom 7 (GE.hardMap t dir lsq ℓ 0).1)
           (GE.freeSlope t 2 (default : GE.FreeLoop t).1)
