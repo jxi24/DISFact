@@ -1298,6 +1298,24 @@ R.15a.3.p3.h5zz22 | DISFact.lcTr4 | UVCancelVertexLeftScalar.lean:281 | The four
 R.15a.3.p3.h5zz22 | DISFact.lcTr6 | UVCancelVertexLeftScalar.lean:287 | The six-gamma trace polynomial of [R.15a.3.p3.h5zz12]
 R.15a.3.p3.h5zz22 | DISFact.trace_gamma_four_six | UVCancelVertexLeftScalar.lean:294 | [R.15a.3.p3.h5zz6] and [R.15a.3.p3.h5zz12] with [R.15a.3.p3.h5zz22]'s polynom...
 R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq | UVCancelVertexLeftScalar.lean:306 | The `T₁V` scalar in dot products (assembly step A4, `T₁V` side)
+R.15a.3.E.h2l13a | DISFact.CatEarsR0Coeff.tendsto_const_div_atTop_zero | UVCatEarsCoeffR0.lean:33 | `b/t → 0` as `t → ∞`
+R.15a.3.E.h2l13b | DISFact.CatEarsR0Coeff.tendsto_ratLin | UVCatEarsCoeffR0.lean:37 | Degree-0 term of a linear ratio
+R.15a.3.E.h2l13c | DISFact.CatEarsR0Coeff.tendsto_mul_ratLin_sub | UVCatEarsCoeffR0.lean:51 | `t⁻¹` term of a linear ratio
+R.15a.3.E.h2l13d | DISFact.CatEarsR0Coeff.uvLead_ratLin | UVCatEarsCoeffR0.lean:72 | `uvLead` [G.35s.d5] of a real linear ratio
+R.15a.3.E.h2l13e | DISFact.CatEarsR0Coeff.uvLogCoeff_ratLin | UVCatEarsCoeffR0.lean:77 | `uvLogCoeff` [G.35s.d6] of a real linear ratio
+R.15a.3.E.h2l13f | DISFact.CatEarsR0Coeff.seDenConst | UVCatEarsCoeffR0.lean:91 | The constant `b = 4l⁺x⁺(κ²/(2x⁺) − p⁻)` of the `r = 0` self-energy denominato...
+R.15a.3.E.h2l13g | DISFact.CatEarsR0Coeff.seMinusComp | UVCatEarsCoeffR0.lean:94 | `γ⁻` component of `J(t) X̸_on` at `r = 0`
+R.15a.3.E.h2l13h | DISFact.CatEarsR0Coeff.sePlusComp | UVCatEarsCoeffR0.lean:99 | `γ⁺` component of `J(t) X̸_on` at `r = 0`
+R.15a.3.E.h2l13i | DISFact.CatEarsR0Coeff.seTransComp | UVCatEarsCoeffR0.lean:104 | `κ̸_T` component (up to the sign of `X̸_on`) of `J(t) X̸_on` at `r = 0`
+R.15a.3.E.h2l13j | DISFact.CatEarsR0Coeff.uvLogCoeff_seMinusComp | UVCatEarsCoeffR0.lean:108 | `t⁻¹` coefficient of the `γ⁻` component
+R.15a.3.E.h2l13k | DISFact.CatEarsR0Coeff.uvLogCoeff_sePlusComp | UVCatEarsCoeffR0.lean:118 | `t⁻¹` coefficient of the `γ⁺` component
+R.15a.3.E.h2l13l | DISFact.CatEarsR0Coeff.uvLogCoeff_seTransComp | UVCatEarsCoeffR0.lean:128 | `t⁻¹` coefficient of the `κ̸_T` component
+R.15a.3.E.h2l13m | DISFact.CatEarsR0Coeff.integral_minusCoeff | UVCatEarsCoeffR0.lean:137 | `∫₀^{p⁺} x⁺/(2p⁺) dl⁺ = p⁺/4`
+R.15a.3.E.h2l13n | DISFact.CatEarsR0Coeff.integral_plusCoeff | UVCatEarsCoeffR0.lean:145 | `∫₀^{p⁺} (κ² + 2l⁺p⁻)/(4p⁺²) dl⁺ = κ²/(4p⁺) + p⁻/4`
+R.15a.3.E.h2l13o | DISFact.CatEarsR0Coeff.integral_transCoeff | UVCatEarsCoeffR0.lean:157 | `∫₀^{p⁺} 1/(2p⁺) dl⁺ = 1/2`
+R.15a.3.E.h2l13p | DISFact.CatEarsR0Coeff.seCoeffR0 | UVCatEarsCoeffR0.lean:170 | `r = 0` self-energy UV coefficient at fixed `l⁺` (`ξ = 1`), over an abstract...
+R.15a.3.E.h2l13q | DISFact.CatEarsR0Coeff.seCoeffR0_eq | UVCatEarsCoeffR0.lean:175 | Closed form of [h2l13p] (any `l⁺ ≠ p⁺`, `p⁺ ≠ 0`)
+R.15a.3.E.h2l13 | DISFact.CatEarsR0Coeff.seCoeffR0_integrated | UVCatEarsCoeffR0.lean:187 | `l⁺`-integrated `r = 0` self-energy UV coefficient (`ξ = 1`)
 R.15a.3.E.h2j1a | DISFact.CtGraphs.catEarsVertexLeftFG | UVCatEarsOrdinary.lean:22 | Two-flavor cat's ears with a vertex correction at the left photon vertex
 R.15a.3.E.h2j1b | DISFact.CtGraphs.catEarsVertexLeftFG_mem_disGraphs | UVCatEarsOrdinary.lean:35 | `catEarsVertexLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [R.1...
 R.15a.3.E.h2j2a | DISFact.CtGraphs.catEarsTriangleLeftFG | UVCatEarsOrdinary.lean:77 | Two-flavor cat's ears with a quark triangle at the left photon vertex

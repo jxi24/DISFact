@@ -175,6 +175,7 @@ import DISFact.Assembly.UVCancelCatEars
 import DISFact.Assembly.UVCancelCatEarsClassify
 import DISFact.Assembly.UVCancelCatEarsCtValue
 import DISFact.Assembly.UVCancelCatEarsResidue
+import DISFact.Assembly.UVCatEarsCoeffR0
 import DISFact.Assembly.UVCatEarsOrdinary
 import DISFact.Assembly.UVCatEarsOrdinaryClassify
 import DISFact.Assembly.UVCatEarsOrdinaryLabel
