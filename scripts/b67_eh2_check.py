@@ -56,3 +56,55 @@ for F in ('F1', 'F2'):
     print("  sum T_i'(0) / sum T_i(0) =", np.round(Tp / tot[0], 5))
     a, b = split(4.0, F)
     print("  momenta-part share of T0 at d=4:", np.round(b * amp(chain(True, sl(P), 'plain'), chain(False, sl(P), 'plain')) / T0[4.0], 5))
+
+# ---- B67 "E.h2 h2k/h2l" (2026-12-20): per-UV-subgraph residue identity, Lean normalizations ----
+# Ordinary UV pole of the one-loop vertex (photon atom gamma^mu, Q_f = 1) and quark self-energy in
+# covariant gauge, with the Lean rules: g_s = 4 pi (Q-D6), quark-gluon vertex +i g_s gamma^a t^a,
+# quark line i p/(p^2), gluon -i (g - (1 - xi) l l / l^2)/l^2, (2 pi)^-4 per loop, C_F = 4/3; all
+# conjugated right of the cut.  Pole of a log-divergent int d^4l f:  i pi^2 <c>/eps (left; Wick
+# l0 = i l4, d^4l = i d^4l_E, int dl/l <-> 1/(2 eps)), c = L^4 f(L lhat) averaged over S^3
+# (D4 roots = spherical 5-design, exact for the degree <= 4 coefficient), L large.
+# Counterterm side: ct = delta(eps) x (ct rule), delta = msbarDelta2 = -xi C_F S_eps/eps, residue
+# -xi C_F.  Identity (h2l): ordinary residue X = xi C_F x (ct rule), i.e. ordinary + ct pole = 0.
+import itertools
+CF = 4 / 3; gs = 4 * np.pi
+roots = []
+for i, j in itertools.combinations(range(4), 2):
+    for si in (1, -1):
+        for sj in (1, -1):
+            v = np.zeros(4); v[i] = si; v[j] = sj; roots.append(v / np.sqrt(2))
+def mink(lE): return np.array([1j * lE[3], lE[0], lE[1], lE[2]])   # l0 = i l4_E
+def slc(p): return sum(eta[m, m] * p[m] * g[m] for m in range(4))
+def dotc(a, b): return a @ eta @ b
+def gluon(l, xi, a, b, left):
+    s = -1j if left else 1j
+    return s * (eta[a, b] - (1 - xi) * (eta[a, a] * l[a]) * (eta[b, b] * l[b]) / dotc(l, l)) / dotc(l, l)
+def qprop(p, left): return (1j if left else -1j) * slc(p) / dotc(p, p)
+def pole(integrand, left, L=1e4):
+    c = sum(L**4 * integrand(L * mink(r)) for r in roots) / len(roots)
+    return (1j if left else -1j) * np.pi**2 * c / (2 * np.pi)**4
+def selfE(p, xi, left):
+    gv = 1j * gs if left else -1j * gs
+    def f(l):
+        S = qprop(p - l, left)
+        return CF * sum(gv * g[a] @ S @ (gv * g[b]) * gluon(l, xi, a, b, left)
+                        for a in range(4) for b in range(4))
+    return pole(f, left)
+def vertex(k, kp, mu, xi, left):
+    gv = 1j * gs if left else -1j * gs
+    def f(l):
+        return CF * sum(gv * g[a] @ qprop(kp - l, left) @ vtx(left, g[mu]) @ qprop(k - l, left) @ (gv * g[b])
+                        * gluon(l, xi, a, b, left) for a in range(4) for b in range(4))
+    return pole(f, left)
+print("h2l residue identity per UV subgraph (max |ordinary residue - xi C_F x ct rule|, scale ~ 1-10):")
+for xi in (1.0, 0.3, 2.5):
+    for left in (True, False):
+        eS = max(np.abs(selfE(k, xi, left) - xi * CF * ctq(k, left)).max() for k in (k1, k2p))
+        eV = max(np.abs(vertex(k1, k1p, mu, xi, left) - xi * CF * vtx(left, g[mu])).max() for mu in range(4))
+        print(f"  xi={xi} {'L' if left else 'R'}: self-energy (N4 <-> ctQuark FG) {eS:.2e}, "
+              f"vertex (N1 <-> ctCurrent) {eV:.2e}")
+kc = np.array([1.0, 0.3, 0.4, np.sqrt(0.75)])
+print("  cut side (N4 cut <-> ctQuark Cut): |kc-slash X_S(kc)| =",
+      f"{np.abs(slc(kc) @ selfE(kc, 1.0, False)).max():.2e} (both families 0, on-shell k k = 0)")
+print("  scale: |X_S(k1)| =", f"{np.abs(selfE(k1, 1.0, True)).max():.3f}", " |X_V| =",
+      f"{np.abs(vertex(k1, k1p, 1, 1.0, True)).max():.3f}", " (nonzero; a sign flip would give ~2x these)")

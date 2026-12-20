@@ -1075,6 +1075,21 @@ R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkLeftFG | UVCancel
 R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkLeft'FG | UVCancelCatEarsCtValue.lean:302 | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeft'FG` (B67, h2i)
 R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkRightFG | UVCancelCatEarsCtValue.lean:328 | `evalD = δ₂ · T_G` for `catEarsCtQuarkRightFG` (B67, h2i)
 R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkRight'FG | UVCancelCatEarsCtValue.lean:354 | `evalD = δ₂ · T_G` for `catEarsCtQuarkRight'FG` (B67, h2i)
+R.15a.3.E.h2i11 | DISFact.CtGraphs.photonSplit_F1_eq_smul | UVCancelCatEarsCtValue.lean:382 | `F1` projector split scales as `1/(d − 2)` (B67, E.h2j progress 6)
+R.15a.3.E.h2l0 | DISFact.CatEarsResidue.h13_prefactor_mul_coupling | UVCancelCatEarsResidue.lean:26 | Scheme factor of an ordinary UV entry
+R.15a.3.E.h2l4 | DISFact.CatEarsResidue.poleFactor | UVCancelCatEarsResidue.lean:54 | Pole factor `P̃(ε) = π (4π)^ε Γ(1 + ε)` of an ordinary UV entry ([R.15a.3.E.h...
+R.15a.3.E.h2l5 | DISFact.CatEarsResidue.schemeR | UVCancelCatEarsResidue.lean:57 | Gamma ratio `R(ε) = Γ(1 + ε) Γ(1 − ε)`, so that `P̃ = π S_ε R`
+R.15a.3.E.h2l6 | DISFact.CatEarsResidue.analyticAt_schemeR | UVCancelCatEarsResidue.lean:60 | `R` is analytic at `0`
+R.15a.3.E.h2l7 | DISFact.CatEarsResidue.schemeR_zero | UVCancelCatEarsResidue.lean:65 | `R(0) = 1`
+R.15a.3.E.h2l8 | DISFact.CatEarsResidue.deriv_schemeR_zero | UVCancelCatEarsResidue.lean:68 | `R'(0) = 0` (`R` is even)
+R.15a.3.E.h2l9 | DISFact.CatEarsResidue.analyticAt_msbarFactor | UVCancelCatEarsResidue.lean:79 | `S_ε` is analytic at `0`, with `S_0 = 1`
+R.15a.3.E.h2l11 | DISFact.CatEarsResidue.msbarFactor_zero | UVCancelCatEarsResidue.lean:90 | `S_0 = 1`
+R.15a.3.E.h2l10 | DISFact.CatEarsResidue.poleFactor_eventually_eq | UVCancelCatEarsResidue.lean:93 | Near `0`, `P̃(ε) = π S_ε R(ε)`
+R.15a.3.E.h2l1 | DISFact.CatEarsResidue.tendsto_mul_pair | UVCancelCatEarsResidue.lean:105 | Pole residue of an ordinary/counterterm pair
+R.15a.3.E.h2l2 | DISFact.CatEarsResidue.tendsto_pair | UVCancelCatEarsResidue.lean:134 | Finite part of an ordinary/counterterm pair
+R.15a.3.E.h2l3 | DISFact.CatEarsResidue.tendsto_pair_of_isLittleO | UVCancelCatEarsResidue.lean:162 | Pair limit with the ordinary value up to `o(1)`
+R.15a.3.E.h2k0 | DISFact.CatEarsResidue.tendsto_coupling_mul_sub_poleFactor | UVCancelCatEarsResidue.lean:176 | Ordinary value with its coupling factor
+R.15a.3.E.h2k1 | DISFact.CatEarsResidue.uvSubValueD_coupling_sub_poleFactor | UVCancelCatEarsResidue.lean:199 | Ordinary UV entry for a finite separable `ε`-dependence
 R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | UVCancelNonCt.lean:24 | No routing, no remainder
 R.15c.1.h27 | DISFact.card_gPower_pos_le | UVCancelNonCt.lean:41 | Coupling-power count
 R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | UVCancelNonCt.lean:57 | No quark self-energy at `gPower ≤ 1`
