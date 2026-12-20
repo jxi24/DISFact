@@ -71,8 +71,7 @@ theorem tgtProj_eq_self {σ : Assign Γ} (hσ : tgtSpinOnly σ) : tgtProj σ = �
 /-- **[R.15c.1.h136]** The colour factor [GE.E25] reads the colour labels only. -/
 theorem colorFactorD_congr (t : Term Γ) {σ σ' : Assign Γ} (hc : ∀ k, (σ' k).2 = (σ k).2) :
     colorFactorD t σ' = colorFactorD t σ := by
-  unfold colorFactorD
-  simp only [hc]
+  simp only [colorFactorD, eikonalVertexColor, hc]
 
 /-- **[R.15c.1.h136]** -/
 theorem colorFactorD_tgtProj (t : Term Γ) (σ : Assign Γ) :
@@ -86,11 +85,7 @@ theorem targetFactor_tgtProj (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
   unfold targetFactor
   apply targetFactorOn_congr
   intro k hk
-  have hmem : k ∈ hList Γ vT := by
-    dsimp only [targetFactorEdges] at hk
-    split_ifs at hk
-    · rcases List.mem_append.1 hk with h | h <;> exact List.mem_of_mem_filter h
-    · exact hk
+  have hmem := (mem_targetFactorEdges t vT k).mp hk
   have hv : Γ.g.vtx k = vT := by
     simpa [hList] using hmem
   exact tgtProj_of_target σ (by rw [hv, hvT])
@@ -143,10 +138,7 @@ noncomputable def vertexColor (t : Term Γ) (σ : Assign Γ) (v : Fin Γ.g.nV) :
     else if Γ.g.kind v = .eikonalG then
       match findField Γ v .eikonal 0, findField Γ v .eikonal 1, findField Γ v .gluon 0 with
       | some e1, some e2, some hg =>
-        let eInf := if eikNear e1 then e1 else e2
-        let eOp := if eikNear e1 then e2 else e1
-        Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
-          (col3 (Γ.g.field eInf) (σ eInf).2) (col3 (Γ.g.field eOp) (σ eOp).2)
+        eikonalVertexColor σ e1 e2 hg
       | _, _, _ => 0
     else
     match Model.SM.slotKinds (Γ.g.kind v) with
@@ -264,7 +256,7 @@ noncomputable def diracBody (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (
 [GE.E7] of the Dirac/Lorentz bodies over the assignments projecting to `σ` (the internal spin
 labels summed). The `d = 4` bridge asks that this be the chain-matrix entry of [GE.E26]. -/
 noncomputable def diracSum (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ) : ℂ :=
-  ∑ ρL : Fin 4, ∑ ρR : Fin 4, photonWeight 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i ρL ρR *
+  ∑ ρL : Fin 4, ∑ ρR : Fin 4, photonWeight 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i ρL ρR *
     ∑ σ' ∈ Finset.univ.filter (fun σ' : Assign Γ => tgtProj σ' = σ), diracBody t σ' ℓ η ρL ρR
 
 /-- **[R.15c.1.h142] Colour × spin split of [GE.E13]** (layer (b2) of the `d = 4` bridge): for a
@@ -280,28 +272,32 @@ theorem preIntegrand_eq_colorSplit (t : Term Γ) (hpdf : t.kin.pdf = none)
       1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
         (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          colorFactorD t σ * targetFactor t σ ℓ vT * diracSum t σ ℓ η := by
+          colorFactorD t.factorTerm σ * targetFactor t σ ℓ vT * diracSum t.factorTerm σ ℓ η := by
+  unfold preIntegrand
+  have hpdf' : t.factorTerm.kin.pdf = none := hpdf
+  have hpp' : t.factorTerm.pairProj = [] := hpp
+  generalize t.factorTerm = t' at hpdf' hpp' ⊢
   have hT : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
-  have hfilt : Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t) =
+  have hfilt : Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t') =
       Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h) := by
-    simp [pairEdges, hpp]
-  have hbody : ∀ ρL ρR σ, (∏ v, vertexFactor t σ ℓ ρL ρR v) *
-      (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), lineFactor t σ ℓ η h) *
+    simp [pairEdges, hpp']
+  have hbody : ∀ ρL ρR σ, (∏ v, vertexFactor t' σ ℓ ρL ρR v) *
+      (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), lineFactor t' σ ℓ η h) *
       targetFactor t σ ℓ vT =
-      colorFactorD t (tgtProj σ) * targetFactor t (tgtProj σ) ℓ vT * diracBody t σ ℓ η ρL ρR := by
+      colorFactorD t' (tgtProj σ) * targetFactor t (tgtProj σ) ℓ vT * diracBody t' σ ℓ η ρL ρR := by
     intro ρL ρR σ
     rw [colorFactorD_tgtProj, targetFactor_tgtProj t σ ℓ hT, colorFactorD_eq_vertexLine, diracBody,
-      Finset.prod_congr rfl (fun v _ => vertexFactor_eq_mul t σ ℓ ρL ρR v (hk v)),
+      Finset.prod_congr rfl (fun v _ => vertexFactor_eq_mul t' σ ℓ ρL ρR v (hk v)),
       Finset.prod_mul_distrib]
-    conv_lhs => rw [← Finset.prod_congr rfl (fun h _ => lineFactor_mul_lineColor t σ ℓ η h),
+    conv_lhs => rw [← Finset.prod_congr rfl (fun h _ => lineFactor_mul_lineColor t' σ ℓ η h),
       Finset.prod_mul_distrib]
     ring
-  have hfib : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor t σ ℓ ρL ρR v) *
-      (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), lineFactor t σ ℓ η h) *
+  have hfib : ∀ ρL ρR, ∑ σ : Assign Γ, (∏ v, vertexFactor t' σ ℓ ρL ρR v) *
+      (∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h), lineFactor t' σ ℓ η h) *
       targetFactor t σ ℓ vT =
       ∑ τ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-        colorFactorD t τ * targetFactor t τ ℓ vT *
-          ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtProj σ = τ), diracBody t σ ℓ η ρL ρR := by
+        colorFactorD t' τ * targetFactor t τ ℓ vT *
+          ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtProj σ = τ), diracBody t' σ ℓ η ρL ρR := by
     intro ρL ρR
     rw [Finset.sum_congr rfl (fun σ _ => hbody ρL ρR σ),
       ← Finset.sum_fiberwise_of_maps_to (s := Finset.univ)
@@ -311,8 +307,7 @@ theorem preIntegrand_eq_colorSplit (t : Term Γ) (hpdf : t.kin.pdf = none)
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun σ hσ => ?_
     rw [(Finset.mem_filter.1 hσ).2]
-  unfold preIntegrand
-  simp only [hpdf, hvT, hpp, List.map_nil, List.prod_nil, mul_one, hfilt]
+  simp only [hpdf', hvT, hpp', List.map_nil, List.prod_nil, mul_one, hfilt]
   congr 1
   simp only [hfib, diracSum, Finset.mul_sum]
   conv_lhs => enter [2, ρL]; rw [Finset.sum_comm]
@@ -349,37 +344,38 @@ theorem preIntegrandD_four_eq_of_dirac (t : Term Γ) (hpdf : t.kin.pdf = none)
     (hvT : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) = some vT)
     {h0 hk : Fin Γ.g.nH} (hh0 : hs.head? = some h0) (hhk : hs.getLast? = some hk)
     (L : FullLoop Γ) (η : ℝ)
-    (hD : ∀ σ : Assign Γ, tgtSpinOnly σ → colorFactorD t σ ≠ 0 →
-      diracSum t σ L η =
-        ((-(photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) •
-            chainMatTD t ⟨0, L, 0, true⟩ η 4 .metric hs
+    (hD : ∀ σ : Assign Γ, tgtSpinOnly σ → colorFactorD t.factorTerm σ ≠ 0 →
+      diracSum t.factorTerm σ L η =
+        ((-(photonSplit 4 t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i).1) •
+            chainMatTD t.factorTerm ⟨0, L, 0, true⟩ η 4 .metric hs
               (fun h => spin4 (Γ.g.field h) (σ h).1) +
-          (photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 •
-            chainMatTD t ⟨0, L, 0, true⟩ η 4 .momenta hs
+          (photonSplit 4 t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i).2 •
+            chainMatTD t.factorTerm ⟨0, L, 0, true⟩ η 4 .momenta hs
               (fun h => spin4 (Γ.g.field h) (σ h).1))
           (spin4 (Γ.g.field (Γ.g.pair hk)) (σ (Γ.g.pair hk)).1)
           (spin4 (Γ.g.field h0) (σ h0).1)) :
     preIntegrandD t ⟨0, L, 0, true⟩ η 4 = preIntegrand t L η := by
   obtain ⟨hpp, hkind⟩ := openChain_spec hoc
   rw [preIntegrand_eq_colorSplit t hpdf hpp hkind hvT L η]
+  let t' := t.factorTerm
   have hsum : ∀ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-      colorFactorD t σ * targetFactor t σ L vT * diracSum t σ L η =
-      colorFactorD t σ * targetFactor t σ L vT *
-        ((-(photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).1) •
-            chainMatTD t ⟨0, L, 0, true⟩ η 4 .metric hs
+      colorFactorD t' σ * targetFactor t σ L vT * diracSum t' σ L η =
+      colorFactorD t' σ * targetFactor t σ L vT *
+        ((-(photonSplit 4 t'.kin.projectorP t'.kin.q t'.kin.Q t'.kin.i).1) •
+            chainMatTD t' ⟨0, L, 0, true⟩ η 4 .metric hs
               (fun h => spin4 (Γ.g.field h) (σ h).1) +
-          (photonSplit 4 t.kin.T.P t.kin.q t.kin.Q t.kin.i).2 •
-            chainMatTD t ⟨0, L, 0, true⟩ η 4 .momenta hs
+          (photonSplit 4 t'.kin.projectorP t'.kin.q t'.kin.Q t'.kin.i).2 •
+            chainMatTD t' ⟨0, L, 0, true⟩ η 4 .momenta hs
               (fun h => spin4 (Γ.g.field h) (σ h).1))
           (spin4 (Γ.g.field (Γ.g.pair hk)) (σ (Γ.g.pair hk)).1)
           (spin4 (Γ.g.field h0) (σ h0).1) := by
     intro σ hσ
-    by_cases hc : colorFactorD t σ = 0
+    by_cases hc : colorFactorD t' σ = 0
     · simp [hc]
     · rw [hD σ (Finset.mem_filter.1 hσ).2 hc]
   rw [Finset.sum_congr rfl hsum]
   unfold preIntegrandD
-  simp only [hpdf, Option.isSome_none, Bool.false_eq_true, ↓reduceIte, hoc, hvT, hh0, hhk]
+  simp only [hpdf, Option.isSome_none, Bool.false_eq_true, ↓reduceIte, hoc, hvT, hh0, hhk] <;> rfl
 
 end GE
 

@@ -66,3 +66,4 @@ Q-B61-ends | decided-work-open | pair projection names the A ends: approxTerm [R
 Q-B61-antiq | decided | antiquark-target pair projection: [GE.E10c] uses the fermion-flow orientation (lead 2026-12-11; implemented agent-antiq-flow, PR pending) | NOTES/questions/Q-B61-antiq.md
 Q-A1 | decided | A.1 coeff: meaning of ε → 0 for CoeffFn (distributional by choice vs componentwise + CoeffFn.mconv), partonic sums n ≥ 2, scales | NOTES/questions/Q-A1.md
 Q-H2d5-off | decided | H2.d5 couplingPow off-diagonal m > j ≥ 1: Z_g from ct (vertex/flavor/sign) vs new za field vs keep TODO (not needed at k ≤ 2) | NOTES/questions/Q-H2d5-off.md
+Q-FLOW | decided | order of Dirac/colour products along fermion lines: always follow the line backwards along the fermion direction (row = ψ̄ end); Wilson lines by colour flow; audit all evaluators (lead 2026-12-17) | NOTES/questions/Q-FLOW.md

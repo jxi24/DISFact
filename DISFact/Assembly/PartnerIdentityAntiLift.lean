@@ -468,16 +468,16 @@ theorem preIntegrandD_antiCtCurrentLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl := (cut_data_antiCtCurrent f).1
   have hM : ∀ μ μ' : Fin 6 → Fin 4,
-      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+      (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
           chainMatTD (Term.base k R) H η d .metric [1, 5, 3] μ +
-        (photonSplit d k.T.P k.q k.Q k.i).2 •
+        (photonSplit d k.projectorP k.q k.Q k.i).2 •
           chainMatTD (Term.base k R) H η d .momenta [1, 5, 3] μ' =
       ((k.charge f : ℂ) ^ 2) • handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
     intro μ μ'
     rw [chainMatTD_antiCtCurrentLeft f k R H hH, chainMatTD_antiCtCurrentLeft f k R H hH, handbagMat,
       smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm ((k.charge f : ℂ) ^ 2),
       mul_comm ((k.charge f : ℂ) ^ 2)]
-  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+  simp only [preIntegrandD, Term.factorTerm_base, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
     (openChain_antiCtCurrent f k hk R Rother).1, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton, hM, pow_zero, mul_one]
   rw [← sum_antiCtCurrentLeft f k hk R H.loops]
@@ -503,16 +503,16 @@ theorem preIntegrandD_antiCtCurrentRight (f : Fin nf) (k : Kin nf) (hk : k.pdf =
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl := (cut_data_antiCtCurrent f).2.1
   have hM : ∀ μ μ' : Fin 6 → Fin 4,
-      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+      (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
           chainMatTD (Term.base k R) H η d .metric [1, 5, 3] μ +
-        (photonSplit d k.T.P k.q k.Q k.i).2 •
+        (photonSplit d k.projectorP k.q k.Q k.i).2 •
           chainMatTD (Term.base k R) H η d .momenta [1, 5, 3] μ' =
       ((k.charge f : ℂ) ^ 2) • handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
     intro μ μ'
     rw [chainMatTD_antiCtCurrentRight f k R H hH, chainMatTD_antiCtCurrentRight f k R H hH, handbagMat,
       smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm ((k.charge f : ℂ) ^ 2),
       mul_comm ((k.charge f : ℂ) ^ 2)]
-  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+  simp only [preIntegrandD, Term.factorTerm_base, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
     (openChain_antiCtCurrent f k hk Rother R).2, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton, hM, pow_zero, mul_one]
   rw [← sum_antiCtCurrentRight f k hk R H.loops]
@@ -539,9 +539,9 @@ theorem preIntegrandD_antiCtQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = no
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl := (cut_data_antiCtQuark f).1
   have hM : ∀ μ μ' : Fin 8 → Fin 4,
-      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+      (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
           chainMatTD (Term.base k R) H η d .metric [1, 5, 3, 7] μ +
-        (photonSplit d k.T.P k.q k.Q k.i).2 •
+        (photonSplit d k.projectorP k.q k.Q k.i).2 •
           chainMatTD (Term.base k R) H η d .momenta [1, 5, 3, 7] μ' =
       (-((k.charge f : ℂ) ^ 2) * selfRatio true ((Term.base k R).propMom 3 H.loops) η) •
         handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
@@ -552,7 +552,7 @@ theorem preIntegrandD_antiCtQuarkLeft (f : Fin nf) (k : Kin nf) (hk : k.pdf = no
       Model.SM.feynmanDenom true (LC.dot ((Term.base k R).propMom 3 H.loops) ((Term.base k R).propMom 3 H.loops) : ℝ) η)
     rw [handbagMat,
       smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm c, mul_comm c]
-  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+  simp only [preIntegrandD, Term.factorTerm_base, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
     (openChain_antiCtQuark f k hk R Rother).1, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton, hM, pow_zero, mul_one]
   rw [← sum_antiCtQuarkLeft f k hk R H.loops]
@@ -579,9 +579,9 @@ theorem preIntegrandD_antiCtQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
     simp (config := {decide := true}) [List.finRange_succ, List.find?]
   have hcl := (cut_data_antiCtQuark f).2.1
   have hM : ∀ μ μ' : Fin 8 → Fin 4,
-      (-(photonSplit d k.T.P k.q k.Q k.i).1) •
+      (-(photonSplit d k.projectorP k.q k.Q k.i).1) •
           chainMatTD (Term.base k R) H η d .metric [1, 7, 5, 3] μ +
-        (photonSplit d k.T.P k.q k.Q k.i).2 •
+        (photonSplit d k.projectorP k.q k.Q k.i).2 •
           chainMatTD (Term.base k R) H η d .momenta [1, 7, 5, 3] μ' =
       (-((k.charge f : ℂ) ^ 2) * selfRatio false ((Term.base k R).propMom 7 H.loops) η) •
         handbagMat k d ((Term.base k R).propMom 2 H.loops) := by
@@ -592,7 +592,7 @@ theorem preIntegrandD_antiCtQuarkRight (f : Fin nf) (k : Kin nf) (hk : k.pdf = n
       Model.SM.feynmanDenom false (LC.dot ((Term.base k R).propMom 7 H.loops) ((Term.base k R).propMom 7 H.loops) : ℝ) η)
     rw [handbagMat,
       smul_add, smul_smul, smul_smul, smul_smul, smul_smul, mul_comm c, mul_comm c]
-  simp only [preIntegrandD, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
+  simp only [preIntegrandD, Term.factorTerm_base, hkin, hk, Option.isSome_none, Bool.false_eq_true, ite_false,
     (openChain_antiCtQuark f k hk Rother R).2, hfind, hcl, List.head?_cons, List.getLast?_cons_cons,
     List.getLast?_singleton, hM, pow_zero, mul_one]
   rw [← sum_antiCtQuarkRight f k hk R H.loops]

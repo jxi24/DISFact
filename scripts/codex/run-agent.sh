@@ -12,7 +12,7 @@
 #   CODEX_PROFILE=...    worker (default) | routine | explorer: the Codex equivalent of the Claude agent
 #                        of that name (.claude/agents/disfact-worker.md: Opus; disfact-routine.md: Sonnet,
 #                        medium; lean-explorer.md: Sonnet, low):
-#                          worker   -> gpt-6.2-astra, reasoning high (6.3-astra is not available
+#                          worker   -> gpt-6.2-sol,   reasoning high (lead 2026-12-15: one tier below astra; 6.3-astra unavailable
 #                                      with a ChatGPT-account login)
 #                          routine  -> gpt-6.2-sol,   reasoning medium
 #                          explorer -> gpt-6.2-sol,   reasoning low
@@ -46,7 +46,7 @@ mkdir -p "$WT/.lake"
 REPORT="$WT.codex-report.md"
 ARGS=(exec -C "$WT" -o "$REPORT")
 case "${CODEX_PROFILE:-worker}" in
-  worker)   P_MODEL=gpt-6.2-astra; P_EFFORT=high ;;
+  worker)   P_MODEL=gpt-6.2-sol;   P_EFFORT=high ;;
   routine)  P_MODEL=gpt-6.2-sol;   P_EFFORT=medium ;;
   explorer) P_MODEL=gpt-6.2-sol;   P_EFFORT=low ;;
   *) echo "unknown CODEX_PROFILE=${CODEX_PROFILE}" >&2; exit 2 ;;

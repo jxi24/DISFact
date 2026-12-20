@@ -20,7 +20,7 @@ theorem chainMatTD_antiCtCurrentLeft (f : Fin nf) (k : Kin nf) (R : MomentumRout
     (μT : Fin 6 → Fin 4) :
     chainMatTD (Term.base k R) H η d pm [1, 5, 3] μT =
       ((k.charge f : ℂ) ^ 2) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -49,7 +49,7 @@ theorem chainMatTD_antiCtCurrentRight (f : Fin nf) (k : Kin nf) (R : MomentumRou
     (μT : Fin 6 → Fin 4) :
     chainMatTD (Term.base k R) H η d pm [1, 5, 3] μT =
       ((k.charge f : ℂ) ^ 2) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -78,7 +78,7 @@ theorem pairHardMatD_antiCtCurrentLeft (f : Fin nf) (t : Term (antiCtCurrentLeft
     (d : ℂ) (pm : PhotonMode) (μT : Fin 6 → Fin 4) :
     pairHardMatD t H η d pm [1, 5, 3] μT =
       ((t.kin.charge f : ℂ) ^ 2) •
-        photonChainMat d (cvec t.kin.T.P) (cvec (t.propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec t.kin.projectorP) (cvec (t.propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hi : innerGluonReps (Γ := antiCtCurrentLeft f) = [] := by
@@ -105,7 +105,7 @@ theorem pairHardMatD_antiCtCurrentRight (f : Fin nf) (t : Term (antiCtCurrentRig
     (d : ℂ) (pm : PhotonMode) (μT : Fin 6 → Fin 4) :
     pairHardMatD t H η d pm [1, 5, 3] μT =
       ((t.kin.charge f : ℂ) ^ 2) •
-        photonChainMat d (cvec t.kin.T.P) (cvec (t.propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec t.kin.projectorP) (cvec (t.propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hi : innerGluonReps (Γ := antiCtCurrentRight f) = [] := by
@@ -256,17 +256,17 @@ theorem preIntegrandD_antiCtQuarkLeft_target (f : Fin nf) (k : Kin nf) (hk : k.p
     exact neg_ne_zero.mpr h0
   let t := addPair (.quark 0 1) (kGluonsExcept {0} ∅
     (onShellHard (momProj {0} (Term.base k R))))
-  have hw : LC.dot (t.propMom 3 H.loops) (t.propMom 3 H.loops) = 0 :=
-    dot_propMom_momProj_eq_zero k R {0} 3 H.loops (by simp) hin hq
-  have hv : t.vertexMom 7 H.loops = t.propMom 3 H.loops := by
+  have hw : LC.dot (t.factorTerm.propMom 3 H.loops) (t.factorTerm.propMom 3 H.loops) = 0 :=
+    dot_propMom_momProj_eq_zero (factorKin k) R {0} 3 H.loops (by simp) hin hq
+  have hv : t.factorTerm.vertexMom 7 H.loops = t.factorTerm.propMom 3 H.loops := by
     obtain ⟨hl, hq'⟩ := coeff_seven_three_antiCtQuarkLeft f R
-    simp only [t, Term.vertexMom, Term.propMom, addPair, kGluonsExcept, onShellHard, momProj,
+    simp only [t, Term.factorTerm, Term.vertexMom, Term.propMom, addPair, kGluonsExcept, onShellHard, momProj,
       Term.base]
-    change lineMomentum R k.q 7 _ = lineMomentum R k.q 3 _
-    rw [lineMomentum_congr R k.q 7 3 (congrFun hl) hq']
+    change lineMomentum R (factorKin k).q 7 _ = lineMomentum R (factorKin k).q 3 _
+    rw [lineMomentum_congr R (factorKin k).q 7 3 (congrFun hl) hq']
     simp (config := {decide := true})
-  have hM : ∀ pm μT, pairHardMatD t H η d pm [1, 5, 3, 7] μT = 0 :=
-    fun pm μT => pairHardMatD_antiCtQuarkLeft_eq_zero f t rfl H hH hw hv η d pm μT
+  have hM : ∀ pm μT, pairHardMatD t.factorTerm H η d pm [1, 5, 3, 7] μT = 0 :=
+    fun pm μT => pairHardMatD_antiCtQuarkLeft_eq_zero f t.factorTerm rfl H hH hw hv η d pm μT
   change preIntegrandD t H η d = 0
   rw [preIntegrandD_eq_PPD _ hk (List.cons_ne_nil _ _)]
   unfold preIntegrandPPD
@@ -311,12 +311,12 @@ theorem preIntegrandD_antiCtQuarkRight_target (f : Fin nf) (k : Kin nf) (hk : k.
     exact neg_ne_zero.mpr h0
   let t := addPair (.quark 0 1) (kGluonsExcept {0} ∅
     (onShellHard (momProj {0} (Term.base k R))))
-  have hw : LC.dot (t.propMom 7 H.loops) (t.propMom 7 H.loops) = 0 :=
-    dot_propMom_momProj_eq_zero k R {0} 7 H.loops (by simp) hin hq
-  have hv : t.vertexMom 7 H.loops = t.propMom 7 H.loops := Term.vertexMom_eq_propMom _ 7 (by
-    simp [t, addPair, kGluonsExcept, onShellHard, momProj, Term.base]) H.loops
-  have hM : ∀ pm μT, pairHardMatD t H η d pm [1, 7, 5, 3] μT = 0 :=
-    fun pm μT => pairHardMatD_antiCtQuarkRight_eq_zero f t rfl H hH hw hv η d pm μT
+  have hw : LC.dot (t.factorTerm.propMom 7 H.loops) (t.factorTerm.propMom 7 H.loops) = 0 :=
+    dot_propMom_momProj_eq_zero (factorKin k) R {0} 7 H.loops (by simp) hin hq
+  have hv : t.factorTerm.vertexMom 7 H.loops = t.factorTerm.propMom 7 H.loops := Term.vertexMom_eq_propMom _ 7 (by
+    simp [t, addPair, kGluonsExcept, onShellHard, momProj, Term.base, Term.factorTerm]) H.loops
+  have hM : ∀ pm μT, pairHardMatD t.factorTerm H η d pm [1, 7, 5, 3] μT = 0 :=
+    fun pm μT => pairHardMatD_antiCtQuarkRight_eq_zero f t.factorTerm rfl H hH hw hv η d pm μT
   change preIntegrandD t H η d = 0
   rw [preIntegrandD_eq_PPD _ hk (List.cons_ne_nil _ _)]
   unfold preIntegrandPPD
@@ -394,7 +394,7 @@ theorem chainMatTD_antiCtQuarkLeft (f : Fin nf) (k : Kin nf) (R : MomentumRoutin
             Model.SM.feynmanDenom true
               (LC.dot ((Term.base k R).propMom 3 H.loops) ((Term.base k R).propMom 3 H.loops) : ℝ)
               η)) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl
@@ -439,7 +439,7 @@ theorem chainMatTD_antiCtQuarkRight (f : Fin nf) (k : Kin nf) (R : MomentumRouti
             Model.SM.feynmanDenom false
               (LC.dot ((Term.base k R).propMom 7 H.loops) ((Term.base k R).propMom 7 H.loops) : ℝ)
               η)) •
-        photonChainMat d (cvec k.T.P) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
+        photonChainMat d (cvec k.projectorP) (cvec ((Term.base k R).propMom 2 H.loops)) pm := by
   have hl : ∀ h, ltCoeff (Term.base k R) H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   have hins : (Term.base k R).ins = fun _ => 1 := rfl

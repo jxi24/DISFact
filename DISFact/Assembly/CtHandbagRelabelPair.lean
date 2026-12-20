@@ -190,6 +190,11 @@ theorem targetFactor_unrelabel_two_of (hkin : tR.kin = t₀.kin)
 terms with corresponding momenta, insertions, kinematics, colour and target factors and the
 transported quark pair projection, on a graph without gluons, along the transported chain. -/
 theorem preIntegrandPPT_unrelabel_of (hkin : tR.kin = t₀.kin)
+    (hlp : tR.leadingPower = t₀.leadingPower)
+    (hpF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      tR.factorTerm.propMom (σH h) L = t₀.factorTerm.propMom h L)
+    (hvF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      tR.factorTerm.vertexMom (σH h) L = t₀.factorTerm.vertexMom h L)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
     (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (hg : ∀ h, Γ.g.field h ≠ .gluon)
@@ -205,6 +210,10 @@ theorem preIntegrandPPT_unrelabel_of (hkin : tR.kin = t₀.kin)
     (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (d : ℂ) (hs : List (Fin Γ.g.nH)) :
     preIntegrandPPT tR H η d (hs.map σH) (σV vT) =
       preIntegrandPPT t₀ ⟨H.dir, H.loops, H.lsq, H.extra⟩ η d hs vT := by
+  have hkinF : tR.factorTerm.kin = t₀.factorTerm.kin := by
+    simp only [Term.factorTerm, hkin, hlp]
+  have hcolF : ∀ σ : Assign Γ, colorFactorD tR.factorTerm
+      (fun e => σ (σH.symm e) : Assign (Γ.relabel σV σH)) = colorFactorD t₀.factorTerm σ := hcol
   unfold preIntegrandPPT
   rw [hpR, hp₀]
   erw [List.head?_map, List.getLast?_map]
@@ -215,11 +224,11 @@ theorem preIntegrandPPT_unrelabel_of (hkin : tR.kin = t₀.kin)
   | none => rfl
   | some hk =>
   dsimp only [Option.map]
-  rw [hcl, sum_assign_unrelabel, hkin]
+  rw [hcl, sum_assign_unrelabel, hkinF]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [hcol σ, htf σ H.loops]
+  rw [hcolF σ, htf σ H.loops]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_)
-  have hM := fun pm => pairHardMatD_unrelabel_of_noGluon t₀ tR hkin hp hv hins hg H η d pm hs
+  have hM := fun pm => pairHardMatD_unrelabel_of_noGluon t₀.factorTerm tR.factorTerm hkinF hpF hvF hins hg H η d pm hs
     (fun h => spin4 ((Γ.relabel σV σH).g.field h) (σ (σH.symm h)).1)
     (fun h => spin4 (Γ.g.field h) (σ h).1)
   refine congrArg₂ (· * ·) ?_ ?_
@@ -255,6 +264,11 @@ theorem pairPieceLines_nil_unrelabel_of (hkin : tR.kin = t₀.kin)
 /-- **[R.15a.3.p2i.r1.h58] The nested pre-integrand [GE.E26e] along a relabelling**, under the
 hypotheses of [R.15a.3.p2i.r1.h56]. -/
 theorem preIntegrandPPN_unrelabel_of (hkin : tR.kin = t₀.kin)
+    (hlp : tR.leadingPower = t₀.leadingPower)
+    (hpF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      tR.factorTerm.propMom (σH h) L = t₀.factorTerm.propMom h L)
+    (hvF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      tR.factorTerm.vertexMom (σH h) L = t₀.factorTerm.vertexMom h L)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
     (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (hg : ∀ h, Γ.g.field h ≠ .gluon)
@@ -274,6 +288,10 @@ theorem preIntegrandPPN_unrelabel_of (hkin : tR.kin = t₀.kin)
     obtain ⟨a, rfl⟩ := σH.surjective h
     erw [relabel_field]
     exact hg a
+  have hkinF : tR.factorTerm.kin = t₀.factorTerm.kin := by
+    simp only [Term.factorTerm, hkin, hlp]
+  have hcolF : ∀ σ : Assign Γ, colorFactorD tR.factorTerm
+      (fun e => σ (σH.symm e) : Assign (Γ.relabel σV σH)) = colorFactorD t₀.factorTerm σ := hcol
   unfold preIntegrandPPN
   rw [hpR, hp₀]
   erw [pairCuts_relabel, List.head?_map, List.getLast?_map]
@@ -287,9 +305,9 @@ theorem preIntegrandPPN_unrelabel_of (hkin : tR.kin = t₀.kin)
   | none => rfl
   | some hk =>
   dsimp only [Option.map]
-  rw [hcl, sum_assign_unrelabel, hkin]
+  rw [hcl, sum_assign_unrelabel, hkinF]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [hcol σ, htf σ H.loops]
+  rw [hcolF σ, htf σ H.loops]
   refine congrArg₂ (· * ·) rfl ?_
   have key : ∀ x y : Fin Γ.g.nH, x = y →
       spin4 (Γ.g.field x) (σ x).1 = spin4 (Γ.g.field y) (σ y).1 := by
@@ -304,16 +322,21 @@ theorem preIntegrandPPN_unrelabel_of (hkin : tR.kin = t₀.kin)
       spin4 (Γ.g.field h0) (σ h0).1 := key _ _ (σH.symm_apply_apply _)
   simp only [innerGluonReps, tgtGluonReps, gluonReps_eq_nil hg, gluonReps_eq_nil hg',
     List.filter_nil, List.map_nil, List.sections, List.map_cons, List.append_nil,
-    pairPieceLines_nil_unrelabel_of t₀ tR hkin hp hv hins]
+    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins]
   erw [ha₀, hb₀]
   simp only [List.all_cons, List.all_nil, Bool.and_true,
-    pairPieceLines_nil_unrelabel_of t₀ tR hkin hp hv hins]
+    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins]
   rfl
 
 /-- **[R.15a.3.p2i.r1.h59] The pair-projected pre-integrand [GE.E26c] along a relabelling**,
 under the hypotheses of [R.15a.3.p2i.r1.h56], for transported chains [GE.E24u] and a unique
 target vertex. -/
 theorem preIntegrandPPD_unrelabel_of (hkin : tR.kin = t₀.kin)
+    (hlp : tR.leadingPower = t₀.leadingPower)
+    (hpF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      tR.factorTerm.propMom (σH h) L = t₀.factorTerm.propMom h L)
+    (hvF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      tR.factorTerm.vertexMom (σH h) L = t₀.factorTerm.vertexMom h L)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
     (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (hg : ∀ h, Γ.g.field h ≠ .gluon)
@@ -340,8 +363,8 @@ theorem preIntegrandPPD_unrelabel_of (hkin : tR.kin = t₀.kin)
   rw [hpR, hp₀]
   erw [pairOnTargets_relabel]
   split_ifs
-  · exact preIntegrandPPT_unrelabel_of t₀ tR hkin hp hv hins hg hpR hp₀ hcl hcol vT htf H η d hs
-  · exact preIntegrandPPN_unrelabel_of t₀ tR hkin hp hv hins hg hpR hp₀ hcl hcol vT htf H η d hs
+  · exact preIntegrandPPT_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hg hpR hp₀ hcl hcol vT htf H η d hs
+  · exact preIntegrandPPN_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hg hpR hp₀ hcl hcol vT htf H η d hs
 
 end DISFact.GE
 
@@ -398,6 +421,12 @@ theorem preIntegrandD_approx_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : Cut
     fun h L => propMom_approx_relabel k R A hl hr h L
   have hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L :=
     fun h L => vertexMom_momProj_base_unrelabel k R A h L
+  have hpF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      tR.factorTerm.propMom (σH h) L = t₀.factorTerm.propMom h L :=
+    fun h L => propMom_approx_relabel { k with leadingPower := k.leadingPower || true } R A hl hr h L
+  have hvF : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ),
+      tR.factorTerm.vertexMom (σH h) L = t₀.factorTerm.vertexMom h L :=
+    fun h L => vertexMom_momProj_base_unrelabel { k with leadingPower := k.leadingPower || true } R A h L
   have hins : ∀ h, tR.ins (σH h) = t₀.ins h := fun _ => rfl
   have hpR : tR.pairProj = [.quark (σH hl) (σH hr)] := rfl
   have hp₀ : t₀.pairProj = [.quark hl hr] := rfl
@@ -418,7 +447,7 @@ theorem preIntegrandD_approx_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : Cut
     rw [hcR, hc₀]
   | some hs' =>
     have hcR : pairChain tR = some (hs'.map σH) := by erw [hc, hc₀]; rfl
-    exact preIntegrandPPD_unrelabel_of t₀ tR hkin hp hv hins hg hpR hp₀ (hz1.trans hz2.symm)
+    exact preIntegrandPPD_unrelabel_of t₀ tR hkin rfl hpF hvF hp hv hins hg hpR hp₀ (hz1.trans hz2.symm)
       hcol ht htf hc₀ hcR H η d
 
 end DISFact.CtGraphs

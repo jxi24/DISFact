@@ -2,7 +2,7 @@ import DISFact.Assembly.UVClassifyTadpole
 import DISFact.Assembly.CtKeep
 
 /-!
-# The gluon line of the `k = 2` UV classification (B62 (b) step 3, B68 (a))
+# The gluon line of the `k = 2` UV classification (B62 (b) step 3, B85 (a))
 
 [R.15a.3.p3.h6y1]–[R.15a.3.p3.h6y3]: at `k = 2` without counterterm vertices, under `Keep`, with
 an entry of [GE.19a] `uvSubsOf R`, the gluon legs of the two `qqg` vertices form one line.
@@ -194,7 +194,7 @@ theorem GE.false_of_vertex_gluons_offLoop {Γ : CutGraph nf} (hΓ : Γ ∈ disGr
   rw [Γ.g.pair_invol] at hst'
   exact hts hst'.symm
 
-/-- **[R.15a.3.p3.h6y3] The gluon legs pair with each other** (B62 (b) step 3a, B68 (a)): at
+/-- **[R.15a.3.p3.h6y3] The gluon legs pair with each other** (B62 (b) step 3a, B85 (a)): at
 `k = 2` without counterterm vertices, under `Keep`, with an entry `e` of [GE.19a] `uvSubsOf R` and
 `g_s` vertices `w₁ ≠ w₂` ([R.15a.3.p3.h6l]), the gluon legs `γ₁` at `w₁` and `γ₂` at `w₂` form one
 line. Otherwise both end at the target ([R.15a.3.p3.h6y2]) and carry no loop

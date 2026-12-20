@@ -24,15 +24,43 @@ open Filter Topology Complex Set MeasureTheory
 
 variable {nf : ℕ}
 
-/-- **[RG.11.d13a]** The target-leg loop [RG.11.d12] depends on the routing only. -/
+/-- **[RG.11.d13a]** The hard-cut coordinate [RG.11.d12] depends on the routing only. -/
 theorem targetLoop_congr_route {Γ : CutGraph nf} {t t' : GE.Term Γ} (h : t'.route = t.route) :
     targetLoop t' = targetLoop t := by
-  unfold targetLoop
-  rw [h]
+  have hcoord : GE.coordLoop t' = GE.coordLoop t := by
+    funext c
+    simp only [GE.coordLoop, h]
+  have hstep (taken : List (Fin Γ.g.loops)) : GE.solveStep t' taken = GE.solveStep t taken := by
+    funext acc c
+    simp only [GE.solveStep, hcoord, h]
+  simp only [targetLoop, GE.solveLoops, hcoord, hstep, GE.tgtLoop, h]
 
 /-- **[RG.11.d13b]** The on-shell hard map [RG.11.d13] is idempotent. -/
 @[simp] theorem onShellHard_onShellHard {Γ : CutGraph nf} (t : GE.Term Γ) :
     onShellHard (onShellHard t) = onShellHard t := rfl
+
+/-- **[RG.11.d13c.h1]** Approximation sets the leading-power flag alongside the on-shell loop. -/
+private theorem approxTerm_support_kinematics {Γ : CutGraph nf}
+    (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+    ∀ u ∈ (approxTerm A t).support, u.route = t.route ∧ u.hardPlus = targetLoop t ∧
+      u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt ∧ u.leadingPower = true := by
+  set P : Set (GE.Term Γ) := {u | u.route = t.route ∧ u.hardPlus = targetLoop t ∧
+      u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt ∧ u.leadingPower = true} with hP
+  have hmem : approxTerm A t ∈ Finsupp.supported ℂ ℂ P := by
+    unfold approxTerm
+    split
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard]; rfl)
+    · split_ifs
+      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+          Finsupp.single_mem_supported ℂ _
+            (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard]; rfl)
+      · exact Finsupp.single_mem_supported ℂ _
+          (by simp [hP, kGluonsExcept, momProj, onShellHard]; rfl)
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simp [hP, kGluonsExcept, momProj, onShellHard]; rfl)
+  intro u hu
+  exact (Finsupp.mem_supported ℂ _).mp hmem hu
 
 /-- **[RG.11.d13c] Fields kept by the approximation** (B21 (c2.iii)): every term of
 [RG.11.d8] `approxTerm A t` has `t`'s routing, kinematic data, UV subtractions and PDF-counterterm
@@ -40,23 +68,9 @@ data, and its on-shell hard loop is `t`'s target-leg loop [RG.11.d12]. -/
 theorem approxTerm_support_fields {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
     ∀ u ∈ (approxTerm A t).support, u.route = t.route ∧ u.hardPlus = targetLoop t ∧
       u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt := by
-  set P : Set (GE.Term Γ) := {u | u.route = t.route ∧ u.hardPlus = targetLoop t ∧
-      u.kin = t.kin ∧ u.uvSub = t.uvSub ∧ u.pdfCt = t.pdfCt} with hP
-  have hmem : approxTerm A t ∈ Finsupp.supported ℂ ℂ P := by
-    unfold approxTerm
-    split
-    · exact Finsupp.single_mem_supported ℂ _
-        (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
-    · split_ifs
-      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
-          Finsupp.single_mem_supported ℂ _
-            (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard, targetLoop])
-      · exact Finsupp.single_mem_supported ℂ _
-          (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
-    · exact Finsupp.single_mem_supported ℂ _
-        (by simp [hP, kGluonsExcept, momProj, onShellHard, targetLoop])
   intro u hu
-  exact (Finsupp.mem_supported ℂ _).mp hmem hu
+  obtain ⟨hr, hh, hk, hs, hc, -⟩ := approxTerm_support_kinematics A t u hu
+  exact ⟨hr, hh, hk, hs, hc⟩
 
 /-- **[RG.11.d13d] `T_H` keeps the on-shell hard map** (B21 (c2.iii)): for a term `u` of
 `approxTerm A t` (e.g. `C_c Γ`) and a term `u'` of `approxTerm A' u` (e.g. `T_H C_c Γ`), the
@@ -80,10 +94,10 @@ identity on the hard kinematics of the terms of `approxTerm A t`. -/
 theorem onShellHard_of_mem_approxTerm {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV))
     (t : GE.Term Γ) {u : GE.Term Γ} (hu : u ∈ (approxTerm A t).support) :
     onShellHard u = u := by
-  obtain ⟨-, hh, -⟩ := approxTerm_support_fields A t u hu
+  obtain ⟨hr, hh, -, -, -, hp⟩ := approxTerm_support_kinematics A t u hu
   have : targetLoop u = u.hardPlus := by
-    rw [hh]; exact targetLoop_congr_route (approxTerm_support_fields A t u hu).1
-  simp only [onShellHard, this]
+    rw [hh]; exact targetLoop_congr_route hr
+  simp only [onShellHard, this, ← hp]
 
 /-- **[G.35s.5a] The compensator lemma for one term** (B21 (c2.i), (c2.ii)): for the
 angle-averaged input [GE.E30a] of the `uvSub` entry on loop `j` of a term `u` at the point `ℓ`,
