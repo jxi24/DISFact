@@ -550,4 +550,518 @@ theorem onShellInsertion_catEarsCtQuarkRightCut (f g : Fin nf)
   intro h
   fin_cases h <;> simp [GE.Canon.isCut]
 
+/-! ### Two-flavor cat's-ears counterterm graphs ([R.15a.3.E.h2g14]–[R.15a.3.E.h2g23]) -/
+
+/-- **[R.15a.3.E.h2g14a] Two-flavor cat's ears with the current counterterm `ctCurrent f 1` at the left photon vertex `1`, the right photon vertex `2` of flavor `g`** (B67, h2h list, lead option (a)):
+vertices `0` target, `1`, `2` photon vertices (left, right); lines target–`1` twice, target–`2`
+twice. -/
+abbrev catEarsCtCurrentLeftFG (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 3
+      nH := 8
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2]
+      kind := ![.target, .ctCurrent f 1, .current g]
+      pair := ![5, 4, 7, 6, 1, 0, 3, 2]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g] }
+  side := ![true, true, false]
+
+/-- **[R.15a.3.E.h2g14b]** `catEarsCtCurrentLeftFG f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (both left target legs are quark-like). -/
+
+theorem catEarsCtCurrentLeftFG_mem_disGraphs (f g : Fin nf) :
+    catEarsCtCurrentLeftFG f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtCurrentLeftFG f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨f, g, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, f, rfl, .refl⟩
+        · exact ⟨2, g, rfl, .refl⟩ }
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g15a] Two-flavor cat's ears with the current counterterm `ctCurrent f 1` at the right photon vertex `2`, the left photon vertex `1` of flavor `g`** (B67, h2h list, lead option (a)):
+vertices `0` target, `1`, `2` photon vertices (left, right); lines target–`1` twice, target–`2`
+twice. -/
+abbrev catEarsCtCurrentRightFG (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 3
+      nH := 8
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2]
+      kind := ![.target, .current g, .ctCurrent f 1]
+      pair := ![5, 4, 7, 6, 1, 0, 3, 2]
+      pair_invol := by decide
+      field := ![.quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f] }
+  side := ![true, true, false]
+
+/-- **[R.15a.3.E.h2g15b]** `catEarsCtCurrentRightFG f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (both left target legs are quark-like). -/
+
+theorem catEarsCtCurrentRightFG_mem_disGraphs (f g : Fin nf) :
+    catEarsCtCurrentRightFG f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtCurrentRightFG f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨g, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, g, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .refl⟩ }
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g16a] Two-flavor cat's ears with the quark counterterm `3` on the left target leg target(`0`)–`3`–`1`(`5`), on the left (its photon vertex's side)** (B67, h2h list, lead option (a)):
+vertices `0` target, `1` current (left), `2` current (right), `3` `ctQuark f 1`; the chain through
+`3` has flavor `f`, the other chain flavor `g`. -/
+abbrev catEarsCtQuarkLeftFG (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current f, .current g, .ctQuark f 1]
+      pair := ![9, 4, 7, 6, 1, 8, 3, 2, 5, 0]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f] }
+  side := ![true, true, false, true]
+
+/-- **[R.15a.3.E.h2g16b]** `catEarsCtQuarkLeftFG f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (two quark-like target legs on one side). -/
+
+theorem catEarsCtQuarkLeftFG_mem_disGraphs (f g : Fin nf) :
+    catEarsCtQuarkLeftFG f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtQuarkLeftFG f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨1, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩
+            · exact .single ⟨0, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨f, g, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨3, rfl, rfl⟩, ⟨1, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, f, rfl, .refl⟩
+        · exact ⟨2, g, rfl, .refl⟩
+        · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 8, rfl, rfl⟩⟩ }
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g17a] Two-flavor cat's ears with the quark counterterm `3` on the other left target leg target(`1`)–`3`–`1`(`4`), on the left** (B67, h2h list, lead option (a)):
+vertices `0` target, `1` current (left), `2` current (right), `3` `ctQuark f 1`; the chain through
+`3` has flavor `f`, the other chain flavor `g`. -/
+abbrev catEarsCtQuarkLeft'FG (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current f, .current g, .ctQuark f 1]
+      pair := ![5, 8, 7, 6, 9, 0, 3, 2, 1, 4]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f] }
+  side := ![true, true, false, true]
+
+/-- **[R.15a.3.E.h2g17b]** `catEarsCtQuarkLeft'FG f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (two quark-like target legs on one side). -/
+
+theorem catEarsCtQuarkLeft'FG_mem_disGraphs (f g : Fin nf) :
+    catEarsCtQuarkLeft'FG f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtQuarkLeft'FG f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩
+            · exact .single ⟨1, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨f, g, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨3, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, f, rfl, .refl⟩
+        · exact ⟨2, g, rfl, .refl⟩
+        · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 9, rfl, rfl⟩⟩ }
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g18a] Two-flavor cat's ears with the quark counterterm `3` on the right target leg target(`2`)–`3`–`2`(`7`), on the right** (B67, h2h list, lead option (a)):
+vertices `0` target, `1` current (left), `2` current (right), `3` `ctQuark f 1`; the chain through
+`3` has flavor `f`, the other chain flavor `g`. -/
+abbrev catEarsCtQuarkRightFG (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current g, .current f, .ctQuark f 1]
+      pair := ![5, 4, 9, 6, 1, 0, 3, 8, 7, 2]
+      pair_invol := by decide
+      field := ![.quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f, .quark f, .antiquark f] }
+  side := ![true, true, false, false]
+
+/-- **[R.15a.3.E.h2g18b]** `catEarsCtQuarkRightFG f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (two quark-like target legs on one side). -/
+
+theorem catEarsCtQuarkRightFG_mem_disGraphs (f g : Fin nf) :
+    catEarsCtQuarkRightFG f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtQuarkRightFG f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨3, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨g, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨3, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, g, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 8, rfl, rfl⟩⟩ }
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g19a] Two-flavor cat's ears with the quark counterterm `3` on the other right target leg target(`3`)–`3`–`2`(`6`), on the right** (B67, h2h list, lead option (a)):
+vertices `0` target, `1` current (left), `2` current (right), `3` `ctQuark f 1`; the chain through
+`3` has flavor `f`, the other chain flavor `g`. -/
+abbrev catEarsCtQuarkRight'FG (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current g, .current f, .ctQuark f 1]
+      pair := ![5, 4, 7, 8, 1, 0, 9, 2, 3, 6]
+      pair_invol := by decide
+      field := ![.quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f, .quark f, .antiquark f] }
+  side := ![true, true, false, false]
+
+/-- **[R.15a.3.E.h2g19b]** `catEarsCtQuarkRight'FG f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (two quark-like target legs on one side). -/
+
+theorem catEarsCtQuarkRight'FG_mem_disGraphs (f g : Fin nf) :
+    catEarsCtQuarkRight'FG f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtQuarkRight'FG f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩
+            · exact .single ⟨3, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨g, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, g, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 9, rfl, rfl⟩⟩ }
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g20a] Two-flavor cat's ears with the quark counterterm `3` on the left target leg target(`0`)–`3`–`1`(`5`), on the right of the cut (the line `3`–`1` is cut)** (B67, h2h list, lead option (a)):
+vertices `0` target, `1` current (left), `2` current (right), `3` `ctQuark f 1`; the chain through
+`3` has flavor `f`, the other chain flavor `g`. -/
+abbrev catEarsCtQuarkLeftCut (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current f, .current g, .ctQuark f 1]
+      pair := ![9, 4, 7, 6, 1, 8, 3, 2, 5, 0]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f] }
+  side := ![true, true, false, false]
+
+/-- **[R.15a.3.E.h2g20b]** `catEarsCtQuarkLeftCut f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (two quark-like target legs on one side). -/
+
+theorem catEarsCtQuarkLeftCut_mem_disGraphs (f g : Fin nf) :
+    catEarsCtQuarkLeftCut f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtQuarkLeftCut f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨1, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩
+            · exact .single ⟨0, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨f, g, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨3, rfl, rfl⟩, ⟨1, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, f, rfl, .refl⟩
+        · exact ⟨2, g, rfl, .refl⟩
+        · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 8, rfl, rfl⟩⟩ }
+  · have := (keep_iff _).mp h false 2 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 3
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g21a] Two-flavor cat's ears with the quark counterterm `3` on the other left target leg target(`1`)–`3`–`1`(`4`), on the right of the cut** (B67, h2h list, lead option (a)):
+vertices `0` target, `1` current (left), `2` current (right), `3` `ctQuark f 1`; the chain through
+`3` has flavor `f`, the other chain flavor `g`. -/
+abbrev catEarsCtQuarkLeft'Cut (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current f, .current g, .ctQuark f 1]
+      pair := ![5, 8, 7, 6, 9, 0, 3, 2, 1, 4]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f] }
+  side := ![true, true, false, false]
+
+/-- **[R.15a.3.E.h2g21b]** `catEarsCtQuarkLeft'Cut f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (two quark-like target legs on one side). -/
+
+theorem catEarsCtQuarkLeft'Cut_mem_disGraphs (f g : Fin nf) :
+    catEarsCtQuarkLeft'Cut f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtQuarkLeft'Cut f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩
+            · exact .single ⟨1, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨f, g, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨3, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, f, rfl, .refl⟩
+        · exact ⟨2, g, rfl, .refl⟩
+        · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 9, rfl, rfl⟩⟩ }
+  · have := (keep_iff _).mp h false 2 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 3
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g22a] Two-flavor cat's ears with the quark counterterm `3` on the other right target leg target(`3`)–`3`–`2`(`6`), on the left of the cut (the line `3`–`2` is cut)** (B67, h2h list, lead option (a)):
+vertices `0` target, `1` current (left), `2` current (right), `3` `ctQuark f 1`; the chain through
+`3` has flavor `f`, the other chain flavor `g`. -/
+abbrev catEarsCtQuarkRight'Cut (f g : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 10
+      vtx := ![0, 0, 0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current g, .current f, .ctQuark f 1]
+      pair := ![5, 4, 7, 8, 1, 0, 9, 2, 3, 6]
+      pair_invol := by decide
+      field := ![.quark g, .antiquark g, .quark f, .antiquark f, .quark g, .antiquark g, .quark f, .antiquark f, .quark f, .antiquark f] }
+  side := ![true, true, false, true]
+
+/-- **[R.15a.3.E.h2g22b]** `catEarsCtQuarkRight'Cut f g` is a DIS cut graph with `gPower = 2` and fails
+[R.15a.3.keep] (two quark-like target legs on one side). -/
+
+theorem catEarsCtQuarkRight'Cut_mem_disGraphs (f g : Fin nf) :
+    catEarsCtQuarkRight'Cut f g ∈ disGraphs nf 2 ∧ ¬ Keep (catEarsCtQuarkRight'Cut f g) := by
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+    refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
+    exact
+    { wf :=
+        { no_external := by intro h; fin_cases h <;> simp
+          dual := by intro h; fin_cases h <;> rfl
+          no_target_selfloop := by intro h; fin_cases h <;> simp
+          signature := by intro v sig hsig; fin_cases v <;> cases hsig <;> exact .inl rfl
+          ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+          connected := FGraph.connected_of_root _ 0 fun v => by
+            fin_cases v
+            · rfl
+            · exact .single ⟨0, rfl, rfl⟩
+            · exact .single ⟨2, rfl, rfl⟩
+            · exact .single ⟨3, rfl, rfl⟩ }
+      one_target := Finset.card_eq_one.mpr ⟨0, by
+        ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+      currents := ⟨g, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+        intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+      no_eikonal := by intro v; fin_cases v <;> simp
+      no_pdfOp := by intro v a; fin_cases v <;> simp
+      cut_ok := by intro h _; fin_cases h <;> trivial
+      target_side := by intro v hv; fin_cases v <;> simp_all
+      target_cut := by
+        intro v hv s; fin_cases v <;> simp at hv
+        cases s; exacts [⟨2, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+      photon_reach := by
+        intro v hv; fin_cases v
+        · simp at hv
+        · exact ⟨1, g, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .refl⟩
+        · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 9, rfl, rfl⟩⟩ }
+  · have := (keep_iff _).mp h true 0 ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩ 1
+      ⟨⟨rfl, rfl⟩, by simp [CutGraph.isQuarkLike]⟩
+    exact absurd (congrArg Fin.val this) (by simp)
+
+/-- **[R.15a.3.E.h2g23] The single-flavor cat's-ears counterterm graphs are the `f = g` case**
+of the two-flavor ones ([R.15a.3.E.h2g1]–[R.15a.3.E.h2g10a]). -/
+theorem catEarsCtFG_self (f : Fin nf) :
+    catEarsCtCurrentLeftFG f f = catEarsCtCurrentLeft f ∧
+      catEarsCtCurrentRightFG f f = catEarsCtCurrentRight f ∧
+      catEarsCtQuarkLeftFG f f = catEarsCtQuarkLeft f ∧
+      catEarsCtQuarkLeft'FG f f = catEarsCtQuarkLeft' f ∧
+      catEarsCtQuarkRightFG f f = catEarsCtQuarkRight f ∧
+      catEarsCtQuarkRight'FG f f = catEarsCtQuarkRight' f :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+
 end DISFact
