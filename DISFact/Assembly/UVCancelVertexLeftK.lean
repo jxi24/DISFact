@@ -1,0 +1,224 @@
+import DISFact.Assembly.UVCancelVertexLeftHG
+
+/-!
+# [R.15a.3.p3.A6.1] The gluon momentum `k` in `S₁`, `S₂` moves with the free minus component
+
+The single K-gluon term of the line `3`–`4` ([R.15a.3.p3.h5z9] `vertexLeft_gluonTermsD_line34`) carries
+`−k̸` with `k = p₄` the propagator momentum of line `4` at the hard-cut kinematics. Line `4` is one of
+the two pole lines of the residue sum ([R.15a.3.p3.h5zz50]), so its free slope is nonzero and `k`
+depends on the free minus component `m`: `k(m) = k(0).minusShift (m · s₄)`.
+[R.15a.3.p3.h5zz44] / [R.15a.3.p3.h5zz45] (`vertexLeftS1_hardMap`, `vertexLeftS2_hardMap`) treat `k`
+as a constant. Here `N₁`, `N₂` get a slope `s_k` for `k`; at the call site `k = p₄(m)` and `s_k = s₄`.
+With the slopes of lines `5`, `7` zero, `N₁` with a moving `k` has degree at most one in `m`
+(it was constant before), which is the `C α + C β X` numerator of
+[R.15a.3.p3.A6.1] `tendsto_residue_sum_twoPoleG`.
+-/
+
+namespace DISFact
+
+open Polynomial
+
+/-- **[R.15a.3.p3.A6.1] `N₁` with a moving `k`** ([R.15a.3.p3.h5zz44] `vertexLeftN1` with the slope
+`sk` of `k` in every trace slot of `k`). -/
+noncomputable def vertexLeftN1k (q d : ℂ) (k P p2 p5 p7 : LC) (sk s5 s7 : ℝ) (ab : ℂ × ℂ) : ℂ[X] :=
+  (C (-ab.1) * (C (Complex.I * q * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) * (Complex.I *
+      (Complex.I * q)))) * (C (1 / 2 : ℂ) * (C 2 * lcTr4Poly p5 p7 k ⟨1, 0, 0⟩ s5 s7 sk 0 -
+      C 2 * lcTr4Poly k p7 p5 ⟨1, 0, 0⟩ sk s7 s5 0 + C (2 - d) * lcTr4Poly p7 k p5 ⟨1, 0, 0⟩ s7 sk s5 0))) +
+    C ab.2 * (C (Complex.I * q * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) * (Complex.I *
+      (Complex.I * q)))) * (C (1 / 2 : ℂ) * lcTr6Poly P p7 k p5 P ⟨1, 0, 0⟩ 0 s7 sk s5 0 0))) *
+    C (Complex.I * (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * (p2.plus : ℂ))
+
+/-- **[R.15a.3.p3.A6.1]** `vertexLeftN1k` with `sk = 0` is `vertexLeftN1`. -/
+theorem vertexLeftN1k_zero (q d : ℂ) (k P p2 p5 p7 : LC) (s5 s7 : ℝ) (ab : ℂ × ℂ) :
+    vertexLeftN1k q d k P p2 p5 p7 0 s5 s7 ab = vertexLeftN1 q d k P p2 p5 p7 s5 s7 ab := rfl
+
+/-- **[R.15a.3.p3.A6.1] `S₁` at the hard-cut kinematics with `k = p₄`** ([R.15a.3.p3.h5zz44]
+`vertexLeftS1_hardMap` with the gluon momentum moving along the free minus direction):
+`S₁ = c · N₁ₖ(m) / (den p₅ · den p₂)`, `N₁ₖ` at the momenta and slopes of `m = 0`. -/
+theorem vertexLeftS1_hardMap_k {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    [Unique (GE.FreeLoop t)] (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) {k₀ : Fin (CtGraphs.vertexLeft f).g.loops}
+    {i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length} (hk : t.hardPlus = some k₀)
+    (hi : GE.hardCut t k₀ = some i)
+    (hfree : ∀ (i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length)
+      (j : Fin (CtGraphs.vertexLeft f).g.loops), GE.cutLoop t j = false →
+      t.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j = 0)
+    (hlsub : ∀ j', GE.cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j : ℝ) *
+        (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
+    (m : GE.FreeLoop t → ℝ) (H : GE.HardSplit (CtGraphs.vertexLeft f))
+    (hH : H.loops = (GE.hardMap t dir lsq ℓ m).1) (η : ℝ) (d c : ℂ) (ab : ℂ × ℂ) :
+    vertexLeftS1 f t H η d c (t.propMom 4 H.loops) ab =
+      c * (vertexLeftN1k (t.kin.charge f) d (t.propMom 4 (GE.hardMap t dir lsq ℓ 0).1)
+          t.kin.projectorP
+          (t.propMom 2 (GE.hardMap t dir lsq ℓ 0).1) (t.propMom 5 (GE.hardMap t dir lsq ℓ 0).1)
+          (t.propMom 7 (GE.hardMap t dir lsq ℓ 0).1)
+          (GE.freeSlope t 4 (default : GE.FreeLoop t).1)
+          (GE.freeSlope t 5 (default : GE.FreeLoop t).1)
+          (GE.freeSlope t 7 (default : GE.FreeLoop t).1) ab).eval ((m default : ℝ) : ℂ) *
+        ((Model.SM.feynmanDenom true (GE.sqD t H 5) η)⁻¹ *
+          (Model.SM.feynmanDenom true (GE.sqD t H 2) η)⁻¹) := by
+  have e := fun h => GE.propMom_hardMap_minusShift t dir lsq ℓ hk hi hfree hlsub m h
+  rw [vertexLeftS1_eq, hH, e 2, e 4, e 5, e 7, LC.dot_wilsonDir_left]
+  simp only [vertexLeftN1k, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval, lcTr6Poly_eval,
+    LC.minusShift_mul_zero]
+  simp only [LC.minusShift]
+  ring
+
+/-- **[R.15a.3.p3.A6.1] `hdeg` for `S₁` with a moving `k`**: with the slopes of lines `5`, `7` zero
+only `k` is shifted, so `N₁ₖ` has degree at most one. -/
+theorem vertexLeftN1k_natDegree_le_one (q d : ℂ) (k P p2 p5 p7 : LC) (sk : ℝ) (ab : ℂ × ℂ) :
+    (vertexLeftN1k q d k P p2 p5 p7 sk 0 0 ab).natDegree ≤ 1 := by
+  have hA : ∀ p r : ℂ[X], p.natDegree ≤ 1 → r.natDegree ≤ 1 → (p + r).natDegree ≤ 1 :=
+    fun _ _ h1 h2 => natDegree_add_le_of_degree_le h1 h2
+  have hS : ∀ p r : ℂ[X], p.natDegree ≤ 1 → r.natDegree ≤ 1 → (p - r).natDegree ≤ 1 :=
+    fun _ _ h1 h2 => natDegree_sub_le_of_le h1 h2
+  have hC : ∀ (a : ℂ) (p : ℂ[X]), p.natDegree ≤ 1 → (C a * p).natDegree ≤ 1 :=
+    fun _ _ h => (natDegree_C_mul_le _ _).trans h
+  have hCr : ∀ (p : ℂ[X]) (a : ℂ), p.natDegree ≤ 1 → (p * C a).natDegree ≤ 1 :=
+    fun _ _ h => natDegree_mul_le.trans (by rw [natDegree_C]; omega)
+  unfold vertexLeftN1k
+  refine hCr _ _ (hA _ _ (hC _ _ (hC _ _ (hC _ _ (hA _ _ (hS _ _
+    (hC _ _ ((lcTr4Poly_natDegree_wt ..).trans ?_)) (hC _ _ ((lcTr4Poly_natDegree_wt ..).trans ?_)))
+    (hC _ _ ((lcTr4Poly_natDegree_wt ..).trans ?_))))))
+    (hC _ _ (hC _ _ (hC _ _ ((lcTr6Poly_natDegree_wt ..).trans ?_))))) <;> simp
+
+/-- **[R.15a.3.p3.A6.1]** The `S₁` numerator with the line-`5` coefficient in front
+(`C a · N₁ₖ(sk, 0, 0)`) has degree at most one: `hdeg` of [R.15a.3.p3.h5zz33] with `n = 2`. -/
+theorem vertexLeftS1k_hdeg (a q d : ℂ) (k P p2 p5 p7 : LC) (sk : ℝ) (ab : ℂ × ℂ) :
+    (C a * vertexLeftN1k q d k P p2 p5 p7 sk 0 0 ab).natDegree + 1 ≤ 2 := by
+  have := (natDegree_C_mul_le a _).trans (vertexLeftN1k_natDegree_le_one q d k P p2 p5 p7 sk ab)
+  omega
+
+/-- **[R.15a.3.p3.A6.1] `N₂` with a moving `k`** ([R.15a.3.p3.h5zz45] `vertexLeftN2` with the slope
+`sk` of `k` in every trace slot of `k`; the `λ` terms do not contain `k`). -/
+noncomputable def vertexLeftN2k (q d lam : ℂ) (k P p2 p5 p7 : LC) (sk s2 s5 s7 : ℝ) (ab : ℂ × ℂ) :
+    ℂ[X] :=
+  let K : ℂ := Complex.I * q * (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * Complex.I *
+    (Complex.I * q) * Complex.I * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))
+  let nb : LC := ⟨1, 0, 0⟩
+  let nP : LC := ⟨0, √2, 0⟩
+  let nM : LC := ⟨(√2)⁻¹, 0, 0⟩
+  C (-ab.1) * (C (1 / 2 : ℂ) * (C K * (C 2 * lcTr6Poly p5 p7 k p2 wilsonDir nb s5 s7 sk s2 0 0 -
+      C 2 * lcTr6Poly k p7 p5 p2 wilsonDir nb sk s7 s5 s2 0 0 +
+      C (2 - d) * lcTr6Poly p7 k p5 p2 wilsonDir nb s7 sk s5 s2 0 0) +
+    C (lam * K) * (C (2 * (d - 2)) * lcTr4Poly p5 p7 wilsonDir nb s5 s7 0 0 +
+      C ((d - 2) * (d - 4)) * lcTr4Poly p7 p5 wilsonDir nb s7 s5 0 0 -
+      C 2 * lcTr6Poly p5 p7 nP nM wilsonDir nb s5 s7 0 0 0 0 +
+      C 2 * lcTr6Poly nP p7 p5 nM wilsonDir nb 0 s7 s5 0 0 0 +
+      C (d - 2) * lcTr6Poly p7 nP p5 nM wilsonDir nb s7 0 s5 0 0 0 -
+      C 2 * lcTr6Poly p5 p7 nM nP wilsonDir nb s5 s7 0 0 0 0 +
+      C 2 * lcTr6Poly nM p7 p5 nP wilsonDir nb 0 s7 s5 0 0 0 +
+      C (d - 2) * lcTr6Poly p7 nM p5 nP wilsonDir nb s7 0 s5 0 0 0))) +
+  C ab.2 * (C (1 / 2 : ℂ) * (C K * lcTr8Poly P p7 k p5 P p2 wilsonDir nb 0 s7 sk s5 0 s2 0 0 +
+    C (lam * K) * (C 2 * lcTr6Poly P p7 P p5 wilsonDir nb 0 s7 0 s5 0 0 +
+      C (d - 2) * lcTr6Poly P p7 p5 P wilsonDir nb 0 s7 s5 0 0 0 -
+      lcTr8Poly P p7 nP p5 P nM wilsonDir nb 0 s7 0 s5 0 0 0 0 -
+      lcTr8Poly P p7 nM p5 P nP wilsonDir nb 0 s7 0 s5 0 0 0 0)))
+
+/-- **[R.15a.3.p3.A6.1]** `vertexLeftN2k` with `sk = 0` is `vertexLeftN2`. -/
+theorem vertexLeftN2k_zero (q d lam : ℂ) (k P p2 p5 p7 : LC) (s2 s5 s7 : ℝ) (ab : ℂ × ℂ) :
+    vertexLeftN2k q d lam k P p2 p5 p7 0 s2 s5 s7 ab = vertexLeftN2 q d lam k P p2 p5 p7 s2 s5 s7 ab :=
+  rfl
+
+/-- **[R.15a.3.p3.A6.1] `S₂` at the hard-cut kinematics with `k = p̂₄`** ([R.15a.3.p3.h5zz45]
+`vertexLeftS2_hardMap` with the gluon momentum moving along the free minus direction). -/
+theorem vertexLeftS2_hardMap_k {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    [Unique (GE.FreeLoop t)] (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) {k₀ : Fin (CtGraphs.vertexLeft f).g.loops}
+    {i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length} (hk : t.hardPlus = some k₀)
+    (hi : GE.hardCut t k₀ = some i)
+    (hfree : ∀ (i : Fin (GE.cutReps (Γ := CtGraphs.vertexLeft f)).length)
+      (j : Fin (CtGraphs.vertexLeft f).g.loops), GE.cutLoop t j = false →
+      t.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j = 0)
+    (hlsub : ∀ j', GE.cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j : ℝ) *
+        (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
+    (m : GE.FreeLoop t → ℝ) (H : GE.HardSplit (CtGraphs.vertexLeft f))
+    (hH : H.loops = (GE.hardMap t dir lsq ℓ m).1) (hx : H.extra = false) (η : ℝ) (d c : ℂ)
+    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (h5 : GE.ltCoeff t H.dir 5 = 0)
+    (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    vertexLeftS2 f t H η d c (t.propMom 4 H.loops) ab =
+      c * (vertexLeftN2k (t.kin.charge f) d
+          ((H.lsq : ℂ) * (GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2 / (d - 2)))
+          (t.propMom 4 (GE.hardMap t dir lsq ℓ 0).1) t.kin.projectorP
+          (t.propMom 2 (GE.hardMap t dir lsq ℓ 0).1) (t.propMom 5 (GE.hardMap t dir lsq ℓ 0).1)
+          (t.propMom 7 (GE.hardMap t dir lsq ℓ 0).1)
+          (GE.freeSlope t 4 (default : GE.FreeLoop t).1)
+          (GE.freeSlope t 2 (default : GE.FreeLoop t).1)
+          (GE.freeSlope t 5 (default : GE.FreeLoop t).1)
+          (GE.freeSlope t 7 (default : GE.FreeLoop t).1) ab).eval ((m default : ℝ) : ℂ) *
+        ((Model.SM.feynmanDenom true (GE.sqD t H 5) η)⁻¹ *
+          (Model.SM.feynmanDenom true (GE.sqD t H 2) η)⁻¹) := by
+  have e := fun h => GE.propMom_hardMap_minusShift t dir lsq ℓ hk hi hfree hlsub m h
+  rw [vertexLeftS2_eq f t H hx η d c _ ab hins h5 h7, hH, e 2, e 4, e 5, e 7, vertexLeftC2]
+  simp only [vertexLeftN2k, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval, lcTr6Poly_eval,
+    lcTr8Poly_eval, LC.minusShift_mul_zero]
+  ring
+
+/-- **[R.15a.3.p3.A6.1] Adjacent Wilson direction kills a minus shift (six gammas):** the minus
+shift of a vector is along `n = wilsonDir`, so shifting the slot next to `n̸` gives `n̸ n̸ = n² = 0`. -/
+theorem lcTr6Poly_shift_wilson (a b c e g : LC) (sa sb sc se sg : ℝ) :
+    lcTr6Poly a b c e wilsonDir g sa sb sc se 0 sg = lcTr6Poly a b c e wilsonDir g sa sb sc 0 0 sg := by
+  simp only [lcTr6Poly, lcTr4Poly, lcDotPoly, LC.dot, wilsonDir, inner_zero_left, inner_zero_right]
+  simp only [Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_sub, Complex.ofReal_zero,
+    Complex.ofReal_one, map_add, map_mul, map_sub, map_zero, map_one]
+  ring
+
+/-- **[R.15a.3.p3.A6.1] Adjacent Wilson direction kills a minus shift (eight gammas).** -/
+theorem lcTr8Poly_shift_wilson (a b c e f g i : LC) (sa sb sc se sf sg si : ℝ) :
+    lcTr8Poly a b c e f g wilsonDir i sa sb sc se sf sg 0 si =
+      lcTr8Poly a b c e f g wilsonDir i sa sb sc se sf 0 0 si := by
+  simp only [lcTr8Poly, lcTr6Poly, lcTr4Poly, lcDotPoly, LC.dot, wilsonDir, inner_zero_left,
+    inner_zero_right]
+  simp only [Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_sub, Complex.ofReal_zero,
+    Complex.ofReal_one, map_add, map_mul, map_sub, map_zero, map_one]
+  ring
+
+/-- **[R.15a.3.p3.A6.1] `hdeg` for `S₂` with a moving `k`**: with the slopes of lines `5`, `7` zero,
+the shift of `p₂` sits next to `n̸` in every word (so it drops out, `lcTr6Poly_shift_wilson`,
+`lcTr8Poly_shift_wilson`) and only `k` is shifted: `N₂ₖ` has degree at most one. -/
+theorem vertexLeftN2k_natDegree_le_one (q d lam : ℂ) (k P p2 p5 p7 : LC) (sk s2 : ℝ) (ab : ℂ × ℂ) :
+    (vertexLeftN2k q d lam k P p2 p5 p7 sk s2 0 0 ab).natDegree ≤ 1 := by
+  have hA : ∀ p r : ℂ[X], p.natDegree ≤ 1 → r.natDegree ≤ 1 → (p + r).natDegree ≤ 1 :=
+    fun _ _ h1 h2 => natDegree_add_le_of_degree_le h1 h2
+  have hS : ∀ p r : ℂ[X], p.natDegree ≤ 1 → r.natDegree ≤ 1 → (p - r).natDegree ≤ 1 :=
+    fun _ _ h1 h2 => natDegree_sub_le_of_le h1 h2
+  have hC : ∀ (a : ℂ) (p : ℂ[X]), p.natDegree ≤ 1 → (C a * p).natDegree ≤ 1 :=
+    fun _ _ h => (natDegree_C_mul_le _ _).trans h
+  have h4 : ∀ {a b c e : LC} {sa sb sc se : ℝ},
+      slopeWt sa + slopeWt sb + slopeWt sc + slopeWt se ≤ 1 →
+      (lcTr4Poly a b c e sa sb sc se).natDegree ≤ 1 :=
+    fun h => (lcTr4Poly_natDegree_wt ..).trans h
+  have h6 : ∀ {a b c e f g : LC} {sa sb sc se sf sg : ℝ},
+      slopeWt sa + slopeWt sb + slopeWt sc + slopeWt se + slopeWt sf + slopeWt sg ≤ 1 →
+      (lcTr6Poly a b c e f g sa sb sc se sf sg).natDegree ≤ 1 :=
+    fun h => (lcTr6Poly_natDegree_wt ..).trans h
+  have h8 : ∀ {a b c e f g h i : LC} {sa sb sc se sf sg sh si : ℝ},
+      slopeWt sa + slopeWt sb + slopeWt sc + slopeWt se + slopeWt sf + slopeWt sg + slopeWt sh +
+        slopeWt si ≤ 1 →
+      (lcTr8Poly a b c e f g h i sa sb sc se sf sg sh si).natDegree ≤ 1 :=
+    fun h => (lcTr8Poly_natDegree_wt ..).trans h
+  have w := slopeWt_le_one sk
+  unfold vertexLeftN2k
+  simp only [lcTr6Poly_shift_wilson p5 p7 k p2 _ 0 0 sk s2 0,
+    lcTr6Poly_shift_wilson k p7 p5 p2 _ sk 0 0 s2 0, lcTr6Poly_shift_wilson p7 k p5 p2 _ 0 sk 0 s2 0,
+    lcTr8Poly_shift_wilson P p7 k p5 P p2 _ 0 0 sk 0 0 s2 0]
+  exact hA _ _ (hC _ _ (hC _ _ (hA _ _ (hC _ _ (hA _ _ (hS _ _ (hC _ _ (h6 (by simpa using w)))
+      (hC _ _ (h6 (by simpa using w)))) (hC _ _ (h6 (by simpa using w)))))
+    (hC _ _ (hA _ _ (hA _ _ (hS _ _ (hA _ _ (hA _ _ (hS _ _ (hA _ _ (hC _ _ (h4 (by simp)))
+      (hC _ _ (h4 (by simp)))) (hC _ _ (h6 (by simp)))) (hC _ _ (h6 (by simp))))
+      (hC _ _ (h6 (by simp)))) (hC _ _ (h6 (by simp)))) (hC _ _ (h6 (by simp))))
+      (hC _ _ (h6 (by simp))))))))
+    (hC _ _ (hC _ _ (hA _ _ (hC _ _ (h8 (by simpa using w))) (hC _ _ (hS _ _ (hS _ _
+      (hA _ _ (hC _ _ (h6 (by simp))) (hC _ _ (h6 (by simp)))) (h8 (by simp))) (h8 (by simp)))))))
+
+/-- **[R.15a.3.p3.A6.1]** The `S₂` numerator with the line-`5` coefficient in front has degree at
+most one: `hdeg` of [R.15a.3.p3.h5zz33] with `n = 2`. -/
+theorem vertexLeftS2k_hdeg (a q d lam : ℂ) (k P p2 p5 p7 : LC) (sk s2 : ℝ) (ab : ℂ × ℂ) :
+    (C a * vertexLeftN2k q d lam k P p2 p5 p7 sk s2 0 0 ab).natDegree + 1 ≤ 2 := by
+  have := (natDegree_C_mul_le a _).trans
+    (vertexLeftN2k_natDegree_le_one q d lam k P p2 p5 p7 sk s2 ab)
+  omega
+
+end DISFact
