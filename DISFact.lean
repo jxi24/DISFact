@@ -181,6 +181,7 @@ import DISFact.Assembly.UVCatEarsOrdinaryLabel
 import DISFact.Assembly.UVCatEarsOrdinaryN1
 import DISFact.Assembly.UVCatEarsOrdinaryN2
 import DISFact.Assembly.UVCatEarsOrdinaryN4
+import DISFact.Assembly.UVCatEarsSplitR0
 import DISFact.Assembly.UVCancelRemainderSupport
 import DISFact.Assembly.UVCancelVertexLeft
 import DISFact.Assembly.UVCancelVertexLeftFactors

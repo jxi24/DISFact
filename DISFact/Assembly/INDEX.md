@@ -1359,6 +1359,26 @@ R.15a.3.E.h2j34 | DISFact.CtGraphs.GE.catEarsSelfEnergy_inner | UVCatEarsOrdinar
 R.15a.3.E.h2j35 | DISFact.CtGraphs.GE.catEarsSelfEnergy_half | UVCatEarsOrdinaryN4.lean:305 | A self-energy entry with a chained third leg (B67, h2j step 2b)
 R.15a.3.E.h2j36 | DISFact.CtGraphs.GE.catEarsSelfEnergy_classify | UVCatEarsOrdinaryN4.lean:356 | Self-energy entries on the gluon line are N4 (B67, h2j step 2b)
 R.15a.3.E.h2j37 | DISFact.CtGraphs.GE.catEars_ordinary_classify | UVCatEarsOrdinaryN4.lean:411 | Ordinary classification at `k = 2` (B67, h2j)
+R.15a.3.E.h2k2a | DISFact.Chain.cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:28 | CDR [N.U11] at `d` is CDR at `d = 3` with the `l_T²` part rescaled by `(d − 2...
+R.15a.3.E.h2k2a | DISFact.Chain.mapM_cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:41 | The same for a list of terms (`List.mapM`)
+R.15a.3.E.h2k2b | DISFact.Chain.elimNP_mul | UVCatEarsSplitR0.lean:51 | Elimination [N.U8] with polynomial coefficients is linear in the coefficient
+R.15a.3.E.h2k2b | DISFact.Chain.flatMap_elimN_scale | UVCatEarsSplitR0.lean:69 | Elimination at `d` of a list rescaled by `k`
+R.15a.3.E.h2k2b | DISFact.Chain.flatMap_elimN_eval | UVCatEarsSplitR0.lean:82 | Elimination at `d` of a `d`-free list
+R.15a.3.E.h2k2c | DISFact.Chain.uncrossSplit_eq_of_three | UVCatEarsSplitR0.lean:92 | Output of the `r = 0` pipeline [N.U12] in terms of `d = 3`
+R.15a.3.E.h2k2c | DISFact.Chain.splitLT_length | UVCatEarsSplitR0.lean:122 | `splitLT` removes exactly one atom
+R.15a.3.E.h2k2c | DISFact.Chain.cdrTerm_length | UVCatEarsSplitR0.lean:135 | CDR [N.U11] keeps the length of every term
+R.15a.3.E.h2k2c | DISFact.Chain.mem_of_mapM_cdrTerm | UVCatEarsSplitR0.lean:158 | Every part of a successful `List.mapM` of CDR comes from a term
+R.15a.3.E.h2k2c | DISFact.Chain.labelFree_of_shape | UVCatEarsSplitR0.lean:179 | Label-freeness transfers between lists with the same atoms
+R.15a.3.E.h2k2d | DISFact.GE.flatMatD_eq_sep_r0 | UVCatEarsSplitR0.lean:194 | The `r = 0` flat-line reduction is separable in `d`
+R.15a.3.E.h2k2e | DISFact.GE.chainMatTD_eq_sep_r0 | UVCatEarsSplitR0.lean:264 | The `r = 0` chain matrix [GE.E24l] is separable in `d`
+R.15a.3.E.h2k2e | DISFact.GE.chainCoeffR0 | UVCatEarsSplitR0.lean:291 | Coefficient matrices of [R.15a.3.E.h2k2e] (a choice)
+R.15a.3.E.h2k2e | DISFact.GE.chainMatTD_eq_chainCoeffR0 | UVCatEarsSplitR0.lean:297 | The defining property of `chainCoeffR0`
+R.15a.3.E.h2k2f | DISFact.GE.splitCoeffR0 | UVCatEarsSplitR0.lean:308 | Coefficients of the `r = 0` `ε`-split , index `j = (b, p, k)`
+R.15a.3.E.h2k2f | DISFact.GE.differentiableAt_splitCoeffR0 | UVCatEarsSplitR0.lean:313 | The coefficients [R.15a.3.E.h2k2f] are complex differentiable at `ε = 0` (pol...
+R.15a.3.E.h2k2f | DISFact.GE.splitPieceR0 | UVCatEarsSplitR0.lean:326 | Pieces of the `r = 0` `ε`-split of [GE.E26]
+R.15a.3.E.h2k2g | DISFact.GE.preIntegrandD_eq_split_r0 | UVCatEarsSplitR0.lean:348 | The `r = 0` pre-integrand of a single-chain term is a finite `ε`-split
+R.15a.3.E.h2k2h | DISFact.limUnder_sum_mul_of_tendsto | UVCatEarsSplitR0.lean:388 | A limit of a finite combination (used for the `i0 → 0⁺` limit of [GE.E30a], t...
+R.15a.3.E.h2k2h | DISFact.uvLogCoeff_eq_sum_of_tendsto | UVCatEarsSplitR0.lean:395 | The `t⁻¹` coefficient [G.35s.d6] of a finite combination
 R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B85) for flavor `f`
 R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B85)
 R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
