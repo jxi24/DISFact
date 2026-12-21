@@ -171,5 +171,6 @@ import DISFact.Assembly.PartnerIdentityValues
 import DISFact.Assembly.RemainderPieces
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
+import DISFact.Assembly.WilsonPole
 import DISFact.Main
 import DISFact.Examples.B12Report

@@ -1464,6 +1464,24 @@ theorem tendsto_sum_regionTermValue_one_of_ward (ren : MSbarScheme th D) (hren :
   filter_upwards [hQ] with ε hε
   rw [conv_coeff_tree_pdfRenEps_one ren hren T i x μf μr (μr / Q) (μf / Q) ε, hε]
 
+/-- **[P4.h8] (TODO) Labelled order-one Ward matching.** At order one the region sum of the
+DIS graphs equals the Born pairing with the bare order-one PDF, `i.weight x · Σ_a Bᵢₐ
+pdfBare₁,a(x)`, for large `Q` and small nonzero `ε`. Planned route (NOTES/blockers/P4.md,
+Resume): classify the order-one placements ([P4.h8.d1], [P4.h8.d2] and the target-only
+insertions, which vanish by lightlikeness), match colour [P4.h8.h9]/[P4.h8.h10], cut weights
+[P4.h8.h11]/[P4.h8.h12] and labelling orbits [P4.h8.h4]/[P4.h8.h5], contract the K-gluon by
+[P4.h8.h13]/[P4.h8.h14], and take the Wilson pole limit `η → 0⁺` by [P4.h8.w9] with the
+Hölder bound [P4.h8.w12] from H3 `holder_gluon`, rescaling `η` by [P4.h8.h15]. -/
+theorem sum_regionTermValue_one_ward (ren : MSbarScheme th D) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      (∑ Γ ∈ disGraphs th.nf 1, ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+        (i.weight x : ℂ) * ∑ a : Parton th.nf,
+          (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th a Γ i).delta) *
+            ren.pdfBare T 1 a μr ε x := by
+  sorry
+
 /-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the
 sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar PDF
 renormalization at `μf`) tends, as `ε → 0`, to the `(g_s/4π)^k` term of the product of
@@ -1482,6 +1500,10 @@ theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
   by_cases h0 : k = 0
   · subst k
     simpa using tendsto_sum_regionTermValue_born ren hren T hT i x μr μf
+  by_cases h1 : k = 1
+  · subst k
+    simpa using tendsto_sum_regionTermValue_one_of_ward ren hren T hT hfin hk i x hμr hμf
+      (sum_regionTermValue_one_ward ren hren T hT i x μr μf)
   · sorry
 
 
