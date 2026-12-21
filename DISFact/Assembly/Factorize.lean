@@ -1490,11 +1490,11 @@ theorem sum_regionTermValue_one_eq_zero_of_not_adjacent (ren : MSbarScheme th D)
     (hn : ∀ f left anti, Γ ∉ CtGraphs.labellings (orderOneAdjacentGraph f left anti)) :
     ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε = 0 := by
-  rcases isEmpty_or_nonempty (Region Γ) with hR | ⟨R⟩
+  rcases isEmpty_or_nonempty (Region Γ) with hR | hR
   · exact Filter.Eventually.of_forall fun _ => Filter.Eventually.of_forall fun _ =>
       Fintype.sum_empty _
   · exact sum_regionTermValue_one_eq_zero_of_targetOnly ren hren T hT i x μr μf hΓ
-      (isTargetOnlyInsertion_of_not_adjacent hΓ R hn)
+      (isTargetOnlyInsertion_of_not_adjacent hΓ hR.some hn)
 
 /-- **[P4.h8.s1] DIS-side classification at order one.** The order-one region sum is
 the sum over the labelling classes of the cut-adjacent representatives [P4.h8.d1], indexed by
