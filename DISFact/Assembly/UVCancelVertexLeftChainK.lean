@@ -1,0 +1,233 @@
+import DISFact.Assembly.UVCancelVertexLeftKI
+import DISFact.Assembly.UVCancelVertexLeftChain
+
+/-!
+# [R.15a.3.p3] The chain term `t₂ = T_{0}(T_{0,3} b)` of `vertexLeft` as a `T₁V`-shaped term
+
+[R.15a.3.p3.h5zz63] `vertexLeft_chain_term` writes `t₂ ∈ T_{0} t₁`, `t₁ ∈ T_{0,3} b`, as `t₁` with an
+extra `hardSub {0}` at vertex `3` and on the half-edges `2`, `4`, `6`, `9`. Those half-edges and vertex
+`3` are not touched by `momProj {0, 3}` (one end in `{0, 3}`), so `t₂` is itself a term of
+`T_{0,3} b'` for the base `b' = vertexLeftChainBase f b` that carries the extra `hardSub {0}`
+already. Every `T₁V` lemma stated for an arbitrary base (KF) then applies to `t₂`; the hypotheses
+that need `b.lsub = id` (the hard cut) are read off `t₁`. (B62, "Step 5 (A)", carry-over item (2), (3).)
+-/
+
+open Filter Topology Polynomial
+
+namespace DISFact
+
+variable {th : QCDTheory}
+
+/-- **[R.15a.3.p3.h5zz65] Base of the chain term:** `b` with the extra target projection
+`hardSub {0}` at vertex `3` and on the half-edges `2`, `4`, `6`, `9` (the shape of
+[R.15a.3.p3.h5zz63]). -/
+def vertexLeftChainBase (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f)) :
+    GE.Term (CtGraphs.vertexLeft f) :=
+  { b with
+    vsub := fun v => if v = 3 then (hardSub b.route {0}).comp (b.vsub v) else b.vsub v
+    lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+      (hardSub b.route {0}).comp (b.lsub h) else b.lsub h }
+
+/-- **[R.15a.3.p3.h5zz65]** Fields of the chain base that agree with `b`. -/
+theorem vertexLeftChainBase_fields (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f)) :
+    (vertexLeftChainBase f b).route = b.route ∧ (vertexLeftChainBase f b).pairProj = b.pairProj ∧
+      (vertexLeftChainBase f b).kin = b.kin ∧ (vertexLeftChainBase f b).gnum = b.gnum ∧
+      (vertexLeftChainBase f b).ins = b.ins ∧ (vertexLeftChainBase f b).vsub 0 = b.vsub 0 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, if_neg (t := (hardSub b.route {0}).comp (b.vsub 0)) (by decide : (0 : Fin 5) ≠ 3)⟩
+
+/-- **[R.15a.3.p3.h5zz65] The chain term is a `T₁V` term of the chain base:** for `t₁ ∈ T_{0,3} b`
+and `t₂ ∈ T_{0} t₁` (base term without pair projection), `t₂ ∈ T_{0,3} (vertexLeftChainBase f b)`. -/
+theorem vertexLeft_chain_mem_base (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
+    t₂ ∈ (approxTerm {0, 3} (vertexLeftChainBase f b)).support := by
+  rw [vertexLeft_chain_term f hb h₁ h₂]
+  have e₁ := (vertexLeft_approxTerm f b).2
+  rw [e₁, Finsupp.support_single _ one_ne_zero, Finset.mem_singleton] at h₁
+  subst h₁
+  rw [(vertexLeft_approxTerm f (vertexLeftChainBase f b)).2,
+    Finsupp.support_single _ one_ne_zero, Finset.mem_singleton]
+  simp only [vertexLeftChainBase, addPair, kGluonsExcept, onShellHard, momProj, targetLoop]
+  congr 1
+  · funext v; fin_cases v <;> simp
+  · funext h; fin_cases h <;> simp
+
+/-- **[R.15a.3.p3.h5zz65] The hard cut of the chain term** (from `t₁`, whose line `7` it shares):
+`hardCut t₂ 0` is defined. -/
+theorem vertexLeft_hardCut_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
+    ∃ i, GE.hardCut t₂ ⟨0, by simp [FGraph.loops]⟩ = some i := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
+  have h7 : GE.plusCoeff t₂ ⟨0, by simp [FGraph.loops]⟩ 7 =
+      GE.plusCoeff t₁ ⟨0, by simp [FGraph.loops]⟩ 7 := by
+    obtain rfl := vertexLeft_chain_term f hb h₁ h₂
+    simp (config := {decide := true}) [GE.plusCoeff, GE.Term.propMom]
+  have hp := h7.trans (vertexLeft_plusCoeff_seven f b hc0 hc1 hl t₁ h₁)
+  simp only [GE.hardCut]
+  generalize hL : GE.cutReps (Γ := CtGraphs.vertexLeft f) = L
+  rw [GE.vertexLeft_cutReps f] at hL
+  subst hL
+  simp [List.finRange_succ, hp]
+
+set_option maxHeartbeats 800000 in
+/-- **[R.15a.3.p3.h5zz66] Pre-integrand of the chain term at its hard-cut kinematics**
+(B62 "Step 5 (A)", carry-over (2)): `vertexLeft_preIntegrandD_T1V_hardMap'` for
+`t₂ = T_{0}(T_{0,3} b)`: the `T₁V` factor form, read with `t₂`'s own momenta
+(so `p₂ ↦ p̂₂`), from [R.15a.3.p3.A6.2] `vertexLeft_preIntegrandD_T1V_hardMap` at the chain base. -/
+theorem vertexLeft_preIntegrandD_chain_hardMap' (f : Fin th.nf)
+    {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
+    (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
+    (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f))
+    (e : Bool) (η : ℝ) (d : ℂ) (m : GE.FreeLoop t₂ → ℝ) :
+    GE.preIntegrandD t₂ ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, e⟩ η d =
+      1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₂ σ * GE.targetFactor t₂ σ (GE.hardMap t₂ dir lsq ℓ 0).1 0 *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) *
+        ((C (Chain.sideConj true (-Complex.I) *
+            (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ 0).1)) : ℂ)) *
+            (Model.SM.feynmanDenom true
+              (GE.sqD t₂.factorTerm ⟨dir, (GE.hardMap t₂ dir lsq ℓ 0).1, lsq, e⟩ 5) η)⁻¹) *
+          vertexLeftN1k (t₂.factorTerm.kin.charge f) d
+            (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ 0).1) t₂.factorTerm.kin.projectorP
+            (t₂.factorTerm.propMom 2 (GE.hardMap t₂ dir lsq ℓ 0).1)
+            (t₂.factorTerm.propMom 5 (GE.hardMap t₂ dir lsq ℓ 0).1)
+            (t₂.factorTerm.propMom 7 (GE.hardMap t₂ dir lsq ℓ 0).1)
+            (GE.freeSlope t₂ 4 (default : GE.FreeLoop t₂).1) 0 0
+            (GE.photonSplit d t₂.factorTerm.kin.projectorP t₂.factorTerm.kin.q t₂.kin.Q
+              t₂.kin.i)).eval ((m default : ℝ) : ℂ) /
+          ∏ j, Model.SM.feynmanDenom true
+            (GE.sqD t₂.factorTerm ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, e⟩
+              (vertexLeftDenLines f j)) η) := by
+  have hm := vertexLeft_chain_mem_base f hb h₁ h₂
+  obtain ⟨eR, eP, eK, eG, eI, eV⟩ := vertexLeftChainBase_fields f b
+  have hb' : (vertexLeftChainBase f b).pairProj = [] := eP.trans hb
+  have hpdf' : (vertexLeftChainBase f b).kin.pdf = none := by rw [eK]; exact hpdf
+  have hgn' : (vertexLeftChainBase f b).gnum 4 ≠ .kGluon := by rw [eG]; exact hgn
+  obtain ⟨t₀, h₀⟩ : ∃ t₀, t₀ ∈ (approxTerm {0} (vertexLeftChainBase f b)).support :=
+    ⟨_, by rw [(vertexLeft_approxTerm f _).1, Finsupp.support_single _ one_ne_zero]
+           exact Finset.mem_singleton_self _⟩
+  obtain ⟨t₃, h₃⟩ : ∃ t₃, t₃ ∈ (approxTerm {0, 3} t₀).support :=
+    ⟨_, by rw [(vertexLeft_approxTerm f _).2, Finsupp.support_single _ one_ne_zero]
+           exact Finset.mem_singleton_self _⟩
+  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
+  have hr1 : t₂.route = (vertexLeftChainBase f b).route := (approxTerm_support_fields _ _ t₂ hm).1
+  have hc0' : t₂.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by
+    rw [hr1, (vertexLeftChainBase_fields f b).1]; exact hc0
+  have hc1' : t₂.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by
+    rw [hr1, (vertexLeftChainBase_fields f b).1]; exact hc1
+  have hcb0 : (vertexLeftChainBase f b).route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by
+    rw [(vertexLeftChainBase_fields f b).1]; exact hc0
+  have hcb1 : (vertexLeftChainBase f b).route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by
+    rw [(vertexLeftChainBase_fields f b).1]; exact hc1
+  have hR' : GE.routing (CtGraphs.vertexLeft f) = some (vertexLeftChainBase f b).route := by
+    rw [(vertexLeftChainBase_fields f b).1]; exact hR
+  obtain ⟨i, hi⟩ := vertexLeft_hardCut_chain f hR hl hb h₁ h₂
+  have hs := vertexLeft_approxTerm_freeSlope f (vertexLeftChainBase f b) hcb0 hcb1 t₂ hm
+  have hv0 : t₂.vsub 0 = GE.MomSub.id _ := by
+    rw [vertexLeft_vsub_zero_approx f (by simp) hm, eV]
+    exact hvb 0
+  exact vertexLeft_preIntegrandD_T1V_hardMap f (b := vertexLeftChainBase f b) hb' hpdf' h₀ hm h₃ hgn'
+    hc0' hc1' hv0 dir lsq ℓ
+    (vertexLeft_hardPlus_approx f hR' hm) hi (GE.vertexLeft_hfree f t₂ hc0' hc1')
+    (GE.vertexLeft_hlsub f t₂ hc0' hc1'
+      (vertexLeft_approxTerm_lsub_minus f _ hcb0 hcb1 t₂ hm 7 (by decide) _ _) i)
+    (fun h => by rw [approxTerm_support_ins _ _ t₂ hm, eI]; exact hinsb h)
+    (vertexLeft_ltCoeff_hard f hm dir).1 (vertexLeft_ltCoeff_hard f hm dir).2
+    (hs 5 (by decide) _) (hs 7 (by decide) _) e η d m
+
+set_option maxHeartbeats 800000 in
+/-- **[R.15a.3.p3.h5zz67] Compensator input of the chain term as `twoPoleG`** (B62 "Step 5 (A)",
+carry-over (3), `γ = 0`): [R.15a.3.p3.A6.1] `vertexLeft_uvBarInput_T1V_twoPoleG` for
+`t₂ = T_{0}(T_{0,3} b)`, with `t₂`'s own momenta and slopes. -/
+theorem vertexLeft_uvBarInput_chain_twoPoleG (f : Fin th.nf)
+    {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
+    (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
+    (u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ)
+    (hc : ∀ j, GE.ltCoeff t₂.factorTerm (Pi.single u 1) (vertexLeftDenLines f j) ^ 2 = 1)
+    (H : GE.FullLoop (CtGraphs.vertexLeft f))
+    (hH : H = (GE.hardMap t₂ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1)
+    (J : ℂ) (hJ : J = (((GE.hardMap t₂ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ))
+    (x a : Fin 2 → ℝ)
+    (hxdef : ∀ j, x j = (t₂.factorTerm.propMom (vertexLeftDenLines f j) H).plus *
+        GE.freeSlope t₂ (vertexLeftDenLines f j) (default : GE.FreeLoop t₂).1)
+    (hadef : ∀ j, a j = -(GE.sqD t₂.factorTerm ⟨Pi.single u 1, H, 0, false⟩ (vertexLeftDenLines f j)).re)
+    (hx0 : x 0 ≠ 0) (hx1 : x 1 ≠ 0) (hx : x 0 ≠ x 1)
+    (A : ℂ) (hA : A = 1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₂ σ * GE.targetFactor t₂ σ H 0 *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)))
+    (w : ℂ) (hw : w = Chain.sideConj true (-Complex.I) *
+        (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 H)) : ℂ)))
+    (p5 : ℂ) (hp5 : p5 = GE.sqD t₂.factorTerm ⟨Pi.single u 1, H, 0, false⟩ 5) (hp5ne : p5 ≠ 0)
+    (N : ℂ[X]) (hN : N = vertexLeftN1k (t₂.factorTerm.kin.charge f) (4 - 2 * ε)
+        (t₂.factorTerm.propMom 4 H) t₂.factorTerm.kin.projectorP
+        (t₂.factorTerm.propMom 2 H) (t₂.factorTerm.propMom 5 H) (t₂.factorTerm.propMom 7 H)
+        (GE.freeSlope t₂ 4 (default : GE.FreeLoop t₂).1) 0 0
+        (GE.photonSplit (4 - 2 * ε) t₂.factorTerm.kin.projectorP t₂.factorTerm.kin.q t₂.kin.Q
+          t₂.kin.i)) :
+    ∀ᶠ tt : ℝ in atTop, GE.uvBarInput t₂ u ℓ ε tt =
+      ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeft f).g.loops))⁻¹ *
+          (GE.cutJac t₂ (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+        ((∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹ * (2 * Real.pi * Complex.I *
+          twoPoleG (fun j => (x j : ℂ)) (fun j => (a j : ℂ))
+            (J * (A * (w * p5⁻¹) * N.coeff 0)) (J * (A * (w * p5⁻¹) * N.coeff 1)) (J * 0)
+            (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)) := by
+  have hm := vertexLeft_chain_mem_base f hb h₁ h₂
+  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
+  have hr1 : t₂.route = (vertexLeftChainBase f b).route := (approxTerm_support_fields _ _ t₂ hm).1
+  have hc0' : t₂.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by
+    rw [hr1, (vertexLeftChainBase_fields f b).1]; exact hc0
+  have hc1' : t₂.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by
+    rw [hr1, (vertexLeftChainBase_fields f b).1]; exact hc1
+  have hcb0 : (vertexLeftChainBase f b).route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by
+    rw [(vertexLeftChainBase_fields f b).1]; exact hc0
+  have hcb1 : (vertexLeftChainBase f b).route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by
+    rw [(vertexLeftChainBase_fields f b).1]; exact hc1
+  have hR' : GE.routing (CtGraphs.vertexLeft f) = some (vertexLeftChainBase f b).route := by
+    rw [(vertexLeftChainBase_fields f b).1]; exact hR
+  obtain ⟨i, hi⟩ := vertexLeft_hardCut_chain f hR hl hb h₁ h₂
+  have hNdeg : N.natDegree ≤ 1 := by rw [hN]; exact vertexLeftN1k_natDegree_le_one _ _ _ _ _ _ _ _ _
+  subst hH hJ hA hw hp5
+  refine GE.uvBarInput_eventually_twoPoleG t₂ (GE.vertexLeft_virtFree f t₂ hc0' hc1') u ℓ ε
+    (vertexLeft_hardPlus_approx f hR' hm) hi (GE.vertexLeft_hfree f t₂ hc0' hc1')
+    (GE.vertexLeft_hlsub f t₂ hc0' hc1'
+      (vertexLeft_approxTerm_lsub_minus f _ hcb0 hcb1 t₂ hm 7 (by decide) _ _) i)
+    (fun tt m => vertexLeft_hardMap_lsq f _ t₂ hm _ (-tt) _ m) (vertexLeftDenLines f) hc x a
+    hxdef hadef hx0 hx1 hx
+    (α := fun η => _ * (_ * (Model.SM.feynmanDenom true _ η)⁻¹) * N.coeff 0)
+    (β := fun η => _ * (_ * (Model.SM.feynmanDenom true _ η)⁻¹) * N.coeff 1)
+    (γ := fun _ => 0)
+    ((((GE.tendsto_feynmanDenom_inv true _ hp5ne).const_mul _).const_mul _).mul_const _)
+    ((((GE.tendsto_feynmanDenom_inv true _ hp5ne).const_mul _).const_mul _).mul_const _)
+    tendsto_const_nhds ?_
+  intro tt η _ m
+  beta_reduce
+  rw [vertexLeft_preIntegrandD_chain_hardMap' f hR hl hvb hinsb hb hpdf h₁ h₂ hgn (Pi.single u 1)
+    (-tt) (Function.update ℓ u ((ℓ u).1, 0)) false η (4 - 2 * ε) m,
+    vertexLeft_hardMap_lsq f _ t₂ hm (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) 0,
+    vertexLeft_sqD_five_lsq f hm (Pi.single u 1) _ (-tt) false, ← hN, mul_zero, add_zero,
+    ← GE.C_mul_eq_linear N hNdeg]
+  simp only [eval_mul, eval_C]
+  ring
+
+end DISFact

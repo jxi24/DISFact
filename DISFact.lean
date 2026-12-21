@@ -189,6 +189,7 @@ import DISFact.Assembly.UVCancelVertexLeftAE
 import DISFact.Assembly.UVCancelVertexLeftZero
 import DISFact.Assembly.UVCancelVertexLeftA6
 import DISFact.Assembly.UVCancelVertexLeftChain
+import DISFact.Assembly.UVCancelVertexLeftChainK
 import DISFact.Assembly.UVCancelVertexLeftA6Res
 import DISFact.Assembly.UVCancelVertexLeftKF
 import DISFact.Assembly.UVCancelVertexLeftKG
