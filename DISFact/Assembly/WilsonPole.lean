@@ -200,6 +200,124 @@ theorem tendsto_integral_wilsonPole_conj {f : ℝ → ℂ} (hf : Integrable f) {
   simp only [Complex.ofReal_neg]
   rw [show -(t : ℂ) + (η : ℂ) * Complex.I = -((t : ℂ) - (η : ℂ) * Complex.I) by ring, div_neg]
 
+/-- **[P4.h8.w15]** The cutoff term of the Wilson pole is bounded uniformly in the regulator:
+eventually as `η → 0⁺`, `‖∫ χ s / (s − iη)‖ ≤ π + 1` (from its limit `iπ`, [R.15c.1.h273]). -/
+theorem eventually_norm_integral_wilsonCutoff_le {a : ℝ} (ha : 0 < a) :
+    ∀ᶠ η : ℝ in 𝓝[>] (0 : ℝ),
+      ‖∫ s : ℝ, (wilsonCutoff a s : ℂ) / ((s : ℂ) - (η : ℂ) * Complex.I)‖ ≤ Real.pi + 1 := by
+  have h := tendsto_integral_treePole_residue (continuous_wilsonCutoff a)
+    (hasCompactSupport_wilsonCutoff ha) (wilsonCutoff_even a)
+    (wilsonCutoff_eq_one ha (by simp [ha.le])) 1
+  have hn : ‖Complex.I * (Real.pi : ℂ) * 1‖ < Real.pi + 1 := by
+    rw [mul_one, norm_mul, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos Real.pi_pos, one_mul]
+    linarith
+  filter_upwards [h.norm.eventually (gt_mem_nhds hn)] with η hη
+  simpa only [one_mul] using hη.le
+
+/-- **[P4.h8.w16]** Regulator-uniform bound of the Wilson pole integral: for `η > 0` with the
+cutoff term bounded by `B` ([P4.h8.w15]), `‖∫ f s / (s − iη)‖ ≤ C I₀ + (‖f‖₁ + ‖f 0‖ ‖χ‖₁) / a +
+‖f 0‖ B`, with `I₀ = ∫_{(-a,a)} |t|^(α-1)` (majorant [P4.h8.w8]). -/
+theorem norm_integral_wilsonPole_le {f : ℝ → ℂ} (hf : Integrable f) {a C α η B : ℝ}
+    (ha : 0 < a) (hα : 0 < α) (hη : 0 < η)
+    (hhol : ∀ t, |t| < a → ‖f t - f 0‖ ≤ C * |t| ^ α)
+    (hB : ‖∫ s : ℝ, (wilsonCutoff a s : ℂ) / ((s : ℂ) - (η : ℂ) * Complex.I)‖ ≤ B) :
+    ‖∫ s : ℝ, f s / ((s : ℂ) - (η : ℂ) * Complex.I)‖ ≤
+      C * (∫ t in Ioo (-a) a, |t| ^ (α - 1)) +
+        ((∫ s, ‖f s‖) + ‖f 0‖ * ∫ s, wilsonCutoff a s) / a + ‖f 0‖ * B := by
+  have hden (s : ℝ) : (s : ℂ) - (η : ℂ) * Complex.I ≠ 0 := by
+    intro h
+    have him := congrArg Complex.im h
+    simp at him
+    linarith
+  have hinvc : Continuous fun s : ℝ => ((s : ℂ) - (η : ℂ) * Complex.I)⁻¹ :=
+    (Complex.continuous_ofReal.sub continuous_const).inv₀ hden
+  have hinvb (s : ℝ) : ‖((s : ℂ) - (η : ℂ) * Complex.I)⁻¹‖ ≤ η⁻¹ := by
+    rw [norm_inv]
+    refine inv_anti₀ hη ?_
+    have h := Complex.abs_im_le_norm ((s : ℂ) - (η : ℂ) * Complex.I)
+    simp at h
+    exact (le_abs_self η).trans h
+  have hpiece {g : ℝ → ℂ} (hg : Integrable g) :
+      Integrable fun s => g s / ((s : ℂ) - (η : ℂ) * Complex.I) := by
+    simp only [div_eq_mul_inv]
+    exact hg.mul_bdd hinvc.aestronglyMeasurable (ae_of_all _ hinvb)
+  have hχI : Integrable fun s => f 0 * (wilsonCutoff a s : ℂ) :=
+    ((integrable_wilsonCutoff ha).ofReal).const_mul (f 0)
+  have hsubI : Integrable fun s => f s - f 0 * (wilsonCutoff a s : ℂ) := hf.sub hχI
+  have hsplit : (∫ s : ℝ, f s / ((s : ℂ) - (η : ℂ) * Complex.I)) =
+      (∫ s : ℝ, (f s - f 0 * (wilsonCutoff a s : ℂ)) / ((s : ℂ) - (η : ℂ) * Complex.I)) +
+        f 0 * ∫ s : ℝ, (wilsonCutoff a s : ℂ) / ((s : ℂ) - (η : ℂ) * Complex.I) := by
+    rw [← integral_const_mul, ← integral_add]
+    · refine integral_congr_ae (Eventually.of_forall fun s => ?_)
+      simp only
+      ring
+    · exact hpiece hsubI
+    · exact (hpiece (integrable_wilsonCutoff ha).ofReal).const_mul (f 0)
+  have hm1 : Integrable fun s => (Ioo (-a) a).indicator (fun t => C * |t| ^ (α - 1)) s :=
+    (integrableOn_treePole_majorant ha hα C).integrable_indicator measurableSet_Ioo
+  have hm2 : Integrable fun s => (‖f s‖ + ‖f 0‖ * wilsonCutoff a s) / a :=
+    (hf.norm.add ((integrable_wilsonCutoff ha).const_mul ‖f 0‖)).div_const a
+  have hae : ∀ᵐ s : ℝ, s ≠ 0 :=
+    compl_mem_ae_iff.mpr (measure_singleton (μ := (volume : Measure ℝ)) 0)
+  have hsubB : ‖∫ s : ℝ, (f s - f 0 * (wilsonCutoff a s : ℂ)) / ((s : ℂ) - (η : ℂ) * Complex.I)‖ ≤
+      C * (∫ t in Ioo (-a) a, |t| ^ (α - 1)) + ((∫ s, ‖f s‖) + ‖f 0‖ * ∫ s, wilsonCutoff a s) / a := by
+    refine (norm_integral_le_of_norm_le (hm1.add hm2) ?_).trans (le_of_eq ?_)
+    · filter_upwards [hae] with s hs
+      exact norm_wilsonPole_subtracted_le ha hs hhol
+    · simp only [Pi.add_apply]
+      rw [integral_add hm1 hm2, integral_indicator measurableSet_Ioo, integral_const_mul,
+        integral_div, integral_add hf.norm ((integrable_wilsonCutoff ha).const_mul ‖f 0‖),
+        integral_const_mul]
+  rw [hsplit]
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_mul]
+  have := mul_le_mul_of_nonneg_left hB (norm_nonneg (f 0))
+  linarith
+
+/-- **[P4.h8.w17] Parametric Wilson pole limit.** The limit [P4.h8.w9] under an outer
+integral over the remaining loop variables `y`, by dominated convergence with the
+regulator-uniform bound [P4.h8.w16]: for `F` integrable on `Y × ℝ`, with `y ↦ F y 0`
+integrable and a Hölder bound at the pole with an integrable constant `C y`,
+`∫ y, ∫ s, F y s / (s − iη) → ∫ y, (PV_y + iπ F y 0)` as `η → 0⁺`. -/
+theorem tendsto_integral_wilsonPole_param {Y : Type*} [MeasurableSpace Y] {μ : Measure Y}
+    [SFinite μ] {F : Y → ℝ → ℂ} (hF : Integrable (Function.uncurry F) (μ.prod volume))
+    (hF0 : Integrable (fun y => F y 0) μ) {a α : ℝ} {C : Y → ℝ} (hC : Integrable C μ)
+    (ha : 0 < a) (hα : 0 < α)
+    (hhol : ∀ y t, |t| < a → ‖F y t - F y 0‖ ≤ C y * |t| ^ α) :
+    Tendsto (fun η : ℝ => ∫ y, (∫ s : ℝ, F y s / ((s : ℂ) - (η : ℂ) * Complex.I)) ∂μ)
+      (𝓝[>] 0)
+      (𝓝 (∫ y, ((∫ s : ℝ, (F y s - F y 0 * (wilsonCutoff a s : ℂ)) / (s : ℂ)) +
+        Complex.I * (Real.pi : ℂ) * F y 0) ∂μ)) := by
+  have hFy : ∀ᵐ y ∂μ, Integrable (F y) := hF.prod_right_ae
+  have hN : Integrable (fun y => ∫ s, ‖F y s‖) μ := hF.integral_norm_prod_left
+  refine tendsto_integral_filter_of_dominated_convergence
+    (fun y => C y * (∫ t in Ioo (-a) a, |t| ^ (α - 1)) +
+      ((∫ s, ‖F y s‖) + ‖F y 0‖ * ∫ s, wilsonCutoff a s) / a + ‖F y 0‖ * (Real.pi + 1))
+    ?_ ?_ ?_ ?_
+  · filter_upwards [self_mem_nhdsWithin] with η hη
+    have hη' : 0 < η := hη
+    have hden (s : ℝ) : (s : ℂ) - (η : ℂ) * Complex.I ≠ 0 := by
+      intro h
+      have him := congrArg Complex.im h
+      simp at him
+      linarith
+    have hinvc : Continuous fun s : ℝ => ((s : ℂ) - (η : ℂ) * Complex.I)⁻¹ :=
+      (Complex.continuous_ofReal.sub continuous_const).inv₀ hden
+    have hm : AEStronglyMeasurable (fun p : Y × ℝ =>
+        Function.uncurry F p * ((p.2 : ℂ) - (η : ℂ) * Complex.I)⁻¹) (μ.prod volume) :=
+      hF.aestronglyMeasurable.mul (hinvc.measurable.comp measurable_snd).aestronglyMeasurable
+    simpa only [div_eq_mul_inv, Function.uncurry_apply_pair, Function.comp_apply] using
+      hm.integral_prod_right'
+  · filter_upwards [self_mem_nhdsWithin, eventually_norm_integral_wilsonCutoff_le ha]
+      with η hη hB
+    filter_upwards [hFy] with y hy
+    exact norm_integral_wilsonPole_le hy ha hα hη (hhol y) hB
+  · exact ((hC.mul_const _).add ((hN.add (hF0.norm.mul_const _)).div_const a)).add
+      (hF0.norm.mul_const _)
+  · filter_upwards [hFy] with y hy
+    exact tendsto_integral_wilsonPole hy ha hα (hhol y)
+
 namespace TargetSubgraph
 
 variable {nf : ℕ} (T : TargetSubgraph nf)

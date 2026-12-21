@@ -423,9 +423,12 @@ P4.h7.h93 | DISFact.sum_regionTermValue_of_mem_bornLabellings | Factorize.lean:1
 P4.h7 | DISFact.sum_regionTermValue_born | Factorize.lean:1382 | The weighted Born convolution equals the order-zero region sum at positive Bj...
 P4.h7.h94 | DISFact.tendsto_sum_regionTermValue_born | Factorize.lean:1428 | The Born case of P4 follows from the exact matching near zero regulator
 P4.h8.h16 | DISFact.tendsto_sum_regionTermValue_one_of_ward | Factorize.lean:1447 | Once the order-one region sum has been identified with the Born pairing with...
-P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1475 | [TODO-def] Labelled order-one Ward matching
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1491 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1519 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P4.h8.s1 | DISFact.sum_regionTermValue_one_eq_adjacent | Factorize.lean:1473 | [TODO-def] DIS-side classification at order one
+P4.h8.s2 | DISFact.sum_born_pdfBare_one_eq_wilson | Factorize.lean:1488 | [TODO-def] PDF-side classification at order one
+P4.h8.s3 | DISFact.sum_regionTermValue_adjacent_eq_wilson | Factorize.lean:1508 | [TODO-def] Family matching at order one
+P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1527 | Labelled order-one Ward matching
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1558 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1586 | P5.1 for one instance, from [R.15], [P4] and [P3]
 R.15c.1.h191 | DISFact.lowOrder_nonTarget_kind | LowOrderChain.lean:16 | At order at most one, every non-target vertex is a current or a quark-gluon v...
 R.15c.1.h192 | DISFact.lowOrder_quark_slots | LowOrderChain.lean:63 | Each non-target vertex has a unique quark and a unique antiquark slot, of the...
 R.15c.1.h193 | DISFact.GE.nextQuark_lowOrder | LowOrderChain.lean:94 | At a non-target vertex, the quark walk has a unique next edge, with the same...
@@ -1024,9 +1027,12 @@ P4.h8.w8 | DISFact.norm_wilsonPole_subtracted_le | WilsonPole.lean:65 | Regulato
 P4.h8.w9 | DISFact.tendsto_integral_wilsonPole | WilsonPole.lean:96 | Wilson pole limit
 P4.h8.w13 | DISFact.tendsto_integral_wilsonPole_const_mul | WilsonPole.lean:161 | Both Wilson placements
 P4.h8.w14 | DISFact.tendsto_integral_wilsonPole_conj | WilsonPole.lean:172 | Conjugate Wilson pole limit
-P4.h8.w10 | DISFact.TargetSubgraph.collinearDist_nonneg | WilsonPole.lean:208 | Collinear distances are nonnegative
-P4.h8.w11 | DISFact.TargetSubgraph.decayWeight_zero | WilsonPole.lean:216 | The decay weight at power zero is one
-P4.h8.w12 | DISFact.TargetSubgraph.holder_gluon_slice | WilsonPole.lean:225 | Wilson pole Hölder bound from H3
+P4.h8.w15 | DISFact.eventually_norm_integral_wilsonCutoff_le | WilsonPole.lean:205 | The cutoff term of the Wilson pole is bounded uniformly in the regulator
+P4.h8.w16 | DISFact.norm_integral_wilsonPole_le | WilsonPole.lean:221 | Regulator-uniform bound of the Wilson pole integral
+P4.h8.w17 | DISFact.tendsto_integral_wilsonPole_param | WilsonPole.lean:283 | Parametric Wilson pole limit
+P4.h8.w10 | DISFact.TargetSubgraph.collinearDist_nonneg | WilsonPole.lean:326 | Collinear distances are nonnegative
+P4.h8.w11 | DISFact.TargetSubgraph.decayWeight_zero | WilsonPole.lean:334 | The decay weight at power zero is one
+P4.h8.w12 | DISFact.TargetSubgraph.holder_gluon_slice | WilsonPole.lean:343 | Wilson pole Hölder bound from H3
 P5.V.d1 | DISFact.spacelikeQuarkTarget_legs_of_amp_ne_zero | WitnessDimReg.lean:20 | A nonzero witness amplitude has precisely the flavour-matched quark pair
 P5.V.d1 | DISFact.norm_spacelikeCutoff_div_le | WitnessDimReg.lean:30 | At positive plus momentum the witness's minus cutoff cancels the massless tar...
 P5.V.d1 | DISFact.GE.mem_targetFactorEdges_of_vtx | WitnessDimReg.lean:60 | The two possible target-leg orders both include every target half-edge

@@ -1464,14 +1464,66 @@ theorem tendsto_sum_regionTermValue_one_of_ward (ren : MSbarScheme th D) (hren :
   filter_upwards [hQ] with ε hε
   rw [conv_coeff_tree_pdfRenEps_one ren hren T i x μf μr (μr / Q) (μf / Q) ε, hε]
 
-/-- **[P4.h8] (TODO) Labelled order-one Ward matching.** At order one the region sum of the
+/-- **[P4.h8.s1] (TODO) DIS-side classification at order one.** The order-one region sum is
+the sum over the labelling classes of the cut-adjacent representatives [P4.h8.d1], indexed by
+flavour, fermion orientation and emission side. Remaining work: every `Γ ∈ disGraphs nf 1`
+with a region is a relabelling of some `orderOneAdjacentGraph f left anti` or a target-only
+insertion, whose region terms vanish by lightlikeness (B76 note); the classes are disjoint
+(as in [P4.h7.h81], [R.15a.3.p2f.h14]). -/
+theorem sum_regionTermValue_one_eq_adjacent (ren : MSbarScheme th D) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      (∑ Γ ∈ disGraphs th.nf 1, ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+        ∑ p : Fin th.nf × Bool, ∑ left : Bool,
+          ∑ Γ ∈ CtGraphs.labellings (orderOneAdjacentGraph p.1 left p.2),
+            ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε := by
+  sorry
+
+/-- **[P4.h8.s2] (TODO) PDF-side classification at order one.** The Born pairing with the
+order-one bare PDF is the sum over the labelling classes of the one-emission Wilson
+representatives [P4.h8.d2]. Remaining work: the gluon Born coefficient vanishes; every
+`Γ ∈ pdfGraphs nf a 1` for a quark or antiquark `a` is a relabelling of some
+`orderOneWilsonGraph f left anti` or a target-only insertion (vanishing by lightlikeness). -/
+theorem sum_born_pdfBare_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) (μr : ℝ) :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      (∑ a : Parton th.nf, (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th a Γ i).delta) *
+          ren.pdfBare T 1 a μr ε x) =
+        ∑ p : Fin th.nf × Bool,
+          (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th
+              (if p.2 then Parton.antiquark p.1 else Parton.quark p.1) Γ i).delta) *
+            ∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneWilsonGraph p.1 left p.2),
+              pdfGraphValue th D ren.ct T
+                (if p.2 then Parton.antiquark p.1 else Parton.quark p.1) Γ x μr ε := by
+  sorry
+
+/-- **[P4.h8.s3] (TODO) Family matching at order one.** For each flavour and fermion
+orientation, the cut-adjacent region terms, summed over both emission sides, equal the weight
+times the Born coefficient times the one-emission Wilson graphs. Remaining work: labelling
+orbits [P4.h8.h4]/[P4.h8.h5], region [P4.h8.h6], colour [P4.h8.h9]/[P4.h8.h10], cut weights
+[P4.h8.h11]/[P4.h8.h12], contraction [P4.h8.h13]/[P4.h8.h14], and the regulator limits: DIS
+side by the rescaling [P4.h8.h15], Wilson side by [P4.h8.w17] with [P4.h8.w12]. -/
+theorem sum_regionTermValue_adjacent_eq_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (f : Fin th.nf) (anti : Bool) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      (∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneAdjacentGraph f left anti),
+          ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+        (i.weight x : ℂ) *
+          ((∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th
+              (if anti then Parton.antiquark f else Parton.quark f) Γ i).delta) *
+            ∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneWilsonGraph f left anti),
+              pdfGraphValue th D ren.ct T
+                (if anti then Parton.antiquark f else Parton.quark f) Γ x μr ε) := by
+  sorry
+
+/-- **[P4.h8] Labelled order-one Ward matching.** At order one the region sum of the
 DIS graphs equals the Born pairing with the bare order-one PDF, `i.weight x · Σ_a Bᵢₐ
-pdfBare₁,a(x)`, for large `Q` and small nonzero `ε`. Planned route (NOTES/blockers/P4.md,
-Resume): classify the order-one placements ([P4.h8.d1], [P4.h8.d2] and the target-only
-insertions, which vanish by lightlikeness), match colour [P4.h8.h9]/[P4.h8.h10], cut weights
-[P4.h8.h11]/[P4.h8.h12] and labelling orbits [P4.h8.h4]/[P4.h8.h5], contract the K-gluon by
-[P4.h8.h13]/[P4.h8.h14], and take the Wilson pole limit `η → 0⁺` by [P4.h8.w9] with the
-Hölder bound [P4.h8.w12] from H3 `holder_gluon`, rescaling `η` by [P4.h8.h15]. -/
+pdfBare₁,a(x)`, for large `Q` and small nonzero `ε`. Assembled from the DIS-side
+classification [P4.h8.s1], the PDF-side classification [P4.h8.s2] and the family matching
+[P4.h8.s3] (the three are TODO; route in NOTES/blockers/P4.md, Resume). -/
 theorem sum_regionTermValue_one_ward (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) :
@@ -1480,7 +1532,22 @@ theorem sum_regionTermValue_one_ward (ren : MSbarScheme th D) (hren : ren.Valid)
         (i.weight x : ℂ) * ∑ a : Parton th.nf,
           (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th a Γ i).delta) *
             ren.pdfBare T 1 a μr ε x := by
-  sorry
+  have h3 : ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ p : Fin th.nf × Bool,
+      (∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneAdjacentGraph p.1 left p.2),
+          ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+        (i.weight x : ℂ) *
+          ((∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th
+              (if p.2 then Parton.antiquark p.1 else Parton.quark p.1) Γ i).delta) *
+            ∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneWilsonGraph p.1 left p.2),
+              pdfGraphValue th D ren.ct T
+                (if p.2 then Parton.antiquark p.1 else Parton.quark p.1) Γ x μr ε) := by
+    filter_upwards [eventually_all.2 fun p : Fin th.nf × Bool =>
+      sum_regionTermValue_adjacent_eq_wilson ren hren T hT i x μr μf p.1 p.2] with Q hQ
+    exact eventually_all.2 hQ
+  filter_upwards [sum_regionTermValue_one_eq_adjacent ren hren T hT i x μr μf, h3] with Q h1 h3
+  filter_upwards [h1, h3, sum_born_pdfBare_one_eq_wilson ren hren T hT i x μr] with ε h1 h3 h2
+  rw [h1, h2, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun p _ => h3 p
 
 /-- **[P4] (TODO) Assembly into `C ⊗ f`.** For every target obeying H3, for all large `Q`, the
 sum over graphs with `gPower = k` of the dim-reg subtraction terms (with MS-bar PDF
