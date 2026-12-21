@@ -423,8 +423,9 @@ P4.h7.h93 | DISFact.sum_regionTermValue_of_mem_bornLabellings | Factorize.lean:1
 P4.h7 | DISFact.sum_regionTermValue_born | Factorize.lean:1382 | The weighted Born convolution equals the order-zero region sum at positive Bj...
 P4.h7.h94 | DISFact.tendsto_sum_regionTermValue_born | Factorize.lean:1428 | The Born case of P4 follows from the exact matching near zero regulator
 P4.h8.h16 | DISFact.tendsto_sum_regionTermValue_one_of_ward | Factorize.lean:1447 | Once the order-one region sum has been identified with the Born pairing with...
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1473 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1497 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1475 | [TODO-def] Labelled order-one Ward matching
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1491 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1519 | P5.1 for one instance, from [R.15], [P4] and [P3]
 R.15c.1.h191 | DISFact.lowOrder_nonTarget_kind | LowOrderChain.lean:16 | At order at most one, every non-target vertex is a current or a quark-gluon v...
 R.15c.1.h192 | DISFact.lowOrder_quark_slots | LowOrderChain.lean:63 | Each non-target vertex has a unique quark and a unique antiquark slot, of the...
 R.15c.1.h193 | DISFact.GE.nextQuark_lowOrder | LowOrderChain.lean:94 | At a non-target vertex, the quark walk has a unique next edge, with the same...
@@ -1012,6 +1013,20 @@ R.15c.1.h38 | DISFact.uvSubsOf_eq_nil_of_lowOrder | UVCancelNonCt.lean:74 | No U
 R.15a.3.p3.h1 | DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil | UVCancelNonCt.lean:91 | No `uvSub` entry, no UV-subtraction value
 R.15a.3.p3.h2 | DISFact.remainderUVValueD_eq_sum_of_hasCt_false | UVCancelNonCt.lean:111 | Closed form of the UV-subtraction value without counterterm vertices
 R.15a.3.p3.h3 | DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder | UVCancelNonCt.lean:135 | The low-order case of [R.15a.3.p3]
+P4.h8.w1 | DISFact.wilsonCutoff | WilsonPole.lean:22 | The piecewise linear even cutoff `max 0 (min 1 (2 − |s|/a))`
+P4.h8.w2 | DISFact.continuous_wilsonCutoff | WilsonPole.lean:25 | The Wilson cutoff is continuous
+P4.h8.w3 | DISFact.wilsonCutoff_even | WilsonPole.lean:30 | The Wilson cutoff is even
+P4.h8.w4 | DISFact.wilsonCutoff_eq_one | WilsonPole.lean:35 | The Wilson cutoff equals one on `|s| ≤ a`
+P4.h8.w5 | DISFact.wilsonCutoff_mem_Icc | WilsonPole.lean:41 | The Wilson cutoff takes values in `[0, 1]`
+P4.h8.w6 | DISFact.hasCompactSupport_wilsonCutoff | WilsonPole.lean:46 | The Wilson cutoff vanishes outside `[-2a, 2a]`, so it has compact support
+P4.h8.w7 | DISFact.integrable_wilsonCutoff | WilsonPole.lean:59 | The Wilson cutoff is integrable
+P4.h8.w8 | DISFact.norm_wilsonPole_subtracted_le | WilsonPole.lean:65 | Regulator-uniform majorant of the subtracted Wilson kernel
+P4.h8.w9 | DISFact.tendsto_integral_wilsonPole | WilsonPole.lean:96 | Wilson pole limit
+P4.h8.w13 | DISFact.tendsto_integral_wilsonPole_const_mul | WilsonPole.lean:161 | Both Wilson placements
+P4.h8.w14 | DISFact.tendsto_integral_wilsonPole_conj | WilsonPole.lean:172 | Conjugate Wilson pole limit
+P4.h8.w10 | DISFact.TargetSubgraph.collinearDist_nonneg | WilsonPole.lean:208 | Collinear distances are nonnegative
+P4.h8.w11 | DISFact.TargetSubgraph.decayWeight_zero | WilsonPole.lean:216 | The decay weight at power zero is one
+P4.h8.w12 | DISFact.TargetSubgraph.holder_gluon_slice | WilsonPole.lean:225 | Wilson pole Hölder bound from H3
 P5.V.d1 | DISFact.spacelikeQuarkTarget_legs_of_amp_ne_zero | WitnessDimReg.lean:20 | A nonzero witness amplitude has precisely the flavour-matched quark pair
 P5.V.d1 | DISFact.norm_spacelikeCutoff_div_le | WitnessDimReg.lean:30 | At positive plus momentum the witness's minus cutoff cancels the massless tar...
 P5.V.d1 | DISFact.GE.mem_targetFactorEdges_of_vtx | WitnessDimReg.lean:60 | The two possible target-leg orders both include every target half-edge

@@ -155,6 +155,51 @@ theorem tendsto_integral_wilsonPole {f : ℝ → ℂ} (hf : Integrable f) {a C �
   simp only [hχdef]
   ring
 
+/-- **[P4.h8.w13] Both Wilson placements.** With the coefficient `c` of a Wilson placement
+(`+G` on the left and `−G` on the right in Q7, B76 (A)), the placement integral tends to
+`c` times the Wilson pole limit [P4.h8.w9]. -/
+theorem tendsto_integral_wilsonPole_const_mul (c : ℂ) {f : ℝ → ℂ} (hf : Integrable f)
+    {a C α : ℝ} (ha : 0 < a) (hα : 0 < α)
+    (hhol : ∀ t, |t| < a → ‖f t - f 0‖ ≤ C * |t| ^ α) :
+    Tendsto (fun η : ℝ => ∫ s : ℝ, c * f s / ((s : ℂ) - (η : ℂ) * Complex.I)) (𝓝[>] 0)
+      (𝓝 (c * ((∫ s : ℝ, (f s - f 0 * (wilsonCutoff a s : ℂ)) / (s : ℂ)) +
+        Complex.I * (Real.pi : ℂ) * f 0))) := by
+  simp only [mul_div_assoc, integral_const_mul]
+  exact (tendsto_integral_wilsonPole hf ha hα hhol).const_mul c
+
+/-- **[P4.h8.w14] Conjugate Wilson pole limit.** With the opposite prescription,
+`∫ f(s) / (s + iη) ds` tends to the same principal value minus `iπ f 0`. -/
+theorem tendsto_integral_wilsonPole_conj {f : ℝ → ℂ} (hf : Integrable f) {a C α : ℝ}
+    (ha : 0 < a) (hα : 0 < α) (hhol : ∀ t, |t| < a → ‖f t - f 0‖ ≤ C * |t| ^ α) :
+    Tendsto (fun η : ℝ => ∫ s : ℝ, f s / ((s : ℂ) + (η : ℂ) * Complex.I)) (𝓝[>] 0)
+      (𝓝 ((∫ s : ℝ, (f s - f 0 * (wilsonCutoff a s : ℂ)) / (s : ℂ)) -
+        Complex.I * (Real.pi : ℂ) * f 0)) := by
+  have hneg (F : ℝ → ℂ) : (∫ t : ℝ, F (-t)) = ∫ t : ℝ, F t :=
+    (Measure.measurePreserving_neg volume).integral_comp
+      (MeasurableEquiv.neg ℝ).measurableEmbedding F
+  have hg : Integrable fun t => f (-t) := hf.comp_neg
+  have hhol' : ∀ t, |t| < a → ‖f (-t) - f (-0)‖ ≤ C * |t| ^ α := fun t ht => by
+    rw [neg_zero]
+    simpa [abs_neg] using hhol (-t) (by rwa [abs_neg])
+  have h := tendsto_integral_wilsonPole (f := fun t => f (-t)) hg ha hα hhol'
+  have hpv : (∫ t : ℝ, (f (-t) - f (-0) * (wilsonCutoff a t : ℂ)) / (t : ℂ)) =
+      -∫ s : ℝ, (f s - f 0 * (wilsonCutoff a s : ℂ)) / (s : ℂ) := by
+    rw [← hneg (fun s => (f s - f 0 * (wilsonCutoff a s : ℂ)) / (s : ℂ)), ← integral_neg]
+    refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+    simp only [neg_zero, wilsonCutoff_even a t, Complex.ofReal_neg]
+    rw [div_neg, neg_neg]
+  rw [hpv, neg_zero] at h
+  have h' := h.neg
+  rw [show -(-(∫ s : ℝ, (f s - f 0 * (wilsonCutoff a s : ℂ)) / (s : ℂ)) +
+      Complex.I * (Real.pi : ℂ) * f 0) = (∫ s : ℝ, (f s - f 0 * (wilsonCutoff a s : ℂ)) /
+      (s : ℂ)) - Complex.I * (Real.pi : ℂ) * f 0 by ring] at h'
+  refine h'.congr' (Eventually.of_forall fun η => ?_)
+  change _ = ∫ s : ℝ, f s / ((s : ℂ) + (η : ℂ) * Complex.I)
+  rw [← hneg (fun s => f s / ((s : ℂ) + (η : ℂ) * Complex.I)), ← integral_neg]
+  refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+  simp only [Complex.ofReal_neg]
+  rw [show -(t : ℂ) + (η : ℂ) * Complex.I = -((t : ℂ) - (η : ℂ) * Complex.I) by ring, div_neg]
+
 namespace TargetSubgraph
 
 variable {nf : ℕ} (T : TargetSubgraph nf)
