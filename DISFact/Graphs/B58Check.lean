@@ -33,7 +33,8 @@ theorem vertexCorrLeft_matrix (T : TargetSubgraph 1)
   have hi : innerGluonReps (Γ := vertexCorrLeft (0 : Fin 1)) = [10] := rfl
   have hg : gluonTermsD t H η 10 = [(s, .label, .label), (0, .lin gl, .lin gl)] := by
     change [(s, GEnd.label, GEnd.label),
-      (s * (-(1 - ((1 : ℝ) : ℂ)) / sqD t H 10), GEnd.lin gl, GEnd.lin gl)] = _
+      (s * (-(1 - ((1 : ℝ) : ℂ))) / Model.SM.feynmanDenom true (sqD t H 10) η, GEnd.lin gl,
+        GEnd.lin gl)] = _
     simp
   have hm (h) : matLine (t.ins h) = fone := by
     change matLine 1 = _
