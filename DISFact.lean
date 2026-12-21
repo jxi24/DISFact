@@ -147,6 +147,7 @@ import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.WitnessDimReg
 import DISFact.Assembly.WitnessDimRegReal
 import DISFact.Assembly.WitnessDimRegGroup
+import DISFact.Assembly.WitnessQuarkClassify
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAnti
 import DISFact.Assembly.PartnerIdentityAntiBare
