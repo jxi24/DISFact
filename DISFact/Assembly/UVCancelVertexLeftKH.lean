@@ -404,6 +404,27 @@ theorem tendsto_feynmanDenom_inv (left : Bool) (p2 : ℂ) (hp : p2 ≠ 0) :
   simp only [Model.SM.feynmanDenom, mul_zero, Complex.ofReal_zero, zero_mul, add_zero] at h
   exact h.mono_left nhdsWithin_le_nhds
 
+/-- **[R.15a.3.p3.A6.1]** A line with `l_T`-coefficient `0` has `sqD` independent of `l_reg²`. -/
+theorem sqD_lsq_of_ltCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (L : FullLoop Γ) (lsq : ℝ)
+    (e : Bool) (h : Fin Γ.g.nH) (hc : ltCoeff t dir h = 0) :
+    sqD t ⟨dir, L, lsq, e⟩ h = sqD t ⟨dir, L, 0, e⟩ h := by
+  have hs : sqD t ⟨dir, L, lsq, e⟩ h = sqD t ⟨dir, L, 0, e⟩ h + lsq * ltCoeff t dir h ^ 2 := by
+    simp only [sqD]
+    push_cast
+    ring
+  rw [hs, hc]
+  ring
+
 end GE
+
+/-- **[R.15a.3.p3.A6.1]** On `vertexLeft`, line `5` of the factor term of `u ∈ approxTerm {0, 3} t`
+has `sqD` independent of `l_reg²` (`vertexLeft_ltCoeff_hard`): the line-`5` denominator of `t₁`, `t₂`
+does not depend on `tt`. -/
+theorem vertexLeft_sqD_five_lsq {th : QCDTheory} (f : Fin th.nf)
+    {t u : GE.Term (CtGraphs.vertexLeft f)} (hu : u ∈ (approxTerm {0, 3} t).support)
+    (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (L : GE.FullLoop (CtGraphs.vertexLeft f))
+    (lsq : ℝ) (e : Bool) :
+    GE.sqD u.factorTerm ⟨dir, L, lsq, e⟩ 5 = GE.sqD u.factorTerm ⟨dir, L, 0, e⟩ 5 :=
+  GE.sqD_lsq_of_ltCoeff _ _ _ _ _ _ (by exact (vertexLeft_ltCoeff_hard f hu dir).1)
 
 end DISFact
