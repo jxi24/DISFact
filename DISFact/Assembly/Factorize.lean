@@ -1196,39 +1196,80 @@ theorem sum_notKeep_remainderUVValueD_lowOrder (D : DimReg) (ct : CounterTerms t
     fun R _ => uvSubsOf_eq_nil_of_lowOrder hk hm R]
   rfl
 
-/-- **[R.15a.3.E.h2] (TODO) The order-two case of [R.15a.3.E]** (B67, "Scope of E"): for the
-hypotheses of [R.15a] and all large `Q`, the values [R.15a.d1] summed over the DIS cut graphs with
-`gPower = 2` failing [R.15a.3.keep] tend to `0`. These are the four-leg cat's-ears family [G.45]
-with a current vertex loop or a target-leg self-energy (ordinary graphs) or a `ctCurrent`/`ctQuark`
-insertion (counterterm graphs, nonzero pole by B67); the poles cancel only jointly, per UV
-subgraph, not identically. -/
-theorem tendsto_sum_notKeep_remainderUVValueD_two (ren : MSbarScheme th radialDimReg)
+/-- **[R.15a.3.E.h2n] (TODO) The order-two non-`Keep` UV values have an `ε → 0` limit** ((A-pw),
+project lead 2026-12-21, B67): for the hypotheses of [R.15a] and all large `Q`, the values
+[R.15a.d1] summed over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to their
+`limUnder`.
+Physics value of the limit (B67, "E.h2 power bound vs H1–H5"): the poles cancel per UV subgraph
+(h2l) and the limit is `L Q = −ξC_F Σ_i T_i'(0) = 2ξC_F Σ_s T₀,s'(0)` (cat's-ears tree slopes, from
+h2i10, h13, h2l). -/
+theorem tendsto_sum_notKeep_remainderUVValueD_two_lim (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
     ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0)
+        (𝓝 (limUnder (𝓝[≠] (0 : ℂ)) fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε)) := by
   sorry
 
-/-- **[R.15a.3.E] The UV values of the graphs failing `Keep` vanish in the limit** (B67,
-Codex proposal approved by the project lead 2026-12-14, "Full-sum bridge"): for the hypotheses of
-[R.15a] and all large `Q`, the values [R.15a.d1] summed over the DIS cut graphs with `gPower = k`
-and more than one quark-like target leg on some side (the complement of [R.15a.3.keep]) tend to
-`0`. **Proof:** `0` for every `ε` at `k ≤ 1` ([R.15a.3.E.h1]); `k = 2` is [R.15a.3.E.h2] (TODO,
-planned route: joint UV matching of the omitted counterterm graphs and the ordinary four-leg graphs;
-fallback, per the decision: a power bound carried into [P5.1a] via [P3]). -/
+/-- **[R.15a.3.E.h2p] (TODO) The order-two non-`Keep` limit is power suppressed** ((A-pw), project
+lead 2026-12-21, B67): the `limUnder` of [R.15a.3.E.h2n] is `O((m/Q)^p log^N(Q/m))`. Planned route
+(B67, "E.h2 power bound vs H1–H5"): the limit is a fixed multiple of the `k = 0` cat's-ears forward
+value, bounded by H5 `hard` and H4 `envelope_bound` at `k = 0` (no region, so the scale is `Q`). -/
+theorem isBigO_limUnder_sum_notKeep_remainderUVValueD_two (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∃ p > (0 : ℝ), ∃ N : ℕ,
+      (fun Q => limUnder (𝓝[≠] (0 : ℂ)) fun ε =>
+          ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+            remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε)
+        =O[atTop] powerScale T.m p N := by
+  sorry
+
+/-- **[R.15a.3.E.h2] The order-two case of [R.15a.3.E]** ((A-pw), project lead 2026-12-21, B67;
+restated from the limit `0`): for the hypotheses of [R.15a] and all large `Q`, the values
+[R.15a.d1] summed over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to a
+power-suppressed limit `L Q` (the finite part `2ξC_F T₀'(0)`-type of the cat's-ears UV subgraphs,
+B67 progress 5/6); the poles cancel per UV subgraph (h2l). These are the four-leg cat's-ears family
+[G.45] with a current vertex loop or a target-leg self-energy (ordinary graphs) or a
+`ctCurrent`/`ctQuark` insertion (counterterm graphs). **Proof:** `L Q := limUnder`, from
+[R.15a.3.E.h2n] and [R.15a.3.E.h2p]. -/
+theorem tendsto_sum_notKeep_remainderUVValueD_two (ren : MSbarScheme th radialDimReg)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
+    (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
+    (hPC : ApproximatorBounds ren T hLR)
+    (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
+        Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) :=
+  ⟨_, isBigO_limUnder_sum_notKeep_remainderUVValueD_two ren hren T hT hfin hLR hPC i x hμr,
+    tendsto_sum_notKeep_remainderUVValueD_two_lim ren hren T hT hfin hLR hPC i x hμr⟩
+
+/-- **[R.15a.3.E] The UV values of the graphs failing `Keep` tend to a power-suppressed limit**
+((A-pw), project lead 2026-12-21, B67; restated from the limit `0` of the Codex proposal approved
+2026-12-14, "Full-sum bridge"): for the hypotheses of [R.15a] and all large `Q`, the values
+[R.15a.d1] summed over the DIS cut graphs with `gPower = k` and more than one quark-like target leg
+on some side (the complement of [R.15a.3.keep]) tend to `L Q` with `L = O((m/Q)^p log^N(Q/m))`.
+**Proof:** `L = 0`, the values being `0` for every `ε` at `k ≤ 1` ([R.15a.3.E.h1]); `k = 2` is
+[R.15a.3.E.h2]. The bound is carried into [P5.1a] next to [P3]. -/
 theorem tendsto_sum_notKeep_remainderUVValueD (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
-      Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
+        Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
+            remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
   rcases Nat.lt_or_ge k 2 with hk2 | hk2
-  · refine Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_
+  · refine ⟨fun _ => 0, ⟨1, one_pos, 0, isBigO_zero _ _⟩,
+      Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_⟩
     exact (sum_notKeep_remainderUVValueD_lowOrder radialDimReg ren.ct T (by omega) i x Q μr
       ε).symm
   · obtain rfl : k = 2 := le_antisymm hk hk2
@@ -1485,13 +1526,24 @@ theorem tendsto_sum_regionTermValue (ren : MSbarScheme th radialDimReg)
   · sorry
 
 
+/-- **[P3.f]** The sum of two power-suppressed functions is power suppressed (used by [P5.1a] to
+add the [P3] remainder bound and the bound of [R.15a.3.E]). -/
+theorem isBigO_add_powerScale {m : ℝ} (hm : 0 < m) {f g : ℝ → ℂ} {p₁ p₂ : ℝ} {N₁ N₂ : ℕ}
+    (hp₁ : 0 < p₁) (hp₂ : 0 < p₂) (hf : f =O[atTop] powerScale m p₁ N₁)
+    (hg : g =O[atTop] powerScale m p₂ N₂) :
+    ∃ p > (0 : ℝ), ∃ N : ℕ, (fun Q => f Q + g Q) =O[atTop] powerScale m p N :=
+  ⟨min p₁ p₂ / 2, by positivity, 0,
+    (hf.trans (powerScale_isBigO_of_lt hm (by linarith [min_le_left p₁ p₂, lt_min hp₁ hp₂]) N₁)).add
+      (hg.trans (powerScale_isBigO_of_lt hm (by linarith [min_le_right p₁ p₂, lt_min hp₁ hp₂]) N₂))⟩
+
 /-- **[P5.1a] P5.1 for one instance, from [R.15], [P4] and [P3].** For one target obeying H3, H1
 finiteness, H4 and H5, one `k ≤ 2`, `i`, `x` and positive scales, the structure function minus
 `i.weight x · ∑_j ∑_a coeff ⊗ pdf` ([G.3a], B26) is `O((m/Q)^p log^N(Q/m))`. The two
 `ε`-limits ([R.15], restated by
 decision of the project lead, 2026-12-03, and [P4]) agree by uniqueness of limits, and [P3]
-bounds the remainder. What P5.1 adds: the choice `C := coeff ren` before the target, and
-`CoeffFn.Regular`.
+bounds the remainder; the power-suppressed limit of the graphs failing `Keep` ([R.15a.3.E], (A-pw),
+project lead 2026-12-21) is added with [P3.f]. What P5.1 adds: the choice `C := coeff ren` before
+the target, and `CoeffFn.Regular`.
 
 **All-orders:** `k ≤ 2` and `FiniteFor T 2` only because H4/H5 and R.15 are one-loop (#53). -/
 theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
@@ -1505,12 +1557,14 @@ theorem oneLoop_bound_of_R15_P4_P3 (ren : MSbarScheme th radialDimReg)
               conv (coeff ren j i a (μr / Q) (μf / Q)) (pdf ren T (k - 2 * j) a μf μr) x)
         =O[atTop] (fun Q => (T.m / Q) ^ p * Real.log (Q / T.m) ^ N) := by
   obtain ⟨p, hp, N, hO⟩ := remainder_bound ren T hLR hPC hk i x hμr
-  refine ⟨p, hp, N, hO.congr' ?_ (EventuallyEq.refl _ _)⟩
+  obtain ⟨L, ⟨p', hp', N', hL⟩, hE⟩ :=
+    tendsto_sum_notKeep_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr
+  obtain ⟨q, hq, M, hO'⟩ := isBigO_add_powerScale T.m_pos hp hp' hO hL
+  refine ⟨q, hq, M, hO'.congr' ?_ (Eventually.of_forall fun Q => rfl)⟩
   filter_upwards [F_eq_remainder_add_regionTerms ren hren T hT hfin hLR hPC hk i x hμr hμf,
-    tendsto_sum_regionTermValue ren hren T hT hfin hk i x hμr hμf,
-    tendsto_sum_notKeep_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr] with Q h1 h2 h3
+    tendsto_sum_regionTermValue ren hren T hT hfin hk i x hμr hμf, hE] with Q h1 h2 h3
   have h1' := h1.sub h3
-  simp only [add_sub_cancel_right, sub_zero] at h1'
+  simp only [add_sub_cancel_right] at h1'
   linear_combination -(tendsto_nhds_unique h1' h2)
 
 end DISFact

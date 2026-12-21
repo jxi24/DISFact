@@ -438,8 +438,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3 | `DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The UV subtractions of the graphs without counterterm vertices cancel in the limit |
 | R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in the sum over graphs |
 | R.15a.3.E.h1 | `DISFact.sum_notKeep_remainderUVValueD_lowOrder` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The low-order case of [R.15a.3.E] |
-| R.15a.3.E.h2 | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The order-two case of [R.15a.3.E] |
-| R.15a.3.E | `DISFact.tendsto_sum_notKeep_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV values of the graphs failing `Keep` vanish in the limit |
+| R.15a.3.E.h2n | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two_lim` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The order-two non-`Keep` UV values have an `ε → 0` limit |
+| R.15a.3.E.h2p | `DISFact.isBigO_limUnder_sum_notKeep_remainderUVValueD_two` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The order-two non-`Keep` limit is power suppressed |
+| R.15a.3.E.h2 | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The order-two case of [R.15a.3.E] |
+| R.15a.3.E | `DISFact.tendsto_sum_notKeep_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV values of the graphs failing `Keep` tend to a power-suppressed limit |
 | R.15a | `DISFact.tendsto_sum_regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 condition 2: the dim-reg remainders tend to the 4-d remainders |
 | R.15 | `DISFact.F_eq_remainder_add_regionTerms` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Split of the structure function at one loop |
 | P4.h8.h2 | `DISFact.regionPdfCt_eq_zero_of_gPower_lt_two` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
@@ -448,6 +450,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7.h94 | `DISFact.tendsto_sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h8.h16 | `DISFact.tendsto_sum_regionTermValue_one_of_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
+| P3.f | `DISFact.isBigO_add_powerScale` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
 | R.15c.1.h191 | `DISFact.lowOrder_nonTarget_kind` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
 | R.15c.1.h192 | `DISFact.lowOrder_quark_slots` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
@@ -1011,6 +1014,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d13a | `DISFact.targetLoop_congr_route` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13b | `DISFact.approxTerm_support_kinematics` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13c | `DISFact.approxTerm_support_fields` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Fields kept by the approximation |
+| R.15a.3.p3.h5m0 | `DISFact.approxTerm_support_leadingPower` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Approximated terms are at leading power |
 | RG.11.d13d | `DISFact.approxTerm_approxTerm_hardPlus` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | `T_H` keeps the on-shell hard map |
 | RG.11.d13e | `DISFact.onShellHard_of_mem_approxTerm` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | G.35s.5a | `DISFact.tendsto_uvBarInput_compensated` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | The compensator lemma for one term |
@@ -1028,6 +1032,90 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2a | `DISFact.openChain_of_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p2c | `DISFact.termEvalDBare_of_preIntegrandD_eq_zero` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p2g | `DISFact.tendsto_integral_mul_div_add_I` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | The `iη` factor of a counterterm insertion drops out under the integral |
+| R.15a.3.E.h2a | `DISFact.regionRemainderExpr_eq_disExpr_of_not_keep` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | No region, no subtraction |
+| R.15a.3.E.h2b | `DISFact.remainderUVValueD_eq_of_not_keep` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2c | `DISFact.remainderUVValueD_eq_evalD_of_not_keep_hasCt` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | Counterterm graphs failing `Keep` |
+| R.15a.3.E.h2d | `DISFact.remainderUVValueD_eq_zero_of_not_keep_ctGluon_or_ctGhost` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | `ctGluon`/`ctGhost` graphs failing `Keep` give `0` |
+| R.15a.3.E.h2e | `DISFact.sum_notKeep_remainderUVValueD_two_split` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | Splitting the order-two sum failing `Keep` |
+| R.15a.3.E.h2f | `DISFact.sum_notKeep_ct_two_eq_sum_quarkCt` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | Only `ctCurrent`/`ctQuark` counterterm graphs remain |
+| R.15a.3.E.h2g1 | `DISFact.catEarsCtCurrentLeft` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Cat's ears with the current counterterm on the left |
+| R.15a.3.E.h2g2 | `DISFact.catEarsCtCurrentRight` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Cat's ears with the current counterterm on the right |
+| R.15a.3.E.h2g3 | `DISFact.catEarsCtQuarkLeft` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Cat's ears with the quark counterterm on a left target leg |
+| R.15a.3.E.h2g4 | `DISFact.catEarsCtCurrentLeft_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g5 | `DISFact.catEarsCtCurrentRight_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g6 | `DISFact.catEarsCtQuarkLeft_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g7 | `DISFact.not_keep_catEarsCt` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g8a | `DISFact.catEarsCtQuarkLeft'` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Cat's ears with the quark counterterm on the other left target leg (target(`1`)–`3`–`1`(`4`)) |
+| R.15a.3.E.h2g8b | `DISFact.catEarsCtQuarkLeft'_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g9a | `DISFact.catEarsCtQuarkRight` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Cat's ears with the quark counterterm on a right target leg (target(`2`)–`3`–`2`(`7`)) |
+| R.15a.3.E.h2g9b | `DISFact.catEarsCtQuarkRight_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g10a | `DISFact.catEarsCtQuarkRight'` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Cat's ears with the quark counterterm on the other right target leg (target(`3`)–`3`–`2`(`6`)) |
+| R.15a.3.E.h2g10b | `DISFact.catEarsCtQuarkRight'_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2i1 | `DISFact.ctCoeff_catEarsCt` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | Counterterm coefficients of the cat's-ears counterterm graphs |
+| R.15a.3.E.h2g11 | `DISFact.catEarsCtQuarkRightCut` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Cat's ears with the quark counterterm on the right target leg, on the left of the cut, mixed flavors |
+| R.15a.3.E.h2g12 | `DISFact.catEarsCtQuarkRightCut_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g13 | `DISFact.onShellInsertion_catEarsCtQuarkRightCut` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g14a | `DISFact.catEarsCtCurrentLeftFG` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the current counterterm `ctCurrent f 1` at the left photon vertex `1`, the right photon vertex `2` of flavor `g` |
+| R.15a.3.E.h2g14b | `DISFact.catEarsCtCurrentLeftFG_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g15a | `DISFact.catEarsCtCurrentRightFG` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the current counterterm `ctCurrent f 1` at the right photon vertex `2`, the left photon vertex `1` of flavor `g` |
+| R.15a.3.E.h2g15b | `DISFact.catEarsCtCurrentRightFG_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g16a | `DISFact.catEarsCtQuarkLeftFG` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the quark counterterm `3` on the left target leg target(`0`)–`3`–`1`(`5`), on the left (its photon vertex's side) |
+| R.15a.3.E.h2g16b | `DISFact.catEarsCtQuarkLeftFG_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g17a | `DISFact.catEarsCtQuarkLeft'FG` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the quark counterterm `3` on the other left target leg target(`1`)–`3`–`1`(`4`), on the left |
+| R.15a.3.E.h2g17b | `DISFact.catEarsCtQuarkLeft'FG_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g18a | `DISFact.catEarsCtQuarkRightFG` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the quark counterterm `3` on the right target leg target(`2`)–`3`–`2`(`7`), on the right |
+| R.15a.3.E.h2g18b | `DISFact.catEarsCtQuarkRightFG_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g19a | `DISFact.catEarsCtQuarkRight'FG` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the quark counterterm `3` on the other right target leg target(`3`)–`3`–`2`(`6`), on the right |
+| R.15a.3.E.h2g19b | `DISFact.catEarsCtQuarkRight'FG_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g20a | `DISFact.catEarsCtQuarkLeftCut` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the quark counterterm `3` on the left target leg target(`0`)–`3`–`1`(`5`), on the right of the cut (the line `3`–`1` is cut) |
+| R.15a.3.E.h2g20b | `DISFact.catEarsCtQuarkLeftCut_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g21a | `DISFact.catEarsCtQuarkLeft'Cut` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the quark counterterm `3` on the other left target leg target(`1`)–`3`–`1`(`4`), on the right of the cut |
+| R.15a.3.E.h2g21b | `DISFact.catEarsCtQuarkLeft'Cut_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g22a | `DISFact.catEarsCtQuarkRight'Cut` | `DISFact/Assembly/UVCancelCatEars.lean` | abbrev | def | Two-flavor cat's ears with the quark counterterm `3` on the other right target leg target(`3`)–`3`–`2`(`6`), on the left of the cut (the line `3`–`2` is cut) |
+| R.15a.3.E.h2g22b | `DISFact.catEarsCtQuarkRight'Cut_mem_disGraphs` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
+| R.15a.3.E.h2g23 | `DISFact.catEarsCtFG_self` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | The single-flavor cat's-ears counterterm graphs are the `f = g` case |
+| R.15a.3.E.h2i2 | `DISFact.ctCoeff_catEarsCtFG` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | Counterterm coefficients of the two-flavor cat's-ears counterterm families |
+| R.15a.3.E.h2h1 | `DISFact.CtGraphs.three_legs_of_not_keep` | `DISFact/Assembly/UVCancelCatEarsClassify.lean` | theorem | proved | Three target legs without `Keep` |
+| R.15a.3.E.h2h2 | `DISFact.CtGraphs.ear_of_two_legs` | `DISFact/Assembly/UVCancelCatEarsClassify.lean` | theorem | proved | An ear |
+| R.15a.3.E.h2h3 | `DISFact.CtGraphs.second_leg` | `DISFact/Assembly/UVCancelCatEarsClassify.lean` | theorem | proved | The second ear |
+| R.15a.3.E.h2h4 | `DISFact.CtGraphs.mem_labellings_catEarsCtCurrent_of_not_keep` | `DISFact/Assembly/UVCancelCatEarsClassify.lean` | theorem | proved | `ctCurrent` graphs failing `Keep` are two-flavor cat's ears |
+| R.15a.3.E.h2h5 | `DISFact.CtGraphs.quark_chain` | `DISFact/Assembly/UVCancelCatEarsClassify.lean` | theorem | proved | The counterterm chain |
+| R.15a.3.E.h2h6 | `DISFact.CtGraphs.mem_labellings_catEarsCtQuark_of_not_keep` | `DISFact/Assembly/UVCancelCatEarsClassify.lean` | theorem | proved | `ctQuark` graphs failing `Keep` are two-flavor cat's ears |
+| R.15a.3.E.h2i3 | `DISFact.CtGraphs.GE.hardShape_eq_tree_of_target_lines` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | Tree shape when every line touches the target |
+| R.15a.3.E.h2i7 | `DISFact.CtGraphs.GE.hardShape_eq_tree_of_target_lines'` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | Tree shape with one bivalent vertex off the target |
+| R.15a.3.E.h2i4 | `DISFact.CtGraphs.routing_catEarsCtCurrentLeftFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i4 | `DISFact.CtGraphs.routing_catEarsCtCurrentRightFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i5 | `DISFact.CtGraphs.onShellInsertion_catEarsCtCurrentLeftFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i5 | `DISFact.CtGraphs.onShellInsertion_catEarsCtCurrentRightFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i6 | `DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentLeftFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | `evalD = δ₁ · T_G` for `catEarsCtCurrentLeftFG` |
+| R.15a.3.E.h2i6 | `DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentRightFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | `evalD = δ₁ · T_G` for `catEarsCtCurrentRightFG` |
+| R.15a.3.E.h2i8 | `DISFact.CtGraphs.routing_catEarsCtQuarkLeftFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i8 | `DISFact.CtGraphs.routing_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i8 | `DISFact.CtGraphs.routing_catEarsCtQuarkRightFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i8 | `DISFact.CtGraphs.routing_catEarsCtQuarkRight'FG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i9 | `DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkLeftFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i9 | `DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i9 | `DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkRightFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i9 | `DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkRight'FG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved |  |
+| R.15a.3.E.h2i10 | `DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkLeftFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeftFG` |
+| R.15a.3.E.h2i10 | `DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeft'FG` |
+| R.15a.3.E.h2i10 | `DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkRightFG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | `evalD = δ₂ · T_G` for `catEarsCtQuarkRightFG` |
+| R.15a.3.E.h2i10 | `DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkRight'FG` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | `evalD = δ₂ · T_G` for `catEarsCtQuarkRight'FG` |
+| R.15a.3.E.h2i11 | `DISFact.CtGraphs.photonSplit_F1_eq_smul` | `DISFact/Assembly/UVCancelCatEarsCtValue.lean` | theorem | proved | `F1` projector split scales as `1/(d − 2)` |
+| R.15a.3.E.h2l0 | `DISFact.CatEarsResidue.h13_prefactor_mul_coupling` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved | Scheme factor of an ordinary UV entry |
+| R.15a.3.E.h2l4 | `DISFact.CatEarsResidue.poleFactor` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | def | def | Pole factor |
+| R.15a.3.E.h2l5 | `DISFact.CatEarsResidue.schemeR` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | def | def | Gamma ratio |
+| R.15a.3.E.h2l6 | `DISFact.CatEarsResidue.analyticAt_schemeR` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved |  |
+| R.15a.3.E.h2l7 | `DISFact.CatEarsResidue.schemeR_zero` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved |  |
+| R.15a.3.E.h2l8 | `DISFact.CatEarsResidue.deriv_schemeR_zero` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved |  |
+| R.15a.3.E.h2l9 | `DISFact.CatEarsResidue.analyticAt_msbarFactor` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved |  |
+| R.15a.3.E.h2l11 | `DISFact.CatEarsResidue.msbarFactor_zero` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved |  |
+| R.15a.3.E.h2l10 | `DISFact.CatEarsResidue.poleFactor_eventually_eq` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved |  |
+| R.15a.3.E.h2l1 | `DISFact.CatEarsResidue.tendsto_mul_pair` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved | Pole residue of an ordinary/counterterm pair |
+| R.15a.3.E.h2l2 | `DISFact.CatEarsResidue.tendsto_pair` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved | Finite part of an ordinary/counterterm pair |
+| R.15a.3.E.h2l3 | `DISFact.CatEarsResidue.tendsto_pair_of_isLittleO` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved | Pair limit with the ordinary value up to `o(1)` |
+| R.15a.3.E.h2k0 | `DISFact.CatEarsResidue.tendsto_coupling_mul_sub_poleFactor` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved | Ordinary value with its coupling factor |
+| R.15a.3.E.h2k1 | `DISFact.CatEarsResidue.uvSubValueD_coupling_sub_poleFactor` | `DISFact/Assembly/UVCancelCatEarsResidue.lean` | theorem | proved | Ordinary UV entry for a finite separable `ε`-dependence |
 | R.15c.1.h23 | `DISFact.regionRemainderExpr_eq_zero_of_routing_none` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No routing, no remainder |
 | R.15c.1.h27 | `DISFact.card_gPower_pos_le` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Coupling-power count |
 | R.15c.1.h34 | `DISFact.uvSubsOf_kind_ne_selfEnergy` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No quark self-energy at `gPower ≤ 1` |
@@ -1035,9 +1123,438 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
 | R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
 | R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
+| R.15a.3.p3.h5zz27 | `DISFact.GE.ApproxReach` | `DISFact/Assembly/UVCancelRemainderSupport.lean` | inductive | def | Terms reachable by approximator steps |
+| R.15a.3.p3.h5zz27 | `DISFact.regionRemainderExpr_support_reach` | `DISFact/Assembly/UVCancelRemainderSupport.lean` | theorem | proved |  |
+| R.15a.3.p3.h5a | `DISFact.uvSubValueD_congr` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Congruence of one UV subtraction value |
+| R.15a.3.p3.h5b | `DISFact.uvSubValueD_eq_zero_of_not_integrable` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Non-integrable `l⁺` integrand, value `0` |
+| R.15a.3.p3.h5d | `DISFact.uvSubtraction_congr_of_tendsto` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | The subtraction [G.35s.d8] sees only the UV coefficients |
+| R.15a.3.p3.h5e | `DISFact.uvSubValueD_congr_of_tendsto` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Congruence of one UV subtraction value by UV coefficients |
+| R.15a.3.E.h3 | `DISFact.ct_oneLoop_eq_msbarDelta2` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | One-loop counterterm residues |
+| R.15a.3.p3.h4a | `DISFact.GE.exists_gVertex_pair_on_loop_of_selfEnergy` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Both `g_s` vertices of a quark self-energy entry lie on its loop |
+| R.15a.3.p3.h4c | `DISFact.GE.uvSub_kind_ne_vertex_of_loop` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | No current-vertex UV entry with one `g_s` vertex on its loop |
+| R.15a.3.p3.h4b | `DISFact.gVertex_on_loop_of_selfEnergy_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | At `k = 2` every `g_s` vertex lies on a self-energy entry's loop |
+| R.15a.3.p3.h4d | `DISFact.gVertex_on_loop_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | At `k = 2` every `g_s` vertex lies on the loop of every UV entry |
+| R.15a.3.p3.h4e | `DISFact.GE.uvSubsOf_eq_of_loop_eq` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | An entry is determined by its loop |
+| R.15a.3.p3.h4f | `DISFact.GE.mem_of_closed` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Closed vertex sets are everything |
+| R.15a.3.p3.h4g | `DISFact.GE.MomentumRouting.exists_ne_loopCoeff_ne_zero` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | A loop momentum never ends at a vertex |
+| R.15a.3.p3.h4h | `DISFact.GE.MomentumRouting.coord_sep` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | The coordinate half-edge separates loops |
+| R.15a.3.p3.h4i | `DISFact.GE.uvSubsOf_loop_ne_target` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Entry loops avoid the target |
+| R.15a.3.p3.h4j | `DISFact.GE.MomentumRouting.loopCoeff_ne_zero_of_card_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | A two-legged vertex on a loop carries it on both legs |
+| R.15a.3.p3.h4k | `DISFact.GE.even_card_of_pair_closed` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Pair-closed half-edge sets are even |
+| R.15a.3.p3.h4l | `DISFact.GE.false_of_closed_cover` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | A covered, target-free half-edge set is empty |
+| R.15a.3.p3.h4m | `DISFact.GE.exists_uncovered_of_two_entries` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Two entries leave a half-edge uncovered at a vertex of valence `≠ 2` |
+| R.15a.3.p3.h4n | `DISFact.GE.card_halfEdgesAt_le_gPower_add_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Valence bound by the `g_s` power |
+| R.15a.3.p3.h4q | `DISFact.GE.card_loopLegs_eq_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | At `k = 2` two loops of entries meet each vertex of valence `≠ 2` in exactly two half-edges |
+| R.15a.3.p3.h4o | `DISFact.GE.uvSubsOf_loop_eq_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | At `k = 2` all UV entries share one loop |
+| R.15a.3.p3.h4p | `DISFact.GE.uvSubsOf_eq_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | At `k = 2` there is at most one UV entry |
+| R.15a.3.p3.h5c | `DISFact.uvSubValueD_sub_pole_tendsto_of_sum` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε` |
+| R.15a.3.p3.h5f | `DISFact.GE.MomSub.comp_assoc` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Composition of momentum substitutions is associative |
+| R.15a.3.p3.h5g | `DISFact.hardSub_comp_hardSub_of_subset` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Nested hard-part substitutions |
+| R.15a.3.p3.h5h | `DISFact.uvSubValueD_congr_of_tendsto_ae` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Congruence of one UV subtraction value by UV coefficients, almost everywhere |
+| R.15a.3.p3.h5i | `DISFact.approxTerm_support_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Substitutions kept by the approximation |
+| R.15a.3.p3.h5j | `DISFact.approxTerm_nested_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Nested approximation away from `A₁` |
+| R.15a.3.p3.h5k | `DISFact.uvSubValueD_nested_congr_of_tendsto_ae` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The `T₁`/`T₀T₁` UV subtraction values agree by UV coefficients |
+| R.15a.3.p3.h5l | `DISFact.vertexLeft_nested_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₁V` and `T₀T₁V` away from `{0, 3}` |
+| R.15a.3.p3.h5m1 | `DISFact.cutLine_data_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The cut-line data of [GE.E14] |
+| R.15a.3.p3.h5m2 | `DISFact.cutFrame_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Solve loops, hard cut line and cut Jacobian |
+| R.15a.3.p3.h5m3 | `DISFact.minusValue_subtype_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Transport of [LF.27a] along equal free-loop predicates |
+| R.15a.3.p3.h5m | `DISFact.uvBarInput_eq_frame` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The frame of [GE.E30a] reads the line substitutions only on the cut lines |
+| R.15a.3.p3.h5n | `DISFact.vertexLeft_cutReps_outside` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The cut line of `vertexLeft` |
+| R.15a.3.p3.h5o | `DISFact.vertexLeft_uvBarInput_frame` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₁V` and `T₀T₁V` share the frame of [GE.E30a] |
+| R.15a.3.p3.h5p | `DISFact.vertexLeft_quarkAttach` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Quark attachments on `vertexLeft` |
+| R.15a.3.p3.h5q | `DISFact.vertexLeft_approxTerm` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The region terms of `{0}` and `{0, 3}` on `vertexLeft` |
+| R.15a.3.p3.h5r | `DISFact.vertexLeft_pairProj` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The pair projections of `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5s | `DISFact.vertexLeft_nested_term` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₀T₁V` from `T₁V` on `vertexLeft` |
+| R.15a.3.p3.h5t | `DISFact.vertexLeft_openChain` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Unprojected chain of `vertexLeft` |
+| R.15a.3.p3.h5u | `DISFact.vertexLeft_preIntegrandD` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The two pre-integrands on `vertexLeft` |
+| R.15a.3.p3.h5v | `DISFact.vertexLeft_nested_moms` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Line and vertex momenta of `T₀T₁V` from `T₁V` |
+| R.15a.3.p3.h5w | `DISFact.vertexLeft_pairPieceLines` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The pieces of `T₁V` |
+| R.15a.3.p3.h5x | `DISFact.vertexLeft_pairHardLineD` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The hard line of `T₀T₁V` |
+| R.15a.3.p3.h5y | `DISFact.vertexLeft_common_factors` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The common factors of `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5z1 | `DISFact.vertexLeft_scalar_factors` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Colour and target factors of `T₁V` and `T₀T₁V` agree |
+| R.15a.3.p3.h5z2 | `DISFact.GE.gluonTermsD_congr` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon terms [GE.E23a] read only |
+| R.15a.3.p3.h5z3 | `DISFact.vertexLeft_gluonTermsD` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon terms of `T₁V` and `T₀T₁V` off the line `3`–`4` |
+| R.15a.3.p3.h5z4 | `DISFact.GE.pairNestAmpD_two` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Nested amplitude [GE.E24z4] of two pieces |
+| R.15a.3.p3.h5z5 | `DISFact.vertexLeft_pairNestAmpD` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | The amplitude of `T₁V` per gluon choice |
+| R.15a.3.p3.h5z6 | `DISFact.vertexLeft_preIntegrandD_trace` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | `T₀T₁V` as a trace |
+| R.15a.3.p3.h5z7 | `DISFact.GE.gluonTermsD_kGluon_pair` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon terms of an uncut K-gluon line marked at `pair h` |
+| R.15a.3.p3.h5z8 | `DISFact.vertexLeft_gnum` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon marks of `T₁V` on the line `3`–`4` |
+| R.15a.3.p3.h5z9 | `DISFact.vertexLeft_gluonTermsD_line34` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | The gluon `3`–`4` in `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5za | `DISFact.vertexLeft_gluonReps` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | Gluon lines of `vertexLeft` |
+| R.15a.3.p3.h5zb | `DISFact.vertexLeft_chs` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The choice list `chs` of [GE.E26d]/[GE.E26e] on `vertexLeft` |
+| R.15a.3.p3.h5zc | `DISFact.vertexLeft_pairHardMatD` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The hard matrix [GE.E24x] on `vertexLeft` |
+| R.15a.3.p3.h5zd | `DISFact.GE.flatMatD_vec3_lT1` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5ze | `DISFact.gPlus_slash_gPlus` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zf | `DISFact.vertexLeft_outer` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The outer collinear piece of `T₁V` |
+| R.15a.3.p3.h5zg | `DISFact.approxTerm_support_ins` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The approximation keeps the insertions |
+| R.15a.3.p3.h5zh | `DISFact.approxTerm_nested_ins_one` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | Trivial insertions of `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5zi | `DISFact.vertexLeft_outer_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The outer piece of `T₀T₁V` |
+| R.15a.3.p3.h5zj | `DISFact.GE.ltCoeff_eq_zero_of_perp` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zk | `DISFact.vertexLeft_ltCoeff_hard` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | No `l̸_T` on the hard quark lines of `T₁V`, `T₀T₁V` |
+| R.15a.3.p3.h5zl | `DISFact.GE.flatMatD_idx_vec3_lT` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zm | `DISFact.GE.flatMatD_filter_congr` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zn | `DISFact.GE.flatMatD_eight_zero` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zo | `DISFact.vertexLeft_hard_T1V` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The hard matrix of `T₁V` in closed form |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_cutLoop_eq_false_iff` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iii) The free loops of `vertexLeft` |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_freeUnique_default` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iii) `FreeLoop t` is a singleton |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_target_halfEdge` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_tgtLoop_one` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_virtFree` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iii) The free loop of `vertexLeft` is virtual |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_cutReps_get` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_hfree` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | `hfree` of h5zz31/h5zz33 on `vertexLeft` |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_hlsub` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iv) `hlsub` of h5zz31/h5zz33 on `vertexLeft` |
+| R.15a.3.p3.h5zz39 | `DISFact.momProj_lsub_minus_offdiag` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz39 | `DISFact.approxTerm_support_lsub` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz39 | `DISFact.approxTerm_vertexLeft_fields` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | The approximated terms of `vertexLeft` keep the canonical coordinates and the `hlsub` hypothesis |
+| R.15a.3.p3.h5zz39 | `DISFact.MomSub.id_minus_offdiag` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zp | `DISFact.GE.flatMatD_vec5_lT1` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zq | `DISFact.GE.flatMatD_idx7_lT2` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zr | `DISFact.GE.flatMatD_vec7_lT2` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zs | `DISFact.GE.flatMatD_sixteen_zero` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zt | `DISFact.vertexLeft_hard_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved | The hard matrix of `T₀T₁V` in closed form |
+| R.15a.3.p3.h5zu | `DISFact.vertexLeft_hard_T0T1V_momenta` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved | The hard matrix of `T₀T₁V`, momenta photon mode |
+| R.15a.3.p3.h5zv | `DISFact.vertexLeft_hard_T1V_momenta` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved | The hard matrix of `T₁V`, momenta photon mode |
+| R.15a.3.p3.h5zw | `DISFact.feynmanDenom_inv_continuousAt` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zw3 | `DISFact.continuousAt_hard_shape1` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz | `DISFact.vertexLeft_hard_T1V_continuousAt` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved | The `η → 0` limit of the `T₁V` hard matrix |
+| R.15a.3.p3.h5zz31 | `DISFact.GE.freeShift` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | def | def | The shift of the free minus components |
+| R.15a.3.p3.h5zz31 | `DISFact.GE.cutSlope_shift_minus` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz31 | `DISFact.GE.assembleD_eq_freeShift` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | Exact solve as a free shift |
+| R.15a.3.p3.h5zz31 | `DISFact.GE.hardMap_eq_freeShift` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | The hard-cut kinematics as a free shift |
+| R.15a.3.p3.h5zz32 | `DISFact.GE.sqD_im` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz32 | `DISFact.GE.sqD_shift_minus` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | `sqD` under a minus shift |
+| R.15a.3.p3.h5zz32 | `DISFact.GE.freeSlope` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | def | def | Slope of line `h` in the free loop `u` |
+| R.15a.3.p3.h5zz32 | `DISFact.GE.feynmanDenom_freeShift` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | The Feynman denominator in [LF.27j] form |
+| R.15a.3.p3.h5zz33 | `DISFact.GE.minusValue_hardMap_lfLoop` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | A5: the hard-cut `l⁻` value by residues |
+| R.15a.3.p3.h5zz34 | `DISFact.vertexLeft_loopCoeff_one_eq_zero` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | Routing hypothesis (b) from the coordinates |
+| R.15a.3.p3.h5zz1 | `DISFact.continuousAt_hard_shape2` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz2 | `DISFact.vertexLeft_hard_T0T1V_continuousAt` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | The `η → 0` limit of the `T₀T₁V` hard matrix |
+| R.15a.3.p3.h5zz3 | `DISFact.GE.ltCoeff_of_hardSub` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz4 | `DISFact.vertexLeft_ltCoeff_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | `ltCoeff 2 = −ltCoeff 4` on `T₀T₁V` |
+| R.15a.3.p3.h5zz5 | `DISFact.vertexLeft_ltCoeff_single` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | `ltCoeff` of the lines `3`–`1`, `3`–`4` at the `uvBarInput` direction |
+| R.15a.3.p3.h5zz29 | `DISFact.GE.freePart_plus_perp` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | Plus and transverse parts of the cut step's input |
+| R.15a.3.p3.h5zz29 | `DISFact.GE.cutTarget_freePart` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The on-shell targets of the cut step |
+| R.15a.3.p3.h5zz29 | `DISFact.GE.cutSolve_eq_sub` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The solved minus components are affine in the free ones |
+| R.15a.3.p3.h5zz29 | `DISFact.GE.assembleD_eq_shift` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The full loop momenta are a minus shift |
+| R.15a.3.p3.h5zz30 | `DISFact.vertexLeft_targetLoop_isSome` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | Terms on `vertexLeft` have a target loop |
+| R.15a.3.p3.h5zz43 | `DISFact.GE.sum_lsub_freeShift` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz43 | `DISFact.GE.propMom_hardMap_minusShift` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved | Hard-cut line momenta as minus shifts |
+| R.15a.3.p3.h5zz43 | `DISFact.GE.freeSlope_eq_zero_of` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz44 | `DISFact.LC.minusShift_mul_zero` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz44 | `DISFact.lcTr6Poly_natDegree_le_two_one` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz44 | `DISFact.vertexLeftN1` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | def | def | The numerator of `S₁` |
+| R.15a.3.p3.h5zz44 | `DISFact.vertexLeftN1_natDegree` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz44 | `DISFact.vertexLeftS1_hardMap` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved | `S₁` at the hard-cut kinematics |
+| R.15a.3.p3.h5zz45 | `DISFact.vertexLeftN2` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | def | def | The numerator of `S₂` |
+| R.15a.3.p3.h5zz45 | `DISFact.vertexLeftN2_natDegree` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz45 | `DISFact.vertexLeftS2_hardMap` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved | `S₂` at the hard-cut kinematics |
+| R.15a.3.p3.h5zz46 | `DISFact.approxReach_vertexLeft_fields` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved | The `vertexLeft` fields along the approximation chain |
+| R.15a.3.p3.h5zz40 | `DISFact.LC.minusShift` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | def | def | Minus shift of a light-cone vector |
+| R.15a.3.p3.h5zz40 | `DISFact.LC.dot_minusShift` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz40 | `DISFact.lcDotPoly` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | def | def | The dot-product polynomial |
+| R.15a.3.p3.h5zz40 | `DISFact.lcDotPoly_eval` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz40 | `DISFact.lcDotPoly_natDegree` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz40 | `DISFact.lcTr4Poly` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | def | def | The four-gamma trace polynomial |
+| R.15a.3.p3.h5zz40 | `DISFact.lcTr4Poly_eval` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz40 | `DISFact.lcTr4Poly_natDegree` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz40 | `DISFact.lcTr6Poly` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | def | def | The six-gamma trace polynomial |
+| R.15a.3.p3.h5zz40 | `DISFact.lcTr6Poly_eval` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz40 | `DISFact.lcTr6Poly_natDegree` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz41 | `DISFact.lcDotPoly_coeff_one` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz41 | `DISFact.lcTr4Poly_coeff_two` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz41 | `DISFact.lcTr6Poly_coeff_three` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz41 | `DISFact.lcTr6Poly_natDegree_le_two` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved | Degree drop of the six-gamma trace |
+| R.15a.3.p3.h5zz42 | `DISFact.lcTr8Poly` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | def | def | The eight-gamma trace polynomial |
+| R.15a.3.p3.h5zz42 | `DISFact.lcTr8Poly_eval` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz42 | `DISFact.natDegree_le_two_of_eval_real` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz42 | `DISFact.LC.dot_wilsonDir_left` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz42 | `DISFact.LC.dot_wilsonDir_right` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz42 | `DISFact.lcTr8Poly_natDegree_le_two` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved | Degree drop of the eight-gamma trace |
+| R.15a.3.p3.h5zz6 | `DISFact.trace_gamma_four` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | Four-gamma trace of the `4 × 4` model |
+| R.15a.3.p3.h5zz7 | `DISFact.vertexLeft_amp_T1V` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | The `T₁V` amplitude per gluon choice in closed form |
+| R.15a.3.p3.h5zz8 | `DISFact.trace_T1V_hard` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | The trace of the `T₁V` hard matrix |
+| R.15a.3.p3.h5zz10 | `DISFact.vertexLeft_pairHardMatD_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | The `T₀T₁V` hard matrix with the gluon coefficient |
+| R.15a.3.p3.h5zz11 | `DISFact.DiracTraceRules.tr_six_expand` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | Six-gamma trace by expansion along the first vector |
+| R.15a.3.p3.h5zz9 | `DISFact.GE.Term.base_hyps` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | The base term satisfies the term hypotheses |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.Canon.bfsStep_eq_ite` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_bfsFrom` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_treePath` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_treeCoeff` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_rootInit` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_atTarget` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_hasCutWilson` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_up` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft0_chords` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_chords` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (i) The chords of `vertexLeft` |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_qUp` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_qSource` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_qCoeff` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft0_qCoeff_sub` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_isDIS` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_regionUnion_subset` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | The collinear vertices of `vertexLeft` lie in `{0, 3}` |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_loops` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_hlen` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_checks` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (ii) The routing checks [GE.7o] pass on `vertexLeft` |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.routing_eq_of_canonical` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_coord` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_routing` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | The routing [GE.7] of `vertexLeft` is the canonical one |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeft_cutReps` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeft_loopCoeff_seven` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeft_solveLoops` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (iii) The cut solve on `vertexLeft` |
+| R.15a.3.p3.h5zz24 | `DISFact.DiracTraceRules.tr_eight_expand` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved | Eight-gamma trace by expansion along the first vector |
+| R.15a.3.p3.h5zz24 | `DISFact.lcTr8` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | def | def |  |
+| R.15a.3.p3.h5zz24 | `DISFact.trace_gamma_eight` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved | Eight-gamma trace of the `4 × 4` model |
+| R.15a.3.p3.h5zz25 | `DISFact.FourD.nP_nM_eq_cvec` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved | The light-cone pair as slot vectors |
+| R.15a.3.p3.h5zz26 | `DISFact.vertexLeftC2` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | def | def | The coupling product of `T₀T₁V` |
+| R.15a.3.p3.h5zz26 | `DISFact.vertexLeftS2_eq` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved | The `T₀T₁V` scalar in dot products |
+| R.15a.3.p3.h5zz28 | `DISFact.GE.Term.propMom_shift_minus` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved | Line momenta are affine in the loop minus components |
+| R.15a.3.p3.h5zz28 | `DISFact.GE.Term.dot_propMom_shift_minus` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz12 | `DISFact.trace_gamma_six` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | Six-gamma trace of the `4 × 4` model |
+| R.15a.3.p3.h5zz13 | `DISFact.vertexLeft_labelsPaired_T1V` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `labelsPaired` guard of [GE.E26e] for `T₁V` |
+| R.15a.3.p3.h5zz14 | `DISFact.vertexLeft_preIntegrandD_T1V_scalar` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `T₁V` pre-integrand per assignment |
+| R.15a.3.p3.h5zz15 | `DISFact.vertexLeft_pairHardMatD_T0T1V_momenta` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `T₀T₁V` hard matrix with the gluon coefficient, momenta photon mode |
+| R.15a.3.p3.h5zz16 | `DISFact.vertexLeft_preIntegrandD_T0T1V_scalar` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `T₀T₁V` pre-integrand per assignment |
+| R.15a.3.p3.h5zz17 | `DISFact.vertexLeftS1` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | def | def | The `T₁V` scalar per assignment |
+| R.15a.3.p3.h5zz18 | `DISFact.vertexLeftS2` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | def | def | The `T₀T₁V` scalar per assignment |
+| R.15a.3.p3.h5zz19 | `DISFact.vertexLeft_preIntegrandD_sub` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | `F − G` per assignment |
+| R.15a.3.p3.h5zz20 | `DISFact.GE.Term.base_uvSub_hyps` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The DIS base term satisfies the term hypotheses |
+| R.15a.3.p3.h5zz21 | `DISFact.GE.disKin_pdf` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The DIS kinematics has no PDF |
+| R.15a.3.p3.h5zz22 | `DISFact.lcTr4` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | def | def | The four-gamma trace polynomial |
+| R.15a.3.p3.h5zz22 | `DISFact.lcTr6` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | def | def |  |
+| R.15a.3.p3.h5zz22 | `DISFact.trace_gamma_four_six` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz23 | `DISFact.vertexLeftS1_eq` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `T₁V` scalar in dot products |
+| R.15a.3.E.h2l13a | `DISFact.CatEarsR0Coeff.tendsto_const_div_atTop_zero` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13b | `DISFact.CatEarsR0Coeff.tendsto_ratLin` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved | Degree-0 term of a linear ratio |
+| R.15a.3.E.h2l13c | `DISFact.CatEarsR0Coeff.tendsto_mul_ratLin_sub` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved | `t⁻¹` term of a linear ratio |
+| R.15a.3.E.h2l13d | `DISFact.CatEarsR0Coeff.uvLead_ratLin` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13e | `DISFact.CatEarsR0Coeff.uvLogCoeff_ratLin` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13f | `DISFact.CatEarsR0Coeff.seDenConst` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | def | def |  |
+| R.15a.3.E.h2l13g | `DISFact.CatEarsR0Coeff.seMinusComp` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | def | def | `γ⁻` component |
+| R.15a.3.E.h2l13h | `DISFact.CatEarsR0Coeff.sePlusComp` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | def | def | `γ⁺` component |
+| R.15a.3.E.h2l13i | `DISFact.CatEarsR0Coeff.seTransComp` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | def | def | `κ̸_T` component |
+| R.15a.3.E.h2l13j | `DISFact.CatEarsR0Coeff.uvLogCoeff_seMinusComp` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13k | `DISFact.CatEarsR0Coeff.uvLogCoeff_sePlusComp` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13l | `DISFact.CatEarsR0Coeff.uvLogCoeff_seTransComp` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13m | `DISFact.CatEarsR0Coeff.integral_minusCoeff` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13n | `DISFact.CatEarsR0Coeff.integral_plusCoeff` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13o | `DISFact.CatEarsR0Coeff.integral_transCoeff` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13p | `DISFact.CatEarsR0Coeff.seCoeffR0` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | def | def | `r = 0` self-energy UV coefficient at fixed `l⁺` |
+| R.15a.3.E.h2l13q | `DISFact.CatEarsR0Coeff.seCoeffR0_eq` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2l13 | `DISFact.CatEarsR0Coeff.seCoeffR0_integrated` | `DISFact/Assembly/UVCatEarsCoeffR0.lean` | theorem | proved | `l⁺`-integrated `r = 0` self-energy UV coefficient |
+| R.15a.3.E.h2j1a | `DISFact.CtGraphs.catEarsVertexLeftFG` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a vertex correction at the left photon vertex: quark line target→`3`→`1`→`4`→target of flavor `f`, gluon `3`–`4`, the other chain target–`2`–target of flavor `g` (family N1) |
+| R.15a.3.E.h2j1b | `DISFact.CtGraphs.catEarsVertexLeftFG_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j2a | `DISFact.CtGraphs.catEarsTriangleLeftFG` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a quark triangle at the left photon vertex: closed quark loop `1`→`3`→`4`→`1` of flavor `f`, gluons target–`3`, target–`4`, the other chain target–`2`–target of flavor `g` (family N2; the reversed loop orientation is the relabelling `3 ↔ 4`) |
+| R.15a.3.E.h2j2b | `DISFact.CtGraphs.catEarsTriangleLeftFG_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j3a | `DISFact.CtGraphs.catEarsSelfEnergyLeftFG` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on a left target leg, on its photon vertex's side (no cut line): quark line target→`3`→`4`→`1`→target of flavor `f`, the other chain target–`2`–target of flavor `g` (family N4) |
+| R.15a.3.E.h2j3b | `DISFact.CtGraphs.catEarsSelfEnergyLeftFG_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j4a | `DISFact.CtGraphs.catEarsSelfEnergyLeftCut` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on a left target leg, on the other side of the cut (the line between the bubble and the photon vertex is cut): quark line target→`3`→`4`→`1`→target of flavor `f`, the other chain target–`2`–target of flavor `g` (family N4) |
+| R.15a.3.E.h2j4b | `DISFact.CtGraphs.catEarsSelfEnergyLeftCut_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j5a | `DISFact.CtGraphs.catEarsSelfEnergyLeft'FG` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on a left target leg, on its photon vertex's side (no cut line): quark line target→`1`→`3`→`4`→target of flavor `f`, the other chain target–`2`–target of flavor `g` (family N4) |
+| R.15a.3.E.h2j5b | `DISFact.CtGraphs.catEarsSelfEnergyLeft'FG_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j6a | `DISFact.CtGraphs.catEarsSelfEnergyLeft'Cut` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on a left target leg, on the other side of the cut (the line between the bubble and the photon vertex is cut): quark line target→`1`→`3`→`4`→target of flavor `f`, the other chain target–`2`–target of flavor `g` (family N4) |
+| R.15a.3.E.h2j6b | `DISFact.CtGraphs.catEarsSelfEnergyLeft'Cut_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j7a | `DISFact.CtGraphs.catEarsVertexRightFG` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a vertex correction at the right photon vertex: quark line target→`3`→`2`→`4`→target of flavor `f`, gluon `3`–`4`, the other chain target–`1`–target of flavor `g` (family N1) |
+| R.15a.3.E.h2j7b | `DISFact.CtGraphs.catEarsVertexRightFG_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j8a | `DISFact.CtGraphs.catEarsTriangleRightFG` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a quark triangle at the right photon vertex: closed quark loop `2`→`3`→`4`→`2` of flavor `f`, gluons target–`3`, target–`4`, the other chain target–`1`–target of flavor `g` (family N2; the reversed loop orientation is the relabelling `3 ↔ 4`) |
+| R.15a.3.E.h2j8b | `DISFact.CtGraphs.catEarsTriangleRightFG_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j9a | `DISFact.CtGraphs.catEarsSelfEnergyRightFG` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on a right target leg, on its photon vertex's side (no cut line): quark line target→`3`→`4`→`2`→target of flavor `f`, the other chain target–`1`–target of flavor `g` (family N4) |
+| R.15a.3.E.h2j9b | `DISFact.CtGraphs.catEarsSelfEnergyRightFG_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j10a | `DISFact.CtGraphs.catEarsSelfEnergyRightCut` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on a right target leg, on the other side of the cut (the line between the bubble and the photon vertex is cut): quark line target→`3`→`4`→`2`→target of flavor `f`, the other chain target–`1`–target of flavor `g` (family N4) |
+| R.15a.3.E.h2j10b | `DISFact.CtGraphs.catEarsSelfEnergyRightCut_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j11a | `DISFact.CtGraphs.catEarsSelfEnergyRight'FG` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on a right target leg, on its photon vertex's side (no cut line): quark line target→`2`→`3`→`4`→target of flavor `f`, the other chain target–`1`–target of flavor `g` (family N4) |
+| R.15a.3.E.h2j11b | `DISFact.CtGraphs.catEarsSelfEnergyRight'FG_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j12a | `DISFact.CtGraphs.catEarsSelfEnergyRight'Cut` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | abbrev | def | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on a right target leg, on the other side of the cut (the line between the bubble and the photon vertex is cut): quark line target→`2`→`3`→`4`→target of flavor `f`, the other chain target–`1`–target of flavor `g` (family N4) |
+| R.15a.3.E.h2j12b | `DISFact.CtGraphs.catEarsSelfEnergyRight'Cut_mem_disGraphs` | `DISFact/Assembly/UVCatEarsOrdinary.lean` | theorem | proved |  |
+| R.15a.3.E.h2j13a | `DISFact.CtGraphs.GE.gluon_end_cases` | `DISFact/Assembly/UVCatEarsOrdinaryClassify.lean` | theorem | proved | Where a gluon leg of a `qqg` vertex ends |
+| R.15a.3.E.h2j13 | `DISFact.CtGraphs.GE.gluon_line_or_target` | `DISFact/Assembly/UVCatEarsOrdinaryClassify.lean` | theorem | proved | The two gluon legs |
+| R.15a.3.E.h2j14 | `DISFact.CtGraphs.GE.gluon_loop_of_entry_of_pair` | `DISFact/Assembly/UVCatEarsOrdinaryClassify.lean` | theorem | proved |  |
+| R.15a.3.E.h2j15 | `DISFact.CtGraphs.GE.selfEnergy_quarkLine_of_pair` | `DISFact/Assembly/UVCatEarsOrdinaryClassify.lean` | theorem | proved |  |
+| R.15a.3.E.h2j16 | `DISFact.CtGraphs.GE.vertex_triangle_of_pair` | `DISFact/Assembly/UVCatEarsOrdinaryClassify.lean` | theorem | proved |  |
+| R.15a.3.E.h2j17 | `DISFact.CtGraphs.GE.false_of_vertex_gluons_offLoop_of_line` | `DISFact/Assembly/UVCatEarsOrdinaryClassify.lean` | theorem | proved | No vertex entry avoids the gluon line |
+| R.15a.3.E.h2j18 | `DISFact.CtGraphs.GE.hoff_of_line` | `DISFact/Assembly/UVCatEarsOrdinaryClassify.lean` | theorem | proved | `hoff` from the gluon line |
+| R.15a.3.E.h2j22 | `DISFact.CtGraphs.GE.false_of_selfEnergy_gluons_target` | `DISFact/Assembly/UVCatEarsOrdinaryClassify.lean` | theorem | proved | No self-energy entry when both gluons end at the target |
+| R.15a.3.E.h2j19 | `DISFact.CtGraphs.mem_labellings_of_legAdj3` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | Labellings from leg adjacency, legs identified by both ends |
+| R.15a.3.E.h2j20 | `DISFact.CtGraphs.legUniq_of_target` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | Legs are determined by both ends |
+| R.15a.3.E.h2j21a | `DISFact.CtGraphs.mem_catEarsVertexLeftFG_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsVertexLeftFG` from its leg adjacencies |
+| R.15a.3.E.h2j21b | `DISFact.CtGraphs.mem_catEarsTriangleLeftFG_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsTriangleLeftFG` from its leg adjacencies |
+| R.15a.3.E.h2j21c | `DISFact.CtGraphs.mem_catEarsSelfEnergyLeftFG_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsSelfEnergyLeftFG` from its leg adjacencies |
+| R.15a.3.E.h2j21d | `DISFact.CtGraphs.mem_catEarsSelfEnergyLeftCut_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsSelfEnergyLeftCut` from its leg adjacencies |
+| R.15a.3.E.h2j21e | `DISFact.CtGraphs.mem_catEarsSelfEnergyLeft'FG_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsSelfEnergyLeft'FG` from its leg adjacencies |
+| R.15a.3.E.h2j21f | `DISFact.CtGraphs.mem_catEarsSelfEnergyLeft'Cut_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsSelfEnergyLeft'Cut` from its leg adjacencies |
+| R.15a.3.E.h2j21g | `DISFact.CtGraphs.mem_catEarsVertexRightFG_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsVertexRightFG` from its leg adjacencies |
+| R.15a.3.E.h2j21h | `DISFact.CtGraphs.mem_catEarsTriangleRightFG_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsTriangleRightFG` from its leg adjacencies |
+| R.15a.3.E.h2j21i | `DISFact.CtGraphs.mem_catEarsSelfEnergyRightFG_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsSelfEnergyRightFG` from its leg adjacencies |
+| R.15a.3.E.h2j21j | `DISFact.CtGraphs.mem_catEarsSelfEnergyRightCut_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsSelfEnergyRightCut` from its leg adjacencies |
+| R.15a.3.E.h2j21k | `DISFact.CtGraphs.mem_catEarsSelfEnergyRight'FG_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsSelfEnergyRight'FG` from its leg adjacencies |
+| R.15a.3.E.h2j21l | `DISFact.CtGraphs.mem_catEarsSelfEnergyRight'Cut_of_adj'` | `DISFact/Assembly/UVCatEarsOrdinaryLabel.lean` | theorem | proved | `catEarsSelfEnergyRight'Cut` from its leg adjacencies |
+| R.15a.3.E.h2j23 | `DISFact.CtGraphs.GE.vertex_triangle_sides_of_pair` | `DISFact/Assembly/UVCatEarsOrdinaryN1.lean` | theorem | proved | The triangle of a vertex entry, with sides |
+| R.15a.3.E.h2j24 | `DISFact.CtGraphs.nH_eq_sum_five` | `DISFact/Assembly/UVCatEarsOrdinaryN1.lean` | theorem | proved | Half-edge count from five covering vertices |
+| R.15a.3.E.h2j25 | `DISFact.CtGraphs.GE.catEarsVertex_inner` | `DISFact/Assembly/UVCatEarsOrdinaryN1.lean` | theorem | proved | An ordinary vertex entry from its oriented triangle |
+| R.15a.3.E.h2j26 | `DISFact.CtGraphs.GE.catEarsVertex_core` | `DISFact/Assembly/UVCatEarsOrdinaryN1.lean` | theorem | proved | An ordinary vertex entry from its triangle |
+| R.15a.3.E.h2j27 | `DISFact.CtGraphs.GE.catEarsVertex_classify` | `DISFact/Assembly/UVCatEarsOrdinaryN1.lean` | theorem | proved | Vertex entries on the gluon line are N1 |
+| R.15a.3.E.h2j28 | `DISFact.CtGraphs.GE.false_of_closed_photonless` | `DISFact/Assembly/UVCatEarsOrdinaryN2.lean` | theorem | proved | No photon vertex in a closed set |
+| R.15a.3.E.h2j29 | `DISFact.CtGraphs.GE.triangle_of_gluons_target` | `DISFact/Assembly/UVCatEarsOrdinaryN2.lean` | theorem | proved | The quark triangle of a vertex entry with both gluons at the target |
+| R.15a.3.E.h2j30 | `DISFact.CtGraphs.GE.catEarsTriangle_inner` | `DISFact/Assembly/UVCatEarsOrdinaryN2.lean` | theorem | proved | N2 from its oriented triangle |
+| R.15a.3.E.h2j31 | `DISFact.CtGraphs.GE.catEarsTriangle_classify` | `DISFact/Assembly/UVCatEarsOrdinaryN2.lean` | theorem | proved | Vertex entries with both gluons at the target are N2 |
+| R.15a.3.E.h2j32 | `DISFact.CtGraphs.catEarsN4` | `DISFact/Assembly/UVCatEarsOrdinaryN4.lean` | abbrev | def | The N4 labelling classes |
+| R.15a.3.E.h2j33 | `DISFact.CtGraphs.GE.false_of_bubble_closed` | `DISFact/Assembly/UVCatEarsOrdinaryN4.lean` | theorem | proved | A closed bubble is impossible |
+| R.15a.3.E.h2j34 | `DISFact.CtGraphs.GE.catEarsSelfEnergy_inner` | `DISFact/Assembly/UVCatEarsOrdinaryN4.lean` | theorem | proved | A self-energy entry from its chained current |
+| R.15a.3.E.h2j35 | `DISFact.CtGraphs.GE.catEarsSelfEnergy_half` | `DISFact/Assembly/UVCatEarsOrdinaryN4.lean` | theorem | proved | A self-energy entry with a chained third leg |
+| R.15a.3.E.h2j36 | `DISFact.CtGraphs.GE.catEarsSelfEnergy_classify` | `DISFact/Assembly/UVCatEarsOrdinaryN4.lean` | theorem | proved | Self-energy entries on the gluon line are N4 |
+| R.15a.3.E.h2j37 | `DISFact.CtGraphs.GE.catEars_ordinary_classify` | `DISFact/Assembly/UVCatEarsOrdinaryN4.lean` | theorem | proved | Ordinary classification at `k = 2` |
+| R.15a.3.E.h2k2a | `DISFact.Chain.cdrTerm_eq_map_three` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | CDR [N.U11] at `d` is CDR at `d = 3` with the `l_T²` part rescaled by `(d − 2)⁻¹` |
+| R.15a.3.E.h2k2a | `DISFact.Chain.mapM_cdrTerm_eq_map_three` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2k2b | `DISFact.Chain.elimNP_mul` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | Elimination [N.U8] with polynomial coefficients is linear in the coefficient |
+| R.15a.3.E.h2k2b | `DISFact.Chain.flatMap_elimN_scale` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2k2b | `DISFact.Chain.flatMap_elimN_eval` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2k2c | `DISFact.Chain.uncrossSplit_eq_of_three` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | Output of the `r = 0` pipeline [N.U12] in terms of `d = 3` |
+| R.15a.3.E.h2k2c | `DISFact.Chain.splitLT_length` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2k2c | `DISFact.Chain.cdrTerm_length` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2k2c | `DISFact.Chain.mem_of_mapM_cdrTerm` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2k2c | `DISFact.Chain.labelFree_of_shape` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2k2d | `DISFact.GE.flatMatD_eq_sep_r0` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | The `r = 0` flat-line reduction is separable in `d` |
+| R.15a.3.E.h2k2e | `DISFact.GE.chainMatTD_eq_sep_r0` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | The `r = 0` chain matrix [GE.E24l] is separable in `d` |
+| R.15a.3.E.h2k2e | `DISFact.GE.chainCoeffR0` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | def | def |  |
+| R.15a.3.E.h2k2e | `DISFact.GE.chainMatTD_eq_chainCoeffR0` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved |  |
+| R.15a.3.E.h2k2f | `DISFact.GE.splitCoeffR0` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | def | def | Coefficients of the `r = 0` `ε`-split |
+| R.15a.3.E.h2k2f | `DISFact.GE.differentiableAt_splitCoeffR0` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | The coefficients [R.15a.3.E.h2k2f] are complex differentiable at `ε = 0` |
+| R.15a.3.E.h2k2f | `DISFact.GE.splitPieceR0` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | def | def | Pieces of the `r = 0` `ε`-split |
+| R.15a.3.E.h2k2g | `DISFact.GE.preIntegrandD_eq_split_r0` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | The `r = 0` pre-integrand of a single-chain term is a finite `ε`-split |
+| R.15a.3.E.h2k2h | `DISFact.limUnder_sum_mul_of_tendsto` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | A limit of a finite combination |
+| R.15a.3.E.h2k2h | `DISFact.uvLogCoeff_eq_sum_of_tendsto` | `DISFact/Assembly/UVCatEarsSplitR0.lean` | theorem | proved | The `t⁻¹` coefficient [G.35s.d6] of a finite combination |
+| R.15a.3.p3.h6a | `DISFact.CtGraphs.selfEnergyCutLeft` | `DISFact/Assembly/UVClassify.lean` | abbrev | def | Self-energy on the cut line, left of the cut |
+| R.15a.3.p3.h6b | `DISFact.CtGraphs.selfEnergyCutRight` | `DISFact/Assembly/UVClassify.lean` | abbrev | def | Self-energy on the cut line, right of the cut |
+| R.15a.3.p3.h6a1 | `DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6b1 | `DISFact.CtGraphs.selfEnergyCutRight_mem_disGraphs` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6c | `DISFact.CtGraphs.kind_of_gPower_zero_noCt` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6d | `DISFact.CtGraphs.noCtSetup` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | Setup of the no-counterterm classification |
+| R.15a.3.p3.h6e | `DISFact.GE.card_loopLegs_gVertex_two` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | The entry loop meets each `g_s` vertex on exactly two legs |
+| R.15a.3.p3.h6f | `DISFact.GE.uvSubsOf_loop_side_eq` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | Entry lines are uncut |
+| R.15a.3.p3.h6g | `DISFact.GE.uvSubsOf_card_loopLegs` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | Half-edge count of an entry loop |
+| R.15a.3.p3.h6h | `DISFact.CtGraphs.kind_qqg_of_quarkLeg` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | A quark leg at a non-target, non-current vertex is at a `qqg` vertex |
+| R.15a.3.p3.h6i | `DISFact.GE.loopLeg_current_far_qqg` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | A loop leg at a current leaves it for a `qqg` vertex |
+| R.15a.3.p3.h6j | `DISFact.GE.exists_qqg_of_entry` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | An entry forces a `qqg` vertex |
+| R.15a.3.p3.h6k | `DISFact.GE.gPower_le_one_of_entry` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | No vertex carries `g_s²` |
+| R.15a.3.p3.h6l | `DISFact.GE.exists_two_gVertices_of_entry` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | Exactly two `g_s` vertices |
+| R.15a.3.p3.h6q | `DISFact.GE.entry_loopLegs_at` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | Where the entry loop runs |
+| R.15a.3.p3.h6r | `DISFact.GE.selfEnergy_tadpoles_of_not_qqg` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | Two-tadpole reduction |
+| R.15a.3.p3.h6m | `DISFact.CtGraphs.antiSelfEnergyCutLeft` | `DISFact/Assembly/UVClassify.lean` | abbrev | def | Antiquark-flow cut-line self-energy, left |
+| R.15a.3.p3.h6n | `DISFact.CtGraphs.antiSelfEnergyCutRight` | `DISFact/Assembly/UVClassify.lean` | abbrev | def | Antiquark-flow cut-line self-energy, right |
+| R.15a.3.p3.h6m1 | `DISFact.CtGraphs.antiSelfEnergyCutLeft_mem_disGraphs` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6n1 | `DISFact.CtGraphs.antiSelfEnergyCutRight_mem_disGraphs` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6o1 | `DISFact.CtGraphs.onShellInsertion_selfEnergyCutLeft` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6o2 | `DISFact.CtGraphs.onShellInsertion_selfEnergyCutRight` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6o3 | `DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutLeft` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6o4 | `DISFact.CtGraphs.onShellInsertion_antiSelfEnergyCutRight` | `DISFact/Assembly/UVClassify.lean` | theorem | proved |  |
+| R.15a.3.p3.h6p | `DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy` | `DISFact/Assembly/UVClassify.lean` | theorem | proved | The cut-line self-energy graphs contribute `0` |
+| R.15a.3.p3.h7a | `DISFact.CtGraphs.LegAdj` | `DISFact/Assembly/UVClassifyLabel.lean` | def | def | Leg adjacency |
+| R.15a.3.p3.h7a1 | `DISFact.CtGraphs.LegAdj.symm` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Leg adjacency is symmetric up to the dual field |
+| R.15a.3.p3.h7b | `DISFact.CtGraphs.mem_labellings_of_legAdj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Labellings from leg adjacency |
+| R.15a.3.p3.h7c | `DISFact.CtGraphs.vtxField_inj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Half-edges at a current or `qqg` vertex are determined by their field |
+| R.15a.3.p3.h7d | `DISFact.CtGraphs.vertex_outer` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Outer lines of a vertex entry |
+| R.15a.3.p3.h7e | `DISFact.CtGraphs.five_bijective` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Five distinct vertices covering the graph give a bijection from `Fin 5` |
+| R.15a.3.p3.h7f | `DISFact.CtGraphs.mem_vertexLeft_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `vertexLeft` from its quark chain |
+| R.15a.3.p3.h7g1 | `DISFact.CtGraphs.mem_vertexRight_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `vertexRight` from its quark chain |
+| R.15a.3.p3.h7g2 | `DISFact.CtGraphs.mem_selfEnergyLeft_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `selfEnergyLeft` from its quark chain |
+| R.15a.3.p3.h7g3 | `DISFact.CtGraphs.mem_selfEnergyRight_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `selfEnergyRight` from its quark chain |
+| R.15a.3.p3.h7g4 | `DISFact.CtGraphs.mem_selfEnergyCutLeft_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `selfEnergyCutLeft` from its quark chain |
+| R.15a.3.p3.h7g5 | `DISFact.CtGraphs.mem_selfEnergyCutRight_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `selfEnergyCutRight` from its quark chain |
+| R.15a.3.p3.h7g6 | `DISFact.CtGraphs.mem_antiVertexLeft_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `antiVertexLeft` from its antiquark chain |
+| R.15a.3.p3.h7g7 | `DISFact.CtGraphs.mem_antiVertexRight_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `antiVertexRight` from its antiquark chain |
+| R.15a.3.p3.h7g8 | `DISFact.CtGraphs.mem_antiSelfEnergyLeft_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `antiSelfEnergyLeft` from its antiquark chain |
+| R.15a.3.p3.h7g9 | `DISFact.CtGraphs.mem_antiSelfEnergyRight_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `antiSelfEnergyRight` from its antiquark chain |
+| R.15a.3.p3.h7g10 | `DISFact.CtGraphs.mem_antiSelfEnergyCutLeft_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `antiSelfEnergyCutLeft` from its antiquark chain |
+| R.15a.3.p3.h7g11 | `DISFact.CtGraphs.mem_antiSelfEnergyCutRight_of_adj` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | `antiSelfEnergyCutRight` from its antiquark chain |
+| R.15a.3.p3.h7r0 | `DISFact.CtGraphs.mem_vertexLeft_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r1 | `DISFact.CtGraphs.mem_vertexRight_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r2 | `DISFact.CtGraphs.mem_selfEnergyLeft_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r3 | `DISFact.CtGraphs.mem_selfEnergyRight_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r4 | `DISFact.CtGraphs.mem_selfEnergyCutLeft_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r5 | `DISFact.CtGraphs.mem_selfEnergyCutRight_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r6 | `DISFact.CtGraphs.mem_antiVertexLeft_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r7 | `DISFact.CtGraphs.mem_antiVertexRight_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r8 | `DISFact.CtGraphs.mem_antiSelfEnergyLeft_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r9 | `DISFact.CtGraphs.mem_antiSelfEnergyRight_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r10 | `DISFact.CtGraphs.mem_antiSelfEnergyCutLeft_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7r11 | `DISFact.CtGraphs.mem_antiSelfEnergyCutRight_of_adj'` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved |  |
+| R.15a.3.p3.h7h | `DISFact.CtGraphs.GE.vertex_triangle_loop` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | The triangle of a vertex entry, with its loop |
+| R.15a.3.p3.h7i | `DISFact.CtGraphs.GE.vertex_triangle_sides` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Sides of a vertex entry's triangle |
+| R.15a.3.p3.h7j | `DISFact.CtGraphs.GE.current_pair_fields` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | The two legs of a current |
+| R.15a.3.p3.h7k | `DISFact.CtGraphs.GE.qqg_pair_fields` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | The two quark legs of a `qqg` vertex |
+| R.15a.3.p3.h7l | `DISFact.CtGraphs.GE.target_two_legs` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | The two target legs |
+| R.15a.3.p3.h7m | `DISFact.CtGraphs.nH_eq_twelve` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Twelve half-edges |
+| R.15a.3.p3.h7n | `DISFact.CtGraphs.huniq_of_target_legs` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Half-edges determined by vertex and field |
+| R.15a.3.p3.h7o | `DISFact.CtGraphs.GE.vertex_chain` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Fields along the chain of a vertex entry |
+| R.15a.3.p3.h7p | `DISFact.CtGraphs.GE.qqg_third_leg` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | The third leg of a `qqg` vertex |
+| R.15a.3.p3.h7q | `DISFact.CtGraphs.GE.vertex_finish` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Vertex skeletons from the chain |
+| R.15a.3.p3.h7s | `DISFact.CtGraphs.legs_of_card_two` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Two legs exhaust a two-legged vertex |
+| R.15a.3.p3.h7t | `DISFact.CtGraphs.GE.vertex_classify_chain` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | A vertex entry from its chain data |
+| R.15a.3.p3.h7u | `DISFact.CtGraphs.GE.vertex_classify_core` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | A vertex entry from its triangle |
+| R.15a.3.p3.h7v | `DISFact.CtGraphs.GE.vertex_classify` | `DISFact/Assembly/UVClassifyLabel.lean` | theorem | proved | Vertex entries at `k = 2` |
+| R.15a.3.p3.h7w1 | `DISFact.CtGraphs.GE.false_of_closed_split` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | A proper closed set of half-edges is impossible |
+| R.15a.3.p3.h7w2 | `DISFact.CtGraphs.three_third` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | A third element of a three-element set |
+| R.15a.3.p3.h7w3 | `DISFact.CtGraphs.three_cover` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | Three distinct elements of a three-element set cover it |
+| R.15a.3.p3.h7w4 | `DISFact.CtGraphs.qa_dual` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | The dual of a quark or antiquark field of flavor `g` |
+| R.15a.3.p3.h7w5 | `DISFact.CtGraphs.GE.thru_fields` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | Through legs of a current or a `qqg` vertex |
+| R.15a.3.p3.h7w6 | `DISFact.CtGraphs.GE.cycle_chain` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | Fields along a 5-cycle through the target |
+| R.15a.3.p3.h7w7 | `DISFact.CtGraphs.huniq_of_chain` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | Half-edges determined by vertex and field, from a chain through `u` |
+| R.15a.3.p3.h7w8 | `DISFact.CtGraphs.GE.selfEnergy_outer` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | Outer lines of a self-energy entry |
+| R.15a.3.p3.h7w9 | `DISFact.CtGraphs.GE.selfEnergy_finish` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | Self-energy skeletons from the chain |
+| R.15a.3.p3.h7w10 | `DISFact.CtGraphs.GE.selfEnergy_classify_core` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | A self-energy entry from its bubble |
+| R.15a.3.p3.h7w11 | `DISFact.CtGraphs.GE.selfEnergy_classify` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | Self-energy entries at `k = 2` |
+| R.15a.3.p3.h7w12 | `DISFact.CtGraphs.GE.entry_classify` | `DISFact/Assembly/UVClassifySE.lean` | theorem | proved | Classification of the `k = 2` entries |
+| R.15a.3.p3.h6y1 | `DISFact.GE.qqg_legs` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | Legs of a `qqg` vertex |
+| R.15a.3.p3.h6y2 | `DISFact.GE.eq_of_gluon_qqg` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | One gluon leg at a `qqg` vertex |
+| R.15a.3.p3.h6y6 | `DISFact.GE.false_of_vertex_gluons_offLoop` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | A vertex entry carries a gluon leg |
+| R.15a.3.p3.h6y3 | `DISFact.GE.gluon_pair_of_entry` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | The gluon legs pair with each other |
+| R.15a.3.p3.h6y4 | `DISFact.GE.qqg_leg_cases` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | Fields at a `qqg` vertex |
+| R.15a.3.p3.h6y5 | `DISFact.GE.targetLegs_of_entry` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | Target legs of the no-counterterm `k = 2` graphs with an entry |
+| R.15a.3.p3.h6y7 | `DISFact.GE.gluon_loop_of_entry` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | The gluon line carries the entry loop |
+| R.15a.3.p3.h6y8 | `DISFact.GE.selfEnergy_quarkLine` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | The quark line of a self-energy entry |
+| R.15a.3.p3.h6y9 | `DISFact.GE.vertex_triangle` | `DISFact/Assembly/UVClassifyShape.lean` | theorem | proved | The triangle of a vertex entry |
+| R.15a.3.p3.h6s | `DISFact.GE.MomentumRouting.coordSet` | `DISFact/Assembly/UVClassifyTadpole.lean` | def | def | Coordinate half-edges |
+| R.15a.3.p3.h6s1 | `DISFact.GE.MomentumRouting.mem_coordSet` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved |  |
+| R.15a.3.p3.h6s2 | `DISFact.GE.MomentumRouting.pair_mem_coordSet` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved |  |
+| R.15a.3.p3.h6s3 | `DISFact.GE.MomentumRouting.loopCoeff_of_mem_coordSet` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved |  |
+| R.15a.3.p3.h6s4 | `DISFact.GE.MomentumRouting.loopCoeff_eq_single_of_mem_coordSet` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved |  |
+| R.15a.3.p3.h6s5 | `DISFact.GE.MomentumRouting.not_mem_coordSet_of_loopCoeff_eq_zero` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved |  |
+| R.15a.3.p3.h6s6 | `DISFact.GE.MomentumRouting.eq_or_pair_of_mem_coordSet` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved |  |
+| R.15a.3.p3.h6s7 | `DISFact.GE.MomentumRouting.card_coordSet` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Coordinate half-edges number twice the loops |
+| R.15a.3.p3.h6s8 | `DISFact.GE.MomentumRouting.card_compl_coordSet_le` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Few non-coordinate half-edges |
+| R.15a.3.p3.h6s9 | `DISFact.FieldKind.quarkLike_dual_iff` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved |  |
+| R.15a.3.p3.h6s10 | `DISFact.GE.current_legs` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Legs of a current vertex |
+| R.15a.3.p3.h6s11 | `DISFact.GE.exists_gluon_of_qqg` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | A `qqg` vertex has a gluon leg |
+| R.15a.3.p3.h6s12 | `DISFact.GE.selfLine_third` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | A self-line at a vertex of at most three legs |
+| R.15a.3.p3.h6s13 | `DISFact.GE.exists_other_of_card_two` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | The other leg of a two-legged vertex |
+| R.15a.3.p3.h6s14 | `DISFact.GE.pair_vtx_ne_of_two` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | A two-legged non-target vertex has no self-line |
+| R.15a.3.p3.h6s15 | `DISFact.GE.not_both_coordSet` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | A two-legged non-target vertex has a non-coordinate leg |
+| R.15a.3.p3.h6t | `DISFact.GE.false_of_selfEnergy_tadpoles` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | No two-tadpole shape |
+| R.15a.3.p3.h6u | `DISFact.GE.qqg_of_selfEnergy` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Both `g_s` vertices are `qqg` for a self-energy entry |
+| R.15a.3.p3.h6v1 | `DISFact.GE.legs_of_three` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Three legs |
+| R.15a.3.p3.h6v | `DISFact.GE.false_of_vertex_tadpole` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | No vertex-entry tadpole |
+| R.15a.3.p3.h6w | `DISFact.GE.qqg_of_entry` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Both `g_s` vertices are `qqg` |
+| R.15a.3.p3.h6x | `DISFact.GE.noCt_entry_vertices` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Vertex set of the no-counterterm `k = 2` graphs with an entry |
+| R.15a.3.p3.h4r | `DISFact.CtGraphs.vertexLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Vertex-correction handbag on the left |
+| R.15a.3.p3.h4s | `DISFact.CtGraphs.selfEnergyLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Self-energy handbag on the left |
+| R.15a.3.p3.h4t | `DISFact.CtGraphs.vertexLeft_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4u | `DISFact.CtGraphs.selfEnergyLeft_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4v | `DISFact.CtGraphs.vertexRight` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Vertex-correction handbag on the right |
+| R.15a.3.p3.h4w | `DISFact.CtGraphs.selfEnergyRight` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Self-energy handbag on the right |
+| R.15a.3.p3.h4x | `DISFact.CtGraphs.vertexRight_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4y | `DISFact.CtGraphs.selfEnergyRight_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4z1 | `DISFact.CtGraphs.antiVertexLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Antiquark-flow `vertexLeft` |
+| R.15a.3.p3.h4z2 | `DISFact.CtGraphs.antiSelfEnergyLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Antiquark-flow `selfEnergyLeft` |
+| R.15a.3.p3.h4z3 | `DISFact.CtGraphs.antiVertexRight` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Antiquark-flow `vertexRight` |
+| R.15a.3.p3.h4z4 | `DISFact.CtGraphs.antiSelfEnergyRight` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Antiquark-flow `selfEnergyRight` |
+| R.15a.3.p3.h4z5 | `DISFact.CtGraphs.antiVertexLeft_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4z6 | `DISFact.CtGraphs.antiSelfEnergyLeft_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4z7 | `DISFact.CtGraphs.antiVertexRight_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4z8 | `DISFact.CtGraphs.antiSelfEnergyRight_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4z9 | `DISFact.CtGraphs.inflowLoops_vertexLeft_target` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved | Inflow loops of the target on `vertexLeft` |
+| R.15a.3.p3.h4z10 | `DISFact.CtGraphs.inflowLoops_vertexLeft_targetVertex` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved | Inflow loops of target plus vertex on `vertexLeft` |
 | P5.V.d1 | `DISFact.spacelikeQuarkTarget_legs_of_amp_ne_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.norm_spacelikeCutoff_div_le` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
-| P5.V.d1 | `DISFact.GE.mem_targetFactorEdges` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.mem_targetFactorEdges_of_vtx` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.targetFactor_spacelike_eq_zero_of_legs` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.targetFactor_spacelike_eq_zero_of_gluon` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.exists_target_gluon_of_order_one` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
@@ -2534,6 +3051,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.d1 | `DISFact.TargetSubgraph.decayWeight` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Decay weight |
 | H3.d2 | `DISFact.TargetSubgraph.collinearDist` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Distance of two leg configurations in collinear units |
 | H3.d3 | `DISFact.TargetSubgraph.InteriorConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Interior, momentum-conserving leg configurations |
+| H3.d3g | `DISFact.TargetSubgraph.GluonEndpointConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Gluon-endpoint, momentum-conserving leg configurations |
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
 | G.31 | `DISFact.LoopMomenta` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Loop momenta |
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
@@ -3896,6 +4414,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.c9 | `DISFact.lc_prod_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.c10 | `DISFact.gaussTarget_leg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c18 | `DISFact.gaussTarget_holder_on` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Hölder core of `gaussTarget` |
 | H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
 | H3.d5 | `DISFact.gammaPlus` | `DISFact/Regions/Hypotheses.lean` | def | def | Light-cone Dirac matrices |
@@ -3960,8 +4479,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.d6 | `DISFact.spacelikeWeight` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike weight |
 | H3.1.d6a | `DISFact.spacelikeWeight_exchange` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
 | H3.1.d4 | `DISFact.spacelikeQuarkTarget` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike quark-only witness target |
-| H3.1.h | `DISFact.spacelikeQuarkTarget_collinearScaling` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness obeys H3 |
 | H3.1.c17 | `DISFact.eq_of_quarkPairWeight_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.h | `DISFact.spacelikeQuarkTarget_collinearScaling` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness obeys H3 |
 | H3.1.i | `DISFact.spacelikeQuarkTarget_leg_spacelike` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Every leg on the support of the spacelike witness is spacelike |
 | H3.1.j | `DISFact.spacelikeQuarkTarget_treeQuarkDensity` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness has a nonzero tree-level quark density |
 | H3.1.k | `DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Spacelike witness, summary |
