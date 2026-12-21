@@ -287,4 +287,37 @@ theorem vertexLeft_uvBarInput_T0T1V_twoPoleG (f : Fin th.nf)
   push_cast
   ring
 
+/-- **[R.15a.3.p3.A6.5] Step (d)(iv), generic:** if two families of compensator inputs are, for
+large `s`, constants times `twoPoleG` at `1/s` (step (ii)), then the three limits of
+[R.15a.3.p3.h5k] `hbar` follow from the equality of the values (`twoPoleG_zero`) and of the
+derivatives (`hasDerivAt_twoPoleG`) at `0` (the A6.5 comparison). -/
+theorem three_limits_twoPoleG {F₁ F₂ : ℂ → ℝ → ℂ} (K₁ K₂ : ℂ → ℂ) (x₁ a₁ x₂ a₂ : ℂ → Fin 2 → ℂ)
+    (α₁ β₁ γ₁ α₂ β₂ γ₂ : ℂ → ℂ) (S₁ S₂ : ℂ → Finset (Fin 2))
+    (hx₁ : ∀ ε, x₁ ε 0 ≠ x₁ ε 1) (hx₂ : ∀ ε, x₂ ε 0 ≠ x₂ ε 1)
+    (h₁ : ∀ ε, ∀ᶠ s : ℝ in atTop,
+      F₁ ε s = K₁ ε * twoPoleG (x₁ ε) (a₁ ε) (α₁ ε) (β₁ ε) (γ₁ ε) (S₁ ε) ((s : ℂ))⁻¹)
+    (h₂ : ∀ ε, ∀ᶠ s : ℝ in atTop,
+      F₂ ε s = K₂ ε * twoPoleG (x₂ ε) (a₂ ε) (α₂ ε) (β₂ ε) (γ₂ ε) (S₂ ε) ((s : ℂ))⁻¹)
+    (h0 : ∀ ε, K₁ ε * ∑ j ∈ S₁ ε, x₁ ε j.rev * (2 * x₁ ε j * γ₁ ε + β₁ ε) / (x₁ ε j.rev - x₁ ε j) =
+      K₂ ε * ∑ j ∈ S₂ ε, x₂ ε j.rev * (2 * x₂ ε j * γ₂ ε + β₂ ε) / (x₂ ε j.rev - x₂ ε j))
+    (hd : ∀ ε, K₁ ε * (∑ j ∈ S₁ ε, (x₁ ε j.rev * (2 * x₁ ε j * α₁ ε + β₁ ε * a₁ ε j) *
+          (x₁ ε j.rev - x₁ ε j) - x₁ ε j.rev * (2 * x₁ ε j * γ₁ ε + β₁ ε) *
+          (a₁ ε j * x₁ ε j.rev - a₁ ε j.rev * x₁ ε j)) / (x₁ ε j.rev - x₁ ε j) ^ 2) =
+      K₂ ε * (∑ j ∈ S₂ ε, (x₂ ε j.rev * (2 * x₂ ε j * α₂ ε + β₂ ε * a₂ ε j) *
+          (x₂ ε j.rev - x₂ ε j) - x₂ ε j.rev * (2 * x₂ ε j * γ₂ ε + β₂ ε) *
+          (a₂ ε j * x₂ ε j.rev - a₂ ε j.rev * x₂ ε j)) / (x₂ ε j.rev - x₂ ε j) ^ 2)) :
+    ∃ L A : ℂ → ℂ,
+      (∀ ε, Tendsto (F₁ ε) atTop (𝓝 (L ε))) ∧
+      (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (F₁ ε s - L ε)) atTop (𝓝 (A ε))) ∧
+      ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (F₁ ε s - F₂ ε s)) atTop (𝓝 0) := by
+  refine three_limits_of_comp_inv_deriv
+    (fun ε y => K₁ ε * twoPoleG (x₁ ε) (a₁ ε) (α₁ ε) (β₁ ε) (γ₁ ε) (S₁ ε) y)
+    (fun ε y => K₂ ε * twoPoleG (x₂ ε) (a₂ ε) (α₂ ε) (β₂ ε) (γ₂ ε) (S₂ ε) y) h₁ h₂
+    (fun ε => (differentiableAt_twoPoleG _ _ (hx₁ ε) _ _ _ _).const_mul _)
+    (fun ε => (differentiableAt_twoPoleG _ _ (hx₂ ε) _ _ _ _).const_mul _)
+    (fun ε => by simpa only [twoPoleG_zero] using h0 ε) (fun ε => ?_)
+  rw [((hasDerivAt_twoPoleG _ _ (hx₁ ε) _ _ _ _).const_mul (K₁ ε)).deriv,
+    ((hasDerivAt_twoPoleG _ _ (hx₂ ε) _ _ _ _).const_mul (K₂ ε)).deriv]
+  exact hd ε
+
 end DISFact
