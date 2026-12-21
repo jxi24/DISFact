@@ -1,0 +1,295 @@
+import DISFact.Assembly.UVCancelVertexLeftRouting
+import DISFact.Assembly.UVCancelRemainderSupport
+
+/-!
+# [R.15a.3.p3] Chain pairing on `vertexLeft` (B62, step 5)
+
+The region poset of `vertexLeft` is `{0, 3} < {0}` (the order [RG.8] is reverse inclusion of the
+collinear sets, so the region with the larger collinear set is the smaller one and is subtracted
+first, [P2.d1]). The remainder [RG.15.d1] is therefore
+`(1 − T_{0})(1 − T_{0,3}) b = b − T_{0,3} b − T_{0} b + T_{0} T_{0,3} b`, `b` the term of [GE.19].
+Its nested term is `T_{0}(T_{0,3} b)`: the h5k chain with `A₀ = {0, 3}`, `A₁ = {0}`
+(`t₀ ∈ T_{0,3} b`, `t₁ ∈ T_{0} b`, `t₂ ∈ T_{0} t₀`). Nothing here depends on the UV coefficients.
+-/
+
+namespace DISFact
+
+open Filter MeasureTheory Set Topology CtGraphs
+
+variable {nf : ℕ} {th : QCDTheory}
+
+namespace Subtraction
+
+/-- **[R.15a.3.p3.h5zz55] Remainder on a two-element region poset** `R₁ < R₀`:
+`Γ − ∑ C = Γ − T_{R₁} Γ − T_{R₀} Γ + T_{R₀}(T_{R₁} Γ)` ([P2.d3], the smaller region first). -/
+theorem remainder_eq_of_two {ι M : Type*} [PartialOrder ι] [Fintype ι] [AddCommGroup M]
+    (T : ι → M →+ M) (Γ : M) {R₀ R₁ : ι} (h : R₁ < R₀) (hall : ∀ R, R = R₀ ∨ R = R₁) :
+    remainder T Γ = Γ - T R₁ Γ - T R₀ Γ + T R₀ (T R₁ Γ) := by
+  classical
+  have hne : R₀ ≠ R₁ := ne_of_gt h
+  have huniv : (Finset.univ : Finset ι) = {R₀, R₁} := by
+    ext R
+    simp only [Finset.mem_univ, Finset.mem_insert, Finset.mem_singleton, true_iff]
+    exact hall R
+  have hb1 : beforeRegion T Γ R₁ = Γ := by
+    rw [beforeRegion, Finset.sum_filter, huniv, Finset.sum_pair hne, ite_eq_right (lt_asymm h),
+      ite_eq_right (lt_irrefl _), add_zero, sub_zero]
+  have hb0 : beforeRegion T Γ R₀ = Γ - T R₁ Γ := by
+    rw [beforeRegion, Finset.sum_filter, huniv, Finset.sum_pair hne, ite_eq_right (lt_irrefl _),
+      ite_eq_left h, subtractionTerm_eq, hb1, zero_add]
+  rw [remainder, huniv, Finset.sum_pair hne, subtractionTerm_eq, subtractionTerm_eq, hb0, hb1,
+    map_sub]
+  abel
+
+end Subtraction
+
+/-- **[R.15a.3.p3.h5zz56] The collinear set of a region of `vertexLeft`** is `{0}` or `{0, 3}`:
+it contains the target `0` ([RG.5]) and lies in `⋃_R A(R) ⊆ {0, 3}` ([R.15a.3.p3.h5zz36]). -/
+theorem vertexLeft_region_A (f : Fin nf) (R : Region (vertexLeft f)) :
+    R.A = ({0} : Finset (Fin 5)) ∨ R.A = ({0, 3} : Finset (Fin 5)) := by
+  have hsub : R.A ⊆ ({0, 3} : Finset (Fin 5)) := fun v hv =>
+    GE.vertexLeft_regionUnion_subset f ((CutGraph.mem_regionUnion v).2 ⟨R, hv⟩)
+  have h0 : (0 : Fin 5) ∈ R.A := R.2.target_mem 0 rfl
+  have hS : R.A ∈ ({0, 3} : Finset (Fin 5)).powerset := Finset.mem_powerset.mpr hsub
+  have hp : ({0, 3} : Finset (Fin 5)).powerset = {∅, {0}, {3}, {0, 3}} := by decide
+  rw [hp] at hS
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hS
+  rcases hS with h | h | h | h
+  · rw [h] at h0; simp at h0
+  · exact Or.inl h
+  · rw [h] at h0; simp at h0
+  · exact Or.inr h
+
+/-- **[R.15a.3.p3.h5zz57] `{0}` (the target alone) is a region of `vertexLeft`** ([RG.5]). -/
+theorem vertexLeft_isRegion_target (f : Fin nf) :
+    (vertexLeft f).IsRegion ({0} : Finset (Fin 5)) := by
+  have hT : (vertexLeft f).attachments ({0} : Finset (Fin 5)) true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hF : (vertexLeft f).attachments ({0} : Finset (Fin 5)) false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (vertexLeft f).targetLegs true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (vertexLeft f).targetLegs false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  exact
+  { target_mem := by intro v hv; fin_cases v <;> simp_all
+    current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
+    A_connected := FGraph.inducedConnected_of_root _ _ 0 fun v hv => by
+      fin_cases v <;> simp at hv
+      rfl
+    H_connected := FGraph.inducedConnected_of_root _ _ 1 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .tail (.single ⟨by simp, by simp, 5, rfl, rfl⟩) ⟨by simp, by simp, 7, rfl, rfl⟩
+      · exact .single ⟨by simp, by simp, 6, rfl, rfl⟩
+      · exact .single ⟨by simp, by simp, 5, rfl, rfl⟩
+    attach_nonempty := by intro s; cases s <;> simp [hT, hF]
+    attach_parton := by
+      intro s h hh; cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
+        trivial
+    attach_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    attach_not_cut := by
+      intro s h hh
+      cases s <;> simp only [hT, hF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.IsCut]
+    target_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.isGhostLike]
+    no_target_selfEnergy := of_decide_eq_true rfl }
+
+/-- **[R.15a.3.p3.h5zz57] `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexLeft`**
+([RG.5]). -/
+theorem vertexLeft_isRegion_pair (f : Fin nf) :
+    (vertexLeft f).IsRegion ({0, 3} : Finset (Fin 5)) := by
+  have hT : (vertexLeft f).attachments ({0, 3} : Finset (Fin 5)) true = {2, 4} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hF : (vertexLeft f).attachments ({0, 3} : Finset (Fin 5)) false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.attachments]
+  have hLT : (vertexLeft f).targetLegs true = {0} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  have hLF : (vertexLeft f).targetLegs false = {1} := by
+    ext h; fin_cases h <;> simp [CutGraph.targetLegs]
+  exact
+  { target_mem := by intro v hv; fin_cases v <;> simp_all
+    current_not_mem := by intro v f' hv; fin_cases v <;> simp_all
+    A_connected := FGraph.inducedConnected_of_root _ _ 0 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .single ⟨by simp, by simp, 0, rfl, rfl⟩
+    H_connected := FGraph.inducedConnected_of_root _ _ 1 fun v hv => by
+      fin_cases v <;> simp at hv
+      · rfl
+      · exact .tail (.single ⟨by simp, by simp, 5, rfl, rfl⟩) ⟨by simp, by simp, 7, rfl, rfl⟩
+      · exact .single ⟨by simp, by simp, 5, rfl, rfl⟩
+    attach_nonempty := by intro s; cases s <;> simp [hT, hF]
+    attach_parton := by
+      intro s h hh
+      cases s
+      · simp only [hF, Finset.mem_singleton] at hh; subst hh; trivial
+      · simp only [hT, Finset.mem_insert, Finset.mem_singleton] at hh
+        rcases hh with rfl | rfl <;> trivial
+    attach_one_quark := by
+      intro s h hh h' hh' hq hq'
+      cases s
+      · simp only [hF, Finset.mem_singleton] at hh hh'; rw [hh, hh']
+      · simp only [hT, Finset.mem_insert, Finset.mem_singleton] at hh hh'
+        rcases hh with rfl | rfl <;> rcases hh' with rfl | rfl <;>
+          first | rfl | (simp [CutGraph.isQuarkLike] at hq; done) |
+            (simp [CutGraph.isQuarkLike] at hq')
+    attach_not_cut := by
+      intro s h hh
+      cases s
+      · simp only [hF, Finset.mem_singleton] at hh; subst hh; simp [CutGraph.IsCut]
+      · simp only [hT, Finset.mem_insert, Finset.mem_singleton] at hh
+        rcases hh with rfl | rfl <;> simp [CutGraph.IsCut, CutGraph.isQuarkLike]
+    target_one_quark := by
+      intro s h hh h' hh' _ _
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh hh' <;> rw [hh, hh']
+    target_no_ghost := by
+      intro s h hh
+      cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
+        simp [CutGraph.isGhostLike]
+    no_target_selfEnergy := of_decide_eq_true rfl }
+
+/-- **[R.15a.3.p3.h5zz58] The region `{0}` of `vertexLeft`** (target alone). -/
+def vertexLeftR₀ (f : Fin nf) : Region (vertexLeft f) := ⟨{0}, vertexLeft_isRegion_target f⟩
+
+/-- **[R.15a.3.p3.h5zz58] The region `{0, 3}` of `vertexLeft`** (target and vertex `3`). -/
+def vertexLeftR₁ (f : Fin nf) : Region (vertexLeft f) := ⟨{0, 3}, vertexLeft_isRegion_pair f⟩
+
+/-- **[R.15a.3.p3.h5zz58] The region poset of `vertexLeft`:** exactly the two regions
+`R₀ = {0}` and `R₁ = {0, 3}`, with `R₁ < R₀` ([RG.8]: reverse inclusion). -/
+theorem vertexLeft_regions (f : Fin nf) :
+    vertexLeftR₁ f < vertexLeftR₀ f ∧
+      ∀ R : Region (vertexLeft f), R = vertexLeftR₀ f ∨ R = vertexLeftR₁ f := by
+  have hle : vertexLeftR₁ f ≤ vertexLeftR₀ f :=
+    (Region.le_iff _ _).2 (by decide : ({0} : Finset (Fin 5)) ⊆ {0, 3})
+  refine ⟨lt_of_le_of_ne hle fun h => ?_, fun R => ?_⟩
+  · have h' : ({0, 3} : Finset (Fin 5)) = {0} := congrArg Region.A h
+    exact absurd h' (by decide)
+  · rcases vertexLeft_region_A f R with h | h
+    · exact Or.inl (Subtype.ext h)
+    · exact Or.inr (Subtype.ext h)
+
+/-- **[R.15a.3.p3.h5zz59] The remainder of `vertexLeft`** [RG.15.d1]:
+`(1 − T_{0})(1 − T_{0,3}) Γ = Γ − T_{0,3} Γ − T_{0} Γ + T_{0}(T_{0,3} Γ)`, `Γ` the expression
+[GE.19]; the region `{0, 3}` is subtracted first. -/
+theorem vertexLeft_regionRemainderExpr (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) :
+    regionRemainderExpr th ct T (vertexLeft f) i x Q μr =
+      GE.disExpr th ct T (vertexLeft f) i x Q μr -
+        approx T (vertexLeft f) (vertexLeftR₁ f) x Q
+          (GE.disExpr th ct T (vertexLeft f) i x Q μr) -
+        approx T (vertexLeft f) (vertexLeftR₀ f) x Q
+          (GE.disExpr th ct T (vertexLeft f) i x Q μr) +
+        approx T (vertexLeft f) (vertexLeftR₀ f) x Q
+          (approx T (vertexLeft f) (vertexLeftR₁ f) x Q
+            (GE.disExpr th ct T (vertexLeft f) i x Q μr)) := by
+  unfold regionRemainderExpr
+  generalize GE.disExpr th ct T (vertexLeft f) i x Q μr = E
+  rw [Subtraction.remainder_eq_of_two _ E (vertexLeft_regions f).1 (vertexLeft_regions f).2]
+  rfl
+
+/-- **[R.15a.3.p3.h5zz59] The expression [GE.19] of a routed graph** is its base term with unit
+weight. -/
+theorem disExpr_eq_single_of_routing (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    {Γ : CutGraph th.nf} (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting Γ}
+    (hR : GE.routing Γ = some R) :
+    GE.disExpr th ct T Γ i x Q μr =
+      Finsupp.single
+        { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R } 1 := by
+  unfold GE.disExpr
+  rw [hR]
+
+set_option linter.constructorNameAsVariable false in
+/-- **[R.15a.3.p3.h5zz59] The remainder of `vertexLeft` in terms:** with `b` the term of [GE.19]
+(`routing = some R`), the remainder is `b − T_{0,3} b − T_{0} b + T_{0}(T_{0,3} b)` with unit
+weights, `T_A b = approxTerm A b` [RG.11.1] and `T_{0}` extended linearly ([RG.11.2]). -/
+theorem vertexLeft_regionRemainderExpr_eq_terms (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting (vertexLeft f)}
+    (hR : GE.routing (vertexLeft f) = some R) {b : GE.Term (vertexLeft f)}
+    (hb : b = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R }) :
+    regionRemainderExpr th ct T (vertexLeft f) i x Q μr =
+      Finsupp.single b 1 - approxTerm {0, 3} b - approxTerm {0} b +
+        Finsupp.linearCombination ℂ (approxTerm {0}) (approxTerm {0, 3} b) := by
+  have hE := disExpr_eq_single_of_routing ct T i x Q μr hR
+  rw [← hb] at hE
+  rw [vertexLeft_regionRemainderExpr, hE]
+  simp only [approx, Finsupp.linearCombination_single, one_smul]
+  rfl
+
+set_option linter.constructorNameAsVariable false in
+/-- **[R.15a.3.p3.h5zz60] Terms of the remainder of `vertexLeft`** (the chain form of
+[R.15a.3.p3.h5zz27]): every term is `b`, a term of `T_{0,3} b`, a term of `T_{0} b`, or a term of
+`T_{0} t₀` for a term `t₀` of `T_{0,3} b`. -/
+theorem vertexLeft_regionRemainderExpr_support (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting (vertexLeft f)}
+    (hR : GE.routing (vertexLeft f) = some R) {b : GE.Term (vertexLeft f)}
+    (hb : b = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R })
+    {u : GE.Term (vertexLeft f)}
+    (hu : u ∈ (regionRemainderExpr th ct T (vertexLeft f) i x Q μr).support) :
+    u = b ∨ u ∈ (approxTerm {0, 3} b).support ∨ u ∈ (approxTerm {0} b).support ∨
+      ∃ t₀ ∈ (approxTerm {0, 3} b).support, u ∈ (approxTerm {0} t₀).support := by
+  classical
+  rw [vertexLeft_regionRemainderExpr_eq_terms ct T f i x Q μr hR hb] at hu
+  rcases Finset.mem_union.mp (Finsupp.support_add hu) with h | h
+  · rcases Finset.mem_union.mp (Finsupp.support_sub h) with h | h
+    · rcases Finset.mem_union.mp (Finsupp.support_sub h) with h | h
+      · exact Or.inl (Finset.mem_singleton.mp (Finsupp.support_single_subset h))
+      · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+  · right; right; right
+    rw [Finsupp.linearCombination_apply] at h
+    obtain ⟨t₀, ht₀, h⟩ := Finset.mem_biUnion.mp (Finsupp.support_sum h)
+    exact ⟨t₀, ht₀, Finsupp.support_smul h⟩
+
+/-- **[R.15a.3.p3.h5zz60] h5k on the chain of the `vertexLeft` remainder:** for `t₀ ∈ T_{0,3} b`,
+`t₁ ∈ T_{0} b`, `t₂ ∈ T_{0} t₀` (the terms `−T_{0} b` and `+T_{0} T_{0,3} b` of
+[R.15a.3.p3.h5zz59]) the UV subtraction values agree, with `hbar` the only analytic input
+([R.15a.3.p3.h5k] at `A₀ = {0, 3}`, `A₁ = {0}`). -/
+theorem vertexLeft_chain_uvSubValueD (D : DimReg) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (vertexLeft f)}
+    (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (u : Fin (vertexLeft f).g.loops)
+    (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
+      ∃ L A : ℂ → ℂ,
+        (∀ ε, Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
+          atTop (𝓝 (A ε))) ∧
+        ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
+          GE.uvBarInput t₂ u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
+    (ε : ℂ) :
+    uvSubValueD D t₁ u ε = uvSubValueD D t₂ u ε :=
+  uvSubValueD_nested_congr_of_tendsto_ae D h₀ h₁ h₂ u hbar ε
+
+/-- **[R.15a.3.p3.h5zz61] The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients:**
+for `t₁, t₀ ∈ T_{0,3} b` and `t₂ ∈ T_{0} t₀` (the terms `−T_{0,3} b` and `+T_{0}(T_{0,3} b)` of
+[R.15a.3.p3.h5zz59], operator order as in the remainder) the scale and pinned plus components agree,
+so [R.15a.3.p3.h5h] needs only `hbar` for this pair. (The existing h5k instances on `vertexLeft` use
+`t₂ ∈ T_{0,3}(T_{0} b)`, a term that is not in the remainder; B62, "Step 5".) -/
+theorem vertexLeft_chain_uvSubValueD_T1 (D : DimReg) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (vertexLeft f)}
+    (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (u : Fin (vertexLeft f).g.loops)
+    (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
+      ∃ L A : ℂ → ℂ,
+        (∀ ε, Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
+          atTop (𝓝 (A ε))) ∧
+        ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
+          GE.uvBarInput t₂ u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
+    (ε : ℂ) :
+    uvSubValueD D t₁ u ε = uvSubValueD D t₂ u ε := by
+  obtain ⟨r0, -, k0, -⟩ := approxTerm_support_fields {0, 3} b t₀ h₀
+  obtain ⟨r1, -, k1, -⟩ := approxTerm_support_fields {0, 3} b t₁ h₁
+  obtain ⟨r2, -, k2, -⟩ := approxTerm_support_fields {0} t₀ t₂ h₂
+  refine uvSubValueD_congr_of_tendsto_ae D u (by rw [k1, k2, k0]) (fun k => ?_) hbar ε
+  simp only [GE.pinPlus, k1, k2, k0, r1, r2, r0]
+
+end DISFact

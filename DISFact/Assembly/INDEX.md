@@ -1099,6 +1099,19 @@ R.15a.3.p3.h5zz51 | DISFact.vertexLeft_plus_two_four | UVCancelVertexLeftAE.lean
 R.15a.3.p3.h5zz51 | DISFact.hardSub_comp_id_apply_of_all | UVCancelVertexLeftAE.lean:161 | The hard-part substitution after the identity, when every loop flows into `A`
 R.15a.3.p3.h5zz51 | DISFact.vertexLeft_propMom_seven | UVCancelVertexLeftAE.lean:171 | The hard cut line `7` on `t₁ ∈ approxTerm {0, 3} b` (`b` with identity substi...
 R.15a.3.p3.h5zz51 | DISFact.vertexLeft_hardMap_plus_zero_const | UVCancelVertexLeftAE.lean:203 | `k̂⁺` is a constant
+R.15a.3.p3.h5zz55 | DISFact.Subtraction.remainder_eq_of_two | UVCancelVertexLeftChain.lean:25 | Remainder on a two-element region poset `R₁ < R₀`
+R.15a.3.p3.h5zz56 | DISFact.vertexLeft_region_A | UVCancelVertexLeftChain.lean:48 | The collinear set of a region of `vertexLeft` is `{0}` or `{0, 3}`
+R.15a.3.p3.h5zz57 | DISFact.vertexLeft_isRegion_target | UVCancelVertexLeftChain.lean:64 | `{0}` (the target alone) is a region of `vertexLeft` ([RG.5])
+R.15a.3.p3.h5zz57 | DISFact.vertexLeft_isRegion_pair | UVCancelVertexLeftChain.lean:108 | `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexLeft` ([RG.5])
+R.15a.3.p3.h5zz58 | DISFact.vertexLeftR₀ | UVCancelVertexLeftChain.lean:161 | The region `{0}` of `vertexLeft` (target alone)
+R.15a.3.p3.h5zz58 | DISFact.vertexLeftR₁ | UVCancelVertexLeftChain.lean:164 | The region `{0, 3}` of `vertexLeft` (target and vertex `3`)
+R.15a.3.p3.h5zz58 | DISFact.vertexLeft_regions | UVCancelVertexLeftChain.lean:168 | The region poset of `vertexLeft`
+R.15a.3.p3.h5zz59 | DISFact.vertexLeft_regionRemainderExpr | UVCancelVertexLeftChain.lean:183 | The remainder of `vertexLeft` [RG.15.d1]
+R.15a.3.p3.h5zz59 | DISFact.disExpr_eq_single_of_routing | UVCancelVertexLeftChain.lean:201 | The expression [GE.19] of a routed graph is its base term with unit weight
+R.15a.3.p3.h5zz59 | DISFact.vertexLeft_regionRemainderExpr_eq_terms | UVCancelVertexLeftChain.lean:214 | The remainder of `vertexLeft` in terms
+R.15a.3.p3.h5zz60 | DISFact.vertexLeft_regionRemainderExpr_support | UVCancelVertexLeftChain.lean:231 | Terms of the remainder of `vertexLeft` (the chain form of [R.15a.3.p3.h5zz27])
+R.15a.3.p3.h5zz60 | DISFact.vertexLeft_chain_uvSubValueD | UVCancelVertexLeftChain.lean:256 | h5k on the chain of the `vertexLeft` remainder
+R.15a.3.p3.h5zz61 | DISFact.vertexLeft_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:276 | The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients
 R.15a.3.p3.h5z1 | DISFact.vertexLeft_scalar_factors | UVCancelVertexLeftFactors.lean:24 | Colour and target factors of `T₁V` and `T₀T₁V` agree on `vertexLeft` (base te...
 R.15a.3.p3.h5z2 | DISFact.GE.gluonTermsD_congr | UVCancelVertexLeftFactors.lean:38 | Gluon terms [GE.E23a] read only the kinematics, the gluon marks at both ends...
 R.15a.3.p3.h5z3 | DISFact.vertexLeft_gluonTermsD | UVCancelVertexLeftFactors.lean:49 | Gluon terms of `T₁V` and `T₀T₁V` off the line `3`–`4` on `vertexLeft`
