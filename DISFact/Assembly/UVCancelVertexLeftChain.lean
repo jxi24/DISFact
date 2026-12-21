@@ -292,4 +292,50 @@ theorem vertexLeft_chain_uvSubValueD_T1 (D : DimReg) (f : Fin th.nf)
   refine uvSubValueD_congr_of_tendsto_ae D u (by rw [k1, k2, k0]) (fun k => ?_) hbar ε
   simp only [GE.pinPlus, k1, k2, k0, r1, r2, r0]
 
+
+/-- **[R.15a.3.p3.h5zz62] Nested hard-part substitutions, other order:** if the inflow loops of
+`A₀` are inflow loops of `A₁`, then `hardSub A₀ ∘ hardSub A₁ = hardSub A₁` ([RG.11.d4]; both are
+diagonal, the collinear projection is idempotent). Companion of [R.15a.3.p3.h5g]. -/
+theorem hardSub_comp_hardSub_of_subset' {Γ : CutGraph nf} (ρ : GE.MomentumRouting Γ)
+    (A₀ A₁ : Finset (Fin Γ.g.nV)) (h : inflowLoops ρ A₀ ⊆ inflowLoops ρ A₁) :
+    (hardSub ρ A₀).comp (hardSub ρ A₁) = hardSub ρ A₁ := by
+  funext j k
+  simp only [GE.MomSub.comp, hardSub]
+  simp only [apply_ite GE.CompScale.plus, apply_ite GE.CompScale.minus,
+    apply_ite GE.CompScale.perp, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  by_cases hjk : j = k
+  · subst hjk
+    by_cases h1 : j ∈ inflowLoops ρ A₁
+    · by_cases h0 : j ∈ inflowLoops ρ A₀ <;> simp [h1, h0, GE.CompScale.collinear]
+    · have h0 : j ∉ inflowLoops ρ A₀ := fun h0 => h1 (h h0)
+      simp [h1, h0]
+  · simp [hjk]
+
+/-- **[R.15a.3.p3.h5zz63] `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeft`** (base term without
+projection; the nested term of the remainder [R.15a.3.p3.h5zz59], route (A) of the lead): for
+`t₁ ∈ T_{0,3} b` and `t₂ ∈ T_{0} t₁`, `t₂` is `t₁` with the extra target projection `hardSub {0}` at
+vertex `3` and on the lines `3`–`1` (half-edges `2`, `6`) and `3`–`4` (`4`, `9`). All other fields
+agree, including the pair projection `.quark 2 1` ([RG.11.d7]: the nested approximation adds none)
+and the K-gluon marks. So this `t₂` is the old nested term of [R.15a.3.p3.h5s] with
+`pairProj := [.quark 2 1]` instead of `[.quark 0 1]` (B62, "Step 5 (A)"). -/
+theorem vertexLeft_chain_term (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeft f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
+    t₂ = { t₁ with
+      vsub := fun v => if v = 3 then (hardSub b.route {0}).comp (t₁.vsub v) else t₁.vsub v
+      lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+        (hardSub b.route {0}).comp (t₁.lsub h) else t₁.lsub h } := by
+  have hc := hardSub_comp_hardSub_of_subset' b.route {0} {0, 3}
+    (by rw [CtGraphs.inflowLoops_vertexLeft_targetVertex]; exact Finset.subset_univ _)
+  have e₁ := (vertexLeft_approxTerm f b).2
+  have e₂ := (vertexLeft_approxTerm f t₁).1
+  rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
+  rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
+  subst h₁ h₂
+  simp only [addPair, kGluonsExcept, onShellHard, momProj, hb, targetLoop]
+  congr 1
+  · funext v; fin_cases v <;> simp [← GE.MomSub.comp_assoc, hc]
+  · funext h; fin_cases h <;> simp [← GE.MomSub.comp_assoc, hc]
+  · funext h; fin_cases h <;> simp [hardAttach]
+
 end DISFact
