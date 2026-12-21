@@ -1,0 +1,328 @@
+import DISFact.Assembly.UVCancelVertexLeftChainK
+
+/-!
+# [R.15a.3.p3] The chain pair `T₁V` / `T_{0}(T_{0,3} b)` on `vertexLeft`: shared hard map, `β = 0`
+
+B62 "Step 5 (A), carry-over (2)–(3)", steps (a) and (d):
+* (a) `hardMap_lsub_congr`, `cutJac_lsub_congr`: a term `{t with vsub, lsub}` whose line
+  substitutions agree with `t` on the cut representatives has the same hard-cut kinematics at
+  `m = 0` and the same cut Jacobian; on `vertexLeft` (cut representative `7`) this gives
+  `hardMap t₂ = hardMap t₁`, `cutJac t₂ = cutJac t₁` for the chain term `t₂ = T_{0}(T_{0,3} b)`.
+* (d) `vertexLeftN1k_coeff_one`: the linear coefficient `β` of `N₁ₖ` vanishes when the projector
+  momentum is along the plus direction and `p₇` along the minus direction (trace reversal cancels
+  the first two traces; `p₇ ∝ e`, `e·e = 0` kills the `(2 − d)` and `ab.2` traces).
+-/
+
+open Filter Topology Polynomial
+
+namespace DISFact
+
+namespace GE
+
+variable {nf : ℕ} {Γ : CutGraph nf}
+
+/-- **[R.15a.3.p3.h5zz68]** Changing the vertex substitutions and the line substitutions off the
+cut representatives does not change the plus coefficients of the cut representatives. -/
+theorem plusCoeff_lsub_congr (t : Term Γ) (V : Fin Γ.g.nV → MomSub Γ) (L : Fin Γ.g.nH → MomSub Γ)
+    (hL : ∀ i, L ((cutReps (Γ := Γ)).get i) = t.lsub ((cutReps (Γ := Γ)).get i))
+    (j : Fin Γ.g.loops) (i : Fin (cutReps (Γ := Γ)).length) :
+    plusCoeff { t with vsub := V, lsub := L } j ((cutReps (Γ := Γ)).get i) =
+      plusCoeff t j ((cutReps (Γ := Γ)).get i) := by
+  simp only [plusCoeff, Term.propMom, hL]
+
+/-- **[R.15a.3.p3.h5zz68]** Same hard cut line for `{t with vsub, lsub}` (line substitutions equal
+on the cut representatives). -/
+theorem hardCut_lsub_congr (t : Term Γ) (V : Fin Γ.g.nV → MomSub Γ) (L : Fin Γ.g.nH → MomSub Γ)
+    (hL : ∀ i, L ((cutReps (Γ := Γ)).get i) = t.lsub ((cutReps (Γ := Γ)).get i)) :
+    hardCut { t with vsub := V, lsub := L } = hardCut t := by
+  funext k
+  simp only [hardCut, plusCoeff_lsub_congr t V L hL]
+
+/-- **[R.15a.3.p3.h5zz68] Step (a): same hard-cut kinematics** at `m = 0` for `{t with vsub, lsub}`
+when the line substitutions agree with `t` on the cut representatives. -/
+theorem hardMap_lsub_congr (t : Term Γ) (V : Fin Γ.g.nV → MomSub Γ) (L : Fin Γ.g.nH → MomSub Γ)
+    (hL : ∀ i, L ((cutReps (Γ := Γ)).get i) = t.lsub ((cutReps (Γ := Γ)).get i))
+    {k : Fin Γ.g.loops} {i : Fin (cutReps (Γ := Γ)).length}
+    (hk : t.hardPlus = some k) (hi : hardCut t k = some i)
+    (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) :
+    hardMap { t with vsub := V, lsub := L } dir lsq ℓ 0 = hardMap t dir lsq ℓ 0 := by
+  have hi' : hardCut { t with vsub := V, lsub := L } k = some i := by
+    rw [hardCut_lsub_congr t V L hL]; exact hi
+  refine hardMap_congr_zero { t with vsub := V, lsub := L } t rfl rfl rfl dir (fun i' => ?_) hk hk hi' hi
+    (plusCoeff_lsub_congr t V L hL k i) (fun L' => ?_) lsq ℓ
+  · simp only [ltCoeff, Term.propMom, hL]
+  · simp only [Term.factorTerm, Term.propMom, hL]
+
+/-- **[R.15a.3.p3.h5zz68] Step (a): same cut Jacobian** for `{t with vsub, lsub}` when the line
+substitutions agree with `t` on the cut representatives. -/
+theorem cutJac_lsub_congr (t : Term Γ) (V : Fin Γ.g.nV → MomSub Γ) (L : Fin Γ.g.nH → MomSub Γ)
+    (hL : ∀ i, L ((cutReps (Γ := Γ)).get i) = t.lsub ((cutReps (Γ := Γ)).get i))
+    (ℓ : LoopMomenta Γ) :
+    cutJac { t with vsub := V, lsub := L } ℓ = cutJac t ℓ := by
+  have h : hardCutOf { t with vsub := V, lsub := L } = hardCutOf t := by
+    simp only [hardCutOf, hardCut_lsub_congr t V L hL]
+  simp only [cutJac, h]
+  rfl
+
+/-- **[R.15a.3.p3.h5zz68]** A line whose substitution is unchanged in `{t with vsub, lsub}` keeps
+its factor-term momentum. -/
+theorem propMom_factorTerm_lsub_congr (t : Term Γ) (V : Fin Γ.g.nV → MomSub Γ)
+    (L : Fin Γ.g.nH → MomSub Γ) (h : Fin Γ.g.nH) (hh : L h = t.lsub h) (X : FullLoop Γ) :
+    ({ t with vsub := V, lsub := L } : Term Γ).factorTerm.propMom h X = t.factorTerm.propMom h X := by
+  simp only [Term.factorTerm, Term.propMom, hh]
+
+/-- **[R.15a.3.p3.h5zz68]** A line whose substitution is unchanged in `{t with vsub, lsub}` keeps
+its regulated denominator `sqD`. -/
+theorem sqD_factorTerm_lsub_congr (t : Term Γ) (V : Fin Γ.g.nV → MomSub Γ)
+    (L : Fin Γ.g.nH → MomSub Γ) (h : Fin Γ.g.nH) (hh : L h = t.lsub h) (X : HardSplit Γ) :
+    sqD ({ t with vsub := V, lsub := L } : Term Γ).factorTerm X h = sqD t.factorTerm X h := by
+  simp only [sqD, ltCoeff, Term.factorTerm, Term.propMom, hh]
+
+end GE
+
+variable {th : QCDTheory}
+
+/-- **[R.15a.3.p3.h5zz68] Step (a) on `vertexLeft`:** the chain term `t₂ = T_{0}(T_{0,3} b)` and
+`t₁ ∈ T_{0,3} b` have the same hard-cut kinematics at `m = 0` and the same cut Jacobian (they differ
+only off the cut representative `7`). -/
+theorem vertexLeft_hardMap_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
+    (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) :
+    GE.hardMap t₂ dir lsq ℓ 0 = GE.hardMap t₁ dir lsq ℓ 0 ∧ GE.cutJac t₂ ℓ = GE.cutJac t₁ ℓ := by
+  have hL : ∀ i, (fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+      (hardSub b.route {0}).comp (t₁.lsub h) else t₁.lsub h)
+        ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) =
+      t₁.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) := fun i => by
+    rw [GE.vertexLeft_cutReps_get f i]
+    simp (config := {decide := true})
+  obtain ⟨i, hi⟩ := vertexLeft_hardCut_approx f hR hl h₁
+  rw [vertexLeft_chain_term f hb h₁ h₂]
+  exact ⟨GE.hardMap_lsub_congr t₁ _ _ hL (vertexLeft_hardPlus_approx f hR h₁) hi dir lsq ℓ,
+    GE.cutJac_lsub_congr t₁ _ _ hL ℓ⟩
+
+/-- **[R.15a.3.p3.h5zz68] Step (c), `p5`:** the chain term and `t₁` have the same line-`5` (and
+line-`7`) momenta and denominators (substitutions changed only on `2, 4, 6, 9`). -/
+theorem vertexLeft_chain_five_seven (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (X : GE.HardSplit (CtGraphs.vertexLeft f))
+    (L : GE.FullLoop (CtGraphs.vertexLeft f)) :
+    GE.sqD t₂.factorTerm X 5 = GE.sqD t₁.factorTerm X 5 ∧
+      t₂.factorTerm.propMom 5 L = t₁.factorTerm.propMom 5 L ∧
+      t₂.factorTerm.propMom 7 L = t₁.factorTerm.propMom 7 L := by
+  rw [vertexLeft_chain_term f hb h₁ h₂]
+  exact ⟨GE.sqD_factorTerm_lsub_congr t₁ _ _ 5 (by simp (config := {decide := true})) X,
+    GE.propMom_factorTerm_lsub_congr t₁ _ _ 5 (by simp (config := {decide := true})) L,
+    GE.propMom_factorTerm_lsub_congr t₁ _ _ 7 (by simp (config := {decide := true})) L⟩
+
+/-- **[R.15a.3.p3.h5zz68] Step (b), plus components:** `hardSub {0}` keeps plus components, so the
+chain term and `t₁` have the same plus components on lines `4` and `2` at all momenta. -/
+theorem vertexLeft_chain_plus_two_four (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (L : GE.FullLoop (CtGraphs.vertexLeft f)) :
+    (t₂.factorTerm.propMom 4 L).plus = (t₁.factorTerm.propMom 4 L).plus ∧
+      (t₂.factorTerm.propMom 2 L).plus = (t₁.factorTerm.propMom 2 L).plus := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
+  have hm := vertexLeft_chain_mem_base f hb h₁ h₂
+  have hdb : ∀ h ∈ ({2, 4} : Finset (Fin 12)), ∀ j k,
+      (b.lsub h j k).plus = if j = k then 1 else 0 := fun h _ j k => by
+    rw [hl h]; exact GE.MomSub.id_plus j k
+  have hdc : ∀ h ∈ ({2, 4} : Finset (Fin 12)), ∀ j k,
+      ((vertexLeftChainBase f b).lsub h j k).plus = if j = k then 1 else 0 := by
+    intro h hh j k
+    have e : (vertexLeftChainBase f b).lsub h = (hardSub b.route {0}).comp (b.lsub h) := by
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hh
+      rcases hh with rfl | rfl <;> simp (config := {decide := true}) [vertexLeftChainBase]
+    rw [e]
+    exact hardSub_comp_plus_of_plusDiag _ _ _ (hdb h hh) j k
+  obtain ⟨a4, a24⟩ := vertexLeft_plus_two_four f b hc0 hc1 hdb t₁ h₁ L
+  obtain ⟨c4, c24⟩ := vertexLeft_plus_two_four f (vertexLeftChainBase f b) hc0 hc1 hdc t₂ hm L
+  have hq : t₂.factorTerm.kin.q = t₁.factorTerm.kin.q := by
+    rw [vertexLeft_chain_term f hb h₁ h₂]; rfl
+  rw [(vertexLeftChainBase_fields f b).1, hq] at c4 c24
+  exact ⟨c4.trans a4.symm, by linarith⟩
+
+/-- **[R.15a.3.p3.h5zz69] Step (d): `β = 0`.** With the projector momentum along the plus direction
+(`P = (P⁺, 0, 0)`) and `p₇` along the minus direction (`p₇ = (0, c, 0)`), `N₁ₖ` at `s₅ = s₇ = 0`
+does not depend on the free minus component: its linear coefficient is `0`. -/
+theorem vertexLeftN1k_coeff_one (q d : ℂ) (k p2 p5 : LC) (Pp c sk : ℝ) (ab : ℂ × ℂ) :
+    (vertexLeftN1k q d k ⟨Pp, 0, 0⟩ p2 p5 ⟨0, c, 0⟩ sk 0 0 ab).coeff 1 = 0 := by
+  set N := vertexLeftN1k q d k ⟨Pp, 0, 0⟩ p2 p5 ⟨0, c, 0⟩ sk 0 0 ab with hN
+  have e := eq_X_add_C_of_natDegree_le_one (vertexLeftN1k_natDegree_le_one q d k ⟨Pp, 0, 0⟩ p2 p5
+    ⟨0, c, 0⟩ sk ab)
+  have h1 := congrArg (eval ((1 : ℝ) : ℂ)) e
+  have h0 := congrArg (eval ((0 : ℝ) : ℂ)) e
+  simp only [eval_add, eval_mul, eval_C, eval_X] at h1 h0
+  have key : N.eval ((1 : ℝ) : ℂ) = N.eval ((0 : ℝ) : ℂ) := by
+    rw [hN]
+    simp only [vertexLeftN1k, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval, lcTr6Poly_eval]
+    simp only [lcTr4, lcTr6, LC.dot, LC.minusShift, inner_zero_left, inner_zero_right]
+    simp only [real_inner_comm k.perp p5.perp]
+    push_cast
+    ring
+  rw [← hN] at h1 h0
+  simp only [Complex.ofReal_one, Complex.ofReal_zero, mul_one, mul_zero, zero_add] at h1 h0 key
+  linear_combination h0 + key - h1
+
+/-- **[R.15a.3.p3.h5zz69]** The hard cut line `7` of `t₁ ∈ T_{0,3} b` at the hard-cut kinematics is
+along the minus direction: `p₇ = (0, q₇ q⁻, 0)` (`k̂⁺ = q₇ q⁺`, `q_T = 0`). -/
+theorem vertexLeft_propMom_seven_hardMap (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (m : GE.FreeLoop t₁ → ℝ) :
+    t₁.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1 =
+      ⟨0, (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.minus, 0⟩ := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
+  obtain ⟨i, hi⟩ := vertexLeft_hardCut_approx f hR hl h₁
+  have hperp : t₁.factorTerm.kin.q.perp = 0 := by simp [GE.Kin.q, GE.photonMom]
+  rw [vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁, vertexLeft_hardMap_plus_zero_eq f b hc0 hc1 hl
+    t₁ h₁ (vertexLeft_hardPlus_approx f hR h₁) hi, vertexLeft_plusCoeff_seven f b hc0 hc1 hl t₁ h₁,
+    hperp]
+  simp
+
+/-- **[R.15a.3.p3.h5zz69] Step (d) for `t₁`:** `β = 0` at the hard-cut kinematics of
+`t₁ ∈ T_{0,3} b` (leading-power projector along plus, `p₇` along minus). -/
+theorem vertexLeft_N1k_coeff_one_T1V (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (m : GE.FreeLoop t₁ → ℝ)
+    (q d : ℂ) (k p2 p5 : LC) (sk : ℝ) (ab : ℂ × ℂ) :
+    (vertexLeftN1k q d k t₁.factorTerm.kin.projectorP p2 p5
+      (t₁.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1) sk 0 0 ab).coeff 1 = 0 := by
+  have hP : t₁.factorTerm.kin.projectorP = ⟨t₁.factorTerm.kin.T.Pplus, 0, 0⟩ := by
+    simp [GE.Kin.projectorP, GE.Term.factorTerm, approxTerm_support_leadingPower _ b t₁ h₁]
+  rw [hP, vertexLeft_propMom_seven_hardMap f hR hl h₁]
+  exact vertexLeftN1k_coeff_one _ _ _ _ _ _ _ _ _
+
+/-- **[R.15a.3.p3.h5zz69] Step (d) for the chain term:** `β = 0` for `t₂ = T_{0}(T_{0,3} b)` at the
+hard-cut kinematics of `t₁` (same projector and line `7` as `t₁`). -/
+theorem vertexLeft_N1k_coeff_one_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (m : GE.FreeLoop t₁ → ℝ)
+    (q d : ℂ) (k p2 p5 : LC) (sk : ℝ) (ab : ℂ × ℂ) :
+    (vertexLeftN1k q d k t₂.factorTerm.kin.projectorP p2 p5
+      (t₂.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1) sk 0 0 ab).coeff 1 = 0 := by
+  have e7 : ∀ L, t₂.factorTerm.propMom 7 L = t₁.factorTerm.propMom 7 L := fun L => by
+    rw [vertexLeft_chain_term f hb h₁ h₂]
+    simp (config := {decide := true}) [GE.Term.factorTerm, GE.Term.propMom]
+  have eP : t₂.factorTerm.kin.projectorP = t₁.factorTerm.kin.projectorP := by
+    rw [vertexLeft_chain_term f hb h₁ h₂]; rfl
+  rw [e7, eP]
+  exact vertexLeft_N1k_coeff_one_T1V f hR hl h₁ dir lsq ℓ m q d k p2 p5 sk ab
+
+/-- **[R.15a.3.p3.A6.5] Step (d)(iv) with `β = γ = 0`:** if two compensator inputs are, for large
+`s`, the same constant times `twoPoleG` at `1/s` with the same poles `x`, the same `α` and
+`β = γ = 0` (only the `a` may differ), the three limits of [R.15a.3.p3.h5k] `hbar` hold. -/
+theorem three_limits_twoPoleG_same {F₁ F₂ : ℂ → ℝ → ℂ} (K : ℂ → ℂ) (x a₁ a₂ : ℂ → Fin 2 → ℂ)
+    (α : ℂ → ℂ) (S : ℂ → Finset (Fin 2)) (hx : ∀ ε, x ε 0 ≠ x ε 1)
+    (h₁ : ∀ ε, ∀ᶠ s : ℝ in atTop, F₁ ε s = K ε * twoPoleG (x ε) (a₁ ε) (α ε) 0 0 (S ε) ((s : ℂ))⁻¹)
+    (h₂ : ∀ ε, ∀ᶠ s : ℝ in atTop, F₂ ε s = K ε * twoPoleG (x ε) (a₂ ε) (α ε) 0 0 (S ε) ((s : ℂ))⁻¹) :
+    ∃ L A : ℂ → ℂ,
+      (∀ ε, Tendsto (F₁ ε) atTop (𝓝 (L ε))) ∧
+      (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (F₁ ε s - L ε)) atTop (𝓝 (A ε))) ∧
+      ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (F₁ ε s - F₂ ε s)) atTop (𝓝 0) :=
+  three_limits_twoPoleG K K x a₁ x a₂ α (fun _ => 0) (fun _ => 0) α (fun _ => 0) (fun _ => 0) S S
+    hx hx h₁ h₂ (fun ε => by simp) (fun ε => by simp)
+
+set_option maxHeartbeats 800000 in
+/-- **[R.15a.3.p3.h5zz70] The chain pair's three limits from the pointwise data** (B62 "Step 5 (A)",
+carry-over (4)): for `t₁ ∈ T_{0,3} b` and the chain term `t₂ ∈ T_{0} t₁`, at the hard-cut
+kinematics `H` of `t₁` (= that of `t₂`, h5zz68), if the poles `x`, the prefactor `A`, the Wilson
+factor `w`, the line-`5` denominator `p5` and `N.coeff 0` agree and `β = N.coeff 1 = 0` for both,
+the `hbar` limits of [R.15a.3.p3.h5k] hold at `ℓ`. -/
+theorem vertexLeft_three_limits_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
+    (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)] [Unique (GE.FreeLoop t₂)]
+    (u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f))
+    (H : GE.FullLoop (CtGraphs.vertexLeft f))
+    (hH : H = (GE.hardMap t₁ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1)
+    (x a₁ a₂ : Fin 2 → ℝ) (hx0 : x 0 ≠ 0) (hx1 : x 1 ≠ 0) (hx : x 0 ≠ x 1)
+    (A w p5 : ℂ) (hp5ne : p5 ≠ 0) (N₁ N₂ : ℂ → ℂ[X])
+    (hc₁ : ∀ j, GE.ltCoeff t₁.factorTerm (Pi.single u 1) (vertexLeftDenLines f j) ^ 2 = 1)
+    (hx₁ : ∀ j, x j = (t₁.factorTerm.propMom (vertexLeftDenLines f j) H).plus *
+        GE.freeSlope t₁ (vertexLeftDenLines f j) (default : GE.FreeLoop t₁).1)
+    (ha₁ : ∀ j, a₁ j = -(GE.sqD t₁.factorTerm ⟨Pi.single u 1, H, 0, false⟩ (vertexLeftDenLines f j)).re)
+    (hA₁ : A = 1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H 0 *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)))
+    (hw₁ : w = Chain.sideConj true (-Complex.I) *
+        (1 / (LC.dot wilsonDir (GE.lcNeg (t₁.factorTerm.propMom 4 H)) : ℂ)))
+    (hp5₁ : p5 = GE.sqD t₁.factorTerm ⟨Pi.single u 1, H, 0, false⟩ 5)
+    (hN₁ : ∀ ε, N₁ ε = vertexLeftN1k (t₁.factorTerm.kin.charge f) (4 - 2 * ε)
+        (t₁.factorTerm.propMom 4 H) t₁.factorTerm.kin.projectorP
+        (t₁.factorTerm.propMom 2 H) (t₁.factorTerm.propMom 5 H) (t₁.factorTerm.propMom 7 H)
+        (GE.freeSlope t₁ 4 (default : GE.FreeLoop t₁).1) 0 0
+        (GE.photonSplit (4 - 2 * ε) t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q
+          t₁.kin.i))
+    (hc₂ : ∀ j, GE.ltCoeff t₂.factorTerm (Pi.single u 1) (vertexLeftDenLines f j) ^ 2 = 1)
+    (hx₂ : ∀ j, x j = (t₂.factorTerm.propMom (vertexLeftDenLines f j) H).plus *
+        GE.freeSlope t₂ (vertexLeftDenLines f j) (default : GE.FreeLoop t₂).1)
+    (ha₂ : ∀ j, a₂ j = -(GE.sqD t₂.factorTerm ⟨Pi.single u 1, H, 0, false⟩ (vertexLeftDenLines f j)).re)
+    (hA₂ : A = 1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₂ σ * GE.targetFactor t₂ σ H 0 *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)))
+    (hw₂ : w = Chain.sideConj true (-Complex.I) *
+        (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 H)) : ℂ)))
+    (hp5₂ : p5 = GE.sqD t₂.factorTerm ⟨Pi.single u 1, H, 0, false⟩ 5)
+    (hN₂ : ∀ ε, N₂ ε = vertexLeftN1k (t₂.factorTerm.kin.charge f) (4 - 2 * ε)
+        (t₂.factorTerm.propMom 4 H) t₂.factorTerm.kin.projectorP
+        (t₂.factorTerm.propMom 2 H) (t₂.factorTerm.propMom 5 H) (t₂.factorTerm.propMom 7 H)
+        (GE.freeSlope t₂ 4 (default : GE.FreeLoop t₂).1) 0 0
+        (GE.photonSplit (4 - 2 * ε) t₂.factorTerm.kin.projectorP t₂.factorTerm.kin.q t₂.kin.Q
+          t₂.kin.i))
+    (hN0 : ∀ ε, (N₂ ε).coeff 0 = (N₁ ε).coeff 0)
+    (hβ₁ : ∀ ε, (N₁ ε).coeff 1 = 0) (hβ₂ : ∀ ε, (N₂ ε).coeff 1 = 0) :
+    ∃ L A' : ℂ → ℂ,
+      (∀ ε, Tendsto (GE.uvBarInput t₁ u ℓ ε) atTop (𝓝 (L ε))) ∧
+      (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u ℓ ε s - L ε)) atTop (𝓝 (A' ε))) ∧
+      ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u ℓ ε s - GE.uvBarInput t₂ u ℓ ε s))
+        atTop (𝓝 0) := by
+  obtain ⟨t₀, h₀⟩ : ∃ t₀, t₀ ∈ (approxTerm {0} b).support :=
+    ⟨_, by rw [(vertexLeft_approxTerm f _).1, Finsupp.support_single _ one_ne_zero]
+           exact Finset.mem_singleton_self _⟩
+  obtain ⟨t₃, h₃⟩ : ∃ t₃, t₃ ∈ (approxTerm {0, 3} t₀).support :=
+    ⟨_, by rw [(vertexLeft_approxTerm f _).2, Finsupp.support_single _ one_ne_zero]
+           exact Finset.mem_singleton_self _⟩
+  obtain ⟨hm, hj⟩ := vertexLeft_hardMap_chain f hR hl hb h₁ h₂ (Pi.single u 1) 0
+    (Function.update ℓ u ((ℓ u).1, 0))
+  have hH₂ : H = (GE.hardMap t₂ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1 := by
+    rw [hm]; exact hH
+  refine three_limits_twoPoleG_same
+    (fun _ => ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeft f).g.loops))⁻¹ *
+      (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+      ((∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹ * (2 * Real.pi * Complex.I)))
+    (fun _ j => (x j : ℂ)) (fun _ j => (a₁ j : ℂ)) (fun _ j => (a₂ j : ℂ))
+    (fun ε => (((GE.hardMap t₁ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) *
+      (A * (w * p5⁻¹) * (N₁ ε).coeff 0))
+    (fun _ => Finset.univ.filter fun j => x j < 0)
+    (fun _ => fun h => hx (Complex.ofReal_injective h)) (fun ε => ?_) (fun ε => ?_)
+  · refine (vertexLeft_uvBarInput_T1V_twoPoleG f hR hl hvb hinsb hb hpdf h₀ h₁ h₃ hgn u ℓ ε hc₁ H hH
+      _ rfl x a₁ hx₁ ha₁ hx0 hx1 hx A hA₁ w hw₁ p5 hp5₁ hp5ne (N₁ ε) (hN₁ ε)).mono fun s hs => ?_
+    rw [hs, hβ₁ ε]
+    simp only [mul_zero]
+    ring
+  · refine (vertexLeft_uvBarInput_chain_twoPoleG f hR hl hvb hinsb hb hpdf h₁ h₂ hgn u ℓ ε hc₂ H hH₂
+      _ rfl x a₂ hx₂ ha₂ hx0 hx1 hx A hA₂ w hw₂ p5 hp5₂ hp5ne (N₂ ε) (hN₂ ε)).mono fun s hs => ?_
+    rw [hs, hβ₂ ε, hN0 ε, hm, hj]
+    simp only [mul_zero]
+    ring
+
+end DISFact
