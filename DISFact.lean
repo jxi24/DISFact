@@ -148,6 +148,7 @@ import DISFact.Assembly.WitnessDimReg
 import DISFact.Assembly.WitnessDimRegReal
 import DISFact.Assembly.WitnessDimRegGroup
 import DISFact.Assembly.WitnessQuarkClassify
+import DISFact.Assembly.WitnessTadpole
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAnti
 import DISFact.Assembly.PartnerIdentityAntiBare
