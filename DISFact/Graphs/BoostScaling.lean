@@ -463,9 +463,13 @@ theorem gluonTermsD_ray_ends {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ
     simp [lcNeg, hplus]
   have hln := wilsonLine_ray hρ
   have hlnb := plusLine_ray hρ 1
-  have hs := gluonCoeff_ray hρ (Γ.side (Γ.g.vtx h)) (sqD t H₁ h) η
+  have hs : Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) / ((ρ : ℂ) ^ 2 *
+      Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (sqD t H₁ h) ((ρ ^ 2)⁻¹ * η)) =
+      (ρ : ℂ) ^ (-2 : ℤ) * (Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) /
+        Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (sqD t H₁ h) ((ρ ^ 2)⁻¹ * η)) := by
+    rw [zpow_neg, zpow_two]; ring
   unfold gluonTermsD gluonDeg
-  simp only [hsq, hkl, hnk, hnk']
+  simp only [hsq, hkl, hnk, hnk', feynmanDenom_ray hρ]
   split_ifs with hc <;> rcases t.gnum h with _ | _ | _ <;>
     rcases t.gnum (Γ.g.pair h) with _ | _ | _ <;>
     simp only [List.forall₂_cons, List.forall₂_nil_left_iff, and_true, hs]
