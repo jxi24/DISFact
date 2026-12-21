@@ -1,4 +1,5 @@
 import DISFact.Assembly.UVCancelVertexLeftKG
+import DISFact.Assembly.UVCancelVertexLeftA6Res
 
 /-!
 # [R.15a.3.p3.A6.2] Step (d), part 2: the two hard maps agree at `m = 0`
@@ -151,5 +152,78 @@ theorem vertexLeft_targetFactor_hardMap_zero (f : Fin th.nf)
     GE.targetFactor t σ (GE.hardMap t₂ dir lsq ℓ 0).1 v =
       GE.targetFactor t σ (GE.hardMap t₁ dir lsq ℓ 0).1 v := by
   rw [vertexLeft_hardMap_zero_eq f hR hl h₀ h₁ h₂]
+
+/-! ### Step (d)(ii)–(iv): generic pieces -/
+
+/-- **[R.15a.3.p3.A6.1]** On a line with `l_T`-coefficient `c`, `c² = 1`, the pole parameter
+`E = −p²` of [LF.20] at `l_reg² = −tt` is `E(tt = 0) + tt` (input `a j + tt` of
+`tendsto_residue_sum_twoPoleG`). -/
+theorem GE.neg_sqD_re_neg_lsq {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ) (dir : Fin Γ.g.loops → ℤ)
+    (L : GE.FullLoop Γ) (tt : ℝ) (e : Bool) (h : Fin Γ.g.nH) (hc : GE.ltCoeff t dir h ^ 2 = 1) :
+    -(GE.sqD t ⟨dir, L, -tt, e⟩ h).re = -(GE.sqD t ⟨dir, L, 0, e⟩ h).re + tt := by
+  have hs : GE.sqD t ⟨dir, L, -tt, e⟩ h = GE.sqD t ⟨dir, L, 0, e⟩ h - tt * GE.ltCoeff t dir h ^ 2 := by
+    simp only [GE.sqD]
+    push_cast
+    ring
+  rw [hs, hc]
+  simp only [mul_one, Complex.sub_re, Complex.ofReal_re]
+  ring
+
+/-- **[R.15a.3.p3.A6.1] The `η → 0⁺` limit inside `uvBarInput`:** for large `tt`, the `limUnder` of
+`K ·` (two-pole residue sum) is `K · twoPoleG … (1/tt)` (from `tendsto_residue_sum_twoPoleG`). -/
+theorem limUnder_residue_sum_twoPoleG (x a : Fin 2 → ℝ) (hx0 : x 0 ≠ 0) (hx1 : x 1 ≠ 0)
+    (hx : x 0 ≠ x 1) {α β γ : ℝ → ℂ} {α₀ β₀ γ₀ : ℂ} (hα : Tendsto α (𝓝[>] 0) (𝓝 α₀))
+    (hβ : Tendsto β (𝓝[>] 0) (𝓝 β₀)) (hγ : Tendsto γ (𝓝[>] 0) (𝓝 γ₀)) (S : Finset (Fin 2))
+    (K : ℂ) :
+    ∀ᶠ tt : ℝ in atTop, limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => K * ∑ j ∈ S, LF.residue
+        (fun j => LF.lfPole (x j) 0 (a j + tt) η) (C (α η + tt * γ η) + C (β η) * X) j) =
+      K * twoPoleG (fun j => (x j : ℂ)) (fun j => (a j : ℂ)) α₀ β₀ γ₀ S (tt : ℂ)⁻¹ := by
+  filter_upwards [tendsto_residue_sum_twoPoleG x a hx0 hx1 hx hα hβ hγ S] with tt h
+  exact (h.const_mul K).limUnder_eq
+
+/-- **[R.15a.3.p3.A6.3] Derivative of `twoPoleG` at `0`** (closed form; the A6.5 comparison of the
+two terms is the equality of these for `t₁`, `t₂`):
+`∑_{j ∈ S} (x_k (2xⱼα + βaⱼ)(x_k − xⱼ) − x_k (2xⱼγ + β)(aⱼx_k − a_kxⱼ)) / (x_k − xⱼ)²`, `k = rev j`. -/
+theorem hasDerivAt_twoPoleG (x a : Fin 2 → ℂ) (hx : x 0 ≠ x 1) (α β γ : ℂ) (S : Finset (Fin 2)) :
+    HasDerivAt (twoPoleG x a α β γ S)
+      (∑ j ∈ S, (x j.rev * (2 * x j * α + β * a j) * (x j.rev - x j) -
+        x j.rev * (2 * x j * γ + β) * (a j * x j.rev - a j.rev * x j)) / (x j.rev - x j) ^ 2) 0 := by
+  have hne : ∀ j : Fin 2, x j.rev - x j ≠ 0 := fun j => by
+    fin_cases j
+    · exact sub_ne_zero.mpr (Ne.symm hx)
+    · exact sub_ne_zero.mpr hx
+  unfold twoPoleG
+  refine HasDerivAt.fun_sum fun j _ => ?_
+  have hN : HasDerivAt (fun y : ℂ => x j.rev * (2 * x j * (α * y + γ) + β * (a j * y + 1)))
+      (x j.rev * (2 * x j * α + β * a j)) 0 := by
+    have h1 := ((hasDerivAt_id (0 : ℂ)).const_mul α).add_const γ
+    have h2 := ((hasDerivAt_id (0 : ℂ)).const_mul (a j)).add_const 1
+    have := ((h1.const_mul (2 * x j)).add (h2.const_mul β)).const_mul (x j.rev)
+    convert this using 1
+    · funext y
+      simp only [Pi.add_apply, id]
+    · ring
+  have hD : HasDerivAt (fun y : ℂ => (a j * x j.rev - a j.rev * x j) * y + (x j.rev - x j))
+      (a j * x j.rev - a j.rev * x j) 0 := by
+    have := ((hasDerivAt_id (0 : ℂ)).const_mul (a j * x j.rev - a j.rev * x j)).add_const
+      (x j.rev - x j)
+    simpa using this
+  have h := hN.div hD (by simpa using hne j)
+  convert h using 1
+  simp
+
+/-- **[R.15a.3.p3.A6.5]** `three_limits_of_comp_inv` with the common derivative stated as an
+equality of `deriv`s of functions differentiable at `0`. -/
+theorem three_limits_of_comp_inv_deriv {F₁ F₂ : ℂ → ℝ → ℂ} (g₁ g₂ : ℂ → ℂ → ℂ)
+    (h₁ : ∀ ε, ∀ᶠ s : ℝ in atTop, F₁ ε s = g₁ ε ((s : ℂ))⁻¹)
+    (h₂ : ∀ ε, ∀ᶠ s : ℝ in atTop, F₂ ε s = g₂ ε ((s : ℂ))⁻¹)
+    (hd₁ : ∀ ε, DifferentiableAt ℂ (g₁ ε) 0) (hd₂ : ∀ ε, DifferentiableAt ℂ (g₂ ε) 0)
+    (h0 : ∀ ε, g₁ ε 0 = g₂ ε 0) (hd : ∀ ε, deriv (g₁ ε) 0 = deriv (g₂ ε) 0) :
+    ∃ L A : ℂ → ℂ,
+      (∀ ε, Tendsto (F₁ ε) atTop (𝓝 (L ε))) ∧
+      (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (F₁ ε s - L ε)) atTop (𝓝 (A ε))) ∧
+      ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (F₁ ε s - F₂ ε s)) atTop (𝓝 0) :=
+  three_limits_of_comp_inv g₁ g₂ (fun ε _ => deriv (g₁ ε) 0) h₁ h₂
+    (fun ε => (hd₁ ε).hasDerivAt) (fun ε => by rw [hd ε]; exact (hd₂ ε).hasDerivAt) h0
 
 end DISFact
