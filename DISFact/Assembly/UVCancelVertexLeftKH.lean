@@ -384,6 +384,26 @@ theorem uvBarInput_eventually_twoPoleG (t : Term Γ) [Unique (FreeLoop t)]
     ring
   simp only [hlsq, ← hxdef, hE, ← hJ, hP]
 
+/-- **[R.15a.3.p3.A6.1]** A polynomial of degree `≤ 1` times a constant in the `C a + C b X` form
+of `uvBarInput_eventually_twoPoleG` (`γ = 0`). -/
+theorem C_mul_eq_linear (Q : ℂ[X]) (hQ : Q.natDegree ≤ 1) (c : ℂ) :
+    C c * Q = C (c * Q.coeff 0) + C (c * Q.coeff 1) * X := by
+  conv_lhs => rw [Polynomial.eq_X_add_C_of_natDegree_le_one hQ]
+  simp only [C_mul]
+  ring
+
+/-- **[R.15a.3.p3.A6.1]** The inverse Feynman denominator of a line with `p² ≠ 0` (line `5` of
+`vertexLeft`, hgood) tends to `1/p²` as `η → 0⁺` (the `α, β` limits of
+`uvBarInput_eventually_twoPoleG`). -/
+theorem tendsto_feynmanDenom_inv (left : Bool) (p2 : ℂ) (hp : p2 ≠ 0) :
+    Tendsto (fun η : ℝ => (Model.SM.feynmanDenom left p2 η)⁻¹) (𝓝[>] 0) (𝓝 p2⁻¹) := by
+  have hc : Continuous fun η : ℝ => Model.SM.feynmanDenom left p2 η := by
+    unfold Model.SM.feynmanDenom
+    fun_prop
+  have h := (hc.tendsto 0).inv₀ (by simpa [Model.SM.feynmanDenom] using hp)
+  simp only [Model.SM.feynmanDenom, mul_zero, Complex.ofReal_zero, zero_mul, add_zero] at h
+  exact h.mono_left nhdsWithin_le_nhds
+
 end GE
 
 end DISFact
