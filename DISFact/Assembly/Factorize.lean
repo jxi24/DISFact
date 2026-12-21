@@ -11,6 +11,7 @@ import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.CtKeep
 import DISFact.Assembly.OrderOneClassify
 import DISFact.Assembly.OrderOnePdf
+import DISFact.Assembly.OrderOneTargetOnly
 import DISFact.Assembly.OrderOneWard
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAntiProjectedHi
@@ -1466,19 +1467,34 @@ theorem tendsto_sum_regionTermValue_one_of_ward (ren : MSbarScheme th D) (hren :
   filter_upwards [hQ] with ε hε
   rw [conv_coeff_tree_pdfRenEps_one ren hren T i x μf μr (μr / Q) (μf / Q) ε, hε]
 
-/-- **[P4.h8.s1.z] (TODO) Order-one DIS graphs outside the cut-adjacent classes.** An
+/-- **[P4.h8.s1.z7] (TODO) Target-only insertions vanish.** An order-one DIS graph with a
+target-only insertion [P4.h8.s1.z1] has a vanishing region sum for large `Q` and small nonzero
+`ε`. Remaining work (graph values): the plus-collinear quark slash at the `qqg` vertex is next
+to the K-gluon slash, and their Clifford product vanishes by lightlikeness (B76 note). -/
+theorem sum_regionTermValue_one_eq_zero_of_targetOnly (ren : MSbarScheme th D)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 1)
+    (hins : IsTargetOnlyInsertion Γ) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε = 0 := by
+  sorry
+
+/-- **[P4.h8.s1.z] Order-one DIS graphs outside the cut-adjacent classes.** An
 order-one DIS graph that is no relabelling of a cut-adjacent representative [P4.h8.d1] has a
-vanishing region sum for large `Q` and small nonzero `ε`. Remaining work: such a graph is a
-target-only insertion (the `qqg` vertex between the target and a current, its gluon on the
-target; `ggg` and ghost vertices fail `photon_reach`), and its region terms vanish by
-lightlikeness (B76 note: plus-collinear quark slash next to the K-gluon slash). -/
+vanishing region sum for large `Q` and small nonzero `ε`: without a region the sum is empty;
+otherwise the graph is a target-only insertion ([P4.h8.s1.z2], TODO), whose region terms vanish
+([P4.h8.s1.z7], TODO). -/
 theorem sum_regionTermValue_one_eq_zero_of_not_adjacent (ren : MSbarScheme th D)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 1)
     (hn : ∀ f left anti, Γ ∉ CtGraphs.labellings (orderOneAdjacentGraph f left anti)) :
     ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε = 0 := by
-  sorry
+  rcases isEmpty_or_nonempty (Region Γ) with hR | ⟨R⟩
+  · exact Filter.Eventually.of_forall fun _ => Filter.Eventually.of_forall fun _ =>
+      Fintype.sum_empty _
+  · exact sum_regionTermValue_one_eq_zero_of_targetOnly ren hren T hT i x μr μf hΓ
+      (isTargetOnlyInsertion_of_not_adjacent hΓ R hn)
 
 /-- **[P4.h8.s1] DIS-side classification at order one.** The order-one region sum is
 the sum over the labelling classes of the cut-adjacent representatives [P4.h8.d1], indexed by
