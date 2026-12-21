@@ -87,3 +87,4 @@ B81 | decided-work-open (A) | P4.h8: shared side/species order implemented for t
 B82 | decided (A′), implemented | P4.h8: H3 allows one-sided support at zero gluon plus; the Wilson imaginary-regulator integral diverges logarithmically | NOTES/blockers/B82.md
 B83 | decided (B), implemented (see B84) | H3.3: a bounded weight constant on every old interior margin can change the amplitude at zero gluon plus, violating B82 (A′) | NOTES/blockers/B83.md
 B84 | decided (A), implemented | H3.3 (B83 B): product proof needs the amplitude decay bound on the gluon-endpoint domain; extra premise hA added | NOTES/blockers/B84.md
+B85 | OPEN | GE.15/GE.E25: d-dim evaluator gives 0 to every ggg graph; non-tadpole k = 2 graphs exist for multi-gluon targets, R.15 vs 4-d remainder | NOTES/blockers/B85.md
