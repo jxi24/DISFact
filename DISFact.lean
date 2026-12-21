@@ -146,6 +146,9 @@ import DISFact.Assembly.Factorize
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.WitnessDimReg
 import DISFact.Assembly.WitnessDimRegReal
+import DISFact.Assembly.WitnessDimRegGroup
+import DISFact.Assembly.WitnessQuarkClassify
+import DISFact.Assembly.WitnessTadpole
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAnti
 import DISFact.Assembly.PartnerIdentityAntiBare
@@ -205,5 +208,6 @@ import DISFact.Assembly.UVClassifyLabel
 import DISFact.Assembly.UVClassifySE
 import DISFact.Assembly.UVClassifyTadpole
 import DISFact.Assembly.UVSkeleton
+import DISFact.Assembly.WilsonPole
 import DISFact.Main
 import DISFact.Examples.B12Report
