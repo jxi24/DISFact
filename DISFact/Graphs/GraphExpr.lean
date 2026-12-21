@@ -2753,7 +2753,8 @@ noncomputable def matLine (M : Matrix (Fin 4) (Fin 4) ℂ) : List (Chain.FTerm (
   - `true`: decision Q-G9 (b) (project lead, 2026-12-04), `r = 2`. `loops` holds the whole physical
     `l_T ∈ ℝ²` (the parallel variable `v` of `D.integral (2 − 2ε) 2`), and the regulated part lives
     in the `−2ε` extra dimensions: `lsq = −ρ²`, CDR by `Chain.uncrossSplitEps` ([N.E2]).
-  - `false`: `r = 0`, used for Agent M's angle-averaged family `Fbar` ([G.35s.d8]). The hard loop's
+  - `false`: `r = 0` (until B87 used for Agent M's family `Fbar` [G.35s.d8]; [GE.E30a] now uses
+    `true` with a `d − 2`-dim angle average). The hard loop's
     physical `l_T` is `0` in `loops`, `lsq = −l_T²`, CDR by `Chain.uncrossSplit` ([N.U12]) over all
     `d − 2` transverse dimensions.
 The regulated part is orthogonal to the physical momenta, so a line's squared momentum is
@@ -4180,27 +4181,47 @@ noncomputable def uvRayInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
     (ℓ : LoopMomenta Γ) : EuclideanSpace ℝ (Fin 2) → ℂ := fun v =>
   limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => termEvalAt t (Function.update ℓ u ((ℓ u).1, v)) η
 
+/-- **[GE.E30b] Pointwise input of the split angle average** [GE.E30a] (B87, option 1, project lead
+2026-12-21): the term's `d`-dimensional integrand at fixed `ℓ`, with loop `u`'s physical transverse
+momentum `v ∈ ℝ²` and the `−2ε` extra part `l_ε` of its transverse momentum, `l_ε² = −lsq`, in the
+`r = 2` pipeline (`HardSplit.extra = true`, [N.E2]); all lines see `v`, so the denominators keep the
+cross terms `−2κ·v`. The free minus components are integrated by the virtual-loop value [LF.27a]
+(B37 (a2)); numerators in `d = 4 − 2ε`; the 4-dimensional measure factors of [GE.E15]. -/
+noncomputable def uvBarPoint {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loops)
+    (ℓ : LoopMomenta Γ) (ε : ℂ) (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (η : ℝ) : ℂ :=
+  let ℓv : LoopMomenta Γ := Function.update ℓ u ((ℓ u).1, v)
+  ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+    (cutJac t ℓv : ℂ) *
+    LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
+      ((hardMap t (Pi.single u 1) lsq ℓv m).2 : ℂ) *
+        preIntegrandD t ⟨Pi.single u 1, (hardMap t (Pi.single u 1) lsq ℓv m).1, lsq, true⟩ η
+          (4 - 2 * ε)
+
+/-- **[GE.E30c] Shell average** `G(σ)` of [GE.E30a] (B87): at `l_T,u² = tt`, the part `σ tt` in the
+extra dimensions (`lsq = −σ tt`) and `|v|² = (1 − σ) tt`, averaged over the direction of `v`. -/
+noncomputable def uvBarShell {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loops)
+    (ℓ : LoopMomenta Γ) (ε : ℂ) (tt η σ : ℝ) : ℂ :=
+  (2 * Real.pi : ℂ)⁻¹ * ∫ φ in (0 : ℝ)..(2 * Real.pi),
+    uvBarPoint t u ℓ ε (-(tt * σ)) (Real.sqrt (tt * (1 - σ)) • !₂[Real.cos φ, Real.sin φ]) η
+
 /-- **[GE.E30a] Input `Fbar` of the compensator** [G.35s.d7] for the `uvSub` entry on loop `u`:
-the angle-averaged `d`-dimensional family `Fbar ε t`, where `t = l_T,u²`.
-* It is the term's integrand at fixed `ℓ`, with loop `u`'s transverse momentum taken by the
-  `r = 0` scheme: `l_T` entirely in Agent N's `l̸_T` atom, with `l_reg² = −t`, and the CDR over the
-  `d − 2` transverse dimensions ([N.U12]).
-* The free minus components are integrated by the virtual-loop value [LF.27a] (B37 (a2), project
-  lead 2026-12-14: the [LF.20] residue sum up to numerator degree `n − 1`, no arc term).
-* Numerators are in `d = 4 − 2ε` (Q-M3). The measure factors are the 4-dimensional ones of
-  [GE.E15], as in Agent M's specification on #14 / #22 ("the term's reduced integrand … with
-  `d = 4 − 2ε` numerators").
-* `i0 → 0⁺` is taken last. -/
+the `d`-dimensional family `Fbar ε tt`, `tt = l_T,u²`, averaged over the directions of loop `u`'s
+transverse momentum in `d − 2` dimensions (B87, option 1, project lead 2026-12-21; replaces the
+`r = 0` scheme, which dropped the cross terms `κ·l_T`, B67).
+* `l_T = v + l_ε`, `v ∈ ℝ²` physical, `l_ε` in the `−2ε` extra dimensions, `|v|² = (1−σ) tt`,
+  `l_ε² = σ tt`. The uniform measure on `S^{d−3}` is `dφ/2π × (−ε) σ^{−1−ε} dσ` (`Re ε < 0`),
+  continued to `Re ε < 1` as `G(0) − ε ∫₀¹ σ^{−1−ε} (G(σ) − G(0)) dσ` with `G` the shell average
+  [GE.E30c] of the pointwise input [GE.E30b] (`r = 2` pipeline, numerators in `d = 4 − 2ε`).
+* Its moments are the isotropic `(d−2)`-dimensional ones (`l_T^i → 0`, `l_T^i l_T^j → δ^{ij} tt/(d−2)`,
+  …); at `ε = 0` it is the circle average of the 4-dimensional integrand.
+* Loop `u`'s transverse entry of `ℓ` is not used. `i0 → 0⁺` is taken last.
+(Old: `r = 0`: `ℓ0 = update ℓ u ((ℓ u).1, 0)`, `lsq = −tt`, `HardSplit.extra = false`, no average.) -/
 noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loops)
     (ℓ : LoopMomenta Γ) : ℂ → ℝ → ℂ := fun ε tt =>
-  let ℓ0 : LoopMomenta Γ := Function.update ℓ u ((ℓ u).1, 0)
   limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
-    ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-      (cutJac t ℓ0 : ℂ) *
-      LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
-        ((hardMap t (Pi.single u 1) (-tt) ℓ0 m).2 : ℂ) *
-          preIntegrandD t ⟨Pi.single u 1, (hardMap t (Pi.single u 1) (-tt) ℓ0 m).1, -tt, false⟩ η
-            (4 - 2 * ε)
+    uvBarShell t u ℓ ε tt η 0 -
+      ε * ∫ σ in (0 : ℝ)..1,
+        (σ : ℂ) ^ (-1 - ε) * (uvBarShell t u ℓ ε tt η σ - uvBarShell t u ℓ ε tt η 0)
 
 /-- **[GE.14] TODO-def (partial). Four-dimensional evaluation of one term**
 (`NOTES/design-graph-values.md` §1–§4, §7). At light-front loop variables `(k⁺, k_T)`, the
@@ -4225,8 +4246,8 @@ PDF terms (`kin.pdf ≠ none`) give `0` here: PDF graph values are dim-reg value
 and lines [GE.E9], [GE.E10]) are in the shared factor layer for [GE.15].
 **UV subtractions (G.35, option (iii′)):** for each `uvSub` entry `u` [GE.11f] the term subtracts
 Agent M's ray subtraction [G.35s.d9] `uvSubtractionRay F Fbar μ v` at `v = l_T,u`, with `F` the
-term's integrand as a function of `l_T,u` [GE.E30] and `Fbar` the angle-averaged `r = 0` family
-[GE.E30a] for the compensator, at `μ = kin.μ` (the renormalization scale). These subtractions are
+term's integrand as a function of `l_T,u` [GE.E30] and `Fbar` the `(d−2)`-dim angle-averaged
+family [GE.E30a] (B87) for the compensator, at `μ = kin.μ` (the renormalization scale). These subtractions are
 for `disIntegrand` only: `termEvalD` ignores `uvSub` ([GE.15]; B21 (b)).
 **Not yet included (hence still TODO-def):** the B15 (b′) detour near non-pinch ring zeros ([LF.25], [LF.26]); the overall
 normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
