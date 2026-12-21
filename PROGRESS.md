@@ -447,6 +447,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7 | `DISFact.sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h7.h94 | `DISFact.tendsto_sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h8.h16 | `DISFact.tendsto_sum_regionTermValue_one_of_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.h8.s1.z | `DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Order-one DIS graphs outside the cut-adjacent classes |
+| P4.h8.s1 | `DISFact.sum_regionTermValue_one_eq_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | DIS-side classification at order one |
+| P4.h8.s2 | `DISFact.sum_born_pdfBare_one_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF-side classification at order one |
+| P4.h8.s3 | `DISFact.sum_regionTermValue_adjacent_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Family matching at order one |
+| P4.h8 | `DISFact.sum_regionTermValue_one_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Labelled order-one Ward matching |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
 | R.15c.1.h191 | `DISFact.lowOrder_nonTarget_kind` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
@@ -571,6 +576,27 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.3 | `DISFact.dimRegContinuity_gluon` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c.4 | `DISFact.dimRegContinuity_quark` | `DISFact/Assembly/OpenTasks.lean` | theorem | sorry | (TODO) |
 | R.15c | `DISFact.dimRegContinuity_oneLoop` | `DISFact/Assembly/OpenTasks.lean` | theorem | proved | The H5 clause `dimReg` at one loop |
+| P4.h8.s1.m1 | `DISFact.orderOneAdjacentGraph_isDIS` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s1.m2 | `DISFact.orderOneAdjacentGraph_gPower` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s1.m3 | `DISFact.orderOneAdjacentGraph_mem_disGraphs` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s2.m1 | `DISFact.orderOneParton` | `DISFact/Assembly/OrderOneClassify.lean` | abbrev | def |  |
+| P4.h8.s2.m2 | `DISFact.orderOneWilsonGraph_wilson_paths` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s2.m3 | `DISFact.orderOneWilsonGraph_isPDF` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s2.m4 | `DISFact.orderOneWilsonGraph_gPower` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s2.m5 | `DISFact.orderOneWilsonGraph_mem_pdfGraphs` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s1.m4 | `DISFact.HasLeftTargetLeg` | `DISFact/Assembly/OrderOneClassify.lean` | def | def |  |
+| P4.h8.s1.m5 | `DISFact.hasLeftTargetLeg_relabel` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s1.m6 | `DISFact.HasSideVtx` | `DISFact/Assembly/OrderOneClassify.lean` | def | def |  |
+| P4.h8.s1.m7 | `DISFact.hasSideVtx_relabel` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s1.m8 | `DISFact.invariants_of_mem_labellings` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s1.m9 | `DISFact.eq_of_mem_orderOneAdjacentLabellings` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s2.m6 | `DISFact.eq_of_mem_orderOneWilsonLabellings` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s1.m10 | `DISFact.orderOneAdjacentLabellings_subset` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s2.m7 | `DISFact.orderOneWilsonLabellings_subset` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s2.m8 | `DISFact.partonOptionEquiv` | `DISFact/Assembly/OrderOneClassify.lean` | def | def |  |
+| P4.h8.s2.m9 | `DISFact.sum_parton_eq` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z | `DISFact.pdfGraphValue_one_eq_zero_of_not_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) Order-one PDF graphs outside the one-emission classes |
+| P4.h8.s2.m10 | `DISFact.sum_pdfGraphs_one_eq_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
 | P4.h8.d1 | `DISFact.orderOneAdjacentGraph` | `DISFact/Assembly/OrderOneWard.lean` | abbrev | def |  |
 | P4.h8.d2 | `DISFact.orderOneWilsonGraph` | `DISFact/Assembly/OrderOneWard.lean` | abbrev | def |  |
 | P4.h8.h4 | `DISFact.card_orderOneAdjacentLabellings` | `DISFact/Assembly/OrderOneWard.lean` | theorem | proved |  |
@@ -1035,9 +1061,26 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
 | R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
 | R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
+| P4.h8.w1 | `DISFact.wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | def | def |  |
+| P4.h8.w2 | `DISFact.continuous_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w3 | `DISFact.wilsonCutoff_even` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w4 | `DISFact.wilsonCutoff_eq_one` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w5 | `DISFact.wilsonCutoff_mem_Icc` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w6 | `DISFact.hasCompactSupport_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w7 | `DISFact.integrable_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w8 | `DISFact.norm_wilsonPole_subtracted_le` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w9 | `DISFact.tendsto_integral_wilsonPole` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Wilson pole limit |
+| P4.h8.w13 | `DISFact.tendsto_integral_wilsonPole_const_mul` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Both Wilson placements |
+| P4.h8.w14 | `DISFact.tendsto_integral_wilsonPole_conj` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Conjugate Wilson pole limit |
+| P4.h8.w15 | `DISFact.eventually_norm_integral_wilsonCutoff_le` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w16 | `DISFact.norm_integral_wilsonPole_le` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w17 | `DISFact.tendsto_integral_wilsonPole_param` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Parametric Wilson pole limit |
+| P4.h8.w10 | `DISFact.TargetSubgraph.collinearDist_nonneg` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w11 | `DISFact.TargetSubgraph.decayWeight_zero` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w12 | `DISFact.TargetSubgraph.holder_gluon_slice` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Wilson pole Hölder bound from H3 |
 | P5.V.d1 | `DISFact.spacelikeQuarkTarget_legs_of_amp_ne_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.norm_spacelikeCutoff_div_le` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
-| P5.V.d1 | `DISFact.GE.mem_targetFactorEdges` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.mem_targetFactorEdges_of_vtx` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.targetFactor_spacelike_eq_zero_of_legs` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.targetFactor_spacelike_eq_zero_of_gluon` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.exists_target_gluon_of_order_one` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
@@ -1080,6 +1123,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_of_supported_sum` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_of_no_target_quark` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.endpointDR_sum_eq_integral_of_spacelikeWitness_group` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.tendsto_sum_limUnder_integral_of_grouped` | `DISFact/Assembly/WitnessDimRegGroup.lean` | theorem | proved | Grouped double limit |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_grouped_kernel` | `DISFact/Assembly/WitnessDimRegGroup.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.sum_endpointDR_intervals_eq_integral` | `DISFact/Assembly/WitnessDimRegGroup.lean` | theorem | proved | Endpoint grouping over common breakpoints |
 | P5.V.d1 | `DISFact.measurable_cutFactor` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.integrable_cutFactor_bounded_onShell` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.spacelikeWitness_real_cut_support` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
@@ -1088,6 +1134,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d1 | `DISFact.measurableSet_spacelikeWitness_real_cut` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.integrable_spacelikeWitness_real_cutJacobian` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.tendsto_spacelikeWitness_real_cut_targetPole` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.spacelikeWitness_target_legs` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.eq_empty_of_closed_of_isDIS` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.field_mem_signature_of_isDIS` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.gluonic_field` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.exists_qqg_of_orderTwo_quarkTarget` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.orderTwo_powerVertices_of_quarkTarget` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_order_two_of_quark` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_le_two_of_quark` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.colorFactorD_eq_zero_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.openChain_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.openChains_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.pairChain_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.preIntegrandD_eq_zero_of_gluonic` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.termEvalD_sub_termUVValueD_eq_zero_of_gluonic` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_terms_zero` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_hasCt` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_gluonic` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
@@ -2534,6 +2597,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.d1 | `DISFact.TargetSubgraph.decayWeight` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Decay weight |
 | H3.d2 | `DISFact.TargetSubgraph.collinearDist` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Distance of two leg configurations in collinear units |
 | H3.d3 | `DISFact.TargetSubgraph.InteriorConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Interior, momentum-conserving leg configurations |
+| H3.d3g | `DISFact.TargetSubgraph.GluonEndpointConserving` | `DISFact/Graphs/FeynmanRules.lean` | def | def | Gluon-endpoint, momentum-conserving leg configurations |
 | H3 | `DISFact.TargetSubgraph.CollinearScaling` | `DISFact/Graphs/FeynmanRules.lean` | structure | def | Collinear scaling of the target subgraph |
 | G.31 | `DISFact.LoopMomenta` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Loop momenta |
 | G.32 | `DISFact.Integrand` | `DISFact/Graphs/FeynmanRules.lean` | abbrev | def | Integrands |
@@ -3896,6 +3960,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.c9 | `DISFact.lc_prod_weight_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.c10 | `DISFact.gaussTarget_leg_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1.a1 | `DISFact.gaussTarget_norm_amp_le` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
+| H3.1.c18 | `DISFact.gaussTarget_holder_on` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | Hölder core of `gaussTarget` |
 | H3.1.b | `DISFact.gaussTarget_collinearScaling` | `DISFact/Regions/Hypotheses.lean` | theorem | proved |  |
 | H3.1 | `DISFact.exists_collinearScaling_nontrivial` | `DISFact/Regions/Hypotheses.lean` | theorem | proved | H3 is not vacuous |
 | H3.d5 | `DISFact.gammaPlus` | `DISFact/Regions/Hypotheses.lean` | def | def | Light-cone Dirac matrices |
@@ -3960,8 +4025,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.d6 | `DISFact.spacelikeWeight` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike weight |
 | H3.1.d6a | `DISFact.spacelikeWeight_exchange` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
 | H3.1.d4 | `DISFact.spacelikeQuarkTarget` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Spacelike quark-only witness target |
-| H3.1.h | `DISFact.spacelikeQuarkTarget_collinearScaling` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness obeys H3 |
 | H3.1.c17 | `DISFact.eq_of_quarkPairWeight_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved |  |
+| H3.1.h | `DISFact.spacelikeQuarkTarget_collinearScaling` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness obeys H3 |
 | H3.1.i | `DISFact.spacelikeQuarkTarget_leg_spacelike` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Every leg on the support of the spacelike witness is spacelike |
 | H3.1.j | `DISFact.spacelikeQuarkTarget_treeQuarkDensity` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness has a nonzero tree-level quark density |
 | H3.1.k | `DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Spacelike witness, summary |
