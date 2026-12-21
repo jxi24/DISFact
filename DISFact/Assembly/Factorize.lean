@@ -9,6 +9,8 @@ import DISFact.Assembly.CtHandbagRelabelApproxEval
 import DISFact.Assembly.CtHandbagRelabelRegion
 import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.CtKeep
+import DISFact.Assembly.OrderOneClassify
+import DISFact.Assembly.OrderOnePdf
 import DISFact.Assembly.OrderOneWard
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAntiProjectedHi
@@ -1464,12 +1466,25 @@ theorem tendsto_sum_regionTermValue_one_of_ward (ren : MSbarScheme th D) (hren :
   filter_upwards [hQ] with ε hε
   rw [conv_coeff_tree_pdfRenEps_one ren hren T i x μf μr (μr / Q) (μf / Q) ε, hε]
 
-/-- **[P4.h8.s1] (TODO) DIS-side classification at order one.** The order-one region sum is
+/-- **[P4.h8.s1.z] (TODO) Order-one DIS graphs outside the cut-adjacent classes.** An
+order-one DIS graph that is no relabelling of a cut-adjacent representative [P4.h8.d1] has a
+vanishing region sum for large `Q` and small nonzero `ε`. Remaining work: such a graph is a
+target-only insertion (the `qqg` vertex between the target and a current, its gluon on the
+target; `ggg` and ghost vertices fail `photon_reach`), and its region terms vanish by
+lightlikeness (B76 note: plus-collinear quark slash next to the K-gluon slash). -/
+theorem sum_regionTermValue_one_eq_zero_of_not_adjacent (ren : MSbarScheme th D)
+    (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
+    (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 1)
+    (hn : ∀ f left anti, Γ ∉ CtGraphs.labellings (orderOneAdjacentGraph f left anti)) :
+    ∀ᶠ Q in atTop, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε = 0 := by
+  sorry
+
+/-- **[P4.h8.s1] DIS-side classification at order one.** The order-one region sum is
 the sum over the labelling classes of the cut-adjacent representatives [P4.h8.d1], indexed by
-flavour, fermion orientation and emission side. Remaining work: every `Γ ∈ disGraphs nf 1`
-with a region is a relabelling of some `orderOneAdjacentGraph f left anti` or a target-only
-insertion, whose region terms vanish by lightlikeness (B76 note); the classes are disjoint
-(as in [P4.h7.h81], [R.15a.3.p2f.h14]). -/
+flavour, fermion orientation and emission side. The classes lie in `disGraphs nf 1`
+([P4.h8.s1.m10]) and are disjoint ([P4.h8.s1.m9]); every other graph contributes `0`
+([P4.h8.s1.z], TODO). -/
 theorem sum_regionTermValue_one_eq_adjacent (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) :
@@ -1478,13 +1493,41 @@ theorem sum_regionTermValue_one_eq_adjacent (ren : MSbarScheme th D) (hren : ren
         ∑ p : Fin th.nf × Bool, ∑ left : Bool,
           ∑ Γ ∈ CtGraphs.labellings (orderOneAdjacentGraph p.1 left p.2),
             ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε := by
-  sorry
+  classical
+  have hz : ∀ᶠ Q in atTop, ∀ Γ ∈ disGraphs th.nf 1, ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      (∀ f left anti, Γ ∉ CtGraphs.labellings (orderOneAdjacentGraph f left anti)) →
+        ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε = 0 := by
+    rw [Filter.eventually_all_finset]
+    intro Γ hΓ
+    by_cases hn : ∀ f left anti, Γ ∉ CtGraphs.labellings (orderOneAdjacentGraph f left anti)
+    · filter_upwards [sum_regionTermValue_one_eq_zero_of_not_adjacent ren hren T hT i x μr μf
+        hΓ hn] with Q hQ
+      filter_upwards [hQ] with ε hε _ using hε
+    · exact Filter.Eventually.of_forall fun _ => Filter.Eventually.of_forall fun _ h =>
+        absurd h hn
+  filter_upwards [hz] with Q hQ
+  filter_upwards [(Filter.eventually_all_finset _).2 hQ] with ε hε
+  let L : (Fin th.nf × Bool) × Bool → Finset (CutGraph th.nf) := fun q =>
+    CtGraphs.labellings (orderOneAdjacentGraph q.1.1 q.2 q.1.2)
+  have hdisj : ((Finset.univ : Finset ((Fin th.nf × Bool) × Bool)) : Set _).PairwiseDisjoint L := by
+    intro a _ b _ hab
+    refine Finset.disjoint_left.2 fun Γ ha hb => hab ?_
+    obtain ⟨h1, h2, h3⟩ := eq_of_mem_orderOneAdjacentLabellings ha hb
+    exact (Prod.ext (Prod.ext h1.symm h3.symm) h2.symm)
+  have hsub : Finset.univ.biUnion L ⊆ disGraphs th.nf 1 :=
+    Finset.biUnion_subset.2 fun q _ => orderOneAdjacentLabellings_subset _ _ _
+  change _ = ∑ p : Fin th.nf × Bool, ∑ left : Bool, ∑ Γ ∈ L (p, left),
+    ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε
+  rw [← Fintype.sum_prod_type' (f := fun p left => ∑ Γ ∈ L (p, left),
+    ∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε), ← Finset.sum_biUnion hdisj]
+  symm
+  refine Finset.sum_subset hsub fun Γ hΓ hnot => hε Γ hΓ fun f left anti hmem => hnot ?_
+  exact Finset.mem_biUnion.2 ⟨((f, anti), left), Finset.mem_univ _, hmem⟩
 
-/-- **[P4.h8.s2] (TODO) PDF-side classification at order one.** The Born pairing with the
+/-- **[P4.h8.s2] PDF-side classification at order one.** The Born pairing with the
 order-one bare PDF is the sum over the labelling classes of the one-emission Wilson
-representatives [P4.h8.d2]. Remaining work: the gluon Born coefficient vanishes; every
-`Γ ∈ pdfGraphs nf a 1` for a quark or antiquark `a` is a relabelling of some
-`orderOneWilsonGraph f left anti` or a target-only insertion (vanishing by lightlikeness). -/
+representatives [P4.h8.d2]. The gluon Born coefficient vanishes (no gluon Born labelling,
+[P4.h7.h89]); for a quark or antiquark the order-one PDF graphs regroup by [P4.h8.s2.m10]. -/
 theorem sum_born_pdfBare_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr : ℝ) :
@@ -1497,7 +1540,12 @@ theorem sum_born_pdfBare_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Vali
             ∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneWilsonGraph p.1 left p.2),
               pdfGraphValue th D ren.ct T
                 (if p.2 then Parton.antiquark p.1 else Parton.quark p.1) Γ x μr ε := by
-  sorry
+  filter_upwards [eventually_all.2 fun p : Fin th.nf × Bool =>
+    sum_pdfGraphs_one_eq_wilson ren hren T hT x μr p.1 p.2] with ε hε
+  rw [sum_parton_eq, sum_disTree_eq_sum_bornLabellings th .gluon i]
+  simp only [bornLabellings, Finset.sum_empty, zero_mul, zero_add]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  rw [MSbarScheme.pdfBare, hε p]
 
 /-- **[P4.h8.s3] (TODO) Family matching at order one.** For each flavour and fermion
 orientation, the cut-adjacent region terms, summed over both emission sides, equal the weight
