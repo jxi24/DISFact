@@ -447,6 +447,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7 | `DISFact.sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h7.h94 | `DISFact.tendsto_sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h8.h16 | `DISFact.tendsto_sum_regionTermValue_one_of_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.h8 | `DISFact.sum_regionTermValue_one_ward` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Labelled order-one Ward matching |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
 | R.15c.1.h191 | `DISFact.lowOrder_nonTarget_kind` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
@@ -1035,6 +1036,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
 | R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
 | R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
+| P4.h8.w1 | `DISFact.wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | def | def |  |
+| P4.h8.w2 | `DISFact.continuous_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w3 | `DISFact.wilsonCutoff_even` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w4 | `DISFact.wilsonCutoff_eq_one` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w5 | `DISFact.wilsonCutoff_mem_Icc` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w6 | `DISFact.hasCompactSupport_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w7 | `DISFact.integrable_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w8 | `DISFact.norm_wilsonPole_subtracted_le` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w9 | `DISFact.tendsto_integral_wilsonPole` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Wilson pole limit |
+| P4.h8.w13 | `DISFact.tendsto_integral_wilsonPole_const_mul` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Both Wilson placements |
+| P4.h8.w14 | `DISFact.tendsto_integral_wilsonPole_conj` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Conjugate Wilson pole limit |
+| P4.h8.w10 | `DISFact.TargetSubgraph.collinearDist_nonneg` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w11 | `DISFact.TargetSubgraph.decayWeight_zero` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
+| P4.h8.w12 | `DISFact.TargetSubgraph.holder_gluon_slice` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved | Wilson pole Hölder bound from H3 |
 | P5.V.d1 | `DISFact.spacelikeQuarkTarget_legs_of_amp_ne_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.norm_spacelikeCutoff_div_le` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.mem_targetFactorEdges_of_vtx` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
@@ -1080,6 +1095,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_of_supported_sum` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.dimRegContinuity_spacelikeWitness_of_no_target_quark` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.endpointDR_sum_eq_integral_of_spacelikeWitness_group` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.tendsto_sum_limUnder_integral_of_grouped` | `DISFact/Assembly/WitnessDimRegGroup.lean` | theorem | proved | Grouped double limit |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_grouped_kernel` | `DISFact/Assembly/WitnessDimRegGroup.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.sum_endpointDR_intervals_eq_integral` | `DISFact/Assembly/WitnessDimRegGroup.lean` | theorem | proved | Endpoint grouping over common breakpoints |
 | P5.V.d1 | `DISFact.measurable_cutFactor` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.integrable_cutFactor_bounded_onShell` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.spacelikeWitness_real_cut_support` | `DISFact/Assembly/WitnessDimRegReal.lean` | theorem | proved |  |
