@@ -38,7 +38,7 @@ least two. -/
 theorem two_le_gPower_of_ne {Γ : CutGraph nf} {v w : Fin Γ.g.nV} (hvw : v ≠ w)
     (hv : 1 ≤ (Γ.g.kind v).gPower) (hw : 1 ≤ (Γ.g.kind w).gPower) : 2 ≤ Γ.g.gPower := by
   calc 2 ≤ (Γ.g.kind v).gPower + (Γ.g.kind w).gPower := by omega
-    _ = ∑ u ∈ ({v, w} : Finset _), (Γ.g.kind u).gPower := (Finset.sum_pair hvw).symm
+    _ = ∑ u ∈ ({v, w} : Finset _), (Γ.g.kind u).gPower := (Finset.sum_pair (f := fun u => (Γ.g.kind u).gPower) hvw).symm
     _ ≤ ∑ u, (Γ.g.kind u).gPower := Finset.sum_le_sum_of_subset (Finset.subset_univ _)
 
 /-- **[P4.h8.s1.z5]** Away from operator vertices, the species of a half-edge lies in the
@@ -68,9 +68,11 @@ theorem orderOne_not_ggg_ghost {Γ : CutGraph nf} (hD : Γ.IsDIS) (h1 : Γ.g.gPo
     have hfx : Γ.g.field h = .gluon ∨ Γ.g.field h = .ghost ∨ Γ.g.field h = .antighost := by
       rcases hx with hx | hx
       · have := field_mem_signature hD.wf (hD.no_pdfOp x) (by rw [hx]; rfl) hh
-        simp_all
+        simp at this
+        tauto
       · have := field_mem_signature hD.wf (hD.no_pdfOp x) (by rw [hx]; rfl) hh
-        simp_all
+        simp at this
+        tauto
     rcases orderOne_vertex_kind hD h1 b with hbt | ⟨f, hbf⟩ | ⟨f, hbf⟩ | hbf | hbf
     · exact hb hbt
     · have := field_mem_signature hD.wf (hD.no_pdfOp b) (by rw [hbf]; rfl) hpb
@@ -81,9 +83,10 @@ theorem orderOne_not_ggg_ghost {Γ : CutGraph nf} (hD : Γ.IsDIS) (h1 : Γ.g.gPo
       omega
   obtain ⟨w, f, hw, hpath⟩ := hD.photon_reach x hxt
   have hwx : w = x := by
+    clear hw
     induction hpath with
     | refl => rfl
-    | tail _ hbc ih => subst ih; exact hstep _ hbc
+    | @tail b c _ hbc ih => subst ih; exact hstep c hbc
   subst hwx
   rcases hx with hx | hx <;> simp [hx, VertexKind.photonFlavor] at hw
 
