@@ -338,4 +338,17 @@ theorem vertexLeft_chain_term (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeft
   · funext h; fin_cases h <;> simp [← GE.MomSub.comp_assoc, hc]
   · funext h; fin_cases h <;> simp [hardAttach]
 
+/-- **[R.15a.3.p3.h5zz64] Fields of `T_{0}(T_{0,3} b)` on `vertexLeft`** (from [R.15a.3.p3.h5zz63]):
+`t₂ ∈ T_{0} t₁`, `t₁ ∈ T_{0,3} b` share the pair projection (`.quark 2 1`), the K-gluon marks, the
+insertions, the kinematics, the routing, the hard coordinate, the leading-power flag and the UV
+subtractions; they differ only by `vsub 3` and `lsub` on the half-edges `2`, `4`, `6`, `9`. -/
+theorem vertexLeft_chain_fields (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeft f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
+    t₂.pairProj = t₁.pairProj ∧ t₂.gnum = t₁.gnum ∧ t₂.ins = t₁.ins ∧ t₂.kin = t₁.kin ∧
+      t₂.route = t₁.route ∧ t₂.hardPlus = t₁.hardPlus ∧ t₂.leadingPower = t₁.leadingPower ∧
+      t₂.uvSub = t₁.uvSub := by
+  obtain rfl := vertexLeft_chain_term f hb h₁ h₂
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
 end DISFact
