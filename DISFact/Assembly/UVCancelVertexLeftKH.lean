@@ -226,4 +226,164 @@ theorem three_limits_of_comp_inv_deriv {F₁ F₂ : ℂ → ℝ → ℂ} (g₁ g
   three_limits_of_comp_inv g₁ g₂ (fun ε _ => deriv (g₁ ε) 0) h₁ h₂
     (fun ε => (hd₁ ε).hasDerivAt) (fun ε => by rw [hd ε]; exact (hd₂ ε).hasDerivAt) h0
 
+namespace GE
+
+variable {nf : ℕ} {Γ : CutGraph nf}
+
+/-- **[R.15a.3.p3.h5zz33]** Factor-kinematics variant of `minusValue_hardMap_lfLoop`: the
+denominators of `G` use `sqD t.factorTerm` and `t.factorTerm.propMom` (B68 (A)) while the momenta
+are the hard map of `t`; same residue sum with `x = p_fac⁺ · freeSlope`, `E = −p_fac²` at `m = 0`. -/
+theorem minusValue_hardMap_lfLoop_factor (t : Term Γ) [Unique (FreeLoop t)]
+    (hv : virtFree t = fun _ => true) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (e : Bool) (η : ℝ) (hη : 0 < η)
+    {k : Fin Γ.g.loops} {i : Fin (cutReps (Γ := Γ)).length} (hk : t.hardPlus = some k)
+    (hi : hardCut t k = some i)
+    (hfree : ∀ (i : Fin (cutReps (Γ := Γ)).length) (j : Fin Γ.g.loops), cutLoop t j = false →
+      t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j = 0)
+    (hlsub : ∀ j', cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j : ℝ) *
+        (t.lsub ((cutReps (Γ := Γ)).get i) j j').minus = 0)
+    {n : ℕ} (hs : Fin n → Fin Γ.g.nH) (G : HardSplit Γ → ℂ) (P : ℂ[X])
+    (hG : ∀ m : FreeLoop t → ℝ, G ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, e⟩ =
+      P.eval ((m default : ℝ) : ℂ) / ∏ j, Model.SM.feynmanDenom true
+        (sqD t.factorTerm ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, e⟩ (hs j)) η)
+    (hx : ∀ j, (t.factorTerm.propMom (hs j) (hardMap t dir lsq ℓ 0).1).plus *
+      freeSlope t (hs j) (default : FreeLoop t).1 ≠ 0)
+    (hinj : Function.Injective fun j => LF.lfPole
+      ((t.factorTerm.propMom (hs j) (hardMap t dir lsq ℓ 0).1).plus *
+        freeSlope t (hs j) (default : FreeLoop t).1)
+      0 (-(sqD t.factorTerm ⟨dir, (hardMap t dir lsq ℓ 0).1, lsq, e⟩ (hs j)).re) η)
+    (hdeg : P.natDegree + 1 ≤ n) :
+    LF.minusValue (virtFree t) (fun m : FreeLoop t → ℝ =>
+        ((hardMap t dir lsq ℓ m).2 : ℂ) * G ⟨dir, (hardMap t dir lsq ℓ m).1, lsq, e⟩) =
+      (∏ j, (2 * (((t.factorTerm.propMom (hs j) (hardMap t dir lsq ℓ 0).1).plus *
+          freeSlope t (hs j) (default : FreeLoop t).1 : ℝ) : ℂ)))⁻¹ *
+        (2 * Real.pi * Complex.I * ∑ j ∈ Finset.univ.filter (fun j =>
+            (t.factorTerm.propMom (hs j) (hardMap t dir lsq ℓ 0).1).plus *
+              freeSlope t (hs j) (default : FreeLoop t).1 < 0),
+          LF.residue (fun j => LF.lfPole
+            ((t.factorTerm.propMom (hs j) (hardMap t dir lsq ℓ 0).1).plus *
+              freeSlope t (hs j) (default : FreeLoop t).1)
+            0 (-(sqD t.factorTerm ⟨dir, (hardMap t dir lsq ℓ 0).1, lsq, e⟩ (hs j)).re) η)
+            (Polynomial.C (((hardMap t dir lsq ℓ 0).2 : ℝ) : ℂ) * P) j) := by
+  set x : Fin n → ℝ := fun j => (t.factorTerm.propMom (hs j) (hardMap t dir lsq ℓ 0).1).plus *
+    freeSlope t (hs j) (default : FreeLoop t).1 with hxdef
+  set E : Fin n → ℝ := fun j => -(sqD t.factorTerm ⟨dir, (hardMap t dir lsq ℓ 0).1, lsq, e⟩ (hs j)).re
+    with hEdef
+  have key := LF.minusValue_lfLoop (ι := FreeLoop t) x (fun _ => 0) E η hη hx hinj
+    (Polynomial.C (((hardMap t dir lsq ℓ 0).2 : ℝ) : ℂ) * P)
+    (by have := Polynomial.natDegree_C_mul_le (((hardMap t dir lsq ℓ 0).2 : ℝ) : ℂ) P; omega)
+  rw [hv, ← key]
+  congr 1
+  funext m
+  rw [hG m, hardMap_eq_freeShift t dir lsq ℓ hk hi hfree hlsub m, Polynomial.eval_mul,
+    Polynomial.eval_C, mul_div_assoc]
+  congr 2
+  letI : Unique (FreeLoop t.factorTerm) := ‹Unique (FreeLoop t)›
+  refine Finset.prod_congr rfl fun j _ => ?_
+  have h := feynmanDenom_freeShift t.factorTerm dir (hardMap t dir lsq ℓ 0).1 lsq e (hs j) η m
+  exact h
+
+/-- **[R.15a.3.p3.A6.1] Step (d)(ii), generic:** if a term with one free (virtual) loop has
+an `l_reg²`-independent hard map (`hlsq`), lines `hs` with `ltCoeff² = 1` in the factor
+kinematics, and pre-integrand `(C (α η + tt γ η) + C (β η) X)(m) / ∏ⱼ (p_{hs j}² + iη)` at the
+hard momenta, then for large `tt` its compensator input [GE.E30a] is `twoPoleG` at `1/tt`
+(h5zz33 in factor form, then `tendsto_residue_sum_twoPoleG`; the poles are distinct for every
+`η > 0` since `x₀ ≠ x₁`). -/
+theorem uvBarInput_eventually_twoPoleG (t : Term Γ) [Unique (FreeLoop t)]
+    (hv : virtFree t = fun _ => true) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) (ε : ℂ)
+    {k : Fin Γ.g.loops} {i : Fin (cutReps (Γ := Γ)).length} (hk : t.hardPlus = some k)
+    (hi : hardCut t k = some i)
+    (hfree : ∀ (i : Fin (cutReps (Γ := Γ)).length) (j : Fin Γ.g.loops), cutLoop t j = false →
+      t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j = 0)
+    (hlsub : ∀ j', cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j : ℝ) *
+        (t.lsub ((cutReps (Γ := Γ)).get i) j j').minus = 0)
+    (hlsq : ∀ (tt : ℝ) (m : FreeLoop t → ℝ),
+      hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m =
+        hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) m)
+    (hs : Fin 2 → Fin Γ.g.nH)
+    (hc : ∀ j, ltCoeff t.factorTerm (Pi.single u 1) (hs j) ^ 2 = 1)
+    (x a : Fin 2 → ℝ)
+    (hxdef : ∀ j, x j = (t.factorTerm.propMom (hs j)
+      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1).plus *
+        freeSlope t (hs j) (default : FreeLoop t).1)
+    (hadef : ∀ j, a j = -(sqD t.factorTerm ⟨Pi.single u 1,
+      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1, 0, false⟩ (hs j)).re)
+    (hx0 : x 0 ≠ 0) (hx1 : x 1 ≠ 0) (hx : x 0 ≠ x 1)
+    {α β γ : ℝ → ℂ} {α₀ β₀ γ₀ : ℂ} (hα : Tendsto α (𝓝[>] 0) (𝓝 α₀))
+    (hβ : Tendsto β (𝓝[>] 0) (𝓝 β₀)) (hγ : Tendsto γ (𝓝[>] 0) (𝓝 γ₀))
+    (hG : ∀ (tt η : ℝ), 0 < η → ∀ m : FreeLoop t → ℝ,
+      preIntegrandD t ⟨Pi.single u 1,
+          (hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).1, -tt, false⟩
+          η (4 - 2 * ε) =
+        (C (α η + tt * γ η) + C (β η) * X).eval ((m default : ℝ) : ℂ) /
+          ∏ j, Model.SM.feynmanDenom true (sqD t.factorTerm ⟨Pi.single u 1,
+            (hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).1, -tt,
+              false⟩ (hs j)) η) :
+    ∀ᶠ tt : ℝ in atTop, uvBarInput t u ℓ ε tt =
+      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+          (cutJac t (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+        ((∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹ * (2 * Real.pi * Complex.I *
+          twoPoleG (fun j => (x j : ℂ)) (fun j => (a j : ℂ))
+            ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * α₀)
+            ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * β₀)
+            ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * γ₀)
+            (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)) := by
+  set J : ℂ := (((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ)
+    with hJ
+  have hxne : ∀ j, x j ≠ 0 := fun j => by
+    fin_cases j
+    · exact hx0
+    · exact hx1
+  filter_upwards [tendsto_residue_sum_twoPoleG x a hx0 hx1 hx (hα.const_mul J) (hβ.const_mul J)
+    (hγ.const_mul J) (Finset.univ.filter fun j => x j < 0)] with tt htt
+  beta_reduce at htt
+  simp only [uvBarInput]
+  refine Tendsto.limUnder_eq (((htt.const_mul (2 * Real.pi * Complex.I)).const_mul
+    (∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹).const_mul _ |>.congr' ?_)
+  filter_upwards [self_mem_nhdsWithin] with η hη
+  have hη' : (0 : ℝ) < η := hη
+  have hdeg : (C (α η + tt * γ η) + C (β η) * X).natDegree + 1 ≤ 2 := by
+    have : (C (α η + tt * γ η) + C (β η) * X).natDegree ≤ 1 :=
+      (natDegree_add_le _ _).trans (max_le ((natDegree_C _).le.trans zero_le_one)
+        ((natDegree_C_mul_le _ _).trans natDegree_X_le))
+    omega
+  have hinj : Function.Injective fun j => LF.lfPole
+      ((t.factorTerm.propMom (hs j)
+        (hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) 0).1).plus *
+        freeSlope t (hs j) (default : FreeLoop t).1)
+      0 (-(sqD t.factorTerm ⟨Pi.single u 1,
+        (hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) 0).1, -tt,
+          false⟩ (hs j)).re) η := by
+    intro j j' hjj
+    have him := congrArg Complex.im hjj
+    simp only [LF.lfPole_im, hlsq, ← hxdef] at him
+    have h2 : ∀ j, 2 * x j ≠ 0 := fun j => mul_ne_zero two_ne_zero (hxne j)
+    rw [div_eq_div_iff (h2 j) (h2 j')] at him
+    have h3 := mul_left_cancel₀ (neg_ne_zero.mpr hη'.ne') him
+    have hxj : x j = x j' := by linarith
+    fin_cases j <;> fin_cases j'
+    · rfl
+    · exact absurd hxj hx
+    · exact absurd hxj.symm hx
+    · rfl
+  have key := minusValue_hardMap_lfLoop_factor t hv (Pi.single u 1) (-tt)
+    (Function.update ℓ u ((ℓ u).1, 0)) false η hη' hk hi hfree hlsub hs
+    (fun s => preIntegrandD t s η (4 - 2 * ε)) (C (α η + tt * γ η) + C (β η) * X)
+    (hG tt η hη') (fun j => by rw [hlsq, ← hxdef]; exact hxne j) hinj hdeg
+  beta_reduce at key
+  rw [key]
+  have hE : ∀ j, -(sqD t.factorTerm ⟨Pi.single u 1,
+      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1, -tt, false⟩
+        (hs j)).re = a j + tt := fun j => by
+    rw [neg_sqD_re_neg_lsq _ _ _ _ _ _ (hc j), hadef]
+  have hP : C J * (C (α η + tt * γ η) + C (β η) * X) =
+      C (J * α η + tt * (J * γ η)) + C (J * β η) * X := by
+    simp only [C_mul, C_add]
+    ring
+  simp only [hlsq, ← hxdef, hE, ← hJ, hP]
+
+end GE
+
 end DISFact
