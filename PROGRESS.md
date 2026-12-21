@@ -447,7 +447,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7 | `DISFact.sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h7.h94 | `DISFact.tendsto_sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h8.h16 | `DISFact.tendsto_sum_regionTermValue_one_of_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.h8.s1.z | `DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Order-one DIS graphs outside the cut-adjacent classes |
+| P4.h8.s1.z7 | `DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Target-only insertions vanish |
+| P4.h8.s1.z | `DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Order-one DIS graphs outside the cut-adjacent classes |
 | P4.h8.s1 | `DISFact.sum_regionTermValue_one_eq_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | DIS-side classification at order one |
 | P4.h8.s2 | `DISFact.sum_born_pdfBare_one_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF-side classification at order one |
 | P4.h8.s3 | `DISFact.sum_regionTermValue_adjacent_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Family matching at order one |
@@ -596,7 +597,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.m8 | `DISFact.partonOptionEquiv` | `DISFact/Assembly/OrderOneClassify.lean` | def | def |  |
 | P4.h8.s2.m9 | `DISFact.sum_parton_eq` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
 | P4.h8.s2.z | `DISFact.pdfGraphValue_one_eq_zero_of_not_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) Order-one PDF graphs outside the one-emission classes |
-| P4.h8.s2.m10 | `DISFact.sum_pdfGraphs_one_eq_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
+| P4.h8.s2.m11 | `DISFact.sum_eq_sum_sum_of_disjoint_of_zero` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
+| P4.h8.s2.m10 | `DISFact.sum_pdfGraphs_one_eq_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
+| P4.h8.s1.z1 | `DISFact.IsTargetOnlyInsertion` | `DISFact/Assembly/OrderOneTargetOnly.lean` | def | def | Target-only insertion |
+| P4.h8.s1.z3 | `DISFact.orderOne_vertex_kind` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
+| P4.h8.s1.z4 | `DISFact.two_le_gPower_of_ne` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
+| P4.h8.s1.z5 | `DISFact.field_mem_signature` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
+| P4.h8.s1.z6 | `DISFact.orderOne_not_ggg_ghost` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
+| P4.h8.s1.z2 | `DISFact.isTargetOnlyInsertion_of_not_adjacent` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | sorry | (TODO) Classification of order-one DIS graphs with a region |
 | P4.h8.d1 | `DISFact.orderOneAdjacentGraph` | `DISFact/Assembly/OrderOneWard.lean` | abbrev | def |  |
 | P4.h8.d2 | `DISFact.orderOneWilsonGraph` | `DISFact/Assembly/OrderOneWard.lean` | abbrev | def |  |
 | P4.h8.h4 | `DISFact.card_orderOneAdjacentLabellings` | `DISFact/Assembly/OrderOneWard.lean` | theorem | proved |  |
