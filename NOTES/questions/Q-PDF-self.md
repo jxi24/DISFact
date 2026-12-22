@@ -7,3 +7,4 @@
   - (B) exclude these graphs in `IsPDF`, as in DIS (changes an approved definition).
   This must be settled again BEFORE anyone extends the PDF chains [GE.E32] (open part of B85 (A)): an extension that
   covers these graphs would break s2.z7/s2.z8 and double count.
+  *Superseded (project lead, 2026-12-22, Q-TLEG): these graphs are excluded from `IsPDF`.*

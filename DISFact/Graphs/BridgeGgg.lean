@@ -8,7 +8,7 @@ four-dimensional [GE.E13], in the form of [R.15c.1.h138]–[R.15c.1.h178]:
 * [GE.15.g4]: colour × spin split of [GE.E13] with three-gluon vertices, and the reduction of the
   bridge to a Dirac identity (whole scope of [GE.E24g1]);
 * [GE.15.g5]: the three-gluon Lorentz part contracted with the inner gluon line is the same on both
-  sides, except for the covariant gauge term at `ξ ≠ 1` (B89);
+  sides, for every `ξ` (B89 (A));
 * [GE.15.g6]: the Dirac identity for one target-fed three-gluon vertex.
 -/
 

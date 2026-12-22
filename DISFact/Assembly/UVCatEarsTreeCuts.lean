@@ -62,6 +62,8 @@ theorem catEarsFG_cut_swap_mem_disGraphs (f g : Fin nf) :
     target_cut := by
       intro v hv s; fin_cases v <;> simp at hv
       cases s; exacts [⟨0, rfl, rfl⟩, ⟨2, rfl, rfl⟩]
+    no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK] at hv
     photon_reach := by
       intro v hv; fin_cases v
       · simp at hv

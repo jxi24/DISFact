@@ -184,16 +184,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.c4 | `DISFact.CtGraphs.ctQuarkRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Handbag with the quark counterterm on the right target line |
 | R.15a.3.c5 | `DISFact.CtGraphs.ctCurrentLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c6 | `DISFact.CtGraphs.ctCurrentRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
-| R.15a.3.c7 | `DISFact.CtGraphs.ctQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
-| R.15a.3.c8 | `DISFact.CtGraphs.ctQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c7 | `DISFact.CtGraphs.ctQuarkLeft_isDISBase` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c8 | `DISFact.CtGraphs.ctQuarkRight_isDISBase` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c10 | `DISFact.CtGraphs.antiCtCurrentLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow left current-counterterm handbag |
 | R.15a.3.c11 | `DISFact.CtGraphs.antiCtCurrentRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow right current-counterterm handbag |
 | R.15a.3.c12 | `DISFact.CtGraphs.antiCtQuarkLeft` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow left quark-counterterm handbag |
 | R.15a.3.c13 | `DISFact.CtGraphs.antiCtQuarkRight` | `DISFact/Assembly/CtGraphs.lean` | abbrev | def | Antiquark-flow right quark-counterterm handbag |
 | R.15a.3.c14 | `DISFact.CtGraphs.antiCtCurrentLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c15 | `DISFact.CtGraphs.antiCtCurrentRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
-| R.15a.3.c16 | `DISFact.CtGraphs.antiCtQuarkLeft_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
-| R.15a.3.c17 | `DISFact.CtGraphs.antiCtQuarkRight_mem_disGraphs` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c16 | `DISFact.CtGraphs.antiCtQuarkLeft_isDISBase` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c17 | `DISFact.CtGraphs.antiCtQuarkRight_isDISBase` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
+| R.15a.3.c18 | `DISFact.CtGraphs.ctQuark_not_isDIS` | `DISFact/Assembly/CtGraphs.lean` | theorem | proved |  |
 | R.15a.3.c9 | `DISFact.CtGraphs.labellings` | `DISFact/Assembly/CtGraphs.lean` | def | def | The labellings of a counterterm handbag |
 | R.15a.3.p2f.h17 | `DISFact.CtGraphs.repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
 | R.15a.3.p2f.h18 | `DISFact.CtGraphs.HasCtLeg` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
@@ -205,11 +206,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2f.h24 | `DISFact.CtGraphs.hasCtLeg_repAll_ct` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h25 | `DISFact.CtGraphs.eq_of_hasCtLeg_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h26 | `DISFact.CtGraphs.eq_of_mem_labellings_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h32 | `DISFact.CtGraphs.curIdx` | `DISFact/Assembly/CtGraphsRegroup.lean` | def | def |  |
 | R.15a.3.p2f.h27 | `DISFact.CtGraphs.repAll_mem_disGraphs` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h28 | `DISFact.CtGraphs.hasCt_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
-| R.15a.3.p2f.h29 | `DISFact.CtGraphs.sum_filter_eq_sum_labellings_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved | Regrouping by the eight labelling classes per flavor |
+| R.15a.3.p2f.h29 | `DISFact.CtGraphs.sum_filter_eq_sum_labellings_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved | Regrouping by the four `ctCurrent` labelling classes per flavor |
 | R.15a.3.p2f.h30 | `DISFact.CtGraphs.repAll_cases` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved |  |
-| R.15a.3.p2f.h31 | `DISFact.CtGraphs.sum_filter_eq_zero_of_pairs_repAll` | `DISFact/Assembly/CtGraphsRegroup.lean` | theorem | proved | The partner pairs cancel the regrouped sum over eight classes |
 | R.15a.3.p2i.h1 | `DISFact.GE.ctOrderSum_relabel` | `DISFact/Assembly/CtHandbagRelabel.lean` | theorem | proved |  |
 | R.15a.3.p2i.h2 | `DISFact.GE.ctCoeff_relabel` | `DISFact/Assembly/CtHandbagRelabel.lean` | theorem | proved |  |
 | R.15a.3.p2i.r1.h15 | `DISFact.CutGraph.RelabelIso.hardAttach_map` | `DISFact/Assembly/CtHandbagRelabelApprox.lean` | theorem | proved |  |
@@ -347,6 +348,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.keep.h4 | `DISFact.keep_of_mem_labellings_repAll` | `DISFact/Assembly/CtKeep.lean` | theorem | proved |  |
 | R.15a.3.keep.h5 | `DISFact.keep_of_region` | `DISFact/Assembly/CtKeep.lean` | theorem | proved |  |
 | R.15a.3.keep.h6 | `DISFact.sum_filter_keep_filter` | `DISFact/Assembly/CtKeep.lean` | theorem | proved |  |
+| R.15a.3.struck | `DISFact.StruckClass` | `DISFact/Assembly/CtKeep.lean` | def | def | Struck-line class |
+| R.15a.3.struck.h1 | `(instance)` | `DISFact/Assembly/CtKeep.lean` | instance | def |  |
+| R.15a.3.struck.h2 | `DISFact.ctCurrent_not_struckClass` | `DISFact/Assembly/CtKeep.lean` | theorem | proved |  |
 | R.15c.1.h24 | `DISFact.tendsto_term_of_onShell` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | On-shell insertions are trivial |
 | R.15c.1.h25 | `DISFact.hasCt_eq_false_of_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | No counterterm vertex at `gPower ≤ 1` |
 | R.15c.1.h26 | `DISFact.tendsto_term_lowOrder` | `DISFact/Assembly/DimRegLowOrder.lean` | theorem | proved | The trivial cases at `gPower ≤ 1` |
@@ -432,10 +436,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Relabelling invariance of the counterterm handbags' values |
 | R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The partner identity |
 | R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The antiquark-flow partner identity |
-| R.15a.3.p2f | `DISFact.sum_ctGraphs_evalD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The counterterm graphs' own values and region terms cancel |
-| R.15a.3.p2e | `DISFact.sum_ctGraphs_remainderUVValueD_eq_sum_evalD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The region terms of the counterterm graphs cancel in the sum |
-| R.15a.3.p2 | `DISFact.sum_ctGraphs_remainderUVValueD_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Counterterm graphs cancel pairwise |
-| R.15a.3.p3 | `DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The UV subtractions of the graphs without counterterm vertices cancel in the limit |
+| R.15a.3.p2n | `DISFact.remainderUVValueD_eq_zero_of_lowOrder` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| R.15a.3.p2 | `DISFact.tendsto_sum_vertexClass_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Each vertex `uvSub` cancels its `ctCurrent` graph in the limit |
+| R.15a.3.p3 | `DISFact.tendsto_sum_struckClass_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the limit |
 | R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in the sum over graphs |
 | R.15a.3.E.h1 | `DISFact.sum_notKeep_remainderUVValueD_lowOrder` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The low-order case of [R.15a.3.E] |
 | R.15a.3.E.h2n | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two_catEars` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The order-two non-`Keep` UV values tend to a multiple of the two-flavour cat's-ears tree values (two-flavour form: lead decision 2026-12-22, B67 S9 fix (a)) |
@@ -448,7 +451,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7 | `DISFact.sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h7.h94 | `DISFact.tendsto_sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h8.h16 | `DISFact.tendsto_sum_regionTermValue_one_of_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.h8.s1.z7 | `DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Target-only insertions vanish |
+| P4.h8.s1.z7 | `DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Target-only insertions vanish |
 | P4.h8.s1.z | `DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Order-one DIS graphs outside the cut-adjacent classes |
 | P4.h8.s1 | `DISFact.sum_regionTermValue_one_eq_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | DIS-side classification at order one |
 | P4.h8.s2 | `DISFact.sum_born_pdfBare_one_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF-side classification at order one |
@@ -599,7 +602,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.m9 | `DISFact.sum_parton_eq` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
 | P4.h8.s2.z32 | `DISFact.pdfPreIntegrandD_eq_zero_of_gluonic` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z33 | `DISFact.pdfGraphValue_one_eq_zero_of_gluonic` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
-| P4.h8.s2.z4 | `DISFact.pdfGraphValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
+| P4.h8.s2.z4 | `DISFact.pdfGraphValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z5 | `DISFact.pdfGraphValue_one_eq_zero_of_targetSingleGluon` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z6 | `DISFact.pdfGraphValue_one_eq_zero_of_quarkTadpole` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z7 | `DISFact.pdfGraphValue_one_eq_zero_of_ggg` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
@@ -659,13 +662,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s1.z13 | `DISFact.orderOneAdjacentGraph_vtx_field_inj` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z14 | `DISFact.mem_orderOneAdjacentLabellings_of_legs` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z2 | `DISFact.isTargetOnlyInsertion_of_not_adjacent` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved | Classification of order-one DIS graphs with a region |
+| P4.h8.s1.z18 | `DISFact.not_isTargetOnlyInsertion` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.d3 | `DISFact.targetOnlyDISGraph` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | abbrev | def |  |
 | P4.h8.d4 | `DISFact.targetOnlyPDFGraph` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | abbrev | def |  |
-| P4.h8.s1.z15 | `DISFact.targetOnlyDISGraph_mem` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
 | P4.h8.s1.z16 | `DISFact.targetOnlyDISGraph_isTargetOnly` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
+| P4.h8.s1.z15 | `DISFact.targetOnlyDISGraph_not_mem` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
 | P4.h8.s1.z17 | `DISFact.targetOnlyDISGraph_region` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
-| P4.h8.s2.z34 | `DISFact.targetOnlyPDFGraph_mem` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
 | P4.h8.s2.z35 | `DISFact.targetOnlyPDFGraph_isTargetOnly` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
+| P4.h8.s2.z34 | `DISFact.targetOnlyPDFGraph_not_mem` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
 | P4.h8.s2.z36 | `DISFact.targetOnlyPDFGraph_pdfChain` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
 | P4.h8.d1 | `DISFact.orderOneAdjacentGraph` | `DISFact/Assembly/OrderOneWard.lean` | abbrev | def |  |
 | P4.h8.d2 | `DISFact.orderOneWilsonGraph` | `DISFact/Assembly/OrderOneWard.lean` | abbrev | def |  |
@@ -1062,6 +1066,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h149 | `DISFact.CtGraphs.preIntegrandD_eq_zero_of_pairChain` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2j.h150 | `DISFact.CtGraphs.termEvalD_eq_zero_of_preIntegrandD` | `DISFact/Assembly/PartnerIdentityRegions.lean` | theorem | proved |  |
 | R.15a.3.p2f.h1 | `DISFact.CutGraph.wellFormed_relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2f.h2a | `DISFact.CutGraph.IsDISBase.relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h2 | `DISFact.CutGraph.IsDIS.relabel` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h3 | `DISFact.CtGraphs.rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
 | R.15a.3.p2f.h4 | `DISFact.CtGraphs.HasVtx` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | def | def |  |
@@ -1073,11 +1078,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2f.h9a | `DISFact.CtGraphs.eq_of_hasVtx_rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h10 | `DISFact.CtGraphs.eq_of_mem_labellings` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h11 | `DISFact.CtGraphs.labellings_subset_filter` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
-| R.15a.3.p2f.h12 | `DISFact.CtGraphs.rep_mem_disGraphs` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
 | R.15a.3.p2f.h13 | `DISFact.CtGraphs.hasCt_rep` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
-| R.15a.3.p2f.h14 | `DISFact.CtGraphs.sum_filter_eq_sum_labellings` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved | Regrouping by labelling class |
 | R.15a.3.p2f.h15 | `DISFact.CtGraphs.rep_cases` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved |  |
-| R.15a.3.p2f.h16 | `DISFact.CtGraphs.sum_filter_eq_zero_of_pairs` | `DISFact/Assembly/PartnerIdentityRegroup.lean` | theorem | proved | The partner pairs cancel the regrouped sum |
 | R.15a.3.p2j.h4 | `DISFact.Matrix.rank_pos_of_entry_ne` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
 | R.15a.3.p2j.h5 | `DISFact.GE.exists_routing_of_canonical` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
 | R.15a.3.p2j.h6 | `DISFact.GE.loopCoeff_ne_zero_of_pm` | `DISFact/Assembly/PartnerIdentityRouting.lean` | theorem | proved |  |
@@ -1112,6 +1114,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d13e | `DISFact.onShellHard_of_mem_approxTerm` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | G.35s.5a | `DISFact.tendsto_uvBarInput_compensated` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | The compensator lemma for one term |
 | P0.6g | `DISFact.DR.tendsto_radialDR_radialIntegral` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Dim-reg continuity for one integrand |
+| R.15a.3.c14 | `DISFact.CtGraphs.ctCutLeft` | `DISFact/Assembly/StruckLineCheck.lean` | abbrev | def | Handbag with the quark counterterm on the cut line, left of the cut |
+| R.15a.3.c14r | `DISFact.CtGraphs.ctCutLeftRes` | `DISFact/Assembly/StruckLineCheck.lean` | def | def |  |
+| R.15a.3.c14.h1 | `DISFact.CtGraphs.coeff_two_six_ctCutLeft` | `DISFact/Assembly/StruckLineCheck.lean` | theorem | proved |  |
+| R.15a.3.c14.h2 | `DISFact.CtGraphs.struckCt_ctCutLeft` | `DISFact/Assembly/StruckLineCheck.lean` | theorem | proved |  |
+| R.15a.3.c14.h3 | `DISFact.CtGraphs.chainMatTD_ctCutLeft` | `DISFact/Assembly/StruckLineCheck.lean` | theorem | proved | First check of the sign |
+| P5.V.d2 | `DISFact.GE.limUnder_zero_fun` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.uvBarInput_eq_zero_of_preIntegrandD` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.uvRayInput_eq_zero_of_preIntegrand` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.subtracted_eq_zero_of_preIntegrand` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.uvSubValueD_radial_eq_zero_of_preIntegrandD` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.termUVValueD_radial_eq_zero_of_preIntegrandD` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
 | R.15a.3.h1 | `DISFact.remainderUVValueD_eq_of_isTop` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.h5 | `DISFact.approxTerm_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.h7 | `DISFact.radialDimReg_uvSubtraction_apply` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
@@ -1735,21 +1749,60 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.orderTwo_powerVertices_of_quarkTarget` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_order_two_of_quark` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_le_two_of_quark` | `DISFact/Assembly/WitnessQuarkClassify.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.loopCoeff_step` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.sum_gluon` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.loopCoeff_cases` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved | Routing of the six orderings |
+| P5.V.d2 | `DISFact.HasQuarkOrder.exists_legs` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.uvSubsOf_eq_nil_of_gluon_cut` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved | No UV subtraction on the real cuts |
+| P5.V.d2 | `DISFact.HasQuarkOrder.loops_eq_two` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.hardDirs_two_loops` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.hardDirs_eq_singleton` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved | One hard direction |
+| P5.V.d2 | `DISFact.HasQuarkOrder.gluon_isCut_iff` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.QuarkLineOrder.CutSides` | `DISFact/Assembly/WitnessQuarkCuts.lean` | def | def | Sides of the vertices |
+| P5.V.d2 | `DISFact.HasQuarkOrder.cut_sides` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved | Cuts of the six orderings |
+| P5.V.d2 | `DISFact.HasQuarkOrder.uvSubsOf_eq_nil_of_ladder` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_quarkLoop` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_le_two_of_orders` | `DISFact/Assembly/WitnessQuarkCuts.lean` | theorem | proved | The witness clause for `k ≤ 2` from the six quark-line orderings |
+| P5.V.d2 | `DISFact.PairQuark` | `DISFact/Assembly/WitnessQuarkLoop.lean` | def | def |  |
+| P5.V.d2 | `DISFact.approxTerm_pairQuark` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.regionRemainderExpr_pairProj_quark_orderTwo` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved | Placement of the pair projections |
+| P5.V.d2 | `DISFact.quarkLike_of_mem_pairEdges` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.sum_quarkLoop_eq_zero` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.preIntegrand_eq_zero_of_quarkLoop` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.vtx_notMem_of_mem_walkQuark` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.openChain_eq_none_of_closed` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.openChains_eq_none_of_closed` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.preIntegrandD_eq_zero_of_closed` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.termEvalD_sub_termUVValueD_eq_zero_of_preIntegrandD` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.supportedTerms_pdf_none` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_tadpole'` | `DISFact/Assembly/WitnessQuarkLoop.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.QuarkLineOrder` | `DISFact/Assembly/WitnessQuarkOrder.lean` | inductive | def | Orderings along the target quark line |
+| P5.V.d2 | `(instance)` | `DISFact/Assembly/WitnessQuarkOrder.lean` | instance | def |  |
+| P5.V.d2 | `DISFact.QuarkLineOrder.word` | `DISFact/Assembly/WitnessQuarkOrder.lean` | def | def |  |
+| P5.V.d2 | `DISFact.QuarkLineOrder.map_word` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.quarkLine_perm_cases` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.QuarkStep` | `DISFact/Assembly/WitnessQuarkOrder.lean` | def | def | One step along the fermion flow |
+| P5.V.d2 | `DISFact.QuarkLineVertices` | `DISFact/Assembly/WitnessQuarkOrder.lean` | structure | def | Local structure |
+| P5.V.d2 | `DISFact.exists_quarkLineVertices` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder` | `DISFact/Assembly/WitnessQuarkOrder.lean` | structure | def | Quark-line ordering of a graph |
+| P5.V.d2 | `DISFact.QuarkLineVertices.gluon_pair` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.QuarkLineVertices.swap_gluon` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.QuarkLineVertices.swap_photon` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkLoop` | `DISFact/Assembly/WitnessQuarkOrder.lean` | def | def |  |
+| P5.V.d2 | `DISFact.orderTwo_quarkOrder_or_loop` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved | Completeness of the list of orderings |
+| P5.V.d2 | `DISFact.HasQuarkOrder.qCoeff_step` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.onShellInsertion_of_struck` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved | Virtual cuts of the struck-line self-energy are on-shell insertions |
+| P5.V.d2 | `DISFact.HasQuarkOrder.termEval_eq_struckEval_of_struck` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.openChain_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.openChains_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.pairChain_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.preIntegrandD_eq_zero_of_gluonic` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
-| P5.V.d2 | `DISFact.GE.limUnder_zero_fun` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
-| P5.V.d2 | `DISFact.GE.uvBarInput_eq_zero_of_preIntegrandD` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
-| P5.V.d2 | `DISFact.GE.uvRayInput_eq_zero_of_preIntegrand` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
-| P5.V.d2 | `DISFact.GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.two_le_count_of_ne` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.findField_isSome_of_card` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.gPower_ne_zero_of_gluon` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.exists_third` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.kind_eq_ghost_of_antighost` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.tadpole_structure` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved | Tadpole structure |
-| P5.V.d2 | `DISFact.uvSubValueD_radial_eq_zero_of_preIntegrandD` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.termEvalD_sub_termUVValueD_eq_zero_of_gluonic` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_terms_zero` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_of_hasCt` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
@@ -3010,7 +3063,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.g8 | `DISFact.GE.GggShape.sum_photon` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
 | GE.15.g8 | `DISFact.GE.fval0_flatMap` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
 | GE.15.g8 | `DISFact.GE.isCut_pair` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
-| GE.15.g8 | `DISFact.GE.InnerGauge` | `DISFact/Graphs/BridgeGggFour.lean` | def | def | Gauge condition on the inner gluon line |
 | GE.15.g8 | `DISFact.GE.GggShape.chainMatGD_four` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | Flat side of the Dirac identity |
 | GE.15.g8 | `DISFact.GE.GggShape.diracSumG_eq` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | The Dirac identity |
 | GE.15.g8 | `DISFact.GE.preIntegrandGD_four_eq` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | The `d = 4` bridge for one target-fed three-gluon vertex |
@@ -3027,7 +3079,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.g5 | `DISFact.GE.goodTerm_gluonTermsD` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
 | GE.15.g5 | `DISFact.GE.transverse_tensor` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
 | GE.15.g5 | `DISFact.GE.sum_endTensor_gluonTermsD` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved | The gluon terms [GE.E23a] at the tree split sum to the four-dimensional line numerator [GE.E10b] |
-| GE.15.g5 | `DISFact.GE.sum_endTensor_sub_gluonLineNum` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved | The gauge-term mismatch at `ξ ≠ 1` |
 | GE.15.g7 | `DISFact.GE.GggShape.prod_lines` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
 | GE.15.g7 | `DISFact.GE.GggShape.prod_vertices` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
 | GE.15.g7 | `DISFact.GE.GggShape.fibreSum` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved | Graph side of the Dirac identity |
@@ -3035,6 +3086,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.g7 | `DISFact.GE.gggEntryD_tgt` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
 | GE.15.g7 | `DISFact.GE.gggLorentzD_congr` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
 | GE.15.g7 | `DISFact.GE.GggShape.gggEntryD_inner` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved | The inner gluon entry after the contraction [GE.E24g2] |
+| GE.15.g10 | `DISFact.GE.openChainG_facts` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.quark_slots_of_kind` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.nextQuark_of_mem_zip` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.walkQuark_nodup_of_inj` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.exists_third_of_filter` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.injective_of_nodup_three` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.isSpinful_of_quarkLike` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.isSpinful_of_gluon` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.eq_or_pair_of_min_eq` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.exists_gggShape` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved | The shape [GE.15.g6] from `IsDIS` |
+| GE.15.g10 | `DISFact.GE.preIntegrandGD_four_eq_of_isDIS` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved | The `d = 4` bridge for DIS graphs with one target-fed three-gluon vertex |
 | R.15c.1.h152 | `DISFact.GE.fval0` | `DISFact/Graphs/BridgeLine.lean` | def | def | Four-dimensional value of a flat line at `l̸_T = 0` |
 | R.15c.1.h152 | `DISFact.GE.wordEnv_zero_of_ltCount` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
 | R.15c.1.h153 | `DISFact.GE.fval0_filter` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
@@ -3183,8 +3245,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.18 | `DISFact.CutGraph.IsCut` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.21a | `DISFact.CutGraph.IsCutEikonal` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.19 | `DISFact.CutGraph.cutSpeciesOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Cut species |
+| G.20c1 | `DISFact.CutGraph.LegVertexOK` | `DISFact/Graphs/CutGraph.lean` | def | def | Vertices that a target-leg correction may contain |
+| G.20c2 | `DISFact.CutGraph.IsTargetLegCorrection` | `DISFact/Graphs/CutGraph.lean` | structure | def | Correction on a single target leg |
+| G.20c | `DISFact.CutGraph.NoTargetLegCorrection` | `DISFact/Graphs/CutGraph.lean` | def | def | No correction on a single target leg |
+| G.20c6 | `DISFact.CutGraph.isTargetLegCorrection_singleton` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.20c3 | `DISFact.CutGraph.noTargetLegCorrection_of_forall` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.20c4 | `DISFact.CutGraph.noTargetLegCorrection_of_two_lines` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.20c5 | `DISFact.CutGraph.noTargetLegCorrection_of_rung` | `DISFact/Graphs/CutGraph.lean` | theorem | proved |  |
+| G.20d | `DISFact.CutGraph.IsDISBase` | `DISFact/Graphs/CutGraph.lean` | structure | def | The clauses of [G.20] before Q-TLEG |
 | G.20 | `DISFact.CutGraph.IsDIS` | `DISFact/Graphs/CutGraph.lean` | structure | def | DIS cut graph |
-| G.21b | `DISFact.CutGraph.WilsonStep` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
+| G.20 | `DISFact.CutGraph.WilsonStep` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.21c | `DISFact.CutGraph.OnWilsonPath` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
 | G.21 | `DISFact.CutGraph.IsPDF` | `DISFact/Graphs/CutGraph.lean` | structure | def | PDF cut graph for parton `a` |
 | G.21 | `DISFact.CutGraph.targetVertex` | `DISFact/Graphs/CutGraph.lean` | def | def |  |
@@ -3432,7 +3502,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.7.w1 | `DISFact.GE.MomentumRouting.orientWilson` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7.w2 | `DISFact.GE.Canon.hasCutWilson_eq_false_of_isDIS` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7 | `DISFact.GE.routing` | `DISFact/Graphs/GraphExpr.lean` | def | def | The routing used by the graph values |
-| GE.7u | `DISFact.GE.routing_qAvoids_regionUnion` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Q-I6: `q` avoids every collinear subgraph |
+| GE.7u | `DISFact.GE.routing_qAvoids_regionUnion_base` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Q-I6: `q` avoids every collinear subgraph |
+| GE.7u | `DISFact.GE.routing_qAvoids_regionUnion` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7v | `DISFact.GE.routing_qAvoids` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Q-I6 for every region |
 | GE.8 | `DISFact.GE.lineMomentum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line momentum |
 | GE.8a | `DISFact.GE.lineMomentum_coord` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
@@ -3452,8 +3523,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.11d | `DISFact.GE.PairProj` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Collinear pair projection |
 | GE.11e | `DISFact.GE.UVKind` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Kind of a one-loop UV-divergent subgraph |
 | GE.11f | `DISFact.GE.UVSub` | `DISFact/Graphs/GraphExpr.lean` | structure | def | An option (iii′) UV subtraction |
+| GE.11g | `DISFact.GE.LineRes` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Residue rule of a quark line |
 | GE.12 | `DISFact.GE.Term` | `DISFact/Graphs/GraphExpr.lean` | structure | def | A factorized term |
 | GE.12a | `DISFact.GE.Term.base` | `DISFact/Graphs/GraphExpr.lean` | def | def | The unmodified term |
+| GE.12a | `DISFact.GE.Term.withRes` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.12.h1 | `DISFact.GE.Term.factorTerm` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.12.h2 | `DISFact.GE.Term.vertexMom` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.12c | `DISFact.GE.Term.propMom` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momentum of the propagator |
@@ -3633,6 +3706,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E27g | `DISFact.GE.hardShape` | `DISFact/Graphs/GraphExpr.lean` | def | def | The shape of a routing |
 | GE.E27h | `DISFact.GE.hardShape_of_hardDirs` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E27b | `DISFact.GE.onShellInsertion` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell insertion |
+| GE.E27q | `DISFact.GE.struckLines` | `DISFact/Graphs/GraphExpr.lean` | def | def | Struck lines of an on-shell insertion |
+| GE.E27r | `DISFact.GE.struckCt` | `DISFact/Graphs/GraphExpr.lean` | def | def | Residue term of a cut-line `ctQuark` graph |
+| GE.E27s | `DISFact.GE.struckSE` | `DISFact/Graphs/GraphExpr.lean` | def | def | Residue term of a struck-line self-energy |
 | GE.8b | `DISFact.GE.lineMomentum_minus` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.8c | `DISFact.GE.lineMomentum_plus_perp` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E28d | `DISFact.GE.sum_dite_mem_nodup` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
@@ -3652,6 +3728,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E30b | `DISFact.GE.uvBarPoint` | `DISFact/Graphs/GraphExpr.lean` | def | def | Pointwise input of the split angle average |
 | GE.E30c | `DISFact.GE.uvBarShell` | `DISFact/Graphs/GraphExpr.lean` | def | def | Shell average |
 | GE.E30a | `DISFact.GE.uvBarInput` | `DISFact/Graphs/GraphExpr.lean` | def | def | Input `Fbar` of the compensator |
+| GE.14r | `DISFact.GE.struckEval` | `DISFact/Graphs/GraphExpr.lean` | def | def | 4-d value of an on-shell insertion |
 | GE.14 | `DISFact.GE.termEval` | `DISFact/Graphs/GraphExpr.lean` | def | def | TODO-def (partial). Four-dimensional evaluation of one term |
 | GE.E29b | `DISFact.GE.breakpoints` | `DISFact/Graphs/GraphExpr.lean` | def | def | Light-front breakpoints |
 | GE.E29c | `DISFact.GE.withHard` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop momenta |
@@ -3662,6 +3739,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E29i | `DISFact.GE.onShellHardPlusIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The on-shell hard loop's `l⁺` integrand |
 | GE.E29j | `DISFact.GE.onShellHardPlusIntegrand_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E29d | `DISFact.GE.hardValue` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's dim-reg integral |
+| GE.15r | `DISFact.GE.struckValueD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg value of an on-shell insertion |
 | GE.15d | `DISFact.GE.termEvalDBare` | `DISFact/Graphs/GraphExpr.lean` | def | def | The value of [GE.15] without the PDF-counterterm branch |
 | GE.18 | `DISFact.GE.disKin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Kinematic data of a DIS graph value |
 | GE.19a | `DISFact.GE.uvSubsOf` | `DISFact/Graphs/GraphExpr.lean` | def | def | The one-loop UV-divergent subgraphs |
@@ -4079,6 +4157,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.37.E30 | `DISFact.PartonicEval.disTwoBody` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E31 | `DISFact.PartonicEval.virtualLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E32 | `DISFact.PartonicEval.disEndpoint` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
+| G.37.E32r | `DISFact.PartonicEval.disCutCt` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.37.E33 | `DISFact.PartonicEval.disOneLoop` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E3 | `DISFact.PartonicEval.pdfCutLine` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
 | G.38.E4 | `DISFact.PartonicEval.quarkPDFNumerator` | `DISFact/Graphs/PartonicEval.lean` | def | def |  |
@@ -4293,6 +4372,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h131 | `DISFact.GE.sum_photonWeight_mul` | `DISFact/Graphs/RegionMatPoly.lean` | theorem | proved | Photon layer of [GE.E13] |
 | GE.E33y | `DISFact.CutGraph.relabel` | `DISFact/Graphs/RelabelValue.lean` | def | def | Relabelling of a cut graph |
 | GE.E33ab.h8 | `DISFact.CutGraph.halfEdgesAt_relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| G.20c7 | `DISFact.CutGraph.NoTargetLegCorrection.relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.h2 | `DISFact.CutGraph.IsPDF.relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.h3 | `DISFact.CutGraph.gPower_relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33z | `DISFact.GE.pdfTreeLabellings` | `DISFact/Graphs/RelabelValue.lean` | def | def | The labellings of the tree PDF graph |
@@ -4359,6 +4439,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H.C1 | `DISFact.FR.pair` | `DISFact/Graphs/Splitting.lean` | def | def | Pairing of a coefficient function with a test function |
 | H.C2 | `DISFact.FR.pair_ofIntegrable` | `DISFact/Graphs/Splitting.lean` | theorem | proved | A function as a plus distribution plus its integral times `δ(1 − z)` |
 | H.C3 | `DISFact.FR.integral_one_sub_cpow` | `DISFact/Graphs/Splitting.lean` | theorem | proved | The soft factor |
+| GE.12r | `DISFact.GE.Term.withRes_self` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.E27q | `DISFact.GE.struckLines_of_gPower_ne` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.E27r | `DISFact.GE.struckCt_of_gPower_ne` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.E27s | `DISFact.GE.struckSE_of_gPower_ne` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.E27r | `DISFact.GE.struckCt_eq_withRes` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.E27s | `DISFact.GE.struckSE_eq_withRes` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.E27r | `DISFact.GE.struckCt_of_hasCt_eq_false` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.E27r | `DISFact.GE.struckCt_eq_none_of_forall` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.14r | `DISFact.GE.struckEval_of_none` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.14r | `DISFact.GE.struckEval_of_hasCt` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.15r | `DISFact.GE.struckValueD_of_none` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.14r | `DISFact.GE.struckEval_eq_zero_of_inner` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.15r | `DISFact.GE.struckValueD_eq_zero_of_termEvalDAt` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
+| GE.15r | `DISFact.GE.struckValueD_eq_zero_of_preIntegrandD` | `DISFact/Graphs/StruckLine.lean` | theorem | proved |  |
 | GE.15.tg1 | `DISFact.GE.chainMatTD_of_tgtGluonReps_nil` | `DISFact/Graphs/TargetGluonD.lean` | theorem | proved |  |
 | GE.15.tg0 | `DISFact.GE.tgGluonGraph` | `DISFact/Graphs/TargetGluonD.lean` | abbrev | def | A `k = 1` target-gluon graph |
 | GE.15.tg2 | `DISFact.GE.openChain_tgGluonGraph` | `DISFact/Graphs/TargetGluonD.lean` | theorem | proved |  |
@@ -4627,6 +4721,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H4.d2 | `DISFact.accuracyWeight` | `DISFact/Regions/Hypotheses.lean` | def | def | Accuracy weight |
 | H4 | `DISFact.LeadingRegions.InclusiveDIS` | `DISFact/Regions/Hypotheses.lean` | structure | def | Leading regions and power counting |
 | R.15a.d1a | `DISFact.uvSubValueD` | `DISFact/Regions/Hypotheses.lean` | def | def | Dim-reg value of one UV subtraction of a term |
+| R.15a.d1r | `DISFact.struckUVValueD` | `DISFact/Regions/Hypotheses.lean` | def | def | Dim-reg value of the UV subtractions of a struck-line self-energy |
 | R.15a.d1b | `DISFact.termUVValueD` | `DISFact/Regions/Hypotheses.lean` | def | def | Dim-reg value of the UV subtractions of a term |
 | R.15a.d1 | `DISFact.remainderUVValueD` | `DISFact/Regions/Hypotheses.lean` | def | def | Dim-reg value of the UV subtractions of a remainder |
 | R.15a.d2 | `DISFact.remainderValueDExt` | `DISFact/Regions/Hypotheses.lean` | def | def | Dim-reg value of the `d`-extended remainder |
@@ -4698,11 +4793,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.D9 | `DISFact.CutGraph.exists_boundary_step` | `DISFact/Regions/RegionDec.lean` | theorem | proved | Boundary step |
 | RG.D10 | `DISFact.CutGraph.Adj` | `DISFact/Regions/RegionDec.lean` | def | def | Adjacency |
 | RG.D10a | `DISFact.CutGraph.Inner` | `DISFact/Regions/RegionDec.lean` | def | def | Inner vertex |
-| RG.D11 | `DISFact.CutGraph.IsDIS.one_le_gPower_of_inner` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
-| RG.D12 | `DISFact.CutGraph.IsDIS.not_three_inner` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
+| RG.D11 | `DISFact.CutGraph.IsDISBase.one_le_gPower_of_inner` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
+| RG.D12 | `DISFact.CutGraph.IsDISBase.not_three_inner` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
 | RG.D12a | `DISFact.CutGraph.isQuarkLike_of_photon` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
 | RG.D13 | `DISFact.CutGraph.Region.not_adj_photon_other_side` | `DISFact/Regions/RegionDec.lean` | theorem | proved |  |
-| RG.D14 | `DISFact.CutGraph.IsDIS.photon_path_avoids` | `DISFact/Regions/RegionDec.lean` | theorem | proved | Q-I6 path lemma |
+| RG.D14 | `DISFact.CutGraph.IsDISBase.photon_path_avoids` | `DISFact/Regions/RegionDec.lean` | theorem | proved | Q-I6 path lemma |
 | RG.D15 | `DISFact.CutGraph.exists_walk_flow` | `DISFact/Regions/RegionDec.lean` | theorem | proved | A walk carries a unit flow |
 | H3.d7 | `DISFact.TargetSubgraph.mulMomWeight` | `DISFact/Regions/SpacelikeWitness.lean` | def | def | Target with a momentum-dependent weight |
 | H3.3.a | `DISFact.le_max_mul_rpow_mul_of_le` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Lowering a Hölder exponent |
@@ -4723,18 +4818,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | H3.1.i | `DISFact.spacelikeQuarkTarget_leg_spacelike` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Every leg on the support of the spacelike witness is spacelike |
 | H3.1.j | `DISFact.spacelikeQuarkTarget_treeQuarkDensity` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | The spacelike witness has a nonzero tree-level quark density |
 | H3.1.k | `DISFact.exists_collinearScaling_spacelike_quarkDensity_ne_zero` | `DISFact/Regions/SpacelikeWitness.lean` | theorem | proved | Spacelike witness, summary |
-| RG.T1 | `DISFact.CutGraph.IsDIS.field_mem_sig` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
-| RG.T2 | `DISFact.CutGraph.IsDIS.card_le_count` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
+| RG.T1 | `DISFact.CutGraph.IsDISBase.field_mem_sig` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
+| RG.T2 | `DISFact.CutGraph.IsDISBase.card_le_count` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
 | RG.T3 | `DISFact.CutGraph.gPower_add_le` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
-| RG.T4 | `DISFact.CutGraph.IsDIS.exists_step_of_inner` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
-| RG.T5 | `DISFact.CutGraph.IsDIS.exists_inner_quark` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
-| RG.T6 | `DISFact.CutGraph.IsDIS.inner_of_gluon_leg` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
-| RG.T6a | `DISFact.CutGraph.IsDIS.leg_ne_eikonal` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
-| RG.T7a | `DISFact.CutGraph.IsDIS.no_three_gluon_legs_aux` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
-| RG.T7 | `DISFact.CutGraph.IsDIS.no_three_gluon_legs` | `DISFact/Regions/TargetTop.lean` | theorem | proved | At `gPower ≤ 2` the target has at most two gluon legs |
-| RG.T8 | `DISFact.CutGraph.IsDIS.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region given a region and the hard-part clause [RG.5a] |
-| RG.T9 | `DISFact.CutGraph.IsDIS.exists_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | The target vertex |
-| RG.T10 | `DISFact.CutGraph.IsDIS.exists_top_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | B32 (g): the top region is target-only, with one parton per side |
+| RG.T4 | `DISFact.CutGraph.IsDISBase.exists_step_of_inner` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
+| RG.T5 | `DISFact.CutGraph.IsDISBase.exists_inner_quark` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
+| RG.T6 | `DISFact.CutGraph.IsDISBase.inner_of_gluon_leg` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
+| RG.T6a | `DISFact.CutGraph.IsDISBase.leg_ne_eikonal` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
+| RG.T7a | `DISFact.CutGraph.IsDISBase.no_three_gluon_legs_aux` | `DISFact/Regions/TargetTop.lean` | theorem | proved |  |
+| RG.T7 | `DISFact.CutGraph.IsDISBase.no_three_gluon_legs` | `DISFact/Regions/TargetTop.lean` | theorem | proved | At `gPower ≤ 2` the target has at most two gluon legs |
+| RG.T8 | `DISFact.CutGraph.IsDISBase.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region given a region and the hard-part clause [RG.5a] |
+| RG.T9 | `DISFact.CutGraph.IsDISBase.exists_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | The target vertex |
+| RG.T10 | `DISFact.CutGraph.IsDISBase.exists_top_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | B32 (g): the top region is target-only, with one parton per side |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
 | H2.d3 | `DISFact.MSbarScheme.pdfBare` | `DISFact/Renorm/Hypotheses.lean` | def | def | Bare PDF at `g_s` power `k` |

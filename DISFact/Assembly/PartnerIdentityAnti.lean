@@ -150,8 +150,7 @@ theorem routing_antiCtCurrentRight (f : Fin nf) :
 in its DIS routing. -/
 theorem routing_antiCtQuarkLeft (f : Fin nf) :
     ∃ R, routing (antiCtQuarkLeft f) = some R ∧ hardShape R = .tree := by
-  have hD := antiCtQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := antiCtQuarkLeft_isDISBase f
   obtain ⟨R, hR⟩ := exists_routing_of_canonical (antiCtQuarkLeft f) rfl
     (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
   refine ⟨R, hR, hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl (fun j => ?_)⟩
@@ -162,8 +161,7 @@ theorem routing_antiCtQuarkLeft (f : Fin nf) :
 in its DIS routing. -/
 theorem routing_antiCtQuarkRight (f : Fin nf) :
     ∃ R, routing (antiCtQuarkRight f) = some R ∧ hardShape R = .tree := by
-  have hD := antiCtQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := antiCtQuarkRight_isDISBase f
   obtain ⟨R, hR⟩ := exists_routing_of_canonical (antiCtQuarkRight f) rfl
     (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
   refine ⟨R, hR, hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl (fun j => ?_)⟩
