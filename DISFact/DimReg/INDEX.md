@@ -7,8 +7,10 @@ P0.M2.18 | DISFact.DR.bubbleDerivIntegrand | BubbleDeriv.lean:26 | The `t`-deriv
 P0.M2.19 | DISFact.DR.SplitGood.smul' | BubbleDeriv.lean:34 | Scalar multiples of good integrands are good, with value `c I(f)` off a discr...
 P0.M2.20 | DISFact.DR.hasDerivAt_bubbleFam | BubbleDeriv.lean:45 | Pointwise derivative of the bubble family
 P0.M2.21 | DISFact.DR.splitDR_bubbleDerivIntegrand | BubbleDeriv.lean:101 | Linearity on the derivative integrand
-P0.M2.45 | DISFact.DR.splitDR_bubbleDerivIntegrand_eq_dilation | BubbleDeriv.lean:126 | [TODO-def] Dilation identity for the bubble
-P0.M2.22 | DISFact.DR.splitDR_hasDerivAt_bubbleFam | BubbleDeriv.lean:135 | Differentiation under the split continuation for the bubble family
+P0.M2.84 | DISFact.DR.splitDR_bubbleDerivIntegrand_eq_dilation_of_ne | BubbleDeriv.lean:123 | Dilation identity for the bubble, `p ≠ 0`
+P0.M2.85 | DISFact.DR.splitDR_bubbleDerivIntegrand_eq_dilation_zero | BubbleDeriv.lean:212 | Dilation identity for the bubble, `p = 0`
+P0.M2.45 | DISFact.DR.splitDR_bubbleDerivIntegrand_eq_dilation | BubbleDeriv.lean:244 | Dilation identity for the bubble
+P0.M2.22 | DISFact.DR.splitDR_hasDerivAt_bubbleFam | BubbleDeriv.lean:255 | Differentiation under the split continuation for the bubble family
 P0.M2.40 | DISFact.DR.splitDR_rescale_eq | BubbleDeriv2.lean:21 | Scaling at every `s`
 P0.M2.41 | DISFact.DR.splitDR_const_smul_eq | BubbleDeriv2.lean:38 | Constant multiples at every `s`
 P0.M2.42 | DISFact.DR.splitGood_propagatorProduct_one | BubbleDeriv2.lean:51 | Every propagator product in one parallel dimension is good ([P0.G4a] via [P0....
