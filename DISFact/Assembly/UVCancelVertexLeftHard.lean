@@ -106,7 +106,7 @@ set_option maxHeartbeats 1600000 in
 (`C = (i e_f)² (i g)² (i/den(p₅)) (i/den(p₂))`). -/
 theorem vertexLeft_hard_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t.ins h = 1) (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .metric [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) =
@@ -129,7 +129,7 @@ theorem vertexLeft_hard_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft 
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h5, h7] at hY
   rw [← hY, GE.flatMatD_sixteen_zero, GE.flatMatD_idx7_lT2 H hx]
@@ -143,7 +143,7 @@ set_option maxHeartbeats 1600000 in
 [R.15a.3.p3.h5zt], photon vertices `P̸`), reduced by [R.15a.3.p3.h5zr]. -/
 theorem vertexLeft_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t.ins h = 1) (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .momenta [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) =
@@ -160,7 +160,7 @@ theorem vertexLeft_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.ver
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h5, h7] at hY
   rw [← hY, GE.flatMatD_sixteen_zero, GE.flatMatD_vec7_lT2 H hx]
@@ -173,7 +173,7 @@ theorem vertexLeft_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.ver
 photon vertices `P̸`, any scheme): `E[1..5] = C P̸ p̸₇ k̸ p̸₅ P̸`, the `l̸_T` part of `k̸` drops out
 ([R.15a.3.p3.h5zp]). -/
 theorem vertexLeft_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .momenta [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
@@ -185,7 +185,7 @@ theorem vertexLeft_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h5, h7] at hY
   rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_vec5_lT1]
@@ -210,16 +210,16 @@ theorem continuousAt_hard_shape1 (c₁ c₂ c₄ p5 : ℂ) (A : Matrix (Fin 4) (
 /-- **[R.15a.3.p3.h5zz] The `η → 0` limit of the `T₁V` hard matrix** (both photon modes,
 [R.15a.3.p3.h5zo], [R.15a.3.p3.h5zv]): continuous at `η = 0` off `den(p₅) = 0`. -/
 theorem vertexLeft_hard_T1V_continuousAt (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) (hd5 : GE.sqD t H 5 ≠ 0)
     (pm : GE.PhotonMode) :
     ContinuousAt (fun η : ℝ => GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η pm [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone)) 0 := by
   cases pm
-  · simp only [vertexLeft_hard_T1V f t H _ d c k hins h5 h7]
+  · simp only [vertexLeft_hard_T1V f t H _ d c k hins hres h5 h7]
     exact continuousAt_hard_shape1 _ _ _ _ _ hd5
-  · simp only [vertexLeft_hard_T1V_momenta f t H _ d c k hins h5 h7]
+  · simp only [vertexLeft_hard_T1V_momenta f t H _ d c k hins hres h5 h7]
     exact continuousAt_hard_shape1 _ _ _ _ _ hd5
 
 /-- **[R.15a.3.p3.h5zs]** [R.15a.3.p3.h5zs] with the nonzero terms at `1, 3, 9, 11` (the order of the
@@ -268,7 +268,7 @@ hard line `E[1..7] = V(3) L(6) V L(8) V L(11) V = C n̸ p̸₆ γ^μ p̸₈ k̸ 
 (`ltCoeff 6`) and `k̸` (`ltCoeff 4`), reduced by [R.15a.3.p3.h5zq] (mirrored form). -/
 theorem antiVertexLeft_hard_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t.ins h = 1) (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .metric [1, 11, 8, 6, 3]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) =
@@ -291,7 +291,7 @@ theorem antiVertexLeft_hard_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexL
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h8, h7, FieldKind.dual] at hY
   rw [← hY, GE.flatMatD_sixteen_zero_rev, GE.flatMatD_idx7_lT2_rev H hx]
@@ -304,7 +304,7 @@ set_option maxHeartbeats 1600000 in
 /-- **[R.15a.3.p3.h5zv]** [R.15a.3.p3.h5zv] on the antiquark graph `vertexLeftQ true f`:
 `E[3..7] = C P̸ p̸₈ k̸ p̸₇ P̸` ([R.15a.3.p3.h5zp]). -/
 theorem antiVertexLeft_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .momenta [1, 11, 8, 6, 3]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
@@ -316,7 +316,7 @@ theorem antiVertexLeft_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.v
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 3 7).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h8, h7, FieldKind.dual] at hY
   rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_vec5_lT1]
@@ -354,7 +354,7 @@ set_option maxHeartbeats 1600000 in
 hard line `E[1..7] = C n̸ p̸₆ P̸ p̸₈ k̸ p̸₇ P̸` plus the `l̸_T` parts, reduced by the mirrored [R.15a.3.p3.h5zr]. -/
 theorem antiVertexLeft_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t.ins h = 1) (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .momenta [1, 11, 8, 6, 3]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) =
@@ -371,7 +371,7 @@ theorem antiVertexLeft_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h8, h7, FieldKind.dual] at hY
   rw [← hY, GE.flatMatD_sixteen_zero_rev, GE.flatMatD_vec7_lT2_rev H hx]
@@ -384,7 +384,7 @@ theorem antiVertexLeft_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs
 [R.15a.3.p3.h5zo]/[R.15a.3.p3.h5zv] in their reversed-chain form): the `T₁V` hard matrix of
 [R.15a.3.p3.h5w] is continuous at `η = 0` off `den(propMom (cond a 8 5)) = 0`. -/
 theorem vertexLeftQ_hard_T1V_continuousAt (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t H.dir (cond a 8 5) = 0) (h7 : GE.ltCoeff t H.dir 7 = 0)
     (hd5 : GE.sqD t H (cond a 8 5) ≠ 0) (pm : GE.PhotonMode) :
     ContinuousAt (fun η : ℝ => GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η pm
@@ -392,11 +392,11 @@ theorem vertexLeftQ_hard_T1V_continuousAt (a : Bool) (f : Fin th.nf) (t : GE.Ter
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) (cond a 3 1) (cond a 7 5)).foldr GE.fmul GE.fone)) 0 := by
   cases a
-  · exact vertexLeft_hard_T1V_continuousAt f t H d c k hins h5 h7 hd5 pm
+  · exact vertexLeft_hard_T1V_continuousAt f t H d c k hins hres h5 h7 hd5 pm
   cases pm
-  · simp only [cond_true, antiVertexLeft_hard_T1V f t H _ d c k hins h5 h7]
+  · simp only [cond_true, antiVertexLeft_hard_T1V f t H _ d c k hins hres h5 h7]
     exact continuousAt_hard_shape1 _ _ _ _ _ hd5
-  · simp only [cond_true, antiVertexLeft_hard_T1V_momenta f t H _ d c k hins h5 h7]
+  · simp only [cond_true, antiVertexLeft_hard_T1V_momenta f t H _ d c k hins hres h5 h7]
     exact continuousAt_hard_shape1 _ _ _ _ _ hd5
 
 end DISFact

@@ -125,7 +125,7 @@ theorem antiVertexLeftS2_hG_approx (f : Fin th.nf) (t₀ : GE.Term (CtGraphs.ver
             (antiVertexLeftDenLines f j)) η :=
   antiVertexLeftS2_hG f u.factorTerm dir lsq ℓ hk hi hfree hlsub
     (vertexLeftQ_approxTerm_freeSlope true f t₀ u hu 8 (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))) _)
-    (vertexLeftQ_approxTerm_freeSlope true f t₀ u hu 7 (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)) _) η d c₀ k ab hins h8 h7 m
+    (vertexLeftQ_approxTerm_freeSlope true f t₀ u hu 7 (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)) _) η d c₀ k ab hins hres h8 h7 m
 
 /-- **[R.15a.3.p3.h5zz50]** On the antiquark graph, loop `1` (the gluon) enters the gluon half-edge
 `4` with coefficient `1` and the quark half-edge `6` (`1 → 3`, the pair of `2`) with `+1`

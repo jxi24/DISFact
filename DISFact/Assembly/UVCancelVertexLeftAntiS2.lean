@@ -108,14 +108,14 @@ noncomputable def antiVertexLeftS2 (f : Fin th.nf) (t : GE.Term (CtGraphs.vertex
 /-- **[R.15a.3.p3.h5zz26]** [R.15a.3.p3.h5zz26] as the shape `vertexLeftS2Form`. -/
 theorem vertexLeftS2_eq_form (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (h5 : GE.ltCoeff t H.dir 5 = 0)
+    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h5 : GE.ltCoeff t H.dir 5 = 0)
     (h7 : GE.ltCoeff t H.dir 7 = 0) :
     vertexLeftS2 f t H η d c k ab =
       vertexLeftS2Form (t.kin.charge f) d c (Model.SM.feynmanDenom true (GE.sqD t H 5) η)
         (Model.SM.feynmanDenom true (GE.sqD t H 2) η) H.lsq
         (GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2) k t.kin.projectorP (t.propMom 5 H.loops)
         (t.propMom 7 H.loops) (t.propMom 2 H.loops) ab := by
-  rw [vertexLeftS2_eq f t H hx η d c k ab hins h5 h7]
+  rw [vertexLeftS2_eq f t H hx η d c k ab hins hres h5 h7]
   rfl
 
 set_option maxHeartbeats 4000000 in
@@ -126,7 +126,7 @@ is the vertexLeft shape at `(p₅, p₇, p₂) = (−p₈, p₇, −p₆)`, `(D5
 `L = ltCoeff 4 · (−ltCoeff 6)`, with no sign (traces reversed). -/
 theorem antiVertexLeftS2_eq_form (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (h8 : GE.ltCoeff t H.dir 8 = 0)
+    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h8 : GE.ltCoeff t H.dir 8 = 0)
     (h7 : GE.ltCoeff t H.dir 7 = 0) :
     antiVertexLeftS2 f t H η d c k ab =
       vertexLeftS2Form (t.kin.charge f) d c (Model.SM.feynmanDenom true (GE.sqD t H 8) η)
@@ -137,8 +137,8 @@ theorem antiVertexLeftS2_eq_form (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLe
   have hD : GE.D4.γ = DiracModel4.γ := rfl
   have h4 := fun a b c e => (trace_gamma_four_six a b c e a a).1
   have h6 := fun a b c e f g => (trace_gamma_four_six a b c e f g).2
-  rw [antiVertexLeftS2, antiVertexLeft_hard_T0T1V f t H hx η d c k hins h8 h7,
-    antiVertexLeft_hard_T0T1V_momenta f t H hx η d c k hins h8 h7]
+  rw [antiVertexLeftS2, antiVertexLeft_hard_T0T1V f t H hx η d c k hins hres h8 h7,
+    antiVertexLeft_hard_T0T1V_momenta f t H hx η d c k hins hres h8 h7]
   simp only [hP, hM, hD, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, Matrix.add_mul,
     Matrix.sub_mul, Matrix.trace_add, Matrix.trace_sub, h4, h6, trace_gamma_eight, smul_eq_mul]
   rw [vertexLeftS2Form]
@@ -155,11 +155,11 @@ theorem antiVertexLeftS2_eq_form (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLe
 ([R.15a.3.p3.h5zz14], [R.15a.3.p3.h5zz16] antiquark forms): `F − G` is
 `Σσ colour · target · (S₁ − S₂/2) · γ⁺[σ 0, σ 1]` with `antiVertexLeftS1`, `antiVertexLeftS2`. -/
 theorem antiVertexLeft_preIntegrandD_sub (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)} (hres : ∀ e, t₁.res e = none)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (hx : H.extra = false) (η : ℝ) (d c₁ c₂ : ℂ)
-    (k₁ k₂ : LC) (hins₁ : ∀ h, t₁.ins h = 1) (hins₂ : ∀ h, t₂.ins h = 1)
+    (k₁ k₂ : LC) (hins₁ : ∀ h, t₁.ins h = 1) (hres₁ : ∀ e, t₁.res e = none) (hins₂ : ∀ h, t₂.ins h = 1) (hres₂ : ∀ e, t₂.res e = none)
     (h8₁ : GE.ltCoeff t₁.factorTerm H.dir 8 = 0) (h7₁ : GE.ltCoeff t₁.factorTerm H.dir 7 = 0)
     (h8₂ : GE.ltCoeff t₂.factorTerm H.dir 8 = 0) (h7₂ : GE.ltCoeff t₂.factorTerm H.dir 7 = 0)
     (hg₁ : GE.gluonTermsD t₁.factorTerm H η 4 = [(c₁, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
@@ -178,8 +178,8 @@ theorem antiVertexLeft_preIntegrandD_sub (f : Fin th.nf)
               DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
                 (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 0) (σ 0).1)
                 (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1)) := by
-  rw [antiVertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c₁ k₁ hins₁ h8₁ h7₁ hg₁,
-    antiVertexLeft_preIntegrandD_T0T1V_scalar (hres := hres) f hb hpdf h₀ h₁ h₂ H hx η d c₂ k₂ hins₁ hins₂ h8₂ h7₂ hg₂,
+  rw [antiVertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c₁ k₁ hins₁ hres₁ h8₁ h7₁ hg₁,
+    antiVertexLeft_preIntegrandD_T0T1V_scalar f hb hpdf h₀ h₁ h₂ H hx η d c₂ k₂ hins₁ hres₁ hins₂ hres₂ h8₂ h7₂ hg₂,
     ← mul_sub, ← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   have hD : GE.D4.γ = DiracModel4.γ := rfl

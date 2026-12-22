@@ -124,7 +124,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_hardMap (f : Fin th.nf)
     rw [hsh m 4, dot_wilsonDir_lcNeg_minusShift]
   have hT := fun σ => vertexLeftQ_targetFactor_hardMap_of true f t₁ t₁ hc0 hc0 hc1 hv dir lsq ℓ hk hi hfree hlsub σ m
   have hP := antiVertexLeft_preIntegrandD_T1V_S1 f hb hpdf h₀ h₁ h₂
-    ⟨dir, (GE.hardMap t₁ dir lsq ℓ m).1, lsq, e⟩ η d _ _ hins h8 h7
+    ⟨dir, (GE.hardMap t₁ dir lsq ℓ m).1, lsq, e⟩ η d _ _ hins hres h8 h7
     (vertexLeftQ_gluonTermsD_line34_factorTerm true f h₁ hgn ⟨dir, (GE.hardMap t₁ dir lsq ℓ m).1, lsq, e⟩ η)
   rw [hP]
   dsimp only at hG ⊢
@@ -196,14 +196,14 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_hardMap (f : Fin th.nf)
     (Chain.sideConj true (-Complex.I) *
       (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ 0).1)) : ℂ)))
     (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i)
-    hins₂ h8 h7 m
+    hins₂ hres₂ h8 h7 m
   have hdot : LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ m).1)) =
       LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ 0).1)) := by
     rw [hsh m 4, dot_wilsonDir_lcNeg_minusShift]
   have hT := fun σ =>
     vertexLeftQ_targetFactor_hardMap_of true f t₁ t₂ htc0 hc0 hc1 hv dir lsq ℓ hk hi hfree hlsub σ m
-  have hP := antiVertexLeft_preIntegrandD_T0T1V_S2 (hres := hres) f hb hpdf h₀ h₁ h₂
-    ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ rfl η d _ _ hins₁ hins₂ h8 h7
+  have hP := antiVertexLeft_preIntegrandD_T0T1V_S2 f hb hpdf h₀ h₁ h₂
+    ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ rfl η d _ _ hins₁ hres₁ hins₂ hres₂ h8 h7
     (vertexLeftQ_gluonTermsD_line34_factorTerm true f h₂ hgn
       ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ η)
   rw [hP]
@@ -300,7 +300,7 @@ hypotheses of the `t₁` lemma follow from the canonical routing of `b` (`vertex
 theorem antiVertexLeft_preIntegrandD_T1V_hardMap' (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
     (hR : GE.routing (CtGraphs.vertexLeftQ true f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)]
@@ -343,6 +343,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_hardMap' (f : Fin th.nf)
     (GE.vertexLeftQ_hlsub true f t₁ hc0' hc1'
       (vertexLeftQ_approxTerm_lsub_minus true f b t₁ h₁ 7 (by simp) _ _) i)
     (fun h => by rw [approxTerm_support_ins _ b t₁ h₁]; exact hinsb h)
+    (fun e => by rw [approxTerm_support_res _ b t₁ h₁]; exact hresb e)
     (vertexLeftQ_ltCoeff_hard true f h₁ dir).1 (vertexLeftQ_ltCoeff_hard true f h₁ dir).2
     (hs 8 (by simp) _) (hs 7 (by simp) _) e η d m
 
@@ -353,7 +354,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_hardMap' (f : Fin th.nf)
 theorem antiVertexLeft_preIntegrandD_T0T1V_hardMap' (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)} (hres : ∀ e, t₁.res e = none)
     (hR : GE.routing (CtGraphs.vertexLeftQ true f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
@@ -405,7 +406,9 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_hardMap' (f : Fin th.nf)
     (GE.vertexLeftQ_hlsub true f t₂ hc0' hc1'
       (vertexLeftQ_approxTerm_lsub_minus true f t₀ t₂ h₂ 7 (by simp) _ _) i)
     (fun h => by rw [approxTerm_support_ins _ b t₁ h₁]; exact hinsb h)
+    (fun e => by rw [approxTerm_support_res _ b t₁ h₁]; exact hresb e)
     (fun h => by rw [approxTerm_support_ins _ t₀ t₂ h₂, approxTerm_support_ins _ b t₀ h₀]; exact hinsb h)
+    (fun e => by rw [approxTerm_support_res _ t₀ t₂ h₂, approxTerm_support_res _ b t₀ h₀]; exact hresb e)
     (vertexLeftQ_ltCoeff_hard true f h₂ dir).1 (vertexLeftQ_ltCoeff_hard true f h₂ dir).2
     (hs 8 (by simp) _) (hs 7 (by simp) _) η d m
 
@@ -474,7 +477,7 @@ hypotheses of the `t₁` lemma follow from the canonical routing of `b` (`vertex
 theorem vertexLeftQ_preIntegrandD_T1V_hardMap' (a : Bool) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
     (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)]
@@ -507,8 +510,8 @@ theorem vertexLeftQ_preIntegrandD_T1V_hardMap' (a : Bool) (f : Fin th.nf)
               (vertexLeftQDenLines a f j)) η) := by
   cases a
   · letI : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeft f) t₁) := ‹Unique (GE.FreeLoop t₁)›
-    exact vertexLeft_preIntegrandD_T1V_hardMap' f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ e η d m
-  · exact antiVertexLeft_preIntegrandD_T1V_hardMap' f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ e η d m
+    exact vertexLeft_preIntegrandD_T1V_hardMap' f hR hl hvb hinsb hresb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ e η d m
+  · exact antiVertexLeft_preIntegrandD_T1V_hardMap' f hR hl hvb hinsb hresb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ e η d m
 
 /-- **[R.15a.3.p3.A6.2] `vertexLeft_preIntegrandD_T0T1V_hardMap'` over `vertexLeftQ a f`** (both flavours: line
 `cond a 8 5`, `(p₂, p₅) = cond a (−p₆, −p₈) (p₂, p₅)`, `l_T` coefficient `cond a (−lt₆) lt₂`, slope
@@ -516,7 +519,7 @@ theorem vertexLeftQ_preIntegrandD_T1V_hardMap' (a : Bool) (f : Fin th.nf)
 theorem vertexLeftQ_preIntegrandD_T0T1V_hardMap' (a : Bool) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)} (hres : ∀ e, t₁.res e = none)
     (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
@@ -553,7 +556,7 @@ theorem vertexLeftQ_preIntegrandD_T0T1V_hardMap' (a : Bool) (f : Fin th.nf)
               (vertexLeftQDenLines a f j)) η) / 2) := by
   cases a
   · letI : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeft f) t₂) := ‹Unique (GE.FreeLoop t₂)›
-    exact vertexLeft_preIntegrandD_T0T1V_hardMap' (hres := hres) f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ η d m
-  · exact antiVertexLeft_preIntegrandD_T0T1V_hardMap' (hres := hres) f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ η d m
+    exact vertexLeft_preIntegrandD_T0T1V_hardMap' (hres := hres) f hR hl hvb hinsb hresb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ η d m
+  · exact antiVertexLeft_preIntegrandD_T0T1V_hardMap' (hres := hres) f hR hl hvb hinsb hresb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ η d m
 
 end DISFact

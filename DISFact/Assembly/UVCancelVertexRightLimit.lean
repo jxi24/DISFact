@@ -22,7 +22,7 @@ set_option maxHeartbeats 1600000 in
 theorem vertexRightQ_hard_T0T1V_continuousAt (a : Bool) (f : Fin th.nf)
     (t : GE.Term (CtGraphs.vertexRightQ a f))
     (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (hx : H.extra = false) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t.ins h = 1) (h7 : GE.ltCoeff t H.dir (cond a 11 7) = 0) (h5 : GE.ltCoeff t H.dir 5 = 0)
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h7 : GE.ltCoeff t H.dir (cond a 11 7) = 0) (h5 : GE.ltCoeff t H.dir 5 = 0)
     (hd7 : GE.sqD t H (cond a 11 7) ≠ 0) (hd10 : GE.sqD t H (cond a 3 10) ≠ 0) (pm : GE.PhotonMode) :
     ContinuousAt (fun η : ℝ => GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η pm
         (cond a [1, 3, 11, 8, 6] [0, 5, 7, 10, 2])
@@ -31,13 +31,13 @@ theorem vertexRightQ_hard_T0T1V_continuousAt (a : Bool) (f : Fin th.nf)
   have c7 := feynmanDenom_inv_continuousAt false _ hd7
   have c10 := feynmanDenom_inv_continuousAt false _ hd10
   cases a <;> cases pm
-  · simp only [Bool.cond_false, vertexRight_hard_T0T1V f t H hx _ d c k hins h7 h5]
+  · simp only [Bool.cond_false, vertexRight_hard_T0T1V f t H hx _ d c k hins hres h7 h5]
     exact continuousAt_hard_shape2 _ _ c7 c10 _ _ _ _ _ _ _ _ _
-  · simp only [Bool.cond_false, vertexRight_hard_T0T1V_momenta f t H hx _ d c k hins h7 h5]
+  · simp only [Bool.cond_false, vertexRight_hard_T0T1V_momenta f t H hx _ d c k hins hres h7 h5]
     exact continuousAt_hard_shape2 _ _ c7 c10 _ _ _ _ _ _ _ _ _
-  · simp only [Bool.cond_true, antiVertexRight_hard_T0T1V f t H hx _ d c k hins h7 h5]
+  · simp only [Bool.cond_true, antiVertexRight_hard_T0T1V f t H hx _ d c k hins hres h7 h5]
     exact continuousAt_hard_shape2 _ _ c7 c10 _ _ _ _ _ _ _ _ _
-  · simp only [Bool.cond_true, antiVertexRight_hard_T0T1V_momenta f t H hx _ d c k hins h7 h5]
+  · simp only [Bool.cond_true, antiVertexRight_hard_T0T1V_momenta f t H hx _ d c k hins hres h7 h5]
     exact continuousAt_hard_shape2 _ _ c7 c10 _ _ _ _ _ _ _ _ _
 
 namespace CtGraphs

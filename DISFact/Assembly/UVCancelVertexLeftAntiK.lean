@@ -83,7 +83,7 @@ theorem antiVertexLeftS2_hardMap_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertex
         ((Model.SM.feynmanDenom true (GE.sqD t H 8) η)⁻¹ *
           (Model.SM.feynmanDenom true (GE.sqD t H 6) η)⁻¹) := by
   have e := fun h => GE.propMom_hardMap_minusShift t dir lsq ℓ hk hi hfree hlsub m h
-  rw [antiVertexLeftS2_eq_form f t H hx η d c _ ab hins h8 h7, hH, e 4, e 6, e 7, e 8,
+  rw [antiVertexLeftS2_eq_form f t H hx η d c _ ab hins hres h8 h7, hH, e 4, e 6, e 7, e 8,
     GE.lcNeg_minusShift_mul, GE.lcNeg_minusShift_mul]
   simp only [vertexLeftS2Form, vertexLeftN2k, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval,
     lcTr6Poly_eval, lcTr8Poly_eval, LC.minusShift_mul_zero]
@@ -165,7 +165,7 @@ theorem antiVertexLeftS2_hG_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ
   rw [antiVertexLeftS2_hardMap_k f t dir lsq ℓ hk hi hfree hlsub m
       ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ rfl rfl η d
       (c₀ * (Model.SM.feynmanDenom true
-        (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) ab hins h8 h7, hs8, hs7,
+        (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) ab hins hres h8 h7, hs8, hs7,
     neg_zero, sqD_hardMap_of_freeSlope_zero t dir lsq ℓ false hk hi hfree hlsub 8 hs8 m]
   simp only [Fin.prod_univ_two, antiVertexLeftDenLines, Matrix.cons_val_zero, Matrix.cons_val_one,
     eval_mul, eval_C, div_eq_mul_inv, mul_inv]
@@ -253,7 +253,7 @@ theorem antiVertexLeftS2_hG_approx_k (f : Fin th.nf) (t₀ : GE.Term (CtGraphs.v
     (vertexLeftQ_approxTerm_freeSlope true f t₀ u hu 8
       (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))) _)
     (vertexLeftQ_approxTerm_freeSlope true f t₀ u hu 7
-      (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)) _) η d c₀ ab hins h8 h7 m
+      (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)) _) η d c₀ ab hins hres h8 h7 m
 
 /-- **[R.15a.3.p3.A6.2]** `T₁V` pre-integrand of the antiquark graph with `S₁` factored out of the
 σ sum (`vertexLeft_preIntegrandD_T1V_S1`; the antiquark σ sum carries `γ⁺[σ 0, σ 1]`). -/
@@ -262,7 +262,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_S1 (f : Fin th.nf)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t₁.ins h = 1) (h8 : GE.ltCoeff t₁.factorTerm H.dir 8 = 0)
+    (hins : ∀ h, t₁.ins h = 1) (hres : ∀ e, t₁.res e = none) (h8 : GE.ltCoeff t₁.factorTerm H.dir 8 = 0)
     (h7 : GE.ltCoeff t₁.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t₁.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t₁.factorTerm H 4 k)))]) :
@@ -277,7 +277,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_S1 (f : Fin th.nf)
               (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1)) *
         antiVertexLeftS1 f t₁.factorTerm H η d c k
           (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) := by
-  rw [antiVertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c k hins h8 h7 hg,
+  rw [antiVertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c k hins hres h8 h7 hg,
     mul_assoc _ _ (antiVertexLeftS1 f t₁.factorTerm H η d c k
       (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i)),
     Finset.sum_mul, ← sub_eq_zero, ← mul_sub, ← Finset.sum_sub_distrib]
@@ -290,11 +290,11 @@ theorem antiVertexLeft_preIntegrandD_T1V_S1 (f : Fin th.nf)
 /-- **[R.15a.3.p3.A6.2]** `T₀T₁V` pre-integrand of the antiquark graph with `S₂ / 2` factored out of
 the σ sum (`vertexLeft_preIntegrandD_T0T1V_S2`, same σ sum as `antiVertexLeft_preIntegrandD_T1V_S1`). -/
 theorem antiVertexLeft_preIntegrandD_T0T1V_S2 (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)} (hres : ∀ e, t₁.res e = none)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ)
-    (k : LC) (hins₁ : ∀ h, t₁.ins h = 1) (hins₂ : ∀ h, t₂.ins h = 1)
+    (k : LC) (hins₁ : ∀ h, t₁.ins h = 1) (hres₁ : ∀ e, t₁.res e = none) (hins₂ : ∀ h, t₂.ins h = 1) (hres₂ : ∀ e, t₂.res e = none)
     (h8 : GE.ltCoeff t₂.factorTerm H.dir 8 = 0) (h7 : GE.ltCoeff t₂.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t₂.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k)))]) :
@@ -309,7 +309,7 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_S2 (f : Fin th.nf)
               (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1)) *
         (antiVertexLeftS2 f t₂.factorTerm H η d c k
           (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2) := by
-  rw [antiVertexLeft_preIntegrandD_T0T1V_scalar (hres := hres) f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hins₂ h8 h7
+  rw [antiVertexLeft_preIntegrandD_T0T1V_scalar f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hres₁ hins₂ hres₂ h8 h7
       hg,
     mul_assoc _ _ (antiVertexLeftS2 f t₂.factorTerm H η d c k
       (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2),
@@ -349,7 +349,7 @@ theorem antiVertexLeftS2_shift_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLe
     (s : Fin (CtGraphs.vertexLeftQ true f).g.nH → ℝ)
     (hsh : ∀ m h, t.propMom h (L m) = (t.propMom h (L 0)).minusShift (m default * s h))
     (m : ι → ℝ) (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (hH : H.loops = L m)
-    (hx : H.extra = false) (η : ℝ) (d c : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1)
+    (hx : H.extra = false) (η : ℝ) (d c : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     antiVertexLeftS2 f t H η d c (t.propMom 4 H.loops) ab =
       c * (vertexLeftN2k (t.kin.charge f) d
@@ -360,7 +360,7 @@ theorem antiVertexLeftS2_shift_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLe
         ((Model.SM.feynmanDenom true (GE.sqD t H 8) η)⁻¹ *
           (Model.SM.feynmanDenom true (GE.sqD t H 6) η)⁻¹) := by
   have e := fun h => hsh m h
-  rw [antiVertexLeftS2_eq_form f t H hx η d c _ ab hins h8 h7, hH, e 4, e 6, e 7, e 8,
+  rw [antiVertexLeftS2_eq_form f t H hx η d c _ ab hins hres h8 h7, hH, e 4, e 6, e 7, e 8,
     GE.lcNeg_minusShift_mul, GE.lcNeg_minusShift_mul]
   simp only [vertexLeftS2Form, vertexLeftN2k, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval,
     lcTr6Poly_eval, lcTr8Poly_eval, LC.minusShift_mul_zero]
@@ -396,7 +396,7 @@ theorem antiVertexLeftS2_hG_shift_k (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
     (s : Fin (CtGraphs.vertexLeftQ true f).g.nH → ℝ)
     (hsh : ∀ m h, t.propMom h (L m) = (t.propMom h (L 0)).minusShift (m default * s h))
     (hs8 : s 8 = 0) (hs7 : s 7 = 0) (dir : Fin (CtGraphs.vertexLeftQ true f).g.loops → ℤ)
-    (lsq : ℝ) (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1)
+    (lsq : ℝ) (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h8 : GE.ltCoeff t dir 8 = 0) (h7 : GE.ltCoeff t dir 7 = 0) (m : ι → ℝ) :
     antiVertexLeftS2 f t ⟨dir, L m, lsq, false⟩ η d
         (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, L m, lsq, false⟩ 4) η)⁻¹)
@@ -410,7 +410,7 @@ theorem antiVertexLeftS2_hG_shift_k (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
         ∏ j, Model.SM.feynmanDenom true
           (GE.sqD t ⟨dir, L m, lsq, false⟩ (antiVertexLeftDenLines f j)) η := by
   rw [antiVertexLeftS2_shift_k f t L s hsh m ⟨dir, L m, lsq, false⟩ rfl rfl η d
-      (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, L m, lsq, false⟩ 4) η)⁻¹) ab hins h8 h7,
+      (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, L m, lsq, false⟩ 4) η)⁻¹) ab hins hres h8 h7,
     hs8, hs7, neg_zero, sqD_shift_of_slope_zero t L s hsh dir lsq false 8 hs8 m]
   simp only [Fin.prod_univ_two, antiVertexLeftDenLines, Matrix.cons_val_zero, Matrix.cons_val_one,
     eval_mul, eval_C, div_eq_mul_inv, mul_inv]

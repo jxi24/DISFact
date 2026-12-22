@@ -20,7 +20,7 @@ variable {nf : ℕ} {th : QCDTheory}
 `p = p₁₀` on `vertexRight` and `(u, v) = (p₁₁, p₅)`, `p = p₃` on the antiquark graph (the shape of
 [R.15a.3.p3.h5zz7], so [R.15a.3.p3.h5zz8] applies); right-side denominators `feynmanDenom false`. -/
 theorem vertexRightQ_amp_T1V (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ a f))
-    (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h7 : GE.ltCoeff t H.dir (cond a 11 7) = 0) (h5 : GE.ltCoeff t H.dir 5 = 0) (a₀ b₀ : Fin 4) :
     GE.pairNestAmpD H d (GE.pairPieceLines t H η .metric (cond a [1, 3, 11, 8, 6] [0, 5, 7, 10, 2])
         [cond a (1, 4) (0, 3)]
@@ -39,8 +39,8 @@ theorem vertexRightQ_amp_T1V (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.v
         ((Complex.I / Model.SM.feynmanDenom false (GE.sqD t H (cond a 3 10)) η *
           (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * (LC.dot wilsonDir (t.propMom (cond a 3 10) H.loops) : ℂ)) •
           DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)) a₀ b₀ := by
-  rw [vertexRightQ_pairNestAmpD, vertexRightQ_hard_T1V a f t H η d c k hins h7 h5,
-    vertexRightQ_outer a f t H η d .metric c _ hins]
+  rw [vertexRightQ_pairNestAmpD, vertexRightQ_hard_T1V a f t H η d c k hins hres h7 h5,
+    vertexRightQ_outer a f t H η d .metric c _ hins hres]
   cases a <;> rfl
 
 set_option maxHeartbeats 1600000 in
@@ -48,7 +48,7 @@ set_option maxHeartbeats 1600000 in
 of [R.15a.3.p3.h5zz10]): `c` times the flat matrix of `E[1..7]` (closed form [R.15a.3.p3.h5zz91]). -/
 theorem vertexRight_pairHardMatD_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ false f))
     (H : GE.HardSplit (CtGraphs.vertexRightQ false f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t.ins h = 1) (h7 : GE.ltCoeff t H.dir 7 = 0) (h5 : GE.ltCoeff t H.dir 5 = 0)
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h7 : GE.ltCoeff t H.dir 7 = 0) (h5 : GE.ltCoeff t H.dir 5 = 0)
     (hg : GE.gluonTermsD t H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k)))])
     (μT : Fin (CtGraphs.vertexRightQ false f).g.nH → Fin 4) :
@@ -59,14 +59,14 @@ theorem vertexRight_pairHardMatD_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.ve
   rw [vertexRightQ_pairHardMatD false f t H η d .metric _ _ hg μT,
     show GE.pairHardLineD t H η .metric [0, 5, 7, 10, 2] _ = _ from
       vertexRightQ_pairHardLineD false f t H η .metric _,
-    vertexRight_hard_T0T1V f t H hx η d c k hins h7 h5]
+    vertexRight_hard_T0T1V f t H hx η d c k hins hres h7 h5]
   simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, Bool.cond_false]
   generalize hY : GE.fsmul c
       ((GE.elemSlice (GE.chainElemsD t H η .metric [0, 5, 7, 10, 2]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, FieldKind.dual, map_ofNat, h7, h5,
       FieldKind.dual] at hY
@@ -78,7 +78,7 @@ set_option maxHeartbeats 1600000 in
 /-- **[R.15a.3.p3.h5zz99]** [R.15a.3.p3.h5zz99] on the antiquark graph `vertexRightQ true f`. -/
 theorem antiVertexRight_pairHardMatD_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ true f))
     (H : GE.HardSplit (CtGraphs.vertexRightQ true f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t.ins h = 1) (h11 : GE.ltCoeff t H.dir 11 = 0) (h5 : GE.ltCoeff t H.dir 5 = 0)
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h11 : GE.ltCoeff t H.dir 11 = 0) (h5 : GE.ltCoeff t H.dir 5 = 0)
     (hg : GE.gluonTermsD t H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k)))]) (μT : Fin (CtGraphs.vertexRightQ true f).g.nH → Fin 4) :
     GE.pairHardMatD t H η d .metric [1, 3, 11, 8, 6] μT =
@@ -88,14 +88,14 @@ theorem antiVertexRight_pairHardMatD_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraph
   rw [vertexRightQ_pairHardMatD true f t H η d .metric _ _ hg μT,
     show GE.pairHardLineD t H η .metric [1, 3, 11, 8, 6] _ = _ from
       vertexRightQ_pairHardLineD true f t H η .metric _,
-    antiVertexRight_hard_T0T1V f t H hx η d c k hins h11 h5]
+    antiVertexRight_hard_T0T1V f t H hx η d c k hins hres h11 h5]
   simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, Bool.cond_true]
   generalize hY : GE.fsmul c
       ((GE.elemSlice (GE.chainElemsD t H η .metric [1, 3, 11, 8, 6]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, FieldKind.dual, map_ofNat, h11, h5] at hY
   rw [← hY, GE.flatMatD_sixteen_zero, GE.flatMatD_idx7_lT2 H hx]
@@ -105,7 +105,7 @@ theorem antiVertexRight_pairHardMatD_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraph
 /-- **[R.15a.3.p3.h5zz99]** [R.15a.3.p3.h5zz99] over `vertexRightQ a f` (`cases a`). -/
 theorem vertexRightQ_pairHardMatD_T0T1V (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexRightQ a f))
     (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t.ins h = 1) (h7 : GE.ltCoeff t H.dir (cond a 11 7) = 0) (h5 : GE.ltCoeff t H.dir 5 = 0)
+    (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h7 : GE.ltCoeff t H.dir (cond a 11 7) = 0) (h5 : GE.ltCoeff t H.dir 5 = 0)
     (hg : GE.gluonTermsD t H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k)))])
     (μT : Fin (CtGraphs.vertexRightQ a f).g.nH → Fin 4) :
@@ -114,7 +114,7 @@ theorem vertexRightQ_pairHardMatD_T0T1V (a : Bool) (f : Fin th.nf) (t : GE.Term 
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) := by
   cases a
-  · exact vertexRight_pairHardMatD_T0T1V f t H hx η d c k hins h7 h5 hg μT
-  · exact antiVertexRight_pairHardMatD_T0T1V f t H hx η d c k hins h7 h5 hg μT
+  · exact vertexRight_pairHardMatD_T0T1V f t H hx η d c k hins hres h7 h5 hg μT
+  · exact antiVertexRight_pairHardMatD_T0T1V f t H hx η d c k hins hres h7 h5 hg μT
 
 end DISFact

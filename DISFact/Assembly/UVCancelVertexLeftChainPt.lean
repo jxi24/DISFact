@@ -284,7 +284,7 @@ of B62, "Step 5 (A), carry-over (5)"), for `Re ε < 1` (decided by lead: (A), B6
 `p₅⊥ = p₇⊥ = 0` at the frame from `q⊥ = 0` [GE.11b]. -/
 theorem vertexLeft_chain_three_limits_pt (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (hgn : b.gnum 4 ≠ .kGluon)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
     (bb : {k // k ≠ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops)} → LF.Momentum) (lp : ℝ)
@@ -346,7 +346,7 @@ theorem vertexLeft_chain_three_limits_pt (f : Fin th.nf) {b t₁ t₂ : GE.Term 
     simp [vertexLeft_propMom_five f b hc0 hc1 hd5 t₁ h₁ H, GE.Kin.q, GE.photonMom]
   have h7p : (t₁.factorTerm.propMom 7 H).perp = 0 := by
     simp [vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁ H, GE.Kin.q, GE.photonMom]
-  refine vertexLeft_three_limits_chain_re_lt_one f hR hl hvb hinsb hb hpdf h₁ h₂ hgn (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) rfl (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) H hH
+  refine vertexLeft_three_limits_chain_re_lt_one f hR hl hvb hinsb hresb hb hpdf h₁ h₂ hgn (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) rfl (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) H hH
     (fun j => (t₁.factorTerm.propMom (vertexLeftDenLines f j) H).plus *
       GE.freeSlope t₁ (vertexLeftDenLines f j) (default : GE.FreeLoop t₁).1)
     (fun j => -(GE.sqD t₁.factorTerm ⟨Pi.single (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) 1, H, 0, false⟩ (vertexLeftDenLines f j)).re)
@@ -401,7 +401,7 @@ theorem vertexLeft_chain_three_limits_pt (f : Fin th.nf) {b t₁ t₂ : GE.Term 
 `1`) with no good-point hypothesis, for `Re ε < 1`: [R.15a.3.p3.h5zz71] ∘ [R.15a.3.p3.h5zz76]. -/
 theorem vertexLeft_hbar_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (hgn : b.gnum 4 ≠ .kGluon)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
     ∀ᵐ bb ∂(GE.pinMeasure fun k : {k // k ≠ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops)} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
@@ -412,7 +412,7 @@ theorem vertexLeft_hbar_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.v
         ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s -
           GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s)) atTop (𝓝 0) :=
   vertexLeft_hbar_chain_ae f hR hl hb h₁ h₂ fun bb lp G =>
-    vertexLeft_chain_three_limits_pt f hR hl hvb hinsb hb hpdf hgn h₁ h₂ bb lp G
+    vertexLeft_chain_three_limits_pt f hR hl hvb hinsb hresb hb hpdf hgn h₁ h₂ bb lp G
 
 /-- **[R.15a.3.p3.h5zz77] The h5zz61 pair without `hbar`:** for `t₀, t₁ ∈ T_{0,3} b` and
 `t₂ ∈ T_{0} t₀`, `uvSubValueD D t₁ 1 = uvSubValueD D t₂ 1` ([R.15a.3.p3.h5zz61] with
@@ -421,7 +421,7 @@ theorem vertexLeft_hbar_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.v
 theorem vertexLeft_chain_uvSubValueD_T1_loop (D : DimReg) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (hgn : b.gnum 4 ≠ .kGluon)
     (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (ε : ℂ) (hε : ε.re < 1) :
@@ -433,21 +433,21 @@ theorem vertexLeft_chain_uvSubValueD_T1_loop (D : DimReg) (f : Fin th.nf)
     rw [e₁, Finsupp.support_single _ one_ne_zero, Finset.mem_singleton] at h₀' h₁'
     rw [h₀', h₁']
   exact vertexLeft_chain_uvSubValueD_T1 D f h₀ h₀ h₂ _
-    (vertexLeft_hbar_chain f hR hl hvb hinsb hb hpdf hgn h₀ h₂) ε hε
+    (vertexLeft_hbar_chain f hR hl hvb hinsb hresb hb hpdf hgn h₀ h₂) ε hε
 
 /-- **[R.15a.3.p3.h5zz77]** The h5zz61 pair at every UV subtraction `e ∈ uvSubsOf` of the routing
 (`e.loop = 1`, [R.15a.3.p3.h5zz52] `vertexLeft_uvSubsOf_loop`). -/
 theorem vertexLeft_chain_uvSubValueD_T1_uvSubs (D : DimReg) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (hgn : b.gnum 4 ≠ .kGluon)
     (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0} t₀).support) {e : GE.UVSub (CtGraphs.vertexLeft f)}
     (he : e ∈ GE.uvSubsOf b.route) (ε : ℂ) (hε : ε.re < 1) :
     uvSubValueD D t₁ e.loop ε = uvSubValueD D t₂ e.loop ε := by
   rw [vertexLeft_uvSubsOf_loop f hR he]
-  exact vertexLeft_chain_uvSubValueD_T1_loop D f hR hl hvb hinsb hb hpdf hgn h₀ h₁ h₂ ε hε
+  exact vertexLeft_chain_uvSubValueD_T1_loop D f hR hl hvb hinsb hresb hb hpdf hgn h₀ h₁ h₂ ε hε
 
 /-- **[R.15a.3.p3.h5zz78]** The hypotheses on `b` of [R.15a.3.p3.h5zz76]–[R.15a.3.p3.h5zz77] hold
 for the base term `Term.base k R` with `k.pdf = none`. -/

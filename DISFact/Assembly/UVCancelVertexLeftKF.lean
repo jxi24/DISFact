@@ -171,7 +171,7 @@ theorem vertexLeftS2_shift_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f
     (s : Fin (CtGraphs.vertexLeft f).g.nH → ℝ)
     (hsh : ∀ m h, t.propMom h (L m) = (t.propMom h (L 0)).minusShift (m default * s h))
     (m : ι → ℝ) (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hH : H.loops = L m)
-    (hx : H.extra = false) (η : ℝ) (d c : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1)
+    (hx : H.extra = false) (η : ℝ) (d c : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     vertexLeftS2 f t H η d c (t.propMom 4 H.loops) ab =
       c * (vertexLeftN2k (t.kin.charge f) d
@@ -182,7 +182,7 @@ theorem vertexLeftS2_shift_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f
         ((Model.SM.feynmanDenom true (GE.sqD t H 5) η)⁻¹ *
           (Model.SM.feynmanDenom true (GE.sqD t H 2) η)⁻¹) := by
   have e := fun h => hsh m h
-  rw [vertexLeftS2_eq f t H hx η d c _ ab hins h5 h7, hH, e 2, e 4, e 5, e 7, vertexLeftC2]
+  rw [vertexLeftS2_eq f t H hx η d c _ ab hins hres h5 h7, hH, e 2, e 4, e 5, e 7, vertexLeftC2]
   simp only [vertexLeftN2k, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval, lcTr6Poly_eval,
     lcTr8Poly_eval, LC.minusShift_mul_zero]
   ring
@@ -228,7 +228,7 @@ theorem vertexLeftS2_hG_shift_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
     (s : Fin (CtGraphs.vertexLeft f).g.nH → ℝ)
     (hsh : ∀ m h, t.propMom h (L m) = (t.propMom h (L 0)).minusShift (m default * s h))
     (hs5 : s 5 = 0) (hs7 : s 7 = 0) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ)
-    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1)
+    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t dir 5 = 0) (h7 : GE.ltCoeff t dir 7 = 0) (m : ι → ℝ) :
     vertexLeftS2 f t ⟨dir, L m, lsq, false⟩ η d
         (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, L m, lsq, false⟩ 4) η)⁻¹)
@@ -242,7 +242,7 @@ theorem vertexLeftS2_hG_shift_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
         ∏ j, Model.SM.feynmanDenom true
           (GE.sqD t ⟨dir, L m, lsq, false⟩ (vertexLeftDenLines f j)) η := by
   rw [vertexLeftS2_shift_k f t L s hsh m ⟨dir, L m, lsq, false⟩ rfl rfl η d
-      (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, L m, lsq, false⟩ 4) η)⁻¹) ab hins h5 h7,
+      (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, L m, lsq, false⟩ 4) η)⁻¹) ab hins hres h5 h7,
     hs5, hs7, sqD_shift_of_slope_zero t L s hsh dir lsq false 5 hs5 m]
   simp only [Fin.prod_univ_two, vertexLeftDenLines, Matrix.cons_val_zero, Matrix.cons_val_one,
     eval_mul, eval_C, div_eq_mul_inv, mul_inv]
@@ -347,7 +347,7 @@ theorem vertexLeft_preIntegrandD_T1V_hardMap (f : Fin th.nf)
     rw [hsh m 4, dot_wilsonDir_lcNeg_minusShift]
   have hT := fun σ => vertexLeft_targetFactor_hardMap f t₁ hc0 hc1 hv dir lsq ℓ hk hi hfree hlsub σ m
   have hP := vertexLeft_preIntegrandD_T1V_S1 f hb hpdf h₀ h₁ h₂
-    ⟨dir, (GE.hardMap t₁ dir lsq ℓ m).1, lsq, e⟩ η d _ _ hins h5 h7
+    ⟨dir, (GE.hardMap t₁ dir lsq ℓ m).1, lsq, e⟩ η d _ _ hins hres h5 h7
     (vertexLeft_gluonTermsD_line34_factorTerm f h₁ hgn ⟨dir, (GE.hardMap t₁ dir lsq ℓ m).1, lsq, e⟩ η)
   rw [hP]
   dsimp only at hG ⊢
@@ -417,14 +417,14 @@ theorem vertexLeft_preIntegrandD_T0T1V_hardMap (f : Fin th.nf)
     (Chain.sideConj true (-Complex.I) *
       (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ 0).1)) : ℂ)))
     (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i)
-    hins₂ h5 h7 m
+    hins₂ hres₂ h5 h7 m
   have hdot : LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ m).1)) =
       LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ 0).1)) := by
     rw [hsh m 4, dot_wilsonDir_lcNeg_minusShift]
   have hT := fun σ =>
     vertexLeft_targetFactor_hardMap_of f t₁ t₂ htc0 hc0 hc1 hv dir lsq ℓ hk hi hfree hlsub σ m
-  have hP := vertexLeft_preIntegrandD_T0T1V_S2 (hres := hres) f hb hpdf h₀ h₁ h₂
-    ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ rfl η d _ _ hins₁ hins₂ h5 h7
+  have hP := vertexLeft_preIntegrandD_T0T1V_S2 f hb hpdf h₀ h₁ h₂
+    ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ rfl η d _ _ hins₁ hres₁ hins₂ hres₂ h5 h7
     (vertexLeft_gluonTermsD_line34_factorTerm f h₂ hgn
       ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ η)
   rw [hP]

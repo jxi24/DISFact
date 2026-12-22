@@ -110,7 +110,7 @@ the line `3`–`1` (`g = 4π`, the quark–gluon coupling of [GE.E24c]). The `l�
 out ([R.15a.3.p3.h5zd]), and `γ⁺ k̸ γ⁺ = 2 k⁺ γ⁺` ([R.15a.3.p3.h5ze]). -/
 theorem vertexLeft_outer (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d : ℂ) (pm : GE.PhotonMode) (c : ℂ)
-    (e₂ : GE.GEnd) (hins : ∀ h, t.ins h = 1) :
+    (e₂ : GE.GEnd) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) :
     GE.flatMatD H d (GE.fmul ((GE.elemSlice (GE.chainElemsD t H η pm [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])], e₂))]) 0 0).foldr GE.fmul GE.fone)
       (GE.fmul GE.gPlusLine
@@ -134,7 +134,7 @@ theorem vertexLeft_outer (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
             (Complex.I * ((4 * Real.pi : ℝ) : ℂ))),
           [Chain.Atom.vec (GE.cvec ⟨0, 1, 0⟩), Chain.Atom.lT, Chain.Atom.vec (GE.cvec wilsonDir)])] := by
     simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD, GE.vertexLineD,
-      GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ, GE.gPlusLine,
+      GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ, GE.gPlusLine,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?, Model.SM.lineRule,
       Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj]
   have hw : wilsonDir = ⟨0, 1, 0⟩ := rfl
@@ -150,6 +150,27 @@ and pair projection do not touch them). -/
 theorem approxTerm_support_ins {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
     ∀ u ∈ (approxTerm A t).support, u.ins = t.ins := by
   set P : Set (GE.Term Γ) := {u | u.ins = t.ins} with hP
+  have hmem : approxTerm A t ∈ Finsupp.supported ℂ ℂ P := by
+    unfold approxTerm
+    split
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard])
+    · split_ifs
+      · exact Submodule.sum_mem _ fun _ _ => Submodule.sum_mem _ fun _ _ =>
+          Finsupp.single_mem_supported ℂ _
+            (by simp [hP, addPair, kGluonsExcept, momProj, onShellHard])
+      · exact Finsupp.single_mem_supported ℂ _
+          (by simp [hP, kGluonsExcept, momProj, onShellHard])
+    · exact Finsupp.single_mem_supported ℂ _
+        (by simp [hP, kGluonsExcept, momProj, onShellHard])
+  intro u hu
+  exact (Finsupp.mem_supported ℂ _).mp hmem hu
+
+/-- **[R.15a.3.p3.h5zg]** (residue rules, after #211) Every term in the support of
+`approxTerm A t` has `t`'s residue rules `res` (the approximators do not touch them). -/
+theorem approxTerm_support_res {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t : GE.Term Γ) :
+    ∀ u ∈ (approxTerm A t).support, u.res = t.res := by
+  set P : Set (GE.Term Γ) := {u | u.res = t.res} with hP
   have hmem : approxTerm A t ∈ Finsupp.supported ℂ ℂ P := by
     unfold approxTerm
     split
@@ -182,10 +203,10 @@ theorem approxTerm_nested_ins_one {Γ : CutGraph nf} {A₀ A₁ : Finset (Fin Γ
 insertions): both quark lines `L(10)` (line `2`–`0`) and `L(0)` (line `0`–`3`) end at the target,
 so [GE.E10a] gives the unit matrix and `L(10) γ⁺/2 L(0) = γ⁺/2`. -/
 theorem vertexLeft_outer_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
-    (ℓ : GE.FullLoop (CtGraphs.vertexLeft f)) (η : ℝ) (hins : ∀ h, t.ins h = 1) :
+    (ℓ : GE.FullLoop (CtGraphs.vertexLeft f)) (η : ℝ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) :
     GE.quarkLineMat t ℓ η 10 * ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩)) *
         GE.quarkLineMat t ℓ η 0 = (1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩) := by
-  simp (config := {decide := true}) [GE.quarkLineMat, hins]
+  simp (config := {decide := true}) [GE.quarkLineMat, hins, hres]
 
 /-- **[R.15a.3.p3.h5zj]** [GE.E21a] `ltCoeff` vanishes on a line whose substitution has zero
 transverse scales (the `l_T` direction of `dir` is projected away). -/
@@ -260,7 +281,7 @@ theorem GE.flatMatD_eight_zero {Γ : CutGraph nf} (H : GE.HardSplit Γ) (d c c' 
 only; `C = (i e_f)² (i g) (i/den(p₅))`), reduced in `d` dimensions by [R.15a.3.p3.h5zl]; the `l̸_T`
 part of `k̸` drops out. -/
 theorem vertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t H.dir 5 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .metric [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
@@ -278,7 +299,7 @@ theorem vertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD,
-      GE.vertexLineD, GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.vertexLineD, GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h5, h7] at hY
   rw [← hY, GE.flatMatD_eight_zero, GE.flatMatD_idx_vec3_lT]
@@ -292,7 +313,7 @@ chain `1, 11, 8, 6, 3`, [R.15a.3.p3.h5w]): the outer piece `E[0..2] γ⁺ E[8..8
 half-edge `6`). -/
 theorem antiVertexLeft_outer (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (d : ℂ) (pm : GE.PhotonMode) (c : ℂ)
-    (e₂ : GE.GEnd) (hins : ∀ h, t.ins h = 1) :
+    (e₂ : GE.GEnd) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) :
     GE.flatMatD H d (GE.fmul ((GE.elemSlice (GE.chainElemsD t H η pm [1, 11, 8, 6, 3]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])], e₂))]) 0 2).foldr GE.fmul GE.fone)
       (GE.fmul GE.gPlusLine
@@ -316,7 +337,7 @@ theorem antiVertexLeft_outer (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ 
             (Complex.I * ((4 * Real.pi : ℝ) : ℂ))),
           [Chain.Atom.vec (GE.cvec wilsonDir), Chain.Atom.lT, Chain.Atom.vec (GE.cvec ⟨0, 1, 0⟩)])] := by
     simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD, GE.vertexLineD,
-      GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, GE.gPlusLine,
       FieldKind.dual]
@@ -331,7 +352,7 @@ theorem antiVertexLeft_outer (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ 
 `(i/den(p)) (i g) (n·p) γ⁺`, `p` the outer gluon-adjacent line (`propMom 2`, antiquark graph `propMom 6`). -/
 theorem vertexLeftQ_outer (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
     (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (d : ℂ) (pm : GE.PhotonMode) (c : ℂ)
-    (e₂ : GE.GEnd) (hins : ∀ h, t.ins h = 1) :
+    (e₂ : GE.GEnd) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) :
     GE.flatMatD H d (GE.fmul ((GE.elemSlice (GE.chainElemsD t H η pm (cond a [1, 11, 8, 6, 3] [0, 2, 5, 7, 10])
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])], e₂))]) 0 (cond a 2 0)).foldr GE.fmul GE.fone)
       (GE.fmul GE.gPlusLine
@@ -342,16 +363,16 @@ theorem vertexLeftQ_outer (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vert
           (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * (LC.dot wilsonDir (t.propMom (cond a 6 2) H.loops) : ℂ)) •
         DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩) := by
   cases a
-  · exact vertexLeft_outer f t H η d pm c e₂ hins
-  · exact antiVertexLeft_outer f t H η d pm c e₂ hins
+  · exact vertexLeft_outer f t H η d pm c e₂ hins hres
+  · exact antiVertexLeft_outer f t H η d pm c e₂ hins hres
 
 /-- **[R.15a.3.p3.h5zi]** [R.15a.3.p3.h5zi] over `vertexLeftQ a f`: the target lines of
 [R.15a.3.p3.h5z6] (`L(10)`, `L(0)`; antiquark graph `L(3)`, `L(1)`) give `γ⁺/2`. -/
 theorem vertexLeftQ_outer_T0T1V (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
-    (ℓ : GE.FullLoop (CtGraphs.vertexLeftQ a f)) (η : ℝ) (hins : ∀ h, t.ins h = 1) :
+    (ℓ : GE.FullLoop (CtGraphs.vertexLeftQ a f)) (η : ℝ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) :
     GE.quarkLineMat t ℓ η (cond a 3 10) * ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩)) *
         GE.quarkLineMat t ℓ η (cond a 1 0) = (1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩) := by
-  cases a <;> simp (config := {decide := true}) [GE.quarkLineMat, hins]
+  cases a <;> simp (config := {decide := true}) [GE.quarkLineMat, hins, hres]
 
 /-- **[R.15a.3.p3.h5zk]** [R.15a.3.p3.h5zk] over `vertexLeftQ a f`: no `l̸_T` on the hard lines
 `L(5)` (antiquark graph: `L(8)`) and the cut line `L(7)` (read at the left half-edge `7` on both). -/
@@ -370,7 +391,7 @@ theorem vertexLeftQ_ltCoeff_hard (a : Bool) (f : Fin nf) {t u : GE.Term (CtGraph
 piece `E[3..7] = V L(8) V L(11) V = C γ^μ p̸₈ k̸ p̸₇ γ_μ` of [R.15a.3.p3.h5w] (`L(8)` read at
 `propMom 8`, the cut line `L(11)` at its left half-edge `7`; `C` as on `vertexLeft` with `den(p₈)`). -/
 theorem antiVertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ true f))
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h8 : GE.ltCoeff t H.dir 8 = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .metric [1, 11, 8, 6, 3]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
@@ -388,7 +409,7 @@ theorem antiVertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 3 7).foldr GE.fmul GE.fone = Y
   simp (config := {decide := true}) [GE.chainElemsD, GE.elemSlice, GE.quarkLineD, GE.vertexLineD,
-      GE.ctVertexLineD, hins, GE.matLine, GE.findField, List.finRange_succ,
+      GE.ctVertexLineD, hins, hres, GE.matLine, GE.findField, List.finRange_succ,
       GE.momLine, GE.fmul, GE.fone, GE.fsmul, GE.Canon.isCut, GE.hList, List.find?,
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h8, h7,
       FieldKind.dual] at hY
@@ -401,7 +422,7 @@ theorem antiVertexLeft_hard_T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
 [R.15a.3.p3.h5w] is `C (2 e̸a̸b̸ − 2 b̸a̸e̸ + (2 − d) a̸b̸e̸)` ([R.15a.3.p3.h5zl]) with `(a, b, e) = (p₇, k, p₅)` on
 `vertexLeft` and `(p₈, k, p₇)` on the antiquark graph (reversed chain), `C` with `den(propMom (cond a 8 5))`. -/
 theorem vertexLeftQ_hard_T1V (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1)
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (d c : ℂ) (k : LC) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t H.dir (cond a 8 5) = 0) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η .metric (cond a [1, 11, 8, 6, 3] [0, 2, 5, 7, 10])
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
@@ -423,7 +444,7 @@ theorem vertexLeftQ_hard_T1V (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.v
             (2 - d) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) *
               DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)))) := by
   cases a
-  · exact vertexLeft_hard_T1V f t H η d c k hins h5 h7
-  · exact antiVertexLeft_hard_T1V f t H η d c k hins h5 h7
+  · exact vertexLeft_hard_T1V f t H η d c k hins hres h5 h7
+  · exact antiVertexLeft_hard_T1V f t H η d c k hins hres h5 h7
 
 end DISFact

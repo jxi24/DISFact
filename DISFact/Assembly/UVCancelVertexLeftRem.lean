@@ -65,6 +65,7 @@ theorem vertexLeft_remainderUVValueD_eq (D : DimReg) (ct : CounterTerms th.nf)
   have hl' : ∀ h, b.lsub h = GE.MomSub.id _ := by subst hb; exact hl
   have hvb' : ∀ v, b.vsub v = GE.MomSub.id _ := by subst hb; exact hvb
   have hinsb' : ∀ h, b.ins h = 1 := by subst hb; exact hinsb
+  have hresb' : ∀ e, b.res e = none := fun _ => by subst hb; rfl
   have hpp' : b.pairProj = [] := by subst hb; exact hpp
   have hpdf' : b.kin.pdf = none := by subst hb; exact hpdf
   have hgn' : b.gnum 4 ≠ .kGluon := by subst hb; exact hgn
@@ -79,7 +80,7 @@ theorem vertexLeft_remainderUVValueD_eq (D : DimReg) (ct : CounterTerms th.nf)
     have hsub : ∀ e ∈ t₁.uvSub, uvSubValueD D t₁ e.loop ε = uvSubValueD D t₂ e.loop ε := by
       intro e he
       rw [ht₁u, hb] at he
-      exact vertexLeft_chain_uvSubValueD_T1_uvSubs D f hRb hl' hvb' hinsb' hpp' hpdf' hgn'
+      exact vertexLeft_chain_uvSubValueD_T1_uvSubs D f hRb hl' hvb' hinsb' hresb' hpp' hpdf' hgn'
         h₁ h₁ h₂ (by rw [hb]; exact he) ε hε
     have hk₁ : t₁.kin = b.kin := by rw [ht₁]; exact vertexLeft_T1_kin f b
     have hpc₁ : t₁.pdfCt = none := by rw [ht₁, vertexLeft_T1_pdfCt f b, hb]; rfl

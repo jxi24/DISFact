@@ -79,7 +79,7 @@ set_option maxHeartbeats 800000 in
 theorem vertexLeft_preIntegrandD_chain_hardMap' (f : Fin th.nf)
     {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
@@ -144,6 +144,7 @@ theorem vertexLeft_preIntegrandD_chain_hardMap' (f : Fin th.nf)
     (GE.vertexLeft_hlsub f t₂ hc0' hc1'
       (vertexLeft_approxTerm_lsub_minus f _ hcb0 hcb1 t₂ hm 7 (by decide) _ _) i)
     (fun h => by rw [approxTerm_support_ins _ _ t₂ hm, eI]; exact hinsb h)
+    (fun e => by rw [approxTerm_support_res _ _ t₂ hm]; exact hresb e)
     (vertexLeft_ltCoeff_hard f hm dir).1 (vertexLeft_ltCoeff_hard f hm dir).2
     (hs 5 (by decide) _) (hs 7 (by decide) _) e η d m
 
@@ -202,7 +203,7 @@ set_option maxHeartbeats 800000 in
 theorem vertexLeftQ_preIntegrandD_chain_hardMap' (a : Bool) (f : Fin th.nf)
     {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
     (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
@@ -235,7 +236,7 @@ theorem vertexLeftQ_preIntegrandD_chain_hardMap' (a : Bool) (f : Fin th.nf)
               (vertexLeftQDenLines a f j)) η) := by
   cases a
   · let _ : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeft f) t₂) := ‹Unique (GE.FreeLoop t₂)›
-    exact vertexLeft_preIntegrandD_chain_hardMap' f hR hl hvb hinsb hb hpdf h₁ h₂ hgn dir lsq ℓ e η d m
+    exact vertexLeft_preIntegrandD_chain_hardMap' f hR hl hvb hinsb hresb hb hpdf h₁ h₂ hgn dir lsq ℓ e η d m
   · have hm := vertexLeftQ_chain_mem_base true f hb h₁ h₂
     obtain ⟨eR, eP, eK, eG, eI, eV⟩ := vertexLeftQChainBase_fields true f b
     have hb' : (vertexLeftQChainBase true f b).pairProj = [] := eP.trans hb
@@ -270,6 +271,7 @@ theorem vertexLeftQ_preIntegrandD_chain_hardMap' (a : Bool) (f : Fin th.nf)
       (GE.vertexLeftQ_hlsub true f t₂ hc0' hc1'
         (vertexLeftQ_approxTerm_lsub_minus true f _ t₂ hm 7 (by simp) _ _) i)
       (fun h => by rw [approxTerm_support_ins _ _ t₂ hm, eI]; exact hinsb h)
+      (fun e => by rw [approxTerm_support_res _ _ t₂ hm]; exact hresb e)
       (vertexLeftQ_ltCoeff_hard true f hm dir).1 (vertexLeftQ_ltCoeff_hard true f hm dir).2
       (hs 8 (by simp) _) (hs 7 (by simp) _) e η d m
 
@@ -361,7 +363,7 @@ set_option maxHeartbeats 1000000 in
 theorem vertexLeftQ_uvBarInput_chain_isBigO (fl : Bool) (f : Fin th.nf)
     {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ fl f)}
     (hR : GE.routing (CtGraphs.vertexLeftQ fl f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
@@ -503,7 +505,7 @@ theorem vertexLeftQ_uvBarInput_chain_isBigO (fl : Bool) (f : Fin th.nf)
     (α := fun η => A * (w * (Model.SM.feynmanDenom true p5 η)⁻¹) * N.coeff 0)
     (((GE.tendsto_feynmanDenom_inv true _ hp5ne).const_mul _).const_mul _ |>.mul_const _) ?_
   intro lsq v η _ m
-  rw [vertexLeftQ_preIntegrandD_chain_hardMap' fl f hR hl hvb hinsb hb hpdf h₁ h₂ hgn _ lsq _ true η
+  rw [vertexLeftQ_preIntegrandD_chain_hardMap' fl f hR hl hvb hinsb hresb hb hpdf h₁ h₂ hgn _ lsq _ true η
       (4 - 2 * ε) m,
     GE.sqD_hardMap_update_perp_of_ltCoeff_zero t₂ _ lsq ℓ _ v 0 hu hp lsq true (cond fl 8 5) hz5,
     vertexLeftQ_hardMap_lsq fl f _ t₂ hm _ lsq (Function.update ℓ _ (_, 0)) 0, ← hH, hHv lsq v]
@@ -551,7 +553,7 @@ momenta and slopes ([R.15a.3.p3.h5zz67] in the `O(tt⁻²)` form of the new KH).
 theorem vertexLeft_uvBarInput_chain_isBigO (f : Fin th.nf)
     {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
@@ -594,7 +596,7 @@ theorem vertexLeft_uvBarInput_chain_isBigO (f : Fin th.nf)
             (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)))
       fun tt : ℝ => (tt ^ 2)⁻¹ := by
   letI : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeftQ false f) t₂) := ‹Unique (GE.FreeLoop t₂)›
-  exact vertexLeftQ_uvBarInput_chain_isBigO false f hR hl hvb hinsb hb hpdf h₁ h₂ hgn u hu1 ℓ hε hc H hH
+  exact vertexLeftQ_uvBarInput_chain_isBigO false f hR hl hvb hinsb hresb hb hpdf h₁ h₂ hgn u hu1 ℓ hε hc H hH
     J hJ x a hxdef hadef hx0 hx1 hx A hA w hw p5 hp5 hp5ne N hN hN1 h5perp h7perp
 
 end DISFact

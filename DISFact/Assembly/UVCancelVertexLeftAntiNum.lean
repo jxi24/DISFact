@@ -85,7 +85,7 @@ theorem antiVertexLeftS2_hardMap (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLe
         ((Model.SM.feynmanDenom true (GE.sqD t H 8) η)⁻¹ *
           (Model.SM.feynmanDenom true (GE.sqD t H 6) η)⁻¹) := by
   have e := fun h => GE.propMom_hardMap_minusShift t dir lsq ℓ hk hi hfree hlsub m h
-  rw [antiVertexLeftS2_eq_form f t H hx η d c k ab hins h8 h7, hH, e 6, e 7, e 8,
+  rw [antiVertexLeftS2_eq_form f t H hx η d c k ab hins hres h8 h7, hH, e 6, e 7, e 8,
     GE.lcNeg_minusShift_mul, GE.lcNeg_minusShift_mul]
   simp only [vertexLeftS2Form, vertexLeftN2, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval,
     lcTr6Poly_eval, lcTr8Poly_eval, LC.minusShift_mul_zero]
@@ -157,7 +157,7 @@ theorem antiVertexLeftS2_hG (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ t
         ∏ j, Model.SM.feynmanDenom true
           (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ (antiVertexLeftDenLines f j)) η := by
   rw [antiVertexLeftS2_hardMap f t dir lsq ℓ hk hi hfree hlsub m ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ rfl rfl η d
-    (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) k ab hins h8 h7, hs8, hs7,
+    (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) k ab hins hres h8 h7, hs8, hs7,
     neg_zero, sqD_hardMap_of_freeSlope_zero t dir lsq ℓ false hk hi hfree hlsub 8 hs8 m]
   simp only [Fin.prod_univ_two, antiVertexLeftDenLines, Matrix.cons_val_zero, Matrix.cons_val_one,
     eval_mul, eval_C, div_eq_mul_inv, mul_inv]

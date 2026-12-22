@@ -115,7 +115,7 @@ theorem vertexLeftQ_p5_perp (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.ve
 theorem vertexLeftQ_uvBarInput_T1V_isBigO (fl : Bool) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ fl f)}
     (hR : GE.routing (CtGraphs.vertexLeftQ fl f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)]
@@ -248,7 +248,7 @@ theorem vertexLeftQ_uvBarInput_T1V_isBigO (fl : Bool) (f : Fin th.nf)
     (α := fun η => A * (w * (Model.SM.feynmanDenom true p5 η)⁻¹) * N.coeff 0)
     (((GE.tendsto_feynmanDenom_inv true _ hp5ne).const_mul _).const_mul _ |>.mul_const _) ?_
   intro lsq v η _ m
-  rw [vertexLeftQ_preIntegrandD_T1V_hardMap' fl f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn _ lsq _ true η
+  rw [vertexLeftQ_preIntegrandD_T1V_hardMap' fl f hR hl hvb hinsb hresb hb hpdf h₀ h₁ h₂ hgn _ lsq _ true η
       (4 - 2 * ε) m,
     GE.sqD_hardMap_update_perp_of_ltCoeff_zero t₁ _ lsq ℓ _ v 0 hu hp lsq true (cond fl 8 5) hz5,
     vertexLeftQ_hardMap_lsq fl f b t₁ h₁ _ lsq (Function.update ℓ _ (_, 0)) 0, ← hH, hHv lsq v]
@@ -280,7 +280,7 @@ transverse momentum; `N1k` does not read `k⊥` when `P⊥ = p₅⊥ = p₇⊥ =
 theorem vertexLeft_uvBarInput_T1V_isBigO (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)]
@@ -323,7 +323,7 @@ theorem vertexLeft_uvBarInput_T1V_isBigO (f : Fin th.nf)
             (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)))
       fun tt : ℝ => (tt ^ 2)⁻¹ := by
   letI : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeftQ false f) t₁) := ‹Unique (GE.FreeLoop t₁)›
-  exact vertexLeftQ_uvBarInput_T1V_isBigO false f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn u hu1 ℓ hε hc H hH
+  exact vertexLeftQ_uvBarInput_T1V_isBigO false f hR hl hvb hinsb hresb hb hpdf h₀ h₁ h₂ hgn u hu1 ℓ hε hc H hH
     J hJ x a hxdef hadef hx0 hx1 hx A hA w hw p5 hp5 hp5ne N hN hN1 h5perp h7perp
 
 /-- **[R.15a.3.p3.A6.1]** The `l_reg²`-coefficient of `vertexLeftN2k` at `s₅ = s₇ = 0` (the part of

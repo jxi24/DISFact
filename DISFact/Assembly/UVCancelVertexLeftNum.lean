@@ -221,7 +221,7 @@ theorem vertexLeftS2_hardMap {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGr
         ((Model.SM.feynmanDenom true (GE.sqD t H 5) η)⁻¹ *
           (Model.SM.feynmanDenom true (GE.sqD t H 2) η)⁻¹) := by
   have e := fun h => GE.propMom_hardMap_minusShift t dir lsq ℓ hk hi hfree hlsub m h
-  rw [vertexLeftS2_eq f t H hx η d c k ab hins h5 h7, hH, e 2, e 5, e 7, vertexLeftC2]
+  rw [vertexLeftS2_eq f t H hx η d c k ab hins hres h5 h7, hH, e 2, e 5, e 7, vertexLeftC2]
   simp only [vertexLeftN2, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval, lcTr6Poly_eval,
     lcTr8Poly_eval, LC.minusShift_mul_zero]
   ring

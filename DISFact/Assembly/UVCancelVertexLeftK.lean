@@ -151,7 +151,7 @@ theorem vertexLeftS2_hardMap_k {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (Ct
         ((Model.SM.feynmanDenom true (GE.sqD t H 5) η)⁻¹ *
           (Model.SM.feynmanDenom true (GE.sqD t H 2) η)⁻¹) := by
   have e := fun h => GE.propMom_hardMap_minusShift t dir lsq ℓ hk hi hfree hlsub m h
-  rw [vertexLeftS2_eq f t H hx η d c _ ab hins h5 h7, hH, e 2, e 4, e 5, e 7, vertexLeftC2]
+  rw [vertexLeftS2_eq f t H hx η d c _ ab hins hres h5 h7, hH, e 2, e 4, e 5, e 7, vertexLeftC2]
   simp only [vertexLeftN2k, eval_mul, eval_add, eval_sub, eval_C, lcTr4Poly_eval, lcTr6Poly_eval,
     lcTr8Poly_eval, LC.minusShift_mul_zero]
   ring
@@ -295,7 +295,7 @@ theorem vertexLeftS2_hG_k {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGraph
   rw [vertexLeftS2_hardMap_k f t dir lsq ℓ hk hi hfree hlsub m
       ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ rfl rfl η d
       (c₀ * (Model.SM.feynmanDenom true
-        (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) ab hins h5 h7, hs5, hs7,
+        (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) ab hins hres h5 h7, hs5, hs7,
     sqD_hardMap_of_freeSlope_zero t dir lsq ℓ false hk hi hfree hlsub 5 hs5 m]
   simp only [Fin.prod_univ_two, vertexLeftDenLines, Matrix.cons_val_zero, Matrix.cons_val_one,
     eval_mul, eval_C, div_eq_mul_inv, mul_inv]
@@ -371,7 +371,7 @@ theorem vertexLeftS2_hG_approx_k {th : QCDTheory} (f : Fin th.nf) (t₀ : GE.Ter
           (GE.sqD u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, false⟩ (vertexLeftDenLines f j)) η :=
   vertexLeftS2_hG_k f u.factorTerm dir lsq ℓ hk hi hfree hlsub
     (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 5 (by decide) _)
-    (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 7 (by decide) _) η d c₀ ab hins h5 h7 m
+    (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 7 (by decide) _) η d c₀ ab hins hres h5 h7 m
 
 
 /-! ### [R.15a.3.p3.A6.2] The σ sum as a common factor of `S₁` and `S₂` -/
@@ -384,7 +384,7 @@ theorem vertexLeft_preIntegrandD_T1V_S1 {th : QCDTheory} (f : Fin th.nf)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins : ∀ h, t₁.ins h = 1) (h5 : GE.ltCoeff t₁.factorTerm H.dir 5 = 0)
+    (hins : ∀ h, t₁.ins h = 1) (hres : ∀ e, t₁.res e = none) (h5 : GE.ltCoeff t₁.factorTerm H.dir 5 = 0)
     (h7 : GE.ltCoeff t₁.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t₁.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t₁.factorTerm H 4 k)))]) :
@@ -398,7 +398,7 @@ theorem vertexLeft_preIntegrandD_T1V_S1 {th : QCDTheory} (f : Fin th.nf)
               (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
               (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) *
         vertexLeftS1 f t₁.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) := by
-  rw [vertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c k hins h5 h7 hg,
+  rw [vertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c k hins hres h5 h7 hg,
     mul_assoc _ _ (vertexLeftS1 f t₁.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i)), Finset.sum_mul,
     ← sub_eq_zero, ← mul_sub, ← Finset.sum_sub_distrib]
   refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun σ _ => ?_)
@@ -410,11 +410,11 @@ theorem vertexLeft_preIntegrandD_T1V_S1 {th : QCDTheory} (f : Fin th.nf)
 /-- **[R.15a.3.p3.A6.2] `T₀T₁V` pre-integrand, `S₂ / 2` factored out of the σ sum**
 ([R.15a.3.p3.h5zz16], [R.15a.3.p3.h5zz18]), with the same σ sum as `vertexLeft_preIntegrandD_T1V_S1`. -/
 theorem vertexLeft_preIntegrandD_T0T1V_S2 {th : QCDTheory} (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)} (hres : ∀ e, t₁.res e = none)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (hins₁ : ∀ h, t₁.ins h = 1) (hins₂ : ∀ h, t₂.ins h = 1)
+    (hins₁ : ∀ h, t₁.ins h = 1) (hres₁ : ∀ e, t₁.res e = none) (hins₂ : ∀ h, t₂.ins h = 1) (hres₂ : ∀ e, t₂.res e = none)
     (h5 : GE.ltCoeff t₂.factorTerm H.dir 5 = 0) (h7 : GE.ltCoeff t₂.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t₂.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k)))]) :
@@ -428,7 +428,7 @@ theorem vertexLeft_preIntegrandD_T0T1V_S2 {th : QCDTheory} (f : Fin th.nf)
               (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
               (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) *
         (vertexLeftS2 f t₂.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2) := by
-  rw [vertexLeft_preIntegrandD_T0T1V_scalar (hres := hres) f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hins₂ h5 h7 hg,
+  rw [vertexLeft_preIntegrandD_T0T1V_scalar f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hres₁ hins₂ hres₂ h5 h7 hg,
     mul_assoc _ _ (vertexLeftS2 f t₂.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2), Finset.sum_mul,
     ← sub_eq_zero, ← mul_sub, ← Finset.sum_sub_distrib]
   refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun σ _ => ?_)

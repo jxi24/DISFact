@@ -37,7 +37,7 @@ hypotheses of the `t₁` lemma follow from the canonical routing of `b` (`vertex
 theorem vertexLeft_preIntegrandD_T1V_hardMap' (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)]
@@ -80,6 +80,7 @@ theorem vertexLeft_preIntegrandD_T1V_hardMap' (f : Fin th.nf)
     (GE.vertexLeft_hlsub f t₁ hc0' hc1'
       (vertexLeft_approxTerm_lsub_minus f b hc0 hc1 t₁ h₁ 7 (by decide) _ _) i)
     (fun h => by rw [approxTerm_support_ins _ b t₁ h₁]; exact hinsb h)
+    (fun e => by rw [approxTerm_support_res _ b t₁ h₁]; exact hresb e)
     (vertexLeft_ltCoeff_hard f h₁ dir).1 (vertexLeft_ltCoeff_hard f h₁ dir).2
     (hs 5 (by decide) _) (hs 7 (by decide) _) e η d m
 
@@ -139,7 +140,7 @@ theorem vertexLeft_hardCut_approx₂ (f : Fin th.nf) {b t₀ t₂ : GE.Term (CtG
 theorem vertexLeft_preIntegrandD_T0T1V_hardMap' (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)} (hres : ∀ e, t₁.res e = none)
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
@@ -191,7 +192,9 @@ theorem vertexLeft_preIntegrandD_T0T1V_hardMap' (f : Fin th.nf)
     (GE.vertexLeft_hlsub f t₂ hc0' hc1'
       (vertexLeft_approxTerm_lsub_minus f t₀ hc0₀ hc1₀ t₂ h₂ 7 (by decide) _ _) i)
     (fun h => by rw [approxTerm_support_ins _ b t₁ h₁]; exact hinsb h)
+    (fun e => by rw [approxTerm_support_res _ b t₁ h₁]; exact hresb e)
     (fun h => by rw [approxTerm_support_ins _ t₀ t₂ h₂, approxTerm_support_ins _ b t₀ h₀]; exact hinsb h)
+    (fun e => by rw [approxTerm_support_res _ t₀ t₂ h₂, approxTerm_support_res _ b t₀ h₀]; exact hresb e)
     (vertexLeft_ltCoeff_hard f h₂ dir).1 (vertexLeft_ltCoeff_hard f h₂ dir).2
     (hs 5 (by decide) _) (hs 7 (by decide) _) η d m
 

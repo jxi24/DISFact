@@ -116,7 +116,7 @@ theorem vertexLeftS2_hG {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGraphs.
   rw [vertexLeftS2_hardMap f t dir lsq ℓ hk hi hfree hlsub m
     ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ rfl rfl η d
     (c₀ * (Model.SM.feynmanDenom true
-      (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) k ab hins h5 h7, hs5, hs7,
+      (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) k ab hins hres h5 h7, hs5, hs7,
     sqD_hardMap_of_freeSlope_zero t dir lsq ℓ false hk hi hfree hlsub 5 hs5 m]
   simp only [Fin.prod_univ_two, vertexLeftDenLines, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, eval_mul, eval_C, div_eq_mul_inv, mul_inv]
@@ -261,7 +261,7 @@ theorem vertexLeftS2_hG_approx (f : Fin th.nf) (t₀ : GE.Term (CtGraphs.vertexL
             (vertexLeftDenLines f j)) η :=
   vertexLeftS2_hG f u.factorTerm dir lsq ℓ hk hi hfree hlsub
     (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 5 (by decide) _)
-    (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 7 (by decide) _) η d c₀ k ab hins h5 h7 m
+    (vertexLeft_approxTerm_freeSlope f t₀ hc0 hc1 u hu 7 (by decide) _) η d c₀ k ab hins hres h5 h7 m
 
 /-! ### (ii) `hdeg` for `S₂`: only line `2` is shifted -/
 

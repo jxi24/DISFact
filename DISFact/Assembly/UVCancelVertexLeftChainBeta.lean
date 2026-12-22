@@ -360,7 +360,7 @@ set_option maxHeartbeats 800000 in
 line `cond fl 8 5`, `(p₂, p₅) = cond fl (−p₆, −p₈) (p₂, p₅)`, `vertexLeftQSpin`, `vertexLeftQDenLines`). -/
 theorem vertexLeftQ_three_limits_chain_re_lt_one (fl : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ fl f)}
     (hR : GE.routing (CtGraphs.vertexLeftQ fl f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)] [Unique (GE.FreeLoop t₂)]
@@ -455,7 +455,7 @@ theorem vertexLeftQ_three_limits_chain_re_lt_one (fl : Bool) (f : Fin th.nf) {b 
     · simpa only [F₁, F₂, hε, ↓reduceIte] using key.2.2 ε
   · by_cases hε : ε.re < 1
     · simp only [F₁, hε, ↓reduceIte]
-      refine (vertexLeftQ_uvBarInput_T1V_isBigO fl f hR hl hvb hinsb hb hpdf h₀ h₁ h₃ hgn u hu1 ℓ hε hc₁
+      refine (vertexLeftQ_uvBarInput_T1V_isBigO fl f hR hl hvb hinsb hresb hb hpdf h₀ h₁ h₃ hgn u hu1 ℓ hε hc₁
         H hH _ rfl x a₁ hx₁ ha₁ hx0 hx1 hx A hA₁ w hw₁ p5 hp5₁ hp5ne (N₁ ε) (hN₁ ε) (hβ₁ ε)
         h5perp₁ h7perp₁).congr_left fun s => ?_
       simp only [G₁, K, α, S]
@@ -464,7 +464,7 @@ theorem vertexLeftQ_three_limits_chain_re_lt_one (fl : Bool) (f : Fin th.nf) {b 
       exact Asymptotics.isBigO_zero _ _
   · by_cases hε : ε.re < 1
     · simp only [F₂, hε, ↓reduceIte]
-      refine (vertexLeftQ_uvBarInput_chain_isBigO fl f hR hl hvb hinsb hb hpdf h₁ h₂ hgn u hu1 ℓ hε
+      refine (vertexLeftQ_uvBarInput_chain_isBigO fl f hR hl hvb hinsb hresb hb hpdf h₁ h₂ hgn u hu1 ℓ hε
         hc₂ H hH₂ _ rfl x a₂ hx₂ ha₂ hx0 hx1 hx A hA₂ w hw₂ p5 hp5₂ hp5ne (N₂ ε) (hN₂ ε) (hβ₂ ε)
         h5perp₂ h7perp₂).congr_left fun s => ?_
       simp only [G₂, K, α, S]
@@ -480,7 +480,7 @@ set_option maxHeartbeats 800000 in
 `twoPoleG` values, then A6.6). Extra inputs `p₅⊥ = p₇⊥ = 0` at `H` (frame facts of the call site). -/
 theorem vertexLeft_three_limits_chain_re_lt_one (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
-    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1) (hresb : ∀ e, b.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
     (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)] [Unique (GE.FreeLoop t₂)]
@@ -545,7 +545,7 @@ theorem vertexLeft_three_limits_chain_re_lt_one (f : Fin th.nf) {b t₁ t₂ : G
           atTop (𝓝 0) := by
   letI : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeftQ false f) t₁) := ‹Unique (GE.FreeLoop t₁)›
   letI : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeftQ false f) t₂) := ‹Unique (GE.FreeLoop t₂)›
-  exact vertexLeftQ_three_limits_chain_re_lt_one false f hR hl hvb hinsb hb hpdf h₁ h₂ hgn u hu1 ℓ H hH
+  exact vertexLeftQ_three_limits_chain_re_lt_one false f hR hl hvb hinsb hresb hb hpdf h₁ h₂ hgn u hu1 ℓ H hH
     x a₁ a₂ hx0 hx1 hx A w p5 hp5ne N₁ N₂ hc₁ hx₁ ha₁ hA₁ hw₁ hp5₁ hN₁ hc₂ hx₂ ha₂ hA₂ hw₂ hp5₂ hN₂ hN0
     hβ₁ hβ₂ h5perp₁ h7perp₁ h5perp₂ h7perp₂
 
