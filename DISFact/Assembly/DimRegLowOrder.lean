@@ -74,7 +74,8 @@ theorem tendsto_term_lowOrder (D : DimReg) (ct : CounterTerms th.nf) (T : Target
     obtain ⟨h1, h2, h3, h4⟩ := regionRemainderExpr_support_fields th ct T Γ i x Q μr hR u hu
     have hhas := hasCt_eq_false_of_lowOrder hk hΓ
     cases hos : GE.onShellInsertion u with
-    | true => exact tendsto_term_of_onShell D u h4 (by rw [h2]; rfl) hhas hos
+    | true =>
+      exact tendsto_term_of_onShell D u h4 (by rw [h2]; rfl) hhas hos
         (by have := ((Set.Finite.mem_toFinset _).mp hΓ).2; omega)
     | false => exact h R hR h1 h2 h3 h4 hhas hos
 
