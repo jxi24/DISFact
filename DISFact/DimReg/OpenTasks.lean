@@ -3,6 +3,7 @@ import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitMassive
 import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.SplitBubble
+import DISFact.DimReg.MasslessBubbleProof
 import DISFact.DimReg.SplitMassless
 import DISFact.DimReg.SplitMasslessCore
 import DISFact.DimReg.WilsonProof
@@ -119,7 +120,10 @@ theorem masslessBubble (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 
       =ᶠ[codiscrete ℂ] fun s =>
         (Real.pi : ℂ) ^ (s / 2) * ((‖p‖ ^ 2 : ℝ) : ℂ) ^ (s / 2 - a - b) *
           (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
-          (Gamma a * Gamma b * Gamma (s - a - b)) := by sorry
+          (Gamma a * Gamma b * Gamma (s - a - b)) := by
+  by_cases hab : 0 < a.re ∧ 0 < b.re
+  · exact masslessBubble_of_re_pos hab.1 hab.2 p hp
+  · exact masslessBubble_of_not_re_pos hab p hp
 
 end DR
 
