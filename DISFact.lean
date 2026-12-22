@@ -159,6 +159,7 @@ import DISFact.Assembly.WitnessQuarkClassify
 import DISFact.Assembly.WitnessQuarkCuts
 import DISFact.Assembly.WitnessQuarkLoop
 import DISFact.Assembly.WitnessQuarkOrder
+import DISFact.Assembly.WitnessStruckLine
 import DISFact.Assembly.WitnessTadpole
 import DISFact.Assembly.WitnessTadpoleColor
 import DISFact.Assembly.PartnerIdentity
