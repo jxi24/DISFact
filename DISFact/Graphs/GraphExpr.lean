@@ -2143,7 +2143,12 @@ B23, project lead 2026-12-04, Collins (11.5)–(11.6), Q13): `g^{μν} → +k^μ
 Feynman propagator `−i g^{μν}/(k² + iη)`, `k^μ` at the marked (hard) end. (Old: `−k^μ n^ν/(n·k)`.)
 On a cut gluon line (an `A`–`H` gluon across the cut, B29 (a), project lead 2026-12-06 on #11) the
 same replacement acts on the cut numerator: `−g^{μν} → −k^μ n^ν/(n·k)`; the `2π δ⁺(k²)` is in the
-cut Jacobian [GE.E14a]. (Old: the cut numerator was `−g^{μν}` whatever `gnum`.) -/
+cut Jacobian [GE.E14a]. (Old: the cut numerator was `−g^{μν}` whatever `gnum`.)
+Unmarked virtual line: the covariant propagator `−i (g − (1 − ξ) k_μ k_ν/(k² + iη))/(k² + iη)`.
+Old → new (B89 option (A), project lead 2026-12-22):
+`gluonPropNum g left ξ (cvec k) (basisSlot μ) (basisSlot ν) / den` (gauge term `k^μ k^ν/k²`, no iη) →
+`sideConj left (−i) * (g (basisSlot μ) (basisSlot ν) − (1 − ξ) * (cvec k μ * cvec k ν) / den) / den`
+(covariant components, B31 (a); iη in the gauge term, B86). Unchanged at `ξ = 1`. -/
 noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h : Fin Γ.g.nH)
     (μ ν : Fin 4) : ℂ :=
   let h' := Γ.g.pair h
@@ -2170,8 +2175,9 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
     | .transverse, _ | _, .transverse =>
       Chain.sideConj left (-Complex.I) * (if μ = ν ∧ (μ = 1 ∨ μ = 2) then -1 else 0) / den
     | _, _ =>
-      Model.SM.gluonPropNum DiracModel4.g left t.kin.gaugeParam (cvec k)
-        (Chain.basisSlot μ) (Chain.basisSlot ν) / den
+      Chain.sideConj left (-Complex.I) *
+        (DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot ν) -
+          (1 - (t.kin.gaugeParam : ℂ)) * (cvec k μ * cvec k ν) / den) / den
 
 /-- **[GE.E10] Line factor** of the line of half-edge `h` (used for the representative
 `h < pair h`), at `i0 = η`:
@@ -2180,7 +2186,8 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
 * quark lines: `ins · N · ins` with `N = i p̸/(p² + iη)` (conjugated right of the cut), the on-shell
   numerator `p̸_on` on virtual-loop lines (Q-G2), or `p̸` on a cut line (its `2π δ⁺` is in the
   minus integration); rows at the incoming end of the next vertex;
-* gluon lines: Feynman/covariant `gluonPropNum`, the K-gluon `+k^μ n^ν/(n·k)` (B23; `k^μ` at the
+* gluon lines [GE.E10b]: Feynman/covariant `g − (1 − ξ) k_μ k_ν/(k² + iη)` (B89), the K-gluon
+  `+k^μ n^ν/(n·k)` (B23; `k^μ` at the
   marked half-edge) or the transverse `g_T^{μν}`, each times `−i/(k² + iη)` (conjugated right),
   or `−g^{μν}` on a cut line;
 * ghost lines: `i/(k² + iη)`, or `1` on a cut line (ghost cuts kept, Q6; sign convention to be
