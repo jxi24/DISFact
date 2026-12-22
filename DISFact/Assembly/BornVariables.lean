@@ -455,25 +455,25 @@ theorem termEvalPlusAt_eq_flip (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) =
       ring
 
 /-- **[R.15c.1.m16a]** Integrals over the variables of a single loop are integrals over its
-light-front momentum. -/
-theorem integrable_oneLoop_iff {ι : Type*} [Fintype ι] [Unique ι] (F : (ι → LF.Momentum) → ℂ) :
-    (Integrable (fun z : LF.Momentum => F fun _ => z) ↔ Integrable F) ∧
-      ∫ z : LF.Momentum, F (fun _ => z) = ∫ ℓ, F ℓ := by
-  have hes := (volume_preserving_funUnique ι LF.Momentum).symm
-    (MeasurableEquiv.funUnique ι LF.Momentum)
-  have hsymm : (fun z : LF.Momentum => F fun _ => z) =
-      F ∘ (MeasurableEquiv.funUnique ι LF.Momentum).symm := by
-    funext z
-    refine congrArg F ((MeasurableEquiv.funUnique ι LF.Momentum).injective ?_)
-    rw [MeasurableEquiv.apply_symm_apply]
-    rfl
-  have hemb := (MeasurableEquiv.funUnique ι LF.Momentum).symm.measurableEmbedding
-  refine ⟨?_, ?_⟩
-  · rw [hsymm]
-    exact hes.integrable_comp_emb hemb
-  · refine (congrArg (fun f : LF.Momentum → ℂ => ∫ z, f z) hsymm).trans ?_
-    exact hes.integral_comp hemb F
+momentum (for any σ-finite measure space `M` of momenta). -/
+theorem integrable_oneLoop_iff {ι M : Type*} [Fintype ι] [Unique ι] [MeasureSpace M]
+    [SigmaFinite (volume : Measure M)] (F : (ι → M) → ℂ) :
+    (Integrable (fun z : M => F fun _ => z) ↔ Integrable F) ∧
+      ∫ z : M, F (fun _ => z) = ∫ ℓ, F ℓ := by
+  have hev : MeasurePreserving (fun ℓ : ι → M => ℓ default) volume volume :=
+    volume_preserving_funUnique ι M
+  have hemb : MeasurableEmbedding (fun ℓ : ι → M => ℓ default) :=
+    (MeasurableEquiv.funUnique ι M).measurableEmbedding
+  have hF : ((fun z : M => F fun _ => z) ∘ fun ℓ : ι → M => ℓ default) = F := by
+    funext ℓ
+    exact congrArg F (funext fun i => congrArg ℓ (Subsingleton.elim _ _))
+  have h1 := hev.integrable_comp_emb hemb (g := fun z : M => F fun _ => z)
+  have h2 := hev.integral_comp hemb (fun z : M => F fun _ => z)
+  rw [hF] at h1
+  refine ⟨h1.symm, h2.symm.trans ?_⟩
+  exact congrArg (fun f : (ι → M) → ℂ => ∫ ℓ, f ℓ) hF
 
+set_option maxHeartbeats 1000000 in
 /-- **[R.15c.1.m16] The integrals of the two evaluators agree** for one loop with one cut line
 ([R.15c.1.m15], [R.15c.1.m12]), at finite `η`; integrability is equivalent. -/
 theorem integrable_termEvalPlusAt_iff (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) = [c])
@@ -508,8 +508,10 @@ theorem integrable_termEvalPlusAt_iff (hj : ∀ j, j = j₀) (hc : cutReps (Γ :
         g (flipLoop a (t.route.qCoeff c) t.kin.q z) := by
     filter_upwards [h1, h2] with z hz1 hz2
     exact termEvalPlusAt_eq_flip t c j₀ hj hc ha heik hqT (fun _ => z) hz1 hz2 η
-  obtain ⟨hA, hA'⟩ := integrable_oneLoop_iff (ι := Fin Γ.g.loops) fun ℓ => termEvalPlusAt t ℓ η
-  obtain ⟨hB, hB'⟩ := integrable_oneLoop_iff (ι := Fin Γ.g.loops) fun ℓ => termEvalAt t ℓ η
+  obtain ⟨hA, hA'⟩ := integrable_oneLoop_iff (ι := Fin Γ.g.loops) (M := LF.Momentum)
+    fun ℓ => termEvalPlusAt t ℓ η
+  obtain ⟨hB, hB'⟩ := integrable_oneLoop_iff (ι := Fin Γ.g.loops) (M := LF.Momentum)
+    fun ℓ => termEvalAt t ℓ η
   exact ⟨hA.symm.trans ((integrable_congr hfg).trans (hi.trans hB)),
     hA'.symm.trans ((integral_congr_ae hfg).trans (hI.trans hB'))⟩
 
