@@ -1,9 +1,9 @@
 import DISFact.Assembly.OrderOneRelabel
 
-/-! # Target-only insertions: region and matching of the representatives (B90 (A))
+/-! # Target-only insertions: the region of the representatives (B90 (A))
 
-The only region of [P4.h8.d5] is `{target, qqg vertex}`. Its projected term is the Born hard part
-of the `k = 0` handbag times the PDF graph [P4.h8.d6]. -/
+The only region of [P4.h8.d5] is `{target, qqg vertex}`. Its projected term is matched
+with the PDF graph [P4.h8.d6] in `OrderOneTargetOnlyReduce.lean`. -/
 
 namespace DISFact
 
@@ -95,24 +95,5 @@ theorem targetOnlyDIS_region_eq (f : Fin nf) (left anti : Bool)
       · exact hc.2.1 rfl
   ext v
   fin_cases v <;> simp [h0, h1, h2, h3]
-
-/-- **[P4.h8.s4.h6] (TODO) Matching of the target-only representatives** (B90 (A)): the projected
-term of [P4.h8.d5] at `A = {target, qqg}` is the weighted Born endpoint times the value of the PDF
-graph [P4.h8.d6]. True factor by factor (check in NOTES/blockers/B90.md): equal labelling, coupling
-and colour factors; the collinear piece [GE.E24z2] and the PDF chain [GE.E32e] are the same product
-`γ⁺/2`, `k̸/(k² ± iη)`, `qqg` slot at the unprojected `k`; the hard trace, cut Jacobian and on-shell
-map are those of the `k = 0` handbag [P4.h7.h62] and fix `k⁺ = xP⁺`, the pinned value of the
-PDF graph. The equality holds at each `η > 0`, before the limit. -/
-theorem evalD_targetOnlyDIS_eq_pdf {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf) (left anti : Bool)
-    (i : StructFn) (x : Set.Ioo (0 : ℝ) 1) {Q : ℝ} (hQ : Q ≠ 0) (μ : ℝ) {ε : ℂ}
-    (hε : (4 - 2 * ε : ℂ) ≠ 2) :
-    evalD D (Finsupp.linearCombination ℂ
-        (approxTerm (Γ := targetOnlyDIS f left anti) ({0, 3} : Finset (Fin 4)))
-        (disExpr th ct T (targetOnlyDIS f left anti) i x Q μ)) ε =
-      ((i.weight x : ℂ) * ((th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1))) *
-        pdfGraphValue th D ct T (if anti then Parton.antiquark f else Parton.quark f)
-          (targetOnlyPDF f left anti) x μ ε := by
-  sorry
 
 end DISFact

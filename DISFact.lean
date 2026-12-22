@@ -155,6 +155,7 @@ import DISFact.Assembly.OrderOneRelabel
 import DISFact.Assembly.OrderOneTargetOnlyClass
 import DISFact.Assembly.OrderOneTargetOnlyClassify
 import DISFact.Assembly.OrderOneTargetOnlyMatch
+import DISFact.Assembly.OrderOneTargetOnlyReduce
 import DISFact.Assembly.OrderOneTargetOnlyScope
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.WitnessDimReg

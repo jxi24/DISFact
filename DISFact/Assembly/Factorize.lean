@@ -11,7 +11,7 @@ import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.CtKeep
 import DISFact.Assembly.OrderOneClassify
 import DISFact.Assembly.OrderOnePdf
-import DISFact.Assembly.OrderOneTargetOnlyMatch
+import DISFact.Assembly.OrderOneTargetOnlyReduce
 import DISFact.Assembly.OrderOneWard
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAntiProjectedHi
@@ -1606,7 +1606,7 @@ theorem sum_regionTermValue_targetOnly_labelling (ren : MSbarScheme th D)
 orientation and side, the DIS region sums of the target-only labellings are the weight times the
 Born coefficient times the values of the PDF target-only labellings. Both classes have `4! · 10!`
 labellings ([P4.h8.s4.h1], [P4.h8.s4.h2]) with label-independent values ([P4.h8.s4.h7],
-[P4.h8.r2]); the representatives match by [P4.h8.s4.h6]. -/
+[P4.h8.r2]); the representatives match by [P4.h8.s4.h6] (BLOCKED: B92). -/
 theorem sum_regionTermValue_targetOnly_eq (ren : MSbarScheme th D)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) {Q : ℝ} (hQ : Q ≠ 0) (μr μf : ℝ) {ε : ℂ} (hε : (4 - 2 * ε : ℂ) ≠ 2)
