@@ -1,17 +1,18 @@
 import DISFact.Assembly.UVCancelCatEars
 import DISFact.Assembly.UVCatEarsOrdinaryN4
 import DISFact.Assembly.UVCatEarsClosedLoop
+import DISFact.Assembly.WitnessTadpole
 
 /-!
 # [R.15a.3.E.h2n] Family split of the order-two sum failing `Keep`
 
 Helpers for [R.15a.3.E.h2n] `tendsto_sum_notKeep_remainderUVValueD_two_catEars` (`Factorize.lean`;
 plan in `NOTES/blockers/B67.md`, "E.h2 h2n plan"). The parts that do not depend on the definition
-of `uvBarInput` [GE.E30a] (pending PR #194, B87):
+of `uvBarInput` [GE.E30a] only through [P5.V.d2] (PR #194, B87):
 * the pre-integrand of every non-PDF term without pair projection vanishes on the N2 labellings
   (closed quark triangle, outside stage A; [R.15a.3.E.h2n1]–[R.15a.3.E.h2n3]);
-* hence their UV value [R.15a.d1] is `0` once `uvBarInput` of a vanishing pre-integrand is `0`
-  (the hypothesis `hbar`, the one step left for after #194; [R.15a.3.E.h2n4], [R.15a.3.E.h2n5]);
+* hence their UV value [R.15a.d1] is `0`, since `uvBarInput` of a vanishing pre-integrand is `0`
+  ([P5.V.d2] `uvBarInput_eq_zero_of_preIntegrandD`; [R.15a.3.E.h2n4], [R.15a.3.E.h2n5]);
 * the order-two sum is the `ctCurrent`/`ctQuark` counterterm part plus the N1/N4 ordinary part
   ([R.15a.3.E.h2n6], [R.15a.3.E.h2n7]);
 * the `F2` projector split in terms of the `F1` one ([R.15a.3.E.h2n8]) and the `ε`-slopes of the
@@ -105,13 +106,10 @@ theorem termUVValueD_eq_zero_of_uvBarInput {Γ : CutGraph th.nf} (t : GE.Term Γ
 
 /-- **[R.15a.3.E.h2n5] The N2 graphs give `0`** (the zero route, project lead 2026-12-22, B67):
 an N2 labelling failing [R.15a.3.keep] without counterterm vertex has UV value [R.15a.d1] `0`,
-given `hbar`: `uvBarInput` [GE.E30a] of a term with vanishing pre-integrand is `0` (the one step
-that depends on the definition of `uvBarInput`, PR #194). -/
+since `uvBarInput` [GE.E30a] of a term with vanishing pre-integrand is `0` ([P5.V.d2]). -/
 theorem remainderUVValueD_eq_zero_of_catEarsN2 (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hk : ¬ Keep Γ)
     (hhas : GE.hasCt (Γ := Γ) = false) (hN2 : catEarsN2 Γ)
-    (hbar : ∀ t : GE.Term Γ, (∀ H η d, GE.preIntegrandD t H η d = 0) →
-      ∀ u ℓ ε s, GE.uvBarInput t u ℓ ε s = 0)
     (i : StructFn) (x Q μr : ℝ) :
     remainderUVValueD radialDimReg th ct T Γ i x Q μr = 0 := by
   rw [remainderUVValueD_eq_of_not_keep radialDimReg ct T hk]
@@ -122,8 +120,9 @@ theorem remainderUVValueD_eq_zero_of_catEarsN2 (ct : CounterTerms th.nf)
     simp only [Finsupp.linearCombination_single, one_smul]
     funext ε
     exact termUVValueD_eq_zero_of_uvBarInput _ rfl rfl hhas
-      (hbar _ fun H η d => preIntegrandD_catEarsN2 hN2 _ rfl
-        (by simp [GE.pairChain, GE.Term.base]) H η d) ε
+      (fun u ℓ ε s => congrFun (congrFun (GE.uvBarInput_eq_zero_of_preIntegrandD _
+        (fun H η d => preIntegrandD_catEarsN2 hN2 _ rfl
+          (by simp [GE.pairChain, GE.Term.base]) H η d) u ℓ) ε) s) ε
 
 open Classical in
 /-- **[R.15a.3.E.h2n6] Family split of the order-two sum failing `Keep`** (B67, "E.h2 h2n
@@ -134,8 +133,6 @@ that are not N2 (the N2 ones give `0`, [R.15a.3.E.h2n5]; the rest are N1 or N4,
 [R.15a.3.E.h2n7]). -/
 theorem sum_notKeep_remainderUVValueD_two_families (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf)
-    (hbar : ∀ (Γ : CutGraph th.nf) (t : GE.Term Γ), (∀ H η d, GE.preIntegrandD t H η d = 0) →
-      ∀ u ℓ ε s, GE.uvBarInput t u ℓ ε s = 0)
     (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
     ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
         remainderUVValueD radialDimReg th ct T Γ i x Q μr ε =
@@ -154,7 +151,7 @@ theorem sum_notKeep_remainderUVValueD_two_families (ct : CounterTerms th.nf)
   obtain ⟨hΓ, hN2⟩ := Finset.mem_filter.mp hΓ
   obtain ⟨hΓ, hhas, -⟩ := Finset.mem_filter.mp hΓ
   exact congrFun (remainderUVValueD_eq_zero_of_catEarsN2 ct T (Finset.mem_filter.mp hΓ).2 hhas
-    hN2 (hbar Γ) i x Q μr) ε
+    hN2 i x Q μr) ε
 
 /-- **[R.15a.3.E.h2n7] The ordinary non-N2 graphs are N1 or N4** ([R.15a.3.E.h2j37]): a graph
 of the ordinary part of [R.15a.3.E.h2n6] is a labelling of an N1 family (vertex entry, gluon
