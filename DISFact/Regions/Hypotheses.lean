@@ -93,6 +93,18 @@ noncomputable def uvSubValueD (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ
         uvSubtraction (GE.uvBarInput t u (GE.withHard u b lp 0)) t.kin.μ ε (ρ ^ 2))
       ∂MeasureTheory.volume ∂GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1
 
+/-- **[R.15a.d1r] Dim-reg value of the UV subtractions of a struck-line self-energy** (B93 (A),
+project lead 2026-12-22): the `uvSub` entries of [GE.14r], half per side of the cut, with the prefactor
+of [R.15a.d1b]. Its value is `+½ δ₂ ×` Born per side up to `O(ε)`. `0` where [GE.14r] is `0`. -/
+noncomputable def struckUVValueD (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ) (ε : ℂ) : ℂ :=
+  open Classical in
+  if t.kin.gaugeParam ≠ 1 then 0
+  else match GE.struckSE t with
+    | none => 0
+    | some t' => (1 / 2 : ℂ) * (GE.ctCoeff t' ε *
+        FR.couplingFactor t'.kin.μ ε (Γ.g.gPower - 2 * GE.ctOrderSum (Γ := Γ)) *
+        (t'.uvSub.map fun u => uvSubValueD D t' u.loop ε).sum)
+
 /-- **[R.15a.d1b] Dim-reg value of the UV subtractions of a term** (B21 (c2.0); decision of the
 project lead, 2026-12-07): the part of the dim-reg value [GE.15] of `t` that is not the
 `d`-extension of its 4-dimensional value [GE.14].
@@ -101,14 +113,15 @@ project lead, 2026-12-07): the part of the dim-reg value [GE.15] of `t` that is 
   the subtraction side; a counterterm graph's remainder is `O(1/ε)` times a power-suppressed
   tree difference, not continuous at `ε = 0`).
 * On the terms [GE.15d] amputates (on-shell insertions [GE.E27b], value `0` in `d` dimensions)
-  it is `0`; [GE.14] is `0` there as well (B33 (a), project lead 2026-12-07), so both sides agree.
+  it is [R.15a.d1r], the subtractions of the struck-line integrand [GE.14r] (old → new, B93 (A),
+  project lead 2026-12-22; old: `0`, as [GE.14] was `0` there, B33 (a)).
 * Otherwise it is the sum over the term's `uvSub` entries of [R.15a.d1a], with the prefactor of
   [GE.15d]: the counterterm coefficient [GE.E14r] and the bare-coupling factor
   `μ^{ε (gPower − 2 Σ j_v)}` [GE.E14s] (both `1` at `ε = 0`, as in the 4-dimensional [GE.14]). -/
 noncomputable def termUVValueD (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ) : ℂ → ℂ :=
   fun ε =>
     if t.pdfCt.isSome || t.kin.pdf.isSome || GE.hasCt (Γ := Γ) then GE.termEvalD D t ε
-    else if GE.onShellInsertion t then 0
+    else if GE.onShellInsertion t then struckUVValueD D t ε
     else GE.ctCoeff t ε * FR.couplingFactor t.kin.μ ε (Γ.g.gPower - 2 * GE.ctOrderSum (Γ := Γ)) *
       (t.uvSub.map fun u => uvSubValueD D t u.loop ε).sum
 

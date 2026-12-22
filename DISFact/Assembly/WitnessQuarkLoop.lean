@@ -425,7 +425,7 @@ variable {th : QCDTheory}
 /-- **[P5.V.d2]** A DIS or PDF term whose `d`-dimensional DIS pre-integrand vanishes has
 vanishing UV-subtracted dim-reg value `termEvalD − termUVValueD` (radial functional). -/
 theorem termEvalD_sub_termUVValueD_eq_zero_of_preIntegrandD {Γ : CutGraph th.nf} (t : GE.Term Γ)
-    (h0 : t.kin.pdf = none → ∀ H η d, GE.preIntegrandD t H η d = 0) (ε : ℂ) :
+    (h0 : t.kin.pdf = none → ∀ r H η d, GE.preIntegrandD (t.withRes r) H η d = 0) (ε : ℂ) :
     GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε = 0 := by
   by_cases h1 : (t.pdfCt.isSome || t.kin.pdf.isSome || GE.hasCt (Γ := Γ)) = true
   · simp only [termUVValueD, h1, ite_true, sub_self]
@@ -435,8 +435,7 @@ theorem termEvalD_sub_termUVValueD_eq_zero_of_preIntegrandD {Γ : CutGraph th.nf
       at h1'
     obtain ⟨⟨hpc, hpdf⟩, hct⟩ := h1'
     have hU : termUVValueD (th := th) radialDimReg t ε = 0 := by
-      simp [termUVValueD, hpc, hpdf, hct,
-        uvSubValueD_radial_eq_zero_of_preIntegrandD t (h0 hpdf)]
+      exact termUVValueD_radial_eq_zero_of_preIntegrandD t (by simp [hpc, hpdf, hct]) (h0 hpdf) ε
     rw [hU, sub_zero, GE.termEvalD_of_pdfCt_none _ _ hpc]
     exact GE.termEvalDBare_radial_eq_zero t (h0 hpdf) ε
 

@@ -1,3 +1,4 @@
+import DISFact.Graphs.StruckLine
 import DISFact.Assembly.RemainderPieces
 import DISFact.DimReg.SplitUVTerms
 import DISFact.Regions.TargetTop
@@ -56,19 +57,21 @@ private theorem evalD_disExpr_and_regions_of_routing
   exact ⟨heval _ hdis, Finset.sum_eq_zero fun A _ => heval _ (hregion A)⟩
 
 /-- **[R.15a.3.p2h.h2]** A cut-line insertion detected by [GE.E27b] vanishes before and after
-the region subtractions, which preserve its routing. -/
+the region subtractions, which preserve its routing, unless it is a cut-line `ctQuark` graph
+(`hct`, B94-2, project lead 2026-12-22: those have the value [GE.15r]; old: no `hct`). -/
 theorem evalD_disExpr_and_regions_of_onShellInsertion
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf}
     (i : StructFn) (x Q μr : ℝ) (ε : ℂ)
     (h : ∀ R, routing Γ = some R →
-      onShellInsertion (Term.base (disKin th ct T i x Q μr) R) = true) :
+      onShellInsertion (Term.base (disKin th ct T i x Q μr) R) = true)
+    (hct : ∀ t : Term Γ, struckCt t = none) :
     evalD radialDimReg (disExpr th ct T Γ i x Q μr) ε = 0 ∧
       (∑ A, evalD radialDimReg (regionTermExpr th ct T Γ i x Q μr A) ε) = 0 := by
   refine evalD_disExpr_and_regions_of_routing ct T i x Q μr ε _ h ?_
   intro t ht _ hp
   rw [termEvalD_of_pdfCt_none _ _ hp]
   have hos : onShellInsertion t = true := ht
-  simp [termEvalDBare, hos]
+  simp [termEvalDBare, hos, struckValueD_of_none t (hct t)]
 
 /-- **[R.15a.3.p2h.h3]** Vanishing of the reduced light-front integrand at every hard direction
 implies vanishing of the bare radial dim-reg value. -/

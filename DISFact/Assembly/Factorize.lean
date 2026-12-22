@@ -647,7 +647,9 @@ theorem remainderUVValueD_ct_eq (ct : CounterTerms th.nf) (T : TargetSubgraph th
   simp [regionValueD, regionTermExpr, Finset.sum_apply]
 
 set_option maxHeartbeats 1000000 in
-/-- **[R.15a.3.p2h] Classification of the counterterm graphs at `gPower = 2`** (B54, step 1):
+/-- **[R.15a.3.p2h] (TODO, to be restated) Classification of the counterterm graphs at `gPower = 2`**
+(false since B94-2, project lead 2026-12-22, for `ctQuark` on the cut line, which has the value
+[GE.15r]; restatement B95 (A), `NOTES/design-struck-line.md` §5) (B54, step 1):
 a DIS cut graph with a counterterm vertex and `gPower = 2` that is not a labelling [R.15a.3.c9] of
 one of the eight counterterm handbags [R.15a.3.c1]–[R.15a.3.c4], [R.15a.3.c10]–[R.15a.3.c13] has
 dim-reg value `0`: outside the
@@ -689,9 +691,9 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
       · exact ((hnot f).2.2.2.1 h).elim
       · exact ((hnot f).2.2.2.2.2.2.1 h).elim
       · exact ((hnot f).2.2.2.2.2.2.2 h).elim
-      · have hos := CtGraphs.evalD_disExpr_and_regions_of_onShellInsertion ren.ct T i x Q μr ε
-          (fun R _ => h (GE.disKin th ren.ct T i x Q μr) R)
-        exact hos
+      · -- (TODO) B94-2: `ctQuark` on the cut line now has the value [GE.15r] `−½ δ₂ ×` Born, so
+        -- this case is false; to be restated with these graphs on the [R.15a.3.p3] side (B95 (A))
+        sorry
   · -- `ctGluon` / `ctGhost`: outside every chain construction [R.15a.3.p2h.h4]
     exact CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost ren.ct T i x Q μr ε v 1 hvg
 
@@ -1082,7 +1084,8 @@ theorem sum_ctGraphs_remainderUVValueD_eq_sum_evalD (ren : MSbarScheme th radial
     · exact regionValueD_eq_zero_of_not_keep ren.ct T hk i x Q μr ε
   rw [Finset.sum_congr rfl key, Finset.sum_neg_distrib, hrv, neg_zero]
 
-/-- **[R.15a.3.p2] Counterterm graphs cancel pairwise** (B53 item 2, route (i)): for a
+/-- **[R.15a.3.p2] (TODO, to be restated) Counterterm graphs cancel pairwise** (false since B94-2 for the
+cut-line `ctQuark` graphs; depends on the `sorry` in [R.15a.3.p2h]; B95 (A)) (B53 item 2, route (i)): for a
 valid MS-bar scheme and all large `Q`, the dim-reg UV-subtraction values [R.15a.d1] of the DIS cut
 graphs with a counterterm vertex, which are their whole dim-reg values ([R.15a.d1b]), sum to `0` on
 a punctured neighbourhood of `ε = 0`. Proof route: the `ctQuark` insertion on the uncut target

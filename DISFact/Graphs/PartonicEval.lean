@@ -440,9 +440,22 @@ noncomputable def disEndpoint (D : DimReg) (t : Term Γ) (L : FullLoop Γ) (ε :
       | .one _ c => virtualLoop D t L c (quarkDISNumerator t) ε
       | .other => 0)
 
+/-- **[G.37.E32r]** (B94-2, project lead 2026-12-22) The cut-line `ctQuark` graph with an external
+parton: half the endpoint value [G.37.E32] of the residue term [GE.E27r], i.e.
+`−½ ct(ctQuark f 1) ×` Born per graph. [G.37.E22] counts only the two external legs, so the cut
+line is counted once. `0` for other insertions and external-leg insertions. -/
+noncomputable def disCutCt (D : DimReg) (R : MomentumRouting Γ) (t : Term Γ) (ε : ℂ) : CoeffFn :=
+  if externalInsertion R then 0
+  else match struckCt t, cutReps (Γ := Γ), externalPoint R t.kin.q with
+    | some t', [_], some (_, _, L) =>
+      let v := disEndpoint D t' L ε
+      ⟨1 / 2 * v.delta, fun z => 1 / 2 * v.plus z, fun z => 1 / 2 * v.reg z⟩
+    | _, _, _ => 0
+
 /-- **[G.37.E33]** The order-two amputated DIS graph value for a quark,
 antiquark or gluon target. The remaining cut constraint selects the endpoint or
-two-particle branch. -/
+two-particle branch. Old → new (B94-2, project lead 2026-12-22): on-shell insertions `0` →
+[G.37.E32r], nonzero only for the cut-line `ctQuark` graphs. -/
 noncomputable def disOneLoop (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) : CoeffFn :=
   open Classical in
@@ -453,7 +466,7 @@ noncomputable def disOneLoop (th : QCDTheory) (D : DimReg) (ct : CounterTerms th
       | some R =>
         let atZ := fun z hz => disTerm th ct R i Q μ z hQ hz
         let endpoint := atZ 1 one_pos
-        if externalInsertion R || onShellInsertion endpoint then 0 else
+        if externalInsertion R || onShellInsertion endpoint then disCutCt D R endpoint ε else
         match cutReps (Γ := Γ) with
         | [_] =>
           match externalPoint R endpoint.kin.q with
