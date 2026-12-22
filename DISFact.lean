@@ -193,6 +193,7 @@ import DISFact.Assembly.UVCatEarsOrdinaryN2
 import DISFact.Assembly.UVCatEarsOrdinaryN4
 import DISFact.Assembly.UVCatEarsFreeLoop
 import DISFact.Assembly.UVCatEarsRelabel
+import DISFact.Assembly.UVCatEarsRelabelPre
 import DISFact.Assembly.UVCatEarsSplitR0
 import DISFact.Assembly.UVCancelRemainderSupport
 import DISFact.Assembly.UVCancelVertexLeft
