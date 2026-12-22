@@ -462,8 +462,16 @@ pre-integrand [GE.E26] `0`. -/
 theorem preIntegrandD_eq_zero_of_pairChain {Γ : CutGraph nf} (w : Term Γ)
     (hpdf : w.kin.pdf = none) (hpp : w.pairProj ≠ []) (hc : pairChain w = none)
     (H : HardSplit Γ) (η : ℝ) (d : ℂ) : preIntegrandD w H η d = 0 := by
+  have hg : openChainG w = none := by
+    have he : w.pairProj.isEmpty = false := List.isEmpty_eq_false_iff.mpr hpp
+    unfold openChainG
+    split
+    · rfl
+    · split
+      · rfl
+      · simp [he]
   rw [preIntegrandD_eq_PPD w hpdf hpp]
-  simp [preIntegrandPPD, hc]
+  simp [preIntegrandPPD, hc, preIntegrandGD, hg]
 
 /-- **[R.15a.3.p2j.h150]** A tree term [GE.E27g] whose pre-integrand [GE.E26] vanishes has
 dim-reg value [GE.15] `0`. -/

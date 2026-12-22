@@ -84,11 +84,83 @@ theorem pairChain_eq_none_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
   · rfl
   · rw [hc]
 
-/-- **[GE.15.pp6]** Outside the scope of [GE.E24u] the pair-projected pre-integrand [GE.E26c]
-is `0`. -/
+/-- **[GE.15.g1]** A vertex that is not a `ggg` vertex is not target-fed [GE.E24g1]. -/
+theorem gggTargetFed_of_ne (onChain : Fin Γ.g.nV → Bool) {v : Fin Γ.g.nV}
+    (hv : Γ.g.kind v ≠ .ggg) : gggTargetFed onChain v = false := by
+  simp [gggTargetFed, hv]
+
+/-- **[GE.15.g1]** Without a gluon half-edge paired with the target, no vertex is target-fed
+[GE.E24g1]. -/
+theorem gggTargetFed_of_noFed
+    (hfed : ∀ h, Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target → Γ.g.field h ≠ .gluon)
+    (onChain : Fin Γ.g.nV → Bool) (v : Fin Γ.g.nV) : gggTargetFed onChain v = false := by
+  unfold gggTargetFed
+  by_contra hc
+  simp only [Bool.not_eq_false, Bool.and_eq_true] at hc
+  obtain ⟨⟨-, hlen⟩, hall⟩ := hc
+  have hpos : 0 < ((hList Γ v).filter fun h =>
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target).length := by
+    have := beq_iff_eq.mp hlen
+    omega
+  obtain ⟨h, hh⟩ := List.exists_mem_of_length_pos hpos
+  rw [List.mem_filter] at hh
+  have hg := List.all_eq_true.mp hall h hh.1
+  simp only [Bool.and_eq_true, beq_iff_eq] at hg
+  exact hfed h (beq_iff_eq.mp hh.2) hg.1
+
+/-- **[GE.15.g2]** A term with a pair projection is outside the scope of [GE.E24g1]. -/
+theorem openChainG_eq_none_of_pairProj (t : Term Γ) (h : t.pairProj ≠ []) :
+    openChainG t = none := by
+  have he : t.pairProj.isEmpty = false := List.isEmpty_eq_false_iff.mpr h
+  unfold openChainG
+  split
+  · rfl
+  · split
+    · rfl
+    · simp [he]
+
+/-- **[GE.15.g2]** A term whose graph has a vertex that is neither the target, nor of a chain
+kind, nor `ggg` (e.g. a ghost vertex) is outside the scope of [GE.E24g1]. -/
+theorem openChainG_eq_none_of_kind (t : Term Γ) (v : Fin Γ.g.nV)
+    (hv : Γ.g.kind v = .ghost ∨ Γ.g.kind v = .gggg) : openChainG t = none := by
+  unfold openChainG
+  split
+  · rfl
+  · split
+    · rfl
+    · rw [ite_eq_right_iff]
+      intro h
+      exfalso
+      have hall := (Bool.and_eq_true _ _ ▸ h).2
+      rw [List.all_eq_true] at hall
+      have := hall v (List.mem_finRange v)
+      rcases hv with hv | hv <;> simp [hv, gggTargetFed] at this
+
+/-- **[GE.15.g2]** A term without a gluon half-edge paired with the target (e.g. a quark-like
+target) is outside the scope of [GE.E24g1]. -/
+theorem openChainG_eq_none_of_noFed (t : Term Γ)
+    (hfed : ∀ h, Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target → Γ.g.field h ≠ .gluon) :
+    openChainG t = none := by
+  unfold openChainG
+  split
+  · rfl
+  · split
+    · rfl
+    · rw [ite_eq_right_iff]
+      intro h
+      exfalso
+      simp only [Bool.and_eq_true] at h
+      obtain ⟨⟨-, hany⟩, hall⟩ := h
+      obtain ⟨v, -, hv⟩ := List.any_eq_true.mp hany
+      have hv' : Γ.g.kind v = .ggg := beq_iff_eq.mp hv
+      have := List.all_eq_true.mp hall v (List.mem_finRange v)
+      simp [hv', gggTargetFed_of_noFed hfed] at this
+
+/-- **[GE.15.pp6]** Outside the scopes of [GE.E24u] and [GE.E24g1] the pair-projected
+pre-integrand [GE.E26c] is `0` (old: outside [GE.E24u]; B85 (A) added the fallback [GE.E26g]). -/
 theorem preIntegrandPPD_of_pairChain_none (t : Term Γ) (h : pairChain t = none)
-    (H : HardSplit Γ) (η : ℝ) (d : ℂ) : preIntegrandPPD t H η d = 0 := by
-  simp [preIntegrandPPD, h]
+    (hg : openChainG t = none) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : preIntegrandPPD t H η d = 0 := by
+  simp [preIntegrandPPD, h, preIntegrandGD, hg]
 
 /-- **[GE.15.pp7]** On a DIS term with a pair projection, [GE.E26] is the pair-projected
 pre-integrand [GE.E26c] (replaces [R.15a.3.p2b], whose value `0` held only before B61 (a)). -/
@@ -110,7 +182,8 @@ pre-integrand `0`. -/
 theorem preIntegrandD_of_pairProj_of_pairChain_none (t : Term Γ) (hpdf : t.kin.pdf = none)
     (h : t.pairProj ≠ []) (hc : pairChain t = none) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD t H η d = 0 := by
-  rw [preIntegrandD_of_pairProj t hpdf h, preIntegrandPPD_of_pairChain_none t hc]
+  rw [preIntegrandD_of_pairProj t hpdf h, preIntegrandPPD_of_pairChain_none t hc
+    (openChainG_eq_none_of_pairProj t h)]
 
 end GE
 
