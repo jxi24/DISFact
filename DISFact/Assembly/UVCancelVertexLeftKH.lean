@@ -518,6 +518,188 @@ theorem uvBarInput_eventually_twoPoleG (t : Term Γ) [Unique (FreeLoop t)]
             (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)) := by
   sorry
 
+/-- **[R.15a.3.p3.A6.1]** The plus component of a line momentum does not see loop `u`'s
+transverse momentum (`propMom_update_perp`). -/
+theorem propMom_update_perp_plus (t : Term Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ)
+    (u : Fin Γ.g.loops) (w : EuclideanSpace ℝ (Fin 2)) :
+    (t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, w⟩)).plus =
+      (t.propMom h L).plus := by
+  have e : Function.update L u ⟨(L u).plus, (L u).minus, (L u).perp⟩ = L :=
+    Function.update_eq_self u L
+  calc (t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, w⟩)).plus
+      = (t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, 0⟩)).plus := by
+        rw [propMom_update_perp t h L u w]
+    _ = (t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, (L u).perp⟩)).plus := by
+        rw [propMom_update_perp t h L u (L u).perp]
+    _ = (t.propMom h L).plus := by rw [e]
+
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p3.A6.1] KH.d (new KH), generic:** for a term with one free (virtual) loop whose
+cut lines do not see loop `u`'s transverse momentum (`hu`, `hp`), with an `l_reg²`-independent hard
+map at `ℓ0` (`hlsq`), lines `hs` with `ltCoeff² = 1` and pre-integrand `α η / ∏ⱼ (p_{hs j}² + iη)`
+at the hard momenta of every point `(l_reg², v)` (split `extra = true`), the compensator input
+[GE.E30a] is the old-frame `twoPoleG` value at `1/tt` up to `O(tt⁻²)` (`Re ε < 1`): step 2c
+(`uvBarPoint_eq_residue` at the shell point, `sqD_hardMap_shell`, `residue_shell_cross`), then
+`limUnder_crossShell_isBigO` and `twoPoleG_inv_eq_cross`. -/
+theorem uvBarInput_isBigO_twoPoleG (t : Term Γ) [Unique (FreeLoop t)]
+    (hv : virtFree t = fun _ => true) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) {ε : ℂ}
+    (hε : ε.re < 1)
+    {k : Fin Γ.g.loops} {i : Fin (cutReps (Γ := Γ)).length} (hk : t.hardPlus = some k)
+    (hi : hardCut t k = some i)
+    (hfree : ∀ (i : Fin (cutReps (Γ := Γ)).length) (j : Fin Γ.g.loops), cutLoop t j = false →
+      t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j = 0)
+    (hlsub : ∀ j', cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j : ℝ) *
+        (t.lsub ((cutReps (Γ := Γ)).get i) j j').minus = 0)
+    (hu : ∀ i, t.route.loopCoeff ((cutReps (Γ := Γ)).get i) u = 0)
+    (hp : ∀ i (L : FullLoop Γ) (w : EuclideanSpace ℝ (Fin 2)),
+      t.factorTerm.propMom ((cutReps (Γ := Γ)).get i)
+          (Function.update L u ⟨(L u).plus, (L u).minus, w⟩) =
+        t.factorTerm.propMom ((cutReps (Γ := Γ)).get i) L)
+    (hlsq : ∀ (lsq : ℝ) (m : FreeLoop t → ℝ),
+      hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, 0)) m =
+        hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) m)
+    (hs : Fin 2 → Fin Γ.g.nH)
+    (hc : ∀ j, ltCoeff t.factorTerm (Pi.single u 1) (hs j) ^ 2 = 1)
+    (x a : Fin 2 → ℝ)
+    (hxdef : ∀ j, x j = (t.factorTerm.propMom (hs j)
+      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1).plus *
+        freeSlope t (hs j) (default : FreeLoop t).1)
+    (hadef : ∀ j, a j = -(sqD t.factorTerm ⟨Pi.single u 1,
+      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1, 0, false⟩ (hs j)).re)
+    (hx0 : x 0 ≠ 0) (hx1 : x 1 ≠ 0) (hx : x 0 ≠ x 1)
+    {α : ℝ → ℂ} {α₀ : ℂ} (hα : Tendsto α (𝓝[>] 0) (𝓝 α₀))
+    (hG : ∀ (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (η : ℝ), 0 < η → ∀ m : FreeLoop t → ℝ,
+      preIntegrandD t ⟨Pi.single u 1,
+          (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq, true⟩
+          η (4 - 2 * ε) =
+        (C (α η)).eval ((m default : ℝ) : ℂ) /
+          ∏ j, Model.SM.feynmanDenom true (sqD t.factorTerm ⟨Pi.single u 1,
+            (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
+              true⟩ (hs j)) η) :
+    Asymptotics.IsBigO atTop (fun tt : ℝ => uvBarInput t u ℓ ε tt -
+      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+          (cutJac t (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+        ((∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹ * (2 * Real.pi * Complex.I *
+          twoPoleG (fun j => (x j : ℂ)) (fun j => (a j : ℂ))
+            ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * α₀)
+            0 0 (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)))
+      fun tt : ℝ => (tt ^ 2)⁻¹ := by
+  have hxne : ∀ j, x j ≠ 0 := fun j => by fin_cases j; exacts [hx0, hx1]
+  have hc' : ∀ j, (∑ i, (t.factorTerm.route.loopCoeff (hs j) i : ℝ) *
+      (t.factorTerm.lsub (hs j) i u).perp) ^ 2 = 1 := fun j => by
+    have h := hc j
+    rw [ltCoeff_single] at h
+    exact_mod_cast h
+  -- the hard map at `(lsq, v)` is the one at `(0, ℓ0)` with loop `u`'s transverse entry `v`
+  have hHM : ∀ (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) (m : FreeLoop t → ℝ),
+      hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m =
+        (Function.update (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) m).1 u
+          ⟨((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) m).1 u).plus,
+            ((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) m).1 u).minus, v⟩,
+          (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) m).2) := by
+    intro lsq v m
+    have h := hardMap_update_perp t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, 0)) u v m
+      hu hp
+    simp only [Function.update_idem, Function.update_self] at h
+    rw [h, hlsq lsq m]
+  have hxs : ∀ j (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
+      (t.factorTerm.propMom (hs j)
+        (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).1).plus *
+        freeSlope t (hs j) (default : FreeLoop t).1 = x j := by
+    intro j lsq v
+    rw [hxdef j, hHM lsq v 0, propMom_update_perp_plus]
+  have hJ : ∀ (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
+      (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).2 =
+        (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 := by
+    intro lsq v
+    rw [hHM lsq v 0]
+  have hE : ∀ j (tt σ φ : ℝ), 0 ≤ tt → σ ≤ 1 →
+      -(sqD t.factorTerm ⟨Pi.single u 1, (hardMap t (Pi.single u 1) (-(tt * σ))
+        (Function.update ℓ u ((ℓ u).1, Real.sqrt (tt * (1 - σ)) • !₂[Real.cos φ, Real.sin φ]))
+          0).1, -(tt * σ), true⟩ (hs j)).re =
+        a j + tt + 2 * (∑ i, (t.factorTerm.route.loopCoeff (hs j) i : ℝ) *
+          (t.factorTerm.lsub (hs j) i u).perp) * Real.sqrt (tt * (1 - σ)) *
+          ((t.factorTerm.propMom (hs j)
+              (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1).perp 0 *
+              Real.cos φ +
+            (t.factorTerm.propMom (hs j)
+              (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1).perp 1 *
+              Real.sin φ) := by
+    intro j tt σ φ htt hσ
+    rw [sqD_hardMap_shell t (Pi.single u 1) (-(tt * σ)) ℓ u 0 hu hp htt hσ φ true (hs j),
+      hlsq, hadef j, Complex.sub_re, Complex.ofReal_re]
+    have h1 : sqD t.factorTerm ⟨Pi.single u 1,
+        (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1, 0, true⟩ (hs j) =
+      sqD t.factorTerm ⟨Pi.single u 1,
+        (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1, 0, false⟩ (hs j) :=
+      rfl
+    rw [h1]
+    linear_combination tt * hc' j
+  obtain ⟨c, hcd⟩ : ∃ c : Fin 2 → ℝ, ∀ j, c j = ∑ i, (t.factorTerm.route.loopCoeff (hs j) i : ℝ) *
+      (t.factorTerm.lsub (hs j) i u).perp := ⟨_, fun j => rfl⟩
+  obtain ⟨κ₀, hκ₀⟩ : ∃ κ₀ : Fin 2 → ℝ, ∀ j, κ₀ j = (t.factorTerm.propMom (hs j)
+      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1).perp 0 :=
+    ⟨_, fun j => rfl⟩
+  obtain ⟨κ₁, hκ₁⟩ : ∃ κ₁ : Fin 2 → ℝ, ∀ j, κ₁ j = (t.factorTerm.propMom (hs j)
+      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1).perp 1 :=
+    ⟨_, fun j => rfl⟩
+  obtain ⟨h2, hh2⟩ : ∃ h2 : ℝ,
+      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 = h2 := ⟨_, rfl⟩
+  simp only [← hcd, ← hκ₀, ← hκ₁] at hE
+  rw [hh2] at hJ
+  rw [hh2]
+  have hA : ∀ j, x j.rev - x j ≠ 0 := fun j => by
+    fin_cases j
+    · exact sub_ne_zero.mpr (Ne.symm hx)
+    · exact sub_ne_zero.mpr hx
+  set K : ℂ := ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+    (cutJac t (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+      ((∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹ * (2 * Real.pi * Complex.I)) with hK
+  have hpt : ∀ tt σ η φ : ℝ, 0 ≤ tt → σ ≤ 1 → 0 < η →
+      uvBarPoint t u ℓ ε (-(tt * σ)) (Real.sqrt (tt * (1 - σ)) • !₂[Real.cos φ, Real.sin φ]) η =
+        K * α η * ∑ j ∈ Finset.univ.filter (fun j => x j < 0), 2 * (x j : ℂ) * x j.rev * h2 /
+          ((((x j.rev - x j) * tt + (a j * x j.rev - a j.rev * x j) : ℝ) : ℂ) +
+            ((η * (-(x j.rev - x j)) : ℝ) : ℂ) * Complex.I + ((2 : ℝ) : ℂ) *
+              ((Real.sqrt (tt * (1 - σ)) *
+                ((x j.rev * c j * κ₀ j - x j * c j.rev * κ₀ j.rev) * Real.cos φ +
+                  (x j.rev * c j * κ₁ j - x j * c j.rev * κ₁ j.rev) * Real.sin φ) : ℝ) : ℂ)) := by
+    intro tt σ η φ htt hσ hη
+    rw [uvBarPoint_eq_residue t hv u ℓ ε (-(tt * σ)) _ η hη hk hi hfree hlsub hs (C (α η))
+      (hG _ _ η hη) (fun j => by rw [hxs]; exact hxne j)
+      (by simp only [hxs]; exact LF.lfPole_injective_two x _ η hη.ne' hxne hx) (by simp)]
+    simp only [hxs, hE _ tt σ φ htt hσ, hJ, cutJac_update_perp, ← Polynomial.C_mul]
+    rw [Finset.sum_congr rfl fun j _ =>
+      residue_shell_cross x a c κ₀ κ₁ tt (Real.sqrt (tt * (1 - σ))) φ η _ hxne j]
+    simp only [hK, Finset.mul_sum, cutJac_update_perp]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  have main := limUnder_crossShell_isBigO (S := uvBarShell t u ℓ ε) hε K hα
+    (Finset.univ.filter fun j => x j < 0) (fun j => 2 * (x j : ℂ) * x j.rev * h2)
+    (fun j => x j.rev - x j) (fun j => a j * x j.rev - a j.rev * x j) (fun j => -(x j.rev - x j))
+    (fun j => x j.rev * c j * κ₀ j - x j * c j.rev * κ₀ j.rev)
+    (fun j => x j.rev * c j * κ₁ j - x j * c j.rev * κ₁ j.rev) hA 2 one_pos (by
+      filter_upwards [eventually_ge_atTop 0] with tt htt η hη σ hσ
+      simp only [uvBarShell]
+      rw [intervalIntegral.integral_congr fun φ _ => hpt tt σ η φ htt hσ.2 hη.1,
+        intervalIntegral.integral_const_mul]
+      ring)
+  refine main.congr' ?_ EventuallyEq.rfl
+  filter_upwards [eventually_all.2 fun j =>
+    eventually_crossQ_bounds (hA j) (a j * x j.rev - a j.rev * x j) 0] with tt htt
+  have hden : ∀ j, (x j.rev - x j) * tt + (a j * x j.rev - a j.rev * x j) ≠ 0 := fun j => by
+    intro h
+    have h1 := (htt j).2.1
+    rw [h, abs_zero] at h1
+    have := mul_pos (abs_pos.mpr (hA j)) (htt j).1
+    linarith
+  beta_reduce
+  rw [twoPoleG_inv_eq_cross x a _ _ (htt 0).1.ne' hden]
+  congr 1
+  simp only [hK, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  ring
+
 /-- **[R.15a.3.p3.A6.1]** A polynomial of degree `≤ 1` times a constant in the `C a + C b X` form
 of `uvBarInput_eventually_twoPoleG` (`γ = 0`). -/
 theorem C_mul_eq_linear (Q : ℂ[X]) (hQ : Q.natDegree ≤ 1) (c : ℂ) :
