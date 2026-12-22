@@ -1,6 +1,7 @@
 import DISFact.DimReg.SplitMassless
 import DISFact.DimReg.SplitMasslessCore
 import DISFact.DimReg.BubbleDeriv2
+import DISFact.DimReg.BubbleIBPCore
 
 /-!
 # The bubble family along the external momentum [P0.M2.18]–[P0.M2.22]
