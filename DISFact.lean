@@ -109,6 +109,9 @@ import DISFact.Ward.CurrentWard
 import DISFact.DimReg.UVSubtraction
 import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitGaussian
+import DISFact.DimReg.WilsonScaling
+import DISFact.DimReg.WilsonProof
+import DISFact.DimReg.WilsonScalingProof
 import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
 import DISFact.Graphs.OpenTasks
