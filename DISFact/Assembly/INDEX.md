@@ -1360,6 +1360,12 @@ R.15a.3.E.h2l13o | DISFact.CatEarsR0Coeff.integral_transCoeff | UVCatEarsCoeffR0
 R.15a.3.E.h2l13p | DISFact.CatEarsR0Coeff.seCoeffR0 | UVCatEarsCoeffR0.lean:170 | `r = 0` self-energy UV coefficient at fixed `l⁺` (`ξ = 1`), over an abstract...
 R.15a.3.E.h2l13q | DISFact.CatEarsR0Coeff.seCoeffR0_eq | UVCatEarsCoeffR0.lean:175 | Closed form of [h2l13p] (any `l⁺ ≠ p⁺`, `p⁺ ≠ 0`)
 R.15a.3.E.h2l13 | DISFact.CatEarsR0Coeff.seCoeffR0_integrated | UVCatEarsCoeffR0.lean:187 | `l⁺`-integrated `r = 0` self-energy UV coefficient (`ξ = 1`)
+R.15a.3.E.h2m1a | DISFact.CtGraphs.Furry.prod_pairs_eq_flatMap | UVCatEarsFurry.lean:28 | A product of slash pairs is the product of the flattened slash list
+R.15a.3.E.h2m1b | DISFact.CtGraphs.Furry.prod_pairs_reverse_eq_flatMap | UVCatEarsFurry.lean:37 | The reversed product of swapped slash pairs is the product of the reversed fl...
+R.15a.3.E.h2m1 | DISFact.CtGraphs.Furry.tr_prod_pairs_reverse | UVCatEarsFurry.lean:50 | Trace reversal of a closed loop of slash pairs
+R.15a.3.E.h2m2 | DISFact.CtGraphs.Furry.prod_pairs_neg | UVCatEarsFurry.lean:57 | Mirrored propagator momenta
+R.15a.3.E.h2m3 | DISFact.CtGraphs.Furry.tr_loop_furry | UVCatEarsFurry.lean:71 | Furry identity for a closed fermion loop with `n` vector vertices
+R.15a.3.E.h2m4 | DISFact.CtGraphs.Furry.integral_add_eq_zero_of_neg_comp | UVCatEarsFurry.lean:81 | Opposite integrands under a measure-preserving change of variables
 R.15a.3.E.h2j1a | DISFact.CtGraphs.catEarsVertexLeftFG | UVCatEarsOrdinary.lean:22 | Two-flavor cat's ears with a vertex correction at the left photon vertex
 R.15a.3.E.h2j1b | DISFact.CtGraphs.catEarsVertexLeftFG_mem_disGraphs | UVCatEarsOrdinary.lean:35 | `catEarsVertexLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [R.1...
 R.15a.3.E.h2j2a | DISFact.CtGraphs.catEarsTriangleLeftFG | UVCatEarsOrdinary.lean:77 | Two-flavor cat's ears with a quark triangle at the left photon vertex
