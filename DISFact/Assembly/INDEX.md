@@ -1232,6 +1232,7 @@ R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_chain | UVCancelVertexLeftC
 R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG_same | UVCancelVertexLeftChainBeta.lean:221 | Step (d)(iv) with `β = γ = 0`
 R.15a.3.p3.A6.6 | DISFact.three_limits_of_isBigO | UVCancelVertexLeftChainBeta.lean:236 | The three `hbar` limits up to `O(s⁻²)` (B62 "After #194", KH rework)
 R.15a.3.p3.h5zz70 | DISFact.vertexLeft_three_limits_chain | UVCancelVertexLeftChainBeta.lean:273 | The chain pair's three limits from the pointwise data (B62 "Step 5 (A)", carr...
+R.15a.3.p3.h5zz70 | DISFact.vertexLeft_three_limits_chain_re_lt_one | UVCancelVertexLeftChainBeta.lean:367 | `Re ε < 1` form via the new KH (B62 "After #194", KH.d step 4)
 R.15a.3.p3.h5zz65 | DISFact.vertexLeftChainBase | UVCancelVertexLeftChainK.lean:24 | Base of the chain term
 R.15a.3.p3.h5zz65 | DISFact.vertexLeftChainBase_fields | UVCancelVertexLeftChainK.lean:32 | Fields of the chain base that agree with `b`
 R.15a.3.p3.h5zz65 | DISFact.vertexLeft_chain_mem_base | UVCancelVertexLeftChainK.lean:40 | The chain term is a `T₁V` term of the chain base
@@ -1239,6 +1240,7 @@ R.15a.3.p3.h5zz65 | DISFact.vertexLeft_hardCut_chain | UVCancelVertexLeftChainK.
 R.15a.3.p3.h5zz66 | DISFact.vertexLeft_preIntegrandD_chain_hardMap' | UVCancelVertexLeftChainK.lean:79 | Pre-integrand of the chain term at its hard-cut kinematics (B62 "Step 5 (A)",...
 R.15a.3.p3.h5zz67 | DISFact.vertexLeft_uvBarInput_chain_twoPoleG | UVCancelVertexLeftChainK.lean:154 | Compensator input of the chain term as `twoPoleG` (B62 "Step 5 (A)", carry-ov...
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_chain_hardMap_update_perp | UVCancelVertexLeftChainK.lean:236 | KH.d step 0
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_chain_isBigO | UVCancelVertexLeftChainK.lean:266 | KH.d step 4 for the chain term `t₂ = T_{0}(T_{0,3} b)` (through `t₂ ∈ T_{0,3}...
 R.15a.3.p3.h5zz73 | DISFact.GE.targetFactor_sub_congr | UVCancelVertexLeftChainPt.lean:23 | The target factor [GE.E11] at `vT` of a term with other vertex and line subst...
 R.15a.3.p3.h5zz74 | DISFact.vertexLeft_chain_propMom | UVCancelVertexLeftChainPt.lean:51 | Item 2, lines `2`, `4` of the chain term
 R.15a.3.p3.h5zz74 | DISFact.vertexLeft_inflow_zero | UVCancelVertexLeftChainPt.lean:82 | Loop `1` is not an inflow loop of `{0}` on `vertexLeft`, so an inflow loop of...
@@ -1433,11 +1435,12 @@ R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T1V | UVCancelVertexLeftKI.lean:
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_loopCoeff_three_one | UVCancelVertexLeftKI.lean:44 | On `vertexLeft`, loop `1` does not run through the target line `0`–`3` (half-...
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T0T1V | UVCancelVertexLeftKI.lean:55 | `vertexLeft_ltCoeff_sq_T1V` for `t₂ ∈ approxTerm {0, 3} t₀`
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_T1V_twoPoleG | UVCancelVertexLeftKI.lean:81 | Step (d)(ii) for `t₁ ∈ approxTerm {0, 3} b`
-R.15a.3.p3.A6.1 | DISFact.vertexLeftN2kLam | UVCancelVertexLeftKI.lean:153 | The `l_reg²`-coefficient of `vertexLeftN2k` at `s₅ = s₇ = 0` (the part of `ve...
-R.15a.3.p3.A6.1 | DISFact.vertexLeftN2k_eq_lam | UVCancelVertexLeftKI.lean:173 | `vertexLeftN2k` is affine in `lam`
-R.15a.3.p3.A6.1 | DISFact.vertexLeftN2kLam_eq_C | UVCancelVertexLeftKI.lean:180 | `vertexLeftN2kLam` is a constant polynomial
-R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_T0T1V_twoPoleG | UVCancelVertexLeftKI.lean:204 | Step (d)(ii) for `t₂ ∈ approxTerm {0, 3} t₀`
-R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG | UVCancelVertexLeftKI.lean:294 | Step (d)(iv), generic
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_T1V_isBigO | UVCancelVertexLeftKI.lean:159 | KH.d step 4 for `t₁ ∈ approxTerm {0, 3} b`
+R.15a.3.p3.A6.1 | DISFact.vertexLeftN2kLam | UVCancelVertexLeftKI.lean:319 | The `l_reg²`-coefficient of `vertexLeftN2k` at `s₅ = s₇ = 0` (the part of `ve...
+R.15a.3.p3.A6.1 | DISFact.vertexLeftN2k_eq_lam | UVCancelVertexLeftKI.lean:339 | `vertexLeftN2k` is affine in `lam`
+R.15a.3.p3.A6.1 | DISFact.vertexLeftN2kLam_eq_C | UVCancelVertexLeftKI.lean:346 | `vertexLeftN2kLam` is a constant polynomial
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_T0T1V_twoPoleG | UVCancelVertexLeftKI.lean:370 | Step (d)(ii) for `t₂ ∈ approxTerm {0, 3} t₀`
+R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG | UVCancelVertexLeftKI.lean:460 | Step (d)(iv), generic
 R.15a.3.p3.h5zz31 | DISFact.GE.freeShift | UVCancelVertexLeftLF.lean:26 | The shift of the free minus components
 R.15a.3.p3.h5zz31 | DISFact.GE.cutSlope_shift_minus | UVCancelVertexLeftLF.lean:31 | The derivative of the exact solve in a plus component [GE.E14l] reads only pl...
 R.15a.3.p3.h5zz31 | DISFact.GE.assembleD_eq_freeShift | UVCancelVertexLeftLF.lean:40 | Exact solve as a free shift [GE.E14c]

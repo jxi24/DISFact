@@ -360,4 +360,125 @@ theorem vertexLeft_three_limits_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (Ct
     simp only [mul_zero]
     ring
 
+/-- **[R.15a.3.p3.h5zz70] `Re ε < 1` form via the new KH** (B62 "After #194", KH.d step 4):
+[R.15a.3.p3.h5zz70] for UV loop `1` with `Re ε < 1`, from the `O(tt⁻²)` statements
+`vertexLeft_uvBarInput_T1V_isBigO`, `vertexLeft_uvBarInput_chain_isBigO` (A6.5 on the old-frame
+`twoPoleG` values, then A6.6). Extra inputs `p₅⊥ = p₇⊥ = 0` at `H` (frame facts of the call site). -/
+theorem vertexLeft_three_limits_chain_re_lt_one (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
+    (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)] [Unique (GE.FreeLoop t₂)]
+    (u : Fin (CtGraphs.vertexLeft f).g.loops) (hu1 : u = ⟨1, by simp [FGraph.loops]⟩) (ℓ : LoopMomenta (CtGraphs.vertexLeft f))
+    (H : GE.FullLoop (CtGraphs.vertexLeft f))
+    (hH : H = (GE.hardMap t₁ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1)
+    (x a₁ a₂ : Fin 2 → ℝ) (hx0 : x 0 ≠ 0) (hx1 : x 1 ≠ 0) (hx : x 0 ≠ x 1)
+    (A w p5 : ℂ) (hp5ne : p5 ≠ 0) (N₁ N₂ : ℂ → ℂ[X])
+    (hc₁ : ∀ j, GE.ltCoeff t₁.factorTerm (Pi.single u 1) (vertexLeftDenLines f j) ^ 2 = 1)
+    (hx₁ : ∀ j, x j = (t₁.factorTerm.propMom (vertexLeftDenLines f j) H).plus *
+        GE.freeSlope t₁ (vertexLeftDenLines f j) (default : GE.FreeLoop t₁).1)
+    (ha₁ : ∀ j, a₁ j = -(GE.sqD t₁.factorTerm ⟨Pi.single u 1, H, 0, false⟩ (vertexLeftDenLines f j)).re)
+    (hA₁ : A = 1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H 0 *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)))
+    (hw₁ : w = Chain.sideConj true (-Complex.I) *
+        (1 / (LC.dot wilsonDir (GE.lcNeg (t₁.factorTerm.propMom 4 H)) : ℂ)))
+    (hp5₁ : p5 = GE.sqD t₁.factorTerm ⟨Pi.single u 1, H, 0, false⟩ 5)
+    (hN₁ : ∀ ε, N₁ ε = vertexLeftN1k (t₁.factorTerm.kin.charge f) (4 - 2 * ε)
+        (t₁.factorTerm.propMom 4 H) t₁.factorTerm.kin.projectorP
+        (t₁.factorTerm.propMom 2 H) (t₁.factorTerm.propMom 5 H) (t₁.factorTerm.propMom 7 H)
+        (GE.freeSlope t₁ 4 (default : GE.FreeLoop t₁).1) 0 0
+        (GE.photonSplit (4 - 2 * ε) t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q
+          t₁.kin.i))
+    (hc₂ : ∀ j, GE.ltCoeff t₂.factorTerm (Pi.single u 1) (vertexLeftDenLines f j) ^ 2 = 1)
+    (hx₂ : ∀ j, x j = (t₂.factorTerm.propMom (vertexLeftDenLines f j) H).plus *
+        GE.freeSlope t₂ (vertexLeftDenLines f j) (default : GE.FreeLoop t₂).1)
+    (ha₂ : ∀ j, a₂ j = -(GE.sqD t₂.factorTerm ⟨Pi.single u 1, H, 0, false⟩ (vertexLeftDenLines f j)).re)
+    (hA₂ : A = 1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeft f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₂ σ * GE.targetFactor t₂ σ H 0 *
+            DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+              (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)))
+    (hw₂ : w = Chain.sideConj true (-Complex.I) *
+        (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 H)) : ℂ)))
+    (hp5₂ : p5 = GE.sqD t₂.factorTerm ⟨Pi.single u 1, H, 0, false⟩ 5)
+    (hN₂ : ∀ ε, N₂ ε = vertexLeftN1k (t₂.factorTerm.kin.charge f) (4 - 2 * ε)
+        (t₂.factorTerm.propMom 4 H) t₂.factorTerm.kin.projectorP
+        (t₂.factorTerm.propMom 2 H) (t₂.factorTerm.propMom 5 H) (t₂.factorTerm.propMom 7 H)
+        (GE.freeSlope t₂ 4 (default : GE.FreeLoop t₂).1) 0 0
+        (GE.photonSplit (4 - 2 * ε) t₂.factorTerm.kin.projectorP t₂.factorTerm.kin.q t₂.kin.Q
+          t₂.kin.i))
+    (hN0 : ∀ ε, (N₂ ε).coeff 0 = (N₁ ε).coeff 0)
+    (hβ₁ : ∀ ε, (N₁ ε).coeff 1 = 0) (hβ₂ : ∀ ε, (N₂ ε).coeff 1 = 0)
+    (h5perp₁ : (t₁.factorTerm.propMom 5 H).perp = 0) (h7perp₁ : (t₁.factorTerm.propMom 7 H).perp = 0)
+    (h5perp₂ : (t₂.factorTerm.propMom 5 H).perp = 0)
+    (h7perp₂ : (t₂.factorTerm.propMom 7 H).perp = 0) :
+    ∃ L A' : ℂ → ℂ,
+      (∀ ε, ε.re < 1 → Tendsto (GE.uvBarInput t₁ u ℓ ε) atTop (𝓝 (L ε))) ∧
+      (∀ ε, ε.re < 1 →
+        Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u ℓ ε s - L ε)) atTop (𝓝 (A' ε))) ∧
+      ∀ ε, ε.re < 1 →
+        Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u ℓ ε s - GE.uvBarInput t₂ u ℓ ε s))
+          atTop (𝓝 0) := by
+  obtain ⟨t₀, h₀⟩ : ∃ t₀, t₀ ∈ (approxTerm {0} b).support :=
+    ⟨_, by rw [(vertexLeft_approxTerm f _).1, Finsupp.support_single _ one_ne_zero]
+           exact Finset.mem_singleton_self _⟩
+  obtain ⟨t₃, h₃⟩ : ∃ t₃, t₃ ∈ (approxTerm {0, 3} t₀).support :=
+    ⟨_, by rw [(vertexLeft_approxTerm f _).2, Finsupp.support_single _ one_ne_zero]
+           exact Finset.mem_singleton_self _⟩
+  obtain ⟨hm, hj⟩ := vertexLeft_hardMap_chain f hR hl hb h₁ h₂ (Pi.single u 1) 0
+    (Function.update ℓ u ((ℓ u).1, 0))
+  have hH₂ : H = (GE.hardMap t₂ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1 := by
+    rw [hm]; exact hH
+  let K : ℂ → ℂ := fun _ => ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeft f).g.loops))⁻¹ *
+      (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+      ((∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹ * (2 * Real.pi * Complex.I))
+  let α : ℂ → ℂ := fun ε =>
+    (((GE.hardMap t₁ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) *
+      (A * (w * p5⁻¹) * (N₁ ε).coeff 0)
+  let S : ℂ → Finset (Fin 2) := fun _ => Finset.univ.filter fun j => x j < 0
+  let G₁ : ℂ → ℝ → ℂ := fun ε s =>
+    K ε * twoPoleG (fun j => (x j : ℂ)) (fun j => (a₁ j : ℂ)) (α ε) 0 0 (S ε) ((s : ℂ))⁻¹
+  let G₂ : ℂ → ℝ → ℂ := fun ε s =>
+    K ε * twoPoleG (fun j => (x j : ℂ)) (fun j => (a₂ j : ℂ)) (α ε) 0 0 (S ε) ((s : ℂ))⁻¹
+  obtain ⟨L, A', hL, hA', hD⟩ := three_limits_twoPoleG_same (F₁ := G₁) (F₂ := G₂) K
+    (fun _ j => (x j : ℂ)) (fun _ j => (a₁ j : ℂ)) (fun _ j => (a₂ j : ℂ)) α S
+    (fun _ => fun h => hx (Complex.ofReal_injective h))
+    (fun _ => Eventually.of_forall fun _ => rfl) (fun _ => Eventually.of_forall fun _ => rfl)
+  let F₁ : ℂ → ℝ → ℂ := fun ε => if ε.re < 1 then GE.uvBarInput t₁ u ℓ ε else G₁ ε
+  let F₂ : ℂ → ℝ → ℂ := fun ε => if ε.re < 1 then GE.uvBarInput t₂ u ℓ ε else G₂ ε
+  have key := three_limits_of_isBigO (F₁ := F₁) (F₂ := F₂) hL hA' hD (fun ε => ?_) (fun ε => ?_)
+  · refine ⟨L, A', fun ε hε => ?_, fun ε hε => ?_, fun ε hε => ?_⟩
+    · simpa only [F₁, hε, ↓reduceIte] using key.1 ε
+    · simpa only [F₁, hε, ↓reduceIte] using key.2.1 ε
+    · simpa only [F₁, F₂, hε, ↓reduceIte] using key.2.2 ε
+  · by_cases hε : ε.re < 1
+    · simp only [F₁, hε, ↓reduceIte]
+      refine (vertexLeft_uvBarInput_T1V_isBigO f hR hl hvb hinsb hb hpdf h₀ h₁ h₃ hgn u hu1 ℓ hε hc₁
+        H hH _ rfl x a₁ hx₁ ha₁ hx0 hx1 hx A hA₁ w hw₁ p5 hp5₁ hp5ne (N₁ ε) (hN₁ ε) (hβ₁ ε)
+        h5perp₁ h7perp₁).congr_left fun s => ?_
+      simp only [G₁, K, α, S]
+      ring
+    · simp only [F₁, hε, ↓reduceIte, sub_self]
+      exact Asymptotics.isBigO_zero _ _
+  · by_cases hε : ε.re < 1
+    · simp only [F₂, hε, ↓reduceIte]
+      refine (vertexLeft_uvBarInput_chain_isBigO f hR hl hvb hinsb hb hpdf h₁ h₂ hgn u hu1 ℓ hε
+        hc₂ H hH₂ _ rfl x a₂ hx₂ ha₂ hx0 hx1 hx A hA₂ w hw₂ p5 hp5₂ hp5ne (N₂ ε) (hN₂ ε) (hβ₂ ε)
+        h5perp₂ h7perp₂).congr_left fun s => ?_
+      simp only [G₂, K, α, S]
+      rw [hN0 ε, hm, hj]
+      ring
+    · simp only [F₂, hε, ↓reduceIte, sub_self]
+      exact Asymptotics.isBigO_zero _ _
+
 end DISFact
