@@ -119,6 +119,7 @@ import DISFact.Graphs.PairChainDExamples
 import DISFact.Graphs.PairChainNest
 import DISFact.Graphs.PairChainNestExamples
 import DISFact.Graphs.PairFlow
+import DISFact.Graphs.PairFlowAnti
 import DISFact.Graphs.PairFlowExamples
 import DISFact.Subtraction.Remainder
 import DISFact.Assembly.Coefficient

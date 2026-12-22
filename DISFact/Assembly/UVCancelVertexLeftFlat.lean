@@ -14,40 +14,67 @@ open Filter MeasureTheory Set Topology
 
 variable {nf : ℕ} {th : QCDTheory}
 
-/-- **[R.15a.3.p3.h5za] Gluon lines of `vertexLeft`** ([GE.E24a], [GE.E24j], [GE.E24k]): the only
-gluon line is `3`–`4` with representative `4`; it has no end at the target. -/
+/-- **[R.15a.3.p3.h5za] Gluon lines of `vertexLeftQ a f`** ([GE.E24a], [GE.E24j], [GE.E24k]): the
+only gluon line is `3`–`4` with representative `4`; it has no end at the target. -/
+theorem vertexLeftQ_gluonReps (a : Bool) (f : Fin nf) :
+    GE.innerGluonReps (Γ := CtGraphs.vertexLeftQ a f) = [4] ∧
+      GE.tgtGluonReps (Γ := CtGraphs.vertexLeftQ a f) = [] := by
+  cases a <;> constructor <;>
+    simp (config := {decide := true}) [GE.innerGluonReps, GE.tgtGluonReps, GE.gluonReps,
+      List.finRange_succ, FieldKind.dual]
+
+/-- **[R.15a.3.p3.h5za]** [R.15a.3.p3.h5za] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
 theorem vertexLeft_gluonReps (f : Fin nf) :
     GE.innerGluonReps (Γ := CtGraphs.vertexLeft f) = [4] ∧
-      GE.tgtGluonReps (Γ := CtGraphs.vertexLeft f) = [] := by
-  constructor <;>
-    simp (config := {decide := true}) [GE.innerGluonReps, GE.tgtGluonReps, GE.gluonReps,
-      List.finRange_succ]
+      GE.tgtGluonReps (Γ := CtGraphs.vertexLeft f) = [] :=
+  vertexLeftQ_gluonReps false f
 
-/-- **[R.15a.3.p3.h5zb] The choice list `chs` of [GE.E26d]/[GE.E26e] on `vertexLeft`** when the
+/-- **[R.15a.3.p3.h5zb] The choice list `chs` of [GE.E26d]/[GE.E26e] on `vertexLeftQ a f`** when the
 gluon line `3`–`4` has a single term `x` at `4` (as for `T₁V`, `T₀T₁V`, [R.15a.3.p3.h5z9]): one
 choice `[(4, x)]`. -/
+theorem vertexLeftQ_chs (a : Bool) (f : Fin nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (x : ℂ × GE.GEnd × GE.GEnd)
+    (hx : GE.gluonTermsD t H η 4 = [x]) (μT : Fin (CtGraphs.vertexLeftQ a f).g.nH → Fin 4) :
+    (((GE.innerGluonReps (Γ := CtGraphs.vertexLeftQ a f)).map fun h =>
+        (GE.gluonTermsD t H η h).map fun x => (h, x)).sections).map
+          (fun ch => ch ++ (GE.tgtGluonReps (Γ := CtGraphs.vertexLeftQ a f)).map (GE.tgtGluonEntry μT)) =
+      [[(4, x)]] := by
+  obtain ⟨h1, h2⟩ := vertexLeftQ_gluonReps a f
+  rw [h1, h2]
+  simp [hx, List.sections]
+
+/-- **[R.15a.3.p3.h5zb]** [R.15a.3.p3.h5zb] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
 theorem vertexLeft_chs (f : Fin nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (x : ℂ × GE.GEnd × GE.GEnd)
     (hx : GE.gluonTermsD t H η 4 = [x]) (μT : Fin 12 → Fin 4) :
     (((GE.innerGluonReps (Γ := CtGraphs.vertexLeft f)).map fun h =>
         (GE.gluonTermsD t H η h).map fun x => (h, x)).sections).map
           (fun ch => ch ++ (GE.tgtGluonReps (Γ := CtGraphs.vertexLeft f)).map (GE.tgtGluonEntry μT)) =
-      [[(4, x)]] := by
-  obtain ⟨h1, h2⟩ := vertexLeft_gluonReps f
+      [[(4, x)]] :=
+  vertexLeftQ_chs false f t H η x hx μT
+
+/-- **[R.15a.3.p3.h5zc] The hard matrix [GE.E24x] on `vertexLeftQ a f`** with a single gluon term
+`x` at `4`: the flat matrix of the one hard line of the choice `[(4, x)]`. -/
+theorem vertexLeftQ_pairHardMatD (a : Bool) (f : Fin nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (d : ℂ) (pm : GE.PhotonMode)
+    (hs : List (Fin (CtGraphs.vertexLeftQ a f).g.nH)) (x : ℂ × GE.GEnd × GE.GEnd)
+    (hx : GE.gluonTermsD t H η 4 = [x]) (μT : Fin (CtGraphs.vertexLeftQ a f).g.nH → Fin 4) :
+    GE.pairHardMatD t H η d pm hs μT = GE.flatMatD H d (GE.pairHardLineD t H η pm hs [(4, x)]) := by
+  obtain ⟨h1, h2⟩ := vertexLeftQ_gluonReps a f
+  unfold GE.pairHardMatD
   rw [h1, h2]
   simp [hx, List.sections]
 
-/-- **[R.15a.3.p3.h5zc] The hard matrix [GE.E24x] on `vertexLeft`** with a single gluon term `x`
-at `4`: the flat matrix of the one hard line of the choice `[(4, x)]`. -/
+/-- **[R.15a.3.p3.h5zc]** [R.15a.3.p3.h5zc] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
 theorem vertexLeft_pairHardMatD (f : Fin nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d : ℂ) (pm : GE.PhotonMode)
     (hs : List (Fin 12)) (x : ℂ × GE.GEnd × GE.GEnd)
     (hx : GE.gluonTermsD t H η 4 = [x]) (μT : Fin 12 → Fin 4) :
-    GE.pairHardMatD t H η d pm hs μT = GE.flatMatD H d (GE.pairHardLineD t H η pm hs [(4, x)]) := by
-  obtain ⟨h1, h2⟩ := vertexLeft_gluonReps f
-  unfold GE.pairHardMatD
-  rw [h1, h2]
-  simp [hx, List.sections]
+    GE.pairHardMatD t H η d pm hs μT = GE.flatMatD H d (GE.pairHardLineD t H η pm hs [(4, x)]) :=
+  vertexLeftQ_pairHardMatD false f t H η d pm hs x hx μT
 
 /-- **[R.15a.3.p3.h5zd]** [GE.E24g] of a line of three slashed vectors plus one `l̸_T` term in the
 middle place (any coefficient): the odd `l̸_T` term drops out under CDR. -/
