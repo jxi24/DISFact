@@ -92,3 +92,4 @@ B89 | decided-work-open (A) | GE.E10b vs GE.E23a: 4-d covariant gauge term at ξ
 B87 | decided (option 1), implemented | [GE.E30a] r = 0 Fbar drops the κ·l_T cross term (B67); replaced by the d−2 angle average (split v ∈ ℝ² + l_ε, r = 2 pipeline) | NOTES/blockers/B87.md
 B86 | decided (project lead 2026-12-21), implemented | GE.E23a: iη in the covariant gauge term of gluonTermsD (old 1/sqD gave a non-integrable real-axis pole at ξ ≠ 1) | NOTES/blockers/B86.md
 B88 | decided (A′, project lead 2026-12-22), implemented | GE.E11: target-leg key sort extended from three legs to every target list with ≥ 3 legs (DIS and PDF) | NOTES/blockers/B88.md
+B90 | decided-work-open (A) | P4.h8.s1.z7 / s2.z4: target-only insertions do not vanish (only region is {target, qqg}, B65 (c); no lightlike pair); s1/s2 need the matching class instead | NOTES/blockers/B90.md
