@@ -107,18 +107,20 @@ theorem eq_of_mem_labellings_repAll {Γ : CutGraph nf} {f f' : Fin nf} {c c' : F
     exact hasCtLeg_relabel _ _ _ k s a
   exact eq_of_hasCtLeg_repAll ((key h' _ _ _).mp ((key h _ _ _).mpr (hasCtLeg_repAll f c)))
 
-/-- **[R.15a.3.p2f.h27]** The eight handbags are DIS cut graphs with `gPower = 2`
-([R.15a.3.c5]–[c8], [R.15a.3.c14]–[c17]). -/
-theorem repAll_mem_disGraphs (f : Fin nf) (c : Fin 8) : repAll f c ∈ disGraphs nf 2 := by
+/-- **[R.15a.3.p2f.h32]** The indices in `repAll` of the four `ctCurrent` handbags. -/
+def curIdx : Finset (Fin 8) := {0, 1, 4, 5}
+
+/-- **[R.15a.3.p2f.h27]** The four `ctCurrent` handbags are DIS cut graphs with `gPower = 2`
+([R.15a.3.c5], [c6], [c14], [c15]). Old → new (Q-TLEG, project lead 2026-12-22): all eight
+handbags → the `ctCurrent` ones; the `ctQuark` ones are excluded by [G.20c] ([R.15a.3.c18]). -/
+theorem repAll_mem_disGraphs (f : Fin nf) {c : Fin 8} (hc : c ∈ curIdx) :
+    repAll f c ∈ disGraphs nf 2 := by
   match c with
   | 0 => exact ctCurrentLeft_mem_disGraphs f
   | 1 => exact ctCurrentRight_mem_disGraphs f
-  | 2 => exact ctQuarkLeft_mem_disGraphs f
-  | 3 => exact ctQuarkRight_mem_disGraphs f
   | 4 => exact antiCtCurrentLeft_mem_disGraphs f
   | 5 => exact antiCtCurrentRight_mem_disGraphs f
-  | 6 => exact antiCtQuarkLeft_mem_disGraphs f
-  | 7 => exact antiCtQuarkRight_mem_disGraphs f
+  | 2 | 3 | 6 | 7 => exact absurd hc (by decide)
 
 /-- **[R.15a.3.p2f.h28]** The eight handbags have a counterterm vertex. -/
 theorem hasCt_repAll (f : Fin nf) (c : Fin 8) : GE.hasCt (Γ := repAll f c) = true := by
@@ -128,37 +130,42 @@ theorem hasCt_repAll (f : Fin nf) (c : Fin 8) : GE.hasCt (Γ := repAll f c) = tr
   rw [hk]
   fin_cases c <;> rfl
 
-/-- **[R.15a.3.p2f.h29] Regrouping by the eight labelling classes per flavor**: a function on the
-DIS cut graphs with a counterterm vertex and `gPower = 2` that vanishes outside the labelling
-classes of the eight handbags and is constant on each class sums to
-`∑_f ∑_c |class| × value(repAll f c)`. -/
+/-- **[R.15a.3.p2f.h29] Regrouping by the four `ctCurrent` labelling classes per flavor**: a
+function on the DIS cut graphs with a counterterm vertex and `gPower = 2` that vanishes outside the
+labelling classes of the `ctCurrent` handbags and is constant on each class sums to
+`∑_f ∑_c |class| × value(repAll f c)`. Old → new (Q-TLEG, project lead 2026-12-22): eight classes
+→ the four `ctCurrent` ones, `c ∈ curIdx`. -/
 theorem sum_filter_eq_sum_labellings_repAll (V : CutGraph nf → ℂ)
     (hzero : ∀ Γ ∈ (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-      (∀ f c, Γ ∉ labellings (repAll f c)) → V Γ = 0)
-    (hconst : ∀ f c, ∀ Γ ∈ labellings (repAll f c), V Γ = V (repAll f c)) :
+      (∀ f, ∀ c ∈ curIdx, Γ ∉ labellings (repAll f c)) → V Γ = 0)
+    (hconst : ∀ f, ∀ c ∈ curIdx, ∀ Γ ∈ labellings (repAll f c), V Γ = V (repAll f c)) :
     ∑ Γ ∈ (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true), V Γ =
-      ∑ p : Fin nf × Fin 8, ((labellings (repAll p.1 p.2)).card : ℂ) * V (repAll p.1 p.2) := by
+      ∑ p ∈ (Finset.univ : Finset (Fin nf)) ×ˢ curIdx,
+        ((labellings (repAll p.1 p.2)).card : ℂ) * V (repAll p.1 p.2) := by
   set F := (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true)
-  have hsplit : ∀ Γ ∈ F, V Γ =
-      ∑ p : Fin nf × Fin 8, if Γ ∈ labellings (repAll p.1 p.2) then V Γ else 0 := by
+  have hsplit : ∀ Γ ∈ F, V Γ = ∑ p ∈ (Finset.univ : Finset (Fin nf)) ×ˢ curIdx,
+      if Γ ∈ labellings (repAll p.1 p.2) then V Γ else 0 := by
     intro Γ hΓ
-    by_cases hc : ∃ p : Fin nf × Fin 8, Γ ∈ labellings (repAll p.1 p.2)
-    · obtain ⟨p, hp⟩ := hc
-      rw [Finset.sum_eq_single_of_mem p (Finset.mem_univ _), if_pos hp]
+    by_cases hc : ∃ p ∈ (Finset.univ : Finset (Fin nf)) ×ˢ curIdx,
+        Γ ∈ labellings (repAll p.1 p.2)
+    · obtain ⟨p, hpS, hp⟩ := hc
+      rw [Finset.sum_eq_single_of_mem p hpS, if_pos hp]
       intro q _ hqp
       rw [if_neg]
       intro hq
       obtain ⟨h1, h2⟩ := eq_of_mem_labellings_repAll hp hq
       exact hqp (Prod.ext h1 h2)
     · push_neg at hc
-      rw [hzero Γ hΓ fun f c => hc (f, c)]
-      exact (Finset.sum_eq_zero fun p _ => if_neg (hc p)).symm
+      rw [hzero Γ hΓ fun f c hcS => hc (f, c)
+        (Finset.mem_product.mpr ⟨Finset.mem_univ _, hcS⟩)]
+      exact (Finset.sum_eq_zero fun p hp => if_neg (hc p hp)).symm
   rw [Finset.sum_congr rfl hsplit, Finset.sum_comm]
-  refine Finset.sum_congr rfl fun p _ => ?_
+  refine Finset.sum_congr rfl fun p hp => ?_
+  have hpc := (Finset.mem_product.mp hp).2
   rw [← Finset.sum_filter, Finset.filter_mem_eq_inter,
-    Finset.inter_eq_right.mpr (labellings_subset_filter (repAll_mem_disGraphs p.1 p.2)
+    Finset.inter_eq_right.mpr (labellings_subset_filter (repAll_mem_disGraphs p.1 hpc)
       (hasCt_repAll p.1 p.2)),
-    Finset.sum_congr rfl (hconst p.1 p.2), Finset.sum_const, nsmul_eq_mul]
+    Finset.sum_congr rfl (hconst p.1 p.2 hpc), Finset.sum_const, nsmul_eq_mul]
 
 /-- **[R.15a.3.p2f.h30]** Each `repAll f c` is one of the eight handbags. -/
 theorem repAll_cases (f : Fin nf) (c : Fin 8) :
@@ -175,28 +182,6 @@ theorem repAll_cases (f : Fin nf) (c : Fin 8) :
   | 5 => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
   | 6 => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl))))))
   | 7 => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl))))))
-
-/-- **[R.15a.3.p2f.h31] The partner pairs cancel the regrouped sum over eight classes**: under the
-hypotheses of [R.15a.3.p2f.h29], if for every flavor each `ctCurrent` class and its `ctQuark`
-partner class (same side, same fermion flow) have opposite summed values, the sum is `0`. -/
-theorem sum_filter_eq_zero_of_pairs_repAll (V : CutGraph nf → ℂ)
-    (hzero : ∀ Γ ∈ (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-      (∀ f c, Γ ∉ labellings (repAll f c)) → V Γ = 0)
-    (hconst : ∀ f c, ∀ Γ ∈ labellings (repAll f c), V Γ = V (repAll f c))
-    (hpair : ∀ f, (((labellings (repAll f 0)).card : ℂ) * V (repAll f 0) +
-        ((labellings (repAll f 2)).card : ℂ) * V (repAll f 2) = 0 ∧
-      ((labellings (repAll f 1)).card : ℂ) * V (repAll f 1) +
-        ((labellings (repAll f 3)).card : ℂ) * V (repAll f 3) = 0) ∧
-      (((labellings (repAll f 4)).card : ℂ) * V (repAll f 4) +
-        ((labellings (repAll f 6)).card : ℂ) * V (repAll f 6) = 0 ∧
-      ((labellings (repAll f 5)).card : ℂ) * V (repAll f 5) +
-        ((labellings (repAll f 7)).card : ℂ) * V (repAll f 7) = 0)) :
-    ∑ Γ ∈ (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true), V Γ = 0 := by
-  rw [sum_filter_eq_sum_labellings_repAll V hzero hconst, Fintype.sum_prod_type]
-  refine Finset.sum_eq_zero fun f _ => ?_
-  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hpair f
-  rw [Fin.sum_univ_eight]
-  linear_combination h1 + h2 + h3 + h4
 
 end CtGraphs
 

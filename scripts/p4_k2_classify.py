@@ -7,7 +7,9 @@ DISFact/Graphs/{Graph,CutGraph}.lean ([G.7], [G.8], [G.16], [G.20], [G.21]), the
 [GE.E24u], [GE.E24g1], [GE.E27g], [GE.E27b], [GE.E32]). DIS region classes are paired with PDF classes
 through their collinear content (see `content`).
 
-Usage: python3 scripts/p4_k2_classify.py [k ...] | --contents | --ward   (default 0 1 2; standard library only)
+Usage: python3 scripts/p4_k2_classify.py [k ...] | --contents | --ward | --full-blob-compare   (default 0 1 2; standard library only)
+Option --full-blob (with any of the above): drop the corrections on one target leg, see `leg_correction`
+(NOTES/design-target-legs.md). A study option: it is not the current [G.20]/[G.21].
 
 Fields: q<f>, Q<f> (antiquark), g, c, C (antighost), e (eikonal). Vertex 0 is the target.
 A graph is (kinds, sides, edges), an edge is ((v, field), (w, field)).
@@ -135,6 +137,29 @@ def target_sides(g):
     return [g.sides[w] for (v, _), (w, _) in g.edges if v == 0]
 
 
+FULL_BLOB = False
+
+
+def leg_correction(g, cut_ok=True, need_leg=True):
+    """Candidate full-blob rule: a non-empty connected set X without target, currents, operators or
+    eikonal vertices, joined to the target by at least one line, such that at most ONE line leaves X to a
+    vertex other than the target.  Returns (X, number of such lines) or None.
+    cut_ok=False: the one leaving line must be uncut.  need_leg=False: also tadpoles (no target line)."""
+    inner = [v for v in range(1, g.n) if g.kinds[v] not in PHOTON | {OP, EIK}]
+    for r in range(1, len(inner) + 1):
+        for X in itertools.combinations(inner, r):
+            if len(g.reach(X[0], lambda e: True, lambda v: v in X)) < r:
+                continue
+            leave = [e for e in g.edges if (e[0][0] in X) != (e[1][0] in X)]
+            up = [e for e in leave if 0 not in (e[0][0], e[1][0])]
+            if len(up) > 1 or (need_leg and len(up) == len(leave)):
+                continue
+            if not cut_ok and any(g.cut(e) for e in up):
+                continue
+            return X, len(up)
+    return None
+
+
 def is_dis(g):
     if not connected(g) or len(set(target_sides(g))) < 2:  # target_cut
         return False
@@ -215,7 +240,8 @@ def enumerate_graphs(k, dis, op=None):
                         hs += [(v, f) for f in signature(x, fm.get(v), o)]
                 for m in matchings(hs):
                     g = G(kinds, sides, m)
-                    if (is_dis(g) if dis else connected(g) and wilson_ok(g)):
+                    if (is_dis(g) if dis else connected(g) and wilson_ok(g)) and not (
+                            FULL_BLOB and leg_correction(g)):
                         key = canon(g, flav=dis) if dis or op == 'g' else canon_fixed0(g)
                         found.setdefault(key, g)
     return found
@@ -739,7 +765,46 @@ def contents(k):
         print('  %-14s| %-14s| %s | %d %d %d | %d %d %d | x%d' % (t + (n,)))
 
 
+def full_blob_compare():
+    """Counts with and without the full-blob rule, and the variants of its wording."""
+    for k in (0, 1, 2):
+        for name in ('dis', 'q0', 'g'):
+            gs = list((enumerate_graphs(k, True) if name == 'dis' else enumerate_graphs(k, False, name)).values())
+            out = [g for g in gs if leg_correction(g)]
+            keep = [g for g in gs if not leg_correction(g)]
+            uncut = sum(not leg_correction(g, cut_ok=False) for g in out)
+            tad = [g for g in keep if leg_correction(g, need_leg=False)]
+            print('k=%d %-3s all %d  removed %d  kept %d | removed only through a cut leaving line %d (nonzero by '
+                  'support/colour %d) | kept tadpoles %d (nonzero %d)' % (
+                      k, name, len(gs), len(out), len(keep), uncut,
+                      sum(not leg_correction(g, cut_ok=False) and not wall_zero(g) for g in out),
+                      len(tad), sum(not wall_zero(g) for g in tad)))
+            if name != 'dis':
+                sc = Counter((bool(leg_correction(g)), pdf_chain(g, name) is not None) for g in gs)
+                print('      PDF kept: in scope %d, out %d; removed: in scope %d, out %d' % (
+                    sc[False, True], sc[False, False], sc[True, True], sc[True, False]))
+                left = Counter(('+'.join(sorted(x for x in g.kinds if x not in (T, OP))) or 'tree', legname(g))
+                               for g in keep if pdf_chain(g, name) is None and not wall_zero(g))
+                print('      kept, out of scope, nonzero:', dict(left))
+                continue
+            for lab, h in (('all', gs), ('kept', keep)):
+                rt = [(g, A) for g in h for A in regions(g)]
+                typ = Counter()
+                for g, A in rt:
+                    hp = sum(POWER[g.kinds[v]] for v in range(g.n) if v not in A)
+                    att = attachments(g, A)
+                    nk = sum(f == 'g' for f, _, _ in att) - (0 if any(isq(f) for f, _, _ in att) else 2)
+                    typ['C1f0' if hp - nk == 2 else 'C0f'] += 1
+                only_c = sum(region_fail(g, A) == 'no_target_selfEnergy' for g in h for A in subsets(g))
+                print('      %-4s with region %d, region terms %d %s; subsets failing only clause (c): %d' % (
+                    lab, len({id(g) for g, _ in rt}), len(rt), dict(typ), only_c))
+
+
 if __name__ == '__main__':
+    FULL_BLOB = '--full-blob' in sys.argv
+    if '--full-blob-compare' in sys.argv:
+        full_blob_compare()
+        sys.exit()
     if '--ward' in sys.argv:
         ward_check()
         sys.exit()

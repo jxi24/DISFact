@@ -58,17 +58,102 @@ def cutSpeciesOK (pdf : Bool) : FieldKind nf → Prop
 def verticesOfKind (k : VertexKind nf) : Finset (Fin Γ.g.nV) :=
   Finset.univ.filter fun v => Γ.g.kind v = k
 
-/-- **[G.20] DIS cut graph:** well-formed, one target blob, one photon vertex ([G.9a]: the current
-or its counterterm, decision of the project lead, 2026-12-03, B16) on each side of the cut, no
-Wilson-line or operator vertices, admissible cut species, and the target blob is assigned the left
-side (`target_side`, decision Q-D1b, 2026-12-02: the target's side is free data that
-would otherwise count every graph twice). The target blob is cut (`target_cut`, decision of the
-project lead, 2026-12-07, B32 (d)): it has a leg on each side of the cut (a graph with all target
-legs on one side has no target remnant in the final state and is not a DIS graph). Every other
-vertex reaches a photon vertex without passing through the target blob (`photon_reach`, decision
-of the project lead, 2026-12-07, B32 (e)): a QCD subgraph hanging on the target alone is a target
-self-interaction, already part of the target blob's amplitude. -/
-structure IsDIS : Prop where
+/-- **[G.20c1] Vertices that a target-leg correction may contain:** QCD vertices, that is all kinds
+other than the target, the photon vertices [G.9a] (current and `ctCurrent`), the operators and the
+Wilson-line vertices `eikonalG` (Q-TLEG). -/
+def LegVertexOK (v : Fin Γ.g.nV) : Prop :=
+  Γ.g.kind v ≠ .target ∧ (Γ.g.kind v).photonFlavor = none ∧ (∀ a, Γ.g.kind v ≠ .pdfOp a) ∧
+    Γ.g.kind v ≠ .eikonalG
+
+/-- **[G.20c2] Correction on a single target leg** (Q-TLEG, project lead 2026-12-22): a set `X` of
+QCD vertices [G.20c1], non-empty and connected (every vertex of `X` reaches a fixed vertex of `X`
+inside `X`), with a line to the target and at most one line to a vertex outside `X ∪ {target}`
+(two half-edges of `X` on such lines coincide). `X` may contain cut lines, and the one leaving line
+may be cut. -/
+structure IsTargetLegCorrection (X : Finset (Fin Γ.g.nV)) : Prop where
+  vertex_ok : ∀ v ∈ X, Γ.LegVertexOK v
+  connected : ∃ r ∈ X, ∀ v ∈ X, Relation.ReflTransGen (fun a b => a ∈ X ∧ b ∈ X ∧
+    ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b) v r
+  target_line : ∃ h, Γ.g.vtx h ∈ X ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target
+  one_line : ∀ h h', (Γ.g.vtx h ∈ X ∧ Γ.g.vtx (Γ.g.pair h) ∉ X ∧
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target) →
+    (Γ.g.vtx h' ∈ X ∧ Γ.g.vtx (Γ.g.pair h') ∉ X ∧
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair h')) ≠ .target) → h = h'
+
+/-- **[G.20c] No correction on a single target leg** (Q-TLEG, project lead 2026-12-22): no set of
+vertices is a correction on a single target leg [G.20c2]. Such corrections (collinear insertions,
+self-energies and `ctQuark` on a target leg, target self-interactions) belong to the target
+amplitude `T.amp`, Collins's `B` with full propagators on its legs (Collins 2011, (8.67),
+Fig. 8.10, Fig. 8.12). Kept: ladder rungs, vertex and interference graphs, K gluons, the
+struck-line self-energy (`NOTES/design-target-legs.md` §2a). -/
+def NoTargetLegCorrection : Prop := ∀ X, ¬ Γ.IsTargetLegCorrection X
+
+/-- **[G.20c6]** One vertex [G.20c1] with a line to the target and at most one line `l` elsewhere
+is a correction on a single target leg. -/
+theorem isTargetLegCorrection_singleton {x : Fin Γ.g.nV} (hx : Γ.LegVertexOK x)
+    {t : Fin Γ.g.nH} (l : Fin Γ.g.nH) (ht : Γ.g.vtx t = x)
+    (ht' : Γ.g.kind (Γ.g.vtx (Γ.g.pair t)) = .target)
+    (hl : ∀ h, Γ.g.vtx h = x → Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target ∨ h = l) :
+    Γ.IsTargetLegCorrection {x} where
+  vertex_ok v hv := by rw [Finset.mem_singleton.mp hv]; exact hx
+  connected := ⟨x, Finset.mem_singleton_self x, fun v hv => by
+    rw [Finset.mem_singleton.mp hv]⟩
+  target_line := ⟨t, Finset.mem_singleton.mpr ht, ht'⟩
+  one_line h h' hh hh' :=
+    ((hl h (Finset.mem_singleton.mp hh.1)).resolve_left hh.2.2).trans
+      ((hl h' (Finset.mem_singleton.mp hh'.1)).resolve_left hh'.2.2).symm
+
+/-- **[G.20c3]** A graph whose vertices are all excluded from [G.20c1] has no correction on a
+target leg. -/
+theorem noTargetLegCorrection_of_forall (h : ∀ v, ¬ Γ.LegVertexOK v) :
+    Γ.NoTargetLegCorrection := fun _ hX => by
+  obtain ⟨r, hr, -⟩ := hX.connected
+  exact h r (hX.vertex_ok r hr)
+
+/-- **[G.20c4]** Criterion for small graphs: from every vertex [G.20c1] two distinct lines `l v`,
+`l' v` leave to vertices that are neither the target nor in [G.20c1]. (Then two lines leave every
+`X`, whatever else it contains.) -/
+theorem noTargetLegCorrection_of_two_lines
+    (h : ∀ v, Γ.LegVertexOK v → ∃ l l', l ≠ l' ∧ Γ.g.vtx l = v ∧ Γ.g.vtx l' = v ∧
+      (Γ.g.kind (Γ.g.vtx (Γ.g.pair l)) ≠ .target ∧ ¬ Γ.LegVertexOK (Γ.g.vtx (Γ.g.pair l))) ∧
+      (Γ.g.kind (Γ.g.vtx (Γ.g.pair l')) ≠ .target ∧ ¬ Γ.LegVertexOK (Γ.g.vtx (Γ.g.pair l')))) :
+    Γ.NoTargetLegCorrection := fun X hX => by
+  obtain ⟨r, hr, -⟩ := hX.connected
+  obtain ⟨l, l', hne, hl, hl', ⟨h1, h2⟩, h3, h4⟩ := h r (hX.vertex_ok r hr)
+  exact hne (hX.one_line l l' ⟨hl ▸ hr, fun hm => h2 (hX.vertex_ok _ hm), h1⟩
+    ⟨hl' ▸ hr, fun hm => h4 (hX.vertex_ok _ hm), h3⟩)
+
+/-- **[G.20c5]** Criterion for graphs with two vertices `x`, `y` in [G.20c1]: a line `l` from `x` and
+a line `l'` from `y` leave to vertices that are neither the target nor in [G.20c1], and a line `m`
+joins `x` to `y`. (Then two lines leave each of `{x}`, `{y}`, `{x, y}`.) -/
+theorem noTargetLegCorrection_of_rung {x y : Fin Γ.g.nV} (hxy : x ≠ y)
+    (hv : ∀ v, Γ.LegVertexOK v → v = x ∨ v = y) (hx : Γ.g.kind x ≠ .target)
+    (hy : Γ.g.kind y ≠ .target) {l l' m : Fin Γ.g.nH}
+    (hl : Γ.g.vtx l = x) (hl' : Γ.g.vtx l' = y) (hm : Γ.g.vtx m = x)
+    (hm' : Γ.g.vtx (Γ.g.pair m) = y) (hlm : l ≠ m) (hlm' : l' ≠ Γ.g.pair m)
+    (h1 : Γ.g.kind (Γ.g.vtx (Γ.g.pair l)) ≠ .target ∧ ¬ Γ.LegVertexOK (Γ.g.vtx (Γ.g.pair l)))
+    (h2 : Γ.g.kind (Γ.g.vtx (Γ.g.pair l')) ≠ .target ∧
+      ¬ Γ.LegVertexOK (Γ.g.vtx (Γ.g.pair l'))) :
+    Γ.NoTargetLegCorrection := fun X hX => by
+  have hlX : Γ.g.vtx (Γ.g.pair l) ∉ X := fun h => h1.2 (hX.vertex_ok _ h)
+  have hlX' : Γ.g.vtx (Γ.g.pair l') ∉ X := fun h => h2.2 (hX.vertex_ok _ h)
+  by_cases hxX : x ∈ X <;> by_cases hyX : y ∈ X
+  · have := hX.one_line l l' ⟨hl ▸ hxX, hlX, h1.1⟩ ⟨hl' ▸ hyX, hlX', h2.1⟩
+    subst this
+    exact hxy (hl.symm.trans hl')
+  · exact hlm (hX.one_line l m ⟨hl ▸ hxX, hlX, h1.1⟩ ⟨hm ▸ hxX, hm' ▸ hyX, hm' ▸ hy⟩)
+  · have hpm : Γ.g.pair (Γ.g.pair m) = m := Γ.g.pair_invol m
+    exact hlm' (hX.one_line l' (Γ.g.pair m) ⟨hl' ▸ hyX, hlX', h2.1⟩
+      ⟨hm' ▸ hyX, by rw [hpm, hm]; exact hxX, by rw [hpm, hm]; exact hx⟩)
+  · obtain ⟨r, hr, -⟩ := hX.connected
+    rcases hv r (hX.vertex_ok r hr) with rfl | rfl
+    exacts [hxX hr, hyX hr]
+
+/-- **[G.20d] The clauses of [G.20] before Q-TLEG.** The parent structure of `IsDIS`, split off so
+that the proved evaluator lemmas for graphs with a correction on a target leg (e.g. the `ctQuark`
+handbags [R.15a.3.c3], no longer DIS graphs) keep their hypotheses. Clause by clause the old
+`IsDIS`; its docstring is at [G.20]. -/
+structure IsDISBase : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
   currents : ∃ f f' : Fin nf, ∃ v w : Fin Γ.g.nV, v ≠ w ∧ (Γ.g.kind v).photonFlavor = some f ∧
@@ -83,6 +168,24 @@ structure IsDIS : Prop where
   photon_reach : ∀ v, Γ.g.kind v ≠ .target → ∃ w f, (Γ.g.kind w).photonFlavor = some f ∧
     Relation.ReflTransGen (fun a b => Γ.g.kind a ≠ .target ∧ Γ.g.kind b ≠ .target ∧
       ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b) v w
+
+/-- **[G.20] DIS cut graph:** well-formed, one target blob, one photon vertex ([G.9a]: the current
+or its counterterm, decision of the project lead, 2026-12-03, B16) on each side of the cut, no
+Wilson-line or operator vertices, admissible cut species, and the target blob is assigned the left
+side (`target_side`, decision Q-D1b, 2026-12-02: the target's side is free data that
+would otherwise count every graph twice). The target blob is cut (`target_cut`, decision of the
+project lead, 2026-12-07, B32 (d)): it has a leg on each side of the cut (a graph with all target
+legs on one side has no target remnant in the final state and is not a DIS graph). Every other
+vertex reaches a photon vertex without passing through the target blob (`photon_reach`, decision
+of the project lead, 2026-12-07, B32 (e)): a QCD subgraph hanging on the target alone is a target
+self-interaction, already part of the target blob's amplitude.
+
+Old → new (Q-TLEG, project lead 2026-12-22): new clause `no_target_leg`, no correction on a single
+target leg [G.20c]; the target amplitude contains the full propagators of its legs. The old clauses
+are the parent structure [G.20d]. -/
+structure IsDIS : Prop extends IsDISBase Γ where
+  /-- **[G.20]** No correction on a single target leg (Q-TLEG, project lead 2026-12-22). -/
+  no_target_leg : Γ.NoTargetLegCorrection
 
 /-- **[G.21b]** One outward Wilson-line step: follow an uncut eikonal propagator to an
 emission vertex, then leave by its other eikonal slot. -/
@@ -110,7 +213,9 @@ imposed ([GE.E33ab.v]). Orientation of the operators (decision B22 (a), project 
 `a`. For a quark the target's legs are then `[(.quark f, true), (.antiquark f, false)]` (Q-G29), for
 an antiquark `[(.antiquark f, true), (.quark f, false)]` (Q-G8). (Old: no orientation condition;
 with [G.16]'s single signature both operators emitted the parton.) Every eikonal half-edge
-belongs to an operator-to-cut Wilson path (B46, project lead 2026-12-07). -/
+belongs to an operator-to-cut Wilson path (B46, project lead 2026-12-07).
+Old → new (Q-TLEG, project lead 2026-12-22): new clause `no_target_leg`, no correction on a single
+target leg [G.20c]. -/
 structure IsPDF (a : Parton nf) : Prop where
   wf : Γ.g.WellFormed
   one_target : (Γ.verticesOfKind .target).card = 1
@@ -127,6 +232,8 @@ structure IsPDF (a : Parton nf) : Prop where
       Γ.g.vtx (Γ.g.pair h) = b ∧ ¬Γ.IsCutEikonal h) v t
   /-- **[G.21]** Coverage by the two operator-to-cut Wilson lines. -/
   wilson_paths : ∀ h, Γ.g.field h = .eikonal → Γ.OnWilsonPath a h
+  /-- **[G.21]** No correction on a single target leg (Q-TLEG, project lead 2026-12-22). -/
+  no_target_leg : Γ.NoTargetLegCorrection
 
 /-- **[G.22]** The target vertex of a graph with exactly one target blob. -/
 noncomputable def targetVertex (h : (Γ.verticesOfKind .target).card = 1) : Fin Γ.g.nV :=

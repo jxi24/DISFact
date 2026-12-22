@@ -368,7 +368,8 @@ theorem termEvalDAt_bornHandbag_density (f : Fin nf) (k : Kin nf) (hk : k.pdf = 
   let S : MomentumRouting (antiHandbagB f) := { R with }
   let u := addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k S))))
   have h10 := (bornHandbag_preIntegrandD f k hk R S ⟨0, Lh, 0, true⟩ ⟨0, Lh, 0, true⟩ η d).1
-  have hD := (bornHandbag_preIntegrandPPT_density f t u rfl rfl rfl rfl rfl rfl
+  have hD := (bornHandbag_preIntegrandPPT_density f t u rfl rfl (fun _ => rfl)
+      (fun _ => rfl) rfl rfl rfl rfl
     ⟨0, Lh, 0, true⟩ ⟨0, Lh, 0, true⟩ rfl rfl η d ht1 ht1).1
   dsimp only at h10 hD
   rw [termEvalDAt_target_bornHandbag, h10, hD, hardMap_snd_target_bornHandbag f k R hR,

@@ -29,6 +29,8 @@ momenta and the insertions do. -/
 theorem quarkLineD_unrelabel_of
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl)
     (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (ho : Fin Γ.g.nH) :
     quarkLineD tR H η (σH ho) =
       quarkLineD t₀ ⟨H.dir, H.loops, H.lsq, H.extra⟩ η ho := by
@@ -36,8 +38,9 @@ theorem quarkLineD_unrelabel_of
   have hpi := hp (Γ.g.pair ho) H.loops
   have hlo := ltCoeff_unrelabel_of t₀ tR hp H.dir ho
   have hli := ltCoeff_unrelabel_of t₀ tR hp H.dir (Γ.g.pair ho)
+  have hro : tR.res (σH ho) = none := hrR (σH ho)
   simp only [quarkLineD, relabel_pair, relabel_vtx, relabel_kind, relabel_side, isCut_relabel,
-    sqD, momLine, hins]
+    sqD, momLine, hins, hr₀, hro]
   cases hs : Γ.side (Γ.g.vtx ho) <;>
     simp only [Bool.false_eq_true, ↓reduceIte, hpo, hlo, hpi, hli]
 
@@ -74,6 +77,8 @@ theorem chainElemsD_nil_unrelabel_of (hkin : tR.kin = t₀.kin)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
     (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl)
     (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (pm : PhotonMode) (hs : List (Fin Γ.g.nH)) :
     chainElemsD tR H η pm (hs.map σH) [] =
       chainElemsD t₀ ⟨H.dir, H.loops, H.lsq, H.extra⟩ η pm hs [] := by
@@ -83,7 +88,7 @@ theorem chainElemsD_nil_unrelabel_of (hkin : tR.kin = t₀.kin)
     change chainElemsD tR H η pm (σH h0 :: rest.map σH) [] = _
     simp only [chainElemsD]
     erw [← List.map_reverse, List.flatMap_map]
-    simp only [quarkLineD_unrelabel_of t₀ tR hp hins, ctVertexLineD_unrelabel_of t₀ tR hkin hp hv,
+    simp only [quarkLineD_unrelabel_of t₀ tR hp hins hr₀ hrR, ctVertexLineD_unrelabel_of t₀ tR hkin hp hv,
       relabel_vtx, vertexLineD_nil_unrelabel_of t₀ tR hkin]
 
 /-- **[R.15a.3.p2i.r1.h51]** Without gluon half-edges, the hard matrix [GE.E24x] along the
@@ -91,7 +96,9 @@ transported flow transports along the relabelling. -/
 theorem pairHardMatD_unrelabel_of_noGluon (hkin : tR.kin = t₀.kin)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
-    (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (hg : ∀ h, Γ.g.field h ≠ .gluon)
+    (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl) (hg : ∀ h, Γ.g.field h ≠ .gluon)
     (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (hs : List (Fin Γ.g.nH)) (μT μT' : Fin Γ.g.nH → Fin 4) :
     pairHardMatD tR H η d pm (hs.map σH) μT =
@@ -103,18 +110,21 @@ theorem pairHardMatD_unrelabel_of_noGluon (hkin : tR.kin = t₀.kin)
   simp only [pairHardMatD, innerGluonReps, tgtGluonReps, gluonReps_eq_nil hg,
     gluonReps_eq_nil hg', List.filter_nil, List.map_nil, List.sections, List.flatMap_cons,
     List.flatMap_nil, List.append_nil, pairHardLineD]
-  erw [chainElemsD_nil_unrelabel_of t₀ tR hkin hp hv hins]
+  erw [chainElemsD_nil_unrelabel_of t₀ tR hkin hp hv hins hr₀ hrR]
   rfl
 
 /-- **[R.15a.3.p2i.r1.h52]** The line matrix [GE.E10a] transports along `σH`. -/
 theorem quarkLineMat_unrelabel_of
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
-    (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (L : FullLoop Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
+    (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl) (L : FullLoop Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     quarkLineMat tR L η (σH ho) = quarkLineMat t₀ L η ho := by
   have hpo := hp ho L
   have hpi := hp (Γ.g.pair ho) L
+  have hro : tR.res (σH ho) = none := hrR (σH ho)
   simp only [quarkLineMat, relabel_pair, relabel_vtx, relabel_kind, relabel_side, isCut_relabel,
-    hins]
+    hins, hr₀, hro]
   cases hs : Γ.side (Γ.g.vtx ho) <;>
     simp only [Bool.false_eq_true, ↓reduceIte, hpo, hpi]
 
@@ -122,14 +132,16 @@ theorem quarkLineMat_unrelabel_of
 fermion-flow orientation [GE.E10c.h1] transports along `σH`. -/
 theorem pairSpinFactor_pairFlow_unrelabel_of
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
-    (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (L : FullLoop Γ) (η : ℝ)
+    (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl) (L : FullLoop Γ) (η : ℝ)
     (sp : Fin Γ.g.nH → Fin 4) (sp₀ : Fin Γ.g.nH → Fin 4) (hsp : ∀ h, sp (σH h) = sp₀ h)
     (a b : Fin Γ.g.nH) :
     pairSpinFactor tR L η sp (pairFlow (Γ := Γ.relabel σV σH) (.quark (σH a) (σH b))) =
       pairSpinFactor t₀ L η sp₀ (pairFlow (.quark a b)) := by
   have key : ∀ x y : Fin Γ.g.nH, pairSpinFactor tR L η sp (.quark (σH x) (σH y)) =
       pairSpinFactor t₀ L η sp₀ (.quark x y) := fun x y => by
-    simp only [pairSpinFactor, relabel_pair, hsp, quarkLineMat_unrelabel_of t₀ tR hp hins]
+    simp only [pairSpinFactor, relabel_pair, hsp, quarkLineMat_unrelabel_of t₀ tR hp hins hr₀ hrR]
   simp only [pairFlow, relabel_field]
   cases Γ.g.field a <;> exact key _ _
 
@@ -197,7 +209,9 @@ theorem preIntegrandPPT_unrelabel_of (hkin : tR.kin = t₀.kin)
       tR.factorTerm.vertexMom (σH h) L = t₀.factorTerm.vertexMom h L)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
-    (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (hg : ∀ h, Γ.g.field h ≠ .gluon)
+    (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl) (hg : ∀ h, Γ.g.field h ≠ .gluon)
     {hl hr : Fin Γ.g.nH} (hpR : tR.pairProj = [.quark (σH hl) (σH hr)])
     (hp₀ : t₀.pairProj = [.quark hl hr])
     (hcl : closedFermionLoops (Γ := Γ.relabel σV σH) = closedFermionLoops (Γ := Γ))
@@ -228,12 +242,12 @@ theorem preIntegrandPPT_unrelabel_of (hkin : tR.kin = t₀.kin)
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
   rw [hcolF σ, htf σ H.loops]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_)
-  have hM := fun pm => pairHardMatD_unrelabel_of_noGluon t₀.factorTerm tR.factorTerm hkinF hpF hvF hins hg H η d pm hs
+  have hM := fun pm => pairHardMatD_unrelabel_of_noGluon t₀.factorTerm tR.factorTerm hkinF hpF hvF hins hr₀ hrR hg H η d pm hs
     (fun h => spin4 ((Γ.relabel σV σH).g.field h) (σ (σH.symm h)).1)
     (fun h => spin4 (Γ.g.field h) (σ h).1)
   refine congrArg₂ (· * ·) ?_ ?_
   · erw [hM .metric, hM .momenta]
-  · refine pairSpinFactor_pairFlow_unrelabel_of t₀ tR hp hins H.loops η _ _ (fun h => ?_) hl hr
+  · refine pairSpinFactor_pairFlow_unrelabel_of t₀ tR hp hins hr₀ hrR H.loops η _ _ (fun h => ?_) hl hr
     erw [relabel_pair]
     by_cases e2 : h = Γ.g.pair h0
     · subst e2
@@ -254,12 +268,14 @@ theorem pairPieceLines_nil_unrelabel_of (hkin : tR.kin = t₀.kin)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
     (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl)
     (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (pm : PhotonMode) (hs : List (Fin Γ.g.nH))
     (cs : List (ℕ × ℕ)) :
     pairPieceLines tR H η pm (hs.map σH) cs [] =
       pairPieceLines t₀ ⟨H.dir, H.loops, H.lsq, H.extra⟩ η pm hs cs [] := by
   simp only [pairPieceLines]
-  erw [chainElemsD_nil_unrelabel_of t₀ tR hkin hp hv hins, List.length_map]
+  erw [chainElemsD_nil_unrelabel_of t₀ tR hkin hp hv hins hr₀ hrR, List.length_map]
 
 /-- **[R.15a.3.p2i.r1.h58] The nested pre-integrand [GE.E26e] along a relabelling**, under the
 hypotheses of [R.15a.3.p2i.r1.h56]. -/
@@ -271,7 +287,9 @@ theorem preIntegrandPPN_unrelabel_of (hkin : tR.kin = t₀.kin)
       tR.factorTerm.vertexMom (σH h) L = t₀.factorTerm.vertexMom h L)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
-    (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (hg : ∀ h, Γ.g.field h ≠ .gluon)
+    (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl) (hg : ∀ h, Γ.g.field h ≠ .gluon)
     {hl hr : Fin Γ.g.nH} (hpR : tR.pairProj = [.quark (σH hl) (σH hr)])
     (hp₀ : t₀.pairProj = [.quark hl hr])
     (hcl : closedFermionLoops (Γ := Γ.relabel σV σH) = closedFermionLoops (Γ := Γ))
@@ -322,10 +340,10 @@ theorem preIntegrandPPN_unrelabel_of (hkin : tR.kin = t₀.kin)
       spin4 (Γ.g.field h0) (σ h0).1 := key _ _ (σH.symm_apply_apply _)
   simp only [innerGluonReps, tgtGluonReps, gluonReps_eq_nil hg, gluonReps_eq_nil hg',
     List.filter_nil, List.map_nil, List.sections, List.map_cons, List.append_nil,
-    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins]
+    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins hr₀ hrR]
   erw [ha₀, hb₀]
   simp only [List.all_cons, List.all_nil, Bool.and_true,
-    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins]
+    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins hr₀ hrR]
   rfl
 
 /-- **[R.15a.3.p2i.r1.h59] The pair-projected pre-integrand [GE.E26c] along a relabelling**,
@@ -339,7 +357,9 @@ theorem preIntegrandPPD_unrelabel_of (hkin : tR.kin = t₀.kin)
       tR.factorTerm.vertexMom (σH h) L = t₀.factorTerm.vertexMom h L)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
-    (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (hg : ∀ h, Γ.g.field h ≠ .gluon)
+    (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl) (hg : ∀ h, Γ.g.field h ≠ .gluon)
     {hl hr : Fin Γ.g.nH} (hpR : tR.pairProj = [.quark (σH hl) (σH hr)])
     (hp₀ : t₀.pairProj = [.quark hl hr])
     (hcl : closedFermionLoops (Γ := Γ.relabel σV σH) = closedFermionLoops (Γ := Γ))
@@ -363,8 +383,8 @@ theorem preIntegrandPPD_unrelabel_of (hkin : tR.kin = t₀.kin)
   rw [hpR, hp₀]
   erw [pairOnTargets_relabel]
   split_ifs
-  · exact preIntegrandPPT_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hg hpR hp₀ hcl hcol vT htf H η d hs
-  · exact preIntegrandPPN_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hg hpR hp₀ hcl hcol vT htf H η d hs
+  · exact preIntegrandPPT_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hr₀ hrR hg hpR hp₀ hcl hcol vT htf H η d hs
+  · exact preIntegrandPPN_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hr₀ hrR hg hpR hp₀ hcl hcol vT htf H η d hs
 
 end DISFact.GE
 
@@ -449,7 +469,8 @@ theorem preIntegrandD_approx_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : Cut
       openChainG_eq_none_of_pairProj t₀ (by simp [hp₀])]
   | some hs' =>
     have hcR : pairChain tR = some (hs'.map σH) := by erw [hc, hc₀]; rfl
-    exact preIntegrandPPD_unrelabel_of t₀ tR hkin rfl hpF hvF hp hv hins hg hpR hp₀ (hz1.trans hz2.symm)
+    exact preIntegrandPPD_unrelabel_of t₀ tR hkin rfl hpF hvF hp hv hins (fun _ => rfl)
+      (fun _ => rfl) hg hpR hp₀ (hz1.trans hz2.symm)
       hcol ht htf hc₀ hcR H η d
 
 end DISFact.CtGraphs
