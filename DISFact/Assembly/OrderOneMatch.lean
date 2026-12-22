@@ -1,4 +1,5 @@
 import DISFact.Assembly.OrderOneRelabelPre
+import DISFact.Assembly.OrderOneRelabelWilson
 import DISFact.Assembly.OrderOneWard
 import DISFact.Assembly.WilsonPole
 
@@ -459,22 +460,6 @@ theorem wilsonCutEnd_cut (f : Fin nf) (left anti : Bool) :
         ((orderOneWilsonGraph f left anti).g.vtx (wilsonCutEnd left)) = true := by
   cases left <;> cases anti <;> exact ⟨rfl, rfl⟩
 
-/-- **[P4.h8.r2.h4] (TODO) Pre-integrand of the Wilson graph along a relabelling**, at equal loop
-momenta and the pulled-back routing. True because each factor of [GE.E26a] reads the labels through
-unique slots: one quark flow through the operators [GE.E32], one uncut Wilson line whose propagator
-momentum [GE.E32d] is fixed by the emission's gluon, two Wilson slots at the emission told apart by
-`eikNear` ([P4.h8.h8]), one target gluon ([P4.h8.r1.h13]) and three target legs with distinct keys
-([P4.h8.r1.h24]). -/
-theorem preIntegrandD_wilson_relabel (f : Fin nf) (left anti : Bool)
-    (σV : Equiv.Perm (Fin (orderOneWilsonGraph f left anti).g.nV))
-    (σH : Equiv.Perm (Fin (orderOneWilsonGraph f left anti).g.nH)) (k : Kin nf) {ξ : ℝ}
-    (hk : k.pdf = some (if anti then Parton.antiquark f else Parton.quark f, ξ))
-    (R : MomentumRouting ((orderOneWilsonGraph f left anti).relabel σV σH))
-    (L : FullLoop (orderOneWilsonGraph f left anti)) (η : ℝ) (d : ℂ) :
-    preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η d =
-      preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η d := by
-  sorry
-
 /-- **[P4.h8.r2.h5] (TODO) Routing independence of the Wilson graph at the pinned loop.** For two
 routings with the cut Wilson half-edge as a coordinate and no `q`, the pinned integrals agree at
 fixed `η`. True because the other coordinate is, up to sign, one of the two emission-side momenta;
@@ -563,7 +548,7 @@ theorem pdfGraphValue_wilson_relabel {th : QCDTheory} (D : DimReg) (ct : Counter
         (show solveLoops (Term.base k R.unrelabel) = [] by simp [solveLoops, hc]).symm) rfl
       (fun h L => propMom_base_unrelabel k R h L)
       (fun h L => propMom_base_unrelabel { k with leadingPower := false } R h L) ℓ η ε
-      fun L => preIntegrandD_wilson_relabel f left anti σV σH k hk R L η _
+      fun L => preIntegrandD_wilson_relabel f left anti k hk R L η _
   refine Eq.trans ?_ (integral_termEvalDAt_wilson_routing f left anti k hk R.unrelabel R0
     ⟨j, (congrArg σH.symm hj).trans (σH.symm_apply_apply _)⟩ hc0 (fun h => hq (σH h)) hq0 η ε)
   rw [pinPlus_unrelabel k R]

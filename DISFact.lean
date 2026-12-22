@@ -155,6 +155,7 @@ import DISFact.Assembly.Factorize
 import DISFact.Assembly.OrderOneMatch
 import DISFact.Assembly.OrderOneRelabel
 import DISFact.Assembly.OrderOneRelabelPre
+import DISFact.Assembly.OrderOneRelabelWilson
 import DISFact.Assembly.OrderOneTargetOnlyScope
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
