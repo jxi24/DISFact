@@ -88,4 +88,5 @@ B82 | decided (A′), implemented | P4.h8: H3 allows one-sided support at zero g
 B83 | decided (B), implemented (see B84) | H3.3: a bounded weight constant on every old interior margin can change the amplitude at zero gluon plus, violating B82 (A′) | NOTES/blockers/B83.md
 B84 | decided (A), implemented | H3.3 (B83 B): product proof needs the amplitude decay bound on the gluon-endpoint domain; extra premise hA added | NOTES/blockers/B84.md
 B85 | decided (a), lead | R.15a.3.p3 h4 (ii): k = 2 Keep classification into 12 skeletons (8 V/S + cut-line SE left/right x quark/antiquark); cut-line SE graphs contribute 0 by [GE.E27b] (h6m-h6p proved) | NOTES/blockers/B85.md
+B87 | decided (option 1), implemented | [GE.E30a] r = 0 Fbar drops the κ·l_T cross term (B67); replaced by the d−2 angle average (split v ∈ ℝ² + l_ε, r = 2 pipeline) | NOTES/blockers/B87.md
 B86 | decided (project lead 2026-12-21), implemented | GE.E23a: iη in the covariant gauge term of gluonTermsD (old 1/sqD gave a non-integrable real-axis pole at ξ ≠ 1) | NOTES/blockers/B86.md

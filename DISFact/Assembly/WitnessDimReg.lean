@@ -1509,7 +1509,8 @@ private theorem spacelikeWitness_zero_term_values (ct : CounterTerms th.nf) (f :
       exact tendsto_const_nhds.limUnder_eq
     have hbar : ∀ u ℓ ε r, GE.uvBarInput t u ℓ ε r = 0 := by
       intro u ℓ ε r
-      simp only [GE.uvBarInput, hd, mul_zero, LF.minusValue_zero]
+      simp only [GE.uvBarInput, GE.uvBarShell, GE.uvBarPoint, hd, mul_zero, LF.minusValue_zero,
+        intervalIntegral.integral_zero, sub_self]
       exact tendsto_const_nhds.limUnder_eq
     have hlead : uvLead (fun _ => 0) = 0 := tendsto_const_nhds.limUnder_eq
     have hlog : uvLogCoeff (fun _ => 0) = 0 := by
