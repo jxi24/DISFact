@@ -133,7 +133,7 @@ theorem termEvalD_eq_zero_of_preIntegrandD_dir {Γ : CutGraph nf} (D : DimReg) (
     (h0 : ∀ L η d, preIntegrandD w ⟨0, L, 0, true⟩ η d = 0) (ε : ℂ)
     (hc : struckCt w = none := by
       refine struckCt_eq_none_of_forall _ fun c u => ?_
-      fin_cases c <;> fin_cases u <;> simp) :
+      fin_cases c <;> fin_cases u <;> simp [FieldKind.dual]) :
     termEvalD D w ε = 0 := by
   rw [termEvalD_of_pdfCt_none _ _ hct]
   have hA : ∀ ℓ η, termEvalDAt w false 0 0 ℓ η ε = 0 := by
