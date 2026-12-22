@@ -1,4 +1,5 @@
 import DISFact.Regions.Approximator
+import DISFact.Graphs.StruckLine
 import DISFact.Renorm.PDF
 import DISFact.Foundations.Dirac
 import DISFact.DimReg.Continuation
@@ -148,6 +149,16 @@ entries has no UV-subtraction value. -/
 theorem termUVValueD_of_uvSub_nil (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ)
     (h0 : (t.pdfCt.isSome || t.kin.pdf.isSome || GE.hasCt (Γ := Γ)) = false)
     (h : t.uvSub = []) : termUVValueD D t = 0 := by
+  have hs : ∀ ε, struckUVValueD D t ε = 0 := by
+    intro ε
+    unfold struckUVValueD
+    split_ifs
+    · rfl
+    · split
+      · rfl
+      · rename_i t' ht'
+        obtain ⟨r, rfl⟩ := GE.struckSE_eq_withRes ht'
+        simp [GE.Term.withRes, h]
   funext ε
   simp only [termUVValueD, h0, h]
   split_ifs <;> simp_all

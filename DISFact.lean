@@ -155,6 +155,7 @@ import DISFact.Assembly.Factorize
 import DISFact.Assembly.OrderOneTargetOnlyScope
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
+import DISFact.Assembly.StruckLineCheck
 import DISFact.Assembly.WitnessDimReg
 import DISFact.Assembly.WitnessDimRegReal
 import DISFact.Assembly.WitnessDimRegGroup

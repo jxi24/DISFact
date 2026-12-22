@@ -1696,6 +1696,10 @@ def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ
   blobMap := none
   hardPlus := none
 
+/-- **[GE.12a]** A base term has no residue rules [GE.11g]. -/
+@[simp] theorem Term.base_res {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
+    (h : Fin Γ.g.nH) : (Term.base k R).res h = none := rfl
+
 /-- **[GE.12r]** The term with the residue rules [GE.11g] `r` (B93 (A), B94-2). -/
 def Term.withRes {Γ : CutGraph nf} (t : Term Γ) (r : Fin Γ.g.nH → Option (LineRes Γ)) : Term Γ :=
   { t with res := r }

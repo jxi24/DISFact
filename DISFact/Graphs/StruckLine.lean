@@ -60,7 +60,48 @@ theorem struckCt_of_hasCt_eq_false (t : Term Γ) (h : hasCt (Γ := Γ) = false) 
     cases hk : Γ.g.kind v <;> simp_all [VertexKind.ctOrder]
   unfold struckCt
   split
-  · simp [hv]
+  · dsimp only
+    split_ifs with hh
+    · exfalso
+      simp only [Bool.or_eq_true, Bool.and_eq_true] at hh
+      rcases hh with ⟨-, h1⟩ | ⟨-, h1⟩ <;> exact Bool.noConfusion ((hv _).symm.trans h1)
+    · rfl
+  · rfl
+
+/-- **[GE.E27r]** No residue term of a counterterm if no `ctQuark` vertex joins two quark lines off the
+target. -/
+theorem struckCt_eq_none_of_forall (t : Term Γ)
+    (h : ∀ c u : Fin Γ.g.nH, Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target →
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target → Γ.g.vtx c = Γ.g.vtx (Γ.g.pair u) →
+      ∀ f j, Γ.g.kind (Γ.g.vtx c) ≠ .ctQuark f j) :
+    struckCt t = none := by
+  have hmem : ∀ c u, (c, u) ∈ struckLines t → Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target ∧
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target := by
+    intro c u hm
+    unfold struckLines at hm
+    dsimp only at hm
+    split_ifs at hm
+    · simp only [List.mem_flatMap, List.mem_filter, List.mem_map, Bool.and_eq_true,
+        Bool.not_eq_true', Bool.or_eq_false_iff, beq_eq_false_iff_ne, Prod.mk.injEq] at hm
+      obtain ⟨c', ⟨⟨-, -, -, h1⟩, -⟩, u', ⟨⟨-, -, -, h2⟩, -⟩, rfl, rfl⟩ := hm
+      exact ⟨h1, h2⟩
+    · cases hm
+  unfold struckCt
+  split
+  · rename_i c u hs
+    obtain ⟨h1, h2⟩ := hmem c u (by simp [hs])
+    dsimp only
+    split_ifs with hh
+    · exfalso
+      simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hh
+      rcases hh with ⟨e, hk⟩ | ⟨e, hk⟩
+      · split at hk
+        · exact h c u h1 h2 e _ _ (by assumption)
+        · cases hk
+      · split at hk
+        · exact h u c h2 h1 e _ _ (by assumption)
+        · cases hk
+    · rfl
   · rfl
 
 /-- **[GE.14r]** Without a residue term the 4-d value of an on-shell insertion is `0`. -/

@@ -338,10 +338,10 @@ theorem preIntegrandPPN_unrelabel_of (hkin : tR.kin = t₀.kin)
       spin4 (Γ.g.field h0) (σ h0).1 := key _ _ (σH.symm_apply_apply _)
   simp only [innerGluonReps, tgtGluonReps, gluonReps_eq_nil hg, gluonReps_eq_nil hg',
     List.filter_nil, List.map_nil, List.sections, List.map_cons, List.append_nil,
-    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins]
+    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins hr₀ hrR]
   erw [ha₀, hb₀]
   simp only [List.all_cons, List.all_nil, Bool.and_true,
-    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins]
+    pairPieceLines_nil_unrelabel_of t₀.factorTerm tR.factorTerm hkinF hpF hvF hins hr₀ hrR]
   rfl
 
 /-- **[R.15a.3.p2i.r1.h59] The pair-projected pre-integrand [GE.E26c] along a relabelling**,
@@ -381,8 +381,8 @@ theorem preIntegrandPPD_unrelabel_of (hkin : tR.kin = t₀.kin)
   rw [hpR, hp₀]
   erw [pairOnTargets_relabel]
   split_ifs
-  · exact preIntegrandPPT_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hg hpR hp₀ hcl hcol vT htf H η d hs
-  · exact preIntegrandPPN_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hg hpR hp₀ hcl hcol vT htf H η d hs
+  · exact preIntegrandPPT_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hr₀ hrR hg hpR hp₀ hcl hcol vT htf H η d hs
+  · exact preIntegrandPPN_unrelabel_of t₀ tR hkin hlp hpF hvF hp hv hins hr₀ hrR hg hpR hp₀ hcl hcol vT htf H η d hs
 
 end DISFact.GE
 
@@ -467,7 +467,8 @@ theorem preIntegrandD_approx_ctHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : Cut
       openChainG_eq_none_of_pairProj t₀ (by simp [hp₀])]
   | some hs' =>
     have hcR : pairChain tR = some (hs'.map σH) := by erw [hc, hc₀]; rfl
-    exact preIntegrandPPD_unrelabel_of t₀ tR hkin rfl hpF hvF hp hv hins hg hpR hp₀ (hz1.trans hz2.symm)
+    exact preIntegrandPPD_unrelabel_of t₀ tR hkin rfl hpF hvF hp hv hins (fun _ => rfl)
+      (fun _ => rfl) hg hpR hp₀ (hz1.trans hz2.symm)
       hcol ht htf hc₀ hcR H η d
 
 end DISFact.CtGraphs

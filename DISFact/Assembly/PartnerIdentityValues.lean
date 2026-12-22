@@ -125,17 +125,22 @@ theorem preIntegrandD_ctQuarkLeft_target (f : Fin nf) (k : Kin nf) (hk : k.pdf =
 
 /-- **[R.15a.3.p2j.h156]** A tree term [GE.E27g] whose pre-integrand [GE.E26] vanishes at
 regulated direction `0` and `l_reg² = 0` has dim-reg value [GE.15] `0` (as
-[R.15a.3.p2j.h150]; the tree value reads only these). -/
+[R.15a.3.p2j.h150]; the tree value reads only these), if it is not a cut-line `ctQuark` term
+(`hc`, B94-2). -/
 theorem termEvalD_eq_zero_of_preIntegrandD_dir {Γ : CutGraph nf} (D : DimReg) (w : Term Γ)
     (hct : w.pdfCt = none) (hS : hardShape w.route = .tree)
-    (h0 : ∀ L η d, preIntegrandD w ⟨0, L, 0, true⟩ η d = 0) (ε : ℂ) : termEvalD D w ε = 0 := by
+    (h0 : ∀ L η d, preIntegrandD w ⟨0, L, 0, true⟩ η d = 0) (ε : ℂ)
+    (hc : struckCt w = none := by
+      refine struckCt_eq_none_of_forall _ fun c u => ?_
+      fin_cases c <;> fin_cases u <;> simp) :
+    termEvalD D w ε = 0 := by
   rw [termEvalD_of_pdfCt_none _ _ hct]
   have hA : ∀ ℓ η, termEvalDAt w false 0 0 ℓ η ε = 0 := by
     intro ℓ η; simp [termEvalDAt, h0]
   have hl : limUnder (𝓝[>] (0 : ℝ)) (fun _ : ℝ => (0 : ℂ)) = 0 := tendsto_const_nhds.limUnder_eq
   unfold termEvalDBare
   rw [hS]
-  simp [hA, hl]
+  simp [hA, hl, struckValueD_of_none w hc]
 
 /-- **[R.15a.3.p2j.h157]** `q` avoids the target legs of the left `ctQuark` handbag (Q-I6,
 [GE.7u]): the line `ctQuark → photon` carries no `q`. -/
