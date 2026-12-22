@@ -6,6 +6,7 @@ import DISFact.DimReg.SplitBubble
 import DISFact.DimReg.SplitMassless
 import DISFact.DimReg.SplitMasslessCore
 import DISFact.DimReg.WilsonProof
+import DISFact.DimReg.WilsonScalingProof
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
@@ -129,7 +130,7 @@ theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms where
   rescale_mem := DR.radialDimReg_rescale_mem
   linear := DR.radialDimReg_linear
   translation := sorry
-  scaling := sorry
+  scaling := DR.radialDimReg_scaling
   normalization := DR.radialDimReg_normalization
   meromorphic := fun r f _ => DR.radialDimReg_meromorphic r f
 

@@ -375,15 +375,15 @@ P0.M4 | DISFact.DR.euclidean_scalar | MasterIntegrals.lean:218 | Euclidean scala
 P0.M5 | DISFact.DR.euclidean_l2 | MasterIntegrals.lean:233 | Euclidean master formula with an `ℓ_E²` numerator (Peskin–Schroeder (A.45) af...
 P0.M6 | DISFact.DR.euclidean_l4 | MasterIntegrals.lean:253 | Euclidean master formula with an `(ℓ_E²)²` numerator (Peskin–Schroeder (A.47)...
 P0.M8 | DISFact.DR.DimReg.WilsonAxioms.shift_propagator | MasterIntegrals.lean:277 | Completing the square (shift `ℓ → ℓ + x p`)
-P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:40 | Gaussian generators are good (#43)
-P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:50 | Massive complex-mass generators are good (#44)
-P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:58 | Massive real-mass generators are good (#44)
-P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:75 | Massless bubble, convergent-strip case (#45)
-P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:93 | Every complex-mass generator is good (#46)
-P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:103 | Every real-mass generator is good (#46)
-P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:115 | [TODO-def] Massless bubble
-P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:125 | [TODO-def] The radial construction obeys Wilson's axioms
-P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:139 | [TODO-def] Agreement with Lebesgue integration at integer dimension
+P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:41 | Gaussian generators are good (#43)
+P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:51 | Massive complex-mass generators are good (#44)
+P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:59 | Massive real-mass generators are good (#44)
+P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:76 | Massless bubble, convergent-strip case (#45)
+P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:94 | Every complex-mass generator is good (#46)
+P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:104 | Every real-mass generator is good (#46)
+P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:116 | [TODO-def] Massless bubble
+P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:126 | [TODO-def] The radial construction obeys Wilson's axioms
+P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:140 | [TODO-def] Agreement with Lebesgue integration at integer dimension
 P0.d1 | DISFact.DR.sphereArea | Radial.lean:19 | Area of the unit sphere in complex dimension `s`
 P0.d2 | DISFact.DR.radialIntegral | Radial.lean:23 | Radial integral `∫₀^∞ r^{s−1} f(r) dr` (Lebesgue integral; Mathlib's junk val...
 P0.d3 | DISFact.DR.propagatorClosedForm | Radial.lean:28 | Closed form of the propagator radial integral `M^{s−2b} Γ(s/2) Γ(b − s/2) / (...
@@ -927,3 +927,22 @@ P0b.s5b | DISFact.DR.uvPart_scale | WilsonScaling.lean:133 | The continued UV pi
 P0b.s5 | DISFact.DR.radialDR_scale | WilsonScaling.lean:147 | Radial continuation of a rescaled profile , at every `s`
 P0b.s6 | DISFact.DR.radialDRAny_scale | WilsonScaling.lean:155 | `radialDRAny` of a rescaled profile , off the poles of the data
 P0b.s7 | DISFact.DR.transverseDR_rescale | WilsonScaling.lean:163 | Transverse continuation of a rescaled integrand , off the poles of the data a...
+P0b.s8 | DISFact.DR.ScaleRegular | WilsonScalingProof.lean:28 | Scale regularity
+P0b.s9 | DISFact.DR.scaleRegular_of_poles | WilsonScalingProof.lean:36 | Scale regularity from admissibility data whose candidate poles lie in a fixed...
+P0b.s9a | DISFact.DR.ScaleRegular.add_smul | WilsonScalingProof.lean:43 | Scale regularity is closed under `f, g ↦ a f + g`
+P0b.s9b | DISFact.DR.scaleRegular_zero | WilsonScalingProof.lean:66 | `0` is scale regular
+P0b.s9c | DISFact.DR.ScaleRegular.translate | WilsonScalingProof.lean:74 | Scale regularity is preserved by translation
+P0b.s9d | DISFact.DR.ScaleRegular.rescale | WilsonScalingProof.lean:80 | Scale regularity is preserved by rescaling
+P0b.s10 | DISFact.DR.scaleRegularSubmodule | WilsonScalingProof.lean:95 | The scale-regular integrands form a submodule
+P0b.s11 | DISFact.DR.expForm_gaussAdmissible | WilsonScalingProof.lean:109 | The Gaussian data are in exponent form `(0, 0)`
+P0b.s12 | DISFact.DR.scaleRegular_gaussian | WilsonScalingProof.lean:118 | The Gaussian is scale regular
+P0b.s13 | DISFact.DR.expPairs | WilsonScalingProof.lean:147 | Exponent pairs of a propagator product
+P0b.s13a | DISFact.DR.exists_expForm_factorC | WilsonScalingProof.lean:154 | One complex-mass propagator at `v` has data in exponent form
+P0b.s13b | DISFact.DR.exists_expForm_propagatorProductC | WilsonScalingProof.lean:196 | A complex-mass propagator product at `v` has data in exponent form with an ex...
+P0b.s14 | DISFact.DR.eventually_not_mem_expPairsPoles | WilsonScalingProof.lean:222 | The union of the closed-form pole sets of the exponent pairs is avoided by `s...
+P0b.s15 | DISFact.DR.scaleRegular_propagatorProductC | WilsonScalingProof.lean:232 | Complex-mass propagator products are scale regular
+P0b.s15a | DISFact.DR.scaleRegular_propagatorProduct | WilsonScalingProof.lean:239 | Real-mass propagator products are scale regular
+P0b.s16 | DISFact.DR.scaleRegular_of_mem_admissible | WilsonScalingProof.lean:247 | Every admissible integrand is scale regular
+P0b.s17 | DISFact.DR.ContinuesPiece.rescale | WilsonScalingProof.lean:261 | Pieces of a rescaled integrand
+P0b.s18 | DISFact.DR.splitDR_rescale_of_scaleRegular | WilsonScalingProof.lean:297 | Scaling of the split continuation for a good, scale-regular integrand
+P0b.20 | DISFact.DR.radialDimReg_scaling | WilsonScalingProof.lean:327 | Scaling axiom of `radialDimReg` (the `scaling` field of [P0b])
