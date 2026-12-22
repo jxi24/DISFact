@@ -30,20 +30,68 @@ noncomputable def bubbleG (a b P s : ℂ) : ℂ :=
     (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
     (Gamma a * Gamma b * Gamma (s - a - b))
 
+/-- **[P0.M2.15] (TODO) Homogeneity of the bubble in the external momentum:** for `t > 0`,
+`I(a,b)(t p) = t^{s − 2a − 2b} I(a,b)(p)` at every `s`. From the scaling axiom of [P0b] applied to
+the good integrand `propagatorProduct 1 [(0,0,a),(p,0,b)]` ([P0.G4a]; `f(t k; t p) = t^{−2a−2b}
+f(k; p)`), then from "off a discrete set" to every `s` since both sides are in meromorphic normal
+form ([P0.S9b]). Route of `NOTES/blockers/B97.md` (scaling + `p`-derivative). -/
+theorem bubbleI_smul (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) {t : ℝ} (ht : 0 < t) (s : ℂ) :
+    bubbleI a b (t • p) s = (t : ℂ) ^ (s - 2 * a - 2 * b) * bubbleI a b p s := by
+  sorry
+
+/-- **[P0.M2.16] (TODO) Swap symmetry of the bubble:** off a discrete set of `s`,
+`I(a,b)(p) = I(b,a)(−p)`. From the translation axiom of [P0b] (translate by `−p`: the integrand
+becomes `((v − p)² + ρ²)^{−a} (v² + ρ²)^{−b}`, the product for `(b, a, −p)` in the other order). -/
+theorem bubbleI_swap (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
+    ∀ᶠ s in codiscrete ℂ, bubbleI a b p s = bubbleI b a (-p) s := by
+  sorry
+
+/-- **[P0.M2.17] (TODO) Derivative of the bubble along the external momentum:** off a discrete set
+of `s`, `d/dt I(a,b)(t p)` at `t = 1` is `−b [I(a,b) − I(a−1,b+1) + p² I(a,b+1)]`, i.e. the
+regulated integral of `∂_t f(k; t p) = −2b p·(k+p) ((k+p)²)^{−b−1} (k²)^{−a}` with
+`2 p·(k+p) = (k+p)² − k² + p²`. Differentiation under the split continuation in a parameter
+(`NOTES/blockers/B97.md`). -/
+theorem bubbleI_hasDerivAt_smul (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
+    ∀ᶠ s in codiscrete ℂ, HasDerivAt (fun t : ℝ => bubbleI a b (t • p) s)
+      (-(b * (bubbleI a b p s - bubbleI (a - 1) (b + 1) p s +
+        ((‖p‖ ^ 2 : ℝ) : ℂ) * bubbleI a (b + 1) p s))) 1 := by
+  sorry
+
 /-- **[P0.M2.5] (TODO) IBP identity `∂_k · k`:** off a discrete set of `s`,
 `(s − 2a − b) I(a,b) = b [I(a−1,b+1) − p² I(a,b+1)]`. Needs the transverse IBP for `radialDRAny`
-and the parallel IBP for the split pieces (`NOTES/blockers/B97.md`, route 2). -/
+and the parallel IBP for the split pieces (`NOTES/blockers/B97.md`, route 2). Proved from the
+homogeneity [P0.M2.15] and the `p`-derivative [P0.M2.17]: `d/dt I(t p)|₁ = (s − 2a − 2b) I`. -/
 theorem bubbleI_ibp_left (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
     ∀ᶠ s in codiscrete ℂ, (s - 2 * a - b) * bubbleI a b p s =
       b * (bubbleI (a - 1) (b + 1) p s - ((‖p‖ ^ 2 : ℝ) : ℂ) * bubbleI a (b + 1) p s) := by
-  sorry
+  filter_upwards [bubbleI_hasDerivAt_smul a b p] with s hD
+  set γ : ℂ := s - 2 * a - 2 * b
+  have hpow : HasDerivAt (fun t : ℝ => (t : ℂ) ^ γ * bubbleI a b p s)
+      (γ * bubbleI a b p s) 1 := by
+    have h1 : HasDerivAt (fun z : ℂ => z ^ γ) (γ * (1 : ℂ) ^ (γ - 1) * 1) ((1 : ℝ) : ℂ) := by
+      have := (hasDerivAt_id ((1 : ℝ) : ℂ)).cpow_const (c := γ) (by simp)
+      simpa using this
+    have h2 := (h1.comp_ofReal).mul_const (bubbleI a b p s)
+    simpa using h2
+  have heq : (fun t : ℝ => bubbleI a b (t • p) s) =ᶠ[nhds 1]
+      fun t : ℝ => (t : ℂ) ^ γ * bubbleI a b p s := by
+    filter_upwards [lt_mem_nhds (show (0 : ℝ) < 1 from one_pos)] with t ht
+    exact bubbleI_smul a b p ht s
+  have hu := hD.unique (hpow.congr_of_eventuallyEq heq)
+  simp only [γ] at hu
+  linear_combination -hu
 
 /-- **[P0.M2.6] (TODO) IBP identity `∂_k · (k + p)`:** off a discrete set of `s`,
-`(s − a − 2b) I(a,b) = a [I(a+1,b−1) − p² I(a+1,b)]`. Same ingredients as [P0.M2.5]. -/
+`(s − a − 2b) I(a,b) = a [I(a+1,b−1) − p² I(a+1,b)]`. Same ingredients as [P0.M2.5]. Proved from
+[P0.M2.5] at `(b, a, −p)` and the swap symmetry [P0.M2.16]. -/
 theorem bubbleI_ibp_right (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
     ∀ᶠ s in codiscrete ℂ, (s - a - 2 * b) * bubbleI a b p s =
       a * (bubbleI (a + 1) (b - 1) p s - ((‖p‖ ^ 2 : ℝ) : ℂ) * bubbleI (a + 1) b p s) := by
-  sorry
+  filter_upwards [bubbleI_ibp_left b a (-p), bubbleI_swap a b p, bubbleI_swap (a + 1) (b - 1) p,
+    bubbleI_swap (a + 1) b p] with s h e1 e2 e3
+  rw [norm_neg] at h
+  rw [e1, e2, e3]
+  linear_combination h
 
 /-- **[P0.M2.7]** The closed form obeys the raising recurrence in `a`: off a discrete set of `s`,
 `(s − 2a − 2b)(s − a − b − 1) G(a,b) = −a P (s − 2a − 2) G(a+1,b)`. -/
