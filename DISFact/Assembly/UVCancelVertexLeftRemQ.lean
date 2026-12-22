@@ -48,6 +48,7 @@ theorem vertexLeftQ_remainderUVValueD_eq (D : DimReg) (ct : CounterTerms th.nf)
   have e₀ := (vertexLeftQ_approxTerm a f b).1
   have e₂ : approxTerm {0} t₁ = Finsupp.single t₂ 1 := (vertexLeftQ_approxTerm a f t₁).1
   have ht₁u : t₁.uvSub = b.uvSub := by rw [ht₁]; rfl
+  have ht₁r : t₁.route = b.route := by rw [ht₁]; rfl
   have hk₁ : t₁.kin = b.kin := by rw [ht₁]; rfl
   have hpc₁' : t₁.pdfCt = b.pdfCt := by rw [ht₁]; rfl
   clear_value t₁ t₂
@@ -56,6 +57,7 @@ theorem vertexLeftQ_remainderUVValueD_eq (D : DimReg) (ct : CounterTerms th.nf)
   have h₂ : t₂ ∈ (approxTerm {0} t₁).support := by
     rw [e₂, Finsupp.support_single _ one_ne_zero, Finset.mem_singleton]
   have hRb : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route := by rw [hR, hb]; rfl
+  have hos₁ := vertexLeftQ_onShellInsertion_false a f t₁ (by rw [ht₁r]; exact hRb)
   obtain ⟨hl, hvb, hinsb, hpp, hpdf, hgn⟩ :=
     vertexLeftQ_base_chainHyps a f (GE.disKin th ct T i x Q μr) R rfl
   have hl' : ∀ h, b.lsub h = GE.MomSub.id _ := by subst hb; exact hl
@@ -80,7 +82,7 @@ theorem vertexLeftQ_remainderUVValueD_eq (D : DimReg) (ct : CounterTerms th.nf)
         h₁ h₁ h₂ (by rw [hb]; exact he) ε hε
     have hpc₁ : t₁.pdfCt = none := by rw [hpc₁', hb]; rfl
     have hct₀ := vertexLeftQ_hasCt a f
-    simp only [termUVValueD, hpc, hpc₁, hk, hk₁, hpdf', hct₀, hos, hct, hu, Option.isSome_none,
+    simp only [termUVValueD, hpc, hpc₁, hk, hk₁, hpdf', hct₀, hos, hos₁, hct, hu, Option.isSome_none,
       Bool.or_false, Bool.false_eq_true, ite_false]
     rw [List.map_congr_left hsub]
   have hrem := vertexLeftQ_regionRemainderExpr_eq_terms ct T a f i x Q μr hR hb
