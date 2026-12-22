@@ -1424,6 +1424,15 @@ R.15a.3.p3.h5zz42 | DISFact.natDegree_le_two_of_eval_real | UVCancelVertexLeftPo
 R.15a.3.p3.h5zz42 | DISFact.LC.dot_wilsonDir_left | UVCancelVertexLeftPoly.lean:189 | The Wilson-line direction `n = (0, 1, 0)` against any vector
 R.15a.3.p3.h5zz42 | DISFact.LC.dot_wilsonDir_right | UVCancelVertexLeftPoly.lean:193 | `p·n = p⁺`
 R.15a.3.p3.h5zz42 | DISFact.lcTr8Poly_natDegree_le_two | UVCancelVertexLeftPoly.lean:200 | Degree drop of the eight-gamma trace
+R.15a.3.p3.q3 | DISFact.lcDotPoly_comm | UVCancelVertexLeftPolyRev.lean:19 | `lcDotPoly` is symmetric (with the slopes swapped)
+R.15a.3.p3.q3 | DISFact.lcDotPoly_neg_left | UVCancelVertexLeftPolyRev.lean:24 | `lcDotPoly` is odd in its first vector (negated together with its slope)
+R.15a.3.p3.q3 | DISFact.lcDotPoly_neg_right | UVCancelVertexLeftPolyRev.lean:37 | `lcDotPoly` is odd in its second vector (negated together with its slope)
+R.15a.3.p3.q3 | DISFact.lcTr4Poly_rev | UVCancelVertexLeftPolyRev.lean:44 | Trace reversal, four vectors
+R.15a.3.p3.q3 | DISFact.lcTr6Poly_rev | UVCancelVertexLeftPolyRev.lean:52 | Trace reversal, six vectors
+R.15a.3.p3.q3 | DISFact.lcTr8Poly_rev | UVCancelVertexLeftPolyRev.lean:62 | Trace reversal, eight vectors
+R.15a.3.p3.q3 | DISFact.lcTr4Poly_neg_first | UVCancelVertexLeftPolyRev.lean:70 | `lcTr4Poly` is odd in its first vector (negated together with its slope)
+R.15a.3.p3.q3 | DISFact.lcTr6Poly_neg_second | UVCancelVertexLeftPolyRev.lean:78 | `lcTr6Poly` is odd in its second vector (negated together with its slope)
+R.15a.3.p3.q3 | DISFact.vertexLeftN1k_anti | UVCancelVertexLeftPolyRev.lean:90 | The `S₁` numerator of the antiquark flow, `ζ = +1` (h5zz14.anti, algebra part)
 R.15a.3.p3.h5zz6 | DISFact.trace_gamma_four | UVCancelVertexLeftProduct.lean:19 | Four-gamma trace of the `4 × 4` model ([F1.D4] for [GE.E5]) on slot vectors
 R.15a.3.p3.h5zz7 | DISFact.vertexLeft_amp_T1V | UVCancelVertexLeftProduct.lean:32 | The `T₁V` amplitude per gluon choice in closed form (metric photon mode, triv...
 R.15a.3.p3.h5zz8 | DISFact.trace_T1V_hard | UVCancelVertexLeftProduct.lean:57 | The trace of the `T₁V` hard matrix ([R.15a.3.p3.h5zz7]) by [R.15a.3.p3.h5zz6]...
@@ -1623,6 +1632,16 @@ R.15a.3.p3.h4z7 | DISFact.CtGraphs.antiVertexRight_mem_disGraphs | UVSkeleton.le
 R.15a.3.p3.h4z8 | DISFact.CtGraphs.antiSelfEnergyRight_mem_disGraphs | UVSkeleton.lean:344 | The antiquark-flow graph [R.15a.3.p3.h4z4] is a DIS cut graph with `gPower = 2`
 R.15a.3.p3.h4z9 | DISFact.CtGraphs.inflowLoops_vertexLeft_target | UVSkeleton.lean:374 | Inflow loops of the target on `vertexLeft`
 R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexLeft_targetVertex | UVSkeleton.lean:395 | Inflow loops of target plus vertex on `vertexLeft`
+R.15a.3.p3.q1 | DISFact.CtGraphs.vertexLeftQ | UVSkeletonQ.lean:20 | The quark/antiquark family of `vertexLeft`
+R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ | UVSkeletonQ.lean:27 | The quark/antiquark family of `vertexRight`
+R.15a.3.p3.q1 | DISFact.CtGraphs.vertexLeftQ_false | UVSkeletonQ.lean:33 | `vertexLeftQ false f` is `vertexLeft f`
+R.15a.3.p3.q1 | DISFact.CtGraphs.vertexLeftQ_true | UVSkeletonQ.lean:36 | `vertexLeftQ true f` is [R.15a.3.p3.h4z1] `antiVertexLeft f`
+R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_false | UVSkeletonQ.lean:39 | `vertexRightQ false f` is `vertexRight f`
+R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_true | UVSkeletonQ.lean:42 | `vertexRightQ true f` is [R.15a.3.p3.h4z3] `antiVertexRight f`
+R.15a.3.p3.q2 | DISFact.CtGraphs.routingOfFieldMap | UVSkeletonQ.lean:47 | Routing transport along a field map (generalises [R.15a.3.p2m.h8])
+R.15a.3.p3.q2 | DISFact.CtGraphs.routingOfDualFields_eq | UVSkeletonQ.lean:60 | [R.15a.3.p2m.h8] `routingOfDualFields` is `routingOfFieldMap` at the dual fie...
+R.15a.3.p3.q2 | DISFact.GE.vertexLeftQ_loopCoeff_one_eq_zero | UVSkeletonQ.lean:71 | [R.15a.3.p3.h5zz34] for both flavours
+R.15a.3.p3.q2 | DISFact.GE.vertexLeftQ_quarkAttach | UVSkeletonQ.lean:80 | [R.15a.3.p3.h5p] for both flavours
 P4.h8.w1 | DISFact.wilsonCutoff | WilsonPole.lean:22 | The piecewise linear even cutoff `max 0 (min 1 (2 − |s|/a))`
 P4.h8.w2 | DISFact.continuous_wilsonCutoff | WilsonPole.lean:25 | The Wilson cutoff is continuous
 P4.h8.w3 | DISFact.wilsonCutoff_even | WilsonPole.lean:30 | The Wilson cutoff is even
