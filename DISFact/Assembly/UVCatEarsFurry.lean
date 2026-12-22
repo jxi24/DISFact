@@ -1,4 +1,5 @@
 import DISFact.Assembly.UVCatEarsOrdinaryN2
+import DISFact.DimReg.SplitNeg
 
 /-!
 # [R.15a.3.E.h2m] Furry pairing for the N2 quark triangle: abstract helpers (B67)
@@ -14,7 +15,10 @@ orientation-free pieces of that argument:
   integration variables have opposite integrals;
 * [h2m5] the Furry partner `furrySwap Γ = Γ.relabel 1 (swap h₀ h₁)` (target gluon legs exchanged):
   an involution on the labellings of a graph, without fixed points on the N2 families;
-* [h2m10] hence a quantity odd under `furrySwap` sums to `0` over the N2 labellings.
+* [h2m10] hence a quantity odd under `furrySwap` sums to `0` over the N2 labellings;
+* [h2m12] the UV subtraction is odd in its input when its large-`t` limits exist, and [h2m8]
+  opposite UV inputs (under measure-preserving changes of variables) give opposite dim-reg UV
+  values [R.15a.d1a] (with [h2m11], `radialDimReg` odd, `DimReg/SplitNeg.lean`).
 Numeric check of the pairing with the Lean conventions: `scripts/furry_n2_check.py`.
 -/
 
@@ -282,5 +286,87 @@ theorem sum_labellings_catEarsTriangleRightFG {M : Type*} [AddCommGroup M] (f g 
 
 end Furry
 end FurrySwap
+
+namespace FurryUV
+
+open Filter Topology
+
+variable {th : QCDTheory}
+
+/-- **[R.15a.3.E.h2m12] Large-`t` limits of a UV input** `F` ([G.35s.d8]): for every `ε` the
+leading term `uvLead (F ε)` and the log coefficient `uvLogCoeff (F ε)` are genuine limits. -/
+def UVLimits (F : ℂ → ℝ → ℂ) : Prop :=
+  ∀ ε, (∃ a, Tendsto (F ε) atTop (𝓝 a)) ∧
+    ∃ b, Tendsto (fun t : ℝ => (t : ℂ) * (F ε t - uvLead (F ε))) atTop (𝓝 b)
+
+/-- **[R.15a.3.E.h2m12a]** `uvLead` is odd on convergent inputs. -/
+theorem uvLead_neg {F : ℝ → ℂ} {a : ℂ} (h : Tendsto F atTop (𝓝 a)) :
+    uvLead (fun t => -F t) = -uvLead F := by
+  rw [uvLead, uvLead, h.limUnder_eq, h.neg.limUnder_eq]
+
+/-- **[R.15a.3.E.h2m12b]** `uvLogCoeff` is odd when its limits exist. -/
+theorem uvLogCoeff_neg {F : ℝ → ℂ} {a b : ℂ} (h : Tendsto F atTop (𝓝 a))
+    (hb : Tendsto (fun t : ℝ => (t : ℂ) * (F t - uvLead F)) atTop (𝓝 b)) :
+    uvLogCoeff (fun t => -F t) = -uvLogCoeff F := by
+  simp only [uvLogCoeff]
+  rw [uvLead_neg h]
+  have e : (fun t : ℝ => (t : ℂ) * (-F t - -uvLead F)) =
+      fun t : ℝ => -((t : ℂ) * (F t - uvLead F)) := funext fun t => by ring
+  rw [e, hb.limUnder_eq, hb.neg.limUnder_eq]
+
+/-- **[R.15a.3.E.h2m12c] The UV subtraction is odd** in its input when the large-`t` limits
+exist ([R.15a.3.E.h2m12]). -/
+theorem uvSubtraction_neg {F : ℂ → ℝ → ℂ} (hF : UVLimits F) (μ : ℝ) (ε : ℂ) (t : ℝ) :
+    uvSubtraction (fun ε t => -F ε t) μ ε t = -uvSubtraction F μ ε t := by
+  have hlog : (fun ε => uvLogCoeff (fun t => -F ε t)) = -(fun ε => uvLogCoeff (F ε)) :=
+    funext fun ε => by
+      obtain ⟨⟨a, ha⟩, b, hb⟩ := hF ε
+      exact uvLogCoeff_neg ha hb
+  obtain ⟨⟨a, ha⟩, b, hb⟩ := hF ε
+  simp only [uvSubtraction, uvCompensator]
+  rw [hlog, deriv.neg, uvLead_neg ha, uvLogCoeff_neg ha hb]
+  ring
+
+/-- **[R.15a.3.E.h2m8] Opposite UV inputs give opposite UV values** ([R.15a.d1a]; step (4) of
+the [h2m] plan, B67): if a measurable change `e` of the other loops' variables (preserving the
+pinned measures [GE.E31a]) and a measure-preserving change `s` of the hard loop's `l⁺` carry the
+UV input [GE.E30a] of `(t', u')` to minus that of `(t, u)`, and the large-`t` limits of the latter
+exist, then the dim-reg UV values are opposite. `uvBarInput` enters only through `hF`. -/
+theorem uvSubValueD_eq_neg_of {Γ Γ' : CutGraph th.nf} (t : GE.Term Γ) (t' : GE.Term Γ')
+    (u : Fin Γ.g.loops) (u' : Fin Γ'.g.loops) (ε : ℂ)
+    (e : ({k // k ≠ u'} → LF.Momentum) ≃ᵐ ({k // k ≠ u} → LF.Momentum))
+    (he : MeasurePreserving e (GE.pinMeasure fun k : {k // k ≠ u'} => GE.pinPlus t' k.1)
+      (GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1))
+    (s : ℝ ≃ᵐ ℝ) (hs : MeasurePreserving s) (hμ : t'.kin.μ = t.kin.μ)
+    (hF : ∀ b lp, GE.uvBarInput t' u' (GE.withHard u' b lp 0) =
+      fun ε tt => -GE.uvBarInput t u (GE.withHard u (e b) (s lp) 0) ε tt)
+    (hlim : ∀ b lp, UVLimits (GE.uvBarInput t u (GE.withHard u b lp 0))) :
+    uvSubValueD radialDimReg t' u' ε = -uvSubValueD radialDimReg t u ε := by
+  set g : ({k // k ≠ u} → LF.Momentum) → ℝ → ℂ := fun b lp =>
+    radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ =>
+      uvSubtraction (GE.uvBarInput t u (GE.withHard u b lp 0)) t.kin.μ ε (ρ ^ 2)) with hg
+  have hpt : ∀ b lp, radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ =>
+      uvSubtraction (GE.uvBarInput t' u' (GE.withHard u' b lp 0)) t'.kin.μ ε (ρ ^ 2)) =
+        -g (e b) (s lp) := by
+    intro b lp
+    have e1 : (fun (_ : EuclideanSpace ℝ (Fin 0)) (ρ : ℝ) =>
+        uvSubtraction (GE.uvBarInput t' u' (GE.withHard u' b lp 0)) t'.kin.μ ε (ρ ^ 2)) =
+        -(fun (_ : EuclideanSpace ℝ (Fin 0)) (ρ : ℝ) =>
+          uvSubtraction (GE.uvBarInput t u (GE.withHard u (e b) (s lp) 0)) t.kin.μ ε (ρ ^ 2)) := by
+      funext v ρ
+      simp only [Pi.neg_apply]
+      rw [hF, hμ, uvSubtraction_neg (hlim _ _)]
+    rw [e1, DR.radialDimReg_integral_neg]
+  have hin : ∀ b, (∫ lp : ℝ, radialDimReg.integral (FR.transverseDim ε) 0 (fun _ ρ =>
+      uvSubtraction (GE.uvBarInput t' u' (GE.withHard u' b lp 0)) t'.kin.μ ε (ρ ^ 2))) =
+        -∫ lp : ℝ, g (e b) lp := fun b => by
+    simp only [hpt]
+    rw [integral_neg, hs.integral_comp' (g (e b))]
+  unfold uvSubValueD
+  simp only [hin]
+  rw [integral_neg, he.integral_comp' (fun b => ∫ lp : ℝ, g b lp)]
+  ring
+
+end FurryUV
 
 end DISFact.CtGraphs

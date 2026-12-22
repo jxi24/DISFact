@@ -1360,34 +1360,39 @@ R.15a.3.E.h2l13o | DISFact.CatEarsR0Coeff.integral_transCoeff | UVCatEarsCoeffR0
 R.15a.3.E.h2l13p | DISFact.CatEarsR0Coeff.seCoeffR0 | UVCatEarsCoeffR0.lean:170 | `r = 0` self-energy UV coefficient at fixed `l⁺` (`ξ = 1`), over an abstract...
 R.15a.3.E.h2l13q | DISFact.CatEarsR0Coeff.seCoeffR0_eq | UVCatEarsCoeffR0.lean:175 | Closed form of [h2l13p] (any `l⁺ ≠ p⁺`, `p⁺ ≠ 0`)
 R.15a.3.E.h2l13 | DISFact.CatEarsR0Coeff.seCoeffR0_integrated | UVCatEarsCoeffR0.lean:187 | `l⁺`-integrated `r = 0` self-energy UV coefficient (`ξ = 1`)
-R.15a.3.E.h2m1a | DISFact.CtGraphs.Furry.prod_pairs_eq_flatMap | UVCatEarsFurry.lean:31 | A product of slash pairs is the product of the flattened slash list
-R.15a.3.E.h2m1b | DISFact.CtGraphs.Furry.prod_pairs_reverse_eq_flatMap | UVCatEarsFurry.lean:40 | The reversed product of swapped slash pairs is the product of the reversed fl...
-R.15a.3.E.h2m1 | DISFact.CtGraphs.Furry.tr_prod_pairs_reverse | UVCatEarsFurry.lean:53 | Trace reversal of a closed loop of slash pairs
-R.15a.3.E.h2m2 | DISFact.CtGraphs.Furry.prod_pairs_neg | UVCatEarsFurry.lean:60 | Mirrored propagator momenta
-R.15a.3.E.h2m3 | DISFact.CtGraphs.Furry.tr_loop_furry | UVCatEarsFurry.lean:74 | Furry identity for a closed fermion loop with `n` vector vertices
-R.15a.3.E.h2m4 | DISFact.CtGraphs.Furry.integral_add_eq_zero_of_neg_comp | UVCatEarsFurry.lean:84 | Opposite integrands under a measure-preserving change of variables
-R.15a.3.E.h2m5a | DISFact.CtGraphs.Furry.relabel_relabel | UVCatEarsFurry.lean:95 | Composition of relabellings ([GE.E33y])
-R.15a.3.E.h2m5b | DISFact.CtGraphs.Furry.relabel_one_one | UVCatEarsFurry.lean:100 | The trivial relabelling ([GE.E33y])
-R.15a.3.E.h2m5c | DISFact.CtGraphs.Furry.targetGluons | UVCatEarsFurry.lean:104 | The target gluon legs of a cut graph
-R.15a.3.E.h2m5d | DISFact.CtGraphs.Furry.swapOf | UVCatEarsFurry.lean:109 | The exchange of the two elements of a two-element set (the identity otherwise)
-R.15a.3.E.h2m5 | DISFact.CtGraphs.Furry.furrySwap | UVCatEarsFurry.lean:117 | The Furry partner `Γ.relabel 1 (swap h₀ h₁)` of a cut graph with two target g...
-R.15a.3.E.h2m5n | DISFact.CtGraphs.Furry.mem_targetGluons | UVCatEarsFurry.lean:123 | Membership in the target gluon legs
-R.15a.3.E.h2m5e | DISFact.CtGraphs.Furry.mem_targetGluons_relabel | UVCatEarsFurry.lean:129 | Target gluon legs of a relabelling
-R.15a.3.E.h2m5o | DISFact.CtGraphs.Furry.targetGluons_relabel | UVCatEarsFurry.lean:137 | The target gluon legs of a relabelling are the relabelled legs
-R.15a.3.E.h2m5f | DISFact.CtGraphs.Furry.map_swapOf | UVCatEarsFurry.lean:144 | `swapOf S` maps `S` onto itself
-R.15a.3.E.h2m5g | DISFact.CtGraphs.Furry.swapOf_mul_self | UVCatEarsFurry.lean:157 | `swapOf S` is an involution
-R.15a.3.E.h2m5h | DISFact.CtGraphs.Furry.targetGluons_furrySwap | UVCatEarsFurry.lean:164 | The Furry partner has the same target gluon legs
-R.15a.3.E.h2m5i | DISFact.CtGraphs.Furry.furrySwap_furrySwap | UVCatEarsFurry.lean:169 | `furrySwap` is an involution
-R.15a.3.E.h2m5j | DISFact.CtGraphs.Furry.furrySwap_mem_labellings | UVCatEarsFurry.lean:177 | The Furry partner of a labelling of `Γ₀` is a labelling of `Γ₀`
-R.15a.3.E.h2m5k | DISFact.CtGraphs.Furry.pairNat | UVCatEarsFurry.lean:191 | The partner of half-edge `n` (as a natural number; `0` off range), a relabell...
-R.15a.3.E.h2m5p | DISFact.CtGraphs.Furry.pairNat_val | UVCatEarsFurry.lean:194 | `pairNat` on a half-edge is its partner
-R.15a.3.E.h2m5l | DISFact.CtGraphs.Furry.furrySwap_ne_of | UVCatEarsFurry.lean:199 | `furrySwap` has no fixed point on a graph with two target gluon legs that do...
-R.15a.3.E.h2m5m | DISFact.CtGraphs.Furry.furrySwap_ne | UVCatEarsFurry.lean:224 | `furrySwap` has no fixed point on the labellings of a graph `Γ₀` with two tar...
-R.15a.3.E.h2m10 | DISFact.CtGraphs.Furry.sum_labellings_eq_zero | UVCatEarsFurry.lean:241 | Furry cancellation over the labellings
-R.15a.3.E.h2m5q | DISFact.CtGraphs.Furry.targetGluons_catEarsTriangleLeftFG | UVCatEarsFurry.lean:251 | The N2 skeleton (left) has the target gluon legs `0`, `1`
-R.15a.3.E.h2m5r | DISFact.CtGraphs.Furry.targetGluons_catEarsTriangleRightFG | UVCatEarsFurry.lean:256 | The N2 skeleton (right) has the target gluon legs `2`, `3`
-R.15a.3.E.h2m10a | DISFact.CtGraphs.Furry.sum_labellings_catEarsTriangleLeftFG | UVCatEarsFurry.lean:262 | Furry cancellation for the left N2 family
-R.15a.3.E.h2m10b | DISFact.CtGraphs.Furry.sum_labellings_catEarsTriangleRightFG | UVCatEarsFurry.lean:273 | Furry cancellation for the right N2 family (as [R.15a.3.E.h2m10a])
+R.15a.3.E.h2m1a | DISFact.CtGraphs.Furry.prod_pairs_eq_flatMap | UVCatEarsFurry.lean:35 | A product of slash pairs is the product of the flattened slash list
+R.15a.3.E.h2m1b | DISFact.CtGraphs.Furry.prod_pairs_reverse_eq_flatMap | UVCatEarsFurry.lean:44 | The reversed product of swapped slash pairs is the product of the reversed fl...
+R.15a.3.E.h2m1 | DISFact.CtGraphs.Furry.tr_prod_pairs_reverse | UVCatEarsFurry.lean:57 | Trace reversal of a closed loop of slash pairs
+R.15a.3.E.h2m2 | DISFact.CtGraphs.Furry.prod_pairs_neg | UVCatEarsFurry.lean:64 | Mirrored propagator momenta
+R.15a.3.E.h2m3 | DISFact.CtGraphs.Furry.tr_loop_furry | UVCatEarsFurry.lean:78 | Furry identity for a closed fermion loop with `n` vector vertices
+R.15a.3.E.h2m4 | DISFact.CtGraphs.Furry.integral_add_eq_zero_of_neg_comp | UVCatEarsFurry.lean:88 | Opposite integrands under a measure-preserving change of variables
+R.15a.3.E.h2m5a | DISFact.CtGraphs.Furry.relabel_relabel | UVCatEarsFurry.lean:99 | Composition of relabellings ([GE.E33y])
+R.15a.3.E.h2m5b | DISFact.CtGraphs.Furry.relabel_one_one | UVCatEarsFurry.lean:104 | The trivial relabelling ([GE.E33y])
+R.15a.3.E.h2m5c | DISFact.CtGraphs.Furry.targetGluons | UVCatEarsFurry.lean:108 | The target gluon legs of a cut graph
+R.15a.3.E.h2m5d | DISFact.CtGraphs.Furry.swapOf | UVCatEarsFurry.lean:113 | The exchange of the two elements of a two-element set (the identity otherwise)
+R.15a.3.E.h2m5 | DISFact.CtGraphs.Furry.furrySwap | UVCatEarsFurry.lean:121 | The Furry partner `Γ.relabel 1 (swap h₀ h₁)` of a cut graph with two target g...
+R.15a.3.E.h2m5n | DISFact.CtGraphs.Furry.mem_targetGluons | UVCatEarsFurry.lean:127 | Membership in the target gluon legs
+R.15a.3.E.h2m5e | DISFact.CtGraphs.Furry.mem_targetGluons_relabel | UVCatEarsFurry.lean:133 | Target gluon legs of a relabelling
+R.15a.3.E.h2m5o | DISFact.CtGraphs.Furry.targetGluons_relabel | UVCatEarsFurry.lean:141 | The target gluon legs of a relabelling are the relabelled legs
+R.15a.3.E.h2m5f | DISFact.CtGraphs.Furry.map_swapOf | UVCatEarsFurry.lean:148 | `swapOf S` maps `S` onto itself
+R.15a.3.E.h2m5g | DISFact.CtGraphs.Furry.swapOf_mul_self | UVCatEarsFurry.lean:161 | `swapOf S` is an involution
+R.15a.3.E.h2m5h | DISFact.CtGraphs.Furry.targetGluons_furrySwap | UVCatEarsFurry.lean:168 | The Furry partner has the same target gluon legs
+R.15a.3.E.h2m5i | DISFact.CtGraphs.Furry.furrySwap_furrySwap | UVCatEarsFurry.lean:173 | `furrySwap` is an involution
+R.15a.3.E.h2m5j | DISFact.CtGraphs.Furry.furrySwap_mem_labellings | UVCatEarsFurry.lean:181 | The Furry partner of a labelling of `Γ₀` is a labelling of `Γ₀`
+R.15a.3.E.h2m5k | DISFact.CtGraphs.Furry.pairNat | UVCatEarsFurry.lean:195 | The partner of half-edge `n` (as a natural number; `0` off range), a relabell...
+R.15a.3.E.h2m5p | DISFact.CtGraphs.Furry.pairNat_val | UVCatEarsFurry.lean:198 | `pairNat` on a half-edge is its partner
+R.15a.3.E.h2m5l | DISFact.CtGraphs.Furry.furrySwap_ne_of | UVCatEarsFurry.lean:203 | `furrySwap` has no fixed point on a graph with two target gluon legs that do...
+R.15a.3.E.h2m5m | DISFact.CtGraphs.Furry.furrySwap_ne | UVCatEarsFurry.lean:228 | `furrySwap` has no fixed point on the labellings of a graph `Γ₀` with two tar...
+R.15a.3.E.h2m10 | DISFact.CtGraphs.Furry.sum_labellings_eq_zero | UVCatEarsFurry.lean:245 | Furry cancellation over the labellings
+R.15a.3.E.h2m5q | DISFact.CtGraphs.Furry.targetGluons_catEarsTriangleLeftFG | UVCatEarsFurry.lean:255 | The N2 skeleton (left) has the target gluon legs `0`, `1`
+R.15a.3.E.h2m5r | DISFact.CtGraphs.Furry.targetGluons_catEarsTriangleRightFG | UVCatEarsFurry.lean:260 | The N2 skeleton (right) has the target gluon legs `2`, `3`
+R.15a.3.E.h2m10a | DISFact.CtGraphs.Furry.sum_labellings_catEarsTriangleLeftFG | UVCatEarsFurry.lean:266 | Furry cancellation for the left N2 family
+R.15a.3.E.h2m10b | DISFact.CtGraphs.Furry.sum_labellings_catEarsTriangleRightFG | UVCatEarsFurry.lean:277 | Furry cancellation for the right N2 family (as [R.15a.3.E.h2m10a])
+R.15a.3.E.h2m12 | DISFact.CtGraphs.FurryUV.UVLimits | UVCatEarsFurry.lean:298 | Large-`t` limits of a UV input `F` ([G.35s.d8])
+R.15a.3.E.h2m12a | DISFact.CtGraphs.FurryUV.uvLead_neg | UVCatEarsFurry.lean:303 | `uvLead` is odd on convergent inputs
+R.15a.3.E.h2m12b | DISFact.CtGraphs.FurryUV.uvLogCoeff_neg | UVCatEarsFurry.lean:308 | `uvLogCoeff` is odd when its limits exist
+R.15a.3.E.h2m12c | DISFact.CtGraphs.FurryUV.uvSubtraction_neg | UVCatEarsFurry.lean:319 | The UV subtraction is odd in its input when the large-`t` limits exist ([R.15...
+R.15a.3.E.h2m8 | DISFact.CtGraphs.FurryUV.uvSubValueD_eq_neg_of | UVCatEarsFurry.lean:335 | Opposite UV inputs give opposite UV values ([R.15a.d1a]; step (4) of the [h2m...
 R.15a.3.E.h2j1a | DISFact.CtGraphs.catEarsVertexLeftFG | UVCatEarsOrdinary.lean:22 | Two-flavor cat's ears with a vertex correction at the left photon vertex
 R.15a.3.E.h2j1b | DISFact.CtGraphs.catEarsVertexLeftFG_mem_disGraphs | UVCatEarsOrdinary.lean:35 | `catEarsVertexLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [R.1...
 R.15a.3.E.h2j2a | DISFact.CtGraphs.catEarsTriangleLeftFG | UVCatEarsOrdinary.lean:77 | Two-flavor cat's ears with a quark triangle at the left photon vertex

@@ -23,6 +23,7 @@ import DISFact.DimReg.Endpoint
 import DISFact.DimReg.EndpointBeta
 import DISFact.DimReg.SplitIsotropic
 import DISFact.DimReg.SplitLebesgue
+import DISFact.DimReg.SplitNeg
 import DISFact.DimReg.SplitTranslated
 import DISFact.DimReg.SplitHardLoop
 import DISFact.DimReg.SplitHardLoopLebesgue
