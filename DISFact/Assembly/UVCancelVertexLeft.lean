@@ -344,17 +344,26 @@ theorem vertexLeft_quarkAttach (f : Fin th.nf) :
       quarkAttach (CtGraphs.vertexLeft f) {0, 3} false = {1} :=
   vertexLeftQ_quarkAttach false f
 
-/-- **[R.15a.3.p3.h5q] The region terms of `{0}` and `{0, 3}` on `vertexLeft`** are single terms
+/-- **[R.15a.3.p3.h5q] The region terms of `{0}` and `{0, 3}` on `vertexLeftQ a f`** (both flavours) are single terms
 with coefficient `1` and the quark pair projections `.quark 0 1` resp. `.quark 2 1`
 ([RG.11.d8]). So the `Finsupp` coefficients of `T₁V` and `T₀T₁V` in `C_{0,3}` are `+1` and `−1`. -/
-theorem vertexLeft_approxTerm (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) :
+theorem vertexLeftQ_approxTerm (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f)) :
     approxTerm {0} t = Finsupp.single
       (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 ∧
     approxTerm {0, 3} t = Finsupp.single
       (addPair (.quark 2 1) (kGluonsExcept {0, 3} ∅ (onShellHard (momProj {0, 3} t)))) 1 := by
-  obtain ⟨h1, h2, h3, h4⟩ := vertexLeft_quarkAttach f
+  obtain ⟨h1, h2, h3, h4⟩ := vertexLeftQ_quarkAttach a f
   exact ⟨by simp only [approxTerm, h1, h2, Finset.toList_singleton],
     by simp only [approxTerm, h3, h4, Finset.toList_singleton]⟩
+
+/-- **[R.15a.3.p3.h5q]** [R.15a.3.p3.h5q] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
+theorem vertexLeft_approxTerm (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) :
+    approxTerm {0} t = Finsupp.single
+      (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} t)))) 1 ∧
+    approxTerm {0, 3} t = Finsupp.single
+      (addPair (.quark 2 1) (kGluonsExcept {0, 3} ∅ (onShellHard (momProj {0, 3} t)))) 1 :=
+  vertexLeftQ_approxTerm false f t
 
 /-- **[R.15a.3.p3.h5r] The pair projections of `T₁V` and `T₀T₁V`** on `vertexLeft` (base term
 without projection): `T₁V` carries `.quark 2 1` (at `A₁`'s ends), `T₀T₁V` keeps `.quark 0 1` (at the

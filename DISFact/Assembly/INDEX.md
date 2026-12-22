@@ -1101,56 +1101,6 @@ R.15a.3.p1 | DISFact.slash_smul_slash_mul_slash | UVCancel.lean:397 | The quark-
 R.15a.3.p2a | DISFact.openChain_of_pairProj_ne_nil | UVCancel.lean:404 | A term with a pair projection is outside the chain scope [GE.E24]
 R.15a.3.p2c | DISFact.termEvalDBare_of_preIntegrandD_eq_zero | UVCancel.lean:419 | A term with tree hard shape whose pre-integrand vanishes has dim-reg value [G...
 R.15a.3.p2g | DISFact.tendsto_integral_mul_div_add_I | UVCancel.lean:434 | The `iη` factor of a counterterm insertion drops out under the integral (B54,...
-R.15a.3.p3.h5zz56.anti | DISFact.antiVertexLeft_region_A | UVCancelAntiVertexLeftChain.lean:32 | The collinear set of a region of `antiVertexLeft` is `{0}` or `{0, 3}`
-R.15a.3.p3.h5zz57.anti | DISFact.antiVertexLeft_isRegion_target | UVCancelAntiVertexLeftChain.lean:48 | `{0}` (the target alone) is a region of `antiVertexLeft` ([RG.5])
-R.15a.3.p3.h5zz57.anti | DISFact.antiVertexLeft_isRegion_pair | UVCancelAntiVertexLeftChain.lean:54 | `{0, 3}` (target and the gluon vertex `3`) is a region of `antiVertexLeft` ([...
-R.15a.3.p3.h5zz58.anti | DISFact.antiVertexLeftR₀ | UVCancelAntiVertexLeftChain.lean:59 | The region `{0}` of `antiVertexLeft` (target alone)
-R.15a.3.p3.h5zz58.anti | DISFact.antiVertexLeftR₁ | UVCancelAntiVertexLeftChain.lean:62 | The region `{0, 3}` of `antiVertexLeft` (target and vertex `3`)
-R.15a.3.p3.h5zz58.anti | DISFact.antiVertexLeft_regions | UVCancelAntiVertexLeftChain.lean:66 | The region poset of `antiVertexLeft`
-R.15a.3.p3.h5zz59.anti | DISFact.antiVertexLeft_regionRemainderExpr | UVCancelAntiVertexLeftChain.lean:81 | The remainder of `antiVertexLeft` [RG.15.d1]
-R.15a.3.p3.h5zz59.anti | DISFact.antiVertexLeft_regionRemainderExpr_eq_terms | UVCancelAntiVertexLeftChain.lean:101 | The remainder of `antiVertexLeft` in terms
-R.15a.3.p3.h5zz60.anti | DISFact.antiVertexLeft_regionRemainderExpr_support | UVCancelAntiVertexLeftChain.lean:118 | Terms of the remainder of `antiVertexLeft` (the chain form of [R.15a.3.p3.h5z...
-R.15a.3.p3.h5zz60.anti | DISFact.antiVertexLeft_chain_uvSubValueD | UVCancelAntiVertexLeftChain.lean:143 | h5k on the chain of the `antiVertexLeft` remainder
-R.15a.3.p3.h5zz61.anti | DISFact.antiVertexLeft_chain_uvSubValueD_T1 | UVCancelAntiVertexLeftChain.lean:163 | The `T₁V`/`T₀T₁V` pair of the `antiVertexLeft` remainder by UV coefficients
-R.15a.3.p3.h4z10.anti | DISFact.CtGraphs.inflowLoops_antiVertexLeft_targetVertex | UVCancelAntiVertexLeftChain.lean:186 | Inflow loops of target plus vertex on `antiVertexLeft`
-R.15a.3.p3.h5p.anti | DISFact.antiVertexLeft_quarkAttach | UVCancelAntiVertexLeftChain.lean:220 | [R.15a.3.p3.h5p] on `antiVertexLeft`
-R.15a.3.p3.h5q.anti | DISFact.antiVertexLeft_approxTerm | UVCancelAntiVertexLeftChain.lean:232 | The region terms of `{0}` and `{0, 3}` on `antiVertexLeft` are single terms w...
-R.15a.3.p3.h5zz63.anti | DISFact.antiVertexLeft_chain_term | UVCancelAntiVertexLeftChain.lean:248 | `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `antiVertexLeft` (base term without pr...
-R.15a.3.p3.h5zz64.anti | DISFact.antiVertexLeft_chain_fields | UVCancelAntiVertexLeftChain.lean:272 | Fields of `T_{0}(T_{0,3} b)` on `antiVertexLeft` (from [R.15a.3.p3.h5zz63])
-R.15a.3.p3.h5zz34.anti | DISFact.GE.antiVertexLeft_loopCoeff_one_eq_zero | UVCancelAntiVertexLeftFree.lean:30 | [R.15a.3.p3.h5zz34] on `antiVertexLeft`, transported along [R.15a.3.p2m.h8] `...
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_cutLoop_eq_false_iff | UVCancelAntiVertexLeftFree.lean:39 | (iii) The free loops of `antiVertexLeft`
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_freeUnique | UVCancelAntiVertexLeftFree.lean:52 | (iii) `FreeLoop t` is a singleton on `antiVertexLeft` with the canonical coor...
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_freeUnique_default | UVCancelAntiVertexLeftFree.lean:60 | The free loop of [R.15a.3.p3.h5zz38] `antiVertexLeft_freeUnique` is loop `1`
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_target_halfEdge | UVCancelAntiVertexLeftFree.lean:67 | Only the half-edges `0`, `1` of `antiVertexLeft` sit at the target
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_tgtLoop_one | UVCancelAntiVertexLeftFree.lean:73 | Loop `1` (the gluon) of `antiVertexLeft` is no target-leg loop [GE.E8a] when...
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_virtFree | UVCancelAntiVertexLeftFree.lean:88 | (iii) The free loop of `antiVertexLeft` is virtual ([GE.E14n] `virtFree`)
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_cutReps_get | UVCancelAntiVertexLeftFree.lean:98 | The cut representatives of `antiVertexLeft` are the half-edge `7`
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_hfree | UVCancelAntiVertexLeftFree.lean:108 | `hfree` of h5zz31/h5zz33 on `antiVertexLeft`
-R.15a.3.p3.h5zz38.anti | DISFact.GE.antiVertexLeft_hlsub | UVCancelAntiVertexLeftFree.lean:120 | (iv) `hlsub` of h5zz31/h5zz33 on `antiVertexLeft`
-R.15a.3.p3.h5zz39.anti | DISFact.approxTerm_antiVertexLeft_fields | UVCancelAntiVertexLeftFree.lean:143 | The approximated terms of `antiVertexLeft` keep the canonical coordinates and...
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_bfsFrom | UVCancelAntiVertexLeftRouting.lean:23 | The search on `antiVertexLeft f` agrees with the one on the `f`-free copy `an...
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_treePath | UVCancelAntiVertexLeftRouting.lean:32 | Tree paths [GE.7q.h23] read the graph only through its vertex type
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_treeCoeff | UVCancelAntiVertexLeftRouting.lean:42 | Tree-flow coefficients [GE.7q.h27] on `antiVertexLeft f` are the `f`-free ones
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_rootInit | UVCancelAntiVertexLeftRouting.lean:49 | The root test does not see the flavour
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_atTarget | UVCancelAntiVertexLeftRouting.lean:54 | The target-line test does not see the flavour
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_hasCutWilson | UVCancelAntiVertexLeftRouting.lean:59 | `antiVertexLeft` has no cut Wilson line
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_up | UVCancelAntiVertexLeftRouting.lean:64 | The spanning tree [GE.7c] of `antiVertexLeft f` is the `f`-free one
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft0_chords | UVCancelAntiVertexLeftRouting.lean:74 | Chords of the `f`-free copy, by evaluation
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_chords | UVCancelAntiVertexLeftRouting.lean:80 | (i) The chords of `antiVertexLeft` [GE.7e] are the half-edges `1` (line `0`–`...
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_qUp | UVCancelAntiVertexLeftRouting.lean:86 | The `q` search tree [GE.7c'] of `antiVertexLeft f` is the `f`-free one
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_qSource | UVCancelAntiVertexLeftRouting.lean:92 | The `q` sources [GE.5] of `antiVertexLeft f` are the `f`-free ones
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft_qCoeff | UVCancelAntiVertexLeftRouting.lean:98 | The candidate `q` coefficients [GE.7m] of `antiVertexLeft f` are the `f`-free...
-R.15a.3.p3.h5zz35.anti | DISFact.GE.antiVertexLeft0_qCoeff_sub | UVCancelAntiVertexLeftRouting.lean:105 | Avoiding any part of `{0, 3}` does not change `q`'s path `1`–`4`–`2`
-R.15a.3.p3.h5zz36.anti | DISFact.GE.antiVertexLeft_isDIS | UVCancelAntiVertexLeftRouting.lean:118 | `antiVertexLeft` is a DIS cut graph with `gPower = 2`
-R.15a.3.p3.h5zz36.anti | DISFact.GE.antiVertexLeft_regionUnion_subset | UVCancelAntiVertexLeftRouting.lean:125 | The collinear vertices of `antiVertexLeft` lie in `{0, 3}` ([RG.D8])
-R.15a.3.p3.h5zz36.anti | DISFact.GE.antiVertexLeft_loops | UVCancelAntiVertexLeftRouting.lean:160 | `antiVertexLeft` has two loops
-R.15a.3.p3.h5zz36.anti | DISFact.GE.antiVertexLeft_hlen | UVCancelAntiVertexLeftRouting.lean:164 | The chord count of `antiVertexLeft` is its loop number
-R.15a.3.p3.h5zz36.anti | DISFact.GE.antiVertexLeft_checks | UVCancelAntiVertexLeftRouting.lean:170 | (ii) The routing checks [GE.7o] pass on `antiVertexLeft` for every avoided se...
-R.15a.3.p3.h5zz36.anti | DISFact.GE.antiVertexLeft_coord | UVCancelAntiVertexLeftRouting.lean:183 | The canonical coordinates [GE.7n] of `antiVertexLeft` are the chords
-R.15a.3.p3.h5zz36.anti | DISFact.GE.antiVertexLeft_routing | UVCancelAntiVertexLeftRouting.lean:194 | The routing [GE.7] of `antiVertexLeft` is the canonical one
-R.15a.3.p3.h5zz37.anti | DISFact.GE.antiVertexLeft_cutReps | UVCancelAntiVertexLeftRouting.lean:210 | The only cut line of `antiVertexLeft` is `4`–`2` (representative `7`)
-R.15a.3.p3.h5zz37.anti | DISFact.GE.antiVertexLeft_loopCoeff_seven | UVCancelAntiVertexLeftRouting.lean:215 | In a routing with loop `0`'s coordinate on the target line `0`–`2`, the cut l...
-R.15a.3.p3.h5zz37.anti | DISFact.GE.antiVertexLeft_solveLoops | UVCancelAntiVertexLeftRouting.lean:231 | (iii) The cut solve on `antiVertexLeft` [GE.E14g]
 R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | UVCancelNonCt.lean:24 | No routing, no remainder
 R.15c.1.h27 | DISFact.card_gPower_pos_le | UVCancelNonCt.lean:41 | Coupling-power count
 R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | UVCancelNonCt.lean:57 | No quark self-energy at `gPower ≤ 1`
@@ -1199,15 +1149,16 @@ R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:28
 R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarPoint_frame | UVCancelVertexLeft.lean:297 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
 R.15a.3.p3.h5p | DISFact.vertexLeftQ_quarkAttach | UVCancelVertexLeft.lean:328 | Quark attachments on `vertexLeftQ a f` ([RG.11.d9], both flavours, route (Q))
 R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:340 | [R.15a.3.p3.h5p] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:350 | The region terms of `{0}` and `{0, 3}` on `vertexLeft` are single terms with...
-R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:362 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without...
-R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:380 | `T₀T₁V` from `T₁V` on `vertexLeft` (base term without projection)
-R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:407 | Unprojected chain of `vertexLeft` ([GE.E24])
-R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:417 | The two pre-integrands on `vertexLeft` ([GE.E26c])
-R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:455 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeft` (base term with...
-R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:481 | The pieces of `T₁V` ([GE.E24z2]) on the chain `0, 2, 5, 7, 10` of `vertexLeft...
-R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:496 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain `0, 2, 5, 7, 10` of `vertex...
-R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:509 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without pr...
+R.15a.3.p3.h5q | DISFact.vertexLeftQ_approxTerm | UVCancelVertexLeft.lean:350 | The region terms of `{0}` and `{0, 3}` on `vertexLeftQ a f` (both flavours) a...
+R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:361 | [R.15a.3.p3.h5q] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:371 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without...
+R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:389 | `T₀T₁V` from `T₁V` on `vertexLeft` (base term without projection)
+R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:416 | Unprojected chain of `vertexLeft` ([GE.E24])
+R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:426 | The two pre-integrands on `vertexLeft` ([GE.E26c])
+R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:464 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeft` (base term with...
+R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:490 | The pieces of `T₁V` ([GE.E24z2]) on the chain `0, 2, 5, 7, 10` of `vertexLeft...
+R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:505 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain `0, 2, 5, 7, 10` of `vertex...
+R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:518 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without pr...
 R.15a.3.p3.A6.4 | DISFact.tendsto_ofReal_inv_atTop_nhdsNE | UVCancelVertexLeftA6.lean:16 | `(s
 R.15a.3.p3.A6.4 | DISFact.tendsto_comp_ofReal_inv_atTop | UVCancelVertexLeftA6.lean:30 | Limit of `g (1/s)` as `s → +∞` for `g` continuous at `0`
 R.15a.3.p3.A6.4 | DISFact.tendsto_smul_sub_comp_ofReal_inv_atTop | UVCancelVertexLeftA6.lean:36 | The `1/s` coefficient
@@ -1264,14 +1215,17 @@ R.15a.3.p3.h5zz59 | DISFact.vertexLeft_regionRemainderExpr | UVCancelVertexLeftC
 R.15a.3.p3.h5zz59 | DISFact.disExpr_eq_single_of_routing | UVCancelVertexLeftChain.lean:256 | The expression [GE.19] of a routed graph is its base term with unit weight
 R.15a.3.p3.h5zz59 | DISFact.vertexLeftQ_regionRemainderExpr_eq_terms | UVCancelVertexLeftChain.lean:269 | The remainder of `vertexLeft` in terms
 R.15a.3.p3.h5zz59 | DISFact.vertexLeft_regionRemainderExpr_eq_terms | UVCancelVertexLeftChain.lean:284 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz60 | DISFact.vertexLeft_regionRemainderExpr_support | UVCancelVertexLeftChain.lean:297 | Terms of the remainder of `vertexLeft` (the chain form of [R.15a.3.p3.h5zz27])
-R.15a.3.p3.h5zz60 | DISFact.vertexLeftQ_chain_uvSubValueD | UVCancelVertexLeftChain.lean:322 | h5k on the chain of the `vertexLeft` remainder
-R.15a.3.p3.h5zz60 | DISFact.vertexLeft_chain_uvSubValueD | UVCancelVertexLeftChain.lean:339 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz61 | DISFact.vertexLeftQ_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:359 | The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients
-R.15a.3.p3.h5zz61 | DISFact.vertexLeft_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:380 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz62 | DISFact.hardSub_comp_hardSub_of_subset' | UVCancelVertexLeftChain.lean:399 | Nested hard-part substitutions, other order
-R.15a.3.p3.h5zz63 | DISFact.vertexLeft_chain_term | UVCancelVertexLeftChain.lean:421 | `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeft` (base term without projec...
-R.15a.3.p3.h5zz64 | DISFact.vertexLeft_chain_fields | UVCancelVertexLeftChain.lean:445 | Fields of `T_{0}(T_{0,3} b)` on `vertexLeft` (from [R.15a.3.p3.h5zz63])
+R.15a.3.p3.h5zz60 | DISFact.vertexLeftQ_regionRemainderExpr_support | UVCancelVertexLeftChain.lean:297 | Terms of the remainder of `vertexLeftQ a f` (the chain form of [R.15a.3.p3.h5...
+R.15a.3.p3.h5zz60 | DISFact.vertexLeft_regionRemainderExpr_support | UVCancelVertexLeftChain.lean:322 | [R.15a.3.p3.h5zz60] at `a = false` (kept with its own proof
+R.15a.3.p3.h5zz60 | DISFact.vertexLeftQ_chain_uvSubValueD | UVCancelVertexLeftChain.lean:347 | h5k on the chain of the `vertexLeft` remainder
+R.15a.3.p3.h5zz60 | DISFact.vertexLeft_chain_uvSubValueD | UVCancelVertexLeftChain.lean:364 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz61 | DISFact.vertexLeftQ_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:384 | The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients
+R.15a.3.p3.h5zz61 | DISFact.vertexLeft_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:405 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz62 | DISFact.hardSub_comp_hardSub_of_subset' | UVCancelVertexLeftChain.lean:424 | Nested hard-part substitutions, other order
+R.15a.3.p3.h5zz63 | DISFact.vertexLeftQ_chain_term | UVCancelVertexLeftChain.lean:446 | `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeftQ a f` (base term without p...
+R.15a.3.p3.h5zz64 | DISFact.vertexLeftQ_chain_fields | UVCancelVertexLeftChain.lean:470 | Fields of `T_{0}(T_{0,3} b)` on `vertexLeftQ a f` (from [R.15a.3.p3.h5zz63])
+R.15a.3.p3.h5zz63 | DISFact.vertexLeft_chain_term | UVCancelVertexLeftChain.lean:481 | [R.15a.3.p3.h5zz63] at `a = false` (wrapper until the consumers use `vertexLe...
+R.15a.3.p3.h5zz64 | DISFact.vertexLeft_chain_fields | UVCancelVertexLeftChain.lean:492 | [R.15a.3.p3.h5zz64] at `a = false` (wrapper until the consumers use `vertexLe...
 R.15a.3.p3.h5zz71 | DISFact.vertexLeft_hbar_chain_ae | UVCancelVertexLeftChainAE.lean:27 | The `hbar` hypothesis for the chain pair, reduced to good points
 R.15a.3.p3.h5zz72 | DISFact.vertexLeft_chain_freeSlope | UVCancelVertexLeftChainAE.lean:143 | Item (b), free slopes
 R.15a.3.p3.h5zz68 | DISFact.GE.plusCoeff_lsub_congr | UVCancelVertexLeftChainBeta.lean:26 | Changing the vertex substitutions and the line substitutions off the cut repr...
@@ -1803,6 +1757,7 @@ R.15a.3.p3.q1 | DISFact.CtGraphs.vertexLeftQ_true | UVSkeletonQ.lean:37 | `verte
 R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_false | UVSkeletonQ.lean:40 | `vertexRightQ false f` is `vertexRight f`
 R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_true | UVSkeletonQ.lean:43 | `vertexRightQ true f` is [R.15a.3.p3.h4z3] `antiVertexRight f`
 R.15a.3.p3.q2 | DISFact.CtGraphs.routingOfFieldMap | UVSkeletonQ.lean:48 | Routing transport along a field map (generalises [R.15a.3.p2m.h8])
+R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexLeftQ_targetVertex | UVSkeletonQ.lean:63 | Inflow loops of target plus vertex on `vertexLeftQ a f` (both flavours)
 P4.h8.w1 | DISFact.wilsonCutoff | WilsonPole.lean:22 | The piecewise linear even cutoff `max 0 (min 1 (2 − |s|/a))`
 P4.h8.w2 | DISFact.continuous_wilsonCutoff | WilsonPole.lean:25 | The Wilson cutoff is continuous
 P4.h8.w3 | DISFact.wilsonCutoff_even | WilsonPole.lean:30 | The Wilson cutoff is even

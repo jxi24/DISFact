@@ -291,8 +291,33 @@ theorem vertexLeft_regionRemainderExpr_eq_terms (ct : CounterTerms th.nf) (T : T
   vertexLeftQ_regionRemainderExpr_eq_terms ct T false f i x Q μr hR hb
 
 set_option linter.constructorNameAsVariable false in
-/-- **[R.15a.3.p3.h5zz60] Terms of the remainder of `vertexLeft`** (the chain form of
+/-- **[R.15a.3.p3.h5zz60] Terms of the remainder of `vertexLeftQ a f`** (the chain form of
 [R.15a.3.p3.h5zz27]): every term is `b`, a term of `T_{0,3} b`, a term of `T_{0} b`, or a term of
+`T_{0} t₀` for a term `t₀` of `T_{0,3} b`. -/
+theorem vertexLeftQ_regionRemainderExpr_support (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (a : Bool) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting (vertexLeftQ a f)}
+    (hR : GE.routing (vertexLeftQ a f) = some R) {b : GE.Term (vertexLeftQ a f)}
+    (hb : b = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R })
+    {u : GE.Term (vertexLeftQ a f)}
+    (hu : u ∈ (regionRemainderExpr th ct T (vertexLeftQ a f) i x Q μr).support) :
+    u = b ∨ u ∈ (approxTerm {0, 3} b).support ∨ u ∈ (approxTerm {0} b).support ∨
+      ∃ t₀ ∈ (approxTerm {0, 3} b).support, u ∈ (approxTerm {0} t₀).support := by
+  classical
+  rw [vertexLeftQ_regionRemainderExpr_eq_terms ct T a f i x Q μr hR hb] at hu
+  rcases Finset.mem_union.mp (Finsupp.support_add hu) with h | h
+  · rcases Finset.mem_union.mp (Finsupp.support_sub h) with h | h
+    · rcases Finset.mem_union.mp (Finsupp.support_sub h) with h | h
+      · exact Or.inl (Finset.mem_singleton.mp (Finsupp.support_single_subset h))
+      · exact Or.inr (Or.inl h)
+    · exact Or.inr (Or.inr (Or.inl h))
+  · right; right; right
+    rw [Finsupp.linearCombination_apply] at h
+    obtain ⟨t₀, ht₀, h⟩ := Finset.mem_biUnion.mp (Finsupp.support_sum h)
+    exact ⟨t₀, ht₀, Finsupp.support_smul h⟩
+
+set_option linter.constructorNameAsVariable false in
+/-- **[R.15a.3.p3.h5zz60]** [R.15a.3.p3.h5zz60] at `a = false` (kept with its own proof: the defeq
+wrapper hits max recursion; the chain form of [R.15a.3.p3.h5zz27]): every term is `b`, a term of `T_{0,3} b`, a term of `T_{0} b`, or a term of
 `T_{0} t₀` for a term `t₀` of `T_{0,3} b`. -/
 theorem vertexLeft_regionRemainderExpr_support (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting (vertexLeft f)}
@@ -411,24 +436,24 @@ theorem hardSub_comp_hardSub_of_subset' {Γ : CutGraph nf} (ρ : GE.MomentumRout
       simp [h1, h0]
   · simp [hjk]
 
-/-- **[R.15a.3.p3.h5zz63] `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeft`** (base term without
+/-- **[R.15a.3.p3.h5zz63] `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeftQ a f`** (base term without
 projection; the nested term of the remainder [R.15a.3.p3.h5zz59], route (A) of the lead): for
 `t₁ ∈ T_{0,3} b` and `t₂ ∈ T_{0} t₁`, `t₂` is `t₁` with the extra target projection `hardSub {0}` at
 vertex `3` and on the lines `3`–`1` (half-edges `2`, `6`) and `3`–`4` (`4`, `9`). All other fields
 agree, including the pair projection `.quark 2 1` ([RG.11.d7]: the nested approximation adds none)
 and the K-gluon marks. So this `t₂` is the old nested term of [R.15a.3.p3.h5s] with
 `pairProj := [.quark 2 1]` instead of `[.quark 0 1]` (B62, "Step 5 (A)"). -/
-theorem vertexLeft_chain_term (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeft f)}
+theorem vertexLeftQ_chain_term (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeftQ a f)}
     (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
     t₂ = { t₁ with
       vsub := fun v => if v = 3 then (hardSub b.route {0}).comp (t₁.vsub v) else t₁.vsub v
-      lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+      lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin (vertexLeftQ a f).g.nH)) then
         (hardSub b.route {0}).comp (t₁.lsub h) else t₁.lsub h } := by
   have hc := hardSub_comp_hardSub_of_subset' b.route {0} {0, 3}
-    (by rw [CtGraphs.inflowLoops_vertexLeft_targetVertex]; exact Finset.subset_univ _)
-  have e₁ := (vertexLeft_approxTerm f b).2
-  have e₂ := (vertexLeft_approxTerm f t₁).1
+    (by rw [CtGraphs.inflowLoops_vertexLeftQ_targetVertex]; exact Finset.subset_univ _)
+  have e₁ := (vertexLeftQ_approxTerm a f b).2
+  have e₂ := (vertexLeftQ_approxTerm a f t₁).1
   rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
   rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
   subst h₁ h₂
@@ -436,19 +461,40 @@ theorem vertexLeft_chain_term (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeft
   congr 1
   · funext v; fin_cases v <;> simp [← GE.MomSub.comp_assoc, hc]
   · funext h; fin_cases h <;> simp [← GE.MomSub.comp_assoc, hc]
-  · funext h; fin_cases h <;> simp [hardAttach]
+  · funext h; cases a <;> fin_cases h <;> simp [hardAttach, FieldKind.dual]
 
-/-- **[R.15a.3.p3.h5zz64] Fields of `T_{0}(T_{0,3} b)` on `vertexLeft`** (from [R.15a.3.p3.h5zz63]):
+/-- **[R.15a.3.p3.h5zz64] Fields of `T_{0}(T_{0,3} b)` on `vertexLeftQ a f`** (from [R.15a.3.p3.h5zz63]):
 `t₂ ∈ T_{0} t₁`, `t₁ ∈ T_{0,3} b` share the pair projection (`.quark 2 1`), the K-gluon marks, the
 insertions, the kinematics, the routing, the hard coordinate, the leading-power flag and the UV
 subtractions; they differ only by `vsub 3` and `lsub` on the half-edges `2`, `4`, `6`, `9`. -/
-theorem vertexLeft_chain_fields (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeft f)}
+theorem vertexLeftQ_chain_fields (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeftQ a f)}
     (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
     t₂.pairProj = t₁.pairProj ∧ t₂.gnum = t₁.gnum ∧ t₂.ins = t₁.ins ∧ t₂.kin = t₁.kin ∧
       t₂.route = t₁.route ∧ t₂.hardPlus = t₁.hardPlus ∧ t₂.leadingPower = t₁.leadingPower ∧
       t₂.uvSub = t₁.uvSub := by
-  obtain rfl := vertexLeft_chain_term f hb h₁ h₂
+  obtain rfl := vertexLeftQ_chain_term a f hb h₁ h₂
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **[R.15a.3.p3.h5zz63]** [R.15a.3.p3.h5zz63] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
+theorem vertexLeft_chain_term (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeft f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
+    t₂ = { t₁ with
+      vsub := fun v => if v = 3 then (hardSub b.route {0}).comp (t₁.vsub v) else t₁.vsub v
+      lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+        (hardSub b.route {0}).comp (t₁.lsub h) else t₁.lsub h } :=
+  vertexLeftQ_chain_term false f hb h₁ h₂
+
+/-- **[R.15a.3.p3.h5zz64]** [R.15a.3.p3.h5zz64] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
+theorem vertexLeft_chain_fields (f : Fin th.nf) {b t₁ t₂ : GE.Term (vertexLeft f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
+    t₂.pairProj = t₁.pairProj ∧ t₂.gnum = t₁.gnum ∧ t₂.ins = t₁.ins ∧ t₂.kin = t₁.kin ∧
+      t₂.route = t₁.route ∧ t₂.hardPlus = t₁.hardPlus ∧ t₂.leadingPower = t₁.leadingPower ∧
+      t₂.uvSub = t₁.uvSub :=
+  vertexLeftQ_chain_fields false f hb h₁ h₂
 
 end DISFact
