@@ -178,6 +178,7 @@ import DISFact.Assembly.UVCancelTwo
 import DISFact.Assembly.UVCancelCatEars
 import DISFact.Assembly.UVCancelCatEarsClassify
 import DISFact.Assembly.UVCancelCatEarsCtValue
+import DISFact.Assembly.UVCancelCatEarsFamilies
 import DISFact.Assembly.UVCancelCatEarsPower
 import DISFact.Assembly.UVCancelCatEarsResidue
 import DISFact.Assembly.UVCatEarsClosedLoop

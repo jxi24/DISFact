@@ -1,0 +1,198 @@
+import DISFact.Assembly.UVCancelCatEars
+import DISFact.Assembly.UVCatEarsOrdinaryN4
+import DISFact.Assembly.UVCatEarsClosedLoop
+
+/-!
+# [R.15a.3.E.h2n] Family split of the order-two sum failing `Keep`
+
+Helpers for [R.15a.3.E.h2n] `tendsto_sum_notKeep_remainderUVValueD_two_catEars` (`Factorize.lean`;
+plan in `NOTES/blockers/B67.md`, "E.h2 h2n plan"). The parts that do not depend on the definition
+of `uvBarInput` [GE.E30a] (pending PR #194, B87):
+* the pre-integrand of every non-PDF term without pair projection vanishes on the N2 labellings
+  (closed quark triangle, outside stage A; [R.15a.3.E.h2n1]–[R.15a.3.E.h2n3]);
+* hence their UV value [R.15a.d1] is `0` once `uvBarInput` of a vanishing pre-integrand is `0`
+  (the hypothesis `hbar`, the one step left for after #194; [R.15a.3.E.h2n4], [R.15a.3.E.h2n5]);
+* the order-two sum is the `ctCurrent`/`ctQuark` counterterm part plus the N1/N4 ordinary part
+  ([R.15a.3.E.h2n6], [R.15a.3.E.h2n7]);
+* the `F2` projector split in terms of the `F1` one ([R.15a.3.E.h2n8]).
+-/
+
+namespace DISFact.GE
+
+variable {nf : ℕ}
+
+/-- **[R.15a.3.E.h2n1] The pre-integrand vanishes past a closed quark loop** (any term): the
+version of [R.15a.3.E.h2m13g] for a term `t` without PDF kinematics and without pair chain (e.g.
+the DIS term `{base with uvSub := …}` of [GE.19]). -/
+theorem preIntegrandD_eq_zero_of_quarkClosed {Γ : CutGraph nf} (t : Term Γ)
+    (hpdf : t.kin.pdf = none) (hpc : pairChain t = none)
+    {L : Fin Γ.g.nV → Prop} (hC : QuarkClosed Γ L)
+    (htgt : ∀ w, Γ.g.kind w = .target → ¬ L w) {v : Fin Γ.g.nV} (hv : L v)
+    (hk : Γ.g.kind v ≠ .target) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
+    preIntegrandD t H η d = 0 := by
+  have h1 := openChain_eq_none_of_quarkClosed t hC htgt hv hk
+  have h2 := openChains_eq_none_of_quarkClosed t hC htgt hv hk
+  have hp : t.kin.pdf.isSome = false := by simp [hpdf]
+  unfold preIntegrandD
+  rw [ite_eq_right_of_eq_false _ _ (by simp [hp]), h1]
+  unfold preIntegrandMCD
+  rw [h2]
+  unfold preIntegrandPPD
+  rw [hpc]
+
+open Classical in
+/-- **[R.15a.3.E.h2n2]** [R.15a.3.E.h2n1] on every labelling of a graph `Γ₀` with a quark-closed
+set containing a non-target vertex and no target vertex (as [R.15a.3.E.h2m13i]). -/
+theorem preIntegrandD_eq_zero_of_mem_labellings {Γ₀ Γ : CutGraph nf}
+    (hΓ : Γ ∈ CtGraphs.labellings Γ₀) {L : Fin Γ₀.g.nV → Prop} (hC : QuarkClosed Γ₀ L)
+    (htgt : ∀ w, Γ₀.g.kind w = .target → ¬ L w) {v : Fin Γ₀.g.nV} (hv : L v)
+    (hk : Γ₀.g.kind v ≠ .target) (t : Term Γ) (hpdf : t.kin.pdf = none)
+    (hpc : pairChain t = none) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
+    preIntegrandD t H η d = 0 := by
+  obtain ⟨⟨σV, σH⟩, -, rfl⟩ := Finset.mem_image.1 hΓ
+  refine preIntegrandD_eq_zero_of_quarkClosed t hpdf hpc (hC.relabel σV σH) ?_
+    (v := σV v) (by simpa using hv) (by rw [relabel_kind]; exact hk) H η d
+  intro w hw
+  obtain ⟨w, rfl⟩ := σV.surjective w
+  rw [relabel_kind] at hw
+  simpa using htgt w hw
+
+end DISFact.GE
+
+namespace DISFact.CtGraphs
+
+variable {nf : ℕ}
+
+/-- **[R.15a.3.E.h2n0] The N2 families** ([R.15a.3.E.h2j31]): labellings of the cat's-ears
+graphs with a current-vertex triangle and both gluons at the target. -/
+abbrev catEarsN2 (Γ : CutGraph nf) : Prop := ∃ f g : Fin nf,
+  Γ ∈ labellings (catEarsTriangleLeftFG f g) ∨ Γ ∈ labellings (catEarsTriangleRightFG f g)
+
+set_option linter.constructorNameAsVariable false in
+/-- **[R.15a.3.E.h2n3] The N2 pre-integrands vanish** (any term): on every N2 labelling, the
+pre-integrand [GE.E26] of a term without PDF kinematics and without pair chain is `0` (closed
+quark triangle; [R.15a.3.E.h2m13m] for general terms). -/
+theorem preIntegrandD_catEarsN2 {Γ : CutGraph nf} (hΓ : catEarsN2 Γ) (t : GE.Term Γ)
+    (hpdf : t.kin.pdf = none) (hpc : GE.pairChain t = none) (H : GE.HardSplit Γ) (η : ℝ)
+    (d : ℂ) : GE.preIntegrandD t H η d = 0 := by
+  obtain ⟨f, g, hΓ | hΓ⟩ := hΓ
+  · have hC := quarkClosed_catEarsTriangleLeftFG f g
+    obtain ⟨ht, hex⟩ := triangleLeft_target f g
+    generalize catEarsTriangleLeftFG f g = S at hΓ hC ht hex
+    obtain ⟨v, hv, hk⟩ := hex
+    exact GE.preIntegrandD_eq_zero_of_mem_labellings hΓ hC ht hv hk t hpdf hpc H η d
+  · have hC := quarkClosed_catEarsTriangleRightFG f g
+    obtain ⟨ht, hex⟩ := triangleRight_target f g
+    generalize catEarsTriangleRightFG f g = S at hΓ hC ht hex
+    obtain ⟨v, hv, hk⟩ := hex
+    exact GE.preIntegrandD_eq_zero_of_mem_labellings hΓ hC ht hv hk t hpdf hpc H η d
+
+variable {th : QCDTheory}
+
+/-- **[R.15a.3.E.h2n4] A term with vanishing UV input has vanishing UV value** [R.15a.d1b]: for
+a term without PDF counterterm, PDF kinematics or counterterm vertex, every [R.15a.d1a] summand
+is `0` ([R.15a.3.E.h2m13l]). -/
+theorem termUVValueD_eq_zero_of_uvBarInput {Γ : CutGraph th.nf} (t : GE.Term Γ)
+    (hp : t.pdfCt = none) (hk : t.kin.pdf = none) (hhas : GE.hasCt (Γ := Γ) = false)
+    (h0 : ∀ u ℓ ε s, GE.uvBarInput t u ℓ ε s = 0) (ε : ℂ) :
+    termUVValueD (th := th) radialDimReg t ε = 0 := by
+  have hs : (t.uvSub.map fun u => uvSubValueD (th := th) radialDimReg t u.loop ε).sum = 0 := by
+    refine List.sum_eq_zero fun a ha => ?_
+    obtain ⟨u, -, rfl⟩ := List.mem_map.mp ha
+    exact FurryUV.uvSubValueD_eq_zero_of t u.loop ε (h0 u.loop)
+  simp [termUVValueD, hp, hk, hhas, hs]
+
+/-- **[R.15a.3.E.h2n5] The N2 graphs give `0`** (the zero route, project lead 2026-12-22, B67):
+an N2 labelling failing [R.15a.3.keep] without counterterm vertex has UV value [R.15a.d1] `0`,
+given `hbar`: `uvBarInput` [GE.E30a] of a term with vanishing pre-integrand is `0` (the one step
+that depends on the definition of `uvBarInput`, PR #194). -/
+theorem remainderUVValueD_eq_zero_of_catEarsN2 (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hk : ¬ Keep Γ)
+    (hhas : GE.hasCt (Γ := Γ) = false) (hN2 : catEarsN2 Γ)
+    (hbar : ∀ t : GE.Term Γ, (∀ H η d, GE.preIntegrandD t H η d = 0) →
+      ∀ u ℓ ε s, GE.uvBarInput t u ℓ ε s = 0)
+    (i : StructFn) (x Q μr : ℝ) :
+    remainderUVValueD radialDimReg th ct T Γ i x Q μr = 0 := by
+  rw [remainderUVValueD_eq_of_not_keep radialDimReg ct T hk]
+  unfold GE.disExpr
+  cases hR : GE.routing Γ with
+  | none => simp
+  | some R =>
+    simp only [Finsupp.linearCombination_single, one_smul]
+    funext ε
+    exact termUVValueD_eq_zero_of_uvBarInput _ rfl rfl hhas
+      (hbar _ fun H η d => preIntegrandD_catEarsN2 hN2 _ rfl
+        (by simp [GE.pairChain, GE.Term.base]) H η d) ε
+
+open Classical in
+/-- **[R.15a.3.E.h2n6] Family split of the order-two sum failing `Keep`** (B67, "E.h2 h2n
+plan"): the UV values [R.15a.d1] summed over the DIS cut graphs with `gPower = 2` failing
+[R.15a.3.keep] are the dim-reg values [GE.17] of the `ctCurrent`/`ctQuark` counterterm graphs
+([R.15a.3.E.h2e], [R.15a.3.E.h2f]) plus the UV values of the ordinary graphs with a [GE.19a] entry
+that are not N2 (the N2 ones give `0`, [R.15a.3.E.h2n5]; the rest are N1 or N4,
+[R.15a.3.E.h2n7]). -/
+theorem sum_notKeep_remainderUVValueD_two_families (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf)
+    (hbar : ∀ (Γ : CutGraph th.nf) (t : GE.Term Γ), (∀ H η d, GE.preIntegrandD t H η d = 0) →
+      ∀ u ℓ ε s, GE.uvBarInput t u ℓ ε s = 0)
+    (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+        remainderUVValueD radialDimReg th ct T Γ i x Q μr ε =
+      ∑ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+          (fun Γ => ∃ v f, Γ.g.kind v = .ctCurrent f 1 ∨ Γ.g.kind v = .ctQuark f 1),
+          GE.evalD radialDimReg (GE.disExpr th ct T Γ i x Q μr) ε +
+        ∑ Γ ∈ (((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+            (fun Γ => GE.hasCt (Γ := Γ) = false ∧
+              ((GE.routing Γ).any fun R => !(GE.uvSubsOf R).isEmpty) = true)).filter
+            (fun Γ => ¬ catEarsN2 Γ),
+          remainderUVValueD radialDimReg th ct T Γ i x Q μr ε := by
+  rw [sum_notKeep_remainderUVValueD_two_split, sum_notKeep_ct_two_eq_sum_quarkCt]
+  congr 1
+  rw [← Finset.sum_filter_add_sum_filter_not _ (fun Γ => catEarsN2 Γ),
+    Finset.sum_eq_zero (fun Γ hΓ => ?_), zero_add]
+  obtain ⟨hΓ, hN2⟩ := Finset.mem_filter.mp hΓ
+  obtain ⟨hΓ, hhas, -⟩ := Finset.mem_filter.mp hΓ
+  exact congrFun (remainderUVValueD_eq_zero_of_catEarsN2 ct T (Finset.mem_filter.mp hΓ).2 hhas
+    hN2 (hbar Γ) i x Q μr) ε
+
+/-- **[R.15a.3.E.h2n7] The ordinary non-N2 graphs are N1 or N4** ([R.15a.3.E.h2j37]): a graph
+of the ordinary part of [R.15a.3.E.h2n6] is a labelling of an N1 family (vertex entry, gluon
+line) or an N4 family (self-energy entry). -/
+theorem catEarsN1_or_N4_of_not_catEarsN2 {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+      (fun Γ => GE.hasCt (Γ := Γ) = false ∧
+        ((GE.routing Γ).any fun R => !(GE.uvSubsOf R).isEmpty) = true))
+    (hN2 : ¬ catEarsN2 Γ) :
+    (∃ f g, Γ ∈ labellings (catEarsVertexLeftFG f g) ∨
+      Γ ∈ labellings (catEarsVertexRightFG f g)) ∨ catEarsN4 Γ := by
+  obtain ⟨hΓ', hhas, hany⟩ := Finset.mem_filter.mp hΓ
+  obtain ⟨hΓ2, hk⟩ := Finset.mem_filter.mp hΓ'
+  cases hRo : GE.routing Γ with
+  | none => simp [hRo] at hany
+  | some R =>
+    rw [hRo] at hany
+    obtain ⟨e, he⟩ := List.exists_mem_of_ne_nil (GE.uvSubsOf R) (by
+      intro h
+      simp [h] at hany)
+    rcases GE.catEars_ordinary_classify hΓ2 (GE.ctOrder_eq_none_of_hasCt hhas) hk R he with
+      h | h | h
+    · exact .inl h
+    · exact absurd h hN2
+    · exact .inr h
+
+/-- **[R.15a.3.E.h2n8] The `F2` projector split through the `F1` one** (the `photonSplit`
+inversion of B67, "E.h2p route"): with `Pq = P·q` and `Pt2 = P² + Pq²/Q²`, the metric component
+of [GE.E23b] for `F2` is `Pq/Pt2` times that for `F1`, the momenta component `(d − 1) Pq/Pt2`
+times that for `F1`. -/
+theorem photonSplit_F2_eq (d : ℂ) (P q : LC) (Q : ℝ) :
+    DISFact.GE.photonSplit d P q Q .F2 =
+      ((LC.dot P q : ℂ) / ((LC.dot P P : ℂ) + (LC.dot P q : ℂ) ^ 2 / (Q : ℂ) ^ 2) *
+          (DISFact.GE.photonSplit d P q Q .F1).1,
+        (LC.dot P q : ℂ) * (d - 1) /
+            ((LC.dot P P : ℂ) + (LC.dot P q : ℂ) ^ 2 / (Q : ℂ) ^ 2) *
+          (DISFact.GE.photonSplit d P q Q .F1).2) := by
+  simp only [DISFact.GE.photonSplit]
+  generalize (LC.dot P P : ℂ) + (LC.dot P q : ℂ) ^ 2 / (Q : ℂ) ^ 2 = S
+  refine Prod.ext ?_ ?_ <;> simp only [div_eq_mul_inv, mul_inv, one_mul] <;> ring
+
+end DISFact.CtGraphs
