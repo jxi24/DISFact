@@ -438,7 +438,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3 | `DISFact.tendsto_sum_nonCtGraphs_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The UV subtractions of the graphs without counterterm vertices cancel in the limit |
 | R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in the sum over graphs |
 | R.15a.3.E.h1 | `DISFact.sum_notKeep_remainderUVValueD_lowOrder` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The low-order case of [R.15a.3.E] |
-| R.15a.3.E.h2n | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two_catEars` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The order-two non-`Keep` UV values tend to a multiple of the cat's-ears tree values |
+| R.15a.3.E.h2n | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two_catEars` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The order-two non-`Keep` UV values tend to a multiple of the two-flavour cat's-ears tree values (two-flavour form: lead decision 2026-12-22, B67 S9 fix (a)) |
 | R.15a.3.E.h2 | `DISFact.tendsto_sum_notKeep_remainderUVValueD_two` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The order-two case of [R.15a.3.E] |
 | R.15a.3.E | `DISFact.tendsto_sum_notKeep_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV values of the graphs failing `Keep` tend to a power-suppressed limit |
 | R.15a | `DISFact.tendsto_sum_regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 condition 2: the dim-reg remainders tend to the 4-d remainders |

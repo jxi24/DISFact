@@ -33,11 +33,21 @@ noncomputable def chainParts4 (t : Term Γ) (H : HardSplit Γ) (η : ℝ)
 with `(M_σ, N_σ)` = [R.15a.3.E.h2t1] `chainParts4`. -/
 theorem multiChainAmpD_eq_chainParts4 (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hss : List (List (Fin Γ.g.nH))) (σ : Assign Γ)
-    (hd : ∀ pm hs μT ρ, chainMatMD t H η d pm hs μT ρ = chainMatMD t H η 4 pm hs μT ρ) :
+    (hd : ∀ pm hs μT ρ, (pm = .momenta ∨ ρ ≠ none ∨
+        hss.any (fun hs => decide (2 ≤ photonCount (Γ := Γ) hs)) = true) →
+      chainMatMD t H η d pm hs μT ρ = chainMatMD t H η 4 pm hs μT ρ) :
     multiChainAmpD t H η d hss σ =
       -(photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1 * (chainParts4 t H η hss σ).1 +
         (photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2 * (chainParts4 t H η hss σ).2 := by
-  simp only [multiChainAmpD, chainParts4, hd]
+  have hm : ∀ hs μT, chainMatMD t H η d .momenta hs μT none =
+      chainMatMD t H η 4 .momenta hs μT none := fun hs μT => hd _ hs μT none (.inl rfl)
+  have hr : ∀ hs μT r, chainMatMD t H η d .metric hs μT (some r) =
+      chainMatMD t H η 4 .metric hs μT (some r) := fun hs μT r =>
+    hd _ hs μT _ (.inr (.inl (by simp)))
+  simp only [multiChainAmpD, chainParts4, hm, hr]
+  split_ifs with h
+  · simp only [hd _ _ _ none (.inr (.inr h))]
+  · rfl
 
 /-- **[R.15a.3.E.h2t2]** Distributing a weighted sum of `−a M_σ + b N_σ`. -/
 theorem sum_mul_split_aux {ι : Type*} (S : Finset ι) (c a b : ℂ) (X M N : ι → ℂ) :
@@ -54,8 +64,9 @@ chain matrices of the factor term do not depend on `d`, then [GE.E26b] is `−a(
 theorem preIntegrandMCD_split (t : Term Γ) (H : HardSplit Γ) (η : ℝ)
     (hss : List (List (Fin Γ.g.nH))) (vT : Fin Γ.g.nV) (hch : openChains t = some hss)
     (hT : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) = some vT) :
-    ∃ M N : ℂ, ∀ d : ℂ, (∀ pm hs μT ρ, chainMatMD t.factorTerm H η d pm hs μT ρ =
-        chainMatMD t.factorTerm H η 4 pm hs μT ρ) →
+    ∃ M N : ℂ, ∀ d : ℂ, (∀ pm hs μT ρ, (pm = .momenta ∨ ρ ≠ none ∨
+        hss.any (fun hs => decide (2 ≤ photonCount (Γ := Γ) hs)) = true) →
+        chainMatMD t.factorTerm H η d pm hs μT ρ = chainMatMD t.factorTerm H η 4 pm hs μT ρ) →
       preIntegrandMCD t H η d =
         -(photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q
             t.factorTerm.kin.i).1 * M +
@@ -98,12 +109,13 @@ theorem preIntegrandD_F1_eq_smul (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d 
     (hpdf : t.kin.pdf = none) (hoc : openChain t = none) (hch : openChains t = some hss)
     (hT : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) = some vT)
     (hi : t.factorTerm.kin.i = .F1)
-    (hd : ∀ pm hs μT ρ, chainMatMD t.factorTerm H η d pm hs μT ρ =
-        chainMatMD t.factorTerm H η 4 pm hs μT ρ) :
+    (hd : ∀ pm hs μT ρ, (pm = .momenta ∨ ρ ≠ none ∨
+        hss.any (fun hs => decide (2 ≤ photonCount (Γ := Γ) hs)) = true) →
+        chainMatMD t.factorTerm H η d pm hs μT ρ = chainMatMD t.factorTerm H η 4 pm hs μT ρ) :
     preIntegrandD t H η d = 2 / (d - 2) * preIntegrandD t H η 4 := by
   obtain ⟨M, N, h⟩ := preIntegrandMCD_split t H η hss vT hch hT
   rw [preIntegrandD_eq_MCD t H η d hpdf hoc, preIntegrandD_eq_MCD t H η 4 hpdf hoc, h d hd,
-    h 4 fun _ _ _ _ => rfl, hi, photonSplit_F1_eq_smul d]
+    h 4 fun _ _ _ _ _ => rfl, hi, photonSplit_F1_eq_smul d]
   simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   ring
 
