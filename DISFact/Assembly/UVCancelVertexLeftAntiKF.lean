@@ -137,7 +137,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_hardMap (f : Fin th.nf)
 `vertexLeft_preIntegrandD_T1V_hardMap`): `preIntegrandD t₂ = K · (∑σ …)(m = 0) · (C a · N₂ₖ).eval m
 / ∏ den / 2`, with the same σ sum (of `t₁`) evaluated on the hard-cut fibre of `t₂`. -/
 theorem antiVertexLeft_preIntegrandD_T0T1V_hardMap (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)} (hres : ∀ e, t₁.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : t₀.gnum 4 ≠ .kGluon)
@@ -202,7 +202,7 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_hardMap (f : Fin th.nf)
     rw [hsh m 4, dot_wilsonDir_lcNeg_minusShift]
   have hT := fun σ =>
     vertexLeftQ_targetFactor_hardMap_of true f t₁ t₂ htc0 hc0 hc1 hv dir lsq ℓ hk hi hfree hlsub σ m
-  have hP := antiVertexLeft_preIntegrandD_T0T1V_S2 f hb hpdf h₀ h₁ h₂
+  have hP := antiVertexLeft_preIntegrandD_T0T1V_S2 (hres := hres) f hb hpdf h₀ h₁ h₂
     ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ rfl η d _ _ hins₁ hins₂ h8 h7
     (vertexLeftQ_gluonTermsD_line34_factorTerm true f h₂ hgn
       ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ η)
@@ -351,7 +351,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_hardMap' (f : Fin th.nf)
 `vertexLeft_preIntegrandD_T1V_hardMap'`, for `t₂ ∈ approxTerm {0, 3} t₀` (hard cut of `t₂`:
 `vertexLeft_hardCut_approx₂`). -/
 theorem antiVertexLeft_preIntegrandD_T0T1V_hardMap' (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)} (hres : ∀ e, t₁.res e = none)
     (hR : GE.routing (CtGraphs.vertexLeftQ true f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
     (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
@@ -398,7 +398,7 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_hardMap' (f : Fin th.nf)
   have hc1' : t₂.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by rw [hr2]; exact hc1₀
   obtain ⟨i, hi⟩ := vertexLeftQ_hardCut_approx₂ true f hR hl h₀ h₂
   have hs := vertexLeftQ_approxTerm_freeSlope true f t₀ t₂ h₂
-  exact antiVertexLeft_preIntegrandD_T0T1V_hardMap f hb hpdf h₀ h₁ h₂
+  exact antiVertexLeft_preIntegrandD_T0T1V_hardMap (hres := hres) f hb hpdf h₀ h₁ h₂
     (by rw [vertexLeftQ_gnum_zero true f h₀]; exact hgn) htc0 hc0' hc1'
     ((vertexLeftQ_vsub_zero_approx true f (by simp) h₁).trans (hvb 0)) dir lsq ℓ
     (vertexLeftQ_hardPlus_approx true f hR₀ h₂) hi (GE.vertexLeftQ_hfree true f t₂ hc0' hc1')
@@ -514,7 +514,7 @@ theorem vertexLeftQ_preIntegrandD_T1V_hardMap' (a : Bool) (f : Fin th.nf)
 `cond a 8 5`, `(p₂, p₅) = cond a (−p₆, −p₈) (p₂, p₅)`, `l_T` coefficient `cond a (−lt₆) lt₂`, slope
 `cond a (−s₆) s₂`, `vertexLeftQSpin`, `vertexLeftQDenLines`). -/
 theorem vertexLeftQ_preIntegrandD_T0T1V_hardMap' (a : Bool) (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)} (hres : ∀ e, t₁.res e = none)
     (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
     (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
@@ -553,7 +553,7 @@ theorem vertexLeftQ_preIntegrandD_T0T1V_hardMap' (a : Bool) (f : Fin th.nf)
               (vertexLeftQDenLines a f j)) η) / 2) := by
   cases a
   · letI : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeft f) t₂) := ‹Unique (GE.FreeLoop t₂)›
-    exact vertexLeft_preIntegrandD_T0T1V_hardMap' f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ η d m
-  · exact antiVertexLeft_preIntegrandD_T0T1V_hardMap' f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ η d m
+    exact vertexLeft_preIntegrandD_T0T1V_hardMap' (hres := hres) f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ η d m
+  · exact antiVertexLeft_preIntegrandD_T0T1V_hardMap' (hres := hres) f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn dir lsq ℓ η d m
 
 end DISFact

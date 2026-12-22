@@ -155,7 +155,7 @@ theorem antiVertexLeftS2_eq_form (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLe
 ([R.15a.3.p3.h5zz14], [R.15a.3.p3.h5zz16] antiquark forms): `F − G` is
 `Σσ colour · target · (S₁ − S₂/2) · γ⁺[σ 0, σ 1]` with `antiVertexLeftS1`, `antiVertexLeftS2`. -/
 theorem antiVertexLeft_preIntegrandD_sub (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)} (hres : ∀ e, t₁.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (hx : H.extra = false) (η : ℝ) (d c₁ c₂ : ℂ)
@@ -179,7 +179,7 @@ theorem antiVertexLeft_preIntegrandD_sub (f : Fin th.nf)
                 (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 0) (σ 0).1)
                 (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1)) := by
   rw [antiVertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c₁ k₁ hins₁ h8₁ h7₁ hg₁,
-    antiVertexLeft_preIntegrandD_T0T1V_scalar f hb hpdf h₀ h₁ h₂ H hx η d c₂ k₂ hins₁ hins₂ h8₂ h7₂ hg₂,
+    antiVertexLeft_preIntegrandD_T0T1V_scalar (hres := hres) f hb hpdf h₀ h₁ h₂ H hx η d c₂ k₂ hins₁ hins₂ h8₂ h7₂ hg₂,
     ← mul_sub, ← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   have hD : GE.D4.γ = DiracModel4.γ := rfl

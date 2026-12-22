@@ -410,7 +410,7 @@ theorem vertexLeft_preIntegrandD_T1V_S1 {th : QCDTheory} (f : Fin th.nf)
 /-- **[R.15a.3.p3.A6.2] `T₀T₁V` pre-integrand, `S₂ / 2` factored out of the σ sum**
 ([R.15a.3.p3.h5zz16], [R.15a.3.p3.h5zz18]), with the same σ sum as `vertexLeft_preIntegrandD_T1V_S1`. -/
 theorem vertexLeft_preIntegrandD_T0T1V_S2 {th : QCDTheory} (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)} (hres : ∀ e, t₁.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
@@ -428,7 +428,7 @@ theorem vertexLeft_preIntegrandD_T0T1V_S2 {th : QCDTheory} (f : Fin th.nf)
               (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
               (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) *
         (vertexLeftS2 f t₂.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2) := by
-  rw [vertexLeft_preIntegrandD_T0T1V_scalar f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hins₂ h5 h7 hg,
+  rw [vertexLeft_preIntegrandD_T0T1V_scalar (hres := hres) f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hins₂ h5 h7 hg,
     mul_assoc _ _ (vertexLeftS2 f t₂.factorTerm H η d c k (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2), Finset.sum_mul,
     ← sub_eq_zero, ← mul_sub, ← Finset.sum_sub_distrib]
   refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun σ _ => ?_)

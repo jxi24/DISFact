@@ -418,11 +418,12 @@ theorem openChain_of_pairProj_ne_nil {Γ : CutGraph nf} (t : GE.Term Γ) (h : t.
 dim-reg value [GE.15d] `0` (B54). -/
 theorem termEvalDBare_of_preIntegrandD_eq_zero {Γ : CutGraph nf} (D : DimReg) (t : GE.Term Γ)
     (htree : GE.hardShape t.route = .tree)
-    (h0 : ∀ H η d, GE.preIntegrandD t H η d = 0) (ε : ℂ) :
+    (hr : ∀ r H η d, GE.preIntegrandD (t.withRes r) H η d = 0) (ε : ℂ) :
     GE.termEvalDBare D t ε = 0 := by
+  have h0 : ∀ H η d, GE.preIntegrandD t H η d = 0 := hr t.res
   unfold GE.termEvalDBare
   split_ifs
-  · rfl
+  · exact GE.struckValueD_eq_zero_of_preIntegrandD t hr ε
   · rw [htree]
     simp only [GE.termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
     rw [tendsto_const_nhds.limUnder_eq, mul_zero]

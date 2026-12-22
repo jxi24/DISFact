@@ -49,7 +49,12 @@ theorem selfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
   exact
-  { wf :=
+  { no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+      (l := (5 : Fin 12)) (l' := (7 : Fin 12)) (m := (4 : Fin 12)) (by simp)
+      (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+      rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+      (by simp [CutGraph.LegVertexOK])
+    wf :=
       { no_external := by intro h; fin_cases h <;> simp
         dual := by intro h; fin_cases h <;> rfl
         no_target_selfloop := by intro h; fin_cases h <;> simp
@@ -91,7 +96,12 @@ theorem selfEnergyCutRight_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
   exact
-  { wf :=
+  { no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+      (l := (5 : Fin 12)) (l' := (7 : Fin 12)) (m := (4 : Fin 12)) (by simp)
+      (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+      rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+      (by simp [CutGraph.LegVertexOK])
+    wf :=
       { no_external := by intro h; fin_cases h <;> simp
         dual := by intro h; fin_cases h <;> rfl
         no_target_selfloop := by intro h; fin_cases h <;> simp
@@ -641,7 +651,10 @@ theorem antiSelfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     selfEnergyCutLeft_mem_disGraphs f : (selfEnergyCutLeft f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  refine ⟨{ h.1 with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.1.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -668,7 +681,10 @@ theorem antiSelfEnergyCutRight_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     selfEnergyCutRight_mem_disGraphs f : (selfEnergyCutRight f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  refine ⟨{ h.1 with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.1.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -783,27 +799,6 @@ theorem onShellInsertion_antiSelfEnergyCutRight (f : Fin nf) (t : Term (antiSelf
     simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource,
       VertexKind.photonFlavor] at e3 e4 p4 p6 p7
     omega
-
-/-- **[R.15a.3.p3.h6p] The cut-line self-energy graphs contribute `0`** (B85 option (a), as
-[R.15a.3.p2h.h2]): for any labelling `G.relabel σV σH` of one of the four cut-line self-energy
-skeletons [R.15a.3.p3.h6a], [R.15a.3.p3.h6b], [R.15a.3.p3.h6m], [R.15a.3.p3.h6n], every term is an
-on-shell insertion [GE.E27b] ([R.15a.3.p3.h6o1]–[R.15a.3.p3.h6o4], [R.15a.3.p2i.h3]), so the graph
-and its region terms evaluate to `0`. -/
-theorem evalD_disExpr_and_regions_cutSelfEnergy {th : QCDTheory}
-    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {f : Fin th.nf} {G : CutGraph th.nf}
-    (hG : G = selfEnergyCutLeft f ∨ G = selfEnergyCutRight f ∨ G = antiSelfEnergyCutLeft f ∨
-      G = antiSelfEnergyCutRight f)
-    (σV : Equiv.Perm (Fin G.g.nV)) (σH : Equiv.Perm (Fin G.g.nH))
-    (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
-    evalD radialDimReg (disExpr th ct T (G.relabel σV σH) i x Q μr) ε = 0 ∧
-      (∑ A, evalD radialDimReg (regionTermExpr th ct T (G.relabel σV σH) i x Q μr A) ε) = 0 := by
-  refine evalD_disExpr_and_regions_of_onShellInsertion ct T i x Q μr ε fun R _ => ?_
-  rw [onShellInsertion_unrelabel]
-  rcases hG with rfl | rfl | rfl | rfl
-  · exact onShellInsertion_selfEnergyCutLeft f _
-  · exact onShellInsertion_selfEnergyCutRight f _
-  · exact onShellInsertion_antiSelfEnergyCutLeft f _
-  · exact onShellInsertion_antiSelfEnergyCutRight f _
 
 end CtGraphs
 

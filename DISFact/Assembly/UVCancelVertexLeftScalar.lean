@@ -286,7 +286,7 @@ theorem vertexLeft_preIntegrandD_T0T1V_scalar (f : Fin th.nf)
     (hins₁ : ∀ h, t₁.ins h = 1) (hins : ∀ h, t₂.ins h = 1) (h5 : GE.ltCoeff t₂.factorTerm H.dir 5 = 0)
     (h7 : GE.ltCoeff t₂.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t₂.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k)))]) :
+          .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k)))]) (hres : ∀ e, t₁.res e = none) :
     GE.preIntegrandD t₂ H η d =
       1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
           (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
@@ -306,7 +306,7 @@ theorem vertexLeft_preIntegrandD_T0T1V_scalar (f : Fin th.nf)
               ((1 / 2 : ℂ) • GE.D4.γ (GE.cvec ⟨0, 1, 0⟩))
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) := by
-  rw [vertexLeft_preIntegrandD_trace f hb hpdf h₀ h₁ h₂ H η d, Finset.mul_sum, Finset.mul_sum]
+  rw [vertexLeft_preIntegrandD_trace (hres := hres) f hb hpdf h₀ h₁ h₂ H η d, Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [vertexLeft_pairHardMatD_T0T1V f t₂.factorTerm H hx η d c k hins h5 h7 hg,
     vertexLeft_pairHardMatD_T0T1V_momenta f t₂.factorTerm H hx η d c k hins h5 h7 hg,
@@ -325,7 +325,7 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_scalar (f : Fin th.nf)
     (hins₁ : ∀ h, t₁.ins h = 1) (hins : ∀ h, t₂.ins h = 1) (h8 : GE.ltCoeff t₂.factorTerm H.dir 8 = 0)
     (h7 : GE.ltCoeff t₂.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t₂.factorTerm H η 4 = [(c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
-          .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k)))]) :
+          .lin (GE.fsmul (-1) (GE.momLine t₂.factorTerm H 4 k)))]) (hres : ∀ e, t₁.res e = none) :
     GE.preIntegrandD t₂ H η d =
       1 / ((Nat.factorial (CtGraphs.vertexLeftQ true f).g.nV : ℂ) *
           (Nat.factorial (CtGraphs.vertexLeftQ true f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
@@ -346,7 +346,7 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_scalar (f : Fin th.nf)
                 (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 0) (σ 0).1)
                 (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1)) := by
   have hO := vertexLeftQ_outer_T0T1V true f t₁ H.loops η hins₁
-  rw [vertexLeftQ_preIntegrandD_trace true f hb hpdf h₀ h₁ h₂ H η d, Finset.mul_sum, Finset.mul_sum]
+  rw [vertexLeftQ_preIntegrandD_trace (hres := hres) true f hb hpdf h₀ h₁ h₂ H η d, Finset.mul_sum, Finset.mul_sum]
   simp only [Bool.cond_true] at hO ⊢
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [antiVertexLeft_pairHardMatD_T0T1V f t₂.factorTerm H hx η d c k hins h8 h7 hg,
@@ -415,7 +415,7 @@ noncomputable def vertexLeftS2 (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft
 colour and target factors and the target matrix element of `γ⁺`; their difference is
 `Σσ colour · target · (S₁ − S₂/2) · γ⁺[σ 1, σ 0]` ([R.15a.3.p3.h5zz17], [R.15a.3.p3.h5zz18]). -/
 theorem vertexLeft_preIntegrandD_sub (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)} (hres : ∀ e, t₁.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c₁ c₂ : ℂ)
@@ -439,7 +439,7 @@ theorem vertexLeft_preIntegrandD_sub (f : Fin th.nf)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) := by
   rw [vertexLeft_preIntegrandD_T1V_scalar f hb hpdf h₀ h₁ h₂ H η d c₁ k₁ hins₁ h5₁ h7₁ hg₁,
-    vertexLeft_preIntegrandD_T0T1V_scalar f hb hpdf h₀ h₁ h₂ H hx η d c₂ k₂ hins₁ hins₂ h5₂ h7₂ hg₂,
+    vertexLeft_preIntegrandD_T0T1V_scalar (hres := hres) f hb hpdf h₀ h₁ h₂ H hx η d c₂ k₂ hins₁ hins₂ h5₂ h7₂ hg₂,
     ← mul_sub, ← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun σ _ => ?_
   have hD : GE.D4.γ = DiracModel4.γ := rfl

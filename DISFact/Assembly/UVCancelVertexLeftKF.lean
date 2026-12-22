@@ -358,7 +358,7 @@ theorem vertexLeft_preIntegrandD_T1V_hardMap (f : Fin th.nf)
 `vertexLeft_preIntegrandD_T1V_hardMap`): `preIntegrandD t₂ = K · (∑σ …)(m = 0) · (C a · N₂ₖ).eval m
 / ∏ den / 2`, with the same σ sum (of `t₁`) evaluated on the hard-cut fibre of `t₂`. -/
 theorem vertexLeft_preIntegrandD_T0T1V_hardMap (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)} (hres : ∀ e, t₁.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (hgn : t₀.gnum 4 ≠ .kGluon)
@@ -423,7 +423,7 @@ theorem vertexLeft_preIntegrandD_T0T1V_hardMap (f : Fin th.nf)
     rw [hsh m 4, dot_wilsonDir_lcNeg_minusShift]
   have hT := fun σ =>
     vertexLeft_targetFactor_hardMap_of f t₁ t₂ htc0 hc0 hc1 hv dir lsq ℓ hk hi hfree hlsub σ m
-  have hP := vertexLeft_preIntegrandD_T0T1V_S2 f hb hpdf h₀ h₁ h₂
+  have hP := vertexLeft_preIntegrandD_T0T1V_S2 (hres := hres) f hb hpdf h₀ h₁ h₂
     ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ rfl η d _ _ hins₁ hins₂ h5 h7
     (vertexLeft_gluonTermsD_line34_factorTerm f h₂ hgn
       ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, false⟩ η)

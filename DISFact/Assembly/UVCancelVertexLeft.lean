@@ -595,12 +595,13 @@ without projection, [R.15a.3.p3.h5s]): the vertex lines [GE.E23] (they read only
 and the gluon choice) and the quark lines [GE.E22] of the chain half-edges other than the line
 `3`–`1` agree: `0`, `5`, `7`, `10` on `vertexLeft`, `1`, `3`, `8`, `11` on the antiquark graph
 (lines `0`–`3`, `1`–`4`, `4`–`2`, `2`–`0`). Only the line `3`–`1` and the gluon terms of the line
-`3`–`4` see `k̂` in `T₀T₁V` ([R.15a.3.p3.h5v]). -/
+`3`–`4` see `k̂` in `T₀T₁V` ([R.15a.3.p3.h5v]). Old → new after #211: hypothesis `hres` (no residue
+rule on `t₁`, the `.num` branch of [GE.E22]). -/
 theorem vertexLeftQ_common_factors (a : Bool) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
     (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) :
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (hres : ∀ e, t₁.res e = none) :
     (∀ pm ch v, GE.vertexLineD t₂ pm ch v = GE.vertexLineD t₁ pm ch v) ∧
       ∀ ho ∈ (cond a {1, 3, 8, 11} {0, 5, 7, 10} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH)),
         GE.quarkLineD t₂ H η ho = GE.quarkLineD t₁ H η ho := by
@@ -608,7 +609,7 @@ theorem vertexLeftQ_common_factors (a : Bool) (f : Fin th.nf)
   refine ⟨fun pm ch v => by rw [e]; rfl, fun ho hho => ?_⟩
   cases a <;>
   · simp only [Bool.cond_true, Bool.cond_false, Finset.mem_insert, Finset.mem_singleton] at hho
-    rcases hho with rfl | rfl | rfl | rfl <;> rw [e] <;> rfl
+    rcases hho with rfl | rfl | rfl | rfl <;> rw [e] <;> simp only [GE.quarkLineD, hres] <;> rfl
 
 /-- **[R.15a.3.p3.h5w]** [R.15a.3.p3.h5w] at `a = false` (wrapper until the consumers use
 `vertexLeftQ`). -/
@@ -639,10 +640,10 @@ theorem vertexLeft_pairHardLineD (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLe
 theorem vertexLeft_common_factors (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) :
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (hres : ∀ e, t₁.res e = none) :
     (∀ pm ch v, GE.vertexLineD t₂ pm ch v = GE.vertexLineD t₁ pm ch v) ∧
       ∀ ho ∈ ({0, 5, 7, 10} : Finset (Fin 12)),
         GE.quarkLineD t₂ H η ho = GE.quarkLineD t₁ H η ho :=
-  vertexLeftQ_common_factors false f hb h₀ h₁ h₂ H η
+  vertexLeftQ_common_factors (hres := hres) false f hb h₀ h₁ h₂ H η
 
 end DISFact

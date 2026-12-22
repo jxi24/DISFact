@@ -134,7 +134,7 @@ theorem vertexLeftQ_preIntegrandD_trace (a : Bool) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (d : ℂ) :
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (η : ℝ) (d : ℂ) (hres : ∀ e, t₁.res e = none) :
     GE.preIntegrandD t₂ H η d =
       1 / ((Nat.factorial (CtGraphs.vertexLeftQ a f).g.nV : ℂ) *
           (Nat.factorial (CtGraphs.vertexLeftQ a f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
@@ -177,8 +177,10 @@ theorem vertexLeftQ_preIntegrandD_trace (a : Bool) (f : Fin th.nf)
         (by rw [h10, h03]; simp) (by rw [h10]; simp) (by rw [h03]; simp) (by rw [h10]; simp)
         (by rw [h03]; simp)
       rw [h10, h03] at hs
-      have q10 : GE.quarkLineMat t₂ H.loops η 10 = GE.quarkLineMat t₁ H.loops η 10 := by rw [e]; rfl
-      have q0 : GE.quarkLineMat t₂ H.loops η 0 = GE.quarkLineMat t₁ H.loops η 0 := by rw [e]; rfl
+      have q10 : GE.quarkLineMat t₂ H.loops η 10 = GE.quarkLineMat t₁ H.loops η 10 := by
+        rw [e]; simp only [GE.quarkLineMat, hres] <;> rfl
+      have q0 : GE.quarkLineMat t₂ H.loops η 0 = GE.quarkLineMat t₁ H.loops η 0 := by
+        rw [e]; simp only [GE.quarkLineMat, hres] <;> rfl
       rw [hs, q10, q0]
     simp only [Bool.cond_false, List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton, hkf,
       CtGraphs.colorFactorD_factorTerm, Matrix.cons_val_zero, C1, C2, hS]
@@ -196,8 +198,10 @@ theorem vertexLeftQ_preIntegrandD_trace (a : Bool) (f : Fin th.nf)
         (by rw [h10, h03]; simp) (by rw [h03]; simp) (by rw [h10]; simp) (by rw [h03]; simp)
         (by rw [h10]; simp)
       rw [h10, h03] at hs
-      have q3 : GE.quarkLineMat t₂ H.loops η 3 = GE.quarkLineMat t₁ H.loops η 3 := by rw [e]; rfl
-      have q1 : GE.quarkLineMat t₂ H.loops η 1 = GE.quarkLineMat t₁ H.loops η 1 := by rw [e]; rfl
+      have q3 : GE.quarkLineMat t₂ H.loops η 3 = GE.quarkLineMat t₁ H.loops η 3 := by
+        rw [e]; simp only [GE.quarkLineMat, hres] <;> rfl
+      have q1 : GE.quarkLineMat t₂ H.loops η 1 = GE.quarkLineMat t₁ H.loops η 1 := by
+        rw [e]; simp only [GE.quarkLineMat, hres] <;> rfl
       rw [hs, q3, q1]
     simp only [Bool.cond_true, List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton, hkf,
       CtGraphs.colorFactorD_factorTerm, Matrix.cons_val_one, Matrix.cons_val_zero, C1, C2, hS]
@@ -208,7 +212,7 @@ theorem vertexLeftQ_preIntegrandD_trace (a : Bool) (f : Fin th.nf)
 theorem vertexLeft_preIntegrandD_trace (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d : ℂ) :
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d : ℂ) (hres : ∀ e, t₁.res e = none) :
     GE.preIntegrandD t₂ H η d =
       1 / ((Nat.factorial (CtGraphs.vertexLeft f).g.nV : ℂ) *
           (Nat.factorial (CtGraphs.vertexLeft f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
@@ -227,7 +231,7 @@ theorem vertexLeft_preIntegrandD_trace (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Te
                   GE.quarkLineMat t₁ H.loops η 0)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
                 (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)) :=
-  vertexLeftQ_preIntegrandD_trace false f hb hpdf h₀ h₁ h₂ H η d
+  vertexLeftQ_preIntegrandD_trace (hres := hres) false f hb hpdf h₀ h₁ h₂ H η d
 
 /-- **[R.15a.3.p3.h5z7] Gluon terms of an uncut K-gluon line marked at `pair h`** ([GE.E23a]): the
 single term `s/(n·(−k)) · (n^μ, −k̸)`, `k` the propagator momentum of the line of `h`

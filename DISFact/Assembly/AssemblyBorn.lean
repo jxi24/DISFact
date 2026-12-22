@@ -341,6 +341,7 @@ open _root_.DISFact.GE in
 cut slash. The two photon vertices contribute the same charge squared in either orientation. -/
 theorem bornHandbag_pairHardMatD (f : Fin nf) (t : Term (handbag f)) (u : Term (antiHandbagB f))
     (ht : t.ins = fun _ => 1) (hu : u.ins = fun _ => 1)
+    (htr : ∀ e, t.res e = none) (hur : ∀ e, u.res e = none)
     (H : HardSplit (handbag f)) (A : HardSplit (antiHandbagB f))
     (hH : H.dir = 0) (hA : A.dir = 0) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (μT : Fin 6 → Fin 4) :
@@ -359,7 +360,7 @@ theorem bornHandbag_pairHardMatD (f : Fin nf) (t : Term (handbag f)) (u : Term (
       List.finRange_succ, FieldKind.dual]
   constructor <;> cases pm <;>
     simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hg, hga, chainElemsD,
-      quarkLineD, vertexLineD, ctVertexLineD, ht, hu, matLine, fone, fmul, fsmul, momLine, hl, hla,
+      quarkLineD, vertexLineD, ctVertexLineD, ht, hu, htr, hur, matLine, fone, fmul, fsmul, momLine, hl, hla,
       Canon.isCut, FieldKind.dual, findField, Model.SM.lineRule, hList, List.finRange_succ,
       Chain.sideConj] <;>
     first
@@ -453,6 +454,7 @@ open _root_.DISFact.GE in
 hard matrix with `γ⁻/2` and the target with `γ⁺/2` in the Collins index order for that parton. -/
 theorem bornHandbag_preIntegrandPPT (f : Fin nf) (t : Term (handbag f)) (u : Term (antiHandbagB f))
     (ht : t.ins = fun _ => 1) (hu : u.ins = fun _ => 1)
+    (htr : ∀ e, t.res e = none) (hur : ∀ e, u.res e = none)
     (htp : t.pairProj = [.quark 0 1]) (hup : u.pairProj = [.quark 0 1])
     (H : HardSplit (handbag f)) (A : HardSplit (antiHandbagB f))
     (hH : H.dir = 0) (hA : A.dir = 0) (η : ℝ) (d : ℂ) :
@@ -477,7 +479,7 @@ theorem bornHandbag_preIntegrandPPT (f : Fin nf) (t : Term (handbag f)) (u : Ter
           (bornTrace u.factorTerm.kin (u.factorTerm.propMom 2 A.loops) *
             gp (spin4 (FieldKind.antiquark f) (σ 0).1) (spin4 (FieldKind.quark f) (σ 1).1)) := by
   intro gp bornMatrix bornTrace label
-  have hm pm μT := bornHandbag_pairHardMatD f t.factorTerm u.factorTerm ht hu H A hH hA η d pm μT
+  have hm pm μT := bornHandbag_pairHardMatD f t.factorTerm u.factorTerm ht hu htr hur H A hH hA η d pm μT
   have hcl : closedFermionLoops (Γ := handbag f) = 0 := by
     simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
@@ -747,6 +749,7 @@ Born photon trace times the Collins tree density ([P4.h7.h15], [P4.h7.h19]), whe
 target leg carries the momentum of the left one. -/
 theorem bornHandbag_preIntegrandPPT_density (f : Fin nf) (t : Term (handbag f))
     (u : Term (antiHandbagB f)) (ht : t.ins = fun _ => 1) (hu : u.ins = fun _ => 1)
+    (htr : ∀ e, t.res e = none) (hur : ∀ e, u.res e = none)
     (htp : t.pairProj = [.quark 0 1]) (hup : u.pairProj = [.quark 0 1])
     (htb : t.blobMap = none) (hub : u.blobMap = none)
     (H : HardSplit (handbag f)) (A : HardSplit (antiHandbagB f))
@@ -768,7 +771,7 @@ theorem bornHandbag_preIntegrandPPT_density (f : Fin nf) (t : Term (handbag f))
     preIntegrandPPT u A η d [1, 5, 3] 0 = label *
       (bornTrace u.factorTerm.kin (u.factorTerm.propMom 2 A.loops) *
         u.kin.T.treeAntiquarkDensity f (u.vertexMom 0 A.loops)) := by
-  have h := bornHandbag_preIntegrandPPT f t u ht hu htp hup H A hH hA η d
+  have h := bornHandbag_preIntegrandPPT f t u ht hu htr hur htp hup H A hH hA η d
   obtain ⟨s1, s2⟩ := sum_bornHandbag_collins f t u t.factorTerm u.factorTerm htb hub H.loops A.loops
     ht1 hu1
   have hg : D4.γ (cvec ⟨0, 1, 0⟩) = gammaPlus := gamma_cvec_n_eq_gammaPlus

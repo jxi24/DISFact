@@ -53,7 +53,12 @@ theorem vertexLeft_mem_disGraphs (f : Fin nf) : vertexLeft f ∈ disGraphs nf 2 
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
   exact
-  { wf :=
+  { no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+      (l := (2 : Fin 12)) (l' := (7 : Fin 12)) (m := (4 : Fin 12)) (by simp)
+      (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+      rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+      (by simp [CutGraph.LegVertexOK])
+    wf :=
       { no_external := by intro h; fin_cases h <;> simp
         dual := by intro h; fin_cases h <;> rfl
         no_target_selfloop := by intro h; fin_cases h <;> simp
@@ -87,9 +92,10 @@ theorem vertexLeft_mem_disGraphs (f : Fin nf) : vertexLeft f ∈ disGraphs nf 2 
       · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 2, rfl, rfl⟩⟩
       · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 8, rfl, rfl⟩⟩ }
 
-/-- **[R.15a.3.p3.h4u]** The left self-energy handbag is a DIS cut graph with `gPower = 2`. -/
-theorem selfEnergyLeft_mem_disGraphs (f : Fin nf) : selfEnergyLeft f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+/-- **[R.15a.3.p3.h4u]** The left self-energy handbag satisfies `IsDISBase` with `gPower = 2`
+(old → new after #211: not a DIS graph under Q-TLEG, a correction on a target leg). -/
+theorem selfEnergyLeft_isDISBase (f : Fin nf) :
+    (selfEnergyLeft f).IsDISBase ∧ (selfEnergyLeft f).g.gPower = 2 := by
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
   exact
   { wf :=
@@ -163,7 +169,12 @@ theorem vertexRight_mem_disGraphs (f : Fin nf) : vertexRight f ∈ disGraphs nf 
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
   exact
-  { wf :=
+  { no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+      (l := (3 : Fin 12)) (l' := (8 : Fin 12)) (m := (4 : Fin 12)) (by simp)
+      (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+      rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+      (by simp [CutGraph.LegVertexOK])
+    wf :=
       { no_external := by intro h; fin_cases h <;> simp
         dual := by intro h; fin_cases h <;> rfl
         no_target_selfloop := by intro h; fin_cases h <;> simp
@@ -197,9 +208,10 @@ theorem vertexRight_mem_disGraphs (f : Fin nf) : vertexRight f ∈ disGraphs nf 
       · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 3, rfl, rfl⟩⟩
       · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 7, rfl, rfl⟩⟩ }
 
-/-- **[R.15a.3.p3.h4y]** The right self-energy handbag is a DIS cut graph with `gPower = 2`. -/
-theorem selfEnergyRight_mem_disGraphs (f : Fin nf) : selfEnergyRight f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+/-- **[R.15a.3.p3.h4y]** The right self-energy handbag satisfies `IsDISBase` with `gPower = 2`
+(old → new after #211: not a DIS graph under Q-TLEG, a correction on a target leg). -/
+theorem selfEnergyRight_isDISBase (f : Fin nf) :
+    (selfEnergyRight f).IsDISBase ∧ (selfEnergyRight f).g.gPower = 2 := by
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]⟩
   exact
   { wf :=
@@ -267,7 +279,10 @@ theorem antiVertexLeft_mem_disGraphs (f : Fin nf) : antiVertexLeft f ∈ disGrap
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     vertexLeft_mem_disGraphs f : (vertexLeft f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  refine ⟨{ h.1 with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.1.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -287,12 +302,11 @@ theorem antiVertexLeft_mem_disGraphs (f : Fin nf) : antiVertexLeft f ∈ disGrap
   · intro i _
     fin_cases i <;> trivial
 
-/-- **[R.15a.3.p3.h4z6]** The antiquark-flow graph [R.15a.3.p3.h4z2] is a DIS cut graph with `gPower
-= 2`. -/
-theorem antiSelfEnergyLeft_mem_disGraphs (f : Fin nf) : antiSelfEnergyLeft f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
-    selfEnergyLeft_mem_disGraphs f : (selfEnergyLeft f).IsDIS ∧ _)
+/-- **[R.15a.3.p3.h4z6]** The antiquark-flow graph [R.15a.3.p3.h4z2] satisfies `IsDISBase` with `gPower = 2`
+(old → new after #211: not a DIS graph under Q-TLEG). -/
+theorem antiSelfEnergyLeft_isDISBase (f : Fin nf) :
+    (antiSelfEnergyLeft f).IsDISBase ∧ (antiSelfEnergyLeft f).g.gPower = 2 := by
+  have h := selfEnergyLeft_isDISBase f
   refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
@@ -319,7 +333,10 @@ theorem antiVertexRight_mem_disGraphs (f : Fin nf) : antiVertexRight f ∈ disGr
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     vertexRight_mem_disGraphs f : (vertexRight f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  refine ⟨{ h.1 with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.1.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -339,13 +356,11 @@ theorem antiVertexRight_mem_disGraphs (f : Fin nf) : antiVertexRight f ∈ disGr
   · intro i _
     fin_cases i <;> trivial
 
-/-- **[R.15a.3.p3.h4z8]** The antiquark-flow graph [R.15a.3.p3.h4z4] is a DIS cut graph with `gPower
-= 2`. -/
-theorem antiSelfEnergyRight_mem_disGraphs (f : Fin nf) :
-    antiSelfEnergyRight f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
-    selfEnergyRight_mem_disGraphs f : (selfEnergyRight f).IsDIS ∧ _)
+/-- **[R.15a.3.p3.h4z8]** The antiquark-flow graph [R.15a.3.p3.h4z4] satisfies `IsDISBase` with `gPower = 2`
+(old → new after #211: not a DIS graph under Q-TLEG). -/
+theorem antiSelfEnergyRight_isDISBase (f : Fin nf) :
+    (antiSelfEnergyRight f).IsDISBase ∧ (antiSelfEnergyRight f).g.gPower = 2 := by
+  have h := selfEnergyRight_isDISBase f
   refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp

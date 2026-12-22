@@ -80,4 +80,26 @@ theorem sum_filter_keep_filter (S : Finset (CutGraph nf)) (P : CutGraph nf → P
       ∑ Γ ∈ S.filter P, if Keep Γ then V Γ else 0 := by
   rw [Finset.filter_comm, Finset.sum_filter]
 
+/-- **[R.15a.3.struck] Struck-line class** (restatement of [R.15a.3.p2]/[R.15a.3.p3], B95 (A) and
+Q-TLEG, project lead 2026-12-22): every target leg ends at a current vertex `.current f`. At
+`gPower = 2` these are the graphs whose correction sits on the line between the two currents: the
+struck-line self-energy (all cuts) and the cut-line `ctQuark` graphs. A vertex or rung graph has a
+target leg at a `qqg` vertex, a `ctCurrent` graph one at the `ctCurrent` vertex. -/
+def StruckClass (Γ : CutGraph nf) : Prop :=
+  ∀ h, Γ.g.kind (Γ.g.vtx h) = .target → ∃ f, Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .current f
+
+/-- **[R.15a.3.struck.h1]** `StruckClass` is decidable (classically). -/
+noncomputable instance : DecidablePred (StruckClass (nf := nf)) := Classical.decPred _
+
+/-- **[R.15a.3.struck.h2]** The `ctCurrent` handbags are not in the struck-line class. -/
+theorem ctCurrent_not_struckClass (f : Fin nf) : ¬ StruckClass (CtGraphs.ctCurrentLeft f) ∧
+    ¬ StruckClass (CtGraphs.ctCurrentRight f) := by
+  constructor
+  · intro h
+    obtain ⟨g, hg⟩ := h (0 : Fin 6) rfl
+    simp at hg
+  · intro h
+    obtain ⟨g, hg⟩ := h (1 : Fin 6) rfl
+    simp at hg
+
 end DISFact

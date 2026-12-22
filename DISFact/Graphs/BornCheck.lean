@@ -59,7 +59,10 @@ private abbrev antiHandbag {nf : ℕ} (f : Fin nf) : CutGraph nf :=
 theorem antiHandbag_mem_disGraphs {nf : ℕ} (f : Fin nf) : antiHandbag f ∈ disGraphs nf 0 := by
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := handbag_isDIS f
-  refine ⟨{ h with wf := ?_, cut_ok := ?_ }, handbag_gPower f⟩
+  refine ⟨{ h with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, handbag_gPower f⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl

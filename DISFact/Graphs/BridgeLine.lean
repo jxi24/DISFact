@@ -127,7 +127,7 @@ theorem fval0_quarkLineD (x : ℕ → Fin 4 → ℂ) (t : Term Γ) {H : HardSpli
   simp only [quarkLineD, quarkLineMat]
   rw [fval0_fmul, fval0_fmul, fval0_matLine, fval0_matLine, mul_assoc]
   congr 2
-  split_ifs <;>
+  rcases t.res ho with _ | _ | _ | g <;> dsimp only <;> split_ifs <;>
     simp [fval0_fone, fval0_momLine, fval0_fsmul, sqD_dir_zero t hd, rules_γ]
 
 /-- **[R.15c.1.h157]** The same for the terms without `l̸_T` (the filter of [R.15c.1.h150]). -/

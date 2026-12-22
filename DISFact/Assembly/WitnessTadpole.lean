@@ -85,52 +85,6 @@ theorem preIntegrandD_eq_zero_of_gluonic (t : Term Γ) (hpdf : t.kin.pdf = none)
   · rw [preIntegrandD_eq_preIntegrandMCD t hpdf (openChain_eq_none_of_ghost t v hv)]
     exact preIntegrandMCD_eq_zero_of_ghost t v hv H η d
 
-/-- **[P5.V.d2]** The limit of the zero function. -/
-theorem limUnder_zero_fun {α : Type*} (F : Filter α) [F.NeBot] :
-    limUnder F (fun _ => (0 : ℂ)) = 0 :=
-  tendsto_const_nhds.limUnder_eq
-
-/-- **[P5.V.d2]** The compensator input [GE.E30a] vanishes with the `d`-dimensional
-pre-integrand. -/
-theorem uvBarInput_eq_zero_of_preIntegrandD (t : Term Γ)
-    (h0 : ∀ H η d, preIntegrandD t H η d = 0) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) :
-    uvBarInput t u ℓ = fun _ _ => 0 := by
-  funext ε tt
-  simp only [uvBarInput, uvBarShell, uvBarPoint, h0, mul_zero, LF.minusValue_zero,
-    intervalIntegral.integral_zero, sub_zero]
-  exact limUnder_zero_fun _
-
-/-- **[P5.V.d2]** The ray input [GE.E30] vanishes with the four-dimensional pre-integrand. -/
-theorem uvRayInput_eq_zero_of_preIntegrand (t : Term Γ)
-    (h0 : ∀ L η, preIntegrand t L η = 0) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) :
-    uvRayInput t u ℓ = fun _ => 0 := by
-  funext v
-  simp only [uvRayInput, termEvalAt, h0, mul_zero, LF.minusValue_zero]
-  exact limUnder_zero_fun _
-
-/-- **[P5.V.d2]** A term whose pre-integrands vanish in four and in `d` dimensions has [GE.14]
-value `0`, whatever its `uvSub` entries (each subtraction [G.35s.d9] of the zero integrand is
-`0`). -/
-theorem termEval_eq_zero_of_preIntegrand_of_preIntegrandD (t : Term Γ)
-    (h0 : ∀ L η, preIntegrand t L η = 0)
-    (h0D : t.kin.pdf = none → ∀ H η d, preIntegrandD t H η d = 0) : termEval t = 0 := by
-  funext ℓ
-  simp only [termEval, Pi.zero_apply]
-  split_ifs with h
-  · rfl
-  · simp only [Bool.or_eq_true, Option.isSome_iff_ne_none, not_or, ne_eq, not_not] at h
-    have hR := uvRayInput_eq_zero_of_preIntegrand t h0
-    have hB := uvBarInput_eq_zero_of_preIntegrandD t (h0D h.1.1.2)
-    have hA : limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t ℓ η) = 0 := by
-      simp only [termEvalAt, h0, mul_zero, LF.minusValue_zero]
-      exact limUnder_zero_fun _
-    have hS : ∀ u : UVSub Γ, uvSubtractionRay (uvRayInput t u.loop ℓ) (uvBarInput t u.loop ℓ)
-        t.kin.μ (ℓ u.loop).2 = 0 := fun u => by
-      have hl : limUnder Filter.atTop (fun _ : ℝ => (0 : ℂ)) = 0 := limUnder_zero_fun _
-      simp [hR, hB, uvSubtractionRay, rayLead, rayLin, rayLog, uvCompensator, uvLogCoeff,
-        uvLead, hl]
-    simp [hA, hS]
-
 /-! ### The tadpole structure of an order-two graph with a `ggg` or ghost vertex -/
 
 /-- **[P5.V.d2]** Two distinct half-edges of species `f` at `v` give multiplicity at least two of
@@ -314,19 +268,6 @@ end GE
 
 variable {th : QCDTheory}
 
-/-- **[P5.V.d2]** The dim-reg value [R.15a.d1a] of a UV subtraction of a term with vanishing
-`d`-dimensional pre-integrand is `0` (radial functional). -/
-theorem uvSubValueD_radial_eq_zero_of_preIntegrandD {Γ : CutGraph th.nf} (t : GE.Term Γ)
-    (h0 : ∀ H η d, GE.preIntegrandD t H η d = 0) (u : Fin Γ.g.loops) (ε : ℂ) :
-    uvSubValueD radialDimReg t u ε = 0 := by
-  have hl : limUnder Filter.atTop (fun _ : ℝ => (0 : ℂ)) = 0 := GE.limUnder_zero_fun _
-  have hS : ∀ μ ε' (x : ℝ), uvSubtraction (fun _ _ => (0 : ℂ)) μ ε' x = 0 := fun μ ε' x => by
-    simp [uvSubtraction, uvCompensator, uvLogCoeff, uvLead, hl]
-  have hI : ∀ s, radialDimReg.integral s 0 (fun _ _ => (0 : ℂ)) = 0 := fun s =>
-    congrFun (DR.splitDR_zero_fun 0) s
-  simp only [uvSubValueD, GE.uvBarInput_eq_zero_of_preIntegrandD t h0, hS, hI,
-    MeasureTheory.integral_zero, mul_zero]
-
 /-- **[P5.V.d2]** A term of a graph with a three-gluon or ghost vertex has vanishing UV-subtracted dim-reg value `termEvalD − termUVValueD` (radial functional).
 The `uvSub` entries contribute `0` as well: their input [GE.E30a] is built from the vanishing
 `d`-dimensional pre-integrand.
@@ -343,11 +284,11 @@ theorem termEvalD_sub_termUVValueD_eq_zero_of_gluonic {Γ : CutGraph th.nf} (t :
       at h1'
     obtain ⟨⟨hpc, hpdf⟩, hct⟩ := h1'
     have hU : termUVValueD (th := th) radialDimReg t ε = 0 := by
-      simp [termUVValueD, hpc, hpdf, hct, uvSubValueD_radial_eq_zero_of_preIntegrandD t
-        (fun H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv hfed H η d)]
+      exact termUVValueD_radial_eq_zero_of_preIntegrandD t (by simp [hpc, hpdf, hct])
+        (fun r H η d => GE.preIntegrandD_eq_zero_of_gluonic (t.withRes r) hpdf v hv hfed H η d) ε
     rw [hU, sub_zero, GE.termEvalD_of_pdfCt_none _ _ hpc]
     exact GE.termEvalDBare_radial_eq_zero t
-      (fun H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv hfed H η d) ε
+      (fun r H η d => GE.preIntegrandD_eq_zero_of_gluonic (t.withRes r) hpdf v hv hfed H η d) ε
 
 /-- **[P5.V.d2]** The witness clause for one forward graph when every supported term of every
 cut has vanishing UV-subtracted dim-reg value and vanishing four-dimensional value. -/
@@ -388,7 +329,8 @@ theorem dimRegContinuity_spacelikeWitness_of_hasCt
     fun s Q t _ => ?_
   have hct : GE.hasCt (Γ := (⟨G, s⟩ : CutGraph th.nf)) = true :=
     List.any_eq_true.mpr ⟨v, List.mem_finRange v, hv⟩
-  refine ⟨fun ε => by simp [termUVValueD, hct], funext fun ℓ => by simp [GE.termEval, hct]⟩
+  refine ⟨fun ε => by simp [termUVValueD, hct], funext fun ℓ => by
+    simp [GE.termEval, hct, GE.struckEval_of_hasCt]⟩
 
 /-- **[P5.V.d2]** The witness clause for a forward graph with a three-gluon or ghost vertex
 (order two with a quark target: the tadpoles of step (a')), given that its supported terms have
@@ -403,12 +345,13 @@ theorem dimRegContinuity_spacelikeWitness_of_gluonic
     (h4 : ∀ (s : Fin G.nV → Bool) (Q : ℝ),
       ∀ t ∈ spacelikeWitnessSupportedTerms f
         (regionRemainderExpr th ren.ct (spacelikeQuarkTarget th.nf f) ⟨G, s⟩ i x Q μr),
-        ∀ L η, GE.preIntegrand t L η = 0) :
+        ∀ r L η, GE.preIntegrand (t.withRes r) L η = 0) :
     DimRegContinuityAt ren (spacelikeQuarkTarget th.nf f) k i x μr G :=
   dimRegContinuity_spacelikeWitness_of_terms_zero ren f k i x μr G fun s Q t ht =>
     ⟨termEvalD_sub_termUVValueD_eq_zero_of_gluonic t v hv hfed,
       GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD t (h4 s Q t ht)
-        fun hpdf H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv hfed H η d⟩
+        fun hpdf r H η d =>
+          GE.preIntegrandD_eq_zero_of_gluonic (t.withRes r) hpdf v hv hfed H η d⟩
 
 /-- **[P5.V.d2]** The witness clause for an order-two tadpole graph: the `g_s`-carrying vertices
 are a quark-gluon vertex `v` and a three-gluon or ghost vertex `u` (`tadpole_structure` gives the
@@ -436,7 +379,8 @@ theorem dimRegContinuity_spacelikeWitness_of_tadpole
     rw [hg] at hd
     rcases hq with hq | hq <;> rw [hq] at hd <;> simp [FieldKind.dual] at hd
   exact dimRegContinuity_spacelikeWitness_of_gluonic ren f k i x μr G u hu hfed
-    fun s Q t ht L η => GE.preIntegrand_eq_zero_of_selfLoop (Γ := ⟨G, s⟩) hD.wf t u hu hsome kk g
+    fun s Q t ht r L η => GE.preIntegrand_eq_zero_of_selfLoop (Γ := ⟨G, s⟩) hD.wf (t.withRes r) u hu
+      hsome kk g
       hk hpk hall hkf ⟨hpe s Q t ht kk hk, hpe s Q t ht _ hpk⟩ L η
 
 end DISFact

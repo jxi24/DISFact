@@ -75,16 +75,17 @@ theorem len_momLine (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) (v : LC) 
 /-- **[R.15c.1.h101]** A quark line [GE.E22] has words of length `≤ 9`. -/
 theorem len_quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     ∀ s ∈ quarkLineD t H η ho, s.2.length ≤ 9 := by
-  have hN : ∀ (b c : Bool) (x : ℂ),
-      ∀ s ∈ (if b then fone else if c then momLine t H (if Γ.side (Γ.g.vtx ho) then ho
-          else Γ.g.pair ho) (t.propMom (if Γ.side (Γ.g.vtx ho) then ho else Γ.g.pair ho) H.loops)
-        else fsmul x (momLine t H ho (t.propMom ho H.loops))), s.2.length ≤ 1 := by
-    intro b c x
-    split_ifs <;> first | exact len_momLine _ _ _ _ |
-      exact len_fsmul (len_momLine _ _ _ _) | simp [fone]
+  have hone : ∀ s ∈ (fone : List (Chain.FTerm (Fin 4 → ℂ))), s.2.length ≤ 1 := by simp [fone]
+  unfold quarkLineD
   intro s hs
-  exact (len_fmul (len_matLine _) (len_fmul (hN _ _ _) (len_matLine _)) s hs).trans
+  refine (len_fmul (len_matLine _) (len_fmul (a := 1) ?_ (len_matLine _)) s hs).trans
     (by norm_num)
+  rcases t.res ho with _ | _ | _ | g <;> dsimp only <;> split_ifs <;>
+    first
+    | exact hone
+    | exact len_momLine _ _ _ _
+    | exact len_fsmul hone
+    | exact len_fsmul (len_momLine _ _ _ _)
 
 /-- **[R.15c.1.h102] Gluon ends with short lines:** a label, or a flat line with words of length
 `≤ 1`. -/

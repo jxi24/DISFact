@@ -4,9 +4,8 @@ import DISFact.Graphs.BridgeGgg
 # The three-gluon Lorentz part in the `d = 4` bridge (B85 (A), [GE.15.g5])
 
 Contraction of `GC_10 · VVV1` with the inner gluon line: the tensor of the gluon terms [GE.E23a]
-at the tree split is the four-dimensional numerator [GE.E10b] (`ξ = 1`, or a cut or marked line;
-at `ξ ≠ 1` the covariant gauge terms differ, B89), and [GE.E24g2] `gggEntryD` is its contraction
-with the vertex.
+at the tree split is the four-dimensional numerator [GE.E10b], for every `ξ` (B89 (A)),
+and [GE.E24g2] `gggEntryD` is its contraction with the vertex.
 -/
 
 namespace DISFact
@@ -179,12 +178,10 @@ theorem transverse_tensor (μ ν : Fin 4) :
     | linear_combination (2 : ℂ) * hi
 
 /-- **[GE.15.g5] The gluon terms [GE.E23a] at the tree split sum to the four-dimensional line
-numerator [GE.E10b]**, on an inner line in Feynman gauge, or cut, or with a K-gluon or transverse
-mark. At `ξ ≠ 1` the unmarked virtual line is excluded: the two gauge terms differ (B89). -/
+numerator [GE.E10b]**, on every inner line and for every gauge parameter `ξ` (B89 (A)). -/
 theorem sum_endTensor_gluonTermsD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.g.nH}
     (ht : Γ.g.kind (Γ.g.vtx h) ≠ .target) (ht' : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target)
-    (hξ : t.kin.gaugeParam = 1 ∨ Canon.isCut Γ h = true ∨ t.gnum h ≠ .feynman ∨
-      t.gnum (Γ.g.pair h) ≠ .feynman) (μ ν : Fin 4) :
+    (μ ν : Fin 4) :
     ((gluonTermsD t ⟨0, L, 0, true⟩ η h).map fun x => endTensor x μ ν).sum =
       gluonLineNum t L η h μ ν := by
   have hsq := sqD_dir_zero t (H := ⟨0, L, 0, true⟩) rfl h
@@ -213,42 +210,9 @@ theorem sum_endTensor_gluonTermsD (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h 
       simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, endTensor, hkl, hkn, hv,
         ← hT]
     case feynman.feynman =>
-      have hξ1 : t.kin.gaugeParam = 1 := by simpa [hc', h1, h2] using hξ
-      simp only [Model.SM.gluonPropNum, hg, hξ1]
-      push_cast
+      simp only [hg]
       ring
     all_goals ring
-
-/-- **[GE.15.g5] The gauge-term mismatch at `ξ ≠ 1`** (B89): on an unmarked virtual inner gluon line
-the gluon terms [GE.E23a] and the four-dimensional numerator [GE.E10b] differ by
-`s (1 − ξ) k_μ k_ν (η_μμ η_νν / k² − 1/(k² ± iη))`, `s = ∓i/(k² ± iη)`: the [GE.E10b] gauge term has
-`k^μ k^ν` where [GE.E23a] has `k_μ k_ν`, and `1/k²` without `iη`. -/
-theorem sum_endTensor_sub_gluonLineNum (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.g.nH}
-    (ht : Γ.g.kind (Γ.g.vtx h) ≠ .target) (ht' : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target)
-    (hc : Canon.isCut Γ h = false) (h1 : t.gnum h = .feynman)
-    (h2 : t.gnum (Γ.g.pair h) = .feynman) (μ ν : Fin 4) :
-    let k := t.propMom h L
-    let den := Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (LC.dot k k : ℂ) η
-    ((gluonTermsD t ⟨0, L, 0, true⟩ η h).map fun x => endTensor x μ ν).sum -
-        gluonLineNum t L η h μ ν =
-      Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) / den * (1 - (t.kin.gaugeParam : ℂ)) *
-        (cvec k μ * cvec k ν) *
-        (DiracModel4.η μ * DiracModel4.η ν / (LC.dot k k : ℂ) - 1 / den) := by
-  have hsq := sqD_dir_zero t (H := ⟨0, L, 0, true⟩) rfl h
-  have hkl (v : LC) (ρ : Fin 4) : ftVecD (momLine t ⟨0, L, 0, true⟩ h v) ρ = cvec v ρ := by
-    simp [momLine, ftVecD]
-  have hg : DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot ν) =
-      if μ = ν then DiracModel4.η μ else 0 := by
-    fin_cases μ <;> fin_cases ν <;>
-      simp [DiracModel4.g, DiracModel4.η, Chain.basisSlot, Fin.sum_univ_four]
-  have hgk (v : LC) (ρ : Fin 4) :
-      DiracModel4.g (cvec v) (Chain.basisSlot ρ) = DiracModel4.η ρ * cvec v ρ := by
-    fin_cases ρ <;> simp [DiracModel4.g, DiracModel4.η, Chain.basisSlot, Fin.sum_univ_four]
-  unfold gluonTermsD gluonLineNum
-  simp only [hsq, ht, ht', beq_iff_eq, Bool.or_eq_true, or_self, ite_false, hc,
-    Bool.false_eq_true, h1, h2, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-    endTensor, hkl, Model.SM.gluonPropNum, hg, hgk, g_cvec]
-  ring
 
 end GE
 

@@ -290,7 +290,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_S1 (f : Fin th.nf)
 /-- **[R.15a.3.p3.A6.2]** `T₀T₁V` pre-integrand of the antiquark graph with `S₂ / 2` factored out of
 the σ sum (`vertexLeft_preIntegrandD_T0T1V_S2`, same σ sum as `antiVertexLeft_preIntegrandD_T1V_S1`). -/
 theorem antiVertexLeft_preIntegrandD_T0T1V_S2 (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)} (hres : ∀ e, t₁.res e = none)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
     (H : GE.HardSplit (CtGraphs.vertexLeftQ true f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ)
@@ -309,7 +309,7 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_S2 (f : Fin th.nf)
               (GE.spin4 ((CtGraphs.vertexLeftQ true f).g.field 1) (σ 1).1)) *
         (antiVertexLeftS2 f t₂.factorTerm H η d c k
           (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2) := by
-  rw [antiVertexLeft_preIntegrandD_T0T1V_scalar f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hins₂ h8 h7
+  rw [antiVertexLeft_preIntegrandD_T0T1V_scalar (hres := hres) f hb hpdf h₀ h₁ h₂ H hx η d c k hins₁ hins₂ h8 h7
       hg,
     mul_assoc _ _ (antiVertexLeftS2 f t₂.factorTerm H η d c k
       (GE.photonSplit d t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q t₁.kin.i) / 2),

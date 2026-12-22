@@ -137,7 +137,7 @@ theorem vertexLeft_hardCut_approx₂ (f : Fin th.nf) {b t₀ t₂ : GE.Term (CtG
 `vertexLeft_preIntegrandD_T1V_hardMap'`, for `t₂ ∈ approxTerm {0, 3} t₀` (hard cut of `t₂`:
 `vertexLeft_hardCut_approx₂`). -/
 theorem vertexLeft_preIntegrandD_T0T1V_hardMap' (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)} (hres : ∀ e, t₁.res e = none)
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
     (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
@@ -184,7 +184,7 @@ theorem vertexLeft_preIntegrandD_T0T1V_hardMap' (f : Fin th.nf)
   have hc1' : t₂.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by rw [hr2]; exact hc1₀
   obtain ⟨i, hi⟩ := vertexLeft_hardCut_approx₂ f hR hl h₀ h₂
   have hs := vertexLeft_approxTerm_freeSlope f t₀ hc0₀ hc1₀ t₂ h₂
-  exact vertexLeft_preIntegrandD_T0T1V_hardMap f hb hpdf h₀ h₁ h₂
+  exact vertexLeft_preIntegrandD_T0T1V_hardMap (hres := hres) f hb hpdf h₀ h₁ h₂
     (by rw [vertexLeft_gnum_zero f h₀]; exact hgn) htc0 hc0' hc1'
     ((vertexLeft_vsub_zero_approx f (by simp) h₁).trans (hvb 0)) dir lsq ℓ
     (vertexLeft_hardPlus_approx f hR₀ h₂) hi (GE.vertexLeft_hfree f t₂ hc0' hc1')

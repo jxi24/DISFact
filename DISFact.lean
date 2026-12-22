@@ -51,6 +51,7 @@ import DISFact.Graphs.GraphExpr
 import DISFact.Graphs.LegSymmetry
 import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderBubble
+import DISFact.Graphs.StruckLine
 import DISFact.Graphs.LowOrderBubbleColor
 import DISFact.Graphs.LowOrderUV
 import DISFact.Graphs.BridgeColor
@@ -62,6 +63,7 @@ import DISFact.Graphs.BridgeGggExample
 import DISFact.Graphs.BridgeGggFour
 import DISFact.Graphs.BridgeGggLorentz
 import DISFact.Graphs.BridgeGggOne
+import DISFact.Graphs.BridgeGggShape
 import DISFact.Graphs.BridgeLine
 import DISFact.Graphs.BridgeSpin
 import DISFact.Graphs.GraphValues
@@ -107,6 +109,9 @@ import DISFact.Ward.CurrentWard
 import DISFact.DimReg.UVSubtraction
 import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitGaussian
+import DISFact.DimReg.WilsonScaling
+import DISFact.DimReg.WilsonProof
+import DISFact.DimReg.WilsonScalingProof
 import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
 import DISFact.Graphs.OpenTasks
@@ -153,10 +158,18 @@ import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OrderOneTargetOnlyScope
 import DISFact.Assembly.OpenTasks
+import DISFact.Assembly.StruckZero
+import DISFact.Assembly.StruckLineCheck
 import DISFact.Assembly.WitnessDimReg
 import DISFact.Assembly.WitnessDimRegReal
 import DISFact.Assembly.WitnessDimRegGroup
 import DISFact.Assembly.WitnessQuarkClassify
+import DISFact.Assembly.WitnessQuarkCuts
+import DISFact.Assembly.WitnessQuarkTargetLeg
+import DISFact.Assembly.WitnessQuarkLoop
+import DISFact.Assembly.WitnessQuarkOrder
+import DISFact.Assembly.WitnessStruckLine
+import DISFact.Assembly.WitnessStruckRegion
 import DISFact.Assembly.WitnessTadpole
 import DISFact.Assembly.WitnessTadpoleColor
 import DISFact.Assembly.PartnerIdentity
