@@ -12,7 +12,7 @@ namespace DISFact.CtGraphs
 open DISFact.GE
 variable {nf : ℕ}
 
-/-- **R.15a.3.E.h2x10a]** Conservation at the two-valent `ctQuark` vertex `3` of `catEarsCtQuarkLeftFG`: half-edge `8` carries the momentum of `0`, half-edge `9` that of `5`. -/
+/-- **[R.15a.3.E.h2x10a]** Conservation at the two-valent `ctQuark` vertex `3` of `catEarsCtQuarkLeftFG`: half-edge `8` carries the momentum of `0`, half-edge `9` that of `5`. -/
 theorem ql_coeff (f g : Fin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g)) :
     R.loopCoeff 8 = R.loopCoeff 0 ∧ R.loopCoeff 9 = R.loopCoeff 5 ∧
     R.qCoeff 8 = R.qCoeff 0 ∧ R.qCoeff 9 = R.qCoeff 5 := by
@@ -28,14 +28,14 @@ theorem ql_coeff (f g : Fin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g))
   · omega
   · omega
 
-/-- **R.15a.3.E.h2x10b]** Tree half-edge `h < 8` as a half-edge of `catEarsCtQuarkLeftFG`. -/
+/-- **[R.15a.3.E.h2x10b]** Tree half-edge `h < 8` as a half-edge of `catEarsCtQuarkLeftFG`. -/
 abbrev qlE (h : Fin 8) : Fin 10 := (![0, 1, 2, 3, 4, 5, 6, 7] : Fin 8 → Fin 10) h
 
-/-- **R.15a.3.E.h2x10b]** Both graphs have two loops. -/
+/-- **[R.15a.3.E.h2x10b]** Both graphs have two loops. -/
 theorem qlLoops (f g : Fin nf) :
     (catEarsFGCut1 f g).g.loops = (catEarsCtQuarkLeftFG f g).g.loops := by simp [FGraph.loops]
 
-/-- **R.15a.3.E.h2x10c]** The routing of `catEarsCtQuarkLeftFG f g` restricted to tree cut 1 (the line `0–9 | 8–5` becomes the tree line `0–5`). -/
+/-- **[R.15a.3.E.h2x10c]** The routing of `catEarsCtQuarkLeftFG f g` restricted to tree cut 1 (the line `0–9 | 8–5` becomes the tree line `0–5`). -/
 def routingQLtoTree (f g : Fin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g)) :
     MomentumRouting (catEarsFGCut1 f g) where
   loopCoeff h i := R.loopCoeff (qlE h) (Fin.cast (qlLoops f g) i)
@@ -78,16 +78,16 @@ def routingQLtoTree (f g : Fin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f 
     fin_cases h <;> simp at hi a' b' ⊢ <;> first | exact hi | (rw [← a']; exact hi) | (rw [← b']; exact hi)
 
 
-/-- **R.15a.3.E.h2x10d]** `zlin` is invariant under recasting the loop index. -/
+/-- **[R.15a.3.E.h2x10d]** `zlin` is invariant under recasting the loop index. -/
 theorem zlin_cast {n m : ℕ} (e : n = m) (c : Fin m → ℤ) (v : Fin m → LC) :
     zlin (fun i => c (Fin.cast e i)) (fun i => v (Fin.cast e i)) = zlin c v := by
   subst e; rfl
 
-/-- **R.15a.3.E.h2x10d]** A loop point of `catEarsCtQuarkLeftFG` read on tree cut 1. -/
+/-- **[R.15a.3.E.h2x10d]** A loop point of `catEarsCtQuarkLeftFG` read on tree cut 1. -/
 abbrev qlLoop (f g : Fin nf) (L : FullLoop (catEarsCtQuarkLeftFG f g)) : FullLoop (catEarsFGCut1 f g) :=
   fun i => L (Fin.cast (qlLoops f g) i)
 
-/-- **R.15a.3.E.h2x10d]** Vertex momenta of the restricted routing agree with those of the skeleton. -/
+/-- **[R.15a.3.E.h2x10d]** Vertex momenta of the restricted routing agree with those of the skeleton. -/
 theorem vertexMom_ql (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g))
     (L : FullLoop (catEarsCtQuarkLeftFG f g)) (h : Fin 8) :
     (Term.base k (routingQLtoTree f g R)).vertexMom h (qlLoop f g L) =
@@ -97,14 +97,14 @@ theorem vertexMom_ql (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCt
   rw [← zlin_cast (qlLoops f g)]
   rfl
 
-/-- **R.15a.3.E.h2x10d]** Propagator momenta of the restricted routing agree with those of the skeleton. -/
+/-- **[R.15a.3.E.h2x10d]** Propagator momenta of the restricted routing agree with those of the skeleton. -/
 theorem propMom_ql (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g))
     (L : FullLoop (catEarsCtQuarkLeftFG f g)) (h : Fin 8) :
     (Term.base k (routingQLtoTree f g R)).propMom h (qlLoop f g L) =
       (Term.base k R).propMom (qlE h) L :=
   vertexMom_ql f g k R L h
 
-/-- **R.15a.3.E.h2x10e]** Extension of a tree assignment by labels on the inserted half-edges `8, 9`. -/
+/-- **[R.15a.3.E.h2x10e]** Extension of a tree assignment by labels on the inserted half-edges `8, 9`. -/
 def qlExt (f g : Fin nf) (τ : Assign (catEarsFGCut1 f g)) (a : HIdx (catEarsCtQuarkLeftFG f g) 8)
     (b : HIdx (catEarsCtQuarkLeftFG f g) 9) : Assign (catEarsCtQuarkLeftFG f g) := fun h =>
   match h with
@@ -113,14 +113,14 @@ def qlExt (f g : Fin nf) (τ : Assign (catEarsFGCut1 f g)) (a : HIdx (catEarsCtQ
   | ⟨8, _⟩ => a | ⟨9, _⟩ => b
   | ⟨n + 10, hn⟩ => absurd hn (by simp)
 
-/-- **R.15a.3.E.h2x10e]** Restriction of a `catEarsCtQuarkLeftFG` assignment to the tree half-edges. -/
+/-- **[R.15a.3.E.h2x10e]** Restriction of a `catEarsCtQuarkLeftFG` assignment to the tree half-edges. -/
 def qlRes (f g : Fin nf) (σ : Assign (catEarsCtQuarkLeftFG f g)) : Assign (catEarsFGCut1 f g) :=
   fun h => match h with
   | ⟨0, _⟩ => σ 0 | ⟨1, _⟩ => σ 1 | ⟨2, _⟩ => σ 2 | ⟨3, _⟩ => σ 3
   | ⟨4, _⟩ => σ 4 | ⟨5, _⟩ => σ 5 | ⟨6, _⟩ => σ 6 | ⟨7, _⟩ => σ 7
   | ⟨n + 8, hn⟩ => absurd hn (by simp)
 
-/-- **R.15a.3.E.h2x10e]** Assignments of `catEarsCtQuarkLeftFG` = tree assignments × labels on `8, 9`. -/
+/-- **[R.15a.3.E.h2x10e]** Assignments of `catEarsCtQuarkLeftFG` = tree assignments × labels on `8, 9`. -/
 def qlEquiv (f g : Fin nf) : Assign (catEarsFGCut1 f g) × (HIdx (catEarsCtQuarkLeftFG f g) 8 ×
     HIdx (catEarsCtQuarkLeftFG f g) 9) ≃ Assign (catEarsCtQuarkLeftFG f g) where
   toFun p := qlExt f g p.1 p.2.1 p.2.2
@@ -133,7 +133,7 @@ def qlEquiv (f g : Fin nf) : Assign (catEarsFGCut1 f g) × (HIdx (catEarsCtQuark
     funext h
     fin_cases h <;> rfl
 
-/-- **R.15a.3.E.h2x10f]** The target-spin filter on an extension: tree filter and zero spin on `8, 9`. -/
+/-- **[R.15a.3.E.h2x10f]** The target-spin filter on an extension: tree filter and zero spin on `8, 9`. -/
 theorem tgtSpinOnly_qlExt (f g : Fin nf) (τ : Assign (catEarsFGCut1 f g))
     (a : HIdx (catEarsCtQuarkLeftFG f g) 8) (b : HIdx (catEarsCtQuarkLeftFG f g) 9) :
     tgtSpinOnly (qlExt f g τ a b) ↔ tgtSpinOnly τ ∧ spin4 ((catEarsCtQuarkLeftFG f g).g.field 8) a.1 = 0 ∧
@@ -146,7 +146,7 @@ theorem tgtSpinOnly_qlExt (f g : Fin nf) (τ : Assign (catEarsFGCut1 f g))
     fin_cases h <;> first | exact absurd rfl hh | exact h8 | exact h9 | exact H 4 hh | exact H 5 hh | exact H 6 hh | exact H 7 hh
 
 
-/-- **R.15a.3.E.h2x10g]** At `η = 0` off `p²(8) = 0` the chain matrix of `[0, 8, 4]` is minus the tree chain matrix of `[0, 4]` (the uncut line `8` cancels against the `ctQuark` vertex, [R.15a.3.E.h2w60]). -/
+/-- **[R.15a.3.E.h2x10g]** At `η = 0` off `p²(8) = 0` the chain matrix of `[0, 8, 4]` is minus the tree chain matrix of `[0, 4]` (the uncut line `8` cancels against the `ctQuark` vertex, [R.15a.3.E.h2w60]). -/
 theorem chainMatMD_ql_084 (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g))
     (L : FullLoop (catEarsCtQuarkLeftFG f g)) (d : ℂ) (pm : PhotonMode) (ρ : Option (Fin 4))
     (hcase : pm = .momenta ∨ ρ ≠ none) (μT : Fin 10 → Fin 4) (μT' : Fin 8 → Fin 4)
@@ -186,7 +186,7 @@ theorem chainMatMD_ql_084 (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catE
   rw [hV]
   simp [Complex.I_mul_I, Matrix.mul_smul, Matrix.mul_neg]
 
-/-- **R.15a.3.E.h2x10h]** The chain matrix of `[2, 6]` equals the tree one (all `η, d`). -/
+/-- **[R.15a.3.E.h2x10h]** The chain matrix of `[2, 6]` equals the tree one (all `η, d`). -/
 theorem chainMatMD_ql_26 (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g))
     (L : FullLoop (catEarsCtQuarkLeftFG f g)) (η : ℝ) (d : ℂ) (pm : PhotonMode) (ρ : Option (Fin 4))
     (hcase : pm = .momenta ∨ ρ ≠ none) (μT : Fin 10 → Fin 4) (μT' : Fin 8 → Fin 4) :
@@ -223,7 +223,7 @@ theorem chainMatMD_ql_26 (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEa
   simp only [hA, Matrix.cons_val]
   rw [hV]
 
-/-- **R.15a.3.E.h2x10i]** Colour factor of an extension: the tree factor without the pair `0–5`, times the deltas `δ(0, 9) δ(5, 8)` and the unit `ctQuark` colour matrix. -/
+/-- **[R.15a.3.E.h2x10i]** Colour factor of an extension: the tree factor without the pair `0–5`, times the deltas `δ(0, 9) δ(5, 8)` and the unit `ctQuark` colour matrix. -/
 theorem colorFactorD_ql (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g))
     (τ : Assign (catEarsFGCut1 f g)) (a : HIdx (catEarsCtQuarkLeftFG f g) 8)
     (b : HIdx (catEarsCtQuarkLeftFG f g) 9) :
@@ -274,7 +274,7 @@ theorem colorFactorD_ql (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEar
   rw [hp, v0, v1a, v1b, v2a, v2b, v3, p0, p1, p2, p3, p5]
   ring
 
-/-- **R.15a.3.E.h2x10i]** Colour factor of tree cut 1 in the same split form (pair `0–5` separate). -/
+/-- **[R.15a.3.E.h2x10i]** Colour factor of tree cut 1 in the same split form (pair `0–5` separate). -/
 theorem colorFactorD_tree_ql (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeftFG f g))
     (τ : Assign (catEarsFGCut1 f g)) :
     colorFactorD (Term.base k (routingQLtoTree f g R)) τ =
