@@ -524,4 +524,66 @@ theorem targetFactor_unrelabel_of_keys (k : Kin nf) (R : MomentumRouting (Γ.rel
     hlen hkey]
   exact targetFactorOn_base_unrelabel_map k R σ L _
 
+/-- **[R.15a.3.E.h2p13] `hpre` from slot facts**: for a graph with a unique target, no gluon, unique
+species slots off the target, no PDF operator or eikonal vertex, acyclic quark walks, four or more
+quark-like target legs with distinct side/species keys and open chains [GE.E24n] at the pulled-back
+routing, the pre-integrand [GE.E26] of a relabelled base term equals that of the pulled-back routing
+([R.15a.3.E.h2p6] with [R.15a.3.E.h2p8], [R.15a.3.E.h2p9], [R.15a.3.E.h2p12]; the target vertex colour
+factor is `1`). -/
+theorem preIntegrandD_unrelabel_of_slots (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (Γ.relabel σV σH)) (L : FullLoop Γ) (η : ℝ) (d : ℂ) {vT : Fin Γ.g.nV}
+    (ht : ∀ v, Γ.g.kind v = .target ↔ v = vT)
+    (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f',
+      ((hList Γ v).filter fun h => Γ.g.field h = f').length ≤ 1)
+    (hop : ∀ v, isPdfOp (Γ := Γ) v = false) (heik : ∀ v, Γ.g.kind v ≠ .eikonalG)
+    (hg : ∀ h, Γ.g.field h ≠ .gluon)
+    (hl : ((hList Γ vT).filter fun h =>
+      match Γ.g.field h with | .quark _ | .antiquark _ => true | _ => false).length ≠ 2)
+    (hm : ∃ hss, openChains (Term.base k R.unrelabel) = some hss)
+    (hacyc : ∀ h : Fin Γ.g.nH, h ∉ walkQuark Γ.g.nH h)
+    (hfix : ∀ h, Γ.g.pair h ≠ h)
+    (hsym : ∀ (σ : Assign Γ) h, pairColorFactor σ (Γ.g.pair h) = pairColorFactor σ h)
+    (hlen : 3 ≤ (hList Γ vT).length)
+    (hkey : ∀ a ∈ hList Γ vT, ∀ b ∈ hList Γ vT,
+      targetLegOrderKey a = targetLegOrderKey b → a = b) :
+    preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η d =
+      preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η d := by
+  obtain ⟨hss, hm'⟩ := hm
+  have hu' : ∀ v, Γ.g.kind v ≠ .target → ∀ f,
+      ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1 :=
+    fun v hv _ => hu v hv _
+  obtain ⟨hss₁, hm1, hp⟩ := openChains_unrelabel (σV := σV) k R ht hu' hg hm'
+  have hz : closedFermionLoops (Γ := Γ.relabel σV σH) = closedFermionLoops (Γ := Γ) := by
+    have hacyc' : ∀ h : Fin (Γ.relabel σV σH).g.nH,
+        h ∉ walkQuark (Γ.relabel σV σH).g.nH h := by
+      intro h
+      obtain ⟨a, rfl⟩ := σH.surjective h
+      erw [walkQuark_unrelabel_of_nt hu']
+      intro hm
+      obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
+      exact hacyc a (σH.injective he ▸ hb)
+    have hzero (G : CutGraph nf) (ha : ∀ h : Fin G.g.nH, h ∉ walkQuark G.g.nH h) :
+        closedFermionLoops (Γ := G) = 0 := by
+      unfold closedFermionLoops
+      rw [filter_eq_nil_of_none]
+      · rfl
+      · intro h _
+        simp [ha h]
+    rw [hzero _ hacyc', hzero _ hacyc]
+  have hf2 : ((List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target) = some vT :=
+    find?_eq_some_of_unique (List.mem_finRange _) (by simp [(ht vT).2 rfl])
+      (fun v _ hv => (ht v).1 (by simpa using hv))
+  refine preIntegrandD_unrelabel_multiChain k hk R ⟨0, L, 0, true⟩ η d hp ht
+    (openChain_relabel_eq_none_of_legs _ ht hl) (openChain_eq_none_of_legs _ hf2 hl) hm1 hm' hg hz
+    (fun σ => ?_) (fun σ => targetFactor_unrelabel_of_keys k R σ _ vT hlen hkey)
+  refine (colorFactorD_eq_prod _ _).trans (Eq.trans ?_ (colorFactorD_eq_prod _ σ).symm)
+  rw [prod_pairColorFactor_unrelabel σ hfix (hsym σ)]
+  congr 1
+  refine (Fintype.prod_equiv σV _ _ fun v => ?_).symm
+  by_cases hv : Γ.g.kind v = .target
+  · have hv' : (Γ.relabel σV σH).g.kind (σV v) = .target := by
+      erw [relabel_kind]; exact hv
+    simp only [vertexColorFactor, hv, hv', if_true]
+  · exact (vertexColorFactor_unrelabel _ _ rfl σ v (hop v) (heik v) (hu v hv)).symm
+
 end DISFact.GE
