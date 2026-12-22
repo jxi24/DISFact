@@ -1250,6 +1250,7 @@ R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_hardMap_update_perp | UVCancelVertexLeftAn
 R.15a.3.p3.A6.2 | DISFact.vertexLeftQDenLines | UVCancelVertexLeftAntiKF.lean:457 | The two denominator lines of the `T₁V` / `T₀T₁V` numerator form over `vertexL...
 R.15a.3.p3.A6.2 | DISFact.vertexLeftQSpin | UVCancelVertexLeftAntiKF.lean:463 | The target spinor factor of the σ sum over `vertexLeftQ a f`
 R.15a.3.p3.A6.2 | DISFact.vertexLeftQ_preIntegrandD_T1V_hardMap' | UVCancelVertexLeftAntiKF.lean:474 | `vertexLeft_preIntegrandD_T1V_hardMap'` over `vertexLeftQ a f` (both flavours
+R.15a.3.p3.A6.2 | DISFact.vertexLeftQ_preIntegrandD_T0T1V_hardMap' | UVCancelVertexLeftAntiKF.lean:516 | `vertexLeft_preIntegrandD_T0T1V_hardMap'` over `vertexLeftQ a f` (both flavours
 R.15a.3.p3.q3 | DISFact.GE.lcNeg_minusShift_mul | UVCancelVertexLeftAntiNum.lean:19 | Negation commutes with the minus shift (the shift negated)
 R.15a.3.p3.h5zz44 | DISFact.antiVertexLeftS1_hardMap | UVCancelVertexLeftAntiNum.lean:27 | [R.15a.3.p3.h5zz44] on the antiquark graph `vertexLeftQ true f`
 R.15a.3.p3.h5zz45 | DISFact.antiVertexLeftS2_hardMap | UVCancelVertexLeftAntiNum.lean:60 | [R.15a.3.p3.h5zz45] on the antiquark graph `vertexLeftQ true f`
@@ -1309,23 +1310,35 @@ R.15a.3.p3.h5zz68 | DISFact.GE.hardMap_lsub_congr | UVCancelVertexLeftChainBeta.
 R.15a.3.p3.h5zz68 | DISFact.GE.cutJac_lsub_congr | UVCancelVertexLeftChainBeta.lean:58 | Step (a)
 R.15a.3.p3.h5zz68 | DISFact.GE.propMom_factorTerm_lsub_congr | UVCancelVertexLeftChainBeta.lean:69 | A line whose substitution is unchanged in `{t with vsub, lsub}` keeps its fac...
 R.15a.3.p3.h5zz68 | DISFact.GE.sqD_factorTerm_lsub_congr | UVCancelVertexLeftChainBeta.lean:76 | A line whose substitution is unchanged in `{t with vsub, lsub}` keeps its reg...
-R.15a.3.p3.h5zz68 | DISFact.vertexLeft_hardMap_chain | UVCancelVertexLeftChainBeta.lean:88 | Step (a) on `vertexLeft`
-R.15a.3.p3.h5zz68 | DISFact.vertexLeft_chain_five_seven | UVCancelVertexLeftChainBeta.lean:108 | Step (c), `p5`
-R.15a.3.p3.h5zz68 | DISFact.vertexLeft_chain_plus_two_four | UVCancelVertexLeftChainBeta.lean:122 | Step (b), plus components
-R.15a.3.p3.h5zz69 | DISFact.vertexLeftN1k_coeff_one | UVCancelVertexLeftChainBeta.lean:151 | Step (d)
-R.15a.3.p3.h5zz69 | DISFact.vertexLeft_propMom_seven_hardMap | UVCancelVertexLeftChainBeta.lean:172 | The hard cut line `7` of `t₁ ∈ T_{0,3} b` at the hard-cut kinematics is along...
-R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_T1V | UVCancelVertexLeftChainBeta.lean:188 | Step (d) for `t₁`
-R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_chain | UVCancelVertexLeftChainBeta.lean:202 | Step (d) for the chain term
-R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG_same | UVCancelVertexLeftChainBeta.lean:221 | Step (d)(iv) with `β = γ = 0`
-R.15a.3.p3.A6.6 | DISFact.three_limits_of_isBigO | UVCancelVertexLeftChainBeta.lean:236 | The three `hbar` limits up to `O(s⁻²)` (B62 "After #194", KH rework)
-R.15a.3.p3.h5zz70 | DISFact.vertexLeft_three_limits_chain_re_lt_one | UVCancelVertexLeftChainBeta.lean:272 | `Re ε < 1` form via the new KH (B62 "After #194", KH.d step 4)
+R.15a.3.p3.h5zz68 | DISFact.vertexLeftQ_hardMap_chain | UVCancelVertexLeftChainBeta.lean:86 | `vertexLeft_hardMap_chain` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz68 | DISFact.vertexLeft_hardMap_chain | UVCancelVertexLeftChainBeta.lean:107 | Step (a) on `vertexLeft`
+R.15a.3.p3.h5zz68 | DISFact.vertexLeft_chain_five_seven | UVCancelVertexLeftChainBeta.lean:118 | Step (c), `p5`
+R.15a.3.p3.h5zz68 | DISFact.vertexLeft_chain_plus_two_four | UVCancelVertexLeftChainBeta.lean:132 | Step (b), plus components
+R.15a.3.p3.h5zz69 | DISFact.vertexLeftN1k_coeff_one | UVCancelVertexLeftChainBeta.lean:161 | Step (d)
+R.15a.3.p3.h5zz69 | DISFact.vertexLeft_propMom_seven_hardMap | UVCancelVertexLeftChainBeta.lean:182 | The hard cut line `7` of `t₁ ∈ T_{0,3} b` at the hard-cut kinematics is along...
+R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_T1V | UVCancelVertexLeftChainBeta.lean:198 | Step (d) for `t₁`
+R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_chain | UVCancelVertexLeftChainBeta.lean:212 | Step (d) for the chain term
+R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG_same | UVCancelVertexLeftChainBeta.lean:231 | Step (d)(iv) with `β = γ = 0`
+R.15a.3.p3.A6.6 | DISFact.three_limits_of_isBigO | UVCancelVertexLeftChainBeta.lean:246 | The three `hbar` limits up to `O(s⁻²)` (B62 "After #194", KH rework)
+R.15a.3.p3.h5zz70 | DISFact.vertexLeftQ_three_limits_chain_re_lt_one | UVCancelVertexLeftChainBeta.lean:280 | `vertexLeft_three_limits_chain_re_lt_one` over `vertexLeftQ fl f` (both flavours
+R.15a.3.p3.h5zz70 | DISFact.vertexLeft_three_limits_chain_re_lt_one | UVCancelVertexLeftChainBeta.lean:400 | `Re ε < 1` form via the new KH (B62 "After #194", KH.d step 4)
 R.15a.3.p3.h5zz65 | DISFact.vertexLeftChainBase | UVCancelVertexLeftChainK.lean:24 | Base of the chain term
 R.15a.3.p3.h5zz65 | DISFact.vertexLeftChainBase_fields | UVCancelVertexLeftChainK.lean:32 | Fields of the chain base that agree with `b`
 R.15a.3.p3.h5zz65 | DISFact.vertexLeft_chain_mem_base | UVCancelVertexLeftChainK.lean:40 | The chain term is a `T₁V` term of the chain base
 R.15a.3.p3.h5zz65 | DISFact.vertexLeft_hardCut_chain | UVCancelVertexLeftChainK.lean:57 | The hard cut of the chain term (from `t₁`, whose line `7` it shares)
 R.15a.3.p3.h5zz66 | DISFact.vertexLeft_preIntegrandD_chain_hardMap' | UVCancelVertexLeftChainK.lean:79 | Pre-integrand of the chain term at its hard-cut kinematics (B62 "Step 5 (A)",...
-R.15a.3.p3.A6.1 | DISFact.vertexLeft_chain_hardMap_update_perp | UVCancelVertexLeftChainK.lean:153 | KH.d step 0
-R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_chain_isBigO | UVCancelVertexLeftChainK.lean:183 | KH.d step 4 for the chain term `t₂ = T_{0}(T_{0,3} b)` (through `t₂ ∈ T_{0,3}...
+R.15a.3.p3.h5zz65 | DISFact.vertexLeftQChainBase | UVCancelVertexLeftChainK.lean:151 | `vertexLeftChainBase` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz65 | DISFact.vertexLeftQChainBase_fields | UVCancelVertexLeftChainK.lean:159 | `vertexLeftChainBase_fields` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz65 | DISFact.vertexLeftQ_chain_mem_base | UVCancelVertexLeftChainK.lean:166 | `vertexLeft_chain_mem_base` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz65 | DISFact.vertexLeftQ_hardCut_chain | UVCancelVertexLeftChainK.lean:182 | `vertexLeft_hardCut_chain` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz66 | DISFact.vertexLeftQ_preIntegrandD_chain_hardMap' | UVCancelVertexLeftChainK.lean:202 | `vertexLeft_preIntegrandD_chain_hardMap'` over `vertexLeftQ a f` (line `cond...
+R.15a.3.p3.h5zz65 | DISFact.vertexLeftQChainBase_lsub_seven | UVCancelVertexLeftChainK.lean:277 | The chain base `vertexLeftQChainBase a f b` leaves line `7` unsubstituted
+R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_propMom_seven' | UVCancelVertexLeftChainK.lean:284 | `vertexLeft_propMom_seven'` over `vertexLeftQ a f` (only line `7` of `b` unsu...
+R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_hardMap_update_perp' | UVCancelVertexLeftChainK.lean:317 | `vertexLeft_hardMap_update_perp'` over `vertexLeftQ a f` (general base, only...
+R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_chain_hardMap_update_perp | UVCancelVertexLeftChainK.lean:340 | KH.d step 0 over `vertexLeftQ a f`
+R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_uvBarInput_chain_isBigO | UVCancelVertexLeftChainK.lean:361 | `vertexLeft_uvBarInput_chain_isBigO` over `vertexLeftQ fl f` (both flavours,...
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_chain_hardMap_update_perp | UVCancelVertexLeftChainK.lean:532 | KH.d step 0
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_chain_isBigO | UVCancelVertexLeftChainK.lean:551 | KH.d step 4 for the chain term `t₂ = T_{0}(T_{0,3} b)` (through `t₂ ∈ T_{0,3}...
 R.15a.3.p3.h5zz73 | DISFact.GE.targetFactor_sub_congr | UVCancelVertexLeftChainPt.lean:23 | The target factor [GE.E11] at `vT` of a term with other vertex and line subst...
 R.15a.3.p3.h5zz74 | DISFact.vertexLeft_chain_propMom | UVCancelVertexLeftChainPt.lean:51 | Item 2, lines `2`, `4` of the chain term
 R.15a.3.p3.h5zz74 | DISFact.vertexLeft_inflow_zero | UVCancelVertexLeftChainPt.lean:82 | Loop `1` is not an inflow loop of `{0}` on `vertexLeft`, so an inflow loop of...
@@ -1547,14 +1560,18 @@ R.15a.3.p3.A6.1 | DISFact.GE.norm_crossAvg_sub_le | UVCancelVertexLeftKHd.lean:8
 R.15a.3.p3.A6.1 | DISFact.GE.continuous_crossIntegrand | UVCancelVertexLeftKHd.lean:114 | KH.d
 R.15a.3.p3.A6.1 | DISFact.GE.limUnder_crossShell_isBigO | UVCancelVertexLeftKHd.lean:140 | KH.d (abstract)
 R.15a.3.p3.A6.1 | DISFact.GE.twoPoleG_inv_eq_cross | UVCancelVertexLeftKHd.lean:270 | KH.d step 4, old-frame value
-R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T1V | UVCancelVertexLeftKI.lean:20 | On `vertexLeft`, `ltCoeff` of lines `2`, `4` of the factor term of `t₁ ∈ appr...
-R.15a.3.p3.A6.1 | DISFact.vertexLeft_loopCoeff_three_one | UVCancelVertexLeftKI.lean:43 | On `vertexLeft`, loop `1` does not run through the target line `0`–`3` (half-...
-R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T0T1V | UVCancelVertexLeftKI.lean:54 | `vertexLeft_ltCoeff_sq_T1V` for `t₂ ∈ approxTerm {0, 3} t₀`
-R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_T1V_isBigO | UVCancelVertexLeftKI.lean:82 | KH.d step 4 for `t₁ ∈ approxTerm {0, 3} b`
-R.15a.3.p3.A6.1 | DISFact.vertexLeftN2kLam | UVCancelVertexLeftKI.lean:242 | The `l_reg²`-coefficient of `vertexLeftN2k` at `s₅ = s₇ = 0` (the part of `ve...
-R.15a.3.p3.A6.1 | DISFact.vertexLeftN2k_eq_lam | UVCancelVertexLeftKI.lean:262 | `vertexLeftN2k` is affine in `lam`
-R.15a.3.p3.A6.1 | DISFact.vertexLeftN2kLam_eq_C | UVCancelVertexLeftKI.lean:269 | `vertexLeftN2kLam` is a constant polynomial
-R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG | UVCancelVertexLeftKI.lean:293 | Step (d)(iv), generic
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T1V | UVCancelVertexLeftKI.lean:21 | On `vertexLeft`, `ltCoeff` of lines `2`, `4` of the factor term of `t₁ ∈ appr...
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_loopCoeff_three_one | UVCancelVertexLeftKI.lean:44 | On `vertexLeft`, loop `1` does not run through the target line `0`–`3` (half-...
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T0T1V | UVCancelVertexLeftKI.lean:55 | `vertexLeft_ltCoeff_sq_T1V` for `t₂ ∈ approxTerm {0, 3} t₀`
+R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_p2_update_perp_plus | UVCancelVertexLeftKI.lean:79 | On `vertexLeftQ a f`, the plus component of the `p₂` slot `cond a (−p₆) p₂` d...
+R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_p5_update_perp | UVCancelVertexLeftKI.lean:92 | On `vertexLeftQ a f`, the `p₅` slot `cond a (−p₈) p₅` does not see a transver...
+R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_p5_perp | UVCancelVertexLeftKI.lean:105 | On `vertexLeftQ a f`, the `p₅` slot `cond a (−p₈) p₅` is transverse-free when...
+R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_uvBarInput_T1V_isBigO | UVCancelVertexLeftKI.lean:115 | `vertexLeft_uvBarInput_T1V_isBigO` over `vertexLeftQ fl f` (both flavours
+R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_T1V_isBigO | UVCancelVertexLeftKI.lean:280 | KH.d step 4 for `t₁ ∈ approxTerm {0, 3} b`
+R.15a.3.p3.A6.1 | DISFact.vertexLeftN2kLam | UVCancelVertexLeftKI.lean:331 | The `l_reg²`-coefficient of `vertexLeftN2k` at `s₅ = s₇ = 0` (the part of `ve...
+R.15a.3.p3.A6.1 | DISFact.vertexLeftN2k_eq_lam | UVCancelVertexLeftKI.lean:351 | `vertexLeftN2k` is affine in `lam`
+R.15a.3.p3.A6.1 | DISFact.vertexLeftN2kLam_eq_C | UVCancelVertexLeftKI.lean:358 | `vertexLeftN2kLam` is a constant polynomial
+R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG | UVCancelVertexLeftKI.lean:382 | Step (d)(iv), generic
 R.15a.3.p3.h5zz31 | DISFact.GE.freeShift | UVCancelVertexLeftLF.lean:26 | The shift of the free minus components
 R.15a.3.p3.h5zz31 | DISFact.GE.cutSlope_shift_minus | UVCancelVertexLeftLF.lean:31 | The derivative of the exact solve in a plus component [GE.E14l] reads only pl...
 R.15a.3.p3.h5zz31 | DISFact.GE.assembleD_eq_freeShift | UVCancelVertexLeftLF.lean:40 | Exact solve as a free shift [GE.E14c]
