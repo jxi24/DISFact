@@ -97,3 +97,4 @@ B94 | decided-work-open (A) | P4 at k = 2 classification: PDF chain 0 for target
 B95 | decided-work-open (A) | B94 item 2 (cut-line `−½δ₂`) without B93 (A) makes [R.15a.3.p2] and [R.15a.3] false: implement together; pole check in NOTES/design-target-legs.md | NOTES/blockers/B95.md
 B93 | decided-work-open (A) | struck-line self-energy at k = 2: both virtual cuts amputated (proved), real cut's final-state 1/P² uncancelled: H5 integrable/dimReg look false for the witness; lead decision (A)/(B)/(C) | NOTES/blockers/B93.md
 B92 | resolved by Q-TLEG | P4.h8.s4.h6 / P4.h8 / P4 at k = 1: the η → 0 limit of the target-only class need not exist under H3 (Hölder constant uncontrolled as the quark plus momentum → 0) | NOTES/blockers/B92.md
+B96 | resolved (branch lead/p0b-wilson) | P0b: `scaling` / `translation` are not abstract for good f (transverse poles; annulus pieces); need span-closed regularity properties per generator | NOTES/blockers/B96.md
