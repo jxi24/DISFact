@@ -193,6 +193,9 @@ import DISFact.Assembly.UVCancelVertexLeftHard
 import DISFact.Assembly.UVCancelVertexLeftLF
 import DISFact.Assembly.UVCancelVertexLeftRouting
 import DISFact.Assembly.UVCancelVertexRightRouting
+import DISFact.Assembly.UVCancelVertexRight
+import DISFact.Assembly.UVCancelVertexRightFactors
+import DISFact.Assembly.UVCancelVertexRightFlat
 import DISFact.Assembly.UVCancelVertexLeftLimit
 import DISFact.Assembly.UVCancelVertexLeftPoly
 import DISFact.Assembly.UVCancelVertexLeftMinus
