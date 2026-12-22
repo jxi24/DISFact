@@ -591,4 +591,278 @@ theorem tendsto_mul_bubTF_uv (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
     filter_upwards [tendsto_abs_atBot_atTop.eventually (eventually_ge_atTop (max R 1))]
       with t ht using hbd t ht
 
+/-! ### Limits at the singular points for general exponents (IR input) -/
+
+/-- **[P0.M2.76]** For `q ≠ 0` and `x ∈ (0,1)`, `x t² + (1 − x)(t + q)² > 0`. -/
+theorem bubQ_pos_of_ne {q : ℝ} (hq : q ≠ 0) {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) (t : ℝ) :
+    0 < bubQ q x t := by
+  unfold bubQ
+  have h1 : 0 < x := hx.1
+  have h2 : 0 < 1 - x := by linarith [hx.2]
+  by_cases ht : t = 0
+  · subst ht
+    have : 0 < (0 + q) ^ 2 := by rw [zero_add]; positivity
+    nlinarith
+  · have : 0 < t ^ 2 := by positivity
+    nlinarith [sq_nonneg (t + q)]
+
+/-- **[P0.M2.76a]** For `q ≠ 0`, `Re a, Re b > 0` and `Re c ≥ 0`, the Feynman-parameter profile
+`t ↦ g(c, t)` is continuous on `ℝ` (dominated convergence). -/
+theorem continuous_bubG {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re) {q : ℝ} (hq : q ≠ 0) {c : ℂ}
+    (hc : 0 ≤ c.re) : Continuous (bubG a b q c) := by
+  rw [continuous_iff_continuousAt]
+  intro t₀
+  set K : ℝ := (|t₀| + 1 + |q|) ^ 2 with hK
+  unfold bubG
+  refine continuousAt_of_dominated (bound := fun x => ‖bubW a b x‖ * K ^ c.re) ?_ ?_
+    ((integrableOn_bubW ha hb).norm.mul_const _) ?_
+  · refine Eventually.of_forall fun t => Measurable.aestronglyMeasurable ?_
+    unfold bubW bubQ
+    fun_prop
+  · filter_upwards [Metric.ball_mem_nhds t₀ one_pos] with t ht
+    refine ae_restrict_of_forall_mem measurableSet_Ioo fun x hx => ?_
+    have hQ := bubQ_pos_of_ne hq hx t
+    rw [norm_mul, norm_cpow_eq_rpow_re_of_pos hQ]
+    refine mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hQ.le ?_ hc) (norm_nonneg _)
+    rw [Metric.mem_ball, Real.dist_eq] at ht
+    have h1 : |t| ≤ |t₀| + 1 := by
+      have := abs_sub_abs_le_abs_sub t t₀; linarith
+    have h2 : |t + q| ≤ |t₀| + 1 + |q| := (abs_add_le t q).trans (by linarith)
+    have h3 : t ^ 2 ≤ K := by
+      rw [hK, ← sq_abs t]
+      exact pow_le_pow_left₀ (abs_nonneg _) (by linarith [abs_nonneg q]) 2
+    have h4 : (t + q) ^ 2 ≤ K := by
+      rw [hK, ← sq_abs (t + q)]; exact pow_le_pow_left₀ (abs_nonneg _) h2 2
+    unfold bubQ
+    nlinarith [hx.1, hx.2]
+  · refine ae_restrict_of_forall_mem measurableSet_Ioo fun x hx => ?_
+    refine continuousAt_const.mul (ContinuousAt.cpow ?_ continuousAt_const ?_)
+    · exact (continuous_ofReal.comp (by unfold bubQ; fun_prop)).continuousAt
+    · exact ofReal_mem_slitPlane.2 (bubQ_pos_of_ne hq hx t₀)
+
+/-- **[P0.M2.77]** Limits at every point for exponents `(a, b)`: on a right half-plane, off a
+discrete set of `s`, `F = bubTF a b p s` has a limit at every `t₁` along `t → t₁, t ≠ t₁`. -/
+def BubIRLim (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) : Prop :=
+  ∃ σ : ℝ, ∀ᶠ s in codiscrete ℂ, σ < s.re → ∀ t₁ : ℝ, ∃ L : ℂ,
+    Tendsto (bubTF a b p s) (𝓝[≠] t₁) (𝓝 L)
+
+/-- **[P0.M2.77a]** `t ≠ y` eventually along `t → t₁, t ≠ t₁`. -/
+theorem eventually_ne_nhdsNE_real (y t₁ : ℝ) : ∀ᶠ t in 𝓝[≠] t₁, t ≠ y := by
+  by_cases h : t₁ = y
+  · subst h; exact self_mem_nhdsWithin
+  · exact nhdsWithin_le_nhds (isOpen_compl_singleton.mem_nhds h)
+
+/-- **[P0.M2.78] IR base case:** `Re a, Re b > 0`, `p ≠ 0` ([P0.G3.h68], [P0.M2.76a]). -/
+theorem bubIRLim_of_re_pos {a b : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
+    {p : EuclideanSpace ℝ (Fin 1)} (hq : p 0 ≠ 0) : BubIRLim a b p := by
+  refine ⟨1 + 2 * (a + b).re, ?_⟩
+  filter_upwards [eventually_sub_not_mem_propagatorPoles 0 (a + b) 1] with s hs hσ t₁
+  rw [Nat.cast_one] at hs
+  have hc : 0 ≤ ((s - 1) / 2 - a - b).re := by
+    simp only [add_re] at hσ; simp; linarith
+  refine ⟨bubP a b s * bubG a b (p 0) ((s - 1) / 2 - a - b) t₁, ?_⟩
+  refine Tendsto.congr' ?_ ((((continuous_bubG ha hb hq hc).tendsto t₁).mono_left
+    nhdsWithin_le_nhds).const_mul (bubP a b s))
+  filter_upwards [eventually_ne_nhdsNE_real 0 t₁, eventually_ne_nhdsNE_real (-p 0) t₁]
+    with t h0 h1
+  have h1' : t + p 0 ≠ 0 := fun h => h1 (by linarith)
+  unfold bubTF
+  rw [bub_transverse ha hb p _ (by rw [bubCoord_symm_apply]; exact h0)
+    (by rw [bubCoord_symm_apply]; exact h1') hs, bubCoord_symm_apply]
+
+/-- **[P0.M2.79] IR lifting step in `b`.** -/
+theorem bubIRLim_of_succ_right {a b : ℂ} {p : EuclideanSpace ℝ (Fin 1)}
+    (hD : BubIRLim a (b + 1) p) : BubIRLim a b p := by
+  obtain ⟨σ, hσ⟩ := hD
+  refine ⟨σ, ?_⟩
+  filter_upwards [hσ, eventually_codiscrete_comp_sub (-2) hσ] with s h1 h2 hs t₁
+  rw [sub_neg_eq_add] at h2
+  obtain ⟨L₁, hL₁⟩ := h2 (by simp; linarith) t₁
+  obtain ⟨L₂, hL₂⟩ := h1 hs t₁
+  have hm : Continuous fun t : ℝ => ((t : ℂ) + (p 0 : ℂ)) ^ 2 := by fun_prop
+  refine ⟨(s - 1) / (2 * (Real.pi : ℂ)) * L₁ + ((t₁ : ℂ) + (p 0 : ℂ)) ^ 2 * L₂, ?_⟩
+  rw [show bubTF a b p s = fun t => (s - 1) / (2 * (Real.pi : ℂ)) * bubTF a (b + 1) p (s + 2) t +
+    ((t : ℂ) + (p 0 : ℂ)) ^ 2 * bubTF a (b + 1) p s t from funext (bubF_lift_right a b p s)]
+  exact (hL₁.const_mul _).add (((hm.tendsto t₁).mono_left nhdsWithin_le_nhds).mul hL₂)
+
+/-- **[P0.M2.79a] IR lifting step in `a`.** -/
+theorem bubIRLim_of_succ_left {a b : ℂ} {p : EuclideanSpace ℝ (Fin 1)}
+    (hD : BubIRLim (a + 1) b p) : BubIRLim a b p := by
+  obtain ⟨σ, hσ⟩ := hD
+  refine ⟨σ, ?_⟩
+  filter_upwards [hσ, eventually_codiscrete_comp_sub (-2) hσ] with s h1 h2 hs t₁
+  rw [sub_neg_eq_add] at h2
+  obtain ⟨L₁, hL₁⟩ := h2 (by simp; linarith) t₁
+  obtain ⟨L₂, hL₂⟩ := h1 hs t₁
+  have hm : Continuous fun t : ℝ => (t : ℂ) ^ 2 := by fun_prop
+  refine ⟨(s - 1) / (2 * (Real.pi : ℂ)) * L₁ + (t₁ : ℂ) ^ 2 * L₂, ?_⟩
+  rw [show bubTF a b p s = fun t => (s - 1) / (2 * (Real.pi : ℂ)) * bubTF (a + 1) b p (s + 2) t +
+    (t : ℂ) ^ 2 * bubTF (a + 1) b p s t from funext (bubF_lift_left a b p s)]
+  exact (hL₁.const_mul _).add (((hm.tendsto t₁).mono_left nhdsWithin_le_nhds).mul hL₂)
+
+/-- **[P0.M2.80] Limits at the singular points for all exponents** (`p ≠ 0`). -/
+theorem bubIRLim {p : EuclideanSpace ℝ (Fin 1)} (hq : p 0 ≠ 0) (a b : ℂ) : BubIRLim a b p := by
+  have hB : ∀ a' : ℂ, 0 < a'.re → ∀ n : ℕ, ∀ b' : ℂ, 0 < b'.re + n → BubIRLim a' b' p := by
+    intro a' ha' n
+    induction n with
+    | zero => intro b' hb'; exact bubIRLim_of_re_pos ha' (by simpa using hb') hq
+    | succ n ih =>
+      intro b' hb'
+      exact bubIRLim_of_succ_right (ih (b' + 1) (by simp; push_cast at hb'; linarith))
+  have hA : ∀ n : ℕ, ∀ a' : ℂ, 0 < a'.re + n → BubIRLim a' b p := by
+    intro n
+    induction n with
+    | zero =>
+      intro a' ha'
+      obtain ⟨m, hm⟩ := exists_nat_gt (-b.re)
+      exact hB a' (by simpa using ha') m b (by linarith)
+    | succ n ih =>
+      intro a' ha'
+      exact bubIRLim_of_succ_left (ih (a' + 1) (by simp; push_cast at ha'; linarith))
+  obtain ⟨n, hn⟩ := exists_nat_gt (-a.re)
+  exact hA n a (by linarith)
+
+/-! ### Piece identities along the line for general exponents -/
+
+/-- **[P0.M2.81] FTC for the dilation generator across removable points:** if `t F(t)` has a
+limit at each point of a finite set `S` (not containing `u, w`) and the derivative
+`d/dt [t F] = K F − G` holds on `[u, w] \ S`, then `∫_u^w G = K ∫_u^w F − (w F(w) − u F(u))`. -/
+theorem integral_dilation_interval_of_lim {F G : ℝ → ℂ} {K : ℂ} {u w : ℝ} (huw : u ≤ w)
+    (S : Finset ℝ) (hu : u ∉ S) (hw : w ∉ S)
+    (hlim : ∀ t₁ ∈ S, ∃ L : ℂ, Tendsto (fun t : ℝ => (t : ℂ) * F t) (𝓝[≠] t₁) (𝓝 L))
+    (hd : ∀ t ∈ Icc u w, t ∉ S → HasDerivAt (fun t : ℝ => (t : ℂ) * F t) (K * F t - G t) t)
+    (hF : IntervalIntegrable F volume u w) (hG : IntervalIntegrable G volume u w) :
+    ∫ t in u..w, G t = K * (∫ t in u..w, F t) - ((w : ℂ) * F w - (u : ℂ) * F u) := by
+  classical
+  set H : ℝ → ℂ := fun t => if t ∈ S then limUnder (𝓝[≠] t) (fun t : ℝ => (t : ℂ) * F t)
+    else (t : ℂ) * F t with hHdef
+  have hSc : IsClosed (S : Set ℝ) := S.finite_toSet.isClosed
+  -- `H = t F` near any point off `S`, and on a punctured neighbourhood of any point
+  have hnear : ∀ t₁ : ℝ, t₁ ∉ S → H =ᶠ[𝓝 t₁] fun t : ℝ => (t : ℂ) * F t := by
+    intro t₁ ht₁
+    filter_upwards [hSc.isOpen_compl.mem_nhds (show t₁ ∈ (S : Set ℝ)ᶜ from ht₁)] with t ht
+    simp only [hHdef, if_neg (show t ∉ S from ht)]
+  have hpunct : ∀ t₁ : ℝ, H =ᶠ[𝓝[≠] t₁] fun t : ℝ => (t : ℂ) * F t := by
+    intro t₁
+    have hfin : ((S : Set ℝ) \ {t₁}).Finite := S.finite_toSet.diff
+    have hmem : ((S : Set ℝ) \ {t₁})ᶜ ∈ 𝓝[≠] t₁ :=
+      nhdsWithin_le_nhds (hfin.isClosed.isOpen_compl.mem_nhds (by simp))
+    filter_upwards [hmem, self_mem_nhdsWithin] with t ht ht'
+    have : t ∉ S := fun h => ht ⟨h, ht'⟩
+    simp only [hHdef, if_neg this]
+  have hcont : ContinuousOn H (Icc u w) := by
+    intro t₁ ht₁
+    refine ContinuousAt.continuousWithinAt ?_
+    by_cases hS : t₁ ∈ S
+    · obtain ⟨L, hL⟩ := hlim t₁ hS
+      rw [← continuousWithinAt_compl_self, ContinuousWithinAt]
+      have hval : H t₁ = L := by simp only [hHdef, if_pos hS]; exact hL.limUnder_eq
+      rw [hval]
+      exact hL.congr' (hpunct t₁).symm
+    · exact ((hd t₁ ht₁ hS).continuousAt).congr_of_eventuallyEq (hnear t₁ hS)
+  have hder : ∀ t ∈ Ioo u w \ (S : Set ℝ), HasDerivAt H (K * F t - G t) t := fun t ht =>
+    (hd t (Ioo_subset_Icc_self ht.1) ht.2).congr_of_eventuallyEq (hnear t ht.2)
+  have h := integral_eq_of_hasDerivAt_off_countable_of_le H _ huw
+    S.countable_toSet hcont hder ((hF.const_mul K).sub hG)
+  have hHu : H u = (u : ℂ) * F u := by simp only [hHdef, if_neg hu]
+  have hHw : H w = (w : ℂ) * F w := by simp only [hHdef, if_neg hw]
+  rw [intervalIntegral.integral_sub (hF.const_mul K) hG, intervalIntegral.integral_const_mul,
+    hHu, hHw] at h
+  linear_combination -h
+
+/-- **[P0.M2.82] IR piece identity along the line, all exponents** (`p ≠ 0`): on a right
+half-plane, off a discrete set of `s`, for `R > |q|` and `F, G` integrable on `(−R, R)`,
+`∫_{−R}^{R} G = (s − 2a − 2b) ∫_{−R}^{R} F − R (F(R) + F(−R))` (`F = bubTF a b p s`, `G` the
+transverse continuation of [P0.M2.18] along the line). -/
+theorem bub_ir_dilation {p : EuclideanSpace ℝ (Fin 1)} (hq : p 0 ≠ 0) (a b : ℂ) :
+    ∃ σ : ℝ, ∀ᶠ s in codiscrete ℂ, σ < s.re → ∀ R : ℝ, |p 0| < R →
+      IntervalIntegrable (bubTF a b p s) volume (-R) R →
+      IntervalIntegrable (fun t => transverseDR s 1
+          ((-b) • propagatorProduct 1 [(0, 0, a), (p, 0, b)] +
+          (b • propagatorProduct 1 [(0, 0, a - 1), (p, 0, b + 1)] +
+            (-b * ((‖p‖ ^ 2 : ℝ) : ℂ)) • propagatorProduct 1 [(0, 0, a), (p, 0, b + 1)]))
+          (bubCoord.symm t)) volume (-R) R →
+      ∫ t in (-R)..R, transverseDR s 1 ((-b) • propagatorProduct 1 [(0, 0, a), (p, 0, b)] +
+          (b • propagatorProduct 1 [(0, 0, a - 1), (p, 0, b + 1)] +
+            (-b * ((‖p‖ ^ 2 : ℝ) : ℂ)) • propagatorProduct 1 [(0, 0, a), (p, 0, b + 1)]))
+          (bubCoord.symm t) =
+        (s - 2 * a - 2 * b) * (∫ t in (-R)..R, bubTF a b p s t) -
+          (R : ℂ) * (bubTF a b p s R + bubTF a b p s (-R)) := by
+  obtain ⟨σ, hσ⟩ := bubIRLim hq a b
+  refine ⟨σ, ?_⟩
+  filter_upwards [hσ, hasDerivAt_mul_transverse_bubble_general a b p] with s hL hD hs R hR hF hG
+  have hq0 := abs_nonneg (p 0)
+  have hR0 : 0 < R := lt_of_le_of_lt hq0 hR
+  have hne : ∀ t : ℝ, |p 0| < |t| → t ≠ 0 ∧ t + p 0 ≠ 0 := fun t ht =>
+    ⟨fun h => by rw [h, abs_zero] at ht; linarith, fun h => by
+      rw [show t = -p 0 by linarith, abs_neg] at ht; linarith⟩
+  have hRa : |R| = R := abs_of_pos hR0
+  have hRm : |-R| = R := by rw [abs_neg, hRa]
+  have e := integral_dilation_interval_of_lim (F := bubTF a b p s) (K := s - 2 * a - 2 * b)
+    (by linarith : -R ≤ R) {0, -p 0}
+    (by
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+      exact ⟨(hne (-R) (by rw [hRm]; exact hR)).1, fun h => (hne (-R) (by rw [hRm]; exact hR)).2
+        (by linarith)⟩)
+    (by
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+      exact ⟨(hne R (by rw [hRa]; exact hR)).1, fun h => (hne R (by rw [hRa]; exact hR)).2
+        (by linarith)⟩)
+    (fun t₁ _ => by
+      obtain ⟨L, hL⟩ := hL hs t₁
+      exact ⟨(t₁ : ℂ) * L, ((continuous_ofReal.tendsto t₁).mono_left nhdsWithin_le_nhds).mul hL⟩)
+    (fun t _ ht => by
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ht
+      exact hD t ht.1 (fun h => ht.2 (by linarith)))
+    hF hG
+  rw [e]
+  push_cast
+  ring
+
+/-- **[P0.M2.83] UV piece identity along the line, all exponents:** on a left half-plane, off a
+discrete set of `s`, for `R > |q|` and `F, G` integrable on `|t| ≥ R`,
+`∫_{|t| ≥ R} G = (s − 2a − 2b) ∫_{|t| ≥ R} F + R (F(R) + F(−R))` ([P0.M2.51], [P0.M2.70],
+[P0.M2.75]). -/
+theorem bub_uv_dilation (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
+    ∃ σ : ℝ, ∀ᶠ s in codiscrete ℂ, s.re < σ → ∀ R : ℝ, |p 0| < R →
+      IntegrableOn (bubTF a b p s) (Ioo (-R) R)ᶜ →
+      IntegrableOn (fun t => transverseDR s 1
+          ((-b) • propagatorProduct 1 [(0, 0, a), (p, 0, b)] +
+          (b • propagatorProduct 1 [(0, 0, a - 1), (p, 0, b + 1)] +
+            (-b * ((‖p‖ ^ 2 : ℝ) : ℂ)) • propagatorProduct 1 [(0, 0, a), (p, 0, b + 1)]))
+          (bubCoord.symm t)) (Ioo (-R) R)ᶜ →
+      ∫ t in (Ioo (-R) R)ᶜ, transverseDR s 1 ((-b) • propagatorProduct 1 [(0, 0, a), (p, 0, b)] +
+          (b • propagatorProduct 1 [(0, 0, a - 1), (p, 0, b + 1)] +
+            (-b * ((‖p‖ ^ 2 : ℝ) : ℂ)) • propagatorProduct 1 [(0, 0, a), (p, 0, b + 1)]))
+          (bubCoord.symm t) =
+        (s - 2 * a - 2 * b) * (∫ t in (Ioo (-R) R)ᶜ, bubTF a b p s t) +
+          (R : ℂ) * (bubTF a b p s R + bubTF a b p s (-R)) := by
+  obtain ⟨σ, hσ⟩ := tendsto_mul_bubTF_uv a b p
+  refine ⟨σ, ?_⟩
+  filter_upwards [hσ, hasDerivAt_mul_transverse_bubble_general a b p] with s hL hD hs R hR hF hG
+  obtain ⟨hP, hM⟩ := hL hs
+  have hq0 := abs_nonneg (p 0)
+  have hR0 : 0 < R := lt_of_le_of_lt hq0 hR
+  have hne : ∀ t : ℝ, |p 0| < |t| → t ≠ 0 ∧ t + p 0 ≠ 0 := fun t ht =>
+    ⟨fun h => by rw [h, abs_zero] at ht; linarith, fun h => by
+      rw [show t = -p 0 by linarith, abs_neg] at ht; linarith⟩
+  have hd : ∀ t : ℝ, R ≤ |t| → HasDerivAt (fun t : ℝ => (t : ℂ) * bubTF a b p s t)
+      ((s - 2 * a - 2 * b - 1 + 1) * bubTF a b p s t -
+        transverseDR s 1 ((-b) • propagatorProduct 1 [(0, 0, a), (p, 0, b)] +
+          (b • propagatorProduct 1 [(0, 0, a - 1), (p, 0, b + 1)] +
+            (-b * ((‖p‖ ^ 2 : ℝ) : ℂ)) • propagatorProduct 1 [(0, 0, a), (p, 0, b + 1)]))
+          (bubCoord.symm t)) t := fun t ht => by
+    have h := hne t (lt_of_lt_of_le hR ht)
+    rw [sub_add_cancel]
+    exact hD t h.1 h.2
+  have hRa : R ≤ |R| := le_abs_self R
+  have hRm : R ≤ |-R| := by rw [abs_neg]; exact le_abs_self R
+  have e := integral_dilation_compl_Ioo (κ := s - 2 * a - 2 * b - 1) hR0
+    (hd R hRa).continuousAt.continuousWithinAt
+    (fun t (ht : R < t) => hd t (ht.le.trans (le_abs_self t)))
+    (hd (-R) hRm).continuousAt.continuousWithinAt
+    (fun t (ht : t < -R) => hd t (by rw [abs_of_neg (by linarith)]; linarith))
+    hF hG hP hM
+  rw [e, sub_add_cancel]
+
 end DISFact.DR

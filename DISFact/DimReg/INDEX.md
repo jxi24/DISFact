@@ -76,6 +76,17 @@ P0.M2.73 | DISFact.DR.bubUVEst_of_succ_right | BubbleIBPGeneral.lean:504 | UV li
 P0.M2.73a | DISFact.DR.bubUVEst_of_succ_left | BubbleIBPGeneral.lean:524 | UV lifting step in `a`
 P0.M2.74 | DISFact.DR.bubUVEst | BubbleIBPGeneral.lean:542 | UV estimate for all exponents
 P0.M2.75 | DISFact.DR.tendsto_mul_bubTF_uv | BubbleIBPGeneral.lean:566 | Dilation boundary terms vanish at infinity (UV input of step (b) of `NOTES/bl...
+P0.M2.76 | DISFact.DR.bubQ_pos_of_ne | BubbleIBPGeneral.lean:597 | For `q ≠ 0` and `x ∈ (0,1)`, `x t² + (1 − x)(t + q)² > 0`
+P0.M2.76a | DISFact.DR.continuous_bubG | BubbleIBPGeneral.lean:611 | For `q ≠ 0`, `Re a, Re b > 0` and `Re c ≥ 0`, the Feynman-parameter profile `...
+P0.M2.77 | DISFact.DR.BubIRLim | BubbleIBPGeneral.lean:645 | Limits at every point for exponents `(a, b)`
+P0.M2.77a | DISFact.DR.eventually_ne_nhdsNE_real | BubbleIBPGeneral.lean:650 | `t ≠ y` eventually along `t → t₁, t ≠ t₁`
+P0.M2.78 | DISFact.DR.bubIRLim_of_re_pos | BubbleIBPGeneral.lean:656 | IR base case
+P0.M2.79 | DISFact.DR.bubIRLim_of_succ_right | BubbleIBPGeneral.lean:674 | IR lifting step in `b`
+P0.M2.79a | DISFact.DR.bubIRLim_of_succ_left | BubbleIBPGeneral.lean:689 | IR lifting step in `a`
+P0.M2.80 | DISFact.DR.bubIRLim | BubbleIBPGeneral.lean:704 | Limits at the singular points for all exponents (`p ≠ 0`)
+P0.M2.81 | DISFact.DR.integral_dilation_interval_of_lim | BubbleIBPGeneral.lean:730 | FTC for the dilation generator across removable points
+P0.M2.82 | DISFact.DR.bub_ir_dilation | BubbleIBPGeneral.lean:777 | IR piece identity along the line, all exponents (`p ≠ 0`)
+P0.M2.83 | DISFact.DR.bub_uv_dilation | BubbleIBPGeneral.lean:826 | UV piece identity along the line, all exponents
 P0.E1.s1 | DISFact.DR.ofReal_add_mem_slitPlane | ComplexMass.lean:32 | Adding a non-negative real keeps a point in the slit plane
 P0.E1.s2 | DISFact.DR.mem_slitPlane_of_mem_complexMassDomain | ComplexMass.lean:41 | Nonzero points of the complex-mass domain lie in the slit plane
 P0.E1.s3 | DISFact.DR.mem_complexMassDomain_of_im_neg | ComplexMass.lean:52 | The open lower half plane lies in the complex-mass domain
