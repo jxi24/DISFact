@@ -375,15 +375,15 @@ P0.M4 | DISFact.DR.euclidean_scalar | MasterIntegrals.lean:218 | Euclidean scala
 P0.M5 | DISFact.DR.euclidean_l2 | MasterIntegrals.lean:233 | Euclidean master formula with an `ℓ_E²` numerator (Peskin–Schroeder (A.45) af...
 P0.M6 | DISFact.DR.euclidean_l4 | MasterIntegrals.lean:253 | Euclidean master formula with an `(ℓ_E²)²` numerator (Peskin–Schroeder (A.47)...
 P0.M8 | DISFact.DR.DimReg.WilsonAxioms.shift_propagator | MasterIntegrals.lean:277 | Completing the square (shift `ℓ → ℓ + x p`)
-P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:41 | Gaussian generators are good (#43)
-P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:51 | Massive complex-mass generators are good (#44)
-P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:59 | Massive real-mass generators are good (#44)
-P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:76 | Massless bubble, convergent-strip case (#45)
-P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:94 | Every complex-mass generator is good (#46)
-P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:104 | Every real-mass generator is good (#46)
-P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:116 | [TODO-def] Massless bubble
-P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:126 | [TODO-def] The radial construction obeys Wilson's axioms
-P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:140 | [TODO-def] Agreement with Lebesgue integration at integer dimension
+P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:42 | Gaussian generators are good (#43)
+P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:52 | Massive complex-mass generators are good (#44)
+P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:60 | Massive real-mass generators are good (#44)
+P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:77 | Massless bubble, convergent-strip case (#45)
+P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:95 | Every complex-mass generator is good (#46)
+P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:105 | Every real-mass generator is good (#46)
+P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:117 | [TODO-def] Massless bubble
+P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:127 | [TODO-def] The radial construction obeys Wilson's axioms
+P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:141 | [TODO-def] Agreement with Lebesgue integration at integer dimension
 P0.d1 | DISFact.DR.sphereArea | Radial.lean:19 | Area of the unit sphere in complex dimension `s`
 P0.d2 | DISFact.DR.radialIntegral | Radial.lean:23 | Radial integral `∫₀^∞ r^{s−1} f(r) dr` (Lebesgue integral; Mathlib's junk val...
 P0.d3 | DISFact.DR.propagatorClosedForm | Radial.lean:28 | Closed form of the propagator radial integral `M^{s−2b} Γ(s/2) Γ(b − s/2) / (...
@@ -946,3 +946,22 @@ P0b.s16 | DISFact.DR.scaleRegular_of_mem_admissible | WilsonScalingProof.lean:24
 P0b.s17 | DISFact.DR.ContinuesPiece.rescale | WilsonScalingProof.lean:261 | Pieces of a rescaled integrand
 P0b.s18 | DISFact.DR.splitDR_rescale_of_scaleRegular | WilsonScalingProof.lean:297 | Scaling of the split continuation for a good, scale-regular integrand
 P0b.20 | DISFact.DR.radialDimReg_scaling | WilsonScalingProof.lean:327 | Scaling axiom of `radialDimReg` (the `scaling` field of [P0b])
+P0b.t1 | DISFact.DR.RegularOutside | WilsonTranslationProof.lean:30 | Regular outside `R₀`
+P0b.t2 | DISFact.DR.continuesPiece_zero | WilsonTranslationProof.lean:35 | The zero integrand continues every piece by `0`
+P0b.t2a | DISFact.DR.ContinuesPiece.congr_pos | WilsonTranslationProof.lean:42 | Continuations of pieces depend only on the values at `ρ > 0`
+P0b.t2b | DISFact.DR.ContinuesPiece.sdiff | WilsonTranslationProof.lean:53 | Difference of pieces
+P0b.t3 | DISFact.DR.ContinuesPiece.translate | WilsonTranslationProof.lean:68 | Pieces of a translated integrand
+P0b.t4 | DISFact.DR.RegularOutside.add_smul | WilsonTranslationProof.lean:85 | Regularity outside a ball is closed under `f, g ↦ c f + g`
+P0b.t4a | DISFact.DR.regOutSubmodule | WilsonTranslationProof.lean:95 | The submodule of integrands regular outside some ball (with radially admissib...
+P0b.t4b | DISFact.DR.mem_regOut_congr_pos | WilsonTranslationProof.lean:119 | Membership in `regOutSubmodule` depends only on the values at `ρ > 0`
+P0b.t5 | DISFact.DR.splitDR_translate_of_regularOutside | WilsonTranslationProof.lean:132 | Translation of the split continuation for a good integrand regular outside a...
+P0b.t6 | DISFact.DR.regularOutside_hardLoop | WilsonTranslationProof.lean:189 | Hard loops are regular outside their singular points
+P0b.t6a | DISFact.DR.mem_regOut_hardLoop | WilsonTranslationProof.lean:219 | Hard loops are in `regOutSubmodule`
+P0b.t7 | DISFact.DR.mem_regOut_polyNum_mul | WilsonTranslationProof.lean:227 | A polynomial numerator times `∏ᵢ (ρ² + ‖v + pᵢ‖² + μᵢ)^{−bᵢ}` (masses in `com...
+P0b.t8 | DISFact.DR.mem_regOut_cmdDen | WilsonTranslationProof.lean:247 | `∏ᵢ (ρ² + ‖v + pᵢ‖² + μᵢ)^{−bᵢ}` with masses in `complexMassDomain` is in `re...
+P0b.t9 | DISFact.DR.mem_regOut_propagatorProductC | WilsonTranslationProof.lean:279 | Every complex-mass product with masses in `complexMassDomain` is in `regOutSu...
+P0b.t10 | DISFact.DR.mem_regOut_translate_rescale_propagatorProductC | WilsonTranslationProof.lean:306 | Translated, rescaled complex-mass products are in `regOutSubmodule`
+P0b.t11 | DISFact.DR.mem_regOut_translate_rescale_propagatorProduct | WilsonTranslationProof.lean:318 | Translated, rescaled real-mass products are in `regOutSubmodule`
+P0b.t12 | DISFact.DR.mem_regOut_translate_rescale_gaussian | WilsonTranslationProof.lean:330 | Translated, rescaled Gaussians are in `regOutSubmodule`
+P0b.t13 | DISFact.DR.mem_regOut_of_mem_admissible | WilsonTranslationProof.lean:355 | Every admissible integrand is regular outside some ball
+P0b.21 | DISFact.DR.radialDimReg_translation | WilsonTranslationProof.lean:366 | Translation axiom of `radialDimReg` (the `translation` field of [P0b])
