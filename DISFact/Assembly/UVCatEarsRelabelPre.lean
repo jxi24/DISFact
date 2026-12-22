@@ -208,4 +208,148 @@ theorem openChain_relabel_eq_none_of_legs (t : Term (Γ.relabel σV σH)) {vT : 
   rw [hlen]
   exact hl
 
+/-- **[R.15a.3.E.h2p9]** Without gluon half-edges and with at most one quark slot of each
+flavour at every vertex, the open chains [GE.E24n] of a relabelled base term are, up to order,
+the half-edge images of those at the pulled-back routing. -/
+theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    {vT : Fin Γ.g.nV} {hss : List (List (Fin Γ.g.nH))}
+    (ht : ∀ v, Γ.g.kind v = .target ↔ v = vT)
+    (hu : ∀ v f, ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
+    (hg : ∀ h, Γ.g.field h ≠ .gluon)
+    (ho : openChains (Term.base k R.unrelabel) = some hss) :
+    ∃ hss₁, openChains (Term.base k R) = some hss₁ ∧ hss₁.Perm (hss.map (List.map σH)) := by
+  have ht₀ : ((List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target) = some vT :=
+    find?_eq_some_of_unique (List.mem_finRange _) (by simp [(ht vT).2 rfl])
+      (fun v _ hv => (ht v).1 (by simpa using hv))
+  have hg' : ∀ h, (Γ.relabel σV σH).g.field h ≠ .gluon := fun h => hg (σH.symm h)
+  let isQuark {G : CutGraph nf} (h : Fin G.g.nH) : Bool :=
+    match G.g.field h with | .quark _ => true | _ => false
+  let isQuarkLeg {G : CutGraph nf} (h : Fin G.g.nH) : Bool :=
+    match G.g.field h with | .quark _ | .antiquark _ => true | _ => false
+  let validLeg {G : CutGraph nf} (h : Fin G.g.nH) : Bool :=
+    match G.g.field h with
+    | .quark _ | .antiquark _ => true
+    | .gluon => !(G.g.kind (G.g.vtx (G.g.pair h)) == .target)
+    | _ => false
+  let endsAtTarget {G : CutGraph nf} (hs : List (Fin G.g.nH)) : Bool :=
+    match hs.getLast? with
+    | some hk => G.g.kind (G.g.vtx (G.g.pair hk)) == .target
+    | none => false
+  let onC {G : CutGraph nf} (hs : List (Fin G.g.nH)) (v : Fin G.g.nV) : Bool :=
+    hs.tail.any fun h => G.g.vtx h == v
+  let okKind {G : CutGraph nf} (v : Fin G.g.nV) : Bool :=
+    match G.g.kind v with
+    | .qqg _ | .current _ | .ctQuark _ _ | .ctCurrent _ _ => true
+    | _ => false
+  let guard (G : CutGraph nf) (v : Fin G.g.nV) (starts : List (Fin G.g.nH))
+      (cs : List (List (Fin G.g.nH))) : Bool :=
+    (!starts.isEmpty && ((hList G v).filter fun h => isQuarkLeg h).length == 2 * starts.length &&
+        (hList G v).all fun h => validLeg h) && true &&
+      k.pdf.isNone && cs.all (fun hs => endsAtTarget hs) &&
+      (innerGluonReps (Γ := G)).all (fun h =>
+        cs.any fun hs => onC hs (G.g.vtx h) && onC hs (G.g.vtx (G.g.pair h))) &&
+      (List.finRange G.g.nV).all (fun v =>
+        G.g.kind v == .target || (cs.any (fun hs => onC hs v) && okKind v))
+  let starts₀ := (hList Γ vT).filter fun h => isQuark h
+  let hss₀ := starts₀.map fun h0 => h0 :: walkQuark Γ.g.nH h0
+  let starts₁ := (hList (Γ.relabel σV σH) (σV vT)).filter fun h => isQuark h
+  let hss₁ := starts₁.map fun h0 => h0 :: walkQuark (Γ := Γ.relabel σV σH)
+    (Γ.relabel σV σH).g.nH h0
+  have hst : starts₁.Perm (starts₀.map σH) :=
+    filter_perm_map' (hList_relabel_perm Γ σV σH vT) (fun h => by
+      change isQuark (G := Γ.relabel σV σH) (σH h) = isQuark (G := Γ) h
+      dsimp only [isQuark]
+      erw [relabel_field])
+  have hP : hss₁.Perm (hss₀.map (List.map σH)) := by
+    refine (hst.map _).trans (List.Perm.of_eq ?_)
+    erw [List.map_map, List.map_map]
+    refine List.map_congr_left fun a _ => ?_
+    exact congrArg (List.cons (σH a)) (walkQuark_unrelabel hu _ a)
+  have hie : ∀ {α : Type} (l : List α), l.isEmpty = (l.length == 0) := fun l => by
+    cases l <;> rfl
+  have hlen0 : starts₁.length = starts₀.length := by
+    rw [hst.length_eq]; erw [List.length_map]
+  have hlen : ((hList (Γ.relabel σV σH) (σV vT)).filter fun h => isQuarkLeg h).length =
+      ((hList Γ vT).filter fun h => isQuarkLeg h).length := by
+    have h := (filter_perm_map' (hList_relabel_perm Γ σV σH vT)
+      (p := fun h => isQuarkLeg (G := Γ) h)
+      (p' := fun h => isQuarkLeg (G := Γ.relabel σV σH) h) (fun h => by
+        change isQuarkLeg (G := Γ.relabel σV σH) (σH h) = isQuarkLeg (G := Γ) h
+        dsimp only [isQuarkLeg]
+        erw [relabel_field])).length_eq
+    erw [List.length_map] at h
+    exact h
+  have hlegs : ((hList (Γ.relabel σV σH) (σV vT)).all fun h => validLeg h) =
+      (hList Γ vT).all fun h => validLeg h := by
+    refine ((hList_relabel_perm Γ σV σH vT).all_eq).trans ?_
+    erw [List.all_map]
+    apply List.all_congr rfl
+    intros
+    change validLeg (G := Γ.relabel σV σH) (σH _) = validLeg (G := Γ) _
+    dsimp only [validLeg]
+    erw [relabel_field, relabel_pair, relabel_vtx, relabel_kind]
+  have hend : (hss₁.all fun hs => endsAtTarget hs) = hss₀.all fun hs => endsAtTarget hs := by
+    refine hP.all_eq.trans ?_
+    erw [List.all_map]
+    apply List.all_congr rfl
+    intro hs
+    change endsAtTarget (G := Γ.relabel σV σH) (hs.map σH) = endsAtTarget (G := Γ) hs
+    dsimp only [endsAtTarget]
+    erw [List.getLast?_map]
+    cases hs.getLast? with
+    | none => rfl
+    | some h =>
+      dsimp only [Option.map]
+      erw [relabel_pair, relabel_vtx, relabel_kind]
+  have hin : ∀ G : CutGraph nf, (∀ h, G.g.field h ≠ .gluon) → innerGluonReps (Γ := G) = [] :=
+    fun G hG => by simp only [innerGluonReps, gluonReps_eq_nil (Γ := G) hG, List.filter_nil]
+  have hon : ∀ (hs : List (Fin Γ.g.nH)) (v : Fin Γ.g.nV),
+      onC (G := Γ.relabel σV σH) (hs.map σH) (σV v) = onC (G := Γ) hs v := by
+    intro hs v
+    dsimp only [onC]
+    erw [← List.map_tail, List.any_map]
+    apply List.any_congr rfl
+    intro h
+    change ((Γ.relabel σV σH).g.vtx (σH h) == σV v) = (Γ.g.vtx h == v)
+    erw [relabel_vtx]
+    apply Bool.eq_iff_iff.mpr
+    erw [beq_iff_eq, beq_iff_eq]
+    exact σV.injective.eq_iff
+  have hvp : ∀ v, ((Γ.relabel σV σH).g.kind (σV v) == .target ||
+        ((hss₁.any fun hs => onC hs (σV v)) && okKind (G := Γ.relabel σV σH) (σV v))) =
+      (Γ.g.kind v == .target || ((hss₀.any fun hs => onC hs v) && okKind (G := Γ) v)) := by
+    intro v
+    have hany : ((hss₀.map (List.map σH)).any fun hs => onC (G := Γ.relabel σV σH) hs (σV v)) =
+        hss₀.any fun hs => onC hs v := by
+      rw [List.any_map]
+      apply List.any_congr rfl
+      intros
+      exact hon _ v
+    rw [perm_any_eq hP]
+    erw [hany]
+    dsimp only [okKind]
+    erw [relabel_kind]
+  have hcov : ((List.finRange (Γ.relabel σV σH).g.nV).all fun v =>
+        (Γ.relabel σV σH).g.kind v == .target || ((hss₁.any fun hs => onC hs v) && okKind v)) =
+      (List.finRange Γ.g.nV).all fun v =>
+        Γ.g.kind v == .target || ((hss₀.any fun hs => onC hs v) && okKind v) := by
+    apply Bool.eq_iff_iff.mpr
+    simp only [List.all_eq_true, List.mem_finRange, true_implies]
+    exact ⟨fun h v => hvp v ▸ h (σV v), fun h v => by
+      obtain ⟨w, rfl⟩ := σV.surjective v
+      rw [hvp]; exact h w⟩
+  have hguard : guard (Γ.relabel σV σH) (σV vT) starts₁ hss₁ = guard Γ vT starts₀ hss₀ := by
+    dsimp only [guard]
+    rw [hie starts₁, hie starts₀, hlen0, hlen, hlegs, hend, hin _ hg, hin _ hg', hcov, List.all_nil, List.all_nil]
+  unfold openChains at ho ⊢
+  rw [ht₀] at ho
+  rw [findTarget_relabel ht]
+  change (if guard Γ vT starts₀ hss₀ = true then some hss₀ else none) = some hss at ho
+  change ∃ hss', (if guard (Γ.relabel σV σH) (σV vT) starts₁ hss₁ = true then some hss₁ else none)
+    = some hss' ∧ _
+  rw [hguard]
+  split_ifs at ho with hC
+  obtain rfl := Option.some.inj ho
+  exact ⟨hss₁, ite_eq_left hC, hP⟩
+
 end DISFact.GE
