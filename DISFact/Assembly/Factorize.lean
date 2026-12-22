@@ -651,8 +651,9 @@ set_option maxHeartbeats 1000000 in
 a DIS cut graph with a counterterm vertex and `gPower = 2` that is not a labelling [R.15a.3.c9] of
 one of the eight counterterm handbags [R.15a.3.c1]–[R.15a.3.c4], [R.15a.3.c10]–[R.15a.3.c13] has
 dim-reg value `0`: outside the
-chain scope [GE.E24] (`ctGluon`, `ctGhost`, four target legs), or an on-shell insertion [GE.E27b]
-(`ctQuark` on the cut line). Precedent: [GE.E33ac]. The same holds for its region terms
+chain scope [GE.E24] (`ctGluon`, `ctGhost`, four target legs). The on-shell insertions [GE.E27b]
+(`ctQuark` on the cut line) are excluded by `hcut`: they have the value [GE.15r]
+(old → new, B95 (A), project lead 2026-12-22: without `hcut`, value `0` → with `hcut`). Precedent: [GE.E33ac]. The same holds for its region terms
 [R.15a.3.p2k] (B61, decision (i) for [R.15a.3.p2e], project lead 2026-12-09; old statement: only
 the graph's own value `= 0`). The antiquark-flow handbags [R.15a.3.c10]–[c13] were added to `hnot`
 by B63, decision (A), project lead 2026-12-14 (old `hnot`: the quark-flow [c1]–[c4] only).
@@ -670,6 +671,8 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
       Γ ∉ CtGraphs.labellings (CtGraphs.antiCtCurrentRight f) ∧
       Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f) ∧
       Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkRight f))
+    (hcut : ¬ ∀ (k : GE.Kin th.nf) (R : GE.MomentumRouting Γ),
+      GE.onShellInsertion (GE.Term.base k R) = true)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
     GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 ∧
       regionValueD ren.ct T Γ i x Q μr ε = 0 := by
@@ -689,9 +692,7 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
       · exact ((hnot f).2.2.2.1 h).elim
       · exact ((hnot f).2.2.2.2.2.2.1 h).elim
       · exact ((hnot f).2.2.2.2.2.2.2 h).elim
-      · have hos := CtGraphs.evalD_disExpr_and_regions_of_onShellInsertion ren.ct T i x Q μr ε
-          (fun R _ => h (GE.disKin th ren.ct T i x Q μr) R)
-        exact hos
+      · exact (hcut h).elim
   · -- `ctGluon` / `ctGhost`: outside every chain construction [R.15a.3.p2h.h4]
     exact CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost ren.ct T i x Q μr ε v 1 hvg
 

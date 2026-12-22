@@ -1628,6 +1628,21 @@ structure UVSub (Γ : CutGraph nf) where
   /-- its kind -/
   kind : UVKind
 
+/-- **[GE.11g] Residue rule of a quark line** next to an on-shell insertion (B93 (A), B94-2, project
+lead 2026-12-22; `NOTES/design-struck-line.md`). With `p` the on-shell momentum along the fermion
+flow, `p̸ (i c p̸) (i p̸/p²) = −c p̸` and `p̸ (p̸ − l̸) p̸/p² = l̸ + p̸ ((p−l)² − l²)/p²`, the last bracket
+giving scaleless tadpoles. So on the insertion's three quark lines the numerator over denominator
+[GE.E22] is replaced by:
+* `cut`: the sign `±1` of the cut numerator relative to the flow momentum (`+` if the flow crosses the
+  cut from left to right, B49);
+* `prop`: the `i` of the on-shell propagator, conjugated right of the cut;
+* `num g`: the numerator is the slash of the momentum of half-edge `g` (the loop's gluon), over the
+  line's own denominator. -/
+inductive LineRes (Γ : CutGraph nf)
+  | cut
+  | prop
+  | num (g : Fin Γ.g.nH)
+
 /-- **[GE.12] A factorized term** of a graph expression (B18, S1): kinematic data, a routing, a
 momentum substitution for each vertex factor (`vsub`) and for the propagator on the line of each
 half-edge (`lsub`; the two half-edges of a line should agree), a Dirac operator inserted on each
@@ -1667,6 +1682,9 @@ structure Term (Γ : CutGraph nf) where
   hardPlus : Option (Fin Γ.g.loops) := none
   /-- B68 (A): use leading-power kinematics in the factors; the exact cut still uses [GE.11b]. -/
   leadingPower : Bool := false
+  /-- B93 (A), B94-2: residue rules [GE.11g] of quark lines (by outgoing half-edge). `none` on every
+  term of an expression; set only by the evaluators, [GE.E27r], [GE.E27s]. -/
+  res : Fin Γ.g.nH → Option (LineRes Γ) := fun _ => none
 
 /-- **[GE.12a] The unmodified term** of a cut graph: identity substitutions, no insertions,
 Feynman-gauge gluon numerators, no PDF counterterm. -/
@@ -1682,6 +1700,14 @@ def Term.base {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ) : Term Γ
   uvSub := []
   blobMap := none
   hardPlus := none
+
+/-- **[GE.12a]** A base term has no residue rules [GE.11g]. -/
+@[simp] theorem Term.base_res {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
+    (h : Fin Γ.g.nH) : (Term.base k R).res h = none := rfl
+
+/-- **[GE.12r]** The term with the residue rules [GE.11g] `r` (B93 (A), B94-2). -/
+def Term.withRes {Γ : CutGraph nf} (t : Term Γ) (r : Fin Γ.g.nH → Option (LineRes Γ)) : Term Γ :=
+  { t with res := r }
 
 /-- **[GE.12.h1]** The term used in the factors. The original term supplies the exact cut data. -/
 def Term.factorTerm {Γ : CutGraph nf} (t : Term Γ) : Term Γ :=
@@ -2126,7 +2152,9 @@ noncomputable def vertexFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ
 `ins(pair ho) · N · ins(ho)`, rows at the incoming end `pair ho` (see [GE.E10]).
 Cut numerator, old → new (B49 extension to [GE.E10a], project lead 2026-12-13): the slash of the
 outgoing-quark momentum `propMom ho` → the slash of the positive-energy momentum of the left
-half-edge [GE.E14f], whatever the fermion-flow orientation, as in [GE.E22]. -/
+half-edge [GE.E14f], whatever the fermion-flow orientation, as in [GE.E22].
+Old → new (B93 (A), B94-2, project lead 2026-12-22): a line with a residue rule `t.res ho` [GE.11g]
+takes that rule; unchanged without one. -/
 noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     Matrix (Fin 4) (Fin 4) ℂ :=
   let hi := Γ.g.pair ho
@@ -2137,9 +2165,17 @@ noncomputable def quarkLineMat (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (ho 
   let pp : LC := t.propMom ho ℓ
   let N : Matrix (Fin 4) (Fin 4) ℂ :=
     if tgt then 1
-    else if cut then D4.γ (cvec (t.propMom hc ℓ))
-    else (Chain.sideConj left Complex.I /
-        Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pp)
+    else if cut then
+      match t.res ho with
+      | some .cut => (if left then (1 : ℂ) else -1) • 1
+      | _ => D4.γ (cvec (t.propMom hc ℓ))
+    else
+      match t.res ho with
+      | some .prop => Chain.sideConj left Complex.I • 1
+      | some (.num g) => (Chain.sideConj left Complex.I /
+          Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec (t.propMom g ℓ))
+      | _ => (Chain.sideConj left Complex.I /
+          Model.SM.feynmanDenom left (LC.dot pp pp : ℂ) η) • D4.γ (cvec pp)
   t.ins hi * N * t.ins ho
 
 /-- **[GE.E10b] Numerator-over-denominator of a gluon line** of half-edge `h`, with Lorentz label
@@ -2809,7 +2845,8 @@ theorem ltCoeff_eq_sum (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ.
 * Otherwise `N = i p̸/(p² + iη)`, conjugated right of the cut, with `p²` from [GE.E21c].
 * Virtual-loop lines [GE.E8b] keep the full off-shell numerator `p̸` (B40, project lead
   2026-12-07; old: the on-shell numerator `p⁻ = (p_T² − c² l_reg²)/(2p⁺)`, Q-G2).
--/
+* Old → new (B93 (A), B94-2, project lead 2026-12-22): a line with a residue rule `t.res ho`
+  [GE.11g] takes that rule; unchanged without one. -/
 noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
   let hi := Γ.g.pair ho
@@ -2819,9 +2856,17 @@ noncomputable def quarkLineD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : F
   let hc := if left then ho else hi
   let N : List (Chain.FTerm (Fin 4 → ℂ)) :=
     if tgt then fone
-    else if cut then momLine t H hc (t.propMom hc H.loops)
-    else fsmul (Chain.sideConj left Complex.I /
-        Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H ho (t.propMom ho H.loops))
+    else if cut then
+      match t.res ho with
+      | some .cut => fsmul (if left then 1 else -1) fone
+      | _ => momLine t H hc (t.propMom hc H.loops)
+    else
+      match t.res ho with
+      | some .prop => fsmul (Chain.sideConj left Complex.I) fone
+      | some (.num g) => fsmul (Chain.sideConj left Complex.I /
+          Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H g (t.propMom g H.loops))
+      | _ => fsmul (Chain.sideConj left Complex.I /
+          Model.SM.feynmanDenom left (sqD t H ho) η) (momLine t H ho (t.propMom ho H.loops))
   fmul (matLine (t.ins hi)) (fmul N (matLine (t.ins ho)))
 
 /-- **[GE.E23] End of a gluon numerator term:** a Lorentz label shared with the other end
@@ -4031,6 +4076,59 @@ def onShellInsertion {Γ : CutGraph nf} (t : Term Γ) : Bool :=
       (List.finRange Γ.g.nH).any fun h' => Canon.isCut Γ h' && Γ.g.field h' != .eikonal &&
         (same h h' || same h (Γ.g.pair h'))
 
+/-- **[GE.E27q] Struck lines of an on-shell insertion** at `gPower = 2` (B93 (A), B94-2, project lead
+2026-12-22): the pairs `(c, u)` of outgoing quark half-edges (along the fermion flow) with `c` cut, `u`
+uncut, neither line at the target, and the same routing. Empty at other orders, where [GE.E27b]
+keeps the value `0`. -/
+def struckLines {Γ : CutGraph nf} (t : Term Γ) : List (Fin Γ.g.nH × Fin Γ.g.nH) :=
+  let R := t.route
+  let atT : Fin Γ.g.nH → Bool := fun h =>
+    Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
+  let outs := (List.finRange Γ.g.nH).filter fun h =>
+    (match Γ.g.field h with | .quark _ => true | _ => false) && !atT h
+  if Γ.g.gPower = 2 then
+    (outs.filter (Canon.isCut Γ)).flatMap fun c =>
+      (outs.filter fun u => !Canon.isCut Γ u && R.qCoeff u == R.qCoeff c &&
+        (List.finRange Γ.g.loops).all fun j => R.loopCoeff u j == R.loopCoeff c j).map fun u => (c, u)
+  else []
+
+/-- **[GE.E27r] Residue term of a cut-line `ctQuark` graph** (B94-2, project lead 2026-12-22): for a
+single struck pair [GE.E27q] joined by a `ctQuark` vertex, the term with the residue rules [GE.11g] on
+the cut and the on-shell line, so that the chain is `−1 ×` the chain with the bare cut line. -/
+def struckCt {Γ : CutGraph nf} (t : Term Γ) : Option (Term Γ) :=
+  match struckLines t with
+  | [(c, u)] =>
+    let isCt : Fin Γ.g.nV → Bool := fun v =>
+      match Γ.g.kind v with | .ctQuark _ _ => true | _ => false
+    if (Γ.g.vtx c == Γ.g.vtx (Γ.g.pair u) && isCt (Γ.g.vtx c)) ||
+        (Γ.g.vtx u == Γ.g.vtx (Γ.g.pair c) && isCt (Γ.g.vtx u)) then
+      some (t.withRes fun h => if h = c then some .cut else if h = u then some .prop else none)
+    else none
+  | _ => none
+
+/-- **[GE.E27s] Residue term of a struck-line self-energy** (B93 (A), project lead 2026-12-22): for a
+single struck pair `(c, u)` [GE.E27q] joined by a quark line `s` and a gluon line `g`, both uncut and
+from the same first to the same second vertex of the flow, the term with the residue rules [GE.11g]:
+the loop quark's numerator is the slash of the gluon's momentum. The result is regular in `p²`. -/
+def struckSE {Γ : CutGraph nf} (t : Term Γ) : Option (Term Γ) :=
+  match struckLines t with
+  | [(c, u)] =>
+    let cand : List (Fin Γ.g.nH × Fin Γ.g.nH) := (List.finRange Γ.g.nH).flatMap fun s =>
+      ((List.finRange Γ.g.nH).filter fun g =>
+        (match Γ.g.field s with | .quark _ => true | _ => false) && Γ.g.field g == .gluon &&
+          !Canon.isCut Γ s && !Canon.isCut Γ g &&
+          Γ.g.vtx g == Γ.g.vtx s && Γ.g.vtx (Γ.g.pair g) == Γ.g.vtx (Γ.g.pair s) &&
+          ((Γ.g.vtx (Γ.g.pair u) == Γ.g.vtx s && Γ.g.vtx c == Γ.g.vtx (Γ.g.pair s)) ||
+            (Γ.g.vtx (Γ.g.pair c) == Γ.g.vtx s && Γ.g.vtx u == Γ.g.vtx (Γ.g.pair s)))).map
+        fun g => (s, g)
+    match cand with
+    | [(s, g)] =>
+      some (t.withRes fun h =>
+        if h = c then some .cut else if h = u then some .prop
+        else if h = s then some (.num g) else none)
+    | _ => none
+  | _ => none
+
 /-- **[GE.8b]** The minus component of a line momentum is linear in the loops' minus components. -/
 theorem lineMomentum_minus {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC) (h : Fin Γ.g.nH)
     (L : FullLoop Γ) :
@@ -4393,6 +4491,23 @@ noncomputable def uvBarInput {Γ : CutGraph nf} (t : Term Γ) (u : Fin Γ.g.loop
       ε * ∫ σ in (0 : ℝ)..1,
         (σ : ℂ) ^ (-1 - ε) * (uvBarShell t u ℓ ε tt η σ - uvBarShell t u ℓ ε tt η 0)
 
+/-- **[GE.14r] 4-d value of an on-shell insertion** (B93 (A), project lead 2026-12-22): for a
+struck-line self-energy [GE.E27s] in Feynman gauge (`gaugeParam = 1`), half (one factor `√R` per side
+of the cut, Q-G1) of the residue integrand, minus its `uvSub` ray subtractions as in [GE.14]. In the
+loop variables shared by the cuts it cancels the real cut's `1/P²` at `l_T = z p_T`. `0` for every
+other insertion (counterterm graphs count on the UV side, [R.15a.d1b]), for PDF terms and for
+`gaugeParam ≠ 1` (the gauge terms are scaleless `1/(l²)²` tadpoles with support at `l⁺ = 0`, which this
+form does not see). Old value: `0` always. -/
+noncomputable def struckEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
+  open Classical in
+  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || decide (t.kin.gaugeParam ≠ 1) then 0
+  else match struckSE t with
+    | none => 0
+    | some t' => (1 / 2 : ℂ) *
+        (limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t' ℓ η) -
+          (t'.uvSub.map fun u => uvSubtractionRay (uvRayInput t' u.loop ℓ) (uvBarInput t' u.loop ℓ)
+            t'.kin.μ (ℓ u.loop).2).sum)
+
 /-- **[GE.14] TODO-def (partial). Four-dimensional evaluation of one term**
 (`NOTES/design-graph-values.md` §1–§4, §7). At light-front loop variables `(k⁺, k_T)`, the
 `i0 → 0⁺` limit (taken last) of [GE.E15]:
@@ -4421,9 +4536,11 @@ family [GE.E30a] (B87) for the compensator, at `μ = kin.μ` (the renormalizatio
 for `disIntegrand` only: `termEvalD` ignores `uvSub` ([GE.15]; B21 (b)).
 **Not yet included (hence still TODO-def):** the B15 (b′) detour near non-pinch ring zeros ([LF.25], [LF.26]); the overall
 normalization (Q-G5: `1/(4π)` of Q9, `(2π)^{−4}` per loop including target loops, `e` stripped)
-is to be fixed by the Born check (Agent H). -/
+is to be fixed by the Born check (Agent H).
+**On-shell insertions**, old → new (B93 (A), project lead 2026-12-22): value `0` → [GE.14r], which is
+nonzero only for the struck-line self-energy at `gPower = 2`, `gaugeParam = 1`. -/
 noncomputable def termEval {Γ : CutGraph nf} (t : Term Γ) : Integrand Γ := fun ℓ =>
-  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || onShellInsertion t then 0
+  if t.pdfCt.isSome || t.kin.pdf.isSome || hasCt (Γ := Γ) || onShellInsertion t then struckEval t ℓ
   else limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => termEvalAt t ℓ η) -
     (t.uvSub.map fun u => uvSubtractionRay (uvRayInput t u.loop ℓ) (uvBarInput t u.loop ℓ)
       t.kin.μ (ℓ u.loop).2).sum
@@ -4519,15 +4636,34 @@ noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : F
   ((bps.zip bps.tail).map fun ab =>
     DR.endpointDR (fun ε' x => hardPlusIntegrand D t j c b η ε' (ab.1 + x)) (ab.2 - ab.1) ε).sum
 
+/-- **[GE.15r] Dim-reg value of an on-shell insertion** (B94-2, B93 (A), project lead 2026-12-22):
+for a cut-line `ctQuark` graph [GE.E27r], half (one factor `√R` per graph, Q-G1) of the tree value of
+the residue term, i.e. `−½ ct(ctQuark f 1) ×` the Born value; the coefficient and coupling prefactors
+are those of [GE.15d]. Feynman gauge only for now: `0` for `gaugeParam ≠ 1`, as its partner [GE.14r].
+`0` for every other insertion: the struck-line self-energy is scaleless. Old value: `0` always. -/
+noncomputable def struckValueD {Γ : CutGraph nf} (t : Term Γ) (ε : ℂ) : ℂ :=
+  open Classical in
+  if t.pdfCt.isSome || t.kin.pdf.isSome || decide (t.kin.gaugeParam ≠ 1) then 0
+  else match struckCt t with
+    | none => 0
+    | some t' => (1 / 2 : ℂ) * (ctCoeff t' ε *
+        FR.couplingFactor t'.kin.μ ε (Γ.g.gPower - 2 * ctOrderSum (Γ := Γ)) *
+        match hardShape t'.route with
+        | .tree => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+            ∫ ℓ : LoopMomenta Γ, termEvalDAt t' false 0 0 ℓ η ε ∂pinMeasure (pinPlus t')
+        | _ => 0)
+
 /-- **[GE.15d] The value of [GE.15] without the PDF-counterterm branch** (B30; the body of [GE.15]
 before the branch was added): `0` on PDF-counterterm terms and on-shell insertions, else the bare
 dim-reg value described in [GE.15]. A counterterm graph is evaluated with unit counterterm
 coefficients in the chain ([GE.E24i]) times their product [GE.E14r], and its bare-coupling factor
 counts only the `g_s` that are not part of a counterterm coefficient ([GE.E14s]; Q-H1, [H.1]). [GE.15] uses it for every term
 without a `pdfCt` replacement, and the PDF-counterterm branch [GE.E33o] uses it for the tree PDF
-[GE.E33n] (so that [GE.15] is not defined by recursion on itself). -/
+[GE.E33n] (so that [GE.15] is not defined by recursion on itself).
+Old → new (B94-2, project lead 2026-12-22): on-shell insertions `0` → [GE.15r], nonzero only for the
+cut-line `ctQuark` graphs (`−½ δ₂ ×` Born each). -/
 noncomputable def termEvalDBare {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
-  if t.pdfCt.isSome || onShellInsertion t then 0
+  if t.pdfCt.isSome || onShellInsertion t then struckValueD t ε
   else
     ctCoeff t ε * FR.couplingFactor t.kin.μ ε (Γ.g.gPower - 2 * ctOrderSum (Γ := Γ)) *
     match hardShape t.route with

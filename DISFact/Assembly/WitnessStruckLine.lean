@@ -109,16 +109,14 @@ theorem onShellInsertion_of_struck (H : HasQuarkOrder G f .struck T p q x y)
     exact key a c (by simp [GE.Canon.isCut, a1, a3, hx, hp])
       (by simp [GE.Canon.isCut, c1, c3, hq, hy, H.kq, H.ky]) ka ka' a2 c2 eL eQ
 
-/-- **[P5.V.d2]** The virtual cuts of the struck-line self-energy have no supported term. The zero
-is the amputation convention of the evaluator (Q-G1, B33 (a)), not a zero of the diagram's
-integrand. -/
-theorem supportedTerms_eq_empty_of_struck (H : HasQuarkOrder G f .struck T p q x y)
+/-- **[P5.V.d2]** On the virtual cuts of the struck-line self-energy the 4-d value of every term is
+the residue value [GE.14r]. Old → new (B93 (A), project lead 2026-12-22): old: `supportedTerms_eq_empty_of_struck`,
+no supported term, as [GE.14] was `0` on on-shell insertions. -/
+theorem termEval_eq_struckEval_of_struck (H : HasQuarkOrder G f .struck T p q x y)
     {s : Fin G.nV → Bool} (hpq : s p = s q) (hx : s x = true) (hy : s y = false)
-    (e : GE.GraphExpr (⟨G, s⟩ : CutGraph nf)) : spacelikeWitnessSupportedTerms f e = ∅ := by
-  classical
-  refine Finset.filter_eq_empty_iff.mpr fun t _ h => ?_
-  rw [H.onShellInsertion_of_struck hpq hx hy t] at h
-  exact Bool.noConfusion h.1
+    (t : GE.Term (⟨G, s⟩ : CutGraph nf)) : GE.termEval t = GE.struckEval t := by
+  funext ℓ
+  simp [GE.termEval, H.onShellInsertion_of_struck hpq hx hy t]
 
 end HasQuarkOrder
 

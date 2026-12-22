@@ -1,3 +1,4 @@
+import DISFact.Assembly.StruckZero
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.DimRegTreeLimit
 import DISFact.Assembly.LowOrderChainBridge
@@ -1520,61 +1521,17 @@ private theorem spacelikeWitness_zero_term_values (ct : CounterTerms th.nf) (f :
     obtain ⟨_, hkin, _, hpc⟩ := regionRemainderExpr_support_fields th ct _ Γ i x Q μr hR t ht
     have hpdf : t.kin.pdf = none := by rw [hkin]; rfl
     have hT : t.kin.T = spacelikeQuarkTarget th.nf f := by rw [hkin]; rfl
-    obtain ⟨h4, hd⟩ := GE.preIntegrands_eq_zero_of_targetFactor hD t hpdf (hzero hT)
-    have h0 : ∀ ℓ η, GE.termEvalAt t ℓ η = 0 := by
-      intro ℓ η
-      simp only [GE.termEvalAt, h4, mul_zero, LF.minusValue_zero]
-    have hray : ∀ u ℓ v, GE.uvRayInput t u ℓ v = 0 := by
-      intro u ℓ v
-      simp only [GE.uvRayInput, h0]
-      exact tendsto_const_nhds.limUnder_eq
-    have hbar : ∀ u ℓ ε r, GE.uvBarInput t u ℓ ε r = 0 := by
-      intro u ℓ ε r
-      simp only [GE.uvBarInput, GE.uvBarShell, GE.uvBarPoint, hd, mul_zero, LF.minusValue_zero,
-        intervalIntegral.integral_zero, sub_self]
-      exact tendsto_const_nhds.limUnder_eq
-    have hlead : uvLead (fun _ => 0) = 0 := tendsto_const_nhds.limUnder_eq
-    have hlog : uvLogCoeff (fun _ => 0) = 0 := by
-      simp only [uvLogCoeff, hlead, sub_zero, mul_zero]
-      exact tendsto_const_nhds.limUnder_eq
-    have hcomp : ∀ u ℓ, uvCompensator (GE.uvBarInput t u ℓ) = 0 := by
-      intro u ℓ
-      simp only [show GE.uvBarInput t u ℓ = fun _ _ => 0 from funext fun ε => funext (hbar u ℓ ε),
-        uvCompensator, hlog, deriv_const]
-    have hrl : ∀ u ℓ w, rayLead (GE.uvRayInput t u ℓ) w = 0 := by
-      intro u ℓ w
-      simp only [rayLead, hray]
-      exact tendsto_const_nhds.limUnder_eq
-    have hri : ∀ u ℓ w, rayLin (GE.uvRayInput t u ℓ) w = 0 := by
-      intro u ℓ w
-      simp only [rayLin, hray, hrl, sub_zero, mul_zero]
-      exact tendsto_const_nhds.limUnder_eq
-    have hrg : ∀ u ℓ w, rayLog (GE.uvRayInput t u ℓ) w = 0 := by
-      intro u ℓ w
-      simp only [rayLog, hray, hrl, hri, zero_div, sub_zero, mul_zero]
-      exact tendsto_const_nhds.limUnder_eq
-    have heval4 : GE.termEval t = 0 := by
-      funext ℓ
-      simp only [GE.termEval, h0, uvSubtractionRay, hrl, hri, hrg, hcomp, zero_div,
-        add_zero, mul_zero, zero_mul, sub_zero, List.map_const', List.sum_replicate,
-        nsmul_zero, Pi.zero_apply]
-      split_ifs
-      · rfl
-      · exact tendsto_const_nhds.limUnder_eq
-    have hevald : ∀ ε, GE.termEvalD radialDimReg t ε = 0 := by
-      intro ε
+    have h r := GE.preIntegrands_eq_zero_of_targetFactor hD (t.withRes r) hpdf (hzero hT)
+    refine ⟨GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD t (fun r => (h r).1)
+      fun _ r => (h r).2, fun ε => ?_⟩
+    have hevald : GE.termEvalD radialDimReg t ε = 0 := by
       rw [GE.termEvalD_of_pdfCt_none _ _ hpc]
-      exact GE.termEvalDBare_radial_eq_zero t hd ε
-    have hsub : ∀ u ε, uvSubValueD radialDimReg t u ε = 0 := by
-      intro u ε
-      have hsub0 (ℓ) (r) : uvSubtraction (GE.uvBarInput t u ℓ) t.kin.μ ε r = 0 := by
-        have hε : GE.uvBarInput t u ℓ ε = fun _ => 0 := funext (hbar u ℓ ε)
-        simp [uvSubtraction, hε, hlead, hlog, hcomp]
-      simp only [uvSubValueD, hsub0, show ∀ s, radialDimReg.integral s 0 (fun _ _ => 0) = 0 from
-        fun s => congrFun (DR.splitDR_zero_fun 0) s, integral_zero, mul_zero]
-    refine ⟨heval4, fun ε => ?_⟩
-    simp only [hevald, termUVValueD, hsub, List.map_const', List.sum_replicate,
-      nsmul_zero, mul_zero, ite_self, sub_zero]
+      exact GE.termEvalDBare_radial_eq_zero t (fun r => (h r).2) ε
+    cases hct : GE.hasCt (Γ := Γ) with
+    | true => rw [termUVValueD_of_hasCt radialDimReg hct, sub_self]
+    | false =>
+      rw [hevald, termUVValueD_radial_eq_zero_of_preIntegrandD t (by simp [hpc, hpdf, hct])
+        (fun r => (h r).2), sub_zero]
 
 /-- **[P5.V.d1]** A DIS remainder term with a vanishing witness factor is integrable
 and satisfies the dim-reg limit. -/
@@ -1968,12 +1925,13 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder (ren : MSbarScheme th radialD
   dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph ren f hk i x hμr hG
 
 /-- **[P5.V.d1]** Remainder terms that can contribute for the witness: the target legs
-match its flavour and cut sides, and the evaluator does not amputate the term as an on-shell
-insertion. -/
+match its flavour and cut sides, and the term is not an on-shell insertion, except for a
+struck-line self-energy [GE.E27s]. Old → new (B93 (A), project lead 2026-12-22): old: no on-shell
+insertion at all, as their value was `0`. -/
 noncomputable def spacelikeWitnessSupportedTerms {nf : ℕ} {Γ : CutGraph nf} (f : Fin nf)
     (e : GE.GraphExpr Γ) : Finset (GE.Term Γ) := by
   classical
-  exact e.support.filter fun t => GE.onShellInsertion t = false ∧
+  exact e.support.filter fun t => (GE.onShellInsertion t = false ∨ (GE.struckSE t).isSome) ∧
     ∃ v, Γ.g.kind v = .target ∧
       (GE.targetFactorEdges t v).map (fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))) =
         [(.quark f, true), (.antiquark f, false)]
@@ -1997,19 +1955,27 @@ theorem spacelikeWitness_remainder_eq_supported_sum (ct : CounterTerms th.nf) (f
   have hzero (t : GE.Term Γ) (ht : t ∈ e.support) (hn : t ∉ spacelikeWitnessSupportedTerms f e) :
       GE.termEval t = 0 ∧
         ∀ ε, GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε = 0 := by
-    cases hos : GE.onShellInsertion t with
-    | true =>
-      refine ⟨funext fun ℓ => by simp [GE.termEval, hos], fun ε => ?_⟩
-      cases hpc : t.pdfCt with
-      | none =>
-        have hd : GE.termEvalD radialDimReg t ε = 0 := by
-          simp [GE.termEvalD, GE.termEvalDBare, hpc, hos]
-        simp [termUVValueD, hd, hos]
-      | some p => simp [termUVValueD, hpc]
-    | false =>
-      exact spacelikeWitness_zero_term_values ct f hD i x Q μr ht fun hT v hv σ L =>
+    have hlegs (hos : GE.onShellInsertion t = false ∨ (GE.struckSE t).isSome) :=
+      spacelikeWitness_zero_term_values ct f hD i x Q μr ht fun hT v hv σ L =>
         GE.targetFactor_spacelike_eq_zero_of_legs t f hT σ L v fun hlegs =>
           hn (Finset.mem_filter.mpr ⟨ht, hos, v, hv, hlegs⟩)
+    cases hos : GE.onShellInsertion t with
+    | true =>
+      cases hse : GE.struckSE t with
+      | some t' => exact hlegs (Or.inr (by simp [hse]))
+      | none =>
+        refine ⟨funext fun ℓ => by simp [GE.termEval, hos, GE.struckEval_of_none t hse], fun ε => ?_⟩
+        cases hct : GE.hasCt (Γ := Γ) with
+        | true => rw [termUVValueD_of_hasCt radialDimReg hct, sub_self]
+        | false =>
+          cases hpc : t.pdfCt with
+          | some p => simp [termUVValueD, hpc]
+          | none =>
+            have hd : GE.termEvalD radialDimReg t ε = 0 := by
+              simp [GE.termEvalD, GE.termEvalDBare, hpc, hos,
+                GE.struckValueD_of_none t (GE.struckCt_of_hasCt_eq_false t hct)]
+            simp [termUVValueD, hd, hos, struckUVValueD, hse]
+    | false => exact hlegs (Or.inl hos)
   constructor
   · intro ℓ
     change GE.eval e ℓ = _

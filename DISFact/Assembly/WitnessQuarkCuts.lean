@@ -564,12 +564,13 @@ theorem dimRegContinuity_spacelikeWitness_of_quarkLoop
   have hPQ := regionRemainderExpr_pairProj_quark_orderTwo th ren.ct
     (spacelikeQuarkTarget th.nf f) hD hct htq hrest s i x Q μr t (Finset.mem_filter.mp ht).1
   have hpdf := supportedTerms_pdf_none ren.ct (spacelikeQuarkTarget th.nf f) f i x Q μr t ht
-  have h0D : t.kin.pdf = none → ∀ H η d, GE.preIntegrandD t H η d = 0 := fun hp H η d =>
-    GE.preIntegrandD_eq_zero_of_closed (Γ := ⟨G, s⟩) t hp C hC hCT (Or.inl rfl : C N) hfed H η d
+  have h0D : t.kin.pdf = none → ∀ r H η d, GE.preIntegrandD (t.withRes r) H η d = 0 :=
+      fun hp r H η d =>
+    GE.preIntegrandD_eq_zero_of_closed (Γ := ⟨G, s⟩) (t.withRes r) hp C hC hCT (Or.inl rfl : C N) hfed H η d
   exact ⟨termEvalD_sub_termUVValueD_eq_zero_of_preIntegrandD t h0D,
     GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD t
-      (GE.preIntegrand_eq_zero_of_quarkLoop (Γ := ⟨G, s⟩) hD.wf t hpdf hPQ hN hP ha hb hpa hpb
-        hqa hqb hNq hPq) h0D⟩
+      (fun r => GE.preIntegrand_eq_zero_of_quarkLoop (Γ := ⟨G, s⟩) hD.wf (t.withRes r) hpdf hPQ hN
+        hP ha hb hpa hpb hqa hqb hNq hPq) h0D⟩
 
 /-- **[P5.V.d2] The witness clause for `k ≤ 2` from the six quark-line orderings** (step (d)):
 all other classes are discharged (`k ≤ 1`, target gluon, other flavours, counterterm vertices,
