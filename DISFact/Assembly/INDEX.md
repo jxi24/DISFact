@@ -1609,6 +1609,22 @@ R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_propFree |
 R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_propFree | UVCatEarsCtFGHintChain.lean:357 | Propagator-free form for `catEarsCtQuarkLeft'FG` (skeleton routing)
 R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_propFree | UVCatEarsCtFGHintChain.lean:408 | Propagator-free form for `catEarsCtQuarkRightFG` (skeleton routing)
 R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_propFree | UVCatEarsCtFGHintChain.lean:457 | Propagator-free form for `catEarsCtQuarkRight'FG` (skeleton routing)
+R.15a.3.E.h2w66 | DISFact.CtGraphs.integrable_loopMaj | UVCatEarsCtFGHintMaj.lean:22 | Fubini majorant
+R.15a.3.E.h2w67 | DISFact.CtGraphs.intervalIntegrable_abs_rpow | UVCatEarsCtFGHintMaj.lean:75 | `|x|^e` is interval integrable for `e > −1`
+R.15a.3.E.h2w67 | DISFact.CtGraphs.integrable_loopPlus | UVCatEarsCtFGHintMaj.lean:94 | Small-`k⁺` factor
+R.15a.3.E.h2w68 | DISFact.CtGraphs.weight_le | UVCatEarsCtFGHintMaj.lean:121 | Leg weight bound
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopW | UVCatEarsCtFGHintMaj.lean:159 | Separated loop weight `(1 + |sm|/μ²)^{−2} (1 + |v|²/(2μ²))^{−2}` at `x = (s,...
+R.15a.3.E.h2w69 | DISFact.CtGraphs.legW | UVCatEarsCtFGHintMaj.lean:164 | Leg weight `(1 + (|k²| + |k_T|²)/μ²)^{−4}` at `k = (s, m, v)` (`k² = 2sm − |v...
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopPlus | UVCatEarsCtFGHintMaj.lean:168 | Small-`k⁺` factor of [R.15a.3.E.h2w67]
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopMaj | UVCatEarsCtFGHintMaj.lean:172 | One-loop majorant for the leg pair `x`, `x + y`
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_transW | UVCatEarsCtFGHintMaj.lean:176 | The transverse weight `(1 + |v|²/(2μ²))^{−2}` is integrable on `ℝ²`
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_loopPlusW | UVCatEarsCtFGHintMaj.lean:187 | `loopPlus · loopW` is integrable ([R.15a.3.E.h2w66], [R.15a.3.E.h2w67])
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_loopMaj' | UVCatEarsCtFGHintMaj.lean:206 | The one-loop majorant is integrable for `y⁺ ≠ 0` (second term by translation)
+R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_nonneg | UVCatEarsCtFGHintMaj.lean:216 | The leg weight is nonnegative
+R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_le_one | UVCatEarsCtFGHintMaj.lean:220 | The leg weight is at most `1`
+R.15a.3.E.h2w71 | DISFact.CtGraphs.le_loopMaj | UVCatEarsCtFGHintMaj.lean:226 | Pointwise bound by the majorant
+R.15a.3.E.h2w72 | DISFact.CtGraphs.legW_lc | UVCatEarsCtFGHintMaj.lean:259 | Light-cone form of the leg weight
+R.15a.3.E.h2w72 | DISFact.CtGraphs.integrable_loopMaj_two | UVCatEarsCtFGHintMaj.lean:266 | Two-loop majorant
 R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsCtFGNull.lean:21 | Affine hyperplanes are Haar-null
 R.15a.3.E.h2w39 | DISFact.CtGraphs.ae_dot_lineMom_ne_zero | UVCatEarsCtFGNull.lean:37 | The squared momentum of a line linear in `(ℓ⁺, m, ℓ_T)` with a nonzero loop c...
 R.15a.3.E.h2w40 | DISFact.CtGraphs.hardMap_fst_of_nil | UVCatEarsCtFGNull.lean:80 | Hard map without cut lines
