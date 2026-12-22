@@ -185,4 +185,16 @@ theorem targetOnlyPDFGraph_isTargetOnly (f : Fin nf) :
     IsTargetOnlyInsertion (targetOnlyPDFGraph f) :=
   ⟨9, 7, rfl, ⟨f, rfl⟩, rfl, trivial, rfl, rfl⟩
 
+set_option maxHeartbeats 1000000 in
+/-- **[P4.h8.s2.z36]** The PDF chain [GE.E32] covers [P4.h8.d4]: the target's quark runs through
+the `qqg` vertex into the left operator, and the right operator returns it to the target. So the
+value of this target-only insertion is not `0` by scope (B90). -/
+theorem targetOnlyPDFGraph_pdfChain (f : Fin nf) (k : Kin nf) (ξ : ℝ)
+    (hk : k.pdf = some (.quark f, ξ)) (R : MomentumRouting (targetOnlyPDFGraph f)) :
+    pdfChain (Term.base k R) = some ([(0 : Fin 10), (8 : Fin 10)], [(5 : Fin 10)], 1) := by
+  simp [pdfChain, Term.base, hk, hList, walkQuark, nextQuark, findField, isPdfOp,
+    List.finRange, List.find?, pdfThreeLegTarget, FGraph.gPower, Fin.sum_univ_four,
+    VertexKind.gPower]
+  rfl
+
 end DISFact
