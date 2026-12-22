@@ -62,6 +62,7 @@ import DISFact.Graphs.BridgeGggExample
 import DISFact.Graphs.BridgeGggFour
 import DISFact.Graphs.BridgeGggLorentz
 import DISFact.Graphs.BridgeGggOne
+import DISFact.Graphs.BridgeGggShape
 import DISFact.Graphs.BridgeLine
 import DISFact.Graphs.BridgeSpin
 import DISFact.Graphs.GraphValues

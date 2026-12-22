@@ -132,13 +132,13 @@ theorem gggShape_gggFedGraph (f : Fin nf) :
     intro h hh
     fin_cases hh <;> simp
 
-/-- **[GE.15.g9] The bridge on the B85 graph** (not vacuous: `openChainG_gggFedGraph`): in Feynman
-gauge, [GE.E26g] at `d = 4` is the four-dimensional pre-integrand of the base term. -/
+/-- **[GE.15.g9] The bridge on the B85 graph** (not vacuous: `openChainG_gggFedGraph`): for every
+gauge parameter, [GE.E26g] at `d = 4` is the four-dimensional pre-integrand of the base term. -/
 theorem preIntegrandGD_four_gggFedGraph (f : Fin nf) (k : Kin nf) (hk : k.pdf = none)
-    (hξ : k.gaugeParam = 1) (R : MomentumRouting (gggFedGraph f)) (L : FullLoop (gggFedGraph f))
+    (R : MomentumRouting (gggFedGraph f)) (L : FullLoop (gggFedGraph f))
     (η : ℝ) :
     preIntegrandGD (Term.base k R) ⟨0, L, 0, true⟩ η 4 = preIntegrand (Term.base k R) L η := by
-  refine preIntegrandGD_four_eq (gggShape_gggFedGraph f) (Term.base k R) ?_ L η (Or.inl hξ)
+  refine preIntegrandGD_four_eq (gggShape_gggFedGraph f) (Term.base k R) ?_ L η
   rw [openChainG_gggFedGraph f k hk R]
   exact congrArg (fun l => some (0 :: l)) (walkQuark_gggFedGraph f).symm
 
