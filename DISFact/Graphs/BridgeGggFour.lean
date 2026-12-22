@@ -3,8 +3,7 @@ import DISFact.Graphs.BridgeGggOne
 /-!
 # `preIntegrandGD` at `d = 4` is the four-dimensional pre-integrand (B85 (A), [GE.15.g8])
 
-For one target-fed three-gluon vertex [GE.15.g6], with the inner gluon line in Feynman gauge, cut,
-or marked: [GE.E26g] at `d = 4` and the tree split equals [GE.E13]. The example graph is in
+For one target-fed three-gluon vertex [GE.15.g6], for every gauge parameter `ξ`: [GE.E26g] at `d = 4` and the tree split equals [GE.E13]. The example graph is in
 BridgeGggExample.lean [GE.15.g9].
 -/
 
@@ -289,16 +288,10 @@ theorem isCut_pair (h : Fin Γ.g.nH) : Canon.isCut Γ (Γ.g.pair h) = Canon.isCu
   congr 1
   exact bne_comm
 
-/-- **[GE.15.g8] Gauge condition on the inner gluon line:** Feynman gauge, or a cut line, or a
-K-gluon or transverse mark. The covariant line at `ξ ≠ 1` is excluded (B89). -/
-def InnerGauge (t : Term Γ) (gV : Fin Γ.g.nH) : Prop :=
-  t.kin.gaugeParam = 1 ∨ Canon.isCut Γ gV = true ∨ t.gnum gV ≠ .feynman ∨
-    t.gnum (Γ.g.pair gV) ≠ .feynman
-
 /-- **[GE.15.g8] Flat side of the Dirac identity:** the `d = 4` chain matrix [GE.E24g3] at the tree
 split is the contracted chain [GE.15.g6] with the photon indices of the mode. -/
 theorem GggShape.chainMatGD_four (S : GggShape Γ h0 vT vG gV e tl hL hR) (t : Term Γ)
-    (L : FullLoop Γ) (η : ℝ) (μT : Fin Γ.g.nH → Fin 4) (hξ : InnerGauge t gV) :
+    (L : FullLoop Γ) (η : ℝ) (μT : Fin Γ.g.nH → Fin 4) :
     chainMatGD t ⟨0, L, 0, true⟩ η 4 .metric (h0 :: walkQuark Γ.g.nH h0) μT =
         ∑ ρ : Fin 4, DiracModel4.η ρ • gTot t L η μT h0 vG gV (Pi.single ρ 1) (Pi.single ρ 1) ∧
       chainMatGD t ⟨0, L, 0, true⟩ η 4 .momenta (h0 :: walkQuark Γ.g.nH h0) μT =
@@ -344,17 +337,11 @@ theorem GggShape.chainMatGD_four (S : GggShape Γ h0 vT vG gV e tl hL hR) (t : T
     · have hrg : r = gV := min_eq_left hq.le
       rw [hrg]
       simp only [ite_true, hq]
-      exact sum_endTensor_gluonTermsD t L η hk1 hk2 hξ μ ν
+      exact sum_endTensor_gluonTermsD t L η hk1 hk2 μ ν
     · have hrg : r = Γ.g.pair gV := min_eq_right hq.le
       rw [hrg]
       simp only [S.noext gV, ite_false, not_lt.2 hq.le]
-      refine sum_endTensor_gluonTermsD t L η hk2 (by rwa [Γ.g.pair_invol]) ?_ ν μ
-      rw [Γ.g.pair_invol, isCut_pair]
-      rcases hξ with h | h | h | h
-      · exact Or.inl h
-      · exact Or.inr (Or.inl h)
-      · exact Or.inr (Or.inr (Or.inr h))
-      · exact Or.inr (Or.inr (Or.inl h))
+      exact sum_endTensor_gluonTermsD t L η hk2 (by rwa [Γ.g.pair_invol]) ν μ
   have hcount (pm : PhotonMode) : ∀ w ∈ (gluonTermsD t ⟨0, L, 0, true⟩ η r).flatMap (fun x =>
       chainLineD t ⟨0, L, 0, true⟩ η pm (h0 :: walkQuark Γ.g.nH h0) (gggChoice t L μT r x)),
       w.1 ≠ 0 → Chain.ltCount w.2 = 0 ∧ ∀ a, Chain.labelCount a w.2 =
@@ -387,15 +374,14 @@ theorem GggShape.chainMatGD_four (S : GggShape Γ h0 vT vG gV e tl hL hR) (t : T
 
 /-- **[GE.15.g8] The Dirac identity** of [GE.15.g4] for one target-fed three-gluon vertex. -/
 theorem GggShape.diracSumG_eq (S : GggShape Γ h0 vT vG gV e tl hL hR) (t : Term Γ) (σ : Assign Γ)
-    (hσ : tgtSpinOnly σ) (hc : colorFactorD t σ ≠ 0) (L : FullLoop Γ) (η : ℝ)
-    (hξ : InnerGauge t gV) :
+    (hσ : tgtSpinOnly σ) (hc : colorFactorD t σ ≠ 0) (L : FullLoop Γ) (η : ℝ) :
     diracSumG t σ L η =
       ((-(photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i).1) •
           chainMatGD t ⟨0, L, 0, true⟩ η 4 .metric (h0 :: walkQuark Γ.g.nH h0) (spinOf σ) +
         (photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i).2 •
           chainMatGD t ⟨0, L, 0, true⟩ η 4 .momenta (h0 :: walkQuark Γ.g.nH h0) (spinOf σ))
         (spinOf σ (Γ.g.pair ((walkQuark Γ.g.nH h0).getLastD h0))) (spinOf σ h0) := by
-  obtain ⟨hM, hP⟩ := S.chainMatGD_four t L η (spinOf σ) hξ
+  obtain ⟨hM, hP⟩ := S.chainMatGD_four t L η (spinOf σ)
   rw [hM, hP, S.gTot_bilin t L η (spinOf σ) (cvec t.kin.projectorP) (cvec t.kin.projectorP)]
   unfold diracSumG
   simp only [S.fibreSum t σ hσ hc L η]
@@ -408,10 +394,9 @@ theorem GggShape.diracSumG_eq (S : GggShape Γ h0 vT vG gV e tl hL hR) (t : Term
 
 /-- **[GE.15.g8] The `d = 4` bridge for one target-fed three-gluon vertex:** [GE.E26g]
 `preIntegrandGD` at `d = 4` and the tree split is the four-dimensional [GE.E13]. Scope: chains of
-shape [GE.15.g6]; the inner gluon line in Feynman gauge, cut, or marked [GE.15.g8]. -/
+shape [GE.15.g6], any gauge parameter and any numerator of the inner gluon line (B89 (A)). -/
 theorem preIntegrandGD_four_eq (S : GggShape Γ h0 vT vG gV e tl hL hR) (t : Term Γ)
-    (hoc : openChainG t = some (h0 :: walkQuark Γ.g.nH h0)) (L : FullLoop Γ) (η : ℝ)
-    (hξ : InnerGauge t gV) :
+    (hoc : openChainG t = some (h0 :: walkQuark Γ.g.nH h0)) (L : FullLoop Γ) (η : ℝ) :
     preIntegrandGD t ⟨0, L, 0, true⟩ η 4 = preIntegrand t L η := by
   obtain ⟨vT', hvT⟩ : ∃ v, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) =
       some v := by
@@ -420,7 +405,7 @@ theorem preIntegrandGD_four_eq (S : GggShape Γ h0 vT vG gV e tl hL hR) (t : Ter
     | none => exact absurd S.kindT (by simpa using List.find?_eq_none.1 h vT (List.mem_finRange _))
   refine preIntegrandGD_four_eq_of_dirac t hoc hvT (h0 := h0)
     (hk := (walkQuark Γ.g.nH h0).getLastD h0) rfl ?_ L η fun σ hσ hc =>
-      S.diracSumG_eq t.factorTerm σ hσ hc L η hξ
+      S.diracSumG_eq t.factorTerm σ hσ hc L η
   rw [List.getLast?_cons, List.getLastD_eq_getLast?]
 
 end GE
