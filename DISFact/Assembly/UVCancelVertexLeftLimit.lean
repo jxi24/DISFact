@@ -44,6 +44,29 @@ theorem vertexLeft_hard_T0T1V_continuousAt (f : Fin th.nf) (t : GE.Term (CtGraph
   · simp only [vertexLeft_hard_T0T1V_momenta f t H hx _ d c k hins h5 h7]
     exact continuousAt_hard_shape2 _ _ c5 c2 _ _ _ _ _ _ _ _ _
 
+set_option maxHeartbeats 1600000 in
+/-- **[R.15a.3.p3.h5zz2]** [R.15a.3.p3.h5zz2] over `vertexLeftQ a f` (`cases a`; antiquark graph:
+the reversed-chain [R.15a.3.p3.h5zt]/[R.15a.3.p3.h5zu]): the `T₀T₁V` hard matrix is continuous at
+`η = 0` off `den(propMom (cond a 8 5)) = 0`, `den(propMom (cond a 6 2)) = 0`. -/
+theorem vertexLeftQ_hard_T0T1V_continuousAt (a : Bool) (f : Fin th.nf)
+    (t : GE.Term (CtGraphs.vertexLeftQ a f))
+    (H : GE.HardSplit (CtGraphs.vertexLeftQ a f)) (hx : H.extra = false) (d c : ℂ) (k : LC)
+    (hins : ∀ h, t.ins h = 1) (h5 : GE.ltCoeff t H.dir (cond a 8 5) = 0) (h7 : GE.ltCoeff t H.dir 7 = 0)
+    (hd5 : GE.sqD t H (cond a 8 5) ≠ 0) (hd2 : GE.sqD t H (cond a 6 2) ≠ 0) (pm : GE.PhotonMode) :
+    ContinuousAt (fun η : ℝ => GE.flatMatD H d ((GE.elemSlice (GE.chainElemsD t H η pm
+        (cond a [1, 11, 8, 6, 3] [0, 2, 5, 7, 10])
+        [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
+          .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone)) 0 := by
+  cases a
+  · exact vertexLeft_hard_T0T1V_continuousAt f t H hx d c k hins h5 h7 hd5 hd2 pm
+  have c5 := feynmanDenom_inv_continuousAt true _ hd5
+  have c2 := feynmanDenom_inv_continuousAt true _ hd2
+  cases pm
+  · simp only [cond_true, antiVertexLeft_hard_T0T1V f t H hx _ d c k hins h5 h7]
+    exact continuousAt_hard_shape2 _ _ c5 c2 _ _ _ _ _ _ _ _ _
+  · simp only [cond_true, antiVertexLeft_hard_T0T1V_momenta f t H hx _ d c k hins h5 h7]
+    exact continuousAt_hard_shape2 _ _ c5 c2 _ _ _ _ _ _ _ _ _
+
 /-- **[R.15a.3.p3.h5zz3]** [GE.E21a] on a line with the hard-part substitution [RG.11.d4]: the
 inflow loops lose their transverse part, so the coefficient is the `dir`-weighted sum of the line's
 loop coefficients over the other loops. -/
