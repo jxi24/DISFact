@@ -254,6 +254,64 @@ theorem vertexLeft_hardMap_update_perp (f : Fin th.nf) {b t₁ : GE.Term (CtGrap
   · rw [GE.vertexLeft_cutReps_get f i, vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁,
       vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁, Function.update_of_ne h01]
 
+/-- **[R.15a.3.p3.A6.1]** `vertexLeft_propMom_seven` with only line `7` of `b` unsubstituted (the
+chain base `vertexLeftChainBase f b` substitutes lines `2, 4, 6, 9`). -/
+theorem vertexLeft_propMom_seven' (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft f))
+    (hc0 : b.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : b.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4)
+    (hl7 : b.lsub 7 = GE.MomSub.id _) (t₁ : GE.Term (CtGraphs.vertexLeft f))
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (L : GE.FullLoop (CtGraphs.vertexLeft f)) :
+    t₁.factorTerm.propMom 7 L =
+      ⟨-(L ⟨0, by simp [FGraph.loops]⟩).plus + (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.plus,
+        (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.minus,
+        (b.route.qCoeff 7 : ℝ) • t₁.factorTerm.kin.q.perp⟩ := by
+  have hr := (approxTerm_support_fields _ b t₁ h₁).1
+  have hout : (CtGraphs.vertexLeft f).g.vtx 7 ∉ ({0, 3} : Finset (Fin 5)) ∧
+      (CtGraphs.vertexLeft f).g.vtx ((CtGraphs.vertexLeft f).g.pair 7) ∉ ({0, 3} : Finset (Fin 5)) := by
+    simp (config := {decide := true})
+  have hl7' : t₁.lsub 7 = (hardSub b.route {0, 3}).comp (GE.MomSub.id _) := by
+    rw [approxTerm_support_lsub _ b t₁ h₁]
+    simp only [momProj]
+    rw [if_pos hout, hl7]
+  have c70 := GE.vertexLeft_loopCoeff_seven f b.route hc0
+  have c71 := vertexLeft_loopCoeff_one_eq_zero f b.route hc0 7 (by decide)
+  have ha := hardSub_comp_id_apply_of_all b.route {0, 3}
+    (vertexLeft_mem_inflowLoops f b.route hc0 hc1) L
+  change GE.lineMomentum t₁.route t₁.factorTerm.kin.q 7 ((t₁.lsub 7).apply L) = _
+  rw [hl7', hr]
+  simp only [GE.lineMomentum, GE.lcAdd, GE.zlin, GE.lcZsmul, ha, mul_zero, smul_zero,
+    Finset.sum_const_zero, zero_add]
+  rw [vertexLeft_sum_loops f, c70, c71]
+  push_cast
+  ring_nf
+
+/-- **[R.15a.3.p3.A6.1] KH.a on `vertexLeft`, general base:** `vertexLeft_hardMap_update_perp` for
+`t ∈ approxTerm {0, 3} b` with `b` in canonical coordinates and only line `7` unsubstituted (covers
+`t₁ ∈ T_{0,3} b` and the chain term `t₂′ ∈ T_{0,3} (vertexLeftChainBase f b)`). -/
+theorem vertexLeft_hardMap_update_perp' (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs.vertexLeft f)}
+    (hc0 : b.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : b.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4)
+    (hl7 : b.lsub 7 = GE.MomSub.id _)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2))
+    (m : GE.FreeLoop t₁ → ℝ) :
+    GE.hardMap t₁ dir lsq (Function.update ℓ ⟨1, by simp [FGraph.loops]⟩
+        ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, v)) m =
+      (Function.update (GE.hardMap t₁ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩
+          ⟨((GE.hardMap t₁ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩).plus,
+            ((GE.hardMap t₁ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩).minus, v⟩,
+        (GE.hardMap t₁ dir lsq ℓ m).2) := by
+  have hr1 := (approxTerm_support_fields _ b t₁ h₁).1
+  have hc0' : t₁.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by rw [hr1]; exact hc0
+  have h01 : (⟨0, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ≠
+      ⟨1, by simp [FGraph.loops]⟩ := by
+    intro h; simp [Fin.ext_iff] at h
+  refine GE.hardMap_update_perp t₁ dir lsq ℓ _ v m (fun i => ?_) (fun i L w => ?_)
+  · rw [GE.vertexLeft_cutReps_get f i]
+    exact vertexLeft_loopCoeff_one_eq_zero f t₁.route hc0' 7 (by decide)
+  · rw [GE.vertexLeft_cutReps_get f i, vertexLeft_propMom_seven' f b hc0 hc1 hl7 t₁ h₁,
+      vertexLeft_propMom_seven' f b hc0 hc1 hl7 t₁ h₁, Function.update_of_ne h01]
+
 namespace GE
 
 variable {nf : ℕ} {Γ : CutGraph nf}

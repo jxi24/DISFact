@@ -230,4 +230,33 @@ theorem vertexLeft_uvBarInput_chain_twoPoleG (f : Fin th.nf)
   simp only [eval_mul, eval_C]
   ring
 
+
+/-- **[R.15a.3.p3.A6.1] KH.d step 0: KH.a for the chain term** `t₂′ ∈ T_{0} t₁`, `t₁ ∈ T_{0,3} b`
+(through `t₂′ ∈ T_{0,3} (vertexLeftChainBase f b)`), UV loop `1`. -/
+theorem vertexLeft_chain_hardMap_update_perp (f : Fin th.nf)
+    {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2))
+    (m : GE.FreeLoop t₂ → ℝ) :
+    GE.hardMap t₂ dir lsq (Function.update ℓ ⟨1, by simp [FGraph.loops]⟩
+        ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, v)) m =
+      (Function.update (GE.hardMap t₂ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩
+          ⟨((GE.hardMap t₂ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩).plus,
+            ((GE.hardMap t₂ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩).minus, v⟩,
+        (GE.hardMap t₂ dir lsq ℓ m).2) := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
+  have hl7 : (vertexLeftChainBase f b).lsub 7 = GE.MomSub.id _ := by
+    change (if (7 : Fin 12) ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+      (hardSub b.route {0}).comp (b.lsub 7) else b.lsub 7) = _
+    rw [if_neg (by decide), hl 7]
+  have hm := vertexLeft_chain_mem_base f hb h₁ h₂
+  have hcb0 : (vertexLeftChainBase f b).route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by
+    rw [(vertexLeftChainBase_fields f b).1]; exact hc0
+  have hcb1 : (vertexLeftChainBase f b).route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by
+    rw [(vertexLeftChainBase_fields f b).1]; exact hc1
+  exact vertexLeft_hardMap_update_perp' (b := vertexLeftChainBase f b) f hcb0 hcb1 hl7 hm dir
+    lsq ℓ v m
+
 end DISFact

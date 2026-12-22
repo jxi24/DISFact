@@ -455,6 +455,138 @@ theorem hardMap_update_perp {nf : ℕ} {Γ : CutGraph nf} (t : Term Γ) (dir : F
     · simp only [hi]
     · simp only [hi, update_perp_update_plus, hp, hslope]
 
+
+section KHd
+
+variable {nf : ℕ} {Γ : CutGraph nf}
+
+/-- **[R.15a.3.p3.A6.1]** KH.d step 2b: transverse dependence of a line momentum on loop `u`. -/
+theorem propMom_update_perp (t : Term Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ) (u : Fin Γ.g.loops)
+    (w : EuclideanSpace ℝ (Fin 2)) :
+    t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, w⟩) =
+      ⟨(t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, 0⟩)).plus,
+        (t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, 0⟩)).minus,
+        (t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, 0⟩)).perp +
+          (∑ j, (t.route.loopCoeff h j : ℝ) * (t.lsub h j u).perp) • w⟩ := by
+  have hk : ∀ k, Function.update L u (⟨(L u).plus, (L u).minus, w⟩ : LC) k =
+      ⟨(Function.update L u (⟨(L u).plus, (L u).minus, 0⟩ : LC) k).plus,
+        (Function.update L u (⟨(L u).plus, (L u).minus, 0⟩ : LC) k).minus,
+        (Function.update L u (⟨(L u).plus, (L u).minus, 0⟩ : LC) k).perp +
+          if k = u then w else 0⟩ := by
+    intro k
+    by_cases hku : k = u
+    · subst hku; simp
+    · simp [hku]
+  simp only [Term.propMom, lineMomentum, lcAdd, zlin, lcZsmul, MomSub.apply, CompScale.apply]
+  rw [funext hk]
+  simp only [LC.mk.injEq, true_and]
+  simp only [smul_add, Finset.sum_add_distrib, smul_ite, smul_zero, Finset.sum_ite_eq',
+    Finset.mem_univ, ite_true, Finset.sum_smul, smul_smul]
+  abel
+
+/-- **[R.15a.3.p3.A6.1]** KH.d step 2b: the regulated coefficient along loop `u`. -/
+theorem ltCoeff_single (t : Term Γ) (h : Fin Γ.g.nH) (u : Fin Γ.g.loops) :
+    ltCoeff t (Pi.single u 1) h =
+      ((∑ j, (t.route.loopCoeff h j : ℝ) * (t.lsub h j u).perp : ℝ) : ℂ) := by
+  simp only [ltCoeff, Term.propMom, lineMomentum, lcAdd, zlin, lcZsmul, MomSub.apply,
+    CompScale.apply]
+  congr 1
+  simp [Pi.single_apply, mul_comm]
+
+/-- **[R.15a.3.p3.A6.1]** KH.d step 2b: `sqD` with loop `u`'s transverse momentum `w` and
+`l_reg² = lsq` is the value at `w = 0`, `lsq = 0` plus the cross term and the `c²` terms. -/
+theorem sqD_update_perp (t : Term Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ) (u : Fin Γ.g.loops)
+    (w : EuclideanSpace ℝ (Fin 2)) (lsq : ℝ) (e : Bool) :
+    sqD t ⟨Pi.single u 1, Function.update L u ⟨(L u).plus, (L u).minus, w⟩, lsq, e⟩ h =
+      sqD t ⟨Pi.single u 1, Function.update L u ⟨(L u).plus, (L u).minus, 0⟩, 0, e⟩ h -
+        ((2 * (∑ j, (t.route.loopCoeff h j : ℝ) * (t.lsub h j u).perp) *
+          inner ℝ (t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, 0⟩)).perp w +
+          (∑ j, (t.route.loopCoeff h j : ℝ) * (t.lsub h j u).perp) ^ 2 * (‖w‖ ^ 2 - lsq) : ℝ) :
+            ℂ) := by
+  simp only [sqD]
+  rw [propMom_update_perp t h L u w, ltCoeff_single]
+  set P := t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, 0⟩)
+  have hc : inner ℝ w P.perp = inner ℝ P.perp w := real_inner_comm _ _
+  simp only [LC.dot, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
+    real_inner_self_eq_norm_sq, hc, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+  push_cast
+  ring
+
+/-- **[R.15a.3.p3.A6.1]** KH.d step 2b on the hard map: under the hypotheses of
+`hardMap_update_perp`, the `d`-dimensional square [GE.E21c] of any factor-term line at the hard map
+with loop `u`'s transverse momentum `v` and `l_reg² = lsq` is its value at `v = 0`, `lsq = 0`
+minus `2c p_T·v + c²(|v|² − lsq)`, `c` the line's loop-`u` transverse coefficient. -/
+theorem sqD_hardMap_update_perp (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq' : ℝ)
+    (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops) (v : EuclideanSpace ℝ (Fin 2)) (m : FreeLoop t → ℝ)
+    (hu : ∀ i, t.route.loopCoeff ((cutReps (Γ := Γ)).get i) u = 0)
+    (hp : ∀ i (L : FullLoop Γ) (w : EuclideanSpace ℝ (Fin 2)),
+      t.factorTerm.propMom ((cutReps (Γ := Γ)).get i)
+          (Function.update L u ⟨(L u).plus, (L u).minus, w⟩) =
+        t.factorTerm.propMom ((cutReps (Γ := Γ)).get i) L)
+    (lsq : ℝ) (e : Bool) (h : Fin Γ.g.nH) :
+    sqD t.factorTerm ⟨Pi.single u 1, (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1, v)) m).1,
+        lsq, e⟩ h =
+      sqD t.factorTerm ⟨Pi.single u 1, (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1, 0)) m).1,
+          0, e⟩ h -
+        ((2 * (∑ j, (t.factorTerm.route.loopCoeff h j : ℝ) * (t.factorTerm.lsub h j u).perp) *
+          inner ℝ (t.factorTerm.propMom h
+            (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1, 0)) m).1).perp v +
+          (∑ j, (t.factorTerm.route.loopCoeff h j : ℝ) * (t.factorTerm.lsub h j u).perp) ^ 2 *
+            (‖v‖ ^ 2 - lsq) : ℝ) : ℂ) := by
+  set ℓ0 := Function.update ℓ u ((ℓ u).1, (0 : EuclideanSpace ℝ (Fin 2))) with hℓ0
+  have e1 : ∀ w : EuclideanSpace ℝ (Fin 2),
+      Function.update ℓ0 u ((ℓ0 u).1, w) = Function.update ℓ u ((ℓ u).1, w) := by
+    intro w; simp [hℓ0]
+  have hv := hardMap_update_perp t dir lsq' ℓ0 u v m hu hp
+  have h0 := hardMap_update_perp t dir lsq' ℓ0 u 0 m hu hp
+  rw [e1] at hv h0
+  rw [hv]
+  set H := (hardMap t dir lsq' ℓ0 m).1
+  have hH : H = Function.update H u ⟨(H u).plus, (H u).minus, 0⟩ := by
+    exact congrArg Prod.fst h0
+  rw [sqD_update_perp, ← hH]
+
+/-- **[R.15a.3.p3.A6.1]** KH.d step 2b, shell point [GE.E30c]: at `l_reg² = −σ tt`,
+`v = √(tt(1 − σ)) (cos φ, sin φ)` the square is the `v = 0`, `lsq = 0` value minus
+`2c √(tt(1 − σ)) (κ₀ cos φ + κ₁ sin φ) + c² tt` (`κ` the line's transverse momentum at `v = 0`). -/
+theorem sqD_hardMap_shell (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq' : ℝ)
+    (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops) (m : FreeLoop t → ℝ)
+    (hu : ∀ i, t.route.loopCoeff ((cutReps (Γ := Γ)).get i) u = 0)
+    (hp : ∀ i (L : FullLoop Γ) (w : EuclideanSpace ℝ (Fin 2)),
+      t.factorTerm.propMom ((cutReps (Γ := Γ)).get i)
+          (Function.update L u ⟨(L u).plus, (L u).minus, w⟩) =
+        t.factorTerm.propMom ((cutReps (Γ := Γ)).get i) L)
+    {tt σ : ℝ} (htt : 0 ≤ tt) (hσ : σ ≤ 1) (φ : ℝ) (e : Bool) (h : Fin Γ.g.nH) :
+    sqD t.factorTerm ⟨Pi.single u 1, (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1,
+        Real.sqrt (tt * (1 - σ)) • !₂[Real.cos φ, Real.sin φ])) m).1, -(tt * σ), e⟩ h =
+      sqD t.factorTerm ⟨Pi.single u 1, (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1, 0)) m).1,
+          0, e⟩ h -
+        ((2 * (∑ j, (t.factorTerm.route.loopCoeff h j : ℝ) * (t.factorTerm.lsub h j u).perp) *
+          Real.sqrt (tt * (1 - σ)) *
+            ((t.factorTerm.propMom h
+                (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1, 0)) m).1).perp 0 * Real.cos φ +
+              (t.factorTerm.propMom h
+                (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1, 0)) m).1).perp 1 * Real.sin φ) +
+          (∑ j, (t.factorTerm.route.loopCoeff h j : ℝ) * (t.factorTerm.lsub h j u).perp) ^ 2 * tt :
+            ℝ) : ℂ) := by
+  rw [sqD_hardMap_update_perp t dir lsq' ℓ u _ m hu hp]
+  have hr : 0 ≤ tt * (1 - σ) := mul_nonneg htt (by linarith)
+  have hn : ‖Real.sqrt (tt * (1 - σ)) • !₂[Real.cos φ, Real.sin φ]‖ ^ 2 = tt * (1 - σ) := by
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, Real.sq_sqrt hr, EuclideanSpace.norm_eq]
+    rw [Real.sq_sqrt (by positivity)]
+    simp [Fin.sum_univ_two, Real.cos_sq_add_sin_sq]
+  have hi : ∀ x : EuclideanSpace ℝ (Fin 2),
+      inner ℝ x (Real.sqrt (tt * (1 - σ)) • !₂[Real.cos φ, Real.sin φ]) =
+        Real.sqrt (tt * (1 - σ)) * (x 0 * Real.cos φ + x 1 * Real.sin φ) := by
+    intro x
+    rw [real_inner_smul_right]
+    simp [PiLp.inner_apply, Fin.sum_univ_two, mul_comm]
+  rw [hn, hi]
+  congr 2
+  ring
+
+end KHd
+
 end GE
 
 end DISFact
