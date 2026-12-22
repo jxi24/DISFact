@@ -71,6 +71,10 @@ theorem selfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
     no_eikonal := by intro v; fin_cases v <;> simp
     no_pdfOp := by intro v a; fin_cases v <;> simp
     cut_ok := by intro h _; fin_cases h <;> trivial
+    no_target_leg := fun X hX => by
+      obtain ⟨h, hh, ht⟩ := hX.target_line
+      have hv := hX.vertex_ok _ hh
+      fin_cases h <;> simp_all [CutGraph.LegVertexOK]
     target_side := by intro v hv; fin_cases v <;> simp_all
     target_cut := by
       intro v hv s; fin_cases v <;> simp at hv
@@ -113,6 +117,10 @@ theorem selfEnergyCutRight_mem_disGraphs (f : Fin nf) :
     no_eikonal := by intro v; fin_cases v <;> simp
     no_pdfOp := by intro v a; fin_cases v <;> simp
     cut_ok := by intro h _; fin_cases h <;> trivial
+    no_target_leg := fun X hX => by
+      obtain ⟨h, hh, ht⟩ := hX.target_line
+      have hv := hX.vertex_ok _ hh
+      fin_cases h <;> simp_all [CutGraph.LegVertexOK]
     target_side := by intro v hv; fin_cases v <;> simp_all
     target_cut := by
       intro v hv s; fin_cases v <;> simp at hv
@@ -641,7 +649,12 @@ theorem antiSelfEnergyCutLeft_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     selfEnergyCutLeft_mem_disGraphs f : (selfEnergyCutLeft f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_, no_target_leg := ?_ }, h.2⟩
+  rotate_left 2
+  · intro X hX
+    obtain ⟨h, hh, ht⟩ := hX.target_line
+    have hv := hX.vertex_ok _ hh
+    fin_cases h <;> simp_all [CutGraph.LegVertexOK]
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -668,7 +681,12 @@ theorem antiSelfEnergyCutRight_mem_disGraphs (f : Fin nf) :
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     selfEnergyCutRight_mem_disGraphs f : (selfEnergyCutRight f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_, no_target_leg := ?_ }, h.2⟩
+  rotate_left 2
+  · intro X hX
+    obtain ⟨h, hh, ht⟩ := hX.target_line
+    have hv := hX.vertex_ok _ hh
+    fin_cases h <;> simp_all [CutGraph.LegVertexOK]
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -783,27 +801,6 @@ theorem onShellInsertion_antiSelfEnergyCutRight (f : Fin nf) (t : Term (antiSelf
     simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource,
       VertexKind.photonFlavor] at e3 e4 p4 p6 p7
     omega
-
-/-- **[R.15a.3.p3.h6p] The cut-line self-energy graphs contribute `0`** (B85 option (a), as
-[R.15a.3.p2h.h2]): for any labelling `G.relabel σV σH` of one of the four cut-line self-energy
-skeletons [R.15a.3.p3.h6a], [R.15a.3.p3.h6b], [R.15a.3.p3.h6m], [R.15a.3.p3.h6n], every term is an
-on-shell insertion [GE.E27b] ([R.15a.3.p3.h6o1]–[R.15a.3.p3.h6o4], [R.15a.3.p2i.h3]), so the graph
-and its region terms evaluate to `0`. -/
-theorem evalD_disExpr_and_regions_cutSelfEnergy {th : QCDTheory}
-    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {f : Fin th.nf} {G : CutGraph th.nf}
-    (hG : G = selfEnergyCutLeft f ∨ G = selfEnergyCutRight f ∨ G = antiSelfEnergyCutLeft f ∨
-      G = antiSelfEnergyCutRight f)
-    (σV : Equiv.Perm (Fin G.g.nV)) (σH : Equiv.Perm (Fin G.g.nH))
-    (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
-    evalD radialDimReg (disExpr th ct T (G.relabel σV σH) i x Q μr) ε = 0 ∧
-      (∑ A, evalD radialDimReg (regionTermExpr th ct T (G.relabel σV σH) i x Q μr A) ε) = 0 := by
-  refine evalD_disExpr_and_regions_of_onShellInsertion ct T i x Q μr ε fun R _ => ?_
-  rw [onShellInsertion_unrelabel]
-  rcases hG with rfl | rfl | rfl | rfl
-  · exact onShellInsertion_selfEnergyCutLeft f _
-  · exact onShellInsertion_selfEnergyCutRight f _
-  · exact onShellInsertion_antiSelfEnergyCutLeft f _
-  · exact onShellInsertion_antiSelfEnergyCutRight f _
 
 end CtGraphs
 

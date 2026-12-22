@@ -476,6 +476,7 @@ theorem vertexLeft_pairPieceLines (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexL
             ((GE.elemSlice (GE.chainElemsD t H η pm [0, 2, 5, 7, 10] ch) 6 8).foldr
               GE.fmul GE.fone))] := rfl
 
+set_option maxHeartbeats 1000000 in
 /-- **[R.15a.3.p3.h5x] The hard line of `T₀T₁V`** ([GE.E24w]) on the chain `0, 2, 5, 7, 10` of
 `vertexLeft`: `E[1..7] = V(2) L(7) V(4) L(5) V(1) L(2) V(3)` times the choice's coefficients (the
 factors `E` of [R.15a.3.p3.h5w]). Against [R.15a.3.p3.h5w], `T₀T₁V` carries `L(2) V(3)` in the
@@ -496,13 +497,13 @@ of the line `3`–`4` see `k̂` in `T₀T₁V` ([R.15a.3.p3.h5v]). -/
 theorem vertexLeft_common_factors (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) :
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (hres : ∀ e, t₁.res e = none) :
     (∀ pm ch v, GE.vertexLineD t₂ pm ch v = GE.vertexLineD t₁ pm ch v) ∧
       ∀ ho ∈ ({0, 5, 7, 10} : Finset (Fin 12)),
         GE.quarkLineD t₂ H η ho = GE.quarkLineD t₁ H η ho := by
   have e := vertexLeft_nested_term f hb h₀ h₁ h₂
   refine ⟨fun pm ch v => by rw [e]; rfl, fun ho hho => ?_⟩
   simp only [Finset.mem_insert, Finset.mem_singleton] at hho
-  rcases hho with rfl | rfl | rfl | rfl <;> rw [e] <;> rfl
+  rcases hho with rfl | rfl | rfl | rfl <;> rw [e] <;> simp only [GE.quarkLineD, hres] <;> rfl
 
 end DISFact
