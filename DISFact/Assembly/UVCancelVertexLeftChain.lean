@@ -1,5 +1,6 @@
 import DISFact.Assembly.UVCancelVertexLeftRouting
 import DISFact.Assembly.UVCancelRemainderSupport
+import DISFact.Assembly.PartnerIdentityAnti
 
 /-!
 # [R.15a.3.p3] Chain pairing on `vertexLeft` (B62, step 5)
@@ -45,10 +46,10 @@ end Subtraction
 
 /-- **[R.15a.3.p3.h5zz56] The collinear set of a region of `vertexLeft`** is `{0}` or `{0, 3}`:
 it contains the target `0` ([RG.5]) and lies in `⋃_R A(R) ⊆ {0, 3}` ([R.15a.3.p3.h5zz36]). -/
-theorem vertexLeft_region_A (f : Fin nf) (R : Region (vertexLeft f)) :
+theorem vertexLeftQ_region_A (a : Bool) (f : Fin nf) (R : Region (vertexLeftQ a f)) :
     R.A = ({0} : Finset (Fin 5)) ∨ R.A = ({0, 3} : Finset (Fin 5)) := by
   have hsub : R.A ⊆ ({0, 3} : Finset (Fin 5)) := fun v hv =>
-    GE.vertexLeft_regionUnion_subset f ((CutGraph.mem_regionUnion v).2 ⟨R, hv⟩)
+    GE.vertexLeftQ_regionUnion_subset a f ((CutGraph.mem_regionUnion v).2 ⟨R, hv⟩)
   have h0 : (0 : Fin 5) ∈ R.A := R.2.target_mem 0 rfl
   have hS : R.A ∈ ({0, 3} : Finset (Fin 5)).powerset := Finset.mem_powerset.mpr hsub
   have hp : ({0, 3} : Finset (Fin 5)).powerset = {∅, {0}, {3}, {0, 3}} := by decide
@@ -59,6 +60,12 @@ theorem vertexLeft_region_A (f : Fin nf) (R : Region (vertexLeft f)) :
   · exact Or.inl h
   · rw [h] at h0; simp at h0
   · exact Or.inr h
+
+/-- **[R.15a.3.p3.h5zz56]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_region_A` at `a = false`. -/
+theorem vertexLeft_region_A (f : Fin nf) (R : Region (vertexLeft f)) :
+    R.A = ({0} : Finset (Fin 5)) ∨ R.A = ({0, 3} : Finset (Fin 5)) :=
+  vertexLeftQ_region_A false f R
 
 /-- **[R.15a.3.p3.h5zz57] `{0}` (the target alone) is a region of `vertexLeft`** ([RG.5]). -/
 theorem vertexLeft_isRegion_target (f : Fin nf) :
@@ -102,6 +109,14 @@ theorem vertexLeft_isRegion_target (f : Fin nf) :
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
     no_target_selfEnergy := of_decide_eq_true rfl }
+
+/-- **[R.15a.3.p3.h5zz57]** Both flavours (route (Q)): `{0}` is a region of `vertexLeftQ a f`
+(the dual case by [R.15a.3.p2m] `CutGraph.isRegion_dual_fields`). -/
+theorem vertexLeftQ_isRegion_target (a : Bool) (f : Fin nf) :
+    (vertexLeftQ a f).IsRegion ({0} : Finset (Fin 5)) := by
+  cases a
+  · exact vertexLeft_isRegion_target f
+  · exact (CutGraph.isRegion_dual_fields (vertexLeft f) _).2 (vertexLeft_isRegion_target f)
 
 /-- **[R.15a.3.p3.h5zz57] `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexLeft`**
 ([RG.5]). -/
@@ -157,29 +172,72 @@ theorem vertexLeft_isRegion_pair (f : Fin nf) :
         simp [CutGraph.isGhostLike]
     no_target_selfEnergy := of_decide_eq_true rfl }
 
+/-- **[R.15a.3.p3.h5zz57]** Both flavours (route (Q)): `{0, 3}` is a region of `vertexLeftQ a f`
+(the dual case by [R.15a.3.p2m] `CutGraph.isRegion_dual_fields`). -/
+theorem vertexLeftQ_isRegion_pair (a : Bool) (f : Fin nf) :
+    (vertexLeftQ a f).IsRegion ({0, 3} : Finset (Fin 5)) := by
+  cases a
+  · exact vertexLeft_isRegion_pair f
+  · exact (CutGraph.isRegion_dual_fields (vertexLeft f) _).2 (vertexLeft_isRegion_pair f)
+
 /-- **[R.15a.3.p3.h5zz58] The region `{0}` of `vertexLeft`** (target alone). -/
-def vertexLeftR₀ (f : Fin nf) : Region (vertexLeft f) := ⟨{0}, vertexLeft_isRegion_target f⟩
+def vertexLeftQR₀ (a : Bool) (f : Fin nf) : Region (vertexLeftQ a f) := ⟨{0}, vertexLeftQ_isRegion_target a f⟩
+
+/-- **[R.15a.3.p3.h5zz58]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQR₀` at `a = false`. -/
+def vertexLeftR₀ (f : Fin nf) : Region (vertexLeft f) :=
+  vertexLeftQR₀ false f
 
 /-- **[R.15a.3.p3.h5zz58] The region `{0, 3}` of `vertexLeft`** (target and vertex `3`). -/
-def vertexLeftR₁ (f : Fin nf) : Region (vertexLeft f) := ⟨{0, 3}, vertexLeft_isRegion_pair f⟩
+def vertexLeftQR₁ (a : Bool) (f : Fin nf) : Region (vertexLeftQ a f) := ⟨{0, 3}, vertexLeftQ_isRegion_pair a f⟩
+
+/-- **[R.15a.3.p3.h5zz58]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQR₁` at `a = false`. -/
+def vertexLeftR₁ (f : Fin nf) : Region (vertexLeft f) :=
+  vertexLeftQR₁ false f
 
 /-- **[R.15a.3.p3.h5zz58] The region poset of `vertexLeft`:** exactly the two regions
 `R₀ = {0}` and `R₁ = {0, 3}`, with `R₁ < R₀` ([RG.8]: reverse inclusion). -/
-theorem vertexLeft_regions (f : Fin nf) :
-    vertexLeftR₁ f < vertexLeftR₀ f ∧
-      ∀ R : Region (vertexLeft f), R = vertexLeftR₀ f ∨ R = vertexLeftR₁ f := by
-  have hle : vertexLeftR₁ f ≤ vertexLeftR₀ f :=
+theorem vertexLeftQ_regions (a : Bool) (f : Fin nf) :
+    vertexLeftQR₁ a f < vertexLeftQR₀ a f ∧
+      ∀ R : Region (vertexLeftQ a f), R = vertexLeftQR₀ a f ∨ R = vertexLeftQR₁ a f := by
+  have hle : vertexLeftQR₁ a f ≤ vertexLeftQR₀ a f :=
     (Region.le_iff _ _).2 (by decide : ({0} : Finset (Fin 5)) ⊆ {0, 3})
   refine ⟨lt_of_le_of_ne hle fun h => ?_, fun R => ?_⟩
   · have h' : ({0, 3} : Finset (Fin 5)) = {0} := congrArg Region.A h
     exact absurd h' (by decide)
-  · rcases vertexLeft_region_A f R with h | h
+  · rcases vertexLeftQ_region_A a f R with h | h
     · exact Or.inl (Subtype.ext h)
     · exact Or.inr (Subtype.ext h)
+
+/-- **[R.15a.3.p3.h5zz58]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_regions` at `a = false`. -/
+theorem vertexLeft_regions (f : Fin nf) :
+    vertexLeftR₁ f < vertexLeftR₀ f ∧
+      ∀ R : Region (vertexLeft f), R = vertexLeftR₀ f ∨ R = vertexLeftR₁ f :=
+  vertexLeftQ_regions false f
 
 /-- **[R.15a.3.p3.h5zz59] The remainder of `vertexLeft`** [RG.15.d1]:
 `(1 − T_{0})(1 − T_{0,3}) Γ = Γ − T_{0,3} Γ − T_{0} Γ + T_{0}(T_{0,3} Γ)`, `Γ` the expression
 [GE.19]; the region `{0, 3}` is subtracted first. -/
+theorem vertexLeftQ_regionRemainderExpr (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (a : Bool) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) :
+    regionRemainderExpr th ct T (vertexLeftQ a f) i x Q μr =
+      GE.disExpr th ct T (vertexLeftQ a f) i x Q μr -
+        approx T (vertexLeftQ a f) (vertexLeftQR₁ a f) x Q
+          (GE.disExpr th ct T (vertexLeftQ a f) i x Q μr) -
+        approx T (vertexLeftQ a f) (vertexLeftQR₀ a f) x Q
+          (GE.disExpr th ct T (vertexLeftQ a f) i x Q μr) +
+        approx T (vertexLeftQ a f) (vertexLeftQR₀ a f) x Q
+          (approx T (vertexLeftQ a f) (vertexLeftQR₁ a f) x Q
+            (GE.disExpr th ct T (vertexLeftQ a f) i x Q μr)) := by
+  unfold regionRemainderExpr
+  generalize GE.disExpr th ct T (vertexLeftQ a f) i x Q μr = E
+  rw [Subtraction.remainder_eq_of_two _ E (vertexLeftQ_regions a f).1 (vertexLeftQ_regions a f).2]
+  rfl
+
+/-- **[R.15a.3.p3.h5zz59]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_regionRemainderExpr` at `a = false`. -/
 theorem vertexLeft_regionRemainderExpr (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) :
     regionRemainderExpr th ct T (vertexLeft f) i x Q μr =
@@ -190,11 +248,8 @@ theorem vertexLeft_regionRemainderExpr (ct : CounterTerms th.nf) (T : TargetSubg
           (GE.disExpr th ct T (vertexLeft f) i x Q μr) +
         approx T (vertexLeft f) (vertexLeftR₀ f) x Q
           (approx T (vertexLeft f) (vertexLeftR₁ f) x Q
-            (GE.disExpr th ct T (vertexLeft f) i x Q μr)) := by
-  unfold regionRemainderExpr
-  generalize GE.disExpr th ct T (vertexLeft f) i x Q μr = E
-  rw [Subtraction.remainder_eq_of_two _ E (vertexLeft_regions f).1 (vertexLeft_regions f).2]
-  rfl
+            (GE.disExpr th ct T (vertexLeft f) i x Q μr)) :=
+  vertexLeftQ_regionRemainderExpr ct T false f i x Q μr
 
 /-- **[R.15a.3.p3.h5zz59] The expression [GE.19] of a routed graph** is its base term with unit
 weight. -/
@@ -211,18 +266,29 @@ set_option linter.constructorNameAsVariable false in
 /-- **[R.15a.3.p3.h5zz59] The remainder of `vertexLeft` in terms:** with `b` the term of [GE.19]
 (`routing = some R`), the remainder is `b − T_{0,3} b − T_{0} b + T_{0}(T_{0,3} b)` with unit
 weights, `T_A b = approxTerm A b` [RG.11.1] and `T_{0}` extended linearly ([RG.11.2]). -/
+theorem vertexLeftQ_regionRemainderExpr_eq_terms (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
+    (a : Bool) (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting (vertexLeftQ a f)}
+    (hR : GE.routing (vertexLeftQ a f) = some R) {b : GE.Term (vertexLeftQ a f)}
+    (hb : b = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R }) :
+    regionRemainderExpr th ct T (vertexLeftQ a f) i x Q μr =
+      Finsupp.single b 1 - approxTerm {0, 3} b - approxTerm {0} b +
+        Finsupp.linearCombination ℂ (approxTerm {0}) (approxTerm {0, 3} b) := by
+  have hE := disExpr_eq_single_of_routing ct T i x Q μr hR
+  rw [← hb] at hE
+  rw [vertexLeftQ_regionRemainderExpr, hE]
+  simp only [approx, Finsupp.linearCombination_single, one_smul]
+  rfl
+
+/-- **[R.15a.3.p3.h5zz59]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_regionRemainderExpr_eq_terms` at `a = false`. -/
 theorem vertexLeft_regionRemainderExpr_eq_terms (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf)
     (f : Fin th.nf) (i : StructFn) (x Q μr : ℝ) {R : GE.MomentumRouting (vertexLeft f)}
     (hR : GE.routing (vertexLeft f) = some R) {b : GE.Term (vertexLeft f)}
     (hb : b = { GE.Term.base (GE.disKin th ct T i x Q μr) R with uvSub := GE.uvSubsOf R }) :
     regionRemainderExpr th ct T (vertexLeft f) i x Q μr =
       Finsupp.single b 1 - approxTerm {0, 3} b - approxTerm {0} b +
-        Finsupp.linearCombination ℂ (approxTerm {0}) (approxTerm {0, 3} b) := by
-  have hE := disExpr_eq_single_of_routing ct T i x Q μr hR
-  rw [← hb] at hE
-  rw [vertexLeft_regionRemainderExpr, hE]
-  simp only [approx, Finsupp.linearCombination_single, one_smul]
-  rfl
+        Finsupp.linearCombination ℂ (approxTerm {0}) (approxTerm {0, 3} b) :=
+  vertexLeftQ_regionRemainderExpr_eq_terms ct T false f i x Q μr hR hb
 
 set_option linter.constructorNameAsVariable false in
 /-- **[R.15a.3.p3.h5zz60] Terms of the remainder of `vertexLeft`** (the chain form of
@@ -253,6 +319,23 @@ theorem vertexLeft_regionRemainderExpr_support (ct : CounterTerms th.nf) (T : Ta
 `t₁ ∈ T_{0} b`, `t₂ ∈ T_{0} t₀` (the terms `−T_{0} b` and `+T_{0} T_{0,3} b` of
 [R.15a.3.p3.h5zz59]) the UV subtraction values agree, with `hbar` the only analytic input
 ([R.15a.3.p3.h5k] at `A₀ = {0, 3}`, `A₁ = {0}`). -/
+theorem vertexLeftQ_chain_uvSubValueD (D : DimReg) (a : Bool) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (vertexLeftQ a f)}
+    (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (u : Fin (vertexLeftQ a f).g.loops)
+    (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
+      ∃ L A : ℂ → ℂ,
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
+          atTop (𝓝 (A ε))) ∧
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
+          GE.uvBarInput t₂ u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
+    (ε : ℂ) (hε : ε.re < 1) :
+    uvSubValueD D t₁ u ε = uvSubValueD D t₂ u ε :=
+  uvSubValueD_nested_congr_of_tendsto_ae D h₀ h₁ h₂ u hbar ε hε
+
+/-- **[R.15a.3.p3.h5zz60]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_chain_uvSubValueD` at `a = false`. -/
 theorem vertexLeft_chain_uvSubValueD (D : DimReg) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (vertexLeft f)}
     (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0} b).support)
@@ -266,17 +349,17 @@ theorem vertexLeft_chain_uvSubValueD (D : DimReg) (f : Fin th.nf)
           GE.uvBarInput t₂ u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
     (ε : ℂ) (hε : ε.re < 1) :
     uvSubValueD D t₁ u ε = uvSubValueD D t₂ u ε :=
-  uvSubValueD_nested_congr_of_tendsto_ae D h₀ h₁ h₂ u hbar ε hε
+  vertexLeftQ_chain_uvSubValueD D false f h₀ h₁ h₂ u hbar ε hε
 
 /-- **[R.15a.3.p3.h5zz61] The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients:**
 for `t₁, t₀ ∈ T_{0,3} b` and `t₂ ∈ T_{0} t₀` (the terms `−T_{0,3} b` and `+T_{0}(T_{0,3} b)` of
 [R.15a.3.p3.h5zz59], operator order as in the remainder) the scale and pinned plus components agree,
 so [R.15a.3.p3.h5h] needs only `hbar` for this pair. (The existing h5k instances on `vertexLeft` use
 `t₂ ∈ T_{0,3}(T_{0} b)`, a term that is not in the remainder; B62, "Step 5".) -/
-theorem vertexLeft_chain_uvSubValueD_T1 (D : DimReg) (f : Fin th.nf)
-    {b t₀ t₁ t₂ : GE.Term (vertexLeft f)}
+theorem vertexLeftQ_chain_uvSubValueD_T1 (D : DimReg) (a : Bool) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (vertexLeftQ a f)}
     (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
-    (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (u : Fin (vertexLeft f).g.loops)
+    (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (u : Fin (vertexLeftQ a f).g.loops)
     (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
       ∃ L A : ℂ → ℂ,
         (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
@@ -291,6 +374,23 @@ theorem vertexLeft_chain_uvSubValueD_T1 (D : DimReg) (f : Fin th.nf)
   obtain ⟨r2, -, k2, -⟩ := approxTerm_support_fields {0} t₀ t₂ h₂
   refine uvSubValueD_congr_of_tendsto_ae D u (by rw [k1, k2, k0]) (fun k => ?_) hbar ε hε
   simp only [GE.pinPlus, k1, k2, k0, r1, r2, r0]
+
+/-- **[R.15a.3.p3.h5zz61]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_chain_uvSubValueD_T1` at `a = false`. -/
+theorem vertexLeft_chain_uvSubValueD_T1 (D : DimReg) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (vertexLeft f)}
+    (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (u : Fin (vertexLeft f).g.loops)
+    (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
+      ∃ L A : ℂ → ℂ,
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
+          atTop (𝓝 (A ε))) ∧
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
+          GE.uvBarInput t₂ u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
+    (ε : ℂ) (hε : ε.re < 1) :
+    uvSubValueD D t₁ u ε = uvSubValueD D t₂ u ε :=
+  vertexLeftQ_chain_uvSubValueD_T1 D false f h₀ h₁ h₂ u hbar ε hε
 
 
 /-- **[R.15a.3.p3.h5zz62] Nested hard-part substitutions, other order:** if the inflow loops of

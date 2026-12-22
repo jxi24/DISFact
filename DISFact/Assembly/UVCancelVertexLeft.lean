@@ -1,5 +1,6 @@
 import DISFact.Assembly.UVCancelTwo
 import DISFact.Assembly.UVSkeleton
+import DISFact.Assembly.UVSkeletonQ
 import DISFact.Graphs.PairChainNest
 import DISFact.Graphs.RegionMatPoly
 
@@ -320,18 +321,28 @@ theorem vertexLeft_uvBarPoint_frame (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term 
 
 /-! ### The two region terms on `vertexLeft` explicitly -/
 
-/-- **[R.15a.3.p3.h5p] Quark attachments on `vertexLeft`** ([RG.11.d9]): `A₀ = {0}` has the target
-ends `0` (line `0`–`3`, left) and `1` (line `0`–`2`, right); `A₁ = {0, 3}` has `2` (line `3`–`1`,
-left) and `1` (right). The gluon end `4` of `A₁` is not quark-like. -/
+/-- **[R.15a.3.p3.h5p] Quark attachments on `vertexLeftQ a f`** ([RG.11.d9], both flavours,
+route (Q)): `A₀ = {0}` has the target ends `0` (line `0`–`3`, left) and `1` (line `0`–`2`, right);
+`A₁ = {0, 3}` has `2` (line `3`–`1`, left) and `1` (right). The gluon end `4` of `A₁` is not
+quark-like. -/
+theorem vertexLeftQ_quarkAttach (a : Bool) (f : Fin th.nf) :
+    quarkAttach (CtGraphs.vertexLeftQ a f) {0} true = {0} ∧
+      quarkAttach (CtGraphs.vertexLeftQ a f) {0} false = {1} ∧
+      quarkAttach (CtGraphs.vertexLeftQ a f) {0, 3} true = {2} ∧
+      quarkAttach (CtGraphs.vertexLeftQ a f) {0, 3} false = {1} := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext h <;> fin_cases h <;>
+    simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
+      Finset.mem_singleton, Finset.mem_insert] <;>
+    cases a <;> simp [CutGraph.isQuarkLike, FieldKind.dual]
+
+/-- **[R.15a.3.p3.h5p]** [R.15a.3.p3.h5p] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
 theorem vertexLeft_quarkAttach (f : Fin th.nf) :
     quarkAttach (CtGraphs.vertexLeft f) {0} true = {0} ∧
       quarkAttach (CtGraphs.vertexLeft f) {0} false = {1} ∧
       quarkAttach (CtGraphs.vertexLeft f) {0, 3} true = {2} ∧
-      quarkAttach (CtGraphs.vertexLeft f) {0, 3} false = {1} := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext h <;> fin_cases h <;>
-    simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
-      Finset.mem_singleton, Finset.mem_insert] <;>
-    simp [CutGraph.isQuarkLike]
+      quarkAttach (CtGraphs.vertexLeft f) {0, 3} false = {1} :=
+  vertexLeftQ_quarkAttach false f
 
 /-- **[R.15a.3.p3.h5q] The region terms of `{0}` and `{0, 3}` on `vertexLeft`** are single terms
 with coefficient `1` and the quark pair projections `.quark 0 1` resp. `.quark 2 1`
