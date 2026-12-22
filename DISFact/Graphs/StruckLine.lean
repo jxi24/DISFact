@@ -72,34 +72,43 @@ theorem struckCt_of_hasCt_eq_false (t : Term Γ) (h : hasCt (Γ := Γ) = false) 
 target. -/
 theorem struckCt_eq_none_of_forall (t : Term Γ)
     (h : ∀ c u : Fin Γ.g.nH, Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target →
-      Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target → Γ.g.vtx c = Γ.g.vtx (Γ.g.pair u) →
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target → (∀ f, Γ.g.field u ≠ .antiquark f) →
+      Γ.g.kind (Γ.g.vtx u) ≠ .target → Γ.g.vtx c = Γ.g.vtx (Γ.g.pair u) →
       ∀ f j, Γ.g.kind (Γ.g.vtx c) ≠ .ctQuark f j) :
     struckCt t = none := by
-  have hmem : ∀ c u, (c, u) ∈ struckLines t → Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target ∧
-      Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target := by
+  have hq : ∀ x : Fin Γ.g.nH, (match Γ.g.field x with | .quark _ => true | _ => false) = true →
+      ∀ f, Γ.g.field x ≠ .antiquark f := by
+    intro x hx f he
+    rw [he] at hx
+    cases hx
+  have hmem : ∀ c u, (c, u) ∈ struckLines t →
+      (Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target ∧ (∀ f, Γ.g.field c ≠ .antiquark f) ∧
+        Γ.g.kind (Γ.g.vtx c) ≠ .target) ∧
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target ∧ (∀ f, Γ.g.field u ≠ .antiquark f) ∧
+        Γ.g.kind (Γ.g.vtx u) ≠ .target := by
     intro c u hm
     unfold struckLines at hm
     dsimp only at hm
     split_ifs at hm
     · simp only [List.mem_flatMap, List.mem_filter, List.mem_map, Bool.and_eq_true,
         Bool.not_eq_true', Bool.or_eq_false_iff, beq_eq_false_iff_ne, Prod.mk.injEq] at hm
-      obtain ⟨c', ⟨⟨-, -, -, h1⟩, -⟩, u', ⟨⟨-, -, -, h2⟩, -⟩, rfl, rfl⟩ := hm
-      exact ⟨h1, h2⟩
+      obtain ⟨c', ⟨⟨-, hc, hc', h1⟩, -⟩, u', ⟨⟨-, hu, hu', h2⟩, -⟩, rfl, rfl⟩ := hm
+      exact ⟨⟨h1, hq _ hc, hc'⟩, h2, hq _ hu, hu'⟩
     · cases hm
   unfold struckCt
   split
   · rename_i c u hs
-    obtain ⟨h1, h2⟩ := hmem c u (by simp [hs])
+    obtain ⟨⟨h1, h1f, h1t⟩, h2, h2f, h2t⟩ := hmem c u (by simp [hs])
     dsimp only
     split_ifs with hh
     · exfalso
       simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hh
       rcases hh with ⟨e, hk⟩ | ⟨e, hk⟩
       · split at hk
-        · exact h c u h1 h2 e _ _ (by assumption)
+        · exact h c u h1 h2 h2f h2t e _ _ (by assumption)
         · cases hk
       · split at hk
-        · exact h u c h2 h1 e _ _ (by assumption)
+        · exact h u c h2 h1 h1f h1t e _ _ (by assumption)
         · cases hk
     · rfl
   · rfl
@@ -140,10 +149,10 @@ theorem struckEval_eq_zero_of_inner (t : Term Γ)
       obtain ⟨r, rfl⟩ := struckSE_eq_withRes ht'
       rw [h hp r ℓ, mul_zero]
 
-/-- **[GE.15r]** The dim-reg value of an on-shell insertion vanishes if the `d`-dimensional
-pre-integrand [GE.E26] vanishes for every choice of residue rules. -/
-theorem struckValueD_eq_zero_of_preIntegrandD (t : Term Γ)
-    (h0 : ∀ r H η d, preIntegrandD (t.withRes r) H η d = 0) (ε : ℂ) : struckValueD t ε = 0 := by
+/-- **[GE.15r]** The dim-reg value of an on-shell insertion vanishes if the reduced integrand
+[GE.E29] vanishes for every choice of residue rules. -/
+theorem struckValueD_eq_zero_of_termEvalDAt (t : Term Γ) (h : ∀ r ℓ η (ε : ℂ),
+    termEvalDAt (t.withRes r) false 0 0 ℓ η ε = 0) (ε : ℂ) : struckValueD t ε = 0 := by
   unfold struckValueD
   split_ifs
   · rfl
@@ -151,12 +160,16 @@ theorem struckValueD_eq_zero_of_preIntegrandD (t : Term Γ)
     · rfl
     · rename_i t' ht'
       obtain ⟨r, rfl⟩ := struckCt_eq_withRes ht'
-      have hA : ∀ ℓ η, termEvalDAt (t.withRes r) false 0 0 ℓ η ε = 0 := by
-        intro ℓ η
-        simp only [termEvalDAt, h0, mul_zero, LF.minusValue_zero]
       have hz : limUnder (𝓝[>] (0 : ℝ)) (fun _ : ℝ => (0 : ℂ)) = 0 :=
         tendsto_const_nhds.limUnder_eq
-      split <;> simp [hA, hz]
+      split <;> simp [h, hz]
+
+/-- **[GE.15r]** The dim-reg value of an on-shell insertion vanishes if the `d`-dimensional
+pre-integrand [GE.E26] vanishes for every choice of residue rules. -/
+theorem struckValueD_eq_zero_of_preIntegrandD (t : Term Γ)
+    (h0 : ∀ r H η d, preIntegrandD (t.withRes r) H η d = 0) (ε : ℂ) : struckValueD t ε = 0 :=
+  struckValueD_eq_zero_of_termEvalDAt t (fun r ℓ η ε => by
+    simp only [termEvalDAt, h0, mul_zero, LF.minusValue_zero]) ε
 
 end GE
 

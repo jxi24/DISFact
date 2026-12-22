@@ -60,10 +60,16 @@ theorem struckCt_ctCutLeft (f : Fin nf) (t : Term (ctCutLeft f)) :
   have hs : struckLines t = [(6, 2)] := by
     unfold struckLines
     rw [if_pos hg]
-    simp (config := {decide := true}) [List.finRange_succ, List.filter, Canon.isCut, hl, hq]
+    change ((([2, 6] : List (Fin 8)).filter (Canon.isCut (ctCutLeft f))).flatMap fun c =>
+      (([2, 6] : List (Fin 8)).filter fun u => !Canon.isCut (ctCutLeft f) u &&
+        t.route.qCoeff u == t.route.qCoeff c &&
+        (List.finRange (ctCutLeft f).g.loops).all fun j =>
+          t.route.loopCoeff u j == t.route.loopCoeff c j).map fun u => (c, u)) = _
+    simp (config := {decide := true}) [List.filter, Canon.isCut, hl, hq]
   unfold struckCt
   rw [hs]
-  simp (config := {decide := true}) [ctCutLeftRes]
+  simp (config := {decide := true})
+  rfl
 
 /-- **[R.15a.3.c14.h3] First check of the sign** (B94-2): at regulated direction `0` the chain matrix
 of the residue term is `−Q_f²` times the photon matrix of the cut momentum, for every `η` and `d`;
@@ -91,13 +97,15 @@ theorem chainMatTD_ctCutLeft (f : Fin nf) (k : Kin nf) (R : MomentumRouting (ctC
     hl, hvm, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ,
     Chain.sideConj] <;>
   first
-  | rw [flatMatD_metric_lT, photonChainMat, smul_smul]
+  | rw [flatMatD_metric_lT, photonChainMat]
   | rw [flatMatD_momenta_lT, photonChainMat]
-  all_goals
-    congr 1
-    first
-    | linear_combination ((2 - d) * (k.charge f : ℂ) ^ 2 * (1 - Complex.I ^ 2)) * Complex.I_sq
-    | linear_combination ((k.charge f : ℂ) ^ 2 * (1 - Complex.I ^ 2)) * Complex.I_sq
+  all_goals simp only [← neg_smul, smul_smul]
+  · refine congrArg (fun z : ℂ => z • DiracModel4.γ (cvec ((Term.base k R).propMom 6 H.loops))) ?_
+    linear_combination ((2 - d) * (k.charge f : ℂ) ^ 2 * (1 - Complex.I ^ 2)) * Complex.I_sq
+  · refine congrArg (fun z : ℂ => z • (DiracModel4.γ (cvec k.projectorP) *
+      DiracModel4.γ (cvec ((Term.base k R).propMom 6 H.loops)) *
+        DiracModel4.γ (cvec k.projectorP))) ?_
+    linear_combination ((k.charge f : ℂ) ^ 2 * (1 - Complex.I ^ 2)) * Complex.I_sq
 
 end CtGraphs
 

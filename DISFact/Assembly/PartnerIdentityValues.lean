@@ -25,7 +25,8 @@ theorem pairHardMatD_ctQuarkLeft_eq_zero (f : Fin nf) (t : Term (ctQuarkLeft f))
     (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0)
     (hw : LC.dot (t.propMom 6 H.loops) (t.propMom 6 H.loops) = 0)
     (hv : t.vertexMom 6 H.loops = t.propMom 6 H.loops) (η : ℝ) (d : ℂ)
-    (pm : PhotonMode) (μT : Fin 8 → Fin 4) :
+    (pm : PhotonMode) (μT : Fin 8 → Fin 4)
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
     pairHardMatD t H η d pm [0, 6, 2, 4] μT = 0 := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
@@ -40,7 +41,7 @@ theorem pairHardMatD_ctQuarkLeft_eq_zero (f : Fin nf) (t : Term (ctQuarkLeft f))
     rw [DiracModel4.slash_mul_self, g_cvec, hw]; simp
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq, hv] <;>
   first
   | rw [flatMatD_metric_ct_lT]
@@ -186,7 +187,8 @@ theorem pairHardMatD_ctQuarkRight_eq_zero (f : Fin nf) (t : Term (ctQuarkRight f
     (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkRight f)) (hH : H.dir = 0)
     (hw : LC.dot (t.propMom 4 H.loops) (t.propMom 4 H.loops) = 0)
     (hv : t.vertexMom 6 H.loops = t.propMom 4 H.loops) (η : ℝ) (d : ℂ)
-    (pm : PhotonMode) (μT : Fin 8 → Fin 4) :
+    (pm : PhotonMode) (μT : Fin 8 → Fin 4)
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
     pairHardMatD t H η d pm [0, 2, 4, 6] μT = 0 := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
@@ -201,7 +203,7 @@ theorem pairHardMatD_ctQuarkRight_eq_zero (f : Fin nf) (t : Term (ctQuarkRight f
     rw [DiracModel4.slash_mul_self, g_cvec, hw]; simp
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq, hv] <;>
   first
   | rw [flatMatD_metric_ctR_lT]

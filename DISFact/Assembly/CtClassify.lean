@@ -76,8 +76,9 @@ theorem evalD_disExpr_and_regions_of_onShellInsertion
 /-- **[R.15a.3.p2h.h3]** Vanishing of the reduced light-front integrand at every hard direction
 implies vanishing of the bare radial dim-reg value. -/
 private theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Term Γ)
-    (h : ∀ hard dir lsq ℓ η ε, termEvalDAt t hard dir lsq ℓ η ε = 0) (ε : ℂ) :
+    (hr : ∀ r hard dir lsq ℓ η ε, termEvalDAt (t.withRes r) hard dir lsq ℓ η ε = 0) (ε : ℂ) :
     termEvalDBare radialDimReg t ε = 0 := by
+  have h : ∀ hard dir lsq ℓ η ε, termEvalDAt t hard dir lsq ℓ η ε = 0 := hr t.res
   have hrad (s : ℂ) : radialDimReg.integral s 2 0 = 0 := by
     change DR.splitDR 2 (fun _ _ => 0) s = 0
     have he := DR.eq_of_meromorphicNFOn_of_codiscrete
@@ -107,7 +108,7 @@ private theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Ter
     simp only [hp, hend]
   unfold termEvalDBare
   split_ifs
-  · rfl
+  · exact struckValueD_eq_zero_of_termEvalDAt t (fun r ℓ η ε => hr r _ _ _ ℓ η ε) ε
   · cases hardShape t.route <;>
       simp [h, hhard, MeasureTheory.integral_zero, tendsto_const_nhds.limUnder_eq]
 
@@ -162,7 +163,12 @@ theorem evalD_disExpr_and_regions_of_ctGluon_or_ctGhost
         rcases hv with hv | hv <;> simp [hv, gggTargetFed] at hval
   rw [termEvalD_of_pdfCt_none _ _ hp]
   apply termEvalDBare_eq_zero_of_termEvalDAt
-  intro hard dir lsq ℓ η e
+  intro r hard dir lsq ℓ η e
+  replace hk : (t.withRes r).kin.pdf = none := hk
+  replace hc : openChain (t.withRes r) = none := hc
+  replace hm : openChains (t.withRes r) = none := hm
+  replace hpair : pairChain (t.withRes r) = none := hpair
+  replace hg : openChainG (t.withRes r) = none := hg
   simp [termEvalDAt, preIntegrandD, preIntegrandMCD, preIntegrandPPD, preIntegrandGD, hk, hc, hm,
     hpair, hg, LF.minusValue_zero]
 
@@ -193,7 +199,8 @@ theorem evalD_disExpr_and_regions_of_opposite_cut_coeffs
     exact Matrix.det_eq_zero_of_row_eq_zero a (fun j => by simp)
   rw [termEvalD_of_pdfCt_none _ _ hp]
   apply termEvalDBare_eq_zero_of_termEvalDAt
-  intros
+  intro r hard dir lsq ℓ η e
+  replace hdet : (cutMat (t.withRes r)).det = 0 := hdet
   simp [termEvalDAt, cutJac, hdet]
 
 /-- **[R.15a.3.p2h.h6]** A non-target uncut quark line with the routing of an oriented cut quark

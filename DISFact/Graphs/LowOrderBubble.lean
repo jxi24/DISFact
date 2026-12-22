@@ -358,9 +358,10 @@ theorem termEval_eq_zero_of_preIntegrand (t : Term Γ) (huv : t.uvSub = [])
   simp only [termEval, huv, List.map_nil, List.sum_nil, sub_zero, Pi.zero_apply]
   split_ifs
   · refine congrFun (struckEval_eq_zero_of_inner t fun _ r ℓ => ?_) ℓ
-    simp only [Term.withRes] at hr ⊢
-    simp only [huv, List.map_nil, List.sum_nil, sub_zero, termEvalAt, hr, mul_zero,
-      LF.minusValue_zero]
+    have huv' : (t.withRes r).uvSub = [] := huv
+    have hz : ∀ η, termEvalAt (t.withRes r) ℓ η = 0 := fun η => by
+      simp only [termEvalAt, hr, mul_zero, LF.minusValue_zero]
+    simp only [huv', List.map_nil, List.sum_nil, sub_zero, hz]
     exact tendsto_const_nhds.limUnder_eq
   · simp only [termEvalAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
     exact tendsto_const_nhds.limUnder_eq
