@@ -185,6 +185,70 @@ R.15c.1.h150 | DISFact.GE.uncrossSplitEps_isSome_of_sublist | BridgeFour.lean:13
 R.15c.1.h150 | DISFact.GE.eval_toWord_elim_filter_zero | BridgeFour.lean:157 | Pair elimination and evaluation are insensitive to zero coefficients in the i...
 R.15c.1.h150 | DISFact.GE.flatMatD_four_extra | BridgeFour.lean:177 | [GE.E24g] at `d = 4`, scheme `r = 2`
 R.15c.1.h151 | DISFact.GE.flatMatD_four_extra_semF | BridgeFour.lean:200 | [GE.E24g] at `d = 4` is the four-dimensional index sum
+GE.15.g4 | DISFact.GE.gggLorentz4 | BridgeGgg.lean:27 | Lorentz part of a three-gluon vertex, four-dimensional side
+GE.15.g4 | DISFact.GE.vertexDiracG | BridgeGgg.lean:39 | Dirac/Lorentz part of a vertex factor, three-gluon vertices included
+GE.15.g4 | DISFact.GE.vertexFactor_eq_mulG | BridgeGgg.lean:45 | Vertex factors [GE.E9] split into Dirac/Lorentz and colour parts, three-gluon...
+GE.15.g4 | DISFact.GE.diracBodyG | BridgeGgg.lean:57 | The Dirac/Lorentz body [R.15c.1.h142] with three-gluon vertices
+GE.15.g4 | DISFact.GE.diracSumG | BridgeGgg.lean:63 | The Dirac sum [R.15c.1.h142] with three-gluon vertices
+GE.15.g4 | DISFact.GE.preIntegrand_eq_colorSplitG | BridgeGgg.lean:69 | Colour × spin split of [GE.E13] with three-gluon vertices
+GE.15.g4 | DISFact.GE.openChainG_spec | BridgeGgg.lean:125 | In the scope of [GE.E24g1]
+GE.15.g4 | DISFact.GE.preIntegrandGD_four_eq_of_dirac | BridgeGgg.lean:149 | The `d = 4` bridge of [GE.E26g] from the Dirac identity (whole scope of [GE.E...
+GE.15.g6 | DISFact.GE.GggShape | BridgeGggDirac.lean:23 | Shape of a chain with one target-fed three-gluon vertex `vG` (inner half-edge...
+GE.15.g6 | DISFact.GE.slotMat | BridgeGggDirac.lean:66 | Vertex matrix of the chain with the inner gluon slot vector `w` (at the partn...
+GE.15.g6 | DISFact.GE.gChain | BridgeGggDirac.lean:78 | The quark chain with the vertices [GE.15.g6] `slotMat`
+GE.15.g6 | DISFact.GE.GggShape.exists_step | BridgeGggDirac.lean:87 | A chain vertex
+GE.15.g6 | DISFact.GE.GggShape.kinds | BridgeGggDirac.lean:95 | Kinds of the chain vertices
+GE.15.g6 | DISFact.GE.GggShape.vtx_inj | BridgeGggDirac.lean:105 | The walk visits each vertex once
+GE.15.g6 | DISFact.GE.GggShape.nodup | BridgeGggDirac.lean:111 | The walk has no repeated half-edge
+GE.15.g6 | DISFact.GE.GggShape.isLinV_w | BridgeGggDirac.lean:116 | The chain is linear in the inner gluon slot vector
+GE.15.g6 | DISFact.GE.GggShape.isLinV_uL | BridgeGggDirac.lean:148 | The chain is linear in the left photon vector
+GE.15.g6 | DISFact.GE.GggShape.isLinV_uR | BridgeGggDirac.lean:170 | The chain is linear in the right photon vector
+GE.15.g6 | DISFact.GE.innerNum | BridgeGggDirac.lean:194 | The inner gluon line [GE.E10b], `μ` at the `ggg` vertex and `ν` at the chain
+GE.15.g6 | DISFact.GE.gTot | BridgeGggDirac.lean:199 | The chain with the three-gluon vertex contracted , photon vectors `uL`, `uR`
+GE.15.g6 | DISFact.GE.GggShape.gTot_bilin | BridgeGggDirac.lean:206 | Bilinearity in the photon vectors
+GE.15.g6 | DISFact.GE.sum_freeSet_two | BridgeGggDirac.lean:231 | Spin sums
+GE.15.g6 | DISFact.GE.lineFactor_quark_of_dual_color | BridgeGggDirac.lean:270 | [R.15c.1.h218] from the pairing of dual species alone, with its colour `δ`
+GE.15.g6 | DISFact.GE.lineFactor_quark_of_dual | BridgeGggDirac.lean:304 | [R.15c.1.h218] from the pairing of dual species alone
+GE.15.g6 | DISFact.GE.lineFactor_gluon_eq | BridgeGggDirac.lean:313 | A gluon line factor [GE.E10] is its numerator [GE.E10b] where the colour `δ`...
+GE.15.g9 | DISFact.GE.gggFedGraph | BridgeGggExample.lean:19 | The B85 graph for quark flavour `f`
+GE.15.g9 | DISFact.GE.gggFedGraph_beq | BridgeGggExample.lean:32 | Boolean equality tests of the B85 graph's field and vertex kinds
+GE.15.g9 | DISFact.GE.walkQuark_gggFedGraph | BridgeGggExample.lean:47 | The quark walk of the B85 graph
+GE.15.g9 | DISFact.GE.openChainG_gggFedGraph | BridgeGggExample.lean:53 | The B85 graph is in the scope of [GE.E24g1]
+GE.15.g9 | DISFact.GE.gggShape_gggFedGraph | BridgeGggExample.lean:62 | The B85 graph has the shape [GE.15.g6]
+GE.15.g9 | DISFact.GE.preIntegrandGD_four_gggFedGraph | BridgeGggExample.lean:137 | The bridge on the B85 graph (not vacuous
+GE.15.g8 | DISFact.GE.VtxG | BridgeGggFour.lean:24 | Vertex shapes of a chain after the contraction [GE.E24g2]
+GE.15.g8 | DISFact.GE.vertexLineD_labelCount_of_vtxG | BridgeGggFour.lean:35 | At such a vertex only the metric photon mode contributes a Lorentz label ([R....
+GE.15.g8 | DISFact.GE.chainLineD_labelCount_vtxG | BridgeGggFour.lean:55 | [R.15c.1.h221] for the vertex shapes [GE.15.g8]
+GE.15.g8 | DISFact.GE.gggChoice | BridgeGggFour.lean:127 | The choice of gluon terms after the contraction [GE.E24g2], for the term `x`...
+GE.15.g8 | DISFact.GE.GggShape.term | BridgeGggFour.lean:135 | One gluon term
+GE.15.g8 | DISFact.GE.GggShape.sum_photon | BridgeGggFour.lean:247 | The two photon vertices of the chain
+GE.15.g8 | DISFact.GE.fval0_flatMap | BridgeGggFour.lean:278 | Value at `l = 0` of a concatenation of flat lines
+GE.15.g8 | DISFact.GE.isCut_pair | BridgeGggFour.lean:286 | The cut test reads the line, not the orientation
+GE.15.g8 | DISFact.GE.InnerGauge | BridgeGggFour.lean:294 | Gauge condition on the inner gluon line
+GE.15.g8 | DISFact.GE.GggShape.chainMatGD_four | BridgeGggFour.lean:300 | Flat side of the Dirac identity
+GE.15.g8 | DISFact.GE.GggShape.diracSumG_eq | BridgeGggFour.lean:389 | The Dirac identity of [GE.15.g4] for one target-fed three-gluon vertex
+GE.15.g8 | DISFact.GE.preIntegrandGD_four_eq | BridgeGggFour.lean:412 | The `d = 4` bridge for one target-fed three-gluon vertex
+GE.15.g5 | DISFact.GE.gggX | BridgeGggLorentz.lean:22 | The three-gluon vertex as a function of its inner slot vector `y` at `gV`
+GE.15.g5 | DISFact.GE.GggSlots | BridgeGggLorentz.lean:28 | Slots of a target-fed three-gluon vertex
+GE.15.g5 | DISFact.GE.gggX_linear | BridgeGggLorentz.lean:33 | The vertex is linear in its inner slot vector
+GE.15.g5 | DISFact.GE.linForm_expand | BridgeGggLorentz.lean:57 | Basis expansion of a linear form on slot vectors
+GE.15.g5 | DISFact.GE.gggLorentz4_eq | BridgeGggLorentz.lean:67 | At spin labels that agree with the target labels on the target slots, the fou...
+GE.15.g5 | DISFact.GE.GoodEnd | BridgeGggLorentz.lean:84 | Flat lines of single slashed vectors at the tree split
+GE.15.g5 | DISFact.GE.fval0_goodEnd | BridgeGggLorentz.lean:89 | The value at `l = 0` of such a line is the slash of its vector [GE.E24g2]
+GE.15.g5 | DISFact.GE.linForm_goodEnd | BridgeGggLorentz.lean:104 | A linear form on the terms of such a line is the form at its vector
+GE.15.g5 | DISFact.GE.endTensor | BridgeGggLorentz.lean:119 | Tensor of a gluon term `(c, end, end)` [GE.E23a]
+GE.15.g5 | DISFact.GE.GoodTerm | BridgeGggLorentz.lean:126 | Shape of the gluon terms at the tree split
+GE.15.g5 | DISFact.GE.goodTerm_gluonTermsD | BridgeGggLorentz.lean:130 | Every gluon term [GE.E23a] at the tree split has this shape
+GE.15.g5 | DISFact.GE.transverse_tensor | BridgeGggLorentz.lean:164 | Transverse numerator
+GE.15.g5 | DISFact.GE.sum_endTensor_gluonTermsD | BridgeGggLorentz.lean:184 | The gluon terms [GE.E23a] at the tree split sum to the four-dimensional line...
+GE.15.g5 | DISFact.GE.sum_endTensor_sub_gluonLineNum | BridgeGggLorentz.lean:226 | The gauge-term mismatch at `ξ ≠ 1` (B89)
+GE.15.g7 | DISFact.GE.GggShape.prod_lines | BridgeGggOne.lean:24 | The line product of the four-dimensional body along the shape [GE.15.g6]
+GE.15.g7 | DISFact.GE.GggShape.prod_vertices | BridgeGggOne.lean:88 | The vertex product of the four-dimensional body, where the target gluon `δ`s...
+GE.15.g7 | DISFact.GE.GggShape.fibreSum | BridgeGggOne.lean:140 | Graph side of the Dirac identity
+GE.15.g7 | DISFact.GE.find_tgtGluonEntry_of_dual | BridgeGggOne.lean:191 | [R.15c.1.h219] from the pairing of dual species alone
+GE.15.g7 | DISFact.GE.gggEntryD_tgt | BridgeGggOne.lean:230 | The contraction [GE.E24g2] leaves the target gluon entries unchanged
+GE.15.g7 | DISFact.GE.gggLorentzD_congr | BridgeGggOne.lean:241 | The vertex part [GE.E24g2] reads the slot vectors only at its target slots
+GE.15.g7 | DISFact.GE.GggShape.gggEntryD_inner | BridgeGggOne.lean:258 | The inner gluon entry after the contraction [GE.E24g2]
 R.15c.1.h152 | DISFact.GE.fval0 | BridgeLine.lean:26 | Four-dimensional value of a flat line at `l̸_T = 0`
 R.15c.1.h152 | DISFact.GE.wordEnv_zero_of_ltCount | BridgeLine.lean:31 | A word with an `l̸_T` atom has value `0` at `l = 0`
 R.15c.1.h153 | DISFact.GE.fval0_filter | BridgeLine.lean:45 | The value at `l = 0` only sees the terms without `l̸_T` (the filter of [R.15c...
