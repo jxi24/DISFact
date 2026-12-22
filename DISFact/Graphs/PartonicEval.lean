@@ -443,9 +443,10 @@ noncomputable def disEndpoint (D : DimReg) (t : Term Γ) (L : FullLoop Γ) (ε :
 /-- **[G.37.E32r]** (B94-2, project lead 2026-12-22) The cut-line `ctQuark` graph with an external
 parton: half the endpoint value [G.37.E32] of the residue term [GE.E27r], i.e.
 `−½ ct(ctQuark f 1) ×` Born per graph. [G.37.E22] counts only the two external legs, so the cut
-line is counted once. `0` for other insertions and external-leg insertions. -/
+line is counted once. `0` for other insertions, external-leg insertions and `gaugeParam ≠ 1`. -/
 noncomputable def disCutCt (D : DimReg) (R : MomentumRouting Γ) (t : Term Γ) (ε : ℂ) : CoeffFn :=
-  if externalInsertion R then 0
+  open Classical in
+  if externalInsertion R || decide (t.kin.gaugeParam ≠ 1) then 0
   else match struckCt t, cutReps (Γ := Γ), externalPoint R t.kin.q with
     | some t', [_], some (_, _, L) =>
       let v := disEndpoint D t' L ε

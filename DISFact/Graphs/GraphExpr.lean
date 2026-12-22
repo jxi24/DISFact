@@ -4634,10 +4634,11 @@ noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : F
 /-- **[GE.15r] Dim-reg value of an on-shell insertion** (B94-2, B93 (A), project lead 2026-12-22):
 for a cut-line `ctQuark` graph [GE.E27r], half (one factor `√R` per graph, Q-G1) of the tree value of
 the residue term, i.e. `−½ ct(ctQuark f 1) ×` the Born value; the coefficient and coupling prefactors
-are those of [GE.15d]. It holds for every `gaugeParam`. `0` for every other insertion: the struck-line
-self-energy is scaleless. Old value: `0` always. -/
+are those of [GE.15d]. Feynman gauge only for now: `0` for `gaugeParam ≠ 1`, as its partner [GE.14r].
+`0` for every other insertion: the struck-line self-energy is scaleless. Old value: `0` always. -/
 noncomputable def struckValueD {Γ : CutGraph nf} (t : Term Γ) (ε : ℂ) : ℂ :=
-  if t.pdfCt.isSome || t.kin.pdf.isSome then 0
+  open Classical in
+  if t.pdfCt.isSome || t.kin.pdf.isSome || decide (t.kin.gaugeParam ≠ 1) then 0
   else match struckCt t with
     | none => 0
     | some t' => (1 / 2 : ℂ) * (ctCoeff t' ε *

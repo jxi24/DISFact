@@ -24,9 +24,9 @@ Both are one rule on the quark lines ([GE.11g] `LineRes`), vertices and gluon li
 | [GE.E10a] `quarkLineMat`, [GE.E22] `quarkLineD` | read `t.res`; unchanged for `none` |
 | [GE.E27q] `struckLines`, [GE.E27r] `struckCt`, [GE.E27s] `struckSE` (new) | find the insertion (`gPower = 2`), return the term with the rules of §1 |
 | [GE.14] `termEval` | [GE.14r] `struckEval`: self-energy, `ξ = 1`: `½ (lim termEvalAt t' − Σ uvSub rays of t')`; otherwise `0` |
-| [GE.15d] `termEvalDBare` | [GE.15r] `struckValueD`: cut-line `ctQuark`: `½ ×` tree value of `t'`, i.e. `−½ c ×` Born; self-energy `0` (scaleless) |
+| [GE.15d] `termEvalDBare` | [GE.15r] `struckValueD`: cut-line `ctQuark`, `ξ = 1`: `½ ×` tree value of `t'`, i.e. `−½ c ×` Born; self-energy `0` (scaleless) |
 | [R.15a.d1b] `termUVValueD` | [R.15a.d1r] `struckUVValueD`: self-energy, `ξ = 1`: `½ ×` the `uvSub` values of `t'`; otherwise `0` |
-| [G.37.E33] `disOneLoop` | [G.37.E32r] `disCutCt`: cut-line `ctQuark`: `½ ×` endpoint value of `t'`; otherwise `0` |
+| [G.37.E33] `disOneLoop` | [G.37.E32r] `disCutCt`: cut-line `ctQuark`, `ξ = 1`: `½ ×` endpoint value of `t'`; otherwise `0` |
 
 - (a) Counterterm graphs keep 4-d value `0`: [R.15a.d1b] puts their whole value on the UV side.
 - Partonic side: `treeResidue` [G.37.E22] counts the two external legs only, so the cut line is not counted twice. The two cut-line graphs
@@ -37,12 +37,12 @@ Both are one rule on the quark lines ([GE.11g] `LineRes`), vertices and gluon li
 - Region terms: the same rule on the approximated term (substitutions, projections and `hardPlus` are kept), so `T_R` of the
   cut-line graph is `−½ c × T_R` Born.
 
-## 3. Gauge parameter
-- Counterterm: all `ξ`. `p̸p̸p̸ = p² p̸` does not depend on the gauge, and Q-G1 is stated for any gauge.
-- Self-energy: `ξ = 1` only, old value `0` otherwise. The gauge part reduces to `1/(l²)²` tadpoles, whose `l⁻` integral has support at
-  `l⁺ = 0`; a pointwise integrand in `(l⁺, l_T)` cannot carry their UV pole. `struckSE` with the covariant gluon numerator would be wrong.
-- So at `ξ ≠ 1` the cut-line counterterm has no `uvSub` partner. The one-loop theorems [P5.F], [P5.1], [P5.V] assume `gaugeParam = 1`;
-  [R.15a.3] does not, see §5.
+## 3. Gauge parameter: Feynman gauge only for now
+- For `ξ ≠ 1` all new values (4-d, `uvSub`, cut-line counterterm, partonic) keep the old value `0`.
+- Self-energy: the gauge part reduces to `1/(l²)²` tadpoles, whose `l⁻` integral has support at `l⁺ = 0`; a pointwise integrand in
+  `(l⁺, l_T)` cannot carry their UV pole, and `struckSE` with the covariant gluon numerator would be wrong.
+- Counterterm: the algebra `p̸p̸p̸ = p² p̸` holds for every `ξ`, but without the `uvSub` partner it would leave a pole in [R.15a.3] (B95).
+- The one-loop theorems [P5.F], [P5.1], [P5.V] assume `gaugeParam = 1`. At `ξ ≠ 1` the pole of `disSum` found in B94 item 2 is not repaired.
 
 ## 4. Checks [S]
 - Algebra of §1: error 1e-15.
@@ -59,4 +59,12 @@ See the last section for the status of each lemma.
 - [R.15a.3.p2f], [R.15a.3.p2e], [R.15a.3.p2]: false as stated (the sum is `−δ₂ (Born − T₀ Born)`). To be restated on the other branch:
   the cut-line graphs move to the [R.15a.3.p3] side, where the `+½ δ₂` per side cancels them.
 - [R.15a.3.p3]: also changes meaning (it now contains the struck `uvSub` values) and must take the cut-line graphs in the same restatement.
-  [R.15a.3] itself keeps its text; at `ξ ≠ 1` it needs `gaugeParam = 1` or an argument that `hfin` fails there (for the lead).
+  [R.15a.3] itself keeps its text.
+
+## 6. Status in Lean
+- (TODO) sorry: the cut-line case of [R.15a.3.p2h]; it is false as stated and is replaced by the restated class sums of branch `claude-tleg-rule`.
+- Proved: all other users of the value 0. Lemmas that need "the pre-integrand vanishes" now ask it for every choice of rules (`Term.withRes`).
+- Checks (`Assembly/StruckLineCheck.lean`): `struckCt_ctCutLeft`, `chainMatTD_ctCutLeft` (chain with rules = `−1 ×` the bare chain).
+- Not in Lean: boundedness of the real + virtual sum near `l_T = z p_T` (script only), hence H5 `integrable` for the struck graph.
+- `UVCancel.lean`, `UVCancelNonCt.lean` (not edited here, B62 owner): `termEvalDBare_of_preIntegrandD_eq_zero` must ask `h0` for every `withRes`,
+  and [R.15a.3.p3.h2] has `struckUVValueD D u ε` in place of `0` on on-shell insertions. Neither has users yet.

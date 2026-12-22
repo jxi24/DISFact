@@ -60,12 +60,17 @@ theorem struckCt_ctCutLeft (f : Fin nf) (t : Term (ctCutLeft f)) :
   have hs : struckLines t = [(6, 2)] := by
     unfold struckLines
     rw [if_pos hg]
-    change ((([2, 6] : List (Fin 8)).filter (Canon.isCut (ctCutLeft f))).flatMap fun c =>
+    change ([6] : List (Fin 8)).flatMap (fun c =>
       (([2, 6] : List (Fin 8)).filter fun u => !Canon.isCut (ctCutLeft f) u &&
         t.route.qCoeff u == t.route.qCoeff c &&
         (List.finRange (ctCutLeft f).g.loops).all fun j =>
           t.route.loopCoeff u j == t.route.loopCoeff c j).map fun u => (c, u)) = _
-    simp (config := {decide := true}) [List.filter, Canon.isCut, hl, hq]
+    have h2 : Canon.isCut (ctCutLeft f) 2 = false := rfl
+    have h6 : Canon.isCut (ctCutLeft f) 6 = true := rfl
+    simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.filter_cons,
+      List.filter_nil, h2, h6, hl, hq, beq_self_eq_true, Bool.not_false, Bool.not_true,
+      Bool.and_true, Bool.false_and, List.all_const, Bool.or_true, ite_true, Bool.false_eq_true,
+      ite_false, List.map_cons, List.map_nil]
   unfold struckCt
   rw [hs]
   simp (config := {decide := true})

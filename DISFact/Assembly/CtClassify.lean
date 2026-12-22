@@ -165,7 +165,7 @@ theorem evalD_disExpr_and_regions_of_ctGluon_or_ctGhost
   apply termEvalDBare_eq_zero_of_termEvalDAt
   intro r hard dir lsq ℓ η e
   replace hk : (t.withRes r).kin.pdf = none := hk
-  replace hc : openChain (t.withRes r) = none := hc
+  replace hc : openChain (t.withRes r) = none := hc _
   replace hm : openChains (t.withRes r) = none := hm
   replace hpair : pairChain (t.withRes r) = none := hpair
   replace hg : openChainG (t.withRes r) = none := hg

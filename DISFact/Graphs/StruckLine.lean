@@ -72,7 +72,8 @@ theorem struckCt_of_hasCt_eq_false (t : Term Γ) (h : hasCt (Γ := Γ) = false) 
 target. -/
 theorem struckCt_eq_none_of_forall (t : Term Γ)
     (h : ∀ c u : Fin Γ.g.nH, Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target →
-      Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target → (∀ f, Γ.g.field u ≠ .antiquark f) →
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target → (∀ f, Γ.g.field c ≠ .antiquark f) →
+      (∀ f, Γ.g.field u ≠ .antiquark f) →
       Γ.g.kind (Γ.g.vtx u) ≠ .target → Γ.g.vtx c = Γ.g.vtx (Γ.g.pair u) →
       ∀ f j, Γ.g.kind (Γ.g.vtx c) ≠ .ctQuark f j) :
     struckCt t = none := by
@@ -105,10 +106,10 @@ theorem struckCt_eq_none_of_forall (t : Term Γ)
       simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at hh
       rcases hh with ⟨e, hk⟩ | ⟨e, hk⟩
       · split at hk
-        · exact h c u h1 h2 h2f h2t e _ _ (by assumption)
+        · exact h c u h1 h2 h1f h2f h2t e _ _ (by assumption)
         · cases hk
       · split at hk
-        · exact h u c h2 h1 h1f h1t e _ _ (by assumption)
+        · exact h u c h2 h1 h2f h1f h1t e _ _ (by assumption)
         · cases hk
     · rfl
   · rfl
