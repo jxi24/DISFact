@@ -358,6 +358,103 @@ theorem cutJac_update_perp {nf : ℕ} {Γ : CutGraph nf} (t : Term Γ) (ℓ : Lo
     · simp [Function.update_of_ne h]
   simp [cutJac, lineMomentum, lcAdd, zlin, lcZsmul, fullOf, hpl]
 
+/-- **[R.15a.3.p3.A6.1] KH.a, helper:** a line with no loop-`u` coefficient does not see loop `u`. -/
+theorem lineMomentum_update_of_loopCoeff {nf : ℕ} {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC)
+    (h : Fin Γ.g.nH) (L : FullLoop Γ) (u : Fin Γ.g.loops) (x : LC) (hu : R.loopCoeff h u = 0) :
+    lineMomentum R q h (Function.update L u x) = lineMomentum R q h L := by
+  have key : ∀ j, ((R.loopCoeff h j : ℤ) : ℝ) * (Function.update L u x j).plus =
+        (R.loopCoeff h j : ℝ) * (L j).plus ∧
+      ((R.loopCoeff h j : ℤ) : ℝ) * (Function.update L u x j).minus =
+        (R.loopCoeff h j : ℝ) * (L j).minus ∧
+      ((R.loopCoeff h j : ℤ) : ℝ) • (Function.update L u x j).perp =
+        (R.loopCoeff h j : ℝ) • (L j).perp := by
+    intro j
+    by_cases hj : j = u
+    · subst hj; simp [hu]
+    · simp [Function.update_of_ne hj]
+  simp only [lineMomentum, zlin, fun j => (key j).1, fun j => (key j).2.1, fun j => (key j).2.2]
+
+/-- **[R.15a.3.p3.A6.1] KH.a, helper:** the free part [GE.E14i] at `ℓ` with loop `u`'s transverse
+momentum replaced by `v`. -/
+theorem freePart_update_perp {nf : ℕ} {Γ : CutGraph nf} (t : Term Γ) (ℓ : LoopMomenta Γ)
+    (u : Fin Γ.g.loops) (v : EuclideanSpace ℝ (Fin 2)) (m : FreeLoop t → ℝ) :
+    freePart t (Function.update ℓ u ((ℓ u).1, v)) m =
+      Function.update (freePart t ℓ m) u
+        ⟨(freePart t ℓ m u).plus, (freePart t ℓ m u).minus, v⟩ := by
+  funext j
+  by_cases hj : j = u
+  · subst hj; simp [freePart]
+  · simp [freePart, Function.update_of_ne hj]
+
+/-- **[R.15a.3.p3.A6.1] KH.a, helper:** if no cut line has a loop-`u` coefficient, the solved minus
+components [GE.E14j] do not see loop `u`'s transverse momentum. -/
+theorem cutSolve_update_perp {nf : ℕ} {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops) (v : EuclideanSpace ℝ (Fin 2))
+    (m : FreeLoop t → ℝ)
+    (hu : ∀ i, t.route.loopCoeff ((cutReps (Γ := Γ)).get i) u = 0) :
+    cutSolve t dir lsq (Function.update ℓ u ((ℓ u).1, v)) m = cutSolve t dir lsq ℓ m := by
+  simp only [cutSolve, cutTarget, freePart_update_perp, lineMomentum_update_of_loopCoeff _ _ _ _ _ _ (hu _)]
+
+/-- **[R.15a.3.p3.A6.1] KH.a, helper:** under the same condition, the full momenta [GE.E14c] at
+`ℓ` with loop `u`'s transverse momentum replaced by `v` are those at `ℓ` with that replacement. -/
+theorem assembleD_update_perp {nf : ℕ} {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops) (v : EuclideanSpace ℝ (Fin 2))
+    (m : FreeLoop t → ℝ)
+    (hu : ∀ i, t.route.loopCoeff ((cutReps (Γ := Γ)).get i) u = 0) :
+    assembleD t dir lsq (Function.update ℓ u ((ℓ u).1, v)) m =
+      Function.update (assembleD t dir lsq ℓ m) u
+        ⟨(assembleD t dir lsq ℓ m u).plus, (assembleD t dir lsq ℓ m u).minus, v⟩ := by
+  funext j
+  by_cases hj : j = u
+  · subst hj; simp [assembleD, cutSolve_update_perp t dir lsq ℓ j v m hu]
+  · simp [assembleD, cutSolve_update_perp t dir lsq ℓ u v m hu, Function.update_of_ne hj]
+
+/-- **[R.15a.3.p3.A6.1] KH.a, helper:** replacing loop `u`'s transverse momentum commutes with
+zeroing loop `k`'s plus component. -/
+theorem update_perp_update_plus {nf : ℕ} {Γ : CutGraph nf} (L : FullLoop Γ) (u k : Fin Γ.g.loops)
+    (v : EuclideanSpace ℝ (Fin 2)) (x : ℝ) :
+    Function.update (Function.update L u ⟨(L u).plus, (L u).minus, v⟩) k
+        ⟨x, (Function.update L u ⟨(L u).plus, (L u).minus, v⟩ k).minus,
+          (Function.update L u ⟨(L u).plus, (L u).minus, v⟩ k).perp⟩ =
+      Function.update (Function.update L k ⟨x, (L k).minus, (L k).perp⟩) u
+        ⟨(Function.update L k ⟨x, (L k).minus, (L k).perp⟩ u).plus,
+          (Function.update L k ⟨x, (L k).minus, (L k).perp⟩ u).minus, v⟩ := by
+  funext j
+  by_cases hj : j = u <;> by_cases hk : j = k
+  · subst hj; subst hk; simp
+  · subst hj; simp [Function.update_of_ne hk]
+  · subst hk; simp [Function.update_of_ne hj]
+  · simp [Function.update_of_ne hj, Function.update_of_ne hk]
+
+/-- **[R.15a.3.p3.A6.1] KH.a, hard map:** if no cut line has a loop-`u` coefficient (`hu`) and
+the factor term's cut-line momenta do not see loop `u`'s transverse momentum (`hp`), the hard map
+[GE.E14m] at `ℓ` with loop `u`'s transverse momentum replaced by `v` is the one at `ℓ` with that
+replacement in its momenta (so `k̂⁺` does not see `v`) and the same Jacobian factor. -/
+theorem hardMap_update_perp {nf : ℕ} {Γ : CutGraph nf} (t : Term Γ) (dir : Fin Γ.g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops) (v : EuclideanSpace ℝ (Fin 2))
+    (m : FreeLoop t → ℝ)
+    (hu : ∀ i, t.route.loopCoeff ((cutReps (Γ := Γ)).get i) u = 0)
+    (hp : ∀ i (L : FullLoop Γ) (w : EuclideanSpace ℝ (Fin 2)),
+      t.factorTerm.propMom ((cutReps (Γ := Γ)).get i)
+          (Function.update L u ⟨(L u).plus, (L u).minus, w⟩) =
+        t.factorTerm.propMom ((cutReps (Γ := Γ)).get i) L) :
+    hardMap t dir lsq (Function.update ℓ u ((ℓ u).1, v)) m =
+      (Function.update (hardMap t dir lsq ℓ m).1 u
+          ⟨((hardMap t dir lsq ℓ m).1 u).plus, ((hardMap t dir lsq ℓ m).1 u).minus, v⟩,
+        (hardMap t dir lsq ℓ m).2) := by
+  have hslope : ∀ (L : FullLoop Γ) (k : Fin Γ.g.loops),
+      cutSlope t dir lsq (Function.update L u ⟨(L u).plus, (L u).minus, v⟩) k =
+        cutSlope t dir lsq L k := by
+    intro L k
+    simp only [cutSlope, cutTarget, lineMomentum_update_of_loopCoeff _ _ _ _ _ _ (hu _)]
+  unfold hardMap
+  rw [assembleD_update_perp t dir lsq ℓ u v m hu]
+  rcases hk : t.hardPlus with _ | k
+  · simp only
+  · rcases hi : hardCut t k with _ | i
+    · simp only [hi]
+    · simp only [hi, update_perp_update_plus, hp, hslope]
+
 end GE
 
 end DISFact

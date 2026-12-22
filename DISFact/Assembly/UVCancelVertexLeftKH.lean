@@ -1,5 +1,6 @@
 import DISFact.Assembly.UVCancelVertexLeftKG
 import DISFact.Assembly.UVCancelVertexLeftA6Res
+import DISFact.Assembly.UVCancelVertexLeftKHAvg
 
 /-!
 # [R.15a.3.p3.A6.2] Step (d), part 2: the two hard maps agree at `m = 0`
@@ -226,6 +227,33 @@ theorem three_limits_of_comp_inv_deriv {F₁ F₂ : ℂ → ℝ → ℂ} (g₁ g
   three_limits_of_comp_inv g₁ g₂ (fun ε _ => deriv (g₁ ε) 0) h₁ h₂
     (fun ε => (hd₁ ε).hasDerivAt) (fun ε => by rw [hd ε]; exact (hd₂ ε).hasDerivAt) h0
 
+/-- **[R.15a.3.p3.A6.1] KH.a on `vertexLeft`:** for `t₁ ∈ approxTerm {0, 3} b` the hard map [GE.E14m]
+at `ℓ` with loop `1`'s transverse momentum replaced by `v` is the one at `ℓ` with that replacement in
+its momenta and the same Jacobian factor (the cut line `7` sees only `ℓ₀⁺` and `q`). With
+`vertexLeft_hardMap_lsq`, the Jacobian factor and `k̂⁺` do not depend on `(l_reg², v)`. -/
+theorem vertexLeft_hardMap_update_perp (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs.vertexLeft f)}
+    (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2))
+    (m : GE.FreeLoop t₁ → ℝ) :
+    GE.hardMap t₁ dir lsq (Function.update ℓ ⟨1, by simp [FGraph.loops]⟩
+        ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, v)) m =
+      (Function.update (GE.hardMap t₁ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩
+          ⟨((GE.hardMap t₁ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩).plus,
+            ((GE.hardMap t₁ dir lsq ℓ m).1 ⟨1, by simp [FGraph.loops]⟩).minus, v⟩,
+        (GE.hardMap t₁ dir lsq ℓ m).2) := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
+  have hr1 := (approxTerm_support_fields _ b t₁ h₁).1
+  have hc0' : t₁.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by rw [hr1]; exact hc0
+  have h01 : (⟨0, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ≠
+      ⟨1, by simp [FGraph.loops]⟩ := by
+    intro h; simp [Fin.ext_iff] at h
+  refine GE.hardMap_update_perp t₁ dir lsq ℓ _ v m (fun i => ?_) (fun i L w => ?_)
+  · rw [GE.vertexLeft_cutReps_get f i]
+    exact vertexLeft_loopCoeff_one_eq_zero f t₁.route hc0' 7 (by decide)
+  · rw [GE.vertexLeft_cutReps_get f i, vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁,
+      vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁, Function.update_of_ne h01]
+
 namespace GE
 
 variable {nf : ℕ} {Γ : CutGraph nf}
@@ -283,6 +311,84 @@ theorem minusValue_hardMap_lfLoop_factor (t : Term Γ) [Unique (FreeLoop t)]
   refine Finset.prod_congr rfl fun j _ => ?_
   have h := feynmanDenom_freeShift t.factorTerm dir (hardMap t dir lsq ℓ 0).1 lsq e (hs j) η m
   exact h
+
+/-- **[R.15a.3.p3.A6.1] KH.d step 2a, two-pole residue with shifted energies:** for a constant
+numerator `c` and poles `zⱼ = (Eⱼ + Dⱼ − iη)/(2xⱼ)` (`Dⱼ` the `v`-dependent cross terms), the
+residue at `zⱼ` is `2xⱼxₖ c/(Qⱼ + (xₖDⱼ − xⱼDₖ))`, `Qⱼ = (Eⱼ − iη)xₖ − (Eₖ − iη)xⱼ` (`k = j.rev`):
+the form `N₀/(Q + w r κ·e_φ)` of KH.b once `Dⱼ` is linear in `v`. -/
+theorem twoPole_residue_C (x E D : Fin 2 → ℝ) (η : ℝ) (c : ℂ) (hx : ∀ j, x j ≠ 0) (j : Fin 2) :
+    LF.residue (fun j => LF.lfPole (x j) 0 (E j + D j) η) (C c) j =
+      2 * (x j : ℂ) * x j.rev * c /
+        ((((E j : ℂ) - η * Complex.I) * x j.rev - ((E j.rev : ℂ) - η * Complex.I) * x j) +
+          ((x j.rev : ℂ) * D j - x j * D j.rev)) := by
+  have hj : (x j : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hx j)
+  have hk : (x j.rev : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hx j.rev)
+  have hz : LF.lfPole (x j) 0 (E j + D j) η - LF.lfPole (x j.rev) 0 (E j.rev + D j.rev) η =
+      ((((E j : ℂ) - η * Complex.I) * x j.rev - ((E j.rev : ℂ) - η * Complex.I) * x j) +
+          ((x j.rev : ℂ) * D j - x j * D j.rev)) / (2 * x j * x j.rev) := by
+    simp only [LF.lfPole]
+    push_cast
+    field_simp
+    ring
+  rw [residue_fin_two, Polynomial.eval_C, hz, div_div_eq_mul_div]
+  ring
+
+/-- **[R.15a.3.p3.A6.1] KH.d step 1, frame lemma:** the pointwise compensator input [GE.E30b] at
+`(l_reg² = lsq, v)` is the measure prefactor times the residue sum of [R.15a.3.p3.h5zz33] at the
+momenta `ℓv = ℓ` with loop `u`'s transverse momentum `v`, split `extra = true`, numerators in
+`d = 4 − 2ε`. -/
+theorem uvBarPoint_eq_residue (t : Term Γ) [Unique (FreeLoop t)]
+    (hv : virtFree t = fun _ => true) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) (ε : ℂ) (lsq : ℝ)
+    (v : EuclideanSpace ℝ (Fin 2)) (η : ℝ) (hη : 0 < η)
+    {k : Fin Γ.g.loops} {i : Fin (cutReps (Γ := Γ)).length} (hk : t.hardPlus = some k)
+    (hi : hardCut t k = some i)
+    (hfree : ∀ (i : Fin (cutReps (Γ := Γ)).length) (j : Fin Γ.g.loops), cutLoop t j = false →
+      t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j = 0)
+    (hlsub : ∀ j', cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j : ℝ) *
+        (t.lsub ((cutReps (Γ := Γ)).get i) j j').minus = 0)
+    {n : ℕ} (hs : Fin n → Fin Γ.g.nH) (P : ℂ[X])
+    (hG : ∀ m : FreeLoop t → ℝ,
+      preIntegrandD t ⟨Pi.single u 1,
+          (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq, true⟩
+          η (4 - 2 * ε) =
+        P.eval ((m default : ℝ) : ℂ) / ∏ j, Model.SM.feynmanDenom true
+          (sqD t.factorTerm ⟨Pi.single u 1,
+            (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq, true⟩
+            (hs j)) η)
+    (hx : ∀ j, (t.factorTerm.propMom (hs j)
+        (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).1).plus *
+      freeSlope t (hs j) (default : FreeLoop t).1 ≠ 0)
+    (hinj : Function.Injective fun j => LF.lfPole
+      ((t.factorTerm.propMom (hs j)
+          (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).1).plus *
+        freeSlope t (hs j) (default : FreeLoop t).1)
+      0 (-(sqD t.factorTerm ⟨Pi.single u 1,
+          (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).1, lsq, true⟩
+          (hs j)).re) η)
+    (hdeg : P.natDegree + 1 ≤ n) :
+    uvBarPoint t u ℓ ε lsq v η =
+      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+          (cutJac t (Function.update ℓ u ((ℓ u).1, v)) : ℂ) *
+        ((∏ j, (2 * (((t.factorTerm.propMom (hs j)
+            (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).1).plus *
+              freeSlope t (hs j) (default : FreeLoop t).1 : ℝ) : ℂ)))⁻¹ *
+          (2 * Real.pi * Complex.I * ∑ j ∈ Finset.univ.filter (fun j =>
+            (t.factorTerm.propMom (hs j)
+              (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).1).plus *
+                freeSlope t (hs j) (default : FreeLoop t).1 < 0),
+            LF.residue (fun j => LF.lfPole
+              ((t.factorTerm.propMom (hs j)
+                (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).1).plus *
+                  freeSlope t (hs j) (default : FreeLoop t).1)
+              0 (-(sqD t.factorTerm ⟨Pi.single u 1,
+                (hardMap t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) 0).1, lsq,
+                  true⟩ (hs j)).re) η)
+              (Polynomial.C (((hardMap t (Pi.single u 1) lsq
+                (Function.update ℓ u ((ℓ u).1, v)) 0).2 : ℝ) : ℂ) * P) j)) := by
+  simp only [uvBarPoint]
+  rw [minusValue_hardMap_lfLoop_factor t hv _ _ _ true η hη hk hi hfree hlsub hs
+    (fun H => preIntegrandD t H η (4 - 2 * ε)) P hG hx hinj hdeg]
 
 /-- **[R.15a.3.p3.A6.1] Step (d)(ii), generic:** if a term with one free (virtual) loop has
 an `l_reg²`-independent hard map (`hlsq`), lines `hs` with `ltCoeff² = 1` in the factor
