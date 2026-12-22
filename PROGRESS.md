@@ -2486,7 +2486,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.g8 | `DISFact.GE.GggShape.sum_photon` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
 | GE.15.g8 | `DISFact.GE.fval0_flatMap` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
 | GE.15.g8 | `DISFact.GE.isCut_pair` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
-| GE.15.g8 | `DISFact.GE.InnerGauge` | `DISFact/Graphs/BridgeGggFour.lean` | def | def | Gauge condition on the inner gluon line |
 | GE.15.g8 | `DISFact.GE.GggShape.chainMatGD_four` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | Flat side of the Dirac identity |
 | GE.15.g8 | `DISFact.GE.GggShape.diracSumG_eq` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | The Dirac identity |
 | GE.15.g8 | `DISFact.GE.preIntegrandGD_four_eq` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | The `d = 4` bridge for one target-fed three-gluon vertex |
@@ -2503,7 +2502,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.g5 | `DISFact.GE.goodTerm_gluonTermsD` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
 | GE.15.g5 | `DISFact.GE.transverse_tensor` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
 | GE.15.g5 | `DISFact.GE.sum_endTensor_gluonTermsD` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved | The gluon terms [GE.E23a] at the tree split sum to the four-dimensional line numerator [GE.E10b] |
-| GE.15.g5 | `DISFact.GE.sum_endTensor_sub_gluonLineNum` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved | The gauge-term mismatch at `ξ ≠ 1` |
 | GE.15.g7 | `DISFact.GE.GggShape.prod_lines` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
 | GE.15.g7 | `DISFact.GE.GggShape.prod_vertices` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
 | GE.15.g7 | `DISFact.GE.GggShape.fibreSum` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved | Graph side of the Dirac identity |
@@ -2511,6 +2509,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.g7 | `DISFact.GE.gggEntryD_tgt` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
 | GE.15.g7 | `DISFact.GE.gggLorentzD_congr` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
 | GE.15.g7 | `DISFact.GE.GggShape.gggEntryD_inner` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved | The inner gluon entry after the contraction [GE.E24g2] |
+| GE.15.g10 | `DISFact.GE.openChainG_facts` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.quark_slots_of_kind` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.nextQuark_of_mem_zip` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.walkQuark_nodup_of_inj` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.exists_third_of_filter` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.injective_of_nodup_three` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.isSpinful_of_quarkLike` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.isSpinful_of_gluon` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.eq_or_pair_of_min_eq` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved |  |
+| GE.15.g10 | `DISFact.GE.exists_gggShape` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved | The shape [GE.15.g6] from `IsDIS` |
+| GE.15.g10 | `DISFact.GE.preIntegrandGD_four_eq_of_isDIS` | `DISFact/Graphs/BridgeGggShape.lean` | theorem | proved | The `d = 4` bridge for DIS graphs with one target-fed three-gluon vertex |
 | R.15c.1.h152 | `DISFact.GE.fval0` | `DISFact/Graphs/BridgeLine.lean` | def | def | Four-dimensional value of a flat line at `l̸_T = 0` |
 | R.15c.1.h152 | `DISFact.GE.wordEnv_zero_of_ltCount` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
 | R.15c.1.h153 | `DISFact.GE.fval0_filter` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
