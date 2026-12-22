@@ -88,6 +88,7 @@ B82 | decided (A′), implemented | P4.h8: H3 allows one-sided support at zero g
 B83 | decided (B), implemented (see B84) | H3.3: a bounded weight constant on every old interior margin can change the amplitude at zero gluon plus, violating B82 (A′) | NOTES/blockers/B83.md
 B84 | decided (A), implemented | H3.3 (B83 B): product proof needs the amplitude decay bound on the gluon-endpoint domain; extra premise hA added | NOTES/blockers/B84.md
 B85 | decided-work-open (A) | GE.15/GE.E25: d-dim evaluator gives 0 to every ggg graph; non-tadpole k = 2 graphs exist for multi-gluon targets, R.15 vs 4-d remainder | NOTES/blockers/B85.md
+B89 | decided-work-open (A) | GE.E10b vs GE.E23a: 4-d covariant gauge term at ξ ≠ 1 has k^μ k^ν (B31 left-over) and no iη (B86); ξ = 1 agrees; proposed old → new | NOTES/blockers/B89.md
 B87 | decided (option 1), implemented | [GE.E30a] r = 0 Fbar drops the κ·l_T cross term (B67); replaced by the d−2 angle average (split v ∈ ℝ² + l_ε, r = 2 pipeline) | NOTES/blockers/B87.md
 B86 | decided (project lead 2026-12-21), implemented | GE.E23a: iη in the covariant gauge term of gluonTermsD (old 1/sqD gave a non-integrable real-axis pole at ξ ≠ 1) | NOTES/blockers/B86.md
 B90 | OPEN | P4.h8.s1.z7 / s2.z4: target-only insertions do not vanish (only region is {target, qqg}, B65 (c); no lightlike pair); s1/s2 need the matching class instead | NOTES/blockers/B90.md
