@@ -1206,6 +1206,22 @@ R.15a.3.p3.h5zz51 | DISFact.vertexLeft_plus_two_four | UVCancelVertexLeftAE.lean
 R.15a.3.p3.h5zz51 | DISFact.hardSub_comp_id_apply_of_all | UVCancelVertexLeftAE.lean:161 | The hard-part substitution after the identity, when every loop flows into `A`
 R.15a.3.p3.h5zz51 | DISFact.vertexLeft_propMom_seven | UVCancelVertexLeftAE.lean:171 | The hard cut line `7` on `t₁ ∈ approxTerm {0, 3} b` (`b` with identity substi...
 R.15a.3.p3.h5zz51 | DISFact.vertexLeft_hardMap_plus_zero_const | UVCancelVertexLeftAE.lean:203 | `k̂⁺` is a constant
+R.15a.3.p3.h5zz51 | DISFact.vertexLeftQ_sum_loops | UVCancelVertexLeftAntiAE.lean:20 | Over `Q`
+R.15a.3.p3.h5zz51 | DISFact.antiVertexLeft_loopCoeff_zero_six_four | UVCancelVertexLeftAntiAE.lean:26 | Antiquark graph
+R.15a.3.p3.h5zz51 | DISFact.vertexLeftQ_approxTerm_lsub_two_four | UVCancelVertexLeftAntiAE.lean:37 | Over `Q`
+R.15a.3.p3.h5zz51 | DISFact.vertexLeftQ_lsub_plus_approx0 | UVCancelVertexLeftAntiAE.lean:51 | Over `Q`
+R.15a.3.p3.h5zz51 | DISFact.antiVertexLeft_plus_six_four | UVCancelVertexLeftAntiAE.lean:68 | Plus components of lines `4`, `6` on the antiquark graph on a term of `approx...
+R.15a.3.p3.h5zz51 | DISFact.vertexLeftQ_propMom_seven | UVCancelVertexLeftAntiAE.lean:107 | The hard cut line `7` over `Q` on `t₁ ∈ approxTerm {0, 3} b` (`b` with identi...
+R.15a.3.p3.h5zz51 | DISFact.vertexLeftQ_hardMap_plus_zero_const | UVCancelVertexLeftAntiAE.lean:140 | `k̂⁺` is a constant over `Q` (as `vertexLeft_hardMap_plus_zero_const`)
+R.15a.3.p3.h5zz48 | DISFact.vertexLeftQ_approxTerm_lsub_minus | UVCancelVertexLeftAntiHG.lean:20 | Over `Q`
+R.15a.3.p3.h5zz48 | DISFact.vertexLeftQ_approxTerm_freeSlope | UVCancelVertexLeftAntiHG.lean:45 | Over `Q`
+R.15a.3.p3.h5zz48 | DISFact.antiVertexLeftS1_hG_approx | UVCancelVertexLeftAntiHG.lean:57 | `hG` for `S₁` on an approximated term of the antiquark graph (`antiVertexLeft...
+R.15a.3.p3.h5zz48 | DISFact.antiVertexLeftS2_hG_approx | UVCancelVertexLeftAntiHG.lean:91 | `hG` for `S₂` on an approximated term of the antiquark graph (`antiVertexLeft...
+R.15a.3.p3.h5zz50 | DISFact.antiVertexLeft_loopCoeff_six_four | UVCancelVertexLeftAntiHG.lean:133 | On the antiquark graph, loop `1` (the gluon) enters the gluon half-edge `4` w...
+R.15a.3.p3.h5zz50 | DISFact.antiVertexLeft_approxTerm_freeSlope_six_four | UVCancelVertexLeftAntiHG.lean:146 | Antiquark graph
+R.15a.3.p3.h5zz50 | DISFact.antiVertexLeft_hx_hinj | UVCancelVertexLeftAntiHG.lean:181 | `hx` and `hinj` of [R.15a.3.p3.h5zz33] for the antiquark `S₁`, `S₂` (lines `6...
+R.15a.3.p3.h5zz50 | DISFact.vertexLeftQ_lsub_col_base | UVCancelVertexLeftAntiHG.lean:213 | Over `Q`
+R.15a.3.p3.h5zz50 | DISFact.antiVertexLeft_lsub_col_approx0 | UVCancelVertexLeftAntiHG.lean:223 | Antiquark graph
 R.15a.3.p3.q3 | DISFact.GE.lcNeg_minusShift_mul | UVCancelVertexLeftAntiNum.lean:19 | Negation commutes with the minus shift (the shift negated)
 R.15a.3.p3.h5zz44 | DISFact.antiVertexLeftS1_hardMap | UVCancelVertexLeftAntiNum.lean:27 | [R.15a.3.p3.h5zz44] on the antiquark graph `vertexLeftQ true f`
 R.15a.3.p3.h5zz45 | DISFact.antiVertexLeftS2_hardMap | UVCancelVertexLeftAntiNum.lean:60 | [R.15a.3.p3.h5zz45] on the antiquark graph `vertexLeftQ true f`
@@ -1223,6 +1239,11 @@ R.15a.3.p3.h5zz18 | DISFact.antiVertexLeftS2 | UVCancelVertexLeftAntiS2.lean:97 
 R.15a.3.p3.h5zz26 | DISFact.vertexLeftS2_eq_form | UVCancelVertexLeftAntiS2.lean:109 | [R.15a.3.p3.h5zz26] as the shape `vertexLeftS2Form`
 R.15a.3.p3.h5zz26 | DISFact.antiVertexLeftS2_eq_form | UVCancelVertexLeftAntiS2.lean:127 | Lean `ζ = +1`, `T₀T₁V`
 R.15a.3.p3.h5zz19 | DISFact.antiVertexLeft_preIntegrandD_sub | UVCancelVertexLeftAntiS2.lean:157 | [R.15a.3.p3.h5zz19] on the antiquark graph `vertexLeftQ true f` ([R.15a.3.p3....
+R.15a.3.p3.h5n | DISFact.vertexLeftQ_cutReps_outside | UVCancelVertexLeftAntiZero.lean:18 | Over `Q`
+R.15a.3.p3.h5o | DISFact.vertexLeftQ_uvBarPoint_frame | UVCancelVertexLeftAntiZero.lean:30 | Over `Q`
+R.15a.3.p3.h5zz52 | DISFact.antiVertexLeft_hbar | UVCancelVertexLeftAntiZero.lean:60 | The `hbar` hypothesis of [R.15a.3.p3.h5k] on the antiquark graph `vertexLeftQ...
+R.15a.3.p3.h5zz52 | DISFact.vertexLeftQPlusGood | UVCancelVertexLeftAntiZero.lean:196 | The good plus components of `hbar` on `vertexLeftQ a f` at momenta `L`
+R.15a.3.p3.h5zz52 | DISFact.vertexLeftQ_hbar | UVCancelVertexLeftAntiZero.lean:205 | `hbar` of [R.15a.3.p3.h5k] over `Q` (`vertexLeft_hbar` at `a = false`, `antiV...
 R.15a.3.p3.h5zz55 | DISFact.Subtraction.remainder_eq_of_two | UVCancelVertexLeftChain.lean:26 | Remainder on a two-element region poset `R₁ < R₀`
 R.15a.3.p3.h5zz56 | DISFact.vertexLeftQ_region_A | UVCancelVertexLeftChain.lean:49 | The collinear set of a region of `vertexLeft` is `{0}` or `{0, 3}`
 R.15a.3.p3.h5zz56 | DISFact.vertexLeft_region_A | UVCancelVertexLeftChain.lean:66 | Wrapper (until the consumers use `vertexLeftQ`)
@@ -1683,6 +1704,17 @@ R.15a.3.p3.h5zz54 | DISFact.vertexLeft_sqD_five | UVCancelVertexLeftZero.lean:27
 R.15a.3.p3.h5zz52 | DISFact.vertexLeftFrameL | UVCancelVertexLeftZero.lean:291 | Momenta of the frame of [GE.E30a] for `t₁` on `vertexLeft` at the pinned blob...
 R.15a.3.p3.h5zz52 | DISFact.vertexLeft_hbar | UVCancelVertexLeftZero.lean:304 | The `hbar` hypothesis of [R.15a.3.p3.h5k] on `vertexLeft` (UV loop `1`, the g...
 R.15a.3.p3.h5zz52 | DISFact.vertexLeft_uvSubsOf_loop | UVCancelVertexLeftZero.lean:437 | The UV loop of `vertexLeft` is the gluon loop
+R.15a.3.p3.h5zz52 | DISFact.vertexLeftQ_routing_eq | UVCancelVertexLeftZeroQ.lean:20 | Over `Q`
+R.15a.3.p3.h5zz52 | DISFact.vertexLeftQ_routing_qCoeff | UVCancelVertexLeftZeroQ.lean:45 | Over `Q`
+R.15a.3.p3.h5zz52 | DISFact.vertexLeftQ_plusCoeff_seven | UVCancelVertexLeftZeroQ.lean:60 | Over `Q`
+R.15a.3.p3.h5zz52 | DISFact.vertexLeftQ_hardMap_plus_zero_eq | UVCancelVertexLeftZeroQ.lean:72 | Over `Q`
+R.15a.3.p3.h5zz52 | DISFact.vertexLeftQFrameL | UVCancelVertexLeftZeroQ.lean:114 | Over `Q`
+R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_loopCoeff_eight | UVCancelVertexLeftZeroQ.lean:126 | Antiquark graph
+R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_routing_qCoeff_eight | UVCancelVertexLeftZeroQ.lean:138 | Antiquark graph
+R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_approxTerm_lsub_eight | UVCancelVertexLeftZeroQ.lean:151 | Antiquark graph
+R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_propMom_eight | UVCancelVertexLeftZeroQ.lean:175 | Antiquark graph
+R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_lsub_eight_plus_approx0 | UVCancelVertexLeftZeroQ.lean:201 | Antiquark graph
+R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_sqD_eight | UVCancelVertexLeftZeroQ.lean:215 | Antiquark graph
 R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B85) for flavor `f`
 R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B85)
 R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`

@@ -201,6 +201,10 @@ import DISFact.Assembly.UVCancelVertexLeftK
 import DISFact.Assembly.UVCancelVertexLeftPolyRev
 import DISFact.Assembly.UVCancelVertexLeftAE
 import DISFact.Assembly.UVCancelVertexLeftAntiNum
+import DISFact.Assembly.UVCancelVertexLeftZeroQ
+import DISFact.Assembly.UVCancelVertexLeftAntiZero
+import DISFact.Assembly.UVCancelVertexLeftAntiHG
+import DISFact.Assembly.UVCancelVertexLeftAntiAE
 import DISFact.Assembly.UVCancelVertexLeftAntiS2
 import DISFact.Assembly.UVCancelVertexLeftZero
 import DISFact.Assembly.UVCancelVertexLeftA6
