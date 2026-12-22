@@ -1528,6 +1528,43 @@ R.15a.3.E.h2u13b | DISFact.CtGraphs.atomsOK_labelFree_iff | UVCatEarsCtChainD.le
 R.15a.3.E.h2u14 | DISFact.CtGraphs.atomsOK_chainLineD | UVCatEarsCtChainD.lean:204 | At `dir = 0` and with no gluon choice, every factor of a chain line has only...
 R.15a.3.E.h2u15 | DISFact.CtGraphs.chainMatMD_eq_four_of_dir_zero | UVCatEarsCtChainD.lean:258 | Chain matrices of a gluon-free term at `dir = 0` are `d`-independent in the p...
 R.15a.3.E.h2u16 | DISFact.CtGraphs.preIntegrandD_F1_eq_smul_of_dir_zero | UVCatEarsCtChainD.lean:285 | `F1` scaling of a gluon-free several-chain term at `dir = 0` (B67, S8)
+R.15a.3.E.h2w1 | DISFact.CtGraphs.limUnder_termEvalDAt_eq_mul' | UVCatEarsCtFG.lean:24 | [R.15a.3.E.h2t6] with the pre-integrand ratio only at the hard splits the tre...
+R.15a.3.E.h2w2 | DISFact.CtGraphs.preIntegrandD_relabel_F1_smul | UVCatEarsCtFG.lean:57 | `F1` scaling of a relabelled base term (B67, S8)
+R.15a.3.E.h2w3 | DISFact.CtGraphs.preIntegrandD_relabel_split | UVCatEarsCtFG.lean:80 | Projector form of a relabelled base term (B67, S8, the `F2` input)
+R.15a.3.E.h2w10 | DISFact.CtGraphs.TgtCover | UVCatEarsCtFG.lean:106 | Target cover (B67, S8)
+R.15a.3.E.h2w11 | DISFact.CtGraphs.virtFree_base_of_tgtCover | UVCatEarsCtFG.lean:115 | On a target-covered graph no loop of a base term is a virtual free loop ([GE....
+R.15a.3.E.h2w12 | DISFact.CtGraphs.tgtCover_relabel | UVCatEarsCtFG.lean:141 | Target cover is invariant under relabelling ([GE.E33y])
+R.15a.3.E.h2w13 | DISFact.CtGraphs.hex_of_virtFree | UVCatEarsCtFG.lean:158 | Without virtual free loops the damping factor is `1`, so the `l⁻` limit of [R...
+R.15a.3.E.h2w4a | DISFact.CtGraphs.catEarsCtCurrentLeftFG_ctInputs | UVCatEarsCtFG.lean:169 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtCurrentLeftFG`
+R.15a.3.E.h2w4b | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentLeftFG_F1 | UVCatEarsCtFG.lean:195 | `F1` scaling for `catEarsCtCurrentLeftFG` (B67, S8)
+R.15a.3.E.h2w4c | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentLeftFG_split | UVCatEarsCtFG.lean:210 | Projector form for `catEarsCtCurrentLeftFG` (B67, S8, `F2` input)
+R.15a.3.E.h2w4e | DISFact.CtGraphs.tgtCover_catEarsCtCurrentLeftFG | UVCatEarsCtFG.lean:224 | `catEarsCtCurrentLeftFG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w4d | DISFact.CtGraphs.treeValue_catEarsCtCurrentLeftFG_F1 | UVCatEarsCtFG.lean:232 | `F1` tree value of `catEarsCtCurrentLeftFG` at `ε` (B67, S8)
+R.15a.3.E.h2w5a | DISFact.CtGraphs.catEarsCtCurrentRightFG_ctInputs | UVCatEarsCtFG.lean:252 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtCurrentRightFG`
+R.15a.3.E.h2w5b | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentRightFG_F1 | UVCatEarsCtFG.lean:278 | `F1` scaling for `catEarsCtCurrentRightFG` (B67, S8)
+R.15a.3.E.h2w5c | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentRightFG_split | UVCatEarsCtFG.lean:293 | Projector form for `catEarsCtCurrentRightFG` (B67, S8, `F2` input)
+R.15a.3.E.h2w5e | DISFact.CtGraphs.tgtCover_catEarsCtCurrentRightFG | UVCatEarsCtFG.lean:307 | `catEarsCtCurrentRightFG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w5d | DISFact.CtGraphs.treeValue_catEarsCtCurrentRightFG_F1 | UVCatEarsCtFG.lean:316 | `F1` tree value of `catEarsCtCurrentRightFG` at `ε` (B67, S8)
+R.15a.3.E.h2w6a | DISFact.CtGraphs.catEarsCtQuarkLeftFG_ctInputs | UVCatEarsCtFG.lean:336 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2w6b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_F1 | UVCatEarsCtFG.lean:362 | `F1` scaling for `catEarsCtQuarkLeftFG` (B67, S8)
+R.15a.3.E.h2w6c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_split | UVCatEarsCtFG.lean:376 | Projector form for `catEarsCtQuarkLeftFG` (B67, S8, `F2` input)
+R.15a.3.E.h2w6e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkLeftFG | UVCatEarsCtFG.lean:390 | `catEarsCtQuarkLeftFG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w6d | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeftFG_F1 | UVCatEarsCtFG.lean:398 | `F1` tree value of `catEarsCtQuarkLeftFG` at `ε` (B67, S8)
+R.15a.3.E.h2w7a | DISFact.CtGraphs.catEarsCtQuarkLeft'FG_ctInputs | UVCatEarsCtFG.lean:418 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2w7b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_F1 | UVCatEarsCtFG.lean:444 | `F1` scaling for `catEarsCtQuarkLeft'FG` (B67, S8)
+R.15a.3.E.h2w7c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_split | UVCatEarsCtFG.lean:459 | Projector form for `catEarsCtQuarkLeft'FG` (B67, S8, `F2` input)
+R.15a.3.E.h2w7e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkLeft'FG | UVCatEarsCtFG.lean:473 | `catEarsCtQuarkLeft'FG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w7d | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeft'FG_F1 | UVCatEarsCtFG.lean:481 | `F1` tree value of `catEarsCtQuarkLeft'FG` at `ε` (B67, S8)
+R.15a.3.E.h2w8a | DISFact.CtGraphs.catEarsCtQuarkRightFG_ctInputs | UVCatEarsCtFG.lean:501 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtQuarkRightFG`
+R.15a.3.E.h2w8b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_F1 | UVCatEarsCtFG.lean:527 | `F1` scaling for `catEarsCtQuarkRightFG` (B67, S8)
+R.15a.3.E.h2w8c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_split | UVCatEarsCtFG.lean:542 | Projector form for `catEarsCtQuarkRightFG` (B67, S8, `F2` input)
+R.15a.3.E.h2w8e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkRightFG | UVCatEarsCtFG.lean:556 | `catEarsCtQuarkRightFG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w8d | DISFact.CtGraphs.treeValue_catEarsCtQuarkRightFG_F1 | UVCatEarsCtFG.lean:564 | `F1` tree value of `catEarsCtQuarkRightFG` at `ε` (B67, S8)
+R.15a.3.E.h2w9a | DISFact.CtGraphs.catEarsCtQuarkRight'FG_ctInputs | UVCatEarsCtFG.lean:584 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2w9b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_F1 | UVCatEarsCtFG.lean:610 | `F1` scaling for `catEarsCtQuarkRight'FG` (B67, S8)
+R.15a.3.E.h2w9c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_split | UVCatEarsCtFG.lean:625 | Projector form for `catEarsCtQuarkRight'FG` (B67, S8, `F2` input)
+R.15a.3.E.h2w9e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkRight'FG | UVCatEarsCtFG.lean:639 | `catEarsCtQuarkRight'FG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w9d | DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1 | UVCatEarsCtFG.lean:647 | `F1` tree value of `catEarsCtQuarkRight'FG` at `ε` (B67, S8)
 R.15a.3.E.h2s11a | DISFact.CtGraphs.catEarsCtRep | UVCatEarsCtRegroup.lean:24 | The ten cat's-ears counterterm skeletons , in the order of [R.15a.3.E.h2n9]
 R.15a.3.E.h2s11b | DISFact.CtGraphs.HasLeg | UVCatEarsCtRegroup.lean:38 | A leg of a given type
 R.15a.3.E.h2s11c | DISFact.CtGraphs.hasLeg_relabel | UVCatEarsCtRegroup.lean:44 | `HasLeg` is invariant under relabelling
