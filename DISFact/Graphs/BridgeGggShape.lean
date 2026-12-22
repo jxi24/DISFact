@@ -136,7 +136,7 @@ theorem walkQuark_nodup_of_inj
       exact hh (hinj _ _ _ hps hs ▸ hp)
 
 /-- **[GE.15.g10]** Three entries of which two pass a test: the index of the third. -/
-theorem exists_third {α : Type*} (p : α → Bool) (a b c : α)
+theorem exists_third_of_filter {α : Type*} (p : α → Bool) (a b c : α)
     (h : ([a, b, c].filter p).length = 2) :
     ∃ j : Fin 3, p (![a, b, c] j) = false ∧ ∀ i, i ≠ j → p (![a, b, c] i) = true := by
   cases ha : p a <;> cases hb : p b <;> cases hc : p c <;> simp [List.filter, ha, hb, hc] at h
@@ -302,7 +302,7 @@ theorem exists_gggShape (hD : Γ.IsDIS) {t : Term Γ} {hs : List (Fin Γ.g.nH)}
     rw [← habc]; simp [hList]
   have hndG : [a, b, c].Nodup := habc ▸ (List.nodup_finRange _).filter _
   rw [habc] at h2'
-  obtain ⟨j, hj, hj'⟩ := exists_third _ a b c h2'
+  obtain ⟨j, hj, hj'⟩ := exists_third_of_filter _ a b c h2'
   set e : Fin 3 → Fin Γ.g.nH := ![a, b, c] with he
   have hev (i : Fin 3) : Γ.g.vtx (e i) = vG := (hmG _).2 (by fin_cases i <;> simp [he])
   have hegl (i : Fin 3) : Γ.g.field (e i) = .gluon := (hGg _ (hev i)).1

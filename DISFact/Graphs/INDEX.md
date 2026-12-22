@@ -251,7 +251,7 @@ GE.15.g10 | DISFact.GE.openChainG_facts | BridgeGggShape.lean:18 | The condition
 GE.15.g10 | DISFact.GE.quark_slots_of_kind | BridgeGggShape.lean:70 | Quark slots of a `current f` or `qqg f` vertex (as [R.15c.1.h247], without a...
 GE.15.g10 | DISFact.GE.nextQuark_of_mem_zip | BridgeGggShape.lean:108 | Consecutive half-edges of a quark walk are walk steps
 GE.15.g10 | DISFact.GE.walkQuark_nodup_of_inj | BridgeGggShape.lean:124 | A quark walk with injective steps has no repeated edge if it does not return...
-GE.15.g10 | DISFact.GE.exists_third | BridgeGggShape.lean:139 | Three entries of which two pass a test
+GE.15.g10 | DISFact.GE.exists_third_of_filter | BridgeGggShape.lean:139 | Three entries of which two pass a test
 GE.15.g10 | DISFact.GE.injective_of_nodup_three | BridgeGggShape.lean:148 | Three distinct entries form an injective family
 GE.15.g10 | DISFact.GE.isSpinful_of_quarkLike | BridgeGggShape.lean:153 | Quarks and antiquarks carry a spin label
 GE.15.g10 | DISFact.GE.isSpinful_of_gluon | BridgeGggShape.lean:158 | Gluons carry a spin label
