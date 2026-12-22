@@ -375,15 +375,15 @@ P0.M4 | DISFact.DR.euclidean_scalar | MasterIntegrals.lean:218 | Euclidean scala
 P0.M5 | DISFact.DR.euclidean_l2 | MasterIntegrals.lean:233 | Euclidean master formula with an `ℓ_E²` numerator (Peskin–Schroeder (A.45) af...
 P0.M6 | DISFact.DR.euclidean_l4 | MasterIntegrals.lean:253 | Euclidean master formula with an `(ℓ_E²)²` numerator (Peskin–Schroeder (A.47)...
 P0.M8 | DISFact.DR.DimReg.WilsonAxioms.shift_propagator | MasterIntegrals.lean:277 | Completing the square (shift `ℓ → ℓ + x p`)
-P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:39 | Gaussian generators are good (#43)
-P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:49 | Massive complex-mass generators are good (#44)
-P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:57 | Massive real-mass generators are good (#44)
-P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:74 | Massless bubble, convergent-strip case (#45)
-P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:92 | Every complex-mass generator is good (#46)
-P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:102 | Every real-mass generator is good (#46)
-P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:114 | [TODO-def] Massless bubble
-P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:124 | [TODO-def] The radial construction obeys Wilson's axioms
-P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:129 | [TODO-def] Agreement with Lebesgue integration at integer dimension
+P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:40 | Gaussian generators are good (#43)
+P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:50 | Massive complex-mass generators are good (#44)
+P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:58 | Massive real-mass generators are good (#44)
+P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:75 | Massless bubble, convergent-strip case (#45)
+P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:93 | Every complex-mass generator is good (#46)
+P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:103 | Every real-mass generator is good (#46)
+P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:115 | [TODO-def] Massless bubble
+P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:125 | [TODO-def] The radial construction obeys Wilson's axioms
+P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:139 | [TODO-def] Agreement with Lebesgue integration at integer dimension
 P0.d1 | DISFact.DR.sphereArea | Radial.lean:19 | Area of the unit sphere in complex dimension `s`
 P0.d2 | DISFact.DR.radialIntegral | Radial.lean:23 | Radial integral `∫₀^∞ r^{s−1} f(r) dr` (Lebesgue integral; Mathlib's junk val...
 P0.d3 | DISFact.DR.propagatorClosedForm | Radial.lean:28 | Closed form of the propagator radial integral `M^{s−2b} Γ(s/2) Γ(b − s/2) / (...
@@ -894,3 +894,36 @@ P0.d25a | DISFact.DR.merContinuation_eventuallyEq_of_eqOn | WilsonAxioms.lean:26
 P0.B3a | DISFact.DR.scaleless_split_cancel | WilsonAxioms.lean:296 | Scaleless example of design-dimreg §2(c)
 P0 | DISFact.radialDimReg | WilsonAxioms.lean:347 | The radial-continuation dim-reg functional
 P0c.4 | DISFact.DimReg.WilsonAxioms.scaleless | WilsonAxioms.lean:360 | Scaleless integrals vanish, from the axioms alone
+P0b.1 | DISFact.DR.wilsonGen | WilsonProof.lean:22 | The generator set of `radialDimReg.admissible`
+P0b.2 | DISFact.DR.radialDimReg_admissible_eq | WilsonProof.lean:31 | The admissible class is the span of `wilsonGen`
+P0b.3 | DISFact.DR.translate_rescale_one_zero | WilsonProof.lean:35 | Translating by `0` and rescaling by `1` change nothing
+P0b.4 | DISFact.DR.translate_translate | WilsonProof.lean:40 | Translation composes additively
+P0b.5 | DISFact.DR.rescale_translate_rescale | WilsonProof.lean:45 | Rescaling a translated rescaled integrand
+P0b.6 | DISFact.DR.translateL | WilsonProof.lean:56 | Translation as a `ℂ`-linear map
+P0b.7 | DISFact.DR.rescaleL | WilsonProof.lean:62 | Rescaling as a `ℂ`-linear map
+P0b.8 | DISFact.DR.map_mem_admissible | WilsonProof.lean:68 | A linear map sending generators to generators preserves the admissible class
+P0b.9 | DISFact.DR.translate_mem_wilsonGen | WilsonProof.lean:76 | Generators are closed under translation
+P0b.10 | DISFact.DR.rescale_mem_wilsonGen | WilsonProof.lean:86 | Generators are closed under rescaling by `c' > 0`
+P0b.11 | DISFact.DR.splitGood_of_mem_wilsonGen | WilsonProof.lean:96 | Every generator is good ([P0.G1], [P0.G4], [P0.G4a])
+P0b.12 | DISFact.DR.splitGood_of_mem_admissible | WilsonProof.lean:107 | Every admissible integrand is good
+P0b.13 | DISFact.DR.radialDimReg_gaussian_mem | WilsonProof.lean:113 | The Gaussian is admissible
+P0b.14 | DISFact.DR.radialDimReg_propagatorProduct_mem | WilsonProof.lean:117 | Propagator products with masses `≥ 0` are admissible
+P0b.15 | DISFact.DR.radialDimReg_translate_mem | WilsonProof.lean:123 | The admissible class is closed under translation
+P0b.16 | DISFact.DR.radialDimReg_rescale_mem | WilsonProof.lean:128 | The admissible class is closed under rescaling by `c > 0`
+P0b.17 | DISFact.DR.radialDimReg_linear | WilsonProof.lean:133 | Linearity of `radialDimReg` on the admissible class
+P0b.18 | DISFact.DR.radialDimReg_normalization | WilsonProof.lean:140 | Normalization `∫ e^{−k²} = π^{s/2}` (from [P0.G1] with `c = 1`, `q = 0`)
+P0b.19 | DISFact.DR.radialDimReg_meromorphic | WilsonProof.lean:151 | Regulated values are meromorphic (`splitDR` is in normal form)
+P0b.s1 | DISFact.DR.scaleTerms | WilsonScaling.lean:18 | Power-sum terms of the rescaled profile
+P0b.s1a | DISFact.DR.powerSum_scaleTerms | WilsonScaling.lean:22 | `powerSum (scaleTerms c L) r = powerSum L (c r)` for `c > 0`, `r ≥ 0`
+P0b.s1b | DISFact.DR.powerSumIntegral_scaleTerms | WilsonScaling.lean:32 | `powerSumIntegral (scaleTerms c L) ρ₀ s = c^{−s} powerSumIntegral L (c ρ₀) s`
+P0b.s2 | DISFact.DR.tendsto_const_mul_nhdsGT | WilsonScaling.lean:46 | `r ↦ c r` maps `𝓝[>] 0` to itself for `c > 0`
+P0b.s3 | DISFact.DR.IRExpansion.scale | WilsonScaling.lean:57 | IR expansion of the rescaled profile
+P0b.s3a | DISFact.DR.UVExpansion.scale | WilsonScaling.lean:74 | UV expansion of the rescaled profile
+P0b.s4 | DISFact.DR.RadialAdmissible.scale | WilsonScaling.lean:91 | Admissibility data of the rescaled profile `ρ ↦ g(cρ)`
+P0b.s4a | DISFact.DR.scale_integrand_eq | WilsonScaling.lean:100 | Pointwise form of the rescaled remainder integrand, for `r > 0`
+P0b.s4b | DISFact.DR.cpow_neg_sub_one_mul_inv | WilsonScaling.lean:110 | `c^{−(s−1)} c⁻¹ = c^{−s}`
+P0b.s5a | DISFact.DR.irPart_scale | WilsonScaling.lean:117 | The continued IR piece of the rescaled profile
+P0b.s5b | DISFact.DR.uvPart_scale | WilsonScaling.lean:133 | The continued UV piece of the rescaled profile
+P0b.s5 | DISFact.DR.radialDR_scale | WilsonScaling.lean:147 | Radial continuation of a rescaled profile , at every `s`
+P0b.s6 | DISFact.DR.radialDRAny_scale | WilsonScaling.lean:155 | `radialDRAny` of a rescaled profile , off the poles of the data
+P0b.s7 | DISFact.DR.transverseDR_rescale | WilsonScaling.lean:163 | Transverse continuation of a rescaled integrand , off the poles of the data a...

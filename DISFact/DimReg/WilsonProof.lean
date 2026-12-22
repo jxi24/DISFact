@@ -1,6 +1,7 @@
 import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.SplitMassless
 import DISFact.DimReg.SplitMasslessCore
+import DISFact.DimReg.WilsonScaling
 
 /-!
 # Chapter 2 — Dimensional regularization: helpers for P0b (`radialDimReg` obeys Wilson's axioms)
