@@ -149,10 +149,23 @@ theorem uvSubValueD_nested_congr_of_tendsto_ae (D : DimReg) {Γ : CutGraph th.nf
   refine uvSubValueD_congr_of_tendsto_ae D u (by rw [k1, k2, k0]) (fun k => ?_) hbar ε hε
   simp only [GE.pinPlus, k1, k2, k0, r1, r2, r0]
 
-/-- **[R.15a.3.p3.h5l] `T₁V` and `T₀T₁V` away from `{0, 3}`** on [R.15a.3.p3.h4r] `vertexLeft`:
+/-- **[R.15a.3.p3.h5l] `T₁V` and `T₀T₁V` away from `{0, 3}`** on [R.15a.3.p3.h4r] `vertexLeftQ a f`:
 [R.15a.3.p3.h5j] with `A₀ = {0}`, `A₁ = {0, 3}` ([R.15a.3.p3.h4z10]: all loops flow into `A₁`). The
 two terms differ only at vertex `3`, on the lines `3`–`1`, `3`–`4`, and in the pair projection
 (B62; the lines `0`–`3`, `0`–`2` keep their momenta in both terms, [R.15a.3.p3.h5s]). -/
+theorem vertexLeftQ_nested_subs (a : Bool) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (h₀ : t₀ ∈ (approxTerm {0} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
+    (∀ v ∉ ({0, 3} : Finset (Fin 5)), t₂.vsub v = t₁.vsub v) ∧
+      ∀ h, (CtGraphs.vertexLeftQ a f).g.vtx h ∉ ({0, 3} : Finset (Fin 5)) →
+        (CtGraphs.vertexLeftQ a f).g.vtx ((CtGraphs.vertexLeftQ a f).g.pair h) ∉ ({0, 3} : Finset (Fin 5)) →
+        t₂.lsub h = t₁.lsub h :=
+  approxTerm_nested_subs (Finset.singleton_subset_iff.mpr (by simp))
+    (by rw [CtGraphs.inflowLoops_vertexLeftQ_targetVertex]; exact Finset.subset_univ _) h₀ h₁ h₂
+
+/-- **[R.15a.3.p3.h5l]** [R.15a.3.p3.h5l] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
 theorem vertexLeft_nested_subs (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (h₀ : t₀ ∈ (approxTerm {0} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
@@ -160,8 +173,7 @@ theorem vertexLeft_nested_subs (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGr
       ∀ h, (CtGraphs.vertexLeft f).g.vtx h ∉ ({0, 3} : Finset (Fin 5)) →
         (CtGraphs.vertexLeft f).g.vtx ((CtGraphs.vertexLeft f).g.pair h) ∉ ({0, 3} : Finset (Fin 5)) →
         t₂.lsub h = t₁.lsub h :=
-  approxTerm_nested_subs (Finset.singleton_subset_iff.mpr (by simp))
-    (by rw [CtGraphs.inflowLoops_vertexLeft_targetVertex]; exact Finset.subset_univ _) h₀ h₁ h₂
+  vertexLeftQ_nested_subs false f h₀ h₁ h₂
 
 /-! ### The frame of [GE.E30a] (cancellation lemma, factor level) -/
 
@@ -365,40 +377,50 @@ theorem vertexLeft_approxTerm (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft 
       (addPair (.quark 2 1) (kGluonsExcept {0, 3} ∅ (onShellHard (momProj {0, 3} t)))) 1 :=
   vertexLeftQ_approxTerm false f t
 
-/-- **[R.15a.3.p3.h5r] The pair projections of `T₁V` and `T₀T₁V`** on `vertexLeft` (base term
+/-- **[R.15a.3.p3.h5r] The pair projections of `T₁V` and `T₀T₁V`** on `vertexLeftQ a f` (base term
 without projection): `T₁V` carries `.quark 2 1` (at `A₁`'s ends), `T₀T₁V` keeps `.quark 0 1` (at the
 target's ends, [RG.11.d7]). This is the pair-projection difference of [R.15a.3.p3.h5l]. -/
-theorem vertexLeft_pairProj (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+theorem vertexLeftQ_pairProj (a : Bool) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
     (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
     t₁.pairProj = [.quark 2 1] ∧ t₂.pairProj = [.quark 0 1] := by
-  have e₀ := (vertexLeft_approxTerm f b).1
-  have e₁ := (vertexLeft_approxTerm f b).2
-  have e₂ := (vertexLeft_approxTerm f t₀).2
+  have e₀ := (vertexLeftQ_approxTerm a f b).1
+  have e₁ := (vertexLeftQ_approxTerm a f b).2
+  have e₂ := (vertexLeftQ_approxTerm a f t₀).2
   rw [e₀, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₀
   rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
   rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
   subst h₀ h₁ h₂
   simp [addPair, kGluonsExcept, onShellHard, momProj, hb]
 
-/-- **[R.15a.3.p3.h5s] `T₀T₁V` from `T₁V` on `vertexLeft`** (base term without projection): the
+/-- **[R.15a.3.p3.h5r]** [R.15a.3.p3.h5r] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
+theorem vertexLeft_pairProj (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
+    t₁.pairProj = [.quark 2 1] ∧ t₂.pairProj = [.quark 0 1] :=
+  vertexLeftQ_pairProj false f hb h₀ h₁ h₂
+
+/-- **[R.15a.3.p3.h5s] `T₀T₁V` from `T₁V` on `vertexLeftQ a f`** (base term without projection): the
 two terms differ exactly by the extra target projection `hardSub {0}` at vertex `3` and on the lines
 `3`–`1` (half-edges `2`, `6`) and `3`–`4` (`4`, `9`), and by the pair projection (`.quark 0 1` for
 `.quark 2 1`, [R.15a.3.p3.h5r]). All other fields agree; in particular the lines `0`–`3`, `0`–`2`
 keep their momenta in both terms. -/
-theorem vertexLeft_nested_term (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+theorem vertexLeftQ_nested_term (a : Bool) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
     (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
     t₂ = { t₁ with
       vsub := fun v => if v = 3 then (hardSub b.route {0}).comp (t₁.vsub v) else t₁.vsub v
-      lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+      lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH)) then
         (hardSub b.route {0}).comp (t₁.lsub h) else t₁.lsub h
       pairProj := [.quark 0 1] } := by
   have hc := hardSub_comp_hardSub_of_subset b.route {0} {0, 3}
-    (by rw [CtGraphs.inflowLoops_vertexLeft_targetVertex]; exact Finset.subset_univ _)
-  have e₀ := (vertexLeft_approxTerm f b).1
-  have e₁ := (vertexLeft_approxTerm f b).2
-  have e₂ := (vertexLeft_approxTerm f t₀).2
+    (by rw [CtGraphs.inflowLoops_vertexLeftQ_targetVertex]; exact Finset.subset_univ _)
+  have e₀ := (vertexLeftQ_approxTerm a f b).1
+  have e₁ := (vertexLeftQ_approxTerm a f b).2
+  have e₂ := (vertexLeftQ_approxTerm a f t₀).2
   rw [e₀, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₀
   rw [e₁, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₁
   rw [e₂, Finsupp.support_single_ne_zero _ one_ne_zero, Finset.mem_singleton] at h₂
@@ -407,7 +429,19 @@ theorem vertexLeft_nested_term (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGr
   congr 1
   · funext v; fin_cases v <;> simp [← GE.MomSub.comp_assoc, hc]
   · funext h; fin_cases h <;> simp [← GE.MomSub.comp_assoc, hc]
-  · funext h; fin_cases h <;> simp [hardAttach]
+  · funext h; cases a <;> fin_cases h <;> simp [hardAttach, FieldKind.dual]
+
+/-- **[R.15a.3.p3.h5s]** [R.15a.3.p3.h5s] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
+theorem vertexLeft_nested_term (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) :
+    t₂ = { t₁ with
+      vsub := fun v => if v = 3 then (hardSub b.route {0}).comp (t₁.vsub v) else t₁.vsub v
+      lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+        (hardSub b.route {0}).comp (t₁.lsub h) else t₁.lsub h
+      pairProj := [.quark 0 1] } :=
+  vertexLeftQ_nested_term false f hb h₀ h₁ h₂
 
 /-! ### The pre-integrands of the two terms (factor level) -/
 
@@ -457,10 +491,33 @@ theorem vertexLeft_preIntegrandD (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (Ct
   · rw [GE.preIntegrandD_eq_PPD t₂ (by rw [k2, k0, hpdf]) (by simp [p2])]
     exact GE.preIntegrandPPD_of_pairOnTargets _ _ _ hpc2 hT (p2 ▸ hon2) H η d
 
-/-- **[R.15a.3.p3.h5v] Line and vertex momenta of `T₀T₁V` from `T₁V`** on `vertexLeft` (base term
+/-- **[R.15a.3.p3.h5v] Line and vertex momenta of `T₀T₁V` from `T₁V`** on `vertexLeftQ a f` (base term
 without projection, [R.15a.3.p3.h5s]): on the half-edges `2`, `6` (line `3`–`1`), `4`, `9` (gluon
 `3`–`4`) and at vertex `3` the momenta of `T₀T₁V` are those of `T₁V` after the extra target
 projection `hardSub {0}` (`k → k̂`); all other momenta agree. -/
+theorem vertexLeftQ_nested_moms (a : Bool) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
+    (h : Fin (CtGraphs.vertexLeftQ a f).g.nH) (ℓ : GE.FullLoop (CtGraphs.vertexLeftQ a f)) :
+    t₂.propMom h ℓ = (if h ∈ ({2, 4, 6, 9} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH)) then
+        GE.lineMomentum t₁.route t₁.kin.q h ((hardSub b.route {0}).apply ((t₁.lsub h).apply ℓ))
+      else t₁.propMom h ℓ) ∧
+    t₂.vertexMom h ℓ = (if (CtGraphs.vertexLeftQ a f).g.vtx h = 3 then
+        GE.lineMomentum t₁.route t₁.kin.q h
+          ((hardSub b.route {0}).apply ((t₁.vsub ((CtGraphs.vertexLeftQ a f).g.vtx h)).apply ℓ))
+      else t₁.vertexMom h ℓ) := by
+  have e := vertexLeftQ_nested_term a f hb h₀ h₁ h₂
+  constructor
+  · rw [e]
+    simp only [GE.Term.propMom]
+    split_ifs <;> simp [*, GE.MomSub.apply_comp]
+  · rw [e]
+    simp only [GE.Term.vertexMom]
+    split_ifs <;> simp [*, GE.MomSub.apply_comp]
+
+/-- **[R.15a.3.p3.h5v]** [R.15a.3.p3.h5v] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
 theorem vertexLeft_nested_moms (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
@@ -471,15 +528,8 @@ theorem vertexLeft_nested_moms (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGr
     t₂.vertexMom h ℓ = (if (CtGraphs.vertexLeft f).g.vtx h = 3 then
         GE.lineMomentum t₁.route t₁.kin.q h
           ((hardSub b.route {0}).apply ((t₁.vsub ((CtGraphs.vertexLeft f).g.vtx h)).apply ℓ))
-      else t₁.vertexMom h ℓ) := by
-  have e := vertexLeft_nested_term f hb h₀ h₁ h₂
-  constructor
-  · rw [e]
-    simp only [GE.Term.propMom]
-    split_ifs <;> simp [*, GE.MomSub.apply_comp]
-  · rw [e]
-    simp only [GE.Term.vertexMom]
-    split_ifs <;> simp [*, GE.MomSub.apply_comp]
+      else t₁.vertexMom h ℓ) :=
+  vertexLeftQ_nested_moms false f hb h₀ h₁ h₂ h ℓ
 
 /-- **[R.15a.3.p3.h5w] The pieces of `T₁V`** ([GE.E24z2]) on the chain `0, 2, 5, 7, 10` of
 `vertexLeft` with the cut positions `(1, 4)` of `.quark 2 1`: with the factors
