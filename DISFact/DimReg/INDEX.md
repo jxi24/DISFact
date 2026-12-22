@@ -386,19 +386,25 @@ P0a.4.9i | DISFact.DR.radialDimReg_eq_lebesgue_of_tail | LebesgueProofIR.lean:16
 P0a.4.10 | DISFact.DR.exists_weightedLift_margin | LebesgueProofIR.lean:208 | [TODO-def] (M) Margin
 P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofIR.lean:220 | [TODO-def] (UV) Outer piece continued past `r + m`
 P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:231 | Tail regularity of admissible integrands
-P0a.4.13 | DISFact.DR.TailExp | LebesgueProofTail.lean:25 | Uniform tail expansion of order `N` on `A`
-P0a.4.13a | DISFact.DR.TailRegular | LebesgueProofTail.lean:44 | Tail regular on `A`
-P0a.4.13b | DISFact.DR.tailRegular_zero | LebesgueProofTail.lean:50 | The zero integrand is tail regular
-P0a.4.13c | DISFact.DR.TailRegular.add_smul | LebesgueProofTail.lean:55 | Tail regularity is closed under `f, g ↦ c f + g`
-P0a.4.13d | DISFact.DR.powerSum_ofFn | LebesgueProofTail.lean:92 | A power sum of a list of functions of the index
-P0a.4.13e | DISFact.DR.powerSumIntegral_ofFn_one | LebesgueProofTail.lean:97 | The closed-form integral of such a power sum at `ρ₀ = 1`
-P0a.4.14 | DISFact.DR.tailExp_integral | LebesgueProofTail.lean:106 | Tail part of one order
-P0a.4.15 | DISFact.DR.tailPiece_of_tailRegular | LebesgueProofTail.lean:207 | Tail parts of tail-regular integrands are meromorphic on `ℂ`
-P0a.4.16 | DISFact.DR.tailRegular_gaussian | LebesgueProofTail.lean:248 | Rescaled, translated Gaussians are tail regular on every set (no terms
-P0a.4.17 | DISFact.DR.tailRegular_propagatorProduct | LebesgueProofTail.lean:282 | [TODO-def] Real-mass propagator products are tail regular on balls
-P0a.4.18 | DISFact.DR.tailRegular_propagatorProductC | LebesgueProofTail.lean:289 | [TODO-def] Complex-mass propagator products are tail regular on balls
-P0a.4.19 | DISFact.DR.tailRegular_of_mem_wilsonGen | LebesgueProofTail.lean:296 | Generators are tail regular on balls
-P0a.4.20 | DISFact.DR.tailRegular_of_mem_admissible | LebesgueProofTail.lean:305 | Admissible integrands are tail regular on balls (span induction)
+P0a.4.13 | DISFact.DR.TailExp | LebesgueProofTail.lean:26 | Uniform tail expansion of order `N` on `A`
+P0a.4.13a | DISFact.DR.TailRegular | LebesgueProofTail.lean:45 | Tail regular on `A`
+P0a.4.13b | DISFact.DR.tailRegular_zero | LebesgueProofTail.lean:51 | The zero integrand is tail regular
+P0a.4.13c | DISFact.DR.TailRegular.add_smul | LebesgueProofTail.lean:56 | Tail regularity is closed under `f, g ↦ c f + g`
+P0a.4.13d | DISFact.DR.powerSum_ofFn | LebesgueProofTail.lean:93 | A power sum of a list of functions of the index
+P0a.4.13e | DISFact.DR.powerSumIntegral_ofFn_one | LebesgueProofTail.lean:98 | The closed-form integral of such a power sum at `ρ₀ = 1`
+P0a.4.14 | DISFact.DR.tailExp_integral | LebesgueProofTail.lean:107 | Tail part of one order
+P0a.4.15 | DISFact.DR.tailPiece_of_tailRegular | LebesgueProofTail.lean:208 | Tail parts of tail-regular integrands are meromorphic on `ℂ`
+P0a.4.16 | DISFact.DR.tailRegular_gaussian | LebesgueProofTail.lean:249 | Rescaled, translated Gaussians are tail regular on every set (no terms
+P0a.4.21 | DISFact.DR.TailExp.polyBound | LebesgueProofTail.lean:281 | Tail expansions give polynomial bounds
+P0a.4.22 | DISFact.DR.tailRegular_one | LebesgueProofTail.lean:317 | The constant `1` is tail regular
+P0a.4.23 | DISFact.DR.TailRegular.mul | LebesgueProofTail.lean:323 | Tail regularity is closed under products
+P0a.4.24 | DISFact.DR.tailRegular_list_prod | LebesgueProofTail.lean:377 | Finite products of tail-regular integrands are tail regular
+P0a.4.25 | DISFact.DR.tailExp_of_eventually | LebesgueProofTail.lean:389 | Tail expansions on balls from an expansion at large `ρ`
+P0a.4.26 | DISFact.DR.tailRegular_propagatorC_factor | LebesgueProofTail.lean:438 | One rescaled, translated complex-mass propagator power is tail regular on balls
+P0a.4.18 | DISFact.DR.tailRegular_propagatorProductC | LebesgueProofTail.lean:557 | Complex-mass propagator products are tail regular on balls
+P0a.4.17 | DISFact.DR.tailRegular_propagatorProduct | LebesgueProofTail.lean:573 | Real-mass propagator products are tail regular on balls
+P0a.4.19 | DISFact.DR.tailRegular_of_mem_wilsonGen | LebesgueProofTail.lean:582 | Generators are tail regular on balls
+P0a.4.20 | DISFact.DR.tailRegular_of_mem_admissible | LebesgueProofTail.lean:591 | Admissible integrands are tail regular on balls (span induction)
 P0.M0c | DISFact.DR.gamma_ne_zero_codiscrete | MasterIntegrals.lean:15 | Off a discrete set of `s`, neither `Γ(s/2)` nor `Γ(b − s/2)` is at a pole
 P0.M1 | DISFact.DR.tadpole | MasterIntegrals.lean:55 | Massive tadpole
 P0.M3 | DISFact.DR.masslessTadpole | MasterIntegrals.lean:85 | Massless tadpole vanishes (scaleless)

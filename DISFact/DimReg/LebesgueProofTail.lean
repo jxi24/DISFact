@@ -9,8 +9,9 @@ Lemma ladder: `NOTES/blockers/B98.md`. For the tail part `uvPart … 1` of the b
 [P0a.4.13a] `TailRegular`). This class is a submodule-like class ([P0a.4.13b–c]); for it the tail
 part `∫_A sphereArea(s − r) · T(v, s − r)` of any representative `T` of the continued UV piece is
 integrable for every `s` and meromorphic on `ℂ` ([P0a.4.15]). Generators: the Gaussian
-([P0a.4.16]); propagator products are TODO ([P0a.4.17], [P0a.4.18]); span closure
-([P0a.4.19], [P0a.4.20]).
+([P0a.4.16]) and propagator products ([P0a.4.17], [P0a.4.18]: per factor a Taylor expansion of
+`(1 + u)^{−b}` at `0` with `u = w(v)/(cρ)²` ([P0a.4.26]), products by [P0a.4.23–24], the range
+`[1, ρ₁]` by compactness [P0a.4.25]); span closure ([P0a.4.19], [P0a.4.20]).
 -/
 
 namespace DISFact
@@ -276,21 +277,306 @@ theorem tailRegular_gaussian {c : ℝ} (hc : 0 < c) (p : EuclideanSpace ℝ (Fin
   refine (h1.trans h2).trans ?_
   exact mul_le_mul_of_nonneg_left h4 (by positivity)
 
-/-- **[P0a.4.17] (TODO) Real-mass propagator products are tail regular on balls.** Binomial
-expansion of `(c²(v + p)² + c²ρ² + M²)^{−b}` in `ρ^{−2}` for `ρ ≥ 1`, uniform for `|v| < R`
-(the base is `≥ c² > 0` there). -/
-theorem tailRegular_propagatorProduct (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) {c : ℝ}
-    (hc : 0 < c) (p : EuclideanSpace ℝ (Fin r)) (R : ℝ) :
-    TailRegular r (translate (rescale (propagatorProduct r l) c) p) (Metric.ball 0 R) := by
-  sorry
+/-- **[P0a.4.21] Tail expansions give polynomial bounds.** -/
+theorem TailExp.polyBound {f : DRIntegrand r} {A : Set (EuclideanSpace ℝ (Fin r))} {N : ℝ}
+    (e : TailExp r f A N) : ∃ G γ : ℝ, 0 ≤ G ∧ (∀ i, (e.α i).re ≤ γ) ∧
+      (∀ v ∈ A, ∀ ρ : ℝ, 1 ≤ ρ → ‖∑ i, e.a i v * (ρ : ℂ) ^ e.α i‖ ≤ e.n * |e.M| * ρ ^ γ) ∧
+      ∀ v ∈ A, ∀ ρ : ℝ, 1 ≤ ρ → ‖f v ρ‖ ≤ G * ρ ^ γ := by
+  set γ : ℝ := ∑ i, |(e.α i).re| + |N|
+  have hαγ : ∀ i, (e.α i).re ≤ γ := fun i => by
+    have h1 := Finset.single_le_sum (f := fun j => |(e.α j).re|) (fun j _ => abs_nonneg _)
+      (Finset.mem_univ i)
+    have := le_abs_self (e.α i).re
+    have := abs_nonneg N
+    linarith
+  have hS : ∀ v ∈ A, ∀ ρ : ℝ, 1 ≤ ρ → ‖∑ i, e.a i v * (ρ : ℂ) ^ e.α i‖ ≤ e.n * |e.M| * ρ ^ γ := by
+    intro v hv ρ hρ
+    have hρ0 : 0 < ρ := zero_lt_one.trans_le hρ
+    refine (norm_sum_le _ _).trans ?_
+    have : ∀ i, ‖e.a i v * (ρ : ℂ) ^ e.α i‖ ≤ |e.M| * ρ ^ γ := fun i => by
+      rw [norm_mul, norm_cpow_eq_rpow_re_of_pos hρ0]
+      exact mul_le_mul ((e.bdd i v hv).trans (le_abs_self _))
+        (Real.rpow_le_rpow_of_exponent_le hρ (hαγ i)) (by positivity) (abs_nonneg _)
+    refine (Finset.sum_le_sum fun i _ => this i).trans ?_
+    simp [mul_assoc]
+  refine ⟨e.n * |e.M| + |e.C|, γ, by positivity, hαγ, hS, fun v hv ρ hρ => ?_⟩
+  have hNγ : -N ≤ γ := by
+    have := neg_le_abs N
+    have : 0 ≤ ∑ i, |(e.α i).re| := Finset.sum_nonneg fun i _ => abs_nonneg _
+    linarith
+  have h1 : ‖f v ρ‖ ≤ ‖∑ i, e.a i v * (ρ : ℂ) ^ e.α i‖ + ‖f v ρ - ∑ i, e.a i v * (ρ : ℂ) ^ e.α i‖ :=
+    norm_le_insert' _ _
+  have h2 := e.bound v hv ρ hρ
+  have h3 : e.C * ρ ^ (-N) ≤ |e.C| * ρ ^ γ :=
+    mul_le_mul (le_abs_self _) (Real.rpow_le_rpow_of_exponent_le hρ hNγ)
+      (by positivity) (abs_nonneg _)
+  have := hS v hv ρ hρ
+  nlinarith
 
-/-- **[P0a.4.18] (TODO) Complex-mass propagator products are tail regular on balls.** As
+/-- **[P0a.4.22] The constant `1` is tail regular.** -/
+theorem tailRegular_one (A : Set (EuclideanSpace ℝ (Fin r))) :
+    TailRegular r (fun _ _ => 1) A := fun _ =>
+  ⟨{ n := 1, a := fun _ _ => 1, α := fun _ => 0, meas := fun _ => measurable_const, M := 1,
+     bdd := fun _ _ _ => by simp, C := 0, bound := fun v _ ρ _ => by simp }⟩
+
+/-- **[P0a.4.23] Tail regularity is closed under products.** -/
+theorem TailRegular.mul {f g : DRIntegrand r} {A : Set (EuclideanSpace ℝ (Fin r))}
+    (hf : TailRegular r f A) (hg : TailRegular r g A) :
+    TailRegular r (fun v ρ => f v ρ * g v ρ) A := by
+  intro N
+  obtain ⟨eg0⟩ := hg 0
+  obtain ⟨Gg, γg, hGg, -, -, hgb⟩ := eg0.polyBound
+  obtain ⟨e₁⟩ := hf (N + γg)
+  obtain ⟨-, γ₁, -, -, hS₁, -⟩ := e₁.polyBound
+  obtain ⟨e₂⟩ := hg (N + γ₁)
+  let σ := (finProdFinEquiv (m := e₁.n) (n := e₂.n)).symm
+  refine ⟨{ n := e₁.n * e₂.n, a := fun k v => e₁.a (σ k).1 v * e₂.a (σ k).2 v,
+            α := fun k => e₁.α (σ k).1 + e₂.α (σ k).2,
+            meas := fun k => (e₁.meas _).mul (e₂.meas _), M := |e₁.M| * |e₂.M|,
+            bdd := fun k v hv => ?_, C := |e₁.C| * Gg + e₁.n * |e₁.M| * |e₂.C|,
+            bound := fun v hv ρ hρ => ?_ }⟩
+  · rw [norm_mul]
+    exact mul_le_mul ((e₁.bdd _ v hv).trans (le_abs_self _)) ((e₂.bdd _ v hv).trans (le_abs_self _))
+      (norm_nonneg _) (abs_nonneg _)
+  have hρ0 : 0 < ρ := zero_lt_one.trans_le hρ
+  have hρ0' : (ρ : ℂ) ≠ 0 := by exact_mod_cast hρ0.ne'
+  set S₁ := ∑ i, e₁.a i v * (ρ : ℂ) ^ e₁.α i
+  set S₂ := ∑ j, e₂.a j v * (ρ : ℂ) ^ e₂.α j
+  have hsum : ∑ k : Fin (e₁.n * e₂.n), e₁.a (σ k).1 v * e₂.a (σ k).2 v *
+      (ρ : ℂ) ^ (e₁.α (σ k).1 + e₂.α (σ k).2) = S₁ * S₂ := by
+    rw [← Equiv.sum_comp σ.symm, Fintype.sum_prod_type, Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    simp only [Equiv.apply_symm_apply, cpow_add _ _ hρ0']
+    ring
+  rw [hsum]
+  have hdec : f v ρ * g v ρ - S₁ * S₂ = (f v ρ - S₁) * g v ρ + S₁ * (g v ρ - S₂) := by ring
+  rw [hdec]
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_mul, norm_mul]
+  have b1 := e₁.bound v hv ρ hρ
+  have b2 := e₂.bound v hv ρ hρ
+  have b3 := hgb v hv ρ hρ
+  have b4 := hS₁ v hv ρ hρ
+  have e1 : ρ ^ (-(N + γg)) * ρ ^ γg = ρ ^ (-N) := by
+    rw [← Real.rpow_add hρ0]; ring_nf
+  have e2 : ρ ^ γ₁ * ρ ^ (-(N + γ₁)) = ρ ^ (-N) := by
+    rw [← Real.rpow_add hρ0]; ring_nf
+  have t1 : ‖f v ρ - S₁‖ * ‖g v ρ‖ ≤ |e₁.C| * Gg * ρ ^ (-N) := by
+    calc ‖f v ρ - S₁‖ * ‖g v ρ‖ ≤ (|e₁.C| * ρ ^ (-(N + γg))) * (Gg * ρ ^ γg) :=
+          mul_le_mul (b1.trans (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity))) b3
+            (norm_nonneg _) (by positivity)
+      _ = |e₁.C| * Gg * ρ ^ (-N) := by rw [← e1]; ring
+  have t2 : ‖S₁‖ * ‖g v ρ - S₂‖ ≤ e₁.n * |e₁.M| * |e₂.C| * ρ ^ (-N) := by
+    calc ‖S₁‖ * ‖g v ρ - S₂‖ ≤ (e₁.n * |e₁.M| * ρ ^ γ₁) * (|e₂.C| * ρ ^ (-(N + γ₁))) :=
+          mul_le_mul b4 (b2.trans (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)))
+            (norm_nonneg _) (by positivity)
+      _ = e₁.n * |e₁.M| * |e₂.C| * ρ ^ (-N) := by rw [← e2]; ring
+  linarith
+
+/-- **[P0a.4.24] Finite products of tail-regular integrands are tail regular.** -/
+theorem tailRegular_list_prod {ι : Type*} (F : ι → DRIntegrand r)
+    {A : Set (EuclideanSpace ℝ (Fin r))} (l : List ι) (hl : ∀ t ∈ l, TailRegular r (F t) A) :
+    TailRegular r (fun v ρ => (l.map fun t => F t v ρ).prod) A := by
+  induction l with
+  | nil => simpa using tailRegular_one A
+  | cons t l ih =>
+    simp only [List.map_cons, List.prod_cons]
+    exact (hl t (by simp)).mul (ih fun t' ht' => hl t' (by simp [ht']))
+
+/-- **[P0a.4.25] Tail expansions on balls from an expansion at large `ρ`.** Continuous coefficients
+and an integrand continuous on `closedBall 0 R × [1, ∞)`: a bound `C ρ^{−N}` for `ρ ≥ ρ₁` extends to
+all `ρ ≥ 1` by compactness of `closedBall 0 R × [1, ρ₁]`. -/
+theorem tailExp_of_eventually {R N : ℝ} {f : DRIntegrand r} {n : ℕ}
+    (a : Fin n → EuclideanSpace ℝ (Fin r) → ℂ) (α : Fin n → ℂ) (ha : ∀ i, Continuous (a i))
+    (hf : ContinuousOn (fun q : EuclideanSpace ℝ (Fin r) × ℝ => f q.1 q.2)
+      (Metric.closedBall 0 R ×ˢ Ici 1)) (ρ₁ C : ℝ)
+    (hb : ∀ v ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin r)) R, ∀ ρ : ℝ, ρ₁ ≤ ρ →
+      ‖f v ρ - ∑ i, a i v * (ρ : ℂ) ^ α i‖ ≤ C * ρ ^ (-N)) :
+    Nonempty (TailExp r f (Metric.ball 0 R) N) := by
+  obtain ⟨M, hM⟩ := (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin r)) R).exists_bound_of_continuousOn
+    (f := fun v => ∑ i, ‖a i v‖) (continuous_finsetSum _ fun i _ => (ha i).norm).continuousOn
+  set ρ₂ := max 1 ρ₁
+  have hD : ContinuousOn (fun q : EuclideanSpace ℝ (Fin r) × ℝ =>
+      f q.1 q.2 - ∑ i, a i q.1 * (q.2 : ℂ) ^ α i) (Metric.closedBall 0 R ×ˢ Icc 1 ρ₂) := by
+    refine (hf.mono (prod_mono subset_rfl Icc_subset_Ici_self)).sub
+      (continuousOn_finsetSum _ fun i _ => ((ha i).comp continuous_fst).continuousOn.mul ?_)
+    refine ContinuousOn.cpow (continuous_ofReal.comp continuous_snd).continuousOn
+      continuousOn_const fun q hq => ?_
+    exact ofReal_mem_slitPlane.2 (zero_lt_one.trans_le hq.2.1)
+  obtain ⟨B, hB⟩ := ((isCompact_closedBall _ R).prod isCompact_Icc).exists_bound_of_continuousOn hD
+  refine ⟨{ n := n, a := a, α := α, meas := fun i => (ha i).measurable, M := M,
+            bdd := fun i v hv => ?_, C := max C 0 + |B| * ρ₂ ^ |N|,
+            bound := fun v hv ρ hρ => ?_ }⟩
+  · have h1 := hM v (Metric.ball_subset_closedBall hv)
+    have h2 := Finset.single_le_sum (f := fun j => ‖a j v‖) (fun j _ => norm_nonneg _)
+      (Finset.mem_univ i)
+    exact h2.trans ((le_abs_self _).trans (by simpa using h1))
+  have hρ0 : 0 < ρ := zero_lt_one.trans_le hρ
+  have hpos : 0 ≤ max C 0 * ρ ^ (-N) := by positivity
+  rcases le_or_gt ρ ρ₂ with h | h
+  · have h1 := hB (v, ρ) ⟨Metric.ball_subset_closedBall hv, hρ, h⟩
+    have h2 : 1 ≤ ρ₂ ^ |N| * ρ ^ (-N) := by
+      calc (1 : ℝ) = ρ ^ |N| * ρ ^ (-|N|) := by rw [← Real.rpow_add hρ0]; simp
+        _ ≤ ρ₂ ^ |N| * ρ ^ (-N) :=
+          mul_le_mul (Real.rpow_le_rpow hρ0.le h (abs_nonneg _))
+            (Real.rpow_le_rpow_of_exponent_le hρ (neg_le_neg (le_abs_self _))) (by positivity)
+            (by positivity)
+    have h3 : |B| ≤ |B| * (ρ₂ ^ |N| * ρ ^ (-N)) := le_mul_of_one_le_right (abs_nonneg _) h2
+    have h4 := le_abs_self B
+    simp only at h1
+    nlinarith
+  · have h1 := hb v hv ρ ((le_max_right _ _).trans h.le)
+    have h2 : C * ρ ^ (-N) ≤ max C 0 * ρ ^ (-N) :=
+      mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
+    have h3 : 0 ≤ |B| * ρ₂ ^ |N| * ρ ^ (-N) := by positivity
+    nlinarith
+
+/-- **[P0a.4.26] One rescaled, translated complex-mass propagator power is tail regular on
+balls.** With `x = cρ` and `w(v) = |c(v + p) + q|² + μ`, the factor is `x^{−2b} (1 + w/x²)^{−b}`;
+the Taylor expansion of `u ↦ (1 + u)^{−b}` at `0` to order `K` gives the expansion for
+`x² > |w|/ε`, uniformly on the ball, and [P0a.4.25] the rest. -/
+theorem tailRegular_propagatorC_factor (q : EuclideanSpace ℝ (Fin r)) {μ : ℂ}
+    (hμ : μ ∈ complexMassDomain) (b : ℂ) {c : ℝ} (hc : 0 < c) (p : EuclideanSpace ℝ (Fin r))
+    (R : ℝ) :
+    TailRegular r (fun v ρ => propagatorIntegrandC r q μ b (c • (v + p)) (c * ρ))
+      (Metric.ball 0 R) := by
+  intro N
+  set w : EuclideanSpace ℝ (Fin r) → ℂ := fun v => ((‖c • (v + p) + q‖ ^ 2 : ℝ) : ℂ) + μ with hw_def
+  have hw : Continuous w := by fun_prop
+  obtain ⟨W, hW⟩ := (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin r)) R).exists_bound_of_continuousOn
+    hw.continuousOn
+  have han : AnalyticAt ℂ (fun u : ℂ => (1 + u) ^ (-b)) 0 :=
+    (analyticAt_const.add analyticAt_id).cpow analyticAt_const (by simp)
+  obtain ⟨P, hP⟩ := han
+  set K := ⌈N - 2 * b.re⌉₊
+  obtain ⟨C₀, hC₀, hO⟩ := (hP.isBigO_sub_partialSum_pow K).exists_pos
+  obtain ⟨ε, hε, hε'⟩ := Metric.eventually_nhds_iff.1 hO.bound
+  set ε₁ := min ε (1 / 2)
+  have hε₁ : 0 < ε₁ := lt_min hε (by norm_num)
+  refine tailExp_of_eventually (n := K)
+    (fun (k : Fin K) v => P.coeff k * w v ^ (k : ℕ) * (c : ℂ) ^ (-2 * b - 2 * ((k : ℕ) : ℂ)))
+    (fun (k : Fin K) => -2 * b - 2 * ((k : ℕ) : ℂ)) (fun k => by fun_prop) ?_
+    (max 1 ((|W| / ε₁ + 1) / c ^ 2)) (c ^ (-2 * b.re) * C₀ * (|W| / c ^ 2) ^ K) ?_
+  · have hbase : Continuous (fun q' : EuclideanSpace ℝ (Fin r) × ℝ =>
+        ((‖c • (q'.1 + p) + q‖ ^ 2 + (c * q'.2) ^ 2 : ℝ) : ℂ) + μ) := by fun_prop
+    refine ContinuousOn.cpow (g := fun _ => -b) hbase.continuousOn continuousOn_const ?_
+    rintro ⟨v, ρ⟩ ⟨-, hρ⟩
+    simp only [mem_Ici] at hρ
+    rcases hμ with h | ⟨-, h1⟩
+    · refine mem_slitPlane_iff.2 (Or.inr ?_)
+      rw [add_im, ofReal_im, zero_add]
+      exact h.ne
+    · refine mem_slitPlane_iff.2 (Or.inl ?_)
+      have : 0 < (c * ρ) ^ 2 := by have := zero_lt_one.trans_le hρ; positivity
+      simp only [add_re, ofReal_re]
+      positivity
+  intro v hv ρ hρ
+  have hρ1 : 1 ≤ ρ := (le_max_left _ _).trans hρ
+  have hρ0 : 0 < ρ := zero_lt_one.trans_le hρ1
+  set x := c * ρ with hx_def
+  have hx : 0 < x := mul_pos hc hρ0
+  have hx' : (x : ℂ) ≠ 0 := ofReal_ne_zero.2 hx.ne'
+  have hwv : ‖w v‖ ≤ W := hW v (Metric.ball_subset_closedBall hv)
+  set u := w v / ((x : ℂ) ^ 2) with hu_def
+  have hux : ‖u‖ ≤ |W| / x ^ 2 := by
+    rw [hu_def, norm_div, norm_pow, norm_real, Real.norm_eq_abs, abs_of_pos hx]
+    exact div_le_div_of_nonneg_right (hwv.trans (le_abs_self _)) (by positivity)
+  have hWx : |W| / x ^ 2 < ε₁ := by
+    have h1 : (|W| / ε₁ + 1) / c ^ 2 ≤ ρ := (le_max_right _ _).trans hρ
+    have h2 : |W| / ε₁ + 1 ≤ c ^ 2 * ρ := by
+      rw [div_le_iff₀ (by positivity)] at h1; linarith
+    have h3 : c ^ 2 * ρ ≤ x ^ 2 := by
+      rw [hx_def, mul_pow]
+      exact mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
+    rw [div_lt_iff₀ (by positivity)]
+    have : |W| = ε₁ * (|W| / ε₁) := by field_simp
+    nlinarith
+  have hu1 : ‖u‖ < ε₁ := hux.trans_lt hWx
+  have hune : 1 + u ≠ 0 := by
+    intro h0
+    have : u = -1 := by linear_combination h0
+    have h2 : ε₁ ≤ 1 / 2 := min_le_right _ _
+    rw [this, norm_neg, norm_one] at hu1
+    linarith
+  have hkey : propagatorIntegrandC r q μ b (c • (v + p)) (c * ρ) = (x : ℂ) ^ (-2 * b) * (1 + u) ^ (-b) := by
+    have hbase : ((‖c • (v + p) + q‖ ^ 2 + (c * ρ) ^ 2 : ℝ) : ℂ) + μ = ((x ^ 2 : ℝ) : ℂ) * (1 + u) := by
+      have hc0 : (c : ℂ) ≠ 0 := ofReal_ne_zero.2 hc.ne'
+      have hρ0' : (ρ : ℂ) ≠ 0 := ofReal_ne_zero.2 hρ0.ne'
+      rw [hu_def]; simp only [hw_def, hx_def]; push_cast; field_simp; ring
+    simp only [propagatorIntegrandC]
+    rw [hbase, ofReal_mul_cpow_of_pos (by positivity), ← Real.rpow_two,
+      ← cpow_mul_ofReal_nonneg hx.le]
+    congr 2
+    push_cast; ring
+  have hps : P.partialSum K u = ∑ k : Fin K, u ^ (k : ℕ) * P.coeff k := by
+    simp only [FormalMultilinearSeries.partialSum, FormalMultilinearSeries.apply_eq_pow_smul_coeff,
+      smul_eq_mul]
+    exact Finset.sum_range (fun k => u ^ k * P.coeff k)
+  have hsum : ∑ k : Fin K, P.coeff k * w v ^ (k : ℕ) * (c : ℂ) ^ (-2 * b - 2 * ((k : ℕ) : ℂ)) *
+      (ρ : ℂ) ^ (-2 * b - 2 * ((k : ℕ) : ℂ)) = (x : ℂ) ^ (-2 * b) * P.partialSum K u := by
+    rw [hps, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    have h1 : (c : ℂ) ^ (-2 * b - 2 * ((k : ℕ) : ℂ)) * (ρ : ℂ) ^ (-2 * b - 2 * ((k : ℕ) : ℂ)) =
+        (x : ℂ) ^ (-2 * b) / (x : ℂ) ^ (2 * (k : ℕ)) := by
+      rw [hx_def, ofReal_mul, ← mul_cpow_ofReal_nonneg hc.le hρ0.le, ← ofReal_mul, cpow_sub _ _ hx',
+        ← cpow_natCast]
+      push_cast; ring_nf
+      simp only [hx_def, ofReal_mul]
+    rw [mul_assoc, h1, hu_def, div_pow, ← pow_mul]
+    field_simp
+  have hE := hε' (y := u) (by simpa using hu1.trans_le (min_le_left _ _))
+  simp only [zero_add, norm_pow, norm_norm] at hE
+  rw [hkey, hsum, ← mul_sub, norm_mul, norm_cpow_eq_rpow_re_of_pos hx]
+  have hre : (-2 * b).re = -2 * b.re := by simp
+  rw [hre]
+  have hxr : x ^ (-2 * b.re) = c ^ (-2 * b.re) * ρ ^ (-2 * b.re) := Real.mul_rpow hc.le hρ0.le
+  have hu' : ‖u‖ ^ K ≤ (|W| / c ^ 2) ^ K * ρ ^ (-(2 * K : ℝ)) := by
+    have h1 : |W| / x ^ 2 = |W| / c ^ 2 * (ρ ^ 2)⁻¹ := by rw [hx_def]; field_simp
+    have h2 : ρ ^ (-(2 * K : ℝ)) = ((ρ ^ 2)⁻¹) ^ K := by
+      rw [Real.rpow_neg hρ0.le, show (2 * K : ℝ) = ((2 * K : ℕ) : ℝ) by push_cast; ring,
+        Real.rpow_natCast, pow_mul, inv_pow]
+    rw [h2, ← mul_pow, ← h1]
+    exact pow_le_pow_left₀ (norm_nonneg _) hux K
+  have hexp : ρ ^ (-2 * b.re) * ρ ^ (-(2 * K : ℝ)) ≤ ρ ^ (-N) := by
+    rw [← Real.rpow_add hρ0]
+    refine Real.rpow_le_rpow_of_exponent_le hρ1 ?_
+    have := Nat.le_ceil (N - 2 * b.re)
+    have : (0 : ℝ) ≤ K := Nat.cast_nonneg _
+    linarith
+  calc x ^ (-2 * b.re) * ‖(1 + u) ^ (-b) - P.partialSum K u‖
+      ≤ (c ^ (-2 * b.re) * ρ ^ (-2 * b.re)) * (C₀ * ((|W| / c ^ 2) ^ K * ρ ^ (-(2 * K : ℝ)))) := by
+        rw [← hxr]
+        exact mul_le_mul_of_nonneg_left (hE.trans (mul_le_mul_of_nonneg_left hu' hC₀.le))
+          (by positivity)
+    _ = c ^ (-2 * b.re) * C₀ * (|W| / c ^ 2) ^ K * (ρ ^ (-2 * b.re) * ρ ^ (-(2 * K : ℝ))) := by ring
+    _ ≤ c ^ (-2 * b.re) * C₀ * (|W| / c ^ 2) ^ K * ρ ^ (-N) :=
+        mul_le_mul_of_nonneg_left hexp (by positivity)
+
+/-- **[P0a.4.18] Complex-mass propagator products are tail regular on balls.** As
 [P0a.4.17]; masses in `complexMassDomain` keep `c²(v + p)² + c²ρ² + μ` off `(−∞, 0]` for `ρ ≥ 1`. -/
 theorem tailRegular_propagatorProductC (l : List (EuclideanSpace ℝ (Fin r) × ℂ × ℂ))
     (hl : ∀ t ∈ l, t.2.1 ∈ complexMassDomain) {c : ℝ} (hc : 0 < c)
     (p : EuclideanSpace ℝ (Fin r)) (R : ℝ) :
     TailRegular r (translate (rescale (propagatorProductC r l) c) p) (Metric.ball 0 R) := by
-  sorry
+  have h : translate (rescale (propagatorProductC r l) c) p = fun v ρ =>
+      (l.map fun t => propagatorIntegrandC r t.1 t.2.1 t.2.2 (c • (v + p)) (c * ρ)).prod := by
+    funext v ρ; simp only [translate, rescale, propagatorProductC]
+  rw [h]
+  exact tailRegular_list_prod (A := Metric.ball 0 R)
+    (fun (t : EuclideanSpace ℝ (Fin r) × ℂ × ℂ) v ρ =>
+      propagatorIntegrandC r t.1 t.2.1 t.2.2 (c • (v + p)) (c * ρ)) l
+    fun t ht => tailRegular_propagatorC_factor t.1 (hl t ht) t.2.2 hc p R
+
+/-- **[P0a.4.17] Real-mass propagator products are tail regular on balls.** Binomial
+expansion of `(c²(v + p)² + c²ρ² + M²)^{−b}` in `ρ^{−2}` for `ρ ≥ 1`, uniform for `|v| < R`
+(the base is `≥ c² > 0` there). -/
+theorem tailRegular_propagatorProduct (l : List (EuclideanSpace ℝ (Fin r) × ℝ × ℂ)) {c : ℝ}
+    (hc : 0 < c) (p : EuclideanSpace ℝ (Fin r)) (R : ℝ) :
+    TailRegular r (translate (rescale (propagatorProduct r l) c) p) (Metric.ball 0 R) := by
+  rw [← propagatorProductC_ofReal_sq]
+  refine tailRegular_propagatorProductC _ (fun t ht => ?_) hc p R
+  obtain ⟨t', -, rfl⟩ := List.mem_map.1 ht
+  exact ofReal_sq_mem_complexMassDomain _
 
 /-- **[P0a.4.19] Generators are tail regular on balls.** -/
 theorem tailRegular_of_mem_wilsonGen {f : DRIntegrand r} (hf : f ∈ wilsonGen r) (R : ℝ) :
