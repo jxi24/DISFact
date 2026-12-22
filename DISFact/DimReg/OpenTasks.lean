@@ -5,6 +5,7 @@ import DISFact.DimReg.SplitGaussian
 import DISFact.DimReg.SplitBubble
 import DISFact.DimReg.SplitMassless
 import DISFact.DimReg.SplitMasslessCore
+import DISFact.DimReg.WilsonProof
 
 /-!
 # Chapter 2 — Dimensional regularization: open task statements (P0.M2, P0a.4, P0b, P0.G)
@@ -121,7 +122,16 @@ theorem masslessBubble (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) (hp : p ≠ 
 end DR
 
 /-- **[P0b] (TODO) The radial construction obeys Wilson's axioms.** -/
-theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms := by sorry
+theorem radialDimReg_wilsonAxioms : radialDimReg.WilsonAxioms where
+  gaussian_mem := DR.radialDimReg_gaussian_mem
+  propagatorProduct_mem := DR.radialDimReg_propagatorProduct_mem
+  translate_mem := DR.radialDimReg_translate_mem
+  rescale_mem := DR.radialDimReg_rescale_mem
+  linear := DR.radialDimReg_linear
+  translation := sorry
+  scaling := sorry
+  normalization := DR.radialDimReg_normalization
+  meromorphic := fun r f _ => DR.radialDimReg_meromorphic r f
 
 /-- **[P0a.4] (TODO) Agreement with Lebesgue integration at integer dimension.** For
 `m ≥ 1` extra dimensions, an admissible `f` whose lift `(v, k) ↦ f(v, |k|)` to `ℝ^r × ℝ^m` is
