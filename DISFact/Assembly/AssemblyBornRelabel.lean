@@ -251,7 +251,8 @@ private theorem preIntegrandD_bornHandbag_routing (f : Fin nf) (k : Kin nf) (hk 
       (onShellHard (momProj {0} (Term.base k ρa))))
     have hpre := (bornHandbag_preIntegrandD f k hk ρ ρa
       ⟨0, J, 0, true⟩ ⟨0, J, 0, true⟩ η d).1
-    have hdens := (bornHandbag_preIntegrandPPT_density f (t ρ) u rfl rfl rfl rfl rfl rfl
+    have hdens := (bornHandbag_preIntegrandPPT_density f (t ρ) u rfl rfl (fun _ => rfl)
+      (fun _ => rfl) rfl rfl rfl rfl
       ⟨0, J, 0, true⟩ ⟨0, J, 0, true⟩ rfl rfl η d htgt htgt).1
     refine hpre.trans (hdens.trans ?_)
     have hcut : (t ρ).factorTerm.propMom 2 J =
@@ -303,7 +304,8 @@ private theorem preIntegrandD_bornAntiHandbag_routing (f : Fin nf) (k : Kin nf) 
       (onShellHard (momProj {0} (Term.base k ρq))))
     have hpre := (bornHandbag_preIntegrandD f k hk ρq ρ
       ⟨0, J, 0, true⟩ ⟨0, J, 0, true⟩ η d).2
-    have hdens := (bornHandbag_preIntegrandPPT_density f u (t ρ) rfl rfl rfl rfl rfl rfl
+    have hdens := (bornHandbag_preIntegrandPPT_density f u (t ρ) rfl rfl (fun _ => rfl)
+      (fun _ => rfl) rfl rfl rfl rfl
       ⟨0, J, 0, true⟩ ⟨0, J, 0, true⟩ rfl rfl η d htgt htgt).2
     refine hpre.trans (hdens.trans ?_)
     have hcut : (t ρ).factorTerm.propMom 2 J =
