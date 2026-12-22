@@ -184,6 +184,8 @@ import DISFact.Assembly.UVCancelCatEarsPower
 import DISFact.Assembly.UVCancelCatEarsResidue
 import DISFact.Assembly.UVCatEarsChange
 import DISFact.Assembly.UVCatEarsClosedLoop
+import DISFact.Assembly.UVCatEarsCut
+import DISFact.Assembly.UVCatEarsCutRelabel
 import DISFact.Assembly.UVCatEarsCoeffR0
 import DISFact.Assembly.UVCatEarsFurry
 import DISFact.Assembly.UVCatEarsOrdinary
