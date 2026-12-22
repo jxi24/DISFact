@@ -468,56 +468,6 @@ theorem uvBarPoint_eq_residue (t : Term Γ) [Unique (FreeLoop t)]
   rw [minusValue_hardMap_lfLoop_factor t hv _ _ _ true η hη hk hi hfree hlsub hs
     (fun H => preIntegrandD t H η (4 - 2 * ε)) P hG hx hinj hdeg]
 
-/-- **[R.15a.3.p3.A6.1] Step (d)(ii), generic:** if a term with one free (virtual) loop has
-an `l_reg²`-independent hard map (`hlsq`), lines `hs` with `ltCoeff² = 1` in the factor
-kinematics, and pre-integrand `(C (α η + tt γ η) + C (β η) X)(m) / ∏ⱼ (p_{hs j}² + iη)` at the
-hard momenta, then for large `tt` its compensator input [GE.E30a] is `twoPoleG` at `1/tt`
-(h5zz33 in factor form, then `tendsto_residue_sum_twoPoleG`; the poles are distinct for every
-`η > 0` since `x₀ ≠ x₁`).
-TODO (B62 After #194): restate on the σ/φ average (hypotheses `hlsq`/`hG` describe the old
-frame `v = 0`, `lsq = -tt`, `extra = false`). -/
-theorem uvBarInput_eventually_twoPoleG (t : Term Γ) [Unique (FreeLoop t)]
-    (hv : virtFree t = fun _ => true) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) (ε : ℂ)
-    {k : Fin Γ.g.loops} {i : Fin (cutReps (Γ := Γ)).length} (hk : t.hardPlus = some k)
-    (hi : hardCut t k = some i)
-    (hfree : ∀ (i : Fin (cutReps (Γ := Γ)).length) (j : Fin Γ.g.loops), cutLoop t j = false →
-      t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j = 0)
-    (hlsub : ∀ j', cutLoop t j' = false →
-      ∑ j, (t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j : ℝ) *
-        (t.lsub ((cutReps (Γ := Γ)).get i) j j').minus = 0)
-    (hlsq : ∀ (tt : ℝ) (m : FreeLoop t → ℝ),
-      hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m =
-        hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) m)
-    (hs : Fin 2 → Fin Γ.g.nH)
-    (hc : ∀ j, ltCoeff t.factorTerm (Pi.single u 1) (hs j) ^ 2 = 1)
-    (x a : Fin 2 → ℝ)
-    (hxdef : ∀ j, x j = (t.factorTerm.propMom (hs j)
-      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1).plus *
-        freeSlope t (hs j) (default : FreeLoop t).1)
-    (hadef : ∀ j, a j = -(sqD t.factorTerm ⟨Pi.single u 1,
-      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1, 0, false⟩ (hs j)).re)
-    (hx0 : x 0 ≠ 0) (hx1 : x 1 ≠ 0) (hx : x 0 ≠ x 1)
-    {α β γ : ℝ → ℂ} {α₀ β₀ γ₀ : ℂ} (hα : Tendsto α (𝓝[>] 0) (𝓝 α₀))
-    (hβ : Tendsto β (𝓝[>] 0) (𝓝 β₀)) (hγ : Tendsto γ (𝓝[>] 0) (𝓝 γ₀))
-    (hG : ∀ (tt η : ℝ), 0 < η → ∀ m : FreeLoop t → ℝ,
-      preIntegrandD t ⟨Pi.single u 1,
-          (hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).1, -tt, false⟩
-          η (4 - 2 * ε) =
-        (C (α η + tt * γ η) + C (β η) * X).eval ((m default : ℝ) : ℂ) /
-          ∏ j, Model.SM.feynmanDenom true (sqD t.factorTerm ⟨Pi.single u 1,
-            (hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).1, -tt,
-              false⟩ (hs j)) η) :
-    ∀ᶠ tt : ℝ in atTop, uvBarInput t u ℓ ε tt =
-      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-          (cutJac t (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
-        ((∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹ * (2 * Real.pi * Complex.I *
-          twoPoleG (fun j => (x j : ℂ)) (fun j => (a j : ℂ))
-            ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * α₀)
-            ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * β₀)
-            ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * γ₀)
-            (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)) := by
-  sorry
-
 /-- **[R.15a.3.p3.A6.1]** The plus component of a line momentum does not see loop `u`'s
 transverse momentum (`propMom_update_perp`). -/
 theorem propMom_update_perp_plus (t : Term Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ)
@@ -701,7 +651,7 @@ theorem uvBarInput_isBigO_twoPoleG (t : Term Γ) [Unique (FreeLoop t)]
   ring
 
 /-- **[R.15a.3.p3.A6.1]** A polynomial of degree `≤ 1` times a constant in the `C a + C b X` form
-of `uvBarInput_eventually_twoPoleG` (`γ = 0`). -/
+of `uvBarInput_isBigO_twoPoleG` (`γ = 0`). -/
 theorem C_mul_eq_linear (Q : ℂ[X]) (hQ : Q.natDegree ≤ 1) (c : ℂ) :
     C c * Q = C (c * Q.coeff 0) + C (c * Q.coeff 1) * X := by
   conv_lhs => rw [Polynomial.eq_X_add_C_of_natDegree_le_one hQ]
@@ -710,7 +660,7 @@ theorem C_mul_eq_linear (Q : ℂ[X]) (hQ : Q.natDegree ≤ 1) (c : ℂ) :
 
 /-- **[R.15a.3.p3.A6.1]** The inverse Feynman denominator of a line with `p² ≠ 0` (line `5` of
 `vertexLeft`, hgood) tends to `1/p²` as `η → 0⁺` (the `α, β` limits of
-`uvBarInput_eventually_twoPoleG`). -/
+`uvBarInput_isBigO_twoPoleG`). -/
 theorem tendsto_feynmanDenom_inv (left : Bool) (p2 : ℂ) (hp : p2 ≠ 0) :
     Tendsto (fun η : ℝ => (Model.SM.feynmanDenom left p2 η)⁻¹) (𝓝[>] 0) (𝓝 p2⁻¹) := by
   have hc : Continuous fun η : ℝ => Model.SM.feynmanDenom left p2 η := by

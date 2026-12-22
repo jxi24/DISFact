@@ -146,14 +146,14 @@ theorem antiVertexLeft_chain_uvSubValueD (D : DimReg) (f : Fin th.nf)
     (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (u : Fin (antiVertexLeft f).g.loops)
     (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
       ∃ L A : ℂ → ℂ,
-        (∀ ε, Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
-        (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
           atTop (𝓝 (A ε))) ∧
-        ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
           GE.uvBarInput t₂ u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
-    (ε : ℂ) :
+    (ε : ℂ) (hε : ε.re < 1) :
     uvSubValueD D t₁ u ε = uvSubValueD D t₂ u ε :=
-  uvSubValueD_nested_congr_of_tendsto_ae D h₀ h₁ h₂ u hbar ε
+  uvSubValueD_nested_congr_of_tendsto_ae D h₀ h₁ h₂ u hbar ε hε
 
 /-- **[R.15a.3.p3.h5zz61.anti] The `T₁V`/`T₀T₁V` pair of the `antiVertexLeft` remainder by UV coefficients:**
 for `t₁, t₀ ∈ T_{0,3} b` and `t₂ ∈ T_{0} t₀` (the terms `−T_{0,3} b` and `+T_{0}(T_{0,3} b)` of
@@ -166,17 +166,17 @@ theorem antiVertexLeft_chain_uvSubValueD_T1 (D : DimReg) (f : Fin th.nf)
     (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (u : Fin (antiVertexLeft f).g.loops)
     (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
       ∃ L A : ℂ → ℂ,
-        (∀ ε, Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
-        (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
           atTop (𝓝 (A ε))) ∧
-        ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
           GE.uvBarInput t₂ u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
-    (ε : ℂ) :
+    (ε : ℂ) (hε : ε.re < 1) :
     uvSubValueD D t₁ u ε = uvSubValueD D t₂ u ε := by
   obtain ⟨r0, -, k0, -⟩ := approxTerm_support_fields {0, 3} b t₀ h₀
   obtain ⟨r1, -, k1, -⟩ := approxTerm_support_fields {0, 3} b t₁ h₁
   obtain ⟨r2, -, k2, -⟩ := approxTerm_support_fields {0} t₀ t₂ h₂
-  refine uvSubValueD_congr_of_tendsto_ae D u (by rw [k1, k2, k0]) (fun k => ?_) hbar ε
+  refine uvSubValueD_congr_of_tendsto_ae D u (by rw [k1, k2, k0]) (fun k => ?_) hbar ε hε
   simp only [GE.pinPlus, k1, k2, k0, r1, r2, r0]
 
 /-- **[R.15a.3.p3.h4z10.anti] Inflow loops of target plus vertex on `antiVertexLeft`:** for any routing, the

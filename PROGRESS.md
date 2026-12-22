@@ -1069,7 +1069,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
 | R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
 | R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
-| R.15a.3.p3.A6.1 | `DISFact.GE.uvBarInput_eventually_twoPoleG` | `DISFact/Assembly/UVCancelVertexLeftKH.lean` | theorem | sorry | TODO after #194 (B62) |
+| R.15a.3.p3.A6.1 | `DISFact.GE.uvBarInput_isBigO_twoPoleG` (old `uvBarInput_eventually_twoPoleG` removed) | `DISFact/Assembly/UVCancelVertexLeftKH.lean` | theorem | proved | old TODO-sorry removed; new KH for `Re ε < 1` (decided by lead: (A), B62) |
 | R.15a.3.p3.A6.6 | `DISFact.three_limits_of_isBigO` | `DISFact/Assembly/UVCancelVertexLeftChainBeta.lean` | theorem | proved | The three `hbar` limits up to `O(s⁻²)` |
 | P4.h8.w1 | `DISFact.wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | def | def |  |
 | P4.h8.w2 | `DISFact.continuous_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |

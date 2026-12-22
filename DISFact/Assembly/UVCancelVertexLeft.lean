@@ -49,17 +49,18 @@ theorem hardSub_comp_hardSub_of_subset {Γ : CutGraph nf} (ρ : GE.MomentumRouti
 everywhere:** [R.15a.3.p3.h5e] with the UV-coefficient hypothesis only for almost every pinned
 `b` [GE.E31a] and almost every `l⁺` (the points `ℓ = withHard u b l⁺ 0` that [R.15a.d1a] integrates
 over). At the measure-zero `l⁺` where a hard denominator vanishes at `η = 0` for every `l_T²`, the
-`i0 → 0⁺` limit of [GE.E30a] need not exist (B62, "Cancellation lemma in Lean"). -/
+`i0 → 0⁺` limit of [GE.E30a] need not exist (B62, "Cancellation lemma in Lean"). The limits are asked
+only for `Re ε < 1`, the range of the [GE.E30a] continuation (decided by lead, B62 "After #194" (A)). -/
 theorem uvSubValueD_congr_of_tendsto_ae (D : DimReg) {Γ : CutGraph th.nf} {t t' : GE.Term Γ}
     (u : Fin Γ.g.loops) (hμ : t.kin.μ = t'.kin.μ) (hpin : ∀ k, GE.pinPlus t k = GE.pinPlus t' k)
     (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1), ∀ᵐ lp : ℝ,
       ∃ L A : ℂ → ℂ,
-        (∀ ε, Tendsto (GE.uvBarInput t u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
-        (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t u (GE.withHard u b lp 0) ε s - L ε))
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t u (GE.withHard u b lp 0) ε s - L ε))
           atTop (𝓝 (A ε))) ∧
-        ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t u (GE.withHard u b lp 0) ε s -
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t u (GE.withHard u b lp 0) ε s -
           GE.uvBarInput t' u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
-    (ε : ℂ) :
+    (ε : ℂ) (hε : ε.re < 1) :
     uvSubValueD D t u ε = uvSubValueD D t' u ε := by
   have hpin' : (fun k : {k // k ≠ u} => GE.pinPlus t k.1) =
       fun k : {k // k ≠ u} => GE.pinPlus t' k.1 := funext fun k => hpin k.1
@@ -70,9 +71,9 @@ theorem uvSubValueD_congr_of_tendsto_ae (D : DimReg) {Γ : CutGraph th.nf} {t t'
   refine integral_congr_ae ?_
   filter_upwards [hb] with lp hlp
   obtain ⟨L, A, h1, h2, h3⟩ := hlp
-  have key : ∀ μ ε s, uvSubtraction (GE.uvBarInput t u (GE.withHard u b lp 0)) μ ε s =
+  have key : ∀ μ s, uvSubtraction (GE.uvBarInput t u (GE.withHard u b lp 0)) μ ε s =
       uvSubtraction (GE.uvBarInput t' u (GE.withHard u b lp 0)) μ ε s :=
-    fun μ ε s => uvSubtraction_congr_of_tendsto h1 h2 h3 μ ε s
+    fun μ s => uvSubtraction_congr_of_tendsto_re_lt_one h1 h2 h3 μ hε s
   simp only [key]
 
 /-- **[R.15a.3.p3.h5i] Substitutions kept by the approximation:** every term of [RG.11.d8]
@@ -126,24 +127,25 @@ theorem approxTerm_nested_subs {Γ : CutGraph nf} {A₀ A₁ : Finset (Fin Γ.g.
 /-- **[R.15a.3.p3.h5k] The `T₁`/`T₀T₁` UV subtraction values agree by UV coefficients:** for
 `t₁ ∈ approxTerm A₁ b` and `t₂ ∈ approxTerm A₁ t₀`, `t₀ ∈ approxTerm A₀ b`, the scale and pinned plus
 components agree ([RG.11.d13c]), so [R.15a.3.p3.h5h] needs only the UV-coefficient hypothesis:
-the cancellation lemma (B62, lead ruling 2026-12-15) in the form cited at the h5b uses. -/
+the cancellation lemma (B62, lead ruling 2026-12-15) in the form cited at the h5b uses. `hbar` and the
+conclusion are for `Re ε < 1` (decided by lead: (A), B62 "After #194"). -/
 theorem uvSubValueD_nested_congr_of_tendsto_ae (D : DimReg) {Γ : CutGraph th.nf}
     {A₀ A₁ : Finset (Fin Γ.g.nV)} {b t₀ t₁ t₂ : GE.Term Γ}
     (h₀ : t₀ ∈ (approxTerm A₀ b).support) (h₁ : t₁ ∈ (approxTerm A₁ b).support)
     (h₂ : t₂ ∈ (approxTerm A₁ t₀).support) (u : Fin Γ.g.loops)
     (hbar : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
       ∃ L A : ℂ → ℂ,
-        (∀ ε, Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
-        (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s - L ε))
           atTop (𝓝 (A ε))) ∧
-        ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ u (GE.withHard u b lp 0) ε s -
           GE.uvBarInput t₂ u (GE.withHard u b lp 0) ε s)) atTop (𝓝 0))
-    (ε : ℂ) :
+    (ε : ℂ) (hε : ε.re < 1) :
     uvSubValueD D t₁ u ε = uvSubValueD D t₂ u ε := by
   obtain ⟨r0, -, k0, -⟩ := approxTerm_support_fields A₀ b t₀ h₀
   obtain ⟨r1, -, k1, -⟩ := approxTerm_support_fields A₁ b t₁ h₁
   obtain ⟨r2, -, k2, -⟩ := approxTerm_support_fields A₁ t₀ t₂ h₂
-  refine uvSubValueD_congr_of_tendsto_ae D u (by rw [k1, k2, k0]) (fun k => ?_) hbar ε
+  refine uvSubValueD_congr_of_tendsto_ae D u (by rw [k1, k2, k0]) (fun k => ?_) hbar ε hε
   simp only [GE.pinPlus, k1, k2, k0, r1, r2, r0]
 
 /-- **[R.15a.3.p3.h5l] `T₁V` and `T₀T₁V` away from `{0, 3}`** on [R.15a.3.p3.h4r] `vertexLeft`:

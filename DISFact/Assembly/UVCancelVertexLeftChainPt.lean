@@ -144,7 +144,8 @@ theorem vertexLeft_chain_color_target (f : Fin th.nf) {b t₁ t₂ : GE.Term (Ct
 /-- **[R.15a.3.p3.h5zz76] The pointwise step for the chain pair:** at a good point `(bb, lp)` of
 [R.15a.3.p3.h5zz71] (conditions on `t₁` only, used at `tt = 0`, `m = 0`) the three limits of
 `hbar` hold for `t₁ ∈ T_{0,3} b` and `t₂ ∈ T_{0} t₁`: all inputs of [R.15a.3.p3.h5zz70] (items 2–6
-of B62, "Step 5 (A), carry-over (5)"). -/
+of B62, "Step 5 (A), carry-over (5)"), for `Re ε < 1` (decided by lead: (A), B62 "After #194"), with
+`p₅⊥ = p₇⊥ = 0` at the frame from `q⊥ = 0` [GE.11b]. -/
 theorem vertexLeft_chain_three_limits_pt (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
     (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
@@ -159,10 +160,10 @@ theorem vertexLeft_chain_three_limits_pt (f : Fin th.nf) {b t₁ t₂ : GE.Term 
         ∀ (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (lsq : ℝ) (e : Bool),
           GE.sqD t₁.factorTerm ⟨dir, vertexLeftFrameL f t₁ bb lp tt m, lsq, e⟩ 5 ≠ 0) :
     ∃ L A : ℂ → ℂ,
-        (∀ ε, Tendsto (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε) atTop (𝓝 (L ε))) ∧
-        (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s - L ε))
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s - L ε))
           atTop (𝓝 (A ε))) ∧
-        ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s -
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s -
           GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s)) atTop (𝓝 0) := by
   obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
   obtain ⟨r1, -, -, -⟩ := approxTerm_support_fields {0, 3} b t₁ h₁
@@ -203,7 +204,13 @@ theorem vertexLeft_chain_three_limits_pt (f : Fin th.nf) {b t₁ t₂ : GE.Term 
   have p4 := vertexLeft_chain_propMom_four f hR hl hb h₁ h₂
   have p24 := vertexLeft_chain_plus_two_four f hR hl hb h₁ h₂ H
   have p57 := vertexLeft_chain_five_seven f hb h₁ h₂ ⟨Pi.single (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) 1, H, 0, false⟩ H
-  refine vertexLeft_three_limits_chain f hR hl hvb hinsb hb hpdf h₁ h₂ hgn (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) H hH
+  have hd5 : ∀ j k, (b.lsub 5 j k).plus = if j = k then 1 else 0 := fun j k => by
+    rw [hl 5]; simp only [GE.MomSub.id]; split_ifs <;> rfl
+  have h5p : (t₁.factorTerm.propMom 5 H).perp = 0 := by
+    simp [vertexLeft_propMom_five f b hc0 hc1 hd5 t₁ h₁ H, GE.Kin.q, GE.photonMom]
+  have h7p : (t₁.factorTerm.propMom 7 H).perp = 0 := by
+    simp [vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁ H, GE.Kin.q, GE.photonMom]
+  refine vertexLeft_three_limits_chain_re_lt_one f hR hl hvb hinsb hb hpdf h₁ h₂ hgn (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) rfl (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) H hH
     (fun j => (t₁.factorTerm.propMom (vertexLeftDenLines f j) H).plus *
       GE.freeSlope t₁ (vertexLeftDenLines f j) (default : GE.FreeLoop t₁).1)
     (fun j => -(GE.sqD t₁.factorTerm ⟨Pi.single (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) 1, H, 0, false⟩ (vertexLeftDenLines f j)).re)
@@ -226,7 +233,8 @@ theorem vertexLeft_chain_three_limits_pt (f : Fin th.nf) {b t₁ t₂ : GE.Term 
       rw [vertexLeft_chain_ltCoeff f hR hl hb h₁ h₂ j]
       exact vertexLeft_ltCoeff_sq_T1V f hR hb hl h₀ h₁ h₃ j) ?_ (fun _ => rfl) ?_ ?_ ?_
     (fun _ => rfl) (fun ε => ?_) (fun ε => vertexLeft_N1k_coeff_one_T1V f hR hl h₁ _ 0 _ 0 _ _ _ _ _ _ _)
-    (fun ε => vertexLeft_N1k_coeff_one_chain f hR hl hb h₁ h₂ _ 0 _ 0 _ _ _ _ _ _ _)
+    (fun ε => vertexLeft_N1k_coeff_one_chain f hR hl hb h₁ h₂ _ 0 _ 0 _ _ _ _ _ _ _) h5p h7p
+    (by rw [p57.2.1]; exact h5p) (by rw [p57.2.2]; exact h7p)
   · change (t₁.factorTerm.propMom 2 H).plus * GE.freeSlope t₁ 2 (default : GE.FreeLoop t₁).1 ≠ 0
     rw [fs 2 (by decide), l2]
     simpa using g2
@@ -254,7 +262,7 @@ theorem vertexLeft_chain_three_limits_pt (f : Fin th.nf) {b t₁ t₂ : GE.Term 
   · simp only [vertexLeftN1k, hfk, ek, p4 H, p57.2.1, p57.2.2, hfs 4 (by decide), p24.2]
 
 /-- **[R.15a.3.p3.h5zz77] `hbar` for the chain pair** `t₁ ∈ T_{0,3} b`, `t₂ ∈ T_{0} t₁` (UV loop
-`1`) with no good-point hypothesis: [R.15a.3.p3.h5zz71] ∘ [R.15a.3.p3.h5zz76]. -/
+`1`) with no good-point hypothesis, for `Re ε < 1`: [R.15a.3.p3.h5zz71] ∘ [R.15a.3.p3.h5zz76]. -/
 theorem vertexLeft_hbar_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
     (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
@@ -262,24 +270,25 @@ theorem vertexLeft_hbar_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.v
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
     ∀ᵐ bb ∂(GE.pinMeasure fun k : {k // k ≠ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops)} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
       ∃ L A : ℂ → ℂ,
-        (∀ ε, Tendsto (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε) atTop (𝓝 (L ε))) ∧
-        (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s - L ε))
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s - L ε))
           atTop (𝓝 (A ε))) ∧
-        ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s -
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s -
           GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) bb lp 0) ε s)) atTop (𝓝 0) :=
   vertexLeft_hbar_chain_ae f hR hl hb h₁ h₂ fun bb lp G =>
     vertexLeft_chain_three_limits_pt f hR hl hvb hinsb hb hpdf hgn h₁ h₂ bb lp G
 
 /-- **[R.15a.3.p3.h5zz77] The h5zz61 pair without `hbar`:** for `t₀, t₁ ∈ T_{0,3} b` and
 `t₂ ∈ T_{0} t₀`, `uvSubValueD D t₁ 1 = uvSubValueD D t₂ 1` ([R.15a.3.p3.h5zz61] with
-[R.15a.3.p3.h5zz77] `vertexLeft_hbar_chain`). -/
+[R.15a.3.p3.h5zz77] `vertexLeft_hbar_chain`), for `Re ε < 1` (a neighbourhood of `0`, enough for the
+`ε → 0` limit of p3). -/
 theorem vertexLeft_chain_uvSubValueD_T1_loop (D : DimReg) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (hR : GE.routing (CtGraphs.vertexLeft f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
     (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (hgn : b.gnum 4 ≠ .kGluon)
     (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
-    (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (ε : ℂ) :
+    (h₂ : t₂ ∈ (approxTerm {0} t₀).support) (ε : ℂ) (hε : ε.re < 1) :
     uvSubValueD D t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ε = uvSubValueD D t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ε := by
   obtain rfl : t₀ = t₁ := by
     have e₁ := (vertexLeft_approxTerm f b).2
@@ -288,7 +297,7 @@ theorem vertexLeft_chain_uvSubValueD_T1_loop (D : DimReg) (f : Fin th.nf)
     rw [e₁, Finsupp.support_single _ one_ne_zero, Finset.mem_singleton] at h₀' h₁'
     rw [h₀', h₁']
   exact vertexLeft_chain_uvSubValueD_T1 D f h₀ h₀ h₂ _
-    (vertexLeft_hbar_chain f hR hl hvb hinsb hb hpdf hgn h₀ h₂) ε
+    (vertexLeft_hbar_chain f hR hl hvb hinsb hb hpdf hgn h₀ h₂) ε hε
 
 /-- **[R.15a.3.p3.h5zz77]** The h5zz61 pair at every UV subtraction `e ∈ uvSubsOf` of the routing
 (`e.loop = 1`, [R.15a.3.p3.h5zz52] `vertexLeft_uvSubsOf_loop`). -/
@@ -299,10 +308,10 @@ theorem vertexLeft_chain_uvSubValueD_T1_uvSubs (D : DimReg) (f : Fin th.nf)
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (hgn : b.gnum 4 ≠ .kGluon)
     (h₀ : t₀ ∈ (approxTerm {0, 3} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0} t₀).support) {e : GE.UVSub (CtGraphs.vertexLeft f)}
-    (he : e ∈ GE.uvSubsOf b.route) (ε : ℂ) :
+    (he : e ∈ GE.uvSubsOf b.route) (ε : ℂ) (hε : ε.re < 1) :
     uvSubValueD D t₁ e.loop ε = uvSubValueD D t₂ e.loop ε := by
   rw [vertexLeft_uvSubsOf_loop f hR he]
-  exact vertexLeft_chain_uvSubValueD_T1_loop D f hR hl hvb hinsb hb hpdf hgn h₀ h₁ h₂ ε
+  exact vertexLeft_chain_uvSubValueD_T1_loop D f hR hl hvb hinsb hb hpdf hgn h₀ h₁ h₂ ε hε
 
 /-- **[R.15a.3.p3.h5zz78]** The hypotheses on `b` of [R.15a.3.p3.h5zz76]–[R.15a.3.p3.h5zz77] hold
 for the base term `Term.base k R` with `k.pdf = none`. -/
