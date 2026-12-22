@@ -1,4 +1,5 @@
 import DISFact.Assembly.UVCancelVertexLeftKH
+import DISFact.Assembly.UVCancelVertexLeftAntiKF
 
 /-!
 # [R.15a.3.p3.A6.1] Step (d)(ii) on `vertexLeft`: the compensator inputs of `t₁`, `t₂` as `twoPoleG`
@@ -73,6 +74,203 @@ theorem vertexLeft_ltCoeff_sq_T0T1V (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term 
     rw [(vertexLeft_ltCoeff_single f hb hbl h₀ h₁ h₂ _ 4 (by decide)).1]
     simp [l3, l4]
 
+/-- **[R.15a.3.p3.A6.1]** On `vertexLeftQ a f`, the plus component of the `p₂` slot
+`cond a (−p₆) p₂` does not see a transverse update of a loop. -/
+theorem vertexLeftQ_p2_update_perp_plus (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
+    (L : GE.FullLoop (CtGraphs.vertexLeftQ a f)) (u : Fin (CtGraphs.vertexLeftQ a f).g.loops)
+    (w : EuclideanSpace ℝ (Fin 2)) :
+    (cond a (GE.lcNeg (t.propMom 6 (Function.update L u ⟨(L u).plus, (L u).minus, w⟩)))
+      (t.propMom 2 (Function.update L u ⟨(L u).plus, (L u).minus, w⟩))).plus =
+      (cond a (GE.lcNeg (t.propMom 6 L)) (t.propMom 2 L)).plus := by
+  cases a
+  · exact GE.propMom_update_perp_plus t 2 L u w
+  · show -(t.propMom 6 _).plus = -(t.propMom 6 L).plus
+    rw [GE.propMom_update_perp_plus t 6 L u w]
+
+/-- **[R.15a.3.p3.A6.1]** On `vertexLeftQ a f`, the `p₅` slot `cond a (−p₈) p₅` does not see a
+transverse update of loop `u` when line `cond a 8 5` has no `u⊥` coefficient. -/
+theorem vertexLeftQ_p5_update_perp (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
+    (L : GE.FullLoop (CtGraphs.vertexLeftQ a f)) (u : Fin (CtGraphs.vertexLeftQ a f).g.loops)
+    (w : EuclideanSpace ℝ (Fin 2))
+    (hc : ∑ j, (t.route.loopCoeff (cond a 8 5) j : ℝ) * (t.lsub (cond a 8 5) j u).perp = 0) :
+    cond a (GE.lcNeg (t.propMom 8 (Function.update L u ⟨(L u).plus, (L u).minus, w⟩)))
+      (t.propMom 5 (Function.update L u ⟨(L u).plus, (L u).minus, w⟩)) =
+      cond a (GE.lcNeg (t.propMom 8 L)) (t.propMom 5 L) := by
+  cases a
+  · exact GE.propMom_update_perp_of_coeff_zero t 5 L u w hc
+  · exact congrArg GE.lcNeg (GE.propMom_update_perp_of_coeff_zero t 8 L u w hc)
+
+/-- **[R.15a.3.p3.A6.1]** On `vertexLeftQ a f`, the `p₅` slot `cond a (−p₈) p₅` is transverse-free
+when line `cond a 8 5` is. -/
+theorem vertexLeftQ_p5_perp (a : Bool) (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ a f))
+    (L : GE.FullLoop (CtGraphs.vertexLeftQ a f)) (h : (t.propMom (cond a 8 5) L).perp = 0) :
+    (cond a (GE.lcNeg (t.propMom 8 L)) (t.propMom 5 L)).perp = 0 := by
+  cases a
+  · exact h
+  · show -(t.propMom 8 L).perp = 0
+    rw [show (t.propMom 8 L).perp = 0 from h, neg_zero]
+
+/-- **[R.15a.3.p3.A6.1] `vertexLeft_uvBarInput_T1V_isBigO` over `vertexLeftQ fl f`** (both flavours: line
+`cond fl 8 5`, `(p₂, p₅) = cond fl (−p₆, −p₈) (p₂, p₅)`, `vertexLeftQSpin`, `vertexLeftQDenLines`). -/
+theorem vertexLeftQ_uvBarInput_T1V_isBigO (fl : Bool) (f : Fin th.nf)
+    {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ fl f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ fl f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
+    (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₁)]
+    (u : Fin (CtGraphs.vertexLeftQ fl f).g.loops) (hu1 : u = ⟨1, by simp [FGraph.loops]⟩)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeftQ fl f)) {ε : ℂ} (hε : ε.re < 1)
+    (hc : ∀ j, GE.ltCoeff t₁.factorTerm (Pi.single u 1) (vertexLeftQDenLines fl f j) ^ 2 = 1)
+    (H : GE.FullLoop (CtGraphs.vertexLeftQ fl f))
+    (hH : H = (GE.hardMap t₁ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1)
+    (J : ℂ) (hJ : J = (((GE.hardMap t₁ (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ))
+    (x a : Fin 2 → ℝ)
+    (hxdef : ∀ j, x j = (t₁.factorTerm.propMom (vertexLeftQDenLines fl f j) H).plus *
+        GE.freeSlope t₁ (vertexLeftQDenLines fl f j) (default : GE.FreeLoop t₁).1)
+    (hadef : ∀ j, a j = -(GE.sqD t₁.factorTerm ⟨Pi.single u 1, H, 0, false⟩ (vertexLeftQDenLines fl f j)).re)
+    (hx0 : x 0 ≠ 0) (hx1 : x 1 ≠ 0) (hx : x 0 ≠ x 1)
+    (A : ℂ) (hA : A = 1 / ((Nat.factorial (CtGraphs.vertexLeftQ fl f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeftQ fl f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeftQ fl f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeftQ fl f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ H 0 *
+            vertexLeftQSpin fl f σ))
+    (w : ℂ) (hw : w = Chain.sideConj true (-Complex.I) *
+        (1 / (LC.dot wilsonDir (GE.lcNeg (t₁.factorTerm.propMom 4 H)) : ℂ)))
+    (p5 : ℂ) (hp5 : p5 = GE.sqD t₁.factorTerm ⟨Pi.single u 1, H, 0, false⟩ (cond fl 8 5)) (hp5ne : p5 ≠ 0)
+    (N : ℂ[X]) (hN : N = vertexLeftN1k (t₁.factorTerm.kin.charge f) (4 - 2 * ε)
+        (t₁.factorTerm.propMom 4 H) t₁.factorTerm.kin.projectorP
+        (cond fl (GE.lcNeg (t₁.factorTerm.propMom 6 H)) (t₁.factorTerm.propMom 2 H))
+        (cond fl (GE.lcNeg (t₁.factorTerm.propMom 8 H)) (t₁.factorTerm.propMom 5 H)) (t₁.factorTerm.propMom 7 H)
+        (GE.freeSlope t₁ 4 (default : GE.FreeLoop t₁).1) 0 0
+        (GE.photonSplit (4 - 2 * ε) t₁.factorTerm.kin.projectorP t₁.factorTerm.kin.q t₁.kin.Q
+          t₁.kin.i))
+    (hN1 : N.coeff 1 = 0) (h5perp : (t₁.factorTerm.propMom (cond fl 8 5) H).perp = 0)
+    (h7perp : (t₁.factorTerm.propMom 7 H).perp = 0) :
+    Asymptotics.IsBigO atTop (fun tt : ℝ => GE.uvBarInput t₁ u ℓ ε tt -
+      ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeftQ fl f).g.loops))⁻¹ *
+          (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+        ((∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹ * (2 * Real.pi * Complex.I *
+          twoPoleG (fun j => (x j : ℂ)) (fun j => (a j : ℂ))
+            (J * (A * (w * p5⁻¹) * N.coeff 0)) 0 0
+            (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)))
+      fun tt : ℝ => (tt ^ 2)⁻¹ := by
+  subst hu1 hJ
+  obtain ⟨-, hc0, hc1⟩ := vertexLeftQ_routing_eq fl f hR
+  have hr1 := (approxTerm_support_fields _ b t₁ h₁).1
+  have hc0' : t₁.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by rw [hr1]; exact hc0
+  have hc1' : t₁.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by rw [hr1]; exact hc1
+  obtain ⟨i, hi⟩ := vertexLeftQ_hardCut_approx fl f hR hl h₁
+  have hNdeg : N.natDegree ≤ 1 := by rw [hN]; exact vertexLeftN1k_natDegree_le_one _ _ _ _ _ _ _ _ _
+  have h01 : (⟨0, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ fl f).g.loops) ≠
+      ⟨1, by simp [FGraph.loops]⟩ := by
+    intro h; simp [Fin.ext_iff] at h
+  have hu : ∀ i, t₁.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeftQ fl f)).get i)
+      ⟨1, by simp [FGraph.loops]⟩ = 0 := fun i => by
+    rw [GE.vertexLeftQ_cutReps_get fl f i]
+    exact vertexLeftQ_loopCoeff_one_eq_zero fl f t₁.route hc0' 7 (by decide)
+  have hp : ∀ i (L : GE.FullLoop (CtGraphs.vertexLeftQ fl f)) (w : EuclideanSpace ℝ (Fin 2)),
+      t₁.factorTerm.propMom ((GE.cutReps (Γ := CtGraphs.vertexLeftQ fl f)).get i)
+          (Function.update L ⟨1, by simp [FGraph.loops]⟩
+            ⟨(L ⟨1, by simp [FGraph.loops]⟩).plus, (L ⟨1, by simp [FGraph.loops]⟩).minus, w⟩) =
+        t₁.factorTerm.propMom ((GE.cutReps (Γ := CtGraphs.vertexLeftQ fl f)).get i) L := fun i L w => by
+    rw [GE.vertexLeftQ_cutReps_get fl f i, vertexLeftQ_propMom_seven fl f b hc0 hl t₁ h₁,
+      vertexLeftQ_propMom_seven fl f b hc0 hl t₁ h₁, Function.update_of_ne h01]
+  -- the hard map at `(lsq, v)` is `H` with loop `1`'s transverse entry `v`
+  have hHv : ∀ (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
+      (GE.hardMap t₁ (Pi.single ⟨1, by simp [FGraph.loops]⟩ 1) lsq
+        (Function.update ℓ ⟨1, by simp [FGraph.loops]⟩ ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, v)) 0).1 =
+        Function.update H ⟨1, by simp [FGraph.loops]⟩
+          ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩ := by
+    intro lsq v
+    have e : Function.update ℓ ⟨1, by simp [FGraph.loops]⟩ ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, v) =
+        Function.update (Function.update ℓ ⟨1, by simp [FGraph.loops]⟩
+          ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, 0)) ⟨1, by simp [FGraph.loops]⟩
+          (((Function.update ℓ ⟨1, by simp [FGraph.loops]⟩
+            ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, 0)) ⟨1, by simp [FGraph.loops]⟩).1, v) := by
+      simp
+    rw [e, vertexLeftQ_hardMap_update_perp fl f hR hl h₁, vertexLeftQ_hardMap_lsq fl f b t₁ h₁ _ lsq, ← hH]
+  have hH0 : Function.update H ⟨1, by simp [FGraph.loops]⟩
+      ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, 0⟩ = H := by
+    rw [← hHv 0 0, hH]
+  have hpm : ∀ (h : Fin (CtGraphs.vertexLeftQ fl f).g.nH) (v : EuclideanSpace ℝ (Fin 2)),
+      (∑ j, (t₁.factorTerm.route.loopCoeff h j : ℝ) *
+        (t₁.factorTerm.lsub h j ⟨1, by simp [FGraph.loops]⟩).perp) = 0 →
+      t₁.factorTerm.propMom h (Function.update H ⟨1, by simp [FGraph.loops]⟩
+        ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩) =
+      t₁.factorTerm.propMom h H := fun h v hc =>
+    GE.propMom_update_perp_of_coeff_zero _ h H _ v hc
+  have hlt : GE.ltCoeff t₁.factorTerm = GE.ltCoeff t₁ := rfl
+  have hz5 : GE.ltCoeff t₁.factorTerm (Pi.single ⟨1, by simp [FGraph.loops]⟩ 1) (cond fl 8 5) = 0 := by
+    rw [hlt]; exact (vertexLeftQ_ltCoeff_hard fl f h₁ _).1
+  have hc5 : (∑ j, (t₁.factorTerm.route.loopCoeff (cond fl 8 5) j : ℝ) *
+      (t₁.factorTerm.lsub (cond fl 8 5) j ⟨1, by simp [FGraph.loops]⟩).perp) = 0 := by
+    have h := hz5
+    rw [GE.ltCoeff_single] at h
+    exact_mod_cast h
+  have hp4 : ∀ v : EuclideanSpace ℝ (Fin 2), ∃ w' : EuclideanSpace ℝ (Fin 2),
+      t₁.factorTerm.propMom 4 (Function.update H ⟨1, by simp [FGraph.loops]⟩
+        ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩) =
+      ⟨(t₁.factorTerm.propMom 4 H).plus, (t₁.factorTerm.propMom 4 H).minus, w'⟩ := fun v => by
+    rw [GE.propMom_update_perp, hH0]
+    exact ⟨_, rfl⟩
+  have hv0 : t₁.vsub 0 = GE.MomSub.id _ := (vertexLeftQ_vsub_zero_approx fl f (by simp) h₁).trans (hvb 0)
+  have hT : ∀ (σ : GE.Assign (CtGraphs.vertexLeftQ fl f)) (v : EuclideanSpace ℝ (Fin 2)),
+      GE.targetFactor t₁ σ (Function.update H ⟨1, by simp [FGraph.loops]⟩
+        ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩) 0 =
+      GE.targetFactor t₁ σ H 0 := fun σ v => by
+    refine GE.targetFactor_congr_loop t₁ σ 0 fun x hx => ?_
+    have hx01 : x = 0 ∨ x = 1 := GE.vertexLeftQ_target_halfEdge fl f x (by rw [hx]; rfl)
+    have hx' : x ∈ ({0, 3, 1, 10, 7, 11} : Finset (Fin 12)) := by
+      rcases hx01 with h | h <;> subst h <;> simp
+    rw [GE.Term.vertexMom, GE.Term.vertexMom, hx, hv0, GE.MomSub.id_apply, GE.MomSub.id_apply]
+    simp only [GE.lineMomentum]
+    have hz : GE.zlin (t₁.route.loopCoeff x) (Function.update H ⟨1, by simp [FGraph.loops]⟩
+        ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩) =
+        GE.zlin (t₁.route.loopCoeff x) H := GE.zlin_congr_nonzero _ fun j hj => by
+      have hj1 : j ≠ ⟨1, by simp [FGraph.loops]⟩ := by
+        rintro rfl; exact hj (vertexLeftQ_loopCoeff_one_eq_zero fl f t₁.route hc0' x hx')
+      exact Function.update_of_ne hj1 _ _
+    rw [hz]
+  have hP : t₁.factorTerm.kin.projectorP.perp = 0 := by
+    simp [GE.Kin.projectorP, GE.Term.factorTerm, approxTerm_support_leadingPower _ b t₁ h₁]
+  have hN2 : ∀ (p2 p2' : LC), p2.plus = p2'.plus → ∀ (q d : ℂ) (k P p5 p7 : LC) (sk s5 s7 : ℝ)
+      (ab : ℂ × ℂ), vertexLeftN1k q d k P p2 p5 p7 sk s5 s7 ab =
+        vertexLeftN1k q d k P p2' p5 p7 sk s5 s7 ab := fun p2 p2' h _ _ _ _ _ _ _ _ _ _ => by
+    simp only [vertexLeftN1k, h]
+  refine GE.uvBarInput_isBigO_twoPoleG t₁ (GE.vertexLeftQ_virtFree fl f t₁ hc0' hc1') _ ℓ hε
+    (vertexLeftQ_hardPlus_approx fl f hR h₁) hi (GE.vertexLeftQ_hfree fl f t₁ hc0' hc1')
+    (GE.vertexLeftQ_hlsub fl f t₁ hc0' hc1'
+      (vertexLeftQ_approxTerm_lsub_minus fl f b t₁ h₁ 7 (by simp) _ _) i) hu hp
+    (fun lsq m => vertexLeftQ_hardMap_lsq fl f b t₁ h₁ _ lsq _ m) (vertexLeftQDenLines fl f) hc x a
+    (fun j => by rw [← hH]; exact hxdef j) (fun j => by rw [← hH]; exact hadef j) hx0 hx1 hx
+    (α := fun η => A * (w * (Model.SM.feynmanDenom true p5 η)⁻¹) * N.coeff 0)
+    (((GE.tendsto_feynmanDenom_inv true _ hp5ne).const_mul _).const_mul _ |>.mul_const _) ?_
+  intro lsq v η _ m
+  rw [vertexLeftQ_preIntegrandD_T1V_hardMap' fl f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn _ lsq _ true η
+      (4 - 2 * ε) m,
+    GE.sqD_hardMap_update_perp_of_ltCoeff_zero t₁ _ lsq ℓ _ v 0 hu hp lsq true (cond fl 8 5) hz5,
+    vertexLeftQ_hardMap_lsq fl f b t₁ h₁ _ lsq (Function.update ℓ _ (_, 0)) 0, ← hH, hHv lsq v]
+  obtain ⟨w', hw'⟩ := hp4 v
+  have hd : LC.dot wilsonDir (GE.lcNeg ⟨(t₁.factorTerm.propMom 4 H).plus,
+      (t₁.factorTerm.propMom 4 H).minus, w'⟩) =
+      LC.dot wilsonDir (GE.lcNeg (t₁.factorTerm.propMom 4 H)) := by
+    simp [LC.dot, wilsonDir, GE.lcNeg]
+  have h5t : GE.sqD t₁.factorTerm ⟨Pi.single ⟨1, by simp [FGraph.loops]⟩ 1, H, 0, true⟩ (cond fl 8 5) = p5 := by
+    rw [hp5]; rfl
+  simp only [hT]
+  rw [hw', hd, hN2 _ _ (vertexLeftQ_p2_update_perp_plus fl f _ H _ v),
+    vertexLeftQ_p5_update_perp fl f _ H _ v hc5,
+    hpm 7 v (by
+      have h := (vertexLeftQ_ltCoeff_hard fl f h₁ (Pi.single ⟨1, by simp [FGraph.loops]⟩ 1)).2
+      rw [← hlt, GE.ltCoeff_single] at h
+      exact_mod_cast h),
+    vertexLeftN1k_perp _ _ _ _ _ _ _ _ _ _ _ _ hP (vertexLeftQ_p5_perp fl f _ H h5perp) h7perp, ← hN, ← hA, ← hw, h5t,
+    GE.C_mul_eq_linear N hNdeg, hN1, mul_zero, C_0, zero_mul, add_zero]
+  simp only [eval_C]
+  ring
+
 /-- **[R.15a.3.p3.A6.1] KH.d step 4 for `t₁ ∈ approxTerm {0, 3} b`:** the compensator input
 [GE.E30a] of `t₁` (UV loop `1`) is the old-frame `twoPoleG` value at `1/tt` with
 `α₀ = J A w N.coeff 0 / p₅²`, `β = γ = 0`, up to `O(tt⁻²)` (`Re ε < 1`): the new KH
@@ -124,119 +322,10 @@ theorem vertexLeft_uvBarInput_T1V_isBigO (f : Fin th.nf)
             (J * (A * (w * p5⁻¹) * N.coeff 0)) 0 0
             (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)))
       fun tt : ℝ => (tt ^ 2)⁻¹ := by
-  subst hu1 hJ
-  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
-  have hr1 := (approxTerm_support_fields _ b t₁ h₁).1
-  have hc0' : t₁.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by rw [hr1]; exact hc0
-  have hc1' : t₁.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by rw [hr1]; exact hc1
-  obtain ⟨i, hi⟩ := vertexLeft_hardCut_approx f hR hl h₁
-  have hNdeg : N.natDegree ≤ 1 := by rw [hN]; exact vertexLeftN1k_natDegree_le_one _ _ _ _ _ _ _ _ _
-  have h01 : (⟨0, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ≠
-      ⟨1, by simp [FGraph.loops]⟩ := by
-    intro h; simp [Fin.ext_iff] at h
-  have hu : ∀ i, t₁.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i)
-      ⟨1, by simp [FGraph.loops]⟩ = 0 := fun i => by
-    rw [GE.vertexLeft_cutReps_get f i]
-    exact vertexLeft_loopCoeff_one_eq_zero f t₁.route hc0' 7 (by decide)
-  have hp : ∀ i (L : GE.FullLoop (CtGraphs.vertexLeft f)) (w : EuclideanSpace ℝ (Fin 2)),
-      t₁.factorTerm.propMom ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i)
-          (Function.update L ⟨1, by simp [FGraph.loops]⟩
-            ⟨(L ⟨1, by simp [FGraph.loops]⟩).plus, (L ⟨1, by simp [FGraph.loops]⟩).minus, w⟩) =
-        t₁.factorTerm.propMom ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) L := fun i L w => by
-    rw [GE.vertexLeft_cutReps_get f i, vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁,
-      vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁, Function.update_of_ne h01]
-  -- the hard map at `(lsq, v)` is `H` with loop `1`'s transverse entry `v`
-  have hHv : ∀ (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)),
-      (GE.hardMap t₁ (Pi.single ⟨1, by simp [FGraph.loops]⟩ 1) lsq
-        (Function.update ℓ ⟨1, by simp [FGraph.loops]⟩ ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, v)) 0).1 =
-        Function.update H ⟨1, by simp [FGraph.loops]⟩
-          ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩ := by
-    intro lsq v
-    have e : Function.update ℓ ⟨1, by simp [FGraph.loops]⟩ ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, v) =
-        Function.update (Function.update ℓ ⟨1, by simp [FGraph.loops]⟩
-          ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, 0)) ⟨1, by simp [FGraph.loops]⟩
-          (((Function.update ℓ ⟨1, by simp [FGraph.loops]⟩
-            ((ℓ ⟨1, by simp [FGraph.loops]⟩).1, 0)) ⟨1, by simp [FGraph.loops]⟩).1, v) := by
-      simp
-    rw [e, vertexLeft_hardMap_update_perp f hR hl h₁, vertexLeft_hardMap_lsq f b t₁ h₁ _ lsq, ← hH]
-  have hH0 : Function.update H ⟨1, by simp [FGraph.loops]⟩
-      ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, 0⟩ = H := by
-    rw [← hHv 0 0, hH]
-  have hpm : ∀ (h : Fin (CtGraphs.vertexLeft f).g.nH) (v : EuclideanSpace ℝ (Fin 2)),
-      (∑ j, (t₁.factorTerm.route.loopCoeff h j : ℝ) *
-        (t₁.factorTerm.lsub h j ⟨1, by simp [FGraph.loops]⟩).perp) = 0 →
-      t₁.factorTerm.propMom h (Function.update H ⟨1, by simp [FGraph.loops]⟩
-        ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩) =
-      t₁.factorTerm.propMom h H := fun h v hc =>
-    GE.propMom_update_perp_of_coeff_zero _ h H _ v hc
-  have hlt : GE.ltCoeff t₁.factorTerm = GE.ltCoeff t₁ := rfl
-  have hz5 : GE.ltCoeff t₁.factorTerm (Pi.single ⟨1, by simp [FGraph.loops]⟩ 1) 5 = 0 := by
-    rw [hlt]; exact (vertexLeft_ltCoeff_hard f h₁ _).1
-  have hc5 : (∑ j, (t₁.factorTerm.route.loopCoeff 5 j : ℝ) *
-      (t₁.factorTerm.lsub 5 j ⟨1, by simp [FGraph.loops]⟩).perp) = 0 := by
-    have h := hz5
-    rw [GE.ltCoeff_single] at h
-    exact_mod_cast h
-  have hp4 : ∀ v : EuclideanSpace ℝ (Fin 2), ∃ w' : EuclideanSpace ℝ (Fin 2),
-      t₁.factorTerm.propMom 4 (Function.update H ⟨1, by simp [FGraph.loops]⟩
-        ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩) =
-      ⟨(t₁.factorTerm.propMom 4 H).plus, (t₁.factorTerm.propMom 4 H).minus, w'⟩ := fun v => by
-    rw [GE.propMom_update_perp, hH0]
-    exact ⟨_, rfl⟩
-  have hv0 : t₁.vsub 0 = GE.MomSub.id _ := (vertexLeft_vsub_zero_approx f (by simp) h₁).trans (hvb 0)
-  have hT : ∀ (σ : GE.Assign (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2)),
-      GE.targetFactor t₁ σ (Function.update H ⟨1, by simp [FGraph.loops]⟩
-        ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩) 0 =
-      GE.targetFactor t₁ σ H 0 := fun σ v => by
-    refine GE.targetFactor_congr_loop t₁ σ 0 fun x hx => ?_
-    have hx01 : x = 0 ∨ x = 1 := GE.vertexLeft_target_halfEdge f x (by rw [hx]; rfl)
-    have hx' : x ∈ ({0, 3, 1, 10, 7, 11} : Finset (Fin 12)) := by
-      rcases hx01 with h | h <;> subst h <;> simp
-    rw [GE.Term.vertexMom, GE.Term.vertexMom, hx, hv0, GE.MomSub.id_apply, GE.MomSub.id_apply]
-    simp only [GE.lineMomentum]
-    have hz : GE.zlin (t₁.route.loopCoeff x) (Function.update H ⟨1, by simp [FGraph.loops]⟩
-        ⟨(H ⟨1, by simp [FGraph.loops]⟩).plus, (H ⟨1, by simp [FGraph.loops]⟩).minus, v⟩) =
-        GE.zlin (t₁.route.loopCoeff x) H := GE.zlin_congr_nonzero _ fun j hj => by
-      have hj1 : j ≠ ⟨1, by simp [FGraph.loops]⟩ := by
-        rintro rfl; exact hj (vertexLeft_loopCoeff_one_eq_zero f t₁.route hc0' x hx')
-      exact Function.update_of_ne hj1 _ _
-    rw [hz]
-  have hP : t₁.factorTerm.kin.projectorP.perp = 0 := by
-    simp [GE.Kin.projectorP, GE.Term.factorTerm, approxTerm_support_leadingPower _ b t₁ h₁]
-  have hN2 : ∀ (p2 p2' : LC), p2.plus = p2'.plus → ∀ (q d : ℂ) (k P p5 p7 : LC) (sk s5 s7 : ℝ)
-      (ab : ℂ × ℂ), vertexLeftN1k q d k P p2 p5 p7 sk s5 s7 ab =
-        vertexLeftN1k q d k P p2' p5 p7 sk s5 s7 ab := fun p2 p2' h _ _ _ _ _ _ _ _ _ _ => by
-    simp only [vertexLeftN1k, h]
-  refine GE.uvBarInput_isBigO_twoPoleG t₁ (GE.vertexLeft_virtFree f t₁ hc0' hc1') _ ℓ hε
-    (vertexLeft_hardPlus_approx f hR h₁) hi (GE.vertexLeft_hfree f t₁ hc0' hc1')
-    (GE.vertexLeft_hlsub f t₁ hc0' hc1'
-      (vertexLeft_approxTerm_lsub_minus f b hc0 hc1 t₁ h₁ 7 (by decide) _ _) i) hu hp
-    (fun lsq m => vertexLeft_hardMap_lsq f b t₁ h₁ _ lsq _ m) (vertexLeftDenLines f) hc x a
-    (fun j => by rw [← hH]; exact hxdef j) (fun j => by rw [← hH]; exact hadef j) hx0 hx1 hx
-    (α := fun η => A * (w * (Model.SM.feynmanDenom true p5 η)⁻¹) * N.coeff 0)
-    (((GE.tendsto_feynmanDenom_inv true _ hp5ne).const_mul _).const_mul _ |>.mul_const _) ?_
-  intro lsq v η _ m
-  rw [vertexLeft_preIntegrandD_T1V_hardMap' f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn _ lsq _ true η
-      (4 - 2 * ε) m,
-    GE.sqD_hardMap_update_perp_of_ltCoeff_zero t₁ _ lsq ℓ _ v 0 hu hp lsq true 5 hz5,
-    vertexLeft_hardMap_lsq f b t₁ h₁ _ lsq (Function.update ℓ _ (_, 0)) 0, ← hH, hHv lsq v]
-  obtain ⟨w', hw'⟩ := hp4 v
-  have hd : LC.dot wilsonDir (GE.lcNeg ⟨(t₁.factorTerm.propMom 4 H).plus,
-      (t₁.factorTerm.propMom 4 H).minus, w'⟩) =
-      LC.dot wilsonDir (GE.lcNeg (t₁.factorTerm.propMom 4 H)) := by
-    simp [LC.dot, wilsonDir, GE.lcNeg]
-  have h5t : GE.sqD t₁.factorTerm ⟨Pi.single ⟨1, by simp [FGraph.loops]⟩ 1, H, 0, true⟩ 5 = p5 := by
-    rw [hp5]; rfl
-  simp only [hT]
-  rw [hw', hd, hN2 _ _ (GE.propMom_update_perp_plus _ 2 H _ v), hpm 5 v hc5,
-    hpm 7 v (by
-      have h := (vertexLeft_ltCoeff_hard f h₁ (Pi.single ⟨1, by simp [FGraph.loops]⟩ 1)).2
-      rw [← hlt, GE.ltCoeff_single] at h
-      exact_mod_cast h),
-    vertexLeftN1k_perp _ _ _ _ _ _ _ _ _ _ _ _ hP h5perp h7perp, ← hN, ← hA, ← hw, h5t,
-    GE.C_mul_eq_linear N hNdeg, hN1, mul_zero, C_0, zero_mul, add_zero]
-  simp only [eval_C]
-  ring
+  letI : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeftQ false f) t₁) := ‹Unique (GE.FreeLoop t₁)›
+  exact vertexLeftQ_uvBarInput_T1V_isBigO false f hR hl hvb hinsb hb hpdf h₀ h₁ h₂ hgn u hu1 ℓ hε hc H hH
+    J hJ x a hxdef hadef hx0 hx1 hx A hA w hw p5 hp5 hp5ne N hN hN1 h5perp h7perp
+
 /-- **[R.15a.3.p3.A6.1]** The `l_reg²`-coefficient of `vertexLeftN2k` at `s₅ = s₇ = 0` (the part of
 `vertexLeftN2k` multiplying `lam`; a constant polynomial). -/
 noncomputable def vertexLeftN2kLam (q d : ℂ) (P p5 p7 : LC) (ab : ℂ × ℂ) : ℂ[X] :=
