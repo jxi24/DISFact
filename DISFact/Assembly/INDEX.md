@@ -1342,6 +1342,22 @@ R.15a.3.p3.h5zz22 | DISFact.lcTr4 | UVCancelVertexLeftScalar.lean:281 | The four
 R.15a.3.p3.h5zz22 | DISFact.lcTr6 | UVCancelVertexLeftScalar.lean:287 | The six-gamma trace polynomial of [R.15a.3.p3.h5zz12]
 R.15a.3.p3.h5zz22 | DISFact.trace_gamma_four_six | UVCancelVertexLeftScalar.lean:294 | [R.15a.3.p3.h5zz6] and [R.15a.3.p3.h5zz12] with [R.15a.3.p3.h5zz22]'s polynom...
 R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq | UVCancelVertexLeftScalar.lean:306 | The `T₁V` scalar in dot products (assembly step A4, `T₁V` side)
+R.15a.3.E.h2m13a | DISFact.GE.QuarkClosed | UVCatEarsClosedLoop.lean:29 | Quark-closed vertex set
+R.15a.3.E.h2m13b | DISFact.GE.nextQuark_vtx_spec | UVCatEarsClosedLoop.lean:35 | A step of the fermion walk [GE.E12] leaves from an outgoing quark half-edge a...
+R.15a.3.E.h2m13c | DISFact.GE.not_mem_of_mem_walkQuark | UVCatEarsClosedLoop.lean:47 | A fermion walk [GE.E12a] that starts outside a quark-closed set stays outside it
+R.15a.3.E.h2m13d | DISFact.GE.vtx_of_mem_hList | UVCatEarsClosedLoop.lean:65 | A half-edge listed at a vertex [GE.E6] sits at that vertex
+R.15a.3.E.h2m13e | DISFact.GE.openChain_eq_none_of_quarkClosed | UVCatEarsClosedLoop.lean:71 | No open chain past a closed quark loop
+R.15a.3.E.h2m13f | DISFact.GE.openChains_eq_none_of_quarkClosed | UVCatEarsClosedLoop.lean:100 | No open chains past a closed quark loop
+R.15a.3.E.h2m13g | DISFact.GE.preIntegrandD_base_eq_zero_of_quarkClosed | UVCatEarsClosedLoop.lean:128 | The pre-integrand of a base term vanishes past a closed quark loop
+R.15a.3.E.h2m13h | DISFact.GE.QuarkClosed.relabel | UVCatEarsClosedLoop.lean:146 | Quark closure is relabelling invariant ([GE.E33y])
+R.15a.3.E.h2m13i | DISFact.GE.preIntegrandD_base_eq_zero_of_mem_labellings | UVCatEarsClosedLoop.lean:159 | The pre-integrand vanishes on every labelling of a graph `Γ₀` with a quark-cl...
+R.15a.3.E.h2m13j | DISFact.CtGraphs.quarkClosed_catEarsTriangleLeftFG | UVCatEarsClosedLoop.lean:181 | The quark triangle `{1, 3, 4}` of `catEarsTriangleLeftFG f g` is quark-closed
+R.15a.3.E.h2m13o | DISFact.CtGraphs.triangleLeft_target | UVCatEarsClosedLoop.lean:188 | No target vertex of `catEarsTriangleLeftFG f g` is on its quark triangle, and...
+R.15a.3.E.h2m13m | DISFact.CtGraphs.preIntegrandD_base_catEarsTriangleLeftFG | UVCatEarsClosedLoop.lean:200 | The N2 pre-integrands vanish (left triangle)
+R.15a.3.E.h2m13k | DISFact.CtGraphs.quarkClosed_catEarsTriangleRightFG | UVCatEarsClosedLoop.lean:212 | The quark triangle `{2, 3, 4}` of `catEarsTriangleRightFG f g` is quark-closed
+R.15a.3.E.h2m13p | DISFact.CtGraphs.triangleRight_target | UVCatEarsClosedLoop.lean:219 | No target vertex of `catEarsTriangleRightFG f g` is on its quark triangle, an...
+R.15a.3.E.h2m13n | DISFact.CtGraphs.preIntegrandD_base_catEarsTriangleRightFG | UVCatEarsClosedLoop.lean:231 | The N2 pre-integrands vanish (right triangle)
+R.15a.3.E.h2m13l | DISFact.CtGraphs.FurryUV.uvSubValueD_eq_zero_of | UVCatEarsClosedLoop.lean:249 | A vanishing UV input has vanishing dim-reg UV value [R.15a.d1a] (abstract in...
 R.15a.3.E.h2l13a | DISFact.CatEarsR0Coeff.tendsto_const_div_atTop_zero | UVCatEarsCoeffR0.lean:33 | `b/t → 0` as `t → ∞`
 R.15a.3.E.h2l13b | DISFact.CatEarsR0Coeff.tendsto_ratLin | UVCatEarsCoeffR0.lean:37 | Degree-0 term of a linear ratio
 R.15a.3.E.h2l13c | DISFact.CatEarsR0Coeff.tendsto_mul_ratLin_sub | UVCatEarsCoeffR0.lean:51 | `t⁻¹` term of a linear ratio
