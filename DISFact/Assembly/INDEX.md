@@ -1565,6 +1565,10 @@ R.15a.3.E.h2w9b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_F1 | UVC
 R.15a.3.E.h2w9c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_split | UVCatEarsCtFG.lean:625 | Projector form for `catEarsCtQuarkRight'FG` (B67, S8, `F2` input)
 R.15a.3.E.h2w9e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkRight'FG | UVCatEarsCtFG.lean:639 | `catEarsCtQuarkRight'FG` is target-covered ([R.15a.3.E.h2w10])
 R.15a.3.E.h2w9d | DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1 | UVCatEarsCtFG.lean:647 | `F1` tree value of `catEarsCtQuarkRight'FG` at `ε` (B67, S8)
+R.15a.3.E.h2w19 | DISFact.CtGraphs.tendsto_iterated_integral_of_bounded_factor | UVCatEarsCtFGDCT.lean:26 | Dominated convergence for a bounded `η`-factor (B67, hex0 step (3))
+R.15a.3.E.h2w20 | DISFact.CtGraphs.norm_div_feynmanDenom_le | UVCatEarsCtFGDCT.lean:64 | The propagator ratio is bounded
+R.15a.3.E.h2w21 | DISFact.CtGraphs.tendsto_div_feynmanDenom | UVCatEarsCtFGDCT.lean:78 | The propagator ratio tends to `1` off `x = 0`
+R.15a.3.E.h2w22 | DISFact.CtGraphs.tendsto_integral_termEvalDAt_of_one_denom | UVCatEarsCtFGDCT.lean:96 | `hex0` for one uncut propagator, given integrability (B67, hex0 step (3))
 R.15a.3.E.h2w14 | DISFact.CtGraphs.preIntegrandD_eta_indep_of_tgtAdj | UVCatEarsCtFGEta.lean:22 | Target-only pre-integrand is `η`-independent
 R.15a.3.E.h2w15 | DISFact.CtGraphs.tendsto_integral_termEvalDAt_of_tgtAdj | UVCatEarsCtFGEta.lean:61 | The `η → 0⁺` limit of a target-only tree exists (it is constant in `η`)
 R.15a.3.E.h2w16 | DISFact.CtGraphs.tgtAdj_relabel | UVCatEarsCtFGEta.lean:77 | Relabelling preserves "every line ends on the target" and "no `ggg` vertex"
