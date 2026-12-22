@@ -227,6 +227,7 @@ import DISFact.Assembly.UVCatEarsTreeTransport
 import DISFact.Assembly.UVCatEarsTreeTransportQL
 import DISFact.Assembly.UVCatEarsTreeTransportQLp
 import DISFact.Assembly.UVCatEarsTreeTransportQR
+import DISFact.Assembly.UVCatEarsTreeTransportQRp
 import DISFact.Assembly.UVCatEarsTreeCuts
 import DISFact.Assembly.UVCancelRemainderSupport
 import DISFact.Assembly.UVCancelVertexLeft

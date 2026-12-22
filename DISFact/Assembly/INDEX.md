@@ -2001,6 +2001,48 @@ R.15a.3.E.h2x11e | DISFact.CtGraphs.qlpEquiv | UVCatEarsTreeTransportQLp.lean:12
 R.15a.3.E.h2x11f | DISFact.CtGraphs.tgtSpinOnly_qlpExt | UVCatEarsTreeTransportQLp.lean:133 | The target-spin filter on an extension
 R.15a.3.E.h2x11g | DISFact.CtGraphs.chainMatMD_qlp_048 | UVCatEarsTreeTransportQLp.lean:145 | At `η = 0` off `p²(8) = 0` the chain matrix of `[0, 4, 8]` is minus the tree...
 R.15a.3.E.h2x11h | DISFact.CtGraphs.chainMatMD_qlp_26 | UVCatEarsTreeTransportQLp.lean:186 | The chain matrix of `[2, 6]` equals the tree one (all `η, d`)
+R.15a.3.E.h2x11i | DISFact.CtGraphs.colorFactorD_qlp | UVCatEarsTreeTransportQLp.lean:223 | Colour factor of an extension
+R.15a.3.E.h2x11i | DISFact.CtGraphs.colorFactorD_tree_qlp | UVCatEarsTreeTransportQLp.lean:274 | Colour factor of tree cut 1 in the same split form (pair `1–4` separate)
+R.15a.3.E.h2x11j | DISFact.CtGraphs.targetFactor_qlp | UVCatEarsTreeTransportQLp.lean:293 | The target factor of an extension equals the tree target factor (target legs...
+R.15a.3.E.h2x11k | DISFact.CtGraphs.qlp_label_sum | UVCatEarsTreeTransportQLp.lean:327 | The colour and spin sum over the labels of the inserted half-edges `8, 9`
+R.15a.3.E.h2x11l | DISFact.CtGraphs.multiChainAmpD_qlp | UVCatEarsTreeTransportQLp.lean:338 | The several-chain amplitude of an extension at `η = 0`, off `p²(4) = 0`, is m...
+R.15a.3.E.h2x11 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eq_tree | UVCatEarsTreeTransportQLp.lean:391 | S9 T3 for QL' (B67)
+R.15a.3.E.h2x12a | DISFact.CtGraphs.qr_coeff | UVCatEarsTreeTransportQR.lean:16 | Conservation at the two-valent `ctQuark` vertex `3` of `catEarsCtQuarkRightFG`
+R.15a.3.E.h2x12b | DISFact.CtGraphs.qrE | UVCatEarsTreeTransportQR.lean:32 | Tree half-edge `h < 8` as a half-edge of `catEarsCtQuarkRightFG`
+R.15a.3.E.h2x12b | DISFact.CtGraphs.qrLoops | UVCatEarsTreeTransportQR.lean:35 | Both graphs have two loops
+R.15a.3.E.h2x12c | DISFact.CtGraphs.routingQRtoTree | UVCatEarsTreeTransportQR.lean:39 | The routing of `catEarsCtQuarkRightFG f g` restricted to tree cut 1 (the line...
+R.15a.3.E.h2x12d | DISFact.CtGraphs.qrLoop | UVCatEarsTreeTransportQR.lean:82 | A loop point of `catEarsCtQuarkRightFG` read on tree cut 1
+R.15a.3.E.h2x12d | DISFact.CtGraphs.vertexMom_qr | UVCatEarsTreeTransportQR.lean:86 | Vertex momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x12d | DISFact.CtGraphs.propMom_qr | UVCatEarsTreeTransportQR.lean:96 | Propagator momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x12e | DISFact.CtGraphs.qrExt | UVCatEarsTreeTransportQR.lean:103 | Extension of a tree assignment by labels on the inserted half-edges `8, 9`
+R.15a.3.E.h2x12e | DISFact.CtGraphs.qrRes | UVCatEarsTreeTransportQR.lean:112 | Restriction of a `catEarsCtQuarkRightFG` assignment to the tree half-edges
+R.15a.3.E.h2x12e | DISFact.CtGraphs.qrEquiv | UVCatEarsTreeTransportQR.lean:119 | Assignments of `catEarsCtQuarkRightFG` = tree assignments × labels on `8, 9`
+R.15a.3.E.h2x12f | DISFact.CtGraphs.tgtSpinOnly_qrExt | UVCatEarsTreeTransportQR.lean:132 | The target-spin filter on an extension
+R.15a.3.E.h2x12g | DISFact.CtGraphs.chainMatMD_qr_286 | UVCatEarsTreeTransportQR.lean:145 | At `η = 0` off `p²(8) = 0` the chain matrix of `[2, 8, 6]` is minus the tree...
+R.15a.3.E.h2x12h | DISFact.CtGraphs.chainMatMD_qr_04 | UVCatEarsTreeTransportQR.lean:185 | The chain matrix of `[0, 4]` equals the tree one (all `η, d`)
+R.15a.3.E.h2x12i | DISFact.CtGraphs.colorFactorD_qr | UVCatEarsTreeTransportQR.lean:222 | Colour factor of an extension
+R.15a.3.E.h2x12i | DISFact.CtGraphs.colorFactorD_tree_qr | UVCatEarsTreeTransportQR.lean:273 | Colour factor of tree cut 1 of `catEarsFG g f` in the same split form (pair `...
+R.15a.3.E.h2x12j | DISFact.CtGraphs.targetFactor_qr | UVCatEarsTreeTransportQR.lean:292 | The target factor of an extension equals the tree target factor (target legs...
+R.15a.3.E.h2x12l | DISFact.CtGraphs.multiChainAmpD_qr | UVCatEarsTreeTransportQR.lean:326 | The several-chain amplitude of an extension at `η = 0`, off `p²(8) = 0`, is m...
+R.15a.3.E.h2x12 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eq_tree | UVCatEarsTreeTransportQR.lean:379 | S9 T3 for QR (B67)
+R.15a.3.E.h2x13a | DISFact.CtGraphs.qrp_coeff | UVCatEarsTreeTransportQRp.lean:17 | Conservation at the two-valent `ctQuark` vertex `3` of `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2x13b | DISFact.CtGraphs.qrpE | UVCatEarsTreeTransportQRp.lean:33 | Tree half-edge `h < 8` as a half-edge of `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2x13b | DISFact.CtGraphs.qrpLoops | UVCatEarsTreeTransportQRp.lean:36 | Both graphs have two loops
+R.15a.3.E.h2x13c | DISFact.CtGraphs.routingQRptoTree | UVCatEarsTreeTransportQRp.lean:40 | The routing of `catEarsCtQuarkRight'FG f g` restricted to tree cut 1 (the lin...
+R.15a.3.E.h2x13d | DISFact.CtGraphs.qrpLoop | UVCatEarsTreeTransportQRp.lean:83 | A loop point of `catEarsCtQuarkRight'FG` read on tree cut 1
+R.15a.3.E.h2x13d | DISFact.CtGraphs.vertexMom_qrp | UVCatEarsTreeTransportQRp.lean:87 | Vertex momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x13d | DISFact.CtGraphs.propMom_qrp | UVCatEarsTreeTransportQRp.lean:97 | Propagator momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x13e | DISFact.CtGraphs.qrpExt | UVCatEarsTreeTransportQRp.lean:104 | Extension of a tree assignment by labels on the inserted half-edges `8, 9`
+R.15a.3.E.h2x13e | DISFact.CtGraphs.qrpRes | UVCatEarsTreeTransportQRp.lean:113 | Restriction of a `catEarsCtQuarkRight'FG` assignment to the tree half-edges
+R.15a.3.E.h2x13e | DISFact.CtGraphs.qrpEquiv | UVCatEarsTreeTransportQRp.lean:120 | Assignments of `catEarsCtQuarkRight'FG` = tree assignments × labels on `8, 9`
+R.15a.3.E.h2x13f | DISFact.CtGraphs.tgtSpinOnly_qrpExt | UVCatEarsTreeTransportQRp.lean:133 | The target-spin filter on an extension
+R.15a.3.E.h2x13g | DISFact.CtGraphs.chainMatMD_qrp_268 | UVCatEarsTreeTransportQRp.lean:145 | At `η = 0` off `p²(6) = 0` the chain matrix of `[2, 6, 8]` is minus the tree...
+R.15a.3.E.h2x13h | DISFact.CtGraphs.chainMatMD_qrp_04 | UVCatEarsTreeTransportQRp.lean:186 | The chain matrix of `[0, 4]` equals the tree one (all `η, d`)
+R.15a.3.E.h2x13i | DISFact.CtGraphs.colorFactorD_qrp | UVCatEarsTreeTransportQRp.lean:223 | Colour factor of an extension
+R.15a.3.E.h2x13i | DISFact.CtGraphs.colorFactorD_tree_qrp | UVCatEarsTreeTransportQRp.lean:274 | Colour factor of tree cut 1 in the same split form (pair `3–6` separate)
+R.15a.3.E.h2x13j | DISFact.CtGraphs.targetFactor_qrp | UVCatEarsTreeTransportQRp.lean:293 | The target factor of an extension equals the tree target factor (target legs...
+R.15a.3.E.h2x13l | DISFact.CtGraphs.multiChainAmpD_qrp | UVCatEarsTreeTransportQRp.lean:327 | The several-chain amplitude of an extension at `η = 0`, off `p²(6) = 0`, is m...
+R.15a.3.E.h2x13 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eq_tree | UVCatEarsTreeTransportQRp.lean:380 | S9 T3 for QR' (B67)
 R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B85) for flavor `f`
 R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B85)
 R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
