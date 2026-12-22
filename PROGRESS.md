@@ -658,6 +658,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s1.z13 | `DISFact.orderOneAdjacentGraph_vtx_field_inj` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z14 | `DISFact.mem_orderOneAdjacentLabellings_of_legs` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z2 | `DISFact.isTargetOnlyInsertion_of_not_adjacent` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved | Classification of order-one DIS graphs with a region |
+| P4.h8.d3 | `DISFact.targetOnlyDISGraph` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | abbrev | def |  |
+| P4.h8.d4 | `DISFact.targetOnlyPDFGraph` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | abbrev | def |  |
+| P4.h8.s1.z15 | `DISFact.targetOnlyDISGraph_mem` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
+| P4.h8.s1.z16 | `DISFact.targetOnlyDISGraph_isTargetOnly` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
+| P4.h8.s1.z17 | `DISFact.targetOnlyDISGraph_region` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
+| P4.h8.s2.z34 | `DISFact.targetOnlyPDFGraph_mem` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
+| P4.h8.s2.z35 | `DISFact.targetOnlyPDFGraph_isTargetOnly` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
+| P4.h8.s2.z36 | `DISFact.targetOnlyPDFGraph_pdfChain` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
 | P4.h8.d1 | `DISFact.orderOneAdjacentGraph` | `DISFact/Assembly/OrderOneWard.lean` | abbrev | def |  |
 | P4.h8.d2 | `DISFact.orderOneWilsonGraph` | `DISFact/Assembly/OrderOneWard.lean` | abbrev | def |  |
 | P4.h8.h4 | `DISFact.card_orderOneAdjacentLabellings` | `DISFact/Assembly/OrderOneWard.lean` | theorem | proved |  |
