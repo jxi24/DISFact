@@ -2321,15 +2321,17 @@ def targetLegOrderKey (h : Fin Γ.g.nH) : ℕ :=
     | .eikonal => 2 * nf + 3
   sideRank + speciesRank
 
-/-- **[GE.E11] Half-edge order for the target factor.** For three legs, both DIS and PDF
-put the left of the cut first, then sort by species (quark, antiquark, gluon) within
-each side (B81 (A)). Flavour orders distinct species of the same quark kind.
+/-- **[GE.E11] Half-edge order for the target factor.** For three or more legs, both DIS
+and PDF put the left of the cut first, then sort by species (quark, antiquark, gluon) within
+each side (B81 (A), B88 (A′)). Flavour orders distinct species of the same quark kind.
 PDF factors of other sizes and two-leg DIS factors put left before right while
-preserving order within each side (B34 (a), B66 (A)). Other DIS factors use [GE.E6] order. -/
+preserving order within each side (B34 (a), B66 (A)). Other DIS factors use [GE.E6] order.
+Old → new (B88, project lead 2026-12-22): sort extended from three legs to all target
+lists with ≥ 3 legs (A′). -/
 def targetFactorEdges (t : Term Γ) (vT : Fin Γ.g.nV) : List (Fin Γ.g.nH) :=
   let hs := hList Γ vT
   let left := fun h => Γ.side (Γ.g.vtx (Γ.g.pair h))
-  if hs.length == 3 then
+  if 3 ≤ hs.length then
     hs.mergeSort fun a b => decide (targetLegOrderKey (Γ := Γ) a ≤ targetLegOrderKey b)
   else if t.kin.pdf.isSome || hs.length == 2 then
     hs.filter left ++ hs.filter (!left ·)

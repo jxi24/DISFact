@@ -150,6 +150,7 @@ import DISFact.Assembly.AssemblyBornEval
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.OrderOneTargetOnlyScope
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.WitnessDimReg
 import DISFact.Assembly.WitnessDimRegReal
