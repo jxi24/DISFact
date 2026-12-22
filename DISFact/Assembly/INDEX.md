@@ -1565,6 +1565,11 @@ R.15a.3.E.h2w9b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_F1 | UVC
 R.15a.3.E.h2w9c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_split | UVCatEarsCtFG.lean:625 | Projector form for `catEarsCtQuarkRight'FG` (B67, S8, `F2` input)
 R.15a.3.E.h2w9e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkRight'FG | UVCatEarsCtFG.lean:639 | `catEarsCtQuarkRight'FG` is target-covered ([R.15a.3.E.h2w10])
 R.15a.3.E.h2w9d | DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1 | UVCatEarsCtFG.lean:647 | `F1` tree value of `catEarsCtQuarkRight'FG` at `ε` (B67, S8)
+R.15a.3.E.h2w14 | DISFact.CtGraphs.preIntegrandD_eta_indep_of_tgtAdj | UVCatEarsCtFGEta.lean:22 | Target-only pre-integrand is `η`-independent
+R.15a.3.E.h2w15 | DISFact.CtGraphs.tendsto_integral_termEvalDAt_of_tgtAdj | UVCatEarsCtFGEta.lean:61 | The `η → 0⁺` limit of a target-only tree exists (it is constant in `η`)
+R.15a.3.E.h2w16 | DISFact.CtGraphs.tgtAdj_relabel | UVCatEarsCtFGEta.lean:77 | Relabelling preserves "every line ends on the target" and "no `ggg` vertex"
+R.15a.3.E.h2w17 | DISFact.CtGraphs.treeValue_catEarsCtCurrentLeftFG_F1' | UVCatEarsCtFGEta.lean:92 | `hex0` for `catEarsCtCurrentLeftFG`, any labelling
+R.15a.3.E.h2w18 | DISFact.CtGraphs.treeValue_catEarsCtCurrentRightFG_F1' | UVCatEarsCtFGEta.lean:109 | `hex0` for `catEarsCtCurrentRightFG`, any labelling
 R.15a.3.E.h2s11a | DISFact.CtGraphs.catEarsCtRep | UVCatEarsCtRegroup.lean:24 | The ten cat's-ears counterterm skeletons , in the order of [R.15a.3.E.h2n9]
 R.15a.3.E.h2s11b | DISFact.CtGraphs.HasLeg | UVCatEarsCtRegroup.lean:38 | A leg of a given type
 R.15a.3.E.h2s11c | DISFact.CtGraphs.hasLeg_relabel | UVCatEarsCtRegroup.lean:44 | `HasLeg` is invariant under relabelling

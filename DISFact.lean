@@ -198,6 +198,7 @@ import DISFact.Assembly.UVCatEarsCoeffR0
 import DISFact.Assembly.UVCatEarsCtRegroup
 import DISFact.Assembly.UVCatEarsCtChainD
 import DISFact.Assembly.UVCatEarsCtFG
+import DISFact.Assembly.UVCatEarsCtFGEta
 import DISFact.Assembly.UVCatEarsCtTreeForm
 import DISFact.Assembly.UVCatEarsFurry
 import DISFact.Assembly.UVCatEarsOrdinary
