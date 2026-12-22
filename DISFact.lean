@@ -220,6 +220,7 @@ import DISFact.Assembly.UVCatEarsOrdinaryLabel
 import DISFact.Assembly.UVCatEarsOrdinaryN1
 import DISFact.Assembly.UVCatEarsOrdinaryN2
 import DISFact.Assembly.UVCatEarsOrdinaryN4
+import DISFact.Assembly.UVCatEarsSigmaCont
 import DISFact.Assembly.UVCatEarsFreeLoop
 import DISFact.Assembly.UVCatEarsRelabel
 import DISFact.Assembly.UVCatEarsRelabelCut
