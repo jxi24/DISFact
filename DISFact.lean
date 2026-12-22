@@ -200,6 +200,7 @@ import DISFact.Assembly.UVCatEarsCtChainD
 import DISFact.Assembly.UVCatEarsCtFG
 import DISFact.Assembly.UVCatEarsCtFGEta
 import DISFact.Assembly.UVCatEarsCtFGDCT
+import DISFact.Assembly.UVCatEarsCtFGScale
 import DISFact.Assembly.UVCatEarsCtTreeForm
 import DISFact.Assembly.UVCatEarsFurry
 import DISFact.Assembly.UVCatEarsOrdinary

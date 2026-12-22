@@ -1574,6 +1574,38 @@ R.15a.3.E.h2w15 | DISFact.CtGraphs.tendsto_integral_termEvalDAt_of_tgtAdj | UVCa
 R.15a.3.E.h2w16 | DISFact.CtGraphs.tgtAdj_relabel | UVCatEarsCtFGEta.lean:77 | Relabelling preserves "every line ends on the target" and "no `ggg` vertex"
 R.15a.3.E.h2w17 | DISFact.CtGraphs.treeValue_catEarsCtCurrentLeftFG_F1' | UVCatEarsCtFGEta.lean:92 | `hex0` for `catEarsCtCurrentLeftFG`, any labelling
 R.15a.3.E.h2w18 | DISFact.CtGraphs.treeValue_catEarsCtCurrentRightFG_F1' | UVCatEarsCtFGEta.lean:109 | `hex0` for `catEarsCtCurrentRightFG`, any labelling
+R.15a.3.E.h2w23 | DISFact.Chain.cdrTermEps_fscale | UVCatEarsCtFGScale.lean:21 | The extra-dimension CDR step commutes with scaling the coefficient
+R.15a.3.E.h2w23 | DISFact.Chain.uncrossSplitEps_fscale | UVCatEarsCtFGScale.lean:38 | The `r = 2` pipeline commutes with scaling every coefficient
+R.15a.3.E.h2w23 | DISFact.Chain.eval_toWord_map_fscale | UVCatEarsCtFGScale.lean:76 | The value of a flat line is linear in a common scalar
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fsmul_eq_map | UVCatEarsCtFGScale.lean:91 | `fsmul` is the map of `fscale`
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fmul_fsmul_left | UVCatEarsCtFGScale.lean:95 | A scalar on the left factor of a product of flat lines
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fmul_fsmul_right | UVCatEarsCtFGScale.lean:100 | A scalar on the right factor of a product of flat lines
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fsmul_fsmul | UVCatEarsCtFGScale.lean:105 | Two scalars combine
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fsmul_one' | UVCatEarsCtFGScale.lean:110 | The scalar `1`
+R.15a.3.E.h2w25 | DISFact.CtGraphs.flatMatD_fsmul | UVCatEarsCtFGScale.lean:115 | `flatMatD` is linear in a scalar factor (scheme `r = 2`)
+R.15a.3.E.h2w26 | DISFact.CtGraphs.photonSubst_fsmul | UVCatEarsCtFGScale.lean:137 | The photon-slot substitution commutes with a scalar
+R.15a.3.E.h2w26 | DISFact.CtGraphs.chainEntryD_smul | UVCatEarsCtFGScale.lean:142 | A chain entry is linear in the chain matrix's scalar
+R.15a.3.E.h2w27 | DISFact.CtGraphs.quarkLineD_eta_of_tgt | UVCatEarsCtFGScale.lean:148 | A line ending on the target does not depend on `η`
+R.15a.3.E.h2w27 | DISFact.CtGraphs.quarkLineD_eta_of_cut | UVCatEarsCtFGScale.lean:155 | A cut line does not depend on `η`
+R.15a.3.E.h2w28 | DISFact.CtGraphs.quarkLineD_eta_of_uncut | UVCatEarsCtFGScale.lean:163 | `η`-scaling of an uncut line
+R.15a.3.E.h2w29 | DISFact.CtGraphs.foldr_fmul_chainElemsD | UVCatEarsCtFGScale.lean:178 | Line scalars through the product of a chain's factors
+R.15a.3.E.h2w30 | DISFact.CtGraphs.chainMatMD_eta | UVCatEarsCtFGScale.lean:213 | Line scalars through a chain matrix (scheme `r = 2`)
+R.15a.3.E.h2w31 | DISFact.CtGraphs.multiChainAmpD_eta | UVCatEarsCtFGScale.lean:238 | Chain scalars through the several-chain amplitude
+R.15a.3.E.h2w32 | DISFact.CtGraphs.preIntegrandMCD_eta | UVCatEarsCtFGScale.lean:262 | An amplitude scalar through the several-chain pre-integrand
+R.15a.3.E.h2w33 | DISFact.CtGraphs.preIntegrandD_eta_of_one_uncut | UVCatEarsCtFGScale.lean:282 | `η`-scaling of a several-chain term with one uncut line (scheme `r = 2`, no g...
+R.15a.3.E.h2w34 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_eta_base | UVCatEarsCtFGScale.lean:314 | `η`-scaling for `catEarsCtQuarkLeftFG` (skeleton routing)
+R.15a.3.E.h2w34 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eta_base | UVCatEarsCtFGScale.lean:345 | `η`-scaling for `catEarsCtQuarkLeft'FG` (skeleton routing)
+R.15a.3.E.h2w34 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eta_base | UVCatEarsCtFGScale.lean:376 | `η`-scaling for `catEarsCtQuarkRightFG` (skeleton routing)
+R.15a.3.E.h2w34 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eta_base | UVCatEarsCtFGScale.lean:407 | `η`-scaling for `catEarsCtQuarkRight'FG` (skeleton routing)
+R.15a.3.E.h2w35 | DISFact.CtGraphs.sqD_lsq_zero_re | UVCatEarsCtFGScale.lean:438 | At `lsq = 0` the squared momentum of a line is real
+R.15a.3.E.h2w36 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_eta | UVCatEarsCtFGScale.lean:446 | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkLeftFG`, any labelling
+R.15a.3.E.h2w36 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eta | UVCatEarsCtFGScale.lean:465 | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkLeft'FG`, any labelling
+R.15a.3.E.h2w36 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eta | UVCatEarsCtFGScale.lean:484 | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkRightFG`, any labelling
+R.15a.3.E.h2w36 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eta | UVCatEarsCtFGScale.lean:503 | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkRight'FG`, any labelling
+R.15a.3.E.h2w37 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeftFG_eta | UVCatEarsCtFGScale.lean:523 | `hex0` for `catEarsCtQuarkLeftFG` up to measurability and integrability ([R.1...
+R.15a.3.E.h2w37 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeft'FG_eta | UVCatEarsCtFGScale.lean:551 | `hex0` for `catEarsCtQuarkLeft'FG` up to measurability and integrability ([R....
+R.15a.3.E.h2w37 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRightFG_eta | UVCatEarsCtFGScale.lean:579 | `hex0` for `catEarsCtQuarkRightFG` up to measurability and integrability ([R....
+R.15a.3.E.h2w37 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRight'FG_eta | UVCatEarsCtFGScale.lean:607 | `hex0` for `catEarsCtQuarkRight'FG` up to measurability and integrability ([R...
 R.15a.3.E.h2s11a | DISFact.CtGraphs.catEarsCtRep | UVCatEarsCtRegroup.lean:24 | The ten cat's-ears counterterm skeletons , in the order of [R.15a.3.E.h2n9]
 R.15a.3.E.h2s11b | DISFact.CtGraphs.HasLeg | UVCatEarsCtRegroup.lean:38 | A leg of a given type
 R.15a.3.E.h2s11c | DISFact.CtGraphs.hasLeg_relabel | UVCatEarsCtRegroup.lean:44 | `HasLeg` is invariant under relabelling
