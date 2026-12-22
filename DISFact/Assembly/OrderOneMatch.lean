@@ -1,5 +1,6 @@
 import DISFact.Assembly.OrderOneRelabelPre
 import DISFact.Assembly.OrderOneRelabelWilson
+import DISFact.Assembly.OrderOneRouting
 import DISFact.Assembly.OrderOneWard
 import DISFact.Assembly.WilsonPole
 
@@ -85,14 +86,19 @@ theorem quarkAttach_adjacent (f : Fin nf) (left anti : Bool) :
     quarkAttach (orderOneAdjacentGraph f left anti) ({0} : Finset (Fin 4)) true = {0} ∧
       quarkAttach (orderOneAdjacentGraph f left anti) ({0} : Finset (Fin 4)) false = {1} := by
   constructor <;> ext h <;> cases left <;> cases anti <;> fin_cases h <;>
-    simp [quarkAttach, CutGraph.attachments, CutGraph.isQuarkLike, FieldKind.dual]
+    simp only [quarkAttach, CutGraph.attachments, Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_singleton] <;>
+    simp [CutGraph.isQuarkLike, FieldKind.dual]
 
 /-- **[P4.h8.m3]** The only gluon line of the cut-adjacent graph joins the target to the emission. -/
 theorem oneTargetGluon_adjacent (f : Fin nf) (left anti : Bool) :
     OneTargetGluon (orderOneAdjacentGraph f left anti) (2 : Fin 10) (9 : Fin 10) where
   pair_T := rfl
   pair_H := rfl
-  ne := by decide
+  ne := by
+    intro h
+    have := congrArg Fin.val h
+    simp at this
   gluon h := by cases anti <;> fin_cases h <;> simp [FieldKind.dual]
   target := rfl
   off_target := by simp
@@ -137,7 +143,10 @@ theorem slots_adjacent (f : Fin nf) (left anti : Bool)
   have h := List.nodup_iff_count_le_one.mp (nodup_fields_adjacent f left anti v) b
   rw [List.count_eq_length_filter, List.filter_map, List.length_map] at h
   exact (congrArg List.length (List.filter_congr fun a _ => by
-    by_cases hab : (orderOneAdjacentGraph f left anti).g.field a = b <;> simp [hab])).le.trans h
+    first | exact (beq_eq_decide _ _).symm | exact beq_eq_decide _ _ | rfl)).le.trans h
+
+/-- **[P4.h8.m.d3]** The quark flow of the cut-adjacent graph, as outgoing quark half-edges. -/
+def adjChain (anti : Bool) : List (Fin 10) := if anti then [1, 5, 7, 3] else [0, 4, 8, 6]
 
 /-- **[P4.h8.m6]** The open chain of a labelled cut-adjacent graph is the image of the chain of the
 representative. -/
@@ -147,15 +156,15 @@ theorem openChain_adjacent_relabel (f : Fin nf) (left anti : Bool)
     (k : Kin nf) (hk : k.pdf = none)
     (R : MomentumRouting ((orderOneAdjacentGraph f left anti).relabel σV σH)) :
     openChain (Term.base k R.unrelabel) =
-        some (if anti then [(1 : Fin 10), 5, 7, 3].map id else [(0 : Fin 10), 4, 8, 6]) ∧
+        some (adjChain anti) ∧
       openChain (Term.base k R) =
-        some ((if anti then [(1 : Fin 10), 5, 7, 3].map id else [(0 : Fin 10), 4, 8, 6]).map σH) := by
+        some ((adjChain anti).map σH) := by
   have ht : ∀ v, (orderOneAdjacentGraph f left anti).g.kind v = .target ↔ v = (0 : Fin 4) := by
     intro v; fin_cases v <;> simp
   have ho : openChain (Term.base k R.unrelabel) =
-      some (if anti then [(1 : Fin 10), 5, 7, 3].map id else [(0 : Fin 10), 4, 8, 6]) := by
+      some (adjChain anti) := by
     cases anti <;>
-      simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
+      simp (config := {decide := true}) [adjChain, openChain, Term.base, hList, walkQuark, nextQuark,
         findField, List.finRange_succ, List.find?, List.filter, FieldKind.dual, hk]
   refine ⟨ho, openChain_unrelabel k R ht (a := if anti then (1 : Fin 10) else (0 : Fin 10)) ?_
     (fun v f' => slots_adjacent f left anti v (.quark f')) ho⟩
@@ -228,8 +237,14 @@ theorem gnum_adjTerm (f : Fin nf) (left anti : Bool)
     exact Finset.mem_map' σH.toEmbedding
   have hf := relabel_field (Γ := orderOneAdjacentGraph f left anti) (σV := σV) (σH := σH)
     (9 : Fin 10)
+  have h9 : (orderOneAdjacentGraph f left anti).g.field (9 : Fin 10) = .gluon := by
+    cases anti <;> rfl
   simp only [adjTerm, adjTerm₀, addPair, kGluonsExcept, onShellHard, momProj, Term.base]
-  exact if_congr (and_congr hm (and_congr (by rw [hf]) (by simp))) rfl rfl
+  by_cases hm9 : (9 : Fin 10) ∈ hardAttach (orderOneAdjacentGraph f left anti)
+      ({0} : Finset (Fin 4))
+  · exact (ite_eq_left ⟨hm.2 hm9, hf.trans h9, Finset.notMem_empty _⟩).trans
+      (ite_eq_left ⟨hm9, h9, Finset.notMem_empty _⟩).symm
+  · exact (ite_eq_right fun h => hm9 (hm.1 h.1)).trans (ite_eq_right fun h => hm9 h.1).symm
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.m10] Pre-integrand of the projected cut-adjacent term along a relabelling**, at equal
@@ -242,13 +257,13 @@ theorem preIntegrandD_adjTerm (f : Fin nf) (left anti : Bool)
     (H : HardSplit ((orderOneAdjacentGraph f left anti).relabel σV σH)) (η : ℝ) (d : ℂ) :
     preIntegrandD (adjTerm f left anti σV σH k R) H η d =
       preIntegrandD (adjTerm₀ f left anti k R.unrelabel) ⟨H.dir, H.loops, H.lsq, H.extra⟩ η d := by
-  set Γ := orderOneAdjacentGraph f left anti with hΓ
+  let Γ := orderOneAdjacentGraph f left anti
   let A : Finset (Fin Γ.g.nV) := ({0} : Finset (Fin 4))
-  set t₀ : Term Γ := adjTerm₀ f left anti k R.unrelabel with ht₀
-  set tR : Term (Γ.relabel σV σH) := adjTerm f left anti σV σH k R with htR
+  let t₀ : Term Γ := adjTerm₀ f left anti k R.unrelabel
+  let tR : Term (Γ.relabel σV σH) := adjTerm f left anti σV σH k R
   obtain ⟨h1, h2⟩ := openChain_adjacent_relabel f left anti k hk R
   have ht : ∀ v, Γ.g.kind v = .target ↔ v = (0 : Fin 4) := by
-    intro v; fin_cases v <;> simp [hΓ]
+    intro v; fin_cases v <;> simp [Γ]
   have hkin : tR.kin = t₀.kin := rfl
   have hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L :=
     fun h L => propMom_approx_relabel k R A (0 : Fin 10) (1 : Fin 10) h L
@@ -266,39 +281,51 @@ theorem preIntegrandD_adjTerm (f : Fin nf) (left anti : Bool)
   have hpR : tR.pairProj = [.quark (σH (0 : Fin 10)) (σH (1 : Fin 10))] := rfl
   have hp₀ : t₀.pairProj = [.quark (0 : Fin 10) (1 : Fin 10)] := rfl
   have hl : (hList Γ (0 : Fin 4)).length = 3 := by
-    simp (config := {decide := true}) [hΓ, hList, List.finRange_succ]
+    simp (config := {decide := true}) [Γ, hList, List.finRange_succ]
   have hkey : ∀ a ∈ hList Γ (0 : Fin 4), ∀ b ∈ hList Γ (0 : Fin 4),
       targetLegOrderKey (Γ := Γ) a = targetLegOrderKey (Γ := Γ) b → a = b := by
-    intro a ha b hb hab
-    have hva : Γ.g.vtx a = (0 : Fin 4) := by simpa [hList] using ha
-    have hvb : Γ.g.vtx b = (0 : Fin 4) := by simpa [hList] using hb
+    have hmem : ∀ a ∈ hList (orderOneAdjacentGraph f left anti) (0 : Fin 4),
+        a = (0 : Fin 10) ∨ a = (1 : Fin 10) ∨ a = (2 : Fin 10) := by
+      intro a ha
+      have hva : (orderOneAdjacentGraph f left anti).g.vtx a = (0 : Fin 4) := by simpa [hList] using ha
+      revert hva
+      clear ha
+      fin_cases a <;> simp
+    have k0 : targetLegOrderKey (Γ := orderOneAdjacentGraph f left anti) (0 : Fin 10) =
+        if anti then 0 + (nf + f.val) else 0 + f.val := by cases left <;> cases anti <;> rfl
+    have k1 : targetLegOrderKey (Γ := orderOneAdjacentGraph f left anti) (1 : Fin 10) =
+        2 * nf + 4 + if anti then f.val else nf + f.val := by cases left <;> cases anti <;> rfl
+    have k2 : targetLegOrderKey (Γ := orderOneAdjacentGraph f left anti) (2 : Fin 10) =
+        (if left then 0 else 2 * nf + 4) + 2 * nf := by cases left <;> cases anti <;> rfl
     have hf2 := f.isLt
-    revert ha hb hab hva hvb
-    simp only [hΓ]
-    cases left <;> cases anti <;> fin_cases a <;> fin_cases b <;>
-      simp [targetLegOrderKey, FieldKind.dual] <;> omega
+    intro a ha b hb hab
+    rcases hmem a ha with rfl | rfl | rfl <;> rcases hmem b hb with rfl | rfl | rfl <;>
+      first
+      | rfl
+      | (exfalso
+         simp only [k0, k1, k2] at hab
+         cases left <;> cases anti <;>
+           simp only [ite_true, ite_false, Bool.false_eq_true] at hab <;> omega)
   have hc : pairChain tR = (pairChain t₀).map (List.map σH) := by
     refine (pairChain_approx_relabel k R A (0 : Fin 10) (1 : Fin 10) _ h2 h1).trans ?_
     rfl
   have hc₀ : pairChain t₀ =
-      some (if anti then [(1 : Fin 10), 5, 7, 3].map id else [(0 : Fin 10), 4, 8, 6]) := by
+      some (adjChain anti) := by
     refine (pairChain_of_single hp₀ ((openChain_congr _ _ rfl rfl).trans h1)).trans ?_
     cases anti <;> rfl
   have ho₀ : pairOnTargets
-      (if anti then [(1 : Fin 10), 5, 7, 3].map id else [(0 : Fin 10), 4, 8, 6] :
-        List (Fin Γ.g.nH)) t₀.pairProj = true := by
+      (adjChain anti : List (Fin Γ.g.nH)) t₀.pairProj = true := by
     rw [hp₀]; cases anti <;> rfl
   have hoR : pairOnTargets
-      ((if anti then [(1 : Fin 10), 5, 7, 3].map id else [(0 : Fin 10), 4, 8, 6] :
-        List (Fin Γ.g.nH)).map σH) tR.pairProj = true := by
+      ((adjChain anti : List (Fin Γ.g.nH)).map σH) tR.pairProj = true := by
     rw [hpR]
     erw [pairOnTargets_relabel]
     rw [hp₀] at ho₀
     exact ho₀
   have ht₀' : ((List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target) = some (0 : Fin 4) :=
     rfl
-  rw [preIntegrandD_of_pairProj tR hk (by simp [hpR]),
-    preIntegrandD_of_pairProj t₀ hk (by simp [hp₀])]
+  refine (preIntegrandD_of_pairProj tR hk (by simp [hpR]) H η d).trans
+    (Eq.trans ?_ (preIntegrandD_of_pairProj t₀ hk (by simp [hp₀]) _ η d).symm)
   unfold preIntegrandPPD
   rw [hc, hc₀, findTarget_relabel ht, ht₀']
   simp only [Option.map_some]
@@ -380,17 +407,17 @@ theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
         (disExpr th ct T ((orderOneAdjacentGraph f left anti).relabel σV σH) i x Q μ)) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm ({0} : Finset (Fin 4)))
         (disExpr th ct T (orderOneAdjacentGraph f left anti) i x Q μ)) ε := by
-  set Γ := orderOneAdjacentGraph f left anti with hΓ
+  let Γ := orderOneAdjacentGraph f left anti
   let A : Finset (Fin Γ.g.nV) := ({0} : Finset (Fin 4))
   have hD : Γ.IsDIS := orderOneAdjacentGraph_isDIS f left anti
-  have hg : Γ.g.gPower ≤ 2 := by rw [hΓ, orderOneAdjacentGraph_gPower]; norm_num
+  have hg : Γ.g.gPower ≤ 2 := (orderOneAdjacentGraph_gPower f left anti).le.trans (by norm_num)
   have hA : Γ.IsRegion A := isRegion_adjacent f left anti
-  have hV : 0 < Γ.g.nV := by simp [hΓ]
+  have hV : 0 < Γ.g.nV := by simp [Γ]
   have hq : ∑ v, qSource Γ v = 0 := by
-    cases left <;> simp [hΓ, qSource, Fin.sum_univ_succ, VertexKind.photonFlavor]
+    cases left <;> simp [Γ, qSource, Fin.sum_univ_succ, VertexKind.photonFlavor]
   have hW := Canon.hasCutWilson_eq_false_of_isDIS hD
   have hfix : ∀ h, Γ.g.pair h ≠ h := by
-    intro h; fin_cases h <;> simp (config := {decide := true}) [hΓ]
+    intro h; fin_cases h <;> simp (config := {decide := true}) [Γ]
   have hfixR : ∀ h, (Γ.relabel σV σH).g.pair h ≠ h := by
     intro h
     obtain ⟨a, rfl⟩ := σH.surjective h
@@ -403,7 +430,7 @@ theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
       Bool.and_eq_true] at H
     obtain ⟨h, H⟩ := H
     revert H
-    cases left <;> cases anti <;> fin_cases h <;> simp [hΓ, Canon.isCut, FieldKind.dual]
+    cases left <;> cases anti <;> fin_cases h <;> simp [Γ, Canon.isCut, FieldKind.dual]
   obtain ⟨R0, hR0⟩ := exists_routing_of_canonical Γ hW (canonicalRouting_isSome Γ hD.wf hV hq)
   obtain ⟨R, hR⟩ := exists_routing_relabel hD.wf hV hq hW σV σH
   let k := disKin th ct T i x Q μ
@@ -450,30 +477,6 @@ theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
 
 /-! ### The one-emission Wilson values -/
 
-/-- **[P4.h8.r2.h2]** Left half-edge of the cut Wilson line of [P4.h8.d2]. -/
-def wilsonCutEnd (left : Bool) : Fin 10 := if left then 8 else 4
-
-/-- **[P4.h8.r2.h3]** It is on the cut Wilson line, left of the cut. -/
-theorem wilsonCutEnd_cut (f : Fin nf) (left anti : Bool) :
-    Canon.cutWilson (orderOneWilsonGraph f left anti) (wilsonCutEnd left) = true ∧
-      (orderOneWilsonGraph f left anti).side
-        ((orderOneWilsonGraph f left anti).g.vtx (wilsonCutEnd left)) = true := by
-  cases left <;> cases anti <;> exact ⟨rfl, rfl⟩
-
-/-- **[P4.h8.r2.h5] (TODO) Routing independence of the Wilson graph at the pinned loop.** For two
-routings with the cut Wilson half-edge as a coordinate and no `q`, the pinned integrals agree at
-fixed `η`. True because the other coordinate is, up to sign, one of the two emission-side momenta;
-two choices differ by a sign and a shift by the pinned loop, at the same pinned `ℓ⁺ = ξP⁺`, which
-preserves `δ(ℓ₁⁺ − ξP⁺) dℓ₁⁺ d²ℓ₁ d³ℓ₂` and the measure of the two free minus components. -/
-theorem integral_termEvalDAt_wilson_routing (f : Fin nf) (left anti : Bool) (k : Kin nf) {ξ : ℝ}
-    (hk : k.pdf = some (if anti then Parton.antiquark f else Parton.quark f, ξ))
-    (R R' : MomentumRouting (orderOneWilsonGraph f left anti))
-    (hc : ∃ j, R.coord j = wilsonCutEnd left) (hc' : ∃ j, R'.coord j = wilsonCutEnd left)
-    (hq : ∀ h, R.qCoeff h = 0) (hq' : ∀ h, R'.qCoeff h = 0) (η : ℝ) (ε : ℂ) :
-    ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε ∂pinMeasure (pinPlus (Term.base k R)) =
-      ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε ∂pinMeasure (pinPlus (Term.base k R')) := by
-  sorry
-
 /-- **[P4.h8.r2.h6]** The value of a PDF graph whose routing spans the target legs as a tree
 integral ([GE.17], [GE.15d]). -/
 theorem pdfGraphValue_of_spans {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
@@ -511,8 +514,8 @@ theorem pdfGraphValue_wilson_relabel {th : QCDTheory} (D : DimReg) (ct : Counter
         ((orderOneWilsonGraph f left anti).relabel σV σH) x μ ε =
       pdfGraphValue th D ct T (if anti then Parton.antiquark f else Parton.quark f)
         (orderOneWilsonGraph f left anti) x μ ε := by
-  set Γ := orderOneWilsonGraph f left anti with hΓ
-  set a : Parton th.nf := if anti then Parton.antiquark f else Parton.quark f with ha
+  let Γ := orderOneWilsonGraph f left anti
+  let a : Parton th.nf := if anti then Parton.antiquark f else Parton.quark f
   have hP : Γ.IsPDF a := by
     have h := orderOneWilsonGraph_isPDF f left anti
     cases anti <;> exact h
@@ -528,7 +531,7 @@ theorem pdfGraphValue_wilson_relabel {th : QCDTheory} (D : DimReg) (ct : Counter
       Bool.and_eq_true] at H
     obtain ⟨h, H⟩ := H
     revert H
-    cases left <;> cases anti <;> fin_cases h <;> simp [hΓ, Canon.isCut, FieldKind.dual]
+    cases left <;> cases anti <;> fin_cases h <;> simp [Γ, Canon.isCut, FieldKind.dual]
   let k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, x, μ, μ, some (a, (x : ℝ)), false⟩
   have hk : k.pdf = some (a, (x : ℝ)) := rfl
   have hc := (orderOneWard_cutReps f left anti).2

@@ -80,13 +80,247 @@ theorem eikChain_relabel (S : Fin Γ.g.nH → Prop)
       | none => rfl
       | some e' => exact congrArg (List.cons (σH e)) (ih e' (hc e e' he hn))
 
+/-- **[P4.h8.r2.h33]** The Wilson step [GE.E9c] at an emission with slots `a`, `b`. -/
+theorem eikNext_of_slots {e a b : Fin Γ.g.nH} {w : Fin Γ.g.nV} (hw : Γ.g.vtx (Γ.g.pair e) = w)
+    (hk : Γ.g.kind w = .eikonalG) (h0 : findField Γ w .eikonal 0 = some a)
+    (h1 : findField Γ w .eikonal 1 = some b) :
+    eikNext (Γ := Γ) e = if a = Γ.g.pair e then some b else some a := by
+  subst hw
+  unfold eikNext
+  simp only [hk, ite_true, h0, h1]
+
+/-- **[P4.h8.r2.h34]** The Wilson step [GE.E9c] stops away from emissions. -/
+theorem eikNext_none_of {e : Fin Γ.g.nH} {w : Fin Γ.g.nV} (hw : Γ.g.vtx (Γ.g.pair e) = w)
+    (hk : Γ.g.kind w ≠ .eikonalG) : eikNext (Γ := Γ) e = none := by
+  subst hw
+  unfold eikNext
+  simp only [hk, ite_false]
+
+/-- **[P4.h8.r2.d4]** The slot `x` lies on the Wilson line of the operator that emits a quark
+([GE.E9e]). -/
+def wTowards (Γ : CutGraph nf) (x : Fin Γ.g.nH) : Bool :=
+  (List.finRange Γ.g.nV).any fun v =>
+    match Γ.g.kind v with
+    | .pdfOp (.quark _) | .pdfOp (.antiquark _) =>
+      (hList Γ v).any (fun h => match Γ.g.field h with | .quark _ => true | _ => false) &&
+        (findField Γ v .eikonal 0).any fun e => (eikChain (Γ := Γ) Γ.g.nH e).contains x
+    | _ => false
+
+/-- **[P4.h8.r2.d5]** The slot `x` lies on the Wilson line of an antiquark operator ([GE.E9e]). -/
+def wAnti (Γ : CutGraph nf) (x : Fin Γ.g.nH) : Bool :=
+  (List.finRange Γ.g.nV).any fun v =>
+    match Γ.g.kind v with
+    | .pdfOp (.antiquark _) =>
+      (findField Γ v .eikonal 0).any fun e => (eikChain (Γ := Γ) Γ.g.nH e).contains x
+    | _ => false
+
+/-- **[P4.h8.r2.d6]** The Wilson generator with the near slot `eInf` and the other slot `eOp`. -/
+noncomputable def wColor (σ : Assign Γ) (eInf eOp hg : Fin Γ.g.nH) : ℂ :=
+  (if wAnti Γ eInf then -1 else 1) * Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
+    (if wTowards Γ eInf then col3 (Γ.g.field eOp) (σ eOp).2 else col3 (Γ.g.field eInf) (σ eInf).2)
+    (if wTowards Γ eInf then col3 (Γ.g.field eInf) (σ eInf).2 else col3 (Γ.g.field eOp) (σ eOp).2)
+
+/-- **[P4.h8.r2.h35]** [GE.E9e] through the near slot. -/
+theorem eikonalVertexColor_eq_wColor (σ : Assign Γ) (e₁ e₂ hg : Fin Γ.g.nH) :
+    eikonalVertexColor σ e₁ e₂ hg =
+      if eikNear (Γ := Γ) e₁ then wColor σ e₁ e₂ hg else wColor σ e₂ e₁ hg := by
+  have key : ∀ (b A : Bool) (T : Fin Γ.g.nH → Bool) (B : Fin Γ.g.nH → Bool),
+      (fun p : Fin Γ.g.nH × Fin Γ.g.nH => (if B (if b then e₁ else e₂) then (-1 : ℂ) else 1) *
+        Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2) (col3 (Γ.g.field p.1) (σ p.1).2)
+          (col3 (Γ.g.field p.2) (σ p.2).2))
+        (if T (if b then (e₁, e₂) else (e₂, e₁)).1 then
+          ((if b then (e₁, e₂) else (e₂, e₁)).2, (if b then (e₁, e₂) else (e₂, e₁)).1)
+          else ((if b then (e₁, e₂) else (e₂, e₁)).1, (if b then (e₁, e₂) else (e₂, e₁)).2)) =
+      if b then (if B e₁ then -1 else 1) * Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
+          (if T e₁ then col3 (Γ.g.field e₂) (σ e₂).2 else col3 (Γ.g.field e₁) (σ e₁).2)
+          (if T e₁ then col3 (Γ.g.field e₁) (σ e₁).2 else col3 (Γ.g.field e₂) (σ e₂).2)
+        else (if B e₂ then -1 else 1) * Model.SM.eikonalColor (adjOf (Γ.g.field hg) (σ hg).2)
+          (if T e₂ then col3 (Γ.g.field e₁) (σ e₁).2 else col3 (Γ.g.field e₂) (σ e₂).2)
+          (if T e₂ then col3 (Γ.g.field e₂) (σ e₂).2 else col3 (Γ.g.field e₁) (σ e₁).2) := by
+    intro b _ T B
+    cases b
+    · cases h : T e₂ <;> simp [h]
+    · cases h : T e₁ <;> simp [h]
+  exact key (eikNear (Γ := Γ) e₁) true (wTowards Γ) (wAnti Γ)
+
 /-- **[P4.h8.r2.h15]** The Wilson generator does not depend on the order of the two slots of an
 emission when exactly one of them is a near end ([GE.E9e]). -/
 theorem eikonalVertexColor_swap (σ : Assign Γ) (e₁ e₂ hg : Fin Γ.g.nH)
     (h : eikNear (Γ := Γ) e₁ ≠ eikNear (Γ := Γ) e₂) :
     eikonalVertexColor σ e₂ e₁ hg = eikonalVertexColor σ e₁ e₂ hg := by
-  unfold eikonalVertexColor eikonalColorSlots
-  cases h1 : eikNear (Γ := Γ) e₁ <;> cases h2 : eikNear (Γ := Γ) e₂ <;> simp_all
+  rw [eikonalVertexColor_eq_wColor, eikonalVertexColor_eq_wColor]
+  revert h
+  cases eikNear (Γ := Γ) e₁ <;> cases eikNear (Γ := Γ) e₂ <;> simp
+
+/-- **[P4.h8.r2.h36]** Colour factor at a Wilson emission. -/
+theorem vertexColorFactor_emission (t : Term Γ) (σ : Assign Γ) {v : Fin Γ.g.nV}
+    (hk : Γ.g.kind v = .eikonalG) {e₁ e₂ hg : Fin Γ.g.nH}
+    (h0 : findField Γ v .eikonal 0 = some e₁) (h1 : findField Γ v .eikonal 1 = some e₂)
+    (h2 : findField Γ v .gluon 0 = some hg) :
+    vertexColorFactor t σ v = eikonalVertexColor σ e₁ e₂ hg := by
+  have ho : isPdfOp (Γ := Γ) v = false := by unfold isPdfOp; rw [hk]
+  unfold vertexColorFactor
+  simp only [ho, hk, h0, h1, h2, reduceCtorEq, Bool.false_eq_true, ite_false, ite_true]
+
+/-- **[P4.h8.r2.h37]** Colour factor at a PDF operator. -/
+theorem vertexColorFactor_op (t : Term Γ) (σ : Assign Γ) {v : Fin Γ.g.nV} {a : Parton nf}
+    (hk : Γ.g.kind v = .pdfOp a) {e p : Fin Γ.g.nH}
+    (h0 : findField Γ v .eikonal 0 = some e)
+    (h1 : (hList Γ v).filter (fun h => Γ.g.field h != .eikonal) = [p]) :
+    vertexColorFactor t σ v =
+      if col3 (Γ.g.field e) (σ e).2 = col3 (Γ.g.field p) (σ p).2 then 1 else 0 := by
+  have ho : isPdfOp (Γ := Γ) v = true := by unfold isPdfOp; rw [hk]
+  unfold vertexColorFactor
+  simp only [ho, hk, h0, h1, reduceCtorEq, ite_false, ite_true, List.getElem?_cons_zero]
+
+/-- **[P4.h8.r2.h38]** Colour labels transport along a relabelling. -/
+theorem col3_relabel (σ : Assign Γ) (e : Fin Γ.g.nH) :
+    col3 ((Γ.relabel σV σH).g.field (σH e)) (σ (σH.symm (σH e))).2 =
+        col3 (Γ.g.field e) (σ e).2 ∧
+      adjOf ((Γ.relabel σV σH).g.field (σH e)) (σ (σH.symm (σH e))).2 =
+        adjOf (Γ.g.field e) (σ e).2 := by
+  have key : ∀ x, x = e → col3 (Γ.g.field x) (σ x).2 = col3 (Γ.g.field e) (σ e).2 ∧
+      adjOf (Γ.g.field x) (σ x).2 = adjOf (Γ.g.field e) (σ e).2 := by
+    rintro _ rfl
+    exact ⟨rfl, rfl⟩
+  exact key _ (σH.symm_apply_apply e)
+
+/-- **[P4.h8.r2.h39]** Eikonal lines [GE.E32d] of a graph with a single uncut Wilson segment
+`a`–`b`. -/
+theorem eikLinesD_of_single (t : Term Γ) (H : HardSplit Γ) (η : ℝ) {a b : Fin Γ.g.nH}
+    (hab : a ≠ b) (pa : Γ.g.pair a = b) (pb : Γ.g.pair b = a) (fa : Γ.g.field a = .eikonal)
+    (fb : Γ.g.field b = .eikonal) (ca : Canon.isCut Γ a = false) (cb : Canon.isCut Γ b = false)
+    (hcov : ∀ e, Γ.g.field e = .eikonal → e = a ∨ e = b ∨ Canon.isCut Γ e = true) {X : ℂ}
+    (ha : Model.SM.eikonalProp (Γ.side (Γ.g.vtx a)) (eikPropagatorPlus t H a) η = X)
+    (hb : Model.SM.eikonalProp (Γ.side (Γ.g.vtx b)) (eikPropagatorPlus t H b) η = X) :
+    eikLinesD t H η = X := by
+  classical
+  unfold eikLinesD
+  rcases lt_or_gt_of_ne hab with hlt | hlt
+  · rw [Finset.prod_eq_single a]
+    · rw [ca]; simpa using ha
+    · intro y hy hya
+      obtain ⟨-, h1, h2⟩ := Finset.mem_filter.1 hy
+      rcases hcov y (by simpa using h2) with rfl | rfl | hc
+      · exact absurd rfl hya
+      · rw [pb] at h1; exact absurd h1 (not_lt.2 hlt.le)
+      · rw [ite_eq_left hc]
+    · intro hn
+      exact absurd (Finset.mem_filter.2 ⟨Finset.mem_univ _, by rw [pa]; exact hlt, by simp [fa]⟩) hn
+  · rw [Finset.prod_eq_single b]
+    · rw [cb]; simpa using hb
+    · intro y hy hyb
+      obtain ⟨-, h1, h2⟩ := Finset.mem_filter.1 hy
+      rcases hcov y (by simpa using h2) with rfl | rfl | hc
+      · rw [pa] at h1; exact absurd h1 (not_lt.2 hlt.le)
+      · exact absurd rfl hyb
+      · rw [ite_eq_left hc]
+    · intro hn
+      exact absurd (Finset.mem_filter.2 ⟨Finset.mem_univ _, by rw [pb]; exact hlt, by simp [fb]⟩) hn
+
+/-- **[P4.h8.r2.h40]** The chain [GE.E32] of an order-one graph without `qqg` vertices, from the two
+operators `vA`, `vB` and the quark half-edges `qA`, `qB`. -/
+theorem pdfChain_of_direct (t : Term Γ) {a : Parton nf} {ξ : ℝ} (hk : t.kin.pdf = some (a, ξ))
+    (ha : a ≠ .gluon) (hp : t.pairProj = []) {vT vA vB : Fin Γ.g.nV} {qA qB : Fin Γ.g.nH}
+    (hT : ∀ v, Γ.g.kind v = .target ↔ v = vT) (h3 : pdfThreeLegTarget (Γ := Γ) vT = true)
+    (hop : ∀ v, isPdfOp (Γ := Γ) v = true ↔ v = vA ∨ v = vB) (hAB : vA ≠ vB)
+    (hkA : Γ.g.kind vA = .pdfOp a) (hkB : Γ.g.kind vB = .pdfOp a)
+    (hqA : (hList Γ vT).filter (fun h => match Γ.g.field h with | .quark _ => true | _ => false) =
+      [qA])
+    (hqB : (hList Γ vB).filter (fun h => match Γ.g.field h with | .quark _ => true | _ => false) =
+      [qB])
+    (hwA : walkQuark (Γ := Γ) Γ.g.nH qA = []) (hwB : walkQuark (Γ := Γ) Γ.g.nH qB = [])
+    (hvA : Γ.g.vtx (Γ.g.pair qA) = vA) (hvB : Γ.g.vtx (Γ.g.pair qB) = vT)
+    (hall : ∀ v, Γ.g.kind v = .target ∨ isPdfOp (Γ := Γ) v = true ∨ Γ.g.kind v = .eikonalG) :
+    pdfChain t = some ([qA], [qB], 1) := by
+  have hT' : ((List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target) = some vT :=
+    find?_eq_some_of_unique (List.mem_finRange _) (by simp [(hT vT).2 rfl])
+      (fun v _ hv => (hT v).1 (by simpa using hv))
+  have hmem : ∀ y, y ∈ (List.finRange Γ.g.nV).filter (fun v => isPdfOp (Γ := Γ) v) ↔
+      y = vA ∨ y = vB := by
+    intro y
+    simp only [List.mem_filter, List.mem_finRange, true_and]
+    exact hop y
+  have hlen : ((List.finRange Γ.g.nV).filter (fun v => isPdfOp (Γ := Γ) v)).length = 2 := by
+    have hperm : ((List.finRange Γ.g.nV).filter (fun v => isPdfOp (Γ := Γ) v)).Perm [vA, vB] :=
+      (List.perm_ext_iff_of_nodup ((List.nodup_finRange _).filter _) (by simp [hAB])).2 fun y => by
+        rw [hmem]; simp
+    rw [hperm.length_eq]; rfl
+  have hfind : ((List.finRange Γ.g.nV).filter (fun v => isPdfOp (Γ := Γ) v)).find?
+      (fun v => v != vA) = some vB := by
+    refine find?_eq_some_of_unique ((hmem _).2 (Or.inr rfl)) (by simp [hAB.symm]) ?_
+    intro y hy hy1
+    rcases (hmem y).1 hy with rfl | rfl
+    · simp at hy1
+    · rfl
+  have f1 : (hList Γ vT).find? (fun h => match Γ.g.field h with | .quark _ => true | _ => false) =
+      some qA := by rw [← List.head?_filter, hqA]; rfl
+  have f2 : (hList Γ vB).find? (fun h => match Γ.g.field h with | .quark _ => true | _ => false) =
+      some qB := by rw [← List.head?_filter, hqB]; rfl
+  have hcover : (List.finRange Γ.g.nV).all (fun v => Γ.g.kind v == .target ||
+      isPdfOp (Γ := Γ) v || Γ.g.kind v == .eikonalG || false) = true := by
+    rw [List.all_eq_true]
+    intro v _
+    rcases hall v with h | h | h <;> simp [h]
+  have hs : (match a with
+      | .quark _ => some (1 : ℂ) | .antiquark _ => some antiquarkOpSign | .gluon => none) =
+      some 1 := by
+    cases a with
+    | gluon => exact absurd rfl ha
+    | _ => rfl
+  unfold pdfChain
+  simp only [hk, hT', hs, f1, hwA, List.getLast?_singleton, Option.getD_some, hvA, hfind, f2, hwB,
+    List.tail_cons, List.append_nil, List.any_nil, Bool.false_and, h3, Bool.or_true, hp,
+    List.isEmpty_nil, hlen, hkA, hkB, hvB, (hT vT).2 rfl, beq_self_eq_true, Bool.and_true, hcover,
+    ite_true]
+
+/-- **[P4.h8.r2.d3]** Chain matrix of [P4.h8.d2] with target gluon slot `μ`: target lines, the
+operator junction and the eikonal vertex. -/
+noncomputable def wilsonChainMat (H : HardSplit Γ) (d : ℂ) (left : Bool)
+    (μ : Fin 4) (lA lB : List (Chain.FTerm (Fin 4 → ℂ))) : Matrix (Fin 4) (Fin 4) ℂ :=
+  flatMatD H d (fsmul (1 * (Chain.sideConj left (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
+      ndotLine [(1, [Chain.Atom.vec (Chain.basisSlot μ)])]))
+    ([lB, pdfJunction 1, lA].foldr fmul fone))
+
+/-- **[P4.h8.r2.h30]** The chain matrix [GE.E26a] of a graph whose only gluon joins the target to its
+only Wilson emission. -/
+theorem pdfTargetMatD_of_one (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) {hT hH : Fin Γ.g.nH}
+    (h1 : OneTargetGluon Γ hT hH) {vE : Fin Γ.g.nV}
+    (hv : (List.finRange Γ.g.nV).filter (fun v => Γ.g.kind v == .eikonalG) = [vE])
+    (hg : findField Γ vE .gluon 0 = some hH) (a b : Fin Γ.g.nH) (μT : Fin Γ.g.nH → Fin 4) :
+    pdfTargetMatD t H η d [a] [b] 1 μT =
+      wilsonChainMat H d (Γ.side vE) (μT hT) (quarkLineD t H η a) (quarkLineD t H η b) := by
+  have k1 : (Γ.g.kind (Γ.g.vtx hT) == VertexKind.target) = true := by simp [h1.target]
+  have k2 : (Γ.g.kind (Γ.g.vtx hH) == VertexKind.target) = false := by simp [h1.off_target]
+  let e : GEnd := .lin [(1, [Chain.Atom.vec (Chain.basisSlot (μT hT))])]
+  have hent : ∀ r, r = hT ∨ r = hH → tgtGluonEntry (Γ := Γ) μT r = (r, (1, e, e)) := by
+    rintro r (rfl | rfl)
+    · unfold tgtGluonEntry; simp only [k1, ite_true]; rfl
+    · unfold tgtGluonEntry; simp only [k2, Bool.false_eq_true, ite_false, h1.pair_H]; rfl
+  have heik : ∀ r, r = hT ∨ r = hH → eikVertexD (Γ := Γ) [(r, (1, e, e))] vE =
+      Chain.sideConj (Γ.side vE) (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
+        ndotLine [(1, [Chain.Atom.vec (Chain.basisSlot (μT hT))])] := by
+    intro r hr
+    have hf : (r == hH || Γ.g.pair r == hH) = true := by
+      rcases hr with rfl | rfl
+      · simp [h1.pair_T]
+      · simp
+    unfold eikVertexD
+    simp only [hg, List.find?_cons, hf, ite_self]
+    rfl
+  obtain ⟨hTg, hI⟩ := tgtGluonReps_of_one h1
+  have hr : (if hT < hH then hT else hH) = hT ∨ (if hT < hH then hT else hH) = hH := by
+    split_ifs <;> simp
+  revert hTg hr
+  generalize (if hT < hH then hT else hH) = r
+  intro hTg hr
+  unfold pdfTargetMatD wilsonChainMat
+  refine congrArg (flatMatD H d) ?_
+  simp only [hTg, hI, List.map_nil, List.map_cons, List.sections, List.flatMap_cons,
+    List.flatMap_nil, List.append_nil, List.nil_append, hent r hr]
+  unfold pdfLineD
+  simp only [hv, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, heik r hr]
+  simp [chainElemsD]
 
 end General
 
@@ -120,7 +354,8 @@ theorem eikNext_wilson_relabel (e : Fin 10) (he : IsWilsonEnd e) :
   obtain ⟨-, -, h3⟩ := eikonal_slots_wilson f left anti
   have hR := filter_relabel_pair (σV := σV) (σH := σH) (fun g => decide (g = .eikonal))
     (3 : Fin 4) h3
-  have h78 : σH (7 : Fin 10) ≠ σH (8 : Fin 10) := σH.injective.ne (by decide)
+  have h78 : σH (7 : Fin 10) ≠ σH (8 : Fin 10) :=
+    σH.injective.ne (show (7 : Fin 10) ≠ 8 by decide)
   have f0 : findField (orderOneWilsonGraph f left anti) (3 : Fin 4) .eikonal 0 = some (7 : Fin 10) := by
     unfold findField; rw [h3]; rfl
   have f1 : findField (orderOneWilsonGraph f left anti) (3 : Fin 4) .eikonal 1 = some (8 : Fin 10) := by
@@ -133,6 +368,18 @@ theorem eikNext_wilson_relabel (e : Fin 10) (he : IsWilsonEnd e) :
         (orderOneWilsonGraph f left anti).g.kind v := by
     rintro e y v rfl rfl
     exact ⟨relabel_pair .., relabel_vtx .., relabel_kind ..⟩
+  have hR0 : (findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4))
+        .eikonal 0 = some (σH (7 : Fin 10)) ∧
+      findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4))
+        .eikonal 1 = some (σH (8 : Fin 10))) ∨
+      (findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4))
+        .eikonal 0 = some (σH (8 : Fin 10)) ∧
+      findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4))
+        .eikonal 1 = some (σH (7 : Fin 10))) := by
+    unfold findField
+    rcases hR with hR | hR
+    · exact Or.inl ⟨congrArg (fun l => l[0]?) hR, congrArg (fun l => l[1]?) hR⟩
+    · exact Or.inr ⟨congrArg (fun l => l[0]?) hR, congrArg (fun l => l[1]?) hR⟩
   have step : ∀ e y z : Fin 10, (orderOneWilsonGraph f left anti).g.pair e = y →
       (y = 7 ∧ z = 8 ∨ y = 8 ∧ z = 7) →
       eikNext (Γ := (orderOneWilsonGraph f left anti).relabel σV σH) (σH e) = some (σH z) ∧
@@ -141,16 +388,32 @@ theorem eikNext_wilson_relabel (e : Fin 10) (he : IsWilsonEnd e) :
     have hv : (orderOneWilsonGraph f left anti).g.vtx y = (3 : Fin 4) := by
       rcases hz with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> rfl
     obtain ⟨p1, p2, p3⟩ := kin e y 3 hy hv
-    have hk : (orderOneWilsonGraph f left anti).g.kind (3 : Fin 4) = .eikonalG := rfl
+    have hw' : ((orderOneWilsonGraph f left anti).relabel σV σH).g.vtx
+        (((orderOneWilsonGraph f left anti).relabel σV σH).g.pair (σH e)) = σV (3 : Fin 4) :=
+      (congrArg _ p1).trans p2
+    have h1 := eikNext_of_slots (Γ := orderOneWilsonGraph f left anti)
+      ((congrArg _ hy).trans hv) rfl f0 f1
+    rw [hy] at h1
     constructor
-    · unfold eikNext
-      simp only [p1, p2, p3, hk, ite_true]
-      unfold findField
-      rcases hR with hR | hR <;> erw [hR] <;> rcases hz with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-        simp [h78, h78.symm]
-    · unfold eikNext
-      simp only [hy, hv, hk, ite_true, f0, f1]
-      rcases hz with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp
+    · rcases hR0 with ⟨g0, g1⟩ | ⟨g0, g1⟩
+      · have h2 := eikNext_of_slots (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
+          hw' p3 g0 g1
+        rw [p1] at h2
+        refine h2.trans ?_
+        rcases hz with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · exact ite_eq_left rfl
+        · exact ite_eq_right h78
+      · have h2 := eikNext_of_slots (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
+          hw' p3 g0 g1
+        rw [p1] at h2
+        refine h2.trans ?_
+        rcases hz with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · exact ite_eq_right h78.symm
+        · exact ite_eq_left rfl
+    · refine h1.trans ?_
+      rcases hz with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · exact ite_eq_left rfl
+      · exact ite_eq_right (show (7 : Fin 10) ≠ 8 by decide)
   have stop : ∀ (e y : Fin 10) (v : Fin 4), (orderOneWilsonGraph f left anti).g.pair e = y →
       (orderOneWilsonGraph f left anti).g.vtx y = v →
       (orderOneWilsonGraph f left anti).g.kind v ≠ .eikonalG →
@@ -158,9 +421,9 @@ theorem eikNext_wilson_relabel (e : Fin 10) (he : IsWilsonEnd e) :
         eikNext (Γ := orderOneWilsonGraph f left anti) e = none := by
     intro e y v hy hv hk
     obtain ⟨p1, p2, p3⟩ := kin e y v hy hv
-    constructor
-    · unfold eikNext; simp only [p1, p2, p3, hk, ite_false]
-    · unfold eikNext; simp only [hy, hv, hk, ite_false]
+    exact ⟨eikNext_none_of (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
+        ((congrArg _ p1).trans p2) (fun h => hk (p3.symm.trans h)),
+      eikNext_none_of (Γ := orderOneWilsonGraph f left anti) ((congrArg _ hy).trans hv) hk⟩
   rcases he with rfl | rfl | rfl | rfl
   · obtain ⟨a, b⟩ := step 4 7 8 rfl (Or.inl ⟨rfl, rfl⟩)
     refine ⟨a.trans (by rw [b]; rfl), fun e' h => ?_⟩
@@ -263,10 +526,14 @@ theorem eikonalVertexColor_wilson_relabel (σ : Assign (orderOneWilsonGraph f le
           (orderOneWilsonGraph f left anti).g.nH e).contains x) := by
     intro x v hv
     obtain ⟨e, he, h1, h2⟩ := findField_op_wilson (σV := σV) (σH := σH) f left anti v hv
-    erw [h2, h1]
-    simp only [Option.any_some]
-    erw [eikChain_wilson_relabel f left anti e he]
-    exact contains_map_relabel _ _
+    refine (congrArg (Option.any fun e => (eikChain
+      (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
+      ((orderOneWilsonGraph f left anti).relabel σV σH).g.nH e).contains (σH x)) h2).trans
+      (Eq.trans ?_ (congrArg (Option.any fun e => (eikChain (Γ := orderOneWilsonGraph f left anti)
+        (orderOneWilsonGraph f left anti).g.nH e).contains x) h1).symm)
+    exact (congrArg (fun l => List.contains l (σH x))
+      (eikChain_wilson_relabel (σV := σV) (σH := σH) f left anti e he _)).trans
+        (contains_map_relabel (σV := σV) _ _)
   have hq : ∀ v : Fin 4,
       ((hList ((orderOneWilsonGraph f left anti).relabel σV σH) (σV v)).any fun h =>
         match ((orderOneWilsonGraph f left anti).relabel σV σH).g.field h with
@@ -278,29 +545,10 @@ theorem eikonalVertexColor_wilson_relabel (σ : Assign (orderOneWilsonGraph f le
     refine ((hList_relabel_perm (orderOneWilsonGraph f left anti) σV σH v).any_eq).trans ?_
     erw [List.any_map]
     refine List.any_congr rfl fun h => ?_
-    dsimp only [Function.comp_apply]
-    erw [relabel_field]
-  have hto : ∀ x : Fin 10,
-      ((List.finRange ((orderOneWilsonGraph f left anti).relabel σV σH).g.nV).any fun v =>
-        match ((orderOneWilsonGraph f left anti).relabel σV σH).g.kind v with
-        | .pdfOp (.quark _) | .pdfOp (.antiquark _) =>
-          ((hList ((orderOneWilsonGraph f left anti).relabel σV σH) v).any fun h =>
-            match ((orderOneWilsonGraph f left anti).relabel σV σH).g.field h with
-            | .quark _ => true | _ => false) &&
-          (findField ((orderOneWilsonGraph f left anti).relabel σV σH) v .eikonal 0).any fun e =>
-            (eikChain (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
-              ((orderOneWilsonGraph f left anti).relabel σV σH).g.nH e).contains (σH x)
-        | _ => false) =
-      ((List.finRange (orderOneWilsonGraph f left anti).g.nV).any fun v =>
-        match (orderOneWilsonGraph f left anti).g.kind v with
-        | .pdfOp (.quark _) | .pdfOp (.antiquark _) =>
-          ((hList (orderOneWilsonGraph f left anti) v).any fun h =>
-            match (orderOneWilsonGraph f left anti).g.field h with
-            | .quark _ => true | _ => false) &&
-          (findField (orderOneWilsonGraph f left anti) v .eikonal 0).any fun e =>
-            (eikChain (Γ := orderOneWilsonGraph f left anti)
-              (orderOneWilsonGraph f left anti).g.nH e).contains x
-        | _ => false) := by
+    exact congrArg (fun g : FieldKind nf => match g with | .quark _ => true | _ => false)
+      (relabel_field (Γ := orderOneWilsonGraph f left anti) (σV := σV) (σH := σH) h)
+  have hto : ∀ x : Fin 10, wTowards ((orderOneWilsonGraph f left anti).relabel σV σH) (σH x) =
+      wTowards (orderOneWilsonGraph f left anti) x := by
     intro x
     refine any_vertices_relabel _ _ fun v => ?_
     have hs := hslot x v
@@ -312,24 +560,11 @@ theorem eikonalVertexColor_wilson_relabel (σ : Assign (orderOneWilsonGraph f le
       rw [hk] at hs
       cases a with
       | gluon => rfl
-      | quark g => simp only; erw [hs rfl, hq']
-      | antiquark g => simp only; erw [hs rfl, hq']
+      | quark g => exact congrArg₂ (· && ·) hq' (hs rfl)
+      | antiquark g => exact congrArg₂ (· && ·) hq' (hs rfl)
     | _ => rfl
-  have han : ∀ x : Fin 10,
-      ((List.finRange ((orderOneWilsonGraph f left anti).relabel σV σH).g.nV).any fun v =>
-        match ((orderOneWilsonGraph f left anti).relabel σV σH).g.kind v with
-        | .pdfOp (.antiquark _) =>
-          (findField ((orderOneWilsonGraph f left anti).relabel σV σH) v .eikonal 0).any fun e =>
-            (eikChain (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
-              ((orderOneWilsonGraph f left anti).relabel σV σH).g.nH e).contains (σH x)
-        | _ => false) =
-      ((List.finRange (orderOneWilsonGraph f left anti).g.nV).any fun v =>
-        match (orderOneWilsonGraph f left anti).g.kind v with
-        | .pdfOp (.antiquark _) =>
-          (findField (orderOneWilsonGraph f left anti) v .eikonal 0).any fun e =>
-            (eikChain (Γ := orderOneWilsonGraph f left anti)
-              (orderOneWilsonGraph f left anti).g.nH e).contains x
-        | _ => false) := by
+  have han : ∀ x : Fin 10, wAnti ((orderOneWilsonGraph f left anti).relabel σV σH) (σH x) =
+      wAnti (orderOneWilsonGraph f left anti) x := by
     intro x
     refine any_vertices_relabel _ _ fun v => ?_
     have hs := hslot x v
@@ -339,21 +574,50 @@ theorem eikonalVertexColor_wilson_relabel (σ : Assign (orderOneWilsonGraph f le
     | pdfOp a =>
       rw [hk] at hs
       cases a with
-      | antiquark g => simp only; exact hs rfl
+      | antiquark g => exact hs rfl
       | _ => rfl
     | _ => rfl
   obtain ⟨n7, n8, -, -⟩ := eikNear_wilson f left anti
   have n7' := (eikNear_wilson_relabel (σV := σV) (σH := σH) f left anti 7).trans n7
   have n8' := (eikNear_wilson_relabel (σV := σV) (σH := σH) f left anti 8).trans n8
-  unfold eikonalVertexColor eikonalColorSlots
-  simp only [n7, n7']
-  cases left
-  · simp only [Bool.not_false, ite_true]
-    erw [hto 7, han 7]
-    split_ifs <;> simp only [hcol, hadj]
-  · simp only [Bool.not_true, Bool.false_eq_true, ite_false]
-    erw [hto 8, han 8]
-    split_ifs <;> simp only [hcol, hadj]
+  have hw : ∀ x y : Fin 10, wColor (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
+      (fun e => σ (σH.symm e)) (σH x) (σH y) (σH (9 : Fin 10)) =
+      wColor (Γ := orderOneWilsonGraph f left anti) σ x y (9 : Fin 10) := by
+    intro x y
+    unfold wColor
+    rw [hto x, han x, hcol x, hcol y, hadj 9]
+  have hite : ∀ (b b' : Bool) (x y x' y' : ℂ), b = b' → x = x' → y = y' →
+      (if b = true then x else y) = if b' = true then x' else y' := by
+    rintro b _ x y _ _ rfl rfl rfl
+    rfl
+  exact (eikonalVertexColor_eq_wColor _ _ _ _).trans ((hite _ _ _ _ _ _
+    (eikNear_wilson_relabel (σV := σV) (σH := σH) f left anti 7) (hw 7 8) (hw 8 7)).trans
+      (eikonalVertexColor_eq_wColor _ _ _ _).symm)
+
+/-- **[P4.h8.r2.h41]** Slots of the Wilson emission and of the gluon in a labelling. -/
+theorem emission_slots_relabel :
+    ((findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4))
+        .eikonal 0 = some (σH (7 : Fin 10)) ∧
+      findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4))
+        .eikonal 1 = some (σH (8 : Fin 10))) ∨
+      (findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4))
+        .eikonal 0 = some (σH (8 : Fin 10)) ∧
+      findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4))
+        .eikonal 1 = some (σH (7 : Fin 10)))) ∧
+      findField ((orderOneWilsonGraph f left anti).relabel σV σH) (σV (3 : Fin 4)) .gluon 0 =
+        some (σH (9 : Fin 10)) := by
+  obtain ⟨-, -, h3⟩ := eikonal_slots_wilson f left anti
+  have g3 : (hList (orderOneWilsonGraph f left anti) (3 : Fin 4)).filter
+      (fun h => decide ((orderOneWilsonGraph f left anti).g.field h = .gluon)) = [(9 : Fin 10)] := by
+    cases anti <;> rfl
+  have g3' := filter_relabel_single (σV := σV) (σH := σH) (fun g => decide (g = .gluon))
+    (3 : Fin 4) g3
+  refine ⟨?_, by unfold findField; exact congrArg (fun l => l[0]?) g3'⟩
+  unfold findField
+  rcases filter_relabel_pair (σV := σV) (σH := σH) (fun g => decide (g = .eikonal))
+    (3 : Fin 4) h3 with hR | hR
+  · exact Or.inl ⟨congrArg (fun l => l[0]?) hR, congrArg (fun l => l[1]?) hR⟩
+  · exact Or.inr ⟨congrArg (fun l => l[0]?) hR, congrArg (fun l => l[1]?) hR⟩
 
 /-- **[P4.h8.r2.h24]** The colour factor of [P4.h8.d2] transports along a relabelling. -/
 theorem colorFactorD_wilson_relabel (t : Term (orderOneWilsonGraph f left anti))
@@ -368,16 +632,10 @@ theorem colorFactorD_wilson_relabel (t : Term (orderOneWilsonGraph f left anti))
     intro h
     unfold pairColorFactor
     cases anti <;> fin_cases h <;> simp [FieldKind.dual] <;> split_ifs <;> simp_all [eq_comm]
-  have hcol (e : Fin 10) :
-      col3 (((orderOneWilsonGraph f left anti).relabel σV σH).g.field (σH e))
-          (σ (σH.symm (σH e))).2 =
-        col3 ((orderOneWilsonGraph f left anti).g.field e) (σ e).2 := by
-    change col3 ((orderOneWilsonGraph f left anti).g.field (σH.symm (σH e)))
-      (σ (σH.symm (σH e))).2 = _
-    rw [Equiv.symm_apply_apply]
+  obtain ⟨e1, e2, e3⟩ := eikonal_slots_wilson f left anti
   have hop : ∀ (v : Fin 4) (x y : Fin 10),
-      isPdfOp (Γ := orderOneWilsonGraph f left anti) v = true →
-      (orderOneWilsonGraph f left anti).g.kind v ≠ .target →
+      (orderOneWilsonGraph f left anti).g.kind v =
+        .pdfOp (if anti then Parton.antiquark f else Parton.quark f) →
       (hList (orderOneWilsonGraph f left anti) v).filter
         (fun h => decide ((orderOneWilsonGraph f left anti).g.field h = .eikonal)) = [x] →
       (hList (orderOneWilsonGraph f left anti) v).filter
@@ -385,62 +643,50 @@ theorem colorFactorD_wilson_relabel (t : Term (orderOneWilsonGraph f left anti))
       vertexColorFactor t' (fun e => σ (σH.symm e) :
         Assign ((orderOneWilsonGraph f left anti).relabel σV σH)) (σV v) =
       vertexColorFactor t σ v := by
-    intro v x y hv hk hx hy
+    intro v x y hk hx hy
     have hx' := filter_relabel_single (σV := σV) (σH := σH) (fun g => decide (g = .eikonal)) v hx
     have hy' := filter_relabel_single (σV := σV) (σH := σH) (fun g => g != .eikonal) v hy
-    unfold vertexColorFactor findField
-    erw [relabel_kind, isPdfOp_relabel, hx', hy']
-    rw [hx, hy, hv]
-    simp only [hk, ite_false, ite_true]
-    change (if col3 (((orderOneWilsonGraph f left anti).relabel σV σH).g.field (σH x))
-        (σ (σH.symm (σH x))).2 =
-      col3 (((orderOneWilsonGraph f left anti).relabel σV σH).g.field (σH y))
-        (σ (σH.symm (σH y))).2 then (1 : ℂ) else 0) = _
-    rw [hcol, hcol]
-    rfl
-  obtain ⟨e1, e2, e3⟩ := eikonal_slots_wilson f left anti
+    refine (vertexColorFactor_op t' _ ((relabel_kind ..).trans hk)
+      (by unfold findField; exact congrArg (fun l => l[0]?) hx') hy').trans (Eq.trans ?_
+      (vertexColorFactor_op t σ hk (by unfold findField; exact congrArg (fun l => l[0]?) hx)
+        hy).symm)
+    have h1 := (col3_relabel (σV := σV) (σH := σH) σ x).1
+    have h2 := (col3_relabel (σV := σV) (σH := σH) σ y).1
+    exact if_congr (Iff.of_eq (congrArg₂ (· = ·) h1 h2)) rfl rfl
   have hvert : ∀ v : Fin 4, vertexColorFactor t' (fun e => σ (σH.symm e) :
         Assign ((orderOneWilsonGraph f left anti).relabel σV σH)) (σV v) =
       vertexColorFactor t σ v := by
     intro v
-    fin_cases v
-    · unfold vertexColorFactor
-      erw [relabel_kind]
-      rfl
-    · exact hop 1 4 3 rfl (by simp) e1 (by
-        cases anti <;> simp (config := {decide := true}) [hList, List.finRange_succ,
-          FieldKind.dual])
-    · exact hop 2 6 5 rfl (by simp) e2 (by
-        cases anti <;> simp (config := {decide := true}) [hList, List.finRange_succ,
-          FieldKind.dual])
-    · have g3 : (hList (orderOneWilsonGraph f left anti) (3 : Fin 4)).filter
-          (fun h => decide ((orderOneWilsonGraph f left anti).g.field h = .gluon)) =
-            [(9 : Fin 10)] := by
-        cases anti <;> simp (config := {decide := true}) [hList, List.finRange_succ,
-          FieldKind.dual]
-      have g3' := filter_relabel_single (σV := σV) (σH := σH) (fun g => decide (g = .gluon))
-        (3 : Fin 4) g3
-      have hk : (orderOneWilsonGraph f left anti).g.kind (3 : Fin 4) = .eikonalG := rfl
-      have ho : isPdfOp (Γ := orderOneWilsonGraph f left anti) (3 : Fin 4) = false := rfl
+    have hv : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 := by fin_cases v <;> simp
+    rcases hv with rfl | rfl | rfl | rfl
+    · have h0 : ∀ (G : CutGraph nf) (t : Term G) (τ : Assign G) (w : Fin G.g.nV),
+          G.g.kind w = .target → vertexColorFactor t τ w = 1 := by
+        intro G t τ w hw
+        unfold vertexColorFactor
+        simp only [hw, ite_true]
+      exact (h0 _ t' _ _ (relabel_kind ..)).trans (h0 _ t σ _ rfl).symm
+    · exact hop 1 4 3 (by cases anti <;> rfl) e1 (by cases anti <;> rfl)
+    · exact hop 2 6 5 (by cases anti <;> rfl) e2 (by cases anti <;> rfl)
+    · obtain ⟨h78, h9⟩ := emission_slots_relabel (σV := σV) (σH := σH) f left anti
       have hne : eikNear (Γ := (orderOneWilsonGraph f left anti).relabel σV σH) (σH (7 : Fin 10)) ≠
           eikNear (Γ := (orderOneWilsonGraph f left anti).relabel σV σH) (σH (8 : Fin 10)) := by
         obtain ⟨n7, n8, -, -⟩ := eikNear_wilson f left anti
-        rw [eikNear_wilson_relabel, eikNear_wilson_relabel, n7, n8]
-        cases left <;> simp
+        intro h
+        have h' := ((eikNear_wilson_relabel f left anti 7).symm.trans h).trans
+          (eikNear_wilson_relabel f left anti 8)
+        rw [n7, n8] at h'
+        cases left <;> simp at h'
       have hR : vertexColorFactor t σ (3 : Fin 4) =
-          eikonalVertexColor σ (7 : Fin 10) (8 : Fin 10) (9 : Fin 10) := by
-        unfold vertexColorFactor findField
-        simp only [hk, ho, e3, g3]
-        rfl
-      change vertexColorFactor t' _ (σV (3 : Fin 4)) = vertexColorFactor t σ (3 : Fin 4)
-      rw [hR, ← eikonalVertexColor_wilson_relabel (σV := σV) (σH := σH) f left anti σ]
-      unfold vertexColorFactor findField
-      erw [relabel_kind, isPdfOp_relabel, g3']
-      rcases filter_relabel_pair (σV := σV) (σH := σH) (fun g => decide (g = .eikonal))
-        (3 : Fin 4) e3 with h | h
-      · erw [h]; rfl
-      · erw [h]
-        exact eikonalVertexColor_swap _ _ _ _ hne
+          eikonalVertexColor σ (7 : Fin 10) (8 : Fin 10) (9 : Fin 10) :=
+        vertexColorFactor_emission t σ rfl
+          (by unfold findField; exact congrArg (fun l => l[0]?) e3)
+          (by unfold findField; exact congrArg (fun l => l[1]?) e3) (by cases anti <;> rfl)
+      refine Eq.trans ?_ ((eikonalVertexColor_wilson_relabel (σV := σV) (σH := σH)
+        f left anti σ).trans hR.symm)
+      rcases h78 with ⟨a, b⟩ | ⟨a, b⟩
+      · exact vertexColorFactor_emission t' _ (relabel_kind ..) a b h9
+      · exact (vertexColorFactor_emission t' _ (relabel_kind ..) a b h9).trans
+          (eikonalVertexColor_swap _ _ _ _ hne)
   refine (colorFactorD_eq_prod t' _).trans (Eq.trans ?_ (colorFactorD_eq_prod t σ).symm)
   rw [prod_pairColorFactor_unrelabel σ hfix hpair]
   congr 1
@@ -470,19 +716,23 @@ theorem pdfThreeLegTarget_wilson_relabel :
   erw [List.all_map, List.any_map, List.any_map, List.any_map]
   refine congrArg₂ (· && ·) (congrArg₂ (· && ·) (congrArg₂ (· && ·) (congrArg₂ (· && ·) rfl ?_) ?_)
     ?_) ?_
-  · refine List.all_congr rfl fun h => ?_
-    dsimp only [Function.comp_apply]; erw [relabel_field]
-  · refine List.any_congr rfl fun h => ?_
-    dsimp only [Function.comp_apply]; erw [relabel_field]
-  · refine List.any_congr rfl fun h => ?_
-    dsimp only [Function.comp_apply]; erw [relabel_field]
-  · refine List.any_congr rfl fun h => ?_
-    dsimp only [Function.comp_apply]
-    erw [relabel_field, relabel_pair, relabel_vtx]
-    refine congrArg₂ (· && ·) rfl ?_
-    apply Bool.eq_iff_iff.mpr
-    simp only [bne_iff_ne, ne_eq]
-    exact not_congr σV.injective.eq_iff
+  · exact List.all_congr rfl fun h => congrArg (fun g : FieldKind nf =>
+      match g with | .quark _ | .antiquark _ | .gluon => true | _ => false) (relabel_field h)
+  · exact List.any_congr rfl fun h => congrArg (fun g : FieldKind nf =>
+      match g with | .quark _ => true | _ => false) (relabel_field h)
+  · exact List.any_congr rfl fun h => congrArg (fun g : FieldKind nf =>
+      match g with | .antiquark _ => true | _ => false) (relabel_field h)
+  · refine List.any_congr rfl fun h => congrArg₂ (· && ·)
+      (congrArg (fun g : FieldKind nf => g == .gluon) (relabel_field h)) ?_
+    have e : ((orderOneWilsonGraph f left anti).relabel σV σH).g.vtx
+        (((orderOneWilsonGraph f left anti).relabel σV σH).g.pair (σH h)) =
+        σV ((orderOneWilsonGraph f left anti).g.vtx
+          ((orderOneWilsonGraph f left anti).g.pair h)) :=
+      (congrArg _ (relabel_pair h)).trans (relabel_vtx _)
+    have hb : ∀ {n : ℕ} (τ : Equiv.Perm (Fin n)) (x y : Fin n), (τ x != τ y) = (x != y) := by
+      intro n τ x y
+      by_cases hxy : x = y <;> simp [hxy, τ.injective.eq_iff]
+    exact (congrArg (fun w => w != σV (0 : Fin 4)) e).trans (hb σV _ _)
 
 /-- **[P4.h8.r2.h27]** The propagator half-edge [GE.E32d] of both ends of the uncut segment. -/
 theorem eikPropagatorEnd_wilson_relabel (h : Fin 10)
@@ -494,7 +744,7 @@ theorem eikPropagatorEnd_wilson_relabel (h : Fin 10)
   obtain ⟨t1, t2⟩ := pdfThreeLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti
   have g3 : (hList (orderOneWilsonGraph f left anti) (3 : Fin 4)).filter
       (fun h => decide ((orderOneWilsonGraph f left anti).g.field h = .gluon)) = [(9 : Fin 10)] := by
-    cases anti <;> simp (config := {decide := true}) [hList, List.finRange_succ, FieldKind.dual]
+    cases anti <;> rfl
   have g3' := filter_relabel_single (σV := σV) (σH := σH) (fun g => decide (g = .gluon))
     (3 : Fin 4) g3
   have key : ∀ (G : CutGraph nf) (h near hg hT : Fin G.g.nH) (v vT : Fin G.g.nV),
@@ -528,7 +778,7 @@ theorem eikPropagatorEnd_wilson_relabel (h : Fin 10)
       (σH (2 : Fin 10)) (σV (3 : Fin 4)) (σV (0 : Fin 4)) hnear' ?_ (relabel_kind ..) ?_
       (relabel_pair ..) (relabel_vtx ..) (relabel_kind ..) t1).trans ?_
     · erw [relabel_pair, relabel_vtx, hvw]
-    · unfold findField; erw [g3']; rfl
+    · unfold findField; exact congrArg (fun l => l[0]?) g3'
     · erw [relabel_side]
       cases left <;> rfl
   · refine (key (orderOneWilsonGraph f left anti) h _ (9 : Fin 10) (2 : Fin 10) (3 : Fin 4)
@@ -542,69 +792,47 @@ theorem eikLinesD_wilson_relabel (t : Term ((orderOneWilsonGraph f left anti).re
     (H : HardSplit ((orderOneWilsonGraph f left anti).relabel σV σH)) (η : ℝ) :
     eikLinesD t H η =
       Model.SM.eikonalProp left (t.propMom (σH (wilsonPropEnd left)) H.loops).plus η := by
-  classical
-  let G := (orderOneWilsonGraph f left anti).relabel σV σH
-  let a : Fin 10 := wilsonNear left
-  let b : Fin 10 := (orderOneWilsonGraph f left anti).g.pair a
-  have hab : a ≠ b := by cases left <;> decide
-  have hpa : G.g.pair (σH a) = σH b := relabel_pair ..
-  have hpb : G.g.pair (σH b) = σH a := by
-    erw [relabel_pair]; exact congrArg σH (by cases left <;> rfl)
-  have hfa : ∀ e : Fin 10, G.g.field (σH e) = (orderOneWilsonGraph f left anti).g.field e :=
-    fun e => relabel_field ..
-  have hca : ∀ e : Fin 10, Canon.isCut G (σH e) = Canon.isCut (orderOneWilsonGraph f left anti) e :=
-    fun e => isCut_relabel ..
-  let r : Fin G.g.nH := if σH a < σH b then σH a else σH b
-  have hval : ∀ e : Fin 10, e = a ∨ e = b →
-      (if Canon.isCut G (σH e) then (1 : ℂ) else
-        Model.SM.eikonalProp (G.side (G.g.vtx (σH e))) (eikPropagatorPlus t H (σH e)) η) =
-      Model.SM.eikonalProp left (t.propMom (σH (wilsonPropEnd left)) H.loops).plus η := by
+  have hp : ∀ e : Fin 10,
+      e = wilsonNear left ∨ e = (orderOneWilsonGraph f left anti).g.pair (wilsonNear left) →
+      Model.SM.eikonalProp (((orderOneWilsonGraph f left anti).relabel σV σH).side
+          (((orderOneWilsonGraph f left anti).relabel σV σH).g.vtx (σH e)))
+          (eikPropagatorPlus t H (σH e)) η =
+        Model.SM.eikonalProp left (t.propMom (σH (wilsonPropEnd left)) H.loops).plus η := by
     intro e he
-    have hcut : Canon.isCut (orderOneWilsonGraph f left anti) e = false := by
+    have hs : ((orderOneWilsonGraph f left anti).relabel σV σH).side
+        (((orderOneWilsonGraph f left anti).relabel σV σH).g.vtx (σH e)) = left := by
+      refine (side_vtx_relabel ..).trans ?_
       rcases he with rfl | rfl <;> cases left <;> rfl
-    have hside : G.side (G.g.vtx (σH e)) = left := by
-      erw [relabel_vtx, relabel_side]
-      rcases he with rfl | rfl <;> cases left <;> rfl
-    rw [hca, hcut, hside]
-    simp only [Bool.false_eq_true, ite_false]
-    unfold eikPropagatorPlus
-    erw [(eikPropagatorEnd_wilson_relabel (σV := σV) (σH := σH) f left anti e he).1]
-  unfold eikLinesD
-  rw [Finset.prod_eq_single r]
-  · dsimp only [r]
-    split_ifs with hlt
-    · exact hval a (Or.inl rfl)
-    · exact hval b (Or.inr rfl)
-  · intro y hy hyr
+    have he' := (eikPropagatorEnd_wilson_relabel (σV := σV) (σH := σH) f left anti e he).1
+    rw [hs]
+    exact congrArg (fun h => Model.SM.eikonalProp left (t.propMom h H.loops).plus η) he'
+  refine eikLinesD_of_single t H η (a := σH (wilsonNear left))
+    (b := σH ((orderOneWilsonGraph f left anti).g.pair (wilsonNear left))) ?_ (relabel_pair _)
+    ((relabel_pair _).trans (congrArg σH ?_)) ((relabel_field _).trans ?_)
+    ((relabel_field _).trans ?_) ((isCut_relabel ..).trans ?_) ((isCut_relabel ..).trans ?_) ?_
+    (hp _ (Or.inl rfl)) (hp _ (Or.inr rfl))
+  · refine σH.injective.ne ?_
+    cases left
+    · exact (show (6 : Fin 10) ≠ 8 by decide)
+    · exact (show (4 : Fin 10) ≠ 7 by decide)
+  · exact (orderOneWilsonGraph f left anti).g.pair_invol _
+  · cases left <;> cases anti <;> rfl
+  · cases left <;> cases anti <;> rfl
+  · cases left <;> rfl
+  · cases left <;> rfl
+  · intro y hy
     obtain ⟨e, rfl⟩ := σH.surjective y
-    obtain ⟨-, hlt, hf⟩ := Finset.mem_filter.1 hy
-    erw [hfa e] at hf
-    change σH e < G.g.pair (σH e) at hlt
-    have hcl : e = a ∨ e = b ∨ Canon.isCut (orderOneWilsonGraph f left anti) e = true := by
+    have hf : (orderOneWilsonGraph f left anti).g.field e = .eikonal := (relabel_field e).symm.trans hy
+    have hcl : e = wilsonNear left ∨
+        e = (orderOneWilsonGraph f left anti).g.pair (wilsonNear left) ∨
+        Canon.isCut (orderOneWilsonGraph f left anti) e = true := by
       revert hf
-      dsimp only [a, b]
       cases left <;> cases anti <;> fin_cases e <;>
         simp (config := {decide := true}) [wilsonNear, FieldKind.dual, Canon.isCut]
-    rcases hcl with rfl | rfl | hc
-    · refine absurd ?_ hyr
-      rw [hpa] at hlt
-      exact (ite_eq_left hlt).symm
-    · refine absurd ?_ hyr
-      rw [hpb] at hlt
-      exact (ite_eq_right (not_lt.2 hlt.le)).symm
-    · rw [ite_eq_left]
-      exact (hca e).trans hc
-  · intro hr
-    refine absurd (Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_, ?_⟩) hr
-    · dsimp only [r]
-      split_ifs with hlt
-      · rw [hpa]; exact hlt
-      · rw [hpb]
-        exact lt_of_le_of_ne (not_lt.1 hlt) (σH.injective.ne hab.symm)
-    · dsimp only [r]
-      split_ifs
-      · erw [hfa a]; cases left <;> cases anti <;> rfl
-      · erw [hfa b]; cases left <;> cases anti <;> rfl
+    rcases hcl with h | h | h
+    · exact Or.inl (congrArg σH h)
+    · exact Or.inr (Or.inl (congrArg σH h))
+    · exact Or.inr (Or.inr ((isCut_relabel ..).trans h))
 
 /-- **[P4.h8.r2.d2]** Quark half-edges of the two pieces of the chain [GE.E32] of [P4.h8.d2]: from
 the target to the operator it reaches, and from the other operator back. -/
@@ -616,179 +844,97 @@ theorem pdfChain_wilson_relabel (k : Kin nf) {ξ : ℝ}
     (t : Term ((orderOneWilsonGraph f left anti).relabel σV σH)) (ht : t.kin = k)
     (hp : t.pairProj = []) :
     pdfChain t = some ([σH (wilsonChainEnds anti).1], [σH (wilsonChainEnds anti).2], 1) := by
-  let Γ := orderOneWilsonGraph f left anti
-  let G := Γ.relabel σV σH
-  let isQ : FieldKind nf → Bool := fun g => match g with | .quark _ => true | _ => false
-  let vA : Fin 4 := if anti then 2 else 1
-  let vB : Fin 4 := if anti then 1 else 2
-  have hu : ∀ v f', ((hList Γ v).filter fun h => Γ.g.field h = .quark f').length ≤ 1 := by
+  have hu : ∀ v f', ((hList (orderOneWilsonGraph f left anti) v).filter
+      fun h => (orderOneWilsonGraph f left anti).g.field h = .quark f').length ≤ 1 := by
     intro v f'
     cases anti <;> fin_cases v <;> by_cases hf : f = f' <;>
-      simp (config := {decide := true}) [Γ, hList, List.finRange_succ, FieldKind.dual, hf]
-  have hw : ∀ e : Fin 10, e = (wilsonChainEnds anti).1 ∨ e = (wilsonChainEnds anti).2 →
-      walkQuark (Γ := G) G.g.nH (σH e) = [] := by
-    intro e he
-    refine (walkQuark_unrelabel hu Γ.g.nH e).trans ?_
-    have : walkQuark (Γ := Γ) Γ.g.nH e = [] := by
-      rcases he with rfl | rfl <;> cases anti <;>
-        simp (config := {decide := true}) [Γ, wilsonChainEnds, walkQuark, nextQuark]
-    rw [this]; rfl
+      simp (config := {decide := true}) [hList, List.finRange_succ, FieldKind.dual, hf]
+  have hw : ∀ e : Fin 10, walkQuark (Γ := orderOneWilsonGraph f left anti)
+      (orderOneWilsonGraph f left anti).g.nH e = [] →
+      walkQuark (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
+        ((orderOneWilsonGraph f left anti).relabel σV σH).g.nH (σH e) = [] := fun e he =>
+    (walkQuark_unrelabel hu _ e).trans (congrArg (List.map σH) he)
   have hq : ∀ (v : Fin 4) (x : Fin 10),
-      (hList Γ v).filter (fun h => isQ (Γ.g.field h)) = [x] →
-      (hList G (σV v)).find? (fun h => match G.g.field h with | .quark _ => true | _ => false) =
-        some (σH x) := by
-    intro v x hl
-    rw [← List.head?_filter]
-    exact congrArg List.head? (filter_relabel_single (σV := σV) (σH := σH) isQ v hl)
-  have hq0 := hq 0 (wilsonChainEnds anti).1 (by
-    cases anti <;> simp (config := {decide := true}) [Γ, isQ, wilsonChainEnds, hList,
-      List.finRange_succ, FieldKind.dual])
-  have hq2 := hq vB (wilsonChainEnds anti).2 (by
-    cases anti <;> simp (config := {decide := true}) [Γ, isQ, vB, wilsonChainEnds, hList,
-      List.finRange_succ, FieldKind.dual])
-  have hv1 : G.g.vtx (G.g.pair (σH (wilsonChainEnds anti).1)) = σV vA := by
-    erw [relabel_pair, relabel_vtx]; cases anti <;> rfl
-  have hv2 : G.g.vtx (G.g.pair (σH (wilsonChainEnds anti).2)) = σV (0 : Fin 4) := by
-    erw [relabel_pair, relabel_vtx]; cases anti <;> rfl
-  have hAB : vA ≠ vB := by cases anti <;> decide
-  have hop : ∀ v : Fin 4, isPdfOp (Γ := Γ) v = true ↔ v = vA ∨ v = vB := by
-    intro v; cases anti <;> fin_cases v <;> simp (config := {decide := true}) [Γ, isPdfOp, vA, vB]
-  have hmem : ∀ y, y ∈ (List.finRange G.g.nV).filter (fun v => isPdfOp (Γ := G) v) ↔
-      y = σV vA ∨ y = σV vB := by
-    intro y
-    obtain ⟨z, rfl⟩ := σV.surjective y
-    simp only [List.mem_filter, List.mem_finRange, true_and]
-    erw [isPdfOp_relabel, hop z]
-    exact or_congr σV.injective.eq_iff.symm σV.injective.eq_iff.symm
-  have hlen : ((List.finRange G.g.nV).filter (fun v => isPdfOp (Γ := G) v)).length = 2 := by
-    have hperm : ((List.finRange G.g.nV).filter (fun v => isPdfOp (Γ := G) v)).Perm
-        [σV vA, σV vB] :=
-      (List.perm_ext_iff_of_nodup ((List.nodup_finRange _).filter _)
-        (by simpa using σV.injective.ne hAB)).2 fun y => by
-          rw [hmem]; simp
-    rw [hperm.length_eq]; rfl
-  have hfind : ((List.finRange G.g.nV).filter (fun v => isPdfOp (Γ := G) v)).find?
-      (fun v => v != σV vA) = some (σV vB) := by
-    refine find?_eq_some_of_unique ((hmem _).2 (Or.inr rfl)) ?_ ?_
-    · simpa using fun e => hAB (σV.injective e).symm
-    · intro y hy hy1
-      rcases (hmem y).1 hy with rfl | rfl
-      · simp at hy1
-      · rfl
-  have htgt : ∀ v, Γ.g.kind v = .target ↔ v = (0 : Fin 4) := by
-    intro v; fin_cases v <;> simp [Γ]
-  have hkA : G.g.kind (σV vA) = .pdfOp (if anti then Parton.antiquark f else Parton.quark f) := by
-    erw [relabel_kind]; cases anti <;> rfl
-  have hkB : G.g.kind (σV vB) = .pdfOp (if anti then Parton.antiquark f else Parton.quark f) := by
-    erw [relabel_kind]; cases anti <;> rfl
-  have hk0 : G.g.kind (σV (0 : Fin 4)) = .target := relabel_kind ..
-  have h3 := (pdfThreeLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti).1
-  have hall : (List.finRange G.g.nV).all (fun v => G.g.kind v == .target || isPdfOp (Γ := G) v ||
-      G.g.kind v == .eikonalG) = true := by
-    rw [List.all_eq_true]
-    intro y _
-    obtain ⟨z, rfl⟩ := σV.surjective y
-    erw [relabel_kind, isPdfOp_relabel]
-    fin_cases z <;> rfl
-  unfold pdfChain
-  simp only [ht, hk]
-  rw [show ((List.finRange G.g.nV).find? fun v => G.g.kind v == .target) = some (σV (0 : Fin 4)) from
-    findTarget_relabel htgt]
-  have hsgn : (match (if anti then Parton.antiquark f else Parton.quark f : Parton nf) with
-      | .quark _ => some (1 : ℂ) | .antiquark _ => some antiquarkOpSign | .gluon => none) =
-      some 1 := by cases anti <;> rfl
-  simp only [hsgn]
-  erw [hq0]
-  simp only [hw _ (Or.inl rfl)]
-  erw [hv1, hfind]
-  simp only
-  erw [hq2]
-  simp only [hw _ (Or.inr rfl), List.tail_cons, List.append_nil, List.any_nil, Bool.false_and,
-    Bool.or_false]
-  refine ite_eq_left ?_
-  erw [hv2, hkA, hkB, hk0, h3, hlen, hall]
-  simp [hp]
+      (hList (orderOneWilsonGraph f left anti) v).filter (fun h =>
+        match (orderOneWilsonGraph f left anti).g.field h with | .quark _ => true | _ => false) =
+          [x] →
+      (hList ((orderOneWilsonGraph f left anti).relabel σV σH) (σV v)).filter (fun h =>
+        match ((orderOneWilsonGraph f left anti).relabel σV σH).g.field h with
+        | .quark _ => true | _ => false) = [σH x] := fun v x hl =>
+    filter_relabel_single (σV := σV) (σH := σH)
+      (fun g : FieldKind nf => match g with | .quark _ => true | _ => false) v hl
+  have hvp : ∀ e : Fin 10, ((orderOneWilsonGraph f left anti).relabel σV σH).g.vtx
+      (((orderOneWilsonGraph f left anti).relabel σV σH).g.pair (σH e)) =
+      σV ((orderOneWilsonGraph f left anti).g.vtx ((orderOneWilsonGraph f left anti).g.pair e)) :=
+    fun e => (congrArg _ (relabel_pair e)).trans (relabel_vtx _)
+  refine pdfChain_of_direct t (a := if anti then Parton.antiquark f else Parton.quark f) (ξ := ξ)
+    (vT := σV (0 : Fin 4)) (vA := σV (if anti then (2 : Fin 4) else (1 : Fin 4)))
+    (vB := σV (if anti then (1 : Fin 4) else (2 : Fin 4))) (by rw [ht]; exact hk)
+    (by cases anti <;> simp) hp ?_
+    (pdfThreeLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti).1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    ?_ ?_ ?_
+  · intro y
+    obtain ⟨v, rfl⟩ := σV.surjective y
+    refine Iff.trans (Iff.of_eq (congrArg (· = VertexKind.target) (relabel_kind v))) ?_
+    refine Iff.trans ?_ σV.injective.eq_iff.symm
+    fin_cases v <;> simp
+  · intro y
+    obtain ⟨v, rfl⟩ := σV.surjective y
+    refine Iff.trans (Iff.of_eq (congrArg (· = true) (isPdfOp_relabel v))) ?_
+    refine Iff.trans ?_ (or_congr σV.injective.eq_iff.symm σV.injective.eq_iff.symm)
+    cases anti <;> fin_cases v <;> simp (config := {decide := true}) [isPdfOp]
+  · refine σV.injective.ne ?_
+    cases anti
+    · exact (show (1 : Fin 4) ≠ 2 by decide)
+    · exact (show (2 : Fin 4) ≠ 1 by decide)
+  · exact (relabel_kind _).trans (by cases anti <;> rfl)
+  · exact (relabel_kind _).trans (by cases anti <;> rfl)
+  · exact hq 0 _ (by cases anti <;> rfl)
+  · exact hq _ _ (by cases anti <;> rfl)
+  · exact hw _ (by cases anti <;> rfl)
+  · exact hw _ (by cases anti <;> rfl)
+  · exact (hvp _).trans (congrArg σV (by cases anti <;> rfl))
+  · exact (hvp _).trans (congrArg σV (by cases anti <;> rfl))
+  · intro y
+    obtain ⟨v, rfl⟩ := σV.surjective y
+    have h : (orderOneWilsonGraph f left anti).g.kind v = .target ∨
+        isPdfOp (Γ := orderOneWilsonGraph f left anti) v = true ∨
+        (orderOneWilsonGraph f left anti).g.kind v = .eikonalG := by
+      fin_cases v
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inl rfl)
+      · exact Or.inr (Or.inr rfl)
+    rcases h with h | h | h
+    · exact Or.inl ((relabel_kind v).trans h)
+    · exact Or.inr (Or.inl ((isPdfOp_relabel v).trans h))
+    · exact Or.inr (Or.inr ((relabel_kind v).trans h))
 
-/-- **[P4.h8.r2.d3]** Chain matrix of [P4.h8.d2] with target gluon slot `μ`: target lines, the
-operator junction and the eikonal vertex. -/
-noncomputable def wilsonChainMat {Γ : CutGraph nf} (H : HardSplit Γ) (d : ℂ) (left : Bool)
-    (μ : Fin 4) (lA lB : List (Chain.FTerm (Fin 4 → ℂ))) : Matrix (Fin 4) (Fin 4) ℂ :=
-  flatMatD H d (fsmul (1 * (Chain.sideConj left (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
-      ndotLine [(1, [Chain.Atom.vec (Chain.basisSlot μ)])]))
-    ([lB, pdfJunction 1, lA].foldr fmul fone))
+/-- **[P4.h8.r2.h42]** The only gluon of [P4.h8.d2] joins the target to the emission. -/
+theorem oneTargetGluon_wilson :
+    OneTargetGluon (orderOneWilsonGraph f left anti) (2 : Fin 10) (9 : Fin 10) where
+  pair_T := rfl
+  pair_H := rfl
+  ne := (show (2 : Fin 10) ≠ 9 by decide)
+  gluon h := by cases anti <;> fin_cases h <;> simp [FieldKind.dual]
+  target := rfl
+  off_target := by simp
 
-/-- **[P4.h8.r2.h30]** The chain matrix [GE.E26a] of a labelling of [P4.h8.d2]. -/
-theorem pdfTargetMatD_wilson_relabel (t : Term ((orderOneWilsonGraph f left anti).relabel σV σH))
-    (H : HardSplit ((orderOneWilsonGraph f left anti).relabel σV σH)) (η : ℝ) (d : ℂ)
-    (a b : Fin 10) (μT : Fin 10 → Fin 4) :
-    pdfTargetMatD t H η d [σH a] [σH b] 1 μT =
-      wilsonChainMat H d left (μT (σH (2 : Fin 10))) (quarkLineD t H η (σH a))
-        (quarkLineD t H η (σH b)) := by
-  let Γ := orderOneWilsonGraph f left anti
-  let G := Γ.relabel σV σH
-  have h1 : OneTargetGluon Γ (2 : Fin 10) (9 : Fin 10) :=
-    { pair_T := rfl
-      pair_H := rfl
-      ne := by decide
-      gluon := fun h => by cases anti <;> fin_cases h <;> simp [Γ, FieldKind.dual]
-      target := rfl
-      off_target := by simp [Γ] }
-  have h1' := h1.relabel σV σH
-  let e : GEnd := .lin [(1, [Chain.Atom.vec (Chain.basisSlot (μT (σH (2 : Fin 10))))])]
-  have hent : ∀ r : Fin G.g.nH, r = σH (2 : Fin 10) ∨ r = σH (9 : Fin 10) →
-      tgtGluonEntry (Γ := G) μT r = (r, (1, e, e)) := by
-    rintro r (rfl | rfl)
-    · unfold tgtGluonEntry
-      have : (G.g.kind (G.g.vtx (σH (2 : Fin 10))) == VertexKind.target) = true := by
-        rw [h1'.target]; rfl
-      simp only [this, ite_true]; rfl
-    · unfold tgtGluonEntry
-      have : (G.g.kind (G.g.vtx (σH (9 : Fin 10))) == VertexKind.target) = false := by
-        simpa using h1'.off_target
-      simp only [this, Bool.false_eq_true, ite_false]
-      erw [h1'.pair_H]
-  have hv : (List.finRange G.g.nV).filter (fun v => G.g.kind v == .eikonalG) = [σV (3 : Fin 4)] := by
-    refine filter_eq_singleton_of_unique (List.nodup_finRange _) (List.mem_finRange _) ?_ ?_
-    · erw [relabel_kind]; rfl
-    · intro y _ hy
-      obtain ⟨z, rfl⟩ := σV.surjective y
-      erw [relabel_kind] at hy
-      revert hy
-      fin_cases z <;> simp
-  have g3 : (hList Γ (3 : Fin 4)).filter
-      (fun h => decide (Γ.g.field h = .gluon)) = [(9 : Fin 10)] := by
-    cases anti <;> simp (config := {decide := true}) [Γ, hList, List.finRange_succ, FieldKind.dual]
-  have g3' := filter_relabel_single (σV := σV) (σH := σH) (fun g => decide (g = .gluon))
-    (3 : Fin 4) g3
-  have heik : ∀ r : Fin G.g.nH, r = σH (2 : Fin 10) ∨ r = σH (9 : Fin 10) →
-      eikVertexD (Γ := G) [(r, (1, e, e))] (σV (3 : Fin 4)) =
-        Chain.sideConj left (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
-          ndotLine [(1, [Chain.Atom.vec (Chain.basisSlot (μT (σH (2 : Fin 10))))])] := by
-    intro r hr
-    unfold eikVertexD findField
-    erw [g3', relabel_side]
-    have hf : (r == σH (9 : Fin 10) || G.g.pair r == σH (9 : Fin 10)) = true := by
-      rcases hr with rfl | rfl
-      · erw [h1'.pair_T]; simp
-      · simp
-    simp only [List.getElem?_cons_zero, List.find?_cons, hf, ite_self]
-    rfl
-  let r : Fin G.g.nH := if σH (2 : Fin 10) < σH (9 : Fin 10) then σH (2 : Fin 10) else σH (9 : Fin 10)
-  have hr : r = σH (2 : Fin 10) ∨ r = σH (9 : Fin 10) := by
-    dsimp only [r]; split_ifs <;> simp
-  have hT : tgtGluonReps (Γ := G) = [r] := (tgtGluonReps_of_one h1').1
-  have hI : innerGluonReps (Γ := G) = [] := (tgtGluonReps_of_one h1').2
-  unfold pdfTargetMatD wilsonChainMat
-  refine congrArg (flatMatD H d) ?_
-  erw [hT, hI]
-  simp only [List.map_nil, List.map_cons, List.sections, List.flatMap_cons, List.flatMap_nil,
-    List.append_nil, List.nil_append]
-  erw [hent r hr]
-  unfold pdfLineD
-  erw [hv]
-  simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one]
-  erw [heik r hr]
-  simp [chainElemsD]
+/-- **[P4.h8.r2.h43]** The only Wilson emission of a labelling of [P4.h8.d2]. -/
+theorem emission_filter_relabel :
+    (List.finRange ((orderOneWilsonGraph f left anti).relabel σV σH).g.nV).filter
+      (fun v => ((orderOneWilsonGraph f left anti).relabel σV σH).g.kind v == .eikonalG) =
+        [σV (3 : Fin 4)] := by
+  refine filter_eq_singleton_of_unique (List.nodup_finRange _) (List.mem_finRange _) ?_ ?_
+  · exact congrArg (fun κ : VertexKind nf => κ == .eikonalG)
+      (relabel_kind (Γ := orderOneWilsonGraph f left anti) (σV := σV) (σH := σH) (3 : Fin 4))
+  · intro y _ hy
+    obtain ⟨v, rfl⟩ := σV.surjective y
+    have h := (congrArg (fun κ : VertexKind nf => κ == .eikonalG)
+      (relabel_kind (Γ := orderOneWilsonGraph f left anti) (σV := σV) (σH := σH) v)).symm.trans hy
+    refine congrArg σV ?_
+    revert h
+    fin_cases v <;> simp
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.r2.h31]** The pre-integrand [GE.E26a] of a labelling of [P4.h8.d2] in terms of the
@@ -834,7 +980,7 @@ theorem pdfPreIntegrandD_wilson_relabel_eq (k : Kin nf) {ξ : ℝ}
       erw [relabel_vtx, relabel_kind, relabel_pair, relabel_vtx, relabel_kind]
       rcases he with rfl | rfl <;> cases anti <;> rfl
     simp only
-    erw [ite_eq_left htg]
+    rw [ite_eq_left htg]
     rfl
   have hpm : (Term.base k R).propMom (σH (wilsonPropEnd left)) L =
       lineMomentum R k.q (σH (wilsonPropEnd left)) L := by
@@ -847,8 +993,14 @@ theorem pdfPreIntegrandD_wilson_relabel_eq (k : Kin nf) {ξ : ℝ}
   erw [eikLinesD_wilson_relabel, hpm]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => congrArg₂ (· * ·) rfl ?_)
   refine congrFun (congrFun ?_ _) _
-  erw [pdfTargetMatD_wilson_relabel f left anti (Term.base k R) ⟨0, L, 0, true⟩ η d
-    (wilsonChainEnds anti).1 (wilsonChainEnds anti).2, hql _ (Or.inl rfl), hql _ (Or.inr rfl)]
+  refine (pdfTargetMatD_of_one (Term.base k R) ⟨0, L, 0, true⟩ η d
+    ((oneTargetGluon_wilson f left anti).relabel σV σH)
+    (emission_filter_relabel (σV := σV) (σH := σH) f left anti)
+    (emission_slots_relabel (σV := σV) (σH := σH) f left anti).2 _ _ _).trans ?_
+  have hsd : ((orderOneWilsonGraph f left anti).relabel σV σH).side (σV (3 : Fin 4)) = left :=
+    (relabel_side ..).trans (by cases left <;> rfl)
+  rw [hsd]
+  exact congrArg₂ (wilsonChainMat _ d left _) (hql _ (Or.inl rfl)) (hql _ (Or.inr rfl))
 
 /-- **[P4.h8.r2.h32]** No labelling of [P4.h8.d2] has a closed fermion loop. -/
 theorem closedFermionLoops_wilson_relabel :
@@ -900,13 +1052,28 @@ theorem preIntegrandD_wilson_relabel (k : Kin nf) {ξ : ℝ}
       ∀ b ∈ hList (orderOneWilsonGraph f left anti) (0 : Fin 4),
       targetLegOrderKey (Γ := orderOneWilsonGraph f left anti) a =
         targetLegOrderKey (Γ := orderOneWilsonGraph f left anti) b → a = b := by
-    intro a ha b hb hab
-    have hva : (orderOneWilsonGraph f left anti).g.vtx a = (0 : Fin 4) := by simpa [hList] using ha
-    have hvb : (orderOneWilsonGraph f left anti).g.vtx b = (0 : Fin 4) := by simpa [hList] using hb
+    have hmem : ∀ a ∈ hList (orderOneWilsonGraph f left anti) (0 : Fin 4),
+        a = (0 : Fin 10) ∨ a = (1 : Fin 10) ∨ a = (2 : Fin 10) := by
+      intro a ha
+      have hva : (orderOneWilsonGraph f left anti).g.vtx a = (0 : Fin 4) := by simpa [hList] using ha
+      revert hva
+      clear ha
+      fin_cases a <;> simp
+    have k0 : targetLegOrderKey (Γ := orderOneWilsonGraph f left anti) (0 : Fin 10) =
+        if anti then 0 + (nf + f.val) else 0 + f.val := by cases left <;> cases anti <;> rfl
+    have k1 : targetLegOrderKey (Γ := orderOneWilsonGraph f left anti) (1 : Fin 10) =
+        2 * nf + 4 + if anti then f.val else nf + f.val := by cases left <;> cases anti <;> rfl
+    have k2 : targetLegOrderKey (Γ := orderOneWilsonGraph f left anti) (2 : Fin 10) =
+        (if left then 0 else 2 * nf + 4) + 2 * nf := by cases left <;> cases anti <;> rfl
     have hf2 := f.isLt
-    revert ha hb hab hva hvb
-    cases left <;> cases anti <;> fin_cases a <;> fin_cases b <;>
-      simp [targetLegOrderKey, FieldKind.dual] <;> omega
+    intro a ha b hb hab
+    rcases hmem a ha with rfl | rfl | rfl <;> rcases hmem b hb with rfl | rfl | rfl <;>
+      first
+      | rfl
+      | (exfalso
+         simp only [k0, k1, k2] at hab
+         cases left <;> cases anti <;>
+           simp only [ite_true, ite_false, Bool.false_eq_true] at hab <;> omega)
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
   refine congrArg₂ (· * ·) (congrArg₂ (· * ·) ?_ ?_) ?_
   · exact colorFactorD_wilson_relabel f left anti (Term.base k R.unrelabel) (Term.base k R) σ
