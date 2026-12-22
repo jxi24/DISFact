@@ -68,3 +68,5 @@ See the last section for the status of each lemma.
 - Not in Lean: boundedness of the real + virtual sum near `l_T = z p_T` (script only), hence H5 `integrable` for the struck graph.
 - `UVCancel.lean`, `UVCancelNonCt.lean` (not edited here, B62 owner): `termEvalDBare_of_preIntegrandD_eq_zero` must ask `h0` for every `withRes`,
   and [R.15a.3.p3.h2] has `struckUVValueD D u ε` in place of `0` on on-shell insertions. Neither has users yet.
+- [P4.h7], [P4.h8] helpers (not edited here either): `termEvalD_eq_zero_of_breakpoints` needs `t.kin.pdf.isSome`; `bornHandbag_pairHardMatD`,
+  `bornHandbag_preIntegrandPPT`, `bornHandbag_preIntegrandPPT_density` need `t.res e = none`, `u.res e = none` (`rfl` at every caller).
