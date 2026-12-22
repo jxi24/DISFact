@@ -1625,6 +1625,14 @@ R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_le_one | UVCatEarsCtFGHintMaj.lean:220 |
 R.15a.3.E.h2w71 | DISFact.CtGraphs.le_loopMaj | UVCatEarsCtFGHintMaj.lean:226 | Pointwise bound by the majorant
 R.15a.3.E.h2w72 | DISFact.CtGraphs.legW_lc | UVCatEarsCtFGHintMaj.lean:259 | Light-cone form of the leg weight
 R.15a.3.E.h2w72 | DISFact.CtGraphs.integrable_loopMaj_two | UVCatEarsCtFGHintMaj.lean:266 | Two-loop majorant
+R.15a.3.E.h2w73 | DISFact.CtGraphs.aestronglyMeasurable_amp_comp | UVCatEarsCtFGHintMeas.lean:25 | Measurability of the target amplitude along a map `g` with continuous compone...
+R.15a.3.E.h2w74 | DISFact.CtGraphs.twoLoopLeg | UVCatEarsCtFGHintMeas.lean:145 | The four target legs of two loops `z = (z₁, z₂)` with external shifts `y`, `y'`
+R.15a.3.E.h2w74 | DISFact.CtGraphs.loopMaj_nonneg | UVCatEarsCtFGHintMeas.lean:149 | The one-loop majorant is nonnegative
+R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_fst_fst_ne | UVCatEarsCtFGHintMeas.lean:156 | The plus component of one loop's momentum avoids any value a.e
+R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_snd_fst_ne | UVCatEarsCtFGHintMeas.lean:165 | The same for the second loop
+R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_twoLoopLeg_ne | UVCatEarsCtFGHintMeas.lean:174 | Each of the four legs has plus component `≠ b` a.e
+R.15a.3.E.h2w74 | DISFact.CtGraphs.div_abs_div_rpow | UVCatEarsCtFGHintMeas.lean:185 | `w / |a/P|^{1−η} = P^{1−η} |a|^{η−1} w` for `a ≠ 0`, `P > 0`
+R.15a.3.E.h2w74 | DISFact.CtGraphs.integrable_amp_twoLoop | UVCatEarsCtFGHintMeas.lean:197 | Integrability of a two-loop four-leg target amplitude ([H3] `decay` at `N = 4...
 R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsCtFGNull.lean:21 | Affine hyperplanes are Haar-null
 R.15a.3.E.h2w39 | DISFact.CtGraphs.ae_dot_lineMom_ne_zero | UVCatEarsCtFGNull.lean:37 | The squared momentum of a line linear in `(ℓ⁺, m, ℓ_T)` with a nonzero loop c...
 R.15a.3.E.h2w40 | DISFact.CtGraphs.hardMap_fst_of_nil | UVCatEarsCtFGNull.lean:80 | Hard map without cut lines
