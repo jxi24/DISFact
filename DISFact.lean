@@ -108,6 +108,7 @@ import DISFact.Graphs.TargetGluonD
 import DISFact.Graphs.MultiChainD
 import DISFact.Graphs.MultiChainDExamples
 import DISFact.Graphs.PairChainD
+import DISFact.Graphs.GggChainDCheck
 import DISFact.Graphs.PairChainDExamples
 import DISFact.Graphs.PairChainNest
 import DISFact.Graphs.PairChainNestExamples

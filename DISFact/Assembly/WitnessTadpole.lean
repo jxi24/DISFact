@@ -7,10 +7,12 @@ import DISFact.Graphs.OpenTasks
 
 Step (a') of the order-two quark case of the witness `dimReg` clause (B77 (C), B61 Resume).
 
-* The `d`-dimensional colour factor [GE.E25] is `0` on every graph with a three-gluon vertex
-  (as for ghost vertices, [GE.CZ2.h1]): `lineRule` has no entry for `.ggg`. So the pre-integrand
-  [GE.E26] of a DIS term of such a graph is `0`, and with the radial functional so is its bare
-  dim-reg value ([R.15c.1.h60]).
+* A DIS term of a graph with a three-gluon or ghost vertex and no gluon half-edge paired with the
+  target (quark-like target legs) is outside every chain scope of [GE.E26], including the
+  target-fed `ggg` scope [GE.E24g1] of B85 (A). So its pre-integrand [GE.E26] is `0`, and with the
+  radial functional so is its bare dim-reg value ([R.15c.1.h60]). (Before B85 (A) this also
+  followed from a zero colour factor; since B85 (A) the `ggg` colour is `f^{abc}`, [N.R3c], and
+  the tadpole colour sum `f^{abb} = 0` is used on the four-dimensional side only.)
 * A supported term of a graph with a `ggg` or ghost vertex (any `uvSub` entries) has
   `termEvalD − termUVValueD = 0`; with a vanishing four-dimensional pre-integrand its [GE.14]
   value is `0` as well, and the witness clause holds for the graph.
@@ -25,15 +27,6 @@ open Filter MeasureTheory Set Topology
 namespace GE
 
 variable {nf : ℕ} {Γ : CutGraph nf}
-
-/-- **[P5.V.d2]** The colour factor [GE.E25] of an index assignment vanishes when the graph has
-a three-gluon vertex: `lineRule` [N.R2] has no entry for `.ggg` (as [GE.CZ2.h1] for ghosts). -/
-theorem colorFactorD_eq_zero_of_ggg (t : Term Γ) (v : Fin Γ.g.nV)
-    (hv : Γ.g.kind v = .ggg) (σ : Assign Γ) : colorFactorD t σ = 0 := by
-  unfold colorFactorD
-  refine mul_eq_zero_of_left (Finset.prod_eq_zero (Finset.mem_univ v) ?_) _
-  have hp : isPdfOp v = false := by simp [isPdfOp, hv]
-  simp [hv, hp, Model.SM.slotKinds, Model.SM.lineRule]
 
 /-- **[P5.V.d2]** A term whose graph has a three-gluon vertex is outside the chain scope
 [GE.E24]. -/
@@ -78,14 +71,17 @@ theorem pairChain_eq_none_of_ggg (t : Term Γ) (v : Fin Γ.g.nV)
   · rw [hc]
 
 /-- **[P5.V.d2]** The `d`-dimensional pre-integrand [GE.E26] of a DIS term whose graph has a
-three-gluon or ghost vertex is `0`. -/
+three-gluon or ghost vertex and no gluon half-edge paired with the target is `0` (B85 (A): with a
+target-fed `ggg` vertex [GE.E24g1] it is not). -/
 theorem preIntegrandD_eq_zero_of_gluonic (t : Term Γ) (hpdf : t.kin.pdf = none)
     (v : Fin Γ.g.nV) (hv : Γ.g.kind v = .ggg ∨ Γ.g.kind v = .ghost)
+    (hfed : ∀ h, Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target → Γ.g.field h ≠ .gluon)
     (H : HardSplit Γ) (η : ℝ) (d : ℂ) : preIntegrandD t H η d = 0 := by
   rcases hv with hv | hv
   · rw [preIntegrandD_eq_preIntegrandMCD t hpdf (openChain_eq_none_of_ggg t v hv)]
     simp [preIntegrandMCD, openChains_eq_none_of_ggg t v hv,
-      preIntegrandPPD_of_pairChain_none t (pairChain_eq_none_of_ggg t v hv)]
+      preIntegrandPPD_of_pairChain_none t (pairChain_eq_none_of_ggg t v hv)
+        (openChainG_eq_none_of_noFed t hfed)]
   · rw [preIntegrandD_eq_preIntegrandMCD t hpdf (openChain_eq_none_of_ghost t v hv)]
     exact preIntegrandMCD_eq_zero_of_ghost t v hv H η d
 
@@ -335,7 +331,8 @@ The `uvSub` entries contribute `0` as well: their input [GE.E30a] is built from 
 `d`-dimensional pre-integrand.
 PDF, PDF-counterterm and counterterm-graph terms give `0` by the definition of [R.15a.d1b]. -/
 theorem termEvalD_sub_termUVValueD_eq_zero_of_gluonic {Γ : CutGraph th.nf} (t : GE.Term Γ)
-    (v : Fin Γ.g.nV) (hv : Γ.g.kind v = .ggg ∨ Γ.g.kind v = .ghost) (ε : ℂ) :
+    (v : Fin Γ.g.nV) (hv : Γ.g.kind v = .ggg ∨ Γ.g.kind v = .ghost)
+    (hfed : ∀ h, Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target → Γ.g.field h ≠ .gluon) (ε : ℂ) :
     GE.termEvalD radialDimReg t ε - termUVValueD (th := th) radialDimReg t ε = 0 := by
   by_cases h1 : (t.pdfCt.isSome || t.kin.pdf.isSome || GE.hasCt (Γ := Γ)) = true
   · simp only [termUVValueD, h1, if_true, sub_self]
@@ -346,10 +343,10 @@ theorem termEvalD_sub_termUVValueD_eq_zero_of_gluonic {Γ : CutGraph th.nf} (t :
     obtain ⟨⟨hpc, hpdf⟩, hct⟩ := h1'
     have hU : termUVValueD (th := th) radialDimReg t ε = 0 := by
       simp [termUVValueD, hpc, hpdf, hct, uvSubValueD_radial_eq_zero_of_preIntegrandD t
-        (fun H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv H η d)]
+        (fun H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv hfed H η d)]
     rw [hU, sub_zero, GE.termEvalD_of_pdfCt_none _ _ hpc]
     exact GE.termEvalDBare_radial_eq_zero t
-      (fun H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv H η d) ε
+      (fun H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv hfed H η d) ε
 
 /-- **[P5.V.d2]** The witness clause for one forward graph when every supported term of every
 cut has vanishing UV-subtracted dim-reg value and vanishing four-dimensional value. -/
@@ -401,15 +398,16 @@ theorem dimRegContinuity_spacelikeWitness_of_gluonic
     (ren : MSbarScheme th radialDimReg) (f : Fin th.nf) (k : ℕ)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (μr : ℝ) (G : FGraph th.nf)
     (v : Fin G.nV) (hv : G.kind v = .ggg ∨ G.kind v = .ghost)
+    (hfed : ∀ h, G.kind (G.vtx (G.pair h)) = .target → G.field h ≠ .gluon)
     (h4 : ∀ (s : Fin G.nV → Bool) (Q : ℝ),
       ∀ t ∈ spacelikeWitnessSupportedTerms f
         (regionRemainderExpr th ren.ct (spacelikeQuarkTarget th.nf f) ⟨G, s⟩ i x Q μr),
         ∀ L η, GE.preIntegrand t L η = 0) :
     DimRegContinuityAt ren (spacelikeQuarkTarget th.nf f) k i x μr G :=
   dimRegContinuity_spacelikeWitness_of_terms_zero ren f k i x μr G fun s Q t ht =>
-    ⟨termEvalD_sub_termUVValueD_eq_zero_of_gluonic t v hv,
+    ⟨termEvalD_sub_termUVValueD_eq_zero_of_gluonic t v hv hfed,
       GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD t (h4 s Q t ht)
-        fun hpdf H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv H η d⟩
+        fun hpdf H η d => GE.preIntegrandD_eq_zero_of_gluonic t hpdf v hv hfed H η d⟩
 
 /-- **[P5.V.d2]** The witness clause for an order-two tadpole graph: the `g_s`-carrying vertices
 are a quark-gluon vertex `v` and a three-gluon or ghost vertex `u` (`tadpole_structure` gives the
@@ -431,7 +429,12 @@ theorem dimRegContinuity_spacelikeWitness_of_tadpole
     DimRegContinuityAt ren (spacelikeQuarkTarget th.nf f) k i x μr G := by
   obtain ⟨kk, g, hk, hpk, hall, hkf, hsome⟩ :=
     GE.tadpole_structure (Γ := ⟨G, s₀⟩) hD hct htq hvu hv hu hrest
-  exact dimRegContinuity_spacelikeWitness_of_gluonic ren f k i x μr G u hu
+  have hfed : ∀ h, G.kind (G.vtx (G.pair h)) = .target → G.field h ≠ .gluon := fun h hT hg => by
+    obtain ⟨f'', hq⟩ := htq _ hT
+    have hd : G.field (G.pair h) = (G.field h).dual := hD.wf.dual h
+    rw [hg] at hd
+    rcases hq with hq | hq <;> rw [hq] at hd <;> simp [FieldKind.dual] at hd
+  exact dimRegContinuity_spacelikeWitness_of_gluonic ren f k i x μr G u hu hfed
     fun s Q t ht L η => GE.preIntegrand_eq_zero_of_selfLoop (Γ := ⟨G, s⟩) hD.wf t u hu hsome kk g
       hk hpk hall hkf ⟨hpe s Q t ht kk hk, hpe s Q t ht _ hpk⟩ L η
 

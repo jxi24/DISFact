@@ -152,6 +152,10 @@ noncomputable def vertexColor (t : Term Γ) (σ : Assign Γ) (v : Fin Γ.g.nV) :
           zero zero 0, he 1, he 0 with
       | some (_, colF), some hOut, some hIn =>
         colF a (col3 (Γ.g.field hOut) (σ hOut).2) (col3 (Γ.g.field hIn) (σ hIn).2)
+      | none, _, _ =>
+        match Model.SM.bosonColor (Γ.g.kind v) with
+        | some c => c a
+        | none => 0
       | _, _, _ => 0
 
 /-- **[R.15c.1.h138] Colour part of a line factor:** the line `δ` of the colour factor

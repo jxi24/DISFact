@@ -3251,7 +3251,11 @@ noncomputable def pdfTargetMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d :
 /-- **[GE.E25] Colour factor** of an index assignment (colour part only): the colour matrices of
 the vertices from `lineRule` (row = outgoing quark), and `δ`s along quark, gluon, ghost and eikonal lines.
 PDF graphs (Q7, as in [GE.E9]): an operator vertex gives the `δ` between its parton and its Wilson
-line, and a Wilson emission uses the quark colour flow [GE.E9e]. -/
+line, and a Wilson emission uses the quark colour flow [GE.E9e].
+
+Old → new (B85 option (A), project lead 2026-12-21): a vertex without a fermion-line rule gets the
+colour part [N.R3c] of its bosonic rule (`ggg`: `f^{abc}` on the slot labels; old `0`); ghost and
+`gggg` vertices stay `0`. -/
 noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
   let th : QCDTheory := ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
   let zero : ℕ → (Fin 4 → ℂ) := fun _ => 0
@@ -3279,6 +3283,10 @@ noncomputable def colorFactorD (t : Term Γ) (σ : Assign Γ) : ℂ :=
           zero zero 0, he 1, he 0 with
       | some (_, colF), some hOut, some hIn =>
         colF a (col3 (Γ.g.field hOut) (σ hOut).2) (col3 (Γ.g.field hIn) (σ hIn).2)
+      | none, _, _ =>
+        match Model.SM.bosonColor (Γ.g.kind v) with
+        | some c => c a
+        | none => 0
       | _, _, _ => 0) *
   ∏ h ∈ Finset.univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h),
     match Γ.g.field h with
@@ -3685,6 +3693,148 @@ noncomputable def preIntegrandPPN (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d
         colorFactorD t σ * targetFactor tE σ H.loops vT * ((-ab.1) * amp .metric + ab.2 * amp .momenta)
   | _, _, _ => 0
 
+/-! ### Target-fed three-gluon vertices off the chain (B85 (A), project lead 2026-12-21) -/
+
+/-- **[GE.E24g1] A target-fed three-gluon vertex**: a `ggg` vertex with three gluon half-edges, two of
+them paired with the target and the others paired with a vertex satisfying `onChain`. -/
+def gggTargetFed (onChain : Fin Γ.g.nV → Bool) (v : Fin Γ.g.nV) : Bool :=
+  Γ.g.kind v == .ggg && (hList Γ v).length == 3 &&
+    ((hList Γ v).filter fun h => Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target).length == 2 &&
+    (hList Γ v).all fun h => Γ.g.field h == .gluon &&
+      (Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target || onChain (Γ.g.vtx (Γ.g.pair h)))
+
+/-- **[GE.E24g1] The open quark chain of a DIS term with target-fed three-gluon vertices** (B85 (A)):
+as [GE.E24], except that a non-target vertex off the chain may also be a target-fed `ggg` vertex
+(`gggTargetFed`), and at least one such vertex exists (`none` otherwise; those terms are in the
+scope of [GE.E24] or outside both). -/
+def openChainG (t : Term Γ) : Option (List (Fin Γ.g.nH)) :=
+  match (List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target with
+  | none => none
+  | some vT =>
+    match (hList Γ vT).find? (fun h =>
+        (match Γ.g.field h with | .quark _ => true | _ => false)) with
+    | none => none
+    | some h0 =>
+      let hs := h0 :: walkQuark Γ.g.nH h0
+      let onChain : Fin Γ.g.nV → Bool := fun v => hs.tail.any fun h => Γ.g.vtx h == v
+      let okKind : Fin Γ.g.nV → Bool := fun v =>
+        match Γ.g.kind v with
+        | .qqg _ | .current _ | .ctQuark _ _ | .ctCurrent _ _ => true
+        | _ => false
+      if (((hList Γ vT).filter fun h =>
+              match Γ.g.field h with | .quark _ | .antiquark _ => true | _ => false).length == 2 &&
+            (hList Γ vT).all fun h =>
+              match Γ.g.field h with
+              | .quark _ | .antiquark _ => true
+              | .gluon => !(Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target)
+              | _ => false) && t.pairProj.isEmpty && t.kin.pdf.isNone &&
+          (match hs.getLast? with
+            | some hk => Γ.g.kind (Γ.g.vtx (Γ.g.pair hk)) == .target
+            | none => false) &&
+          (List.finRange Γ.g.nV).any (fun v => Γ.g.kind v == .ggg) &&
+          (List.finRange Γ.g.nV).all (fun v => Γ.g.kind v == .target || (onChain v && okKind v) ||
+            gggTargetFed onChain v)
+      then some hs else none
+
+/-- **[GE.E24g2] Lorentz part of a three-gluon vertex** `v` (B85 (A)): the UFO `GC_10 · VVV1` of
+`V_36` (its colour `f(1,2,3)` is in [GE.E25] through [N.R3c]; `GC_10 = −g_s` is real, so the same on
+both sides of the cut, [N.R3a]), `g_s = 4π`, `e = 1` (Q-G5, as [GE.E9]); slots in the order
+`slotKinds`, slot vectors `xs` except `y` at the half-edge `hc`, momenta of the vertex's half-edges
+as in [GE.E9]. -/
+noncomputable def gggLorentzD (t : Term Γ) (H : HardSplit Γ) (v : Fin Γ.g.nV)
+    (xs : Fin Γ.g.nH → (Fin 4 → ℂ)) (hc : Fin Γ.g.nH) (y : Fin 4 → ℂ) : ℂ :=
+  let he : ℕ → Option (Fin Γ.g.nH) := slotHE Γ v [.gluon, .gluon, .gluon]
+  let x : Fin 3 → (Fin 4 → ℂ) := fun i => match he (i : ℕ) with
+    | some h => if h = hc then y else xs h
+    | none => 0
+  let p : Fin 3 → (Fin 4 → ℂ) := fun i => match he (i : ℕ) with
+    | some h => cvec (t.vertexMom h H.loops)
+    | none => 0
+  Model.SM.GC_10 (4 * Real.pi) 1 * Model.SM.VVV1 DiracModel4.g x p
+
+/-- **[GE.E24g2]** The vector `∑ c v` of a flat line of single slashed vectors `∑ c v̸` (other words
+contribute `0`). -/
+noncomputable def ftVecD (ts : List (Chain.FTerm (Fin 4 → ℂ))) : Fin 4 → ℂ :=
+  (ts.map fun x => match x.2 with
+    | [Chain.Atom.vec y] => x.1 • y
+    | _ => 0).sum
+
+/-- **[GE.E24g2]** The end at `h` of the line of `h` in a choice of gluon terms. -/
+def choiceEnd (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (h : Fin Γ.g.nH) : Option GEnd :=
+  (ch.find? fun e => e.1 == h || Γ.g.pair e.1 == h).map fun e =>
+    if e.1 == h then e.2.2.1 else e.2.2.2
+
+/-- **[GE.E24g2] Contraction of a gluon term with a three-gluon vertex** (B85 (A)): for an entry
+`(r, c, e₁, e₂)` of the choice `ch` whose line runs from a `ggg` vertex to a non-target vertex, the
+vertex's Lorentz part [GE.E24g2] (other slots: the vectors of their ends in `ch`, i.e. the target
+slots [GE.E24m]) is contracted with the vertex end: `(label, label)` gives the other end
+`∑_μ η_μμ X(e_μ) e̸_μ`; a vertex end `∑ a v̸` gives the coefficient `c ∑ a X(v)`. Other entries
+are unchanged. -/
+noncomputable def gggEntryD (t : Term Γ) (H : HardSplit Γ)
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) (e : Fin Γ.g.nH × (ℂ × GEnd × GEnd)) :
+    Fin Γ.g.nH × (ℂ × GEnd × GEnd) :=
+  let r := e.1
+  let atV : Option (Fin Γ.g.nH) :=
+    if Γ.g.kind (Γ.g.vtx r) = .ggg ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair r)) ≠ .target then some r
+    else if Γ.g.kind (Γ.g.vtx (Γ.g.pair r)) = .ggg ∧ Γ.g.kind (Γ.g.vtx r) ≠ .target then
+      some (Γ.g.pair r)
+    else none
+  match atV with
+  | none => e
+  | some hc =>
+    let xs : Fin Γ.g.nH → (Fin 4 → ℂ) := fun h =>
+      match choiceEnd ch h with
+      | some (.lin ts) => ftVecD ts
+      | _ => 0
+    let X : (Fin 4 → ℂ) → ℂ := gggLorentzD t H (Γ.g.vtx hc) xs hc
+    let eV := if hc = r then e.2.2.1 else e.2.2.2
+    let eC := if hc = r then e.2.2.2 else e.2.2.1
+    let ce : ℂ × GEnd :=
+      match eV, eC with
+      | .label, .label =>
+        (e.2.1, .lin ((List.finRange 4).map fun μ =>
+          (DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot μ) * X (Chain.basisSlot μ),
+            [Chain.Atom.vec (Chain.basisSlot μ)])))
+      | .lin ts, _ =>
+        (e.2.1 * (ts.map fun x => match x.2 with
+          | [Chain.Atom.vec y] => x.1 * X y
+          | _ => 0).sum, eC)
+      | .label, .lin _ => (0, eC)
+    if hc = r then (r, (ce.1, .lin [], ce.2)) else (r, (ce.1, ce.2, .lin []))
+
+/-- **[GE.E24g3] Dirac matrix of the chain with target-fed three-gluon vertices** (B85 (A)): as
+[GE.E24l], with the entries of the inner gluon lines at a `ggg` vertex contracted by [GE.E24g2]. -/
+noncomputable def chainMatGD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode)
+    (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4) : Matrix (Fin 4) (Fin 4) ℂ :=
+  flatMatD H d (((innerGluonReps (Γ := Γ)).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap fun ch =>
+        let chT := ch ++ (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT)
+        chainLineD t H η pm hs (chT.map (gggEntryD t H chT)))
+
+/-- **[GE.E26g] The `d`-dimensional pre-integrand of a DIS term with target-fed three-gluon
+vertices** (B85 (A), project lead 2026-12-21): [GE.E26] with the chain [GE.E24g1] and the chain
+matrix [GE.E24g3]; the colour `f^{abc}` of the `ggg` vertices is in [GE.E25]. `0` outside the scope
+of [GE.E24g1]. -/
+noncomputable def preIntegrandGD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
+  match openChainG t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
+  | some hs, some vT =>
+    match hs.head?, hs.getLast? with
+    | some h0, some hk =>
+      let tE := t
+      let t := t.factorTerm
+      let label : ℂ := 1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ))
+      let ab := photonSplit d t.kin.projectorP t.kin.q t.kin.Q t.kin.i
+      let M : Assign Γ → Matrix (Fin 4) (Fin 4) ℂ := fun σ =>
+        let μT : Fin Γ.g.nH → Fin 4 := fun h => spin4 (Γ.g.field h) (σ h).1
+        (-ab.1) • chainMatGD t H η d .metric hs μT + ab.2 • chainMatGD t H η d .momenta hs μT
+      let hT := Γ.g.pair hk
+      label * (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) *
+        ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
+          colorFactorD t σ * targetFactor tE σ H.loops vT *
+            M σ (spin4 (Γ.g.field hT) (σ hT).1) (spin4 (Γ.g.field h0) (σ h0).1)
+    | _, _ => 0
+  | _, _ => 0
+
 /-- **[GE.E26c] The `d`-dimensional pre-integrand of a pair-projected DIS term** (B61 option (a),
 project lead 2026-12-09): in the scope of [GE.E24u], the target-line form [GE.E26d] for a single
 projection on the target lines [GE.E24y], otherwise the nested form [GE.E26e]. `0` outside the
@@ -3692,13 +3842,16 @@ scope of [GE.E24u].
 
 Old → new (B61 option (a), project lead 2026-12-09, extension to any attachment lines): the body
 is now [GE.E26d] (unchanged, old scope) or [GE.E26e] (new: projections on other chain lines,
-several nested projections; old value `0`). -/
+several nested projections; old value `0`).
+
+Old → new (B85 option (A), project lead 2026-12-21): outside the scope of [GE.E24u] the value `0` →
+the pre-integrand [GE.E26g] of target-fed three-gluon vertices (still `0` outside its scope). -/
 noncomputable def preIntegrandPPD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
   match pairChain t, (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with
   | some hs, some vT =>
     if pairOnTargets hs t.pairProj then preIntegrandPPT t H η d hs vT
     else preIntegrandPPN t H η d hs vT
-  | _, _ => 0
+  | _, _ => preIntegrandGD t H η d
 
 /-- **[GE.E26b] The `d`-dimensional pre-integrand of a DIS term with several open chains**
 (B60 (a), Q-B60-4q (b)): as [GE.E26] with the amplitude [GE.E24t] of the chains [GE.E24n] in place
@@ -4689,7 +4842,10 @@ term is not read ([GE.15f]). Other terms take [GE.15d].
   since Q-B60-4q (b), 2026-12-09, [GE.E24n] covers four-quark targets with several open chains,
   [GE.E26b]; old: "four-quark targets are still outside"; since B61 (a), project lead 2026-12-09,
   [GE.E24u] covers DIS terms with a quark pair projection on the target lines, [GE.E26c]; old:
-  "pair-projected terms are outside");
+  "pair-projected terms are outside"; since B85 (A), project lead 2026-12-21, [GE.E24g1] covers
+  single-chain DIS terms with target-fed three-gluon vertices, [GE.E26g], and [GE.E25] gives `ggg`
+  vertices the colour `f^{abc}` [N.R3c]; still outside: `ggg` vertices in loops or
+  between two bosonic vertices, ghost loops, `gggg`, pair-projected and PDF terms with `ggg`);
 * terms with two or more hard loops, or a hard direction outside [GE.E27d] ([GE.E27e] `other`);
 * terms whose cut lines cannot be solved (singular cut matrix, [GE.E14h]), and `hardPlus` terms
   outside the scope of [GE.E14m].

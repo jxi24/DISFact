@@ -898,8 +898,23 @@ theorem preIntegrandD_eta_indep_of_order_zero (hD : Γ.IsDIS) (horder : Γ.g.gPo
     have hq (h : Fin Γ.g.nH) : quarkLineMat u H.loops η h = quarkLineMat u H.loops η' h := by
       rcases target_or_cut_of_order_zero hD horder h with hh | hh | hh <;> simp [quarkLineMat, hh]
     cases p <;> simp only [pairSpinFactor, hq]
+  have hG : openChainG t = none := by
+    unfold openChainG
+    split
+    · rfl
+    · split
+      · rfl
+      · rw [ite_eq_right_iff]
+        intro h
+        exfalso
+        simp only [Bool.and_eq_true] at h
+        obtain ⟨⟨-, hany⟩, -⟩ := h
+        obtain ⟨v, -, hv⟩ := List.any_eq_true.mp hany
+        have hle := Γ.g.gPower_kind_le v
+        rw [beq_iff_eq.mp hv, horder] at hle
+        simp [VertexKind.gPower] at hle
   simp only [preIntegrandD, hpdf, Option.isSome_none, Bool.false_eq_true, ↓reduceIte,
-    preIntegrandMCD, preIntegrandPPD, preIntegrandPPT, preIntegrandPPN, multiChainAmpD,
+    preIntegrandMCD, preIntegrandPPD, preIntegrandGD, hG, preIntegrandPPT, preIntegrandPPN, multiChainAmpD,
     chainMatTD, chainMatMD, chainGluonReps, pairHardMatD, hinner, List.filter_nil,
     List.map_nil, chainLineD, pairHardLineD, pairPieceLines, helems, hpair]
 
@@ -958,7 +973,13 @@ private theorem preIntegrands_eq_zero_of_targetFactor (hD : Γ.IsDIS) (t : Term 
       unfold preIntegrandPPN
       split <;> simp [hz]
     have hppd : preIntegrandPPD t H η d = 0 := by
-      cases hp : pairChain t <;> simp [preIntegrandPPD, hv, hp, hppt, hppn]
+      have hgd : preIntegrandGD t H η d = 0 := by
+        cases hg : openChainG t with
+        | none => simp [preIntegrandGD, hg]
+        | some hs =>
+          simp only [preIntegrandGD, hg, hv]
+          split <;> simp [hz]
+      cases hp : pairChain t <;> simp [preIntegrandPPD, hv, hp, hppt, hppn, hgd]
     have hmcd : preIntegrandMCD t H η d = 0 := by
       cases hcs : openChains t <;> simp [preIntegrandMCD, hcs, hv, hz, hppd]
     cases hc : openChain t with
@@ -1896,7 +1917,7 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
               have eqMode (n : ℝ) := GE.ppModeD_born_eq_trace hD hborn t f a b c vT hta' htb'
                 haf hne hCL hpc hCR hcut hcs hsb hIns hpair hPairChain hfind L n 4 pm
               exact (eqMode η).trans (eqMode 0).symm
-            rw [GE.preIntegrandD_eq_PPD t hpdf hn, GE.preIntegrandPPD_eq_modes,
+            rw [GE.preIntegrandD_eq_PPD t hpdf hn, GE.preIntegrandPPD_eq_modes t hn,
               GE.preIntegrand_eq_colorSplit_pair hD hlow t hpdf hpair hqA hqB hne hnp hfind,
               hmodeη .metric, hmodeη .momenta, hmode L 4 .metric, hmode L 4 .momenta]
             dsimp only

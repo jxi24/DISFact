@@ -144,11 +144,24 @@ theorem evalD_disExpr_and_regions_of_ctGluon_or_ctGhost
       rcases hv with hv | hv <;> simp [hv] at hval
   have hpair : pairChain t = none := by
     simp [pairChain, hc]
+  have hg : openChainG t = none := by
+    unfold openChainG
+    split
+    · rfl
+    · split
+      · rfl
+      · rw [ite_eq_right_iff]
+        intro hh
+        exfalso
+        have hall := (Bool.and_eq_true _ _ ▸ hh).2
+        rw [List.all_eq_true] at hall
+        have hval := hall v (List.mem_finRange v)
+        rcases hv with hv | hv <;> simp [hv, gggTargetFed] at hval
   rw [termEvalD_of_pdfCt_none _ _ hp]
   apply termEvalDBare_eq_zero_of_termEvalDAt
   intro hard dir lsq ℓ η e
-  simp [termEvalDAt, preIntegrandD, preIntegrandMCD, preIntegrandPPD, hk, hc, hm, hpair,
-    LF.minusValue_zero]
+  simp [termEvalDAt, preIntegrandD, preIntegrandMCD, preIntegrandPPD, preIntegrandGD, hk, hc, hm,
+    hpair, hg, LF.minusValue_zero]
 
 /-- **[R.15a.3.p2h.h5]** Two oppositely routed cut lines have zero cut Jacobian, including after
 region approximations. This supplies the vanishing criterion for the four-target-leg cases. -/
