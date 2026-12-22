@@ -45,6 +45,142 @@ end GE
 
 variable {th : QCDTheory}
 
+/-- **[R.15a.3.p3.h5zz74]** `vertexLeft_inflow_zero` over `vertexLeftQ a f`: an inflow loop of `{0}`
+is loop `0` (line `3` does not carry loop `1`). -/
+theorem vertexLeftQ_inflow_zero (a : Bool) (f : Fin th.nf) (R : GE.MomentumRouting (CtGraphs.vertexLeftQ a f))
+    (hc0 : R.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (j : Fin (CtGraphs.vertexLeftQ a f).g.loops) (hj : j ∈ inflowLoops R {0}) :
+    j = ⟨0, by simp [FGraph.loops]⟩ := by
+  have h31 := vertexLeftQ_loopCoeff_one_eq_zero a f R hc0 3 (by decide)
+  rw [CtGraphs.inflowLoops_vertexLeftQ_target] at hj
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hj
+  obtain ⟨j, hj2⟩ := j
+  have hlt : j < 2 := by simpa [FGraph.loops] using hj2
+  interval_cases j
+  · rfl
+  · exact absurd h31 hj
+
+/-- **[R.15a.3.p3.h5zz74]** Over `vertexLeftQ a f`: line `4` does not carry loop `0`. -/
+theorem vertexLeftQ_loopCoeff_zero_four (a : Bool) (f : Fin th.nf) (R : GE.MomentumRouting (CtGraphs.vertexLeftQ a f))
+    (hc0 : R.coord ⟨0, by simp [FGraph.loops]⟩ = 1) (hc1 : R.coord ⟨1, by simp [FGraph.loops]⟩ = 4) :
+    R.loopCoeff 4 ⟨0, by simp [FGraph.loops]⟩ = 0 :=
+  (vertexLeft_loopCoeff_zero_two_four f
+    (CtGraphs.routingOfFieldMap (CtGraphs.vertexLeft f) _ R) hc0 hc1).1
+
+/-- **[R.15a.3.p3.h5zz74]** `vertexLeft_chain_propMom` over `vertexLeftQ a f`, lines `h ∈ {2, 4, 6}`. -/
+theorem vertexLeftQ_chain_propMom (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (h : Fin (CtGraphs.vertexLeftQ a f).g.nH)
+    (hh : h ∈ ({2, 4, 6} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH)))
+    (L : GE.FullLoop (CtGraphs.vertexLeftQ a f))
+    (hL : ∀ j ∈ inflowLoops b.route {0}, b.route.loopCoeff h j ≠ 0 → LC.collinearProj (L j) = L j) :
+    t₂.factorTerm.propMom h L = t₁.factorTerm.propMom h L := by
+  obtain ⟨r1, -, -, -⟩ := approxTerm_support_fields {0, 3} b t₁ h₁
+  have hl₁ : t₁.lsub h = b.lsub h := vertexLeftQ_approxTerm_lsub_two_four a f b t₁ h₁ h hh
+  have hh' : h ∈ ({2, 4, 6, 9} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH)) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hh ⊢
+    rcases hh with rfl | rfl | rfl <;> simp
+  have e : t₂.lsub h = (hardSub b.route {0}).comp (t₁.lsub h) := by
+    rw [vertexLeftQ_chain_term a f hb h₁ h₂]
+    exact ite_eq_left_of_eq_true _ _ (eq_true hh')
+  have er : t₂.route = t₁.route := (vertexLeftQ_chain_fields a f hb h₁ h₂).2.2.2.2.1
+  have ek : t₂.kin = t₁.kin := (vertexLeftQ_chain_fields a f hb h₁ h₂).2.2.2.1
+  have elp : t₂.leadingPower = t₁.leadingPower := (vertexLeftQ_chain_fields a f hb h₁ h₂).2.2.2.2.2.2.1
+  simp only [GE.Term.factorTerm, GE.Term.propMom]
+  rw [e, er, ek, elp, hl₁, hl h, GE.MomSub.apply_comp, GE.MomSub.id_apply]
+  unfold GE.lineMomentum
+  congr 1
+  refine GE.zlin_congr_nonzero _ fun j hj => ?_
+  rw [hardSub_apply]
+  split_ifs with hin
+  · rw [r1] at hj
+    exact hL j hin hj
+  · rfl
+
+/-- **[R.15a.3.p3.h5zz74]** `vertexLeft_chain_propMom_four` over `vertexLeftQ a f`. -/
+theorem vertexLeftQ_chain_propMom_four (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (L : GE.FullLoop (CtGraphs.vertexLeftQ a f)) :
+    t₂.factorTerm.propMom 4 L = t₁.factorTerm.propMom 4 L := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeftQ_routing_eq a f hR
+  refine vertexLeftQ_chain_propMom a f hl hb h₁ h₂ 4 (by simp) L fun j hj hne => ?_
+  rw [vertexLeftQ_inflow_zero a f _ hc0 j hj] at hne
+  exact absurd (vertexLeftQ_loopCoeff_zero_four a f _ hc0 hc1) hne
+
+/-- **[R.15a.3.p3.h5zz74]** The den lines of `vertexLeftQ a f` are among `2, 4, 6`. -/
+theorem vertexLeftQDenLines_mem (a : Bool) (f : Fin th.nf) (j : Fin 2) :
+    vertexLeftQDenLines a f j ∈ ({2, 4, 6} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH)) := by
+  cases a <;> fin_cases j <;> simp [vertexLeftQDenLines, vertexLeftDenLines, antiVertexLeftDenLines]
+
+/-- **[R.15a.3.p3.h5zz74]** `vertexLeft_chain_ltCoeff` over `vertexLeftQ a f` (den lines
+`vertexLeftQDenLines a f`). -/
+theorem vertexLeftQ_chain_ltCoeff (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (j : Fin 2) :
+    GE.ltCoeff t₂.factorTerm
+        (Pi.single (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) 1)
+        (vertexLeftQDenLines a f j) =
+      GE.ltCoeff t₁.factorTerm
+        (Pi.single (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) 1)
+        (vertexLeftQDenLines a f j) := by
+  obtain ⟨-, hc0, -⟩ := vertexLeftQ_routing_eq a f hR
+  have hh := vertexLeftQDenLines_mem a f j
+  unfold GE.ltCoeff
+  dsimp only
+  rw [vertexLeftQ_chain_propMom a f hl hb h₁ h₂ _ hh _ ?_,
+    vertexLeftQ_chain_propMom a f hl hb h₁ h₂ _ hh _ ?_]
+  · intro j' _ _
+    simp [LC.collinearProj]
+  · intro j' hj' _
+    rw [vertexLeftQ_inflow_zero a f _ hc0 j' hj',
+      Pi.single_eq_of_ne (by simp [Fin.ext_iff])]
+    simp [LC.collinearProj]
+
+/-- **[R.15a.3.p3.h5zz75]** `vertexLeft_chain_color_target` over `vertexLeftQ a f`. -/
+theorem vertexLeftQ_chain_color_target (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (σ : GE.Assign (CtGraphs.vertexLeftQ a f))
+    (L : GE.FullLoop (CtGraphs.vertexLeftQ a f)) :
+    GE.colorFactorD t₂ σ * GE.targetFactor t₂ σ L 0 =
+      GE.colorFactorD t₁ σ * GE.targetFactor t₁ σ L 0 := by
+  rw [vertexLeftQ_chain_term a f hb h₁ h₂, GE.targetFactor_sub_congr _ _ _ σ L 0 (by simp)]
+  rfl
+
+/-- **[R.15a.3.p3.h5zz72]** `vertexLeft_chain_freeSlope` over `vertexLeftQ a f`, lines `h ∈ {2, 4, 6}`. -/
+theorem vertexLeftQ_chain_freeSlope (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (h : Fin (CtGraphs.vertexLeftQ a f).g.nH)
+    (hh : h ∈ ({2, 4, 6} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH))) :
+    GE.freeSlope t₂ h ⟨1, by simp [FGraph.loops]⟩ = GE.freeSlope t₁ h ⟨1, by simp [FGraph.loops]⟩ := by
+  obtain ⟨-, hc0, -⟩ := vertexLeftQ_routing_eq a f hR
+  have h31 := vertexLeftQ_loopCoeff_one_eq_zero a f b.route hc0 3 (by decide)
+  have hnot : (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) ∉
+      inflowLoops b.route {0} := by
+    rw [CtGraphs.inflowLoops_vertexLeftQ_target]; simp [h31]
+  have hl₁ : t₁.lsub h = b.lsub h := vertexLeftQ_approxTerm_lsub_two_four a f b t₁ h₁ h hh
+  have hh' : h ∈ ({2, 4, 6, 9} : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nH)) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hh ⊢
+    rcases hh with rfl | rfl | rfl <;> simp
+  have e : t₂.lsub h = (hardSub b.route {0}).comp (t₁.lsub h) := by
+    rw [vertexLeftQ_chain_term a f hb h₁ h₂]
+    exact ite_eq_left_of_eq_true _ _ (eq_true hh')
+  have er : t₂.route = t₁.route := (vertexLeftQ_chain_fields a f hb h₁ h₂).2.2.2.2.1
+  have key : ∀ j, ((hardSub b.route {0}).comp (GE.MomSub.id (CtGraphs.vertexLeftQ a f)) j
+      ⟨1, by simp [FGraph.loops]⟩).minus =
+      (GE.MomSub.id (CtGraphs.vertexLeftQ a f) j ⟨1, by simp [FGraph.loops]⟩).minus := by
+    intro j
+    by_cases hj : j = ⟨1, by simp [FGraph.loops]⟩
+    · subst hj
+      simp [GE.MomSub.comp, hardSub, GE.MomSub.id, hnot, apply_ite GE.CompScale.minus]
+    · simp [GE.MomSub.comp, hardSub, GE.MomSub.id, hj, apply_ite GE.CompScale.minus]
+  unfold GE.freeSlope
+  rw [e, er, hl₁, hl h]
+  exact Finset.sum_congr rfl fun j _ => by rw [key j]
+
 /-- **[R.15a.3.p3.h5zz74] Item 2, lines `2`, `4` of the chain term:** `t₂ ∈ T_{0} t₁` and
 `t₁ ∈ T_{0,3} b` have the same momentum on line `h ∈ {2, 4}` at every `L` whose inflow loops of
 `{0}` met by `h` are collinear (`hardSub {0}` projects only those loops). -/

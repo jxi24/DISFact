@@ -1302,8 +1302,10 @@ R.15a.3.p3.h5zz63 | DISFact.vertexLeftQ_chain_term | UVCancelVertexLeftChain.lea
 R.15a.3.p3.h5zz64 | DISFact.vertexLeftQ_chain_fields | UVCancelVertexLeftChain.lean:470 | Fields of `T_{0}(T_{0,3} b)` on `vertexLeftQ a f` (from [R.15a.3.p3.h5zz63])
 R.15a.3.p3.h5zz63 | DISFact.vertexLeft_chain_term | UVCancelVertexLeftChain.lean:481 | [R.15a.3.p3.h5zz63] at `a = false` (wrapper until the consumers use `vertexLe...
 R.15a.3.p3.h5zz64 | DISFact.vertexLeft_chain_fields | UVCancelVertexLeftChain.lean:492 | [R.15a.3.p3.h5zz64] at `a = false` (wrapper until the consumers use `vertexLe...
-R.15a.3.p3.h5zz71 | DISFact.vertexLeft_hbar_chain_ae | UVCancelVertexLeftChainAE.lean:27 | The `hbar` hypothesis for the chain pair, reduced to good points
-R.15a.3.p3.h5zz72 | DISFact.vertexLeft_chain_freeSlope | UVCancelVertexLeftChainAE.lean:143 | Item (b), free slopes
+R.15a.3.p3.h5zz71 | DISFact.vertexLeft_hbar_chain_ae | UVCancelVertexLeftChainAE.lean:28 | The `hbar` hypothesis for the chain pair, reduced to good points
+R.15a.3.p3.h5zz71 | DISFact.antiVertexLeft_hbar_chain_ae | UVCancelVertexLeftChainAE.lean:144 | The chain-pair `hbar` reduction on the antiquark graph `vertexLeftQ true f` (...
+R.15a.3.p3.h5zz71 | DISFact.vertexLeftQ_hbar_chain_ae | UVCancelVertexLeftChainAE.lean:252 | `vertexLeft_hbar_chain_ae` over `Q` (`a = false`
+R.15a.3.p3.h5zz72 | DISFact.vertexLeft_chain_freeSlope | UVCancelVertexLeftChainAE.lean:284 | Item (b), free slopes
 R.15a.3.p3.h5zz68 | DISFact.GE.plusCoeff_lsub_congr | UVCancelVertexLeftChainBeta.lean:26 | Changing the vertex substitutions and the line substitutions off the cut repr...
 R.15a.3.p3.h5zz68 | DISFact.GE.hardCut_lsub_congr | UVCancelVertexLeftChainBeta.lean:35 | Same hard cut line for `{t with vsub, lsub}` (line substitutions equal on the...
 R.15a.3.p3.h5zz68 | DISFact.GE.hardMap_lsub_congr | UVCancelVertexLeftChainBeta.lean:43 | Step (a)
@@ -1312,16 +1314,22 @@ R.15a.3.p3.h5zz68 | DISFact.GE.propMom_factorTerm_lsub_congr | UVCancelVertexLef
 R.15a.3.p3.h5zz68 | DISFact.GE.sqD_factorTerm_lsub_congr | UVCancelVertexLeftChainBeta.lean:76 | A line whose substitution is unchanged in `{t with vsub, lsub}` keeps its reg...
 R.15a.3.p3.h5zz68 | DISFact.vertexLeftQ_hardMap_chain | UVCancelVertexLeftChainBeta.lean:86 | `vertexLeft_hardMap_chain` over `vertexLeftQ a f`
 R.15a.3.p3.h5zz68 | DISFact.vertexLeft_hardMap_chain | UVCancelVertexLeftChainBeta.lean:107 | Step (a) on `vertexLeft`
-R.15a.3.p3.h5zz68 | DISFact.vertexLeft_chain_five_seven | UVCancelVertexLeftChainBeta.lean:118 | Step (c), `p5`
-R.15a.3.p3.h5zz68 | DISFact.vertexLeft_chain_plus_two_four | UVCancelVertexLeftChainBeta.lean:132 | Step (b), plus components
-R.15a.3.p3.h5zz69 | DISFact.vertexLeftN1k_coeff_one | UVCancelVertexLeftChainBeta.lean:161 | Step (d)
-R.15a.3.p3.h5zz69 | DISFact.vertexLeft_propMom_seven_hardMap | UVCancelVertexLeftChainBeta.lean:182 | The hard cut line `7` of `t₁ ∈ T_{0,3} b` at the hard-cut kinematics is along...
-R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_T1V | UVCancelVertexLeftChainBeta.lean:198 | Step (d) for `t₁`
-R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_chain | UVCancelVertexLeftChainBeta.lean:212 | Step (d) for the chain term
-R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG_same | UVCancelVertexLeftChainBeta.lean:231 | Step (d)(iv) with `β = γ = 0`
-R.15a.3.p3.A6.6 | DISFact.three_limits_of_isBigO | UVCancelVertexLeftChainBeta.lean:246 | The three `hbar` limits up to `O(s⁻²)` (B62 "After #194", KH rework)
-R.15a.3.p3.h5zz70 | DISFact.vertexLeftQ_three_limits_chain_re_lt_one | UVCancelVertexLeftChainBeta.lean:280 | `vertexLeft_three_limits_chain_re_lt_one` over `vertexLeftQ fl f` (both flavours
-R.15a.3.p3.h5zz70 | DISFact.vertexLeft_three_limits_chain_re_lt_one | UVCancelVertexLeftChainBeta.lean:400 | `Re ε < 1` form via the new KH (B62 "After #194", KH.d step 4)
+R.15a.3.p3.h5zz68 | DISFact.vertexLeftQ_chain_five_seven | UVCancelVertexLeftChainBeta.lean:119 | `vertexLeft_chain_five_seven` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz68 | DISFact.vertexLeft_chain_five_seven | UVCancelVertexLeftChainBeta.lean:133 | Step (c), `p5`
+R.15a.3.p3.h5zz68 | DISFact.vertexLeft_chain_plus_two_four | UVCancelVertexLeftChainBeta.lean:144 | Step (b), plus components
+R.15a.3.p3.h5zz68 | DISFact.antiVertexLeft_chain_plus_six_four | UVCancelVertexLeftChainBeta.lean:172 | `vertexLeft_chain_plus_two_four` on the antiquark graph
+R.15a.3.p3.h5zz68 | DISFact.vertexLeftQ_chain_plus_two_four | UVCancelVertexLeftChainBeta.lean:200 | `vertexLeft_chain_plus_two_four` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz69 | DISFact.vertexLeftN1k_coeff_one | UVCancelVertexLeftChainBeta.lean:213 | Step (d)
+R.15a.3.p3.h5zz69 | DISFact.vertexLeftQ_propMom_seven_hardMap | UVCancelVertexLeftChainBeta.lean:233 | `vertexLeft_propMom_seven_hardMap` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz69 | DISFact.vertexLeftQ_N1k_coeff_one_T1V | UVCancelVertexLeftChainBeta.lean:248 | `vertexLeft_N1k_coeff_one_T1V` over `vertexLeftQ a f` (`p2`, `p5` arbitrary)
+R.15a.3.p3.h5zz69 | DISFact.vertexLeftQ_N1k_coeff_one_chain | UVCancelVertexLeftChainBeta.lean:261 | `vertexLeft_N1k_coeff_one_chain` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz69 | DISFact.vertexLeft_propMom_seven_hardMap | UVCancelVertexLeftChainBeta.lean:278 | The hard cut line `7` of `t₁ ∈ T_{0,3} b` at the hard-cut kinematics is along...
+R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_T1V | UVCancelVertexLeftChainBeta.lean:288 | Step (d) for `t₁`
+R.15a.3.p3.h5zz69 | DISFact.vertexLeft_N1k_coeff_one_chain | UVCancelVertexLeftChainBeta.lean:299 | Step (d) for the chain term
+R.15a.3.p3.A6.5 | DISFact.three_limits_twoPoleG_same | UVCancelVertexLeftChainBeta.lean:312 | Step (d)(iv) with `β = γ = 0`
+R.15a.3.p3.A6.6 | DISFact.three_limits_of_isBigO | UVCancelVertexLeftChainBeta.lean:327 | The three `hbar` limits up to `O(s⁻²)` (B62 "After #194", KH rework)
+R.15a.3.p3.h5zz70 | DISFact.vertexLeftQ_three_limits_chain_re_lt_one | UVCancelVertexLeftChainBeta.lean:361 | `vertexLeft_three_limits_chain_re_lt_one` over `vertexLeftQ fl f` (both flavours
+R.15a.3.p3.h5zz70 | DISFact.vertexLeft_three_limits_chain_re_lt_one | UVCancelVertexLeftChainBeta.lean:481 | `Re ε < 1` form via the new KH (B62 "After #194", KH.d step 4)
 R.15a.3.p3.h5zz65 | DISFact.vertexLeftChainBase | UVCancelVertexLeftChainK.lean:24 | Base of the chain term
 R.15a.3.p3.h5zz65 | DISFact.vertexLeftChainBase_fields | UVCancelVertexLeftChainK.lean:32 | Fields of the chain base that agree with `b`
 R.15a.3.p3.h5zz65 | DISFact.vertexLeft_chain_mem_base | UVCancelVertexLeftChainK.lean:40 | The chain term is a `T₁V` term of the chain base
@@ -1340,16 +1348,24 @@ R.15a.3.p3.A6.1 | DISFact.vertexLeftQ_uvBarInput_chain_isBigO | UVCancelVertexLe
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_chain_hardMap_update_perp | UVCancelVertexLeftChainK.lean:532 | KH.d step 0
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_uvBarInput_chain_isBigO | UVCancelVertexLeftChainK.lean:551 | KH.d step 4 for the chain term `t₂ = T_{0}(T_{0,3} b)` (through `t₂ ∈ T_{0,3}...
 R.15a.3.p3.h5zz73 | DISFact.GE.targetFactor_sub_congr | UVCancelVertexLeftChainPt.lean:23 | The target factor [GE.E11] at `vT` of a term with other vertex and line subst...
-R.15a.3.p3.h5zz74 | DISFact.vertexLeft_chain_propMom | UVCancelVertexLeftChainPt.lean:51 | Item 2, lines `2`, `4` of the chain term
-R.15a.3.p3.h5zz74 | DISFact.vertexLeft_inflow_zero | UVCancelVertexLeftChainPt.lean:82 | Loop `1` is not an inflow loop of `{0}` on `vertexLeft`, so an inflow loop of...
-R.15a.3.p3.h5zz74 | DISFact.vertexLeft_chain_propMom_four | UVCancelVertexLeftChainPt.lean:97 | Item 2, `p₄`
-R.15a.3.p3.h5zz74 | DISFact.vertexLeft_chain_ltCoeff | UVCancelVertexLeftChainPt.lean:109 | Item 5, `hc` for the chain term
-R.15a.3.p3.h5zz75 | DISFact.vertexLeft_chain_color_target | UVCancelVertexLeftChainPt.lean:135 | Item 3, the target sum `A`
-R.15a.3.p3.h5zz76 | DISFact.vertexLeft_chain_three_limits_pt | UVCancelVertexLeftChainPt.lean:149 | The pointwise step for the chain pair
-R.15a.3.p3.h5zz77 | DISFact.vertexLeft_hbar_chain | UVCancelVertexLeftChainPt.lean:266 | `hbar` for the chain pair `t₁ ∈ T_{0,3} b`, `t₂ ∈ T_{0} t₁` (UV loop `1`) wit...
-R.15a.3.p3.h5zz77 | DISFact.vertexLeft_chain_uvSubValueD_T1_loop | UVCancelVertexLeftChainPt.lean:285 | The h5zz61 pair without `hbar`
-R.15a.3.p3.h5zz77 | DISFact.vertexLeft_chain_uvSubValueD_T1_uvSubs | UVCancelVertexLeftChainPt.lean:304 | The h5zz61 pair at every UV subtraction `e ∈ uvSubsOf` of the routing (`e.loo...
-R.15a.3.p3.h5zz78 | DISFact.vertexLeft_base_chainHyps | UVCancelVertexLeftChainPt.lean:318 | The hypotheses on `b` of [R.15a.3.p3.h5zz76]–[R.15a.3.p3.h5zz77] hold for the...
+R.15a.3.p3.h5zz74 | DISFact.vertexLeftQ_inflow_zero | UVCancelVertexLeftChainPt.lean:50 | `vertexLeft_inflow_zero` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz74 | DISFact.vertexLeftQ_loopCoeff_zero_four | UVCancelVertexLeftChainPt.lean:64 | Over `vertexLeftQ a f`
+R.15a.3.p3.h5zz74 | DISFact.vertexLeftQ_chain_propMom | UVCancelVertexLeftChainPt.lean:71 | `vertexLeft_chain_propMom` over `vertexLeftQ a f`, lines `h ∈ {2, 4, 6}`
+R.15a.3.p3.h5zz74 | DISFact.vertexLeftQ_chain_propMom_four | UVCancelVertexLeftChainPt.lean:102 | `vertexLeft_chain_propMom_four` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz74 | DISFact.vertexLeftQDenLines_mem | UVCancelVertexLeftChainPt.lean:113 | The den lines of `vertexLeftQ a f` are among `2, 4, 6`
+R.15a.3.p3.h5zz74 | DISFact.vertexLeftQ_chain_ltCoeff | UVCancelVertexLeftChainPt.lean:119 | `vertexLeft_chain_ltCoeff` over `vertexLeftQ a f` (den lines `vertexLeftQDenL...
+R.15a.3.p3.h5zz75 | DISFact.vertexLeftQ_chain_color_target | UVCancelVertexLeftChainPt.lean:143 | `vertexLeft_chain_color_target` over `vertexLeftQ a f`
+R.15a.3.p3.h5zz72 | DISFact.vertexLeftQ_chain_freeSlope | UVCancelVertexLeftChainPt.lean:153 | `vertexLeft_chain_freeSlope` over `vertexLeftQ a f`, lines `h ∈ {2, 4, 6}`
+R.15a.3.p3.h5zz74 | DISFact.vertexLeft_chain_propMom | UVCancelVertexLeftChainPt.lean:187 | Item 2, lines `2`, `4` of the chain term
+R.15a.3.p3.h5zz74 | DISFact.vertexLeft_inflow_zero | UVCancelVertexLeftChainPt.lean:218 | Loop `1` is not an inflow loop of `{0}` on `vertexLeft`, so an inflow loop of...
+R.15a.3.p3.h5zz74 | DISFact.vertexLeft_chain_propMom_four | UVCancelVertexLeftChainPt.lean:233 | Item 2, `p₄`
+R.15a.3.p3.h5zz74 | DISFact.vertexLeft_chain_ltCoeff | UVCancelVertexLeftChainPt.lean:245 | Item 5, `hc` for the chain term
+R.15a.3.p3.h5zz75 | DISFact.vertexLeft_chain_color_target | UVCancelVertexLeftChainPt.lean:271 | Item 3, the target sum `A`
+R.15a.3.p3.h5zz76 | DISFact.vertexLeft_chain_three_limits_pt | UVCancelVertexLeftChainPt.lean:285 | The pointwise step for the chain pair
+R.15a.3.p3.h5zz77 | DISFact.vertexLeft_hbar_chain | UVCancelVertexLeftChainPt.lean:402 | `hbar` for the chain pair `t₁ ∈ T_{0,3} b`, `t₂ ∈ T_{0} t₁` (UV loop `1`) wit...
+R.15a.3.p3.h5zz77 | DISFact.vertexLeft_chain_uvSubValueD_T1_loop | UVCancelVertexLeftChainPt.lean:421 | The h5zz61 pair without `hbar`
+R.15a.3.p3.h5zz77 | DISFact.vertexLeft_chain_uvSubValueD_T1_uvSubs | UVCancelVertexLeftChainPt.lean:440 | The h5zz61 pair at every UV subtraction `e ∈ uvSubsOf` of the routing (`e.loo...
+R.15a.3.p3.h5zz78 | DISFact.vertexLeft_base_chainHyps | UVCancelVertexLeftChainPt.lean:454 | The hypotheses on `b` of [R.15a.3.p3.h5zz76]–[R.15a.3.p3.h5zz77] hold for the...
 R.15a.3.p3.h5z1 | DISFact.vertexLeftQ_scalar_factors | UVCancelVertexLeftFactors.lean:25 | Colour and target factors of `T₁V` and `T₀T₁V` agree on `vertexLeftQ a f` (ba...
 R.15a.3.p3.h5z1 | DISFact.vertexLeft_scalar_factors | UVCancelVertexLeftFactors.lean:40 | [R.15a.3.p3.h5z1] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5z2 | DISFact.GE.gluonTermsD_congr | UVCancelVertexLeftFactors.lean:50 | Gluon terms [GE.E23a] read only the kinematics, the gluon marks at both ends...
