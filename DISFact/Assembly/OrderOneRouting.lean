@@ -25,7 +25,10 @@ theorem measurePreserving_sign_shift (ν : Measure E) [ν.IsAddRightInvariant] [
     MeasurePreserving (fun z : E => u • z + c) ν ν := by
   rcases hu with rfl | rfl
   · simpa using measurePreserving_add_right ν c
-  · simpa using (measurePreserving_add_right ν c).comp (Measure.measurePreserving_neg ν)
+  · have e : (fun z : E => (-1 : ℝ) • z + c) = (fun z => z + c) ∘ Neg.neg := by
+      funext z; simp
+    rw [e]
+    exact (measurePreserving_add_right ν c).comp (Measure.measurePreserving_neg ν)
 
 /-- **[P4.h8.m.d4]** Shear of a pair of loop variables: the second one gets a sign and a shift that
 depends on the first. -/
@@ -63,8 +66,18 @@ theorem integral_two_loops {E : Type*} [MeasurableSpace E] (μ : Fin 2 → Measu
   · refine (h0 fun p => F p.2 p.1).trans ?_
     exact integral_prod_swap (μ := μ 1) (ν := μ 0) (fun p : E × E => F p.1 p.2)
 
+/-- **[P4.h8.m.h2a]** Lebesgue measure on `(ℓ⁺, ℓ_T)` is invariant under translations and sign. -/
+theorem momentum_volume_invariant : (volume : Measure LF.Momentum).IsAddRightInvariant ∧
+    (volume : Measure LF.Momentum).IsNegInvariant := by
+  constructor
+  · have h : ((volume : Measure ℝ).prod
+        (volume : Measure (EuclideanSpace ℝ (Fin 2)))).IsAddRightInvariant := inferInstance
+    exact h
+  · exact ⟨((Measure.measurePreserving_neg (volume : Measure ℝ)).prod
+      (Measure.measurePreserving_neg (volume : Measure (EuclideanSpace ℝ (Fin 2))))).map_eq⟩
+
 /-- **[P4.h8.m.d5]** Full loop momenta from light-front variables and minus components. -/
-def loopLC (ℓ : Fin 2 → LF.Momentum) (x : Fin 2 → ℝ) : Fin 2 → LC :=
+def loopLC {N : ℕ} (ℓ : Fin N → LF.Momentum) (x : Fin N → ℝ) : Fin N → LC :=
   fun i => ⟨(ℓ i).1, x i, (ℓ i).2⟩
 
 /-- **[P4.h8.m.h5]** Two integrands on two-loop spaces that agree when the first loops agree and the
@@ -77,8 +90,8 @@ theorem integral_pinned_change (m m' : Fin 2 → Measure LF.Momentum) [∀ i, Si
       L' (1 - j') = ⟨u * (L (1 - j)).plus + v * (L j).plus,
         u * (L (1 - j)).minus + v * (L j).minus, u • (L (1 - j)).perp + v • (L j).perp⟩ →
       Ψ L = Ψ' L') :
-    ∫ ℓ, ∫ x : Fin 2 → ℝ, Ψ (loopLC ℓ x) ∂(Measure.pi m) =
-      ∫ ℓ, ∫ x : Fin 2 → ℝ, Ψ' (loopLC ℓ x) ∂(Measure.pi m') := by
+    ∫ ℓ, (∫ x : Fin 2 → ℝ, Ψ (loopLC ℓ x)) ∂(Measure.pi m) =
+      ∫ ℓ, (∫ x : Fin 2 → ℝ, Ψ' (loopLC ℓ x)) ∂(Measure.pi m') := by
   classical
   let G : LF.Momentum → LF.Momentum → ℝ → ℝ → ℂ := fun K z a b =>
     Ψ' fun i => if i = j' then ⟨K.1, a, K.2⟩ else ⟨z.1, b, z.2⟩
@@ -116,7 +129,27 @@ theorem integral_pinned_change (m m' : Fin 2 → Measure LF.Momentum) [∀ i, Si
   refine (integral_two_loops m j (fun K z => H K (u • z + v • K))).trans
     (Eq.trans ?_ (integral_two_loops m' j' H).symm)
   rw [h2, h2', h1]
-  exact integral_shear (m' j') volume u hu (fun K => v • K) (by fun_prop) H
+  obtain ⟨i1, i2⟩ := momentum_volume_invariant
+  exact integral_shear (E := LF.Momentum) (m' j') (volume : Measure LF.Momentum) u hu
+    (fun K => v • K) (by fun_prop) H
+
+/-- **[P4.h8.m.h5a]** [P4.h8.m.h5] with the number of loops known to be two and the second loops
+named. -/
+theorem integral_pinned_change' {N : ℕ} (hN : N = 2) (m m' : Fin N → Measure LF.Momentum)
+    [∀ i, SigmaFinite (m i)] [∀ i, SigmaFinite (m' i)] (j i j' i' : Fin N) (hij : i ≠ j)
+    (hij' : i' ≠ j') (h1 : m j = m' j') (h2 : m i = volume) (h2' : m' i' = volume) (v u : ℝ)
+    (hu : u = 1 ∨ u = -1) (Ψ Ψ' : (Fin N → LC) → ℂ)
+    (h : ∀ L L' : Fin N → LC, L' j' = L j →
+      L' i' = ⟨u * (L i).plus + v * (L j).plus, u * (L i).minus + v * (L j).minus,
+        u • (L i).perp + v • (L j).perp⟩ → Ψ L = Ψ' L') :
+    ∫ ℓ, (∫ x : Fin N → ℝ, Ψ (loopLC ℓ x)) ∂(Measure.pi m) =
+      ∫ ℓ, (∫ x : Fin N → ℝ, Ψ' (loopLC ℓ x)) ∂(Measure.pi m') := by
+  subst hN
+  have hcov : ∀ a b : Fin 2, b ≠ a → b = 1 - a := by
+    intro a b; fin_cases a <;> fin_cases b <;> simp
+  obtain rfl := hcov j i hij
+  obtain rfl := hcov j' i' hij'
+  exact integral_pinned_change m m' j j' h1 h2 h2' v u hu Ψ Ψ' h
 
 /-! ### Flows of a two-loop graph -/
 
@@ -129,14 +162,14 @@ def IsFlow (Γ : CutGraph nf) (S : Fin Γ.g.nH → ℤ) : Prop :=
 /-- **[P4.h8.m.h6]** Flows are closed under integer combinations. -/
 theorem IsFlow.comb {Γ : CutGraph nf} {S T : Fin Γ.g.nH → ℤ} (hS : IsFlow Γ S) (hT : IsFlow Γ T)
     (x y : ℤ) : IsFlow Γ (fun e => x * S e + y * T e) := by
-  refine ⟨fun e => by rw [hS.1, hT.1]; ring, fun v => ?_⟩
+  refine ⟨fun e => by simp only [hS.1, hT.1]; ring, fun v => ?_⟩
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hS.2, hT.2]
   ring
 
 /-- **[P4.h8.m.h7]** Each loop of a routing is a flow. -/
 theorem isFlow_loop {Γ : CutGraph nf} (R : MomentumRouting Γ) (j : Fin Γ.g.loops) :
     IsFlow Γ (fun e => R.loopCoeff e j) := by
-  refine ⟨fun e => by rw [R.pair_loop]; rfl, fun v => ?_⟩
+  refine ⟨fun e => congrFun (R.pair_loop e) j, fun v => ?_⟩
   have h := congrFun (R.cons_loop v) j
   rwa [Finset.sum_apply] at h
 
@@ -251,6 +284,17 @@ theorem termEvalDAt_of_noCut {Γ : CutGraph nf} (t : Term Γ) (hc : cutReps (Γ 
   simp only [hcl j, Bool.false_eq_true, dite_false]
   exact congrArg (fun y => LC.mk (ℓ j).1 y (ℓ j).2) h1
 
+/-- **[P4.h8.r2.h48]** If the target legs span the loops, every loop passes the target. -/
+theorem tgtLoop_of_spans {Γ : CutGraph nf} (t : Term Γ) (h : TargetSpans t.route)
+    (j : Fin Γ.g.loops) : tgtLoop t j = true := by
+  by_contra hx
+  have h0 := h (Pi.single j 1) (fun e he => by
+    have : t.route.loopCoeff e j = 0 := by
+      by_contra hne
+      exact hx (List.any_eq_true.2 ⟨e, List.mem_finRange _, by simp [he, hne]⟩)
+    simp [Pi.single_apply, this])
+  simpa using congrFun h0 j
+
 /-- **[P4.h8.r2.h45]** The Wilson pre-integrand depends on the routing through the line momenta. -/
 theorem preIntegrandD_wilson_congr (f : Fin nf) (left anti : Bool) (k : Kin nf) {ξ : ℝ}
     (hk : k.pdf = some (if anti then Parton.antiquark f else Parton.quark f, ξ))
@@ -338,6 +382,20 @@ theorem lineMomentum_change {Γ : CutGraph nf} (hL : Γ.g.loops = 2) {a b : Fin 
     simp only [smul_add, smul_smul, add_smul]
     module
 
+/-- **[P4.h8.r2.h47d]** The pinned plus component [GE.E31] by the coordinate test. -/
+theorem pinPlus_of_eikCoord {Γ : CutGraph nf} (k : Kin nf) {a : Parton nf} {ξ : ℝ}
+    (hk : k.pdf = some (a, ξ)) (R : MomentumRouting Γ) (j : Fin Γ.g.loops) :
+    (eikCoord R j = true → Γ.side (Γ.g.vtx (R.coord j)) = true → R.qCoeff (R.coord j) = 0 →
+        pinPlus (Term.base k R) j = some (ξ * k.T.Pplus)) ∧
+      (eikCoord R j = false → pinPlus (Term.base k R) j = none) := by
+  constructor
+  · intro h1 h2 h3
+    unfold pinPlus
+    simp only [Term.base, hk, h1, h2, h3, ite_true, Int.cast_zero, zero_mul, sub_zero]
+  · intro h1
+    unfold pinPlus
+    simp only [Term.base, hk, h1, Bool.false_eq_true, ite_false]
+
 /-- **[P4.h8.r2.h47]** Pinned plus components [GE.E31] of the Wilson graph for a routing with the cut
 Wilson half-edge as coordinate `j` and no `q`. -/
 theorem pinPlus_wilson (f : Fin nf) (left anti : Bool) (k : Kin nf) {a : Parton nf} {ξ : ℝ}
@@ -371,11 +429,7 @@ theorem pinPlus_wilson (f : Fin nf) (left anti : Bool) (k : Kin nf) {a : Parton 
     · rw [h, h2] at h1; exact zero_ne_one h1
     · rw [h, R.pair_loop, Pi.neg_apply, h2] at h1
       simp at h1
-  constructor
-  · unfold pinPlus
-    simp only [Term.base, hk, hcut, ite_true, hside, hq, Int.cast_zero, zero_mul, sub_zero]
-  · unfold pinPlus
-    simp only [Term.base, hk, hi, Bool.false_eq_true, ite_false]
+  exact ⟨(pinPlus_of_eikCoord k hk R j).1 hcut hside (hq _), (pinPlus_of_eikCoord k hk R i).2 hi⟩
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.r2.h5] Routing independence of the Wilson graph at the pinned loop.** For two
@@ -390,38 +444,36 @@ theorem integral_termEvalDAt_wilson_routing (f : Fin nf) (left anti : Bool) (k :
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε ∂pinMeasure (pinPlus (Term.base k R')) := by
   obtain ⟨j, hj⟩ := hc
   obtain ⟨j', hj'⟩ := hc'
-  have hL : (orderOneWilsonGraph f left anti).g.loops = 2 := rfl
-  have hne : ∀ i : Fin 2, 1 - i ≠ i := by intro i; fin_cases i <;> simp
+  have hL : (orderOneWilsonGraph f left anti).g.loops = 2 := by simp [FGraph.loops]
+  have hex : ∀ j : Fin (orderOneWilsonGraph f left anti).g.loops, ∃ i, i ≠ j := by
+    rw [hL]
+    intro j
+    exact exists_ne j
+  obtain ⟨i, hi⟩ := hex j
+  obtain ⟨i', hi'⟩ := hex j'
   obtain ⟨v, u, hu, hmom⟩ := lineMomentum_change hL (a := (0 : Fin 10)) (b := (2 : Fin 10))
     (fun S hS h0 h2 e => flow_det_wilson f left anti S hS h0 h2 e) R R' hq hq' j
-    ((1 : Fin 2) - (j : Fin 2)) j' ((1 : Fin 2) - (j' : Fin 2)) (hne _) (hne _) (hj.trans hj'.symm)
+    i j' i' hi hi' (hj.trans hj'.symm)
   have hcr := (orderOneWard_cutReps f left anti).2
   have htl : ∀ (Q : MomentumRouting (orderOneWilsonGraph f left anti)) x,
-      tgtLoop (Term.base k Q) x = true := by
-    intro Q x
-    by_contra hx
-    have h0 := targetSpans_wilson f left anti Q (Pi.single x 1) (fun e he => by
-      have : Q.loopCoeff e x = 0 := by
-        by_contra hne
-        exact hx (List.any_eq_true.2 ⟨e, List.mem_finRange _, by simp [Term.base, he, hne]⟩)
-      simp [Pi.single_apply, this])
-    simpa using congrFun h0 x
+      tgtLoop (Term.base k Q) x = true := fun Q x =>
+    tgtLoop_of_spans (Term.base k Q) (targetSpans_wilson f left anti Q) x
   have hval : ∀ (Q : MomentumRouting (orderOneWilsonGraph f left anti)) ℓ,
       termEvalDAt (Term.base k Q) false 0 0 ℓ η ε = _ := fun Q ℓ =>
     termEvalDAt_of_noCut (Term.base k Q) hcr rfl (htl Q) ℓ η ε
   simp only [hval, integral_const_mul]
   refine congrArg _ ?_
-  obtain ⟨p1, p2⟩ := pinPlus_wilson f left anti k hk R hq j ((1 : Fin 2) - (j : Fin 2)) (hne _) hj
-  obtain ⟨p1', p2'⟩ := pinPlus_wilson f left anti k hk R' hq' j' ((1 : Fin 2) - (j' : Fin 2))
-    (hne _) hj'
+  obtain ⟨p1, p2⟩ := pinPlus_wilson f left anti k hk R hq j i hi hj
+  obtain ⟨p1', p2'⟩ := pinPlus_wilson f left anti k hk R' hq' j' i' hi'
+    hj'
   let M : Option ℝ → Measure LF.Momentum := fun o => match o with
     | some x => (Measure.dirac x).prod volume
     | none => volume
   haveI hM : ∀ o, SigmaFinite (M o) := by
     intro o; cases o <;> dsimp only [M] <;> infer_instance
   have hu' : (u : ℝ) = 1 ∨ (u : ℝ) = -1 := by rcases hu with h | h <;> simp [h]
-  exact integral_pinned_change (fun i => M (pinPlus (Term.base k R) i))
-    (fun i => M (pinPlus (Term.base k R') i)) j j' (congrArg M (p1.trans p1'.symm))
+  exact integral_pinned_change' hL (fun i => M (pinPlus (Term.base k R) i))
+    (fun i => M (pinPlus (Term.base k R') i)) j i j' i' hi hi' (congrArg M (p1.trans p1'.symm))
     (congrArg M p2) (congrArg M p2') (v : ℝ) (u : ℝ) hu'
     (fun L => preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
     (fun L => preIntegrandD (Term.base k R') ⟨0, L, 0, true⟩ η (4 - 2 * ε))
