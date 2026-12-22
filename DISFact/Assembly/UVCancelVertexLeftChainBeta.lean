@@ -229,6 +229,41 @@ theorem three_limits_twoPoleG_same {F₁ F₂ : ℂ → ℝ → ℂ} (K : ℂ �
   three_limits_twoPoleG K K x a₁ x a₂ α (fun _ => 0) (fun _ => 0) α (fun _ => 0) (fun _ => 0) S S
     hx hx h₁ h₂ (fun ε => by simp) (fun ε => by simp)
 
+/-- **[R.15a.3.p3.A6.6] The three `hbar` limits up to `O(s⁻²)`** (B62 "After #194", KH rework): if
+`F₁, F₂` differ from `G₁, G₂` by `O(s⁻²)` and `G₁, G₂` satisfy the three limits of
+[R.15a.3.p3.h5k] `hbar`, so do `F₁, F₂` (with the same `L`, `A`). Used to pass from the old-frame
+`twoPoleG` values to the `σ`/`φ`-averaged input [GE.E30a]. -/
+theorem three_limits_of_isBigO {F₁ F₂ G₁ G₂ : ℂ → ℝ → ℂ} {L A : ℂ → ℂ}
+    (hL : ∀ ε, Tendsto (G₁ ε) atTop (𝓝 (L ε)))
+    (hA : ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (G₁ ε s - L ε)) atTop (𝓝 (A ε)))
+    (hD : ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (G₁ ε s - G₂ ε s)) atTop (𝓝 0))
+    (h₁ : ∀ ε, Asymptotics.IsBigO atTop (fun s : ℝ => F₁ ε s - G₁ ε s) fun s : ℝ => (s ^ 2)⁻¹)
+    (h₂ : ∀ ε, Asymptotics.IsBigO atTop (fun s : ℝ => F₂ ε s - G₂ ε s) fun s : ℝ => (s ^ 2)⁻¹) :
+    (∀ ε, Tendsto (F₁ ε) atTop (𝓝 (L ε))) ∧
+      (∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (F₁ ε s - L ε)) atTop (𝓝 (A ε))) ∧
+      ∀ ε, Tendsto (fun s : ℝ => (s : ℂ) * (F₁ ε s - F₂ ε s)) atTop (𝓝 0) := by
+  have hinv : Tendsto (fun s : ℝ => (s ^ 2)⁻¹) atTop (𝓝 0) :=
+    (tendsto_pow_atTop two_ne_zero).inv_tendsto_atTop
+  have key : ∀ E : ℝ → ℂ, Asymptotics.IsBigO atTop E (fun s : ℝ => (s ^ 2)⁻¹) →
+      Tendsto (fun s : ℝ => (s : ℂ) * E s) atTop (𝓝 0) := by
+    intro E hE
+    have hs : Asymptotics.IsBigO atTop (fun s : ℝ => (s : ℂ)) fun s : ℝ => s :=
+      Asymptotics.isBigO_of_le _ fun s => by simp
+    refine (hs.mul hE).trans_tendsto ?_
+    refine tendsto_inv_atTop_zero.congr' ?_
+    filter_upwards [eventually_ne_atTop (0 : ℝ)] with s hs0
+    rw [pow_two, mul_inv, ← mul_assoc, mul_inv_cancel₀ hs0, one_mul]
+  refine ⟨fun ε => ?_, fun ε => ?_, fun ε => ?_⟩
+  · have := (hL ε).add ((h₁ ε).trans_tendsto hinv)
+    simp only [add_zero] at this
+    exact this.congr fun s => by ring
+  · have := (hA ε).add (key _ (h₁ ε))
+    simp only [add_zero] at this
+    exact this.congr fun s => by ring
+  · have := ((hD ε).add (key _ (h₁ ε))).sub (key _ (h₂ ε))
+    simp only [add_zero, sub_zero] at this
+    exact this.congr fun s => by ring
+
 set_option maxHeartbeats 800000 in
 /-- **[R.15a.3.p3.h5zz70] The chain pair's three limits from the pointwise data** (B62 "Step 5 (A)",
 carry-over (4)): for `t₁ ∈ T_{0,3} b` and the chain term `t₂ ∈ T_{0} t₁`, at the hard-cut
