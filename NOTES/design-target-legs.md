@@ -80,11 +80,9 @@ In Collins's notation `Z_jj¹ = −(V + δ₂)` (what B94 calls `Z_true`) and `(
 ### 2a. Wording, against Collins
 - [C] In (8.67) `W = A (1−K)⁻¹ B + D`; "K and B include the two full propagators on their upper side" (Fig. 8.12). All corrections on one target leg, including collinear insertions, therefore belong to `B`. Fig. 8.10 (self-energy on the vertical line) is "in the handbag category".
 - [C] The rung is `K`, a separate factor. In §8.8 he notes that graph (a) "is also among those included in the basic handbag", because there the lower bubble is the complete amplitude.
-- **Correction 1: which blob.** Q-G29 writes `Φ = ∫⟨P|ψ̄ψ|P⟩`, the complete amplitude `(1−K)⁻¹B`. With the rung graphs kept, that reading counts rungs twice. It also has a `1/k_T²` tail,
-  while H3 `decay` asks for a fall-off faster than any power. So `T.amp = B`: full leg propagators, no rungs. This is a docstring correction of an approved definition.
+- **Correction 1: which blob.** Q-G29 writes `Φ = ∫⟨P|ψ̄ψ|P⟩`, the complete amplitude `(1−K)⁻¹B`. With the rung graphs kept, that reading counts rungs twice. It also has a `1/k_T²` tail, while H3 `decay` asks for a fall-off faster than any power. So `T.amp = B`: full leg propagators, no rungs. This is a docstring correction of an approved definition.
 - **Correction 2: tadpoles.** Require X connected and at least one line X–target. Otherwise quark, gluon and ghost tadpoles on the hard part are removed too (32 DIS graphs at k = 2; colour 0, harmless).
-- **Correction 3: X and the cut.** X may contain cut lines, since `B` is summed over its final states. The one leaving line may be cut: then the vertex sits on one side
-  and the field on the other, and the graph is still in the correlator. [S] With "uncut only", 8 DIS graphs at k = 1 and 228 at k = 2 survive (8 and 88 nonzero by support and colour), among them the `ggg` fusion graphs with a cut gluon.
+- **Correction 3: X and the cut.** X may contain cut lines, since `B` is summed over its final states. The one leaving line may be cut: then the vertex sits on one side and the field on the other, and the graph is still in the correlator. [S] With "uncut only", 8 DIS graphs at k = 1 and 228 at k = 2 survive (8 and 88 nonzero by support and colour), among them the `ggg` fusion graphs with a cut gluon.
 - **Eikonal vertices** are not allowed in X (they belong to the operator); a run of them always has two eikonal lines leaving, so nothing changes.
 
 Proposed text: *no non-empty connected set X of vertices other than target, photon, operator and `eikonalG` vertices has a line to the target and at most one line to a vertex outside X ∪ {target}.*
@@ -100,8 +98,7 @@ Proposed text: *no non-empty connected set X of vertices other than target, phot
 | `T–q–x`, x sends a quark and a gluon up (vertex, interference) | 2 | kept | `A`, or `K` gluon |
 | target gluon ending on the hard part or a Wilson line | no X | kept | K gluon |
 
-- [P] Legs that come from one line splitting (`q → q g`, both going up) must be left out of `T.amp` with legs (q, g), because those graphs are kept.
-  In general the kept graphs define `T.amp` order by order by inversion. The present rules do this as well, with `T.amp` stripped of its leg corrections; neither choice is forced by consistency.
+- [P] Legs that come from one line splitting (`q → q g`, both going up) must be left out of `T.amp` with legs (q, g), because those graphs are kept. In general the kept graphs define `T.amp` order by order by inversion. The present rules do this as well, with `T.amp` stripped of its leg corrections; neither choice is forced by consistency.
 
 ### 2b. Counts [S] (`--full-blob`, `--full-blob-compare`)
 | | k = 1 | k = 2 |
