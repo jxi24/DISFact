@@ -53,7 +53,7 @@ theorem colorFactorD_eq_zero_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
   unfold colorFactorD
   refine mul_eq_zero_of_left (Finset.prod_eq_zero (Finset.mem_univ v) ?_) _
   have hp : isPdfOp v = false := by simp [isPdfOp, hv]
-  simp [hv, hp, Model.SM.slotKinds, Model.SM.lineRule]
+  simp [hv, hp, Model.SM.slotKinds, Model.SM.lineRule, Model.SM.bosonColor]
 
 /-- **[GE.CZ4.h1]** A DIS term whose graph has a ghost vertex is outside the chain scope
 [GE.E24]: the ghost vertex is neither the target nor of a chain kind, so `openChain` is `none`. -/

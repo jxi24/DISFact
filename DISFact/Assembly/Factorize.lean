@@ -1500,8 +1500,8 @@ theorem tendsto_sum_regionTermValue_one_of_ward (ren : MSbarScheme th D) (hren :
 
 /-- **[P4.h8.s1.z7] (TODO) Target-only insertions vanish.** An order-one DIS graph with a
 target-only insertion [P4.h8.s1.z1] has a vanishing region sum for large `Q` and small nonzero
-`ε`. Remaining work (graph values): the plus-collinear quark slash at the `qqg` vertex is next
-to the K-gluon slash, and their Clifford product vanishes by lightlikeness (B76 note). -/
+`ε`. **Looks false, stopped (B90):** the only region has the collinear set `{target, qqg vertex}`
+([P4.h8.s1.z17]), so the gluon is no K-gluon and the B76 lightlikeness argument does not apply. -/
 theorem sum_regionTermValue_one_eq_zero_of_targetOnly (ren : MSbarScheme th D)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 1)

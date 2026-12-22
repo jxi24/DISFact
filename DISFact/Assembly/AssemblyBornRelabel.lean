@@ -175,6 +175,8 @@ theorem preIntegrandD_approx_bornHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : C
     have hcR : pairChain tR = none := by erw [hc, hc₀]; rfl
     unfold preIntegrandPPD
     rw [hcR, hc₀]
+    simp only [preIntegrandGD, openChainG_eq_none_of_pairProj tR (by simp [hpR]),
+      openChainG_eq_none_of_pairProj t₀ (by simp [hp₀])]
   | some hs' =>
     have hcR : pairChain tR = some (hs'.map σH) := by erw [hc, hc₀]; rfl
     exact preIntegrandPPD_unrelabel_of t₀ tR hkin rfl hpF hvF hp hv hins hg hpR hp₀ (hz1.trans hz2.symm)
