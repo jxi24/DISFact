@@ -19,7 +19,6 @@ Labels: **[S]** script; **[D]** read off the definitions or Lean statements; **[
 Units: `a = C_F g² S_ε/(16π²)`, D = 4 − 2ε, Feynman gauge, true field counterterm `δ₂ = −a/ε` (called `δ₂ᵗ` in B16).
 
 ## Part 1. Pole check (`scripts/b94_pole_check.py`; it does not test the project's evaluator)
-
 ### 1a. DIS, per graph, relative to the Born cut graph
 | Graph | UV pole | IR/collinear pole | Sum |
 |---|---|---|---|
@@ -76,7 +75,6 @@ In Collins's notation `Z_jj¹ = −(V + δ₂)` (what B94 calls `Z_true`) and `(
 - This confirms the joint need for items 2 and 3 stated in B94, or for item 2 with the full-blob rule.
 
 ## Part 2. The full-blob rule
-
 ### 2a. Wording, against Collins
 - [C] In (8.67) `W = A (1−K)⁻¹ B + D`; "K and B include the two full propagators on their upper side" (Fig. 8.12). All corrections on one target leg, including collinear insertions, therefore belong to `B`. Fig. 8.10 (self-energy on the vertical line) is "in the handbag category".
 - [C] The rung is `K`, a separate factor. In §8.8 he notes that graph (a) "is also among those included in the basic handbag", because there the lower bubble is the complete amplitude.
