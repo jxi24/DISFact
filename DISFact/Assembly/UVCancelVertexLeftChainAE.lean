@@ -1,4 +1,5 @@
 import DISFact.Assembly.UVCancelVertexLeftChainBeta
+import DISFact.Assembly.UVCancelVertexLeftAntiZero
 
 /-!
 # [R.15a.3.p3] The chain pair `T₁V` / `T_{0}(T_{0,3} b)` on `vertexLeft`: the a.e. wrapper
@@ -136,6 +137,146 @@ theorem vertexLeft_hbar_chain_ae (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraph
     refine Filter.Eventually.of_forall fun bb => Filter.Eventually.of_forall fun lp =>
       ⟨0, 0, fun ε _ => ?_, fun ε _ => ?_, fun ε _ => ?_⟩ <;>
       simp only [z1, z2, Pi.zero_apply, sub_self, mul_zero] <;> exact tendsto_const_nhds
+
+/-- **[R.15a.3.p3.h5zz71]** The chain-pair `hbar` reduction on the antiquark graph `vertexLeftQ true f`
+(mirror of `vertexLeft_hbar_chain_ae`): good points are `p₄⁺ ≠ 0`, `p₆⁺ ≠ 0`, `p₆⁺ ≠ p₄⁺` and
+`sqD 8 ≠ 0` for `t₁` (bad `lp`: `0` and `−q₇ q⁺` on the branch `q₇ q⁻ > 0`; off it both inputs vanish). -/
+theorem antiVertexLeft_hbar_chain_ae (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ true f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
+    (hgood : ∀ bb lp, (∀ (tt : ℝ) (m : GE.FreeLoop t₁ → ℝ),
+        (t₁.factorTerm.propMom 4 (vertexLeftQFrameL true f t₁ bb lp tt m)).plus ≠ 0 ∧
+        (t₁.factorTerm.propMom 6 (vertexLeftQFrameL true f t₁ bb lp tt m)).plus ≠ 0 ∧
+        (t₁.factorTerm.propMom 6 (vertexLeftQFrameL true f t₁ bb lp tt m)).plus ≠
+          (t₁.factorTerm.propMom 4 (vertexLeftQFrameL true f t₁ bb lp tt m)).plus ∧
+        ∀ (dir : Fin (CtGraphs.vertexLeftQ true f).g.loops → ℤ) (lsq : ℝ) (e : Bool),
+          GE.sqD t₁.factorTerm ⟨dir, vertexLeftQFrameL true f t₁ bb lp tt m, lsq, e⟩ 8 ≠ 0) →
+      ∃ L A : ℂ → ℂ,
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) bb lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) bb lp 0) ε s - L ε))
+          atTop (𝓝 (A ε))) ∧
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) bb lp 0) ε s -
+          GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) bb lp 0) ε s)) atTop (𝓝 0)) :
+    ∀ᵐ bb ∂(GE.pinMeasure fun k : {k // k ≠ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops)} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
+      ∃ L A : ℂ → ℂ,
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) bb lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) bb lp 0) ε s - L ε))
+          atTop (𝓝 (A ε))) ∧
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) bb lp 0) ε s -
+          GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) bb lp 0) ε s)) atTop (𝓝 0) := by
+  have hk := vertexLeftQ_hardPlus_approx true f hR h₁
+  obtain ⟨i, hi⟩ := vertexLeftQ_hardCut_approx true f hR hl h₁
+  obtain ⟨hq2, hq4, hq7⟩ := vertexLeftQ_routing_qCoeff true f hR
+  have hq6 : b.route.qCoeff 6 = 0 := by
+    have p := b.route.pair_q 2
+    change b.route.qCoeff 6 = -b.route.qCoeff 2 at p
+    rw [p, hq2, neg_zero]
+  obtain ⟨-, hc0, hc1⟩ := vertexLeftQ_routing_eq true f hR
+  have hg : (GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i = 7 := GE.vertexLeftQ_cutReps_get true f i
+  by_cases hpos : 0 < (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.minus
+  · have hq7ne : (b.route.qCoeff 7 : ℝ) ≠ 0 := by rcases hq7 with h | h <;> simp [h]
+    have hqp : t₁.factorTerm.kin.q.plus ≠ 0 := by
+      have hm : t₁.factorTerm.kin.q.minus ≠ 0 := fun h => by
+        rw [h, mul_zero] at hpos; exact lt_irrefl _ hpos
+      simp only [GE.Kin.q, GE.photonMom] at hm ⊢
+      intro h0
+      apply hm
+      rw [mul_assoc, neg_eq_zero.mp h0, mul_zero, div_zero]
+    have hperp : t₁.factorTerm.kin.q.perp = 0 := by simp [GE.Kin.q, GE.photonMom]
+    refine ae_ae_of_ne_ne _ (fun _ => 0)
+      (fun _ => -((b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.plus)) _
+      (fun bb lp ha hc => hgood bb lp ?_)
+    intro tt m
+    have hp1 : ((vertexLeftQFrameL true f t₁ bb lp tt m) (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops)).plus = lp := by
+      unfold vertexLeftQFrameL
+      rw [GE.hardMap_fst_plus_of_ne _ _ _ _ _ hk (by simp [Fin.ext_iff])]
+      simp [GE.withHard]
+    have hp0 : ((vertexLeftQFrameL true f t₁ bb lp tt m) ⟨0, by simp [FGraph.loops]⟩).plus =
+        (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.plus := by
+      unfold vertexLeftQFrameL
+      rw [vertexLeftQ_hardMap_plus_zero_eq true f b hc0 hc1 hl t₁ h₁ hk hi,
+        vertexLeftQ_plusCoeff_seven true f b hc0 hc1 hl t₁ h₁, hperp]
+      simp
+    have hdb : ∀ h ∈ ({6, 4} : Finset (Fin (CtGraphs.vertexLeftQ true f).g.nH)), ∀ j k,
+        (b.lsub h j k).plus = if j = k then 1 else 0 := fun h _ j k => by
+      rw [hl h]; exact GE.MomSub.id_plus j k
+    have hw' : (t₁.factorTerm.propMom 4 (vertexLeftQFrameL true f t₁ bb lp tt m)).plus = lp ∧
+        (t₁.factorTerm.propMom 6 (vertexLeftQFrameL true f t₁ bb lp tt m)).plus -
+          (t₁.factorTerm.propMom 4 (vertexLeftQFrameL true f t₁ bb lp tt m)).plus =
+          (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.plus := by
+      obtain ⟨e4, e24⟩ := antiVertexLeft_plus_six_four f b hc0 hc1 hdb t₁ h₁
+        (vertexLeftQFrameL true f t₁ bb lp tt m)
+      rw [e24, e4, hp1, hp0, hq6, hq4]
+      simp
+    obtain ⟨hw4, hw24⟩ := hw'
+    have h5 : ∀ (dir : Fin (CtGraphs.vertexLeftQ true f).g.loops → ℤ) (lsq : ℝ) (e : Bool),
+        GE.sqD t₁.factorTerm ⟨dir, vertexLeftQFrameL true f t₁ bb lp tt m, lsq, e⟩ 8 ≠ 0 := by
+      intro dir lsq e
+      have hq8 := antiVertexLeft_routing_qCoeff_eight f hR
+      rw [antiVertexLeft_sqD_eight f b hc0 hc1 (fun j k => by rw [hl 8]; exact GE.MomSub.id_plus j k)
+        t₁ h₁ _ hperp]
+      refine Complex.ofReal_ne_zero.mpr ?_
+      dsimp only
+      rw [hp0, hp1, hq8]
+      push_cast
+      intro h0
+      have h1 : lp * ((b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.minus) = 0 := by
+        linear_combination (-1 / 2 : ℝ) * h0
+      exact mul_ne_zero ha hpos.ne' h1
+    refine ⟨by rw [hw4]; exact ha, fun h => hc (by linarith), fun h => mul_ne_zero hq7ne hqp
+      (by rw [← hw24, h, sub_self]), h5⟩
+  · have hz : ∀ (ℓ : LoopMomenta (CtGraphs.vertexLeftQ true f)) (m : GE.FreeLoop t₁ → ℝ) (tt : ℝ),
+        (GE.hardMap t₁ (Pi.single (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) 1) (-tt) ℓ m).2 = 0 := fun ℓ m tt =>
+      GE.hardMap_snd_eq_zero t₁ hk hi (fun L => by
+        rw [hg, vertexLeftQ_propMom_seven true f b hc0 hl t₁ h₁]; exact hpos) _ _ ℓ m
+    have hk₂ : t₂.hardPlus = some ⟨0, by simp [FGraph.loops]⟩ := by
+      rw [(vertexLeftQ_chain_fields true f hb h₁ h₂).2.2.2.2.2.1]; exact hk
+    obtain ⟨i₂, hi₂⟩ := vertexLeftQ_hardCut_chain true f hR hl hb h₁ h₂
+    have hz₂ : ∀ (ℓ : LoopMomenta (CtGraphs.vertexLeftQ true f)) (m : GE.FreeLoop t₂ → ℝ) (tt : ℝ),
+        (GE.hardMap t₂ (Pi.single (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) 1) (-tt) ℓ m).2 = 0 := fun ℓ m tt =>
+      GE.hardMap_snd_eq_zero t₂ hk₂ hi₂ (fun L => by
+        rw [GE.vertexLeftQ_cutReps_get true f i₂,
+          (vertexLeftQ_chain_five_seven true f hb h₁ h₂ ⟨0, L, 0, false⟩ L).2.2,
+          vertexLeftQ_propMom_seven true f b hc0 hl t₁ h₁]; exact hpos) _ _ ℓ m
+    have z1 : ∀ ℓ ε, GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) ℓ ε = 0 := fun ℓ ε => by
+      exact GE.uvBarInput_eq_zero_of_hardMap_snd t₁ _ ℓ ε hz
+    have z2 : ∀ ℓ ε, GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ true f).g.loops) ℓ ε = 0 := fun ℓ ε => by
+      exact GE.uvBarInput_eq_zero_of_hardMap_snd t₂ _ ℓ ε hz₂
+    refine Filter.Eventually.of_forall fun bb => Filter.Eventually.of_forall fun lp =>
+      ⟨0, 0, fun ε _ => ?_, fun ε _ => ?_, fun ε _ => ?_⟩ <;>
+      simp only [z1, z2, Pi.zero_apply, sub_self, mul_zero] <;> exact tendsto_const_nhds
+
+/-- **[R.15a.3.p3.h5zz71] `vertexLeft_hbar_chain_ae` over `Q`** (`a = false`: `vertexLeft_hbar_chain_ae`,
+`a = true`: `antiVertexLeft_hbar_chain_ae`), good points `vertexLeftQPlusGood` and `sqD (cond a 8 5) ≠ 0`. -/
+theorem vertexLeftQ_hbar_chain_ae (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
+    (hgood : ∀ bb lp, (∀ (tt : ℝ) (m : GE.FreeLoop t₁ → ℝ),
+        vertexLeftQPlusGood a f t₁.factorTerm (vertexLeftQFrameL a f t₁ bb lp tt m) ∧
+        ∀ (dir : Fin (CtGraphs.vertexLeftQ a f).g.loops → ℤ) (lsq : ℝ) (e : Bool),
+          GE.sqD t₁.factorTerm ⟨dir, vertexLeftQFrameL a f t₁ bb lp tt m, lsq, e⟩ (cond a 8 5) ≠ 0) →
+      ∃ L A : ℂ → ℂ,
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) bb lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) bb lp 0) ε s - L ε))
+          atTop (𝓝 (A ε))) ∧
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) bb lp 0) ε s -
+          GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) bb lp 0) ε s)) atTop (𝓝 0)) :
+    ∀ᵐ bb ∂(GE.pinMeasure fun k : {k // k ≠ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops)} => GE.pinPlus t₁ k.1), ∀ᵐ lp : ℝ,
+      ∃ L A : ℂ → ℂ,
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) bb lp 0) ε) atTop (𝓝 (L ε))) ∧
+        (∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) bb lp 0) ε s - L ε))
+          atTop (𝓝 (A ε))) ∧
+        ∀ ε : ℂ, ε.re < 1 → Tendsto (fun s : ℝ => (s : ℂ) * (GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) bb lp 0) ε s -
+          GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) (GE.withHard (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) bb lp 0) ε s)) atTop (𝓝 0) := by
+  cases a
+  · exact vertexLeft_hbar_chain_ae f hR hl hb h₁ h₂ fun bb lp H => hgood bb lp fun tt m => by
+      obtain ⟨x, y, z, e⟩ := H tt m
+      exact ⟨⟨x, y, z⟩, e⟩
+  · exact antiVertexLeft_hbar_chain_ae f hR hl hb h₁ h₂ fun bb lp H => hgood bb lp fun tt m => by
+      obtain ⟨x, y, z, e⟩ := H tt m
+      exact ⟨⟨x, y, z⟩, e⟩
 
 /-- **[R.15a.3.p3.h5zz72] Item (b), free slopes:** the chain term `t₂ ∈ T_{0} t₁` and
 `t₁ ∈ T_{0,3} b` have the same free slope in loop `1` on lines `2`, `4` (`hardSub {0}` scales only

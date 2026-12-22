@@ -113,6 +113,21 @@ theorem vertexLeft_hardMap_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraph
     GE.hardMap t₂ dir lsq ℓ 0 = GE.hardMap t₁ dir lsq ℓ 0 ∧ GE.cutJac t₂ ℓ = GE.cutJac t₁ ℓ := by
   exact vertexLeftQ_hardMap_chain false f hR hl hb h₁ h₂ dir lsq ℓ
 
+/-- **[R.15a.3.p3.h5zz68]** `vertexLeft_chain_five_seven` over `vertexLeftQ a f`: the chain term and `t₁`
+have the same line-`cond a 8 5` denominator and momentum and the same line-`7` momentum (the substitutions
+change only on `2, 4, 6, 9`). -/
+theorem vertexLeftQ_chain_five_seven (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (X : GE.HardSplit (CtGraphs.vertexLeftQ a f))
+    (L : GE.FullLoop (CtGraphs.vertexLeftQ a f)) :
+    GE.sqD t₂.factorTerm X (cond a 8 5) = GE.sqD t₁.factorTerm X (cond a 8 5) ∧
+      t₂.factorTerm.propMom (cond a 8 5) L = t₁.factorTerm.propMom (cond a 8 5) L ∧
+      t₂.factorTerm.propMom 7 L = t₁.factorTerm.propMom 7 L := by
+  rw [vertexLeftQ_chain_term a f hb h₁ h₂]
+  exact ⟨GE.sqD_factorTerm_lsub_congr t₁ _ _ _ (by cases a <;> simp (config := {decide := true})) X,
+    GE.propMom_factorTerm_lsub_congr t₁ _ _ _ (by cases a <;> simp (config := {decide := true})) L,
+    GE.propMom_factorTerm_lsub_congr t₁ _ _ 7 (by simp (config := {decide := true})) L⟩
+
 /-- **[R.15a.3.p3.h5zz68] Step (c), `p5`:** the chain term and `t₁` have the same line-`5` (and
 line-`7`) momenta and denominators (substitutions changed only on `2, 4, 6, 9`). -/
 theorem vertexLeft_chain_five_seven (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
@@ -121,11 +136,8 @@ theorem vertexLeft_chain_five_seven (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGr
     (L : GE.FullLoop (CtGraphs.vertexLeft f)) :
     GE.sqD t₂.factorTerm X 5 = GE.sqD t₁.factorTerm X 5 ∧
       t₂.factorTerm.propMom 5 L = t₁.factorTerm.propMom 5 L ∧
-      t₂.factorTerm.propMom 7 L = t₁.factorTerm.propMom 7 L := by
-  rw [vertexLeft_chain_term f hb h₁ h₂]
-  exact ⟨GE.sqD_factorTerm_lsub_congr t₁ _ _ 5 (by simp (config := {decide := true})) X,
-    GE.propMom_factorTerm_lsub_congr t₁ _ _ 5 (by simp (config := {decide := true})) L,
-    GE.propMom_factorTerm_lsub_congr t₁ _ _ 7 (by simp (config := {decide := true})) L⟩
+      t₂.factorTerm.propMom 7 L = t₁.factorTerm.propMom 7 L :=
+  vertexLeftQ_chain_five_seven false f hb h₁ h₂ X L
 
 /-- **[R.15a.3.p3.h5zz68] Step (b), plus components:** `hardSub {0}` keeps plus components, so the
 chain term and `t₁` have the same plus components on lines `4` and `2` at all momenta. -/
@@ -155,6 +167,46 @@ theorem vertexLeft_chain_plus_two_four (f : Fin th.nf) {b t₁ t₂ : GE.Term (C
   rw [(vertexLeftChainBase_fields f b).1, hq] at c4 c24
   exact ⟨c4.trans a4.symm, by linarith⟩
 
+/-- **[R.15a.3.p3.h5zz68]** `vertexLeft_chain_plus_two_four` on the antiquark graph: the chain term and
+`t₁` have the same plus components on lines `4` and `6`. -/
+theorem antiVertexLeft_chain_plus_six_four (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ true f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ true f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (L : GE.FullLoop (CtGraphs.vertexLeftQ true f)) :
+    (t₂.factorTerm.propMom 4 L).plus = (t₁.factorTerm.propMom 4 L).plus ∧
+      (t₂.factorTerm.propMom 6 L).plus = (t₁.factorTerm.propMom 6 L).plus := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeftQ_routing_eq true f hR
+  have hm := vertexLeftQ_chain_mem_base true f hb h₁ h₂
+  have hdb : ∀ h ∈ ({6, 4} : Finset (Fin (CtGraphs.vertexLeftQ true f).g.nH)), ∀ j k,
+      (b.lsub h j k).plus = if j = k then 1 else 0 := fun h _ j k => by
+    rw [hl h]; exact GE.MomSub.id_plus j k
+  have hdc : ∀ h ∈ ({6, 4} : Finset (Fin (CtGraphs.vertexLeftQ true f).g.nH)), ∀ j k,
+      ((vertexLeftQChainBase true f b).lsub h j k).plus = if j = k then 1 else 0 := by
+    intro h hh j k
+    have e : (vertexLeftQChainBase true f b).lsub h = (hardSub b.route {0}).comp (b.lsub h) := by
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hh
+      rcases hh with rfl | rfl <;> simp (config := {decide := true}) [vertexLeftQChainBase]
+    rw [e]
+    exact hardSub_comp_plus_of_plusDiag _ _ _ (hdb h hh) j k
+  obtain ⟨a4, a24⟩ := antiVertexLeft_plus_six_four f b hc0 hc1 hdb t₁ h₁ L
+  obtain ⟨c4, c24⟩ := antiVertexLeft_plus_six_four f (vertexLeftQChainBase true f b) hc0 hc1 hdc t₂ hm L
+  have hq : t₂.factorTerm.kin.q = t₁.factorTerm.kin.q := by
+    rw [vertexLeftQ_chain_term true f hb h₁ h₂]; rfl
+  rw [(vertexLeftQChainBase_fields true f b).1, hq] at c4 c24
+  exact ⟨c4.trans a4.symm, by linarith⟩
+
+/-- **[R.15a.3.p3.h5zz68]** `vertexLeft_chain_plus_two_four` over `vertexLeftQ a f`: lines `4` and
+`cond a 6 2` (`a = true`: `antiVertexLeft_chain_plus_six_four`). -/
+theorem vertexLeftQ_chain_plus_two_four (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (L : GE.FullLoop (CtGraphs.vertexLeftQ a f)) :
+    (t₂.factorTerm.propMom 4 L).plus = (t₁.factorTerm.propMom 4 L).plus ∧
+      (t₂.factorTerm.propMom (cond a 6 2) L).plus = (t₁.factorTerm.propMom (cond a 6 2) L).plus := by
+  cases a
+  · exact vertexLeft_chain_plus_two_four f hR hl hb h₁ h₂ L
+  · exact antiVertexLeft_chain_plus_six_four f hR hl hb h₁ h₂ L
+
 /-- **[R.15a.3.p3.h5zz69] Step (d): `β = 0`.** With the projector momentum along the plus direction
 (`P = (P⁺, 0, 0)`) and `p₇` along the minus direction (`p₇ = (0, c, 0)`), `N₁ₖ` at `s₅ = s₇ = 0`
 does not depend on the free minus component: its linear coefficient is `0`. -/
@@ -177,6 +229,50 @@ theorem vertexLeftN1k_coeff_one (q d : ℂ) (k p2 p5 : LC) (Pp c sk : ℝ) (ab :
   simp only [Complex.ofReal_one, Complex.ofReal_zero, mul_one, mul_zero, zero_add] at h1 h0 key
   linear_combination h0 + key - h1
 
+/-- **[R.15a.3.p3.h5zz69]** `vertexLeft_propMom_seven_hardMap` over `vertexLeftQ a f`. -/
+theorem vertexLeftQ_propMom_seven_hardMap (a : Bool) (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (dir : Fin (CtGraphs.vertexLeftQ a f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeftQ a f)) (m : GE.FreeLoop t₁ → ℝ) :
+    t₁.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1 =
+      ⟨0, (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.minus, 0⟩ := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeftQ_routing_eq a f hR
+  obtain ⟨i, hi⟩ := vertexLeftQ_hardCut_approx a f hR hl h₁
+  have hperp : t₁.factorTerm.kin.q.perp = 0 := by simp [GE.Kin.q, GE.photonMom]
+  rw [vertexLeftQ_propMom_seven a f b hc0 hl t₁ h₁, vertexLeftQ_hardMap_plus_zero_eq a f b hc0 hc1 hl
+    t₁ h₁ (vertexLeftQ_hardPlus_approx a f hR h₁) hi, vertexLeftQ_plusCoeff_seven a f b hc0 hc1 hl t₁ h₁,
+    hperp]
+  simp
+
+/-- **[R.15a.3.p3.h5zz69]** `vertexLeft_N1k_coeff_one_T1V` over `vertexLeftQ a f` (`p2`, `p5` arbitrary). -/
+theorem vertexLeftQ_N1k_coeff_one_T1V (a : Bool) (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (dir : Fin (CtGraphs.vertexLeftQ a f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeftQ a f)) (m : GE.FreeLoop t₁ → ℝ)
+    (q d : ℂ) (k p2 p5 : LC) (sk : ℝ) (ab : ℂ × ℂ) :
+    (vertexLeftN1k q d k t₁.factorTerm.kin.projectorP p2 p5
+      (t₁.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1) sk 0 0 ab).coeff 1 = 0 := by
+  have hP : t₁.factorTerm.kin.projectorP = ⟨t₁.factorTerm.kin.T.Pplus, 0, 0⟩ := by
+    simp [GE.Kin.projectorP, GE.Term.factorTerm, approxTerm_support_leadingPower _ b t₁ h₁]
+  rw [hP, vertexLeftQ_propMom_seven_hardMap a f hR hl h₁]
+  exact vertexLeftN1k_coeff_one _ _ _ _ _ _ _ _ _
+
+/-- **[R.15a.3.p3.h5zz69]** `vertexLeft_N1k_coeff_one_chain` over `vertexLeftQ a f`. -/
+theorem vertexLeftQ_N1k_coeff_one_chain (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) (dir : Fin (CtGraphs.vertexLeftQ a f).g.loops → ℤ)
+    (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeftQ a f)) (m : GE.FreeLoop t₁ → ℝ)
+    (q d : ℂ) (k p2 p5 : LC) (sk : ℝ) (ab : ℂ × ℂ) :
+    (vertexLeftN1k q d k t₂.factorTerm.kin.projectorP p2 p5
+      (t₂.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1) sk 0 0 ab).coeff 1 = 0 := by
+  have e7 : ∀ L, t₂.factorTerm.propMom 7 L = t₁.factorTerm.propMom 7 L := fun L =>
+    (vertexLeftQ_chain_five_seven a f hb h₁ h₂ ⟨0, L, 0, false⟩ L).2.2
+  have eP : t₂.factorTerm.kin.projectorP = t₁.factorTerm.kin.projectorP := by
+    rw [vertexLeftQ_chain_term a f hb h₁ h₂]; rfl
+  rw [e7, eP]
+  exact vertexLeftQ_N1k_coeff_one_T1V a f hR hl h₁ dir lsq ℓ m q d k p2 p5 sk ab
+
 /-- **[R.15a.3.p3.h5zz69]** The hard cut line `7` of `t₁ ∈ T_{0,3} b` at the hard-cut kinematics is
 along the minus direction: `p₇ = (0, q₇ q⁻, 0)` (`k̂⁺ = q₇ q⁺`, `q_T = 0`). -/
 theorem vertexLeft_propMom_seven_hardMap (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs.vertexLeft f)}
@@ -184,14 +280,8 @@ theorem vertexLeft_propMom_seven_hardMap (f : Fin th.nf) {b t₁ : GE.Term (CtGr
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ)
     (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (m : GE.FreeLoop t₁ → ℝ) :
     t₁.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1 =
-      ⟨0, (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.minus, 0⟩ := by
-  obtain ⟨-, hc0, hc1⟩ := vertexLeft_routing_eq f hR
-  obtain ⟨i, hi⟩ := vertexLeft_hardCut_approx f hR hl h₁
-  have hperp : t₁.factorTerm.kin.q.perp = 0 := by simp [GE.Kin.q, GE.photonMom]
-  rw [vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁, vertexLeft_hardMap_plus_zero_eq f b hc0 hc1 hl
-    t₁ h₁ (vertexLeft_hardPlus_approx f hR h₁) hi, vertexLeft_plusCoeff_seven f b hc0 hc1 hl t₁ h₁,
-    hperp]
-  simp
+      ⟨0, (b.route.qCoeff 7 : ℝ) * t₁.factorTerm.kin.q.minus, 0⟩ :=
+  vertexLeftQ_propMom_seven_hardMap false f hR hl h₁ dir lsq ℓ m
 
 /-- **[R.15a.3.p3.h5zz69] Step (d) for `t₁`:** `β = 0` at the hard-cut kinematics of
 `t₁ ∈ T_{0,3} b` (leading-power projector along plus, `p₇` along minus). -/
@@ -201,11 +291,8 @@ theorem vertexLeft_N1k_coeff_one_T1V (f : Fin th.nf) {b t₁ : GE.Term (CtGraphs
     (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (m : GE.FreeLoop t₁ → ℝ)
     (q d : ℂ) (k p2 p5 : LC) (sk : ℝ) (ab : ℂ × ℂ) :
     (vertexLeftN1k q d k t₁.factorTerm.kin.projectorP p2 p5
-      (t₁.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1) sk 0 0 ab).coeff 1 = 0 := by
-  have hP : t₁.factorTerm.kin.projectorP = ⟨t₁.factorTerm.kin.T.Pplus, 0, 0⟩ := by
-    simp [GE.Kin.projectorP, GE.Term.factorTerm, approxTerm_support_leadingPower _ b t₁ h₁]
-  rw [hP, vertexLeft_propMom_seven_hardMap f hR hl h₁]
-  exact vertexLeftN1k_coeff_one _ _ _ _ _ _ _ _ _
+      (t₁.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1) sk 0 0 ab).coeff 1 = 0 :=
+  vertexLeftQ_N1k_coeff_one_T1V false f hR hl h₁ dir lsq ℓ m q d k p2 p5 sk ab
 
 /-- **[R.15a.3.p3.h5zz69] Step (d) for the chain term:** `β = 0` for `t₂ = T_{0}(T_{0,3} b)` at the
 hard-cut kinematics of `t₁` (same projector and line `7` as `t₁`). -/
@@ -216,14 +303,8 @@ theorem vertexLeft_N1k_coeff_one_chain (f : Fin th.nf) {b t₁ t₂ : GE.Term (C
     (lsq : ℝ) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (m : GE.FreeLoop t₁ → ℝ)
     (q d : ℂ) (k p2 p5 : LC) (sk : ℝ) (ab : ℂ × ℂ) :
     (vertexLeftN1k q d k t₂.factorTerm.kin.projectorP p2 p5
-      (t₂.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1) sk 0 0 ab).coeff 1 = 0 := by
-  have e7 : ∀ L, t₂.factorTerm.propMom 7 L = t₁.factorTerm.propMom 7 L := fun L => by
-    rw [vertexLeft_chain_term f hb h₁ h₂]
-    simp (config := {decide := true}) [GE.Term.factorTerm, GE.Term.propMom]
-  have eP : t₂.factorTerm.kin.projectorP = t₁.factorTerm.kin.projectorP := by
-    rw [vertexLeft_chain_term f hb h₁ h₂]; rfl
-  rw [e7, eP]
-  exact vertexLeft_N1k_coeff_one_T1V f hR hl h₁ dir lsq ℓ m q d k p2 p5 sk ab
+      (t₂.factorTerm.propMom 7 (GE.hardMap t₁ dir lsq ℓ m).1) sk 0 0 ab).coeff 1 = 0 :=
+  vertexLeftQ_N1k_coeff_one_chain false f hR hl hb h₁ h₂ dir lsq ℓ m q d k p2 p5 sk ab
 
 /-- **[R.15a.3.p3.A6.5] Step (d)(iv) with `β = γ = 0`:** if two compensator inputs are, for large
 `s`, the same constant times `twoPoleG` at `1/s` with the same poles `x`, the same `α` and
