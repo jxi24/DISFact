@@ -56,6 +56,12 @@ import DISFact.Graphs.LowOrderUV
 import DISFact.Graphs.BridgeColor
 import DISFact.Graphs.BridgeCutSign
 import DISFact.Graphs.BridgeFour
+import DISFact.Graphs.BridgeGgg
+import DISFact.Graphs.BridgeGggDirac
+import DISFact.Graphs.BridgeGggExample
+import DISFact.Graphs.BridgeGggFour
+import DISFact.Graphs.BridgeGggLorentz
+import DISFact.Graphs.BridgeGggOne
 import DISFact.Graphs.BridgeLine
 import DISFact.Graphs.BridgeSpin
 import DISFact.Graphs.GraphValues
