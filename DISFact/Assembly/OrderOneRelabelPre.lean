@@ -203,6 +203,8 @@ theorem chainElemsD_relabel_of (hkin : tR.kin = t₀.kin)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
     (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl)
     (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (pm : PhotonMode)
     (ch' ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd)))
     (hV : ∀ v, vertexLineD tR pm ch' (σV v) = vertexLineD t₀ pm ch v)
@@ -215,7 +217,7 @@ theorem chainElemsD_relabel_of (hkin : tR.kin = t₀.kin)
     change chainElemsD tR H η pm (σH h0 :: rest.map σH) ch' = _
     simp only [chainElemsD]
     erw [← List.map_reverse, List.flatMap_map]
-    simp only [quarkLineD_unrelabel_of t₀ tR hp hins, ctVertexLineD_unrelabel_of t₀ tR hkin hp hv,
+    simp only [quarkLineD_unrelabel_of t₀ tR hp hins hr₀ hrR, ctVertexLineD_unrelabel_of t₀ tR hkin hp hv,
       relabel_vtx, hV]
 
 /-- **[P4.h8.r1.h19]** The hard matrix [GE.E24x] of a graph with one target gluon line transports
@@ -225,7 +227,10 @@ theorem pairHardMatD_relabel_of_one {hT hH : Fin Γ.g.nH} (h1 : OneTargetGluon �
     (hkin : tR.kin = t₀.kin)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hv : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.vertexMom (σH h) L = t₀.vertexMom h L)
-    (hins : ∀ h, tR.ins (σH h) = t₀.ins h) (hgn : tR.gnum (σH hH) = t₀.gnum hH)
+    (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl)
+    (hgn : tR.gnum (σH hH) = t₀.gnum hH)
     (H : HardSplit (Γ.relabel σV σH)) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (hs : List (Fin Γ.g.nH)) (μT' μT : Fin Γ.g.nH → Fin 4) (hμ : μT' (σH hT) = μT hT) :
     pairHardMatD tR H η d pm (hs.map σH) μT' =
@@ -248,7 +253,7 @@ theorem pairHardMatD_relabel_of_one {hT hH : Fin Γ.g.nH} (h1 : OneTargetGluon �
     unfold pairHardLineD
     erw [e1, e2, hc (Γ.relabel σV σH), hc Γ, hE]
     refine congrArg₂ fsmul rfl ?_
-    erw [chainElemsD_relabel_of t₀ tR hkin hp hv hins H η pm _ _ (fun v => ?_) hs]
+    erw [chainElemsD_relabel_of t₀ tR hkin hp hv hins hr₀ hrR H η pm _ _ (fun v => ?_) hs]
     erw [vertexLineD_of_one h1' tR, vertexLineD_of_one h1 t₀]
     exact gluonVertexLine_relabel t₀ tR hkin pm _ _ hH v (hu v)
   unfold pairHardMatD
@@ -266,6 +271,8 @@ theorem preIntegrandPPT_relabel_of (hkin : tR.kin = t₀.kin)
     (hlp : tR.leadingPower = t₀.leadingPower)
     (hp : ∀ (h : Fin Γ.g.nH) (L : FullLoop Γ), tR.propMom (σH h) L = t₀.propMom h L)
     (hins : ∀ h, tR.ins (σH h) = t₀.ins h)
+    (hr₀ : ∀ h, t₀.res h = none := by exact fun _ => rfl)
+    (hrR : ∀ h, tR.res h = none := by exact fun _ => rfl)
     {hl hr : Fin Γ.g.nH} (hpR : tR.pairProj = [.quark (σH hl) (σH hr)])
     (hp₀ : t₀.pairProj = [.quark hl hr])
     (hcl : closedFermionLoops (Γ := Γ.relabel σV σH) = closedFermionLoops (Γ := Γ))
@@ -307,7 +314,7 @@ theorem preIntegrandPPT_relabel_of (hkin : tR.kin = t₀.kin)
     (fun h => spin4 (Γ.g.field h) (σ h).1) (fun h => key _ _ (σH.symm_apply_apply h))
   refine congrArg₂ (· * ·) ?_ ?_
   · erw [hM' .metric, hM' .momenta]
-  · refine pairSpinFactor_pairFlow_unrelabel_of t₀ tR hp hins H.loops η _ _ (fun h => ?_) hl hr
+  · refine pairSpinFactor_pairFlow_unrelabel_of t₀ tR hp hins hr₀ hrR H.loops η _ _ (fun h => ?_) hl hr
     erw [relabel_pair]
     by_cases e2 : h = Γ.g.pair h0
     · subst e2

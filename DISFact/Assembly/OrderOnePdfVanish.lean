@@ -62,9 +62,10 @@ theorem breakpoints_length_le_one {Γ : CutGraph nf} (k : Kin nf) (R : MomentumR
     rw [neg_div]
 
 /-- **[P4.h8.s2.z23]** Criterion for a vanishing dim-reg value [GE.15] with an arbitrary
-functional `D`: the pre-integrand is `0` and a hard loop has at most one breakpoint. -/
+functional `D`, for a PDF term: the pre-integrand is `0` and a hard loop has at most one breakpoint. -/
 theorem termEvalD_eq_zero_of_breakpoints {Γ : CutGraph nf} (D : DimReg) (t : Term Γ)
-    (hct : t.pdfCt = none) (h0 : ∀ H η d, preIntegrandD t H η d = 0)
+    (hct : t.pdfCt = none) (hpdf : t.kin.pdf.isSome = true)
+    (h0 : ∀ H η d, preIntegrandD t H η d = 0)
     (hb : ∀ j c, hardShape t.route = .one j c → ∀ ℓ, (breakpoints t j ℓ).length ≤ 1) (ε : ℂ) :
     termEvalD D t ε = 0 := by
   rw [termEvalD_of_pdfCt_none _ _ hct]
@@ -73,7 +74,7 @@ theorem termEvalD_eq_zero_of_breakpoints {Γ : CutGraph nf} (D : DimReg) (t : Te
   have hl : limUnder (𝓝[>] (0 : ℝ)) (fun _ : ℝ => (0 : ℂ)) = 0 := tendsto_const_nhds.limUnder_eq
   unfold termEvalDBare
   split_ifs
-  · rfl
+  · simp [struckValueD, hpdf]
   · cases hs : hardShape t.route with
     | tree => simp [hA, hl]
     | other => simp
@@ -195,7 +196,7 @@ theorem pdfGraphValue_eq_zero_of_single_line {th : QCDTheory} (D : DimReg)
   split_ifs
   · simp
   · simp only [evalD, Finsupp.linearCombination_single, one_smul]
-    refine termEvalD_eq_zero_of_breakpoints D _ rfl (fun H η d => ?_) (fun j c hs ℓ => ?_) ε
+    refine termEvalD_eq_zero_of_breakpoints D _ rfl rfl (fun H η d => ?_) (fun j c hs ℓ => ?_) ε
     · unfold preIntegrandD
       rw [if_pos (by rfl)]
       exact h0 _ H η d

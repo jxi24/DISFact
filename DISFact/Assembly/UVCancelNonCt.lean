@@ -106,7 +106,7 @@ theorem remainderUVValueD_eq_zero_of_uvSubsOf_nil (D : DimReg) (ct : CounterTerm
 /-- **[R.15a.3.p3.h2] Closed form of the UV-subtraction value without counterterm vertices:**
 for a routed cut graph without counterterm vertices, the UV-subtraction value [R.15a.d1] of its
 remainder is the sum over the terms `u` of the remainder expression [RG.15.d1] of their
-coefficient times `0` on on-shell insertions [GE.E27b], else `μ^{ε gPower}` [GE.E14s] times the
+coefficient times [R.15a.d1r] on on-shell insertions [GE.E27b] (B93 (A); old: `0`), else `μ^{ε gPower}` [GE.E14s] times the
 sum of the values [R.15a.d1a] of the graph's [GE.19a] entries ([R.15a.d1b], [GE.15k]). -/
 theorem remainderUVValueD_eq_sum_of_hasCt_false (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (i : StructFn) (x Q μr : ℝ)
@@ -115,7 +115,7 @@ theorem remainderUVValueD_eq_sum_of_hasCt_false (D : DimReg) (ct : CounterTerms 
     remainderUVValueD D th ct T Γ i x Q μr ε =
       ∑ u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support,
         regionRemainderExpr th ct T Γ i x Q μr u *
-          (if GE.onShellInsertion u then 0 else
+          (if GE.onShellInsertion u then struckUVValueD D u ε else
             FR.couplingFactor μr ε Γ.g.gPower *
               ((GE.uvSubsOf R).map fun e => uvSubValueD D u e.loop ε).sum) := by
   rw [remainderUVValueD, Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply]

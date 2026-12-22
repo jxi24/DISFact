@@ -134,7 +134,14 @@ antiquark leaving `T` on the left of the cut. After `w = −z` this is Collins (
 `f_q̄(ξ) = ∫ dw⁻/(2π) e^{−iξP⁺w⁻} Tr[(γ⁺/2) ⟨P| ψ(w) ψ̄(0) |P⟩]`, with the same field order and
 Fourier sign. The two leg orders are independent data in `amp`. The Wilson
 line of the gauge-invariant definition (§7.5) comes from the explicit eikonal lines of the PDF
-graphs, not from `T`. -/
+graphs, not from `T`.
+
+Old → new (docstring only; Q-TLEG, project lead 2026-12-22): "the full blob is the correlator `Φ`" →
+`amp` is Collins's `B` (Collins 2011, (8.67) and Fig. 8.12): full propagators on its legs, so all
+corrections on a single target leg are inside `amp` and excluded from the graphs ([G.20c]), but no
+ladder rungs. The correlator `Φ` written above also contains the rungs, which the graphs keep
+([G.20], [G.21]); it fixes the orientation, field order and normalization of `amp`, not its
+diagram content. -/
 structure TargetSubgraph (nf : ℕ) where
   /-- the target's plus momentum -/
   Pplus : ℝ

@@ -302,13 +302,13 @@ theorem preIntegrandD_adjTerm (f : Fin nf) (left anti : Bool)
   rw [hc, hc₀, findTarget_relabel ht, ht₀']
   simp only [Option.map_some]
   rw [ite_eq_left hoR, ite_eq_left ho₀]
-  refine preIntegrandPPT_relabel_of t₀ tR hkin rfl hp hins hpR hp₀
+  refine preIntegrandPPT_relabel_of t₀ tR hkin rfl hp hins (fun _ => rfl) (fun _ => rfl) hpR hp₀
     (closedFermionLoops_adjacent_relabel f left anti σV σH)
     (fun σ => colorFactorD_adjacent_relabel f left anti σV σH t₀ tR hkin σ) (0 : Fin 4)
     (fun σ L => targetFactor_relabel_three t₀ tR hkin hv rfl rfl σ L _ hl hkey) H η d _
     fun pm μT' μT hμ => ?_
   exact pairHardMatD_relabel_of_one t₀.factorTerm tR.factorTerm (oneTargetGluon_adjacent f left anti)
-    (fun v => slots_adjacent f left anti v .gluon) rfl hpF hvF hins
+    (fun v => slots_adjacent f left anti v .gluon) rfl hpF hvF hins (fun _ => rfl) (fun _ => rfl)
     (gnum_adjTerm f left anti σV σH k R) H η d pm _ μT' μT (hμ _)
 
 /-- **[P4.h8.m11]** [GE.E29] of the projected cut-adjacent term along a relabelling. -/
