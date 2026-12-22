@@ -219,4 +219,235 @@ theorem chainMatMD_qlp_26 (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catE
   simp only [hA, Matrix.cons_val]
   rw [hV]
 
+/-- **[R.15a.3.E.h2x11i]** Colour factor of an extension: the tree factor without the pair `1–4`, times the deltas `δ(1, 8) δ(4, 9)` and the unit `ctQuark` colour matrix. -/
+theorem colorFactorD_qlp (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeft'FG f g))
+    (τ : Assign (catEarsFGCut1 f g)) (a : HIdx (catEarsCtQuarkLeft'FG f g) 8)
+    (b : HIdx (catEarsCtQuarkLeft'FG f g) 9) :
+    colorFactorD (Term.base k R) (qlpExt f g τ a b) =
+      (vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 0 *
+        vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 1 *
+        vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 2 *
+        (pairColorFactor τ 0 * pairColorFactor τ 2 * pairColorFactor τ 3)) *
+      ((if col3 (.antiquark f) (τ 1).2 = col3 (.quark f) a.2 then 1 else 0) *
+        (if col3 (.quark f) (τ 4).2 = col3 (.antiquark f) b.2 then 1 else 0) *
+        (1 : Matrix (Fin 3) (Fin 3) ℂ) (col3 (.quark f) a.2) (col3 (.antiquark f) b.2)) := by
+  rw [colorFactorD_eq_prod, Fin.prod_univ_four]
+  have hp : (∏ h ∈ Finset.univ.filter (fun h : Fin (catEarsCtQuarkLeft'FG f g).g.nH =>
+      h < (catEarsCtQuarkLeft'FG f g).g.pair h), pairColorFactor (qlpExt f g τ a b) h) =
+      pairColorFactor (qlpExt f g τ a b) 0 * pairColorFactor (qlpExt f g τ a b) 1 *
+      pairColorFactor (qlpExt f g τ a b) 2 * pairColorFactor (qlpExt f g τ a b) 3 *
+        pairColorFactor (qlpExt f g τ a b) 4 := by
+    simp [Finset.prod_filter, Fin.prod_univ_succ, mul_assoc]
+  have v0 : vertexColorFactor (Term.base k R) (qlpExt f g τ a b) 0 =
+      vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 0 := rfl
+  have v1a : vertexColorFactor (Term.base k R) (qlpExt f g τ a b) 1 =
+      (1 : Matrix (Fin 3) (Fin 3) ℂ) (col3 (.quark f) (τ 4).2) (col3 (.antiquark f) (τ 5).2) := by
+    simp [vertexColorFactor, Term.base, slotHE, hList, findField, List.finRange_succ,
+      Model.SM.lineRule, Model.SM.slotKinds, isPdfOp, Matrix.cons_val, slotField] <;> rfl
+  have v1b : vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 1 =
+      (1 : Matrix (Fin 3) (Fin 3) ℂ) (col3 (.quark f) (τ 4).2) (col3 (.antiquark f) (τ 5).2) := by
+    simp [vertexColorFactor, Term.base, slotHE, hList, findField, List.finRange_succ,
+      Model.SM.lineRule, Model.SM.slotKinds, isPdfOp, Matrix.cons_val, slotField] <;> rfl
+  have v2a : vertexColorFactor (Term.base k R) (qlpExt f g τ a b) 2 =
+      (1 : Matrix (Fin 3) (Fin 3) ℂ) (col3 (.quark g) (τ 6).2) (col3 (.antiquark g) (τ 7).2) := by
+    simp [vertexColorFactor, Term.base, slotHE, hList, findField, List.finRange_succ,
+      Model.SM.lineRule, Model.SM.slotKinds, isPdfOp, Matrix.cons_val, slotField] <;> rfl
+  have v2b : vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 2 =
+      (1 : Matrix (Fin 3) (Fin 3) ℂ) (col3 (.quark g) (τ 6).2) (col3 (.antiquark g) (τ 7).2) := by
+    simp [vertexColorFactor, Term.base, slotHE, hList, findField, List.finRange_succ,
+      Model.SM.lineRule, Model.SM.slotKinds, isPdfOp, Matrix.cons_val, slotField] <;> rfl
+  have v3 : vertexColorFactor (Term.base k R) (qlpExt f g τ a b) 3 =
+      (1 : Matrix (Fin 3) (Fin 3) ℂ) (col3 (.quark f) a.2) (col3 (.antiquark f) b.2) := by
+    simp [vertexColorFactor, slotHE, hList, findField, List.finRange_succ,
+      Model.SM.lineRule, Model.SM.slotKinds, isPdfOp, Matrix.cons_val, slotField, Model.SM.ctQuark] <;> rfl
+  have p1 : pairColorFactor (qlpExt f g τ a b) 1 =
+      if col3 (.antiquark f) (τ 1).2 = col3 (.quark f) a.2 then 1 else 0 := rfl
+  have p4 : pairColorFactor (qlpExt f g τ a b) 4 =
+      if col3 (.quark f) (τ 4).2 = col3 (.antiquark f) b.2 then 1 else 0 := rfl
+  have p0 : pairColorFactor (qlpExt f g τ a b) 0 = pairColorFactor τ 0 := rfl
+  have p2 : pairColorFactor (qlpExt f g τ a b) 2 = pairColorFactor τ 2 := rfl
+  have p3 : pairColorFactor (qlpExt f g τ a b) 3 = pairColorFactor τ 3 := rfl
+  rw [hp, v0, v1a, v1b, v2a, v2b, v3, p0, p1, p2, p3, p4]
+  ring
+
+/-- **[R.15a.3.E.h2x11i]** Colour factor of tree cut 1 in the same split form (pair `1–4` separate). -/
+theorem colorFactorD_tree_qlp (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeft'FG f g))
+    (τ : Assign (catEarsFGCut1 f g)) :
+    colorFactorD (Term.base k (routingQLptoTree f g R)) τ =
+      (vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 0 *
+        vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 1 *
+        vertexColorFactor (Term.base k (routingQLptoTree f g R)) τ 2 *
+        (pairColorFactor τ 0 * pairColorFactor τ 2 * pairColorFactor τ 3)) *
+      (if col3 (.antiquark f) (τ 1).2 = col3 (.quark f) (τ 4).2 then 1 else 0) := by
+  rw [colorFactorD_eq_prod, Fin.prod_univ_three]
+  have hp : (∏ h ∈ Finset.univ.filter (fun h : Fin (catEarsFGCut1 f g).g.nH =>
+      h < (catEarsFGCut1 f g).g.pair h), pairColorFactor τ h) =
+      pairColorFactor τ 0 * pairColorFactor τ 1 * pairColorFactor τ 2 * pairColorFactor τ 3 := by
+    simp [Finset.prod_filter, Fin.prod_univ_succ, mul_assoc]
+  have p1 : pairColorFactor τ 1 =
+      if col3 (.antiquark f) (τ 1).2 = col3 (.quark f) (τ 4).2 then 1 else 0 := rfl
+  rw [hp, p1]
+  ring
+
+/-- **[R.15a.3.E.h2x11j]** The target factor of an extension equals the tree target factor (target legs `0..3` in both). -/
+theorem targetFactor_qlp (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsCtQuarkLeft'FG f g))
+    (L : FullLoop (catEarsCtQuarkLeft'FG f g)) (τ : Assign (catEarsFGCut1 f g))
+    (a : HIdx (catEarsCtQuarkLeft'FG f g) 8) (b : HIdx (catEarsCtQuarkLeft'FG f g) 9) :
+    targetFactor (Term.base k R) (qlpExt f g τ a b) L 0 =
+      targetFactor (Term.base k (routingQLptoTree f g R)) τ (qlpLoop f g L) 0 := by
+  have hf := f.isLt
+  have hg := g.isLt
+  have e1 : targetFactorEdges (Term.base k R) 0 = [0, 1, 2, 3] := by
+    have hl : hList (catEarsCtQuarkLeft'FG f g) 0 = [0, 1, 2, 3] := by
+      simp [hList, List.finRange_succ]
+    simp only [targetFactorEdges, hl, List.length_cons, List.length_nil]
+    rw [ite_eq_left_of_eq_true _ _ (by simp)]
+    exact List.mergeSort_of_pairwise (by simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, List.Pairwise.nil, and_true, targetLegOrderKey]; simp; refine ⟨⟨by omega, by omega⟩, le_trans (Nat.add_le_add_left (le_of_lt hf) nf) (by omega), le_trans (Nat.add_le_add_left (le_of_lt hf) nf) (by omega)⟩)
+  have e2 : targetFactorEdges (Term.base k (routingQLptoTree f g R)) 0 = [0, 1, 2, 3] := by
+    have hl : hList (catEarsFGCut1 f g) 0 = [0, 1, 2, 3] := by
+      simp [hList, List.finRange_succ]
+    simp only [targetFactorEdges, hl, List.length_cons, List.length_nil]
+    rw [ite_eq_left_of_eq_true _ _ (by simp)]
+    exact List.mergeSort_of_pairwise (by simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, List.Pairwise.nil, and_true, targetLegOrderKey]; simp; refine ⟨⟨by omega, by omega⟩, le_trans (Nat.add_le_add_left (le_of_lt hf) nf) (by omega), le_trans (Nat.add_le_add_left (le_of_lt hf) nf) (by omega)⟩)
+  unfold targetFactor
+  rw [e1, e2]
+  unfold targetFactorOn
+  have k1 : (Term.base k R).kin = k := rfl
+  have k2 : (Term.base k (routingQLptoTree f g R)).kin = k := rfl
+  have b1 : (Term.base k R).blobMap = none := rfl
+  have b2 : (Term.base k (routingQLptoTree f g R)).blobMap = none := rfl
+  simp only [k1, k2, b1, b2, reduceCtorEq, ite_false]
+  congr 1
+  · funext j; fin_cases j <;> simp [propMom_qlp]
+  · funext j; fin_cases j <;> rfl
+  · funext j; fin_cases j <;> rfl
+
+/-- **[R.15a.3.E.h2x11k]** The colour and spin sum over the labels of the inserted half-edges `8, 9`:
+spin `0` on both, `Σ_{a b} δ(x, a) δ(y, b) 1(a, b) = δ(x, y)`. -/
+theorem qlp_label_sum (x y : Fin 3) (W T M : ℂ) :
+    ∑ a : Fin 4 × Fin 3, ∑ b : Fin 4 × Fin 3,
+      (if a.1 = 0 ∧ b.1 = 0 then
+        W * ((if x = a.2 then 1 else 0) * (if y = b.2 then 1 else 0) *
+          (1 : Matrix (Fin 3) (Fin 3) ℂ) a.2 b.2) * T * (-M) else 0) =
+      -(W * (if x = y then 1 else 0) * T * M) := by
+  simp only [Fintype.sum_prod_type, Fin.sum_univ_four, Fin.sum_univ_three, Matrix.one_apply]
+  fin_cases x <;> fin_cases y <;> simp
+
+/-- **[R.15a.3.E.h2x11l]** The several-chain amplitude of an extension at `η = 0`, off `p²(4) = 0`,
+is minus the tree amplitude (chain `[0, 4, 8]` ↦ `−[0, 4]` by [R.15a.3.E.h2x11g], `[2, 6]` equal). -/
+theorem multiChainAmpD_qlp (f g : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (catEarsCtQuarkLeft'FG f g))
+    (L : FullLoop (catEarsCtQuarkLeft'FG f g)) (d : ℂ)
+    (hs4 : sqD (Term.base k R) ⟨0, L, 0, true⟩ 4 ≠ 0) (τ : Assign (catEarsFGCut1 f g))
+    (a : HIdx (catEarsCtQuarkLeft'FG f g) 8) (b : HIdx (catEarsCtQuarkLeft'FG f g) 9) :
+    multiChainAmpD (Term.base k R) ⟨0, L, 0, true⟩ 0 d [[0, 4, 8], [2, 6]] (qlpExt f g τ a b) =
+      -multiChainAmpD (Term.base k (routingQLptoTree f g R)) ⟨0, qlpLoop f g L, 0, true⟩ 0 d
+        [[0, 4], [2, 6]] τ := by
+  obtain ⟨-, -, hR⟩ := catEarsCtQuarkLeft'FG_ctInputs f g k hk
+  have hch : openChains (Term.base k R) = some [[0, 4, 8], [2, 6]] := by
+    have e1 : ∀ f' : Fin nf, (FieldKind.antiquark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+      fun _ => rfl
+    have e2 : ∀ f' : Fin nf, (FieldKind.quark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+      fun _ => rfl
+    have e3 : ∀ f' n, (VertexKind.ctQuark f' n == (VertexKind.target : VertexKind nf)) = false :=
+      fun _ _ => rfl
+    have e4 : ∀ f', (VertexKind.current f' == (VertexKind.target : VertexKind nf)) = false :=
+      fun _ => rfl
+    simp (config := {decide := true}) [openChains, Term.base, hList, walkQuark, nextQuark,
+        findField, innerGluonReps, gluonReps, List.finRange_succ, List.filter, hk, e1, e2, e3, e4]
+  have hany1 : ([[0, 4, 8], [2, 6]] : List (List (Fin (catEarsCtQuarkLeft'FG f g).g.nH))).any
+      (fun hs => decide (2 ≤ photonCount (Γ := catEarsCtQuarkLeft'FG f g) hs)) = false := by
+    simpa [hch] using (hR R).2
+  have hany2 : ([[0, 4], [2, 6]] : List (List (Fin (catEarsFGCut1 f g).g.nH))).any
+      (fun hs => decide (2 ≤ photonCount (Γ := catEarsFGCut1 f g) hs)) = false := by
+    rfl
+  have ce1 : ∀ M : Matrix (Fin 4) (Fin 4) ℂ, chainEntryD (Γ := catEarsCtQuarkLeft'FG f g) (-M)
+      (qlpExt f g τ a b) [0, 4, 8] = -chainEntryD (Γ := catEarsFGCut1 f g) M τ [0, 4] := fun _ => rfl
+  have ce2 : ∀ M : Matrix (Fin 4) (Fin 4) ℂ, chainEntryD (Γ := catEarsCtQuarkLeft'FG f g) M
+      (qlpExt f g τ a b) [2, 6] = chainEntryD (Γ := catEarsFGCut1 f g) M τ [2, 6] := fun _ => rfl
+  have m1 := chainMatMD_qlp_048 f g k R L d .momenta none (Or.inl rfl)
+    (fun h => spin4 ((catEarsCtQuarkLeft'FG f g).g.field h) (qlpExt f g τ a b h).1)
+    (fun h => spin4 ((catEarsFGCut1 f g).g.field h) (τ h).1) hs4
+  have m2 := chainMatMD_qlp_26 f g k R L 0 d .momenta none (Or.inl rfl)
+    (fun h => spin4 ((catEarsCtQuarkLeft'FG f g).g.field h) (qlpExt f g τ a b h).1)
+    (fun h => spin4 ((catEarsFGCut1 f g).g.field h) (τ h).1)
+  have m3 : ∀ ρ : Fin 4, _ := fun ρ => chainMatMD_qlp_048 f g k R L d .metric (some ρ)
+    (Or.inr (by simp)) (fun h => spin4 ((catEarsCtQuarkLeft'FG f g).g.field h) (qlpExt f g τ a b h).1)
+    (fun h => spin4 ((catEarsFGCut1 f g).g.field h) (τ h).1) hs4
+  have m4 : ∀ ρ : Fin 4, _ := fun ρ => chainMatMD_qlp_26 f g k R L 0 d .metric (some ρ)
+    (Or.inr (by simp)) (fun h => spin4 ((catEarsCtQuarkLeft'FG f g).g.field h) (qlpExt f g τ a b h).1)
+    (fun h => spin4 ((catEarsFGCut1 f g).g.field h) (τ h).1)
+  have k1 : (Term.base k R).kin = k := rfl
+  have k2 : (Term.base k (routingQLptoTree f g R)).kin = k := rfl
+  unfold multiChainAmpD
+  simp only [hany1, hany2, Bool.false_eq_true, ite_false, List.map_cons, List.map_nil,
+    List.prod_cons, List.prod_nil, mul_one, m1, m2, m3, m4, ce1, ce2, k1, k2]
+  simp only [neg_mul, mul_neg, Finset.sum_neg_distrib]
+  ring
+
+/-- **[R.15a.3.E.h2x11] S9 T3 for QL'** (B67): at `η = 0`, off `p²(4) = 0`, the `d`-dimensional
+pre-integrand [GE.E26] of a base term of `catEarsCtQuarkLeft'FG f g` times its label count `4! 10!`
+is minus that of tree cut 1 at the restricted loop point times `3! 8!`. -/
+theorem preIntegrandD_catEarsCtQuarkLeft'FG_eq_tree (f g : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (catEarsCtQuarkLeft'FG f g))
+    (L : FullLoop (catEarsCtQuarkLeft'FG f g)) (d : ℂ)
+    (hs4 : sqD (Term.base k R) ⟨0, L, 0, true⟩ 4 ≠ 0) :
+    ((Nat.factorial 4 * Nat.factorial 10 : ℕ) : ℂ) *
+        preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ 0 d =
+      -(((Nat.factorial 3 * Nat.factorial 8 : ℕ) : ℂ) *
+        preIntegrandD (Term.base k (routingQLptoTree f g R)) ⟨0, qlpLoop f g L, 0, true⟩ 0 d) := by
+  have e1 : ∀ f' : Fin nf, (FieldKind.antiquark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+    fun _ => rfl
+  have e2 : ∀ f' : Fin nf, (FieldKind.quark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+    fun _ => rfl
+  have e3 : ∀ f' n, (VertexKind.ctQuark f' n == (VertexKind.target : VertexKind nf)) = false :=
+    fun _ _ => rfl
+  have e4 : ∀ f', (VertexKind.current f' == (VertexKind.target : VertexKind nf)) = false :=
+    fun _ => rfl
+  obtain ⟨-, hT, hR⟩ := catEarsCtQuarkLeft'FG_ctInputs f g k hk
+  have hch : openChains (Term.base k R) = some [[0, 4, 8], [2, 6]] := by
+    simp (config := {decide := true}) [openChains, Term.base, hList, walkQuark, nextQuark,
+        findField, innerGluonReps, gluonReps, List.finRange_succ, List.filter, hk, e1, e2, e3, e4]
+  have hch' : openChains (Term.base k (routingQLptoTree f g R)) = some [[0, 4], [2, 6]] := by
+    simp (config := {decide := true}) [openChains, Term.base, hList, walkQuark, nextQuark,
+        findField, innerGluonReps, gluonReps, List.finRange_succ, List.filter, hk, e1, e2, e4]
+  have hoc' : openChain (Term.base k (routingQLptoTree f g R)) = none := by
+    simp (config := {decide := true}) [openChain, Term.base, hList, walkQuark, nextQuark,
+      findField, List.finRange_succ, List.filter, hk]
+    split <;> rfl
+  have hT' : (List.finRange (catEarsFGCut1 f g).g.nV).find?
+      (fun v => (catEarsFGCut1 f g).g.kind v == .target) = some 0 := by
+    simp [List.finRange_succ]
+  have hcl : closedFermionLoops (Γ := catEarsCtQuarkLeft'FG f g) =
+      closedFermionLoops (Γ := catEarsFGCut1 f g) := by
+    simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark, nextQuark,
+      findField, hList, List.filter]
+  have hS : ∑ σ ∈ Finset.univ.filter (fun σ : Assign (catEarsCtQuarkLeft'FG f g) => tgtSpinOnly σ),
+      colorFactorD (Term.base k R) σ * targetFactor (Term.base k R) σ L 0 *
+        multiChainAmpD (Term.base k R) ⟨0, L, 0, true⟩ 0 d [[0, 4, 8], [2, 6]] σ =
+      -∑ τ ∈ Finset.univ.filter (fun τ : Assign (catEarsFGCut1 f g) => tgtSpinOnly τ),
+        colorFactorD (Term.base k (routingQLptoTree f g R)) τ *
+          targetFactor (Term.base k (routingQLptoTree f g R)) τ (qlpLoop f g L) 0 *
+          multiChainAmpD (Term.base k (routingQLptoTree f g R)) ⟨0, qlpLoop f g L, 0, true⟩ 0 d
+            [[0, 4], [2, 6]] τ := by
+    rw [Finset.sum_filter, Finset.sum_filter, ← Finset.sum_neg_distrib]
+    refine (Fintype.sum_equiv (qlpEquiv f g) _ _ (fun _ => rfl)).symm.trans ?_
+    rw [Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun τ _ => ?_
+    rw [Fintype.sum_prod_type]
+    simp only [qlpEquiv, Equiv.coe_fn_mk, tgtSpinOnly_qlpExt, colorFactorD_qlp, targetFactor_qlp,
+      multiChainAmpD_qlp f g k hk R L d hs4, colorFactorD_tree_qlp]
+    by_cases hP : tgtSpinOnly τ
+    · simp only [hP, true_and, ite_true]
+      exact qlp_label_sum _ _ _ _ _
+    · simp [hP]
+  rw [preIntegrandD_eq_MCD _ _ _ _ (by simpa [Term.base] using hk) (hR R).1,
+    preIntegrandD_eq_MCD _ _ _ _ (by simpa [Term.base] using hk) hoc']
+  unfold preIntegrandMCD
+  rw [hch, hT, hch', hT']
+  simp only [Term.factorTerm_base, hcl]
+  rw [hS]
+  norm_num [Nat.factorial]
+  ring
+
 end DISFact.CtGraphs
