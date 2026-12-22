@@ -374,18 +374,31 @@ P0a.4.5c | DISFact.DR.measurable_uncurry_of_mem_admissible | LebesgueProof.lean:
 P0a.4.3' | DISFact.DR.integrableOn_weightedLift_of_mem_admissible | LebesgueProof.lean:249 | [P0a.4.3] for admissible integrands
 P0a.4.8a | DISFact.DR.meromorphicAt_pieceIntegral_of_continues | LebesgueProof.lean:260 | A continued piece is meromorphic on the continuation region
 P0a.4.8b | DISFact.DR.radialDimReg_eq_lebesgue_of_continues | LebesgueProof.lean:278 | [P0a.4g] from strip integrability and continuation regions
-P0a.4.9a | DISFact.DR.radialTail | LebesgueProofIR.lean:23 | Radial tail of a profile in dimension `x`
-P0a.4.9b | DISFact.DR.re_add_pos_of_cutoffOrder_le | LebesgueProofIR.lean:28 | The cutoff order exceeds `−Re x`
-P0a.4.9c | DISFact.DR.radialDRAny_eq_integral_add_tail | LebesgueProofIR.lean:37 | Splitting the radial continuation at `ρ = 1`
-P0a.4.9d | DISFact.DR.TailContinues | LebesgueProofIR.lean:48 | Tail continuation over `A` from `H`
-P0a.4.9e | DISFact.DR.TailContinues.mono | LebesgueProofIR.lean:56 | A tail continuation from `H` is one from every `H' ⊆ H`
-P0a.4.9f | DISFact.DR.norm_cpow_mul_le_of_le_one | LebesgueProofIR.lean:63 | One-sided power bound on `(0, 1]`
-P0a.4.9g | DISFact.DR.integrable_cpow_mul_of_ge | LebesgueProofIR.lean:73 | One-sided interpolation on `(0, 1]`
-P0a.4.9h | DISFact.DR.meromorphicAt_pieceIntegral_of_tail | LebesgueProofIR.lean:95 | (IR) The piece is meromorphic past the margin
-P0a.4.9i | DISFact.DR.radialDimReg_eq_lebesgue_of_tail | LebesgueProofIR.lean:168 | [P0a.4.8b] with a tail continuation
-P0a.4.10 | DISFact.DR.exists_weightedLift_margin | LebesgueProofIR.lean:207 | [TODO-def] (M) Margin
-P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofIR.lean:219 | [TODO-def] (UV) Outer piece continued past `r + m`
-P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:230 | [TODO-def] Tail regularity of admissible integrands
+P0a.4.9a | DISFact.DR.radialTail | LebesgueProofIR.lean:24 | Radial tail of a profile in dimension `x`
+P0a.4.9b | DISFact.DR.re_add_pos_of_cutoffOrder_le | LebesgueProofIR.lean:29 | The cutoff order exceeds `−Re x`
+P0a.4.9c | DISFact.DR.radialDRAny_eq_integral_add_tail | LebesgueProofIR.lean:38 | Splitting the radial continuation at `ρ = 1`
+P0a.4.9d | DISFact.DR.TailContinues | LebesgueProofIR.lean:49 | Tail continuation over `A` from `H`
+P0a.4.9e | DISFact.DR.TailContinues.mono | LebesgueProofIR.lean:57 | A tail continuation from `H` is one from every `H' ⊆ H`
+P0a.4.9f | DISFact.DR.norm_cpow_mul_le_of_le_one | LebesgueProofIR.lean:64 | One-sided power bound on `(0, 1]`
+P0a.4.9g | DISFact.DR.integrable_cpow_mul_of_ge | LebesgueProofIR.lean:74 | One-sided interpolation on `(0, 1]`
+P0a.4.9h | DISFact.DR.meromorphicAt_pieceIntegral_of_tail | LebesgueProofIR.lean:96 | (IR) The piece is meromorphic past the margin
+P0a.4.9i | DISFact.DR.radialDimReg_eq_lebesgue_of_tail | LebesgueProofIR.lean:169 | [P0a.4.8b] with a tail continuation
+P0a.4.10 | DISFact.DR.exists_weightedLift_margin | LebesgueProofIR.lean:208 | [TODO-def] (M) Margin
+P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofIR.lean:220 | [TODO-def] (UV) Outer piece continued past `r + m`
+P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:231 | Tail regularity of admissible integrands
+P0a.4.13 | DISFact.DR.TailExp | LebesgueProofTail.lean:25 | Uniform tail expansion of order `N` on `A`
+P0a.4.13a | DISFact.DR.TailRegular | LebesgueProofTail.lean:44 | Tail regular on `A`
+P0a.4.13b | DISFact.DR.tailRegular_zero | LebesgueProofTail.lean:50 | The zero integrand is tail regular
+P0a.4.13c | DISFact.DR.TailRegular.add_smul | LebesgueProofTail.lean:55 | Tail regularity is closed under `f, g ↦ c f + g`
+P0a.4.13d | DISFact.DR.powerSum_ofFn | LebesgueProofTail.lean:92 | A power sum of a list of functions of the index
+P0a.4.13e | DISFact.DR.powerSumIntegral_ofFn_one | LebesgueProofTail.lean:97 | The closed-form integral of such a power sum at `ρ₀ = 1`
+P0a.4.14 | DISFact.DR.tailExp_integral | LebesgueProofTail.lean:106 | Tail part of one order
+P0a.4.15 | DISFact.DR.tailPiece_of_tailRegular | LebesgueProofTail.lean:207 | Tail parts of tail-regular integrands are meromorphic on `ℂ`
+P0a.4.16 | DISFact.DR.tailRegular_gaussian | LebesgueProofTail.lean:248 | Rescaled, translated Gaussians are tail regular on every set (no terms
+P0a.4.17 | DISFact.DR.tailRegular_propagatorProduct | LebesgueProofTail.lean:282 | [TODO-def] Real-mass propagator products are tail regular on balls
+P0a.4.18 | DISFact.DR.tailRegular_propagatorProductC | LebesgueProofTail.lean:289 | [TODO-def] Complex-mass propagator products are tail regular on balls
+P0a.4.19 | DISFact.DR.tailRegular_of_mem_wilsonGen | LebesgueProofTail.lean:296 | Generators are tail regular on balls
+P0a.4.20 | DISFact.DR.tailRegular_of_mem_admissible | LebesgueProofTail.lean:305 | Admissible integrands are tail regular on balls (span induction)
 P0.M0c | DISFact.DR.gamma_ne_zero_codiscrete | MasterIntegrals.lean:15 | Off a discrete set of `s`, neither `Γ(s/2)` nor `Γ(b − s/2)` is at a pole
 P0.M1 | DISFact.DR.tadpole | MasterIntegrals.lean:55 | Massive tadpole
 P0.M3 | DISFact.DR.masslessTadpole | MasterIntegrals.lean:85 | Massless tadpole vanishes (scaleless)

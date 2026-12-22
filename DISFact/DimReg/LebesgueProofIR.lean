@@ -1,5 +1,6 @@
 import DISFact.DimReg.LebesgueProof
 import DISFact.DimReg.Endpoint
+import DISFact.DimReg.LebesgueProofTail
 
 /-!
 # P0a.4: the IR rung (ball piece continued past the margin)
@@ -224,13 +225,25 @@ theorem exists_continuesPiece_outer {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand 
       ∃ G, ContinuesPiece r f (Metric.ball 0 R₀)ᶜ (leftHalf σUV) G := by
   sorry
 
-/-- **[P0a.4.12] (TODO) Tail regularity of admissible integrands.** For admissible `f` and every
+/-- **[P0a.4.12] Tail regularity of admissible integrands.** For admissible `f` and every
 `R`, the tail part of the ball piece over `|v| < R` is continued from all of `ℂ` (per generator:
 no singular point on `ρ ≥ 1`, `|v| < R`; span-closed by linearity of `uvPart`). -/
 theorem exists_tailContinues_of_mem_admissible {r : ℕ} {f : DRIntegrand r}
     (hf : f ∈ radialDimReg.admissible r) (R : ℝ) :
     ∃ G, TailContinues r f (Metric.ball 0 R) univ G := by
-  sorry
+  obtain ⟨-, hadm⟩ := splitGood_of_mem_admissible hf
+  have h := tailPiece_of_tailRegular (A := Metric.ball 0 R) measurableSet_ball
+    measure_ball_lt_top.ne (measurable_uncurry_of_mem_admissible hf)
+    (tailRegular_of_mem_admissible hf R) (fun v x => radialTail (f v) x) fun v _ E x hx => by
+      have hlt : x.re < ((hadm v).some.uv (cutoffOrder x)).order := by
+        refine lt_of_lt_of_le ?_ ((hadm v).some.uv_order _)
+        have h1 : |x.re| ≤ (⌈|x.re|⌉₊ : ℝ) := Nat.le_ceil _
+        have h2 : ((cutoffOrder x : ℕ) : ℝ) = (⌈|x.re|⌉₊ : ℝ) + 1 := by simp [cutoffOrder]
+        linarith [le_abs_self x.re]
+      show radialTail (f v) x = uvPart E 1 x
+      rw [radialTail, dif_pos (hadm v)]
+      exact uvPart_indep (hadm v).some.cont _ _ hlt hx one_pos
+  exact ⟨_, h.1, Eventually.of_forall fun s => ⟨h.2 s, rfl⟩⟩
 
 end DR
 
