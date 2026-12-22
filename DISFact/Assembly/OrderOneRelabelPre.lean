@@ -95,18 +95,20 @@ theorem tgtGluonKEntry_of_one {Γ : CutGraph nf} {hT hH : Fin Γ.g.nH} (h : OneT
     simp only [hk, Bool.false_eq_true, ite_false, h.pair_H]
     cases t.gnum hH <;> simp [tgtGluonEntry, hk, h.pair_H]
 
+/-- **[P4.h8.r1.d5]** Coupling of a vertex [GE.E24c] for the kinematic data `K`. -/
+noncomputable def vertexCoupling (K : Kin nf) (left : Bool) (κ : VertexKind nf) : ℂ :=
+  let zero : ℕ → (Fin 4 → ℂ) := fun _ => 0
+  match Model.SM.lineRule (V := Fin 4 → ℂ) ⟨nf, K.charge, K.gaugeParam⟩
+      (4 * Real.pi) 1 0 left κ zero zero 0 with
+  | some (.vertex _ c _, _) => Chain.sideConj left c
+  | _ => 0
+
 /-- **[P4.h8.r1.d4]** Flat line of a vertex [GE.E24c] with the slashed target-gluon ends
 `eT` (target end) and `eH` (hard end). -/
 noncomputable def gluonVertexLine {Γ : CutGraph nf} (t : Term Γ) (pm : PhotonMode)
     (eT eH : List (Chain.FTerm (Fin 4 → ℂ))) (hH : Fin Γ.g.nH) (v : Fin Γ.g.nV) :
     List (Chain.FTerm (Fin 4 → ℂ)) :=
-  let zero : ℕ → (Fin 4 → ℂ) := fun _ => 0
-  let coup : ℂ :=
-    match Model.SM.lineRule (V := Fin 4 → ℂ) ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
-        (4 * Real.pi) 1 0 (Γ.side v) (Γ.g.kind v) zero zero 0 with
-    | some (.vertex _ c _, _) => Chain.sideConj (Γ.side v) c
-    | _ => 0
-  fsmul coup (match Γ.g.kind v with
+  fsmul (vertexCoupling t.kin (Γ.side v) (Γ.g.kind v)) (match Γ.g.kind v with
     | .current _ =>
       match pm with
       | .metric => [(1, [Chain.Atom.idx Γ.g.nH])]
@@ -129,7 +131,7 @@ theorem vertexLineD_of_one {Γ : CutGraph nf} {hT hH : Fin Γ.g.nH} (h : OneTarg
     exact (h.gluon hg).1 (by simpa using (List.mem_filter.1 this).2)
   unfold vertexLineD gluonVertexLine
   dsimp only
-  congr 1
+  refine congrArg₂ fsmul rfl ?_
   cases hv : Γ.g.kind v <;> try rfl
   all_goals
     simp only

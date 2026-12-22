@@ -447,12 +447,76 @@ theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
   · exact routing_qAvoids_regionUnion hD hg R0 hR0 h
       ((CutGraph.mem_regionUnion _).mpr ⟨⟨A, hA⟩, Finset.mem_singleton.2 hh⟩)
 
-/-- **[P4.h8.r2] (TODO) Relabelling invariance of the one-emission Wilson values** [P4.h8.d2]. True
-because the labels enter only through `1/(nV! nH!)` and the loop coordinates: the target legs have
-distinct ordering keys ([P4.h8.r1.h24]), the Wilson slots are ordered by quark flow ([P4.h8.h8]),
-the pinned loop [GE.E31] is the cut Wilson line in every labelling, oriented left to right
-[GE.7.w1], and the second coordinate changes by a unimodular map at fixed `ℓ⁺` of the pinned one.
-Fixed-loop transport: [P4.h8.r1.h10] with `cutReps = []`. -/
+/-! ### The one-emission Wilson values -/
+
+/-- **[P4.h8.r2.h2]** Left half-edge of the cut Wilson line of [P4.h8.d2]. -/
+def wilsonCutEnd (left : Bool) : Fin 10 := if left then 8 else 4
+
+/-- **[P4.h8.r2.h3]** It is on the cut Wilson line, left of the cut. -/
+theorem wilsonCutEnd_cut (f : Fin nf) (left anti : Bool) :
+    Canon.cutWilson (orderOneWilsonGraph f left anti) (wilsonCutEnd left) = true ∧
+      (orderOneWilsonGraph f left anti).side
+        ((orderOneWilsonGraph f left anti).g.vtx (wilsonCutEnd left)) = true := by
+  cases left <;> cases anti <;> exact ⟨rfl, rfl⟩
+
+/-- **[P4.h8.r2.h4] (TODO) Pre-integrand of the Wilson graph along a relabelling**, at equal loop
+momenta and the pulled-back routing. True because each factor of [GE.E26a] reads the labels through
+unique slots: one quark flow through the operators [GE.E32], one uncut Wilson line whose propagator
+momentum [GE.E32d] is fixed by the emission's gluon, two Wilson slots at the emission told apart by
+`eikNear` ([P4.h8.h8]), one target gluon ([P4.h8.r1.h13]) and three target legs with distinct keys
+([P4.h8.r1.h24]). -/
+theorem preIntegrandD_wilson_relabel (f : Fin nf) (left anti : Bool)
+    (σV : Equiv.Perm (Fin (orderOneWilsonGraph f left anti).g.nV))
+    (σH : Equiv.Perm (Fin (orderOneWilsonGraph f left anti).g.nH)) (k : Kin nf) {ξ : ℝ}
+    (hk : k.pdf = some (if anti then Parton.antiquark f else Parton.quark f, ξ))
+    (R : MomentumRouting ((orderOneWilsonGraph f left anti).relabel σV σH))
+    (L : FullLoop (orderOneWilsonGraph f left anti)) (η : ℝ) (d : ℂ) :
+    preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η d =
+      preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η d := by
+  sorry
+
+/-- **[P4.h8.r2.h5] (TODO) Routing independence of the Wilson graph at the pinned loop.** For two
+routings with the cut Wilson half-edge as a coordinate and no `q`, the pinned integrals agree at
+fixed `η`. True because the other coordinate is, up to sign, one of the two emission-side momenta;
+two choices differ by a sign and a shift by the pinned loop, at the same pinned `ℓ⁺ = ξP⁺`, which
+preserves `δ(ℓ₁⁺ − ξP⁺) dℓ₁⁺ d²ℓ₁ d³ℓ₂` and the measure of the two free minus components. -/
+theorem integral_termEvalDAt_wilson_routing (f : Fin nf) (left anti : Bool) (k : Kin nf) {ξ : ℝ}
+    (hk : k.pdf = some (if anti then Parton.antiquark f else Parton.quark f, ξ))
+    (R R' : MomentumRouting (orderOneWilsonGraph f left anti))
+    (hc : ∃ j, R.coord j = wilsonCutEnd left) (hc' : ∃ j, R'.coord j = wilsonCutEnd left)
+    (hq : ∀ h, R.qCoeff h = 0) (hq' : ∀ h, R'.qCoeff h = 0) (η : ℝ) (ε : ℂ) :
+    ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε ∂pinMeasure (pinPlus (Term.base k R)) =
+      ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε ∂pinMeasure (pinPlus (Term.base k R')) := by
+  sorry
+
+/-- **[P4.h8.r2.h6]** The value of a PDF graph whose routing spans the target legs as a tree
+integral ([GE.17], [GE.15d]). -/
+theorem pdfGraphValue_of_spans {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (a : Parton th.nf) {Γ : CutGraph th.nf} (hP : Γ.IsPDF a)
+    {R : MomentumRouting Γ} (hR : routing Γ = some R) (hsp : TargetSpans R)
+    (hOn : ∀ k : Kin th.nf, onShellInsertion (Term.base k R) = false) (ξ μ : ℝ) (ε : ℂ) :
+    pdfGraphValue th D ct T a Γ ξ μ ε =
+      ctCoeff (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ R) ε *
+        FR.couplingFactor μ ε (Γ.g.gPower - 2 * ctOrderSum (Γ := Γ)) *
+        limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ => ∫ ℓ, termEvalDAt
+          (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ R)
+            false 0 0 ℓ η ε ∂pinMeasure (pinPlus
+          (Term.base ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ R)) := by
+  set k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, ξ, μ, μ, some (a, ξ), false⟩ with hkd
+  have hp : (Term.base k R).pdfCt = none := rfl
+  have hO := hOn k
+  have hS : hardShape (Term.base k R).route = .tree := hardShape_eq_tree_of_spans hsp
+  simp only [pdfGraphValue, pdfExpr, hR, ite_eq_right (pdfExpr_guard_false hP hR (ξ * T.Pplus)),
+    evalD_single, one_smul]
+  rw [termEvalD_of_pdfCt_none _ _ hp]
+  unfold termEvalDBare
+  rw [hp, hO, hS]
+  simp only [Option.isSome_none, Bool.or_false, Bool.false_eq_true, ↓reduceIte]
+  rfl
+
+set_option maxHeartbeats 1000000 in
+/-- **[P4.h8.r2] Relabelling invariance of the one-emission Wilson values** [P4.h8.d2] (uses
+[P4.h8.r2.h4] and [P4.h8.r2.h5]). -/
 theorem pdfGraphValue_wilson_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (left anti : Bool)
     (σV : Equiv.Perm (Fin (orderOneWilsonGraph f left anti).g.nV))
@@ -462,7 +526,48 @@ theorem pdfGraphValue_wilson_relabel {th : QCDTheory} (D : DimReg) (ct : Counter
         ((orderOneWilsonGraph f left anti).relabel σV σH) x μ ε =
       pdfGraphValue th D ct T (if anti then Parton.antiquark f else Parton.quark f)
         (orderOneWilsonGraph f left anti) x μ ε := by
-  sorry
+  set Γ := orderOneWilsonGraph f left anti with hΓ
+  set a : Parton th.nf := if anti then Parton.antiquark f else Parton.quark f with ha
+  have hP : Γ.IsPDF a := by
+    have h := orderOneWilsonGraph_isPDF f left anti
+    cases anti <;> exact h
+  have hPR := CutGraph.IsPDF.relabel hP σV σH
+  obtain ⟨hw, hl⟩ := wilsonCutEnd_cut f left anti
+  obtain ⟨R0, hR0, hc0, hq0⟩ := routing_pdf_cutWilson hP (wilsonCutEnd left) hw hl
+  obtain ⟨R, hR, ⟨j, hj⟩, hq⟩ := routing_pdf_cutWilson hPR (σH (wilsonCutEnd left))
+    ((Canon.cutWilson_relabel ..).trans hw) ((side_vtx_relabel ..).trans hl)
+  have hOn (k : Kin th.nf) (R : MomentumRouting Γ) : onShellInsertion (Term.base k R) = false := by
+    rw [Bool.eq_false_iff]
+    intro H
+    simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and,
+      Bool.and_eq_true] at H
+    obtain ⟨h, H⟩ := H
+    revert H
+    cases left <;> cases anti <;> fin_cases h <;> simp [hΓ, Canon.isCut, FieldKind.dual]
+  let k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, x, μ, μ, some (a, (x : ℝ)), false⟩
+  have hk : k.pdf = some (a, (x : ℝ)) := rfl
+  have hc := (orderOneWard_cutReps f left anti).2
+  have hcR := cutReps_relabel_nil (σV := σV) (σH := σH) hc
+  rw [pdfGraphValue_of_spans D ct T a hPR hR
+      (targetSpans_of_unrelabel R (targetSpans_wilson f left anti _))
+      (fun k => (onShellInsertion_unrelabel ..).trans (hOn k _)) x μ ε,
+    pdfGraphValue_of_spans D ct T a hP hR0 (targetSpans_wilson f left anti R0)
+      (fun k => hOn k R0) x μ ε,
+    ctCoeff_relabel Γ σV σH (Term.base k R) (Term.base k R0) rfl, couplingFactor_relabel]
+  refine congrArg₂ (· * ·) rfl (congrArg (limUnder (𝓝[>] (0 : ℝ))) (funext fun η => ?_))
+  have ht : ∀ ℓ : LoopMomenta Γ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
+      termEvalDAt (Term.base k R.unrelabel) false 0 0 ℓ η ε := fun ℓ =>
+    termEvalDAt_unrelabel_of (Term.base k R.unrelabel) (Term.base k R) rfl rfl
+      (by rw [hcR, hc]; rfl)
+      ((show solveLoops (Term.base k R) = [] by simp [solveLoops, hcR]).trans
+        (show solveLoops (Term.base k R.unrelabel) = [] by simp [solveLoops, hc]).symm) rfl
+      (fun h L => propMom_base_unrelabel k R h L)
+      (fun h L => propMom_base_unrelabel { k with leadingPower := false } R h L) ℓ η ε
+      fun L => preIntegrandD_wilson_relabel f left anti σV σH k hk R L η _
+  refine Eq.trans ?_ (integral_termEvalDAt_wilson_routing f left anti k hk R.unrelabel R0
+    ⟨j, (congrArg σH.symm hj).trans (σH.symm_apply_apply _)⟩ hc0 (fun h => hq (σH h)) hq0 η ε)
+  rw [pinPlus_unrelabel k R]
+  exact integral_congr_ae (ae_of_all _ ht)
 
 /-- **[P4.h8.m13]** The Wilson class sum is the number of labellings times the representative. -/
 theorem sum_pdfGraphValue_wilson {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
