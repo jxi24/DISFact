@@ -1,4 +1,5 @@
 import DISFact.DimReg.SplitBubble
+import DISFact.DimReg.BubbleDeriv
 import DISFact.DimReg.SplitIsotropic
 
 /-!
@@ -46,16 +47,23 @@ theorem bubbleI_swap (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
     ∀ᶠ s in codiscrete ℂ, bubbleI a b p s = bubbleI b a (-p) s := by
   sorry
 
-/-- **[P0.M2.17] (TODO) Derivative of the bubble along the external momentum:** off a discrete set
+/-- **[P0.M2.17] Derivative of the bubble along the external momentum:** off a discrete set
 of `s`, `d/dt I(a,b)(t p)` at `t = 1` is `−b [I(a,b) − I(a−1,b+1) + p² I(a,b+1)]`, i.e. the
 regulated integral of `∂_t f(k; t p) = −2b p·(k+p) ((k+p)²)^{−b−1} (k²)^{−a}` with
 `2 p·(k+p) = (k+p)² − k² + p²`. Differentiation under the split continuation in a parameter
-(`NOTES/blockers/B97.md`). -/
+(`NOTES/blockers/B97.md`). Proved from the pointwise derivative [P0.M2.20], linearity [P0.M2.21]
+and the TODO helper [P0.M2.22] (`DISFact/DimReg/BubbleDeriv.lean`). -/
 theorem bubbleI_hasDerivAt_smul (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
     ∀ᶠ s in codiscrete ℂ, HasDerivAt (fun t : ℝ => bubbleI a b (t • p) s)
       (-(b * (bubbleI a b p s - bubbleI (a - 1) (b + 1) p s +
         ((‖p‖ ^ 2 : ℝ) : ℂ) * bubbleI a (b + 1) p s))) 1 := by
-  sorry
+  filter_upwards [splitDR_hasDerivAt_bubbleFam a b p, splitDR_bubbleDerivIntegrand a b p]
+    with s hD he
+  rw [he] at hD
+  refine hD.congr_deriv ?_
+  simp only [bubbleI]
+  change _ = -(b * (splitDR 1 _ s - splitDR 1 _ s + _ * splitDR 1 _ s))
+  ring
 
 /-- **[P0.M2.5] (TODO) IBP identity `∂_k · k`:** off a discrete set of `s`,
 `(s − 2a − b) I(a,b) = b [I(a−1,b+1) − p² I(a,b+1)]`. Needs the transverse IBP for `radialDRAny`
