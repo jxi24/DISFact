@@ -206,6 +206,7 @@ import DISFact.Assembly.UVCancelVertexLeftA6Res
 import DISFact.Assembly.UVCancelVertexLeftKF
 import DISFact.Assembly.UVCancelVertexLeftKG
 import DISFact.Assembly.UVCancelVertexLeftKH
+import DISFact.Assembly.UVCancelVertexLeftKHAvg
 import DISFact.Assembly.UVCancelVertexLeftKI
 import DISFact.Assembly.UVCancelVertexLeftProduct
 import DISFact.Assembly.UVCancelVertexLeftS2

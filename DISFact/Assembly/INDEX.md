@@ -1378,6 +1378,23 @@ R.15a.3.p3.A6.1 | DISFact.GE.C_mul_eq_linear | UVCancelVertexLeftKH.lean:339 | A
 R.15a.3.p3.A6.1 | DISFact.GE.tendsto_feynmanDenom_inv | UVCancelVertexLeftKH.lean:348 | The inverse Feynman denominator of a line with `p² ≠ 0` (line `5` of `vertexL...
 R.15a.3.p3.A6.1 | DISFact.GE.sqD_lsq_of_ltCoeff | UVCancelVertexLeftKH.lean:358 | A line with `l_T`-coefficient `0` has `sqD` independent of `l_reg²`
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_sqD_five_lsq | UVCancelVertexLeftKH.lean:373 | On `vertexLeft`, line `5` of the factor term of `u ∈ approxTerm {0, 3} t` has...
+R.15a.3.p3.A6.1 | DISFact.GE.norm_cpow_neg_one_sub_mul_le | UVCancelVertexLeftKHAvg.lean:23 | KH.c, pointwise bound
+R.15a.3.p3.A6.1 | DISFact.GE.norm_integral_cpow_neg_one_sub_le | UVCancelVertexLeftKHAvg.lean:36 | KH.c, integral bound
+R.15a.3.p3.A6.1 | DISFact.GE.limUnder_shell_isBigO | UVCancelVertexLeftKHAvg.lean:59 | KH.c, abstract step (B62 "After #194")
+R.15a.3.p3.A6.1 | DISFact.GE.abs_dirCos_le | UVCancelVertexLeftKHAvg.lean:115 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.sq_dirCos_le | UVCancelVertexLeftKHAvg.lean:121 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.integral_dirCos_neg | UVCancelVertexLeftKHAvg.lean:128 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.add_ne_zero_of_norm_lt | UVCancelVertexLeftKHAvg.lean:147 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.integral_twoPole_cross_sym | UVCancelVertexLeftKHAvg.lean:155 | KH.b, exact symmetrization
+R.15a.3.p3.A6.1 | DISFact.GE.norm_sym_den_ge | UVCancelVertexLeftKHAvg.lean:203 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.sym_den_ne_zero | UVCancelVertexLeftKHAvg.lean:210 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.norm_mul_real_lt | UVCancelVertexLeftKHAvg.lean:218 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.sq_shift_le_half | UVCancelVertexLeftKHAvg.lean:228 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.continuous_sym | UVCancelVertexLeftKHAvg.lean:242 | KH.b
+R.15a.3.p3.A6.1 | DISFact.GE.norm_sym_sub_le | UVCancelVertexLeftKHAvg.lean:257 | KH.b, pointwise
+R.15a.3.p3.A6.1 | DISFact.GE.norm_avg_twoPole_cross_sub_le | UVCancelVertexLeftKHAvg.lean:294 | KH.b, shell bound
+R.15a.3.p3.A6.1 | DISFact.GE.uvBarInput_isBigO_of_shell | UVCancelVertexLeftKHAvg.lean:333 | KH.c for the compensator input [GE.E30a]
+R.15a.3.p3.A6.1 | DISFact.GE.cutJac_update_perp | UVCancelVertexLeftKHAvg.lean:351 | KH.a, cut Jacobian
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T1V | UVCancelVertexLeftKI.lean:21 | On `vertexLeft`, `ltCoeff` of lines `2`, `4` of the factor term of `t₁ ∈ appr...
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_loopCoeff_three_one | UVCancelVertexLeftKI.lean:44 | On `vertexLeft`, loop `1` does not run through the target line `0`–`3` (half-...
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T0T1V | UVCancelVertexLeftKI.lean:55 | `vertexLeft_ltCoeff_sq_T1V` for `t₂ ∈ approxTerm {0, 3} t₀`
