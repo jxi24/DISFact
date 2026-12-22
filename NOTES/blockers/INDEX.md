@@ -90,3 +90,4 @@ B84 | decided (A), implemented | H3.3 (B83 B): product proof needs the amplitude
 B85 | decided-work-open (A) | GE.15/GE.E25: d-dim evaluator gives 0 to every ggg graph; non-tadpole k = 2 graphs exist for multi-gluon targets, R.15 vs 4-d remainder | NOTES/blockers/B85.md
 B87 | decided (option 1), implemented | [GE.E30a] r = 0 Fbar drops the κ·l_T cross term (B67); replaced by the d−2 angle average (split v ∈ ℝ² + l_ε, r = 2 pipeline) | NOTES/blockers/B87.md
 B86 | decided (project lead 2026-12-21), implemented | GE.E23a: iη in the covariant gauge term of gluonTermsD (old 1/sqD gave a non-integrable real-axis pole at ξ ≠ 1) | NOTES/blockers/B86.md
+B88 | decided (A′, project lead 2026-12-22), implemented | GE.E11: target-leg key sort extended from three legs to every target list with ≥ 3 legs (DIS and PDF) | NOTES/blockers/B88.md
