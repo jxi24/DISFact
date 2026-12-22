@@ -130,13 +130,9 @@ theorem vertexLeft_hbar_chain_ae (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraph
         rw [hg, (vertexLeft_chain_five_seven f hb h₁ h₂ ⟨0, L, 0, false⟩ L).2.2,
           vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁]; exact hpos) _ _ ℓ m
     have z1 : ∀ ℓ ε, GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ℓ ε = 0 := fun ℓ ε => by
-      funext s
-      unfold GE.uvBarInput
-      exact GE.frame_eq_zero_of_hardMap_snd t₁ _ _ s _ _ (fun m => hz _ m s)
+      exact GE.uvBarInput_eq_zero_of_hardMap_snd t₁ _ ℓ ε hz
     have z2 : ∀ ℓ ε, GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ℓ ε = 0 := fun ℓ ε => by
-      funext s
-      unfold GE.uvBarInput
-      exact GE.frame_eq_zero_of_hardMap_snd t₂ _ _ s _ _ (fun m => hz₂ _ m s)
+      exact GE.uvBarInput_eq_zero_of_hardMap_snd t₂ _ ℓ ε hz₂
     refine Filter.Eventually.of_forall fun bb => Filter.Eventually.of_forall fun lp =>
       ⟨0, 0, fun ε => ?_, fun ε => ?_, fun ε => ?_⟩ <;>
       simp only [z1, z2, Pi.zero_apply, sub_self, mul_zero] <;> exact tendsto_const_nhds

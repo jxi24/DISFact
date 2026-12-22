@@ -46,6 +46,26 @@ theorem frame_eq_zero_of_hardMap_snd (t : Term Γ) (u : Fin Γ.g.loops) (ℓ : L
   simp only [h0, Complex.ofReal_zero, zero_mul, LF.minusValue_zero, mul_zero]
   exact tendsto_const_nhds.limUnder_eq
 
+/-- **[R.15a.3.p3.h5zz52]** The compensator input [GE.E30a] vanishes when its pointwise input
+[GE.E30b] does (B87 form: shell average and `σ` integral of `0`). -/
+theorem uvBarInput_eq_zero_of_uvBarPoint (t : Term Γ) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ)
+    (ε : ℂ) (h : ∀ lsq v η, uvBarPoint t u ℓ ε lsq v η = 0) : uvBarInput t u ℓ ε = 0 := by
+  funext tt
+  simp only [uvBarInput, uvBarShell, h, intervalIntegral.integral_zero, mul_zero, sub_self,
+    sub_zero, Pi.zero_apply]
+  exact tendsto_const_nhds.limUnder_eq
+
+/-- **[R.15a.3.p3.h5zz52]** The compensator input [GE.E30a] vanishes when the hard-cut factor of
+the hard map vanishes at every `l_reg²` and loop momenta. -/
+theorem uvBarInput_eq_zero_of_hardMap_snd (t : Term Γ) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ)
+    (ε : ℂ) (h0 : ∀ (ℓ' : LoopMomenta Γ) (m : FreeLoop t → ℝ) (tt : ℝ),
+      (hardMap t (Pi.single u 1) (-tt) ℓ' m).2 = 0) : uvBarInput t u ℓ ε = 0 := by
+  refine uvBarInput_eq_zero_of_uvBarPoint t u ℓ ε fun lsq v η => ?_
+  have h0' : ∀ (ℓ' : LoopMomenta Γ) (m : FreeLoop t → ℝ),
+      (hardMap t (Pi.single u 1) lsq ℓ' m).2 = 0 := fun ℓ' m => by
+    simpa using h0 ℓ' m (-lsq)
+  simp only [uvBarPoint, h0', Complex.ofReal_zero, zero_mul, LF.minusValue_zero, mul_zero]
+
 end GE
 
 variable {th : QCDTheory}
@@ -399,13 +419,14 @@ theorem vertexLeft_hbar (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.ve
       GE.hardMap_snd_eq_zero t₁ hk hi (fun L => by
         rw [hg, vertexLeft_propMom_seven f b hc0 hc1 hl t₁ h₁]; exact hpos) _ _ ℓ m
     have z1 : ∀ ℓ ε, GE.uvBarInput t₁ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ℓ ε = 0 := fun ℓ ε => by
-      funext s
-      unfold GE.uvBarInput
-      exact GE.frame_eq_zero_of_hardMap_snd t₁ _ _ s _ _ (fun m => hz _ m s)
+      exact GE.uvBarInput_eq_zero_of_hardMap_snd t₁ _ ℓ ε hz
     have z2 : ∀ ℓ ε, GE.uvBarInput t₂ (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ℓ ε = 0 := fun ℓ ε => by
-      funext s
-      rw [vertexLeft_uvBarInput_frame f h₀ h₁ h₂]
-      exact GE.frame_eq_zero_of_hardMap_snd t₁ _ _ s _ _ (fun m => hz _ m s)
+      refine GE.uvBarInput_eq_zero_of_uvBarPoint t₂ _ ℓ ε fun lsq v η => ?_
+      have h0' : ∀ (ℓ' : LoopMomenta (CtGraphs.vertexLeft f)) (m : GE.FreeLoop t₁ → ℝ),
+          (GE.hardMap t₁ (Pi.single (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) 1) lsq ℓ' m).2 = 0 :=
+        fun ℓ' m => by simpa using hz ℓ' m (-lsq)
+      rw [vertexLeft_uvBarPoint_frame f h₀ h₁ h₂]
+      simp only [h0', Complex.ofReal_zero, zero_mul, LF.minusValue_zero, mul_zero]
     refine Filter.Eventually.of_forall fun bb => Filter.Eventually.of_forall fun lp =>
       ⟨0, 0, fun ε => ?_, fun ε => ?_, fun ε => ?_⟩ <;>
       simp only [z1, z2, Pi.zero_apply, sub_self, mul_zero] <;> exact tendsto_const_nhds

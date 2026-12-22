@@ -191,22 +191,22 @@ theorem vertexLeft_sqD_frame_tt (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
   push_cast
   ring
 
-/-- **[R.15a.3.p3.A6.1] (first step)** On `vertexLeft`, `tt` enters the compensator input [GE.E30a]
-of `u ∈ approxTerm {0, 3} t` only through `l_reg² = −tt` of the hard split: the hard-cut kinematics
-and its Jacobian factor are taken at `l_reg² = 0`. -/
-theorem vertexLeft_uvBarInput_tt (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+/-- **[R.15a.3.p3.A6.1] (first step)** On `vertexLeft`, `l_reg²` enters the pointwise compensator
+input [GE.E30b] of `u ∈ approxTerm {0, 3} t` only through the hard split: the hard-cut kinematics
+and its Jacobian factor are taken at `l_reg² = 0` (B87 form). -/
+theorem vertexLeft_uvBarPoint_lsq (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (u : GE.Term (CtGraphs.vertexLeft f))
     (hu : u ∈ (approxTerm {0, 3} t).support) (w : Fin (CtGraphs.vertexLeft f).g.loops)
-    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ) (tt : ℝ) :
-    GE.uvBarInput u w ℓ ε tt =
-      limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ) (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2))
+    (η : ℝ) :
+    GE.uvBarPoint u w ℓ ε lsq v η =
         ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeft f).g.loops))⁻¹ *
-          (GE.cutJac u (Function.update ℓ w ((ℓ w).1, 0)) : ℂ) *
+          (GE.cutJac u (Function.update ℓ w ((ℓ w).1, v)) : ℂ) *
           LF.minusValue (GE.virtFree u) fun m : GE.FreeLoop u → ℝ =>
-            ((GE.hardMap u (Pi.single w 1) 0 (Function.update ℓ w ((ℓ w).1, 0)) m).2 : ℂ) *
+            ((GE.hardMap u (Pi.single w 1) 0 (Function.update ℓ w ((ℓ w).1, v)) m).2 : ℂ) *
               GE.preIntegrandD u ⟨Pi.single w 1,
-                (GE.hardMap u (Pi.single w 1) 0 (Function.update ℓ w ((ℓ w).1, 0)) m).1, -tt, false⟩
+                (GE.hardMap u (Pi.single w 1) 0 (Function.update ℓ w ((ℓ w).1, v)) m).1, lsq, true⟩
                 η (4 - 2 * ε) := by
-  simp only [GE.uvBarInput, vertexLeft_hardMap_lsq f t u hu _ (-tt)]
+  simp only [GE.uvBarPoint, vertexLeft_hardMap_lsq f t u hu _ lsq]
 
 end DISFact

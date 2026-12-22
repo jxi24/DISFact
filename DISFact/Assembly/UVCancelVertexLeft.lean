@@ -224,20 +224,21 @@ theorem minusValue_subtype_congr {n : ℕ} {c₁ c₂ : Fin n → Bool} (hc : �
 /-- **[R.15a.3.p3.h5m] The frame of [GE.E30a] reads the line substitutions only on the cut
 lines:** for two terms with the same kinematics, routing and `hardPlus`, and the same `lsub` on the
 cut lines [GE.E14f], the free loops, the cut Jacobian [GE.E14a] and the on-shell hard kinematics
-[GE.E14m] agree ([R.15a.3.p3.h5m1]–[R.15a.3.p3.h5m3]), so `uvBarInput t₂` is `t₁`'s frame around
+[GE.E14m] agree ([R.15a.3.p3.h5m1]–[R.15a.3.p3.h5m3]), so the pointwise input [GE.E30b] of `t₂` is `t₁`'s frame around
 `t₂`'s pre-integrand [GE.E26]. -/
-theorem uvBarInput_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
+theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
     (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h)
     (hlp : t₂.leadingPower = t₁.leadingPower)
-    (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) (ε : ℂ) (tt : ℝ) :
-    GE.uvBarInput t₂ u ℓ ε tt = limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+    (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) (ε : ℂ) (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2))
+    (η : ℝ) :
+    GE.uvBarPoint t₂ u ℓ ε lsq v η =
       ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-        (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+        (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, v)) : ℂ) *
         LF.minusValue (GE.virtFree t₁) fun m : GE.FreeLoop t₁ → ℝ =>
-          ((GE.hardMap t₁ (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).2 : ℂ) *
+          ((GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
             GE.preIntegrandD t₂ ⟨Pi.single u 1,
-              (GE.hardMap t₁ (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).1, -tt,
-              false⟩ η (4 - 2 * ε) := by
+              (GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
+              true⟩ η (4 - 2 * ε) := by
   obtain ⟨hS, hMat, hH, hJ⟩ := cutFrame_congr hk hr hp hl
   have hD := cutLine_data_congr hk hr hl
   have hFL : ∀ j, GE.cutLoop t₂ j = GE.cutLoop t₁ j := fun j => by simp only [GE.cutLoop, hS]
@@ -263,13 +264,13 @@ theorem uvBarInput_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.r
     intro dir lsq ℓ m
     simp only [GE.hardMap, hA, hp, hH, fun i => (hD i).1, fun i => (hD i).2.1,
       fun i => (hD i).2.2.1, hFL, hS, hCSl, hr, hFT]
-  simp only [GE.uvBarInput, hJ, hM]
-  congr 1; funext η; congr 1
+  simp only [GE.uvBarPoint, hJ, hM]
+  congr 1
   exact minusValue_subtype_congr hFL _ _ (fun j => by simp only [GE.virtFree, GE.tgtLoop, hr])
-    (fun m => ((GE.hardMap t₁ (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).2 : ℂ) *
+    (fun m => ((GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
       GE.preIntegrandD t₂ ⟨Pi.single u 1,
-        (GE.hardMap t₁ (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).1, -tt,
-        false⟩ η (4 - 2 * ε))
+        (GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
+        true⟩ η (4 - 2 * ε))
 
 end Frame
 
@@ -285,32 +286,33 @@ theorem vertexLeft_cutReps_outside (f : Fin th.nf) :
   fin_cases h <;> simp_all [GE.Canon.isCut] <;> decide
 
 /-- **[R.15a.3.p3.h5o] `T₁V` and `T₀T₁V` share the frame of [GE.E30a]:** for the terms of
-[R.15a.3.p3.h5k] on `vertexLeft` (`A₀ = {0}`, `A₁ = {0, 3}`), `uvBarInput t₂` is `t₁`'s frame
+[R.15a.3.p3.h5k] on `vertexLeft` (`A₀ = {0}`, `A₁ = {0, 3}`), the pointwise input [GE.E30b] of `t₂` is `t₁`'s frame
 (cut Jacobian, free loops, on-shell hard kinematics) around `t₂`'s pre-integrand
 ([R.15a.3.p3.h5m], [R.15a.3.p3.h5l], [R.15a.3.p3.h5n]). The concrete hypothesis of
 [R.15a.3.p3.h5k] is therefore a statement about `preIntegrandD t₁ − preIntegrandD t₂` at common
 momenta. -/
-theorem vertexLeft_uvBarInput_frame (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+theorem vertexLeft_uvBarPoint_frame (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (h₀ : t₀ ∈ (approxTerm {0} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) (u : Fin (CtGraphs.vertexLeft f).g.loops)
-    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ) (tt : ℝ) :
-    GE.uvBarInput t₂ u ℓ ε tt = limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ) (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2))
+    (η : ℝ) :
+    GE.uvBarPoint t₂ u ℓ ε lsq v η =
       ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeft f).g.loops))⁻¹ *
-        (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, 0)) : ℂ) *
+        (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, v)) : ℂ) *
         LF.minusValue (GE.virtFree t₁) fun m : GE.FreeLoop t₁ → ℝ =>
-          ((GE.hardMap t₁ (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).2 : ℂ) *
+          ((GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
             GE.preIntegrandD t₂ ⟨Pi.single u 1,
-              (GE.hardMap t₁ (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) m).1, -tt,
-              false⟩ η (4 - 2 * ε) := by
+              (GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
+              true⟩ η (4 - 2 * ε) := by
   obtain ⟨r0, -, k0, -⟩ := approxTerm_support_fields {0} b t₀ h₀
   obtain ⟨r1, p1, k1, -⟩ := approxTerm_support_fields {0, 3} b t₁ h₁
   obtain ⟨r2, p2, k2, -⟩ := approxTerm_support_fields {0, 3} t₀ t₂ h₂
   have hsub := vertexLeft_nested_subs f h₀ h₁ h₂
-  refine uvBarInput_eq_frame (by rw [k2, k1, k0]) (by rw [r2, r1, r0]) ?_
+  refine uvBarPoint_eq_frame (by rw [k2, k1, k0]) (by rw [r2, r1, r0]) ?_
     (fun h hh => hsub.2 h (vertexLeft_cutReps_outside f h hh).1
       (vertexLeft_cutReps_outside f h hh).2)
     (by rw [approxTerm_support_leadingPower {0, 3} t₀ t₂ h₂,
-      approxTerm_support_leadingPower {0, 3} b t₁ h₁]) u ℓ ε tt
+      approxTerm_support_leadingPower {0, 3} b t₁ h₁]) u ℓ ε lsq v η
   rw [p2, p1]
   exact targetLoop_congr_route r0
 
