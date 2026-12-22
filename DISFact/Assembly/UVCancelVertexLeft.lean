@@ -291,7 +291,7 @@ theorem vertexLeft_cutReps_outside (f : Fin th.nf) :
 ([R.15a.3.p3.h5m], [R.15a.3.p3.h5l], [R.15a.3.p3.h5n]). The concrete hypothesis of
 [R.15a.3.p3.h5k] is therefore a statement about `preIntegrandD t₁ − preIntegrandD t₂` at common
 momenta. -/
-theorem vertexLeft_uvBarInput_frame (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
+theorem vertexLeft_uvBarPoint_frame (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexLeft f)}
     (h₀ : t₀ ∈ (approxTerm {0} b).support) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
     (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support) (u : Fin (CtGraphs.vertexLeft f).g.loops)
     (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ) (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2))

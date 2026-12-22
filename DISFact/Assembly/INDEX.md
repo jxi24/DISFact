@@ -1205,7 +1205,7 @@ R.15a.3.p3.h5m2 | DISFact.cutFrame_congr | UVCancelVertexLeft.lean:192 | Solve l
 R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:215 | Transport of [LF.27a] along equal free-loop predicates
 R.15a.3.p3.h5m | DISFact.uvBarPoint_eq_frame | UVCancelVertexLeft.lean:229 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
 R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:279 | The cut line of `vertexLeft` is `4`–`2`
-R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarInput_frame | UVCancelVertexLeft.lean:294 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
+R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarPoint_frame | UVCancelVertexLeft.lean:294 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
 R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:324 | Quark attachments on `vertexLeft` ([RG.11.d9])
 R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:337 | The region terms of `{0}` and `{0, 3}` on `vertexLeft` are single terms with...
 R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:349 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeft` (base term without...
