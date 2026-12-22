@@ -2439,6 +2439,70 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h150 | `DISFact.GE.eval_toWord_elim_filter_zero` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved |  |
 | R.15c.1.h150 | `DISFact.GE.flatMatD_four_extra` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved | [GE.E24g] at `d = 4`, scheme `r = 2` |
 | R.15c.1.h151 | `DISFact.GE.flatMatD_four_extra_semF` | `DISFact/Graphs/BridgeFour.lean` | theorem | proved | [GE.E24g] at `d = 4` is the four-dimensional index sum |
+| GE.15.g4 | `DISFact.GE.gggLorentz4` | `DISFact/Graphs/BridgeGgg.lean` | def | def | Lorentz part of a three-gluon vertex, four-dimensional side |
+| GE.15.g4 | `DISFact.GE.vertexDiracG` | `DISFact/Graphs/BridgeGgg.lean` | def | def | Dirac/Lorentz part of a vertex factor, three-gluon vertices included |
+| GE.15.g4 | `DISFact.GE.vertexFactor_eq_mulG` | `DISFact/Graphs/BridgeGgg.lean` | theorem | proved |  |
+| GE.15.g4 | `DISFact.GE.diracBodyG` | `DISFact/Graphs/BridgeGgg.lean` | def | def |  |
+| GE.15.g4 | `DISFact.GE.diracSumG` | `DISFact/Graphs/BridgeGgg.lean` | def | def |  |
+| GE.15.g4 | `DISFact.GE.preIntegrand_eq_colorSplitG` | `DISFact/Graphs/BridgeGgg.lean` | theorem | proved | Colour × spin split of [GE.E13] with three-gluon vertices |
+| GE.15.g4 | `DISFact.GE.openChainG_spec` | `DISFact/Graphs/BridgeGgg.lean` | theorem | proved |  |
+| GE.15.g4 | `DISFact.GE.preIntegrandGD_four_eq_of_dirac` | `DISFact/Graphs/BridgeGgg.lean` | theorem | proved | The `d = 4` bridge of [GE.E26g] from the Dirac identity |
+| GE.15.g6 | `DISFact.GE.GggShape` | `DISFact/Graphs/BridgeGggDirac.lean` | structure | def | Shape of a chain with one target-fed three-gluon vertex |
+| GE.15.g6 | `DISFact.GE.slotMat` | `DISFact/Graphs/BridgeGggDirac.lean` | def | def | Vertex matrix |
+| GE.15.g6 | `DISFact.GE.gChain` | `DISFact/Graphs/BridgeGggDirac.lean` | def | def | The quark chain |
+| GE.15.g6 | `DISFact.GE.GggShape.exists_step` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.GggShape.kinds` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.GggShape.vtx_inj` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.GggShape.nodup` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.GggShape.isLinV_w` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.GggShape.isLinV_uL` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.GggShape.isLinV_uR` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.innerNum` | `DISFact/Graphs/BridgeGggDirac.lean` | def | def | The inner gluon line |
+| GE.15.g6 | `DISFact.GE.gTot` | `DISFact/Graphs/BridgeGggDirac.lean` | def | def | The chain with the three-gluon vertex contracted |
+| GE.15.g6 | `DISFact.GE.GggShape.gTot_bilin` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.sum_freeSet_two` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.lineFactor_quark_of_dual_color` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.lineFactor_quark_of_dual` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g6 | `DISFact.GE.lineFactor_gluon_eq` | `DISFact/Graphs/BridgeGggDirac.lean` | theorem | proved |  |
+| GE.15.g9 | `DISFact.GE.gggFedGraph` | `DISFact/Graphs/BridgeGggExample.lean` | abbrev | def | The B85 graph |
+| GE.15.g9 | `DISFact.GE.gggFedGraph_beq` | `DISFact/Graphs/BridgeGggExample.lean` | theorem | proved |  |
+| GE.15.g9 | `DISFact.GE.walkQuark_gggFedGraph` | `DISFact/Graphs/BridgeGggExample.lean` | theorem | proved |  |
+| GE.15.g9 | `DISFact.GE.openChainG_gggFedGraph` | `DISFact/Graphs/BridgeGggExample.lean` | theorem | proved |  |
+| GE.15.g9 | `DISFact.GE.gggShape_gggFedGraph` | `DISFact/Graphs/BridgeGggExample.lean` | theorem | proved |  |
+| GE.15.g9 | `DISFact.GE.preIntegrandGD_four_gggFedGraph` | `DISFact/Graphs/BridgeGggExample.lean` | theorem | proved | The bridge on the B85 graph |
+| GE.15.g8 | `DISFact.GE.VtxG` | `DISFact/Graphs/BridgeGggFour.lean` | def | def | Vertex shapes |
+| GE.15.g8 | `DISFact.GE.vertexLineD_labelCount_of_vtxG` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
+| GE.15.g8 | `DISFact.GE.chainLineD_labelCount_vtxG` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
+| GE.15.g8 | `DISFact.GE.gggChoice` | `DISFact/Graphs/BridgeGggFour.lean` | def | def | The choice of gluon terms after the contraction |
+| GE.15.g8 | `DISFact.GE.GggShape.term` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | One gluon term |
+| GE.15.g8 | `DISFact.GE.GggShape.sum_photon` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
+| GE.15.g8 | `DISFact.GE.fval0_flatMap` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
+| GE.15.g8 | `DISFact.GE.isCut_pair` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved |  |
+| GE.15.g8 | `DISFact.GE.InnerGauge` | `DISFact/Graphs/BridgeGggFour.lean` | def | def | Gauge condition on the inner gluon line |
+| GE.15.g8 | `DISFact.GE.GggShape.chainMatGD_four` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | Flat side of the Dirac identity |
+| GE.15.g8 | `DISFact.GE.GggShape.diracSumG_eq` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | The Dirac identity |
+| GE.15.g8 | `DISFact.GE.preIntegrandGD_four_eq` | `DISFact/Graphs/BridgeGggFour.lean` | theorem | proved | The `d = 4` bridge for one target-fed three-gluon vertex |
+| GE.15.g5 | `DISFact.GE.gggX` | `DISFact/Graphs/BridgeGggLorentz.lean` | def | def | The three-gluon vertex as a function of its inner slot vector |
+| GE.15.g5 | `DISFact.GE.GggSlots` | `DISFact/Graphs/BridgeGggLorentz.lean` | def | def | Slots of a target-fed three-gluon vertex |
+| GE.15.g5 | `DISFact.GE.gggX_linear` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
+| GE.15.g5 | `DISFact.GE.linForm_expand` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
+| GE.15.g5 | `DISFact.GE.gggLorentz4_eq` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
+| GE.15.g5 | `DISFact.GE.GoodEnd` | `DISFact/Graphs/BridgeGggLorentz.lean` | def | def | Flat lines of single slashed vectors |
+| GE.15.g5 | `DISFact.GE.fval0_goodEnd` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
+| GE.15.g5 | `DISFact.GE.linForm_goodEnd` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
+| GE.15.g5 | `DISFact.GE.endTensor` | `DISFact/Graphs/BridgeGggLorentz.lean` | def | def | Tensor of a gluon term |
+| GE.15.g5 | `DISFact.GE.GoodTerm` | `DISFact/Graphs/BridgeGggLorentz.lean` | def | def |  |
+| GE.15.g5 | `DISFact.GE.goodTerm_gluonTermsD` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
+| GE.15.g5 | `DISFact.GE.transverse_tensor` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved |  |
+| GE.15.g5 | `DISFact.GE.sum_endTensor_gluonTermsD` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved | The gluon terms [GE.E23a] at the tree split sum to the four-dimensional line numerator [GE.E10b] |
+| GE.15.g5 | `DISFact.GE.sum_endTensor_sub_gluonLineNum` | `DISFact/Graphs/BridgeGggLorentz.lean` | theorem | proved | The gauge-term mismatch at `ξ ≠ 1` |
+| GE.15.g7 | `DISFact.GE.GggShape.prod_lines` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
+| GE.15.g7 | `DISFact.GE.GggShape.prod_vertices` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
+| GE.15.g7 | `DISFact.GE.GggShape.fibreSum` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved | Graph side of the Dirac identity |
+| GE.15.g7 | `DISFact.GE.find_tgtGluonEntry_of_dual` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
+| GE.15.g7 | `DISFact.GE.gggEntryD_tgt` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
+| GE.15.g7 | `DISFact.GE.gggLorentzD_congr` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved |  |
+| GE.15.g7 | `DISFact.GE.GggShape.gggEntryD_inner` | `DISFact/Graphs/BridgeGggOne.lean` | theorem | proved | The inner gluon entry after the contraction [GE.E24g2] |
 | R.15c.1.h152 | `DISFact.GE.fval0` | `DISFact/Graphs/BridgeLine.lean` | def | def | Four-dimensional value of a flat line at `l̸_T = 0` |
 | R.15c.1.h152 | `DISFact.GE.wordEnv_zero_of_ltCount` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
 | R.15c.1.h153 | `DISFact.GE.fval0_filter` | `DISFact/Graphs/BridgeLine.lean` | theorem | proved |  |
