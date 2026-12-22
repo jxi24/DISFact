@@ -1574,6 +1574,19 @@ R.15a.3.E.h2w15 | DISFact.CtGraphs.tendsto_integral_termEvalDAt_of_tgtAdj | UVCa
 R.15a.3.E.h2w16 | DISFact.CtGraphs.tgtAdj_relabel | UVCatEarsCtFGEta.lean:77 | Relabelling preserves "every line ends on the target" and "no `ggg` vertex"
 R.15a.3.E.h2w17 | DISFact.CtGraphs.treeValue_catEarsCtCurrentLeftFG_F1' | UVCatEarsCtFGEta.lean:92 | `hex0` for `catEarsCtCurrentLeftFG`, any labelling
 R.15a.3.E.h2w18 | DISFact.CtGraphs.treeValue_catEarsCtCurrentRightFG_F1' | UVCatEarsCtFGEta.lean:109 | `hex0` for `catEarsCtCurrentRightFG`, any labelling
+R.15a.3.E.h2w45 | DISFact.CtGraphs.fval | UVCatEarsCtFGHint.lean:23 | Naive four-dimensional value of a flat line
+R.15a.3.E.h2w45 | DISFact.CtGraphs.fval_append | UVCatEarsCtFGHint.lean:27 | `fval` of a sum of flat lines
+R.15a.3.E.h2w45 | DISFact.CtGraphs.fval_fsmul | UVCatEarsCtFGHint.lean:31 | `fval` of a scalar multiple
+R.15a.3.E.h2w45 | DISFact.CtGraphs.fval_fone | UVCatEarsCtFGHint.lean:39 | `fval` of the unit flat line
+R.15a.3.E.h2w46 | DISFact.CtGraphs.fval_fmul | UVCatEarsCtFGHint.lean:43 | `fval` is multiplicative
+R.15a.3.E.h2w47 | DISFact.CtGraphs.fval_filter_ne_zero | UVCatEarsCtFGHint.lean:60 | Zero-coefficient terms do not contribute to `fval`
+R.15a.3.E.h2w47 | DISFact.CtGraphs.toWord_eval_eq_fval | UVCatEarsCtFGHint.lean:74 | The Dirac word of a flat line evaluates to `fval`
+R.15a.3.E.h2w48 | DISFact.CtGraphs.flatMatD_eq_fval | UVCatEarsCtFGHint.lean:87 | The pipeline on label-free flat lines is `fval` (either scheme, any `d`, any...
+R.15a.3.E.h2w49 | DISFact.CtGraphs.fval_momLine | UVCatEarsCtFGHint.lean:102 | `fval` of a slashed momentum (the `l̸_T` term evaluates at `0`)
+R.15a.3.E.h2w50 | DISFact.CtGraphs.fval_quarkLineD_uncut | UVCatEarsCtFGHint.lean:107 | `fval` of an uncut, non-target quark line
+R.15a.3.E.h2w51 | DISFact.CtGraphs.fval_ctVertexLineD_ctQuark | UVCatEarsCtFGHint.lean:121 | `fval` of the vertex line of a `ctQuark` vertex
+R.15a.3.E.h2w52 | DISFact.CtGraphs.fval_quarkLineD_mul_ctQuark | UVCatEarsCtFGHint.lean:133 | The propagator cancels against the `ctQuark` vertex (`p̸ p̸ = p²`)
+R.15a.3.E.h2w53 | DISFact.CtGraphs.fval_quarkLineD_mul_ctQuark_base | UVCatEarsCtFGHint.lean:158 | [R.15a.3.E.h2w52] for a base term
 R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsCtFGNull.lean:21 | Affine hyperplanes are Haar-null
 R.15a.3.E.h2w39 | DISFact.CtGraphs.ae_dot_lineMom_ne_zero | UVCatEarsCtFGNull.lean:37 | The squared momentum of a line linear in `(ℓ⁺, m, ℓ_T)` with a nonzero loop c...
 R.15a.3.E.h2w40 | DISFact.CtGraphs.hardMap_fst_of_nil | UVCatEarsCtFGNull.lean:80 | Hard map without cut lines
