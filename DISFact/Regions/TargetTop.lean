@@ -22,7 +22,7 @@ variable {Γ : CutGraph nf}
 
 /-- **[RG.T1]** In a DIS graph, the species of a half-edge at a vertex with a signature belongs to
 that signature. -/
-theorem IsDIS.field_mem_sig (hD : Γ.IsDIS) {e : Fin Γ.g.nH} {x : Fin Γ.g.nV}
+theorem IsDISBase.field_mem_sig (hD : Γ.IsDISBase) {e : Fin Γ.g.nH} {x : Fin Γ.g.nV}
     (hx : Γ.g.vtx e = x) {sig : Multiset (FieldKind nf)}
     (hsig : (Γ.g.kind x).signature = some sig) : Γ.g.field e ∈ sig := by
   rcases hD.wf.signature x sig hsig with h | ⟨a, ha, _⟩
@@ -32,7 +32,7 @@ theorem IsDIS.field_mem_sig (hD : Γ.IsDIS) {e : Fin Γ.g.nH} {x : Fin Γ.g.nV}
 
 /-- **[RG.T2]** In a DIS graph, the number of half-edges of species `φ` at a vertex is at most the
 multiplicity of `φ` in its signature. -/
-theorem IsDIS.card_le_count (hD : Γ.IsDIS) {x : Fin Γ.g.nV} {sig : Multiset (FieldKind nf)}
+theorem IsDISBase.card_le_count (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} {sig : Multiset (FieldKind nf)}
     (hsig : (Γ.g.kind x).signature = some sig) (φ : FieldKind nf) {S : Finset (Fin Γ.g.nH)}
     (hS : ∀ e ∈ S, Γ.g.vtx e = x ∧ Γ.g.field e = φ) : S.card ≤ sig.count φ := by
   classical
@@ -53,7 +53,7 @@ theorem gPower_add_le {x y : Fin Γ.g.nV} (hxy : x ≠ y) :
 
 /-- **[RG.T4]** In a DIS graph, an inner vertex has a line to a non-target vertex (the first step
 of its path to a photon vertex, `photon_reach`). -/
-theorem IsDIS.exists_step_of_inner (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
+theorem IsDISBase.exists_step_of_inner (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
     ∃ e, Γ.g.vtx e = x ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair e)) ≠ .target := by
   obtain ⟨w, f, hw, hp⟩ := hD.photon_reach x hx.1
   rcases hp.cases_head with rfl | ⟨c, ⟨_, hc, e, he, he'⟩, _⟩
@@ -62,7 +62,7 @@ theorem IsDIS.exists_step_of_inner (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.In
 
 /-- **[RG.T5]** If a DIS graph has an inner vertex, some inner vertex has a quark-like half-edge
 (the last inner vertex on a path to a photon vertex, [RG.D12a]). -/
-theorem IsDIS.exists_inner_quark (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
+theorem IsDISBase.exists_inner_quark (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} (hx : Γ.Inner x) :
     ∃ y e, Γ.Inner y ∧ Γ.g.vtx e = y ∧ isQuarkLike (Γ.g.field e) := by
   obtain ⟨w, f, hw, hp⟩ := hD.photon_reach x hx.1
   obtain ⟨a, b, ⟨_, hb, e, he, he'⟩, ha, hnb⟩ := exists_boundary_step hp Γ.Inner hx
@@ -72,7 +72,7 @@ theorem IsDIS.exists_inner_quark (hD : Γ.IsDIS) {x : Fin Γ.g.nV} (hx : Γ.Inne
   · exact ⟨a, e, ha, he, isQuarkLike_of_photon hD.wf hpf he'⟩
 
 /-- **[RG.T6]** A gluon leg of the target ends at an inner vertex, on a gluon half-edge. -/
-theorem IsDIS.inner_of_gluon_leg (hD : Γ.IsDIS) {e : Fin Γ.g.nH}
+theorem IsDISBase.inner_of_gluon_leg (hD : Γ.IsDISBase) {e : Fin Γ.g.nH}
     (he : Γ.g.kind (Γ.g.vtx e) = .target) (hg : Γ.g.field e = .gluon) :
     Γ.Inner (Γ.g.vtx (Γ.g.pair e)) ∧ Γ.g.field (Γ.g.pair e) = .gluon := by
   refine ⟨⟨hD.wf.no_target_selfloop e he, ?_⟩, by rw [hD.wf.dual, hg]; rfl⟩
@@ -83,7 +83,7 @@ theorem IsDIS.inner_of_gluon_leg (hD : Γ.IsDIS) {e : Fin Γ.g.nH}
     simp [isQuarkLike] at this
 
 /-- **[RG.T6a]** A leg of the target in a DIS graph is not an eikonal line. -/
-theorem IsDIS.leg_ne_eikonal (hD : Γ.IsDIS) {e : Fin Γ.g.nH}
+theorem IsDISBase.leg_ne_eikonal (hD : Γ.IsDISBase) {e : Fin Γ.g.nH}
     (he : Γ.g.kind (Γ.g.vtx e) = .target) : Γ.g.field e ≠ .eikonal := by
   intro hfe
   have hvt := hD.wf.no_target_selfloop e he
@@ -100,7 +100,7 @@ theorem IsDIS.leg_ne_eikonal (hD : Γ.IsDIS) {e : Fin Γ.g.nH}
 /-- **[RG.T7a]** At `gPower ≤ 2`, with a `qqg` vertex `y`, three target gluon legs `a, b, c`
 whose other ends `z` (of `b` and `c`) differ from `y`, and the end of `a` at `y` or `z`, are
 impossible. -/
-theorem IsDIS.no_three_gluon_legs_aux (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {y : Fin Γ.g.nV}
+theorem IsDISBase.no_three_gluon_legs_aux (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) {y : Fin Γ.g.nV}
     (hy : Γ.Inner y) {f : Fin nf} (hyf : Γ.g.kind y = .qqg f) {a b c : Fin Γ.g.nH}
     (hta : Γ.g.kind (Γ.g.vtx a) = .target) (htb : Γ.g.kind (Γ.g.vtx b) = .target)
     (htc : Γ.g.kind (Γ.g.vtx c) = .target) (hga : Γ.g.field a = .gluon)
@@ -204,7 +204,7 @@ theorem IsDIS.no_three_gluon_legs_aux (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {
 
 /-- **[RG.T7] At `gPower ≤ 2` the target has at most two gluon legs**: three distinct gluon legs
 of the target are impossible. -/
-theorem IsDIS.no_three_gluon_legs (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {h₁ h₂ h₃ : Fin Γ.g.nH}
+theorem IsDISBase.no_three_gluon_legs (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) {h₁ h₂ h₃ : Fin Γ.g.nH}
     (ht₁ : Γ.g.kind (Γ.g.vtx h₁) = .target) (ht₂ : Γ.g.kind (Γ.g.vtx h₂) = .target)
     (ht₃ : Γ.g.kind (Γ.g.vtx h₃) = .target) (hg₁ : Γ.g.field h₁ = .gluon)
     (hg₂ : Γ.g.field h₂ = .gluon) (hg₃ : Γ.g.field h₃ = .gluon) (h12 : h₁ ≠ h₂)
@@ -252,7 +252,7 @@ theorem IsDIS.no_three_gluon_legs (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {h₁
       intro p q hip hiq hpy hqy
       by_contra hpq
       exact hD.not_three_inner hk hy hip hiq (Ne.symm hpy) (Ne.symm hqy) (Ne.symm hpq)
-    have aux := @IsDIS.no_three_gluon_legs_aux _ _ hD hk y hy f hyf
+    have aux := @IsDISBase.no_three_gluon_legs_aux _ _ hD hk y hy f hyf
     by_cases hv₁ : Γ.g.vtx (Γ.g.pair h₁) = y
     · have hv₂ : Γ.g.vtx (Γ.g.pair h₂) ≠ y := fun h => h12 (hy1 _ _ hv₁ h hp₁ hp₂)
       have hv₃ : Γ.g.vtx (Γ.g.pair h₃) ≠ y := fun h => h13 (hy1 _ _ hv₁ h hp₁ hp₃)
@@ -284,7 +284,7 @@ complement of `T` is connected because every vertex reaches a photon vertex (`ph
 `H(R)` joins the two photon vertices.
 Old → new (B65 (c), lead 2026-12-14): a region alone → a region and
 `Γ.NoTargetSelfEnergy {t}`. -/
-theorem IsDIS.isRegion_target (hD : Γ.IsDIS) {t : Fin Γ.g.nV}
+theorem IsDISBase.isRegion_target (hD : Γ.IsDISBase) {t : Fin Γ.g.nV}
     (ht : ∀ v, Γ.g.kind v = .target ↔ v = t) (R : Region Γ)
     (hSE : Γ.NoTargetSelfEnergy {t}) : Γ.IsRegion {t} := by
   classical
@@ -357,7 +357,7 @@ theorem IsDIS.isRegion_target (hD : Γ.IsDIS) {t : Fin Γ.g.nV}
   exact (hpv.trans hmid).trans (hsymm _ _ hpw)
 
 /-- **[RG.T9] The target vertex** of a DIS graph. -/
-theorem IsDIS.exists_target (hD : Γ.IsDIS) : ∃ t, ∀ v, Γ.g.kind v = .target ↔ v = t := by
+theorem IsDISBase.exists_target (hD : Γ.IsDISBase) : ∃ t, ∀ v, Γ.g.kind v = .target ↔ v = t := by
   obtain ⟨t, ht⟩ := Finset.card_eq_one.1 hD.one_target
   exact ⟨t, fun v => by simpa [verticesOfKind] using Finset.ext_iff.1 ht v⟩
 
@@ -367,7 +367,7 @@ approximation is a single term (`h1` of [P4.d1.17]): either the target has a qua
 it has only gluon legs and then exactly one on each side [RG.T7].
 Old → new (B65 (c), lead 2026-12-14): existence of a region → existence of a region
 plus the hard-part clause [RG.5a] at the singleton target. -/
-theorem IsDIS.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Region Γ)
+theorem IsDISBase.exists_top_target (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) (R : Region Γ)
     (hSE : ∀ t, Γ.g.kind t = .target → Γ.NoTargetSelfEnergy {t}) :
     ∃ H : Region Γ, IsTop H ∧ (∀ v ∈ H.A, Γ.g.kind v = .target) ∧
       ((quarkAttach Γ H.A true).Nonempty ∨ (quarkAttach Γ H.A false).Nonempty ∨

@@ -310,7 +310,7 @@ theorem evalD_approx_relabel_of_tree {th : QCDTheory} (D : DimReg) (ct : Counter
     (hOn : ∀ (k : Kin th.nf) (R : MomentumRouting Γ), onShellInsertion (Term.base k R) = false)
     (A : Finset (Fin Γ.g.nV)) (hl hr : Fin Γ.g.nH)
     (hAl : quarkAttach Γ A true = {hl}) (hAr : quarkAttach Γ A false = {hr})
-    (hD : Γ.IsDIS) (hg : Γ.g.gPower ≤ 2) (hA : Γ.IsRegion A)
+    (hD : Γ.IsDISBase) (hg : Γ.g.gPower ≤ 2) (hA : Γ.IsRegion A)
     (hInt : ∀ k : Kin th.nf, k.pdf = none → ∀ (R R' : MomentumRouting Γ),
       R.qCoeff h0 = 0 → R'.qCoeff h0 = 0 → ∀ (η : ℝ) (ε : ℂ),
       ∫ ℓ, termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
@@ -362,9 +362,9 @@ theorem evalD_approx_relabel_of_tree {th : QCDTheory} (D : DimReg) (ct : Counter
   refine congrArg₂ (· * ·) rfl (congrArg (limUnder (𝓝[>] (0 : ℝ))) (funext fun η => ?_))
   rw [pinMeasure_of_none _ (pinPlus_dis _ hk), pinMeasure_of_none _ (pinPlus_dis _ hk)]
   refine (integral_congr_ae (ae_of_all _ fun ℓ => htransport k hk R ℓ η ε)).trans ?_
-  have hq0 : R0.qCoeff h0 = 0 := routing_qAvoids_regionUnion hD hg R0 hR0 h0
+  have hq0 : R0.qCoeff h0 = 0 := routing_qAvoids_regionUnion_base hD hg R0 hR0 h0
     ((CutGraph.mem_regionUnion _).mpr ⟨⟨A, hA⟩, hA.target_mem _ hT⟩)
-  have hq1 : R.qCoeff (σH h0) = 0 := routing_qAvoids_regionUnion (hD.relabel σV σH)
+  have hq1 : R.qCoeff (σH h0) = 0 := routing_qAvoids_regionUnion_base (hD.relabel σV σH)
     (by rw [CutGraph.gPower_relabel]; exact hg) R hR (σH h0)
     ((CutGraph.mem_regionUnion _).mpr ⟨⟨A.map σV.toEmbedding,
       (CutGraph.relabelIso Γ σV σH).isRegion_map hA⟩, by
@@ -397,7 +397,7 @@ theorem evalD_approx_relabel_of_handbag {th : QCDTheory} (D : DimReg) (ct : Coun
         (onShellHard (momProj A (Term.base k R))))).hardPlus = some j)
     (hα : ∀ (k : Kin th.nf) (R : MomentumRouting Γ) j, plusCoeff (addPair (.quark hl hr)
         (kGluonsExcept A ∅ (onShellHard (momProj A (Term.base k R))))) j c ≠ 0)
-    (hD : Γ.IsDIS) (hg : Γ.g.gPower ≤ 2) (hA : Γ.IsRegion A)
+    (hD : Γ.IsDISBase) (hg : Γ.g.gPower ≤ 2) (hA : Γ.IsRegion A)
     (hInt : ∀ k : Kin th.nf, k.pdf = none → ∀ (R R' : MomentumRouting Γ),
       R.qCoeff h0 = 0 → R'.qCoeff h0 = 0 → ∀ (η : ℝ) (ε : ℂ),
       ∫ ℓ, termEvalDAt (addPair (.quark hl hr) (kGluonsExcept A ∅
@@ -447,7 +447,7 @@ theorem evalD_approx_relabel_ctCurrentLeft {th : QCDTheory} (D : DimReg) (ct : C
     (by simp [qSource, Fin.sum_univ_succ]) rfl (fun k R => onShellInsertion_ctCurrentLeft f k R) {0} 0 1
     ?_ ?_ (fun k R j => hardPlus_target_ctCurrentLeft f k R j)
     (fun k R j => by rw [plusCoeff_target_ctCurrentLeft]; rcases ha R j with h | h <;> simp [h])
-    hD.1 hD.2.le (isRegion_ctCurrentLeft f) ?_ σV σH i x Q μ ε
+    hD.1.toIsDISBase hD.2.le (isRegion_ctCurrentLeft f) ?_ σV σH i x Q μ ε
   · ext h; fin_cases h <;>
       simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
         Finset.mem_singleton, Finset.mem_insert] <;>
@@ -504,7 +504,7 @@ theorem evalD_approx_relabel_ctCurrentRight {th : QCDTheory} (D : DimReg) (ct : 
     (by simp [qSource, Fin.sum_univ_succ]) rfl (fun k R => onShellInsertion_ctCurrentRight f k R) {0} 0 1
     ?_ ?_ (fun k R j => hardPlus_target_ctCurrentRight f k R j)
     (fun k R j => by rw [plusCoeff_target_ctCurrentRight]; rcases ha R j with h | h <;> simp [h])
-    hD.1 hD.2.le (isRegion_ctCurrentRight f) ?_ σV σH i x Q μ ε
+    hD.1.toIsDISBase hD.2.le (isRegion_ctCurrentRight f) ?_ σV σH i x Q μ ε
   · ext h; fin_cases h <;>
       simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
         Finset.mem_singleton, Finset.mem_insert] <;>
@@ -561,7 +561,7 @@ theorem evalD_approx_relabel_antiCtCurrentLeft {th : QCDTheory} (D : DimReg) (ct
     (by simp [qSource, Fin.sum_univ_succ]) rfl (fun k R => onShellInsertion_antiCtCurrentLeft f k R) {0} 0 1
     ?_ ?_ (fun k R j => hardPlus_target_antiCtCurrentLeft f k R j)
     (fun k R j => by rw [plusCoeff_target_antiCtCurrentLeft]; rcases ha R j with h | h <;> simp [h])
-    hD.1 hD.2.le ((CutGraph.isRegion_dual_fields (ctCurrentLeft f) _).mpr (isRegion_ctCurrentLeft f)) ?_ σV σH i x Q μ ε
+    hD.1.toIsDISBase hD.2.le ((CutGraph.isRegion_dual_fields (ctCurrentLeft f) _).mpr (isRegion_ctCurrentLeft f)) ?_ σV σH i x Q μ ε
   · ext h; fin_cases h <;>
       simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
         Finset.mem_singleton, Finset.mem_insert] <;>
@@ -618,7 +618,7 @@ theorem evalD_approx_relabel_antiCtCurrentRight {th : QCDTheory} (D : DimReg) (c
     (by simp [qSource, Fin.sum_univ_succ]) rfl (fun k R => onShellInsertion_antiCtCurrentRight f k R) {0} 0 1
     ?_ ?_ (fun k R j => hardPlus_target_antiCtCurrentRight f k R j)
     (fun k R j => by rw [plusCoeff_target_antiCtCurrentRight]; rcases ha R j with h | h <;> simp [h])
-    hD.1 hD.2.le ((CutGraph.isRegion_dual_fields (ctCurrentRight f) _).mpr (isRegion_ctCurrentRight f)) ?_ σV σH i x Q μ ε
+    hD.1.toIsDISBase hD.2.le ((CutGraph.isRegion_dual_fields (ctCurrentRight f) _).mpr (isRegion_ctCurrentRight f)) ?_ σV σH i x Q μ ε
   · ext h; fin_cases h <;>
       simp only [quarkAttach, Finset.mem_filter, CutGraph.attachments, Finset.mem_univ, true_and,
         Finset.mem_singleton, Finset.mem_insert] <;>
@@ -659,8 +659,7 @@ theorem evalD_approx_relabel_ctQuarkLeft {th : QCDTheory} (D : DimReg) (ct : Cou
         (disExpr th ct T ((ctQuarkLeft f).relabel σV σH) i x Q μ)) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0, 3})
         (disExpr th ct T (ctQuarkLeft f) i x Q μ)) ε := by
-  have hD := ctQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := ctQuarkLeft_isDISBase f
   have hj := loop_eq_of_loops_one (Γ := ctQuarkLeft f) (by simp [FGraph.loops])
   have ha : ∀ (R : MomentumRouting (ctQuarkLeft f)) j, R.loopCoeff 2 j = 1 ∨ R.loopCoeff 2 j = -1 :=
     fun R j => by
@@ -741,8 +740,7 @@ theorem evalD_approx_relabel_ctQuarkRight {th : QCDTheory} (D : DimReg) (ct : Co
         (disExpr th ct T ((ctQuarkRight f).relabel σV σH) i x Q μ)) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0, 3})
         (disExpr th ct T (ctQuarkRight f) i x Q μ)) ε := by
-  have hD := ctQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := ctQuarkRight_isDISBase f
   have hj := loop_eq_of_loops_one (Γ := ctQuarkRight f) (by simp [FGraph.loops])
   have ha : ∀ (R : MomentumRouting (ctQuarkRight f)) j, R.loopCoeff 2 j = 1 ∨ R.loopCoeff 2 j = -1 :=
     fun R j => by
@@ -823,8 +821,7 @@ theorem evalD_approx_relabel_antiCtQuarkLeft {th : QCDTheory} (D : DimReg) (ct :
         (disExpr th ct T ((antiCtQuarkLeft f).relabel σV σH) i x Q μ)) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0, 3})
         (disExpr th ct T (antiCtQuarkLeft f) i x Q μ)) ε := by
-  have hD := antiCtQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := antiCtQuarkLeft_isDISBase f
   have hj := loop_eq_of_loops_one (Γ := antiCtQuarkLeft f) (by simp [FGraph.loops])
   have ha : ∀ (R : MomentumRouting (antiCtQuarkLeft f)) j, R.loopCoeff 2 j = 1 ∨ R.loopCoeff 2 j = -1 :=
     fun R j => by
@@ -907,8 +904,7 @@ theorem evalD_approx_relabel_antiCtQuarkRight {th : QCDTheory} (D : DimReg) (ct 
         (disExpr th ct T ((antiCtQuarkRight f).relabel σV σH) i x Q μ)) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm {0, 3})
         (disExpr th ct T (antiCtQuarkRight f) i x Q μ)) ε := by
-  have hD := antiCtQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := antiCtQuarkRight_isDISBase f
   have hj := loop_eq_of_loops_one (Γ := antiCtQuarkRight f) (by simp [FGraph.loops])
   have ha : ∀ (R : MomentumRouting (antiCtQuarkRight f)) j, R.loopCoeff 2 j = 1 ∨ R.loopCoeff 2 j = -1 :=
     fun R j => by

@@ -16,7 +16,8 @@ variable {nf : ℕ}
 /-- **[R.15a.3.p2m.h58]** The projected left antiquark handbag contracts its
 Born hard matrix with the outer counterterm ratio and `γ⁺/2`. -/
 theorem pairNestAmpD_antiCtQuarkLeft (f : Fin nf) (t : Term (antiCtQuarkLeft f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (antiCtQuarkLeft f)) (hH : H.dir = 0)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (antiCtQuarkLeft f)) (hH : H.dir = 0)
     (hv : t.vertexMom 7 H.loops = t.propMom 3 H.loops) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (a b : Fin 4) :
     pairNestAmpD H d (pairPieceLines t H η pm [1, 5, 3, 7] [(0, 2)] []) a b =
@@ -49,7 +50,7 @@ theorem pairNestAmpD_antiCtQuarkLeft (f : Fin nf) (t : Term (antiCtQuarkLeft f))
     rw [DiracModel4.slash_mul_self, g_cvec, smul_mul_assoc, one_mul]
   cases pm <;>
   conv_lhs => simp (config := {decide := true}) [pairNestAmpD, pairPieceLines, elemSlice,
-    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine,
+    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine,
     hl, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj,
     gPlusLine, hv, hsq, FieldKind.dual]
   all_goals first
@@ -65,7 +66,8 @@ theorem pairNestAmpD_antiCtQuarkLeft (f : Fin nf) (t : Term (antiCtQuarkLeft f))
 /-- **[R.15a.3.p2m.h59]** The projected right antiquark handbag contracts its
 Born hard matrix with the outer counterterm ratio and `γ⁺/2`. -/
 theorem pairNestAmpD_antiCtQuarkRight (f : Fin nf) (t : Term (antiCtQuarkRight f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (antiCtQuarkRight f)) (hH : H.dir = 0)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (antiCtQuarkRight f)) (hH : H.dir = 0)
     (hv : t.vertexMom 7 H.loops = t.propMom 7 H.loops) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (a b : Fin 4) :
     pairNestAmpD H d (pairPieceLines t H η pm [1, 7, 5, 3] [(1, 3)] []) a b =
@@ -94,7 +96,7 @@ theorem pairNestAmpD_antiCtQuarkRight (f : Fin nf) (t : Term (antiCtQuarkRight f
     simp [sqD, hl]
   cases pm <;>
   conv_lhs => simp (config := {decide := true}) [pairNestAmpD, pairPieceLines, elemSlice,
-    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine,
+    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine,
     hl, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj,
     gPlusLine, hv, hsq, FieldKind.dual]
   all_goals first
@@ -158,7 +160,7 @@ theorem preIntegrandD_antiCtCurrentLeft_target (f : Fin nf) (k : Kin nf) (hk : k
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl := (cut_data_antiCtCurrent f).1
   have hM := pairHardMatD_antiCtCurrentLeft f (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl H hH η d
+      (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl (fun _ => rfl) H hH η d
   have hMM : ∀ μ μ' : Fin 6 → Fin 4,
       (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.q
           (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.i).1) • pairHardMatD (addPair (.quark 0 1)
@@ -203,14 +205,15 @@ noncomputable abbrev antiPairTermLeft (f : Fin nf) (k : Kin nf) (R : MomentumRou
 
 /-- **[R.15a.3.p2m.h77]** The left antiquark pair pieces have closed Lorentz labels. -/
 theorem labelsPaired_antiCtQuarkLeft (f : Fin nf) (t : Term (antiCtQuarkLeft f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (antiCtQuarkLeft f)) (hH : H.dir = 0) (η : ℝ)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (antiCtQuarkLeft f)) (hH : H.dir = 0) (η : ℝ)
     (pm : PhotonMode) :
     (pairPieceLines t H η pm [1, 5, 3, 7] [(0, 2)] []).all labelsPaired = true := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   cases pm <;>
   simp (config := {decide := true}) [pairPieceLines, elemSlice, labelsPaired,
-    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine,
+    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine,
     hl, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj,
     gPlusLine, FieldKind.dual]
 
@@ -245,14 +248,14 @@ theorem preIntegrandD_antiCtQuarkLeft_pair (f : Fin nf) (k : Kin nf) (hk : k.pdf
          simp (config := {decide := true}))
       | simp (config := {decide := true}) [lineMomentum_congr R (factorKin k).q 7 3 (congrFun hl) hq]
   have hP : ∀ pm, (pairPieceLines (antiPairTermLeft f k R).factorTerm H η pm [1, 5, 3, 7] [(0, 2)] []).all
-      labelsPaired = true := fun pm => labelsPaired_antiCtQuarkLeft f _ rfl H hH η pm
+      labelsPaired = true := fun pm => labelsPaired_antiCtQuarkLeft f _ rfl (fun _ => rfl) H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
       (pairPieceLines (antiPairTermLeft f k R).factorTerm H η pm [1, 5, 3, 7] [(0, 2)] []) a b =
         projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec (factorKin k).projectorP)
             (cvec ((antiPairTermLeft f k R).factorTerm.propMom 2 H.loops)) pm) *
           (-selfRatio true ((antiPairTermLeft f k R).factorTerm.propMom 3 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=
-    fun pm a b => pairNestAmpD_antiCtQuarkLeft f _ rfl H hH hv η d pm a b
+    fun pm a b => pairNestAmpD_antiCtQuarkLeft f _ rfl (fun _ => rfl) H hH hv η d pm a b
   have hp : (antiCtQuarkLeft f).g.pair 7 = 0 := rfl
   have hkin : (antiPairTermLeft f k R).factorTerm.kin = factorKin k := rfl
   have htf : ∀ σ, targetFactor (antiPairTermLeft f k R) σ H.loops 0 =
@@ -329,7 +332,7 @@ theorem preIntegrandD_antiCtCurrentRight_target (f : Fin nf) (k : Kin nf) (hk : 
     simp (config := {decide := true}) [List.finRange_succ]
   have hcl := (cut_data_antiCtCurrent f).2.1
   have hM := pairHardMatD_antiCtCurrentRight f (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl H hH η d
+      (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl (fun _ => rfl) H hH η d
   have hMM : ∀ μ μ' : Fin 6 → Fin 4,
       (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.q
           (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.i).1) • pairHardMatD (addPair (.quark 0 1)
@@ -375,14 +378,15 @@ noncomputable abbrev antiPairTermRight (f : Fin nf) (k : Kin nf) (R : MomentumRo
 
 /-- **[R.15a.3.p2m.h78]** The right antiquark pair pieces have closed Lorentz labels. -/
 theorem labelsPaired_antiCtQuarkRight (f : Fin nf) (t : Term (antiCtQuarkRight f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (antiCtQuarkRight f)) (hH : H.dir = 0) (η : ℝ)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (antiCtQuarkRight f)) (hH : H.dir = 0) (η : ℝ)
     (pm : PhotonMode) :
     (pairPieceLines t H η pm [1, 7, 5, 3] [(1, 3)] []).all labelsPaired = true := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
   cases pm <;>
   simp (config := {decide := true}) [pairPieceLines, elemSlice, labelsPaired,
-    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine,
+    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine,
     hl, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj,
     gPlusLine, FieldKind.dual]
 
@@ -407,14 +411,14 @@ theorem preIntegrandD_antiCtQuarkRight_pair (f : Fin nf) (k : Kin nf) (hk : k.pd
   have ht : tgtGluonReps (Γ := antiCtQuarkRight f) = [] := by
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ, FieldKind.dual]
   have hP : ∀ pm, (pairPieceLines (antiPairTermRight f k R).factorTerm H η pm [1, 7, 5, 3] [(1, 3)] []).all
-      labelsPaired = true := fun pm => labelsPaired_antiCtQuarkRight f _ rfl H hH η pm
+      labelsPaired = true := fun pm => labelsPaired_antiCtQuarkRight f _ rfl (fun _ => rfl) H hH η pm
   have hA : ∀ pm a b, pairNestAmpD H d
       (pairPieceLines (antiPairTermRight f k R).factorTerm H η pm [1, 7, 5, 3] [(1, 3)] []) a b =
         projTr (((k.charge f : ℂ) ^ 2) • photonChainMat d (cvec (factorKin k).projectorP)
             (cvec ((antiPairTermRight f k R).factorTerm.propMom 2 H.loops)) pm) *
           (-selfRatio false ((antiPairTermRight f k R).factorTerm.propMom 7 H.loops) η) *
           (2⁻¹ * D4.γ (cvec ⟨0, 1, 0⟩) a b) :=
-    fun pm a b => pairNestAmpD_antiCtQuarkRight f _ rfl H hH (by rfl) η d pm a b
+    fun pm a b => pairNestAmpD_antiCtQuarkRight f _ rfl (fun _ => rfl) H hH (by rfl) η d pm a b
   have hp : (antiCtQuarkRight f).g.pair 3 = 0 := rfl
   have hkin : (antiPairTermRight f k R).factorTerm.kin = factorKin k := rfl
   have htf : ∀ σ, targetFactor (antiPairTermRight f k R) σ H.loops 0 =

@@ -532,4 +532,33 @@ theorem isTargetOnlyInsertion_of_not_adjacent {Γ : CutGraph nf} (hΓ : Γ ∈ d
   · exact keyA b a false (.inr ⟨rfl, rfl⟩) (by rw [hfb]; rfl) (by rw [hfa, hfb]; rfl) hbp haq
   · exact keyC q p (.inr ⟨rfl, rfl⟩) haq hbq
 
+/-- **[P4.h8.s1.z18]** A graph without corrections on a target leg [G.20c] has no target-only
+insertion (Q-TLEG, project lead 2026-12-22): the `qqg` vertex alone has two lines to the target and one other line. -/
+theorem not_isTargetOnlyInsertion {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
+    (H : Γ.NoTargetLegCorrection) : ¬ IsTargetOnlyInsertion Γ := by
+  rintro ⟨hg, hq, hqg, ⟨f, kx⟩, fg, fq, tg, tq⟩
+  obtain ⟨a, b, c, -, -, -, fa, fb, fc, hat⟩ := orderOne_qqg_legs hwf kx
+  have hgc : hg = c := by
+    rcases hat hg rfl with h | h | h
+    · rw [h, fa] at fg; cases fg
+    · rw [h, fb] at fg; cases fg
+    · exact h
+  have hok : Γ.LegVertexOK (Γ.g.vtx hg) := by simp [CutGraph.LegVertexOK, kx]
+  have hqab : hq = a ∨ hq = b := by
+    rcases hat hq hqg with h | h | h
+    · exact .inl h
+    · exact .inr h
+    · rw [h, fc] at fq; exact absurd fq (by simp [CutGraph.isQuarkLike])
+  rcases hqab with h | h
+  · refine H _ (Γ.isTargetLegCorrection_singleton hok b rfl tg fun z hz => ?_)
+    rcases hat z hz with hz | hz | hz
+    · rw [hz, ← h]; exact .inl tq
+    · exact .inr hz
+    · rw [hz, ← hgc]; exact .inl tg
+  · refine H _ (Γ.isTargetLegCorrection_singleton hok a rfl tg fun z hz => ?_)
+    rcases hat z hz with hz | hz | hz
+    · exact .inr hz
+    · rw [hz, ← h]; exact .inl tq
+    · rw [hz, ← hgc]; exact .inl tg
+
 end DISFact

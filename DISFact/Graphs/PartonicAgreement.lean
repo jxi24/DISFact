@@ -70,7 +70,11 @@ private theorem disOneLoop_gluon_twoCuts_parts (th : QCDTheory) (ct : CounterTer
   · split
     · exact ⟨rfl, rfl⟩
     · split_ifs
-      · exact ⟨rfl, rfl⟩
+      · unfold disCutCt
+        rw [hc]
+        split_ifs
+        · exact ⟨rfl, rfl⟩
+        · split <;> first | exact ⟨rfl, rfl⟩ | simp_all
       · split <;> exact ⟨rfl, rfl⟩
   all_goals exact ⟨rfl, rfl⟩
 
@@ -134,7 +138,12 @@ private theorem disOneLoop_singleCut_parts (th : QCDTheory) (ct : CounterTerms t
   · split
     · exact ⟨rfl, rfl⟩
     · split_ifs
-      · exact ⟨rfl, rfl⟩
+      · unfold disCutCt
+        split_ifs
+        · exact ⟨rfl, rfl⟩
+        · split
+          · constructor <;> funext z <;> simp [disEndpoint, oneParticleCut]
+          · exact ⟨rfl, rfl⟩
       · split <;> exact ⟨rfl, rfl⟩
   all_goals exact ⟨rfl, rfl⟩
 

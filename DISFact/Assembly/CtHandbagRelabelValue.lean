@@ -389,8 +389,7 @@ theorem evalD_disExpr_ctHandbag_relabel_eq {th : QCDTheory} (D : DimReg) (ct : C
       rw [m0, m1, m2])
       rfl (by simp (config := {decide := true})) hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
       (fun k R => onShellInsertion_ctCurrentRight f k R) σV σH i x Q μ ε
-  · have hD := ctQuarkLeft_mem_disGraphs f
-    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  · have hD := ctQuarkLeft_isDISBase f
     exact evalD_disExpr_relabel_of_handbag D ct T f hΓ' 2 0 1 6 0 (by simp [FGraph.loops]) (cutReps_ctHandbags f).2.2.1
       (fun R j => by
         have := loopCoeff_eq_pm_one R j 0 (loopCoeff_pm_ctQuarkLeft f R j)
@@ -402,8 +401,7 @@ theorem evalD_disExpr_ctHandbag_relabel_eq {th : QCDTheory} (D : DimReg) (ct : C
       rw [m0, m1, m2, m3])
       rfl (by simp (config := {decide := true})) hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
       (fun k R => onShellInsertion_ctQuarkLeft f k R) σV σH i x Q μ ε
-  · have hD := ctQuarkRight_mem_disGraphs f
-    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  · have hD := ctQuarkRight_isDISBase f
     exact evalD_disExpr_relabel_of_handbag D ct T f hΓ' 2 0 1 4 0 (by simp [FGraph.loops]) (cutReps_ctHandbags f).2.2.2
       (fun R j => by
         have := loopCoeff_eq_pm_one R j 0 (loopCoeff_pm_ctQuarkRight f R j)
@@ -441,8 +439,7 @@ theorem evalD_disExpr_ctHandbag_relabel_eq {th : QCDTheory} (D : DimReg) (ct : C
       rw [m0, m1, m2])
       rfl (by simp (config := {decide := true})) hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
       (fun k R => onShellInsertion_antiCtCurrentRight f k R) σV σH i x Q μ ε
-  · have hD := antiCtQuarkLeft_mem_disGraphs f
-    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  · have hD := antiCtQuarkLeft_isDISBase f
     exact evalD_disExpr_relabel_of_handbag D ct T f hΓ' 2 0 1 3 1 (by simp [FGraph.loops]) (cut_data_antiCtQuark f).2.2.1
       (fun R j => by
         have := loopCoeff_eq_pm_one R j 0 (loopCoeff_pm_antiCtQuarkLeft f R j)
@@ -454,8 +451,7 @@ theorem evalD_disExpr_ctHandbag_relabel_eq {th : QCDTheory} (D : DimReg) (ct : C
       rw [m0, m1, m2, m3])
       rfl (by simp (config := {decide := true})) hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
       (fun k R => onShellInsertion_antiCtQuarkLeft f k R) σV σH i x Q μ ε
-  · have hD := antiCtQuarkRight_mem_disGraphs f
-    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  · have hD := antiCtQuarkRight_isDISBase f
     exact evalD_disExpr_relabel_of_handbag D ct T f hΓ' 2 0 1 7 1 (by simp [FGraph.loops]) (cut_data_antiCtQuark f).2.2.2
       (fun R j => by
         have := loopCoeff_eq_pm_one R j 0 (loopCoeff_pm_antiCtQuarkRight f R j)
