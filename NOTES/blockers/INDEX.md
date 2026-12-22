@@ -95,3 +95,4 @@ B88 | decided (A′, project lead 2026-12-22), implemented | GE.E11: target-leg 
 B90 | decided-work-open (A) | P4.h8.s1.z7 / s2.z4: target-only insertions do not vanish (only region is {target, qqg}, B65 (c); no lightlike pair); s1/s2 need the matching class instead | NOTES/blockers/B90.md
 B94 | decided-work-open (A) | P4 at k = 2 classification: PDF chain 0 for target gluons (P4 false as evaluated), cut-quark residue missing (`FiniteFor T 2` fails), `ctQuark` not in PDF chains, label-dependent hard cut, K mark ignored in GE.E26e | NOTES/blockers/B94.md
 B95 | open | B94 item 2 (cut-line `−½δ₂`) without B93 (A) makes [R.15a.3.p2] and [R.15a.3] false: implement together; pole check in NOTES/design-target-legs.md | NOTES/blockers/B95.md
+B93 | OPEN | struck-line self-energy at k = 2: both virtual cuts amputated (proved), real cut's final-state 1/P² uncancelled: H5 integrable/dimReg look false for the witness; lead decision (A)/(B)/(C) | NOTES/blockers/B93.md
