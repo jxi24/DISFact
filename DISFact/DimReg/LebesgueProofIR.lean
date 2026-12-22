@@ -1,6 +1,7 @@
 import DISFact.DimReg.LebesgueProof
 import DISFact.DimReg.Endpoint
 import DISFact.DimReg.LebesgueProofTail
+import DISFact.DimReg.LebesgueProofMargin
 
 /-!
 # P0a.4: the IR rung (ball piece continued past the margin)
@@ -203,8 +204,9 @@ theorem radialDimReg_eq_lebesgue_of_tail (r m : ℕ) (hm : 1 ≤ m) {f : DRInteg
 
 /-! ### Remaining TODO rungs for P0a.4 (`NOTES/blockers/B98.md`) -/
 
-/-- **[P0a.4.10] (TODO) (M) Margin.** For admissible `f` whose lift to `ℝʳ × ℝᵐ` is integrable,
-the weighted lift is integrable on `ℝʳ × (0, ∞)` at some `σ₁ < r + m` and some `σ₂ > r + m`. -/
+/-- **[P0a.4.10] (M) Margin.** For admissible `f` whose lift to `ℝʳ × ℝᵐ` is integrable,
+the weighted lift is integrable on `ℝʳ × (0, ∞)` at some `σ₁ < r + m` and some `σ₂ > r + m`
+(`σ = r + m ∓ δ` from the lift-space margin [P0a.4.28] via [P0a.4.27]). -/
 theorem exists_weightedLift_margin {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r}
     (hf : f ∈ radialDimReg.admissible r)
     (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
@@ -212,7 +214,11 @@ theorem exists_weightedLift_margin {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r
     ∃ σ₁ σ₂ : ℝ, σ₁ < ((r + m : ℕ) : ℝ) ∧ ((r + m : ℕ) : ℝ) < σ₂ ∧
       IntegrableOn (weightedLift r f σ₁) (univ ×ˢ Ioi 0) ∧
       IntegrableOn (weightedLift r f σ₂) (univ ×ˢ Ioi 0) := by
-  sorry
+  obtain ⟨δ, hδ, h₁, h₂⟩ := exists_lift_margin hm hf hint
+  have hmeas := measurable_uncurry_of_mem_admissible hf
+  exact ⟨((r + m : ℕ) : ℝ) + -δ, ((r + m : ℕ) : ℝ) + δ, by linarith, by linarith,
+    integrableOn_weightedLift_of_lift_cpow hm hmeas (-δ) h₂,
+    integrableOn_weightedLift_of_lift_cpow hm hmeas δ h₁⟩
 
 /-- **[P0a.4.11] (TODO) (UV) Outer piece continued past `r + m`.** For admissible `f` whose lift
 to `ℝʳ × ℝᵐ` is integrable and a stable radius `R₀`, the outer piece over `|v| ≥ R₀` is continued
