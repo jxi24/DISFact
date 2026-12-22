@@ -11,6 +11,8 @@ Step S3(b)(iii) of the E.h2 h2n plan (`NOTES/blockers/B67.md`, "E.h2 S3"): the o
 line ([R.15a.3.E.h2o17]). Both labellings are trees ([R.15c.1.h39]) without UV subtractions; the
 per-graph inputs are the routing independence (`hroute`, [R.15a.3.E.h2r9], [R.15a.3.E.h2q11]) and
 the pre-integrand transport `hpre` (open: it needs the four-leg target order of [GE.E11], B67).
+[R.15a.3.E.h2s8], [R.15a.3.E.h2s9]: the ten skeletons, with the side facts decided and `hpre` the only
+remaining hypothesis.
 -/
 
 namespace DISFact.CtGraphs
@@ -262,5 +264,295 @@ theorem evalD_disExpr_relabel_of_noCut_two {th : QCDTheory} (D : DimReg)
     (virtFree_base_eq_false_of_tgt k R (fun i => σH (cl (Fin.cast hL i))) (fun i => hrT _) hC)
     (virtFree_base_eq_false_of_tgt k R.unrelabel (fun i => cl (Fin.cast hL i)) (fun i => hT _) hC)
     ℓ η ε (hpre k hk R η ε)
+
+/-- **[R.15a.3.E.h2s7] No on-shell insertion [GE.E27b] on a graph whose uncut lines touch the
+target** (or that has no cut line): the generic form of [R.15a.3.p2i.h51] for the cat's ears. -/
+theorem onShellInsertion_eq_false_of_target {Γ : CutGraph nf} (t : Term Γ)
+    (hT : ∀ h, Canon.isCut Γ h = false → Γ.g.kind (Γ.g.vtx h) = .target ∨
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target ∨ ∀ h', Canon.isCut Γ h' = false) :
+    onShellInsertion t = false := by
+  rw [Bool.eq_false_iff]
+  intro H
+  simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and,
+    Bool.and_eq_true] at H
+  obtain ⟨h, ⟨⟨⟨hc, h1⟩, h2⟩, -⟩, h', ⟨hc', -⟩, -⟩ := H
+  rcases hT h (by simpa using hc) with e | e | e
+  · simp [e] at h1
+  · simp [e] at h2
+  · simp [e h'] at hc'
+
+/-- **[R.15a.3.E.h2s8a] Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeftCut`, given
+the pre-integrand transport** ([R.15a.3.E.h2s5] with [R.15a.3.E.h2q10a], [R.15a.3.E.h2r9a]; cut line
+`5`; the side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtQuarkLeftCut_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtQuarkLeftCut f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkLeftCut f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtQuarkLeftCut f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtQuarkLeftCut f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtQuarkLeftCut f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtQuarkLeftCut f g) i x Q μ) ε := by
+  have hD := (catEarsCtQuarkLeftCut_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_oneCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 10) 0 1 (by decide) (5 : Fin 10) (comb_catEarsCtQuarkLeftCut f g).1
+    (fun h : Fin 10 => by fin_cases h <;> rfl) (fun i => by fin_cases i <;> rfl)
+    (fun i => by fin_cases i <;> simp) catEarsCombAL catEarsCombBL
+    (comb_catEarsCtQuarkLeftCut f g).2
+    (fun h : Fin 10 => signedUnit_of_two _ (by revert h; decide)) (-1) (Or.inr rfl) (by decide)
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtQuarkLeftCut_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s8b] Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeft'Cut`, given
+the pre-integrand transport** ([R.15a.3.E.h2s5] with [R.15a.3.E.h2q10b], [R.15a.3.E.h2r9b]; cut line
+`4`; the side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtQuarkLeft'Cut_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtQuarkLeft'Cut f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkLeft'Cut f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtQuarkLeft'Cut f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtQuarkLeft'Cut f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtQuarkLeft'Cut f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtQuarkLeft'Cut f g) i x Q μ) ε := by
+  have hD := (catEarsCtQuarkLeft'Cut_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_oneCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 10) 0 1 (by decide) (4 : Fin 10) (comb_catEarsCtQuarkLeft'Cut f g).1
+    (fun h : Fin 10 => by fin_cases h <;> rfl) (fun i => by fin_cases i <;> rfl)
+    (fun i => by fin_cases i <;> simp) catEarsCombAL catEarsCombBL'
+    (comb_catEarsCtQuarkLeft'Cut f g).2
+    (fun h : Fin 10 => signedUnit_of_two _ (by revert h; decide)) (1) (Or.inl rfl) (by decide)
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtQuarkLeft'Cut_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s8c] Relabelling invariance of the dim-reg value of `catEarsCtQuarkRightCut`, given
+the pre-integrand transport** ([R.15a.3.E.h2s5] with [R.15a.3.E.h2q10c], [R.15a.3.E.h2r9c]; cut line
+`8`; the side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtQuarkRightCut_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtQuarkRightCut f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkRightCut f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtQuarkRightCut f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtQuarkRightCut f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtQuarkRightCut f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtQuarkRightCut f g) i x Q μ) ε := by
+  have hD := (catEarsCtQuarkRightCut_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_oneCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 10) 1 0 (by decide) (8 : Fin 10) (comb_catEarsCtQuarkRightCut f g).1
+    (fun h : Fin 10 => by fin_cases h <;> rfl) (fun i => by fin_cases i <;> rfl)
+    (fun i => by fin_cases i <;> simp) catEarsCombAR catEarsCombBL
+    (comb_catEarsCtQuarkRightCut f g).2
+    (fun h : Fin 10 => signedUnit_of_two _ (by revert h; decide)) (1) (Or.inl rfl) (by decide)
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtQuarkRightCut_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s8d] Relabelling invariance of the dim-reg value of `catEarsCtQuarkRight'Cut`, given
+the pre-integrand transport** ([R.15a.3.E.h2s5] with [R.15a.3.E.h2q10d], [R.15a.3.E.h2r9d]; cut line
+`9`; the side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtQuarkRight'Cut_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtQuarkRight'Cut f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkRight'Cut f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtQuarkRight'Cut f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtQuarkRight'Cut f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtQuarkRight'Cut f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtQuarkRight'Cut f g) i x Q μ) ε := by
+  have hD := (catEarsCtQuarkRight'Cut_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_oneCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 10) 1 0 (by decide) (9 : Fin 10) (comb_catEarsCtQuarkRight'Cut f g).1
+    (fun h : Fin 10 => by fin_cases h <;> rfl) (fun i => by fin_cases i <;> rfl)
+    (fun i => by fin_cases i <;> simp) catEarsCombAR catEarsCombBR'
+    (comb_catEarsCtQuarkRight'Cut f g).2
+    (fun h : Fin 10 => signedUnit_of_two _ (by revert h; decide)) (-1) (Or.inr rfl) (by decide)
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtQuarkRight'Cut_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s9a] Relabelling invariance of the dim-reg value of `catEarsCtCurrentLeftFG`, given
+the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9a], [R.15a.3.E.h2q11a]; the
+side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtCurrentLeftFG_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtCurrentLeftFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtCurrentLeftFG f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtCurrentLeftFG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtCurrentLeftFG f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtCurrentLeftFG f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtCurrentLeftFG f g) i x Q μ) ε := by
+  have hD := (catEarsCtCurrentLeftFG_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_noCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 8) 0 1 (by decide) (cutReps_catEarsCtFG f g).1
+    (fun i => by fin_cases i <;> rfl) (fun i => by fin_cases i <;> simp)
+    catEarsCombA8 catEarsCombB8 (comb_catEarsCtCurrentLeftFG f g)
+    (fun h : Fin 8 => signedUnit_of_two _ (by revert h; decide))
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtCurrentLeftFG_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s9b] Relabelling invariance of the dim-reg value of `catEarsCtCurrentRightFG`, given
+the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9b], [R.15a.3.E.h2q11b]; the
+side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtCurrentRightFG_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtCurrentRightFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtCurrentRightFG f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtCurrentRightFG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtCurrentRightFG f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtCurrentRightFG f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtCurrentRightFG f g) i x Q μ) ε := by
+  have hD := (catEarsCtCurrentRightFG_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_noCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 8) 0 1 (by decide) (cutReps_catEarsCtFG f g).2.1
+    (fun i => by fin_cases i <;> rfl) (fun i => by fin_cases i <;> simp)
+    catEarsCombA8 catEarsCombB8 (comb_catEarsCtCurrentRightFG f g)
+    (fun h : Fin 8 => signedUnit_of_two _ (by revert h; decide))
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtCurrentRightFG_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s9c] Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeftFG`, given
+the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9c], [R.15a.3.E.h2q11c]; the
+side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtQuarkLeftFG_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtQuarkLeftFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkLeftFG f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtQuarkLeftFG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtQuarkLeftFG f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtQuarkLeftFG f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtQuarkLeftFG f g) i x Q μ) ε := by
+  have hD := (catEarsCtQuarkLeftFG_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_noCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 10) 0 1 (by decide) (cutReps_catEarsCtFG f g).2.2.1
+    (fun i => by fin_cases i <;> rfl) (fun i => by fin_cases i <;> simp)
+    catEarsCombAL catEarsCombBL (comb_catEarsCtQuarkLeftFG f g)
+    (fun h : Fin 10 => signedUnit_of_two _ (by revert h; decide))
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtQuarkLeftFG_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s9d] Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeft'FG`, given
+the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9d], [R.15a.3.E.h2q11d]; the
+side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtQuarkLeft'FG_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtQuarkLeft'FG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkLeft'FG f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtQuarkLeft'FG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtQuarkLeft'FG f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtQuarkLeft'FG f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtQuarkLeft'FG f g) i x Q μ) ε := by
+  have hD := (catEarsCtQuarkLeft'FG_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_noCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 10) 0 1 (by decide) (cutReps_catEarsCtFG f g).2.2.2.1
+    (fun i => by fin_cases i <;> rfl) (fun i => by fin_cases i <;> simp)
+    catEarsCombAL catEarsCombBL' (comb_catEarsCtQuarkLeft'FG f g)
+    (fun h : Fin 10 => signedUnit_of_two _ (by revert h; decide))
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtQuarkLeft'FG_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s9e] Relabelling invariance of the dim-reg value of `catEarsCtQuarkRightFG`, given
+the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9e], [R.15a.3.E.h2q11e]; the
+side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtQuarkRightFG_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtQuarkRightFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkRightFG f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtQuarkRightFG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtQuarkRightFG f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtQuarkRightFG f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtQuarkRightFG f g) i x Q μ) ε := by
+  have hD := (catEarsCtQuarkRightFG_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_noCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 10) 0 1 (by decide) (cutReps_catEarsCtFG f g).2.2.2.2.1
+    (fun i => by fin_cases i <;> rfl) (fun i => by fin_cases i <;> simp)
+    catEarsCombAR catEarsCombBL (comb_catEarsCtQuarkRightFG f g)
+    (fun h : Fin 10 => signedUnit_of_two _ (by revert h; decide))
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtQuarkRightFG_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
+
+/-- **[R.15a.3.E.h2s9f] Relabelling invariance of the dim-reg value of `catEarsCtQuarkRight'FG`, given
+the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9f], [R.15a.3.E.h2q11f]; the
+side facts are decided on the skeleton). -/
+theorem evalD_disExpr_catEarsCtQuarkRight'FG_relabel_eq {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
+    (σV : Equiv.Perm (Fin (catEarsCtQuarkRight'FG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkRight'FG f g).g.nH))
+    (hpre : ∀ k : Kin th.nf, k.pdf = none →
+      ∀ (R : MomentumRouting ((catEarsCtQuarkRight'FG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
+        (L : FullLoop (catEarsCtQuarkRight'FG f g)),
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    evalD D (disExpr th ct T ((catEarsCtQuarkRight'FG f g).relabel σV σH) i x Q μ) ε =
+      evalD D (disExpr th ct T (catEarsCtQuarkRight'FG f g) i x Q μ) ε := by
+  have hD := (catEarsCtQuarkRight'FG_mem_disGraphs f g).1
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  exact evalD_disExpr_relabel_of_noCut_two D ct T (by simp [FGraph.loops])
+    (![0, 2] : Fin 2 → Fin 10) 0 1 (by decide) (cutReps_catEarsCtFG f g).2.2.2.2.2
+    (fun i => by fin_cases i <;> rfl) (fun i => by fin_cases i <;> simp)
+    catEarsCombAR catEarsCombBR' (comb_catEarsCtQuarkRight'FG f g)
+    (fun h : Fin 10 => signedUnit_of_two _ (by revert h; decide))
+    (fun k R R' η ε => integral_termEvalDAt_catEarsCtQuarkRight'FG_eq f g k R R' η ε)
+    hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
+    (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
+      fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
+    σV σH hpre i x Q μ ε
 
 end DISFact.CtGraphs
