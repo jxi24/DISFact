@@ -491,7 +491,7 @@ private theorem born_cut_chain_matrices (hD : Γ.IsDIS) (horder : Γ.g.gPower = 
     (hr : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .current f)
     (hcut : Canon.isCut Γ c = true) (hl : Γ.side (Γ.g.vtx c) = true)
     (hside : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
-    (hins : t.ins = fun _ => 1) (L : FullLoop Γ) (η : ℝ) (d : ℂ)
+    (hins : t.ins = fun _ => 1) (hres : ∀ e, t.res e = none) (L : FullLoop Γ) (η : ℝ) (d : ℂ)
     (pm : PhotonMode) (μT : Fin Γ.g.nH → Fin 4) :
     let H : HardSplit Γ := ⟨0, L, 0, true⟩
     let M := (t.kin.charge f : ℂ) ^ 2 •
@@ -516,7 +516,7 @@ private theorem born_cut_chain_matrices (hD : Γ.IsDIS) (horder : Γ.g.gPower = 
   constructor <;> cases pm
   all_goals
     simp [chainMatTD, chainLineD, pairHardMatD, pairHardLineD, hg, hgt, chainElemsD,
-      quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hlt,
+      quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hlt,
       ha, hb, hc, hpc, hr, hcut, hl, hside, Γ.g.pair_invol, Model.SM.lineRule, Chain.sideConj]
     first
     | rw [CtGraphs.flatMatD_metric_lT, CtGraphs.photonChainMat, smul_smul]
@@ -552,7 +552,7 @@ private theorem ppModeD_born_eq_trace (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
     (hr : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .current f)
     (hcut : Canon.isCut Γ c = true) (hl : Γ.side (Γ.g.vtx c) = true)
     (hside : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
-    (hins : t.ins = fun _ => 1) (hp : t.pairProj = [.quark a b])
+    (hins : t.ins = fun _ => 1) (hres : ∀ e, t.res e = none) (hp : t.pairProj = [.quark a b])
     (hchain : pairChain t = some [a, c, Γ.g.pair b])
     (hfind : ((List.finRange Γ.g.nV).find? fun w => Γ.g.kind w == .target) = some vT)
     (L : FullLoop Γ) (η : ℝ) (d : ℂ) (pm : PhotonMode) :
@@ -582,7 +582,7 @@ private theorem ppModeD_born_eq_trace (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
       (1 / (4 * Real.pi : ℂ)) * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * z) ?_
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [(born_cut_chain_matrices hD horder t.factorTerm f a b c ha hb hc hpc hr hcut hl hside
-    hins L η d pm _).2]
+    hins hres L η d pm _).2]
   have hpair (i j : Fin Γ.g.nH) (hi : Γ.g.kind (Γ.g.vtx i) = .target)
       (hj : Γ.g.kind (Γ.g.vtx j) = .target) : i ≠ Γ.g.pair j := by
     intro he
@@ -656,7 +656,7 @@ private theorem born_projected_dirac_sum (hD : Γ.IsDIS) (horder : Γ.g.gPower =
     (hCR : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .current f)
     (hcut : Canon.isCut Γ c = true) (hcs : Γ.side (Γ.g.vtx c) = true)
     (hsb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
-    (hIns : t.ins = fun _ => 1) (hp : t.pairProj = [.quark a b])
+    (hIns : t.ins = fun _ => 1) (hRes : ∀ e, t.res e = none) (hp : t.pairProj = [.quark a b])
     (σ : Assign Γ) (hσ : tgtSpinOnly σ) (hcolor : colorFactorD t σ ≠ 0)
     (L : FullLoop Γ) (η : ℝ) :
     let gp := (1 / 2 : ℂ) • D4.γ (cvec ⟨0, 1, 0⟩)
@@ -744,7 +744,7 @@ private theorem born_projected_dirac_sum (hD : Γ.IsDIS) (horder : Γ.g.gPower =
     rw [← (nextQuark_spec' _ _ hnext.2).1]
     simp [e, hCR]
   have hC : quarkLineMat t L η c = D4.γ v := by
-    simp [quarkLineMat, hCL, hnc, hcut, hcs, hIns, v]
+    simp [quarkLineMat, hCL, hnc, hcut, hcs, hIns, hRes, v]
   have hcPair : min c (Γ.g.pair c) ∉ pairEdges t := by
     simp only [pairEdges, hp, List.flatMap_cons, List.flatMap_nil, List.append_nil,
       List.mem_cons, List.not_mem_nil, or_false]
@@ -1192,7 +1192,7 @@ private theorem integrable_born_exact_piece {nf : ℕ} {Γ : CutGraph nf}
         (k.charge f : ℂ) ^ 2 * CtGraphs.photonChainMat m (cvec k.projectorP)
           (cvec (LF.onShell (lfMom R k.q c ℓ))) pm (spinOf σ b) (spinOf σ a) := by
     rw [(GE.born_cut_chain_matrices hD horder t f a b c hta htb hCL hpc hCR hcut hcs hsb
-      rfl _ 0 m pm _).1, Matrix.smul_apply, smul_eq_mul]
+      rfl (fun _ => rfl) _ 0 m pm _).1, Matrix.smul_apply, smul_eq_mul]
     change _ * CtGraphs.photonChainMat _ _ (cvec ((Term.base k R).propMom c _)) _ _ _ = _
     rw [hmom]
     rfl
@@ -1792,10 +1792,11 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
               exact (by simpa using hn : G.kind vT ≠ .target).elim ((hvT vT).mpr rfl)
             | some w => exact congrArg some ((hvT w).mp (by simpa using List.find?_some he))
           have hIns : t.ins = fun _ => 1 := by rw [htproj]; rfl
+          have hRes : ∀ e, t.res e = none := fun e => by rw [htproj]; rfl
           have hne : a ≠ b := by intro e; rw [e, hbf] at haf; cases haf
           have hmode L d pm := GE.ppModeD_born_eq_trace hD hborn t f a b c vT
             (by rw [hta, (hvT vT).mpr rfl]) (by rw [htb, (hvT vT).mpr rfl]) haf hne
-            hCL hpc hCR hcut hcs hsb hIns hpair hPairChain hfind L 0 d pm
+            hCL hpc hCR hcut hcs hsb hIns hRes hpair hPairChain hfind L 0 d pm
           have hlegs' : GE.targetFactorEdges t vT = [a, b] := hab
           have hroute : t.route = R := by rw [htproj]; rfl
           have hk' : t.kin = b₀.kin := by rw [htproj]; rfl
@@ -1873,7 +1874,7 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
             have hmodeη (pm : GE.PhotonMode) :
                 GE.ppModeD t ⟨0, L, 0, true⟩ η pm 4 = GE.ppModeD t ⟨0, L, 0, true⟩ 0 pm 4 := by
               have eqMode (n : ℝ) := GE.ppModeD_born_eq_trace hD hborn t f a b c vT hta' htb'
-                haf hne hCL hpc hCR hcut hcs hsb hIns hpair hPairChain hfind L n 4 pm
+                haf hne hCL hpc hCR hcut hcs hsb hIns hRes hpair hPairChain hfind L n 4 pm
               exact (eqMode η).trans (eqMode 0).symm
             rw [GE.preIntegrandD_eq_PPD t hpdf hn, GE.preIntegrandPPD_eq_modes t hn,
               GE.preIntegrand_eq_colorSplit_pair hD hlow t hpdf hpair hqA hqB hne hnp hfind,
@@ -1884,7 +1885,7 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
             by_cases hc : GE.colorFactorD t.factorTerm σ = 0
             · simp [hc]
             · rw [GE.born_projected_dirac_sum hD hborn hbub t.factorTerm f a b c
-                hchains hta' htb' haf hbf hCL hCR hcut hcs hsb hIns hpair σ
+                hchains hta' htb' haf hbf hCL hCR hcut hcs hsb hIns hRes hpair σ
                 (Finset.mem_filter.mp hσ).2 hc L η]
               have hQF : t.factorTerm.kin.Q = t.kin.Q := by rw [htproj]; rfl
               have hiF : t.factorTerm.kin.i = t.kin.i := by rw [htproj]; rfl

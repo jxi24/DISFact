@@ -23,7 +23,8 @@ open GE
 direction `0`: `Q_f²` times the photon matrix of the cut momentum (as [R.15a.3.p2j.h25], for any
 term with unit insertions, e.g. the projected `T_{0}Γ`). -/
 theorem pairHardMatD_ctCurrentLeft (f : Fin nf) (t : Term (ctCurrentLeft f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (ctCurrentLeft f)) (hH : H.dir = 0) (η : ℝ)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (ctCurrentLeft f)) (hH : H.dir = 0) (η : ℝ)
     (d : ℂ) (pm : PhotonMode) (μT : Fin 6 → Fin 4) :
     pairHardMatD t H η d pm [0, 2, 4] μT =
       ((t.kin.charge f : ℂ) ^ 2) •
@@ -36,7 +37,7 @@ theorem pairHardMatD_ctCurrentLeft (f : Fin nf) (t : Term (ctCurrentLeft f))
     simp (config := {decide := true}) [tgtGluonReps, gluonReps, List.finRange_succ]
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj] <;>
   first
   | rw [flatMatD_metric_lT, photonChainMat, smul_smul]
@@ -72,7 +73,8 @@ regulated direction `0`: chain `[0, 6, 2, 4]`, cut positions `[(1, 3)]`; the har
 `ctCurrent` hard matrix [R.15a.3.p2j.h165], the outer piece `L(4) γ⁺/2 L(6) V(ctQ) L(0)` is
 `−k²/(k² + iη) γ⁺/2`, `k` the momentum of line `6` (vertex momentum equal to it). -/
 theorem pairNestAmpD_ctQuarkLeft (f : Fin nf) (t : Term (ctQuarkLeft f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0)
     (hv : t.vertexMom 6 H.loops = t.propMom 6 H.loops) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (a b : Fin 4) :
     pairNestAmpD H d (pairPieceLines t H η pm [0, 6, 2, 4] [(1, 3)] []) a b =
@@ -103,7 +105,7 @@ theorem pairNestAmpD_ctQuarkLeft (f : Fin nf) (t : Term (ctQuarkLeft f))
     intro z; rw [div_mul_eq_mul_div, Complex.I_mul_I]; ring
   cases pm <;>
   conv_lhs => simp (config := {decide := true}) [pairNestAmpD, pairPieceLines, elemSlice,
-    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine,
+    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine,
     hl, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj,
     gPlusLine, hv, hsq]
   all_goals first
@@ -132,7 +134,8 @@ theorem flatMatD_vec3_lT' {Γ : CutGraph nf} (H : HardSplit Γ) (d c : ℂ) (a b
 chain `[0, 2, 4, 6]`, cut positions `[(0, 2)]`; outer piece `L(6) V(ctQ) L(4) γ⁺/2 L(0)` is
 `−k²/(k² − iη) γ⁺/2`, `k` the momentum of line `4` (the `ctQuark` vertex sees it, [h160]). -/
 theorem pairNestAmpD_ctQuarkRight (f : Fin nf) (t : Term (ctQuarkRight f))
-    (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkRight f)) (hH : H.dir = 0)
+    (hins : t.ins = fun _ => 1)
+    (hres : ∀ e, t.res e = none) (H : HardSplit (ctQuarkRight f)) (hH : H.dir = 0)
     (hv : t.vertexMom 6 H.loops = t.propMom 4 H.loops) (η : ℝ) (d : ℂ) (pm : PhotonMode)
     (a b : Fin 4) :
     pairNestAmpD H d (pairPieceLines t H η pm [0, 2, 4, 6] [(0, 2)] []) a b =
@@ -167,7 +170,7 @@ theorem pairNestAmpD_ctQuarkRight (f : Fin nf) (t : Term (ctQuarkRight f))
     rw [DiracModel4.slash_mul_self, g_cvec, smul_mul_assoc, one_mul]
   cases pm <;>
   conv_lhs => simp (config := {decide := true}) [pairNestAmpD, pairPieceLines, elemSlice,
-    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine,
+    chainElemsD, quarkLineD, vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine,
     hl, Canon.isCut, findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj,
     gPlusLine, hv, hsq]
   all_goals first
@@ -291,7 +294,7 @@ theorem preIntegrandD_ctCurrentLeft_target (f : Fin nf) (k : Kin nf) (hk : k.pdf
     simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ, Canon.isCut]
   have hM := pairHardMatD_ctCurrentLeft f (addPair (.quark 0 1) (kGluonsExcept {0} ∅
-      (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl H hH η d
+      (onShellHard (momProj {0} (Term.base k R))))).factorTerm rfl (fun _ => rfl) H hH η d
   have hMM : ∀ μ μ' : Fin 6 → Fin 4,
       (-(photonSplit d (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.projectorP (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.q
           (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.Q (addPair (.quark 0 1) (kGluonsExcept {0} ∅ (onShellHard (momProj {0} (Term.base k R))))).factorTerm.kin.i).1) • pairHardMatD (addPair (.quark 0 1)

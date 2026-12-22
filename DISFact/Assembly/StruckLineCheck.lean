@@ -69,8 +69,8 @@ theorem struckCt_ctCutLeft (f : Fin nf) (t : Term (ctCutLeft f)) :
     have h6 : Canon.isCut (ctCutLeft f) 6 = true := rfl
     simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.filter_cons,
       List.filter_nil, h2, h6, hl, hq, beq_self_eq_true, Bool.not_false, Bool.not_true,
-      Bool.and_true, Bool.false_and, List.all_const, Bool.or_true, ite_true, Bool.false_eq_true,
-      ite_false, List.map_cons, List.map_nil]
+      Bool.false_and, Bool.and_false, Bool.false_eq_true, ite_false]
+    simp
   unfold struckCt
   rw [hs]
   simp (config := {decide := true})
