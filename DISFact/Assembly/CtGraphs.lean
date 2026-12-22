@@ -350,11 +350,11 @@ theorem antiCtQuarkRight_isDISBase (f : Fin nf) :
 theorem ctQuark_not_isDIS (f : Fin nf) : ¬ (ctQuarkLeft f).IsDIS ∧ ¬ (ctQuarkRight f).IsDIS ∧
     ¬ (antiCtQuarkLeft f).IsDIS ∧ ¬ (antiCtQuarkRight f).IsDIS := by
   have hL : (ctQuarkLeft f).IsTargetLegCorrection {(3 : Fin 4)} :=
-    CutGraph.isTargetLegCorrection_singleton _ (x := (3 : Fin 4)) (t := (7 : Fin 8))
+    CutGraph.isTargetLegCorrection_singleton (ctQuarkLeft f) (x := (3 : Fin 4)) (t := (7 : Fin 8))
       ⟨by simp, rfl, by simp, by simp⟩ (6 : Fin 8) rfl rfl
       (by intro h hh; fin_cases h <;> simp at hh ⊢)
   have hR : (ctQuarkRight f).IsTargetLegCorrection {(3 : Fin 4)} :=
-    CutGraph.isTargetLegCorrection_singleton _ (x := (3 : Fin 4)) (t := (6 : Fin 8))
+    CutGraph.isTargetLegCorrection_singleton (ctQuarkRight f) (x := (3 : Fin 4)) (t := (6 : Fin 8))
       ⟨by simp, rfl, by simp, by simp⟩ (7 : Fin 8) rfl rfl
       (by intro h hh; fin_cases h <;> simp at hh ⊢)
   exact ⟨fun h => h.no_target_leg _ hL, fun h => h.no_target_leg _ hR,
