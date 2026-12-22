@@ -203,6 +203,8 @@ import DISFact.Assembly.UVCatEarsCtFGHint
 import DISFact.Assembly.UVCatEarsCtFGHintChain
 import DISFact.Assembly.UVCatEarsCtFGHintMaj
 import DISFact.Assembly.UVCatEarsCtFGHintMeas
+import DISFact.Assembly.UVCatEarsCtFGHintLegs
+import DISFact.Assembly.UVCatEarsCtFGHintFin
 import DISFact.Assembly.UVCatEarsCtFGDCT
 import DISFact.Assembly.UVCatEarsCtFGScale
 import DISFact.Assembly.UVCatEarsCtFGNull

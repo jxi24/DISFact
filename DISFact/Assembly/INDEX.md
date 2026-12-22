@@ -1609,6 +1609,31 @@ R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_propFree |
 R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_propFree | UVCatEarsCtFGHintChain.lean:357 | Propagator-free form for `catEarsCtQuarkLeft'FG` (skeleton routing)
 R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_propFree | UVCatEarsCtFGHintChain.lean:408 | Propagator-free form for `catEarsCtQuarkRightFG` (skeleton routing)
 R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_propFree | UVCatEarsCtFGHintChain.lean:457 | Propagator-free form for `catEarsCtQuarkRight'FG` (skeleton routing)
+R.15a.3.E.h2w79 | DISFact.CtGraphs.kin_q_plus_ne | UVCatEarsCtFGHintFin.lean:25 | For `0 < x < 1`
+R.15a.3.E.h2w78 | DISFact.CtGraphs.legRouting_catEarsCtQuarkLeftFG | UVCatEarsCtFGHintFin.lean:45 | Leg structure of every routing of `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2w79 | DISFact.CtGraphs.hint_catEarsCtQuarkLeftFG | UVCatEarsCtFGHintFin.lean:87 | `hint` for `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2w80 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeftFG_eta'' | UVCatEarsCtFGHintFin.lean:133 | `hex0` for `catEarsCtQuarkLeftFG` without `hint` ([R.15a.3.E.h2w44] with [R.1...
+R.15a.3.E.h2w80 | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeftFG_F1'' | UVCatEarsCtFGHintFin.lean:147 | `F1` tree value of `catEarsCtQuarkLeftFG` without `hint` ([R.15a.3.E.h2w6d']...
+R.15a.3.E.h2w78 | DISFact.CtGraphs.legRouting_catEarsCtQuarkLeft'FG | UVCatEarsCtFGHintFin.lean:162 | Leg structure of every routing of `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2w79 | DISFact.CtGraphs.hint_catEarsCtQuarkLeft'FG | UVCatEarsCtFGHintFin.lean:204 | `hint` for `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2w80 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeft'FG_eta'' | UVCatEarsCtFGHintFin.lean:250 | `hex0` for `catEarsCtQuarkLeft'FG` without `hint` ([R.15a.3.E.h2w44] with [R....
+R.15a.3.E.h2w80 | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeft'FG_F1'' | UVCatEarsCtFGHintFin.lean:264 | `F1` tree value of `catEarsCtQuarkLeft'FG` without `hint` ([R.15a.3.E.h2w7d']...
+R.15a.3.E.h2w78 | DISFact.CtGraphs.legRouting_catEarsCtQuarkRightFG | UVCatEarsCtFGHintFin.lean:279 | Leg structure of every routing of `catEarsCtQuarkRightFG`
+R.15a.3.E.h2w79 | DISFact.CtGraphs.hint_catEarsCtQuarkRightFG | UVCatEarsCtFGHintFin.lean:321 | `hint` for `catEarsCtQuarkRightFG`
+R.15a.3.E.h2w80 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRightFG_eta'' | UVCatEarsCtFGHintFin.lean:367 | `hex0` for `catEarsCtQuarkRightFG` without `hint` ([R.15a.3.E.h2w44] with [R....
+R.15a.3.E.h2w80 | DISFact.CtGraphs.treeValue_catEarsCtQuarkRightFG_F1'' | UVCatEarsCtFGHintFin.lean:381 | `F1` tree value of `catEarsCtQuarkRightFG` without `hint` ([R.15a.3.E.h2w8d']...
+R.15a.3.E.h2w78 | DISFact.CtGraphs.legRouting_catEarsCtQuarkRight'FG | UVCatEarsCtFGHintFin.lean:396 | Leg structure of every routing of `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2w79 | DISFact.CtGraphs.hint_catEarsCtQuarkRight'FG | UVCatEarsCtFGHintFin.lean:438 | `hint` for `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2w80 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRight'FG_eta'' | UVCatEarsCtFGHintFin.lean:484 | `hex0` for `catEarsCtQuarkRight'FG` without `hint` ([R.15a.3.E.h2w44] with [R...
+R.15a.3.E.h2w80 | DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1'' | UVCatEarsCtFGHintFin.lean:498 | `F1` tree value of `catEarsCtQuarkRight'FG` without `hint` ([R.15a.3.E.h2w9d'...
+R.15a.3.E.h2w76 | DISFact.CtGraphs.measurePreserving_reindex | UVCatEarsCtFGHintLegs.lean:22 | Reindexing a finite product along `e
+R.15a.3.E.h2w76 | DISFact.CtGraphs.toLC | UVCatEarsCtFGHintLegs.lean:29 | `(k⁺, k⁻, k_T)` coordinates as a light-cone vector
+R.15a.3.E.h2w76 | DISFact.CtGraphs.continuous_twoLoopLeg | UVCatEarsCtFGHintLegs.lean:32 | Each leg of [R.15a.3.E.h2w74] is continuous
+R.15a.3.E.h2w76 | DISFact.CtGraphs.legW_zsmul_sign | UVCatEarsCtFGHintLegs.lean:42 | The leg weight is even
+R.15a.3.E.h2w76 | DISFact.CtGraphs.measurePreserving_loopsLX | UVCatEarsCtFGHintLegs.lean:49 | Reindexing two loops' variables
+R.15a.3.E.h2w77 | DISFact.CtGraphs.lc_eq_of | UVCatEarsCtFGHintLegs.lean:72 | Componentwise equality of light-cone vectors
+R.15a.3.E.h2w77 | DISFact.CtGraphs.integrable_targetFactor_twoChain | UVCatEarsCtFGHintLegs.lean:81 | Target factor of a two-chain base term is integrable
+R.15a.3.E.h2w77 | DISFact.CtGraphs.twoChain_coeffs | UVCatEarsCtFGHintLegs.lean:196 | Two chains on two loops
 R.15a.3.E.h2w66 | DISFact.CtGraphs.integrable_loopMaj | UVCatEarsCtFGHintMaj.lean:22 | Fubini majorant
 R.15a.3.E.h2w67 | DISFact.CtGraphs.intervalIntegrable_abs_rpow | UVCatEarsCtFGHintMaj.lean:75 | `|x|^e` is interval integrable for `e > −1`
 R.15a.3.E.h2w67 | DISFact.CtGraphs.integrable_loopPlus | UVCatEarsCtFGHintMaj.lean:94 | Small-`k⁺` factor
