@@ -1111,16 +1111,18 @@ R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkLeft'FG | UVCance
 R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkRightFG | UVCancelCatEarsCtValue.lean:328 | `evalD = δ₂ · T_G` for `catEarsCtQuarkRightFG` (B67, h2i)
 R.15a.3.E.h2i10 | DISFact.CtGraphs.evalD_disExpr_catEarsCtQuarkRight'FG | UVCancelCatEarsCtValue.lean:354 | `evalD = δ₂ · T_G` for `catEarsCtQuarkRight'FG` (B67, h2i)
 R.15a.3.E.h2i11 | DISFact.CtGraphs.photonSplit_F1_eq_smul | UVCancelCatEarsCtValue.lean:382 | `F1` projector split scales as `1/(d − 2)` (B67, E.h2j progress 6)
-R.15a.3.E.h2n1 | DISFact.GE.preIntegrandD_eq_zero_of_quarkClosed | UVCancelCatEarsFamilies.lean:27 | The pre-integrand vanishes past a closed quark loop (any term)
-R.15a.3.E.h2n2 | DISFact.GE.preIntegrandD_eq_zero_of_mem_labellings | UVCancelCatEarsFamilies.lean:46 | [R.15a.3.E.h2n1] on every labelling of a graph `Γ₀` with a quark-closed set c...
-R.15a.3.E.h2n0 | DISFact.CtGraphs.catEarsN2 | UVCancelCatEarsFamilies.lean:68 | The N2 families ([R.15a.3.E.h2j31])
-R.15a.3.E.h2n3 | DISFact.CtGraphs.preIntegrandD_catEarsN2 | UVCancelCatEarsFamilies.lean:75 | The N2 pre-integrands vanish (any term)
-R.15a.3.E.h2n4 | DISFact.CtGraphs.termUVValueD_eq_zero_of_uvBarInput | UVCancelCatEarsFamilies.lean:95 | A term with vanishing UV input has vanishing UV value [R.15a.d1b]
-R.15a.3.E.h2n5 | DISFact.CtGraphs.remainderUVValueD_eq_zero_of_catEarsN2 | UVCancelCatEarsFamilies.lean:109 | The N2 graphs give `0` (the zero route, project lead 2026-12-22, B67)
-R.15a.3.E.h2n6 | DISFact.CtGraphs.sum_notKeep_remainderUVValueD_two_families | UVCancelCatEarsFamilies.lean:134 | Family split of the order-two sum failing `Keep` (B67, "E.h2 h2n plan")
-R.15a.3.E.h2n7 | DISFact.CtGraphs.catEarsN1_or_N4_of_not_catEarsN2 | UVCancelCatEarsFamilies.lean:161 | The ordinary non-N2 graphs are N1 or N4 ([R.15a.3.E.h2j37])
-R.15a.3.E.h2n9 | DISFact.CtGraphs.catEarsCt_classify | UVCancelCatEarsFamilies.lean:187 | The counterterm part of [R.15a.3.E.h2n6] is cat's ears ([R.15a.3.E.h2h4], [R....
-R.15a.3.E.h2n8 | DISFact.CtGraphs.photonSplit_F2_eq | UVCancelCatEarsFamilies.lean:222 | The `F2` projector split through the `F1` one (the `photonSplit` inversion of...
+R.15a.3.E.h2n1 | DISFact.GE.preIntegrandD_eq_zero_of_quarkClosed | UVCancelCatEarsFamilies.lean:28 | The pre-integrand vanishes past a closed quark loop (any term)
+R.15a.3.E.h2n2 | DISFact.GE.preIntegrandD_eq_zero_of_mem_labellings | UVCancelCatEarsFamilies.lean:47 | [R.15a.3.E.h2n1] on every labelling of a graph `Γ₀` with a quark-closed set c...
+R.15a.3.E.h2n0 | DISFact.CtGraphs.catEarsN2 | UVCancelCatEarsFamilies.lean:69 | The N2 families ([R.15a.3.E.h2j31])
+R.15a.3.E.h2n3 | DISFact.CtGraphs.preIntegrandD_catEarsN2 | UVCancelCatEarsFamilies.lean:76 | The N2 pre-integrands vanish (any term)
+R.15a.3.E.h2n4 | DISFact.CtGraphs.termUVValueD_eq_zero_of_uvBarInput | UVCancelCatEarsFamilies.lean:96 | A term with vanishing UV input has vanishing UV value [R.15a.d1b]
+R.15a.3.E.h2n5 | DISFact.CtGraphs.remainderUVValueD_eq_zero_of_catEarsN2 | UVCancelCatEarsFamilies.lean:110 | The N2 graphs give `0` (the zero route, project lead 2026-12-22, B67)
+R.15a.3.E.h2n6 | DISFact.CtGraphs.sum_notKeep_remainderUVValueD_two_families | UVCancelCatEarsFamilies.lean:135 | Family split of the order-two sum failing `Keep` (B67, "E.h2 h2n plan")
+R.15a.3.E.h2n7 | DISFact.CtGraphs.catEarsN1_or_N4_of_not_catEarsN2 | UVCancelCatEarsFamilies.lean:162 | The ordinary non-N2 graphs are N1 or N4 ([R.15a.3.E.h2j37])
+R.15a.3.E.h2n9 | DISFact.CtGraphs.catEarsCt_classify | UVCancelCatEarsFamilies.lean:188 | The counterterm part of [R.15a.3.E.h2n6] is cat's ears ([R.15a.3.E.h2h4], [R....
+R.15a.3.E.h2n8 | DISFact.CtGraphs.photonSplit_F2_eq | UVCancelCatEarsFamilies.lean:223 | The `F2` projector split through the `F1` one (the `photonSplit` inversion of...
+R.15a.3.E.h2n10 | DISFact.CtGraphs.hasDerivAt_photonSplit_F2_value | UVCancelCatEarsFamilies.lean:240 | `ε`-slope of an `F2` tree value (B67, "E.h2 h2n plan", S8)
+R.15a.3.E.h2n11 | DISFact.CtGraphs.hasDerivAt_photonSplit_F1_value | UVCancelCatEarsFamilies.lean:274 | `ε`-slope of an `F1` tree value (B67, "E.h2 h2n plan", S8)
 RG.ex1a | DISFact.catEars_isEmpty_region_cut | UVCancelCatEarsPower.lean:21 | No cut of the cat's-ears forward graph has a region (the cut `catEars f` itse...
 RG.12h.1 | DISFact.fwdCollinearScale_of_isEmpty | UVCancelCatEarsPower.lean:34 | If no cut of `G` has a region, the collinear scale of `G` is `Q`
 RG.15.2 | DISFact.regionRemainder_of_isEmpty | UVCancelCatEarsPower.lean:43 | A DIS cut graph with no region is its own remainder

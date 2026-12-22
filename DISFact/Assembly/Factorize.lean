@@ -1208,7 +1208,7 @@ hypotheses of [R.15a] there are coefficients `c f = O(1)` such that, for all lar
 Physics value (B67, "E.h2 power bound vs H1–H5"): the poles cancel per UV subgraph (h2l) and the
 limit is `L Q = −ξC_F Σ_i T_i'(0) = 2ξC_F Σ_s T₀,s'(0)` (cat's-ears tree slopes, from h2i10, h13,
 h2l), with `T₀^{F1}'(0) = T₀^{F1}(0)` ([R.15a.3.E.h2i11]), `T₀^{F2}'(0) = (Pq/Pt2) T₀^{F1}(0)` (the
-`photonSplit` inversion) and `Σ_s T₀,s^{F1}(0) = V_f(Q)` (identification (v)); so `c f = 2ξC_F` for
+`photonSplit` inversion, [R.15a.3.E.h2n10]; `Pq/Pt2 → 2x` is bounded) and `Σ_s T₀,s^{F1}(0) = V_f(Q)` (identification (v)); so `c f = 2ξC_F` for
 `F1`, `2ξC_F Pq/Pt2` for `F2`, up to the normalization of (v). Open: the `r = 0` question of B67
 ([GE.E30a]) bears on the existence of this limit. -/
 theorem tendsto_sum_notKeep_remainderUVValueD_two_catEars (ren : MSbarScheme th radialDimReg)

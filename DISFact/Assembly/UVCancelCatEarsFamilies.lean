@@ -14,7 +14,8 @@ of `uvBarInput` [GE.E30a] (pending PR #194, B87):
   (the hypothesis `hbar`, the one step left for after #194; [R.15a.3.E.h2n4], [R.15a.3.E.h2n5]);
 * the order-two sum is the `ctCurrent`/`ctQuark` counterterm part plus the N1/N4 ordinary part
   ([R.15a.3.E.h2n6], [R.15a.3.E.h2n7]);
-* the `F2` projector split in terms of the `F1` one ([R.15a.3.E.h2n8]).
+* the `F2` projector split in terms of the `F1` one ([R.15a.3.E.h2n8]) and the `ε`-slopes of the
+  `F1`/`F2` tree values ([R.15a.3.E.h2n10], [R.15a.3.E.h2n11]).
 -/
 
 namespace DISFact.GE
@@ -229,5 +230,70 @@ theorem photonSplit_F2_eq (d : ℂ) (P q : LC) (Q : ℝ) :
   simp only [DISFact.GE.photonSplit]
   generalize (LC.dot P P : ℂ) + (LC.dot P q : ℂ) ^ 2 / (Q : ℂ) ^ 2 = S
   refine Prod.ext ?_ ?_ <;> simp only [div_eq_mul_inv, mul_inv, one_mul] <;> ring
+
+open Filter Topology in
+/-- **[R.15a.3.E.h2n10] `ε`-slope of an `F2` tree value** (B67, "E.h2 h2n plan", S8): for
+`d = 4 − 2ε` and `d`-independent chain values `M` (metric) and `N` (momenta) ([GE.E26'] form
+`−a M + b N`), the `F2` value has `ε`-derivative at `0` equal to `Pq/Pt2` times the `d = 4` `F1`
+value: the `(d − 1)` of [R.15a.3.E.h2n8] drops out of the slope,
+`(d − 1)/(d − 2) = 1 + 1/(d − 2)`. -/
+theorem hasDerivAt_photonSplit_F2_value (P q : LC) (Q : ℝ) (M N : ℂ) :
+    HasDerivAt (fun ε : ℂ => -(DISFact.GE.photonSplit (4 - 2 * ε) P q Q .F2).1 * M +
+        (DISFact.GE.photonSplit (4 - 2 * ε) P q Q .F2).2 * N)
+      ((LC.dot P q : ℂ) / ((LC.dot P P : ℂ) + (LC.dot P q : ℂ) ^ 2 / (Q : ℂ) ^ 2) *
+        (-(DISFact.GE.photonSplit 4 P q Q .F1).1 * M +
+          (DISFact.GE.photonSplit 4 P q Q .F1).2 * N)) 0 := by
+  simp only [DISFact.GE.photonSplit]
+  generalize (LC.dot P P : ℂ) + (LC.dot P q : ℂ) ^ 2 / (Q : ℂ) ^ 2 = S
+  generalize (LC.dot P q : ℂ) = Pq
+  have hu : HasDerivAt (fun ε : ℂ => (1 - ε)⁻¹) 1 0 := by
+    have := ((hasDerivAt_id (0 : ℂ)).const_sub 1).inv (by norm_num)
+    convert this using 1
+    all_goals first | (funext x; simp) | norm_num
+  have h := (hu.const_mul (-(Pq * M) / (2 * S))).add
+    ((hu.const_add 2).const_mul (Pq * N / (2 * S ^ 2)))
+  refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [eventually_ne_nhds (show (0 : ℂ) ≠ 1 by norm_num)] with ε hε
+    have h1 : (1 : ℂ) - ε ≠ 0 := sub_ne_zero.mpr (Ne.symm hε)
+    have h2 : (4 : ℂ) - 2 * ε - 2 = 2 * (1 - ε) := by ring
+    simp only [Pi.add_apply]
+    rw [h2]
+    by_cases hS : S = 0
+    · subst hS; simp
+    · field_simp
+      ring
+  · by_cases hS : S = 0
+    · subst hS; simp
+    · field_simp
+      ring
+
+open Filter Topology in
+/-- **[R.15a.3.E.h2n11] `ε`-slope of an `F1` tree value** (B67, "E.h2 h2n plan", S8): for
+`d = 4 − 2ε` and `d`-independent chain values `M`, `N`, the `F1` value `−a M + b N` has
+`ε`-derivative at `0` equal to its `d = 4` value (the slope form of [R.15a.3.E.h2i11]). -/
+theorem hasDerivAt_photonSplit_F1_value (P q : LC) (Q : ℝ) (M N : ℂ) :
+    HasDerivAt (fun ε : ℂ => -(DISFact.GE.photonSplit (4 - 2 * ε) P q Q .F1).1 * M +
+        (DISFact.GE.photonSplit (4 - 2 * ε) P q Q .F1).2 * N)
+      (-(DISFact.GE.photonSplit 4 P q Q .F1).1 * M +
+          (DISFact.GE.photonSplit 4 P q Q .F1).2 * N) 0 := by
+  simp only [DISFact.GE.photonSplit]
+  generalize (LC.dot P P : ℂ) + (LC.dot P q : ℂ) ^ 2 / (Q : ℂ) ^ 2 = S
+  have hu : HasDerivAt (fun ε : ℂ => (1 - ε)⁻¹) 1 0 := by
+    have := ((hasDerivAt_id (0 : ℂ)).const_sub 1).inv (by norm_num)
+    convert this using 1
+    all_goals first | (funext x; simp) | norm_num
+  have h := hu.const_mul (-M / 2 + N / (2 * S))
+  refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [eventually_ne_nhds (show (0 : ℂ) ≠ 1 by norm_num)] with ε hε
+    have h1 : (1 : ℂ) - ε ≠ 0 := sub_ne_zero.mpr (Ne.symm hε)
+    have h2 : (4 : ℂ) - 2 * ε - 2 = 2 * (1 - ε) := by ring
+    rw [h2]
+    by_cases hS : S = 0
+    · subst hS; norm_num; ring
+    · field_simp
+  · by_cases hS : S = 0
+    · subst hS; norm_num; ring
+    · field_simp
+      ring
 
 end DISFact.CtGraphs
