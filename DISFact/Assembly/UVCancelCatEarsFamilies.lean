@@ -180,6 +180,41 @@ theorem catEarsN1_or_N4_of_not_catEarsN2 {Γ : CutGraph th.nf}
     · exact absurd h hN2
     · exact .inr h
 
+/-- **[R.15a.3.E.h2n9] The counterterm part of [R.15a.3.E.h2n6] is cat's ears** ([R.15a.3.E.h2h4],
+[R.15a.3.E.h2h6]): a graph with a `ctCurrent f 1` or `ctQuark f 1` vertex in it is a labelling of a
+`ctCurrent` cat's ears (left/right) or of one of the eight `ctQuark` cat's ears, for the flavor `g`
+of the other photon vertex. -/
+theorem catEarsCt_classify {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+      (fun Γ => ∃ v f, Γ.g.kind v = .ctCurrent f 1 ∨ Γ.g.kind v = .ctQuark f 1)) :
+    ∃ f g, (Γ ∈ labellings (catEarsCtCurrentLeftFG f g) ∨
+      Γ ∈ labellings (catEarsCtCurrentRightFG f g)) ∨
+      (Γ ∈ labellings (catEarsCtQuarkLeftFG f g) ∨
+      Γ ∈ labellings (catEarsCtQuarkLeft'FG f g) ∨
+      Γ ∈ labellings (catEarsCtQuarkRightFG f g) ∨
+      Γ ∈ labellings (catEarsCtQuarkRight'FG f g) ∨
+      Γ ∈ labellings (catEarsCtQuarkLeftCut f g) ∨
+      Γ ∈ labellings (catEarsCtQuarkLeft'Cut f g) ∨
+      Γ ∈ labellings (catEarsCtQuarkRightCut f g) ∨
+      Γ ∈ labellings (catEarsCtQuarkRight'Cut f g)) := by
+  obtain ⟨hΓ', v, f, hv⟩ := Finset.mem_filter.mp hΓ
+  obtain ⟨hΓ2, hk⟩ := Finset.mem_filter.mp hΓ'
+  have hct : GE.hasCt (Γ := Γ) = true := by
+    refine List.any_eq_true.mpr ⟨v, List.mem_finRange v, ?_⟩
+    rcases hv with hv | hv <;> simp [hv, VertexKind.ctOrder]
+  obtain ⟨v', -, hpow⟩ := ctVertex_of_mem_disGraphs_two hΓ2 hct
+  have hvv : v = v' := by
+    by_contra hne
+    have := hpow v hne
+    rcases hv with hv | hv <;> simp [hv, VertexKind.gPower] at this
+  subst hvv
+  have hD : Γ.IsDIS := ((Set.Finite.mem_toFinset _).mp hΓ2).1
+  rcases hv with hv | hv
+  · obtain ⟨g, h⟩ := mem_labellings_catEarsCtCurrent_of_not_keep hD hk v f hv hpow
+    exact ⟨f, g, .inl h⟩
+  · obtain ⟨g, h⟩ := mem_labellings_catEarsCtQuark_of_not_keep hD hk v f hv hpow
+    exact ⟨f, g, .inr h⟩
+
 /-- **[R.15a.3.E.h2n8] The `F2` projector split through the `F1` one** (the `photonSplit`
 inversion of B67, "E.h2p route"): with `Pq = P·q` and `Pt2 = P² + Pq²/Q²`, the metric component
 of [GE.E23b] for `F2` is `Pq/Pt2` times that for `F1`, the momenta component `(d − 1) Pq/Pt2`
