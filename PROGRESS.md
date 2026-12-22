@@ -447,11 +447,12 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7 | `DISFact.sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h7.h94 | `DISFact.tendsto_sum_regionTermValue_born` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
 | P4.h8.h16 | `DISFact.tendsto_sum_regionTermValue_one_of_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.h8.s1.z7 | `DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Target-only insertions vanish |
-| P4.h8.s1.z | `DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Order-one DIS graphs outside the cut-adjacent classes |
+| P4.h8.s1.z | `DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Order-one DIS graphs outside the cut-adjacent and target-only classes |
 | P4.h8.s1 | `DISFact.sum_regionTermValue_one_eq_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | DIS-side classification at order one |
 | P4.h8.s2 | `DISFact.sum_born_pdfBare_one_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF-side classification at order one |
 | P4.h8.s3 | `DISFact.sum_regionTermValue_adjacent_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Family matching at order one |
+| P4.h8.s4.h7 | `DISFact.sum_regionTermValue_targetOnly_labelling` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
+| P4.h8.s4 | `DISFact.sum_regionTermValue_targetOnly_eq` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Matching of the target-only classes |
 | P4.h8 | `DISFact.sum_regionTermValue_one_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Labelled order-one Ward matching |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
@@ -598,13 +599,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.m9 | `DISFact.sum_parton_eq` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
 | P4.h8.s2.z32 | `DISFact.pdfPreIntegrandD_eq_zero_of_gluonic` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z33 | `DISFact.pdfGraphValue_one_eq_zero_of_gluonic` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
-| P4.h8.s2.z4 | `DISFact.pdfGraphValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
+| P4.h8.s2.z49 | `DISFact.pdfGraphValue_one_eq_zero_of_targetSelfVertex` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z5 | `DISFact.pdfGraphValue_one_eq_zero_of_targetSingleGluon` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z6 | `DISFact.pdfGraphValue_one_eq_zero_of_quarkTadpole` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z7 | `DISFact.pdfGraphValue_one_eq_zero_of_ggg` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z8 | `DISFact.pdfGraphValue_one_eq_zero_of_ghost` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
-| P4.h8.s2.z | `DISFact.pdfGraphValue_one_eq_zero_of_not_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved | Order-one PDF graphs outside the one-emission classes |
+| P4.h8.s2.z | `DISFact.pdfGraphValue_one_eq_zero_of_not_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved | Order-one PDF graphs outside the one-emission and target-only classes |
 | P4.h8.s2.m11 | `DISFact.sum_eq_sum_sum_of_disjoint_of_zero` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
+| P4.h8.s2.m12 | `DISFact.sum_eq_add_of_disjoint_of_zero` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.m10 | `DISFact.sum_pdfGraphs_one_eq_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z1 | `DISFact.TargetSingleGluon` | `DISFact/Assembly/OrderOnePdfClassify.lean` | def | def |  |
 | P4.h8.s2.z2 | `DISFact.HasQuarkTadpole` | `DISFact/Assembly/OrderOnePdfClassify.lean` | def | def |  |
@@ -630,6 +632,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.z19 | `DISFact.GE.eikonalVertexColor_eq` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
 | P4.h8.s2.z20 | `DISFact.GE.sum_colorFactorD_shiftOn` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved | `tr t^a = 0` on a closed colour line |
 | P4.h8.s2.z21 | `DISFact.GE.pdfPreIntegrandD_eq_zero_of_shift` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z50 | `DISFact.ae_pinMeasure_plus` | `DISFact/Assembly/OrderOnePdfCutOperator.lean` | theorem | proved |  |
+| P4.h8.s2.z51 | `DISFact.cutJac_eq_zero_of_neg` | `DISFact/Assembly/OrderOnePdfCutOperator.lean` | theorem | proved |  |
+| P4.h8.s2.z48 | `DISFact.pdfGraphValue_one_eq_zero_of_cutOperatorLine` | `DISFact/Assembly/OrderOnePdfCutOperator.lean` | theorem | proved |  |
 | P4.h8.s2.z22 | `DISFact.propMom_base_plus` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z22 | `DISFact.breakpoints_length_le_one` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z23 | `DISFact.termEvalD_eq_zero_of_breakpoints` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
@@ -645,6 +650,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.z29 | `DISFact.OrderOnePdfData.pair_y` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z30 | `DISFact.OrderOnePdfData.loopCoeff_op` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z31 | `DISFact.OrderOnePdfData.target_like` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.r1 | `DISFact.evalD_orderOne_relabel` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | sorry | (TODO) Relabelling invariance of the order-one projected DIS terms |
+| P4.h8.r2 | `DISFact.pdfGraphValue_orderOne_relabel` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | sorry | (TODO) Relabelling invariance of the order-one PDF values |
 | P4.h8.s1.z1 | `DISFact.IsTargetOnlyInsertion` | `DISFact/Assembly/OrderOneTargetOnly.lean` | def | def | Target-only insertion |
 | P4.h8.s1.z3 | `DISFact.orderOne_vertex_kind` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z4 | `DISFact.two_le_gPower_of_ne` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
@@ -658,6 +665,52 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s1.z13 | `DISFact.orderOneAdjacentGraph_vtx_field_inj` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z14 | `DISFact.mem_orderOneAdjacentLabellings_of_legs` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z2 | `DISFact.isTargetOnlyInsertion_of_not_adjacent` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved | Classification of order-one DIS graphs with a region |
+| P4.h8.d5 | `DISFact.targetOnlyDIS` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | abbrev | def |  |
+| P4.h8.d6 | `DISFact.targetOnlyPDF` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | abbrev | def |  |
+| P4.h8.s1.z18 | `DISFact.targetOnlyDIS_mem` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s2.z37 | `DISFact.targetOnlyPDF_mem` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s1.z19 | `DISFact.targetOnlyDISLabellings_subset` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s2.z38 | `DISFact.targetOnlyPDFLabellings_subset` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s4.h1 | `DISFact.card_targetOnlyDISLabellings` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s4.h2 | `DISFact.card_targetOnlyPDFLabellings` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s1.z20 | `DISFact.isTargetOnlyInsertion_relabel` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s1.z21 | `DISFact.invariants_of_mem` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s1.z22 | `DISFact.targetOnlyDIS_isTargetOnly` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s2.z39 | `DISFact.targetOnlyPDF_isTargetOnly` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s1.z23 | `DISFact.not_isTargetOnly_adjacent` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s2.z40 | `DISFact.not_isTargetOnly_wilson` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s1.z24 | `DISFact.eq_of_mem_targetOnlyDISLabellings` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s1.z25 | `DISFact.not_mem_adjacent_of_mem_targetOnlyDIS` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s2.z41 | `DISFact.eq_of_mem_targetOnlyPDFLabellings` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s2.z42 | `DISFact.not_mem_wilson_of_mem_targetOnlyPDF` | `DISFact/Assembly/OrderOneTargetOnlyClass.lean` | theorem | proved |  |
+| P4.h8.s1.z26 | `DISFact.targetOnlyDIS_vtx_field_inj` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z43 | `DISFact.targetOnlyPDF_vtx_field_inj` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | theorem | proved |  |
+| P4.h8.s1.z27 | `DISFact.exists_orientation` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | theorem | proved |  |
+| P4.h8.s1.z28 | `DISFact.mem_targetOnlyDISLabellings_of_legs` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z44 | `DISFact.mem_targetOnlyPDFLabellings_of_legs` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | theorem | proved |  |
+| P4.h8.s1.z29 | `DISFact.targetOnly_legs` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | theorem | proved |  |
+| P4.h8.s1.z30 | `DISFact.exists_mem_targetOnlyDISLabellings` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | theorem | proved | Classification of the DIS target-only insertions |
+| P4.h8.s2.z45 | `DISFact.HasCutOperatorLine` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | def | def |  |
+| P4.h8.s2.z46 | `DISFact.HasTargetSelfVertex` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | def | def |  |
+| P4.h8.s2.z47 | `DISFact.targetOnlyPDF_classify` | `DISFact/Assembly/OrderOneTargetOnlyClassify.lean` | theorem | proved | Classification of the PDF target-only insertions |
+| P4.h8.s4.h3 | `DISFact.attachments_targetOnlyDIS` | `DISFact/Assembly/OrderOneTargetOnlyMatch.lean` | theorem | proved |  |
+| P4.h8.s4.h4 | `DISFact.isRegion_targetOnlyDIS` | `DISFact/Assembly/OrderOneTargetOnlyMatch.lean` | theorem | proved |  |
+| P4.h8.s4.h5 | `DISFact.targetOnlyDIS_region_eq` | `DISFact/Assembly/OrderOneTargetOnlyMatch.lean` | theorem | proved |  |
+| P4.h8.s4.h8 | `DISFact.TargetSpans` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | def | def |  |
+| P4.h8.s4.h9 | `DISFact.hardShape_eq_tree_of_spans` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.h10 | `DISFact.uvSubsOf_eq_nil_of_spans` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.h11 | `DISFact.targetSpans_of_lines` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.h12 | `DISFact.targetSpans_targetOnlyDIS` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.h13 | `DISFact.targetSpans_targetOnlyPDF` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.d1 | `DISFact.targetOnlyDISTerm` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | def | def |  |
+| P4.h8.s4.h14 | `DISFact.quarkAttach_targetOnlyDIS` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.h15 | `DISFact.onShellInsertion_targetOnlyDIS` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.h16 | `DISFact.evalD_targetOnlyDIS_eq` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.d2 | `DISFact.pdfKin` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | def | def |  |
+| P4.h8.s4.h17 | `DISFact.pdfGraphValue_targetOnlyPDF_eq` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved |  |
+| P4.h8.s4.h18 | `DISFact.evalD_targetOnlyDIS_eq_pdf_of_tendsto` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | proved | Matching of the representatives, given the regulator limit |
+| P4.h8.s4.h19 | `DISFact.integral_targetOnlyDIS_eq_pdf` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | sorry | (TODO) Matching of the integrals at fixed regulator |
+| P4.h8.s4.h6 | `DISFact.evalD_targetOnlyDIS_eq_pdf` | `DISFact/Assembly/OrderOneTargetOnlyReduce.lean` | theorem | sorry | (TODO, BLOCKED: B92) Matching of the target-only representatives |
 | P4.h8.d3 | `DISFact.targetOnlyDISGraph` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | abbrev | def |  |
 | P4.h8.d4 | `DISFact.targetOnlyPDFGraph` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | abbrev | def |  |
 | P4.h8.s1.z15 | `DISFact.targetOnlyDISGraph_mem` | `DISFact/Assembly/OrderOneTargetOnlyScope.lean` | theorem | proved |  |
