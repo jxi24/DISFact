@@ -7,7 +7,7 @@ DISFact/Graphs/{Graph,CutGraph}.lean ([G.7], [G.8], [G.16], [G.20], [G.21]), the
 [GE.E24u], [GE.E24g1], [GE.E27g], [GE.E27b], [GE.E32]). DIS region classes are paired with PDF classes
 through their collinear content (see `content`).
 
-Usage: python3 scripts/p4_k2_classify.py [k ...]   (default 0 1 2; standard library only)
+Usage: python3 scripts/p4_k2_classify.py [k ...] | --contents | --ward   (default 0 1 2; standard library only)
 
 Fields: q<f>, Q<f> (antiquark), g, c, C (antighost), e (eikonal). Vertex 0 is the target.
 A graph is (kinds, sides, edges), an edge is ((v, field), (w, field)).
@@ -418,7 +418,7 @@ def labelled(g, rng):
     return vp, vtx, fld, pair, kinds, sides
 
 
-def route(L, S=frozenset()):
+def route(L, S=frozenset(), quark_first=False):
     vp, vtx, fld, pair, kinds, sides = L
     nH, nV = len(vtx), len(kinds)
     tgt = lambda h: kinds[vtx[h]] == T or kinds[vtx[pair[h]]] == T
@@ -438,6 +438,8 @@ def route(L, S=frozenset()):
     if any(cw(h) for h in range(nH)):
         vis = bfs(lambda h: not cw(h), bfs(lambda h: not tgt(h) and not cw(h), vis))
     else:
+        if quark_first:  # proposed change of [GE.7b6] (B94): spanning tree prefers quark lines
+            vis = bfs(lambda h: not tgt(h) and isq(fld[h]), vis)
         vis = bfs(lambda h: not tgt(h), vis)
     vis = bfs(lambda h: True, vis)
     tree = {h for h in vis.values() if h is not None}
@@ -475,7 +477,7 @@ def route(L, S=frozenset()):
     return chords, lc, qc, iscut, tgt
 
 
-def hard_cut_scope(g, A, S, trials=60, seed=1):
+def hard_cut_scope(g, A, S, trials=60, seed=1, quark_first=False):
     """[RG.11.d12] targetLoop and [GE.E14n] hardCut on random labellings: does hardPlus put a cut line
     with BOTH ends in the hard part on shell?  Returns the set of outcomes ('hard'/'collinear'/'none')."""
     rng, res = random.Random(seed), Counter()
@@ -483,7 +485,7 @@ def hard_cut_scope(g, A, S, trials=60, seed=1):
         L = labelled(g, rng)
         vp, vtx, fld, pair, kinds, sides = L
         Al = {vp[v] for v in A}
-        chords, lc, qc, iscut, tgt = route(L, {vp[v] for v in S})
+        chords, lc, qc, iscut, tgt = route(L, {vp[v] for v in S}, quark_first)
         n = len(chords)
         cuts = [h for h in range(len(vtx)) if iscut(h) and sides[vtx[h]] and fld[h] != 'e']
         coord = {}
@@ -535,6 +537,21 @@ def colour_zero(g):
                 if all(g.kinds[u] not in (QQG,) for u in others):
                     return 'tr T^a=0'
     return None
+
+
+def support_zero(g):
+    """A set of vertices on one side of the cut, joined by uncut lines, without a target leg: it has only
+    cut lines (positive plus momentum) and possibly q (q^2 < 0, q^+ < 0) or an operator (the cut Wilson
+    line carries xi P^+ > 0).  Momentum conservation has no solution, so the graph is 0 (paper argument)."""
+    for v in range(1, g.n):
+        comp = g.reach(v, lambda e: not g.cut(e) and 0 not in (e[0][0], e[1][0]))
+        if not any(0 in (e[0][0], e[1][0]) and (e[0][0] in comp or e[1][0] in comp) for e in g.edges):
+            return 'support0'
+    return None
+
+
+def wall_zero(g):
+    return support_zero(g) or colour_zero(g)
 
 
 # ---------------------------------------------------------------- collinear content and pairing
@@ -622,7 +639,7 @@ def summary(k, verbose):
             S = frozenset(v for A in regions(g) for v in A)
             print('[x%d aut%d] %s  legs %s  chain %s  loops %d%s%s' % (
                 m, aut(g), s, legname(g), dis_chain(g), cycles_off_target(g),
-                '  onShellIns' if insertion(g) else '', '  ' + colour_zero(g) if colour_zero(g) else ''))
+                '  onShellIns' if insertion(g) else '', '  ' + wall_zero(g) if wall_zero(g) else ''))
             for A in regions(g):
                 hp = sum(POWER[g.kinds[v]] for v in range(g.n) if v not in A)
                 att = attachments(g, A)
@@ -632,22 +649,15 @@ def summary(k, verbose):
                 ps = [op for op, _ in pdfkeys.get(content(g, A), [])]
                 pc = sum(pdf_chain(h, op) is not None for op, h in pdfkeys.get(content(g, A), []))
                 cov = 'chain' if q and dis_chain(g) == 'E24' else '0(scope)'
-                print('    A={%s} hardpow %d K %d tgtK %d %s | %s hardcut %s | PDF graphs %d (in scope %d)' % (
+                print('    A={%s} hardpow %d K %d tgtK %d %s | %s hardcut %s (quark-first %s) | PDF graphs %d (in scope %d)' % (
                     ','.join(nm[v] for v in sorted(A)), hp, nk, tk, 'C1xf0' if hp - nk == 2 else 'C0xf',
-                    cov, hard_cut_scope(g, A, S), len(ps), pc))
-    print('--- pairing by collinear content (all orientations)')
-    for c in sorted(set(dkeys) | set(pdfkeys), key=lambda c: (c not in dkeys, c not in pdfkeys, str(c))):
-        d, p = dkeys.get(c, []), pdfkeys.get(c, [])
+                    cov, hard_cut_scope(g, A, S), hard_cut_scope(g, A, S, quark_first=True), len(ps), pc))
+    miss = Counter()
+    for c, d in dkeys.items():
         d0 = [x for x in d if x[2] == x[3]]
-        if (len(d0) == 0) != (len(p) == 0) or verbose > 1:
-            if len(d) and not d0 and not p:
-                continue  # C1 x f0 term
-            ins = sum(pdf_chain(g, op) is not None for op, g in p)
-            why = Counter()
-            ex = show(p[0][1])[0] if p else show(d0[0][0])[0]
-            print('  DIS(tree H) %d  PDF %d (%s, in scope %d, colour0 %d)  e.g. %s' % (
-                len(d0), len(p), '+'.join(sorted({op for op, _ in p})), ins,
-                sum(colour_zero(g) is not None for _, g in p), ex))
+        if d0 and not pdfkeys.get(c):
+            miss[show(d0[0][0])[0]] += 1
+    print('--- DIS region classes with tree-level hard part and NO PDF graph of equal content: %d' % len(miss), *miss)
     print('--- PDF classes: scope')
     for op in ('q0', 'g'):
         tab = Counter()
@@ -656,13 +666,87 @@ def summary(k, verbose):
             paired = any(x[2] == x[3] for x in dkeys.get(content(g, A), []))
             ks = '+'.join(sorted(x for x in g.kinds if x not in (T, OP))) or 'tree'
             tab[(ks, legname(g), pdf_chain(g, op) or '0(scope)', 'paired' if paired else 'UNPAIRED',
-                 colour_zero(g) or '', cycles_off_target(g))] += 1
+                 wall_zero(g) or '', cycles_off_target(g))] += 1
         for t, n in sorted(tab.items()):
-            print('  op %s  %3d  %-14s legs %-9s %-9s %-9s %-8s loops %d' % ((op[0], n) + t))
+            print('  op %s  %3d  %-14s legs %-9s %-9s %-9s %-9s loops %d' % ((op[0], n) + t))
     return dis, pdf
 
 
+# ---------------------------------------------------------------- numerical factor checks
+def ward_check():
+    """Two K-gluons on the struck quark (same side), collinear projected, against the Wilson product.
+    row = ubar(p) k1/ S(p-k1) k2/ S(p-k1-k2),  expected  ubar(p) k1+... = ubar(p) / ((p.k1)(p.(k1+k2))) * p.k1 p.k2,
+    ordering by ordering (no commutator).  Also one lone vertex between two cut lines: ubar(p) k/ v(p') = 0."""
+    I = 1j
+    s = [[[0, 1], [1, 0]], [[0, -I], [I, 0]], [[1, 0], [0, -1]]]
+    Z = [[0] * 4 for _ in range(4)]
+
+    def gam(m):
+        M = [r[:] for r in Z]
+        for a in range(2):
+            for b in range(2):
+                if m == 0:
+                    M[a][b + 2] = M[a + 2][b] = 1 if a == b else 0
+                else:
+                    M[a][b + 2], M[a + 2][b] = s[m - 1][a][b], -s[m - 1][a][b]
+        return M
+    gs, met = [gam(m) for m in range(4)], [1, -1, -1, -1]
+    sl = lambda p: [[sum(met[m] * p[m] * gs[m][a][b] for m in range(4)) for b in range(4)] for a in range(4)]
+    mul = lambda A, B: [[sum(A[a][c] * B[c][b] for c in range(4)) for b in range(4)] for a in range(4)]
+    dot = lambda p, q: sum(met[m] * p[m] * q[m] for m in range(4))
+    sub = lambda p, q: [a - b for a, b in zip(p, q)]
+    p = [3.0, 1.2, -0.7, 0]
+    p[3] = -(9 - 1.2 ** 2 - 0.7 ** 2) ** 0.5  # on shell, generic direction
+    k1, k2 = [0.31, 0, 0, 0.31], [0.57, 0, 0, 0.57]  # plus-collinear, massless
+    S = lambda r: [[x / dot(r, r) for x in row] for row in sl(r)]
+    lhs = mul(mul(mul(mul(sl(p), sl(k1)), S(sub(p, k1))), sl(k2)), S(sub(sub(p, k1), k2)))
+    rhs = dot(p, k2) / dot(p, [a + b for a, b in zip(k1, k2)])
+    e1 = max(abs(lhs[a][b] - rhs * sl(p)[a][b]) for a in range(4) for b in range(4))
+    r = [1.1, 0.4, 0.2, (1.21 - 0.16 - 0.04) ** 0.5]
+    k = [a + b for a, b in zip(p, r)]
+    m = mul(mul(sl(p), sl(k)), sl(r))
+    e2 = max(abs(x) for row in m for x in row)
+    print('ward check: two K-gluons ordering by ordering %.1e; lone vertex between cut lines %.1e' % (e1, e2))
+
+
+def contents(k):
+    """Region classes with tree-level H, by collinear content: DIS and PDF multiplicities and scope."""
+    dis = enumerate_graphs(k, True)
+    pk = defaultdict(list)
+    for op in ('q0', 'Q0', 'g'):
+        for g in enumerate_graphs(k, False, op).values():
+            pk[content(g, frozenset(v for v in range(g.n) if g.kinds[v] not in (OP, EIK)))].append((op, g))
+    dk = defaultdict(list)
+    for g in dis.values():
+        for A in regions(g):
+            q = any(isq(f) for f, _, _ in attachments(g, A))
+            nk = sum(f == 'g' for f, _, _ in attachments(g, A)) - (0 if q else 2)
+            if sum(POWER[g.kinds[v]] for v in range(g.n) if v not in A) == nk:
+                dk[content(g, A)].append((g, q, A))
+    print('=== k = %d: tree-H region classes by collinear content: %d contents, %d region terms' % (
+        k, len(dk), sum(map(len, dk.values()))))
+    tab = Counter()
+    for c, d in dk.items():
+        live = [x for x in d if not wall_zero(x[0])]
+        plive = [(op, g) for op, g in pk[c] if not wall_zero(g)]
+        lab, inn, att = c
+        ks = '+'.join(x[1] + ('L' if x[2] else 'R') for x in lab) or '-'
+        at = ' '.join(f[0] + ('L' if s else 'R') + ('' if v else '*') for v, f, s in att)
+        tab[(at, ks, 'n%d' % len(inn), len(d), len(live), sum(q and dis_chain(g) == 'E24' for g, q, _ in live),
+             len(pk[c]), len(plive), sum(pdf_chain(g, op) is not None for op, g in plive))] += 1
+    print('  A-H lines (* = from T) | A vertices | A-internal lines | DIS, nonzero, in scope | PDF, nonzero, in scope | x contents')
+    for t, n in sorted(tab.items(), key=str):
+        print('  %-14s| %-14s| %s | %d %d %d | %d %d %d | x%d' % (t + (n,)))
+
+
 if __name__ == '__main__':
+    if '--ward' in sys.argv:
+        ward_check()
+        sys.exit()
+    if '--contents' in sys.argv:
+        for k in (0, 1, 2):
+            contents(k)
+        sys.exit()
     args = [int(a) for a in sys.argv[1:] if a.isdigit()] or [0, 1, 2]
     for k in args:
         summary(k, 2 if '-vv' in sys.argv else 1)
