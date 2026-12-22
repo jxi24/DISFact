@@ -8,21 +8,23 @@ P0.M2.19 | DISFact.DR.SplitGood.smul' | BubbleDeriv.lean:31 | Scalar multiples o
 P0.M2.20 | DISFact.DR.hasDerivAt_bubbleFam | BubbleDeriv.lean:42 | Pointwise derivative of the bubble family
 P0.M2.21 | DISFact.DR.splitDR_bubbleDerivIntegrand | BubbleDeriv.lean:98 | Linearity on the derivative integrand
 P0.M2.22 | DISFact.DR.splitDR_hasDerivAt_bubbleFam | BubbleDeriv.lean:120 | [TODO-def] Differentiation under the split continuation for the bubble family
-P0.M2.3 | DISFact.DR.bubbleI | BubbleIBP.lean:25 | The regulated massless bubble `I(a,b)(s) = ∫ dˢk (k²)^{−a} ((k+p)²)^{−b}` (on...
-P0.M2.4 | DISFact.DR.bubbleG | BubbleIBP.lean:29 | The closed form of the massless bubble, with `P = p²`
-P0.M2.15 | DISFact.DR.bubbleI_smul | BubbleIBP.lean:39 | [TODO-def] Homogeneity of the bubble in the external momentum
-P0.M2.16 | DISFact.DR.bubbleI_swap | BubbleIBP.lean:46 | [TODO-def] Swap symmetry of the bubble
-P0.M2.17 | DISFact.DR.bubbleI_hasDerivAt_smul | BubbleIBP.lean:56 | Derivative of the bubble along the external momentum
-P0.M2.5 | DISFact.DR.bubbleI_ibp_left | BubbleIBP.lean:72 | [TODO-def] IBP identity `∂_k · k`
-P0.M2.6 | DISFact.DR.bubbleI_ibp_right | BubbleIBP.lean:95 | [TODO-def] IBP identity `∂_k · (k + p)`
-P0.M2.7 | DISFact.DR.bubbleG_rec_left | BubbleIBP.lean:106 | The closed form obeys the raising recurrence in `a`
-P0.M2.8 | DISFact.DR.bubbleG_symm | BubbleIBP.lean:144 | The closed form is symmetric in the exponents
-P0.M2.9 | DISFact.DR.bubbleG_rec_right | BubbleIBP.lean:152 | The closed form obeys the raising recurrence in `b`
-P0.M2.10 | DISFact.DR.bubbleI_rec_left | BubbleIBP.lean:161 | The bubble obeys the raising recurrence in `a` (from [P0.M2.5], [P0.M2.6])
-P0.M2.11 | DISFact.DR.bubbleI_rec_right | BubbleIBP.lean:171 | The bubble obeys the raising recurrence in `b` (from [P0.M2.5], [P0.M2.6])
-P0.M2.12 | DISFact.DR.bubble_eq_of_rec | BubbleIBP.lean:181 | Lowering step
-P0.M2.13 | DISFact.DR.bubble_eq_of_rec_right | BubbleIBP.lean:196 | Same as [P0.M2.12] with the raised exponent's coefficient in the `b` slot
-P0.M2.14 | DISFact.DR.bubbleI_eq_bubbleG | BubbleIBP.lean:211 | The massless bubble for all exponents, from the strip [P0.G3] and the recurre...
+P0.M2.3 | DISFact.DR.bubbleI | BubbleIBP.lean:27 | The regulated massless bubble `I(a,b)(s) = ∫ dˢk (k²)^{−a} ((k+p)²)^{−b}` (on...
+P0.M2.4 | DISFact.DR.bubbleG | BubbleIBP.lean:31 | The closed form of the massless bubble, with `P = p²`
+P0.M2.23 | DISFact.DR.ofReal_sq_mul_cpow | BubbleIBP.lean:37 | For `t > 0` and `X ≥ 0`, `(t² X)^c = t^{2c} X^c` (principal powers)
+P0.M2.24 | DISFact.DR.rescale_bubbleIntegrand | BubbleIBP.lean:45 | Rescaling the bubble integrand
+P0.M2.15 | DISFact.DR.bubbleI_smul | BubbleIBP.lean:66 | Homogeneity of the bubble in the external momentum
+P0.M2.16 | DISFact.DR.bubbleI_swap | BubbleIBP.lean:95 | Swap symmetry of the bubble
+P0.M2.17 | DISFact.DR.bubbleI_hasDerivAt_smul | BubbleIBP.lean:115 | Derivative of the bubble along the external momentum
+P0.M2.5 | DISFact.DR.bubbleI_ibp_left | BubbleIBP.lean:131 | [TODO-def] IBP identity `∂_k · k`
+P0.M2.6 | DISFact.DR.bubbleI_ibp_right | BubbleIBP.lean:154 | [TODO-def] IBP identity `∂_k · (k + p)`
+P0.M2.7 | DISFact.DR.bubbleG_rec_left | BubbleIBP.lean:165 | The closed form obeys the raising recurrence in `a`
+P0.M2.8 | DISFact.DR.bubbleG_symm | BubbleIBP.lean:203 | The closed form is symmetric in the exponents
+P0.M2.9 | DISFact.DR.bubbleG_rec_right | BubbleIBP.lean:211 | The closed form obeys the raising recurrence in `b`
+P0.M2.10 | DISFact.DR.bubbleI_rec_left | BubbleIBP.lean:220 | The bubble obeys the raising recurrence in `a` (from [P0.M2.5], [P0.M2.6])
+P0.M2.11 | DISFact.DR.bubbleI_rec_right | BubbleIBP.lean:230 | The bubble obeys the raising recurrence in `b` (from [P0.M2.5], [P0.M2.6])
+P0.M2.12 | DISFact.DR.bubble_eq_of_rec | BubbleIBP.lean:240 | Lowering step
+P0.M2.13 | DISFact.DR.bubble_eq_of_rec_right | BubbleIBP.lean:255 | Same as [P0.M2.12] with the raised exponent's coefficient in the `b` slot
+P0.M2.14 | DISFact.DR.bubbleI_eq_bubbleG | BubbleIBP.lean:270 | The massless bubble for all exponents, from the strip [P0.G3] and the recurre...
 P0.E1.s1 | DISFact.DR.ofReal_add_mem_slitPlane | ComplexMass.lean:32 | Adding a non-negative real keeps a point in the slit plane
 P0.E1.s2 | DISFact.DR.mem_slitPlane_of_mem_complexMassDomain | ComplexMass.lean:41 | Nonzero points of the complex-mass domain lie in the slit plane
 P0.E1.s3 | DISFact.DR.mem_complexMassDomain_of_im_neg | ComplexMass.lean:52 | The open lower half plane lies in the complex-mass domain

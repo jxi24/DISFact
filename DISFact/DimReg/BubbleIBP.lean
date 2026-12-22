@@ -1,6 +1,8 @@
 import DISFact.DimReg.SplitBubble
 import DISFact.DimReg.BubbleDeriv
 import DISFact.DimReg.SplitIsotropic
+import DISFact.DimReg.WilsonScalingProof
+import DISFact.DimReg.WilsonTranslationProof
 
 /-!
 # Chapter 2 — The massless bubble [P0.M2]: reduction to the strip by IBP recurrences
@@ -31,21 +33,78 @@ noncomputable def bubbleG (a b P s : ℂ) : ℂ :=
     (Gamma (a + b - s / 2) * Gamma (s / 2 - a) * Gamma (s / 2 - b)) /
     (Gamma a * Gamma b * Gamma (s - a - b))
 
-/-- **[P0.M2.15] (TODO) Homogeneity of the bubble in the external momentum:** for `t > 0`,
+/-- **[P0.M2.23]** For `t > 0` and `X ≥ 0`, `(t² X)^c = t^{2c} X^c` (principal powers). -/
+theorem ofReal_sq_mul_cpow {t : ℝ} (ht : 0 < t) {X : ℝ} (hX : 0 ≤ X) (c : ℂ) :
+    ((t ^ 2 * X : ℝ) : ℂ) ^ c = (t : ℂ) ^ (2 * c) * (X : ℂ) ^ c := by
+  rw [ofReal_mul, mul_cpow_ofReal_nonneg (by positivity) hX, ofReal_pow,
+    cpow_mul _ (by simp [← ofReal_log ht.le]; positivity) (by simp [← ofReal_log ht.le]; positivity)]
+  norm_cast
+
+/-- **[P0.M2.24] Rescaling the bubble integrand:** rescaling the integrand at external momentum
+`t p` by `t > 0` gives `t^{−2a−2b}` times the integrand at `p`. -/
+theorem rescale_bubbleIntegrand (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) {t : ℝ} (ht : 0 < t) :
+    rescale (propagatorProduct 1 [(0, 0, a), (t • p, 0, b)]) t =
+      ((t : ℂ) ^ (-2 * a - 2 * b)) • propagatorProduct 1 [(0, 0, a), (p, 0, b)] := by
+  funext v ρ
+  simp only [rescale, propagatorProduct, propagatorIntegrand, List.map_cons, List.map_nil,
+    List.prod_cons, List.prod_nil, Pi.smul_apply, smul_eq_mul]
+  have e1 : ‖t • v + 0‖ ^ 2 + (t * ρ) ^ 2 + (0 : ℝ) ^ 2 =
+      t ^ 2 * (‖v + 0‖ ^ 2 + ρ ^ 2 + (0 : ℝ) ^ 2) := by
+    rw [add_zero, add_zero, norm_smul, Real.norm_of_nonneg ht.le]; ring
+  have e2 : ‖t • v + t • p‖ ^ 2 + (t * ρ) ^ 2 + (0 : ℝ) ^ 2 =
+      t ^ 2 * (‖v + p‖ ^ 2 + ρ ^ 2 + (0 : ℝ) ^ 2) := by
+    rw [← smul_add, norm_smul, Real.norm_of_nonneg ht.le]; ring
+  rw [e1, e2, ofReal_sq_mul_cpow ht (by positivity), ofReal_sq_mul_cpow ht (by positivity),
+    show -2 * a - 2 * b = 2 * -a + 2 * -b by ring, cpow_add _ _ (ofReal_ne_zero.mpr ht.ne')]
+  ring
+
+/-- **[P0.M2.15] Homogeneity of the bubble in the external momentum:** for `t > 0`,
 `I(a,b)(t p) = t^{s − 2a − 2b} I(a,b)(p)` at every `s`. From the scaling axiom of [P0b] applied to
 the good integrand `propagatorProduct 1 [(0,0,a),(p,0,b)]` ([P0.G4a]; `f(t k; t p) = t^{−2a−2b}
 f(k; p)`), then from "off a discrete set" to every `s` since both sides are in meromorphic normal
 form ([P0.S9b]). Route of `NOTES/blockers/B97.md` (scaling + `p`-derivative). -/
 theorem bubbleI_smul (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) {t : ℝ} (ht : 0 < t) (s : ℂ) :
     bubbleI a b (t • p) s = (t : ℂ) ^ (s - 2 * a - 2 * b) * bubbleI a b p s := by
-  sorry
+  have hadm : ∀ q : EuclideanSpace ℝ (Fin 1),
+      propagatorProduct 1 [(0, 0, a), (q, 0, b)] ∈ radialDimReg.admissible 1 :=
+    fun q => radialDimReg_propagatorProduct_mem 1 _ (by simp)
+  have ht0 : (t : ℂ) ≠ 0 := ofReal_ne_zero.mpr ht.ne'
+  have hsc := radialDimReg_scaling 1 _ t ht (hadm (t • p))
+  rw [rescale_bubbleIntegrand a b p ht] at hsc
+  have hlin := (SplitGood.smul' (splitGood_of_mem_admissible (hadm p)) ((t : ℂ) ^ (-2 * a - 2 * b))).2
+  have hG : MeromorphicNFOn
+      ((fun s : ℂ => (t : ℂ) ^ (s - 2 * a - 2 * b)) * fun s => bubbleI a b p s) Set.univ := by
+    refine (meromorphicNFOn_mul_iff_right_of_analyticOnNhd (fun z _ => ?_)
+      (fun z _ => by simp [cpow_def_of_ne_zero ht0, exp_ne_zero])).mpr
+      (meromorphicNFOn_splitDR 1 _)
+    exact analyticAt_const.cpow (by fun_prop) (ofReal_mem_slitPlane.mpr ht)
+  have heq := eq_of_meromorphicNFOn_of_codiscrete (F := fun s => bubbleI a b (t • p) s)
+    (meromorphicNFOn_splitDR 1 _) hG
+    (by
+      filter_upwards [hsc, hlin] with z h1 h2
+      have h3 : (t : ℂ) ^ (-z) * bubbleI a b (t • p) z =
+          (t : ℂ) ^ (-2 * a - 2 * b) * bubbleI a b p z := h1.symm.trans h2
+      simp only [Pi.mul_apply]
+      rw [show z - 2 * a - 2 * b = z + (-2 * a - 2 * b) by ring, cpow_add _ _ ht0, mul_assoc,
+        ← h3, ← mul_assoc, ← cpow_add _ _ ht0, add_neg_cancel, cpow_zero, one_mul])
+  exact congrFun heq s
 
-/-- **[P0.M2.16] (TODO) Swap symmetry of the bubble:** off a discrete set of `s`,
+/-- **[P0.M2.16] Swap symmetry of the bubble:** off a discrete set of `s`,
 `I(a,b)(p) = I(b,a)(−p)`. From the translation axiom of [P0b] (translate by `−p`: the integrand
 becomes `((v − p)² + ρ²)^{−a} (v² + ρ²)^{−b}`, the product for `(b, a, −p)` in the other order). -/
 theorem bubbleI_swap (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
     ∀ᶠ s in codiscrete ℂ, bubbleI a b p s = bubbleI b a (-p) s := by
-  sorry
+  have htr := radialDimReg_translation 1 _ (-p)
+    (radialDimReg_propagatorProduct_mem 1 [(0, 0, a), (p, 0, b)] (by simp))
+  have e : translate (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) (-p) =
+      propagatorProduct 1 [(0, 0, b), (-p, 0, a)] := by
+    funext v ρ
+    simp only [translate, propagatorProduct, propagatorIntegrand, List.map_cons, List.map_nil,
+      List.prod_cons, List.prod_nil, neg_add_cancel_right, add_zero, mul_one]
+    rw [mul_comm]
+  rw [e] at htr
+  filter_upwards [htr] with s hs
+  exact hs.symm
 
 /-- **[P0.M2.17] Derivative of the bubble along the external momentum:** off a discrete set
 of `s`, `d/dt I(a,b)(t p)` at `t = 1` is `−b [I(a,b) − I(a−1,b+1) + p² I(a,b+1)]`, i.e. the
