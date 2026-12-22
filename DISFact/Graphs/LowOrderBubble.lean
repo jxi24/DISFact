@@ -1,3 +1,4 @@
+import DISFact.Graphs.StruckLine
 import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.MultiChainD
 import DISFact.DimReg.SplitUVTerms
@@ -272,9 +273,12 @@ variable {Γ : CutGraph nf}
 
 /-- **[R.15c.1.h60]** With the radial functional, a term whose `d`-dimensional pre-integrand
 [GE.E26] vanishes identically has bare dim-reg value [GE.15d] `0`, for every hard shape (tree:
-[GE.CZ6.h1]; one hard loop: [R.15c.1.h58], [R.15c.1.h59]). -/
-theorem termEvalDBare_radial_eq_zero (t : Term Γ) (h0 : ∀ H η d, preIntegrandD t H η d = 0)
+[GE.CZ6.h1]; one hard loop: [R.15c.1.h58], [R.15c.1.h59]). The hypothesis is for every choice of
+residue rules [GE.12r], for the on-shell insertions [GE.15r] (B94-2; old: for `t` only). -/
+theorem termEvalDBare_radial_eq_zero (t : Term Γ)
+    (hr : ∀ r H η d, preIntegrandD (t.withRes r) H η d = 0)
     (ε : ℂ) : termEvalDBare radialDimReg t ε = 0 := by
+  have h0 : ∀ H η d, preIntegrandD t H η d = 0 := hr t.res
   have hA : ∀ hard dir lsq ℓ η ε, termEvalDAt t hard dir lsq ℓ η ε = 0 := by
     intro hard dir lsq ℓ η ε
     simp only [termEvalDAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
@@ -282,7 +286,7 @@ theorem termEvalDBare_radial_eq_zero (t : Term Γ) (h0 : ∀ H η d, preIntegran
     congrFun (DR.splitDR_zero_fun 2) s
   unfold termEvalDBare
   split_ifs
-  · rfl
+  · exact struckValueD_eq_zero_of_preIntegrandD t hr ε
   · refine mul_eq_zero_of_right _ ?_
     split
     · simp only [hA, MeasureTheory.integral_zero]
@@ -342,17 +346,23 @@ theorem termEvalD_radial_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gP
     (ε : ℂ) : termEvalD radialDimReg t ε = 0 := by
   rw [termEvalD_of_pdfCt_none _ _ hpc]
   exact termEvalDBare_radial_eq_zero t
-    (fun H η d => preIntegrandD_eq_zero_of_photonBubble hdis hk hbub t hpdf H η d) ε
+    (fun r H η d => preIntegrandD_eq_zero_of_photonBubble hdis hk hbub (t.withRes r) hpdf H η d) ε
 
 /-- **[R.15c.1.h64] The 4-d value from the pre-integrand:** a term without UV subtractions whose
 pre-integrand [GE.E13] vanishes identically has [GE.14] value `0`. (For a bubble the open input is
 `preIntegrand t L η = 0`, the colour trace `Tr tᵃ = 0` of the closed quark loop; B61.) -/
 theorem termEval_eq_zero_of_preIntegrand (t : Term Γ) (huv : t.uvSub = [])
-    (h0 : ∀ L η, preIntegrand t L η = 0) : termEval t = 0 := by
+    (hr : ∀ r L η, preIntegrand (t.withRes r) L η = 0) : termEval t = 0 := by
+  have h0 : ∀ L η, preIntegrand t L η = 0 := hr t.res
   funext ℓ
   simp only [termEval, huv, List.map_nil, List.sum_nil, sub_zero, Pi.zero_apply]
   split_ifs
-  · rfl
+  · refine congrFun (struckEval_eq_zero_of_inner t fun _ r ℓ => ?_) ℓ
+    have huv' : (t.withRes r).uvSub = [] := huv
+    have hz : ∀ η, termEvalAt (t.withRes r) ℓ η = 0 := fun η => by
+      simp only [termEvalAt, hr, mul_zero, LF.minusValue_zero]
+    simp only [huv', List.map_nil, List.sum_nil, sub_zero, hz]
+    exact tendsto_const_nhds.limUnder_eq
   · simp only [termEvalAt, h0, mul_zero, MeasureTheory.integral_zero, LF.minusValue_zero]
     exact tendsto_const_nhds.limUnder_eq
 

@@ -1070,16 +1070,22 @@ theorem quarkLineD_labelFree_of_dir_zero (t : Term Γ) {H : HardSplit Γ} (hd : 
     simp only [labelFree, List.all_append] at hleft hright ⊢
     rw [hleft, hright]
     rfl
-  have hnum (target cut : Bool) (h : Fin Γ.g.nH) (c : ℂ) :
-      ∀ s ∈ (if target then fone else if cut then momLine t H h (t.propMom h H.loops)
-        else fsmul c (momLine t H ho (t.propMom ho H.loops))), s.1 ≠ 0 → labelFree s.2 = true := by
-    split_ifs
-    · simp [fone, labelFree]
-    · exact hmom _ _
-    · intro s hs hn
-      obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hs
-      exact hmom _ _ u hu (fun hz => hn (by simp [hz]))
-  exact hmul (hmat _) (hmul (hnum _ _ _ _) (hmat _))
+  have hsm (c : ℂ) {xs : List (FTerm (Fin 4 → ℂ))}
+      (hx : ∀ s ∈ xs, s.1 ≠ 0 → labelFree s.2 = true) :
+      ∀ s ∈ fsmul c xs, s.1 ≠ 0 → labelFree s.2 = true := by
+    intro s hs hn
+    obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hs
+    exact hx u hu (fun hz => hn (by simp [hz]))
+  have hone : ∀ s ∈ (fone : List (FTerm (Fin 4 → ℂ))), s.1 ≠ 0 → labelFree s.2 = true := by
+    simp [fone, labelFree]
+  unfold quarkLineD
+  refine hmul (hmat _) (hmul ?_ (hmat _))
+  rcases t.res ho with _ | _ | _ | g <;> dsimp only <;> split_ifs <;>
+    first
+    | exact hone
+    | exact hmom _ _
+    | exact hsm _ hone
+    | exact hsm _ (hmom _ _)
 
 open Chain in
 /-- **[R.15c.1.h215]** The full flat reduction [GE.E24g] of a quark line at the tree split

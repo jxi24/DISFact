@@ -57,7 +57,11 @@ theorem orderOneAdjacentGraph_isDIS (f : Fin nf) (left anti : Bool) :
         · simp at hv
         · exact ⟨1, f, rfl, .refl⟩
         · exact ⟨2, f, rfl, .refl⟩
-        · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 7, rfl, rfl⟩⟩ }
+        · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 7, rfl, rfl⟩⟩
+      no_target_leg := CutGraph.noTargetLegCorrection_of_two_lines _ fun v hv => by
+        fin_cases v <;> simp [CutGraph.LegVertexOK] at hv
+        exact ⟨(7 : Fin 10), (8 : Fin 10), by simp, rfl, rfl, by simp [CutGraph.LegVertexOK],
+          by simp [CutGraph.LegVertexOK]⟩ }
 
 /-- **[P4.h8.s1.m2]** The cut-adjacent representative carries one power of `g_s`. -/
 theorem orderOneAdjacentGraph_gPower (f : Fin nf) (left anti : Bool) :
@@ -150,7 +154,9 @@ theorem orderOneWilsonGraph_isPDF (f : Fin nf) (left anti : Bool) :
         · exact .single ⟨3, rfl, rfl, fun h => by simp [CutGraph.IsCutEikonal, FieldKind.dual] at h⟩
         · exact .single ⟨5, rfl, rfl, fun h => by simp [CutGraph.IsCutEikonal, FieldKind.dual] at h⟩
         · exact .single ⟨9, rfl, rfl, fun h => by simp [CutGraph.IsCutEikonal, FieldKind.dual] at h⟩
-      wilson_paths := orderOneWilsonGraph_wilson_paths _ _ _ }
+      wilson_paths := orderOneWilsonGraph_wilson_paths _ _ _
+      no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+        fin_cases v <;> simp [CutGraph.LegVertexOK] at hv }
 
 /-- **[P4.h8.s2.m4]** The one-emission Wilson representative carries one power of `g_s`. -/
 theorem orderOneWilsonGraph_gPower (f : Fin nf) (left anti : Bool) :

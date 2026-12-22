@@ -179,7 +179,8 @@ theorem preIntegrandD_approx_bornHandbag_relabel {nf : ℕ} (f : Fin nf) {Γ : C
       openChainG_eq_none_of_pairProj t₀ (by simp [hp₀])]
   | some hs' =>
     have hcR : pairChain tR = some (hs'.map σH) := by erw [hc, hc₀]; rfl
-    exact preIntegrandPPD_unrelabel_of t₀ tR hkin rfl hpF hvF hp hv hins hg hpR hp₀ (hz1.trans hz2.symm)
+    exact preIntegrandPPD_unrelabel_of t₀ tR hkin rfl hpF hvF hp hv hins (fun _ => rfl)
+      (fun _ => rfl) hg hpR hp₀ (hz1.trans hz2.symm)
       hcol ht htf hc₀ hcR H η d
 
 
@@ -250,7 +251,8 @@ private theorem preIntegrandD_bornHandbag_routing (f : Fin nf) (k : Kin nf) (hk 
       (onShellHard (momProj {0} (Term.base k ρa))))
     have hpre := (bornHandbag_preIntegrandD f k hk ρ ρa
       ⟨0, J, 0, true⟩ ⟨0, J, 0, true⟩ η d).1
-    have hdens := (bornHandbag_preIntegrandPPT_density f (t ρ) u rfl rfl rfl rfl rfl rfl
+    have hdens := (bornHandbag_preIntegrandPPT_density f (t ρ) u rfl rfl (fun _ => rfl)
+      (fun _ => rfl) rfl rfl rfl rfl
       ⟨0, J, 0, true⟩ ⟨0, J, 0, true⟩ rfl rfl η d htgt htgt).1
     refine hpre.trans (hdens.trans ?_)
     have hcut : (t ρ).factorTerm.propMom 2 J =
@@ -302,7 +304,8 @@ private theorem preIntegrandD_bornAntiHandbag_routing (f : Fin nf) (k : Kin nf) 
       (onShellHard (momProj {0} (Term.base k ρq))))
     have hpre := (bornHandbag_preIntegrandD f k hk ρq ρ
       ⟨0, J, 0, true⟩ ⟨0, J, 0, true⟩ η d).2
-    have hdens := (bornHandbag_preIntegrandPPT_density f u (t ρ) rfl rfl rfl rfl rfl rfl
+    have hdens := (bornHandbag_preIntegrandPPT_density f u (t ρ) rfl rfl (fun _ => rfl)
+      (fun _ => rfl) rfl rfl rfl rfl
       ⟨0, J, 0, true⟩ ⟨0, J, 0, true⟩ rfl rfl η d htgt htgt).2
     refine hpre.trans (hdens.trans ?_)
     have hcut : (t ρ).factorTerm.propMom 2 J =
@@ -408,7 +411,7 @@ theorem evalD_target_bornHandbag_relabel (D : DimReg) {th : QCDTheory}
   refine evalD_approx_relabel_of_tree D ct T 0 hL
     (fun R j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_bornHandbag f R j)) rfl
     (by simp [Γ, Fin.lt_def]) hD.wf (by simp [Γ]) (by simp [Γ, qSource, Fin.sum_univ_succ])
-    rfl hOn {0} 0 1 hAl hAr hD (by simp [Γ, FGraph.gPower, VertexKind.gPower, Fin.sum_univ_three])
+    rfl hOn {0} 0 1 hAl hAr hD.toIsDISBase (by simp [Γ, FGraph.gPower, VertexKind.gPower, Fin.sum_univ_three])
     (handbag_isRegion f) ?_ σV σH ?_ i x Q μ ε
   · intro k hk R R' hq hq' η ε'
     have h := (coeff_bornHandbag f R).2.2.2
@@ -469,7 +472,7 @@ theorem evalD_target_bornAntiHandbag_relabel (D : DimReg) {th : QCDTheory}
   refine evalD_approx_relabel_of_tree D ct T 0 hL
     (fun R j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_bornAntiHandbag f R j)) rfl
     (by simp [Γ, Fin.lt_def]) hD.wf (by simp [Γ]) (by simp [Γ, qSource, Fin.sum_univ_succ])
-    rfl hOn {0} 0 1 hAl hAr hD (by simp [Γ, FGraph.gPower, VertexKind.gPower, Fin.sum_univ_three])
+    rfl hOn {0} 0 1 hAl hAr hD.toIsDISBase (by simp [Γ, FGraph.gPower, VertexKind.gPower, Fin.sum_univ_three])
     ((CutGraph.isRegion_dual_fields (handbag f) {0}).2 (handbag_isRegion f)) ?_ σV σH ?_ i x Q μ ε
   · intro k hk R R' hq hq' η ε'
     have h := (coeff_bornAntiHandbag f R).2.2.2
