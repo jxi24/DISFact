@@ -731,6 +731,69 @@ theorem sqD_lsq_of_ltCoeff (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (L : Ful
   rw [hs, hc]
   ring
 
+
+/-- **[R.15a.3.p3.A6.1]** On a line with zero `l_T`-coefficient for loop `u`, the line momentum
+does not see loop `u`'s transverse momentum. -/
+theorem propMom_update_perp_of_coeff_zero (t : Term Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ)
+    (u : Fin Γ.g.loops) (w : EuclideanSpace ℝ (Fin 2))
+    (hc : ∑ j, (t.route.loopCoeff h j : ℝ) * (t.lsub h j u).perp = 0) :
+    t.propMom h (Function.update L u ⟨(L u).plus, (L u).minus, w⟩) = t.propMom h L := by
+  have e : Function.update L u ⟨(L u).plus, (L u).minus, (L u).perp⟩ = L :=
+    Function.update_eq_self u L
+  conv_rhs => rw [← e]
+  rw [propMom_update_perp t h L u w, propMom_update_perp t h L u (L u).perp, hc, zero_smul,
+    zero_smul]
+
+/-- **[R.15a.3.p3.A6.1]** At the hard map, a line with `ltCoeff = 0` (loop `u`, `dir = e_u`) has
+`sqD` independent of loop `u`'s transverse momentum `v` and of `l_reg²` (`sqD_hardMap_update_perp`). -/
+theorem sqD_hardMap_update_perp_of_ltCoeff_zero (t : Term Γ) (dir : Fin Γ.g.loops → ℤ)
+    (lsq' : ℝ) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops) (v : EuclideanSpace ℝ (Fin 2))
+    (m : FreeLoop t → ℝ)
+    (hu : ∀ i, t.route.loopCoeff ((cutReps (Γ := Γ)).get i) u = 0)
+    (hp : ∀ i (L : FullLoop Γ) (w : EuclideanSpace ℝ (Fin 2)),
+      t.factorTerm.propMom ((cutReps (Γ := Γ)).get i)
+          (Function.update L u ⟨(L u).plus, (L u).minus, w⟩) =
+        t.factorTerm.propMom ((cutReps (Γ := Γ)).get i) L)
+    (lsq : ℝ) (e : Bool) (h : Fin Γ.g.nH)
+    (h0 : ltCoeff t.factorTerm (Pi.single u 1) h = 0) :
+    sqD t.factorTerm ⟨Pi.single u 1, (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1, v)) m).1,
+        lsq, e⟩ h =
+      sqD t.factorTerm ⟨Pi.single u 1, (hardMap t dir lsq' (Function.update ℓ u ((ℓ u).1, 0)) m).1,
+          0, e⟩ h := by
+  have hc : ∑ j, (t.factorTerm.route.loopCoeff h j : ℝ) * (t.factorTerm.lsub h j u).perp = 0 := by
+    rw [ltCoeff_single] at h0
+    exact_mod_cast h0
+  rw [sqD_hardMap_update_perp t dir lsq' ℓ u v m hu hp lsq e h, hc]
+  simp
+
+end GE
+
+/-- **[R.15a.3.p3.A6.1]** A dot-product polynomial does not read the transverse part of its first
+vector when the second has none. -/
+theorem lcDotPoly_perp_left (p q : LC) (w : EuclideanSpace ℝ (Fin 2)) (s u : ℝ)
+    (hq : q.perp = 0) : lcDotPoly ⟨p.plus, p.minus, w⟩ q s u = lcDotPoly p q s u := by
+  simp [lcDotPoly, LC.dot, hq]
+
+/-- **[R.15a.3.p3.A6.1]** `lcDotPoly_perp_left` in the second slot. -/
+theorem lcDotPoly_perp_right (p q : LC) (w : EuclideanSpace ℝ (Fin 2)) (s u : ℝ)
+    (hp : p.perp = 0) : lcDotPoly p ⟨q.plus, q.minus, w⟩ s u = lcDotPoly p q s u := by
+  simp [lcDotPoly, LC.dot, hp]
+
+/-- **[R.15a.3.p3.A6.1]** `vertexLeftN1k` does not read the transverse part of `k` when `P`, `p₅`,
+`p₇` have none (every trace slot of `k` is dotted into `P`, `p₅`, `p₇` or `n = ⟨1, 0, 0⟩`). -/
+theorem vertexLeftN1k_perp (q d : ℂ) (k P p2 p5 p7 : LC) (w : EuclideanSpace ℝ (Fin 2))
+    (sk s5 s7 : ℝ) (ab : ℂ × ℂ) (hP : P.perp = 0) (h5 : p5.perp = 0) (h7 : p7.perp = 0) :
+    vertexLeftN1k q d ⟨k.plus, k.minus, w⟩ P p2 p5 p7 sk s5 s7 ab =
+      vertexLeftN1k q d k P p2 p5 p7 sk s5 s7 ab := by
+  have hn : (⟨1, 0, 0⟩ : LC).perp = 0 := rfl
+  simp only [vertexLeftN1k, lcTr4Poly, lcTr6Poly, lcDotPoly_perp_left _ _ _ _ _ hP,
+    lcDotPoly_perp_left _ _ _ _ _ h5, lcDotPoly_perp_left _ _ _ _ _ h7,
+    lcDotPoly_perp_left _ _ _ _ _ hn, lcDotPoly_perp_right _ _ _ _ _ hP,
+    lcDotPoly_perp_right _ _ _ _ _ h5, lcDotPoly_perp_right _ _ _ _ _ h7]
+
+namespace GE
+
+variable {nf : ℕ} {Γ : CutGraph nf}
 end GE
 
 /-- **[R.15a.3.p3.A6.1]** On `vertexLeft`, line `5` of the factor term of `u ∈ approxTerm {0, 3} t`
