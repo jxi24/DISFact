@@ -42,6 +42,44 @@ theorem halfEdgesAt_relabel (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV))
     rw [h1]
     exact σV.apply_symm_apply v
 
+/-- **[G.20c7]** Relabelling preserves the absence of corrections on a target leg [G.20c]. -/
+theorem NoTargetLegCorrection.relabel {Γ : CutGraph nf} (H : Γ.NoTargetLegCorrection)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
+    (Γ.relabel σV σH).NoTargetLegCorrection := by
+  intro (X : Finset (Fin Γ.g.nV)) hX
+  have hmem (v : Fin Γ.g.nV) : v ∈ X.map σV.symm.toEmbedding ↔ σV v ∈ X := by
+    simp [Finset.mem_map_equiv]
+  have conv (h : Fin Γ.g.nH) (hh : Γ.g.vtx h ∈ X.map σV.symm.toEmbedding ∧
+      Γ.g.vtx (Γ.g.pair h) ∉ X.map σV.symm.toEmbedding ∧
+      Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target) :
+      (Γ.relabel σV σH).g.vtx (σH h) ∈ X ∧
+        (Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH h)) ∉ X ∧
+        (Γ.relabel σV σH).g.kind ((Γ.relabel σV σH).g.vtx
+          ((Γ.relabel σV σH).g.pair (σH h))) ≠ .target := by
+    obtain ⟨h1, h2, h3⟩ := hh
+    rw [hmem] at h1 h2
+    exact ⟨by simpa [CutGraph.relabel] using h1, by simpa [CutGraph.relabel] using h2,
+      by simpa [CutGraph.relabel] using h3⟩
+  refine H (X.map σV.symm.toEmbedding) ⟨fun v hv => ?_, ?_, ?_, fun h h' hh hh' => ?_⟩
+  · simpa [LegVertexOK, CutGraph.relabel] using hX.vertex_ok (σV v) ((hmem v).1 hv)
+  · obtain ⟨r, hr, hc⟩ := hX.connected
+    refine ⟨σV.symm r, (hmem _).2 (by simpa using hr), fun v hv => ?_⟩
+    have step : ∀ a b : Fin Γ.g.nV, (a ∈ X ∧ b ∈ X ∧ ∃ h : Fin Γ.g.nH,
+        σV (Γ.g.vtx (σH.symm h)) = a ∧
+          σV (Γ.g.vtx (σH.symm (σH (Γ.g.pair (σH.symm h))))) = b) →
+        (σV.symm a ∈ X.map σV.symm.toEmbedding ∧ σV.symm b ∈ X.map σV.symm.toEmbedding ∧
+          ∃ h, Γ.g.vtx h = σV.symm a ∧ Γ.g.vtx (Γ.g.pair h) = σV.symm b) := by
+      rintro a b ⟨ha, hb, h, h1, h2⟩
+      exact ⟨(hmem _).2 (by simpa using ha), (hmem _).2 (by simpa using hb), σH.symm h,
+        (Equiv.eq_symm_apply σV).2 h1, (Equiv.eq_symm_apply σV).2 (by simpa using h2)⟩
+    have := Relation.ReflTransGen.lift (p := fun a b => a ∈ X.map σV.symm.toEmbedding ∧
+      b ∈ X.map σV.symm.toEmbedding ∧ ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b)
+      σV.symm step (hc (σV v) ((hmem v).1 hv))
+    simpa only [Equiv.symm_apply_apply] using this
+  · obtain ⟨h, h1, h2⟩ := hX.target_line
+    exact ⟨σH.symm h, (hmem _).2 h1, by simpa [CutGraph.relabel] using h2⟩
+  · exact σH.injective (hX.one_line (σH h) (σH h') (conv h hh) (conv h' hh'))
+
 /-- **[GE.E33ab.h2]** Relabelling preserves the PDF membership conditions. -/
 theorem IsPDF.relabel {Γ : CutGraph nf} {b : Parton nf} (H : Γ.IsPDF b)
     (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
@@ -57,7 +95,8 @@ theorem IsPDF.relabel {Γ : CutGraph nf} {b : Parton nf} (H : Γ.IsPDF b)
         σV (Γ.g.vtx (σH.symm (σH (Γ.g.pair (σH.symm h))))) = b ∧ P' h) (σV v) (σV w) :=
     hp.lift σV (fun a b ⟨h, ha, hb, hh⟩ => ⟨σH h, by simp [ha], by simp [hb], hP h hh⟩)
   obtain ⟨v₀, w₀, hvw, hv, hw, hl, hr, huniq⟩ := H.ops
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    H.no_target_leg.relabel σV σH⟩
   · intro h e
     apply H.wf.no_external (σH.symm h)
     simpa [CutGraph.relabel] using congrArg σH.symm e

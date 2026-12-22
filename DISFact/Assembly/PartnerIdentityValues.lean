@@ -141,9 +141,8 @@ theorem termEvalD_eq_zero_of_preIntegrandD_dir {Γ : CutGraph nf} (D : DimReg) (
 [GE.7u]): the line `ctQuark → photon` carries no `q`. -/
 theorem qCoeff_six_ctQuarkLeft (f : Fin nf) (R : MomentumRouting (ctQuarkLeft f))
     (hR : routing (ctQuarkLeft f) = some R) : R.qCoeff 6 = 0 := by
-  have hD := ctQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := ctQuarkLeft_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
     ⟨⟨{0, 3}, isRegion_ctQuarkLeft_pair f⟩, by simp [Region.A]⟩)
   rw [(coeff_ctQuarkLeft f R).2.2.2.2.2, h0]
@@ -277,9 +276,8 @@ theorem propMom_four_ctQuarkRight (f : Fin nf) (k : Kin nf)
 [GE.7u]): the line `photon → ctQuark` carries no `q`. -/
 theorem qCoeff_four_ctQuarkRight (f : Fin nf) (R : MomentumRouting (ctQuarkRight f))
     (hR : routing (ctQuarkRight f) = some R) : R.qCoeff 4 = 0 := by
-  have hD := ctQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := ctQuarkRight_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
     ⟨⟨{0, 3}, isRegion_ctQuarkRight_pair f⟩, by simp [Region.A]⟩)
   rw [(coeff_ctQuarkRight f R).2.2.2.2.2, h0]

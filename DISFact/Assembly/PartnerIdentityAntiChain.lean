@@ -334,9 +334,8 @@ theorem evalD_target_antiCtQuarkLeft (D : DimReg) {th : QCDTheory} (ct : Counter
     evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
       (disExpr th ct T (antiCtQuarkLeft f) i x Q μr)) ε = 0 := by
   obtain ⟨R, hR, hS⟩ := routing_antiCtQuarkLeft f
-  have hD := antiCtQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := antiCtQuarkLeft_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h7 : R.qCoeff 7 = 0 := by
     refine hA 7 ((CutGraph.mem_regionUnion _).mpr
       ⟨⟨{0, 3}, (CutGraph.isRegion_dual_fields (ctQuarkLeft f) _).mpr
@@ -364,9 +363,8 @@ theorem evalD_target_antiCtQuarkRight (D : DimReg) {th : QCDTheory} (ct : Counte
     evalD D (Finsupp.linearCombination ℂ (approxTerm {0})
       (disExpr th ct T (antiCtQuarkRight f) i x Q μr)) ε = 0 := by
   obtain ⟨R, hR, hS⟩ := routing_antiCtQuarkRight f
-  have hD := antiCtQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := antiCtQuarkRight_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h7 : R.qCoeff 7 = 0 := by
     refine hA 7 ((CutGraph.mem_regionUnion _).mpr
       ⟨⟨{0, 3}, (CutGraph.isRegion_dual_fields (ctQuarkRight f) _).mpr

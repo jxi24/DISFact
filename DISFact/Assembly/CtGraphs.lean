@@ -102,7 +102,9 @@ theorem ctCurrentLeft_mem_disGraphs (f : Fin nf) : ctCurrentLeft f ∈ disGraphs
       intro v hv; fin_cases v
       · simp at hv
       · exact ⟨1, f, rfl, .refl⟩
-      · exact ⟨2, f, rfl, .refl⟩ }
+      · exact ⟨2, f, rfl, .refl⟩
+    no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK] at hv }
 
 /-- **[R.15a.3.c6]** The right current-counterterm handbag is a DIS cut graph with `gPower = 2`. -/
 theorem ctCurrentRight_mem_disGraphs (f : Fin nf) : ctCurrentRight f ∈ disGraphs nf 2 := by
@@ -137,11 +139,15 @@ theorem ctCurrentRight_mem_disGraphs (f : Fin nf) : ctCurrentRight f ∈ disGrap
       intro v hv; fin_cases v
       · simp at hv
       · exact ⟨1, f, rfl, .refl⟩
-      · exact ⟨2, f, rfl, .refl⟩ }
+      · exact ⟨2, f, rfl, .refl⟩
+    no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK] at hv }
 
-/-- **[R.15a.3.c7]** The left quark-counterterm handbag is a DIS cut graph with `gPower = 2`. -/
-theorem ctQuarkLeft_mem_disGraphs (f : Fin nf) : ctQuarkLeft f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+/-- **[R.15a.3.c7]** The left quark-counterterm handbag satisfies [G.20d] with `gPower = 2`. Old → new (Q-TLEG, project lead 2026-12-22):
+membership in `disGraphs nf 2`, now false ([R.15a.3.c18]) → the clauses [G.20d] and `gPower = 2`,
+which the evaluator lemmas use. -/
+theorem ctQuarkLeft_isDISBase (f : Fin nf) :
+    (ctQuarkLeft f).IsDISBase ∧ (ctQuarkLeft f).g.gPower = 2 := by
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
   exact
   { wf :=
@@ -176,9 +182,11 @@ theorem ctQuarkLeft_mem_disGraphs (f : Fin nf) : ctQuarkLeft f ∈ disGraphs nf 
       · exact ⟨2, f, rfl, .refl⟩
       · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 6, rfl, rfl⟩⟩ }
 
-/-- **[R.15a.3.c8]** The right quark-counterterm handbag is a DIS cut graph with `gPower = 2`. -/
-theorem ctQuarkRight_mem_disGraphs (f : Fin nf) : ctQuarkRight f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
+/-- **[R.15a.3.c8]** The right quark-counterterm handbag satisfies [G.20d] with `gPower = 2`. Old → new (Q-TLEG, project lead 2026-12-22):
+membership in `disGraphs nf 2`, now false ([R.15a.3.c18]) → the clauses [G.20d] and `gPower = 2`,
+which the evaluator lemmas use. -/
+theorem ctQuarkRight_isDISBase (f : Fin nf) :
+    (ctQuarkRight f).IsDISBase ∧ (ctQuarkRight f).g.gPower = 2 := by
   refine ⟨?_, by simp [FGraph.gPower, Fin.sum_univ_four, VertexKind.gPower]⟩
   exact
   { wf :=
@@ -283,12 +291,13 @@ theorem antiCtCurrentRight_mem_disGraphs (f : Fin nf) : antiCtCurrentRight f ∈
   · intro i _
     fin_cases i <;> trivial
 
-/-- **[R.15a.3.c16]** The antiquark-flow left quark-counterterm handbag [R.15a.3.c12] is a DIS cut
-graph with `gPower = 2`. -/
-theorem antiCtQuarkLeft_mem_disGraphs (f : Fin nf) : antiCtQuarkLeft f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
-    ctQuarkLeft_mem_disGraphs f : (ctQuarkLeft f).IsDIS ∧ _)
+/-- **[R.15a.3.c16]** The antiquark-flow left quark-counterterm handbag [R.15a.3.c12] satisfies
+[G.20d] with `gPower = 2`. Old → new (Q-TLEG, project lead 2026-12-22):
+membership in `disGraphs nf 2`, now false ([R.15a.3.c18]) → the clauses [G.20d] and `gPower = 2`,
+which the evaluator lemmas use. -/
+theorem antiCtQuarkLeft_isDISBase (f : Fin nf) :
+    (antiCtQuarkLeft f).IsDISBase ∧ (antiCtQuarkLeft f).g.gPower = 2 := by
+  have h := ctQuarkLeft_isDISBase f
   refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
@@ -306,12 +315,13 @@ theorem antiCtQuarkLeft_mem_disGraphs (f : Fin nf) : antiCtQuarkLeft f ∈ disGr
   · intro i _
     fin_cases i <;> trivial
 
-/-- **[R.15a.3.c17]** The antiquark-flow right quark-counterterm handbag [R.15a.3.c13] is a DIS cut
-graph with `gPower = 2`. -/
-theorem antiCtQuarkRight_mem_disGraphs (f : Fin nf) : antiCtQuarkRight f ∈ disGraphs nf 2 := by
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
-  have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
-    ctQuarkRight_mem_disGraphs f : (ctQuarkRight f).IsDIS ∧ _)
+/-- **[R.15a.3.c17]** The antiquark-flow right quark-counterterm handbag [R.15a.3.c13] satisfies
+[G.20d] with `gPower = 2`. Old → new (Q-TLEG, project lead 2026-12-22):
+membership in `disGraphs nf 2`, now false ([R.15a.3.c18]) → the clauses [G.20d] and `gPower = 2`,
+which the evaluator lemmas use. -/
+theorem antiCtQuarkRight_isDISBase (f : Fin nf) :
+    (antiCtQuarkRight f).IsDISBase ∧ (antiCtQuarkRight f).g.gPower = 2 := by
+  have h := ctQuarkRight_isDISBase f
   refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
@@ -328,6 +338,22 @@ theorem antiCtQuarkRight_mem_disGraphs (f : Fin nf) : antiCtQuarkRight f ∈ dis
       connected := h.1.wf.connected }
   · intro i _
     fin_cases i <;> trivial
+
+/-- **[R.15a.3.c18]** The `ctQuark` handbags are not DIS cut graphs (Q-TLEG, project lead
+2026-12-22): the counterterm vertex is a correction on a single target leg [G.20c]. -/
+theorem ctQuark_not_isDIS (f : Fin nf) : ¬ (ctQuarkLeft f).IsDIS ∧ ¬ (ctQuarkRight f).IsDIS ∧
+    ¬ (antiCtQuarkLeft f).IsDIS ∧ ¬ (antiCtQuarkRight f).IsDIS := by
+  have hL : (ctQuarkLeft f).IsTargetLegCorrection {(3 : Fin 4)} :=
+    CutGraph.isTargetLegCorrection_singleton _ (x := (3 : Fin 4)) (t := (7 : Fin 8))
+      ⟨by simp, rfl, by simp, by simp⟩ (6 : Fin 8) rfl rfl
+      (by intro h hh; fin_cases h <;> simp at hh ⊢)
+  have hR : (ctQuarkRight f).IsTargetLegCorrection {(3 : Fin 4)} :=
+    CutGraph.isTargetLegCorrection_singleton _ (x := (3 : Fin 4)) (t := (6 : Fin 8))
+      ⟨by simp, rfl, by simp, by simp⟩ (7 : Fin 8) rfl rfl
+      (by intro h hh; fin_cases h <;> simp at hh ⊢)
+  exact ⟨fun h => h.no_target_leg _ hL, fun h => h.no_target_leg _ hR,
+    fun h => h.no_target_leg _ ⟨hL.1, hL.2, hL.3, hL.4⟩,
+    fun h => h.no_target_leg _ ⟨hR.1, hR.2, hR.3, hR.4⟩⟩
 
 open Classical in
 /-- **[R.15a.3.c9] The labellings of a counterterm handbag** `Γ₀`: its relabellings [GE.E33y] by all

@@ -1363,7 +1363,7 @@ theorem MomentumRouting.QAvoids.mono {Γ : CutGraph nf} {R : MomentumRouting Γ}
 with `gPower ≤ 2`, any routing `R₀` gives one whose `q` avoids `⋃_R A(R)` [RG.D8]: keep the loop
 coefficients and coordinates of `R₀`, and let `q` flow along the photon–photon path of [RG.D14]
 (the unit flow of [RG.D15], from the photon vertex left of the cut to the one right of it). -/
-theorem MomentumRouting.exists_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS)
+theorem MomentumRouting.exists_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDISBase)
     (hk : Γ.g.gPower ≤ 2) (R₀ : MomentumRouting Γ) :
     ∃ R : MomentumRouting Γ, R.QAvoids Γ.regionUnion := by
   obtain ⟨g₁, g₂, v₀, w₀, hvw₀, hv₀, hw₀, hsv, hsw, huniq⟩ := hD.currents
@@ -1414,7 +1414,7 @@ def MomentumRouting.orientWilson {Γ : CutGraph nf} (R : MomentumRouting Γ) : M
       simp [h, R.pair_loop, R.coord_loop, sign, Pi.single_apply, e]
 
 /-- **[GE.7.w2]** DIS has no cut Wilson line by the cut-species condition. -/
-theorem Canon.hasCutWilson_eq_false_of_isDIS {Γ : CutGraph nf} (hD : Γ.IsDIS) :
+theorem Canon.hasCutWilson_eq_false_of_isDIS {Γ : CutGraph nf} (hD : Γ.IsDISBase) :
     Canon.hasCutWilson Γ = false := by
   apply Bool.eq_false_iff.mpr
   intro h
@@ -1445,7 +1445,7 @@ noncomputable def routing (Γ : CutGraph nf) : Option (MomentumRouting Γ) :=
 
 /-- **[GE.7u] Q-I6: `q` avoids every collinear subgraph.** For a DIS cut graph with `gPower ≤ 2`,
 the routing [GE.7] carries no `q` on any half-edge at a vertex of `⋃_R A(R)` [RG.D8]. -/
-theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) :
+theorem routing_qAvoids_regionUnion_base {Γ : CutGraph nf} (hD : Γ.IsDISBase) (hk : Γ.g.gPower ≤ 2) :
     ∀ Rt ∈ routing Γ, Rt.QAvoids Γ.regionUnion := by
   intro Rt hRt
   unfold routing at hRt
@@ -1460,6 +1460,11 @@ theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.
       exact h.choose_spec
     · rename_i h
       exact (h (MomentumRouting.exists_qAvoids_regionUnion hD hk Rt)).elim
+
+/-- **[GE.7u]** `routing_qAvoids_regionUnion_base` for a DIS cut graph [G.20]. -/
+theorem routing_qAvoids_regionUnion {Γ : CutGraph nf} (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) :
+    ∀ Rt ∈ routing Γ, Rt.QAvoids Γ.regionUnion :=
+  routing_qAvoids_regionUnion_base hD.toIsDISBase hk
 
 /-- **[GE.7v] Q-I6 for every region** (decision Q-I6, project lead 2026-12-04, amended): for every
 graph in `disGraphs nf k` with `k ≤ 2` and every region `R`, the routing [GE.7] satisfies

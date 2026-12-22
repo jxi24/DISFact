@@ -115,6 +115,8 @@ theorem handbag_isDIS (f : Fin nf) : (handbag f).IsDIS where
     · simp at hv
     · exact ⟨1, f, rfl, .refl⟩
     · exact ⟨2, f, rfl, .refl⟩
+  no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+    fin_cases v <;> simp [CutGraph.LegVertexOK] at hv
 
 /-- **[G.43b]** The handbag graph carries `g_s^0` (decision Q-D6, 2026-12-02: graphs are indexed
 by their power of `g_s`). -/
@@ -180,6 +182,11 @@ theorem realEmission_isDIS (f : Fin nf) : (realEmission f).IsDIS where
     · exact ⟨2, f, rfl, .refl⟩
     · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 6, rfl, rfl⟩⟩
     · exact ⟨2, f, rfl, .single ⟨by simp, by simp, 10, rfl, rfl⟩⟩
+  no_target_leg := CutGraph.noTargetLegCorrection_of_rung _ (x := (3 : Fin 5)) (y := (4 : Fin 5))
+    (l := (6 : Fin 12)) (l' := (10 : Fin 12)) (m := (8 : Fin 12)) (by simp)
+    (by intro v hv; fin_cases v <;> simp [CutGraph.LegVertexOK] at hv ⊢) (by simp) (by simp)
+    rfl rfl rfl rfl (by simp) (by simp) (by simp [CutGraph.LegVertexOK])
+    (by simp [CutGraph.LegVertexOK])
 
 /-- **[G.44b]** The real-emission graph carries `g_s^2` (one loop; decision Q-D6, 2026-12-02). -/
 theorem realEmission_gPower (f : Fin nf) : (realEmission f).g.gPower = 2 := by
@@ -529,7 +536,9 @@ theorem catEars_mem_disGraphs (f : Fin nf) : catEars f ∈ disGraphs nf 0 := by
       intro v hv; fin_cases v
       · simp at hv
       · exact ⟨1, f, rfl, .refl⟩
-      · exact ⟨2, f, rfl, .refl⟩ }
+      · exact ⟨2, f, rfl, .refl⟩
+    no_target_leg := CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK] at hv }
 
 /-- **[RG.ex1]** The cat's-ears graph has no region: on the left of the cut both legs of the
 current vertex attach to `A ∋ target`, and both are quark-like. -/
