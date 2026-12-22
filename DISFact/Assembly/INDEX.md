@@ -1788,6 +1788,31 @@ R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_approxTerm_lsub_eight | UVCancelVerte
 R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_propMom_eight | UVCancelVertexLeftZeroQ.lean:175 | Antiquark graph
 R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_lsub_eight_plus_approx0 | UVCancelVertexLeftZeroQ.lean:201 | Antiquark graph
 R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_sqD_eight | UVCancelVertexLeftZeroQ.lean:215 | Antiquark graph
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_bfsFrom | UVCancelVertexRightRouting.lean:22 | The search on `vertexRight f` agrees with the one on the `f`-free copy `verte...
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_treePath | UVCancelVertexRightRouting.lean:32 | Tree paths [GE.7q.h23] read the graph only through its vertex type
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_treeCoeff | UVCancelVertexRightRouting.lean:42 | Tree-flow coefficients [GE.7q.h27] on `vertexRight f` are the `f`-free ones
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_rootInit | UVCancelVertexRightRouting.lean:49 | The root test does not see the flavour
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_atTarget | UVCancelVertexRightRouting.lean:54 | The target-line test does not see the flavour
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_hasCutWilson | UVCancelVertexRightRouting.lean:59 | `vertexRight` has no cut Wilson line
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_up | UVCancelVertexRightRouting.lean:65 | The spanning tree [GE.7c] of `vertexRight f` is the `f`-free one
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ0_chords | UVCancelVertexRightRouting.lean:74 | Chords of the `f`-free copy, by evaluation
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_chords | UVCancelVertexRightRouting.lean:80 | (i) The chords of `vertexRight` [GE.7e] are the half-edges `1` (line `0`–`2`)...
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_qUp | UVCancelVertexRightRouting.lean:86 | The `q` search tree [GE.7c'] of `vertexRight f` is the `f`-free one
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_qSource | UVCancelVertexRightRouting.lean:92 | The `q` sources [GE.5] of `vertexRight f` are the `f`-free ones
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ_qCoeff | UVCancelVertexRightRouting.lean:98 | The candidate `q` coefficients [GE.7m] of `vertexRight f` are the `f`-free ones
+R.15a.3.p3.h5zz35 | DISFact.GE.vertexRightQ0_qCoeff_sub | UVCancelVertexRightRouting.lean:106 | Avoiding a nonempty part of `{0, 3}` gives `q`'s path `1`–`4`–`2` (with nothi...
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ0_qChecks | UVCancelVertexRightRouting.lean:120 | The `q` checks of [GE.7o] on `vertexRight` avoiding `{0, 3}`, on the `f`-free...
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ_isDIS | UVCancelVertexRightRouting.lean:128 | `vertexRight` is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ_regionUnion_subset | UVCancelVertexRightRouting.lean:140 | The collinear vertices of `vertexRight` lie in `{0, 3}` ([RG.D8])
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ_loops | UVCancelVertexRightRouting.lean:179 | `vertexRight` has two loops
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ_hlen | UVCancelVertexRightRouting.lean:183 | The chord count of `vertexRight` is its loop number
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ_checks | UVCancelVertexRightRouting.lean:189 | (ii) The routing checks [GE.7o] pass on `vertexRight` for every avoided set `...
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ_coord | UVCancelVertexRightRouting.lean:206 | The canonical coordinates [GE.7n] of `vertexRight` are the chords
+R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ_routing | UVCancelVertexRightRouting.lean:217 | The routing [GE.7] of `vertexRight` is the canonical one
+R.15a.3.p3.h5zz37 | DISFact.GE.vertexRightQ_cutReps | UVCancelVertexRightRouting.lean:233 | The only cut line of `vertexRight` is `1`–`4` (representative `5`)
+R.15a.3.p3.h5zz37 | DISFact.GE.vertexRightQ_loopCoeff_five | UVCancelVertexRightRouting.lean:240 | In a routing with loop `0`'s coordinate on the target line `0`–`2`, the cut l...
+R.15a.3.p3.h5zz37 | DISFact.GE.vertexRightQ_solveLoops | UVCancelVertexRightRouting.lean:257 | (iii) The cut solve on `vertexRight` [GE.E14g]
+R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexRightQ_targetVertex | UVCancelVertexRightRouting.lean:288 | Inflow loops of target plus vertex on `vertexRightQ a f` (mirror of `inflowLo...
 R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B85) for flavor `f`
 R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B85)
 R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
