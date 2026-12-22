@@ -1,5 +1,6 @@
 import DISFact.DimReg.SplitLebesgue
 import DISFact.DimReg.RadialProduct
+import DISFact.DimReg.WilsonProof
 
 /-!
 # P0a.4: agreement with Lebesgue integration (abstract rungs)
@@ -193,6 +194,121 @@ theorem radialDimReg_eq_lebesgue_of_strip (r m : ℕ) (hm : 1 ≤ m) {f : DRInte
       (by rw [hre]; exact hσ₂)
   exact radialDimReg_eq_lebesgue_of_good r m hm hst hadm hδ hIR hUV
     (hp Metric.isOpen_ball.measurableSet) (hp Metric.isOpen_ball.measurableSet.compl) hint
+
+/-- **[P0a.4.5a] Lists of measurable factors.** A product over a list of jointly measurable
+factors is jointly measurable. -/
+theorem measurable_list_prod_uncurry {r : ℕ} {ι : Type*} (l : List ι)
+    (F : ι → EuclideanSpace ℝ (Fin r) → ℝ → ℂ)
+    (hF : ∀ t ∈ l, Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => F t x.1 x.2) :
+    Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => (l.map fun t => F t x.1 x.2).prod := by
+  induction l with
+  | nil => simpa using measurable_const
+  | cons a l ih =>
+    simp only [List.map_cons, List.prod_cons]
+    exact (hF a List.mem_cons_self).mul
+      (ih fun t ht => hF t (List.mem_cons_of_mem _ ht))
+
+/-- **[P0a.4.5b] Generators are jointly measurable.** -/
+theorem measurable_uncurry_of_mem_wilsonGen {r : ℕ} {f : DRIntegrand r} (hf : f ∈ wilsonGen r) :
+    Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => f x.1 x.2 := by
+  obtain ⟨c, p, -, hg⟩ := hf
+  have hT : ∀ g : DRIntegrand r, (Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => g x.1 x.2) →
+      Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => translate (rescale g c) p x.1 x.2 := by
+    intro g hg
+    have hm : Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => (c • (x.1 + p), c * x.2) :=
+      ((measurable_fst.add_const p).const_smul c).prodMk (measurable_snd.const_mul c)
+    exact hg.comp hm
+  rcases hg with rfl | ⟨l, ⟨-, rfl⟩ | ⟨l', -, rfl⟩⟩
+  · refine hT _ ?_
+    simp only [gaussian]
+    fun_prop
+  · refine hT _ ?_
+    refine measurable_list_prod_uncurry l (fun t => propagatorIntegrand r t.1 t.2.1 t.2.2)
+      fun t _ => ?_
+    simp only [propagatorIntegrand]
+    exact (Complex.measurable_ofReal.comp (by fun_prop)).pow_const _
+  · refine hT _ ?_
+    refine measurable_list_prod_uncurry l' (fun t => propagatorIntegrandC r t.1 t.2.1 t.2.2)
+      fun t _ => ?_
+    simp only [propagatorIntegrandC]
+    exact ((Complex.measurable_ofReal.comp (by fun_prop)).add_const _).pow_const _
+
+/-- **[P0a.4.5c] Admissible integrands are jointly measurable** (span induction from
+[P0a.4.5b]). -/
+theorem measurable_uncurry_of_mem_admissible {r : ℕ} {f : DRIntegrand r}
+    (hf : f ∈ radialDimReg.admissible r) :
+    Measurable fun x : EuclideanSpace ℝ (Fin r) × ℝ => f x.1 x.2 := by
+  rw [radialDimReg_admissible_eq] at hf
+  induction hf using Submodule.span_induction with
+  | mem g hg => exact measurable_uncurry_of_mem_wilsonGen hg
+  | zero => exact measurable_const
+  | add g h _ _ hg hh => exact hg.add hh
+  | smul a g _ hg => exact hg.const_mul a
+
+/-- **[P0a.4.3'] [P0a.4.3] for admissible integrands.** -/
+theorem integrableOn_weightedLift_of_mem_admissible {r m : ℕ} (hm : 1 ≤ m) {f : DRIntegrand r}
+    (hf : f ∈ radialDimReg.admissible r)
+    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
+      f x.1 ‖x.2‖) :
+    IntegrableOn (weightedLift r f ((r + m : ℕ) : ℂ)) (univ ×ˢ Ioi 0) :=
+  integrableOn_weightedLift_natCast hm
+    (measurable_uncurry_of_mem_admissible hf).aestronglyMeasurable hint
+
+/-- **[P0a.4.8a] A continued piece is meromorphic on the continuation region.** If `G` continues
+the piece over `A` from an open `H`, the literal piece integral is meromorphic at every point of
+`H`. -/
+theorem meromorphicAt_pieceIntegral_of_continues {r : ℕ} {f : DRIntegrand r}
+    {A : Set (EuclideanSpace ℝ (Fin r))} {H : Set ℂ} (hH : IsOpen H) {G : ℂ → ℂ}
+    (hG : ContinuesPiece r f A H G) {z : ℂ} (hz : z ∈ H) :
+    MeromorphicAt (pieceIntegral r f A) z := by
+  refine (hG.1 z (mem_univ z)).congr ?_
+  have h2 := hG.2
+  rw [Filter.Eventually, mem_codiscreteWithin] at h2
+  have h3 := Filter.disjoint_principal_right.mp (h2 z hz)
+  filter_upwards [h3, mem_nhdsWithin_of_mem_nhds (hH.mem_nhds hz)] with y h1 hy
+  by_contra hne
+  exact h1 ⟨hy, fun hS => hne hS.2⟩
+
+/-- **[P0a.4.8b] [P0a.4g] from strip integrability and continuation regions.** Let `R₀` be a stable
+radius, the profiles radially admissible, and the weighted lift integrable on `ℝʳ × (0, ∞)` at
+`σ₁ < r + m < σ₂`. Suppose the ball piece at `R₀` is continued from a right half-plane
+`Re s > σ_IR` with `σ_IR < σ₂`, and the outer piece from a left half-plane `Re s < σ_UV` with
+`σ_UV > σ₁`. If the lift to `ℝʳ × ℝᵐ` is integrable, the regulated value in dimension `r + m`
+is the Lebesgue integral. -/
+theorem radialDimReg_eq_lebesgue_of_continues (r m : ℕ) (hm : 1 ≤ m) {f : DRIntegrand r}
+    {R₀ : ℝ} (hst : StableRadius r f R₀) (hadm : ∀ v, Nonempty (RadialAdmissible (f v)))
+    {σ₁ σ₂ σIR σUV : ℝ} (hσ₁ : σ₁ < ((r + m : ℕ) : ℝ)) (hσ₂ : ((r + m : ℕ) : ℝ) < σ₂)
+    (hIRσ : σIR < σ₂) (hUVσ : σ₁ < σUV) {G₁ G₂ : ℂ → ℂ}
+    (hG₁ : ContinuesPiece r f (Metric.ball 0 R₀) (rightHalf σIR) G₁)
+    (hG₂ : ContinuesPiece r f (Metric.ball 0 R₀)ᶜ (leftHalf σUV) G₂)
+    (h₁ : IntegrableOn (weightedLift r f σ₁) (univ ×ˢ Ioi 0))
+    (h₂ : IntegrableOn (weightedLift r f σ₂) (univ ×ˢ Ioi 0))
+    (hint : Integrable fun x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m) =>
+      f x.1 ‖x.2‖) :
+    radialDimReg.integral ((r + m : ℕ) : ℂ) r f =
+      ∫ x : EuclideanSpace ℝ (Fin r) × EuclideanSpace ℝ (Fin m), f x.1 ‖x.2‖ := by
+  set δ := min (((r + m : ℕ) : ℝ) - σ₁) (σ₂ - ((r + m : ℕ) : ℝ))
+  have hδ : 0 < δ := lt_min (by linarith) (by linarith)
+  have hδ₁ : δ ≤ ((r + m : ℕ) : ℝ) - σ₁ := min_le_left _ _
+  have hδ₂ : δ ≤ σ₂ - ((r + m : ℕ) : ℝ) := min_le_right _ _
+  have hp : ∀ {A : Set (EuclideanSpace ℝ (Fin r))}, MeasurableSet A → ∀ z : ℂ,
+      σ₁ < z.re → z.re < σ₂ → MeromorphicAt (pieceIntegral r f A) z := fun hA z hz₁ hz₂ =>
+    (analyticAt_pieceIntegral_of_weighted hadm hA
+      (h₁.mono_set (prod_mono (subset_univ _) le_rfl))
+      (h₂.mono_set (prod_mono (subset_univ _) le_rfl)) hz₁ hz₂).meromorphicAt
+  refine radialDimReg_eq_lebesgue_of_strip r m hm hst hadm hδ ?_ ?_ hσ₁ hσ₂ h₁ h₂ hint
+  · intro z hz
+    change ((r + m : ℕ) : ℝ) - δ < z.re at hz
+    rcases lt_or_ge z.re σ₂ with h | h
+    · exact hp Metric.isOpen_ball.measurableSet z (by linarith) h
+    · exact meromorphicAt_pieceIntegral_of_continues (isOpen_rightHalf σIR) hG₁
+        (show σIR < z.re by linarith)
+  · intro z hz
+    change z.re < ((r + m : ℕ) : ℝ) + δ at hz
+    rcases lt_or_ge σ₁ z.re with h | h
+    · exact hp Metric.isOpen_ball.measurableSet.compl z h (by linarith)
+    · exact meromorphicAt_pieceIntegral_of_continues (isOpen_leftHalf σUV) hG₂
+        (show z.re < σUV by linarith)
 
 end DR
 
