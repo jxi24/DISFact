@@ -251,7 +251,10 @@ theorem antiCtCurrentLeft_mem_disGraphs (f : Fin nf) : antiCtCurrentLeft f ∈ d
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     ctCurrentLeft_mem_disGraphs f : (ctCurrentLeft f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  refine ⟨{ h.1 with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.1.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl
@@ -274,7 +277,10 @@ theorem antiCtCurrentRight_mem_disGraphs (f : Fin nf) : antiCtCurrentRight f ∈
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   have h := (by simpa only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] using
     ctCurrentRight_mem_disGraphs f : (ctCurrentRight f).IsDIS ∧ _)
-  refine ⟨{ h.1 with wf := ?_, cut_ok := ?_ }, h.2⟩
+  refine ⟨{ h.1 with
+    wf := ?_
+    cut_ok := ?_
+    no_target_leg := fun X hX => h.1.no_target_leg X ⟨hX.1, hX.2, hX.3, hX.4⟩ }, h.2⟩
   · exact {
       no_external := by intro i; fin_cases i <;> simp
       dual := by intro i; fin_cases i <;> rfl

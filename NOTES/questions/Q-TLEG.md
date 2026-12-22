@@ -9,3 +9,5 @@
   - Removed: collinear insertions, self-energies and `ctQuark` on a target leg, target self-interactions.
   - Consequences: B90 (A) and B92 superseded (empty class); B94 items 3, 5, 6, 8 and Q-PDF-self settled; B94 item 1 shrinks to
     several `eikonalG` gluons. H1–H5 texts unchanged.
+  - Implemented 2026-12-22 (branch `claude-tleg-rule`): [G.20c] `NoTargetLegCorrection`, field `no_target_leg` of `IsDIS` and `IsPDF`; the old clauses
+    of `IsDIS` are its parent [G.20d] `IsDISBase`. [R.15a.3.p2]/[p3] restated: `NOTES/design-target-legs.md` §3.

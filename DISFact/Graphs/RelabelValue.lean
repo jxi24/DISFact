@@ -63,7 +63,8 @@ theorem NoTargetLegCorrection.relabel {Γ : CutGraph nf} (H : Γ.NoTargetLegCorr
   refine H (X.map σV.symm.toEmbedding) ⟨fun v hv => ?_, ?_, ?_, fun h h' hh hh' => ?_⟩
   · simpa [LegVertexOK, CutGraph.relabel] using hX.vertex_ok (σV v) ((hmem v).1 hv)
   · obtain ⟨r, hr, hc⟩ := hX.connected
-    refine ⟨σV.symm r, (hmem _).2 (by simpa using hr), fun v hv => ?_⟩
+    refine ⟨σV.symm r, (hmem _).2 (by
+      rw [show σV (σV.symm r) = r from σV.apply_symm_apply r]; exact hr), fun v hv => ?_⟩
     have step : ∀ a b : Fin Γ.g.nV, (a ∈ X ∧ b ∈ X ∧ ∃ h : Fin Γ.g.nH,
         σV (Γ.g.vtx (σH.symm h)) = a ∧
           σV (Γ.g.vtx (σH.symm (σH (Γ.g.pair (σH.symm h))))) = b) →
@@ -72,9 +73,13 @@ theorem NoTargetLegCorrection.relabel {Γ : CutGraph nf} (H : Γ.NoTargetLegCorr
       rintro a b ⟨ha, hb, h, h1, h2⟩
       exact ⟨(hmem _).2 (by simpa using ha), (hmem _).2 (by simpa using hb), σH.symm h,
         (Equiv.eq_symm_apply σV).2 h1, (Equiv.eq_symm_apply σV).2 (by simpa using h2)⟩
-    have := Relation.ReflTransGen.lift (p := fun a b => a ∈ X.map σV.symm.toEmbedding ∧
-      b ∈ X.map σV.symm.toEmbedding ∧ ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b)
-      σV.symm step (hc (σV v) ((hmem v).1 hv))
+    have h0 : Relation.ReflTransGen (fun a b : Fin Γ.g.nV => a ∈ X ∧ b ∈ X ∧ ∃ h : Fin Γ.g.nH,
+        σV (Γ.g.vtx (σH.symm h)) = a ∧
+          σV (Γ.g.vtx (σH.symm (σH (Γ.g.pair (σH.symm h))))) = b) (σV v) r :=
+      hc (σV v) ((hmem v).1 hv)
+    have : Relation.ReflTransGen (fun a b => a ∈ X.map σV.symm.toEmbedding ∧
+        b ∈ X.map σV.symm.toEmbedding ∧ ∃ h, Γ.g.vtx h = a ∧ Γ.g.vtx (Γ.g.pair h) = b)
+        (σV.symm (σV v)) (σV.symm r) := h0.lift σV.symm step
     simpa only [Equiv.symm_apply_apply] using this
   · obtain ⟨h, h1, h2⟩ := hX.target_line
     exact ⟨σH.symm h, (hmem _).2 h1, by simpa [CutGraph.relabel] using h2⟩

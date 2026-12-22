@@ -166,6 +166,41 @@ Runs (about 60 tool calls each; rough, from the plan in `design-p4-k2.md` §6):
 | [R.15a.3.p2]/[p3]: vertex `uvSub` against `ctCurrent` | 3–5 | | leg self-energy half of [R.15a.3.p3] | 2–4 |
 | **Total** | **5–9** | | **Total** | **8–15** |
 
+## 3. Restated [R.15a.3.p2] and [R.15a.3.p3] (B95 (A), Q-TLEG)
+
+Names in `Assembly/Factorize.lean`; both are (TODO) at `gPower = 2`, proved at `gPower ≤ 1` ([R.15a.3.p2n]). [R.15a.3] is unchanged and follows from their sum.
+The graphs are the `Keep` graphs, split by [R.15a.3.struck] `StruckClass`: *every target leg ends at a vertex `.current f`*.
+
+| | Class at k = 2 | Old statement | New statement |
+|---|---|---|---|
+| [R.15a.3.p2] `tendsto_sum_vertexClass_remainderUVValueD` | complement: vertex, interference, rung, K-gluon, `ctCurrent` graphs | counterterm graphs alone sum to 0 near `ε = 0` | the sum tends to 0 |
+| [R.15a.3.p3] `tendsto_sum_struckClass_remainderUVValueD` | struck-line self-energy (all cuts), cut-line `ctQuark` | graphs without counterterm vertex: the sum tends to 0 | the sum tends to 0 |
+
+Both are limits, not identities near `ε = 0`: a `uvSub` equals its counterterm only up to `O(ε)`.
+
+**Values** ([P]; units of §1, `B` = Born, `T₀` = approximator of the region `{target}`; per side, summed over labellings):
+
+| Graph | UV value [R.15a.d1] |
+|---|---|
+| `ctCurrent` (whole graph, [R.15a.d1b]) | `+δ₁ (B − T₀B)` |
+| virtual vertex, `uvSub` of `V − T₀V` | `−δ₂ (B − T₀B) + o(1)` |
+| virtual vertex, `uvSub` of `−T₁V + T₀T₁V` | 0: same coefficient `A₀`, pointwise (B65 (n), PR #167) |
+| interference, rung, K-gluon graphs, struck real cut | 0: no [GE.19a] entry |
+| cut-line `ctQuark` | now 0 ([GE.E27b]); after B94 item 2: `−½ δ₂ (B − T₀B)` |
+| virtual struck cut | now 0 ([GE.E27b]); after B93 (A): `+½ δ₂ (B − T₀B) + o(1)` |
+
+**Check.**
+- Signs and sizes: §1a (vertex `−δ₂`, `ctCurrent` `+δ₂` per side; struck line `+½δ₂` against `−½δ₂` per side). `δ₁ = δ₂` by `ct_ward`; `se_finite` fixes `δ₂ = −a/ε`.
+- Finite part: [R.15a.3.h10] gives `(4π)^ε Γ(1+ε)/ε · (A_ε − ε A₀′)`. Against `S_ε/ε`, `Γ(1+ε)Γ(1−ε) = 1 + O(ε²)` and `A_ε − ε A₀′ = A₀ + O(ε²)`,
+  so the difference from the MS-bar counterterm is `O(ε)`: the limit is 0 with no finite rest.
+- Regions: `ctCurrent` has only `{target}`. The vertex graph also has `{target, qqg}`, whose two terms cancel inside the graph.
+- The old p2 is false under the rule: it leaves `2δ₁ (B − T₀B)`. The old p3 is false too: it leaves `−2δ₂ (B − T₀B)`.
+- [R.15a.3.p3] is true before and after the change of branch `claude-tleg-struck`, provided both evaluator changes come together (B95).
+- `Keep` complement [R.15a.3.E]: the same vertex/`ctCurrent` cancellation with four target legs; statement unchanged.
+
+**Proof plan.** p2: [R.15a.3.p2h], [p2i] and the regrouping [p2f.h29] (now four `ctCurrent` classes) for the counterterm side; B62 h4–h9 with the vertex
+only for the `uvSub` side, where the Ward partner `S` is replaced by the explicit coefficient `∫dl⁺ A₀^V = +½B` against `δ₁`. p3: wait for the values of the other branch.
+
 ## Comparison (not decided here)
 | | Keep the graphs | Full-blob rule |
 |---|---|---|
