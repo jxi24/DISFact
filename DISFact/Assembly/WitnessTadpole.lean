@@ -100,7 +100,8 @@ theorem uvBarInput_eq_zero_of_preIntegrandD (t : Term Γ)
     (h0 : ∀ H η d, preIntegrandD t H η d = 0) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) :
     uvBarInput t u ℓ = fun _ _ => 0 := by
   funext ε tt
-  simp only [uvBarInput, h0, mul_zero, LF.minusValue_zero]
+  simp only [uvBarInput, uvBarShell, uvBarPoint, h0, mul_zero, LF.minusValue_zero,
+    intervalIntegral.integral_zero, sub_zero]
   exact limUnder_zero_fun _
 
 /-- **[P5.V.d2]** The ray input [GE.E30] vanishes with the four-dimensional pre-integrand. -/
