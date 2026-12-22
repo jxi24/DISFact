@@ -1,4 +1,5 @@
 import DISFact.Assembly.UVCatEarsRelabel
+import DISFact.Assembly.UVCancelCatEars
 
 /-!
 # [R.15a.3.E.h2o8]–[R.15a.3.E.h2o13] One cut line and free (uncut) loops
@@ -195,6 +196,61 @@ theorem integral_termEvalDAt_eq_oneCut_free (k : Kin nf) (R R' : MomentumRouting
     rw [termEvalDAt_base_of_oneCut_free k R c j0 hs hc ha hv,
       termEvalDAt_base_of_oneCut_free k R' c j0 hs' hc ha' hv', hcf, hG ℓ ℓ' h]
 
+/-! ### No cut line (the target legs carry the cut): all loops free -/
+
+/-- **[R.15a.3.E.h2o15a] Loop momenta with all minus components free.** -/
+noncomputable def freeAll (ℓ : LoopMomenta Γ) (m : Fin Γ.g.loops → ℝ) : FullLoop Γ :=
+  fun j => ⟨(ℓ j).1, m j, (ℓ j).2⟩
+
+/-- **[R.15a.3.E.h2o15] Value at fixed light-front variables of a base term without cut lines**
+[GE.E29] (the counterterm cat's ears `catEars…FG`, whose cut runs through the target legs only):
+the cut Jacobian is `1`, every loop is free, and without virtual free loops the minus components
+are integrated by Lebesgue. -/
+theorem termEvalDAt_base_of_noCut (k : Kin nf) (R : MomentumRouting Γ)
+    (hc : cutReps (Γ := Γ) = []) (hv : ∀ j, virtFree (Term.base k R) j = false)
+    (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) :
+    termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
+      ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+        ∫ m : Fin Γ.g.loops → ℝ,
+          preIntegrandD (Term.base k R) ⟨0, freeAll ℓ m, 0, true⟩ η (4 - 2 * ε) := by
+  haveI : IsEmpty (Fin (cutReps (Γ := Γ)).length) := by rw [hc, List.length_nil]; infer_instance
+  have hs : solveLoops (Term.base k R) = [] := by simp [solveLoops, hc]
+  have hcl : ∀ j, cutLoop (Term.base k R) j = false := fun j => by simp [cutLoop, hs]
+  have hJ : cutJac (Term.base k R) ℓ = 1 := by
+    simp [cutJac, Matrix.det_isEmpty]
+  rw [termEvalDAt_of_virtFree _ _ _ _ _ _ _ hv, hJ]
+  simp only [hardMap_of_none (Term.base k R) rfl, Bool.false_eq_true, ite_false, mul_one,
+    Complex.ofReal_one, one_mul]
+  congr 1
+  let e : FreeLoop (Term.base k R) ≃ Fin Γ.g.loops := Equiv.subtypeUnivEquiv hcl
+  have hmp := volume_preserving_arrowCongr' e (MeasurableEquiv.refl ℝ)
+    (MeasurePreserving.id volume)
+  refine (integral_congr_ae (ae_of_all _ fun m => ?_)).trans
+    (hmp.integral_comp' (fun m : Fin Γ.g.loops → ℝ =>
+      preIntegrandD (Term.base k R) ⟨0, freeAll ℓ m, 0, true⟩ η (4 - 2 * ε)))
+  congr 2
+  funext j
+  simp only [assembleD, freeAll, hcl j, Bool.false_eq_true, dite_false]
+  rfl
+
+/-- **[R.15a.3.E.h2o16] Routing independence of the integral of [GE.E29] without cut lines**
+([R.15a.3.E.h2o7] after [R.15a.3.E.h2o15]). -/
+theorem integral_termEvalDAt_eq_noCut (k : Kin nf) (R R' : MomentumRouting Γ)
+    (hc : cutReps (Γ := Γ) = [])
+    (hv : ∀ j, virtFree (Term.base k R) j = false) (hv' : ∀ j, virtFree (Term.base k R') j = false)
+    (cl cl' : Fin Γ.g.loops → Fin Γ.g.nH)
+    (hC : |(Matrix.of fun i j => (R.loopCoeff (cl i) j : ℝ)).det| = 1)
+    (hC' : |(Matrix.of fun i j => (R'.loopCoeff (cl' i) j : ℝ)).det| = 1) (η : ℝ) (ε : ℂ)
+    (hG : ∀ ℓ ℓ' : LoopMomenta Γ, (∀ i, lfMom R k.q (cl i) ℓ = lfMom R' k.q (cl' i) ℓ') →
+      ∫ m : Fin Γ.g.loops → ℝ, preIntegrandD (Term.base k R) ⟨0, freeAll ℓ m, 0, true⟩ η
+          (4 - 2 * ε) =
+      ∫ m : Fin Γ.g.loops → ℝ, preIntegrandD (Term.base k R') ⟨0, freeAll ℓ' m, 0, true⟩ η
+          (4 - 2 * ε)) :
+    ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
+      ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
+  integral_eq_of_lfMom_eq_unimodular R R' k.q cl cl' hC hC' _ _ fun ℓ ℓ' h => by
+    rw [termEvalDAt_base_of_noCut k R hc hv, termEvalDAt_base_of_noCut k R' hc hv', hG ℓ ℓ' h]
+
 end FreeLoop
 
 section Relabel
@@ -234,6 +290,44 @@ theorem termEvalDAt_unrelabel_oneCut_free (k : Kin nf) (R : MomentumRouting (Γ.
   rw [hA']
   rfl
 
+/-- **[R.15a.3.E.h2o17] Relabel transport of [GE.E29] without cut lines**: once the pre-integrand
+transports at fixed loop momenta, [GE.E29] of the relabelled base term equals that of the
+pulled-back routing. -/
+theorem termEvalDAt_unrelabel_noCut (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (hc : cutReps (Γ := Γ) = [])
+    (hv : ∀ j, virtFree (Term.base k R) j = false)
+    (hv' : ∀ j, virtFree (Term.base k R.unrelabel) j = false)
+    (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ)
+    (hpre : ∀ L : FullLoop Γ,
+      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
+      preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε)) :
+    termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
+      termEvalDAt (Term.base k R.unrelabel) false 0 0 ℓ η ε := by
+  have hc' : cutReps (Γ := Γ.relabel σV σH) = [] := by
+    have e := cutReps_relabel_perm (Γ := Γ) (σV := σV) (σH := σH)
+    rw [hc] at e
+    exact List.Perm.eq_nil e
+  rw [termEvalDAt_base_of_noCut k R hc' hv ℓ η ε, termEvalDAt_base_of_noCut k R.unrelabel hc hv' ℓ η ε]
+  refine congrArg₂ (· * ·) ?_ (integral_congr_ae (ae_of_all _ fun m => ?_))
+  · rfl
+  exact hpre _
+
 end Relabel
 
 end DISFact.GE
+
+namespace DISFact
+
+/-- **[R.15a.3.E.h2o18] The counterterm cat's ears with the cut through the target legs have no
+cut lines** [GE.E14f], so [R.15a.3.E.h2o15]–[R.15a.3.E.h2o17] apply to them. -/
+theorem cutReps_catEarsCtFG {nf : ℕ} (f g : Fin nf) :
+    GE.cutReps (Γ := catEarsCtCurrentLeftFG f g) = [] ∧
+      GE.cutReps (Γ := catEarsCtCurrentRightFG f g) = [] ∧
+      GE.cutReps (Γ := catEarsCtQuarkLeftFG f g) = [] ∧
+      GE.cutReps (Γ := catEarsCtQuarkLeft'FG f g) = [] ∧
+      GE.cutReps (Γ := catEarsCtQuarkRightFG f g) = [] ∧
+      GE.cutReps (Γ := catEarsCtQuarkRight'FG f g) = [] := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [GE.cutReps, GE.Canon.isCut, List.filter_eq_nil_iff, Fin.forall_fin_succ]
+
+end DISFact
