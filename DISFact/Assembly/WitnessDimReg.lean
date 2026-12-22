@@ -1,3 +1,4 @@
+import DISFact.Assembly.BornVariables
 import DISFact.Assembly.StruckZero
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.DimRegTreeLimit
@@ -940,6 +941,43 @@ theorem tendsto_regulator_born (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0) (t : T
   · simp only [he]
     exact tendsto_const_nhds
 
+/-- **[P5.V.d1] The two 4-d evaluators have the same integral on a Born term of the witness**
+(B99 (A)): the values [GE.E15p] in `(ℓ⁺, ℓ_T)` and [GE.14] in `(ℓ⁻, ℓ_T)`, by [R.15c.1.m16]. This is the
+hypothesis `hcv` of [R.15c.1.h87]. -/
+private theorem born_change_variables (hD : Γ.IsDIS) (horder : Γ.g.gPower = 0)
+    (t : Term Γ) (f : Fin nf) {vT : Fin Γ.g.nV} (hvT : Γ.g.kind vT = .target)
+    (hlegs : (targetFactorEdges t vT).map
+      (fun e => (Γ.g.field e, Γ.side (Γ.g.vtx (Γ.g.pair e)))) =
+        [(.quark f, true), (.antiquark f, false)])
+    (hpdf : t.kin.pdf = none) (huv : t.uvSub = []) (hct : t.pdfCt = none)
+    (hhas : hasCt (Γ := Γ) = false) (hos : onShellInsertion t = false)
+    (hqT : t.kin.q.perp = 0) :
+    Integrable (fun ℓ => limUnder (𝓝[>] (0 : ℝ)) fun η => termEvalPlusAt t ℓ η) →
+      Integrable (termEval t) ∧ ∫ ℓ, termEval t ℓ =
+        ∫ ℓ, limUnder (𝓝[>] (0 : ℝ)) fun η => termEvalPlusAt t ℓ η := by
+  obtain ⟨_, _, c, j₀, _, _, _, _, _, _, _, _, _, _, _, _, _, hloop, hreps, ha, heik, _⟩ :=
+    born_witness_cut_data hD horder t f hvT hlegs
+  obtain ⟨hi, hI⟩ := integrable_termEvalPlusAt_iff t c j₀ hloop hreps ha heik hqT 0
+  have hP : (fun ℓ => limUnder (𝓝[>] (0 : ℝ)) fun η => termEvalPlusAt t ℓ η) =
+      fun ℓ => termEvalPlusAt t ℓ 0 := by
+    funext ℓ
+    have he : (fun η => termEvalPlusAt t ℓ η) = fun _ => termEvalPlusAt t ℓ 0 := by
+      funext η
+      simp only [termEvalPlusAt, preIntegrand_eta_indep_of_order_zero hD horder t _ η 0]
+    rw [he]
+    exact tendsto_const_nhds.limUnder_eq
+  have hE : termEval t = fun ℓ => termEvalAt t ℓ 0 := by
+    funext ℓ
+    have he : (fun η => termEvalAt t ℓ η) = fun _ => termEvalAt t ℓ 0 := by
+      funext η
+      simp only [termEvalAt, preIntegrand_eta_indep_of_order_zero hD horder t _ η 0]
+    simp only [termEval, hct, hpdf, hhas, hos, huv, Option.isSome_none, Bool.or_false,
+      Bool.false_eq_true, if_false, List.map_nil, List.sum_nil, sub_zero]
+    rw [he]
+    exact tendsto_const_nhds.limUnder_eq
+  rw [hP, hE]
+  exact fun h => ⟨hi.mp h, hI.symm⟩
+
 /-- **[P5.V.d1]** There are no on-shell insertions at Born order, since every line either
 touches the target or crosses the cut. -/
 private theorem onShellInsertion_eq_false_of_order_zero (hD : Γ.IsDIS)
@@ -1620,7 +1658,7 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
   · cases hR : GE.routing (⟨G, s⟩ : CutGraph th.nf) with
     | none => simp [regionRemainderExpr_eq_zero_of_routing_none ren.ct _ i x Q μr hR] at ht
     | some R =>
-      obtain ⟨_, hkin, _, _⟩ := regionRemainderExpr_support_fields th ren.ct _ _ i x Q μr hR t ht
+      obtain ⟨_, hkin, huvS, hpct⟩ := regionRemainderExpr_support_fields th ren.ct _ _ i x Q μr hR t ht
       have hpdf : t.kin.pdf = none := by rw [hkin]; rfl
       have hborn := horder.trans hk0
       have hlow := horder ▸ hk
@@ -1645,9 +1683,9 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
       have htree := GE.hardShape_eq_tree_of_mem_disGraphs hk hΓmem hbub R
       have huv := uvSubsOf_eq_nil_of_lowOrder hk hΓmem R
       have hb_exact (hp : t.pairProj = []) (ℓ η) :
-          GE.termEvalDAt t false 0 0 ℓ η 0 = GE.termEvalAt t ℓ η := by
+          GE.termEvalDAt t false 0 0 ℓ η 0 = GE.termEvalPlusAt t ℓ η := by
         obtain ⟨_, hchains⟩ := GE.openChains_of_lowOrder hD (horder ▸ hk) hbub t hp hpdf
-        exact termEvalDAt_zero_eq_termEvalAt t
+        exact termEvalDAt_zero_eq_termEvalPlusAt t
           (GE.preIntegrandD_four_eq_of_openChains hD (horder ▸ hk) hbub t hpdf hp hchains) ℓ η
       let hs := (GE.openChain t).getD []
       let J : Finset (Bool × ℕ) :=
@@ -1671,7 +1709,7 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
         exact Finset.sum_congr rfl fun j _ => by ring
       obtain ⟨hF, hb_proj⟩ : (∀ j ∈ J, Integrable (F j)) ∧
           (t.pairProj ≠ [] →
-            ∀ ℓ η, GE.termEvalDAt t false 0 0 ℓ η 0 = GE.termEvalAt t ℓ η) := by
+            ∀ ℓ η, GE.termEvalDAt t false 0 0 ℓ η 0 = GE.termEvalPlusAt t ℓ η) := by
         rcases regionRemainderExpr_pairProj_lowOrder th ren.ct _ hD (horder ▸ hk)
             i x Q μr hR ht with hbase | ⟨r, hL, hR', hpair, hl, hr⟩
         · have htbase : t =
@@ -1856,7 +1894,7 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
             refine (hInt.const_mul (((2 * Real.pi : ℂ) ^ (4 * G.loops))⁻¹)).congr (ae_of_all _ fun ℓ => ?_)
             simp only [F, piece, hn, ite_false, (hkine ℓ).2.2.2.1, Complex.ofReal_one, mul_one]
           · intro _ ℓ η
-            refine termEvalDAt_zero_eq_termEvalAt t (fun L η => ?_) ℓ η
+            refine termEvalDAt_zero_eq_termEvalPlusAt t (fun L η => ?_) ℓ η
             have hta' : G.kind (G.vtx a) = .target := hta ▸ (hvT vT).mpr rfl
             have htb' : G.kind (G.vtx b) = .target := htb ▸ (hvT vT).mpr rfl
             have hnp : a ≠ G.pair b := fun he => hD.wf.no_target_selfloop b htb' (he ▸ hta')
@@ -1894,12 +1932,14 @@ theorem dimRegContinuity_spacelikeWitness_lowOrder_of_forwardGraph
                   -a * (p * (c * x * (u * w))) + b * (p * (c * x * (v * w))) =
                     p * (c * x * (-a * (u * w) + b * (v * w))) := by ring
               exact hscalar _ _ _ _ _ _ _ _
-      have hb : ∀ ℓ η, GE.termEvalDAt t false 0 0 ℓ η 0 = GE.termEvalAt t ℓ η := by
+      have hb : ∀ ℓ η, GE.termEvalDAt t false 0 0 ℓ η 0 = GE.termEvalPlusAt t ℓ η := by
         by_cases hp : t.pairProj = []
         · exact hb_exact hp
         · exact hb_proj hp
+      have hcv := GE.born_change_variables hD hborn t f ((hvT vT).mpr rfl) hlegs hpdf
+        (huvS.trans huv) hpct hhas hos (by rw [hkin]; rfl)
       exact tendsto_term_of_remainder_tree_decomp radialDimReg ren.ct _ i x Q μr hR hhas huv htree
-        hμr.ne' ht hos hb J
+        hμr.ne' ht hos hb hcv J
         (c := GE.splitCoeff t) (F := fun j ℓ _ => F j ℓ) (F0 := F)
         (Eventually.of_forall fun ε η _ ℓ => ((hη ε).2.1 ℓ η).trans (hdec ε ℓ))
         (fun j _ => GE.continuousAt_splitCoeff t j) (fun j hj => (hF j hj).norm)

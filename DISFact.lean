@@ -145,6 +145,7 @@ import DISFact.Assembly.DimRegTreeLimit
 import DISFact.Assembly.DimRegTreePole
 import DISFact.Assembly.DimRegTreeSplit
 import DISFact.Assembly.DimRegRegionSplit
+import DISFact.Assembly.BornVariables
 import DISFact.Assembly.BubblePairs
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Assembly.OneLoopCoeff
