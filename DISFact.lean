@@ -195,6 +195,7 @@ import DISFact.Assembly.UVCatEarsClosedLoop
 import DISFact.Assembly.UVCatEarsCut
 import DISFact.Assembly.UVCatEarsCutRelabel
 import DISFact.Assembly.UVCatEarsCoeffR0
+import DISFact.Assembly.UVCatEarsCtRegroup
 import DISFact.Assembly.UVCatEarsFurry
 import DISFact.Assembly.UVCatEarsOrdinary
 import DISFact.Assembly.UVCatEarsOrdinaryClassify
