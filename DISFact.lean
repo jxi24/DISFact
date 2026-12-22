@@ -150,6 +150,11 @@ import DISFact.Assembly.AssemblyBornEval
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.OrderOnePdfCutOperator
+import DISFact.Assembly.OrderOneRelabel
+import DISFact.Assembly.OrderOneTargetOnlyClass
+import DISFact.Assembly.OrderOneTargetOnlyClassify
+import DISFact.Assembly.OrderOneTargetOnlyMatch
 import DISFact.Assembly.OrderOneTargetOnlyScope
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.WitnessDimReg

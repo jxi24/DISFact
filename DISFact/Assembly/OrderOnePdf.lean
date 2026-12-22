@@ -1,6 +1,7 @@
 import DISFact.Assembly.OrderOneClassify
 import DISFact.Assembly.OrderOnePdfColor
 import DISFact.Assembly.OrderOnePdfVanish
+import DISFact.Assembly.OrderOnePdfCutOperator
 import DISFact.Renorm.Hypotheses
 
 /-! # PDF side of the order-one classification
@@ -148,17 +149,103 @@ theorem pdfGraphValue_one_eq_zero_of_gluonic (ct : CounterTerms th.nf)
     (pdfPreIntegrandD_eq_zero_of_gluonic X.x hv)
     (fun R _ j c hs => ⟨b, loopCoeff_of_target_like b (X.target_like b hyp hyq hb R) hs⟩) x μr ε
 
-/-- **[P4.h8.s2.z4] (TODO)** An order-one PDF graph with a target-only `qqg` insertion has
-value `0` for small nonzero `ε` (PDF analogue of [P4.h8.s1.z7]). **Looks false, stopped (B90):**
-the graph is in the scope of the PDF chain ([P4.h8.s2.z36]) and none of its momenta is projected,
-so the B76 lightlikeness argument does not apply. -/
-theorem pdfGraphValue_one_eq_zero_of_targetOnly (ren : MSbarScheme th D) (hren : ren.Valid)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (x : Ioo (0 : ℝ) 1) (μr : ℝ)
-    (f : Fin th.nf) (anti : Bool) {Γ : CutGraph th.nf}
-    (hΓ : Γ ∈ pdfGraphs th.nf (orderOneParton f anti) 1)
-    (hI : IsTargetOnlyInsertion Γ) :
-    ∀ᶠ ε in 𝓝[≠] (0 : ℂ), pdfGraphValue th D ren.ct T (orderOneParton f anti) Γ x μr ε = 0 := by
-  sorry
+/-- **[P4.h8.s2.z49]** An order-one PDF graph whose `qqg` vertex hangs on the target alone
+[P4.h8.s2.z46] has value `0`, for every `ε` and every `D`. **By scope:** the target has five legs,
+outside the chain [GE.E32]. Like `ggg` ([P4.h8.s2.z7]) it is a target self-interaction, excluded by
+`photon_reach` [G.20] on the DIS side and left to Q-PDF-self on the PDF side (B90). -/
+theorem pdfGraphValue_one_eq_zero_of_targetSelfVertex (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (x μr : ℝ) (f : Fin th.nf) (anti : Bool) {Γ : CutGraph th.nf}
+    (hΓ : Γ ∈ pdfGraphs th.nf (orderOneParton f anti) 1) (hI : HasTargetSelfVertex Γ) (ε : ℂ) :
+    pdfGraphValue th D ct T (orderOneParton f anti) Γ x μr ε = 0 := by
+  classical
+  simp only [pdfGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hΓ
+  obtain ⟨hP, h1⟩ := hΓ
+  obtain ⟨X⟩ := exists_orderOnePdfData f anti hP h1
+  obtain ⟨x', f', kx, hx⟩ := hI
+  have hxX : x' = X.x := by
+    rcases X.cover x' with h | h | h | h
+    · rw [h, (X.ht _).2 rfl] at kx; cases kx
+    · rw [h, X.kp] at kx; cases kx
+    · rw [h, X.kq] at kx; cases kx
+    · exact h
+  subst hxX
+  have pinv := Γ.g.pair_invol
+  have pinj : Function.Injective Γ.g.pair := Function.Involutive.injective pinv
+  have hee := X.pair_ep hP (by rw [kx]; simp)
+  have hyy : Γ.g.pair X.yp ≠ X.yq := fun h => X.not_closed hP h hee
+  have hxl : ∀ y, Γ.g.vtx (Γ.g.pair y) = X.x → Γ.g.vtx y = X.u := by
+    intro y hy
+    have := (X.ht _).1 (hx _ hy)
+    rwa [pinv] at this
+  obtain ⟨y1, y2⟩ := X.pair_y hP
+  have hyp : Γ.g.vtx (Γ.g.pair X.yp) = X.u := by
+    rcases y1 with h | h | h
+    · exact h
+    · exact absurd h hyy
+    · exact absurd ((hxl _ h).symm.trans X.hyp) X.hup
+  have hyq : Γ.g.vtx (Γ.g.pair X.yq) = X.u := by
+    rcases y2 with h | h | h
+    · exact h
+    · exact absurd (by rw [← h, pinv]) hyy
+    · exact absurd ((hxl _ h).symm.trans X.hyq) X.huq
+  obtain ⟨a, b, c, hva, hvb, hvc, hfa, hfb, hfc, -⟩ := orderOne_qqg_legs hP.wf kx
+  have hab : a ≠ b := by rintro rfl; rw [hfa] at hfb; cases hfb
+  have hay : ∀ {z y}, Γ.g.vtx z = X.x → Γ.g.vtx y = X.p → z ≠ y := by
+    rintro z y hz hy rfl; exact X.hxp (hz.symm.trans hy)
+  have hbq : ∀ {z y}, Γ.g.vtx z = X.x → Γ.g.vtx y = X.q → z ≠ y := by
+    rintro z y hz hy rfl; exact X.hxq (hz.symm.trans hy)
+  have hpq : X.yp ≠ X.yq := fun h => X.hpq (by rw [← X.hyp, h, X.hyq])
+  have hlen : ∀ vT, Γ.g.kind vT = .target → 4 ≤ (hList Γ vT).length := by
+    intro vT hvT
+    obtain rfl := (X.ht vT).1 hvT
+    have hnd : (hList Γ X.u).Nodup := (List.nodup_finRange _).filter _
+    have hm : ∀ z, Γ.g.vtx z = X.u → z ∈ hList Γ X.u := by
+      intro z hz; simp [hList, hz]
+    have h4 : ({Γ.g.pair a, Γ.g.pair b, Γ.g.pair X.yp, Γ.g.pair X.yq} :
+        Finset (Fin Γ.g.nH)).card = 4 := by
+      rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
+        Finset.card_insert_of_notMem, Finset.card_singleton]
+      · simpa using fun h => hpq (pinj h)
+      · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+        exact ⟨fun h => hay hvb X.hyp (pinj h), fun h => hbq hvb X.hyq (pinj h)⟩
+      · simp only [Finset.mem_insert, Finset.mem_singleton, not_or]
+        exact ⟨fun h => hab (pinj h), fun h => hay hva X.hyp (pinj h),
+          fun h => hbq hva X.hyq (pinj h)⟩
+    rw [← List.toFinset_card_of_nodup hnd, ← h4]
+    refine Finset.card_le_card fun z hz => ?_
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+    rw [List.mem_toFinset]
+    rcases hz with rfl | rfl | rfl | rfl
+    · exact hm _ ((X.ht _).1 (hx _ hva))
+    · exact hm _ ((X.ht _).1 (hx _ hvb))
+    · exact hm _ hyp
+    · exact hm _ hyq
+  have h0 : ∀ (t : Term Γ) H η d, pdfPreIntegrandD t H η d = 0 := by
+    intro t H η d
+    have hc : pdfChain t = none := by
+      unfold pdfChain
+      dsimp only
+      split
+      · next vT hpdf hvT =>
+        have hk : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
+        have h4 := hlen vT hk
+        split
+        · split
+          · split
+            · rw [ite_eq_right_iff]
+              intro h
+              exfalso
+              simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, pdfThreeLegTarget] at h
+              omega
+            · rfl
+          · rfl
+        · rfl
+      · rfl
+    unfold pdfPreIntegrandD
+    rw [hc]
+  refine pdfGraphValue_eq_zero_of_single_line D ct T hP h0 (fun R hW j c hs => ?_) x μr ε
+  exact ⟨X.yp, loopCoeff_of_target_like X.yp (fun e => X.target_like X.yp hyp hyq
+    (fun e he => .inr (.inr ((X.ht _).1 (hx e he)))) R e) hs⟩
 
 /-- **[P4.h8.s2.z5]** An order-one PDF graph whose target has a single gluon leg has value `0`
 for small nonzero `ε`. Decision of the project lead, 2026-12-21: it vanishes by colour, for every
@@ -590,18 +677,28 @@ theorem pdfGraphValue_one_eq_zero_of_ghost (ren : MSbarScheme th D) (hren : ren.
   Filter.Eventually.of_forall fun ε =>
     pdfGraphValue_one_eq_zero_of_gluonic ren.ct T x μr f anti hΓ (hI.imp fun _ h => .inr h) ε
 
-/-- **[P4.h8.s2.z] Order-one PDF graphs outside the one-emission classes.** An
+/-- **[P4.h8.s2.z] Order-one PDF graphs outside the one-emission and target-only classes.** An
 order-one PDF graph for a quark or antiquark that is no relabelling of a one-emission Wilson
-representative [P4.h8.d2] has value `0` for small nonzero `ε`: by the classification
-[P4.h8.s2.z3] and the vanishing lemmas [P4.h8.s2.z4]–[P4.h8.s2.z8]. -/
+representative [P4.h8.d2] nor of a target-only representative [P4.h8.d6] has value `0` for small
+nonzero `ε`: by the classifications [P4.h8.s2.z3], [P4.h8.s2.z47] and the vanishing lemmas
+[P4.h8.s2.z5]–[P4.h8.s2.z8], [P4.h8.s2.z48], [P4.h8.s2.z49].
+
+Old → new (B90 (A), project lead 2026-12-22): without the hypothesis `hn'` (the target-only classes
+were claimed to vanish) → with it. -/
 theorem pdfGraphValue_one_eq_zero_of_not_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (x : Ioo (0 : ℝ) 1) (μr : ℝ)
     (f : Fin th.nf) (anti : Bool) {Γ : CutGraph th.nf}
     (hΓ : Γ ∈ pdfGraphs th.nf (orderOneParton f anti) 1)
-    (hn : ∀ left, Γ ∉ CtGraphs.labellings (orderOneWilsonGraph f left anti)) :
+    (hn : ∀ left, Γ ∉ CtGraphs.labellings (orderOneWilsonGraph f left anti))
+    (hn' : ∀ left, Γ ∉ CtGraphs.labellings (targetOnlyPDF f left anti)) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ), pdfGraphValue th D ren.ct T (orderOneParton f anti) Γ x μr ε = 0 := by
   rcases pdfOrderOne_classify f anti hΓ hn with h | h | h | h | h
-  · exact pdfGraphValue_one_eq_zero_of_targetOnly ren hren T hT x μr f anti hΓ h
+  · rcases targetOnlyPDF_classify f anti hΓ h with ⟨left, h'⟩ | h' | h'
+    · exact absurd h' (hn' left)
+    · exact Filter.Eventually.of_forall fun ε =>
+        pdfGraphValue_one_eq_zero_of_cutOperatorLine ren.ct T x μr f anti hΓ h h' ε
+    · exact Filter.Eventually.of_forall fun ε =>
+        pdfGraphValue_one_eq_zero_of_targetSelfVertex ren.ct T x μr f anti hΓ h' ε
   · exact pdfGraphValue_one_eq_zero_of_targetSingleGluon ren hren T hT x μr f anti hΓ h
   · exact pdfGraphValue_one_eq_zero_of_quarkTadpole ren hren T hT x μr f anti hΓ h
   · exact pdfGraphValue_one_eq_zero_of_ggg ren hren T hT x μr f anti hΓ h
@@ -625,31 +722,61 @@ theorem sum_eq_sum_sum_of_disjoint_of_zero {α ι M : Type*} [Fintype ι] [AddCo
   intro i hi
   exact hnot (Finset.mem_biUnion.2 ⟨i, Finset.mem_univ _, hi⟩)
 
+/-- **[P4.h8.s2.m12]** [P4.h8.s2.m11] for two kinds of subfamilies, each sum kept separately. -/
+theorem sum_eq_add_of_disjoint_of_zero {α ι κ M : Type*} [Fintype ι] [Fintype κ]
+    [AddCommMonoid M] (S : Finset α) (L : ι → Finset α) (K : κ → Finset α) (g : α → M)
+    (hL : ∀ i j a, a ∈ L i → a ∈ L j → i = j) (hK : ∀ i j a, a ∈ K i → a ∈ K j → i = j)
+    (hLK : ∀ i j a, a ∈ K j → a ∉ L i) (hLS : ∀ i, L i ⊆ S) (hKS : ∀ i, K i ⊆ S)
+    (hz : ∀ a ∈ S, (∀ i, a ∉ L i) → (∀ i, a ∉ K i) → g a = 0) :
+    ∑ a ∈ S, g a = (∑ i, ∑ a ∈ L i, g a) + ∑ i, ∑ a ∈ K i, g a := by
+  rw [sum_eq_sum_sum_of_disjoint_of_zero S (Sum.elim L K) g ?_ ?_ ?_]
+  · exact Fintype.sum_sum_type _
+  · rintro (i | i) (j | j) a hi hj
+    · exact congrArg _ (hL _ _ _ hi hj)
+    · exact absurd hi (hLK _ _ _ hj)
+    · exact absurd hj (hLK _ _ _ hi)
+    · exact congrArg _ (hK _ _ _ hi hj)
+  · rintro (i | i)
+    exacts [hLS i, hKS i]
+  · exact fun a ha h => hz a ha (fun i => h (.inl i)) fun i => h (.inr i)
+
 /-- **[P4.h8.s2.m10]** For a quark or antiquark, the order-one bare PDF graph sum is the
-sum over the two one-emission Wilson labelling classes, for small nonzero `ε`. Regrouped by
-[P4.h8.s2.m11] using disjointness [P4.h8.s2.m6], [P4.h8.s2.m7] and [P4.h8.s2.z]. -/
+sum over the two one-emission Wilson labelling classes and the two target-only classes [P4.h8.d6],
+for small nonzero `ε`. Regrouped by [P4.h8.s2.m11] using disjointness ([P4.h8.s2.m6],
+[P4.h8.s2.z41], [P4.h8.s2.z42]), [P4.h8.s2.m7], [P4.h8.s2.z38] and [P4.h8.s2.z].
+
+Old → new (B90 (A), project lead 2026-12-22): the Wilson classes only → plus the explicit sum over
+the target-only classes. -/
 theorem sum_pdfGraphs_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (x : Ioo (0 : ℝ) 1) (μr : ℝ)
     (f : Fin th.nf) (anti : Bool) :
     ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
       ∑ Γ ∈ pdfGraphs th.nf (orderOneParton f anti) 1,
           pdfGraphValue th D ren.ct T (orderOneParton f anti) Γ x μr ε =
-        ∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneWilsonGraph f left anti),
+        (∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneWilsonGraph f left anti),
+          pdfGraphValue th D ren.ct T (orderOneParton f anti) Γ x μr ε) +
+        ∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (targetOnlyPDF f left anti),
           pdfGraphValue th D ren.ct T (orderOneParton f anti) Γ x μr ε := by
   have hz : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ Γ ∈ pdfGraphs th.nf (orderOneParton f anti) 1,
       (∀ left, Γ ∉ CtGraphs.labellings (orderOneWilsonGraph f left anti)) →
+      (∀ left, Γ ∉ CtGraphs.labellings (targetOnlyPDF f left anti)) →
         pdfGraphValue th D ren.ct T (orderOneParton f anti) Γ x μr ε = 0 := by
     rw [Filter.eventually_all_finset]
     intro Γ hΓ
-    by_cases hn : ∀ left, Γ ∉ CtGraphs.labellings (orderOneWilsonGraph f left anti)
-    · filter_upwards [pdfGraphValue_one_eq_zero_of_not_wilson ren hren T hT x μr f anti hΓ hn]
-        with ε hε _ using hε
-    · exact Filter.Eventually.of_forall fun _ h => absurd h hn
+    by_cases hn : (∀ left, Γ ∉ CtGraphs.labellings (orderOneWilsonGraph f left anti)) ∧
+        ∀ left, Γ ∉ CtGraphs.labellings (targetOnlyPDF f left anti)
+    · filter_upwards [pdfGraphValue_one_eq_zero_of_not_wilson ren hren T hT x μr f anti hΓ
+        hn.1 hn.2] with ε hε _ _ using hε
+    · exact Filter.Eventually.of_forall fun _ h h' => absurd ⟨h, h'⟩ hn
   filter_upwards [hz] with ε hε
-  exact sum_eq_sum_sum_of_disjoint_of_zero (pdfGraphs th.nf (orderOneParton f anti) 1)
+  exact sum_eq_add_of_disjoint_of_zero (pdfGraphs th.nf (orderOneParton f anti) 1)
     (fun left => CtGraphs.labellings (orderOneWilsonGraph f left anti))
+    (fun left => CtGraphs.labellings (targetOnlyPDF f left anti))
     (fun Γ => pdfGraphValue th D ren.ct T (orderOneParton f anti) Γ x μr ε)
     (fun _ _ _ hi hj => (eq_of_mem_orderOneWilsonLabellings hi hj).symm)
-    (fun left => orderOneWilsonLabellings_subset f left anti) hε
+    (fun _ _ _ hi hj => (eq_of_mem_targetOnlyPDFLabellings hi hj).symm)
+    (fun _ _ _ h => not_mem_wilson_of_mem_targetOnlyPDF h)
+    (fun left => orderOneWilsonLabellings_subset f left anti)
+    (fun left => targetOnlyPDFLabellings_subset f left anti) hε
 
 end DISFact
