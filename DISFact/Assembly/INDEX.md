@@ -1587,6 +1587,28 @@ R.15a.3.E.h2w50 | DISFact.CtGraphs.fval_quarkLineD_uncut | UVCatEarsCtFGHint.lea
 R.15a.3.E.h2w51 | DISFact.CtGraphs.fval_ctVertexLineD_ctQuark | UVCatEarsCtFGHint.lean:121 | `fval` of the vertex line of a `ctQuark` vertex
 R.15a.3.E.h2w52 | DISFact.CtGraphs.fval_quarkLineD_mul_ctQuark | UVCatEarsCtFGHint.lean:133 | The propagator cancels against the `ctQuark` vertex (`p̸ p̸ = p²`)
 R.15a.3.E.h2w53 | DISFact.CtGraphs.fval_quarkLineD_mul_ctQuark_base | UVCatEarsCtFGHint.lean:158 | [R.15a.3.E.h2w52] for a base term
+R.15a.3.E.h2w54 | DISFact.CtGraphs.optSubst | UVCatEarsCtFGHintChain.lean:23 | Optional photon substitution
+R.15a.3.E.h2w54 | DISFact.CtGraphs.photonSubst_fmul | UVCatEarsCtFGHintChain.lean:30 | The photon substitution is multiplicative
+R.15a.3.E.h2w54 | DISFact.CtGraphs.optSubst_foldr | UVCatEarsCtFGHintChain.lean:35 | The optional photon substitution through a product of flat lines
+R.15a.3.E.h2w55 | DISFact.CtGraphs.fval_foldr_fmul | UVCatEarsCtFGHintChain.lean:47 | `fval` of a product of flat lines
+R.15a.3.E.h2w56 | DISFact.CtGraphs.photonSubst_single_of_labelFree | UVCatEarsCtFGHintChain.lean:54 | The photon substitution fixes a label-free term
+R.15a.3.E.h2w56 | DISFact.CtGraphs.fval_optSubst_of_labelFree | UVCatEarsCtFGHintChain.lean:70 | The optional photon substitution does not change `fval` of a flat line whose...
+R.15a.3.E.h2w57 | DISFact.CtGraphs.chainMatMD_eq_prod_fval | UVCatEarsCtFGHintChain.lean:92 | Chain matrices as products of `fval`s (gluon-free term, `dir = 0`, the moment...
+R.15a.3.E.h2w58 | DISFact.CtGraphs.quarkLineD_congr_of_tgt | UVCatEarsCtFGHintChain.lean:119 | A target line does not depend on the hard split
+R.15a.3.E.h2w58 | DISFact.CtGraphs.ctVertexLineD_congr | UVCatEarsCtFGHintChain.lean:126 | The counterterm line of a vertex that is not a `ctQuark` vertex does not depe...
+R.15a.3.E.h2w59 | DISFact.CtGraphs.vertexLineD_nil_of_not_current | UVCatEarsCtFGHintChain.lean:134 | Without a gluon choice, the vertex line of a non-current vertex is empty (the...
+R.15a.3.E.h2w59 | DISFact.CtGraphs.ctVertexLineD_labelFree_of_ctQuark | UVCatEarsCtFGHintChain.lean:140 | At `dir = 0` the counterterm line of a `ctQuark` vertex is label-free
+R.15a.3.E.h2w60 | DISFact.CtGraphs.fval_optSubst_pair_mul | UVCatEarsCtFGHintChain.lean:153 | The uncut line and its `ctQuark` vertex inside a chain product ([R.15a.3.E.h2...
+R.15a.3.E.h2w64 | DISFact.CtGraphs.fval_ctQuark_mul_quarkLineD_base | UVCatEarsCtFGHintChain.lean:174 | Mirror of [R.15a.3.E.h2w52] for a base term
+R.15a.3.E.h2w64 | DISFact.CtGraphs.fval_optSubst_pair_mul' | UVCatEarsCtFGHintChain.lean:203 | [R.15a.3.E.h2w64] inside a chain product, with the photon substitution
+R.15a.3.E.h2w65 | DISFact.CtGraphs.vertexMom_eight_catEarsCtQuarkLeft'FG | UVCatEarsCtFGHintChain.lean:226 | Conservation at the `ctQuark` vertex of `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2w65 | DISFact.CtGraphs.vertexMom_eight_catEarsCtQuarkRight'FG | UVCatEarsCtFGHintChain.lean:243 | Conservation at the `ctQuark` vertex of `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2w61 | DISFact.CtGraphs.multiChainAmpD_congr | UVCatEarsCtFGHintChain.lean:260 | Several-chain amplitudes agree when the chain matrices do (in the photon mode...
+R.15a.3.E.h2w62 | DISFact.CtGraphs.preIntegrandD_eq_sum_targetFactor | UVCatEarsCtFGHintChain.lean:279 | Propagator-free form of a several-chain pre-integrand
+R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_propFree | UVCatEarsCtFGHintChain.lean:308 | Propagator-free form for `catEarsCtQuarkLeftFG` (skeleton routing)
+R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_propFree | UVCatEarsCtFGHintChain.lean:357 | Propagator-free form for `catEarsCtQuarkLeft'FG` (skeleton routing)
+R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_propFree | UVCatEarsCtFGHintChain.lean:408 | Propagator-free form for `catEarsCtQuarkRightFG` (skeleton routing)
+R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_propFree | UVCatEarsCtFGHintChain.lean:457 | Propagator-free form for `catEarsCtQuarkRight'FG` (skeleton routing)
 R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsCtFGNull.lean:21 | Affine hyperplanes are Haar-null
 R.15a.3.E.h2w39 | DISFact.CtGraphs.ae_dot_lineMom_ne_zero | UVCatEarsCtFGNull.lean:37 | The squared momentum of a line linear in `(ℓ⁺, m, ℓ_T)` with a nonzero loop c...
 R.15a.3.E.h2w40 | DISFact.CtGraphs.hardMap_fst_of_nil | UVCatEarsCtFGNull.lean:80 | Hard map without cut lines

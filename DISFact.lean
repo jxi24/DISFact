@@ -200,6 +200,7 @@ import DISFact.Assembly.UVCatEarsCtChainD
 import DISFact.Assembly.UVCatEarsCtFG
 import DISFact.Assembly.UVCatEarsCtFGEta
 import DISFact.Assembly.UVCatEarsCtFGHint
+import DISFact.Assembly.UVCatEarsCtFGHintChain
 import DISFact.Assembly.UVCatEarsCtFGDCT
 import DISFact.Assembly.UVCatEarsCtFGScale
 import DISFact.Assembly.UVCatEarsCtFGNull
