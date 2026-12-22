@@ -129,7 +129,7 @@ theorem preIntegrandD_base_eq_zero_of_quarkClosed {Γ : CutGraph nf} (k : Kin nf
     (R : MomentumRouting Γ) (hpdf : k.pdf = none)
     {L : Fin Γ.g.nV → Prop} (hC : QuarkClosed Γ L)
     (htgt : ∀ w, Γ.g.kind w = .target → ¬ L w) {v : Fin Γ.g.nV} (hv : L v)
-    (hk : Γ.g.kind v ≠ .target) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
+    (hk : Γ.g.kind v ≠ .target) (hg : Γ.g.kind v ≠ .ggg) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD (Term.base k R) H η d = 0 := by
   have h1 := openChain_eq_none_of_quarkClosed (Term.base k R) hC htgt hv hk
   have h2 := openChains_eq_none_of_quarkClosed (Term.base k R) hC htgt hv hk
@@ -141,6 +141,7 @@ theorem preIntegrandD_base_eq_zero_of_quarkClosed {Γ : CutGraph nf} (k : Kin nf
   rw [h2]
   unfold preIntegrandPPD
   rw [hpc]
+  simp only [preIntegrandGD, openChainG_eq_none_of_avoid (Term.base k R) L hC htgt v hv hk hg]
 
 /-- **[R.15a.3.E.h2m13h] Quark closure is relabelling invariant** ([GE.E33y]). -/
 theorem QuarkClosed.relabel {Γ : CutGraph nf} {L : Fin Γ.g.nV → Prop} (hC : QuarkClosed Γ L)
@@ -159,12 +160,13 @@ quark-closed set containing a non-target vertex and no target vertex. -/
 theorem preIntegrandD_base_eq_zero_of_mem_labellings {Γ₀ Γ : CutGraph nf}
     (hΓ : Γ ∈ CtGraphs.labellings Γ₀) {L : Fin Γ₀.g.nV → Prop} (hC : QuarkClosed Γ₀ L)
     (htgt : ∀ w, Γ₀.g.kind w = .target → ¬ L w) {v : Fin Γ₀.g.nV} (hv : L v)
-    (hk : Γ₀.g.kind v ≠ .target) (k : Kin nf) (R : MomentumRouting Γ) (hpdf : k.pdf = none)
+    (hk : Γ₀.g.kind v ≠ .target) (hg : Γ₀.g.kind v ≠ .ggg) (k : Kin nf) (R : MomentumRouting Γ) (hpdf : k.pdf = none)
     (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD (Term.base k R) H η d = 0 := by
   obtain ⟨⟨σV, σH⟩, -, rfl⟩ := Finset.mem_image.1 hΓ
   refine preIntegrandD_base_eq_zero_of_quarkClosed k R hpdf (hC.relabel σV σH) ?_
-    (v := σV v) (by simpa using hv) (by rw [relabel_kind]; exact hk) H η d
+    (v := σV v) (by simpa using hv) (by rw [relabel_kind]; exact hk)
+    (by rw [relabel_kind]; exact hg) H η d
   intro w hw
   obtain ⟨w, rfl⟩ := σV.surjective w
   rw [relabel_kind] at hw
@@ -189,8 +191,9 @@ theorem triangleLeft_target (f g : Fin nf) :
     (∀ w : Fin (catEarsTriangleLeftFG f g).g.nV,
       (catEarsTriangleLeftFG f g).g.kind w = .target → ¬ (w.val = 1 ∨ w.val = 3 ∨ w.val = 4)) ∧
     ∃ v : Fin (catEarsTriangleLeftFG f g).g.nV,
-      (v.val = 1 ∨ v.val = 3 ∨ v.val = 4) ∧ (catEarsTriangleLeftFG f g).g.kind v ≠ .target := by
-  refine ⟨fun w hw => ?_, ⟨⟨1, by change 1 < 5; omega⟩, by simp, by simp⟩⟩
+      (v.val = 1 ∨ v.val = 3 ∨ v.val = 4) ∧ (catEarsTriangleLeftFG f g).g.kind v ≠ .target ∧
+        (catEarsTriangleLeftFG f g).g.kind v ≠ .ggg := by
+  refine ⟨fun w hw => ?_, ⟨⟨1, by change 1 < 5; omega⟩, by simp, by simp, by simp⟩⟩
   fin_cases w <;> simp_all
 
 set_option linter.constructorNameAsVariable false in
@@ -204,8 +207,8 @@ theorem preIntegrandD_base_catEarsTriangleLeftFG {f g : Fin nf} {Γ : CutGraph n
   have hC := quarkClosed_catEarsTriangleLeftFG f g
   obtain ⟨ht, hex⟩ := triangleLeft_target f g
   generalize catEarsTriangleLeftFG f g = S at hΓ hC ht hex
-  obtain ⟨v, hv, hk⟩ := hex
-  exact GE.preIntegrandD_base_eq_zero_of_mem_labellings hΓ hC ht hv hk k R hpdf H η d
+  obtain ⟨v, hv, hk, hg⟩ := hex
+  exact GE.preIntegrandD_base_eq_zero_of_mem_labellings hΓ hC ht hv hk hg k R hpdf H η d
 
 /-- **[R.15a.3.E.h2m13k]** The quark triangle `{2, 3, 4}` of `catEarsTriangleRightFG f g` is
 quark-closed. -/
@@ -220,8 +223,9 @@ theorem triangleRight_target (f g : Fin nf) :
     (∀ w : Fin (catEarsTriangleRightFG f g).g.nV,
       (catEarsTriangleRightFG f g).g.kind w = .target → ¬ (w.val = 2 ∨ w.val = 3 ∨ w.val = 4)) ∧
     ∃ v : Fin (catEarsTriangleRightFG f g).g.nV,
-      (v.val = 2 ∨ v.val = 3 ∨ v.val = 4) ∧ (catEarsTriangleRightFG f g).g.kind v ≠ .target := by
-  refine ⟨fun w hw => ?_, ⟨⟨2, by change 2 < 5; omega⟩, by simp, by simp⟩⟩
+      (v.val = 2 ∨ v.val = 3 ∨ v.val = 4) ∧ (catEarsTriangleRightFG f g).g.kind v ≠ .target ∧
+        (catEarsTriangleRightFG f g).g.kind v ≠ .ggg := by
+  refine ⟨fun w hw => ?_, ⟨⟨2, by change 2 < 5; omega⟩, by simp, by simp, by simp⟩⟩
   fin_cases w <;> simp_all
 
 set_option linter.constructorNameAsVariable false in
@@ -235,8 +239,8 @@ theorem preIntegrandD_base_catEarsTriangleRightFG {f g : Fin nf} {Γ : CutGraph 
   have hC := quarkClosed_catEarsTriangleRightFG f g
   obtain ⟨ht, hex⟩ := triangleRight_target f g
   generalize catEarsTriangleRightFG f g = S at hΓ hC ht hex
-  obtain ⟨v, hv, hk⟩ := hex
-  exact GE.preIntegrandD_base_eq_zero_of_mem_labellings hΓ hC ht hv hk k R hpdf H η d
+  obtain ⟨v, hv, hk, hg⟩ := hex
+  exact GE.preIntegrandD_base_eq_zero_of_mem_labellings hΓ hC ht hv hk hg k R hpdf H η d
 
 namespace FurryUV
 

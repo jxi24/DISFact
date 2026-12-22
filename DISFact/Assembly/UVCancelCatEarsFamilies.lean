@@ -30,7 +30,7 @@ theorem preIntegrandD_eq_zero_of_quarkClosed {Γ : CutGraph nf} (t : Term Γ)
     (hpdf : t.kin.pdf = none) (hpc : pairChain t = none)
     {L : Fin Γ.g.nV → Prop} (hC : QuarkClosed Γ L)
     (htgt : ∀ w, Γ.g.kind w = .target → ¬ L w) {v : Fin Γ.g.nV} (hv : L v)
-    (hk : Γ.g.kind v ≠ .target) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
+    (hk : Γ.g.kind v ≠ .target) (hg : Γ.g.kind v ≠ .ggg) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD t H η d = 0 := by
   have h1 := openChain_eq_none_of_quarkClosed t hC htgt hv hk
   have h2 := openChains_eq_none_of_quarkClosed t hC htgt hv hk
@@ -41,6 +41,7 @@ theorem preIntegrandD_eq_zero_of_quarkClosed {Γ : CutGraph nf} (t : Term Γ)
   rw [h2]
   unfold preIntegrandPPD
   rw [hpc]
+  simp only [preIntegrandGD, openChainG_eq_none_of_avoid t L hC htgt v hv hk hg]
 
 open Classical in
 /-- **[R.15a.3.E.h2n2]** [R.15a.3.E.h2n1] on every labelling of a graph `Γ₀` with a quark-closed
@@ -48,12 +49,13 @@ set containing a non-target vertex and no target vertex (as [R.15a.3.E.h2m13i]).
 theorem preIntegrandD_eq_zero_of_mem_labellings {Γ₀ Γ : CutGraph nf}
     (hΓ : Γ ∈ CtGraphs.labellings Γ₀) {L : Fin Γ₀.g.nV → Prop} (hC : QuarkClosed Γ₀ L)
     (htgt : ∀ w, Γ₀.g.kind w = .target → ¬ L w) {v : Fin Γ₀.g.nV} (hv : L v)
-    (hk : Γ₀.g.kind v ≠ .target) (t : Term Γ) (hpdf : t.kin.pdf = none)
+    (hk : Γ₀.g.kind v ≠ .target) (hg : Γ₀.g.kind v ≠ .ggg) (t : Term Γ) (hpdf : t.kin.pdf = none)
     (hpc : pairChain t = none) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD t H η d = 0 := by
   obtain ⟨⟨σV, σH⟩, -, rfl⟩ := Finset.mem_image.1 hΓ
   refine preIntegrandD_eq_zero_of_quarkClosed t hpdf hpc (hC.relabel σV σH) ?_
-    (v := σV v) (by simpa using hv) (by rw [relabel_kind]; exact hk) H η d
+    (v := σV v) (by simpa using hv) (by rw [relabel_kind]; exact hk)
+    (by rw [relabel_kind]; exact hg) H η d
   intro w hw
   obtain ⟨w, rfl⟩ := σV.surjective w
   rw [relabel_kind] at hw
@@ -81,13 +83,13 @@ theorem preIntegrandD_catEarsN2 {Γ : CutGraph nf} (hΓ : catEarsN2 Γ) (t : GE.
   · have hC := quarkClosed_catEarsTriangleLeftFG f g
     obtain ⟨ht, hex⟩ := triangleLeft_target f g
     generalize catEarsTriangleLeftFG f g = S at hΓ hC ht hex
-    obtain ⟨v, hv, hk⟩ := hex
-    exact GE.preIntegrandD_eq_zero_of_mem_labellings hΓ hC ht hv hk t hpdf hpc H η d
+    obtain ⟨v, hv, hk, hg⟩ := hex
+    exact GE.preIntegrandD_eq_zero_of_mem_labellings hΓ hC ht hv hk hg t hpdf hpc H η d
   · have hC := quarkClosed_catEarsTriangleRightFG f g
     obtain ⟨ht, hex⟩ := triangleRight_target f g
     generalize catEarsTriangleRightFG f g = S at hΓ hC ht hex
-    obtain ⟨v, hv, hk⟩ := hex
-    exact GE.preIntegrandD_eq_zero_of_mem_labellings hΓ hC ht hv hk t hpdf hpc H η d
+    obtain ⟨v, hv, hk, hg⟩ := hex
+    exact GE.preIntegrandD_eq_zero_of_mem_labellings hΓ hC ht hv hk hg t hpdf hpc H η d
 
 variable {th : QCDTheory}
 

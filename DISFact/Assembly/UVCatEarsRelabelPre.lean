@@ -352,4 +352,119 @@ theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV �
   obtain rfl := Option.some.inj ho
   exact ⟨hss₁, ite_eq_left hC, hP⟩
 
+/-- **[R.15a.3.E.h2p10]** [GE.E11] after B88 (A′): for a target with at least three legs and
+distinct side/species keys, the ordered slots are transported by any relabelling (the three-leg
+`targetFactorEdges_relabel_three` with `3 ≤ length`). -/
+theorem targetFactorEdges_relabel_ge_three {Γ : CutGraph nf}
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH))
+    (t : Term Γ) (t' : Term (Γ.relabel σV σH)) (vT : Fin Γ.g.nV)
+    (hlen : 3 ≤ (hList Γ vT).length)
+    (hkey : ∀ a ∈ hList Γ vT, ∀ b ∈ hList Γ vT,
+      targetLegOrderKey a = targetLegOrderKey b → a = b) :
+    targetFactorEdges t' (σV vT) = (targetFactorEdges t vT).map σH := by
+  have hp := hList_relabel_perm Γ σV σH vT
+  have hlen' : 3 ≤ (hList (Γ.relabel σV σH) (σV vT)).length := by
+    have h1 : (hList (Γ.relabel σV σH) (σV vT)).length = (hList Γ vT).length :=
+      hp.length_eq.trans (List.length_map (as := hList Γ vT) σH)
+    rw [h1]; exact hlen
+  simp only [targetFactorEdges, hlen, hlen', ite_true]
+  let le {G : CutGraph nf} (a b : Fin G.g.nH) : Bool :=
+    decide (targetLegOrderKey (Γ := G) a ≤ targetLegOrderKey b)
+  have sorted {G : CutGraph nf} (xs : List (Fin G.g.nH)) :
+      (xs.mergeSort (le (G := G))).Pairwise (fun a b => le (G := G) a b = true) := by
+    apply List.pairwise_mergeSort
+    · intro a b c
+      simp only [le, decide_eq_true_eq]
+      exact le_trans
+    · intro a b
+      simp only [le, Bool.or_eq_true, decide_eq_true_eq]
+      exact le_total _ _
+  refine List.Perm.eq_of_pairwise (le := fun a b => le (G := Γ.relabel σV σH) a b = true)
+    ?_ (sorted _) (List.pairwise_map.mpr ?_) ?_
+  · intro a b ha hb hab hba
+    obtain ⟨a, rfl⟩ := σH.surjective a
+    obtain ⟨b', hb', rfl⟩ := List.mem_map.mp hb
+    have ha' : a ∈ hList Γ vT := by
+      obtain ⟨a', ha', he⟩ := List.mem_map.mp (hp.mem_iff.mp (List.mem_mergeSort.mp ha))
+      exact (σH.injective he) ▸ ha'
+    simp only [le, decide_eq_true_eq, targetLegOrderKey_relabel] at hab hba
+    exact congrArg σH (hkey a ha' b' (List.mem_mergeSort.mp hb') (le_antisymm hab hba))
+  · exact (sorted (hList Γ vT)).imp fun h => by
+      simpa only [le, targetLegOrderKey_relabel] using h
+  · exact (List.mergeSort_perm _ _).trans (hp.trans ((List.mergeSort_perm _ _).map σH).symm)
+
+/-- **[R.15a.3.E.h2p11]** The target amplitude [GE.E11] of a relabelled base term on the image
+of an ordered leg list, at the transported assignment, equals that of the pulled-back routing on
+the list. -/
+theorem targetFactorOn_base_unrelabel_map (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (σ : Assign Γ) (L : FullLoop (Γ.relabel σV σH)) (hs : List (Fin Γ.g.nH)) :
+    targetFactorOn (Term.base k R) (fun h' => σ (σH.symm h') : Assign (Γ.relabel σV σH)) L
+        (hs.map σH) = targetFactorOn (Term.base k R.unrelabel) σ L hs := by
+  have hm : ∀ h, (Term.base k R).vertexMom (σH h) L =
+      (Term.base k R.unrelabel).vertexMom h L := fun h => by
+    simp only [Term.vertexMom, Term.base, MomSub.id_apply]
+    exact (congrArg (lineMomentum R.unrelabel k.q h) (MomSub.id_apply (Γ := Γ) L)).symm
+  have hsd : ∀ h, (Γ.relabel σV σH).side ((Γ.relabel σV σH).g.vtx
+      ((Γ.relabel σV σH).g.pair (σH h))) = Γ.side (Γ.g.vtx (Γ.g.pair h)) := fun h => by
+    erw [relabel_pair, relabel_vtx, relabel_side]
+  have hf : ∀ h, (Γ.relabel σV σH).g.field (σH h) = Γ.g.field h := fun h => by
+    erw [relabel_field]
+  have hb : (Term.base k R).blobMap = none := rfl
+  have hb' : (Term.base k R.unrelabel).blobMap = none := rfl
+  have amp_congr : ∀ {l l' : List (FieldKind nf × Bool)} (e : l = l')
+      (m : Fin l.length → LC) (m' : Fin l'.length → LC)
+      (s : (j : Fin l.length) → (l.get j).1.spinIdx) (s' : (j : Fin l'.length) → (l'.get j).1.spinIdx)
+      (c : (j : Fin l.length) → (l.get j).1.colorIdx)
+      (c' : (j : Fin l'.length) → (l'.get j).1.colorIdx),
+      (∀ j, m j = m' (Fin.cast (congrArg List.length e) j)) →
+      (∀ j, HEq (s j) (s' (Fin.cast (congrArg List.length e) j))) →
+      (∀ j, HEq (c j) (c' (Fin.cast (congrArg List.length e) j))) →
+      k.T.amp l m s c = k.T.amp l' m' s' c' := by
+    intro l l' e
+    subst e
+    intro m m' s s' c c' hm hs hc
+    congr 1
+    · funext j; exact hm j
+    · funext j; exact eq_of_heq (hs j)
+    · funext j; exact eq_of_heq (hc j)
+  have hge : ∀ (i : ℕ) (hi : i < (hs.map σH).length),
+      ((hs.map σH : List (Fin (Γ.relabel σV σH).g.nH))[i]'hi) =
+        σH (hs[i]'(by simpa using hi)) := fun i hi => List.getElem_map _
+  unfold targetFactorOn
+  dsimp only
+  refine amp_congr ?_ _ _ _ _ _ _ ?_ ?_ ?_
+  · clear hge
+    induction hs with
+    | nil => rfl
+    | cons a t ih => exact congrArg₂ List.cons (Prod.ext (hf a) (hsd a)) ih
+  · intro j
+    simp only [hb, hb', reduceCtorEq, ite_false, List.get_eq_getElem, Fin.val_cast]
+    erw [hge, hsd, hm]
+  · intro j
+    refine (cast_heq _ _).trans (HEq.trans ?_ (cast_heq _ _).symm)
+    refine congr_arg_heq (fun x => (σ x).1) ?_
+    simp only [List.get_eq_getElem, Fin.val_cast]
+    erw [hge]
+    exact σH.symm_apply_apply _
+  · intro j
+    refine (cast_heq _ _).trans (HEq.trans ?_ (cast_heq _ _).symm)
+    refine congr_arg_heq (fun x => toColorIdx (Γ.g.field x) (σ x).2) ?_
+    simp only [List.get_eq_getElem, Fin.val_cast]
+    erw [hge]
+    exact σH.symm_apply_apply _
+
+/-- **[R.15a.3.E.h2p12]** The `htgt` input of [R.15a.3.E.h2p6] for a target with at least three
+legs and distinct side/species keys ([R.15a.3.E.h2p10], [R.15a.3.E.h2p11]). -/
+theorem targetFactor_unrelabel_of_keys (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    (σ : Assign Γ) (L : FullLoop (Γ.relabel σV σH)) (vT : Fin Γ.g.nV)
+    (hlen : 3 ≤ (hList Γ vT).length)
+    (hkey : ∀ a ∈ hList Γ vT, ∀ b ∈ hList Γ vT,
+      targetLegOrderKey a = targetLegOrderKey b → a = b) :
+    targetFactor (Term.base k R) (fun h' => σ (σH.symm h') : Assign (Γ.relabel σV σH)) L
+        (σV vT) = targetFactor (Term.base k R.unrelabel) σ L vT := by
+  unfold targetFactor
+  rw [targetFactorEdges_relabel_ge_three σV σH (Term.base k R.unrelabel) (Term.base k R) vT
+    hlen hkey]
+  exact targetFactorOn_base_unrelabel_map k R σ L _
+
 end DISFact.GE

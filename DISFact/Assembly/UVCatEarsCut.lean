@@ -223,6 +223,7 @@ loops**: lines `cl = (c, d)` (cut line, target leg), routing-independent combina
 theorem integral_termEvalDAt_eq_oneCut_two (k : Kin nf) (R R' : MomentumRouting Γ)
     (hL : Γ.g.loops = 2) (cl : Fin 2 → Fin Γ.g.nH) (i0 i1 : Fin 2) (h01 : i0 ≠ i1)
     (hc : cutReps (Γ := Γ) = [cl i0]) (hfe : ∀ h, (Γ.g.field h == .eikonal) = false)
+    (hgg : ∀ v, Γ.g.kind v ≠ .ggg)
     (hTd : Γ.g.kind (Γ.g.vtx (cl i1)) = .target)
     (a : Fin Γ.g.nH → Fin 2 → ℤ) (b : Fin Γ.g.nH → ℤ)
     (hco : ∀ (ρ : MomentumRouting Γ) h,
@@ -273,7 +274,7 @@ theorem integral_termEvalDAt_eq_oneCut_two (k : Kin nf) (R R' : MomentumRouting 
       ⟨0, assembleD (Term.base k R') 0 0 ℓ' (fun _ => y), 0, true⟩ η (4 - 2 * ε))
       ((s2 : ℝ) * s1) (s2 * (((R.qCoeff (cl i1) : ℝ) - R'.qCoeff (cl i1)) * k.q.minus)) hκ)
   refine preIntegrandD_base_route k R R' _ _ 0 true η _
-    (lineMomentum_congr_comb R R' k.q clL aL b hcoL _ _ fun i => ?_)
+    (lineMomentum_congr_comb R R' k.q clL aL b hcoL _ _ fun i => ?_) hgg
   show lineMomentum R k.q (cl (Fin.cast hL i)) _ = lineMomentum R' k.q (cl (Fin.cast hL i)) _
   rcases two (Fin.cast hL i) with e' | e' <;> rw [e']
   · refine lc_ext' (congrArg Prod.fst ((hlf1 ℓ x _).trans ((hm i0).trans (hlf2 ℓ' _ _).symm)))
@@ -299,6 +300,7 @@ the original table. -/
 theorem integral_termEvalDAt_eq_oneCut_two_of_comb (k : Kin nf) (R R' : MomentumRouting Γ)
     (hL : Γ.g.loops = 2) (cl cl' : Fin 2 → Fin Γ.g.nH) (i0 i1 : Fin 2) (h01 : i0 ≠ i1)
     (c : Fin Γ.g.nH) (hc : cutReps (Γ := Γ) = [c]) (hfe : ∀ h, (Γ.g.field h == .eikonal) = false)
+    (hgg : ∀ v, Γ.g.kind v ≠ .ggg)
     (hTd : Γ.g.kind (Γ.g.vtx (cl i1)) = .target)
     (a : Fin Γ.g.nH → Fin 2 → ℤ) (b : Fin Γ.g.nH → ℤ)
     (hco : ∀ (ρ : MomentumRouting Γ) h,
@@ -309,7 +311,7 @@ theorem integral_termEvalDAt_eq_oneCut_two_of_comb (k : Kin nf) (R R' : Momentum
     (hcl0 : cl' i0 = c) (hcl1 : cl' i1 = cl i1) (η : ℝ) (ε : ℂ) :
     ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε := by
-  refine integral_termEvalDAt_eq_oneCut_two k R R' hL cl' i0 i1 h01 (hcl0 ▸ hc) hfe
+  refine integral_termEvalDAt_eq_oneCut_two k R R' hL cl' i0 i1 h01 (hcl0 ▸ hc) hfe hgg
     (hcl1 ▸ hTd) _ _ (comb_rebase cl cl' a b hco i0 i1 h01 c σ hσ hac hcl0 hcl1) (fun h => ?_) η ε
   obtain ⟨i, p, hp, hpi⟩ := signedUnit_of_two (a h) (ha h)
   refine ⟨i, if i = i0 then σ * p else p, ?_, fun i' => ?_⟩
@@ -333,7 +335,8 @@ theorem integral_termEvalDAt_catEarsCtQuarkLeftCut_eq (f g : Fin nf) (k : Kin nf
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_oneCut_two_of_comb k R R' (by simp [FGraph.loops])
     (![0, 2] : Fin 2 → Fin 10) ![5, 2] 0 1 (by decide) (5 : Fin 10) (comb_catEarsCtQuarkLeftCut f g).1
-    (fun h : Fin 10 => by fin_cases h <;> rfl) rfl catEarsCombAL catEarsCombBL
+    (fun h : Fin 10 => by fin_cases h <;> rfl)
+    (fun v => by fin_cases v <;> simp) rfl catEarsCombAL catEarsCombBL
     (comb_catEarsCtQuarkLeftCut f g).2 (fun h : Fin 10 => by revert h; decide) (-1) (Or.inr rfl) (by decide) rfl rfl η ε
 
 /-- **[R.15a.3.E.h2r9b] Routing independence of the [GE.E29] integral of `catEarsCtQuarkLeft'Cut`**
@@ -344,7 +347,8 @@ theorem integral_termEvalDAt_catEarsCtQuarkLeft'Cut_eq (f g : Fin nf) (k : Kin n
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_oneCut_two_of_comb k R R' (by simp [FGraph.loops])
     (![0, 2] : Fin 2 → Fin 10) ![4, 2] 0 1 (by decide) (4 : Fin 10) (comb_catEarsCtQuarkLeft'Cut f g).1
-    (fun h : Fin 10 => by fin_cases h <;> rfl) rfl catEarsCombAL catEarsCombBL'
+    (fun h : Fin 10 => by fin_cases h <;> rfl)
+    (fun v => by fin_cases v <;> simp) rfl catEarsCombAL catEarsCombBL'
     (comb_catEarsCtQuarkLeft'Cut f g).2 (fun h : Fin 10 => by revert h; decide) (1) (Or.inl rfl) (by decide) rfl rfl η ε
 
 /-- **[R.15a.3.E.h2r9c] Routing independence of the [GE.E29] integral of `catEarsCtQuarkRightCut`**
@@ -355,7 +359,8 @@ theorem integral_termEvalDAt_catEarsCtQuarkRightCut_eq (f g : Fin nf) (k : Kin n
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_oneCut_two_of_comb k R R' (by simp [FGraph.loops])
     (![0, 2] : Fin 2 → Fin 10) ![0, 8] 1 0 (by decide) (8 : Fin 10) (comb_catEarsCtQuarkRightCut f g).1
-    (fun h : Fin 10 => by fin_cases h <;> rfl) rfl catEarsCombAR catEarsCombBL
+    (fun h : Fin 10 => by fin_cases h <;> rfl)
+    (fun v => by fin_cases v <;> simp) rfl catEarsCombAR catEarsCombBL
     (comb_catEarsCtQuarkRightCut f g).2 (fun h : Fin 10 => by revert h; decide) (1) (Or.inl rfl) (by decide) rfl rfl η ε
 
 /-- **[R.15a.3.E.h2r9d] Routing independence of the [GE.E29] integral of `catEarsCtQuarkRight'Cut`**
@@ -366,7 +371,8 @@ theorem integral_termEvalDAt_catEarsCtQuarkRight'Cut_eq (f g : Fin nf) (k : Kin 
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_oneCut_two_of_comb k R R' (by simp [FGraph.loops])
     (![0, 2] : Fin 2 → Fin 10) ![0, 9] 1 0 (by decide) (9 : Fin 10) (comb_catEarsCtQuarkRight'Cut f g).1
-    (fun h : Fin 10 => by fin_cases h <;> rfl) rfl catEarsCombAR catEarsCombBR'
+    (fun h : Fin 10 => by fin_cases h <;> rfl)
+    (fun v => by fin_cases v <;> simp) rfl catEarsCombAR catEarsCombBR'
     (comb_catEarsCtQuarkRight'Cut f g).2 (fun h : Fin 10 => by revert h; decide) (-1) (Or.inr rfl) (by decide) rfl rfl η ε
 
 end DISFact
