@@ -596,17 +596,55 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.m7 | `DISFact.orderOneWilsonLabellings_subset` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
 | P4.h8.s2.m8 | `DISFact.partonOptionEquiv` | `DISFact/Assembly/OrderOneClassify.lean` | def | def |  |
 | P4.h8.s2.m9 | `DISFact.sum_parton_eq` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
-| P4.h8.s2.z1 | `DISFact.TargetSingleGluon` | `DISFact/Assembly/OrderOnePdf.lean` | def | def |  |
-| P4.h8.s2.z2 | `DISFact.HasQuarkTadpole` | `DISFact/Assembly/OrderOnePdf.lean` | def | def |  |
-| P4.h8.s2.z3 | `DISFact.pdfOrderOne_classify` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) Classification of order-one PDF graphs |
+| P4.h8.s2.z32 | `DISFact.pdfPreIntegrandD_eq_zero_of_gluonic` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
+| P4.h8.s2.z33 | `DISFact.pdfGraphValue_one_eq_zero_of_gluonic` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z4 | `DISFact.pdfGraphValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
-| P4.h8.s2.z5 | `DISFact.pdfGraphValue_one_eq_zero_of_targetSingleGluon` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
-| P4.h8.s2.z6 | `DISFact.pdfGraphValue_one_eq_zero_of_quarkTadpole` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
-| P4.h8.s2.z7 | `DISFact.pdfGraphValue_one_eq_zero_of_ggg` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
-| P4.h8.s2.z8 | `DISFact.pdfGraphValue_one_eq_zero_of_ghost` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | sorry | (TODO) |
+| P4.h8.s2.z5 | `DISFact.pdfGraphValue_one_eq_zero_of_targetSingleGluon` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
+| P4.h8.s2.z6 | `DISFact.pdfGraphValue_one_eq_zero_of_quarkTadpole` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
+| P4.h8.s2.z7 | `DISFact.pdfGraphValue_one_eq_zero_of_ggg` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
+| P4.h8.s2.z8 | `DISFact.pdfGraphValue_one_eq_zero_of_ghost` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z | `DISFact.pdfGraphValue_one_eq_zero_of_not_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved | Order-one PDF graphs outside the one-emission classes |
 | P4.h8.s2.m11 | `DISFact.sum_eq_sum_sum_of_disjoint_of_zero` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.m10 | `DISFact.sum_pdfGraphs_one_eq_wilson` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
+| P4.h8.s2.z1 | `DISFact.TargetSingleGluon` | `DISFact/Assembly/OrderOnePdfClassify.lean` | def | def |  |
+| P4.h8.s2.z2 | `DISFact.HasQuarkTadpole` | `DISFact/Assembly/OrderOnePdfClassify.lean` | def | def |  |
+| P4.h8.s2.z9 | `DISFact.pdf_eikonal_not_target` | `DISFact/Assembly/OrderOnePdfClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z10 | `DISFact.pdf_no_eikonalG_of_op_pair` | `DISFact/Assembly/OrderOnePdfClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z11 | `DISFact.pdf_op_legs` | `DISFact/Assembly/OrderOnePdfClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z12 | `DISFact.orderOne_eikonalG_legs` | `DISFact/Assembly/OrderOnePdfClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z13 | `DISFact.pdfOrderOne_vertex_kind` | `DISFact/Assembly/OrderOnePdfClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z14 | `DISFact.mem_orderOneWilsonLabellings_of_legs` | `DISFact/Assembly/OrderOnePdfClassify.lean` | theorem | proved |  |
+| P4.h8.s2.z3 | `DISFact.pdfOrderOne_classify` | `DISFact/Assembly/OrderOnePdfClassify.lean` | theorem | proved | Classification of order-one PDF graphs |
+| P4.h8.s2.z15 | `DISFact.GE.IsFund` | `DISFact/Assembly/OrderOnePdfColor.lean` | def | def |  |
+| P4.h8.s2.z15 | `DISFact.GE.shiftCol` | `DISFact/Assembly/OrderOnePdfColor.lean` | def | def |  |
+| P4.h8.s2.z15 | `DISFact.GE.col3_shiftCol` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z15 | `DISFact.GE.adjOf_shiftCol` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z15 | `DISFact.GE.shiftCol_neg` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z16 | `DISFact.GE.shiftOn` | `DISFact/Assembly/OrderOnePdfColor.lean` | def | def |  |
+| P4.h8.s2.z16 | `DISFact.GE.col3_shiftOn` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z16 | `DISFact.GE.adjOf_shiftOn` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z16 | `DISFact.GE.shiftEquiv` | `DISFact/Assembly/OrderOnePdfColor.lean` | def | def |  |
+| P4.h8.s2.z17 | `DISFact.GE.sum_assign_eq_zero_of_shift` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z18 | `DISFact.GE.targetFactor_congr_assign` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z19 | `DISFact.GE.sum_shift_diag` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z19 | `DISFact.GE.eikonalVertexColor_eq` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z20 | `DISFact.GE.sum_colorFactorD_shiftOn` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved | `tr t^a = 0` on a closed colour line |
+| P4.h8.s2.z21 | `DISFact.GE.pdfPreIntegrandD_eq_zero_of_shift` | `DISFact/Assembly/OrderOnePdfColor.lean` | theorem | proved |  |
+| P4.h8.s2.z22 | `DISFact.propMom_base_plus` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z22 | `DISFact.breakpoints_length_le_one` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z23 | `DISFact.termEvalD_eq_zero_of_breakpoints` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z24 | `DISFact.hardShape_one_spec` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z25 | `DISFact.loopCoeff_of_target_like` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z26 | `DISFact.exists_cutWilson_left` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z27 | `DISFact.pdfGraphValue_eq_zero_of_single_line` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z28 | `DISFact.OrderOnePdfData` | `DISFact/Assembly/OrderOnePdfVanish.lean` | structure | def | Vertices and operator legs of an order-one PDF graph |
+| P4.h8.s2.z28 | `DISFact.exists_orderOnePdfData` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z29 | `DISFact.OrderOnePdfData.quark_pair` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z29 | `DISFact.OrderOnePdfData.not_closed` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z29 | `DISFact.OrderOnePdfData.pair_ep` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z29 | `DISFact.OrderOnePdfData.pair_y` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z30 | `DISFact.OrderOnePdfData.loopCoeff_op` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z31 | `DISFact.OrderOnePdfData.target_like` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s1.z1 | `DISFact.IsTargetOnlyInsertion` | `DISFact/Assembly/OrderOneTargetOnly.lean` | def | def | Target-only insertion |
 | P4.h8.s1.z3 | `DISFact.orderOne_vertex_kind` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z4 | `DISFact.two_le_gPower_of_ne` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
