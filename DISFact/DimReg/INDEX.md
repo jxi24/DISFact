@@ -361,6 +361,31 @@ P0.F1d | DISFact.DR.hasDerivAt_feynDen | FeynmanParam.lean:37 | Derivative of th
 P0.F1e | DISFact.DR.hasDerivAt_feynPrim | FeynmanParam.lean:48 | Antiderivative
 P0.F1f | DISFact.DR.continuousOn_feynIntegrand | FeynmanParam.lean:63 | The integrand `1/(x A + (1 − x) B)²` is continuous on `[0, 1]`
 P0.F1 | DISFact.DR.feynman_two | FeynmanParam.lean:74 | Two-denominator Feynman parametrization (Peskin–Schroeder (A.40))
+P0a.4.0 | DISFact.DR.weightedLift | LebesgueProof.lean:22 | Weighted lift `(v, ρ) ↦ ρ^{s−r−1} f(v, ρ)` on `ℝʳ × ℝ`
+P0a.4.1a | DISFact.DR.norm_cpow_mul_le_add | LebesgueProof.lean:28 | Pointwise interpolation of power weights
+P0a.4.1 | DISFact.DR.integrable_cpow_mul_of_le | LebesgueProof.lean:46 | Interpolation of power weights
+P0a.4.1b | DISFact.DR.weightedLift_eq | LebesgueProof.lean:66 | The weighted lift with exponent `s − (r + 1)`
+P0a.4.2 | DISFact.DR.analyticAt_pieceIntegral_of_weighted | LebesgueProof.lean:74 | A piece integral is analytic where the weighted lift is integrable
+P0a.4.3 | DISFact.DR.integrableOn_weightedLift_natCast | LebesgueProof.lean:130 | The integrable lift gives the weighted lift at `σ = r + m`
+P0a.4.4 | DISFact.DR.radialDimReg_eq_lebesgue_of_strip | LebesgueProof.lean:176 | [P0a.4g] with strip integrability
+P0a.4.5a | DISFact.DR.measurable_list_prod_uncurry | LebesgueProof.lean:200 | Lists of measurable factors
+P0a.4.5b | DISFact.DR.measurable_uncurry_of_mem_wilsonGen | LebesgueProof.lean:212 | Generators are jointly measurable
+P0a.4.5c | DISFact.DR.measurable_uncurry_of_mem_admissible | LebesgueProof.lean:238 | Admissible integrands are jointly measurable (span induction from [P0a.4.5b])
+P0a.4.3' | DISFact.DR.integrableOn_weightedLift_of_mem_admissible | LebesgueProof.lean:249 | [P0a.4.3] for admissible integrands
+P0a.4.8a | DISFact.DR.meromorphicAt_pieceIntegral_of_continues | LebesgueProof.lean:260 | A continued piece is meromorphic on the continuation region
+P0a.4.8b | DISFact.DR.radialDimReg_eq_lebesgue_of_continues | LebesgueProof.lean:278 | [P0a.4g] from strip integrability and continuation regions
+P0a.4.9a | DISFact.DR.radialTail | LebesgueProofIR.lean:23 | Radial tail of a profile in dimension `x`
+P0a.4.9b | DISFact.DR.re_add_pos_of_cutoffOrder_le | LebesgueProofIR.lean:28 | The cutoff order exceeds `−Re x`
+P0a.4.9c | DISFact.DR.radialDRAny_eq_integral_add_tail | LebesgueProofIR.lean:37 | Splitting the radial continuation at `ρ = 1`
+P0a.4.9d | DISFact.DR.TailContinues | LebesgueProofIR.lean:48 | Tail continuation over `A` from `H`
+P0a.4.9e | DISFact.DR.TailContinues.mono | LebesgueProofIR.lean:56 | A tail continuation from `H` is one from every `H' ⊆ H`
+P0a.4.9f | DISFact.DR.norm_cpow_mul_le_of_le_one | LebesgueProofIR.lean:63 | One-sided power bound on `(0, 1]`
+P0a.4.9g | DISFact.DR.integrable_cpow_mul_of_ge | LebesgueProofIR.lean:73 | One-sided interpolation on `(0, 1]`
+P0a.4.9h | DISFact.DR.meromorphicAt_pieceIntegral_of_tail | LebesgueProofIR.lean:95 | (IR) The piece is meromorphic past the margin
+P0a.4.9i | DISFact.DR.radialDimReg_eq_lebesgue_of_tail | LebesgueProofIR.lean:168 | [P0a.4.8b] with a tail continuation
+P0a.4.10 | DISFact.DR.exists_weightedLift_margin | LebesgueProofIR.lean:207 | [TODO-def] (M) Margin
+P0a.4.11 | DISFact.DR.exists_continuesPiece_outer | LebesgueProofIR.lean:219 | [TODO-def] (UV) Outer piece continued past `r + m`
+P0a.4.12 | DISFact.DR.exists_tailContinues_of_mem_admissible | LebesgueProofIR.lean:230 | [TODO-def] Tail regularity of admissible integrands
 P0.M0c | DISFact.DR.gamma_ne_zero_codiscrete | MasterIntegrals.lean:15 | Off a discrete set of `s`, neither `Γ(s/2)` nor `Γ(b − s/2)` is at a pole
 P0.M1 | DISFact.DR.tadpole | MasterIntegrals.lean:55 | Massive tadpole
 P0.M3 | DISFact.DR.masslessTadpole | MasterIntegrals.lean:85 | Massless tadpole vanishes (scaleless)
@@ -375,15 +400,15 @@ P0.M4 | DISFact.DR.euclidean_scalar | MasterIntegrals.lean:218 | Euclidean scala
 P0.M5 | DISFact.DR.euclidean_l2 | MasterIntegrals.lean:233 | Euclidean master formula with an `ℓ_E²` numerator (Peskin–Schroeder (A.45) af...
 P0.M6 | DISFact.DR.euclidean_l4 | MasterIntegrals.lean:253 | Euclidean master formula with an `(ℓ_E²)²` numerator (Peskin–Schroeder (A.47)...
 P0.M8 | DISFact.DR.DimReg.WilsonAxioms.shift_propagator | MasterIntegrals.lean:277 | Completing the square (shift `ℓ → ℓ + x p`)
-P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:42 | Gaussian generators are good (#43)
-P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:52 | Massive complex-mass generators are good (#44)
-P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:60 | Massive real-mass generators are good (#44)
-P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:77 | Massless bubble, convergent-strip case (#45)
-P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:95 | Every complex-mass generator is good (#46)
-P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:105 | Every real-mass generator is good (#46)
-P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:117 | [TODO-def] Massless bubble
-P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:127 | [TODO-def] The radial construction obeys Wilson's axioms
-P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:141 | [TODO-def] Agreement with Lebesgue integration at integer dimension
+P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:43 | Gaussian generators are good (#43)
+P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:53 | Massive complex-mass generators are good (#44)
+P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:61 | Massive real-mass generators are good (#44)
+P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:78 | Massless bubble, convergent-strip case (#45)
+P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:96 | Every complex-mass generator is good (#46)
+P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:106 | Every real-mass generator is good (#46)
+P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:118 | [TODO-def] Massless bubble
+P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:128 | [TODO-def] The radial construction obeys Wilson's axioms
+P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:142 | [TODO-def] Agreement with Lebesgue integration at integer dimension
 P0.d1 | DISFact.DR.sphereArea | Radial.lean:19 | Area of the unit sphere in complex dimension `s`
 P0.d2 | DISFact.DR.radialIntegral | Radial.lean:23 | Radial integral `∫₀^∞ r^{s−1} f(r) dr` (Lebesgue integral; Mathlib's junk val...
 P0.d3 | DISFact.DR.propagatorClosedForm | Radial.lean:28 | Closed form of the propagator radial integral `M^{s−2b} Γ(s/2) Γ(b − s/2) / (...
