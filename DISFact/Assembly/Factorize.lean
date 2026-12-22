@@ -672,7 +672,7 @@ theorem evalD_disExpr_ct_of_not_mem_labellings (ren : MSbarScheme th radialDimRe
       Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkLeft f) ∧
       Γ ∉ CtGraphs.labellings (CtGraphs.antiCtQuarkRight f))
     (hcut : ¬ ∀ (k : GE.Kin th.nf) (R : GE.MomentumRouting Γ),
-      GE.onShellInsertion (GE.Term.base k R) = true)
+      onShellInsertion (GE.Term.base k R) = true)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) (Q μr : ℝ) (ε : ℂ) :
     GE.evalD radialDimReg (GE.disExpr th ren.ct T Γ i x Q μr) ε = 0 ∧
       regionValueD ren.ct T Γ i x Q μr ε = 0 := by
