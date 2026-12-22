@@ -289,7 +289,9 @@ an `l_reg²`-independent hard map (`hlsq`), lines `hs` with `ltCoeff² = 1` in t
 kinematics, and pre-integrand `(C (α η + tt γ η) + C (β η) X)(m) / ∏ⱼ (p_{hs j}² + iη)` at the
 hard momenta, then for large `tt` its compensator input [GE.E30a] is `twoPoleG` at `1/tt`
 (h5zz33 in factor form, then `tendsto_residue_sum_twoPoleG`; the poles are distinct for every
-`η > 0` since `x₀ ≠ x₁`). -/
+`η > 0` since `x₀ ≠ x₁`).
+TODO (B62 After #194): restate on the σ/φ average (hypotheses `hlsq`/`hG` describe the old
+frame `v = 0`, `lsq = -tt`, `extra = false`). -/
 theorem uvBarInput_eventually_twoPoleG (t : Term Γ) [Unique (FreeLoop t)]
     (hv : virtFree t = fun _ => true) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) (ε : ℂ)
     {k : Fin Γ.g.loops} {i : Fin (cutReps (Γ := Γ)).length} (hk : t.hardPlus = some k)
@@ -330,59 +332,7 @@ theorem uvBarInput_eventually_twoPoleG (t : Term Γ) [Unique (FreeLoop t)]
             ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * β₀)
             ((((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ) * γ₀)
             (Finset.univ.filter fun j => x j < 0) (tt : ℂ)⁻¹)) := by
-  set J : ℂ := (((hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).2 : ℝ) : ℂ)
-    with hJ
-  have hxne : ∀ j, x j ≠ 0 := fun j => by
-    fin_cases j
-    · exact hx0
-    · exact hx1
-  filter_upwards [tendsto_residue_sum_twoPoleG x a hx0 hx1 hx (hα.const_mul J) (hβ.const_mul J)
-    (hγ.const_mul J) (Finset.univ.filter fun j => x j < 0)] with tt htt
-  beta_reduce at htt
-  simp only [uvBarInput]
-  refine Tendsto.limUnder_eq (((htt.const_mul (2 * Real.pi * Complex.I)).const_mul
-    (∏ j, (2 * ((x j : ℝ) : ℂ)))⁻¹).const_mul _ |>.congr' ?_)
-  filter_upwards [self_mem_nhdsWithin] with η hη
-  have hη' : (0 : ℝ) < η := hη
-  have hdeg : (C (α η + tt * γ η) + C (β η) * X).natDegree + 1 ≤ 2 := by
-    have : (C (α η + tt * γ η) + C (β η) * X).natDegree ≤ 1 :=
-      (natDegree_add_le _ _).trans (max_le ((natDegree_C _).le.trans zero_le_one)
-        ((natDegree_C_mul_le _ _).trans natDegree_X_le))
-    omega
-  have hinj : Function.Injective fun j => LF.lfPole
-      ((t.factorTerm.propMom (hs j)
-        (hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) 0).1).plus *
-        freeSlope t (hs j) (default : FreeLoop t).1)
-      0 (-(sqD t.factorTerm ⟨Pi.single u 1,
-        (hardMap t (Pi.single u 1) (-tt) (Function.update ℓ u ((ℓ u).1, 0)) 0).1, -tt,
-          false⟩ (hs j)).re) η := by
-    intro j j' hjj
-    have him := congrArg Complex.im hjj
-    simp only [LF.lfPole_im, hlsq, ← hxdef] at him
-    have h2 : ∀ j, 2 * x j ≠ 0 := fun j => mul_ne_zero two_ne_zero (hxne j)
-    rw [div_eq_div_iff (h2 j) (h2 j')] at him
-    have h3 := mul_left_cancel₀ (neg_ne_zero.mpr hη'.ne') him
-    have hxj : x j = x j' := by linarith
-    fin_cases j <;> fin_cases j'
-    · rfl
-    · exact absurd hxj hx
-    · exact absurd hxj.symm hx
-    · rfl
-  have key := minusValue_hardMap_lfLoop_factor t hv (Pi.single u 1) (-tt)
-    (Function.update ℓ u ((ℓ u).1, 0)) false η hη' hk hi hfree hlsub hs
-    (fun s => preIntegrandD t s η (4 - 2 * ε)) (C (α η + tt * γ η) + C (β η) * X)
-    (hG tt η hη') (fun j => by rw [hlsq, ← hxdef]; exact hxne j) hinj hdeg
-  beta_reduce at key
-  rw [key]
-  have hE : ∀ j, -(sqD t.factorTerm ⟨Pi.single u 1,
-      (hardMap t (Pi.single u 1) 0 (Function.update ℓ u ((ℓ u).1, 0)) 0).1, -tt, false⟩
-        (hs j)).re = a j + tt := fun j => by
-    rw [neg_sqD_re_neg_lsq _ _ _ _ _ _ (hc j), hadef]
-  have hP : C J * (C (α η + tt * γ η) + C (β η) * X) =
-      C (J * α η + tt * (J * γ η)) + C (J * β η) * X := by
-    simp only [C_mul, C_add]
-    ring
-  simp only [hlsq, ← hxdef, hE, ← hJ, hP]
+  sorry
 
 /-- **[R.15a.3.p3.A6.1]** A polynomial of degree `≤ 1` times a constant in the `C a + C b X` form
 of `uvBarInput_eventually_twoPoleG` (`γ = 0`). -/
