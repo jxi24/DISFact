@@ -361,6 +361,8 @@ P0.F1d | DISFact.DR.hasDerivAt_feynDen | FeynmanParam.lean:37 | Derivative of th
 P0.F1e | DISFact.DR.hasDerivAt_feynPrim | FeynmanParam.lean:48 | Antiderivative
 P0.F1f | DISFact.DR.continuousOn_feynIntegrand | FeynmanParam.lean:63 | The integrand `1/(x A + (1 − x) B)²` is continuous on `[0, 1]`
 P0.F1 | DISFact.DR.feynman_two | FeynmanParam.lean:74 | Two-denominator Feynman parametrization (Peskin–Schroeder (A.40))
+P0.M2.1 | DISFact.DR.masslessBubble_of_re_pos | MasslessBubbleProof.lean:19 | Massless bubble on the convergent strip
+P0.M2.2 | DISFact.DR.masslessBubble_of_not_re_pos | MasslessBubbleProof.lean:31 | [TODO-def] Massless bubble off the convergent strip
 P0.M0c | DISFact.DR.gamma_ne_zero_codiscrete | MasterIntegrals.lean:15 | Off a discrete set of `s`, neither `Γ(s/2)` nor `Γ(b − s/2)` is at a pole
 P0.M1 | DISFact.DR.tadpole | MasterIntegrals.lean:55 | Massive tadpole
 P0.M3 | DISFact.DR.masslessTadpole | MasterIntegrals.lean:85 | Massless tadpole vanishes (scaleless)
@@ -375,15 +377,15 @@ P0.M4 | DISFact.DR.euclidean_scalar | MasterIntegrals.lean:218 | Euclidean scala
 P0.M5 | DISFact.DR.euclidean_l2 | MasterIntegrals.lean:233 | Euclidean master formula with an `ℓ_E²` numerator (Peskin–Schroeder (A.45) af...
 P0.M6 | DISFact.DR.euclidean_l4 | MasterIntegrals.lean:253 | Euclidean master formula with an `(ℓ_E²)²` numerator (Peskin–Schroeder (A.47)...
 P0.M8 | DISFact.DR.DimReg.WilsonAxioms.shift_propagator | MasterIntegrals.lean:277 | Completing the square (shift `ℓ → ℓ + x p`)
-P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:39 | Gaussian generators are good (#43)
-P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:49 | Massive complex-mass generators are good (#44)
-P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:57 | Massive real-mass generators are good (#44)
-P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:74 | Massless bubble, convergent-strip case (#45)
-P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:92 | Every complex-mass generator is good (#46)
-P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:102 | Every real-mass generator is good (#46)
-P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:114 | [TODO-def] Massless bubble
-P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:124 | [TODO-def] The radial construction obeys Wilson's axioms
-P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:129 | [TODO-def] Agreement with Lebesgue integration at integer dimension
+P0.G1 | DISFact.DR.splitGood_gaussian | OpenTasks.lean:40 | Gaussian generators are good (#43)
+P0.G2 | DISFact.DR.splitGood_propagatorProductC_massive | OpenTasks.lean:50 | Massive complex-mass generators are good (#44)
+P0.G2a | DISFact.DR.splitGood_propagatorProduct_massive | OpenTasks.lean:58 | Massive real-mass generators are good (#44)
+P0.G3 | DISFact.DR.splitGood_masslessBubble | OpenTasks.lean:75 | Massless bubble, convergent-strip case (#45)
+P0.G4 | DISFact.DR.splitGood_propagatorProductC | OpenTasks.lean:93 | Every complex-mass generator is good (#46)
+P0.G4a | DISFact.DR.splitGood_propagatorProduct | OpenTasks.lean:103 | Every real-mass generator is good (#46)
+P0.M2 | DISFact.DR.masslessBubble | OpenTasks.lean:115 | [TODO-def] Massless bubble
+P0b | DISFact.radialDimReg_wilsonAxioms | OpenTasks.lean:128 | [TODO-def] The radial construction obeys Wilson's axioms
+P0a.4 | DISFact.radialDimReg_eq_lebesgue | OpenTasks.lean:133 | [TODO-def] Agreement with Lebesgue integration at integer dimension
 P0.d1 | DISFact.DR.sphereArea | Radial.lean:19 | Area of the unit sphere in complex dimension `s`
 P0.d2 | DISFact.DR.radialIntegral | Radial.lean:23 | Radial integral `∫₀^∞ r^{s−1} f(r) dr` (Lebesgue integral; Mathlib's junk val...
 P0.d3 | DISFact.DR.propagatorClosedForm | Radial.lean:28 | Closed form of the propagator radial integral `M^{s−2b} Γ(s/2) Γ(b − s/2) / (...
