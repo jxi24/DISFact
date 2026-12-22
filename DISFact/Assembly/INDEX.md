@@ -1497,8 +1497,16 @@ R.15a.3.E.h2j34 | DISFact.CtGraphs.GE.catEarsSelfEnergy_inner | UVCatEarsOrdinar
 R.15a.3.E.h2j35 | DISFact.CtGraphs.GE.catEarsSelfEnergy_half | UVCatEarsOrdinaryN4.lean:305 | A self-energy entry with a chained third leg (B67, h2j step 2b)
 R.15a.3.E.h2j36 | DISFact.CtGraphs.GE.catEarsSelfEnergy_classify | UVCatEarsOrdinaryN4.lean:356 | Self-energy entries on the gluon line are N4 (B67, h2j step 2b)
 R.15a.3.E.h2j37 | DISFact.CtGraphs.GE.catEars_ordinary_classify | UVCatEarsOrdinaryN4.lean:411 | Ordinary classification at `k = 2` (B67, h2j)
-R.15a.3.E.h2o1 | DISFact.GE.lfMom_eq_sum | UVCatEarsRelabel.lean:23 | The light-front line momentum is affine in the loop variables (any number of...
-R.15a.3.E.h2o2 | DISFact.GE.integral_eq_of_lfMom_eq_equiv | UVCatEarsRelabel.lean:34 | Change of loop variables matching cut momenta (multi-loop form of [R.15a.3.p2...
+R.15a.3.E.h2o1 | DISFact.GE.lfMom_eq_sum | UVCatEarsRelabel.lean:26 | The light-front line momentum is affine in the loop variables (any number of...
+R.15a.3.E.h2o2 | DISFact.GE.integral_eq_of_lfMom_eq_equiv | UVCatEarsRelabel.lean:37 | Change of loop variables matching cut momenta (multi-loop form of [R.15a.3.p2...
+R.15a.3.E.h2o3 | DISFact.GE.matMap | UVCatEarsRelabel.lean:53 | Matrix map on a product of copies of a vector space
+R.15a.3.E.h2o3 | DISFact.GE.matMap_apply | UVCatEarsRelabel.lean:59 | Unfolding of [matMap]
+R.15a.3.E.h2o3 | DISFact.GE.matMap_mul | UVCatEarsRelabel.lean:63 | [matMap] is multiplicative
+R.15a.3.E.h2o3 | DISFact.GE.matMap_one | UVCatEarsRelabel.lean:70 | [matMap] of the identity matrix
+R.15a.3.E.h2o4 | DISFact.GE.det_matMap | UVCatEarsRelabel.lean:75 | Determinant of [matMap]
+R.15a.3.E.h2o5 | DISFact.GE.measurePreserving_matMap_add | UVCatEarsRelabel.lean:95 | Unimodular affine maps preserve volume (step S3(a) of B67)
+R.15a.3.E.h2o6 | DISFact.GE.matMapAddEquiv | UVCatEarsRelabel.lean:108 | The affine map `ℓ ↦ A·ℓ + w` as a measurable equivalence (`B * A = 1`)
+R.15a.3.E.h2o7 | DISFact.GE.integral_eq_of_lfMom_eq_unimodular | UVCatEarsRelabel.lean:128 | Change of loop variables between two routings, unimodular case (S3(b) of B67)
 R.15a.3.E.h2k2a | DISFact.Chain.cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:28 | CDR [N.U11] at `d` is CDR at `d = 3` with the `l_T²` part rescaled by `(d − 2...
 R.15a.3.E.h2k2a | DISFact.Chain.mapM_cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:41 | The same for a list of terms (`List.mapM`)
 R.15a.3.E.h2k2b | DISFact.Chain.elimNP_mul | UVCatEarsSplitR0.lean:51 | Elimination [N.U8] with polynomial coefficients is linear in the coefficient
