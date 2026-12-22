@@ -208,13 +208,70 @@ theorem openChain_relabel_eq_none_of_legs (t : Term (Γ.relabel σV σH)) {vT : 
   rw [hlen]
   exact hl
 
+/-- **[R.15a.3.E.h2p9a]** `findField` at a relabelled vertex with at most one half-edge of the
+species (as main's [R.15a.3.p2i.h10], which is private). -/
+theorem findField_unrelabel_of_le (v : Fin Γ.g.nV) (f : FieldKind nf)
+    (hu : ((hList Γ v).filter fun h => Γ.g.field h = f).length ≤ 1) :
+    findField (Γ.relabel σV σH) (σV v) f 0 = (findField Γ v f 0).map σH := by
+  have h := filter_perm_map' (hList_relabel_perm Γ σV σH v)
+    (p := fun h => decide (Γ.g.field h = f))
+    (p' := fun h => decide ((Γ.relabel σV σH).g.field h = f))
+    (fun a => by erw [relabel_field])
+  unfold findField
+  cases he : (hList Γ v).filter (fun h => decide (Γ.g.field h = f)) with
+  | nil =>
+    rw [he] at h
+    rw [List.Perm.eq_nil h]
+    rfl
+  | cons a l =>
+    cases l with
+    | nil =>
+      rw [he] at h
+      rw [List.perm_singleton.mp h]
+      rfl
+    | cons b l =>
+      rw [he] at hu
+      simp at hu
+
+/-- **[R.15a.3.E.h2p9b]** The next quark line transports when the quark slots are unique at the
+non-target vertices (the walk stops at the target). -/
+theorem nextQuark_unrelabel_of_nt
+    (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f,
+      ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
+    (a : Fin Γ.g.nH) :
+    nextQuark (Γ := Γ.relabel σV σH) (σH a) = (nextQuark a).map σH := by
+  unfold nextQuark
+  dsimp only
+  erw [relabel_pair, relabel_vtx, relabel_kind, relabel_field]
+  split
+  · rfl
+  · rename_i hT
+    cases Γ.g.field a with
+    | quark f => exact findField_unrelabel_of_le _ _ (hu _ hT f)
+    | _ => rfl
+
+/-- **[R.15a.3.E.h2p9c]** [R.15a.3.E.h2p9b] along the walk [GE.E12a]. -/
+theorem walkQuark_unrelabel_of_nt
+    (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f,
+      ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
+    (n : ℕ) (a : Fin Γ.g.nH) :
+    walkQuark (Γ := Γ.relabel σV σH) n (σH a) = (walkQuark n a).map σH := by
+  induction n generalizing a with
+  | zero => rfl
+  | succ n ih =>
+    simp only [walkQuark, nextQuark_unrelabel_of_nt hu]
+    cases nextQuark a with
+    | none => rfl
+    | some b => exact congrArg (List.cons (σH b)) (ih b)
+
 /-- **[R.15a.3.E.h2p9]** Without gluon half-edges and with at most one quark slot of each
-flavour at every vertex, the open chains [GE.E24n] of a relabelled base term are, up to order,
+flavour at every non-target vertex, the open chains [GE.E24n] of a relabelled base term are, up to order,
 the half-edge images of those at the pulled-back routing. -/
 theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
     {vT : Fin Γ.g.nV} {hss : List (List (Fin Γ.g.nH))}
     (ht : ∀ v, Γ.g.kind v = .target ↔ v = vT)
-    (hu : ∀ v f, ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
+    (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f,
+      ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
     (hg : ∀ h, Γ.g.field h ≠ .gluon)
     (ho : openChains (Term.base k R.unrelabel) = some hss) :
     ∃ hss₁, openChains (Term.base k R) = some hss₁ ∧ hss₁.Perm (hss.map (List.map σH)) := by
@@ -264,7 +321,7 @@ theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV �
     refine (hst.map _).trans (List.Perm.of_eq ?_)
     erw [List.map_map, List.map_map]
     refine List.map_congr_left fun a _ => ?_
-    exact congrArg (List.cons (σH a)) (walkQuark_unrelabel hu _ a)
+    exact congrArg (List.cons (σH a)) (walkQuark_unrelabel_of_nt hu _ a)
   have hie : ∀ {α : Type} (l : List α), l.isEmpty = (l.length == 0) := fun l => by
     cases l <;> rfl
   have hlen0 : starts₁.length = starts₀.length := by
