@@ -392,10 +392,10 @@ def pdf_chain(g, op):
     if op == 'g':
         return None
     legs = tlegs(g)
-    k = sum(POWER[x] for x in g.kinds)
-    three = (k == 1 and len(legs) == 3 and any(f[0] == 'q' for f, _, _ in legs)
-             and any(f[0] == 'Q' for f, _, _ in legs) and any(f == 'g' for f, _, _ in legs))
-    if not (len(legs) == 2 or three):
+    # [GE.E32] pdfGluonLegTarget (B94 item 1 (A)): one quark, one antiquark, all gluons at the Wilson line
+    wilson = (len(legs) >= 3 and sum(f[0] == 'q' for f, _, _ in legs) == 1 and sum(f[0] == 'Q' for f, _, _ in legs) == 1
+              and all(f[0] in 'qQ' or (f == 'g' and g.kinds[w] == EIK) for f, _, w in legs))
+    if not (len(legs) == 2 or wilson):
         return None
     q = [(f, w) for f, _, w in legs if f[0] == 'q']
     if not q:
