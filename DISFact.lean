@@ -196,6 +196,9 @@ import DISFact.Assembly.UVCancelVertexLeftChainBeta
 import DISFact.Assembly.UVCancelVertexLeftChainAE
 import DISFact.Assembly.UVCancelVertexLeftChainPt
 import DISFact.Assembly.UVCancelVertexLeftChainK
+import DISFact.Assembly.UVCancelAntiVertexLeftRouting
+import DISFact.Assembly.UVCancelAntiVertexLeftFree
+import DISFact.Assembly.UVCancelAntiVertexLeftChain
 import DISFact.Assembly.UVCancelVertexLeftA6Res
 import DISFact.Assembly.UVCancelVertexLeftKF
 import DISFact.Assembly.UVCancelVertexLeftKG
