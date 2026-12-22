@@ -1206,6 +1206,23 @@ R.15a.3.p3.h5zz51 | DISFact.vertexLeft_plus_two_four | UVCancelVertexLeftAE.lean
 R.15a.3.p3.h5zz51 | DISFact.hardSub_comp_id_apply_of_all | UVCancelVertexLeftAE.lean:161 | The hard-part substitution after the identity, when every loop flows into `A`
 R.15a.3.p3.h5zz51 | DISFact.vertexLeft_propMom_seven | UVCancelVertexLeftAE.lean:171 | The hard cut line `7` on `t₁ ∈ approxTerm {0, 3} b` (`b` with identity substi...
 R.15a.3.p3.h5zz51 | DISFact.vertexLeft_hardMap_plus_zero_const | UVCancelVertexLeftAE.lean:203 | `k̂⁺` is a constant
+R.15a.3.p3.q3 | DISFact.GE.lcNeg_minusShift_mul | UVCancelVertexLeftAntiNum.lean:19 | Negation commutes with the minus shift (the shift negated)
+R.15a.3.p3.h5zz44 | DISFact.antiVertexLeftS1_hardMap | UVCancelVertexLeftAntiNum.lean:27 | [R.15a.3.p3.h5zz44] on the antiquark graph `vertexLeftQ true f`
+R.15a.3.p3.h5zz45 | DISFact.antiVertexLeftS2_hardMap | UVCancelVertexLeftAntiNum.lean:60 | [R.15a.3.p3.h5zz45] on the antiquark graph `vertexLeftQ true f`
+R.15a.3.p3.h5zz47 | DISFact.antiVertexLeftDenLines | UVCancelVertexLeftAntiNum.lean:96 | The `m`-dependent denominator lines of the antiquark graph
+R.15a.3.p3.h5zz47 | DISFact.antiVertexLeftS1_hG | UVCancelVertexLeftAntiNum.lean:101 | `hG` for `S₁` on the antiquark graph `vertexLeftQ true f` (as `vertexLeftS1_h...
+R.15a.3.p3.h5zz47 | DISFact.antiVertexLeftS2_hG | UVCancelVertexLeftAntiNum.lean:133 | `hG` for `S₂` on the antiquark graph `vertexLeftQ true f` (as `vertexLeftS2_h...
+R.15a.3.p3.q3 | DISFact.lcDot_comm | UVCancelVertexLeftAntiS2.lean:20 | `LC.dot` is symmetric
+R.15a.3.p3.q3 | DISFact.lcDot_lcNeg_left | UVCancelVertexLeftAntiS2.lean:24 | `LC.dot` is odd in its first vector
+R.15a.3.p3.q3 | DISFact.lcDot_lcNeg_right | UVCancelVertexLeftAntiS2.lean:28 | `LC.dot` is odd in its second vector
+R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1Form | UVCancelVertexLeftAntiS2.lean:34 | The `T₁V` scalar shape ([R.15a.3.p3.h5zz23]'s right-hand side with the data a...
+R.15a.3.p3.h5zz26 | DISFact.vertexLeftS2Form | UVCancelVertexLeftAntiS2.lean:51 | The `T₀T₁V` scalar shape ([R.15a.3.p3.h5zz26]'s right-hand side with the data...
+R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq_form | UVCancelVertexLeftAntiS2.lean:68 | [R.15a.3.p3.h5zz23] as the shape `vertexLeftS1Form`
+R.15a.3.p3.h5zz23 | DISFact.antiVertexLeftS1_eq_form | UVCancelVertexLeftAntiS2.lean:80 | Lean `ζ = +1`, `T₁V`
+R.15a.3.p3.h5zz18 | DISFact.antiVertexLeftS2 | UVCancelVertexLeftAntiS2.lean:97 | [R.15a.3.p3.h5zz18] on the antiquark graph `vertexLeftQ true f`
+R.15a.3.p3.h5zz26 | DISFact.vertexLeftS2_eq_form | UVCancelVertexLeftAntiS2.lean:109 | [R.15a.3.p3.h5zz26] as the shape `vertexLeftS2Form`
+R.15a.3.p3.h5zz26 | DISFact.antiVertexLeftS2_eq_form | UVCancelVertexLeftAntiS2.lean:127 | Lean `ζ = +1`, `T₀T₁V`
+R.15a.3.p3.h5zz19 | DISFact.antiVertexLeft_preIntegrandD_sub | UVCancelVertexLeftAntiS2.lean:157 | [R.15a.3.p3.h5zz19] on the antiquark graph `vertexLeftQ true f` ([R.15a.3.p3....
 R.15a.3.p3.h5zz55 | DISFact.Subtraction.remainder_eq_of_two | UVCancelVertexLeftChain.lean:26 | Remainder on a two-element region poset `R₁ < R₀`
 R.15a.3.p3.h5zz56 | DISFact.vertexLeftQ_region_A | UVCancelVertexLeftChain.lean:49 | The collinear set of a region of `vertexLeft` is `{0}` or `{0, 3}`
 R.15a.3.p3.h5zz56 | DISFact.vertexLeft_region_A | UVCancelVertexLeftChain.lean:66 | Wrapper (until the consumers use `vertexLeftQ`)
