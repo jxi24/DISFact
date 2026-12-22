@@ -1412,6 +1412,15 @@ R.15a.3.p3.A6.1 | DISFact.GE.ltCoeff_single | UVCancelVertexLeftKHAvg.lean:488 |
 R.15a.3.p3.A6.1 | DISFact.GE.sqD_update_perp | UVCancelVertexLeftKHAvg.lean:498 | KH.d step 2b
 R.15a.3.p3.A6.1 | DISFact.GE.sqD_hardMap_update_perp | UVCancelVertexLeftKHAvg.lean:519 | KH.d step 2b on the hard map
 R.15a.3.p3.A6.1 | DISFact.GE.sqD_hardMap_shell | UVCancelVertexLeftKHAvg.lean:552 | KH.d step 2b, shell point [GE.E30c]
+R.15a.3.p3.A6.1 | DISFact.GE.eventually_crossQ_bounds | UVCancelVertexLeftKHd.lean:22 | KH.d
+R.15a.3.p3.A6.1 | DISFact.GE.norm_crossQ_ge | UVCancelVertexLeftKHd.lean:38 | KH.d
+R.15a.3.p3.A6.1 | DISFact.GE.crossQ_cond | UVCancelVertexLeftKHd.lean:44 | KH.d
+R.15a.3.p3.A6.1 | DISFact.GE.continuous_crossTerm | UVCancelVertexLeftKHd.lean:54 | KH.d
+R.15a.3.p3.A6.1 | DISFact.GE.sq_sqrt_shell_le | UVCancelVertexLeftKHd.lean:74 | KH.d
+R.15a.3.p3.A6.1 | DISFact.GE.norm_crossAvg_sub_le | UVCancelVertexLeftKHd.lean:84 | KH.d, one term of the shell bound
+R.15a.3.p3.A6.1 | DISFact.GE.continuous_crossIntegrand | UVCancelVertexLeftKHd.lean:114 | KH.d
+R.15a.3.p3.A6.1 | DISFact.GE.limUnder_crossShell_isBigO | UVCancelVertexLeftKHd.lean:140 | KH.d (abstract)
+R.15a.3.p3.A6.1 | DISFact.GE.twoPoleG_inv_eq_cross | UVCancelVertexLeftKHd.lean:270 | KH.d step 4, old-frame value
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T1V | UVCancelVertexLeftKI.lean:21 | On `vertexLeft`, `ltCoeff` of lines `2`, `4` of the factor term of `t₁ ∈ appr...
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_loopCoeff_three_one | UVCancelVertexLeftKI.lean:44 | On `vertexLeft`, loop `1` does not run through the target line `0`–`3` (half-...
 R.15a.3.p3.A6.1 | DISFact.vertexLeft_ltCoeff_sq_T0T1V | UVCancelVertexLeftKI.lean:55 | `vertexLeft_ltCoeff_sq_T1V` for `t₂ ∈ approxTerm {0, 3} t₀`
