@@ -147,6 +147,132 @@ theorem vertexLeft_preIntegrandD_chain_hardMap' (f : Fin th.nf)
     (vertexLeft_ltCoeff_hard f hm dir).1 (vertexLeft_ltCoeff_hard f hm dir).2
     (hs 5 (by decide) _) (hs 7 (by decide) _) e η d m
 
+/-- **[R.15a.3.p3.h5zz65]** `vertexLeftChainBase` over `vertexLeftQ a f`. -/
+def vertexLeftQChainBase (a : Bool) (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeftQ a f)) :
+    GE.Term (CtGraphs.vertexLeftQ a f) :=
+  { b with
+    vsub := fun v => if v = 3 then (hardSub b.route {0}).comp (b.vsub v) else b.vsub v
+    lsub := fun h => if h ∈ ({2, 4, 6, 9} : Finset (Fin 12)) then
+      (hardSub b.route {0}).comp (b.lsub h) else b.lsub h }
+
+/-- **[R.15a.3.p3.h5zz65]** `vertexLeftChainBase_fields` over `vertexLeftQ a f`. -/
+theorem vertexLeftQChainBase_fields (a : Bool) (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeftQ a f)) :
+    (vertexLeftQChainBase a f b).route = b.route ∧ (vertexLeftQChainBase a f b).pairProj = b.pairProj ∧
+      (vertexLeftQChainBase a f b).kin = b.kin ∧ (vertexLeftQChainBase a f b).gnum = b.gnum ∧
+      (vertexLeftQChainBase a f b).ins = b.ins ∧ (vertexLeftQChainBase a f b).vsub 0 = b.vsub 0 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, if_neg (t := (hardSub b.route {0}).comp (b.vsub 0)) (by decide : (0 : Fin 5) ≠ 3)⟩
+
+/-- **[R.15a.3.p3.h5zz65]** `vertexLeft_chain_mem_base` over `vertexLeftQ a f`. -/
+theorem vertexLeftQ_chain_mem_base (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
+    t₂ ∈ (approxTerm {0, 3} (vertexLeftQChainBase a f b)).support := by
+  rw [vertexLeftQ_chain_term a f hb h₁ h₂]
+  have e₁ := (vertexLeftQ_approxTerm a f b).2
+  rw [e₁, Finsupp.support_single _ one_ne_zero, Finset.mem_singleton] at h₁
+  subst h₁
+  rw [(vertexLeftQ_approxTerm a f (vertexLeftQChainBase a f b)).2,
+    Finsupp.support_single _ one_ne_zero, Finset.mem_singleton]
+  simp only [vertexLeftQChainBase, addPair, kGluonsExcept, onShellHard, momProj, targetLoop]
+  congr 1
+  · funext v; fin_cases v <;> simp
+  · funext h; fin_cases h <;> simp
+
+/-- **[R.15a.3.p3.h5zz65]** `vertexLeft_hardCut_chain` over `vertexLeftQ a f`. -/
+theorem vertexLeftQ_hardCut_chain (a : Bool) (f : Fin th.nf) {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hb : b.pairProj = []) (h₁ : t₁ ∈ (approxTerm {0, 3} b).support)
+    (h₂ : t₂ ∈ (approxTerm {0} t₁).support) :
+    ∃ i, GE.hardCut t₂ ⟨0, by simp [FGraph.loops]⟩ = some i := by
+  obtain ⟨-, hc0, hc1⟩ := vertexLeftQ_routing_eq a f hR
+  have h7 : GE.plusCoeff t₂ ⟨0, by simp [FGraph.loops]⟩ 7 =
+      GE.plusCoeff t₁ ⟨0, by simp [FGraph.loops]⟩ 7 := by
+    obtain rfl := vertexLeftQ_chain_term a f hb h₁ h₂
+    simp (config := {decide := true}) [GE.plusCoeff, GE.Term.propMom]
+  have hp := h7.trans (vertexLeftQ_plusCoeff_seven a f b hc0 hc1 hl t₁ h₁)
+  simp only [GE.hardCut]
+  generalize hL : GE.cutReps (Γ := CtGraphs.vertexLeftQ a f) = L
+  rw [GE.vertexLeftQ_cutReps a f] at hL
+  subst hL
+  simp [List.finRange_succ, hp]
+
+set_option maxHeartbeats 800000 in
+/-- **[R.15a.3.p3.h5zz66]** `vertexLeft_preIntegrandD_chain_hardMap'` over `vertexLeftQ a f` (line `cond a 8 5`,
+`(p₂, p₅) = cond a (−p₆, −p₈) (p₂, p₅)`, `vertexLeftQSpin`, `vertexLeftQDenLines`). -/
+theorem vertexLeftQ_preIntegrandD_chain_hardMap' (a : Bool) (f : Fin th.nf)
+    {b t₁ t₂ : GE.Term (CtGraphs.vertexLeftQ a f)}
+    (hR : GE.routing (CtGraphs.vertexLeftQ a f) = some b.route) (hl : ∀ h, b.lsub h = GE.MomSub.id _)
+    (hvb : ∀ v, b.vsub v = GE.MomSub.id _) (hinsb : ∀ h, b.ins h = 1)
+    (hb : b.pairProj = []) (hpdf : b.kin.pdf = none)
+    (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0} t₁).support)
+    (hgn : b.gnum 4 ≠ .kGluon) [Unique (GE.FreeLoop t₂)]
+    (dir : Fin (CtGraphs.vertexLeftQ a f).g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeftQ a f))
+    (e : Bool) (η : ℝ) (d : ℂ) (m : GE.FreeLoop t₂ → ℝ) :
+    GE.preIntegrandD t₂ ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, e⟩ η d =
+      1 / ((Nat.factorial (CtGraphs.vertexLeftQ a f).g.nV : ℂ) *
+          (Nat.factorial (CtGraphs.vertexLeftQ a f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
+        (-1 : ℂ) ^ GE.closedFermionLoops (Γ := CtGraphs.vertexLeftQ a f) *
+        (∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeftQ a f) => GE.tgtSpinOnly σ),
+          GE.colorFactorD t₂ σ * GE.targetFactor t₂ σ (GE.hardMap t₂ dir lsq ℓ 0).1 0 *
+            vertexLeftQSpin a f σ) *
+        ((C (Chain.sideConj true (-Complex.I) *
+            (1 / (LC.dot wilsonDir (GE.lcNeg (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ 0).1)) : ℂ)) *
+            (Model.SM.feynmanDenom true
+              (GE.sqD t₂.factorTerm ⟨dir, (GE.hardMap t₂ dir lsq ℓ 0).1, lsq, e⟩ (cond a 8 5)) η)⁻¹) *
+          vertexLeftN1k (t₂.factorTerm.kin.charge f) d
+            (t₂.factorTerm.propMom 4 (GE.hardMap t₂ dir lsq ℓ 0).1) t₂.factorTerm.kin.projectorP
+            (cond a (GE.lcNeg (t₂.factorTerm.propMom 6 (GE.hardMap t₂ dir lsq ℓ 0).1))
+              (t₂.factorTerm.propMom 2 (GE.hardMap t₂ dir lsq ℓ 0).1))
+            (cond a (GE.lcNeg (t₂.factorTerm.propMom 8 (GE.hardMap t₂ dir lsq ℓ 0).1))
+              (t₂.factorTerm.propMom 5 (GE.hardMap t₂ dir lsq ℓ 0).1))
+            (t₂.factorTerm.propMom 7 (GE.hardMap t₂ dir lsq ℓ 0).1)
+            (GE.freeSlope t₂ 4 (default : GE.FreeLoop t₂).1) 0 0
+            (GE.photonSplit d t₂.factorTerm.kin.projectorP t₂.factorTerm.kin.q t₂.kin.Q
+              t₂.kin.i)).eval ((m default : ℝ) : ℂ) /
+          ∏ j, Model.SM.feynmanDenom true
+            (GE.sqD t₂.factorTerm ⟨dir, (GE.hardMap t₂ dir lsq ℓ m).1, lsq, e⟩
+              (vertexLeftQDenLines a f j)) η) := by
+  cases a
+  · let _ : Unique (GE.FreeLoop (Γ := CtGraphs.vertexLeft f) t₂) := ‹Unique (GE.FreeLoop t₂)›
+    exact vertexLeft_preIntegrandD_chain_hardMap' f hR hl hvb hinsb hb hpdf h₁ h₂ hgn dir lsq ℓ e η d m
+  · have hm := vertexLeftQ_chain_mem_base true f hb h₁ h₂
+    obtain ⟨eR, eP, eK, eG, eI, eV⟩ := vertexLeftQChainBase_fields true f b
+    have hb' : (vertexLeftQChainBase true f b).pairProj = [] := eP.trans hb
+    have hpdf' : (vertexLeftQChainBase true f b).kin.pdf = none := by rw [eK]; exact hpdf
+    have hgn' : (vertexLeftQChainBase true f b).gnum 4 ≠ .kGluon := by rw [eG]; exact hgn
+    obtain ⟨t₀, h₀⟩ : ∃ t₀, t₀ ∈ (approxTerm {0} (vertexLeftQChainBase true f b)).support :=
+      ⟨_, by rw [(vertexLeftQ_approxTerm true f _).1, Finsupp.support_single _ one_ne_zero]
+             exact Finset.mem_singleton_self _⟩
+    obtain ⟨t₃, h₃⟩ : ∃ t₃, t₃ ∈ (approxTerm {0, 3} t₀).support :=
+      ⟨_, by rw [(vertexLeftQ_approxTerm true f _).2, Finsupp.support_single _ one_ne_zero]
+             exact Finset.mem_singleton_self _⟩
+    obtain ⟨-, hc0, hc1⟩ := vertexLeftQ_routing_eq true f hR
+    have hr1 : t₂.route = (vertexLeftQChainBase true f b).route := (approxTerm_support_fields _ _ t₂ hm).1
+    have hc0' : t₂.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by
+      rw [hr1, (vertexLeftQChainBase_fields true f b).1]; exact hc0
+    have hc1' : t₂.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by
+      rw [hr1, (vertexLeftQChainBase_fields true f b).1]; exact hc1
+    have hcb0 : (vertexLeftQChainBase true f b).route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 := by
+      rw [(vertexLeftQChainBase_fields true f b).1]; exact hc0
+    have hcb1 : (vertexLeftQChainBase true f b).route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 := by
+      rw [(vertexLeftQChainBase_fields true f b).1]; exact hc1
+    have hR' : GE.routing (CtGraphs.vertexLeftQ true f) = some (vertexLeftQChainBase true f b).route := by
+      rw [(vertexLeftQChainBase_fields true f b).1]; exact hR
+    obtain ⟨i, hi⟩ := vertexLeftQ_hardCut_chain true f hR hl hb h₁ h₂
+    have hs := vertexLeftQ_approxTerm_freeSlope true f (vertexLeftQChainBase true f b) t₂ hm
+    have hv0 : t₂.vsub 0 = GE.MomSub.id _ := by
+      rw [vertexLeftQ_vsub_zero_approx true f (by simp) hm, eV]
+      exact hvb 0
+    exact antiVertexLeft_preIntegrandD_T1V_hardMap f (b := vertexLeftQChainBase true f b) hb' hpdf' h₀ hm h₃ hgn'
+      hc0' hc1' hv0 dir lsq ℓ
+      (vertexLeftQ_hardPlus_approx true f hR' hm) hi (GE.vertexLeftQ_hfree true f t₂ hc0' hc1')
+      (GE.vertexLeftQ_hlsub true f t₂ hc0' hc1'
+        (vertexLeftQ_approxTerm_lsub_minus true f _ t₂ hm 7 (by simp) _ _) i)
+      (fun h => by rw [approxTerm_support_ins _ _ t₂ hm, eI]; exact hinsb h)
+      (vertexLeftQ_ltCoeff_hard true f hm dir).1 (vertexLeftQ_ltCoeff_hard true f hm dir).2
+      (hs 8 (by simp) _) (hs 7 (by simp) _) e η d m
+
 set_option maxHeartbeats 800000 in
 /-- **[R.15a.3.p3.A6.1] KH.d step 0: KH.a for the chain term** `t₂′ ∈ T_{0} t₁`, `t₁ ∈ T_{0,3} b`
 (through `t₂′ ∈ T_{0,3} (vertexLeftChainBase f b)`), UV loop `1`. -/
