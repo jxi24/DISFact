@@ -3,8 +3,9 @@ import DISFact.Graphs.BridgeGggOne
 /-!
 # `preIntegrandGD` at `d = 4` is the four-dimensional pre-integrand (B85 (A), [GE.15.g8])
 
-For one target-fed three-gluon vertex [GE.15.g6], for every gauge parameter `ξ`: [GE.E26g] at `d = 4` and the tree split equals [GE.E13]. The example graph is in
-BridgeGggExample.lean [GE.15.g9].
+For one target-fed three-gluon vertex [GE.15.g6], for every gauge parameter `ξ`: [GE.E26g] at
+`d = 4` and the tree split equals [GE.E13]. The example graph is in BridgeGggExample.lean
+[GE.15.g9]; the shape from `IsDIS` in BridgeGggShape.lean [GE.15.g10].
 -/
 
 namespace DISFact

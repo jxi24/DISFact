@@ -2186,7 +2186,8 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
 * quark lines: `ins · N · ins` with `N = i p̸/(p² + iη)` (conjugated right of the cut), the on-shell
   numerator `p̸_on` on virtual-loop lines (Q-G2), or `p̸` on a cut line (its `2π δ⁺` is in the
   minus integration); rows at the incoming end of the next vertex;
-* gluon lines [GE.E10b]: Feynman/covariant `g − (1 − ξ) k_μ k_ν/(k² + iη)` (B89), the K-gluon `+k^μ n^ν/(n·k)` (B23; `k^μ` at the
+* gluon lines [GE.E10b]: Feynman/covariant `g − (1 − ξ) k_μ k_ν/(k² + iη)` (B89), the K-gluon
+  `+k^μ n^ν/(n·k)` (B23; `k^μ` at the
   marked half-edge) or the transverse `g_T^{μν}`, each times `−i/(k² + iη)` (conjugated right),
   or `−g^{μν}` on a cut line;
 * ghost lines: `i/(k² + iη)`, or `1` on a cut line (ghost cuts kept, Q6; sign convention to be

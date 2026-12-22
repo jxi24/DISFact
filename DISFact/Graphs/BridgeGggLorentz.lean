@@ -4,8 +4,8 @@ import DISFact.Graphs.BridgeGgg
 # The three-gluon Lorentz part in the `d = 4` bridge (B85 (A), [GE.15.g5])
 
 Contraction of `GC_10 · VVV1` with the inner gluon line: the tensor of the gluon terms [GE.E23a]
-at the tree split is the four-dimensional numerator [GE.E10b], for every `ξ` (B89 (A)), and [GE.E24g2] `gggEntryD` is its contraction
-with the vertex.
+at the tree split is the four-dimensional numerator [GE.E10b], for every `ξ` (B89 (A)),
+and [GE.E24g2] `gggEntryD` is its contraction with the vertex.
 -/
 
 namespace DISFact
