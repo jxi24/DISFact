@@ -1633,6 +1633,7 @@ R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_snd_fst_ne | UVCatEarsCtFGHintMeas.lean:16
 R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_twoLoopLeg_ne | UVCatEarsCtFGHintMeas.lean:174 | Each of the four legs has plus component `≠ b` a.e
 R.15a.3.E.h2w74 | DISFact.CtGraphs.div_abs_div_rpow | UVCatEarsCtFGHintMeas.lean:185 | `w / |a/P|^{1−η} = P^{1−η} |a|^{η−1} w` for `a ≠ 0`, `P > 0`
 R.15a.3.E.h2w74 | DISFact.CtGraphs.integrable_amp_twoLoop | UVCatEarsCtFGHintMeas.lean:197 | Integrability of a two-loop four-leg target amplitude ([H3] `decay` at `N = 4...
+R.15a.3.E.h2w75 | DISFact.CtGraphs.measurePreserving_twoLoopLX | UVCatEarsCtFGHintMeas.lean:281 | Two loops' light-front variables and free minus components as `(ℝ×(ℝ×ℝ²))²`
 R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsCtFGNull.lean:21 | Affine hyperplanes are Haar-null
 R.15a.3.E.h2w39 | DISFact.CtGraphs.ae_dot_lineMom_ne_zero | UVCatEarsCtFGNull.lean:37 | The squared momentum of a line linear in `(ℓ⁺, m, ℓ_T)` with a nonzero loop c...
 R.15a.3.E.h2w40 | DISFact.CtGraphs.hardMap_fst_of_nil | UVCatEarsCtFGNull.lean:80 | Hard map without cut lines

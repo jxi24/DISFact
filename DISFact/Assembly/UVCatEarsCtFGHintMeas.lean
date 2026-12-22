@@ -275,4 +275,24 @@ theorem integrable_amp_twoLoop {T : TargetSubgraph nf} (hT : T.CollinearScaling)
         (by positivity)
       have := legW_nonneg T.m z.2; have := legW_nonneg T.m (z.2 + y'); positivity
 
+/-- **[R.15a.3.E.h2w75] Two loops' light-front variables and free minus components as
+`(ℝ×(ℝ×ℝ²))²`**: `(ℓ, m) ↦ ((ℓ₀⁺, m₀, ℓ₀_T), (ℓ₁⁺, m₁, ℓ₁_T))` is measure preserving
+(Lebesgue on both sides). -/
+theorem measurePreserving_twoLoopLX :
+    MeasurePreserving (fun p : (Fin 2 → LF.Momentum) × (Fin 2 → ℝ) =>
+      (((p.1 0).1, (p.2 0, (p.1 0).2)), ((p.1 1).1, (p.2 1, (p.1 1).2))))
+      (volume.prod volume) (volume.prod volume) := by
+  have hr : MeasurePreserving (fun a : LF.Momentum × ℝ => (a.1.1, (a.2, a.1.2)))
+      (volume.prod volume) (volume.prod (volume.prod volume)) := by
+    have h := (MeasurePreserving.id (volume : Measure ℝ)).prod
+      (Measure.measurePreserving_swap (μ := (volume : Measure (EuclideanSpace ℝ (Fin 2))))
+        (ν := (volume : Measure ℝ)))
+    exact h.comp (measurePreserving_prodAssoc volume volume volume)
+  have h1 := (measurePreserving_arrowProdEquivProdArrow LF.Momentum ℝ (Fin 2)
+    (fun _ => volume) (fun _ => volume)).symm
+  have h2 := measurePreserving_pi (fun _ : Fin 2 => (volume : Measure (LF.Momentum × ℝ)))
+    (fun _ : Fin 2 => (volume : Measure LX)) (f := fun _ a => (a.1.1, (a.2, a.1.2))) fun _ => hr
+  have h3 := measurePreserving_finTwoArrow (volume : Measure LX)
+  exact h3.comp (h2.comp h1)
+
 end DISFact.CtGraphs
