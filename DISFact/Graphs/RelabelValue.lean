@@ -406,7 +406,7 @@ theorem routing_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (σV : Equiv
 theorem targetFactorEdges_pdfTree {nf : ℕ} (b : Parton nf) (t : Term (pdfTree b)) :
     targetFactorEdges t 0 = [0, 1] := by
   have h : (hList (pdfTree b) 0).length = 2 := rfl
-  simp only [targetFactorEdges, h, show ((2 : ℕ) == 3) = false from rfl,
+  simp only [targetFactorEdges, h, show ¬ ((3 : ℕ) ≤ 2) by decide,
     Bool.false_eq_true, ite_false, beq_self_eq_true, Bool.or_true, ite_true]
   rfl
 
@@ -686,7 +686,7 @@ theorem targetFactorEdges_relabel_three {Γ : CutGraph nf}
   have hp := hList_relabel_perm Γ σV σH vT
   have hlen' : (hList (Γ.relabel σV σH) (σV vT)).length = 3 := by
     exact hp.length_eq.trans ((List.length_map (as := hList Γ vT) σH).trans hlen)
-  simp only [targetFactorEdges, hlen, hlen', beq_self_eq_true, ite_true]
+  simp only [targetFactorEdges, hlen, hlen', le_refl, ite_true]
   let le {G : CutGraph nf} (a b : Fin G.g.nH) : Bool :=
     decide (targetLegOrderKey (Γ := G) a ≤ targetLegOrderKey b)
   have sorted {G : CutGraph nf} (xs : List (Fin G.g.nH)) :
