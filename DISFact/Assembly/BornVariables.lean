@@ -287,7 +287,8 @@ theorem termEvalPlusAt_eq_flip (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) =
     termEvalPlusAt t ℓ η =
       (flipJac ((t.route.loopCoeff c j₀ : ℝ) * (ℓ j₀).1 + (t.route.qCoeff c : ℝ) * t.kin.q.plus,
         (t.route.loopCoeff c j₀ : ℝ) • (ℓ j₀).2) : ℂ) *
-      termEvalAt t (fun j => flipLoop (t.route.loopCoeff c j₀) (t.route.qCoeff c) t.kin.q (ℓ j)) η := by
+      termEvalAt t (fun j => flipLoop (t.route.loopCoeff c j₀) (t.route.qCoeff c) t.kin.q (ℓ j))
+        η := by
   have hne : t.route.loopCoeff c j₀ ≠ 0 := by rcases ha with h | h <;> simp [h]
   have hs := solveLoops_eq_of_oneCut t c j₀ hj hc hne heik
   have hcl : cutLoop t j₀ = true := by simp [cutLoop, hs]
@@ -453,6 +454,26 @@ theorem termEvalPlusAt_eq_flip (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) =
       push_cast
       ring
 
+/-- **[R.15c.1.m16a]** Integrals over the variables of a single loop are integrals over its
+light-front momentum. -/
+theorem integrable_oneLoop_iff {ι : Type*} [Fintype ι] [Unique ι] (F : (ι → LF.Momentum) → ℂ) :
+    (Integrable (fun z : LF.Momentum => F fun _ => z) ↔ Integrable F) ∧
+      ∫ z : LF.Momentum, F (fun _ => z) = ∫ ℓ, F ℓ := by
+  have hes := (volume_preserving_funUnique ι LF.Momentum).symm
+    (MeasurableEquiv.funUnique ι LF.Momentum)
+  have hsymm : (fun z : LF.Momentum => F fun _ => z) =
+      F ∘ (MeasurableEquiv.funUnique ι LF.Momentum).symm := by
+    funext z
+    refine congrArg F ((MeasurableEquiv.funUnique ι LF.Momentum).injective ?_)
+    rw [MeasurableEquiv.apply_symm_apply]
+    rfl
+  have hemb := (MeasurableEquiv.funUnique ι LF.Momentum).symm.measurableEmbedding
+  refine ⟨?_, ?_⟩
+  · rw [hsymm]
+    exact hes.integrable_comp_emb hemb
+  · refine (congrArg (fun f : LF.Momentum → ℂ => ∫ z, f z) hsymm).trans ?_
+    exact hes.integral_comp hemb F
+
 /-- **[R.15c.1.m16] The integrals of the two evaluators agree** for one loop with one cut line
 ([R.15c.1.m15], [R.15c.1.m12]), at finite `η`; integrability is equivalent. -/
 theorem integrable_termEvalPlusAt_iff (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) = [c])
@@ -461,13 +482,6 @@ theorem integrable_termEvalPlusAt_iff (hj : ∀ j, j = j₀) (hc : cutReps (Γ :
     (Integrable (fun ℓ => termEvalPlusAt t ℓ η) ↔ Integrable (fun ℓ => termEvalAt t ℓ η)) ∧
       ∫ ℓ, termEvalPlusAt t ℓ η = ∫ ℓ, termEvalAt t ℓ η := by
   let : Unique (Fin Γ.g.loops) := ⟨⟨j₀⟩, hj⟩
-  let e := MeasurableEquiv.funUnique (Fin Γ.g.loops) LF.Momentum
-  have he := volume_preserving_funUnique (Fin Γ.g.loops) LF.Momentum
-  have hes := he.symm e
-  have hsymm : ∀ z, e.symm z = fun _ => z := fun z => by
-    apply e.injective
-    rw [e.apply_symm_apply]
-    rfl
   set a : ℝ := (t.route.loopCoeff c j₀ : ℝ) with hadef
   have ha' : a = 1 ∨ a = -1 := by rcases ha with h | h <;> simp [hadef, h]
   have ha0 : a ≠ 0 := by rcases ha' with h | h <;> rw [h] <;> norm_num
@@ -494,23 +508,8 @@ theorem integrable_termEvalPlusAt_iff (hj : ∀ j, j = j₀) (hc : cutReps (Γ :
         g (flipLoop a (t.route.qCoeff c) t.kin.q z) := by
     filter_upwards [h1, h2] with z hz1 hz2
     exact termEvalPlusAt_eq_flip t c j₀ hj hc ha heik hqT (fun _ => z) hz1 hz2 η
-  have hF : (fun ℓ => termEvalPlusAt t ℓ η) ∘ e.symm = f := by
-    funext z
-    simp only [Function.comp, hsymm, f]
-  have hG : (fun ℓ => termEvalAt t ℓ η) ∘ e.symm = g := by
-    funext z
-    simp only [Function.comp, hsymm, g]
-  have hA := hes.integrable_comp_emb e.symm.measurableEmbedding
-    (g := fun ℓ => termEvalPlusAt t ℓ η)
-  have hB := hes.integrable_comp_emb e.symm.measurableEmbedding (g := fun ℓ => termEvalAt t ℓ η)
-  rw [hF] at hA
-  rw [hG] at hB
-  have hA' : ∫ z, f z = ∫ ℓ, termEvalPlusAt t ℓ η := by
-    rw [← hF]
-    exact hes.integral_comp e.symm.measurableEmbedding (fun ℓ => termEvalPlusAt t ℓ η)
-  have hB' : ∫ z, g z = ∫ ℓ, termEvalAt t ℓ η := by
-    rw [← hG]
-    exact hes.integral_comp e.symm.measurableEmbedding (fun ℓ => termEvalAt t ℓ η)
+  obtain ⟨hA, hA'⟩ := integrable_oneLoop_iff (ι := Fin Γ.g.loops) fun ℓ => termEvalPlusAt t ℓ η
+  obtain ⟨hB, hB'⟩ := integrable_oneLoop_iff (ι := Fin Γ.g.loops) fun ℓ => termEvalAt t ℓ η
   exact ⟨hA.symm.trans ((integrable_congr hfg).trans (hi.trans hB)),
     hA'.symm.trans ((integral_congr_ae hfg).trans (hI.trans hB'))⟩
 
