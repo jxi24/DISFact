@@ -95,3 +95,4 @@ B88 | decided (A′, project lead 2026-12-22), implemented | GE.E11: target-leg 
 B90 | decided-work-open (A) | P4.h8.s1.z7 / s2.z4: target-only insertions do not vanish (only region is {target, qqg}, B65 (c); no lightlike pair); s1/s2 need the matching class instead | NOTES/blockers/B90.md
 B94 | decided-work-open (A) | P4 at k = 2 classification: PDF chain 0 for target gluons (P4 false as evaluated), cut-quark residue missing (`FiniteFor T 2` fails), `ctQuark` not in PDF chains, label-dependent hard cut, K mark ignored in GE.E26e | NOTES/blockers/B94.md
 B96 | resolved (branch lead/p0b-wilson) | P0b: `scaling` / `translation` are not abstract for good f (transverse poles; annulus pieces); need span-closed regularity properties per generator | NOTES/blockers/B96.md
+B98 | work open (agent) | P0a.4 radialDimReg_eq_lebesgue: lemma ladder; margin + literal-piece meromorphy need combined expansions (span class LebRegular) | NOTES/blockers/B98.md
