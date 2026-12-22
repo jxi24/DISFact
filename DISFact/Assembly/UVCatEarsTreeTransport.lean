@@ -16,9 +16,7 @@ open DISFact.GE
 
 variable {nf : ℕ}
 
-/-- **[R.15a.3.E.h2x8a] Tree cut 1** of the two-flavour cat's ears ([R.15a.3.E.h2x3]): left vertices
-`0, 1` on the left of the cut. -/
-abbrev catEarsFGCut1 (f g : Fin nf) : CutGraph nf := ⟨(catEarsFG f g).g, ![true, true, false]⟩
+-- [R.15a.3.E.h2x8a] `catEarsFGCut1` moved to `UVCatEarsTreeBridge`.
 
 /-- **[R.15a.3.E.h2x8b]** The routing of `catEarsCtCurrentLeftFG f g` copied to tree cut 1 (the two
 graphs differ only in the kind of vertex `1`). -/

@@ -61,6 +61,39 @@ theorem preIntegrandD_eq_zero_of_mem_labellings {Γ₀ Γ : CutGraph nf}
   rw [relabel_kind] at hw
   simpa using htgt w hw
 
+/-- **[R.15a.3.E.h2n4a] No struck-line self-energy if every gluon touches the target** ([GE.E27s]):
+a candidate gluon of [GE.E27s] joins the two ends of the struck pair [GE.E27q], which avoid the
+target. -/
+theorem struckSE_eq_none_of_gluon_target {Γ : CutGraph nf} (t : Term Γ)
+    (hg : ∀ h, Γ.g.field h = .gluon →
+      Γ.g.kind (Γ.g.vtx h) = .target ∨ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target) :
+    struckSE t = none := by
+  unfold struckSE
+  split
+  next c u hcu =>
+    have hmem : (c, u) ∈ struckLines t := by rw [hcu]; exact List.mem_singleton_self _
+    have hcu' : (Γ.g.kind (Γ.g.vtx c) ≠ .target ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target) ∧
+        (Γ.g.kind (Γ.g.vtx u) ≠ .target ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target) := by
+      unfold struckLines at hmem
+      split_ifs at hmem
+      · simp only [List.mem_flatMap, List.mem_map, List.mem_filter, Prod.mk.injEq] at hmem
+        obtain ⟨c', ⟨⟨-, hc1⟩, -⟩, u', ⟨⟨-, hu1⟩, -⟩, rfl, rfl⟩ := hmem
+        simp_all
+      · simp at hmem
+    simp only []
+    split
+    next s g hsg =>
+      exfalso
+      have hm := hsg ▸ List.mem_singleton_self (s, g)
+      simp only [List.mem_flatMap, List.mem_map, List.mem_filter, List.mem_finRange, true_and,
+        Prod.mk.injEq] at hm
+      obtain ⟨s', g', hcond, rfl, rfl⟩ := hm
+      simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, Bool.not_eq_true'] at hcond
+      obtain ⟨⟨⟨⟨⟨⟨-, hgl⟩, -⟩, -⟩, hv1⟩, hv2⟩, hor⟩ := hcond
+      rcases hg g' hgl with h | h <;> rcases hor with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> simp_all
+    next => rfl
+  next => rfl
+
 end DISFact.GE
 
 namespace DISFact.CtGraphs
@@ -232,5 +265,116 @@ theorem hasDerivAt_photonSplit_F1_value (P q : LC) (Q : ℝ) (M N : ℂ) :
     · subst hS; norm_num; ring
     · field_simp
       ring
+
+/-- **[R.15a.3.E.h2n4b]** "Every gluon line has an end at the target" holds on every labelling. -/
+theorem gluon_target_of_mem_labellings {Γ₀ Γ : CutGraph nf} (hΓ : Γ ∈ labellings Γ₀)
+    (h₀ : ∀ h, Γ₀.g.field h = .gluon →
+      Γ₀.g.kind (Γ₀.g.vtx h) = .target ∨ Γ₀.g.kind (Γ₀.g.vtx (Γ₀.g.pair h)) = .target) :
+    ∀ h, Γ.g.field h = .gluon →
+      Γ.g.kind (Γ.g.vtx h) = .target ∨ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) = .target := by
+  classical
+  obtain ⟨⟨σV, σH⟩, -, rfl⟩ := Finset.mem_image.1 hΓ
+  intro h
+  obtain ⟨h, rfl⟩ := σH.surjective h
+  simpa only [GE.relabel_field, GE.relabel_vtx, GE.relabel_pair, GE.relabel_kind] using h₀ h
+
+set_option linter.constructorNameAsVariable false in
+/-- **[R.15a.3.E.h2n4c]** Both gluons of `catEarsTriangleLeftFG f g` end at the target. -/
+theorem gluon_target_catEarsTriangleLeftFG (f g : Fin nf) :
+    ∀ h, (catEarsTriangleLeftFG f g).g.field h = .gluon →
+      (catEarsTriangleLeftFG f g).g.kind ((catEarsTriangleLeftFG f g).g.vtx h) = .target ∨
+        (catEarsTriangleLeftFG f g).g.kind
+          ((catEarsTriangleLeftFG f g).g.vtx ((catEarsTriangleLeftFG f g).g.pair h)) = .target := by
+  intro h hf
+  fin_cases h <;> simp_all
+
+set_option linter.constructorNameAsVariable false in
+/-- **[R.15a.3.E.h2n4d]** Both gluons of `catEarsTriangleRightFG f g` end at the target. -/
+theorem gluon_target_catEarsTriangleRightFG (f g : Fin nf) :
+    ∀ h, (catEarsTriangleRightFG f g).g.field h = .gluon →
+      (catEarsTriangleRightFG f g).g.kind ((catEarsTriangleRightFG f g).g.vtx h) = .target ∨
+        (catEarsTriangleRightFG f g).g.kind
+          ((catEarsTriangleRightFG f g).g.vtx ((catEarsTriangleRightFG f g).g.pair h)) = .target := by
+  intro h hf
+  fin_cases h <;> simp_all
+
+set_option linter.constructorNameAsVariable false in
+/-- **[R.15a.3.E.h2n4e] The N2 graphs have no struck-line self-energy** ([GE.E27s] is `none`, so the
+[R.15a.d1r] summand of [R.15a.d1b] is `0`): both gluons end at the target. -/
+theorem struckSE_eq_none_of_catEarsN2 {Γ : CutGraph nf} (hΓ : catEarsN2 Γ) (t : GE.Term Γ) :
+    GE.struckSE t = none := by
+  refine GE.struckSE_eq_none_of_gluon_target t ?_
+  obtain ⟨f, g, hΓ | hΓ⟩ := hΓ
+  · have h0 := gluon_target_catEarsTriangleLeftFG f g
+    generalize catEarsTriangleLeftFG f g = S at hΓ h0
+    exact gluon_target_of_mem_labellings hΓ h0
+  · have h0 := gluon_target_catEarsTriangleRightFG f g
+    generalize catEarsTriangleRightFG f g = S at hΓ h0
+    exact gluon_target_of_mem_labellings hΓ h0
+
+/-- **[R.15a.3.E.h2n4] A term with vanishing UV input has vanishing UV value** [R.15a.d1b]: for
+a term without PDF counterterm, PDF kinematics or counterterm vertex, every [R.15a.d1a] summand
+is `0` ([R.15a.3.E.h2m13l]); the [R.15a.d1r] summand is `0` without struck-line self-energy
+(`hse`, added after #211: main's [R.15a.d1b] gained that summand, B93 (A)). -/
+theorem termUVValueD_eq_zero_of_uvBarInput {Γ : CutGraph th.nf} (t : GE.Term Γ)
+    (hp : t.pdfCt = none) (hk : t.kin.pdf = none) (hhas : GE.hasCt (Γ := Γ) = false)
+    (h0 : ∀ u ℓ ε s, GE.uvBarInput t u ℓ ε s = 0) (hse : GE.struckSE t = none) (ε : ℂ) :
+    termUVValueD (th := th) radialDimReg t ε = 0 := by
+  have hs : (t.uvSub.map fun u => uvSubValueD (th := th) radialDimReg t u.loop ε).sum = 0 := by
+    refine List.sum_eq_zero fun a ha => ?_
+    obtain ⟨u, -, rfl⟩ := List.mem_map.mp ha
+    exact FurryUV.uvSubValueD_eq_zero_of t u.loop ε (h0 u.loop)
+  have hz : struckUVValueD (th := th) radialDimReg t ε = 0 := by simp [struckUVValueD, hse]
+  simp [termUVValueD, hp, hk, hhas, hs, hz]
+
+/-- **[R.15a.3.E.h2n5] The N2 graphs give `0`** (the zero route, project lead 2026-12-22, B67):
+an N2 labelling failing [R.15a.3.keep] without counterterm vertex has UV value [R.15a.d1] `0`,
+since `uvBarInput` [GE.E30a] of a term with vanishing pre-integrand is `0` ([P5.V.d2]). -/
+theorem remainderUVValueD_eq_zero_of_catEarsN2 (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hk : ¬ Keep Γ)
+    (hhas : GE.hasCt (Γ := Γ) = false) (hN2 : catEarsN2 Γ)
+    (i : StructFn) (x Q μr : ℝ) :
+    remainderUVValueD radialDimReg th ct T Γ i x Q μr = 0 := by
+  rw [remainderUVValueD_eq_of_not_keep radialDimReg ct T hk]
+  unfold GE.disExpr
+  cases hR : GE.routing Γ with
+  | none => simp
+  | some R =>
+    simp only [Finsupp.linearCombination_single, one_smul]
+    funext ε
+    exact termUVValueD_eq_zero_of_uvBarInput _ rfl rfl hhas
+      (fun u ℓ ε s => congrFun (congrFun (GE.uvBarInput_eq_zero_of_preIntegrandD _
+        (fun H η d => preIntegrandD_catEarsN2 hN2 _ rfl
+          (by simp [GE.pairChain, GE.Term.base]) H η d) u ℓ) ε) s)
+      (struckSE_eq_none_of_catEarsN2 hN2 _) ε
+
+open Classical in
+/-- **[R.15a.3.E.h2n6] Family split of the order-two sum failing `Keep`** (B67, "E.h2 h2n
+plan"): the UV values [R.15a.d1] summed over the DIS cut graphs with `gPower = 2` failing
+[R.15a.3.keep] are the dim-reg values [GE.17] of the `ctCurrent`/`ctQuark` counterterm graphs
+([R.15a.3.E.h2e], [R.15a.3.E.h2f]) plus the UV values of the ordinary graphs with a [GE.19a] entry
+that are not N2 (the N2 ones give `0`, [R.15a.3.E.h2n5]; the rest are N1 or N4,
+[R.15a.3.E.h2n7]). -/
+theorem sum_notKeep_remainderUVValueD_two_families (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf)
+    (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
+    ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
+        remainderUVValueD radialDimReg th ct T Γ i x Q μr ε =
+      ∑ Γ ∈ ((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+          (fun Γ => ∃ v f, Γ.g.kind v = .ctCurrent f 1 ∨ Γ.g.kind v = .ctQuark f 1),
+          GE.evalD radialDimReg (GE.disExpr th ct T Γ i x Q μr) ε +
+        ∑ Γ ∈ (((disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ)).filter
+            (fun Γ => GE.hasCt (Γ := Γ) = false ∧
+              ((GE.routing Γ).any fun R => !(GE.uvSubsOf R).isEmpty) = true)).filter
+            (fun Γ => ¬ catEarsN2 Γ),
+          remainderUVValueD radialDimReg th ct T Γ i x Q μr ε := by
+  rw [sum_notKeep_remainderUVValueD_two_split, sum_notKeep_ct_two_eq_sum_quarkCt]
+  congr 1
+  rw [← Finset.sum_filter_add_sum_filter_not _ (fun Γ => catEarsN2 Γ),
+    Finset.sum_eq_zero (fun Γ hΓ => ?_), zero_add]
+  obtain ⟨hΓ, hN2⟩ := Finset.mem_filter.mp hΓ
+  obtain ⟨hΓ, hhas, -⟩ := Finset.mem_filter.mp hΓ
+  exact congrFun (remainderUVValueD_eq_zero_of_catEarsN2 ct T (Finset.mem_filter.mp hΓ).2 hhas
+    hN2 i x Q μr) ε
 
 end DISFact.CtGraphs

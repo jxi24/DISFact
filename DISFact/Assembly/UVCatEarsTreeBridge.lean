@@ -89,4 +89,8 @@ theorem disIntegrand_catEarsFG_eq (th : QCDTheory) (ct : CounterTerms th.nf)
   exact (termEvalDAt_zero_eq_termEvalAt _
     (fun L η => preIntegrandD_four_catEarsFG f g s hs _ hpdf R L η) ℓ η).symm
 
+/-- **[R.15a.3.E.h2x8a] Tree cut 1** of the two-flavour cat's ears ([R.15a.3.E.h2x3]): left vertices
+`0, 1` on the left of the cut. -/
+abbrev catEarsFGCut1 (f g : Fin nf) : CutGraph nf := ⟨(catEarsFG f g).g, ![true, true, false]⟩
+
 end DISFact.CtGraphs
