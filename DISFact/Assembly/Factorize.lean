@@ -1201,26 +1201,30 @@ theorem sum_notKeep_remainderUVValueD_lowOrder (D : DimReg) (ct : CounterTerms t
   rfl
 
 /-- **[R.15a.3.E.h2n] (TODO) The order-two non-`Keep` UV values tend to a multiple of the
-cat's-ears tree values** ((A-pw), project lead 2026-12-21, B67, section "E.h2p route"): for the
-hypotheses of [R.15a] there are coefficients `c f = O(1)` such that, for all large `Q`, the values
-[R.15a.d1] summed over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to
-`Σ_f c f Q · V_f(Q)`, `V_f` the `k = 0` cat's-ears tree value [R.15a.3.E.h2v] at `F1`.
+two-flavour cat's-ears tree values** ((A-pw), project lead 2026-12-21, B67, section "E.h2p route";
+two-flavour form: lead decision 2026-12-22, B67 "E.h2 S9" fix (a)): for the hypotheses of [R.15a]
+there are coefficients `c f g = O(1)` such that, for all large `Q`, the values [R.15a.d1] summed
+over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to
+`Σ_{f,g} c f g Q · V_{fg}(Q)`, `V_{fg}` the `k = 0` two-flavour cat's-ears tree value
+[R.15a.3.E.h2v7] at `F1` (`V_{ff}` = [R.15a.3.E.h2v], [R.15a.3.E.h2v8]; ordered pairs: the
+skeletons for `(f, g)` and `(g, f)` are disjoint classes, [R.15a.3.E.h2s11]).
 Physics value (B67, "E.h2 power bound vs H1–H5"): the poles cancel per UV subgraph (h2l) and the
 limit is `L Q = −ξC_F Σ_i T_i'(0) = 2ξC_F Σ_s T₀,s'(0)` (cat's-ears tree slopes, from h2i10, h13,
 h2l), with `T₀^{F1}'(0) = T₀^{F1}(0)` ([R.15a.3.E.h2i11]), `T₀^{F2}'(0) = (Pq/Pt2) T₀^{F1}(0)` (the
-`photonSplit` inversion, [R.15a.3.E.h2n10]; `Pq/Pt2 → 2x` is bounded) and `Σ_s T₀,s^{F1}(0) = V_f(Q)` (identification (v)); so `c f = 2ξC_F` for
-`F1`, `2ξC_F Pq/Pt2` for `F2`, up to the normalization of (v). Open: the `r = 0` question of B67
+`photonSplit` inversion, [R.15a.3.E.h2n10]; `Pq/Pt2 → 2x` is bounded) and, per flavour pair,
+`Σ_s T₀,s^{F1}(0) = V_{fg}(Q)` (identification (v)); so `c f g = 2ξC_F` for `F1`,
+`2ξC_F Pq/Pt2` for `F2`, up to the normalization of (v). Open: the `r = 0` question of B67
 ([GE.E30a]) bears on the existence of this limit. -/
 theorem tendsto_sum_notKeep_remainderUVValueD_two_catEars (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∃ c : Fin th.nf → ℝ → ℂ, (∀ f, c f =O[atTop] (fun _ => (1 : ℝ))) ∧
+    ∃ c : Fin th.nf → Fin th.nf → ℝ → ℂ, (∀ f g, c f g =O[atTop] (fun _ => (1 : ℝ))) ∧
       ∀ᶠ Q in atTop,
         Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
             remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0)
-          (𝓝 (∑ f, c f Q * catEarsTreeValue th ren.ct T f .F1 x Q μr)) := by
+          (𝓝 (∑ f, ∑ g, c f g Q * catEarsTreeValueFG th ren.ct T f g .F1 x Q μr)) := by
   sorry
 
 /-- **[R.15a.3.E.h2] The order-two case of [R.15a.3.E]** ((A-pw), project lead 2026-12-21, B67;
@@ -1229,8 +1233,8 @@ restated from the limit `0`): for the hypotheses of [R.15a] and all large `Q`, t
 power-suppressed limit `L Q` (the finite part `2ξC_F T₀'(0)`-type of the cat's-ears UV subgraphs,
 B67 progress 5/6); the poles cancel per UV subgraph (h2l). These are the four-leg cat's-ears family
 [G.45] with a current vertex loop or a target-leg self-energy (ordinary graphs) or a
-`ctCurrent`/`ctQuark` insertion (counterterm graphs). **Proof:** `L Q := Σ_f c f Q · V_f(Q)` of
-[R.15a.3.E.h2n], power suppressed by [R.15a.3.E.h2p]. -/
+`ctCurrent`/`ctQuark` insertion (counterterm graphs). **Proof:** `L Q := Σ_{f,g} c f g Q · V_{fg}(Q)`
+of [R.15a.3.E.h2n], power suppressed by [R.15a.3.E.h2pFG]. -/
 theorem tendsto_sum_notKeep_remainderUVValueD_two (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
@@ -1242,7 +1246,7 @@ theorem tendsto_sum_notKeep_remainderUVValueD_two (ren : MSbarScheme th radialDi
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) :=
   let ⟨c, hc, ht⟩ :=
     tendsto_sum_notKeep_remainderUVValueD_two_catEars ren hren T hT hfin hLR hPC i x hμr
-  ⟨_, isBigO_sum_catEarsTreeValue hPC x hμr c hc, ht⟩
+  ⟨_, isBigO_sum_catEarsTreeValueFG hPC x hμr c hc, ht⟩
 
 /-- **[R.15a.3.E] The UV values of the graphs failing `Keep` tend to a power-suppressed limit**
 ((A-pw), project lead 2026-12-21, B67; restated from the limit `0` of the Codex proposal approved
