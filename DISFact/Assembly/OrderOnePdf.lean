@@ -149,8 +149,9 @@ theorem pdfGraphValue_one_eq_zero_of_gluonic (ct : CounterTerms th.nf)
     (fun R _ j c hs => ⟨b, loopCoeff_of_target_like b (X.target_like b hyp hyq hb R) hs⟩) x μr ε
 
 /-- **[P4.h8.s2.z4] (TODO)** An order-one PDF graph with a target-only `qqg` insertion has
-value `0` for small nonzero `ε` (lightlikeness of the plus-collinear quark next to the gluon
-slash, B76 note; PDF analogue of [P4.h8.s1.z7]). -/
+value `0` for small nonzero `ε` (PDF analogue of [P4.h8.s1.z7]). **Looks false, stopped (B90):**
+the graph is in the scope of the PDF chain ([P4.h8.s2.z36]) and none of its momenta is projected,
+so the B76 lightlikeness argument does not apply. -/
 theorem pdfGraphValue_one_eq_zero_of_targetOnly (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (x : Ioo (0 : ℝ) 1) (μr : ℝ)
     (f : Fin th.nf) (anti : Bool) {Γ : CutGraph th.nf}
