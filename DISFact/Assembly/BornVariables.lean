@@ -456,10 +456,12 @@ theorem termEvalPlusAt_eq_flip (hj : ∀ j, j = j₀) (hc : cutReps (Γ := Γ) =
 
 /-- **[R.15c.1.m16a]** Integrals over the variables of a single loop are integrals over its
 momentum (for any σ-finite measure space `M` of momenta). -/
-theorem integrable_oneLoop_iff {ι M : Type*} [Fintype ι] [Unique ι] [MeasureSpace M]
+theorem integrable_oneLoop_iff {ι M : Type*} [inst : Fintype ι] [Unique ι] [MeasureSpace M]
     [SigmaFinite (volume : Measure M)] (F : (ι → M) → ℂ) :
     (Integrable (fun z : M => F fun _ => z) ↔ Integrable F) ∧
       ∫ z : M, F (fun _ => z) = ∫ ℓ, F ℓ := by
+  -- Mathlib's lemma is stated with `Unique.fintype`
+  obtain rfl : inst = Unique.fintype := Subsingleton.elim _ _
   have hev : MeasurePreserving (fun ℓ : ι → M => ℓ default) volume volume :=
     volume_preserving_funUnique ι M
   have hemb : MeasurableEmbedding (fun ℓ : ι → M => ℓ default) :=
