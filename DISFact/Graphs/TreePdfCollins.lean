@@ -1426,6 +1426,10 @@ noncomputable def vertexColorFactor {Γ : CutGraph nf} (t : Term Γ) (σ : Assig
           zero zero 0, he 1, he 0 with
       | some (_, colF), some hOut, some hIn =>
         colF a (col3 (Γ.g.field hOut) (σ hOut).2) (col3 (Γ.g.field hIn) (σ hIn).2)
+      | none, _, _ =>
+        match Model.SM.bosonColor (Γ.g.kind v) with
+        | some c => c a
+        | none => 0
       | _, _, _ => 0
 
 /-- **[GE.E33ab.t27]** The colour factor [GE.E25] splits into vertex and line factors. -/

@@ -205,17 +205,46 @@ theorem pairChain_eq_none_of_avoid (t : Term Γ) (bad : Fin Γ.g.nV → Prop)
   · rfl
   · rw [hc]
 
-/-- **[R.15c.1.h57]** Under the hypotheses of [R.15c.1.h54], the `d`-dimensional pre-integrand
-[GE.E26] of a DIS term is `0`. -/
+/-- **[R.15c.1.h57a]** As [R.15c.1.h54] for the scope [GE.E24g1], when the avoided vertex `N` is not
+a `ggg` vertex (B85 (A)). -/
+theorem openChainG_eq_none_of_avoid (t : Term Γ) (bad : Fin Γ.g.nV → Prop)
+    (hcl : ∀ h f, Γ.g.field h = .quark f → bad (Γ.g.vtx (Γ.g.pair h)) → bad (Γ.g.vtx h))
+    (htb : ∀ v, Γ.g.kind v = .target → ¬ bad v) (N : Fin Γ.g.nV) (hN : bad N)
+    (hNT : Γ.g.kind N ≠ .target) (hNg : Γ.g.kind N ≠ .ggg) : openChainG t = none := by
+  unfold openChainG
+  split
+  · rfl
+  · rename_i vT hvT
+    split
+    · rfl
+    · rename_i h0 hh0
+      rw [ite_eq_right_iff]
+      intro h
+      exfalso
+      have hall := (Bool.and_eq_true _ _ ▸ h).2
+      rw [List.all_eq_true] at hall
+      have hNa := hall N (List.mem_finRange N)
+      have hT : Γ.g.kind vT = .target := by simpa using List.find?_some hvT
+      have h0v : Γ.g.vtx h0 = vT := by
+        have := List.mem_of_find?_eq_some hh0
+        simpa [hList] using this
+      have hw := walkQuark_avoid bad hcl Γ.g.nH h0 (h0v ▸ htb vT hT)
+      simp [hNT, gggTargetFed_of_ne _ hNg] at hNa
+      obtain ⟨⟨k, hk, hkN⟩, -⟩ := hNa
+      exact hw k hk (hkN ▸ hN)
+
+/-- **[R.15c.1.h57]** Under the hypotheses of [R.15c.1.h54], and `N` not a `ggg` vertex (B85 (A),
+scope [GE.E24g1]), the `d`-dimensional pre-integrand [GE.E26] of a DIS term is `0`. -/
 theorem preIntegrandD_eq_zero_of_avoid (t : Term Γ) (hpdf : t.kin.pdf = none)
     (bad : Fin Γ.g.nV → Prop)
     (hcl : ∀ h f, Γ.g.field h = .quark f → bad (Γ.g.vtx (Γ.g.pair h)) → bad (Γ.g.vtx h))
     (htb : ∀ v, Γ.g.kind v = .target → ¬ bad v) (N : Fin Γ.g.nV) (hN : bad N)
-    (hNT : Γ.g.kind N ≠ .target) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
+    (hNT : Γ.g.kind N ≠ .target) (hNg : Γ.g.kind N ≠ .ggg) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandD t H η d = 0 := by
   rw [preIntegrandD_eq_preIntegrandMCD t hpdf (openChain_eq_none_of_avoid t bad hcl htb N hN hNT)]
   simp [preIntegrandMCD, openChains_eq_none_of_avoid t bad hcl htb N hN hNT,
-    preIntegrandPPD_of_pairChain_none t (pairChain_eq_none_of_avoid t bad hcl htb N hN hNT)]
+    preIntegrandPPD_of_pairChain_none t (pairChain_eq_none_of_avoid t bad hcl htb N hN hNT)
+      (openChainG_eq_none_of_avoid t bad hcl htb N hN hNT hNg)]
 
 end GE
 
@@ -280,7 +309,8 @@ theorem preIntegrandD_eq_zero_of_photonBubble (hdis : Γ.IsDIS) (hk : Γ.g.gPowe
     rw [← hz, Γ.g.pair_invol]
   refine preIntegrandD_eq_zero_of_avoid t hpdf
     (fun v => v = Γ.g.vtx a ∨ v = Γ.g.vtx (Γ.g.pair a)) (fun h f hf hb => ?_) (fun v hvT hb => ?_)
-    (Γ.g.vtx (Γ.g.pair a)) (Or.inr rfl) hNT H η d
+    (Γ.g.vtx a) (Or.inl rfl) (fun hT => by simp [hT, VertexKind.photonFlavor] at hP)
+    (fun hg => by simp [hg, VertexKind.photonFlavor] at hP) H η d
   · rcases hb with hb | hb
     · have hm : Γ.g.pair h ∈ Γ.g.halfEdgesAt (Γ.g.vtx a) := by simp [FGraph.halfEdgesAt, hb]
       rw [hlegP] at hm

@@ -553,7 +553,20 @@ theorem vertexColorFactor_unrelabel (t : Term Γ) (t' : Term (Γ.relabel σV σH
     rw [slotHE_unrelabel v l 1 hu, slotHE_unrelabel v l 0 hu]
     generalize Model.SM.lineRule (V := Fin 4 → ℂ) ⟨nf, t.kin.charge, t.kin.gaugeParam⟩
       (4 * Real.pi) 1 0 (Γ.side v) (Γ.g.kind v) (fun _ => 0) (fun _ => 0) 0 = L
-    rcases L with _ | ⟨_, colF⟩ <;> cases slotHE Γ v l 1 <;> cases slotHE Γ v l 0 <;> try rfl
+    rcases L with _ | ⟨_, colF⟩
+    · -- no fermion-line rule: the bosonic colour part [N.R3c] (B85 (A))
+      cases Model.SM.bosonColor (Γ.g.kind v) with
+      | none => cases slotHE Γ v l 1 <;> cases slotHE Γ v l 0 <;> rfl
+      | some c =>
+        cases slotHE Γ v l 1 <;> cases slotHE Γ v l 0 <;>
+        · show c _ = c _
+          congr 1
+          funext i
+          rw [slotHE_unrelabel v l i hu]
+          cases slotHE Γ v l i with
+          | none => rfl
+          | some h => exact hadj h
+    cases slotHE Γ v l 1 <;> cases slotHE Γ v l 0 <;> try rfl
     show colF _ _ _ = colF _ _ _
     refine congr (congr (congrArg colF ?_) (hcol _)) (hcol _)
     funext i
