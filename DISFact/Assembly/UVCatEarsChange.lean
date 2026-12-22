@@ -231,6 +231,160 @@ theorem integral_termEvalDAt_eq_noCut_of_comb_two (k : Kin nf) (R R' : MomentumR
   · exact ((hco ρ h).1 j).trans (e fun i => a h i * ρ.loopCoeff (cl i) j).symm
   · exact ((hco ρ h).2).trans (congrArg (· + b h) (e fun i => a h i * ρ.qCoeff (cl i)).symm)
 
+/-- **[R.15a.3.E.h2q12]** At zero regulated direction the regulated coefficient [GE.E21a] is `0`
+(a copy of `ltCoeff_dir_zero`, which is not imported here). -/
+theorem ltCoeff_dir_zero' (t : Term Γ) (h : Fin Γ.g.nH) : ltCoeff t 0 h = 0 := by
+  simp [ltCoeff]
+
+section RouteCongr
+
+/-! ### [R.15a.3.E.h2q12] Pre-integrands depend on the routing only through momenta -/
+variable (t : Term Γ) (R' : MomentumRouting Γ) (L L' : FullLoop Γ) (lsq : ℝ) (ex : Bool)
+  (hp : ∀ h, t.propMom h L = ({ t with route := R' } : Term Γ).propMom h L')
+  (hv : ∀ h, t.vertexMom h L = ({ t with route := R' } : Term Γ).vertexMom h L')
+include hp
+
+/-- **[R.15a.3.E.h2q12a] Gluon terms depend on the routing only through line momenta:** at
+zero regulated direction, equal propagator momenta give equal [GE.E23a] terms. -/
+theorem gluonTermsD_route (η : ℝ) (h : Fin Γ.g.nH) :
+    gluonTermsD t ⟨0, L, lsq, ex⟩ η h =
+      gluonTermsD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η h := by
+  simp only [gluonTermsD, sqD, momLine, ltCoeff_dir_zero', hp]
+
+/-- **[R.15a.3.E.h2q12b]** The eikonal plus component [GE.E32d] at equal propagator momenta. -/
+theorem eikPropagatorPlus_route (h : Fin Γ.g.nH) :
+    eikPropagatorPlus t ⟨0, L, lsq, ex⟩ h =
+      eikPropagatorPlus ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ h := by
+  simp only [eikPropagatorPlus, hp]
+
+include hv
+
+/-- **[R.15a.3.E.h2q12c]** The flat-line elements [GE.E24d] at equal propagator and vertex
+momenta (zero regulated direction). -/
+theorem chainElemsD_route (η : ℝ) (pm : PhotonMode) (hs : List (Fin Γ.g.nH))
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) :
+    chainElemsD t ⟨0, L, lsq, ex⟩ η pm hs ch =
+      chainElemsD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η pm hs ch := by
+  cases hs with
+  | nil => rfl
+  | cons h0 rest =>
+    simp only [chainElemsD, quarkLineD, ctVertexLineD, sqD, momLine, ltCoeff_dir_zero', hp, hv]
+    rfl
+
+/-- **[R.15a.3.E.h2q12d]** The flat line of a chain [GE.E24d] at equal momenta. -/
+theorem chainLineD_route (η : ℝ) (pm : PhotonMode) (hs : List (Fin Γ.g.nH))
+    (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) :
+    chainLineD t ⟨0, L, lsq, ex⟩ η pm hs ch =
+      chainLineD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η pm hs ch := by
+  simp only [chainLineD, chainElemsD_route t R' L L' lsq ex hp hv]
+
+/-- **[R.15a.3.E.h2q12e]** The several-chain amplitude [GE.E24t] at equal momenta. -/
+theorem multiChainAmpD_route (η : ℝ) (d : ℂ) (hss : List (List (Fin Γ.g.nH))) (σ : Assign Γ) :
+    multiChainAmpD t ⟨0, L, lsq, ex⟩ η d hss σ =
+      multiChainAmpD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d hss σ := by
+  simp only [multiChainAmpD, chainMatMD, chainLineD, chainElemsD_route t R' L L' lsq ex hp hv,
+    gluonTermsD_route t R' L L' lsq ex hp]
+  rfl
+
+/-- **[R.15a.3.E.h2q12f]** The chain matrix [GE.E24l] at equal momenta. -/
+theorem chainMatTD_route (η : ℝ) (d : ℂ) (pm : PhotonMode) (hs : List (Fin Γ.g.nH))
+    (μT : Fin Γ.g.nH → Fin 4) :
+    chainMatTD t ⟨0, L, lsq, ex⟩ η d pm hs μT =
+      chainMatTD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d pm hs μT := by
+  unfold chainMatTD
+  simp_rw [gluonTermsD_route t R' L L' lsq ex hp, chainLineD_route t R' L L' lsq ex hp hv]
+  rfl
+
+/-- **[R.15a.3.E.h2q12g]** The PDF flat line [GE.E32] at equal momenta. -/
+theorem pdfLineD_route (η : ℝ) (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ) :
+    pdfLineD t ⟨0, L, lsq, ex⟩ η hs₁ hs₂ s =
+      pdfLineD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η hs₁ hs₂ s := by
+  funext ch
+  simp only [pdfLineD, chainElemsD_route t R' L L' lsq ex hp hv]
+
+/-- **[R.15a.3.E.h2q12h]** The PDF chain matrix at equal momenta. -/
+theorem pdfMatD_route (η : ℝ) (d : ℂ) (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ) :
+    pdfMatD t ⟨0, L, lsq, ex⟩ η d hs₁ hs₂ s =
+      pdfMatD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d hs₁ hs₂ s := by
+  unfold pdfMatD
+  simp_rw [gluonTermsD_route t R' L L' lsq ex hp, pdfLineD_route t R' L L' lsq ex hp hv]
+  rfl
+
+/-- **[R.15a.3.E.h2q12i]** The three-leg-target PDF chain matrix at equal momenta. -/
+theorem pdfTargetMatD_route (η : ℝ) (d : ℂ) (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ)
+    (μT : Fin Γ.g.nH → Fin 4) :
+    pdfTargetMatD t ⟨0, L, lsq, ex⟩ η d hs₁ hs₂ s μT =
+      pdfTargetMatD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d hs₁ hs₂ s μT := by
+  unfold pdfTargetMatD
+  simp_rw [gluonTermsD_route t R' L L' lsq ex hp, pdfLineD_route t R' L L' lsq ex hp hv]
+  rfl
+
+end RouteCongr
+
+/-- **[R.15a.3.E.h2q12j]** The target factor [GE.E11] at equal vertex momenta of the target
+legs (the ordered leg list does not depend on the routing). -/
+theorem targetFactor_route (t : Term Γ) (R' : MomentumRouting Γ) (L L' : FullLoop Γ)
+    (hv : ∀ h, t.vertexMom h L = ({ t with route := R' } : Term Γ).vertexMom h L')
+    (σ : Assign Γ) (vT : Fin Γ.g.nV) :
+    targetFactor t σ L vT = targetFactor ({ t with route := R' } : Term Γ) σ L' vT := by
+  simp only [targetFactor, targetFactorOn, hv]
+  rfl
+
+/-- **[R.15a.3.E.h2q12k]** Without pair projections the pair-projected pre-integrand [GE.E26c]
+is `0`. -/
+theorem preIntegrandPPD_of_pairProj_nil (t : Term Γ) (hpp : t.pairProj = []) (H : HardSplit Γ)
+    (η : ℝ) (d : ℂ) : preIntegrandPPD t H η d = 0 := by
+  simp [preIntegrandPPD, pairChain, hpp]
+
+/-- **[R.15a.3.E.h2q12l] The pre-integrand [GE.E26] depends on the routing only through the
+momenta** (E.h2 `hF`): for a term without pair projections whose factor term is itself, replacing
+the routing by `R'` and the loop momenta `L` by `L'` leaves the pre-integrand at zero regulated
+direction unchanged when all propagator and vertex momenta agree. All branches (single chain,
+several chains, PDF) are covered. -/
+theorem preIntegrandD_route (t : Term Γ) (hpp : t.pairProj = []) (hfac : t.factorTerm = t)
+    (R' : MomentumRouting Γ) (L L' : FullLoop Γ) (lsq : ℝ) (ex : Bool)
+    (hp : ∀ h, t.propMom h L = ({ t with route := R' } : Term Γ).propMom h L')
+    (hv : ∀ h, t.vertexMom h L = ({ t with route := R' } : Term Γ).vertexMom h L')
+    (η : ℝ) (d : ℂ) :
+    preIntegrandD t ⟨0, L, lsq, ex⟩ η d =
+      preIntegrandD ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ η d := by
+  let t' : Term Γ := { t with route := R' }
+  have hft : t'.factorTerm = t' := by
+    have e : t'.factorTerm = ({ t.factorTerm with route := R' } : Term Γ) := by cases t; rfl
+    rw [e, hfac]
+  have hpp' : t'.pairProj = [] := hpp
+  have hm := multiChainAmpD_route t R' L L' lsq ex hp hv η d
+  have hT := chainMatTD_route t R' L L' lsq ex hp hv η d
+  have hP := pdfMatD_route t R' L L' lsq ex hp hv η d
+  have hPT := pdfTargetMatD_route t R' L L' lsq ex hp hv η d
+  have hE : eikLinesD t ⟨0, L, lsq, ex⟩ η = eikLinesD t' ⟨0, L', lsq, ex⟩ η := by
+    simp only [eikLinesD, eikPropagatorPlus_route t R' L L' lsq ex hp]
+    rfl
+  have htf : ∀ σ vT, targetFactor t σ L vT = targetFactor t' σ L' vT :=
+    targetFactor_route t R' L L' hv
+  have hc : ∀ σ, colorFactorD t' σ = colorFactorD t σ := fun _ => rfl
+  have h1 : openChains t' = openChains t := rfl
+  have h2 : openChain t' = openChain t := rfl
+  have h3 : pdfChain t' = pdfChain t := rfl
+  have h4 : t'.kin = t.kin := rfl
+  change _ = preIntegrandD t' _ η d
+  unfold preIntegrandD pdfPreIntegrandD preIntegrandMCD
+  simp only [hfac, hft]
+  simp only [h1, h2, h3, h4, hm, hT, hP, hPT, hE, htf, hc, preIntegrandPPD_of_pairProj_nil t hpp,
+    preIntegrandPPD_of_pairProj_nil t' hpp']
+  rfl
+
+/-- **[R.15a.3.E.h2q12m] `hF` for base terms:** two routings of the same graph give equal
+pre-integrands [GE.E26] at zero regulated direction when all line momenta agree. -/
+theorem preIntegrandD_base_route (k : Kin nf) (R R' : MomentumRouting Γ) (L L' : FullLoop Γ)
+    (lsq : ℝ) (ex : Bool) (η : ℝ) (d : ℂ)
+    (hF : ∀ h, lineMomentum R k.q h L = lineMomentum R' k.q h L') :
+    preIntegrandD (Term.base k R) ⟨0, L, lsq, ex⟩ η d =
+      preIntegrandD (Term.base k R') ⟨0, L', lsq, ex⟩ η d :=
+  preIntegrandD_route (Term.base k R) rfl (Term.factorTerm_base k R) R' L L' lsq ex
+    (fun h => by simp only [Term.propMom, Term.base, MomSub.id_apply]; exact hF h)
+    (fun h => by simp only [Term.vertexMom, Term.base, MomSub.id_apply]; exact hF h) η d
+
 end DISFact.GE
 
 namespace DISFact
@@ -739,13 +893,9 @@ theorem comb_catEarsCtQuarkRight'Cut (f g : Fin nf) :
 
 /-- **[R.15a.3.E.h2q11a] Routing independence of the [GE.E29] integral of
 `catEarsCtCurrentLeftFG`** ([R.15a.3.E.h2q8] with [R.15a.3.E.h2q9], [R.15a.3.E.h2o18]), given the
-pre-integrand agreement at equal line momenta. -/
+pre-integrand agreement at equal line momenta [R.15a.3.E.h2q12m]. -/
 theorem integral_termEvalDAt_catEarsCtCurrentLeftFG_eq (f g : Fin nf) (k : Kin nf)
-    (R R' : MomentumRouting (catEarsCtCurrentLeftFG f g)) (η : ℝ) (ε : ℂ)
-    (hF : ∀ L L' : FullLoop (catEarsCtCurrentLeftFG f g),
-      (∀ h, lineMomentum R k.q h L = lineMomentum R' k.q h L') →
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R') ⟨0, L', 0, true⟩ η (4 - 2 * ε)) :
+    (R R' : MomentumRouting (catEarsCtCurrentLeftFG f g)) (η : ℝ) (ε : ℂ) :
     ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_noCut_of_comb_two k R R' (cutReps_catEarsCtFG f g).1
@@ -753,17 +903,14 @@ theorem integral_termEvalDAt_catEarsCtCurrentLeftFG_eq (f g : Fin nf) (k : Kin n
     (fun i => by fin_cases i <;> rfl)
     catEarsCombA8
     catEarsCombB8
-    (comb_catEarsCtCurrentLeftFG f g) η ε hF
+    (comb_catEarsCtCurrentLeftFG f g) η ε
+    fun L L' hL => preIntegrandD_base_route k R R' L L' 0 true η _ hL
 
 /-- **[R.15a.3.E.h2q11b] Routing independence of the [GE.E29] integral of
 `catEarsCtCurrentRightFG`** ([R.15a.3.E.h2q8] with [R.15a.3.E.h2q9], [R.15a.3.E.h2o18]), given the
-pre-integrand agreement at equal line momenta. -/
+pre-integrand agreement at equal line momenta [R.15a.3.E.h2q12m]. -/
 theorem integral_termEvalDAt_catEarsCtCurrentRightFG_eq (f g : Fin nf) (k : Kin nf)
-    (R R' : MomentumRouting (catEarsCtCurrentRightFG f g)) (η : ℝ) (ε : ℂ)
-    (hF : ∀ L L' : FullLoop (catEarsCtCurrentRightFG f g),
-      (∀ h, lineMomentum R k.q h L = lineMomentum R' k.q h L') →
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R') ⟨0, L', 0, true⟩ η (4 - 2 * ε)) :
+    (R R' : MomentumRouting (catEarsCtCurrentRightFG f g)) (η : ℝ) (ε : ℂ) :
     ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_noCut_of_comb_two k R R' (cutReps_catEarsCtFG f g).2.1
@@ -771,17 +918,14 @@ theorem integral_termEvalDAt_catEarsCtCurrentRightFG_eq (f g : Fin nf) (k : Kin 
     (fun i => by fin_cases i <;> rfl)
     catEarsCombA8
     catEarsCombB8
-    (comb_catEarsCtCurrentRightFG f g) η ε hF
+    (comb_catEarsCtCurrentRightFG f g) η ε
+    fun L L' hL => preIntegrandD_base_route k R R' L L' 0 true η _ hL
 
 /-- **[R.15a.3.E.h2q11c] Routing independence of the [GE.E29] integral of
 `catEarsCtQuarkLeftFG`** ([R.15a.3.E.h2q8] with [R.15a.3.E.h2q9], [R.15a.3.E.h2o18]), given the
-pre-integrand agreement at equal line momenta. -/
+pre-integrand agreement at equal line momenta [R.15a.3.E.h2q12m]. -/
 theorem integral_termEvalDAt_catEarsCtQuarkLeftFG_eq (f g : Fin nf) (k : Kin nf)
-    (R R' : MomentumRouting (catEarsCtQuarkLeftFG f g)) (η : ℝ) (ε : ℂ)
-    (hF : ∀ L L' : FullLoop (catEarsCtQuarkLeftFG f g),
-      (∀ h, lineMomentum R k.q h L = lineMomentum R' k.q h L') →
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R') ⟨0, L', 0, true⟩ η (4 - 2 * ε)) :
+    (R R' : MomentumRouting (catEarsCtQuarkLeftFG f g)) (η : ℝ) (ε : ℂ) :
     ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_noCut_of_comb_two k R R' (cutReps_catEarsCtFG f g).2.2.1
@@ -789,17 +933,14 @@ theorem integral_termEvalDAt_catEarsCtQuarkLeftFG_eq (f g : Fin nf) (k : Kin nf)
     (fun i => by fin_cases i <;> rfl)
     catEarsCombAL
     catEarsCombBL
-    (comb_catEarsCtQuarkLeftFG f g) η ε hF
+    (comb_catEarsCtQuarkLeftFG f g) η ε
+    fun L L' hL => preIntegrandD_base_route k R R' L L' 0 true η _ hL
 
 /-- **[R.15a.3.E.h2q11d] Routing independence of the [GE.E29] integral of
 `catEarsCtQuarkLeft'FG`** ([R.15a.3.E.h2q8] with [R.15a.3.E.h2q9], [R.15a.3.E.h2o18]), given the
-pre-integrand agreement at equal line momenta. -/
+pre-integrand agreement at equal line momenta [R.15a.3.E.h2q12m]. -/
 theorem integral_termEvalDAt_catEarsCtQuarkLeft'FG_eq (f g : Fin nf) (k : Kin nf)
-    (R R' : MomentumRouting (catEarsCtQuarkLeft'FG f g)) (η : ℝ) (ε : ℂ)
-    (hF : ∀ L L' : FullLoop (catEarsCtQuarkLeft'FG f g),
-      (∀ h, lineMomentum R k.q h L = lineMomentum R' k.q h L') →
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R') ⟨0, L', 0, true⟩ η (4 - 2 * ε)) :
+    (R R' : MomentumRouting (catEarsCtQuarkLeft'FG f g)) (η : ℝ) (ε : ℂ) :
     ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_noCut_of_comb_two k R R' (cutReps_catEarsCtFG f g).2.2.2.1
@@ -807,17 +948,14 @@ theorem integral_termEvalDAt_catEarsCtQuarkLeft'FG_eq (f g : Fin nf) (k : Kin nf
     (fun i => by fin_cases i <;> rfl)
     catEarsCombAL
     catEarsCombBL'
-    (comb_catEarsCtQuarkLeft'FG f g) η ε hF
+    (comb_catEarsCtQuarkLeft'FG f g) η ε
+    fun L L' hL => preIntegrandD_base_route k R R' L L' 0 true η _ hL
 
 /-- **[R.15a.3.E.h2q11e] Routing independence of the [GE.E29] integral of
 `catEarsCtQuarkRightFG`** ([R.15a.3.E.h2q8] with [R.15a.3.E.h2q9], [R.15a.3.E.h2o18]), given the
-pre-integrand agreement at equal line momenta. -/
+pre-integrand agreement at equal line momenta [R.15a.3.E.h2q12m]. -/
 theorem integral_termEvalDAt_catEarsCtQuarkRightFG_eq (f g : Fin nf) (k : Kin nf)
-    (R R' : MomentumRouting (catEarsCtQuarkRightFG f g)) (η : ℝ) (ε : ℂ)
-    (hF : ∀ L L' : FullLoop (catEarsCtQuarkRightFG f g),
-      (∀ h, lineMomentum R k.q h L = lineMomentum R' k.q h L') →
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R') ⟨0, L', 0, true⟩ η (4 - 2 * ε)) :
+    (R R' : MomentumRouting (catEarsCtQuarkRightFG f g)) (η : ℝ) (ε : ℂ) :
     ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_noCut_of_comb_two k R R' (cutReps_catEarsCtFG f g).2.2.2.2.1
@@ -825,17 +963,14 @@ theorem integral_termEvalDAt_catEarsCtQuarkRightFG_eq (f g : Fin nf) (k : Kin nf
     (fun i => by fin_cases i <;> rfl)
     catEarsCombAR
     catEarsCombBL
-    (comb_catEarsCtQuarkRightFG f g) η ε hF
+    (comb_catEarsCtQuarkRightFG f g) η ε
+    fun L L' hL => preIntegrandD_base_route k R R' L L' 0 true η _ hL
 
 /-- **[R.15a.3.E.h2q11f] Routing independence of the [GE.E29] integral of
 `catEarsCtQuarkRight'FG`** ([R.15a.3.E.h2q8] with [R.15a.3.E.h2q9], [R.15a.3.E.h2o18]), given the
-pre-integrand agreement at equal line momenta. -/
+pre-integrand agreement at equal line momenta [R.15a.3.E.h2q12m]. -/
 theorem integral_termEvalDAt_catEarsCtQuarkRight'FG_eq (f g : Fin nf) (k : Kin nf)
-    (R R' : MomentumRouting (catEarsCtQuarkRight'FG f g)) (η : ℝ) (ε : ℂ)
-    (hF : ∀ L L' : FullLoop (catEarsCtQuarkRight'FG f g),
-      (∀ h, lineMomentum R k.q h L = lineMomentum R' k.q h L') →
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R') ⟨0, L', 0, true⟩ η (4 - 2 * ε)) :
+    (R R' : MomentumRouting (catEarsCtQuarkRight'FG f g)) (η : ℝ) (ε : ℂ) :
     ∫ ℓ, termEvalDAt (Term.base k R) false 0 0 ℓ η ε =
       ∫ ℓ, termEvalDAt (Term.base k R') false 0 0 ℓ η ε :=
   integral_termEvalDAt_eq_noCut_of_comb_two k R R' (cutReps_catEarsCtFG f g).2.2.2.2.2
@@ -843,6 +978,7 @@ theorem integral_termEvalDAt_catEarsCtQuarkRight'FG_eq (f g : Fin nf) (k : Kin n
     (fun i => by fin_cases i <;> rfl)
     catEarsCombAR
     catEarsCombBR'
-    (comb_catEarsCtQuarkRight'FG f g) η ε hF
+    (comb_catEarsCtQuarkRight'FG f g) η ε
+    fun L L' hL => preIntegrandD_base_route k R R' L L' 0 true η _ hL
 
 end DISFact
