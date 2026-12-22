@@ -1,5 +1,6 @@
 import DISFact.Assembly.UVCatEarsTreeCuts
 import DISFact.Assembly.LowOrderChainBridge
+import DISFact.Assembly.DimRegTreeLimit
 
 /-!
 # [R.15a.3.E.h2x5]–[R.15a.3.E.h2x6] The two-flavour cat's-ears tree cuts in the dim-reg pipeline (S9 T2, B67)
@@ -11,7 +12,7 @@ ends on the target), and the `d = 4` pre-integrand [GE.E26] of a base term is th
 
 namespace DISFact.CtGraphs
 
-open DISFact.GE
+open DISFact.GE Filter Topology
 
 variable {nf : ℕ}
 
@@ -61,5 +62,31 @@ theorem preIntegrandD_four_catEarsFG (f g : Fin nf) (s : Fin 3 → Bool)
   rintro ⟨a, b, hab, hv, hph, hp, hnt⟩
   fin_cases a <;> fin_cases b <;> simp_all
 
+/-- **[R.15a.3.E.h2x7] The tree cut integrand in the dim-reg form:** on both DIS cuts of the
+two-flavour cat's ears with routing `R`, the integrand [G.35] at `ℓ` is the `η → 0⁺` limit of
+[GE.E29] at `ε = 0` without hard factor ([R.15a.3.E.h2x5], [R.15a.3.E.h2x6], [R.15c.1.h85]; no
+counterterm vertex, no on-shell insertion since every line ends on the target). -/
+theorem disIntegrand_catEarsFG_eq (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (f g : Fin th.nf) (s : Fin 3 → Bool)
+    (hs : s = ![true, true, false] ∨ s = ![true, false, true]) (i : StructFn) (x Q μr : ℝ)
+    (R : MomentumRouting (⟨(catEarsFG f g).g, s⟩ : CutGraph th.nf))
+    (hR : routing (⟨(catEarsFG f g).g, s⟩ : CutGraph th.nf) = some R)
+    (ℓ : LoopMomenta (⟨(catEarsFG f g).g, s⟩ : CutGraph th.nf)) :
+    disIntegrand th ct T ⟨(catEarsFG f g).g, s⟩ i x Q μr ℓ =
+      limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ =>
+        termEvalDAt (Term.base (disKin th ct T i x Q μr) R) false 0 0 ℓ η 0) := by
+  have hct : hasCt (Γ := (⟨(catEarsFG f g).g, s⟩ : CutGraph th.nf)) = false := by
+    rw [hasCt, List.any_eq_false]; intro v _; fin_cases v <;> simp [VertexKind.ctOrder]
+  have hos : onShellInsertion (Term.base (disKin th ct T i x Q μr) R) = false := by
+    rw [onShellInsertion, List.any_eq_false]; intro h _; fin_cases h <;> simp
+  have hpdf : (disKin th ct T i x Q μr).pdf = none := rfl
+  simp only [disIntegrand, disExpr, hR, eval_single, one_smul, uvSubsOf_catEarsFG]
+  change termEval (Term.base (disKin th ct T i x Q μr) R) ℓ = _
+  simp only [termEval, Term.base, hpdf, hct, Option.isSome_none, Bool.false_or, Bool.or_false,
+    List.map_nil, List.sum_nil, sub_zero]
+  refine (ite_eq_right fun hh => absurd (hos.symm.trans hh) Bool.false_ne_true).trans ?_
+  refine congrArg (limUnder _) (funext fun η => ?_)
+  exact (termEvalDAt_zero_eq_termEvalAt _
+    (fun L η => preIntegrandD_four_catEarsFG f g s hs _ hpdf R L η) ℓ η).symm
 
 end DISFact.CtGraphs
