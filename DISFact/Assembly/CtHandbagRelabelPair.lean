@@ -38,8 +38,9 @@ theorem quarkLineD_unrelabel_of
   have hpi := hp (Γ.g.pair ho) H.loops
   have hlo := ltCoeff_unrelabel_of t₀ tR hp H.dir ho
   have hli := ltCoeff_unrelabel_of t₀ tR hp H.dir (Γ.g.pair ho)
+  have hro : tR.res (σH ho) = none := hrR (σH ho)
   simp only [quarkLineD, relabel_pair, relabel_vtx, relabel_kind, relabel_side, isCut_relabel,
-    sqD, momLine, hins, hr₀, hrR]
+    sqD, momLine, hins, hr₀, hro]
   cases hs : Γ.side (Γ.g.vtx ho) <;>
     simp only [Bool.false_eq_true, ↓reduceIte, hpo, hlo, hpi, hli]
 
@@ -121,8 +122,9 @@ theorem quarkLineMat_unrelabel_of
     quarkLineMat tR L η (σH ho) = quarkLineMat t₀ L η ho := by
   have hpo := hp ho L
   have hpi := hp (Γ.g.pair ho) L
+  have hro : tR.res (σH ho) = none := hrR (σH ho)
   simp only [quarkLineMat, relabel_pair, relabel_vtx, relabel_kind, relabel_side, isCut_relabel,
-    hins, hr₀, hrR]
+    hins, hr₀, hro]
   cases hs : Γ.side (Γ.g.vtx ho) <;>
     simp only [Bool.false_eq_true, ↓reduceIte, hpo, hpi]
 
