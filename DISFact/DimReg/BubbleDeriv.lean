@@ -1,5 +1,6 @@
 import DISFact.DimReg.SplitMassless
 import DISFact.DimReg.SplitMasslessCore
+import DISFact.DimReg.BubbleDeriv2
 
 /-!
 # The bubble family along the external momentum [P0.M2.18]–[P0.M2.22]
@@ -113,14 +114,28 @@ theorem splitDR_bubbleDerivIntegrand (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)
   rw [bubbleDerivIntegrand, h123, h23, h3]
   ring
 
-/-- **[P0.M2.22] (TODO) Differentiation under the split continuation for the bubble family:**
+/-- **[P0.M2.45] (TODO) Dilation identity for the bubble:** off a discrete set of `s`,
+`splitDR 1` of the derivative integrand [P0.M2.18] is `(s − 2a − 2b) I(a,b)`. Pointwise,
+[P0.M2.18] is `−(2a + 2b) f − (v ∂_v + ρ ∂_ρ) f`, so this is integration by parts for the dilation
+generator under the split continuation. Both sides are meromorphic, so it suffices to check it on
+the pieces (IR piece on a right half-plane, UV piece on a left half-plane, with opposite boundary
+terms `∓R [F(R) + F(−R)]`, `F = transverseDR s 1 f`), then the identity theorem [P0.S3]
+(`NOTES/blockers/B97.md`, route note 2026-12-22). -/
+theorem splitDR_bubbleDerivIntegrand_eq_dilation (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
+    splitDR 1 (bubbleDerivIntegrand a b p) =ᶠ[codiscrete ℂ] fun s =>
+      (s - 2 * a - 2 * b) * splitDR 1 (propagatorProduct 1 [(0, 0, a), (p, 0, b)]) s := by
+  sorry
+
+/-- **[P0.M2.22] Differentiation under the split continuation for the bubble family:**
 off a discrete set of `s`, `d/dt splitDR 1 (f_t)` at `t = 1` is `splitDR 1` of the pointwise
-derivative [P0.M2.18] ([P0.M2.20]). Needs the transverse continuation and the IR/UV piece
-continuations differentiated in `t`, uniformly near `t = 1` (`NOTES/blockers/B97.md`). -/
+derivative [P0.M2.18] ([P0.M2.20]). The derivative exists at every `s` by exact homogeneity
+[P0.M2.44]; its value is identified by the dilation identity [P0.M2.45] (TODO). -/
 theorem splitDR_hasDerivAt_bubbleFam (a b : ℂ) (p : EuclideanSpace ℝ (Fin 1)) :
     ∀ᶠ s in codiscrete ℂ,
       HasDerivAt (fun t : ℝ => splitDR 1 (propagatorProduct 1 [(0, 0, a), (t • p, 0, b)]) s)
         (splitDR 1 (bubbleDerivIntegrand a b p) s) 1 := by
-  sorry
+  filter_upwards [splitDR_bubbleDerivIntegrand_eq_dilation a b p] with s hs
+  rw [hs]
+  exact hasDerivAt_splitDR_bubbleFam a b p s
 
 end DISFact.DR
