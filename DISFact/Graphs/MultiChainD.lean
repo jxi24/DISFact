@@ -60,7 +60,8 @@ theorem preIntegrandMCD_eq_zero_of_ghost (t : Term Γ) (v : Fin Γ.g.nV)
     (hv : Γ.g.kind v = .ghost) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
     preIntegrandMCD t H η d = 0 := by
   simp [preIntegrandMCD, openChains_eq_none_of_ghost t v hv,
-    preIntegrandPPD_of_pairChain_none t (pairChain_eq_none_of_ghost t v hv)]
+    preIntegrandPPD_of_pairChain_none t (pairChain_eq_none_of_ghost t v hv)
+      (openChainG_eq_none_of_kind t v (Or.inl hv))]
 
 /-- **[GE.15.mc6]** Reduction to one chain: for a single chain `hs` that carries both photon
 vertices and all inner gluon lines, the several-chain amplitude [GE.E24t] is the entry of

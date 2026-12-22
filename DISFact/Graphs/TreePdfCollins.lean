@@ -1426,6 +1426,10 @@ noncomputable def vertexColorFactor {Γ : CutGraph nf} (t : Term Γ) (σ : Assig
           zero zero 0, he 1, he 0 with
       | some (_, colF), some hOut, some hIn =>
         colF a (col3 (Γ.g.field hOut) (σ hOut).2) (col3 (Γ.g.field hIn) (σ hIn).2)
+      | none, _, _ =>
+        match Model.SM.bosonColor (Γ.g.kind v) with
+        | some c => c a
+        | none => 0
       | _, _, _ => 0
 
 /-- **[GE.E33ab.t27]** The colour factor [GE.E25] splits into vertex and line factors. -/
@@ -1539,7 +1543,7 @@ theorem targetFactorEdges_relabelT (b : Parton nf) (t' : Term ((pdfTree b).relab
   have hp : (hList ((pdfTree b).relabel σV σH) (σV 0)).Perm [σH 0, σH 1] :=
     (hList_relabel_perm (pdfTree b) σV σH 0).trans (List.Perm.of_eq rfl)
   have hl : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 := hp.length_eq
-  simp only [targetFactorEdges, hl, hpdf, show ((2 : ℕ) == 3) = false from rfl,
+  simp only [targetFactorEdges, hl, hpdf, show ¬ ((3 : ℕ) ≤ 2) by decide,
     Bool.false_eq_true, ite_false, Bool.true_or, ite_true]
   refine filter_append_of_perm_pair hp _ ?_ ?_
   · erw [relabelT_pair, side_vtx_relabel]; rfl

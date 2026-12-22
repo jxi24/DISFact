@@ -127,6 +127,22 @@ theorem lineRule_current (th : QCDTheory) (G ee : ℝ) (ct : ℂ) (left : Bool) 
   constructor <;> intro hQ <;>
     simp [lineRule, qqaDown, qqaUp, V_71, V_132, qqaDown_coupling, qqaUp_coupling, hQ]
 
+/-- **[N.R3c] Colour part of the bosonic vertex rules** (B85 (A), project lead 2026-12-21): the UFO
+colour structure `f(1,2,3)` of `V_36` (`ggg`) on the slots' adjoint labels, slots in the order
+`slotKinds`. `none` for the ghost vertex (ghost graphs stay outside the `d`-dimensional evaluator,
+[GE.CZ2.h1]), `gggg` (three colour structures) and the fermion-line kinds. -/
+noncomputable def bosonColor {nf : ℕ} (k : VertexKind nf) : Option ((ℕ → Adj) → ℂ) :=
+  match k with
+  | .ggg => some fun a => SU3.su3.structConst (a 0) (a 1) (a 2)
+  | _ => none
+
+/-- **[N.R3c]** The `ggg` rule is the coupling times the colour part [N.R3c] times `VVV1`. -/
+theorem bosonRule_ggg (g : LinearMap.BilinForm ℂ V) (G ee : ℝ) (left : Bool) {nf : ℕ}
+    (a : ℕ → Adj) (x p : ℕ → V) :
+    bosonRule g G ee left (VertexKind.ggg (nf := nf)) a x p =
+      some (GC_10 G ee * SU3.su3.structConst (a 0) (a 1) (a 2) *
+        VVV1 g (fun i => x i) (fun i => p i)) := rfl
+
 end Model.SM
 
 end DISFact

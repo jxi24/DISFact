@@ -253,14 +253,23 @@ theorem preIntegrandPPN_eq_modes (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d 
   ring
 
 /-- **[R.15c.1.h120]** [GE.E26c] is `−a` times its `−g` part plus `b` times its `P P` part. -/
-theorem preIntegrandPPD_eq_modes (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) :
+theorem preIntegrandPPD_eq_modes (t : Term Γ) (hpp : t.pairProj ≠ []) (H : HardSplit Γ) (η : ℝ)
+    (d : ℂ) :
     preIntegrandPPD t H η d =
       -(photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.kin.Q t.kin.i).1 * ppModeD t H η .metric d +
         (photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.kin.Q t.kin.i).2 * ppModeD t H η .momenta d := by
+  have hg : openChainG t = none := by
+    have he : t.pairProj.isEmpty = false := List.isEmpty_eq_false_iff.mpr hpp
+    unfold openChainG
+    split
+    · rfl
+    · split
+      · rfl
+      · simp [he]
   unfold preIntegrandPPD ppModeD
   rcases pairChain t with _ | hs <;>
     rcases (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with _ | vT <;>
-    try (simp; done)
+    try (simp [preIntegrandGD, hg]; done)
   dsimp only
   split_ifs
   · exact preIntegrandPPT_eq_modes t H η d hs vT
@@ -522,7 +531,7 @@ theorem preIntegrandD_eq_split_region (t : Term Γ) (hpdf : t.kin.pdf = none)
       ∑ j ∈ (Finset.univ : Finset Bool) ×ˢ Finset.range (ppDeg t + 1),
         splitCoeff t j ε * regionPiece t j L η :=
   preIntegrandD_eq_split_of_modes t _ _
-    (fun _ η d => (preIntegrandD_eq_PPD t hpdf hpp _ η d).trans (preIntegrandPPD_eq_modes t _ η d))
+    (fun _ η d => (preIntegrandD_eq_PPD t hpdf hpp _ η d).trans (preIntegrandPPD_eq_modes t hpp _ η d))
     (fun pm L η => polyLE_ppModeD t L η pm) ε L η
 
 /-- **[R.15c.1.h132] Interpolation form of the pieces:** each piece [R.15c.1.h126] is a fixed
