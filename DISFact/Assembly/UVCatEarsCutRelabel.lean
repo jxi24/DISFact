@@ -1,6 +1,7 @@
 import DISFact.Assembly.UVCatEarsCut
 import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Graphs.LowOrderUV
+import DISFact.Assembly.UVCatEarsRelabelFG
 
 /-!
 # [R.15a.3.E.h2s] Relabel invariance of the counterterm cat's ears, given the pre-integrand transport
@@ -10,9 +11,10 @@ Step S3(b)(iii) of the E.h2 h2n plan (`NOTES/blockers/B67.md`, "E.h2 S3"): the o
 `cl 0`, `cl 1` carry `±` one loop each, in two forms: one cut line ([R.15a.3.E.h2o13]) and no cut
 line ([R.15a.3.E.h2o17]). Both labellings are trees ([R.15c.1.h39]) without UV subtractions; the
 per-graph inputs are the routing independence (`hroute`, [R.15a.3.E.h2r9], [R.15a.3.E.h2q11]) and
-the pre-integrand transport `hpre` (open: it needs the four-leg target order of [GE.E11], B67).
-[R.15a.3.E.h2s8], [R.15a.3.E.h2s9]: the ten skeletons, with the side facts decided and `hpre` the only
-remaining hypothesis.
+the pre-integrand transport `hpre`. [R.15a.3.E.h2s8]: the four `catEarsCtQuark…Cut` skeletons,
+with the side facts decided and `hpre` the only remaining hypothesis (false at `f = g`, B67).
+[R.15a.3.E.h2s9]: the six two-flavour skeletons, unconditional (`hpre` from [R.15a.3.E.h2p14]).
+[R.15a.3.E.h2s10]: their labelling classes are constant-value classes (input of the S3(c) regrouping).
 -/
 
 namespace DISFact.CtGraphs
@@ -393,17 +395,12 @@ theorem evalD_disExpr_catEarsCtQuarkRight'Cut_relabel_eq {th : QCDTheory} (D : D
       fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
     σV σH hpre i x Q μ ε
 
-/-- **[R.15a.3.E.h2s9a] Relabelling invariance of the dim-reg value of `catEarsCtCurrentLeftFG`, given
-the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9a], [R.15a.3.E.h2q11a]; the
-side facts are decided on the skeleton). -/
+/-- **[R.15a.3.E.h2s9a] Relabelling invariance of the dim-reg value of `catEarsCtCurrentLeftFG`**
+([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9a], [R.15a.3.E.h2q11a]; the
+side facts are decided on the skeleton, `hpre` is [R.15a.3.E.h2p14]). -/
 theorem evalD_disExpr_catEarsCtCurrentLeftFG_relabel_eq {th : QCDTheory} (D : DimReg)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
     (σV : Equiv.Perm (Fin (catEarsCtCurrentLeftFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtCurrentLeftFG f g).g.nH))
-    (hpre : ∀ k : Kin th.nf, k.pdf = none →
-      ∀ (R : MomentumRouting ((catEarsCtCurrentLeftFG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
-        (L : FullLoop (catEarsCtCurrentLeftFG f g)),
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
     (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
     evalD D (disExpr th ct T ((catEarsCtCurrentLeftFG f g).relabel σV σH) i x Q μ) ε =
       evalD D (disExpr th ct T (catEarsCtCurrentLeftFG f g) i x Q μ) ε := by
@@ -418,19 +415,16 @@ theorem evalD_disExpr_catEarsCtCurrentLeftFG_relabel_eq {th : QCDTheory} (D : Di
     hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
     (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
       fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
-    σV σH hpre i x Q μ ε
+    σV σH (fun k hk R η ε L =>
+      preIntegrandD_catEarsCtCurrentLeftFG_unrelabel f g σV σH k hk R L η _)
+    i x Q μ ε
 
-/-- **[R.15a.3.E.h2s9b] Relabelling invariance of the dim-reg value of `catEarsCtCurrentRightFG`, given
-the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9b], [R.15a.3.E.h2q11b]; the
-side facts are decided on the skeleton). -/
+/-- **[R.15a.3.E.h2s9b] Relabelling invariance of the dim-reg value of `catEarsCtCurrentRightFG`**
+([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9b], [R.15a.3.E.h2q11b]; the
+side facts are decided on the skeleton, `hpre` is [R.15a.3.E.h2p14]). -/
 theorem evalD_disExpr_catEarsCtCurrentRightFG_relabel_eq {th : QCDTheory} (D : DimReg)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
     (σV : Equiv.Perm (Fin (catEarsCtCurrentRightFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtCurrentRightFG f g).g.nH))
-    (hpre : ∀ k : Kin th.nf, k.pdf = none →
-      ∀ (R : MomentumRouting ((catEarsCtCurrentRightFG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
-        (L : FullLoop (catEarsCtCurrentRightFG f g)),
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
     (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
     evalD D (disExpr th ct T ((catEarsCtCurrentRightFG f g).relabel σV σH) i x Q μ) ε =
       evalD D (disExpr th ct T (catEarsCtCurrentRightFG f g) i x Q μ) ε := by
@@ -445,19 +439,16 @@ theorem evalD_disExpr_catEarsCtCurrentRightFG_relabel_eq {th : QCDTheory} (D : D
     hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
     (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
       fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
-    σV σH hpre i x Q μ ε
+    σV σH (fun k hk R η ε L =>
+      preIntegrandD_catEarsCtCurrentRightFG_unrelabel f g σV σH k hk R L η _)
+    i x Q μ ε
 
-/-- **[R.15a.3.E.h2s9c] Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeftFG`, given
-the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9c], [R.15a.3.E.h2q11c]; the
-side facts are decided on the skeleton). -/
+/-- **[R.15a.3.E.h2s9c] Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeftFG`**
+([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9c], [R.15a.3.E.h2q11c]; the
+side facts are decided on the skeleton, `hpre` is [R.15a.3.E.h2p14]). -/
 theorem evalD_disExpr_catEarsCtQuarkLeftFG_relabel_eq {th : QCDTheory} (D : DimReg)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
     (σV : Equiv.Perm (Fin (catEarsCtQuarkLeftFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkLeftFG f g).g.nH))
-    (hpre : ∀ k : Kin th.nf, k.pdf = none →
-      ∀ (R : MomentumRouting ((catEarsCtQuarkLeftFG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
-        (L : FullLoop (catEarsCtQuarkLeftFG f g)),
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
     (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
     evalD D (disExpr th ct T ((catEarsCtQuarkLeftFG f g).relabel σV σH) i x Q μ) ε =
       evalD D (disExpr th ct T (catEarsCtQuarkLeftFG f g) i x Q μ) ε := by
@@ -472,19 +463,16 @@ theorem evalD_disExpr_catEarsCtQuarkLeftFG_relabel_eq {th : QCDTheory} (D : DimR
     hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
     (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
       fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
-    σV σH hpre i x Q μ ε
+    σV σH (fun k hk R η ε L =>
+      preIntegrandD_catEarsCtQuarkLeftFG_unrelabel f g σV σH k hk R L η _)
+    i x Q μ ε
 
-/-- **[R.15a.3.E.h2s9d] Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeft'FG`, given
-the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9d], [R.15a.3.E.h2q11d]; the
-side facts are decided on the skeleton). -/
+/-- **[R.15a.3.E.h2s9d] Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeft'FG`**
+([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9d], [R.15a.3.E.h2q11d]; the
+side facts are decided on the skeleton, `hpre` is [R.15a.3.E.h2p14]). -/
 theorem evalD_disExpr_catEarsCtQuarkLeft'FG_relabel_eq {th : QCDTheory} (D : DimReg)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
     (σV : Equiv.Perm (Fin (catEarsCtQuarkLeft'FG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkLeft'FG f g).g.nH))
-    (hpre : ∀ k : Kin th.nf, k.pdf = none →
-      ∀ (R : MomentumRouting ((catEarsCtQuarkLeft'FG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
-        (L : FullLoop (catEarsCtQuarkLeft'FG f g)),
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
     (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
     evalD D (disExpr th ct T ((catEarsCtQuarkLeft'FG f g).relabel σV σH) i x Q μ) ε =
       evalD D (disExpr th ct T (catEarsCtQuarkLeft'FG f g) i x Q μ) ε := by
@@ -499,19 +487,16 @@ theorem evalD_disExpr_catEarsCtQuarkLeft'FG_relabel_eq {th : QCDTheory} (D : Dim
     hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
     (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
       fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
-    σV σH hpre i x Q μ ε
+    σV σH (fun k hk R η ε L =>
+      preIntegrandD_catEarsCtQuarkLeft'FG_unrelabel f g σV σH k hk R L η _)
+    i x Q μ ε
 
-/-- **[R.15a.3.E.h2s9e] Relabelling invariance of the dim-reg value of `catEarsCtQuarkRightFG`, given
-the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9e], [R.15a.3.E.h2q11e]; the
-side facts are decided on the skeleton). -/
+/-- **[R.15a.3.E.h2s9e] Relabelling invariance of the dim-reg value of `catEarsCtQuarkRightFG`**
+([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9e], [R.15a.3.E.h2q11e]; the
+side facts are decided on the skeleton, `hpre` is [R.15a.3.E.h2p14]). -/
 theorem evalD_disExpr_catEarsCtQuarkRightFG_relabel_eq {th : QCDTheory} (D : DimReg)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
     (σV : Equiv.Perm (Fin (catEarsCtQuarkRightFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkRightFG f g).g.nH))
-    (hpre : ∀ k : Kin th.nf, k.pdf = none →
-      ∀ (R : MomentumRouting ((catEarsCtQuarkRightFG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
-        (L : FullLoop (catEarsCtQuarkRightFG f g)),
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
     (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
     evalD D (disExpr th ct T ((catEarsCtQuarkRightFG f g).relabel σV σH) i x Q μ) ε =
       evalD D (disExpr th ct T (catEarsCtQuarkRightFG f g) i x Q μ) ε := by
@@ -526,19 +511,16 @@ theorem evalD_disExpr_catEarsCtQuarkRightFG_relabel_eq {th : QCDTheory} (D : Dim
     hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
     (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
       fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
-    σV σH hpre i x Q μ ε
+    σV σH (fun k hk R η ε L =>
+      preIntegrandD_catEarsCtQuarkRightFG_unrelabel f g σV σH k hk R L η _)
+    i x Q μ ε
 
-/-- **[R.15a.3.E.h2s9f] Relabelling invariance of the dim-reg value of `catEarsCtQuarkRight'FG`, given
-the pre-integrand transport** ([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9f], [R.15a.3.E.h2q11f]; the
-side facts are decided on the skeleton). -/
+/-- **[R.15a.3.E.h2s9f] Relabelling invariance of the dim-reg value of `catEarsCtQuarkRight'FG`**
+([R.15a.3.E.h2s6] with [R.15a.3.E.h2q9f], [R.15a.3.E.h2q11f]; the
+side facts are decided on the skeleton, `hpre` is [R.15a.3.E.h2p14]). -/
 theorem evalD_disExpr_catEarsCtQuarkRight'FG_relabel_eq {th : QCDTheory} (D : DimReg)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf)
     (σV : Equiv.Perm (Fin (catEarsCtQuarkRight'FG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsCtQuarkRight'FG f g).g.nH))
-    (hpre : ∀ k : Kin th.nf, k.pdf = none →
-      ∀ (R : MomentumRouting ((catEarsCtQuarkRight'FG f g).relabel σV σH)) (η : ℝ) (ε : ℂ)
-        (L : FullLoop (catEarsCtQuarkRight'FG f g)),
-      preIntegrandD (Term.base k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε) =
-        preIntegrandD (Term.base k R.unrelabel) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
     (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
     evalD D (disExpr th ct T ((catEarsCtQuarkRight'FG f g).relabel σV σH) i x Q μ) ε =
       evalD D (disExpr th ct T (catEarsCtQuarkRight'FG f g) i x Q μ) ε := by
@@ -553,6 +535,101 @@ theorem evalD_disExpr_catEarsCtQuarkRight'FG_relabel_eq {th : QCDTheory} (D : Di
     hD.1.wf (Nat.zero_lt_succ _) (by simp [qSource, Fin.sum_univ_succ]) rfl
     (fun k R => onShellInsertion_eq_false_of_target _ fun h => by
       fin_cases h <;> simp [Canon.isCut, Fin.forall_fin_succ])
-    σV σH hpre i x Q μ ε
+    σV σH (fun k hk R η ε L =>
+      preIntegrandD_catEarsCtQuarkRight'FG_unrelabel f g σV σH k hk R L η _)
+    i x Q μ ε
+
+/-- **[R.15a.3.E.h2s10] A relabel-invariant function is constant on a labelling class**: if
+`V (Γ₀.relabel σV σH) = V Γ₀` for all relabellings, then `V Γ = V Γ₀` on `labellings Γ₀` and
+the class sums to `|labellings Γ₀| • V Γ₀` (the per-class input of the S3(c) regrouping, B67). -/
+theorem eq_and_sum_labellings_of_relabel {M : Type*} [AddCommMonoid M] {Γ₀ : CutGraph nf}
+    (V : CutGraph nf → M) (h : ∀ σV σH, V (Γ₀.relabel σV σH) = V Γ₀) :
+    (∀ Γ ∈ labellings Γ₀, V Γ = V Γ₀) ∧
+      ∑ Γ ∈ labellings Γ₀, V Γ = (labellings Γ₀).card • V Γ₀ := by
+  classical
+  have hc : ∀ Γ ∈ labellings Γ₀, V Γ = V Γ₀ := by
+    intro Γ hΓ
+    simp only [labellings, Finset.mem_image] at hΓ
+    obtain ⟨⟨σV, σH⟩, -, rfl⟩ := hΓ
+    exact h σV σH
+  exact ⟨hc, (Finset.sum_congr rfl hc).trans (Finset.sum_const _)⟩
+
+/-- **[R.15a.3.E.h2s10a] The dim-reg value of `disExpr` is constant on the labellings of
+`catEarsCtCurrentLeftFG`** ([R.15a.3.E.h2s10] with [R.15a.3.E.h2s9a]). -/
+theorem evalD_disExpr_catEarsCtCurrentLeftFG_labellings {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) (ε : ℂ) :
+    (∀ Γ ∈ labellings (catEarsCtCurrentLeftFG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        evalD D (disExpr th ct T (catEarsCtCurrentLeftFG f g) i x Q μ) ε) ∧
+      ∑ Γ ∈ labellings (catEarsCtCurrentLeftFG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        (labellings (catEarsCtCurrentLeftFG f g)).card •
+          evalD D (disExpr th ct T (catEarsCtCurrentLeftFG f g) i x Q μ) ε :=
+  eq_and_sum_labellings_of_relabel (fun Γ => evalD D (disExpr th ct T Γ i x Q μ) ε)
+    fun σV σH => evalD_disExpr_catEarsCtCurrentLeftFG_relabel_eq D ct T f g σV σH i x Q μ ε
+
+/-- **[R.15a.3.E.h2s10b] The dim-reg value of `disExpr` is constant on the labellings of
+`catEarsCtCurrentRightFG`** ([R.15a.3.E.h2s10] with [R.15a.3.E.h2s9b]). -/
+theorem evalD_disExpr_catEarsCtCurrentRightFG_labellings {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) (ε : ℂ) :
+    (∀ Γ ∈ labellings (catEarsCtCurrentRightFG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        evalD D (disExpr th ct T (catEarsCtCurrentRightFG f g) i x Q μ) ε) ∧
+      ∑ Γ ∈ labellings (catEarsCtCurrentRightFG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        (labellings (catEarsCtCurrentRightFG f g)).card •
+          evalD D (disExpr th ct T (catEarsCtCurrentRightFG f g) i x Q μ) ε :=
+  eq_and_sum_labellings_of_relabel (fun Γ => evalD D (disExpr th ct T Γ i x Q μ) ε)
+    fun σV σH => evalD_disExpr_catEarsCtCurrentRightFG_relabel_eq D ct T f g σV σH i x Q μ ε
+
+/-- **[R.15a.3.E.h2s10c] The dim-reg value of `disExpr` is constant on the labellings of
+`catEarsCtQuarkLeftFG`** ([R.15a.3.E.h2s10] with [R.15a.3.E.h2s9c]). -/
+theorem evalD_disExpr_catEarsCtQuarkLeftFG_labellings {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) (ε : ℂ) :
+    (∀ Γ ∈ labellings (catEarsCtQuarkLeftFG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        evalD D (disExpr th ct T (catEarsCtQuarkLeftFG f g) i x Q μ) ε) ∧
+      ∑ Γ ∈ labellings (catEarsCtQuarkLeftFG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        (labellings (catEarsCtQuarkLeftFG f g)).card •
+          evalD D (disExpr th ct T (catEarsCtQuarkLeftFG f g) i x Q μ) ε :=
+  eq_and_sum_labellings_of_relabel (fun Γ => evalD D (disExpr th ct T Γ i x Q μ) ε)
+    fun σV σH => evalD_disExpr_catEarsCtQuarkLeftFG_relabel_eq D ct T f g σV σH i x Q μ ε
+
+/-- **[R.15a.3.E.h2s10d] The dim-reg value of `disExpr` is constant on the labellings of
+`catEarsCtQuarkLeft'FG`** ([R.15a.3.E.h2s10] with [R.15a.3.E.h2s9d]). -/
+theorem evalD_disExpr_catEarsCtQuarkLeft'FG_labellings {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) (ε : ℂ) :
+    (∀ Γ ∈ labellings (catEarsCtQuarkLeft'FG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        evalD D (disExpr th ct T (catEarsCtQuarkLeft'FG f g) i x Q μ) ε) ∧
+      ∑ Γ ∈ labellings (catEarsCtQuarkLeft'FG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        (labellings (catEarsCtQuarkLeft'FG f g)).card •
+          evalD D (disExpr th ct T (catEarsCtQuarkLeft'FG f g) i x Q μ) ε :=
+  eq_and_sum_labellings_of_relabel (fun Γ => evalD D (disExpr th ct T Γ i x Q μ) ε)
+    fun σV σH => evalD_disExpr_catEarsCtQuarkLeft'FG_relabel_eq D ct T f g σV σH i x Q μ ε
+
+/-- **[R.15a.3.E.h2s10e] The dim-reg value of `disExpr` is constant on the labellings of
+`catEarsCtQuarkRightFG`** ([R.15a.3.E.h2s10] with [R.15a.3.E.h2s9e]). -/
+theorem evalD_disExpr_catEarsCtQuarkRightFG_labellings {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) (ε : ℂ) :
+    (∀ Γ ∈ labellings (catEarsCtQuarkRightFG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        evalD D (disExpr th ct T (catEarsCtQuarkRightFG f g) i x Q μ) ε) ∧
+      ∑ Γ ∈ labellings (catEarsCtQuarkRightFG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        (labellings (catEarsCtQuarkRightFG f g)).card •
+          evalD D (disExpr th ct T (catEarsCtQuarkRightFG f g) i x Q μ) ε :=
+  eq_and_sum_labellings_of_relabel (fun Γ => evalD D (disExpr th ct T Γ i x Q μ) ε)
+    fun σV σH => evalD_disExpr_catEarsCtQuarkRightFG_relabel_eq D ct T f g σV σH i x Q μ ε
+
+/-- **[R.15a.3.E.h2s10f] The dim-reg value of `disExpr` is constant on the labellings of
+`catEarsCtQuarkRight'FG`** ([R.15a.3.E.h2s10] with [R.15a.3.E.h2s9f]). -/
+theorem evalD_disExpr_catEarsCtQuarkRight'FG_labellings {th : QCDTheory} (D : DimReg)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn)
+    (x Q μ : ℝ) (ε : ℂ) :
+    (∀ Γ ∈ labellings (catEarsCtQuarkRight'FG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        evalD D (disExpr th ct T (catEarsCtQuarkRight'FG f g) i x Q μ) ε) ∧
+      ∑ Γ ∈ labellings (catEarsCtQuarkRight'FG f g), evalD D (disExpr th ct T Γ i x Q μ) ε =
+        (labellings (catEarsCtQuarkRight'FG f g)).card •
+          evalD D (disExpr th ct T (catEarsCtQuarkRight'FG f g) i x Q μ) ε :=
+  eq_and_sum_labellings_of_relabel (fun Γ => evalD D (disExpr th ct T Γ i x Q μ) ε)
+    fun σV σH => evalD_disExpr_catEarsCtQuarkRight'FG_relabel_eq D ct T f g σV σH i x Q μ ε
 
 end DISFact.CtGraphs
