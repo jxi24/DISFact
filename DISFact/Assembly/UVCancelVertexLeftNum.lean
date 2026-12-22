@@ -208,7 +208,7 @@ theorem vertexLeftS2_hardMap {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGr
         (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
     (m : GE.FreeLoop t → ℝ) (H : GE.HardSplit (CtGraphs.vertexLeft f))
     (hH : H.loops = (GE.hardMap t dir lsq ℓ m).1) (hx : H.extra = false) (η : ℝ) (d c : ℂ)
-    (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (h5 : GE.ltCoeff t H.dir 5 = 0)
+    (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h5 : GE.ltCoeff t H.dir 5 = 0)
     (h7 : GE.ltCoeff t H.dir 7 = 0) :
     vertexLeftS2 f t H η d c k ab =
       c * (vertexLeftN2 (t.kin.charge f) d

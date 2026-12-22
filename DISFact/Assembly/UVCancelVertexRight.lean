@@ -203,7 +203,7 @@ theorem vertexRightQ_common_factors (a : Bool) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexRightQ a f)}
     (hb : b.pairProj = []) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) :
+    (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) (hres : ∀ e, t₁.res e = none) :
     (∀ pm ch v, GE.vertexLineD t₂ pm ch v = GE.vertexLineD t₁ pm ch v) ∧
       ∀ ho ∈ (cond a {1, 6, 8, 11} {0, 2, 5, 7} : Finset (Fin (CtGraphs.vertexRightQ a f).g.nH)),
         GE.quarkLineD t₂ H η ho = GE.quarkLineD t₁ H η ho := by
@@ -211,6 +211,6 @@ theorem vertexRightQ_common_factors (a : Bool) (f : Fin th.nf)
   refine ⟨fun pm ch v => by rw [e]; rfl, fun ho hho => ?_⟩
   cases a <;>
   · simp only [Bool.cond_true, Bool.cond_false, Finset.mem_insert, Finset.mem_singleton] at hho
-    rcases hho with rfl | rfl | rfl | rfl <;> rw [e] <;> rfl
+    rcases hho with rfl | rfl | rfl | rfl <;> rw [e] <;> simp only [GE.quarkLineD, hres] <;> rfl
 
 end DISFact

@@ -99,7 +99,7 @@ theorem vertexLeftS2_hG {th : QCDTheory} (f : Fin th.nf) (t : GE.Term (CtGraphs.
         (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
     (hs5 : GE.freeSlope t 5 (default : GE.FreeLoop t).1 = 0)
     (hs7 : GE.freeSlope t 7 (default : GE.FreeLoop t).1 = 0)
-    (η : ℝ) (d c₀ : ℂ) (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1)
+    (η : ℝ) (d c₀ : ℂ) (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h5 : GE.ltCoeff t dir 5 = 0) (h7 : GE.ltCoeff t dir 7 = 0) (m : GE.FreeLoop t → ℝ) :
     vertexLeftS2 f t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ η d
         (c₀ * (Model.SM.feynmanDenom true
@@ -238,7 +238,7 @@ theorem vertexLeftS2_hG_approx (f : Fin th.nf) (t₀ : GE.Term (CtGraphs.vertexL
     (hlsub : ∀ j', GE.cutLoop u.factorTerm j' = false →
       ∑ j, (u.factorTerm.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j : ℝ) *
         (u.factorTerm.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeft f)).get i) j j').minus = 0)
-    (η : ℝ) (d c₀ : ℂ) (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, u.factorTerm.ins h = 1)
+    (η : ℝ) (d c₀ : ℂ) (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, u.factorTerm.ins h = 1) (hres : ∀ e, u.factorTerm.res e = none)
     (h5 : GE.ltCoeff u.factorTerm dir 5 = 0) (h7 : GE.ltCoeff u.factorTerm dir 7 = 0)
     (m : GE.FreeLoop u.factorTerm → ℝ) :
     vertexLeftS2 f u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, false⟩ η d

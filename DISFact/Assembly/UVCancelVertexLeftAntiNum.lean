@@ -70,7 +70,7 @@ theorem antiVertexLeftS2_hardMap (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLe
         (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j j').minus = 0)
     (m : GE.FreeLoop t → ℝ) (H : GE.HardSplit (CtGraphs.vertexLeftQ true f))
     (hH : H.loops = (GE.hardMap t dir lsq ℓ m).1) (hx : H.extra = false) (η : ℝ) (d c : ℂ)
-    (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (h8 : GE.ltCoeff t H.dir 8 = 0)
+    (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h8 : GE.ltCoeff t H.dir 8 = 0)
     (h7 : GE.ltCoeff t H.dir 7 = 0) :
     antiVertexLeftS2 f t H η d c k ab =
       c * (vertexLeftN2 (t.kin.charge f) d
@@ -143,7 +143,7 @@ theorem antiVertexLeftS2_hG (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ t
         (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j j').minus = 0)
     (hs8 : GE.freeSlope t 8 (default : GE.FreeLoop t).1 = 0)
     (hs7 : GE.freeSlope t 7 (default : GE.FreeLoop t).1 = 0)
-    (η : ℝ) (d c₀ : ℂ) (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1)
+    (η : ℝ) (d c₀ : ℂ) (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h8 : GE.ltCoeff t dir 8 = 0) (h7 : GE.ltCoeff t dir 7 = 0) (m : GE.FreeLoop t → ℝ) :
     antiVertexLeftS2 f t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ η d
         (c₀ * (Model.SM.feynmanDenom true (GE.sqD t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ 4) η)⁻¹) k ab =

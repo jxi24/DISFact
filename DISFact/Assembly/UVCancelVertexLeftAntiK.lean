@@ -67,7 +67,7 @@ theorem antiVertexLeftS2_hardMap_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertex
         (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j j').minus = 0)
     (m : GE.FreeLoop t → ℝ) (H : GE.HardSplit (CtGraphs.vertexLeftQ true f))
     (hH : H.loops = (GE.hardMap t dir lsq ℓ m).1) (hx : H.extra = false) (η : ℝ) (d c : ℂ)
-    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (h8 : GE.ltCoeff t H.dir 8 = 0)
+    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h8 : GE.ltCoeff t H.dir 8 = 0)
     (h7 : GE.ltCoeff t H.dir 7 = 0) :
     antiVertexLeftS2 f t H η d c (t.propMom 4 H.loops) ab =
       c * (vertexLeftN2k (t.kin.charge f) d
@@ -143,7 +143,7 @@ theorem antiVertexLeftS2_hG_k (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeftQ
         (t.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j j').minus = 0)
     (hs8 : GE.freeSlope t 8 (default : GE.FreeLoop t).1 = 0)
     (hs7 : GE.freeSlope t 7 (default : GE.FreeLoop t).1 = 0)
-    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1)
+    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h8 : GE.ltCoeff t dir 8 = 0) (h7 : GE.ltCoeff t dir 7 = 0) (m : GE.FreeLoop t → ℝ) :
     antiVertexLeftS2 f t ⟨dir, (GE.hardMap t dir lsq ℓ m).1, lsq, false⟩ η d
         (c₀ * (Model.SM.feynmanDenom true
@@ -227,7 +227,7 @@ theorem antiVertexLeftS2_hG_approx_k (f : Fin th.nf) (t₀ : GE.Term (CtGraphs.v
       ∑ j, (u.factorTerm.route.loopCoeff
           ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j : ℝ) *
         (u.factorTerm.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j j').minus = 0)
-    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, u.factorTerm.ins h = 1)
+    (η : ℝ) (d c₀ : ℂ) (ab : ℂ × ℂ) (hins : ∀ h, u.factorTerm.ins h = 1) (hres : ∀ e, u.factorTerm.res e = none)
     (h8 : GE.ltCoeff u.factorTerm dir 8 = 0) (h7 : GE.ltCoeff u.factorTerm dir 7 = 0)
     (m : GE.FreeLoop u.factorTerm → ℝ) :
     antiVertexLeftS2 f u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, false⟩ η d

@@ -80,7 +80,7 @@ theorem antiVertexLeft_preIntegrandD_T1V_hardMap (f : Fin th.nf)
     (hlsub : ∀ j', GE.cutLoop t₁ j' = false →
       ∑ j, (t₁.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j : ℝ) *
         (t₁.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j j').minus = 0)
-    (hins : ∀ h, t₁.ins h = 1) (h8 : GE.ltCoeff t₁.factorTerm dir 8 = 0)
+    (hins : ∀ h, t₁.ins h = 1) (hres : ∀ e, t₁.res e = none) (h8 : GE.ltCoeff t₁.factorTerm dir 8 = 0)
     (h7 : GE.ltCoeff t₁.factorTerm dir 7 = 0)
     (hs8 : GE.freeSlope t₁ 8 (default : GE.FreeLoop t₁).1 = 0)
     (hs7 : GE.freeSlope t₁ 7 (default : GE.FreeLoop t₁).1 = 0)
@@ -155,7 +155,7 @@ theorem antiVertexLeft_preIntegrandD_T0T1V_hardMap (f : Fin th.nf)
     (hlsub : ∀ j', GE.cutLoop t₂ j' = false →
       ∑ j, (t₂.route.loopCoeff ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j : ℝ) *
         (t₂.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j j').minus = 0)
-    (hins₁ : ∀ h, t₁.ins h = 1) (hins₂ : ∀ h, t₂.ins h = 1)
+    (hins₁ : ∀ h, t₁.ins h = 1) (hres₁ : ∀ e, t₁.res e = none) (hins₂ : ∀ h, t₂.ins h = 1) (hres₂ : ∀ e, t₂.res e = none)
     (h8 : GE.ltCoeff t₂.factorTerm dir 8 = 0) (h7 : GE.ltCoeff t₂.factorTerm dir 7 = 0)
     (hs8 : GE.freeSlope t₂ 8 (default : GE.FreeLoop t₂).1 = 0)
     (hs7 : GE.freeSlope t₂ 7 (default : GE.FreeLoop t₂).1 = 0)

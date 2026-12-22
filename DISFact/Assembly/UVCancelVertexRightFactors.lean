@@ -69,7 +69,8 @@ theorem vertexRightQ_preIntegrandD_trace (a : Bool) (f : Fin th.nf)
     {b t₀ t₁ t₂ : GE.Term (CtGraphs.vertexRightQ a f)}
     (hb : b.pairProj = []) (hpdf : b.kin.pdf = none) (h₀ : t₀ ∈ (approxTerm {0} b).support)
     (h₁ : t₁ ∈ (approxTerm {0, 3} b).support) (h₂ : t₂ ∈ (approxTerm {0, 3} t₀).support)
-    (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) (d : ℂ) :
+    (H : GE.HardSplit (CtGraphs.vertexRightQ a f)) (η : ℝ) (d : ℂ)
+    (hres : ∀ e, t₁.res e = none) :
     GE.preIntegrandD t₂ H η d =
       1 / ((Nat.factorial (CtGraphs.vertexRightQ a f).g.nV : ℂ) *
           (Nat.factorial (CtGraphs.vertexRightQ a f).g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
@@ -112,8 +113,10 @@ theorem vertexRightQ_preIntegrandD_trace (a : Bool) (f : Fin th.nf)
         (by rw [h12, h06]; simp) (by rw [h12]; simp) (by rw [h06]; simp) (by rw [h12]; simp)
         (by rw [h06]; simp)
       rw [h12, h06] at hs
-      have q2 : GE.quarkLineMat t₂ H.loops η 2 = GE.quarkLineMat t₁ H.loops η 2 := by rw [e]; rfl
-      have q0 : GE.quarkLineMat t₂ H.loops η 0 = GE.quarkLineMat t₁ H.loops η 0 := by rw [e]; rfl
+      have q2 : GE.quarkLineMat t₂ H.loops η 2 = GE.quarkLineMat t₁ H.loops η 2 := by
+        rw [e]; simp only [GE.quarkLineMat, hres] <;> rfl
+      have q0 : GE.quarkLineMat t₂ H.loops η 0 = GE.quarkLineMat t₁ H.loops η 0 := by
+        rw [e]; simp only [GE.quarkLineMat, hres] <;> rfl
       rw [hs, q2, q0]
     simp only [Bool.cond_false, List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton, hkf,
       CtGraphs.colorFactorD_factorTerm, Matrix.cons_val_zero, C1, C2, hS]
@@ -131,8 +134,10 @@ theorem vertexRightQ_preIntegrandD_trace (a : Bool) (f : Fin th.nf)
         (by rw [h12, h06]; simp) (by rw [h06]; simp) (by rw [h12]; simp) (by rw [h06]; simp)
         (by rw [h12]; simp)
       rw [h12, h06] at hs
-      have q6 : GE.quarkLineMat t₂ H.loops η 6 = GE.quarkLineMat t₁ H.loops η 6 := by rw [e]; rfl
-      have q1 : GE.quarkLineMat t₂ H.loops η 1 = GE.quarkLineMat t₁ H.loops η 1 := by rw [e]; rfl
+      have q6 : GE.quarkLineMat t₂ H.loops η 6 = GE.quarkLineMat t₁ H.loops η 6 := by
+        rw [e]; simp only [GE.quarkLineMat, hres] <;> rfl
+      have q1 : GE.quarkLineMat t₂ H.loops η 1 = GE.quarkLineMat t₁ H.loops η 1 := by
+        rw [e]; simp only [GE.quarkLineMat, hres] <;> rfl
       rw [hs, q6, q1]
     simp only [Bool.cond_true, List.head?_cons, List.getLast?_cons_cons, List.getLast?_singleton, hkf,
       CtGraphs.colorFactorD_factorTerm, Matrix.cons_val_one, Matrix.cons_val_zero, C1, C2, hS]

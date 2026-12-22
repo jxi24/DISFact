@@ -102,7 +102,7 @@ theorem antiVertexLeftS2_hG_approx (f : Fin th.nf) (t₀ : GE.Term (CtGraphs.ver
       ∑ j, (u.factorTerm.route.loopCoeff
           ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j : ℝ) *
         (u.factorTerm.lsub ((GE.cutReps (Γ := CtGraphs.vertexLeftQ true f)).get i) j j').minus = 0)
-    (η : ℝ) (d c₀ : ℂ) (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, u.factorTerm.ins h = 1)
+    (η : ℝ) (d c₀ : ℂ) (k : LC) (ab : ℂ × ℂ) (hins : ∀ h, u.factorTerm.ins h = 1) (hres : ∀ e, u.factorTerm.res e = none)
     (h8 : GE.ltCoeff u.factorTerm dir 8 = 0) (h7 : GE.ltCoeff u.factorTerm dir 7 = 0)
     (m : GE.FreeLoop u.factorTerm → ℝ) :
     antiVertexLeftS2 f u.factorTerm ⟨dir, (GE.hardMap u.factorTerm dir lsq ℓ m).1, lsq, false⟩ η d
