@@ -390,6 +390,8 @@ P0a.4.27 | DISFact.DR.integrableOn_weightedLift_of_lift_cpow | LebesgueProofMarg
 P0a.4.28 | DISFact.DR.exists_lift_margin | LebesgueProofMargin.lean:44 | [TODO-def] Margin in the lift space
 P0a.4.29a | DISFact.DR.norm_intervalIntegral_exp_mul_I_le | LebesgueProofMargin.lean:57 | Oscillating exponentials have bounded primitives
 P0a.4.29 | DISFact.DR.coeff_eq_zero_of_integrableOn_trigPoly | LebesgueProofMargin.lean:75 | A trigonometric polynomial integrable on a half-line vanishes
+P0a.4.30 | DISFact.DR.coeff_eq_zero_of_integrableOn_expPoly | LebesgueProofMargin.lean:138 | One-dimensional margin (rung 10.2, exponential variable)
+P0a.4.31 | DISFact.DR.lintegral_eq_lintegral_toSphere | LebesgueProofMargin.lean:248 | Polar coordinates for non-radial functions (rung 10.1)
 P0a.4.13 | DISFact.DR.TailExp | LebesgueProofTail.lean:26 | Uniform tail expansion of order `N` on `A`
 P0a.4.13a | DISFact.DR.TailRegular | LebesgueProofTail.lean:45 | Tail regular on `A`
 P0a.4.13b | DISFact.DR.tailRegular_zero | LebesgueProofTail.lean:51 | The zero integrand is tail regular
