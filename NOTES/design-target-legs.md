@@ -96,6 +96,18 @@ Proposed text: *no non-empty connected set X of vertices other than target, phot
 | `T–q–x`, x sends a quark and a gluon up (vertex, interference) | 2 | kept | `A`, or `K` gluon |
 | target gluon ending on the hard part or a Wilson line | no X | kept | K gluon |
 
+**Check of the Lean clause [G.20c].** Excluded: [P4.h8.s1.z18] proves, for DIS and PDF graphs alike, that no `qqg` vertex `x` has its gluon and one quark
+leg on the target; `X = {x}`, and the third leg is the only possible leaving line. Nothing is assumed about that leg, so this covers `x` joined to its
+operator across the cut (one leaving line, cut) and `x` with all three legs on the target (no leaving line).
+
+| Kept graph | Status |
+|---|---|
+| handbag, tree PDFs, `ctCurrent`, one-emission Wilson graph [P4.h8.d2] | proved: no vertex allowed in X |
+| K gluon on the struck line [P4.h8.d1] | proved: `x` sends two quark lines to the currents |
+| rung `realEmission` [G.44], left vertex `vertexCorrLeft` [GE.25] | proved in the `IsDIS` instances |
+| interference: `T–x–c₁–y–c₂–T`, gluon `x–y` | [P], no Lean graph: `{y}` has no target line; `{x}` has 2 leaving lines, `{x, y}` has 3 |
+| struck-line self-energy, cut-line `ctQuark` | [P], no Lean graph: target legs end at the currents, so no X has a target line |
+
 - [P] Legs that come from one line splitting (`q → q g`, both going up) must be left out of `T.amp` with legs (q, g), because those graphs are kept. In general the kept graphs define `T.amp` order by order by inversion. The present rules do this as well, with `T.amp` stripped of its leg corrections; neither choice is forced by consistency.
 
 ### 2b. Counts [S] (`--full-blob`, `--full-blob-compare`)
