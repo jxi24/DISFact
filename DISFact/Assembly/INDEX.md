@@ -1952,8 +1952,9 @@ R.15a.3.E.h2k2f | DISFact.GE.splitPieceR0 | UVCatEarsSplitR0.lean:326 | Pieces o
 R.15a.3.E.h2k2g | DISFact.GE.preIntegrandD_eq_split_r0 | UVCatEarsSplitR0.lean:348 | The `r = 0` pre-integrand of a single-chain term is a finite `ε`-split
 R.15a.3.E.h2k2h | DISFact.limUnder_sum_mul_of_tendsto | UVCatEarsSplitR0.lean:388 | A limit of a finite combination (used for the `i0 → 0⁺` limit of [GE.E30a], t...
 R.15a.3.E.h2k2h | DISFact.uvLogCoeff_eq_sum_of_tendsto | UVCatEarsSplitR0.lean:395 | The `t⁻¹` coefficient [G.35s.d6] of a finite combination
-R.15a.3.E.h2x5 | DISFact.CtGraphs.uvSubsOf_catEarsFG | UVCatEarsTreeBridge.lean:20 | No UV subgraph in the two-flavour cat's ears
-R.15a.3.E.h2x6 | DISFact.CtGraphs.preIntegrandD_four_catEarsFG | UVCatEarsTreeBridge.lean:38 | `hb` for the two-flavour cat's-ears tree cuts ([R.15c.1.h265])
+R.15a.3.E.h2x5 | DISFact.CtGraphs.uvSubsOf_catEarsFG | UVCatEarsTreeBridge.lean:21 | No UV subgraph in the two-flavour cat's ears
+R.15a.3.E.h2x6 | DISFact.CtGraphs.preIntegrandD_four_catEarsFG | UVCatEarsTreeBridge.lean:39 | `hb` for the two-flavour cat's-ears tree cuts ([R.15c.1.h265])
+R.15a.3.E.h2x7 | DISFact.CtGraphs.disIntegrand_catEarsFG_eq | UVCatEarsTreeBridge.lean:69 | The tree cut integrand in the dim-reg form
 R.15a.3.E.h2x1a | DISFact.CtGraphs.catEarsSwapV | UVCatEarsTreeCuts.lean:21 | The vertex swap `1 ↔ 2` of the cat's ears (an involution)
 R.15a.3.E.h2x1b | DISFact.CtGraphs.catEarsSwapH | UVCatEarsTreeCuts.lean:25 | The half-edge swap of the two chains of the cat's ears, `0 ↔ 2`, `1 ↔ 3`, `4...
 R.15a.3.E.h2x1 | DISFact.CtGraphs.catEarsFG_cut_swap | UVCatEarsTreeCuts.lean:31 | Cut-swap identity
