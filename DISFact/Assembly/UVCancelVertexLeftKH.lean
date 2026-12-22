@@ -1,6 +1,7 @@
 import DISFact.Assembly.UVCancelVertexLeftKG
 import DISFact.Assembly.UVCancelVertexLeftA6Res
 import DISFact.Assembly.UVCancelVertexLeftKHAvg
+import DISFact.Assembly.UVCancelVertexLeftKHd
 
 /-!
 # [R.15a.3.p3.A6.2] Step (d), part 2: the two hard maps agree at `m = 0`
@@ -389,6 +390,25 @@ theorem twoPole_residue_C (x E D : Fin 2 → ℝ) (η : ℝ) (c : ℂ) (hx : ∀
     field_simp
     ring
   rw [residue_fin_two, Polynomial.eval_C, hz, div_div_eq_mul_div]
+  ring
+
+/-- **[R.15a.3.p3.A6.1] KH.d step 2c:** at the shell point the poles are
+`Eⱼ = aⱼ + tt + 2cⱼ r κⱼ·e_φ`; the residue for a constant numerator `c₀` is then the cross-pole
+term of `limUnder_crossShell_isBigO`: `2xⱼxₖc₀/((Aⱼtt + Bⱼ) + iηCⱼ + 2 r (pⱼ cos φ + qⱼ sin φ))`
+with `Aⱼ = xₖ − xⱼ`, `Bⱼ = aⱼxₖ − aₖxⱼ`, `Cⱼ = −(xₖ − xⱼ)`, `pⱼ = xₖcⱼκⱼ,₀ − xⱼcₖκₖ,₀` (same for `q`). -/
+theorem residue_shell_cross (x a c κ₀ κ₁ : Fin 2 → ℝ) (tt r φ η : ℝ) (c₀ : ℂ)
+    (hx : ∀ j, x j ≠ 0) (j : Fin 2) :
+    LF.residue (fun j => LF.lfPole (x j) 0
+        (a j + tt + 2 * c j * r * (κ₀ j * Real.cos φ + κ₁ j * Real.sin φ)) η) (C c₀) j =
+      2 * (x j : ℂ) * x j.rev * c₀ /
+        ((((x j.rev - x j) * tt + (a j * x j.rev - a j.rev * x j) : ℝ) : ℂ) +
+          ((η * (-(x j.rev - x j)) : ℝ) : ℂ) * Complex.I + ((2 : ℝ) : ℂ) *
+            ((r * ((x j.rev * c j * κ₀ j - x j * c j.rev * κ₀ j.rev) * Real.cos φ +
+              (x j.rev * c j * κ₁ j - x j * c j.rev * κ₁ j.rev) * Real.sin φ) : ℝ) : ℂ)) := by
+  refine (twoPole_residue_C x (fun j => a j + tt)
+    (fun j => 2 * c j * r * (κ₀ j * Real.cos φ + κ₁ j * Real.sin φ)) η c₀ hx j).trans ?_
+  congr 1
+  push_cast
   ring
 
 /-- **[R.15a.3.p3.A6.1] KH.d step 1, frame lemma:** the pointwise compensator input [GE.E30b] at
