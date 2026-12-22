@@ -408,7 +408,7 @@ theorem evalD_target_bornHandbag_relabel (D : DimReg) {th : QCDTheory}
   refine evalD_approx_relabel_of_tree D ct T 0 hL
     (fun R j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_bornHandbag f R j)) rfl
     (by simp [Γ, Fin.lt_def]) hD.wf (by simp [Γ]) (by simp [Γ, qSource, Fin.sum_univ_succ])
-    rfl hOn {0} 0 1 hAl hAr hD (by simp [Γ, FGraph.gPower, VertexKind.gPower, Fin.sum_univ_three])
+    rfl hOn {0} 0 1 hAl hAr hD.toIsDISBase (by simp [Γ, FGraph.gPower, VertexKind.gPower, Fin.sum_univ_three])
     (handbag_isRegion f) ?_ σV σH ?_ i x Q μ ε
   · intro k hk R R' hq hq' η ε'
     have h := (coeff_bornHandbag f R).2.2.2
@@ -469,7 +469,7 @@ theorem evalD_target_bornAntiHandbag_relabel (D : DimReg) {th : QCDTheory}
   refine evalD_approx_relabel_of_tree D ct T 0 hL
     (fun R j => loopCoeff_ne_zero_of_pm R j 0 (loopCoeff_pm_bornAntiHandbag f R j)) rfl
     (by simp [Γ, Fin.lt_def]) hD.wf (by simp [Γ]) (by simp [Γ, qSource, Fin.sum_univ_succ])
-    rfl hOn {0} 0 1 hAl hAr hD (by simp [Γ, FGraph.gPower, VertexKind.gPower, Fin.sum_univ_three])
+    rfl hOn {0} 0 1 hAl hAr hD.toIsDISBase (by simp [Γ, FGraph.gPower, VertexKind.gPower, Fin.sum_univ_three])
     ((CutGraph.isRegion_dual_fields (handbag f) {0}).2 (handbag_isRegion f)) ?_ σV σH ?_ i x Q μ ε
   · intro k hk R R' hq hq' η ε'
     have h := (coeff_bornAntiHandbag f R).2.2.2

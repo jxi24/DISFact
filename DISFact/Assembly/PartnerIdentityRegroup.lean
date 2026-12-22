@@ -53,10 +53,10 @@ theorem wellFormed_relabel {Γ : CutGraph nf} (H : Γ.g.WellFormed)
       σV (Γ.g.vtx (σH.symm (σH (Γ.g.pair (σH.symm h))))) = b) v w
     simpa only [Equiv.apply_symm_apply] using this
 
-/-- **[R.15a.3.p2f.h2]** Relabelling preserves the DIS membership conditions [G.20]. -/
-theorem IsDIS.relabel {Γ : CutGraph nf} (H : Γ.IsDIS)
+/-- **[R.15a.3.p2f.h2a]** Relabelling preserves the clauses [G.20d]. -/
+theorem IsDISBase.relabel {Γ : CutGraph nf} (H : Γ.IsDISBase)
     (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
-    (Γ.relabel σV σH).IsDIS := by
+    (Γ.relabel σV σH).IsDISBase := by
   have hcut (h : Fin Γ.g.nH) : (Γ.relabel σV σH).IsCut h ↔ Γ.IsCut (σH.symm h) := by
     simp [IsCut, CutGraph.relabel]
   obtain ⟨f, f', v₀, w₀, hvw, hv, hw, hl, hr, huniq⟩ := H.currents
@@ -106,6 +106,12 @@ theorem IsDIS.relabel {Γ : CutGraph nf} (H : Γ.IsDIS)
       Γ.g.kind (σV.symm b) ≠ .target ∧ ∃ h : Fin Γ.g.nH, σV (Γ.g.vtx (σH.symm h)) = a ∧
         σV (Γ.g.vtx (σH.symm (σH (Γ.g.pair (σH.symm h))))) = b) v (σV w)
     simpa only [Equiv.apply_symm_apply] using this
+
+/-- **[R.15a.3.p2f.h2]** Relabelling preserves the DIS membership conditions [G.20]. -/
+theorem IsDIS.relabel {Γ : CutGraph nf} (H : Γ.IsDIS)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) :
+    (Γ.relabel σV σH).IsDIS :=
+  ⟨H.toIsDISBase.relabel σV σH, H.no_target_leg.relabel σV σH⟩
 
 end CutGraph
 
@@ -205,14 +211,6 @@ theorem labellings_subset_filter {Γ₀ : CutGraph nf} (h₀ : Γ₀ ∈ disGrap
   simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   exact ⟨h₀.1.relabel σ.1 σ.2, by rw [CutGraph.gPower_relabel]; exact h₀.2⟩
 
-/-- **[R.15a.3.p2f.h12]** The handbags are DIS cut graphs with `gPower = 2` ([R.15a.3.c5]–[c8]). -/
-theorem rep_mem_disGraphs (f : Fin nf) (c : Fin 4) : rep f c ∈ disGraphs nf 2 := by
-  match c with
-  | 0 => exact ctCurrentLeft_mem_disGraphs f
-  | 1 => exact ctCurrentRight_mem_disGraphs f
-  | 2 => exact ctQuarkLeft_mem_disGraphs f
-  | 3 => exact ctQuarkRight_mem_disGraphs f
-
 /-- **[R.15a.3.p2f.h13]** The handbags have a counterterm vertex. -/
 theorem hasCt_rep (f : Fin nf) (c : Fin 4) : GE.hasCt (Γ := rep f c) = true := by
   obtain ⟨v, hk, -⟩ := hasVtx_rep f c
@@ -221,37 +219,6 @@ theorem hasCt_rep (f : Fin nf) (c : Fin 4) : GE.hasCt (Γ := rep f c) = true := 
   rw [hk]
   match c with
   | 0 | 1 | 2 | 3 => rfl
-
-/-- **[R.15a.3.p2f.h14] Regrouping by labelling class**: a function on the DIS cut graphs with a
-counterterm vertex and `gPower = 2` that vanishes outside the labelling classes of the handbags and
-is constant on each class sums to `∑_f ∑_c |class| × value(rep f c)`. -/
-theorem sum_filter_eq_sum_labellings (V : CutGraph nf → ℂ)
-    (hzero : ∀ Γ ∈ (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-      (∀ f c, Γ ∉ labellings (rep f c)) → V Γ = 0)
-    (hconst : ∀ f c, ∀ Γ ∈ labellings (rep f c), V Γ = V (rep f c)) :
-    ∑ Γ ∈ (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true), V Γ =
-      ∑ p : Fin nf × Fin 4, ((labellings (rep p.1 p.2)).card : ℂ) * V (rep p.1 p.2) := by
-  set F := (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true)
-  have hsplit : ∀ Γ ∈ F, V Γ =
-      ∑ p : Fin nf × Fin 4, if Γ ∈ labellings (rep p.1 p.2) then V Γ else 0 := by
-    intro Γ hΓ
-    by_cases hc : ∃ p : Fin nf × Fin 4, Γ ∈ labellings (rep p.1 p.2)
-    · obtain ⟨p, hp⟩ := hc
-      rw [Finset.sum_eq_single_of_mem p (Finset.mem_univ _), if_pos hp]
-      intro q _ hqp
-      rw [if_neg]
-      intro hq
-      obtain ⟨h1, h2⟩ := eq_of_mem_labellings hp hq
-      exact hqp (Prod.ext h1 h2)
-    · push_neg at hc
-      rw [hzero Γ hΓ fun f c => hc (f, c)]
-      exact (Finset.sum_eq_zero fun p _ => if_neg (hc p)).symm
-  rw [Finset.sum_congr rfl hsplit, Finset.sum_comm]
-  refine Finset.sum_congr rfl fun p _ => ?_
-  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter,
-    Finset.inter_eq_right.mpr (labellings_subset_filter (rep_mem_disGraphs p.1 p.2)
-      (hasCt_rep p.1 p.2)),
-    Finset.sum_congr rfl (hconst p.1 p.2), Finset.sum_const, nsmul_eq_mul]
 
 /-- **[R.15a.3.p2f.h15]** Each `rep f c` is one of the four handbags. -/
 theorem rep_cases (f : Fin nf) (c : Fin 4) :
@@ -262,24 +229,6 @@ theorem rep_cases (f : Fin nf) (c : Fin 4) :
   | 1 => exact Or.inr (Or.inl rfl)
   | 2 => exact Or.inr (Or.inr (Or.inl rfl))
   | 3 => exact Or.inr (Or.inr (Or.inr rfl))
-
-/-- **[R.15a.3.p2f.h16] The partner pairs cancel the regrouped sum**: under the hypotheses of
-[R.15a.3.p2f.h14], if for every flavor the `ctCurrent` class and its `ctQuark` partner class (same
-side) have opposite summed values, the sum is `0`. -/
-theorem sum_filter_eq_zero_of_pairs (V : CutGraph nf → ℂ)
-    (hzero : ∀ Γ ∈ (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true),
-      (∀ f c, Γ ∉ labellings (rep f c)) → V Γ = 0)
-    (hconst : ∀ f c, ∀ Γ ∈ labellings (rep f c), V Γ = V (rep f c))
-    (hpair : ∀ f, ((labellings (rep f 0)).card : ℂ) * V (rep f 0) +
-        ((labellings (rep f 2)).card : ℂ) * V (rep f 2) = 0 ∧
-      ((labellings (rep f 1)).card : ℂ) * V (rep f 1) +
-        ((labellings (rep f 3)).card : ℂ) * V (rep f 3) = 0) :
-    ∑ Γ ∈ (disGraphs nf 2).filter (fun Γ => GE.hasCt (Γ := Γ) = true), V Γ = 0 := by
-  rw [sum_filter_eq_sum_labellings V hzero hconst, Fintype.sum_prod_type]
-  refine Finset.sum_eq_zero fun f _ => ?_
-  rw [Fin.sum_univ_four]
-  obtain ⟨h1, h2⟩ := hpair f
-  linear_combination h1 + h2
 
 end CtGraphs
 

@@ -30,9 +30,8 @@ theorem qCoeff_two_antiCtCurrentLeft (f : Fin nf) (R : MomentumRouting (antiCtCu
 /-- **[R.15a.3.p2m.h121]** The routed quark-counterterm cut carries the photon momentum once. -/
 theorem qCoeff_two_antiCtQuarkLeft (f : Fin nf) (R : MomentumRouting (antiCtQuarkLeft f))
     (hR : routing (antiCtQuarkLeft f) = some R) : R.qCoeff 2 = 1 := by
-  have hD := antiCtQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := antiCtQuarkLeft_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have hRegion :=
     (CutGraph.isRegion_dual_fields (ctQuarkLeft f) {0, 3}).2 (isRegion_ctQuarkLeft_pair f)
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
@@ -350,9 +349,8 @@ theorem qCoeff_two_antiCtCurrentRight (f : Fin nf) (R : MomentumRouting (antiCtC
 /-- **[R.15a.3.p2m.h129]** The routed quark-counterterm cut carries the photon momentum once. -/
 theorem qCoeff_two_antiCtQuarkRight (f : Fin nf) (R : MomentumRouting (antiCtQuarkRight f))
     (hR : routing (antiCtQuarkRight f) = some R) : R.qCoeff 2 = 1 := by
-  have hD := antiCtQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := antiCtQuarkRight_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have hRegion :=
     (CutGraph.isRegion_dual_fields (ctQuarkRight f) {0, 3}).2 (isRegion_ctQuarkRight_pair f)
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
