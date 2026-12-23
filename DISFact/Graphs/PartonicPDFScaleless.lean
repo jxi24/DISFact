@@ -178,7 +178,7 @@ theorem eikLinesD_ray (t : Term Γ) (L : FullLoop Γ) (c : Fin Γ.g.loops → �
         (t.propMom h (hardPoint L c lp 0 1).loops).plus := by
     rw [pdfPropMom_radial t L c h lp m ρ (hl h) hq hL,
       pdfPropMom_radial t L c h lp 0 1 (hl h) hq hL]
-  simp only [eikLinesD, eikPropagatorPlus, hplus]
+  simp only [eikLinesD, eikPropagatorPlus, eikPlusAt, hplus]
 
 /-- **[G.38.E72]** On the ray each Wilson denominator with zero plus
 momentum is exactly linear in the regulator. Extract those inverse
@@ -875,7 +875,8 @@ private theorem pdfMatD_single_gluon_ray {ρ : ℝ} (hρ : ρ ≠ 0)
         [Γ.g.vtx h, Γ.g.vtx (Γ.g.pair h)])
     (hl : ∀ e, t.lsub e = MomSub.id Γ) (hins : ∀ e, t.ins e = 1)
     (hq : t.kin.q.minus = 0 ∧ t.kin.q.perp = 0)
-    (hL : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0) :
+    (hL : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0)
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
     let M := pdfMatD t (hardPoint L c lp m 1) ((ρ ^ 2)⁻¹ * η) d hs₁ hs₂ s
     let k : ℤ := (hs₂.map quarkDeg).sum - 1 + (hs₁.map quarkDeg).sum + gluonDeg h -
       (if Γ.g.kind (Γ.g.vtx h) == .eikonalG then 1 else 0) -
@@ -887,7 +888,7 @@ private theorem pdfMatD_single_gluon_ray {ρ : ℝ} (hρ : ρ ≠ 0)
   have hm := fun e => pdfPropMom_boost hρ t L c e lp m (hl e) hq hL
   have hsq := fun e => pdfSqD_scale t L c e lp m ρ (hl e) hq hL
   have hquark := fun e => quarkLineD_ray hρ t H₁ Hρ rfl rfl η e hins
-    (fun e => (hm e).1) (fun e => (hm e).2.1) (hsq e)
+    (fun e => (hm e).1) (fun e => (hm e).2.1) (hsq e) (hres e)
   have hgl := gluonTermsD_ray_ends hρ t H₁ Hρ rfl rfl η h
     (hm h).1 (hm h).2.1 (hm h).2.2 (hsq h)
   dsimp only
@@ -1411,7 +1412,8 @@ private theorem quarkPDFNumerator_regulator_split (t : Term Γ) (L : FullLoop Γ
         h₀ ≠ Γ.g.pair k ∧ Γ.g.kind (Γ.g.vtx h₀) = .target ∧
         Γ.g.kind (Γ.g.vtx (Γ.g.pair k)) = .target ∧
         (∃ f, Γ.g.field h₀ = .quark f ∨ Γ.g.field h₀ = .antiquark f) ∧
-        (∃ f, Γ.g.field (Γ.g.pair k) = .quark f ∨ Γ.g.field (Γ.g.pair k) = .antiquark f)) :
+        (∃ f, Γ.g.field (Γ.g.pair k) = .quark f ∨ Γ.g.field (Γ.g.pair k) = .antiquark f))
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
     ∃ (F : ℝ → ℝ → ℝ → ℂ) (j : ℤ),
       (∀ ρ lm η, quarkPDFNumerator t (hardPoint L c lp lm ρ) η d =
         eikLinesD t (hardPoint L c lp 0 1) η * F ρ lm η) ∧
@@ -1438,7 +1440,7 @@ private theorem quarkPDFNumerator_regulator_split (t : Term Γ) (L : FullLoop Γ
         ring
       · intro ρ hρ m η
         have hM := pdfMatD_single_gluon_ray hρ.ne' t L c lp m η d (h₀ :: hs) ks s h
-          hgl hkind hh hslots hv hl hins hq hL
+          hgl hkind hh hslots hv hl hins hq hL hres
         dsimp only at hM ⊢
         rw [hM, quarkContraction_ray hρ.ne' t _ _ hne h₀t hkt hf hkf]
         change C * ((ρ : ℂ) ^ (degree + 1) * _) = _
@@ -1849,7 +1851,8 @@ private theorem closedPDFNumerator_regulator_split {b : Parton nf}
     (hLcol : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0)
     (hL hR : Fin Γ.g.nH) (hLt : Γ.g.kind (Γ.g.vtx hL) = .target)
     (hRt : Γ.g.kind (Γ.g.vtx hR) = .target) (hLR : hL ≠ hR)
-    (hp : Γ.IsPDF b) (hlegs : partonicTreeLegs Γ .gluon) (horder : Γ.g.gPower = 2) :
+    (hp : Γ.IsPDF b) (hlegs : partonicTreeLegs Γ .gluon) (horder : Γ.g.gPower = 2)
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
     ∃ (F : ℝ → ℝ → ℂ) (j : ℤ),
       (∀ ρ η, closedPDFNumerator t b hL hR (hardPoint L c lp (ρ ^ 2 * m) ρ) η d =
         eikLinesD t (hardPoint L c lp 0 1) η * F ρ η) ∧
@@ -1982,7 +1985,7 @@ private theorem closedPDFNumerator_regulator_split {b : Parton nf}
         have hm := fun e => pdfPropMom_boost hρ.ne' t L c e lp m (hl e) hq hLcol
         have hqline e := quarkLineD_ray hρ.ne' t H₁ Hρ rfl rfl η e hi
           (fun x => (hm x).1) (fun x => (hm x).2.1)
-          (pdfSqD_scale t L c e lp m ρ (hl e) hq hLcol)
+          (pdfSqD_scale t L c e lp m ρ (hl e) hq hLcol) (hres e)
         have hcore : core Hρ η = (ρ : ℂ) ^ k * core H₁ ((ρ ^ 2)⁻¹ * η) := by
           unfold core
           rw [Finset.mul_sum]
@@ -2336,7 +2339,8 @@ private theorem linearGluonPDFNumerator_scaling {a : Parton nf}
     (L : FullLoop Γ) (c : Fin Γ.g.loops → ℤ) (lp m z : ℝ) (d : ℂ)
     (hL : ∀ j, (L j).minus = 0 ∧ (L j).perp = 0)
     (h : Fin Γ.g.nH) (hcut : cutReps (Γ := Γ) = [h])
-    (hp : Γ.IsPDF .gluon) (hlegs : partonicTreeLegs Γ a) (horder : Γ.g.gPower = 2) :
+    (hp : Γ.IsPDF .gluon) (hlegs : partonicTreeLegs Γ a) (horder : Γ.g.gPower = 2)
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
     PDFNumScaling (linearGluonPDFNumerator t z) L c lp m d := by
   classical
   let ops := (List.finRange Γ.g.nH).filter fun h =>
@@ -2423,7 +2427,7 @@ private theorem linearGluonPDFNumerator_scaling {a : Parton nf}
         have hm := fun e => pdfPropMom_boost hρ.ne' t L c e lp m (hl e) hq hL
         have hsq := fun e => pdfSqD_scale t L c e lp m ρ (hl e) hq hL
         have hqline e := quarkLineD_ray hρ.ne' t H₁ Hρ rfl rfl η e hi
-          (fun x => (hm x).1) (fun x => (hm x).2.1) (hsq e)
+          (fun x => (hm x).1) (fun x => (hm x).2.1) (hsq e) (hres e)
         obtain ⟨hkt, hnorm⟩ := pdfPropMom_transverse_ray hρ.ne' t L c l lp m (hl l) hq hL
         have hflat := linearPDF_flat_ray hρ.ne' t H₁ Hρ η₁ η path l r (fun e _ => hqline e)
           hkind hls hrs hlr hpair hv _ _ (hm l).2.2 hkt hnorm

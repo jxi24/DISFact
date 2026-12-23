@@ -375,18 +375,20 @@ def quarkDeg (ho : Fin Γ.g.nH) : ℤ :=
 
 /-- **[G.38.E47]** The quark line [GE.E22] at radius `ρ` and regulator `η` is the degree
 [`quarkDeg`] copy of the unit-radius line at `η/ρ²`. Hypotheses: no Dirac insertions, line
-momenta `ρ B_ρ` of their unit-radius values and not along `n`, squares scaling by `ρ²`. -/
+momenta `ρ B_ρ` of their unit-radius values and not along `n`, squares scaling by `ρ²`, no residue
+rule [GE.11g]. -/
 theorem quarkLineD_ray {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ : HardSplit Γ)
     (h₁ : H₁.dir = 0) (hρ' : Hρ.dir = 0) (η : ℝ) (ho : Fin Γ.g.nH) (hins : ∀ h, t.ins h = 1)
     (hmom : ∀ h, cvec (t.propMom h Hρ.loops) =
       (ρ : ℂ) • Chain.boostV (ρ : ℂ) (cvec (t.propMom h H₁.loops)))
     (hn : ∀ h, cvec (t.propMom h H₁.loops) ≠ cvec wilsonDir)
-    (hsq : sqD t Hρ ho = (ρ : ℂ) ^ 2 * sqD t H₁ ho) :
+    (hsq : sqD t Hρ ho = (ρ : ℂ) ^ 2 * sqD t H₁ ho)
+    (hres : t.res ho = none := by exact rfl) :
     quarkLineD t Hρ η ho =
       (quarkLineD t H₁ ((ρ ^ 2)⁻¹ * η) ho).map (Chain.rayTerm rayW (quarkDeg ho) (ρ : ℂ) id) := by
   have hρc : (ρ : ℂ) ≠ 0 := by exact_mod_cast hρ
   have hm1 : matLine (1 : Matrix (Fin 4) (Fin 4) ℂ) = fone := by simp [matLine]
-  simp only [quarkLineD, hins, hm1]
+  simp only [quarkLineD, hins, hm1, hres]
   rw [show quarkDeg ho = 0 + (quarkDeg ho + 0) by ring, Chain.fmul_rayTerm hρc,
     Chain.fmul_rayTerm hρc, Chain.fone_rayTerm]
   congr 2
@@ -463,9 +465,13 @@ theorem gluonTermsD_ray_ends {ρ : ℝ} (hρ : ρ ≠ 0) (t : Term Γ) (H₁ Hρ
     simp [lcNeg, hplus]
   have hln := wilsonLine_ray hρ
   have hlnb := plusLine_ray hρ 1
-  have hs := gluonCoeff_ray hρ (Γ.side (Γ.g.vtx h)) (sqD t H₁ h) η
+  have hs : Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) / ((ρ : ℂ) ^ 2 *
+      Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (sqD t H₁ h) ((ρ ^ 2)⁻¹ * η)) =
+      (ρ : ℂ) ^ (-2 : ℤ) * (Chain.sideConj (Γ.side (Γ.g.vtx h)) (-Complex.I) /
+        Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (sqD t H₁ h) ((ρ ^ 2)⁻¹ * η)) := by
+    rw [zpow_neg, zpow_two]; ring
   unfold gluonTermsD gluonDeg
-  simp only [hsq, hkl, hnk, hnk']
+  simp only [hsq, hkl, hnk, hnk', feynmanDenom_ray hρ]
   split_ifs with hc <;> rcases t.gnum h with _ | _ | _ <;>
     rcases t.gnum (Γ.g.pair h) with _ | _ | _ <;>
     simp only [List.forall₂_cons, List.forall₂_nil_left_iff, and_true, hs]

@@ -226,8 +226,7 @@ the cut line at a photon vertex, which injects `q`). -/
 theorem routing_ctQuarkLeft (f : Fin nf) :
     ∃ R, routing (ctQuarkLeft f) = some R ∧ hardShape R = .tree ∧
       ∀ t : Term (ctQuarkLeft f), t.route = R → onShellInsertion t = false := by
-  have hD := ctQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := ctQuarkLeft_isDISBase f
   obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctQuarkLeft f) rfl
     (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
   refine ⟨R, hR, hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl
@@ -260,8 +259,7 @@ the cut line at a photon vertex, which injects `q`). -/
 theorem routing_ctQuarkRight (f : Fin nf) :
     ∃ R, routing (ctQuarkRight f) = some R ∧ hardShape R = .tree ∧
       ∀ t : Term (ctQuarkRight f), t.route = R → onShellInsertion t = false := by
-  have hD := ctQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hD := ctQuarkRight_isDISBase f
   obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctQuarkRight f) rfl
     (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
   refine ⟨R, hR, hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl

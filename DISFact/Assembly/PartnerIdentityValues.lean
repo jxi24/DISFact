@@ -25,7 +25,8 @@ theorem pairHardMatD_ctQuarkLeft_eq_zero (f : Fin nf) (t : Term (ctQuarkLeft f))
     (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkLeft f)) (hH : H.dir = 0)
     (hw : LC.dot (t.propMom 6 H.loops) (t.propMom 6 H.loops) = 0)
     (hv : t.vertexMom 6 H.loops = t.propMom 6 H.loops) (η : ℝ) (d : ℂ)
-    (pm : PhotonMode) (μT : Fin 8 → Fin 4) :
+    (pm : PhotonMode) (μT : Fin 8 → Fin 4)
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
     pairHardMatD t H η d pm [0, 6, 2, 4] μT = 0 := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
@@ -40,7 +41,7 @@ theorem pairHardMatD_ctQuarkLeft_eq_zero (f : Fin nf) (t : Term (ctQuarkLeft f))
     rw [DiracModel4.slash_mul_self, g_cvec, hw]; simp
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq, hv] <;>
   first
   | rw [flatMatD_metric_ct_lT]
@@ -125,25 +126,29 @@ theorem preIntegrandD_ctQuarkLeft_target (f : Fin nf) (k : Kin nf) (hk : k.pdf =
 
 /-- **[R.15a.3.p2j.h156]** A tree term [GE.E27g] whose pre-integrand [GE.E26] vanishes at
 regulated direction `0` and `l_reg² = 0` has dim-reg value [GE.15] `0` (as
-[R.15a.3.p2j.h150]; the tree value reads only these). -/
+[R.15a.3.p2j.h150]; the tree value reads only these), if it is not a cut-line `ctQuark` term
+(`hc`, B94-2). -/
 theorem termEvalD_eq_zero_of_preIntegrandD_dir {Γ : CutGraph nf} (D : DimReg) (w : Term Γ)
     (hct : w.pdfCt = none) (hS : hardShape w.route = .tree)
-    (h0 : ∀ L η d, preIntegrandD w ⟨0, L, 0, true⟩ η d = 0) (ε : ℂ) : termEvalD D w ε = 0 := by
+    (h0 : ∀ L η d, preIntegrandD w ⟨0, L, 0, true⟩ η d = 0) (ε : ℂ)
+    (hc : struckCt w = none := by
+      refine struckCt_eq_none_of_forall _ fun c u => ?_
+      fin_cases c <;> fin_cases u <;> simp [FieldKind.dual]) :
+    termEvalD D w ε = 0 := by
   rw [termEvalD_of_pdfCt_none _ _ hct]
   have hA : ∀ ℓ η, termEvalDAt w false 0 0 ℓ η ε = 0 := by
     intro ℓ η; simp [termEvalDAt, h0]
   have hl : limUnder (𝓝[>] (0 : ℝ)) (fun _ : ℝ => (0 : ℂ)) = 0 := tendsto_const_nhds.limUnder_eq
   unfold termEvalDBare
   rw [hS]
-  simp [hA, hl]
+  simp [hA, hl, struckValueD_of_none w hc]
 
 /-- **[R.15a.3.p2j.h157]** `q` avoids the target legs of the left `ctQuark` handbag (Q-I6,
 [GE.7u]): the line `ctQuark → photon` carries no `q`. -/
 theorem qCoeff_six_ctQuarkLeft (f : Fin nf) (R : MomentumRouting (ctQuarkLeft f))
     (hR : routing (ctQuarkLeft f) = some R) : R.qCoeff 6 = 0 := by
-  have hD := ctQuarkLeft_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := ctQuarkLeft_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
     ⟨⟨{0, 3}, isRegion_ctQuarkLeft_pair f⟩, by simp [Region.A]⟩)
   rw [(coeff_ctQuarkLeft f R).2.2.2.2.2, h0]
@@ -181,7 +186,8 @@ theorem pairHardMatD_ctQuarkRight_eq_zero (f : Fin nf) (t : Term (ctQuarkRight f
     (hins : t.ins = fun _ => 1) (H : HardSplit (ctQuarkRight f)) (hH : H.dir = 0)
     (hw : LC.dot (t.propMom 4 H.loops) (t.propMom 4 H.loops) = 0)
     (hv : t.vertexMom 6 H.loops = t.propMom 4 H.loops) (η : ℝ) (d : ℂ)
-    (pm : PhotonMode) (μT : Fin 8 → Fin 4) :
+    (pm : PhotonMode) (μT : Fin 8 → Fin 4)
+    (hres : ∀ e, t.res e = none := by exact fun _ => rfl) :
     pairHardMatD t H η d pm [0, 2, 4, 6] μT = 0 := by
   have hl : ∀ h, ltCoeff t H.dir h = 0 := by
     intro h; simp [ltCoeff, hH]
@@ -196,7 +202,7 @@ theorem pairHardMatD_ctQuarkRight_eq_zero (f : Fin nf) (t : Term (ctQuarkRight f
     rw [DiracModel4.slash_mul_self, g_cvec, hw]; simp
   cases pm <;>
   simp (config := {decide := true}) [pairHardMatD, pairHardLineD, hi, ht, chainElemsD, quarkLineD,
-    vertexLineD, ctVertexLineD, hins, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
+    vertexLineD, ctVertexLineD, hins, hres, matLine, fone, fmul, fsmul, momLine, hl, Canon.isCut,
     findField, Model.SM.lineRule, hList, List.finRange_succ, Chain.sideConj, hsq, hv] <;>
   first
   | rw [flatMatD_metric_ctR_lT]
@@ -277,9 +283,8 @@ theorem propMom_four_ctQuarkRight (f : Fin nf) (k : Kin nf)
 [GE.7u]): the line `photon → ctQuark` carries no `q`. -/
 theorem qCoeff_four_ctQuarkRight (f : Fin nf) (R : MomentumRouting (ctQuarkRight f))
     (hR : routing (ctQuarkRight f) = some R) : R.qCoeff 4 = 0 := by
-  have hD := ctQuarkRight_mem_disGraphs f
-  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
-  have hA := routing_qAvoids_regionUnion hD.1 hD.2.le R hR
+  have hD := ctQuarkRight_isDISBase f
+  have hA := routing_qAvoids_regionUnion_base hD.1 hD.2.le R hR
   have h0 : R.qCoeff 0 = 0 := hA 0 ((CutGraph.mem_regionUnion _).mpr
     ⟨⟨{0, 3}, isRegion_ctQuarkRight_pair f⟩, by simp [Region.A]⟩)
   rw [(coeff_ctQuarkRight f R).2.2.2.2.2, h0]

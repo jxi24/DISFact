@@ -1,3 +1,4 @@
+import DISFact.Graphs.StruckLine
 import DISFact.Assembly.RemainderPieces
 import DISFact.DimReg.SplitUVTerms
 import DISFact.Regions.TargetTop
@@ -56,25 +57,28 @@ private theorem evalD_disExpr_and_regions_of_routing
   exact ⟨heval _ hdis, Finset.sum_eq_zero fun A _ => heval _ (hregion A)⟩
 
 /-- **[R.15a.3.p2h.h2]** A cut-line insertion detected by [GE.E27b] vanishes before and after
-the region subtractions, which preserve its routing. -/
+the region subtractions, which preserve its routing, unless it is a cut-line `ctQuark` graph
+(`hct`, B94-2, project lead 2026-12-22: those have the value [GE.15r]; old: no `hct`). -/
 theorem evalD_disExpr_and_regions_of_onShellInsertion
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf}
     (i : StructFn) (x Q μr : ℝ) (ε : ℂ)
     (h : ∀ R, routing Γ = some R →
-      onShellInsertion (Term.base (disKin th ct T i x Q μr) R) = true) :
+      onShellInsertion (Term.base (disKin th ct T i x Q μr) R) = true)
+    (hct : ∀ t : Term Γ, struckCt t = none) :
     evalD radialDimReg (disExpr th ct T Γ i x Q μr) ε = 0 ∧
       (∑ A, evalD radialDimReg (regionTermExpr th ct T Γ i x Q μr A) ε) = 0 := by
   refine evalD_disExpr_and_regions_of_routing ct T i x Q μr ε _ h ?_
   intro t ht _ hp
   rw [termEvalD_of_pdfCt_none _ _ hp]
   have hos : onShellInsertion t = true := ht
-  simp [termEvalDBare, hos]
+  simp [termEvalDBare, hos, struckValueD_of_none t (hct t)]
 
 /-- **[R.15a.3.p2h.h3]** Vanishing of the reduced light-front integrand at every hard direction
 implies vanishing of the bare radial dim-reg value. -/
 private theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Term Γ)
-    (h : ∀ hard dir lsq ℓ η ε, termEvalDAt t hard dir lsq ℓ η ε = 0) (ε : ℂ) :
+    (hr : ∀ r hard dir lsq ℓ η ε, termEvalDAt (t.withRes r) hard dir lsq ℓ η ε = 0) (ε : ℂ) :
     termEvalDBare radialDimReg t ε = 0 := by
+  have h : ∀ hard dir lsq ℓ η ε, termEvalDAt t hard dir lsq ℓ η ε = 0 := hr t.res
   have hrad (s : ℂ) : radialDimReg.integral s 2 0 = 0 := by
     change DR.splitDR 2 (fun _ _ => 0) s = 0
     have he := DR.eq_of_meromorphicNFOn_of_codiscrete
@@ -104,7 +108,7 @@ private theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Ter
     simp only [hp, hend]
   unfold termEvalDBare
   split_ifs
-  · rfl
+  · exact struckValueD_eq_zero_of_termEvalDAt t (fun r ℓ η ε => hr r _ _ _ ℓ η ε) ε
   · cases hardShape t.route <;>
       simp [h, hhard, MeasureTheory.integral_zero, tendsto_const_nhds.limUnder_eq]
 
@@ -144,11 +148,29 @@ theorem evalD_disExpr_and_regions_of_ctGluon_or_ctGhost
       rcases hv with hv | hv <;> simp [hv] at hval
   have hpair : pairChain t = none := by
     simp [pairChain, hc]
+  have hg : openChainG t = none := by
+    unfold openChainG
+    split
+    · rfl
+    · split
+      · rfl
+      · rw [ite_eq_right_iff]
+        intro hh
+        exfalso
+        have hall := (Bool.and_eq_true _ _ ▸ hh).2
+        rw [List.all_eq_true] at hall
+        have hval := hall v (List.mem_finRange v)
+        rcases hv with hv | hv <;> simp [hv, gggTargetFed] at hval
   rw [termEvalD_of_pdfCt_none _ _ hp]
   apply termEvalDBare_eq_zero_of_termEvalDAt
-  intro hard dir lsq ℓ η e
-  simp [termEvalDAt, preIntegrandD, preIntegrandMCD, preIntegrandPPD, hk, hc, hm, hpair,
-    LF.minusValue_zero]
+  intro r hard dir lsq ℓ η e
+  replace hk : (t.withRes r).kin.pdf = none := hk
+  replace hc : openChain (t.withRes r) = none := hc _
+  replace hm : openChains (t.withRes r) = none := hm
+  replace hpair : pairChain (t.withRes r) = none := hpair
+  replace hg : openChainG (t.withRes r) = none := hg
+  simp [termEvalDAt, preIntegrandD, preIntegrandMCD, preIntegrandPPD, preIntegrandGD, hk, hc, hm,
+    hpair, hg, LF.minusValue_zero]
 
 /-- **[R.15a.3.p2h.h5]** Two oppositely routed cut lines have zero cut Jacobian, including after
 region approximations. This supplies the vanishing criterion for the four-target-leg cases. -/
@@ -177,7 +199,8 @@ theorem evalD_disExpr_and_regions_of_opposite_cut_coeffs
     exact Matrix.det_eq_zero_of_row_eq_zero a (fun j => by simp)
   rw [termEvalD_of_pdfCt_none _ _ hp]
   apply termEvalDBare_eq_zero_of_termEvalDAt
-  intros
+  intro r hard dir lsq ℓ η e
+  replace hdet : (cutMat (t.withRes r)).det = 0 := hdet
   simp [termEvalDAt, cutJac, hdet]
 
 /-- **[R.15a.3.p2h.h6]** A non-target uncut quark line with the routing of an oriented cut quark

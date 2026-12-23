@@ -458,7 +458,7 @@ theorem preIntegrandD_pdfTree_quark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ : �
   have he : eikLinesD (Term.base k R) H η = 1 := by
     simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
       Parton.toField, FieldKind.dual]
-  simp only [hT, show pdfThreeLegTarget (Γ := pdfTree (.quark f)) 0 = false from rfl,
+  simp only [hT, show pdfGluonLegTarget (Γ := pdfTree (.quark f)) 0 = false from rfl,
     Bool.false_eq_true, ite_false, List.head?_cons, List.getLast?_singleton, hcl, he,
     pdfMatD_pdfTree_quark f k R H η d 1, gamma_cvec_n_eq_gammaPlus, pow_zero, mul_one]
   rw [← sum_pdfTree_quark f k R hc hq H.loops]
@@ -700,7 +700,7 @@ theorem preIntegrandD_pdfTree_antiquark {nf : ℕ} (f : Fin nf) (k : Kin nf) (ξ
   have he : eikLinesD (Term.base k R) H η = 1 := by
     simp (config := {decide := true}) [eikLinesD, Finset.prod_filter, Fin.prod_univ_succ, Canon.isCut,
       Parton.toField, FieldKind.dual]
-  simp only [hT, show pdfThreeLegTarget (Γ := pdfTree (.antiquark f)) 0 = false from rfl,
+  simp only [hT, show pdfGluonLegTarget (Γ := pdfTree (.antiquark f)) 0 = false from rfl,
     Bool.false_eq_true, ite_false, List.head?_cons, List.getLast?_singleton, hcl, he,
     pdfMatD_pdfTree_antiquark f k R H η d antiquarkOpSign, gamma_cvec_n_eq_gammaPlus, pow_zero,
     mul_one]
@@ -1426,6 +1426,10 @@ noncomputable def vertexColorFactor {Γ : CutGraph nf} (t : Term Γ) (σ : Assig
           zero zero 0, he 1, he 0 with
       | some (_, colF), some hOut, some hIn =>
         colF a (col3 (Γ.g.field hOut) (σ hOut).2) (col3 (Γ.g.field hIn) (σ hIn).2)
+      | none, _, _ =>
+        match Model.SM.bosonColor (Γ.g.kind v) with
+        | some c => c a
+        | none => 0
       | _, _, _ => 0
 
 /-- **[GE.E33ab.t27]** The colour factor [GE.E25] splits into vertex and line factors. -/
@@ -1539,7 +1543,7 @@ theorem targetFactorEdges_relabelT (b : Parton nf) (t' : Term ((pdfTree b).relab
   have hp : (hList ((pdfTree b).relabel σV σH) (σV 0)).Perm [σH 0, σH 1] :=
     (hList_relabel_perm (pdfTree b) σV σH 0).trans (List.Perm.of_eq rfl)
   have hl : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 := hp.length_eq
-  simp only [targetFactorEdges, hl, hpdf, show ((2 : ℕ) == 3) = false from rfl,
+  simp only [targetFactorEdges, hl, hpdf, show ¬ ((3 : ℕ) ≤ 2) by decide,
     Bool.false_eq_true, ite_false, Bool.true_or, ite_true]
   refine filter_append_of_perm_pair hp _ ?_ ?_
   · erw [relabelT_pair, side_vtx_relabel]; rfl
@@ -1697,11 +1701,11 @@ theorem preIntegrandD_relabel_pdfTree (b : Parton nf) (hb : b ≠ .gluon) (k : K
     simp (config := {decide := true}) [closedFermionLoops, List.finRange_succ, walkQuark,
       nextQuark, Parton.toField, FieldKind.dual]
   rw [findTarget_relabelT, hT]
-  have hthree : pdfThreeLegTarget (Γ := (pdfTree b).relabel σV σH) (σV 0) = false := by
+  have hthree : pdfGluonLegTarget (Γ := (pdfTree b).relabel σV σH) (σV 0) = false := by
     have hlen : (hList ((pdfTree b).relabel σV σH) (σV 0)).length = 2 :=
       (hList_relabel_perm (pdfTree b) σV σH 0).length_eq.trans rfl
-    simp [pdfThreeLegTarget, hlen]
-  have hthree₀ : pdfThreeLegTarget (Γ := pdfTree b) 0 = false := by
+    simp [pdfGluonLegTarget, hlen]
+  have hthree₀ : pdfGluonLegTarget (Γ := pdfTree b) 0 = false := by
     cases b <;> rfl
   cases b with
   | quark f =>
@@ -1975,11 +1979,11 @@ private theorem pdfChain_none_of_target_eikonal {Γ : CutGraph nf} (s : Term Γ)
     | none => simp [pdfChain, hk]
     | some k =>
       obtain ⟨a, ξ⟩ := k
-      have hthree : pdfThreeLegTarget t = false := by
-        cases h : pdfThreeLegTarget t
+      have hthree : pdfGluonLegTarget t = false := by
+        cases h : pdfGluonLegTarget t
         · rfl
-        · simp only [pdfThreeLegTarget, Bool.and_eq_true] at h
-          have hallowed := List.all_eq_true.mp h.1.1.1.2 e (by simp [hList, he])
+        · simp only [pdfGluonLegTarget, Bool.and_eq_true] at h
+          have hallowed := List.all_eq_true.mp h.1.1.2 e (by simp [hList, he])
           simp [heik] at hallowed
       simp only [pdfChain, hk, htfind]
       split

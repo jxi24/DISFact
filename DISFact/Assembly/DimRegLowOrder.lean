@@ -1,6 +1,7 @@
 import DISFact.Assembly.DimRegTermLimit
 import DISFact.Assembly.Factorize
 import DISFact.Graphs.LowOrderUV
+import DISFact.Graphs.StruckLine
 
 /-!
 # [R.15c.1] at `gPower ≤ 1`: the trivial terms
@@ -18,22 +19,24 @@ open Filter MeasureTheory Set Topology
 
 variable {th : QCDTheory}
 
-/-- **[R.15c.1.h24] On-shell insertions are trivial:** a DIS term (no PDF counterterm, no PDF,
+/-- **[R.15c.1.h24] On-shell insertions are trivial** outside `gPower = 2` (`hg`, B93 (A), B94-2: at
+`gPower = 2` the struck line has a value): a DIS term (no PDF counterterm, no PDF,
 no counterterm vertex) that is an on-shell insertion [GE.E27b] has 4-d value `0` ([GE.14]) and
 `termEvalD = termUVValueD = 0` ([GE.15d], [R.15a.d1b]), so it satisfies the per-term statement
 of [R.15c.1.h15]. -/
 theorem tendsto_term_of_onShell (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ)
     (hct : t.pdfCt = none) (hpdf : t.kin.pdf = none) (hhas : GE.hasCt (Γ := Γ) = false)
-    (hos : GE.onShellInsertion t = true) :
+    (hos : GE.onShellInsertion t = true) (hg : Γ.g.gPower ≠ 2) :
     Integrable (GE.termEval t) ∧
       Tendsto (fun ε => GE.termEvalD D t ε - termUVValueD (th := th) D t ε) (𝓝[≠] 0)
         (𝓝 (∫ ℓ, GE.termEval t ℓ)) := by
   have e4 : GE.termEval t = 0 := by
     funext ℓ
-    simp [GE.termEval, hos]
+    simp [GE.termEval, hos, GE.struckEval_of_none t (GE.struckSE_of_gPower_ne t hg)]
   have eD : ∀ ε, GE.termEvalD D t ε - termUVValueD (th := th) D t ε = 0 := by
     intro ε
-    simp [GE.termEvalD, GE.termEvalDBare, termUVValueD, hct, hpdf, hhas, hos]
+    simp [GE.termEvalD, GE.termEvalDBare, termUVValueD, hct, hpdf, hhas, hos, struckUVValueD,
+      GE.struckValueD_of_none t (GE.struckCt_of_gPower_ne t hg), GE.struckSE_of_gPower_ne t hg]
   refine ⟨e4 ▸ integrable_zero _ _ _, ?_⟩
   simp only [eD, e4, Pi.zero_apply, integral_zero]
   exact tendsto_const_nhds
@@ -71,7 +74,9 @@ theorem tendsto_term_lowOrder (D : DimReg) (ct : CounterTerms th.nf) (T : Target
     obtain ⟨h1, h2, h3, h4⟩ := regionRemainderExpr_support_fields th ct T Γ i x Q μr hR u hu
     have hhas := hasCt_eq_false_of_lowOrder hk hΓ
     cases hos : GE.onShellInsertion u with
-    | true => exact tendsto_term_of_onShell D u h4 (by rw [h2]; rfl) hhas hos
+    | true =>
+      exact tendsto_term_of_onShell D u h4 (by rw [h2]; rfl) hhas hos
+        (by have := ((Set.Finite.mem_toFinset _).mp hΓ).2; omega)
     | false => exact h R hR h1 h2 h3 h4 hhas hos
 
 end DISFact

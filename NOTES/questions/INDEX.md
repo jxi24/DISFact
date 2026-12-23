@@ -67,3 +67,5 @@ Q-B61-antiq | decided | antiquark-target pair projection: [GE.E10c] uses the fer
 Q-A1 | decided | A.1 coeff: meaning of ε → 0 for CoeffFn (distributional by choice vs componentwise + CoeffFn.mconv), partonic sums n ≥ 2, scales | NOTES/questions/Q-A1.md
 Q-H2d5-off | decided | H2.d5 Z − 1 coefficients, QQG at flavor zero for nf > 0, ghost vertex for nf = 0 | NOTES/questions/Q-H2d5-off.md
 Q-FLOW | decided | order of Dirac/colour products along fermion lines: always follow the line backwards along the fermion direction (row = ψ̄ end); Wilson lines by colour flow; audit all evaluators (lead 2026-12-17) | NOTES/questions/Q-FLOW.md
+Q-PDF-self | superseded by Q-TLEG | PDF graphs with a ggg/ghost vertex entirely on the target: keep scope-based 0; settle IsPDF exclusion before extending PDF chains [GE.E32] (B85) | NOTES/questions/Q-PDF-self.md
+Q-TLEG | decided | corrections on one target leg are part of T.amp = Collins's B (full leg propagators, no rungs); excluded from IsDIS and IsPDF | NOTES/questions/Q-TLEG.md
