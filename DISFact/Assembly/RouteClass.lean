@@ -1,13 +1,14 @@
 import DISFact.Assembly.RouteAvoid
 import DISFact.Assembly.RouteClassLimit
+import DISFact.Assembly.RouteGluonChord
 
 /-!
 # [R.15a.3.p2.v84] The class form of V6 on the vertex skeletons
 
 The routing [GE.7] of every labelling of a vertex skeleton is the canonical one with `q` off the
-collinear lines, so it has one of two shell centres and one of two orientations of the UV loop
-([R.15a.3.p2.v82]). By the exact routing change [R.15a.3.p2.v80] the class needs V9 at one routing
-for each of these four cases.
+collinear lines, so the gluon is the chord of the UV loop: one shell centre ([R.15a.3.p2.v90]) and one
+of two orientations of the UV loop. By the exact routing change [R.15a.3.p2.v80] the class needs V9 at
+one routing for each orientation.
 -/
 
 namespace DISFact
@@ -148,15 +149,17 @@ theorem vertexLeftQ_seenQ {nf : ℕ} (a : Bool) (f : Fin nf)
   · exact key.1
   · exact key.2
 
-/-- **[R.15a.3.p2.v84] V6 on `vertexLeftQ a f`, class form up to `o(1)`:** if for each shell centre
-`κ ∈ {0, 1}` and each orientation `s = ±1` of the UV loop V9 gives the asymptotic form `G` at one
-routing with `q` off the target and vertex `3`, every labelling has the asymptotic form `G`. -/
+/-- **[R.15a.3.p2.v84] V6 on `vertexLeftQ a f`, class form up to `o(1)`:** if for each orientation
+`s = ±1` of the UV loop V9 gives the asymptotic form `G` at one routing with the shell centre `κ = 1`
+(gluon chord) and `q` off the target and vertex `3`, every labelling has the asymptotic form `G`.
+Old → new (V9.0): the hypothesis for both centres `κ ∈ {0, 1}` → for `κ = 1` only, as `κ = 0` does not
+occur ([R.15a.3.p2.v90]). -/
 theorem vertexLeftQ_labellings_tendsto (D : DimReg) (th : QCDTheory)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (a : Bool) (f : Fin th.nf)
     (i : StructFn) (x Q μr : ℝ) (G : ℂ → ℂ)
-    (hV9 : ∀ κ s : ℤ, (κ = 0 ∨ κ = 1) → (s = 1 ∨ s = -1) →
+    (hV9 : ∀ s : ℤ, (s = 1 ∨ s = -1) →
       ∃ (R : GE.MomentumRouting (vertexLeftQ a f)) (o u : Fin (vertexLeftQ a f).g.loops),
-        GE.Centre (vertexLeftQFrame a f) R κ o u ∧ R.loopCoeff (2 : Fin 12) u = s ∧
+        GE.Centre (vertexLeftQFrame a f) R 1 o u ∧ R.loopCoeff (2 : Fin 12) u = s ∧
         R.QAvoids {0, 3} ∧ Tendsto (fun ε =>
           remainderUVValueDAt D th ct T (vertexLeftQ a f) i x Q μr R ε - G ε) (𝓝[≠] 0) (𝓝 0)) :
     ∀ Γ ∈ labellings (vertexLeftQ a f),
@@ -182,8 +185,8 @@ theorem vertexLeftQ_labellings_tendsto (D : DimReg) (th : QCDTheory)
   intro σV σH R' hR'
   have hS := vertexLeftQ_seenQ a f σV σH
   obtain ⟨hcan, hQ⟩ := GE.canonical_of_routing_relabel hI.1.wf hV hq hW hS hR'
-  obtain ⟨κ, o, u, hκ, hC⟩ := vertexLeftQ_exists_centre a f hcan
-  obtain ⟨R, o₁, u₁, hC₁, hs, hQ₁, hlim⟩ := hV9 κ _ hκ hC.tu
+  obtain ⟨o, u, hC⟩ := vertexLeftQ_centre_one a f hcan
+  obtain ⟨R, o₁, u₁, hC₁, hs, hQ₁, hlim⟩ := hV9 _ hC.tu
   rw [vertexLeftQ_remainderUVValueDAt_eq D th ct T a f hC₁ hC hs.symm hQ₁
     (fun h hh => hQ h ((hU _).mpr hh)) i x Q μr]
   exact hlim

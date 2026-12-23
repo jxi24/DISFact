@@ -1970,8 +1970,8 @@ RG.11.d13c | DISFact.approxTerm_support_fields | RemainderPieces.lean:68 | Field
 R.15a.3.p3.h5m0 | DISFact.approxTerm_support_leadingPower | RemainderPieces.lean:77 | Approximated terms are at leading power
 RG.11.d13d | DISFact.approxTerm_approxTerm_hardPlus | RemainderPieces.lean:87 | `T_H` keeps the on-shell hard map (B21 (c2.iii))
 RG.11.d13e | DISFact.onShellHard_of_mem_approxTerm | RemainderPieces.lean:100 | The approximation of an on-shell term (`hardPlus` already set by a first appr...
-G.35s.5a | DISFact.tendsto_uvBarInput_compensated | RemainderPieces.lean:117 | The compensator lemma for one term (B21 (c2.i), (c2.ii))
-P0.6g | DISFact.DR.tendsto_radialDR_radialIntegral | RemainderPieces.lean:131 | Dim-reg continuity for one integrand (B21 (c2.0), fixed integrand)
+G.35s.5a | DISFact.tendsto_uvBarInput_compensated | RemainderPieces.lean:119 | The compensator lemma for one term (B21 (c2.i), (c2.ii))
+P0.6g | DISFact.DR.tendsto_radialDR_radialIntegral | RemainderPieces.lean:133 | Dim-reg continuity for one integrand (B21 (c2.0), fixed integrand)
 R.15a.3.p2.v83a | DISFact.GE.Canon.treePath_congr | RouteAvoid.lean:19 | A path to the root along two parent maps that agree on a set closed under the...
 R.15a.3.p2.v83b | DISFact.GE.Canon.treeCoeff_eq_of_extends | RouteAvoid.lean:40 | The tree flow of a partial search is that of a spanning tree extending it, fo...
 R.15a.3.p2.v83 | DISFact.GE.Canon.checks_avoiding | RouteAvoid.lean:105 | The checks [GE.7o] with `q` off `S` hold if the `q` search off `S` reaches ev...
@@ -1998,12 +1998,12 @@ R.15a.3.p2.v69h | DISFact.CtGraphs.vertexLeftQ_centre_quark | RouteChange.lean:2
 R.15a.3.p2.v69h | DISFact.CtGraphs.vertexLeftQ_centre_gluon | RouteChange.lean:308 | `vertexLeftQ a f` with the UV loop on the gluon line (4, 9)
 R.15a.3.p2.v69h | DISFact.CtGraphs.vertexRightQ_centre_quark | RouteChange.lean:326 | `vertexRightQ a f` with the outer loop on a target line (0, 1, 2, 6) and the...
 R.15a.3.p2.v69h | DISFact.CtGraphs.vertexRightQ_centre_gluon | RouteChange.lean:343 | `vertexRightQ a f` with the UV loop on the gluon line (4, 9)
-R.15a.3.p2.v84a | DISFact.GE.mem_regionUnion_relabel | RouteClass.lean:22 | The union of the collinear subgraphs [RG.D8] transports
-R.15a.3.p2.v84b | DISFact.GE.SeenQ | RouteClass.lean:36 | The `q` search off the collinear subgraphs of a relabelled graph, at an old v...
-R.15a.3.p2.v84b | DISFact.GE.SeenQ.step | RouteClass.lean:44 | One more sweep of the `q` search
-R.15a.3.p2.v84c | DISFact.GE.canonical_of_routing_relabel | RouteClass.lean:68 | The routing [GE.7] of a relabelled graph is the canonical one off the colline...
-R.15a.3.p2.v84d | DISFact.vertexLeftQ_seenQ | RouteClass.lean:113 | The `q` search on a relabelled `vertexLeftQ a f` reaches both currents
-R.15a.3.p2.v84 | DISFact.vertexLeftQ_labellings_tendsto | RouteClass.lean:154 | V6 on `vertexLeftQ a f`, class form up to `o(1)`
+R.15a.3.p2.v84a | DISFact.GE.mem_regionUnion_relabel | RouteClass.lean:23 | The union of the collinear subgraphs [RG.D8] transports
+R.15a.3.p2.v84b | DISFact.GE.SeenQ | RouteClass.lean:37 | The `q` search off the collinear subgraphs of a relabelled graph, at an old v...
+R.15a.3.p2.v84b | DISFact.GE.SeenQ.step | RouteClass.lean:45 | One more sweep of the `q` search
+R.15a.3.p2.v84c | DISFact.GE.canonical_of_routing_relabel | RouteClass.lean:69 | The routing [GE.7] of a relabelled graph is the canonical one off the colline...
+R.15a.3.p2.v84d | DISFact.vertexLeftQ_seenQ | RouteClass.lean:114 | The `q` search on a relabelled `vertexLeftQ a f` reaches both currents
+R.15a.3.p2.v84 | DISFact.vertexLeftQ_labellings_tendsto | RouteClass.lean:157 | V6 on `vertexLeftQ a f`, class form up to `o(1)`
 R.15a.3.p2.v68 | DISFact.remainderUVValueD_labellings_tendsto | RouteClassLimit.lean:21 | (V6, class form up to `o(1)`) Every labelling of `Γ₀` has a UV value [R.15a.d...
 R.15a.3.p2.v68f | DISFact.remainderUVValueD_labellings_tendsto_one | RouteClassLimit.lean:46 | [R.15a.3.p2.v68] with one asymptotic form `G` for the whole class
 R.15a.3.p2.v68a | DISFact.tendsto_sub_of_eventuallyEq | RouteClassLimit.lean:67 | An identity near `ε = 0`, `ε ≠ 0` (e.g
@@ -2014,7 +2014,7 @@ R.15a.3.p2.v68e | DISFact.CtGraphs.tendsto_sum_keep_sub_sum_card_vertexClass | R
 R.15a.3.p2.v85 | DISFact.vertexRight_isRegion_pair | RouteClassRight.lean:19 | `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexRight` ([RG.5])
 R.15a.3.p2.v85 | DISFact.vertexRightQ_isRegion_pair | RouteClassRight.lean:73 | Both flavours (route (Q))
 R.15a.3.p2.v86 | DISFact.vertexRightQ_seenQ | RouteClassRight.lean:80 | The `q` search on a relabelled `vertexRightQ a f` reaches both currents
-R.15a.3.p2.v87 | DISFact.vertexRightQ_labellings_tendsto | RouteClassRight.lean:121 | V6 on `vertexRightQ a f`, class form up to `o(1)`
+R.15a.3.p2.v87 | DISFact.vertexRightQ_labellings_tendsto | RouteClassRight.lean:123 | V6 on `vertexRightQ a f`, class form up to `o(1)`
 R.15a.3.p2.v76 | DISFact.LF.minusValue_flip | RouteEval.lean:21 | The virtual-loop value [LF.27a] under a relabelling of the variables with sig...
 R.15a.3.p2.v77a | DISFact.GE.LoopFlip.mom3 | RouteEval.lean:66 | Loop momenta without minus components, of `R` from those of `R'`
 R.15a.3.p2.v77b | DISFact.GE.LoopFlip.s_cases | RouteEval.lean:70 | The signs are `±1`
@@ -2037,6 +2037,18 @@ R.15a.3.p2.v77q | DISFact.GE.LoopFlip.coreAssemble_term | RouteEval.lean:219 | T
 R.15a.3.p2.v77r | DISFact.GE.LoopFlip.mom_update | RouteEval.lean:254 | The loop change of an updated family of momenta
 R.15a.3.p2.v77s | DISFact.GE.LoopFlip.coreHardMap_term | RouteEval.lean:263 | The hard map [R.15a.3.p2.v56e] transports
 R.15a.3.p2.v77t | DISFact.GE.LoopFlip.coreValue_term | RouteEval.lean:313 | Cut Jacobian times virtual-loop value [R.15a.3.p2.v56f] transports if the dam...
+R.15a.3.p2.v90a | DISFact.GE.Canon.up_isQuarkLine | RouteGluonChord.lean:20 | The up half-edge of a vertex reached by the quark-line pass [GE.7b7] is a qua...
+R.15a.3.p2.v90b | DISFact.GE.Canon.isTree_eq_false_of_quarkSeed | RouteGluonChord.lean:41 | A line that is not a quark line is off the spanning tree, if the quark-line p...
+R.15a.3.p2.v90c | DISFact.GE.centre_of_two_coords | RouteGluonChord.lean:58 | [R.15a.3.p2.v69g] with two loops
+R.15a.3.p2.v90d | DISFact.GE.SeenK | RouteGluonChord.lean:77 | The quark-line pass [GE.7b7] on a relabelled graph, at an old vertex
+R.15a.3.p2.v90d | DISFact.GE.Canon.isQuarkLine_relabel | RouteGluonChord.lean:83 | The quark-line test [GE.7a8] transports
+R.15a.3.p2.v90d | DISFact.GE.SeenK.step | RouteGluonChord.lean:91 | One more sweep sees a neighbour along a quark line off the target
+R.15a.3.p2.v90d | DISFact.GE.SeenK.succ | RouteGluonChord.lean:110 | A seen vertex stays seen
+R.15a.3.p2.v90e | DISFact.GE.exists_coord_unrelabel_of_seenK | RouteGluonChord.lean:115 | A line that is not a quark line carries a loop coordinate of the canonical ro...
+R.15a.3.p2.v90f | DISFact.vertexLeftQ_seenK | RouteGluonChord.lean:148 | The quark-line pass sees both ends of the gluon on `vertexLeftQ a f`
+R.15a.3.p2.v90f | DISFact.vertexRightQ_seenK | RouteGluonChord.lean:172 | The quark-line pass sees both ends of the gluon on `vertexRightQ a f`
+R.15a.3.p2.v90 | DISFact.vertexLeftQ_centre_one | RouteGluonChord.lean:197 | The gluon is the chord of the UV loop in every labelling of `vertexLeftQ a f`
+R.15a.3.p2.v90 | DISFact.vertexRightQ_centre_neg_one | RouteGluonChord.lean:220 | The gluon is the chord of the UV loop in every labelling of `vertexRightQ a f`
 R.15a.3.p2.v75a | DISFact.GE.LoopFlip.dirOf | RoutePreint.lean:22 | A regulated direction [GE.E21] of `R'` seen on `R`
 R.15a.3.p2.v75b | DISFact.GE.LoopFlip.split | RoutePreint.lean:25 | A hard-loop split [GE.E21] of `R'` seen on `R`
 R.15a.3.p2.v75c | DISFact.GE.LoopFlip.ltCoeff_term | RoutePreint.lean:29 | The regulated coefficient [GE.E21a] of the transported term
@@ -2120,17 +2132,17 @@ P5.V.d2 | DISFact.uvSubValueD_radial_eq_zero_of_preIntegrandD | StruckZero.lean:
 P5.V.d2 | DISFact.termUVValueD_radial_eq_zero_of_preIntegrandD | StruckZero.lean:95 | The UV-subtraction value [R.15a.d1b] of a DIS term without counterterm whose...
 R.15a.3.h1 | DISFact.remainderUVValueD_eq_of_isTop | UVCancel.lean:25 | At a top region, the UV-subtraction value is the value of `(1 − T_H) Γ` minus...
 R.15a.3.h5 | DISFact.approxTerm_pairProj_ne_nil | UVCancel.lean:45 | A further approximation preserves the presence of a pair projection
-R.15a.3.h7 | DISFact.radialDimReg_uvSubtraction_apply | UVCancel.lean:63 | At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]...
-R.15a.3.h8 | DISFact.tendsto_uvSubtraction_sub_msbar | UVCancel.lean:124 | With the measures in [R.15a.d1a], the transverse subtraction tends to its MS-...
-R.15a.3.h9 | DISFact.uvSubtraction_transverse_eq | UVCancel.lean:201 | Closed form of the continued transverse subtraction at one dimension
-R.15a.3.h10 | DISFact.uvSubValueD_radialDimReg_eventually | UVCancel.lean:237 | The dim-reg value [R.15a.d1a] of one UV subtraction, near `ε = 0` (punctured)...
-R.15a.3.h11 | DISFact.tendsto_sub_pole_of_dominated | UVCancel.lean:279 | Dominated convergence for a pole times an integral with compensator
-R.15a.3.h12 | DISFact.pinMeasure_sFinite | UVCancel.lean:334 | The loop measure with pinned plus components [GE.E31a] is s-finite
-R.15a.3.h13 | DISFact.uvSubValueD_sub_pole_tendsto | UVCancel.lean:348 | The dim-reg value [R.15a.d1a] of one UV subtraction is the pole `P(ε)/ε · ∫ A...
-R.15a.3.p1 | DISFact.slash_smul_slash_mul_slash | UVCancel.lean:397 | The quark-field counterterm insertion on a line (B53 route (i))
-R.15a.3.p2a | DISFact.openChain_of_pairProj_ne_nil | UVCancel.lean:404 | A term with a pair projection is outside the chain scope [GE.E24]
-R.15a.3.p2c | DISFact.termEvalDBare_of_preIntegrandD_eq_zero | UVCancel.lean:419 | A term with tree hard shape whose pre-integrand vanishes has dim-reg value [G...
-R.15a.3.p2g | DISFact.tendsto_integral_mul_div_add_I | UVCancel.lean:435 | The `iη` factor of a counterterm insertion drops out under the integral (B54,...
+R.15a.3.h7 | DISFact.radialDimReg_uvSubtraction_apply | UVCancel.lean:64 | At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]...
+R.15a.3.h8 | DISFact.tendsto_uvSubtraction_sub_msbar | UVCancel.lean:127 | With the measures in [R.15a.d1a], the transverse subtraction tends to its MS-...
+R.15a.3.h9 | DISFact.uvSubtraction_transverse_eq | UVCancel.lean:209 | Closed form of the continued transverse subtraction at one dimension
+R.15a.3.h10 | DISFact.uvSubValueD_radialDimReg_eventually | UVCancel.lean:247 | The dim-reg value [R.15a.d1a] of one UV subtraction, near `ε = 0` (punctured)...
+R.15a.3.h11 | DISFact.tendsto_sub_pole_of_dominated | UVCancel.lean:288 | Dominated convergence for a pole times an integral with compensator
+R.15a.3.h12 | DISFact.pinMeasure_sFinite | UVCancel.lean:343 | The loop measure with pinned plus components [GE.E31a] is s-finite
+R.15a.3.h13 | DISFact.uvSubValueD_sub_pole_tendsto | UVCancel.lean:360 | The dim-reg value [R.15a.d1a] of one UV subtraction is the pole `P(ε)/ε · ∫ A...
+R.15a.3.p1 | DISFact.slash_smul_slash_mul_slash | UVCancel.lean:394 | The quark-field counterterm insertion on a line (B53 route (i))
+R.15a.3.p2a | DISFact.openChain_of_pairProj_ne_nil | UVCancel.lean:401 | A term with a pair projection is outside the chain scope [GE.E24]
+R.15a.3.p2c | DISFact.termEvalDBare_of_preIntegrandD_eq_zero | UVCancel.lean:416 | A term with tree hard shape whose pre-integrand vanishes has dim-reg value [G...
+R.15a.3.p2g | DISFact.tendsto_integral_mul_div_add_I | UVCancel.lean:432 | The `iη` factor of a counterterm insertion drops out under the integral (B54,...
 R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | UVCancelNonCt.lean:24 | No routing, no remainder
 R.15c.1.h27 | DISFact.card_gPower_pos_le | UVCancelNonCt.lean:41 | Coupling-power count
 R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | UVCancelNonCt.lean:57 | No quark self-energy at `gPower ≤ 1`
@@ -2144,26 +2156,61 @@ R.15a.3.p3.h5a | DISFact.uvSubValueD_congr | UVCancelTwo.lean:34 | Congruence of
 R.15a.3.p3.h5b | DISFact.uvSubValueD_eq_zero_of_not_integrable | UVCancelTwo.lean:47 | Non-integrable `l⁺` integrand, value `0`
 R.15a.3.p3.h5d | DISFact.uvSubtraction_congr_of_tendsto | UVCancelTwo.lean:60 | The subtraction [G.35s.d8] sees only the UV coefficients
 R.15a.3.p3.h5d | DISFact.uvSubtraction_congr_of_tendsto_re_lt_one | UVCancelTwo.lean:97 | `Re ε < 1` form (B62 "After #194", decided by lead
-R.15a.3.p3.h5e | DISFact.uvSubValueD_congr_of_tendsto | UVCancelTwo.lean:142 | Congruence of one UV subtraction value by UV coefficients
-R.15a.3.E.h3 | DISFact.ct_oneLoop_eq_msbarDelta2 | UVCancelTwo.lean:164 | One-loop counterterm residues (counterterm side of the residue identity, B62...
-R.15a.3.p3.h4a | DISFact.GE.exists_gVertex_pair_on_loop_of_selfEnergy | UVCancelTwo.lean:179 | Both `g_s` vertices of a quark self-energy entry lie on its loop (the method...
-R.15a.3.p3.h4c | DISFact.GE.uvSub_kind_ne_vertex_of_loop | UVCancelTwo.lean:360 | No current-vertex UV entry with one `g_s` vertex on its loop (the method of [...
-R.15a.3.p3.h4b | DISFact.gVertex_on_loop_of_selfEnergy_two | UVCancelTwo.lean:551 | At `k = 2` every `g_s` vertex lies on a self-energy entry's loop
-R.15a.3.p3.h4d | DISFact.gVertex_on_loop_two | UVCancelTwo.lean:584 | At `k = 2` every `g_s` vertex lies on the loop of every UV entry
-R.15a.3.p3.h4e | DISFact.GE.uvSubsOf_eq_of_loop_eq | UVCancelTwo.lean:620 | An entry is determined by its loop
-R.15a.3.p3.h4f | DISFact.GE.mem_of_closed | UVCancelTwo.lean:642 | Closed vertex sets are everything
-R.15a.3.p3.h4g | DISFact.GE.MomentumRouting.exists_ne_loopCoeff_ne_zero | UVCancelTwo.lean:655 | A loop momentum never ends at a vertex
-R.15a.3.p3.h4h | DISFact.GE.MomentumRouting.coord_sep | UVCancelTwo.lean:673 | The coordinate half-edge separates loops
-R.15a.3.p3.h4i | DISFact.GE.uvSubsOf_loop_ne_target | UVCancelTwo.lean:681 | Entry loops avoid the target
-R.15a.3.p3.h4j | DISFact.GE.MomentumRouting.loopCoeff_ne_zero_of_card_two | UVCancelTwo.lean:710 | A two-legged vertex on a loop carries it on both legs
-R.15a.3.p3.h4k | DISFact.GE.even_card_of_pair_closed | UVCancelTwo.lean:726 | Pair-closed half-edge sets are even
-R.15a.3.p3.h4l | DISFact.GE.false_of_closed_cover | UVCancelTwo.lean:749 | A covered, target-free half-edge set is empty
-R.15a.3.p3.h4m | DISFact.GE.exists_uncovered_of_two_entries | UVCancelTwo.lean:766 | Two entries leave a half-edge uncovered at a vertex of valence `≠ 2`
-R.15a.3.p3.h4n | DISFact.GE.card_halfEdgesAt_le_gPower_add_two | UVCancelTwo.lean:796 | Valence bound by the `g_s` power
-R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:823 | At `k = 2` two loops of entries meet each vertex of valence `≠ 2` in exactly...
-R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:952 | At `k = 2` all UV entries share one loop (B62, h4 (i))
-R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:1043 | At `k = 2` there is at most one UV entry (B62, h4 (i))
-R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:1056 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
+R.15a.3.p3.h5e | DISFact.uvSubValueD_congr_of_tendsto | UVCancelTwo.lean:143 | Congruence of one UV subtraction value by UV coefficients
+R.15a.3.E.h3 | DISFact.ct_oneLoop_eq_msbarDelta2 | UVCancelTwo.lean:165 | One-loop counterterm residues (counterterm side of the residue identity, B62...
+R.15a.3.p3.h4a | DISFact.GE.exists_gVertex_pair_on_loop_of_selfEnergy | UVCancelTwo.lean:180 | Both `g_s` vertices of a quark self-energy entry lie on its loop (the method...
+R.15a.3.p3.h4c | DISFact.GE.uvSub_kind_ne_vertex_of_loop | UVCancelTwo.lean:361 | No current-vertex UV entry with one `g_s` vertex on its loop (the method of [...
+R.15a.3.p3.h4b | DISFact.gVertex_on_loop_of_selfEnergy_two | UVCancelTwo.lean:552 | At `k = 2` every `g_s` vertex lies on a self-energy entry's loop
+R.15a.3.p3.h4d | DISFact.gVertex_on_loop_two | UVCancelTwo.lean:585 | At `k = 2` every `g_s` vertex lies on the loop of every UV entry
+R.15a.3.p3.h4e | DISFact.GE.uvSubsOf_eq_of_loop_eq | UVCancelTwo.lean:621 | An entry is determined by its loop
+R.15a.3.p3.h4f | DISFact.GE.mem_of_closed | UVCancelTwo.lean:643 | Closed vertex sets are everything
+R.15a.3.p3.h4g | DISFact.GE.MomentumRouting.exists_ne_loopCoeff_ne_zero | UVCancelTwo.lean:656 | A loop momentum never ends at a vertex
+R.15a.3.p3.h4h | DISFact.GE.MomentumRouting.coord_sep | UVCancelTwo.lean:674 | The coordinate half-edge separates loops
+R.15a.3.p3.h4i | DISFact.GE.uvSubsOf_loop_ne_target | UVCancelTwo.lean:682 | Entry loops avoid the target
+R.15a.3.p3.h4j | DISFact.GE.MomentumRouting.loopCoeff_ne_zero_of_card_two | UVCancelTwo.lean:711 | A two-legged vertex on a loop carries it on both legs
+R.15a.3.p3.h4k | DISFact.GE.even_card_of_pair_closed | UVCancelTwo.lean:727 | Pair-closed half-edge sets are even
+R.15a.3.p3.h4l | DISFact.GE.false_of_closed_cover | UVCancelTwo.lean:750 | A covered, target-free half-edge set is empty
+R.15a.3.p3.h4m | DISFact.GE.exists_uncovered_of_two_entries | UVCancelTwo.lean:767 | Two entries leave a half-edge uncovered at a vertex of valence `≠ 2`
+R.15a.3.p3.h4n | DISFact.GE.card_halfEdgesAt_le_gPower_add_two | UVCancelTwo.lean:797 | Valence bound by the `g_s` power
+R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:824 | At `k = 2` two loops of entries meet each vertex of valence `≠ 2` in exactly...
+R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:953 | At `k = 2` all UV entries share one loop (B62, h4 (i))
+R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:1044 | At `k = 2` there is at most one UV entry (B62, h4 (i))
+R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:1057 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
+R.15a.3.p2.v91a | DISFact.GE.minusValue_unique | UVCancelVertexFrame.lean:23 | The value [LF.27a] for one virtual loop as a one-dimensional integral
+R.15a.3.p2.v91b | DISFact.GE.OneCut | UVCancelVertexFrame.lean:39 | One cut line `c` that carries only the outer loop `o` , with coefficient `±1`...
+R.15a.3.p2.v91c | DISFact.GE.frameLoops | UVCancelVertexFrame.lean:50 | The momenta of the frame
+R.15a.3.p2.v91b | DISFact.GE.OneCut.of_centre | UVCancelVertexFrame.lean:59 | From a shell centre [R.15a.3.p2.v69e]
+R.15a.3.p2.v91d | DISFact.GE.OneCut.sq | UVCancelVertexFrame.lean:82 | The coefficient of the cut line squares to one
+R.15a.3.p2.v91d | DISFact.GE.OneCut.ne_zero | UVCancelVertexFrame.lean:87 | The coefficient of the cut line is not zero
+R.15a.3.p2.v91d | DISFact.GE.OneCut.abs_eq | UVCancelVertexFrame.lean:91 | The coefficient of the cut line has absolute value one
+R.15a.3.p2.v91d | DISFact.GE.OneCut.solve | UVCancelVertexFrame.lean:95 | The solve loop is `o`
+R.15a.3.p2.v91d | DISFact.GE.OneCut.cutLoop_eq | UVCancelVertexFrame.lean:100 | The cut loop is `o`
+R.15a.3.p2.v91d | DISFact.GE.OneCut.free | UVCancelVertexFrame.lean:105 | The free loop is `u`
+R.15a.3.p2.v91d | DISFact.GE.OneCut.length | UVCancelVertexFrame.lean:109 | One cut line
+R.15a.3.p2.v91d | DISFact.GE.OneCut.get | UVCancelVertexFrame.lean:112 | The cut line is `c`
+R.15a.3.p2.v91d | DISFact.GE.OneCut.line | UVCancelVertexFrame.lean:121 | The momentum of the cut line reads only the outer loop
+R.15a.3.p2.v91d | DISFact.GE.OneCut.mat | UVCancelVertexFrame.lean:134 | The cut matrix [GE.E14h] is the coefficient of the cut line
+R.15a.3.p2.v91d | DISFact.GE.OneCut.det | UVCancelVertexFrame.lean:140 | The Jacobian of the cut matrix is one
+R.15a.3.p2.v91d | DISFact.GE.OneCut.solvePlus | UVCancelVertexFrame.lean:146 | The solve step [GE.E15m3] with the cut matrix `±1`
+R.15a.3.p2.v91e | DISFact.GE.OneCut.assemble | UVCancelVertexFrame.lean:155 | The assembled momenta [GE.E15m4]
+R.15a.3.p2.v91f | DISFact.GE.OneCut.minusValue | UVCancelVertexFrame.lean:178 | The one-dimensional form of [LF.27a] in [GE.E30b]
+R.15a.3.p2.v91g | DISFact.GE.Kin.q_perp | UVCancelVertexFrame.lean:195 | The photon momentum has no transverse component
+R.15a.3.p2.v91 | DISFact.GE.uvBarPoint_exact | UVCancelVertexFrame.lean:201 | [GE.E30b] of a term with the exact cut line (`hardPlus = none`, no substituti...
+R.15a.3.p2.v91h | DISFact.GE.OneCut.hardCut_eq | UVCancelVertexFrame.lean:242 | The hard cut line [GE.E14n] of a term whose cut line sees `ℓ_o` through its p...
+R.15a.3.p2.v91i | DISFact.GE.uvBarPoint_hard | UVCancelVertexFrame.lean:256 | [GE.E30b] of a term with the on-shell hard kinematics [RG.11.d13] (`hardPlus...
+R.15a.3.p2.v92a | DISFact.GE.pairRegionTerm | UVCancelVertexFrameFour.lean:23 | The region term [RG.11.d8] of one quark pair
+R.15a.3.p2.v92b | DISFact.GE.OneCut.region | UVCancelVertexFrameFour.lean:27 | The one-cut frame passes to a region term
+R.15a.3.p2.v92b | DISFact.GE.OneCut.region_hardPlus | UVCancelVertexFrameFour.lean:32 | A region term is on shell at the outer loop
+R.15a.3.p2.v92c | DISFact.GE.region_lsub | UVCancelVertexFrameFour.lean:42 | On a cut line outside `A`, a region term sees only the plus component of an i...
+R.15a.3.p2.v92d | DISFact.GE.OneCut.mem_inflow | UVCancelVertexFrameFour.lean:53 | A loop of a hard attachment is an inflow loop [RG.11.d3], in a frame
+R.15a.3.p2.v92g | DISFact.GE.hardFrameValue | UVCancelVertexFrameFour.lean:64 | The hard one-cut value
+R.15a.3.p2.v92g | DISFact.GE.uvBarPoint_pairRegionTerm | UVCancelVertexFrameFour.lean:75 | [R.15a.3.p2.v91i] for a region term in a frame, from a hard attachment `e` of...
+R.15a.3.p2.v92e | DISFact.vertexLeftQ_oneCut | UVCancelVertexFrameFour.lean:92 | The one-cut frame of a term on `vertexLeftQ a f` at a shell centre
+R.15a.3.p2.v92e | DISFact.vertexRightQ_oneCut | UVCancelVertexFrameFour.lean:102 | The one-cut frame of a term on `vertexRightQ a f` at a shell centre
+R.15a.3.p2.v92f | DISFact.vertexLeftQ_cut_outside | UVCancelVertexFrameFour.lean:112 | The cut line `7` of `vertexLeftQ a f` is outside `{0}` and `{0, 3}`, and the...
+R.15a.3.p2.v92f | DISFact.vertexRightQ_cut_outside | UVCancelVertexFrameFour.lean:121 | The cut line `5` of `vertexRightQ a f` is outside `{0}` and `{0, 3}`, and the...
+R.15a.3.p2.v92 | DISFact.vertexLeftQ_uvBarPoint_regions | UVCancelVertexFrameFour.lean:132 | The three region terms on `vertexLeftQ a f` (`T_{0} b`, `T_{0,3} b`, `T_{0} (...
+R.15a.3.p2.v92 | DISFact.vertexRightQ_uvBarPoint_regions | UVCancelVertexFrameFour.lean:161 | The three region terms on `vertexRightQ a f` (`T_{0} b`, `T_{0,3} b`, `T_{0}...
 R.15a.3.p3.h5f | DISFact.GE.MomSub.comp_assoc | UVCancelVertexLeft.lean:25 | Composition of momentum substitutions is associative ([RG.11.d1])
 R.15a.3.p3.h5g | DISFact.hardSub_comp_hardSub_of_subset | UVCancelVertexLeft.lean:34 | Nested hard-part substitutions
 R.15a.3.p3.h5h | DISFact.uvSubValueD_congr_of_tendsto_ae | UVCancelVertexLeft.lean:55 | Congruence of one UV subtraction value by UV coefficients, almost everywhere

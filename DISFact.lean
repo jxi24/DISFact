@@ -236,6 +236,9 @@ import DISFact.Assembly.RouteUVValue
 import DISFact.Assembly.RouteVertex
 import DISFact.Assembly.RouteTransport
 import DISFact.Assembly.RouteTree
+import DISFact.Assembly.RouteGluonChord
+import DISFact.Assembly.UVCancelVertexFrame
+import DISFact.Assembly.UVCancelVertexFrameFour
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.UVCancelTwo

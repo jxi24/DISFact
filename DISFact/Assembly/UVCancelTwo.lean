@@ -132,7 +132,8 @@ theorem uvSubtraction_congr_of_tendsto_re_lt_one {F G : ℂ → ℝ → ℂ} {L 
     refine Filter.EventuallyEq.deriv_eq ?_
     filter_upwards [hU] with e he
     rw [hcF e he, hcG e he]
-  simp only [uvSubtraction, hlF ε hε, hlG ε hε, hcF ε hε, hcG ε hε, hC]
+  have h0 : (0 : ℂ).re < 1 := by simp
+  simp only [uvSubtraction, hlF ε hε, hlG ε hε, hcF 0 h0, hcG 0 h0, hC]
 
 /-- **[R.15a.3.p3.h5e] Congruence of one UV subtraction value by UV coefficients:** two terms of
 the same graph with the same scale `μ` and pinned plus components [GE.E31a], whose [GE.E30a] inputs

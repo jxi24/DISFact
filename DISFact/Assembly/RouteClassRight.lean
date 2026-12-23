@@ -115,15 +115,17 @@ theorem vertexRightQ_seenQ {nf : ℕ} (a : Bool) (f : Fin nf)
   · exact key.1
   · exact key.2
 
-/-- **[R.15a.3.p2.v87] V6 on `vertexRightQ a f`, class form up to `o(1)`:** if for each shell centre
-`κ ∈ {0, -1}` and each orientation `s = ±1` of the UV loop V9 gives the asymptotic form `G` at one
-routing with `q` off the target and vertex `3`, every labelling has the asymptotic form `G`. -/
+/-- **[R.15a.3.p2.v87] V6 on `vertexRightQ a f`, class form up to `o(1)`:** if for each orientation
+`s = ±1` of the UV loop V9 gives the asymptotic form `G` at one routing with the shell centre `κ = −1`
+(gluon chord) and `q` off the target and vertex `3`, every labelling has the asymptotic form `G`.
+Old → new (V9.0): the hypothesis for both centres `κ ∈ {0, −1}` → for `κ = −1` only, as `κ = 0` does
+not occur ([R.15a.3.p2.v90]). -/
 theorem vertexRightQ_labellings_tendsto (D : DimReg) (th : QCDTheory)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (a : Bool) (f : Fin th.nf)
     (i : StructFn) (x Q μr : ℝ) (G : ℂ → ℂ)
-    (hV9 : ∀ κ s : ℤ, (κ = 0 ∨ κ = -1) → (s = 1 ∨ s = -1) →
+    (hV9 : ∀ s : ℤ, (s = 1 ∨ s = -1) →
       ∃ (R : GE.MomentumRouting (vertexRightQ a f)) (o u : Fin (vertexRightQ a f).g.loops),
-        GE.Centre (vertexRightQFrame a f) R κ o u ∧ R.loopCoeff (3 : Fin 12) u = s ∧
+        GE.Centre (vertexRightQFrame a f) R (-1) o u ∧ R.loopCoeff (3 : Fin 12) u = s ∧
         R.QAvoids {0, 3} ∧ Tendsto (fun ε =>
           remainderUVValueDAt D th ct T (vertexRightQ a f) i x Q μr R ε - G ε) (𝓝[≠] 0) (𝓝 0)) :
     ∀ Γ ∈ labellings (vertexRightQ a f),
@@ -146,8 +148,8 @@ theorem vertexRightQ_labellings_tendsto (D : DimReg) (th : QCDTheory)
   intro σV σH R' hR'
   have hS := vertexRightQ_seenQ a f σV σH
   obtain ⟨hcan, hQ⟩ := GE.canonical_of_routing_relabel hI.1.wf hV hq hW hS hR'
-  obtain ⟨κ, o, u, hκ, hC⟩ := vertexRightQ_exists_centre a f hcan
-  obtain ⟨R, o₁, u₁, hC₁, hs, hQ₁, hlim⟩ := hV9 κ _ hκ hC.tu
+  obtain ⟨o, u, hC⟩ := vertexRightQ_centre_neg_one a f hcan
+  obtain ⟨R, o₁, u₁, hC₁, hs, hQ₁, hlim⟩ := hV9 _ hC.tu
   rw [vertexRightQ_remainderUVValueDAt_eq D th ct T a f hC₁ hC hs.symm hQ₁
     (fun h hh => hQ h ((hU _).mpr hh)) i x Q μr]
   exact hlim
