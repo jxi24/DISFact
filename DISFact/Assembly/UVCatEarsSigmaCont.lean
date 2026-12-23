@@ -11,7 +11,7 @@ abstract rungs of the N1 ladder (B67):
 * [R.15a.3.E.h2y5]–[R.15a.3.E.h2y7] limits (`η → 0⁺`, `uvLead`, `uvLogCoeff`) pass through `𝒞_ε`
   under a domination `‖G(σ) − G(0)‖ ≤ Cσ` (N1b);
 * [R.15a.3.E.h2y8] S5 at N1 reduced to N1c (polynomial `σ`-dependence of the log coefficient) and N1e.
-* [R.15a.3.E.h2y8b] the same with `ε`-dependent polynomial coefficients (`d`-dimensional numerators);
+* [R.15a.3.E.h2y8b], [R.15a.3.E.h2y8c] the same with `ε`-dependent coefficients (`d`-dim numerators);
 * [R.15a.3.E.h2y11] `uvLogCoeff ∘ lim_η ∘ 𝒞_ε` assembled from h2y10 (per `tt`) and h2y5 (in `tt`).
 * [R.15a.3.E.h2y12] the same from an expansion `Ḡ_tt = G₀ + A/tt + O(σ/tt²)` (N1c-tt interface).
 -/
@@ -497,10 +497,42 @@ theorem uvLogCoeff_uvBarInput_eq_sigmaCont_of_expansion {nf : ℕ} {Γ : CutGrap
     have h : (tt : ℂ) * (A 0 / tt) = A 0 := mul_div_cancel₀ _ htt0
     linear_combination -h
 
-/-- **[R.15a.3.E.h2y8b] S5 interface at N1 with `ε`-dependent coefficients** (the `d = 4 − 2ε`
-numerators make the `σ`-polynomial's coefficients polynomials in `ε`): as [R.15a.3.E.h2y8], with
-`uvLogCoeff ([GE.E30a]) = 𝒞_ε[Σ_{j≤n} (Σ_{k≤m} ε^k a_{jk}(z)) σ^j]`; separable factors
-`sepFactor j ε · ε^k`, reindexed by `finProdFinEquiv`. -/
+/-- **[R.15a.3.E.h2y8c] S5 interface at N1 with general `ε`-dependent coefficients** (the
+`d = 4 − 2ε` numerators make the `σ`-polynomial's coefficients functions of `ε`): as
+[R.15a.3.E.h2y8], with `uvLogCoeff ([GE.E30a]) = 𝒞_ε[Σ_{j≤n} (Σ_{k≤m} g_k(ε) a_{jk}(z)) σ^j]`, each
+`g_k` complex differentiable at `0`; separable factors `sepFactor j · g_k`, reindexed by
+`finProdFinEquiv`. -/
+theorem uvSubValueD_coupling_sub_poleFactor_of_poly_sep {th : QCDTheory} {Γ : CutGraph th.nf}
+    (t : GE.Term Γ) (u : Fin Γ.g.loops) (hμ : 0 < t.kin.μ) {n m : ℕ} (g : Fin (m + 1) → ℂ → ℂ)
+    (hg : ∀ k, DifferentiableAt ℂ (g k) 0)
+    (a : Fin (n + 1) → Fin (m + 1) → ({k // k ≠ u} → LF.Momentum) × ℝ → ℂ)
+    (ha : ∀ j k, MeasureTheory.Integrable (a j k)
+      ((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
+    (hA : ∀ᵐ z ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod
+      MeasureTheory.volume), ∀ ε : ℂ, ‖ε‖ < 1 →
+        uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) ε) =
+          sigmaCont (fun σ => ∑ j, (∑ k, g k ε * a j k z) * (σ : ℂ) ^ (j : ℕ)) ε) :
+    Tendsto (fun ε => FR.couplingSqFactor t.kin.μ ε * uvSubValueD radialDimReg t u ε -
+        CatEarsResidue.poleFactor ε / ε *
+          ∫ z, uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) 0)
+            ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
+      (𝓝[≠] 0) (𝓝 0) := by
+  let e := (finProdFinEquiv (m := n + 1) (n := m + 1)).symm
+  refine CatEarsResidue.uvSubValueD_coupling_sub_poleFactor t u hμ
+    (fun i ε => sepFactor ((e i).1 : ℕ) ε * g (e i).2 ε) (fun i => a (e i).1 (e i).2)
+    (fun i => (differentiableAt_sepFactor _).mul (hg _))
+    (fun i => ha _ _) one_pos ?_
+  filter_upwards [hA] with z hz ε hε
+  rw [hz ε hε,
+    sigmaCont_poly_eq_sum_sepFactor (fun j => ∑ k, g k ε * a j k z)
+      ((Complex.re_le_norm ε).trans_lt hε)]
+  rw [← e.symm.sum_comp, Fintype.sum_prod_type]
+  simp only [Equiv.apply_symm_apply, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+  ring
+
+/-- **[R.15a.3.E.h2y8b] S5 interface at N1 with coefficients polynomial in `ε`:**
+[R.15a.3.E.h2y8c] with `g_k(ε) = ε^k`. -/
 theorem uvSubValueD_coupling_sub_poleFactor_of_poly_eps {th : QCDTheory} {Γ : CutGraph th.nf}
     (t : GE.Term Γ) (u : Fin Γ.g.loops) (hμ : 0 < t.kin.μ) {n m : ℕ}
     (a : Fin (n + 1) → Fin (m + 1) → ({k // k ≠ u} → LF.Momentum) × ℝ → ℂ)
@@ -509,25 +541,15 @@ theorem uvSubValueD_coupling_sub_poleFactor_of_poly_eps {th : QCDTheory} {Γ : C
     (hA : ∀ᵐ z ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod
       MeasureTheory.volume), ∀ ε : ℂ, ‖ε‖ < 1 →
         uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) ε) =
-          sigmaCont (fun σ => ∑ j, (∑ k : Fin (m + 1), ε ^ k.val * a j k z) * (σ : ℂ) ^ (j : ℕ)) ε) :
+          sigmaCont (fun σ => ∑ j, (∑ k : Fin (m + 1), ε ^ k.val * a j k z) *
+            (σ : ℂ) ^ (j : ℕ)) ε) :
     Tendsto (fun ε => FR.couplingSqFactor t.kin.μ ε * uvSubValueD radialDimReg t u ε -
         CatEarsResidue.poleFactor ε / ε *
           ∫ z, uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) 0)
             ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
-      (𝓝[≠] 0) (𝓝 0) := by
-  let e := (finProdFinEquiv (m := n + 1) (n := m + 1)).symm
-  refine CatEarsResidue.uvSubValueD_coupling_sub_poleFactor t u hμ
-    (fun i ε => sepFactor ((e i).1 : ℕ) ε * ε ^ ((e i).2 : ℕ)) (fun i => a (e i).1 (e i).2)
-    (fun i => (differentiableAt_sepFactor _).mul (differentiableAt_pow _))
-    (fun i => ha _ _) one_pos ?_
-  filter_upwards [hA] with z hz ε hε
-  rw [hz ε hε,
-    sigmaCont_poly_eq_sum_sepFactor (fun j => ∑ k : Fin (m + 1), ε ^ k.val * a j k z)
-      ((Complex.re_le_norm ε).trans_lt hε)]
-  rw [← e.symm.sum_comp, Fintype.sum_prod_type]
-  simp only [Equiv.apply_symm_apply, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
-  ring
+      (𝓝[≠] 0) (𝓝 0) :=
+  uvSubValueD_coupling_sub_poleFactor_of_poly_sep t u hμ (fun k ε => ε ^ k.val)
+    (fun _ => differentiableAt_pow _) a ha hA
 
 end CatEarsSigmaCont
 

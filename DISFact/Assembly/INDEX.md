@@ -1969,7 +1969,8 @@ R.15a.3.E.h2y12a | DISFact.CatEarsSigmaCont.norm_div_ofReal_of_pos | UVCatEarsSi
 R.15a.3.E.h2y12b | DISFact.CatEarsSigmaCont.tendsto_zero_of_norm_le_div | UVCatEarsSigmaCont.lean:370 | `‖f x‖ ≤ K / x` eventually gives `f → 0` at `∞`
 R.15a.3.E.h2y12c | DISFact.CatEarsSigmaCont.mul_sub_eq_add_mul_rem | UVCatEarsSigmaCont.lean:375 | `x (a − b) − x (c − d) = (e − f) + x ((a − b − e/x) − (c − d − f/x))`
 R.15a.3.E.h2y12 | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont_of_expansion | UVCatEarsSigmaCont.lean:385 | N1c-tt interface (expansion with remainder)
-R.15a.3.E.h2y8b | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_eps | UVCatEarsSigmaCont.lean:504 | S5 interface at N1 with `ε`-dependent coefficients (the `d = 4 − 2ε` numerato...
+R.15a.3.E.h2y8c | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_sep | UVCatEarsSigmaCont.lean:505 | S5 interface at N1 with general `ε`-dependent coefficients (the `d = 4 − 2ε`...
+R.15a.3.E.h2y8b | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_eps | UVCatEarsSigmaCont.lean:536 | S5 interface at N1 with coefficients polynomial in `ε`
 R.15a.3.E.h2k2a | DISFact.Chain.cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:28 | CDR [N.U11] at `d` is CDR at `d = 3` with the `l_T²` part rescaled by `(d − 2...
 R.15a.3.E.h2k2a | DISFact.Chain.mapM_cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:41 | The same for a list of terms (`List.mapM`)
 R.15a.3.E.h2k2b | DISFact.Chain.elimNP_mul | UVCatEarsSplitR0.lean:51 | Elimination [N.U8] with polynomial coefficients is linear in the coefficient
