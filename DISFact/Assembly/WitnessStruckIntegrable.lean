@@ -33,8 +33,9 @@ theorem measurableSet_struckDisc (e Pm : ℝ) (PT : E2) : MeasurableSet (struckD
     unfold struckRel
     exact measurableSet_le (f := fun z : Momentum => ‖z.2 - (z.1 / Pm) • PT‖ ^ 2)
       (g := fun z : Momentum => 2 * e * (z.1 * (Pm - z.1)) / Pm) (by fun_prop) (by fun_prop)
-  exact (measurableSet_lt measurable_const measurable_fst).inter
-    ((measurableSet_lt measurable_fst measurable_const).inter h)
+  have h1 : MeasurableSet {z : Momentum | 0 < z.1} := measurableSet_lt measurable_const measurable_fst
+  have h2 : MeasurableSet {z : Momentum | z.1 < Pm} := measurableSet_lt measurable_fst measurable_const
+  exact h1.inter (h2.inter h)
 
 /-- **[P5.V.d2]** `P⁺_real − P⁺_on ≤ e` in the collinear region. -/
 theorem struckPlusReal_sub_le {e Pm : ℝ} {PT : E2} {z : Momentum} (hz : z ∈ struckDisc e Pm PT) :

@@ -23,7 +23,8 @@ variable {nf : ℕ} {Γ : CutGraph nf}
 noncomputable def struckPhi (t : Term Γ) (L : FullLoop Γ) (η : ℝ) (T x y : Fin Γ.g.nV)
     (a c l r : Fin Γ.g.nH) (N : Matrix (Fin 4) (Fin 4) ℂ) : ℂ :=
   disPrefactor Γ * ∑ ρL : Fin 4, ∑ ρR : Fin 4,
-    photonWeight 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i ρL ρR *
+    photonWeight 4 t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q
+          t.factorTerm.kin.i ρL ρR *
       ∑ σ : Assign Γ, struckOuter t L η T x y l r ρL ρR σ *
         (N (spinOf σ (Γ.g.pair c)) (spinOf σ a) * struckCol (colOf σ (Γ.g.pair c)) (colOf σ a))
 
@@ -166,6 +167,7 @@ theorem struckPhi_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf} 
     (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
     (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
     (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (hkin : t.kin = t'.kin)
+    (hlp : t.leadingPower = t'.leadingPower)
     (hi : ∀ h, t.ins h = 1) (hi' : ∀ h, t'.ins h = 1) (hb : t.blobMap = none)
     (hb' : t'.blobMap = none) (L : FullLoop (⟨G, s⟩ : CutGraph nf))
     (L' : FullLoop (⟨G, s'⟩ : CutGraph nf)) (η η' : ℝ)
@@ -219,7 +221,8 @@ theorem struckPhi_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf} 
     ⟨quarkLineMat_target _ _ _ (by exact hi) k, quarkLineMat_target _ _ _ (by exact hi') k⟩
   have ql := hq (h := l) (.inl (by have : G.vtx l = T := S.lT; rw [this]; exact S.kT))
   have qr := hq (h := r) (.inr (by have : G.vtx (G.pair r) = T := S.rT; rw [this]; exact S.kT))
-  simp only [struckPhi, hkin]
+  have hfk : t.factorTerm.kin = t'.factorTerm.kin := by simp only [Term.factorTerm, hkin, hlp]
+  simp only [struckPhi, hfk]
   have hd : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf) := rfl
   rw [hd]
   congr 1

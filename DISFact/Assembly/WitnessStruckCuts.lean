@@ -54,6 +54,9 @@ theorem struckMat_res (α β γ' : ℂ) (l : Fin 4 → ℂ) :
 
 /-! ### Line matrices -/
 
+/-- **[P5.V.d2]** The `γ` matrices of the evaluator's model. -/
+theorem d4_gamma : D4.γ = DiracModel4.γ := rfl
+
 /-- **[P5.V.d2]** An uncut quark line off the target without insertions and residue rule. -/
 theorem quarkLineMat_uncut (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.g.nH}
     (hi : ∀ h, t.ins h = 1) (k1 : Γ.g.kind (Γ.g.vtx h) ≠ .target)
@@ -62,7 +65,7 @@ theorem quarkLineMat_uncut (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin �
     quarkLineMat t L η h = (Chain.sideConj (Γ.side (Γ.g.vtx h)) Complex.I /
       Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (LC.dot (t.propMom h L) (t.propMom h L) : ℂ) η) •
         DiracModel4.γ (cvec (t.propMom h L)) := by
-  simp [quarkLineMat, hi, k1, k2, hc, hr, rules_γ]
+  simp [quarkLineMat, hi, k1, k2, hc, hr, d4_gamma]
 
 /-- **[P5.V.d2]** An uncut line with the rule `prop`. -/
 theorem quarkLineMat_prop (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.g.nH}
@@ -81,7 +84,7 @@ theorem quarkLineMat_num (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h g : Fin �
     quarkLineMat t L η h = (Chain.sideConj (Γ.side (Γ.g.vtx h)) Complex.I /
       Model.SM.feynmanDenom (Γ.side (Γ.g.vtx h)) (LC.dot (t.propMom h L) (t.propMom h L) : ℂ) η) •
         DiracModel4.γ (cvec (t.propMom g L)) := by
-  simp [quarkLineMat, hi, k1, k2, hc, hr, rules_γ]
+  simp [quarkLineMat, hi, k1, k2, hc, hr, d4_gamma]
 
 /-- **[P5.V.d2]** A cut quark line that leaves the left side along the flow. -/
 theorem quarkLineMat_cut (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.g.nH}
@@ -89,7 +92,7 @@ theorem quarkLineMat_cut (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.
     (k2 : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target) (hc : Canon.isCut Γ h = true)
     (hs : Γ.side (Γ.g.vtx h) = true) (hr : t.res h = none) :
     quarkLineMat t L η h = (1 : ℂ) • DiracModel4.γ (cvec (t.propMom h L)) := by
-  simp [quarkLineMat, hi, k1, k2, hc, hr, hs, rules_γ]
+  simp [quarkLineMat, hi, k1, k2, hc, hr, hs, d4_gamma]
 
 /-- **[P5.V.d2]** The same with the rule `cut`. -/
 theorem quarkLineMat_cutRes (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.g.nH}
@@ -139,10 +142,11 @@ theorem StruckGraph.off_target (S : StruckGraph Γ f T p q x y a b c g l r) :
   · rw [S.legs.Vq.vi, S.legs.Vq.kind]; simp
   · rw [S.legs.Vq.vo, S.legs.Vq.kind]; simp
 
+set_option maxHeartbeats 1600000 in
 /-- **[P5.V.d2] Real cut** (`p` left, `q` right): with `P = s + l` and `s² = l² = 0` on the lines, the insertion is
 `2 g_s² P²/((P²)² + η²) · l̸`, i.e. `2 g_s² l̸/P²` at `η → 0`: one power of `1/P²`. -/
 theorem struckInsertion_real (S : StruckGraph Γ f T p q x y a b c g l r) (t : Term Γ)
-    (L : FullLoop Γ) {η : ℝ} (hη : η ≠ 0) (hi : ∀ h, t.ins h = 1) (hr : ∀ h, t.res h = none)
+    (L : FullLoop Γ) (η : ℝ) (hi : ∀ h, t.ins h = 1) (hr : ∀ h, t.res h = none)
     (sx : Γ.side x = true) (sp : Γ.side p = true) (sq : Γ.side q = false) (sy : Γ.side y = false)
     (hac : t.propMom c L = t.propMom a L)
     (hP : cvec (t.propMom a L) = cvec (t.propMom b L) + cvec (t.propMom g L))
@@ -166,14 +170,8 @@ theorem struckInsertion_real (S : StruckGraph Γ f T p q x y a b c g l r) (t : T
   simp only [smul_smul, ite_true, Chain.sideConj_left, Chain.sideConj_right,
     Model.SM.feynmanDenom, Chain.i0Sign, Bool.false_eq_true, ite_false]
   congr 1
-  have hη' : (η : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hη
-  have hD : ((D : ℂ) ^ 2 + (η : ℂ) ^ 2) ≠ 0 := by
-    rw [← Complex.ofReal_pow, ← Complex.ofReal_pow, ← Complex.ofReal_add]
-    exact Complex.ofReal_ne_zero.mpr (by positivity)
   have hfac : ((D : ℂ) + η * Complex.I) * ((D : ℂ) - η * Complex.I) = (D : ℂ) ^ 2 + (η : ℂ) ^ 2 := by
     linear_combination (-(η : ℂ) ^ 2) * Complex.I_sq
-  have h1 : (D : ℂ) + η * Complex.I ≠ 0 := fun e => hD (by rw [← hfac, e, zero_mul])
-  have h2 : (D : ℂ) - η * Complex.I ≠ 0 := fun e => hD (by rw [← hfac, e, mul_zero])
   have hst : star (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) = -(Complex.I * ((4 * Real.pi : ℝ) : ℂ)) := by
     rw [star_mul', Complex.star_def, Complex.conj_I, Complex.conj_ofReal, neg_mul]
   have hsI : star Complex.I = -Complex.I := by rw [Complex.star_def, Complex.conj_I]
@@ -181,9 +179,13 @@ theorem struckInsertion_real (S : StruckGraph Γ f T p q x y a b c g l r) (t : T
   push_cast
   rw [show (D : ℂ) + -1 * η * Complex.I = D - η * Complex.I by ring,
     show (D : ℂ) + 1 * η * Complex.I = D + η * Complex.I by ring, ← hfac]
-  field_simp
-  linear_combination (32 * (Real.pi : ℂ) ^ 2 * (1 - Complex.I ^ 2)) * Complex.I_sq
+  generalize (D : ℂ) + η * Complex.I = X
+  generalize (D : ℂ) - η * Complex.I = Y
+  have h4 : Complex.I ^ 4 = 1 := Complex.I_pow_four
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (32 * (Real.pi : ℂ) ^ 2 * D * X⁻¹ * Y⁻¹) * h4
 
+set_option maxHeartbeats 1600000 in
 /-- **[P5.V.d2] Virtual cut, loop left** (`p`, `q` left) with the rules of [GE.E27s]: the insertion is
 `2i g_s²/((s² + iη)(l² + iη)) · l̸`. -/
 theorem struckInsertion_left (S : StruckGraph Γ f T p q x y a b c g l r) (t : Term Γ)
@@ -215,6 +217,7 @@ theorem struckInsertion_left (S : StruckGraph Γ f T p q x y a b c g l r) (t : T
   simp only [div_eq_mul_inv, mul_inv]
   linear_combination (32 * Complex.I * (Real.pi : ℂ) ^ 2 * D₁⁻¹ * D₂⁻¹) * h4
 
+set_option maxHeartbeats 1600000 in
 /-- **[P5.V.d2] Virtual cut, loop right** (`p`, `q` right) with the rules of [GE.E27s]: the insertion is
 `−2i g_s²/((s² − iη)(l² − iη)) · l̸`. -/
 theorem struckInsertion_right (S : StruckGraph Γ f T p q x y a b c g l r) (t : Term Γ)

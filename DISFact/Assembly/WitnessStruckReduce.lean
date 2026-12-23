@@ -246,6 +246,24 @@ noncomputable def disPrefactor (Γ : CutGraph nf) : ℂ :=
   1 / ((Nat.factorial Γ.g.nV : ℂ) * (Nat.factorial Γ.g.nH : ℂ)) * (1 / (4 * Real.pi : ℂ)) *
     (-1 : ℂ) ^ closedFermionLoops (Γ := Γ)
 
+/-- **[P5.V.d2]** [GE.E13] for a DIS term, with the target vertex found. -/
+theorem preIntegrand_dis {T : Fin Γ.g.nV} (t : Term Γ) (hpdf : t.kin.pdf = none)
+    (hvT : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) = some T)
+    (L : FullLoop Γ) (η : ℝ) :
+    preIntegrand t L η = disPrefactor Γ * ∑ ρL : Fin 4, ∑ ρR : Fin 4,
+      photonWeight 4 t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q
+          t.factorTerm.kin.i ρL ρR *
+        ∑ σ : Assign Γ, (∏ v, vertexFactor t.factorTerm σ L ρL ρR v) *
+          (∏ h ∈ univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges t.factorTerm),
+            lineFactor t.factorTerm σ L η h) *
+          (t.factorTerm.pairProj.map (pairFactor t.factorTerm σ L η)).prod *
+          targetFactor t σ L T := by
+  have hpdf' : t.factorTerm.kin.pdf = none := hpdf
+  unfold preIntegrand
+  dsimp only
+  rw [hpdf', hvT]
+  rfl
+
 set_option maxHeartbeats 1600000 in
 /-- **[P5.V.d2] `preIntegrand` of a struck-line graph**, for any cut, labelling, routing and residue rules: the sum
 over the labels of the insertion is done, and leaves [`struckMat`] between `x` and `y`. -/
@@ -256,7 +274,8 @@ theorem preIntegrand_struck {f : Fin nf} {T p q x y : Fin Γ.g.nV} {a b c g l r 
     (hgs : gluonScalar t.factorTerm L η (Γ.g.pair g) = gluonScalar t.factorTerm L η g) :
     (12 ^ 4 * 32 ^ 2) * preIntegrand t L η = disPrefactor Γ *
       ∑ ρL : Fin 4, ∑ ρR : Fin 4,
-        photonWeight 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i ρL ρR *
+        photonWeight 4 t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q
+          t.factorTerm.kin.i ρL ρR *
           ∑ σ : Assign Γ, struckOuter t L η T x y l r ρL ρR σ *
             (gluonScalar t.factorTerm L η g *
               Chain.sideConj (Γ.side p) (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
@@ -381,15 +400,7 @@ theorem preIntegrand_struck {f : Fin nf} {T p q x y : Fin Γ.g.nV} {a b c g l r 
       lineFactor_quarkRep hD u σ L η S.fr, hgl]
     simp only [List.map_nil, List.prod_nil, struckOuter, struckBody, ← hu]
     ring
-  have hpre : preIntegrand t L η = disPrefactor Γ * ∑ ρL : Fin 4, ∑ ρR : Fin 4,
-      photonWeight 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i ρL ρR *
-        ∑ σ : Assign Γ, (∏ v, vertexFactor u σ L ρL ρR v) *
-          (∏ h ∈ univ.filter (fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ h ∉ pairEdges u),
-            lineFactor u σ L η h) * (u.pairProj.map (pairFactor u σ L η)).prod *
-          targetFactor t σ L T := by
-    have hpdf' : t.factorTerm.kin.pdf = none := hpdf
-    simp only [preIntegrand, hpdf', hvT, disPrefactor]
-    rfl
+  have hpre := preIntegrand_dis t hpdf hvT L η
   rw [hpre, mul_left_comm]
   congr 1
   rw [Finset.mul_sum]

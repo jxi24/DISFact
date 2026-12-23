@@ -119,6 +119,7 @@ theorem tendsto_virtuality {D : ℝ} (hD : D ≠ 0) (z : ℝ) :
   have e : z * D / (D ^ 2 + (0 : ℝ) ^ 2) = z / D := by field_simp; ring
   rwa [e] at h'
 
+set_option maxHeartbeats 1600000 in
 /-- **[P5.V.d2] The real cut of the struck line in the evaluator.** `L` are the solved momenta; the hypotheses on
 the routing are: no free loop, as many solve loops as cut lines, invertible cut matrix, and that `b`, `g` are the
 cut lines (`hrep`), with positive minus components. -/
@@ -214,7 +215,7 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
       ((2 * (4 * Real.pi) ^ 2 * D / (D ^ 2 + η ^ 2) : ℝ) : ℂ) * Z / (12 ^ 4 * 32 ^ 2) := by
     intro η hη
     have h1 := preIntegrand_eq_struckPhi S hD t hpdf hpp hgn hξ L η (hgs η)
-    rw [struckInsertion_real S t.factorTerm L hη.ne' (by exact hins) (by exact hres) sx sp sq sy
+    rw [struckInsertion_real S t.factorTerm L η (by exact hins) (by exact hres) sx sp sq sy
       (by rw [hprop, hprop]; exact m4) (by rw [hprop, hprop, hprop]; exact cvec_of_add m1 m2 m3)
       (by rw [hprop]; exact hs2) (by rw [hprop]; exact hk2), struckPhi_smul, hphi, hprop, hprop] at h1
     rw [eq_div_iff (by norm_num), mul_comm]
