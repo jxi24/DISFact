@@ -1,0 +1,90 @@
+# [P4.h10.a], [P4.h10.b]: region terms at k = 2, current list and Lean form
+
+Replaces the DIS side of the tables in `design-p4-k2.md` §2, §3 (written before Q-TLEG and B107).
+Labels: **[S]** script, **[P]** paper argument, **[L]** Lean. Rules: `IsDIS` with `no_target_leg` [G.20c], regions with [RG.5b].
+
+**Summary**
+1. [S] 154 kept graphs, 42 with a region, 58 region terms. Up to conjugations: 13 graph classes, 19 region terms.
+2. [S] 34 of the 42 graphs have two `qqg` vertices, 4 have `ctCurrent`, 4 have `ctQuark`. No `ggg`, `gggg`, ghost, `ctGluon`, `ctGhost`.
+3. [S] Every `C⁰⊗f²` term has exactly one PDF graph of equal content. No partner is missing.
+4. Zero: tadpoles (colour), virtual struck-line self-energy (scaleless). Nothing else in the list is zero.
+5. The support zeros, the lightlike pair, and `f^{abb} = 0` need no lemma any more (section 3).
+6. The gluon-target classes are outside the evaluator's scope on both sides (B94 item 7).
+
+Commands: `python3 scripts/p4_k2_classify.py --rg5b` (counts), `python3 scripts/p4_k2_class_list.py` (the list, edge by edge).
+
+## 1. The classes [S]
+
+`c`, `c'` = left, right current; `x`, `y` = `qqg` vertices; words follow the quark line. "n" = number of graphs (sides, flow, and for the tadpole
+equal or different flavours). `A` omits the target `T`.
+
+| Shape (Lean) | quark line | gluons | n | regions `A` | terms |
+|---|---|---|---|---|---|
+| `ladder` | `T x c c' y T` | `x y`, cut | 2 | `∅`, `x`, `y`, `xy` | 8 |
+| `outer m m` (vertex) | `T x c y c' T` | `x y`, `y` on the side of `x` | 4 | `∅`, `x` | 8 |
+| `outer m (!m)` (real interference) | same | `x y`, cut | 4 | `∅`, `x` | 8 |
+| `struck none` (real) | `T c x y c' T` | `x y`, cut | 2 | `∅` | 2 |
+| `struck (some b)` (virtual) | same | `x y` on side `b` | 4 | `∅` | 4 |
+| `wilson (some b)` (two K gluons, same side) | same | both end at `T` | 4 | `∅` | 4 |
+| `wilson none` (one K gluon per side) | same | both end at `T` | 2 | `∅` | 2 |
+| `tadpole m` | `T x c' T`, loop `c y` | `x y` | 4 + 4 | `∅` | 8 |
+| `gluonLadder` | loop `x c c' y` | both end at `T` | 2 | `∅`, `xy` | 4 |
+| `gluonBox` | loop `x c y c'` | both end at `T` | 2 | `∅` | 2 |
+| `ctCurrentLeft/Right`, `anti…` | triangle | — | 4 | `∅` | 4 |
+| `ctStruck` | `T c ctQuark c' T` | — | 4 | `∅` | 4 |
+| **sum** | | | **42** | | **58** |
+
+## 2. Value and partner
+
+| Term | order | scope | value | partner |
+|---|---|---|---|---|
+| `ladder`, `A = xy` | C⁰⊗f² | E24 | nonzero | PDF ladder [S] |
+| `ladder`, `A = x` or `y` | C⁰⊗f² | E24 | nonzero | PDF: `x` + one `eikonalG`, cut gluon [S] |
+| `outer`, `A = x` | C⁰⊗f² | E24 | nonzero | PDF: `x` + one `eikonalG` [S] |
+| `wilson`, `A = ∅` | C⁰⊗f² | E24 | nonzero | PDF: two `eikonalG` [S] |
+| `gluonLadder`, `A = xy` | C⁰⊗f² | none | 0 by scope | PDF: gluon pair to quark, also out of scope (B94-7) |
+| `ladder`, `outer`, `struck none`, `A = ∅` | C¹⊗f⁰ | E24 | nonzero | same graph in the partonic sum [G.37.E35] |
+| `ctCurrent`, `ctStruck` | C¹⊗f⁰ | E24 | nonzero (`ctStruck`: `−½δ₂` × Born, B94-2) | same partonic graph |
+| `struck (some b)` | C¹⊗f⁰ | E24 | **0**, scaleless [GE.E27b] ([P4.h10.b.1]) | same, 0 |
+| `tadpole` | C¹⊗f⁰ | none | **0**, `tr Tᵃ = 0`; in the evaluator by scope ([P4.h10.b.4]) | same, 0 |
+| `gluonLadder`, `gluonBox`, `A = ∅` | C¹⊗f⁰ | none | 0 by scope | partonic gluon channel, also out of scope (B94-7) |
+
+Counts [S]: C⁰⊗f² 22 terms (ladder 6, outer 8, wilson 6, gluon pair 2), C¹⊗f⁰ 36, together 58. The 24 C⁰⊗f² terms of
+`design-target-legs.md` included the 2 removed by [RG.5b] (B107).
+
+## 3. Zeros of `design-p4-k2.md` §2 that are no longer needed
+
+| Zero | Now |
+|---|---|
+| support (30 terms) | not regions, [RG.5b] |
+| lone vertex between two cut lines and a K gluon | not a region, [RG.5b] (`x` with both quark lines cut) |
+| lightlike pair (B76) | was on a target leg, excluded by [G.20c] |
+| `f^{abb} = 0`: `ggg`, ghost tadpoles | [RG.5a]: a tadpole on a hard line separates off a part without photon ([P4.h10.a.c3], [P4.h10.a.c4]) |
+| self-energy on the cut line | needed: [P4.h10.b.1] |
+| `tr Tᵃ = 0` | needed: `tadpole`. [RG.5a] does not exclude it, because the loop contains a photon vertex |
+
+## 4. Lean form
+
+No enumeration of labelled graphs. A graph with vertices `T, c, c', x, y` is fixed up to relabelling by its *skeleton* `(n, J, s)`: the next vertex
+along the quark flow, whether the two gluon ends are joined, and the sides ([P4.h10.a.m4], from the general matching lemma [P4.h10.a.m1]).
+
+| Step | ID | Content |
+|---|---|---|
+| vertices | [P4.h10.a.c5] | target, two currents, two `qqg`; or one `ctCurrent` / `ctQuark` of order 1 |
+| skeleton | [P4.h10.a.c6] | exists; quark flow injective, flavour conserved |
+| restrictions | [P4.h10.a.c9] | from [G.20c], [RG.5a], [RG.5b], `photon_reach`, `target_cut`, `target_one_quark`, `H_connected`, `attach_not_cut` |
+| finite check | [P4.h10.a.m18] | 209 injective flows × 8 choices of `J`, `s` leave the shapes (`decide +kernel` on `Fin 5` data) |
+| `ctQuark` | [P4.h10.a.2] | `ctStruck` |
+| regions | [P4.h10.a.3] | `A(R)` is in the list `contents` of section 1 |
+| result | [P4.h10.a] | `orderTwo_classification`: labelling class, numbering `V` of the vertices, content of `R` |
+
+| zeros | [P4.h10.b.1], [P4.h10.b.4], [P4.h10.b.5] | virtual self-energy; tadpoles; gluon targets (scope only). The last two from [P4.h10.b.2]: a vertex no quark line from the target reaches |
+| for consumers | [P4.h10] | `sum_regionTerm_two_eq_zero_or`: region sum 0, or `Γ` in a live class |
+| converse | [P4.h10.a.s2] | the shapes are in `disGraphs nf 2` (`ctStruck`: open) |
+
+Open: `ctStruck` in `disGraphs nf 2`, disjointness of the labelling classes, and the resulting sum over classes (the analogue of
+`sum_regionTermValue_one_eq_adjacent`); that the listed contents are regions (needed to evaluate the sums over `R`).
+
+The consumer (as `sum_regionTermValue_one_eq_adjacent` at k = 1) gets the class of `Γ` and can drop the zero classes. All zeros are
+for the evaluated region terms, without the PDF counterterm of `regionTermValue`, which cancels in the sum over graphs [P4.d1.2].
+Graphs without a region have an empty region sum.
