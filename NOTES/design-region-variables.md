@@ -148,3 +148,78 @@ Counts by `grep` on this branch (files/lines), estimates are rough.
 | (A-full) | 12–20, plus 5–10 for #167 | same, and P4 at k = 2 |
 | (B) | 3–5 struck; vertex unknown | vertex subtraction not found |
 | (C) | not estimated | changes H4/H5; fails as it stands |
+
+## 7. Checks before the change, and the definitions of (A-4d) (branch `claude-b99-a4d`, 2026-12-22)
+
+### 7.1 Check 1: the dim-reg identity at `k_T ≠ 0` holds
+**`C_{T,x}V`** [P]. Up to factors, with `k⁺ > 0`, `n = 2 − 2ε`:
+`I = ∫dl⁺dl⁻dⁿl_T (k⁺ − l⁺)/[(l² + i0)((k−l)² + i0)(−l⁺ + i0)]`. Write the two quadratic propagators with parameters `ρ(1−x)`, `ρx`:
+1. The `l_T` integral at fixed `l^±` gives `ρ^{−n/2} e^{−iρx(1−x)k_T²}`: this is the only place where `k_T` enters.
+2. The `l⁺` integral at fixed `l⁻` gives, times `e^{2iρxk⁺(k⁻−l⁻)}`, two terms: `−2πi k⁺ θ(l⁻ − xk⁻)` (pole `l⁺ = 0`) and `π δ(l⁻ − xk⁻)/ρ`.
+3. The `l⁻` integral of the first is `−(π/(ρx)) e^{iρx(1−x)k²}`, of the second `(π/ρ) e^{iρx(1−x)k²}`. Sum: `−(π/ρ) ((1−x)/x) e^{iρx(1−x)k²}`.
+4. This is the integrand of the `l⁺` order. Result: `Γ(ε) B(−ε, 2−ε) (−k² − i0)^{−ε}` up to the common factor: `k_T` appears only in `k²`, for either sign of `k²`.
+- **Continuation.** `x → 0` needs `ε < 0` and `ρ → 0`, `l⁻ → ∞` need `ε > 0`. With an extra `x^δ`, `δ > ε > 0`, everything converges absolutely (after `ρ → −iρ`), so
+  Fubini applies; both sides are meromorphic in `(ε, δ)` and regular at `δ = 0`, `0 < |ε| < 1`.
+- **Zero modes and arcs.** The `δ` term is spread over `k⁻ < l⁻ < 0` by the `x` integral and is part of the pointwise value there. It
+  collapses to `δ(l⁻)` only at `k⁻ = 0`, a null set. Three denominators against numerator degree 1: no arc.
+- **Numerically** [S] `scripts/b99_dimreg_order.py` (residues at fixed `(l⁻, l_T)`, then `l_T` in polar coordinates, no Feynman parameters):
+  18 points, `k_T = 0, 0.36, 1.5`, two `k⁻`, `ε = −0.3, −0.45, −0.6`, all `k² < 0`: largest relative difference 4e-9, stable under refinement.
+
+**`T₀C_xV` and the virtual cuts of `T₀S`** [P]: they contain only `k̂` and `P̂`, so no `k_T`. `T₀C_xV` at fixed `l⁻` is `∝ θ(l⁻)/(l_T²(l_T² + 2k̂⁺l⁻))`;
+its `l_T` integral is `∝ (l⁻)^{−1−ε}`, whose `l⁻` integral is scaleless: `0`, as in the `l⁺` order. `T₀S` (`P̂² = 0`) is `∝ 1/l_T²` at fixed
+`0 < l⁻ < q⁻`: `0` in both orders. For `Γ` the struck virtual cut has `P² = 0` and is `∝ 1/(l_T − yk_T)²`: `0` after a shift.
+
+### 7.2 Check 2: the rule and the failure are those of the Lean definitions — by a second transliteration, **not** by a Lean proof
+`scripts/b99_lean_rules.py` copies the definitions one by one (tree, chords, routing, `solveLoops`, `approxTerm`, `struckSE`, `hardCut`, `cutJac`,
+`hardMap`, line and vertex factors, [LF.27a] residues), each with its line number, on graphs given as data. Against `b99_options_check.py` [S]:
+- current rule: 143 nonzero points, new rule: 172, over struck/vertex/rung, all cuts, `Γ`, `T₀`, `C`, `T₀C`: one common constant (−1), largest
+  relative difference 3e-8 and 1e-13.
+- One difference: where the numerator has degree `n − 1`, [LF.27a] keeps an arc constant for one side of the cut that the older script drops.
+  It does not depend on `l_T` and `F₀` of the `uvSub` ray removes it; for these the comparison is of differences in `l_T`.
+- The failure is confirmed: `T₀` of the struck graph at `l⁺ = l_T²/(2yq⁻)` has real part `∼ −1.03/l_T⁴`, virtual part only that constant.
+- New: labellings whose chord is the loop quark, not the gluon. In the new variables the final-state collinear cancellation holds there too.
+- Not covered: the `P^ρP^ρ'` part of the photon weight, general blobs, colour, counterterm graphs. The matrix sums of `termEval` were not reduced in Lean.
+
+**Infrared scan for all labellings** [S] `scripts/b99_label_scan.py`: `Γ` and all region terms, sum over cuts, 378 directions for each chord choice, `λ ≥ 1e-2`,
+no `uvSub`, UV corners not scanned. Control: the real cut alone is flagged in every case.
+- Clean: struck, vertex, rung with the gluon as chord; struck and rung with a loop quark as chord.
+- Vertex with the hard cut quark as chord (12 of 24 vertex orders): 2 directions flagged at the soft-gluon point `l → 0`. Followed to `λ = 1e-5`, the weighted sum
+  falls (like `λ^{1/2}` or `λ`), so no divergence, but `C_xR + Γ` cancels badly there. Cause: B94 item 4, not the variables. In this labelling `hardCut` puts the collinear
+  gluon on shell instead of the hard quark; `C_xR` then differs from its value in the other labelling at the same momenta (ratio 0.42 at one hard point).
+- So the pointwise accuracy asked by H4/H5 should be checked at `k = 2` only after B94 item 4 (A) (quark lines first in the routing), which removes this labelling.
+
+### 7.3 Definitions
+The loop choice (`solveLoops`, `cutMat`, `FreeLoop`, `virtFree`, `hardCut`, `targetLoop`) is unchanged. Only which light-front component is given and
+which is solved for changes. IDs `[GE.E15m1–6]` are new.
+
+| Definition | Old | New |
+|---|---|---|
+| coordinates `ℓ j` (type, measure unchanged) | `(ℓ⁺, ℓ_T)` | `(ℓ⁻, ℓ_T)` for 4-d DIS integrands; `(ℓ⁺, ℓ_T)` in [GE.15] |
+| [GE.E15m1] `freePartMinus` | `(ℓ⁺, m or 0, ℓ_T)` | `(m or 0, ℓ⁻, ℓ_T)`, `m` the free plus components |
+| [GE.E15m2] `cutTargetPlus` | `p⁻ = (p_T² − c²l_reg²)/(2p⁺)` | `p⁺ = (p_T² − c²l_reg²)/(2p⁻)` |
+| [GE.E15m3] `cutSolvePlus` | `A⁻¹(p⁻_on − p⁻_free)` | `A⁻¹(p⁺_on − p⁺_free)`; the row of the hard cut line is set to `0` (its loop's plus component is `k̂⁺`) |
+| [GE.E15m4] `assembleMinusD` | [GE.E14c] | the solved plus components inserted |
+| [GE.E15m5] `cutJacMinus` | `∏ π θ(p⁺)/p⁺ /abs(det A)` | `∏ π θ(p⁻)/p⁻ /abs(det A)`, without the hard cut line, as before |
+| [GE.E15m6] `hardMapMinus` | `k̂⁺`, `abs(a) π θ(p̂⁻) abs(∂k⁻/∂ℓ⁺)/(abs(α) abs(p̂⁻))` | same `k̂⁺`, `abs(a) π θ(p̂⁻)/(abs(α) abs(p̂⁻))`: `k⁻` is the coordinate |
+| [GE.E15] `termEvalAt` | in `(ℓ⁺, ℓ_T)`, kept as [GE.E15p] `termEvalPlusAt` | `(2π)^{−4L} · cutJacMinus · [LF.27a]` over the free plus components at `hardMapMinus` |
+| [GE.E30b] `uvBarPoint` (so [GE.E30a]) | `cutJac`, `hardMap` | `cutJacMinus`, `hardMapMinus`, at fixed `ℓ_u⁻` |
+| [GE.E30], [GE.14], [GE.14r], [R.15a.d1a], [R.15a.d1r] | | bodies unchanged; they read the new values, `(ℓ u).1 = ℓ_u⁻` |
+| [RG.12.d1] `lineLF`, so [RG.12] | `k⁻ = k_T²/(2k⁺)` | the line's `k⁻` is the combination of the coordinates `ℓ⁻` |
+
+- **Cut matrix.** `p_i^± = Σ_j c_ij ℓ_j^± + …` with the same integers for both components, so `A` is the same. `hardCut` asks that no other cut line
+  contains loop `k`, so the other solved plus components do not depend on the row that is set to `0`.
+- **Two loops, one cut.** The free plus component `m` is fixed first, then the cut line's plus component is solved, inside the [LF.27a] integral, as now.
+- **Damping.** Same operator [LF.27a], `(1 − iεm)⁻¹`. With at least two more denominators than the numerator degree the side is irrelevant; otherwise it changes the
+  value by a constant in `l_T`, removed by `F₀`. Not a convention question: no subtracted value depends on it.
+- **K-gluon.** `1/(n·l) = 1/l⁺` is now a function of the integration variable. In `C_x`, `T₀C_x` the hard chain is `K̂ l̸ (K̂ − l̂)` with `K̂ = q⁻γ⁺`;
+  since `γ⁺γ⁺ = γ⁺γ_Tγ⁺ = 0`, only terms with a factor `l⁺` are left, so there is no pole at `l⁺ = 0`.
+- **Target-leg loops** (Q-G3) that no cut fixes are integrated by Lebesgue over `k⁺`. None occurs in the orderings above.
+  With more target legs than cuts, H3 bounds the inner integral at fixed `(k⁻, k_T)`: `abs(k⁺) ≤ P⁺` (`leg_support`), growth at most `abs(k⁺/P⁺)^{η−1}`, `η > 0`
+  (`decay`) [P]. The small-`k⁺` problem of the outer integral (B15 list) is the same as before. The `η → 0⁺` limit there was not worked out.
+
+### 7.4 Direct rule or pullback along `k⁻ = k_T²/(2(k⁺+q⁺)) − q⁻`, `l⁻ = l_T²/(2l⁺)`? Decision: direct
+- Pullback: nothing to redo at `k ≤ 1`, and it is a change of variables common to all cuts, so the pointwise cancellations survive at `k = 2`. But the map needs
+  to know which chord is `k`, its sign and its `q`, i.e. the routing; `ℓ` would again not be a momentum component; the lead's text says `(ℓ⁻, ℓ_T)`.
+- Direct: the bridge [R.15c.1.h85] `termEvalDAt … 0 = termEvalAt` is no longer true pointwise. It stays true for `termEvalPlusAt`, so the `k ≤ 1` proofs keep
+  their integrand and need one new fact, for Born terms only: `∫ termEvalPlusAt = ∫ termEvalAt` with integrability. That is the substitution `p⁻ = p_T²/(2p⁺)`:
+  `dp⁺/p⁺ = dp⁻/p⁻` on `p⁺ > 0` for the exact term, `abs(∂k⁻/∂k⁺) dk⁺ = dk⁻` on `p⁺ ≠ 0` for the region term.
