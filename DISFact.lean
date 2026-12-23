@@ -189,7 +189,10 @@ import DISFact.Assembly.WitnessQuarkCuts
 import DISFact.Assembly.WitnessQuarkTargetLeg
 import DISFact.Assembly.WitnessQuarkLoop
 import DISFact.Assembly.WitnessQuarkOrder
+import DISFact.Assembly.WitnessStruckAmp
+import DISFact.Assembly.WitnessStruckApprox
 import DISFact.Assembly.WitnessStruckCancel
+import DISFact.Assembly.WitnessStruckCoord
 import DISFact.Assembly.WitnessStruckCore
 import DISFact.Assembly.WitnessStruckCuts
 import DISFact.Assembly.WitnessStruckIntegrable
@@ -204,6 +207,7 @@ import DISFact.Assembly.WitnessStruckRegion
 import DISFact.Assembly.WitnessStruckRouting
 import DISFact.Assembly.WitnessStruckRules
 import DISFact.Assembly.WitnessStruckTarget
+import DISFact.Assembly.WitnessStruckTargetCancel
 import DISFact.Assembly.WitnessStruckTargetReal
 import DISFact.Assembly.WitnessStruckVirtual
 import DISFact.Assembly.WitnessTadpole
