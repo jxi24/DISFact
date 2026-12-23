@@ -21,6 +21,7 @@ import DISFact.Assembly.PartnerIdentityProjectedHi
 import DISFact.Assembly.PartnerIdentityValues
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
+import DISFact.Assembly.VertexClass
 import DISFact.Subtraction.Remainder
 import DISFact.Regions.TargetTop
 
@@ -985,6 +986,33 @@ theorem remainderUVValueD_eq_zero_of_lowOrder (D : DimReg) (ct : CounterTerms th
     omega
   exact remainderUVValueD_eq_zero_of_uvSubsOf_nil D ct T i x Q μr hc
     fun R _ => uvSubsOf_eq_nil_of_lowOrder hk hΓ R
+
+/-- **[R.15a.3.p2.v17] (V5) The zero lemma at `k = 2`:** a `Keep` graph in `disGraphs nf 2`
+outside the struck-line class and outside the 8 classes of [R.15a.3.p2.v16] has UV value `0`:
+a `ctGluon`/`ctGhost` graph by [R.15a.3.p2h.h4] and [R.15a.3.p2l], a graph without counterterm
+vertex and `uvSub` entry by [R.15a.3.p3.h1]. -/
+theorem remainderUVValueD_eq_zero_of_not_vertexClass (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (hΓ : Γ ∈ disGraphs th.nf 2) (hkeep : Keep Γ)
+    (hns : ¬ StruckClass Γ)
+    (hnot : ¬ ∃ f, (Γ ∈ CtGraphs.labellings (CtGraphs.vertexLeft f) ∨
+        Γ ∈ CtGraphs.labellings (CtGraphs.antiVertexLeft f) ∨
+        Γ ∈ CtGraphs.labellings (CtGraphs.vertexRight f) ∨
+        Γ ∈ CtGraphs.labellings (CtGraphs.antiVertexRight f)) ∨
+      (Γ ∈ CtGraphs.labellings (CtGraphs.ctCurrentLeft f) ∨
+        Γ ∈ CtGraphs.labellings (CtGraphs.ctCurrentRight f) ∨
+        Γ ∈ CtGraphs.labellings (CtGraphs.antiCtCurrentLeft f) ∨
+        Γ ∈ CtGraphs.labellings (CtGraphs.antiCtCurrentRight f)))
+    (i : StructFn) (x Q μr : ℝ) :
+    remainderUVValueD radialDimReg th ct T Γ i x Q μr = 0 := by
+  rcases vertexClass_cases hΓ hkeep hns with h | ⟨v, hv⟩ | ⟨hc, hu⟩
+  · exact absurd h hnot
+  · have hc : GE.hasCt (Γ := Γ) = true := List.any_eq_true.mpr ⟨v, List.mem_finRange v, by
+      rcases hv with h | h <;> simp [h, VertexKind.ctOrder]⟩
+    funext ε
+    have h0 := CtGraphs.evalD_disExpr_and_regions_of_ctGluon_or_ctGhost ct T i x Q μr ε v 1 hv
+    rw [remainderUVValueD_ct_eq ct T hc i x Q μr ε, regionValueD, h0.1, h0.2]
+    simp
+  · exact remainderUVValueD_eq_zero_of_uvSubsOf_nil radialDimReg ct T i x Q μr hc hu
 
 /-- **[R.15a.3.p2] (TODO) Each vertex `uvSub` cancels its `ctCurrent` graph in the limit**
 (B95 (A) and Q-TLEG, project lead 2026-12-22): for the hypotheses of [R.15a] and all large
