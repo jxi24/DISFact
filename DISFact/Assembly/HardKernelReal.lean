@@ -16,7 +16,7 @@ The four order-two DIS graphs with two cut lines and an open quark chain from th
 
 namespace DISFact.HardKernelReal
 
-open Complex _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs
+open Complex _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs _root_.DISFact.OrderTwo
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
@@ -71,7 +71,7 @@ theorem lineColor_quark {f : Fin nf} (σ : Assign Γ) {h : Fin Γ.g.nH}
   split
   · rfl
   · rfl
-  all_goals rename_i e; rw [e] at hk; simp at hk
+  all_goals rename_i e; exact absurd hk (by simp [e])
 
 /-- **[P4.h13.d2]** The colour `δ` of a gluon line. -/
 theorem lineColor_gluon (σ : Assign Γ) {h : Fin Γ.g.nH} (hk : Γ.g.field h = .gluon) :
@@ -128,9 +128,19 @@ theorem graph_eq (f f' : Fin nf) :
       ![.quark f, .antiquark f, .quark f, .antiquark f, .quark f, .antiquark f, .quark f,
         .antiquark f, .gluon, .quark f, .antiquark f, .gluon] := by
     funext h; fin_cases h <;> rfl
-  have hK : skelKind (fun _ => f) = ![.target, .current f, .current f, .qqg f, .qqg f] := rfl
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [OrderTwoShape.graph, repGraph, repVtx, hF, hK, Option.getD_none]
+  have key : ∀ (p : Fin 12 → Fin 12) (hp : ∀ h, p (p h) = h) (sx sy : Bool),
+      repGraph p hp ![.quark f, .antiquark f] (fun _ => f) false sx sy = realG f p hp sx sy :=
+    fun p hp sx sy => congrArg (fun F : Fin 12 → FieldKind nf => ({
+      g :=
+        { nV := 5
+          nH := 12
+          vtx := ![0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4]
+          kind := ![.target, .current f, .current f, .qqg f, .qqg f]
+          pair := p
+          pair_invol := hp
+          field := F }
+      side := ![true, true, false, sx, sy] } : CutGraph nf)) hF
+  exact ⟨key _ _ _ _, key _ _ _ _, key _ _ _ _, key _ _ _ _⟩
 
 /-! ### Colour -/
 

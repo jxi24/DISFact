@@ -17,7 +17,7 @@ The sum of the first column is [G.37.R0] at `1 − y`, `8 N(1−y, z)/(y (1−z)
 
 namespace DISFact.HardKernelReal
 
-open Complex _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs
+open Complex _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs _root_.DISFact.OrderTwo
 
 variable {nf : ℕ}
 
@@ -69,11 +69,12 @@ theorem numerator_ladder (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
       ((photonSplit (4 - 2 * ε) (momentum 1) kin.q kin.Q kin.i).1 * (8 * (ε - 1) ^ 2 * (1 - z) / y) +
         (photonSplit (4 - 2 * ε) (momentum 1) kin.q kin.Q kin.i).2 * (4 * (1 - ε) * (1 - y) * Q ^ 2 / z)) := by
   set t := Term.base kin R with ht
+  have hkin : t.kin = kin := rfl
   have hins : ∀ h, t.ins h = 1 := fun _ => rfl
   have hres : ∀ h, t.res h = none := fun _ => rfl
   have hoc : openChain t = some [(0 : Fin 12), (6 : Fin 12), (2 : Fin 12), (4 : Fin 12), (9 : Fin 12)] := by
     simp (config := {decide := true}) [ht, openChain, Term.base, hList, walkQuark, nextQuark,
-      findField, List.finRange_succ, hpdf]
+      findField, List.finRange_succ, List.find?, List.filter, hpdf]
   have hgr : gluonReps (Γ := ladderG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := ladderG f) = 0 := by
@@ -97,7 +98,9 @@ theorem numerator_ladder (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
   replace hL : Lead (chainLineD t H 0 .metric [(0 : Fin 12), (6 : Fin 12), (2 : Fin 12), (4 : Fin 12), (9 : Fin 12)]
       [((8 : Fin 12), (-1, .label, .label))]) C [.idx 8, .vec (cvec r), .idx 12, .vec (cvec k), .idx 12, .vec (cvec r), .idx 8] := by
     convert hL using 1
-    rw [hC]
+    swap
+    · rfl
+    rw [hC, hkin]
     simp only [feynmanDenom_zero]
     simp [Chain.sideConj]
     ring_nf
@@ -142,7 +145,7 @@ theorem numerator_ladder (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
     smul_eq_mul, trace4, g_cvec, momentum_sq, dot_symm k r, dot_symm K r, dot_symm K k,
     dot_symm r (momentum 1), dot_symm k (momentum 1), dot_symm K (momentum 1), hk.kk, hk.pk, hk.pr,
     hk.pK, hk.rr, hk.rk, hk.rK, hk.KK, hk.kK]
-  rw [hC]
+  rw [hC, hkin]
   simp only [realPre, hk.rr, hk.KK]
   push_cast
   field_simp
@@ -158,11 +161,12 @@ theorem numerator_outerLeft (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
       ((photonSplit (4 - 2 * ε) (momentum 1) kin.q kin.Q kin.i).1 * (-8 * (ε - 1) * (ε * y * z - ε * y + y * z - z) / (y * (z - 1))) +
         (photonSplit (4 - 2 * ε) (momentum 1) kin.q kin.Q kin.i).2 * (0)) := by
   set t := Term.base kin R with ht
+  have hkin : t.kin = kin := rfl
   have hins : ∀ h, t.ins h = 1 := fun _ => rfl
   have hres : ∀ h, t.res h = none := fun _ => rfl
   have hoc : openChain t = some [(0 : Fin 12), (6 : Fin 12), (2 : Fin 12), (9 : Fin 12), (4 : Fin 12)] := by
     simp (config := {decide := true}) [ht, openChain, Term.base, hList, walkQuark, nextQuark,
-      findField, List.finRange_succ, hpdf]
+      findField, List.finRange_succ, List.find?, List.filter, hpdf]
   have hgr : gluonReps (Γ := outerLeftG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := outerLeftG f) = 0 := by
@@ -186,7 +190,9 @@ theorem numerator_outerLeft (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
   replace hL : Lead (chainLineD t H 0 .metric [(0 : Fin 12), (6 : Fin 12), (2 : Fin 12), (9 : Fin 12), (4 : Fin 12)]
       [((8 : Fin 12), (-1, .label, .label))]) C [.idx 12, .vec (cvec K), .idx 8, .vec (cvec k), .idx 12, .vec (cvec r), .idx 8] := by
     convert hL using 1
-    rw [hC]
+    swap
+    · rfl
+    rw [hC, hkin]
     simp only [feynmanDenom_zero]
     simp [Chain.sideConj]
     ring_nf
@@ -229,7 +235,7 @@ theorem numerator_outerLeft (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
     smul_eq_mul, trace4, g_cvec, momentum_sq, dot_symm k r, dot_symm K r, dot_symm K k,
     dot_symm r (momentum 1), dot_symm k (momentum 1), dot_symm K (momentum 1), hk.kk, hk.pk, hk.pr,
     hk.pK, hk.rr, hk.rk, hk.rK, hk.KK, hk.kK]
-  rw [hC]
+  rw [hC, hkin]
   simp only [realPre, hk.rr, hk.KK]
   push_cast
   field_simp
@@ -245,11 +251,12 @@ theorem numerator_outerRight (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
       ((photonSplit (4 - 2 * ε) (momentum 1) kin.q kin.Q kin.i).1 * (-8 * (ε - 1) * (ε * y * z - ε * y + y * z - z) / (y * (z - 1))) +
         (photonSplit (4 - 2 * ε) (momentum 1) kin.q kin.Q kin.i).2 * (0)) := by
   set t := Term.base kin R with ht
+  have hkin : t.kin = kin := rfl
   have hins : ∀ h, t.ins h = 1 := fun _ => rfl
   have hres : ∀ h, t.res h = none := fun _ => rfl
   have hoc : openChain t = some [(0 : Fin 12), (2 : Fin 12), (9 : Fin 12), (4 : Fin 12), (6 : Fin 12)] := by
     simp (config := {decide := true}) [ht, openChain, Term.base, hList, walkQuark, nextQuark,
-      findField, List.finRange_succ, hpdf]
+      findField, List.finRange_succ, List.find?, List.filter, hpdf]
   have hgr : gluonReps (Γ := outerRightG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := outerRightG f) = 0 := by
@@ -273,7 +280,9 @@ theorem numerator_outerRight (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
   replace hL : Lead (chainLineD t H 0 .metric [(0 : Fin 12), (2 : Fin 12), (9 : Fin 12), (4 : Fin 12), (6 : Fin 12)]
       [((8 : Fin 12), (-1, .label, .label))]) C [.idx 8, .vec (cvec r), .idx 12, .vec (cvec k), .idx 8, .vec (cvec K), .idx 12] := by
     convert hL using 1
-    rw [hC]
+    swap
+    · rfl
+    rw [hC, hkin]
     simp only [feynmanDenom_zero]
     simp [Chain.sideConj]
     ring_nf
@@ -316,7 +325,7 @@ theorem numerator_outerRight (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
     smul_eq_mul, trace4, g_cvec, momentum_sq, dot_symm k r, dot_symm K r, dot_symm K k,
     dot_symm r (momentum 1), dot_symm k (momentum 1), dot_symm K (momentum 1), hk.kk, hk.pk, hk.pr,
     hk.pK, hk.rr, hk.rk, hk.rK, hk.KK, hk.kK]
-  rw [hC]
+  rw [hC, hkin]
   simp only [realPre, hk.rr, hk.KK]
   push_cast
   field_simp
@@ -332,11 +341,12 @@ theorem numerator_struck (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
       ((photonSplit (4 - 2 * ε) (momentum 1) kin.q kin.Q kin.i).1 * (-8 * y * (ε - 1) ^ 2 / (z - 1)) +
         (photonSplit (4 - 2 * ε) (momentum 1) kin.q kin.Q kin.i).2 * (0)) := by
   set t := Term.base kin R with ht
+  have hkin : t.kin = kin := rfl
   have hins : ∀ h, t.ins h = 1 := fun _ => rfl
   have hres : ∀ h, t.res h = none := fun _ => rfl
   have hoc : openChain t = some [(0 : Fin 12), (2 : Fin 12), (6 : Fin 12), (9 : Fin 12), (4 : Fin 12)] := by
     simp (config := {decide := true}) [ht, openChain, Term.base, hList, walkQuark, nextQuark,
-      findField, List.finRange_succ, hpdf]
+      findField, List.finRange_succ, List.find?, List.filter, hpdf]
   have hgr : gluonReps (Γ := struckG f) = [(8 : Fin 12)] := by
     simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   have hcl : closedFermionLoops (Γ := struckG f) = 0 := by
@@ -360,7 +370,9 @@ theorem numerator_struck (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
   replace hL : Lead (chainLineD t H 0 .metric [(0 : Fin 12), (2 : Fin 12), (6 : Fin 12), (9 : Fin 12), (4 : Fin 12)]
       [((8 : Fin 12), (-1, .label, .label))]) C [.idx 12, .vec (cvec K), .idx 8, .vec (cvec k), .idx 8, .vec (cvec K), .idx 12] := by
     convert hL using 1
-    rw [hC]
+    swap
+    · rfl
+    rw [hC, hkin]
     simp only [feynmanDenom_zero]
     simp [Chain.sideConj]
     ring_nf
@@ -403,7 +415,7 @@ theorem numerator_struck (f : Fin nf) (kin : Kin nf) (hpdf : kin.pdf = none)
     smul_eq_mul, trace4, g_cvec, momentum_sq, dot_symm k r, dot_symm K r, dot_symm K k,
     dot_symm r (momentum 1), dot_symm k (momentum 1), dot_symm K (momentum 1), hk.kk, hk.pk, hk.pr,
     hk.pK, hk.rr, hk.rk, hk.rK, hk.KK, hk.kK]
-  rw [hC]
+  rw [hC, hkin]
   simp only [realPre, hk.rr, hk.KK]
   push_cast
   field_simp

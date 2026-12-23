@@ -11,7 +11,7 @@ absolutely convergent integral, and the sum over the representatives is `e_f²/(
 
 namespace DISFact.HardKernelReal
 
-open Complex Set MeasureTheory _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs
+open Complex Set MeasureTheory _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs _root_.DISFact.OrderTwo
 
 variable {nf : ℕ}
 

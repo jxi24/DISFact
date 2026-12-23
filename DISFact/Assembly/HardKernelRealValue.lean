@@ -10,7 +10,7 @@ import DISFact.Assembly.HardKernelRealRoute
 
 namespace DISFact.HardKernelReal
 
-open Complex Set _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs
+open Complex Set _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs _root_.DISFact.OrderTwo
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 

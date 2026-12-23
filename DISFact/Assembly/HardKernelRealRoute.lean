@@ -11,7 +11,7 @@ insertion, and the momenta at the point of [G.37.E30]. No choice of routing ente
 
 namespace DISFact.HardKernelReal
 
-open Complex _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs
+open Complex _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGraphs _root_.DISFact.OrderTwo
 
 variable {nf : ℕ} (f : Fin nf) {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool}
 
