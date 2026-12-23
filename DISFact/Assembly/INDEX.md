@@ -4214,6 +4214,40 @@ R.15a.3.p2.v185e | DISFact.CtGraphs.not_vertexClass_of_reps | UVVertexSideSum.le
 R.15a.3.p2.v185 | DISFact.CtGraphs.vertexSide_of_input | UVVertexSideSum.lean:172 | V11
 R.15a.3.p2.v186 | DISFact.CtGraphs.VertexLeftTreeValue | UVVertexSideSum.lean:212 | The tree value on `vertexLeft` (V11, step 4; a hypothesis of [R.15a.3.p2.v187...
 R.15a.3.p2.v187 | DISFact.CtGraphs.vertexInput_vertexLeft | UVVertexSideSum.lean:223 | The input on `vertexLeft` in every labelling, from [R.15a.3.p2.v176] and the...
+R.15a.3.p2.v192a | DISFact.CtGraphs.vLExt | UVVertexTreeColor.lean:18 | Extension of a handbag assignment to `vertexLeft` (legs `2, 4, 5` of the hand...
+R.15a.3.p2.v192a | DISFact.CtGraphs.vLRes | UVVertexTreeColor.lean:28 | Restriction to the handbag
+R.15a.3.p2.v192a | DISFact.CtGraphs.vLEquiv | UVVertexTreeColor.lean:34 | Assignments of `vertexLeft` = handbag assignments × inner labels
+R.15a.3.p2.v192b | DISFact.CtGraphs.tgtSpinOnly_vLExt | UVVertexTreeColor.lean:48 | The target-spin filter on an extension
+R.15a.3.p2.v193a | DISFact.CtGraphs.bagColorRest | UVVertexTreeColor.lean:66 | Colour of the handbag without the left photon vertex
+R.15a.3.p2.v193a | DISFact.CtGraphs.colorFactorD_bag | UVVertexTreeColor.lean:71 | Colour factor of the handbag, left photon vertex separate
+R.15a.3.p2.v193b | DISFact.CtGraphs.vL_vertexColor | UVVertexTreeColor.lean:93 | Vertex colour factors of an extension
+R.15a.3.p2.v193c | DISFact.CtGraphs.colorFactorD_vLExt | UVVertexTreeColor.lean:113 | Colour factor of an extension
+R.15a.3.p2.v194 | DISFact.CtGraphs.vL_sum_assign | UVVertexTreeColor.lean:146 | The label sum of `vertexLeft` over the inner half-edges gives `C_F` times the...
+R.15a.3.p2.v195a | DISFact.CtGraphs.targetFactor_vLExt | UVVertexTreeColor.lean:181 | The target factor of an extension
+R.15a.3.p2.v195b | DISFact.CtGraphs.exists_handbag_point | UVVertexTreeColor.lean:207 | A handbag term and loop momenta with given target-leg momenta `m`, `−m`
+R.15a.3.p2.v195 | DISFact.CtGraphs.vL_sum_amp | UVVertexTreeColor.lean:241 | The label sum of `vertexLeft` , colour times target factor times the entries...
+R.15a.3.p2.v190a | DISFact.CtGraphs.integral_unique_affine | UVVertexTreeInt.lean:16 | An integral over a one-point family of loops, after a sign and a shift
+R.15a.3.p2.v190b | DISFact.CtGraphs.integral_cutFactor_flip | UVVertexTreeInt.lean:22 | The cut factor is invariant
+R.15a.3.p2.v190c | DISFact.CtGraphs.integral_jac_flip | UVVertexTreeInt.lean:47 | The Jacobian of `m = p_T²/(2p⁺) − c`
+R.15a.3.p2.v190 | DISFact.CtGraphs.integral_exact_cut | UVVertexTreeInt.lean:67 | The exact cut line
+R.15a.3.p2.v191 | DISFact.CtGraphs.integral_target_cut | UVVertexTreeInt.lean:76 | The hard cut line of `T_{0}`
+R.15a.3.p2.v196a | DISFact.CtGraphs.crossBorn_eq_handbagMat | UVVertexTreeValue.lean:21 | The tree matrix at `d = 4` is the Born matrix of the handbag
+R.15a.3.p2.v196b | DISFact.CtGraphs.cutFactor_eq_ite | UVVertexTreeValue.lean:29 | The cut factor in the form of [R.15a.3.p2.v122b]
+R.15a.3.p2.v196c | DISFact.CtGraphs.sum_handbagAmp_gammaPlus | UVVertexTreeValue.lean:36 | The handbag sum with `γ⁺/2` is the tree density
+R.15a.3.p2.v196d | DISFact.CtGraphs.tree_const_exact | UVVertexTreeValue.lean:46 | The constants of `B`
+R.15a.3.p2.v196e | DISFact.CtGraphs.traceFun_eq_tgtSum | UVVertexTreeValue.lean:56 | The projected functional [R.15a.3.p2.v98b2] is a product
+R.15a.3.p2.v197a | DISFact.CtGraphs.vertexLeftC_eq | UVVertexTreeValue.lean:65 | `c = 16 π³ e²`
+R.15a.3.p2.v197b | DISFact.CtGraphs.vertexLeftPref_eq | UVVertexTreeValue.lean:77 | `vertexLeft` has no closed fermion loop
+R.15a.3.p2.v197c | DISFact.CtGraphs.vertexLeft_target_coeffs | UVVertexTreeValue.lean:86 | The target legs `0`, `1` of `vertexLeft` carry `p₇ − q` and its negative
+R.15a.3.p2.v197d | DISFact.CtGraphs.vertexLeft_target_moms | UVVertexTreeValue.lean:102 | The target-leg momenta at the frame point `ℓ_o⁺ = P`
+R.15a.3.p2.v198a | DISFact.CtGraphs.vertexLeftTree_eq | UVVertexTreeValue.lean:120 | `B` at an outer point
+R.15a.3.p2.v198b | DISFact.CtGraphs.vertexLeftTreeHard_density | UVVertexTreeValue.lean:162 | `T_{0} B` at an outer point
+R.15a.3.p2.v199a | DISFact.CtGraphs.withHard_other | UVVertexTreeValue.lean:194 | The outer loops of `vertexLeft` without `u`
+R.15a.3.p2.v199b | DISFact.CtGraphs.vertexLeft_integral_tree | UVVertexTreeValue.lean:199 | `c ∫B` is `π⁻¹ C_F 3!6!/(5!12!)` times the Born value
+R.15a.3.p2.v199c | DISFact.CtGraphs.vertexLeft_integral_treeHard | UVVertexTreeValue.lean:228 | `c ∫T₀B` is `π⁻¹ C_F 3!6!/(5!12!)` times the projected Born value
+R.15a.3.p2.v199d | DISFact.CtGraphs.vertexLeftT0_facts | UVVertexTreeValue.lean:274 | The structural facts of `T_{0} b` for the bare term `b`
+R.15a.3.p2.v199 | DISFact.CtGraphs.vertexLeftTreeValue | UVVertexTreeValue.lean:282 | The tree value on `vertexLeft`
+R.15a.3.p2.v199e | DISFact.CtGraphs.vertexInput_vertexLeft' | UVVertexTreeValue.lean:298 | The input on `vertexLeft` [R.15a.3.p2.v185], without a tree value hypothesis
 R.15a.3.p2.v1 | DISFact.struckClass_relabel | VertexClass.lean:16 | `StruckClass` is invariant under relabelling [GE.E33ab]
 R.15a.3.p2.v2 | DISFact.struckClass_of_mem_labellings | VertexClass.lean:29 | `StruckClass` holds on a labelling class iff it holds on the representative
 R.15a.3.p2.v3 | DISFact.vertex_not_struckClass | VertexClass.lean:37 | The four vertex skeletons are not in the struck-line class
