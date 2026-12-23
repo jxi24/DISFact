@@ -152,6 +152,7 @@ import DISFact.Assembly.AssemblyBornEval
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.OrderOneCutRouting
 import DISFact.Assembly.OrderOneMatch
 import DISFact.Assembly.OrderOneRelabel
 import DISFact.Assembly.OrderOneRelabelPre

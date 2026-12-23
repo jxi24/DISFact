@@ -1498,7 +1498,7 @@ theorem sum_regionTermValue_adjacent_eq_wilson (ren : MSbarScheme th D) (hren : 
       simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at h
       omega
     simp only [regionTermValue, regionPdfCt_eq_zero_of_gPower_lt_two ren T hp, sub_zero]
-    exact OrderOne.sum_regionTerm_adjacent D ren.ct T f left anti hΓ i x Q μr ε
+    exact OrderOne.sum_regionTerm_adjacent D ren.ct T f left anti hΓ i x.2.1 hQ μr ε
   rw [Finset.sum_congr rfl hreg, Finset.sum_const, card_orderOneAdjacentLabellings, nsmul_eq_mul,
     OrderOne.sum_pdfGraphValue_wilson,
     OrderOne.evalD_adjacent_eq_wilson D ren.ct T hT f left anti i x μr hQ hε]

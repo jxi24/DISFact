@@ -1,6 +1,8 @@
+import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.OrderOneRelabelPre
 import DISFact.Assembly.OrderOneRelabelWilson
 import DISFact.Assembly.OrderOneRouting
+import DISFact.Assembly.OrderOneCutRouting
 import DISFact.Assembly.OrderOneWard
 import DISFact.Assembly.WilsonPole
 
@@ -412,6 +414,36 @@ theorem not_proportional_of_spans {Γ : CutGraph nf} (hL : Γ.g.loops = 2) {R : 
     simp [hκ, ha])
   simpa using congrFun h1 j
 
+/-- **[P4.h8.m19]** Loop coefficients of the target legs of the cut-adjacent graph in terms of the two
+struck-quark lines. -/
+theorem legs_adjacent (f : Fin nf) (left anti : Bool)
+    (R : MomentumRouting (orderOneAdjacentGraph f left anti))
+    (j : Fin (orderOneAdjacentGraph f left anti).g.loops) :
+    R.loopCoeff (0 : Fin 10) j = R.loopCoeff (4 : Fin 10) j ∧
+      R.loopCoeff (1 : Fin 10) j = R.loopCoeff (5 : Fin 10) j ∧
+      R.loopCoeff (2 : Fin 10) j =
+        -R.loopCoeff (4 : Fin 10) j - R.loopCoeff (5 : Fin 10) j := by
+  obtain ⟨hp, hv⟩ := isFlow_loop R j
+  have p0 : R.loopCoeff (3 : Fin 10) j = -R.loopCoeff (0 : Fin 10) j := hp (0 : Fin 10)
+  have p1 : R.loopCoeff (6 : Fin 10) j = -R.loopCoeff (1 : Fin 10) j := hp (1 : Fin 10)
+  have s0 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (0 : Fin 4) =
+      ({0, 1, 2} : Finset (Fin 10)) := by
+    ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+  have s1 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (1 : Fin 4) =
+      ({3, 4} : Finset (Fin 10)) := by
+    ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+  have s2 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (2 : Fin 4) =
+      ({5, 6} : Finset (Fin 10)) := by
+    ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+  have v0 := hv (0 : Fin 4)
+  have v1 := hv (1 : Fin 4)
+  have v2 := hv (2 : Fin 4)
+  rw [s0, Finset.sum_insert (show (0 : Fin 10) ∉ ({1, 2} : Finset (Fin 10)) by decide),
+    Finset.sum_pair (show (1 : Fin 10) ≠ 2 by decide)] at v0
+  rw [s1, Finset.sum_pair (show (3 : Fin 10) ≠ 4 by decide)] at v1
+  rw [s2, Finset.sum_pair (show (5 : Fin 10) ≠ 6 by decide)] at v2
+  refine ⟨by linarith, by linarith, by linarith⟩
+
 /-- **[P4.h8.m17]** The uncut and the cut quark line of the cut-adjacent graph do not carry the same
 loop momentum, up to orientation: the gluon momentum separates them. -/
 theorem lines_ne_adjacent (f : Fin nf) (left anti : Bool)
@@ -419,31 +451,7 @@ theorem lines_ne_adjacent (f : Fin nf) (left anti : Bool)
     (h : (∀ j, R.loopCoeff (4 : Fin 10) j = R.loopCoeff (5 : Fin 10) j) ∨
       ∀ j, R.loopCoeff (4 : Fin 10) j = -R.loopCoeff (5 : Fin 10) j) : False := by
   have hL : (orderOneAdjacentGraph f left anti).g.loops = 2 := by simp [FGraph.loops]
-  have legs : ∀ j, R.loopCoeff (0 : Fin 10) j = R.loopCoeff (4 : Fin 10) j ∧
-      R.loopCoeff (1 : Fin 10) j = R.loopCoeff (5 : Fin 10) j ∧
-      R.loopCoeff (2 : Fin 10) j =
-        -R.loopCoeff (4 : Fin 10) j - R.loopCoeff (5 : Fin 10) j := by
-    intro j
-    obtain ⟨hp, hv⟩ := isFlow_loop R j
-    have p0 : R.loopCoeff (3 : Fin 10) j = -R.loopCoeff (0 : Fin 10) j := hp (0 : Fin 10)
-    have p1 : R.loopCoeff (6 : Fin 10) j = -R.loopCoeff (1 : Fin 10) j := hp (1 : Fin 10)
-    have s0 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (0 : Fin 4) =
-        ({0, 1, 2} : Finset (Fin 10)) := by
-      ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
-    have s1 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (1 : Fin 4) =
-        ({3, 4} : Finset (Fin 10)) := by
-      ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
-    have s2 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (2 : Fin 4) =
-        ({5, 6} : Finset (Fin 10)) := by
-      ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
-    have v0 := hv (0 : Fin 4)
-    have v1 := hv (1 : Fin 4)
-    have v2 := hv (2 : Fin 4)
-    rw [s0, Finset.sum_insert (show (0 : Fin 10) ∉ ({1, 2} : Finset (Fin 10)) by decide),
-      Finset.sum_pair (show (1 : Fin 10) ≠ 2 by decide)] at v0
-    rw [s1, Finset.sum_pair (show (3 : Fin 10) ≠ 4 by decide)] at v1
-    rw [s2, Finset.sum_pair (show (5 : Fin 10) ≠ 6 by decide)] at v2
-    refine ⟨by linarith, by linarith, by linarith⟩
+  have legs := legs_adjacent f left anti R
   have htgt : ∀ e : Fin 10, (orderOneAdjacentGraph f left anti).g.kind
       ((orderOneAdjacentGraph f left anti).g.vtx e) = .target → e = 0 ∨ e = 1 ∨ e = 2 := by
     intro e; fin_cases e <;> simp
@@ -503,20 +511,316 @@ theorem onShellInsertion_adjacent (f : Fin nf) (left anti : Bool) (k : Kin nf)
          | exact Or.inl fun j => by linarith [hs' j, p4 j, p5 j]
          | exact Or.inr fun j => by linarith [hs' j, p4 j, p5 j])
 
-/-- **[P4.h8.m12] (TODO) Routing independence of the projected cut-adjacent term.** At fixed `η` the
-integral over the loop variables does not depend on the routing, for routings without `q` on the
-target legs. True because the integrand depends on the loops only through the two free target-leg
-momenta, and two choices of coordinates differ by an integer unimodular change (with a shift of the
-kept plus component from the on-shell map [GE.E14m]), which preserves the measure of
-`(ℓ⁺, ℓ_T)` and of the free minus component. One-loop model: [P4.h7.h71]. -/
-theorem integral_termEvalDAt_adjTerm₀_routing (f : Fin nf) (left anti : Bool) (k : Kin nf)
+/-- **[P4.h8.m20]** Every half-edge of the cut-adjacent graph carries, up to sign, the loop momentum
+of one of the two struck-quark lines or their sum. -/
+theorem forms_adjacent (f : Fin nf) (left anti : Bool)
+    (R : MomentumRouting (orderOneAdjacentGraph f left anti)) (e : Fin 10) :
+    (∀ x, R.loopCoeff e x = R.loopCoeff (4 : Fin 10) x) ∨
+      (∀ x, R.loopCoeff e x = -R.loopCoeff (4 : Fin 10) x) ∨
+      (∀ x, R.loopCoeff e x = R.loopCoeff (5 : Fin 10) x) ∨
+      (∀ x, R.loopCoeff e x = -R.loopCoeff (5 : Fin 10) x) ∨
+      (∀ x, R.loopCoeff e x = R.loopCoeff (4 : Fin 10) x + R.loopCoeff (5 : Fin 10) x) ∨
+      ∀ x, R.loopCoeff e x = -(R.loopCoeff (4 : Fin 10) x + R.loopCoeff (5 : Fin 10) x) := by
+  have l := legs_adjacent f left anti R
+  have p : ∀ (e e' : Fin 10), (orderOneAdjacentGraph f left anti).g.pair e = e' →
+      ∀ x, R.loopCoeff e' x = -R.loopCoeff e x := by
+    rintro e _ rfl x
+    exact congrFun (R.pair_loop e) x
+  have hc : e = 0 ∨ e = 1 ∨ e = 2 ∨ e = 3 ∨ e = 4 ∨ e = 5 ∨ e = 6 ∨ e = 7 ∨ e = 8 ∨ e = 9 := by
+    fin_cases e <;> simp
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact Or.inl fun x => (l x).1
+  · exact Or.inr (Or.inr (Or.inl fun x => (l x).2.1))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr fun x => by rw [(l x).2.2]; ring))))
+  · exact Or.inr (Or.inl fun x => by rw [p 0 3 rfl x, (l x).1])
+  · exact Or.inl fun x => rfl
+  · exact Or.inr (Or.inr (Or.inl fun x => rfl))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl fun x => by rw [p 1 6 rfl x, (l x).2.1])))
+  · exact Or.inr (Or.inl fun x => p 4 7 rfl x)
+  · exact Or.inr (Or.inr (Or.inr (Or.inl fun x => p 5 8 rfl x)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl fun x => by
+      rw [p 2 9 rfl x, (l x).2.2]; ring))))
+
+/-- **[P4.h8.m.d13]** Left half-edge of the cut quark line of the cut-adjacent graph. -/
+def adjCutEnd (left : Bool) : Fin 10 := if left then 8 else 4
+
+/-- **[P4.h8.m21]** Solve loop of the cut-adjacent graph: the cut line has coefficient `±1` on it. -/
+theorem solveLoops_adjacent (f : Fin nf) (left anti : Bool) (k : Kin nf)
+    (R : MomentumRouting (orderOneAdjacentGraph f left anti)) :
+    ∃ j i, i ≠ j ∧ solveLoops (Term.base k R) = [j] ∧
+      (R.loopCoeff (adjCutEnd left) j = 1 ∨ R.loopCoeff (adjCutEnd left) j = -1) := by
+  have hL : (orderOneAdjacentGraph f left anti).g.loops = 2 := by simp [FGraph.loops]
+  have hcr : cutReps (Γ := orderOneAdjacentGraph f left anti) = [adjCutEnd left] :=
+    (orderOneWard_cutReps f left anti).1
+  have heik : ∀ x, eikCoord R x = false := by
+    intro x
+    unfold eikCoord
+    generalize R.coord x = e
+    have : ((orderOneAdjacentGraph f left anti).g.field e == .eikonal) = false := by
+      cases anti <;> fin_cases e <;> rfl
+    rw [this, Bool.and_false]
+  have hex : ∀ j : Fin (orderOneAdjacentGraph f left anti).g.loops, ∃ i, i ≠ j := by
+    rw [hL]; intro j; exact exists_ne j
+  have cc : ∀ x y, R.loopCoeff (R.coord x) y = if y = x then 1 else 0 := by
+    intro x y; rw [R.coord_loop, Pi.single_apply]
+  have p5 : ∀ x, R.loopCoeff (8 : Fin 10) x = -R.loopCoeff (5 : Fin 10) x := fun x =>
+    congrFun (R.pair_loop (5 : Fin 10)) x
+  have unit : ∀ j i, i ≠ j → (R.loopCoeff (adjCutEnd left) j = 0 ∨
+      R.loopCoeff (adjCutEnd left) j = 1 ∨ R.loopCoeff (adjCutEnd left) j = -1) ∧
+      ¬(R.loopCoeff (adjCutEnd left) j = 0 ∧ R.loopCoeff (adjCutEnd left) i = 0) := by
+    intro j i hij
+    have h1 := cc j j
+    have h2 := cc j i
+    have h3 := cc i i
+    have h4 := cc i j
+    rw [ite_eq_left rfl] at h1 h3
+    rw [ite_eq_right hij] at h2
+    rw [ite_eq_right hij.symm] at h4
+    have c5j := p5 j
+    have c5i := p5 i
+    have goal : ∀ x y : ℤ, (x = R.loopCoeff (4 : Fin 10) j ∧ y = R.loopCoeff (4 : Fin 10) i ∨
+        x = -R.loopCoeff (5 : Fin 10) j ∧ y = -R.loopCoeff (5 : Fin 10) i) →
+        (x = 0 ∨ x = 1 ∨ x = -1) ∧ ¬(x = 0 ∧ y = 0) := by
+      intro x y hxy
+      rcases forms_adjacent f left anti R (R.coord j) with g | g | g | g | g | g <;>
+        rcases forms_adjacent f left anti R (R.coord i) with g' | g' | g' | g' | g' | g' <;>
+        (have a1 := g j; have a2 := g i; have a3 := g' j; have a4 := g' i
+         rw [h1] at a1; rw [h2] at a2; rw [h4] at a3; rw [h3] at a4
+         clear g g' h1 h2 h3 h4 c5j c5i
+         generalize R.loopCoeff (4 : Fin 10) j = A at *
+         generalize R.loopCoeff (4 : Fin 10) i = B at *
+         generalize R.loopCoeff (5 : Fin 10) j = C at *
+         generalize R.loopCoeff (5 : Fin 10) i = D at *
+         omega)
+    cases left
+    · exact goal _ _ (Or.inl ⟨rfl, rfl⟩)
+    · exact goal _ _ (Or.inr ⟨c5j, c5i⟩)
+  obtain ⟨x, -⟩ : ∃ x : Fin (orderOneAdjacentGraph f left anti).g.loops, True := by
+    rw [hL]; exact ⟨0, trivial⟩
+  obtain ⟨y, hy⟩ := hex x
+  have hne : ∃ x, R.loopCoeff (adjCutEnd left) x ≠ 0 := by
+    by_contra hn
+    push Not at hn
+    exact (unit x y hy).2 ⟨hn x, hn y⟩
+  obtain ⟨j, hj, hj0⟩ := exists_solveLoops_single (Term.base k R) hcr heik hne
+  obtain ⟨i, hi⟩ := hex j
+  exact ⟨j, i, hi, hj, (unit j i hi).1.resolve_left hj0⟩
+
+/-- **[P4.h8.m22]** Photon coefficients of the cut-adjacent graph when `q` avoids the target legs. -/
+theorem qCoeff_adjacent (f : Fin nf) (left anti : Bool)
+    (R : MomentumRouting (orderOneAdjacentGraph f left anti))
+    (hq : ∀ h, (orderOneAdjacentGraph f left anti).g.vtx h = (0 : Fin 4) → R.qCoeff h = 0)
+    (e : Fin 10) : R.qCoeff e = ![0, 0, 0, 0, 1, -1, 0, -1, 1, 0] e := by
+  have q0 : R.qCoeff (0 : Fin 10) = 0 := hq (0 : Fin 10) rfl
+  have q1 : R.qCoeff (1 : Fin 10) = 0 := hq (1 : Fin 10) rfl
+  have q2 : R.qCoeff (2 : Fin 10) = 0 := hq (2 : Fin 10) rfl
+  have p0 : R.qCoeff (3 : Fin 10) = -R.qCoeff (0 : Fin 10) := R.pair_q (0 : Fin 10)
+  have p1 : R.qCoeff (6 : Fin 10) = -R.qCoeff (1 : Fin 10) := R.pair_q (1 : Fin 10)
+  have p2 : R.qCoeff (9 : Fin 10) = -R.qCoeff (2 : Fin 10) := R.pair_q (2 : Fin 10)
+  have p4 : R.qCoeff (7 : Fin 10) = -R.qCoeff (4 : Fin 10) := R.pair_q (4 : Fin 10)
+  have p5 : R.qCoeff (8 : Fin 10) = -R.qCoeff (5 : Fin 10) := R.pair_q (5 : Fin 10)
+  have s1 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (1 : Fin 4) =
+      ({3, 4} : Finset (Fin 10)) := by
+    ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+  have s2 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (2 : Fin 4) =
+      ({5, 6} : Finset (Fin 10)) := by
+    ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+  have v1 := R.cons_q (1 : Fin 4)
+  have v2 := R.cons_q (2 : Fin 4)
+  rw [s1, Finset.sum_pair (show (3 : Fin 10) ≠ 4 by decide),
+    show qSource (orderOneAdjacentGraph f left anti) (1 : Fin 4) = 1 from rfl] at v1
+  rw [s2, Finset.sum_pair (show (5 : Fin 10) ≠ 6 by decide),
+    show qSource (orderOneAdjacentGraph f left anti) (2 : Fin 4) = -1 from rfl] at v2
+  have hc : e = 0 ∨ e = 1 ∨ e = 2 ∨ e = 3 ∨ e = 4 ∨ e = 5 ∨ e = 6 ∨ e = 7 ∨ e = 8 ∨ e = 9 := by
+    fin_cases e <;> simp
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact q0
+  · exact q1
+  · exact q2
+  · show _ = (0 : ℤ); linarith
+  · show _ = (1 : ℤ); linarith
+  · show _ = (-1 : ℤ); linarith
+  · show _ = (0 : ℤ); linarith
+  · show _ = (-1 : ℤ); linarith
+  · show _ = (1 : ℤ); linarith
+  · show _ = (0 : ℤ); linarith
+
+/-- **[P4.h8.m23]** Flows of the cut-adjacent graph are fixed by the legs `0` and `2`. -/
+theorem flow_det_adjacent (f : Fin nf) (left anti : Bool) (S : Fin 10 → ℤ)
+    (hS : IsFlow (orderOneAdjacentGraph f left anti) S) (h0 : S 0 = 0) (h2 : S 2 = 0)
+    (e : Fin 10) : S e = 0 := by
+  obtain ⟨hp, hv⟩ := hS
+  have p0 : S 3 = -S 0 := hp (0 : Fin 10)
+  have p1 : S 6 = -S 1 := hp (1 : Fin 10)
+  have p2 : S 9 = -S 2 := hp (2 : Fin 10)
+  have p4 : S 7 = -S 4 := hp (4 : Fin 10)
+  have p5 : S 8 = -S 5 := hp (5 : Fin 10)
+  have s0 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (0 : Fin 4) =
+      ({0, 1, 2} : Finset (Fin 10)) := by
+    ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+  have s1 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (1 : Fin 4) =
+      ({3, 4} : Finset (Fin 10)) := by
+    ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+  have s2 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (2 : Fin 4) =
+      ({5, 6} : Finset (Fin 10)) := by
+    ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+  have v0 := hv (0 : Fin 4)
+  have v1 := hv (1 : Fin 4)
+  have v2 := hv (2 : Fin 4)
+  rw [s0, Finset.sum_insert (show (0 : Fin 10) ∉ ({1, 2} : Finset (Fin 10)) by decide),
+    Finset.sum_pair (show (1 : Fin 10) ≠ 2 by decide)] at v0
+  rw [s1, Finset.sum_pair (show (3 : Fin 10) ≠ 4 by decide)] at v1
+  rw [s2, Finset.sum_pair (show (5 : Fin 10) ≠ 6 by decide)] at v2
+  have hc : e = 0 ∨ e = 1 ∨ e = 2 ∨ e = 3 ∨ e = 4 ∨ e = 5 ∨ e = 6 ∨ e = 7 ∨ e = 8 ∨ e = 9 := by
+    fin_cases e <;> simp
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> linarith
+
+/-- **[P4.h8.m24]** The projected cut-adjacent term is [P4.h8.m.d11], and all loops flow into its hard
+part. -/
+theorem inflow_adjacent (f : Fin nf) (left anti : Bool)
+    (R : MomentumRouting (orderOneAdjacentGraph f left anti)) :
+    ∀ x, x ∈ inflowLoops R ({0} : Finset (Fin 4)) :=
+  mem_inflowLoops_of_spans (targetSpans_adjacent f left anti R) (A := ({0} : Finset (Fin 4)))
+    (by
+      intro e
+      cases anti <;> fin_cases e <;> simp)
+
+/-- **[P4.h8.m25]** The two-loop cut formula [P4.h8.m.h13] for the projected cut-adjacent term. -/
+theorem termEvalDAt_adjTerm₀_cut (f : Fin nf) (left anti : Bool) (k : Kin nf)
+    (R : MomentumRouting (orderOneAdjacentGraph f left anti))
+    (hq : ∀ h, (orderOneAdjacentGraph f left anti).g.vtx h = (0 : Fin 4) → R.qCoeff h = 0)
+    (hqm : 0 < (factorKin k).q.minus) :
+    ∃ j i, i ≠ j ∧
+      (R.loopCoeff (adjCutEnd left) j = 1 ∨ R.loopCoeff (adjCutEnd left) j = -1) ∧
+      ∀ (ℓ : LoopMomenta (orderOneAdjacentGraph f left anti)) (η : ℝ) (ε : ℂ),
+      termEvalDAt (adjTerm₀ f left anti k R) false 0 0 ℓ η ε =
+        ((2 * Real.pi : ℂ) ^ (4 * (orderOneAdjacentGraph f left anti).g.loops))⁻¹ *
+        ∫ y : ℝ, (cutWeight k.q (factorKin k).q (zcomb R (adjCutEnd left) ℓ) : ℂ) *
+          preIntegrandD (adjTerm₀ f left anti k R)
+          ⟨0, cutLoops j (R.loopCoeff (adjCutEnd left) j) (R.loopCoeff (adjCutEnd left) i)
+            (cutHat k.q (factorKin k).q (zcomb R (adjCutEnd left) ℓ)) ⟨(ℓ i).1, y, (ℓ i).2⟩,
+            0, true⟩ η (4 - 2 * ε) := by
+  obtain ⟨j, i, hij, hsl, hs⟩ := solveLoops_adjacent f left anti k R
+  have hL : (orderOneAdjacentGraph f left anti).g.loops = 2 := by simp [FGraph.loops]
+  have hcr : cutReps (Γ := orderOneAdjacentGraph f left anti) = [adjCutEnd left] :=
+    (orderOneWard_cutReps f left anti).1
+  have hin := inflow_adjacent f left anti R
+  have hoff : (orderOneAdjacentGraph f left anti).g.vtx (adjCutEnd left) ∉ ({0} : Finset (Fin 4)) ∧
+      (orderOneAdjacentGraph f left anti).g.vtx
+        ((orderOneAdjacentGraph f left anti).g.pair (adjCutEnd left)) ∉ ({0} : Finset (Fin 4)) := by
+    cases left <;> exact ⟨by decide, by decide⟩
+  have hmom := fun (k' : Kin nf) L => (projTerm_momenta (Γ := orderOneAdjacentGraph f left anti)
+    (.quark (0 : Fin 10) (1 : Fin 10)) ({0} : Finset (Fin 4)) k' R hin (adjCutEnd left) L).1
+  have hF : ∀ L, (adjTerm₀ f left anti k R).factorTerm.propMom (adjCutEnd left) L =
+      lineMomentum R (factorKin k).q (adjCutEnd left) (fun x => ⟨(L x).plus, 0, 0⟩) := by
+    intro L
+    refine (hmom { k with leadingPower := k.leadingPower || true } L).trans ?_
+    rw [ite_eq_left hoff]
+    have : ({ k with leadingPower := k.leadingPower || true } : Kin nf).q = (factorKin k).q := by
+      cases h : k.leadingPower <;> simp [factorKin, Kin.q, h]
+    rw [this]
+    rfl
+  have hα : plusCoeff (adjTerm₀ f left anti k R) j (adjCutEnd left) =
+      R.loopCoeff (adjCutEnd left) j := by
+    have hP : ∀ L, (adjTerm₀ f left anti k R).propMom (adjCutEnd left) L =
+        lineMomentum R k.q (adjCutEnd left) (projLoops L) := by
+      intro L
+      refine (hmom k L).trans ?_
+      rw [ite_eq_left hoff]
+    unfold plusCoeff
+    simp only [hP, lineMomentum, lcAdd, zlin, projLoops, apply_ite LC.plus, mul_ite, mul_one,
+      mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.sum_const_zero, zero_add]
+    ring
+  refine ⟨j, i, hij, hs, fun ℓ η ε => ?_⟩
+  exact termEvalDAt_two_loop_cut hL (adjTerm₀ f left anti k R) hij hcr hsl
+    (by
+      show targetLoop (Term.base k R) = some j
+      unfold targetLoop
+      rw [ite_eq_left (by rw [hcr]; rfl), hsl]
+      rfl)
+    (fun x => tgtLoop_of_spans _ (targetSpans_adjacent f left anti R) x) hs
+    ((qCoeff_adjacent f left anti R hq (adjCutEnd left)).trans (by cases left <;> rfl)) hqm
+    (by simp [Kin.q, photonMom]) hF hα ℓ η ε
+
+/-- **[P4.h8.m26]** The projected cut-adjacent pre-integrand depends on the routing through the loop
+parts of the line momenta. -/
+theorem preIntegrandD_adjTerm₀_congr (f : Fin nf) (left anti : Bool) (k : Kin nf)
     (hk : k.pdf = none) (R R' : MomentumRouting (orderOneAdjacentGraph f left anti))
+    (hqq : ∀ e, R.qCoeff e = R'.qCoeff e)
+    (L L' : FullLoop (orderOneAdjacentGraph f left anti))
+    (h : ∀ e, zcomb R e (fun x => (L x).plus) = zcomb R' e (fun x => (L' x).plus) ∧
+      zcomb R e (fun x => (L x).minus) = zcomb R' e (fun x => (L' x).minus) ∧
+      zcomb R e (fun x => (L x).perp) = zcomb R' e (fun x => (L' x).perp)) (η : ℝ) (d : ℂ) :
+    preIntegrandD (adjTerm₀ f left anti k R) ⟨0, L, 0, true⟩ η d =
+      preIntegrandD (adjTerm₀ f left anti k R') ⟨0, L', 0, true⟩ η d := by
+  have hz : ∀ (Q : MomentumRouting (orderOneAdjacentGraph f left anti)) e (M : Type)
+      [AddCommGroup M] [Module ℝ M], zcomb Q e (fun _ => (0 : M)) = 0 := by
+    intro Q e M _ _; simp [zcomb]
+  have full : ∀ q e, lineMomentum R q e L = lineMomentum R' q e L' := fun q e =>
+    lineMomentum_of_zcomb R R' q e L L' (hqq e) (h e).1 (h e).2.1 (h e).2.2
+  have proj : ∀ q e, lineMomentum R q e (projLoops L) = lineMomentum R' q e (projLoops L') :=
+    fun q e => lineMomentum_of_zcomb R R' q e _ _ (hqq e) (h e).1
+      ((hz R e ℝ).trans (hz R' e ℝ).symm) ((hz R e _).trans (hz R' e _).symm)
+  have mom : ∀ (k' : Kin nf) e,
+      (projTerm (Γ := orderOneAdjacentGraph f left anti) (.quark (0 : Fin 10) (1 : Fin 10))
+        ({0} : Finset (Fin 4)) k' R).propMom e L =
+      (projTerm (Γ := orderOneAdjacentGraph f left anti) (.quark (0 : Fin 10) (1 : Fin 10))
+        ({0} : Finset (Fin 4)) k' R').propMom e L' ∧
+      (projTerm (Γ := orderOneAdjacentGraph f left anti) (.quark (0 : Fin 10) (1 : Fin 10))
+        ({0} : Finset (Fin 4)) k' R).vertexMom e L =
+      (projTerm (Γ := orderOneAdjacentGraph f left anti) (.quark (0 : Fin 10) (1 : Fin 10))
+        ({0} : Finset (Fin 4)) k' R').vertexMom e L' := by
+    intro k' e
+    obtain ⟨a1, a2⟩ := projTerm_momenta (Γ := orderOneAdjacentGraph f left anti)
+      (.quark (0 : Fin 10) (1 : Fin 10)) ({0} : Finset (Fin 4)) k' R
+      (inflow_adjacent f left anti R) e L
+    obtain ⟨b1, b2⟩ := projTerm_momenta (Γ := orderOneAdjacentGraph f left anti)
+      (.quark (0 : Fin 10) (1 : Fin 10)) ({0} : Finset (Fin 4)) k' R'
+      (inflow_adjacent f left anti R') e L'
+    refine ⟨a1.trans (Eq.trans ?_ b1.symm), a2.trans (Eq.trans ?_ b2.symm)⟩
+    · split_ifs
+      · exact proj _ e
+      · exact full _ e
+    · split_ifs
+      · exact full _ e
+      · exact proj _ e
+  have hch : ∀ Q : MomentumRouting (orderOneAdjacentGraph f left anti),
+      pairChain (adjTerm₀ f left anti k Q) = some (adjChain anti) := by
+    intro Q
+    have h1 := (openChain_adjacent_relabel (σV := Equiv.refl _) (σH := Equiv.refl _)
+      f left anti k hk Q).1
+    exact (pairChain_of_single rfl ((openChain_congr _ (Term.base k Q) rfl rfl).trans h1))
+      |>.trans (by cases anti <;> rfl)
+  exact preIntegrandD_congr_momenta (oneTargetGluon_adjacent f left anti) (adjTerm₀ f left anti k R)
+    (adjTerm₀ f left anti k R') L L' hk rfl rfl (p := .quark (0 : Fin 10) (1 : Fin 10)) rfl rfl
+    (hch R) (hch R') (by cases anti <;> rfl) rfl rfl (fun _ => rfl) (fun _ => rfl) rfl
+    (fun e => (mom k e).1) (fun e => (mom k e).2)
+    (fun e => (mom { k with leadingPower := k.leadingPower || true } e).1)
+    (fun e => (mom { k with leadingPower := k.leadingPower || true } e).2) η d
+
+/-- **[P4.h8.m12] Routing independence of the projected cut-adjacent term.** At fixed `η` the
+integral over the loop variables does not depend on the routing, for routings without `q` on the
+target legs and a projected photon with positive minus component. -/
+theorem integral_termEvalDAt_adjTerm₀_routing (f : Fin nf) (left anti : Bool) (k : Kin nf)
+    (hk : k.pdf = none) (hqm : 0 < (factorKin k).q.minus)
+    (R R' : MomentumRouting (orderOneAdjacentGraph f left anti))
     (hq : ∀ h, (orderOneAdjacentGraph f left anti).g.vtx h = (0 : Fin 4) → R.qCoeff h = 0)
     (hq' : ∀ h, (orderOneAdjacentGraph f left anti).g.vtx h = (0 : Fin 4) → R'.qCoeff h = 0)
     (η : ℝ) (ε : ℂ) :
     ∫ ℓ, termEvalDAt (adjTerm₀ f left anti k R) false 0 0 ℓ η ε =
       ∫ ℓ, termEvalDAt (adjTerm₀ f left anti k R') false 0 0 ℓ η ε := by
-  sorry
+  have hL : (orderOneAdjacentGraph f left anti).g.loops = 2 := by simp [FGraph.loops]
+  obtain ⟨j, i, hij, hs, hV⟩ := termEvalDAt_adjTerm₀_cut f left anti k R hq hqm
+  obtain ⟨j', i', hij', hs', hV'⟩ := termEvalDAt_adjTerm₀_cut f left anti k R' hq' hqm
+  exact integral_two_loop_cut_routing hL (a := (0 : Fin 10)) (b := (2 : Fin 10))
+    (fun S hS h0 h2 e => flow_det_adjacent f left anti S hS h0 h2 e) R R' hij hij' hs hs' k.q
+    (factorKin k).q _ _ _
+    (fun L => preIntegrandD (adjTerm₀ f left anti k R) ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (fun L => preIntegrandD (adjTerm₀ f left anti k R') ⟨0, L, 0, true⟩ η (4 - 2 * ε))
+    (fun ℓ => hV ℓ η ε) (fun ℓ => hV' ℓ η ε)
+    fun L L' h => preIntegrandD_adjTerm₀_congr f left anti k hk R R'
+      (fun e => (qCoeff_adjacent f left anti R hq e).trans
+        (qCoeff_adjacent f left anti R' hq' e).symm) L L' h η _
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.r1] Relabelling invariance of the projected cut-adjacent term**: the target projection
@@ -524,8 +828,8 @@ has the dim-reg value of the representative on every labelling (uses [P4.h8.m12]
 theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (left anti : Bool)
     (σV : Equiv.Perm (Fin (orderOneAdjacentGraph f left anti).g.nV))
-    (σH : Equiv.Perm (Fin (orderOneAdjacentGraph f left anti).g.nH)) (i : StructFn) (x Q μ : ℝ)
-    (ε : ℂ) :
+    (σH : Equiv.Perm (Fin (orderOneAdjacentGraph f left anti).g.nH)) (i : StructFn) {x Q : ℝ}
+    (hx : 0 < x) (hQ : Q ≠ 0) (μ : ℝ) (ε : ℂ) :
     evalD D (Finsupp.linearCombination ℂ
         (approxTerm (Γ := (orderOneAdjacentGraph f left anti).relabel σV σH)
           ((({0} : Finset (Fin 4)) : Finset (Fin (orderOneAdjacentGraph f left anti).g.nV)).map
@@ -555,6 +859,10 @@ theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
   obtain ⟨R, hR⟩ := exists_routing_relabel hD.wf hV hq hW σV σH
   let k := disKin th ct T i x Q μ
   have hk : k.pdf = none := rfl
+  have hqm : 0 < (factorKin k).q.minus := by
+    rw [(factorKin_disKin_q_projectorP ct T i x Q μ).1]
+    have := T.Pplus_pos
+    positivity
   have hsp0 : TargetSpans R0 := targetSpans_adjacent f left anti R0
   have hsp : TargetSpans R := targetSpans_of_unrelabel R (targetSpans_adjacent f left anti _)
   obtain ⟨hAl, hAr⟩ := quarkAttach_adjacent f left anti
@@ -584,7 +892,7 @@ theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
   rw [pinMeasure_of_none _ (pinPlus_dis _ hk), pinMeasure_of_none _ (pinPlus_dis _ hk)]
   refine (integral_congr_ae (ae_of_all _ fun ℓ =>
     termEvalDAt_adjTerm f left anti σV σH k hk R ℓ η ε)).trans ?_
-  refine integral_termEvalDAt_adjTerm₀_routing f left anti k hk R.unrelabel R0
+  refine integral_termEvalDAt_adjTerm₀_routing f left anti k hk hqm R.unrelabel R0
     (fun h hh => ?_) (fun h hh => ?_) η ε
   · refine routing_qAvoids_regionUnion (hD.relabel σV σH)
       (by rw [CutGraph.gPower_relabel]; exact hg) R hR (σH h)
@@ -696,7 +1004,8 @@ theorem sum_pdfGraphValue_wilson {th : QCDTheory} (D : DimReg) (ct : CounterTerm
 representative. -/
 theorem sum_regionTerm_adjacent {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f : Fin th.nf) (left anti : Bool) {Γ : CutGraph th.nf}
-    (hΓ : Γ ∈ labellings (orderOneAdjacentGraph f left anti)) (i : StructFn) (x Q μ : ℝ) (ε : ℂ) :
+    (hΓ : Γ ∈ labellings (orderOneAdjacentGraph f left anti)) (i : StructFn) {x Q : ℝ}
+    (hx : 0 < x) (hQ : Q ≠ 0) (μ : ℝ) (ε : ℂ) :
     ∑ R, evalD D (regionTermExpr th ct T Γ i x Q μ R) ε =
       evalD D (Finsupp.linearCombination ℂ (approxTerm ({0} : Finset (Fin 4)))
         (disExpr th ct T (orderOneAdjacentGraph f left anti) i x Q μ)) ε := by
@@ -704,7 +1013,7 @@ theorem sum_regionTerm_adjacent {th : QCDTheory} (D : DimReg) (ct : CounterTerms
   obtain ⟨⟨σV, σH⟩, -, rfl⟩ := hΓ
   exact (sum_regionTerm_relabel_of_unique D ct T _ σV σH (isRegion_adjacent f left anti)
     (orderOneAdjacent_region_eq_target f left anti) i x Q μ ε).trans
-    (evalD_adjacent_relabel D ct T f left anti σV σH i x Q μ ε)
+    (evalD_adjacent_relabel D ct T f left anti σV σH i hx hQ μ ε)
 
 /-- **[P4.h8.m15] (TODO) Ward matching of the representatives at a fixed emission side.** The target
 projection of the cut-adjacent representative is `i.weight x` times the Born coefficient times the
