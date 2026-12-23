@@ -264,21 +264,43 @@ theorem walkQuark_unrelabel_of_nt
     | none => rfl
     | some b => exact congrArg (List.cons (σH b)) (ih b)
 
-/-- **[R.15a.3.E.h2p9]** Without gluon half-edges and with at most one quark slot of each
+/-- **[R.15a.3.E.h2y13aa]** A condition symmetric under `pair` holds on the representatives
+[GE.E24o] of the inner gluon lines iff it holds on all their half-edges. -/
+theorem all_innerGluonReps_iff (hg : ∀ h, Γ.g.field h = .gluon → Γ.g.field (Γ.g.pair h) = .gluon)
+    (P : Fin Γ.g.nH → Bool) (hP : ∀ h, P (Γ.g.pair h) = P h) :
+    (innerGluonReps (Γ := Γ)).all P = true ↔ ∀ h, Γ.g.field h = .gluon → Γ.g.pair h ≠ h →
+      Γ.g.kind (Γ.g.vtx h) ≠ .target → Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target →
+        P h = true := by
+  have hm : ∀ h, h ∈ innerGluonReps (Γ := Γ) ↔ h < Γ.g.pair h ∧ Γ.g.field h = .gluon ∧
+      Γ.g.kind (Γ.g.vtx h) ≠ .target ∧ Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target := by
+    intro h
+    simp [innerGluonReps, gluonReps, and_assoc]
+    tauto
+  rw [List.all_eq_true]
+  refine ⟨fun H h h1 h2 h3 h4 => ?_, fun H h hh => ?_⟩
+  · rcases lt_or_gt_of_ne h2 with hl | hl
+    · rw [← hP]
+      exact H _ ((hm _).2 ⟨by rw [Γ.g.pair_invol]; exact hl, hg h h1, h4,
+        by rw [Γ.g.pair_invol]; exact h3⟩)
+    · exact H _ ((hm _).2 ⟨hl, h1, h3, h4⟩)
+  · obtain ⟨h1, h2, h3, h4⟩ := (hm h).1 hh
+    exact H h h2 h1.ne' h3 h4
+
+/-- **[R.15a.3.E.h2y13aa]** [R.15a.3.E.h2p9] with gluons: if gluon half-edges pair with gluon
+half-edges and there is at most one quark slot of each
 flavour at every non-target vertex, the open chains [GE.E24n] of a relabelled base term are, up to order,
 the half-edge images of those at the pulled-back routing. -/
-theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+theorem openChains_unrelabel_of_gluonPair (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
     {vT : Fin Γ.g.nV} {hss : List (List (Fin Γ.g.nH))}
     (ht : ∀ v, Γ.g.kind v = .target ↔ v = vT)
     (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f,
       ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
-    (hg : ∀ h, Γ.g.field h ≠ .gluon)
+    (hg : ∀ h, Γ.g.field h = .gluon → Γ.g.field (Γ.g.pair h) = .gluon)
     (ho : openChains (Term.base k R.unrelabel) = some hss) :
     ∃ hss₁, openChains (Term.base k R) = some hss₁ ∧ hss₁.Perm (hss.map (List.map σH)) := by
   have ht₀ : ((List.finRange Γ.g.nV).find? fun v => Γ.g.kind v == .target) = some vT :=
     find?_eq_some_of_unique (List.mem_finRange _) (by simp [(ht vT).2 rfl])
       (fun v _ hv => (ht v).1 (by simpa using hv))
-  have hg' : ∀ h, (Γ.relabel σV σH).g.field h ≠ .gluon := fun h => hg (σH.symm h)
   let isQuark {G : CutGraph nf} (h : Fin G.g.nH) : Bool :=
     match G.g.field h with | .quark _ => true | _ => false
   let isQuarkLeg {G : CutGraph nf} (h : Fin G.g.nH) : Bool :=
@@ -358,8 +380,6 @@ theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV �
     | some h =>
       dsimp only [Option.map]
       erw [relabel_pair, relabel_vtx, relabel_kind]
-  have hin : ∀ G : CutGraph nf, (∀ h, G.g.field h ≠ .gluon) → innerGluonReps (Γ := G) = [] :=
-    fun G hG => by simp only [innerGluonReps, gluonReps_eq_nil (Γ := G) hG, List.filter_nil]
   have hon : ∀ (hs : List (Fin Γ.g.nH)) (v : Fin Γ.g.nV),
       onC (G := Γ.relabel σV σH) (hs.map σH) (σV v) = onC (G := Γ) hs v := by
     intro hs v
@@ -372,6 +392,45 @@ theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV �
     apply Bool.eq_iff_iff.mpr
     erw [beq_iff_eq, beq_iff_eq]
     exact σV.injective.eq_iff
+  have hin : (innerGluonReps (Γ := Γ.relabel σV σH)).all (fun h =>
+        hss₁.any fun hs => onC hs ((Γ.relabel σV σH).g.vtx h) &&
+          onC hs ((Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair h))) =
+      (innerGluonReps (Γ := Γ)).all (fun h =>
+        hss₀.any fun hs => onC hs (Γ.g.vtx h) && onC hs (Γ.g.vtx (Γ.g.pair h))) := by
+    apply Bool.eq_iff_iff.mpr
+    rw [all_innerGluonReps_iff (Γ := Γ.relabel σV σH) (fun h h' => by
+        obtain ⟨a, rfl⟩ := σH.surjective h
+        erw [relabel_field] at h'
+        erw [relabel_pair, relabel_field]
+        exact hg a h') _ (fun h => by
+        rw [(Γ.relabel σV σH).g.pair_invol]
+        exact congrArg (List.any hss₁) (funext fun _ => Bool.and_comm _ _)),
+      all_innerGluonReps_iff hg _ (fun h => by
+        rw [Γ.g.pair_invol]
+        exact congrArg (List.any hss₀) (funext fun _ => Bool.and_comm _ _))]
+    have key : ∀ a, (hss₁.any fun hs => onC hs ((Γ.relabel σV σH).g.vtx (σH a)) &&
+          onC hs ((Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH a)))) =
+        hss₀.any fun hs => onC hs (Γ.g.vtx a) && onC hs (Γ.g.vtx (Γ.g.pair a)) := by
+      intro a
+      rw [perm_any_eq hP]
+      erw [relabel_pair, relabel_vtx, relabel_vtx, List.any_map]
+      apply List.any_congr rfl
+      intro hs
+      exact congrArg₂ (· && ·) (hon hs _) (hon hs _)
+    refine ⟨fun h a h1 h2 h3 h4 => ?_, fun h b h1 h2 h3 h4 => ?_⟩
+    · rw [← key a]
+      refine h (σH a) ?_ ?_ ?_ ?_
+      · erw [relabel_field]; exact h1
+      · erw [relabel_pair]; exact fun e => h2 (σH.injective e)
+      · erw [relabel_vtx, relabel_kind]; exact h3
+      · erw [relabel_pair, relabel_vtx, relabel_kind]; exact h4
+    · obtain ⟨a, rfl⟩ := σH.surjective b
+      rw [key a]
+      erw [relabel_field] at h1
+      erw [relabel_pair] at h2
+      erw [relabel_vtx, relabel_kind] at h3
+      erw [relabel_pair, relabel_vtx, relabel_kind] at h4
+      exact h a h1 (fun e => h2 (congrArg σH e)) h3 h4
   have hvp : ∀ v, ((Γ.relabel σV σH).g.kind (σV v) == .target ||
         ((hss₁.any fun hs => onC hs (σV v)) && okKind (G := Γ.relabel σV σH) (σV v))) =
       (Γ.g.kind v == .target || ((hss₀.any fun hs => onC hs v) && okKind (G := Γ) v)) := by
@@ -397,7 +456,7 @@ theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV �
       rw [hvp]; exact h w⟩
   have hguard : guard (Γ.relabel σV σH) (σV vT) starts₁ hss₁ = guard Γ vT starts₀ hss₀ := by
     dsimp only [guard]
-    rw [hie starts₁, hie starts₀, hlen0, hlen, hlegs, hend, hin _ hg, hin _ hg', hcov, List.all_nil, List.all_nil]
+    rw [hie starts₁, hie starts₀, hlen0, hlen, hlegs, hend, hin, hcov]
   unfold openChains at ho ⊢
   rw [ht₀] at ho
   rw [findTarget_relabel ht]
@@ -408,6 +467,19 @@ theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV �
   split_ifs at ho with hC
   obtain rfl := Option.some.inj ho
   exact ⟨hss₁, ite_eq_left hC, hP⟩
+
+/-- **[R.15a.3.E.h2p9]** Without gluon half-edges and with at most one quark slot of each
+flavour at every non-target vertex, the open chains [GE.E24n] of a relabelled base term are, up to order,
+the half-edge images of those at the pulled-back routing. -/
+theorem openChains_unrelabel (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
+    {vT : Fin Γ.g.nV} {hss : List (List (Fin Γ.g.nH))}
+    (ht : ∀ v, Γ.g.kind v = .target ↔ v = vT)
+    (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f,
+      ((hList Γ v).filter fun h => Γ.g.field h = .quark f).length ≤ 1)
+    (hg : ∀ h, Γ.g.field h ≠ .gluon)
+    (ho : openChains (Term.base k R.unrelabel) = some hss) :
+    ∃ hss₁, openChains (Term.base k R) = some hss₁ ∧ hss₁.Perm (hss.map (List.map σH)) :=
+  openChains_unrelabel_of_gluonPair k R ht hu (fun h h' => absurd h' (hg h)) ho
 
 /-- **[R.15a.3.E.h2p10]** [GE.E11] after B88 (A′): for a target with at least three legs and
 distinct side/species keys, the ordered slots are transported by any relabelling (the three-leg
