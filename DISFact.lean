@@ -158,6 +158,7 @@ import DISFact.Assembly.AssemblyBornEval
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.HardKernelLimit
 import DISFact.Assembly.OrderOneCutRouting
 import DISFact.Assembly.OrderOneMatch
 import DISFact.Assembly.OrderOneRelabel
@@ -213,6 +214,7 @@ import DISFact.Assembly.PartnerIdentityRegroup
 import DISFact.Assembly.PartnerIdentityRouting
 import DISFact.Assembly.PartnerIdentityValues
 import DISFact.Assembly.RemainderPieces
+import DISFact.Assembly.TreePdfHolder
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.WilsonPole
