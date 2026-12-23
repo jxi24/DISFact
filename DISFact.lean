@@ -156,8 +156,15 @@ import DISFact.Assembly.AssemblyBornEval
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.OrderOneCutRouting
+import DISFact.Assembly.OrderOneMatch
+import DISFact.Assembly.OrderOneRelabel
+import DISFact.Assembly.OrderOneRelabelPre
+import DISFact.Assembly.OrderOneRelabelWilson
+import DISFact.Assembly.OrderOneRouting
 import DISFact.Assembly.OrderOneTargetOnlyScope
 import DISFact.Assembly.PdfChainGluon
+import DISFact.Assembly.OrderOneWardStep
 import DISFact.Assembly.PdfTwoEmission
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero

@@ -389,72 +389,72 @@ R.15c.1.h274 | DISFact.isBigO_treePole_B75_residue | DimRegTreePole.lean:152 | I
 R.15c.1.h114 | DISFact.GE.splitTerm | DimRegTreeSplit.lean:28 | Integrated piece of the `ε`-split
 R.15c.1.h115 | DISFact.termEvalDAt_eq_split | DimRegTreeSplit.lean:37 | [GE.E29] of a single-chain term is a finite `ε`-split
 R.15c.1.h116 | DISFact.tendsto_term_of_remainder_tree_chain | DimRegTreeSplit.lean:56 | Single-chain remainder terms of a tree graph
-P4.d1.d3 | DISFact.partonOfField | Factorize.lean:44 | Parton of a field label (quark and antiquark keep their flavor; every other s...
-P4.d1.d4 | DISFact.partonIn | Factorize.lean:52 | Parton entering `H` from `A`
-P4.d1.d5 | DISFact.collinearOrder | Factorize.lean:60 | Order of the collinear subgraph in powers of `a_s`
-P4.d1.d6 | DISFact.CoeffFn.scale | Factorize.lean:64 | Scaled kernel `c · Z` of a coefficient function
-P4.d1.d12 | DISFact.targetSelfEnergyVertices | Factorize.lean:72 | Target-leg self-energy vertices of a cut graph
-P4.d1.d7 | DISFact.pdfCtTerm | Factorize.lean:92 | MS-bar PDF counterterm of one term for the collinear vertex set `A` at the fa...
-P4.d1.d8 | DISFact.pdfCtMap | Factorize.lean:103 | PDF-counterterm map `K_R` of region `R`
-P4.d1.d9 | DISFact.regionTermExprRen | Factorize.lean:110 | Region term with the renormalizing approximator `T_R + K_R` (Collins (2011) §...
-P4.d1.1 | DISFact.regionPdfCt | Factorize.lean:120 | MS-bar PDF counterterm of a region term at the factorization scale `μf` (Coll...
-P4.d1 | DISFact.regionTermValue | Factorize.lean:141 | Dim-reg value of a subtraction term
-P4.d1.d2 | DISFact.regionRemainderValue | Factorize.lean:148 | Dim-reg value of the remainder `DR[Γ − ∑_R C_R Γ]`
-P4.d1.4 | DISFact.regionTermValue_eq_ren | Factorize.lean:154 | The region value is the dim-reg value of the region term built with the renor...
-P4.d1.d10 | DISFact.pdfCtExprs | Factorize.lean:162 | PDF-counterterm terms
-P4.d1.5 | DISFact.approx_mem_pdfCtExprs | Factorize.lean:167 | The approximator maps PDF-counterterm terms to PDF-counterterm terms
-P4.d1.6 | DISFact.pdfCtMap_mem_pdfCtExprs | Factorize.lean:187 | The PDF-counterterm map lands in the PDF-counterterm terms
-P4.d1.19 | DISFact.pdfCtMap_eq_zero_of_order | Factorize.lean:200 | No PDF counterterm at collinear order `0`
-P4.d1.9 | DISFact.pdfCtMap_eq_zero_of_target | Factorize.lean:211 | No PDF counterterm for the all-hard region
-P4.d1.10 | DISFact.plusPart_hardSub_comp | Factorize.lean:219 | Composing with the hard-part substitution [RG.11.d4] keeps the plus part [GE....
-P4.d1.11 | DISFact.termEvalD_kGluonsExcept_momProj | Factorize.lean:236 | One approximated piece of a PDF-counterterm term has the term's value ([GE.15h])
-P4.d1.12 | DISFact.termEvalD_addPair | Factorize.lean:259 | A collinear pair projection [RG.11.d7] does not change the dim-reg value of a...
-P4.d1.13 | DISFact.evalD_approxTerm_eq | Factorize.lean:268 | `T_R` keeps the value of a PDF-counterterm term ((iii) of [P4.d1.8], per term)
-P4.d1.d11 | DISFact.pdfCtExprsAbove | Factorize.lean:295 | PDF-counterterm terms above `A`
-P4.d1.14 | DISFact.approx_mem_pdfCtExprsAbove | Factorize.lean:301 | The approximator maps PDF-counterterm terms above `A` to such terms (as [P4.d...
-P4.d1.15 | DISFact.pdfCtMap_mem_pdfCtExprsAbove | Factorize.lean:326 | The PDF-counterterm map of `R` lands in the PDF-counterterm terms above any `...
-P4.d1.16 | DISFact.regionTermExpr_sub_ren_mem_above | Factorize.lean:340 | At a top region `H`, `C_R − C_R^ren` consists of PDF-counterterm terms above...
-P4.d1.17 | DISFact.evalD_approx_eq_of_above | Factorize.lean:362 | (iii) of [P4.d1.8] from [P4.d1.13]
-P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | Factorize.lean:377 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
-P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | Factorize.lean:399 | Reduction of [P4.d1.2] to the top region (region-terms agent, 2026-12-06)
-P4.d1.18 | DISFact.sum_regionPdfCt_eq_zero_of_top_target | Factorize.lean:431 | [P4.d1.2] at a target-only top region with one parton per side
-P4.d1.20 | DISFact.regionPdfCt_eq_zero_of_pdfCtMap | Factorize.lean:443 | No PDF counterterm in any region
-P4.d1.21 | DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy | Factorize.lean:457 | A target-leg self-energy carries most of the `g_s` power
-P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:498 | PDF counterterm cancellation
-P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:521 | One-loop subtraction identity
-R.15a.1 | DISFact.tendsto_sum_remainderValueDExt_of_dimReg | Factorize.lean:544 | (c2.0) Dim-reg continuity of the remainder of one forward graph (B21 (c2.0))
-R.15a.2 | DISFact.tendsto_sum_remainderValueDExt | Factorize.lean:570 | (c2.0) summed over graphs
-R.15a.3.p2d | DISFact.two_le_of_mem_disGraphs_hasCt | Factorize.lean:593 | A counterterm graph has `gPower ≥ 2` (B54)
-R.15a.3.p2k | DISFact.regionValueD | Factorize.lean:614 | Dim-reg value of the region terms of a DIS cut graph (B61, decision (i) for [...
-R.15a.3.keep.h7 | DISFact.regionValueD_eq_zero_of_not_keep | Factorize.lean:620 | A graph failing `Keep` has no region [RG.5], so its region-term value [R.15a....
-R.15a.3.p2l | DISFact.remainderUVValueD_ct_eq | Factorize.lean:630 | The UV value of a counterterm graph's remainder (B61, decision (i) for [R.15a...
-R.15a.3.p2h | DISFact.evalD_disExpr_ct_of_not_mem_labellings | Factorize.lean:663 | Classification of the counterterm graphs at `gPower = 2` (B54, step 1)
-R.15a.3.p2i.r1 | DISFact.regionValueD_ctHandbag_relabel | Factorize.lean:703 | Relabelling invariance of the counterterm handbags' region terms (second conj...
-R.15a.3.p2i | DISFact.evalD_disExpr_ctHandbag_relabel | Factorize.lean:756 | Relabelling invariance of the counterterm handbags' values (B54, step 2)
-R.15a.3.p2j | DISFact.ctHandbag_partner_sum_eq_zero | Factorize.lean:785 | The partner identity (B53 route (i), B54 steps 3–4)
-R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | Factorize.lean:884 | The antiquark-flow partner identity (B63, decision (A), project lead 2026-12-14)
-R.15a.3.p2n | DISFact.remainderUVValueD_eq_zero_of_lowOrder | Factorize.lean:978 | At `gPower = k ≤ 1` the UV value [R.15a.d1] of every DIS cut graph is `0`
-R.15a.3.p2 | DISFact.tendsto_sum_vertexClass_remainderUVValueD | Factorize.lean:1000 | [TODO-def] Each vertex `uvSub` cancels its `ctCurrent` graph in the limit (B9...
-R.15a.3.p3 | DISFact.tendsto_sum_struckClass_remainderUVValueD | Factorize.lean:1030 | [TODO-def] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in t...
-R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:1058 | B21 (c2.i)–(c2.iii)
-R.15a.3.E.h1 | DISFact.sum_notKeep_remainderUVValueD_lowOrder | Factorize.lean:1078 | The low-order case of [R.15a.3.E] (B67)
-R.15a.3.E.h2 | DISFact.tendsto_sum_notKeep_remainderUVValueD_two | Factorize.lean:1098 | [TODO-def] The order-two case of [R.15a.3.E] (B67, "Scope of E")
-R.15a.3.E | DISFact.tendsto_sum_notKeep_remainderUVValueD | Factorize.lean:1115 | The UV values of the graphs failing `Keep` vanish in the limit (B67, Codex pr...
-R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:1153 | B21 condition 2
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1216 | Split of the structure function at one loop
-P4.h8.h2 | DISFact.regionPdfCt_eq_zero_of_gPower_lt_two | Factorize.lean:1241 | A graph below order two carries no PDF counterterm in any region, since every...
-P4.h7.h93 | DISFact.sum_regionTermValue_of_mem_bornLabellings | Factorize.lean:1254 | A Born labelling has one subtraction term, its target projection
-P4.h7 | DISFact.sum_regionTermValue_born | Factorize.lean:1275 | The weighted Born convolution equals the order-zero region sum at positive Bj...
-P4.h7.h94 | DISFact.tendsto_sum_regionTermValue_born | Factorize.lean:1321 | The Born case of P4 follows from the exact matching near zero regulator
-P4.h8.h16 | DISFact.tendsto_sum_regionTermValue_one_of_ward | Factorize.lean:1340 | Once the order-one region sum has been identified with the Born pairing with...
-P4.h8.s1.z7 | DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly | Factorize.lean:1364 | Target-only insertions vanish
-P4.h8.s1.z | DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent | Factorize.lean:1378 | Order-one DIS graphs outside the cut-adjacent classes
-P4.h8.s1 | DISFact.sum_regionTermValue_one_eq_adjacent | Factorize.lean:1395 | DIS-side classification at order one
-P4.h8.s2 | DISFact.sum_born_pdfBare_one_eq_wilson | Factorize.lean:1438 | PDF-side classification at order one
-P4.h8.s3 | DISFact.sum_regionTermValue_adjacent_eq_wilson | Factorize.lean:1463 | [TODO-def] Family matching at order one
-P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1482 | Labelled order-one Ward matching
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1513 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1541 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P4.d1.d3 | DISFact.partonOfField | Factorize.lean:45 | Parton of a field label (quark and antiquark keep their flavor; every other s...
+P4.d1.d4 | DISFact.partonIn | Factorize.lean:53 | Parton entering `H` from `A`
+P4.d1.d5 | DISFact.collinearOrder | Factorize.lean:61 | Order of the collinear subgraph in powers of `a_s`
+P4.d1.d6 | DISFact.CoeffFn.scale | Factorize.lean:65 | Scaled kernel `c · Z` of a coefficient function
+P4.d1.d12 | DISFact.targetSelfEnergyVertices | Factorize.lean:73 | Target-leg self-energy vertices of a cut graph
+P4.d1.d7 | DISFact.pdfCtTerm | Factorize.lean:93 | MS-bar PDF counterterm of one term for the collinear vertex set `A` at the fa...
+P4.d1.d8 | DISFact.pdfCtMap | Factorize.lean:104 | PDF-counterterm map `K_R` of region `R`
+P4.d1.d9 | DISFact.regionTermExprRen | Factorize.lean:111 | Region term with the renormalizing approximator `T_R + K_R` (Collins (2011) §...
+P4.d1.1 | DISFact.regionPdfCt | Factorize.lean:121 | MS-bar PDF counterterm of a region term at the factorization scale `μf` (Coll...
+P4.d1 | DISFact.regionTermValue | Factorize.lean:142 | Dim-reg value of a subtraction term
+P4.d1.d2 | DISFact.regionRemainderValue | Factorize.lean:149 | Dim-reg value of the remainder `DR[Γ − ∑_R C_R Γ]`
+P4.d1.4 | DISFact.regionTermValue_eq_ren | Factorize.lean:155 | The region value is the dim-reg value of the region term built with the renor...
+P4.d1.d10 | DISFact.pdfCtExprs | Factorize.lean:163 | PDF-counterterm terms
+P4.d1.5 | DISFact.approx_mem_pdfCtExprs | Factorize.lean:168 | The approximator maps PDF-counterterm terms to PDF-counterterm terms
+P4.d1.6 | DISFact.pdfCtMap_mem_pdfCtExprs | Factorize.lean:188 | The PDF-counterterm map lands in the PDF-counterterm terms
+P4.d1.19 | DISFact.pdfCtMap_eq_zero_of_order | Factorize.lean:201 | No PDF counterterm at collinear order `0`
+P4.d1.9 | DISFact.pdfCtMap_eq_zero_of_target | Factorize.lean:212 | No PDF counterterm for the all-hard region
+P4.d1.10 | DISFact.plusPart_hardSub_comp | Factorize.lean:220 | Composing with the hard-part substitution [RG.11.d4] keeps the plus part [GE....
+P4.d1.11 | DISFact.termEvalD_kGluonsExcept_momProj | Factorize.lean:237 | One approximated piece of a PDF-counterterm term has the term's value ([GE.15h])
+P4.d1.12 | DISFact.termEvalD_addPair | Factorize.lean:260 | A collinear pair projection [RG.11.d7] does not change the dim-reg value of a...
+P4.d1.13 | DISFact.evalD_approxTerm_eq | Factorize.lean:269 | `T_R` keeps the value of a PDF-counterterm term ((iii) of [P4.d1.8], per term)
+P4.d1.d11 | DISFact.pdfCtExprsAbove | Factorize.lean:296 | PDF-counterterm terms above `A`
+P4.d1.14 | DISFact.approx_mem_pdfCtExprsAbove | Factorize.lean:302 | The approximator maps PDF-counterterm terms above `A` to such terms (as [P4.d...
+P4.d1.15 | DISFact.pdfCtMap_mem_pdfCtExprsAbove | Factorize.lean:327 | The PDF-counterterm map of `R` lands in the PDF-counterterm terms above any `...
+P4.d1.16 | DISFact.regionTermExpr_sub_ren_mem_above | Factorize.lean:341 | At a top region `H`, `C_R − C_R^ren` consists of PDF-counterterm terms above...
+P4.d1.17 | DISFact.evalD_approx_eq_of_above | Factorize.lean:363 | (iii) of [P4.d1.8] from [P4.d1.13]
+P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | Factorize.lean:378 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
+P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | Factorize.lean:400 | Reduction of [P4.d1.2] to the top region (region-terms agent, 2026-12-06)
+P4.d1.18 | DISFact.sum_regionPdfCt_eq_zero_of_top_target | Factorize.lean:432 | [P4.d1.2] at a target-only top region with one parton per side
+P4.d1.20 | DISFact.regionPdfCt_eq_zero_of_pdfCtMap | Factorize.lean:444 | No PDF counterterm in any region
+P4.d1.21 | DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy | Factorize.lean:458 | A target-leg self-energy carries most of the `g_s` power
+P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:499 | PDF counterterm cancellation
+P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:522 | One-loop subtraction identity
+R.15a.1 | DISFact.tendsto_sum_remainderValueDExt_of_dimReg | Factorize.lean:545 | (c2.0) Dim-reg continuity of the remainder of one forward graph (B21 (c2.0))
+R.15a.2 | DISFact.tendsto_sum_remainderValueDExt | Factorize.lean:571 | (c2.0) summed over graphs
+R.15a.3.p2d | DISFact.two_le_of_mem_disGraphs_hasCt | Factorize.lean:594 | A counterterm graph has `gPower ≥ 2` (B54)
+R.15a.3.p2k | DISFact.regionValueD | Factorize.lean:615 | Dim-reg value of the region terms of a DIS cut graph (B61, decision (i) for [...
+R.15a.3.keep.h7 | DISFact.regionValueD_eq_zero_of_not_keep | Factorize.lean:621 | A graph failing `Keep` has no region [RG.5], so its region-term value [R.15a....
+R.15a.3.p2l | DISFact.remainderUVValueD_ct_eq | Factorize.lean:631 | The UV value of a counterterm graph's remainder (B61, decision (i) for [R.15a...
+R.15a.3.p2h | DISFact.evalD_disExpr_ct_of_not_mem_labellings | Factorize.lean:664 | Classification of the counterterm graphs at `gPower = 2` (B54, step 1)
+R.15a.3.p2i.r1 | DISFact.regionValueD_ctHandbag_relabel | Factorize.lean:704 | Relabelling invariance of the counterterm handbags' region terms (second conj...
+R.15a.3.p2i | DISFact.evalD_disExpr_ctHandbag_relabel | Factorize.lean:757 | Relabelling invariance of the counterterm handbags' values (B54, step 2)
+R.15a.3.p2j | DISFact.ctHandbag_partner_sum_eq_zero | Factorize.lean:786 | The partner identity (B53 route (i), B54 steps 3–4)
+R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | Factorize.lean:885 | The antiquark-flow partner identity (B63, decision (A), project lead 2026-12-14)
+R.15a.3.p2n | DISFact.remainderUVValueD_eq_zero_of_lowOrder | Factorize.lean:979 | At `gPower = k ≤ 1` the UV value [R.15a.d1] of every DIS cut graph is `0`
+R.15a.3.p2 | DISFact.tendsto_sum_vertexClass_remainderUVValueD | Factorize.lean:1001 | [TODO-def] Each vertex `uvSub` cancels its `ctCurrent` graph in the limit (B9...
+R.15a.3.p3 | DISFact.tendsto_sum_struckClass_remainderUVValueD | Factorize.lean:1031 | [TODO-def] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in t...
+R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:1059 | B21 (c2.i)–(c2.iii)
+R.15a.3.E.h1 | DISFact.sum_notKeep_remainderUVValueD_lowOrder | Factorize.lean:1079 | The low-order case of [R.15a.3.E] (B67)
+R.15a.3.E.h2 | DISFact.tendsto_sum_notKeep_remainderUVValueD_two | Factorize.lean:1099 | [TODO-def] The order-two case of [R.15a.3.E] (B67, "Scope of E")
+R.15a.3.E | DISFact.tendsto_sum_notKeep_remainderUVValueD | Factorize.lean:1116 | The UV values of the graphs failing `Keep` vanish in the limit (B67, Codex pr...
+R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:1154 | B21 condition 2
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1217 | Split of the structure function at one loop
+P4.h8.h2 | DISFact.regionPdfCt_eq_zero_of_gPower_lt_two | Factorize.lean:1242 | A graph below order two carries no PDF counterterm in any region, since every...
+P4.h7.h93 | DISFact.sum_regionTermValue_of_mem_bornLabellings | Factorize.lean:1255 | A Born labelling has one subtraction term, its target projection
+P4.h7 | DISFact.sum_regionTermValue_born | Factorize.lean:1276 | The weighted Born convolution equals the order-zero region sum at positive Bj...
+P4.h7.h94 | DISFact.tendsto_sum_regionTermValue_born | Factorize.lean:1322 | The Born case of P4 follows from the exact matching near zero regulator
+P4.h8.h16 | DISFact.tendsto_sum_regionTermValue_one_of_ward | Factorize.lean:1341 | Once the order-one region sum has been identified with the Born pairing with...
+P4.h8.s1.z7 | DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly | Factorize.lean:1365 | Target-only insertions vanish
+P4.h8.s1.z | DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent | Factorize.lean:1379 | Order-one DIS graphs outside the cut-adjacent classes
+P4.h8.s1 | DISFact.sum_regionTermValue_one_eq_adjacent | Factorize.lean:1396 | DIS-side classification at order one
+P4.h8.s2 | DISFact.sum_born_pdfBare_one_eq_wilson | Factorize.lean:1439 | PDF-side classification at order one
+P4.h8.s3 | DISFact.sum_regionTermValue_adjacent_eq_wilson | Factorize.lean:1463 | Family matching at order one
+P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1511 | Labelled order-one Ward matching
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1542 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1570 | P5.1 for one instance, from [R.15], [P4] and [P3]
 R.15c.1.h191 | DISFact.lowOrder_nonTarget_kind | LowOrderChain.lean:16 | At order at most one, every non-target vertex is a current or a quark-gluon v...
 R.15c.1.h192 | DISFact.lowOrder_quark_slots | LowOrderChain.lean:63 | Each non-target vertex has a unique quark and a unique antiquark slot, of the...
 R.15c.1.h193 | DISFact.GE.nextQuark_lowOrder | LowOrderChain.lean:94 | At a non-target vertex, the quark walk has a unique next edge, with the same...
@@ -596,6 +596,65 @@ P4.h8.s1.m10 | DISFact.orderOneAdjacentLabellings_subset | OrderOneClassify.lean
 P4.h8.s2.m7 | DISFact.orderOneWilsonLabellings_subset | OrderOneClassify.lean:257 | The labellings of a one-emission Wilson representative are order-one PDF grap...
 P4.h8.s2.m8 | DISFact.partonOptionEquiv | OrderOneClassify.lean:267 | Partons are the gluon or a flavour with a fermion orientation
 P4.h8.s2.m9 | DISFact.sum_parton_eq | OrderOneClassify.lean:281 | A sum over partons splits into the gluon and the quark/antiquark terms
+P4.h8.m.d7 | DISFact.OrderOne.zcomb | OrderOneCutRouting.lean:22 | Loop part of a line momentum, for any component
+P4.h8.m.h10 | DISFact.OrderOne.sum_two_loops | OrderOneCutRouting.lean:27 | A sum over the two loops
+P4.h8.m.h11 | DISFact.OrderOne.flow_expand | OrderOneCutRouting.lean:36 | Dual flows of the cut line `c` and of the coordinate of loop `i`
+P4.h8.m.h12 | DISFact.OrderOne.zcomb_change | OrderOneCutRouting.lean:66 | Loop parts of all line momenta agree for two routings when the cut line's agr...
+P4.h8.m.d8 | DISFact.OrderOne.cutHat | OrderOneCutRouting.lean:137 | Hard cut kinematics
+P4.h8.m.d9 | DISFact.OrderOne.cutWeight | OrderOneCutRouting.lean:141 | Cut weight of [P4.h8.h11] as a function of the cut-line momentum
+P4.h8.m.d10 | DISFact.OrderOne.cutLoops | OrderOneCutRouting.lean:145 | Loop momenta from the cut-line loop momentum `K` and the other loop `ζ`
+P4.h8.m.h13a | DISFact.OrderOne.eq_or_eq_of_two | OrderOneCutRouting.lean:150 | One of two loops
+P4.h8.m.h13b | DISFact.OrderOne.lineMomentum_two_loops | OrderOneCutRouting.lean:157 | Line momentum of the cut line in a two-loop routing
+P4.h8.m.h13c | DISFact.OrderOne.cutTarget_two_loops | OrderOneCutRouting.lean:167 | On-shell target of the cut line at given light-front variables
+P4.h8.m.h13d | DISFact.OrderOne.assembleD_two_loops | OrderOneCutRouting.lean:179 | Solved loop momenta [GE.E14c] of a two-loop term with the single cut line `c`...
+P4.h8.m.h13e | DISFact.OrderOne.hardMap_two_loops | OrderOneCutRouting.lean:217 | Hard map and cut weight [GE.E14m] of a two-loop `hardPlus` term with the sing...
+P4.h8.m.h13f | DISFact.OrderOne.integral_one_free | OrderOneCutRouting.lean:262 | Integral over the single free minus component
+P4.h8.m.h13 | DISFact.OrderOne.termEvalDAt_two_loop_cut | OrderOneCutRouting.lean:271 | [GE.E29] of a two-loop `hardPlus` term with the single cut line `c`
+P4.h8.m.h14 | DISFact.OrderOne.zcomb_cutLoops | OrderOneCutRouting.lean:312 | The loop momenta [P4.h8.m.d10] have cut-line loop momentum `K`
+P4.h8.m.h15 | DISFact.OrderOne.integral_cut_line | OrderOneCutRouting.lean:328 | The two loop variables as the cut-line momentum and the other loop
+P4.h8.m.h16 | DISFact.OrderOne.integral_sign_shift | OrderOneCutRouting.lean:360 | Sign and shift of one real variable
+P4.h8.m.h17 | DISFact.OrderOne.integral_two_loop_cut_routing | OrderOneCutRouting.lean:371 | Routing independence of a two-loop `hardPlus` term with one cut line
+P4.h8.m.h18 | DISFact.OrderOne.ltCoeff_zero | OrderOneCutRouting.lean:433 | At zero hard direction the regulated coefficient [GE.E21a] vanishes
+P4.h8.m.h19 | DISFact.OrderOne.preIntegrandD_congr_momenta | OrderOneCutRouting.lean:439 | The pair-projected pre-integrand [GE.E26d] of a graph with one target gluon d...
+P4.h8.m.d11 | DISFact.OrderOne.projTerm | OrderOneCutRouting.lean:531 | The projected term [RG.11.d8] of a base term with one quark pair projection
+P4.h8.m.d12 | DISFact.OrderOne.projLoops | OrderOneCutRouting.lean:536 | Collinear projection of all loop momenta
+P4.h8.m.h20 | DISFact.OrderOne.mem_inflowLoops_of_spans | OrderOneCutRouting.lean:539 | If the target legs span the loops, every loop flows into the hard part
+P4.h8.m.h21 | DISFact.OrderOne.projTerm_momenta | OrderOneCutRouting.lean:556 | Propagator and vertex momenta of the projected term [P4.h8.m.d11]
+P4.h8.m.h22 | DISFact.OrderOne.lineMomentum_of_zcomb | OrderOneCutRouting.lean:580 | Line momenta agree when the loop parts and the photon coefficients do
+P4.h8.m.h23 | DISFact.OrderOne.exists_solveLoops_single | OrderOneCutRouting.lean:593 | Solve loop [GE.E14g] of a term with one cut line
+P4.h8.m1 | DISFact.OrderOne.isRegion_adjacent | OrderOneMatch.lean:25 | The target alone is a region of the cut-adjacent graph
+P4.h8.m2 | DISFact.OrderOne.quarkAttach_adjacent | OrderOneMatch.lean:87 | Quark attachments of the target region
+P4.h8.m3 | DISFact.OrderOne.oneTargetGluon_adjacent | OrderOneMatch.lean:96 | The only gluon line of the cut-adjacent graph joins the target to the emission
+P4.h8.m.d1 | DISFact.OrderOne.adjTerm | OrderOneMatch.lean:110 | The projected term of a routing of a labelled cut-adjacent graph at the image...
+P4.h8.m.d2 | DISFact.OrderOne.adjTerm₀ | OrderOneMatch.lean:125 | The projected term of the cut-adjacent representative at the target region
+P4.h8.m4 | DISFact.OrderOne.nodup_fields_adjacent | OrderOneMatch.lean:133 | Species are distinct at each vertex of the cut-adjacent graph
+P4.h8.m5 | DISFact.OrderOne.slots_adjacent | OrderOneMatch.lean:141 | Each species occurs at most once at a vertex of the cut-adjacent graph
+P4.h8.m.d3 | DISFact.OrderOne.adjChain | OrderOneMatch.lean:151 | The quark flow of the cut-adjacent graph, as outgoing quark half-edges
+P4.h8.m6 | DISFact.OrderOne.openChain_adjacent_relabel | OrderOneMatch.lean:155 | The open chain of a labelled cut-adjacent graph is the image of the chain of...
+P4.h8.m7 | DISFact.OrderOne.closedFermionLoops_adjacent_relabel | OrderOneMatch.lean:177 | No labelling of the cut-adjacent graph has a closed fermion loop
+P4.h8.m8 | DISFact.OrderOne.colorFactorD_adjacent_relabel | OrderOneMatch.lean:203 | The colour factor of the cut-adjacent graph transports along a relabelling
+P4.h8.m9 | DISFact.OrderOne.gnum_adjTerm | OrderOneMatch.lean:226 | The K-gluon marks of the projected term transport along a relabelling
+P4.h8.m10 | DISFact.OrderOne.preIntegrandD_adjTerm | OrderOneMatch.lean:254 | Pre-integrand of the projected cut-adjacent term along a relabelling , at equ...
+P4.h8.m11 | DISFact.OrderOne.termEvalDAt_adjTerm | OrderOneMatch.lean:345 | [GE.E29] of the projected cut-adjacent term along a relabelling
+P4.h8.m16 | DISFact.OrderOne.not_proportional_of_spans | OrderOneMatch.lean:382 | The target legs of a two-loop routing that they span are not all proportional...
+P4.h8.m19 | DISFact.OrderOne.legs_adjacent | OrderOneMatch.lean:419 | Loop coefficients of the target legs of the cut-adjacent graph in terms of th...
+P4.h8.m17 | DISFact.OrderOne.lines_ne_adjacent | OrderOneMatch.lean:449 | The uncut and the cut quark line of the cut-adjacent graph do not carry the s...
+P4.h8.m18 | DISFact.OrderOne.onShellInsertion_adjacent | OrderOneMatch.lean:469 | The cut-adjacent graph has no on-shell self-energy insertion [GE.E27b]
+P4.h8.m20 | DISFact.OrderOne.forms_adjacent | OrderOneMatch.lean:516 | Every half-edge of the cut-adjacent graph carries, up to sign, the loop momen...
+P4.h8.m.d13 | DISFact.OrderOne.adjCutEnd | OrderOneMatch.lean:545 | Left half-edge of the cut quark line of the cut-adjacent graph
+P4.h8.m21 | DISFact.OrderOne.solveLoops_adjacent | OrderOneMatch.lean:548 | Solve loop of the cut-adjacent graph
+P4.h8.m22 | DISFact.OrderOne.qCoeff_adjacent | OrderOneMatch.lean:610 | Photon coefficients of the cut-adjacent graph when `q` avoids the target legs
+P4.h8.m23 | DISFact.OrderOne.flow_det_adjacent | OrderOneMatch.lean:649 | Flows of the cut-adjacent graph are fixed by the legs `0` and `2`
+P4.h8.m24 | DISFact.OrderOne.inflow_adjacent | OrderOneMatch.lean:680 | The projected cut-adjacent term is [P4.h8.m.d11], and all loops flow into its...
+P4.h8.m25 | DISFact.OrderOne.termEvalDAt_adjTerm₀_cut | OrderOneMatch.lean:689 | The two-loop cut formula [P4.h8.m.h13] for the projected cut-adjacent term
+P4.h8.m26 | DISFact.OrderOne.preIntegrandD_adjTerm₀_congr | OrderOneMatch.lean:747 | The projected cut-adjacent pre-integrand depends on the routing through the l...
+P4.h8.m12 | DISFact.OrderOne.integral_termEvalDAt_adjTerm₀_routing | OrderOneMatch.lean:804 | Routing independence of the projected cut-adjacent term
+P4.h8.r1 | DISFact.OrderOne.evalD_adjacent_relabel | OrderOneMatch.lean:828 | Relabelling invariance of the projected cut-adjacent term
+P4.h8.r2.h6 | DISFact.OrderOne.pdfGraphValue_of_spans | OrderOneMatch.lean:910 | The value of a PDF graph whose routing spans the target legs as a tree integr...
+P4.h8.r2 | DISFact.OrderOne.pdfGraphValue_wilson_relabel | OrderOneMatch.lean:936 | Relabelling invariance of the one-emission Wilson values [P4.h8.d2] (uses [P4...
+P4.h8.m13 | DISFact.OrderOne.sum_pdfGraphValue_wilson | OrderOneMatch.lean:989 | The Wilson class sum is the number of labellings times the representative
+P4.h8.m14 | DISFact.OrderOne.sum_regionTerm_adjacent | OrderOneMatch.lean:1005 | The region sum of a labelled cut-adjacent graph is the target projection of t...
+P4.h8.m15 | DISFact.OrderOne.evalD_adjacent_eq_wilson | OrderOneMatch.lean:1026 | [TODO-def] Ward matching of the representatives at a fixed emission side
 P4.h8.s2.z32 | DISFact.pdfPreIntegrandD_eq_zero_of_gluonic | OrderOnePdf.lean:21 | A PDF term whose graph has a `ggg` or ghost vertex is outside the scope of th...
 P4.h8.s2.z33 | DISFact.pdfGraphValue_one_eq_zero_of_gluonic | OrderOnePdf.lean:49 | An order-one quark or antiquark PDF graph with a `ggg` or ghost vertex has va...
 P4.h8.s2.z4 | DISFact.pdfGraphValue_one_eq_zero_of_targetOnly | OrderOnePdf.lean:154 | An order-one PDF graph with a target-only `qqg` insertion has value `0` for s...
@@ -645,6 +704,115 @@ P4.h8.s2.z29 | DISFact.OrderOnePdfData.pair_ep | OrderOnePdfVanish.lean:339 | Un
 P4.h8.s2.z29 | DISFact.OrderOnePdfData.pair_y | OrderOnePdfVanish.lean:361 | The parton leg of an operator ends at the target, at the other operator or at...
 P4.h8.s2.z30 | DISFact.OrderOnePdfData.loopCoeff_op | OrderOnePdfVanish.lean:388 | Momentum conservation at an operator
 P4.h8.s2.z31 | DISFact.OrderOnePdfData.target_like | OrderOnePdfVanish.lean:409 | If both parton legs end at the target and every leg of the interaction vertex...
+P4.h8.r1.h1 | DISFact.OrderOne.TargetSpans | OrderOneRelabel.lean:22 | No direction in loop space avoids the target legs
+P4.h8.r1.h2 | DISFact.OrderOne.hardShape_eq_tree_of_spans | OrderOneRelabel.lean:27 | A routing whose target legs span the loops has the tree shape [GE.E27g]
+P4.h8.r1.h3 | DISFact.OrderOne.uvSubsOf_eq_nil_of_spans | OrderOneRelabel.lean:67 | If the target legs span the loops, no loop is a UV subgraph [GE.19a]
+P4.h8.r1.h4 | DISFact.OrderOne.targetSpans_of_lines | OrderOneRelabel.lean:92 | The target legs span the loops if every line is a combination of them
+P4.h8.r1.h5 | DISFact.OrderOne.targetSpans_of_unrelabel | OrderOneRelabel.lean:112 | Spanning passes from the pulled-back routing to the relabelled graph
+P4.h8.r1.h6 | DISFact.OrderOne.targetSpans_adjacent | OrderOneRelabel.lean:120 | Target legs span the loops of the cut-adjacent graph [P4.h8.d1]
+P4.h8.r2.h1 | DISFact.OrderOne.targetSpans_wilson | OrderOneRelabel.lean:151 | Target legs span the loops of the one-emission Wilson graph [P4.h8.d2]
+P4.h8.r1.d1a | DISFact.OrderOne.treeMat | OrderOneRelabel.lean:190 | Cut matrix [GE.E14h] of the cut lines `r` and solve loops `s`
+P4.h8.r1.d1b | DISFact.OrderOne.treeTgt | OrderOneRelabel.lean:195 | On-shell target [GE.E14] of a cut line at `l_reg² = 0`
+P4.h8.r1.d1c | DISFact.OrderOne.treeAsm | OrderOneRelabel.lean:200 | Full loop momenta [GE.E14c]
+P4.h8.r1.d1d | DISFact.OrderOne.treeHardCut | OrderOneRelabel.lean:212 | Hard cut line [GE.E14n]
+P4.h8.r1.d1e | DISFact.OrderOne.treeHardMap | OrderOneRelabel.lean:219 | On-shell hard kinematics and Jacobian [GE.E14m]
+P4.h8.r1.d1f | DISFact.OrderOne.treeJac | OrderOneRelabel.lean:244 | Cut Jacobian [GE.E14a]
+P4.h8.r1.d1 | DISFact.OrderOne.treeValueAt | OrderOneRelabel.lean:254 | The value [GE.E29] of a tree term at fixed light-front variables as a functio...
+P4.h8.r1.h7 | DISFact.OrderOne.termEvalDAt_eq_treeValueAt | OrderOneRelabel.lean:264 | [GE.E29] at zero hard direction is [P4.h8.r1.d1] of the term's data
+P4.h8.r1.h8 | DISFact.OrderOne.treeValueAt_congr_cut | OrderOneRelabel.lean:327 | [P4.h8.r1.d1] depends on the cut list through the labels it reads
+P4.h8.r1.h9 | DISFact.OrderOne.tgtLoop_unrelabel | OrderOneRelabel.lean:347 | The target-loop test [GE.E8a] of a relabelled term
+P4.h8.r1.h10 | DISFact.OrderOne.termEvalDAt_unrelabel_of | OrderOneRelabel.lean:363 | Transport of [GE.E29] along a relabelling, for any number of loops
+P4.h8.r1.d2 | DISFact.OrderOne.OneTargetGluon | OrderOneRelabelPre.lean:22 | The only gluon line runs from the target half-edge `hT` to `hH`
+P4.h8.r1.h11 | DISFact.OrderOne.OneTargetGluon.relabel | OrderOneRelabelPre.lean:31 | [P4.h8.r1.d2] transports along a relabelling
+P4.h8.r1.h12 | DISFact.OrderOne.gluonReps_of_one | OrderOneRelabelPre.lean:46 | The gluon representatives [GE.E24a] of [P4.h8.r1.d2]
+P4.h8.r1.h13 | DISFact.OrderOne.tgtGluonReps_of_one | OrderOneRelabelPre.lean:62 | The gluon of [P4.h8.r1.d2] is a target gluon [GE.E24j]; no gluon is inner
+P4.h8.r1.d3 | DISFact.OrderOne.tgtEnds | OrderOneRelabelPre.lean:70 | Coefficient and the two slashed ends (target end, hard end) of the target glu...
+P4.h8.r1.h14 | DISFact.OrderOne.tgtGluonKEntry_of_one | OrderOneRelabelPre.lean:80 | The entry [GE.E24m] at the representative, in terms of [P4.h8.r1.d3]
+P4.h8.r1.d5 | DISFact.OrderOne.vertexCoupling | OrderOneRelabelPre.lean:99 | Coupling of a vertex [GE.E24c] for the kinematic data `K`
+P4.h8.r1.d4 | DISFact.OrderOne.gluonVertexLine | OrderOneRelabelPre.lean:108 | Flat line of a vertex [GE.E24c] with the slashed target-gluon ends `eT` (targ...
+P4.h8.r1.h15 | DISFact.OrderOne.vertexLineD_of_one | OrderOneRelabelPre.lean:122 | [GE.E24c] with the single entry of a target gluon line is [P4.h8.r1.d4]
+P4.h8.r1.h16a | DISFact.OrderOne.perm_filter_map | OrderOneRelabelPre.lean:150 | Filtering commutes with transport of a list up to permutation (public copy of...
+P4.h8.r1.h16 | DISFact.OrderOne.findField_relabel | OrderOneRelabelPre.lean:159 | Transport of the half-edge of a species that occurs at most once at a vertex
+P4.h8.r1.h17 | DISFact.OrderOne.gluonVertexLine_relabel | OrderOneRelabelPre.lean:185 | [P4.h8.r1.d4] transports along a relabelling
+P4.h8.r1.h18 | DISFact.OrderOne.chainElemsD_relabel_of | OrderOneRelabelPre.lean:202 | Chain factors [GE.E24f] transport along a relabelling when the vertex lines do
+P4.h8.r1.h19 | DISFact.OrderOne.pairHardMatD_relabel_of_one | OrderOneRelabelPre.lean:225 | The hard matrix [GE.E24x] of a graph with one target gluon line transports al...
+P4.h8.r1.h20 | DISFact.OrderOne.preIntegrandPPT_relabel_of | OrderOneRelabelPre.lean:270 | The target-line pre-integrand [GE.E26d] along a relabelling, when the hard ma...
+P4.h8.r1.h21 | DISFact.OrderOne.targetFactorOn_triple_of | OrderOneRelabelPre.lean:331 | The target amplitude [GE.E11] on three legs of a term without a mapped blob l...
+P4.h8.r1.h22 | DISFact.OrderOne.mergeSort_eq_of_perm | OrderOneRelabelPre.lean:347 | Sorting two permuted lists by an injective key gives the same list
+P4.h8.r1.h23 | DISFact.OrderOne.targetFactorEdges_relabel_three | OrderOneRelabelPre.lean:367 | The target-leg order [GE.E11] of a three-leg target with distinct keys transp...
+P4.h8.r1.h24 | DISFact.OrderOne.targetFactor_relabel_three | OrderOneRelabelPre.lean:393 | The target factor [GE.E11] of a three-leg target with distinct keys at the tr...
+P4.h8.r2.h9 | DISFact.OrderOne.relP | OrderOneRelabelWilson.lean:25 | Partner, vertex, species and kind in a labelling, with the permutations implicit
+P4.h8.r2.h9 | DISFact.OrderOne.relV | OrderOneRelabelWilson.lean:29 | Vertex of a labelled half-edge
+P4.h8.r2.h9 | DISFact.OrderOne.relVP | OrderOneRelabelWilson.lean:33 | Vertex of the partner of a labelled half-edge
+P4.h8.r2.h9 | DISFact.OrderOne.relF | OrderOneRelabelWilson.lean:37 | Species of a labelled half-edge
+P4.h8.r2.h9 | DISFact.OrderOne.relK | OrderOneRelabelWilson.lean:41 | Kind of a labelled vertex
+P4.h8.r2.h10 | DISFact.OrderOne.filter_relabel_single | OrderOneRelabelWilson.lean:45 | A filter with one element at a vertex transports along a relabelling
+P4.h8.r2.h11 | DISFact.OrderOne.filter_relabel_pair | OrderOneRelabelWilson.lean:55 | A filter with two elements at a vertex transports up to order
+P4.h8.r2.h12 | DISFact.OrderOne.any_vertices_relabel | OrderOneRelabelWilson.lean:70 | `List.any` over the vertices transports along a relabelling
+P4.h8.r2.h13 | DISFact.OrderOne.isPdfOp_relabel | OrderOneRelabelWilson.lean:83 | The operator test transports along a relabelling
+P4.h8.r2.h14 | DISFact.OrderOne.eikChain_relabel | OrderOneRelabelWilson.lean:90 | Wilson-line walks transport along a relabelling when the steps do on a set of...
+P4.h8.r2.h33 | DISFact.OrderOne.eikNext_of_slots | OrderOneRelabelWilson.lean:105 | The Wilson step [GE.E9c] at an emission with slots `a`, `b`
+P4.h8.r2.h34 | DISFact.OrderOne.eikNext_none_of | OrderOneRelabelWilson.lean:114 | The Wilson step [GE.E9c] stops away from emissions
+P4.h8.r2.d4 | DISFact.OrderOne.wTowards | OrderOneRelabelWilson.lean:122 | The slot `x` lies on the Wilson line of the operator that emits a quark ([GE....
+P4.h8.r2.d5 | DISFact.OrderOne.wAnti | OrderOneRelabelWilson.lean:131 | The slot `x` lies on the Wilson line of an antiquark operator ([GE.E9e])
+P4.h8.r2.d6 | DISFact.OrderOne.wColor | OrderOneRelabelWilson.lean:139 | The Wilson generator with the near slot `eInf` and the other slot `eOp`
+P4.h8.r2.h35 | DISFact.OrderOne.eikonalVertexColor_eq_wColor | OrderOneRelabelWilson.lean:145 | [GE.E9e] through the near slot
+P4.h8.r2.h15 | DISFact.OrderOne.eikonalVertexColor_swap | OrderOneRelabelWilson.lean:185 | The Wilson generator does not depend on the order of the two slots of an emis...
+P4.h8.r2.h36 | DISFact.OrderOne.vertexColorFactor_emission | OrderOneRelabelWilson.lean:193 | Colour factor at a Wilson emission
+P4.h8.r2.h37 | DISFact.OrderOne.vertexColorFactor_op | OrderOneRelabelWilson.lean:203 | Colour factor at a PDF operator
+P4.h8.r2.h38 | DISFact.OrderOne.col3_relabel | OrderOneRelabelWilson.lean:214 | Colour labels transport along a relabelling
+P4.h8.r2.h39 | DISFact.OrderOne.eikLinesD_of_single | OrderOneRelabelWilson.lean:227 | Eikonal lines [GE.E32d] of a graph with a single uncut Wilson segment `a`–`b`
+P4.h8.r2.h40 | DISFact.OrderOne.pdfChain_of_direct | OrderOneRelabelWilson.lean:260 | The chain [GE.E32] of an order-one graph without `qqg` vertices, from the two...
+P4.h8.r2.d3 | DISFact.OrderOne.wilsonChainMat | OrderOneRelabelWilson.lean:325 | Chain matrix of [P4.h8.d2] with target gluon slot `μ`
+P4.h8.r2.h30 | DISFact.OrderOne.pdfTargetMatD_of_one | OrderOneRelabelWilson.lean:333 | The chain matrix [GE.E26a] of a graph whose only gluon joins the target to it...
+P4.h8.r2.h47a | DISFact.OrderOne.all_hList_relabel | OrderOneRelabelWilson.lean:372 | `List.all` over the half-edges at a vertex transports along a relabelling
+P4.h8.r2.h47b | DISFact.OrderOne.any_hList_relabel | OrderOneRelabelWilson.lean:380 | `List.any` over the half-edges at a vertex transports along a relabelling
+P4.h8.r2.h47c | DISFact.OrderOne.pdfGluonLegTarget_relabel | OrderOneRelabelWilson.lean:388 | The gluon-leg target test [GE.E32] transports along a relabelling
+P4.h8.r2.h49 | DISFact.OrderOne.eikPropagatorPlus_of_one | OrderOneRelabelWilson.lean:412 | The plus momentum of a Wilson segment [GE.E32d] whose walk to the cut passes...
+P4.h8.r2.h16 | DISFact.OrderOne.IsWilsonEnd | OrderOneRelabelWilson.lean:438 | Eikonal half-edges of [P4.h8.d2]
+P4.h8.r2.h17 | DISFact.OrderOne.eikonal_slots_wilson | OrderOneRelabelWilson.lean:446 | The eikonal slots of [P4.h8.d2]
+P4.h8.r2.h18 | DISFact.OrderOne.eikNext_wilson_relabel | OrderOneRelabelWilson.lean:458 | The Wilson steps of [P4.h8.d2] transport along a relabelling
+P4.h8.r2.h19 | DISFact.OrderOne.eikChain_wilson_relabel | OrderOneRelabelWilson.lean:548 | Walks from the operators of [P4.h8.d2] transport along a relabelling
+P4.h8.r2.h20 | DISFact.OrderOne.findField_op_wilson | OrderOneRelabelWilson.lean:556 | First eikonal slot at an operator of [P4.h8.d2]
+P4.h8.r2.h21 | DISFact.OrderOne.eikNear_wilson_relabel | OrderOneRelabelWilson.lean:582 | The near-end test [GE.E9a] transports along a relabelling
+P4.h8.r2.h22 | DISFact.OrderOne.eikNear_wilson | OrderOneRelabelWilson.lean:600 | The near slot at the emission
+P4.h8.r2.h23 | DISFact.OrderOne.eikonalVertexColor_wilson_relabel | OrderOneRelabelWilson.lean:608 | The Wilson generator of [P4.h8.d2] transports along a relabelling
+P4.h8.r2.h41 | DISFact.OrderOne.emission_slots_relabel | OrderOneRelabelWilson.lean:706 | Slots of the Wilson emission and of the gluon in a labelling
+P4.h8.r2.h24 | DISFact.OrderOne.colorFactorD_wilson_relabel | OrderOneRelabelWilson.lean:731 | The colour factor of [P4.h8.d2] transports along a relabelling
+P4.h8.r2.d1 | DISFact.OrderOne.wilsonPropEnd | OrderOneRelabelWilson.lean:805 | Half-edge whose plus component enters the uncut Wilson propagator [GE.E32d] o...
+P4.h8.r2.h25 | DISFact.OrderOne.wilsonNear | OrderOneRelabelWilson.lean:808 | Near half-edge of the uncut Wilson segment of [P4.h8.d2]
+P4.h8.r2.h26 | DISFact.OrderOne.pdfGluonLegTarget_wilson_relabel | OrderOneRelabelWilson.lean:811 | The order-one three-leg target test [GE.E32] holds on every labelling
+P4.h8.r2.h27 | DISFact.OrderOne.eikPropagatorPlus_wilson_relabel | OrderOneRelabelWilson.lean:820 | The plus momentum [GE.E32d] at both ends of the uncut segment of a labelling...
+P4.h8.r2.h28 | DISFact.OrderOne.eikLinesD_wilson_relabel | OrderOneRelabelWilson.lean:876 | The eikonal lines [GE.E32d] of a labelling of [P4.h8.d2]
+P4.h8.r2.d2 | DISFact.OrderOne.wilsonChainEnds | OrderOneRelabelWilson.lean:920 | Quark half-edges of the two pieces of the chain [GE.E32] of [P4.h8.d2]
+P4.h8.r2.h29 | DISFact.OrderOne.pdfChain_wilson_relabel | OrderOneRelabelWilson.lean:925 | The chain [GE.E32] of a labelling of [P4.h8.d2]
+P4.h8.r2.h42 | DISFact.OrderOne.oneTargetGluon_wilson | OrderOneRelabelWilson.lean:997 | The only gluon of [P4.h8.d2] joins the target to the emission
+P4.h8.r2.h43 | DISFact.OrderOne.emission_filter_relabel | OrderOneRelabelWilson.lean:1007 | The only Wilson emission of a labelling of [P4.h8.d2]
+P4.h8.r2.h31 | DISFact.OrderOne.pdfPreIntegrandD_wilson_relabel_eq | OrderOneRelabelWilson.lean:1025 | The pre-integrand [GE.E26a] of a labelling of [P4.h8.d2] in terms of the repr...
+P4.h8.r2.h32 | DISFact.OrderOne.closedFermionLoops_wilson_relabel | OrderOneRelabelWilson.lean:1089 | No labelling of [P4.h8.d2] has a closed fermion loop
+P4.h8.r2.h4 | DISFact.OrderOne.preIntegrandD_wilson_relabel | OrderOneRelabelWilson.lean:1117 | Pre-integrand of the Wilson graph along a relabelling , at equal loop momenta...
+P4.h8.m.h1 | DISFact.OrderOne.measurePreserving_sign_shift | OrderOneRouting.lean:23 | A sign and a shift preserve a Haar measure
+P4.h8.m.d4 | DISFact.OrderOne.shear | OrderOneRouting.lean:35 | Shear of a pair of loop variables
+P4.h8.m.h2 | DISFact.OrderOne.integral_shear | OrderOneRouting.lean:45 | The shear preserves `μ ⊗ ν`, so it can be removed from an integral of any fun...
+P4.h8.m.h3 | DISFact.OrderOne.integral_two_loops | OrderOneRouting.lean:57 | Two loop variables, each with its measure, as a pair with a chosen one first
+P4.h8.m.h2a | DISFact.OrderOne.momentum_volume_invariant | OrderOneRouting.lean:70 | Lebesgue measure on `(ℓ⁺, ℓ_T)` is invariant under translations and sign
+P4.h8.m.d5 | DISFact.OrderOne.loopLC | OrderOneRouting.lean:80 | Full loop momenta from light-front variables and minus components
+P4.h8.m.h5 | DISFact.OrderOne.integral_pinned_change | OrderOneRouting.lean:86 | Two integrands on two-loop spaces that agree when the first loops agree and t...
+P4.h8.m.h5a | DISFact.OrderOne.integral_pinned_change' | OrderOneRouting.lean:138 | [P4.h8.m.h5] with the number of loops known to be two and the second loops named
+P4.h8.m.d6 | DISFact.OrderOne.IsFlow | OrderOneRouting.lean:159 | Conserved integer flow without sources
+P4.h8.m.h6 | DISFact.OrderOne.IsFlow.comb | OrderOneRouting.lean:163 | Flows are closed under integer combinations
+P4.h8.m.h7 | DISFact.OrderOne.isFlow_loop | OrderOneRouting.lean:170 | Each loop of a routing is a flow
+P4.h8.m.h8 | DISFact.OrderOne.flow_basis | OrderOneRouting.lean:178 | If flows are fixed by two half-edges `a`, `b`, a flow is the combination of t...
+P4.h8.m.h9 | DISFact.OrderOne.flow_det_wilson | OrderOneRouting.lean:220 | Flows of the Wilson graph [P4.h8.d2] are fixed by the legs `0` and `2`
+P4.h8.r2.h2 | DISFact.OrderOne.wilsonCutEnd | OrderOneRouting.lean:252 | Left half-edge of the cut Wilson line of [P4.h8.d2]
+P4.h8.r2.h3 | DISFact.OrderOne.wilsonCutEnd_cut | OrderOneRouting.lean:255 | It is on the cut Wilson line, left of the cut
+P4.h8.r2.h44 | DISFact.OrderOne.termEvalDAt_of_noCut | OrderOneRouting.lean:263 | [GE.E29] of a term without cut lines, without `hardPlus` and with every loop...
+P4.h8.r2.h48 | DISFact.OrderOne.tgtLoop_of_spans | OrderOneRouting.lean:288 | If the target legs span the loops, every loop passes the target
+P4.h8.r2.h45 | DISFact.OrderOne.preIntegrandD_wilson_congr | OrderOneRouting.lean:299 | The Wilson pre-integrand depends on the routing through the line momenta
+P4.h8.r2.h46 | DISFact.OrderOne.lineMomentum_change | OrderOneRouting.lean:331 | Line momenta of two routings of a two-loop graph without `q`, for loop moment...
+P4.h8.r2.h47d | DISFact.OrderOne.pinPlus_of_eikCoord | OrderOneRouting.lean:386 | The pinned plus component [GE.E31] by the coordinate test
+P4.h8.r2.h47 | DISFact.OrderOne.pinPlus_wilson | OrderOneRouting.lean:401 | Pinned plus components [GE.E31] of the Wilson graph for a routing with the cu...
+P4.h8.r2.h5 | DISFact.OrderOne.integral_termEvalDAt_wilson_routing | OrderOneRouting.lean:438 | Routing independence of the Wilson graph at the pinned loop
 P4.h8.s1.z1 | DISFact.IsTargetOnlyInsertion | OrderOneTargetOnly.lean:19 | Target-only insertion
 P4.h8.s1.z3 | DISFact.orderOne_vertex_kind | OrderOneTargetOnly.lean:26 | A vertex of an order-one DIS graph is the target, a current, or a `qqg`, `ggg...
 P4.h8.s1.z4 | DISFact.two_le_gPower_of_ne | OrderOneTargetOnly.lean:39 | Two distinct vertices of positive `g_s` power give total power at least two
@@ -681,6 +849,10 @@ P4.h8.h12 | DISFact.cutJac_orderOneWilson | OrderOneWard.lean:222 | The ordinary
 P4.h8.h13 | DISFact.DiracTraceRules.ward_one_gluon_onShell_reverse | OrderOneWard.lean:230 | Reversing the matrix product in the one-gluon Ward identity gives the same on...
 P4.h8.h14 | DISFact.orderOneWard_prescription | OrderOneWard.lean:241 | Factoring `λ = 2p⁻` from each adjacent propagator gives the Wilson denominato...
 P4.h8.h15 | DISFact.limUnder_orderOneWard_rescale | OrderOneWard.lean:253 | Positive rescaling of the imaginary regulator preserves the right-hand limit...
+P4.h8.w.h1 | DISFact.OrderOne.flatMatD_metric_vec3_lT | OrderOneWardStep.lean:20 | [GE.E24g] of the metric line `c γ^μ a̸ b̸ e̸ γ_μ` plus the zero `l̸_T` terms...
+P4.h8.w.h2 | DISFact.OrderOne.flatMatD_momenta_vec3_lT | OrderOneWardStep.lean:41 | [GE.E24g] of the momenta line `c P̸ a̸ b̸ e̸ P̸` plus the zero `l̸_T` terms
+P4.h8.w.h3 | DISFact.OrderOne.ward_contraction | OrderOneWardStep.lean:59 | On-shell Ward contraction in both orders
+P4.h8.w.h4 | DISFact.OrderOne.flatMatD_ward | OrderOneWardStep.lean:94 | The hard line of the cut-adjacent graph with an on-shell cut quark `p` is `2...
 R.15a.3.p2j.h18 | DISFact.CtGraphs.flatMatD_metric_lT | PartnerIdentity.lean:25 | [GE.E24g] of the metric Born line `c γ^μ v̸ γ_μ` plus a zero `l̸_T` term
 R.15a.3.p2j.h19 | DISFact.CtGraphs.flatMatD_momenta_lT | PartnerIdentity.lean:41 | [GE.E24g] of the momenta Born line `c P̸ v̸ P̸` plus a zero `l̸_T` term
 R.15a.3.p2j.h22 | DISFact.CtGraphs.photonChainMat | PartnerIdentity.lean:54 | Photon matrix of the Born chain in a photon mode [GE.E24b]
