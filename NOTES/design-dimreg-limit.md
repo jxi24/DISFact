@@ -1,7 +1,7 @@
-# The `η → 0⁺` limit by continuation, and loop variables of PDF graphs (B102, design)
+# The `η → 0⁺` limit by continuation, and loop variables at k = 2 (B102, B104)
 
-**Status (2026-12-22): design only, no Lean definition changed.** The PDF side passes every check. The DIS side of the real cut
-does not (section 4, B104), so the definitions wait for the project lead.
+**Status (2026-12-23): implemented** (branch `claude-b102`). Sections 1–4 are the design and the check of 2026-12-22; section 4 found B104, decided (A)
+on 2026-12-23. Section 5: check of all region terms with (A). Section 6: definitions as implemented, open work.
 
 1. (E): the `.one` branch of [GE.15d] becomes the function that is meromorphic on a ball around 0 and equals the `η`-limit for `Re ε < 0`.
 2. PDF graphs: the hard momentum runs along the hard direction at fixed target legs, on the cut Wilson line if the direction touches it.
@@ -9,7 +9,7 @@ does not (section 4, B104), so the definitions wait for the project lead.
 3. The routing [GE.7] does not change, nor `pinPlus`, `pinMeasure`, or any tree-shape value (`k = 0, 1`, counterterms, two target gluons).
 4. DIS region terms with a real cut need one more change that B102 did not see: blob variable `k⁻` instead of `ℓ_k⁺` (B104).
 
-Labels: **[S]** `scripts/b102_limit_and_loops.py`; **[D]** read off the definitions; **[P]** paper argument, not in Lean.
+Labels: **[S]** `scripts/b102_limit_and_loops.py`, **[S5]** `scripts/b104_region_terms.py`; **[D]** read off the definitions; **[P]** paper argument, not in Lean.
 
 ## 1. Option (E)
 
@@ -91,11 +91,45 @@ hard factor = vertex × Wilson propagator (4e-16, `b94_eikonal_momentum.py`) thi
 A real region term has no usable breakpoints: `k̂⁺ − l⁺` is fixed, so only the gluon line depends on `l⁺`. The upper end comes from the blob.
 To be checked first: that nothing needs `endpointDR` at `Re ε < 0` (expected, since at `η > 0` the uncut lines are regular), for `T_{T}` and the nested terms.
 
-## 5. Implementation plan, after the decision
+## 5. All one-gluon region terms with (A) [S5]
 
-1. `DR.limCont`, uniqueness, practical lemma, corollaries (new file in `DimReg/`; independent of B104). 2. The three PDF rows and the `.one` row, with B104 in one switch.
-3. Repairs, from `grep` for `hardShape`, `hardValue`, `.one`:
-   - [GE.E27h] `hardShape_of_hardDirs`, [P4.h8.s2.z*] `hardShape_one_spec` (its clause `eikCoord R j = false` becomes false) and `termEvalD_eq_zero_of_breakpoints`;
-   - `CtClassify`, `LowOrderBubble` (value `0` for every `η`: `limCont 0 = 0`); `UVCancel` and the order-one, tree and relabelling lemmas use `.tree` only.
-4. `PartonicEval` reads only `c` from `.one j c`. With the new `hardShape` some partonic real PDF graphs go from `.other` (0) to [G.38] `pdfReal`; [G.38.E*]
-   `partonicPDFValue_scaleless` has to be re-run, it should still give 0.
+Outer variables `(k⁻, k_T)`, inner `(l⁺, l_T)`, gluon as hard loop, `w = k̂⁺ − xP⁺`, `y = l⁻/q⁻`. Dirac traces with 4-dimensional numerators, at `η = 0`.
+The convergence statements for `Re ε < 0` follow from the listed exponents [P]; no `ε`-dimensional numerators and no finite-`η` run.
+
+| Term | Integrand | Value for `Re ε < 0`, `η → 0` | Meromorphic near 0 |
+|---|---|---|---|
+| `T_{T,x}` virtual, real; `T_{T,x,y}` rung | constant × PDF integrand at 40 random points (spread ≤ 7e-13) | Born × PDF | yes, `Re ε <` Hölder exponent of the blob |
+| `T_{T}T_{T,x}` virtual, real; `T_{T}T_{T,x,y}` rung | `∝ 1/l_T²` at fixed `l⁺` (5e-16) | `0` | yes |
+| `T_{T}` struck, virtual | `0` pointwise here; on-shell insertion, value [GE.15r] | `−½ δ₂ T₀Born` per `ctQuark` graph, self-energy `0` | yes |
+| `T_{T}` struck, real | `h(y)/w`, exponents of `y → 0, 1`: 1, 0 | `∫dw w^{−1−ε} F(xP⁺+w) H(ε)` | yes, one pole from `w`, one from `y` at most |
+| `T_{T}` interference | `h(w,y)/w`, exponents −1, 1 | same form | yes, double pole |
+| `T_{T}` rung | `∝ w`, exponents −1, 0 | converges at `w → 0` | yes, one pole from `y` |
+| `T_{T}` vertex | `a/l_T² + b/(l_T² + X(1−X)Q²)` (1e-15), exponents of `b`: −1, 2 | `Γ(ε) ∫dX b (X(1−X)Q²)^{−ε}` | yes |
+
+- **4-d side.** `termEval`, `uvSub` and [R.15a.d1a] do not use the `.one` branch, so nothing changes. `b99_options_check.py` still gives struck `+1`, vertex sum `−1`
+  (units `a`, `δ₂ = −a/ε`), i.e. `+½δ₂ T₀Born` per side for the struck line.
+- **Exact DIS graphs** (no `hardPlus`) keep [GE.E29d], `endpointDR` between breakpoints. Their coordinates are the true momenta, so the breakpoints cover the
+  support. Real cuts: `r_T²` × integrand is bounded at the final-state collinear point `l_T = yK_T + r_T` for all three graphs, and the soft end is integrable [S5].
+  That is `∫d^{2−2ε}r/r²`, convergent for `Re ε < 0`. Virtual vertex: section 3 of `design-rapidity.md` (scalar integral). So (E) is enough for them [P].
+- **Labellings** whose hard loop is not the gluon put the on-shell condition on the wrong line in `T_{T,x}` (B94 item 4). Still needed before [P4] at `k = 2`; not part of this change.
+- Not covered: two target K gluons with a loop (order 3 and higher), `gaugeParam ≠ 1`, `k² > 0` (threshold singularities).
+
+## 6. Definitions as implemented, and open work
+
+| Definition | Old | New |
+|---|---|---|
+| [P0.d40], [P0.d41] `DR.IsLimCont`, `DR.limCont` | | new, `DimReg/LimitCont.lean`; [P0.d42] practical lemma, [P0.d42a] old = new, [P0.d42d] additivity: proved |
+| [GE.E27g] `hardShape` | never the cut Wilson line | the cut Wilson line if the direction touches it and a target leg carries a loop momentum, else as before |
+| [GE.E29k], [GE.E29l] | | new: [GE.E14m], [GE.E29] at given blob `k⁻`, no slope |
+| [GE.E29m] `withHardDir` | | new: hard momentum along `c` at fixed target legs ([GE.E29q] proved) |
+| [GE.E29n] `hardValueOne` | [GE.E29d] for every term | pinned loop / `hardPlus` / other terms: section 2, section 4 (A), [GE.E29d] |
+| [GE.15d] `.one` | `limUnder` of `∫ hardValue` | `DR.limCont` of `∫ hardValueOne` |
+
+The clause on target legs in [GE.E27g] keeps the target tadpole at order one at value `0` for an arbitrary functional `D`.
+
+Open (TODO, no Lean statement yet):
+- **Each `k = 2` graph value has a continuation** (hypothesis of [GE.15d1]). True by the closed forms of sections 3 and 5 at `Re ε < 0`; needs dominated convergence in `η` and the Hölder blob.
+- **[GE.E29k] is the substitution `ℓ_k⁺ → k⁻` of [GE.E14m].** True because no other cut line contains loop `k` [GE.E14n], so only the slope factor is absorbed.
+- **PDF values do not depend on the vertex labelling at `k = 2`.** True because the change of variables is unimodular (section 2) and `D.integral` is translation invariant.
+- **Content = Born × PDF for `T_{T,x}`, `T_{T,x,y}`** (P4.h12, P4.h13). Pointwise ratio constant [S5]; needs both limits at `Re ε < 0` and the identity theorem.
+- B94 item 4 (quark lines first in the routing).

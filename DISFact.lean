@@ -20,6 +20,7 @@ import DISFact.DimReg.FeynmanE1
 import DISFact.DimReg.FeynmanE1Limit
 import DISFact.DimReg.Sphere
 import DISFact.DimReg.Endpoint
+import DISFact.DimReg.LimitCont
 import DISFact.DimReg.EndpointBeta
 import DISFact.DimReg.SplitIsotropic
 import DISFact.DimReg.SplitLebesgue
@@ -48,6 +49,7 @@ import DISFact.Graphs.PartonicPDFScaleless
 import DISFact.Graphs.PartonicAgreement
 import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
+import DISFact.Graphs.HardLoopValue
 import DISFact.Graphs.LegSymmetry
 import DISFact.Graphs.LowOrderTree
 import DISFact.Graphs.LowOrderBubble
