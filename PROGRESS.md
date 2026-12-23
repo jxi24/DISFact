@@ -1790,9 +1790,24 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.QuarkLineVertices.swap_photon` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.HasQuarkLoop` | `DISFact/Assembly/WitnessQuarkOrder.lean` | def | def |  |
 | P5.V.d2 | `DISFact.orderTwo_quarkOrder_or_loop` | `DISFact/Assembly/WitnessQuarkOrder.lean` | theorem | proved | Completeness of the list of orderings |
+| P5.V.d2 | `DISFact.QuarkLineOrder.Kept` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | def | def | Orderings that remain DIS graphs |
+| P5.V.d2 | `DISFact.HasQuarkOrder.isTargetLegCorrection_pair` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.line_cases` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.gluon_end` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.HasQuarkOrder.not_isDIS_legFirst` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | Q-TLEG |
+| P5.V.d2 | `DISFact.HasQuarkOrder.not_isDIS_legSecond` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | Q-TLEG |
+| P5.V.d2 | `DISFact.HasQuarkOrder.kept_of_isDIS` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | Q-TLEG |
+| P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_le_two_of_kept_orders` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | The witness clause for `k ≤ 2` from the four kept orderings |
 | P5.V.d2 | `DISFact.HasQuarkOrder.qCoeff_step` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.HasQuarkOrder.onShellInsertion_of_struck` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved | Virtual cuts of the struck-line self-energy are on-shell insertions |
 | P5.V.d2 | `DISFact.HasQuarkOrder.termEval_eq_struckEval_of_struck` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.lfPole_struckHat_injective` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.minusValue_struckHat` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved | The `l⁻` value of the projected virtual struck loop |
+| P5.V.d2 | `DISFact.LF.minusValue_struckHat_of_pos` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.minusValue_struckHat_of_neg` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckHatReal` | `DISFact/Assembly/WitnessStruckRegion.lean` | def | def | Kernel of the real cut of the projected struck line |
+| P5.V.d2 | `DISFact.LF.le_struckHatReal` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.not_integrableOn_struckHatReal` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved | The real cut of the projected struck line is not integrable |
 | P5.V.d2 | `DISFact.GE.openChain_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.openChains_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.pairChain_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
@@ -1813,6 +1828,92 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.GE.vertexFactor_eq_zero_of_two_colours` | `DISFact/Assembly/WitnessTadpoleColor.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.lineFactor_eq_zero_of_adj` | `DISFact/Assembly/WitnessTadpoleColor.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.preIntegrand_eq_zero_of_selfLoop` | `DISFact/Assembly/WitnessTadpoleColor.lean` | theorem | proved | The colour sum of a tadpole vanishes |
+| P0.M2.18 | `DISFact.DR.bubbleDerivIntegrand` | `DISFact/DimReg/BubbleDeriv.lean` | def | def |  |
+| P0.M2.19 | `DISFact.DR.SplitGood.smul'` | `DISFact/DimReg/BubbleDeriv.lean` | theorem | proved |  |
+| P0.M2.20 | `DISFact.DR.hasDerivAt_bubbleFam` | `DISFact/DimReg/BubbleDeriv.lean` | theorem | proved | Pointwise derivative of the bubble family |
+| P0.M2.21 | `DISFact.DR.splitDR_bubbleDerivIntegrand` | `DISFact/DimReg/BubbleDeriv.lean` | theorem | proved | Linearity on the derivative integrand |
+| P0.M2.84 | `DISFact.DR.splitDR_bubbleDerivIntegrand_eq_dilation_of_ne` | `DISFact/DimReg/BubbleDeriv.lean` | theorem | proved | Dilation identity for the bubble, `p ≠ 0` |
+| P0.M2.85 | `DISFact.DR.splitDR_bubbleDerivIntegrand_eq_dilation_zero` | `DISFact/DimReg/BubbleDeriv.lean` | theorem | proved | Dilation identity for the bubble, `p = 0` |
+| P0.M2.45 | `DISFact.DR.splitDR_bubbleDerivIntegrand_eq_dilation` | `DISFact/DimReg/BubbleDeriv.lean` | theorem | proved | Dilation identity for the bubble |
+| P0.M2.22 | `DISFact.DR.splitDR_hasDerivAt_bubbleFam` | `DISFact/DimReg/BubbleDeriv.lean` | theorem | proved | Differentiation under the split continuation for the bubble family |
+| P0.M2.40 | `DISFact.DR.splitDR_rescale_eq` | `DISFact/DimReg/BubbleDeriv2.lean` | theorem | proved | Scaling at every `s` |
+| P0.M2.41 | `DISFact.DR.splitDR_const_smul_eq` | `DISFact/DimReg/BubbleDeriv2.lean` | theorem | proved | Constant multiples at every `s` |
+| P0.M2.42 | `DISFact.DR.splitGood_propagatorProduct_one` | `DISFact/DimReg/BubbleDeriv2.lean` | theorem | proved |  |
+| P0.M2.43 | `DISFact.DR.splitDR_bubbleFam_eq` | `DISFact/DimReg/BubbleDeriv2.lean` | theorem | proved | Exact homogeneity of the bubble family |
+| P0.M2.44 | `DISFact.DR.hasDerivAt_splitDR_bubbleFam` | `DISFact/DimReg/BubbleDeriv2.lean` | theorem | proved | The `u`-derivative of the bubble family at every `s` |
+| P0.M2.3 | `DISFact.DR.bubbleI` | `DISFact/DimReg/BubbleIBP.lean` | def | def |  |
+| P0.M2.4 | `DISFact.DR.bubbleG` | `DISFact/DimReg/BubbleIBP.lean` | def | def |  |
+| P0.M2.23 | `DISFact.DR.ofReal_sq_mul_cpow` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.24 | `DISFact.DR.rescale_bubbleIntegrand` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved | Rescaling the bubble integrand |
+| P0.M2.15 | `DISFact.DR.bubbleI_smul` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved | Homogeneity of the bubble in the external momentum |
+| P0.M2.16 | `DISFact.DR.bubbleI_swap` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved | Swap symmetry of the bubble |
+| P0.M2.17 | `DISFact.DR.bubbleI_hasDerivAt_smul` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved | Derivative of the bubble along the external momentum |
+| P0.M2.5 | `DISFact.DR.bubbleI_ibp_left` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved | (TODO) IBP identity `∂_k · k` |
+| P0.M2.6 | `DISFact.DR.bubbleI_ibp_right` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved | (TODO) IBP identity `∂_k · (k + p)` |
+| P0.M2.7 | `DISFact.DR.bubbleG_rec_left` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.8 | `DISFact.DR.bubbleG_symm` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.9 | `DISFact.DR.bubbleG_rec_right` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.10 | `DISFact.DR.bubbleI_rec_left` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.11 | `DISFact.DR.bubbleI_rec_right` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.12 | `DISFact.DR.bubble_eq_of_rec` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.13 | `DISFact.DR.bubble_eq_of_rec_right` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.14 | `DISFact.DR.bubbleI_eq_bubbleG` | `DISFact/DimReg/BubbleIBP.lean` | theorem | proved |  |
+| P0.M2.46 | `DISFact.DR.bubbleDeriv_apply_eq` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | Pointwise form of the derivative integrand |
+| P0.M2.47 | `DISFact.DR.transverseDR_bubbleDeriv_eq` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | Transverse form of the derivative integrand |
+| P0.M2.48 | `DISFact.DR.integral_dilation_interval` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | FTC for the dilation generator on an interval |
+| P0.M2.49 | `DISFact.DR.integral_dilation_Ioi` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | FTC for the dilation generator on `(w, ∞)` |
+| P0.M2.50 | `DISFact.DR.integral_dilation_Iic` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | FTC for the dilation generator on `(−∞, u]` |
+| P0.M2.51 | `DISFact.DR.integral_dilation_compl_Ioo` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | The UV region `|t| ≥ R` of the line |
+| P0.M2.52 | `DISFact.DR.splitDR_eq_of_piece_identities` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | Assembly of piece identities |
+| P0.M2.53 | `DISFact.DR.hasDerivAt_mul_bubG` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | Dilation derivative of the Feynman-parameter profile |
+| P0.M2.54 | `DISFact.DR.hasDerivAt_mul_transverse_bubble` | `DISFact/DimReg/BubbleIBPCore.lean` | theorem | proved | Transverse dilation identity (convergent exponents) |
+| P0.M2.55 | `DISFact.DR.shiftTwoTerms` | `DISFact/DimReg/BubbleIBPGeneral.lean` | def | def |  |
+| P0.M2.55a | `DISFact.DR.ofReal_cpow_add_two` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.55b | `DISFact.DR.powerSum_shiftTwoTerms` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.55c | `DISFact.DR.powerSumIntegral_shiftTwoTerms` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.55d | `DISFact.DR.sq_isBigO_rpow_two` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.56 | `DISFact.DR.IRExpansion.mulSq` | `DISFact/DimReg/BubbleIBPGeneral.lean` | def | def |  |
+| P0.M2.57 | `DISFact.DR.UVExpansion.mulSq` | `DISFact/DimReg/BubbleIBPGeneral.lean` | def | def |  |
+| P0.M2.58 | `DISFact.DR.RadialAdmissible.mulSq` | `DISFact/DimReg/BubbleIBPGeneral.lean` | def | def |  |
+| P0.M2.58a | `DISFact.DR.mulSq_integrand_eq` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.59 | `DISFact.DR.irPart_mulSq` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.60 | `DISFact.DR.uvPart_mulSq` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.60a | `DISFact.DR.abs_re_add_one_le_cutoffOrder` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.61 | `DISFact.DR.radialDRAny_mulSq` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | `radialDRAny (ρ² g)(s) = radialDRAny g (s + 2)` |
+| P0.M2.62 | `DISFact.DR.sphereArea_eq_mul_sphereArea_add_two` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.63 | `DISFact.DR.propagatorProduct_bubble_lift_right` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.64 | `DISFact.DR.propagatorProduct_bubble_lift_left` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.65 | `DISFact.DR.transverseDR_lift` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.66 | `DISFact.DR.bubTF` | `DISFact/DimReg/BubbleIBPGeneral.lean` | def | def |  |
+| P0.M2.66a | `DISFact.DR.bubF_lift_right` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.66b | `DISFact.DR.bubF_lift_left` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.66c | `DISFact.DR.BubDil` | `DISFact/DimReg/BubbleIBPGeneral.lean` | def | def |  |
+| P0.M2.66d | `DISFact.DR.hasDerivAt_ofReal_add_sq` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.67 | `DISFact.DR.bubDil_of_re_pos` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | Base case |
+| P0.M2.68 | `DISFact.DR.bubDil_of_succ_right` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | Lifting step in `b` |
+| P0.M2.68a | `DISFact.DR.bubDil_of_succ_left` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | Lifting step in `a` |
+| P0.M2.69 | `DISFact.DR.bubDil` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | The dilation identity for all exponents |
+| P0.M2.70 | `DISFact.DR.hasDerivAt_mul_transverse_bubble_general` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | Transverse dilation identity for general exponents |
+| P0.M2.71 | `DISFact.DR.BubUVEst` | `DISFact/DimReg/BubbleIBPGeneral.lean` | def | def |  |
+| P0.M2.71a | `DISFact.DR.bubQ_ge_of_uv` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.71b | `DISFact.DR.norm_bubG_le_of_uv` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.72 | `DISFact.DR.bubUVEst_of_re_pos` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | UV base case |
+| P0.M2.72a | `DISFact.DR.uv_lift_bound` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.73 | `DISFact.DR.bubUVEst_of_succ_right` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | UV lifting step in `b` |
+| P0.M2.73a | `DISFact.DR.bubUVEst_of_succ_left` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | UV lifting step in `a` |
+| P0.M2.74 | `DISFact.DR.bubUVEst` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | UV estimate for all exponents |
+| P0.M2.75 | `DISFact.DR.tendsto_mul_bubTF_uv` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | Dilation boundary terms vanish at infinity |
+| P0.M2.76 | `DISFact.DR.bubQ_pos_of_ne` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.76a | `DISFact.DR.continuous_bubG` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.77 | `DISFact.DR.BubIRLim` | `DISFact/DimReg/BubbleIBPGeneral.lean` | def | def |  |
+| P0.M2.77a | `DISFact.DR.eventually_ne_nhdsNE_real` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved |  |
+| P0.M2.78 | `DISFact.DR.bubIRLim_of_re_pos` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | IR base case |
+| P0.M2.79 | `DISFact.DR.bubIRLim_of_succ_right` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | IR lifting step in `b` |
+| P0.M2.79a | `DISFact.DR.bubIRLim_of_succ_left` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | IR lifting step in `a` |
+| P0.M2.80 | `DISFact.DR.bubIRLim` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | Limits at the singular points for all exponents |
+| P0.M2.81 | `DISFact.DR.integral_dilation_interval_of_lim` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | FTC for the dilation generator across removable points |
+| P0.M2.82 | `DISFact.DR.bub_ir_dilation` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | IR piece identity along the line, all exponents |
+| P0.M2.83 | `DISFact.DR.bub_uv_dilation` | `DISFact/DimReg/BubbleIBPGeneral.lean` | theorem | proved | UV piece identity along the line, all exponents |
 | P0.E1.s1 | `DISFact.DR.ofReal_add_mem_slitPlane` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s2 | `DISFact.DR.mem_slitPlane_of_mem_complexMassDomain` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
 | P0.E1.s3 | `DISFact.DR.mem_complexMassDomain_of_im_neg` | `DISFact/DimReg/ComplexMass.lean` | theorem | proved |  |
@@ -2163,6 +2264,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.F1e | `DISFact.DR.hasDerivAt_feynPrim` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1f | `DISFact.DR.continuousOn_feynIntegrand` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1 | `DISFact.DR.feynman_two` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved | Two-denominator Feynman parametrization |
+| P0.M2.1 | `DISFact.DR.masslessBubble_of_re_pos` | `DISFact/DimReg/MasslessBubbleProof.lean` | theorem | proved | Massless bubble on the convergent strip |
+| P0.M2.2 | `DISFact.DR.masslessBubble_of_not_re_pos` | `DISFact/DimReg/MasslessBubbleProof.lean` | theorem | proved | Massless bubble off the convergent strip |
 | P0.M0c | `DISFact.DR.gamma_ne_zero_codiscrete` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
 | P0.M1 | `DISFact.DR.tadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Massive tadpole |
 | P0.M3 | `DISFact.DR.masslessTadpole` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved | Massless tadpole vanishes |
@@ -2183,8 +2286,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.G3 | `DISFact.DR.splitGood_masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Massless bubble, convergent-strip case |
 | P0.G4 | `DISFact.DR.splitGood_propagatorProductC` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every complex-mass generator is good |
 | P0.G4a | `DISFact.DR.splitGood_propagatorProduct` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | Every real-mass generator is good |
-| P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Massless bubble |
-| P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) The radial construction obeys Wilson's axioms |
+| P0.M2 | `DISFact.DR.masslessBubble` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) Massless bubble |
+| P0b | `DISFact.radialDimReg_wilsonAxioms` | `DISFact/DimReg/OpenTasks.lean` | theorem | proved | (TODO) The radial construction obeys Wilson's axioms |
 | P0a.4 | `DISFact.radialDimReg_eq_lebesgue` | `DISFact/DimReg/OpenTasks.lean` | theorem | sorry | (TODO) Agreement with Lebesgue integration at integer dimension |
 | P0.d1 | `DISFact.DR.sphereArea` | `DISFact/DimReg/Radial.lean` | def | def | Area of the unit sphere in complex dimension `s` |
 | P0.d2 | `DISFact.DR.radialIntegral` | `DISFact/DimReg/Radial.lean` | def | def | Radial integral |
@@ -2696,6 +2799,77 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.B3a | `DISFact.DR.scaleless_split_cancel` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Scaleless example of design-dimreg §2(c): IR and UV poles cancel |
 | P0 | `DISFact.radialDimReg` | `DISFact/DimReg/WilsonAxioms.lean` | def | def | The radial-continuation dim-reg functional |
 | P0c.4 | `DISFact.DimReg.WilsonAxioms.scaleless` | `DISFact/DimReg/WilsonAxioms.lean` | theorem | proved | Scaleless integrals vanish, from the axioms alone |
+| P0b.1 | `DISFact.DR.wilsonGen` | `DISFact/DimReg/WilsonProof.lean` | def | def | The generator set of `radialDimReg.admissible` |
+| P0b.2 | `DISFact.DR.radialDimReg_admissible_eq` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.3 | `DISFact.DR.translate_rescale_one_zero` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.4 | `DISFact.DR.translate_translate` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.5 | `DISFact.DR.rescale_translate_rescale` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.6 | `DISFact.DR.translateL` | `DISFact/DimReg/WilsonProof.lean` | def | def |  |
+| P0b.7 | `DISFact.DR.rescaleL` | `DISFact/DimReg/WilsonProof.lean` | def | def |  |
+| P0b.8 | `DISFact.DR.map_mem_admissible` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.9 | `DISFact.DR.translate_mem_wilsonGen` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved | Generators are closed under translation |
+| P0b.10 | `DISFact.DR.rescale_mem_wilsonGen` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved | Generators are closed under rescaling by `c' > 0` |
+| P0b.11 | `DISFact.DR.splitGood_of_mem_wilsonGen` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved | Every generator is good |
+| P0b.12 | `DISFact.DR.splitGood_of_mem_admissible` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved | Every admissible integrand is good |
+| P0b.13 | `DISFact.DR.radialDimReg_gaussian_mem` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.14 | `DISFact.DR.radialDimReg_propagatorProduct_mem` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.15 | `DISFact.DR.radialDimReg_translate_mem` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.16 | `DISFact.DR.radialDimReg_rescale_mem` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.17 | `DISFact.DR.radialDimReg_linear` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.18 | `DISFact.DR.radialDimReg_normalization` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.19 | `DISFact.DR.radialDimReg_meromorphic` | `DISFact/DimReg/WilsonProof.lean` | theorem | proved |  |
+| P0b.s1 | `DISFact.DR.scaleTerms` | `DISFact/DimReg/WilsonScaling.lean` | def | def |  |
+| P0b.s1a | `DISFact.DR.powerSum_scaleTerms` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved |  |
+| P0b.s1b | `DISFact.DR.powerSumIntegral_scaleTerms` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved |  |
+| P0b.s2 | `DISFact.DR.tendsto_const_mul_nhdsGT` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved |  |
+| P0b.s3 | `DISFact.DR.IRExpansion.scale` | `DISFact/DimReg/WilsonScaling.lean` | def | def |  |
+| P0b.s3a | `DISFact.DR.UVExpansion.scale` | `DISFact/DimReg/WilsonScaling.lean` | def | def |  |
+| P0b.s4 | `DISFact.DR.RadialAdmissible.scale` | `DISFact/DimReg/WilsonScaling.lean` | def | def |  |
+| P0b.s4a | `DISFact.DR.scale_integrand_eq` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved |  |
+| P0b.s4b | `DISFact.DR.cpow_neg_sub_one_mul_inv` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved |  |
+| P0b.s5a | `DISFact.DR.irPart_scale` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved |  |
+| P0b.s5b | `DISFact.DR.uvPart_scale` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved |  |
+| P0b.s5 | `DISFact.DR.radialDR_scale` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved | Radial continuation of a rescaled profile |
+| P0b.s6 | `DISFact.DR.radialDRAny_scale` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved | `radialDRAny` of a rescaled profile |
+| P0b.s7 | `DISFact.DR.transverseDR_rescale` | `DISFact/DimReg/WilsonScaling.lean` | theorem | proved | Transverse continuation of a rescaled integrand |
+| P0b.s8 | `DISFact.DR.ScaleRegular` | `DISFact/DimReg/WilsonScalingProof.lean` | def | def | Scale regularity |
+| P0b.s9 | `DISFact.DR.scaleRegular_of_poles` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s9a | `DISFact.DR.ScaleRegular.add_smul` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s9b | `DISFact.DR.scaleRegular_zero` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s9c | `DISFact.DR.ScaleRegular.translate` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s9d | `DISFact.DR.ScaleRegular.rescale` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s10 | `DISFact.DR.scaleRegularSubmodule` | `DISFact/DimReg/WilsonScalingProof.lean` | def | def | The scale-regular integrands form a submodule |
+| P0b.s11 | `DISFact.DR.expForm_gaussAdmissible` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s12 | `DISFact.DR.scaleRegular_gaussian` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved | The Gaussian is scale regular |
+| P0b.s13 | `DISFact.DR.expPairs` | `DISFact/DimReg/WilsonScalingProof.lean` | def | def | Exponent pairs of a propagator product |
+| P0b.s13a | `DISFact.DR.exists_expForm_factorC` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s13b | `DISFact.DR.exists_expForm_propagatorProductC` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s14 | `DISFact.DR.eventually_not_mem_expPairsPoles` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved |  |
+| P0b.s15 | `DISFact.DR.scaleRegular_propagatorProductC` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved | Complex-mass propagator products are scale regular |
+| P0b.s15a | `DISFact.DR.scaleRegular_propagatorProduct` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved | Real-mass propagator products are scale regular |
+| P0b.s16 | `DISFact.DR.scaleRegular_of_mem_admissible` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved | Every admissible integrand is scale regular |
+| P0b.s17 | `DISFact.DR.ContinuesPiece.rescale` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved | Pieces of a rescaled integrand |
+| P0b.s18 | `DISFact.DR.splitDR_rescale_of_scaleRegular` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved | Scaling of the split continuation |
+| P0b.20 | `DISFact.DR.radialDimReg_scaling` | `DISFact/DimReg/WilsonScalingProof.lean` | theorem | proved | Scaling axiom of `radialDimReg` |
+| P0b.t1 | `DISFact.DR.RegularOutside` | `DISFact/DimReg/WilsonTranslationProof.lean` | def | def | Regular outside `R₀` |
+| P0b.t2 | `DISFact.DR.continuesPiece_zero` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t2a | `DISFact.DR.ContinuesPiece.congr_pos` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t2b | `DISFact.DR.ContinuesPiece.sdiff` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved | Difference of pieces |
+| P0b.t3 | `DISFact.DR.ContinuesPiece.translate` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved | Pieces of a translated integrand |
+| P0b.t4 | `DISFact.DR.RegularOutside.add_smul` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t4a | `DISFact.DR.regOutSubmodule` | `DISFact/DimReg/WilsonTranslationProof.lean` | def | def | The submodule of integrands regular outside some ball |
+| P0b.t4b | `DISFact.DR.mem_regOut_congr_pos` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t5 | `DISFact.DR.splitDR_translate_of_regularOutside` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved | Translation of the split continuation |
+| P0b.t6 | `DISFact.DR.regularOutside_hardLoop` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved | Hard loops are regular outside their singular points |
+| P0b.t6a | `DISFact.DR.mem_regOut_hardLoop` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t7 | `DISFact.DR.mem_regOut_polyNum_mul` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t8 | `DISFact.DR.mem_regOut_cmdDen` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t9 | `DISFact.DR.mem_regOut_propagatorProductC` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t10 | `DISFact.DR.mem_regOut_translate_rescale_propagatorProductC` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t11 | `DISFact.DR.mem_regOut_translate_rescale_propagatorProduct` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t12 | `DISFact.DR.mem_regOut_translate_rescale_gaussian` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved |  |
+| P0b.t13 | `DISFact.DR.mem_regOut_of_mem_admissible` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved | Every admissible integrand is regular outside some ball |
+| P0b.21 | `DISFact.DR.radialDimReg_translation` | `DISFact/DimReg/WilsonTranslationProof.lean` | theorem | proved | Translation axiom of `radialDimReg` |
 | B12.v1 | `DISFact.B12Report.inv_junk` | `DISFact/Examples/B12Report.lean` | theorem | proved | The junk integral is a real obstruction |
 | B12.v2 | `DISFact.B12Report.assemble` | `DISFact/Examples/B12Report.lean` | theorem | proved | Abstract assembly with eventual identities |
 | F1.C1 | `DISFact.colorCF` | `DISFact/Foundations/Color.lean` | def | def |  |
