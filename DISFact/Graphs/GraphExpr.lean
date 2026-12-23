@@ -179,16 +179,33 @@ theorem cutWilson_pair (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) :
 def hasCutWilson : Bool :=
   (List.finRange Γ.g.nH).any (cutWilson Γ)
 
-/-- **[GE.7b6]** Initial spanning-tree passes. For a PDF cut Wilson line, both passes
-omit that line. The first pass prefers lines away from the target. -/
+/-- **[GE.7a8]** A quark or antiquark line. -/
+def isQuarkLine (h : Fin Γ.g.nH) : Bool :=
+  match Γ.g.field h with
+  | .quark _ | .antiquark _ => true
+  | _ => false
+
+/-- **[GE.7b7] Quark-line pass:** the search from the root through the quark lines off the target
+(B94 item 4 (A), project lead 2026-12-22). It does not depend on the cut. -/
+def quarkSeed : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
+  bfsFrom Γ (fun h => isQuarkLine Γ h && !atTarget Γ h) (rootInit Γ) Γ.g.nV
+
+/-- **[GE.7b6]** Initial spanning-tree passes. Without a cut Wilson line (all DIS graphs): first the
+quark lines off the target [GE.7b7], then all lines off the target. A gluon joining two vertices of
+one quark line is then a chord, so with a cut gluon the target momentum passes the cut through the
+cut quark ([GE.E14n] `hardCut`; B94 item 4 (A)). For a PDF cut Wilson line, both passes omit that
+line, the first one prefers lines away from the target, and there is no quark pass: PDF terms have
+no hard cut line, and B35/B39 stay as they are.
+(Old: no quark pass, so the target momentum could be routed through the cut gluon.) -/
 def bfsSeed : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
   if hasCutWilson Γ then
     bfsFrom Γ (fun h => !cutWilson Γ h)
       (bfsFrom Γ (fun h => !atTarget Γ h && !cutWilson Γ h) (rootInit Γ) Γ.g.nV) Γ.g.nV
   else
-    bfsFrom Γ (fun h => !atTarget Γ h) (rootInit Γ) Γ.g.nV
+    bfsFrom Γ (fun h => !atTarget Γ h) (quarkSeed Γ) Γ.g.nV
 
-/-- **[GE.7b''] The spanning-tree search.** First prefer lines away from the target.
+/-- **[GE.7b''] The spanning-tree search.** First prefer lines away from the target, and among
+these the quark lines ([GE.7b6]; B94 item 4 (A)).
 For PDF graphs, search without the cut Wilson line before admitting it (B35/B39).
 For DIS, the final pass follows all lines, preserving one tree per forward graph (B25). -/
 def bfs : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
@@ -967,7 +984,7 @@ theorem isTree_of_inv (F : VisMap Γ) (hI : BfsInv Γ F)
 theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
     IsTree Γ (up Γ) r := by
   have h1 : BfsInv Γ (bfsSeed Γ) := by
-    unfold bfsSeed
+    unfold bfsSeed quarkSeed
     split <;> repeat' apply bfsFrom_inv
     all_goals exact rootInit_inv
   have hr1 : bfsSeed Γ r ≠ none := by
@@ -977,7 +994,9 @@ theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot 
     · rw [bfsFrom_mono _ _ _ r (by rw [bfsFrom_mono _ _ _ r hroot]; exact hroot),
         bfsFrom_mono _ _ _ r hroot]
       exact hroot
-    · rwa [bfsFrom_mono _ _ _ r hroot]
+    · have hq : quarkSeed Γ r ≠ none := by
+        unfold quarkSeed; rwa [bfsFrom_mono _ _ _ r hroot]
+      rwa [bfsFrom_mono _ _ _ r hq]
   exact isTree_of_inv _ (bfsFrom_inv _ _ h1 Γ.g.nV)
     (bfsFrom_all _ (fun _ => rfl) hwf.connected _ r hr1) r hr
 
