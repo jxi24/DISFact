@@ -403,6 +403,12 @@ import DISFact.Assembly.UVClassifyShape
 import DISFact.Assembly.UVClassifyLabel
 import DISFact.Assembly.UVClassifySE
 import DISFact.Assembly.UVClassifyTadpole
+import DISFact.Assembly.UVCtCurrentBorn
+import DISFact.Assembly.UVCtCurrentValue
+import DISFact.Assembly.UVCtCurrentRelabel
+import DISFact.Assembly.UVCtCurrentSlope
+import DISFact.Assembly.UVCtCurrentPower
+import DISFact.Assembly.UVCtCurrentLimit
 import DISFact.Assembly.UVSkeleton
 import DISFact.Assembly.VertexClass
 import DISFact.Assembly.VertexClassRegroup

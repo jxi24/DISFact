@@ -3516,7 +3516,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.E.h2n13a | `DISFact.GE.propMom_contract` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13b | `DISFact.GE.closedFermionLoops_eq_zero_of_acyclic` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13b | `DISFact.GE.closedFermionLoops_relabel_eq_zero` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
-| R.15a.3.E.h2n13c | `DISFact.GE.colorFactorD_unrelabel_of_slots` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
+| R.15a.3.E.h2n13c | `DISFact.GE.colorFactorD_unrelabel_base` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13c | `DISFact.GE.entryAt_unrelabel` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13d | `DISFact.GE.chainMatMD_photon_of_noGluon` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
 | R.15a.3.E.h2n13d | `DISFact.CtGraphs.chainMatMD_tree` | `DISFact/Assembly/UVCatEarsN1Tree.lean` | theorem | proved |  |
@@ -4097,6 +4097,85 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v94d | `DISFact.crossMatP` | `DISFact/Assembly/UVCrossedFlat.lean` | def | def |  |
 | R.15a.3.p2.v94e | `DISFact.GE.flatMatD_cross_metric` | `DISFact/Assembly/UVCrossedFlat.lean` | theorem | proved |  |
 | R.15a.3.p2.v94f | `DISFact.GE.flatMatD_cross_momenta` | `DISFact/Assembly/UVCrossedFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v120a | `DISFact.CtGraphs.chainMatTD_handbag` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v120b | `DISFact.CtGraphs.chainMatTD_antiHandbagB` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v120c | `DISFact.CtGraphs.antiHandbagB_chain` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v120d | `DISFact.CtGraphs.handbag_chain` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v120 | `DISFact.CtGraphs.preIntegrandD_handbag` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved | Pre-integrand of the bare Born quark handbag |
+| R.15a.3.p2.v120e | `DISFact.CtGraphs.preIntegrandD_antiHandbagB` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved | Pre-integrand of the bare Born antiquark handbag |
+| R.15a.3.p2.v121a | `DISFact.CtGraphs.integral_of_lfMom` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v121 | `DISFact.CtGraphs.integral_termEvalDAt_bare` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved | Loop integral of a bare one-cut handbag |
+| R.15a.3.p2.v135a | `DISFact.CtGraphs.bornSub1` | `DISFact/Assembly/UVCtCurrentLimit.lean` | def | def |  |
+| R.15a.3.p2.v135b | `DISFact.CtGraphs.bornSub1_add` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v135c | `DISFact.CtGraphs.remainderUVValueD_ctCurrent_relabel` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v136 | `DISFact.CtGraphs.remainderUVValueD_ctCurrent_eq` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved | UV value of every labelling of the four `ctCurrent` handbags |
+| R.15a.3.p2.v137a | `DISFact.CtGraphs.card_labellings_ctCurrent` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137b | `DISFact.CtGraphs.sum_labellings_const` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137d | `DISFact.CtGraphs.sum_curIdx` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137e | `DISFact.CtGraphs.ctCurrent_flavour_algebra` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137g | `DISFact.CtGraphs.sum_repAll_curIdx` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137f | `DISFact.CtGraphs.sum_ctCurrent_flavour_aux` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137c | `DISFact.CtGraphs.sum_ctCurrent_flavour` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137 | `DISFact.CtGraphs.eventually_sum_ctCurrent_eq` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved | The `ctCurrent` side near `ε = 0` |
+| R.15a.3.p2.v138a | `DISFact.CtGraphs.VertexSide` | `DISFact/Assembly/UVCtCurrentLimit.lean` | def | def | The vertex side of [R.15a.3.p2] at `k = 2` |
+| R.15a.3.p2.v138 | `DISFact.CtGraphs.tendsto_sum_vertexClass_of_vertexSide` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved | [R.15a.3.p2] at `k = 2` from the vertex side |
+| R.15a.3.p2.v130a | `DISFact.CtGraphs.remainderValueDExt_orderZero` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved |  |
+| R.15a.3.p2.v130 | `DISFact.CtGraphs.sum_remainderValueDExt_handbag` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | The `d`-extended remainder of the Born forward graph |
+| R.15a.3.p2.v131a | `DISFact.CtGraphs.bornSub_eq` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved |  |
+| R.15a.3.p2.v131 | `DISFact.CtGraphs.isBigO_bornSub` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | The subtracted Born value at `ε = 0` is power suppressed |
+| R.15a.3.p2.v132a | `DISFact.CtGraphs.isBigO_mul_powerScale` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved |  |
+| R.15a.3.p2.v132b | `DISFact.CtGraphs.isBigO_sq_powerScale` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved |  |
+| R.15a.3.p2.v132 | `DISFact.CtGraphs.isBigO_bornRest` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | The rest `r⁻¹ F2 − F1` is power suppressed |
+| R.15a.3.p2.v133a | `DISFact.CtGraphs.bornSub` | `DISFact/Assembly/UVCtCurrentPower.lean` | def | def | The subtracted Born value of the `ctCurrent` side |
+| R.15a.3.p2.v133b | `DISFact.CtGraphs.bornSubSlope` | `DISFact/Assembly/UVCtCurrentPower.lean` | def | def | Its slope at `ε = 0` |
+| R.15a.3.p2.v133 | `DISFact.CtGraphs.hasDerivAt_bornSub` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | Derivative at `ε = 0` of the subtracted Born value |
+| R.15a.3.p2.v134 | `DISFact.CtGraphs.isBigO_bornSubSlope` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | The slope is power suppressed |
+| R.15a.3.p2.v125a | `DISFact.CtGraphs.preIntegrandD_bareBorn_relabel` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved |  |
+| R.15a.3.p2.v125b | `DISFact.CtGraphs.onShellInsertion_antiHandbagB` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved |  |
+| R.15a.3.p2.v125 | `DISFact.CtGraphs.evalD_disExpr_antiHandbagB_relabel` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved | The bare antiquark Born handbag has the same dim-reg value on every labelling |
+| R.15a.3.p2.v126a | `DISFact.CtGraphs.swapV` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | def | def |  |
+| R.15a.3.p2.v126b | `DISFact.CtGraphs.swapH` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | def | def |  |
+| R.15a.3.p2.v126c | `DISFact.CtGraphs.handbag_swapCut_eq` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved |  |
+| R.15a.3.p2.v126 | `DISFact.CtGraphs.cutsOf_handbag` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved | The DIS cuts of the Born handbag |
+| R.15a.3.p2.v127a | `DISFact.CtGraphs.epsSlope` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v127b | `DISFact.CtGraphs.epsSlope_zero` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v127c | `DISFact.CtGraphs.hasDerivAt_epsSlope` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v127d | `DISFact.CtGraphs.slopeWeight` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v127 | `DISFact.CtGraphs.handbagMat_eq_four` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved | The Born matrix at `d` from its values at `4` |
+| R.15a.3.p2.v128a | `DISFact.CtGraphs.ctCurrentVal_eq_four` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v128b | `DISFact.CtGraphs.antiCtCurrentVal_eq_four` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v128c | `DISFact.CtGraphs.integral_of_eq_four` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v128d | `DISFact.CtGraphs.inv_f2Ratio_disKin` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v128e | `DISFact.CtGraphs.f2Ratio_disKin_ne_zero` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v129a | `DISFact.CtGraphs.bornSum` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v129b | `DISFact.CtGraphs.bornSumT` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v129c | `DISFact.CtGraphs.bornRest` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v129 | `DISFact.CtGraphs.bornSum_eq` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved | The bare Born value at `ε` |
+| R.15a.3.p2.v129d | `DISFact.CtGraphs.bornTreeT` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v129e | `DISFact.CtGraphs.bornSumT_eq` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v129f | `DISFact.CtGraphs.bornRest_eq` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v122a | `DISFact.CtGraphs.projTr_eq_trace` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122b | `DISFact.CtGraphs.bornTargetVal` | `DISFact/Assembly/UVCtCurrentValue.lean` | def | def | Integrand of the projected Born handbag |
+| R.15a.3.p2.v122c | `DISFact.CtGraphs.handbagConst` | `DISFact/Assembly/UVCtCurrentValue.lean` | def | def |  |
+| R.15a.3.p2.v122d | `DISFact.CtGraphs.legMom_target` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123a | `DISFact.CtGraphs.integral_termEvalDAt_ctCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122e | `DISFact.CtGraphs.integral_termEvalDAt_target_ctCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124a | `DISFact.CtGraphs.evalD_ctCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123b | `DISFact.CtGraphs.integral_termEvalDAt_ctCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122f | `DISFact.CtGraphs.integral_termEvalDAt_target_ctCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124b | `DISFact.CtGraphs.evalD_ctCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123c | `DISFact.CtGraphs.integral_termEvalDAt_antiCtCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122g | `DISFact.CtGraphs.integral_termEvalDAt_target_antiCtCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124c | `DISFact.CtGraphs.evalD_antiCtCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123d | `DISFact.CtGraphs.integral_termEvalDAt_antiCtCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122h | `DISFact.CtGraphs.integral_termEvalDAt_target_antiCtCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124d | `DISFact.CtGraphs.evalD_antiCtCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123e | `DISFact.CtGraphs.integral_termEvalDAt_handbag_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122i | `DISFact.CtGraphs.integral_termEvalDAt_target_handbag_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124e | `DISFact.CtGraphs.evalD_handbag_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123f | `DISFact.CtGraphs.integral_termEvalDAt_antiHandbagB_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122j | `DISFact.CtGraphs.integral_termEvalDAt_target_antiHandbagB_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124f | `DISFact.CtGraphs.evalD_antiHandbagB_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
 | R.15a.3.p3.h4r | `DISFact.CtGraphs.vertexLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Vertex-correction handbag on the left |
 | R.15a.3.p3.h4s | `DISFact.CtGraphs.selfEnergyLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Self-energy handbag on the left |
 | R.15a.3.p3.h4t | `DISFact.CtGraphs.vertexLeft_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
@@ -4156,7 +4235,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v28 | `DISFact.CtGraphs.sum_keep_eq_sum_vertexClass` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V8) Regrouping by the 8 classes per flavor |
 | R.15a.3.p2.v29 | `DISFact.CtGraphs.sum_keep_eq_sum_card_vertexClass` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V8) |
 | R.15a.3.p2.v30 | `DISFact.CtGraphs.card_labellings_of_rigid_nbr` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
-| R.15a.3.p2.v31 | `DISFact.CtGraphs.card_labellings_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v32 | `DISFact.CtGraphs.card_labellings_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V7) |
 | R.15a.3.p2.v33 | `DISFact.CtGraphs.card_labellings_repVtx_mul_label` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V7) |
 | P4.h8.w1 | `DISFact.wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | def | def |  |
 | P4.h8.w2 | `DISFact.continuous_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
