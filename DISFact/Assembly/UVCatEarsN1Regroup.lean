@@ -6,8 +6,8 @@ import DISFact.Assembly.UVCatEarsN4NotDIS
 
 The ordinary part of the h2n sum regrouped over the labellings of the N1 skeletons, and the limit of the whole sum,
 under the hypothesis `N1Entry`: the chosen routing of every labelling of an N1 skeleton has one [GE.19a] entry, a
-vertex entry. **With the present root rule [GE.7a'] `N1Entry` is false** (the entry is missing on `19/60` of the
-labellings, B67); the statements here do not claim it, and [R.15a.3.E.h2n] is not proved.
+vertex entry. It holds with the root rule [GE.7a'] of B127 (A) ([R.15a.3.E.h2n17], `UVCatEarsN1Entry.lean`). With the
+old rule (photon vertex of smallest index) it was false: the entry was missing on `19/60` of the labellings (B67).
 -/
 
 namespace DISFact.CtGraphs
@@ -22,8 +22,8 @@ def n1Rep (f g : Fin nf) : Bool → CutGraph nf
   | true => catEarsVertexRightFG f g
 
 /-- **[R.15a.3.E.h2n16b] The entry hypothesis:** on every labelling of an N1 skeleton the chosen routing has exactly
-one [GE.19a] entry, a vertex entry. It is **false for the present [GE.7a']** (B67: `19/60` of the labellings have no
-entry), so results that assume it say nothing about [R.15a.3.E.h2n] until the root rule is decided. -/
+one [GE.19a] entry, a vertex entry. Proved in [R.15a.3.E.h2n17] for the root rule [GE.7a'] of B127 (A); it was false
+for the old rule (B67: `19/60` of the labellings had no entry). -/
 def N1Entry (nf : ℕ) : Prop :=
   ∀ (f g : Fin nf) (b : Bool), ∀ Γ ∈ labellings (n1Rep f g b),
     ∃ (R : MomentumRouting Γ) (u : Fin Γ.g.loops), GE.routing Γ = some R ∧ GE.uvSubsOf R = [⟨u, .vertex⟩]
@@ -205,7 +205,7 @@ theorem forall_labellings_of_entry {Γ₀ : CutGraph nf} (P : CutGraph nf → Pr
   exact hP σV σH R u hR huv
 
 /-- **[R.15a.3.E.h2n16f]** The UV value near `ε = 0` on every labelling of N1, vertex `L`, if all have an entry
-(not true with the present [GE.7a'], B67). -/
+([R.15a.3.E.h2n17]). -/
 theorem n1L_labellings_eventually {th : QCDTheory} (hξ : th.gaugeParam = 1)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) {Q μr : ℝ} (hQ : Q ≠ 0) (hμ : 0 < μr) (f g : Fin th.nf)
@@ -217,7 +217,7 @@ theorem n1L_labellings_eventually {th : QCDTheory} (hξ : th.gaugeParam = 1)
     (fun σV σH _ _ hR huv => n1L_remainderUVValueD_eventually hξ ct T hT f g i hx0 hx1 hQ hμ σV σH hR huv) hent
 
 /-- **[R.15a.3.E.h2n16f]** The UV value near `ε = 0` on every labelling of N1, vertex `R`, if all have an entry
-(not true with the present [GE.7a'], B67). -/
+([R.15a.3.E.h2n17]). -/
 theorem n1R_labellings_eventually {th : QCDTheory} (hξ : th.gaugeParam = 1)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) {Q μr : ℝ} (hQ : Q ≠ 0) (hμ : 0 < μr) (f g : Fin th.nf)
@@ -333,9 +333,9 @@ theorem hasDerivAt_s8Value (i : StructFn) (r V₁ V₂ : ℂ) :
 open Classical in
 /-- **[R.15a.3.E.h2n16] N1g, conditional:** if on every labelling of the N1 skeletons the chosen routing has its
 [GE.19a] entry (`hent`, [R.15a.3.E.h2n16b]), the poles of the order-two non-`Keep` UV values cancel and the sum tends to
-`−C_F · 3!8! · c_i Σ_{f,g} V_fg^{F1}`, `c_{F1} = 1`, `c_{F2} = r` ([R.15a.3.E.h2w82]). **The hypothesis `hent` fails on
-`19/60` of the labellings with the present [GE.7a']** (B67), so this does not prove [R.15a.3.E.h2n]; it shows that
-the entry on every labelling is all that is missing for the limit. -/
+`−C_F · 3!8! · c_i Σ_{f,g} V_fg^{F1}`, `c_{F1} = 1`, `c_{F2} = r` ([R.15a.3.E.h2w82]). The hypothesis `hent` is
+[R.15a.3.E.h2n17]; [R.15a.3.E.h2n18] combines the two. (With the old [GE.7a'] it failed on `19/60` of the labellings,
+B67, B127.) -/
 theorem tendsto_sum_notKeep_of_n1Entry {th : QCDTheory} (hent : N1Entry th.nf) (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg) (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (i : StructFn) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) {Q μr : ℝ} (hQ : Q ≠ 0)

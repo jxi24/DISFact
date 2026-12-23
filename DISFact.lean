@@ -316,6 +316,9 @@ import DISFact.Assembly.UVCatEarsN1TreeAssign
 import DISFact.Assembly.UVCatEarsN1Integral
 import DISFact.Assembly.UVCatEarsN4NotDIS
 import DISFact.Assembly.UVCatEarsN1Regroup
+import DISFact.Assembly.RouteTree
+import DISFact.Assembly.RouteGluonChord
+import DISFact.Assembly.UVCatEarsN1Entry
 import DISFact.Assembly.UVCatEarsTreeSum
 import DISFact.Assembly.UVCatEarsTreeSwap
 import DISFact.Assembly.UVCatEarsTreeTransport

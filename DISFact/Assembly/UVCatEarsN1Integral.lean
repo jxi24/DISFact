@@ -301,8 +301,8 @@ theorem remainderUVValueD_of_entry {th : QCDTheory} (D : DimReg) (ct : CounterTe
   simp
 
 /-- **[R.15a.3.E.h2n14h] The dim-reg UV value of an N1 graph, vertex `L`, for a routing with a [GE.19a] entry on `u`:**
-near `ε = 0`, `P̃(ε)/ε · π⁻¹ C_F · 3!8!/(5!14!) · cut₁(f, g)`. The entry is a hypothesis: with the present root rule
-[GE.7a'] it fails on `19/60` of the labellings (B67). -/
+near `ε = 0`, `P̃(ε)/ε · π⁻¹ C_F · 3!8!/(5!14!) · cut₁(f, g)`. The entry is a hypothesis, proved for every labelling
+in [R.15a.3.E.h2n17]. -/
 theorem n1L_remainderUVValueD_eventually {th : QCDTheory} (hξ : th.gaugeParam = 1) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f g : Fin th.nf) (i : StructFn)
     {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) {Q μr : ℝ} (hQ : Q ≠ 0) (hμ : 0 < μr)
@@ -326,8 +326,8 @@ theorem n1L_remainderUVValueD_eventually {th : QCDTheory} (hξ : th.gaugeParam =
     (by rw [CutGraph.gPower_relabel]; exact hD.2) hhas (n1L_isCut f g σV σH) i x Q μr hR huv, hε]
 
 /-- **[R.15a.3.E.h2n14h] The dim-reg UV value of an N1 graph, vertex `R`, for a routing with a [GE.19a] entry on `u`:**
-near `ε = 0`, `P̃(ε)/ε · π⁻¹ C_F · 3!8!/(5!14!) · cut₁(g, f)`. The entry is a hypothesis: with the present root rule
-[GE.7a'] it fails on `19/60` of the labellings (B67). -/
+near `ε = 0`, `P̃(ε)/ε · π⁻¹ C_F · 3!8!/(5!14!) · cut₁(g, f)`. The entry is a hypothesis, proved for every labelling
+in [R.15a.3.E.h2n17]. -/
 theorem n1R_remainderUVValueD_eventually {th : QCDTheory} (hξ : th.gaugeParam = 1) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f g : Fin th.nf) (i : StructFn)
     {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) {Q μr : ℝ} (hQ : Q ≠ 0) (hμ : 0 < μr)
