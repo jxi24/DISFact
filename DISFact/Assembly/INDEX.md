@@ -2010,6 +2010,35 @@ R.15a.3.E.h2y13i | DISFact.Chain.labelCount_freshLabel | UVCatEarsSplitR2Four.le
 R.15a.3.E.h2y13i | DISFact.Chain.semF_add | UVCatEarsSplitR2Four.lean:43 | [N.U9] is additive in the integrand
 R.15a.3.E.h2y13i | DISFact.Chain.semF_eq_zero | UVCatEarsSplitR2Four.lean:50 | [N.U9] of a vanishing integrand is `0`
 R.15a.3.E.h2y13i | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four | UVCatEarsSplitR2Four.lean:59 | The `l_ε²` part of [N.E1] vanishes at `d = 4` (word level)
+R.15a.3.E.h2y13o | DISFact.GE.flatMatD_eq_poly_r2_of_paired | UVCatEarsSplitR2Label.lean:38 | [R.15a.3.E.h2y13l] with the pairing alone (the length condition by [R.15a.3.E...
+R.15a.3.E.h2y13o | DISFact.GE.mdLine | UVCatEarsSplitR2Label.lean:63 | The flat line of [GE.E24q] for one gluon choice `ch`
+R.15a.3.E.h2y13o | DISFact.GE.chainMatMD_eq_poly_r2 | UVCatEarsSplitR2Label.lean:75 | The `r = 2` chain matrix of one of several chains [GE.E24q] is polynomial in...
+R.15a.3.E.h2y13p | DISFact.GE.NoLab | UVCatEarsSplitR2Label.lean:95 | A flat line all of whose words carry no Lorentz label
+R.15a.3.E.h2y13p | DISFact.GE.noLab_fone | UVCatEarsSplitR2Label.lean:98 | `fone`, `fsmul`, `fmul` preserve [R.15a.3.E.h2y13p] `NoLab`
+R.15a.3.E.h2y13p | DISFact.GE.noLab_fsmul | UVCatEarsSplitR2Label.lean:102 | 
+R.15a.3.E.h2y13p | DISFact.GE.noLab_fmul | UVCatEarsSplitR2Label.lean:109 | 
+R.15a.3.E.h2y13p | DISFact.GE.noLab_matLine | UVCatEarsSplitR2Label.lean:120 | Matrix lines [GE.E20c] and momentum lines carry no label (any `dir`)
+R.15a.3.E.h2y13p | DISFact.GE.noLab_momLine | UVCatEarsSplitR2Label.lean:131 | 
+R.15a.3.E.h2y13p | DISFact.GE.noLab_quarkLineD | UVCatEarsSplitR2Label.lean:139 | Quark lines carry no Lorentz label at any hard split (generalizes the label p...
+R.15a.3.E.h2y13p | DISFact.GE.GEnd.labCount | UVCatEarsSplitR2Label.lean:152 | Label count of a gluon end at a non-eikonal partner
+R.15a.3.E.h2y13p | DISFact.GE.gluonTermsD_ends | UVCatEarsSplitR2Label.lean:158 | Both ends of a gluon term [GE.E23a] are of the same kind (any `H`)
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_fmul | UVCatEarsSplitR2Label.lean:182 | Label counts add along `fmul` on words with nonzero coefficient
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_of_noLab | UVCatEarsSplitR2Label.lean:195 | [R.15a.3.E.h2y13p] `NoLab` as a count statement
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_photonSubst | UVCatEarsSplitR2Label.lean:200 | `photonSubst n ρ` removes the label `n` and keeps the others
+R.15a.3.E.h2y13p | DISFact.GE.GEnd.atoms | UVCatEarsSplitR2Label.lean:220 | The atoms of a gluon end at a vertex line with representative label `r` (non-...
+R.15a.3.E.h2y13p | DISFact.GE.photonAtoms | UVCatEarsSplitR2Label.lean:225 | The atoms of a photon vertex line [GE.E24c] with label `n`
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_endAtoms | UVCatEarsSplitR2Label.lean:231 | Label counts of a gluon end at a vertex line
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_photonAtoms | UVCatEarsSplitR2Label.lean:248 | Label counts of a photon vertex line
+R.15a.3.E.h2y13q | DISFact.GE.n1L_gluonReps | UVCatEarsSplitR2Label.lean:274 | `catEarsVertexLeftFG` has no target gluon line, its chain `[0, 8, 4, 11]` own...
+R.15a.3.E.h2y13q | DISFact.GE.n1L_vertexLines | UVCatEarsSplitR2Label.lean:293 | The vertex lines of the chain `[0, 8, 4, 11]` for the gluon choice `(10, (c₀,...
+R.15a.3.E.h2y13q | DISFact.GE.n1L_vertexLine2 | UVCatEarsSplitR2Label.lean:307 | The vertex line of the chain `[2, 6]` (right current `2`)
+R.15a.3.E.h2y13r | DISFact.GE.n1L_chainLine_labelCount | UVCatEarsSplitR2Label.lean:316 | Label counts on the N1 chain `[0, 8, 4, 11]` (any term, any hard split)
+R.15a.3.E.h2y13r | DISFact.GE.n1L_chainLine2_labelCount | UVCatEarsSplitR2Label.lean:367 | Label counts on the N1 chain `[2, 6]`
+R.15a.3.E.h2y13s | DISFact.GE.mem_sections_singleton_map | UVCatEarsSplitR2Label.lean:395 | The sections of a single list of gluon terms of one line
+R.15a.3.E.h2y13s | DISFact.GE.paired_of_count | UVCatEarsSplitR2Label.lean:405 | A word whose only label `r` occurs `2l` times, `l ≤ 1`, is paired
+R.15a.3.E.h2y13s | DISFact.GE.GEnd.labCount_le_one | UVCatEarsSplitR2Label.lean:413 | 
+R.15a.3.E.h2y13s | DISFact.GE.n1L_mdLine_paired | UVCatEarsSplitR2Label.lean:421 | Label pairing on the N1 chains (the hypothesis of [R.15a.3.E.h2y13o])
+R.15a.3.E.h2y13s | DISFact.GE.n1L_chainMatMD_eq_poly_r2 | UVCatEarsSplitR2Label.lean:463 | The N1 chain matrices are polynomial in `d` off `d = 4` ([R.15a.3.E.h2y13o] w...
 R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four_of | UVCatEarsSplitR2Poly.lean:23 | [R.15a.3.E.h2y13i] for any term
 R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_snd_parts_four | UVCatEarsSplitR2Poly.lean:43 | `∑ₛ Qₛ(4) γ(…) = 0` at word level
 R.15a.3.E.h2y13k | DISFact.Chain.list_sum_inv_sub_four_smul | UVCatEarsSplitR2Poly.lean:67 | Division by `d − 4` at matrix level
