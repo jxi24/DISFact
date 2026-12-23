@@ -1081,6 +1081,19 @@ R.15a.3.p2j.h161 | DISFact.CtGraphs.propMom_four_ctQuarkRight | PartnerIdentityV
 R.15a.3.p2j.h162 | DISFact.CtGraphs.qCoeff_four_ctQuarkRight | PartnerIdentityValues.lean:284 | `q` avoids the target legs of the right `ctQuark` handbag (Q-I6, [GE.7u])
 R.15a.3.p2j.h163 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_target | PartnerIdentityValues.lean:295 | The pre-integrand [GE.E26] of the `A = {target}` term of the right `ctQuark`...
 R.15a.3.p2j.h164 | DISFact.CtGraphs.evalD_target_ctQuarkRight | PartnerIdentityValues.lean:335 | The `A = {target}` term of the right `ctQuark` handbag vanishes
+GE.E32m | DISFact.lineMomentum_plus | PdfChainGluon.lean:16 | Plus component of a routed line momentum
+GE.E32m | DISFact.lineMomentum_plus_pair | PdfChainGluon.lean:23 | The plus momentum of a line is antisymmetric under exchange of its ends
+GE.E32m | DISFact.sum_lineMomentum_plus | PdfChainGluon.lean:30 | Plus momentum is conserved at a vertex without a photon
+GE.E32m | DISFact.chainWilsonGraph | PdfChainGluon.lean:49 | One-loop quark PDF graph with a gluon from the quark line (vertex `4`, left o...
+GE.E32m | DISFact.chainWilsonGraph_pdfChain | PdfChainGluon.lean:62 | Both graphs are in the scope of the PDF chain [GE.E32]
+GE.E32m | DISFact.chainWilsonGraph_emissions | PdfChainGluon.lean:71 | The uncut Wilson segment of the virtual graph (`3`) and of the real graph (`5...
+GE.E32m | DISFact.chainWilson_reps | PdfChainGluon.lean:85 | The representatives of the two Wilson segments of `chainWilsonGraph`
+GE.E32m | DISFact.eikLinesD_chainWilson_virtual | PdfChainGluon.lean:92 | Eikonal factor, virtual gluon from the quark line
+GE.E32m | DISFact.eikLinesD_chainWilson_real | PdfChainGluon.lean:105 | Eikonal factor, real gluon from the quark line (Wilson vertex right of the cut)
+GE.E32m | DISFact.propMom_base_plus | PdfChainGluon.lean:117 | Plus momentum of a propagator of a base term [GE.12a]
+GE.E32m | DISFact.sum_vertex_four | PdfChainGluon.lean:123 | Sum over the three half-edges of the quark-gluon vertex
+GE.E32m | DISFact.chainWilson_gluon_plus | PdfChainGluon.lean:130 | Momentum conservation at the quark-gluon vertex
+GE.E32m | DISFact.eikLinesD_chainWilson_collins | PdfChainGluon.lean:148 | Collins's denominators
 GE.E32l | DISFact.eikChain_stop | PdfTwoEmission.lean:23 | The outward walk [GE.E9d] ends at a cut segment
 GE.E32l | DISFact.eikChain_step | PdfTwoEmission.lean:29 | One outward step of the walk [GE.E9d] through an emission
 GE.E32l | DISFact.eikNear_of_mem | PdfTwoEmission.lean:34 | The half-edges on the walk from an operator are near ends [GE.E9a]
@@ -1099,13 +1112,13 @@ GE.E32g | DISFact.twoEmissionBoth_target | PdfTwoEmission.lean:257 | The target 
 GE.E32h | DISFact.twoEmissionLeft_pdfChain | PdfTwoEmission.lean:262 | The two-emission graph (same side) is in the scope of the PDF chain [GE.E32]
 GE.E32h | DISFact.twoEmissionBoth_pdfChain | PdfTwoEmission.lean:271 | The graph with one emission on each side is in the scope of the PDF chain [GE...
 GE.E32i | DISFact.twoEmissionLeft_emissions | PdfTwoEmission.lean:280 | Emissions seen by the uncut segments of [GE.E32g], same side
-GE.E32i | DISFact.twoEmissionBoth_emissions | PdfTwoEmission.lean:294 | Emissions seen by the uncut segments of [GE.E32g], opposite sides
-GE.E32i | DISFact.eikLinesD_twoEmissionLeft | PdfTwoEmission.lean:310 | Eikonal factor, two emissions on the left (Collins (7.51), Q7)
-GE.E32i | DISFact.eikLinesD_twoEmissionBoth | PdfTwoEmission.lean:331 | Eikonal factor, one emission on each side
-GE.E32j | DISFact.orderOneWilson_outerGluons_left | PdfTwoEmission.lean:351 | The uncut Wilson segment of [P4.h8.d2], emission on the left, sees the one gluon
-GE.E32j | DISFact.orderOneWilson_outerGluons_right | PdfTwoEmission.lean:370 | The uncut Wilson segment of [P4.h8.d2], emission on the right, sees the one g...
-GE.E32j | DISFact.eikPropagatorPlus_orderOneWilson | PdfTwoEmission.lean:389 | One emission
-GE.E32j | DISFact.orderOnePdf_target_gluon_eikonalG | PdfTwoEmission.lean:412 | On order-one quark or antiquark PDF graphs without `ggg` and ghost vertices (...
+GE.E32i | DISFact.twoEmissionBoth_emissions | PdfTwoEmission.lean:293 | Emissions seen by the uncut segments of [GE.E32g], opposite sides
+GE.E32i | DISFact.eikLinesD_twoEmissionLeft | PdfTwoEmission.lean:308 | Eikonal factor, two emissions on the left (Collins (7.51), Q7)
+GE.E32i | DISFact.eikLinesD_twoEmissionBoth | PdfTwoEmission.lean:329 | Eikonal factor, one emission on each side
+GE.E32j | DISFact.orderOneWilson_outerGluons_left | PdfTwoEmission.lean:349 | The uncut Wilson segment of [P4.h8.d2], emission on the left, sees the one gluon
+GE.E32j | DISFact.orderOneWilson_outerGluons_right | PdfTwoEmission.lean:368 | The uncut Wilson segment of [P4.h8.d2], emission on the right, sees the one g...
+GE.E32j | DISFact.eikPropagatorPlus_orderOneWilson | PdfTwoEmission.lean:387 | One emission
+GE.E32j | DISFact.orderOnePdf_target_gluon_eikonalG | PdfTwoEmission.lean:407 | On order-one quark or antiquark PDF graphs without `ggg` and ghost vertices (...
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The hard-cut coordinate [RG.11.d12] depends on the routing only
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:39 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:43 | Approximation sets the leading-power flag alongside the on-shell loop
