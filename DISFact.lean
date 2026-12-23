@@ -208,7 +208,12 @@ import DISFact.Assembly.RelabelRemainderRoute
 import DISFact.Assembly.RemainderPieces
 import DISFact.Assembly.RouteChange
 import DISFact.Assembly.RouteClassLimit
+import DISFact.Assembly.RoutePreint
+import DISFact.Assembly.RouteEval
+import DISFact.Assembly.RouteUVValue
+import DISFact.Assembly.RouteVertex
 import DISFact.Assembly.RouteTransport
+import DISFact.Assembly.RouteTree
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.UVCancelTwo

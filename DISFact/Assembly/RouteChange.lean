@@ -123,7 +123,8 @@ frame, two routings differ by a signed loop relabelling: no shift by the other l
 theorem Centre.exists_loopFlip {F : TwoLoopFrame Γ} {R R' : MomentumRouting Γ} {κ : ℤ}
     {o u o' u' : Fin Γ.g.loops} (h : Centre F R κ o u) (h' : Centre F R' κ o' u')
     (hc : R'.qCoeff F.c = R.qCoeff F.c) (ht : R'.qCoeff F.t = R.qCoeff F.t) :
-    ∃ L : LoopFlip R R', L.e o = o' ∧ L.e u = u' := by
+    ∃ L : LoopFlip R R', L.e o = o' ∧ L.e u = u' ∧
+      L.s u = R'.loopCoeff F.t u' * R.loopCoeff F.t u := by
   obtain ⟨e, heo, heu⟩ := h.exists_perm h'
   have sq1 : ∀ {a : ℤ}, a = 1 ∨ a = -1 → a * a = 1 := by rintro a (rfl | rfl) <;> norm_num
   have ho := sq1 h.co
@@ -131,7 +132,8 @@ theorem Centre.exists_loopFlip {F : TwoLoopFrame Γ} {R R' : MomentumRouting Γ}
   have ho' := sq1 h'.co
   have hu' := sq1 h'.tu
   refine ⟨⟨e, fun j => if j = o then R'.loopCoeff F.c o' * R.loopCoeff F.c o
-    else R'.loopCoeff F.t u' * R.loopCoeff F.t u, ?_, ?_, F.qCoeff_eq R R' hc ht⟩, heo, heu⟩
+    else R'.loopCoeff F.t u' * R.loopCoeff F.t u, ?_, ?_, F.qCoeff_eq R R' hc ht⟩, heo, heu,
+    ite_eq_right h.ne.symm⟩
   · intro j
     split_ifs
     · linear_combination (R.loopCoeff F.c o * R.loopCoeff F.c o) * ho' + ho

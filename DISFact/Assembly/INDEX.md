@@ -1356,25 +1356,63 @@ R.15a.3.p2.v69g | DISFact.GE.centre_of_coord | RouteChange.lean:76 | The centre 
 R.15a.3.p2.v70 | DISFact.GE.LoopFlip | RouteChange.lean:97 | Signed loop relabelling between two routings
 R.15a.3.p2.v70a | DISFact.GE.Centre.exists_perm | RouteChange.lean:107 | The outer and UV loop of one centre mapped to those of another
 R.15a.3.p2.v70b | DISFact.GE.Centre.exists_loopFlip | RouteChange.lean:123 | Within one centre (same `κ`) and with the same `q` coefficients on the frame,...
-R.15a.3.p2.v70c | DISFact.GE.Centre.loopCoeff_shear | RouteChange.lean:149 | Between two centres the outer loop's coefficients change by a multiple of the...
-R.15a.3.p2.v71a | DISFact.GE.LoopFlip.mom | RouteChange.lean:170 | The loop momenta of `R` from those of `R'`
-R.15a.3.p2.v71 | DISFact.GE.LoopFlip.lineMomentum_eq | RouteChange.lean:173 | Line momenta [GE.8] transport along a signed loop relabelling
-R.15a.3.p2.v71b | DISFact.GE.LoopFlip.sub | RouteChange.lean:187 | A momentum substitution [GE.10] of `R` as one of `R'`
-R.15a.3.p2.v71c | DISFact.GE.LoopFlip.sq_real | RouteChange.lean:193 | The signs square to `1`, over `ℝ`
-R.15a.3.p2.v71d | DISFact.GE.LoopFlip.mom_sub_apply | RouteChange.lean:197 | The transported substitution [R.15a.3.p2.v71b] acts as the original one after...
-R.15a.3.p2.v71e | DISFact.GE.LoopFlip.sub_id | RouteChange.lean:221 | The transported identity substitution is the identity
-R.15a.3.p2.v69f | DISFact.CtGraphs.vertexLeftQFrame | RouteChange.lean:238 | The frame of `vertexLeftQ a f`
-R.15a.3.p2.v69f | DISFact.CtGraphs.vertexRightQFrame | RouteChange.lean:263 | The frame of `vertexRightQ a f`
-R.15a.3.p2.v69h | DISFact.CtGraphs.vertexLeftQ_centre_quark | RouteChange.lean:289 | The two shell centres of `vertexLeftQ a f`
-R.15a.3.p2.v69h | DISFact.CtGraphs.vertexLeftQ_centre_gluon | RouteChange.lean:306 | `vertexLeftQ a f` with the UV loop on the gluon line (4, 9)
-R.15a.3.p2.v69h | DISFact.CtGraphs.vertexRightQ_centre_quark | RouteChange.lean:324 | `vertexRightQ a f` with the outer loop on a target line (0, 1, 2, 6) and the...
-R.15a.3.p2.v69h | DISFact.CtGraphs.vertexRightQ_centre_gluon | RouteChange.lean:341 | `vertexRightQ a f` with the UV loop on the gluon line (4, 9)
+R.15a.3.p2.v70c | DISFact.GE.Centre.loopCoeff_shear | RouteChange.lean:151 | Between two centres the outer loop's coefficients change by a multiple of the...
+R.15a.3.p2.v71a | DISFact.GE.LoopFlip.mom | RouteChange.lean:172 | The loop momenta of `R` from those of `R'`
+R.15a.3.p2.v71 | DISFact.GE.LoopFlip.lineMomentum_eq | RouteChange.lean:175 | Line momenta [GE.8] transport along a signed loop relabelling
+R.15a.3.p2.v71b | DISFact.GE.LoopFlip.sub | RouteChange.lean:189 | A momentum substitution [GE.10] of `R` as one of `R'`
+R.15a.3.p2.v71c | DISFact.GE.LoopFlip.sq_real | RouteChange.lean:195 | The signs square to `1`, over `ℝ`
+R.15a.3.p2.v71d | DISFact.GE.LoopFlip.mom_sub_apply | RouteChange.lean:199 | The transported substitution [R.15a.3.p2.v71b] acts as the original one after...
+R.15a.3.p2.v71e | DISFact.GE.LoopFlip.sub_id | RouteChange.lean:223 | The transported identity substitution is the identity
+R.15a.3.p2.v69f | DISFact.CtGraphs.vertexLeftQFrame | RouteChange.lean:240 | The frame of `vertexLeftQ a f`
+R.15a.3.p2.v69f | DISFact.CtGraphs.vertexRightQFrame | RouteChange.lean:265 | The frame of `vertexRightQ a f`
+R.15a.3.p2.v69h | DISFact.CtGraphs.vertexLeftQ_centre_quark | RouteChange.lean:291 | The two shell centres of `vertexLeftQ a f`
+R.15a.3.p2.v69h | DISFact.CtGraphs.vertexLeftQ_centre_gluon | RouteChange.lean:308 | `vertexLeftQ a f` with the UV loop on the gluon line (4, 9)
+R.15a.3.p2.v69h | DISFact.CtGraphs.vertexRightQ_centre_quark | RouteChange.lean:326 | `vertexRightQ a f` with the outer loop on a target line (0, 1, 2, 6) and the...
+R.15a.3.p2.v69h | DISFact.CtGraphs.vertexRightQ_centre_gluon | RouteChange.lean:343 | `vertexRightQ a f` with the UV loop on the gluon line (4, 9)
 R.15a.3.p2.v68 | DISFact.remainderUVValueD_labellings_tendsto | RouteClassLimit.lean:21 | (V6, class form up to `o(1)`) Every labelling of `Γ₀` has a UV value [R.15a.d...
 R.15a.3.p2.v68a | DISFact.tendsto_sub_of_eventuallyEq | RouteClassLimit.lean:48 | An identity near `ε = 0`, `ε ≠ 0` (e.g
 R.15a.3.p2.v68b | DISFact.tendsto_sub_of_references | RouteClassLimit.lean:54 | The references of [R.15a.3.p2.v68] replaced by their own asymptotic forms `G...
 R.15a.3.p2.v68c | DISFact.tendsto_sum_sub_card_mul | RouteClassLimit.lean:63 | The sum over a finite class
 R.15a.3.p2.v68d | DISFact.tendsto_sum_labellings_sub | RouteClassLimit.lean:74 | The class sum of [R.15a.3.p2.v68] when all references have the same asymptoti...
 R.15a.3.p2.v68e | DISFact.CtGraphs.tendsto_sum_keep_sub_sum_card_vertexClass | RouteClassLimit.lean:90 | (V8 up to `o(1)`) [R.15a.3.p2.v29] with values that agree on each class up to...
+R.15a.3.p2.v76 | DISFact.LF.minusValue_flip | RouteEval.lean:21 | The virtual-loop value [LF.27a] under a relabelling of the variables with sig...
+R.15a.3.p2.v77a | DISFact.GE.LoopFlip.mom3 | RouteEval.lean:66 | Loop momenta without minus components, of `R` from those of `R'`
+R.15a.3.p2.v77b | DISFact.GE.LoopFlip.s_cases | RouteEval.lean:70 | The signs are `±1`
+R.15a.3.p2.v77c | DISFact.GE.LoopFlip.plusCoeff_eq_sum | RouteEval.lean:74 | The plus coefficient [GE.E29a] as a sum
+R.15a.3.p2.v77d | DISFact.GE.LoopFlip.plusCoeff_term | RouteEval.lean:81 | The plus coefficient of the transported term
+R.15a.3.p2.v77e | DISFact.GE.LoopFlip.cutTarget_term | RouteEval.lean:95 | The on-shell minus target [GE.E28] of a cut line transports
+R.15a.3.p2.v77f | DISFact.GE.LoopFlip.coreHardCut_term | RouteEval.lean:105 | The hard cut line [R.15a.3.p2.v56c] transports
+R.15a.3.p2.v77g | DISFact.GE.LoopFlip.colSign | RouteEval.lean:119 | The orientation of the solve loop in column `i` (`1` if there is none)
+R.15a.3.p2.v77h | DISFact.GE.LoopFlip.coreMat_term | RouteEval.lean:123 | The cut matrix [R.15a.3.p2.v56a] changes by the signs of its columns
+R.15a.3.p2.v77i | DISFact.GE.LoopFlip.colSign_sq | RouteEval.lean:138 | The column signs square to `1`
+R.15a.3.p2.v77j | DISFact.GE.LoopFlip.coreMat_inv_term | RouteEval.lean:146 | The inverse cut matrix changes by the signs of its rows
+R.15a.3.p2.v77k | DISFact.GE.LoopFlip.abs_det_coreMat_term | RouteEval.lean:158 | The determinant of the cut matrix changes by a sign
+R.15a.3.p2.v77l | DISFact.GE.LoopFlip.coreJac_term | RouteEval.lean:167 | The cut Jacobian [R.15a.3.p2.v56d] transports
+R.15a.3.p2.v77m | DISFact.GE.LoopFlip.contains_map | RouteEval.lean:188 | Membership in the mapped solve loops
+R.15a.3.p2.v77n | DISFact.GE.LoopFlip.idxOf_map | RouteEval.lean:194 | Positions in the mapped solve loops
+R.15a.3.p2.v77o | DISFact.GE.LoopFlip.colSign_idxOf | RouteEval.lean:201 | The column sign at the position of a solve loop is that loop's sign
+R.15a.3.p2.v77p | DISFact.GE.LoopFlip.freeOf | RouteEval.lean:208 | The free minus components of `R` from those of `R'`
+R.15a.3.p2.v77q | DISFact.GE.LoopFlip.coreAssemble_term | RouteEval.lean:214 | The solved momenta [R.15a.3.p2.v56b] transport
+R.15a.3.p2.v77r | DISFact.GE.LoopFlip.mom_update | RouteEval.lean:249 | The loop change of an updated family of momenta
+R.15a.3.p2.v77s | DISFact.GE.LoopFlip.coreHardMap_term | RouteEval.lean:258 | The hard map [R.15a.3.p2.v56e] transports
+R.15a.3.p2.v77t | DISFact.GE.LoopFlip.coreValue_term | RouteEval.lean:325 | Cut Jacobian times virtual-loop value [R.15a.3.p2.v56f] transports if the dam...
+R.15a.3.p2.v75a | DISFact.GE.LoopFlip.dirOf | RoutePreint.lean:22 | A regulated direction [GE.E21] of `R'` seen on `R`
+R.15a.3.p2.v75b | DISFact.GE.LoopFlip.split | RoutePreint.lean:25 | A hard-loop split [GE.E21] of `R'` seen on `R`
+R.15a.3.p2.v75c | DISFact.GE.LoopFlip.ltCoeff_term | RoutePreint.lean:29 | The regulated coefficient [GE.E21a] of the transported term
+R.15a.3.p2.v75d | DISFact.GE.LoopFlip.momLine_term | RoutePreint.lean:44 | Slashed line momenta [GE.E21b] transport
+R.15a.3.p2.v75e | DISFact.GE.LoopFlip.sqD_term | RoutePreint.lean:49 | Squared line momenta [GE.E21c] transport
+R.15a.3.p2.v75f | DISFact.GE.LoopFlip.quarkLineD_term | RoutePreint.lean:53 | Quark lines [GE.E22] transport
+R.15a.3.p2.v75g | DISFact.GE.LoopFlip.gluonTermsD_term | RoutePreint.lean:59 | Gluon lines [GE.E23a] transport
+R.15a.3.p2.v75h | DISFact.GE.LoopFlip.ctVertexLineD_term | RoutePreint.lean:65 | Counterterm vertices transport
+R.15a.3.p2.v75i | DISFact.GE.LoopFlip.chainElemsD_term | RoutePreint.lean:71 | Chain factors [GE.E24f] transport
+R.15a.3.p2.v75j | DISFact.GE.LoopFlip.chainLineD_term | RoutePreint.lean:81 | The flat line of a chain [GE.E24d] transports
+R.15a.3.p2.v75k | DISFact.GE.LoopFlip.chainMatTD_term | RoutePreint.lean:87 | The chain matrix [GE.E24l] transports
+R.15a.3.p2.v75l | DISFact.GE.LoopFlip.targetFactor_term | RoutePreint.lean:96 | The target factor [GE.E11] transports
+R.15a.3.p2.v75m | DISFact.GE.LoopFlip.preIntegrandPPT_term | RoutePreint.lean:102 | The target-line pre-integrand [GE.E26d] transports
+R.15a.3.p2.v75n | DISFact.GE.LoopFlip.preIntegrandPPN_term | RoutePreint.lean:122 | The nested pre-integrand [GE.E26e] transports
+R.15a.3.p2.v75o | DISFact.GE.LoopFlip.preIntegrandGD_term | RoutePreint.lean:134 | The pre-integrand with target-fed three-gluon vertices [GE.E26g] transports
+R.15a.3.p2.v75p | DISFact.GE.LoopFlip.preIntegrandMCD_term | RoutePreint.lean:153 | The several-chain pre-integrand [GE.E26b] transports
+R.15a.3.p2.v75 | DISFact.GE.LoopFlip.preIntegrandD_term | RoutePreint.lean:174 | The pre-integrand [GE.E26] of a DIS term transports along a signed loop relab...
 R.15a.3.p2.v72 | DISFact.GE.LoopFlip.term | RouteTransport.lean:24 | Term transport
 R.15a.3.p2.v72a | DISFact.GE.LoopFlip.propMom_term | RouteTransport.lean:33 | Propagator momenta [GE.12c] of the transported term
 R.15a.3.p2.v72b | DISFact.GE.LoopFlip.vertexMom_term | RouteTransport.lean:39 | Vertex momenta [GE.12b] of the transported term
@@ -1389,6 +1427,42 @@ R.15a.3.p2.v73d | DISFact.GE.LoopFlip.approxTerm_term | RouteTransport.lean:119 
 R.15a.3.p2.v73e | DISFact.GE.approxTerm_route | RouteTransport.lean:147 | Every term of [RG.11.d8] keeps the routing
 R.15a.3.p2.v73f | DISFact.GE.targetLoop_eq_of_oneCut | RouteTransport.lean:171 | With one cut line `c` that carries only the loop `o` and no eikonal coordinat...
 R.15a.3.p2.v74 | DISFact.remainderUVValueDAt_eq_of_loopFlip | RouteTransport.lean:201 | Routing change of the remainder UV value within one shell centre , from the v...
+R.15a.3.p2.v81a | DISFact.GE.Canon.bfsFrom_allowed | RouteTree.lean:19 | The search from the root records only allowed half-edges
+R.15a.3.p2.v81b | DISFact.GE.Canon.bfsFrom_step | RouteTree.lean:49 | One more sweep visits a neighbour along an allowed line
+R.15a.3.p2.v81c | DISFact.GE.Canon.bfsFrom_succ | RouteTree.lean:56 | A visited vertex stays visited
+R.15a.3.p2.v81d | DISFact.GE.Canon.up_not_atTarget | RouteTree.lean:63 | The up half-edge of a vertex reached by the first pass is off the target
+R.15a.3.p2.v81e | DISFact.GE.exists_coord_of_not_isTree | RouteTree.lean:79 | A line off the spanning tree carries a loop coordinate of the canonical routi...
+R.15a.3.p2.v81 | DISFact.GE.exists_coord_at_target | RouteTree.lean:100 | One of two target lines carries a loop coordinate of the canonical routing, i...
+R.15a.3.p2.v81f | DISFact.GE.Canon.isRoot_photon | RouteTree.lean:127 | With a photon vertex, the root [GE.7a'] is one
+R.15a.3.p2.v81g | DISFact.GE.centre_of_outer | RouteTree.lean:140 | The centre from one coordinate on a line with `β = 0`
+R.15a.3.p2.v81h | DISFact.GE.Seen | RouteTree.lean:171 | The first pass of the search on a relabelled graph, at an old vertex
+R.15a.3.p2.v81h | DISFact.GE.Seen.step | RouteTree.lean:177 | One more sweep sees a neighbour along a line off the target
+R.15a.3.p2.v81h | DISFact.GE.Seen.succ | RouteTree.lean:193 | A seen vertex stays seen
+R.15a.3.p2.v81i | DISFact.GE.exists_seen_photon | RouteTree.lean:198 | The search on a relabelled graph with a photon vertex starts at an old photon...
+R.15a.3.p2.v81j | DISFact.GE.exists_coord_at_target_unrelabel | RouteTree.lean:210 | [R.15a.3.p2.v81] on a relabelled graph , in the old labels
+R.15a.3.p2.v81k | DISFact.vertexLeftQ_seen | RouteTree.lean:253 | The first pass sees the neighbours of the target on `vertexLeftQ a f`
+R.15a.3.p2.v81k | DISFact.vertexRightQ_seen | RouteTree.lean:275 | The first pass sees the neighbours of the target on `vertexRightQ a f`
+R.15a.3.p2.v82 | DISFact.vertexLeftQ_exists_centre | RouteTree.lean:298 | Every canonical routing of a relabelled `vertexLeftQ a f` has one of the two...
+R.15a.3.p2.v82 | DISFact.vertexRightQ_exists_centre | RouteTree.lean:320 | Every canonical routing of a relabelled `vertexRightQ a f` has one of the two...
+R.15a.3.p2.v78a | DISFact.GE.solveLoops_eq_of_carries | RouteUVValue.lean:21 | With one cut line `c` that carries only the loop `o` and no eikonal coordinat...
+R.15a.3.p2.v78b | DISFact.GE.LoopFlip.virtB_term | RouteUVValue.lean:38 | The damped loops [R.15a.3.p2.v56g] correspond (no eikonal coordinates)
+R.15a.3.p2.v78c | DISFact.GE.LoopFlip.dirOf_single | RouteUVValue.lean:48 | The direction of the UV loop, if its orientation is kept
+R.15a.3.p2.v78d | DISFact.GE.LoopFlip.mom3_update | RouteUVValue.lean:56 | An update of the UV loop's transverse momentum
+R.15a.3.p2.v78 | DISFact.GE.LoopFlip.uvBarPoint_term | RouteUVValue.lean:67 | The pointwise UV input [GE.E30b] transports
+R.15a.3.p2.v78e | DISFact.GE.LoopFlip.uvBarInput_term | RouteUVValue.lean:95 | The input of the compensator [GE.E30a] transports
+R.15a.3.p2.v78f | DISFact.GE.measurePreserving_signed | RouteUVValue.lean:112 | A relabelling of loop variables with signs preserves the measure
+R.15a.3.p2.v78g | DISFact.GE.integral_signed | RouteUVValue.lean:133 | The change of variables of [R.15a.3.p2.v78f] for the Bochner integral
+R.15a.3.p2.v79 | DISFact.uvSubValueD_term | RouteUVValue.lean:149 | One UV subtraction value [R.15a.d1a] is unchanged under a signed loop relabel...
+R.15a.3.p2.v79a | DISFact.termUVValueD_term | RouteUVValue.lean:182 | The UV value of one term [R.15a.d1b] is unchanged
+R.15a.3.p2.v79b | DISFact.remainderUVValueDAt_eq_of_oriented | RouteUVValue.lean:202 | Exact `hroute` within one shell centre at one orientation of the UV loop
+R.15a.3.p2.v80a | DISFact.GE.filterMap_two | RouteVertex.lean:18 | A `filterMap` over the loops that keeps one of two loops
+R.15a.3.p2.v80b | DISFact.GE.Centre.loopCoeff_u_ne | RouteVertex.lean:41 | The UV loop's coefficients vanish exactly where `β` does
+R.15a.3.p2.v80c | DISFact.GE.Centre.loopCoeff_o_ne | RouteVertex.lean:48 | A half-edge with `β = 0`, `α = ±1` carries the outer loop
+R.15a.3.p2.v80d | DISFact.vertexLeftQ_uvSubsOf | RouteVertex.lean:60 | The UV subtractions [GE.19a] of `vertexLeftQ a f` at a shell centre
+R.15a.3.p2.v80d | DISFact.vertexRightQ_uvSubsOf | RouteVertex.lean:73 | The UV subtractions [GE.19a] of `vertexRightQ a f` at a shell centre
+R.15a.3.p2.v80e | DISFact.remainderUVValueDAt_eq_of_centre | RouteVertex.lean:87 | [R.15a.3.p2.v79b] at two routings of one shell centre in a frame, with the sa...
+R.15a.3.p2.v80 | DISFact.vertexLeftQ_remainderUVValueDAt_eq | RouteVertex.lean:119 | Exact routing change on `vertexLeftQ a f` within one shell centre and orienta...
+R.15a.3.p2.v80 | DISFact.vertexRightQ_remainderUVValueDAt_eq | RouteVertex.lean:143 | Exact routing change on `vertexRightQ a f` within one shell centre and orient...
 R.15a.3.c14 | DISFact.CtGraphs.ctCutLeft | StruckLineCheck.lean:23 | Handbag with the quark counterterm on the cut line, left of the cut , for fla...
 R.15a.3.c14r | DISFact.CtGraphs.ctCutLeftRes | StruckLineCheck.lean:36 | The residue rules [GE.11g] of [R.15a.3.c14]
 R.15a.3.c14.h1 | DISFact.CtGraphs.coeff_two_six_ctCutLeft | StruckLineCheck.lean:41 | The cut line and the uncut line at the counterterm have the same routing (con...
