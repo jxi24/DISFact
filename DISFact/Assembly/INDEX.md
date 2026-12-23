@@ -2013,6 +2013,17 @@ R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_false | UVSkeletonQ.lean:40 | `ver
 R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_true | UVSkeletonQ.lean:43 | `vertexRightQ true f` is [R.15a.3.p3.h4z3] `antiVertexRight f`
 R.15a.3.p3.q2 | DISFact.CtGraphs.routingOfFieldMap | UVSkeletonQ.lean:48 | Routing transport along a field map (generalises [R.15a.3.p2m.h8])
 R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexLeftQ_targetVertex | UVSkeletonQ.lean:63 | Inflow loops of target plus vertex on `vertexLeftQ a f` (both flavours)
+R.15a.3.p2.v1 | DISFact.struckClass_relabel | VertexClass.lean:16 | `StruckClass` is invariant under relabelling [GE.E33ab]
+R.15a.3.p2.v2 | DISFact.struckClass_of_mem_labellings | VertexClass.lean:29 | `StruckClass` holds on a labelling class iff it holds on the representative
+R.15a.3.p2.v3 | DISFact.vertex_not_struckClass | VertexClass.lean:37 | The four vertex skeletons are not in the struck-line class
+R.15a.3.p2.v4 | DISFact.antiCtCurrent_not_struckClass | VertexClass.lean:52 | The antiquark-flow `ctCurrent` handbags are not in the struck-line class (as...
+R.15a.3.p2.v5 | DISFact.selfEnergyCutLeft_struckClass | VertexClass.lean:65 | The left cut-line self-energy skeleton is in the struck-line class
+R.15a.3.p2.v5 | DISFact.selfEnergyCutRight_struckClass | VertexClass.lean:74 | The right cut-line self-energy skeleton is in the struck-line class
+R.15a.3.p2.v5 | DISFact.antiSelfEnergyCutLeft_struckClass | VertexClass.lean:84 | The antiquark-flow left cut-line self-energy skeleton is in the struck-line c...
+R.15a.3.p2.v5 | DISFact.antiSelfEnergyCutRight_struckClass | VertexClass.lean:94 | The antiquark-flow right cut-line self-energy skeleton is in the struck-line...
+R.15a.3.p2.v6a | DISFact.uvKind_cases | VertexClass.lean:103 | The two UV entry kinds [GE.11f]
+R.15a.3.p2.v9 | DISFact.selfEnergyLeft_not_noTargetLeg | VertexClass.lean:110 | The left target-leg self-energy `{3, 4}` is a correction on a single target l...
+R.15a.3.p2.v9 | DISFact.selfEnergyRight_not_noTargetLeg | VertexClass.lean:135 | The right target-leg self-energy `{3, 4}` is a correction on a single target...
 P4.h8.w1 | DISFact.wilsonCutoff | WilsonPole.lean:22 | The piecewise linear even cutoff `max 0 (min 1 (2 − |s|/a))`
 P4.h8.w2 | DISFact.continuous_wilsonCutoff | WilsonPole.lean:25 | The Wilson cutoff is continuous
 P4.h8.w3 | DISFact.wilsonCutoff_even | WilsonPole.lean:30 | The Wilson cutoff is even

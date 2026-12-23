@@ -256,6 +256,7 @@ import DISFact.Assembly.UVClassifyLabel
 import DISFact.Assembly.UVClassifySE
 import DISFact.Assembly.UVClassifyTadpole
 import DISFact.Assembly.UVSkeleton
+import DISFact.Assembly.VertexClass
 import DISFact.Assembly.WilsonPole
 import DISFact.Main
 import DISFact.Examples.B12Report
