@@ -76,7 +76,8 @@ theorem evalD_disExpr_and_regions_of_onShellInsertion
 /-- **[R.15a.3.p2h.h3]** Vanishing of the reduced light-front integrand at every hard direction
 implies vanishing of the bare radial dim-reg value. -/
 private theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Term Γ)
-    (hr : ∀ r hard dir lsq ℓ η ε, termEvalDAt (t.withRes r) hard dir lsq ℓ η ε = 0) (ε : ℂ) :
+    (hr : ∀ r hard dir lsq ℓ η ε, termEvalDAt (t.withRes r) hard dir lsq ℓ η ε = 0)
+    (hbl : ∀ hard dir lsq ℓ η ε, termEvalDBlobAt t hard dir lsq ℓ η ε = 0) (ε : ℂ) :
     termEvalDBare radialDimReg t ε = 0 := by
   have h : ∀ hard dir lsq ℓ η ε, termEvalDAt t hard dir lsq ℓ η ε = 0 := hr t.res
   have hrad (s : ℂ) : radialDimReg.integral s 2 0 = 0 := by
@@ -106,11 +107,21 @@ private theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Ter
     intro z hz
     obtain ⟨ab, -, rfl⟩ := List.mem_map.mp hz
     simp only [hp, hend]
+  have hone (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → ℤ)
+      (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (e : ℂ) :
+      hardValueOne radialDimReg t j c b η e = 0 := by
+    have hrad' (s : ℂ) : radialDimReg.integral s 2 (fun _ _ => (0 : ℂ)) = 0 := hrad s
+    unfold hardValueOne
+    split
+    · simp only [h, hrad']
+    · split
+      · simp only [hbl, hrad', MeasureTheory.integral_zero]
+      · exact hhard j c b η e
   unfold termEvalDBare
   split_ifs
   · exact struckValueD_eq_zero_of_termEvalDAt t (fun r ℓ η ε => hr r _ _ _ ℓ η ε) ε
   · cases hardShape t.route <;>
-      simp [h, hhard, MeasureTheory.integral_zero, tendsto_const_nhds.limUnder_eq]
+      simp [h, hone, MeasureTheory.integral_zero, tendsto_const_nhds.limUnder_eq, DR.limCont_zero]
 
 /-- **[R.15a.3.p2h.h4]** A non-chain vertex of kind `ctGluon` or `ctGhost` prevents all three
 DIS chain constructions and makes the graph and region sum vanish. -/
@@ -162,7 +173,9 @@ theorem evalD_disExpr_and_regions_of_ctGluon_or_ctGhost
         have hval := hall v (List.mem_finRange v)
         rcases hv with hv | hv <;> simp [hv, gggTargetFed] at hval
   rw [termEvalD_of_pdfCt_none _ _ hp]
-  apply termEvalDBare_eq_zero_of_termEvalDAt
+  refine termEvalDBare_eq_zero_of_termEvalDAt t ?_ (fun hard dir lsq ℓ η e => by
+    simp [termEvalDBlobAt, preIntegrandD, preIntegrandMCD, preIntegrandPPD, preIntegrandGD, hk, hc,
+      hm, hpair, hg, LF.minusValue_zero]) ε
   intro r hard dir lsq ℓ η e
   replace hk : (t.withRes r).kin.pdf = none := hk
   replace hc : openChain (t.withRes r) = none := hc _
@@ -198,7 +211,8 @@ theorem evalD_disExpr_and_regions_of_opposite_cut_coeffs
     rw [← Matrix.det_updateRow_add_self (cutMat t) hab, hrows]
     exact Matrix.det_eq_zero_of_row_eq_zero a (fun j => by simp)
   rw [termEvalD_of_pdfCt_none _ _ hp]
-  apply termEvalDBare_eq_zero_of_termEvalDAt
+  refine termEvalDBare_eq_zero_of_termEvalDAt t ?_ (fun hard dir lsq ℓ η e => by
+    simp [termEvalDBlobAt, cutJac, hdet]) ε
   intro r hard dir lsq ℓ η e
   replace hdet : (cutMat (t.withRes r)).det = 0 := hdet
   simp [termEvalDAt, cutJac, hdet]

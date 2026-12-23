@@ -616,6 +616,23 @@ theorem annihTarget_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) (c : Fi
     simp only [relabel_vtx, relabel_kind]
     exact H h
 
+/-- **[GE.E33ab.r10a]** Whether a target leg carries a loop momentum [GE.E27g1], for a routing and its
+pull-back. -/
+theorem tgtCarriesLoop_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) :
+    tgtCarriesLoop R = tgtCarriesLoop R.unrelabel := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [tgtCarriesLoop, List.any_eq_true, List.mem_finRange, true_and]
+  constructor
+  · rintro ⟨x, hx⟩
+    obtain ⟨h, rfl⟩ := σH.surjective x
+    refine ⟨h, ?_⟩
+    simp only [relabel_vtx, relabel_kind] at hx
+    exact hx
+  · rintro ⟨h, hx⟩
+    refine ⟨σH h, ?_⟩
+    simp only [relabel_vtx, relabel_kind]
+    exact hx
+
 /-- **[GE.E33ab.r11]** The candidate directions [GE.E27d] of a routing and of its pull-back. -/
 theorem hardDirs_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) :
     hardDirs R = hardDirs R.unrelabel := by
