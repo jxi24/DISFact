@@ -15,6 +15,63 @@ open Complex _root_.DISFact.GE _root_.DISFact.PartonicEval _root_.DISFact.CtGrap
 
 variable {nf : ℕ} (f : Fin nf) {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool}
 
+/-! ### The two loops -/
+
+/-- **[P4.h13.r0]** `realG` has two loops. -/
+theorem loops_real : (realG f p hp sx sy).g.loops = 2 := by simp [FGraph.loops]
+
+variable {f} in
+/-- **[P4.h13.r0]** The first loop. -/
+def i0 : Fin (realG f p hp sx sy).g.loops := ⟨0, by rw [loops_real]; decide⟩
+
+variable {f} in
+/-- **[P4.h13.r0]** The second loop. -/
+def i1 : Fin (realG f p hp sx sy).g.loops := ⟨1, by rw [loops_real]; decide⟩
+
+/-- **[P4.h13.r0]** Two indices. -/
+theorem fin_two {n : ℕ} (hn : n = 2) (a b : Fin n) (ha : a.1 = 0) (hb : b.1 = 1) :
+    a ≠ b ∧ List.finRange n = [a, b] ∧
+    (∀ {M : Type} [AddCommMonoid M] (F : Fin n → M), (∑ k, F k) = F a + F b) ∧
+    ((List.finRange n).map (fun j => (Pi.single j 1 : Fin n → ℤ)) ++
+      (List.finRange n).flatMap fun j => ((List.finRange n).filter fun k => decide (j < k)).flatMap
+        fun k => [(Pi.single j 1 - Pi.single k 1 : Fin n → ℤ), Pi.single j 1 + Pi.single k 1]) =
+      [Pi.single a 1, Pi.single b 1, Pi.single a 1 - Pi.single b 1, Pi.single a 1 + Pi.single b 1] := by
+  subst hn
+  obtain rfl : a = 0 := Fin.ext ha
+  obtain rfl : b = 1 := Fin.ext hb
+  exact ⟨by decide, rfl, fun F => Fin.sum_univ_two F, rfl⟩
+
+/-- **[P4.h13.r0]** [P4.h13.r0] for the loops of `realG`. -/
+theorem two_loops : (i0 : Fin (realG f p hp sx sy).g.loops) ≠ i1 ∧
+    List.finRange (realG f p hp sx sy).g.loops = [i0, i1] ∧
+    (∀ {M : Type} [AddCommMonoid M] (F : Fin (realG f p hp sx sy).g.loops → M),
+      (∑ k, F k) = F i0 + F i1) ∧
+    ((List.finRange (realG f p hp sx sy).g.loops).map (fun j => (Pi.single j 1 : _ → ℤ)) ++
+      (List.finRange (realG f p hp sx sy).g.loops).flatMap fun j =>
+        ((List.finRange (realG f p hp sx sy).g.loops).filter fun k => decide (j < k)).flatMap
+          fun k => [(Pi.single j 1 - Pi.single k 1 : _ → ℤ), Pi.single j 1 + Pi.single k 1]) =
+      [Pi.single i0 1, Pi.single i1 1, Pi.single i0 1 - Pi.single i1 1,
+        Pi.single i0 1 + Pi.single i1 1] :=
+  fin_two (loops_real f (p := p) (hp := hp) (sx := sx) (sy := sy)) i0 i1 rfl rfl
+
+/-- **[P4.h13.r0]** No eikonal coordinate without eikonal lines. -/
+theorem eikCoord_false {Γ : CutGraph nf} (R : MomentumRouting Γ) (h : ∀ k, Γ.g.field k ≠ .eikonal)
+    (j : Fin Γ.g.loops) : eikCoord R j = false := by
+  simp [eikCoord, h]
+
+/-- **[P4.h13.r0]** [G.37.E25] from its three searches. -/
+theorem externalPoint_eq {Γ : CutGraph nf} (R : MomentumRouting Γ) (q : LC) {a b : Fin Γ.g.nH}
+    {k : Fin Γ.g.loops}
+    (hT : (List.finRange Γ.g.nH).filter (fun h => Γ.g.kind (Γ.g.vtx h) == .target) = [a, b])
+    (ha : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true) (hb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
+    (hk : (List.finRange Γ.g.loops).find? (fun k => R.loopCoeff a k == 1 || R.loopCoeff a k == -1) =
+      some k) :
+    PartonicEval.externalPoint R q =
+      some (a, b, pinExternal R q (momentum 1) a k fun _ => ⟨0, 0, 0⟩) := by
+  simp only [PartonicEval.externalPoint, hT, List.find?_cons, ha, hb, Bool.not_true, Bool.not_false,
+    Option.bind_eq_bind, Option.bind_some, hk]
+  rfl
+
 /-! ### Conservation -/
 
 /-- **[P4.h13.r1]** Sums over the half-edges of the vertices of `realG`. -/
@@ -35,13 +92,13 @@ theorem sum_halfEdges {M : Type*} [AddCommMonoid M] (F : Fin 12 → M) :
   have e4 : (realG f p hp sx sy).g.halfEdgesAt (4 : Fin 5) = ({9, 10, 11} : Finset (Fin 12)) := by
     ext h; fin_cases h <;> simp [FGraph.halfEdgesAt]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · rw [e0]; exact Finset.sum_pair (by decide)
-  · rw [e1]; exact Finset.sum_pair (by decide)
-  · rw [e2]; exact Finset.sum_pair (by decide)
+  · rw [e0]; exact Finset.sum_pair (by simp)
+  · rw [e1]; exact Finset.sum_pair (by simp)
+  · rw [e2]; exact Finset.sum_pair (by simp)
   · rw [e3]
-    exact (Finset.sum_insert (by decide)).trans (congrArg _ (Finset.sum_pair (by decide)))
+    exact (Finset.sum_insert (by simp)).trans (congrArg _ (Finset.sum_pair (by simp)))
   · rw [e4]
-    exact (Finset.sum_insert (by decide)).trans (congrArg _ (Finset.sum_pair (by decide)))
+    exact (Finset.sum_insert (by simp)).trans (congrArg _ (Finset.sum_pair (by simp)))
 
 /-- **[P4.h13.r2]** Conservation of one linear coefficient, `s` the photon's. -/
 structure Flow (p : Fin 12 → Fin 12) (x : Fin 12 → ℤ) (s : ℤ) : Prop where
@@ -53,7 +110,7 @@ structure Flow (p : Fin 12 → Fin 12) (x : Fin 12 → ℤ) (s : ℤ) : Prop whe
   v4 : x 9 + (x 10 + x 11) = 0
 
 /-- **[P4.h13.r2]** Loop coefficients. -/
-theorem flow_loop (R : MomentumRouting (realG f p hp sx sy)) (j : Fin 2) :
+theorem flow_loop (R : MomentumRouting (realG f p hp sx sy)) (j : Fin (realG f p hp sx sy).g.loops) :
     Flow p (fun h => R.loopCoeff h j) 0 := by
   have hs := sum_halfEdges f (p := p) (hp := hp) (sx := sx) (sy := sy) fun h => R.loopCoeff h
   have c := fun v => congrFun (R.cons_loop v) j
@@ -86,7 +143,7 @@ terms of those of the target leg `0` and of the cut quark `e`. -/
 structure RealRoute (R : MomentumRouting (realG f p hp sx sy)) (e : Fin 12) (tab : Fin 12 → ℤ × ℤ) :
     Prop where
   mem : ∀ h, tab h ∈ dirs
-  eq : ∀ h (j : Fin 2), R.loopCoeff h j = (tab h).1 * R.loopCoeff (0 : Fin 12) j +
+  eq : ∀ h (j : Fin (realG f p hp sx sy).g.loops), R.loopCoeff h j = (tab h).1 * R.loopCoeff (0 : Fin 12) j +
     (tab h).2 * R.loopCoeff e j
 
 variable {f}
@@ -94,34 +151,34 @@ variable {f}
 /-- **[P4.h13.r4]** `det(a, b) = ±1`, entries of `a` in `{−1, 0, 1}`. -/
 theorem RealRoute.det {R : MomentumRouting (realG f p hp sx sy)} {e : Fin 12} {tab : Fin 12 → ℤ × ℤ}
     (h : RealRoute f R e tab) :
-    (R.loopCoeff (0 : Fin 12) (0 : Fin 2) * R.loopCoeff e (1 : Fin 2) -
-        R.loopCoeff (0 : Fin 12) (1 : Fin 2) * R.loopCoeff e (0 : Fin 2) = 1 ∨
-      R.loopCoeff (0 : Fin 12) (0 : Fin 2) * R.loopCoeff e (1 : Fin 2) -
-        R.loopCoeff (0 : Fin 12) (1 : Fin 2) * R.loopCoeff e (0 : Fin 2) = -1) ∧
-    (-1 ≤ R.loopCoeff (0 : Fin 12) (0 : Fin 2) ∧ R.loopCoeff (0 : Fin 12) (0 : Fin 2) ≤ 1) ∧
-    (-1 ≤ R.loopCoeff (0 : Fin 12) (1 : Fin 2) ∧ R.loopCoeff (0 : Fin 12) (1 : Fin 2) ≤ 1) := by
-  have k0 := congrFun (R.coord_loop (0 : Fin 2))
-  have k1 := congrFun (R.coord_loop (1 : Fin 2))
-  have e00 : (tab (R.coord (0 : Fin 2))).1 * R.loopCoeff (0 : Fin 12) (0 : Fin 2) +
-      (tab (R.coord (0 : Fin 2))).2 * R.loopCoeff e (0 : Fin 2) = 1 :=
-    (h.eq _ _).symm.trans (k0 (0 : Fin 2))
-  have e01 : (tab (R.coord (0 : Fin 2))).1 * R.loopCoeff (0 : Fin 12) (1 : Fin 2) +
-      (tab (R.coord (0 : Fin 2))).2 * R.loopCoeff e (1 : Fin 2) = 0 :=
-    (h.eq _ _).symm.trans (k0 (1 : Fin 2))
-  have e10 : (tab (R.coord (1 : Fin 2))).1 * R.loopCoeff (0 : Fin 12) (0 : Fin 2) +
-      (tab (R.coord (1 : Fin 2))).2 * R.loopCoeff e (0 : Fin 2) = 0 :=
-    (h.eq _ _).symm.trans (k1 (0 : Fin 2))
-  have e11 : (tab (R.coord (1 : Fin 2))).1 * R.loopCoeff (0 : Fin 12) (1 : Fin 2) +
-      (tab (R.coord (1 : Fin 2))).2 * R.loopCoeff e (1 : Fin 2) = 1 :=
-    (h.eq _ _).symm.trans (k1 (1 : Fin 2))
-  have m0 := h.mem (R.coord (0 : Fin 2))
-  have m1 := h.mem (R.coord (1 : Fin 2))
-  generalize tab (R.coord (0 : Fin 2)) = s at e00 e01 m0
-  generalize tab (R.coord (1 : Fin 2)) = s' at e10 e11 m1
-  generalize R.loopCoeff (0 : Fin 12) (0 : Fin 2) = a0 at *
-  generalize R.loopCoeff (0 : Fin 12) (1 : Fin 2) = a1 at *
-  generalize R.loopCoeff e (0 : Fin 2) = b0 at *
-  generalize R.loopCoeff e (1 : Fin 2) = b1 at *
+    (R.loopCoeff (0 : Fin 12) i0 * R.loopCoeff e i1 -
+        R.loopCoeff (0 : Fin 12) i1 * R.loopCoeff e i0 = 1 ∨
+      R.loopCoeff (0 : Fin 12) i0 * R.loopCoeff e i1 -
+        R.loopCoeff (0 : Fin 12) i1 * R.loopCoeff e i0 = -1) ∧
+    (-1 ≤ R.loopCoeff (0 : Fin 12) i0 ∧ R.loopCoeff (0 : Fin 12) i0 ≤ 1) ∧
+    (-1 ≤ R.loopCoeff (0 : Fin 12) i1 ∧ R.loopCoeff (0 : Fin 12) i1 ≤ 1) := by
+  have k0 := congrFun (R.coord_loop i0)
+  have k1 := congrFun (R.coord_loop i1)
+  have e00 : (tab (R.coord i0)).1 * R.loopCoeff (0 : Fin 12) i0 +
+      (tab (R.coord i0)).2 * R.loopCoeff e i0 = 1 :=
+    (h.eq _ _).symm.trans (k0 i0)
+  have e01 : (tab (R.coord i0)).1 * R.loopCoeff (0 : Fin 12) i1 +
+      (tab (R.coord i0)).2 * R.loopCoeff e i1 = 0 :=
+    (h.eq _ _).symm.trans (k0 i1)
+  have e10 : (tab (R.coord i1)).1 * R.loopCoeff (0 : Fin 12) i0 +
+      (tab (R.coord i1)).2 * R.loopCoeff e i0 = 0 :=
+    (h.eq _ _).symm.trans (k1 i0)
+  have e11 : (tab (R.coord i1)).1 * R.loopCoeff (0 : Fin 12) i1 +
+      (tab (R.coord i1)).2 * R.loopCoeff e i1 = 1 :=
+    (h.eq _ _).symm.trans (k1 i1)
+  have m0 := h.mem (R.coord i0)
+  have m1 := h.mem (R.coord i1)
+  generalize tab (R.coord i0) = s at e00 e01 m0
+  generalize tab (R.coord i1) = s' at e10 e11 m1
+  generalize R.loopCoeff (0 : Fin 12) i0 = a0 at *
+  generalize R.loopCoeff (0 : Fin 12) i1 = a1 at *
+  generalize R.loopCoeff e i0 = b0 at *
+  generalize R.loopCoeff e i1 = b1 at *
   have hd : (a0 * b1 - a1 * b0) * (s.1 * s'.2 - s.2 * s'.1) = 1 := by
     linear_combination (s'.1 * a1 + s'.2 * b1) * e00 + e11 - (s.1 * a1 + s.2 * b1) * e10
   refine ⟨?_, ?_⟩
@@ -135,14 +192,14 @@ theorem RealRoute.det {R : MomentumRouting (realG f p hp sx sy)} {e : Fin 12} {t
       simp only at e00 e01 e10 e11 <;> omega
 
 /-- **[P4.h13.r5]** Annihilation of the target legs, `a·c = 0`. -/
-theorem annihTarget_iff (R : MomentumRouting (realG f p hp sx sy)) (c : Fin 2 → ℤ) :
-    annihTarget R c = decide (R.loopCoeff (0 : Fin 12) (0 : Fin 2) * c 0 +
-      R.loopCoeff (0 : Fin 12) (1 : Fin 2) * c 1 = 0) := by
+theorem annihTarget_iff (R : MomentumRouting (realG f p hp sx sy)) (c : Fin (realG f p hp sx sy).g.loops → ℤ) :
+    annihTarget R c = decide (R.loopCoeff (0 : Fin 12) i0 * c i0 +
+      R.loopCoeff (0 : Fin 12) i1 * c i1 = 0) := by
   have hs : ∀ h : Fin 12, (∑ k, R.loopCoeff h k * c k) =
-      R.loopCoeff h (0 : Fin 2) * c 0 + R.loopCoeff h (1 : Fin 2) * c 1 := fun h =>
-    Fin.sum_univ_two fun k : Fin 2 => R.loopCoeff h k * c k
-  have f0 := (flow_loop f R 0).v0
-  have f1 := (flow_loop f R 1).v0
+      R.loopCoeff h i0 * c i0 + R.loopCoeff h i1 * c i1 := fun h =>
+    (two_loops f).2.2.1 fun k => R.loopCoeff h k * c k
+  have f0 := (flow_loop f R i0).v0
+  have f1 := (flow_loop f R i1).v0
   rw [Bool.eq_iff_iff, decide_eq_true_iff, annihTarget, List.all_eq_true]
   constructor
   · intro H
@@ -151,11 +208,11 @@ theorem annihTarget_iff (R : MomentumRouting (realG f p hp sx sy)) (c : Fin 2 �
     simpa using this
   · intro H h _
     rw [hs]
-    have h1 : R.loopCoeff (1 : Fin 12) (0 : Fin 2) * c 0 + R.loopCoeff (1 : Fin 12) (1 : Fin 2) * c 1 = 0 := by
-      have a : R.loopCoeff (1 : Fin 12) (0 : Fin 2) = -R.loopCoeff (0 : Fin 12) (0 : Fin 2) := by
-        dsimp only at f0; omega
-      have b : R.loopCoeff (1 : Fin 12) (1 : Fin 2) = -R.loopCoeff (0 : Fin 12) (1 : Fin 2) := by
-        dsimp only at f1; omega
+    have h1 : R.loopCoeff (1 : Fin 12) i0 * c i0 + R.loopCoeff (1 : Fin 12) i1 * c i1 = 0 := by
+      have a : R.loopCoeff (1 : Fin 12) i0 = -R.loopCoeff (0 : Fin 12) i0 := by
+        omega
+      have b : R.loopCoeff (1 : Fin 12) i1 = -R.loopCoeff (0 : Fin 12) i1 := by
+        omega
       rw [a, b]; linear_combination -H
     by_cases e0 : h = (0 : Fin 12)
     · subst e0; simp [H]
@@ -168,50 +225,54 @@ theorem annihTarget_iff (R : MomentumRouting (realG f p hp sx sy)) (c : Fin 2 �
 /-- **[P4.h13.r6] One hard direction** `c`, with `a·c = 0` and `b·c = ±1`. -/
 theorem RealRoute.exists_hardShape {R : MomentumRouting (realG f p hp sx sy)} {e : Fin 12}
     {tab : Fin 12 → ℤ × ℤ} (h : RealRoute f R e tab) :
-    ∃ (j : Fin 2) (c : Fin 2 → ℤ), hardShape R = .one j c ∧
-      (R.loopCoeff (0 : Fin 12) (0 : Fin 2) * c 0 + R.loopCoeff (0 : Fin 12) (1 : Fin 2) * c 1 = 0) ∧
-      (R.loopCoeff e (0 : Fin 2) * c 0 + R.loopCoeff e (1 : Fin 2) * c 1 = 1 ∨
-        R.loopCoeff e (0 : Fin 2) * c 0 + R.loopCoeff e (1 : Fin 2) * c 1 = -1) := by
+    ∃ (j : Fin (realG f p hp sx sy).g.loops) (c : Fin (realG f p hp sx sy).g.loops → ℤ), hardShape R = .one j c ∧
+      (R.loopCoeff (0 : Fin 12) i0 * c i0 + R.loopCoeff (0 : Fin 12) i1 * c i1 = 0) ∧
+      (R.loopCoeff e i0 * c i0 + R.loopCoeff e i1 * c i1 = 1 ∨
+        R.loopCoeff e i0 * c i0 + R.loopCoeff e i1 * c i1 = -1) := by
   obtain ⟨hdet, h0, h1⟩ := h.det
   have heik : ∀ k, eikCoord R k = false := by
-    intro k
-    have := (field_real f (p := p) (hp := hp) (sx := sx) (sy := sy) (R.coord k)).1
-    rcases this with e | e | e <;> simp [eikCoord, e]
-  have hdirs : hardDirs R = ([Pi.single 0 1, Pi.single 1 1, Pi.single 0 1 - Pi.single 1 1,
-      Pi.single 0 1 + Pi.single 1 1] : List (Fin 2 → ℤ)).filter fun c =>
-        decide (R.loopCoeff (0 : Fin 12) (0 : Fin 2) * c 0 +
-          R.loopCoeff (0 : Fin 12) (1 : Fin 2) * c 1 = 0) := by
-    rw [← funext (annihTarget_iff R)]
+    refine eikCoord_false R fun k => ?_
+    rcases (field_real f (p := p) (hp := hp) (sx := sx) (sy := sy) k).1 with e | e | e <;> rw [e] <;>
+      simp
+  obtain ⟨h01, hfr, -, hcands⟩ := two_loops f (p := p) (hp := hp) (sx := sx) (sy := sy)
+  have h10 := h01.symm
+  have hdirs : hardDirs R = ([Pi.single i0 1, Pi.single i1 1, Pi.single i0 1 - Pi.single i1 1,
+      Pi.single i0 1 + Pi.single i1 1] : List (Fin (realG f p hp sx sy).g.loops → ℤ)).filter fun c =>
+        decide (R.loopCoeff (0 : Fin 12) i0 * c i0 + R.loopCoeff (0 : Fin 12) i1 * c i1 = 0) := by
+    rw [← hcands, ← funext (annihTarget_iff R)]
     rfl
-  have key : ∀ (j : Fin 2) (c : Fin 2 → ℤ), hardDirs R = [c] →
-      (List.finRange 2).find? (fun k => c k != 0) = some j → hardShape R = .one j c := by
+  have key : ∀ (j : Fin (realG f p hp sx sy).g.loops) (c : Fin (realG f p hp sx sy).g.loops → ℤ),
+      hardDirs R = [c] → [i0, i1].find? (fun k => c k != 0) = some j → hardShape R = .one j c := by
     intro j c hc hj
     refine hardShape_of_hardDirs R c j hc (fun k _ => heik k) ?_
+    rw [hfr]
     simpa only [heik, Bool.not_false, Bool.and_true] using hj
-  generalize R.loopCoeff (0 : Fin 12) (0 : Fin 2) = a0 at *
-  generalize R.loopCoeff (0 : Fin 12) (1 : Fin 2) = a1 at *
-  generalize R.loopCoeff e (0 : Fin 2) = b0 at *
-  generalize R.loopCoeff e (1 : Fin 2) = b1 at *
+  generalize R.loopCoeff (0 : Fin 12) i0 = a0 at *
+  generalize R.loopCoeff (0 : Fin 12) i1 = a1 at *
+  generalize R.loopCoeff e i0 = b0 at *
+  generalize R.loopCoeff e i1 = b1 at *
   obtain ⟨l0, u0⟩ := h0
   obtain ⟨l1, u1⟩ := h1
-  interval_cases a0 <;> interval_cases a1
-  · exact ⟨0, _, key 0 (Pi.single 0 1 - Pi.single 1 1) (hdirs.trans (by decide)) (by decide),
-      by decide, by simp; omega⟩
-  · exact ⟨1, _, key 1 (Pi.single 1 1) (hdirs.trans (by decide)) (by decide), by decide,
-      by simp; omega⟩
-  · exact ⟨0, _, key 0 (Pi.single 0 1 + Pi.single 1 1) (hdirs.trans (by decide)) (by decide),
-      by decide, by simp; omega⟩
-  · exact ⟨0, _, key 0 (Pi.single 0 1) (hdirs.trans (by decide)) (by decide), by decide,
-      by simp; omega⟩
-  · omega
-  · exact ⟨0, _, key 0 (Pi.single 0 1) (hdirs.trans (by decide)) (by decide), by decide,
-      by simp; omega⟩
-  · exact ⟨0, _, key 0 (Pi.single 0 1 + Pi.single 1 1) (hdirs.trans (by decide)) (by decide),
-      by decide, by simp; omega⟩
-  · exact ⟨1, _, key 1 (Pi.single 1 1) (hdirs.trans (by decide)) (by decide), by decide,
-      by simp; omega⟩
-  · exact ⟨0, _, key 0 (Pi.single 0 1 - Pi.single 1 1) (hdirs.trans (by decide)) (by decide),
-      by decide, by simp; omega⟩
+  have cases8 : (a1 = 0 ∧ a0 ≠ 0) ∨ (a0 = 0 ∧ a1 ≠ 0) ∨ (a0 = a1 ∧ a1 ≠ 0) ∨ (a0 = -a1 ∧ a1 ≠ 0) := by
+    by_contra hc
+    have : a0 = 0 ∧ a1 = 0 := by omega
+    rw [this.1, this.2] at hdet
+    omega
+  have unit0 : a0 ≠ 0 → a0 = 1 ∨ a0 = -1 := by omega
+  have unit1 : a1 ≠ 0 → a1 = 1 ∨ a1 = -1 := by omega
+  rcases cases8 with ⟨rfl, hn⟩ | ⟨rfl, hn⟩ | ⟨rfl, hn⟩ | ⟨rfl, hn⟩
+  · refine ⟨i1, _, key i1 (Pi.single i1 1) (hdirs.trans ?_) ?_, ?_, ?_⟩
+    all_goals rcases unit0 hn with rfl | rfl <;>
+      simp [List.filter, Pi.single_apply, h01, h10] <;> omega
+  · refine ⟨i0, _, key i0 (Pi.single i0 1) (hdirs.trans ?_) ?_, ?_, ?_⟩
+    all_goals rcases unit1 hn with rfl | rfl <;>
+      simp [List.filter, Pi.single_apply, h01, h10] <;> omega
+  · refine ⟨i0, _, key i0 (Pi.single i0 1 - Pi.single i1 1) (hdirs.trans ?_) ?_, ?_, ?_⟩
+    all_goals rcases unit1 hn with rfl | rfl <;>
+      simp [List.filter, Pi.single_apply, h01, h10] <;> omega
+  · refine ⟨i0, _, key i0 (Pi.single i0 1 + Pi.single i1 1) (hdirs.trans ?_) ?_, ?_, ?_⟩
+    all_goals rcases unit1 hn with rfl | rfl <;>
+      simp [List.filter, Pi.single_apply, h01, h10] <;> omega
 
 /-! ### The external point -/
 
@@ -232,11 +293,11 @@ theorem RealRoute.externalPoint {R : MomentumRouting (realG f p hp sx sy)} {e : 
       R.loopCoeff (0 : Fin 12) k == 1 || R.loopCoeff (0 : Fin 12) k == -1) with _ | k
     · exfalso
       rw [List.find?_eq_none] at hf
-      have f0 := hf (0 : Fin 2) (List.mem_finRange _)
-      have f1 := hf (1 : Fin 2) (List.mem_finRange _)
+      have f0 := hf i0 (List.mem_finRange _)
+      have f1 := hf i1 (List.mem_finRange _)
       simp only [Bool.or_eq_true, beq_iff_eq, not_or] at f0 f1
-      have z0 : R.loopCoeff (0 : Fin 12) (0 : Fin 2) = 0 := by omega
-      have z1 : R.loopCoeff (0 : Fin 12) (1 : Fin 2) = 0 := by omega
+      have z0 : R.loopCoeff (0 : Fin 12) i0 = 0 := by omega
+      have z1 : R.loopCoeff (0 : Fin 12) i1 = 0 := by omega
       rw [z0, z1] at hdet
       omega
     · refine ⟨k, rfl, fun hz => ?_⟩
@@ -248,12 +309,8 @@ theorem RealRoute.externalPoint {R : MomentumRouting (realG f p hp sx sy)} {e : 
       (realG f p hp sx sy).g.kind ((realG f p hp sx sy).g.vtx h) == .target) =
       [(0 : Fin 12), (1 : Fin 12)] := by
     simp (config := {decide := true}) [List.finRange_succ]
-  refine ⟨pinExternal R q (momentum 1) (0 : Fin 12) k fun _ => ⟨0, 0, 0⟩, ?_,
-    lineMomentum_pinExternal R q (momentum 1) (0 : Fin 12) k _ hk0, ?_⟩
-  · simp only [PartonicEval.externalPoint, hT, List.find?_cons, hs0, hs1, Bool.not_true, Bool.not_false]
-    change (List.find? _ _ >>= _) = _
-    rw [hk]
-    rfl
+  refine ⟨pinExternal R q (momentum 1) (0 : Fin 12) k fun _ => ⟨0, 0, 0⟩,
+    externalPoint_eq R q hT hs0 hs1 hk, lineMomentum_pinExternal R q (momentum 1) (0 : Fin 12) k _ hk0, ?_⟩
   · intro j
     have hr : (lineMomentum R q (0 : Fin 12)
         (Function.update (fun _ => (⟨0, 0, 0⟩ : LC)) k ⟨0, 0, 0⟩)).perp = 0 := by
@@ -283,19 +340,19 @@ theorem RealRoute.insertions {R : MomentumRouting (realG f p hp sx sy)} {e : Fin
       tab h = (1, -1) ∨ tab h = (-1, 1)) :
     externalInsertion R = false ∧ onShellInsertion t = false := by
   obtain ⟨hdet, h0, h1⟩ := h.det
-  have t1 : ∀ j : Fin 2, R.loopCoeff (1 : Fin 12) j = -R.loopCoeff (0 : Fin 12) j := fun j => by
+  have t1 : ∀ j : Fin (realG f p hp sx sy).g.loops, R.loopCoeff (1 : Fin 12) j = -R.loopCoeff (0 : Fin 12) j := fun j => by
     have := (flow_loop f R j).v0
-    dsimp only at this; omega
+    omega
   have q1 : R.qCoeff (1 : Fin 12) = -R.qCoeff (0 : Fin 12) := by
     have := (flow_q f R).v0
-    dsimp only at this; omega
+    omega
   have tgt : ∀ h : Fin 12, (realG f p hp sx sy).g.kind ((realG f p hp sx sy).g.vtx h) = .target →
       h = 0 ∨ h = 1 := by
     intro h; fin_cases h <;> simp
   have ntgt : ∀ h : Fin 12, (realG f p hp sx sy).g.kind ((realG f p hp sx sy).g.vtx h) ≠ .target →
       h ≠ 0 ∧ h ≠ 1 := by
     intro h; fin_cases h <;> simp
-  have pl : ∀ (h : Fin 12) (j : Fin 2), R.loopCoeff (p h) j = -R.loopCoeff h j := fun h j =>
+  have pl : ∀ (h : Fin 12) (j : Fin (realG f p hp sx sy).g.loops), R.loopCoeff (p h) j = -R.loopCoeff h j := fun h j =>
     (flow_loop f R j).pair h
   have pq : ∀ h : Fin 12, R.qCoeff (p h) = -R.qCoeff h := fun h => (flow_q f R).pair h
   constructor
@@ -306,10 +363,10 @@ theorem RealRoute.insertions {R : MomentumRouting (realG f p hp sx sy)} {e : Fin
       Bool.or_eq_true] at H
     obtain ⟨u, ⟨⟨⟨⟨u1, u2⟩, u3⟩, -⟩, k, ⟨kT, -⟩, hsame⟩⟩ := H
     have hu := hun u (ntgt u u1).1 (ntgt u u1).2 (ntgt _ u2).1 (ntgt _ u2).2 u3
-    have E0 := h.eq u 0
-    have E1 := h.eq u 1
+    have E0 := h.eq u i0
+    have E1 := h.eq u i1
     have hsame' : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ R.qCoeff u = s * R.qCoeff (0 : Fin 12) ∧
-        ∀ j : Fin 2, R.loopCoeff u j = s * R.loopCoeff (0 : Fin 12) j := by
+        ∀ j : Fin (realG f p hp sx sy).g.loops, R.loopCoeff u j = s * R.loopCoeff (0 : Fin 12) j := by
       rcases tgt k kT with rfl | rfl <;> rcases hsame with ⟨x, y⟩ | ⟨x, y⟩
       · exact ⟨1, .inl rfl, by rw [x, one_mul], fun j => by rw [y j, one_mul]⟩
       · refine ⟨-1, .inr rfl, by rw [x]; exact (pq 0).trans (by ring), fun j => ?_⟩
@@ -318,14 +375,14 @@ theorem RealRoute.insertions {R : MomentumRouting (realG f p hp sx sy)} {e : Fin
       · refine ⟨1, .inl rfl, by rw [x]; exact (pq 1).trans (by rw [q1]; ring), fun j => ?_⟩
         rw [y j]; exact (pl 1 j).trans (by rw [t1]; ring)
     obtain ⟨s, hs, sq, sl⟩ := hsame'
-    have S0 := sl 0
-    have S1 := sl 1
+    have S0 := sl i0
+    have S1 := sl i1
     rw [E0] at S0
     rw [E1] at S1
-    generalize R.loopCoeff (0 : Fin 12) (0 : Fin 2) = a0 at *
-    generalize R.loopCoeff (0 : Fin 12) (1 : Fin 2) = a1 at *
-    generalize R.loopCoeff e (0 : Fin 2) = b0 at *
-    generalize R.loopCoeff e (1 : Fin 2) = b1 at *
+    generalize R.loopCoeff (0 : Fin 12) i0 = a0 at *
+    generalize R.loopCoeff (0 : Fin 12) i1 = a1 at *
+    generalize R.loopCoeff e i0 = b0 at *
+    generalize R.loopCoeff e i1 = b1 at *
     rcases hu with ⟨hu, hq⟩ | ⟨hu, hq⟩ | ⟨hu, hq⟩ | ⟨hu, hq⟩ <;> rw [hu] at S0 S1 <;>
       rcases hs with rfl | rfl <;> simp only at S0 S1 <;>
       first
@@ -345,25 +402,25 @@ theorem RealRoute.insertions {R : MomentumRouting (realG f p hp sx sy)} {e : Fin
     obtain ⟨u, ⟨⟨⟨⟨u3, u1⟩, u2⟩, -⟩, k, ⟨kc, -⟩, hsame⟩⟩ := H
     have hu := hun u (ntgt u u1).1 (ntgt u u1).2 (ntgt _ u2).1 (ntgt _ u2).2 u3
     have hc := hcut k kc
-    have E0 := h.eq u 0
-    have E1 := h.eq u 1
-    have F0 := h.eq k 0
-    have F1 := h.eq k 1
+    have E0 := h.eq u i0
+    have E1 := h.eq u i1
+    have F0 := h.eq k i0
+    have F1 := h.eq k i1
     have hsame' : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ t.route.qCoeff u = s * t.route.qCoeff k ∧
-        ∀ j : Fin 2, t.route.loopCoeff u j = s * t.route.loopCoeff k j := by
+        ∀ j : Fin (realG f p hp sx sy).g.loops, t.route.loopCoeff u j = s * t.route.loopCoeff k j := by
       rcases hsame with ⟨y, x⟩ | ⟨y, x⟩
       · exact ⟨1, .inl rfl, by rw [x, one_mul], fun j => by rw [y j, one_mul]⟩
       · refine ⟨-1, .inr rfl, by rw [x]; exact (pq k).trans (by ring), fun j => ?_⟩
         rw [y j]; exact (pl k j).trans (by ring)
     obtain ⟨s, hs, sq, sl⟩ := hsame'
-    have S0 := sl 0
-    have S1 := sl 1
+    have S0 := sl i0
+    have S1 := sl i1
     rw [E0, F0] at S0
     rw [E1, F1] at S1
-    generalize t.route.loopCoeff (0 : Fin 12) (0 : Fin 2) = a0 at *
-    generalize t.route.loopCoeff (0 : Fin 12) (1 : Fin 2) = a1 at *
-    generalize t.route.loopCoeff e (0 : Fin 2) = b0 at *
-    generalize t.route.loopCoeff e (1 : Fin 2) = b1 at *
+    generalize t.route.loopCoeff (0 : Fin 12) i0 = a0 at *
+    generalize t.route.loopCoeff (0 : Fin 12) i1 = a1 at *
+    generalize t.route.loopCoeff e i0 = b0 at *
+    generalize t.route.loopCoeff e i1 = b1 at *
     have np : ∀ m n : ℤ, (m ≠ 0 ∨ n ≠ 0) → (m * a0 + n * b0 = 0 ∧ m * a1 + n * b1 = 0) → False := by
       intro m n hmn ⟨x0, x1⟩
       have hm : m * (a0 * b1 - a1 * b0) = 0 := by linear_combination b1 * x0 - b0 * x1
@@ -375,6 +432,7 @@ theorem RealRoute.insertions {R : MomentumRouting (realG f p hp sx sy)} {e : Fin
       first
       | omega
       | exact np 1 0 (by decide) ⟨by omega, by omega⟩
+      | exact np 0 1 (by decide) ⟨by omega, by omega⟩
       | exact np 1 1 (by decide) ⟨by omega, by omega⟩
       | exact np 1 (-1) (by decide) ⟨by omega, by omega⟩
       | exact np 1 2 (by decide) ⟨by omega, by omega⟩

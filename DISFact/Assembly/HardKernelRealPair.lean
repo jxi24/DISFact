@@ -93,15 +93,8 @@ theorem disOneLoop_two_parts (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin
     (Canon.hasCutWilson_eq_false_of_isDIS hD.1)
     (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ 4) (by simp [qSource, Fin.sum_univ_succ]))
   obtain ⟨j, c, hshape, -, -⟩ := (hroute R).exists_hardShape
-  dsimp only
-  unfold disOneLoop
-  rw [dite_eq_left hQ, ite_eq_left ⟨hD, hlegs⟩]
-  simp only [hR]
-  rw [ite_eq_right (by
-    rw [(hins R (disTerm th ct R .F2 Q μ 1 hQ one_pos) rfl).1,
-      (hins R (disTerm th ct R .F2 Q μ 1 hQ one_pos) rfl).2]; simp)]
-  simp only [hcut, hshape]
-  exact ⟨rfl, trivial⟩
+  exact (disOneLoop_two ct f hR hD hlegs (hins R (disTerm th ct R .F2 Q μ 1 hQ one_pos) rfl).1
+    (fun t ht => (hins R t ht).2) hcut hshape μ hQ ε).1
 
 /-- **[P4.h13.w5]** A profile [P4.h13.v3] whose integrand coefficients combine to a quadratic polynomial over
 `1 − z`. -/

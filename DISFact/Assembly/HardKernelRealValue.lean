@@ -48,6 +48,11 @@ theorem lineMomentum_hardPoint (R : MomentumRouting Γ) (q : LC) (L : FullLoop �
       exact Finset.sum_congr rfl fun j _ => by rw [smul_add, smul_smul]
     rw [this]; abel
 
+/-- **[P4.h13.k1]** Line momenta of a base term. -/
+theorem propMom_base (kin : Kin nf) (R : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ) :
+    (Term.base kin R).propMom h L = lineMomentum R kin.q h L := by
+  simp [Term.propMom, Term.base, MomSub.id_apply]
+
 /-- **[P4.h13.k2]** The photon momentum in the frame of [G.37.E6]. -/
 theorem photonMom_eq (z Q : ℝ) : photonMom 1 0 z Q = ⟨-z, Q ^ 2 / (2 * z), 0⟩ := by
   have hx : xNachtmann 0 z Q = z := by norm_num [xNachtmann]
@@ -158,6 +163,35 @@ theorem photonSplit_F2 {z Q : ℝ} (hz0 : 0 < z) (hQ : 0 < Q) {ε : ℂ} (h1 : �
 noncomputable def realNorm (e μ : ℝ) (ε : ℂ) : ℂ :=
   FR.couplingFactor μ ε 2 * hardMeasure ε * (2 * (Real.pi : ℂ) ^ 2) * realPre e
 
+/-- **[P4.h13.v2a]** The two-particle branch of [G.37.E33] for a quark target. -/
+theorem disOneLoop_two {th : QCDTheory} (ct : CounterTerms th.nf) (f : Fin th.nf) {Γ : CutGraph th.nf}
+    {R : MomentumRouting Γ} (hR : routing Γ = some R) (hD : Γ.IsDIS)
+    (hlegs : partonicTreeLegs Γ (.quark f)) (hext : externalInsertion R = false)
+    (hon : ∀ t : Term Γ, t.route = R → onShellInsertion t = false) {e e' : Fin Γ.g.nH}
+    (hcut : cutReps (Γ := Γ) = [e, e']) {j : Fin Γ.g.loops} {c : Fin Γ.g.loops → ℤ}
+    (hshape : hardShape R = .one j c) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q) (ε : ℂ) :
+    ((disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).delta =
+        DR.endpointRegAny (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).plus 1 ∧
+      (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).reg = 0) ∧
+    ∀ (z : ℝ) (hz0 : 0 < z), z < 1 → ∀ (a b : Fin Γ.g.nH) (L : FullLoop Γ),
+      PartonicEval.externalPoint R (photonMom 1 0 z Q) = some (a, b, L) →
+      (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε).plus z =
+        disTwoBody (disTerm th ct R .F2 Q μ z hQ hz0) (.quark f) a b e L c z ε / (z : ℂ) := by
+  classical
+  have hcond : ¬ ((externalInsertion R || onShellInsertion (disTerm th ct R .F2 Q μ 1 hQ one_pos)) =
+      true) := by
+    rw [hext, hon _ rfl]; decide
+  unfold disOneLoop
+  rw [dite_eq_left hQ, ite_eq_left ⟨hD, hlegs⟩]
+  simp only [hR]
+  rw [ite_eq_right hcond]
+  simp only [hcut, hshape]
+  refine ⟨⟨rfl, trivial⟩, fun z hz0 hz1 a b L hL => ?_⟩
+  rw [dite_eq_left ⟨hz0, hz1⟩]
+  simp only [disTerm_q, hL]
+  rfl
+
+set_option maxHeartbeats 3200000 in
 /-- **[P4.h13.v3] The two-particle profile of [G.37.E33]** for a graph `realG` with cut quark `e`, cut gluon
 `e'`, routing table `tab` and numerator coefficients `X`, `Y` in the powers `1/y, 1, y`. -/
 theorem disOneLoop_plus (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
@@ -196,19 +230,9 @@ theorem disOneLoop_plus (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
   have hq : t.kin.q = photonMom 1 0 z Q := disTerm_q th ct R .F2 Q μ z hQ hz0
   obtain ⟨L, hL, hL0, hLp⟩ := hr.externalPoint hs0 hs1 (photonMom 1 0 z Q) (by rw [photonMom_eq])
   have hval : (disOneLoop th radialDimReg ct (.quark f) (realG f p hp sx sy) .F2 Q μ ε).plus z =
-      disTwoBody t (.quark f) (0 : Fin 12) (1 : Fin 12) e L c z ε / (z : ℂ) := by
-    unfold disOneLoop
-    rw [dite_eq_left hQ, ite_eq_left ⟨hD, hlegs⟩]
-    simp only [hR]
-    rw [ite_eq_right (by
-      rw [(hi (disTerm th ct R .F2 Q μ 1 hQ one_pos) rfl).1,
-        (hi (disTerm th ct R .F2 Q μ 1 hQ one_pos) rfl).2]; simp)]
-    simp only [hcut, hshape]
-    rw [dite_eq_left hz]
-    have hL' : PartonicEval.externalPoint R (disTerm th ct R .F2 Q μ z hQ hz.1).kin.q =
-        some ((0 : Fin 12), (1 : Fin 12), L) := by rw [← hL]; exact congrArg _ hq
-    rw [hL']
-    rfl
+      disTwoBody t (.quark f) (0 : Fin 12) (1 : Fin 12) e L c z ε / (z : ℂ) :=
+    (disOneLoop_two ct f hR hD hlegs (hi (disTerm th ct R .F2 Q μ z hQ hz0) rfl).1
+      (fun t ht => (hi t ht).2) hcut hshape μ hQ ε).2 z hz0 hz1 _ _ L hL
   rw [hval]
   congr 1
   have hctc : ctCoeff t ε = 1 := by
@@ -221,10 +245,10 @@ theorem disOneLoop_plus (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
       t.propMom h M = lineMomentum R (photonMom 1 0 z Q) h M := by
     intro h M
     rw [← hq]
-    simp [Term.propMom, ht, disTerm, Term.base]
+    exact propMom_base t.kin R h M
   have hsl : (∑ j, t.route.loopCoeff e j * c j : ℤ) =
-      R.loopCoeff e (0 : Fin 2) * c 0 + R.loopCoeff e (1 : Fin 2) * c 1 :=
-    Fin.sum_univ_two fun k : Fin 2 => R.loopCoeff e k * c k
+      R.loopCoeff e i0 * c i0 + R.loopCoeff e i1 * c i1 :=
+    (two_loops f).2.2.1 fun k => R.loopCoeff e k * c k
   obtain ⟨s, hs, hs'⟩ : ∃ s : ℤ, (∑ j, t.route.loopCoeff e j * c j : ℤ) = s ∧ (s = 1 ∨ s = -1) :=
     ⟨_, hsl, hbc⟩
   have hsR : (s : ℝ) ≠ 0 := by rcases hs' with rfl | rfl <;> norm_num
@@ -262,7 +286,7 @@ theorem disOneLoop_plus (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
       constructor <;> field_simp <;> ring
     have hk0 : lineMomentum R (photonMom 1 0 z Q) (0 : Fin 12) H.loops = momentum 1 := by
       have h00 : (∑ j, R.loopCoeff (0 : Fin 12) j * c j) = 0 :=
-        (Fin.sum_univ_two fun k : Fin 2 => R.loopCoeff (0 : Fin 12) k * c k).trans hac
+        ((two_loops f).2.2.1 fun k => R.loopCoeff (0 : Fin 12) k * c k).trans hac
       rw [hH, lineMomentum_hardPoint, hL0, h00]
       simp [lcAdd, lcZsmul, momentum]
     have hkin := realKin_of_point (Q := Q) hz0 hz1 hy.1 (lineMomentum R (photonMom 1 0 z Q) e H.loops)
@@ -291,6 +315,16 @@ theorem disOneLoop_plus (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
 
 /-! ### The four graphs -/
 
+/-- **[P4.h13.v4]** A graph with target legs `a`, `b` of a quark target. -/
+theorem legs_of {f : Fin nf} {a b : Fin Γ.g.nH}
+    (hT : (List.finRange Γ.g.nH).filter (fun h => Γ.g.kind (Γ.g.vtx h) == .target) = [a, b])
+    (ha : Γ.side (Γ.g.vtx (Γ.g.pair a)) = true) (hb : Γ.side (Γ.g.vtx (Γ.g.pair b)) = false)
+    (fa : Γ.g.field a = .quark f) (fb : Γ.g.field b = .antiquark f) :
+    partonicTreeLegs Γ (.quark f) := by
+  unfold partonicTreeLegs
+  simp only [hT, List.map_cons, List.map_nil, ha, hb, fa, fb]
+  rfl
+
 /-- **[P4.h13.v4]** The legs of `realG` are those of a quark target. -/
 theorem legs_real (f : Fin nf) {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool}
     (hs0 : (realG f p hp sx sy).side ((realG f p hp sx sy).g.vtx (p 0)) = true)
@@ -300,9 +334,7 @@ theorem legs_real (f : Fin nf) {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h}
       (realG f p hp sx sy).g.kind ((realG f p hp sx sy).g.vtx h) == .target) =
       [(0 : Fin 12), (1 : Fin 12)] := by
     simp (config := {decide := true}) [List.finRange_succ]
-  unfold partonicTreeLegs
-  simp only [hT, List.map_cons, List.map_nil, hs0, hs1]
-  rfl
+  exact legs_of hT hs0 hs1 rfl rfl
 
 /-- **[P4.h13.v5]** The four representatives are DIS graphs. -/
 theorem isDIS_real (f : Fin nf) : (ladderG f).IsDIS ∧ (outerLeftG f).IsDIS ∧ (outerRightG f).IsDIS ∧
@@ -409,7 +441,7 @@ theorem disOneLoop_ladder :
     have m4 := lineMomentum_shift R kin.q H.loops (h := (4 : Fin 12)) (e := (2 : Fin 12)) (-1)
       (funext fun j => by have := hr.eq (4 : Fin 12) j; simpa using this) (by omega)
     have hpm : ∀ h : Fin 12, (Term.base kin R).propMom h H.loops = lineMomentum R kin.q h H.loops :=
-      fun h => by simp [Term.propMom, Term.base]
+      fun h => propMom_base kin R h H.loops
     rw [numerator_ladder f kin hpdf R H hH ε hz0 hz1 hy0 hQ hk ((hpm 6).trans m6) (hpm 2)
       ((hpm 4).trans m4)]
     ring
@@ -444,7 +476,7 @@ theorem disOneLoop_outerLeft :
       (funext fun j => by have := hr.eq (9 : Fin 12) j; simpa using this) (by omega)
     rw [hk0] at m9
     have hpm : ∀ h : Fin 12, (Term.base kin R).propMom h H.loops = lineMomentum R kin.q h H.loops :=
-      fun h => by simp [Term.propMom, Term.base]
+      fun h => propMom_base kin R h H.loops
     rw [numerator_outerLeft f kin hpdf R H hH ε hz0 hz1 hy0 hQ hk ((hpm 6).trans m6) (hpm 2)
       ((hpm 9).trans m9)]
     have hyC : (y : ℂ) ≠ 0 := by exact_mod_cast hy0.ne'
@@ -483,7 +515,7 @@ theorem disOneLoop_outerRight :
       (funext fun j => by have := hr.eq (4 : Fin 12) j; simpa using this) (by omega)
     rw [hk0] at m2
     have hpm : ∀ h : Fin 12, (Term.base kin R).propMom h H.loops = lineMomentum R kin.q h H.loops :=
-      fun h => by simp [Term.propMom, Term.base]
+      fun h => propMom_base kin R h H.loops
     rw [numerator_outerRight f kin hpdf R H hH ε hz0 hz1 hy0 hQ hk ((hpm 2).trans m2) (hpm 9)
       ((hpm 4).trans m4)]
     have hyC : (y : ℂ) ≠ 0 := by exact_mod_cast hy0.ne'
@@ -519,7 +551,7 @@ theorem disOneLoop_struck :
       (funext fun j => by have := hr.eq (9 : Fin 12) j; simpa using this) (by omega)
     rw [hk0] at m2 m9
     have hpm : ∀ h : Fin 12, (Term.base kin R).propMom h H.loops = lineMomentum R kin.q h H.loops :=
-      fun h => by simp [Term.propMom, Term.base]
+      fun h => propMom_base kin R h H.loops
     rw [numerator_struck f kin hpdf R H hH ε hz0 hz1 hy0 hQ hk ((hpm 2).trans m2) (hpm 6)
       ((hpm 9).trans m9)]
     ring
