@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """B94 item 4 (A): effect of the quark-line pass in [GE.7b6] `bfsSeed`. Standard library only.
 
-Transliterates [GE.7a]-[GE.7n] (tree, chords, loop coefficients), [GE.7c']-[GE.7m] with nothing avoided
-(`q` flow), [GE.E14f]/[GE.E14g] (cut lines, solve loops), [RG.11.d12] `targetLoop`, [GE.E14n] `hardCut`.
+Transliterates [GE.7a]-[GE.7n] (tree, chords, loop coefficients; not the `q` flow [GE.7c'], [GE.7m], which
+does not use this tree), [GE.E14f]/[GE.E14g] (cut lines, solve loops), [RG.11.d12] `targetLoop`, [GE.E14n] `hardCut`.
 The substitutions [RG.11.d5] keep every plus component, so `plusCoeff` = `loopCoeff` in `hardCut`.
 It does not run Lean. Skeletons are hand-written, labellings (vertices and half-edges) are random,
 and every admissible cut of each labelled forward graph is taken.
