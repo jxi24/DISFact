@@ -1,5 +1,5 @@
 import DISFact.Assembly.UVCatEarsCtChainD
-import DISFact.Assembly.UVCatEarsCtFGNull
+import DISFact.Assembly.UVCatEarsCtFGScale
 
 /-!
 # [R.15a.3.E.h2w45]–[R.15a.3.E.h2w52] Clifford step for the `hint` of the `ctQuark` FG skeletons
@@ -103,18 +103,19 @@ theorem fval_momLine {Γ : CutGraph nf} (t : Term Γ) (H : HardSplit Γ) (h : Fi
     fval (momLine t H h v) = DiracModel4.γ (cvec v) := by
   simp [fval, momLine, Atom.vecOf]
 
-/-- **[R.15a.3.E.h2w50]** `fval` of an uncut, non-target quark line. -/
+/-- **[R.15a.3.E.h2w50]** `fval` of an uncut, non-target quark line that is not a residue or numerator line
+(`hres`, true for base terms). -/
 theorem fval_quarkLineD_uncut {Γ : CutGraph nf} (t : Term Γ) (H : HardSplit Γ) (η : ℝ)
     (ho : Fin Γ.g.nH)
     (h1 : Γ.g.kind (Γ.g.vtx ho) ≠ .target) (h2 : Γ.g.kind (Γ.g.vtx (Γ.g.pair ho)) ≠ .target)
-    (hcut : Canon.isCut Γ ho = false) :
+    (hcut : Canon.isCut Γ ho = false) (hres : t.res ho = none) :
     fval (quarkLineD t H η ho) = fval (matLine (t.ins (Γ.g.pair ho))) *
       ((Chain.sideConj (Γ.side (Γ.g.vtx ho)) Complex.I /
         Model.SM.feynmanDenom (Γ.side (Γ.g.vtx ho)) (sqD t H ho) η) •
           DiracModel4.γ (cvec (t.propMom ho H.loops))) * fval (matLine (t.ins ho)) := by
   have htgt : (Γ.g.kind (Γ.g.vtx ho) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair ho)) == .target)
       = false := by simp [h1, h2]
-  simp only [quarkLineD, htgt, hcut, Bool.false_eq_true, ↓reduceIte]
+  simp only [quarkLineD, htgt, hcut, hres, Bool.false_eq_true, ↓reduceIte]
   rw [fval_fmul, fval_fmul, fval_fsmul, fval_momLine, mul_assoc]
 
 /-- **[R.15a.3.E.h2w51]** `fval` of the vertex line of a `ctQuark` vertex. -/
@@ -137,7 +138,8 @@ theorem fval_quarkLineD_mul_ctQuark {Γ : CutGraph nf} (t : Term Γ) (H : HardSp
     (hcut : Canon.isCut Γ ho = false) (hk : Γ.g.kind (Γ.g.vtx ho) = .ctQuark a b)
     (hV : vertexLineD t pm ch (Γ.g.vtx ho) = [])
     (hi1 : t.ins (Γ.g.pair ho) = 1) (hi2 : t.ins ho = 1) (hlsq : H.lsq = 0)
-    (hmom : t.vertexMom ho H.loops = t.propMom ho H.loops) (hs : sqD t H ho ≠ 0) :
+    (hmom : t.vertexMom ho H.loops = t.propMom ho H.loops) (hs : sqD t H ho ≠ 0)
+    (hres : t.res ho = none) :
     fval (quarkLineD t H 0 ho) * fval (vertexLineD t pm ch (Γ.g.vtx ho) ++ ctVertexLineD t H pm ho) =
       (Chain.sideConj (Γ.side (Γ.g.vtx ho)) Complex.I *
         Chain.sideConj (Γ.side (Γ.g.vtx ho)) Complex.I) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
@@ -147,7 +149,7 @@ theorem fval_quarkLineD_mul_ctQuark {Γ : CutGraph nf} (t : Term Γ) (H : HardSp
     simp [sqD, hlsq]
   have hm1 : fval (matLine (1 : Matrix (Fin 4) (Fin 4) ℂ)) = 1 := by
     simp [matLine, fval_fone]
-  rw [fval_quarkLineD_uncut t H 0 ho h1 h2 hcut, hV, List.nil_append,
+  rw [fval_quarkLineD_uncut t H 0 ho h1 h2 hcut hres, hV, List.nil_append,
     fval_ctVertexLineD_ctQuark t H pm ho hk, hi1, hi2, hm1, hmom, hD0, one_mul, mul_one,
     smul_mul_smul_comm, DiracModel4.slash_mul_self, g_cvec, ← hsq, smul_smul]
   refine congrArg (· • (1 : Matrix (Fin 4) (Fin 4) ℂ)) ?_
@@ -167,6 +169,6 @@ theorem fval_quarkLineD_mul_ctQuark_base {Γ : CutGraph nf} (k : Kin nf) (R : Mo
       (Chain.sideConj (Γ.side (Γ.g.vtx ho)) Complex.I *
         Chain.sideConj (Γ.side (Γ.g.vtx ho)) Complex.I) • (1 : Matrix (Fin 4) (Fin 4) ℂ) :=
   fval_quarkLineD_mul_ctQuark _ H pm ch ho (by rw [hk]; simp) h2 hcut hk
-    hV rfl rfl hlsq rfl hs
+    hV rfl rfl hlsq rfl hs rfl
 
 end DISFact.CtGraphs

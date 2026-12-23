@@ -1,3 +1,6 @@
+-- superseded by Q-TLEG (#211), not built
+-- Moved verbatim (imports adjusted): `ctQuark` FG skeletons only (input `hint` and the final hex0 step): these graphs violate `no_target_leg`.
+import DISFact.Assembly.Archive.UVCatEarsCtFGHintChainQTLEG
 import DISFact.Assembly.UVCatEarsCtFGHintLegs
 import DISFact.Assembly.UVCatEarsCtFGHintChain
 import DISFact.Assembly.UVCatEarsRelabelFG

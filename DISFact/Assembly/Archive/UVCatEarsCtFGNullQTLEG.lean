@@ -1,4 +1,6 @@
-import DISFact.Assembly.UVCatEarsCtFGScale
+-- superseded by Q-TLEG (#211), not built
+-- Moved verbatim (imports adjusted): `ctQuark` FG skeletons only (inputs `hsm`/`hnull` of the hex0 step): these graphs violate `no_target_leg`.
+import DISFact.Assembly.Archive.UVCatEarsCtFGScaleQTLEG
 import DISFact.Assembly.UVCatEarsHaarNull
 
 /-!

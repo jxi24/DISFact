@@ -1,4 +1,6 @@
-import DISFact.Assembly.UVCatEarsTreeTransportQL
+-- superseded by Q-TLEG (#211), not built
+-- Moved verbatim (imports adjusted): S9 T3 transport of one `ctQuark` FG skeleton to the tree cut: the graph violates `no_target_leg`.
+import DISFact.Assembly.Archive.UVCatEarsTreeTransportQLQTLEG
 
 /-!
 # [R.15a.3.E.h2x11] S9 T3 for `catEarsCtQuarkLeft'FG` (pieces, B67)

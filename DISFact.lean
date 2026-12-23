@@ -213,7 +213,12 @@ import DISFact.Assembly.UVCatEarsCtRegroup
 import DISFact.Assembly.UVCatEarsCtChainD
 import DISFact.Assembly.UVCatEarsCtFG
 import DISFact.Assembly.UVCatEarsCtFGEta
+import DISFact.Assembly.UVCatEarsCtFGScale
+import DISFact.Assembly.UVCatEarsCtFGHint
+import DISFact.Assembly.UVCatEarsCtFGHintChain
 import DISFact.Assembly.UVCatEarsCtFGHintMaj
+import DISFact.Assembly.UVCatEarsCtFGHintMeas
+import DISFact.Assembly.UVCatEarsCtFGHintLegs
 import DISFact.Assembly.UVCatEarsCtFGDCT
 import DISFact.Assembly.UVCatEarsCtTreeForm
 import DISFact.Assembly.UVCatEarsFurry
@@ -242,6 +247,7 @@ import DISFact.Assembly.UVCatEarsSplitR2Relabel
 import DISFact.Assembly.UVCatEarsSplitR2Unif
 import DISFact.Assembly.UVCatEarsTreeBridge
 import DISFact.Assembly.UVCatEarsTreeSwap
+import DISFact.Assembly.UVCatEarsTreeTransport
 import DISFact.Assembly.UVCatEarsTreeCuts
 import DISFact.Assembly.UVCancelRemainderSupport
 import DISFact.Assembly.UVCancelVertexLeft
