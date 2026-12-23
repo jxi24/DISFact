@@ -124,7 +124,10 @@ theorem tendsto_virtuality {D : ℝ} (hD : D ≠ 0) (z : ℝ) :
     Tendsto (fun η : ℝ => z * D / (D ^ 2 + η ^ 2)) (𝓝[>] 0) (𝓝 (z / D)) := by
   have h : ContinuousAt (fun η : ℝ => z * D / (D ^ 2 + η ^ 2)) 0 :=
     (continuous_const.continuousAt).div
-      ((continuous_const.add (continuous_id.pow 2)).continuousAt) (by simpa using hD)
+      ((continuous_const.add (continuous_id.pow 2)).continuousAt) (by
+        change D ^ 2 + (0 : ℝ) ^ 2 ≠ 0
+        rw [zero_pow two_ne_zero, add_zero]
+        exact pow_ne_zero 2 hD)
   have h' := h.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
   have e : z * D / (D ^ 2 + (0 : ℝ) ^ 2) = z / D := by field_simp; ring
   rwa [e] at h'
@@ -162,7 +165,9 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
   have hs0 : 0 < s.minus := by
     have : P.minus = s.minus + k.minus := m2
     linarith
-  have hft : t.factorTerm = t := by simp [Term.factorTerm, hlp]
+  have hft : t.factorTerm = t := by
+    simp only [Term.factorTerm, hlp, Bool.or_false]
+    rfl
   have hprop : ∀ h, t.factorTerm.propMom h L = lineMomentum t.route t.kin.q h L := by
     intro h
     rw [hft, Term.propMom, hls h, MomSub.id_apply]
@@ -210,6 +215,7 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
     have h1 : lineMomentum t.route t.kin.q (Γ.g.pair g) L = lcNeg k := lineMomentum_pair_neg _ _ _ _
     rw [h1]
     simp [LC.dot, lcNeg]
+    rfl
   have hphi : ∀ η N, struckPhi t L η T x y a c l r N = struckPhi t L 0 T x y a c l r N := by
     intro η N
     have q1 : ∀ η, quarkLineMat t.factorTerm L η l = 1 := fun η =>
