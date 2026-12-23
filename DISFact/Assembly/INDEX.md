@@ -1620,6 +1620,27 @@ R.15a.3.p3.h5zz22 | DISFact.lcTr4 | UVCancelVertexLeftScalar.lean:281 | The four
 R.15a.3.p3.h5zz22 | DISFact.lcTr6 | UVCancelVertexLeftScalar.lean:287 | The six-gamma trace polynomial of [R.15a.3.p3.h5zz12]
 R.15a.3.p3.h5zz22 | DISFact.trace_gamma_four_six | UVCancelVertexLeftScalar.lean:294 | [R.15a.3.p3.h5zz6] and [R.15a.3.p3.h5zz12] with [R.15a.3.p3.h5zz22]'s polynom...
 R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq | UVCancelVertexLeftScalar.lean:306 | The `T₁V` scalar in dot products (assembly step A4, `T₁V` side)
+R.15a.3.E.h2y15a | DISFact.CauchyHolder.cauchyInt | UVCatEarsCauchyHolder.lean:17 | Cauchy integral `∫ f(w)/(w + iη) dw`
+R.15a.3.E.h2y15b | DISFact.CauchyHolder.kernel_ne_zero | UVCatEarsCauchyHolder.lean:20 | `w + iη ≠ 0` for `η ≠ 0`
+R.15a.3.E.h2y15c | DISFact.CauchyHolder.norm_kernel_le | UVCatEarsCauchyHolder.lean:26 | `‖(w + iη)⁻¹‖ ≤ |w|⁻¹` (also at `w = 0`, `η = 0`), for `w ≠ 0`
+R.15a.3.E.h2y15d | DISFact.CauchyHolder.norm_kernel_le_eta | UVCatEarsCauchyHolder.lean:33 | `‖(w + iη)⁻¹‖ ≤ |η|⁻¹` for `η ≠ 0`
+R.15a.3.E.h2y15e | DISFact.CauchyHolder.continuous_kernel | UVCatEarsCauchyHolder.lean:40 | The kernel is continuous for `η ≠ 0`
+R.15a.3.E.h2y15f | DISFact.CauchyHolder.integrable_kernel_mul | UVCatEarsCauchyHolder.lean:44 | `(w + iη)⁻¹ f(w)` is integrable for integrable `f` and `η ≠ 0`
+R.15a.3.E.h2y15g | DISFact.CauchyHolder.integral_kernel | UVCatEarsCauchyHolder.lean:50 | `∫_{−1}^{1} dw/(w + iη) = −2i arctan(1/η)` for `η > 0`
+R.15a.3.E.h2y15h | DISFact.CauchyHolder.integrableOn_abs_rpow | UVCatEarsCauchyHolder.lean:86 | `|w|^{γ−1}` is integrable on `(−1, 1]` for `γ > 0`
+R.15a.3.E.h2y15i | DISFact.CauchyHolder.holderConst | UVCatEarsCauchyHolder.lean:100 | The constant `c_γ = ∫_{−1}^{1} |w|^{γ−1} dw`
+R.15a.3.E.h2y15j | DISFact.CauchyHolder.holderConst_nonneg | UVCatEarsCauchyHolder.lean:103 | `c_γ ≥ 0`
+R.15a.3.E.h2y15k | DISFact.CauchyHolder.norm_kernel_mul_sub_le | UVCatEarsCauchyHolder.lean:107 | The subtracted integrand is bounded by `K |w|^{γ−1}`
+R.15a.3.E.h2y15l | DISFact.CauchyHolder.ae_ne_zero | UVCatEarsCauchyHolder.lean:117 | Almost every `w` is nonzero, on any restriction
+R.15a.3.E.h2y15m | DISFact.CauchyHolder.cauchyInt_eq | UVCatEarsCauchyHolder.lean:121 | Decomposition
+R.15a.3.E.h2y15n | DISFact.CauchyHolder.norm_cauchyInt_le | UVCatEarsCauchyHolder.lean:140 | Bound uniform in `η > 0`
+R.15a.3.E.h2y15o | DISFact.CauchyHolder.cauchyLim | UVCatEarsCauchyHolder.lean:165 | The value at `η → 0⁺`
+R.15a.3.E.h2y15p | DISFact.CauchyHolder.tendsto_kernel | UVCatEarsCauchyHolder.lean:170 | The kernel tends to `w⁻¹` for `w ≠ 0`
+R.15a.3.E.h2y15q | DISFact.CauchyHolder.tendsto_cauchyInt | UVCatEarsCauchyHolder.lean:178 | The `η → 0⁺` limit exists (Plemelj) for integrable `f`, Hölder at `0`
+R.15a.3.E.h2y15r | DISFact.CauchyHolder.le_mul_of_le_sq | UVCatEarsCauchyHolder.lean:213 | `b ≤ K x²` and `b ≤ K y²` give `b ≤ K x y` (`K, x, y ≥ 0`)
+R.15a.3.E.h2y15s | DISFact.CauchyHolder.abs_rpow_eq_sq | UVCatEarsCauchyHolder.lean:220 | `|x|^α = (|x|^{α/2})²`
+R.15a.3.E.h2y15t | DISFact.CauchyHolder.norm_cauchyInt_shift_sub_le | UVCatEarsCauchyHolder.lean:230 | Hölder dependence on the pole, uniform in `η`
+R.15a.3.E.h2y15u | DISFact.CauchyHolder.cauchyInt_neg | UVCatEarsCauchyHolder.lean:276 | The conjugate kernel
 R.15a.3.E.h2q0 | DISFact.GE.lc_ext' | UVCatEarsChange.lean:27 | Light-cone vectors with equal components are equal
 R.15a.3.E.h2q1a | DISFact.GE.lineMomentum_freeAll_minus | UVCatEarsChange.lean:32 | Minus component of a line momentum at all-free minus components
 R.15a.3.E.h2q1b | DISFact.GE.lineMomentum_freeAll_lf | UVCatEarsChange.lean:40 | Plus and transverse components of a line momentum at all-free minus component...
@@ -1980,6 +2001,17 @@ R.15a.3.E.h2m12b | DISFact.CtGraphs.FurryUV.uvLogCoeff_neg | UVCatEarsFurry.lean
 R.15a.3.E.h2m12c | DISFact.CtGraphs.FurryUV.uvSubtraction_neg | UVCatEarsFurry.lean:319 | The UV subtraction is odd in its input when the large-`t` limits exist ([R.15...
 R.15a.3.E.h2m8 | DISFact.CtGraphs.FurryUV.uvSubValueD_eq_neg_of | UVCatEarsFurry.lean:335 | Opposite UV inputs give opposite UV values ([R.15a.d1a]; step (4) of the [h2m...
 R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsHaarNull.lean:16 | Affine hyperplanes are Haar-null
+R.15a.3.E.h2y16a | DISFact.LF.sum_residue_eq_coeff | UVCatEarsLonePole.lean:20 | For `deg P ≤ n − 1` the residues sum to the coefficient of `X^{n−1}` (extends...
+R.15a.3.E.h2y16b | DISFact.LF.lfPole_injective | UVCatEarsLonePole.lean:30 | Lines with distinct plus components have distinct poles (`η ≠ 0`)
+R.15a.3.E.h2y16c | DISFact.LF.sum_residue_lone_neg | UVCatEarsLonePole.lean:41 | One line `r` with `x_r < 0`, all others `> 0`
+R.15a.3.E.h2y16d | DISFact.LF.sum_residue_lone_pos | UVCatEarsLonePole.lean:52 | One line `r` with `x_r > 0`, all others `< 0`
+R.15a.3.E.h2y16e | DISFact.LF.sum_residue_all_neg | UVCatEarsLonePole.lean:63 | All `xⱼ < 0`
+R.15a.3.E.h2y16f | DISFact.LF.sum_residue_all_pos | UVCatEarsLonePole.lean:69 | All `xⱼ > 0`
+R.15a.3.E.h2y16g | DISFact.LF.lfPole_sub | UVCatEarsLonePole.lean:75 | Pole difference
+R.15a.3.E.h2y16h | DISFact.LF.lfPole_sub_im_pos | UVCatEarsLonePole.lean:83 | For `x < 0 < y` the coefficient of `iη` in h2y16g is positive
+R.15a.3.E.h2y16i | DISFact.LF.abs_le_norm_lfPole_sub | UVCatEarsLonePole.lean:90 | Lower bound of the pole difference, uniform in `η`
+R.15a.3.E.h2y16j | DISFact.LF.tendsto_lfLoop_lone_neg | UVCatEarsLonePole.lean:97 | The `l⁻` value on a lone pole, `x_r < 0` ([LF.27j] with h2y16c)
+R.15a.3.E.h2y16k | DISFact.LF.tendsto_lfLoop_lone_pos | UVCatEarsLonePole.lean:112 | The `l⁻` value on a lone pole, `x_r > 0` ([LF.27j] with h2y16d)
 R.15a.3.E.h2y13aw | DISFact.CtGraphs.TgtPlusOK | UVCatEarsN1TargetMeas.lean:24 | The outer point is off the target's support boundary
 R.15a.3.E.h2y13ax | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_base | UVCatEarsN1TargetMeas.lean:36 | Measurability of the target factor of a base term along a family of loop mome...
 R.15a.3.E.h2y13ay | DISFact.CtGraphs.hardMap_base_of_noCut | UVCatEarsN1TargetMeas.lean:103 | Without cut loops the hard map [GE.E14m] of a base term is the free assembly
@@ -2116,6 +2148,14 @@ R.15a.3.E.h2y12c | DISFact.CatEarsSigmaCont.mul_sub_eq_add_mul_rem | UVCatEarsSi
 R.15a.3.E.h2y12 | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont_of_expansion | UVCatEarsSigmaCont.lean:385 | N1c-tt interface (expansion with remainder)
 R.15a.3.E.h2y8c | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_sep | UVCatEarsSigmaCont.lean:505 | S5 interface at N1 with general `ε`-dependent coefficients (the `d = 4 − 2ε`...
 R.15a.3.E.h2y8b | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_eps | UVCatEarsSigmaCont.lean:536 | S5 interface at N1 with coefficients polynomial in `ε`
+R.15a.3.E.h2y14 | DISFact.CatEarsSigmaCont.norm_cpow_mul_le_of_le_rpow | UVCatEarsSigmaContRpow.lean:17 | `‖w‖ ≤ C σ^β` gives `‖σ^{−1−ε} w‖ ≤ C σ^{β−1−Re ε}` for `σ > 0`
+R.15a.3.E.h2y14a | DISFact.CatEarsSigmaCont.tendsto_sigmaCont_rpow | UVCatEarsSigmaContRpow.lean:32 | [R.15a.3.E.h2y5] with a weaker exponent
+R.15a.3.E.h2y14b | DISFact.CatEarsSigmaCont.uvBarInput_eq_sigmaCont_rpow | UVCatEarsSigmaContRpow.lean:57 | [R.15a.3.E.h2y10] with a weaker exponent (`C σ^β`, `Re ε < β`; the form that...
+R.15a.3.E.h2y14c | DISFact.CatEarsSigmaCont.intervalIntegrable_of_bound_rpow | UVCatEarsSigmaContRpow.lean:76 | [R.15a.3.E.h2y11a] with a weaker exponent
+R.15a.3.E.h2y14d | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont_rpow | UVCatEarsSigmaContRpow.lean:91 | [R.15a.3.E.h2y11] with a weaker exponent (`C σ^β`, `Re ε < β`)
+R.15a.3.E.h2y14e | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont_of_expansion_rpow | UVCatEarsSigmaContRpow.lean:132 | [R.15a.3.E.h2y12] with a weaker exponent
+R.15a.3.E.h2y14f | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_sep_lt | UVCatEarsSigmaContRpow.lean:250 | [R.15a.3.E.h2y8c] on a smaller disc
+R.15a.3.E.h2y14g | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_split_lt | UVCatEarsSigmaContRpow.lean:281 | [R.15a.3.E.h2y13ai] on a smaller disc (`‖ε‖ < β`, `β ∈ (0, 1]`)
 R.15a.3.E.h2k2a | DISFact.Chain.cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:28 | CDR [N.U11] at `d` is CDR at `d = 3` with the `l_T²` part rescaled by `(d − 2...
 R.15a.3.E.h2k2a | DISFact.Chain.mapM_cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:41 | The same for a list of terms (`List.mapM`)
 R.15a.3.E.h2k2b | DISFact.Chain.elimNP_mul | UVCatEarsSplitR0.lean:51 | Elimination [N.U8] with polynomial coefficients is linear in the coefficient
