@@ -716,6 +716,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.z22 | `DISFact.breakpoints_length_le_one` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z23 | `DISFact.termEvalD_eq_zero_of_breakpoints` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z24 | `DISFact.hardShape_one_spec` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z24a | `DISFact.eikCoord_eq_false_of_single_line` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z25 | `DISFact.loopCoeff_of_target_like` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z26 | `DISFact.exists_cutWilson_left` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z27 | `DISFact.pdfGraphValue_eq_zero_of_single_line` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
@@ -2064,6 +2065,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.F1e | `DISFact.DR.hasDerivAt_feynPrim` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1f | `DISFact.DR.continuousOn_feynIntegrand` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1 | `DISFact.DR.feynman_two` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved | Two-denominator Feynman parametrization |
+| P0.d40 | `DISFact.DR.IsLimCont` | `DISFact/DimReg/LimitCont.lean` | def | def |  |
+| P0.d41 | `DISFact.DR.limCont` | `DISFact/DimReg/LimitCont.lean` | def | def | The continued limit |
+| P0.d40a | `DISFact.DR.IsLimCont.eq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Uniqueness |
+| P0.d41a | `DISFact.DR.limCont_eq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d40b | `DISFact.DR.exists_isLimCont` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Existence |
+| P0.d42 | `DISFact.DR.limCont_eventuallyEq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | The practical lemma |
+| P0.d42a | `DISFact.DR.limCont_eventuallyEq_limUnder` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Nothing changes where the limit exists on both sides |
+| P0.d42b | `DISFact.DR.limCont_congr` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d42c | `DISFact.DR.limCont_zero` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d42d | `DISFact.DR.limCont_add` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Additivity near `0` |
 | P0.M2.1 | `DISFact.DR.masslessBubble_of_re_pos` | `DISFact/DimReg/MasslessBubbleProof.lean` | theorem | proved | Massless bubble on the convergent strip |
 | P0.M2.2 | `DISFact.DR.masslessBubble_of_not_re_pos` | `DISFact/DimReg/MasslessBubbleProof.lean` | theorem | proved | Massless bubble off the convergent strip |
 | P0.M0c | `DISFact.DR.gamma_ne_zero_codiscrete` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
@@ -3689,6 +3700,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E27d | `DISFact.GE.hardDirs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate regulated directions |
 | GE.E27e | `DISFact.GE.HardShape` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Shape of the dim-reg integration |
 | GE.E27f | `DISFact.GE.targetRows` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target-row matrix |
+| GE.E27g1 | `DISFact.GE.tgtCarriesLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E27g | `DISFact.GE.hardShape` | `DISFact/Graphs/GraphExpr.lean` | def | def | The shape of a routing |
 | GE.E27h | `DISFact.GE.hardShape_of_hardDirs` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E27b | `DISFact.GE.onShellInsertion` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell insertion |
@@ -3725,6 +3737,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E29i | `DISFact.GE.onShellHardPlusIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The on-shell hard loop's `l⁺` integrand |
 | GE.E29j | `DISFact.GE.onShellHardPlusIntegrand_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E29d | `DISFact.GE.hardValue` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's dim-reg integral |
+| GE.E29k | `DISFact.GE.hardMapBlob` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell hard kinematics at a given blob `k⁻` |
+| GE.E29l | `DISFact.GE.termEvalDBlobAt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E29m | `DISFact.GE.withHardDir` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop momenta along the hard direction |
+| GE.E29n | `DISFact.GE.hardValueOne` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's value at fixed blob variables |
+| GE.E29o | `DISFact.GE.hardValueOne_of_none` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.15r | `DISFact.GE.struckValueD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg value of an on-shell insertion |
 | GE.15d | `DISFact.GE.termEvalDBare` | `DISFact/Graphs/GraphExpr.lean` | def | def | The value of [GE.15] without the PDF-counterterm branch |
 | GE.18 | `DISFact.GE.disKin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Kinematic data of a DIS graph value |
@@ -3790,6 +3807,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Four-dimensional integrand of a DIS cut graph |
 | G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Regulated value of a PDF cut graph |
 | GE.E33r | `DISFact.GE.treePdfD_eq_sum_pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | theorem | proved | The order-0 PDF of the PDF-counterterm branch is the sum of the [G.36] values over the PDF cut graphs with `gPower = 0` |
+| GE.15d1 | `DISFact.GE.termEvalDBare_one_eventuallyEq` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | The value of a term with one hard loop |
+| GE.15d2 | `DISFact.GE.termEvalDBare_one_eventuallyEq_limUnder` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | Old value = new value where the old limit exists |
+| GE.E29p | `DISFact.GE.withHardDir_eq_add` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved |  |
+| GE.E29q | `DISFact.GE.withHardDir_target` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | The target legs are fixed |
 | G.16 | `DISFact.GE.pdfOp_signatures_nodup` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | GE.E9c | `DISFact.GE.eikNext_slots_swap` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | GE.E25 | `DISFact.GE.eikonalColor_slots_swap` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
@@ -4383,6 +4404,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33ab.r8 | `DISFact.GE.cutReps_relabel_nil` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r9 | `DISFact.GE.eikCoord_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r10 | `DISFact.GE.annihTarget_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| GE.E33ab.r10a | `DISFact.GE.tgtCarriesLoop_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r11 | `DISFact.GE.hardDirs_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r12 | `DISFact.GE.targetRows_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r13 | `DISFact.GE.hardShape_tree_of_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
