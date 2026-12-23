@@ -230,6 +230,7 @@ import DISFact.Assembly.UVCatEarsSplitR0
 import DISFact.Assembly.UVCatEarsSplitR2
 import DISFact.Assembly.UVCatEarsSplitR2Four
 import DISFact.Assembly.UVCatEarsSplitR2Label
+import DISFact.Assembly.UVCatEarsSplitR2MC
 import DISFact.Assembly.UVCatEarsSplitR2Poly
 import DISFact.Assembly.UVCatEarsTreeBridge
 import DISFact.Assembly.UVCatEarsTreeSwap
