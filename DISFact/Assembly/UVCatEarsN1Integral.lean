@@ -14,8 +14,6 @@ open Chain MeasureTheory Filter Topology
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.E.h2n14a]** Reindexing a finite product of lines along `e : ι' ≃ ι` under the integral. -/
 theorem integral_reindex {ι ι' : Type*} [Fintype ι] [Fintype ι'] (e : ι' ≃ ι) {M : Type*} [MeasureSpace M]
     [SigmaFinite (volume : Measure M)] (G : (ι' → M) → ℂ) :
@@ -40,7 +38,7 @@ theorem integral_shellBorn {k : Kin nf} {R : MomentumRouting Γ} {hc : ∀ j, cu
     (htot : -k.q.plus ≠ k.T.Pplus) {K C : ℂ} {h0 c h0' b' : Fin Γ.g.nH} {n : ℕ} (ι : Fin n ≃ {j // j ≠ u})
     (F : (Fin n → LC) → ℂ)
     (hF : ∀ L : FullLoop Γ, ∑ i ∈ mcdIdx Γ,
-        γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
+        DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
           (loopK k R K h0' b' i * targetFactor (Term.base k R) i.1 L vT) = C * F fun i => L (ι i).1) :
     ∫ b, shellBorn k R hc u vT K h0 c h0' b' b = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (C *
       ∫ ℓ : Fin n → LF.Momentum, ∫ m : Fin n → ℝ, F fun j => ⟨m j, (ℓ j).1, (ℓ j).2⟩) := by
@@ -54,7 +52,7 @@ theorem integral_shellBorn {k : Kin nf} {R : MomentumRouting Γ} {hc : ∀ j, cu
         ∫ m : Fin n → ℝ, F fun j => ⟨m j, (b (ι j)).1, (b (ι j)).2⟩) := by
     filter_upwards [T.ae_integrable hc hT hq htot] with b h1
     have h2 : ∀ i : Assign Γ × Option (Fin 4), Integrable fun a : {j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ =>
-        γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
+        DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
           blobWeight k R (withHard u b 0 0) u vT K h0' b' i (extPlus hc u a) :=
       fun i => ((h1 0 0 i.1).const_mul _).const_mul _
     rw [shellBorn]
@@ -79,14 +77,14 @@ theorem integral_shellBorn_of_split {k : Kin nf} {R : MomentumRouting Γ}
     (htot : -k.q.plus ≠ k.T.Pplus) {K P m w : ℂ} {h0 c h0' b' : Fin Γ.g.nH} {n : ℕ} (ι : Fin n ≃ {j // j ≠ u})
     (F : (Fin n → LC) → ℂ) (hK : K = m * P)
     (hF : ∀ L : FullLoop Γ, P * ∑ i ∈ mcdIdx Γ,
-        γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
+        DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
           (loopK k R 1 h0' b' i * targetFactor (Term.base k R) i.1 L vT) = 1 * w * F fun i => L (ι i).1) :
     ∫ b, shellBorn k R hc u vT K h0 c h0' b' b = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * (m * w *
       ∫ ℓ : Fin n → LF.Momentum, ∫ m : Fin n → ℝ, F fun j => ⟨m j, (ℓ j).1, (ℓ j).2⟩) := by
   refine integral_shellBorn T hT hq htot ι F fun L => ?_
-  have e : ∑ i ∈ mcdIdx Γ, γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
+  have e : ∑ i ∈ mcdIdx Γ, DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
       (loopK k R K h0' b' i * targetFactor (Term.base k R) i.1 L vT) =
-      K * ∑ i ∈ mcdIdx Γ, γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
+      K * ∑ i ∈ mcdIdx Γ, DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
         (loopK k R 1 h0' b' i * targetFactor (Term.base k R) i.1 L vT) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_

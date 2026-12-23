@@ -14,8 +14,6 @@ open DISFact.GE
 
 variable {nf : ℕ}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.E.h2y25a]** The vertex chain on a labelling, from the facts on the skeleton: the gluon
 line enters through its smaller end `g'`. -/
 theorem chainMatMD_vertex_relabel {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g.nV)}
@@ -38,8 +36,8 @@ theorem chainMatMD_vertex_relabel {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g
       chainMatMD (Term.base k R) H η 4 pm [σH h0, σH a, σH b, σH c] μT ρ =
         (vertexConst (Γ := Γ.relabel σV σH) k (σH a) (σH b) (σH c) g' f₂ /
           (lineDen k R H η (σH a) * lineDen k R H η (σH b) * lineDen k R H η g')) •
-        vertexNum (γ (cvec ((Term.base k R).propMom (σH a) H.loops))) (γ (chainPhotonVec k ρ))
-          (γ (cvec ((Term.base k R).propMom (σH b) H.loops))) := by
+        vertexNum (DiracModel4.γ (cvec ((Term.base k R).propMom (σH a) H.loops))) (DiracModel4.γ (chainPhotonVec k ρ))
+          (DiracModel4.γ (cvec ((Term.base k R).propMom (σH b) H.loops))) := by
   have hv : ∀ h, (Γ.relabel σV σH).g.vtx (σH h) = σV (Γ.g.vtx h) := fun h => by
     simp [CutGraph.relabel]
   have hk : ∀ h, (Γ.relabel σV σH).g.kind ((Γ.relabel σV σH).g.vtx (σH h)) =
@@ -65,8 +63,8 @@ theorem chainMatMD_vertex_relabel {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g
       chainMatMD (Term.base k R) H η 4 pm [σH h0, σH a, σH b, σH c] μT ρ =
         (vertexConst (Γ := Γ.relabel σV σH) k (σH a) (σH b) (σH c) g' f₂ /
           (lineDen k R H η (σH a) * lineDen k R H η (σH b) * lineDen k R H η g')) •
-        vertexNum (γ (cvec ((Term.base k R).propMom (σH a) H.loops))) (γ (chainPhotonVec k ρ))
-          (γ (cvec ((Term.base k R).propMom (σH b) H.loops))) :=
+        vertexNum (DiracModel4.γ (cvec ((Term.base k R).propMom (σH a) H.loops))) (DiracModel4.γ (chainPhotonVec k ρ))
+          (DiracModel4.γ (cvec ((Term.base k R).propMom (σH b) H.loops))) :=
     fun g' h1 h2 h3 h4 h5 H hx η => chainMatMD_vertex_four h1 h2 k hξ R H hx η ((hk a).trans ka)
       ((hk b).trans kb) ((hk c).trans kc) fa h3 fc h4 h5 ((hk h0).trans t0)
       (by rw [hp, hk]; exact tc) (by rw [hp, hk]; exact pa) (by rw [hp, hk]; exact pb)
@@ -152,10 +150,10 @@ noncomputable def vertexLoop {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRoutin
     (fun n => Chain.i0Sign S * (R.loopCoeff (![a, b, g] n) u * lineMinus R k.q ℓ (![a, b, g] n)))
     (fun n => R.loopCoeff (![a, b, g] n) u * restPlus R k.q u m (![a, b, g] n))
     (fun n => Chain.i0Sign S * ‖linePerp R k.q ℓ u v (![a, b, g] n)‖ ^ 2)
-    (vertexCoeff (γ (cvec ⟨restPlus R k.q u m a, lineMinus R k.q ℓ a, linePerp R k.q ℓ u v a⟩))
-      (((R.loopCoeff a u : ℝ) : ℂ) • γ (cvec ⟨1, 0, 0⟩)) V
-      (γ (cvec ⟨restPlus R k.q u m b, lineMinus R k.q ℓ b, linePerp R k.q ℓ u v b⟩))
-      (((R.loopCoeff b u : ℝ) : ℂ) • γ (cvec ⟨1, 0, 0⟩)) i j) η (m u)
+    (vertexCoeff (DiracModel4.γ (cvec ⟨restPlus R k.q u m a, lineMinus R k.q ℓ a, linePerp R k.q ℓ u v a⟩))
+      (((R.loopCoeff a u : ℝ) : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) V
+      (DiracModel4.γ (cvec ⟨restPlus R k.q u m b, lineMinus R k.q ℓ b, linePerp R k.q ℓ u v b⟩))
+      (((R.loopCoeff b u : ℝ) : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) i j) η (m u)
 
 /-- **[R.15a.3.E.h2y25d]** No labelling of `catEarsVertexLeftFG` has a cut line. -/
 theorem n1L_isCut (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nV))
@@ -183,7 +181,7 @@ theorem n1L_chainMatMD_eq_loopFun (f g : Fin nf) (σV : Equiv.Perm (Fin (catEars
       chainMatMD (Term.base k R) H η 4 pm ([0, 8, 4, 11].map σH) μT ρ i j =
         vertexConst (Γ := (catEarsVertexLeftFG f g).relabel σV σH) k (σH 8) (σH 4) (σH 11) g' f *
           (Chain.i0Sign true : ℂ) *
-          vertexLoop k R ℓ u v m (σH 8) (σH 4) g' true (γ (chainPhotonVec k ρ)) i j η := by
+          vertexLoop k R ℓ u v m (σH 8) (σH 4) g' true (DiracModel4.γ (chainPhotonVec k ρ)) i j η := by
   obtain ⟨-, hu, hG⟩ := n1L_facts f g
   have hC := (n1L_chainOK f g [0, 8, 4, 11] (by simp)).2
   obtain ⟨c8, c4, c10, c13⟩ := n1L_loopCoeff_sq f g R.unrelabel u h0 h2
@@ -229,7 +227,7 @@ theorem n1R_chainMatMD_eq_loopFun (f g : Fin nf) (σV : Equiv.Perm (Fin (catEars
       chainMatMD (Term.base k R) H η 4 pm ([2, 8, 6, 11].map σH) μT ρ i j =
         vertexConst (Γ := (catEarsVertexRightFG f g).relabel σV σH) k (σH 8) (σH 6) (σH 11) g' f *
           (Chain.i0Sign false : ℂ) *
-          vertexLoop k R ℓ u v m (σH 8) (σH 6) g' false (γ (chainPhotonVec k ρ)) i j η := by
+          vertexLoop k R ℓ u v m (σH 8) (σH 6) g' false (DiracModel4.γ (chainPhotonVec k ρ)) i j η := by
   obtain ⟨-, hu, hG⟩ := n1R_facts f g
   have hC := (n1R_chainOK f g [2, 8, 6, 11] (by simp)).2
   obtain ⟨c8, c4, c10, c13⟩ := n1R_loopCoeff_sq f g R.unrelabel u h0 h2

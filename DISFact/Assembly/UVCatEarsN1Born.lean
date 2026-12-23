@@ -14,12 +14,9 @@ open Chain Filter Topology MeasureTheory
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-local notation "γ" => DiracModel4.γ
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-- **[R.15a.3.E.h2y38a]** The transverse momentum of a line at `v`, from the one at `0`. -/
 theorem linePerp_withHard (R : MomentumRouting Γ) (q : LC) (u : Fin Γ.g.loops) (b : {j // j ≠ u} → LF.Momentum)
-    (lm : ℝ) (w v : E2) (h : Fin Γ.g.nH) : linePerp R q (withHard u b lm w) u v h =
+    (lm : ℝ) (w v : (EuclideanSpace ℝ (Fin 2))) (h : Fin Γ.g.nH) : linePerp R q (withHard u b lm w) u v h =
       (R.loopCoeff h u : ℝ) • v + linePerp R q (withHard u b 0 0) u 0 h := by
   have e : ∑ j ∈ Finset.univ.erase u, (R.loopCoeff h j : ℝ) • ((withHard u b lm w : LoopMomenta Γ) j).2 =
       ∑ j ∈ Finset.univ.erase u, (R.loopCoeff h j : ℝ) • ((withHard u b 0 0 : LoopMomenta Γ) j).2 :=
@@ -38,7 +35,7 @@ noncomputable def loopRho (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.lo
 
 /-- **[R.15a.3.E.h2y38b]** The minus components are `l⁻ + Mₙ`. -/
 theorem loopCoeff_mul_lineMinus (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.loops)
-    (b : {j // j ≠ u} → LF.Momentum) (ln : Fin 3 → Fin Γ.g.nH) (lm : ℝ) (w : E2) (n : Fin 3)
+    (b : {j // j ≠ u} → LF.Momentum) (ln : Fin 3 → Fin Γ.g.nH) (lm : ℝ) (w : (EuclideanSpace ℝ (Fin 2))) (n : Fin 3)
     (hs : (R.loopCoeff (ln n) u : ℝ) * R.loopCoeff (ln n) u = 1) :
     R.loopCoeff (ln n) u * lineMinus R k.q (withHard u b lm w) (ln n) = lm + loopM k R u b ln n := by
   simp only [loopM, lineMinus_withHard]
@@ -51,12 +48,12 @@ theorem loneValue_loop_eq (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.lo
     (m : Fin Γ.g.loops → ℝ) :
     LF.loneValue (loopX k R (withHard u b lm 0) u ln S) (loopR k R u ln m)
         (loopE k R (withHard u b lm 0) u ln S (shellV tt φ))
-        (loopC k R (withHard u b lm 0) u ln (γ V) i j (shellV tt φ) m) 0 =
+        (loopC k R (withHard u b lm 0) u ln (DiracModel4.γ V) i j (shellV tt φ) m) 0 =
       LF.loneValue (fun n => (i0Sign S : ℝ) * (lm + loopM k R u b ln n)) (loopR k R u ln m)
         (fun n => (i0Sign S : ℝ) *
           ((![Real.sqrt tt * Real.cos φ, Real.sqrt tt * Real.sin φ] 0 + loopRho k R u b ln n 0) ^ 2 +
           (![Real.sqrt tt * Real.cos φ, Real.sqrt tt * Real.sin φ] 1 + loopRho k R u b ln n 1) ^ 2))
-        (LF.quadCoeff (fun μ ν => -2 * lcNum (γ V) i j μ ν)
+        (LF.quadCoeff (fun μ ν => -2 * lcNum (DiracModel4.γ V) i j μ ν)
           (LF.lineVec (loopR k R u ln m 0) (lm + loopM k R u b ln 0) fun i =>
             ![Real.sqrt tt * Real.cos φ, Real.sqrt tt * Real.sin φ] i + loopRho k R u b ln 0 i)
           (LF.lineVec (loopR k R u ln m 1) (lm + loopM k R u b ln 1) fun i =>
@@ -64,7 +61,7 @@ theorem loneValue_loop_eq (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.lo
   have hv : ∀ i, shellV tt φ i = ![Real.sqrt tt * Real.cos φ, Real.sqrt tt * Real.sin φ] i := fun i => by
     fin_cases i <;> simp [shellV]
   -- the transverse momentum of the line `n` is `sₙ (v + ρₙ)`
-  let T : Fin 3 → E2 := fun n => !₂[shellV tt φ 0 + loopRho k R u b ln n 0, shellV tt φ 1 + loopRho k R u b ln n 1]
+  let T : Fin 3 → (EuclideanSpace ℝ (Fin 2)) := fun n => !₂[shellV tt φ 0 + loopRho k R u b ln n 0, shellV tt φ 1 + loopRho k R u b ln n 1]
   have hT : ∀ n, linePerp R k.q (withHard u b lm 0) u (shellV tt φ) (ln n) = (R.loopCoeff (ln n) u : ℝ) • T n := by
     intro n
     rw [linePerp_withHard]
@@ -90,9 +87,9 @@ theorem loneValue_loop_eq (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.lo
     rw [← loopCoeff_mul_lineMinus k R u b ln lm 0 n (hs n), ← mul_assoc, hs n, one_mul]
   have hr : ∀ n, restPlus R k.q u m (ln n) = R.loopCoeff (ln n) u * loopR k R u ln m n := fun n => by
     rw [loopR, ← mul_assoc, hs n, one_mul]
-  have hC : loopC k R (withHard u b lm 0) u ln (γ V) i j (shellV tt φ) m =
+  have hC : loopC k R (withHard u b lm 0) u ln (DiracModel4.γ V) i j (shellV tt φ) m =
       LF.quadCoeff (fun μ ν => -2 * ((((R.loopCoeff (ln 0) u : ℝ) : ℂ) * ((R.loopCoeff (ln 1) u : ℝ) : ℂ)) *
-        lcNum (γ V) i j μ ν)) (LF.lineVec (loopR k R u ln m 0) (lm + loopM k R u b ln 0) fun i => T 0 i)
+        lcNum (DiracModel4.γ V) i j μ ν)) (LF.lineVec (loopR k R u ln m 0) (lm + loopM k R u b ln 0) fun i => T 0 i)
         (LF.lineVec (loopR k R u ln m 1) (lm + loopM k R u b ln 1) fun i => T 1 i) := by
     unfold loopC
     rw [hT, hT, hm, hm, hr, hr]
@@ -127,7 +124,7 @@ taken out and the vertex chain replaced by the bare photon vertex; `K` contains 
 noncomputable def shellBorn (k : Kin nf) (R : MomentumRouting Γ) (hc : ∀ j, cutLoop (Term.base k R) j = false)
     (u : Fin Γ.g.loops) (vT : Fin Γ.g.nV) (K : ℂ) (h0 c h0' b' : Fin Γ.g.nH) (b : {j // j ≠ u} → LF.Momentum) : ℂ :=
   ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ * ∑ i ∈ mcdIdx Γ,
-    γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
+    DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 *
       ∫ a : {j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ,
         blobWeight k R (withHard u b 0 0) u vT K h0' b' i (extPlus hc u a)
 
@@ -160,7 +157,7 @@ theorem integral_uvLogCoeff_of_shellLimit {k : Kin nf} {R : MomentumRouting Γ}
     intro n n' e
     exact h (by rw [hxy, hxy, e])
   let m : Assign Γ × Option (Fin 4) → Fin 4 → Fin 4 → ℂ := fun i =>
-    lcNum (γ (chainPhotonVec k i.2)) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2
+    lcNum (DiracModel4.γ (chainPhotonVec k i.2)) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2
   let W := fun (i : Assign Γ × Option (Fin 4)) (a : {j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ) =>
     blobWeight k R (withHard u b 0 0) u vT K h0' b' i (extPlus hc u a)
   let r := fun (a : {j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ) => loopR k R u ln (extPlus hc u a)
@@ -202,10 +199,10 @@ theorem integral_uvLogCoeff_of_twoLegs {k : Kin nf} {R : MomentumRouting Γ}
     {h0 c h0' b' : Fin Γ.g.nH} {ln : Fin 3 → Fin Γ.g.nH} {S : Bool}
     (hs : ∀ n, (R.loopCoeff (ln n) u : ℝ) * R.loopCoeff (ln n) u = 1)
     (h01 : R.loopCoeff (ln 0) u = R.loopCoeff (ln 1) u)
-    (hgood : ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : E2,
+    (hgood : ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : (EuclideanSpace ℝ (Fin 2)),
       (∀ n, loopX k R (withHard u b lm w) u ln S n ≠ 0) ∧
         Function.Injective (loopX k R (withHard u b lm w) u ln S))
-    (hlim : ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : E2, ∀ᶠ tt in atTop,
+    (hlim : ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : (EuclideanSpace ℝ (Fin 2)), ∀ᶠ tt in atTop,
       Tendsto (fun η => uvBarShell (Term.base k R) u (withHard u b lm w) 0 tt η 0) (𝓝[>] 0)
         (𝓝 (shellLimit k R hc (withHard u b lm w) u vT K h0 c h0' b' ln S tt)) ∧
       uvBarInput (Term.base k R) u (withHard u b lm w) 0 tt =
@@ -230,8 +227,6 @@ namespace DISFact.CtGraphs
 open DISFact.GE MeasureTheory Filter Topology
 
 variable {nf : ℕ}
-
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 /-- **[R.15a.3.E.h2y38g]** The leg structure [R.15a.3.E.h2y27d] of N1, vertex `L`, on every labelling. -/
 theorem n1L_twoLegs (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nV))

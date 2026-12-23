@@ -13,8 +13,6 @@ open Chain MeasureTheory
 
 variable {nf : ℕ}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.E.h2n13a] Routing of a contracted graph:** the loops without `u`, half-edges read through `E`. -/
 noncomputable def contractRouting {Γ Γt : CutGraph nf} (R : MomentumRouting Γ) (E : Fin Γt.g.nH → Fin Γ.g.nH)
     {u : Fin Γ.g.loops} (ι : Fin Γt.g.loops ≃ {j // j ≠ u})
@@ -115,7 +113,7 @@ theorem chainMatMD_photon_of_noGluon {Γ : CutGraph nf} {h0 b : Fin Γ.g.nH} (k 
     {μT : Fin Γ.g.nH → Fin 4} {pm : PhotonMode} {ρ : Option (Fin 4)}
     (hρ : (pm = .momenta ∧ ρ = none) ∨ (pm = .metric ∧ ρ.isSome = true)) (t0 : Γ.g.kind (Γ.g.vtx h0) = .target)
     (kb : Γ.g.kind (Γ.g.vtx b) = .current f) (tb : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .target) :
-    chainMatMD (Term.base k R) H η d pm [h0, b] μT ρ = photonConst k b f • γ (chainPhotonVec k ρ) := by
+    chainMatMD (Term.base k R) H η d pm [h0, b] μT ρ = photonConst k b f • DiracModel4.γ (chainPhotonVec k ρ) := by
   have r1 : tgtGluonReps (Γ := Γ) = [] := by
     simp [tgtGluonReps, gluonReps, hg]
   have q0 := quarkLineD_tgt k R H η h0 (.inl t0)
@@ -142,16 +140,14 @@ open DISFact.GE MeasureTheory
 
 variable {nf : ℕ}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.E.h2n13d]** A photon chain of tree cut 1 is a constant matrix. -/
 theorem chainMatMD_tree (f g : Fin nf) (k : Kin nf) (R : MomentumRouting (catEarsFGCut1 f g))
     (H : HardSplit (catEarsFGCut1 f g)) (hd : H.dir = 0) (η : ℝ) (d : ℂ) (μT : Fin (catEarsFGCut1 f g).g.nH → Fin 4)
     (pm : PhotonMode) (ρ : Option (Fin 4)) (hρ : (pm = .momenta ∧ ρ = none) ∨ (pm = .metric ∧ ρ.isSome = true)) :
     chainMatMD (Term.base k R) H η d pm [0, 4] μT ρ =
-        photonConst (Γ := catEarsFGCut1 f g) k 4 f • γ (chainPhotonVec k ρ) ∧
+        photonConst (Γ := catEarsFGCut1 f g) k 4 f • DiracModel4.γ (chainPhotonVec k ρ) ∧
       chainMatMD (Term.base k R) H η d pm [2, 6] μT ρ =
-        photonConst (Γ := catEarsFGCut1 f g) k 6 g • γ (chainPhotonVec k ρ) := by
+        photonConst (Γ := catEarsFGCut1 f g) k 6 g • DiracModel4.γ (chainPhotonVec k ρ) := by
   have hg : ∀ h, (catEarsFGCut1 f g).g.field h ≠ .gluon := fun h => by fin_cases h <;> simp
   have key := fun (h0 b : Fin (catEarsFGCut1 f g).g.nH) (f' : Fin nf) =>
     chainMatMD_photon_of_noGluon (h0 := h0) (b := b) (f := f') k R H η d hg (μT := μT) (pm := pm) (ρ := ρ) hρ
@@ -171,8 +167,8 @@ theorem preIntegrandD_tree_eq_sum (f g : Fin nf) (k : Kin nf) (hk : k.pdf = none
         photonConst (Γ := catEarsFGCut1 f g) k 6 g) * ∑ ρ : Option (Fin 4), phWt k ρ *
         ∑ τ ∈ Finset.univ.filter (fun τ : Assign (catEarsFGCut1 f g) => tgtSpinOnly τ),
           colorFactorD (Term.base k R) τ * (targetFactor (Term.base k R) τ L 0 *
-            (γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
-              γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2)) := by
+            (DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
+              DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2)) := by
   have e1 : ∀ f' : Fin nf, (FieldKind.antiquark f' == (FieldKind.gluon : FieldKind nf)) = false := fun _ => rfl
   have e2 : ∀ f' : Fin nf, (FieldKind.quark f' == (FieldKind.gluon : FieldKind nf)) = false := fun _ => rfl
   have e4 : ∀ f', (VertexKind.current f' == (VertexKind.target : VertexKind nf)) = false := fun _ => rfl
@@ -291,7 +287,7 @@ theorem n1L_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLef
     (h3 : (Term.base k R).propMom (σH 3) L = (Term.base k R').propMom 3 L') (K : ℂ) :
     (photonConst (Γ := catEarsFGCut1 f g) k 4 f * photonConst (Γ := catEarsFGCut1 f g) k 6 g) *
       ∑ i ∈ mcdIdx ((catEarsVertexLeftFG f g).relabel σV σH),
-        γ (chainPhotonVec k i.2) (entryAt i.1 (σH 0) (σH 11)).1 (entryAt i.1 (σH 0) (σH 11)).2 *
+        DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 (σH 0) (σH 11)).1 (entryAt i.1 (σH 0) (σH 11)).2 *
           (loopK k R K (σH 2) (σH 6) i * targetFactor (Term.base k R) i.1 L (σV 0)) =
       K * (FR.CF * ((Nat.factorial 3 * Nat.factorial 8 : ℕ) : ℂ) / ((Nat.factorial 5 * Nat.factorial 14 : ℕ) : ℂ)) *
         preIntegrandD (Term.base k R') ⟨0, L', 0, true⟩ 0 4 := by
@@ -318,17 +314,17 @@ theorem n1L_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLef
   have hsum : ∀ ρ : Option (Fin 4),
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign ((catEarsVertexLeftFG f g).relabel σV σH) => tgtSpinOnly σ),
         colorFactorD (Term.base k R) σ * (targetFactor (Term.base k R) σ L (σV 0) *
-          (γ (chainPhotonVec k ρ) (entryAt σ (σH 0) (σH 11)).1 (entryAt σ (σH 0) (σH 11)).2 *
-            γ (chainPhotonVec k ρ) (entryAt σ (σH 2) (σH 6)).1 (entryAt σ (σH 2) (σH 6)).2)) =
+          (DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ (σH 0) (σH 11)).1 (entryAt σ (σH 0) (σH 11)).2 *
+            DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ (σH 2) (σH 6)).1 (entryAt σ (σH 2) (σH 6)).2)) =
       FR.CF * ∑ τ ∈ Finset.univ.filter (fun τ : Assign (catEarsFGCut1 f g) => tgtSpinOnly τ),
           colorFactorD (Term.base k R') τ * (targetFactor (Term.base k R') τ L' 0 *
-            (γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
-              γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2)) := by
+            (DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
+              DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2)) := by
     intro ρ
     rw [sum_assign_unrelabel, ← n1L_sum_assign f g k R.unrelabel R'
       (fun σ => targetFactor (Term.base k R.unrelabel) σ L 0 *
-        (γ (chainPhotonVec k ρ) (entryAt σ 0 11).1 (entryAt σ 0 11).2 *
-          γ (chainPhotonVec k ρ) (entryAt σ 2 6).1 (entryAt σ 2 6).2)) _ ?_]
+        (DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ 0 11).1 (entryAt σ 0 11).2 *
+          DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ 2 6).1 (entryAt σ 2 6).2)) _ ?_]
     · refine Finset.sum_congr rfl fun σ _ => ?_
       rw [colorFactorD_unrelabel_of_slots σV σH k R huq hop heik hfix hsym σ,
         targetFactor_unrelabel_of_keys k R σ L 0 (by rw [hh]; simp) hkey,
@@ -341,13 +337,13 @@ theorem n1L_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLef
   rw [preIntegrandD_tree_eq_sum f g k hk R' L', mcdIdx, Finset.sum_product_right]
   have hl : ∀ ρ : Option (Fin 4),
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign ((catEarsVertexLeftFG f g).relabel σV σH) => tgtSpinOnly σ),
-        γ (chainPhotonVec k ρ) (entryAt σ (σH 0) (σH 11)).1 (entryAt σ (σH 0) (σH 11)).2 *
+        DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ (σH 0) (σH 11)).1 (entryAt σ (σH 0) (σH 11)).2 *
           (loopK k R K (σH 2) (σH 6) (σ, ρ) * targetFactor (Term.base k R) σ L (σV 0)) =
       mcdPref ((catEarsVertexLeftFG f g).relabel σV σH) * K * phWt k ρ * (FR.CF *
         ∑ τ ∈ Finset.univ.filter (fun τ : Assign (catEarsFGCut1 f g) => tgtSpinOnly τ),
           colorFactorD (Term.base k R') τ * (targetFactor (Term.base k R') τ L' 0 *
-            (γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
-              γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2))) := by
+            (DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
+              DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2))) := by
     intro ρ
     rw [← hsum ρ, Finset.mul_sum]
     refine Finset.sum_congr rfl fun σ _ => ?_
@@ -449,7 +445,7 @@ theorem n1R_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRig
     (h3 : (Term.base k R).propMom (σH 3) L = (Term.base k R').propMom 3 L') (K : ℂ) :
     (photonConst (Γ := catEarsFGCut1 g f) k 4 g * photonConst (Γ := catEarsFGCut1 g f) k 6 f) *
       ∑ i ∈ mcdIdx ((catEarsVertexRightFG f g).relabel σV σH),
-        γ (chainPhotonVec k i.2) (entryAt i.1 (σH 2) (σH 11)).1 (entryAt i.1 (σH 2) (σH 11)).2 *
+        DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 (σH 2) (σH 11)).1 (entryAt i.1 (σH 2) (σH 11)).2 *
           (loopK k R K (σH 0) (σH 4) i * targetFactor (Term.base k R) i.1 L (σV 0)) =
       K * (FR.CF * ((Nat.factorial 3 * Nat.factorial 8 : ℕ) : ℂ) / ((Nat.factorial 5 * Nat.factorial 14 : ℕ) : ℂ)) *
         preIntegrandD (Term.base k R') ⟨0, L', 0, true⟩ 0 4 := by
@@ -476,17 +472,17 @@ theorem n1R_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRig
   have hsum : ∀ ρ : Option (Fin 4),
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign ((catEarsVertexRightFG f g).relabel σV σH) => tgtSpinOnly σ),
         colorFactorD (Term.base k R) σ * (targetFactor (Term.base k R) σ L (σV 0) *
-          (γ (chainPhotonVec k ρ) (entryAt σ (σH 2) (σH 11)).1 (entryAt σ (σH 2) (σH 11)).2 *
-            γ (chainPhotonVec k ρ) (entryAt σ (σH 0) (σH 4)).1 (entryAt σ (σH 0) (σH 4)).2)) =
+          (DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ (σH 2) (σH 11)).1 (entryAt σ (σH 2) (σH 11)).2 *
+            DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ (σH 0) (σH 4)).1 (entryAt σ (σH 0) (σH 4)).2)) =
       FR.CF * ∑ τ ∈ Finset.univ.filter (fun τ : Assign (catEarsFGCut1 g f) => tgtSpinOnly τ),
           colorFactorD (Term.base k R') τ * (targetFactor (Term.base k R') τ L' 0 *
-            (γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
-              γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2)) := by
+            (DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
+              DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2)) := by
     intro ρ
     rw [sum_assign_unrelabel, ← n1R_sum_assign f g k R.unrelabel R'
       (fun σ => targetFactor (Term.base k R.unrelabel) σ L 0 *
-        (γ (chainPhotonVec k ρ) (entryAt σ 2 11).1 (entryAt σ 2 11).2 *
-          γ (chainPhotonVec k ρ) (entryAt σ 0 4).1 (entryAt σ 0 4).2)) _ ?_]
+        (DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ 2 11).1 (entryAt σ 2 11).2 *
+          DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ 0 4).1 (entryAt σ 0 4).2)) _ ?_]
     · refine Finset.sum_congr rfl fun σ _ => ?_
       rw [colorFactorD_unrelabel_of_slots σV σH k R huq hop heik hfix hsym σ,
         targetFactor_unrelabel_of_keys k R σ L 0 (by rw [hh]; simp) hkey,
@@ -500,13 +496,13 @@ theorem n1R_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRig
   rw [preIntegrandD_tree_eq_sum g f k hk R' L', mcdIdx, Finset.sum_product_right]
   have hl : ∀ ρ : Option (Fin 4),
       ∑ σ ∈ Finset.univ.filter (fun σ : Assign ((catEarsVertexRightFG f g).relabel σV σH) => tgtSpinOnly σ),
-        γ (chainPhotonVec k ρ) (entryAt σ (σH 2) (σH 11)).1 (entryAt σ (σH 2) (σH 11)).2 *
+        DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ (σH 2) (σH 11)).1 (entryAt σ (σH 2) (σH 11)).2 *
           (loopK k R K (σH 0) (σH 4) (σ, ρ) * targetFactor (Term.base k R) σ L (σV 0)) =
       mcdPref ((catEarsVertexRightFG f g).relabel σV σH) * K * phWt k ρ * (FR.CF *
         ∑ τ ∈ Finset.univ.filter (fun τ : Assign (catEarsFGCut1 g f) => tgtSpinOnly τ),
           colorFactorD (Term.base k R') τ * (targetFactor (Term.base k R') τ L' 0 *
-            (γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
-              γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2))) := by
+            (DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 0 4).1 (entryAt τ 0 4).2 *
+              DiracModel4.γ (chainPhotonVec k ρ) (entryAt τ 2 6).1 (entryAt τ 2 6).2))) := by
     intro ρ
     rw [← hsum ρ, Finset.mul_sum]
     refine Finset.sum_congr rfl fun σ _ => ?_

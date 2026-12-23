@@ -15,15 +15,13 @@ open Chain
 
 variable {nf : ℕ} {th : QCDTheory}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.p3.h5zp]** [GE.E24g] of a line of five slashed vectors plus one `l̸_T` term in the
 middle place (any coefficient): the odd `l̸_T` term drops out. -/
 theorem GE.flatMatD_vec5_lT1 {Γ : CutGraph nf} (H : GE.HardSplit Γ) (d c c' : ℂ)
     (P a b e : Fin 4 → ℂ) :
     GE.flatMatD H d [(c, [.vec P, .vec a, .vec b, .vec e, .vec P]),
         (c', [.vec P, .vec a, .lT, .vec e, .vec P])] =
-      c • (γ P * γ a * γ b * γ e * γ P) := by
+      c • (DiracModel4.γ P * DiracModel4.γ a * DiracModel4.γ b * DiracModel4.γ e * DiracModel4.γ P) := by
   by_cases hc : c = 0 <;> by_cases hc' : c' = 0 <;> cases hx : H.extra <;>
     simp [GE.flatMatD, hc, hc', hx, Chain.uncrossSplitEps, Chain.uncrossSplit, Chain.cdrTermEps,
       Chain.cdrTerm, Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.ltCount, Chain.labelFree,
@@ -43,16 +41,16 @@ theorem GE.flatMatD_idx7_lT2 {Γ : CutGraph nf} (H : GE.HardSplit Γ) (hx : H.ex
         (c₁, [.idx 12, .vec a, .vec b, .vec e, .idx 12, .lT, .vec g]),
         (c₂, [.idx 12, .vec a, .lT, .vec e, .idx 12, .vec f, .vec g]),
         (c₃, [.idx 12, .vec a, .lT, .vec e, .idx 12, .lT, .vec g])] =
-      c₀ • ((2 : ℂ) • (γ e * γ a * γ b * γ f * γ g) - (2 : ℂ) • (γ b * γ a * γ e * γ f * γ g) +
-          (2 - d) • (γ a * γ b * γ e * γ f * γ g)) +
+      c₀ • ((2 : ℂ) • (DiracModel4.γ e * DiracModel4.γ a * DiracModel4.γ b * DiracModel4.γ f * DiracModel4.γ g) - (2 : ℂ) • (DiracModel4.γ b * DiracModel4.γ a * DiracModel4.γ e * DiracModel4.γ f * DiracModel4.γ g) +
+          (2 - d) • (DiracModel4.γ a * DiracModel4.γ b * DiracModel4.γ e * DiracModel4.γ f * DiracModel4.γ g)) +
         (H.lsq : ℂ) • (c₃ / (d - 2)) •
-          ((2 * (d - 2)) • (γ e * γ a * γ g) + ((d - 2) * (d - 4)) • (γ a * γ e * γ g) -
-            (2 : ℂ) • (γ e * γ a * γ FourD.nP * γ FourD.nM * γ g) +
-            (2 : ℂ) • (γ FourD.nP * γ a * γ e * γ FourD.nM * γ g) +
-            (d - 2) • (γ a * γ FourD.nP * γ e * γ FourD.nM * γ g) -
-            (2 : ℂ) • (γ e * γ a * γ FourD.nM * γ FourD.nP * γ g) +
-            (2 : ℂ) • (γ FourD.nM * γ a * γ e * γ FourD.nP * γ g) +
-            (d - 2) • (γ a * γ FourD.nM * γ e * γ FourD.nP * γ g)) := by
+          ((2 * (d - 2)) • (DiracModel4.γ e * DiracModel4.γ a * DiracModel4.γ g) + ((d - 2) * (d - 4)) • (DiracModel4.γ a * DiracModel4.γ e * DiracModel4.γ g) -
+            (2 : ℂ) • (DiracModel4.γ e * DiracModel4.γ a * DiracModel4.γ FourD.nP * DiracModel4.γ FourD.nM * DiracModel4.γ g) +
+            (2 : ℂ) • (DiracModel4.γ FourD.nP * DiracModel4.γ a * DiracModel4.γ e * DiracModel4.γ FourD.nM * DiracModel4.γ g) +
+            (d - 2) • (DiracModel4.γ a * DiracModel4.γ FourD.nP * DiracModel4.γ e * DiracModel4.γ FourD.nM * DiracModel4.γ g) -
+            (2 : ℂ) • (DiracModel4.γ e * DiracModel4.γ a * DiracModel4.γ FourD.nM * DiracModel4.γ FourD.nP * DiracModel4.γ g) +
+            (2 : ℂ) • (DiracModel4.γ FourD.nM * DiracModel4.γ a * DiracModel4.γ e * DiracModel4.γ FourD.nP * DiracModel4.γ g) +
+            (d - 2) • (DiracModel4.γ a * DiracModel4.γ FourD.nM * DiracModel4.γ e * DiracModel4.γ FourD.nP * DiracModel4.γ g)) := by
   by_cases h0 : c₀ = 0 <;> by_cases h1 : c₁ = 0 <;> by_cases h2 : c₂ = 0 <;>
     by_cases h3 : c₃ = 0 <;>
     simp [-Complex.coe_smul, GE.flatMatD, h0, h1, h2, h3, hx, Chain.uncrossSplit,
@@ -73,11 +71,11 @@ theorem GE.flatMatD_vec7_lT2 {Γ : CutGraph nf} (H : GE.HardSplit Γ) (hx : H.ex
         (c₁, [.vec P, .vec a, .vec b, .vec e, .vec P, .lT, .vec g]),
         (c₂, [.vec P, .vec a, .lT, .vec e, .vec P, .vec f, .vec g]),
         (c₃, [.vec P, .vec a, .lT, .vec e, .vec P, .lT, .vec g])] =
-      c₀ • (γ P * γ a * γ b * γ e * γ P * γ f * γ g) +
+      c₀ • (DiracModel4.γ P * DiracModel4.γ a * DiracModel4.γ b * DiracModel4.γ e * DiracModel4.γ P * DiracModel4.γ f * DiracModel4.γ g) +
         (H.lsq : ℂ) • (c₃ / (d - 2)) •
-          ((2 : ℂ) • (γ P * γ a * γ P * γ e * γ g) + (d - 2) • (γ P * γ a * γ e * γ P * γ g) -
-            γ P * γ a * γ FourD.nP * γ e * γ P * γ FourD.nM * γ g -
-            γ P * γ a * γ FourD.nM * γ e * γ P * γ FourD.nP * γ g) := by
+          ((2 : ℂ) • (DiracModel4.γ P * DiracModel4.γ a * DiracModel4.γ P * DiracModel4.γ e * DiracModel4.γ g) + (d - 2) • (DiracModel4.γ P * DiracModel4.γ a * DiracModel4.γ e * DiracModel4.γ P * DiracModel4.γ g) -
+            DiracModel4.γ P * DiracModel4.γ a * DiracModel4.γ FourD.nP * DiracModel4.γ e * DiracModel4.γ P * DiracModel4.γ FourD.nM * DiracModel4.γ g -
+            DiracModel4.γ P * DiracModel4.γ a * DiracModel4.γ FourD.nM * DiracModel4.γ e * DiracModel4.γ P * DiracModel4.γ FourD.nP * DiracModel4.γ g) := by
   by_cases h0 : c₀ = 0 <;> by_cases h1 : c₁ = 0 <;> by_cases h2 : c₂ = 0 <;>
     by_cases h3 : c₃ = 0 <;>
     simp [-Complex.coe_smul, GE.flatMatD, h0, h1, h2, h3, hx, Chain.uncrossSplit,
@@ -112,19 +110,19 @@ theorem vertexLeft_hard_T0T1V (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft 
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) =
       (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η) * (Complex.I * (t.kin.charge f : ℂ)) *
-        (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) • ((2 : ℂ) • (γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 2 H.loops)) * γ (GE.cvec wilsonDir)) -
-          (2 : ℂ) • (γ (GE.cvec k) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec (t.propMom 2 H.loops)) * γ (GE.cvec wilsonDir)) +
-          (2 - d) • (γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec (t.propMom 2 H.loops)) * γ (GE.cvec wilsonDir))) +
+        (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) • ((2 : ℂ) • (DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 2 H.loops)) * DiracModel4.γ (GE.cvec wilsonDir)) -
+          (2 : ℂ) • (DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 2 H.loops)) * DiracModel4.γ (GE.cvec wilsonDir)) +
+          (2 - d) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 2 H.loops)) * DiracModel4.γ (GE.cvec wilsonDir))) +
         (H.lsq : ℂ) • (((Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η) * (Complex.I * (t.kin.charge f : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) * GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2) / (d - 2)) •
-          ((2 * (d - 2)) • (γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec wilsonDir)) + ((d - 2) * (d - 4)) • (γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec wilsonDir)) -
-            (2 : ℂ) • (γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nP * γ FourD.nM * γ (GE.cvec wilsonDir)) +
-            (2 : ℂ) • (γ FourD.nP * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec (t.propMom 5 H.loops)) * γ FourD.nM * γ (GE.cvec wilsonDir)) +
-            (d - 2) • (γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nP * γ (GE.cvec (t.propMom 5 H.loops)) * γ FourD.nM * γ (GE.cvec wilsonDir)) -
-            (2 : ℂ) • (γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nM * γ FourD.nP * γ (GE.cvec wilsonDir)) +
-            (2 : ℂ) • (γ FourD.nM * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec (t.propMom 5 H.loops)) * γ FourD.nP * γ (GE.cvec wilsonDir)) +
-            (d - 2) • (γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nM * γ (GE.cvec (t.propMom 5 H.loops)) * γ FourD.nP * γ (GE.cvec wilsonDir))) := by
+          ((2 * (d - 2)) • (DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec wilsonDir)) + ((d - 2) * (d - 4)) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec wilsonDir)) -
+            (2 : ℂ) • (DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ FourD.nP * DiracModel4.γ FourD.nM * DiracModel4.γ (GE.cvec wilsonDir)) +
+            (2 : ℂ) • (DiracModel4.γ FourD.nP * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ FourD.nM * DiracModel4.γ (GE.cvec wilsonDir)) +
+            (d - 2) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ FourD.nP * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ FourD.nM * DiracModel4.γ (GE.cvec wilsonDir)) -
+            (2 : ℂ) • (DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ FourD.nM * DiracModel4.γ FourD.nP * DiracModel4.γ (GE.cvec wilsonDir)) +
+            (2 : ℂ) • (DiracModel4.γ FourD.nM * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ FourD.nP * DiracModel4.γ (GE.cvec wilsonDir)) +
+            (d - 2) • (DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ FourD.nM * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ FourD.nP * DiracModel4.γ (GE.cvec wilsonDir))) := by
   generalize hY : (GE.elemSlice (GE.chainElemsD t H η .metric [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone = Y
@@ -149,13 +147,13 @@ theorem vertexLeft_hard_T0T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.ver
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone) =
       (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η) * (Complex.I * (t.kin.charge f : ℂ)) *
-        (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 2 H.loops)) * γ (GE.cvec wilsonDir)) +
+        (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) • (DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec (t.propMom 2 H.loops)) * DiracModel4.γ (GE.cvec wilsonDir)) +
         (H.lsq : ℂ) • (((Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η) * (Complex.I * (t.kin.charge f : ℂ)) *
         (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 2) η) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) * GE.ltCoeff t H.dir 4 * GE.ltCoeff t H.dir 2) / (d - 2)) •
-          ((2 : ℂ) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec wilsonDir)) + (d - 2) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ (GE.cvec wilsonDir)) -
-            γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nP * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ FourD.nM * γ (GE.cvec wilsonDir) -
-            γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ FourD.nM * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP) * γ FourD.nP * γ (GE.cvec wilsonDir)) := by
+          ((2 : ℂ) • (DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec wilsonDir)) + (d - 2) • (DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec wilsonDir)) -
+            DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ FourD.nP * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ FourD.nM * DiracModel4.γ (GE.cvec wilsonDir) -
+            DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ FourD.nM * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ FourD.nP * DiracModel4.γ (GE.cvec wilsonDir)) := by
   generalize hY : (GE.elemSlice (GE.chainElemsD t H η .momenta [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 7).foldr GE.fmul GE.fone = Y
@@ -180,7 +178,7 @@ theorem vertexLeft_hard_T1V_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone) =
       (Complex.I * (t.kin.charge f : ℂ) * (Complex.I * ((4 * Real.pi : ℝ) : ℂ) *
           (Complex.I / Model.SM.feynmanDenom true (GE.sqD t H 5) η *
-            (Complex.I * (t.kin.charge f : ℂ))))) • (γ (GE.cvec t.kin.projectorP) * γ (GE.cvec (t.propMom 7 H.loops)) * γ (GE.cvec k) * γ (GE.cvec (t.propMom 5 H.loops)) * γ (GE.cvec t.kin.projectorP)) := by
+            (Complex.I * (t.kin.charge f : ℂ))))) • (DiracModel4.γ (GE.cvec t.kin.projectorP) * DiracModel4.γ (GE.cvec (t.propMom 7 H.loops)) * DiracModel4.γ (GE.cvec k) * DiracModel4.γ (GE.cvec (t.propMom 5 H.loops)) * DiracModel4.γ (GE.cvec t.kin.projectorP)) := by
   generalize hY : (GE.elemSlice (GE.chainElemsD t H η .momenta [0, 2, 5, 7, 10]
         [(4, (c, .lin [(1, [Chain.Atom.vec (GE.cvec wilsonDir)])],
           .lin (GE.fsmul (-1) (GE.momLine t H 4 k))))]) 1 5).foldr GE.fmul GE.fone = Y

@@ -12,8 +12,6 @@ namespace DISFact.CtGraphs
 
 open MeasureTheory
 
-local notation "LX" => ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))
-
 /-- **[R.15a.3.E.h2y21a]** Exchange of the middle factors of `(A × C) × (B × D)`. -/
 theorem measurePreserving_prodComm4 {A B C D : Type*} [MeasurableSpace A] [MeasurableSpace B]
     [MeasurableSpace C] [MeasurableSpace D] (μ : Measure A) (ν : Measure B) (ρ : Measure C)
@@ -45,14 +43,14 @@ theorem ae_integrable_amp_plus {nf : ℕ} {T : TargetSubgraph nf} (hT : T.Collin
     (legs : List (FieldKind nf × Bool))
     (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
     (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx)
-    (g : LX × LX → Fin legs.length → LC)
+    (g : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) → Fin legs.length → LC)
     (hp : ∀ j, Continuous fun z => (g z j).plus) (hm : ∀ j, Continuous fun z => (g z j).minus)
     (hv : ∀ j, Continuous fun z => (g z j).perp)
-    (y y' : LX) (hy : y.1 ≠ 0) (hy' : y'.1 ≠ 0) (π : Fin legs.length ≃ Fin 4)
+    (y y' : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) (hy : y.1 ≠ 0) (hy' : y'.1 ≠ 0) (π : Fin legs.length ≃ Fin 4)
     (hgp : ∀ z j, |(g z j).plus| = |(twoLoopLeg y y' (π j) z).1|)
     (hgw : ∀ z j, legW T.m ((g z j).plus, ((g z j).minus, (g z j).perp)) =
       legW T.m (twoLoopLeg y y' (π j) z))
-    (htot : ∀ᵐ z : LX × LX, ∑ j with (legs.get j).2 = true, (g z j).plus ≠ T.Pplus) :
+    (htot : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), ∑ j with (legs.get j).2 = true, (g z j).plus ≠ T.Pplus) :
     ∀ᵐ z : (ℝ × EuclideanSpace ℝ (Fin 2)) × (ℝ × EuclideanSpace ℝ (Fin 2)),
       Integrable fun a : ℝ × ℝ => T.amp legs (g ((a.1, z.1), (a.2, z.2))) spins colors :=
   ae_integrable_slice (integrable_amp_twoLoop hT legs spins colors g hp hm hv y y' hy hy' π hgp hgw

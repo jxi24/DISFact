@@ -19,9 +19,6 @@ open Chain Finset MeasureTheory Filter Topology
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-local notation "γ" => DiracModel4.γ
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-- **[R.15a.3.E.h2y27a]** The plus components of all loops from those of the loops `≠ u` (`0` at `u`). -/
 def extPlus {t : Term Γ} (hc : ∀ j, cutLoop t j = false) (u : Fin Γ.g.loops)
     (a : {j : FreeLoop t // j ≠ ⟨u, hc u⟩} → ℝ) (j : Fin Γ.g.loops) : ℝ :=
@@ -44,8 +41,8 @@ theorem continuous_extPlus {t : Term Γ} (hc : ∀ j, cutLoop t j = false) (u : 
 /-! ### [R.15a.3.E.h2y27b] Continuity of the loop data -/
 
 /-- **[R.15a.3.E.h2y27b]** -/
-theorem continuous_gamma_cvec {X : Type*} [TopologicalSpace X] {r : X → ℝ} {V : X → E2} (e : ℝ)
-    (hr : Continuous r) (hV : Continuous V) : Continuous fun x => γ (cvec ⟨r x, e, V x⟩) := by
+theorem continuous_gamma_cvec {X : Type*} [TopologicalSpace X] {r : X → ℝ} {V : X → (EuclideanSpace ℝ (Fin 2))} (e : ℝ)
+    (hr : Continuous r) (hV : Continuous V) : Continuous fun x => DiracModel4.γ (cvec ⟨r x, e, V x⟩) := by
   refine (LinearMap.continuous_of_finiteDimensional DiracModel4.γ).comp (continuous_pi fun μ => ?_)
   have h0 : Continuous fun x => V x 0 := by fun_prop
   have h1 : Continuous fun x => V x 1 := by fun_prop
@@ -86,20 +83,20 @@ theorem continuous_vec3 {X : Type*} [TopologicalSpace X] {f g h : X → ℂ} (hf
 /-- **[R.15a.3.E.h2y27b]** -/
 theorem continuous_loopC (k : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops)
     (ln : Fin 3 → Fin Γ.g.nH) (V : Matrix (Fin 4) (Fin 4) ℂ) (i j : Fin 4) :
-    Continuous fun p : E2 × (Fin Γ.g.loops → ℝ) => loopC k R ℓ u ln V i j p.1 p.2 := by
-  have hA : ∀ h, Continuous fun p : E2 × (Fin Γ.g.loops → ℝ) =>
-      γ (cvec ⟨restPlus R k.q u p.2 h, lineMinus R k.q ℓ h, linePerp R k.q ℓ u p.1 h⟩) := fun h =>
+    Continuous fun p : (EuclideanSpace ℝ (Fin 2)) × (Fin Γ.g.loops → ℝ) => loopC k R ℓ u ln V i j p.1 p.2 := by
+  have hA : ∀ h, Continuous fun p : (EuclideanSpace ℝ (Fin 2)) × (Fin Γ.g.loops → ℝ) =>
+      DiracModel4.γ (cvec ⟨restPlus R k.q u p.2 h, lineMinus R k.q ℓ h, linePerp R k.q ℓ u p.1 h⟩) := fun h =>
     continuous_gamma_cvec _ ((continuous_restPlus R k.q u h).comp continuous_snd)
       ((continuous_linePerp R k.q ℓ u h).comp continuous_fst)
-  have h0 : Continuous fun p : E2 × (Fin Γ.g.loops → ℝ) => vertexNum
-      (γ (cvec ⟨restPlus R k.q u p.2 (ln 0), lineMinus R k.q ℓ (ln 0), linePerp R k.q ℓ u p.1 (ln 0)⟩)) V
-      (γ (cvec ⟨restPlus R k.q u p.2 (ln 1), lineMinus R k.q ℓ (ln 1), linePerp R k.q ℓ u p.1 (ln 1)⟩)) :=
+  have h0 : Continuous fun p : (EuclideanSpace ℝ (Fin 2)) × (Fin Γ.g.loops → ℝ) => vertexNum
+      (DiracModel4.γ (cvec ⟨restPlus R k.q u p.2 (ln 0), lineMinus R k.q ℓ (ln 0), linePerp R k.q ℓ u p.1 (ln 0)⟩)) V
+      (DiracModel4.γ (cvec ⟨restPlus R k.q u p.2 (ln 1), lineMinus R k.q ℓ (ln 1), linePerp R k.q ℓ u p.1 (ln 1)⟩)) :=
     continuous_vertexNum V (hA (ln 0)) (hA (ln 1))
-  have h1 : Continuous fun p : E2 × (Fin Γ.g.loops → ℝ) =>
-      vertexNum (((R.loopCoeff (ln 0) u : ℝ) : ℂ) • γ (cvec ⟨1, 0, 0⟩)) V
-        (γ (cvec ⟨restPlus R k.q u p.2 (ln 1), lineMinus R k.q ℓ (ln 1), linePerp R k.q ℓ u p.1 (ln 1)⟩)) +
-      vertexNum (γ (cvec ⟨restPlus R k.q u p.2 (ln 0), lineMinus R k.q ℓ (ln 0),
-        linePerp R k.q ℓ u p.1 (ln 0)⟩)) V (((R.loopCoeff (ln 1) u : ℝ) : ℂ) • γ (cvec ⟨1, 0, 0⟩)) :=
+  have h1 : Continuous fun p : (EuclideanSpace ℝ (Fin 2)) × (Fin Γ.g.loops → ℝ) =>
+      vertexNum (((R.loopCoeff (ln 0) u : ℝ) : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) V
+        (DiracModel4.γ (cvec ⟨restPlus R k.q u p.2 (ln 1), lineMinus R k.q ℓ (ln 1), linePerp R k.q ℓ u p.1 (ln 1)⟩)) +
+      vertexNum (DiracModel4.γ (cvec ⟨restPlus R k.q u p.2 (ln 0), lineMinus R k.q ℓ (ln 0),
+        linePerp R k.q ℓ u p.1 (ln 0)⟩)) V (((R.loopCoeff (ln 1) u : ℝ) : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) :=
     (continuous_vertexNum V continuous_const (hA (ln 1))).add
       (continuous_vertexNum V (hA (ln 0)) continuous_const)
   exact continuous_vec3 (h0.matrix_elem i j) (h1.matrix_elem i j) continuous_const
@@ -174,7 +171,7 @@ outer point, the assignment and the transverse momenta. -/
 theorem TwoLegs.exists_bound {k : Kin nf} {R : MomentumRouting Γ} {vT : Fin Γ.g.nV}
     {u p q : Fin Γ.g.loops} {h0 h1 h2 h3 : Fin Γ.g.nH} {s s' : ℤ}
     (T : TwoLegs k R vT u p q h0 h1 h2 h3 s s') (hT : k.T.CollinearScaling) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ (ℓ : LoopMomenta Γ) (v : E2) (σ : Assign Γ) (m : Fin Γ.g.loops → ℝ), m u = 0 →
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ (ℓ : LoopMomenta Γ) (v : (EuclideanSpace ℝ (Fin 2))) (σ : Assign Γ) (m : Fin Γ.g.loops → ℝ), m u = 0 →
       targetFactor (Term.base k R) σ (plusLoops ℓ u v m) vT ≠ 0 → m ∈ Metric.closedBall 0 B := by
   have hP := k.T.Pplus_pos
   refine ⟨k.T.Pplus + |(R.qCoeff h0 : ℝ) * k.q.plus| + |(R.qCoeff h2 : ℝ) * k.q.plus|, by positivity,
@@ -213,7 +210,7 @@ theorem TwoLegs.exists_bound {k : Kin nf} {R : MomentumRouting Γ} {vT : Fin Γ.
 /-- **[R.15a.3.E.h2y27d]** `(b, a) ↦` the momenta of the two target-leg loops, up to a shift, is measure
 preserving. -/
 theorem measurePreserving_twoLoops {I F : Type*} [Fintype I] [Fintype F] (e : Fin 2 ≃ I) (e' : Fin 2 ≃ F)
-    (w : (ℝ × (ℝ × E2)) × (ℝ × (ℝ × E2))) :
+    (w : (ℝ × (ℝ × (EuclideanSpace ℝ (Fin 2)))) × (ℝ × (ℝ × (EuclideanSpace ℝ (Fin 2))))) :
     MeasurePreserving (fun x : (I → LF.Momentum) × (F → ℝ) =>
       w + ((x.2 (e' 0), x.1 (e 0)), (x.2 (e' 1), x.1 (e 1)))) (volume.prod volume) volume := by
   have h1 := (CtGraphs.measurePreserving_reindex (M := LF.Momentum) e).prod
@@ -224,11 +221,11 @@ theorem measurePreserving_twoLoops {I F : Type*} [Fintype I] [Fintype F] (e : Fi
     (fun _ : Fin 2 => (volume : Measure (ℝ × LF.Momentum))) (f := fun _ => Prod.swap)
     fun _ => Measure.measurePreserving_swap
   have h4 := measurePreserving_finTwoArrow (volume : Measure (ℝ × LF.Momentum))
-  have : (volume : Measure (ℝ × E2)).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  have : (volume : Measure (ℝ × (ℝ × E2))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  have : (volume : Measure ((ℝ × (ℝ × E2)) × (ℝ × (ℝ × E2)))).IsAddHaarMeasure :=
+  have : (volume : Measure (ℝ × (EuclideanSpace ℝ (Fin 2)))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  have : (volume : Measure (ℝ × (ℝ × (EuclideanSpace ℝ (Fin 2))))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  have : (volume : Measure ((ℝ × (ℝ × (EuclideanSpace ℝ (Fin 2)))) × (ℝ × (ℝ × (EuclideanSpace ℝ (Fin 2)))))).IsAddHaarMeasure :=
     Measure.prod.instIsAddHaarMeasure _ _
-  exact (measurePreserving_add_left (volume : Measure ((ℝ × (ℝ × E2)) × (ℝ × (ℝ × E2)))) w).comp
+  exact (measurePreserving_add_left (volume : Measure ((ℝ × (ℝ × (EuclideanSpace ℝ (Fin 2)))) × (ℝ × (ℝ × (EuclideanSpace ℝ (Fin 2)))))) w).comp
     (h4.comp (h3.comp (h2.comp h1)))
 
 /-- **[R.15a.3.E.h2y27d] The target factor is integrable in the plus components `a`** for almost every outer
@@ -237,7 +234,7 @@ theorem TwoLegs.ae_integrable {k : Kin nf} {R : MomentumRouting Γ} {vT : Fin Γ
     {u p q : Fin Γ.g.loops} {h0 h1 h2 h3 : Fin Γ.g.nH} {s s' : ℤ}
     (T : TwoLegs k R vT u p q h0 h1 h2 h3 s s') (hc : ∀ j, cutLoop (Term.base k R) j = false)
     (hT : k.T.CollinearScaling) (hq : k.q.plus ≠ 0) (htot : -k.q.plus ≠ k.T.Pplus) :
-    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ (lm : ℝ) (w : E2) (σ : Assign Γ),
+    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ (lm : ℝ) (w : (EuclideanSpace ℝ (Fin 2))) (σ : Assign Γ),
       Integrable fun a : {j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ =>
         targetFactor (Term.base k R) σ (plusLoops (withHard u b lm w) u 0 (extPlus hc u a)) vT := by
   let L : ({j // j ≠ u} → LF.Momentum) × ({j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ) →
@@ -291,9 +288,9 @@ theorem TwoLegs.ae_integrable {k : Kin nf} {R : MomentumRouting Γ} {vT : Fin Γ
 /-- **[R.15a.3.E.h2y27e]** The transverse energy of a loop line is at least `tt/2` on the shell. -/
 theorem half_le_linePerp (R : MomentumRouting Γ) (q : LC) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops)
     (h : Fin Γ.g.nH) (hs : (R.loopCoeff h u : ℝ) * R.loopCoeff h u = 1) :
-    ∃ t₀ : ℝ, ∀ tt, t₀ ≤ tt → ∀ v : E2, ‖v‖ ^ 2 = tt → tt / 2 ≤ ‖linePerp R q ℓ u v h‖ ^ 2 := by
+    ∃ t₀ : ℝ, ∀ tt, t₀ ≤ tt → ∀ v : (EuclideanSpace ℝ (Fin 2)), ‖v‖ ^ 2 = tt → tt / 2 ≤ ‖linePerp R q ℓ u v h‖ ^ 2 := by
   set c : ℝ := (R.loopCoeff h u : ℝ) with hcdef
-  set κ : E2 := ∑ j ∈ Finset.univ.erase u, (R.loopCoeff h j : ℝ) • (ℓ j).2 + (R.qCoeff h : ℝ) • q.perp
+  set κ : (EuclideanSpace ℝ (Fin 2)) := ∑ j ∈ Finset.univ.erase u, (R.loopCoeff h j : ℝ) • (ℓ j).2 + (R.qCoeff h : ℝ) • q.perp
   refine ⟨16 * ‖-(c • κ)‖ ^ 2, fun tt ht v hv => ?_⟩
   have h1 := (LF.shell_energy_bounds (κ := -(c • κ)) (v := v) (σ := 0) le_rfl ht le_rfl zero_le_one
     (by rw [hv]; ring)).1
@@ -310,7 +307,7 @@ theorem half_le_linePerp (R : MomentumRouting Γ) (q : LC) (ℓ : LoopMomenta Γ
 the angle and in plus components from a bounded set. -/
 theorem eventually_gap (k : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops)
     (ln : Fin 3 → Fin Γ.g.nH) (S : Bool) (hs : ∀ n, (R.loopCoeff (ln n) u : ℝ) * R.loopCoeff (ln n) u = 1)
-    (B : ℝ) : ∀ᶠ tt in atTop, ∀ v : E2, ‖v‖ ^ 2 = tt → ∀ m ∈ Metric.closedBall (0 : Fin Γ.g.loops → ℝ) B,
+    (B : ℝ) : ∀ᶠ tt in atTop, ∀ v : (EuclideanSpace ℝ (Fin 2)), ‖v‖ ^ 2 = tt → ∀ m ∈ Metric.closedBall (0 : Fin Γ.g.loops → ℝ) B,
       ∀ j j', loopX k R ℓ u ln S j < 0 → 0 < loopX k R ℓ u ln S j' →
         1 ≤ |LF.poleGap (loopX k R ℓ u ln S) (loopR k R u ln m) (loopE k R ℓ u ln S v) j j'| := by
   obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : Fin Γ.g.loops → ℝ) B).exists_bound_of_continuousOn
@@ -354,7 +351,7 @@ theorem eventually_gap (k : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomenta 
 /-! ### [R.15a.3.E.h2y27f] The limit -/
 
 /-- **[R.15a.3.E.h2y27f]** The transverse momentum on the shell [GE.E30c] at `σ = 0`. -/
-noncomputable def shellV (tt φ : ℝ) : E2 := Real.sqrt (tt * (1 - 0)) • !₂[Real.cos φ, Real.sin φ]
+noncomputable def shellV (tt φ : ℝ) : (EuclideanSpace ℝ (Fin 2)) := Real.sqrt (tt * (1 - 0)) • !₂[Real.cos φ, Real.sin φ]
 
 /-- **[R.15a.3.E.h2y27f]** -/
 theorem continuous_shellV (tt : ℝ) : Continuous (shellV tt) := by
@@ -363,7 +360,7 @@ theorem continuous_shellV (tt : ℝ) : Continuous (shellV tt) := by
     refine continuous_pi fun i => ?_
     fin_cases i
     exacts [Real.continuous_cos, Real.continuous_sin]
-  have h2 : Continuous fun φ : ℝ => (!₂[Real.cos φ, Real.sin φ] : E2) :=
+  have h2 : Continuous fun φ : ℝ => (!₂[Real.cos φ, Real.sin φ] : (EuclideanSpace ℝ (Fin 2))) :=
     (PiLp.continuous_toLp 2 fun _ : Fin 2 => ℝ).comp h
   fun_prop
 
@@ -385,7 +382,7 @@ noncomputable def shellLimit (k : Kin nf) (R : MomentumRouting Γ)
         blobWeight k R ℓ u vT K h0' b' i (extPlus hc u a) *
           LF.loneValue (loopX k R ℓ u ln S) (loopR k R u ln (extPlus hc u a))
             (loopE k R ℓ u ln S (shellV tt φ))
-            (loopC k R ℓ u ln (γ (chainPhotonVec k i.2)) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2
+            (loopC k R ℓ u ln (DiracModel4.γ (chainPhotonVec k i.2)) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2
               (shellV tt φ) (extPlus hc u a)) 0)
 
 /-- **[R.15a.3.E.h2y27f] N1c-η, abstract in the graph:** no cut line, `u` the only virtual loop, the loop form
@@ -398,12 +395,12 @@ theorem tendsto_uvBarShell_of_legs {k : Kin nf} {R : MomentumRouting Γ} {vT : F
     (hc : ∀ j, cutLoop (Term.base k R) j = false)
     (hv : ∀ j, virtFree (Term.base k R) j = decide (j.1 = u)) (hT : k.T.CollinearScaling)
     (ℓ : LoopMomenta Γ) {K : ℂ} {e c h0' b' : Fin Γ.g.nH} {ln : Fin 3 → Fin Γ.g.nH} {S : Bool}
-    (hform : ∀ (dir : Fin Γ.g.loops → ℤ) (v : E2) (η : ℝ) (m m' : Fin Γ.g.loops → ℝ),
+    (hform : ∀ (dir : Fin Γ.g.loops → ℤ) (v : (EuclideanSpace ℝ (Fin 2))) (η : ℝ) (m m' : Fin Γ.g.loops → ℝ),
       (∀ j, j ≠ u → m j = m' j) →
       preIntegrandD (Term.base k R) ⟨dir, plusLoops ℓ u v m, 0, true⟩ η 4 =
         ∑ i ∈ mcdIdx Γ, blobWeight k R ℓ u vT K h0' b' i m' *
           LF.loopFun (loopX k R ℓ u ln S) (loopR k R u ln m') (loopE k R ℓ u ln S v)
-            (loopC k R ℓ u ln (γ (chainPhotonVec k i.2)) (entryAt i.1 e c).1 (entryAt i.1 e c).2 v m')
+            (loopC k R ℓ u ln (DiracModel4.γ (chainPhotonVec k i.2)) (entryAt i.1 e c).1 (entryAt i.1 e c).2 v m')
             η (m u))
     (hs : ∀ n, (R.loopCoeff (ln n) u : ℝ) * R.loopCoeff (ln n) u = 1)
     (hint : ∀ σ : Assign Γ, Integrable fun a : {j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ =>
@@ -416,7 +413,7 @@ theorem tendsto_uvBarShell_of_legs {k : Kin nf} {R : MomentumRouting Γ} {vT : F
   have hmem : ∀ i a, blobWeight k R ℓ u vT K h0' b' i (extPlus hc u a) ≠ 0 →
       extPlus hc u a ∈ Metric.closedBall (0 : Fin Γ.g.loops → ℝ) B := fun i a h =>
     hbox ℓ 0 i.1 _ (by simp [extPlus]) (right_ne_zero_of_mul h)
-  have hcomp : IsCompact (Metric.closedBall (0 : E2) (Real.sqrt tt) ×ˢ
+  have hcomp : IsCompact (Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 2))) (Real.sqrt tt) ×ˢ
       Metric.closedBall (0 : Fin Γ.g.loops → ℝ) B) :=
     (isCompact_closedBall _ _).prod (isCompact_closedBall _ _)
   obtain ⟨C₁, hC₁⟩ := hcomp.exists_bound_of_continuousOn
@@ -424,18 +421,18 @@ theorem tendsto_uvBarShell_of_legs {k : Kin nf} {R : MomentumRouting Γ} {vT : F
   obtain ⟨C₂, hC₂⟩ := hcomp.exists_bound_of_continuousOn
     ((continuous_loopE k R ℓ u ln S).comp continuous_fst).continuousOn
   obtain ⟨C₃, hC₃⟩ := hcomp.exists_bound_of_continuousOn (f := fun p => fun x :
-      Option (Fin 4) × Fin 4 × Fin 4 => loopC k R ℓ u ln (γ (chainPhotonVec k x.1)) x.2.1 x.2.2 p.1 p.2)
+      Option (Fin 4) × Fin 4 × Fin 4 => loopC k R ℓ u ln (DiracModel4.γ (chainPhotonVec k x.1)) x.2.1 x.2.2 p.1 p.2)
     (continuous_pi fun x => continuous_loopC k R ℓ u ln _ _ _).continuousOn
-  have hvb : ∀ φ, shellV tt φ ∈ Metric.closedBall (0 : E2) (Real.sqrt tt) := fun φ => by
+  have hvb : ∀ φ, shellV tt φ ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 2))) (Real.sqrt tt) := fun φ => by
     rw [mem_closedBall_zero_iff]
     exact Real.le_sqrt_of_sq_le (norm_shellV htt φ).le
   have hE' := continuous_extPlus (t := Term.base k R) hc u
-  have hCb : ∀ (ρ : Option (Fin 4)) (i j : Fin 4), ∀ p ∈ Metric.closedBall (0 : E2) (Real.sqrt tt) ×ˢ
+  have hCb : ∀ (ρ : Option (Fin 4)) (i j : Fin 4), ∀ p ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 2))) (Real.sqrt tt) ×ˢ
       Metric.closedBall (0 : Fin Γ.g.loops → ℝ) B, ∀ n,
-      ‖loopC k R ℓ u ln (γ (chainPhotonVec k ρ)) i j p.1 p.2 n‖ ≤ C₃ := fun ρ i j p hp n =>
-    (norm_le_pi_norm (loopC k R ℓ u ln (γ (chainPhotonVec k ρ)) i j p.1 p.2) n).trans
+      ‖loopC k R ℓ u ln (DiracModel4.γ (chainPhotonVec k ρ)) i j p.1 p.2 n‖ ≤ C₃ := fun ρ i j p hp n =>
+    (norm_le_pi_norm (loopC k R ℓ u ln (DiracModel4.γ (chainPhotonVec k ρ)) i j p.1 p.2) n).trans
       ((norm_le_pi_norm (fun x : Option (Fin 4) × Fin 4 × Fin 4 =>
-        loopC k R ℓ u ln (γ (chainPhotonVec k x.1)) x.2.1 x.2.2 p.1 p.2) (ρ, i, j)).trans (hC₃ p hp))
+        loopC k R ℓ u ln (DiracModel4.γ (chainPhotonVec k x.1)) x.2.1 x.2.2 p.1 p.2) (ρ, i, j)).trans (hC₃ p hp))
   have hCm : ∀ (V : Matrix (Fin 4) (Fin 4) ℂ) (i j : Fin 4) (n : Fin 3), Measurable fun
       p : ℝ × ({j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ) =>
         loopC k R ℓ u ln V i j (shellV tt p.1) (extPlus hc u p.2) n := fun V i j n => by
@@ -448,7 +445,7 @@ theorem tendsto_uvBarShell_of_legs {k : Kin nf} {R : MomentumRouting Γ} {vT : F
     (fun ℓ => CtGraphs.cutJacMinus_eq_one_of_noCut _ hcut ℓ) ℓ 0 tt 0 hx hinj (mcdIdx Γ)
     (w := fun i a => blobWeight k R ℓ u vT K h0' b' i (extPlus hc u a))
     (r := fun _ a => loopR k R u ln (extPlus hc u a)) (E := fun φ _ => loopE k R ℓ u ln S (shellV tt φ))
-    (c := fun i φ a => loopC k R ℓ u ln (γ (chainPhotonVec k i.2)) (entryAt i.1 e c).1 (entryAt i.1 e c).2
+    (c := fun i φ a => loopC k R ℓ u ln (DiracModel4.γ (chainPhotonVec k i.2)) (entryAt i.1 e c).1 (entryAt i.1 e c).2
       (shellV tt φ) (extPlus hc u a)) (K := max 0 (max C₁ (max C₂ C₃))) (κ := 1)
     (fun φ η m _ => ?_) (fun i _ => (hint i.1).const_mul _) (fun j => ?_) (fun j => ?_) (fun i _ j => ?_)
     (le_max_left _ _) one_pos (fun i _ φ a ha j => ?_) (fun i _ φ a ha j j' => ?_)
@@ -459,8 +456,8 @@ theorem tendsto_uvBarShell_of_legs {k : Kin nf} {R : MomentumRouting Γ} {vT : F
       (hE'.comp continuous_snd))).measurable
   · exact ((continuous_apply j).comp ((continuous_loopE k R ℓ u ln S).comp
       ((continuous_shellV tt).comp continuous_fst))).measurable
-  · exact hCm (γ (chainPhotonVec k i.2)) (entryAt i.1 e c).1 (entryAt i.1 e c).2 j
-  · have hm : (shellV tt φ, extPlus hc u a) ∈ Metric.closedBall (0 : E2) (Real.sqrt tt) ×ˢ
+  · exact hCm (DiracModel4.γ (chainPhotonVec k i.2)) (entryAt i.1 e c).1 (entryAt i.1 e c).2 j
+  · have hm : (shellV tt φ, extPlus hc u a) ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 2))) (Real.sqrt tt) ×ˢ
         Metric.closedBall (0 : Fin Γ.g.loops → ℝ) B := ⟨hvb φ, hmem i a ha⟩
     refine ⟨?_, ?_, ?_⟩
     · exact ((norm_le_pi_norm _ j).trans (hC₁ _ hm)).trans
@@ -478,8 +475,6 @@ namespace DISFact.CtGraphs
 open DISFact.GE MeasureTheory Filter Topology
 
 variable {nf : ℕ}
-
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 /-- **[R.15a.3.E.h2y27g]** Three loops, `u` not on the target: the target legs carry one of the two other loops
 each, with coefficient `±1`. -/
@@ -610,7 +605,7 @@ theorem n1L_tendsto_uvBarShell (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVer
     (u : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops)
     (hu : ∀ e, ((catEarsVertexLeftFG f g).relabel σV σH).g.kind
       (((catEarsVertexLeftFG f g).relabel σV σH).g.vtx e) = .target → R.loopCoeff e u = 0) :
-    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ (lm : ℝ) (w : E2),
+    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ (lm : ℝ) (w : (EuclideanSpace ℝ (Fin 2))),
       (∀ n, loopX k R (withHard u b lm w) u ![σH 8, σH 4, σH 10] true n ≠ 0) →
       Function.Injective (loopX k R (withHard u b lm w) u ![σH 8, σH 4, σH 10] true) →
       ∀ᶠ tt in atTop,
@@ -697,7 +692,7 @@ theorem n1R_tendsto_uvBarShell (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVer
     (u : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops)
     (hu : ∀ e, ((catEarsVertexRightFG f g).relabel σV σH).g.kind
       (((catEarsVertexRightFG f g).relabel σV σH).g.vtx e) = .target → R.loopCoeff e u = 0) :
-    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ (lm : ℝ) (w : E2),
+    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ (lm : ℝ) (w : (EuclideanSpace ℝ (Fin 2))),
       (∀ n, loopX k R (withHard u b lm w) u ![σH 8, σH 6, σH 10] false n ≠ 0) →
       Function.Injective (loopX k R (withHard u b lm w) u ![σH 8, σH 6, σH 10] false) →
       ∀ᶠ tt in atTop,

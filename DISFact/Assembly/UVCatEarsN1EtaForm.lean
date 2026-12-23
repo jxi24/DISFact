@@ -16,8 +16,6 @@ open Chain
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.E.h2y24a]** Plus component of the line of `h` without the loop `u`. -/
 noncomputable def restPlus (R : MomentumRouting Γ) (q : LC) (u : Fin Γ.g.loops) (m : Fin Γ.g.loops → ℝ)
     (h : Fin Γ.g.nH) : ℝ :=
@@ -80,8 +78,8 @@ theorem lineDen_plusLoops (k : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomen
 
 /-- **[R.15a.3.E.h2y24c] A slashed line momentum** is affine in `m_u`. -/
 theorem slash_plusLoops (s a pm x : ℝ) (pT : EuclideanSpace ℝ (Fin 2)) :
-    γ (cvec ⟨s * x + a, pm, pT⟩) =
-      (x : ℂ) • ((s : ℂ) • γ (cvec ⟨1, 0, 0⟩)) + γ (cvec ⟨a, pm, pT⟩) := by
+    DiracModel4.γ (cvec ⟨s * x + a, pm, pT⟩) =
+      (x : ℂ) • ((s : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) + DiracModel4.γ (cvec ⟨a, pm, pT⟩) := by
   have h : cvec ⟨s * x + a, pm, pT⟩ = (x : ℂ) • ((s : ℂ) • cvec ⟨1, 0, 0⟩) + cvec ⟨a, pm, pT⟩ := by
     funext μ
     fin_cases μ <;> simp [cvec, LC.toMink] <;> ring
@@ -126,17 +124,17 @@ theorem vertex_eq_loopFun (k : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomen
     (hg : (R.loopCoeff g u : ℝ) * R.loopCoeff g u = 1) (K : ℂ) (V : Matrix (Fin 4) (Fin 4) ℂ)
     (i j : Fin 4) :
     ((K / (lineDen k R H η a * lineDen k R H η b * lineDen k R H η g)) •
-        vertexNum (γ (cvec ((Term.base k R).propMom a H.loops))) V
-          (γ (cvec ((Term.base k R).propMom b H.loops)))) i j =
+        vertexNum (DiracModel4.γ (cvec ((Term.base k R).propMom a H.loops))) V
+          (DiracModel4.γ (cvec ((Term.base k R).propMom b H.loops)))) i j =
       K * (i0Sign S : ℂ) * LF.loopFun
         (fun n => i0Sign S * (R.loopCoeff (![a, b, g] n) u * lineMinus R k.q ℓ (![a, b, g] n)))
         (fun n => R.loopCoeff (![a, b, g] n) u * restPlus R k.q u m (![a, b, g] n))
         (fun n => i0Sign S * ‖linePerp R k.q ℓ u v (![a, b, g] n)‖ ^ 2)
         (vertexCoeff
-          (γ (cvec ⟨restPlus R k.q u m a, lineMinus R k.q ℓ a, linePerp R k.q ℓ u v a⟩))
-          (((R.loopCoeff a u : ℝ) : ℂ) • γ (cvec ⟨1, 0, 0⟩)) V
-          (γ (cvec ⟨restPlus R k.q u m b, lineMinus R k.q ℓ b, linePerp R k.q ℓ u v b⟩))
-          (((R.loopCoeff b u : ℝ) : ℂ) • γ (cvec ⟨1, 0, 0⟩)) i j) η (m u) := by
+          (DiracModel4.γ (cvec ⟨restPlus R k.q u m a, lineMinus R k.q ℓ a, linePerp R k.q ℓ u v a⟩))
+          (((R.loopCoeff a u : ℝ) : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) V
+          (DiracModel4.γ (cvec ⟨restPlus R k.q u m b, lineMinus R k.q ℓ b, linePerp R k.q ℓ u v b⟩))
+          (((R.loopCoeff b u : ℝ) : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) i j) η (m u) := by
   rw [lineDen_plusLoops k R ℓ u v m a H hL hl η ha, lineDen_plusLoops k R ℓ u v m b H hL hl η hb,
     lineDen_plusLoops k R ℓ u v m g H hL hl η hg, sa, sb, sg, hL, propMom_plusLoops,
     propMom_plusLoops, slash_plusLoops, slash_plusLoops, Matrix.smul_apply, vertexNum_eq_eval,
