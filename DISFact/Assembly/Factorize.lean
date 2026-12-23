@@ -1138,8 +1138,8 @@ theorem tendsto_sum_notKeep_remainderUVValueD_two_catEars (hξ : th.gaugeParam =
 /-- **[R.15a.3.E.h2] The order-two case of [R.15a.3.E]** ((A-pw), project lead 2026-12-21, B67;
 restated from the limit `0`): for the hypotheses of [R.15a] and all large `Q`, the values
 [R.15a.d1] summed over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to a
-power-suppressed limit `L Q` (the finite part `2ξC_F T₀'(0)`-type of the cat's-ears UV subgraphs,
-B67 progress 5/6); the poles cancel per UV subgraph (h2l). These are the four-leg cat's-ears family
+power-suppressed limit `L Q` (`−C_F · 3!8! · c_i(Q) Σ_{f,g} V_{fg}^{F1}(Q)`, `c_{F1} = 1`,
+`c_{F2} = f2Ratio`; [R.15a.3.E.h2n]); the poles cancel per UV subgraph (h2l). These are the four-leg cat's-ears family
 [G.45] with a current vertex loop (ordinary graphs) or a `ctCurrent` insertion (counterterm graphs).
 (Q-TLEG, 2026-12-22: the graphs with a target-leg self-energy or `ctQuark` are no longer DIS
 graphs.) **Proof:** `L Q := Σ_{f,g} c f g Q · V_{fg}(Q)`

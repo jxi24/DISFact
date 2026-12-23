@@ -289,8 +289,6 @@ import DISFact.Assembly.UVCatEarsSplitR2Label
 import DISFact.Assembly.UVCatEarsSplitR2MC
 import DISFact.Assembly.UVCatEarsN1TargetMeas
 import DISFact.Assembly.UVCatEarsN1TargetRouting
-import DISFact.Assembly.Archive.UVCatEarsN1TargetMeasPlus
-import DISFact.Assembly.Archive.UVCatEarsN1TargetRoutingPlus
 import DISFact.Assembly.UVCatEarsSplitR2Meas
 import DISFact.Assembly.UVCatEarsSplitR2Poly
 import DISFact.Assembly.UVCatEarsSplitR2Relabel

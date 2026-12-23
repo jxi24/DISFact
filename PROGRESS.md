@@ -27,188 +27,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 
 | ID | Lean name | File | Kind | Status | Notes |
 |---|---|---|---|---|---|
-| R.15a.3.E.h2i8 | `DISFact.routing_catEarsCtQuarkLeftFG` | `DISFact/Assembly/Archive/UVCancelCatEarsCtValueQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2i8 | `DISFact.routing_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/Archive/UVCancelCatEarsCtValueQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2i8 | `DISFact.routing_catEarsCtQuarkRightFG` | `DISFact/Assembly/Archive/UVCancelCatEarsCtValueQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2i8 | `DISFact.routing_catEarsCtQuarkRight'FG` | `DISFact/Assembly/Archive/UVCancelCatEarsCtValueQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2i10 | `DISFact.evalD_disExpr_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/Archive/UVCancelCatEarsCtValueQTLEG.lean` | theorem | proved | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeft'FG` |
-| R.15a.3.E.h2i10 | `DISFact.evalD_disExpr_catEarsCtQuarkLeftFG` | `DISFact/Assembly/Archive/UVCancelCatEarsCtValueQTLEG.lean` | theorem | proved | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeftFG` |
-| R.15a.3.E.h2i10 | `DISFact.evalD_disExpr_catEarsCtQuarkRight'FG` | `DISFact/Assembly/Archive/UVCancelCatEarsCtValueQTLEG.lean` | theorem | proved | `evalD = δ₂ · T_G` for `catEarsCtQuarkRight'FG` |
-| R.15a.3.E.h2i10 | `DISFact.evalD_disExpr_catEarsCtQuarkRightFG` | `DISFact/Assembly/Archive/UVCancelCatEarsCtValueQTLEG.lean` | theorem | proved | `evalD = δ₂ · T_G` for `catEarsCtQuarkRightFG` |
-| R.15a.3.E.h2g6 | `DISFact.catEarsCtQuarkLeft_mem_disGraphs` | `DISFact/Assembly/Archive/UVCancelCatEarsQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2g8b | `DISFact.catEarsCtQuarkLeft'_mem_disGraphs` | `DISFact/Assembly/Archive/UVCancelCatEarsQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2g9b | `DISFact.catEarsCtQuarkRight_mem_disGraphs` | `DISFact/Assembly/Archive/UVCancelCatEarsQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2g10b | `DISFact.catEarsCtQuarkRight'_mem_disGraphs` | `DISFact/Assembly/Archive/UVCancelCatEarsQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2g12 | `DISFact.catEarsCtQuarkRightCut_mem_disGraphs` | `DISFact/Assembly/Archive/UVCancelCatEarsQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w65 | `DISFact.CtGraphs.vertexMom_eight_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintChainQTLEG.lean` | theorem | proved | Conservation at the `ctQuark` vertex of `catEarsCtQuarkLeft'FG` |
-| R.15a.3.E.h2w65 | `DISFact.CtGraphs.vertexMom_eight_catEarsCtQuarkRight'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintChainQTLEG.lean` | theorem | proved | Conservation at the `ctQuark` vertex of `catEarsCtQuarkRight'FG` |
-| R.15a.3.E.h2w63 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_propFree` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintChainQTLEG.lean` | theorem | proved | Propagator-free form for `catEarsCtQuarkLeftFG` |
-| R.15a.3.E.h2w63 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_propFree` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintChainQTLEG.lean` | theorem | proved | Propagator-free form for `catEarsCtQuarkLeft'FG` |
-| R.15a.3.E.h2w63 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_propFree` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintChainQTLEG.lean` | theorem | proved | Propagator-free form for `catEarsCtQuarkRightFG` |
-| R.15a.3.E.h2w63 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_propFree` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintChainQTLEG.lean` | theorem | proved | Propagator-free form for `catEarsCtQuarkRight'FG` |
-| R.15a.3.E.h2w78 | `DISFact.CtGraphs.legRouting_catEarsCtQuarkLeftFG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w79 | `DISFact.CtGraphs.hint_catEarsCtQuarkLeftFG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `hint` for `catEarsCtQuarkLeftFG` |
-| R.15a.3.E.h2w80 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeftFG_eta''` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkLeftFG` without `hint` |
-| R.15a.3.E.h2w80 | `DISFact.CtGraphs.treeValue_catEarsCtQuarkLeftFG_F1''` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `F1` tree value of `catEarsCtQuarkLeftFG` without `hint` |
-| R.15a.3.E.h2w78 | `DISFact.CtGraphs.legRouting_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w79 | `DISFact.CtGraphs.hint_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `hint` for `catEarsCtQuarkLeft'FG` |
-| R.15a.3.E.h2w80 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeft'FG_eta''` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkLeft'FG` without `hint` |
-| R.15a.3.E.h2w80 | `DISFact.CtGraphs.treeValue_catEarsCtQuarkLeft'FG_F1''` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `F1` tree value of `catEarsCtQuarkLeft'FG` without `hint` |
-| R.15a.3.E.h2w78 | `DISFact.CtGraphs.legRouting_catEarsCtQuarkRightFG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w79 | `DISFact.CtGraphs.hint_catEarsCtQuarkRightFG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `hint` for `catEarsCtQuarkRightFG` |
-| R.15a.3.E.h2w80 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRightFG_eta''` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkRightFG` without `hint` |
-| R.15a.3.E.h2w80 | `DISFact.CtGraphs.treeValue_catEarsCtQuarkRightFG_F1''` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `F1` tree value of `catEarsCtQuarkRightFG` without `hint` |
-| R.15a.3.E.h2w78 | `DISFact.CtGraphs.legRouting_catEarsCtQuarkRight'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w79 | `DISFact.CtGraphs.hint_catEarsCtQuarkRight'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `hint` for `catEarsCtQuarkRight'FG` |
-| R.15a.3.E.h2w80 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRight'FG_eta''` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkRight'FG` without `hint` |
-| R.15a.3.E.h2w80 | `DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1''` | `DISFact/Assembly/Archive/UVCatEarsCtFGHintFinQTLEG.lean` | theorem | proved | `F1` tree value of `catEarsCtQuarkRight'FG` without `hint` |
-| R.15a.3.E.h2w39 | `DISFact.CtGraphs.ae_dot_lineMom_ne_zero` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | The squared momentum of a line linear in `(ℓ⁺, m, ℓ_T)` |
-| R.15a.3.E.h2w41 | `DISFact.CtGraphs.dot_hardMap_of_nil` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `hsm` and `hnull` without cut lines |
-| R.15a.3.E.h2w42 | `DISFact.CtGraphs.sqD_base_re` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w43 | `DISFact.CtGraphs.cutReps_catEarsCtQuarkLeftFG` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w43 | `DISFact.CtGraphs.exists_loopCoeff_ne_zero_catEarsCtQuarkLeftFG` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w44 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeftFG_eta'` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkLeftFG` with the measure of `disExpr` |
-| R.15a.3.E.h2w43 | `DISFact.CtGraphs.cutReps_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w43 | `DISFact.CtGraphs.exists_loopCoeff_ne_zero_catEarsCtQuarkLeft'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w44 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeft'FG_eta'` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkLeft'FG` with the measure of `disExpr` |
-| R.15a.3.E.h2w43 | `DISFact.CtGraphs.cutReps_catEarsCtQuarkRightFG` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w43 | `DISFact.CtGraphs.exists_loopCoeff_ne_zero_catEarsCtQuarkRightFG` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w44 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRightFG_eta'` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkRightFG` with the measure of `disExpr` |
-| R.15a.3.E.h2w43 | `DISFact.CtGraphs.cutReps_catEarsCtQuarkRight'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w43 | `DISFact.CtGraphs.exists_loopCoeff_ne_zero_catEarsCtQuarkRight'FG` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w44 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRight'FG_eta'` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkRight'FG` with the measure of `disExpr` |
-| R.15a.3.E.h2w6d' | `DISFact.CtGraphs.treeValue_catEarsCtQuarkLeftFG_F1'` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `F1` tree value of `catEarsCtQuarkLeftFG` at `ε`, measure of `disExpr` |
-| R.15a.3.E.h2w7d' | `DISFact.CtGraphs.treeValue_catEarsCtQuarkLeft'FG_F1'` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `F1` tree value of `catEarsCtQuarkLeft'FG` at `ε`, measure of `disExpr` |
-| R.15a.3.E.h2w8d' | `DISFact.CtGraphs.treeValue_catEarsCtQuarkRightFG_F1'` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `F1` tree value of `catEarsCtQuarkRightFG` at `ε`, measure of `disExpr` |
-| R.15a.3.E.h2w9d' | `DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1'` | `DISFact/Assembly/Archive/UVCatEarsCtFGNullQTLEG.lean` | theorem | proved | `F1` tree value of `catEarsCtQuarkRight'FG` at `ε`, measure of `disExpr` |
-| R.15a.3.E.h2w34 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_eta_base` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `η`-scaling for `catEarsCtQuarkLeftFG` |
-| R.15a.3.E.h2w34 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eta_base` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `η`-scaling for `catEarsCtQuarkLeft'FG` |
-| R.15a.3.E.h2w34 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eta_base` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `η`-scaling for `catEarsCtQuarkRightFG` |
-| R.15a.3.E.h2w34 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eta_base` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `η`-scaling for `catEarsCtQuarkRight'FG` |
-| R.15a.3.E.h2w35 | `DISFact.CtGraphs.sqD_lsq_zero_re` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2w36 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_eta` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkLeftFG`, any labelling |
-| R.15a.3.E.h2w36 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eta` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkLeft'FG`, any labelling |
-| R.15a.3.E.h2w36 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eta` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkRightFG`, any labelling |
-| R.15a.3.E.h2w36 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eta` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkRight'FG`, any labelling |
-| R.15a.3.E.h2w37 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeftFG_eta` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkLeftFG` up to measurability and integrability |
-| R.15a.3.E.h2w37 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeft'FG_eta` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkLeft'FG` up to measurability and integrability |
-| R.15a.3.E.h2w37 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRightFG_eta` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkRightFG` up to measurability and integrability |
-| R.15a.3.E.h2w37 | `DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRight'FG_eta` | `DISFact/Assembly/Archive/UVCatEarsCtFGScaleQTLEG.lean` | theorem | proved | `hex0` for `catEarsCtQuarkRight'FG` up to measurability and integrability |
-| R.15a.3.E.h2s12a | `DISFact.catEarsCtRep_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsCtRegroupQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2s12b | `DISFact.labellings_catEarsCtRep_subset` | `DISFact/Assembly/Archive/UVCatEarsCtRegroupQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2s12d | `DISFact.sum_evalD_catEarsCt_eq_sum_labellings` | `DISFact/Assembly/Archive/UVCatEarsCtRegroupQTLEG.lean` | theorem | proved | Regrouping of the dim-reg values of the counterterm cat's ears |
-| R.15a.3.E.h2s12 | `DISFact.sum_catEarsCt_eq_sum_labellings` | `DISFact/Assembly/Archive/UVCatEarsCtRegroupQTLEG.lean` | theorem | proved | Regrouping the counterterm cat's ears by labelling class |
-| R.15a.3.E.h2s8a | `DISFact.evalD_disExpr_catEarsCtQuarkLeftCut_relabel_eq` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeftCut`, given the pre-integrand transport |
-| R.15a.3.E.h2s8b | `DISFact.evalD_disExpr_catEarsCtQuarkLeft'Cut_relabel_eq` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeft'Cut`, given the pre-integrand transport |
-| R.15a.3.E.h2s8c | `DISFact.evalD_disExpr_catEarsCtQuarkRightCut_relabel_eq` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | Relabelling invariance of the dim-reg value of `catEarsCtQuarkRightCut`, given the pre-integrand transport |
-| R.15a.3.E.h2s8d | `DISFact.evalD_disExpr_catEarsCtQuarkRight'Cut_relabel_eq` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | Relabelling invariance of the dim-reg value of `catEarsCtQuarkRight'Cut`, given the pre-integrand transport |
-| R.15a.3.E.h2s9c | `DISFact.evalD_disExpr_catEarsCtQuarkLeftFG_relabel_eq` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeftFG` |
-| R.15a.3.E.h2s9d | `DISFact.evalD_disExpr_catEarsCtQuarkLeft'FG_relabel_eq` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeft'FG` |
-| R.15a.3.E.h2s9e | `DISFact.evalD_disExpr_catEarsCtQuarkRightFG_relabel_eq` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | Relabelling invariance of the dim-reg value of `catEarsCtQuarkRightFG` |
-| R.15a.3.E.h2s9f | `DISFact.evalD_disExpr_catEarsCtQuarkRight'FG_relabel_eq` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | Relabelling invariance of the dim-reg value of `catEarsCtQuarkRight'FG` |
-| R.15a.3.E.h2s10d | `DISFact.evalD_disExpr_catEarsCtQuarkLeft'FG_labellings` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtQuarkLeft'FG` |
-| R.15a.3.E.h2s10c | `DISFact.evalD_disExpr_catEarsCtQuarkLeftFG_labellings` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtQuarkLeftFG` |
-| R.15a.3.E.h2s10f | `DISFact.evalD_disExpr_catEarsCtQuarkRight'FG_labellings` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtQuarkRight'FG` |
-| R.15a.3.E.h2s10e | `DISFact.evalD_disExpr_catEarsCtQuarkRightFG_labellings` | `DISFact/Assembly/Archive/UVCatEarsCutRelabelQTLEG.lean` | theorem | proved | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtQuarkRightFG` |
-| R.15a.3.E.h2y13ax | `DISFact.CtGraphs.aestronglyMeasurable_targetFactor_base` | `DISFact/Assembly/Archive/UVCatEarsN1TargetMeasPlus.lean` | theorem | proved | Measurability of the target factor of a base term |
-| R.15a.3.E.h2y13ay | `DISFact.CtGraphs.hardMap_base_of_noCut` | `DISFact/Assembly/Archive/UVCatEarsN1TargetMeasPlus.lean` | theorem | proved |  |
-| R.15a.3.E.h2y13az | `DISFact.CtGraphs.aestronglyMeasurable_targetFactor_withHard` | `DISFact/Assembly/Archive/UVCatEarsN1TargetMeasPlus.lean` | theorem | proved | The hypothesis `hT` of [R.15a.3.E.h2y13au] at N1 |
-| R.15a.3.E.h2y13ba | `DISFact.CtGraphs.ae_withHard_plus_ne` | `DISFact/Assembly/Archive/UVCatEarsN1TargetMeasPlus.lean` | theorem | proved |  |
-| R.15a.3.E.h2y13ba | `DISFact.CtGraphs.ae_tgtPlusOK` | `DISFact/Assembly/Archive/UVCatEarsN1TargetMeasPlus.lean` | theorem | proved | Almost every outer point is off the support boundary |
-| R.15a.3.E.h2y13bb | `DISFact.CtGraphs.ae_tgtPlusOK_relabel_of_legs` | `DISFact/Assembly/Archive/UVCatEarsN1TargetRoutingPlus.lean` | theorem | proved |  |
-| R.15a.3.E.h2y13be | `DISFact.CtGraphs.aestronglyMeasurable_mcdCoeff_withHard` | `DISFact/Assembly/Archive/UVCatEarsN1TargetRoutingPlus.lean` | theorem | proved | The split coefficients [R.15a.3.E.h2y13am] along the hard shell |
-| R.15a.3.E.h2y13bd | `DISFact.CtGraphs.n1L_ae_tgtPlusOK` | `DISFact/Assembly/Archive/UVCatEarsN1TargetRoutingPlus.lean` | theorem | proved | Almost every outer point of an N1 term is off the support boundary |
-| R.15a.3.E.h2y13bf | `DISFact.CtGraphs.n1L_ae_aestronglyMeasurable_mcdCoeff` | `DISFact/Assembly/Archive/UVCatEarsN1TargetRoutingPlus.lean` | theorem | proved | Measurability of the N1 split coefficients along the hard shell |
-| R.15a.3.E.h2y13bd | `DISFact.CtGraphs.n1R_ae_tgtPlusOK` | `DISFact/Assembly/Archive/UVCatEarsN1TargetRoutingPlus.lean` | theorem | proved | Almost every outer point of an N1 term is off the support boundary |
-| R.15a.3.E.h2y13bf | `DISFact.CtGraphs.n1R_ae_aestronglyMeasurable_mcdCoeff` | `DISFact/Assembly/Archive/UVCatEarsN1TargetRoutingPlus.lean` | theorem | proved | Measurability of the N1 split coefficients along the hard shell |
-| R.15a.3.E.h2j3b | `DISFact.catEarsSelfEnergyLeftFG_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsOrdinaryQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2j4b | `DISFact.catEarsSelfEnergyLeftCut_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsOrdinaryQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2j5b | `DISFact.catEarsSelfEnergyLeft'FG_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsOrdinaryQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2j6b | `DISFact.catEarsSelfEnergyLeft'Cut_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsOrdinaryQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2j9b | `DISFact.catEarsSelfEnergyRightFG_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsOrdinaryQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2j10b | `DISFact.catEarsSelfEnergyRightCut_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsOrdinaryQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2j11b | `DISFact.catEarsSelfEnergyRight'FG_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsOrdinaryQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2j12b | `DISFact.catEarsSelfEnergyRight'Cut_mem_disGraphs` | `DISFact/Assembly/Archive/UVCatEarsOrdinaryQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2s12e | `DISFact.sum_evalD_catEarsCt_eq_sum_labellings_diag` | `DISFact/Assembly/Archive/UVCatEarsRelabelCutQTLEG.lean` | theorem | proved | Regrouping of the counterterm cat's ears with diagonal `RelabelPre` only |
-| R.15a.3.E.h2x10a | `DISFact.CtGraphs.ql_coeff` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10b | `DISFact.CtGraphs.qlE` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | abbrev | def |  |
-| R.15a.3.E.h2x10b | `DISFact.CtGraphs.qlLoops` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10c | `DISFact.CtGraphs.routingQLtoTree` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x10d | `DISFact.CtGraphs.zlin_cast` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10d | `DISFact.CtGraphs.qlLoop` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | abbrev | def |  |
-| R.15a.3.E.h2x10d | `DISFact.CtGraphs.vertexMom_ql` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10d | `DISFact.CtGraphs.propMom_ql` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10e | `DISFact.CtGraphs.qlExt` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x10e | `DISFact.CtGraphs.qlRes` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x10e | `DISFact.CtGraphs.qlEquiv` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x10f | `DISFact.CtGraphs.tgtSpinOnly_qlExt` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10g | `DISFact.CtGraphs.chainMatMD_ql_084` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10h | `DISFact.CtGraphs.chainMatMD_ql_26` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10i | `DISFact.CtGraphs.colorFactorD_ql` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10i | `DISFact.CtGraphs.colorFactorD_tree_ql` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10j | `DISFact.CtGraphs.targetFactor_ql` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10k | `DISFact.CtGraphs.ql_label_sum` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10l | `DISFact.CtGraphs.multiChainAmpD_ql` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x10 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_eq_tree` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLQTLEG.lean` | theorem | proved | S9 T3 for QL |
-| R.15a.3.E.h2x11a | `DISFact.CtGraphs.qlp_coeff` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11b | `DISFact.CtGraphs.qlpE` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | abbrev | def |  |
-| R.15a.3.E.h2x11b | `DISFact.CtGraphs.qlpLoops` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11c | `DISFact.CtGraphs.routingQLptoTree` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x11d | `DISFact.CtGraphs.qlpLoop` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | abbrev | def |  |
-| R.15a.3.E.h2x11d | `DISFact.CtGraphs.vertexMom_qlp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11d | `DISFact.CtGraphs.propMom_qlp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11e | `DISFact.CtGraphs.qlpExt` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x11e | `DISFact.CtGraphs.qlpRes` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x11e | `DISFact.CtGraphs.qlpEquiv` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x11f | `DISFact.CtGraphs.tgtSpinOnly_qlpExt` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11g | `DISFact.CtGraphs.chainMatMD_qlp_048` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11h | `DISFact.CtGraphs.chainMatMD_qlp_26` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11i | `DISFact.CtGraphs.colorFactorD_qlp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11i | `DISFact.CtGraphs.colorFactorD_tree_qlp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11j | `DISFact.CtGraphs.targetFactor_qlp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11k | `DISFact.CtGraphs.qlp_label_sum` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11l | `DISFact.CtGraphs.multiChainAmpD_qlp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x11 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eq_tree` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQLpQTLEG.lean` | theorem | proved | S9 T3 for QL' |
-| R.15a.3.E.h2x12a | `DISFact.CtGraphs.qr_coeff` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12b | `DISFact.CtGraphs.qrE` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | abbrev | def |  |
-| R.15a.3.E.h2x12b | `DISFact.CtGraphs.qrLoops` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12c | `DISFact.CtGraphs.routingQRtoTree` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x12d | `DISFact.CtGraphs.qrLoop` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | abbrev | def |  |
-| R.15a.3.E.h2x12d | `DISFact.CtGraphs.vertexMom_qr` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12d | `DISFact.CtGraphs.propMom_qr` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12e | `DISFact.CtGraphs.qrExt` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x12e | `DISFact.CtGraphs.qrRes` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x12e | `DISFact.CtGraphs.qrEquiv` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x12f | `DISFact.CtGraphs.tgtSpinOnly_qrExt` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12g | `DISFact.CtGraphs.chainMatMD_qr_286` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12h | `DISFact.CtGraphs.chainMatMD_qr_04` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12i | `DISFact.CtGraphs.colorFactorD_qr` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12i | `DISFact.CtGraphs.colorFactorD_tree_qr` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12j | `DISFact.CtGraphs.targetFactor_qr` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12l | `DISFact.CtGraphs.multiChainAmpD_qr` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x12 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eq_tree` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRQTLEG.lean` | theorem | proved | S9 T3 for QR |
-| R.15a.3.E.h2x13a | `DISFact.CtGraphs.qrp_coeff` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13b | `DISFact.CtGraphs.qrpE` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | abbrev | def |  |
-| R.15a.3.E.h2x13b | `DISFact.CtGraphs.qrpLoops` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13c | `DISFact.CtGraphs.routingQRptoTree` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x13d | `DISFact.CtGraphs.qrpLoop` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | abbrev | def |  |
-| R.15a.3.E.h2x13d | `DISFact.CtGraphs.vertexMom_qrp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13d | `DISFact.CtGraphs.propMom_qrp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13e | `DISFact.CtGraphs.qrpExt` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x13e | `DISFact.CtGraphs.qrpRes` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x13e | `DISFact.CtGraphs.qrpEquiv` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | def | def |  |
-| R.15a.3.E.h2x13f | `DISFact.CtGraphs.tgtSpinOnly_qrpExt` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13g | `DISFact.CtGraphs.chainMatMD_qrp_268` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13h | `DISFact.CtGraphs.chainMatMD_qrp_04` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13i | `DISFact.CtGraphs.colorFactorD_qrp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13i | `DISFact.CtGraphs.colorFactorD_tree_qrp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13j | `DISFact.CtGraphs.targetFactor_qrp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13l | `DISFact.CtGraphs.multiChainAmpD_qrp` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved |  |
-| R.15a.3.E.h2x13 | `DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eq_tree` | `DISFact/Assembly/Archive/UVCatEarsTreeTransportQRpQTLEG.lean` | theorem | proved | S9 T3 for QR' |
-| R.15a.3.p3.h4u | `DISFact.selfEnergyLeft_mem_disGraphs` | `DISFact/Assembly/Archive/UVSkeletonQTLEG.lean` | theorem | proved |  |
-| R.15a.3.p3.h4y | `DISFact.selfEnergyRight_mem_disGraphs` | `DISFact/Assembly/Archive/UVSkeletonQTLEG.lean` | theorem | proved |  |
-| R.15a.3.p3.h4z6 | `DISFact.antiSelfEnergyLeft_mem_disGraphs` | `DISFact/Assembly/Archive/UVSkeletonQTLEG.lean` | theorem | proved |  |
-| R.15a.3.p3.h4z8 | `DISFact.antiSelfEnergyRight_mem_disGraphs` | `DISFact/Assembly/Archive/UVSkeletonQTLEG.lean` | theorem | proved |  |
 | P4.h1 | `DISFact.bornCutFraction_lt_bjorken` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
 | P4.h2 | `DISFact.partonicDISSum_tree_eq_delta` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
 | P4.h3 | `DISFact.coeff_tree_eq_delta` | `DISFact/Assembly/AssemblyBorn.lean` | theorem | proved |  |
@@ -1188,6 +1006,94 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.w.h37 | `DISFact.OrderOne.colorFactorD_wilson_eq` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
 | P4.h8.w.h38 | `DISFact.OrderOne.vertexColorFactor_wilson_op` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
 | P4.h8.w.h39 | `DISFact.OrderOne.sum_wilson` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h10.a.c0 | `DISFact.OrderTwo.legVertexOK_of_inner` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.c1 | `DISFact.OrderTwo.isTargetLegCorrection_one` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.c2 | `DISFact.OrderTwo.isTargetLegCorrection_pair` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.c3 | `DISFact.OrderTwo.false_of_tadpole` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved | No tadpoles in a region graph |
+| P4.h10.a.c4 | `DISFact.OrderTwo.not_gluonic_of_region` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved | No three-gluon or ghost vertex |
+| P4.h10.a.c5 | `DISFact.OrderTwo.orderTwo_vertices` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved | Vertices of the order-two DIS graphs with a region |
+| P4.h10.a.c6a | `DISFact.OrderTwo.skelPrev_eq` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.c6b | `DISFact.OrderTwo.skelPrev_eq_zero` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.c6 | `DISFact.OrderTwo.exists_hasSkel` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved | Skeleton of a graph |
+| P4.h10.a.c7 | `DISFact.OrderTwo.HasSkel.line` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.c8 | `DISFact.OrderTwo.skel_local` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.c9 | `DISFact.OrderTwo.skelOK_of_region` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved | The skeleton of a DIS graph with a region |
+| P4.h10.a.c10 | `DISFact.OrderTwo.fin4_ext` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.c11 | `DISFact.OrderTwo.flav_eq` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved |  |
+| P4.h10.a.1 | `DISFact.OrderTwo.mem_labellings_of_region_qqg` | `DISFact/Assembly/OrderTwoClassify.lean` | theorem | proved | Classification without counterterms |
+| P4.h10.a.s1a | `DISFact.OrderTwo.SkelDIS` | `DISFact/Assembly/OrderTwoMembers.lean` | abbrev | def |  |
+| P4.h10.a.s1b | `DISFact.OrderTwo.skelDIS_shape` | `DISFact/Assembly/OrderTwoMembers.lean` | theorem | proved |  |
+| P4.h10.a.s1 | `DISFact.OrderTwo.isDIS_of_hasSkel` | `DISFact/Assembly/OrderTwoMembers.lean` | theorem | proved |  |
+| P4.h10.a.s2 | `DISFact.OrderTwo.OrderTwoShape.graph_mem_disGraphs` | `DISFact/Assembly/OrderTwoMembers.lean` | theorem | proved |  |
+| P4.h10.a.d11 | `DISFact.OrderTwo.ctStruck` | `DISFact/Assembly/OrderTwoRegions.lean` | def | def |  |
+| P4.h10.a.c12 | `DISFact.OrderTwo.ctStruck_wf` | `DISFact/Assembly/OrderTwoRegions.lean` | theorem | proved |  |
+| P4.h10.a.2 | `DISFact.OrderTwo.mem_labellings_ctStruck` | `DISFact/Assembly/OrderTwoRegions.lean` | theorem | proved | Classification of the `ctQuark` graphs |
+| P4.h10.a.d12 | `DISFact.OrderTwo.OrderTwoShape.contents` | `DISFact/Assembly/OrderTwoRegions.lean` | def | def |  |
+| P4.h10.a.d12a | `DISFact.OrderTwo.contentSet` | `DISFact/Assembly/OrderTwoRegions.lean` | abbrev | def |  |
+| P4.h10.a.d13 | `DISFact.OrderTwo.ContentOK` | `DISFact/Assembly/OrderTwoRegions.lean` | abbrev | def |  |
+| P4.h10.a.c13 | `DISFact.OrderTwo.mem_contents_of_contentOK` | `DISFact/Assembly/OrderTwoRegions.lean` | theorem | proved |  |
+| P4.h10.a.c14 | `DISFact.OrderTwo.OrderTwoShape.mem_all` | `DISFact/Assembly/OrderTwoRegions.lean` | theorem | proved |  |
+| P4.h10.a.3 | `DISFact.OrderTwo.region_content` | `DISFact/Assembly/OrderTwoRegions.lean` | theorem | proved | Regions of the shapes |
+| P4.h10.a | `DISFact.OrderTwo.orderTwo_classification` | `DISFact/Assembly/OrderTwoRegions.lean` | theorem | proved | Classification of the order-two DIS graphs with a region |
+| P4.h10.b.2a | `DISFact.OrderTwo.walkQuark_mem` | `DISFact/Assembly/OrderTwoScope.lean` | theorem | proved |  |
+| P4.h10.b.2 | `DISFact.OrderTwo.evalD_eq_zero_of_offChain` | `DISFact/Assembly/OrderTwoScope.lean` | theorem | proved | Off-chain vertices |
+| P4.h10.b.3 | `DISFact.OrderTwo.evalD_eq_zero_of_skel` | `DISFact/Assembly/OrderTwoScope.lean` | theorem | proved | Skeleton form of [P4.h10.b.2] |
+| P4.h10.b.4 | `DISFact.OrderTwo.evalD_tadpole` | `DISFact/Assembly/OrderTwoScope.lean` | theorem | proved | Quark tadpoles vanish |
+| P4.h10.b.5 | `DISFact.OrderTwo.evalD_gluonTarget` | `DISFact/Assembly/OrderTwoScope.lean` | theorem | proved | Gluon-target graphs are outside the evaluator's scope |
+| P4.h10.a.d14 | `DISFact.OrderTwo.OrderTwoShape.live` | `DISFact/Assembly/OrderTwoScope.lean` | def | def |  |
+| P4.h10 | `DISFact.OrderTwo.sum_regionTerm_two_eq_zero_or` | `DISFact/Assembly/OrderTwoScope.lean` | theorem | proved | Region sums of the order-two DIS graphs |
+| P4.h10.a.m0 | `DISFact.OrderTwo.map_field_eq` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m0a | `DISFact.OrderTwo.exists_halfEdge` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m0b | `DISFact.OrderTwo.field_mem` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m0c | `DISFact.OrderTwo.halfEdge_unique` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m1 | `DISFact.OrderTwo.mem_labellings_of_match` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.d1 | `DISFact.OrderTwo.skelKind` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d2 | `DISFact.OrderTwo.skelPrev` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d3 | `DISFact.OrderTwo.HasSkel` | `DISFact/Assembly/OrderTwoSkeleton.lean` | structure | def | Skeleton of a graph |
+| P4.h10.a.m2 | `DISFact.OrderTwo.skel_sig` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m3 | `DISFact.OrderTwo.skelKind_succ_ne` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m4 | `DISFact.OrderTwo.mem_labellings_of_hasSkel` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m5 | `DISFact.OrderTwo.swapNext` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.m6 | `DISFact.OrderTwo.skelPrev_swapNext` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m7 | `DISFact.OrderTwo.HasSkel.swap` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.d4a | `DISFact.OrderTwo.repVtx` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d4b | `DISFact.OrderTwo.repField` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d4 | `DISFact.OrderTwo.repGraph` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d4c | `DISFact.OrderTwo.repVtxW` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d4d | `DISFact.OrderTwo.repFieldW` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d4e | `DISFact.OrderTwo.repGraphW` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d5 | `DISFact.OrderTwo.OrderTwoShape` | `DISFact/Assembly/OrderTwoSkeleton.lean` | inductive | def | Shapes of the order-two DIS graphs with two `qqg` vertices and a region |
+| P4.h10.a.d5a | `DISFact.OrderTwo.OrderTwoShape.all` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d6 | `DISFact.OrderTwo.OrderTwoShape.graph` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d6a | `DISFact.OrderTwo.OrderTwoShape.flav` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d7 | `DISFact.OrderTwo.OrderTwoShape.next` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d7a | `DISFact.OrderTwo.OrderTwoShape.joined` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.d7b | `DISFact.OrderTwo.OrderTwoShape.sides` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.m8 | `DISFact.OrderTwo.connected_of_rank` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m9 | `DISFact.OrderTwo.repGraph_wf` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m10 | `DISFact.OrderTwo.repQ` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.m11 | `DISFact.OrderTwo.eq_repQ` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m12 | `DISFact.OrderTwo.eq_repQ_not` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m13 | `DISFact.OrderTwo.eq_repG` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m14 | `DISFact.OrderTwo.repGraph_hasSkel` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m15 | `DISFact.OrderTwo.repGraphW_wf` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m16a | `DISFact.OrderTwo.repQW` | `DISFact/Assembly/OrderTwoSkeleton.lean` | def | def |  |
+| P4.h10.a.m16b | `DISFact.OrderTwo.eq_repQW` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m16c | `DISFact.OrderTwo.eq_repGW` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m16 | `DISFact.OrderTwo.repGraphW_hasSkel` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.m17 | `DISFact.OrderTwo.OrderTwoShape.graph_spec` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.a.d8 | `DISFact.OrderTwo.SkelLine` | `DISFact/Assembly/OrderTwoSkeleton.lean` | abbrev | def |  |
+| P4.h10.a.d8a | `DISFact.OrderTwo.skelSide` | `DISFact/Assembly/OrderTwoSkeleton.lean` | abbrev | def |  |
+| P4.h10.a.d9 | `DISFact.OrderTwo.SkelOK` | `DISFact/Assembly/OrderTwoSkeleton.lean` | abbrev | def | Consequences of `IsDIS` and of a region for a skeleton |
+| P4.h10.a.d10 | `DISFact.OrderTwo.IsShape` | `DISFact/Assembly/OrderTwoSkeleton.lean` | abbrev | def |  |
+| P4.h10.a.d9a | `DISFact.OrderTwo.decSkelOK` | `DISFact/Assembly/OrderTwoSkeleton.lean` | instance | def |  |
+| P4.h10.a.d10a | `DISFact.OrderTwo.decIsShape` | `DISFact/Assembly/OrderTwoSkeleton.lean` | instance | def |  |
+| P4.h10.a.m18 | `DISFact.OrderTwo.isShape_of_skelOK` | `DISFact/Assembly/OrderTwoSkeleton.lean` | theorem | proved |  |
+| P4.h10.b.1a | `DISFact.OrderTwo.routing_trivalent` | `DISFact/Assembly/OrderTwoZeros.lean` | theorem | proved |  |
+| P4.h10.b.1b | `DISFact.OrderTwo.routing_selfEnergy` | `DISFact/Assembly/OrderTwoZeros.lean` | theorem | proved |  |
+| P4.h10.b.1c | `DISFact.OrderTwo.struckCt_eq_none` | `DISFact/Assembly/OrderTwoZeros.lean` | theorem | proved |  |
+| P4.h10.b.1d | `DISFact.OrderTwo.onShellInsertion_of_struck` | `DISFact/Assembly/OrderTwoZeros.lean` | theorem | proved |  |
+| P4.h10.b.1 | `DISFact.OrderTwo.evalD_struck_virtual` | `DISFact/Assembly/OrderTwoZeros.lean` | theorem | proved | The virtual struck-line self-energy vanishes |
 | R.15a.3.p2j.h18 | `DISFact.CtGraphs.flatMatD_metric_lT` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h19 | `DISFact.CtGraphs.flatMatD_momenta_lT` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h22 | `DISFact.CtGraphs.photonChainMat` | `DISFact/Assembly/PartnerIdentity.lean` | def | def | Photon matrix of the Born chain |
