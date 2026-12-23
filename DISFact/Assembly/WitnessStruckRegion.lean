@@ -6,7 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 
 Light-front kernels of `T_{T}` applied to the struck-line graph, at the on-shell hard kinematics
 [GE.E14m]. They are written out by hand from the evaluator's rules (`NOTES/blockers/B99.md`), not derived
-here from `termEval`.
+here from `termEval`. They describe the evaluator [GE.E15p] in `(l⁺, l_T)`, replaced on the 4-d side by
+[GE.E15] in `(l⁻, l_T)` (B99 (A), project lead 2026-12-22): this file is the reason for that change, not a
+statement about the present `termEval`.
 
 * Virtual cuts: `P̂ = k̂ + q = (0, q⁻, 0_T)`, so both propagators of the loop have the same plus
   component. The `l⁻` value [LF.27a] is `0` for `l⁺ > 0` (`minusValue_struckHat_of_pos`) and a constant

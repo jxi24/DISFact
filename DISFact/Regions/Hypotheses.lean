@@ -84,7 +84,8 @@ project lead, 2026-12-07: the normalization of [GE.15d]). For the `uvSub` entry 
 `μ = kin.μ`, depends on loop `u`'s transverse momentum only through `l_T,u² = ρ²`; it is integrated
 by `D.integral (2 − 2ε) 0` (the `l_T`-angle-averaged family [GE.E30a], B87, [G.35s.6]), times `(2π)^{2ε}` (the one
 `dᵈl/(2π)ᵈ` of [GE.E29]; the 4-dimensional `(2π)^{−4·loops}` and the cut Jacobian are inside
-[GE.E30a]), and integrated over loop `u`'s `l⁺` (Lebesgue) and the other loops' variables (with
+[GE.E30a]), and integrated over loop `u`'s `l⁻` (Lebesgue; old: `l⁺`, B99 (A), project
+lead 2026-12-22, through [GE.E30a]) and the other loops' variables (with
 the pinned measure [GE.E31a], as in the `.one` branch of [GE.15d]). -/
 noncomputable def uvSubValueD (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ)
     (u : Fin Γ.g.loops) (ε : ℂ) : ℂ :=
