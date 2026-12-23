@@ -2220,6 +2220,42 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
         (DiracModel4.g (Chain.basisSlot μ) (Chain.basisSlot ν) -
           (1 - (t.kin.gaugeParam : ℂ)) * (cvec k μ * cvec k ν) / den) / den
 
+/-- **[GE.E32d]** The operator-side half-edge of a Wilson-line segment. -/
+def eikNearEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH := if eikNear h then h else Γ.g.pair h
+
+/-- **[GE.E32d]** The emissions seen by a Wilson-line segment: the gluon half-edges at the `eikonalG`
+vertices from this segment outwards to the cut, on the segment's side (the cut segment ends the
+walk and adds nothing). -/
+def eikOuterGluons (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
+  (eikChain Γ.g.nH (eikNearEnd h)).filterMap fun e =>
+    let v := Γ.g.vtx (Γ.g.pair e)
+    if Canon.isCut Γ e then none
+    else if Γ.g.kind v == .eikonalG then findField Γ v .gluon 0 else none
+
+/-- **[GE.E32d]** The half-edges whose plus momenta add up to the uncut Wilson propagator's: one for every
+gluon seen by the segment [GE.E32d] `eikOuterGluons`, whatever its other end. On the left it is the
+half-edge at the Wilson line (minus the plus momentum flowing into the line), on the right the one at
+the gluon's other end, the Fourier sign of the Wilson integral (B76 (A), Q7). For `g` out of the target
+this is `−g⁺` on the left and `g⁺` on the right. A gluon with both ends on the Wilson line has value `0`
+by `n² = 0` [GE.E32b].
+
+Old → new (B94, project lead 2026-12-22): only if every gluon comes from a target [GE.E32]
+`pdfGluonLegTarget`, else empty → every gluon, also from the quark chain (Collins (9.11), (9.14)).
+Before that (B94 item 1 (A)): `eikPropagatorEnd`, the single gluon of a three-leg target. -/
+def eikEmissions (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
+  (eikOuterGluons h).map fun hg => if Γ.side (Γ.g.vtx hg) then hg else Γ.g.pair hg
+
+/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator at the loop momenta `ℓ`: the sum over
+the gluons absorbed between this segment and the cut [GE.E32d] `eikEmissions`, as in Collins
+(7.49)–(7.51) (the segment next to the operator carries all of them); without gluons the routed plus
+momentum at the near end.
+
+Old → new (B94, project lead 2026-12-22): part of `eikPropagatorPlus` → its own definition, shared with
+the four-dimensional line factor [GE.E10]. -/
+noncomputable def eikPlusAt (t : Term Γ) (ℓ : FullLoop Γ) (h : Fin Γ.g.nH) : ℝ :=
+  if (eikEmissions h).isEmpty then (t.propMom (eikNearEnd h) ℓ).plus
+  else ((eikEmissions h).map fun k => (t.propMom k ℓ).plus).sum
+
 /-- **[GE.E10] Line factor** of the line of half-edge `h` (used for the representative
 `h < pair h`), at `i0 = η`:
 * target-leg lines carry no propagator (proposal Q-G4: `T.amp` is unamputated): identity in the
@@ -2232,7 +2268,9 @@ noncomputable def gluonLineNum (t : Term Γ) (ℓ : FullLoop Γ) (η : ℝ) (h :
   marked half-edge) or the transverse `g_T^{μν}`, each times `−i/(k² + iη)` (conjugated right),
   or `−g^{μν}` on a cut line;
 * ghost lines: `i/(k² + iη)`, or `1` on a cut line (ghost cuts kept, Q6; sign convention to be
-  checked); colour `δ` throughout. Eikonal lines give `0` (DIS graphs have none). -/
+  checked); colour `δ` throughout;
+* eikonal lines (PDF graphs only): `δ` in colour if cut, else also `±i/(p⁺ ± iη)`. Old → new (B94, project
+  lead 2026-12-22): `p⁺` = routed plus momentum at the near end → [GE.E32d] `eikPlusAt`, gluon momenta. -/
 noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) (η : ℝ)
     (h : Fin Γ.g.nH) : ℂ :=
   let h' := Γ.g.pair h
@@ -2257,9 +2295,7 @@ noncomputable def lineFactor (t : Term Γ) (σ : Assign Γ) (ℓ : FullLoop Γ) 
     -- the cut eikonal line carries `δ(k⁺ − ξP⁺)` (the `∫dw⁻/(2π)` of Q7, no `2π`, no `1/(2k⁺)`),
     -- imposed by the integration stage; an uncut line is `±i/(n·p ± i0)`, `p` towards `∞` (Q7)
     if cut then col
-    else
-      let hn := if eikNear h then h else h'
-      Model.SM.eikonalProp left (LC.dot wilsonDir (t.propMom hn ℓ)) η * col
+    else Model.SM.eikonalProp left (eikPlusAt t ℓ h) η * col
 
 /-- **[GE.E10c.h1] Fermion-flow orientation of a pair projection** (Q-B61-antiq (a), project lead
 2026-12-11): a quark projection `.quark hL hR` whose left `A` end `hL` is an antiquark half-edge
@@ -3258,43 +3294,13 @@ noncomputable def eikVertexD (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) 
 noncomputable def pdfJunction (s : ℂ) : List (Chain.FTerm (Fin 4 → ℂ)) :=
   [(s / 2, [Chain.Atom.vec (cvec ⟨0, 1, 0⟩)])]
 
-/-- **[GE.E32d]** The operator-side half-edge of a Wilson-line segment. -/
-def eikNearEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH := if eikNear h then h else Γ.g.pair h
+/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator of a PDF term, [GE.E32d] `eikPlusAt` at
+the loop momenta of `H`.
 
-/-- **[GE.E32d]** The emissions seen by a Wilson-line segment: the gluon half-edges at the `eikonalG`
-vertices from this segment outwards to the cut, on the segment's side (the cut segment ends the
-walk and adds nothing). -/
-def eikOuterGluons (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
-  (eikChain Γ.g.nH (eikNearEnd h)).filterMap fun e =>
-    let v := Γ.g.vtx (Γ.g.pair e)
-    if Canon.isCut Γ e then none
-    else if Γ.g.kind v == .eikonalG then findField Γ v .gluon 0 else none
-
-/-- **[GE.E32d]** The half-edges whose plus momenta add up to the uncut Wilson propagator's, when every
-gluon seen by the segment [GE.E32d] comes from the target [GE.E32] `pdfGluonLegTarget`; else empty.
-With `g` flowing out of the target, a gluon counts as `−g⁺` on the left (its half-edge at the Wilson
-line) and `g⁺` on the right (its half-edge at the target), the Fourier sign of the Wilson integral
-(B76 (A), Q7).
-
-Old → new (B94 item 1 (A), project lead 2026-12-22): `eikPropagatorEnd`, the half-edge of the single
-gluon of a three-leg target → all emissions between the segment and the cut. -/
-def eikEmissions (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
-  let gs := eikOuterGluons h
-  if gs.all fun hg => Γ.g.kind (Γ.g.vtx (Γ.g.pair hg)) == .target &&
-      pdfGluonLegTarget (Γ.g.vtx (Γ.g.pair hg))
-  then gs.map fun hg => if Γ.side (Γ.g.vtx hg) then hg else Γ.g.pair hg
-  else []
-
-/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator: the sum over the target gluons
-absorbed between this segment and the cut [GE.E32d] `eikEmissions`, as in Collins (7.49)–(7.51) (the
-segment next to the operator carries all of them); without such gluons the routed plus momentum at
-the near end.
-
-Old → new (B94 item 1 (A), project lead 2026-12-22): the plus component of one half-edge → this sum.
-The same value for one emission. -/
+Old → new (B94, project lead 2026-12-22): sum over the target gluons, routed momentum if any gluon comes
+from elsewhere → sum over all gluons seen by the segment. The same value for target gluons. -/
 noncomputable def eikPropagatorPlus (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) : ℝ :=
-  if (eikEmissions h).isEmpty then (t.propMom (eikNearEnd h) H.loops).plus
-  else ((eikEmissions h).map fun k => (t.propMom k H.loops).plus).sum
+  eikPlusAt t H.loops h
 
 /-- **[GE.E32d] Eikonal propagators** of a PDF term (Q7, [N.W2]): `±i/(p⁺ ± iη)` on each uncut
 eikonal line, with `p⁺` from `eikPropagatorPlus`, and `1` on the cut eikonal line (its

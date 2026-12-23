@@ -284,10 +284,9 @@ theorem twoEmissionLeft_emissions (f : Fin nf) :
     (w := (3 : Fin 5)) (w' := (4 : Fin 5)) (e := (5 : Fin 14)) (e' := (9 : Fin 14))
     (e'' := (12 : Fin 14)) (g := (10 : Fin 14)) (g' := (13 : Fin 14)) (Nat.le_of_ble_eq_true rfl)
     rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
-  have ht := twoEmissionLeft_target f
   constructor
-  · simp [eikEmissions, h1, ht]
-  · simp [eikEmissions, h2, ht]
+  · simp [eikEmissions, h1]
+  · simp [eikEmissions, h2]
 
 /-- **[GE.E32i]** Emissions seen by the uncut segments of [GE.E32g], opposite sides: the left gluon at its
 Wilson end (`−g⁺`), the right one at its target end (`+g⁺`). -/
@@ -300,10 +299,9 @@ theorem twoEmissionBoth_emissions (f : Fin nf) :
   have h2 := eikOuterGluons_one (Γ := twoEmissionBoth f) (v := (2 : Fin 5)) (w := (4 : Fin 5))
     (e := (7 : Fin 14)) (e' := (12 : Fin 14)) (g := (13 : Fin 14)) (Nat.le_of_ble_eq_true rfl)
     rfl rfl rfl rfl rfl rfl rfl rfl
-  have ht := twoEmissionBoth_target f
   constructor
-  · simp [eikEmissions, h1, ht]
-  · simp [eikEmissions, h2, ht]
+  · simp [eikEmissions, h1]
+  · simp [eikEmissions, h2]
 
 /-- **[GE.E32i] Eikonal factor, two emissions on the left** (Collins (7.51), Q7):
 `i/(−(g_in + g_out)⁺ + iη) · i/(−g_out⁺ + iη)`, the momenta taken at the Wilson ends of the gluons. -/
@@ -318,9 +316,9 @@ theorem eikLinesD_twoEmissionLeft (f : Fin nf) (t : Term (twoEmissionLeft f))
     ext h; fin_cases h <;> simp
   have h5 : eikPropagatorPlus t H (5 : Fin 14) = (t.propMom (10 : Fin 14) H.loops).plus +
       (t.propMom (13 : Fin 14) H.loops).plus := by
-    simp [eikPropagatorPlus, (twoEmissionLeft_emissions f).1]
+    simp [eikPropagatorPlus, eikPlusAt, (twoEmissionLeft_emissions f).1]
   have h9 : eikPropagatorPlus t H (9 : Fin 14) = (t.propMom (13 : Fin 14) H.loops).plus := by
-    simp [eikPropagatorPlus, (twoEmissionLeft_emissions f).2]
+    simp [eikPropagatorPlus, eikPlusAt, (twoEmissionLeft_emissions f).2]
   change (∏ h ∈ Finset.univ.filter (fun h : Fin 14 => h < (twoEmissionLeft f).g.pair h ∧
       ((twoEmissionLeft f).g.field h == .eikonal) = true), _) = _
   rw [hreps, Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_singleton,
@@ -337,9 +335,9 @@ theorem eikLinesD_twoEmissionBoth (f : Fin nf) (t : Term (twoEmissionBoth f))
       ((twoEmissionBoth f).g.field h == .eikonal) = true) = {5, 7, 9} := by
     ext h; fin_cases h <;> simp
   have h5 : eikPropagatorPlus t H (5 : Fin 14) = (t.propMom (10 : Fin 14) H.loops).plus := by
-    simp [eikPropagatorPlus, (twoEmissionBoth_emissions f).1]
+    simp [eikPropagatorPlus, eikPlusAt, (twoEmissionBoth_emissions f).1]
   have h7 : eikPropagatorPlus t H (7 : Fin 14) = (t.propMom (3 : Fin 14) H.loops).plus := by
-    simp [eikPropagatorPlus, (twoEmissionBoth_emissions f).2]
+    simp [eikPropagatorPlus, eikPlusAt, (twoEmissionBoth_emissions f).2]
   change (∏ h ∈ Finset.univ.filter (fun h : Fin 14 => h < (twoEmissionBoth f).g.pair h ∧
       ((twoEmissionBoth f).g.field h == .eikonal) = true), _) = _
   rw [hreps, Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_singleton,
@@ -393,16 +391,13 @@ theorem eikPropagatorPlus_orderOneWilson (f : Fin nf) (left anti : Bool)
   have he : eikEmissions (Γ := orderOneWilsonGraph f left anti)
       (if left then (4 : Fin 10) else (6 : Fin 10)) =
         [if left then (9 : Fin 10) else (2 : Fin 10)] := by
-    have ht : pdfGluonLegTarget (Γ := orderOneWilsonGraph f left anti) (0 : Fin 4) = true := by
-      cases anti <;> simp [pdfGluonLegTarget, hList, List.finRange, List.countP, List.countP.go,
-        FieldKind.dual]
     have ho : eikOuterGluons (Γ := orderOneWilsonGraph f left anti)
         (if left then (4 : Fin 10) else (6 : Fin 10)) = [(9 : Fin 10)] := by
       cases left
       · exact orderOneWilson_outerGluons_right f anti
       · exact orderOneWilson_outerGluons_left f anti
     cases left <;> simp_all [eikEmissions]
-  rw [eikPropagatorPlus, he]
+  rw [eikPropagatorPlus, eikPlusAt, he]
   simp
 
 /-- **[GE.E32j]** On order-one quark or antiquark PDF graphs without `ggg` and ghost vertices (whose

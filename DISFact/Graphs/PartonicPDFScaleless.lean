@@ -178,7 +178,7 @@ theorem eikLinesD_ray (t : Term Γ) (L : FullLoop Γ) (c : Fin Γ.g.loops → �
         (t.propMom h (hardPoint L c lp 0 1).loops).plus := by
     rw [pdfPropMom_radial t L c h lp m ρ (hl h) hq hL,
       pdfPropMom_radial t L c h lp 0 1 (hl h) hq hL]
-  simp only [eikLinesD, eikPropagatorPlus, hplus]
+  simp only [eikLinesD, eikPropagatorPlus, eikPlusAt, hplus]
 
 /-- **[G.38.E72]** On the ray each Wilson denominator with zero plus
 momentum is exactly linear in the regulator. Extract those inverse

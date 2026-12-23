@@ -235,11 +235,11 @@ ends as the row toward infinity and column toward the operator. GE.E9c takes
 the other end of the incidence pair and hence gives the same step if its two
 same-species slots are enumerated in reverse. The colour factor is independent
 of that enumeration when exactly one of the ends has the near flag. GE.E32d
-also uses the near flag to choose the momentum on an uncut segment. GE.E9d
+also uses the near flag to find the gluons seen by an uncut segment (B94, 2026-12-22). GE.E9d
 includes each operator-rooted walk's own cut endpoint and terminates there.
 In the original B45 example, the walks are now `[3, 7]` and `[5]`. The
 colour component and vertex scalar agree after the slot swap, and the
-propagator still uses the transported near-end momentum when the segment
+propagator still reads the same gluon momentum when the segment
 labels are exchanged (`GE.eikonalColor_oneEmissionPdf_relabel`,
 `GE.eikLinesD_oneEmissionPdf_relabel`). The
 unrooted eikonal cycle in B46 shows why the near flags are insufficient to
