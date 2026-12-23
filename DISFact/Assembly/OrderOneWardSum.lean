@@ -228,15 +228,16 @@ theorem col_eq_of_adjacent (f : Fin nf) (left anti : Bool)
       simp (config := {decide := true}) [vertexColorFactor, isPdfOp, findField, hList,
         List.finRange_succ, slotHE, Model.SM.slotKinds, Model.SM.lineRule, slotField,
         Matrix.one_apply, FieldKind.dual] at v1 <;>
-      first | exact v1 | exact v1.symm
+      first | exact ifne v1 | exact (ifne v1).symm
   have w2 : colAt σ (6 : Fin 10) = colAt σ (5 : Fin 10) := by
     cases anti <;>
       simp (config := {decide := true}) [vertexColorFactor, isPdfOp, findField, hList,
         List.finRange_succ, slotHE, Model.SM.slotKinds, Model.SM.lineRule, slotField,
         Matrix.one_apply, FieldKind.dual] at v2 <;>
-      first | exact v2 | exact v2.symm
+      first | exact ifne v2 | exact (ifne v2).symm
   exact ⟨⟨q0, w1, q4⟩, ⟨q1, w2, q5⟩, q2⟩
 
+set_option maxRecDepth 4000 in
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.w.h36]** Index sum of the cut-adjacent graph. -/
 theorem sum_adjacent (f : Fin nf) (left anti : Bool)
@@ -254,6 +255,7 @@ theorem sum_adjacent (f : Fin nf) (left anti : Bool)
           (spin4 ((orderOneAdjacentGraph f left anti).g.field (2 : Fin 10)) (σ (2 : Fin 10)).1) =
       ∑ x : WardIdx, wardColor anti x * wardAmp t.kin.T f left anti K g x *
         N x.2.1 x.2.2.1 x.2.2.2 := by
+  have hu : ∀ x : WardIdx, x ∈ (Finset.univ : Finset WardIdx) := fun x => Finset.mem_univ x
   symm
   have hval : ∀ x : WardIdx, wardColor anti x * wardAmp t.kin.T f left anti K g x *
       N x.2.1 x.2.2.1 x.2.2.2 = colorFactorD t' (adjAssign f left anti x) *
@@ -317,9 +319,8 @@ theorem sum_adjacent (f : Fin nf) (left anti : Bool)
         · exact Prod.ext (hσ (7 : Fin 10) (by simp)).symm (c1.trans (c2.trans c3))
         · exact Prod.ext (hσ (8 : Fin 10) (by simp)).symm (d1.trans (d2.trans d3))
         · exact Prod.ext (hσ (9 : Fin 10) (by simp)).symm (Fin.ext (congrArg Fin.val ha))
-    refine ⟨x, Finset.mem_univ _, ?_, hx⟩
-    rw [hval, hx]
-    exact hne
+    subst hx
+    exact ⟨x, hu x, fun h0 => hne ((hval x).symm.trans h0), rfl⟩
   · intro x _ _
     exact hval x
 
@@ -351,9 +352,13 @@ theorem colorFactorD_wilson_eq (f : Fin nf) (left anti : Bool)
   rw [colorFactorD_eq_prod, hrep]
   refine congrArg₂ (· * ·) ((Fin.prod_univ_four _).trans ?_) ?_
   · rw [h0, h3, one_mul]
-  · rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide),
-      Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_singleton]
-    ring
+  · have hp : ∀ g : Fin 10 → ℂ, ∏ h ∈ ({0, 1, 2, 4, 6} : Finset (Fin 10)), g h =
+        g 0 * g 1 * g 2 * g 4 * g 6 := by
+      intro g
+      rw [Finset.prod_insert (by decide), Finset.prod_insert (by decide),
+        Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_singleton]
+      ring
+    exact hp _
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.w.h38]** Operator colour deltas of the Wilson graph. -/
@@ -365,12 +370,13 @@ theorem vertexColorFactor_wilson_op (f : Fin nf) (left anti : Bool)
         (if colAt σ (6 : Fin 10) = colAt σ (5 : Fin 10) then 1 else 0) := by
   constructor
   · refine vertexColorFactor_op t σ (v := (1 : Fin 4)) rfl (e := (4 : Fin 10)) (p := (3 : Fin 10))
-      ?_ ?_ <;> cases anti <;>
-      simp (config := {decide := true}) [findField, hList, List.finRange_succ, FieldKind.dual]
+      (by cases anti <;> simp (config := {decide := true}) [findField, hList, List.finRange_succ,
+        FieldKind.dual]) (by cases anti <;> rfl)
   · refine vertexColorFactor_op t σ (v := (2 : Fin 4)) rfl (e := (6 : Fin 10)) (p := (5 : Fin 10))
-      ?_ ?_ <;> cases anti <;>
-      simp (config := {decide := true}) [findField, hList, List.finRange_succ, FieldKind.dual]
+      (by cases anti <;> simp (config := {decide := true}) [findField, hList, List.finRange_succ,
+        FieldKind.dual]) (by cases anti <;> rfl)
 
+set_option maxRecDepth 4000 in
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.w.h39]** Index sum of the Wilson graph; the antiquark orientation has the sign of
 Q7. -/
@@ -391,6 +397,7 @@ theorem sum_wilson (f : Fin nf) (left anti : Bool)
         wardAmp t.kin.T f left anti K g x * N x.2.1 x.2.2.1 x.2.2.2 := by
   have ifne : ∀ {p : Prop} [Decidable p], (if p then (1 : ℂ) else 0) ≠ 0 → p := by
     intro p _ h; by_contra hn; exact h (ite_eq_right hn)
+  have hu : ∀ x : WardIdx, x ∈ (Finset.univ : Finset WardIdx) := fun x => Finset.mem_univ x
   symm
   rw [Finset.mul_sum]
   have hcol : ∀ x : WardIdx, colorFactorD t' (wilsonAssign f left anti x) =
@@ -498,9 +505,8 @@ theorem sum_wilson (f : Fin nf) (left anti : Bool)
         · exact Prod.ext rfl (q0.trans (w1.symm.trans q4))
         · exact Prod.ext rfl (q1.trans (w2.symm.trans q6))
         · exact Prod.ext (hσ (9 : Fin 10) (by simp)).symm (Fin.ext (congrArg Fin.val ha))
-    refine ⟨x, Finset.mem_univ _, ?_, hx⟩
-    rw [hval, hx]
-    exact hne
+    subst hx
+    exact ⟨x, hu x, fun h0 => hne ((hval x).symm.trans h0), rfl⟩
   · intro x _ _
     exact hval x
 

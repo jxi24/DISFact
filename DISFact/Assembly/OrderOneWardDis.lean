@@ -52,18 +52,18 @@ theorem adjTerm₀_momenta (f : Fin nf) (left anti : Bool) (k : Kin nf)
     (L : FullLoop (orderOneAdjacentGraph f left anti)) (e : Fin 10) :
     ((orderOneAdjacentGraph f left anti).g.vtx e = (0 : Fin 4) →
       (adjTerm₀ f left anti k (adjRouting f left anti)).vertexMom e L =
-        lcComb (adjCoeff left e 0) (adjCoeff left e 1) (adjQ e) (L (0 : Fin 2)) (L (1 : Fin 2))
+        lcComb (adjCoeff left e 0) (adjCoeff left e 1) (adjQ e) (L (adjK f left anti 0)) (L (adjK f left anti 1))
           k.q) ∧
     ((orderOneAdjacentGraph f left anti).g.vtx e ≠ (0 : Fin 4) →
       (adjTerm₀ f left anti k (adjRouting f left anti)).factorTerm.vertexMom e L =
-        lcComb (adjCoeff left e 0) (adjCoeff left e 1) (adjQ e) ⟨(L (0 : Fin 2)).plus, 0, 0⟩
-          ⟨(L (1 : Fin 2)).plus, 0, 0⟩ (factorKin k).q) ∧
+        lcComb (adjCoeff left e 0) (adjCoeff left e 1) (adjQ e) ⟨(L (adjK f left anti 0)).plus, 0, 0⟩
+          ⟨(L (adjK f left anti 1)).plus, 0, 0⟩ (factorKin k).q) ∧
     ((orderOneAdjacentGraph f left anti).g.vtx e ≠ (0 : Fin 4) →
       (orderOneAdjacentGraph f left anti).g.vtx ((orderOneAdjacentGraph f left anti).g.pair e) ≠
         (0 : Fin 4) →
       (adjTerm₀ f left anti k (adjRouting f left anti)).factorTerm.propMom e L =
-        lcComb (adjCoeff left e 0) (adjCoeff left e 1) (adjQ e) ⟨(L (0 : Fin 2)).plus, 0, 0⟩
-          ⟨(L (1 : Fin 2)).plus, 0, 0⟩ (factorKin k).q) := by
+        lcComb (adjCoeff left e 0) (adjCoeff left e 1) (adjQ e) ⟨(L (adjK f left anti 0)).plus, 0, 0⟩
+          ⟨(L (adjK f left anti 1)).plus, 0, 0⟩ (factorKin k).q) := by
   have hin := inflow_adjacent f left anti (adjRouting f left anti)
   have hq : ({ k with leadingPower := k.leadingPower || true } : Kin nf).q = (factorKin k).q := by
     cases h : k.leadingPower <;> simp [factorKin, Kin.q, h]
@@ -87,16 +87,16 @@ set_option maxHeartbeats 2000000 in
 theorem preIntegrandD_adjacent_eq (f : Fin nf) (left anti : Bool) (k : Kin nf)
     (hk : k.pdf = none) (hqm : 0 < (factorKin k).q.minus) (hqT : (factorKin k).q.perp = 0)
     (L : FullLoop (orderOneAdjacentGraph f left anti))
-    (hK : (L (0 : Fin 2)).plus = -(factorKin k).q.plus) (hg : (L (1 : Fin 2)).plus ≠ 0)
+    (hK : (L (adjK f left anti 0)).plus = -(factorKin k).q.plus) (hg : (L (adjK f left anti 1)).plus ≠ 0)
     (η : ℝ) (d : ℂ) :
     preIntegrandD (adjTerm₀ f left anti k (adjRouting f left anti)) ⟨0, L, 0, true⟩ η d =
       (1 / (4 * Real.pi : ℂ) *
         Matrix.trace (wardBorn (factorKin k) f d * ((1 / 2 : ℂ) • D4.γ (cvec ⟨1, 0, 0⟩)))) *
-      (wardConst anti * (wardKernel left (η / (2 * (factorKin k).q.minus)) (L (1 : Fin 2)).plus *
-        wardSum k.T f left anti (L (0 : Fin 2)) (L (1 : Fin 2)))) := by
+      (wardConst anti * (wardKernel left (η / (2 * (factorKin k).q.minus)) (L (adjK f left anti 1)).plus *
+        wardSum k.T f left anti (L (adjK f left anti 0)) (L (adjK f left anti 1)))) := by
   set t := adjTerm₀ f left anti k (adjRouting f left anti) with htd
   set qh := (factorKin k).q with hqh
-  set s := (L (1 : Fin 2)).plus with hs
+  set s := (L (adjK f left anti 1)).plus with hs
   have h1 := (openChain_adjacent_relabel (σV := Equiv.refl _) (σH := Equiv.refl _)
     f left anti k hk (adjRouting f left anti)).1
   have hch : pairChain t = some (adjChain anti) :=
@@ -107,7 +107,7 @@ theorem preIntegrandD_adjacent_eq (f : Fin nf) (left anti : Bool) (k : Kin nf)
   have hv := fun e => (adjTerm₀_momenta f left anti k L e).1
   have hvF := fun e => (adjTerm₀_momenta f left anti k L e).2.1
   have hpF := fun e => (adjTerm₀_momenta f left anti k L e).2.2
-  obtain ⟨c0, c1, c2⟩ := lcComb_target left (L (0 : Fin 2)) (L (1 : Fin 2)) k.q
+  obtain ⟨c0, c1, c2⟩ := lcComb_target left (L (adjK f left anti 0)) (L (adjK f left anti 1)) k.q
   -- hard matrix
   have hg9 : t.factorTerm.gnum (9 : Fin 10) = .kGluon := by
     refine ite_eq_left ⟨?_, by cases anti <;> rfl, Finset.notMem_empty _⟩
@@ -143,13 +143,13 @@ theorem preIntegrandD_adjacent_eq (f : Fin nf) (left anti : Bool) (k : Kin nf)
     refine congrArg₂ (· • ·) ?_ rfl
     change (k.charge f : ℂ) ^ 2 * _ * _ * _ = _
     ring
-  have hsum := sum_adjacent f left anti t t.factorTerm rfl L (K := L (0 : Fin 2))
-    (g := L (1 : Fin 2))
+  have hsum := sum_adjacent f left anti t t.factorTerm rfl L (K := L (adjK f left anti 0))
+    (g := L (adjK f left anti 1))
     (((hv 0 rfl).trans (by cases left <;> rfl)).trans c0)
     ((congrArg lcNeg ((hv 1 rfl).trans (by cases left <;> rfl))).trans c1)
     (by
       have e : t.vertexMom (2 : Fin 10) L =
-          lcComb 0 (if left then 1 else -1) 0 (L (0 : Fin 2)) (L (1 : Fin 2)) k.q :=
+          lcComb 0 (if left then 1 else -1) 0 (L (adjK f left anti 0)) (L (adjK f left anti 1)) k.q :=
         (hv 2 rfl).trans (by cases left <;> rfl)
       rw [e]; exact c2)
     (wardProj anti)
@@ -249,7 +249,7 @@ theorem preIntegrandD_adjacent_eq (f : Fin nf) (left anti : Bool) (k : Kin nf)
     ((congrArg (fun M : Matrix (Fin 4) (Fin 4) ℂ => ∑ u : Fin 4, ∑ v : Fin 4, M u v * _)
       (hM _)).trans (hpp _))).trans (hcol σ))).trans ?_
   rw [← Finset.mul_sum, hsum]
-  change _ * (κ * Tr * wardSum k.T f left anti (L (0 : Fin 2)) (L (1 : Fin 2))) = _
+  change _ * (κ * Tr * wardSum k.T f left anti (L (adjK f left anti 0)) (L (adjK f left anti 1))) = _
   rw [hκ]
   unfold wardConst
   ring
@@ -281,17 +281,20 @@ theorem integral_adjacent_eq (f : Fin nf) (left anti : Bool) (k : Kin nf)
   obtain ⟨j, i, hij, hsj, hV⟩ := termEvalDAt_adjTerm₀_cut f left anti k (adjRouting f left anti)
     hq0 hqm
   -- the cut line carries `K`
-  have hc0 : (adjRouting f left anti).loopCoeff (adjCutEnd left) = (![1, 0] : Fin 2 → ℤ) := by
+  have hL2 := (ward_loops f left anti).1
+  have hcj : (adjRouting f left anti).loopCoeff (adjCutEnd left) (adjK f left anti 0) = 1 := by
     cases left <;> rfl
-  have hji : j = (0 : Fin 2) ∧ i = (1 : Fin 2) := by
-    rw [hc0] at hsj
-    have key : ∀ j i : Fin 2, i ≠ j → ((![1, 0] : Fin 2 → ℤ) j = 1 ∨ (![1, 0] : Fin 2 → ℤ) j = -1) →
-        j = 0 ∧ i = 1 := by decide
-    exact key j i hij hsj
-  obtain ⟨rfl, rfl⟩ := hji
-  have hcj : (adjRouting f left anti).loopCoeff (adjCutEnd left) (0 : Fin 2) = 1 := by rw [hc0]; rfl
-  have hci : (adjRouting f left anti).loopCoeff (adjCutEnd left) (1 : Fin 2) = 0 := by rw [hc0]; rfl
-  have hL2 : (orderOneAdjacentGraph f left anti).g.loops = 2 := by simp [FGraph.loops]
+  have hci : (adjRouting f left anti).loopCoeff (adjCutEnd left) (adjK f left anti 1) = 0 := by
+    cases left <;> rfl
+  have hne : adjK f left anti 1 ≠ adjK f left anti 0 := loopIx_ne hL2
+  have hj : j = adjK f left anti 0 := by
+    rcases eq_or_eq_of_two hL2 hne j with h | h
+    · exact h
+    · rw [h, hci] at hsj
+      exact absurd hsj (by decide)
+  subst hj
+  have hi : i = adjK f left anti 1 := (eq_or_eq_of_two hL2 hne i).resolve_left hij
+  subst hi
   simp only [hV, integral_const_mul]
   have hpow : 4 * (orderOneAdjacentGraph f left anti).g.loops = 8 := by rw [hL2]
   rw [hpow, mul_assoc, mul_assoc]
@@ -299,8 +302,9 @@ theorem integral_adjacent_eq (f : Fin nf) (left anti : Bool) (k : Kin nf)
   let P : FullLoop (orderOneAdjacentGraph f left anti) → ℂ := fun L =>
     preIntegrandD (adjTerm₀ f left anti k (adjRouting f left anti)) ⟨0, L, 0, true⟩ η (4 - 2 * ε)
   let F : LF.Momentum → LF.Momentum → ℂ := fun κ z => ∫ y : ℝ, (cutWeight k.q qh κ : ℂ) *
-    P (cutLoops (0 : Fin 2) ((adjRouting f left anti).loopCoeff (adjCutEnd left) (0 : Fin 2))
-      ((adjRouting f left anti).loopCoeff (adjCutEnd left) (1 : Fin 2)) (cutHat k.q qh κ)
+    P (cutLoops (adjK f left anti 0)
+      ((adjRouting f left anti).loopCoeff (adjCutEnd left) (adjK f left anti 0))
+      ((adjRouting f left anti).loopCoeff (adjCutEnd left) (adjK f left anti 1)) (cutHat k.q qh κ)
       ⟨z.1, y, z.2⟩)
   have h1 := integral_cut_line hL2 (adjRouting f left anti) hij hsj F
   refine Eq.trans (b := ∫ p : LF.Momentum × LF.Momentum, F p.1 p.2) h1 ?_
@@ -320,15 +324,19 @@ theorem integral_adjacent_eq (f : Fin nf) (left anti : Bool) (k : Kin nf)
       Measure.quasiMeasurePreserving_snd.ae h01
     filter_upwards [h02] with p hp
     refine integral_congr_ae (ae_of_all _ fun y => ?_)
-    have hLK : cutLoops (0 : Fin 2)
-        ((adjRouting f left anti).loopCoeff (adjCutEnd left) (0 : Fin 2))
-        ((adjRouting f left anti).loopCoeff (adjCutEnd left) (1 : Fin 2)) (cutHat k.q qh p.1)
-        ⟨p.2.1, y, p.2.2⟩ = (![cutHat k.q qh p.1, ⟨p.2.1, y, p.2.2⟩] : Fin 2 → LC) := by
-      rw [hcj, hci]
-      funext x
-      fin_cases x <;> simp [cutLoops]
-    have hpre := preIntegrandD_adjacent_eq f left anti k hk hqm hqhT
-      (![cutHat k.q qh p.1, ⟨p.2.1, y, p.2.2⟩] : Fin 2 → LC) rfl hp η (4 - 2 * ε)
+    set L' := cutLoops (adjK f left anti 0)
+        ((adjRouting f left anti).loopCoeff (adjCutEnd left) (adjK f left anti 0))
+        ((adjRouting f left anti).loopCoeff (adjCutEnd left) (adjK f left anti 1))
+        (cutHat k.q qh p.1) ⟨p.2.1, y, p.2.2⟩ with hL'
+    have l0 : L' (adjK f left anti 0) = cutHat k.q qh p.1 := by
+      rw [hL', hcj, hci]
+      simp [cutLoops]
+    have l1 : L' (adjK f left anti 1) = ⟨p.2.1, y, p.2.2⟩ := by
+      rw [hL']
+      simp only [cutLoops, hne, ite_false]
+    have hpre := preIntegrandD_adjacent_eq f left anti k hk hqm hqhT L' (by rw [l0]; rfl)
+      (by rw [l1]; exact hp) η (4 - 2 * ε)
+    rw [l0, l1] at hpre
     have hw : cutWeight k.q qh p.1 = Real.pi / qh.minus * cutSlopeAbs (p.1 + v) := by
       unfold cutWeight cutSlopeAbs LF.onShellMinus
       simp only [v, Prod.fst_add, Prod.snd_add, add_zero, hqT]
@@ -343,8 +351,7 @@ theorem integral_adjacent_eq (f : Fin nf) (left anti : Bool) (k : Kin nf)
       simp only [v, Prod.fst_add, Prod.snd_add, add_zero, hqT, hAd]
       congr 1
       ring
-    change (cutWeight k.q qh p.1 : ℂ) * P _ = (cutSlopeAbs (p.1 + v) : ℂ) * G _
-    rw [hLK]
+    change (cutWeight k.q qh p.1 : ℂ) * P L' = (cutSlopeAbs (p.1 + v) : ℂ) * G _
     refine (congrArg (_ * ·) hpre).trans ?_
     change (cutWeight k.q qh p.1 : ℂ) * (B * (wardConst anti * (wardKernel left (η / (2 * qh.minus))
       p.2.1 * wardSum k.T f left anti (cutHat k.q qh p.1) ⟨p.2.1, y, p.2.2⟩))) = _

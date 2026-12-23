@@ -73,29 +73,29 @@ theorem preIntegrandD_wilson_eq (f : Fin nf) (left anti : Bool) (k : Kin nf) {ξ
     (hk : k.pdf = some (if anti then Parton.antiquark f else Parton.quark f, ξ))
     (L : FullLoop (orderOneWilsonGraph f left anti)) (η : ℝ) (d : ℂ) :
     preIntegrandD (Term.base k (wilsonRouting f left anti)) ⟨0, L, 0, true⟩ η d =
-      wardConst anti * (wardKernel left η (L (1 : Fin 2)).plus *
-        wardSum k.T f left anti (L (0 : Fin 2)) (L (1 : Fin 2))) := by
+      wardConst anti * (wardKernel left η (L (wilK f left anti 1)).plus *
+        wardSum k.T f left anti (L (wilK f left anti 0)) (L (wilK f left anti 1))) := by
   have h := pdfPreIntegrandD_wilson_relabel_eq (σV := Equiv.refl _) (σH := Equiv.refl _)
     f left anti k hk (wilsonRouting f left anti) L η d
   rw [closedFermionLoops_wilson_relabel f left anti, closedFermionLoops_wilson_zero] at h
   have hnp : (lineMomentum (wilsonRouting f left anti) k.q (wilsonPropEnd left) L).plus =
-      -(L (1 : Fin 2)).plus := by
+      -(L (wilK f left anti 1)).plus := by
     rw [lineMomentum_wilsonRouting]
     cases left <;> simp [wilsonPropEnd, wilsonCoeff, lcComb]
-  obtain ⟨c0, c1, c2⟩ := lcComb_target left (L (0 : Fin 2)) (L (1 : Fin 2)) k.q
+  obtain ⟨c0, c1, c2⟩ := lcComb_target left (L (wilK f left anti 0)) (L (wilK f left anti 1)) k.q
   have hs := sum_wilson f left anti (Term.base k (wilsonRouting f left anti))
-    (Term.base k (wilsonRouting f left anti)) rfl L (K := L (0 : Fin 2)) (g := L (1 : Fin 2))
+    (Term.base k (wilsonRouting f left anti)) rfl L (K := L (wilK f left anti 0)) (g := L (wilK f left anti 1))
     (((lineMomentum_wilsonRouting f left anti k.q 0 L).trans (by cases left <;> rfl)).trans c0)
     ((congrArg lcNeg ((lineMomentum_wilsonRouting f left anti k.q 1 L).trans
       (by cases left <;> rfl))).trans c1)
     (by
       have e : (Term.base k (wilsonRouting f left anti)).vertexMom (2 : Fin 10) L =
-          lcComb 0 (if left then 1 else -1) 0 (L (0 : Fin 2)) (L (1 : Fin 2)) k.q :=
+          lcComb 0 (if left then 1 else -1) 0 (L (wilK f left anti 0)) (L (wilK f left anti 1)) k.q :=
         (lineMomentum_wilsonRouting f left anti k.q 2 L).trans (by cases left <;> rfl)
       rw [e]; exact c2)
     (wardProj anti)
   refine h.trans ?_
-  have hP := eikonalProp_mul_coupling left (L (1 : Fin 2)).plus η
+  have hP := eikonalProp_mul_coupling left (L (wilK f left anti 1)).plus η
   have hsum : ∀ (S : Finset (Assign (orderOneWilsonGraph f left anti)))
       (F G : Assign (orderOneWilsonGraph f left anti) → ℂ) (c : ℂ), (∀ σ, F σ = c * G σ) →
       ∑ σ ∈ S, F σ = c * ∑ σ ∈ S, G σ := fun S F G c hFG => by
@@ -128,8 +128,27 @@ theorem preIntegrandD_wilson_eq (f : Fin nf) (left anti : Bool) (k : Kin nf) {ξ
     unfold wardConst wardSum
     linear_combination (1 / ((Nat.factorial 4 : ℂ) * (Nat.factorial 10 : ℂ)) *
       ((if anti then -1 else 1) * ∑ x : WardIdx, wardColor anti x *
-        wardAmp k.T f left anti (L (0 : Fin 2)) (L (1 : Fin 2)) x *
+        wardAmp k.T f left anti (L (wilK f left anti 0)) (L (wilK f left anti 1)) x *
           wardProj anti x.2.1 x.2.2.1 x.2.2.2)) * hP
+
+/-- **[P4.h8.w.h47a]** Integral over two loops with the first plus component pinned, for an integrand
+that depends on the full loop momenta. -/
+theorem integral_pinned_loops {N : ℕ} (hN : N = 2) (μ : Fin N → Measure LF.Momentum)
+    [∀ i, SigmaFinite (μ i)] {A : ℝ} (h0 : μ (loopIx hN 0) = (Measure.dirac A).prod volume)
+    (h1 : μ (loopIx hN 1) = volume) (P : (Fin N → LC) → ℂ) (G : ℝ → WardVar × ℝ → ℂ)
+    (hP : ∀ K g : LC, ∀ L : Fin N → LC, L (loopIx hN 0) = K → L (loopIx hN 1) = g →
+      P L = G K.plus (((K.minus, K.perp), (g.minus, g.perp)), g.plus))
+    (hG : Integrable (G A)) :
+    ∫ ℓ : Fin N → LF.Momentum, (∫ x : Fin N → ℝ, P fun j => ⟨(ℓ j).1, x j, (ℓ j).2⟩)
+      ∂Measure.pi μ = ∫ q, G A q := by
+  subst hN
+  have e0 : μ (0 : Fin 2) = (Measure.dirac A).prod volume := h0
+  have e1 : μ (1 - 0 : Fin 2) = volume := h1
+  have h2 := integral_two_loops μ 0 (fun u v : LF.Momentum =>
+    ∫ x : Fin 2 → ℝ, G u.1 (((x 0, u.2), (x 1, v.2)), v.1))
+  rw [e0, e1] at h2
+  refine Eq.trans (integral_congr_ae (ae_of_all _ fun ℓ => integral_congr_ae
+    (ae_of_all _ fun x => hP _ _ _ rfl rfl))) (h2.trans (integral_pinned_slice A G hG))
 
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.w.h48] Loop integral of the Wilson representative** at fixed `η > 0`. -/
@@ -147,40 +166,30 @@ theorem integral_wilson_eq (f : Fin nf) (left anti : Bool) (k : Kin nf) {ξ : �
     fun ℓ => termEvalDAt_of_noCut (Term.base k (wilsonRouting f left anti)) hcr rfl
       (fun x => tgtLoop_of_spans _ (targetSpans_wilson f left anti _) x) ℓ η ε
   simp only [hval, integral_const_mul]
+  have hL := (ward_loops f left anti).2
   obtain ⟨p1, p2⟩ := pinPlus_wilson f left anti k hk (wilsonRouting f left anti) (fun _ => rfl)
-    (0 : Fin 2) (1 : Fin 2) (by decide) (by cases left <;> rfl)
+    (wilK f left anti 0) (wilK f left anti 1) (loopIx_ne hL) (by cases left <;> rfl)
   let M : Option ℝ → Measure LF.Momentum := fun o => match o with
     | some x => (Measure.dirac x).prod volume
     | none => volume
-  haveI hM : ∀ o, SigmaFinite (M o) := by
+  have hM : ∀ o, SigmaFinite (M o) := by
     intro o; cases o <;> dsimp only [M] <;> infer_instance
   let G : ℝ → WardVar × ℝ → ℂ := fun A q => wardConst anti *
     (wardKernel left η q.2 * wardSlice k.T f left anti A q.1 q.2)
-  have hstep : ∀ ℓ : Fin 2 → LF.Momentum, ∫ x : Fin 2 → ℝ,
-      preIntegrandD (Term.base k (wilsonRouting f left anti))
-        ⟨0, fun j => ⟨(ℓ j).1, x j, (ℓ j).2⟩, 0, true⟩ η (4 - 2 * ε) =
-      ∫ x : Fin 2 → ℝ, G (ℓ 0).1 (((x 0, (ℓ 0).2), (x 1, (ℓ 1).2)), (ℓ 1).1) := fun ℓ =>
-    integral_congr_ae (ae_of_all _ fun x =>
-      preIntegrandD_wilson_eq f left anti k hk (fun j => ⟨(ℓ j).1, x j, (ℓ j).2⟩) η _)
   obtain ⟨a, α, ha, hα, hreg⟩ := exists_poleRegular_wardSlice k.T hT f left anti
     (mul_pos hξ hP) (by nlinarith : ξ * k.T.Pplus < k.T.Pplus)
   have hint : Integrable (G (ξ * k.T.Pplus)) :=
     (integrable_mul_wardKernel hreg.1 left hη).const_mul _
-  have h2 := integral_two_loops (fun i : Fin 2 => M (pinPlus (Term.base k (wilsonRouting f left anti)) i))
-    0 (fun u v : LF.Momentum => ∫ x : Fin 2 → ℝ, G u.1 (((x 0, u.2), (x 1, v.2)), v.1))
-  have hM0 : M (pinPlus (Term.base k (wilsonRouting f left anti)) (0 : Fin 2)) =
-      (Measure.dirac (ξ * k.T.Pplus)).prod volume := congrArg M p1
-  have hM1 : M (pinPlus (Term.base k (wilsonRouting f left anti)) (1 : Fin 2)) = volume :=
-    congrArg M p2
-  have h3 := integral_pinned_slice (ξ * k.T.Pplus) G hint
-  have h10 : (1 - 0 : Fin 2) = 1 := rfl
-  rw [h10, hM0, hM1] at h2
-  have hpow : (4 * (orderOneWilsonGraph f left anti).g.loops) = 8 := by simp [FGraph.loops]
+  have h3 := integral_pinned_loops hL
+    (fun i => M (pinPlus (Term.base k (wilsonRouting f left anti)) i)) (congrArg M p1)
+    (congrArg M p2) (fun L => preIntegrandD (Term.base k (wilsonRouting f left anti))
+      ⟨0, L, 0, true⟩ η (4 - 2 * ε)) G
+    (fun K g L hK hg => by
+      subst hK; subst hg
+      exact preIntegrandD_wilson_eq f left anti k hk L η _) hint
+  have hpow : 4 * (orderOneWilsonGraph f left anti).g.loops = 8 := by rw [hL]
   rw [hpow, mul_assoc]
-  refine congrArg (_ * ·) ?_
-  refine (integral_congr_ae (ae_of_all _ fun ℓ => hstep ℓ)).trans ?_
-  refine Eq.trans ?_ (h2.trans (h3.trans (integral_const_mul _ _)))
-  rfl
+  exact congrArg (_ * ·) (h3.trans (integral_const_mul _ _))
 
 end OrderOne
 

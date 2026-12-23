@@ -149,7 +149,7 @@ theorem pdfGraphValue_wilson_eq_pole {th : QCDTheory} (D : DimReg) (ct : Counter
   refine limUnder_wardKernel hb hα hreg left _ (r := 1) one_pos fun η hη => ?_
   rw [div_one]
   exact (integral_termEvalDAt_wilson_routing f left anti k hk R0 (wilsonRouting f left anti) hc0
-    ⟨(0 : Fin 2), by cases left <;> rfl⟩ hq0 (fun _ => rfl) η ε).trans
+    ⟨wilK f left anti 0, by cases left <;> rfl⟩ hq0 (fun _ => rfl) η ε).trans
     (integral_wilson_eq f left anti k hk hT x.2.1 x.2.2 hη ε)
 
 /-- **[P4.h8.m15] Ward matching of the representatives at a fixed emission side.** The target
