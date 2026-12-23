@@ -71,21 +71,21 @@ G.43e | DISFact.handbagFlip | Examples.lean:206 | The handbag graph with the (ph
 G.43f | DISFact.handbagFlip_not_isDIS | Examples.lean:210 | No double counting in [G.25] (decision Q-D1b, 2026-12-02)
 G.43g | DISFact.handbagFlip_not_mem_disGraphs | Examples.lean:215 | The flipped handbag graph is not in `disGraphs nf 0`
 RG.ex2a | DISFact.realEmission_isRegion_hard | Examples.lean:222 | The hard region `A = {target}` of the real-emission graph
-RG.ex2b | DISFact.realEmission_isRegion_left | Examples.lean:267 | `{T, a}` is a region of the real-emission graph (B29 option (a), decision of...
-RG.ex2b' | DISFact.realEmission_isRegion_right | Examples.lean:314 | Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old...
-RG.ex2c | DISFact.realEmission_isRegion_coll | Examples.lean:360 | The collinear region `A = {target, both quark–gluon vertices}` of the real-em...
-RG.ex2 | DISFact.realEmission_regions | Examples.lean:405 | Regions of the real-emission graph (decision Q-D3, 2026-12-02, relaxed by B29...
-RG.ex3a | DISFact.handbag_isRegion | Examples.lean:440 | `A = {target}` is a region of the handbag graph
-RG.ex3 | DISFact.handbag_region_unique | Examples.lean:479 | The handbag graph has exactly one region, `A = {target}`
-G.45 | DISFact.catEars | Examples.lean:496 | "Cat's ears" graph for flavor `f`
-G.45a | DISFact.catEars_mem_disGraphs | Examples.lean:509 | The cat's-ears graph is a DIS cut graph with `gPower = 0`
-RG.ex1 | DISFact.catEars_isEmpty_region | Examples.lean:545 | The cat's-ears graph has no region
-G.46 | DISFact.targetTadpole | Examples.lean:563 | Target tadpole for flavor `f`
-G.46a | DISFact.targetTadpole_not_isDIS | Examples.lean:579 | The target tadpole is not a DIS graph (B32 (e), decision of the project lead,...
-G.46b | DISFact.targetTadpole_not_mem_disGraphs | Examples.lean:595 | The target tadpole is not in `disGraphs nf 2` (B32 (e))
-RG.ex5a | DISFact.targetTadpole_isRegion | Examples.lean:600 | `A = {target, counterterm vertex}` is a region of the target tadpole
-RG.ex5 | DISFact.targetTadpole_region_unique | Examples.lean:652 | The target tadpole has exactly one region, `A = {target, counterterm vertex}`...
-RG.ex4 | DISFact.exists_disGraph_without_topRegion | Examples.lean:679 | A DIS graph without a top region (formerly the RG.17 counterexamples; RG.17 w...
+RG.ex2b | DISFact.realEmission_isRegion_left | Examples.lean:268 | `{T, a}` is a region of the real-emission graph (B29 option (a), decision of...
+RG.ex2b' | DISFact.realEmission_isRegion_right | Examples.lean:316 | Symmetrically, `{T, b}` is a region of the real-emission graph (B29 (a); old...
+RG.ex2c | DISFact.realEmission_isRegion_coll | Examples.lean:363 | The collinear region `A = {target, both quark–gluon vertices}` of the real-em...
+RG.ex2 | DISFact.realEmission_regions | Examples.lean:409 | Regions of the real-emission graph (decision Q-D3, 2026-12-02, relaxed by B29...
+RG.ex3a | DISFact.handbag_isRegion | Examples.lean:444 | `A = {target}` is a region of the handbag graph
+RG.ex3 | DISFact.handbag_region_unique | Examples.lean:484 | The handbag graph has exactly one region, `A = {target}`
+G.45 | DISFact.catEars | Examples.lean:501 | "Cat's ears" graph for flavor `f`
+G.45a | DISFact.catEars_mem_disGraphs | Examples.lean:514 | The cat's-ears graph is a DIS cut graph with `gPower = 0`
+RG.ex1 | DISFact.catEars_isEmpty_region | Examples.lean:550 | The cat's-ears graph has no region
+G.46 | DISFact.targetTadpole | Examples.lean:568 | Target tadpole for flavor `f`
+G.46a | DISFact.targetTadpole_not_isDIS | Examples.lean:584 | The target tadpole is not a DIS graph (B32 (e), decision of the project lead,...
+G.46b | DISFact.targetTadpole_not_mem_disGraphs | Examples.lean:600 | The target tadpole is not in `disGraphs nf 2` (B32 (e))
+RG.ex5a | DISFact.targetTadpole_isRegion | Examples.lean:605 | `A = {target, counterterm vertex}` is a region of the target tadpole
+RG.ex5 | DISFact.targetTadpole_region_unique | Examples.lean:658 | The target tadpole has exactly one region, `A = {target, counterterm vertex}`...
+RG.ex4 | DISFact.exists_disGraph_without_topRegion | Examples.lean:685 | A DIS graph without a top region (formerly the RG.17 counterexamples; RG.17 w...
 H4.d1 | DISFact.powerScale | Hypotheses.lean:39 | Power-suppressed error scale `(m/Q)^p log^k(Q/m)`
 H4.d2 | DISFact.accuracyWeight | Hypotheses.lean:44 | Accuracy weight at collinear scale `λ*`
 H4 | DISFact.LeadingRegions.InclusiveDIS | Hypotheses.lean:60 | Leading regions and power counting for one target `T` (one loop, `gPower ≤ 2`...
@@ -140,12 +140,13 @@ RG.4 | DISFact.CutGraph.isQuarkLike | Region.lean:49 | A species is a quark or a
 RG.4a | DISFact.CutGraph.isGhostLike | Region.lean:54 | A species is a ghost or antighost
 RG.4b | DISFact.CutGraph.targetLegs | Region.lean:60 | Target legs on side `s`
 RG.5a | DISFact.CutGraph.NoTargetSelfEnergy | Region.lean:68 | Hard-part exclusion of target-leg self-energies
-RG.5 | DISFact.CutGraph.IsRegion | Region.lean:92 | Region condition on the collinear vertex set `A`
-RG.6 | DISFact.Region | Region.lean:110 | Region of a cut graph
-RG.7 | DISFact.Region.A | Region.lean:117 | The collinear subgraph `A(R)`
-RG.8 | (instance) | Region.lean:120 | Region order
-RG.9 | DISFact.Region.le_iff | Region.lean:124 | Unfolding the region order
-RG.10 | (instance) | Region.lean:127 | Finitely many regions
+RG.5b | DISFact.CutGraph.HardPhoton | Region.lean:82 | One hard scattering
+RG.5 | DISFact.CutGraph.IsRegion | Region.lean:107 | Region condition on the collinear vertex set `A`
+RG.6 | DISFact.Region | Region.lean:126 | Region of a cut graph
+RG.7 | DISFact.Region.A | Region.lean:133 | The collinear subgraph `A(R)`
+RG.8 | (instance) | Region.lean:136 | Region order
+RG.9 | DISFact.Region.le_iff | Region.lean:140 | Unfolding the region order
+RG.10 | (instance) | Region.lean:143 | Finitely many regions
 RG.D0 | DISFact.CutGraph.relIn | RegionDec.lean:31 | The induced-subgraph relation of [RG.1] for the vertex predicate `a`
 RG.D1 | DISFact.CutGraph.reachStep | RegionDec.lean:36 | One reachability sweep within the vertex predicate `a`
 RG.D2 | DISFact.CutGraph.reach | RegionDec.lean:41 | Vertices reached from `v` within `a` after `n` sweeps
@@ -155,19 +156,20 @@ RG.D5 | DISFact.CutGraph.reach_complete | RegionDec.lean:147 | Completeness
 RG.D6 | DISFact.CutGraph.connB | RegionDec.lean:158 | Connectedness test
 RG.D6a | DISFact.CutGraph.connB_iff | RegionDec.lean:166 | The test [RG.D6] decides [RG.1] for the vertex set `S`
 RG.D7a | (instance) | RegionDec.lean:220 | The hard-part clause [RG.5a] is decidable by finite enumeration
-RG.D7 | (instance) | RegionDec.lean:226 | The region condition is decidable (by [RG.D6a] for its connectedness clauses)
-RG.D8 | DISFact.CutGraph.regionUnion | RegionDec.lean:247 | Union of the collinear subgraphs of all regions (interface Q-I6)
-RG.D8a | DISFact.CutGraph.mem_regionUnion | RegionDec.lean:253 | Membership in [RG.D8]
-RG.D8b | DISFact.CutGraph.A_subset_regionUnion | RegionDec.lean:259 | Every region's collinear subgraph lies in [RG.D8]
-RG.D9 | DISFact.CutGraph.exists_boundary_step | RegionDec.lean:266 | Boundary step
-RG.D10 | DISFact.CutGraph.Adj | RegionDec.lean:282 | Adjacency in the graph
-RG.D10a | DISFact.CutGraph.Inner | RegionDec.lean:285 | Inner vertex
-RG.D11 | DISFact.CutGraph.IsDISBase.one_le_gPower_of_inner | RegionDec.lean:295 | In a DIS graph an inner vertex carries at least one power of `g_s`
-RG.D12 | DISFact.CutGraph.IsDISBase.not_three_inner | RegionDec.lean:304 | A DIS graph with `gPower ≤ 2` has at most two inner vertices
-RG.D12a | DISFact.CutGraph.isQuarkLike_of_photon | RegionDec.lean:318 | In a well-formed graph, a line ending at a photon vertex carries a quark or a...
-RG.D13 | DISFact.CutGraph.Region.not_adj_photon_other_side | RegionDec.lean:336 | No vertex of a collinear subgraph `A(R)` other than the target is joined to a...
-RG.D14 | DISFact.CutGraph.IsDISBase.photon_path_avoids | RegionDec.lean:362 | Q-I6 path lemma
-RG.D15 | DISFact.CutGraph.exists_walk_flow | RegionDec.lean:508 | A walk carries a unit flow (interface Q-I6)
+RG.D7b | (instance) | RegionDec.lean:226 | The clause [RG.5b] is decidable, by the reachability test [RG.D5] on the vert...
+RG.D7 | (instance) | RegionDec.lean:241 | The region condition is decidable (by [RG.D6a] for its connectedness clauses)
+RG.D8 | DISFact.CutGraph.regionUnion | RegionDec.lean:262 | Union of the collinear subgraphs of all regions (interface Q-I6)
+RG.D8a | DISFact.CutGraph.mem_regionUnion | RegionDec.lean:268 | Membership in [RG.D8]
+RG.D8b | DISFact.CutGraph.A_subset_regionUnion | RegionDec.lean:274 | Every region's collinear subgraph lies in [RG.D8]
+RG.D9 | DISFact.CutGraph.exists_boundary_step | RegionDec.lean:281 | Boundary step
+RG.D10 | DISFact.CutGraph.Adj | RegionDec.lean:297 | Adjacency in the graph
+RG.D10a | DISFact.CutGraph.Inner | RegionDec.lean:300 | Inner vertex
+RG.D11 | DISFact.CutGraph.IsDISBase.one_le_gPower_of_inner | RegionDec.lean:310 | In a DIS graph an inner vertex carries at least one power of `g_s`
+RG.D12 | DISFact.CutGraph.IsDISBase.not_three_inner | RegionDec.lean:319 | A DIS graph with `gPower ≤ 2` has at most two inner vertices
+RG.D12a | DISFact.CutGraph.isQuarkLike_of_photon | RegionDec.lean:333 | In a well-formed graph, a line ending at a photon vertex carries a quark or a...
+RG.D13 | DISFact.CutGraph.Region.not_adj_photon_other_side | RegionDec.lean:351 | No vertex of a collinear subgraph `A(R)` other than the target is joined to a...
+RG.D14 | DISFact.CutGraph.IsDISBase.photon_path_avoids | RegionDec.lean:377 | Q-I6 path lemma
+RG.D15 | DISFact.CutGraph.exists_walk_flow | RegionDec.lean:523 | A walk carries a unit flow (interface Q-I6)
 H3.d7 | DISFact.TargetSubgraph.mulMomWeight | SpacelikeWitness.lean:28 | Target with a momentum-dependent weight
 H3.3.a | DISFact.le_max_mul_rpow_mul_of_le | SpacelikeWitness.lean:40 | Lowering a Hölder exponent
 H3.3.b | DISFact.TargetSubgraph.interior_prod_plus_ge | SpacelikeWitness.lean:57 | Interior lower bound of the small-`k⁺` factor
@@ -196,6 +198,10 @@ RG.T6 | DISFact.CutGraph.IsDISBase.inner_of_gluon_leg | TargetTop.lean:75 | A gl
 RG.T6a | DISFact.CutGraph.IsDISBase.leg_ne_eikonal | TargetTop.lean:86 | A leg of the target in a DIS graph is not an eikonal line
 RG.T7a | DISFact.CutGraph.IsDISBase.no_three_gluon_legs_aux | TargetTop.lean:103 | At `gPower ≤ 2`, with a `qqg` vertex `y`, three target gluon legs `a, b, c` w...
 RG.T7 | DISFact.CutGraph.IsDISBase.no_three_gluon_legs | TargetTop.lean:207 | At `gPower ≤ 2` the target has at most two gluon legs
-RG.T8 | DISFact.CutGraph.IsDISBase.isRegion_target | TargetTop.lean:287 | `{T}` is a region given a region and the hard-part clause [RG.5a]
-RG.T9 | DISFact.CutGraph.IsDISBase.exists_target | TargetTop.lean:360 | The target vertex of a DIS graph
-RG.T10 | DISFact.CutGraph.IsDISBase.exists_top_target | TargetTop.lean:370 | B32 (g)
+RG.T7b | DISFact.CutGraph.IsDISBase.not_four_halfEdges | TargetTop.lean:282 | An inner vertex with `g_s` power `1` has at most three half-edges
+RG.T7b1 | DISFact.CutGraph.dual_eq_gluon_of_parton | TargetTop.lean:312 | The dual of a parton that is not quark-like is a gluon
+RG.T7b2 | DISFact.CutGraph.not_two_gluons_and_quark | TargetTop.lean:317 | No QCD vertex kind with `g_s` power `1` has two gluon slots and a quark slot
+RG.T7c | DISFact.CutGraph.IsDIS.hardPhoton_target | TargetTop.lean:336 | `{T}` satisfies the clause [RG.5b] if a region exists , for a DIS graph with...
+RG.T8 | DISFact.CutGraph.IsDISBase.isRegion_target | TargetTop.lean:531 | `{T}` is a region given a region and the clauses [RG.5a], [RG.5b]
+RG.T9 | DISFact.CutGraph.IsDISBase.exists_target | TargetTop.lean:605 | The target vertex of a DIS graph
+RG.T10 | DISFact.CutGraph.IsDISBase.exists_top_target | TargetTop.lean:617 | B32 (g)
