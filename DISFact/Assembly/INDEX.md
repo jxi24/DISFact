@@ -654,7 +654,6 @@ P4.h8.r2.h6 | DISFact.OrderOne.pdfGraphValue_of_spans | OrderOneMatch.lean:910 |
 P4.h8.r2 | DISFact.OrderOne.pdfGraphValue_wilson_relabel | OrderOneMatch.lean:936 | Relabelling invariance of the one-emission Wilson values [P4.h8.d2] (uses [P4...
 P4.h8.m13 | DISFact.OrderOne.sum_pdfGraphValue_wilson | OrderOneMatch.lean:989 | The Wilson class sum is the number of labellings times the representative
 P4.h8.m14 | DISFact.OrderOne.sum_regionTerm_adjacent | OrderOneMatch.lean:1005 | The region sum of a labelled cut-adjacent graph is the target projection of t...
-P4.h8.m15 | DISFact.OrderOne.evalD_adjacent_eq_wilson | OrderOneMatch.lean:1026 | [TODO-def] Ward matching of the representatives at a fixed emission side
 P4.h8.s2.z32 | DISFact.pdfPreIntegrandD_eq_zero_of_gluonic | OrderOnePdf.lean:21 | A PDF term whose graph has a `ggg` or ghost vertex is outside the scope of th...
 P4.h8.s2.z33 | DISFact.pdfGraphValue_one_eq_zero_of_gluonic | OrderOnePdf.lean:49 | An order-one quark or antiquark PDF graph with a `ggg` or ghost vertex has va...
 P4.h8.s2.z4 | DISFact.pdfGraphValue_one_eq_zero_of_targetOnly | OrderOnePdf.lean:154 | An order-one PDF graph with a target-only `qqg` insertion has value `0` for s...
@@ -850,10 +849,103 @@ P4.h8.h12 | DISFact.cutJac_orderOneWilson | OrderOneWard.lean:222 | The ordinary
 P4.h8.h13 | DISFact.DiracTraceRules.ward_one_gluon_onShell_reverse | OrderOneWard.lean:230 | Reversing the matrix product in the one-gluon Ward identity gives the same on...
 P4.h8.h14 | DISFact.orderOneWard_prescription | OrderOneWard.lean:241 | Factoring `λ = 2p⁻` from each adjacent propagator gives the Wilson denominato...
 P4.h8.h15 | DISFact.limUnder_orderOneWard_rescale | OrderOneWard.lean:253 | Positive rescaling of the imaginary regulator preserves the right-hand limit...
+P4.h8.w.d12 | DISFact.OrderOne.cutSlopeAbs | OrderOneWardCut.lean:15 | Slope of the cut map at the light-front momentum `κ`
+P4.h8.w.d13 | DISFact.OrderOne.cutMinusMap | OrderOneWardCut.lean:20 | Cut map
+P4.h8.w.h21 | DISFact.OrderOne.lintegral_cutMinus | OrderOneWardCut.lean:25 | Change of variables `κ⁺ → K⁻` at fixed transverse momentum, for nonnegative f...
+P4.h8.w.h22 | DISFact.OrderOne.measurePreserving_cutMinusMap | OrderOneWardCut.lean:52 | The cut map sends the measure weighted with its slope to Lebesgue measure
+P4.h8.w.h23 | DISFact.OrderOne.measurePreserving_rearrange | OrderOneWardCut.lean:73 | Rearrangement of the components of the gluon momentum
+P4.h8.w.h23a | DISFact.OrderOne.measurePreserving_prodComm4 | OrderOneWardCut.lean:97 | Exchange of the two middle factors of a product of four
+P4.h8.w.h24 | DISFact.OrderOne.integral_cut_slice | OrderOneWardCut.lean:124 | DIS side of the loop integral
+P4.h8.w.h25 | DISFact.OrderOne.integral_pinned_slice | OrderOneWardCut.lean:163 | Wilson side of the loop integral
+P4.h8.w.d14 | DISFact.OrderOne.wardKernel | OrderOneWardCut.lean:216 | Pole of the struck line and of the Wilson line in the gluon plus momentum
+P4.h8.w.h26 | DISFact.OrderOne.integrable_mul_wardKernel | OrderOneWardCut.lean:220 | The pole times an integrable function is integrable at `η > 0`
+P4.h8.w.h27 | DISFact.OrderOne.exists_tendsto_wardKernel | OrderOneWardCut.lean:240 | The common pole integral has a limit at `η → 0⁺` ([P4.h8.w17], and its reflec...
+P4.h8.w.h28 | DISFact.OrderOne.limUnder_wardKernel | OrderOneWardCut.lean:283 | The common pole integral at a rescaled regulator, with a constant factor take...
+P4.h8.w.d32 | DISFact.OrderOne.wardBorn | OrderOneWardDis.lean:17 | Born matrix of the projected photon at cut-quark momentum `(0, q̂⁻, 0)`
+P4.h8.w.h49 | DISFact.OrderOne.ward_propagator | OrderOneWardDis.lean:26 | The struck-line propagator with the Ward numerator is the Wilson pole at `η/(...
+P4.h8.w.h50 | DISFact.OrderOne.closedFermionLoops_adjacent_zero | OrderOneWardDis.lean:44 | The cut-adjacent graph has no closed loop
+P4.h8.w.h50a | DISFact.OrderOne.preIntegrandPPT_adjChain | OrderOneWardDis.lean:63 | Pair-projected pre-integrand [GE.E26d] of the cut-adjacent graph on its quark...
+P4.h8.w.h51 | DISFact.OrderOne.adjTerm₀_momenta | OrderOneWardDis.lean:94 | Momenta of the projected term in the routing by `K` and `g`
+P4.h8.w.h52 | DISFact.OrderOne.preIntegrandD_adjacent_eq | OrderOneWardDis.lean:130 | Pre-integrand of the projected cut-adjacent term at total momentum `K` with `...
+P4.h8.w.h53 | DISFact.OrderOne.integral_adjacent_eq | OrderOneWardDis.lean:289 | Loop integral of the projected cut-adjacent representative at fixed `η > 0`
+P4.h8.w.d2 | DISFact.OrderOne.WardVar | OrderOneWardH3.lean:20 | Variables of the slice
+P4.h8.w.d3 | DISFact.OrderOne.lcSub | OrderOneWardH3.lean:23 | Difference of two light-cone vectors
+P4.h8.w.d4 | DISFact.OrderOne.legWeight | OrderOneWardH3.lean:26 | Decay factor [H3.d1] of one leg
+P4.h8.w.d5 | DISFact.OrderOne.legDist | OrderOneWardH3.lean:30 | Contribution of one leg to the distance [H3.d2]
+P4.h8.w.d6 | DISFact.OrderOne.WardLegs | OrderOneWardH3.lean:36 | Leg configurations with one quark of momentum `K` on one side of the cut, and...
+P4.h8.w.h6 | DISFact.OrderOne.wardLegs_left | OrderOneWardH3.lean:50 | Gluon on the left of the cut
+P4.h8.w.h7 | DISFact.OrderOne.wardLegs_right | OrderOneWardH3.lean:88 | Gluon on the right of the cut
+P4.h8.w.d7 | DISFact.OrderOne.legMajorant | OrderOneWardH3.lean:127 | Integrable majorant of one leg in its minus and transverse components, for a...
+P4.h8.w.h8 | DISFact.OrderOne.legMajorant_nonneg_even | OrderOneWardH3.lean:132 | The leg majorant is nonnegative and even
+P4.h8.w.h9 | DISFact.OrderOne.integrable_legMajorant | OrderOneWardH3.lean:140 | The leg majorant is integrable
+P4.h8.w.h10 | DISFact.OrderOne.legWeight_mem | OrderOneWardH3.lean:148 | Range of the decay factor of one leg
+P4.h8.w.h11 | DISFact.OrderOne.legWeight_le_majorant | OrderOneWardH3.lean:158 | The decay factor at power `4` is below the majorant
+P4.h8.w.d8 | DISFact.OrderOne.plusGrowth | OrderOneWardH3.lean:191 | Small-plus growth [H3] `decay` cut off by the per-leg support
+P4.h8.w.h12 | DISFact.OrderOne.integrable_plusGrowth | OrderOneWardH3.lean:195 | The small-plus growth is nonnegative and integrable for exponent `e < 1`
+P4.h8.w.d9 | DISFact.OrderOne.PoleRegular | OrderOneWardH3.lean:239 | Hypotheses of the parametric pole limit [P4.h8.w17] for a function of the sli...
+P4.h8.w.h13 | DISFact.OrderOne.PoleRegular.sum | OrderOneWardH3.lean:244 | Pole-regular functions are closed under finite linear combinations
+P4.h8.w.d10 | DISFact.OrderOne.sliceAmp | OrderOneWardH3.lean:264 | The three-leg amplitude on the slice `K⁺ = A`
+P4.h8.w.h14 | DISFact.OrderOne.sliceAmp_eq_zero | OrderOneWardH3.lean:271 | The slice amplitude vanishes outside the per-leg support
+P4.h8.w.h15 | DISFact.OrderOne.continuousOn_sliceAmp | OrderOneWardH3.lean:288 | Continuity of the slice amplitude where the quark `K − g` is off zero plus an...
+P4.h8.w.h16 | DISFact.OrderOne.aestronglyMeasurable_sliceAmp | OrderOneWardH3.lean:344 | Joint measurability of the slice amplitude
+P4.h8.w.d11 | DISFact.OrderOne.sliceMajorant | OrderOneWardH3.lean:384 | Integrable majorant in the slice variables
+P4.h8.w.h17 | DISFact.OrderOne.integrable_sliceMajorant | OrderOneWardH3.lean:388 | The two parts of the slice majorant are integrable
+P4.h8.w.h18 | DISFact.OrderOne.exists_sliceAmp_bound | OrderOneWardH3.lean:408 | Decay bound of the slice amplitude ([H3] `decay` at power `4`)
+P4.h8.w.h19 | DISFact.OrderOne.integrable_sliceAmp | OrderOneWardH3.lean:520 | Joint integrability of the slice amplitude from [H3]
+P4.h8.w.h20 | DISFact.OrderOne.exists_poleRegular_sliceAmp | OrderOneWardH3.lean:544 | The three-leg amplitude on the slice satisfies the hypotheses of the pole lim...
+P4.h8.w.h5a | DISFact.OrderOne.flatMatD_ward_smul | OrderOneWardHard.lean:18 | [P4.h8.w.h4] for multiples of the three vectors
+P4.h8.w.h5 | DISFact.OrderOne.pairHardMatD_adjChain | OrderOneWardHard.lean:43 | Hard matrix of the representative on the quark flow
+P4.h8.w.h54 | DISFact.OrderOne.evalD_adjacent_eq_pole | OrderOneWardMatch.lean:17 | The projected cut-adjacent representative as the limit of the common pole int...
+P4.h8.w.h55 | DISFact.OrderOne.pdfGraphValue_wilson_eq_pole | OrderOneWardMatch.lean:107 | The one-emission Wilson value as the limit of the common pole integral
+P4.h8.m15 | DISFact.OrderOne.evalD_adjacent_eq_wilson | OrderOneWardMatch.lean:164 | Ward matching of the representatives at a fixed emission side
+P4.h8.w.d31 | DISFact.OrderOne.wardConst | OrderOneWardPdf.lean:17 | Labelling factor, coupling and orientation sign of both representatives
+P4.h8.w.h44 | DISFact.OrderOne.eikonalProp_mul_coupling | OrderOneWardPdf.lean:23 | Wilson propagator and coupling ([P4.h8.h14])
+P4.h8.w.h45 | DISFact.OrderOne.wilsonChainMat_eq | OrderOneWardPdf.lean:44 | Chain matrix of the Wilson graph
+P4.h8.w.h47 | DISFact.OrderOne.preIntegrandD_wilson_eq | OrderOneWardPdf.lean:67 | Pre-integrand of the Wilson graph at total momentum `K` and gluon momentum `g`
+P4.h8.w.h47a | DISFact.OrderOne.integral_pinned_loops | OrderOneWardPdf.lean:136 | Integral over two loops with the first plus component pinned, for an integran...
+P4.h8.w.h48 | DISFact.OrderOne.integral_wilson_eq | OrderOneWardPdf.lean:155 | Loop integral of the Wilson representative at fixed `η > 0`
+P4.h8.w.d22 | DISFact.OrderOne.wardProj | OrderOneWardSlice.lean:20 | Dirac and Lorentz projection of the target legs
+P4.h8.w.d23 | DISFact.OrderOne.wardSum | OrderOneWardSlice.lean:26 | Contracted three-leg amplitude at total momentum `K` and gluon momentum `g`
+P4.h8.w.d24 | DISFact.OrderOne.wardSlice | OrderOneWardSlice.lean:30 | [P4.h8.w.d23] on the slice `K⁺ = A`
+P4.h8.w.h40 | DISFact.OrderOne.exists_poleRegular_wardSlice | OrderOneWardSlice.lean:37 | The contracted amplitude on the slice satisfies the hypotheses of the pole li...
+P4.h8.w.h40a | DISFact.OrderOne.wardSum_eq | OrderOneWardSlice.lean:91 | Unfolded forms of [P4.h8.w.d23] and [P4.h8.w.d24]
+P4.h8.w.d25 | DISFact.OrderOne.adjCoeff | OrderOneWardSlice.lean:102 | Loop coefficients of the cut-adjacent graph for loop momenta `K`, `g`
+P4.h8.w.d26 | DISFact.OrderOne.adjQ | OrderOneWardSlice.lean:109 | Photon coefficients of the cut-adjacent graph
+P4.h8.w.d27 | DISFact.OrderOne.wilsonCoeff | OrderOneWardSlice.lean:112 | Loop coefficients of the Wilson graph for loop momenta `K`, `g`
+P4.h8.w.h41a | DISFact.OrderOne.ward_loops | OrderOneWardSlice.lean:119 | Both representatives have two loops
+P4.h8.w.d33 | DISFact.OrderOne.loopIx | OrderOneWardSlice.lean:125 | Loop `0` (`K`) and loop `1` (`g`) of a two-loop graph
+P4.h8.w.h41b | DISFact.OrderOne.loopIx_ne | OrderOneWardSlice.lean:128 | The two loops are distinct
+P4.h8.w.h41c | DISFact.OrderOne.coord_cast | OrderOneWardSlice.lean:132 | Coordinate condition transported from two loops
+P4.h8.w.d28 | DISFact.OrderOne.adjRouting | OrderOneWardSlice.lean:138 | Routing of the cut-adjacent graph by `K` and `g`
+P4.h8.w.d29 | DISFact.OrderOne.wilsonRouting | OrderOneWardSlice.lean:172 | Routing of the Wilson graph by `K` (on the cut Wilson line) and `g`
+P4.h8.w.d30 | DISFact.OrderOne.lcComb | OrderOneWardSlice.lean:202 | Combination `a K + b g + c q` of light-cone vectors
+P4.h8.w.d34 | DISFact.OrderOne.adjK | OrderOneWardSlice.lean:207 | Loop momenta `K` and `g` of the two graphs
+P4.h8.w.d35 | DISFact.OrderOne.wilK | OrderOneWardSlice.lean:211 | The same for the Wilson graph
+P4.h8.w.h41 | DISFact.OrderOne.lineMomentum_adjRouting | OrderOneWardSlice.lean:215 | Line momenta in the two routings
+P4.h8.w.h42 | DISFact.OrderOne.lineMomentum_wilsonRouting | OrderOneWardSlice.lean:226 | Line momenta of the Wilson graph
+P4.h8.w.h43 | DISFact.OrderOne.lcComb_target | OrderOneWardSlice.lean:237 | Target-leg momenta for the coefficients of the two routings
 P4.h8.w.h1 | DISFact.OrderOne.flatMatD_metric_vec3_lT | OrderOneWardStep.lean:20 | [GE.E24g] of the metric line `c γ^μ a̸ b̸ e̸ γ_μ` plus the zero `l̸_T` terms...
 P4.h8.w.h2 | DISFact.OrderOne.flatMatD_momenta_vec3_lT | OrderOneWardStep.lean:41 | [GE.E24g] of the momenta line `c P̸ a̸ b̸ e̸ P̸` plus the zero `l̸_T` terms
 P4.h8.w.h3 | DISFact.OrderOne.ward_contraction | OrderOneWardStep.lean:59 | On-shell Ward contraction in both orders
 P4.h8.w.h4 | DISFact.OrderOne.flatMatD_ward | OrderOneWardStep.lean:94 | The hard line of the cut-adjacent graph with an on-shell cut quark `p` is `2...
+P4.h8.w.d15 | DISFact.OrderOne.WardIdx | OrderOneWardSum.lean:19 | Labels of the three target legs
+P4.h8.w.d16 | DISFact.OrderOne.wardAmp | OrderOneWardSum.lean:23 | Three-leg target amplitude of the representatives, with total momentum `K` an...
+P4.h8.w.d17 | DISFact.OrderOne.wardColor | OrderOneWardSum.lean:39 | Colour matrix element in quark-flow order ([P4.h8.h9], [P4.h8.h10])
+P4.h8.w.d18 | DISFact.OrderOne.wardHIdx | OrderOneWardSum.lean:44 | Index of one half-edge from a Dirac, a fundamental and an adjoint label
+P4.h8.w.d19 | DISFact.OrderOne.adjAssign | OrderOneWardSum.lean:53 | Assignment of the cut-adjacent graph with given target labels
+P4.h8.w.d20 | DISFact.OrderOne.wilsonAssign | OrderOneWardSum.lean:61 | Assignment of the Wilson graph with given target labels
+P4.h8.w.h29 | DISFact.OrderOne.targetFactorEdges_three | OrderOneWardSum.lean:70 | Slot order [GE.E11] of a three-leg target with the legs of the representatives
+P4.h8.w.d21 | DISFact.OrderOne.wardSlots | OrderOneWardSum.lean:97 | Slot order of the target legs of the representatives
+P4.h8.w.h30 | DISFact.OrderOne.targetFactorEdges_adjacent | OrderOneWardSum.lean:100 | Slot order [GE.E11] at the cut-adjacent graph
+P4.h8.w.h31 | DISFact.OrderOne.targetFactorEdges_wilson | OrderOneWardSum.lean:121 | Slot order [GE.E11] at the Wilson graph
+P4.h8.w.h32 | DISFact.OrderOne.targetFactor_adjAssign | OrderOneWardSum.lean:143 | Target factor of the cut-adjacent graph on [P4.h8.w.d19]
+P4.h8.w.h33 | DISFact.OrderOne.targetFactor_wilsonAssign | OrderOneWardSum.lean:160 | Target factor of the Wilson graph on [P4.h8.w.d20]
+P4.h8.w.h34 | DISFact.OrderOne.colorFactorD_adjAssign | OrderOneWardSum.lean:177 | Colour factor of the cut-adjacent graph on [P4.h8.w.d19]
+P4.h8.w.h35 | DISFact.OrderOne.col_eq_of_adjacent | OrderOneWardSum.lean:193 | Colour deltas of the cut-adjacent graph
+P4.h8.w.h36 | DISFact.OrderOne.sum_adjacent | OrderOneWardSum.lean:243 | Index sum of the cut-adjacent graph
+P4.h8.w.h37 | DISFact.OrderOne.colorFactorD_wilson_eq | OrderOneWardSum.lean:330 | Colour factor of the Wilson graph on an assignment
+P4.h8.w.h38 | DISFact.OrderOne.vertexColorFactor_wilson_op | OrderOneWardSum.lean:365 | Operator colour deltas of the Wilson graph
+P4.h8.w.h39 | DISFact.OrderOne.sum_wilson | OrderOneWardSum.lean:383 | Index sum of the Wilson graph; the antiquark orientation has the sign of Q7
 R.15a.3.p2j.h18 | DISFact.CtGraphs.flatMatD_metric_lT | PartnerIdentity.lean:25 | [GE.E24g] of the metric Born line `c γ^μ v̸ γ_μ` plus a zero `l̸_T` term
 R.15a.3.p2j.h19 | DISFact.CtGraphs.flatMatD_momenta_lT | PartnerIdentity.lean:41 | [GE.E24g] of the momenta Born line `c P̸ v̸ P̸` plus a zero `l̸_T` term
 R.15a.3.p2j.h22 | DISFact.CtGraphs.photonChainMat | PartnerIdentity.lean:54 | Photon matrix of the Born chain in a photon mode [GE.E24b]
