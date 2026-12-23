@@ -163,8 +163,8 @@ import DISFact.Assembly.OrderOneRelabelPre
 import DISFact.Assembly.OrderOneRelabelWilson
 import DISFact.Assembly.OrderOneRouting
 import DISFact.Assembly.OrderOneTargetOnlyScope
-import DISFact.Assembly.PdfChainGluon
 import DISFact.Assembly.OrderOneWardStep
+import DISFact.Assembly.PdfChainGluon
 import DISFact.Assembly.PdfTwoEmission
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
