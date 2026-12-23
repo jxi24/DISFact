@@ -109,6 +109,9 @@ import DISFact.Ward.CurrentWard
 import DISFact.DimReg.UVSubtraction
 import DISFact.DimReg.SplitUVTerms
 import DISFact.DimReg.SplitGaussian
+import DISFact.DimReg.WilsonScaling
+import DISFact.DimReg.WilsonProof
+import DISFact.DimReg.WilsonScalingProof
 import DISFact.DimReg.OpenTasks
 import DISFact.Graphs.SchemeConstants
 import DISFact.Graphs.OpenTasks
@@ -162,9 +165,11 @@ import DISFact.Assembly.WitnessDimRegReal
 import DISFact.Assembly.WitnessDimRegGroup
 import DISFact.Assembly.WitnessQuarkClassify
 import DISFact.Assembly.WitnessQuarkCuts
+import DISFact.Assembly.WitnessQuarkTargetLeg
 import DISFact.Assembly.WitnessQuarkLoop
 import DISFact.Assembly.WitnessQuarkOrder
 import DISFact.Assembly.WitnessStruckLine
+import DISFact.Assembly.WitnessStruckRegion
 import DISFact.Assembly.WitnessTadpole
 import DISFact.Assembly.WitnessTadpoleColor
 import DISFact.Assembly.PartnerIdentity
