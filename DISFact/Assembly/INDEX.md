@@ -2010,6 +2010,11 @@ R.15a.3.E.h2y13i | DISFact.Chain.labelCount_freshLabel | UVCatEarsSplitR2Four.le
 R.15a.3.E.h2y13i | DISFact.Chain.semF_add | UVCatEarsSplitR2Four.lean:43 | [N.U9] is additive in the integrand
 R.15a.3.E.h2y13i | DISFact.Chain.semF_eq_zero | UVCatEarsSplitR2Four.lean:50 | [N.U9] of a vanishing integrand is `0`
 R.15a.3.E.h2y13i | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four | UVCatEarsSplitR2Four.lean:59 | The `l_ε²` part of [N.E1] vanishes at `d = 4` (word level)
+R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four_of | UVCatEarsSplitR2Poly.lean:23 | [R.15a.3.E.h2y13i] for any term
+R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_snd_parts_four | UVCatEarsSplitR2Poly.lean:43 | `∑ₛ Qₛ(4) γ(…) = 0` at word level
+R.15a.3.E.h2y13k | DISFact.Chain.list_sum_inv_sub_four_smul | UVCatEarsSplitR2Poly.lean:67 | Division by `d − 4` at matrix level
+R.15a.3.E.h2y13l | DISFact.GE.flatMatD_eq_poly_r2 | UVCatEarsSplitR2Poly.lean:96 | The `r = 2` flat-line reduction is polynomial in `d` off `d = 4`
+R.15a.3.E.h2y13m | DISFact.GE.chainMatTD_eq_poly_r2 | UVCatEarsSplitR2Poly.lean:192 | The `r = 2` chain matrix [GE.E24l] is polynomial in `d` off `d = 4`
 R.15a.3.E.h2x5 | DISFact.CtGraphs.uvSubsOf_catEarsFG | UVCatEarsTreeBridge.lean:21 | No UV subgraph in the two-flavour cat's ears
 R.15a.3.E.h2x6 | DISFact.CtGraphs.preIntegrandD_four_catEarsFG | UVCatEarsTreeBridge.lean:39 | `hb` for the two-flavour cat's-ears tree cuts ([R.15c.1.h265])
 R.15a.3.E.h2x7 | DISFact.CtGraphs.disIntegrand_catEarsFG_eq | UVCatEarsTreeBridge.lean:69 | The tree cut integrand in the dim-reg form
