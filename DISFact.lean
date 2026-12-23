@@ -302,6 +302,9 @@ import DISFact.Assembly.UVCatEarsN1Coeff
 import DISFact.Assembly.UVCatEarsN1Born
 import DISFact.Assembly.UVCatEarsN1Tree
 import DISFact.Assembly.UVCatEarsN1TreeAssign
+import DISFact.Assembly.UVCatEarsN1Integral
+import DISFact.Assembly.UVCatEarsN4NotDIS
+import DISFact.Assembly.UVCatEarsN1Regroup
 import DISFact.Assembly.UVCatEarsTreeSum
 import DISFact.Assembly.UVCatEarsTreeSwap
 import DISFact.Assembly.UVCatEarsTreeTransport

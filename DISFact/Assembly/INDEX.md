@@ -2605,6 +2605,48 @@ R.15a.3.E.h2y26f | DISFact.CtGraphs.n1RConst | UVCatEarsN1EtaPre.lean:389 | Cons
 R.15a.3.E.h2y26f | DISFact.CtGraphs.n1R_chainMatMD_photon | UVCatEarsN1EtaPre.lean:395 | The chain `[0, 4]` of N1, right vertex, is constant on every labelling
 R.15a.3.E.h2y26f | DISFact.CtGraphs.n1R_chainMatMD_vertex | UVCatEarsN1EtaPre.lean:412 | The vertex chain of N1, right vertex, with the gluon line named by `σH 10`
 R.15a.3.E.h2y26f | DISFact.CtGraphs.n1R_preIntegrandD_loopForm | UVCatEarsN1EtaPre.lean:441 | The loop form of the N1 pre-integrand, right vertex , on every labelling and...
+R.15a.3.E.h2n14a | DISFact.GE.integral_reindex | UVCatEarsN1Integral.lean:20 | Reindexing a finite product of lines along `e
+R.15a.3.E.h2n14b | DISFact.GE.loopK_eq_mul | UVCatEarsN1Integral.lean:30 | `loopK` is linear in the constant
+R.15a.3.E.h2n14c | DISFact.GE.integral_shellBorn | UVCatEarsN1Integral.lean:37 | `∫_b shellBorn`, abstract in the graph
+R.15a.3.E.h2n14c | DISFact.GE.integral_shellBorn_of_split | UVCatEarsN1Integral.lean:75 | [R.15a.3.E.h2n14c] with the constant split as `K = m · P` and the pointwise i...
+R.15a.3.E.h2n14d | DISFact.CtGraphs.n1Residue | UVCatEarsN1Integral.lean:108 | The value of an N1 loop without its pole factor, `π⁻¹ C_F · 3!8!/(5!14!) · cu...
+R.15a.3.E.h2n14d | DISFact.CtGraphs.loops_catEarsFGCut1 | UVCatEarsN1Integral.lean:115 | The tree cut has two loops
+R.15a.3.E.h2n14d | DISFact.CtGraphs.loops_n1L | UVCatEarsN1Integral.lean:118 | N1, vertex `L`, has three loops
+R.15a.3.E.h2n14d | DISFact.CtGraphs.loops_n1R | UVCatEarsN1Integral.lean:125 | N1, vertex `R`, has three loops
+R.15a.3.E.h2n14d | DISFact.CtGraphs.born_const | UVCatEarsN1Integral.lean:132 | The constants of [R.15a.3.E.h2n13i], [R.15a.3.E.h2n13e] combined
+R.15a.3.E.h2n14e | DISFact.CtGraphs.n1L_integral_shellBorn | UVCatEarsN1Integral.lean:143 | N1f for N1, vertex `L`
+R.15a.3.E.h2n14f | DISFact.CtGraphs.n1L_uvSubValueD_eventually | UVCatEarsN1Integral.lean:182 | The dim-reg UV value of the loop `u` of N1, vertex `L`, on every labelling an...
+R.15a.3.E.h2n14e | DISFact.CtGraphs.n1R_integral_shellBorn | UVCatEarsN1Integral.lean:203 | N1f for N1, vertex `R`
+R.15a.3.E.h2n14f | DISFact.CtGraphs.n1R_uvSubValueD_eventually | UVCatEarsN1Integral.lean:242 | The dim-reg UV value of the loop `u` of N1, vertex `R`, on every labelling an...
+R.15a.3.E.h2n14g | DISFact.CtGraphs.uvSubValueD_withUvSub | UVCatEarsN1Integral.lean:262 | The value [R.15a.d1a] of a loop does not see the list of UV entries
+R.15a.3.E.h2n14g | DISFact.CtGraphs.remainderUVValueD_of_entry | UVCatEarsN1Integral.lean:280 | The UV value [R.15a.d1] of the remainder of an ordinary order-two graph faili...
+R.15a.3.E.h2n14h | DISFact.CtGraphs.n1L_remainderUVValueD_eventually | UVCatEarsN1Integral.lean:306 | The dim-reg UV value of an N1 graph, vertex `L`, for a routing with a [GE.19a...
+R.15a.3.E.h2n14h | DISFact.CtGraphs.n1R_remainderUVValueD_eventually | UVCatEarsN1Integral.lean:331 | The dim-reg UV value of an N1 graph, vertex `R`, for a routing with a [GE.19a...
+R.15a.3.E.h2n16a | DISFact.CtGraphs.n1Rep | UVCatEarsN1Regroup.lean:20 | The two N1 skeletons
+R.15a.3.E.h2n16b | DISFact.CtGraphs.N1Entry | UVCatEarsN1Regroup.lean:27 | The entry hypothesis
+R.15a.3.E.h2n16c | DISFact.CtGraphs.n1L_vertices | UVCatEarsN1Regroup.lean:32 | Vertices of N1, vertex `L`
+R.15a.3.E.h2n16c | DISFact.CtGraphs.n1R_vertices | UVCatEarsN1Regroup.lean:42 | Vertices of N1, vertex `R`
+R.15a.3.E.h2n16c | DISFact.CtGraphs.hasVtx_n1Rep_qqg | UVCatEarsN1Regroup.lean:53 | The `qqg` vertices of an N1 skeleton have the flavour `f` and lie on the side...
+R.15a.3.E.h2n16c | DISFact.CtGraphs.hasVtx_n1Rep_current | UVCatEarsN1Regroup.lean:60 | The current vertex of an N1 skeleton on the other side has the flavour `g`
+R.15a.3.E.h2n16c | DISFact.CtGraphs.eq_of_mem_labellings_n1Rep | UVCatEarsN1Regroup.lean:67 | Labelling classes of different N1 skeletons are disjoint (also at `f = g`)
+R.15a.3.E.h2n16d | DISFact.CtGraphs.card_labellings_of_rigid_legs | UVCatEarsN1Regroup.lean:91 | Rigidity through legs
+R.15a.3.E.h2n16d | DISFact.CtGraphs.card_labellings_n1L | UVCatEarsN1Regroup.lean:130 | N1, vertex `L`, has `5! · 14!` labellings (also at `f = g`)
+R.15a.3.E.h2n16d | DISFact.CtGraphs.card_labellings_n1R | UVCatEarsN1Regroup.lean:138 | N1, vertex `R`, has `5! · 14!` labellings (also at `f = g`)
+R.15a.3.E.h2n16d | DISFact.CtGraphs.card_labellings_n1Rep | UVCatEarsN1Regroup.lean:146 | Each N1 skeleton has `5! · 14!` labellings (also at `f = g`)
+R.15a.3.E.h2n16e | DISFact.CtGraphs.exists_gluon_n1Rep | UVCatEarsN1Regroup.lean:153 | The gluon line of an N1 skeleton has no end at the target
+R.15a.3.E.h2n16e | DISFact.CtGraphs.gluon_target_of_families | UVCatEarsN1Regroup.lean:171 | Two families whose gluon lines all end at the target
+R.15a.3.E.h2n16e | DISFact.CtGraphs.not_catEarsN2_of_n1Rep | UVCatEarsN1Regroup.lean:183 | No N1 labelling is an N2 labelling
+R.15a.3.E.h2n16f | DISFact.CtGraphs.forall_labellings_of_entry | UVCatEarsN1Regroup.lean:196 | A property of the relabellings with an entry holds on the whole class, if all...
+R.15a.3.E.h2n16f | DISFact.CtGraphs.n1L_labellings_eventually | UVCatEarsN1Regroup.lean:209 | The UV value near `ε = 0` on every labelling of N1, vertex `L`, if all have a...
+R.15a.3.E.h2n16f | DISFact.CtGraphs.n1R_labellings_eventually | UVCatEarsN1Regroup.lean:221 | The UV value near `ε = 0` on every labelling of N1, vertex `R`, if all have a...
+R.15a.3.E.h2n16f | DISFact.CtGraphs.n1ClassResidue | UVCatEarsN1Regroup.lean:232 | The residue on the class of `p = (f, g, b)`
+R.15a.3.E.h2n16f | DISFact.CtGraphs.n1Rep_remainderUVValueD_eventually | UVCatEarsN1Regroup.lean:238 | The UV value of every N1 labelling near `ε = 0`, under [R.15a.3.E.h2n16b]
+R.15a.3.E.h2n16g | DISFact.CtGraphs.n1Rep_mem | UVCatEarsN1Regroup.lean:249 | The N1 skeletons are in the h2n sum and have no counterterm vertex
+R.15a.3.E.h2n16g | DISFact.CtGraphs.exists_class_of_or | UVCatEarsN1Regroup.lean:264 | Two families indexed by `Bool`
+R.15a.3.E.h2n16g | DISFact.CtGraphs.mem_ordinary_iff | UVCatEarsN1Regroup.lean:275 | Under [R.15a.3.E.h2n16b] the ordinary non-N2 graphs of the h2n sum are exactl...
+R.15a.3.E.h2n16h | DISFact.CtGraphs.sum_n1Rep | UVCatEarsN1Regroup.lean:304 | Regrouping over the N1 labelling classes
+R.15a.3.E.h2n16i | DISFact.CtGraphs.hasDerivAt_s8Value | UVCatEarsN1Regroup.lean:319 | The slope of the S8 value at `ε = 0`
+R.15a.3.E.h2n16 | DISFact.CtGraphs.tendsto_sum_notKeep_of_n1Entry | UVCatEarsN1Regroup.lean:339 | N1g, conditional
 R.15a.3.E.h2y13aw | DISFact.CtGraphs.TgtPlusOK | UVCatEarsN1TargetMeas.lean:24 | The outer point is off the target's support boundary
 R.15a.3.E.h2y13bg | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_base_ae | UVCatEarsN1TargetMeas.lean:37 | Measurability of the target factor of a base term along a family of loop mome...
 R.15a.3.E.h2y13bh | DISFact.CtGraphs.hardMapMinus_base_of_noCut | UVCatEarsN1TargetMeas.lean:107 | The hard map [GE.E15m6] of a base term without cut loops and `hardPlus` is th...
@@ -2667,6 +2709,17 @@ R.15a.3.E.h2n12c | DISFact.CtGraphs.n1R_vertexColor | UVCatEarsN1TreeAssign.lean
 R.15a.3.E.h2n12d | DISFact.CtGraphs.colorFactorD_n1RExt | UVCatEarsN1TreeAssign.lean:403 | Colour factor of an extension, vertex `R`
 R.15a.3.E.h2n12e | DISFact.CtGraphs.targetFactor_n1RExt | UVCatEarsN1TreeAssign.lean:443 | Target factor of an extension, vertex `R`
 R.15a.3.E.h2n12f | DISFact.CtGraphs.n1R_sum_assign | UVCatEarsN1TreeAssign.lean:484 | The label sum of N1, vertex `R`, over the inner half-edges gives `C_F` times...
+R.15a.3.E.h2n15a | DISFact.CtGraphs.isTargetLegCorrection_bubble | UVCatEarsN4NotDIS.lean:19 | Two QCD vertices `a`, `b` joined by a line, with a line to the target and at...
+R.15a.3.E.h2n15b | DISFact.CtGraphs.isTargetLegCorrection_catEarsSelfEnergyLeftFG | UVCatEarsN4NotDIS.lean:48 | The bubble of `catEarsSelfEnergyLeftFG` is a correction on a target leg
+R.15a.3.E.h2n15b | DISFact.CtGraphs.isTargetLegCorrection_catEarsSelfEnergyLeftCut | UVCatEarsN4NotDIS.lean:56 | The bubble of `catEarsSelfEnergyLeftCut` is a correction on a target leg
+R.15a.3.E.h2n15b | DISFact.CtGraphs.isTargetLegCorrection_catEarsSelfEnergyLeft'FG | UVCatEarsN4NotDIS.lean:64 | The bubble of `catEarsSelfEnergyLeft'FG` is a correction on a target leg
+R.15a.3.E.h2n15b | DISFact.CtGraphs.isTargetLegCorrection_catEarsSelfEnergyLeft'Cut | UVCatEarsN4NotDIS.lean:72 | The bubble of `catEarsSelfEnergyLeft'Cut` is a correction on a target leg
+R.15a.3.E.h2n15b | DISFact.CtGraphs.isTargetLegCorrection_catEarsSelfEnergyRightFG | UVCatEarsN4NotDIS.lean:80 | The bubble of `catEarsSelfEnergyRightFG` is a correction on a target leg
+R.15a.3.E.h2n15b | DISFact.CtGraphs.isTargetLegCorrection_catEarsSelfEnergyRightCut | UVCatEarsN4NotDIS.lean:88 | The bubble of `catEarsSelfEnergyRightCut` is a correction on a target leg
+R.15a.3.E.h2n15b | DISFact.CtGraphs.isTargetLegCorrection_catEarsSelfEnergyRight'FG | UVCatEarsN4NotDIS.lean:96 | The bubble of `catEarsSelfEnergyRight'FG` is a correction on a target leg
+R.15a.3.E.h2n15b | DISFact.CtGraphs.isTargetLegCorrection_catEarsSelfEnergyRight'Cut | UVCatEarsN4NotDIS.lean:104 | The bubble of `catEarsSelfEnergyRight'Cut` is a correction on a target leg
+R.15a.3.E.h2n15c | DISFact.CtGraphs.not_isDIS_of_families | UVCatEarsN4NotDIS.lean:112 | Eight families with a correction on a target leg have no DIS labelling
+R.15a.3.E.h2n15 | DISFact.CtGraphs.not_isDIS_of_catEarsN4 | UVCatEarsN4NotDIS.lean:142 | No N4 graph is a DIS graph
 R.15a.3.E.h2j1a | DISFact.CtGraphs.catEarsVertexLeftFG | UVCatEarsOrdinary.lean:22 | Two-flavor cat's ears with a vertex correction at the left photon vertex
 R.15a.3.E.h2j1b | DISFact.CtGraphs.catEarsVertexLeftFG_mem_disGraphs | UVCatEarsOrdinary.lean:35 | `catEarsVertexLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [R.1...
 R.15a.3.E.h2j2a | DISFact.CtGraphs.catEarsTriangleLeftFG | UVCatEarsOrdinary.lean:82 | Two-flavor cat's ears with a quark triangle at the left photon vertex
