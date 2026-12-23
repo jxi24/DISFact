@@ -157,6 +157,7 @@ import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.OrderOneTargetOnlyScope
+import DISFact.Assembly.PdfTwoEmission
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero
 import DISFact.Assembly.StruckLineCheck

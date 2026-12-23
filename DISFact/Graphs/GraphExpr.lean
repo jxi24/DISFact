@@ -3157,17 +3157,22 @@ noncomputable def chainMatTD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : �
 
 /-! ### PDF terms in `d` dimensions (quark and antiquark operators; Q7, Q-G8, B22 (a)) -/
 
-/-- **[GE.E32]** The additional target supported at order one has a quark, an antiquark
-and one gluon attached outside the target (B74 (A)). -/
-def pdfThreeLegTarget (vT : Fin Γ.g.nV) : Bool :=
+/-- **[GE.E32]** A target with one quark leg, one antiquark leg and at least one gluon leg, every
+gluon ending on the Wilson line (an `eikonalG` vertex), at any order.
+
+Old → new (B94 item 1 (A), project lead 2026-12-22, as reduced by Q-TLEG): `pdfThreeLegTarget`, i.e.
+`gPower = 1` and exactly three legs `q, q̄, g` with the gluon ending off the target (B74 (A)) → any
+number of gluons, all at `eikonalG` vertices. A target gluon on the quark chain at order one is a
+correction on a target leg, which Q-TLEG excludes from the PDF graphs. -/
+def pdfGluonLegTarget (vT : Fin Γ.g.nV) : Bool :=
   let hs := hList Γ vT
-  Γ.g.gPower == 1 && hs.length == 3 &&
+  decide (3 ≤ hs.length) &&
     hs.all (fun h => match Γ.g.field h with
-      | .quark _ | .antiquark _ | .gluon => true
+      | .quark _ | .antiquark _ => true
+      | .gluon => Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .eikonalG
       | _ => false) &&
-    hs.any (fun h => match Γ.g.field h with | .quark _ => true | _ => false) &&
-    hs.any (fun h => match Γ.g.field h with | .antiquark _ => true | _ => false) &&
-    hs.any (fun h => Γ.g.field h == .gluon && Γ.g.vtx (Γ.g.pair h) != vT)
+    hs.countP (fun h => match Γ.g.field h with | .quark _ => true | _ => false) == 1 &&
+    hs.countP (fun h => match Γ.g.field h with | .antiquark _ => true | _ => false) == 1
 
 /-- **[GE.E32] The quark chain of a PDF term:** `(hs₁, hs₂, s)`.
 * `hs₁` is the fermion flow from the target's quark leg to the first operator vertex `v₁` it
@@ -3181,7 +3186,7 @@ The operator's `γ⁺/2` joins the two pieces [GE.E32c] as
 `(γ⁺/2)[row at v₂'s outgoing quark, column at the quark entering v₁]`. This is [GE.E13a]'s
 `(γ⁺/2)[hR, hL]` for a quark and `s · (γ⁺/2)[hL, hR]` for an antiquark.
 `none` outside the scope: not a PDF term, the gluon operator (TODO), a target with neither two legs
-nor the order-one shape [GE.E32] `pdfThreeLegTarget`, pair projections, other than two operator vertices,
+nor the shape [GE.E32] `pdfGluonLegTarget` (B94 item 1 (A)), pair projections, other than two operator vertices,
 walks that do not end at an operator of
 parton `a` and at the target, or a vertex that is neither the target, an operator, an eikonal
 vertex, nor a `qqg` vertex on the chain. -/
@@ -3209,7 +3214,7 @@ def pdfChain (t : Term Γ) : Option (List (Fin Γ.g.nH) × List (Fin Γ.g.nH) ×
             match Γ.g.kind v with
             | .qqg _ => true
             | _ => false
-          if ((hList Γ vT).length == 2 || pdfThreeLegTarget vT) &&
+          if ((hList Γ vT).length == 2 || pdfGluonLegTarget vT) &&
               t.pairProj.isEmpty && ops.length == 2 &&
               Γ.g.kind v1 == .pdfOp a && Γ.g.kind v2 == .pdfOp a &&
               Γ.g.kind (Γ.g.vtx (Γ.g.pair (hs2.getLast?.getD g0))) == .target &&
@@ -3253,27 +3258,43 @@ noncomputable def eikVertexD (ch : List (Fin Γ.g.nH × (ℂ × GEnd × GEnd))) 
 noncomputable def pdfJunction (s : ℂ) : List (Chain.FTerm (Fin 4 → ℂ)) :=
   [(s / 2, [Chain.Atom.vec (cvec ⟨0, 1, 0⟩)])]
 
-/-- **[GE.E32d]** The half-edge supplying the plus component of the uncut Wilson propagator.
-For one emission from a three-leg target (B76 (A), Q7), use the gluon momentum with the
-Fourier sign of the Wilson integral: `−g⁺` on the left and `g⁺` on the right for `g` flowing
-out of the target. Otherwise use the near end of the Wilson segment. -/
-def eikPropagatorEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH :=
-  let near := if eikNear h then h else Γ.g.pair h
-  let v := Γ.g.vtx (Γ.g.pair near)
-  if Γ.g.kind v == .eikonalG then
-    match findField Γ v .gluon 0 with
-    | some hg =>
-      let hT := Γ.g.pair hg
-      let vT := Γ.g.vtx hT
-      if Γ.g.kind vT == .target && pdfThreeLegTarget vT then
-        if Γ.side v then hg else hT
-      else near
-    | none => near
-  else near
+/-- **[GE.E32d]** The operator-side half-edge of a Wilson-line segment. -/
+def eikNearEnd (h : Fin Γ.g.nH) : Fin Γ.g.nH := if eikNear h then h else Γ.g.pair h
 
-/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator. -/
+/-- **[GE.E32d]** The emissions seen by a Wilson-line segment: the gluon half-edges at the `eikonalG`
+vertices from this segment outwards to the cut, on the segment's side (the cut segment ends the
+walk and adds nothing). -/
+def eikOuterGluons (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
+  (eikChain Γ.g.nH (eikNearEnd h)).filterMap fun e =>
+    let v := Γ.g.vtx (Γ.g.pair e)
+    if Canon.isCut Γ e then none
+    else if Γ.g.kind v == .eikonalG then findField Γ v .gluon 0 else none
+
+/-- **[GE.E32d]** The half-edges whose plus momenta add up to the uncut Wilson propagator's, when every
+gluon seen by the segment [GE.E32d] comes from the target [GE.E32] `pdfGluonLegTarget`; else empty.
+With `g` flowing out of the target, a gluon counts as `−g⁺` on the left (its half-edge at the Wilson
+line) and `g⁺` on the right (its half-edge at the target), the Fourier sign of the Wilson integral
+(B76 (A), Q7).
+
+Old → new (B94 item 1 (A), project lead 2026-12-22): `eikPropagatorEnd`, the half-edge of the single
+gluon of a three-leg target → all emissions between the segment and the cut. -/
+def eikEmissions (h : Fin Γ.g.nH) : List (Fin Γ.g.nH) :=
+  let gs := eikOuterGluons h
+  if gs.all fun hg => Γ.g.kind (Γ.g.vtx (Γ.g.pair hg)) == .target &&
+      pdfGluonLegTarget (Γ.g.vtx (Γ.g.pair hg))
+  then gs.map fun hg => if Γ.side (Γ.g.vtx hg) then hg else Γ.g.pair hg
+  else []
+
+/-- **[GE.E32d]** The plus component in the Q7 Wilson denominator: the sum over the target gluons
+absorbed between this segment and the cut [GE.E32d] `eikEmissions`, as in Collins (7.49)–(7.51) (the
+segment next to the operator carries all of them); without such gluons the routed plus momentum at
+the near end.
+
+Old → new (B94 item 1 (A), project lead 2026-12-22): the plus component of one half-edge → this sum.
+The same value for one emission. -/
 noncomputable def eikPropagatorPlus (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) : ℝ :=
-  (t.propMom (eikPropagatorEnd h) H.loops).plus
+  if (eikEmissions h).isEmpty then (t.propMom (eikNearEnd h) H.loops).plus
+  else ((eikEmissions h).map fun k => (t.propMom k H.loops).plus).sum
 
 /-- **[GE.E32d] Eikonal propagators** of a PDF term (Q7, [N.W2]): `±i/(p⁺ ± iη)` on each uncut
 eikonal line, with `p⁺` from `eikPropagatorPlus`, and `1` on the cut eikonal line (its
@@ -3302,8 +3323,8 @@ noncomputable def pdfMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
   flatMatD H d (((gluonReps (Γ := Γ)).map fun h =>
       (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap (pdfLineD t H η hs₁ hs₂ s))
 
-/-- **[GE.E26a]** The three-leg PDF matrix uses the unamputated target gluon slot in both
-the quark-gluon and Wilson-line vertices (Q-G4, Q7, B74 (A)). -/
+/-- **[GE.E26a]** The PDF matrix with target gluon legs [GE.E32] `pdfGluonLegTarget` uses the unamputated target gluon slot in both
+the quark-gluon and Wilson-line vertices (Q-G4, Q7, B74 (A), B94 item 1 (A)). -/
 noncomputable def pdfTargetMatD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ)
     (hs₁ hs₂ : List (Fin Γ.g.nH)) (s : ℂ) (μT : Fin Γ.g.nH → Fin 4) :
     Matrix (Fin 4) (Fin 4) ℂ :=
@@ -3376,7 +3397,7 @@ instance (σ : Assign Γ) : Decidable (tgtSpinOnly σ) := by
 the labelling factor, the sign of closed fermion loops, the eikonal propagators [GE.E32d], and the
 sum over colour assignments and the target's Dirac indices of
 `colour × T.amp × M[row at the end of hs₂, column at the start of hs₁]`, `M` the PDF chain
-[GE.E32f], using the same assignment's unamputated gluon slot on the three-leg target. As in four
+[GE.E32f], using the same assignment's unamputated gluon slots on a target with gluon legs. As in four
 dimensions ([GE.E13]): no `1/(4π)` and no photon weights (Agent H's Born
 ledger). `0` outside the scope of [GE.E32]. -/
 noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (d : ℂ) : ℂ :=
@@ -3390,7 +3411,7 @@ noncomputable def pdfPreIntegrandD (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (
       let hT := Γ.g.pair hk
       label * (-1 : ℂ) ^ closedFermionLoops (Γ := Γ) * eikLinesD t H η *
         ∑ σ ∈ Finset.univ.filter (fun σ : Assign Γ => tgtSpinOnly σ),
-          let M := if pdfThreeLegTarget vT then
+          let M := if pdfGluonLegTarget vT then
               pdfTargetMatD t H η d hs₁ hs₂ s (fun h => spin4 (Γ.g.field h) (σ h).1)
             else pdfMatD t H η d hs₁ hs₂ s
           colorFactorD t σ * targetFactor tE σ H.loops vT *
