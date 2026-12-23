@@ -224,6 +224,22 @@ theorem cutFrame_congr (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
   simp only [GE.cutJac, GE.hardCutOf, hH, hp, hM, hr, hk]
   rfl
 
+/-- **[R.15a.3.p3.h5m4]** The cut data in `(ℓ⁻, ℓ_T)` ([GE.E15m2], [GE.E15m5]) agree under the
+hypotheses of [R.15a.3.p3.h5m2] (B99 (A), 4-d side). -/
+theorem cutFrameMinus_congr (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
+    (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h) :
+    (∀ (i : Fin (GE.cutReps (Γ := Γ)).length) dir lsq L,
+      GE.cutTargetPlus t₂ dir lsq L ((GE.cutReps (Γ := Γ)).get i) =
+        GE.cutTargetPlus t₁ dir lsq L ((GE.cutReps (Γ := Γ)).get i)) ∧
+      GE.hardCutOf t₂ = GE.hardCutOf t₁ ∧ GE.cutJacMinus t₂ = GE.cutJacMinus t₁ := by
+  obtain ⟨-, hM, hH, -⟩ := cutFrame_congr hk hr hp hl
+  have hO : GE.hardCutOf t₂ = GE.hardCutOf t₁ := by simp only [GE.hardCutOf, hH, hp]
+  refine ⟨fun i dir lsq L => ?_, hO, ?_⟩
+  · simp only [GE.cutTargetPlus, fun d => (cutLine_data_congr hk hr hl i).2.2.1 d, hr, hk]
+  · funext L
+    simp only [GE.cutJacMinus, hO, hM, hr, hk]
+    rfl
+
 /-- **[R.15a.3.p3.h5m3] Transport of [LF.27a] along equal free-loop predicates:** the virtual-loop
 value over `{j // c₂ j = false}` of a function read through the identification with
 `{j // c₁ j = false}` is the value over the latter, when `c₂ = c₁` and the damping sets agree. -/
@@ -239,8 +255,9 @@ theorem minusValue_subtype_congr {n : ℕ} {c₁ c₂ : Fin n → Bool} (hc : �
 /-- **[R.15a.3.p3.h5m] The frame of [GE.E30a] reads the line substitutions only on the cut
 lines:** for two terms with the same kinematics, routing and `hardPlus`, and the same `lsub` on the
 cut lines [GE.E14f], the free loops, the cut Jacobian [GE.E15m5] and the on-shell hard kinematics
-[GE.E15m6] agree ([R.15a.3.p3.h5m1]–[R.15a.3.p3.h5m3]), so the pointwise input [GE.E30b] of `t₂` is `t₁`'s frame around
-`t₂`'s pre-integrand [GE.E26]. -/
+[GE.E15m6] agree ([R.15a.3.p3.h5m1]–[R.15a.3.p3.h5m3]), so `uvBarPoint t₂` [GE.E30b] (hence every shell of
+[GE.E30a]) is `t₁`'s frame around `t₂`'s pre-integrand [GE.E26]. Old → new (B99 (A), 4-d side): the frame of [GE.E14a], [GE.E14m] → that of
+[GE.E15m5], [GE.E15m6], as in [GE.E30b]. -/
 theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
     (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h)
     (hlp : t₂.leadingPower = t₁.leadingPower)
@@ -254,7 +271,8 @@ theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.r
             GE.preIntegrandD t₂ ⟨Pi.single u 1,
               (GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
               true⟩ η (4 - 2 * ε) := by
-  obtain ⟨hS, hMat, hH, hJ⟩ := cutFrame_congr hk hr hp hl
+  obtain ⟨hS, hMat, hH, -⟩ := cutFrame_congr hk hr hp hl
+  obtain ⟨hT, hO, hJ⟩ := cutFrameMinus_congr hk hr hp hl
   have hD := cutLine_data_congr hk hr hl
   have hHC : GE.hardCutOf t₂ = GE.hardCutOf t₁ := by unfold GE.hardCutOf; rw [hH, hp]
   have hFL : ∀ j, GE.cutLoop t₂ j = GE.cutLoop t₁ j := fun j => by simp only [GE.cutLoop, hS]
@@ -264,8 +282,7 @@ theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.r
   have hCS : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.cutSolvePlus t₂ dir lsq ℓ m =
       GE.cutSolvePlus t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m
-    simp only [GE.cutSolvePlus, hFP, hMat, GE.cutTargetPlus, hHC,
-      fun i => (hD i).2.2.1, hr, hk]
+    simp only [GE.cutSolvePlus, hFP, hMat, hT, hO, hr, hk]
   have hA : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.assembleMinusD t₂ dir lsq ℓ m =
       GE.assembleMinusD t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m; funext j; simp only [GE.assembleMinusD, hFL, hS, hCS]
@@ -278,12 +295,8 @@ theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.r
       GE.hardMapMinus t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m
     simp only [GE.hardMapMinus, hA, hp, hH, fun i => (hD i).1, fun i => (hD i).2.1,
-      fun i => (hD i).2.2.1, hFL, hr, hFT]
-  have hJ' : GE.cutJacMinus t₂ = GE.cutJacMinus t₁ := by
-    funext L
-    have hF0 : GE.freePartMinus t₂ L 0 = GE.freePartMinus t₁ L 0 := hFP L 0
-    simp only [GE.cutJacMinus, hHC, hMat, hF0, hr, hk]
-  simp only [GE.uvBarPoint, hJ', hM]
+      fun i => (hD i).2.2.1, hFL, hS, hr, hFT]
+  simp only [GE.uvBarPoint, hJ, hM]
   congr 1
   exact minusValue_subtype_congr hFL _ _ (fun j => by simp only [GE.virtFree, GE.tgtLoop, hr])
     (fun m => ((GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
@@ -305,7 +318,7 @@ theorem vertexLeft_cutReps_outside (f : Fin th.nf) :
   fin_cases h <;> simp_all [GE.Canon.isCut] <;> decide
 
 /-- **[R.15a.3.p3.h5o] `T₁V` and `T₀T₁V` share the frame of [GE.E30a]:** for the terms of
-[R.15a.3.p3.h5k] on `vertexLeft` (`A₀ = {0}`, `A₁ = {0, 3}`), the pointwise input [GE.E30b] of `t₂` is `t₁`'s frame
+[R.15a.3.p3.h5k] on `vertexLeft` (`A₀ = {0}`, `A₁ = {0, 3}`), `uvBarPoint t₂` [GE.E30b] is `t₁`'s frame
 (cut Jacobian, free loops, on-shell hard kinematics) around `t₂`'s pre-integrand
 ([R.15a.3.p3.h5m], [R.15a.3.p3.h5l], [R.15a.3.p3.h5n]). The concrete hypothesis of
 [R.15a.3.p3.h5k] is therefore a statement about `preIntegrandD t₁ − preIntegrandD t₂` at common

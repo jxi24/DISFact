@@ -1468,8 +1468,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h1 | `DISFact.remainderUVValueD_eq_zero_of_uvSubsOf_nil` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | No `uvSub` entry, no UV-subtraction value |
 | R.15a.3.p3.h2 | `DISFact.remainderUVValueD_eq_sum_of_hasCt_false` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | Closed form of the UV-subtraction value without counterterm vertices |
 | R.15a.3.p3.h3 | `DISFact.sum_nonCtGraphs_remainderUVValueD_lowOrder` | `DISFact/Assembly/UVCancelNonCt.lean` | theorem | proved | The low-order case of [R.15a.3.p3] |
-| R.15a.3.p3.A6.1 | `DISFact.GE.uvBarInput_isBigO_twoPoleG` (old `uvBarInput_eventually_twoPoleG` removed) | `DISFact/Assembly/UVCancelVertexLeftKH.lean` | theorem | proved | old TODO-sorry removed; new KH for `Re ε < 1` (decided by lead: (A), B62) |
-| R.15a.3.p3.A6.6 | `DISFact.three_limits_of_isBigO` | `DISFact/Assembly/UVCancelVertexLeftChainBeta.lean` | theorem | proved | The three `hbar` limits up to `O(s⁻²)` |
 | P4.h8.w1 | `DISFact.wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | def | def |  |
 | P4.h8.w2 | `DISFact.continuous_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
 | P4.h8.w3 | `DISFact.wilsonCutoff_even` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
@@ -1601,9 +1599,128 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.HasQuarkOrder.not_isDIS_legSecond` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | Q-TLEG |
 | P5.V.d2 | `DISFact.HasQuarkOrder.kept_of_isDIS` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | Q-TLEG |
 | P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_le_two_of_kept_orders` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | The witness clause for `k ≤ 2` from the four kept orderings |
+| P5.V.d2 | `DISFact.GE.contract_sandwich_slash` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.slash_struck_real` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved | Numerator of the real cut |
+| P5.V.d2 | `DISFact.GE.colOne` | `DISFact/Assembly/WitnessStruckCore.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.colOf` | `DISFact/Assembly/WitnessStruckCore.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.adjLab` | `DISFact/Assembly/WitnessStruckCore.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.card_mul_sum_assign` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.sum_label_quark` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.sum_label_gluon` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.sum_assign_quark` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.sum_assign_gluon` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.VertexLegs` | `DISFact/Assembly/WitnessStruckCore.lean` | structure | def |  |
+| P5.V.d2 | `DISFact.GE.vertexFactor_qqg` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.gluonScalar` | `DISFact/Assembly/WitnessStruckCore.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.g_basisSlot` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.lineFactor_gluon` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckLegs` | `DISFact/Assembly/WitnessStruckCore.lean` | structure | def | Half-edges of the struck-line insertion |
+| P5.V.d2 | `DISFact.GE.spinOf_update_ne` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.colOf_update_ne` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.adjLab_update_ne` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckBody` | `DISFact/Assembly/WitnessStruckCore.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.struckMat` | `DISFact/Assembly/WitnessStruckCore.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.struckCol` | `DISFact/Assembly/WitnessStruckCore.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.sum_struck_core` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved | The label sum of the struck-line insertion |
+| P5.V.d2 | `DISFact.GE.struckMat_slash` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckMat_res` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.d4_gamma` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.quarkLineMat_uncut` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.quarkLineMat_prop` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.quarkLineMat_num` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.quarkLineMat_cut` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.quarkLineMat_cutRes` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckInsertion` | `DISFact/Assembly/WitnessStruckCuts.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.isCut_a` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.isCut_b` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.isCut_c` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.isCut_g` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.off_target` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckInsertion_real` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved | Real cut |
+| P5.V.d2 | `DISFact.GE.struckInsertion_left` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved | Virtual cut, loop left |
+| P5.V.d2 | `DISFact.GE.struckInsertion_right` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved | Virtual cut, loop right |
+| P5.V.d2 | `DISFact.GE.filter_finRange_eq_singleton` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.quark_cases` | `DISFact/Assembly/WitnessStruckCuts.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckDisc` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | def | def | Collinear region |
+| P5.V.d2 | `DISFact.LF.measurableSet_struckDisc` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckPlusReal_sub_le` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.integrableOn_struckDisc` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.ae_struckRel_ne_zero` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.integrableOn_struckSum` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved | The three cuts of the struck line are integrable together |
+| P5.V.d2 | `DISFact.LF.uvSubtractionRay_of_form` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.rayBound` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | def | def |  |
+| P5.V.d2 | `DISFact.LF.integrable_rayBound` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.integrableOn_inv_sqrt_mul` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.norm_uvBump_le_rayBound` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckRegionLeft` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | def | def |  |
+| P5.V.d2 | `DISFact.LF.struckRegionRight` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | def | def |  |
+| P5.V.d2 | `DISFact.LF.struckRel_zero` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckRegionLeft_eq` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckRegionRight_eq` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckRegion` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | def | def | The region term `T_{T}` of the struck-line graph, all three cuts |
+| P5.V.d2 | `DISFact.LF.integrableOn_struckRegion` | `DISFact/Assembly/WitnessStruckIntegrable.lean` | theorem | proved | The region term `T_{T}` of the struck line is integrable |
+| P5.V.d2 | `DISFact.LF.minusValue_two` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.minusValue_two_of_pos_neg` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.minusValue_two_of_same_sign` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckRel` | `DISFact/Assembly/WitnessStruckKernel.lean` | def | def |  |
+| P5.V.d2 | `DISFact.LF.struckPlusReal` | `DISFact/Assembly/WitnessStruckKernel.lean` | def | def |  |
+| P5.V.d2 | `DISFact.LF.struckLoopPlus` | `DISFact/Assembly/WitnessStruckKernel.lean` | def | def |  |
+| P5.V.d2 | `DISFact.LF.struckPlusReal_sub` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.gluonPlus_sub_struckLoopPlus` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struck_virtuality` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckRealK` | `DISFact/Assembly/WitnessStruckKernel.lean` | def | def | Real cut |
+| P5.V.d2 | `DISFact.LF.struckLeftK` | `DISFact/Assembly/WitnessStruckKernel.lean` | def | def | Virtual cut, loop left of the cut |
+| P5.V.d2 | `DISFact.LF.struckRightK` | `DISFact/Assembly/WitnessStruckKernel.lean` | def | def | Virtual cut, loop right of the cut |
+| P5.V.d2 | `DISFact.LF.struckRealK_eq` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckLeftK_eq` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckRightK_eq` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.tendsto_pole_kernel` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.tendsto_struckLeftK` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.tendsto_struckRightK` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.struckSum` | `DISFact/Assembly/WitnessStruckKernel.lean` | def | def | Sum of the three cuts |
+| P5.V.d2 | `DISFact.LF.struckSum_eq` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved | The `1/P²` of the three cuts cancels |
+| P5.V.d2 | `DISFact.LF.struckSum_eq_of_const` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.norm_struckSum_le` | `DISFact/Assembly/WitnessStruckKernel.lean` | theorem | proved | Pointwise bound of the summed cuts |
 | P5.V.d2 | `DISFact.HasQuarkOrder.qCoeff_step` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.HasQuarkOrder.onShellInsertion_of_struck` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved | Virtual cuts of the struck-line self-energy are on-shell insertions |
 | P5.V.d2 | `DISFact.HasQuarkOrder.termEval_eq_struckEval_of_struck` | `DISFact/Assembly/WitnessStruckLine.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckPhi` | `DISFact/Assembly/WitnessStruckLink.lean` | def | def | The functional outside the insertion |
+| P5.V.d2 | `DISFact.GE.struckPhi_add` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckPhi_smul` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.slash_affine_plus` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckPhi_slash` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.preIntegrand_eq_struckPhi` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved | `preIntegrand` as the common functional at the insertion |
+| P5.V.d2 | `DISFact.GE.gluonScalar_pair` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.closedFermionLoops_eq_zero` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.quarkLineMat_target` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.targetFactorEdges_struck` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.disPrefactor_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.vertexFactor_current_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.targetFactor_struck_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckOuter_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckPhi_congr` | `DISFact/Assembly/WitnessStruckLink.lean` | theorem | proved | The functional is the same on every cut |
+| P5.V.d2 | `DISFact.GE.StruckGraph.coeffs` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved | Momentum conservation at the insertion |
+| P5.V.d2 | `DISFact.GE.StruckGraph.momenta` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.cvec_of_add` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.factorTerm_of_exact` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.lineMomentum_pair_neg` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.tendsto_virtuality` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.tendsto_termEvalAt_struck_real` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved | The real cut of the struck line in the evaluator |
+| P5.V.d2 | `DISFact.GE.StruckGraph` | `DISFact/Assembly/WitnessStruckReduce.lean` | structure | def | Half-edges of a struck-line graph |
+| P5.V.d2 | `DISFact.GE.exists_struckGraph` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.lineRep` | `DISFact/Assembly/WitnessStruckReduce.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.lineRep_cases` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.lineRep_lt` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.lineFactor_quarkRep` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.vertexFactor_current` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.vertexFactor_current_none` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.vertexFactor_current_update` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.lineFactor_gluonRep` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckOuter` | `DISFact/Assembly/WitnessStruckReduce.lean` | def | def | Everything outside the insertion |
+| P5.V.d2 | `DISFact.GE.struckOuter_update` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.disPrefactor` | `DISFact/Assembly/WitnessStruckReduce.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.preIntegrand_dis` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.preIntegrand_struck` | `DISFact/Assembly/WitnessStruckReduce.lean` | theorem | proved | `preIntegrand` of a struck-line graph |
 | P5.V.d2 | `DISFact.LF.lfPole_struckHat_injective` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.LF.minusValue_struckHat` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved | The `l⁻` value of the projected virtual struck loop |
 | P5.V.d2 | `DISFact.LF.minusValue_struckHat_of_pos` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved |  |
@@ -1611,6 +1728,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.LF.struckHatReal` | `DISFact/Assembly/WitnessStruckRegion.lean` | def | def | Kernel of the real cut of the projected struck line |
 | P5.V.d2 | `DISFact.LF.le_struckHatReal` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.LF.not_integrableOn_struckHatReal` | `DISFact/Assembly/WitnessStruckRegion.lean` | theorem | proved | The real cut of the projected struck line is not integrable |
+| P5.V.d2 | `DISFact.GE.flatMap_eq_of_single` | `DISFact/Assembly/WitnessStruckRules.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckLines_struck` | `DISFact/Assembly/WitnessStruckRules.lean` | theorem | proved | The struck pair |
+| P5.V.d2 | `DISFact.GE.struckSE_struck` | `DISFact/Assembly/WitnessStruckRules.lean` | theorem | proved | The residue term |
+| P5.V.d2 | `DISFact.lineMomentum_plus_eq` | `DISFact/Assembly/WitnessStruckRules.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.lineMomentum_assembleMinusD_minus_perp` | `DISFact/Assembly/WitnessStruckRules.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.lineMomentum_assembleMinusD_plus` | `DISFact/Assembly/WitnessStruckRules.lean` | theorem | proved | The cut `δ⁺` are solved |
+| P5.V.d2 | `DISFact.dot_cutLine_eq_zero` | `DISFact/Assembly/WitnessStruckRules.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.openChain_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.openChains_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.pairChain_eq_none_of_ggg` | `DISFact/Assembly/WitnessTadpole.lean` | theorem | proved |  |
@@ -2570,6 +2694,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35s.d6 | `DISFact.uvLogCoeff` | `DISFact/DimReg/UVSubtraction.lean` | def | def | `t⁻¹` coefficient |
 | G.35s.d7 | `DISFact.uvCompensator` | `DISFact/DimReg/UVSubtraction.lean` | def | def | Compensator coefficient |
 | G.35s.d8 | `DISFact.uvSubtraction` | `DISFact/DimReg/UVSubtraction.lean` | def | def | The option (iii′) subtraction term |
+| G.35s.9 | `DISFact.uvSubtraction_zero` | `DISFact/DimReg/UVSubtraction.lean` | theorem | proved |  |
 | G.35s.6 | `DISFact.tendsto_uvBump_radialDimReg` | `DISFact/DimReg/UVSubtraction.lean` | theorem | proved | The bump has dim-reg value `→ 1` |
 | G.35s.7 | `DISFact.radialDimReg_asymptote_eventually` | `DISFact/DimReg/UVSubtraction.lean` | theorem | proved | Dim-reg value of the asymptote |
 | G.35s.d9a | `DISFact.rayLead` | `DISFact/DimReg/UVSubtraction.lean` | def | def | Ray coefficients |
@@ -3392,6 +3517,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.7.w4 | `DISFact.GE.Canon.cutWilson_iff` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7.w5 | `DISFact.GE.Canon.cutWilson_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7a7 | `DISFact.GE.Canon.hasCutWilson` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7a8 | `DISFact.GE.Canon.isQuarkLine` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.7b7 | `DISFact.GE.Canon.quarkSeed` | `DISFact/Graphs/GraphExpr.lean` | def | def | Quark-line pass |
 | GE.7b6 | `DISFact.GE.Canon.bfsSeed` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7b'' | `DISFact.GE.Canon.bfs` | `DISFact/Graphs/GraphExpr.lean` | def | def | The spanning-tree search |
 | GE.7c | `DISFact.GE.Canon.up` | `DISFact/Graphs/GraphExpr.lean` | def | def | Up half-edge |

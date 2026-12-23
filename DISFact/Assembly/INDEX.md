@@ -10,6 +10,19 @@ R.15a.3.p2.v56g1 | DISFact.GE.assembleD_eq_core | Archive/RelabelCorePlus.lean:6
 R.15a.3.p2.v56g3 | DISFact.GE.cutJac_eq_core | Archive/RelabelCorePlus.lean:74 | [GE.E14a] is [R.15a.3.p2.v56d] at the cut data of the term
 R.15a.3.p2.v56g4 | DISFact.GE.hardMap_eq_core | Archive/RelabelCorePlus.lean:81 | [GE.E14m] is [R.15a.3.p2.v56e] at the cut data of the term
 R.15a.3.p2.v77e | DISFact.GE.LoopFlip.cutTarget_term | Archive/RelabelCorePlus.lean:106 | The on-shell minus target [GE.E28] of a cut line transports
+R.15a.3.E.h2i8 | DISFact.routing_catEarsCtQuarkLeftFG | Archive/UVCancelCatEarsCtValueQTLEG.lean:11 | `catEarsCtQuarkLeftFG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] at...
+R.15a.3.E.h2i8 | DISFact.routing_catEarsCtQuarkLeft'FG | Archive/UVCancelCatEarsCtValueQTLEG.lean:23 | `catEarsCtQuarkLeft'FG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] at...
+R.15a.3.E.h2i8 | DISFact.routing_catEarsCtQuarkRightFG | Archive/UVCancelCatEarsCtValueQTLEG.lean:35 | `catEarsCtQuarkRightFG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] at...
+R.15a.3.E.h2i8 | DISFact.routing_catEarsCtQuarkRight'FG | Archive/UVCancelCatEarsCtValueQTLEG.lean:47 | `catEarsCtQuarkRight'FG f g` has a routing, of tree shape ([R.15a.3.E.h2i7] a...
+R.15a.3.E.h2i10 | DISFact.evalD_disExpr_catEarsCtQuarkLeft'FG | Archive/UVCancelCatEarsCtValueQTLEG.lean:60 | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeft'FG` (B67, h2i)
+R.15a.3.E.h2i10 | DISFact.evalD_disExpr_catEarsCtQuarkLeftFG | Archive/UVCancelCatEarsCtValueQTLEG.lean:86 | `evalD = δ₂ · T_G` for `catEarsCtQuarkLeftFG` (B67, h2i)
+R.15a.3.E.h2i10 | DISFact.evalD_disExpr_catEarsCtQuarkRight'FG | Archive/UVCancelCatEarsCtValueQTLEG.lean:112 | `evalD = δ₂ · T_G` for `catEarsCtQuarkRight'FG` (B67, h2i)
+R.15a.3.E.h2i10 | DISFact.evalD_disExpr_catEarsCtQuarkRightFG | Archive/UVCancelCatEarsCtValueQTLEG.lean:138 | `evalD = δ₂ · T_G` for `catEarsCtQuarkRightFG` (B67, h2i)
+R.15a.3.E.h2g6 | DISFact.catEarsCtQuarkLeft_mem_disGraphs | Archive/UVCancelCatEarsQTLEG.lean:11 | The left quark-counterterm cat's ears is a DIS cut graph with `gPower = 2`
+R.15a.3.E.h2g8b | DISFact.catEarsCtQuarkLeft'_mem_disGraphs | Archive/UVCancelCatEarsQTLEG.lean:48 | `catEarsCtQuarkLeft' f` is a DIS cut graph with `gPower = 2` and fails [R.15a...
+R.15a.3.E.h2g9b | DISFact.catEarsCtQuarkRight_mem_disGraphs | Archive/UVCancelCatEarsQTLEG.lean:89 | `catEarsCtQuarkRight f` is a DIS cut graph with `gPower = 2` and fails [R.15a...
+R.15a.3.E.h2g10b | DISFact.catEarsCtQuarkRight'_mem_disGraphs | Archive/UVCancelCatEarsQTLEG.lean:130 | `catEarsCtQuarkRight' f` is a DIS cut graph with `gPower = 2` and fails [R.15...
+R.15a.3.E.h2g12 | DISFact.catEarsCtQuarkRightCut_mem_disGraphs | Archive/UVCancelCatEarsQTLEG.lean:171 | `catEarsCtQuarkRightCut f g` is a DIS cut graph with `gPower = 2` and fails [...
 R.15a.3.p3.A6.4 | DISFact.tendsto_ofReal_inv_atTop_nhdsNE | Archive/UVCancelVertexLeftA6.lean:19 | `(s
 R.15a.3.p3.A6.4 | DISFact.tendsto_comp_ofReal_inv_atTop | Archive/UVCancelVertexLeftA6.lean:33 | Limit of `g (1/s)` as `s → +∞` for `g` continuous at `0`
 R.15a.3.p3.A6.4 | DISFact.tendsto_smul_sub_comp_ofReal_inv_atTop | Archive/UVCancelVertexLeftA6.lean:39 | The `1/s` coefficient
@@ -315,6 +328,171 @@ R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_approxTerm_lsub_eight | Archive/UVCan
 R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_propMom_eight | Archive/UVCancelVertexLeftZeroQ.lean:178 | Antiquark graph
 R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_lsub_eight_plus_approx0 | Archive/UVCancelVertexLeftZeroQ.lean:204 | Antiquark graph
 R.15a.3.p3.h5zz54 | DISFact.antiVertexLeft_sqD_eight | Archive/UVCancelVertexLeftZeroQ.lean:218 | Antiquark graph
+R.15a.3.E.h2w65 | DISFact.CtGraphs.vertexMom_eight_catEarsCtQuarkLeft'FG | Archive/UVCatEarsCtFGHintChainQTLEG.lean:14 | Conservation at the `ctQuark` vertex of `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2w65 | DISFact.CtGraphs.vertexMom_eight_catEarsCtQuarkRight'FG | Archive/UVCatEarsCtFGHintChainQTLEG.lean:31 | Conservation at the `ctQuark` vertex of `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_propFree | Archive/UVCatEarsCtFGHintChainQTLEG.lean:49 | Propagator-free form for `catEarsCtQuarkLeftFG` (skeleton routing)
+R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_propFree | Archive/UVCatEarsCtFGHintChainQTLEG.lean:98 | Propagator-free form for `catEarsCtQuarkLeft'FG` (skeleton routing)
+R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_propFree | Archive/UVCatEarsCtFGHintChainQTLEG.lean:149 | Propagator-free form for `catEarsCtQuarkRightFG` (skeleton routing)
+R.15a.3.E.h2w63 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_propFree | Archive/UVCatEarsCtFGHintChainQTLEG.lean:198 | Propagator-free form for `catEarsCtQuarkRight'FG` (skeleton routing)
+R.15a.3.E.h2w78 | DISFact.CtGraphs.legRouting_catEarsCtQuarkLeftFG | Archive/UVCatEarsCtFGHintFinQTLEG.lean:30 | Leg structure of every routing of `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2w79 | DISFact.CtGraphs.hint_catEarsCtQuarkLeftFG | Archive/UVCatEarsCtFGHintFinQTLEG.lean:72 | `hint` for `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2w80 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeftFG_eta'' | Archive/UVCatEarsCtFGHintFinQTLEG.lean:118 | `hex0` for `catEarsCtQuarkLeftFG` without `hint` ([R.15a.3.E.h2w44] with [R.1...
+R.15a.3.E.h2w80 | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeftFG_F1'' | Archive/UVCatEarsCtFGHintFinQTLEG.lean:132 | `F1` tree value of `catEarsCtQuarkLeftFG` without `hint` ([R.15a.3.E.h2w6d']...
+R.15a.3.E.h2w78 | DISFact.CtGraphs.legRouting_catEarsCtQuarkLeft'FG | Archive/UVCatEarsCtFGHintFinQTLEG.lean:147 | Leg structure of every routing of `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2w79 | DISFact.CtGraphs.hint_catEarsCtQuarkLeft'FG | Archive/UVCatEarsCtFGHintFinQTLEG.lean:189 | `hint` for `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2w80 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeft'FG_eta'' | Archive/UVCatEarsCtFGHintFinQTLEG.lean:235 | `hex0` for `catEarsCtQuarkLeft'FG` without `hint` ([R.15a.3.E.h2w44] with [R....
+R.15a.3.E.h2w80 | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeft'FG_F1'' | Archive/UVCatEarsCtFGHintFinQTLEG.lean:249 | `F1` tree value of `catEarsCtQuarkLeft'FG` without `hint` ([R.15a.3.E.h2w7d']...
+R.15a.3.E.h2w78 | DISFact.CtGraphs.legRouting_catEarsCtQuarkRightFG | Archive/UVCatEarsCtFGHintFinQTLEG.lean:264 | Leg structure of every routing of `catEarsCtQuarkRightFG`
+R.15a.3.E.h2w79 | DISFact.CtGraphs.hint_catEarsCtQuarkRightFG | Archive/UVCatEarsCtFGHintFinQTLEG.lean:306 | `hint` for `catEarsCtQuarkRightFG`
+R.15a.3.E.h2w80 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRightFG_eta'' | Archive/UVCatEarsCtFGHintFinQTLEG.lean:352 | `hex0` for `catEarsCtQuarkRightFG` without `hint` ([R.15a.3.E.h2w44] with [R....
+R.15a.3.E.h2w80 | DISFact.CtGraphs.treeValue_catEarsCtQuarkRightFG_F1'' | Archive/UVCatEarsCtFGHintFinQTLEG.lean:366 | `F1` tree value of `catEarsCtQuarkRightFG` without `hint` ([R.15a.3.E.h2w8d']...
+R.15a.3.E.h2w78 | DISFact.CtGraphs.legRouting_catEarsCtQuarkRight'FG | Archive/UVCatEarsCtFGHintFinQTLEG.lean:381 | Leg structure of every routing of `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2w79 | DISFact.CtGraphs.hint_catEarsCtQuarkRight'FG | Archive/UVCatEarsCtFGHintFinQTLEG.lean:423 | `hint` for `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2w80 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRight'FG_eta'' | Archive/UVCatEarsCtFGHintFinQTLEG.lean:469 | `hex0` for `catEarsCtQuarkRight'FG` without `hint` ([R.15a.3.E.h2w44] with [R...
+R.15a.3.E.h2w80 | DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1'' | Archive/UVCatEarsCtFGHintFinQTLEG.lean:483 | `F1` tree value of `catEarsCtQuarkRight'FG` without `hint` ([R.15a.3.E.h2w9d'...
+R.15a.3.E.h2w39 | DISFact.CtGraphs.ae_dot_lineMom_ne_zero | Archive/UVCatEarsCtFGNullQTLEG.lean:24 | The squared momentum of a line linear in `(ℓ⁺, m, ℓ_T)` with a nonzero loop c...
+R.15a.3.E.h2w41 | DISFact.CtGraphs.dot_hardMap_of_nil | Archive/UVCatEarsCtFGNullQTLEG.lean:70 | `hsm` and `hnull` without cut lines
+R.15a.3.E.h2w42 | DISFact.CtGraphs.sqD_base_re | Archive/UVCatEarsCtFGNullQTLEG.lean:88 | At `dir = 0`, `lsq = 0` the real part of `sqD` of a base term is the Minkowsk...
+R.15a.3.E.h2w43 | DISFact.CtGraphs.cutReps_catEarsCtQuarkLeftFG | Archive/UVCatEarsCtFGNullQTLEG.lean:96 | `catEarsCtQuarkLeftFG` has no cut line
+R.15a.3.E.h2w43 | DISFact.CtGraphs.exists_loopCoeff_ne_zero_catEarsCtQuarkLeftFG | Archive/UVCatEarsCtFGNullQTLEG.lean:101 | In every routing of `catEarsCtQuarkLeftFG` the uncut line `8` has a nonzero l...
+R.15a.3.E.h2w44 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeftFG_eta' | Archive/UVCatEarsCtFGNullQTLEG.lean:136 | `hex0` for `catEarsCtQuarkLeftFG` with the measure of `disExpr` ([R.15a.3.E.h...
+R.15a.3.E.h2w43 | DISFact.CtGraphs.cutReps_catEarsCtQuarkLeft'FG | Archive/UVCatEarsCtFGNullQTLEG.lean:163 | `catEarsCtQuarkLeft'FG` has no cut line
+R.15a.3.E.h2w43 | DISFact.CtGraphs.exists_loopCoeff_ne_zero_catEarsCtQuarkLeft'FG | Archive/UVCatEarsCtFGNullQTLEG.lean:168 | In every routing of `catEarsCtQuarkLeft'FG` the uncut line `4` has a nonzero...
+R.15a.3.E.h2w44 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeft'FG_eta' | Archive/UVCatEarsCtFGNullQTLEG.lean:203 | `hex0` for `catEarsCtQuarkLeft'FG` with the measure of `disExpr` ([R.15a.3.E....
+R.15a.3.E.h2w43 | DISFact.CtGraphs.cutReps_catEarsCtQuarkRightFG | Archive/UVCatEarsCtFGNullQTLEG.lean:230 | `catEarsCtQuarkRightFG` has no cut line
+R.15a.3.E.h2w43 | DISFact.CtGraphs.exists_loopCoeff_ne_zero_catEarsCtQuarkRightFG | Archive/UVCatEarsCtFGNullQTLEG.lean:235 | In every routing of `catEarsCtQuarkRightFG` the uncut line `8` has a nonzero...
+R.15a.3.E.h2w44 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRightFG_eta' | Archive/UVCatEarsCtFGNullQTLEG.lean:270 | `hex0` for `catEarsCtQuarkRightFG` with the measure of `disExpr` ([R.15a.3.E....
+R.15a.3.E.h2w43 | DISFact.CtGraphs.cutReps_catEarsCtQuarkRight'FG | Archive/UVCatEarsCtFGNullQTLEG.lean:297 | `catEarsCtQuarkRight'FG` has no cut line
+R.15a.3.E.h2w43 | DISFact.CtGraphs.exists_loopCoeff_ne_zero_catEarsCtQuarkRight'FG | Archive/UVCatEarsCtFGNullQTLEG.lean:302 | In every routing of `catEarsCtQuarkRight'FG` the uncut line `6` has a nonzero...
+R.15a.3.E.h2w44 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRight'FG_eta' | Archive/UVCatEarsCtFGNullQTLEG.lean:337 | `hex0` for `catEarsCtQuarkRight'FG` with the measure of `disExpr` ([R.15a.3.E...
+R.15a.3.E.h2w6d' | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeftFG_F1' | Archive/UVCatEarsCtFGNullQTLEG.lean:367 | `F1` tree value of `catEarsCtQuarkLeftFG` at `ε`, measure of `disExpr` ([R.15...
+R.15a.3.E.h2w7d' | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeft'FG_F1' | Archive/UVCatEarsCtFGNullQTLEG.lean:387 | `F1` tree value of `catEarsCtQuarkLeft'FG` at `ε`, measure of `disExpr` ([R.1...
+R.15a.3.E.h2w8d' | DISFact.CtGraphs.treeValue_catEarsCtQuarkRightFG_F1' | Archive/UVCatEarsCtFGNullQTLEG.lean:407 | `F1` tree value of `catEarsCtQuarkRightFG` at `ε`, measure of `disExpr` ([R.1...
+R.15a.3.E.h2w9d' | DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1' | Archive/UVCatEarsCtFGNullQTLEG.lean:427 | `F1` tree value of `catEarsCtQuarkRight'FG` at `ε`, measure of `disExpr` ([R....
+R.15a.3.E.h2w34 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_eta_base | Archive/UVCatEarsCtFGScaleQTLEG.lean:16 | `η`-scaling for `catEarsCtQuarkLeftFG` (skeleton routing)
+R.15a.3.E.h2w34 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eta_base | Archive/UVCatEarsCtFGScaleQTLEG.lean:47 | `η`-scaling for `catEarsCtQuarkLeft'FG` (skeleton routing)
+R.15a.3.E.h2w34 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eta_base | Archive/UVCatEarsCtFGScaleQTLEG.lean:78 | `η`-scaling for `catEarsCtQuarkRightFG` (skeleton routing)
+R.15a.3.E.h2w34 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eta_base | Archive/UVCatEarsCtFGScaleQTLEG.lean:109 | `η`-scaling for `catEarsCtQuarkRight'FG` (skeleton routing)
+R.15a.3.E.h2w35 | DISFact.CtGraphs.sqD_lsq_zero_re | Archive/UVCatEarsCtFGScaleQTLEG.lean:140 | At `lsq = 0` the squared momentum of a line is real
+R.15a.3.E.h2w36 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_eta | Archive/UVCatEarsCtFGScaleQTLEG.lean:148 | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkLeftFG`, any labelling
+R.15a.3.E.h2w36 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eta | Archive/UVCatEarsCtFGScaleQTLEG.lean:167 | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkLeft'FG`, any labelling
+R.15a.3.E.h2w36 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eta | Archive/UVCatEarsCtFGScaleQTLEG.lean:186 | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkRightFG`, any labelling
+R.15a.3.E.h2w36 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eta | Archive/UVCatEarsCtFGScaleQTLEG.lean:205 | `hscale` of [R.15a.3.E.h2w22] for `catEarsCtQuarkRight'FG`, any labelling
+R.15a.3.E.h2w37 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeftFG_eta | Archive/UVCatEarsCtFGScaleQTLEG.lean:225 | `hex0` for `catEarsCtQuarkLeftFG` up to measurability and integrability ([R.1...
+R.15a.3.E.h2w37 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkLeft'FG_eta | Archive/UVCatEarsCtFGScaleQTLEG.lean:253 | `hex0` for `catEarsCtQuarkLeft'FG` up to measurability and integrability ([R....
+R.15a.3.E.h2w37 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRightFG_eta | Archive/UVCatEarsCtFGScaleQTLEG.lean:281 | `hex0` for `catEarsCtQuarkRightFG` up to measurability and integrability ([R....
+R.15a.3.E.h2w37 | DISFact.CtGraphs.tendsto_integral_catEarsCtQuarkRight'FG_eta | Archive/UVCatEarsCtFGScaleQTLEG.lean:309 | `hex0` for `catEarsCtQuarkRight'FG` up to measurability and integrability ([R...
+R.15a.3.E.h2s12a | DISFact.catEarsCtRep_mem_disGraphs | Archive/UVCatEarsCtRegroupQTLEG.lean:10 | Each skeleton is a DIS cut graph with `gPower = 2` failing `Keep`
+R.15a.3.E.h2s12b | DISFact.labellings_catEarsCtRep_subset | Archive/UVCatEarsCtRegroupQTLEG.lean:26 | The labellings of each skeleton lie in the counterterm part of the non-`Keep`...
+R.15a.3.E.h2s12d | DISFact.sum_evalD_catEarsCt_eq_sum_labellings | Archive/UVCatEarsCtRegroupQTLEG.lean:51 | Regrouping of the dim-reg values of the counterterm cat's ears (S3(c), B67)
+R.15a.3.E.h2s12 | DISFact.sum_catEarsCt_eq_sum_labellings | Archive/UVCatEarsCtRegroupQTLEG.lean:87 | Regrouping the counterterm cat's ears by labelling class (S3(c), B67)
+R.15a.3.E.h2s8a | DISFact.evalD_disExpr_catEarsCtQuarkLeftCut_relabel_eq | Archive/UVCatEarsCutRelabelQTLEG.lean:12 | Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeftCut`, given...
+R.15a.3.E.h2s8b | DISFact.evalD_disExpr_catEarsCtQuarkLeft'Cut_relabel_eq | Archive/UVCatEarsCutRelabelQTLEG.lean:40 | Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeft'Cut`, give...
+R.15a.3.E.h2s8c | DISFact.evalD_disExpr_catEarsCtQuarkRightCut_relabel_eq | Archive/UVCatEarsCutRelabelQTLEG.lean:68 | Relabelling invariance of the dim-reg value of `catEarsCtQuarkRightCut`, give...
+R.15a.3.E.h2s8d | DISFact.evalD_disExpr_catEarsCtQuarkRight'Cut_relabel_eq | Archive/UVCatEarsCutRelabelQTLEG.lean:96 | Relabelling invariance of the dim-reg value of `catEarsCtQuarkRight'Cut`, giv...
+R.15a.3.E.h2s9c | DISFact.evalD_disExpr_catEarsCtQuarkLeftFG_relabel_eq | Archive/UVCatEarsCutRelabelQTLEG.lean:124 | Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeftFG` ([R.15a...
+R.15a.3.E.h2s9d | DISFact.evalD_disExpr_catEarsCtQuarkLeft'FG_relabel_eq | Archive/UVCatEarsCutRelabelQTLEG.lean:148 | Relabelling invariance of the dim-reg value of `catEarsCtQuarkLeft'FG` ([R.15...
+R.15a.3.E.h2s9e | DISFact.evalD_disExpr_catEarsCtQuarkRightFG_relabel_eq | Archive/UVCatEarsCutRelabelQTLEG.lean:172 | Relabelling invariance of the dim-reg value of `catEarsCtQuarkRightFG` ([R.15...
+R.15a.3.E.h2s9f | DISFact.evalD_disExpr_catEarsCtQuarkRight'FG_relabel_eq | Archive/UVCatEarsCutRelabelQTLEG.lean:196 | Relabelling invariance of the dim-reg value of `catEarsCtQuarkRight'FG` ([R.1...
+R.15a.3.E.h2s10d | DISFact.evalD_disExpr_catEarsCtQuarkLeft'FG_labellings | Archive/UVCatEarsCutRelabelQTLEG.lean:219 | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtQua...
+R.15a.3.E.h2s10c | DISFact.evalD_disExpr_catEarsCtQuarkLeftFG_labellings | Archive/UVCatEarsCutRelabelQTLEG.lean:232 | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtQua...
+R.15a.3.E.h2s10f | DISFact.evalD_disExpr_catEarsCtQuarkRight'FG_labellings | Archive/UVCatEarsCutRelabelQTLEG.lean:245 | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtQua...
+R.15a.3.E.h2s10e | DISFact.evalD_disExpr_catEarsCtQuarkRightFG_labellings | Archive/UVCatEarsCutRelabelQTLEG.lean:258 | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtQua...
+R.15a.3.E.h2y13ax | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_base | Archive/UVCatEarsN1TargetMeasPlus.lean:21 | Measurability of the target factor of a base term along a family of loop mome...
+R.15a.3.E.h2y13ay | DISFact.CtGraphs.hardMap_base_of_noCut | Archive/UVCatEarsN1TargetMeasPlus.lean:88 | Without cut loops the hard map [GE.E14m] of a base term is the free assembly
+R.15a.3.E.h2y13az | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_withHard | Archive/UVCatEarsN1TargetMeasPlus.lean:103 | The hypothesis `hT` of [R.15a.3.E.h2y13au] at N1
+R.15a.3.E.h2y13ba | DISFact.CtGraphs.ae_withHard_plus_ne | Archive/UVCatEarsN1TargetMeasPlus.lean:124 | An affine function of the plus components with a nonzero coefficient on an ou...
+R.15a.3.E.h2y13ba | DISFact.CtGraphs.ae_tgtPlusOK | Archive/UVCatEarsN1TargetMeasPlus.lean:164 | Almost every outer point is off the support boundary , if every target leg de...
+R.15a.3.E.h2y13bb | DISFact.CtGraphs.ae_tgtPlusOK_relabel_of_legs | Archive/UVCatEarsN1TargetRoutingPlus.lean:21 | [R.15a.3.E.h2y13ba] on a labelling, from the leg structure of the skeleton
+R.15a.3.E.h2y13be | DISFact.CtGraphs.aestronglyMeasurable_mcdCoeff_withHard | Archive/UVCatEarsN1TargetRoutingPlus.lean:79 | The split coefficients [R.15a.3.E.h2y13am] along the hard shell
+R.15a.3.E.h2y13bd | DISFact.CtGraphs.n1L_ae_tgtPlusOK | Archive/UVCatEarsN1TargetRoutingPlus.lean:110 | Almost every outer point of an N1 term is off the support boundary , on every...
+R.15a.3.E.h2y13bf | DISFact.CtGraphs.n1L_ae_aestronglyMeasurable_mcdCoeff | Archive/UVCatEarsN1TargetRoutingPlus.lean:135 | Measurability of the N1 split coefficients along the hard shell , on every la...
+R.15a.3.E.h2y13bd | DISFact.CtGraphs.n1R_ae_tgtPlusOK | Archive/UVCatEarsN1TargetRoutingPlus.lean:167 | Almost every outer point of an N1 term is off the support boundary , on every...
+R.15a.3.E.h2y13bf | DISFact.CtGraphs.n1R_ae_aestronglyMeasurable_mcdCoeff | Archive/UVCatEarsN1TargetRoutingPlus.lean:192 | Measurability of the N1 split coefficients along the hard shell , on every la...
+R.15a.3.E.h2j3b | DISFact.catEarsSelfEnergyLeftFG_mem_disGraphs | Archive/UVCatEarsOrdinaryQTLEG.lean:11 | `catEarsSelfEnergyLeftFG f g` is a DIS cut graph with `gPower = 2` and fails...
+R.15a.3.E.h2j4b | DISFact.catEarsSelfEnergyLeftCut_mem_disGraphs | Archive/UVCatEarsOrdinaryQTLEG.lean:54 | `catEarsSelfEnergyLeftCut f g` is a DIS cut graph with `gPower = 2` and fails...
+R.15a.3.E.h2j5b | DISFact.catEarsSelfEnergyLeft'FG_mem_disGraphs | Archive/UVCatEarsOrdinaryQTLEG.lean:97 | `catEarsSelfEnergyLeft'FG f g` is a DIS cut graph with `gPower = 2` and fails...
+R.15a.3.E.h2j6b | DISFact.catEarsSelfEnergyLeft'Cut_mem_disGraphs | Archive/UVCatEarsOrdinaryQTLEG.lean:140 | `catEarsSelfEnergyLeft'Cut f g` is a DIS cut graph with `gPower = 2` and fail...
+R.15a.3.E.h2j9b | DISFact.catEarsSelfEnergyRightFG_mem_disGraphs | Archive/UVCatEarsOrdinaryQTLEG.lean:183 | `catEarsSelfEnergyRightFG f g` is a DIS cut graph with `gPower = 2` and fails...
+R.15a.3.E.h2j10b | DISFact.catEarsSelfEnergyRightCut_mem_disGraphs | Archive/UVCatEarsOrdinaryQTLEG.lean:226 | `catEarsSelfEnergyRightCut f g` is a DIS cut graph with `gPower = 2` and fail...
+R.15a.3.E.h2j11b | DISFact.catEarsSelfEnergyRight'FG_mem_disGraphs | Archive/UVCatEarsOrdinaryQTLEG.lean:269 | `catEarsSelfEnergyRight'FG f g` is a DIS cut graph with `gPower = 2` and fail...
+R.15a.3.E.h2j12b | DISFact.catEarsSelfEnergyRight'Cut_mem_disGraphs | Archive/UVCatEarsOrdinaryQTLEG.lean:312 | `catEarsSelfEnergyRight'Cut f g` is a DIS cut graph with `gPower = 2` and fai...
+R.15a.3.E.h2s12e | DISFact.sum_evalD_catEarsCt_eq_sum_labellings_diag | Archive/UVCatEarsRelabelCutQTLEG.lean:12 | Regrouping of the counterterm cat's ears with diagonal `RelabelPre` only ([R....
+R.15a.3.E.h2x10a | DISFact.CtGraphs.ql_coeff | Archive/UVCatEarsTreeTransportQLQTLEG.lean:20 | Conservation at the two-valent `ctQuark` vertex `3` of `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2x10b | DISFact.CtGraphs.qlE | Archive/UVCatEarsTreeTransportQLQTLEG.lean:36 | Tree half-edge `h < 8` as a half-edge of `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2x10b | DISFact.CtGraphs.qlLoops | Archive/UVCatEarsTreeTransportQLQTLEG.lean:39 | Both graphs have two loops
+R.15a.3.E.h2x10c | DISFact.CtGraphs.routingQLtoTree | Archive/UVCatEarsTreeTransportQLQTLEG.lean:43 | The routing of `catEarsCtQuarkLeftFG f g` restricted to tree cut 1 (the line...
+R.15a.3.E.h2x10d | DISFact.CtGraphs.zlin_cast | Archive/UVCatEarsTreeTransportQLQTLEG.lean:86 | `zlin` is invariant under recasting the loop index
+R.15a.3.E.h2x10d | DISFact.CtGraphs.qlLoop | Archive/UVCatEarsTreeTransportQLQTLEG.lean:91 | A loop point of `catEarsCtQuarkLeftFG` read on tree cut 1
+R.15a.3.E.h2x10d | DISFact.CtGraphs.vertexMom_ql | Archive/UVCatEarsTreeTransportQLQTLEG.lean:95 | Vertex momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x10d | DISFact.CtGraphs.propMom_ql | Archive/UVCatEarsTreeTransportQLQTLEG.lean:105 | Propagator momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x10e | DISFact.CtGraphs.qlExt | Archive/UVCatEarsTreeTransportQLQTLEG.lean:112 | Extension of a tree assignment by labels on the inserted half-edges `8, 9`
+R.15a.3.E.h2x10e | DISFact.CtGraphs.qlRes | Archive/UVCatEarsTreeTransportQLQTLEG.lean:121 | Restriction of a `catEarsCtQuarkLeftFG` assignment to the tree half-edges
+R.15a.3.E.h2x10e | DISFact.CtGraphs.qlEquiv | Archive/UVCatEarsTreeTransportQLQTLEG.lean:128 | Assignments of `catEarsCtQuarkLeftFG` = tree assignments × labels on `8, 9`
+R.15a.3.E.h2x10f | DISFact.CtGraphs.tgtSpinOnly_qlExt | Archive/UVCatEarsTreeTransportQLQTLEG.lean:141 | The target-spin filter on an extension
+R.15a.3.E.h2x10g | DISFact.CtGraphs.chainMatMD_ql_084 | Archive/UVCatEarsTreeTransportQLQTLEG.lean:154 | At `η = 0` off `p²(8) = 0` the chain matrix of `[0, 8, 4]` is minus the tree...
+R.15a.3.E.h2x10h | DISFact.CtGraphs.chainMatMD_ql_26 | Archive/UVCatEarsTreeTransportQLQTLEG.lean:194 | The chain matrix of `[2, 6]` equals the tree one (all `η, d`)
+R.15a.3.E.h2x10i | DISFact.CtGraphs.colorFactorD_ql | Archive/UVCatEarsTreeTransportQLQTLEG.lean:231 | Colour factor of an extension
+R.15a.3.E.h2x10i | DISFact.CtGraphs.colorFactorD_tree_ql | Archive/UVCatEarsTreeTransportQLQTLEG.lean:282 | Colour factor of tree cut 1 in the same split form (pair `0–5` separate)
+R.15a.3.E.h2x10j | DISFact.CtGraphs.targetFactor_ql | Archive/UVCatEarsTreeTransportQLQTLEG.lean:301 | The target factor of an extension equals the tree target factor (target legs...
+R.15a.3.E.h2x10k | DISFact.CtGraphs.ql_label_sum | Archive/UVCatEarsTreeTransportQLQTLEG.lean:335 | The colour and spin sum over the labels of the inserted half-edges `8, 9`
+R.15a.3.E.h2x10l | DISFact.CtGraphs.multiChainAmpD_ql | Archive/UVCatEarsTreeTransportQLQTLEG.lean:346 | The several-chain amplitude of an extension at `η = 0`, off `p²(8) = 0`, is m...
+R.15a.3.E.h2x10 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_eq_tree | Archive/UVCatEarsTreeTransportQLQTLEG.lean:399 | S9 T3 for QL (B67)
+R.15a.3.E.h2x11a | DISFact.CtGraphs.qlp_coeff | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:19 | Conservation at the two-valent `ctQuark` vertex `3` of `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2x11b | DISFact.CtGraphs.qlpE | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:35 | Tree half-edge `h < 8` as a half-edge of `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2x11b | DISFact.CtGraphs.qlpLoops | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:38 | Both graphs have two loops
+R.15a.3.E.h2x11c | DISFact.CtGraphs.routingQLptoTree | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:42 | The routing of `catEarsCtQuarkLeft'FG f g` restricted to tree cut 1 (the line...
+R.15a.3.E.h2x11d | DISFact.CtGraphs.qlpLoop | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:85 | A loop point of `catEarsCtQuarkLeft'FG` read on tree cut 1
+R.15a.3.E.h2x11d | DISFact.CtGraphs.vertexMom_qlp | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:89 | Vertex momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x11d | DISFact.CtGraphs.propMom_qlp | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:99 | Propagator momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x11e | DISFact.CtGraphs.qlpExt | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:106 | Extension of a tree assignment by labels on the inserted half-edges `8, 9`
+R.15a.3.E.h2x11e | DISFact.CtGraphs.qlpRes | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:115 | Restriction of a `catEarsCtQuarkLeft'FG` assignment to the tree half-edges
+R.15a.3.E.h2x11e | DISFact.CtGraphs.qlpEquiv | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:122 | Assignments of `catEarsCtQuarkLeft'FG` = tree assignments × labels on `8, 9`
+R.15a.3.E.h2x11f | DISFact.CtGraphs.tgtSpinOnly_qlpExt | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:135 | The target-spin filter on an extension
+R.15a.3.E.h2x11g | DISFact.CtGraphs.chainMatMD_qlp_048 | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:147 | At `η = 0` off `p²(8) = 0` the chain matrix of `[0, 4, 8]` is minus the tree...
+R.15a.3.E.h2x11h | DISFact.CtGraphs.chainMatMD_qlp_26 | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:188 | The chain matrix of `[2, 6]` equals the tree one (all `η, d`)
+R.15a.3.E.h2x11i | DISFact.CtGraphs.colorFactorD_qlp | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:225 | Colour factor of an extension
+R.15a.3.E.h2x11i | DISFact.CtGraphs.colorFactorD_tree_qlp | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:276 | Colour factor of tree cut 1 in the same split form (pair `1–4` separate)
+R.15a.3.E.h2x11j | DISFact.CtGraphs.targetFactor_qlp | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:295 | The target factor of an extension equals the tree target factor (target legs...
+R.15a.3.E.h2x11k | DISFact.CtGraphs.qlp_label_sum | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:329 | The colour and spin sum over the labels of the inserted half-edges `8, 9`
+R.15a.3.E.h2x11l | DISFact.CtGraphs.multiChainAmpD_qlp | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:340 | The several-chain amplitude of an extension at `η = 0`, off `p²(4) = 0`, is m...
+R.15a.3.E.h2x11 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_eq_tree | Archive/UVCatEarsTreeTransportQLpQTLEG.lean:393 | S9 T3 for QL' (B67)
+R.15a.3.E.h2x12a | DISFact.CtGraphs.qr_coeff | Archive/UVCatEarsTreeTransportQRQTLEG.lean:18 | Conservation at the two-valent `ctQuark` vertex `3` of `catEarsCtQuarkRightFG`
+R.15a.3.E.h2x12b | DISFact.CtGraphs.qrE | Archive/UVCatEarsTreeTransportQRQTLEG.lean:34 | Tree half-edge `h < 8` as a half-edge of `catEarsCtQuarkRightFG`
+R.15a.3.E.h2x12b | DISFact.CtGraphs.qrLoops | Archive/UVCatEarsTreeTransportQRQTLEG.lean:37 | Both graphs have two loops
+R.15a.3.E.h2x12c | DISFact.CtGraphs.routingQRtoTree | Archive/UVCatEarsTreeTransportQRQTLEG.lean:41 | The routing of `catEarsCtQuarkRightFG f g` restricted to tree cut 1 (the line...
+R.15a.3.E.h2x12d | DISFact.CtGraphs.qrLoop | Archive/UVCatEarsTreeTransportQRQTLEG.lean:84 | A loop point of `catEarsCtQuarkRightFG` read on tree cut 1
+R.15a.3.E.h2x12d | DISFact.CtGraphs.vertexMom_qr | Archive/UVCatEarsTreeTransportQRQTLEG.lean:88 | Vertex momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x12d | DISFact.CtGraphs.propMom_qr | Archive/UVCatEarsTreeTransportQRQTLEG.lean:98 | Propagator momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x12e | DISFact.CtGraphs.qrExt | Archive/UVCatEarsTreeTransportQRQTLEG.lean:105 | Extension of a tree assignment by labels on the inserted half-edges `8, 9`
+R.15a.3.E.h2x12e | DISFact.CtGraphs.qrRes | Archive/UVCatEarsTreeTransportQRQTLEG.lean:114 | Restriction of a `catEarsCtQuarkRightFG` assignment to the tree half-edges
+R.15a.3.E.h2x12e | DISFact.CtGraphs.qrEquiv | Archive/UVCatEarsTreeTransportQRQTLEG.lean:121 | Assignments of `catEarsCtQuarkRightFG` = tree assignments × labels on `8, 9`
+R.15a.3.E.h2x12f | DISFact.CtGraphs.tgtSpinOnly_qrExt | Archive/UVCatEarsTreeTransportQRQTLEG.lean:134 | The target-spin filter on an extension
+R.15a.3.E.h2x12g | DISFact.CtGraphs.chainMatMD_qr_286 | Archive/UVCatEarsTreeTransportQRQTLEG.lean:147 | At `η = 0` off `p²(8) = 0` the chain matrix of `[2, 8, 6]` is minus the tree...
+R.15a.3.E.h2x12h | DISFact.CtGraphs.chainMatMD_qr_04 | Archive/UVCatEarsTreeTransportQRQTLEG.lean:187 | The chain matrix of `[0, 4]` equals the tree one (all `η, d`)
+R.15a.3.E.h2x12i | DISFact.CtGraphs.colorFactorD_qr | Archive/UVCatEarsTreeTransportQRQTLEG.lean:224 | Colour factor of an extension
+R.15a.3.E.h2x12i | DISFact.CtGraphs.colorFactorD_tree_qr | Archive/UVCatEarsTreeTransportQRQTLEG.lean:275 | Colour factor of tree cut 1 of `catEarsFG g f` in the same split form (pair `...
+R.15a.3.E.h2x12j | DISFact.CtGraphs.targetFactor_qr | Archive/UVCatEarsTreeTransportQRQTLEG.lean:294 | The target factor of an extension equals the tree target factor (target legs...
+R.15a.3.E.h2x12l | DISFact.CtGraphs.multiChainAmpD_qr | Archive/UVCatEarsTreeTransportQRQTLEG.lean:328 | The several-chain amplitude of an extension at `η = 0`, off `p²(8) = 0`, is m...
+R.15a.3.E.h2x12 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_eq_tree | Archive/UVCatEarsTreeTransportQRQTLEG.lean:381 | S9 T3 for QR (B67)
+R.15a.3.E.h2x13a | DISFact.CtGraphs.qrp_coeff | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:19 | Conservation at the two-valent `ctQuark` vertex `3` of `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2x13b | DISFact.CtGraphs.qrpE | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:35 | Tree half-edge `h < 8` as a half-edge of `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2x13b | DISFact.CtGraphs.qrpLoops | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:38 | Both graphs have two loops
+R.15a.3.E.h2x13c | DISFact.CtGraphs.routingQRptoTree | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:42 | The routing of `catEarsCtQuarkRight'FG f g` restricted to tree cut 1 (the lin...
+R.15a.3.E.h2x13d | DISFact.CtGraphs.qrpLoop | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:85 | A loop point of `catEarsCtQuarkRight'FG` read on tree cut 1
+R.15a.3.E.h2x13d | DISFact.CtGraphs.vertexMom_qrp | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:89 | Vertex momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x13d | DISFact.CtGraphs.propMom_qrp | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:99 | Propagator momenta of the restricted routing agree with those of the skeleton
+R.15a.3.E.h2x13e | DISFact.CtGraphs.qrpExt | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:106 | Extension of a tree assignment by labels on the inserted half-edges `8, 9`
+R.15a.3.E.h2x13e | DISFact.CtGraphs.qrpRes | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:115 | Restriction of a `catEarsCtQuarkRight'FG` assignment to the tree half-edges
+R.15a.3.E.h2x13e | DISFact.CtGraphs.qrpEquiv | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:122 | Assignments of `catEarsCtQuarkRight'FG` = tree assignments × labels on `8, 9`
+R.15a.3.E.h2x13f | DISFact.CtGraphs.tgtSpinOnly_qrpExt | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:135 | The target-spin filter on an extension
+R.15a.3.E.h2x13g | DISFact.CtGraphs.chainMatMD_qrp_268 | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:147 | At `η = 0` off `p²(6) = 0` the chain matrix of `[2, 6, 8]` is minus the tree...
+R.15a.3.E.h2x13h | DISFact.CtGraphs.chainMatMD_qrp_04 | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:188 | The chain matrix of `[0, 4]` equals the tree one (all `η, d`)
+R.15a.3.E.h2x13i | DISFact.CtGraphs.colorFactorD_qrp | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:225 | Colour factor of an extension
+R.15a.3.E.h2x13i | DISFact.CtGraphs.colorFactorD_tree_qrp | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:276 | Colour factor of tree cut 1 in the same split form (pair `3–6` separate)
+R.15a.3.E.h2x13j | DISFact.CtGraphs.targetFactor_qrp | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:295 | The target factor of an extension equals the tree target factor (target legs...
+R.15a.3.E.h2x13l | DISFact.CtGraphs.multiChainAmpD_qrp | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:329 | The several-chain amplitude of an extension at `η = 0`, off `p²(6) = 0`, is m...
+R.15a.3.E.h2x13 | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_eq_tree | Archive/UVCatEarsTreeTransportQRpQTLEG.lean:382 | S9 T3 for QR' (B67)
 R.15a.3.p3.h6p | DISFact.CtGraphs.evalD_disExpr_and_regions_cutSelfEnergy | Archive/UVClassifyCutSEZero.lean:24 | The cut-line self-energy graphs contribute `0` (B85 option (a), as [R.15a.3.p...
 R.15a.3.p2.v88 | DISFact.GE.uvBarPointPlus | Archive/UVPlusValues.lean:22 | The pointwise input [GE.E30b] before B99 (A)
 R.15a.3.p2.v88a | DISFact.GE.uvBarShellPlus | Archive/UVPlusValues.lean:33 | The shell average [GE.E30c] of [R.15a.3.p2.v88]
@@ -331,6 +509,10 @@ R.15a.3.p3.h5zz60 | DISFact.vertexLeftQ_chain_uvSubValuePlusD | Archive/UVPlusVa
 R.15a.3.p3.h5zz60 | DISFact.vertexLeft_chain_uvSubValuePlusD | Archive/UVPlusValues.lean:253 | Wrapper (until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5zz61 | DISFact.vertexLeftQ_chain_uvSubValuePlusD_T1 | Archive/UVPlusValues.lean:273 | The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients
 R.15a.3.p3.h5zz61 | DISFact.vertexLeft_chain_uvSubValuePlusD_T1 | Archive/UVPlusValues.lean:294 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h4u | DISFact.selfEnergyLeft_mem_disGraphs | Archive/UVSkeletonQTLEG.lean:10 | The left self-energy handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4y | DISFact.selfEnergyRight_mem_disGraphs | Archive/UVSkeletonQTLEG.lean:50 | The right self-energy handbag is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z6 | DISFact.antiSelfEnergyLeft_mem_disGraphs | Archive/UVSkeletonQTLEG.lean:91 | The antiquark-flow graph [R.15a.3.p3.h4z2] is a DIS cut graph with `gPower = 2`
+R.15a.3.p3.h4z8 | DISFact.antiSelfEnergyRight_mem_disGraphs | Archive/UVSkeletonQTLEG.lean:117 | The antiquark-flow graph [R.15a.3.p3.h4z4] is a DIS cut graph with `gPower = 2`
 P4.h1 | DISFact.bornCutFraction_lt_bjorken | AssemblyBorn.lean:28 | At positive finite `Q`, the fraction from the exact Q9 photon is strictly sma...
 P4.h2 | DISFact.partonicDISSum_tree_eq_delta | AssemblyBorn.lean:43 | The regulated partonic DIS sum at order zero is a scale-independent pure delt...
 P4.h3 | DISFact.coeff_tree_eq_delta | AssemblyBorn.lean:67 | The order-zero coefficient chosen by [A.1] is the pure Born delta for each pa...
@@ -717,73 +899,74 @@ R.15c.1.h274 | DISFact.isBigO_treePole_B75_residue | DimRegTreePole.lean:152 | I
 R.15c.1.h114 | DISFact.GE.splitTerm | DimRegTreeSplit.lean:28 | Integrated piece of the `ε`-split
 R.15c.1.h115 | DISFact.termEvalDAt_eq_split | DimRegTreeSplit.lean:37 | [GE.E29] of a single-chain term is a finite `ε`-split
 R.15c.1.h116 | DISFact.tendsto_term_of_remainder_tree_chain | DimRegTreeSplit.lean:56 | Single-chain remainder terms of a tree graph
-P4.d1.d3 | DISFact.partonOfField | Factorize.lean:46 | Parton of a field label (quark and antiquark keep their flavor; every other s...
-P4.d1.d4 | DISFact.partonIn | Factorize.lean:54 | Parton entering `H` from `A`
-P4.d1.d5 | DISFact.collinearOrder | Factorize.lean:62 | Order of the collinear subgraph in powers of `a_s`
-P4.d1.d6 | DISFact.CoeffFn.scale | Factorize.lean:66 | Scaled kernel `c · Z` of a coefficient function
-P4.d1.d12 | DISFact.targetSelfEnergyVertices | Factorize.lean:74 | Target-leg self-energy vertices of a cut graph
-P4.d1.d7 | DISFact.pdfCtTerm | Factorize.lean:94 | MS-bar PDF counterterm of one term for the collinear vertex set `A` at the fa...
-P4.d1.d8 | DISFact.pdfCtMap | Factorize.lean:105 | PDF-counterterm map `K_R` of region `R`
-P4.d1.d9 | DISFact.regionTermExprRen | Factorize.lean:112 | Region term with the renormalizing approximator `T_R + K_R` (Collins (2011) §...
-P4.d1.1 | DISFact.regionPdfCt | Factorize.lean:122 | MS-bar PDF counterterm of a region term at the factorization scale `μf` (Coll...
-P4.d1 | DISFact.regionTermValue | Factorize.lean:143 | Dim-reg value of a subtraction term
-P4.d1.d2 | DISFact.regionRemainderValue | Factorize.lean:150 | Dim-reg value of the remainder `DR[Γ − ∑_R C_R Γ]`
-P4.d1.4 | DISFact.regionTermValue_eq_ren | Factorize.lean:156 | The region value is the dim-reg value of the region term built with the renor...
-P4.d1.d10 | DISFact.pdfCtExprs | Factorize.lean:164 | PDF-counterterm terms
-P4.d1.5 | DISFact.approx_mem_pdfCtExprs | Factorize.lean:169 | The approximator maps PDF-counterterm terms to PDF-counterterm terms
-P4.d1.6 | DISFact.pdfCtMap_mem_pdfCtExprs | Factorize.lean:189 | The PDF-counterterm map lands in the PDF-counterterm terms
-P4.d1.19 | DISFact.pdfCtMap_eq_zero_of_order | Factorize.lean:202 | No PDF counterterm at collinear order `0`
-P4.d1.9 | DISFact.pdfCtMap_eq_zero_of_target | Factorize.lean:213 | No PDF counterterm for the all-hard region
-P4.d1.10 | DISFact.plusPart_hardSub_comp | Factorize.lean:221 | Composing with the hard-part substitution [RG.11.d4] keeps the plus part [GE....
-P4.d1.11 | DISFact.termEvalD_kGluonsExcept_momProj | Factorize.lean:238 | One approximated piece of a PDF-counterterm term has the term's value ([GE.15h])
-P4.d1.12 | DISFact.termEvalD_addPair | Factorize.lean:261 | A collinear pair projection [RG.11.d7] does not change the dim-reg value of a...
-P4.d1.13 | DISFact.evalD_approxTerm_eq | Factorize.lean:270 | `T_R` keeps the value of a PDF-counterterm term ((iii) of [P4.d1.8], per term)
-P4.d1.d11 | DISFact.pdfCtExprsAbove | Factorize.lean:297 | PDF-counterterm terms above `A`
-P4.d1.14 | DISFact.approx_mem_pdfCtExprsAbove | Factorize.lean:303 | The approximator maps PDF-counterterm terms above `A` to such terms (as [P4.d...
-P4.d1.15 | DISFact.pdfCtMap_mem_pdfCtExprsAbove | Factorize.lean:328 | The PDF-counterterm map of `R` lands in the PDF-counterterm terms above any `...
-P4.d1.16 | DISFact.regionTermExpr_sub_ren_mem_above | Factorize.lean:342 | At a top region `H`, `C_R − C_R^ren` consists of PDF-counterterm terms above...
-P4.d1.17 | DISFact.evalD_approx_eq_of_above | Factorize.lean:364 | (iii) of [P4.d1.8] from [P4.d1.13]
-P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | Factorize.lean:379 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
-P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | Factorize.lean:401 | Reduction of [P4.d1.2] to the top region (region-terms agent, 2026-12-06)
-P4.d1.18 | DISFact.sum_regionPdfCt_eq_zero_of_top_target | Factorize.lean:433 | [P4.d1.2] at a target-only top region with one parton per side
-P4.d1.20 | DISFact.regionPdfCt_eq_zero_of_pdfCtMap | Factorize.lean:445 | No PDF counterterm in any region
-P4.d1.21 | DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy | Factorize.lean:459 | A target-leg self-energy carries most of the `g_s` power
-P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:500 | PDF counterterm cancellation
-P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:523 | One-loop subtraction identity
-R.15a.1 | DISFact.tendsto_sum_remainderValueDExt_of_dimReg | Factorize.lean:546 | (c2.0) Dim-reg continuity of the remainder of one forward graph (B21 (c2.0))
-R.15a.2 | DISFact.tendsto_sum_remainderValueDExt | Factorize.lean:572 | (c2.0) summed over graphs
-R.15a.3.p2d | DISFact.two_le_of_mem_disGraphs_hasCt | Factorize.lean:595 | A counterterm graph has `gPower ≥ 2` (B54)
-R.15a.3.p2k | DISFact.regionValueD | Factorize.lean:616 | Dim-reg value of the region terms of a DIS cut graph (B61, decision (i) for [...
-R.15a.3.keep.h7 | DISFact.regionValueD_eq_zero_of_not_keep | Factorize.lean:622 | A graph failing `Keep` has no region [RG.5], so its region-term value [R.15a....
-R.15a.3.p2l | DISFact.remainderUVValueD_ct_eq | Factorize.lean:632 | The UV value of a counterterm graph's remainder (B61, decision (i) for [R.15a...
-R.15a.3.p2h | DISFact.evalD_disExpr_ct_of_not_mem_labellings | Factorize.lean:665 | Classification of the counterterm graphs at `gPower = 2` (B54, step 1)
-R.15a.3.p2i.r1 | DISFact.regionValueD_ctHandbag_relabel | Factorize.lean:705 | Relabelling invariance of the counterterm handbags' region terms (second conj...
-R.15a.3.p2i | DISFact.evalD_disExpr_ctHandbag_relabel | Factorize.lean:758 | Relabelling invariance of the counterterm handbags' values (B54, step 2)
-R.15a.3.p2j | DISFact.ctHandbag_partner_sum_eq_zero | Factorize.lean:787 | The partner identity (B53 route (i), B54 steps 3–4)
-R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | Factorize.lean:886 | The antiquark-flow partner identity (B63, decision (A), project lead 2026-12-14)
-R.15a.3.p2n | DISFact.remainderUVValueD_eq_zero_of_lowOrder | Factorize.lean:980 | At `gPower = k ≤ 1` the UV value [R.15a.d1] of every DIS cut graph is `0`
-R.15a.3.p2.v17 | DISFact.remainderUVValueD_eq_zero_of_not_vertexClass | Factorize.lean:995 | (V5) The zero lemma at `k = 2`
-R.15a.3.p2 | DISFact.tendsto_sum_vertexClass_remainderUVValueD | Factorize.lean:1029 | [TODO-def] Each vertex `uvSub` cancels its `ctCurrent` graph in the limit (B9...
-R.15a.3.p3 | DISFact.tendsto_sum_struckClass_remainderUVValueD | Factorize.lean:1059 | [TODO-def] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in t...
-R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:1087 | B21 (c2.i)–(c2.iii)
-R.15a.3.E.h1 | DISFact.sum_notKeep_remainderUVValueD_lowOrder | Factorize.lean:1107 | The low-order case of [R.15a.3.E] (B67)
-R.15a.3.E.h2 | DISFact.tendsto_sum_notKeep_remainderUVValueD_two | Factorize.lean:1127 | [TODO-def] The order-two case of [R.15a.3.E] (B67, "Scope of E")
-R.15a.3.E | DISFact.tendsto_sum_notKeep_remainderUVValueD | Factorize.lean:1144 | The UV values of the graphs failing `Keep` vanish in the limit (B67, Codex pr...
-R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:1182 | B21 condition 2
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1245 | Split of the structure function at one loop
-P4.h8.h2 | DISFact.regionPdfCt_eq_zero_of_gPower_lt_two | Factorize.lean:1270 | A graph below order two carries no PDF counterterm in any region, since every...
-P4.h7.h93 | DISFact.sum_regionTermValue_of_mem_bornLabellings | Factorize.lean:1283 | A Born labelling has one subtraction term, its target projection
-P4.h7 | DISFact.sum_regionTermValue_born | Factorize.lean:1304 | The weighted Born convolution equals the order-zero region sum at positive Bj...
-P4.h7.h94 | DISFact.tendsto_sum_regionTermValue_born | Factorize.lean:1350 | The Born case of P4 follows from the exact matching near zero regulator
-P4.h8.h16 | DISFact.tendsto_sum_regionTermValue_one_of_ward | Factorize.lean:1369 | Once the order-one region sum has been identified with the Born pairing with...
-P4.h8.s1.z7 | DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly | Factorize.lean:1393 | Target-only insertions vanish
-P4.h8.s1.z | DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent | Factorize.lean:1407 | Order-one DIS graphs outside the cut-adjacent classes
-P4.h8.s1 | DISFact.sum_regionTermValue_one_eq_adjacent | Factorize.lean:1424 | DIS-side classification at order one
-P4.h8.s2 | DISFact.sum_born_pdfBare_one_eq_wilson | Factorize.lean:1467 | PDF-side classification at order one
-P4.h8.s3 | DISFact.sum_regionTermValue_adjacent_eq_wilson | Factorize.lean:1491 | Family matching at order one
-P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1539 | Labelled order-one Ward matching
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1570 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1598 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P4.d1.d3 | DISFact.partonOfField | Factorize.lean:47 | Parton of a field label (quark and antiquark keep their flavor; every other s...
+P4.d1.d4 | DISFact.partonIn | Factorize.lean:55 | Parton entering `H` from `A`
+P4.d1.d5 | DISFact.collinearOrder | Factorize.lean:63 | Order of the collinear subgraph in powers of `a_s`
+P4.d1.d6 | DISFact.CoeffFn.scale | Factorize.lean:67 | Scaled kernel `c · Z` of a coefficient function
+P4.d1.d12 | DISFact.targetSelfEnergyVertices | Factorize.lean:75 | Target-leg self-energy vertices of a cut graph
+P4.d1.d7 | DISFact.pdfCtTerm | Factorize.lean:95 | MS-bar PDF counterterm of one term for the collinear vertex set `A` at the fa...
+P4.d1.d8 | DISFact.pdfCtMap | Factorize.lean:106 | PDF-counterterm map `K_R` of region `R`
+P4.d1.d9 | DISFact.regionTermExprRen | Factorize.lean:113 | Region term with the renormalizing approximator `T_R + K_R` (Collins (2011) §...
+P4.d1.1 | DISFact.regionPdfCt | Factorize.lean:123 | MS-bar PDF counterterm of a region term at the factorization scale `μf` (Coll...
+P4.d1 | DISFact.regionTermValue | Factorize.lean:144 | Dim-reg value of a subtraction term
+P4.d1.d2 | DISFact.regionRemainderValue | Factorize.lean:151 | Dim-reg value of the remainder `DR[Γ − ∑_R C_R Γ]`
+P4.d1.4 | DISFact.regionTermValue_eq_ren | Factorize.lean:157 | The region value is the dim-reg value of the region term built with the renor...
+P4.d1.d10 | DISFact.pdfCtExprs | Factorize.lean:165 | PDF-counterterm terms
+P4.d1.5 | DISFact.approx_mem_pdfCtExprs | Factorize.lean:170 | The approximator maps PDF-counterterm terms to PDF-counterterm terms
+P4.d1.6 | DISFact.pdfCtMap_mem_pdfCtExprs | Factorize.lean:190 | The PDF-counterterm map lands in the PDF-counterterm terms
+P4.d1.19 | DISFact.pdfCtMap_eq_zero_of_order | Factorize.lean:203 | No PDF counterterm at collinear order `0`
+P4.d1.9 | DISFact.pdfCtMap_eq_zero_of_target | Factorize.lean:214 | No PDF counterterm for the all-hard region
+P4.d1.10 | DISFact.plusPart_hardSub_comp | Factorize.lean:222 | Composing with the hard-part substitution [RG.11.d4] keeps the plus part [GE....
+P4.d1.11 | DISFact.termEvalD_kGluonsExcept_momProj | Factorize.lean:239 | One approximated piece of a PDF-counterterm term has the term's value ([GE.15h])
+P4.d1.12 | DISFact.termEvalD_addPair | Factorize.lean:262 | A collinear pair projection [RG.11.d7] does not change the dim-reg value of a...
+P4.d1.13 | DISFact.evalD_approxTerm_eq | Factorize.lean:271 | `T_R` keeps the value of a PDF-counterterm term ((iii) of [P4.d1.8], per term)
+P4.d1.d11 | DISFact.pdfCtExprsAbove | Factorize.lean:298 | PDF-counterterm terms above `A`
+P4.d1.14 | DISFact.approx_mem_pdfCtExprsAbove | Factorize.lean:304 | The approximator maps PDF-counterterm terms above `A` to such terms (as [P4.d...
+P4.d1.15 | DISFact.pdfCtMap_mem_pdfCtExprsAbove | Factorize.lean:329 | The PDF-counterterm map of `R` lands in the PDF-counterterm terms above any `...
+P4.d1.16 | DISFact.regionTermExpr_sub_ren_mem_above | Factorize.lean:343 | At a top region `H`, `C_R − C_R^ren` consists of PDF-counterterm terms above...
+P4.d1.17 | DISFact.evalD_approx_eq_of_above | Factorize.lean:365 | (iii) of [P4.d1.8] from [P4.d1.13]
+P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | Factorize.lean:380 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
+P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | Factorize.lean:402 | Reduction of [P4.d1.2] to the top region (region-terms agent, 2026-12-06)
+P4.d1.18 | DISFact.sum_regionPdfCt_eq_zero_of_top_target | Factorize.lean:434 | [P4.d1.2] at a target-only top region with one parton per side
+P4.d1.20 | DISFact.regionPdfCt_eq_zero_of_pdfCtMap | Factorize.lean:446 | No PDF counterterm in any region
+P4.d1.21 | DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy | Factorize.lean:460 | A target-leg self-energy carries most of the `g_s` power
+P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:501 | PDF counterterm cancellation
+P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:524 | One-loop subtraction identity
+R.15a.1 | DISFact.tendsto_sum_remainderValueDExt_of_dimReg | Factorize.lean:547 | (c2.0) Dim-reg continuity of the remainder of one forward graph (B21 (c2.0))
+R.15a.2 | DISFact.tendsto_sum_remainderValueDExt | Factorize.lean:573 | (c2.0) summed over graphs
+R.15a.3.p2d | DISFact.two_le_of_mem_disGraphs_hasCt | Factorize.lean:596 | A counterterm graph has `gPower ≥ 2` (B54)
+R.15a.3.p2k | DISFact.regionValueD | Factorize.lean:617 | Dim-reg value of the region terms of a DIS cut graph (B61, decision (i) for [...
+R.15a.3.keep.h7 | DISFact.regionValueD_eq_zero_of_not_keep | Factorize.lean:623 | A graph failing `Keep` has no region [RG.5], so its region-term value [R.15a....
+R.15a.3.p2l | DISFact.remainderUVValueD_ct_eq | Factorize.lean:633 | The UV value of a counterterm graph's remainder (B61, decision (i) for [R.15a...
+R.15a.3.p2h | DISFact.evalD_disExpr_ct_of_not_mem_labellings | Factorize.lean:666 | Classification of the counterterm graphs at `gPower = 2` (B54, step 1)
+R.15a.3.p2i.r1 | DISFact.regionValueD_ctHandbag_relabel | Factorize.lean:706 | Relabelling invariance of the counterterm handbags' region terms (second conj...
+R.15a.3.p2i | DISFact.evalD_disExpr_ctHandbag_relabel | Factorize.lean:759 | Relabelling invariance of the counterterm handbags' values (B54, step 2)
+R.15a.3.p2j | DISFact.ctHandbag_partner_sum_eq_zero | Factorize.lean:788 | The partner identity (B53 route (i), B54 steps 3–4)
+R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | Factorize.lean:887 | The antiquark-flow partner identity (B63, decision (A), project lead 2026-12-14)
+R.15a.3.p2n | DISFact.remainderUVValueD_eq_zero_of_lowOrder | Factorize.lean:981 | At `gPower = k ≤ 1` the UV value [R.15a.d1] of every DIS cut graph is `0`
+R.15a.3.p2.v17 | DISFact.remainderUVValueD_eq_zero_of_not_vertexClass | Factorize.lean:996 | (V5) The zero lemma at `k = 2`
+R.15a.3.p2 | DISFact.tendsto_sum_vertexClass_remainderUVValueD | Factorize.lean:1036 | [TODO-def] Each vertex `uvSub` cancels its `ctCurrent` graph in the limit (B9...
+R.15a.3.p3 | DISFact.tendsto_sum_struckClass_remainderUVValueD | Factorize.lean:1069 | [TODO-def] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in t...
+R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:1099 | B21 (c2.i)–(c2.iii)
+R.15a.3.E.h1 | DISFact.sum_notKeep_remainderUVValueD_lowOrder | Factorize.lean:1124 | The low-order case of [R.15a.3.E] (B67)
+R.15a.3.E.h2n | DISFact.tendsto_sum_notKeep_remainderUVValueD_two_catEars | Factorize.lean:1155 | [TODO-def] The order-two non-`Keep` UV values tend to a multiple of the two-f...
+R.15a.3.E.h2 | DISFact.tendsto_sum_notKeep_remainderUVValueD_two | Factorize.lean:1179 | The order-two case of [R.15a.3.E] ((A-pw), project lead 2026-12-21, B67; rest...
+R.15a.3.E | DISFact.tendsto_sum_notKeep_remainderUVValueD | Factorize.lean:1202 | The UV values of the graphs failing `Keep` tend to a power-suppressed limit (...
+R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:1245 | B21 condition 2
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1313 | Split of the structure function at one loop
+P4.h8.h2 | DISFact.regionPdfCt_eq_zero_of_gPower_lt_two | Factorize.lean:1343 | A graph below order two carries no PDF counterterm in any region, since every...
+P4.h7.h93 | DISFact.sum_regionTermValue_of_mem_bornLabellings | Factorize.lean:1356 | A Born labelling has one subtraction term, its target projection
+P4.h7 | DISFact.sum_regionTermValue_born | Factorize.lean:1377 | The weighted Born convolution equals the order-zero region sum at positive Bj...
+P4.h7.h94 | DISFact.tendsto_sum_regionTermValue_born | Factorize.lean:1423 | The Born case of P4 follows from the exact matching near zero regulator
+P4.h8.h16 | DISFact.tendsto_sum_regionTermValue_one_of_ward | Factorize.lean:1442 | Once the order-one region sum has been identified with the Born pairing with...
+P4.h8.s1.z7 | DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly | Factorize.lean:1466 | Target-only insertions vanish
+P4.h8.s1.z | DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent | Factorize.lean:1480 | Order-one DIS graphs outside the cut-adjacent classes
+P4.h8.s1 | DISFact.sum_regionTermValue_one_eq_adjacent | Factorize.lean:1497 | DIS-side classification at order one
+P4.h8.s2 | DISFact.sum_born_pdfBare_one_eq_wilson | Factorize.lean:1540 | PDF-side classification at order one
+P4.h8.s3 | DISFact.sum_regionTermValue_adjacent_eq_wilson | Factorize.lean:1564 | Family matching at order one
+P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1612 | Labelled order-one Ward matching
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1643 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1674 | P5.1 for one instance, from [R.15], [P4] and [P3]
 R.15a.3.p2.v93a | DISFact.LF.linePole | LinePoles.lean:23 | The zero of the denominator `a y + b + σ i η`
 R.15a.3.p2.v93b | DISFact.LF.lineSum | LinePoles.lean:27 | The residue sum of `P(y)/∏ⱼ (aⱼ y + bⱼ + σ i η)` over the poles in the upper...
 R.15a.3.p2.v93c | DISFact.LF.linePole_injective | LinePoles.lean:32 | The poles are distinct for every `η` if they are at `η = 0`
@@ -2153,6 +2336,108 @@ R.15a.3.p1 | DISFact.slash_smul_slash_mul_slash | UVCancel.lean:394 | The quark-
 R.15a.3.p2a | DISFact.openChain_of_pairProj_ne_nil | UVCancel.lean:401 | A term with a pair projection is outside the chain scope [GE.E24]
 R.15a.3.p2c | DISFact.termEvalDBare_of_preIntegrandD_eq_zero | UVCancel.lean:416 | A term with tree hard shape whose pre-integrand vanishes has dim-reg value [G...
 R.15a.3.p2g | DISFact.tendsto_integral_mul_div_add_I | UVCancel.lean:432 | The `iη` factor of a counterterm insertion drops out under the integral (B54,...
+R.15a.3.E.h2a | DISFact.regionRemainderExpr_eq_disExpr_of_not_keep | UVCancelCatEars.lean:26 | No region, no subtraction
+R.15a.3.E.h2b | DISFact.remainderUVValueD_eq_of_not_keep | UVCancelCatEars.lean:35 | For a graph failing [R.15a.3.keep], the UV value [R.15a.d1] of its remainder...
+R.15a.3.E.h2c | DISFact.remainderUVValueD_eq_evalD_of_not_keep_hasCt | UVCancelCatEars.lean:45 | Counterterm graphs failing `Keep`
+R.15a.3.E.h2d | DISFact.remainderUVValueD_eq_zero_of_not_keep_ctGluon_or_ctGhost | UVCancelCatEars.lean:58 | `ctGluon`/`ctGhost` graphs failing `Keep` give `0`
+R.15a.3.E.h2e | DISFact.sum_notKeep_remainderUVValueD_two_split | UVCancelCatEars.lean:75 | Splitting the order-two sum failing `Keep`
+R.15a.3.E.h2f | DISFact.sum_notKeep_ct_two_eq_sum_quarkCt | UVCancelCatEars.lean:107 | Only `ctCurrent`/`ctQuark` counterterm graphs remain
+R.15a.3.E.h2g1 | DISFact.catEarsCtCurrentLeft | UVCancelCatEars.lean:140 | Cat's ears with the current counterterm on the left for flavor `f`
+R.15a.3.E.h2g2 | DISFact.catEarsCtCurrentRight | UVCancelCatEars.lean:153 | Cat's ears with the current counterterm on the right for flavor `f`
+R.15a.3.E.h2g3 | DISFact.catEarsCtQuarkLeft | UVCancelCatEars.lean:168 | Cat's ears with the quark counterterm on a left target leg for flavor `f`
+R.15a.3.E.h2g4 | DISFact.catEarsCtCurrentLeft_mem_disGraphs | UVCancelCatEars.lean:182 | The left current-counterterm cat's ears is a DIS cut graph with `gPower = 2`...
+R.15a.3.E.h2g5 | DISFact.catEarsCtCurrentRight_mem_disGraphs | UVCancelCatEars.lean:219 | The right current-counterterm cat's ears is a DIS cut graph with `gPower = 2`
+R.15a.3.E.h2g7 | DISFact.not_keep_catEarsCt | UVCancelCatEars.lean:256 | The cat's-ears counterterm graphs fail [R.15a.3.keep]
+R.15a.3.E.h2g8a | DISFact.catEarsCtQuarkLeft' | UVCancelCatEars.lean:267 | Cat's ears with the quark counterterm on the other left target leg (target(`1...
+R.15a.3.E.h2g9a | DISFact.catEarsCtQuarkRight | UVCancelCatEars.lean:282 | Cat's ears with the quark counterterm on a right target leg (target(`2`)–`3`–...
+R.15a.3.E.h2g10a | DISFact.catEarsCtQuarkRight' | UVCancelCatEars.lean:297 | Cat's ears with the quark counterterm on the other right target leg (target(`...
+R.15a.3.E.h2i1 | DISFact.ctCoeff_catEarsCt | UVCancelCatEars.lean:312 | Counterterm coefficients of the cat's-ears counterterm graphs ([GE.15l])
+R.15a.3.E.h2g11 | DISFact.catEarsCtQuarkRightCut | UVCancelCatEars.lean:334 | Cat's ears with the quark counterterm on the right target leg, on the left of...
+R.15a.3.E.h2g13 | DISFact.onShellInsertion_catEarsCtQuarkRightCut | UVCancelCatEars.lean:349 | No term of `catEarsCtQuarkRightCut f g` is an on-shell insertion ([GE.E27b])
+R.15a.3.E.h2g14a | DISFact.catEarsCtCurrentLeftFG | UVCancelCatEars.lean:361 | Two-flavor cat's ears with the current counterterm `ctCurrent f 1` at the lef...
+R.15a.3.E.h2g14b | DISFact.catEarsCtCurrentLeftFG_mem_disGraphs | UVCancelCatEars.lean:375 | `catEarsCtCurrentLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [...
+R.15a.3.E.h2g15a | DISFact.catEarsCtCurrentRightFG | UVCancelCatEars.lean:417 | Two-flavor cat's ears with the current counterterm `ctCurrent f 1` at the rig...
+R.15a.3.E.h2g15b | DISFact.catEarsCtCurrentRightFG_mem_disGraphs | UVCancelCatEars.lean:431 | `catEarsCtCurrentRightFG f g` is a DIS cut graph with `gPower = 2` and fails...
+R.15a.3.E.h2g16a | DISFact.catEarsCtQuarkLeftFG | UVCancelCatEars.lean:473 | Two-flavor cat's ears with the quark counterterm `3` on the left target leg t...
+R.15a.3.E.h2g17a | DISFact.catEarsCtQuarkLeft'FG | UVCancelCatEars.lean:487 | Two-flavor cat's ears with the quark counterterm `3` on the other left target...
+R.15a.3.E.h2g18a | DISFact.catEarsCtQuarkRightFG | UVCancelCatEars.lean:501 | Two-flavor cat's ears with the quark counterterm `3` on the right target leg...
+R.15a.3.E.h2g19a | DISFact.catEarsCtQuarkRight'FG | UVCancelCatEars.lean:515 | Two-flavor cat's ears with the quark counterterm `3` on the other right targe...
+R.15a.3.E.h2g20a | DISFact.catEarsCtQuarkLeftCut | UVCancelCatEars.lean:529 | Two-flavor cat's ears with the quark counterterm `3` on the left target leg t...
+R.15a.3.E.h2g21a | DISFact.catEarsCtQuarkLeft'Cut | UVCancelCatEars.lean:543 | Two-flavor cat's ears with the quark counterterm `3` on the other left target...
+R.15a.3.E.h2g22a | DISFact.catEarsCtQuarkRight'Cut | UVCancelCatEars.lean:557 | Two-flavor cat's ears with the quark counterterm `3` on the other right targe...
+R.15a.3.E.h2g23 | DISFact.catEarsCtFG_self | UVCancelCatEars.lean:570 | The single-flavor cat's-ears counterterm graphs are the `f = g` case of the t...
+R.15a.3.E.h2i2 | DISFact.ctCoeff_catEarsCtFG | UVCancelCatEars.lean:584 | Counterterm coefficients of the two-flavor cat's-ears counterterm families ([...
+R.15a.3.E.h2h1 | DISFact.CtGraphs.three_legs_of_not_keep | UVCancelCatEarsClassify.lean:26 | Three target legs without `Keep`
+R.15a.3.E.h2h2 | DISFact.CtGraphs.ear_of_two_legs | UVCancelCatEarsClassify.lean:46 | An ear
+R.15a.3.E.h2h3 | DISFact.CtGraphs.second_leg | UVCancelCatEarsClassify.lean:80 | The second ear
+R.15a.3.E.h2h4 | DISFact.CtGraphs.mem_labellings_catEarsCtCurrent_of_not_keep | UVCancelCatEarsClassify.lean:109 | `ctCurrent` graphs failing `Keep` are two-flavor cat's ears
+R.15a.3.E.h2h5 | DISFact.CtGraphs.quark_chain | UVCancelCatEarsClassify.lean:262 | The counterterm chain
+R.15a.3.E.h2h6 | DISFact.CtGraphs.mem_labellings_catEarsCtQuark_of_not_keep | UVCancelCatEarsClassify.lean:438 | `ctQuark` graphs failing `Keep` are two-flavor cat's ears
+R.15a.3.E.h2i3 | DISFact.CtGraphs.GE.hardShape_eq_tree_of_target_lines | UVCancelCatEarsCtValue.lean:28 | Tree shape when every line touches the target (B67, h2i)
+R.15a.3.E.h2i7 | DISFact.CtGraphs.GE.hardShape_eq_tree_of_target_lines' | UVCancelCatEarsCtValue.lean:43 | Tree shape with one bivalent vertex off the target (B67, h2i)
+R.15a.3.E.h2i4 | DISFact.CtGraphs.routing_catEarsCtCurrentLeftFG | UVCancelCatEarsCtValue.lean:86 | `catEarsCtCurrentLeftFG f g` has a routing, of tree shape
+R.15a.3.E.h2i4 | DISFact.CtGraphs.routing_catEarsCtCurrentRightFG | UVCancelCatEarsCtValue.lean:96 | `catEarsCtCurrentRightFG f g` has a routing, of tree shape
+R.15a.3.E.h2i5 | DISFact.CtGraphs.onShellInsertion_catEarsCtCurrentLeftFG | UVCancelCatEarsCtValue.lean:106 | `catEarsCtCurrentLeftFG f g` has no on-shell insertion
+R.15a.3.E.h2i5 | DISFact.CtGraphs.onShellInsertion_catEarsCtCurrentRightFG | UVCancelCatEarsCtValue.lean:117 | `catEarsCtCurrentRightFG f g` has no on-shell insertion
+R.15a.3.E.h2i6 | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentLeftFG | UVCancelCatEarsCtValue.lean:130 | `evalD = δ₁ · T_G` for `catEarsCtCurrentLeftFG` (B67, h2i)
+R.15a.3.E.h2i6 | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentRightFG | UVCancelCatEarsCtValue.lean:154 | `evalD = δ₁ · T_G` for `catEarsCtCurrentRightFG` (B67, h2i)
+R.15a.3.E.h2i9 | DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkLeftFG | UVCancelCatEarsCtValue.lean:179 | `catEarsCtQuarkLeftFG f g` has no on-shell insertion
+R.15a.3.E.h2i9 | DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkLeft'FG | UVCancelCatEarsCtValue.lean:191 | `catEarsCtQuarkLeft'FG f g` has no on-shell insertion
+R.15a.3.E.h2i9 | DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkRightFG | UVCancelCatEarsCtValue.lean:203 | `catEarsCtQuarkRightFG f g` has no on-shell insertion
+R.15a.3.E.h2i9 | DISFact.CtGraphs.onShellInsertion_catEarsCtQuarkRight'FG | UVCancelCatEarsCtValue.lean:215 | `catEarsCtQuarkRight'FG f g` has no on-shell insertion
+R.15a.3.E.h2i11 | DISFact.CtGraphs.photonSplit_F1_eq_smul | UVCancelCatEarsCtValue.lean:230 | `F1` projector split scales as `1/(d − 2)` (B67, E.h2j progress 6)
+R.15a.3.E.h2n1 | DISFact.GE.preIntegrandD_eq_zero_of_quarkClosed | UVCancelCatEarsFamilies.lean:29 | The pre-integrand vanishes past a closed quark loop (any term)
+R.15a.3.E.h2n2 | DISFact.GE.preIntegrandD_eq_zero_of_mem_labellings | UVCancelCatEarsFamilies.lean:49 | [R.15a.3.E.h2n1] on every labelling of a graph `Γ₀` with a quark-closed set c...
+R.15a.3.E.h2n4a | DISFact.GE.struckSE_eq_none_of_gluon_target | UVCancelCatEarsFamilies.lean:67 | No struck-line self-energy if every gluon touches the target ([GE.E27s])
+R.15a.3.E.h2n0 | DISFact.CtGraphs.catEarsN2 | UVCancelCatEarsFamilies.lean:105 | The N2 families ([R.15a.3.E.h2j31])
+R.15a.3.E.h2n3 | DISFact.CtGraphs.preIntegrandD_catEarsN2 | UVCancelCatEarsFamilies.lean:112 | The N2 pre-integrands vanish (any term)
+R.15a.3.E.h2n7 | DISFact.CtGraphs.catEarsN1_or_N4_of_not_catEarsN2 | UVCancelCatEarsFamilies.lean:132 | The ordinary non-N2 graphs are N1 or N4 ([R.15a.3.E.h2j37])
+R.15a.3.E.h2n9 | DISFact.CtGraphs.catEarsCt_classify | UVCancelCatEarsFamilies.lean:158 | The counterterm part of [R.15a.3.E.h2n6] is cat's ears ([R.15a.3.E.h2h4], [R....
+R.15a.3.E.h2n8 | DISFact.CtGraphs.photonSplit_F2_eq | UVCancelCatEarsFamilies.lean:193 | The `F2` projector split through the `F1` one (the `photonSplit` inversion of...
+R.15a.3.E.h2n10 | DISFact.CtGraphs.hasDerivAt_photonSplit_F2_value | UVCancelCatEarsFamilies.lean:210 | `ε`-slope of an `F2` tree value (B67, "E.h2 h2n plan", S8)
+R.15a.3.E.h2n11 | DISFact.CtGraphs.hasDerivAt_photonSplit_F1_value | UVCancelCatEarsFamilies.lean:244 | `ε`-slope of an `F1` tree value (B67, "E.h2 h2n plan", S8)
+R.15a.3.E.h2n4b | DISFact.CtGraphs.gluon_target_of_mem_labellings | UVCancelCatEarsFamilies.lean:270 | "Every gluon line has an end at the target" holds on every labelling
+R.15a.3.E.h2n4c | DISFact.CtGraphs.gluon_target_catEarsTriangleLeftFG | UVCancelCatEarsFamilies.lean:283 | Both gluons of `catEarsTriangleLeftFG f g` end at the target
+R.15a.3.E.h2n4d | DISFact.CtGraphs.gluon_target_catEarsTriangleRightFG | UVCancelCatEarsFamilies.lean:293 | Both gluons of `catEarsTriangleRightFG f g` end at the target
+R.15a.3.E.h2n4e | DISFact.CtGraphs.struckSE_eq_none_of_catEarsN2 | UVCancelCatEarsFamilies.lean:304 | The N2 graphs have no struck-line self-energy ([GE.E27s] is `none`, so the [R...
+R.15a.3.E.h2n4 | DISFact.CtGraphs.termUVValueD_eq_zero_of_uvBarInput | UVCancelCatEarsFamilies.lean:319 | A term with vanishing UV input has vanishing UV value [R.15a.d1b]
+R.15a.3.E.h2n5 | DISFact.CtGraphs.remainderUVValueD_eq_zero_of_catEarsN2 | UVCancelCatEarsFamilies.lean:333 | The N2 graphs give `0` (the zero route, project lead 2026-12-22, B67)
+R.15a.3.E.h2n6 | DISFact.CtGraphs.sum_notKeep_remainderUVValueD_two_families | UVCancelCatEarsFamilies.lean:358 | Family split of the order-two sum failing `Keep` (B67, "E.h2 h2n plan")
+RG.ex1a | DISFact.catEars_isEmpty_region_cut | UVCancelCatEarsPower.lean:21 | No cut of the cat's-ears forward graph has a region (the cut `catEars f` itse...
+RG.12h.1 | DISFact.fwdCollinearScale_of_isEmpty | UVCancelCatEarsPower.lean:34 | If no cut of `G` has a region, the collinear scale of `G` is `Q`
+RG.15.2 | DISFact.regionRemainder_of_isEmpty | UVCancelCatEarsPower.lean:43 | A DIS cut graph with no region is its own remainder
+RG.ex1b | DISFact.catEars_g_mem_forwardGraphs | UVCancelCatEarsPower.lean:50 | The cat's-ears forward graph is a forward graph with `gPower = 0`
+R.15a.3.E.h2v | DISFact.catEarsTreeValue | UVCancelCatEarsPower.lean:60 | Cat's-ears tree value
+R.15a.3.E.h2v1 | DISFact.isBigO_catEarsTreeValue | UVCancelCatEarsPower.lean:70 | The cat's-ears tree value is power suppressed (B67, "E.h2 power bound vs H1–H...
+P3.f | DISFact.isBigO_add_powerScale | UVCancelCatEarsPower.lean:116 | The sum of two power-suppressed functions is power suppressed (used by [P5.1a...
+P3.f1 | DISFact.isBigO_sum_powerScale | UVCancelCatEarsPower.lean:125 | A finite sum of power-suppressed functions is power suppressed
+R.15a.3.E.h2p | DISFact.isBigO_sum_catEarsTreeValue | UVCancelCatEarsPower.lean:144 | The order-two non-`Keep` limit candidate is power suppressed ((A-pw), project...
+R.15a.3.E.h2v2 | DISFact.catEarsFG | UVCancelCatEarsPower.lean:165 | Two-flavour cat's-ears graph for flavors `f` (left photon vertex `1`) and `g`...
+R.15a.3.E.h2v3 | DISFact.catEarsFG_self | UVCancelCatEarsPower.lean:178 | On the diagonal the two-flavour cat's ears is the cat's ears [G.45]
+R.15a.3.E.h2v4 | DISFact.catEarsFG_mem_disGraphs | UVCancelCatEarsPower.lean:181 | The two-flavour cat's-ears graph is a DIS cut graph with `gPower = 0`
+R.15a.3.E.h2v5 | DISFact.catEarsFG_g_mem_forwardGraphs | UVCancelCatEarsPower.lean:217 | The two-flavour cat's-ears forward graph is a forward graph with `gPower = 0`
+R.15a.3.E.h2v6 | DISFact.catEarsFG_isEmpty_region_cut | UVCancelCatEarsPower.lean:224 | No cut of the two-flavour cat's-ears forward graph has a region (as [RG.ex1a]
+R.15a.3.E.h2v7 | DISFact.catEarsTreeValueFG | UVCancelCatEarsPower.lean:239 | Two-flavour cat's-ears tree value
+R.15a.3.E.h2v8 | DISFact.catEarsTreeValueFG_self | UVCancelCatEarsPower.lean:246 | On the diagonal the two-flavour tree value is the cat's-ears tree value [R.15...
+R.15a.3.E.h2v9 | DISFact.isBigO_fwdValue_of_isEmpty | UVCancelCatEarsPower.lean:254 | The forward value of a `k = 0` forward graph with no region is power suppress...
+R.15a.3.E.h2v10 | DISFact.isBigO_catEarsTreeValueFG | UVCancelCatEarsPower.lean:296 | The two-flavour cat's-ears tree value is power suppressed (FG analogue of [R....
+R.15a.3.E.h2pFG | DISFact.isBigO_sum_catEarsTreeValueFG | UVCancelCatEarsPower.lean:309 | The two-flavour order-two non-`Keep` limit candidate is power suppressed (lea...
+R.15a.3.E.h2l0 | DISFact.CatEarsResidue.h13_prefactor_mul_coupling | UVCancelCatEarsResidue.lean:26 | Scheme factor of an ordinary UV entry
+R.15a.3.E.h2l4 | DISFact.CatEarsResidue.poleFactor | UVCancelCatEarsResidue.lean:54 | Pole factor `P̃(ε) = π (4π)^ε Γ(1 + ε)` of an ordinary UV entry ([R.15a.3.E.h...
+R.15a.3.E.h2l5 | DISFact.CatEarsResidue.schemeR | UVCancelCatEarsResidue.lean:57 | Gamma ratio `R(ε) = Γ(1 + ε) Γ(1 − ε)`, so that `P̃ = π S_ε R`
+R.15a.3.E.h2l6 | DISFact.CatEarsResidue.analyticAt_schemeR | UVCancelCatEarsResidue.lean:60 | `R` is analytic at `0`
+R.15a.3.E.h2l7 | DISFact.CatEarsResidue.schemeR_zero | UVCancelCatEarsResidue.lean:65 | `R(0) = 1`
+R.15a.3.E.h2l8 | DISFact.CatEarsResidue.deriv_schemeR_zero | UVCancelCatEarsResidue.lean:68 | `R'(0) = 0` (`R` is even)
+R.15a.3.E.h2l9 | DISFact.CatEarsResidue.analyticAt_msbarFactor | UVCancelCatEarsResidue.lean:79 | `S_ε` is analytic at `0`, with `S_0 = 1`
+R.15a.3.E.h2l11 | DISFact.CatEarsResidue.msbarFactor_zero | UVCancelCatEarsResidue.lean:90 | `S_0 = 1`
+R.15a.3.E.h2l10 | DISFact.CatEarsResidue.poleFactor_eventually_eq | UVCancelCatEarsResidue.lean:93 | Near `0`, `P̃(ε) = π S_ε R(ε)`
+R.15a.3.E.h2l1 | DISFact.CatEarsResidue.tendsto_mul_pair | UVCancelCatEarsResidue.lean:105 | Pole residue of an ordinary/counterterm pair
+R.15a.3.E.h2l2 | DISFact.CatEarsResidue.tendsto_pair | UVCancelCatEarsResidue.lean:134 | Finite part of an ordinary/counterterm pair
+R.15a.3.E.h2l3 | DISFact.CatEarsResidue.tendsto_pair_of_isLittleO | UVCancelCatEarsResidue.lean:162 | Pair limit with the ordinary value up to `o(1)`
+R.15a.3.E.h2k0 | DISFact.CatEarsResidue.tendsto_coupling_mul_sub_poleFactor | UVCancelCatEarsResidue.lean:176 | Ordinary value with its coupling factor
+R.15a.3.E.h2k1 | DISFact.CatEarsResidue.uvSubValueD_coupling_sub_poleFactor | UVCancelCatEarsResidue.lean:199 | Ordinary UV entry for a finite separable `ε`-dependence
+R.15a.3.E.h2k3 | DISFact.CatEarsResidue.uvSubValueD_coupling_eventually_eq | UVCancelCatEarsResidue.lean:221 | Ordinary UV value with the loop's `l⁻` integrated first
+R.15a.3.E.h2k4 | DISFact.CatEarsResidue.tendsto_sum_uvSubValueD_add_ct | UVCancelCatEarsResidue.lean:241 | Limit of ordinary UV entries plus the counterterm
 R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | UVCancelNonCt.lean:24 | No routing, no remainder
 R.15c.1.h27 | DISFact.card_gPower_pos_le | UVCancelNonCt.lean:41 | Coupling-power count
 R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | UVCancelNonCt.lean:57 | No quark self-energy at `gPower ≤ 1`
@@ -2249,30 +2534,31 @@ R.15a.3.p3.h5l | DISFact.vertexLeftQ_nested_subs | UVCancelVertexLeft.lean:156 |
 R.15a.3.p3.h5l | DISFact.vertexLeft_nested_subs | UVCancelVertexLeft.lean:169 | [R.15a.3.p3.h5l] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5m1 | DISFact.cutLine_data_congr | UVCancelVertexLeft.lean:187 | The cut-line data of [GE.E14] (propagator momentum, plus and transverse coeff...
 R.15a.3.p3.h5m2 | DISFact.cutFrame_congr | UVCancelVertexLeft.lean:207 | Solve loops, hard cut line and cut Jacobian ([GE.E14g], [GE.E14n], [GE.E14a])...
-R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:230 | Transport of [LF.27a] along equal free-loop predicates
-R.15a.3.p3.h5m | DISFact.uvBarPoint_eq_frame | UVCancelVertexLeft.lean:244 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
-R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:298 | The cut line of `vertexLeft` is `4`–`2`
-R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarPoint_frame | UVCancelVertexLeft.lean:313 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
-R.15a.3.p3.h5p | DISFact.vertexLeftQ_quarkAttach | UVCancelVertexLeft.lean:344 | Quark attachments on `vertexLeftQ a f` ([RG.11.d9], both flavours, route (Q))
-R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:356 | [R.15a.3.p3.h5p] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5q | DISFact.vertexLeftQ_approxTerm | UVCancelVertexLeft.lean:366 | The region terms of `{0}` and `{0, 3}` on `vertexLeftQ a f` (both flavours) a...
-R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:377 | [R.15a.3.p3.h5q] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5r | DISFact.vertexLeftQ_pairProj | UVCancelVertexLeft.lean:387 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeftQ a f` (base term wit...
-R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:403 | [R.15a.3.p3.h5r] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5s | DISFact.vertexLeftQ_nested_term | UVCancelVertexLeft.lean:414 | `T₀T₁V` from `T₁V` on `vertexLeftQ a f` (base term without projection)
-R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:440 | [R.15a.3.p3.h5s] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5t | DISFact.vertexLeftQ_openChain | UVCancelVertexLeft.lean:456 | Unprojected chain of `vertexLeftQ a f` ([GE.E24])
-R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:465 | [R.15a.3.p3.h5t] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5u | DISFact.vertexLeftQ_preIntegrandD | UVCancelVertexLeft.lean:475 | The two pre-integrands on `vertexLeftQ a f` ([GE.E26c])
-R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:521 | [R.15a.3.p3.h5u] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5v | DISFact.vertexLeftQ_nested_moms | UVCancelVertexLeft.lean:533 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeftQ a f` (base term...
-R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:556 | [R.15a.3.p3.h5v] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5w | DISFact.vertexLeftQ_pairPieceLines | UVCancelVertexLeft.lean:573 | The two pieces of `T₁V` ([GE.E24z2]) on the chain of `vertexLeftQ a f` ([R.15...
-R.15a.3.p3.h5x | DISFact.vertexLeftQ_pairHardLineD | UVCancelVertexLeft.lean:589 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain of `vertexLeftQ a f`
-R.15a.3.p3.h5y | DISFact.vertexLeftQ_common_factors | UVCancelVertexLeft.lean:604 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeftQ a f` (base term witho...
-R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:620 | [R.15a.3.p3.h5w] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:634 | [R.15a.3.p3.h5x] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:644 | [R.15a.3.p3.h5y] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5m4 | DISFact.cutFrameMinus_congr | UVCancelVertexLeft.lean:229 | The cut data in `(ℓ⁻, ℓ_T)` ([GE.E15m2], [GE.E15m5]) agree under the hypothes...
+R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:246 | Transport of [LF.27a] along equal free-loop predicates
+R.15a.3.p3.h5m | DISFact.uvBarPoint_eq_frame | UVCancelVertexLeft.lean:261 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
+R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:311 | The cut line of `vertexLeft` is `4`–`2`
+R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarPoint_frame | UVCancelVertexLeft.lean:326 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
+R.15a.3.p3.h5p | DISFact.vertexLeftQ_quarkAttach | UVCancelVertexLeft.lean:357 | Quark attachments on `vertexLeftQ a f` ([RG.11.d9], both flavours, route (Q))
+R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:369 | [R.15a.3.p3.h5p] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5q | DISFact.vertexLeftQ_approxTerm | UVCancelVertexLeft.lean:379 | The region terms of `{0}` and `{0, 3}` on `vertexLeftQ a f` (both flavours) a...
+R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:390 | [R.15a.3.p3.h5q] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5r | DISFact.vertexLeftQ_pairProj | UVCancelVertexLeft.lean:400 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeftQ a f` (base term wit...
+R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:416 | [R.15a.3.p3.h5r] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5s | DISFact.vertexLeftQ_nested_term | UVCancelVertexLeft.lean:427 | `T₀T₁V` from `T₁V` on `vertexLeftQ a f` (base term without projection)
+R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:453 | [R.15a.3.p3.h5s] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5t | DISFact.vertexLeftQ_openChain | UVCancelVertexLeft.lean:469 | Unprojected chain of `vertexLeftQ a f` ([GE.E24])
+R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:478 | [R.15a.3.p3.h5t] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5u | DISFact.vertexLeftQ_preIntegrandD | UVCancelVertexLeft.lean:488 | The two pre-integrands on `vertexLeftQ a f` ([GE.E26c])
+R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:534 | [R.15a.3.p3.h5u] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5v | DISFact.vertexLeftQ_nested_moms | UVCancelVertexLeft.lean:546 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeftQ a f` (base term...
+R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:569 | [R.15a.3.p3.h5v] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5w | DISFact.vertexLeftQ_pairPieceLines | UVCancelVertexLeft.lean:586 | The two pieces of `T₁V` ([GE.E24z2]) on the chain of `vertexLeftQ a f` ([R.15...
+R.15a.3.p3.h5x | DISFact.vertexLeftQ_pairHardLineD | UVCancelVertexLeft.lean:602 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain of `vertexLeftQ a f`
+R.15a.3.p3.h5y | DISFact.vertexLeftQ_common_factors | UVCancelVertexLeft.lean:617 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeftQ a f` (base term witho...
+R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:633 | [R.15a.3.p3.h5w] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:647 | [R.15a.3.p3.h5x] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:657 | [R.15a.3.p3.h5y] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
 R.15a.3.p3.A6.1 | DISFact.residue_fin_two | UVCancelVertexLeftA6Res.lean:20 | The residue [LF.12a] for two poles
 R.15a.3.p3.A6.1 | DISFact.tendsto_residue_fin_two | UVCancelVertexLeftA6Res.lean:26 | Continuity of the two-pole residue in the poles at distinct poles
 R.15a.3.p3.A6.1 | DISFact.tendsto_lfPole_eta | UVCancelVertexLeftA6Res.lean:37 | The light-front pole [LF.20] is continuous in `η`
@@ -2684,6 +2970,938 @@ R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexRightQ_targetVertex | UVCa
 R.15a.3.p3.h5zz100 | DISFact.vertexRight_labelsPaired_T1V | UVCancelVertexRightScalar.lean:20 | The `labelsPaired` guard of [GE.E26e] for `T₁V` on `vertexRight` (mirror of [...
 R.15a.3.p3.h5zz100 | DISFact.antiVertexRight_labelsPaired_T1V | UVCancelVertexRightScalar.lean:38 | [R.15a.3.p3.h5zz100] on the antiquark graph `vertexRightQ true f` (chain `1,...
 R.15a.3.p3.h5zz100 | DISFact.vertexRightQ_labelsPaired_T1V | UVCancelVertexRightScalar.lean:55 | [R.15a.3.p3.h5zz100] over `vertexRightQ a f` (`cases a`)
+R.15a.3.E.h2y15a | DISFact.CauchyHolder.cauchyInt | UVCatEarsCauchyHolder.lean:17 | Cauchy integral `∫ f(w)/(w + iη) dw`
+R.15a.3.E.h2y15b | DISFact.CauchyHolder.kernel_ne_zero | UVCatEarsCauchyHolder.lean:20 | `w + iη ≠ 0` for `η ≠ 0`
+R.15a.3.E.h2y15c | DISFact.CauchyHolder.norm_kernel_le | UVCatEarsCauchyHolder.lean:24 | `‖(w + iη)⁻¹‖ ≤ |w|⁻¹` (also at `w = 0`, `η = 0`), for `w ≠ 0`
+R.15a.3.E.h2y15d | DISFact.CauchyHolder.norm_kernel_le_eta | UVCatEarsCauchyHolder.lean:31 | `‖(w + iη)⁻¹‖ ≤ |η|⁻¹` for `η ≠ 0`
+R.15a.3.E.h2y15e | DISFact.CauchyHolder.continuous_kernel | UVCatEarsCauchyHolder.lean:38 | The kernel is continuous for `η ≠ 0`
+R.15a.3.E.h2y15f | DISFact.CauchyHolder.integrable_kernel_mul | UVCatEarsCauchyHolder.lean:42 | `(w + iη)⁻¹ f(w)` is integrable for integrable `f` and `η ≠ 0`
+R.15a.3.E.h2y15g | DISFact.CauchyHolder.integral_kernel | UVCatEarsCauchyHolder.lean:48 | `∫_{−1}^{1} dw/(w + iη) = −2i arctan(1/η)` for `η > 0`
+R.15a.3.E.h2y15h | DISFact.CauchyHolder.integrableOn_abs_rpow | UVCatEarsCauchyHolder.lean:84 | `|w|^{γ−1}` is integrable on `(−1, 1]` for `γ > 0`
+R.15a.3.E.h2y15i | DISFact.CauchyHolder.holderConst | UVCatEarsCauchyHolder.lean:98 | The constant `c_γ = ∫_{−1}^{1} |w|^{γ−1} dw`
+R.15a.3.E.h2y15j | DISFact.CauchyHolder.holderConst_nonneg | UVCatEarsCauchyHolder.lean:101 | `c_γ ≥ 0`
+R.15a.3.E.h2y15k | DISFact.CauchyHolder.norm_kernel_mul_sub_le | UVCatEarsCauchyHolder.lean:105 | The subtracted integrand is bounded by `K |w|^{γ−1}`
+R.15a.3.E.h2y15l | DISFact.CauchyHolder.ae_ne_zero | UVCatEarsCauchyHolder.lean:115 | Almost every `w` is nonzero, on any restriction
+R.15a.3.E.h2y15m | DISFact.CauchyHolder.cauchyInt_eq | UVCatEarsCauchyHolder.lean:119 | Decomposition
+R.15a.3.E.h2y15n | DISFact.CauchyHolder.norm_cauchyInt_le | UVCatEarsCauchyHolder.lean:138 | Bound uniform in `η > 0`
+R.15a.3.E.h2y15o | DISFact.CauchyHolder.cauchyLim | UVCatEarsCauchyHolder.lean:163 | The value at `η → 0⁺`
+R.15a.3.E.h2y15p | DISFact.CauchyHolder.tendsto_kernel | UVCatEarsCauchyHolder.lean:168 | The kernel tends to `w⁻¹` for `w ≠ 0`
+R.15a.3.E.h2y15q | DISFact.CauchyHolder.tendsto_cauchyInt | UVCatEarsCauchyHolder.lean:176 | The `η → 0⁺` limit exists (Plemelj) for integrable `f`, Hölder at `0`
+R.15a.3.E.h2y15r | DISFact.CauchyHolder.le_mul_of_le_sq | UVCatEarsCauchyHolder.lean:211 | `b ≤ K x²` and `b ≤ K y²` give `b ≤ K x y` (`K, x, y ≥ 0`)
+R.15a.3.E.h2y15s | DISFact.CauchyHolder.abs_rpow_eq_sq | UVCatEarsCauchyHolder.lean:218 | `|x|^α = (|x|^{α/2})²`
+R.15a.3.E.h2y15t | DISFact.CauchyHolder.norm_cauchyInt_shift_sub_le | UVCatEarsCauchyHolder.lean:228 | Hölder dependence on the pole, uniform in `η`
+R.15a.3.E.h2y15u | DISFact.CauchyHolder.cauchyInt_neg | UVCatEarsCauchyHolder.lean:274 | The conjugate kernel
+R.15a.3.E.h2q0 | DISFact.GE.lc_ext' | UVCatEarsChange.lean:27 | Light-cone vectors with equal components are equal
+R.15a.3.E.h2q1a | DISFact.GE.lineMomentum_freeAll_minus | UVCatEarsChange.lean:32 | Minus component of a line momentum at all-free minus components
+R.15a.3.E.h2q1b | DISFact.GE.lineMomentum_freeAll_lf | UVCatEarsChange.lean:40 | Plus and transverse components of a line momentum at all-free minus component...
+R.15a.3.E.h2q2 | DISFact.GE.integral_freeAll_eq_of_lineMomentum | UVCatEarsChange.lean:50 | Change of the free minus components (minus analogue of [R.15a.3.E.h2o7])
+R.15a.3.E.h2q3 | DISFact.GE.lineMomentum_eq_comb | UVCatEarsChange.lean:95 | A half-edge that is an integer combination of the lines `cl` carries the same...
+R.15a.3.E.h2q4 | DISFact.GE.lineMomentum_congr_comb | UVCatEarsChange.lean:122 | For half-edges that are routing-independent combinations of the lines `cl`, e...
+R.15a.3.E.h2q5 | DISFact.GE.abs_det_eq_one_of_comb | UVCatEarsChange.lean:135 | If every half-edge is an integer combination of the lines `cl` (one per loop)...
+R.15a.3.E.h2q6 | DISFact.GE.virtFree_base_eq_false_of_tgt | UVCatEarsChange.lean:157 | If the lines `cl` are target legs with a nonsingular coefficient matrix, ever...
+R.15a.3.E.h2q7 | DISFact.GE.integral_preIntegrandD_freeAll_eq_of_comb | UVCatEarsChange.lean:178 | The `hG` input of [R.15a.3.E.h2o16] from routing-independent combination data
+R.15a.3.E.h2q8 | DISFact.GE.integral_termEvalDAt_eq_noCut_of_comb | UVCatEarsChange.lean:196 | Routing independence of [GE.E29] integrals without cut lines from combination...
+R.15a.3.E.h2q8b | DISFact.GE.integral_termEvalDAt_eq_noCut_of_comb_two | UVCatEarsChange.lean:215 | [R.15a.3.E.h2q8] for two loops , with the lines and the combination data inde...
+R.15a.3.E.h2q12 | DISFact.GE.ltCoeff_dir_zero' | UVCatEarsChange.lean:236 | At zero regulated direction the regulated coefficient [GE.E21a] is `0` (a cop...
+R.15a.3.E.h2q12a | DISFact.GE.gluonTermsD_route | UVCatEarsChange.lean:249 | Gluon terms depend on the routing only through line momenta
+R.15a.3.E.h2q12b | DISFact.GE.eikPropagatorPlus_route | UVCatEarsChange.lean:255 | The eikonal plus component [GE.E32d] at equal propagator momenta
+R.15a.3.E.h2q12c | DISFact.GE.chainElemsD_route | UVCatEarsChange.lean:264 | The flat-line elements [GE.E24d] at equal propagator and vertex momenta (zero...
+R.15a.3.E.h2q12d | DISFact.GE.chainLineD_route | UVCatEarsChange.lean:275 | The flat line of a chain [GE.E24d] at equal momenta
+R.15a.3.E.h2q12e | DISFact.GE.multiChainAmpD_route | UVCatEarsChange.lean:282 | The several-chain amplitude [GE.E24t] at equal momenta
+R.15a.3.E.h2q12f | DISFact.GE.chainMatTD_route | UVCatEarsChange.lean:290 | The chain matrix [GE.E24l] at equal momenta
+R.15a.3.E.h2q12g | DISFact.GE.pdfLineD_route | UVCatEarsChange.lean:299 | The PDF flat line [GE.E32] at equal momenta
+R.15a.3.E.h2q12h | DISFact.GE.pdfMatD_route | UVCatEarsChange.lean:306 | The PDF chain matrix at equal momenta
+R.15a.3.E.h2q12i | DISFact.GE.pdfTargetMatD_route | UVCatEarsChange.lean:314 | The three-leg-target PDF chain matrix at equal momenta
+R.15a.3.E.h2q12j | DISFact.GE.targetFactor_route | UVCatEarsChange.lean:326 | The target factor [GE.E11] at equal vertex momenta of the target legs (the or...
+R.15a.3.E.h2q12n | DISFact.GE.openChainG_eq_none_of_noGgg | UVCatEarsChange.lean:335 | A graph without a three-gluon vertex is outside the scope of [GE.E24g1]
+R.15a.3.E.h2q12k | DISFact.GE.preIntegrandPPD_of_pairProj_nil | UVCatEarsChange.lean:351 | Without pair projections and outside the scope of [GE.E24g1] (B85 (A)) the pa...
+R.15a.3.E.h2q12l | DISFact.GE.preIntegrandD_route | UVCatEarsChange.lean:360 | The pre-integrand [GE.E26] depends on the routing only through the momenta (E...
+R.15a.3.E.h2q12m | DISFact.GE.preIntegrandD_base_route | UVCatEarsChange.lean:396 | `hF` for base terms
+R.15a.3.E.h2q9t | DISFact.catEarsCombA8 | UVCatEarsChange.lean:416 | Combination table (loop coefficients, current cat's ears)
+R.15a.3.E.h2q9t | DISFact.catEarsCombAL | UVCatEarsChange.lean:421 | Combination table (loop coefficients, `ctQuark` on the ear of line `0`)
+R.15a.3.E.h2q9t | DISFact.catEarsCombAR | UVCatEarsChange.lean:426 | Combination table (loop coefficients, `ctQuark` on the ear of line `2`)
+R.15a.3.E.h2q9t | DISFact.catEarsCombB8 | UVCatEarsChange.lean:430 | Combination table (`q` shifts, current cat's ears)
+R.15a.3.E.h2q9t | DISFact.catEarsCombBL | UVCatEarsChange.lean:433 | Combination table (`q` shifts, `ctQuarkLeft`/`RightFG`, `…Cut`)
+R.15a.3.E.h2q9t | DISFact.catEarsCombBL' | UVCatEarsChange.lean:436 | Combination table (`q` shifts, `ctQuarkLeft'`)
+R.15a.3.E.h2q9t | DISFact.catEarsCombBR' | UVCatEarsChange.lean:439 | Combination table (`q` shifts, `ctQuarkRight'`)
+R.15a.3.E.h2q9a | DISFact.comb_catEarsCtCurrentLeftFG | UVCatEarsChange.lean:444 | Combination data of `catEarsCtCurrentLeftFG` (input `hco` of [R.15a.3.E.h2q8]...
+R.15a.3.E.h2q9b | DISFact.comb_catEarsCtCurrentRightFG | UVCatEarsChange.lean:486 | Combination data of `catEarsCtCurrentRightFG` (input `hco` of [R.15a.3.E.h2q8...
+R.15a.3.E.h2q9c | DISFact.comb_catEarsCtQuarkLeftFG | UVCatEarsChange.lean:528 | Combination data of `catEarsCtQuarkLeftFG` (input `hco` of [R.15a.3.E.h2q8],...
+R.15a.3.E.h2q9d | DISFact.comb_catEarsCtQuarkLeft'FG | UVCatEarsChange.lean:577 | Combination data of `catEarsCtQuarkLeft'FG` (input `hco` of [R.15a.3.E.h2q8],...
+R.15a.3.E.h2q9e | DISFact.comb_catEarsCtQuarkRightFG | UVCatEarsChange.lean:626 | Combination data of `catEarsCtQuarkRightFG` (input `hco` of [R.15a.3.E.h2q8],...
+R.15a.3.E.h2q9f | DISFact.comb_catEarsCtQuarkRight'FG | UVCatEarsChange.lean:675 | Combination data of `catEarsCtQuarkRight'FG` (input `hco` of [R.15a.3.E.h2q8]...
+R.15a.3.E.h2q10a | DISFact.comb_catEarsCtQuarkLeftCut | UVCatEarsChange.lean:723 | Combination data and cut line of `catEarsCtQuarkLeftCut` (as [R.15a.3.E.h2q9]...
+R.15a.3.E.h2q10b | DISFact.comb_catEarsCtQuarkLeft'Cut | UVCatEarsChange.lean:771 | Combination data and cut line of `catEarsCtQuarkLeft'Cut` (as [R.15a.3.E.h2q9...
+R.15a.3.E.h2q10c | DISFact.comb_catEarsCtQuarkRightCut | UVCatEarsChange.lean:819 | Combination data and cut line of `catEarsCtQuarkRightCut` (as [R.15a.3.E.h2q9...
+R.15a.3.E.h2q10d | DISFact.comb_catEarsCtQuarkRight'Cut | UVCatEarsChange.lean:867 | Combination data and cut line of `catEarsCtQuarkRight'Cut` (as [R.15a.3.E.h2q...
+R.15a.3.E.h2q11a | DISFact.integral_termEvalDAt_catEarsCtCurrentLeftFG_eq | UVCatEarsChange.lean:916 | Routing independence of the [GE.E29] integral of `catEarsCtCurrentLeftFG` ([R...
+R.15a.3.E.h2q11b | DISFact.integral_termEvalDAt_catEarsCtCurrentRightFG_eq | UVCatEarsChange.lean:931 | Routing independence of the [GE.E29] integral of `catEarsCtCurrentRightFG` ([...
+R.15a.3.E.h2q11c | DISFact.integral_termEvalDAt_catEarsCtQuarkLeftFG_eq | UVCatEarsChange.lean:946 | Routing independence of the [GE.E29] integral of `catEarsCtQuarkLeftFG` ([R.1...
+R.15a.3.E.h2q11d | DISFact.integral_termEvalDAt_catEarsCtQuarkLeft'FG_eq | UVCatEarsChange.lean:961 | Routing independence of the [GE.E29] integral of `catEarsCtQuarkLeft'FG` ([R....
+R.15a.3.E.h2q11e | DISFact.integral_termEvalDAt_catEarsCtQuarkRightFG_eq | UVCatEarsChange.lean:976 | Routing independence of the [GE.E29] integral of `catEarsCtQuarkRightFG` ([R....
+R.15a.3.E.h2q11f | DISFact.integral_termEvalDAt_catEarsCtQuarkRight'FG_eq | UVCatEarsChange.lean:991 | Routing independence of the [GE.E29] integral of `catEarsCtQuarkRight'FG` ([R...
+R.15a.3.E.h2m13a | DISFact.GE.QuarkClosed | UVCatEarsClosedLoop.lean:29 | Quark-closed vertex set
+R.15a.3.E.h2m13b | DISFact.GE.nextQuark_vtx_spec | UVCatEarsClosedLoop.lean:35 | A step of the fermion walk [GE.E12] leaves from an outgoing quark half-edge a...
+R.15a.3.E.h2m13c | DISFact.GE.not_mem_of_mem_walkQuark | UVCatEarsClosedLoop.lean:47 | A fermion walk [GE.E12a] that starts outside a quark-closed set stays outside it
+R.15a.3.E.h2m13d | DISFact.GE.vtx_of_mem_hList | UVCatEarsClosedLoop.lean:65 | A half-edge listed at a vertex [GE.E6] sits at that vertex
+R.15a.3.E.h2m13e | DISFact.GE.openChain_eq_none_of_quarkClosed | UVCatEarsClosedLoop.lean:71 | No open chain past a closed quark loop
+R.15a.3.E.h2m13f | DISFact.GE.openChains_eq_none_of_quarkClosed | UVCatEarsClosedLoop.lean:100 | No open chains past a closed quark loop
+R.15a.3.E.h2m13g | DISFact.GE.preIntegrandD_base_eq_zero_of_quarkClosed | UVCatEarsClosedLoop.lean:128 | The pre-integrand of a base term vanishes past a closed quark loop
+R.15a.3.E.h2m13h | DISFact.GE.QuarkClosed.relabel | UVCatEarsClosedLoop.lean:147 | Quark closure is relabelling invariant ([GE.E33y])
+R.15a.3.E.h2m13i | DISFact.GE.preIntegrandD_base_eq_zero_of_mem_labellings | UVCatEarsClosedLoop.lean:160 | The pre-integrand vanishes on every labelling of a graph `Γ₀` with a quark-cl...
+R.15a.3.E.h2m13j | DISFact.CtGraphs.quarkClosed_catEarsTriangleLeftFG | UVCatEarsClosedLoop.lean:183 | The quark triangle `{1, 3, 4}` of `catEarsTriangleLeftFG f g` is quark-closed
+R.15a.3.E.h2m13o | DISFact.CtGraphs.triangleLeft_target | UVCatEarsClosedLoop.lean:190 | No target vertex of `catEarsTriangleLeftFG f g` is on its quark triangle, and...
+R.15a.3.E.h2m13m | DISFact.CtGraphs.preIntegrandD_base_catEarsTriangleLeftFG | UVCatEarsClosedLoop.lean:203 | The N2 pre-integrands vanish (left triangle)
+R.15a.3.E.h2m13k | DISFact.CtGraphs.quarkClosed_catEarsTriangleRightFG | UVCatEarsClosedLoop.lean:215 | The quark triangle `{2, 3, 4}` of `catEarsTriangleRightFG f g` is quark-closed
+R.15a.3.E.h2m13p | DISFact.CtGraphs.triangleRight_target | UVCatEarsClosedLoop.lean:222 | No target vertex of `catEarsTriangleRightFG f g` is on its quark triangle, an...
+R.15a.3.E.h2m13n | DISFact.CtGraphs.preIntegrandD_base_catEarsTriangleRightFG | UVCatEarsClosedLoop.lean:235 | The N2 pre-integrands vanish (right triangle)
+R.15a.3.E.h2m13l | DISFact.CtGraphs.FurryUV.uvSubValueD_eq_zero_of | UVCatEarsClosedLoop.lean:253 | A vanishing UV input has vanishing dim-reg UV value [R.15a.d1a] (abstract in...
+R.15a.3.E.h2l13a | DISFact.CatEarsR0Coeff.tendsto_const_div_atTop_zero | UVCatEarsCoeffR0.lean:33 | `b/t → 0` as `t → ∞`
+R.15a.3.E.h2l13b | DISFact.CatEarsR0Coeff.tendsto_ratLin | UVCatEarsCoeffR0.lean:37 | Degree-0 term of a linear ratio
+R.15a.3.E.h2l13c | DISFact.CatEarsR0Coeff.tendsto_mul_ratLin_sub | UVCatEarsCoeffR0.lean:51 | `t⁻¹` term of a linear ratio
+R.15a.3.E.h2l13d | DISFact.CatEarsR0Coeff.uvLead_ratLin | UVCatEarsCoeffR0.lean:72 | `uvLead` [G.35s.d5] of a real linear ratio
+R.15a.3.E.h2l13e | DISFact.CatEarsR0Coeff.uvLogCoeff_ratLin | UVCatEarsCoeffR0.lean:77 | `uvLogCoeff` [G.35s.d6] of a real linear ratio
+R.15a.3.E.h2l13f | DISFact.CatEarsR0Coeff.seDenConst | UVCatEarsCoeffR0.lean:91 | The constant `b = 4l⁺x⁺(κ²/(2x⁺) − p⁻)` of the `r = 0` self-energy denominato...
+R.15a.3.E.h2l13g | DISFact.CatEarsR0Coeff.seMinusComp | UVCatEarsCoeffR0.lean:94 | `γ⁻` component of `J(t) X̸_on` at `r = 0`
+R.15a.3.E.h2l13h | DISFact.CatEarsR0Coeff.sePlusComp | UVCatEarsCoeffR0.lean:99 | `γ⁺` component of `J(t) X̸_on` at `r = 0`
+R.15a.3.E.h2l13i | DISFact.CatEarsR0Coeff.seTransComp | UVCatEarsCoeffR0.lean:104 | `κ̸_T` component (up to the sign of `X̸_on`) of `J(t) X̸_on` at `r = 0`
+R.15a.3.E.h2l13j | DISFact.CatEarsR0Coeff.uvLogCoeff_seMinusComp | UVCatEarsCoeffR0.lean:108 | `t⁻¹` coefficient of the `γ⁻` component
+R.15a.3.E.h2l13k | DISFact.CatEarsR0Coeff.uvLogCoeff_sePlusComp | UVCatEarsCoeffR0.lean:118 | `t⁻¹` coefficient of the `γ⁺` component
+R.15a.3.E.h2l13l | DISFact.CatEarsR0Coeff.uvLogCoeff_seTransComp | UVCatEarsCoeffR0.lean:128 | `t⁻¹` coefficient of the `κ̸_T` component
+R.15a.3.E.h2l13m | DISFact.CatEarsR0Coeff.integral_minusCoeff | UVCatEarsCoeffR0.lean:137 | `∫₀^{p⁺} x⁺/(2p⁺) dl⁺ = p⁺/4`
+R.15a.3.E.h2l13n | DISFact.CatEarsR0Coeff.integral_plusCoeff | UVCatEarsCoeffR0.lean:145 | `∫₀^{p⁺} (κ² + 2l⁺p⁻)/(4p⁺²) dl⁺ = κ²/(4p⁺) + p⁻/4`
+R.15a.3.E.h2l13o | DISFact.CatEarsR0Coeff.integral_transCoeff | UVCatEarsCoeffR0.lean:157 | `∫₀^{p⁺} 1/(2p⁺) dl⁺ = 1/2`
+R.15a.3.E.h2l13p | DISFact.CatEarsR0Coeff.seCoeffR0 | UVCatEarsCoeffR0.lean:170 | `r = 0` self-energy UV coefficient at fixed `l⁺` (`ξ = 1`), over an abstract...
+R.15a.3.E.h2l13q | DISFact.CatEarsR0Coeff.seCoeffR0_eq | UVCatEarsCoeffR0.lean:175 | Closed form of [h2l13p] (any `l⁺ ≠ p⁺`, `p⁺ ≠ 0`)
+R.15a.3.E.h2l13 | DISFact.CatEarsR0Coeff.seCoeffR0_integrated | UVCatEarsCoeffR0.lean:187 | `l⁺`-integrated `r = 0` self-energy UV coefficient (`ξ = 1`)
+R.15a.3.E.h2u1 | DISFact.CtGraphs.ltCount_of_labelFree | UVCatEarsCtChainD.lean:21 | A label-free word has no `l̸_T`
+R.15a.3.E.h2u2 | DISFact.CtGraphs.elimN_of_labelFree | UVCatEarsCtChainD.lean:30 | Lorentz-pair elimination leaves a label-free term unchanged
+R.15a.3.E.h2u3 | DISFact.CtGraphs.mapM_eq_some_map | UVCatEarsCtChainD.lean:43 | `mapM` of a function that is `some ∘ g` on the list
+R.15a.3.E.h2u4 | DISFact.CtGraphs.flatMap_elimN_of_labelFree | UVCatEarsCtChainD.lean:51 | Elimination of every pair fixes a label-free list
+R.15a.3.E.h2u5 | DISFact.CtGraphs.uncrossSplit_of_labelFree | UVCatEarsCtChainD.lean:62 | Both pipelines [N.U12], [N.E2] return a label-free list unchanged
+R.15a.3.E.h2u5a | DISFact.CtGraphs.uncrossSplitEps_of_labelFree | UVCatEarsCtChainD.lean:76 | The extra-dimension pipeline [N.E2] returns a label-free list unchanged
+R.15a.3.E.h2u5b | DISFact.CtGraphs.toWord_eval_rules | UVCatEarsCtChainD.lean:90 | The Dirac word of a flat line evaluates the same in every dimension (`DiracMo...
+R.15a.3.E.h2u6 | DISFact.CtGraphs.flatMatD_eq_four_of_labelFree | UVCatEarsCtChainD.lean:104 | Label-free flat lines have `d`-independent matrices
+R.15a.3.E.h2u7 | DISFact.CtGraphs.photonAtomOK | UVCatEarsCtChainD.lean:121 | Atoms allowed in the metric photon mode
+R.15a.3.E.h2u8 | DISFact.CtGraphs.AtomsOK | UVCatEarsCtChainD.lean:127 | Every nonzero term of a flat line has only atoms satisfying `p`
+R.15a.3.E.h2u9 | DISFact.CtGraphs.atomsOK_fmul | UVCatEarsCtChainD.lean:131 | `AtomsOK` is stable under `fmul`
+R.15a.3.E.h2u10 | DISFact.CtGraphs.atomsOK_fsmul | UVCatEarsCtChainD.lean:141 | `AtomsOK` is stable under `fsmul`
+R.15a.3.E.h2u11 | DISFact.CtGraphs.atomsOK_foldr | UVCatEarsCtChainD.lean:149 | `AtomsOK` of a product of flat lines
+R.15a.3.E.h2u12 | DISFact.CtGraphs.atomsOK_mono | UVCatEarsCtChainD.lean:161 | `AtomsOK` is monotone in the atom predicate
+R.15a.3.E.h2u13 | DISFact.CtGraphs.labelFree_photonSubst | UVCatEarsCtChainD.lean:170 | Fixing the photon label `n` to a basis slot makes a metric-mode line label-free
+R.15a.3.E.h2u13a | DISFact.CtGraphs.all_labelFree_single | UVCatEarsCtChainD.lean:188 | Label-freeness atom by atom
+R.15a.3.E.h2u13b | DISFact.CtGraphs.atomsOK_labelFree_iff | UVCatEarsCtChainD.lean:194 | `AtomsOK` for atom-wise label-freeness is label-freeness of the nonzero terms
+R.15a.3.E.h2u14 | DISFact.CtGraphs.atomsOK_chainLineD | UVCatEarsCtChainD.lean:204 | At `dir = 0` and with no gluon choice, every factor of a chain line has only...
+R.15a.3.E.h2u15 | DISFact.CtGraphs.chainMatMD_eq_four_of_dir_zero | UVCatEarsCtChainD.lean:258 | Chain matrices of a gluon-free term at `dir = 0` are `d`-independent in the p...
+R.15a.3.E.h2u16 | DISFact.CtGraphs.preIntegrandD_F1_eq_smul_of_dir_zero | UVCatEarsCtChainD.lean:285 | `F1` scaling of a gluon-free several-chain term at `dir = 0` (B67, S8)
+R.15a.3.E.h2s14a | DISFact.CtGraphs.relabel_refl_refl | UVCatEarsCtCurrentRegroup.lean:20 | The identity relabelling does nothing
+R.15a.3.E.h2s14b | DISFact.CtGraphs.relabel_symm_relabel | UVCatEarsCtCurrentRegroup.lean:24 | Relabelling back
+R.15a.3.E.h2s14c | DISFact.CtGraphs.not_isDIS_of_mem_labellings | UVCatEarsCtCurrentRegroup.lean:42 | A graph with a correction on a target leg [G.20c2] has no DIS labelling
+R.15a.3.E.h2s14d | DISFact.CtGraphs.isTargetLegCorrection_catEarsCtRep | UVCatEarsCtCurrentRegroup.lean:55 | The eight `ctQuark` skeletons have a correction on a target leg
+R.15a.3.E.h2s14e | DISFact.CtGraphs.ctCurrentIdx | UVCatEarsCtCurrentRegroup.lean:95 | The index of the `ctCurrent` families in [R.15a.3.E.h2s11a]
+R.15a.3.E.h2s14f | DISFact.CtGraphs.mem_labellings_ctCurrentIdx | UVCatEarsCtCurrentRegroup.lean:99 | Every graph of the counterterm part of the non-`Keep` `k = 2` sum is a labell...
+R.15a.3.E.h2s14g | DISFact.CtGraphs.labellings_subset_ct | UVCatEarsCtCurrentRegroup.lean:116 | A graph with a DIS, order-two, non-`Keep` form and a counterterm vertex has a...
+R.15a.3.E.h2s14h | DISFact.CtGraphs.labellings_ctCurrentIdx_subset | UVCatEarsCtCurrentRegroup.lean:131 | [R.15a.3.E.h2s14g] for the two `ctCurrent` skeletons
+R.15a.3.E.h2s14i | DISFact.CtGraphs.sum_catEarsCtCurrent_eq_sum_labellings | UVCatEarsCtCurrentRegroup.lean:146 | S3(c), abstract form
+R.15a.3.E.h2s14 | DISFact.CtGraphs.sum_evalD_catEarsCtCurrent_eq | UVCatEarsCtCurrentRegroup.lean:188 | S3(c) over CL/CR (B67)
+R.15a.3.E.h2w1 | DISFact.CtGraphs.limUnder_termEvalDAt_eq_mul' | UVCatEarsCtFG.lean:24 | [R.15a.3.E.h2t6] with the pre-integrand ratio only at the hard splits the tre...
+R.15a.3.E.h2w2 | DISFact.CtGraphs.preIntegrandD_relabel_F1_smul | UVCatEarsCtFG.lean:57 | `F1` scaling of a relabelled base term (B67, S8)
+R.15a.3.E.h2w3 | DISFact.CtGraphs.preIntegrandD_relabel_split | UVCatEarsCtFG.lean:80 | Projector form of a relabelled base term (B67, S8, the `F2` input)
+R.15a.3.E.h2w10 | DISFact.CtGraphs.TgtCover | UVCatEarsCtFG.lean:106 | Target cover (B67, S8)
+R.15a.3.E.h2w11 | DISFact.CtGraphs.virtFree_base_of_tgtCover | UVCatEarsCtFG.lean:115 | On a target-covered graph no loop of a base term is a virtual free loop ([GE....
+R.15a.3.E.h2w12 | DISFact.CtGraphs.tgtCover_relabel | UVCatEarsCtFG.lean:141 | Target cover is invariant under relabelling ([GE.E33y])
+R.15a.3.E.h2w13 | DISFact.CtGraphs.hex_of_virtFree | UVCatEarsCtFG.lean:158 | Without virtual free loops the damping factor is `1`, so the `l⁻` limit of [R...
+R.15a.3.E.h2w4a | DISFact.CtGraphs.catEarsCtCurrentLeftFG_ctInputs | UVCatEarsCtFG.lean:169 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtCurrentLeftFG`
+R.15a.3.E.h2w4b | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentLeftFG_F1 | UVCatEarsCtFG.lean:195 | `F1` scaling for `catEarsCtCurrentLeftFG` (B67, S8)
+R.15a.3.E.h2w4c | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentLeftFG_split | UVCatEarsCtFG.lean:210 | Projector form for `catEarsCtCurrentLeftFG` (B67, S8, `F2` input)
+R.15a.3.E.h2w4e | DISFact.CtGraphs.tgtCover_catEarsCtCurrentLeftFG | UVCatEarsCtFG.lean:224 | `catEarsCtCurrentLeftFG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w4d | DISFact.CtGraphs.treeValue_catEarsCtCurrentLeftFG_F1 | UVCatEarsCtFG.lean:232 | `F1` tree value of `catEarsCtCurrentLeftFG` at `ε` (B67, S8)
+R.15a.3.E.h2w5a | DISFact.CtGraphs.catEarsCtCurrentRightFG_ctInputs | UVCatEarsCtFG.lean:252 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtCurrentRightFG`
+R.15a.3.E.h2w5b | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentRightFG_F1 | UVCatEarsCtFG.lean:278 | `F1` scaling for `catEarsCtCurrentRightFG` (B67, S8)
+R.15a.3.E.h2w5c | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentRightFG_split | UVCatEarsCtFG.lean:293 | Projector form for `catEarsCtCurrentRightFG` (B67, S8, `F2` input)
+R.15a.3.E.h2w5e | DISFact.CtGraphs.tgtCover_catEarsCtCurrentRightFG | UVCatEarsCtFG.lean:307 | `catEarsCtCurrentRightFG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w5d | DISFact.CtGraphs.treeValue_catEarsCtCurrentRightFG_F1 | UVCatEarsCtFG.lean:316 | `F1` tree value of `catEarsCtCurrentRightFG` at `ε` (B67, S8)
+R.15a.3.E.h2w6a | DISFact.CtGraphs.catEarsCtQuarkLeftFG_ctInputs | UVCatEarsCtFG.lean:336 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2w6b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_F1 | UVCatEarsCtFG.lean:362 | `F1` scaling for `catEarsCtQuarkLeftFG` (B67, S8)
+R.15a.3.E.h2w6c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_split | UVCatEarsCtFG.lean:376 | Projector form for `catEarsCtQuarkLeftFG` (B67, S8, `F2` input)
+R.15a.3.E.h2w6e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkLeftFG | UVCatEarsCtFG.lean:390 | `catEarsCtQuarkLeftFG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w6d | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeftFG_F1 | UVCatEarsCtFG.lean:398 | `F1` tree value of `catEarsCtQuarkLeftFG` at `ε` (B67, S8)
+R.15a.3.E.h2w7a | DISFact.CtGraphs.catEarsCtQuarkLeft'FG_ctInputs | UVCatEarsCtFG.lean:418 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2w7b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_F1 | UVCatEarsCtFG.lean:444 | `F1` scaling for `catEarsCtQuarkLeft'FG` (B67, S8)
+R.15a.3.E.h2w7c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_split | UVCatEarsCtFG.lean:459 | Projector form for `catEarsCtQuarkLeft'FG` (B67, S8, `F2` input)
+R.15a.3.E.h2w7e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkLeft'FG | UVCatEarsCtFG.lean:473 | `catEarsCtQuarkLeft'FG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w7d | DISFact.CtGraphs.treeValue_catEarsCtQuarkLeft'FG_F1 | UVCatEarsCtFG.lean:481 | `F1` tree value of `catEarsCtQuarkLeft'FG` at `ε` (B67, S8)
+R.15a.3.E.h2w8a | DISFact.CtGraphs.catEarsCtQuarkRightFG_ctInputs | UVCatEarsCtFG.lean:501 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtQuarkRightFG`
+R.15a.3.E.h2w8b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_F1 | UVCatEarsCtFG.lean:527 | `F1` scaling for `catEarsCtQuarkRightFG` (B67, S8)
+R.15a.3.E.h2w8c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_split | UVCatEarsCtFG.lean:542 | Projector form for `catEarsCtQuarkRightFG` (B67, S8, `F2` input)
+R.15a.3.E.h2w8e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkRightFG | UVCatEarsCtFG.lean:556 | `catEarsCtQuarkRightFG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w8d | DISFact.CtGraphs.treeValue_catEarsCtQuarkRightFG_F1 | UVCatEarsCtFG.lean:564 | `F1` tree value of `catEarsCtQuarkRightFG` at `ε` (B67, S8)
+R.15a.3.E.h2w9a | DISFact.CtGraphs.catEarsCtQuarkRight'FG_ctInputs | UVCatEarsCtFG.lean:584 | Inputs of [R.15a.3.E.h2u16] for `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2w9b | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_F1 | UVCatEarsCtFG.lean:610 | `F1` scaling for `catEarsCtQuarkRight'FG` (B67, S8)
+R.15a.3.E.h2w9c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_split | UVCatEarsCtFG.lean:625 | Projector form for `catEarsCtQuarkRight'FG` (B67, S8, `F2` input)
+R.15a.3.E.h2w9e | DISFact.CtGraphs.tgtCover_catEarsCtQuarkRight'FG | UVCatEarsCtFG.lean:639 | `catEarsCtQuarkRight'FG` is target-covered ([R.15a.3.E.h2w10])
+R.15a.3.E.h2w9d | DISFact.CtGraphs.treeValue_catEarsCtQuarkRight'FG_F1 | UVCatEarsCtFG.lean:647 | `F1` tree value of `catEarsCtQuarkRight'FG` at `ε` (B67, S8)
+R.15a.3.E.h2w19 | DISFact.CtGraphs.tendsto_iterated_integral_of_bounded_factor | UVCatEarsCtFGDCT.lean:26 | Dominated convergence for a bounded `η`-factor (B67, hex0 step (3))
+R.15a.3.E.h2w20 | DISFact.CtGraphs.norm_div_feynmanDenom_le | UVCatEarsCtFGDCT.lean:64 | The propagator ratio is bounded
+R.15a.3.E.h2w21 | DISFact.CtGraphs.tendsto_div_feynmanDenom | UVCatEarsCtFGDCT.lean:78 | The propagator ratio tends to `1` off `x = 0`
+R.15a.3.E.h2w22 | DISFact.CtGraphs.tendsto_integral_termEvalDAt_of_one_denom | UVCatEarsCtFGDCT.lean:96 | `hex0` for one uncut propagator, given integrability (B67, hex0 step (3))
+R.15a.3.E.h2w14 | DISFact.CtGraphs.preIntegrandD_eta_indep_of_tgtAdj | UVCatEarsCtFGEta.lean:22 | Target-only pre-integrand is `η`-independent
+R.15a.3.E.h2w15 | DISFact.CtGraphs.tendsto_integral_termEvalDAt_of_tgtAdj | UVCatEarsCtFGEta.lean:61 | The `η → 0⁺` limit of a target-only tree exists (it is constant in `η`)
+R.15a.3.E.h2w16 | DISFact.CtGraphs.tgtAdj_relabel | UVCatEarsCtFGEta.lean:77 | Relabelling preserves "every line ends on the target" and "no `ggg` vertex"
+R.15a.3.E.h2w17 | DISFact.CtGraphs.treeValue_catEarsCtCurrentLeftFG_F1' | UVCatEarsCtFGEta.lean:92 | `hex0` for `catEarsCtCurrentLeftFG`, any labelling
+R.15a.3.E.h2w18 | DISFact.CtGraphs.treeValue_catEarsCtCurrentRightFG_F1' | UVCatEarsCtFGEta.lean:109 | `hex0` for `catEarsCtCurrentRightFG`, any labelling
+R.15a.3.E.h2w45 | DISFact.CtGraphs.fval | UVCatEarsCtFGHint.lean:23 | Naive four-dimensional value of a flat line
+R.15a.3.E.h2w45 | DISFact.CtGraphs.fval_append | UVCatEarsCtFGHint.lean:27 | `fval` of a sum of flat lines
+R.15a.3.E.h2w45 | DISFact.CtGraphs.fval_fsmul | UVCatEarsCtFGHint.lean:31 | `fval` of a scalar multiple
+R.15a.3.E.h2w45 | DISFact.CtGraphs.fval_fone | UVCatEarsCtFGHint.lean:39 | `fval` of the unit flat line
+R.15a.3.E.h2w46 | DISFact.CtGraphs.fval_fmul | UVCatEarsCtFGHint.lean:43 | `fval` is multiplicative
+R.15a.3.E.h2w47 | DISFact.CtGraphs.fval_filter_ne_zero | UVCatEarsCtFGHint.lean:60 | Zero-coefficient terms do not contribute to `fval`
+R.15a.3.E.h2w47 | DISFact.CtGraphs.toWord_eval_eq_fval | UVCatEarsCtFGHint.lean:74 | The Dirac word of a flat line evaluates to `fval`
+R.15a.3.E.h2w48 | DISFact.CtGraphs.flatMatD_eq_fval | UVCatEarsCtFGHint.lean:87 | The pipeline on label-free flat lines is `fval` (either scheme, any `d`, any...
+R.15a.3.E.h2w49 | DISFact.CtGraphs.fval_momLine | UVCatEarsCtFGHint.lean:102 | `fval` of a slashed momentum (the `l̸_T` term evaluates at `0`)
+R.15a.3.E.h2w50 | DISFact.CtGraphs.fval_quarkLineD_uncut | UVCatEarsCtFGHint.lean:108 | `fval` of an uncut, non-target quark line that is not a residue or numerator...
+R.15a.3.E.h2w51 | DISFact.CtGraphs.fval_ctVertexLineD_ctQuark | UVCatEarsCtFGHint.lean:122 | `fval` of the vertex line of a `ctQuark` vertex
+R.15a.3.E.h2w52 | DISFact.CtGraphs.fval_quarkLineD_mul_ctQuark | UVCatEarsCtFGHint.lean:134 | The propagator cancels against the `ctQuark` vertex (`p̸ p̸ = p²`)
+R.15a.3.E.h2w53 | DISFact.CtGraphs.fval_quarkLineD_mul_ctQuark_base | UVCatEarsCtFGHint.lean:160 | [R.15a.3.E.h2w52] for a base term
+R.15a.3.E.h2w54 | DISFact.CtGraphs.optSubst | UVCatEarsCtFGHintChain.lean:22 | Optional photon substitution
+R.15a.3.E.h2w54 | DISFact.CtGraphs.photonSubst_fmul | UVCatEarsCtFGHintChain.lean:29 | The photon substitution is multiplicative
+R.15a.3.E.h2w54 | DISFact.CtGraphs.optSubst_foldr | UVCatEarsCtFGHintChain.lean:34 | The optional photon substitution through a product of flat lines
+R.15a.3.E.h2w55 | DISFact.CtGraphs.fval_foldr_fmul | UVCatEarsCtFGHintChain.lean:46 | `fval` of a product of flat lines
+R.15a.3.E.h2w56 | DISFact.CtGraphs.photonSubst_single_of_labelFree | UVCatEarsCtFGHintChain.lean:53 | The photon substitution fixes a label-free term
+R.15a.3.E.h2w56 | DISFact.CtGraphs.fval_optSubst_of_labelFree | UVCatEarsCtFGHintChain.lean:69 | The optional photon substitution does not change `fval` of a flat line whose...
+R.15a.3.E.h2w57 | DISFact.CtGraphs.chainMatMD_eq_prod_fval | UVCatEarsCtFGHintChain.lean:91 | Chain matrices as products of `fval`s (gluon-free term, `dir = 0`, the moment...
+R.15a.3.E.h2w58 | DISFact.CtGraphs.quarkLineD_congr_of_tgt | UVCatEarsCtFGHintChain.lean:118 | A target line does not depend on the hard split
+R.15a.3.E.h2w58 | DISFact.CtGraphs.ctVertexLineD_congr | UVCatEarsCtFGHintChain.lean:125 | The counterterm line of a vertex that is not a `ctQuark` vertex does not depe...
+R.15a.3.E.h2w59 | DISFact.CtGraphs.vertexLineD_nil_of_not_current | UVCatEarsCtFGHintChain.lean:133 | Without a gluon choice, the vertex line of a non-current vertex is empty (the...
+R.15a.3.E.h2w59 | DISFact.CtGraphs.ctVertexLineD_labelFree_of_ctQuark | UVCatEarsCtFGHintChain.lean:139 | At `dir = 0` the counterterm line of a `ctQuark` vertex is label-free
+R.15a.3.E.h2w60 | DISFact.CtGraphs.fval_optSubst_pair_mul | UVCatEarsCtFGHintChain.lean:152 | The uncut line and its `ctQuark` vertex inside a chain product ([R.15a.3.E.h2...
+R.15a.3.E.h2w64 | DISFact.CtGraphs.fval_ctQuark_mul_quarkLineD_base | UVCatEarsCtFGHintChain.lean:173 | Mirror of [R.15a.3.E.h2w52] for a base term
+R.15a.3.E.h2w64 | DISFact.CtGraphs.fval_optSubst_pair_mul' | UVCatEarsCtFGHintChain.lean:202 | [R.15a.3.E.h2w64] inside a chain product, with the photon substitution
+R.15a.3.E.h2w61 | DISFact.CtGraphs.multiChainAmpD_congr | UVCatEarsCtFGHintChain.lean:225 | Several-chain amplitudes agree when the chain matrices do (in the photon mode...
+R.15a.3.E.h2w62 | DISFact.CtGraphs.preIntegrandD_eq_sum_targetFactor | UVCatEarsCtFGHintChain.lean:244 | Propagator-free form of a several-chain pre-integrand
+R.15a.3.E.h2w76 | DISFact.CtGraphs.measurePreserving_reindex | UVCatEarsCtFGHintLegs.lean:22 | Reindexing a finite product along `e
+R.15a.3.E.h2w76 | DISFact.CtGraphs.toLC | UVCatEarsCtFGHintLegs.lean:29 | `(k⁺, k⁻, k_T)` coordinates as a light-cone vector
+R.15a.3.E.h2w76 | DISFact.CtGraphs.continuous_twoLoopLeg | UVCatEarsCtFGHintLegs.lean:32 | Each leg of [R.15a.3.E.h2w74] is continuous
+R.15a.3.E.h2w76 | DISFact.CtGraphs.legW_zsmul_sign | UVCatEarsCtFGHintLegs.lean:42 | The leg weight is even
+R.15a.3.E.h2w76 | DISFact.CtGraphs.measurePreserving_loopsLX | UVCatEarsCtFGHintLegs.lean:49 | Reindexing two loops' variables
+R.15a.3.E.h2w77 | DISFact.CtGraphs.lc_eq_of | UVCatEarsCtFGHintLegs.lean:72 | Componentwise equality of light-cone vectors
+R.15a.3.E.h2w77 | DISFact.CtGraphs.integrable_targetFactor_twoChain | UVCatEarsCtFGHintLegs.lean:81 | Target factor of a two-chain base term is integrable
+R.15a.3.E.h2w77 | DISFact.CtGraphs.twoChain_coeffs | UVCatEarsCtFGHintLegs.lean:196 | Two chains on two loops
+R.15a.3.E.h2w66 | DISFact.CtGraphs.integrable_loopMaj | UVCatEarsCtFGHintMaj.lean:22 | Fubini majorant
+R.15a.3.E.h2w67 | DISFact.CtGraphs.intervalIntegrable_abs_rpow | UVCatEarsCtFGHintMaj.lean:75 | `|x|^e` is interval integrable for `e > −1`
+R.15a.3.E.h2w67 | DISFact.CtGraphs.integrable_loopPlus | UVCatEarsCtFGHintMaj.lean:94 | Small-`k⁺` factor
+R.15a.3.E.h2w68 | DISFact.CtGraphs.weight_le | UVCatEarsCtFGHintMaj.lean:121 | Leg weight bound
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopW | UVCatEarsCtFGHintMaj.lean:159 | Separated loop weight `(1 + |sm|/μ²)^{−2} (1 + |v|²/(2μ²))^{−2}` at `x = (s,...
+R.15a.3.E.h2w69 | DISFact.CtGraphs.legW | UVCatEarsCtFGHintMaj.lean:164 | Leg weight `(1 + (|k²| + |k_T|²)/μ²)^{−4}` at `k = (s, m, v)` (`k² = 2sm − |v...
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopPlus | UVCatEarsCtFGHintMaj.lean:168 | Small-`k⁺` factor of [R.15a.3.E.h2w67]
+R.15a.3.E.h2w69 | DISFact.CtGraphs.loopMaj | UVCatEarsCtFGHintMaj.lean:172 | One-loop majorant for the leg pair `x`, `x + y`
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_transW | UVCatEarsCtFGHintMaj.lean:176 | The transverse weight `(1 + |v|²/(2μ²))^{−2}` is integrable on `ℝ²`
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_loopPlusW | UVCatEarsCtFGHintMaj.lean:187 | `loopPlus · loopW` is integrable ([R.15a.3.E.h2w66], [R.15a.3.E.h2w67])
+R.15a.3.E.h2w70 | DISFact.CtGraphs.integrable_loopMaj' | UVCatEarsCtFGHintMaj.lean:206 | The one-loop majorant is integrable for `y⁺ ≠ 0` (second term by translation)
+R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_nonneg | UVCatEarsCtFGHintMaj.lean:216 | The leg weight is nonnegative
+R.15a.3.E.h2w71 | DISFact.CtGraphs.legW_le_one | UVCatEarsCtFGHintMaj.lean:220 | The leg weight is at most `1`
+R.15a.3.E.h2w71 | DISFact.CtGraphs.le_loopMaj | UVCatEarsCtFGHintMaj.lean:226 | Pointwise bound by the majorant
+R.15a.3.E.h2w72 | DISFact.CtGraphs.legW_lc | UVCatEarsCtFGHintMaj.lean:259 | Light-cone form of the leg weight
+R.15a.3.E.h2w72 | DISFact.CtGraphs.integrable_loopMaj_two | UVCatEarsCtFGHintMaj.lean:266 | Two-loop majorant
+R.15a.3.E.h2w73 | DISFact.CtGraphs.aestronglyMeasurable_amp_comp | UVCatEarsCtFGHintMeas.lean:26 | Measurability of the target amplitude along a map `g` with continuous compone...
+R.15a.3.E.h2w74 | DISFact.CtGraphs.twoLoopLeg | UVCatEarsCtFGHintMeas.lean:146 | The four target legs of two loops `z = (z₁, z₂)` with external shifts `y`, `y'`
+R.15a.3.E.h2w74 | DISFact.CtGraphs.loopMaj_nonneg | UVCatEarsCtFGHintMeas.lean:150 | The one-loop majorant is nonnegative
+R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_fst_fst_ne | UVCatEarsCtFGHintMeas.lean:157 | The plus component of one loop's momentum avoids any value a.e
+R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_snd_fst_ne | UVCatEarsCtFGHintMeas.lean:166 | The same for the second loop
+R.15a.3.E.h2w74 | DISFact.CtGraphs.ae_twoLoopLeg_ne | UVCatEarsCtFGHintMeas.lean:175 | Each of the four legs has plus component `≠ b` a.e
+R.15a.3.E.h2w74 | DISFact.CtGraphs.div_abs_div_rpow | UVCatEarsCtFGHintMeas.lean:186 | `w / |a/P|^{1−η} = P^{1−η} |a|^{η−1} w` for `a ≠ 0`, `P > 0`
+R.15a.3.E.h2w74 | DISFact.CtGraphs.integrable_amp_twoLoop | UVCatEarsCtFGHintMeas.lean:198 | Integrability of a two-loop four-leg target amplitude ([H3] `decay` at `N = 4...
+R.15a.3.E.h2w75 | DISFact.CtGraphs.measurePreserving_twoLoopLX | UVCatEarsCtFGHintMeas.lean:282 | Two loops' light-front variables and free minus components as `(ℝ×(ℝ×ℝ²))²`
+R.15a.3.E.h2w23 | DISFact.Chain.cdrTermEps_fscale | UVCatEarsCtFGScale.lean:21 | The extra-dimension CDR step commutes with scaling the coefficient
+R.15a.3.E.h2w23 | DISFact.Chain.uncrossSplitEps_fscale | UVCatEarsCtFGScale.lean:38 | The `r = 2` pipeline commutes with scaling every coefficient
+R.15a.3.E.h2w23 | DISFact.Chain.eval_toWord_map_fscale | UVCatEarsCtFGScale.lean:76 | The value of a flat line is linear in a common scalar
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fsmul_eq_map | UVCatEarsCtFGScale.lean:91 | `fsmul` is the map of `fscale`
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fmul_fsmul_left | UVCatEarsCtFGScale.lean:95 | A scalar on the left factor of a product of flat lines
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fmul_fsmul_right | UVCatEarsCtFGScale.lean:100 | A scalar on the right factor of a product of flat lines
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fsmul_fsmul | UVCatEarsCtFGScale.lean:105 | Two scalars combine
+R.15a.3.E.h2w24 | DISFact.CtGraphs.fsmul_one' | UVCatEarsCtFGScale.lean:110 | The scalar `1`
+R.15a.3.E.h2w25 | DISFact.CtGraphs.flatMatD_fsmul | UVCatEarsCtFGScale.lean:115 | `flatMatD` is linear in a scalar factor (scheme `r = 2`)
+R.15a.3.E.h2w26 | DISFact.CtGraphs.photonSubst_fsmul | UVCatEarsCtFGScale.lean:137 | The photon-slot substitution commutes with a scalar
+R.15a.3.E.h2w26 | DISFact.CtGraphs.chainEntryD_smul | UVCatEarsCtFGScale.lean:142 | A chain entry is linear in the chain matrix's scalar
+R.15a.3.E.h2w27 | DISFact.CtGraphs.quarkLineD_eta_of_tgt | UVCatEarsCtFGScale.lean:148 | A line ending on the target does not depend on `η`
+R.15a.3.E.h2w27 | DISFact.CtGraphs.quarkLineD_eta_of_cut | UVCatEarsCtFGScale.lean:155 | A cut line does not depend on `η`
+R.15a.3.E.h2w28 | DISFact.CtGraphs.quarkLineD_eta_of_uncut | UVCatEarsCtFGScale.lean:164 | `η`-scaling of an uncut line
+R.15a.3.E.h2w29 | DISFact.CtGraphs.foldr_fmul_chainElemsD | UVCatEarsCtFGScale.lean:180 | Line scalars through the product of a chain's factors
+R.15a.3.E.h2w30 | DISFact.CtGraphs.chainMatMD_eta | UVCatEarsCtFGScale.lean:215 | Line scalars through a chain matrix (scheme `r = 2`)
+R.15a.3.E.h2w31 | DISFact.CtGraphs.multiChainAmpD_eta | UVCatEarsCtFGScale.lean:240 | Chain scalars through the several-chain amplitude
+R.15a.3.E.h2w32 | DISFact.CtGraphs.preIntegrandMCD_eta | UVCatEarsCtFGScale.lean:264 | An amplitude scalar through the several-chain pre-integrand
+R.15a.3.E.h2w33 | DISFact.CtGraphs.preIntegrandD_eta_of_one_uncut | UVCatEarsCtFGScale.lean:284 | `η`-scaling of a several-chain term with one uncut line (scheme `r = 2`, no g...
+R.15a.3.E.h2w81 | DISFact.CtGraphs.chainValues4 | UVCatEarsCtFGSplitF2.lean:26 | The metric and momenta values `(M, N)` of [R.15a.3.E.h2t2], explicitly
+R.15a.3.E.h2w81 | DISFact.CtGraphs.preIntegrandD_eq_chainValues4 | UVCatEarsCtFGSplitF2.lean:39 | The pre-integrand of a gluon-free base term at `dir = 0` through [R.15a.3.E.h...
+R.15a.3.E.h2w81 | DISFact.CtGraphs.chainValues4_congr_i | UVCatEarsCtFGSplitF2.lean:59 | `(M, N)` does not depend on the structure function
+R.15a.3.E.h2w82 | DISFact.CtGraphs.f2Ratio | UVCatEarsCtFGSplitF2.lean:65 | The ratio `r = Pq/Pt2` of the `F2` to the `F1` projector ([R.15a.3.E.h2n8])
+R.15a.3.E.h2w82 | DISFact.CtGraphs.photonSplit_F2_value_eq | UVCatEarsCtFGSplitF2.lean:71 | Projector algebra
+R.15a.3.E.h2w82 | DISFact.CtGraphs.preIntegrandD_F2_eq | UVCatEarsCtFGSplitF2.lean:86 | `F2` pre-integrand through `d = 4` for a gluon-free skeleton
+R.15a.3.E.h2w83 | DISFact.CtGraphs.preIntegrandD_eq_sum_targetFactor_of_tgtAdj | UVCatEarsCtFGSplitF2.lean:105 | Target-only pre-integrands are sums of target factors
+R.15a.3.E.h2w40 | DISFact.CtGraphs.hardMap_fst_of_nil | UVCatEarsCtFGSplitF2.lean:135 | Hard map without cut lines
+R.15a.3.E.h2w79 | DISFact.CtGraphs.kin_q_plus_ne | UVCatEarsCtFGSplitF2.lean:145 | For `0 < x < 1`
+R.15a.3.E.h2w84 | DISFact.CtGraphs.termEvalDAt_base_of_nil | UVCatEarsCtFGSplitF2.lean:165 | Tree value without cut lines
+R.15a.3.E.h2w84 | DISFact.CtGraphs.integral_iterated_linear | UVCatEarsCtFGSplitF2.lean:181 | Linearity of an iterated integral with integrable parts
+R.15a.3.E.h2w85 | DISFact.CtGraphs.openChains_catEarsCtCurrentLeftFG | UVCatEarsCtFGSplitF2.lean:195 | The open chains of `catEarsCtCurrentLeftFG` are `[[0, 4], [2, 6]]`
+R.15a.3.E.h2w85 | DISFact.CtGraphs.legRouting_catEarsCtCurrentLeftFG | UVCatEarsCtFGSplitF2.lean:211 | Leg structure of every routing of `catEarsCtCurrentLeftFG` ([R.15a.3.E.h2w78]...
+R.15a.3.E.h2w85 | DISFact.CtGraphs.integrable_preIntegrandD_catEarsCtCurrentLeftFG | UVCatEarsCtFGSplitF2.lean:247 | Integrability for `catEarsCtCurrentLeftFG`
+R.15a.3.E.h2w86 | DISFact.CtGraphs.treeValue_catEarsCtCurrentLeftFG_F2 | UVCatEarsCtFGSplitF2.lean:287 | `F2` tree value of `catEarsCtCurrentLeftFG` at `ε` (B67, S8)
+R.15a.3.E.h2w85 | DISFact.CtGraphs.openChains_catEarsCtCurrentRightFG | UVCatEarsCtFGSplitF2.lean:330 | The open chains of `catEarsCtCurrentRightFG` are `[[0, 4], [2, 6]]`
+R.15a.3.E.h2w85 | DISFact.CtGraphs.legRouting_catEarsCtCurrentRightFG | UVCatEarsCtFGSplitF2.lean:346 | Leg structure of every routing of `catEarsCtCurrentRightFG` ([R.15a.3.E.h2w78...
+R.15a.3.E.h2w85 | DISFact.CtGraphs.integrable_preIntegrandD_catEarsCtCurrentRightFG | UVCatEarsCtFGSplitF2.lean:382 | Integrability for `catEarsCtCurrentRightFG`
+R.15a.3.E.h2w86 | DISFact.CtGraphs.treeValue_catEarsCtCurrentRightFG_F2 | UVCatEarsCtFGSplitF2.lean:422 | `F2` tree value of `catEarsCtCurrentRightFG` at `ε` (B67, S8)
+R.15a.3.E.h2s11a | DISFact.CtGraphs.catEarsCtRep | UVCatEarsCtRegroup.lean:24 | The ten cat's-ears counterterm skeletons , in the order of [R.15a.3.E.h2n9]
+R.15a.3.E.h2s11b | DISFact.CtGraphs.HasLeg | UVCatEarsCtRegroup.lean:38 | A leg of a given type
+R.15a.3.E.h2s11c | DISFact.CtGraphs.hasLeg_relabel | UVCatEarsCtRegroup.lean:44 | `HasLeg` is invariant under relabelling
+R.15a.3.E.h2s11d | DISFact.CtGraphs.legSig | UVCatEarsCtRegroup.lean:61 | The signature leg of each skeleton
+R.15a.3.E.h2s11e | DISFact.CtGraphs.gSide | UVCatEarsCtRegroup.lean:74 | The side of the `current g` vertex of each skeleton
+R.15a.3.E.h2s11f | DISFact.CtGraphs.legSig_fst | UVCatEarsCtRegroup.lean:88 | The signature vertex kind is a counterterm kind (`ctCurrent f 1` or `ctQuark...
+R.15a.3.E.h2s11g | DISFact.CtGraphs.hasLeg_catEarsCtRep | UVCatEarsCtRegroup.lean:95 | Each skeleton has its signature leg
+R.15a.3.E.h2s11h | DISFact.CtGraphs.hasVtx_catEarsCtRep_g | UVCatEarsCtRegroup.lean:111 | Each skeleton has a `current g` vertex on side `gSide c`
+R.15a.3.E.h2s11i | DISFact.CtGraphs.hasLeg_catEarsCtRep_ct | UVCatEarsCtRegroup.lean:127 | The counterterm legs of a skeleton
+R.15a.3.E.h2s11j | DISFact.CtGraphs.hasVtx_catEarsCtRep_current | UVCatEarsCtRegroup.lean:176 | The current vertices of a skeleton
+R.15a.3.E.h2s11 | DISFact.CtGraphs.eq_of_mem_labellings_catEarsCt | UVCatEarsCtRegroup.lean:213 | Labelling classes of different cat's-ears counterterm skeletons are disjoint...
+R.15a.3.E.h2s12f | DISFact.CtGraphs.exists_mem_labellings_catEarsCtRep | UVCatEarsCtRegroup.lean:234 | A labelling of a graph equal to a skeleton lies in a skeleton class
+R.15a.3.E.h2s12e | DISFact.CtGraphs.mem_labellings_catEarsCtRep | UVCatEarsCtRegroup.lean:241 | Every graph of the counterterm part of the non-`Keep` `k = 2` sum is a labell...
+R.15a.3.E.h2s12c | DISFact.CtGraphs.RelabelPre | UVCatEarsCtRegroup.lean:269 | The pre-integrand transport of a skeleton (the `hpre` hypothesis of [R.15a.3....
+R.15a.3.E.h2s13 | DISFact.CtGraphs.card_labellings_catEarsCtRep | UVCatEarsCtRegroup.lean:277 | Each cat's-ears counterterm skeleton has `nV! · nH!` labellings (no nontrivia...
+R.15a.3.E.h2s13a | DISFact.CtGraphs.card_labellings_catEarsCtRep_mul_label | UVCatEarsCtRegroup.lean:290 | With the label factor `1/(nV! nH!)` of the evaluator, each labelling class of...
+R.15a.3.E.h2t1 | DISFact.CtGraphs.chainParts4 | UVCatEarsCtTreeForm.lean:24 | Metric and momenta parts of the several-chain amplitude at `d = 4`
+R.15a.3.E.h2t1 | DISFact.CtGraphs.multiChainAmpD_eq_chainParts4 | UVCatEarsCtTreeForm.lean:34 | With `d`-independent chain matrices, [GE.E24t] is `−a(d)·M_σ + b(d)·N_σ` with...
+R.15a.3.E.h2t2 | DISFact.CtGraphs.sum_mul_split_aux | UVCatEarsCtTreeForm.lean:53 | Distributing a weighted sum of `−a M_σ + b N_σ`
+R.15a.3.E.h2t2 | DISFact.CtGraphs.preIntegrandMCD_split | UVCatEarsCtTreeForm.lean:64 | Projector form of the several-chain pre-integrand (B67, h2n S8)
+R.15a.3.E.h2t3 | DISFact.CtGraphs.preIntegrandD_eq_MCD | UVCatEarsCtTreeForm.lean:99 | A DIS term without PDF and without a single open chain [GE.E24] has the sever...
+R.15a.3.E.h2t4 | DISFact.CtGraphs.preIntegrandD_F1_eq_smul | UVCatEarsCtTreeForm.lean:107 | `F1`
+R.15a.3.E.h2t5 | DISFact.CtGraphs.limUnder_const_mul_of_tendsto | UVCatEarsCtTreeForm.lean:123 | `limUnder` commutes with a constant factor when the limit exists
+R.15a.3.E.h2t5 | DISFact.CtGraphs.minusValue_const_mul_of_tendsto | UVCatEarsCtTreeForm.lean:130 | [LF.27a] commutes with a constant factor when its `ε → 0⁺` limit exists
+R.15a.3.E.h2t6 | DISFact.CtGraphs.limUnder_termEvalDAt_eq_mul | UVCatEarsCtTreeForm.lean:148 | The tree value scales with the pre-integrand (B67, h2n S8, the lift of [R.15a...
+R.15a.3.E.h2r0 | DISFact.GE.two_cover | UVCatEarsCut.lean:23 | With two loops, any two distinct loops are all loops
+R.15a.3.E.h2r1a | DISFact.GE.lineMomentum_minus' | UVCatEarsCut.lean:32 | Minus component of a line momentum
+R.15a.3.E.h2r1b | DISFact.GE.lineMomentum_lf_of | UVCatEarsCut.lean:39 | For loop momenta with the light-front components of `ℓ`, the plus and transve...
+R.15a.3.E.h2r1c | DISFact.GE.integral_fun_unique | UVCatEarsCut.lean:45 | Integral over functions on a one-point type
+R.15a.3.E.h2r2 | DISFact.GE.oneCut_two_facts | UVCatEarsCut.lean:57 | One cut line on one of two loops ([R.15a.3.E.h2o11], [R.15a.3.E.h2o12] made e...
+R.15a.3.E.h2r3 | DISFact.GE.coord_signed | UVCatEarsCut.lean:140 | Coordinate lines in a signed-unit table
+R.15a.3.E.h2r4 | DISFact.GE.signed_two | UVCatEarsCut.lean:155 | Signed permutation
+R.15a.3.E.h2r5 | DISFact.GE.comb_rebase | UVCatEarsCut.lean:184 | Change of base line
+R.15a.3.E.h2r6 | DISFact.GE.integral_termEvalDAt_eq_oneCut_two | UVCatEarsCut.lean:223 | Routing independence of [GE.E29] integrals with one cut line on one of two loops
+R.15a.3.E.h2r7 | DISFact.GE.signedUnit_of_two | UVCatEarsCut.lean:290 | A two-entry row with one entry `±1` and the other `0` is a signed unit row (t...
+R.15a.3.E.h2r8 | DISFact.GE.integral_termEvalDAt_eq_oneCut_two_of_comb | UVCatEarsCut.lean:300 | [R.15a.3.E.h2r6] from combination data over other lines
+R.15a.3.E.h2r9a | DISFact.integral_termEvalDAt_catEarsCtQuarkLeftCut_eq | UVCatEarsCut.lean:332 | Routing independence of the [GE.E29] integral of `catEarsCtQuarkLeftCut` ([R....
+R.15a.3.E.h2r9b | DISFact.integral_termEvalDAt_catEarsCtQuarkLeft'Cut_eq | UVCatEarsCut.lean:344 | Routing independence of the [GE.E29] integral of `catEarsCtQuarkLeft'Cut` ([R...
+R.15a.3.E.h2r9c | DISFact.integral_termEvalDAt_catEarsCtQuarkRightCut_eq | UVCatEarsCut.lean:356 | Routing independence of the [GE.E29] integral of `catEarsCtQuarkRightCut` ([R...
+R.15a.3.E.h2r9d | DISFact.integral_termEvalDAt_catEarsCtQuarkRight'Cut_eq | UVCatEarsCut.lean:368 | Routing independence of the [GE.E29] integral of `catEarsCtQuarkRight'Cut` ([...
+R.15a.3.E.h2s1 | DISFact.CtGraphs.sum_two_of_ne | UVCatEarsCutRelabel.lean:27 | A sum over `Fin 2` is the sum of the values at two distinct points
+R.15a.3.E.h2s2 | DISFact.CtGraphs.hardShape_tree_of_two | UVCatEarsCutRelabel.lean:33 | Tree shape with two loops ([R.15c.1.h39])
+R.15a.3.E.h2s3a | DISFact.CtGraphs.uvSubsOf_eq_nil_of_target_each | UVCatEarsCutRelabel.lean:50 | No UV subtraction [GE.19a] when every loop has a target half-edge (of either...
+R.15a.3.E.h2s3 | DISFact.CtGraphs.uvSubsOf_nil_of_two | UVCatEarsCutRelabel.lean:76 | [R.15a.3.E.h2s3a] for two target half-edges carrying `±` two distinct loops
+R.15a.3.E.h2s4 | DISFact.CtGraphs.virtFree_base_of_two | UVCatEarsCutRelabel.lean:90 | With solve loops `[j0]` among two loops and a target half-edge on the other l...
+R.15a.3.E.h2s5 | DISFact.CtGraphs.evalD_disExpr_relabel_of_oneCut_two | UVCatEarsCutRelabel.lean:109 | Value of a relabelled two-loop graph with one cut line (outer proof of [R.15a...
+R.15a.3.E.h2s6 | DISFact.CtGraphs.evalD_disExpr_relabel_of_noCut_two | UVCatEarsCutRelabel.lean:197 | Value of a relabelled two-loop graph without cut lines (outer proof of [R.15a...
+R.15a.3.E.h2s7 | DISFact.CtGraphs.onShellInsertion_eq_false_of_target | UVCatEarsCutRelabel.lean:272 | No on-shell insertion [GE.E27b] on a graph whose uncut lines touch the target...
+R.15a.3.E.h2s9a | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentLeftFG_relabel_eq | UVCatEarsCutRelabel.lean:289 | Relabelling invariance of the dim-reg value of `catEarsCtCurrentLeftFG` ([R.1...
+R.15a.3.E.h2s9b | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentRightFG_relabel_eq | UVCatEarsCutRelabel.lean:313 | Relabelling invariance of the dim-reg value of `catEarsCtCurrentRightFG` ([R....
+R.15a.3.E.h2s10 | DISFact.CtGraphs.eq_and_sum_labellings_of_relabel | UVCatEarsCutRelabel.lean:337 | A relabel-invariant function is constant on a labelling class
+R.15a.3.E.h2s10a | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentLeftFG_labellings | UVCatEarsCutRelabel.lean:351 | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtCur...
+R.15a.3.E.h2s10b | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentRightFG_labellings | UVCatEarsCutRelabel.lean:364 | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtCur...
+R.15a.3.E.h2o8 | DISFact.GE.solveLoops_eq_of_oneCut' | UVCatEarsFreeLoop.lean:33 | Solve loops with one cut line on one loop (any number of loops; [R.15a.3.p2j....
+R.15a.3.E.h2o9 | DISFact.GE.freeLoopEquivNe | UVCatEarsFreeLoop.lean:66 | The free loops of a term with solve loops `[j0]` are the loops `≠ j0`
+R.15a.3.E.h2o10 | DISFact.GE.integral_freeLoop_eq | UVCatEarsFreeLoop.lean:72 | The integral over the free minus components of a term with solve loops `[j0]`...
+R.15a.3.E.h2o11 | DISFact.GE.termEvalDAt_base_of_oneCut_free | UVCatEarsFreeLoop.lean:85 | Value at fixed light-front variables of a one-cut base term with free loops [...
+R.15a.3.E.h2o12a | DISFact.GE.freeFull | UVCatEarsFreeLoop.lean:116 | Free part at fixed free minus components
+R.15a.3.E.h2o12b | DISFact.GE.freePart_freeLoopEquivNe | UVCatEarsFreeLoop.lean:122 | With solve loops `[j0]`, the free part [GE.E14i] at the pulled-back free minu...
+R.15a.3.E.h2o12 | DISFact.GE.assembleD_freeLoopEquivNe | UVCatEarsFreeLoop.lean:137 | Solved loop momenta with one cut line (four dimensions, `lsq = 0`, any number...
+R.15a.3.E.h2o14 | DISFact.GE.integral_termEvalDAt_eq_oneCut_free | UVCatEarsFreeLoop.lean:172 | Routing independence of the integral of [GE.E29] with free loops ([R.15a.3.E....
+R.15a.3.E.h2o15a | DISFact.GE.freeAll | UVCatEarsFreeLoop.lean:202 | Loop momenta with all minus components free
+R.15a.3.E.h2o15 | DISFact.GE.termEvalDAt_base_of_noCut | UVCatEarsFreeLoop.lean:209 | Value at fixed light-front variables of a base term without cut lines [GE.E29...
+R.15a.3.E.h2o16 | DISFact.GE.integral_termEvalDAt_eq_noCut | UVCatEarsFreeLoop.lean:238 | Routing independence of the integral of [GE.E29] without cut lines ([R.15a.3....
+R.15a.3.E.h2o13 | DISFact.GE.termEvalDAt_unrelabel_oneCut_free | UVCatEarsFreeLoop.lean:264 | Relabel transport of [GE.E29] with free loops (free-loop form of [R.15a.3.p2i...
+R.15a.3.E.h2o17 | DISFact.GE.termEvalDAt_unrelabel_noCut | UVCatEarsFreeLoop.lean:296 | Relabel transport of [GE.E29] without cut lines
+R.15a.3.E.h2o18 | DISFact.cutReps_catEarsCtFG | UVCatEarsFreeLoop.lean:323 | The counterterm cat's ears with the cut through the target legs have no cut l...
+R.15a.3.E.h2m1a | DISFact.CtGraphs.Furry.prod_pairs_eq_flatMap | UVCatEarsFurry.lean:35 | A product of slash pairs is the product of the flattened slash list
+R.15a.3.E.h2m1b | DISFact.CtGraphs.Furry.prod_pairs_reverse_eq_flatMap | UVCatEarsFurry.lean:44 | The reversed product of swapped slash pairs is the product of the reversed fl...
+R.15a.3.E.h2m1 | DISFact.CtGraphs.Furry.tr_prod_pairs_reverse | UVCatEarsFurry.lean:57 | Trace reversal of a closed loop of slash pairs
+R.15a.3.E.h2m2 | DISFact.CtGraphs.Furry.prod_pairs_neg | UVCatEarsFurry.lean:64 | Mirrored propagator momenta
+R.15a.3.E.h2m3 | DISFact.CtGraphs.Furry.tr_loop_furry | UVCatEarsFurry.lean:78 | Furry identity for a closed fermion loop with `n` vector vertices
+R.15a.3.E.h2m4 | DISFact.CtGraphs.Furry.integral_add_eq_zero_of_neg_comp | UVCatEarsFurry.lean:88 | Opposite integrands under a measure-preserving change of variables
+R.15a.3.E.h2m5a | DISFact.CtGraphs.Furry.relabel_relabel | UVCatEarsFurry.lean:99 | Composition of relabellings ([GE.E33y])
+R.15a.3.E.h2m5b | DISFact.CtGraphs.Furry.relabel_one_one | UVCatEarsFurry.lean:104 | The trivial relabelling ([GE.E33y])
+R.15a.3.E.h2m5c | DISFact.CtGraphs.Furry.targetGluons | UVCatEarsFurry.lean:108 | The target gluon legs of a cut graph
+R.15a.3.E.h2m5d | DISFact.CtGraphs.Furry.swapOf | UVCatEarsFurry.lean:113 | The exchange of the two elements of a two-element set (the identity otherwise)
+R.15a.3.E.h2m5 | DISFact.CtGraphs.Furry.furrySwap | UVCatEarsFurry.lean:121 | The Furry partner `Γ.relabel 1 (swap h₀ h₁)` of a cut graph with two target g...
+R.15a.3.E.h2m5n | DISFact.CtGraphs.Furry.mem_targetGluons | UVCatEarsFurry.lean:127 | Membership in the target gluon legs
+R.15a.3.E.h2m5e | DISFact.CtGraphs.Furry.mem_targetGluons_relabel | UVCatEarsFurry.lean:133 | Target gluon legs of a relabelling
+R.15a.3.E.h2m5o | DISFact.CtGraphs.Furry.targetGluons_relabel | UVCatEarsFurry.lean:141 | The target gluon legs of a relabelling are the relabelled legs
+R.15a.3.E.h2m5f | DISFact.CtGraphs.Furry.map_swapOf | UVCatEarsFurry.lean:148 | `swapOf S` maps `S` onto itself
+R.15a.3.E.h2m5g | DISFact.CtGraphs.Furry.swapOf_mul_self | UVCatEarsFurry.lean:161 | `swapOf S` is an involution
+R.15a.3.E.h2m5h | DISFact.CtGraphs.Furry.targetGluons_furrySwap | UVCatEarsFurry.lean:168 | The Furry partner has the same target gluon legs
+R.15a.3.E.h2m5i | DISFact.CtGraphs.Furry.furrySwap_furrySwap | UVCatEarsFurry.lean:173 | `furrySwap` is an involution
+R.15a.3.E.h2m5j | DISFact.CtGraphs.Furry.furrySwap_mem_labellings | UVCatEarsFurry.lean:181 | The Furry partner of a labelling of `Γ₀` is a labelling of `Γ₀`
+R.15a.3.E.h2m5k | DISFact.CtGraphs.Furry.pairNat | UVCatEarsFurry.lean:195 | The partner of half-edge `n` (as a natural number; `0` off range), a relabell...
+R.15a.3.E.h2m5p | DISFact.CtGraphs.Furry.pairNat_val | UVCatEarsFurry.lean:198 | `pairNat` on a half-edge is its partner
+R.15a.3.E.h2m5l | DISFact.CtGraphs.Furry.furrySwap_ne_of | UVCatEarsFurry.lean:203 | `furrySwap` has no fixed point on a graph with two target gluon legs that do...
+R.15a.3.E.h2m5m | DISFact.CtGraphs.Furry.furrySwap_ne | UVCatEarsFurry.lean:228 | `furrySwap` has no fixed point on the labellings of a graph `Γ₀` with two tar...
+R.15a.3.E.h2m10 | DISFact.CtGraphs.Furry.sum_labellings_eq_zero | UVCatEarsFurry.lean:245 | Furry cancellation over the labellings
+R.15a.3.E.h2m5q | DISFact.CtGraphs.Furry.targetGluons_catEarsTriangleLeftFG | UVCatEarsFurry.lean:255 | The N2 skeleton (left) has the target gluon legs `0`, `1`
+R.15a.3.E.h2m5r | DISFact.CtGraphs.Furry.targetGluons_catEarsTriangleRightFG | UVCatEarsFurry.lean:260 | The N2 skeleton (right) has the target gluon legs `2`, `3`
+R.15a.3.E.h2m10a | DISFact.CtGraphs.Furry.sum_labellings_catEarsTriangleLeftFG | UVCatEarsFurry.lean:266 | Furry cancellation for the left N2 family
+R.15a.3.E.h2m10b | DISFact.CtGraphs.Furry.sum_labellings_catEarsTriangleRightFG | UVCatEarsFurry.lean:277 | Furry cancellation for the right N2 family (as [R.15a.3.E.h2m10a])
+R.15a.3.E.h2m12 | DISFact.CtGraphs.FurryUV.UVLimits | UVCatEarsFurry.lean:298 | Large-`t` limits of a UV input `F` ([G.35s.d8])
+R.15a.3.E.h2m12a | DISFact.CtGraphs.FurryUV.uvLead_neg | UVCatEarsFurry.lean:303 | `uvLead` is odd on convergent inputs
+R.15a.3.E.h2m12b | DISFact.CtGraphs.FurryUV.uvLogCoeff_neg | UVCatEarsFurry.lean:308 | `uvLogCoeff` is odd when its limits exist
+R.15a.3.E.h2m12c | DISFact.CtGraphs.FurryUV.uvSubtraction_neg | UVCatEarsFurry.lean:319 | The UV subtraction is odd in its input when the large-`t` limits exist ([R.15...
+R.15a.3.E.h2m8 | DISFact.CtGraphs.FurryUV.uvSubValueD_eq_neg_of | UVCatEarsFurry.lean:336 | Opposite UV inputs give opposite UV values ([R.15a.d1a]; step (4) of the [h2m...
+R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsHaarNull.lean:16 | Affine hyperplanes are Haar-null
+R.15a.3.E.h2y17a | DISFact.CauchyHolder.wt | UVCatEarsHolderDecay.lean:18 | Weight `(1 + |w|)^{−N}`
+R.15a.3.E.h2y17b | DISFact.CauchyHolder.wt_nonneg | UVCatEarsHolderDecay.lean:21 | The weight is nonnegative
+R.15a.3.E.h2y17c | DISFact.CauchyHolder.wt_le_one | UVCatEarsHolderDecay.lean:24 | The weight is at most `1` for `N ≥ 0`
+R.15a.3.E.h2y17d | DISFact.CauchyHolder.integrable_wt | UVCatEarsHolderDecay.lean:28 | The weight is integrable for `N > 1`
+R.15a.3.E.h2y17e | DISFact.CauchyHolder.one_add_mul_wt | UVCatEarsHolderDecay.lean:34 | `(1 + |w|) · wt N w = wt (N − 1) w`
+R.15a.3.E.h2y17f | DISFact.CauchyHolder.HolderDecay | UVCatEarsHolderDecay.lean:39 | Hölder functions with power decay
+R.15a.3.E.h2y17g | DISFact.CauchyHolder.HolderDecay.nonneg | UVCatEarsHolderDecay.lean:50 | `K ≥ 0`
+R.15a.3.E.h2y17h | DISFact.CauchyHolder.HolderDecay.hold' | UVCatEarsHolderDecay.lean:55 | The Hölder bound without the restriction `|w − v| ≤ 1`
+R.15a.3.E.h2y17i | DISFact.CauchyHolder.HolderDecay.hold_unif | UVCatEarsHolderDecay.lean:66 | Unweighted Hölder bound
+R.15a.3.E.h2y17j | DISFact.CauchyHolder.HolderDecay.continuous | UVCatEarsHolderDecay.lean:73 | Continuity
+R.15a.3.E.h2y17k | DISFact.CauchyHolder.HolderDecay.integrable | UVCatEarsHolderDecay.lean:85 | Integrability for `N > 1`
+R.15a.3.E.h2y17l | DISFact.CauchyHolder.HolderDecay.integral_shift_le | UVCatEarsHolderDecay.lean:90 | `L¹` Hölder bound for translates
+R.15a.3.E.h2y17m | DISFact.CauchyHolder.HolderDecay.add | UVCatEarsHolderDecay.lean:106 | Sum
+R.15a.3.E.h2y17n | DISFact.CauchyHolder.HolderDecay.const_mul | UVCatEarsHolderDecay.lean:114 | Constant multiple
+R.15a.3.E.h2y17o | DISFact.CauchyHolder.HolderDecay.mono | UVCatEarsHolderDecay.lean:124 | Weaker decay
+R.15a.3.E.h2y17p | DISFact.CauchyHolder.HolderDecay.id_mul | UVCatEarsHolderDecay.lean:132 | Multiplication by `w` costs one power of decay (`0 < α ≤ 1`)
+R.15a.3.E.h2y17q | DISFact.CauchyHolder.HolderDecay.quad_mul | UVCatEarsHolderDecay.lean:176 | Multiplication by a quadratic polynomial costs two powers of decay
+R.15a.3.E.h2y17r | DISFact.CauchyHolder.HolderDecay.integral_right | UVCatEarsHolderDecay.lean:191 | Partial integration over a second variable with an integrable weight `g` (the...
+R.15a.3.E.h2y17s | DISFact.CauchyHolder.HolderDecay.tendsto_cauchyInt | UVCatEarsHolderDecay.lean:210 | `η → 0⁺` limit of the Cauchy integral with pole at `a` (`N > 1`)
+R.15a.3.E.h2y17t | DISFact.CauchyHolder.HolderDecay.norm_cauchyInt_le | UVCatEarsHolderDecay.lean:218 | Uniform bound of the Cauchy integral, in `η > 0` and in the pole `a`
+R.15a.3.E.h2y17u | DISFact.CauchyHolder.HolderDecay.norm_cauchyInt_sub_le | UVCatEarsHolderDecay.lean:235 | Hölder dependence on the pole , exponent `α/2`, uniform in `η > 0`
+R.15a.3.E.h2y16a | DISFact.LF.sum_residue_eq_coeff | UVCatEarsLonePole.lean:20 | For `deg P ≤ n − 1` the residues sum to the coefficient of `X^{n−1}` (extends...
+R.15a.3.E.h2y16b | DISFact.LF.lfPole_injective | UVCatEarsLonePole.lean:30 | Lines with distinct plus components have distinct poles (`η ≠ 0`)
+R.15a.3.E.h2y16c | DISFact.LF.sum_residue_lone_neg | UVCatEarsLonePole.lean:41 | One line `r` with `x_r < 0`, all others `> 0`
+R.15a.3.E.h2y16d | DISFact.LF.sum_residue_lone_pos | UVCatEarsLonePole.lean:52 | One line `r` with `x_r > 0`, all others `< 0`
+R.15a.3.E.h2y16e | DISFact.LF.sum_residue_all_neg | UVCatEarsLonePole.lean:63 | All `xⱼ < 0`
+R.15a.3.E.h2y16f | DISFact.LF.sum_residue_all_pos | UVCatEarsLonePole.lean:69 | All `xⱼ > 0`
+R.15a.3.E.h2y16g | DISFact.LF.lfPole_sub | UVCatEarsLonePole.lean:75 | Pole difference
+R.15a.3.E.h2y16h | DISFact.LF.lfPole_sub_im_pos | UVCatEarsLonePole.lean:83 | For `x < 0 < y` the coefficient of `iη` in h2y16g is positive
+R.15a.3.E.h2y16i | DISFact.LF.abs_le_norm_lfPole_sub | UVCatEarsLonePole.lean:90 | Lower bound of the pole difference, uniform in `η`
+R.15a.3.E.h2y16j | DISFact.LF.tendsto_lfLoop_lone_neg | UVCatEarsLonePole.lean:97 | The `l⁻` value on a lone pole, `x_r < 0` ([LF.27j] with h2y16c)
+R.15a.3.E.h2y16k | DISFact.LF.tendsto_lfLoop_lone_pos | UVCatEarsLonePole.lean:112 | The `l⁻` value on a lone pole, `x_r > 0` ([LF.27j] with h2y16d)
+R.15a.3.E.h2y19 | DISFact.LF.numPoly | UVCatEarsN1Eta.lean:26 | Loop numerator of degree `≤ n − 1` with coefficients `c`
+R.15a.3.E.h2y19 | DISFact.LF.eval_numPoly | UVCatEarsN1Eta.lean:29 | 
+R.15a.3.E.h2y19 | DISFact.LF.natDegree_numPoly | UVCatEarsN1Eta.lean:34 | 
+R.15a.3.E.h2y19 | DISFact.LF.coeff_numPoly | UVCatEarsN1Eta.lean:41 | 
+R.15a.3.E.h2y19 | DISFact.LF.norm_eval_numPoly_le | UVCatEarsN1Eta.lean:51 | 
+R.15a.3.E.h2y19a | DISFact.LF.loopValue | UVCatEarsN1Eta.lean:65 | The virtual-loop value [LF.27j] at `η`, with numerator coefficients `c`
+R.15a.3.E.h2y19a | DISFact.LF.loopFun | UVCatEarsN1Eta.lean:71 | The loop integrand at `η`
+R.15a.3.E.h2y19b | DISFact.LF.le_norm_line | UVCatEarsN1Eta.lean:75 | A line denominator grows linearly , uniformly for bounded shifts
+R.15a.3.E.h2y19b | DISFact.LF.norm_damp_le | UVCatEarsN1Eta.lean:112 | The damping factor decays linearly
+R.15a.3.E.h2y19b | DISFact.LF.norm_loopFun_le | UVCatEarsN1Eta.lean:130 | The loop integrand decays like `1/|m|` at fixed `η > 0`, uniformly for bounde...
+R.15a.3.E.h2y19d | DISFact.LF.norm_residue_le | UVCatEarsN1Eta.lean:163 | Residue bound from a lower bound of the pole differences
+R.15a.3.E.h2y19d | DISFact.LF.norm_lfPole_le | UVCatEarsN1Eta.lean:174 | The poles are bounded, uniformly in `η ∈ [0, H]`
+R.15a.3.E.h2y19d | DISFact.LF.exists_norm_lfPole_le | UVCatEarsN1Eta.lean:186 | A common bound of all poles
+R.15a.3.E.h2y19d | DISFact.LF.exists_im_gap | UVCatEarsN1Eta.lean:198 | Distinct minus components separate the imaginary parts of the poles
+R.15a.3.E.h2y19d | DISFact.LF.exists_norm_residue_le | UVCatEarsN1Eta.lean:213 | At fixed `η > 0` the residues are bounded, uniformly for bounded `r`, `E`, `c...
+R.15a.3.E.h2y19c | DISFact.LF.measurable_loopFun | UVCatEarsN1Eta.lean:239 | Joint measurability of the loop integrand
+R.15a.3.E.h2y19c | DISFact.LF.integrable_damp_loopFun | UVCatEarsN1Eta.lean:251 | At `δ, η > 0` the damped integrand is integrable on the blob variables times...
+R.15a.3.E.h2y19c | DISFact.LF.tendsto_integral_damp_loopFun | UVCatEarsN1Eta.lean:281 | The damped value under a blob, at `η > 0`
+R.15a.3.E.h2y19e | DISFact.LF.poleGap | UVCatEarsN1Eta.lean:346 | Real part of the pole difference `z_j − z_k` ([R.15a.3.E.h2y16g]); no `η`
+R.15a.3.E.h2y19e | DISFact.LF.poleGap_comm | UVCatEarsN1Eta.lean:350 | 
+R.15a.3.E.h2y19f | DISFact.LF.loneValue | UVCatEarsN1Eta.lean:358 | The loop value closed on the side with fewer poles
+R.15a.3.E.h2y19f | DISFact.LF.loopValue_eq_loneValue | UVCatEarsN1Eta.lean:367 | At `η > 0` it is the loop value [R.15a.3.E.h2y19a]
+R.15a.3.E.h2y19f | DISFact.LF.lone_of_three | UVCatEarsN1Eta.lean:379 | For three lines, a line on the side with fewer poles is alone there
+R.15a.3.E.h2y19f | DISFact.LF.tendsto_residue_zero | UVCatEarsN1Eta.lean:396 | A residue at a line separated from the others is continuous at `η = 0`
+R.15a.3.E.h2y19g | DISFact.LF.tendsto_loneValue | UVCatEarsN1Eta.lean:417 | The three-line loop value as `η → 0⁺` when opposite-sign lines have separated...
+R.15a.3.E.h2y19g | DISFact.LF.exists_norm_loneValue_le | UVCatEarsN1Eta.lean:435 | Bound of the three-line loop value, uniform in `η ∈ [0, 1]` , for bounded `r`...
+R.15a.3.E.h2y19h | DISFact.LF.measurable_loneValue | UVCatEarsN1Eta.lean:479 | Measurability of the loop value in the blob variables
+R.15a.3.E.h2y19h | DISFact.LF.tendsto_integral_loopValue | UVCatEarsN1Eta.lean:501 | N1c-η, analytic core
+R.15a.3.E.h2y19k | DISFact.LF.tendsto_limUnder_damp_loopFun | UVCatEarsN1Eta.lean:535 | N1c-η in the form of [GE.E30b]
+R.15a.3.E.h2y19i | DISFact.LF.le_abs_poleGap | UVCatEarsN1Eta.lean:553 | The gap from a lower bound of the transverse energies
+R.15a.3.E.h2y19j | DISFact.LF.shell_energy_bounds | UVCatEarsN1Eta.lean:571 | Transverse energies on the shell [GE.E30c]
+R.15a.3.E.h2y21a | DISFact.CtGraphs.measurePreserving_prodComm4 | UVCatEarsN1EtaBlob.lean:18 | Exchange of the middle factors of `(A × C) × (B × D)`
+R.15a.3.E.h2y21a | DISFact.CtGraphs.ae_integrable_slice | UVCatEarsN1EtaBlob.lean:33 | Fubini slice
+R.15a.3.E.h2y21 | DISFact.CtGraphs.ae_integrable_amp_plus | UVCatEarsN1EtaBlob.lean:44 | The blob is integrable in the plus components at almost every `(k⁻, k_T, k'⁻,...
+R.15a.3.E.h2y23a | DISFact.GE.uncrossSplitEps_vertex_isSome | UVCatEarsN1EtaChain.lean:21 | The `r = 2` pipeline succeeds on the four-term vertex line
+R.15a.3.E.h2y23b | DISFact.GE.flatMatD_vertex_four | UVCatEarsN1EtaChain.lean:33 | [GE.E24g] at `d = 4`, scheme `r = 2`, of the vertex line `γ^μ (a̸ + l̸_T) b̸...
+R.15a.3.E.h2y23c | DISFact.GE.flatMatD_append_zero | UVCatEarsN1EtaChain.lean:68 | Terms with zero coefficient do not change [GE.E24g]
+R.15a.3.E.h2y23d | DISFact.GE.phWord | UVCatEarsN1EtaChain.lean:77 | The photon atom of a chain
+R.15a.3.E.h2y23d | DISFact.GE.vertexLineD_current_eq | UVCatEarsN1EtaChain.lean:82 | The photon vertex as a one-term flat line
+R.15a.3.E.h2y23d | DISFact.GE.vertexLineD_qqg_label | UVCatEarsN1EtaChain.lean:90 | The `qqg` vertex at a label end of the gluon line `g`
+R.15a.3.E.h2y23e | DISFact.GE.gluonTermsD_feynman | UVCatEarsN1EtaChain.lean:102 | At `ξ = 1` the gluon line of a base term is `s g^{μν}` plus a term with zero...
+R.15a.3.E.h2y23f | DISFact.GE.quarkLineD_uncut | UVCatEarsN1EtaChain.lean:115 | An uncut quark line of a base term off the target
+R.15a.3.E.h2y23f | DISFact.GE.quarkLineD_tgt | UVCatEarsN1EtaChain.lean:131 | A quark line of a base term at the target is the unit line
+R.15a.3.E.h2y23g | DISFact.GE.vertexConst | UVCatEarsN1EtaChain.lean:144 | The constant of the vertex chain
+R.15a.3.E.h2y23g | DISFact.GE.lineDen | UVCatEarsN1EtaChain.lean:152 | Denominator of the line of `h` on its side of the cut
+R.15a.3.E.h2y23g | DISFact.GE.chainPhotonVec | UVCatEarsN1EtaChain.lean:158 | The photon vector of a chain
+R.15a.3.E.h2y23h | DISFact.GE.mdLine_vertex | UVCatEarsN1EtaChain.lean:163 | The flat line of the vertex chain, from its lines and vertices
+R.15a.3.E.h2y23i | DISFact.GE.vertexConst_aux | UVCatEarsN1EtaChain.lean:193 | Collecting the constants of the vertex chain
+R.15a.3.E.h2y23i | DISFact.GE.chainMatMD_feynman | UVCatEarsN1EtaChain.lean:199 | At `ξ = 1` only the `g^{μν}` term of the chain's gluon line survives in the c...
+R.15a.3.E.h2y23h | DISFact.GE.chainMatMD_vertex_four | UVCatEarsN1EtaChain.lean:221 | The vertex chain at `d = 4`, `ξ = 1` , for any hard split of the scheme `r = 2`
+R.15a.3.E.h2y24a | DISFact.GE.restPlus | UVCatEarsN1EtaForm.lean:22 | Plus component of the line of `h` without the loop `u`
+R.15a.3.E.h2y24a | DISFact.GE.lineMinus | UVCatEarsN1EtaForm.lean:27 | Minus component of the line of `h`
+R.15a.3.E.h2y24a | DISFact.GE.linePerp | UVCatEarsN1EtaForm.lean:32 | Transverse component of the line of `h`, loop `u` at `v`
+R.15a.3.E.h2y24a | DISFact.GE.propMom_plusLoops | UVCatEarsN1EtaForm.lean:38 | Line momenta at the light-front point
+R.15a.3.E.h2y24b | DISFact.GE.lineDen_plusLoops | UVCatEarsN1EtaForm.lean:64 | A line denominator in loop form at `l_reg² = 0`
+R.15a.3.E.h2y24c | DISFact.GE.slash_plusLoops | UVCatEarsN1EtaForm.lean:82 | A slashed line momentum is affine in `m_u`
+R.15a.3.E.h2y24d | DISFact.GE.vertexNum | UVCatEarsN1EtaForm.lean:91 | The vertex numerator of [R.15a.3.E.h2y23h] (`= −2 A̸ V̸ B̸`)
+R.15a.3.E.h2y24d | DISFact.GE.vertexCoeff | UVCatEarsN1EtaForm.lean:95 | Its coefficients in the loop variable
+R.15a.3.E.h2y24d | DISFact.GE.vertexNum_eq_eval | UVCatEarsN1EtaForm.lean:99 | The vertex numerator is a polynomial of degree `≤ 2`
+R.15a.3.E.h2y24e | DISFact.GE.i0Sign_cube | UVCatEarsN1EtaForm.lean:111 | The sign `ς = ±1` of the side of the vertex
+R.15a.3.E.h2y24f | DISFact.GE.vertex_eq_loopFun | UVCatEarsN1EtaForm.lean:120 | The vertex matrix in loop form
+R.15a.3.E.h2y22a | DISFact.CtGraphs.cutLoop_eq_false_of_noCut | UVCatEarsN1EtaFrame.lean:19 | Without cut lines there are no cut loops
+R.15a.3.E.h2y22a | DISFact.CtGraphs.cutJacMinus_eq_one_of_noCut | UVCatEarsN1EtaFrame.lean:25 | Without cut lines the cut Jacobian [GE.E15m5] is `1`
+R.15a.3.E.h2y22b | DISFact.CtGraphs.virtFree_base_eq_decide | UVCatEarsN1EtaFrame.lean:33 | The only virtual loop
+R.15a.3.E.h2y22c | DISFact.CtGraphs.cutReps_catEarsVertexLeftFG | UVCatEarsN1EtaFrame.lean:78 | `catEarsVertexLeftFG` has no cut line
+R.15a.3.E.h2y22c | DISFact.CtGraphs.cutReps_catEarsVertexRightFG | UVCatEarsN1EtaFrame.lean:84 | `catEarsVertexRightFG` has no cut line
+R.15a.3.E.h2y22d | DISFact.CtGraphs.n1L_virtFree | UVCatEarsN1EtaFrame.lean:92 | N1, left vertex
+R.15a.3.E.h2y22d | DISFact.CtGraphs.n1R_virtFree | UVCatEarsN1EtaFrame.lean:112 | N1, right vertex (as [R.15a.3.E.h2y22d] `n1L_virtFree`)
+R.15a.3.E.h2y25a | DISFact.CtGraphs.chainMatMD_vertex_relabel | UVCatEarsN1EtaLabel.lean:21 | The vertex chain on a labelling, from the facts on the skeleton
+R.15a.3.E.h2y25b | DISFact.CtGraphs.sq_eq_one_of_mul | UVCatEarsN1EtaLabel.lean:84 | An integer that divides one squares to one
+R.15a.3.E.h2y25c | DISFact.CtGraphs.n1L_loopCoeff_sq | UVCatEarsN1EtaLabel.lean:89 | On `catEarsVertexLeftFG` the virtual loop runs through the lines `8`, `4`, `1...
+R.15a.3.E.h2y25c | DISFact.CtGraphs.n1R_loopCoeff_sq | UVCatEarsN1EtaLabel.lean:118 | On `catEarsVertexRightFG` the virtual loop runs through the lines `8`, `6`, `...
+R.15a.3.E.h2y25e | DISFact.CtGraphs.vertexLoop | UVCatEarsN1EtaLabel.lean:148 | The three-line loop function of the vertex `V` between the lines `a`, `b` joi...
+R.15a.3.E.h2y25d | DISFact.CtGraphs.n1L_isCut | UVCatEarsN1EtaLabel.lean:161 | No labelling of `catEarsVertexLeftFG` has a cut line
+R.15a.3.E.h2y25e | DISFact.CtGraphs.n1L_chainMatMD_eq_loopFun | UVCatEarsN1EtaLabel.lean:171 | The vertex chain `[0, 8, 4, 11]` of N1 in loop form , on every labelling and...
+R.15a.3.E.h2y25d | DISFact.CtGraphs.n1R_isCut | UVCatEarsN1EtaLabel.lean:207 | No labelling of `catEarsVertexRightFG` has a cut line
+R.15a.3.E.h2y25e | DISFact.CtGraphs.n1R_chainMatMD_eq_loopFun | UVCatEarsN1EtaLabel.lean:217 | The vertex chain `[2, 8, 6, 11]` of N1 in loop form , on every labelling and...
+R.15a.3.E.h2y20a | DISFact.LF.measurePreserving_funUnique' | UVCatEarsN1EtaPoint.lean:31 | `volume_preserving_funUnique` for any `Fintype` instance
+R.15a.3.E.h2y20a | DISFact.LF.splitUnique | UVCatEarsN1EtaPoint.lean:37 | The index set of the split-off coordinate
+R.15a.3.E.h2y20a | DISFact.LF.splitEquiv | UVCatEarsN1EtaPoint.lean:41 | Splitting off the coordinate `u`, as a measurable equivalence
+R.15a.3.E.h2y20a | DISFact.LF.splitEquiv_apply | UVCatEarsN1EtaPoint.lean:47 | 
+R.15a.3.E.h2y20a | DISFact.LF.measurePreserving_splitEquiv | UVCatEarsN1EtaPoint.lean:51 | 
+R.15a.3.E.h2y20a | DISFact.LF.integral_pi_split | UVCatEarsN1EtaPoint.lean:60 | Splitting off the coordinate `u`
+R.15a.3.E.h2y20a | DISFact.LF.lfDamp_single | UVCatEarsN1EtaPoint.lean:66 | Only the coordinate `u` is damped
+R.15a.3.E.h2y20a | DISFact.LF.minusValue_blob_loop | UVCatEarsN1EtaPoint.lean:73 | The value [LF.27a] of a blob times a loop at `η > 0`
+R.15a.3.E.h2y20c | DISFact.LF.intervalIntegrable_loopValue | UVCatEarsN1EtaPoint.lean:99 | For `0 < η ≤ 1` the loop value under the blob is interval integrable in the a...
+R.15a.3.E.h2y20c | DISFact.LF.tendsto_intervalIntegral_loopValue | UVCatEarsN1EtaPoint.lean:128 | Angle average of the loop values as `η → 0⁺`
+R.15a.3.E.h2y20b | DISFact.GE.plusLoops | UVCatEarsN1EtaPoint.lean:172 | The full loop momenta of a base term without cut loops, at the light-front po...
+R.15a.3.E.h2y20b | DISFact.GE.uvBarPoint_eq_of_loopForm | UVCatEarsN1EtaPoint.lean:178 | [GE.E30b] at `η > 0` from the loop form
+R.15a.3.E.h2y20d | DISFact.GE.tendsto_uvBarShell_of_loopForm | UVCatEarsN1EtaPoint.lean:213 | N1c-η for the shell average [GE.E30c] , for any graph, routing and sign of `q`
+R.15a.3.E.h2y20e | DISFact.GE.uvBarInput_zero | UVCatEarsN1EtaPoint.lean:262 | [GE.E30a] at `ε = 0` is the `η → 0⁺` limit of the shell average at `σ = 0`; t...
+R.15a.3.E.h2y20e | DISFact.GE.uvLogCoeff_uvBarInput_zero | UVCatEarsN1EtaPoint.lean:269 | The coefficient `A₀` from an expansion of the shell limits
+R.15a.3.E.h2y13aw | DISFact.CtGraphs.TgtPlusOK | UVCatEarsN1TargetMeas.lean:24 | The outer point is off the target's support boundary
+R.15a.3.E.h2y13bg | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_base_ae | UVCatEarsN1TargetMeas.lean:37 | Measurability of the target factor of a base term along a family of loop mome...
+R.15a.3.E.h2y13bh | DISFact.CtGraphs.hardMapMinus_base_of_noCut | UVCatEarsN1TargetMeas.lean:107 | The hard map [GE.E15m6] of a base term without cut loops and `hardPlus` is th...
+R.15a.3.E.h2y13bi | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_withHardMinus | UVCatEarsN1TargetMeas.lean:120 | The target factor along the hard shell in `(ℓ⁻, ℓ_T)`
+R.15a.3.E.h2y13bj | DISFact.CtGraphs.ae_plus_ne | UVCatEarsN1TargetMeas.lean:142 | A nonzero integer combination of the plus components avoids a given value for...
+R.15a.3.E.h2y13bk | DISFact.CtGraphs.ae_tgtPlusOK_plus | UVCatEarsN1TargetMeas.lean:162 | Almost every choice of plus components is off the support boundary , if every...
+R.15a.3.E.h2y13bb | DISFact.CtGraphs.not_span_two | UVCatEarsN1TargetRouting.lean:25 | Three distinct unit vectors are not spanned by two integer vectors
+R.15a.3.E.h2y13bb | DISFact.CtGraphs.legs_ne_zero_of_span | UVCatEarsN1TargetRouting.lean:51 | With at least three loops and every line in the span of `c₀, c₂, c₁₀`, `c₀` a...
+R.15a.3.E.h2y13bl | DISFact.CtGraphs.ae_tgtPlusOK_plus_relabel_of_legs | UVCatEarsN1TargetRouting.lean:63 | [R.15a.3.E.h2y13bk] on a labelling, from the leg structure of the skeleton
+R.15a.3.E.h2y13bm | DISFact.CtGraphs.aestronglyMeasurable_mcdCoeff_withHardMinus | UVCatEarsN1TargetRouting.lean:115 | The split coefficients [R.15a.3.E.h2y13am] along the hard shell in `(ℓ⁻, ℓ_T)`
+R.15a.3.E.h2y13bc | DISFact.CtGraphs.n1L_legRouting | UVCatEarsN1TargetRouting.lean:146 | Routing of `catEarsVertexLeftFG`
+R.15a.3.E.h2y13bn | DISFact.CtGraphs.n1L_ae_tgtPlusOK_plus | UVCatEarsN1TargetRouting.lean:210 | Almost every choice of plus components of an N1 term is off the support bound...
+R.15a.3.E.h2y13bo | DISFact.CtGraphs.n1L_aestronglyMeasurable_mcdCoeff_minus | UVCatEarsN1TargetRouting.lean:233 | Measurability of the N1 split coefficients along the hard shell in `(ℓ⁻, ℓ_T)...
+R.15a.3.E.h2y13bc | DISFact.CtGraphs.n1R_legRouting | UVCatEarsN1TargetRouting.lean:260 | Routing of `catEarsVertexRightFG`
+R.15a.3.E.h2y13bn | DISFact.CtGraphs.n1R_ae_tgtPlusOK_plus | UVCatEarsN1TargetRouting.lean:324 | Almost every choice of plus components of an N1 term is off the support bound...
+R.15a.3.E.h2y13bo | DISFact.CtGraphs.n1R_aestronglyMeasurable_mcdCoeff_minus | UVCatEarsN1TargetRouting.lean:347 | Measurability of the N1 split coefficients along the hard shell in `(ℓ⁻, ℓ_T)...
+R.15a.3.E.h2j1a | DISFact.CtGraphs.catEarsVertexLeftFG | UVCatEarsOrdinary.lean:22 | Two-flavor cat's ears with a vertex correction at the left photon vertex
+R.15a.3.E.h2j1b | DISFact.CtGraphs.catEarsVertexLeftFG_mem_disGraphs | UVCatEarsOrdinary.lean:35 | `catEarsVertexLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [R.1...
+R.15a.3.E.h2j2a | DISFact.CtGraphs.catEarsTriangleLeftFG | UVCatEarsOrdinary.lean:82 | Two-flavor cat's ears with a quark triangle at the left photon vertex
+R.15a.3.E.h2j2b | DISFact.CtGraphs.catEarsTriangleLeftFG_mem_disGraphs | UVCatEarsOrdinary.lean:95 | `catEarsTriangleLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [R...
+R.15a.3.E.h2j3a | DISFact.CtGraphs.catEarsSelfEnergyLeftFG | UVCatEarsOrdinary.lean:142 | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on...
+R.15a.3.E.h2j4a | DISFact.CtGraphs.catEarsSelfEnergyLeftCut | UVCatEarsOrdinary.lean:154 | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on...
+R.15a.3.E.h2j5a | DISFact.CtGraphs.catEarsSelfEnergyLeft'FG | UVCatEarsOrdinary.lean:166 | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on...
+R.15a.3.E.h2j6a | DISFact.CtGraphs.catEarsSelfEnergyLeft'Cut | UVCatEarsOrdinary.lean:178 | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on...
+R.15a.3.E.h2j7a | DISFact.CtGraphs.catEarsVertexRightFG | UVCatEarsOrdinary.lean:190 | Two-flavor cat's ears with a vertex correction at the right photon vertex
+R.15a.3.E.h2j7b | DISFact.CtGraphs.catEarsVertexRightFG_mem_disGraphs | UVCatEarsOrdinary.lean:203 | `catEarsVertexRightFG f g` is a DIS cut graph with `gPower = 2` and fails [R....
+R.15a.3.E.h2j8a | DISFact.CtGraphs.catEarsTriangleRightFG | UVCatEarsOrdinary.lean:250 | Two-flavor cat's ears with a quark triangle at the right photon vertex
+R.15a.3.E.h2j8b | DISFact.CtGraphs.catEarsTriangleRightFG_mem_disGraphs | UVCatEarsOrdinary.lean:263 | `catEarsTriangleRightFG f g` is a DIS cut graph with `gPower = 2` and fails [...
+R.15a.3.E.h2j9a | DISFact.CtGraphs.catEarsSelfEnergyRightFG | UVCatEarsOrdinary.lean:310 | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on...
+R.15a.3.E.h2j10a | DISFact.CtGraphs.catEarsSelfEnergyRightCut | UVCatEarsOrdinary.lean:322 | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on...
+R.15a.3.E.h2j11a | DISFact.CtGraphs.catEarsSelfEnergyRight'FG | UVCatEarsOrdinary.lean:334 | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on...
+R.15a.3.E.h2j12a | DISFact.CtGraphs.catEarsSelfEnergyRight'Cut | UVCatEarsOrdinary.lean:346 | Two-flavor cat's ears with a self-energy bubble `3`–`4` (quark and gluon) on...
+R.15a.3.E.h2j13a | DISFact.CtGraphs.GE.gluon_end_cases | UVCatEarsOrdinaryClassify.lean:22 | Where a gluon leg of a `qqg` vertex ends (B67, h2j)
+R.15a.3.E.h2j13 | DISFact.CtGraphs.GE.gluon_line_or_target | UVCatEarsOrdinaryClassify.lean:38 | The two gluon legs (B67, h2j)
+R.15a.3.E.h2j14 | DISFact.CtGraphs.GE.gluon_loop_of_entry_of_pair | UVCatEarsOrdinaryClassify.lean:64 | (B67, h2j; `Keep`-free copy of [R.15a.3.p3.h6y7], with the gluon line `hγ` an...
+R.15a.3.E.h2j15 | DISFact.CtGraphs.GE.selfEnergy_quarkLine_of_pair | UVCatEarsOrdinaryClassify.lean:103 | (B67, h2j; `Keep`-free copy of [R.15a.3.p3.h6y8], with the gluon line `hγ` an...
+R.15a.3.E.h2j16 | DISFact.CtGraphs.GE.vertex_triangle_of_pair | UVCatEarsOrdinaryClassify.lean:160 | (B67, h2j; `Keep`-free copy of [R.15a.3.p3.h6y9], with the gluon line `hγ` an...
+R.15a.3.E.h2j17 | DISFact.CtGraphs.GE.false_of_vertex_gluons_offLoop_of_line | UVCatEarsOrdinaryClassify.lean:262 | No vertex entry avoids the gluon line (B67, h2j; `Keep`-free variant of [R.15...
+R.15a.3.E.h2j18 | DISFact.CtGraphs.GE.hoff_of_line | UVCatEarsOrdinaryClassify.lean:404 | `hoff` from the gluon line (B67, h2j)
+R.15a.3.E.h2j22 | DISFact.CtGraphs.GE.false_of_selfEnergy_gluons_target | UVCatEarsOrdinaryClassify.lean:423 | No self-energy entry when both gluons end at the target (B67, h2j step 3)
+R.15a.3.E.h2j19 | DISFact.CtGraphs.mem_labellings_of_legAdj3 | UVCatEarsOrdinaryLabel.lean:21 | Labellings from leg adjacency, legs identified by both ends (B67, h2j step 4)
+R.15a.3.E.h2j20 | DISFact.CtGraphs.legUniq_of_target | UVCatEarsOrdinaryLabel.lean:53 | Legs are determined by both ends (B67, h2j step 4)
+R.15a.3.E.h2j21a | DISFact.CtGraphs.mem_catEarsVertexLeftFG_of_adj' | UVCatEarsOrdinaryLabel.lean:69 | `catEarsVertexLeftFG` from its leg adjacencies (B67, h2j step 4; as [R.15a.3....
+R.15a.3.E.h2j21b | DISFact.CtGraphs.mem_catEarsTriangleLeftFG_of_adj' | UVCatEarsOrdinaryLabel.lean:131 | `catEarsTriangleLeftFG` from its leg adjacencies (B67, h2j step 4; as [R.15a....
+R.15a.3.E.h2j21c | DISFact.CtGraphs.mem_catEarsSelfEnergyLeftFG_of_adj' | UVCatEarsOrdinaryLabel.lean:193 | `catEarsSelfEnergyLeftFG` from its leg adjacencies (B67, h2j step 4; as [R.15...
+R.15a.3.E.h2j21d | DISFact.CtGraphs.mem_catEarsSelfEnergyLeftCut_of_adj' | UVCatEarsOrdinaryLabel.lean:255 | `catEarsSelfEnergyLeftCut` from its leg adjacencies (B67, h2j step 4; as [R.1...
+R.15a.3.E.h2j21e | DISFact.CtGraphs.mem_catEarsSelfEnergyLeft'FG_of_adj' | UVCatEarsOrdinaryLabel.lean:317 | `catEarsSelfEnergyLeft'FG` from its leg adjacencies (B67, h2j step 4; as [R.1...
+R.15a.3.E.h2j21f | DISFact.CtGraphs.mem_catEarsSelfEnergyLeft'Cut_of_adj' | UVCatEarsOrdinaryLabel.lean:379 | `catEarsSelfEnergyLeft'Cut` from its leg adjacencies (B67, h2j step 4; as [R....
+R.15a.3.E.h2j21g | DISFact.CtGraphs.mem_catEarsVertexRightFG_of_adj' | UVCatEarsOrdinaryLabel.lean:441 | `catEarsVertexRightFG` from its leg adjacencies (B67, h2j step 4; as [R.15a.3...
+R.15a.3.E.h2j21h | DISFact.CtGraphs.mem_catEarsTriangleRightFG_of_adj' | UVCatEarsOrdinaryLabel.lean:503 | `catEarsTriangleRightFG` from its leg adjacencies (B67, h2j step 4; as [R.15a...
+R.15a.3.E.h2j21i | DISFact.CtGraphs.mem_catEarsSelfEnergyRightFG_of_adj' | UVCatEarsOrdinaryLabel.lean:565 | `catEarsSelfEnergyRightFG` from its leg adjacencies (B67, h2j step 4; as [R.1...
+R.15a.3.E.h2j21j | DISFact.CtGraphs.mem_catEarsSelfEnergyRightCut_of_adj' | UVCatEarsOrdinaryLabel.lean:627 | `catEarsSelfEnergyRightCut` from its leg adjacencies (B67, h2j step 4; as [R....
+R.15a.3.E.h2j21k | DISFact.CtGraphs.mem_catEarsSelfEnergyRight'FG_of_adj' | UVCatEarsOrdinaryLabel.lean:689 | `catEarsSelfEnergyRight'FG` from its leg adjacencies (B67, h2j step 4; as [R....
+R.15a.3.E.h2j21l | DISFact.CtGraphs.mem_catEarsSelfEnergyRight'Cut_of_adj' | UVCatEarsOrdinaryLabel.lean:751 | `catEarsSelfEnergyRight'Cut` from its leg adjacencies (B67, h2j step 4; as [R...
+R.15a.3.E.h2j23 | DISFact.CtGraphs.GE.vertex_triangle_sides_of_pair | UVCatEarsOrdinaryN1.lean:20 | The triangle of a vertex entry, with sides (B67, h2j; [R.15a.3.E.h2j16] plus...
+R.15a.3.E.h2j24 | DISFact.CtGraphs.nH_eq_sum_five | UVCatEarsOrdinaryN1.lean:128 | Half-edge count from five covering vertices (B67, h2j step 4)
+R.15a.3.E.h2j25 | DISFact.CtGraphs.GE.catEarsVertex_inner | UVCatEarsOrdinaryN1.lean:150 | An ordinary vertex entry from its oriented triangle (B67, h2j step 2)
+R.15a.3.E.h2j26 | DISFact.CtGraphs.GE.catEarsVertex_core | UVCatEarsOrdinaryN1.lean:329 | An ordinary vertex entry from its triangle (B67, h2j step 2)
+R.15a.3.E.h2j27 | DISFact.CtGraphs.GE.catEarsVertex_classify | UVCatEarsOrdinaryN1.lean:361 | Vertex entries on the gluon line are N1 (B67, h2j step 2)
+R.15a.3.E.h2j28 | DISFact.CtGraphs.GE.false_of_closed_photonless | UVCatEarsOrdinaryN2.lean:18 | No photon vertex in a closed set (B67, h2j)
+R.15a.3.E.h2j29 | DISFact.CtGraphs.GE.triangle_of_gluons_target | UVCatEarsOrdinaryN2.lean:42 | The quark triangle of a vertex entry with both gluons at the target (B67, h2j...
+R.15a.3.E.h2j30 | DISFact.CtGraphs.GE.catEarsTriangle_inner | UVCatEarsOrdinaryN2.lean:206 | N2 from its oriented triangle (B67, h2j step 3)
+R.15a.3.E.h2j31 | DISFact.CtGraphs.GE.catEarsTriangle_classify | UVCatEarsOrdinaryN2.lean:373 | Vertex entries with both gluons at the target are N2 (B67, h2j step 3)
+R.15a.3.E.h2j32 | DISFact.CtGraphs.catEarsN4 | UVCatEarsOrdinaryN4.lean:20 | The N4 labelling classes (B67, h2j step 2b)
+R.15a.3.E.h2j33 | DISFact.CtGraphs.GE.false_of_bubble_closed | UVCatEarsOrdinaryN4.lean:30 | A closed bubble is impossible (B67, h2j step 2b)
+R.15a.3.E.h2j34 | DISFact.CtGraphs.GE.catEarsSelfEnergy_inner | UVCatEarsOrdinaryN4.lean:67 | A self-energy entry from its chained current (B67, h2j step 2b)
+R.15a.3.E.h2j35 | DISFact.CtGraphs.GE.catEarsSelfEnergy_half | UVCatEarsOrdinaryN4.lean:305 | A self-energy entry with a chained third leg (B67, h2j step 2b)
+R.15a.3.E.h2j36 | DISFact.CtGraphs.GE.catEarsSelfEnergy_classify | UVCatEarsOrdinaryN4.lean:356 | Self-energy entries on the gluon line are N4 (B67, h2j step 2b)
+R.15a.3.E.h2j37 | DISFact.CtGraphs.GE.catEars_ordinary_classify | UVCatEarsOrdinaryN4.lean:411 | Ordinary classification at `k = 2` (B67, h2j)
+R.15a.3.E.h2y18a | DISFact.CauchyHolder.polePart | UVCatEarsPolePart.lean:17 | One-pole integral `∫ S(w)/(w − a + iη) dw`
+R.15a.3.E.h2y18b | DISFact.CauchyHolder.polePart_eq | UVCatEarsPolePart.lean:20 | Translation to [R.15a.3.E.h2y15a]
+R.15a.3.E.h2y18c | DISFact.CauchyHolder.shift_ne_zero | UVCatEarsPolePart.lean:26 | The shifted kernel does not vanish for `η ≠ 0`
+R.15a.3.E.h2y18d | DISFact.CauchyHolder.integrable_pole | UVCatEarsPolePart.lean:31 | Integrability of the one-pole integrand
+R.15a.3.E.h2y18e | DISFact.CauchyHolder.HolderDecay.pow_mul | UVCatEarsPolePart.lean:38 | Moment functions `w^i S(w)`, `i ≤ 2`, are Hölder with decay `N − 2`
+R.15a.3.E.h2y18f | DISFact.CauchyHolder.quadPole | UVCatEarsPolePart.lean:60 | Quadratic numerator over one pole
+R.15a.3.E.h2y18g | DISFact.CauchyHolder.quadPole_eq | UVCatEarsPolePart.lean:68 | Linear in the coefficients
+R.15a.3.E.h2y18h | DISFact.CauchyHolder.quadLim | UVCatEarsPolePart.lean:81 | Limit value of the one-pole integral
+R.15a.3.E.h2y18i | DISFact.CauchyHolder.tendsto_quadPole | UVCatEarsPolePart.lean:86 | `η → 0⁺` with one pole
+R.15a.3.E.h2y18j | DISFact.CauchyHolder.poleConst | UVCatEarsPolePart.lean:103 | Constant of the estimates h2y18k
+R.15a.3.E.h2y18k | DISFact.CauchyHolder.norm_quadPole_sub_le | UVCatEarsPolePart.lean:109 | Dependence on the pole and on the coefficients, uniform in `η > 0`
+R.15a.3.E.h2y18l | DISFact.CauchyHolder.integral_two_poles | UVCatEarsPolePart.lean:151 | Two poles `a ≠ b` (partial fractions, `r = 0` in B103)
+R.15a.3.E.h2y18m | DISFact.CauchyHolder.tendsto_two_poles | UVCatEarsPolePart.lean:180 | `η → 0⁺` with two poles on the same side, `a ≠ b`
+R.15a.3.E.h2o1 | DISFact.GE.lfMom_eq_sum | UVCatEarsRelabel.lean:26 | The light-front line momentum is affine in the loop variables (any number of...
+R.15a.3.E.h2o2 | DISFact.GE.integral_eq_of_lfMom_eq_equiv | UVCatEarsRelabel.lean:37 | Change of loop variables matching cut momenta (multi-loop form of [R.15a.3.p2...
+R.15a.3.E.h2o3 | DISFact.GE.matMap | UVCatEarsRelabel.lean:53 | Matrix map on a product of copies of a vector space
+R.15a.3.E.h2o3 | DISFact.GE.matMap_apply | UVCatEarsRelabel.lean:59 | Unfolding of [matMap]
+R.15a.3.E.h2o3 | DISFact.GE.matMap_mul | UVCatEarsRelabel.lean:63 | [matMap] is multiplicative
+R.15a.3.E.h2o3 | DISFact.GE.matMap_one | UVCatEarsRelabel.lean:70 | [matMap] of the identity matrix
+R.15a.3.E.h2o4 | DISFact.GE.det_matMap | UVCatEarsRelabel.lean:75 | Determinant of [matMap]
+R.15a.3.E.h2o5 | DISFact.GE.measurePreserving_matMap_add | UVCatEarsRelabel.lean:95 | Unimodular affine maps preserve volume (step S3(a) of B67)
+R.15a.3.E.h2o6 | DISFact.GE.matMapAddEquiv | UVCatEarsRelabel.lean:108 | The affine map `ℓ ↦ A·ℓ + w` as a measurable equivalence (`B * A = 1`)
+R.15a.3.E.h2o7 | DISFact.GE.integral_eq_of_lfMom_eq_unimodular | UVCatEarsRelabel.lean:128 | Change of loop variables between two routings, unimodular case (S3(b) of B67)
+R.15a.3.E.h2p14g | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftCut_unrelabel | UVCatEarsRelabelCut.lean:23 | `hpre` for `catEarsCtQuarkLeftCut` at `f ≠ g`
+R.15a.3.E.h2p14g | DISFact.CtGraphs.relabelPre_catEarsCtQuarkLeftCut | UVCatEarsRelabelCut.lean:74 | `RelabelPre` for `catEarsCtQuarkLeftCut` at `f ≠ g` (the `hpre` input of [R.1...
+R.15a.3.E.h2p14h | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'Cut_unrelabel | UVCatEarsRelabelCut.lean:82 | `hpre` for `catEarsCtQuarkLeft'Cut` at `f ≠ g`
+R.15a.3.E.h2p14h | DISFact.CtGraphs.relabelPre_catEarsCtQuarkLeft'Cut | UVCatEarsRelabelCut.lean:133 | `RelabelPre` for `catEarsCtQuarkLeft'Cut` at `f ≠ g` (the `hpre` input of [R....
+R.15a.3.E.h2p14i | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightCut_unrelabel | UVCatEarsRelabelCut.lean:141 | `hpre` for `catEarsCtQuarkRightCut` at `f ≠ g`
+R.15a.3.E.h2p14i | DISFact.CtGraphs.relabelPre_catEarsCtQuarkRightCut | UVCatEarsRelabelCut.lean:192 | `RelabelPre` for `catEarsCtQuarkRightCut` at `f ≠ g` (the `hpre` input of [R....
+R.15a.3.E.h2p14j | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'Cut_unrelabel | UVCatEarsRelabelCut.lean:200 | `hpre` for `catEarsCtQuarkRight'Cut` at `f ≠ g`
+R.15a.3.E.h2p14j | DISFact.CtGraphs.relabelPre_catEarsCtQuarkRight'Cut | UVCatEarsRelabelCut.lean:251 | `RelabelPre` for `catEarsCtQuarkRight'Cut` at `f ≠ g` (the `hpre` input of [R...
+R.15a.3.E.h2p14a | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentLeftFG_unrelabel | UVCatEarsRelabelFG.lean:24 | `hpre` for `catEarsCtCurrentLeftFG`
+R.15a.3.E.h2p14b | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentRightFG_unrelabel | UVCatEarsRelabelFG.lean:75 | `hpre` for `catEarsCtCurrentRightFG`
+R.15a.3.E.h2p14c | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeftFG_unrelabel | UVCatEarsRelabelFG.lean:126 | `hpre` for `catEarsCtQuarkLeftFG`
+R.15a.3.E.h2p14d | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkLeft'FG_unrelabel | UVCatEarsRelabelFG.lean:177 | `hpre` for `catEarsCtQuarkLeft'FG`
+R.15a.3.E.h2p14e | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRightFG_unrelabel | UVCatEarsRelabelFG.lean:228 | `hpre` for `catEarsCtQuarkRightFG`
+R.15a.3.E.h2p14f | DISFact.CtGraphs.preIntegrandD_catEarsCtQuarkRight'FG_unrelabel | UVCatEarsRelabelFG.lean:279 | `hpre` for `catEarsCtQuarkRight'FG`
+R.15a.3.E.h2p1 | DISFact.GE.chainMatMD_eq_of_noGluon | UVCatEarsRelabelPre.lean:21 | Without gluon half-edges the several-chain matrix [GE.E24q] has no gluon sect...
+R.15a.3.E.h2p2 | DISFact.GE.chainMatMD_base_unrelabel_of_noGluon | UVCatEarsRelabelPre.lean:31 | Without gluon half-edges, the several-chain matrix [GE.E24q] of a relabelled...
+R.15a.3.E.h2p3 | DISFact.GE.chainEntryD_unrelabel | UVCatEarsRelabelPre.lean:47 | The chain entry [GE.E24r] at the transported assignment along a transported c...
+R.15a.3.E.h2p4 | DISFact.GE.photonCount_unrelabel | UVCatEarsRelabelPre.lean:65 | The photon count [GE.E24s] of a transported chain is unchanged
+R.15a.3.E.h2p5b | DISFact.GE.perm_any_eq | UVCatEarsRelabelPre.lean:81 | `List.any` is invariant under permutation
+R.15a.3.E.h2p5a | DISFact.GE.multiChainAmpD_congr | UVCatEarsRelabelPre.lean:89 | Congruence for the several-chain amplitude [GE.E24t]
+R.15a.3.E.h2p5 | DISFact.GE.multiChainAmpD_base_unrelabel_of_noGluon | UVCatEarsRelabelPre.lean:105 | Without gluon half-edges, the several-chain amplitude [GE.E24t] of a relabell...
+R.15a.3.E.h2p6 | DISFact.GE.preIntegrandD_unrelabel_multiChain | UVCatEarsRelabelPre.lean:133 | The pre-integrand [GE.E26] of a relabelled base term with several open chains...
+R.15a.3.E.h2p7 | DISFact.GE.openChain_eq_none_of_legs | UVCatEarsRelabelPre.lean:180 | No single open chain [GE.E24] when the target does not have exactly two quark...
+R.15a.3.E.h2p8 | DISFact.GE.openChain_relabel_eq_none_of_legs | UVCatEarsRelabelPre.lean:196 | [R.15a.3.E.h2p7] in every labelling
+R.15a.3.E.h2p9a | DISFact.GE.findField_unrelabel_of_le | UVCatEarsRelabelPre.lean:213 | `findField` at a relabelled vertex with at most one half-edge of the species...
+R.15a.3.E.h2p9b | DISFact.GE.nextQuark_unrelabel_of_nt | UVCatEarsRelabelPre.lean:238 | The next quark line transports when the quark slots are unique at the non-tar...
+R.15a.3.E.h2p9c | DISFact.GE.walkQuark_unrelabel_of_nt | UVCatEarsRelabelPre.lean:254 | [R.15a.3.E.h2p9b] along the walk [GE.E12a]
+R.15a.3.E.h2y13aa | DISFact.GE.all_innerGluonReps_iff | UVCatEarsRelabelPre.lean:269 | A condition symmetric under `pair` holds on the representatives [GE.E24o] of...
+R.15a.3.E.h2y13aa | DISFact.GE.openChains_unrelabel_of_gluonPair | UVCatEarsRelabelPre.lean:293 | [R.15a.3.E.h2p9] with gluons
+R.15a.3.E.h2p9 | DISFact.GE.openChains_unrelabel | UVCatEarsRelabelPre.lean:474 | Without gluon half-edges and with at most one quark slot of each flavour at e...
+R.15a.3.E.h2p10 | DISFact.GE.targetFactorEdges_relabel_ge_three | UVCatEarsRelabelPre.lean:487 | [GE.E11] after B88 (A′)
+R.15a.3.E.h2p11 | DISFact.GE.targetFactorOn_base_unrelabel_map | UVCatEarsRelabelPre.lean:528 | The target amplitude [GE.E11] of a relabelled base term on the image of an or...
+R.15a.3.E.h2p12 | DISFact.GE.targetFactor_unrelabel_of_keys | UVCatEarsRelabelPre.lean:587 | The `htgt` input of [R.15a.3.E.h2p6] for a target with at least three legs an...
+R.15a.3.E.h2p13 | DISFact.GE.preIntegrandD_unrelabel_of_slots | UVCatEarsRelabelPre.lean:605 | `hpre` from slot facts
+R.15a.3.E.h2y0 | DISFact.CatEarsSigmaCont.sigmaCont | UVCatEarsSigmaCont.lean:27 | `σ`-continuation `𝒞_ε[G] = G 0 − ε ∫₀¹ σ^{−1−ε} (G σ − G 0) dσ` of the `S^{d−...
+R.15a.3.E.h2y0a | DISFact.CatEarsSigmaCont.cpow_mul_pow_succ | UVCatEarsSigmaCont.lean:31 | On `σ ≠ 0`, `σ^{−1−ε} σ^{k+1} = σ^{k−ε}`
+R.15a.3.E.h2y0b | DISFact.CatEarsSigmaCont.intervalIntegrable_monomial | UVCatEarsSigmaCont.lean:40 | `σ ↦ σ^{−1−ε} σ^{k+1}` is integrable on `[0, 1]` for `Re ε < 1`
+R.15a.3.E.h2y0c | DISFact.CatEarsSigmaCont.integral_monomial | UVCatEarsSigmaCont.lean:55 | `∫₀¹ σ^{−1−ε} σ^{k+1} dσ = 1/(k+1−ε)` for `Re ε < 1`
+R.15a.3.E.h2y1 | DISFact.CatEarsSigmaCont.sigmaCont_poly | UVCatEarsSigmaCont.lean:82 | `𝒞_ε` of a polynomial in `σ` (N1a)
+R.15a.3.E.h2y2 | DISFact.CatEarsSigmaCont.sepFactor | UVCatEarsSigmaCont.lean:111 | Separable `ε`-factors of N1a
+R.15a.3.E.h2y2a | DISFact.CatEarsSigmaCont.sepFactor_succ | UVCatEarsSigmaCont.lean:115 | `f (k+1) = −ε/(k+1−ε)` ([R.15a.3.E.h2y2])
+R.15a.3.E.h2y3 | DISFact.CatEarsSigmaCont.differentiableAt_sepFactor | UVCatEarsSigmaCont.lean:121 | Each [R.15a.3.E.h2y2] factor is complex differentiable at `0`
+R.15a.3.E.h2y4 | DISFact.CatEarsSigmaCont.sigmaCont_poly_eq_sum_sepFactor | UVCatEarsSigmaCont.lean:139 | N1d
+R.15a.3.E.h2y5 | DISFact.CatEarsSigmaCont.tendsto_sigmaCont | UVCatEarsSigmaCont.lean:173 | N1b, limits through `𝒞_ε`
+R.15a.3.E.h2y6 | DISFact.CatEarsSigmaCont.mul_sub_sigmaCont | UVCatEarsSigmaCont.lean:208 | Linearity of `𝒞_ε`
+R.15a.3.E.h2y7 | DISFact.CatEarsSigmaCont.uvLogCoeff_sigmaCont | UVCatEarsSigmaCont.lean:224 | N1b, `uvLogCoeff` through `𝒞_ε`
+R.15a.3.E.h2y9 | DISFact.CatEarsSigmaCont.uvBarInput_eq_limUnder_sigmaCont | UVCatEarsSigmaCont.lean:245 | [GE.E30a] is the `η → 0⁺` limit of `𝒞_ε` of the shell average [GE.E30c]
+R.15a.3.E.h2y10 | DISFact.CatEarsSigmaCont.uvBarInput_eq_sigmaCont | UVCatEarsSigmaCont.lean:252 | N1b for `η → 0⁺`
+R.15a.3.E.h2y8 | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly | UVCatEarsSigmaCont.lean:274 | S5 interface at N1 ([R.15a.3.E.h2k1] with N1d)
+R.15a.3.E.h2y11a | DISFact.CatEarsSigmaCont.intervalIntegrable_of_bound | UVCatEarsSigmaCont.lean:297 | Integrability of the `𝒞_ε` integrand from the domination `‖G σ − G 0‖ ≤ C σ`...
+R.15a.3.E.h2y11 | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont | UVCatEarsSigmaCont.lean:326 | N1b assembled (`uvLogCoeff ∘ lim_η ∘ 𝒞_ε`)
+R.15a.3.E.h2y12a | DISFact.CatEarsSigmaCont.norm_div_ofReal_of_pos | UVCatEarsSigmaCont.lean:366 | `‖c / x‖ = ‖c‖ / x` for real `x > 0`
+R.15a.3.E.h2y12b | DISFact.CatEarsSigmaCont.tendsto_zero_of_norm_le_div | UVCatEarsSigmaCont.lean:370 | `‖f x‖ ≤ K / x` eventually gives `f → 0` at `∞`
+R.15a.3.E.h2y12c | DISFact.CatEarsSigmaCont.mul_sub_eq_add_mul_rem | UVCatEarsSigmaCont.lean:375 | `x (a − b) − x (c − d) = (e − f) + x ((a − b − e/x) − (c − d − f/x))`
+R.15a.3.E.h2y12 | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont_of_expansion | UVCatEarsSigmaCont.lean:385 | N1c-tt interface (expansion with remainder)
+R.15a.3.E.h2y8c | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_sep | UVCatEarsSigmaCont.lean:505 | S5 interface at N1 with general `ε`-dependent coefficients (the `d = 4 − 2ε`...
+R.15a.3.E.h2y8b | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_eps | UVCatEarsSigmaCont.lean:536 | S5 interface at N1 with coefficients polynomial in `ε`
+R.15a.3.E.h2y14 | DISFact.CatEarsSigmaCont.norm_cpow_mul_le_of_le_rpow | UVCatEarsSigmaContRpow.lean:17 | `‖w‖ ≤ C σ^β` gives `‖σ^{−1−ε} w‖ ≤ C σ^{β−1−Re ε}` for `σ > 0`
+R.15a.3.E.h2y14a | DISFact.CatEarsSigmaCont.tendsto_sigmaCont_rpow | UVCatEarsSigmaContRpow.lean:32 | [R.15a.3.E.h2y5] with a weaker exponent
+R.15a.3.E.h2y14b | DISFact.CatEarsSigmaCont.uvBarInput_eq_sigmaCont_rpow | UVCatEarsSigmaContRpow.lean:57 | [R.15a.3.E.h2y10] with a weaker exponent (`C σ^β`, `Re ε < β`; the form that...
+R.15a.3.E.h2y14c | DISFact.CatEarsSigmaCont.intervalIntegrable_of_bound_rpow | UVCatEarsSigmaContRpow.lean:76 | [R.15a.3.E.h2y11a] with a weaker exponent
+R.15a.3.E.h2y14d | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont_rpow | UVCatEarsSigmaContRpow.lean:91 | [R.15a.3.E.h2y11] with a weaker exponent (`C σ^β`, `Re ε < β`)
+R.15a.3.E.h2y14e | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont_of_expansion_rpow | UVCatEarsSigmaContRpow.lean:132 | [R.15a.3.E.h2y12] with a weaker exponent
+R.15a.3.E.h2y14f | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_sep_lt | UVCatEarsSigmaContRpow.lean:250 | [R.15a.3.E.h2y8c] on a smaller disc
+R.15a.3.E.h2y14g | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_split_lt | UVCatEarsSigmaContRpow.lean:281 | [R.15a.3.E.h2y13ai] on a smaller disc (`‖ε‖ < β`, `β ∈ (0, 1]`)
+R.15a.3.E.h2k2a | DISFact.Chain.cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:28 | CDR [N.U11] at `d` is CDR at `d = 3` with the `l_T²` part rescaled by `(d − 2...
+R.15a.3.E.h2k2a | DISFact.Chain.mapM_cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:41 | The same for a list of terms (`List.mapM`)
+R.15a.3.E.h2k2b | DISFact.Chain.elimNP_mul | UVCatEarsSplitR0.lean:51 | Elimination [N.U8] with polynomial coefficients is linear in the coefficient
+R.15a.3.E.h2k2b | DISFact.Chain.flatMap_elimN_scale | UVCatEarsSplitR0.lean:69 | Elimination at `d` of a list rescaled by `k`
+R.15a.3.E.h2k2b | DISFact.Chain.flatMap_elimN_eval | UVCatEarsSplitR0.lean:82 | Elimination at `d` of a `d`-free list
+R.15a.3.E.h2k2c | DISFact.Chain.uncrossSplit_eq_of_three | UVCatEarsSplitR0.lean:92 | Output of the `r = 0` pipeline [N.U12] in terms of `d = 3`
+R.15a.3.E.h2k2c | DISFact.Chain.splitLT_length | UVCatEarsSplitR0.lean:122 | `splitLT` removes exactly one atom
+R.15a.3.E.h2k2c | DISFact.Chain.cdrTerm_length | UVCatEarsSplitR0.lean:135 | CDR [N.U11] keeps the length of every term
+R.15a.3.E.h2k2c | DISFact.Chain.mem_of_mapM_cdrTerm | UVCatEarsSplitR0.lean:158 | Every part of a successful `List.mapM` of CDR comes from a term
+R.15a.3.E.h2k2c | DISFact.Chain.labelFree_of_shape | UVCatEarsSplitR0.lean:179 | Label-freeness transfers between lists with the same atoms
+R.15a.3.E.h2k2d | DISFact.GE.flatMatD_eq_sep_r0 | UVCatEarsSplitR0.lean:194 | The `r = 0` flat-line reduction is separable in `d`
+R.15a.3.E.h2k2e | DISFact.GE.chainMatTD_eq_sep_r0 | UVCatEarsSplitR0.lean:264 | The `r = 0` chain matrix [GE.E24l] is separable in `d`
+R.15a.3.E.h2k2e | DISFact.GE.chainCoeffR0 | UVCatEarsSplitR0.lean:291 | Coefficient matrices of [R.15a.3.E.h2k2e] (a choice)
+R.15a.3.E.h2k2e | DISFact.GE.chainMatTD_eq_chainCoeffR0 | UVCatEarsSplitR0.lean:297 | The defining property of `chainCoeffR0`
+R.15a.3.E.h2k2f | DISFact.GE.splitCoeffR0 | UVCatEarsSplitR0.lean:308 | Coefficients of the `r = 0` `ε`-split , index `j = (b, p, k)`
+R.15a.3.E.h2k2f | DISFact.GE.differentiableAt_splitCoeffR0 | UVCatEarsSplitR0.lean:313 | The coefficients [R.15a.3.E.h2k2f] are complex differentiable at `ε = 0` (pol...
+R.15a.3.E.h2k2f | DISFact.GE.splitPieceR0 | UVCatEarsSplitR0.lean:326 | Pieces of the `r = 0` `ε`-split of [GE.E26]
+R.15a.3.E.h2k2g | DISFact.GE.preIntegrandD_eq_split_r0 | UVCatEarsSplitR0.lean:348 | The `r = 0` pre-integrand of a single-chain term is a finite `ε`-split
+R.15a.3.E.h2k2h | DISFact.limUnder_sum_mul_of_tendsto | UVCatEarsSplitR0.lean:388 | A limit of a finite combination (used for the `i0 → 0⁺` limit of [GE.E30a], t...
+R.15a.3.E.h2k2h | DISFact.uvLogCoeff_eq_sum_of_tendsto | UVCatEarsSplitR0.lean:395 | The `t⁻¹` coefficient [G.35s.d6] of a finite combination
+R.15a.3.E.h2y13a | DISFact.Chain.cdrTermEps_eq_map_five | UVCatEarsSplitR2.lean:30 | Extra-dimension CDR [N.E1] at `d` is CDR at `d = 5` with the `l_ε²` part resc...
+R.15a.3.E.h2y13a | DISFact.Chain.mapM_cdrTermEps_eq_map_five | UVCatEarsSplitR2.lean:43 | The same for a list of terms (`List.mapM`)
+R.15a.3.E.h2y13b | DISFact.Chain.uncrossSplitEps_eq_of_five | UVCatEarsSplitR2.lean:57 | Output of the `r = 2` pipeline [N.E2] in terms of `d = 5`
+R.15a.3.E.h2y13c | DISFact.Chain.cdrTermEps_length | UVCatEarsSplitR2.lean:87 | Extra-dimension CDR [N.E1] keeps the length of every term
+R.15a.3.E.h2y13c | DISFact.Chain.mem_of_mapM_some | UVCatEarsSplitR2.lean:111 | Every part of a successful `List.mapM` comes from a term
+R.15a.3.E.h2y13d | DISFact.GE.flatMatD_eq_sep_r2 | UVCatEarsSplitR2.lean:138 | The `r = 2` flat-line reduction is separable in `d`
+R.15a.3.E.h2y13e | DISFact.GE.chainMatTD_eq_sep_r2 | UVCatEarsSplitR2.lean:208 | The `r = 2` chain matrix [GE.E24l] is separable in `d`
+R.15a.3.E.h2y13e | DISFact.GE.chainCoeffR2 | UVCatEarsSplitR2.lean:235 | Coefficient matrices of [R.15a.3.E.h2y13e] (a choice)
+R.15a.3.E.h2y13e | DISFact.GE.chainMatTD_eq_chainCoeffR2 | UVCatEarsSplitR2.lean:241 | The defining property of `chainCoeffR2`
+R.15a.3.E.h2y13f | DISFact.GE.splitCoeffR2 | UVCatEarsSplitR2.lean:252 | Coefficients of the `r = 2` `ε`-split , index `j = (b, p, k)`
+R.15a.3.E.h2y13f | DISFact.GE.splitPieceR2 | UVCatEarsSplitR2.lean:257 | Pieces of the `r = 2` `ε`-split of [GE.E26]
+R.15a.3.E.h2y13g | DISFact.GE.preIntegrandD_eq_split_r2 | UVCatEarsSplitR2.lean:279 | The `r = 2` pre-integrand of a single-chain term is a finite `ε`-split
+R.15a.3.E.h2y13h | DISFact.GE.differentiableAt_splitCoeffR2_false | UVCatEarsSplitR2.lean:312 | The degree-`0` coefficients of the `r = 2` split are complex differentiable a...
+R.15a.3.E.h2y13h | DISFact.GE.mul_splitCoeffR2_true | UVCatEarsSplitR2.lean:321 | The `l_ε²` coefficients of the `r = 2` split times `ε`
+R.15a.3.E.h2y13i | DISFact.Chain.le_foldr_max | UVCatEarsSplitR2Four.lean:23 | Every element of a list of naturals is at most its `foldr max 0`
+R.15a.3.E.h2y13i | DISFact.Chain.labelCount_freshLabel | UVCatEarsSplitR2Four.lean:31 | The fresh label of [N.E1] does not occur in the word
+R.15a.3.E.h2y13i | DISFact.Chain.semF_add | UVCatEarsSplitR2Four.lean:43 | [N.U9] is additive in the integrand
+R.15a.3.E.h2y13i | DISFact.Chain.semF_eq_zero | UVCatEarsSplitR2Four.lean:50 | [N.U9] of a vanishing integrand is `0`
+R.15a.3.E.h2y13i | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four | UVCatEarsSplitR2Four.lean:59 | The `l_ε²` part of [N.E1] vanishes at `d = 4` (word level)
+R.15a.3.E.h2y13o | DISFact.GE.flatMatD_eq_poly_r2_of_paired | UVCatEarsSplitR2Label.lean:40 | [R.15a.3.E.h2y13l] with the pairing alone (the length condition by [R.15a.3.E...
+R.15a.3.E.h2y13o | DISFact.GE.mdLine | UVCatEarsSplitR2Label.lean:65 | The flat line of [GE.E24q] for one gluon choice `ch`
+R.15a.3.E.h2y13o | DISFact.GE.chainMatMD_eq_poly_r2 | UVCatEarsSplitR2Label.lean:77 | The `r = 2` chain matrix of one of several chains [GE.E24q] is polynomial in...
+R.15a.3.E.h2y13p | DISFact.GE.NoLab | UVCatEarsSplitR2Label.lean:97 | A flat line all of whose words carry no Lorentz label
+R.15a.3.E.h2y13p | DISFact.GE.noLab_fone | UVCatEarsSplitR2Label.lean:100 | `fone`, `fsmul`, `fmul` preserve [R.15a.3.E.h2y13p] `NoLab`
+R.15a.3.E.h2y13p | DISFact.GE.noLab_fsmul | UVCatEarsSplitR2Label.lean:104 | 
+R.15a.3.E.h2y13p | DISFact.GE.noLab_fmul | UVCatEarsSplitR2Label.lean:111 | 
+R.15a.3.E.h2y13p | DISFact.GE.noLab_matLine | UVCatEarsSplitR2Label.lean:122 | Matrix lines [GE.E20c] and momentum lines carry no label (any `dir`)
+R.15a.3.E.h2y13p | DISFact.GE.noLab_momLine | UVCatEarsSplitR2Label.lean:133 | 
+R.15a.3.E.h2y13p | DISFact.GE.noLab_quarkLineD | UVCatEarsSplitR2Label.lean:141 | Quark lines carry no Lorentz label at any hard split (generalizes the label p...
+R.15a.3.E.h2y13p | DISFact.GE.GEnd.labCount | UVCatEarsSplitR2Label.lean:154 | Label count of a gluon end at a non-eikonal partner
+R.15a.3.E.h2y13p | DISFact.GE.gluonTermsD_ends | UVCatEarsSplitR2Label.lean:160 | Both ends of a gluon term [GE.E23a] are of the same kind (any `H`)
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_fmul | UVCatEarsSplitR2Label.lean:184 | Label counts add along `fmul` on words with nonzero coefficient
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_of_noLab | UVCatEarsSplitR2Label.lean:197 | [R.15a.3.E.h2y13p] `NoLab` as a count statement
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_photonSubst | UVCatEarsSplitR2Label.lean:202 | `photonSubst n ρ` removes the label `n` and keeps the others
+R.15a.3.E.h2y13p | DISFact.GE.GEnd.atoms | UVCatEarsSplitR2Label.lean:222 | The atoms of a gluon end at a vertex line with representative label `r` (non-...
+R.15a.3.E.h2y13p | DISFact.GE.photonAtoms | UVCatEarsSplitR2Label.lean:227 | The atoms of a photon vertex line [GE.E24c] with label `n`
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_endAtoms | UVCatEarsSplitR2Label.lean:233 | Label counts of a gluon end at a vertex line
+R.15a.3.E.h2y13p | DISFact.GE.labelCount_photonAtoms | UVCatEarsSplitR2Label.lean:250 | Label counts of a photon vertex line
+R.15a.3.E.h2y13q | DISFact.GE.n1L_gluonReps | UVCatEarsSplitR2Label.lean:276 | `catEarsVertexLeftFG` has no target gluon line, its chain `[0, 8, 4, 11]` own...
+R.15a.3.E.h2y13q | DISFact.GE.n1L_vertexLines | UVCatEarsSplitR2Label.lean:295 | The vertex lines of the chain `[0, 8, 4, 11]` for the gluon choice `(10, (c₀,...
+R.15a.3.E.h2y13q | DISFact.GE.n1L_vertexLine2 | UVCatEarsSplitR2Label.lean:309 | The vertex line of the chain `[2, 6]` (right current `2`)
+R.15a.3.E.h2y13r | DISFact.GE.n1L_chainLine_labelCount | UVCatEarsSplitR2Label.lean:318 | Label counts on the N1 chain `[0, 8, 4, 11]` (any term, any hard split)
+R.15a.3.E.h2y13r | DISFact.GE.n1L_chainLine2_labelCount | UVCatEarsSplitR2Label.lean:369 | Label counts on the N1 chain `[2, 6]`
+R.15a.3.E.h2y13s | DISFact.GE.mem_sections_singleton_map | UVCatEarsSplitR2Label.lean:397 | The sections of a single list of gluon terms of one line
+R.15a.3.E.h2y13s | DISFact.GE.paired_of_count | UVCatEarsSplitR2Label.lean:407 | A word whose only label `r` occurs `2l` times, `l ≤ 1`, is paired
+R.15a.3.E.h2y13s | DISFact.GE.GEnd.labCount_le_one | UVCatEarsSplitR2Label.lean:415 | 
+R.15a.3.E.h2y13s | DISFact.GE.n1L_mdLine_paired | UVCatEarsSplitR2Label.lean:423 | Label pairing on the N1 chains (the hypothesis of [R.15a.3.E.h2y13o])
+R.15a.3.E.h2y13s | DISFact.GE.n1L_chainMatMD_eq_poly_r2 | UVCatEarsSplitR2Label.lean:465 | The N1 chain matrices are polynomial in `d` off `d = 4` ([R.15a.3.E.h2y13o] w...
+R.15a.3.E.h2y13t | DISFact.GE.n1R_gluonReps | UVCatEarsSplitR2Label.lean:481 | `catEarsVertexRightFG` has no target gluon line, its chain `[2, 8, 6, 11]` ow...
+R.15a.3.E.h2y13t | DISFact.GE.n1R_vertexLines | UVCatEarsSplitR2Label.lean:500 | The vertex lines of the chain `[2, 8, 6, 11]` for the gluon choice `(10, (c₀,...
+R.15a.3.E.h2y13t | DISFact.GE.n1R_vertexLine2 | UVCatEarsSplitR2Label.lean:514 | The vertex line of the chain `[0, 4]` (left current `1`)
+R.15a.3.E.h2y13t | DISFact.GE.n1R_chainLine_labelCount | UVCatEarsSplitR2Label.lean:523 | Label counts on the N1 chain `[2, 8, 6, 11]` (any term, any hard split)
+R.15a.3.E.h2y13t | DISFact.GE.n1R_chainLine2_labelCount | UVCatEarsSplitR2Label.lean:574 | Label counts on the N1 chain `[0, 4]`
+R.15a.3.E.h2y13t | DISFact.GE.n1R_mdLine_paired | UVCatEarsSplitR2Label.lean:606 | Label pairing on the N1 chains (the hypothesis of [R.15a.3.E.h2y13o])
+R.15a.3.E.h2y13t | DISFact.GE.n1R_chainMatMD_eq_poly_r2 | UVCatEarsSplitR2Label.lean:648 | The N1 chain matrices are polynomial in `d` off `d = 4` ([R.15a.3.E.h2y13o] w...
+R.15a.3.E.h2y13u | DISFact.GE.n1L_openChains | UVCatEarsSplitR2Label.lean:663 | The open chains [GE.E24n] of a base term on `catEarsVertexLeftFG` are `[0, 8,...
+R.15a.3.E.h2y13u | DISFact.GE.n1R_openChains | UVCatEarsSplitR2Label.lean:678 | The open chains [GE.E24n] of a base term on `catEarsVertexRightFG` are `[0, 4...
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn | UVCatEarsSplitR2MC.lean:28 | `f` agrees with a polynomial on `S`
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn.const | UVCatEarsSplitR2MC.lean:35 | 
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn.mul | UVCatEarsSplitR2MC.lean:38 | 
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn.sum | UVCatEarsSplitR2MC.lean:45 | 
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn.list_prod | UVCatEarsSplitR2MC.lean:52 | 
+R.15a.3.E.h2y13v | DISFact.GE.polyOn_entry | UVCatEarsSplitR2MC.lean:65 | An entry of a matrix polynomial in `d` on `S` is polynomial on `S`
+R.15a.3.E.h2y13v | DISFact.GE.polyOn_chainEntryD | UVCatEarsSplitR2MC.lean:75 | The chain entry [GE.E24r] of a matrix polynomial in `d` on `S`
+R.15a.3.E.h2y13w | DISFact.GE.flatMatD_eq_poly_r2_lsq | UVCatEarsSplitR2MC.lean:90 | The `r = 2` flat-line reduction, polynomial off `d = 4` or at `l_reg² = 0`
+R.15a.3.E.h2y13w | DISFact.GE.chainMatMD_eq_poly_r2_lsq | UVCatEarsSplitR2MC.lean:117 | [R.15a.3.E.h2y13o] for `chainMatMD`, off `d = 4` or at `l_reg² = 0`
+R.15a.3.E.h2y13x | DISFact.GE.preIntegrandMCD_eq_poly_r2 | UVCatEarsSplitR2MC.lean:144 | The several-chain `r = 2` pre-integrand is polynomial in `d` (off `d = 4`, or...
+R.15a.3.E.h2y13y | DISFact.GE.preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:194 | The several-chain `r = 2` pre-integrand is a finite `ε`-split without `(d − 4...
+R.15a.3.E.h2y13z | DISFact.GE.n1L_preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:229 | N1 on `catEarsVertexLeftFG`
+R.15a.3.E.h2y13z | DISFact.GE.n1R_preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:251 | N1 on `catEarsVertexRightFG` (as `n1L_preIntegrandMCD_eq_split_r2`; chains `[...
+R.15a.3.E.h2y13ap | DISFact.Chain.Atom.mapV | UVCatEarsSplitR2Meas.lean:28 | Map of the slashed vector of an atom
+R.15a.3.E.h2y13ap | DISFact.Chain.Atom.isLT_mapV | UVCatEarsSplitR2Meas.lean:36 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.Atom.hasLabel_mapV | UVCatEarsSplitR2Meas.lean:39 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.Atom.label?_mapV | UVCatEarsSplitR2Meas.lean:43 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.filterMap_label?_mapV | UVCatEarsSplitR2Meas.lean:46 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.ltCount_mapV | UVCatEarsSplitR2Meas.lean:52 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.labelFree_mapV | UVCatEarsSplitR2Meas.lean:58 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.splitAux_mapV | UVCatEarsSplitR2Meas.lean:64 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.splitLT_mapV | UVCatEarsSplitR2Meas.lean:76 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.splitPair_mapV | UVCatEarsSplitR2Meas.lean:88 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.splitLT2_mapV | UVCatEarsSplitR2Meas.lean:99 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.cpairRev_mapV | UVCatEarsSplitR2Meas.lean:110 | 
+R.15a.3.E.h2y13aq | DISFact.Chain.MTerm | UVCatEarsSplitR2Meas.lean:124 | A flat term whose coefficient and slashed vectors are measurable functions on...
+R.15a.3.E.h2y13aq | DISFact.Chain.atomsAt | UVCatEarsSplitR2Meas.lean:130 | Value at `x` of the atoms of a measurable term
+R.15a.3.E.h2y13aq | DISFact.Chain.MTerm.at | UVCatEarsSplitR2Meas.lean:135 | Value at `x` of a measurable term
+R.15a.3.E.h2y13aq | DISFact.Chain.MShape | UVCatEarsSplitR2Meas.lean:138 | A family of flat lines of constant shape with measurable entries
+R.15a.3.E.h2y13aq | DISFact.Chain.elimN_at | UVCatEarsSplitR2Meas.lean:142 | [N.U8] `elimN` maps a measurable term to finitely many
+R.15a.3.E.h2y13aq | DISFact.Chain.flatMap_elimN_at | UVCatEarsSplitR2Meas.lean:173 | [N.U8] on a list of measurable terms
+R.15a.3.E.h2y13aq | DISFact.Chain.cdrTermEps_at | UVCatEarsSplitR2Meas.lean:183 | [N.E1] `cdrTermEps` on a measurable term
+R.15a.3.E.h2y13aq | DISFact.Chain.mapM_cdrTermEps_at | UVCatEarsSplitR2Meas.lean:216 | [N.E1] on a list of measurable terms
+R.15a.3.E.h2y13aq | DISFact.Chain.uncrossSplitEps_at | UVCatEarsSplitR2Meas.lean:229 | [N.E2] on a list of measurable terms
+R.15a.3.E.h2y13ar | DISFact.Chain.measurable_γ_apply | UVCatEarsSplitR2Meas.lean:259 | Entries of `γ(v)` are measurable in `v`
+R.15a.3.E.h2y13ar | DISFact.Chain.measurable_prod_γ | UVCatEarsSplitR2Meas.lean:263 | 
+R.15a.3.E.h2y13ar | DISFact.Chain.measurable_toWord_eval | UVCatEarsSplitR2Meas.lean:278 | The value of label-free measurable terms is measurable
+R.15a.3.E.h2y13ar | DISFact.Chain.measurable_filter_ne_zero | UVCatEarsSplitR2Meas.lean:301 | Removing the zero terms keeps measurability
+R.15a.3.E.h2y13ar | DISFact.GE.measurable_flatMatD | UVCatEarsSplitR2Meas.lean:320 | The reduced flat line is measurable
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.const | UVCatEarsSplitR2Meas.lean:351 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.append | UVCatEarsSplitR2Meas.lean:362 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.fsmul | UVCatEarsSplitR2Meas.lean:369 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.fmul | UVCatEarsSplitR2Meas.lean:379 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.flatMap | UVCatEarsSplitR2Meas.lean:393 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.foldr_fmul | UVCatEarsSplitR2Meas.lean:400 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.ite | UVCatEarsSplitR2Meas.lean:406 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.photonSubst | UVCatEarsSplitR2Meas.lean:413 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC | UVCatEarsSplitR2Meas.lean:441 | A family of light-cone vectors with measurable components
+R.15a.3.E.h2y13as | DISFact.GE.MLC.const | UVCatEarsSplitR2Meas.lean:450 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.dot | UVCatEarsSplitR2Meas.lean:454 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.neg | UVCatEarsSplitR2Meas.lean:460 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.one_div_dot | UVCatEarsSplitR2Meas.lean:464 | Eikonal denominators
+R.15a.3.E.h2y13as | DISFact.GE.MLC.add_const | UVCatEarsSplitR2Meas.lean:470 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.zlin | UVCatEarsSplitR2Meas.lean:474 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.cvec | UVCatEarsSplitR2Meas.lean:481 | 
+R.15a.3.E.h2y13as | DISFact.GE.MSplit | UVCatEarsSplitR2Meas.lean:493 | Measurable family of hard splits for the term `t`
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.momLine | UVCatEarsSplitR2Meas.lean:513 | 
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.denom | UVCatEarsSplitR2Meas.lean:521 | 
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.quarkLineD | UVCatEarsSplitR2Meas.lean:529 | Quark lines [GE.E22]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.MEnd | UVCatEarsSplitR2Meas.lean:544 | A gluon end of constant kind with measurable entries
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.MGl | UVCatEarsSplitR2Meas.lean:549 | Measurable gluon numerator terms [GE.E23a]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.gluonTerms_aux | UVCatEarsSplitR2Meas.lean:553 | The case split of [GE.E23a] over abstract measurable entries
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.MEnd.lin | UVCatEarsSplitR2Meas.lean:594 | 
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.MEnd.vec | UVCatEarsSplitR2Meas.lean:598 | 
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.gluonTermsD | UVCatEarsSplitR2Meas.lean:602 | Gluon terms [GE.E23a]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.chAt | UVCatEarsSplitR2Meas.lean:625 | A gluon choice with measurable terms, at `x`
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.endAtoms | UVCatEarsSplitR2Meas.lean:629 | The atoms at a gluon end
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.vertexLineD | UVCatEarsSplitR2Meas.lean:638 | Vertices [GE.E24c]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.ctVertexLineD | UVCatEarsSplitR2Meas.lean:676 | Counterterm vertices [GE.E24i]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.chainLineD | UVCatEarsSplitR2Meas.lean:685 | The flat line [GE.E24d] of a chain
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.sections_map | UVCatEarsSplitR2Meas.lean:710 | Sections commute with maps
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_chainMatMD | UVCatEarsSplitR2Meas.lean:720 | The chain matrix [GE.E24q] is measurable , entry by entry, at every `d`
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_chainEntryD | UVCatEarsSplitR2Meas.lean:766 | The chain entries [GE.E24r] are measurable
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_prod_chainEntryD | UVCatEarsSplitR2Meas.lean:777 | Products over the chains are measurable
+R.15a.3.E.h2y13au | DISFact.GE.aestronglyMeasurable_mcdPart | UVCatEarsSplitR2Meas.lean:793 | The two parts [R.15a.3.E.h2y13am] are a.e
+R.15a.3.E.h2y13au | DISFact.GE.aestronglyMeasurable_mcdCoeff | UVCatEarsSplitR2Meas.lean:814 | The split coefficients [R.15a.3.E.h2y13am] are a.e
+R.15a.3.E.h2y13au | DISFact.GE.mSplit_base | UVCatEarsSplitR2Meas.lean:824 | The momenta of a base term are measurable when the loop momenta are
+R.15a.3.E.h2y13av | DISFact.GE.dot_add_lsq_eq | UVCatEarsSplitR2Meas.lean:845 | The denominators see `σ` only through the cross term
+R.15a.3.E.h2y13av | DISFact.GE.flatMatD_affine_lsq | UVCatEarsSplitR2Meas.lean:855 | The numerators see `l_reg²` linearly
+R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four_of | UVCatEarsSplitR2Poly.lean:23 | [R.15a.3.E.h2y13i] for any term
+R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_snd_parts_four | UVCatEarsSplitR2Poly.lean:43 | `∑ₛ Qₛ(4) γ(…) = 0` at word level
+R.15a.3.E.h2y13k | DISFact.Chain.list_sum_inv_sub_four_smul | UVCatEarsSplitR2Poly.lean:67 | Division by `d − 4` at matrix level
+R.15a.3.E.h2y13n | DISFact.Chain.sum_map_ite_eq_count | UVCatEarsSplitR2Poly.lean:88 | Summing an indicator over a list of naturals counts the occurrences
+R.15a.3.E.h2y13n | DISFact.Chain.sum_labelCount_add_ltCount_le | UVCatEarsSplitR2Poly.lean:99 | Distinct labels and `l̸_ε` atoms occupy distinct places of a word
+R.15a.3.E.h2y13n | DISFact.Chain.length_of_paired_lt_two | UVCatEarsSplitR2Poly.lean:124 | The length condition of [R.15a.3.E.h2y13i] follows from the pairing
+R.15a.3.E.h2y13l | DISFact.GE.flatMatD_eq_poly_r2 | UVCatEarsSplitR2Poly.lean:144 | The `r = 2` flat-line reduction is polynomial in `d` off `d = 4`
+R.15a.3.E.h2y13m | DISFact.GE.chainMatTD_eq_poly_r2 | UVCatEarsSplitR2Poly.lean:240 | The `r = 2` chain matrix [GE.E24l] is polynomial in `d` off `d = 4`
+R.15a.3.E.h2y13n | DISFact.GE.chainMatTD_eq_poly_r2_of_paired | UVCatEarsSplitR2Poly.lean:268 | [R.15a.3.E.h2y13m] with the pairing alone (the length condition by [R.15a.3.E...
+R.15a.3.E.h2y13ab | DISFact.GE.chainLineD_labelCount | UVCatEarsSplitR2Relabel.lean:28 | Label counts add along a chain [GE.E24f]
+R.15a.3.E.h2y13ac | DISFact.GE.isCur | UVCatEarsSplitR2Relabel.lean:60 | The half-edge sits at a current vertex
+R.15a.3.E.h2y13ac | DISFact.GE.OneGluon | UVCatEarsSplitR2Relabel.lean:65 | `g` is one end of the only gluon line of `Γ`, whose two ends sit at two diffe...
+R.15a.3.E.h2y13ac | DISFact.GE.ChainOK | UVCatEarsSplitR2Relabel.lean:75 | The vertices of the chain are currents or `qqg` vertices at an end of the glu...
+R.15a.3.E.h2y13ac | DISFact.GE.OneGluon.symm | UVCatEarsSplitR2Relabel.lean:87 | `OneGluon` does not depend on the chosen end
+R.15a.3.E.h2y13ac | DISFact.GE.ChainOK.symm | UVCatEarsSplitR2Relabel.lean:96 | `ChainOK` does not depend on the chosen end
+R.15a.3.E.h2y13ad | DISFact.GE.OneGluon.reps | UVCatEarsSplitR2Relabel.lean:107 | The gluon representatives [GE.E24o] when `g` is the smaller end
+R.15a.3.E.h2y13ae | DISFact.GE.vertexLines_current | UVCatEarsSplitR2Relabel.lean:138 | The vertex lines at a current vertex
+R.15a.3.E.h2y13ae | DISFact.GE.vertexLines_qqg | UVCatEarsSplitR2Relabel.lean:149 | The vertex lines at a `qqg` vertex with gluon half-edge `a` on the line of th...
+R.15a.3.E.h2y13af | DISFact.GE.sum_map_ite_countP | UVCatEarsSplitR2Relabel.lean:172 | Sum of a two-valued function along a list
+R.15a.3.E.h2y13af | DISFact.GE.ChainOK.vertex_labelCount | UVCatEarsSplitR2Relabel.lean:184 | Label counts at the vertices of a chain [R.15a.3.E.h2y13ac] for the gluon ter...
+R.15a.3.E.h2y13af | DISFact.GE.ChainOK.vertex_labelCount_cur | UVCatEarsSplitR2Relabel.lean:219 | Label counts at the vertices of a chain with currents only
+R.15a.3.E.h2y13af | DISFact.GE.ChainOK.line_labelCount | UVCatEarsSplitR2Relabel.lean:236 | Label counts of the chain line of a chain [R.15a.3.E.h2y13ac], `g` the smalle...
+R.15a.3.E.h2y13af | DISFact.GE.ChainOK.mdLine_paired | UVCatEarsSplitR2Relabel.lean:269 | Label pairing on any graph (graph-free form of [R.15a.3.E.h2y13s])
+R.15a.3.E.h2y13ag | DISFact.GE.OneGluon.relabel | UVCatEarsSplitR2Relabel.lean:302 | `OneGluon` transports along a relabelling
+R.15a.3.E.h2y13ag | DISFact.GE.ChainOK.relabel | UVCatEarsSplitR2Relabel.lean:316 | `ChainOK` transports along a relabelling, if the species slots off the target...
+R.15a.3.E.h2y13ag | DISFact.GE.preIntegrandMCD_relabel_eq_split_r2 | UVCatEarsSplitR2Relabel.lean:361 | The several-chain `r = 2` `ε`-split on a labelling
+R.15a.3.E.h2y13ah | DISFact.GE.n1L_facts | UVCatEarsSplitR2Relabel.lean:396 | The graph facts of [R.15a.3.E.h2y13ag] for `catEarsVertexLeftFG`
+R.15a.3.E.h2y13ah | DISFact.GE.n1L_chainOK | UVCatEarsSplitR2Relabel.lean:408 | The chains of `catEarsVertexLeftFG` are as in [R.15a.3.E.h2y13ac]
+R.15a.3.E.h2y13ah | DISFact.GE.n1R_facts | UVCatEarsSplitR2Relabel.lean:428 | The graph facts of [R.15a.3.E.h2y13ag] for `catEarsVertexRightFG`
+R.15a.3.E.h2y13ah | DISFact.GE.n1R_chainOK | UVCatEarsSplitR2Relabel.lean:441 | The chains of `catEarsVertexRightFG` are as in [R.15a.3.E.h2y13ac]
+R.15a.3.E.h2y13ah | DISFact.GE.n1L_preIntegrandD_relabel_eq_split_r2 | UVCatEarsSplitR2Relabel.lean:464 | N1 on every labelling of `catEarsVertexLeftFG`
+R.15a.3.E.h2y13ah | DISFact.GE.n1R_preIntegrandD_relabel_eq_split_r2 | UVCatEarsSplitR2Relabel.lean:483 | N1 on every labelling of `catEarsVertexRightFG` (as `n1L_preIntegrandD_relabe...
+R.15a.3.E.h2y13ai | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_split | UVCatEarsSplitR2Relabel.lean:512 | S5 interface at N1 with the split coefficients
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg | UVCatEarsSplitR2Unif.lean:26 | `f` agrees on `S` with a polynomial of degree at most `N`
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.mono | UVCatEarsSplitR2Unif.lean:34 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.const | UVCatEarsSplitR2Unif.lean:39 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.const_mul | UVCatEarsSplitR2Unif.lean:42 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.mul | UVCatEarsSplitR2Unif.lean:48 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.sum | UVCatEarsSplitR2Unif.lean:56 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.list_prod | UVCatEarsSplitR2Unif.lean:63 | Degrees add along a product over a list
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.of_polyOn | UVCatEarsSplitR2Unif.lean:74 | A degree bound off one point extends to any set on which the function is poly...
+R.15a.3.E.h2y13ak | DISFact.GE.nodeWeight | UVCatEarsSplitR2Unif.lean:90 | The weight of the node `d = i + 5` in the coefficient of `d^k`
+R.15a.3.E.h2y13ak | DISFact.GE.nodeCoeff | UVCatEarsSplitR2Unif.lean:94 | The coefficient of `d^k` read off the values of `f` at the nodes
+R.15a.3.E.h2y13ak | DISFact.GE.PolyOnDeg.eq_sum_nodeCoeff | UVCatEarsSplitR2Unif.lean:99 | A function that is polynomial of degree at most `N` on a set containing every...
+R.15a.3.E.h2y13ak | DISFact.GE.measurable_nodeCoeff | UVCatEarsSplitR2Unif.lean:125 | Measurability of the coefficients from that of the values at the nodes
+R.15a.3.E.h2y13ak | DISFact.GE.tendsto_nodeCoeff | UVCatEarsSplitR2Unif.lean:131 | Limits of the coefficients from those of the values at the nodes
+R.15a.3.E.h2y13ak | DISFact.GE.norm_nodeCoeff_sub_le | UVCatEarsSplitR2Unif.lean:137 | Bounds of the coefficients from those of the values at the nodes
+R.15a.3.E.h2y13al | DISFact.GE.polyOnDeg_flatMatD | UVCatEarsSplitR2Unif.lean:151 | [R.15a.3.E.h2y13w] with the degree bound of [R.15a.3.E.h2y13l]
+R.15a.3.E.h2y13al | DISFact.GE.len_mdLine | UVCatEarsSplitR2Unif.lean:186 | The words of the flat line [R.15a.3.E.h2y13o] of one of several chains have l...
+R.15a.3.E.h2y13al | DISFact.GE.polyOnDeg_chainEntryD | UVCatEarsSplitR2Unif.lean:229 | Chain entries [GE.E24r] of [GE.E24q] `chainMatMD` with label-paired words are...
+R.15a.3.E.h2y13am | DISFact.GE.mcdPart | UVCatEarsSplitR2Unif.lean:257 | The `−g` part (`b = false`) and the `P P` part (`b = true`) of [GE.E26b] `pre...
+R.15a.3.E.h2y13am | DISFact.GE.mcdCoeff | UVCatEarsSplitR2Unif.lean:275 | The explicit coefficients `cⱼ(H, η)`, `j = (b, k)`, of the N1 `ε`-split
+R.15a.3.E.h2y13am | DISFact.GE.preIntegrandMCD_eq_mcdPart | UVCatEarsSplitR2Unif.lean:286 | `preIntegrandMCD = −a(d) · (−g part) + b(d) · (P P part)` for every `d`, when...
+R.15a.3.E.h2y13am | DISFact.GE.polyOnDeg_mcdPart | UVCatEarsSplitR2Unif.lean:306 | Both parts are polynomial in `d` of degree at most `18 ∑ |hs|`, a bound free...
+R.15a.3.E.h2y13an | DISFact.GE.preIntegrandMCD_eq_split_unif | UVCatEarsSplitR2Unif.lean:337 | The uniform several-chain `ε`-split
+R.15a.3.E.h2y13ao | DISFact.GE.preIntegrandMCD_relabel_eq_split_unif | UVCatEarsSplitR2Unif.lean:374 | [R.15a.3.E.h2y13ag] in the uniform form [R.15a.3.E.h2y13an]
+R.15a.3.E.h2y13ao | DISFact.GE.n1L_preIntegrandD_relabel_eq_split_unif | UVCatEarsSplitR2Unif.lean:414 | N1 on every labelling of `catEarsVertexLeftFG`, uniform form
+R.15a.3.E.h2y13ao | DISFact.GE.n1R_preIntegrandD_relabel_eq_split_unif | UVCatEarsSplitR2Unif.lean:431 | N1 on every labelling of `catEarsVertexRightFG`, uniform form (as `n1L_preInt...
+R.15a.3.E.h2x5 | DISFact.CtGraphs.uvSubsOf_catEarsFG | UVCatEarsTreeBridge.lean:22 | No UV subgraph in the two-flavour cat's ears
+R.15a.3.E.h2x6 | DISFact.CtGraphs.preIntegrandD_four_catEarsFG | UVCatEarsTreeBridge.lean:40 | `hb` for the two-flavour cat's-ears tree cuts ([R.15c.1.h265])
+R.15a.3.E.h2x7g | DISFact.CtGraphs.termEvalDAt_catEarsFG_eq_termEvalPlusAt | UVCatEarsTreeBridge.lean:68 | The tree cuts at `ε = 0` in the variables `(ℓ⁺, ℓ_T)`
+R.15a.3.E.h2x7 | DISFact.CtGraphs.disIntegrand_catEarsFG_eq | UVCatEarsTreeBridge.lean:81 | The tree cut integrand
+R.15a.3.E.h2x8a | DISFact.CtGraphs.catEarsFGCut1 | UVCatEarsTreeBridge.lean:103 | Tree cut 1 of the two-flavour cat's ears ([R.15a.3.E.h2x3])
+R.15a.3.E.h2x1a | DISFact.CtGraphs.catEarsSwapV | UVCatEarsTreeCuts.lean:21 | The vertex swap `1 ↔ 2` of the cat's ears (an involution)
+R.15a.3.E.h2x1b | DISFact.CtGraphs.catEarsSwapH | UVCatEarsTreeCuts.lean:25 | The half-edge swap of the two chains of the cat's ears, `0 ↔ 2`, `1 ↔ 3`, `4...
+R.15a.3.E.h2x1 | DISFact.CtGraphs.catEarsFG_cut_swap | UVCatEarsTreeCuts.lean:31 | Cut-swap identity
+R.15a.3.E.h2x2 | DISFact.CtGraphs.catEarsFG_cut_swap_mem_disGraphs | UVCatEarsTreeCuts.lean:46 | The cut `![t, f, t]` of the two-flavour cat's-ears forward graph is a DIS cut...
+R.15a.3.E.h2x3 | DISFact.CtGraphs.cutsOf_catEarsFG | UVCatEarsTreeCuts.lean:75 | The DIS cuts of the two-flavour cat's ears are `![t, t, f]` and `![t, f, t]`...
+R.15a.3.E.h2x4 | DISFact.CtGraphs.catEarsTreeValueFG_eq_two_cuts | UVCatEarsTreeCuts.lean:95 | The two-flavour tree value as two cut integrals
+R.15a.3.E.h2x15a | DISFact.CtGraphs.uvSubsOf_eq_nil_of_tgtAdj | UVCatEarsTreeSum.lean:22 | If every line ends on the target, [GE.19a] detects nothing
+R.15a.3.E.h2x15b | DISFact.CtGraphs.limUnder_termEvalDAt_of_tgtAdj | UVCatEarsTreeSum.lean:39 | If every line ends on the target, the `η → 0⁺` limit of [GE.E29] of a term wi...
+R.15a.3.E.h2x15c | DISFact.CtGraphs.tgtAdj_catEarsFGCut1 | UVCatEarsTreeSum.lean:52 | Every line of tree cut 1 ends on the target; no `ggg` vertex
+R.15a.3.E.h2x15c | DISFact.CtGraphs.tgtCover_catEarsFGCut1 | UVCatEarsTreeSum.lean:59 | Tree cut 1 is target-covered
+R.15a.3.E.h2x15d | DISFact.CtGraphs.routingTreeToCL | UVCatEarsTreeSum.lean:64 | The routing of tree cut 1 copied to `catEarsCtCurrentLeftFG f g` (inverse of...
+R.15a.3.E.h2x16a | DISFact.CtGraphs.termEvalDAt_catEarsCtCurrentLeftFG_eq_tree | UVCatEarsTreeSum.lean:76 | [R.15a.3.E.h2x8] for the values [GE.E29] at fixed light-front variables
+R.15a.3.E.h2x16b | DISFact.CtGraphs.termEvalDAt_catEarsCtCurrentRightFG_eq_tree | UVCatEarsTreeSum.lean:89 | [R.15a.3.E.h2x9] for the values [GE.E29] at fixed light-front variables
+R.15a.3.E.h2x17a | DISFact.CtGraphs.integrable_termEvalDAt_catEarsCtCurrentLeftFG | UVCatEarsTreeSum.lean:103 | The value [GE.E29] of `catEarsCtCurrentLeftFG` at `η = 0`, `ε = 0` is integra...
+R.15a.3.E.h2x17b | DISFact.CtGraphs.integrable_termEvalDAt_catEarsFGCut1 | UVCatEarsTreeSum.lean:120 | The value [GE.E29] of tree cut 1 at `η = 0`, `ε = 0` is integrable, for every...
+R.15a.3.E.h2x17c | DISFact.CtGraphs.integrable_termEvalDAt_catEarsFG_relabel | UVCatEarsTreeSum.lean:130 | [R.15a.3.E.h2x17b] on every labelling of the tree cut ([R.15a.3.E.h2x14d])
+R.15a.3.E.h2x18a | DISFact.CtGraphs.exists_routing_catEarsFG_cuts | UVCatEarsTreeSum.lean:145 | Some routing is chosen for each of the two tree cuts
+R.15a.3.E.h2x17g | DISFact.CtGraphs.integrable_preIntegrandD_catEarsFGCut1 | UVCatEarsTreeSum.lean:160 | The `d = 4` pre-integrand of tree cut 1 is integrable over all loop component...
+R.15a.3.E.h2x17h | DISFact.CtGraphs.integrable_preIntegrandD_catEarsFG_relabel | UVCatEarsTreeSum.lean:181 | [R.15a.3.E.h2x17g] on every labelling of the tree cut ([R.15a.3.E.h2x14d])
+R.15a.3.E.h2x7f | DISFact.CtGraphs.integral_disIntegrand_catEarsFGCut1_eq | UVCatEarsTreeSum.lean:194 | The integrand [G.35] of tree cut 1 is integrable, and its integral over `(ℓ⁻,...
+R.15a.3.E.h2x7f | DISFact.CtGraphs.integral_disIntegrand_catEarsFGCut2_eq | UVCatEarsTreeSum.lean:211 | The integrand [G.35] of tree cut 2 , as for tree cut 1
+R.15a.3.E.h2x18b | DISFact.CtGraphs.integral_termEvalDAt_catEarsFGCut1 | UVCatEarsTreeSum.lean:237 | The integral of tree cut 1 [G.35] is that of [GE.E29] at `η = 0`, `ε = 0` for...
+R.15a.3.E.h2x17d | DISFact.CtGraphs.integrable_disIntegrand_of_limUnder | UVCatEarsTreeSum.lean:262 | The integrand [G.35] of a cut graph is integrable if it is the `η → 0⁺` limit...
+R.15a.3.E.h2x17e | DISFact.CtGraphs.integrable_disIntegrand_catEarsFGCut1 | UVCatEarsTreeSum.lean:275 | The integrand [G.35] of tree cut 1 is integrable
+R.15a.3.E.h2x17f | DISFact.CtGraphs.integrable_disIntegrand_catEarsFGCut2 | UVCatEarsTreeSum.lean:284 | The integrand [G.35] of tree cut 2 is integrable
+R.15a.3.E.h2x14 | DISFact.CtGraphs.integral_disIntegrand_catEarsFG_cut_swap | UVCatEarsTreeSum.lean:297 | Relabel invariance of the second tree cut (S9 T5)
+R.15a.3.E.h2x18 | DISFact.CtGraphs.catEarsTreeValueFG_eq_cut_add_cut | UVCatEarsTreeSum.lean:369 | The two-flavour tree value as `cut₁(f, g) + cut₁(g, f)` ([R.15a.3.E.h2x4], [R...
+R.15a.3.E.h2z1a | DISFact.CtGraphs.s8Value | UVCatEarsTreeSum.lean:383 | The S8 value at `ε` of a `ctCurrent` tree from its `ε = 0` values `V₁` (`F1`)...
+R.15a.3.E.h2z1b | DISFact.CtGraphs.s8Value_add | UVCatEarsTreeSum.lean:389 | The S8 value is additive in the tree values
+R.15a.3.E.h2x19a | DISFact.CtGraphs.treeValue_zero_catEarsCtCurrentLeftFG | UVCatEarsTreeSum.lean:395 | The `ε = 0` tree value of `catEarsCtCurrentLeftFG f g` is the integral of tre...
+R.15a.3.E.h2z1c | DISFact.CtGraphs.evalD_catEarsCtCurrentLeftFG_eq_s8Value | UVCatEarsTreeSum.lean:411 | The dim-reg value of `catEarsCtCurrentLeftFG f g` (S8 with S9)
+R.15a.3.E.h2x19b | DISFact.CtGraphs.treeValue_zero_catEarsCtCurrentRightFG | UVCatEarsTreeSum.lean:443 | The `ε = 0` tree value of `catEarsCtCurrentRightFG f g` is the integral of tr...
+R.15a.3.E.h2z1d | DISFact.CtGraphs.evalD_catEarsCtCurrentRightFG_eq_s8Value | UVCatEarsTreeSum.lean:459 | The dim-reg value of `catEarsCtCurrentRightFG f g` (S8 with S9)
+R.15a.3.E.h2x19 | DISFact.CtGraphs.card_mul_treeValue_zero_add_eq | UVCatEarsTreeSum.lean:492 | S9 (B67)
+R.15a.3.E.h2z2 | DISFact.CtGraphs.sum_evalD_catEarsCt_eq_s8Value | UVCatEarsTreeSum.lean:518 | The `ctCurrent` part of the h2n sum (S3(c), S8, S9; B67)
+R.15a.3.E.h2z3 | DISFact.CtGraphs.eventually_sum_notKeep_remainderUVValueD_two_eq | UVCatEarsTreeSum.lean:540 | The h2n sum near `ε = 0` ([R.15a.3.E.h2n6] with [R.15a.3.E.h2z2])
+R.15a.3.E.h2x14a | DISFact.CtGraphs.integral_limUnder_termEvalDAt_eq_noCut_of_comb_two | UVCatEarsTreeSwap.lean:23 | Routing independence of the integral of the `η → 0⁺` limit of [GE.E29] withou...
+R.15a.3.E.h2x14b | DISFact.CtGraphs.cutReps_catEarsFG | UVCatEarsTreeSwap.lean:55 | The two-flavour cat's ears has no cut lines [GE.E14f] (every line ends on the...
+R.15a.3.E.h2x14c | DISFact.CtGraphs.comb_catEarsFG | UVCatEarsTreeSwap.lean:61 | Combination data of `catEarsFG` (as [R.15a.3.E.h2q9a], lines `0`, `2`, one pe...
+R.15a.3.E.h2x14d | DISFact.CtGraphs.preIntegrandD_catEarsFG_unrelabel | UVCatEarsTreeSwap.lean:99 | `hpre` for `catEarsFG`
+R.15a.3.E.h2x8b | DISFact.CtGraphs.routingCLtoTree | UVCatEarsTreeTransport.lean:23 | The routing of `catEarsCtCurrentLeftFG f g` copied to tree cut 1 (the two gra...
+R.15a.3.E.h2x8c | DISFact.CtGraphs.colorFactorD_catEarsCtCurrentLeftFG_eq | UVCatEarsTreeTransport.lean:36 | The colour factor [GE.E25] of `catEarsCtCurrentLeftFG f g` equals that of tre...
+R.15a.3.E.h2x8 | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentLeftFG_eq_tree | UVCatEarsTreeTransport.lean:69 | S9 T3 for CL (B67)
+R.15a.3.E.h2x9b | DISFact.CtGraphs.routingCRtoTree | UVCatEarsTreeTransport.lean:185 | The routing of `catEarsCtCurrentRightFG f g` copied to tree cut 1 (the two gr...
+R.15a.3.E.h2x9c | DISFact.CtGraphs.colorFactorD_catEarsCtCurrentRightFG_eq | UVCatEarsTreeTransport.lean:198 | The colour factor [GE.E25] of `catEarsCtCurrentRightFG f g` equals that of tr...
+R.15a.3.E.h2x9 | DISFact.CtGraphs.preIntegrandD_catEarsCtCurrentRightFG_eq_tree | UVCatEarsTreeTransport.lean:231 | S9 T3 for CR (B67)
+R.15a.3.E.h2x7a | DISFact.CtGraphs.measurePreserving_swapLoops | UVCatEarsTreeVariables.lean:22 | Exchange of the light-front component of the coordinates with the free one
+R.15a.3.E.h2x7b | DISFact.CtGraphs.integral_swapLoops | UVCatEarsTreeVariables.lean:46 | Fubini in the two sets of variables ([R.15a.3.E.h2x7a])
+R.15a.3.E.h2x7c | DISFact.CtGraphs.freeAllMinus | UVCatEarsTreeVariables.lean:68 | Full loop momenta from the coordinates `(ℓ⁻, ℓ_T)` and all plus components (t...
+R.15a.3.E.h2x7d | DISFact.CtGraphs.termEvalAt_base_of_noCut | UVCatEarsTreeVariables.lean:73 | The value [GE.E15] of a base term without cut lines and without virtual free...
+R.15a.3.E.h2x7e | DISFact.CtGraphs.integral_limUnder_termEvalAt_of_noCut | UVCatEarsTreeVariables.lean:100 | Change of variables without cut lines (B99 (A), 4-d side; every line on the t...
 R.15a.3.p3.h6a | DISFact.CtGraphs.selfEnergyCutLeft | UVClassify.lean:28 | Self-energy on the cut line, left of the cut (B85) for flavor `f`
 R.15a.3.p3.h6b | DISFact.CtGraphs.selfEnergyCutRight | UVClassify.lean:42 | Self-energy on the cut line, right of the cut (B85)
 R.15a.3.p3.h6a1 | DISFact.CtGraphs.selfEnergyCutLeft_mem_disGraphs | UVClassify.lean:47 | The left cut-line self-energy graph is a DIS cut graph with `gPower = 2`
@@ -2994,9 +4212,128 @@ P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legFirst | WitnessQuarkTargetLeg.lean:
 P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legSecond | WitnessQuarkTargetLeg.lean:103 | Q-TLEG
 P5.V.d2 | DISFact.HasQuarkOrder.kept_of_isDIS | WitnessQuarkTargetLeg.lean:131 | Q-TLEG
 P5.V.d2 | DISFact.dimRegContinuity_spacelikeWitness_le_two_of_kept_orders | WitnessQuarkTargetLeg.lean:147 | The witness clause for `k ≤ 2` from the four kept orderings (Q-TLEG)
+P5.V.d2 | DISFact.GE.contract_sandwich_slash | WitnessStruckCore.lean:25 | `γ^μ a̸ γ_μ = −2 a̸` in four dimensions
+P5.V.d2 | DISFact.GE.slash_struck_real | WitnessStruckCore.lean:42 | Numerator of the real cut
+P5.V.d2 | DISFact.GE.colOne | WitnessStruckCore.lean:66 | The colour `δ` of a quark line, as a matrix
+P5.V.d2 | DISFact.GE.colOf | WitnessStruckCore.lean:69 | Colour label of a half-edge
+P5.V.d2 | DISFact.GE.adjLab | WitnessStruckCore.lean:72 | Adjoint colour label of a half-edge
+P5.V.d2 | DISFact.GE.card_mul_sum_assign | WitnessStruckCore.lean:75 | Averaging over one label changes a sum over assignments by the number of labels
+P5.V.d2 | DISFact.GE.sum_label_quark | WitnessStruckCore.lean:91 | The labels of a quark or antiquark half-edge
+P5.V.d2 | DISFact.GE.sum_label_gluon | WitnessStruckCore.lean:102 | The labels of a gluon half-edge
+P5.V.d2 | DISFact.GE.sum_assign_quark | WitnessStruckCore.lean:112 | The sum over the labels of a quark half-edge joining two matrices
+P5.V.d2 | DISFact.GE.sum_assign_gluon | WitnessStruckCore.lean:139 | The sum over the labels of a gluon half-edge
+P5.V.d2 | DISFact.GE.VertexLegs | WitnessStruckCore.lean:156 | The three half-edges at a quark-gluon vertex, by slot
+P5.V.d2 | DISFact.GE.vertexFactor_qqg | WitnessStruckCore.lean:169 | The factor [GE.E9] of a quark-gluon vertex
+P5.V.d2 | DISFact.GE.gluonScalar | WitnessStruckCore.lean:192 | Scalar factor of a Feynman gluon line [GE.E10b] in Feynman gauge
+P5.V.d2 | DISFact.GE.g_basisSlot | WitnessStruckCore.lean:198 | The metric in the slot basis
+P5.V.d2 | DISFact.GE.lineFactor_gluon | WitnessStruckCore.lean:204 | The factor [GE.E10] of an unmarked gluon line off the target in Feynman gauge
+P5.V.d2 | DISFact.GE.StruckLegs | WitnessStruckCore.lean:224 | Half-edges of the struck-line insertion
+P5.V.d2 | DISFact.GE.spinOf_update_ne | WitnessStruckCore.lean:239 | Changing the label of one half-edge leaves the spin labels of the others
+P5.V.d2 | DISFact.GE.colOf_update_ne | WitnessStruckCore.lean:244 | The same for the colour labels
+P5.V.d2 | DISFact.GE.adjLab_update_ne | WitnessStruckCore.lean:249 | The same for the adjoint labels
+P5.V.d2 | DISFact.GE.struckBody | WitnessStruckCore.lean:255 | Labels at the struck-line insertion
+P5.V.d2 | DISFact.GE.struckMat | WitnessStruckCore.lean:272 | The matrix left between the labels at `x` and `y`
+P5.V.d2 | DISFact.GE.struckCol | WitnessStruckCore.lean:277 | The colour of the insertion, `Σ_A T^A T^A`
+P5.V.d2 | DISFact.GE.sum_struck_core | WitnessStruckCore.lean:282 | The label sum of the struck-line insertion , for any other factor `O` that do...
+P5.V.d2 | DISFact.GE.struckMat_slash | WitnessStruckCuts.lean:28 | The insertion with quark propagators on both sides
+P5.V.d2 | DISFact.GE.struckMat_res | WitnessStruckCuts.lean:42 | The insertion with the residue rules [GE.E27s] on both sides
+P5.V.d2 | DISFact.GE.d4_gamma | WitnessStruckCuts.lean:58 | The `γ` matrices of the evaluator's model
+P5.V.d2 | DISFact.GE.quarkLineMat_uncut | WitnessStruckCuts.lean:61 | An uncut quark line off the target without insertions and residue rule
+P5.V.d2 | DISFact.GE.quarkLineMat_prop | WitnessStruckCuts.lean:71 | An uncut line with the rule `prop`
+P5.V.d2 | DISFact.GE.quarkLineMat_num | WitnessStruckCuts.lean:80 | An uncut line with the rule `num g`
+P5.V.d2 | DISFact.GE.quarkLineMat_cut | WitnessStruckCuts.lean:90 | A cut quark line that leaves the left side along the flow
+P5.V.d2 | DISFact.GE.quarkLineMat_cutRes | WitnessStruckCuts.lean:98 | The same with the rule `cut`
+P5.V.d2 | DISFact.GE.struckInsertion | WitnessStruckCuts.lean:108 | The factor of `preIntegrand_struck` that depends on the cut
+P5.V.d2 | DISFact.GE.StruckGraph.isCut_a | WitnessStruckCuts.lean:119 | `a
+P5.V.d2 | DISFact.GE.StruckGraph.isCut_b | WitnessStruckCuts.lean:124 | `b
+P5.V.d2 | DISFact.GE.StruckGraph.isCut_c | WitnessStruckCuts.lean:129 | `c
+P5.V.d2 | DISFact.GE.StruckGraph.isCut_g | WitnessStruckCuts.lean:134 | The gluon is cut together with `b`
+P5.V.d2 | DISFact.GE.StruckGraph.off_target | WitnessStruckCuts.lean:139 | The lines of the insertion are off the target
+P5.V.d2 | DISFact.GE.struckInsertion_real | WitnessStruckCuts.lean:152 | Real cut (`p` left, `q` right)
+P5.V.d2 | DISFact.GE.struckInsertion_left | WitnessStruckCuts.lean:195 | Virtual cut, loop left (`p`, `q` left) with the rules of [GE.E27s]
+P5.V.d2 | DISFact.GE.struckInsertion_right | WitnessStruckCuts.lean:227 | Virtual cut, loop right (`p`, `q` right) with the rules of [GE.E27s]
+P5.V.d2 | DISFact.GE.filter_finRange_eq_singleton | WitnessStruckCuts.lean:266 | Filtering a list without duplicates by a property of a single member
+P5.V.d2 | DISFact.GE.StruckGraph.quark_cases | WitnessStruckCuts.lean:276 | The quark half-edges off the target are `a, b, c`
+P5.V.d2 | DISFact.LF.struckDisc | WitnessStruckIntegrable.lean:25 | Collinear region of the struck line
+P5.V.d2 | DISFact.LF.measurableSet_struckDisc | WitnessStruckIntegrable.lean:29 | The collinear region is measurable
+P5.V.d2 | DISFact.LF.struckPlusReal_sub_le | WitnessStruckIntegrable.lean:40 | `P⁺_real − P⁺_on ≤ e` in the collinear region
+P5.V.d2 | DISFact.LF.integrableOn_struckDisc | WitnessStruckIntegrable.lean:51 | `1/(l⁻ (P⁻ − l⁻))` is integrable on the collinear region
+P5.V.d2 | DISFact.LF.ae_struckRel_ne_zero | WitnessStruckIntegrable.lean:99 | Almost every point of the momentum space is off the collinear line
+P5.V.d2 | DISFact.LF.integrableOn_struckSum | WitnessStruckIntegrable.lean:112 | The three cuts of the struck line are integrable together on the collinear re...
+P5.V.d2 | DISFact.LF.uvSubtractionRay_of_form | WitnessStruckIntegrable.lean:141 | The ray subtraction [G.35s.d9] of `F(v) = c + (A + B(v))/v²`
+P5.V.d2 | DISFact.LF.rayBound | WitnessStruckIntegrable.lean:204 | The common bound in `l_T`
+P5.V.d2 | DISFact.LF.integrable_rayBound | WitnessStruckIntegrable.lean:207 | The common bound is integrable over the transverse plane
+P5.V.d2 | DISFact.LF.integrableOn_inv_sqrt_mul | WitnessStruckIntegrable.lean:221 | `1/√(x (P − x))` is integrable on `(0, P)`
+P5.V.d2 | DISFact.LF.norm_uvBump_le_rayBound | WitnessStruckIntegrable.lean:250 | The bump of [G.35s.d9] is below the common bound
+P5.V.d2 | DISFact.LF.struckRegionLeft | WitnessStruckIntegrable.lean:268 | Virtual cut of the region term at `P̂ = (0, q⁻, 0_T)`, loop left of the cut,...
+P5.V.d2 | DISFact.LF.struckRegionRight | WitnessStruckIntegrable.lean:275 | As `struckRegionLeft`, loop right of the cut
+P5.V.d2 | DISFact.LF.struckRel_zero | WitnessStruckIntegrable.lean:282 | At `P_T = 0` the relative momentum is `l_T`
+P5.V.d2 | DISFact.LF.struckRegionLeft_eq | WitnessStruckIntegrable.lean:285 | What the ray subtraction leaves of a virtual cut of the region term
+P5.V.d2 | DISFact.LF.struckRegionRight_eq | WitnessStruckIntegrable.lean:311 | As `struckRegionLeft_eq`, loop right of the cut
+P5.V.d2 | DISFact.LF.struckRegion | WitnessStruckIntegrable.lean:337 | The region term `T_{T}` of the struck-line graph, all three cuts , at fixed o...
+P5.V.d2 | DISFact.LF.integrableOn_struckRegion | WitnessStruckIntegrable.lean:349 | The region term `T_{T}` of the struck line is integrable , its three cuts tog...
+P5.V.d2 | DISFact.LF.minusValue_two | WitnessStruckKernel.lean:30 | [LF.27j] for two propagators, as a sum over the poles above the real axis
+P5.V.d2 | DISFact.LF.minusValue_two_of_pos_neg | WitnessStruckKernel.lean:61 | One pole above the real axis
+P5.V.d2 | DISFact.LF.minusValue_two_of_same_sign | WitnessStruckKernel.lean:90 | Both propagators with the same sign of the slope
+P5.V.d2 | DISFact.LF.struckRel | WitnessStruckKernel.lean:127 | Transverse momentum of the gluon relative to the struck line, `δ = l_T − (l⁻/...
+P5.V.d2 | DISFact.LF.struckPlusReal | WitnessStruckKernel.lean:130 | `P⁺` of the struck line on the real cut
+P5.V.d2 | DISFact.LF.struckLoopPlus | WitnessStruckKernel.lean:134 | `l⁺` at the pole of the loop quark on the virtual cuts
+P5.V.d2 | DISFact.LF.struckPlusReal_sub | WitnessStruckKernel.lean:138 | `P⁺_real − P⁺_on = δ² P⁻/(2 l⁻ (P⁻ − l⁻))`
+P5.V.d2 | DISFact.LF.gluonPlus_sub_struckLoopPlus | WitnessStruckKernel.lean:149 | The two poles in `l⁺` differ by the same amount
+P5.V.d2 | DISFact.LF.struck_virtuality | WitnessStruckKernel.lean:156 | Virtuality of the struck line on the real cut, `P² = δ² P⁻²/(l⁻ (P⁻ − l⁻))`
+P5.V.d2 | DISFact.LF.struckRealK | WitnessStruckKernel.lean:169 | Real cut of the struck-line self-energy, `Φ p l = a p + b p · l`
+P5.V.d2 | DISFact.LF.struckLeftK | WitnessStruckKernel.lean:177 | Virtual cut, loop left of the cut , at finite `η`
+P5.V.d2 | DISFact.LF.struckRightK | WitnessStruckKernel.lean:187 | Virtual cut, loop right of the cut , at finite `η`
+P5.V.d2 | DISFact.LF.struckRealK_eq | WitnessStruckKernel.lean:196 | Closed form of the real kernel
+P5.V.d2 | DISFact.LF.struckLeftK_eq | WitnessStruckKernel.lean:219 | Closed form of the left virtual kernel at finite `η`, `0 < l⁻ < P⁻`
+P5.V.d2 | DISFact.LF.struckRightK_eq | WitnessStruckKernel.lean:283 | Closed form of the right virtual kernel at finite `η`, `0 < l⁻ < P⁻`
+P5.V.d2 | DISFact.LF.tendsto_pole_kernel | WitnessStruckKernel.lean:352 | The `i0 → 0⁺` limit of a kernel with one propagator left
+P5.V.d2 | DISFact.LF.tendsto_struckLeftK | WitnessStruckKernel.lean:371 | The left virtual kernel at `η → 0⁺`, off the collinear point
+P5.V.d2 | DISFact.LF.tendsto_struckRightK | WitnessStruckKernel.lean:387 | The right virtual kernel at `η → 0⁺`, off the collinear point
+P5.V.d2 | DISFact.LF.struckSum | WitnessStruckKernel.lean:403 | Sum of the three cuts of the struck-line self-energy at fixed `(P⁻, P_T, l⁻,...
+P5.V.d2 | DISFact.LF.struckSum_eq | WitnessStruckKernel.lean:409 | The `1/P²` of the three cuts cancels
+P5.V.d2 | DISFact.LF.struckSum_eq_of_const | WitnessStruckKernel.lean:433 | If `Φ` takes the same values at `P⁺_real` and `P⁺_on` (the witness amplitude...
+P5.V.d2 | DISFact.LF.norm_struckSum_le | WitnessStruckKernel.lean:453 | Pointwise bound of the summed cuts near the collinear point
 P5.V.d2 | DISFact.HasQuarkOrder.qCoeff_step | WitnessStruckLine.lean:23 | The photon momentum `q` along one step of the quark line into a quark-gluon v...
 P5.V.d2 | DISFact.HasQuarkOrder.onShellInsertion_of_struck | WitnessStruckLine.lean:60 | Virtual cuts of the struck-line self-energy are on-shell insertions
 P5.V.d2 | DISFact.HasQuarkOrder.termEval_eq_struckEval_of_struck | WitnessStruckLine.lean:115 | On the virtual cuts of the struck-line self-energy the 4-d value of every ter...
+P5.V.d2 | DISFact.GE.struckPhi | WitnessStruckLink.lean:23 | The functional outside the insertion
+P5.V.d2 | DISFact.GE.struckPhi_add | WitnessStruckLink.lean:32 | `struckPhi` is additive
+P5.V.d2 | DISFact.GE.struckPhi_smul | WitnessStruckLink.lean:39 | `struckPhi` is homogeneous
+P5.V.d2 | DISFact.GE.slash_affine_plus | WitnessStruckLink.lean:48 | `l̸` is affine in `l⁺`
+P5.V.d2 | DISFact.GE.struckPhi_slash | WitnessStruckLink.lean:57 | The functional at a slashed momentum is affine in its plus component
+P5.V.d2 | DISFact.GE.preIntegrand_eq_struckPhi | WitnessStruckLink.lean:67 | `preIntegrand` as the common functional at the insertion
+P5.V.d2 | DISFact.GE.gluonScalar_pair | WitnessStruckLink.lean:79 | The gluon scalar does not depend on the end at which it is read, if both ends...
+P5.V.d2 | DISFact.GE.StruckGraph.closedFermionLoops_eq_zero | WitnessStruckLink.lean:94 | The struck-line graph has no closed fermion loop
+P5.V.d2 | DISFact.GE.quarkLineMat_target | WitnessStruckLink.lean:174 | Target lines without Dirac insertions carry the identity
+P5.V.d2 | DISFact.GE.targetFactorEdges_struck | WitnessStruckLink.lean:182 | The legs of the target amplitude
+P5.V.d2 | DISFact.GE.disPrefactor_congr | WitnessStruckLink.lean:242 | The prefactor is the same on every cut
+P5.V.d2 | DISFact.GE.vertexFactor_current_congr | WitnessStruckLink.lean:251 | The factor of a photon vertex on two cuts with the vertex on the same side
+P5.V.d2 | DISFact.GE.targetFactor_struck_congr | WitnessStruckLink.lean:273 | The target factor on two cuts at equal leg momenta
+P5.V.d2 | DISFact.GE.struckOuter_congr | WitnessStruckLink.lean:308 | `struckOuter` on two cuts
+P5.V.d2 | DISFact.GE.struckPhi_congr | WitnessStruckLink.lean:341 | The functional is the same on every cut `s`, `s'` with `x` left and `y` right...
+P5.V.d2 | DISFact.GE.StruckGraph.coeffs | WitnessStruckReal.lean:22 | Momentum conservation at the insertion , for every routing
+P5.V.d2 | DISFact.GE.StruckGraph.momenta | WitnessStruckReal.lean:89 | Conservation for the momenta on the lines
+P5.V.d2 | DISFact.GE.cvec_of_add | WitnessStruckReal.lean:107 | `cvec` is additive in the components
+P5.V.d2 | DISFact.GE.factorTerm_of_exact | WitnessStruckReal.lean:114 | A term with exact kinematics is its own factor term [GE.12.h1]
+P5.V.d2 | DISFact.GE.lineMomentum_pair_neg | WitnessStruckReal.lean:121 | The two ends of a line see opposite momenta
+P5.V.d2 | DISFact.GE.tendsto_virtuality | WitnessStruckReal.lean:130 | `P²/((P²)² + η²) → 1/P²`
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_struck_real | WitnessStruckReal.lean:146 | The real cut of the struck line in the evaluator
+P5.V.d2 | DISFact.GE.StruckGraph | WitnessStruckReduce.lean:23 | Half-edges of a struck-line graph
+P5.V.d2 | DISFact.GE.exists_struckGraph | WitnessStruckReduce.lean:45 | Every graph with ordering `struck` has these half-edges, for every cut
+P5.V.d2 | DISFact.GE.lineRep | WitnessStruckReduce.lean:105 | Representative of the line of `h`
+P5.V.d2 | DISFact.GE.lineRep_cases | WitnessStruckReduce.lean:108 | The representative is one of the two half-edges
+P5.V.d2 | DISFact.GE.lineRep_lt | WitnessStruckReduce.lean:112 | The representative is the smaller half-edge of its line
+P5.V.d2 | DISFact.GE.lineFactor_quarkRep | WitnessStruckReduce.lean:120 | The factor of a quark line, read at the representative
+P5.V.d2 | DISFact.GE.vertexFactor_current | WitnessStruckReduce.lean:140 | The factor [GE.E9] of a photon vertex, by the half-edges in its two slots
+P5.V.d2 | DISFact.GE.vertexFactor_current_none | WitnessStruckReduce.lean:154 | A photon vertex with an empty slot has the factor `0`
+P5.V.d2 | DISFact.GE.vertexFactor_current_update | WitnessStruckReduce.lean:166 | The factor of a photon vertex reads only the labels at the vertex
+P5.V.d2 | DISFact.GE.lineFactor_gluonRep | WitnessStruckReduce.lean:182 | The factor of the gluon line, read at the representative
+P5.V.d2 | DISFact.GE.struckOuter | WitnessStruckReduce.lean:205 | Everything outside the insertion
+P5.V.d2 | DISFact.GE.struckOuter_update | WitnessStruckReduce.lean:215 | `struckOuter` does not read the labels at `p` and `q`
+P5.V.d2 | DISFact.GE.disPrefactor | WitnessStruckReduce.lean:247 | The prefactor of [GE.E13]
+P5.V.d2 | DISFact.GE.preIntegrand_dis | WitnessStruckReduce.lean:252 | [GE.E13] for a DIS term, with the target vertex found
+P5.V.d2 | DISFact.GE.preIntegrand_struck | WitnessStruckReduce.lean:272 | `preIntegrand` of a struck-line graph , for any cut, labelling, routing and r...
 P5.V.d2 | DISFact.LF.lfPole_struckHat_injective | WitnessStruckRegion.lean:28 | Data of the two propagators `l²` and `(P̂ − l)²` at `P̂ = (0, q⁻, 0_T)`, as [...
 P5.V.d2 | DISFact.LF.minusValue_struckHat | WitnessStruckRegion.lean:37 | The `l⁻` value of the projected virtual struck loop , as the residue sum [LF....
 P5.V.d2 | DISFact.LF.minusValue_struckHat_of_pos | WitnessStruckRegion.lean:86 | For `l⁺ > 0`, where the real cut lives, the projected virtual struck loop lef...
@@ -3004,6 +4341,13 @@ P5.V.d2 | DISFact.LF.minusValue_struckHat_of_neg | WitnessStruckRegion.lean:95 |
 P5.V.d2 | DISFact.LF.struckHatReal | WitnessStruckRegion.lean:107 | Kernel of the real cut of the projected struck line in `(l⁺, t = l_T²)`
 P5.V.d2 | DISFact.LF.le_struckHatReal | WitnessStruckRegion.lean:113 | Lower bound of [`struckHatReal`] on the sector `q⁻l⁺/2 < l_T² < q⁻l⁺` (`q⁻/4...
 P5.V.d2 | DISFact.LF.not_integrableOn_struckHatReal | WitnessStruckRegion.lean:139 | The real cut of the projected struck line is not integrable at `l⁺ = l_T = 0`
+P5.V.d2 | DISFact.GE.flatMap_eq_of_single | WitnessStruckRules.lean:22 | A `flatMap` with a single nonempty value
+P5.V.d2 | DISFact.GE.struckLines_struck | WitnessStruckRules.lean:44 | The struck pair [GE.E27q] of a virtual cut
+P5.V.d2 | DISFact.GE.struckSE_struck | WitnessStruckRules.lean:102 | The residue term [GE.E27s] of a virtual cut of the struck line
+P5.V.d2 | DISFact.GE.lineMomentum_plus_eq | WitnessStruckRules.lean:186 | The plus component of a line momentum
+P5.V.d2 | DISFact.GE.lineMomentum_assembleMinusD_minus_perp | WitnessStruckRules.lean:191 | The minus and transverse components of [GE.E15m4] are the coordinates
+P5.V.d2 | DISFact.GE.lineMomentum_assembleMinusD_plus | WitnessStruckRules.lean:201 | The cut `δ⁺` are solved
+P5.V.d2 | DISFact.GE.dot_cutLine_eq_zero | WitnessStruckRules.lean:259 | At `lsq = 0` every cut line but the hard one is on shell, `p² = 0`, if its mi...
 P5.V.d2 | DISFact.GE.openChain_eq_none_of_ggg | WitnessTadpole.lean:33 | A term whose graph has a three-gluon vertex is outside the chain scope [GE.E24]
 P5.V.d2 | DISFact.GE.openChains_eq_none_of_ggg | WitnessTadpole.lean:50 | A term whose graph has a three-gluon vertex is outside the scope of [GE.E24n]
 P5.V.d2 | DISFact.GE.pairChain_eq_none_of_ggg | WitnessTadpole.lean:65 | A term whose graph has a three-gluon vertex is outside the scope of [GE.E24u]
