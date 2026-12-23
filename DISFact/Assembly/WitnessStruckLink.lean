@@ -72,10 +72,6 @@ theorem preIntegrand_eq_struckPhi
     (12 ^ 4 * 32 ^ 2) * preIntegrand t L η =
       struckPhi t L η T x y a c l r (struckInsertion t.factorTerm L η p q a b c g) := by
   rw [preIntegrand_struck S hD t hpdf hpp hgn hξ L η hgs, struckPhi]
-  congr 1
-  refine Finset.sum_congr rfl fun ρL _ => Finset.sum_congr rfl fun ρR _ => ?_
-  congr 1
-  refine Finset.sum_congr rfl fun σ _ => ?_
   simp only [struckInsertion, Matrix.smul_apply, smul_eq_mul]
 
 /-- **[P5.V.d2]** The gluon scalar does not depend on the end at which it is read, if both ends see opposite
@@ -93,6 +89,87 @@ theorem gluonScalar_pair (S : StruckGraph Γ f T p q x y a b c g l r) (t : Term 
 
 /-! ### The same functional on every cut -/
 
+/-- **[P5.V.d2]** The struck-line graph has no closed fermion loop: along the quark line the vertices come in the
+order `T, x, p, q, y`. -/
+theorem StruckGraph.closedFermionLoops_eq_zero (S : StruckGraph Γ f T p q x y a b c g l r) :
+    closedFermionLoops (Γ := Γ) = 0 := by
+  have hn := S.nodup
+  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, not_false_eq_true,
+    List.nodup_nil, and_true] at hn
+  obtain ⟨⟨nTp, nTq, nTx, nTy⟩, ⟨npq, npx, npy⟩, ⟨nqx, nqy⟩, nxy⟩ := hn
+  let ρ : Fin Γ.g.nV → ℕ := fun v => if v = x then 1 else if v = p then 2 else if v = q then 3
+    else if v = y then 4 else 0
+  have rx : ρ x = 1 := by simp [ρ]
+  have rp : ρ p = 2 := by simp [ρ, npx]
+  have rq : ρ q = 3 := by simp [ρ, nqx, Ne.symm npq]
+  have ry : ρ y = 4 := by simp [ρ, Ne.symm nxy, Ne.symm npy, Ne.symm nqy]
+  have rT : ρ T = 0 := by simp [ρ, nTx, nTp, nTq, nTy]
+  have quarks : ∀ {h : Fin Γ.g.nH} {f'}, Γ.g.field h = .quark f' →
+      h = a ∨ h = b ∨ h = c ∨ h = l ∨ h = r := by
+    intro h f' hh
+    have hd : ∀ {k : Fin Γ.g.nH}, Γ.g.pair h = k → Γ.g.field k = .antiquark f' := by
+      rintro k rfl; rw [S.legs.wf.dual, hh]; rfl
+    rcases S.lines h with (e | e | e | e | e | e) | (e | e | e | e | e | e)
+    · exact .inl e
+    · exact .inr (.inl e)
+    · exact .inr (.inr (.inl e))
+    · rw [e, S.legs.Vp.fg] at hh; cases hh
+    · exact .inr (.inr (.inr (.inl e)))
+    · exact .inr (.inr (.inr (.inr e)))
+    · have := hd e; rw [S.legs.fa] at this; cases this
+    · have := hd e; rw [S.legs.Vp.fo] at this; cases this
+    · have := hd e; rw [S.legs.Vq.fo] at this; cases this
+    · have := hd e; rw [S.legs.Vp.fg] at this; cases this
+    · have := hd e; rw [S.fl] at this; cases this
+    · have := hd e; rw [S.fr] at this; cases this
+  have step : ∀ {h k : Fin Γ.g.nH}, nextQuark h = some k →
+      ρ (Γ.g.vtx h) < ρ (Γ.g.vtx k) := by
+    intro h k hk
+    have hnt : Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) ≠ .target := by
+      intro e; simp [nextQuark, e] at hk
+    have hfq : ∃ f', Γ.g.field h = .quark f' := by
+      unfold nextQuark at hk
+      dsimp only at hk
+      rw [ite_eq_right hnt] at hk
+      split at hk
+      · exact ⟨_, by assumption⟩
+      · cases hk
+    obtain ⟨f', hf'⟩ := hfq
+    have hv : Γ.g.vtx k = Γ.g.vtx (Γ.g.pair h) := by
+      unfold nextQuark at hk
+      dsimp only at hk
+      rw [ite_eq_right hnt, hf'] at hk
+      dsimp only at hk
+      unfold findField at hk
+      have hm := List.mem_of_getElem? hk
+      simp only [hList, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq] at hm
+      exact hm.1
+    rw [hv]
+    rcases quarks hf' with e | e | e | e | e <;> rw [e]
+    · rw [S.ax, S.legs.Vp.vi, rx, rp]; norm_num
+    · rw [S.legs.Vp.vo, S.legs.Vq.vi, rp, rq]; norm_num
+    · rw [S.legs.Vq.vo, S.cy, rq, ry]; norm_num
+    · rw [S.lT, S.lx, rT, rx]; norm_num
+    · exact absurd (by rw [e, S.rT, S.kT]) hnt
+  have walk : ∀ n h k, k ∈ walkQuark n h → ρ (Γ.g.vtx h) < ρ (Γ.g.vtx k) := by
+    intro n
+    induction n with
+    | zero => intro h k hk; simp [walkQuark] at hk
+    | succ n ih =>
+      intro h k hk
+      unfold walkQuark at hk
+      split at hk
+      · rename_i h' e
+        rcases List.mem_cons.mp hk with rfl | hk
+        · exact step e
+        · exact (step e).trans (ih h' k hk)
+      · simp at hk
+  unfold closedFermionLoops
+  rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+  intro h _ hh
+  simp only [Bool.and_eq_true, List.contains_eq_mem, decide_eq_true_eq] at hh
+  exact lt_irrefl _ (walk _ _ _ hh.2.1)
+
 /-- **[P5.V.d2]** Target lines without Dirac insertions carry the identity. -/
 theorem quarkLineMat_target (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin Γ.g.nH}
     (hi : ∀ h, t.ins h = 1) (k : Γ.g.kind (Γ.g.vtx h) = .target ∨
@@ -100,6 +177,7 @@ theorem quarkLineMat_target (t : Term Γ) (L : FullLoop Γ) (η : ℝ) {h : Fin 
     quarkLineMat t L η h = 1 := by
   rcases k with k | k <;> simp [quarkLineMat, hi, k]
 
+set_option maxHeartbeats 1600000 in
 /-- **[P5.V.d2]** The legs of the target amplitude: quark leg left, antiquark leg right. -/
 theorem targetFactorEdges_struck (S : StruckGraph Γ f T p q x y a b c g l r) (t : Term Γ)
     (sx : Γ.side x = true) (sy : Γ.side y = false) :
@@ -160,6 +238,104 @@ theorem targetFactorEdges_struck (S : StruckGraph Γ f T p q x y a b c g l r) (t
   rw [ite_eq_right (by omega), ite_eq_left (by simp [hlen]), f1, f2]
   rfl
 
+/-- **[P5.V.d2]** The prefactor is the same on every cut. -/
+theorem disPrefactor_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf}
+    {T p q x y : Fin G.nV} {a b c g l r : Fin G.nH}
+    (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r) :
+    disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf) := by
+  unfold disPrefactor
+  rw [S.closedFermionLoops_eq_zero, S'.closedFermionLoops_eq_zero]
+
+/-- **[P5.V.d2]** The factor of a photon vertex on two cuts with the vertex on the same side. -/
+theorem vertexFactor_current_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf}
+    {v : Fin G.nV} (hk : G.kind v = .current f) (hs : s v = s' v)
+    (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf))
+    (hch : t.kin.charge = t'.kin.charge) (σ : Assign (⟨G, s⟩ : CutGraph nf))
+    (L : FullLoop (⟨G, s⟩ : CutGraph nf)) (L' : FullLoop (⟨G, s'⟩ : CutGraph nf)) (ρL ρR : Fin 4) :
+    vertexFactor t σ L ρL ρR v = vertexFactor (Γ := ⟨G, s'⟩) t' σ L' ρL ρR v := by
+  rcases e1 : slotHE (⟨G, s⟩ : CutGraph nf) v [FieldKind.antiquark f, FieldKind.quark f] 1 with
+    _ | h1
+  · exact (vertexFactor_current_none (Γ := ⟨G, s⟩) hk t σ L ρL ρR (.inl e1)).trans
+      (vertexFactor_current_none (Γ := ⟨G, s'⟩) hk t' σ L' ρL ρR (.inl e1)).symm
+  rcases e0 : slotHE (⟨G, s⟩ : CutGraph nf) v [FieldKind.antiquark f, FieldKind.quark f] 0 with
+    _ | h0
+  · exact (vertexFactor_current_none (Γ := ⟨G, s⟩) hk t σ L ρL ρR (.inr e0)).trans
+      (vertexFactor_current_none (Γ := ⟨G, s'⟩) hk t' σ L' ρL ρR (.inr e0)).symm
+  have h2 := vertexFactor_current (Γ := ⟨G, s'⟩) hk t' σ L' ρL ρR e1 e0
+  rw [← hch] at h2
+  change _ = ((Chain.LineElem.vertex (s' v) _ (Chain.basisSlot (if s' v then ρL else ρR))).toWord.eval
+    D4) _ _ * _ at h2
+  rw [← hs] at h2
+  exact (vertexFactor_current (Γ := ⟨G, s⟩) hk t σ L ρL ρR e1 e0).trans h2.symm
+
+/-- **[P5.V.d2]** The target factor on two cuts at equal leg momenta. -/
+theorem targetFactor_struck_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf}
+    {T p q x y : Fin G.nV} {a b c g l r : Fin G.nH}
+    (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
+    (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf))
+    (hT : t.kin.T = t'.kin.T) (hb : t.blobMap = none) (hb' : t'.blobMap = none)
+    (L : FullLoop (⟨G, s⟩ : CutGraph nf)) (L' : FullLoop (⟨G, s'⟩ : CutGraph nf))
+    (hl : t.vertexMom l L = t'.vertexMom l L')
+    (hr : t.vertexMom (G.pair r) L = t'.vertexMom (G.pair r) L')
+    (σ : Assign (⟨G, s⟩ : CutGraph nf)) :
+    targetFactor t σ L T = targetFactor (Γ := ⟨G, s'⟩) t' σ L' T := by
+  unfold targetFactor
+  rw [targetFactorEdges_struck S t sx sy, targetFactorEdges_struck S' t' sx' sy',
+    targetFactorOn_pair_of t hb, targetFactorOn_pair_of t' hb', ← hT]
+  have e1 : s (G.vtx (G.pair l)) = s' (G.vtx (G.pair l)) := by
+    have : G.vtx (G.pair l) = x := S.lx
+    rw [this, sx, sx']
+  have e2 : s (G.vtx (G.pair (G.pair r))) = s' (G.vtx (G.pair (G.pair r))) := by
+    have : G.vtx r = y := S.ry
+    rw [G.pair_invol, this, sy, sy']
+  have key : ∀ (b0 b1 b0' b1' : Bool) (m m' : Fin 2 → LC), b0 = b0' → b1 = b1' → m = m' →
+      t.kin.T.amp [(G.field l, b0), (G.field (G.pair r), b1)] m
+        (Fin.cons (σ l).1 (Fin.cons (σ (G.pair r)).1 finZeroElim))
+        (Fin.cons (toColorIdx _ (σ l).2) (Fin.cons (toColorIdx _ (σ (G.pair r)).2) finZeroElim)) =
+      t.kin.T.amp [(G.field l, b0'), (G.field (G.pair r), b1')] m'
+        (Fin.cons (σ l).1 (Fin.cons (σ (G.pair r)).1 finZeroElim))
+        (Fin.cons (toColorIdx _ (σ l).2)
+          (Fin.cons (toColorIdx _ (σ (G.pair r)).2) finZeroElim)) := by
+    rintro _ _ _ _ _ _ rfl rfl rfl
+    rfl
+  refine key _ _ _ _ _ _ e1 e2 ?_
+  simp only [hl, hr, e1, e2]
+
+/-- **[P5.V.d2]** `struckOuter` on two cuts. -/
+theorem struckOuter_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf}
+    {T p q x y : Fin G.nV} {a b c g l r : Fin G.nH}
+    (S : StruckGraph (⟨G, s⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (S' : StruckGraph (⟨G, s'⟩ : CutGraph nf) f T p q x y a b c g l r)
+    (sx : s x = true) (sy : s y = false) (sx' : s' x = true) (sy' : s' y = false)
+    (t : Term (⟨G, s⟩ : CutGraph nf)) (t' : Term (⟨G, s'⟩ : CutGraph nf)) (hkin : t.kin = t'.kin)
+    (hi : ∀ h, t.ins h = 1) (hi' : ∀ h, t'.ins h = 1) (hb : t.blobMap = none)
+    (hb' : t'.blobMap = none) (L : FullLoop (⟨G, s⟩ : CutGraph nf))
+    (L' : FullLoop (⟨G, s'⟩ : CutGraph nf)) (η η' : ℝ)
+    (hl : t.vertexMom l L = t'.vertexMom l L')
+    (hr : t.vertexMom (G.pair r) L = t'.vertexMom (G.pair r) L') (ρL ρR : Fin 4)
+    (σ : Assign (⟨G, s⟩ : CutGraph nf)) :
+    struckOuter t L η T x y l r ρL ρR σ =
+      struckOuter (Γ := ⟨G, s'⟩) t' L' η' T x y l r ρL ρR σ := by
+  have hch : t.factorTerm.kin.charge = t'.factorTerm.kin.charge := by
+    simp only [Term.factorTerm, hkin]
+  have kl : G.kind (G.vtx l) = .target := (congrArg G.kind S.lT).trans S.kT
+  have kr : G.kind (G.vtx (G.pair r)) = .target := (congrArg G.kind S.rT).trans S.kT
+  have q1 := quarkLineMat_target (Γ := ⟨G, s⟩) t.factorTerm L η hi (.inl kl)
+  have q2 := quarkLineMat_target (Γ := ⟨G, s⟩) t.factorTerm L η hi (.inr kr)
+  have q3 := quarkLineMat_target (Γ := ⟨G, s'⟩) t'.factorTerm L' η' hi' (.inl kl)
+  have q4 := quarkLineMat_target (Γ := ⟨G, s'⟩) t'.factorTerm L' η' hi' (.inr kr)
+  have v1 := vertexFactor_current_congr S.kx (sx.trans sx'.symm) t.factorTerm t'.factorTerm hch σ L L'
+    ρL ρR
+  have v2 := vertexFactor_current_congr S.ky (sy.trans sy'.symm) t.factorTerm t'.factorTerm hch σ L L'
+    ρL ρR
+  have v3 := targetFactor_struck_congr S S' sx sy sx' sy' t t' (by rw [hkin]) hb hb' L L' hl hr σ
+  unfold struckOuter
+  rw [q1, q2, q3, q4, v1, v2, v3]
+  rfl
+
 /-- **[P5.V.d2] The functional is the same on every cut** `s`, `s'` with `x` left and `y` right, for terms with the
 same kinematic data, no insertions, no mapped leg, and the same momenta of the two target legs. -/
 theorem struckPhi_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf} {T p q x y : Fin G.nV}
@@ -174,68 +350,17 @@ theorem struckPhi_congr {G : FGraph nf} {s s' : Fin G.nV → Bool} {f : Fin nf} 
     (hl : t.vertexMom l L = t'.vertexMom l L')
     (hr : t.vertexMom (G.pair r) L = t'.vertexMom (G.pair r) L') (N : Matrix (Fin 4) (Fin 4) ℂ) :
     struckPhi t L η T x y a c l r N = struckPhi t' L' η' T x y a c l r N := by
-  have hv : ∀ (v : Fin G.nV) (_ : G.kind v = .current f) (_ : s v = s' v)
-      (σ : Assign (⟨G, s⟩ : CutGraph nf)) (ρL ρR : Fin 4),
-      vertexFactor t.factorTerm σ L ρL ρR v =
-        vertexFactor (Γ := ⟨G, s'⟩) t'.factorTerm σ L' ρL ρR v := by
-    intro v hk hs σ ρL ρR
-    have hch : t.factorTerm.kin.charge = t'.factorTerm.kin.charge := congrArg Kin.charge hkin
-    rcases e1 : slotHE (⟨G, s⟩ : CutGraph nf) v [FieldKind.antiquark f, FieldKind.quark f] 1 with
-      _ | h1
-    · rw [vertexFactor_current_none hk _ _ _ _ _ (.inl e1),
-        vertexFactor_current_none (Γ := ⟨G, s'⟩) hk _ _ _ _ _ (.inl e1)]
-    rcases e0 : slotHE (⟨G, s⟩ : CutGraph nf) v [FieldKind.antiquark f, FieldKind.quark f] 0 with
-      _ | h0
-    · rw [vertexFactor_current_none hk _ _ _ _ _ (.inr e0),
-        vertexFactor_current_none (Γ := ⟨G, s'⟩) hk _ _ _ _ _ (.inr e0)]
-    rw [vertexFactor_current hk _ _ _ _ _ e1 e0,
-      vertexFactor_current (Γ := ⟨G, s'⟩) hk _ _ _ _ _ e1 e0, hch]
-    simp only [hs]
-    rfl
-  have hT : ∀ σ : Assign (⟨G, s⟩ : CutGraph nf),
-      targetFactor t σ L T = targetFactor (Γ := ⟨G, s'⟩) t' σ L' T := by
-    intro σ
-    unfold targetFactor
-    rw [targetFactorEdges_struck S t sx sy, targetFactorEdges_struck S' t' sx' sy',
-      targetFactorOn_pair_of t hb, targetFactorOn_pair_of t' hb', ← hkin]
-    have e1 : s (G.vtx (G.pair l)) = s' (G.vtx (G.pair l)) := by
-      have : G.vtx (G.pair l) = x := S.lx
-      rw [this, sx, sx']
-    have e2 : s (G.vtx (G.pair (G.pair r))) = s' (G.vtx (G.pair (G.pair r))) := by
-      have : G.vtx r = y := S.ry
-      rw [G.pair_invol, this, sy, sy']
-    have key : ∀ (b0 b1 b0' b1' : Bool) (m m' : Fin 2 → LC), b0 = b0' → b1 = b1' → m = m' →
-        t.kin.T.amp [(G.field l, b0), (G.field (G.pair r), b1)] m
-          (Fin.cons (σ l).1 (Fin.cons (σ (G.pair r)).1 finZeroElim))
-          (Fin.cons (toColorIdx _ (σ l).2) (Fin.cons (toColorIdx _ (σ (G.pair r)).2) finZeroElim)) =
-        t.kin.T.amp [(G.field l, b0'), (G.field (G.pair r), b1')] m'
-          (Fin.cons (σ l).1 (Fin.cons (σ (G.pair r)).1 finZeroElim))
-          (Fin.cons (toColorIdx _ (σ l).2)
-            (Fin.cons (toColorIdx _ (σ (G.pair r)).2) finZeroElim)) := by
-      rintro _ _ _ _ _ _ rfl rfl rfl
-      rfl
-    refine key _ _ _ _ _ _ e1 e2 ?_
-    simp only [hl, hr, e1, e2]
-  have hq : ∀ {h : Fin G.nH}, G.kind (G.vtx h) = .target ∨ G.kind (G.vtx (G.pair h)) = .target →
-      quarkLineMat t.factorTerm L η h = 1 ∧ quarkLineMat t'.factorTerm L' η' h = 1 := fun k =>
-    ⟨quarkLineMat_target _ _ _ (by exact hi) k, quarkLineMat_target _ _ _ (by exact hi') k⟩
-  have ql := hq (h := l) (.inl (by have : G.vtx l = T := S.lT; rw [this]; exact S.kT))
-  have qr := hq (h := r) (.inr (by have : G.vtx (G.pair r) = T := S.rT; rw [this]; exact S.kT))
   have hfk : t.factorTerm.kin = t'.factorTerm.kin := by simp only [Term.factorTerm, hkin, hlp]
-  simp only [struckPhi, hfk]
-  have hd : disPrefactor (⟨G, s⟩ : CutGraph nf) = disPrefactor (⟨G, s'⟩ : CutGraph nf) := rfl
-  rw [hd]
-  congr 1
+  unfold struckPhi
+  rw [hfk, disPrefactor_congr S S']
+  refine congrArg (disPrefactor (⟨G, s'⟩ : CutGraph nf) * ·) ?_
   refine Finset.sum_congr rfl fun ρL _ => Finset.sum_congr rfl fun ρR _ => ?_
-  congr 1
-  refine Finset.sum_congr rfl fun σ _ => ?_
-  have ho : struckOuter t L η T x y l r ρL ρR σ =
-      struckOuter (Γ := ⟨G, s'⟩) t' L' η' T x y l r ρL ρR σ := by
-    simp only [struckOuter, ql.1, ql.2, qr.1, qr.2, hT σ, hv x S.kx (sx.trans sx'.symm) σ ρL ρR,
-      hv y S.ky (sy.trans sy'.symm) σ ρL ρR]
-    rfl
-  rw [ho]
-  rfl
+  refine congrArg (photonWeight 4 t'.factorTerm.kin.projectorP t'.factorTerm.kin.q
+    t'.factorTerm.kin.Q t'.factorTerm.kin.i ρL ρR * ·) ?_
+  exact Finset.sum_congr rfl fun σ _ => congrArg (· * (N (spinOf (Γ := ⟨G, s⟩) σ (G.pair c))
+    (spinOf (Γ := ⟨G, s⟩) σ a) * struckCol (colOf (Γ := ⟨G, s⟩) σ (G.pair c))
+      (colOf (Γ := ⟨G, s⟩) σ a)))
+    (struckOuter_congr S S' sx sy sx' sy' t t' hkin hi hi' hb hb' L L' η η' hl hr ρL ρR σ)
 
 end GE
 

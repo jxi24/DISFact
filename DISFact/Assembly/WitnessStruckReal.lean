@@ -110,11 +110,21 @@ theorem cvec_of_add {P s k : LC} (h1 : P.plus = s.plus + k.plus) (h2 : P.minus =
   simp only [cvec, Pi.add_apply, LC.toMink, h1, h2, h3]
   fin_cases μ <;> simp <;> ring
 
+/-- **[P5.V.d2]** The two ends of a line see opposite momenta. -/
+theorem lineMomentum_pair_neg (R : MomentumRouting Γ) (k : LC) (h : Fin Γ.g.nH) (L : FullLoop Γ) :
+    lineMomentum R k (Γ.g.pair h) L = lcNeg (lineMomentum R k h L) := by
+  have e : ∀ j, R.loopCoeff (Γ.g.pair h) j = -R.loopCoeff h j := fun j => congrFun (R.pair_loop h) j
+  have ext : ∀ u v : LC, u.plus = v.plus → u.minus = v.minus → u.perp = v.perp → u = v := by
+    rintro ⟨_, _, _⟩ ⟨_, _, _⟩ rfl rfl rfl; rfl
+  refine ext _ _ ?_ ?_ ?_ <;>
+    simp [lineMomentum, lcAdd, zlin, lcZsmul, lcNeg, e, R.pair_q h, add_comm]
+
 /-- **[P5.V.d2]** `P²/((P²)² + η²) → 1/P²`. -/
 theorem tendsto_virtuality {D : ℝ} (hD : D ≠ 0) (z : ℝ) :
     Tendsto (fun η : ℝ => z * D / (D ^ 2 + η ^ 2)) (𝓝[>] 0) (𝓝 (z / D)) := by
   have h : ContinuousAt (fun η : ℝ => z * D / (D ^ 2 + η ^ 2)) 0 :=
-    ContinuousAt.div (by fun_prop) (by fun_prop) (by positivity)
+    (continuous_const.continuousAt).div
+      ((continuous_const.add (continuous_id.pow 2)).continuousAt) (by simpa using hD)
   have h' := h.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
   have e : z * D / (D ^ 2 + (0 : ℝ) ^ 2) = z / D := by field_simp; ring
   rwa [e] at h'
@@ -127,6 +137,7 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
     (t : Term Γ) (hpdf : t.kin.pdf = none) (hpp : t.pairProj = []) (hgn : ∀ h, t.gnum h = .feynman)
     (hξ : t.kin.gaugeParam = 1) (hins : ∀ h, t.ins h = 1) (hres : ∀ h, t.res h = none)
     (hls : ∀ h, t.lsub h = MomSub.id Γ) (hh : t.hardPlus = none)
+    (hlp : t.leadingPower = false)
     (sx : Γ.side x = true) (sp : Γ.side p = true) (sq : Γ.side q = false) (sy : Γ.side y = false)
     [IsEmpty (FreeLoop t)] (hlen : (solveLoops t).length = (cutReps (Γ := Γ)).length)
     (hdet : (cutMat t).det ≠ 0) {ib ig : Fin (cutReps (Γ := Γ)).length} (hbg : ib ≠ ig)
@@ -151,10 +162,10 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
   have hs0 : 0 < s.minus := by
     have : P.minus = s.minus + k.minus := m2
     linarith
+  have hft : t.factorTerm = t := by simp [Term.factorTerm, hlp]
   have hprop : ∀ h, t.factorTerm.propMom h L = lineMomentum t.route t.kin.q h L := by
     intro h
-    change lineMomentum t.route t.kin.q h ((t.lsub h).apply L) = _
-    rw [hls h, MomSub.id_apply]
+    rw [hft, Term.propMom, hls h, MomSub.id_apply]
   have onb := lineMomentum_assembleMinusD_plus t 0 0 ℓ 0 hlen hdet ib (by rw [hhc]; simp)
   have ong := lineMomentum_assembleMinusD_plus t 0 0 ℓ 0 hlen hdet ig (by rw [hhc]; simp)
   obtain ⟨b2, b3⟩ := lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ 0 b
@@ -196,11 +207,7 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
     intro η
     refine gluonScalar_pair S _ L η ?_
     rw [hprop, hprop]
-    have e : ∀ j, t.route.loopCoeff (Γ.g.pair g) j = -t.route.loopCoeff g j := fun j =>
-      congrFun (t.route.pair_loop g) j
-    have h1 : lineMomentum t.route t.kin.q (Γ.g.pair g) L = lcNeg k := by
-      simp only [k, lineMomentum, lcAdd, zlin, lcZsmul, lcNeg, e, t.route.pair_q g, Int.cast_neg,
-        neg_mul, neg_smul, sum_neg_distrib, neg_add]
+    have h1 : lineMomentum t.route t.kin.q (Γ.g.pair g) L = lcNeg k := lineMomentum_pair_neg _ _ _ _
     rw [h1]
     simp [LC.dot, lcNeg]
   have hphi : ∀ η N, struckPhi t L η T x y a c l r N = struckPhi t L 0 T x y a c l r N := by

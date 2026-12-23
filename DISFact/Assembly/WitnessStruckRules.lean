@@ -211,7 +211,7 @@ theorem lineMomentum_assembleMinusD_plus (t : Term Γ) (dir : Fin Γ.g.loops →
     (solveLoops t).get (Fin.cast hlen.symm i')
   have hnd := (solveLoops_nodup_length t).1
   have hidx : ∀ i', (solveLoops t).idxOf (sl i') = i' := fun i' => by
-    have := hnd.idxOf_getElem (i : ℕ := i') (by rw [hlen]; exact i'.2)
+    have := hnd.idxOf_getElem (i' : ℕ) (by rw [hlen]; exact i'.2)
     simpa [sl] using this
   have hplus : ∀ j, (assembleMinusD t dir lsq ℓ m j).plus = (freePartMinus t ℓ m j).plus +
       ∑ i', if sl i' = j then X i' else 0 := by
@@ -239,7 +239,6 @@ theorem lineMomentum_assembleMinusD_plus (t : Term Γ) (dir : Fin Γ.g.loops →
       ((cutReps (Γ := Γ)).get i) - (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i)
         (freePartMinus t ℓ m)).plus := by
     rw [hX, cutSolvePlus]
-    dsimp only
     rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hdet),
       Matrix.one_mulVec, ite_eq_right hi]
   rw [lineMomentum_plus_eq]
