@@ -199,6 +199,8 @@ import DISFact.Assembly.RelabelTerm
 import DISFact.Assembly.RelabelChainMat
 import DISFact.Assembly.RelabelFlat
 import DISFact.Assembly.RelabelGluon
+import DISFact.Assembly.RelabelPairClass
+import DISFact.Assembly.RelabelPairPre
 import DISFact.Assembly.RelabelPreint
 import DISFact.Assembly.RelabelTermEval
 import DISFact.Assembly.RelabelVertexFacts
