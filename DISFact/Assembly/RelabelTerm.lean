@@ -71,7 +71,10 @@ theorem targetLoop_congr_route {G : CutGraph nf} {t t' : Term G} (h : t.route = 
   have hs : solveStep t = solveStep t' := by
     funext a b x; simp only [solveStep, hc, h]
   have hg : tgtLoop t = tgtLoop t' := by funext j; simp only [tgtLoop, h]
-  simp only [targetLoop, solveLoops, hc, hs, hg]
+  have hG : solveLoopsGreedy t = solveLoopsGreedy t' := by simp only [solveLoopsGreedy, hc, hs]
+  have hM : solveMat t = solveMat t' := by funext l a b; simp only [solveMat, h]
+  have hC : solveCands t = solveCands t' := by simp only [solveCands, h]
+  simp only [targetLoop, solveLoops, hG, hM, hC, hg]
 
 /-- **[R.15a.3.p2.v51]** The hard-cut coordinate of a pulled-back term is that of the term. -/
 theorem targetLoop_unrelabel (t : Term (Γ.relabel σV σH)) :

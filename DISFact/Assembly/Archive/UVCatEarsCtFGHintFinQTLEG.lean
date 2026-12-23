@@ -81,7 +81,7 @@ theorem hint_catEarsCtQuarkLeftFG (f g : Fin nf)
       ((volume : Measure (LoopMomenta ((catEarsCtQuarkLeftFG f g).relabel σV σH))).prod volume) := by
   have hc := cutReps_relabel_nil _ σV σH (cutReps_catEarsCtQuarkLeftFG f g)
   have hfree : ∀ j, cutLoop (Term.base k R) j = false := fun j => by
-    simp [cutLoop, solveLoops, hc]
+    simp [cutLoop, solveLoops_of_noCut _ hc]
   have hL : (catEarsCtQuarkLeftFG f g).g.loops = 2 := by simp [FGraph.loops]
   obtain ⟨K, hK⟩ := preIntegrandD_catEarsCtQuarkLeftFG_propFree f g k hk R.unrelabel 4
   obtain ⟨j₀, hj₀⟩ := exists_loopCoeff_ne_zero_catEarsCtQuarkLeftFG f g R.unrelabel
@@ -198,7 +198,7 @@ theorem hint_catEarsCtQuarkLeft'FG (f g : Fin nf)
       ((volume : Measure (LoopMomenta ((catEarsCtQuarkLeft'FG f g).relabel σV σH))).prod volume) := by
   have hc := cutReps_relabel_nil _ σV σH (cutReps_catEarsCtQuarkLeft'FG f g)
   have hfree : ∀ j, cutLoop (Term.base k R) j = false := fun j => by
-    simp [cutLoop, solveLoops, hc]
+    simp [cutLoop, solveLoops_of_noCut _ hc]
   have hL : (catEarsCtQuarkLeft'FG f g).g.loops = 2 := by simp [FGraph.loops]
   obtain ⟨K, hK⟩ := preIntegrandD_catEarsCtQuarkLeft'FG_propFree f g k hk R.unrelabel 4
   obtain ⟨j₀, hj₀⟩ := exists_loopCoeff_ne_zero_catEarsCtQuarkLeft'FG f g R.unrelabel
@@ -315,7 +315,7 @@ theorem hint_catEarsCtQuarkRightFG (f g : Fin nf)
       ((volume : Measure (LoopMomenta ((catEarsCtQuarkRightFG f g).relabel σV σH))).prod volume) := by
   have hc := cutReps_relabel_nil _ σV σH (cutReps_catEarsCtQuarkRightFG f g)
   have hfree : ∀ j, cutLoop (Term.base k R) j = false := fun j => by
-    simp [cutLoop, solveLoops, hc]
+    simp [cutLoop, solveLoops_of_noCut _ hc]
   have hL : (catEarsCtQuarkRightFG f g).g.loops = 2 := by simp [FGraph.loops]
   obtain ⟨K, hK⟩ := preIntegrandD_catEarsCtQuarkRightFG_propFree f g k hk R.unrelabel 4
   obtain ⟨j₀, hj₀⟩ := exists_loopCoeff_ne_zero_catEarsCtQuarkRightFG f g R.unrelabel
@@ -432,7 +432,7 @@ theorem hint_catEarsCtQuarkRight'FG (f g : Fin nf)
       ((volume : Measure (LoopMomenta ((catEarsCtQuarkRight'FG f g).relabel σV σH))).prod volume) := by
   have hc := cutReps_relabel_nil _ σV σH (cutReps_catEarsCtQuarkRight'FG f g)
   have hfree : ∀ j, cutLoop (Term.base k R) j = false := fun j => by
-    simp [cutLoop, solveLoops, hc]
+    simp [cutLoop, solveLoops_of_noCut _ hc]
   have hL : (catEarsCtQuarkRight'FG f g).g.loops = 2 := by simp [FGraph.loops]
   obtain ⟨K, hK⟩ := preIntegrandD_catEarsCtQuarkRight'FG_propFree f g k hk R.unrelabel 4
   obtain ⟨j₀, hj₀⟩ := exists_loopCoeff_ne_zero_catEarsCtQuarkRight'FG f g R.unrelabel

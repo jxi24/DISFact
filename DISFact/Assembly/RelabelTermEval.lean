@@ -176,8 +176,8 @@ theorem coreValue_of_singleton (t : Term G) {r : List (Fin G.g.nH)} {c : Fin G.g
 /-- **[R.15a.3.p2.v56j]** The solve loops [GE.E14g] with one cut line. -/
 theorem solveLoops_of_singleton (t : Term G) {c : Fin G.g.nH} (hc : cutReps (Γ := G) = [c]) :
     solveLoops t = solveStep t (coordLoop t c).toList [] c := by
-  simp only [solveLoops, hc, List.foldl_cons, List.foldl_nil, List.filterMap_cons,
-    List.filterMap_nil]
+  rw [solveLoops_of_oneCut t hc]
+  simp only [List.filterMap_cons, List.filterMap_nil]
   cases h : coordLoop t c <;> simp
 
 end Core

@@ -36,9 +36,7 @@ theorem solveLoops_eq_of_oneCut' (t : Term Γ) (c : Fin Γ.g.nH) (j0 : Fin Γ.g.
     (heik : eikCoord t.route j0 = false) : solveLoops t = [j0] := by
   have hj : ∀ j, t.route.loopCoeff c j ≠ 0 → j = j0 := fun j h =>
     by_contra fun h' => h (hz j h')
-  unfold solveLoops
-  rw [hc]
-  simp only [List.foldl_cons, List.foldl_nil]
+  rw [solveLoops_of_oneCut t hc]
   unfold solveStep
   cases hco : coordLoop t c with
   | some j =>
@@ -214,7 +212,7 @@ theorem termEvalDAt_base_of_noCut (k : Kin nf) (R : MomentumRouting Γ)
         ∫ m : Fin Γ.g.loops → ℝ,
           preIntegrandD (Term.base k R) ⟨0, freeAll ℓ m, 0, true⟩ η (4 - 2 * ε) := by
   haveI : IsEmpty (Fin (cutReps (Γ := Γ)).length) := by rw [hc, List.length_nil]; infer_instance
-  have hs : solveLoops (Term.base k R) = [] := by simp [solveLoops, hc]
+  have hs : solveLoops (Term.base k R) = [] := solveLoops_of_noCut _ hc
   have hcl : ∀ j, cutLoop (Term.base k R) j = false := fun j => by simp [cutLoop, hs]
   have hJ : cutJac (Term.base k R) ℓ = 1 := by
     simp [cutJac, Matrix.det_isEmpty]

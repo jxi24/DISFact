@@ -1,4 +1,5 @@
 import DISFact.Assembly.RouteTree
+import DISFact.Graphs.QuarkFirst
 
 /-!
 # [R.15a.3.p2.v90] The gluon is the chord of the UV loop on the vertex skeletons
@@ -14,44 +15,6 @@ namespace DISFact
 namespace GE
 
 variable {nf : ℕ} {Γ : CutGraph nf}
-
-/-- **[R.15a.3.p2.v90a]** The up half-edge of a vertex reached by the quark-line pass [GE.7b7] is a
-quark line. -/
-theorem Canon.up_isQuarkLine (hW : Canon.hasCutWilson Γ = false) {v : Fin Γ.g.nV}
-    (hv : Canon.quarkSeed Γ v ≠ none) {h : Fin Γ.g.nH} (hu : Canon.up Γ v = some h) :
-    Canon.isQuarkLine Γ h = true := by
-  have h0 : Canon.bfsSeed Γ v = Canon.quarkSeed Γ v := by
-    unfold Canon.bfsSeed
-    rw [hW]
-    exact Canon.bfsFrom_mono _ _ _ v hv
-  have h1 : Canon.bfs Γ v = Canon.quarkSeed Γ v :=
-    (Canon.bfsFrom_mono _ _ _ v (by rw [h0]; exact hv)).trans h0
-  have h2 : Canon.quarkSeed Γ v = some (some h) := by
-    rw [← h1]
-    unfold Canon.up at hu
-    cases hb : Canon.bfs Γ v with
-    | none => simp [hb] at hu
-    | some z => simpa [hb] using hu
-  have h3 := Canon.bfsFrom_allowed _ _ v h h2
-  simp only [Bool.and_eq_true] at h3
-  exact h3.1
-
-/-- **[R.15a.3.p2.v90b]** A line that is not a quark line is off the spanning tree, if the quark-line
-pass reaches both its ends. -/
-theorem Canon.isTree_eq_false_of_quarkSeed (hW : Canon.hasCutWilson Γ = false) {h : Fin Γ.g.nH}
-    (h1 : Canon.isQuarkLine Γ h = false) (h2 : Canon.isQuarkLine Γ (Γ.g.pair h) = false)
-    (s1 : Canon.quarkSeed Γ (Γ.g.vtx h) ≠ none)
-    (s2 : Canon.quarkSeed Γ (Γ.g.vtx (Γ.g.pair h)) ≠ none) : Canon.isTree Γ h = false := by
-  rw [Bool.eq_false_iff]
-  intro ht
-  simp only [Canon.isTree, Bool.or_eq_true, beq_iff_eq] at ht
-  rcases ht with ht | ht
-  · have := Canon.up_isQuarkLine hW s1 ht
-    rw [h1] at this
-    exact Bool.false_ne_true this
-  · have := Canon.up_isQuarkLine hW s2 ht
-    rw [h2] at this
-    exact Bool.false_ne_true this
 
 /-- **[R.15a.3.p2.v90c]** [R.15a.3.p2.v69g] with two loops: the coordinates on a line with `β = 0`
 and on a line with `β = ±1` are different and exhaust the loops. -/
@@ -128,10 +91,10 @@ theorem exists_coord_unrelabel_of_seenK (hwf : Γ.g.WellFormed)
     rw [Canon.cutWilson_relabel]
     exact hW h (List.mem_finRange h)
   have ht : Canon.isTree (Γ.relabel σV σH) (σH h) = false := by
-    refine Canon.isTree_eq_false_of_quarkSeed hW' ((Canon.isQuarkLine_relabel h).trans h1) ?_ ?_ ?_
-    · rw [relabel_pair]; exact (Canon.isQuarkLine_relabel _).trans h2
+    refine Canon.not_isTree_of_quarkSeed hW' ?_ ?_ ((Canon.isQuarkLine_relabel h).trans h1) ?_
     · rw [relabel_vtx]; exact s1
     · rw [relabel_pair, relabel_vtx]; exact s2
+    · rw [relabel_pair]; exact (Canon.isQuarkLine_relabel _).trans h2
   obtain ⟨j, hj⟩ := exists_coord_of_not_isTree hR (h := σH h) (fun e => by
     rw [relabel_pair] at e
     exact hwf.no_external h (σH.injective e)) ht

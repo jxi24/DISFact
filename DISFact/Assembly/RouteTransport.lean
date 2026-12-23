@@ -180,8 +180,8 @@ theorem targetLoop_eq_of_oneCut {t : Term Γ} {c : Fin Γ.g.nH} {o : Fin Γ.g.lo
     | some k =>
       have hk := hp k (List.find?_some hq)
       rw [not_imp_comm.mp (hz k) hk]
-  simp only [targetLoop, hc, List.length_singleton, solveLoops, List.foldl_cons, List.foldl_nil,
-    solveStep, ite_true]
+  simp only [targetLoop, solveLoops_of_oneCut t hc]
+  simp only [hc, List.length_singleton, solveStep, ite_true]
   cases hcoord : coordLoop t c with
   | none =>
     rw [hf _ (fun j hj => by simp at hj; exact hj.1.1) (by simp [hcoord, ho, he])]

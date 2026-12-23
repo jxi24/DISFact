@@ -80,6 +80,8 @@ theorem isRegion_adjacent (f : Fin nf) (left anti : Bool) :
           Finset.mem_singleton] at hh <;>
         rcases hh with rfl | rfl <;> simp [CutGraph.isGhostLike, FieldKind.dual]
     no_target_selfEnergy := by
+      cases left <;> cases anti <;> exact of_decide_eq_true rfl
+    H_photon := by
       cases left <;> cases anti <;> exact of_decide_eq_true rfl }
 
 /-- **[P4.h8.m2]** Quark attachments of the target region: leg `0` on the left, leg `1` on the
@@ -361,7 +363,7 @@ theorem termEvalDAt_adjTerm (f : Fin nf) (left anti : Bool)
         (solveLoops t).length ≤ 1 := by
       intro G t h
       obtain ⟨c, hc⟩ := List.length_eq_one_iff.1 h
-      simp only [solveLoops, hc, List.foldl_cons, List.foldl_nil]
+      rw [solveLoops_of_oneCut t hc]
       rcases solveStep_cases t ([c].filterMap (coordLoop t)) [] c with h | ⟨j, -, h⟩ <;> simp [h]
     have hlist : ∀ {α : Type} (a b : List α), a.head? = b.head? → a.length ≤ 1 → b.length ≤ 1 →
         a = b := by
@@ -975,8 +977,8 @@ theorem pdfGraphValue_wilson_relabel {th : QCDTheory} (D : DimReg) (ct : Counter
       termEvalDAt (Term.base k R.unrelabel) false 0 0 ℓ η ε := fun ℓ =>
     termEvalDAt_unrelabel_of (Term.base k R.unrelabel) (Term.base k R) rfl rfl
       (by rw [hcR, hc]; rfl)
-      ((show solveLoops (Term.base k R) = [] by simp [solveLoops, hcR]).trans
-        (show solveLoops (Term.base k R.unrelabel) = [] by simp [solveLoops, hc]).symm) rfl
+      ((show solveLoops (Term.base k R) = [] from solveLoops_of_noCut _ hcR).trans
+        (show solveLoops (Term.base k R.unrelabel) = [] from solveLoops_of_noCut _ hc).symm) rfl
       (fun h L => propMom_base_unrelabel k R h L)
       (fun h L => propMom_base_unrelabel { k with leadingPower := false } R h L) ℓ η ε
       fun L => preIntegrandD_wilson_relabel f left anti k hk R L η _

@@ -39,7 +39,8 @@ theorem isRegion_dual_fields (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) :
       target_one_quark := fun s e he e' he' eq eq' =>
         h.target_one_quark s e he e' he' ((hq e).mpr eq) ((hq e').mpr eq')
       target_no_ghost := fun s e he eg => h.target_no_ghost s e he ((hg e).mpr eg)
-      no_target_selfEnergy := h.no_target_selfEnergy }
+      no_target_selfEnergy := h.no_target_selfEnergy
+      H_photon := h.H_photon }
   · exact {
       target_mem := h.target_mem
       current_not_mem := h.current_not_mem
@@ -53,7 +54,8 @@ theorem isRegion_dual_fields (Γ : CutGraph nf) (A : Finset (Fin Γ.g.nV)) :
       target_one_quark := fun s e he e' he' eq eq' =>
         h.target_one_quark s e he e' he' ((hq e).mp eq) ((hq e').mp eq')
       target_no_ghost := fun s e he eg => h.target_no_ghost s e he ((hg e).mp eg)
-      no_target_selfEnergy := h.no_target_selfEnergy }
+      no_target_selfEnergy := h.no_target_selfEnergy
+      H_photon := h.H_photon }
 
 /-- **[R.15a.3.p2m.h17]** The geometric quark attachments do not depend on fermion-flow
 orientation. -/

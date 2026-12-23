@@ -94,8 +94,7 @@ theorem vertexLeftQ_targetLoop_isSome {th : QCDTheory} (a : Bool) (f : Fin th.nf
       cases a <;> fin_cases x <;> simp [FieldKind.dual]
     have heik : GE.eikCoord t.route j = false := by
       simp only [GE.eikCoord, beq_eq_false_iff_ne.mpr hfe, Bool.and_false]
-    unfold GE.solveLoops at hn
-    rw [hcr] at hn
+    rw [GE.solveLoops_of_oneCut t hcr] at hn
     cases hco : GE.coordLoop t 7 with
     | some j' => simp [GE.solveStep, hco] at hn
     | none =>

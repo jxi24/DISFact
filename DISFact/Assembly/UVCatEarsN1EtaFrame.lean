@@ -18,7 +18,7 @@ variable {nf : ℕ}
 /-- **[R.15a.3.E.h2y22a]** Without cut lines there are no cut loops. -/
 theorem cutLoop_eq_false_of_noCut {Γ : CutGraph nf} (t : Term Γ) (hc : cutReps (Γ := Γ) = [])
     (j : Fin Γ.g.loops) : cutLoop t j = false := by
-  have hs : solveLoops t = [] := by simp [solveLoops, hc]
+  have hs : solveLoops t = [] := solveLoops_of_noCut _ hc
   simp [cutLoop, hs]
 
 /-- **[R.15a.3.E.h2y22a]** Without cut lines the cut Jacobian [GE.E15m5] is `1`. -/

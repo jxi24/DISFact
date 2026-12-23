@@ -276,8 +276,7 @@ theorem vertexRightQ_solveLoops (a : Bool) (f : Fin nf) (t : Term (vertexRightQ 
     simp only [coordLoop, hfin, List.find?_cons, hc0, hc1]
     simp (config := {decide := true})
   have hcut1 : Canon.isCut (vertexRightQ a f) 1 = false := by simp [Canon.isCut]
-  unfold solveLoops
-  rw [vertexRightQ_cutReps]
+  rw [solveLoops_of_oneCut t (vertexRightQ_cutReps a f)]
   simp only [List.foldl_cons, List.foldl_nil, solveStep, hco, List.filterMap_cons,
     List.filterMap_nil, hfin, List.find?_cons, h7, eikCoord, hc0, hcut1]
   simp

@@ -153,8 +153,8 @@ theorem targetLoop_of_oneCut_oneLoop {Γ : CutGraph nf} (t : GE.Term Γ)
     {c : Fin Γ.g.nH} {j : Fin Γ.g.loops} (hc : GE.cutReps (Γ := Γ) = [c])
     (hj : List.finRange Γ.g.loops = [j]) (ha : t.route.loopCoeff c j ≠ 0)
     (he : GE.eikCoord t.route j = false) : targetLoop t = some j := by
-  simp only [targetLoop, hc, List.length_singleton, GE.solveLoops,
-    List.foldl_cons, List.foldl_nil, GE.solveStep]
+  rw [targetLoop, if_pos (by rw [hc]; rfl), GE.solveLoops_of_oneCut t hc]
+  simp only [GE.solveStep]
   cases hcoord : GE.coordLoop t c with
   | none => simp [hcoord, hj, ha, he]
   | some k =>

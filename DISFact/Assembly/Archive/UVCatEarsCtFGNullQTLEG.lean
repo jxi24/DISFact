@@ -75,7 +75,7 @@ theorem dot_hardMap_of_nil {Γ : CutGraph nf} (t : Term Γ) (hc : cutReps (Γ :=
     ∀ᵐ z ∂((volume : Measure (LoopMomenta Γ)).prod (volume : Measure (FreeLoop t → ℝ))),
       LC.dot (lcAdd (zlin c (hardMap t 0 0 z.1 z.2).1) a)
         (lcAdd (zlin c (hardMap t 0 0 z.1 z.2).1) a) ≠ 0 := by
-  have hfree : ∀ j, cutLoop t j = false := fun j => by simp [cutLoop, solveLoops, hc]
+  have hfree : ∀ j, cutLoop t j = false := fun j => by simp [cutLoop, solveLoops_of_noCut _ hc]
   have key := ae_dot_lineMom_ne_zero (n := Γ.g.loops) (J := FreeLoop t) (fun j => ⟨j, hfree j⟩)
     (fun i j h => congrArg Subtype.val h) c hj a
   refine ⟨Continuous.measurable ?_, ?_⟩

@@ -108,7 +108,8 @@ theorem vertexLeft_isRegion_target (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p3.h5zz57]** Both flavours (route (Q)): `{0}` is a region of `vertexLeftQ a f`
 (the dual case by [R.15a.3.p2m] `CutGraph.isRegion_dual_fields`). -/
@@ -170,7 +171,8 @@ theorem vertexLeft_isRegion_pair (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p3.h5zz57]** Both flavours (route (Q)): `{0, 3}` is a region of `vertexLeftQ a f`
 (the dual case by [R.15a.3.p2m] `CutGraph.isRegion_dual_fields`). -/

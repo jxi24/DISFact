@@ -554,8 +554,8 @@ P4.h7.h87 | DISFact.partonicTreeLegs_iff_mem_bornLabellings | AssemblyBornClassi
 P4.h7.h88 | DISFact.eq_of_mem_bornLabellings | AssemblyBornClassify.lean:326 | Two Born labelling classes sharing a graph have the same incoming parton
 P4.h7.h89 | DISFact.sum_disTree_eq_sum_bornLabellings | AssemblyBornClassify.lean:339 | The partonic endpoint sum can be restricted to the Born labellings of the spe...
 P4.h7.h90 | DISFact.antiHandbag_isRegion | AssemblyBornClassify.lean:352 | Reversing the Born handbag's fermion flow preserves the target region
-P4.h7.h91 | DISFact.born_region_eq_target | AssemblyBornClassify.lean:393 | In every order-zero DIS region the collinear vertex set consists of the targe...
-P4.h7.h92 | DISFact.nonempty_region_of_mem_bornLabellings | AssemblyBornClassify.lean:408 | Every relabelled Born handbag has a region, transported from its canonical ta...
+P4.h7.h91 | DISFact.born_region_eq_target | AssemblyBornClassify.lean:394 | In every order-zero DIS region the collinear vertex set consists of the targe...
+P4.h7.h92 | DISFact.nonempty_region_of_mem_bornLabellings | AssemblyBornClassify.lean:409 | Every relabelled Born handbag has a region, transported from its canonical ta...
 P4.h7.h21a | DISFact.cutReps_bornHandbag | AssemblyBornCut.lean:19 | The cut line of the Born handbag is half-edge `2`
 P4.h7.h21b | DISFact.eikCoord_bornHandbag | AssemblyBornCut.lean:23 | No loop of the Born handbag is an eikonal-cut loop
 P4.h7.h21 | DISFact.loopCoeff_pm_bornHandbag | AssemblyBornCut.lean:30 | Conservation around the Born handbag loop
@@ -782,11 +782,12 @@ R.15a.3.p2i.r1.h6 | DISFact.CutGraph.RelabelIso.targetLegs_map | CtHandbagRelabe
 R.15a.3.p2i.r1.h7 | DISFact.CutGraph.RelabelIso.compl_map | CtHandbagRelabelRegion.lean:76 | The complement of a mapped vertex set
 R.15a.3.p2i.r1.h8 | DISFact.CutGraph.RelabelIso.inducedConnected_map | CtHandbagRelabelRegion.lean:83 | Induced connectedness transports along an isomorphism
 R.15a.3.p2i.r1.h9 | DISFact.CutGraph.RelabelIso.noTargetSelfEnergy_map | CtHandbagRelabelRegion.lean:95 | The hard-part clause [RG.5a] transports along an isomorphism
-R.15a.3.p2i.r1.h10 | DISFact.CutGraph.RelabelIso.isRegion_map | CtHandbagRelabelRegion.lean:126 | The region condition [RG.5] transports along an isomorphism
-R.15a.3.p2i.r1.h11 | DISFact.CutGraph.RelabelIso.quarkAttach_map | CtHandbagRelabelRegion.lean:174 | Quark attachments [RG.11.d9] transport along an isomorphism
-R.15a.3.p2i.r1.h12 | DISFact.CtGraphs.sum_regionTerm_relabel_of_unique | CtHandbagRelabelRegion.lean:192 | Region sum of a relabelled graph with a unique region
-R.15a.3.p2i.r1.h13 | DISFact.CtGraphs.exists_unique_region_ctHandbag | CtHandbagRelabelRegion.lean:225 | Unique regions of the counterterm handbags
-R.15a.3.p2i.r1.h14 | DISFact.CtGraphs.sum_regionTerm_ctHandbag_relabel | CtHandbagRelabelRegion.lean:253 | Region sums of a handbag and of its labellings
+R.15a.3.p2i.r1.h9a | DISFact.CutGraph.RelabelIso.hardPhoton_map | CtHandbagRelabelRegion.lean:126 | The clause [RG.5b] transports along an isomorphism
+R.15a.3.p2i.r1.h10 | DISFact.CutGraph.RelabelIso.isRegion_map | CtHandbagRelabelRegion.lean:141 | The region condition [RG.5] transports along an isomorphism
+R.15a.3.p2i.r1.h11 | DISFact.CutGraph.RelabelIso.quarkAttach_map | CtHandbagRelabelRegion.lean:190 | Quark attachments [RG.11.d9] transport along an isomorphism
+R.15a.3.p2i.r1.h12 | DISFact.CtGraphs.sum_regionTerm_relabel_of_unique | CtHandbagRelabelRegion.lean:208 | Region sum of a relabelled graph with a unique region
+R.15a.3.p2i.r1.h13 | DISFact.CtGraphs.exists_unique_region_ctHandbag | CtHandbagRelabelRegion.lean:241 | Unique regions of the counterterm handbags
+R.15a.3.p2i.r1.h14 | DISFact.CtGraphs.sum_regionTerm_ctHandbag_relabel | CtHandbagRelabelRegion.lean:269 | Region sums of a handbag and of its labellings
 R.15a.3.p2i.h3 | DISFact.GE.onShellInsertion_unrelabel | CtHandbagRelabelRouting.lean:18 | The on-shell insertion test is invariant under pullback of the routing
 R.15a.3.p2i.h4 | DISFact.GE.hardShape_unrelabel | CtHandbagRelabelRouting.lean:39 | The hard shape, including its distinguished coordinate in the one-hard-loop c...
 R.15a.3.p2i.h5 | DISFact.GE.couplingFactor_relabel | CtHandbagRelabelRouting.lean:70 | Relabelling preserves the coupling factor of the bare dim-reg value
@@ -1146,37 +1147,37 @@ P4.h8.m.h21 | DISFact.OrderOne.projTerm_momenta | OrderOneCutRouting.lean:556 | 
 P4.h8.m.h22 | DISFact.OrderOne.lineMomentum_of_zcomb | OrderOneCutRouting.lean:580 | Line momenta agree when the loop parts and the photon coefficients do
 P4.h8.m.h23 | DISFact.OrderOne.exists_solveLoops_single | OrderOneCutRouting.lean:593 | Solve loop [GE.E14g] of a term with one cut line
 P4.h8.m1 | DISFact.OrderOne.isRegion_adjacent | OrderOneMatch.lean:25 | The target alone is a region of the cut-adjacent graph
-P4.h8.m2 | DISFact.OrderOne.quarkAttach_adjacent | OrderOneMatch.lean:87 | Quark attachments of the target region
-P4.h8.m3 | DISFact.OrderOne.oneTargetGluon_adjacent | OrderOneMatch.lean:96 | The only gluon line of the cut-adjacent graph joins the target to the emission
-P4.h8.m.d1 | DISFact.OrderOne.adjTerm | OrderOneMatch.lean:110 | The projected term of a routing of a labelled cut-adjacent graph at the image...
-P4.h8.m.d2 | DISFact.OrderOne.adjTerm₀ | OrderOneMatch.lean:125 | The projected term of the cut-adjacent representative at the target region
-P4.h8.m4 | DISFact.OrderOne.nodup_fields_adjacent | OrderOneMatch.lean:133 | Species are distinct at each vertex of the cut-adjacent graph
-P4.h8.m5 | DISFact.OrderOne.slots_adjacent | OrderOneMatch.lean:141 | Each species occurs at most once at a vertex of the cut-adjacent graph
-P4.h8.m.d3 | DISFact.OrderOne.adjChain | OrderOneMatch.lean:151 | The quark flow of the cut-adjacent graph, as outgoing quark half-edges
-P4.h8.m6 | DISFact.OrderOne.openChain_adjacent_relabel | OrderOneMatch.lean:155 | The open chain of a labelled cut-adjacent graph is the image of the chain of...
-P4.h8.m7 | DISFact.OrderOne.closedFermionLoops_adjacent_relabel | OrderOneMatch.lean:177 | No labelling of the cut-adjacent graph has a closed fermion loop
-P4.h8.m8 | DISFact.OrderOne.colorFactorD_adjacent_relabel | OrderOneMatch.lean:203 | The colour factor of the cut-adjacent graph transports along a relabelling
-P4.h8.m9 | DISFact.OrderOne.gnum_adjTerm | OrderOneMatch.lean:226 | The K-gluon marks of the projected term transport along a relabelling
-P4.h8.m10 | DISFact.OrderOne.preIntegrandD_adjTerm | OrderOneMatch.lean:254 | Pre-integrand of the projected cut-adjacent term along a relabelling , at equ...
-P4.h8.m11 | DISFact.OrderOne.termEvalDAt_adjTerm | OrderOneMatch.lean:345 | [GE.E29] of the projected cut-adjacent term along a relabelling
-P4.h8.m16 | DISFact.OrderOne.not_proportional_of_spans | OrderOneMatch.lean:382 | The target legs of a two-loop routing that they span are not all proportional...
-P4.h8.m19 | DISFact.OrderOne.legs_adjacent | OrderOneMatch.lean:419 | Loop coefficients of the target legs of the cut-adjacent graph in terms of th...
-P4.h8.m17 | DISFact.OrderOne.lines_ne_adjacent | OrderOneMatch.lean:449 | The uncut and the cut quark line of the cut-adjacent graph do not carry the s...
-P4.h8.m18 | DISFact.OrderOne.onShellInsertion_adjacent | OrderOneMatch.lean:469 | The cut-adjacent graph has no on-shell self-energy insertion [GE.E27b]
-P4.h8.m20 | DISFact.OrderOne.forms_adjacent | OrderOneMatch.lean:516 | Every half-edge of the cut-adjacent graph carries, up to sign, the loop momen...
-P4.h8.m.d13 | DISFact.OrderOne.adjCutEnd | OrderOneMatch.lean:545 | Left half-edge of the cut quark line of the cut-adjacent graph
-P4.h8.m21 | DISFact.OrderOne.solveLoops_adjacent | OrderOneMatch.lean:548 | Solve loop of the cut-adjacent graph
-P4.h8.m22 | DISFact.OrderOne.qCoeff_adjacent | OrderOneMatch.lean:610 | Photon coefficients of the cut-adjacent graph when `q` avoids the target legs
-P4.h8.m23 | DISFact.OrderOne.flow_det_adjacent | OrderOneMatch.lean:649 | Flows of the cut-adjacent graph are fixed by the legs `0` and `2`
-P4.h8.m24 | DISFact.OrderOne.inflow_adjacent | OrderOneMatch.lean:680 | The projected cut-adjacent term is [P4.h8.m.d11], and all loops flow into its...
-P4.h8.m25 | DISFact.OrderOne.termEvalDAt_adjTerm₀_cut | OrderOneMatch.lean:689 | The two-loop cut formula [P4.h8.m.h13] for the projected cut-adjacent term
-P4.h8.m26 | DISFact.OrderOne.preIntegrandD_adjTerm₀_congr | OrderOneMatch.lean:747 | The projected cut-adjacent pre-integrand depends on the routing through the l...
-P4.h8.m12 | DISFact.OrderOne.integral_termEvalDAt_adjTerm₀_routing | OrderOneMatch.lean:804 | Routing independence of the projected cut-adjacent term
-P4.h8.r1 | DISFact.OrderOne.evalD_adjacent_relabel | OrderOneMatch.lean:828 | Relabelling invariance of the projected cut-adjacent term
-P4.h8.r2.h6 | DISFact.OrderOne.pdfGraphValue_of_spans | OrderOneMatch.lean:910 | The value of a PDF graph whose routing spans the target legs as a tree integr...
-P4.h8.r2 | DISFact.OrderOne.pdfGraphValue_wilson_relabel | OrderOneMatch.lean:936 | Relabelling invariance of the one-emission Wilson values [P4.h8.d2] (uses [P4...
-P4.h8.m13 | DISFact.OrderOne.sum_pdfGraphValue_wilson | OrderOneMatch.lean:989 | The Wilson class sum is the number of labellings times the representative
-P4.h8.m14 | DISFact.OrderOne.sum_regionTerm_adjacent | OrderOneMatch.lean:1005 | The region sum of a labelled cut-adjacent graph is the target projection of t...
+P4.h8.m2 | DISFact.OrderOne.quarkAttach_adjacent | OrderOneMatch.lean:89 | Quark attachments of the target region
+P4.h8.m3 | DISFact.OrderOne.oneTargetGluon_adjacent | OrderOneMatch.lean:98 | The only gluon line of the cut-adjacent graph joins the target to the emission
+P4.h8.m.d1 | DISFact.OrderOne.adjTerm | OrderOneMatch.lean:112 | The projected term of a routing of a labelled cut-adjacent graph at the image...
+P4.h8.m.d2 | DISFact.OrderOne.adjTerm₀ | OrderOneMatch.lean:127 | The projected term of the cut-adjacent representative at the target region
+P4.h8.m4 | DISFact.OrderOne.nodup_fields_adjacent | OrderOneMatch.lean:135 | Species are distinct at each vertex of the cut-adjacent graph
+P4.h8.m5 | DISFact.OrderOne.slots_adjacent | OrderOneMatch.lean:143 | Each species occurs at most once at a vertex of the cut-adjacent graph
+P4.h8.m.d3 | DISFact.OrderOne.adjChain | OrderOneMatch.lean:153 | The quark flow of the cut-adjacent graph, as outgoing quark half-edges
+P4.h8.m6 | DISFact.OrderOne.openChain_adjacent_relabel | OrderOneMatch.lean:157 | The open chain of a labelled cut-adjacent graph is the image of the chain of...
+P4.h8.m7 | DISFact.OrderOne.closedFermionLoops_adjacent_relabel | OrderOneMatch.lean:179 | No labelling of the cut-adjacent graph has a closed fermion loop
+P4.h8.m8 | DISFact.OrderOne.colorFactorD_adjacent_relabel | OrderOneMatch.lean:205 | The colour factor of the cut-adjacent graph transports along a relabelling
+P4.h8.m9 | DISFact.OrderOne.gnum_adjTerm | OrderOneMatch.lean:228 | The K-gluon marks of the projected term transport along a relabelling
+P4.h8.m10 | DISFact.OrderOne.preIntegrandD_adjTerm | OrderOneMatch.lean:256 | Pre-integrand of the projected cut-adjacent term along a relabelling , at equ...
+P4.h8.m11 | DISFact.OrderOne.termEvalDAt_adjTerm | OrderOneMatch.lean:347 | [GE.E29] of the projected cut-adjacent term along a relabelling
+P4.h8.m16 | DISFact.OrderOne.not_proportional_of_spans | OrderOneMatch.lean:384 | The target legs of a two-loop routing that they span are not all proportional...
+P4.h8.m19 | DISFact.OrderOne.legs_adjacent | OrderOneMatch.lean:421 | Loop coefficients of the target legs of the cut-adjacent graph in terms of th...
+P4.h8.m17 | DISFact.OrderOne.lines_ne_adjacent | OrderOneMatch.lean:451 | The uncut and the cut quark line of the cut-adjacent graph do not carry the s...
+P4.h8.m18 | DISFact.OrderOne.onShellInsertion_adjacent | OrderOneMatch.lean:471 | The cut-adjacent graph has no on-shell self-energy insertion [GE.E27b]
+P4.h8.m20 | DISFact.OrderOne.forms_adjacent | OrderOneMatch.lean:518 | Every half-edge of the cut-adjacent graph carries, up to sign, the loop momen...
+P4.h8.m.d13 | DISFact.OrderOne.adjCutEnd | OrderOneMatch.lean:547 | Left half-edge of the cut quark line of the cut-adjacent graph
+P4.h8.m21 | DISFact.OrderOne.solveLoops_adjacent | OrderOneMatch.lean:550 | Solve loop of the cut-adjacent graph
+P4.h8.m22 | DISFact.OrderOne.qCoeff_adjacent | OrderOneMatch.lean:612 | Photon coefficients of the cut-adjacent graph when `q` avoids the target legs
+P4.h8.m23 | DISFact.OrderOne.flow_det_adjacent | OrderOneMatch.lean:651 | Flows of the cut-adjacent graph are fixed by the legs `0` and `2`
+P4.h8.m24 | DISFact.OrderOne.inflow_adjacent | OrderOneMatch.lean:682 | The projected cut-adjacent term is [P4.h8.m.d11], and all loops flow into its...
+P4.h8.m25 | DISFact.OrderOne.termEvalDAt_adjTerm₀_cut | OrderOneMatch.lean:691 | The two-loop cut formula [P4.h8.m.h13] for the projected cut-adjacent term
+P4.h8.m26 | DISFact.OrderOne.preIntegrandD_adjTerm₀_congr | OrderOneMatch.lean:749 | The projected cut-adjacent pre-integrand depends on the routing through the l...
+P4.h8.m12 | DISFact.OrderOne.integral_termEvalDAt_adjTerm₀_routing | OrderOneMatch.lean:806 | Routing independence of the projected cut-adjacent term
+P4.h8.r1 | DISFact.OrderOne.evalD_adjacent_relabel | OrderOneMatch.lean:830 | Relabelling invariance of the projected cut-adjacent term
+P4.h8.r2.h6 | DISFact.OrderOne.pdfGraphValue_of_spans | OrderOneMatch.lean:912 | The value of a PDF graph whose routing spans the target legs as a tree integr...
+P4.h8.r2 | DISFact.OrderOne.pdfGraphValue_wilson_relabel | OrderOneMatch.lean:938 | Relabelling invariance of the one-emission Wilson values [P4.h8.d2] (uses [P4...
+P4.h8.m13 | DISFact.OrderOne.sum_pdfGraphValue_wilson | OrderOneMatch.lean:991 | The Wilson class sum is the number of labellings times the representative
+P4.h8.m14 | DISFact.OrderOne.sum_regionTerm_adjacent | OrderOneMatch.lean:1007 | The region sum of a labelled cut-adjacent graph is the target projection of t...
 P4.h8.s2.z32 | DISFact.pdfPreIntegrandD_eq_zero_of_gluonic | OrderOnePdf.lean:21 | A PDF term whose graph has a `ggg` or ghost vertex is outside the scope of th...
 P4.h8.s2.z33 | DISFact.pdfGraphValue_one_eq_zero_of_gluonic | OrderOnePdf.lean:49 | An order-one quark or antiquark PDF graph with a `ggg` or ghost vertex has va...
 P4.h8.s2.z4 | DISFact.pdfGraphValue_one_eq_zero_of_targetOnly | OrderOnePdf.lean:154 | An order-one PDF graph with a target-only `qqg` insertion has value `0` for s...
@@ -1477,28 +1478,28 @@ R.15a.3.p2j.h1 | DISFact.CtGraphs.card_labellings_of_rigid | PartnerIdentity.lea
 R.15a.3.p2j.h2 | DISFact.CtGraphs.card_labellings_rep | PartnerIdentity.lean:109 | Each counterterm handbag has `nV! · nH!` labellings (no nontrivial automorphism)
 R.15a.3.p2j.h3 | DISFact.CtGraphs.card_labellings_rep_mul_label | PartnerIdentity.lean:126 | With the label factor `1/(nV! nH!)` of the evaluator, each labelling class of...
 R.15a.3.p2m.h1 | DISFact.CutGraph.isRegion_dual_fields | PartnerIdentityAnti.lean:19 | The region condition is invariant under dualizing the fields
-R.15a.3.p2m.h17 | DISFact.CutGraph.quarkAttach_dual_fields | PartnerIdentityAnti.lean:60 | The geometric quark attachments do not depend on fermion-flow orientation
-R.15a.3.p2m.h2 | DISFact.CtGraphs.openChain_antiCtCurrent | PartnerIdentityAnti.lean:76 | The antiquark current-counterterm chains traverse the cut from `5`
-R.15a.3.p2m.h3 | DISFact.CtGraphs.openChain_antiCtQuark | PartnerIdentityAnti.lean:84 | The antiquark quark-counterterm chains follow the reversed fermion flow
-R.15a.3.p2m.h4 | DISFact.CtGraphs.cut_data_antiCtCurrent | PartnerIdentityAnti.lean:93 | Neither antiquark current-counterterm handbag has a closed fermion loop and t...
-R.15a.3.p2m.h5 | DISFact.CtGraphs.cut_data_antiCtQuark | PartnerIdentityAnti.lean:103 | Neither antiquark quark-counterterm handbag has a closed fermion loop and the...
-R.15a.3.p2m.h8 | DISFact.CtGraphs.routingOfDualFields | PartnerIdentityAnti.lean:113 | A routing on a graph with dual fields gives a routing with the same coefficie...
-R.15a.3.p2m.h9 | DISFact.CtGraphs.routing_antiCtCurrentLeft | PartnerIdentityAnti.lean:127 | The left current-counterterm antiquark handbag has a tree hard part in its DI...
-R.15a.3.p2m.h10 | DISFact.CtGraphs.routing_antiCtCurrentRight | PartnerIdentityAnti.lean:139 | The right current-counterterm antiquark handbag has a tree hard part in its D...
-R.15a.3.p2m.h11 | DISFact.CtGraphs.routing_antiCtQuarkLeft | PartnerIdentityAnti.lean:151 | The left quark-counterterm antiquark handbag has a tree hard part in its DIS...
-R.15a.3.p2m.h12 | DISFact.CtGraphs.routing_antiCtQuarkRight | PartnerIdentityAnti.lean:162 | The right quark-counterterm antiquark handbag has a tree hard part in its DIS...
-R.15a.3.p2m.h13 | DISFact.CtGraphs.pairCuts_nested_antiCtQuarkLeft | PartnerIdentityAnti.lean:173 | The left extended region has the reversed flow pair with positions `(0, 2)`;...
-R.15a.3.p2m.h14 | DISFact.CtGraphs.pairCuts_nested_antiCtQuarkRight | PartnerIdentityAnti.lean:179 | The right extended region has the reversed flow pair with positions `(1, 3)`;...
-R.15a.3.p2m.h15 | DISFact.CtGraphs.antiCtQuarkLeft_approxTerm | PartnerIdentityAnti.lean:185 | The antiquark left extended approximation uses the same geometric attachment...
-R.15a.3.p2m.h16 | DISFact.CtGraphs.antiCtQuarkRight_approxTerm | PartnerIdentityAnti.lean:197 | The antiquark right extended approximation uses the same geometric attachment...
-R.15a.3.p2m.h18 | DISFact.CtGraphs.antiCtCurrentLeft_approxTerm_target | PartnerIdentityAnti.lean:209 | The target approximation keeps the geometric pair `.quark 0 1` on the left an...
-R.15a.3.p2m.h19 | DISFact.CtGraphs.antiCtCurrentRight_approxTerm_target | PartnerIdentityAnti.lean:230 | The target approximation keeps the geometric pair `.quark 0 1` on the right a...
-R.15a.3.p2m.h20 | DISFact.CtGraphs.antiCtQuarkLeft_approxTerm_target | PartnerIdentityAnti.lean:251 | The target approximation keeps the geometric pair `.quark 0 1` on the left an...
-R.15a.3.p2m.h21 | DISFact.CtGraphs.antiCtQuarkRight_approxTerm_target | PartnerIdentityAnti.lean:272 | The target approximation keeps the geometric pair `.quark 0 1` on the right a...
-R.15a.3.p2m.h22 | DISFact.CtGraphs.sum_regionTerm_antiCtCurrentLeft | PartnerIdentityAnti.lean:292 | Sum of the region terms for [R.15a.3.c10]
-R.15a.3.p2m.h23 | DISFact.CtGraphs.sum_regionTerm_antiCtCurrentRight | PartnerIdentityAnti.lean:305 | Sum of the region terms for [R.15a.3.c11]
-R.15a.3.p2m.h24 | DISFact.CtGraphs.sum_regionTerm_antiCtQuarkLeft | PartnerIdentityAnti.lean:321 | Region sum of the left antiquark quark-counterterm handbag [R.15a.3.c12]
-R.15a.3.p2m.h25 | DISFact.CtGraphs.sum_regionTerm_antiCtQuarkRight | PartnerIdentityAnti.lean:337 | Region sum of the right antiquark quark-counterterm handbag [R.15a.3.c13]
+R.15a.3.p2m.h17 | DISFact.CutGraph.quarkAttach_dual_fields | PartnerIdentityAnti.lean:62 | The geometric quark attachments do not depend on fermion-flow orientation
+R.15a.3.p2m.h2 | DISFact.CtGraphs.openChain_antiCtCurrent | PartnerIdentityAnti.lean:78 | The antiquark current-counterterm chains traverse the cut from `5`
+R.15a.3.p2m.h3 | DISFact.CtGraphs.openChain_antiCtQuark | PartnerIdentityAnti.lean:86 | The antiquark quark-counterterm chains follow the reversed fermion flow
+R.15a.3.p2m.h4 | DISFact.CtGraphs.cut_data_antiCtCurrent | PartnerIdentityAnti.lean:95 | Neither antiquark current-counterterm handbag has a closed fermion loop and t...
+R.15a.3.p2m.h5 | DISFact.CtGraphs.cut_data_antiCtQuark | PartnerIdentityAnti.lean:105 | Neither antiquark quark-counterterm handbag has a closed fermion loop and the...
+R.15a.3.p2m.h8 | DISFact.CtGraphs.routingOfDualFields | PartnerIdentityAnti.lean:115 | A routing on a graph with dual fields gives a routing with the same coefficie...
+R.15a.3.p2m.h9 | DISFact.CtGraphs.routing_antiCtCurrentLeft | PartnerIdentityAnti.lean:129 | The left current-counterterm antiquark handbag has a tree hard part in its DI...
+R.15a.3.p2m.h10 | DISFact.CtGraphs.routing_antiCtCurrentRight | PartnerIdentityAnti.lean:141 | The right current-counterterm antiquark handbag has a tree hard part in its D...
+R.15a.3.p2m.h11 | DISFact.CtGraphs.routing_antiCtQuarkLeft | PartnerIdentityAnti.lean:153 | The left quark-counterterm antiquark handbag has a tree hard part in its DIS...
+R.15a.3.p2m.h12 | DISFact.CtGraphs.routing_antiCtQuarkRight | PartnerIdentityAnti.lean:164 | The right quark-counterterm antiquark handbag has a tree hard part in its DIS...
+R.15a.3.p2m.h13 | DISFact.CtGraphs.pairCuts_nested_antiCtQuarkLeft | PartnerIdentityAnti.lean:175 | The left extended region has the reversed flow pair with positions `(0, 2)`;...
+R.15a.3.p2m.h14 | DISFact.CtGraphs.pairCuts_nested_antiCtQuarkRight | PartnerIdentityAnti.lean:181 | The right extended region has the reversed flow pair with positions `(1, 3)`;...
+R.15a.3.p2m.h15 | DISFact.CtGraphs.antiCtQuarkLeft_approxTerm | PartnerIdentityAnti.lean:187 | The antiquark left extended approximation uses the same geometric attachment...
+R.15a.3.p2m.h16 | DISFact.CtGraphs.antiCtQuarkRight_approxTerm | PartnerIdentityAnti.lean:199 | The antiquark right extended approximation uses the same geometric attachment...
+R.15a.3.p2m.h18 | DISFact.CtGraphs.antiCtCurrentLeft_approxTerm_target | PartnerIdentityAnti.lean:211 | The target approximation keeps the geometric pair `.quark 0 1` on the left an...
+R.15a.3.p2m.h19 | DISFact.CtGraphs.antiCtCurrentRight_approxTerm_target | PartnerIdentityAnti.lean:232 | The target approximation keeps the geometric pair `.quark 0 1` on the right a...
+R.15a.3.p2m.h20 | DISFact.CtGraphs.antiCtQuarkLeft_approxTerm_target | PartnerIdentityAnti.lean:253 | The target approximation keeps the geometric pair `.quark 0 1` on the left an...
+R.15a.3.p2m.h21 | DISFact.CtGraphs.antiCtQuarkRight_approxTerm_target | PartnerIdentityAnti.lean:274 | The target approximation keeps the geometric pair `.quark 0 1` on the right a...
+R.15a.3.p2m.h22 | DISFact.CtGraphs.sum_regionTerm_antiCtCurrentLeft | PartnerIdentityAnti.lean:294 | Sum of the region terms for [R.15a.3.c10]
+R.15a.3.p2m.h23 | DISFact.CtGraphs.sum_regionTerm_antiCtCurrentRight | PartnerIdentityAnti.lean:307 | Sum of the region terms for [R.15a.3.c11]
+R.15a.3.p2m.h24 | DISFact.CtGraphs.sum_regionTerm_antiCtQuarkLeft | PartnerIdentityAnti.lean:323 | Region sum of the left antiquark quark-counterterm handbag [R.15a.3.c12]
+R.15a.3.p2m.h25 | DISFact.CtGraphs.sum_regionTerm_antiCtQuarkRight | PartnerIdentityAnti.lean:339 | Region sum of the right antiquark quark-counterterm handbag [R.15a.3.c13]
 R.15a.3.p2m.h98 | DISFact.CtGraphs.loopCoeff_pm_antiCtCurrentLeft | PartnerIdentityAntiBare.lean:19 | Loop coefficients of [R.15a.3.c10] agree up to sign (via the dual-field routi...
 R.15a.3.p2m.h98 | DISFact.CtGraphs.loopCoeff_pm_antiCtCurrentRight | PartnerIdentityAntiBare.lean:25 | Loop coefficients of [R.15a.3.c11] agree up to sign
 R.15a.3.p2m.h98 | DISFact.CtGraphs.loopCoeff_pm_antiCtQuarkLeft | PartnerIdentityAntiBare.lean:31 | Loop coefficients of [R.15a.3.c12] agree up to sign
@@ -1697,35 +1698,35 @@ R.15a.3.p2j.h102 | DISFact.CtGraphs.partner_sum_right_of_integrable | PartnerIde
 R.15a.3.p2j.h103 | DISFact.CtGraphs.disKin_q_minus_ne_zero | PartnerIdentityLimit.lean:417 | In the DIS frame [GE.3a], `q⁻ = Q²/(2x_N P⁺) ≠ 0` for `x > 0`, `Q ≠ 0`
 R.15a.3.p2j.h104 | DISFact.CtGraphs.partner_sum_eventually_of_integrable | PartnerIdentityLimit.lean:430 | The first two conjuncts of [R.15a.3.p2j] from the integrability of the `ctCur...
 R.15a.3.p2j.h55 | DISFact.GE.solveLoops_eq_of_oneCut | PartnerIdentityMomenta.lean:28 | Solve loops with one loop and one cut line
-R.15a.3.p2j.h56 | DISFact.GE.cutIdx_val_eq_zero | PartnerIdentityMomenta.lean:49 | With one cut line, the cut-line index type is a singleton
-R.15a.3.p2j.h57 | DISFact.GE.cutReps_get_of_oneCut | PartnerIdentityMomenta.lean:56 | With one cut line `c`, every cut-line index names `c`
-R.15a.3.p2j.h58 | DISFact.GE.inv_mulVec_of_subsingleton | PartnerIdentityMomenta.lean:63 | Inverse of a matrix on a one-point index type applied to a vector
-R.15a.3.p2j.h59 | DISFact.GE.lineMomentum_assembleD_of_oneCut | PartnerIdentityMomenta.lean:79 | The cut line is on shell at the solved momenta [GE.E14c] (four dimensions, `l...
-R.15a.3.p2j.h61 | DISFact.GE.lineMomentum_of_neg | PartnerIdentityMomenta.lean:115 | Line momenta of two half-edges with opposite coefficients are opposite
-R.15a.3.p2j.h62 | DISFact.GE.lineMomentum_of_shift | PartnerIdentityMomenta.lean:123 | Line momenta of two half-edges with equal loop coefficients differ by a multi...
-R.15a.3.p2j.h63 | DISFact.GE.termEvalDAt_base_of_oneCut | PartnerIdentityMomenta.lean:131 | Value at fixed light-front variables of a one-cut base term [GE.E29]
-R.15a.3.p2j.h64 | DISFact.GE.loopCoeff_eq_pm_one | PartnerIdentityMomenta.lean:166 | If every half-edge has loop-`j` coefficient `±` that of `h₀`, the coefficient...
-R.15a.3.p2j.h65 | DISFact.GE.lineMomentum_congr | PartnerIdentityMomenta.lean:174 | Half-edges with equal coefficients carry equal momenta
-R.15a.3.p2j.h66 | DISFact.GE.lfMom | PartnerIdentityMomenta.lean:182 | Light-front part of a line momentum at the light-front loop variables (it doe...
-R.15a.3.p2j.h67 | DISFact.GE.lfMom_eq | PartnerIdentityMomenta.lean:187 | With one loop, [R.15a.3.p2j.h66] is affine in the loop variables
-R.15a.3.p2j.h68 | DISFact.GE.handbag_moms | PartnerIdentityMomenta.lean:198 | Momenta of a handbag at the solved momenta
-R.15a.3.p2j.h69 | DISFact.GE.integral_comp_affine_loop | PartnerIdentityMomenta.lean:226 | Affine change of variables on one-point loop spaces
-R.15a.3.p2j.h70 | DISFact.CtGraphs.loop_eq_of_loops_one | PartnerIdentityMomenta.lean:267 | Any two loop indices of a one-loop graph agree
-R.15a.3.p2j.h71 | DISFact.CtGraphs.cutReps_ctHandbags | PartnerIdentityMomenta.lean:271 | The cut line of each counterterm handbag is half-edge `2`
-R.15a.3.p2j.h72 | DISFact.CtGraphs.eikCoord_ctHandbags | PartnerIdentityMomenta.lean:278 | No loop of a counterterm handbag is an eikonal-cut loop
-R.15a.3.p2j.h73 | DISFact.CtGraphs.coeff_ctCurrentLeft | PartnerIdentityMomenta.lean:290 | Conservation in the left `ctCurrent` handbag
-R.15a.3.p2j.h74 | DISFact.CtGraphs.coeff_ctCurrentRight | PartnerIdentityMomenta.lean:310 | Conservation in the right `ctCurrent` handbag (as [h73])
-R.15a.3.p2j.h75 | DISFact.CtGraphs.coeff_ctQuarkLeft | PartnerIdentityMomenta.lean:331 | Conservation in the left `ctQuark` handbag
-R.15a.3.p2j.h76 | DISFact.CtGraphs.coeff_ctQuarkRight | PartnerIdentityMomenta.lean:365 | Conservation in the right `ctQuark` handbag
-R.15a.3.p2j.h77 | DISFact.CtGraphs.legMom | PartnerIdentityMomenta.lean:399 | Target-leg momentum of a handbag at the light-front part `p` of the cut momentum
-R.15a.3.p2j.h78 | DISFact.CtGraphs.termEvalDAt_ctQuarkLeft_eq | PartnerIdentityMomenta.lean:405 | The partner identity at fixed light-front variables, left side ([GE.E29], B61...
-R.15a.3.p2j.h79 | DISFact.CtGraphs.termEvalDAt_ctQuarkRight_eq | PartnerIdentityMomenta.lean:453 | The partner identity at fixed light-front variables, right side (as [h78], wi...
-R.15a.3.p2j.h80 | DISFact.CtGraphs.integral_termEvalDAt_ctQuarkLeft | PartnerIdentityMomenta.lean:502 | The partner identity under the loop integral, left side ([GE.E29], [GE.E31a],...
-R.15a.3.p2j.h81 | DISFact.CtGraphs.integral_termEvalDAt_ctQuarkRight | PartnerIdentityMomenta.lean:541 | The partner identity under the loop integral, right side (as [h80])
-R.15a.3.p2j.h82 | DISFact.CtGraphs.ctCoeff_ctHandbags | PartnerIdentityMomenta.lean:582 | Counterterm coefficients of the handbags ([GE.15l], B61 step 2 (d))
-R.15a.3.p2j.h83 | DISFact.CtGraphs.ctCoeff_ctQuark_eq_ctCurrent | PartnerIdentityMomenta.lean:595 | With the Ward identity `δ₁ = δ₂` ([H2.w]) the partners have equal counterterm...
-R.15a.3.p2j.h84 | DISFact.CtGraphs.termEvalDAt_eta_indep | PartnerIdentityMomenta.lean:609 | A pre-integrand that does not depend on `η` (at regulated direction `dir`) gi...
-R.15a.3.p2j.h85 | DISFact.CtGraphs.tendsto_integral_mul_div_add_sI | PartnerIdentityMomenta.lean:621 | The `±iη` factor drops out under the integral ([R.15a.3.p2g] with the sign `s...
+R.15a.3.p2j.h56 | DISFact.GE.cutIdx_val_eq_zero | PartnerIdentityMomenta.lean:47 | With one cut line, the cut-line index type is a singleton
+R.15a.3.p2j.h57 | DISFact.GE.cutReps_get_of_oneCut | PartnerIdentityMomenta.lean:54 | With one cut line `c`, every cut-line index names `c`
+R.15a.3.p2j.h58 | DISFact.GE.inv_mulVec_of_subsingleton | PartnerIdentityMomenta.lean:61 | Inverse of a matrix on a one-point index type applied to a vector
+R.15a.3.p2j.h59 | DISFact.GE.lineMomentum_assembleD_of_oneCut | PartnerIdentityMomenta.lean:77 | The cut line is on shell at the solved momenta [GE.E14c] (four dimensions, `l...
+R.15a.3.p2j.h61 | DISFact.GE.lineMomentum_of_neg | PartnerIdentityMomenta.lean:113 | Line momenta of two half-edges with opposite coefficients are opposite
+R.15a.3.p2j.h62 | DISFact.GE.lineMomentum_of_shift | PartnerIdentityMomenta.lean:121 | Line momenta of two half-edges with equal loop coefficients differ by a multi...
+R.15a.3.p2j.h63 | DISFact.GE.termEvalDAt_base_of_oneCut | PartnerIdentityMomenta.lean:129 | Value at fixed light-front variables of a one-cut base term [GE.E29]
+R.15a.3.p2j.h64 | DISFact.GE.loopCoeff_eq_pm_one | PartnerIdentityMomenta.lean:164 | If every half-edge has loop-`j` coefficient `±` that of `h₀`, the coefficient...
+R.15a.3.p2j.h65 | DISFact.GE.lineMomentum_congr | PartnerIdentityMomenta.lean:172 | Half-edges with equal coefficients carry equal momenta
+R.15a.3.p2j.h66 | DISFact.GE.lfMom | PartnerIdentityMomenta.lean:180 | Light-front part of a line momentum at the light-front loop variables (it doe...
+R.15a.3.p2j.h67 | DISFact.GE.lfMom_eq | PartnerIdentityMomenta.lean:185 | With one loop, [R.15a.3.p2j.h66] is affine in the loop variables
+R.15a.3.p2j.h68 | DISFact.GE.handbag_moms | PartnerIdentityMomenta.lean:196 | Momenta of a handbag at the solved momenta
+R.15a.3.p2j.h69 | DISFact.GE.integral_comp_affine_loop | PartnerIdentityMomenta.lean:224 | Affine change of variables on one-point loop spaces
+R.15a.3.p2j.h70 | DISFact.CtGraphs.loop_eq_of_loops_one | PartnerIdentityMomenta.lean:265 | Any two loop indices of a one-loop graph agree
+R.15a.3.p2j.h71 | DISFact.CtGraphs.cutReps_ctHandbags | PartnerIdentityMomenta.lean:269 | The cut line of each counterterm handbag is half-edge `2`
+R.15a.3.p2j.h72 | DISFact.CtGraphs.eikCoord_ctHandbags | PartnerIdentityMomenta.lean:276 | No loop of a counterterm handbag is an eikonal-cut loop
+R.15a.3.p2j.h73 | DISFact.CtGraphs.coeff_ctCurrentLeft | PartnerIdentityMomenta.lean:288 | Conservation in the left `ctCurrent` handbag
+R.15a.3.p2j.h74 | DISFact.CtGraphs.coeff_ctCurrentRight | PartnerIdentityMomenta.lean:308 | Conservation in the right `ctCurrent` handbag (as [h73])
+R.15a.3.p2j.h75 | DISFact.CtGraphs.coeff_ctQuarkLeft | PartnerIdentityMomenta.lean:329 | Conservation in the left `ctQuark` handbag
+R.15a.3.p2j.h76 | DISFact.CtGraphs.coeff_ctQuarkRight | PartnerIdentityMomenta.lean:363 | Conservation in the right `ctQuark` handbag
+R.15a.3.p2j.h77 | DISFact.CtGraphs.legMom | PartnerIdentityMomenta.lean:397 | Target-leg momentum of a handbag at the light-front part `p` of the cut momentum
+R.15a.3.p2j.h78 | DISFact.CtGraphs.termEvalDAt_ctQuarkLeft_eq | PartnerIdentityMomenta.lean:403 | The partner identity at fixed light-front variables, left side ([GE.E29], B61...
+R.15a.3.p2j.h79 | DISFact.CtGraphs.termEvalDAt_ctQuarkRight_eq | PartnerIdentityMomenta.lean:451 | The partner identity at fixed light-front variables, right side (as [h78], wi...
+R.15a.3.p2j.h80 | DISFact.CtGraphs.integral_termEvalDAt_ctQuarkLeft | PartnerIdentityMomenta.lean:500 | The partner identity under the loop integral, left side ([GE.E29], [GE.E31a],...
+R.15a.3.p2j.h81 | DISFact.CtGraphs.integral_termEvalDAt_ctQuarkRight | PartnerIdentityMomenta.lean:539 | The partner identity under the loop integral, right side (as [h80])
+R.15a.3.p2j.h82 | DISFact.CtGraphs.ctCoeff_ctHandbags | PartnerIdentityMomenta.lean:580 | Counterterm coefficients of the handbags ([GE.15l], B61 step 2 (d))
+R.15a.3.p2j.h83 | DISFact.CtGraphs.ctCoeff_ctQuark_eq_ctCurrent | PartnerIdentityMomenta.lean:593 | With the Ward identity `δ₁ = δ₂` ([H2.w]) the partners have equal counterterm...
+R.15a.3.p2j.h84 | DISFact.CtGraphs.termEvalDAt_eta_indep | PartnerIdentityMomenta.lean:607 | A pre-integrand that does not depend on `η` (at regulated direction `dir`) gi...
+R.15a.3.p2j.h85 | DISFact.CtGraphs.tendsto_integral_mul_div_add_sI | PartnerIdentityMomenta.lean:619 | The `±iη` factor drops out under the integral ([R.15a.3.p2g] with the sign `s...
 R.15a.3.p2j.h165 | DISFact.CtGraphs.pairHardMatD_ctCurrentLeft | PartnerIdentityProjected.lean:25 | Hard matrix of the left `ctCurrent` handbag [GE.E24x] at regulated direction `0`
 R.15a.3.p2j.h166 | DISFact.CtGraphs.flatMatD_vec3_lT | PartnerIdentityProjected.lean:53 | [GE.E24g] of a line of three slashed vectors plus zero `l̸_T` terms in the la...
 R.15a.3.p2j.h167 | DISFact.CtGraphs.gPlus_mul_slash_self | PartnerIdentityProjected.lean:66 | `γ⁺ k̸ k̸ = k² γ⁺`
@@ -1825,30 +1826,30 @@ R.15a.3.p2j.h216 | DISFact.CtGraphs.propMom_two_target_ctCurrentLeft | PartnerId
 R.15a.3.p2j.h217 | DISFact.CtGraphs.propMom_two_pairTermLeft | PartnerIdentityProjectedR.lean:850 | In `T_{03}Γ` of the left `ctQuark` handbag the cut line `2` carries the colli...
 R.15a.3.p2j.h218 | DISFact.CtGraphs.termEvalDAt_pairTermLeft_eq | PartnerIdentityProjectedR.lean:885 | Pointwise partner identity of the projected left terms ([GE.E29], [R.15a.3.p2...
 R.15a.3.p2j.h126 | DISFact.CtGraphs.isRegion_ctCurrentLeft | PartnerIdentityRegions.lean:22 | `A = {target}` is a region of the left `ctCurrent` handbag
-R.15a.3.p2j.h127 | DISFact.CtGraphs.isRegion_ctCurrentRight | PartnerIdentityRegions.lean:62 | `A = {target}` is a region of the right `ctCurrent` handbag
-R.15a.3.p2j.h128 | DISFact.CtGraphs.not_isRegion_ctQuarkLeft_target | PartnerIdentityRegions.lean:105 | The left quark-counterterm handbag excludes the target-only region
-R.15a.3.p2j.h129 | DISFact.CtGraphs.isRegion_ctQuarkLeft_pair | PartnerIdentityRegions.lean:113 | `A = {target, ctQuark}` is a region of the left `ctQuark` handbag
-R.15a.3.p2j.h130 | DISFact.CtGraphs.not_isRegion_ctQuarkRight_target | PartnerIdentityRegions.lean:158 | The right quark-counterterm handbag excludes the target-only region
-R.15a.3.p2j.h131 | DISFact.CtGraphs.isRegion_ctQuarkRight_pair | PartnerIdentityRegions.lean:166 | `A = {target, ctQuark}` is a region of the right `ctQuark` handbag
-R.15a.3.p2j.h132 | DISFact.CtGraphs.region_A_ctCurrentLeft | PartnerIdentityRegions.lean:209 | The regions of the left `ctCurrent` handbag
-R.15a.3.p2j.h133 | DISFact.CtGraphs.region_A_ctCurrentRight | PartnerIdentityRegions.lean:217 | The regions of the right `ctCurrent` handbag
-R.15a.3.p2j.h134 | DISFact.CtGraphs.region_A_ctQuarkLeft | PartnerIdentityRegions.lean:227 | Old → new (B65 (c), lead 2026-12-14)
-R.15a.3.p2j.h135 | DISFact.CtGraphs.region_A_ctQuarkRight | PartnerIdentityRegions.lean:241 | Old → new (B65 (c), lead 2026-12-14)
-R.15a.3.p2j.h136 | DISFact.CtGraphs.sum_subtractionTerm_one | PartnerIdentityRegions.lean:254 | Subtraction terms [P2.d1] over a poset with one element `r`
-R.15a.3.p2j.h137 | DISFact.CtGraphs.sum_subtractionTerm_two | PartnerIdentityRegions.lean:269 | Subtraction terms [P2.d1] over a poset with two elements `a < b`
-R.15a.3.p2j.h142 | DISFact.CtGraphs.sum_evalD_regionTermExpr | PartnerIdentityRegions.lean:296 | The summed dim-reg values of the region terms are the value of the summed sub...
-R.15a.3.p2j.h138 | DISFact.CtGraphs.sum_regionTerm_ctCurrentLeft | PartnerIdentityRegions.lean:308 | Region terms of the left `ctCurrent` handbag
-R.15a.3.p2j.h139 | DISFact.CtGraphs.sum_regionTerm_ctCurrentRight | PartnerIdentityRegions.lean:320 | Region terms of the right `ctCurrent` handbag (as [R.15a.3.p2j.h138])
-R.15a.3.p2j.h140 | DISFact.CtGraphs.sum_regionTerm_ctQuarkLeft | PartnerIdentityRegions.lean:335 | Region sum of the left quark-counterterm handbag
-R.15a.3.p2j.h141 | DISFact.CtGraphs.sum_regionTerm_ctQuarkRight | PartnerIdentityRegions.lean:350 | Region sum of the right quark-counterterm handbag
-R.15a.3.p2j.h143 | DISFact.CtGraphs.ctCurrentLeft_approxTerm_target | PartnerIdentityRegions.lean:364 | The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c1]
-R.15a.3.p2j.h144 | DISFact.CtGraphs.ctCurrentRight_approxTerm_target | PartnerIdentityRegions.lean:382 | The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c2]
-R.15a.3.p2j.h145 | DISFact.CtGraphs.ctQuarkLeft_approxTerm_target | PartnerIdentityRegions.lean:400 | The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c3]
-R.15a.3.p2j.h146 | DISFact.CtGraphs.ctQuarkRight_approxTerm_target | PartnerIdentityRegions.lean:418 | The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c4]
-R.15a.3.p2j.h147 | DISFact.CtGraphs.pairCuts_pair_eq_none | PartnerIdentityRegions.lean:435 | Two quark pair projections with positions [GE.E24y1] `x`, `y` (`x.1 ≤ y.1`) t...
-R.15a.3.p2j.h148 | DISFact.CtGraphs.pairChain_eq_none_of | PartnerIdentityRegions.lean:454 | A pair-projected DIS term whose unprojected chain is `hs` and whose projectio...
-R.15a.3.p2j.h149 | DISFact.CtGraphs.preIntegrandD_eq_zero_of_pairChain | PartnerIdentityRegions.lean:462 | A pair-projected DIS term without a chain [GE.E24u] has pre-integrand [GE.E26...
-R.15a.3.p2j.h150 | DISFact.CtGraphs.termEvalD_eq_zero_of_preIntegrandD | PartnerIdentityRegions.lean:478 | A tree term [GE.E27g] whose pre-integrand [GE.E26] vanishes has dim-reg value...
+R.15a.3.p2j.h127 | DISFact.CtGraphs.isRegion_ctCurrentRight | PartnerIdentityRegions.lean:63 | `A = {target}` is a region of the right `ctCurrent` handbag
+R.15a.3.p2j.h128 | DISFact.CtGraphs.not_isRegion_ctQuarkLeft_target | PartnerIdentityRegions.lean:107 | The left quark-counterterm handbag excludes the target-only region
+R.15a.3.p2j.h129 | DISFact.CtGraphs.isRegion_ctQuarkLeft_pair | PartnerIdentityRegions.lean:115 | `A = {target, ctQuark}` is a region of the left `ctQuark` handbag
+R.15a.3.p2j.h130 | DISFact.CtGraphs.not_isRegion_ctQuarkRight_target | PartnerIdentityRegions.lean:161 | The right quark-counterterm handbag excludes the target-only region
+R.15a.3.p2j.h131 | DISFact.CtGraphs.isRegion_ctQuarkRight_pair | PartnerIdentityRegions.lean:169 | `A = {target, ctQuark}` is a region of the right `ctQuark` handbag
+R.15a.3.p2j.h132 | DISFact.CtGraphs.region_A_ctCurrentLeft | PartnerIdentityRegions.lean:213 | The regions of the left `ctCurrent` handbag
+R.15a.3.p2j.h133 | DISFact.CtGraphs.region_A_ctCurrentRight | PartnerIdentityRegions.lean:221 | The regions of the right `ctCurrent` handbag
+R.15a.3.p2j.h134 | DISFact.CtGraphs.region_A_ctQuarkLeft | PartnerIdentityRegions.lean:231 | Old → new (B65 (c), lead 2026-12-14)
+R.15a.3.p2j.h135 | DISFact.CtGraphs.region_A_ctQuarkRight | PartnerIdentityRegions.lean:245 | Old → new (B65 (c), lead 2026-12-14)
+R.15a.3.p2j.h136 | DISFact.CtGraphs.sum_subtractionTerm_one | PartnerIdentityRegions.lean:258 | Subtraction terms [P2.d1] over a poset with one element `r`
+R.15a.3.p2j.h137 | DISFact.CtGraphs.sum_subtractionTerm_two | PartnerIdentityRegions.lean:273 | Subtraction terms [P2.d1] over a poset with two elements `a < b`
+R.15a.3.p2j.h142 | DISFact.CtGraphs.sum_evalD_regionTermExpr | PartnerIdentityRegions.lean:300 | The summed dim-reg values of the region terms are the value of the summed sub...
+R.15a.3.p2j.h138 | DISFact.CtGraphs.sum_regionTerm_ctCurrentLeft | PartnerIdentityRegions.lean:312 | Region terms of the left `ctCurrent` handbag
+R.15a.3.p2j.h139 | DISFact.CtGraphs.sum_regionTerm_ctCurrentRight | PartnerIdentityRegions.lean:324 | Region terms of the right `ctCurrent` handbag (as [R.15a.3.p2j.h138])
+R.15a.3.p2j.h140 | DISFact.CtGraphs.sum_regionTerm_ctQuarkLeft | PartnerIdentityRegions.lean:339 | Region sum of the left quark-counterterm handbag
+R.15a.3.p2j.h141 | DISFact.CtGraphs.sum_regionTerm_ctQuarkRight | PartnerIdentityRegions.lean:354 | Region sum of the right quark-counterterm handbag
+R.15a.3.p2j.h143 | DISFact.CtGraphs.ctCurrentLeft_approxTerm_target | PartnerIdentityRegions.lean:368 | The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c1]
+R.15a.3.p2j.h144 | DISFact.CtGraphs.ctCurrentRight_approxTerm_target | PartnerIdentityRegions.lean:386 | The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c2]
+R.15a.3.p2j.h145 | DISFact.CtGraphs.ctQuarkLeft_approxTerm_target | PartnerIdentityRegions.lean:404 | The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c3]
+R.15a.3.p2j.h146 | DISFact.CtGraphs.ctQuarkRight_approxTerm_target | PartnerIdentityRegions.lean:422 | The quark attachments [RG.11.d9] of `A = {target}` in [R.15a.3.c4]
+R.15a.3.p2j.h147 | DISFact.CtGraphs.pairCuts_pair_eq_none | PartnerIdentityRegions.lean:439 | Two quark pair projections with positions [GE.E24y1] `x`, `y` (`x.1 ≤ y.1`) t...
+R.15a.3.p2j.h148 | DISFact.CtGraphs.pairChain_eq_none_of | PartnerIdentityRegions.lean:458 | A pair-projected DIS term whose unprojected chain is `hs` and whose projectio...
+R.15a.3.p2j.h149 | DISFact.CtGraphs.preIntegrandD_eq_zero_of_pairChain | PartnerIdentityRegions.lean:466 | A pair-projected DIS term without a chain [GE.E24u] has pre-integrand [GE.E26...
+R.15a.3.p2j.h150 | DISFact.CtGraphs.termEvalD_eq_zero_of_preIntegrandD | PartnerIdentityRegions.lean:482 | A tree term [GE.E27g] whose pre-integrand [GE.E26] vanishes has dim-reg value...
 R.15a.3.p2f.h1 | DISFact.CutGraph.wellFormed_relabel | PartnerIdentityRegroup.lean:22 | Relabelling preserves well-formedness
 R.15a.3.p2f.h2a | DISFact.CutGraph.IsDISBase.relabel | PartnerIdentityRegroup.lean:57 | Relabelling preserves the clauses [G.20d]
 R.15a.3.p2f.h2 | DISFact.CutGraph.IsDIS.relabel | PartnerIdentityRegroup.lean:111 | Relabelling preserves the DIS membership conditions [G.20]
@@ -2087,32 +2088,32 @@ R.15a.3.p2.v49c | DISFact.GE.PdfCt.unrelabel | RelabelTerm.lean:43 | A PDF-count
 R.15a.3.p2.v49d | DISFact.GE.UVSub.unrelabel | RelabelTerm.lean:47 | A UV subtraction [GE.11f] of the relabelled graph (same loops)
 R.15a.3.p2.v49 | DISFact.GE.Term.unrelabel | RelabelTerm.lean:52 | Term transport along a relabelling
 R.15a.3.p2.v50 | DISFact.GE.targetLoop_congr_route | RelabelTerm.lean:68 | The hard-cut coordinate [RG.11.d12] reads only the routing
-R.15a.3.p2.v51 | DISFact.GE.targetLoop_unrelabel | RelabelTerm.lean:77 | The hard-cut coordinate of a pulled-back term is that of the term
-R.15a.3.p2.v52a | DISFact.GE.momProj_unrelabel | RelabelTerm.lean:83 | The momentum projection [RG.11.d5] commutes with the pull-back
-R.15a.3.p2.v52b | DISFact.GE.onShellHard_unrelabel | RelabelTerm.lean:113 | The on-shell hard kinematics [RG.11.d13] commutes with the pull-back
-R.15a.3.p2.v52c | DISFact.GE.kGluonsExcept_unrelabel | RelabelTerm.lean:120 | The K-gluon marking [RG.11.d6] commutes with the pull-back
-R.15a.3.p2.v52d | DISFact.GE.addPair_unrelabel | RelabelTerm.lean:146 | Adding a pair projection [RG.11.d7] commutes with the pull-back
-R.15a.3.p2.v53a | DISFact.GE.quarkAttach_relabel | RelabelTerm.lean:153 | Quark attachments [RG.11.d9] transport along the relabelling
-R.15a.3.p2.v53b | DISFact.GE.gluonAttach_relabel | RelabelTerm.lean:168 | Gluon attachments [RG.11.d10] transport along the relabelling
-R.15a.3.p2.v53c | DISFact.GE.physGluonAttach_relabel | RelabelTerm.lean:183 | Physical-gluon candidates [RG.11.d14] transport along the relabelling
-R.15a.3.p2.v54a | DISFact.GE.approxTerm_eq_quark | RelabelTerm.lean:198 | [RG.11.d8] with one quark attachment on each side
-R.15a.3.p2.v54b | DISFact.GE.approxTerm_eq_empty | RelabelTerm.lean:206 | [RG.11.d8] without quark attachments
-R.15a.3.p2.v54c | DISFact.GE.approxTerm_eq_else | RelabelTerm.lean:217 | [RG.11.d8] in the remaining case
-R.15a.3.p2.v54 | DISFact.GE.approxTerm_unrelabel | RelabelTerm.lean:232 | The approximator commutes with the pull-back
-R.15a.3.p2.v55a | DISFact.GE.any_pairReps | RelabelTerm.lean:302 | Over the representatives `h < p h` of a fixed-point free involution `p`, an `...
-R.15a.3.p2.v55b | DISFact.GE.two_mul_length_pairReps | RelabelTerm.lean:318 | The representatives `h < p h` of a fixed-point free involution are half of th...
-R.15a.3.p2.v55c | DISFact.GE.any_pairReps_equiv | RelabelTerm.lean:354 | The `any` test [R.15a.3.p2.v55a] is invariant under a bijection intertwining...
-R.15a.3.p2.v55d | DISFact.GE.length_pairReps_equiv | RelabelTerm.lean:370 | The number of representatives [R.15a.3.p2.v55b] is invariant under a bijectio...
-R.15a.3.p2.v55e | DISFact.GE.uvSubPick | RelabelTerm.lean:388 | The decision of [GE.19a] on one loop, as a function of its five tests and the...
-R.15a.3.p2.v55f | DISFact.GE.uvSubPick_unrelabel | RelabelTerm.lean:396 | [R.15a.3.p2.v55e] commutes with the pull-back [R.15a.3.p2.v49d]
-R.15a.3.p2.v55g | DISFact.GE.isQuarkB | RelabelTerm.lean:403 | The quark-line test of [GE.19a]
-R.15a.3.p2.v55h | DISFact.GE.loopLines | RelabelTerm.lean:408 | The lines of loop `u` in [GE.19a]
-R.15a.3.p2.v55i | DISFact.GE.uvSubsOf_eq_pick | RelabelTerm.lean:412 | [GE.19a] in terms of [R.15a.3.p2.v55e]
-R.15a.3.p2.v55j | DISFact.GE.any_loopLines_unrelabel | RelabelTerm.lean:425 | A pair-symmetric `any` test on the lines of a loop is invariant under the rel...
-R.15a.3.p2.v55k | DISFact.GE.length_loopLines_unrelabel | RelabelTerm.lean:435 | The number of lines of a loop is invariant under the relabelling
-R.15a.3.p2.v55l | DISFact.GE.uvSubsOf_unrelabel | RelabelTerm.lean:446 | The UV subtractions [GE.19a] commute with the pull-back on a well-formed graph
-R.15a.3.p2.v55 | DISFact.remainderUVValueDAt_unrelabel_of_term | RelabelTerm.lean:476 | Structural transport of the remainder UV value, from the value of one term fo...
-R.15a.3.p2.v57 | DISFact.remainderUVValueD_labellings_of_transport | RelabelTerm.lean:532 | (V6, class form) The input `hvtx` of [R.15a.3.p2.v29] for `V = remainderUVVal...
+R.15a.3.p2.v51 | DISFact.GE.targetLoop_unrelabel | RelabelTerm.lean:80 | The hard-cut coordinate of a pulled-back term is that of the term
+R.15a.3.p2.v52a | DISFact.GE.momProj_unrelabel | RelabelTerm.lean:86 | The momentum projection [RG.11.d5] commutes with the pull-back
+R.15a.3.p2.v52b | DISFact.GE.onShellHard_unrelabel | RelabelTerm.lean:116 | The on-shell hard kinematics [RG.11.d13] commutes with the pull-back
+R.15a.3.p2.v52c | DISFact.GE.kGluonsExcept_unrelabel | RelabelTerm.lean:123 | The K-gluon marking [RG.11.d6] commutes with the pull-back
+R.15a.3.p2.v52d | DISFact.GE.addPair_unrelabel | RelabelTerm.lean:149 | Adding a pair projection [RG.11.d7] commutes with the pull-back
+R.15a.3.p2.v53a | DISFact.GE.quarkAttach_relabel | RelabelTerm.lean:156 | Quark attachments [RG.11.d9] transport along the relabelling
+R.15a.3.p2.v53b | DISFact.GE.gluonAttach_relabel | RelabelTerm.lean:171 | Gluon attachments [RG.11.d10] transport along the relabelling
+R.15a.3.p2.v53c | DISFact.GE.physGluonAttach_relabel | RelabelTerm.lean:186 | Physical-gluon candidates [RG.11.d14] transport along the relabelling
+R.15a.3.p2.v54a | DISFact.GE.approxTerm_eq_quark | RelabelTerm.lean:201 | [RG.11.d8] with one quark attachment on each side
+R.15a.3.p2.v54b | DISFact.GE.approxTerm_eq_empty | RelabelTerm.lean:209 | [RG.11.d8] without quark attachments
+R.15a.3.p2.v54c | DISFact.GE.approxTerm_eq_else | RelabelTerm.lean:220 | [RG.11.d8] in the remaining case
+R.15a.3.p2.v54 | DISFact.GE.approxTerm_unrelabel | RelabelTerm.lean:235 | The approximator commutes with the pull-back
+R.15a.3.p2.v55a | DISFact.GE.any_pairReps | RelabelTerm.lean:305 | Over the representatives `h < p h` of a fixed-point free involution `p`, an `...
+R.15a.3.p2.v55b | DISFact.GE.two_mul_length_pairReps | RelabelTerm.lean:321 | The representatives `h < p h` of a fixed-point free involution are half of th...
+R.15a.3.p2.v55c | DISFact.GE.any_pairReps_equiv | RelabelTerm.lean:357 | The `any` test [R.15a.3.p2.v55a] is invariant under a bijection intertwining...
+R.15a.3.p2.v55d | DISFact.GE.length_pairReps_equiv | RelabelTerm.lean:373 | The number of representatives [R.15a.3.p2.v55b] is invariant under a bijectio...
+R.15a.3.p2.v55e | DISFact.GE.uvSubPick | RelabelTerm.lean:391 | The decision of [GE.19a] on one loop, as a function of its five tests and the...
+R.15a.3.p2.v55f | DISFact.GE.uvSubPick_unrelabel | RelabelTerm.lean:399 | [R.15a.3.p2.v55e] commutes with the pull-back [R.15a.3.p2.v49d]
+R.15a.3.p2.v55g | DISFact.GE.isQuarkB | RelabelTerm.lean:406 | The quark-line test of [GE.19a]
+R.15a.3.p2.v55h | DISFact.GE.loopLines | RelabelTerm.lean:411 | The lines of loop `u` in [GE.19a]
+R.15a.3.p2.v55i | DISFact.GE.uvSubsOf_eq_pick | RelabelTerm.lean:415 | [GE.19a] in terms of [R.15a.3.p2.v55e]
+R.15a.3.p2.v55j | DISFact.GE.any_loopLines_unrelabel | RelabelTerm.lean:428 | A pair-symmetric `any` test on the lines of a loop is invariant under the rel...
+R.15a.3.p2.v55k | DISFact.GE.length_loopLines_unrelabel | RelabelTerm.lean:438 | The number of lines of a loop is invariant under the relabelling
+R.15a.3.p2.v55l | DISFact.GE.uvSubsOf_unrelabel | RelabelTerm.lean:449 | The UV subtractions [GE.19a] commute with the pull-back on a well-formed graph
+R.15a.3.p2.v55 | DISFact.remainderUVValueDAt_unrelabel_of_term | RelabelTerm.lean:479 | Structural transport of the remainder UV value, from the value of one term fo...
+R.15a.3.p2.v57 | DISFact.remainderUVValueD_labellings_of_transport | RelabelTerm.lean:535 | (V6, class form) The input `hvtx` of [R.15a.3.p2.v29] for `V = remainderUVVal...
 R.15a.3.p2.v56a | DISFact.GE.coreMat | RelabelTermEval.lean:27 | [GE.E14h] for given cut lines `g` and solve loops `S`
 R.15a.3.p2.v56c | DISFact.GE.coreHardCut | RelabelTermEval.lean:32 | [GE.E14n] for given cut lines `g`
 R.15a.3.p2.v56b | DISFact.GE.coreAssemble | RelabelTermEval.lean:43 | [GE.E15m4] for given cut lines `g` and solve loops `S` (old, before B99 (A)
@@ -2158,14 +2159,14 @@ R.15a.3.p2.v60d | DISFact.vertexRightQ_chainSg | RelabelVertexFacts.lean:73 | Th
 R.15a.3.p2.v60 | DISFact.vertexLeftQ_oneGluonChain | RelabelVertexFacts.lean:79 | `vertexLeftQ a f` has one gluon line on one open chain
 R.15a.3.p2.v60 | DISFact.vertexRightQ_oneGluonChain | RelabelVertexFacts.lean:106 | `vertexRightQ a f` has one gluon line on one open chain
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The hard-cut coordinate [RG.11.d12] depends on the routing only
-RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:39 | The on-shell hard map [RG.11.d13] is idempotent
-RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:43 | Approximation sets the leading-power flag alongside the on-shell loop
-RG.11.d13c | DISFact.approxTerm_support_fields | RemainderPieces.lean:68 | Fields kept by the approximation (B21 (c2.iii))
-R.15a.3.p3.h5m0 | DISFact.approxTerm_support_leadingPower | RemainderPieces.lean:77 | Approximated terms are at leading power
-RG.11.d13d | DISFact.approxTerm_approxTerm_hardPlus | RemainderPieces.lean:87 | `T_H` keeps the on-shell hard map (B21 (c2.iii))
-RG.11.d13e | DISFact.onShellHard_of_mem_approxTerm | RemainderPieces.lean:100 | The approximation of an on-shell term (`hardPlus` already set by a first appr...
-G.35s.5a | DISFact.tendsto_uvBarInput_compensated | RemainderPieces.lean:119 | The compensator lemma for one term (B21 (c2.i), (c2.ii))
-P0.6g | DISFact.DR.tendsto_radialDR_radialIntegral | RemainderPieces.lean:133 | Dim-reg continuity for one integrand (B21 (c2.0), fixed integrand)
+RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:46 | The on-shell hard map [RG.11.d13] is idempotent
+RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:50 | Approximation sets the leading-power flag alongside the on-shell loop
+RG.11.d13c | DISFact.approxTerm_support_fields | RemainderPieces.lean:75 | Fields kept by the approximation (B21 (c2.iii))
+R.15a.3.p3.h5m0 | DISFact.approxTerm_support_leadingPower | RemainderPieces.lean:84 | Approximated terms are at leading power
+RG.11.d13d | DISFact.approxTerm_approxTerm_hardPlus | RemainderPieces.lean:94 | `T_H` keeps the on-shell hard map (B21 (c2.iii))
+RG.11.d13e | DISFact.onShellHard_of_mem_approxTerm | RemainderPieces.lean:107 | The approximation of an on-shell term (`hardPlus` already set by a first appr...
+G.35s.5a | DISFact.tendsto_uvBarInput_compensated | RemainderPieces.lean:126 | The compensator lemma for one term (B21 (c2.i), (c2.ii))
+P0.6g | DISFact.DR.tendsto_radialDR_radialIntegral | RemainderPieces.lean:140 | Dim-reg continuity for one integrand (B21 (c2.0), fixed integrand)
 R.15a.3.p2.v83a | DISFact.GE.Canon.treePath_congr | RouteAvoid.lean:19 | A path to the root along two parent maps that agree on a set closed under the...
 R.15a.3.p2.v83b | DISFact.GE.Canon.treeCoeff_eq_of_extends | RouteAvoid.lean:40 | The tree flow of a partial search is that of a spanning tree extending it, fo...
 R.15a.3.p2.v83 | DISFact.GE.Canon.checks_avoiding | RouteAvoid.lean:105 | The checks [GE.7o] with `q` off `S` hold if the `q` search off `S` reaches ev...
@@ -2206,9 +2207,9 @@ R.15a.3.p2.v68c | DISFact.tendsto_sum_sub_card_mul | RouteClassLimit.lean:82 | T
 R.15a.3.p2.v68d | DISFact.tendsto_sum_labellings_sub | RouteClassLimit.lean:93 | The class sum of [R.15a.3.p2.v68] when all references have the same asymptoti...
 R.15a.3.p2.v68e | DISFact.CtGraphs.tendsto_sum_keep_sub_sum_card_vertexClass | RouteClassLimit.lean:109 | (V8 up to `o(1)`) [R.15a.3.p2.v29] with values that agree on each class up to...
 R.15a.3.p2.v85 | DISFact.vertexRight_isRegion_pair | RouteClassRight.lean:19 | `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexRight` ([RG.5])
-R.15a.3.p2.v85 | DISFact.vertexRightQ_isRegion_pair | RouteClassRight.lean:73 | Both flavours (route (Q))
-R.15a.3.p2.v86 | DISFact.vertexRightQ_seenQ | RouteClassRight.lean:80 | The `q` search on a relabelled `vertexRightQ a f` reaches both currents
-R.15a.3.p2.v87 | DISFact.vertexRightQ_labellings_tendsto | RouteClassRight.lean:123 | V6 on `vertexRightQ a f`, class form up to `o(1)`
+R.15a.3.p2.v85 | DISFact.vertexRightQ_isRegion_pair | RouteClassRight.lean:74 | Both flavours (route (Q))
+R.15a.3.p2.v86 | DISFact.vertexRightQ_seenQ | RouteClassRight.lean:81 | The `q` search on a relabelled `vertexRightQ a f` reaches both currents
+R.15a.3.p2.v87 | DISFact.vertexRightQ_labellings_tendsto | RouteClassRight.lean:124 | V6 on `vertexRightQ a f`, class form up to `o(1)`
 R.15a.3.p2.v76 | DISFact.LF.minusValue_flip | RouteEval.lean:21 | The virtual-loop value [LF.27a] under a relabelling of the variables with sig...
 R.15a.3.p2.v77a | DISFact.GE.LoopFlip.mom3 | RouteEval.lean:66 | Loop momenta without minus components, of `R` from those of `R'`
 R.15a.3.p2.v77b | DISFact.GE.LoopFlip.s_cases | RouteEval.lean:70 | The signs are `±1`
@@ -2231,18 +2232,16 @@ R.15a.3.p2.v77q | DISFact.GE.LoopFlip.coreAssemble_term | RouteEval.lean:219 | T
 R.15a.3.p2.v77r | DISFact.GE.LoopFlip.mom_update | RouteEval.lean:254 | The loop change of an updated family of momenta
 R.15a.3.p2.v77s | DISFact.GE.LoopFlip.coreHardMap_term | RouteEval.lean:263 | The hard map [R.15a.3.p2.v56e] transports
 R.15a.3.p2.v77t | DISFact.GE.LoopFlip.coreValue_term | RouteEval.lean:313 | Cut Jacobian times virtual-loop value [R.15a.3.p2.v56f] transports if the dam...
-R.15a.3.p2.v90a | DISFact.GE.Canon.up_isQuarkLine | RouteGluonChord.lean:20 | The up half-edge of a vertex reached by the quark-line pass [GE.7b7] is a qua...
-R.15a.3.p2.v90b | DISFact.GE.Canon.isTree_eq_false_of_quarkSeed | RouteGluonChord.lean:41 | A line that is not a quark line is off the spanning tree, if the quark-line p...
-R.15a.3.p2.v90c | DISFact.GE.centre_of_two_coords | RouteGluonChord.lean:58 | [R.15a.3.p2.v69g] with two loops
-R.15a.3.p2.v90d | DISFact.GE.SeenK | RouteGluonChord.lean:77 | The quark-line pass [GE.7b7] on a relabelled graph, at an old vertex
-R.15a.3.p2.v90d | DISFact.GE.Canon.isQuarkLine_relabel | RouteGluonChord.lean:83 | The quark-line test [GE.7a8] transports
-R.15a.3.p2.v90d | DISFact.GE.SeenK.step | RouteGluonChord.lean:91 | One more sweep sees a neighbour along a quark line off the target
-R.15a.3.p2.v90d | DISFact.GE.SeenK.succ | RouteGluonChord.lean:110 | A seen vertex stays seen
-R.15a.3.p2.v90e | DISFact.GE.exists_coord_unrelabel_of_seenK | RouteGluonChord.lean:115 | A line that is not a quark line carries a loop coordinate of the canonical ro...
-R.15a.3.p2.v90f | DISFact.vertexLeftQ_seenK | RouteGluonChord.lean:148 | The quark-line pass sees both ends of the gluon on `vertexLeftQ a f`
-R.15a.3.p2.v90f | DISFact.vertexRightQ_seenK | RouteGluonChord.lean:172 | The quark-line pass sees both ends of the gluon on `vertexRightQ a f`
-R.15a.3.p2.v90 | DISFact.vertexLeftQ_centre_one | RouteGluonChord.lean:197 | The gluon is the chord of the UV loop in every labelling of `vertexLeftQ a f`
-R.15a.3.p2.v90 | DISFact.vertexRightQ_centre_neg_one | RouteGluonChord.lean:220 | The gluon is the chord of the UV loop in every labelling of `vertexRightQ a f`
+R.15a.3.p2.v90c | DISFact.GE.centre_of_two_coords | RouteGluonChord.lean:21 | [R.15a.3.p2.v69g] with two loops
+R.15a.3.p2.v90d | DISFact.GE.SeenK | RouteGluonChord.lean:40 | The quark-line pass [GE.7b7] on a relabelled graph, at an old vertex
+R.15a.3.p2.v90d | DISFact.GE.Canon.isQuarkLine_relabel | RouteGluonChord.lean:46 | The quark-line test [GE.7a8] transports
+R.15a.3.p2.v90d | DISFact.GE.SeenK.step | RouteGluonChord.lean:54 | One more sweep sees a neighbour along a quark line off the target
+R.15a.3.p2.v90d | DISFact.GE.SeenK.succ | RouteGluonChord.lean:73 | A seen vertex stays seen
+R.15a.3.p2.v90e | DISFact.GE.exists_coord_unrelabel_of_seenK | RouteGluonChord.lean:78 | A line that is not a quark line carries a loop coordinate of the canonical ro...
+R.15a.3.p2.v90f | DISFact.vertexLeftQ_seenK | RouteGluonChord.lean:111 | The quark-line pass sees both ends of the gluon on `vertexLeftQ a f`
+R.15a.3.p2.v90f | DISFact.vertexRightQ_seenK | RouteGluonChord.lean:135 | The quark-line pass sees both ends of the gluon on `vertexRightQ a f`
+R.15a.3.p2.v90 | DISFact.vertexLeftQ_centre_one | RouteGluonChord.lean:160 | The gluon is the chord of the UV loop in every labelling of `vertexLeftQ a f`
+R.15a.3.p2.v90 | DISFact.vertexRightQ_centre_neg_one | RouteGluonChord.lean:183 | The gluon is the chord of the UV loop in every labelling of `vertexRightQ a f`
 R.15a.3.p2.v75a | DISFact.GE.LoopFlip.dirOf | RoutePreint.lean:22 | A regulated direction [GE.E21] of `R'` seen on `R`
 R.15a.3.p2.v75b | DISFact.GE.LoopFlip.split | RoutePreint.lean:25 | A hard-loop split [GE.E21] of `R'` seen on `R`
 R.15a.3.p2.v75c | DISFact.GE.LoopFlip.ltCoeff_term | RoutePreint.lean:29 | The regulated coefficient [GE.E21a] of the transported term
@@ -2535,31 +2534,31 @@ R.15a.3.p3.h5l | DISFact.vertexLeftQ_nested_subs | UVCancelVertexLeft.lean:156 |
 R.15a.3.p3.h5l | DISFact.vertexLeft_nested_subs | UVCancelVertexLeft.lean:169 | [R.15a.3.p3.h5l] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5m1 | DISFact.cutLine_data_congr | UVCancelVertexLeft.lean:187 | The cut-line data of [GE.E14] (propagator momentum, plus and transverse coeff...
 R.15a.3.p3.h5m2 | DISFact.cutFrame_congr | UVCancelVertexLeft.lean:207 | Solve loops, hard cut line and cut Jacobian ([GE.E14g], [GE.E14n], [GE.E14a])...
-R.15a.3.p3.h5m4 | DISFact.cutFrameMinus_congr | UVCancelVertexLeft.lean:229 | The cut data in `(ℓ⁻, ℓ_T)` ([GE.E15m2], [GE.E15m5]) agree under the hypothes...
-R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:246 | Transport of [LF.27a] along equal free-loop predicates
-R.15a.3.p3.h5m | DISFact.uvBarPoint_eq_frame | UVCancelVertexLeft.lean:261 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
-R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:311 | The cut line of `vertexLeft` is `4`–`2`
-R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarPoint_frame | UVCancelVertexLeft.lean:326 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
-R.15a.3.p3.h5p | DISFact.vertexLeftQ_quarkAttach | UVCancelVertexLeft.lean:357 | Quark attachments on `vertexLeftQ a f` ([RG.11.d9], both flavours, route (Q))
-R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:369 | [R.15a.3.p3.h5p] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5q | DISFact.vertexLeftQ_approxTerm | UVCancelVertexLeft.lean:379 | The region terms of `{0}` and `{0, 3}` on `vertexLeftQ a f` (both flavours) a...
-R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:390 | [R.15a.3.p3.h5q] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5r | DISFact.vertexLeftQ_pairProj | UVCancelVertexLeft.lean:400 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeftQ a f` (base term wit...
-R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:416 | [R.15a.3.p3.h5r] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5s | DISFact.vertexLeftQ_nested_term | UVCancelVertexLeft.lean:427 | `T₀T₁V` from `T₁V` on `vertexLeftQ a f` (base term without projection)
-R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:453 | [R.15a.3.p3.h5s] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5t | DISFact.vertexLeftQ_openChain | UVCancelVertexLeft.lean:469 | Unprojected chain of `vertexLeftQ a f` ([GE.E24])
-R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:478 | [R.15a.3.p3.h5t] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5u | DISFact.vertexLeftQ_preIntegrandD | UVCancelVertexLeft.lean:488 | The two pre-integrands on `vertexLeftQ a f` ([GE.E26c])
-R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:534 | [R.15a.3.p3.h5u] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5v | DISFact.vertexLeftQ_nested_moms | UVCancelVertexLeft.lean:546 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeftQ a f` (base term...
-R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:569 | [R.15a.3.p3.h5v] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5w | DISFact.vertexLeftQ_pairPieceLines | UVCancelVertexLeft.lean:586 | The two pieces of `T₁V` ([GE.E24z2]) on the chain of `vertexLeftQ a f` ([R.15...
-R.15a.3.p3.h5x | DISFact.vertexLeftQ_pairHardLineD | UVCancelVertexLeft.lean:602 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain of `vertexLeftQ a f`
-R.15a.3.p3.h5y | DISFact.vertexLeftQ_common_factors | UVCancelVertexLeft.lean:617 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeftQ a f` (base term witho...
-R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:633 | [R.15a.3.p3.h5w] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:647 | [R.15a.3.p3.h5x] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:657 | [R.15a.3.p3.h5y] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5m4 | DISFact.cutFrameMinus_congr | UVCancelVertexLeft.lean:235 | The cut data in `(ℓ⁻, ℓ_T)` ([GE.E15m2], [GE.E15m5]) agree under the hypothes...
+R.15a.3.p3.h5m3 | DISFact.minusValue_subtype_congr | UVCancelVertexLeft.lean:252 | Transport of [LF.27a] along equal free-loop predicates
+R.15a.3.p3.h5m | DISFact.uvBarPoint_eq_frame | UVCancelVertexLeft.lean:267 | The frame of [GE.E30a] reads the line substitutions only on the cut lines
+R.15a.3.p3.h5n | DISFact.vertexLeft_cutReps_outside | UVCancelVertexLeft.lean:317 | The cut line of `vertexLeft` is `4`–`2`
+R.15a.3.p3.h5o | DISFact.vertexLeft_uvBarPoint_frame | UVCancelVertexLeft.lean:332 | `T₁V` and `T₀T₁V` share the frame of [GE.E30a]
+R.15a.3.p3.h5p | DISFact.vertexLeftQ_quarkAttach | UVCancelVertexLeft.lean:363 | Quark attachments on `vertexLeftQ a f` ([RG.11.d9], both flavours, route (Q))
+R.15a.3.p3.h5p | DISFact.vertexLeft_quarkAttach | UVCancelVertexLeft.lean:375 | [R.15a.3.p3.h5p] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5q | DISFact.vertexLeftQ_approxTerm | UVCancelVertexLeft.lean:385 | The region terms of `{0}` and `{0, 3}` on `vertexLeftQ a f` (both flavours) a...
+R.15a.3.p3.h5q | DISFact.vertexLeft_approxTerm | UVCancelVertexLeft.lean:396 | [R.15a.3.p3.h5q] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5r | DISFact.vertexLeftQ_pairProj | UVCancelVertexLeft.lean:406 | The pair projections of `T₁V` and `T₀T₁V` on `vertexLeftQ a f` (base term wit...
+R.15a.3.p3.h5r | DISFact.vertexLeft_pairProj | UVCancelVertexLeft.lean:422 | [R.15a.3.p3.h5r] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5s | DISFact.vertexLeftQ_nested_term | UVCancelVertexLeft.lean:433 | `T₀T₁V` from `T₁V` on `vertexLeftQ a f` (base term without projection)
+R.15a.3.p3.h5s | DISFact.vertexLeft_nested_term | UVCancelVertexLeft.lean:459 | [R.15a.3.p3.h5s] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5t | DISFact.vertexLeftQ_openChain | UVCancelVertexLeft.lean:475 | Unprojected chain of `vertexLeftQ a f` ([GE.E24])
+R.15a.3.p3.h5t | DISFact.vertexLeft_openChain | UVCancelVertexLeft.lean:484 | [R.15a.3.p3.h5t] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5u | DISFact.vertexLeftQ_preIntegrandD | UVCancelVertexLeft.lean:494 | The two pre-integrands on `vertexLeftQ a f` ([GE.E26c])
+R.15a.3.p3.h5u | DISFact.vertexLeft_preIntegrandD | UVCancelVertexLeft.lean:540 | [R.15a.3.p3.h5u] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5v | DISFact.vertexLeftQ_nested_moms | UVCancelVertexLeft.lean:552 | Line and vertex momenta of `T₀T₁V` from `T₁V` on `vertexLeftQ a f` (base term...
+R.15a.3.p3.h5v | DISFact.vertexLeft_nested_moms | UVCancelVertexLeft.lean:575 | [R.15a.3.p3.h5v] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5w | DISFact.vertexLeftQ_pairPieceLines | UVCancelVertexLeft.lean:592 | The two pieces of `T₁V` ([GE.E24z2]) on the chain of `vertexLeftQ a f` ([R.15...
+R.15a.3.p3.h5x | DISFact.vertexLeftQ_pairHardLineD | UVCancelVertexLeft.lean:608 | The hard line of `T₀T₁V` ([GE.E24w]) on the chain of `vertexLeftQ a f`
+R.15a.3.p3.h5y | DISFact.vertexLeftQ_common_factors | UVCancelVertexLeft.lean:623 | The common factors of `T₁V` and `T₀T₁V` on `vertexLeftQ a f` (base term witho...
+R.15a.3.p3.h5w | DISFact.vertexLeft_pairPieceLines | UVCancelVertexLeft.lean:639 | [R.15a.3.p3.h5w] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5x | DISFact.vertexLeft_pairHardLineD | UVCancelVertexLeft.lean:653 | [R.15a.3.p3.h5x] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5y | DISFact.vertexLeft_common_factors | UVCancelVertexLeft.lean:663 | [R.15a.3.p3.h5y] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
 R.15a.3.p3.A6.1 | DISFact.residue_fin_two | UVCancelVertexLeftA6Res.lean:20 | The residue [LF.12a] for two poles
 R.15a.3.p3.A6.1 | DISFact.tendsto_residue_fin_two | UVCancelVertexLeftA6Res.lean:26 | Continuity of the two-pole residue in the poles at distinct poles
 R.15a.3.p3.A6.1 | DISFact.tendsto_lfPole_eta | UVCancelVertexLeftA6Res.lean:37 | The light-front pole [LF.20] is continuous in `η`
@@ -2584,31 +2583,31 @@ R.15a.3.p3.h5zz55 | DISFact.Subtraction.remainder_eq_of_two | UVCancelVertexLeft
 R.15a.3.p3.h5zz56 | DISFact.vertexLeftQ_region_A | UVCancelVertexLeftChain.lean:49 | The collinear set of a region of `vertexLeft` is `{0}` or `{0, 3}`
 R.15a.3.p3.h5zz56 | DISFact.vertexLeft_region_A | UVCancelVertexLeftChain.lean:66 | Wrapper (until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5zz57 | DISFact.vertexLeft_isRegion_target | UVCancelVertexLeftChain.lean:71 | `{0}` (the target alone) is a region of `vertexLeft` ([RG.5])
-R.15a.3.p3.h5zz57 | DISFact.vertexLeftQ_isRegion_target | UVCancelVertexLeftChain.lean:115 | Both flavours (route (Q))
-R.15a.3.p3.h5zz57 | DISFact.vertexLeft_isRegion_pair | UVCancelVertexLeftChain.lean:123 | `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexLeft` ([RG.5])
-R.15a.3.p3.h5zz57 | DISFact.vertexLeftQ_isRegion_pair | UVCancelVertexLeftChain.lean:177 | Both flavours (route (Q))
-R.15a.3.p3.h5zz58 | DISFact.vertexLeftQR₀ | UVCancelVertexLeftChain.lean:184 | The region `{0}` of `vertexLeft` (target alone)
-R.15a.3.p3.h5zz58 | DISFact.vertexLeftR₀ | UVCancelVertexLeftChain.lean:188 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz58 | DISFact.vertexLeftQR₁ | UVCancelVertexLeftChain.lean:192 | The region `{0, 3}` of `vertexLeft` (target and vertex `3`)
-R.15a.3.p3.h5zz58 | DISFact.vertexLeftR₁ | UVCancelVertexLeftChain.lean:196 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz58 | DISFact.vertexLeftQ_regions | UVCancelVertexLeftChain.lean:201 | The region poset of `vertexLeft`
-R.15a.3.p3.h5zz58 | DISFact.vertexLeft_regions | UVCancelVertexLeftChain.lean:215 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz59 | DISFact.vertexLeftQ_regionRemainderExpr | UVCancelVertexLeftChain.lean:223 | The remainder of `vertexLeft` [RG.15.d1]
-R.15a.3.p3.h5zz59 | DISFact.vertexLeft_regionRemainderExpr | UVCancelVertexLeftChain.lean:241 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz59 | DISFact.disExpr_eq_single_of_routing | UVCancelVertexLeftChain.lean:256 | The expression [GE.19] of a routed graph is its base term with unit weight
-R.15a.3.p3.h5zz59 | DISFact.vertexLeftQ_regionRemainderExpr_eq_terms | UVCancelVertexLeftChain.lean:269 | The remainder of `vertexLeft` in terms
-R.15a.3.p3.h5zz59 | DISFact.vertexLeft_regionRemainderExpr_eq_terms | UVCancelVertexLeftChain.lean:284 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz60 | DISFact.vertexLeftQ_regionRemainderExpr_support | UVCancelVertexLeftChain.lean:297 | Terms of the remainder of `vertexLeftQ a f` (the chain form of [R.15a.3.p3.h5...
-R.15a.3.p3.h5zz60 | DISFact.vertexLeft_regionRemainderExpr_support | UVCancelVertexLeftChain.lean:322 | [R.15a.3.p3.h5zz60] at `a = false` (kept with its own proof
-R.15a.3.p3.h5zz60 | DISFact.vertexLeftQ_chain_uvSubValueD | UVCancelVertexLeftChain.lean:347 | h5k on the chain of the `vertexLeft` remainder
-R.15a.3.p3.h5zz60 | DISFact.vertexLeft_chain_uvSubValueD | UVCancelVertexLeftChain.lean:364 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz61 | DISFact.vertexLeftQ_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:384 | The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients
-R.15a.3.p3.h5zz61 | DISFact.vertexLeft_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:405 | Wrapper (until the consumers use `vertexLeftQ`)
-R.15a.3.p3.h5zz62 | DISFact.hardSub_comp_hardSub_of_subset' | UVCancelVertexLeftChain.lean:424 | Nested hard-part substitutions, other order
-R.15a.3.p3.h5zz63 | DISFact.vertexLeftQ_chain_term | UVCancelVertexLeftChain.lean:446 | `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeftQ a f` (base term without p...
-R.15a.3.p3.h5zz64 | DISFact.vertexLeftQ_chain_fields | UVCancelVertexLeftChain.lean:470 | Fields of `T_{0}(T_{0,3} b)` on `vertexLeftQ a f` (from [R.15a.3.p3.h5zz63])
-R.15a.3.p3.h5zz63 | DISFact.vertexLeft_chain_term | UVCancelVertexLeftChain.lean:481 | [R.15a.3.p3.h5zz63] at `a = false` (wrapper until the consumers use `vertexLe...
-R.15a.3.p3.h5zz64 | DISFact.vertexLeft_chain_fields | UVCancelVertexLeftChain.lean:492 | [R.15a.3.p3.h5zz64] at `a = false` (wrapper until the consumers use `vertexLe...
+R.15a.3.p3.h5zz57 | DISFact.vertexLeftQ_isRegion_target | UVCancelVertexLeftChain.lean:116 | Both flavours (route (Q))
+R.15a.3.p3.h5zz57 | DISFact.vertexLeft_isRegion_pair | UVCancelVertexLeftChain.lean:124 | `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexLeft` ([RG.5])
+R.15a.3.p3.h5zz57 | DISFact.vertexLeftQ_isRegion_pair | UVCancelVertexLeftChain.lean:179 | Both flavours (route (Q))
+R.15a.3.p3.h5zz58 | DISFact.vertexLeftQR₀ | UVCancelVertexLeftChain.lean:186 | The region `{0}` of `vertexLeft` (target alone)
+R.15a.3.p3.h5zz58 | DISFact.vertexLeftR₀ | UVCancelVertexLeftChain.lean:190 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz58 | DISFact.vertexLeftQR₁ | UVCancelVertexLeftChain.lean:194 | The region `{0, 3}` of `vertexLeft` (target and vertex `3`)
+R.15a.3.p3.h5zz58 | DISFact.vertexLeftR₁ | UVCancelVertexLeftChain.lean:198 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz58 | DISFact.vertexLeftQ_regions | UVCancelVertexLeftChain.lean:203 | The region poset of `vertexLeft`
+R.15a.3.p3.h5zz58 | DISFact.vertexLeft_regions | UVCancelVertexLeftChain.lean:217 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz59 | DISFact.vertexLeftQ_regionRemainderExpr | UVCancelVertexLeftChain.lean:225 | The remainder of `vertexLeft` [RG.15.d1]
+R.15a.3.p3.h5zz59 | DISFact.vertexLeft_regionRemainderExpr | UVCancelVertexLeftChain.lean:243 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz59 | DISFact.disExpr_eq_single_of_routing | UVCancelVertexLeftChain.lean:258 | The expression [GE.19] of a routed graph is its base term with unit weight
+R.15a.3.p3.h5zz59 | DISFact.vertexLeftQ_regionRemainderExpr_eq_terms | UVCancelVertexLeftChain.lean:271 | The remainder of `vertexLeft` in terms
+R.15a.3.p3.h5zz59 | DISFact.vertexLeft_regionRemainderExpr_eq_terms | UVCancelVertexLeftChain.lean:286 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz60 | DISFact.vertexLeftQ_regionRemainderExpr_support | UVCancelVertexLeftChain.lean:299 | Terms of the remainder of `vertexLeftQ a f` (the chain form of [R.15a.3.p3.h5...
+R.15a.3.p3.h5zz60 | DISFact.vertexLeft_regionRemainderExpr_support | UVCancelVertexLeftChain.lean:324 | [R.15a.3.p3.h5zz60] at `a = false` (kept with its own proof
+R.15a.3.p3.h5zz60 | DISFact.vertexLeftQ_chain_uvSubValueD | UVCancelVertexLeftChain.lean:349 | h5k on the chain of the `vertexLeft` remainder
+R.15a.3.p3.h5zz60 | DISFact.vertexLeft_chain_uvSubValueD | UVCancelVertexLeftChain.lean:366 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz61 | DISFact.vertexLeftQ_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:386 | The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients
+R.15a.3.p3.h5zz61 | DISFact.vertexLeft_chain_uvSubValueD_T1 | UVCancelVertexLeftChain.lean:407 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz62 | DISFact.hardSub_comp_hardSub_of_subset' | UVCancelVertexLeftChain.lean:426 | Nested hard-part substitutions, other order
+R.15a.3.p3.h5zz63 | DISFact.vertexLeftQ_chain_term | UVCancelVertexLeftChain.lean:448 | `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeftQ a f` (base term without p...
+R.15a.3.p3.h5zz64 | DISFact.vertexLeftQ_chain_fields | UVCancelVertexLeftChain.lean:472 | Fields of `T_{0}(T_{0,3} b)` on `vertexLeftQ a f` (from [R.15a.3.p3.h5zz63])
+R.15a.3.p3.h5zz63 | DISFact.vertexLeft_chain_term | UVCancelVertexLeftChain.lean:483 | [R.15a.3.p3.h5zz63] at `a = false` (wrapper until the consumers use `vertexLe...
+R.15a.3.p3.h5zz64 | DISFact.vertexLeft_chain_fields | UVCancelVertexLeftChain.lean:494 | [R.15a.3.p3.h5zz64] at `a = false` (wrapper until the consumers use `vertexLe...
 R.15a.3.p3.h5z1 | DISFact.vertexLeftQ_scalar_factors | UVCancelVertexLeftFactors.lean:25 | Colour and target factors of `T₁V` and `T₀T₁V` agree on `vertexLeftQ a f` (ba...
 R.15a.3.p3.h5z1 | DISFact.vertexLeft_scalar_factors | UVCancelVertexLeftFactors.lean:40 | [R.15a.3.p3.h5z1] at `a = false` (wrapper until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5z2 | DISFact.GE.gluonTermsD_congr | UVCancelVertexLeftFactors.lean:50 | Gluon terms [GE.E23a] read only the kinematics, the gluon marks at both ends...
@@ -2784,7 +2783,7 @@ R.15a.3.p3.h5zz29 | DISFact.GE.cutTarget_freePart | UVCancelVertexLeftMinus.lean
 R.15a.3.p3.h5zz29 | DISFact.GE.cutSolve_eq_sub | UVCancelVertexLeftMinus.lean:37 | The solved minus components are affine in the free ones [GE.E14j]
 R.15a.3.p3.h5zz29 | DISFact.GE.assembleD_eq_shift | UVCancelVertexLeftMinus.lean:55 | The full loop momenta are a minus shift of those at `m = 0` [GE.E14c]
 R.15a.3.p3.h5zz30 | DISFact.vertexLeftQ_targetLoop_isSome | UVCancelVertexLeftMinus.lean:81 | Terms on `vertexLeftQ a f` have a target loop (both flavours) [RG.11.d13], fo...
-R.15a.3.p3.h5zz30 | DISFact.vertexLeft_targetLoop_isSome | UVCancelVertexLeftMinus.lean:140 | [R.15a.3.p3.h5zz30] at `a = false` (wrapper until the consumers use `vertexLe...
+R.15a.3.p3.h5zz30 | DISFact.vertexLeft_targetLoop_isSome | UVCancelVertexLeftMinus.lean:139 | [R.15a.3.p3.h5zz30] at `a = false` (wrapper until the consumers use `vertexLe...
 R.15a.3.p3.h5zz43 | DISFact.GE.sum_lsub_freeShift | UVCancelVertexLeftNum.lean:26 | With a single free loop, the minus shift a line receives from [R.15a.3.p3.h5z...
 R.15a.3.p3.h5zz43 | DISFact.GE.propMom_hardMap_minusShift | UVCancelVertexLeftNum.lean:47 | Hard-cut line momenta as minus shifts
 R.15a.3.p3.h5zz43 | DISFact.GE.freeSlope_eq_zero_of | UVCancelVertexLeftNum.lean:66 | The free slope of a line carrying no free loop vanishes (hypothesis `hlsub`-type
@@ -2882,7 +2881,7 @@ R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeft_cutReps | UVCancelVertexLeftRouting.le
 R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeftQ_loopCoeff_seven | UVCancelVertexLeftRouting.lean:375 | In a routing with loop `0`'s coordinate on the target line `0`–`2`, the cut l...
 R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeft_loopCoeff_seven | UVCancelVertexLeftRouting.lean:390 | Wrapper (until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeftQ_solveLoops | UVCancelVertexLeftRouting.lean:398 | (iii) The cut solve on `vertexLeft` [GE.E14g]
-R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeft_solveLoops | UVCancelVertexLeftRouting.lean:423 | Wrapper (until the consumers use `vertexLeftQ`)
+R.15a.3.p3.h5zz37 | DISFact.GE.vertexLeft_solveLoops | UVCancelVertexLeftRouting.lean:422 | Wrapper (until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5zz24 | DISFact.DiracTraceRules.tr_eight_expand | UVCancelVertexLeftS2.lean:20 | Eight-gamma trace by expansion along the first vector (assembly step A4, for...
 R.15a.3.p3.h5zz24 | DISFact.lcTr8 | UVCancelVertexLeftS2.lean:59 | The eight-gamma trace polynomial
 R.15a.3.p3.h5zz24 | DISFact.trace_gamma_eight | UVCancelVertexLeftS2.lean:66 | Eight-gamma trace of the `4 × 4` model in light-cone dot products
@@ -2980,7 +2979,7 @@ R.15a.3.p3.h5zz36 | DISFact.GE.vertexRightQ_routing | UVCancelVertexRightRouting
 R.15a.3.p3.h5zz37 | DISFact.GE.vertexRightQ_cutReps | UVCancelVertexRightRouting.lean:238 | The only cut line of `vertexRight` is `1`–`4` (representative `5`)
 R.15a.3.p3.h5zz37 | DISFact.GE.vertexRightQ_loopCoeff_five | UVCancelVertexRightRouting.lean:245 | In a routing with loop `0`'s coordinate on the target line `0`–`2`, the cut l...
 R.15a.3.p3.h5zz37 | DISFact.GE.vertexRightQ_solveLoops | UVCancelVertexRightRouting.lean:262 | (iii) The cut solve on `vertexRight` [GE.E14g]
-R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexRightQ_targetVertex | UVCancelVertexRightRouting.lean:293 | Inflow loops of target plus vertex on `vertexRightQ a f` (mirror of `inflowLo...
+R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexRightQ_targetVertex | UVCancelVertexRightRouting.lean:292 | Inflow loops of target plus vertex on `vertexRightQ a f` (mirror of `inflowLo...
 R.15a.3.p3.h5zz100 | DISFact.vertexRight_labelsPaired_T1V | UVCancelVertexRightScalar.lean:20 | The `labelsPaired` guard of [GE.E26e] for `T₁V` on `vertexRight` (mirror of [...
 R.15a.3.p3.h5zz100 | DISFact.antiVertexRight_labelsPaired_T1V | UVCancelVertexRightScalar.lean:38 | [R.15a.3.p3.h5zz100] on the antiquark graph `vertexRightQ true f` (chain `1,...
 R.15a.3.p3.h5zz100 | DISFact.vertexRightQ_labelsPaired_T1V | UVCancelVertexRightScalar.lean:55 | [R.15a.3.p3.h5zz100] over `vertexRightQ a f` (`cases a`)
@@ -3318,19 +3317,19 @@ R.15a.3.E.h2s10 | DISFact.CtGraphs.eq_and_sum_labellings_of_relabel | UVCatEarsC
 R.15a.3.E.h2s10a | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentLeftFG_labellings | UVCatEarsCutRelabel.lean:351 | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtCur...
 R.15a.3.E.h2s10b | DISFact.CtGraphs.evalD_disExpr_catEarsCtCurrentRightFG_labellings | UVCatEarsCutRelabel.lean:364 | The dim-reg value of `disExpr` is constant on the labellings of `catEarsCtCur...
 R.15a.3.E.h2o8 | DISFact.GE.solveLoops_eq_of_oneCut' | UVCatEarsFreeLoop.lean:33 | Solve loops with one cut line on one loop (any number of loops; [R.15a.3.p2j....
-R.15a.3.E.h2o9 | DISFact.GE.freeLoopEquivNe | UVCatEarsFreeLoop.lean:66 | The free loops of a term with solve loops `[j0]` are the loops `≠ j0`
-R.15a.3.E.h2o10 | DISFact.GE.integral_freeLoop_eq | UVCatEarsFreeLoop.lean:72 | The integral over the free minus components of a term with solve loops `[j0]`...
-R.15a.3.E.h2o11 | DISFact.GE.termEvalDAt_base_of_oneCut_free | UVCatEarsFreeLoop.lean:85 | Value at fixed light-front variables of a one-cut base term with free loops [...
-R.15a.3.E.h2o12a | DISFact.GE.freeFull | UVCatEarsFreeLoop.lean:116 | Free part at fixed free minus components
-R.15a.3.E.h2o12b | DISFact.GE.freePart_freeLoopEquivNe | UVCatEarsFreeLoop.lean:122 | With solve loops `[j0]`, the free part [GE.E14i] at the pulled-back free minu...
-R.15a.3.E.h2o12 | DISFact.GE.assembleD_freeLoopEquivNe | UVCatEarsFreeLoop.lean:137 | Solved loop momenta with one cut line (four dimensions, `lsq = 0`, any number...
-R.15a.3.E.h2o14 | DISFact.GE.integral_termEvalDAt_eq_oneCut_free | UVCatEarsFreeLoop.lean:172 | Routing independence of the integral of [GE.E29] with free loops ([R.15a.3.E....
-R.15a.3.E.h2o15a | DISFact.GE.freeAll | UVCatEarsFreeLoop.lean:202 | Loop momenta with all minus components free
-R.15a.3.E.h2o15 | DISFact.GE.termEvalDAt_base_of_noCut | UVCatEarsFreeLoop.lean:209 | Value at fixed light-front variables of a base term without cut lines [GE.E29...
-R.15a.3.E.h2o16 | DISFact.GE.integral_termEvalDAt_eq_noCut | UVCatEarsFreeLoop.lean:238 | Routing independence of the integral of [GE.E29] without cut lines ([R.15a.3....
-R.15a.3.E.h2o13 | DISFact.GE.termEvalDAt_unrelabel_oneCut_free | UVCatEarsFreeLoop.lean:264 | Relabel transport of [GE.E29] with free loops (free-loop form of [R.15a.3.p2i...
-R.15a.3.E.h2o17 | DISFact.GE.termEvalDAt_unrelabel_noCut | UVCatEarsFreeLoop.lean:296 | Relabel transport of [GE.E29] without cut lines
-R.15a.3.E.h2o18 | DISFact.cutReps_catEarsCtFG | UVCatEarsFreeLoop.lean:323 | The counterterm cat's ears with the cut through the target legs have no cut l...
+R.15a.3.E.h2o9 | DISFact.GE.freeLoopEquivNe | UVCatEarsFreeLoop.lean:64 | The free loops of a term with solve loops `[j0]` are the loops `≠ j0`
+R.15a.3.E.h2o10 | DISFact.GE.integral_freeLoop_eq | UVCatEarsFreeLoop.lean:70 | The integral over the free minus components of a term with solve loops `[j0]`...
+R.15a.3.E.h2o11 | DISFact.GE.termEvalDAt_base_of_oneCut_free | UVCatEarsFreeLoop.lean:83 | Value at fixed light-front variables of a one-cut base term with free loops [...
+R.15a.3.E.h2o12a | DISFact.GE.freeFull | UVCatEarsFreeLoop.lean:114 | Free part at fixed free minus components
+R.15a.3.E.h2o12b | DISFact.GE.freePart_freeLoopEquivNe | UVCatEarsFreeLoop.lean:120 | With solve loops `[j0]`, the free part [GE.E14i] at the pulled-back free minu...
+R.15a.3.E.h2o12 | DISFact.GE.assembleD_freeLoopEquivNe | UVCatEarsFreeLoop.lean:135 | Solved loop momenta with one cut line (four dimensions, `lsq = 0`, any number...
+R.15a.3.E.h2o14 | DISFact.GE.integral_termEvalDAt_eq_oneCut_free | UVCatEarsFreeLoop.lean:170 | Routing independence of the integral of [GE.E29] with free loops ([R.15a.3.E....
+R.15a.3.E.h2o15a | DISFact.GE.freeAll | UVCatEarsFreeLoop.lean:200 | Loop momenta with all minus components free
+R.15a.3.E.h2o15 | DISFact.GE.termEvalDAt_base_of_noCut | UVCatEarsFreeLoop.lean:207 | Value at fixed light-front variables of a base term without cut lines [GE.E29...
+R.15a.3.E.h2o16 | DISFact.GE.integral_termEvalDAt_eq_noCut | UVCatEarsFreeLoop.lean:236 | Routing independence of the integral of [GE.E29] without cut lines ([R.15a.3....
+R.15a.3.E.h2o13 | DISFact.GE.termEvalDAt_unrelabel_oneCut_free | UVCatEarsFreeLoop.lean:262 | Relabel transport of [GE.E29] with free loops (free-loop form of [R.15a.3.p2i...
+R.15a.3.E.h2o17 | DISFact.GE.termEvalDAt_unrelabel_noCut | UVCatEarsFreeLoop.lean:294 | Relabel transport of [GE.E29] without cut lines
+R.15a.3.E.h2o18 | DISFact.cutReps_catEarsCtFG | UVCatEarsFreeLoop.lean:321 | The counterterm cat's ears with the cut through the target legs have no cut l...
 R.15a.3.E.h2m1a | DISFact.CtGraphs.Furry.prod_pairs_eq_flatMap | UVCatEarsFurry.lean:35 | A product of slash pairs is the product of the flattened slash list
 R.15a.3.E.h2m1b | DISFact.CtGraphs.Furry.prod_pairs_reverse_eq_flatMap | UVCatEarsFurry.lean:44 | The reversed product of swapped slash pairs is the product of the reversed fl...
 R.15a.3.E.h2m1 | DISFact.CtGraphs.Furry.tr_prod_pairs_reverse | UVCatEarsFurry.lean:57 | Trace reversal of a closed loop of slash pairs
@@ -4226,6 +4225,13 @@ P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legFirst | WitnessQuarkTargetLeg.lean:
 P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legSecond | WitnessQuarkTargetLeg.lean:103 | Q-TLEG
 P5.V.d2 | DISFact.HasQuarkOrder.kept_of_isDIS | WitnessQuarkTargetLeg.lean:131 | Q-TLEG
 P5.V.d2 | DISFact.dimRegContinuity_spacelikeWitness_le_two_of_kept_orders | WitnessQuarkTargetLeg.lean:147 | The witness clause for `k ≤ 2` from the four kept orderings (Q-TLEG)
+P5.V.d2 | DISFact.GE.ExactTerm | WitnessStruckCancel.lean:21 | The data of an exact Feynman-gauge term without insertions
+P5.V.d2 | DISFact.GE.tendsto_struck_real_basis | WitnessStruckCancel.lean:35 | The real cut with the routing hypotheses discharged
+P5.V.d2 | DISFact.GE.lineMomentum_minusCoord | WitnessStruckCancel.lean:87 | The minus and transverse components of a line in the coordinates `(ℓ⁻, ℓ_T)`
+P5.V.d2 | DISFact.GE.lineMomentum_shift | WitnessStruckCancel.lean:95 | Lines with the same loop coefficients differ by a multiple of `q`
+P5.V.d2 | DISFact.GE.struckPhi_eq_across | WitnessStruckCancel.lean:104 | The functional on two cuts of one forward graph agrees at the same momentum o...
+P5.V.d2 | DISFact.GE.struckRays | WitnessStruckCancel.lean:132 | Half the ray subtractions of the residue term in [GE.14r]
+P5.V.d2 | DISFact.GE.norm_struck_three_cuts_le | WitnessStruckCancel.lean:141 | The three cuts of the struck line, in the evaluator
 P5.V.d2 | DISFact.GE.contract_sandwich_slash | WitnessStruckCore.lean:25 | `γ^μ a̸ γ_μ = −2 a̸` in four dimensions
 P5.V.d2 | DISFact.GE.slash_struck_real | WitnessStruckCore.lean:42 | Numerator of the real cut
 P5.V.d2 | DISFact.GE.colOne | WitnessStruckCore.lean:66 | The colour `δ` of a quark line, as a matrix
@@ -4326,6 +4332,26 @@ P5.V.d2 | DISFact.GE.vertexFactor_current_congr | WitnessStruckLink.lean:251 | T
 P5.V.d2 | DISFact.GE.targetFactor_struck_congr | WitnessStruckLink.lean:273 | The target factor on two cuts at equal leg momenta
 P5.V.d2 | DISFact.GE.struckOuter_congr | WitnessStruckLink.lean:308 | `struckOuter` on two cuts
 P5.V.d2 | DISFact.GE.struckPhi_congr | WitnessStruckLink.lean:341 | The functional is the same on every cut `s`, `s'` with `x` left and `y` right...
+P5.V.d2 | DISFact.LF.minusValue_unique | WitnessStruckPole.lean:18 | [LF.27a] over one damped variable, as a limit of integrals over `ℝ`
+P5.V.d2 | DISFact.LF.minusValue_unique_congr | WitnessStruckPole.lean:32 | The value over one damped variable does not depend on the index type
+P5.V.d2 | DISFact.LF.struckPole | WitnessStruckPole.lean:38 | The gluon's plus component at the pole on which the loop closes
+P5.V.d2 | DISFact.LF.minusValue_struck | WitnessStruckPole.lean:43 | The virtual loop for any sign and size of the loop coefficient `κ` , `l⁺ = κ...
+P5.V.d2 | DISFact.LF.struckPoleR | WitnessStruckPole.lean:120 | The pole at `η = 0`
+P5.V.d2 | DISFact.LF.tendsto_minusValue_struck | WitnessStruckPole.lean:125 | `minusValue_struck` as `η → 0⁺`
+P5.V.d2 | DISFact.LF.minusValue_struck_outside | WitnessStruckPole.lean:159 | Outside `0 < l⁻ < P⁻` both propagators have their poles on the same side
+P5.V.d2 | DISFact.LF.struck_virtual_denom | WitnessStruckPole.lean:191 | The remaining denominator on the virtual cuts is `−P⁻ δ²`
+P5.V.d2 | DISFact.LF.struckVirtK | WitnessStruckPole.lean:205 | The limit of a virtual cut
+P5.V.d2 | DISFact.LF.norm_struckCuts_le | WitnessStruckPole.lean:210 | The three cuts are bounded for every choice of poles
+P5.V.d2 | DISFact.GE.struckOuterP | WitnessStruckProjected.lean:21 | Everything outside the insertion, with the pair projection
+P5.V.d2 | DISFact.GE.struckOuterP_update | WitnessStruckProjected.lean:27 | `struckOuterP` does not read the labels at `p` and `q`
+P5.V.d2 | DISFact.GE.preIntegrand_struck_proj | WitnessStruckProjected.lean:64 | `preIntegrand` of a struck-line graph with the quark pair projection [GE.E10c...
+P5.V.d2 | DISFact.GE.struckPhiP | WitnessStruckProjected.lean:248 | The functional outside the insertion
+P5.V.d2 | DISFact.GE.struckPhiP_add | WitnessStruckProjected.lean:257 | `struckPhiP` is additive
+P5.V.d2 | DISFact.GE.struckPhiP_smul | WitnessStruckProjected.lean:264 | `struckPhiP` is homogeneous
+P5.V.d2 | DISFact.GE.struckPhiP_slash | WitnessStruckProjected.lean:273 | The functional at a slashed momentum is affine in its plus component
+P5.V.d2 | DISFact.GE.preIntegrand_eq_struckPhiP | WitnessStruckProjected.lean:283 | `preIntegrand` as the common functional at the insertion
+P5.V.d2 | DISFact.GE.struckOuterP_congr | WitnessStruckProjected.lean:294 | `struckOuterP` on two cuts
+P5.V.d2 | DISFact.GE.struckPhiP_congr | WitnessStruckProjected.lean:334 | The functional is the same on every cut `s`, `s'` with `x` left and `y` right...
 P5.V.d2 | DISFact.GE.StruckGraph.coeffs | WitnessStruckReal.lean:22 | Momentum conservation at the insertion , for every routing
 P5.V.d2 | DISFact.GE.StruckGraph.momenta | WitnessStruckReal.lean:89 | Conservation for the momenta on the lines
 P5.V.d2 | DISFact.GE.cvec_of_add | WitnessStruckReal.lean:107 | `cvec` is additive in the components
@@ -4355,6 +4381,22 @@ P5.V.d2 | DISFact.LF.minusValue_struckHat_of_neg | WitnessStruckRegion.lean:95 |
 P5.V.d2 | DISFact.LF.struckHatReal | WitnessStruckRegion.lean:107 | Kernel of the real cut of the projected struck line in `(l⁺, t = l_T²)`
 P5.V.d2 | DISFact.LF.le_struckHatReal | WitnessStruckRegion.lean:113 | Lower bound of [`struckHatReal`] on the sector `q⁻l⁺/2 < l_T² < q⁻l⁺` (`q⁻/4...
 P5.V.d2 | DISFact.LF.not_integrableOn_struckHatReal | WitnessStruckRegion.lean:139 | The real cut of the projected struck line is not integrable at `l⁺ = l_T = 0`
+P5.V.d2 | DISFact.GE.struckC | WitnessStruckRouting.lean:21 | The common constant of the three cuts
+P5.V.d2 | DISFact.GE.StruckBasis | WitnessStruckRouting.lean:25 | The loop momenta are the gluon's (`jg`) and the struck line's (`jt`), up to sign
+P5.V.d2 | DISFact.GE.StruckGraph.basis_of_coord | WitnessStruckRouting.lean:34 | `StruckBasis` from the coordinate half-edges
+P5.V.d2 | DISFact.GE.StruckGraph.half_edges | WitnessStruckRouting.lean:62 | The twelve half-edges, with their fields and vertices
+P5.V.d2 | DISFact.GE.StruckGraph.not_eikonal | WitnessStruckRouting.lean:86 | No eikonal line
+P5.V.d2 | DISFact.GE.StruckGraph.eikCoord | WitnessStruckRouting.lean:91 | No eikonal-cut loop
+P5.V.d2 | DISFact.GE.StruckGraph.cutRep_iff | WitnessStruckRouting.lean:97 | The cut test of [GE.E14f] on every half-edge, `x` left and `y` right of the cut
+P5.V.d2 | DISFact.GE.StruckGraph.cutReps_left | WitnessStruckRouting.lean:165 | The cut line with the loop left of the cut
+P5.V.d2 | DISFact.GE.StruckGraph.cutReps_right | WitnessStruckRouting.lean:173 | The cut line with the loop right of the cut
+P5.V.d2 | DISFact.GE.StruckBasis.tgtLoop | WitnessStruckRouting.lean:181 | The gluon loop does not reach the target
+P5.V.d2 | DISFact.GE.StruckBasis.route | WitnessStruckRouting.lean:211 | The routing data of a virtual cut, `e` its cut line
+P5.V.d2 | DISFact.GE.StruckBasis.abs_minor | WitnessStruckRouting.lean:228 | The minor of a virtual cut is `±1`
+P5.V.d2 | DISFact.GE.StruckGraph.cutReps_real | WitnessStruckRouting.lean:237 | The two cut lines of the real cut
+P5.V.d2 | DISFact.GE.cutMat_det_two | WitnessStruckRouting.lean:267 | A `2 × 2` cut matrix
+P5.V.d2 | DISFact.GE.StruckBasis.real | WitnessStruckRouting.lean:276 | On the real cut two solve loops leave no free loop, and the cut matrix has de...
+P5.V.d2 | DISFact.GE.StruckBasis.solveLoops_length | WitnessStruckRouting.lean:302 | The solve loops [GE.E14g] of the real cut are both loops, for every labelling
 P5.V.d2 | DISFact.GE.flatMap_eq_of_single | WitnessStruckRules.lean:22 | A `flatMap` with a single nonempty value
 P5.V.d2 | DISFact.GE.struckLines_struck | WitnessStruckRules.lean:44 | The struck pair [GE.E27q] of a virtual cut
 P5.V.d2 | DISFact.GE.struckSE_struck | WitnessStruckRules.lean:102 | The residue term [GE.E27s] of a virtual cut of the struck line
@@ -4362,6 +4404,47 @@ P5.V.d2 | DISFact.GE.lineMomentum_plus_eq | WitnessStruckRules.lean:186 | The pl
 P5.V.d2 | DISFact.GE.lineMomentum_assembleMinusD_minus_perp | WitnessStruckRules.lean:191 | The minus and transverse components of [GE.E15m4] are the coordinates
 P5.V.d2 | DISFact.GE.lineMomentum_assembleMinusD_plus | WitnessStruckRules.lean:201 | The cut `δ⁺` are solved
 P5.V.d2 | DISFact.GE.dot_cutLine_eq_zero | WitnessStruckRules.lean:259 | At `lsq = 0` every cut line but the hard one is on shell, `p² = 0`, if its mi...
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_affine | WitnessStruckTarget.lean:23 | One free loop, hard kinematics allowed
+P5.V.d2 | DISFact.GE.tgtSub | WitnessStruckTarget.lean:106 | The collinear projection of the target loop only ([RG.11.d4] for `A = {T}`)
+P5.V.d2 | DISFact.GE.tgtSub_apply | WitnessStruckTarget.lean:110 | `tgtSub` on loop momenta
+P5.V.d2 | DISFact.GE.propMom_tgtSub | WitnessStruckTarget.lean:118 | The components of a projected line momentum, two loops
+P5.V.d2 | DISFact.GE.hardCut_eq_some | WitnessStruckTarget.lean:133 | The hard cut line [GE.E14n], from the coefficients of the cut lines
+P5.V.d2 | DISFact.GE.hardMapMinus_of_some | WitnessStruckTarget.lean:162 | [GE.E15m6] at `lsq = 0` with a hard cut line
+P5.V.d2 | DISFact.GE.TargetTerm | WitnessStruckTarget.lean:181 | The data of the term `T_{T}Γ` ([RG.11.d8] for `A = {T}`) with target loop `jt`
+P5.V.d2 | DISFact.GE.plusCoeff_tgtSub | WitnessStruckTarget.lean:198 | The coefficient of `ℓ⁺_t` in a projected line
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_target_of_insertion | WitnessStruckTarget.lean:207 | A virtual cut of `T_{T}Γ` in the evaluator , from the form of the insertion
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_target_left | WitnessStruckTarget.lean:423 | `T_{T}Γ` on the cut with the loop left , residue rules of [GE.E27s]
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_target_right | WitnessStruckTarget.lean:460 | `T_{T}Γ` on the cut with the loop right , residue rules of [GE.E27s]
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_target_real | WitnessStruckTargetReal.lean:23 | The real cut of `T_{T}Γ` in the evaluator
+P5.V.d2 | DISFact.GE.StruckRoute | WitnessStruckVirtual.lean:24 | Routing of a virtual cut
+P5.V.d2 | DISFact.GE.struckMinor | WitnessStruckVirtual.lean:36 | The routing minor of the cut line and the gluon
+P5.V.d2 | DISFact.GE.struckSlope | WitnessStruckVirtual.lean:40 | The coefficient of the free plus component in the gluon's, at the solved cut...
+P5.V.d2 | DISFact.GE.StruckRoute.sum_eq | WitnessStruckVirtual.lean:48 | A sum over the two loops
+P5.V.d2 | DISFact.GE.StruckRoute.free | WitnessStruckVirtual.lean:55 | `j0` is free
+P5.V.d2 | DISFact.GE.StruckRoute.unique | WitnessStruckVirtual.lean:59 | `j0` is the only free loop
+P5.V.d2 | DISFact.GE.StruckRoute.length_pos | WitnessStruckVirtual.lean:70 | The index of the cut line
+P5.V.d2 | DISFact.GE.StruckRoute.det_eq | WitnessStruckVirtual.lean:74 | The cut matrix is `1 × 1`
+P5.V.d2 | DISFact.GE.StruckRoute.cutJac_eq | WitnessStruckVirtual.lean:82 | The cut Jacobian has one factor
+P5.V.d2 | DISFact.GE.assembleMinusD_indep | WitnessStruckVirtual.lean:93 | Minus and transverse components do not depend on the free plus components
+P5.V.d2 | DISFact.GE.StruckRoute.onShell | WitnessStruckVirtual.lean:102 | The cut line is on shell for every value of the free component
+P5.V.d2 | DISFact.GE.StruckRoute.slope_ne | WitnessStruckVirtual.lean:119 | The slope is not `0`
+P5.V.d2 | DISFact.GE.StruckRoute.gluon_plus | WitnessStruckVirtual.lean:123 | The gluon's plus component is affine in the free one
+P5.V.d2 | DISFact.GE.StruckRoute.termEvalAt_eq | WitnessStruckVirtual.lean:151 | One free loop in the evaluator
+P5.V.d2 | DISFact.GE.StruckRoute.tendsto_termEvalAt | WitnessStruckVirtual.lean:182 | The `i0 → 0⁺` limit of a virtual cut , `0 < l⁻ < P⁻`, `δ ≠ 0`, for either sig...
+P5.V.d2 | DISFact.GE.StruckRoute.termEvalAt_outside | WitnessStruckVirtual.lean:247 | A virtual cut outside `0 < l⁻ < P⁻` is the arc constant of [LF.27a] at every `η`
+P5.V.d2 | DISFact.GE.StruckRoute.termEvalAt_of_nonpos | WitnessStruckVirtual.lean:274 | No virtual cut at `P⁻ ≤ 0`
+P5.V.d2 | DISFact.GE.StruckGraph.leg_coeffs | WitnessStruckVirtual.lean:285 | The target legs carry the struck line's loop coefficients
+P5.V.d2 | DISFact.GE.lineMomentum_eq_of_coeff | WitnessStruckVirtual.lean:362 | Lines with the same loop coefficients see changes of the loop momenta alike
+P5.V.d2 | DISFact.GE.struckPhi_eq_of_line | WitnessStruckVirtual.lean:373 | The common functional sees the loop momenta only through the struck line's mo...
+P5.V.d2 | DISFact.GE.lc_ext | WitnessStruckVirtual.lean:391 | Two light-cone vectors with equal components
+P5.V.d2 | DISFact.GE.preIntegrand_struck_virtual | WitnessStruckVirtual.lean:397 | The pre-integrand on a virtual cut in the form of `StruckRoute.termEvalAt_eq`...
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_struck_left | WitnessStruckVirtual.lean:476 | The virtual cut with the loop left of the cut, in the evaluator
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_struck_right | WitnessStruckVirtual.lean:530 | The virtual cut with the loop right of the cut, in the evaluator
+P5.V.d2 | DISFact.GE.struckRules | WitnessStruckVirtual.lean:584 | The residue rules [GE.E27s] of the struck line
+P5.V.d2 | DISFact.GE.StruckRoute.withRes | WitnessStruckVirtual.lean:588 | The residue rules do not change the routing
+P5.V.d2 | DISFact.GE.StruckRoute.loopCoeff_ne | WitnessStruckVirtual.lean:594 | The loop quark does not have the cut line's loop coefficients
+P5.V.d2 | DISFact.GE.struckEval_struck_left | WitnessStruckVirtual.lean:610 | [GE.14r] on the cut with the loop left
+P5.V.d2 | DISFact.GE.struckEval_struck_right | WitnessStruckVirtual.lean:677 | [GE.14r] on the cut with the loop right
 P5.V.d2 | DISFact.GE.openChain_eq_none_of_ggg | WitnessTadpole.lean:33 | A term whose graph has a three-gluon vertex is outside the chain scope [GE.E24]
 P5.V.d2 | DISFact.GE.openChains_eq_none_of_ggg | WitnessTadpole.lean:50 | A term whose graph has a three-gluon vertex is outside the scope of [GE.E24n]
 P5.V.d2 | DISFact.GE.pairChain_eq_none_of_ggg | WitnessTadpole.lean:65 | A term whose graph has a three-gluon vertex is outside the scope of [GE.E24u]
