@@ -426,7 +426,7 @@ theorem eikPropagatorPlus_of_one (t : Term Γ) (H : HardSplit Γ) {h n c' g : Fi
     unfold eikEmissions
     simp only [ho, List.all_cons, List.all_nil, hT, hT', beq_self_eq_true, Bool.and_self,
       Bool.and_true, ite_true, List.map_cons, List.map_nil]
-  unfold eikPropagatorPlus
+  unfold eikPropagatorPlus eikPlusAt
   rw [he]
   simp
 

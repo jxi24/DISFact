@@ -387,14 +387,16 @@ theorem vertexMom_momProj_attach {k : ℕ} (hk : k ≤ 2) {Γ : CutGraph nf} (h�
     (momProj R.A t).vertexMom h ℓ = LC.collinearProj (t.vertexMom h ℓ) :=
   vertexMom_momProj_attach_of_qAvoids R.A t (GE.routing_qAvoids hk hΓ t.route hroute R) hh hid ℓ
 
-/-- **[RG.12.d1] Light-front momentum of a line** of a cut graph with routing `ρ`, at light-front
-loop variables `ℓ`: `(k⁺, k_T)` of the line ([GE.8]; these do not depend on the minus components),
-with `k⁻` the on-shell value `k_T²/(2k⁺)` ([LF.7]). `q` is set to `0`: the lines used in [RG.12]
-lie in `A(R)`, which carries no `q` under the routing convention Q-I6. -/
+/-- **[RG.12.d1] Light-front momentum of a line** of a cut graph with routing `ρ`, at the loop
+variables `(ℓ⁻, ℓ_T)` of the 4-d DIS integrands [GE.E15]: `(k⁻, k_T)` of the line ([GE.8]; these do
+not depend on the plus components), with `k⁺` the on-shell value `k_T²/(2k⁻)`. `q` is set to `0`: the
+lines used in [RG.12] lie in `A(R)`, which carries no `q` under the routing convention Q-I6. Old → new
+(B99 (A), project lead 2026-12-22): `k⁻ = k_T²/(2k⁺)` on shell from `(ℓ⁺, ℓ_T)` → `k⁻` read off the
+coordinates. -/
 noncomputable def lineLF {Γ : CutGraph nf} (ρ : GE.MomentumRouting Γ) (h : Fin Γ.g.nH)
     (ℓ : LoopMomenta Γ) : LC :=
-  LF.onShell ((GE.lineMomentum ρ ⟨0, 0, 0⟩ h (GE.fullOf ℓ 0)).plus,
-    (GE.lineMomentum ρ ⟨0, 0, 0⟩ h (GE.fullOf ℓ 0)).perp)
+  let p := GE.lineMomentum ρ ⟨0, 0, 0⟩ h fun j => ⟨0, (ℓ j).1, (ℓ j).2⟩
+  ⟨LF.onShellMinus p.minus p.perp, p.minus, p.perp⟩
 
 /-- **[RG.12.d2] Lines measured by the region scale:** the half-edges at a vertex of `A(R)` whose
 line does not end at the target blob (target legs are controlled by H3). -/
@@ -409,8 +411,8 @@ there are no such propagators. Since `A(R) ⊇ A(R')` for `R ≤ R'`, `λ_R ≥ 
 region whose `A` is only the target has `λ = 0` (Collins's all-hard region).
 
 **Body** (Agent I, 2026-12-03; `NOTES/design-lightfront.md` §5): line momenta from the routing
-[GE.7] ([RG.12.d1]), with `k⁻` the on-shell value `k_T²/(2k⁺)` on every line (decision of the project lead,
-2026-12-03, `NOTES/questions.md` Q-I7); `0` if the graph has no routing.
+[GE.7] ([RG.12.d1]), with `k⁻` the line's minus component at the coordinates `(ℓ⁻, ℓ_T)` (old → new,
+B99 (A), project lead 2026-12-22; old: the on-shell value `k_T²/(2k⁺)`, Q-I7); `0` if the graph has no routing.
 
 **All-orders:** one radial scale per region; nested and overlapping regions need several (Q13/Q14,
 #52). -/
@@ -466,7 +468,8 @@ noncomputable def cutsOf (nf k : ℕ) (G : FGraph nf) : Finset (Fin G.nV → Boo
   open Classical in Finset.univ.filter fun s => (⟨G, s⟩ : CutGraph nf) ∈ disGraphs nf k
 
 /-- **[RG.12d] Loop variables of a forward graph**, shared by all its cuts
-(`LoopMomenta ⟨G, s⟩` unfolds to this type). -/
+(`LoopMomenta ⟨G, s⟩` unfolds to this type). For the 4-d DIS integrands `(ℓ j).1` is `ℓⱼ⁻` (old:
+`ℓⱼ⁺`; B99 (A), project lead 2026-12-22). -/
 abbrev FwdLoop {nf : ℕ} (G : FGraph nf) : Type := Fin G.loops → LF.Momentum
 
 /-- **[RG.12e] Measure on the loop variables of a forward graph:** the cut measure

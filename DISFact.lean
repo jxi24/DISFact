@@ -145,6 +145,7 @@ import DISFact.Assembly.DimRegTreeLimit
 import DISFact.Assembly.DimRegTreePole
 import DISFact.Assembly.DimRegTreeSplit
 import DISFact.Assembly.DimRegRegionSplit
+import DISFact.Assembly.BornVariables
 import DISFact.Assembly.BubblePairs
 import DISFact.Assembly.DimRegLowOrder
 import DISFact.Assembly.OneLoopCoeff
@@ -171,6 +172,7 @@ import DISFact.Assembly.OrderOneWardPdf
 import DISFact.Assembly.OrderOneWardSlice
 import DISFact.Assembly.OrderOneWardStep
 import DISFact.Assembly.OrderOneWardSum
+import DISFact.Assembly.PdfChainGluon
 import DISFact.Assembly.PdfTwoEmission
 import DISFact.Assembly.OpenTasks
 import DISFact.Assembly.StruckZero

@@ -101,12 +101,13 @@ theorem eikonalColor_oneEmissionPdf_relabel :
   exact ⟨rfl, rfl, rfl⟩
 
 /-- **[GE.E32d]** B45's propagator swap exchanges the two ends of the
-uncut line. The evaluator uses the transported near-end momentum. -/
+uncut line. The propagator reads the gluon half-edge `8` at the Wilson line, which the swap does not
+move. Old → new (B94, project lead 2026-12-22): premise on the near-end momenta → on the gluon momenta. -/
 theorem eikLinesD_oneEmissionPdf_relabel
     (t : Term oneEmissionPdf) (H : HardSplit oneEmissionPdf)
     (t' : Term (oneEmissionPdf.relabel (Equiv.refl _) (Equiv.swap 3 6)))
     (H' : HardSplit (oneEmissionPdf.relabel (Equiv.refl _) (Equiv.swap 3 6)))
-    (η : ℝ) (hmom : t.propMom 3 H.loops = t'.propMom (6 : Fin 12) H'.loops) :
+    (η : ℝ) (hmom : t.propMom 8 H.loops = t'.propMom (8 : Fin 12) H'.loops) :
     eikLinesD t H η = eikLinesD t' H' η := by
   let swapped := oneEmissionPdf.relabel (Equiv.refl _) (Equiv.swap 3 6)
   let originalReps := Finset.univ.filter fun h : Fin 12 =>
@@ -123,9 +124,12 @@ theorem eikLinesD_oneEmissionPdf_relabel
   have distinct : (3 : Fin 12) ∉ ({5} : Finset (Fin 12)) := by decide
   rw [original, relabelled]
   simp only [Finset.prod_insert distinct, Finset.prod_singleton]
-  change Model.SM.eikonalProp true (t.propMom 3 H.loops).plus η * 1 =
-    Model.SM.eikonalProp true (t'.propMom (6 : Fin 12) H'.loops).plus η * 1
-  rw [hmom]
+  have hs : (([8] : List (Fin 12)).map fun k => (t.propMom k H.loops).plus).sum =
+      (([8] : List (Fin 12)).map fun k => (t'.propMom k H'.loops).plus).sum :=
+    congrArg (fun x : LC => ([x.plus] : List ℝ).sum) hmom
+  change Model.SM.eikonalProp true (([8] : List (Fin 12)).map fun k => (t.propMom k H.loops).plus).sum η * 1 =
+    Model.SM.eikonalProp true (([8] : List (Fin 12)).map fun k => (t'.propMom k H'.loops).plus).sum η * 1
+  rw [hs]
 
 /-- **[G.21]** A tree quark PDF with an eikonal cycle attached to the target
 by two gluons. The two eikonal lines of the cycle are uncut. -/
