@@ -2041,6 +2041,8 @@ R.15a.3.p2.v21 | DISFact.CtGraphs.not_hasCtLeg_repAll_qqg | VertexClassRegroup.l
 R.15a.3.p2.v22 | DISFact.CtGraphs.hasCtLeg_of_mem_labellings | VertexClassRegroup.lean:59 | `HasCtLeg` transports to the labellings
 R.15a.3.p2.v23 | DISFact.CtGraphs.eq_of_mem_labellings_repVtx | VertexClassRegroup.lean:66 | Labelling classes of different vertex skeletons are disjoint
 R.15a.3.p2.v24 | DISFact.CtGraphs.not_mem_labellings_repAll_of_repVtx | VertexClassRegroup.lean:77 | A vertex labelling class is disjoint from the counterterm handbags' classes
+R.15a.3.p2.v25 | DISFact.CtGraphs.keep_repVtx | VertexClassRegroup.lean:84 | The four vertex skeletons satisfy `Keep` (as [R.15a.3.keep.h3a])
+R.15a.3.p2.v26 | DISFact.CtGraphs.labellings_repVtx_subset | VertexClassRegroup.lean:92 | The labellings of a vertex skeleton lie in the summation set of [R.15a.3.p2]
 P4.h8.w1 | DISFact.wilsonCutoff | WilsonPole.lean:22 | The piecewise linear even cutoff `max 0 (min 1 (2 − |s|/a))`
 P4.h8.w2 | DISFact.continuous_wilsonCutoff | WilsonPole.lean:25 | The Wilson cutoff is continuous
 P4.h8.w3 | DISFact.wilsonCutoff_even | WilsonPole.lean:30 | The Wilson cutoff is even

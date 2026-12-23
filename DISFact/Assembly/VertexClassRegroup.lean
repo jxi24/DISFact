@@ -79,4 +79,38 @@ theorem not_mem_labellings_repAll_of_repVtx {Γ : CutGraph nf} {f f' : Fin nf} {
   not_hasCtLeg_repAll_qqg ((hasCtLeg_of_mem_labellings h' _ _ _).mp
     ((hasCtLeg_of_mem_labellings h _ _ _).mpr (hasCtLeg_repVtx f c)))
 
+set_option maxHeartbeats 1000000 in
+/-- **[R.15a.3.p2.v25]** The four vertex skeletons satisfy `Keep` (as [R.15a.3.keep.h3a]). -/
+theorem keep_repVtx (f : Fin nf) (c : Fin 4) : Keep (repVtx f c) := by
+  rw [keep_iff]
+  fin_cases c <;> simp only [Fin.isValue, repVtx] <;>
+    (intro s a ha b hb
+     fin_cases a <;> simp at ha <;> fin_cases b <;> simp at hb <;> simp_all)
+
+/-- **[R.15a.3.p2.v26]** The labellings of a vertex skeleton lie in the summation set of
+[R.15a.3.p2]: DIS graphs with `gPower = 2`, `Keep`, outside the struck-line class. -/
+theorem labellings_repVtx_subset (f : Fin nf) (c : Fin 4) :
+    labellings (repVtx f c) ⊆
+      ((disGraphs nf 2).filter fun Γ => Keep Γ).filter fun Γ => ¬ StruckClass Γ := by
+  classical
+  intro Γ hΓ
+  have hmem : repVtx f c ∈ disGraphs nf 2 := by
+    match c with
+    | 0 => exact vertexLeft_mem_disGraphs f
+    | 1 => exact antiVertexLeft_mem_disGraphs f
+    | 2 => exact vertexRight_mem_disGraphs f
+    | 3 => exact antiVertexRight_mem_disGraphs f
+  have hns : ¬ StruckClass (repVtx f c) := by
+    match c with
+    | 0 => exact (vertex_not_struckClass f).1
+    | 1 => exact (vertex_not_struckClass f).2.1
+    | 2 => exact (vertex_not_struckClass f).2.2.1
+    | 3 => exact (vertex_not_struckClass f).2.2.2
+  obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp hΓ
+  refine Finset.mem_filter.mpr
+    ⟨Finset.mem_filter.mpr ⟨?_, (keep_relabel _ _ _).2 (keep_repVtx f c)⟩,
+    fun h => hns ((struckClass_relabel _ _ _).1 h)⟩
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hmem ⊢
+  exact ⟨hmem.1.relabel σ.1 σ.2, by rw [CutGraph.gPower_relabel]; exact hmem.2⟩
+
 end DISFact.CtGraphs
