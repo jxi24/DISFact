@@ -1269,6 +1269,15 @@ R.15a.3.p2.v56t | DISFact.GE.onShellInsertion_unrelabel_term | RelabelTermEval.l
 R.15a.3.p2.v56u | DISFact.termUVValueD_of_generic | RelabelTermEval.lean:399 | [R.15a.d1b] outside its two special branches
 R.15a.3.p2.v56 | DISFact.termUVValueD_unrelabel_of_pre | RelabelTermEval.lean:413 | The UV value of one term [R.15a.d1b] transports along a relabelling, for a DI...
 R.15a.3.p2.v58 | DISFact.remainderUVValueDAt_unrelabel_of_pre | RelabelTermEval.lean:449 | Structural transport for graphs with one cut line, from the pre-integrand
+R.15a.3.p2.v60a | DISFact.slots_of_nodup | RelabelVertexFacts.lean:16 | The slots of a graph whose vertices carry each species at most once
+R.15a.3.p2.v60b | DISFact.vertexLeftQ_oneGluonLine | RelabelVertexFacts.lean:25 | The gluon line of `vertexLeftQ a f`
+R.15a.3.p2.v60b | DISFact.vertexRightQ_oneGluonLine | RelabelVertexFacts.lean:40 | The gluon line of `vertexRightQ a f`
+R.15a.3.p2.v60c | DISFact.vertexLeftQ_chainVerts | RelabelVertexFacts.lean:55 | The chain vertices of `vertexLeftQ a f`
+R.15a.3.p2.v60c | DISFact.vertexRightQ_chainVerts | RelabelVertexFacts.lean:61 | The chain vertices of `vertexRightQ a f`
+R.15a.3.p2.v60d | DISFact.vertexLeftQ_chainSg | RelabelVertexFacts.lean:67 | The signs along the chain of `vertexLeftQ a f` cancel
+R.15a.3.p2.v60d | DISFact.vertexRightQ_chainSg | RelabelVertexFacts.lean:73 | The signs along the chain of `vertexRightQ a f` cancel
+R.15a.3.p2.v60 | DISFact.vertexLeftQ_oneGluonChain | RelabelVertexFacts.lean:79 | `vertexLeftQ a f` has one gluon line on one open chain
+R.15a.3.p2.v60 | DISFact.vertexRightQ_oneGluonChain | RelabelVertexFacts.lean:106 | `vertexRightQ a f` has one gluon line on one open chain
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The hard-cut coordinate [RG.11.d12] depends on the routing only
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:39 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:43 | Approximation sets the leading-power flag alongside the on-shell loop
