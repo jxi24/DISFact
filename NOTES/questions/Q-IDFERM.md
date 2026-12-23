@@ -1,0 +1,27 @@
+- **Q-IDFERM: relative sign of identical target quark legs on one side of the cut. OPEN (raised 2026-12-23, agent p3-k2 / lead; caveat already noted in B88).**
+  Affects: [GE.E11] `targetFactorEdges`, [G.29g] `amp_exchange`, [GE.E13] `preIntegrand`, [GE.E24t] `multiChainAmpD`, `disGraphs nf 2`.
+  Status of the evidence: read from the definitions by hand; nothing below is proved in Lean.
+
+  **Graph** (in `disGraphs nf 2`, four target legs): v = left photon vertex, w = right photon vertex, y = left qqg,
+  z = right qqg. Lines: target–v (q_f), v–z cut (q_f), z–target (q_f); target–y (q_g), y–w cut (q_g), w–target (q_g);
+  gluon y–z cut. The photon strikes q_f on the left and q_g on the right, final state q_f q_g g.
+  `IsDISBase` holds clause by clause; `no_target_leg` holds because {y}, {z} and {y, z} each have two lines to v, w.
+
+  **Problem at f = g.** The two left legs have the same [GE.E11] key (as do the two right legs), so their slots
+  follow the half-edge labels. Swapping only the labels of the two left target half-edges gives another labelling of the
+  same diagram. `T.amp` changes sign (−1, [G.29g]) and the evaluators have no compensating sign ([GE.E24t]: "No
+  fermion-ordering sign"). The two labellings then cancel in the sum over labellings, so this contribution is 0.
+  In QCD the swap also permutes the Wick contraction of the quark lines, which gives a second −1: the labellings add.
+  For f ≠ g the key separates the legs and there is no problem.
+
+  **What it does not affect:** one-loop graphs (two or three target legs), the graphs of [R.15a.3.p2] and the
+  cat's-ears graphs of [R.15a.3.E.h2] (their identical-flavour legs are on opposite sides of the cut). Lead's reading by
+  power counting, not proved: with four target quark legs the graph has no leading region, so the leading-power result
+  does not depend on it; `F` at order two is what is wrong.
+
+  Options:
+  - (a) Multiply the evaluators by the sign of the permutation that the open quark chains induce between the left and the
+    right target quark slots (after the [GE.E11] sort). Changes approved definitions ([GE.E13], [GE.E24t]) for graphs
+    with two or more open chains; +1 for a single chain. The absolute sign for quark/antiquark legs must be fixed too.
+  - (b) Leave the definitions, and document that such contributions cancel.
+  Recommendation: (a), as a separate PR after #167. Any "value is invariant under relabelling" lemma for all of `disGraphs` needs (a).
