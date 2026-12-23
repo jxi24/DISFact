@@ -294,6 +294,12 @@ import DISFact.Assembly.UVCatEarsN1EtaLabel
 import DISFact.Assembly.UVCatEarsN1EtaPre
 import DISFact.Assembly.UVCatEarsN1EtaLimit
 import DISFact.Assembly.UVCatEarsN1EtaAe
+import DISFact.Assembly.ShellExpand
+import DISFact.Assembly.ShellAverage
+import DISFact.Assembly.ThreeLineLoop
+import DISFact.Assembly.ThreeLineLoopIntegral
+import DISFact.Assembly.UVCatEarsN1Coeff
+import DISFact.Assembly.UVCatEarsN1Born
 import DISFact.Assembly.UVCatEarsTreeSum
 import DISFact.Assembly.UVCatEarsTreeSwap
 import DISFact.Assembly.UVCatEarsTreeTransport
