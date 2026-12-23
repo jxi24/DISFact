@@ -447,6 +447,16 @@ P0.F1d | DISFact.DR.hasDerivAt_feynDen | FeynmanParam.lean:37 | Derivative of th
 P0.F1e | DISFact.DR.hasDerivAt_feynPrim | FeynmanParam.lean:48 | Antiderivative
 P0.F1f | DISFact.DR.continuousOn_feynIntegrand | FeynmanParam.lean:63 | The integrand `1/(x A + (1 − x) B)²` is continuous on `[0, 1]`
 P0.F1 | DISFact.DR.feynman_two | FeynmanParam.lean:74 | Two-denominator Feynman parametrization (Peskin–Schroeder (A.40))
+P0.d40 | DISFact.DR.IsLimCont | LimitCont.lean:22 | `G` continues the `η → 0⁺` limit of `v` to the ball of radius `r` around `0`
+P0.d41 | DISFact.DR.limCont | LimitCont.lean:29 | The continued limit (B102 (E), project lead 2026-12-22)
+P0.d40a | DISFact.DR.IsLimCont.eq | LimitCont.lean:34 | Uniqueness
+P0.d41a | DISFact.DR.limCont_eq | LimitCont.lean:73 | The continued limit is the value of any continuation [P0.d40]
+P0.d40b | DISFact.DR.exists_isLimCont | LimitCont.lean:82 | Existence
+P0.d42 | DISFact.DR.limCont_eventuallyEq | LimitCont.lean:101 | The practical lemma
+P0.d42a | DISFact.DR.limCont_eventuallyEq_limUnder | LimitCont.lean:113 | Nothing changes where the limit exists on both sides
+P0.d42b | DISFact.DR.limCont_congr | LimitCont.lean:124 | The continued limit depends only on `v η` for small `η > 0`
+P0.d42c | DISFact.DR.limCont_zero | LimitCont.lean:133 | The continued limit of the zero family is `0`, at every `ε`
+P0.d42d | DISFact.DR.limCont_add | LimitCont.lean:140 | Additivity near `0`
 P0.M2.1 | DISFact.DR.masslessBubble_of_re_pos | MasslessBubbleProof.lean:20 | Massless bubble on the convergent strip
 P0.M2.2 | DISFact.DR.masslessBubble_of_not_re_pos | MasslessBubbleProof.lean:32 | Massless bubble off the convergent strip
 P0.M0c | DISFact.DR.gamma_ne_zero_codiscrete | MasterIntegrals.lean:15 | Off a discrete set of `s`, neither `Γ(s/2)` nor `Γ(b − s/2)` is at a pole

@@ -1015,25 +1015,6 @@ theorem sum_regionTerm_adjacent {th : QCDTheory} (D : DimReg) (ct : CounterTerms
     (orderOneAdjacent_region_eq_target f left anti) i x Q μ ε).trans
     (evalD_adjacent_relabel D ct T f left anti σV σH i hx hQ μ ε)
 
-/-- **[P4.h8.m15] (TODO) Ward matching of the representatives at a fixed emission side.** The target
-projection of the cut-adjacent representative is `i.weight x` times the Born coefficient times the
-one-emission Wilson value. True factor by factor (NOTES/blockers/P4.md, paper check): on shell
-`p̂ = (0, q⁻, 0_T)`, the K entry [GE.E24m] is `(n·A) n̸̄`, and `p̸̂ n̸̄ p̸̂ = 2q⁻ p̸̂` ([P4.h8.h13])
-turns the adjacent propagator into the Wilson propagator at `η/(2q⁻)` ([P4.h8.h14]), with the colour
-of [P4.h8.h9], [P4.h8.h10] and the cut weight `π/q⁻` of the Born term ([P4.h8.h11]). The integrals
-agree at each `η > 0`; [P4.h8.h15] removes the rescaling. The Born factor leaves the limit because
-the limit exists ([P4.h8.w17] with [P4.h8.w12]). -/
-theorem evalD_adjacent_eq_wilson {th : QCDTheory} (D : DimReg) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f : Fin th.nf) (left anti : Bool)
-    (i : StructFn) (x : Set.Ioo (0 : ℝ) 1) (μ : ℝ) {Q : ℝ} (hQ : Q ≠ 0) {ε : ℂ}
-    (hε : (4 - 2 * ε : ℂ) ≠ 2) :
-    evalD D (Finsupp.linearCombination ℂ (approxTerm ({0} : Finset (Fin 4)))
-        (disExpr th ct T (orderOneAdjacentGraph f left anti) i x Q μ)) ε =
-      (i.weight x : ℂ) * (((th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1)) *
-        pdfGraphValue th D ct T (if anti then Parton.antiquark f else Parton.quark f)
-          (orderOneWilsonGraph f left anti) x μ ε) := by
-  sorry
-
 end OrderOne
 
 end DISFact

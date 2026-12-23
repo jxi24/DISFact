@@ -2,6 +2,7 @@ import DISFact.Graphs.FeynmanRules
 import DISFact.Graphs.Model.Rules
 import DISFact.Graphs.WilsonLine
 import DISFact.DimReg.Endpoint
+import DISFact.DimReg.LimitCont
 import DISFact.Graphs.FeynmanHelpers
 import DISFact.Graphs.Uncross
 import DISFact.Graphs.CDREps
@@ -4202,32 +4203,53 @@ inductive HardShape (n : ℕ)
 def targetRows {Γ : CutGraph nf} (R : MomentumRouting Γ) : Matrix (Fin Γ.g.nH) (Fin Γ.g.loops) ℚ :=
   fun h k => if Γ.g.kind (Γ.g.vtx h) = .target then (R.loopCoeff h k : ℚ) else 0
 
+/-- **[GE.E27g1]** Some target leg carries a loop momentum, i.e. the graph has a blob variable
+(false for the target tadpole). -/
+def tgtCarriesLoop {Γ : CutGraph nf} (R : MomentumRouting Γ) : Bool :=
+  (List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target &&
+    (List.finRange Γ.g.loops).any fun i => R.loopCoeff h i != 0
+
 /-- **[GE.E27g] The shape of a routing** [GE.E27e]: one hard direction when there is exactly one
-candidate [GE.E27d], integrated along its first loop with a nonzero entry that is not the
-eikonal-cut loop of a PDF graph (whose plus component is pinned, [GE.E31]); a tree when there is
+candidate [GE.E27d], integrated along the eikonal-cut loop [GE.E8c] of a PDF graph if the direction
+has a nonzero entry there, else along its first loop with a nonzero entry; a tree when there is
 none and the target rows have full rank (no direction at all avoids the target); otherwise
-`other`. (Old: the first loop with a nonzero entry; the same for DIS graphs, which have no eikonal
-lines.)
+`other`.
+Old → new (B102, B104, project lead 2026-12-22/23): the eikonal-cut loop, whose plus component is
+pinned [GE.E31], was never used, so a direction along it alone gave `other` → it is preferred
+([GE.E29n] integrates its transverse momentum at fixed target legs). It is still not used when no
+target leg carries a loop momentum (the target tadpole, no blob variable): value `0` as before.
+DIS graphs have no eikonal lines; nothing changes for them.
 
 **All-orders:** two or more hard loops give `.other` (value `0`) (#50). -/
 noncomputable def hardShape {Γ : CutGraph nf} (R : MomentumRouting Γ) : HardShape Γ.g.loops :=
   match hardDirs R with
   | [c] =>
-    match (List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k) with
+    match ((List.finRange Γ.g.loops).find? (fun k => c k != 0 && eikCoord R k &&
+        tgtCarriesLoop R)).or
+        ((List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k)) with
     | some j => .one j c
     | none => .other
   | [] => open Classical in if (targetRows R).rank = Γ.g.loops then .tree else .other
   | _ => .other
 
 /-- **[GE.E27h]** A single candidate gives one hard direction, integrated along its first nonzero
-entry off the eikonal-cut loop. -/
+entry, if that direction does not touch the eikonal-cut loop. Old → new (B102, project lead
+2026-12-22): hypothesis `he` added, since a direction that touches that loop is now integrated along
+it [GE.E27g]. -/
 theorem hardShape_of_hardDirs {Γ : CutGraph nf} (R : MomentumRouting Γ) (c : Fin Γ.g.loops → ℤ)
-    (j : Fin Γ.g.loops) (hc : hardDirs R = [c])
+    (j : Fin Γ.g.loops) (hc : hardDirs R = [c]) (he : ∀ k, c k ≠ 0 → eikCoord R k = false)
     (hj : (List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k) = some j) :
     hardShape R = .one j c := by
+  have hn : (List.finRange Γ.g.loops).find? (fun k => c k != 0 && eikCoord R k &&
+      tgtCarriesLoop R) = none := by
+    rw [List.find?_eq_none]
+    intro k _ hk
+    simp only [Bool.and_eq_true, bne_iff_ne] at hk
+    rw [he k hk.1.1] at hk
+    exact absurd hk.1.2 (by simp)
   unfold hardShape
   rw [hc]
-  simp only [hj]
+  simp only [hn, hj, Option.none_or]
 
 /-- **[GE.E27b] On-shell insertion** (LSZ, decision Q-G1). An uncut, non-target line routed exactly
 like a cut line (the same loop and `q` coefficients, up to orientation) carries the cut line's
@@ -4813,6 +4835,78 @@ noncomputable def hardValue {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : F
   ((bps.zip bps.tail).map fun ab =>
     DR.endpointDR (fun ε' x => hardPlusIntegrand D t j c b η ε' (ab.1 + x)) (ab.2 - ab.1) ε).sum
 
+/-- **[GE.E29k] On-shell hard kinematics at a given blob `k⁻`** (B104 (A), project lead 2026-12-23): as
+[GE.E14m], but the coordinate `(ℓ k).1` of the `hardPlus` loop `k` is `k⁻`, as in [GE.E15m6]; the other
+loops keep their plus components. `k̂⁺` is the same, and the blob is at `(k̂⁺, k⁻, k_T)`, so the factor
+`|a| π θ(p̂⁻)/(|α| |p̂⁻|)` has no slope `|∂k⁻_exact/∂ℓₖ⁺|`. No other cut line contains loop `k` [GE.E14n], so
+the other solved minus components [GE.E14c] do not depend on `(ℓ k).1`. `0` outside the scope of
+[GE.E14m]; without `hardPlus`, [GE.E14m] itself. -/
+noncomputable def hardMapBlob (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) : FullLoop Γ × ℝ :=
+  let L := assembleD t dir lsq ℓ m
+  match t.hardPlus with
+  | none => (L, 1)
+  | some k =>
+    match hardCut t k with
+    | none => (L, 0)
+    | some i =>
+      let h := (cutReps (Γ := Γ)).get i
+      let p0 := t.factorTerm.propMom h (Function.update L k ⟨0, (ℓ k).1, (ℓ k).2⟩)
+      let α := plusCoeff t k h
+      let khat : ℝ :=
+        ((‖p0.perp‖ ^ 2 - (ltCoeff t dir h).re ^ 2 * lsq) / (2 * p0.minus) - p0.plus) / α
+      (Function.update L k ⟨khat, (ℓ k).1, (ℓ k).2⟩,
+        if cutLoop t k then
+          |(t.route.loopCoeff h k : ℝ)| * Real.pi * (if 0 < p0.minus then 1 else 0) /
+            (|α| * |p0.minus|)
+        else 0)
+
+/-- **[GE.E29l]** [GE.E29] with the momenta and the factor of [GE.E29k], i.e. at a given blob `k⁻` for a
+`hardPlus` term (B104 (A), project lead 2026-12-23). -/
+noncomputable def termEvalDBlobAt {Γ : CutGraph nf} (t : Term Γ) (hard : Bool)
+    (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ) (η : ℝ) (ε : ℂ) : ℂ :=
+  ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
+    (if hard then (2 * Real.pi : ℂ) ^ (2 * ε) else 1) * (cutJac t ℓ : ℂ) *
+    LF.minusValue (virtFree t) fun m : FreeLoop t → ℝ =>
+      ((hardMapBlob t dir lsq ℓ m).2 : ℂ) *
+        preIntegrandD t ⟨dir, (hardMapBlob t dir lsq ℓ m).1, lsq, true⟩ η (4 - 2 * ε)
+
+/-- **[GE.E29m] Loop momenta along the hard direction** (B102, project lead 2026-12-22): the hard loop `j`
+is at `(lp, v)`, every other loop is moved by `c_j c_k (lp, v)` from its blob variable `b k`. As `c`
+avoids the target legs [GE.E27d] and `c_j = ±1`, the target legs do not depend on `(lp, v)`. -/
+def withHardDir {Γ : CutGraph nf} (j : Fin Γ.g.loops) (c : Fin Γ.g.loops → ℤ)
+    (b : {k // k ≠ j} → LF.Momentum) (lp : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : LoopMomenta Γ :=
+  fun k => if h : k = j then (lp, v) else
+    b ⟨k, h⟩ + (((c j * c k : ℤ) : ℝ) * lp, ((c j * c k : ℤ) : ℝ) • v)
+
+/-- **[GE.E29n] The hard loop's value at fixed blob variables** and `i0 = η`, by the kind of term
+(B102, B104 (A), project lead 2026-12-22/23; `NOTES/design-dimreg-limit.md`, sections 2 and 5).
+* **Pinned hard loop** `j` (PDF graph with a real gluon, `pinPlus t j = some x₀` [GE.E31]): `j` is the
+  cut Wilson line `p`, `p⁺ = x₀`, and `l = k − p`, so `δ(k⁺ − l⁺ − ξP⁺)` fixes `l⁺`. Only `l_T` is
+  integrated, by `D.integral (2 − 2ε) 2` at fixed target legs [GE.E29m]. Old: value `0`.
+* **`hardPlus` term** (DIS region term): the blob variables are `(k⁻, k_T)` [GE.E29l], and `l⁺` is
+  integrated over `ℝ` by Lebesgue. Old: [GE.E29d], which holds `ℓₖ⁺` fixed, so that the outer integral
+  diverges for `Re ε ≤ 0`, and takes the breakpoints at `ℓₖ⁺` instead of `k̂⁺`.
+* **Every other term** (exact DIS graphs, virtual PDF graphs): [GE.E29d], unchanged. -/
+noncomputable def hardValueOne {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ) : ℂ :=
+  match pinPlus t j with
+  | some x₀ => D.integral (FR.transverseDim ε) 2 fun v ρ =>
+      termEvalDAt t true c (-ρ ^ 2) (withHardDir j c b x₀ v) η ε
+  | none =>
+    match t.hardPlus with
+    | some _ => ∫ lp : ℝ, D.integral (FR.transverseDim ε) 2 fun v ρ =>
+        termEvalDBlobAt t true c (-ρ ^ 2) (withHard j b lp v) η ε
+    | none => hardValue D t j c b η ε
+
+/-- **[GE.E29o]** For a term without `hardPlus` whose hard loop is not pinned, [GE.E29n] is the old
+value [GE.E29d]. -/
+theorem hardValueOne_of_none {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) (j : Fin Γ.g.loops)
+    (c : Fin Γ.g.loops → ℤ) (b : {k // k ≠ j} → LF.Momentum) (η : ℝ) (ε : ℂ)
+    (hp : pinPlus t j = none) (hh : t.hardPlus = none) :
+    hardValueOne D t j c b η ε = hardValue D t j c b η ε := by
+  simp only [hardValueOne, hp, hh]
+
 /-- **[GE.15r] Dim-reg value of an on-shell insertion** (B94-2, B93 (A), project lead 2026-12-22):
 for a cut-line `ctQuark` graph [GE.E27r], half (one factor `√R` per graph, Q-G1) of the tree value of
 the residue term, i.e. `−½ ct(ctQuark f 1) ×` the Born value; the coefficient and coupling prefactors
@@ -4838,7 +4932,10 @@ counts only the `g_s` that are not part of a counterterm coefficient ([GE.E14s];
 without a `pdfCt` replacement, and the PDF-counterterm branch [GE.E33o] uses it for the tree PDF
 [GE.E33n] (so that [GE.15] is not defined by recursion on itself).
 Old → new (B94-2, project lead 2026-12-22): on-shell insertions `0` → [GE.15r], nonzero only for the
-cut-line `ctQuark` graphs (`−½ δ₂ ×` Born each). -/
+cut-line `ctQuark` graphs (`−½ δ₂ ×` Born each).
+Old → new (B102 (E), B104 (A), project lead 2026-12-22/23), only for terms with a hard loop (`.one`):
+`lim_{η→0⁺} ∫ hardValue` at each `ε` → `DR.limCont` [P0.d41], the limit at `Re ε < 0` continued
+meromorphically to a ball around `ε = 0`, of the integral of [GE.E29n]. Tree terms are unchanged. -/
 noncomputable def termEvalDBare {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : ℂ → ℂ := fun ε =>
   if t.pdfCt.isSome || onShellInsertion t then struckValueD t ε
   else
@@ -4846,9 +4943,9 @@ noncomputable def termEvalDBare {Γ : CutGraph nf} (D : DimReg) (t : Term Γ) : 
     match hardShape t.route with
     | .tree => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
         ∫ ℓ : LoopMomenta Γ, termEvalDAt t false 0 0 ℓ η ε ∂pinMeasure (pinPlus t)
-    | .one j c => limUnder (𝓝[>] (0 : ℝ)) fun η : ℝ =>
-        ∫ b : {k // k ≠ j} → LF.Momentum, hardValue D t j c b η ε
-          ∂pinMeasure fun k : {k // k ≠ j} => pinPlus t k.1
+    | .one j c => DR.limCont (fun (η : ℝ) (ε' : ℂ) =>
+        ∫ b : {k // k ≠ j} → LF.Momentum, hardValueOne D t j c b η ε'
+          ∂pinMeasure fun k : {k // k ≠ j} => pinPlus t k.1) ε
     | .other => 0
 
 
