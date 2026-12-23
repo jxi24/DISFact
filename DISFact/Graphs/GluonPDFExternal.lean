@@ -19,12 +19,12 @@ gluon counterterm on the normalized labelled Born delta. This uses
 the linear tree predicate of G.37.E9. -/
 theorem gluon_tree_residue (ct : CounterTerms nf) (ε : ℂ) (P : ℝ) (hP : P ≠ 0)
     (pdf : Γ.IsPDF .gluon) (legs : partonicTreeLegs Γ .gluon) :
-    treeResidue ct .gluon ε (pdfTree .gluon .gluon Γ P) =
+    treeResidue ct .gluon ε (PartonicEval.pdfTree .gluon .gluon Γ P) =
       (⟨-ct (.ctGluon 1) ε * graphWeight Γ, 0, 0⟩ : CoeffFn) := by
   have nz : (P : ℂ) ≠ 0 := by exact_mod_cast hP
   have tree : (Parton.gluon : Parton nf) = .gluon ∧ Γ.IsPDF .gluon ∧ partonicTreeLegs Γ .gluon :=
     ⟨rfl, pdf, legs⟩
-  unfold pdfTree
+  unfold PartonicEval.pdfTree
   rw [ite_eq_left tree, div_self nz]
   simp only [treeResidue, externalFieldFactor, partonicTreeDelta, graphWeight]
   congr 1
