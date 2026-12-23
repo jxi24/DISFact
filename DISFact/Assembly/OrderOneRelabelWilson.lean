@@ -259,7 +259,7 @@ theorem eikLinesD_of_single (t : Term Γ) (H : HardSplit Γ) (η : ℝ) {a b : F
 operators `vA`, `vB` and the quark half-edges `qA`, `qB`. -/
 theorem pdfChain_of_direct (t : Term Γ) {a : Parton nf} {ξ : ℝ} (hk : t.kin.pdf = some (a, ξ))
     (ha : a ≠ .gluon) (hp : t.pairProj = []) {vT vA vB : Fin Γ.g.nV} {qA qB : Fin Γ.g.nH}
-    (hT : ∀ v, Γ.g.kind v = .target ↔ v = vT) (h3 : pdfThreeLegTarget (Γ := Γ) vT = true)
+    (hT : ∀ v, Γ.g.kind v = .target ↔ v = vT) (h3 : pdfGluonLegTarget (Γ := Γ) vT = true)
     (hop : ∀ v, isPdfOp (Γ := Γ) v = true ↔ v = vA ∨ v = vB) (hAB : vA ≠ vB)
     (hkA : Γ.g.kind vA = .pdfOp a) (hkB : Γ.g.kind vB = .pdfOp a)
     (hqA : (hList Γ vT).filter (fun h => match Γ.g.field h with | .quark _ => true | _ => false) =
@@ -384,25 +384,51 @@ theorem any_hList_relabel (v : Fin Γ.g.nV) (p : Fin Γ.g.nH → Bool)
   erw [List.any_map]
   exact List.any_congr rfl h
 
-/-- **[P4.h8.r2.h47c]** The order-one three-leg target test [GE.E32] transports along a relabelling. -/
-theorem pdfThreeLegTarget_relabel (vT : Fin Γ.g.nV) :
-    pdfThreeLegTarget (Γ := Γ.relabel σV σH) (σV vT) = pdfThreeLegTarget (Γ := Γ) vT := by
+/-- **[P4.h8.r2.h47c]** The gluon-leg target test [GE.E32] transports along a relabelling. -/
+theorem pdfGluonLegTarget_relabel (vT : Fin Γ.g.nV) :
+    pdfGluonLegTarget (Γ := Γ.relabel σV σH) (σV vT) = pdfGluonLegTarget (Γ := Γ) vT := by
   have hl : (hList (Γ.relabel σV σH) (σV vT)).length = (hList Γ vT).length :=
     (hList_relabel_perm Γ σV σH vT).length_eq.trans (List.length_map _)
-  have hb : ∀ {n : ℕ} (τ : Equiv.Perm (Fin n)) (x y : Fin n), (τ x != τ y) = (x != y) := by
-    intro n τ x y
-    exact Bool.eq_iff_iff.mpr (by simp only [bne_iff_ne]; exact τ.injective.ne_iff)
-  unfold pdfThreeLegTarget
+  have hn : ∀ (p : Fin Γ.g.nH → Bool) (p' : Fin (Γ.relabel σV σH).g.nH → Bool),
+      (∀ e, p' (σH e) = p e) →
+      (hList (Γ.relabel σV σH) (σV vT)).countP p' = (hList Γ vT).countP p := by
+    intro p p' h
+    refine ((hList_relabel_perm Γ σV σH vT).countP_eq p').trans ?_
+    erw [List.countP_map]
+    exact List.countP_congr fun e _ => by
+      rw [show (p' ∘ σH) e = p' (σH e) from rfl, h e]
+  unfold pdfGluonLegTarget
   dsimp only
-  rw [CutGraph.gPower_relabel, hl]
-  refine congrArg₂ (· && ·) (congrArg₂ (· && ·) (congrArg₂ (· && ·) (congrArg₂ (· && ·) rfl
-    (all_hList_relabel vT _ _ fun e => ?_)) (any_hList_relabel vT _ _ fun e => ?_))
-    (any_hList_relabel vT _ _ fun e => ?_)) (any_hList_relabel vT _ _ fun e => ?_)
+  rw [hl]
+  refine congrArg₂ (· && ·) (congrArg₂ (· && ·) (congrArg₂ (· && ·) rfl
+    (all_hList_relabel vT _ _ fun e => ?_))
+    (congrArg (· == 1) (hn _ _ fun e => ?_))) (congrArg (· == 1) (hn _ _ fun e => ?_))
+  · simp only [relF, relP, relV, relK]
   · simp only [relF]
   · simp only [relF]
-  · simp only [relF]
-  · simp only [relF, relP, relV]
-    exact congrArg₂ (· && ·) rfl (hb σV _ _)
+
+/-- **[P4.h8.r2.h49]** The plus momentum of a Wilson segment [GE.E32d] whose walk to the cut passes one
+target emission with gluon half-edge `g`. -/
+theorem eikPropagatorPlus_of_one (t : Term Γ) (H : HardSplit Γ) {h n c' g : Fin Γ.g.nH}
+    {v : Fin Γ.g.nV} (hn : eikNearEnd (Γ := Γ) h = n)
+    (hch : eikChain (Γ := Γ) Γ.g.nH n = [n, c']) (h1 : Canon.isCut Γ n = false)
+    (h2 : Canon.isCut Γ c' = true) (hv : Γ.g.vtx (Γ.g.pair n) = v) (hk : Γ.g.kind v = .eikonalG)
+    (hg : findField Γ v .gluon 0 = some g)
+    (hT : Γ.g.kind (Γ.g.vtx (Γ.g.pair g)) = .target)
+    (hT' : pdfGluonLegTarget (Γ := Γ) (Γ.g.vtx (Γ.g.pair g)) = true) :
+    eikPropagatorPlus t H h =
+      (t.propMom (if Γ.side (Γ.g.vtx g) then g else Γ.g.pair g) H.loops).plus := by
+  have ho : eikOuterGluons (Γ := Γ) h = [g] := by
+    unfold eikOuterGluons
+    rw [hn, hch]
+    simp [h1, h2, hv, hk, hg]
+  have he : eikEmissions (Γ := Γ) h = [if Γ.side (Γ.g.vtx g) then g else Γ.g.pair g] := by
+    unfold eikEmissions
+    simp only [ho, List.all_cons, List.all_nil, hT, hT', beq_self_eq_true, Bool.and_self,
+      Bool.and_true, ite_true, List.map_cons, List.map_nil]
+  unfold eikPropagatorPlus
+  rw [he]
+  simp
 
 end General
 
@@ -782,38 +808,22 @@ def wilsonPropEnd (left : Bool) : Fin 10 := if left then 9 else 2
 def wilsonNear (left : Bool) : Fin 10 := if left then 4 else 6
 
 /-- **[P4.h8.r2.h26]** The order-one three-leg target test [GE.E32] holds on every labelling. -/
-theorem pdfThreeLegTarget_wilson_relabel :
-    pdfThreeLegTarget (Γ := (orderOneWilsonGraph f left anti).relabel σV σH) (σV (0 : Fin 4)) = true ∧
-      pdfThreeLegTarget (Γ := orderOneWilsonGraph f left anti) (0 : Fin 4) = true := by
-  have hg := orderOneWilsonGraph_gPower f left anti
-  have h0 : pdfThreeLegTarget (Γ := orderOneWilsonGraph f left anti) (0 : Fin 4) = true := by
-    unfold pdfThreeLegTarget
-    simp only [hg]
-    cases anti <;> simp (config := {decide := true}) [hList, List.finRange_succ, FieldKind.dual]
-  exact ⟨(pdfThreeLegTarget_relabel (Γ := orderOneWilsonGraph f left anti) (0 : Fin 4)).trans h0, h0⟩
-
-/-- **[P4.h8.r2.h27]** The propagator half-edge [GE.E32d] of both ends of the uncut segment. -/
-theorem eikPropagatorEnd_wilson_relabel (h : Fin 10)
-    (hh : h = wilsonNear left ∨ h = (orderOneWilsonGraph f left anti).g.pair (wilsonNear left)) :
-    eikPropagatorEnd (Γ := (orderOneWilsonGraph f left anti).relabel σV σH) (σH h) =
-        σH (wilsonPropEnd left) ∧
-      eikPropagatorEnd (Γ := orderOneWilsonGraph f left anti) h = wilsonPropEnd left := by
-  obtain ⟨n7, n8, n4, n6⟩ := eikNear_wilson f left anti
-  obtain ⟨t1, t2⟩ := pdfThreeLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti
-  have g3 : (hList (orderOneWilsonGraph f left anti) (3 : Fin 4)).filter
-      (fun h => decide ((orderOneWilsonGraph f left anti).g.field h = .gluon)) = [(9 : Fin 10)] := by
+theorem pdfGluonLegTarget_wilson_relabel :
+    pdfGluonLegTarget (Γ := (orderOneWilsonGraph f left anti).relabel σV σH) (σV (0 : Fin 4)) = true ∧
+      pdfGluonLegTarget (Γ := orderOneWilsonGraph f left anti) (0 : Fin 4) = true := by
+  have h0 : pdfGluonLegTarget (Γ := orderOneWilsonGraph f left anti) (0 : Fin 4) = true := by
     cases anti <;> rfl
-  have g3' := filter_relabel_single (σV := σV) (σH := σH) (fun g => decide (g = .gluon))
-    (3 : Fin 4) g3
-  have key : ∀ (G : CutGraph nf) (h near hg hT : Fin G.g.nH) (v vT : Fin G.g.nV),
-      (if eikNear (Γ := G) h then h else G.g.pair h) = near →
-      G.g.vtx (G.g.pair near) = v → G.g.kind v = .eikonalG → findField G v .gluon 0 = some hg →
-      G.g.pair hg = hT → G.g.vtx hT = vT → G.g.kind vT = .target →
-      pdfThreeLegTarget (Γ := G) vT = true →
-      eikPropagatorEnd (Γ := G) h = if G.side v then hg else hT := by
-    rintro G h near hg hT v vT rfl rfl h3 h4 rfl rfl h7 h8
-    unfold eikPropagatorEnd
-    simp only [h3, h4, h7, h8, beq_self_eq_true, Bool.and_self, ite_true]
+  exact ⟨(pdfGluonLegTarget_relabel (Γ := orderOneWilsonGraph f left anti) (0 : Fin 4)).trans h0, h0⟩
+
+/-- **[P4.h8.r2.h27]** The plus momentum [GE.E32d] at both ends of the uncut segment of a labelling of
+[P4.h8.d2]. -/
+theorem eikPropagatorPlus_wilson_relabel
+    (t : Term ((orderOneWilsonGraph f left anti).relabel σV σH))
+    (H : HardSplit ((orderOneWilsonGraph f left anti).relabel σV σH)) (h : Fin 10)
+    (hh : h = wilsonNear left ∨ h = (orderOneWilsonGraph f left anti).g.pair (wilsonNear left)) :
+    eikPropagatorPlus t H (σH h) = (t.propMom (σH (wilsonPropEnd left)) H.loops).plus := by
+  obtain ⟨n7, n8, n4, n6⟩ := eikNear_wilson f left anti
+  have t1 := (pdfGluonLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti).1
   have hnear : (if eikNear (Γ := orderOneWilsonGraph f left anti) h then h
       else (orderOneWilsonGraph f left anti).g.pair h) = wilsonNear left := by
     rcases hh with rfl | rfl
@@ -823,26 +833,43 @@ theorem eikPropagatorEnd_wilson_relabel (h : Fin 10)
         rw [n8]; rfl
       · change (if eikNear (Γ := orderOneWilsonGraph f true anti) (7 : Fin 10) then _ else _) = _
         rw [n7]; rfl
-  have hnear' : (if eikNear (Γ := (orderOneWilsonGraph f left anti).relabel σV σH) (σH h) then σH h
-      else ((orderOneWilsonGraph f left anti).relabel σV σH).g.pair (σH h)) =
-        σH (wilsonNear left) := by
-    rw [eikNear_wilson_relabel, relabel_pair, ← hnear]
+  have hnear' : eikNearEnd (Γ := (orderOneWilsonGraph f left anti).relabel σV σH) (σH h) =
+      σH (wilsonNear left) := by
+    unfold eikNearEnd
+    rw [eikNear_wilson_relabel, relP, ← hnear]
     exact (apply_ite σH _ _ _).symm
-  have hvw : (orderOneWilsonGraph f left anti).g.vtx
-      ((orderOneWilsonGraph f left anti).g.pair (wilsonNear left)) = (3 : Fin 4) := by
-    cases left <;> rfl
-  constructor
-  · refine (key ((orderOneWilsonGraph f left anti).relabel σV σH) (σH h) _ (σH (9 : Fin 10))
-      (σH (2 : Fin 10)) (σV (3 : Fin 4)) (σV (0 : Fin 4)) hnear' ?_ (relabel_kind ..) ?_
-      (relabel_pair ..) (relabel_vtx ..) (relabel_kind ..) t1).trans ?_
-    · erw [relabel_pair, relabel_vtx, hvw]
-    · unfold findField; exact congrArg (fun l => l[0]?) g3'
-    · erw [relabel_side]
-      cases left <;> rfl
-  · refine (key (orderOneWilsonGraph f left anti) h _ (9 : Fin 10) (2 : Fin 10) (3 : Fin 4)
-      (0 : Fin 4) hnear hvw rfl ?_ rfl rfl rfl t2).trans ?_
-    · unfold findField; rw [g3]; rfl
-    · cases left <;> rfl
+  have hw : IsWilsonEnd (wilsonNear left) := by
+    cases left
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inl rfl
+  have hch : eikChain (Γ := (orderOneWilsonGraph f left anti).relabel σV σH)
+      ((orderOneWilsonGraph f left anti).relabel σV σH).g.nH (σH (wilsonNear left)) =
+      [σH (wilsonNear left), σH (if left then (8 : Fin 10) else (7 : Fin 10))] := by
+    refine (eikChain_wilson_relabel (σV := σV) (σH := σH) f left anti _ hw _).trans ?_
+    refine congrArg (List.map σH) (?_ : _ = [wilsonNear left,
+      (if left then (8 : Fin 10) else (7 : Fin 10))])
+    cases left <;> cases anti <;> rfl
+  have hv9 : ((orderOneWilsonGraph f left anti).relabel σV σH).g.vtx
+      (((orderOneWilsonGraph f left anti).relabel σV σH).g.pair (σH (9 : Fin 10))) =
+        σV (0 : Fin 4) := relVP (Γ := orderOneWilsonGraph f left anti) (9 : Fin 10)
+  refine (eikPropagatorPlus_of_one t H (g := σH (9 : Fin 10)) (v := σV (3 : Fin 4)) hnear' hch
+    ((isCut_relabel ..).trans (by cases left <;> rfl))
+    ((isCut_relabel ..).trans (by cases left <;> rfl))
+    ((relVP (Γ := orderOneWilsonGraph f left anti) (wilsonNear left)).trans
+      (congrArg σV (by cases left <;> rfl)))
+    (relK (Γ := orderOneWilsonGraph f left anti) (3 : Fin 4))
+    (emission_slots_relabel (σV := σV) (σH := σH) f left anti).2
+    ((congrArg _ hv9).trans (relK (Γ := orderOneWilsonGraph f left anti) (0 : Fin 4)))
+    ((congrArg _ hv9).trans t1)).trans ?_
+  have hsd : ((orderOneWilsonGraph f left anti).relabel σV σH).side
+      (((orderOneWilsonGraph f left anti).relabel σV σH).g.vtx (σH (9 : Fin 10))) = left :=
+    (side_vtx_relabel ..).trans (by cases left <;> rfl)
+  rw [hsd]
+  have hp9 : ((orderOneWilsonGraph f left anti).relabel σV σH).g.pair (σH (9 : Fin 10)) =
+      σH (2 : Fin 10) := relP (Γ := orderOneWilsonGraph f left anti) (9 : Fin 10)
+  cases left
+  · exact congrArg (fun e => (t.propMom e H.loops).plus) hp9
+  · rfl
 
 /-- **[P4.h8.r2.h28]** The eikonal lines [GE.E32d] of a labelling of [P4.h8.d2]: the single uncut
 propagator. -/
@@ -861,9 +888,7 @@ theorem eikLinesD_wilson_relabel (t : Term ((orderOneWilsonGraph f left anti).re
         (((orderOneWilsonGraph f left anti).relabel σV σH).g.vtx (σH e)) = left := by
       refine (side_vtx_relabel ..).trans ?_
       rcases he with rfl | rfl <;> cases left <;> rfl
-    have he' := (eikPropagatorEnd_wilson_relabel (σV := σV) (σH := σH) f left anti e he).1
-    rw [hs]
-    exact congrArg (fun h => Model.SM.eikonalProp left (t.propMom h H.loops).plus η) he'
+    rw [hs, eikPropagatorPlus_wilson_relabel f left anti t H e he]
   have hab : wilsonNear left ≠ (orderOneWilsonGraph f left anti).g.pair (wilsonNear left) := by
     cases left
     · exact (show (6 : Fin 10) ≠ 8 by decide)
@@ -929,7 +954,7 @@ theorem pdfChain_wilson_relabel (k : Kin nf) {ξ : ℝ}
     (vT := σV (0 : Fin 4)) (vA := σV (if anti then (2 : Fin 4) else (1 : Fin 4)))
     (vB := σV (if anti then (1 : Fin 4) else (2 : Fin 4))) (by rw [ht]; exact hk)
     (by cases anti <;> simp) hp ?_
-    (pdfThreeLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti).1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    (pdfGluonLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti).1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     ?_ ?_ ?_
   · intro y
     obtain ⟨v, rfl⟩ := σV.surjective y
@@ -1027,7 +1052,7 @@ theorem pdfPreIntegrandD_wilson_relabel_eq (k : Kin nf) {ξ : ℝ}
   have ht : ((List.finRange G.g.nV).find? fun v => G.g.kind v == .target) = some (σV (0 : Fin 4)) :=
     findTarget_relabel (Γ := orderOneWilsonGraph f left anti) (vT := (0 : Fin 4))
       (fun v => by fin_cases v <;> simp)
-  have h3 := (pdfThreeLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti).1
+  have h3 := (pdfGluonLegTarget_wilson_relabel (σV := σV) (σH := σH) f left anti).1
   have hql : ∀ e : Fin 10, e = (wilsonChainEnds anti).1 ∨ e = (wilsonChainEnds anti).2 →
       quarkLineD (Term.base k R) ⟨0, L, 0, true⟩ η (σH e) =
         fmul (matLine 1) (fmul fone (matLine 1)) := by
