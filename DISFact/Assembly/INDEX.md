@@ -2621,6 +2621,52 @@ R.15a.3.E.h2y13bo | DISFact.CtGraphs.n1L_aestronglyMeasurable_mcdCoeff_minus | U
 R.15a.3.E.h2y13bc | DISFact.CtGraphs.n1R_legRouting | UVCatEarsN1TargetRouting.lean:260 | Routing of `catEarsVertexRightFG`
 R.15a.3.E.h2y13bn | DISFact.CtGraphs.n1R_ae_tgtPlusOK_plus | UVCatEarsN1TargetRouting.lean:324 | Almost every choice of plus components of an N1 term is off the support bound...
 R.15a.3.E.h2y13bo | DISFact.CtGraphs.n1R_aestronglyMeasurable_mcdCoeff_minus | UVCatEarsN1TargetRouting.lean:347 | Measurability of the N1 split coefficients along the hard shell in `(ℓ⁻, ℓ_T)...
+R.15a.3.E.h2n13a | DISFact.GE.contractRouting | UVCatEarsN1Tree.lean:19 | Routing of a contracted graph
+R.15a.3.E.h2n13a | DISFact.GE.sum_contract | UVCatEarsN1Tree.lean:42 | A sum over the loops without a zero at `u`
+R.15a.3.E.h2n13a | DISFact.GE.propMom_contract | UVCatEarsN1Tree.lean:48 | The momentum of a line without the loop `u` is that of the contracted routing
+R.15a.3.E.h2n13b | DISFact.GE.closedFermionLoops_eq_zero_of_acyclic | UVCatEarsN1Tree.lean:62 | No closed fermion loop without a closed quark walk
+R.15a.3.E.h2n13b | DISFact.GE.closedFermionLoops_relabel_eq_zero | UVCatEarsN1Tree.lean:71 | The same on every labelling
+R.15a.3.E.h2n13c | DISFact.GE.colorFactorD_unrelabel_of_slots | UVCatEarsN1Tree.lean:84 | The colour factor on a labelling, at the transported assignment
+R.15a.3.E.h2n13c | DISFact.GE.entryAt_unrelabel | UVCatEarsN1Tree.lean:102 | Chain ends at the transported assignment
+R.15a.3.E.h2n13d | DISFact.GE.chainMatMD_photon_of_noGluon | UVCatEarsN1Tree.lean:113 | [R.15a.3.E.h2y26b] on a graph without gluons
+R.15a.3.E.h2n13d | DISFact.CtGraphs.chainMatMD_tree | UVCatEarsN1Tree.lean:148 | A photon chain of tree cut 1 is a constant matrix
+R.15a.3.E.h2n13d | DISFact.CtGraphs.closedFermionLoops_tree | UVCatEarsN1Tree.lean:161 | The tree cut has no closed fermion loop
+R.15a.3.E.h2n13d | DISFact.CtGraphs.preIntegrandD_tree_eq_sum | UVCatEarsN1Tree.lean:167 | The pre-integrand of tree cut 1 as a sum over assignments and photon index
+R.15a.3.E.h2n13e | DISFact.CtGraphs.integral_preIntegrandD_tree | UVCatEarsN1Tree.lean:205 | The double integral of the tree pre-integrand over `(ℓ⁻, ℓ_T)` and `ℓ⁺` is `(...
+R.15a.3.E.h2n13f | DISFact.CtGraphs.n1LE | UVCatEarsN1Tree.lean:229 | Tree half-edges in N1, vertex `L`
+R.15a.3.E.h2n13f | DISFact.CtGraphs.n1L_exists_treeRouting | UVCatEarsN1Tree.lean:233 | N1, vertex `L`, without the vertex loop
+R.15a.3.E.h2n13g | DISFact.CtGraphs.n1L_slots | UVCatEarsN1Tree.lean:270 | Slot facts of N1, vertex `L`
+R.15a.3.E.h2n13h | DISFact.CtGraphs.n1L_born_eq_tree | UVCatEarsN1Tree.lean:284 | N1f, pointwise
+R.15a.3.E.h2n13i | DISFact.CtGraphs.n1LConst_eq | UVCatEarsN1Tree.lean:374 | The constant of N1, vertex `L`
+R.15a.3.E.h2n13f | DISFact.CtGraphs.n1RE | UVCatEarsN1Tree.lean:387 | Tree half-edges in N1, vertex `R`
+R.15a.3.E.h2n13f | DISFact.CtGraphs.n1R_exists_treeRouting | UVCatEarsN1Tree.lean:391 | N1, vertex `R`, without the vertex loop
+R.15a.3.E.h2n13g | DISFact.CtGraphs.n1R_slots | UVCatEarsN1Tree.lean:428 | Slot facts of N1, vertex `R`
+R.15a.3.E.h2n13h | DISFact.CtGraphs.n1R_born_eq_tree | UVCatEarsN1Tree.lean:442 | N1f, pointwise
+R.15a.3.E.h2n13i | DISFact.CtGraphs.n1RConst_eq | UVCatEarsN1Tree.lean:533 | The constant of N1, vertex `R`
+R.15a.3.E.h2n12g | DISFact.CtGraphs.n1Color | UVCatEarsN1TreeAssign.lean:19 | Colour of the vertex correction at fixed labels
+R.15a.3.E.h2n12g | DISFact.CtGraphs.sum_n1Color | UVCatEarsN1TreeAssign.lean:24 | `Σ_a t^a t^a = C_F` in the form of [R.15a.3.E.h2n12f]
+R.15a.3.E.h2n12g | DISFact.CtGraphs.sum_spin_zero | UVCatEarsN1TreeAssign.lean:42 | Sum over a spin fixed to `0`
+R.15a.3.E.h2n12g | DISFact.CtGraphs.n1_label_sum | UVCatEarsN1TreeAssign.lean:48 | The label sum over the inner half-edges of the vertex correction
+R.15a.3.E.h2n12h | DISFact.CtGraphs.treeColorRest | UVCatEarsN1TreeAssign.lean:72 | Colour of tree cut 1 without the photon vertex that N1 corrects; `a, b` the l...
+R.15a.3.E.h2n12h | DISFact.CtGraphs.colorFactorD_tree | UVCatEarsN1TreeAssign.lean:77 | Colour factor of tree cut 1
+R.15a.3.E.h2n12h | DISFact.CtGraphs.colorFactorD_tree_4 | UVCatEarsN1TreeAssign.lean:101 | Colour factor of tree cut 1, left photon vertex separate
+R.15a.3.E.h2n12h | DISFact.CtGraphs.colorFactorD_tree_6 | UVCatEarsN1TreeAssign.lean:110 | Colour factor of tree cut 1, right photon vertex separate
+R.15a.3.E.h2n12a | DISFact.CtGraphs.n1LExt | UVCatEarsN1TreeAssign.lean:119 | Extension of a tree assignment to N1, vertex `L` (tree legs `4, 5` = legs `11...
+R.15a.3.E.h2n12a | DISFact.CtGraphs.n1LRes | UVCatEarsN1TreeAssign.lean:130 | Restriction to the tree half-edges, vertex `L`
+R.15a.3.E.h2n12a | DISFact.CtGraphs.n1LEquiv | UVCatEarsN1TreeAssign.lean:137 | Assignments of N1, vertex `L` = tree assignments × inner labels
+R.15a.3.E.h2n12b | DISFact.CtGraphs.tgtSpinOnly_n1LExt | UVCatEarsN1TreeAssign.lean:151 | The target-spin filter on an extension, vertex `L`
+R.15a.3.E.h2n12c | DISFact.CtGraphs.n1L_vertexColor | UVCatEarsN1TreeAssign.lean:171 | Vertex colour factors of an extension, vertex `L`
+R.15a.3.E.h2n12d | DISFact.CtGraphs.colorFactorD_n1LExt | UVCatEarsN1TreeAssign.lean:201 | Colour factor of an extension, vertex `L`
+R.15a.3.E.h2n12e | DISFact.CtGraphs.targetFactor_n1LExt | UVCatEarsN1TreeAssign.lean:241 | Target factor of an extension, vertex `L`
+R.15a.3.E.h2n12f | DISFact.CtGraphs.n1L_sum_assign | UVCatEarsN1TreeAssign.lean:282 | The label sum of N1, vertex `L`, over the inner half-edges gives `C_F` times...
+R.15a.3.E.h2n12a | DISFact.CtGraphs.n1RExt | UVCatEarsN1TreeAssign.lean:321 | Extension of a tree assignment to N1, vertex `R` (tree legs `6, 7` = legs `11...
+R.15a.3.E.h2n12a | DISFact.CtGraphs.n1RRes | UVCatEarsN1TreeAssign.lean:332 | Restriction to the tree half-edges, vertex `R`
+R.15a.3.E.h2n12a | DISFact.CtGraphs.n1REquiv | UVCatEarsN1TreeAssign.lean:339 | Assignments of N1, vertex `R` = tree assignments × inner labels
+R.15a.3.E.h2n12b | DISFact.CtGraphs.tgtSpinOnly_n1RExt | UVCatEarsN1TreeAssign.lean:353 | The target-spin filter on an extension, vertex `R`
+R.15a.3.E.h2n12c | DISFact.CtGraphs.n1R_vertexColor | UVCatEarsN1TreeAssign.lean:373 | Vertex colour factors of an extension, vertex `R`
+R.15a.3.E.h2n12d | DISFact.CtGraphs.colorFactorD_n1RExt | UVCatEarsN1TreeAssign.lean:403 | Colour factor of an extension, vertex `R`
+R.15a.3.E.h2n12e | DISFact.CtGraphs.targetFactor_n1RExt | UVCatEarsN1TreeAssign.lean:443 | Target factor of an extension, vertex `R`
+R.15a.3.E.h2n12f | DISFact.CtGraphs.n1R_sum_assign | UVCatEarsN1TreeAssign.lean:484 | The label sum of N1, vertex `R`, over the inner half-edges gives `C_F` times...
 R.15a.3.E.h2j1a | DISFact.CtGraphs.catEarsVertexLeftFG | UVCatEarsOrdinary.lean:22 | Two-flavor cat's ears with a vertex correction at the left photon vertex
 R.15a.3.E.h2j1b | DISFact.CtGraphs.catEarsVertexLeftFG_mem_disGraphs | UVCatEarsOrdinary.lean:35 | `catEarsVertexLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [R.1...
 R.15a.3.E.h2j2a | DISFact.CtGraphs.catEarsTriangleLeftFG | UVCatEarsOrdinary.lean:82 | Two-flavor cat's ears with a quark triangle at the left photon vertex
