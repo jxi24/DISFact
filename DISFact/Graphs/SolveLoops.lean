@@ -31,7 +31,7 @@ theorem det_solveMat_solveLoops_of_cand (t : Term Γ) {l : List (Fin Γ.g.loops)
     (solveMat t (solveLoops t)).det ≠ 0 := by
   by_cases hg : (solveMat t (solveLoopsGreedy t)).det ≠ 0
   · rwa [solveLoops_eq_greedy t hg]
-  · unfold solveLoops
+  · unfold solveLoops pickLoops
     rw [if_neg hg]
     cases h : (solveCands t).find? fun l => decide ((solveMat t l).det ≠ 0) with
     | none => exact absurd (by simpa using hd) (List.find?_eq_none.1 h l hl)

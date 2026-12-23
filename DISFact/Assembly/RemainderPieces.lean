@@ -33,8 +33,8 @@ theorem targetLoop_congr_route {Γ : CutGraph nf} {t t' : GE.Term Γ} (h : t'.ro
   have hstep (taken : List (Fin Γ.g.loops)) : GE.solveStep t' taken = GE.solveStep t taken := by
     funext acc c
     simp only [GE.solveStep, hcoord, h]
-  have hmat (l : List (Fin Γ.g.loops)) : GE.solveMat t' l = GE.solveMat t l := by
-    funext i i'
+  have hmat : GE.solveMat t' = GE.solveMat t := by
+    funext l i i'
     simp only [GE.solveMat, h]
   have hgr : GE.solveLoopsGreedy t' = GE.solveLoopsGreedy t := by
     simp only [GE.solveLoopsGreedy, hcoord, hstep]

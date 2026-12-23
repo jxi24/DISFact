@@ -308,6 +308,26 @@ theorem IsDISBase.not_four_halfEdges (hD : Γ.IsDISBase) {x : Fin Γ.g.nV} (hx :
     | (have := hct _ rfl; simp only [VertexKind.gPower] at hp; omega)
     | (simp only [VertexKind.gPower] at hp; omega)
 
+/-- **[RG.T7b1]** The dual of a parton that is not quark-like is a gluon. -/
+theorem dual_eq_gluon_of_parton {φ : FieldKind nf} (h : isParton φ) (hq : ¬ isQuarkLike φ) :
+    φ.dual = .gluon := by
+  cases φ <;> first | rfl | exact h.elim | exact absurd trivial hq
+
+/-- **[RG.T7b2]** No QCD vertex kind with `g_s` power `1` has two gluon slots and a quark slot. -/
+theorem not_two_gluons_and_quark {κ : VertexKind nf} {φ : FieldKind nf} (h1 : κ ≠ .target)
+    (h2 : κ ≠ .eikonalG) (h3 : ∀ a, κ ≠ .pdfOp a) (hct : ∀ j, κ.ctOrder = some j → 1 ≤ j)
+    (hp : κ.gPower = 1) (hg : ∀ sig, κ.signature = some sig → 2 ≤ sig.count .gluon)
+    (hm : ∀ sig, κ.signature = some sig → φ ∈ sig) (hq : isQuarkLike φ) : False := by
+  cases κ <;>
+    first
+    | exact h1 rfl
+    | exact h2 rfl
+    | exact h3 _ rfl
+    | (simp only [VertexKind.gPower] at hp; omega)
+    | (have := hct _ rfl; simp only [VertexKind.gPower] at hp; omega)
+    | (have := hg _ rfl; simp at this; done)
+    | (have := hm _ rfl; simp at this; subst this; exact hq)
+
 /-- **[RG.T7c] `{T}` satisfies the clause [RG.5b] if a region exists**, for a DIS graph with
 `gPower ≤ 2`. A piece on one side of the cut without a photon vertex would be a single vertex `v` in
 `A(R)`, joined to the target and to one vertex `w` across the cut; then `v` or `{v, w}` is a
@@ -485,7 +505,7 @@ theorem IsDIS.hardPhoton_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {t : Fi
       have hpt := R.2.attach_parton _ g hm
       have hqk : ¬ isQuarkLike (Γ.g.field g) := fun h => R.2.attach_not_cut _ g hm h hc
       rw [hD.wf.dual]
-      cases hf : Γ.g.field g <;> simp_all [isParton, isQuarkLike, FieldKind.dual]
+      exact dual_eq_gluon_of_parton hpt hqk
     have hq1 : isQuarkLike (Γ.g.field e₁) := by
       obtain ⟨f', hf'⟩ := Option.ne_none_iff_exists'.1 hbp
       exact isQuarkLike_of_photon hD.wf hf' he₁'
@@ -496,19 +516,9 @@ theorem IsDIS.hardPhoton_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) {t : Fi
       · exact ⟨g1', hgl _ g1 g1'⟩
       · rw [Finset.mem_singleton.1 he]; exact ⟨g2', hgl _ g2 g2'⟩
     have hcard := Finset.card_pair fun h => hg (hppi g₁ g₂ h)
-    have key : ∀ sig, (Γ.g.kind a).signature = some sig →
-        2 ≤ sig.count .gluon ∧ Γ.g.field e₁ ∈ sig := fun sig hs =>
-      ⟨hcard ▸ hD.card_le_count hs .gluon hS, hD.field_mem_sig he₁ hs⟩
-    have hct := hD.wf.ct_pos a
-    cases hka : Γ.g.kind a <;> rw [hka] at hpa1 key hct <;>
-      first
-      | exact hwt hka
-      | exact hD.no_eikonal a hka
-      | exact hD.no_pdfOp a _ hka
-      | (have := (key _ rfl).1; simp at this; done)
-      | (have := (key _ rfl).2; cases hf : Γ.g.field e₁ <;> simp_all [isQuarkLike]; done)
-      | (have := hct _ rfl; simp only [VertexKind.gPower] at hpa1; omega)
-      | (simp only [VertexKind.gPower] at hpa1; omega)
+    refine not_two_gluons_and_quark hwt (hD.no_eikonal a) (hD.no_pdfOp a) (hD.wf.ct_pos a) hpa1
+      (fun sig hs => ?_) (fun sig hs => hD.field_mem_sig he₁ hs) hq1
+    exact hcard ▸ hD.card_le_count hs .gluon hS
 
 /-- **[RG.T8] `{T}` is a region given a region and the clauses [RG.5a], [RG.5b].** The
 target legs satisfy the attachment clauses by the target condition of [RG.5], and the

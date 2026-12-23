@@ -2042,6 +2042,12 @@ def solveCands (t : Term Γ) : List (List (Fin Γ.g.loops)) :=
   ((List.finRange Γ.g.loops).filter fun j => !eikCoord t.route j).sublistsLen
     (cutReps (Γ := Γ)).length
 
+/-- **[GE.E14g14] Choice of the solve loops** from the matrices `M`, the candidates and the greedy list
+`g`: `g` if `M g` is invertible, else the first candidate with an invertible matrix, else `g`. -/
+def pickLoops {n L : ℕ} (M : List (Fin L) → Matrix (Fin n) (Fin n) ℤ) (cands : List (List (Fin L)))
+    (g : List (Fin L)) : List (Fin L) :=
+  if (M g).det ≠ 0 then g else (cands.find? fun l => decide ((M l).det ≠ 0)).getD g
+
 /-- **[GE.E14g] Solve loops:** the loops whose minus components the cut `δ⁺` fix. The greedy list
 [GE.E14g5] if its cut matrix [GE.E14g6] is invertible; else the first candidate [GE.E14g7] with an
 invertible cut matrix; else the greedy list (the cut lines are then dependent, the cut matrix is
@@ -2051,17 +2057,18 @@ for a cut line is a choice of variables; the greedy choice failed for some label
 graphs. Nothing changes where the greedy list works ([GE.E14g8]), in particular with at most one cut
 line ([GE.E14g9]). -/
 def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
-  if (solveMat t (solveLoopsGreedy t)).det ≠ 0 then solveLoopsGreedy t
-  else ((solveCands t).find? fun l => decide ((solveMat t l).det ≠ 0)).getD (solveLoopsGreedy t)
+  pickLoops (solveMat t) (solveCands t) (solveLoopsGreedy t)
 
 /-- **[GE.E14g8]** The solve loops are the greedy list wherever it gives an invertible cut matrix. -/
 theorem solveLoops_eq_greedy (t : Term Γ) (h : (solveMat t (solveLoopsGreedy t)).det ≠ 0) :
-    solveLoops t = solveLoopsGreedy t := if_pos h
+    solveLoops t = solveLoopsGreedy t := by
+  unfold solveLoops pickLoops
+  exact if_pos h
 
 /-- **[GE.E14g4b]** The solve loops are the greedy list or a candidate [GE.E14g7]. -/
 theorem solveLoops_cases (t : Term Γ) :
     solveLoops t = solveLoopsGreedy t ∨ solveLoops t ∈ solveCands t := by
-  unfold solveLoops
+  unfold solveLoops pickLoops
   split
   · exact Or.inl rfl
   · cases h : (solveCands t).find? fun l => decide ((solveMat t l).det ≠ 0) with
@@ -2126,9 +2133,12 @@ theorem solveLoops_of_oneCut (t : Term Γ) {c : Fin Γ.g.nH} (hc : cutReps (Γ :
         have h := List.find?_eq_none.1 hn j (List.mem_finRange j)
         have := hj.2
         simp_all
-  unfold solveLoops
+  unfold solveLoops pickLoops
   rw [if_neg hd, hnone]
   rfl
+
+-- Definitional unfolding must not evaluate the determinants when two terms are compared.
+attribute [irreducible] pickLoops
 
 /-- **[GE.E8] Loop classes:** a loop whose minus component a cut `δ⁺` fixes [GE.E14g] ([LF.9]); a
 target-leg loop, one that runs through the target (a target half-edge depends on it; Lebesgue
