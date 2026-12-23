@@ -1097,6 +1097,7 @@ R.15a.3.p2.v46 | DISFact.remainderUVValueD_hnone | RelabelRemainder.lean:166 | (
 R.15a.3.p2.v47 | DISFact.remainderUVValueD_labellings_of_route | RelabelRemainder.lean:179 | (V6, class form) [R.15a.3.p2.v43] with `hnone` discharged by [R.15a.3.p2.v46]
 R.15a.3.p2.v44 | DISFact.CutGraph.RelabelIso.symm | RelabelRemainder.lean:198 | The inverse of an isomorphism [R.15a.3.p2i.r1.h2]
 R.15a.3.p2.v45 | DISFact.CutGraph.RelabelIso.regionIso | RelabelRemainder.lean:209 | An isomorphism maps the regions [RG.6] order-isomorphically ([R.15a.3.p2i.r1....
+R.15a.3.p2.v48 | DISFact.uvSubValueD_eq_of_change | RelabelRemainderRoute.lean:32 | (V6, step (B)) Change of variables in one UV subtraction value
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The hard-cut coordinate [RG.11.d12] depends on the routing only
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:39 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:43 | Approximation sets the leading-power flag alongside the on-shell loop
