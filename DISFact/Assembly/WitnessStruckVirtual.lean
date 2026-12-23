@@ -86,7 +86,7 @@ theorem cutJac_eq (R : StruckRoute t e g j0 s) (hh : t.hardPlus = none) (ℓ : L
     rw [cutIdx_val_eq_zero e R.reps i, cutIdx_val_eq_zero e R.reps i'])⟩
   have hhc : hardCutOf t = none := by simp [hardCutOf, hh]
   rw [cutJacMinus, R.det_eq, Fintype.prod_subsingleton _ ⟨0, R.length_pos⟩, hhc,
-    cutReps_get_of_oneCut e R.reps, (lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ 0 e).1]
+    cutTerm_of_subsingleton, cutReps_get_of_oneCut e R.reps, (lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ 0 e).1]
   simp
 
 /-- **[P5.V.d2]** Minus and transverse components do not depend on the free plus components. -/
@@ -111,7 +111,7 @@ theorem onShell (R : StruckRoute t e g j0 s) (hh : t.hardPlus = none) (ℓ : Loo
     ⟨0, R.length_pos⟩ (by rw [hhc]; simp)
   obtain ⟨h2, h3⟩ := lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ m e
   obtain ⟨i2, i3⟩ := assembleMinusD_indep t ℓ m e
-  rw [cutReps_get_of_oneCut e R.reps, cutTargetPlus] at h
+  rw [cutTerm_of_none t hhc, cutReps_get_of_oneCut e R.reps, cutTargetPlus] at h
   simp only [mul_zero, zero_div, sub_zero, LF.onShellMinus, ← h2, ← h3, i2, i3] at h
   exact h
 

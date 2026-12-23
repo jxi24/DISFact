@@ -3,8 +3,8 @@ import DISFact.Assembly.WitnessStruckApprox
 /-!
 # The three cuts of `T_{T}Γ` for the struck line, bounded together [P5.V.d2]
 
-`norm_struck_target_cuts_le`: as `norm_struck_three_cuts_le`, for terms with the data `TargetTerm`. It assumes that the
-gluon carries no photon momentum (`hqg`); without it the bound fails at nonzero target mass (B126).
+`norm_struck_target_cuts_le`: as `norm_struck_three_cuts_le`, for terms with the data `TargetTerm`. It holds for
+every path of the photon momentum, since the cut conditions and the factors read one `q̂` (B126 (B)).
 -/
 
 namespace DISFact
@@ -230,8 +230,8 @@ theorem struckEval_target_right (S : StruckGraph Γ f T p q x y a b c g l r) (hD
 
 set_option maxHeartbeats 3200000 in
 /-- **[P5.V.d2] The three cuts of `T_{T}Γ`, in the evaluator.** `t₀`, `t₁`, `t₂` are the approximated terms on the real cut
-and on the cuts with the loop left and right. `hqg`: the photon momentum does not run through the gluon (it fails for some
-labellings, B126). `hL` is the only analytic input, as in `norm_struck_three_cuts_le`. -/
+and on the cuts with the loop left and right. It holds for every labelling, also when
+the photon momentum runs through the gluon (B126 (B)). `hL` is the only analytic input, as in `norm_struck_three_cuts_le`. -/
 theorem norm_struck_target_cuts_le {G : FGraph nf} {s₀ s₁ s₂ : Fin G.nV → Bool} {T p q x y : Fin G.nV}
     {a b c g l r : Fin G.nH} (S₀ : StruckGraph (⟨G, s₀⟩ : CutGraph nf) f T p q x y a b c g l r)
     (S₁ : StruckGraph (⟨G, s₁⟩ : CutGraph nf) f T p q x y a b c g l r)
@@ -251,7 +251,7 @@ theorem norm_struck_target_cuts_le {G : FGraph nf} {s₀ s₁ s₂ : Fin G.nV �
     (hg2 : G.gPower = 2) (hct₁ : hasCt (Γ := (⟨G, s₁⟩ : CutGraph nf)) = false)
     (hct₂ : hasCt (Γ := (⟨G, s₂⟩ : CutGraph nf)) = false)
     (hd₁ : t₁.pdfCt = none) (hd₂ : t₂.pdfCt = none)
-    (B₀ : StruckBasis t₀.route a g jg jt) (hqg : t₀.route.qCoeff g = 0) (hlen : (solveLoops t₀).length = 2)
+    (B₀ : StruckBasis t₀.route a g jg jt) (hlen : (solveLoops t₀).length = 2)
     (ℓ : LoopMomenta (⟨G, s₀⟩ : CutGraph nf)) (M : ℝ) :
     let L := (hardMapMinus t₀ 0 0 ℓ 0).1
     let L₁ := (hardMapMinus t₁ 0 0 ℓ 0).1
@@ -266,7 +266,7 @@ theorem norm_struck_target_cuts_le {G : FGraph nf} {s₀ s₁ s₂ : Fin G.nV �
       ‖struckC (⟨G, s₀⟩ : CutGraph nf)‖ * (Real.pi ^ 2 / (2 * P.minus * k.minus * (P.minus - k.minus)) *
         (2 * M + 2 * ‖struckPhiP t₁ L₁ 0 T x y a c l r (DiracModel4.γ (cvec ⟨1, 0, 0⟩))‖)) := by
   intro L L₁ P k h0 h1 hd hL
-  obtain ⟨hkp, hPp, hreal⟩ := tendsto_termEvalAt_target_real S₀ hD₀ t₀ E₀ hres B₀ hqg hlen σ₀.1 σ₀.2.1
+  obtain ⟨hkp, hPp, hreal⟩ := tendsto_termEvalAt_target_real S₀ hD₀ t₀ E₀ hres B₀ hlen σ₀.1 σ₀.2.1
     σ₀.2.2.1 σ₀.2.2.2 ℓ h0 h1 hd
   have B₁ : StruckBasis t₁.route a g jg jt := ⟨B₀.two, B₀.ne, by rw [hc₁]; exact B₀.gg,
     by rw [hc₁]; exact B₀.gt, by rw [hc₁]; exact B₀.ag, by rw [hc₁]; exact B₀.at'⟩
