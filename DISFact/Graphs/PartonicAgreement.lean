@@ -9,31 +9,29 @@ namespace DISFact.PartonicEval
 open Set Complex MeasureTheory _root_.DISFact.GE
 
 /-- **[G.37.R14.check]** (TODO) The labelled two-particle quark DIS
-contributions give physical `F₂`. Multiplication by `z` acts on the test
-function in the pairing with [G.37.R14]. -/
+contributions give `C₂ = F₂/z` [G.37.R14]. Old → new (B120 item 1 (A), project lead
+2026-12-23): physical `F₂`, pairing with `z φ z` → `F₂/z`, pairing with `φ`. -/
 theorem realEmission_agreement (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     (Q μ : ℝ) (ε : ℂ) (hQ : 0 < Q) (hμ : 0 < μ) (hGauge : th.gaugeParam = 1)
     (hε : ε.re < 0) (hNorm : ‖ε‖ < 1) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
       FR.pair (partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ) =
       (th.charge f : ℂ) ^ 2 *
-        FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) (fun z => (z : ℂ) * φ z) := by
+        FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ := by
   classical
   let s := (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2)
   let C := fun Γ => partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε
   let q2 : ℂ := (th.charge f : ℂ) ^ 2
   change (∑ Γ ∈ s, FR.pair (C Γ) φ) = q2 *
-    FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) (fun z => (z : ℂ) * φ z)
+    FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ
   have hε₀ : ε ≠ 0 := by rintro rfl; simp at hε
   have hQ₂ : 0 < Q ^ 2 := pow_pos hQ 2
-  have hw : ContinuousOn (fun z : ℝ => (z : ℂ) * φ z) (uIcc 0 1) :=
-    continuous_ofReal.continuousOn.mul hφ
-  rw [PartonicR.pair_realC2Coeff μ hQ₂ hε₀ hNorm hε hw]
+  rw [PartonicR.pair_realC2Coeff μ hQ₂ hε₀ hNorm hε hφ]
   suffices h :
       (∀ Γ ∈ s, IntervalIntegrable (C Γ).plus volume 0 1 ∧
         (C Γ).delta = (∫ z in (0 : ℝ)..1, (C Γ).plus z) ∧ (C Γ).reg = 0) ∧
       (∀ z ∈ Ioo (0 : ℝ) 1, (∑ Γ ∈ s, (C Γ).plus z) =
-        q2 * ((z : ℂ) * PartonicR.realC2 μ (Q ^ 2) ε z)) by
+        q2 * PartonicR.realC2 μ (Q ^ 2) ε z) by
     obtain ⟨hgraph, hsum⟩ := h
     calc
       _ = ∑ Γ ∈ s, ∫ z in (0 : ℝ)..1, (C Γ).plus z * φ z := by
@@ -47,7 +45,7 @@ theorem realEmission_agreement (th : QCDTheory) (ct : CounterTerms th.nf) (f : F
       _ = ∫ z in (0 : ℝ)..1, ∑ Γ ∈ s, (C Γ).plus z * φ z :=
         (intervalIntegral.integral_finsetSum fun Γ hΓ =>
           (hgraph Γ hΓ).1.mul_continuousOn hφ).symm
-      _ = q2 * ∫ z in (0 : ℝ)..1, PartonicR.realC2 μ (Q ^ 2) ε z * ((z : ℂ) * φ z) := by
+      _ = q2 * ∫ z in (0 : ℝ)..1, PartonicR.realC2 μ (Q ^ 2) ε z * φ z := by
         rw [← intervalIntegral.integral_const_mul]
         apply intervalIntegral.integral_congr_uIoo
         rw [uIoo_of_le (by norm_num)]
@@ -79,20 +77,21 @@ private theorem disOneLoop_gluon_twoCuts_parts (th : QCDTheory) (ct : CounterTer
   all_goals exact ⟨rfl, rfl⟩
 
 /-- **[G.37.G9.check]** (TODO) The labelled fusion graphs sum to the gluon
-coefficient, weighted by the squared charge of each produced flavour. -/
+coefficient, weighted by the squared charge of each produced flavour. Old → new (B120 item 1 (A),
+project lead 2026-12-23): pairing with `z φ z` → pairing with `φ`. -/
 theorem gluonFusion_agreement (th : QCDTheory) (ct : CounterTerms th.nf)
     (Q μ : ℝ) (ε : ℂ) (hQ : 0 < Q) (hμ : 0 < μ) (hGauge : th.gaugeParam = 1)
     (hε : ε.re < 0) (hNorm : ‖ε‖ < 1) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
       FR.pair (partonicDISValue th radialDimReg ct .gluon Γ .F2 Q μ ε) φ) =
       (∑ f : Fin th.nf, (th.charge f : ℂ) ^ 2) *
-        FR.pair (PartonicR.gluonC2Coeff μ (Q ^ 2) ε) (fun z => (z : ℂ) * φ z) := by
+        FR.pair (PartonicR.gluonC2Coeff μ (Q ^ 2) ε) φ := by
   classical
   let s := (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2)
   let C := fun Γ => partonicDISValue th radialDimReg ct .gluon Γ .F2 Q μ ε
   let chargeSq : ℂ := ∑ f : Fin th.nf, (th.charge f : ℂ) ^ 2
   change (∑ Γ ∈ s, FR.pair (C Γ) φ) = chargeSq *
-    FR.pair (PartonicR.gluonC2Coeff μ (Q ^ 2) ε) (fun z => (z : ℂ) * φ z)
+    FR.pair (PartonicR.gluonC2Coeff μ (Q ^ 2) ε) φ
   have hparts (Γ) (hΓ : Γ ∈ s) : (C Γ).delta = 0 ∧ (C Γ).plus = 0 := by
     obtain ⟨hmem, hlen⟩ := Finset.mem_filter.mp hΓ
     have hg : Γ.g.gPower = 2 := by
@@ -104,7 +103,7 @@ theorem gluonFusion_agreement (th : QCDTheory) (ct : CounterTerms th.nf)
   suffices h :
       (∀ Γ ∈ s, IntervalIntegrable (C Γ).reg volume 0 1) ∧
       (∀ z ∈ Ioo (0 : ℝ) 1, (∑ Γ ∈ s, (C Γ).reg z) =
-        chargeSq * ((z : ℂ) * PartonicR.gluonC2 μ (Q ^ 2) ε z)) by
+        chargeSq * PartonicR.gluonC2 μ (Q ^ 2) ε z) by
     obtain ⟨hgraph, hsum⟩ := h
     calc
       _ = ∑ Γ ∈ s, ∫ z in (0 : ℝ)..1, (C Γ).reg z * φ z := by
