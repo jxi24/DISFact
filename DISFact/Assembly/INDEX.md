@@ -1098,6 +1098,40 @@ R.15a.3.p2.v47 | DISFact.remainderUVValueD_labellings_of_route | RelabelRemainde
 R.15a.3.p2.v44 | DISFact.CutGraph.RelabelIso.symm | RelabelRemainder.lean:198 | The inverse of an isomorphism [R.15a.3.p2i.r1.h2]
 R.15a.3.p2.v45 | DISFact.CutGraph.RelabelIso.regionIso | RelabelRemainder.lean:209 | An isomorphism maps the regions [RG.6] order-isomorphically ([R.15a.3.p2i.r1....
 R.15a.3.p2.v48 | DISFact.uvSubValueD_eq_of_change | RelabelRemainderRoute.lean:32 | (V6, step (B)) Change of variables in one UV subtraction value
+R.15a.3.p2.v49a | DISFact.GE.LineRes.unrelabel | RelabelTerm.lean:21 | A residue rule [GE.11g] of the relabelled graph, pulled back
+R.15a.3.p2.v49b | DISFact.GE.PairProj.unrelabel | RelabelTerm.lean:27 | A pair projection [GE.11d] of the relabelled graph, pulled back
+R.15a.3.p2.v49e | DISFact.GE.PairProj.unrelabel_quark | RelabelTerm.lean:32 | The pull-back [R.15a.3.p2.v49b] of a quark pair at mapped labels
+R.15a.3.p2.v49f | DISFact.GE.PairProj.unrelabel_gluon | RelabelTerm.lean:37 | The pull-back [R.15a.3.p2.v49b] of a gluon pair at mapped labels
+R.15a.3.p2.v49c | DISFact.GE.PdfCt.unrelabel | RelabelTerm.lean:43 | A PDF-counterterm replacement [GE.11c] of the relabelled graph, pulled back
+R.15a.3.p2.v49d | DISFact.GE.UVSub.unrelabel | RelabelTerm.lean:47 | A UV subtraction [GE.11f] of the relabelled graph (same loops)
+R.15a.3.p2.v49 | DISFact.GE.Term.unrelabel | RelabelTerm.lean:52 | Term transport along a relabelling
+R.15a.3.p2.v50 | DISFact.GE.targetLoop_congr_route | RelabelTerm.lean:68 | The hard-cut coordinate [RG.11.d12] reads only the routing
+R.15a.3.p2.v51 | DISFact.GE.targetLoop_unrelabel | RelabelTerm.lean:77 | The hard-cut coordinate of a pulled-back term is that of the term
+R.15a.3.p2.v52a | DISFact.GE.momProj_unrelabel | RelabelTerm.lean:83 | The momentum projection [RG.11.d5] commutes with the pull-back
+R.15a.3.p2.v52b | DISFact.GE.onShellHard_unrelabel | RelabelTerm.lean:113 | The on-shell hard kinematics [RG.11.d13] commutes with the pull-back
+R.15a.3.p2.v52c | DISFact.GE.kGluonsExcept_unrelabel | RelabelTerm.lean:120 | The K-gluon marking [RG.11.d6] commutes with the pull-back
+R.15a.3.p2.v52d | DISFact.GE.addPair_unrelabel | RelabelTerm.lean:146 | Adding a pair projection [RG.11.d7] commutes with the pull-back
+R.15a.3.p2.v53a | DISFact.GE.quarkAttach_relabel | RelabelTerm.lean:153 | Quark attachments [RG.11.d9] transport along the relabelling
+R.15a.3.p2.v53b | DISFact.GE.gluonAttach_relabel | RelabelTerm.lean:168 | Gluon attachments [RG.11.d10] transport along the relabelling
+R.15a.3.p2.v53c | DISFact.GE.physGluonAttach_relabel | RelabelTerm.lean:183 | Physical-gluon candidates [RG.11.d14] transport along the relabelling
+R.15a.3.p2.v54a | DISFact.GE.approxTerm_eq_quark | RelabelTerm.lean:198 | [RG.11.d8] with one quark attachment on each side
+R.15a.3.p2.v54b | DISFact.GE.approxTerm_eq_empty | RelabelTerm.lean:206 | [RG.11.d8] without quark attachments
+R.15a.3.p2.v54c | DISFact.GE.approxTerm_eq_else | RelabelTerm.lean:217 | [RG.11.d8] in the remaining case
+R.15a.3.p2.v54 | DISFact.GE.approxTerm_unrelabel | RelabelTerm.lean:232 | The approximator commutes with the pull-back
+R.15a.3.p2.v55a | DISFact.GE.any_pairReps | RelabelTerm.lean:301 | Over the representatives `h < p h` of a fixed-point free involution `p`, an `...
+R.15a.3.p2.v55b | DISFact.GE.two_mul_length_pairReps | RelabelTerm.lean:317 | The representatives `h < p h` of a fixed-point free involution are half of th...
+R.15a.3.p2.v55c | DISFact.GE.any_pairReps_equiv | RelabelTerm.lean:353 | The `any` test [R.15a.3.p2.v55a] is invariant under a bijection intertwining...
+R.15a.3.p2.v55d | DISFact.GE.length_pairReps_equiv | RelabelTerm.lean:369 | The number of representatives [R.15a.3.p2.v55b] is invariant under a bijectio...
+R.15a.3.p2.v55e | DISFact.GE.uvSubPick | RelabelTerm.lean:387 | The decision of [GE.19a] on one loop, as a function of its five tests and the...
+R.15a.3.p2.v55f | DISFact.GE.uvSubPick_unrelabel | RelabelTerm.lean:395 | [R.15a.3.p2.v55e] commutes with the pull-back [R.15a.3.p2.v49d]
+R.15a.3.p2.v55g | DISFact.GE.isQuarkB | RelabelTerm.lean:402 | The quark-line test of [GE.19a]
+R.15a.3.p2.v55h | DISFact.GE.loopLines | RelabelTerm.lean:407 | The lines of loop `u` in [GE.19a]
+R.15a.3.p2.v55i | DISFact.GE.uvSubsOf_eq_pick | RelabelTerm.lean:411 | [GE.19a] in terms of [R.15a.3.p2.v55e]
+R.15a.3.p2.v55j | DISFact.GE.any_loopLines_unrelabel | RelabelTerm.lean:424 | A pair-symmetric `any` test on the lines of a loop is invariant under the rel...
+R.15a.3.p2.v55k | DISFact.GE.length_loopLines_unrelabel | RelabelTerm.lean:434 | The number of lines of a loop is invariant under the relabelling
+R.15a.3.p2.v55l | DISFact.GE.uvSubsOf_unrelabel | RelabelTerm.lean:445 | The UV subtractions [GE.19a] commute with the pull-back on a well-formed graph
+R.15a.3.p2.v55 | DISFact.remainderUVValueDAt_unrelabel_of_term | RelabelTerm.lean:475 | Structural transport of the remainder UV value, from the value of one term (t...
+R.15a.3.p2.v57 | DISFact.remainderUVValueD_labellings_of_transport | RelabelTerm.lean:530 | (V6, class form, without [R.15a.3.p2.v41]) The conclusion of [R.15a.3.p2.v47]...
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The hard-cut coordinate [RG.11.d12] depends on the routing only
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:39 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:43 | Approximation sets the leading-power flag alongside the on-shell loop
