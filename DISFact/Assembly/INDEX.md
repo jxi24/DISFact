@@ -1083,6 +1083,113 @@ R.15a.3.p2j.h161 | DISFact.CtGraphs.propMom_four_ctQuarkRight | PartnerIdentityV
 R.15a.3.p2j.h162 | DISFact.CtGraphs.qCoeff_four_ctQuarkRight | PartnerIdentityValues.lean:284 | `q` avoids the target legs of the right `ctQuark` handbag (Q-I6, [GE.7u])
 R.15a.3.p2j.h163 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_target | PartnerIdentityValues.lean:295 | The pre-integrand [GE.E26] of the `A = {target}` term of the right `ctQuark`...
 R.15a.3.p2j.h164 | DISFact.CtGraphs.evalD_target_ctQuarkRight | PartnerIdentityValues.lean:335 | The `A = {target}` term of the right `ctQuark` handbag vanishes
+R.15a.3.p2.v59q | DISFact.GE.OneGluonLine | RelabelChainMat.lean:19 | One gluon line, with representative `r`, and it is not at the target
+R.15a.3.p2.v59q | DISFact.GE.mem_innerGluonReps_iff | RelabelChainMat.lean:26 | Membership in the inner gluon representatives [GE.E24k]
+R.15a.3.p2.v59q | DISFact.GE.mem_tgtGluonReps_iff | RelabelChainMat.lean:34 | Membership in the target gluon representatives [GE.E24j]
+R.15a.3.p2.v59q | DISFact.GE.OneGluonLine.facts | RelabelChainMat.lean:41 | Facts on the gluon line of `r`
+R.15a.3.p2.v59q | DISFact.GE.eq_singleton_of_mem_iff | RelabelChainMat.lean:62 | A duplicate-free list with one member
+R.15a.3.p2.v59q | DISFact.GE.OneGluonLine.relabel | RelabelChainMat.lean:69 | The representative of the gluon line in the relabelled graph
+R.15a.3.p2.v59r | DISFact.GE.FlipTerm | RelabelChainMat.lean:116 | The conditions on a term under which its gluon line can be read at either end
+R.15a.3.p2.v59r | gluonTermsD_oriented | RelabelChainMat.lean:124 | The gluon terms at the two representatives are related , in the orientation o...
+R.15a.3.p2.v59s | FRel.flatMap | RelabelChainMat.lean:140 | Sums over related lists of related flat lines
+R.15a.3.p2.v59s | sections_one_flatMap | RelabelChainMat.lean:151 | Choices for one gluon line
+R.15a.3.p2.v59s | chainSg_one | RelabelChainMat.lean:158 | With `s = 1` every sign along the chain is `1`
+R.15a.3.p2.v59s | ChainVerts | RelabelChainMat.lean:169 | The vertices of a chain on which [R.15a.3.p2.v59n] applies
+R.15a.3.p2.v59t | exists_label_perm | RelabelChainMat.lean:176 | A label permutation that moves `r` to `r'` and fixes the photon label
+R.15a.3.p2.v59t | chainMatTD_one | RelabelChainMat.lean:182 | The chain matrix [GE.E24l] with one inner gluon line and no target gluon
+R.15a.3.p2.v59t | pairHardMatD_one | RelabelChainMat.lean:192 | The matrix [GE.E24x] with one inner gluon line and no target gluon
+R.15a.3.p2.v59t | chainElemsD_oriented | RelabelChainMat.lean:203 | The chain factors at two choices related as in [R.15a.3.p2.v59r]
+R.15a.3.p2.v59t | ERel.line | RelabelChainMat.lean:218 | Scaled products of related factors with total sign `1`
+R.15a.3.p2.v59t | chainMatTD_unrelabel_oneGluon | RelabelChainMat.lean:227 | The chain matrix [GE.E24l] transports along a relabelling of a graph with one...
+R.15a.3.p2.v59t | pairHardMatD_unrelabel_oneGluon | RelabelChainMat.lean:249 | The matrix of the hard part of the chain [GE.E24x] transports along a relabel...
+R.15a.3.p2.v59a | DISFact.Chain.Atom.tw | RelabelFlat.lean:21 | An atom with its vector mapped by `f` and its label by `e`
+R.15a.3.p2.v59a | DISFact.Chain.Atom.sg | RelabelFlat.lean:27 | The factor `χ` of an atom (`1` unless it is a vector)
+R.15a.3.p2.v59a | DISFact.Chain.wsg | RelabelFlat.lean:32 | The factor of a word
+R.15a.3.p2.v59a | DISFact.Chain.ftTw | RelabelFlat.lean:35 | The image of a flat term
+R.15a.3.p2.v59b | DISFact.Chain.wsg_append | RelabelFlat.lean:43 | The factor of a concatenation
+R.15a.3.p2.v59b | DISFact.Chain.wsg_cons | RelabelFlat.lean:47 | The factor of `a
+R.15a.3.p2.v59b | DISFact.Chain.wsg_nil | RelabelFlat.lean:52 | The factor of the empty word
+R.15a.3.p2.v59b | DISFact.Chain.wsg_reverse | RelabelFlat.lean:55 | The factor of a reversed word
+R.15a.3.p2.v59b | DISFact.Chain.filterMap_label?_tw | RelabelFlat.lean:59 | The labels of a mapped word
+R.15a.3.p2.v59b | DISFact.Chain.innermost_map | RelabelFlat.lean:66 | `innermost` commutes with a permutation of the labels
+R.15a.3.p2.v59b | DISFact.Chain.pickLabel_tw | RelabelFlat.lean:76 | `pickLabel` commutes with a permutation of the labels
+R.15a.3.p2.v59b | DISFact.Chain.ltCount_tw | RelabelFlat.lean:84 | The number of `l̸_T` is unchanged
+R.15a.3.p2.v59b | DISFact.Chain.labelFree_tw | RelabelFlat.lean:91 | Label-freeness is unchanged
+R.15a.3.p2.v59b | DISFact.Chain.splitLT_tw | RelabelFlat.lean:98 | `splitLT` transports
+R.15a.3.p2.v59b | DISFact.Chain.splitLT2_tw | RelabelFlat.lean:108 | `splitLT2` transports
+R.15a.3.p2.v59b | DISFact.Chain.splitAux_tw | RelabelFlat.lean:120 | `splitAux` transports
+R.15a.3.p2.v59b | DISFact.Chain.splitPair_tw | RelabelFlat.lean:131 | `splitPair` transports
+R.15a.3.p2.v59c | DISFact.Chain.cpairRev_tw | RelabelFlat.lean:143 | The pair reduction transports
+R.15a.3.p2.v59c | DISFact.Chain.wsg_cpairRev | RelabelFlat.lean:152 | The terms of the pair reduction have the factor of the interior
+R.15a.3.p2.v59c | DISFact.Chain.elimTerm_tw | RelabelFlat.lean:164 | Elimination of one label transports
+R.15a.3.p2.v59c | DISFact.Chain.elimN_tw | RelabelFlat.lean:179 | Elimination of all labels transports
+R.15a.3.p2.v59d | DISFact.Chain.TwRel | RelabelFlat.lean:195 | `t'` is the image of `t` for some permutation of the labels
+R.15a.3.p2.v59d | DISFact.Chain.lt_freshLabel | RelabelFlat.lean:198 | Labels of a word are below its fresh label
+R.15a.3.p2.v59d | DISFact.Chain.exists_perm_fresh | RelabelFlat.lean:213 | A permutation of the labels that agrees with `e` on `w` and maps the fresh la...
+R.15a.3.p2.v59d | DISFact.Chain.cdrTermEps_tw | RelabelFlat.lean:233 | The extra-dimension CDR [N.E1] of related terms
+R.15a.3.p2.v59e | DISFact.Chain.elim_flatMap_tw | RelabelFlat.lean:265 | Related lists have related eliminations
+R.15a.3.p2.v59e | DISFact.Chain.all_labelFree_tw | RelabelFlat.lean:280 | Related lists are label-free together
+R.15a.3.p2.v59e | DISFact.Chain.mapM_cdr_tw | RelabelFlat.lean:291 | The CDR step on related lists
+R.15a.3.p2.v59f | DISFact.Chain.eval_tw | RelabelFlat.lean:315 | The value of label-free related lists
+R.15a.3.p2.v59g | DISFact.GE.flatVal | RelabelFlat.lean:367 | Value of the pipeline [N.E2] on symbolic vectors with values `g`
+R.15a.3.p2.v59g | DISFact.GE.flatMatD_tw | RelabelFlat.lean:376 | The flat matrix [GE.E24g] of an image in the scheme `r = 2`
+R.15a.3.p2.v59h | DISFact.GE.SVec | RelabelFlat.lean:419 | Real vectors as symbolic vectors with a sign mark
+R.15a.3.p2.v59h | DISFact.GE.sSgn | RelabelFlat.lean:422 | The sign of a marked vector
+R.15a.3.p2.v59h | DISFact.GE.sVec | RelabelFlat.lean:425 | The marked vector with its sign moved into the vector
+R.15a.3.p2.v59h | DISFact.GE.FRel | RelabelFlat.lean:429 | Two flat lines that differ by the renaming `e` of the labels, by moving signs...
+R.15a.3.p2.v59h | DISFact.GE.FRel.flatMatD | RelabelFlat.lean:434 | Related flat lines have proportional flat matrices (`r = 2`)
+R.15a.3.p2.v59i | DISFact.GE.FRel.mul | RelabelFlat.lean:448 | Products of related flat lines
+R.15a.3.p2.v59i | DISFact.GE.FRel.append | RelabelFlat.lean:460 | Sums of related flat lines
+R.15a.3.p2.v59i | DISFact.GE.FRel.smul | RelabelFlat.lean:467 | Scalar multiples of related flat lines, with a factor on the right
+R.15a.3.p2.v59i | DISFact.GE.FRel.refl | RelabelFlat.lean:477 | A flat line whose labels are fixed by `e` is related to itself
+R.15a.3.p2.v59j | DISFact.GE.HardSplit.unrelabel | RelabelGluon.lean:21 | The hard split of the relabelled graph, read on `Γ` (same loops)
+R.15a.3.p2.v59j | DISFact.GE.propMom_unrelabel_term | RelabelGluon.lean:25 | The propagator momentum [GE.12c] of any term transports
+R.15a.3.p2.v59j | DISFact.GE.ltCoeff_unrelabel_term | RelabelGluon.lean:29 | The regulated coefficient [GE.E21a] of any term transports
+R.15a.3.p2.v59j | DISFact.GE.gluonTermsD_unrelabel_term | RelabelGluon.lean:34 | The gluon terms [GE.E23a] of any term transport at the image of a half-edge
+R.15a.3.p2.v59j | DISFact.GE.quarkLineD_unrelabel_term | RelabelGluon.lean:48 | The quark line [GE.E22] of any term without residue rules transports
+R.15a.3.p2.v59k | DISFact.GE.propMom_pair_term | RelabelGluon.lean:65 | The propagator momentum at the other end of a line is the negative
+R.15a.3.p2.v59k | DISFact.GE.ltCoeff_pair_term | RelabelGluon.lean:72 | The regulated coefficient at the other end of a line
+R.15a.3.p2.v59k | DISFact.GE.cvec_lcNeg_eq | RelabelGluon.lean:80 | The slashed vector of a negated momentum
+R.15a.3.p2.v59k | DISFact.GE.dot_lcNeg_right | RelabelGluon.lean:85 | `n·(-k) = -(n·k)`
+R.15a.3.p2.v59k | DISFact.GE.sqD_pair_term | RelabelGluon.lean:90 | The squared momentum [GE.E21c] is that of the line
+R.15a.3.p2.v59l | DISFact.GE.EndRel | RelabelGluon.lean:98 | Relation of two gluon ends [GE.E23], with a sign `s`
+R.15a.3.p2.v59l | DISFact.GE.EntRel | RelabelGluon.lean:105 | Relation of two gluon terms
+R.15a.3.p2.v59l | DISFact.GE.swapEnds | RelabelGluon.lean:109 | A gluon term with its ends swapped
+R.15a.3.p2.v59l | DISFact.GE.FRel.vec | RelabelGluon.lean:112 | A single slashed vector is related to itself
+R.15a.3.p2.v59l | DISFact.GE.FRel.mom | RelabelGluon.lean:117 | A slashed momentum is related to itself
+R.15a.3.p2.v59l | DISFact.GE.FRel.mom_neg | RelabelGluon.lean:122 | `k̸` against `(-k)̸`
+R.15a.3.p2.v59l | DISFact.GE.FRel.mom_neg_neg | RelabelGluon.lean:128 | `k̸` against `-(-k)̸`
+R.15a.3.p2.v59l | DISFact.GE.FRel.neg_mom_neg | RelabelGluon.lean:136 | `-k̸` against `(-k)̸`
+R.15a.3.p2.v59l | DISFact.GE.gluonTermsD_refl | RelabelGluon.lean:144 | Gluon terms are related to themselves
+R.15a.3.p2.v59l | DISFact.GE.gluonTermsD_pair | RelabelGluon.lean:169 | Flip of the representative of a gluon line
+R.15a.3.p2.v59m | DISFact.GE.endLine | RelabelGluon.lean:215 | The flat line of a gluon end with the label `k`
+R.15a.3.p2.v59m | DISFact.GE.EndRel.line | RelabelGluon.lean:220 | Related ends give related flat lines
+R.15a.3.p2.v59m | DISFact.GE.vCoup | RelabelGluon.lean:231 | The coupling factor of [GE.E24c]
+R.15a.3.p2.v59m | DISFact.GE.vertexLineD_qqg | RelabelGluon.lean:238 | The vertex line [GE.E24c] at a `qqg` vertex on the gluon line of `r`
+R.15a.3.p2.v59m | DISFact.GE.photonLine | RelabelGluon.lean:250 | The flat line of a photon vertex [GE.E24c]
+R.15a.3.p2.v59m | DISFact.GE.vertexLineD_current | RelabelGluon.lean:255 | The vertex line [GE.E24c] at a photon vertex
+R.15a.3.p2.v59m | DISFact.GE.FRel.smul' | RelabelGluon.lean:263 | Scalar multiples of related flat lines
+R.15a.3.p2.v59n | DISFact.GE.vSg | RelabelGluon.lean:269 | The sign of a vertex
+R.15a.3.p2.v59n | DISFact.GE.Oriented | RelabelGluon.lean:273 | The choice entry of the relabelled graph for the representative `r'`
+R.15a.3.p2.v59n | DISFact.GE.vertexLineD_rel | RelabelGluon.lean:278 | The vertex line [GE.E24c] transports , whichever end of the gluon line is the...
+R.15a.3.p2.v59o | DISFact.GE.ERel | RelabelGluon.lean:330 | Factor lists related factor by factor, with the list of signs
+R.15a.3.p2.v59o | DISFact.GE.ERel.append | RelabelGluon.lean:336 | Concatenation of related factor lists
+R.15a.3.p2.v59o | DISFact.GE.ERel.drop | RelabelGluon.lean:343 | Dropping factors
+R.15a.3.p2.v59o | DISFact.GE.ERel.take | RelabelGluon.lean:352 | Keeping the first factors
+R.15a.3.p2.v59o | DISFact.GE.ERel.length | RelabelGluon.lean:361 | Related factor lists have one length
+R.15a.3.p2.v59o | DISFact.GE.ERel.dropLast | RelabelGluon.lean:368 | Dropping the last factor
+R.15a.3.p2.v59o | DISFact.GE.ERel.foldr | RelabelGluon.lean:374 | The product of related factors is related with the product of signs
+R.15a.3.p2.v59o | DISFact.GE.quarkLineD_noIdx | RelabelGluon.lean:381 | A quark line [GE.E22] has no Lorentz label
+R.15a.3.p2.v59p | DISFact.GE.chainSg | RelabelGluon.lean:413 | The signs of the chain factors [GE.E24f] along `hs`
+R.15a.3.p2.v59p | DISFact.GE.chainElemsD_rel | RelabelGluon.lean:419 | The chain factors [GE.E24f] transport , whichever end of the gluon line is th...
+R.15a.3.p2.v59u | DISFact.GE.colorFactorD_unrelabel_of_slots | RelabelPreint.lean:19 | The colour factor [GE.E25] transports if every vertex carries each species at...
+R.15a.3.p2.v59v | DISFact.GE.targetFactor_eq_base | RelabelPreint.lean:35 | The target factor [GE.E11] of a term whose target vertex is not substituted a...
+R.15a.3.p2.v59v | DISFact.GE.targetFactor_unrelabel_term | RelabelPreint.lean:58 | The target factor [GE.E11] transports for such a term and a target with one l...
+R.15a.3.p2.v59w | DISFact.GE.openChain_eq_base | RelabelPreint.lean:71 | Without pair projections the open chain [GE.E24] is that of the base term
+R.15a.3.p2.v59w | DISFact.GE.OneGluonChain | RelabelPreint.lean:79 | Relabelling-invariant facts on a graph with one open chain `hs` and one gluon...
+R.15a.3.p2.v59w | DISFact.GE.OneGluonChain.loops | RelabelPreint.lean:97 | No closed fermion loop, in every labelling
+R.15a.3.p2.v59w | DISFact.GE.OneGluonChain.gluonSlot | RelabelPreint.lean:114 | The gluon slot of every vertex transports
+R.15a.3.p2.v59x | DISFact.GE.preIntegrandD_unrelabel_oneGluon | RelabelPreint.lean:123 | `hpre` on the unprojected terms
 R.15a.3.p2.v34 | DISFact.Subtraction.subtractionTerm_map | RelabelRemainder.lean:40 | The subtraction terms [P2.d1] transport along an order isomorphism `e` of the...
 R.15a.3.p2.v35 | DISFact.Subtraction.remainder_map | RelabelRemainder.lean:56 | The remainder [P2.d3] transports along an order isomorphism of the index pose...
 R.15a.3.p2.v36 | DISFact.Subtraction.remainder_zero | RelabelRemainder.lean:64 | The remainder of `0` is `0`

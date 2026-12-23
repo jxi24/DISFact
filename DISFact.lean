@@ -195,6 +195,10 @@ import DISFact.Assembly.PartnerIdentityRouting
 import DISFact.Assembly.PartnerIdentityValues
 import DISFact.Assembly.RelabelRemainder
 import DISFact.Assembly.RelabelTerm
+import DISFact.Assembly.RelabelChainMat
+import DISFact.Assembly.RelabelFlat
+import DISFact.Assembly.RelabelGluon
+import DISFact.Assembly.RelabelPreint
 import DISFact.Assembly.RelabelTermEval
 import DISFact.Assembly.RelabelRemainderRoute
 import DISFact.Assembly.RemainderPieces
