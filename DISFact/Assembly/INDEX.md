@@ -3331,6 +3331,85 @@ R.15a.3.p3.h6v1 | GE.legs_of_three | UVClassifyTadpole.lean:557 | Three legs
 R.15a.3.p3.h6v | GE.false_of_vertex_tadpole | UVClassifyTadpole.lean:583 | No vertex-entry tadpole (B62 (b), step 1; B85 (a))
 R.15a.3.p3.h6w | GE.qqg_of_entry | UVClassifyTadpole.lean:855 | Both `g_s` vertices are `qqg` (B62 (b), step 1 done)
 R.15a.3.p3.h6x | GE.noCt_entry_vertices | UVClassifyTadpole.lean:878 | Vertex set of the no-counterterm `k = 2` graphs with an entry (B62 (b), start...
+R.15a.3.p2.v120a | DISFact.CtGraphs.chainMatTD_handbag | UVCtCurrentBorn.lean:21 | Chain matrix [GE.E24l] of the bare Born quark handbag at regulated direction `0`
+R.15a.3.p2.v120b | DISFact.CtGraphs.chainMatTD_antiHandbagB | UVCtCurrentBorn.lean:49 | Chain matrix of the bare Born antiquark handbag (as [R.15a.3.p2.v120a])
+R.15a.3.p2.v120c | DISFact.CtGraphs.antiHandbagB_chain | UVCtCurrentBorn.lean:77 | The antiquark handbag has no closed loop and the chain `[1, 5, 3]`
+R.15a.3.p2.v120d | DISFact.CtGraphs.handbag_chain | UVCtCurrentBorn.lean:85 | The quark handbag has no closed loop and the chain `[0, 2, 4]`
+R.15a.3.p2.v120 | DISFact.CtGraphs.preIntegrandD_handbag | UVCtCurrentBorn.lean:94 | Pre-integrand of the bare Born quark handbag [GE.E26] at regulated direction `0`
+R.15a.3.p2.v120e | DISFact.CtGraphs.preIntegrandD_antiHandbagB | UVCtCurrentBorn.lean:126 | Pre-integrand of the bare Born antiquark handbag (as [R.15a.3.p2.v120])
+R.15a.3.p2.v121a | DISFact.CtGraphs.integral_of_lfMom | UVCtCurrentBorn.lean:159 | A loop integral that reads the loop only through the light-front part of the...
+R.15a.3.p2.v121 | DISFact.CtGraphs.integral_termEvalDAt_bare | UVCtCurrentBorn.lean:172 | Loop integral of a bare one-cut handbag
+R.15a.3.p2.v135a | DISFact.CtGraphs.bornSub1 | UVCtCurrentLimit.lean:17 | Subtracted Born value of the quark (`a = true`) or antiquark handbag
+R.15a.3.p2.v135b | DISFact.CtGraphs.bornSub1_add | UVCtCurrentLimit.lean:26 | The two flows add up to [R.15a.3.p2.v133a]
+R.15a.3.p2.v135c | DISFact.CtGraphs.remainderUVValueD_ctCurrent_relabel | UVCtCurrentLimit.lean:33 | Labelling invariance of the UV value of a `ctCurrent` handbag ([R.15a.3.p2l],...
+R.15a.3.p2.v136 | DISFact.CtGraphs.remainderUVValueD_ctCurrent_eq | UVCtCurrentLimit.lean:49 | UV value of every labelling of the four `ctCurrent` handbags , for every `ε`
+R.15a.3.p2.v137a | DISFact.CtGraphs.card_labellings_ctCurrent | UVCtCurrentLimit.lean:82 | The two quark `ctCurrent` handbags have `3! 6!` labellings each
+R.15a.3.p2.v137b | DISFact.CtGraphs.sum_labellings_const | UVCtCurrentLimit.lean:94 | A constant summand over a labelling class
+R.15a.3.p2.v137d | DISFact.CtGraphs.sum_curIdx | UVCtCurrentLimit.lean:99 | A sum over the four `ctCurrent` indices
+R.15a.3.p2.v137e | DISFact.CtGraphs.ctCurrent_flavour_algebra | UVCtCurrentLimit.lean:104 | The algebra of [R.15a.3.p2.v137c]
+R.15a.3.p2.v137g | DISFact.CtGraphs.sum_repAll_curIdx | UVCtCurrentLimit.lean:111 | The four `ctCurrent` indices of `repAll`, for any summand
+R.15a.3.p2.v137f | DISFact.CtGraphs.sum_ctCurrent_flavour_aux | UVCtCurrentLimit.lean:126 | [R.15a.3.p2.v137c] with the number `N` of labellings kept as a variable
+R.15a.3.p2.v137c | DISFact.CtGraphs.sum_ctCurrent_flavour | UVCtCurrentLimit.lean:144 | The four `ctCurrent` classes of one flavour, for every `ε`
+R.15a.3.p2.v137 | DISFact.CtGraphs.eventually_sum_ctCurrent_eq | UVCtCurrentLimit.lean:154 | The `ctCurrent` side near `ε = 0`
+R.15a.3.p2.v138a | DISFact.CtGraphs.VertexSide | UVCtCurrentLimit.lean:172 | The vertex side of [R.15a.3.p2] at `k = 2` (the input V11 needs from V9 and [...
+R.15a.3.p2.v138 | DISFact.CtGraphs.tendsto_sum_vertexClass_of_vertexSide | UVCtCurrentLimit.lean:185 | [R.15a.3.p2] at `k = 2` from the vertex side [R.15a.3.p2.v138a]
+R.15a.3.p2.v130a | DISFact.CtGraphs.remainderValueDExt_orderZero | UVCtCurrentPower.lean:21 | On an order-zero DIS graph with a region of vertex set `A` the `d`-extended r...
+R.15a.3.p2.v130 | DISFact.CtGraphs.sum_remainderValueDExt_handbag | UVCtCurrentPower.lean:40 | The `d`-extended remainder of the Born forward graph , summed over its two cu...
+R.15a.3.p2.v131a | DISFact.CtGraphs.bornSub_eq | UVCtCurrentPower.lean:78 | The subtracted Born value near `ε = 0` from its value and rest at `ε = 0`
+R.15a.3.p2.v131 | DISFact.CtGraphs.isBigO_bornSub | UVCtCurrentPower.lean:89 | The subtracted Born value at `ε = 0` is power suppressed (H4, H5 at `k = 0`
+R.15a.3.p2.v132a | DISFact.CtGraphs.isBigO_mul_powerScale | UVCtCurrentPower.lean:117 | A bounded coefficient keeps a power bound
+R.15a.3.p2.v132b | DISFact.CtGraphs.isBigO_sq_powerScale | UVCtCurrentPower.lean:122 | `(m/Q)²` is a power scale
+R.15a.3.p2.v132 | DISFact.CtGraphs.isBigO_bornRest | UVCtCurrentPower.lean:132 | The rest `r⁻¹ F2 − F1` is power suppressed ([R.15a.3.p2.v129f], [R.15a.3.p2.v...
+R.15a.3.p2.v133a | DISFact.CtGraphs.bornSub | UVCtCurrentPower.lean:156 | The subtracted Born value of the `ctCurrent` side of flavour `f`, as a functi...
+R.15a.3.p2.v133b | DISFact.CtGraphs.bornSubSlope | UVCtCurrentPower.lean:161 | Its slope at `ε = 0`
+R.15a.3.p2.v133 | DISFact.CtGraphs.hasDerivAt_bornSub | UVCtCurrentPower.lean:166 | Derivative at `ε = 0` of the subtracted Born value
+R.15a.3.p2.v134 | DISFact.CtGraphs.isBigO_bornSubSlope | UVCtCurrentPower.lean:178 | The slope is power suppressed
+R.15a.3.p2.v125a | DISFact.CtGraphs.preIntegrandD_bareBorn_relabel | UVCtCurrentRelabel.lean:24 | Pre-integrand of a labelled bare Born handbag (as [R.15a.3.p2i.h44])
+R.15a.3.p2.v125b | DISFact.CtGraphs.onShellInsertion_antiHandbagB | UVCtCurrentRelabel.lean:94 | No term on any routing of the antiquark Born handbag is an on-shell insertion...
+R.15a.3.p2.v125 | DISFact.CtGraphs.evalD_disExpr_antiHandbagB_relabel | UVCtCurrentRelabel.lean:105 | The bare antiquark Born handbag has the same dim-reg value on every labelling...
+R.15a.3.p2.v126a | DISFact.CtGraphs.swapV | UVCtCurrentRelabel.lean:164 | The two vertex and half-edge permutations of [R.15a.3.p2.v126]
+R.15a.3.p2.v126b | DISFact.CtGraphs.swapH | UVCtCurrentRelabel.lean:167 | Half-edge permutation `0↔1, 3↔4, 2↔5`
+R.15a.3.p2.v126c | DISFact.CtGraphs.handbag_swapCut_eq | UVCtCurrentRelabel.lean:171 | The Born handbag with the cut through its target lines `![t, f, t]` is a labe...
+R.15a.3.p2.v126 | DISFact.CtGraphs.cutsOf_handbag | UVCtCurrentRelabel.lean:191 | The DIS cuts of the Born handbag
+R.15a.3.p2.v127a | DISFact.CtGraphs.epsSlope | UVCtCurrentSlope.lean:20 | `1/(d − 2) − 1/2` at `d = 4 − 2ε`
+R.15a.3.p2.v127b | DISFact.CtGraphs.epsSlope_zero | UVCtCurrentSlope.lean:23 | [R.15a.3.p2.v127a] vanishes at `ε = 0`
+R.15a.3.p2.v127c | DISFact.CtGraphs.hasDerivAt_epsSlope | UVCtCurrentSlope.lean:26 | [R.15a.3.p2.v127a] has slope `1/2` at `ε = 0`
+R.15a.3.p2.v127d | DISFact.CtGraphs.slopeWeight | UVCtCurrentSlope.lean:35 | Weight of the slope
+R.15a.3.p2.v127 | DISFact.CtGraphs.handbagMat_eq_four | UVCtCurrentSlope.lean:41 | The Born matrix at `d` from its values at `4` ([R.15a.3.p2j.h47]), for `r ≠ 0`
+R.15a.3.p2.v128a | DISFact.CtGraphs.ctCurrentVal_eq_four | UVCtCurrentSlope.lean:63 | The quark integrand [R.15a.3.p2j.h110] at `d` from its values at `4`
+R.15a.3.p2.v128b | DISFact.CtGraphs.antiCtCurrentVal_eq_four | UVCtCurrentSlope.lean:76 | The antiquark integrand [R.15a.3.p2m.h96] at `d` from its values at `4`
+R.15a.3.p2.v128c | DISFact.CtGraphs.integral_of_eq_four | UVCtCurrentSlope.lean:89 | Integration of a relation as in [R.15a.3.p2.v128a]
+R.15a.3.p2.v128d | DISFact.CtGraphs.inv_f2Ratio_disKin | UVCtCurrentSlope.lean:99 | The inverse projector ratio on DIS kinematics
+R.15a.3.p2.v128e | DISFact.CtGraphs.f2Ratio_disKin_ne_zero | UVCtCurrentSlope.lean:120 | The projector ratio does not vanish on DIS kinematics
+R.15a.3.p2.v129a | DISFact.CtGraphs.bornSum | UVCtCurrentSlope.lean:134 | Bare Born value of flavour `f`, quark plus antiquark handbag
+R.15a.3.p2.v129b | DISFact.CtGraphs.bornSumT | UVCtCurrentSlope.lean:138 | Region term `T_{0}` of [R.15a.3.p2.v129a]
+R.15a.3.p2.v129c | DISFact.CtGraphs.bornRest | UVCtCurrentSlope.lean:144 | The combination `r⁻¹ F2 − F1` of the bare Born values at `ε = 0`; twice the s...
+R.15a.3.p2.v129 | DISFact.CtGraphs.bornSum_eq | UVCtCurrentSlope.lean:150 | The bare Born value at `ε` from its values at `ε = 0`
+R.15a.3.p2.v129d | DISFact.CtGraphs.bornTreeT | UVCtCurrentSlope.lean:172 | Value at `ε ≠ 1` of [R.15a.3.p2.v129b]
+R.15a.3.p2.v129e | DISFact.CtGraphs.bornSumT_eq | UVCtCurrentSlope.lean:178 | [R.15a.3.p2.v129b] in closed form ([P4.h7.h62], [P4.h7.h63])
+R.15a.3.p2.v129f | DISFact.CtGraphs.bornRest_eq | UVCtCurrentSlope.lean:198 | The rest [R.15a.3.p2.v129c] through the subtracted Born values and `4x²m²/Q²`...
+R.15a.3.p2.v122a | DISFact.CtGraphs.projTr_eq_trace | UVCtCurrentValue.lean:18 | The Dirac projection [R.15a.3.p2j.h171] as a trace
+R.15a.3.p2.v122b | DISFact.CtGraphs.bornTargetVal | UVCtCurrentValue.lean:24 | Integrand of the projected Born handbag over the light-front part `p` of the...
+R.15a.3.p2.v122c | DISFact.CtGraphs.handbagConst | UVCtCurrentValue.lean:32 | The common prefactor `(2π)⁻⁴ / (3! 6! 4π)` of the bare handbags
+R.15a.3.p2.v122d | DISFact.CtGraphs.legMom_target | UVCtCurrentValue.lean:36 | The target leg of the projected handbag at the hard map
+R.15a.3.p2.v123a | DISFact.CtGraphs.integral_termEvalDAt_ctCurrentLeft_eq | UVCtCurrentValue.lean:44 | Loop integral of the bare `ctCurrentLeft`
+R.15a.3.p2.v122e | DISFact.CtGraphs.integral_termEvalDAt_target_ctCurrentLeft_eq | UVCtCurrentValue.lean:65 | Loop integral of the projected `ctCurrentLeft` ([R.15a.3.p2.v122b])
+R.15a.3.p2.v124a | DISFact.CtGraphs.evalD_ctCurrentLeft_eq | UVCtCurrentValue.lean:102 | Dim-reg value of `ctCurrentLeft` and of its region term `T_{0}` for every `ε`
+R.15a.3.p2.v123b | DISFact.CtGraphs.integral_termEvalDAt_ctCurrentRight_eq | UVCtCurrentValue.lean:133 | Loop integral of the bare `ctCurrentRight`
+R.15a.3.p2.v122f | DISFact.CtGraphs.integral_termEvalDAt_target_ctCurrentRight_eq | UVCtCurrentValue.lean:154 | Loop integral of the projected `ctCurrentRight` ([R.15a.3.p2.v122b])
+R.15a.3.p2.v124b | DISFact.CtGraphs.evalD_ctCurrentRight_eq | UVCtCurrentValue.lean:191 | Dim-reg value of `ctCurrentRight` and of its region term `T_{0}` for every `ε`
+R.15a.3.p2.v123c | DISFact.CtGraphs.integral_termEvalDAt_antiCtCurrentLeft_eq | UVCtCurrentValue.lean:222 | Loop integral of the bare `antiCtCurrentLeft`
+R.15a.3.p2.v122g | DISFact.CtGraphs.integral_termEvalDAt_target_antiCtCurrentLeft_eq | UVCtCurrentValue.lean:243 | Loop integral of the projected `antiCtCurrentLeft` ([R.15a.3.p2.v122b])
+R.15a.3.p2.v124c | DISFact.CtGraphs.evalD_antiCtCurrentLeft_eq | UVCtCurrentValue.lean:280 | Dim-reg value of `antiCtCurrentLeft` and of its region term `T_{0}` for every...
+R.15a.3.p2.v123d | DISFact.CtGraphs.integral_termEvalDAt_antiCtCurrentRight_eq | UVCtCurrentValue.lean:315 | Loop integral of the bare `antiCtCurrentRight`
+R.15a.3.p2.v122h | DISFact.CtGraphs.integral_termEvalDAt_target_antiCtCurrentRight_eq | UVCtCurrentValue.lean:336 | Loop integral of the projected `antiCtCurrentRight` ([R.15a.3.p2.v122b])
+R.15a.3.p2.v124d | DISFact.CtGraphs.evalD_antiCtCurrentRight_eq | UVCtCurrentValue.lean:373 | Dim-reg value of `antiCtCurrentRight` and of its region term `T_{0}` for ever...
+R.15a.3.p2.v123e | DISFact.CtGraphs.integral_termEvalDAt_handbag_eq | UVCtCurrentValue.lean:408 | Loop integral of the bare `handbag`
+R.15a.3.p2.v122i | DISFact.CtGraphs.integral_termEvalDAt_target_handbag_eq | UVCtCurrentValue.lean:429 | Loop integral of the projected `handbag` ([R.15a.3.p2.v122b])
+R.15a.3.p2.v124e | DISFact.CtGraphs.evalD_handbag_eq | UVCtCurrentValue.lean:448 | Dim-reg value of `handbag` and of its region term `T_{0}` for every `ε`
+R.15a.3.p2.v123f | DISFact.CtGraphs.integral_termEvalDAt_antiHandbagB_eq | UVCtCurrentValue.lean:480 | Loop integral of the bare `antiHandbagB`
+R.15a.3.p2.v122j | DISFact.CtGraphs.integral_termEvalDAt_target_antiHandbagB_eq | UVCtCurrentValue.lean:501 | Loop integral of the projected `antiHandbagB` ([R.15a.3.p2.v122b])
+R.15a.3.p2.v124f | DISFact.CtGraphs.evalD_antiHandbagB_eq | UVCtCurrentValue.lean:520 | Dim-reg value of `antiHandbagB` and of its region term `T_{0}` for every `ε`
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
