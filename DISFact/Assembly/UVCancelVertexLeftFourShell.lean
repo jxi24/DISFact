@@ -259,9 +259,10 @@ theorem vertexLeft_cross_denoms (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
     (fun j => GE.lineA t o u ℓ 0 P (vertexLeftLines j)) =
         ![2 * (ℓ u).1, 2 * ((ℓ u).1 + θ * (s * (x * (ℓ o).1)) + s * (r * t.kin.q.minus)),
           2 * ((ℓ u).1 + θ * (s * (x * (ℓ o).1)))] ∧
-      ∃ B₁ w₁, (fun v j => GE.lineB t o u ℓ v P 0 (vertexLeftLines j)) =
-        LF.circleB ![0, B₁, 2 * (x * P) * (θ * (x * (ℓ o).1) + s * (ℓ u).1) - ‖(θ * x) • (ℓ o).2‖ ^ 2]
-          ![1, 1, 1] ![0, w₁, -(2 * s) • (θ * x) • (ℓ o).2] := by
+      (fun v j => GE.lineB t o u ℓ v P 0 (vertexLeftLines j)) =
+        LF.circleB ![0, 2 * (x * P + r * t.kin.q.plus) * (θ * (x * (ℓ o).1) + s * (ℓ u).1 + r * t.kin.q.minus) -
+          ‖(θ * x) • (ℓ o).2‖ ^ 2, 2 * (x * P) * (θ * (x * (ℓ o).1) + s * (ℓ u).1) - ‖(θ * x) • (ℓ o).2‖ ^ 2]
+          ![1, 1, 1] ![0, -(2 * s) • (θ * x) • (ℓ o).2, -(2 * s) • (θ * x) • (ℓ o).2] := by
   intro s x r
   obtain ⟨m4, m2, m5⟩ := vertexLeft_frame_moms f t hC hq2 hq4 hq5 θ hl4 hl2 hl2o ℓ P
   have h4 := GE.line_of_propMom hC.ne hC.all m4
@@ -270,8 +271,7 @@ theorem vertexLeft_cross_denoms (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
   have hs : s * s = 1 := by
     have : t.route.loopCoeff 2 u = 1 ∨ t.route.loopCoeff 2 u = -1 := hC.tu
     rcases this with h | h <;> simp only [s, h] <;> norm_num
-  refine ⟨?_, 2 * (x * P + r * t.kin.q.plus) * (θ * (x * (ℓ o).1) + s * (ℓ u).1 + r * t.kin.q.minus) -
-    ‖(θ * x) • (ℓ o).2‖ ^ 2, -(2 * s) • (θ * x) • (ℓ o).2, ?_⟩
+  refine ⟨?_, ?_⟩
   rotate_left 1
   · funext v j
     fin_cases j

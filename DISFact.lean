@@ -247,6 +247,7 @@ import DISFact.Assembly.RelabelRemainderRoute
 import DISFact.Assembly.RemainderPieces
 import DISFact.Assembly.LinePoles
 import DISFact.Assembly.LinePolesShell
+import DISFact.Assembly.LinePolesLone
 import DISFact.Assembly.RouteAvoid
 import DISFact.Assembly.RouteChange
 import DISFact.Assembly.RouteClass
@@ -264,6 +265,8 @@ import DISFact.Assembly.UVCancelVertexFrame
 import DISFact.Assembly.UVCancelVertexFrameFour
 import DISFact.Assembly.UVCancelVertexFrameLine
 import DISFact.Assembly.UVCancelVertexLeftFourA0
+import DISFact.Assembly.UVCancelVertexCross
+import DISFact.Assembly.UVCancelVertexLeftFourSum
 import DISFact.Assembly.UVCancelVertexLeftFourPre
 import DISFact.Assembly.UVCancelVertexLeftFourReg
 import DISFact.Assembly.UVCancelVertexLeftFourShell

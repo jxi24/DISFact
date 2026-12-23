@@ -111,9 +111,14 @@ theorem vertexLeft_shellForm_exact (f : Fin th.nf) (b : GE.Term (CtGraphs.vertex
     let l := (ℓ u).1
     let δ := vertexLeftDelta f b o u (ℓ o).1
     let e := vertexLeftE f b u
-    ∃ B w N, GE.ShellForm b u ℓ 1 ![2 * l, 2 * (l + δ + e), 2 * (l + δ)] B ![1, 1, 1] w N := by
+    ∃ B w N, GE.ShellForm b u ℓ 1 ![2 * l, 2 * (l + δ + e), 2 * (l + δ)] B ![1, 1, 1] w N ∧
+      (LF.circleB B ![1, 1, 1] w = fun v j =>
+        GE.lineB b.factorTerm o u ℓ v (GE.exactPlus b 7 o ℓ) 0 (vertexLeftLines j)) ∧
+      ∀ v (y : ℝ), (N v).eval (y : ℂ) = GE.exactFactor b 7 o ℓ * (vertexLeftKappa f b.factorTerm *
+        vertexLeftEntry f b o u ℓ (GE.exactPlus b 7 o ℓ) (vertexLeftNumMat f b.factorTerm
+          ⟨Pi.single u 1, GE.frameLoops o u ℓ v (GE.exactPlus b 7 o ℓ) y, 0, true⟩ (4 - 2 * 0))) := by
   intro l δ e
-  obtain ⟨N, hN⟩ := vertexLeft_uvBarPoint_exact f b hp hpdf hins hres h4 h9 hξ hv (hl 7) hh hC ℓ 0 0
+  obtain ⟨N, hN, hn⟩ := vertexLeft_uvBarPoint_exact f b hp hpdf hins hres h4 h9 hξ hv (hl 7) hh hC ℓ 0 0
     (Or.inr rfl)
   have hid : ∀ h L j, (b.factorTerm.lsub h).apply L j = L j := fun h L j => by
     change (b.lsub h).apply L j = _
@@ -121,12 +126,12 @@ theorem vertexLeft_shellForm_exact (f : Fin th.nf) (b : GE.Term (CtGraphs.vertex
   have hid' : ∀ h L, (b.factorTerm.lsub h).apply L o =
       ⟨(L o).plus, 1 * (L o).minus, (1 : ℝ) • (L o).perp⟩ := fun h L => by
     rw [hid, one_mul, one_smul]
-  obtain ⟨ea, B₁, w₁, eb⟩ := vertexLeft_cross_denoms f b.factorTerm hC hq2 hq4 hq5 1 (fun L => hid 4 L u)
+  obtain ⟨ea, eb⟩ := vertexLeft_cross_denoms f b.factorTerm hC hq2 hq4 hq5 1 (fun L => hid 4 L u)
     (fun L => hid 2 L u) (hid' 2) (fun L => hid 5 L u) (hid' 5) ℓ (GE.exactPlus b 7 o ℓ)
   have ea' := ea.trans (show _ = ![2 * l, 2 * (l + δ + e), 2 * (l + δ)] by
     simp only [one_mul]; rfl)
   refine ⟨_, _, N, GE.ShellForm.of (hN.congr ea' eb) (fun j => ?_)
-    (LF.polesApart_three ho.2.1 ho.2.2.1 hi.1 (Or.inl ho.1))⟩
+    (LF.polesApart_three ho.2.1 ho.2.2.1 hi.1 (Or.inl ho.1)), eb.symm, hn⟩
   fin_cases j
   exacts [mul_ne_zero two_ne_zero hi.1, mul_ne_zero two_ne_zero hi.2.2.2,
     mul_ne_zero two_ne_zero hi.2.2.1]
@@ -164,7 +169,13 @@ theorem vertexLeft_shellForm_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
     let δ := vertexLeftDelta f T₁ o u (ℓ o).1
     let e := vertexLeftE f T₁ u
     VertexLeftOuter f T₁ o u (ℓ o).1 → VertexLeftInner f T₁ o u (ℓ o).1 l →
-      (∃ B w N, GE.ShellForm T₀ u ℓ 1 ![2 * l, 2 * (l + 0 + e), 2 * (l + 0)] B ![1, 1, 1] w N) ∧
+      (∃ B w N, GE.ShellForm T₀ u ℓ 1 ![2 * l, 2 * (l + 0 + e), 2 * (l + 0)] B ![1, 1, 1] w N ∧
+        (LF.circleB B ![1, 1, 1] w = fun v j => GE.lineB T₀.factorTerm o u ℓ v
+          (-(T₀.route.loopCoeff 7 o * (T₀.route.qCoeff 7 * T₀.factorTerm.kin.q.plus))) 0 (vertexLeftLines j)) ∧ ∀ v (y : ℝ), (N v).eval (y : ℂ) = vertexLeftHardFactor f T₀ *
+        (vertexLeftKappa f T₀.factorTerm * vertexLeftTrace f T₀ o u ℓ
+          (-(T₀.route.loopCoeff 7 o * (T₀.route.qCoeff 7 * T₀.factorTerm.kin.q.plus)))
+          (vertexLeftNumMat f T₀.factorTerm ⟨Pi.single u 1, GE.frameLoops o u ℓ v
+            (-(T₀.route.loopCoeff 7 o * (T₀.route.qCoeff 7 * T₀.factorTerm.kin.q.plus))) y, 0, true⟩ (4 - 2 * 0)))) ∧
       (∃ B w, GE.ShellForm T₁ u ℓ 1 ![2 * l, 2 * e, 2 * (l + δ)] B ![1, 0, 1] w
         (fun _ => C (vertexLeftHardFactor f T₁) * vertexLeftPairNum f T₁ o u ℓ (4 - 2 * 0))) ∧
       ∃ B₂, B₂ ≠ 0 ∧ GE.ShellForm T₀₁ u ℓ 1 ![2 * l, 2 * e, 2 * (l + 0)] ![0, 0, B₂] ![1, 0, 1] (fun _ => 0)
@@ -173,7 +184,7 @@ theorem vertexLeft_shellForm_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
   obtain ⟨io, iu, ia⟩ := vertexLeft_inflow f b.route hC
   obtain ⟨r0, r1, r01⟩ := vertexLeft_uvBarPoint_regions_line f b hp hpdf hins hres h4 h9 hξ hv hl hC hq2
     hq4 hq5 ℓ 0 0
-  obtain ⟨N, r0⟩ := r0 (Or.inr rfl)
+  obtain ⟨N, r0, hn⟩ := r0 (Or.inr rfl)
   have hid : ∀ h L j, (b.lsub h).apply L j = L j := fun h L j => by rw [hl, GE.MomSub.id_apply]
   have hc0 : ∀ x : LC, LC.collinearProj x = ⟨x.plus, 0 * x.minus, (0 : ℝ) • x.perp⟩ := fun x => by
     rw [zero_mul, zero_smul]; rfl
@@ -218,7 +229,7 @@ theorem vertexLeft_shellForm_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
       zero_pow, sub_zero]
     exact mul_ne_zero (mul_ne_zero two_ne_zero (neg_ne_zero.mpr ho.2.2.2)) (mul_ne_zero hs hi.1)
   refine ⟨?_, ?_, ?_⟩
-  · obtain ⟨ea, B₁, w₁, eb⟩ := vertexLeft_cross_denoms f T₀.factorTerm hC hq2 hq4 hq5 0
+  · obtain ⟨ea, eb⟩ := vertexLeft_cross_denoms f T₀.factorTerm hC hq2 hq4 hq5 0
       (fun L => ((a0 b rfl 4 L (by simp)).2.trans (hid _ _ _)))
       (fun L => ((a0 b rfl 2 L (by simp)).2.trans (hid _ _ _)))
       (fun L => (a0 b rfl 2 L (by simp)).1.trans ((congrArg _ (hid _ _ _)).trans (hc0 _)))
@@ -229,7 +240,7 @@ theorem vertexLeft_shellForm_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
       simp only [zero_mul]; rfl)
     refine ⟨_, _, N, GE.ShellForm.of (LF.LineForm.congr r0 ea' eb) (fun j => ?_)
       (LF.polesApart_three ho.2.1 (by rw [zero_add]; exact ho.2.1) hi.1
-        (Or.inr ⟨rfl, by simp, fun h => hB h.symm⟩))⟩
+        (Or.inr ⟨rfl, by simp, fun h => hB h.symm⟩)), eb.symm, hn⟩
     fin_cases j
     exacts [mul_ne_zero two_ne_zero hi.1, mul_ne_zero two_ne_zero (by rw [add_zero]; exact hi.2.1),
       mul_ne_zero two_ne_zero (by rw [add_zero]; exact hi.1)]

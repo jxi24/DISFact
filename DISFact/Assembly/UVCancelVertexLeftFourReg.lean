@@ -381,7 +381,11 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
     let T₀ := GE.pairRegionTerm (.quark 0 1) {0} b
     let T₁ := GE.pairRegionTerm (.quark 2 1) {0, 3} b
     let T₀₁ := GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b)
-    (ε ≠ 0 ∨ lsq = 0 → ∃ N, VertexLeftLineValue f T₀ o u ℓ ε lsq N) ∧
+    (ε ≠ 0 ∨ lsq = 0 → ∃ N, VertexLeftLineValue f T₀ o u ℓ ε lsq N ∧ ∀ v (y : ℝ), (N v).eval (y : ℂ) = vertexLeftHardFactor f T₀ *
+        (vertexLeftKappa f T₀.factorTerm * vertexLeftTrace f T₀ o u ℓ
+          (-(T₀.route.loopCoeff 7 o * (T₀.route.qCoeff 7 * T₀.factorTerm.kin.q.plus)))
+          (vertexLeftNumMat f T₀.factorTerm ⟨Pi.single u 1, GE.frameLoops o u ℓ v
+            (-(T₀.route.loopCoeff 7 o * (T₀.route.qCoeff 7 * T₀.factorTerm.kin.q.plus))) y, lsq, true⟩ (4 - 2 * ε)))) ∧
       VertexLeftLineValue f T₁ o u ℓ ε lsq
         (fun _ => C (vertexLeftHardFactor f T₁) * vertexLeftPairNum f T₁ o u ℓ (4 - 2 * ε)) ∧
       VertexLeftLineValue f T₀₁ o u ℓ ε lsq
@@ -423,7 +427,7 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
         rw [GE.pairRegionTerm_lsub_apply, hid,
           if_pos ⟨(vertexLeftQ_cut_outside false f {0} (Or.inl rfl)).1, io⟩]
         rfl)
-    obtain ⟨N, hN, hcN, hE⟩ := vertexLeft_preIntegrandD_target_line f
+    obtain ⟨N, hN, hcN, hn, hE⟩ := vertexLeft_preIntegrandD_target_line f
       (GE.pairRegionTerm (.quark 0 1) {0} b) (by simp [addPair, kGluonsExcept, onShellHard, momProj, hp])
       hpdf hins hres (by rw [g0, h4]) (by rw [g0, h9]) hξ (by rw [v0, hv]) hC.ne hC.all
       (hF 0 rfl) (hF 1 rfl) hsl.1 hsl.2 ℓ
@@ -431,7 +435,7 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
         (GE.pairRegionTerm (.quark 0 1) {0} b).factorTerm.kin.q.plus))) lsq (4 - 2 * ε)
       (hε.imp_left fun h0 h => h0 (by linear_combination (-1 / 2 : ℂ) * h))
     exact ⟨_, vertexLeftLineValue_of f _ hC.ne hC.all ℓ ε lsq (fun v η => (hU v η).1) hN hcN
-      fun v η y _ => hE v η y⟩
+      fun v η y _ => hE v η y, fun v y => by rw [eval_mul, eval_C, hn]; rfl⟩
   · refine vertexLeftLineValue_of f _ hC.ne hC.all ℓ ε lsq (fun v η => (hU v η).2.1)
       (fun _ => hdeg _ _) (fun _ => continuous_const) ?_
     exact vertexLeft_preIntegrandD_pair_line f (GE.pairRegionTerm (.quark 2 1) {0, 3} b)

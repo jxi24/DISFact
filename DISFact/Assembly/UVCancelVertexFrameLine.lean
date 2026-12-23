@@ -362,6 +362,11 @@ theorem limUnder_of_line {n : ℕ} {a b : Fin n → ℝ} (ha : ∀ j, a j ≠ 0)
 /-- **[R.15a.3.p2.v97b]** The gluon `4` and the quark lines `5`, `2` of `vertexLeft`. -/
 def vertexLeftLines : Fin 3 → Fin 12 := ![4, 5, 2]
 
+/-- **[R.15a.3.p2.v98e]** The constant of [R.15a.3.p2.v95c] with the Feynman-gauge gluon, without the denominators. -/
+noncomputable def vertexLeftKappa (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) : ℂ :=
+  -Complex.I * (Complex.I * (t.kin.charge f : ℂ)) * (-Complex.I * (t.kin.charge f : ℂ)) *
+    ((Complex.I * ((4 * Real.pi : ℝ) : ℂ)) ^ 2 * Complex.I * Complex.I)
+
 /-- **[R.15a.3.p2.v97c] Numerator over denominators for `b` and `T_{0} b`:** if the pre-integrand
 is a linear
 functional `φ` of `K · M` ([R.15a.3.p2.v95c], [R.15a.3.p2.v95g]) with the Feynman-gauge gluon
@@ -372,21 +377,20 @@ theorem vertexLeft_cross_line (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft 
     (h7 : GE.plusSlope t u 7 = 0) (ℓ : LoopMomenta (CtGraphs.vertexLeft f))
     (P lsq : ℝ) (d : ℂ) (φ : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] ℂ) :
     ∃ N : EuclideanSpace ℝ (Fin 2) → ℂ[X], (∀ v, (N v).natDegree ≤ 2) ∧
-      (∀ y : ℝ, Continuous fun v => (N v).eval (y : ℂ)) ∧ ∀ v (η y : ℝ),
+      (∀ y : ℝ, Continuous fun v => (N v).eval (y : ℂ)) ∧
+      (∀ v (y : ℝ), (N v).eval (y : ℂ) = vertexLeftKappa f t *
+        φ (vertexLeftNumMat f t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ d)) ∧ ∀ v (η y : ℝ),
       φ (vertexLeftK f t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η
           (-Complex.I / Model.SM.feynmanDenom true
             (GE.sqD t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ 4) η) •
         vertexLeftNumMat f t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ d) =
       (N v).eval (y : ℂ) / ∏ j, ((GE.lineA t o u ℓ v P (vertexLeftLines j) : ℂ) * y +
         GE.lineB t o u ℓ v P lsq (vertexLeftLines j) + ((1 : ℝ) * η : ℝ) * Complex.I) := by
-  let κ : ℂ := -Complex.I * (Complex.I * (t.kin.charge f : ℂ)) * (-Complex.I * (t.kin.charge f :
-    ℂ)) *
-    ((Complex.I * ((4 * Real.pi : ℝ) : ℂ)) ^ 2 * Complex.I * Complex.I)
-  obtain ⟨N, hN, hc, hE⟩ := vertexLeftNumMat_family f t hne hall h7 ℓ P lsq (Pi.single u 1) d (κ • φ)
-  refine ⟨N, hN, hc, fun v η y => ?_⟩
+  obtain ⟨N, hN, hc, hE⟩ := vertexLeftNumMat_family f t hne hall h7 ℓ P lsq (Pi.single u 1) d (vertexLeftKappa f t • φ)
+  refine ⟨N, hN, hc, fun v y => by rw [hE, LinearMap.smul_apply, smul_eq_mul], fun v η y => ?_⟩
   rw [hE, map_smul, vertexLeftK, Fin.prod_univ_three]
   simp only [vertexLeftLines, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons, LinearMap.smul_apply, smul_eq_mul, κ]
+    Matrix.head_cons, Matrix.tail_cons, LinearMap.smul_apply, smul_eq_mul, vertexLeftKappa]
   rw [← GE.feynmanDenom_frameLoops t _ hne hall, ← GE.feynmanDenom_frameLoops t _ hne hall,
     ← GE.feynmanDenom_frameLoops t _ hne hall]
   simp only [div_eq_mul_inv, mul_inv]

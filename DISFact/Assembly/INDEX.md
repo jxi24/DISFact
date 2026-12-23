@@ -1013,6 +1013,15 @@ R.15a.3.p2.v93h | DISFact.LF.lineSum_of_pos | LinePoles.lean:128 | All poles bel
 R.15a.3.p2.v93i | DISFact.LF.lineSum_of_neg | LinePoles.lean:135 | All poles above the real axis
 R.15a.3.p2.v93j | DISFact.LF.ae_quadratic_ne_zero | LinePoles.lean:151 | The zero set of `α ‖v‖² + ⟪w, v⟫ + c` is a null set unless the function is `0`
 R.15a.3.p2.v93k | DISFact.LF.eventually_one_le_abs_quadratic | LinePoles.lean:196 | For `α ≠ 0`, `α ‖v‖² + ⟪w, v⟫ + c` is bounded away from `0` on every sphere `...
+R.15a.3.p2.v106a | DISFact.LF.residue_comp_perm | LinePolesLone.lean:20 | Relabelling the poles
+R.15a.3.p2.v106a | DISFact.LF.lineSum_comp_perm | LinePolesLone.lean:27 | The residue sum does not depend on the order of the lines
+R.15a.3.p2.v106b | DISFact.LF.sum_residue_three | LinePolesLone.lean:41 | All residues of a quadratic numerator over three distinct poles add up to its...
+R.15a.3.p2.v106 | DISFact.LF.lineSum_eq_loneValue | LinePolesLone.lean:55 | V9.3 a
+R.15a.3.p2.v106c | DISFact.LF.eq_of_eval_real | LinePolesLone.lean:92 | A polynomial is known from its values at real points
+R.15a.3.p2.v106d | DISFact.LF.tendsto_shellSum_quad | LinePolesLone.lean:99 | V9.3 a
+R.15a.3.p2.v107a | DISFact.LF.integral_indicator_linear | LinePolesLone.lean:164 | A linear function on an interval
+R.15a.3.p2.v107b | DISFact.LF.loopA0_degenerate | LinePolesLone.lean:178 | `A₀` for `y = (s + e, s, s)` and equal transverse momenta
+R.15a.3.p2.v107 | DISFact.LF.integral_loopA0_degenerate | LinePolesLone.lean:201 | The case `M_a = M_g` of N1e
 R.15a.3.p2.v100a | DISFact.LF.eval_of_natDegree_le_two | LinePolesShell.lean:24 | A polynomial of degree at most two from its values at `0, 1, −1`
 R.15a.3.p2.v100b | DISFact.LF.LineForm | LinePolesShell.lean:35 | The value form of a family
 R.15a.3.p2.v100c | DISFact.LF.continuous_lineSum | LinePolesShell.lean:42 | The residue sum is jointly continuous in the parameters and in `η`
@@ -2611,6 +2620,15 @@ R.15a.3.p3.h4q | DISFact.GE.card_loopLegs_eq_two | UVCancelTwo.lean:824 | At `k 
 R.15a.3.p3.h4o | DISFact.GE.uvSubsOf_loop_eq_two | UVCancelTwo.lean:953 | At `k = 2` all UV entries share one loop (B62, h4 (i))
 R.15a.3.p3.h4p | DISFact.GE.uvSubsOf_eq_two | UVCancelTwo.lean:1044 | At `k = 2` there is at most one UV entry (B62, h4 (i))
 R.15a.3.p3.h5c | DISFact.uvSubValueD_sub_pole_tendsto_of_sum | UVCancelTwo.lean:1057 | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε`
+R.15a.3.p2.v108a | DISFact.crossBil | UVCancelVertexCross.lean:22 | The numerator of the crossed line at `d = 4`, `l_reg = 0`, as a bilinear form...
+R.15a.3.p2.v108a | DISFact.crossBil_apply | UVCancelVertexCross.lean:31 | 
+R.15a.3.p2.v108b | DISFact.crossMat_four | UVCancelVertexCross.lean:36 | [R.15a.3.p2.v94c], [R.15a.3.p2.v94d] at `d = 4`
+R.15a.3.p2.v108b | DISFact.crossBil_basis | UVCancelVertexCross.lean:42 | The expansion in the light-cone basis
+R.15a.3.p2.v108d | DISFact.lcBasis_clifford | UVCancelVertexCross.lean:62 | Clifford relations of the light-cone basis
+R.15a.3.p2.v108e | DISFact.crossBorn | UVCancelVertexCross.lean:97 | The tree matrix of the vertex correction at `d = 4`
+R.15a.3.p2.v108e | DISFact.crossBil_contract | UVCancelVertexCross.lean:101 | The matrix identity of N1e for the crossed line
+R.15a.3.p2.v108f | DISFact.crossBil_trace | UVCancelVertexCross.lean:141 | Under the target trace, for `c = Q n̸'` and `P = p n̸`, only `m₁₀` of the com...
+R.15a.3.p2.v108c | DISFact.vertexLeftNumMat_four | UVCancelVertexCross.lean:197 | The numerator matrix [R.15a.3.p2.v95g] at `d = 4`, `l_reg = 0`
 R.15a.3.p2.v91a | DISFact.GE.minusValue_unique | UVCancelVertexFrame.lean:23 | The value [LF.27a] for one virtual loop as a one-dimensional integral
 R.15a.3.p2.v91b | DISFact.GE.OneCut | UVCancelVertexFrame.lean:39 | One cut line `c` that carries only the outer loop `o` , with coefficient `±1`...
 R.15a.3.p2.v91c | DISFact.GE.frameLoops | UVCancelVertexFrame.lean:50 | The momenta of the frame
@@ -2671,8 +2689,9 @@ R.15a.3.p2.v101e | DISFact.vertexLeftNumMat_family | UVCancelVertexFrameLine.lea
 R.15a.3.p2.v96j | DISFact.vertexLeft_pair_traces | UVCancelVertexFrameLine.lean:331 | The scalar of `T_{0,3} b`, `T_{0} T_{0,3} b` in closed form
 R.15a.3.p2.v97a | DISFact.limUnder_of_line | UVCancelVertexFrameLine.lean:341 | Items 2 and 3 of V9.2, abstract
 R.15a.3.p2.v97b | DISFact.vertexLeftLines | UVCancelVertexFrameLine.lean:363 | The gluon `4` and the quark lines `5`, `2` of `vertexLeft`
-R.15a.3.p2.v97c | DISFact.vertexLeft_cross_line | UVCancelVertexFrameLine.lean:370 | Numerator over denominators for `b` and `T_{0} b`
-R.15a.3.p2.v97d | DISFact.vertexLeftS1_line | UVCancelVertexFrameLine.lean:401 | Numerator over denominators for `T_{0,3} b`, `T_{0} T_{0,3} b`
+R.15a.3.p2.v98e | DISFact.vertexLeftKappa | UVCancelVertexFrameLine.lean:366 | The constant of [R.15a.3.p2.v95c] with the Feynman-gauge gluon, without the d...
+R.15a.3.p2.v97c | DISFact.vertexLeft_cross_line | UVCancelVertexFrameLine.lean:375 | Numerator over denominators for `b` and `T_{0} b`
+R.15a.3.p2.v97d | DISFact.vertexLeftS1_line | UVCancelVertexFrameLine.lean:405 | Numerator over denominators for `T_{0,3} b`, `T_{0} T_{0,3} b`
 R.15a.3.p3.h5f | DISFact.GE.MomSub.comp_assoc | UVCancelVertexLeft.lean:25 | Composition of momentum substitutions is associative ([RG.11.d1])
 R.15a.3.p3.h5g | DISFact.hardSub_comp_hardSub_of_subset | UVCancelVertexLeft.lean:34 | Nested hard-part substitutions
 R.15a.3.p3.h5h | DISFact.uvSubValueD_congr_of_tendsto_ae | UVCancelVertexLeft.lean:55 | Congruence of one UV subtraction value by UV coefficients, almost everywhere
@@ -2807,12 +2826,12 @@ R.15a.3.p2.v104d | DISFact.VertexLeftInner | UVCancelVertexLeftFourA0.lean:58 | 
 R.15a.3.p2.v104d | DISFact.ae_vertexLeftInner | UVCancelVertexLeftFourA0.lean:64 | Almost every `l⁻` is allowed
 R.15a.3.p2.v104d | DISFact.ae_vertexLeftOuter | UVCancelVertexLeftFourA0.lean:72 | Almost every outer loop momentum is allowed, for `q⁺, q⁻ ≠ 0`
 R.15a.3.p2.v104e | DISFact.vertexLeft_shellForm_exact | UVCancelVertexLeftFourA0.lean:102 | V9.2 c for the exact term `b` on `vertexLeft`
-R.15a.3.p2.v104f | DISFact.vertexLeftPairCoeff | UVCancelVertexLeftFourA0.lean:135 | The `v`-independent numerator of `T_{0,3} b`, `T_{0} T_{0,3} b` with all fact...
-R.15a.3.p2.v104f | DISFact.vertexLeft_pairNum_eq | UVCancelVertexLeftFourA0.lean:140 | It is linear in `y`
-R.15a.3.p2.v104g | DISFact.vertexLeft_shellForm_regions | UVCancelVertexLeftFourA0.lean:152 | V9.2 c for the three region terms `T_{0} b`, `T_{0,3} b`, `T_{0} (T_{0,3} b)`...
-R.15a.3.p2.v105a | DISFact.GE.ShellForm.uvLogCoeff_pair | UVCancelVertexLeftFourA0.lean:269 | `A₀` for three lines of which one does not see `v` , linear numerator free of...
-R.15a.3.p2.v105b | DISFact.GE.ShellForm.uvLogCoeff_same | UVCancelVertexLeftFourA0.lean:284 | `A₀ = 0` if the two lines that see `v` have the same slope
-R.15a.3.p2.v105 | DISFact.vertexLeft_integral_uvLogCoeff_pair | UVCancelVertexLeftFourA0.lean:294 | V9.3 b
+R.15a.3.p2.v104f | DISFact.vertexLeftPairCoeff | UVCancelVertexLeftFourA0.lean:140 | The `v`-independent numerator of `T_{0,3} b`, `T_{0} T_{0,3} b` with all fact...
+R.15a.3.p2.v104f | DISFact.vertexLeft_pairNum_eq | UVCancelVertexLeftFourA0.lean:145 | It is linear in `y`
+R.15a.3.p2.v104g | DISFact.vertexLeft_shellForm_regions | UVCancelVertexLeftFourA0.lean:157 | V9.2 c for the three region terms `T_{0} b`, `T_{0,3} b`, `T_{0} (T_{0,3} b)`...
+R.15a.3.p2.v105a | DISFact.GE.ShellForm.uvLogCoeff_pair | UVCancelVertexLeftFourA0.lean:280 | `A₀` for three lines of which one does not see `v` , linear numerator free of...
+R.15a.3.p2.v105b | DISFact.GE.ShellForm.uvLogCoeff_same | UVCancelVertexLeftFourA0.lean:295 | `A₀ = 0` if the two lines that see `v` have the same slope
+R.15a.3.p2.v105 | DISFact.vertexLeft_integral_uvLogCoeff_pair | UVCancelVertexLeftFourA0.lean:305 | V9.3 b
 R.15a.3.p2.v95a | DISFact.GE.flatMatD_append_fsmul_zero | UVCancelVertexLeftFourPre.lean:21 | [GE.E24g] ignores a line with coefficient `0`
 R.15a.3.p2.v95a | DISFact.GE.flatMatD_eight_tail_zero | UVCancelVertexLeftFourPre.lean:28 | [GE.E24g] of an eight-term line whose last four terms vanish
 R.15a.3.p2.v95b | DISFact.vertexLeft_gluonTermsD_feynman | UVCancelVertexLeftFourPre.lean:37 | The gluon `3`–`4` in Feynman gauge
@@ -2854,14 +2873,32 @@ R.15a.3.p2.v102f | DISFact.vertexLeft_routing_facts | UVCancelVertexLeftFourShel
 R.15a.3.p2.v103a | DISFact.vertexLeft_frame_moms | UVCancelVertexLeftFourShell.lean:194 | The momenta of the lines `4`, `2`, `5` of `vertexLeft` in the frame
 R.15a.3.p2.v103b | DISFact.vertexLeft_cross_denoms | UVCancelVertexLeftFourShell.lean:246 | The denominators of `b` (`θ = 1`) and `T_{0} b` (`θ = 0`) in the form of [R.1...
 R.15a.3.p2.v103c | DISFact.vertexLeft_pair_denoms | UVCancelVertexLeftFourShell.lean:301 | The denominators of `T_{0,3} b` (`θ = 1`) and `T_{0} T_{0,3} b` (`θ = 0`) in...
+R.15a.3.p2.v109a | DISFact.circle_line | UVCancelVertexLeftFourSum.lean:24 | A line of the loop on the circle, with the sign `s = ±1` of the loop taken out
+R.15a.3.p2.v109b | DISFact.vertexLeft_cut_mom | UVCancelVertexLeftFourSum.lean:32 | The cut line `7` in the frame does not see `ℓ_u`
+R.15a.3.p2.v109c | DISFact.vertexLeftBil | UVCancelVertexLeftFourSum.lean:45 | The bilinear numerator `m_{μν}` of a term with the numerator matrix [R.15a.3....
+R.15a.3.p2.v109d | DISFact.vertexLeft_num_quad | UVCancelVertexLeftFourSum.lean:52 | The numerator of `b`, `T_{0} b` in the form of N1c-tt
+R.15a.3.p2.v109 | DISFact.vertexLeft_uvLogCoeff_cross | UVCancelVertexLeftFourSum.lean:76 | V9.3 a
+R.15a.3.p2.v109e | DISFact.vertexLeft_weight_congr | UVCancelVertexLeftFourSum.lean:173 | The functionals do not see `ℓ_u`
+R.15a.3.p2.v109f | DISFact.vertexLeftC | UVCancelVertexLeftFourSum.lean:191 | The constant `c = iπ κ` of the four values, `κ` [R.15a.3.p2.v98e]; equal for...
+R.15a.3.p2.v109f | DISFact.vertexLeftTreeMat | UVCancelVertexLeftFourSum.lean:195 | The tree matrix [R.15a.3.p2.v108e] at the momentum of the cut line
+R.15a.3.p2.v109f | DISFact.vertexLeftTree | UVCancelVertexLeftFourSum.lean:202 | The tree value `B` at the outer point `ℓ_o`
+R.15a.3.p2.v109f | DISFact.vertexLeftTreeHard | UVCancelVertexLeftFourSum.lean:209 | The tree value `T_{0} B`
+R.15a.3.p2.v110b | DISFact.vertexLeftBil_contract | UVCancelVertexLeftFourSum.lean:215 | The combination of N1e for the numerator [R.15a.3.p2.v109c] is the tree matrix
 R.15a.3.p2.v98d | DISFact.GE.exactPlus | UVCancelVertexLeftFourVal.lean:20 | The plus momentum `ℓ_o⁺` fixed by the exact cut line `c` in [R.15a.3.p2.v91]
 R.15a.3.p2.v98d | DISFact.GE.exactFactor | UVCancelVertexLeftFourVal.lean:28 | The measure and cut factor in front of the `y` integral in [R.15a.3.p2.v91]
 R.15a.3.p2.v98a | DISFact.vertexLeft_targetFactor_frame | UVCancelVertexLeftFourVal.lean:36 | The target factor of `vertexLeft` does not depend on `ℓ_u`, if the target ver...
-R.15a.3.p2.v98b1 | DISFact.exists_entry_functional | UVCancelVertexLeftFourVal.lean:64 | A weighted sum of matrix entries is a linear functional
-R.15a.3.p2.v98b2 | DISFact.exists_trace_functional | UVCancelVertexLeftFourVal.lean:70 | The projected form
-R.15a.3.p2.v98b | DISFact.vertexLeft_preIntegrandD_line | UVCancelVertexLeftFourVal.lean:87 | The pre-integrand of `b` in the frame
-R.15a.3.p2.v98b | DISFact.vertexLeft_preIntegrandD_target_line | UVCancelVertexLeftFourVal.lean:117 | The pre-integrand of `T_{0} b` in the frame , in the same form
-R.15a.3.p2.v98c | DISFact.vertexLeft_uvBarPoint_exact | UVCancelVertexLeftFourVal.lean:150 | V9.2, items 2 and 3 for the term `b` on `vertexLeft`
+R.15a.3.p2.v98b1 | DISFact.entryFun | UVCancelVertexLeftFourVal.lean:64 | A weighted sum of matrix entries, as a linear functional
+R.15a.3.p2.v98b1 | DISFact.entryFun_apply | UVCancelVertexLeftFourVal.lean:69 | 
+R.15a.3.p2.v98b2 | DISFact.tgtSum | UVCancelVertexLeftFourVal.lean:74 | The weighted sum of the entries of `γ⁺/2` (target side of the pair projection)
+R.15a.3.p2.v98b2 | DISFact.traceFun | UVCancelVertexLeftFourVal.lean:79 | The projected form, as a linear functional
+R.15a.3.p2.v98b2 | DISFact.traceFun_apply | UVCancelVertexLeftFourVal.lean:85 | 
+R.15a.3.p2.v98e | DISFact.vertexLeftEntry | UVCancelVertexLeftFourVal.lean:100 | The linear functional that reads the numerator matrix of `b`
+R.15a.3.p2.v98f | DISFact.vertexLeftTrace | UVCancelVertexLeftFourVal.lean:110 | The linear functional that reads the numerator matrix of `T_{0} b`
+R.15a.3.p2.v98b | DISFact.vertexLeft_preIntegrandD_line_aux | UVCancelVertexLeftFourVal.lean:120 | [R.15a.3.p2.v98b] for any functional `φ` with these values
+R.15a.3.p2.v98b | DISFact.vertexLeft_preIntegrandD_line | UVCancelVertexLeftFourVal.lean:152 | The pre-integrand of `b` in the frame
+R.15a.3.p2.v98b | DISFact.vertexLeft_preIntegrandD_target_line_aux | UVCancelVertexLeftFourVal.lean:172 | [R.15a.3.p2.v98b] for any functional `φ` with these values
+R.15a.3.p2.v98b | DISFact.vertexLeft_preIntegrandD_target_line | UVCancelVertexLeftFourVal.lean:203 | The pre-integrand of `T_{0} b` in the frame , in the same form
+R.15a.3.p2.v98c | DISFact.vertexLeft_uvBarPoint_exact | UVCancelVertexLeftFourVal.lean:226 | V9.2, items 2 and 3 for the term `b` on `vertexLeft`
 R.15a.3.p3.h5zz38 | DISFact.GE.vertexLeftQ_cutLoop_eq_false_iff | UVCancelVertexLeftFree.lean:26 | (iii) The free loops of `vertexLeft`
 R.15a.3.p3.h5zz38 | DISFact.GE.vertexLeft_cutLoop_eq_false_iff | UVCancelVertexLeftFree.lean:38 | Wrapper (until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5zz38 | DISFact.GE.vertexLeftQ_freeUnique | UVCancelVertexLeftFree.lean:47 | (iii) `FreeLoop t` is a singleton on `vertexLeft` with the canonical coordinates
