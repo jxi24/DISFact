@@ -4199,6 +4199,21 @@ R.15a.3.p2.v179 | DISFact.CtGraphs.GraphInput.labellings | UVVertexSide.lean:33 
 R.15a.3.p2.v180 | DISFact.CtGraphs.vertexQ_qSource | UVVertexSide.lean:57 | The `q` sources of a vertex graph cancel
 R.15a.3.p2.v180 | DISFact.CtGraphs.vertexQ_gPower | UVVertexSide.lean:64 | The order of a vertex graph is two
 R.15a.3.p2.v181 | DISFact.CtGraphs.vertexLeftQ_labellings_value | UVVertexSide.lean:69 | [R.15a.3.p2.v179] on the Left graphs
+R.15a.3.p2.v182 | DISFact.CtGraphs.vertexRight_isRegion_target | UVVertexSideSum.lean:17 | `{0}` (the target alone) is a region of `vertexRight` ([RG.5], as [R.15a.3.p3...
+R.15a.3.p2.v182 | DISFact.CtGraphs.vertexRightQR₀ | UVVertexSideSum.lean:61 | The region `{0}` of `vertexRightQ a f`
+R.15a.3.p2.v182 | DISFact.CtGraphs.vertexRightQR₁ | UVVertexSideSum.lean:68 | The region `{0, 3}` of `vertexRightQ a f`
+R.15a.3.p2.v182 | DISFact.CtGraphs.vertexRightQ_regions | UVVertexSideSum.lean:72 | The regions of `vertexRightQ a f` are `{0, 3} < {0}` (as [R.15a.3.p3.h5zz58])
+R.15a.3.p2.v183 | DISFact.CtGraphs.vertexRightQ_labellings_value | UVVertexSideSum.lean:89 | [R.15a.3.p2.v179] on the Right graphs
+R.15a.3.p2.v184 | DISFact.CtGraphs.vtxResidue | UVVertexSideSum.lean:102 | The residue of one vertex graph
+R.15a.3.p2.v185 | DISFact.CtGraphs.VertexInput | UVVertexSideSum.lean:109 | The input on the vertex graph `repVtx f c`
+R.15a.3.p2.v185a | DISFact.CtGraphs.vtxFlow | UVVertexSideSum.lean:121 | The flow of `repVtx f c`
+R.15a.3.p2.v185b | DISFact.CtGraphs.VertexInput.value | UVVertexSideSum.lean:126 | The UV value of every labelling of `repVtx f c`
+R.15a.3.p2.v185c | DISFact.CtGraphs.card_repVtx | UVVertexSideSum.lean:138 | The number of labellings of `repVtx f c`
+R.15a.3.p2.v185d | DISFact.CtGraphs.vertex_const | UVVertexSideSum.lean:145 | The constants
+R.15a.3.p2.v185e | DISFact.CtGraphs.not_vertexClass_of_reps | UVVertexSideSum.lean:154 | The classes of [R.15a.3.p2.v17] in the numbering of [R.15a.3.p2.v28]
+R.15a.3.p2.v185 | DISFact.CtGraphs.vertexSide_of_input | UVVertexSideSum.lean:172 | V11
+R.15a.3.p2.v186 | DISFact.CtGraphs.VertexLeftTreeValue | UVVertexSideSum.lean:212 | The tree value on `vertexLeft` (V11, step 4; a hypothesis of [R.15a.3.p2.v187...
+R.15a.3.p2.v187 | DISFact.CtGraphs.vertexInput_vertexLeft | UVVertexSideSum.lean:223 | The input on `vertexLeft` in every labelling, from [R.15a.3.p2.v176] and the...
 R.15a.3.p2.v1 | DISFact.struckClass_relabel | VertexClass.lean:16 | `StruckClass` is invariant under relabelling [GE.E33ab]
 R.15a.3.p2.v2 | DISFact.struckClass_of_mem_labellings | VertexClass.lean:29 | `StruckClass` holds on a labelling class iff it holds on the representative
 R.15a.3.p2.v3 | DISFact.vertex_not_struckClass | VertexClass.lean:37 | The four vertex skeletons are not in the struck-line class

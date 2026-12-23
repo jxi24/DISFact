@@ -411,6 +411,7 @@ import DISFact.Assembly.UVCtCurrentPower
 import DISFact.Assembly.UVCtCurrentLimit
 import DISFact.Assembly.UVVertexInput
 import DISFact.Assembly.UVVertexSide
+import DISFact.Assembly.UVVertexSideSum
 import DISFact.Assembly.UVSkeleton
 import DISFact.Assembly.VertexClass
 import DISFact.Assembly.VertexClassRegroup
