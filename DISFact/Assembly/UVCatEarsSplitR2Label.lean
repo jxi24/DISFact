@@ -2,7 +2,7 @@ import DISFact.Assembly.UVCatEarsSplitR2Poly
 import DISFact.Assembly.UVCatEarsOrdinary
 
 /-!
-# [R.15a.3.E.h2y13o–s] Label pairing for the N1 chains (B67, N1c-poly step (ii), graph part)
+# [R.15a.3.E.h2y13o–u] Label pairing for the N1 chains (B67, N1c-poly step (ii), graph part)
 
 The N1 terms (labellings of `catEarsVertexLeftFG`, [R.15a.3.E.h2j1a]) have a four-quark target, so
 [GE.E26] evaluates them through the multi-chain form [GE.E24t]: each chain enters through
@@ -20,7 +20,9 @@ This file:
 * [R.15a.3.E.h2y13q–s] on `catEarsVertexLeftFG f g`, chains `[0, 8, 4, 11]` and `[2, 6]`: every
   nonzero word of the chain line has label counts `2·[a = 10, label ends] + [a = nH, metric]`;
   after `photonSubst` (and in the momenta mode) every label occurs `0` or `2` times, so
-  [R.15a.3.E.h2y13o] applies to both chains, every term `t`, every `H` with `extra = true`.
+  [R.15a.3.E.h2y13o] applies to both chains, every term `t`, every `H` with `extra = true`;
+* [R.15a.3.E.h2y13t] the same on `catEarsVertexRightFG f g`, chains `[2, 8, 6, 11]` and `[0, 4]`;
+* [R.15a.3.E.h2y13u] these are the open chains of the base terms.
 -/
 
 namespace DISFact
@@ -470,6 +472,221 @@ theorem n1L_chainMatMD_eq_poly_r2 (t : Term (catEarsVertexLeftFG f g)) (H : Hard
           (H.lsq : ℂ) • ∑ k ∈ Finset.range (N + 1), d ^ k • A true k :=
   chainMatMD_eq_poly_r2 t H hx η pm hs μT ρ fun s hs' h0 _ =>
     n1L_mdLine_paired f g t H η pm μT ρ hρ hs hhs s hs' h0
+
+/-! ### [R.15a.3.E.h2y13t] The N1 chains on `catEarsVertexRightFG` (as h2y13q–s; chains
+`[2, 8, 6, 11]` (gluon `10`, photon vertex `2`) and `[0, 4]` (photon vertex `1`)) -/
+
+/-- **[R.15a.3.E.h2y13t]** `catEarsVertexRightFG` has no target gluon line, its chain
+`[2, 8, 6, 11]` owns the inner gluon line `10` (`3`–`4`), the chain `[0, 4]` none. -/
+theorem n1R_gluonReps :
+    tgtGluonReps (Γ := catEarsVertexRightFG f g) = [] ∧
+      chainGluonReps (Γ := catEarsVertexRightFG f g) [2, 8, 6, 11] = [10] ∧
+      chainGluonReps (Γ := catEarsVertexRightFG f g) [0, 4] = [] := by
+  have e1 : ∀ f' : Fin nf, (FieldKind.antiquark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+    fun _ => rfl
+  have e2 : ∀ f' : Fin nf, (FieldKind.quark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+    fun _ => rfl
+  have e3 : ∀ f', (VertexKind.qqg f' == (VertexKind.target : VertexKind nf)) = false :=
+    fun _ => rfl
+  have e4 : ∀ f', (VertexKind.current f' == (VertexKind.target : VertexKind nf)) = false :=
+    fun _ => rfl
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp (config := {decide := true}) [tgtGluonReps, chainGluonReps, innerGluonReps, gluonReps,
+      List.finRange_succ, List.filter, e1, e2, e3, e4]
+
+/-- **[R.15a.3.E.h2y13t]** The vertex lines of the chain `[2, 8, 6, 11]` for the gluon choice
+`(10, (c₀, e₁, e₂))`: the right current `2` gives the photon atom, `qqg` vertex `3` the end `e₁`,
+`qqg` vertex `4` the end `e₂`; no counterterm lines. -/
+theorem n1R_vertexLines (t : Term (catEarsVertexRightFG f g)) (H : HardSplit _) (pm : PhotonMode)
+    (c₀ : ℂ) (e₁ e₂ : GEnd) :
+    (∃ c, vertexLineD t pm [((10 : Fin 14), (c₀, e₁, e₂))] (2 : Fin 5) ++
+        ctVertexLineD t H pm 6 = fsmul c (photonAtoms pm 14 (cvec t.kin.projectorP))) ∧
+      (∃ c, vertexLineD t pm [((10 : Fin 14), (c₀, e₁, e₂))] (3 : Fin 5) ++
+        ctVertexLineD t H pm 8 = fsmul c (e₁.atoms 10)) ∧
+      (∃ c, vertexLineD t pm [((10 : Fin 14), (c₀, e₁, e₂))] (4 : Fin 5) ++
+        ctVertexLineD t H pm 11 = fsmul c (e₂.atoms 10)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · cases pm <;> exact ⟨_, List.append_nil _⟩
+  · cases e₁ <;> exact ⟨_, List.append_nil _⟩
+  · cases e₂ <;> exact ⟨_, List.append_nil _⟩
+
+/-- **[R.15a.3.E.h2y13t]** The vertex line of the chain `[0, 4]` (left current `1`). -/
+theorem n1R_vertexLine2 (t : Term (catEarsVertexRightFG f g)) (H : HardSplit _) (pm : PhotonMode)
+    (ch : List (Fin 14 × (ℂ × GEnd × GEnd))) :
+    ∃ c, vertexLineD t pm ch (1 : Fin 5) ++ ctVertexLineD t H pm 4 =
+      fsmul c (photonAtoms pm 14 (cvec t.kin.projectorP)) := by
+  cases pm <;> exact ⟨_, List.append_nil _⟩
+
+/-- **[R.15a.3.E.h2y13t] Label counts on the N1 chain `[2, 8, 6, 11]`** (any term, any hard split):
+every nonzero word of the chain line for the gluon term `x` of line `10` has the label `10`
+`2·[ends .label]` times and the photon label `14` once in the metric mode. -/
+theorem n1R_chainLine_labelCount (t : Term (catEarsVertexRightFG f g)) (H : HardSplit _) (η : ℝ)
+    (pm : PhotonMode) (μT : Fin 14 → Fin 4) (x : ℂ × GEnd × GEnd)
+    (hx : x ∈ gluonTermsD t H η 10) :
+    ∀ s ∈ chainLineD t H η pm [2, 8, 6, 11]
+        ([((10 : Fin 14), x)] ++ (tgtGluonReps (Γ := catEarsVertexRightFG f g)).map
+          (tgtGluonEntry μT)),
+      s.1 ≠ 0 → ∀ a, labelCount a s.2 = (if a = 10 then 2 * x.2.1.labCount else 0) +
+        match pm with
+        | .metric => if a = 14 then 1 else 0
+        | .momenta => 0 := by
+  have hends := gluonTermsD_ends t H η 10 x hx
+  rw [(n1R_gluonReps f g).1]
+  obtain ⟨c₀, e₁, e₂⟩ := x
+  obtain ⟨⟨c1, h1⟩, ⟨c3, h3⟩, ⟨c4, h4⟩⟩ := n1R_vertexLines f g t H pm c₀ e₁ e₂
+  have he₁ : e₁ = .label ∨ ∃ ts, e₁ = .lin ts ∧ NoLab ts := by
+    rcases hends with ⟨h, -⟩ | ⟨ts, -, h, -, hts, -⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨ts, h, hts⟩
+  have he₂ : e₂ = .label ∨ ∃ ts, e₂ = .lin ts ∧ NoLab ts := by
+    rcases hends with ⟨-, h⟩ | ⟨-, us, -, h, -, hus⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨us, h, hus⟩
+  have hlc : e₂.labCount = e₁.labCount := by
+    rcases hends with ⟨ha, hb⟩ | ⟨ts, us, ha, hb, -, -⟩ <;> dsimp only at ha hb <;>
+      rw [ha, hb] <;> rfl
+  have hq := fun ho => labelCount_of_noLab (noLab_quarkLineD t H η ho)
+  have he : chainElemsD t H η pm [2, 8, 6, 11] ([((10 : Fin 14), (c₀, e₁, e₂))] ++ []) =
+      [quarkLineD t H η 11, vertexLineD t pm [((10 : Fin 14), (c₀, e₁, e₂))] (4 : Fin 5) ++
+        ctVertexLineD t H pm 11, quarkLineD t H η 6,
+        vertexLineD t pm [((10 : Fin 14), (c₀, e₁, e₂))] (2 : Fin 5) ++ ctVertexLineD t H pm 6,
+        quarkLineD t H η 8,
+        vertexLineD t pm [((10 : Fin 14), (c₀, e₁, e₂))] (3 : Fin 5) ++ ctVertexLineD t H pm 8,
+        quarkLineD t H η 2] := rfl
+  intro s hs hs0
+  simp only [List.map_nil] at hs
+  simp only [chainLineD, fsmul, List.mem_map] at hs
+  obtain ⟨u, hu, rfl⟩ := hs
+  rw [he, h1, h3, h4] at hu
+  simp only [List.foldr_cons, List.foldr_nil] at hu
+  have key := labelCount_fmul _ _ (hq 11) (labelCount_fmul _ _
+    (labelCount_endAtoms c4 e₂ he₂ 10) (labelCount_fmul _ _ (hq 6) (labelCount_fmul _ _
+      (labelCount_photonAtoms c1 pm 14 _) (labelCount_fmul _ _ (hq 8) (labelCount_fmul _ _
+        (labelCount_endAtoms c3 e₁ he₁ 10) (labelCount_fmul _ _ (hq 2)
+          (labelCount_of_noLab noLab_fone))))))) u hu (fun h => hs0 (by simp [h]))
+  intro a
+  rw [key a, hlc]
+  dsimp only
+  split_ifs <;> omega
+
+/-- **[R.15a.3.E.h2y13t] Label counts on the N1 chain `[0, 4]`**: the photon label `14` once in
+the metric mode, nothing else. -/
+theorem n1R_chainLine2_labelCount (t : Term (catEarsVertexRightFG f g)) (H : HardSplit _) (η : ℝ)
+    (pm : PhotonMode) (μT : Fin 14 → Fin 4) :
+    ∀ s ∈ chainLineD t H η pm [0, 4]
+        ([] ++ (tgtGluonReps (Γ := catEarsVertexRightFG f g)).map (tgtGluonEntry μT)),
+      s.1 ≠ 0 → ∀ a, labelCount a s.2 = (if a = 10 then 2 * 0 else 0) +
+        match pm with
+        | .metric => if a = 14 then 1 else 0
+        | .momenta => 0 := by
+  rw [(n1R_gluonReps f g).1]
+  obtain ⟨c2, h2⟩ := n1R_vertexLine2 f g t H pm []
+  have hq := fun ho => labelCount_of_noLab (noLab_quarkLineD t H η ho)
+  have he : chainElemsD t H η pm [0, 4] ([] ++ []) =
+      [quarkLineD t H η 4, vertexLineD t pm [] (1 : Fin 5) ++ ctVertexLineD t H pm 4,
+        quarkLineD t H η 0] := rfl
+  intro s hs hs0
+  simp only [List.map_nil] at hs
+  simp only [chainLineD, fsmul, List.mem_map] at hs
+  obtain ⟨u, hu, rfl⟩ := hs
+  rw [he, h2] at hu
+  simp only [List.foldr_cons, List.foldr_nil] at hu
+  have key := labelCount_fmul _ _ (hq 4) (labelCount_fmul _ _
+    (labelCount_photonAtoms c2 pm 14 _) (labelCount_fmul _ _ (hq 0)
+      (labelCount_of_noLab noLab_fone))) u hu (fun h => hs0 (by simp [h]))
+  intro a
+  rw [key a]
+  split_ifs <;> simp
+
+/-- **[R.15a.3.E.h2y13t] Label pairing on the N1 chains** (the hypothesis of
+[R.15a.3.E.h2y13o]): on `catEarsVertexRightFG f g`, for both chains `[2, 8, 6, 11]` and `[0, 4]`,
+any term, any hard split, and the photon index fixed (`ρ = some r`, the metric part of [GE.E24t]
+when the photon joins two chains) or the momenta mode, every nonzero word of the flat line of
+[GE.E24q] has labels occurring exactly `0` or `2` times. -/
+theorem n1R_mdLine_paired (t : Term (catEarsVertexRightFG f g)) (H : HardSplit _) (η : ℝ)
+    (pm : PhotonMode) (μT : Fin 14 → Fin 4) (ρ : Option (Fin 4))
+    (hρ : pm = .momenta ∨ ρ.isSome = true) (hs : List (Fin 14))
+    (hhs : hs = [2, 8, 6, 11] ∨ hs = [0, 4]) :
+    ∀ s ∈ ((chainGluonReps (Γ := catEarsVertexRightFG f g) hs).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap
+        (mdLine t H η pm hs μT ρ),
+      s.1 ≠ 0 → ∃ ℓs : List ℕ, ℓs.Nodup ∧
+        ∀ k, labelCount k s.2 = if k ∈ ℓs then 2 else 0 := by
+  have hn : (catEarsVertexRightFG f g).g.nH = 14 := rfl
+  intro s hs' hs0
+  rw [List.mem_flatMap] at hs'
+  obtain ⟨ch, hch, hs'⟩ := hs'
+  -- the chain line's counts: `10` twice or never, `14` once in the metric mode
+  have hc : ∃ l ≤ 1, ∀ u ∈ chainLineD t H η pm hs
+      (ch ++ (tgtGluonReps (Γ := catEarsVertexRightFG f g)).map (tgtGluonEntry μT)),
+      u.1 ≠ 0 → ∀ a, labelCount a u.2 = (if a = 10 then 2 * l else 0) +
+        match pm with
+        | .metric => if a = 14 then 1 else 0
+        | .momenta => 0 := by
+    rcases hhs with rfl | rfl
+    · rw [(n1R_gluonReps f g).2.1] at hch
+      simp only [List.map_cons, List.map_nil] at hch
+      obtain ⟨x, hx, rfl⟩ := mem_sections_singleton_map _ _ _ hch
+      exact ⟨_, GEnd.labCount_le_one _, n1R_chainLine_labelCount f g t H η pm μT x hx⟩
+    · rw [(n1R_gluonReps f g).2.2] at hch
+      obtain rfl : ch = [] := by simpa using hch
+      exact ⟨0, zero_le_one, n1R_chainLine2_labelCount f g t H η pm μT⟩
+  obtain ⟨l, hl, hc⟩ := hc
+  rcases ρ with _ | r
+  · have hpm : pm = .momenta := by simpa using hρ
+    subst hpm
+    exact paired_of_count 10 l hl fun a => by simpa using hc s hs' hs0 a
+  · obtain ⟨u, hu, hsu, hsc⟩ := labelCount_photonSubst _ r _ s hs'
+    refine paired_of_count 10 l hl fun a => ?_
+    rw [hsc a, hc u hu (hsu ▸ hs0) a, hn]
+    cases pm <;> dsimp only <;> split_ifs <;> omega
+
+/-- **[R.15a.3.E.h2y13t] The N1 chain matrices are polynomial in `d` off `d = 4`**
+([R.15a.3.E.h2y13o] with [R.15a.3.E.h2y13s] `n1R_mdLine_paired`): on `catEarsVertexRightFG f g`,
+both chains, every term, every hard split in the scheme `r = 2` (any `dir`), the momenta part and
+the photon-joins-two-chains metric part of [GE.E24t]. -/
+theorem n1R_chainMatMD_eq_poly_r2 (t : Term (catEarsVertexRightFG f g)) (H : HardSplit _)
+    (hx : H.extra = true) (η : ℝ) (pm : PhotonMode) (μT : Fin 14 → Fin 4) (ρ : Option (Fin 4))
+    (hρ : pm = .momenta ∨ ρ.isSome = true) (hs : List (Fin 14))
+    (hhs : hs = [2, 8, 6, 11] ∨ hs = [0, 4]) :
+    ∃ (N : ℕ) (A : Bool → ℕ → Matrix (Fin 4) (Fin 4) ℂ), ∀ d : ℂ, d ≠ 4 →
+      chainMatMD t H η d pm hs μT ρ =
+        ∑ k ∈ Finset.range (N + 1), d ^ k • A false k +
+          (H.lsq : ℂ) • ∑ k ∈ Finset.range (N + 1), d ^ k • A true k :=
+  chainMatMD_eq_poly_r2 t H hx η pm hs μT ρ fun s hs' h0 _ =>
+    n1R_mdLine_paired f g t H η pm μT ρ hρ hs hhs s hs' h0
+
+/-! ### [R.15a.3.E.h2y13u] The open chains of the N1 base terms -/
+
+/-- **[R.15a.3.E.h2y13u]** The open chains [GE.E24n] of a base term on `catEarsVertexLeftFG` are
+`[0, 8, 4, 11]`, `[2, 6]`: the chains of [R.15a.3.E.h2y13s]/[R.15a.3.E.h2y13t]. -/
+theorem n1L_openChains (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (catEarsVertexLeftFG f g)) :
+    openChains (Term.base k R) = some [[0, 8, 4, 11], [2, 6]] := by
+  have e1 : ∀ f' : Fin nf, (FieldKind.antiquark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+    fun _ => rfl
+  have e2 : ∀ f' : Fin nf, (FieldKind.quark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+    fun _ => rfl
+  have e3 : ∀ f', (VertexKind.qqg f' == (VertexKind.target : VertexKind nf)) = false := fun _ => rfl
+  have e4 : ∀ f', (VertexKind.current f' == (VertexKind.target : VertexKind nf)) = false :=
+    fun _ => rfl
+  simp (config := {decide := true}) [openChains, Term.base, hList, walkQuark, nextQuark,
+      findField, innerGluonReps, gluonReps, List.finRange_succ, List.filter, hk, e1, e2, e3, e4]
+
+/-- **[R.15a.3.E.h2y13u]** The open chains [GE.E24n] of a base term on `catEarsVertexRightFG` are
+`[0, 4]`, `[2, 8, 6, 11]`: the chains of [R.15a.3.E.h2y13s]/[R.15a.3.E.h2y13t]. -/
+theorem n1R_openChains (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (catEarsVertexRightFG f g)) :
+    openChains (Term.base k R) = some [[0, 4], [2, 8, 6, 11]] := by
+  have e1 : ∀ f' : Fin nf, (FieldKind.antiquark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+    fun _ => rfl
+  have e2 : ∀ f' : Fin nf, (FieldKind.quark f' == (FieldKind.gluon : FieldKind nf)) = false :=
+    fun _ => rfl
+  have e3 : ∀ f', (VertexKind.qqg f' == (VertexKind.target : VertexKind nf)) = false := fun _ => rfl
+  have e4 : ∀ f', (VertexKind.current f' == (VertexKind.target : VertexKind nf)) = false :=
+    fun _ => rfl
+  simp (config := {decide := true}) [openChains, Term.base, hList, walkQuark, nextQuark,
+      findField, innerGluonReps, gluonReps, List.finRange_succ, List.filter, hk, e1, e2, e3, e4]
 
 end N1
 
