@@ -17,6 +17,8 @@ variable {nf : ℕ}
 noncomputable def wardConst (anti : Bool) : ℂ :=
   1 / ((Nat.factorial 4 : ℂ) * (Nat.factorial 10 : ℂ)) * (4 * Real.pi) * if anti then -1 else 1
 
+attribute [irreducible] wardConst
+
 /-- **[P4.h8.w.h44]** Wilson propagator and coupling ([P4.h8.h14]). -/
 theorem eikonalProp_mul_coupling (left : Bool) (s η : ℝ) :
     Model.SM.eikonalProp left (-s) η *
@@ -59,13 +61,6 @@ theorem wilsonChainMat_eq {Γ : CutGraph nf} (H : HardSplit Γ) (d : ℂ) (left 
   rw [hl, flatMatD_vec, mul_smul]
   rfl
 
-/-- **[P4.h8.w.h46]** The Wilson graph has no closed loop. -/
-theorem closedFermionLoops_wilson_zero (f : Fin nf) (left anti : Bool) :
-    closedFermionLoops (Γ := orderOneWilsonGraph f left anti) = 0 := by
-  cases left <;> cases anti <;>
-    simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
-      List.finRange_succ, Canon.isCut, FieldKind.dual]
-
 set_option maxHeartbeats 1000000 in
 /-- **[P4.h8.w.h47]** Pre-integrand of the Wilson graph at total momentum `K` and gluon momentum
 `g`. -/
@@ -77,59 +72,64 @@ theorem preIntegrandD_wilson_eq (f : Fin nf) (left anti : Bool) (k : Kin nf) {ξ
         wardSum k.T f left anti (L (wilK f left anti 0)) (L (wilK f left anti 1))) := by
   have h := pdfPreIntegrandD_wilson_relabel_eq (σV := Equiv.refl _) (σH := Equiv.refl _)
     f left anti k hk (wilsonRouting f left anti) L η d
-  rw [closedFermionLoops_wilson_relabel f left anti, closedFermionLoops_wilson_zero] at h
+  rw [closedFermionLoops_wilson_relabel f left anti] at h
   have hnp : (lineMomentum (wilsonRouting f left anti) k.q (wilsonPropEnd left) L).plus =
       -(L (wilK f left anti 1)).plus := by
     rw [lineMomentum_wilsonRouting]
     cases left <;> simp [wilsonPropEnd, wilsonCoeff, lcComb]
   obtain ⟨c0, c1, c2⟩ := lcComb_target left (L (wilK f left anti 0)) (L (wilK f left anti 1)) k.q
-  have hs := sum_wilson f left anti (Term.base k (wilsonRouting f left anti))
-    (Term.base k (wilsonRouting f left anti)) rfl L (K := L (wilK f left anti 0)) (g := L (wilK f left anti 1))
-    (((lineMomentum_wilsonRouting f left anti k.q 0 L).trans (by cases left <;> rfl)).trans c0)
-    ((congrArg lcNeg ((lineMomentum_wilsonRouting f left anti k.q 1 L).trans
-      (by cases left <;> rfl))).trans c1)
-    (by
-      have e : (Term.base k (wilsonRouting f left anti)).vertexMom (2 : Fin 10) L =
-          lcComb 0 (if left then 1 else -1) 0 (L (wilK f left anti 0)) (L (wilK f left anti 1)) k.q :=
-        (lineMomentum_wilsonRouting f left anti k.q 2 L).trans (by cases left <;> rfl)
-      rw [e]; exact c2)
-    (wardProj anti)
-  refine h.trans ?_
-  have hP := eikonalProp_mul_coupling left (L (wilK f left anti 1)).plus η
-  have hsum : ∀ (S : Finset (Assign (orderOneWilsonGraph f left anti)))
-      (F G : Assign (orderOneWilsonGraph f left anti) → ℂ) (c : ℂ), (∀ σ, F σ = c * G σ) →
-      ∑ σ ∈ S, F σ = c * ∑ σ ∈ S, G σ := fun S F G c hFG => by
-    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun σ _ => hFG σ
-  have hrw := hsum (Finset.univ.filter
-      (fun σ : Assign (orderOneWilsonGraph f left anti) => tgtSpinOnly σ))
-    (fun σ => colorFactorD (Term.base k (wilsonRouting f left anti)) σ *
-      targetFactor (Term.base k (wilsonRouting f left anti)) σ L (0 : Fin 4) *
-      wilsonChainMat (Γ := orderOneWilsonGraph f left anti) ⟨0, L, 0, true⟩ d left
-        (spin4 ((orderOneWilsonGraph f left anti).g.field (2 : Fin 10)) (σ (2 : Fin 10)).1)
-        (fmul (matLine 1) (fmul fone (matLine 1))) (fmul (matLine 1) (fmul fone (matLine 1)))
-        (spin4 ((orderOneWilsonGraph f left anti).g.field
-          ((orderOneWilsonGraph f left anti).g.pair (wilsonChainEnds anti).2))
-          (σ ((orderOneWilsonGraph f left anti).g.pair (wilsonChainEnds anti).2)).1)
-        (spin4 ((orderOneWilsonGraph f left anti).g.field (wilsonChainEnds anti).1)
-          (σ (wilsonChainEnds anti).1).1)) _
-    (Chain.sideConj left (Complex.I * ((4 * Real.pi : ℝ) : ℂ))) (fun σ => by
-      rw [wilsonChainMat_eq]
-      have : ∀ (c t s g m : ℂ), c * t * (s * g * m) = s * (c * t * (g * m)) := fun c t s g m => by
-        ring
-      simp only [Matrix.smul_apply, smul_eq_mul]
-      exact this _ _ _ _ _)
-  refine (congrArg₂ (· * ·) (congrArg (_ * ·) (congrArg
-    (fun z => Model.SM.eikonalProp left z η) hnp)) (hrw.trans (congrArg (_ * ·)
-      (Eq.trans (Finset.sum_congr rfl fun σ _ => congrArg (_ * ·) ?_) hs)))).trans ?_
-  · cases anti
-    · simp only [wardProj, Bool.false_eq_true, ite_false, Matrix.smul_apply, smul_eq_mul]; rfl
-    · simp only [wardProj, ite_true, Matrix.smul_apply, smul_eq_mul]; rfl
-  · rw [pow_zero, mul_one]
-    unfold wardConst wardSum
-    linear_combination (1 / ((Nat.factorial 4 : ℂ) * (Nat.factorial 10 : ℂ)) *
-      ((if anti then -1 else 1) * ∑ x : WardIdx, wardColor anti x *
-        wardAmp k.T f left anti (L (wilK f left anti 0)) (L (wilK f left anti 1)) x *
-          wardProj anti x.2.1 x.2.2.1 x.2.2.2)) * hP
+  set t := Term.base k (wilsonRouting f left anti) with ht
+  have hv : ∀ e : Fin 10, t.vertexMom e L = lcComb (wilsonCoeff left e 0) (wilsonCoeff left e 1) 0
+      (L (wilK f left anti 0)) (L (wilK f left anti 1)) k.q := by
+    intro e
+    simp only [ht, Term.vertexMom, Term.base, MomSub.id_apply]
+    exact lineMomentum_wilsonRouting f left anti k.q e L
+  have v0 : t.vertexMom (0 : Fin 10) L = if left then
+      lcSub (L (wilK f left anti 0)) (L (wilK f left anti 1)) else L (wilK f left anti 0) :=
+    (hv 0).trans (Eq.trans (by cases left <;> rfl) c0)
+  have v1 : lcNeg (t.vertexMom (1 : Fin 10) L) = if left then L (wilK f left anti 0) else
+      lcSub (L (wilK f left anti 0)) (L (wilK f left anti 1)) :=
+    (congrArg lcNeg (hv 1)).trans (Eq.trans (by cases left <;> rfl) c1)
+  have v2 : (if left then t.vertexMom (2 : Fin 10) L else lcNeg (t.vertexMom (2 : Fin 10) L)) =
+      L (wilK f left anti 1) := by
+    rw [hv 2]
+    exact Eq.trans (by cases left <;> rfl) c2
+  have hs := (sum_wilson f left anti t t rfl L v0 v1 v2 (wardProj anti)).trans
+    (congrArg ((if anti then (-1 : ℂ) else 1) * ·) (wardSum_eq k.T f left anti
+      (L (wilK f left anti 0)) (L (wilK f left anti 1))).1.symm)
+  have key : ∀ (c t s g : ℂ) (M : Matrix (Fin 4) (Fin 4) ℂ) (a b : Fin 4),
+      c * t * (((s * g) • M) a b) = s * (c * t * (g * M a b)) := fun c t s g M a b => by
+    rw [Matrix.smul_apply, smul_eq_mul]; ring
+  have hterm : ∀ σ : Assign (orderOneWilsonGraph f left anti),
+      colorFactorD t σ * targetFactor t σ L (0 : Fin 4) *
+        wilsonChainMat (Γ := orderOneWilsonGraph f left anti) ⟨0, L, 0, true⟩ d left
+          (spin4 ((orderOneWilsonGraph f left anti).g.field (2 : Fin 10)) (σ (2 : Fin 10)).1)
+          (fmul (matLine 1) (fmul fone (matLine 1))) (fmul (matLine 1) (fmul fone (matLine 1)))
+          (spin4 ((orderOneWilsonGraph f left anti).g.field
+            ((orderOneWilsonGraph f left anti).g.pair (wilsonChainEnds anti).2))
+            (σ ((orderOneWilsonGraph f left anti).g.pair (wilsonChainEnds anti).2)).1)
+          (spin4 ((orderOneWilsonGraph f left anti).g.field (wilsonChainEnds anti).1)
+            (σ (wilsonChainEnds anti).1).1) =
+      Chain.sideConj left (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) *
+        (colorFactorD t σ * targetFactor t σ L (0 : Fin 4) * wardProj anti
+          (spin4 ((orderOneWilsonGraph f left anti).g.field (0 : Fin 10)) (σ (0 : Fin 10)).1)
+          (spin4 ((orderOneWilsonGraph f left anti).g.field (1 : Fin 10)) (σ (1 : Fin 10)).1)
+          (spin4 ((orderOneWilsonGraph f left anti).g.field (2 : Fin 10)) (σ (2 : Fin 10)).1)) := by
+    intro σ
+    rw [wilsonChainMat_eq]
+    cases anti <;> exact key _ _ _ _ _ _ _
+  have hS := (Finset.sum_congr rfl fun σ (_ : σ ∈ Finset.univ.filter
+      (fun σ : Assign (orderOneWilsonGraph f left anti) => tgtSpinOnly σ)) => hterm σ).trans
+    ((Finset.mul_sum _ _ _).symm.trans (congrArg
+      (Chain.sideConj left (Complex.I * ((4 * Real.pi : ℝ) : ℂ)) * ·) hs))
+  refine h.trans ((congrArg₂ (fun z S : ℂ => 1 / ((Nat.factorial 4 : ℂ) * (Nat.factorial 10 : ℂ)) *
+    (-1 : ℂ) ^ 0 * z * S) (congrArg (fun z : ℝ => Model.SM.eikonalProp left z η) hnp) hS).trans ?_)
+  unfold wardConst
+  rw [pow_zero, mul_one]
+  generalize 1 / ((Nat.factorial 4 : ℂ) * (Nat.factorial 10 : ℂ)) = c0
+  linear_combination (c0 * ((if anti then (-1 : ℂ) else 1) * wardSum k.T f left anti
+    (L (wilK f left anti 0)) (L (wilK f left anti 1)))) *
+      eikonalProp_mul_coupling left (L (wilK f left anti 1)).plus η
 
 /-- **[P4.h8.w.h47a]** Integral over two loops with the first plus component pinned, for an integrand
 that depends on the full loop momenta. -/
@@ -178,15 +178,20 @@ theorem integral_wilson_eq (f : Fin nf) (left anti : Bool) (k : Kin nf) {ξ : �
     (wardKernel left η q.2 * wardSlice k.T f left anti A q.1 q.2)
   obtain ⟨a, α, ha, hα, hreg⟩ := exists_poleRegular_wardSlice k.T hT f left anti
     (mul_pos hξ hP) (by nlinarith : ξ * k.T.Pplus < k.T.Pplus)
+  have hi := hreg.1
+  rw [Function.uncurry_def] at hi
   have hint : Integrable (G (ξ * k.T.Pplus)) :=
-    (integrable_mul_wardKernel hreg.1 left hη).const_mul _
+    (integrable_mul_wardKernel hi left hη).const_mul (wardConst anti)
   have h3 := integral_pinned_loops hL
     (fun i => M (pinPlus (Term.base k (wilsonRouting f left anti)) i)) (congrArg M p1)
     (congrArg M p2) (fun L => preIntegrandD (Term.base k (wilsonRouting f left anti))
       ⟨0, L, 0, true⟩ η (4 - 2 * ε)) G
     (fun K g L hK hg => by
       subst hK; subst hg
-      exact preIntegrandD_wilson_eq f left anti k hk L η _) hint
+      refine (preIntegrandD_wilson_eq f left anti k hk L η _).trans ?_
+      dsimp only [G]
+      rw [(wardSum_eq k.T f left anti _ _).2]
+      rfl) hint
   have hpow : 4 * (orderOneWilsonGraph f left anti).g.loops = 8 := by rw [hL]
   rw [hpow, mul_assoc]
   exact congrArg (_ * ·) (h3.trans (integral_const_mul _ _))

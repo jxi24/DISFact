@@ -62,8 +62,9 @@ theorem evalD_adjacent_eq_pole {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
     (uvSubsOf_eq_nil_of_spans hfix hsp0) A (0 : Fin 10) (1 : Fin 10) h10 h20
     (onShellInsertion_adjacent f left anti _ _) ε).trans ?_
   have hct : ctCoeff (Term.base (disKin th ct T i x Q μ) R0) ε = 1 := by
-    refine (Fin.prod_univ_four _).trans ?_
-    simp [VertexKind.ctOrder]
+    have h : ∀ v : Fin 4, ((orderOneAdjacentGraph f left anti).g.kind v).ctOrder = none := by
+      intro v; fin_cases v <;> rfl
+    exact Finset.prod_eq_one fun v _ => by rw [show (Γ.g.kind v).ctOrder = none from h v]
   have hord : ctOrderSum (Γ := orderOneAdjacentGraph f left anti) = 0 := by
     refine (Fin.sum_univ_four _).trans ?_
     simp [VertexKind.ctOrder]
@@ -72,14 +73,13 @@ theorem evalD_adjacent_eq_pole {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
     rw [hord, orderOneAdjacentGraph_gPower]
   rw [hct, one_mul]
   refine congrArg₂ (· * ·) (congrArg (FR.couplingFactor μ ε) hgp) ?_
+  have hq10 : ∀ h : Fin 10, (![0, 0, 0, 1, 1, 2, 2, 3, 3, 3] : Fin 10 → Fin 4) h = 0 →
+      adjQ h = 0 := by decide
   have hint : ∀ η : ℝ, 0 < η → _ := fun η hη =>
     (integral_termEvalDAt_adjTerm₀_routing f left anti k hk hqm R0 (adjRouting f left anti)
       (fun h hh => routing_qAvoids_regionUnion hD hg R0 hR0 h
         ((CutGraph.mem_regionUnion _).mpr ⟨⟨A, hA⟩, Finset.mem_singleton.2 hh⟩))
-      (fun h hh => by
-        have : (![0, 0, 0, 1, 1, 2, 2, 3, 3, 3] : Fin 10 → Fin 4) h = 0 := hh
-        change adjQ h = 0
-        revert this; revert h; decide) η ε).trans
+      (fun h hh => hq10 h hh) η ε).trans
       (integral_adjacent_eq f left anti k hk hT (by simp [k, disKin, Kin.q, photonMom]) hqm
         (by rw [hfq]) hA0 hAP hη ε)
   have hborn : (Real.pi : ℂ) / (factorKin k).q.minus * (1 / (4 * Real.pi : ℂ) *
@@ -136,8 +136,9 @@ theorem pdfGraphValue_wilson_eq_pole {th : QCDTheory} (D : DimReg) (ct : Counter
   refine (pdfGraphValue_of_spans D ct T a hP hR0 (targetSpans_wilson f left anti R0) hOn x μ
     ε).trans ?_
   have hct : ctCoeff (Term.base k R0) ε = 1 := by
-    refine (Fin.prod_univ_four _).trans ?_
-    simp [Term.base, VertexKind.ctOrder]
+    have h : ∀ v : Fin 4, ((orderOneWilsonGraph f left anti).g.kind v).ctOrder = none := by
+      intro v; fin_cases v <;> rfl
+    exact Finset.prod_eq_one fun v _ => by rw [show (Γ.g.kind v).ctOrder = none from h v]
   have hord : ctOrderSum (Γ := orderOneWilsonGraph f left anti) = 0 := by
     refine (Fin.sum_univ_four _).trans ?_
     simp [VertexKind.ctOrder]

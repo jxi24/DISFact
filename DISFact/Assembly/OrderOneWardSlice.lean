@@ -87,6 +87,15 @@ theorem exists_poleRegular_wardSlice (T : TargetSubgraph nf) (hT : T.CollinearSc
         rw [mul_right_comm]
         rfl
 
+/-- **[P4.h8.w.h40a]** Unfolded forms of [P4.h8.w.d23] and [P4.h8.w.d24]. -/
+theorem wardSum_eq (T : TargetSubgraph nf) (f : Fin nf) (left anti : Bool) (K g : LC) :
+    wardSum T f left anti K g = ∑ x : WardIdx, wardColor anti x * wardAmp T f left anti K g x *
+        wardProj anti x.2.1 x.2.2.1 x.2.2.2 ∧
+      wardSlice T f left anti K.plus ((K.minus, K.perp), (g.minus, g.perp)) g.plus =
+        wardSum T f left anti K g := ⟨rfl, rfl⟩
+
+attribute [irreducible] wardSum wardSlice
+
 /-! ### Routings by `K` and `g` -/
 
 /-- **[P4.h8.w.d25]** Loop coefficients of the cut-adjacent graph for loop momenta `K`, `g`. -/
