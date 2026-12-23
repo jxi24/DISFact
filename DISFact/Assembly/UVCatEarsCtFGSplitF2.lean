@@ -134,8 +134,8 @@ theorem preIntegrandD_eq_sum_targetFactor_of_tgtAdj {Γ : CutGraph nf} (k : Kin 
 `hardPlus`, the full loop momenta at `(ℓ, m)` are `(ℓ⁺, m, ℓ_T)`. -/
 theorem hardMap_fst_of_nil {Γ : CutGraph nf} (t : Term Γ) (hc : cutReps (Γ := Γ) = [])
     (ht : t.hardPlus = none) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) :
-    (hardMap t 0 0 ℓ m).1 = fun j => ⟨(ℓ j).1, m ⟨j, by simp [cutLoop, solveLoops, hc]⟩, (ℓ j).2⟩ := by
-  have hcl : ∀ j, cutLoop t j = false := fun j => by simp [cutLoop, solveLoops, hc]
+    (hardMap t 0 0 ℓ m).1 = fun j => ⟨(ℓ j).1, m ⟨j, by simp [cutLoop, solveLoops_of_noCut _ hc]⟩, (ℓ j).2⟩ := by
+  have hcl : ∀ j, cutLoop t j = false := fun j => by simp [cutLoop, solveLoops_of_noCut _ hc]
   rw [hardMap_of_none t ht]
   funext j
   simp [assembleD, hcl]
@@ -167,7 +167,7 @@ theorem termEvalDAt_base_of_nil {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRou
     (ℓ : LoopMomenta Γ) (ε : ℂ) :
     termEvalDAt (Term.base k R) false 0 0 ℓ 0 ε = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
       ∫ m : FreeLoop (Term.base k R) → ℝ, preIntegrandD (Term.base k R)
-        ⟨0, fun j => ⟨(ℓ j).1, m ⟨j, by simp [cutLoop, solveLoops, hc]⟩, (ℓ j).2⟩, 0, true⟩ 0
+        ⟨0, fun j => ⟨(ℓ j).1, m ⟨j, by simp [cutLoop, solveLoops_of_noCut _ hc]⟩, (ℓ j).2⟩, 0, true⟩ 0
           (4 - 2 * ε) := by
   rw [termEvalDAt_of_virtFree _ false 0 0 ℓ 0 ε hv, cutJac_orderOneWilson _ _ hc]
   simp only [Bool.false_eq_true, ↓reduceIte, mul_one, Complex.ofReal_one]
@@ -251,10 +251,10 @@ theorem integrable_preIntegrandD_catEarsCtCurrentLeftFG (f g : Fin nf)
     (hT : k.T.CollinearScaling) (hx0 : 0 < k.x) (hx1 : k.x < 1) :
     Integrable (fun z : LoopMomenta ((catEarsCtCurrentLeftFG f g).relabel σV σH) ×
       (FreeLoop (Term.base k R) → ℝ) => preIntegrandD (Term.base k R)
-        ⟨0, fun j => ⟨(z.1 j).1, z.2 ⟨j, by simp [cutLoop, solveLoops, hc]⟩, (z.1 j).2⟩, 0, true⟩ 0 4)
+        ⟨0, fun j => ⟨(z.1 j).1, z.2 ⟨j, by simp [cutLoop, solveLoops_of_noCut _ hc]⟩, (z.1 j).2⟩, 0, true⟩ 0 4)
       ((volume : Measure (LoopMomenta ((catEarsCtCurrentLeftFG f g).relabel σV σH))).prod volume) := by
   have hfree : ∀ j, cutLoop (Term.base k R) j = false := fun j => by
-    simp [cutLoop, solveLoops, hc]
+    simp [cutLoop, solveLoops_of_noCut _ hc]
   have hL : (catEarsCtCurrentLeftFG f g).g.loops = 2 := by simp [FGraph.loops]
   obtain ⟨hg, hvT, hR⟩ := catEarsCtCurrentLeftFG_ctInputs f g k hk
   have hch := openChains_catEarsCtCurrentLeftFG f g k hk R.unrelabel
@@ -386,10 +386,10 @@ theorem integrable_preIntegrandD_catEarsCtCurrentRightFG (f g : Fin nf)
     (hT : k.T.CollinearScaling) (hx0 : 0 < k.x) (hx1 : k.x < 1) :
     Integrable (fun z : LoopMomenta ((catEarsCtCurrentRightFG f g).relabel σV σH) ×
       (FreeLoop (Term.base k R) → ℝ) => preIntegrandD (Term.base k R)
-        ⟨0, fun j => ⟨(z.1 j).1, z.2 ⟨j, by simp [cutLoop, solveLoops, hc]⟩, (z.1 j).2⟩, 0, true⟩ 0 4)
+        ⟨0, fun j => ⟨(z.1 j).1, z.2 ⟨j, by simp [cutLoop, solveLoops_of_noCut _ hc]⟩, (z.1 j).2⟩, 0, true⟩ 0 4)
       ((volume : Measure (LoopMomenta ((catEarsCtCurrentRightFG f g).relabel σV σH))).prod volume) := by
   have hfree : ∀ j, cutLoop (Term.base k R) j = false := fun j => by
-    simp [cutLoop, solveLoops, hc]
+    simp [cutLoop, solveLoops_of_noCut _ hc]
   have hL : (catEarsCtCurrentRightFG f g).g.loops = 2 := by simp [FGraph.loops]
   obtain ⟨hg, hvT, hR⟩ := catEarsCtCurrentRightFG_ctInputs f g k hk
   have hch := openChains_catEarsCtCurrentRightFG f g k hk R.unrelabel

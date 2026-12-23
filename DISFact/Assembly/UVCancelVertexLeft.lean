@@ -198,7 +198,13 @@ theorem cutFrame_congr (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
   have hSt : GE.solveStep t₂ = GE.solveStep t₁ := by
     funext a b h; simp only [GE.solveStep, hC, hr]
   have hS : GE.solveLoops t₂ = GE.solveLoops t₁ := by
-    simp only [GE.solveLoops, hC, hSt]
+    have hG : GE.solveLoopsGreedy t₂ = GE.solveLoopsGreedy t₁ := by
+      simp only [GE.solveLoopsGreedy, hC, hSt]
+    have hMat : GE.solveMat t₂ = GE.solveMat t₁ := by
+      funext l i i'; simp only [GE.solveMat, hr]
+    have hCd : GE.solveCands t₂ = GE.solveCands t₁ := by
+      simp only [GE.solveCands, hr]
+    simp only [GE.solveLoops, hG, hMat, hCd]
   have hM : GE.cutMat t₂ = GE.cutMat t₁ := by
     funext a b; simp only [GE.cutMat, hS, hr]
   have hH : GE.hardCut t₂ = GE.hardCut t₁ := by

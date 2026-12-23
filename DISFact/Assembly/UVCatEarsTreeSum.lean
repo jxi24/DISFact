@@ -167,7 +167,7 @@ theorem integrable_preIntegrandD_catEarsFGCut1 (f g : Fin nf) (k : Kin nf) (hk :
   let R' := routingTreeToCL f g R
   have h := integrable_preIntegrandD_catEarsCtCurrentLeftFG f g (Equiv.refl _) (Equiv.refl _) k hk R'
     hc hT hx0 hx1
-  have hcl : ∀ j, cutLoop (Term.base k R') j = false := fun j => by simp [cutLoop, solveLoops, hc]
+  have hcl : ∀ j, cutLoop (Term.base k R') j = false := fun j => by simp [cutLoop, solveLoops_of_noCut _ hc]
   let e : FreeLoop (Term.base k R') ≃ Fin (catEarsCtCurrentLeftFG f g).g.loops :=
     Equiv.subtypeUnivEquiv hcl
   have hmp := (volume_preserving_arrowCongr' e (MeasurableEquiv.refl ℝ)

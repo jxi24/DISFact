@@ -50,6 +50,8 @@ import DISFact.Graphs.PartonicPDFScaleless
 import DISFact.Graphs.PartonicAgreement
 import DISFact.Graphs.Splitting
 import DISFact.Graphs.GraphExpr
+import DISFact.Graphs.QuarkFirst
+import DISFact.Graphs.SolveLoops
 import DISFact.Graphs.HardLoopValue
 import DISFact.Graphs.LegSymmetry
 import DISFact.Graphs.LowOrderTree

@@ -152,7 +152,7 @@ theorem n1L_ae_aestronglyMeasurable_mcdCoeff (f g : Fin nf)
     intro h _
     fin_cases h <;> simp [Canon.isCut]
   have hc : ∀ i, cutLoop (Term.base k R) i = false := fun i => by
-    simp [cutLoop, solveLoops, cutReps_relabel_nil _ σV σH hcr]
+    simp [cutLoop, solveLoops_of_noCut _ (cutReps_relabel_nil _ σV σH hcr)]
   have hv₀ : ∀ w, ((catEarsVertexLeftFG f g).relabel σV σH).g.kind w = .target → w = σV 0 :=
     fun w hw => by
       have h := ((n1L_facts f g).1 (σV.symm w)).1 hw
@@ -209,7 +209,7 @@ theorem n1R_ae_aestronglyMeasurable_mcdCoeff (f g : Fin nf)
     intro h _
     fin_cases h <;> simp [Canon.isCut]
   have hc : ∀ i, cutLoop (Term.base k R) i = false := fun i => by
-    simp [cutLoop, solveLoops, cutReps_relabel_nil _ σV σH hcr]
+    simp [cutLoop, solveLoops_of_noCut _ (cutReps_relabel_nil _ σV σH hcr)]
   have hv₀ : ∀ w, ((catEarsVertexRightFG f g).relabel σV σH).g.kind w = .target → w = σV 0 :=
     fun w hw => by
       have h := ((n1R_facts f g).1 (σV.symm w)).1 hw

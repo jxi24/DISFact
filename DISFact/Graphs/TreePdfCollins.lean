@@ -69,7 +69,8 @@ theorem up_pdfTree : Canon.up (pdfTree a) = ![none, some 2, some 4] := by
   funext v
   fin_cases v <;>
   simp (config := {decide := true}) [Canon.up, Canon.bfs, Canon.bfsFrom, Canon.bfsStep,
-    Canon.rootInit, Canon.isRoot, Canon.atTarget, Canon.bfsSeed, Canon.hasCutWilson,
+    Canon.rootInit, Canon.isRoot, Canon.atTarget, Canon.bfsSeed, Canon.quarkSeed,
+    Canon.isQuarkLine, Canon.hasCutWilson,
     Canon.cutWilson, Canon.isCut, List.finRange_succ, Function.update] <;>
   cases a <;> rfl
 /-- **[GE.E33w.h2] The chord of the tree graph** [GE.7e] is the cut Wilson line `3`–`5`. -/
@@ -263,7 +264,7 @@ theorem cutReps_pdfTree : cutReps (Γ := pdfTree a) = [] := by
 /-- **[GE.E33w.h17]** No loop of the tree graph is a solve loop [GE.E8]. -/
 theorem cutLoop_pdfTree (t : Term (pdfTree a)) (j : Fin (pdfTree a).g.loops) :
     cutLoop t j = false := by
-  simp [cutLoop, solveLoops, cutReps_pdfTree]
+  simp [cutLoop, solveLoops_of_noCut t (cutReps_pdfTree a)]
 /-- **[GE.E33w.h18]** The cut Jacobian [GE.E14a] of the tree graph is `1`. -/
 theorem cutJac_pdfTree (t : Term (pdfTree a)) (ℓ : LoopMomenta (pdfTree a)) : cutJac t ℓ = 1 := by
   have : IsEmpty (Fin (cutReps (Γ := pdfTree a)).length) := by
@@ -934,7 +935,7 @@ theorem cutReps_relabel_pdfTree : cutReps (Γ := (pdfTree b).relabel σV σH) = 
 /-- **[GE.E33ab.t5]** No loop of a labelling of the tree graph is a solve loop [GE.E8]. -/
 theorem cutLoop_relabel_pdfTree (t : Term ((pdfTree b).relabel σV σH))
     (j : Fin ((pdfTree b).relabel σV σH).g.loops) : cutLoop t j = false := by
-  simp [cutLoop, solveLoops, cutReps_relabel_pdfTree]
+  simp [cutLoop, solveLoops_of_noCut t (cutReps_relabel_pdfTree b σV σH)]
 
 /-- **[GE.E33ab.t6]** The cut Jacobian [GE.E14a] of a labelling of the tree graph is `1`. -/
 theorem cutJac_relabel_pdfTree (t : Term ((pdfTree b).relabel σV σH))
