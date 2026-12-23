@@ -281,7 +281,8 @@ theorem approxTerm_unrelabel (A : Finset (Fin Γ.g.nV)) (t : Term (Γ.relabel σ
           (onShellHard (momProj (Γ := Γ.relabel σV σH) (A.map σV.toEmbedding) t))).unrelabel)
           hS).trans (hk _))
     · rw [Finsupp.mapDomain_single, h0]
-  · rw [approxTerm_eq_else A t.unrelabel hQ hE, approxTerm_eq_else (G := Γ.relabel σV σH) (A.map σV.toEmbedding) t ?_ ?_,
+  · rw [approxTerm_eq_else A t.unrelabel hQ hE,
+      approxTerm_eq_else (G := Γ.relabel σV σH) (A.map σV.toEmbedding) t ?_ ?_,
       Finsupp.mapDomain_single, h0]
     · rintro ⟨a, b, ha, hb⟩
       apply hQ

@@ -1118,20 +1118,55 @@ R.15a.3.p2.v54a | DISFact.GE.approxTerm_eq_quark | RelabelTerm.lean:198 | [RG.11
 R.15a.3.p2.v54b | DISFact.GE.approxTerm_eq_empty | RelabelTerm.lean:206 | [RG.11.d8] without quark attachments
 R.15a.3.p2.v54c | DISFact.GE.approxTerm_eq_else | RelabelTerm.lean:217 | [RG.11.d8] in the remaining case
 R.15a.3.p2.v54 | DISFact.GE.approxTerm_unrelabel | RelabelTerm.lean:232 | The approximator commutes with the pull-back
-R.15a.3.p2.v55a | DISFact.GE.any_pairReps | RelabelTerm.lean:301 | Over the representatives `h < p h` of a fixed-point free involution `p`, an `...
-R.15a.3.p2.v55b | DISFact.GE.two_mul_length_pairReps | RelabelTerm.lean:317 | The representatives `h < p h` of a fixed-point free involution are half of th...
-R.15a.3.p2.v55c | DISFact.GE.any_pairReps_equiv | RelabelTerm.lean:353 | The `any` test [R.15a.3.p2.v55a] is invariant under a bijection intertwining...
-R.15a.3.p2.v55d | DISFact.GE.length_pairReps_equiv | RelabelTerm.lean:369 | The number of representatives [R.15a.3.p2.v55b] is invariant under a bijectio...
-R.15a.3.p2.v55e | DISFact.GE.uvSubPick | RelabelTerm.lean:387 | The decision of [GE.19a] on one loop, as a function of its five tests and the...
-R.15a.3.p2.v55f | DISFact.GE.uvSubPick_unrelabel | RelabelTerm.lean:395 | [R.15a.3.p2.v55e] commutes with the pull-back [R.15a.3.p2.v49d]
-R.15a.3.p2.v55g | DISFact.GE.isQuarkB | RelabelTerm.lean:402 | The quark-line test of [GE.19a]
-R.15a.3.p2.v55h | DISFact.GE.loopLines | RelabelTerm.lean:407 | The lines of loop `u` in [GE.19a]
-R.15a.3.p2.v55i | DISFact.GE.uvSubsOf_eq_pick | RelabelTerm.lean:411 | [GE.19a] in terms of [R.15a.3.p2.v55e]
-R.15a.3.p2.v55j | DISFact.GE.any_loopLines_unrelabel | RelabelTerm.lean:424 | A pair-symmetric `any` test on the lines of a loop is invariant under the rel...
-R.15a.3.p2.v55k | DISFact.GE.length_loopLines_unrelabel | RelabelTerm.lean:434 | The number of lines of a loop is invariant under the relabelling
-R.15a.3.p2.v55l | DISFact.GE.uvSubsOf_unrelabel | RelabelTerm.lean:445 | The UV subtractions [GE.19a] commute with the pull-back on a well-formed graph
-R.15a.3.p2.v55 | DISFact.remainderUVValueDAt_unrelabel_of_term | RelabelTerm.lean:475 | Structural transport of the remainder UV value, from the value of one term (t...
-R.15a.3.p2.v57 | DISFact.remainderUVValueD_labellings_of_transport | RelabelTerm.lean:530 | (V6, class form, without [R.15a.3.p2.v41]) The conclusion of [R.15a.3.p2.v47]...
+R.15a.3.p2.v55a | DISFact.GE.any_pairReps | RelabelTerm.lean:302 | Over the representatives `h < p h` of a fixed-point free involution `p`, an `...
+R.15a.3.p2.v55b | DISFact.GE.two_mul_length_pairReps | RelabelTerm.lean:318 | The representatives `h < p h` of a fixed-point free involution are half of th...
+R.15a.3.p2.v55c | DISFact.GE.any_pairReps_equiv | RelabelTerm.lean:354 | The `any` test [R.15a.3.p2.v55a] is invariant under a bijection intertwining...
+R.15a.3.p2.v55d | DISFact.GE.length_pairReps_equiv | RelabelTerm.lean:370 | The number of representatives [R.15a.3.p2.v55b] is invariant under a bijectio...
+R.15a.3.p2.v55e | DISFact.GE.uvSubPick | RelabelTerm.lean:388 | The decision of [GE.19a] on one loop, as a function of its five tests and the...
+R.15a.3.p2.v55f | DISFact.GE.uvSubPick_unrelabel | RelabelTerm.lean:396 | [R.15a.3.p2.v55e] commutes with the pull-back [R.15a.3.p2.v49d]
+R.15a.3.p2.v55g | DISFact.GE.isQuarkB | RelabelTerm.lean:403 | The quark-line test of [GE.19a]
+R.15a.3.p2.v55h | DISFact.GE.loopLines | RelabelTerm.lean:408 | The lines of loop `u` in [GE.19a]
+R.15a.3.p2.v55i | DISFact.GE.uvSubsOf_eq_pick | RelabelTerm.lean:412 | [GE.19a] in terms of [R.15a.3.p2.v55e]
+R.15a.3.p2.v55j | DISFact.GE.any_loopLines_unrelabel | RelabelTerm.lean:425 | A pair-symmetric `any` test on the lines of a loop is invariant under the rel...
+R.15a.3.p2.v55k | DISFact.GE.length_loopLines_unrelabel | RelabelTerm.lean:435 | The number of lines of a loop is invariant under the relabelling
+R.15a.3.p2.v55l | DISFact.GE.uvSubsOf_unrelabel | RelabelTerm.lean:446 | The UV subtractions [GE.19a] commute with the pull-back on a well-formed graph
+R.15a.3.p2.v55 | DISFact.remainderUVValueDAt_unrelabel_of_term | RelabelTerm.lean:476 | Structural transport of the remainder UV value, from the value of one term (t...
+R.15a.3.p2.v57 | DISFact.remainderUVValueD_labellings_of_transport | RelabelTerm.lean:531 | (V6, class form, without [R.15a.3.p2.v41]) The conclusion of [R.15a.3.p2.v47]...
+R.15a.3.p2.v56a | DISFact.GE.coreMat | RelabelTermEval.lean:27 | [GE.E14h] for given cut lines `g` and solve loops `S`
+R.15a.3.p2.v56b | DISFact.GE.coreAssemble | RelabelTermEval.lean:32 | [GE.E14c] for given cut lines `g` and solve loops `S`
+R.15a.3.p2.v56c | DISFact.GE.coreHardCut | RelabelTermEval.lean:45 | [GE.E14n] for given cut lines `g`
+R.15a.3.p2.v56d | DISFact.GE.coreJac | RelabelTermEval.lean:55 | [GE.E14a] for given cut lines `g` and solve loops `S`
+R.15a.3.p2.v56e | DISFact.GE.coreHardMap | RelabelTermEval.lean:61 | [GE.E14m] for given cut lines `g` and solve loops `S`
+R.15a.3.p2.v56f | DISFact.GE.coreValue | RelabelTermEval.lean:91 | Cut Jacobian times virtual-loop value of a function `F` of the solved momenta...
+R.15a.3.p2.v56g | DISFact.GE.virtB | RelabelTermEval.lean:99 | The damped loops [GE.E29g] as a function on all loops
+R.15a.3.p2.v56g0 | DISFact.GE.cutMat_eq_core | RelabelTermEval.lean:102 | [GE.E14h] is [R.15a.3.p2.v56a] at the cut data of the term
+R.15a.3.p2.v56g1 | DISFact.GE.assembleD_eq_core | RelabelTermEval.lean:109 | [GE.E14c] is [R.15a.3.p2.v56b] at the cut data of the term
+R.15a.3.p2.v56g2 | DISFact.GE.hardCut_eq_core | RelabelTermEval.lean:117 | [GE.E14n] is [R.15a.3.p2.v56c] at the cut data of the term
+R.15a.3.p2.v56g3 | DISFact.GE.cutJac_eq_core | RelabelTermEval.lean:125 | [GE.E14a] is [R.15a.3.p2.v56d] at the cut data of the term
+R.15a.3.p2.v56g4 | DISFact.GE.hardMap_eq_core | RelabelTermEval.lean:132 | [GE.E14m] is [R.15a.3.p2.v56e] at the cut data of the term
+R.15a.3.p2.v56h | DISFact.GE.uvBarPoint_eq_core | RelabelTermEval.lean:150 | [GE.E30b] through [R.15a.3.p2.v56f]
+R.15a.3.p2.v56i | DISFact.GE.coreValue_of_singleton | RelabelTermEval.lean:163 | With one cut line `c`, [R.15a.3.p2.v56f] is its value at the constant family `c`
+R.15a.3.p2.v56j | DISFact.GE.solveLoops_of_singleton | RelabelTermEval.lean:176 | The solve loops [GE.E14g] with one cut line
+R.15a.3.p2.v56k | DISFact.GE.coordLoop_unrelabel | RelabelTermEval.lean:187 | The coordinate loop [GE.E14g'] of a line transports
+R.15a.3.p2.v56l1 | DISFact.GE.solveStep_unrelabel | RelabelTermEval.lean:202 | One solve step [GE.E14g''] transports
+R.15a.3.p2.v56l | DISFact.GE.solveLoops_unrelabel | RelabelTermEval.lean:227 | The solve loops [GE.E14g] transport when there is one cut line
+R.15a.3.p2.v56m | DISFact.GE.virtB_unrelabel | RelabelTermEval.lean:234 | The damped loops [R.15a.3.p2.v56g] transport
+R.15a.3.p2.v56n1 | DISFact.GE.coreMat_unrelabel | RelabelTermEval.lean:255 | The cut matrix [R.15a.3.p2.v56a] transports
+R.15a.3.p2.v56n2 | DISFact.GE.coreAssemble_unrelabel | RelabelTermEval.lean:260 | The solved momenta [R.15a.3.p2.v56b] transport
+R.15a.3.p2.v56n3 | DISFact.GE.coreHardCut_unrelabel | RelabelTermEval.lean:268 | The hard cut line [R.15a.3.p2.v56c] transports
+R.15a.3.p2.v56n4 | DISFact.GE.coreJac_unrelabel | RelabelTermEval.lean:275 | The cut Jacobian [R.15a.3.p2.v56d] transports
+R.15a.3.p2.v56n5 | DISFact.GE.coreHardMap_unrelabel | RelabelTermEval.lean:284 | The hard map [R.15a.3.p2.v56e] transports
+R.15a.3.p2.v56n | DISFact.GE.coreValue_unrelabel | RelabelTermEval.lean:302 | [R.15a.3.p2.v56f] at mapped cut lines is that of the pulled-back term
+R.15a.3.p2.v56o | DISFact.GE.uvBarPoint_unrelabel | RelabelTermEval.lean:315 | The pointwise UV input [GE.E30b] transports for a graph with one cut line, if...
+R.15a.3.p2.v56p | DISFact.GE.uvBarInput_unrelabel | RelabelTermEval.lean:332 | The input [GE.E30a] of the compensator transports (one cut line)
+R.15a.3.p2.v56q | DISFact.GE.pinPlus_unrelabel_term | RelabelTermEval.lean:347 | The pinned plus components [GE.E31] transport
+R.15a.3.p2.v56r | DISFact.uvSubValueD_unrelabel | RelabelTermEval.lean:354 | One UV subtraction value [R.15a.d1a] transports along a relabelling for a gra...
+R.15a.3.p2.v56s | DISFact.GE.ctCoeff_unrelabel | RelabelTermEval.lean:376 | The counterterm coefficient [GE.E14r] transports
+R.15a.3.p2.v56t0 | DISFact.GE.onShellInsertion_congr_route | RelabelTermEval.lean:384 | Terms with the same routing have the same on-shell insertion test
+R.15a.3.p2.v56t | DISFact.GE.onShellInsertion_unrelabel_term | RelabelTermEval.lean:390 | The on-shell insertion test [GE.E27b] reads only the routing
+R.15a.3.p2.v56u | DISFact.termUVValueD_of_generic | RelabelTermEval.lean:399 | [R.15a.d1b] outside its two special branches
+R.15a.3.p2.v56 | DISFact.termUVValueD_unrelabel_of_pre | RelabelTermEval.lean:413 | The UV value of one term [R.15a.d1b] transports along a relabelling, for a DI...
+R.15a.3.p2.v58 | DISFact.remainderUVValueDAt_unrelabel_of_pre | RelabelTermEval.lean:449 | Structural transport for graphs with one cut line, from the pre-integrand
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The hard-cut coordinate [RG.11.d12] depends on the routing only
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:39 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:43 | Approximation sets the leading-power flag alongside the on-shell loop
