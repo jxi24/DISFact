@@ -102,9 +102,9 @@ theorem isDIS_of_hasSkel {Γ : CutGraph nf} (hwf : Γ.g.WellFormed) {V : Fin 5 �
     exacts [⟨q', _, .inl rfl, hqv', eq', .inl h⟩, ⟨q', _, .inl rfl, hqv', eq', .inr h⟩,
       ⟨p', _, .inr rfl, hpv', ep', .inl h⟩, ⟨p', _, .inr rfl, hpv', ep', .inr h⟩]
   have hX : n 2 = 1 ∨ n 2 = 2 ∨ skelPrev n 2 = 1 ∨ skelPrev n 2 = 2 := by
-    rcases hrung with ⟨h, -⟩ | ⟨h, -⟩ <;> tauto
+    exact hrung.elim (fun h => h.1) fun h => h.1.elim .inl fun h => .inr (.inl h)
   have hY : n 3 = 1 ∨ n 3 = 2 ∨ skelPrev n 3 = 1 ∨ skelPrev n 3 = 2 := by
-    rcases hrung with ⟨-, h, -⟩ | ⟨-, -, h, -⟩ <;> tauto
+    exact hrung.elim (fun h => h.2.1) fun h => h.2.2.1.elim .inl fun h => .inr (.inl h)
   have hLV : ∀ v, Γ.LegVertexOK v → v = V 3 ∨ v = V 4 := by
     intro v hv
     obtain ⟨i, rfl⟩ := H.bij.surjective v
@@ -189,9 +189,9 @@ theorem isDIS_of_hasSkel {Γ : CutGraph nf} (hwf : Γ.g.WellFormed) {V : Fin 5 �
             exact (w4 hw').2 (hVi l2').symm
         · refine noTargetLegCorrection_of_two_lines Γ fun v hv => ?_
           rcases hLV v hv with rfl | rfl
-          · exact ⟨q, p, fun h => by rw [h, hpf] at hqf; cases hqf, hqv, hpv,
+          · exact ⟨q, p, (fun h => by rw [h, hpf] at hqf; cases hqf), hqv, hpv,
               by rw [eq]; exact cur12 _ h1, by rw [ep]; exact cur12 _ h2⟩
-          · exact ⟨q', p', fun h => by rw [h, hpf'] at hqf'; cases hqf', hqv', hpv',
+          · exact ⟨q', p', (fun h => by rw [h, hpf'] at hqf'; cases hqf'), hqv', hpv',
               by rw [eq']; exact cur12 _ h3, by rw [ep']; exact cur12 _ h4⟩ }
 
 /-- **[P4.h10.a.s2]** Every representative [P4.h10.a.d6] is an order-two DIS graph. -/
