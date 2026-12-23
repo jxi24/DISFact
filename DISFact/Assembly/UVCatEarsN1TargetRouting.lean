@@ -4,11 +4,13 @@ import DISFact.Assembly.UVCatEarsRelabelPre
 import DISFact.Assembly.UVCatEarsSplitR2Relabel
 
 /-!
-# [R.15a.3.E.h2y13bb]–[R.15a.3.E.h2y13bf] The support boundary on the N1 labellings (B67, N1c)
+# [R.15a.3.E.h2y13bb], [R.15a.3.E.h2y13bc], [R.15a.3.E.h2y13bl]–[R.15a.3.E.h2y13bo] The support boundary on the N1
+labellings (B67, N1c), in the variables `(ℓ⁻, ℓ_T)` of [GE.E30b]
 
-The routing inputs of [R.15a.3.E.h2y13ba] on every labelling of the two N1 skeletons: the legs of
+The routing inputs of [R.15a.3.E.h2y13bk] on every labelling of the two N1 skeletons: the legs of
 each chain carry `±c`, `c ≠ 0` (three independent loops cannot be spanned by two coefficient
-vectors), and the total left leg momentum is `−q`.
+vectors), and the total left leg momentum is `−q`. The version in `(ℓ⁺, ℓ_T)` is in
+`Archive/UVCatEarsN1TargetRoutingPlus.lean`.
 -/
 
 open MeasureTheory
@@ -57,11 +59,11 @@ theorem legs_ne_zero_of_span {Γ : CutGraph nf} (R : MomentumRouting Γ) (hn : 3
   · obtain ⟨x, y, z, e⟩ := h (R.coord j)
     exact ⟨x, z, fun i => by rw [← R.coord_loop j, e i, h0]; simp⟩
 
-/-- **[R.15a.3.E.h2y13bb]** [R.15a.3.E.h2y13ba] on a labelling, from the leg structure of the skeleton. -/
-theorem ae_tgtPlusOK_relabel_of_legs {Γ : CutGraph nf} (σV : Equiv.Perm (Fin Γ.g.nV))
-    (σH : Equiv.Perm (Fin Γ.g.nH)) (k : Kin nf) (hk : k.pdf = none)
+/-- **[R.15a.3.E.h2y13bl]** [R.15a.3.E.h2y13bk] on a labelling, from the leg structure of the skeleton. -/
+theorem ae_tgtPlusOK_plus_relabel_of_legs {Γ : CutGraph nf} (σV : Equiv.Perm (Fin Γ.g.nV))
+    (σH : Equiv.Perm (Fin Γ.g.nH)) (k : Kin nf)
     (R : MomentumRouting (Γ.relabel σV σH)) (hP : -k.q.plus ≠ k.T.Pplus)
-    (u : Fin (Γ.relabel σV σH).g.loops) (v : Fin Γ.g.nV) (h0 h1 h2 h3 : Fin Γ.g.nH)
+    (v : Fin Γ.g.nV) (h0 h1 h2 h3 : Fin Γ.g.nH)
     (hh : hList Γ v = [h0, h1, h2, h3])
     (hkey : ∀ a ∈ hList Γ v, ∀ b ∈ hList Γ v, targetLegOrderKey a = targetLegOrderKey b → a = b)
     (s0 : Γ.side (Γ.g.vtx (Γ.g.pair h0)) = true) (s1 : Γ.side (Γ.g.vtx (Γ.g.pair h1)) = true)
@@ -69,10 +71,8 @@ theorem ae_tgtPlusOK_relabel_of_legs {Γ : CutGraph nf} (σV : Equiv.Perm (Fin �
     (e1 : R.unrelabel.loopCoeff h1 = -R.unrelabel.loopCoeff h0)
     (e3 : R.unrelabel.loopCoeff h3 = -R.unrelabel.loopCoeff h2)
     (q1 : R.unrelabel.qCoeff h1 = -R.unrelabel.qCoeff h0 - 1)
-    (n0 : R.unrelabel.loopCoeff h0 ≠ 0) (n2 : R.unrelabel.loopCoeff h2 ≠ 0)
-    (hu0 : R.unrelabel.loopCoeff h0 u = 0) (hu2 : R.unrelabel.loopCoeff h2 u = 0) :
-    ∀ᵐ z ∂((pinMeasure fun j : {j // j ≠ u} => pinPlus (Term.base k R) j.1).prod volume),
-      TgtPlusOK k R (σV v) fun j => (withHard u z.1 z.2 0 j).1 := by
+    (n0 : R.unrelabel.loopCoeff h0 ≠ 0) (n2 : R.unrelabel.loopCoeff h2 ≠ 0) :
+    ∀ᵐ p : Fin (Γ.relabel σV σH).g.loops → ℝ, TgtPlusOK k R (σV v) p := by
   have hE := targetFactorEdges_relabel_ge_three σV σH (Term.base k R.unrelabel) (Term.base k R) v
     (by rw [hh]; simp) hkey
   have hp : (targetFactorEdges (Term.base k R.unrelabel) v).Perm [h0, h1, h2, h3] := by
@@ -82,23 +82,19 @@ theorem ae_tgtPlusOK_relabel_of_legs {Γ : CutGraph nf} (σV : Equiv.Perm (Fin �
     rw [hE]; exact hp.map σH
   have hs : ∀ h, (Γ.relabel σV σH).side ((Γ.relabel σV σH).g.vtx ((Γ.relabel σV σH).g.pair (σH h)))
       = Γ.side (Γ.g.vtx (Γ.g.pair h)) := fun h => by simp [CutGraph.relabel]
-  have hex : ∀ c : Fin (Γ.relabel σV σH).g.loops → ℤ, c ≠ 0 → c u = 0 → ∃ j, j ≠ u ∧ c j ≠ 0 := by
-    intro c hc hcu
-    obtain ⟨j, hj⟩ := Function.ne_iff.1 hc
-    exact ⟨j, fun h => hj (by rw [h, hcu]; rfl), hj⟩
   have E1 : R.loopCoeff (σH h1) = -R.loopCoeff (σH h0) := e1
   have E3 : R.loopCoeff (σH h3) = -R.loopCoeff (σH h2) := e3
   have Q1 : R.qCoeff (σH h1) = -R.qCoeff (σH h0) - 1 := q1
-  refine ae_tgtPlusOK k R hk (σV v) u (fun h hm => ?_) 0 (-1) (fun p => ?_)
+  refine ae_tgtPlusOK_plus k R (σV v) (fun h hm => ?_) 0 (-1) (fun p => ?_)
     (.inr ⟨rfl, by simpa using hP⟩)
   · have mem4 : ∀ {α : Type} (a b c d x : α), x ∈ [a, b, c, d] → x = a ∨ x = b ∨ x = c ∨ x = d :=
       fun a b c d x hx => by simpa using hx
     have hm' := mem4 _ _ _ _ _ (hp'.subset hm)
     rcases hm' with rfl | rfl | rfl | rfl
-    · exact hex _ n0 hu0
-    · rw [E1]; exact hex _ (neg_ne_zero.2 n0) (by rw [Pi.neg_apply]; exact neg_eq_zero.2 hu0)
-    · exact hex _ n2 hu2
-    · rw [E3]; exact hex _ (neg_ne_zero.2 n2) (by rw [Pi.neg_apply]; exact neg_eq_zero.2 hu2)
+    · exact n0
+    · rw [E1]; exact neg_ne_zero.2 n0
+    · exact n2
+    · rw [E3]; exact neg_ne_zero.2 n2
   · have key : ∀ F : Fin (Γ.relabel σV σH).g.nH → ℝ,
         ((targetFactorEdges (Term.base k R) (σV v)).map F).sum =
           F (σH h0) + F (σH h1) + F (σH h2) + F (σH h3) := fun F => by
@@ -111,28 +107,28 @@ theorem ae_tgtPlusOK_relabel_of_legs {Γ : CutGraph nf} (σV : Equiv.Perm (Fin �
     simp
     ring
 
-/-- **[R.15a.3.E.h2y13be] The split coefficients [R.15a.3.E.h2y13am] along the hard shell:** for a base
-term without cut loops and an outer point off the support boundary, `mcdCoeff` is a.e. strongly
-measurable along any continuous family of minus components and hard transverse momenta, with
-measurable `l_reg²` and `i0` ([R.15a.3.E.h2y13au] with its hypothesis on the target factor
-discharged). -/
-theorem aestronglyMeasurable_mcdCoeff_withHard {Γ : CutGraph nf} {X : Type*} [TopologicalSpace X]
+/-- **[R.15a.3.E.h2y13bm] The split coefficients [R.15a.3.E.h2y13am] along the hard shell in `(ℓ⁻, ℓ_T)`:** for
+a base term without cut loops, at every outer point, `mcdCoeff` at the momenta [GE.E15m6] is a.e.
+strongly measurable along any continuous family of plus components that is a.e. off the support
+boundary, with continuous hard transverse momenta and measurable `l_reg²`, `i0`. Replaces
+[R.15a.3.E.h2y13be]. -/
+theorem aestronglyMeasurable_mcdCoeff_withHardMinus {Γ : CutGraph nf} {X : Type*} [TopologicalSpace X]
     [MeasurableSpace X] [OpensMeasurableSpace X] (μ : Measure X) (k : Kin nf)
     (R : MomentumRouting Γ) (hT : k.T.CollinearScaling) {v₀ : Fin Γ.g.nV}
     (hv₀ : ∀ v, Γ.g.kind v = .target → v = v₀)
     (hc : ∀ j, cutLoop (Term.base k R) j = false) (u : Fin Γ.g.loops)
-    (b : {j // j ≠ u} → LF.Momentum) (lp : ℝ)
-    (hp : TgtPlusOK k R v₀ fun j => (withHard u b lp 0 j).1) (dir : Fin Γ.g.loops → ℤ)
+    (b : {j // j ≠ u} → LF.Momentum) (lm : ℝ) (dir : Fin Γ.g.loops → ℤ)
     {lsq η : X → ℝ} (hl : Measurable lsq) (hη : Measurable η)
     {m : X → FreeLoop (Term.base k R) → ℝ} (hm : Continuous m)
+    (hp : ∀ᵐ x ∂μ, TgtPlusOK k R v₀ fun j => m x ⟨j, hc j⟩)
     {v : X → EuclideanSpace ℝ (Fin 2)} (hv : Continuous v) (N : ℕ) (j : Bool × ℕ) :
     AEStronglyMeasurable (fun x => mcdCoeff (Term.base k R) N
-      ⟨dir, (hardMap (Term.base k R) dir (lsq x) (withHard u b lp (v x)) (m x)).1, lsq x, true⟩
+      ⟨dir, (hardMapMinus (Term.base k R) dir (lsq x) (withHard u b lm (v x)) (m x)).1, lsq x, true⟩
       (η x) j) μ := by
   have hL : ∀ i, MLC fun x =>
-      (hardMap (Term.base k R) dir (lsq x) (withHard u b lp (v x)) (m x)).1 i := fun i => by
-    simp only [hardMap_base_of_noCut k R dir _ hc]
-    refine ⟨?_, ((continuous_apply _).comp hm).measurable, ?_⟩
+      (hardMapMinus (Term.base k R) dir (lsq x) (withHard u b lm (v x)) (m x)).1 i := fun i => by
+    simp only [hardMapMinus_base_of_noCut k R dir _ hc]
+    refine ⟨((continuous_apply _).comp hm).measurable, ?_, ?_⟩
     · by_cases h : i = u
       · simpa [withHard, h] using measurable_const
       · simpa [withHard, h] using measurable_const
@@ -142,7 +138,7 @@ theorem aestronglyMeasurable_mcdCoeff_withHard {Γ : CutGraph nf} {X : Type*} [T
   refine aestronglyMeasurable_mcdCoeff (c := dir)
     (mSplit_base k R (fun _ => rfl) (fun _ => rfl) hl hη hL) μ (fun σ vT hk => ?_) N j
   obtain rfl := hv₀ vT hk
-  exact aestronglyMeasurable_targetFactor_withHard μ k R hT _ σ hc u b lp hp dir lsq hm hv
+  exact aestronglyMeasurable_targetFactor_withHardMinus μ k R hT _ σ hc u b lm dir lsq hm hp hv
 
 /-- **[R.15a.3.E.h2y13bc]** Routing of `catEarsVertexLeftFG`: the target legs `0, 1` and `2, 3` carry
 `c₀, −c₀` and `c₂, −c₂`, `q₁ = −q₀ − 1`, and every line is an integer combination of `c₀, c₂, c₁₀`
@@ -209,23 +205,19 @@ theorem n1L_legRouting (f g : Fin nf) (R : MomentumRouting (catEarsVertexLeftFG 
     · exact ⟨-1, 0, 1, fun i => (E i).2.2.2.2.2.2.2.2.2.2.2.2.1⟩
     · exact ⟨0, 0, -1, fun i => (E i).2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
-/-- **[R.15a.3.E.h2y13bd] Almost every outer point of an N1 term is off the support boundary**, on every
-labelling of `catEarsVertexLeftFG` and for every routing whose target legs do not depend on the hard
-loop `u`. -/
-theorem n1L_ae_tgtPlusOK (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nV))
-    (σH : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nH)) (k : Kin nf) (hk : k.pdf = none)
-    (R : MomentumRouting ((catEarsVertexLeftFG f g).relabel σV σH)) (hP : -k.q.plus ≠ k.T.Pplus)
-    (u : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops)
-    (hu0 : R.unrelabel.loopCoeff 0 u = 0) (hu2 : R.unrelabel.loopCoeff 2 u = 0) :
-    ∀ᵐ z ∂((pinMeasure fun j : {j // j ≠ u} => pinPlus (Term.base k R) j.1).prod volume),
-      TgtPlusOK k R (σV 0) fun j => (withHard u z.1 z.2 0 j).1 := by
+/-- **[R.15a.3.E.h2y13bn] Almost every choice of plus components of an N1 term is off the support
+boundary**, on every labelling of `catEarsVertexLeftFG`, for every routing. Replaces [R.15a.3.E.h2y13bd]. -/
+theorem n1L_ae_tgtPlusOK_plus (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nV))
+    (σH : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nH)) (k : Kin nf)
+    (R : MomentumRouting ((catEarsVertexLeftFG f g).relabel σV σH)) (hP : -k.q.plus ≠ k.T.Pplus) :
+    ∀ᵐ p : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops → ℝ, TgtPlusOK k R (σV 0) p := by
   obtain ⟨e1, e3, q1, hall⟩ := n1L_legRouting f g R.unrelabel
   obtain ⟨n0, n2⟩ := legs_ne_zero_of_span R.unrelabel (by simp [FGraph.loops]) _ _ _ hall
   have hh : hList (catEarsVertexLeftFG f g) 0 = [0, 1, 2, 3] := rfl
   have hf := f.2
   have hg := g.2
-  refine ae_tgtPlusOK_relabel_of_legs σV σH k hk R hP u 0 0 1 2 3 hh ?_ rfl rfl rfl rfl e1 e3 q1
-    n0 n2 hu0 hu2
+  refine ae_tgtPlusOK_plus_relabel_of_legs σV σH k R hP 0 0 1 2 3 hh ?_ rfl rfl rfl rfl e1 e3 q1
+    n0 n2
   rw [hh]
   intro a ha b hb hab
   simp only [List.mem_cons, List.not_mem_nil, or_false] at ha hb
@@ -234,37 +226,33 @@ theorem n1L_ae_tgtPlusOK (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLef
     | rfl
     | (exfalso; simp [targetLegOrderKey] at hab; first | omega | linarith)
 
-/-- **[R.15a.3.E.h2y13bf] Measurability of the N1 split coefficients along the hard shell**, on every
-labelling of `catEarsVertexLeftFG`, for almost every outer point ([R.15a.3.E.h2y13bd],
-[R.15a.3.E.h2y13be]). -/
-theorem n1L_ae_aestronglyMeasurable_mcdCoeff (f g : Fin nf)
+/-- **[R.15a.3.E.h2y13bo] Measurability of the N1 split coefficients along the hard shell in `(ℓ⁻, ℓ_T)`**,
+on every labelling of `catEarsVertexLeftFG`, at every outer point `(b, l⁻)`, if null sets of plus
+components are null along the family `m` ([R.15a.3.E.h2y13bm], [R.15a.3.E.h2y13bn]). Replaces
+[R.15a.3.E.h2y13bf]. -/
+theorem n1L_aestronglyMeasurable_mcdCoeff_minus (f g : Fin nf)
     (σV : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nV))
-    (σH : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nH)) (k : Kin nf) (hk : k.pdf = none)
+    (σH : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nH)) (k : Kin nf)
     (R : MomentumRouting ((catEarsVertexLeftFG f g).relabel σV σH)) (hT : k.T.CollinearScaling)
     (hP : -k.q.plus ≠ k.T.Pplus) (u : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops)
-    (hu0 : R.unrelabel.loopCoeff 0 u = 0) (hu2 : R.unrelabel.loopCoeff 2 u = 0)
     {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    (μ : Measure X) (N : ℕ) (j : Bool × ℕ) :
-    ∀ᵐ z ∂((pinMeasure fun j : {j // j ≠ u} => pinPlus (Term.base k R) j.1).prod volume),
-      ∀ (dir : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops → ℤ) (lsq η : X → ℝ)
-        (m : X → FreeLoop (Term.base k R) → ℝ) (v : X → EuclideanSpace ℝ (Fin 2)),
-        Measurable lsq → Measurable η → Continuous m → Continuous v →
-        AEStronglyMeasurable (fun x => mcdCoeff (Term.base k R) N
-          ⟨dir, (hardMap (Term.base k R) dir (lsq x) (withHard u z.1 z.2 (v x)) (m x)).1, lsq x,
-            true⟩ (η x) j) μ := by
-  have hcr : cutReps (Γ := catEarsVertexLeftFG f g) = [] := by
-    rw [cutReps, List.filter_eq_nil_iff]
-    intro h _
-    fin_cases h <;> simp [Canon.isCut]
-  have hc : ∀ i, cutLoop (Term.base k R) i = false := fun i => by
-    simp [cutLoop, solveLoops, cutReps_relabel_nil _ σV σH hcr]
+    (μ : Measure X) (N : ℕ) (j : Bool × ℕ)
+    (b : {i // i ≠ u} → LF.Momentum) (lm : ℝ) (dir : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops → ℤ)
+    {lsq η : X → ℝ} (hl : Measurable lsq) (hη : Measurable η)
+    (hc : ∀ i, cutLoop (Term.base k R) i = false)
+    {m : X → FreeLoop (Term.base k R) → ℝ} (hm : Continuous m)
+    (hma : ∀ s : Set (Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops → ℝ), volume s = 0 →
+      μ ((fun x i => m x ⟨i, hc i⟩) ⁻¹' s) = 0)
+    {v : X → EuclideanSpace ℝ (Fin 2)} (hv : Continuous v) :
+    AEStronglyMeasurable (fun x => mcdCoeff (Term.base k R) N
+      ⟨dir, (hardMapMinus (Term.base k R) dir (lsq x) (withHard u b lm (v x)) (m x)).1, lsq x, true⟩
+      (η x) j) μ := by
   have hv₀ : ∀ w, ((catEarsVertexLeftFG f g).relabel σV σH).g.kind w = .target → w = σV 0 :=
     fun w hw => by
       have h := ((n1L_facts f g).1 (σV.symm w)).1 hw
       exact (σV.apply_symm_apply w).symm.trans (congrArg σV h)
-  filter_upwards [n1L_ae_tgtPlusOK f g σV σH k hk R hP u hu0 hu2] with z hz
-  intro dir lsq η m v hl hη hm hv
-  exact aestronglyMeasurable_mcdCoeff_withHard μ k R hT hv₀ hc u z.1 z.2 hz dir hl hη hm hv N j
+  exact aestronglyMeasurable_mcdCoeff_withHardMinus μ k R hT hv₀ hc u b lm dir hl hη hm
+    (hma _ (n1L_ae_tgtPlusOK_plus f g σV σH k R hP)) hv N j
 
 /-- **[R.15a.3.E.h2y13bc]** Routing of `catEarsVertexRightFG`: the target legs `0, 1` and `2, 3` carry
 `c₀, −c₀` and `c₂, −c₂`, `q₁ = −q₀ − 1`, and every line is an integer combination of `c₀, c₂, c₁₀`
@@ -331,23 +319,19 @@ theorem n1R_legRouting (f g : Fin nf) (R : MomentumRouting (catEarsVertexRightFG
     · exact ⟨0, -1, 1, fun i => (E i).2.2.2.2.2.2.2.2.2.2.2.2.1⟩
     · exact ⟨0, 0, -1, fun i => (E i).2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
-/-- **[R.15a.3.E.h2y13bd] Almost every outer point of an N1 term is off the support boundary**, on every
-labelling of `catEarsVertexRightFG` and for every routing whose target legs do not depend on the hard
-loop `u`. -/
-theorem n1R_ae_tgtPlusOK (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nV))
-    (σH : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nH)) (k : Kin nf) (hk : k.pdf = none)
-    (R : MomentumRouting ((catEarsVertexRightFG f g).relabel σV σH)) (hP : -k.q.plus ≠ k.T.Pplus)
-    (u : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops)
-    (hu0 : R.unrelabel.loopCoeff 0 u = 0) (hu2 : R.unrelabel.loopCoeff 2 u = 0) :
-    ∀ᵐ z ∂((pinMeasure fun j : {j // j ≠ u} => pinPlus (Term.base k R) j.1).prod volume),
-      TgtPlusOK k R (σV 0) fun j => (withHard u z.1 z.2 0 j).1 := by
+/-- **[R.15a.3.E.h2y13bn] Almost every choice of plus components of an N1 term is off the support
+boundary**, on every labelling of `catEarsVertexRightFG`, for every routing. Replaces [R.15a.3.E.h2y13bd]. -/
+theorem n1R_ae_tgtPlusOK_plus (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nV))
+    (σH : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nH)) (k : Kin nf)
+    (R : MomentumRouting ((catEarsVertexRightFG f g).relabel σV σH)) (hP : -k.q.plus ≠ k.T.Pplus) :
+    ∀ᵐ p : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops → ℝ, TgtPlusOK k R (σV 0) p := by
   obtain ⟨e1, e3, q1, hall⟩ := n1R_legRouting f g R.unrelabel
   obtain ⟨n0, n2⟩ := legs_ne_zero_of_span R.unrelabel (by simp [FGraph.loops]) _ _ _ hall
   have hh : hList (catEarsVertexRightFG f g) 0 = [0, 1, 2, 3] := rfl
   have hf := f.2
   have hg := g.2
-  refine ae_tgtPlusOK_relabel_of_legs σV σH k hk R hP u 0 0 1 2 3 hh ?_ rfl rfl rfl rfl e1 e3 q1
-    n0 n2 hu0 hu2
+  refine ae_tgtPlusOK_plus_relabel_of_legs σV σH k R hP 0 0 1 2 3 hh ?_ rfl rfl rfl rfl e1 e3 q1
+    n0 n2
   rw [hh]
   intro a ha b hb hab
   simp only [List.mem_cons, List.not_mem_nil, or_false] at ha hb
@@ -356,36 +340,32 @@ theorem n1R_ae_tgtPlusOK (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRig
     | rfl
     | (exfalso; simp [targetLegOrderKey] at hab; first | omega | linarith)
 
-/-- **[R.15a.3.E.h2y13bf] Measurability of the N1 split coefficients along the hard shell**, on every
-labelling of `catEarsVertexRightFG`, for almost every outer point ([R.15a.3.E.h2y13bd],
-[R.15a.3.E.h2y13be]). -/
-theorem n1R_ae_aestronglyMeasurable_mcdCoeff (f g : Fin nf)
+/-- **[R.15a.3.E.h2y13bo] Measurability of the N1 split coefficients along the hard shell in `(ℓ⁻, ℓ_T)`**,
+on every labelling of `catEarsVertexRightFG`, at every outer point `(b, l⁻)`, if null sets of plus
+components are null along the family `m` ([R.15a.3.E.h2y13bm], [R.15a.3.E.h2y13bn]). Replaces
+[R.15a.3.E.h2y13bf]. -/
+theorem n1R_aestronglyMeasurable_mcdCoeff_minus (f g : Fin nf)
     (σV : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nV))
-    (σH : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nH)) (k : Kin nf) (hk : k.pdf = none)
+    (σH : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nH)) (k : Kin nf)
     (R : MomentumRouting ((catEarsVertexRightFG f g).relabel σV σH)) (hT : k.T.CollinearScaling)
     (hP : -k.q.plus ≠ k.T.Pplus) (u : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops)
-    (hu0 : R.unrelabel.loopCoeff 0 u = 0) (hu2 : R.unrelabel.loopCoeff 2 u = 0)
     {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-    (μ : Measure X) (N : ℕ) (j : Bool × ℕ) :
-    ∀ᵐ z ∂((pinMeasure fun j : {j // j ≠ u} => pinPlus (Term.base k R) j.1).prod volume),
-      ∀ (dir : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops → ℤ) (lsq η : X → ℝ)
-        (m : X → FreeLoop (Term.base k R) → ℝ) (v : X → EuclideanSpace ℝ (Fin 2)),
-        Measurable lsq → Measurable η → Continuous m → Continuous v →
-        AEStronglyMeasurable (fun x => mcdCoeff (Term.base k R) N
-          ⟨dir, (hardMap (Term.base k R) dir (lsq x) (withHard u z.1 z.2 (v x)) (m x)).1, lsq x,
-            true⟩ (η x) j) μ := by
-  have hcr : cutReps (Γ := catEarsVertexRightFG f g) = [] := by
-    rw [cutReps, List.filter_eq_nil_iff]
-    intro h _
-    fin_cases h <;> simp [Canon.isCut]
-  have hc : ∀ i, cutLoop (Term.base k R) i = false := fun i => by
-    simp [cutLoop, solveLoops, cutReps_relabel_nil _ σV σH hcr]
+    (μ : Measure X) (N : ℕ) (j : Bool × ℕ)
+    (b : {i // i ≠ u} → LF.Momentum) (lm : ℝ) (dir : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops → ℤ)
+    {lsq η : X → ℝ} (hl : Measurable lsq) (hη : Measurable η)
+    (hc : ∀ i, cutLoop (Term.base k R) i = false)
+    {m : X → FreeLoop (Term.base k R) → ℝ} (hm : Continuous m)
+    (hma : ∀ s : Set (Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops → ℝ), volume s = 0 →
+      μ ((fun x i => m x ⟨i, hc i⟩) ⁻¹' s) = 0)
+    {v : X → EuclideanSpace ℝ (Fin 2)} (hv : Continuous v) :
+    AEStronglyMeasurable (fun x => mcdCoeff (Term.base k R) N
+      ⟨dir, (hardMapMinus (Term.base k R) dir (lsq x) (withHard u b lm (v x)) (m x)).1, lsq x, true⟩
+      (η x) j) μ := by
   have hv₀ : ∀ w, ((catEarsVertexRightFG f g).relabel σV σH).g.kind w = .target → w = σV 0 :=
     fun w hw => by
       have h := ((n1R_facts f g).1 (σV.symm w)).1 hw
       exact (σV.apply_symm_apply w).symm.trans (congrArg σV h)
-  filter_upwards [n1R_ae_tgtPlusOK f g σV σH k hk R hP u hu0 hu2] with z hz
-  intro dir lsq η m v hl hη hm hv
-  exact aestronglyMeasurable_mcdCoeff_withHard μ k R hT hv₀ hc u z.1 z.2 hz dir hl hη hm hv N j
+  exact aestronglyMeasurable_mcdCoeff_withHardMinus μ k R hT hv₀ hc u b lm dir hl hη hm
+    (hma _ (n1R_ae_tgtPlusOK_plus f g σV σH k R hP)) hv N j
 
 end DISFact.CtGraphs
