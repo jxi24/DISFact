@@ -80,7 +80,8 @@ structure LeadingRegions.InclusiveDIS (ren : MSbarScheme th D) (T : TargetSubgra
 
 /-- **[R.15a.d1a] Dim-reg value of one UV subtraction of a term** (B21 (c2.0), decision of the
 project lead, 2026-12-07: the normalization of [GE.15d]). For the `uvSub` entry on loop `u`: the
-`d`-extension [G.35s.d8] `uvSubtraction (uvBarInput t u ℓ) μ ε` of the subtraction, at
+`d`-extension [G.35s.d8] `uvSubtraction (uvBarInput t u ℓ) μ ε` of the subtraction (asymptote
+coefficient `A₀ + ε C` since 2026-12-23, B105; old: `A_ε`), at
 `μ = kin.μ`, depends on loop `u`'s transverse momentum only through `l_T,u² = ρ²`; it is integrated
 by `D.integral (2 − 2ε) 0` (the `l_T`-angle-averaged family [GE.E30a], B87, [G.35s.6]), times `(2π)^{2ε}` (the one
 `dᵈl/(2π)ᵈ` of [GE.E29]; the 4-dimensional `(2π)^{−4·loops}` and the cut Jacobian are inside
@@ -245,6 +246,10 @@ not integrable, because of the soft endpoint of the one-loop vertex, `NOTES/bloc
   dropped.
 For a chain `c < R_H` this is the earlier single-scale H5; for graphs with no region (`λ* = Q`)
 `hard` says `|Γ| ≤ C (m/Q)^b E`.
+
+**Limitation at `k = 2`** (project lead, 2026-12-23; B105, B103): the clauses are unchanged, and they
+exclude targets whose `γ⁻` component does not vanish at `k⁻ = 0`: `integrable` fails for these
+(argued and tested by script, not proved in Lean).
 
 **All-orders:** the `k ≤ 2` guards (#47); `integrable` is the mixed 4-d formulation, exact only at
 one loop (#48); the clauses are single-scale and bound composite subtracted integrands (#52). -/

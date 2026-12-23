@@ -322,9 +322,10 @@ theorem uvSubtraction_neg {F : ℂ → ℝ → ℂ} (hF : UVLimits F) (μ : ℝ)
     funext fun ε => by
       obtain ⟨⟨a, ha⟩, b, hb⟩ := hF ε
       exact uvLogCoeff_neg ha hb
-  obtain ⟨⟨a, ha⟩, b, hb⟩ := hF ε
+  obtain ⟨⟨a, ha⟩, -⟩ := hF ε
+  obtain ⟨⟨a₀, ha₀⟩, b₀, hb₀⟩ := hF 0
   simp only [uvSubtraction, uvCompensator]
-  rw [hlog, deriv.neg, uvLead_neg ha, uvLogCoeff_neg ha hb]
+  rw [hlog, deriv.neg, uvLead_neg ha, uvLogCoeff_neg ha₀ hb₀]
   ring
 
 /-- **[R.15a.3.E.h2m8] Opposite UV inputs give opposite UV values** ([R.15a.d1a]; step (4) of

@@ -447,6 +447,16 @@ P0.F1d | DISFact.DR.hasDerivAt_feynDen | FeynmanParam.lean:37 | Derivative of th
 P0.F1e | DISFact.DR.hasDerivAt_feynPrim | FeynmanParam.lean:48 | Antiderivative
 P0.F1f | DISFact.DR.continuousOn_feynIntegrand | FeynmanParam.lean:63 | The integrand `1/(x A + (1 − x) B)²` is continuous on `[0, 1]`
 P0.F1 | DISFact.DR.feynman_two | FeynmanParam.lean:74 | Two-denominator Feynman parametrization (Peskin–Schroeder (A.40))
+P0.d40 | DISFact.DR.IsLimCont | LimitCont.lean:22 | `G` continues the `η → 0⁺` limit of `v` to the ball of radius `r` around `0`
+P0.d41 | DISFact.DR.limCont | LimitCont.lean:29 | The continued limit (B102 (E), project lead 2026-12-22)
+P0.d40a | DISFact.DR.IsLimCont.eq | LimitCont.lean:34 | Uniqueness
+P0.d41a | DISFact.DR.limCont_eq | LimitCont.lean:73 | The continued limit is the value of any continuation [P0.d40]
+P0.d40b | DISFact.DR.exists_isLimCont | LimitCont.lean:82 | Existence
+P0.d42 | DISFact.DR.limCont_eventuallyEq | LimitCont.lean:101 | The practical lemma
+P0.d42a | DISFact.DR.limCont_eventuallyEq_limUnder | LimitCont.lean:113 | Nothing changes where the limit exists on both sides
+P0.d42b | DISFact.DR.limCont_congr | LimitCont.lean:124 | The continued limit depends only on `v η` for small `η > 0`
+P0.d42c | DISFact.DR.limCont_zero | LimitCont.lean:133 | The continued limit of the zero family is `0`, at every `ε`
+P0.d42d | DISFact.DR.limCont_add | LimitCont.lean:140 | Additivity near `0`
 P0.M2.1 | DISFact.DR.masslessBubble_of_re_pos | MasslessBubbleProof.lean:20 | Massless bubble on the convergent strip
 P0.M2.2 | DISFact.DR.masslessBubble_of_not_re_pos | MasslessBubbleProof.lean:32 | Massless bubble off the convergent strip
 P0.M0c | DISFact.DR.gamma_ne_zero_codiscrete | MasterIntegrals.lean:15 | Off a discrete set of `s`, neither `Γ(s/2)` nor `Γ(b − s/2)` is at a pole
@@ -949,13 +959,14 @@ G.35s.d4 | DISFact.uvBump | UVSubtraction.lean:27 | Normalized bump `b(t) = μ²
 G.35s.d5 | DISFact.uvLead | UVSubtraction.lean:30 | Degree-0 coefficient of the large-`t` expansion
 G.35s.d6 | DISFact.uvLogCoeff | UVSubtraction.lean:33 | `t⁻¹` coefficient of the large-`t` expansion
 G.35s.d7 | DISFact.uvCompensator | UVSubtraction.lean:37 | Compensator coefficient `C = ∂_ε A_ε|_{ε=0}` (option (iii′))
-G.35s.d8 | DISFact.uvSubtraction | UVSubtraction.lean:53 | The option (iii′) subtraction term of one UV subgraph at fixed `l⁺`, `r = 0`...
-G.35s.6 | DISFact.tendsto_uvBump_radialDimReg | UVSubtraction.lean:59 | The bump has dim-reg value `→ 1` (obligation 1 of the lead's review of #22)
-G.35s.7 | DISFact.radialDimReg_asymptote_eventually | UVSubtraction.lean:92 | Dim-reg value of the asymptote (obligation 2 of the lead's review of #22)
-G.35s.d9a | DISFact.rayLead | UVSubtraction.lean:110 | Ray coefficients of `F
-G.35s.d9b | DISFact.rayLin | UVSubtraction.lean:114 | The `λ⁻¹` ray coefficient `F₋₁(ŵ)`
-G.35s.d9c | DISFact.rayLog | UVSubtraction.lean:118 | The `λ⁻²` ray coefficient `A(ŵ)`
-G.35s.d9 | DISFact.uvSubtractionRay | UVSubtraction.lean:132 | The option (iii′) subtraction for the 4-dimensional integrand, along rays (de...
+G.35s.d8 | DISFact.uvSubtraction | UVSubtraction.lean:60 | The option (iii′) subtraction term of one UV subgraph at fixed `l⁺`, `r = 0`...
+G.35s.9 | DISFact.uvSubtraction_zero | UVSubtraction.lean:67 | At `ε = 0` the subtraction [G.35s.d8] is the 4-dimensional asymptote with the...
+G.35s.6 | DISFact.tendsto_uvBump_radialDimReg | UVSubtraction.lean:74 | The bump has dim-reg value `→ 1` (obligation 1 of the lead's review of #22)
+G.35s.7 | DISFact.radialDimReg_asymptote_eventually | UVSubtraction.lean:107 | Dim-reg value of the asymptote (obligation 2 of the lead's review of #22)
+G.35s.d9a | DISFact.rayLead | UVSubtraction.lean:125 | Ray coefficients of `F
+G.35s.d9b | DISFact.rayLin | UVSubtraction.lean:129 | The `λ⁻¹` ray coefficient `F₋₁(ŵ)`
+G.35s.d9c | DISFact.rayLog | UVSubtraction.lean:133 | The `λ⁻²` ray coefficient `A(ŵ)`
+G.35s.d9 | DISFact.uvSubtractionRay | UVSubtraction.lean:149 | The option (iii′) subtraction for the 4-dimensional integrand, along rays (de...
 H1.d1 | DISFact.DRIntegrand | WilsonAxioms.lean:23 | Integrand of one regulated integration
 H1.d2 | DISFact.DimReg | WilsonAxioms.lean:28 | A dimensional-regularization functional
 H1.d3 | DISFact.DR.gaussian | WilsonAxioms.lean:37 | Gaussian `exp(−(|v|² + |k_⊥|²))`

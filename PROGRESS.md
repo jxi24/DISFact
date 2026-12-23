@@ -130,6 +130,25 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7.h76.h1 | `DISFact.targetFinset_relabel_singleton` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
 | P4.h7.h76 | `DISFact.sum_evalD_target_bornHandbag_labellings` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
 | P4.h7.h77 | `DISFact.sum_evalD_target_bornAntiHandbag_labellings` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| R.15c.1.m1 | `DISFact.flipFun` | `DISFact/Assembly/BornVariables.lean` | def | def |  |
+| R.15c.1.m2 | `DISFact.flipFun_flipFun` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m3 | `DISFact.measurable_flipFun` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m4 | `DISFact.flipEquiv` | `DISFact/Assembly/BornVariables.lean` | def | def |  |
+| R.15c.1.m5 | `DISFact.flipJac` | `DISFact/Assembly/BornVariables.lean` | def | def |  |
+| R.15c.1.m5 | `DISFact.flipJac_nonneg` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m5 | `DISFact.measurable_flipJac` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m6 | `DISFact.lintegral_flip` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m7 | `DISFact.map_flip_withDensity` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m8 | `DISFact.integrable_flip_iff` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m9 | `DISFact.GE.flipLoop` | `DISFact/Assembly/BornVariables.lean` | def | def |  |
+| R.15c.1.m10 | `DISFact.GE.measurePreserving_affine` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m11 | `DISFact.GE.measurableEmbedding_affine` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m12 | `DISFact.GE.integrable_flipLoop_iff` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m13 | `DISFact.GE.assembleD_of_oneCut` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m14 | `DISFact.GE.assembleMinusD_of_oneCut` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m15 | `DISFact.GE.termEvalPlusAt_eq_flip` | `DISFact/Assembly/BornVariables.lean` | theorem | proved | The two evaluators agree pointwise up to the Jacobian |
+| R.15c.1.m16a | `DISFact.GE.integrable_oneLoop_iff` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
+| R.15c.1.m16 | `DISFact.GE.integrable_termEvalPlusAt_iff` | `DISFact/Assembly/BornVariables.lean` | theorem | proved | The integrals of the two evaluators agree |
 | R.15c.1.h83 | `DISFact.PairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | def | def |  |
 | R.15c.1.h83 | `DISFact.approxTerm_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | The approximation keeps gluon pair projections on gluon lines |
 | R.15c.1.h84 | `DISFact.regionRemainderExpr_pairGluonWF` | `DISFact/Assembly/BubblePairs.lean` | theorem | proved | Remainder terms keep gluon pair projections on gluon lines |
@@ -377,11 +396,13 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h19 | `DISFact.dimRegContinuityAt_of_terms` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | One-graph reduction, term by term |
 | R.15c.1.h16 | `DISFact.termEvalD_sub_termUVValueD_of_tree` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | The `d`-extended value of a tree term |
 | R.15c.1.h17 | `DISFact.termEval_of_uvSub_nil` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | The 4-d value of a tree term |
+| R.15c.1.h18a | `DISFact.tendsto_term_of_tree_integrand` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | One tree term, general limit integrand |
 | R.15c.1.h18 | `DISFact.tendsto_term_of_tree` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | One tree term, from the hypotheses of [R.15c.1.h14] |
 | R.15c.1.h20 | `DISFact.Subtraction.remainder_mem` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | The remainder stays in an invariant subgroup |
 | R.15c.1.h21 | `DISFact.regionRemainderExpr_support_fields` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Fields of the remainder terms |
 | R.15c.1.h22 | `DISFact.tendsto_term_of_remainder_tree` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Remainder terms of a tree graph |
-| R.15c.1.h85 | `DISFact.termEvalDAt_zero_eq_termEvalAt` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | The `d = 4` bridge, integrated |
+| R.15c.1.h22a | `DISFact.tendsto_term_of_remainder_tree_integrand` | `DISFact/Assembly/DimRegTermLimit.lean` | theorem | proved | Remainder terms of a tree graph, general limit integrand |
+| R.15c.1.h85 | `DISFact.termEvalDAt_zero_eq_termEvalPlusAt` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | The `d = 4` bridge, integrated |
 | R.15c.1.h86 | `DISFact.dominated_hyps_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Hypotheses of [R.15c.1.h14] from a finite `ε`-decomposition |
 | R.15c.1.h87 | `DISFact.tendsto_term_of_remainder_tree_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | Remainder terms of a tree graph from a decomposition |
 | R.15c.1.h88 | `DISFact.termEvalDAt_eq_sum_of_decomp` | `DISFact/Assembly/DimRegTreeLimit.lean` | theorem | proved | The decomposition of [GE.E29] from the pre-integrand |
@@ -455,7 +476,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s1.z | `DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Order-one DIS graphs outside the cut-adjacent classes |
 | P4.h8.s1 | `DISFact.sum_regionTermValue_one_eq_adjacent` | `DISFact/Assembly/Factorize.lean` | theorem | proved | DIS-side classification at order one |
 | P4.h8.s2 | `DISFact.sum_born_pdfBare_one_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF-side classification at order one |
-| P4.h8.s3 | `DISFact.sum_regionTermValue_adjacent_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Family matching at order one |
+| P4.h8.s3 | `DISFact.sum_regionTermValue_adjacent_eq_wilson` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Family matching at order one |
 | P4.h8 | `DISFact.sum_regionTermValue_one_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Labelled order-one Ward matching |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
@@ -600,6 +621,64 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.m7 | `DISFact.orderOneWilsonLabellings_subset` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
 | P4.h8.s2.m8 | `DISFact.partonOptionEquiv` | `DISFact/Assembly/OrderOneClassify.lean` | def | def |  |
 | P4.h8.s2.m9 | `DISFact.sum_parton_eq` | `DISFact/Assembly/OrderOneClassify.lean` | theorem | proved |  |
+| P4.h8.m.d7 | `DISFact.OrderOne.zcomb` | `DISFact/Assembly/OrderOneCutRouting.lean` | def | def |  |
+| P4.h8.m.h10 | `DISFact.OrderOne.sum_two_loops` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h11 | `DISFact.OrderOne.flow_expand` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h12 | `DISFact.OrderOne.zcomb_change` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.d8 | `DISFact.OrderOne.cutHat` | `DISFact/Assembly/OrderOneCutRouting.lean` | def | def |  |
+| P4.h8.m.d9 | `DISFact.OrderOne.cutWeight` | `DISFact/Assembly/OrderOneCutRouting.lean` | def | def |  |
+| P4.h8.m.d10 | `DISFact.OrderOne.cutLoops` | `DISFact/Assembly/OrderOneCutRouting.lean` | def | def |  |
+| P4.h8.m.h13a | `DISFact.OrderOne.eq_or_eq_of_two` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h13b | `DISFact.OrderOne.lineMomentum_two_loops` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h13c | `DISFact.OrderOne.cutTarget_two_loops` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h13d | `DISFact.OrderOne.assembleD_two_loops` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h13e | `DISFact.OrderOne.hardMap_two_loops` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h13f | `DISFact.OrderOne.integral_one_free` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h13 | `DISFact.OrderOne.termEvalDAt_two_loop_cut` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h14 | `DISFact.OrderOne.zcomb_cutLoops` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h15 | `DISFact.OrderOne.integral_cut_line` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h16 | `DISFact.OrderOne.integral_sign_shift` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h17 | `DISFact.OrderOne.integral_two_loop_cut_routing` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved | Routing independence of a two-loop `hardPlus` term with one cut line |
+| P4.h8.m.h18 | `DISFact.OrderOne.ltCoeff_zero` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h19 | `DISFact.OrderOne.preIntegrandD_congr_momenta` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.d11 | `DISFact.OrderOne.projTerm` | `DISFact/Assembly/OrderOneCutRouting.lean` | def | def |  |
+| P4.h8.m.d12 | `DISFact.OrderOne.projLoops` | `DISFact/Assembly/OrderOneCutRouting.lean` | def | def |  |
+| P4.h8.m.h20 | `DISFact.OrderOne.mem_inflowLoops_of_spans` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h21 | `DISFact.OrderOne.projTerm_momenta` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h22 | `DISFact.OrderOne.lineMomentum_of_zcomb` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m.h23 | `DISFact.OrderOne.exists_solveLoops_single` | `DISFact/Assembly/OrderOneCutRouting.lean` | theorem | proved |  |
+| P4.h8.m1 | `DISFact.OrderOne.isRegion_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m2 | `DISFact.OrderOne.quarkAttach_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m3 | `DISFact.OrderOne.oneTargetGluon_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m.d1 | `DISFact.OrderOne.adjTerm` | `DISFact/Assembly/OrderOneMatch.lean` | def | def |  |
+| P4.h8.m.d2 | `DISFact.OrderOne.adjTerm₀` | `DISFact/Assembly/OrderOneMatch.lean` | def | def |  |
+| P4.h8.m4 | `DISFact.OrderOne.nodup_fields_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m5 | `DISFact.OrderOne.slots_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m.d3 | `DISFact.OrderOne.adjChain` | `DISFact/Assembly/OrderOneMatch.lean` | def | def |  |
+| P4.h8.m6 | `DISFact.OrderOne.openChain_adjacent_relabel` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m7 | `DISFact.OrderOne.closedFermionLoops_adjacent_relabel` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m8 | `DISFact.OrderOne.colorFactorD_adjacent_relabel` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m9 | `DISFact.OrderOne.gnum_adjTerm` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m10 | `DISFact.OrderOne.preIntegrandD_adjTerm` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved | Pre-integrand of the projected cut-adjacent term along a relabelling |
+| P4.h8.m11 | `DISFact.OrderOne.termEvalDAt_adjTerm` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m16 | `DISFact.OrderOne.not_proportional_of_spans` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m19 | `DISFact.OrderOne.legs_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m17 | `DISFact.OrderOne.lines_ne_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m18 | `DISFact.OrderOne.onShellInsertion_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m20 | `DISFact.OrderOne.forms_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m.d13 | `DISFact.OrderOne.adjCutEnd` | `DISFact/Assembly/OrderOneMatch.lean` | def | def |  |
+| P4.h8.m21 | `DISFact.OrderOne.solveLoops_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m22 | `DISFact.OrderOne.qCoeff_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m23 | `DISFact.OrderOne.flow_det_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m24 | `DISFact.OrderOne.inflow_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m25 | `DISFact.OrderOne.termEvalDAt_adjTerm₀_cut` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m26 | `DISFact.OrderOne.preIntegrandD_adjTerm₀_congr` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m12 | `DISFact.OrderOne.integral_termEvalDAt_adjTerm₀_routing` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved | Routing independence of the projected cut-adjacent term |
+| P4.h8.r1 | `DISFact.OrderOne.evalD_adjacent_relabel` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved | Relabelling invariance of the projected cut-adjacent term |
+| P4.h8.r2.h6 | `DISFact.OrderOne.pdfGraphValue_of_spans` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.r2 | `DISFact.OrderOne.pdfGraphValue_wilson_relabel` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved | Relabelling invariance of the one-emission Wilson values |
+| P4.h8.m13 | `DISFact.OrderOne.sum_pdfGraphValue_wilson` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
+| P4.h8.m14 | `DISFact.OrderOne.sum_regionTerm_adjacent` | `DISFact/Assembly/OrderOneMatch.lean` | theorem | proved |  |
 | P4.h8.s2.z32 | `DISFact.pdfPreIntegrandD_eq_zero_of_gluonic` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z33 | `DISFact.pdfGraphValue_one_eq_zero_of_gluonic` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
 | P4.h8.s2.z4 | `DISFact.pdfGraphValue_one_eq_zero_of_targetOnly` | `DISFact/Assembly/OrderOnePdf.lean` | theorem | proved |  |
@@ -638,6 +717,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.z22 | `DISFact.breakpoints_length_le_one` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z23 | `DISFact.termEvalD_eq_zero_of_breakpoints` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z24 | `DISFact.hardShape_one_spec` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z24a | `DISFact.eikCoord_eq_false_of_single_line` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z25 | `DISFact.loopCoeff_of_target_like` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z26 | `DISFact.exists_cutWilson_left` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z27 | `DISFact.pdfGraphValue_eq_zero_of_single_line` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
@@ -649,6 +729,115 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.z29 | `DISFact.OrderOnePdfData.pair_y` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z30 | `DISFact.OrderOnePdfData.loopCoeff_op` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z31 | `DISFact.OrderOnePdfData.target_like` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.r1.h1 | `DISFact.OrderOne.TargetSpans` | `DISFact/Assembly/OrderOneRelabel.lean` | def | def |  |
+| P4.h8.r1.h2 | `DISFact.OrderOne.hardShape_eq_tree_of_spans` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r1.h3 | `DISFact.OrderOne.uvSubsOf_eq_nil_of_spans` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r1.h4 | `DISFact.OrderOne.targetSpans_of_lines` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r1.h5 | `DISFact.OrderOne.targetSpans_of_unrelabel` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r1.h6 | `DISFact.OrderOne.targetSpans_adjacent` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r2.h1 | `DISFact.OrderOne.targetSpans_wilson` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r1.d1a | `DISFact.OrderOne.treeMat` | `DISFact/Assembly/OrderOneRelabel.lean` | def | def |  |
+| P4.h8.r1.d1b | `DISFact.OrderOne.treeTgt` | `DISFact/Assembly/OrderOneRelabel.lean` | def | def |  |
+| P4.h8.r1.d1c | `DISFact.OrderOne.treeAsm` | `DISFact/Assembly/OrderOneRelabel.lean` | def | def |  |
+| P4.h8.r1.d1d | `DISFact.OrderOne.treeHardCut` | `DISFact/Assembly/OrderOneRelabel.lean` | def | def |  |
+| P4.h8.r1.d1e | `DISFact.OrderOne.treeHardMap` | `DISFact/Assembly/OrderOneRelabel.lean` | def | def |  |
+| P4.h8.r1.d1f | `DISFact.OrderOne.treeJac` | `DISFact/Assembly/OrderOneRelabel.lean` | def | def |  |
+| P4.h8.r1.d1 | `DISFact.OrderOne.treeValueAt` | `DISFact/Assembly/OrderOneRelabel.lean` | def | def |  |
+| P4.h8.r1.h7 | `DISFact.OrderOne.termEvalDAt_eq_treeValueAt` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r1.h8 | `DISFact.OrderOne.treeValueAt_congr_cut` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r1.h9 | `DISFact.OrderOne.tgtLoop_unrelabel` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved |  |
+| P4.h8.r1.h10 | `DISFact.OrderOne.termEvalDAt_unrelabel_of` | `DISFact/Assembly/OrderOneRelabel.lean` | theorem | proved | Transport of [GE.E29] along a relabelling, for any number of loops |
+| P4.h8.r1.d2 | `DISFact.OrderOne.OneTargetGluon` | `DISFact/Assembly/OrderOneRelabelPre.lean` | structure | def |  |
+| P4.h8.r1.h11 | `DISFact.OrderOne.OneTargetGluon.relabel` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h12 | `DISFact.OrderOne.gluonReps_of_one` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h13 | `DISFact.OrderOne.tgtGluonReps_of_one` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.d3 | `DISFact.OrderOne.tgtEnds` | `DISFact/Assembly/OrderOneRelabelPre.lean` | def | def |  |
+| P4.h8.r1.h14 | `DISFact.OrderOne.tgtGluonKEntry_of_one` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.d5 | `DISFact.OrderOne.vertexCoupling` | `DISFact/Assembly/OrderOneRelabelPre.lean` | def | def |  |
+| P4.h8.r1.d4 | `DISFact.OrderOne.gluonVertexLine` | `DISFact/Assembly/OrderOneRelabelPre.lean` | def | def |  |
+| P4.h8.r1.h15 | `DISFact.OrderOne.vertexLineD_of_one` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h16a | `DISFact.OrderOne.perm_filter_map` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h16 | `DISFact.OrderOne.findField_relabel` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h17 | `DISFact.OrderOne.gluonVertexLine_relabel` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h18 | `DISFact.OrderOne.chainElemsD_relabel_of` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h19 | `DISFact.OrderOne.pairHardMatD_relabel_of_one` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h20 | `DISFact.OrderOne.preIntegrandPPT_relabel_of` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h21 | `DISFact.OrderOne.targetFactorOn_triple_of` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h22 | `DISFact.OrderOne.mergeSort_eq_of_perm` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h23 | `DISFact.OrderOne.targetFactorEdges_relabel_three` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r1.h24 | `DISFact.OrderOne.targetFactor_relabel_three` | `DISFact/Assembly/OrderOneRelabelPre.lean` | theorem | proved |  |
+| P4.h8.r2.h9 | `DISFact.OrderOne.relP` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h9 | `DISFact.OrderOne.relV` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h9 | `DISFact.OrderOne.relVP` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h9 | `DISFact.OrderOne.relF` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h9 | `DISFact.OrderOne.relK` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h10 | `DISFact.OrderOne.filter_relabel_single` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h11 | `DISFact.OrderOne.filter_relabel_pair` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h12 | `DISFact.OrderOne.any_vertices_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h13 | `DISFact.OrderOne.isPdfOp_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h14 | `DISFact.OrderOne.eikChain_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h33 | `DISFact.OrderOne.eikNext_of_slots` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h34 | `DISFact.OrderOne.eikNext_none_of` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.d4 | `DISFact.OrderOne.wTowards` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | def | def |  |
+| P4.h8.r2.d5 | `DISFact.OrderOne.wAnti` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | def | def |  |
+| P4.h8.r2.d6 | `DISFact.OrderOne.wColor` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | def | def |  |
+| P4.h8.r2.h35 | `DISFact.OrderOne.eikonalVertexColor_eq_wColor` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h15 | `DISFact.OrderOne.eikonalVertexColor_swap` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h36 | `DISFact.OrderOne.vertexColorFactor_emission` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h37 | `DISFact.OrderOne.vertexColorFactor_op` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h38 | `DISFact.OrderOne.col3_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h39 | `DISFact.OrderOne.eikLinesD_of_single` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h40 | `DISFact.OrderOne.pdfChain_of_direct` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.d3 | `DISFact.OrderOne.wilsonChainMat` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | def | def |  |
+| P4.h8.r2.h30 | `DISFact.OrderOne.pdfTargetMatD_of_one` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h47a | `DISFact.OrderOne.all_hList_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h47b | `DISFact.OrderOne.any_hList_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h47c | `DISFact.OrderOne.pdfGluonLegTarget_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h49 | `DISFact.OrderOne.eikPropagatorPlus_of_one` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h16 | `DISFact.OrderOne.IsWilsonEnd` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | def | def |  |
+| P4.h8.r2.h17 | `DISFact.OrderOne.eikonal_slots_wilson` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h18 | `DISFact.OrderOne.eikNext_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h19 | `DISFact.OrderOne.eikChain_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h20 | `DISFact.OrderOne.findField_op_wilson` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h21 | `DISFact.OrderOne.eikNear_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h22 | `DISFact.OrderOne.eikNear_wilson` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h23 | `DISFact.OrderOne.eikonalVertexColor_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h41 | `DISFact.OrderOne.emission_slots_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h24 | `DISFact.OrderOne.colorFactorD_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.d1 | `DISFact.OrderOne.wilsonPropEnd` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | def | def |  |
+| P4.h8.r2.h25 | `DISFact.OrderOne.wilsonNear` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | def | def |  |
+| P4.h8.r2.h26 | `DISFact.OrderOne.pdfGluonLegTarget_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h27 | `DISFact.OrderOne.eikPropagatorPlus_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h28 | `DISFact.OrderOne.eikLinesD_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.d2 | `DISFact.OrderOne.wilsonChainEnds` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | def | def |  |
+| P4.h8.r2.h29 | `DISFact.OrderOne.pdfChain_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h42 | `DISFact.OrderOne.oneTargetGluon_wilson` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h43 | `DISFact.OrderOne.emission_filter_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h31 | `DISFact.OrderOne.pdfPreIntegrandD_wilson_relabel_eq` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h32 | `DISFact.OrderOne.closedFermionLoops_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved |  |
+| P4.h8.r2.h4 | `DISFact.OrderOne.preIntegrandD_wilson_relabel` | `DISFact/Assembly/OrderOneRelabelWilson.lean` | theorem | proved | Pre-integrand of the Wilson graph along a relabelling |
+| P4.h8.m.h1 | `DISFact.OrderOne.measurePreserving_sign_shift` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.d4 | `DISFact.OrderOne.shear` | `DISFact/Assembly/OrderOneRouting.lean` | def | def |  |
+| P4.h8.m.h2 | `DISFact.OrderOne.integral_shear` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.h3 | `DISFact.OrderOne.integral_two_loops` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.h2a | `DISFact.OrderOne.momentum_volume_invariant` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.d5 | `DISFact.OrderOne.loopLC` | `DISFact/Assembly/OrderOneRouting.lean` | def | def |  |
+| P4.h8.m.h5 | `DISFact.OrderOne.integral_pinned_change` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.h5a | `DISFact.OrderOne.integral_pinned_change'` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.d6 | `DISFact.OrderOne.IsFlow` | `DISFact/Assembly/OrderOneRouting.lean` | def | def |  |
+| P4.h8.m.h6 | `DISFact.OrderOne.IsFlow.comb` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.h7 | `DISFact.OrderOne.isFlow_loop` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.h8 | `DISFact.OrderOne.flow_basis` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.m.h9 | `DISFact.OrderOne.flow_det_wilson` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.r2.h2 | `DISFact.OrderOne.wilsonCutEnd` | `DISFact/Assembly/OrderOneRouting.lean` | def | def |  |
+| P4.h8.r2.h3 | `DISFact.OrderOne.wilsonCutEnd_cut` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.r2.h44 | `DISFact.OrderOne.termEvalDAt_of_noCut` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.r2.h48 | `DISFact.OrderOne.tgtLoop_of_spans` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.r2.h45 | `DISFact.OrderOne.preIntegrandD_wilson_congr` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.r2.h46 | `DISFact.OrderOne.lineMomentum_change` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.r2.h47d | `DISFact.OrderOne.pinPlus_of_eikCoord` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.r2.h47 | `DISFact.OrderOne.pinPlus_wilson` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved |  |
+| P4.h8.r2.h5 | `DISFact.OrderOne.integral_termEvalDAt_wilson_routing` | `DISFact/Assembly/OrderOneRouting.lean` | theorem | proved | Routing independence of the Wilson graph at the pinned loop |
 | P4.h8.s1.z1 | `DISFact.IsTargetOnlyInsertion` | `DISFact/Assembly/OrderOneTargetOnly.lean` | def | def | Target-only insertion |
 | P4.h8.s1.z3 | `DISFact.orderOne_vertex_kind` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
 | P4.h8.s1.z4 | `DISFact.two_le_gPower_of_ne` | `DISFact/Assembly/OrderOneTargetOnly.lean` | theorem | proved |  |
@@ -685,6 +874,103 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.h13 | `DISFact.DiracTraceRules.ward_one_gluon_onShell_reverse` | `DISFact/Assembly/OrderOneWard.lean` | theorem | proved |  |
 | P4.h8.h14 | `DISFact.orderOneWard_prescription` | `DISFact/Assembly/OrderOneWard.lean` | theorem | proved |  |
 | P4.h8.h15 | `DISFact.limUnder_orderOneWard_rescale` | `DISFact/Assembly/OrderOneWard.lean` | theorem | proved |  |
+| P4.h8.w.d12 | `DISFact.OrderOne.cutSlopeAbs` | `DISFact/Assembly/OrderOneWardCut.lean` | def | def |  |
+| P4.h8.w.d13 | `DISFact.OrderOne.cutMinusMap` | `DISFact/Assembly/OrderOneWardCut.lean` | def | def |  |
+| P4.h8.w.h21 | `DISFact.OrderOne.lintegral_cutMinus` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved |  |
+| P4.h8.w.h22 | `DISFact.OrderOne.measurePreserving_cutMinusMap` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved |  |
+| P4.h8.w.h23 | `DISFact.OrderOne.measurePreserving_rearrange` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved |  |
+| P4.h8.w.h23a | `DISFact.OrderOne.measurePreserving_prodComm4` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved |  |
+| P4.h8.w.h24 | `DISFact.OrderOne.integral_cut_slice` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved | DIS side of the loop integral |
+| P4.h8.w.h25 | `DISFact.OrderOne.integral_pinned_slice` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved | Wilson side of the loop integral |
+| P4.h8.w.d14 | `DISFact.OrderOne.wardKernel` | `DISFact/Assembly/OrderOneWardCut.lean` | def | def |  |
+| P4.h8.w.h26 | `DISFact.OrderOne.integrable_mul_wardKernel` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved |  |
+| P4.h8.w.h27 | `DISFact.OrderOne.exists_tendsto_wardKernel` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved |  |
+| P4.h8.w.h28 | `DISFact.OrderOne.limUnder_wardKernel` | `DISFact/Assembly/OrderOneWardCut.lean` | theorem | proved |  |
+| P4.h8.w.d32 | `DISFact.OrderOne.wardBorn` | `DISFact/Assembly/OrderOneWardDis.lean` | def | def |  |
+| P4.h8.w.h49 | `DISFact.OrderOne.ward_propagator` | `DISFact/Assembly/OrderOneWardDis.lean` | theorem | proved |  |
+| P4.h8.w.h50 | `DISFact.OrderOne.closedFermionLoops_adjacent_zero` | `DISFact/Assembly/OrderOneWardDis.lean` | theorem | proved |  |
+| P4.h8.w.h50a | `DISFact.OrderOne.preIntegrandPPT_adjChain` | `DISFact/Assembly/OrderOneWardDis.lean` | theorem | proved |  |
+| P4.h8.w.h51 | `DISFact.OrderOne.adjTerm₀_momenta` | `DISFact/Assembly/OrderOneWardDis.lean` | theorem | proved |  |
+| P4.h8.w.h52 | `DISFact.OrderOne.preIntegrandD_adjacent_eq` | `DISFact/Assembly/OrderOneWardDis.lean` | theorem | proved |  |
+| P4.h8.w.h53 | `DISFact.OrderOne.integral_adjacent_eq` | `DISFact/Assembly/OrderOneWardDis.lean` | theorem | proved | Loop integral of the projected cut-adjacent representative |
+| P4.h8.w.d2 | `DISFact.OrderOne.WardVar` | `DISFact/Assembly/OrderOneWardH3.lean` | abbrev | def |  |
+| P4.h8.w.d3 | `DISFact.OrderOne.lcSub` | `DISFact/Assembly/OrderOneWardH3.lean` | def | def |  |
+| P4.h8.w.d4 | `DISFact.OrderOne.legWeight` | `DISFact/Assembly/OrderOneWardH3.lean` | def | def |  |
+| P4.h8.w.d5 | `DISFact.OrderOne.legDist` | `DISFact/Assembly/OrderOneWardH3.lean` | def | def |  |
+| P4.h8.w.d6 | `DISFact.OrderOne.WardLegs` | `DISFact/Assembly/OrderOneWardH3.lean` | structure | def |  |
+| P4.h8.w.h6 | `DISFact.OrderOne.wardLegs_left` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h7 | `DISFact.OrderOne.wardLegs_right` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.d7 | `DISFact.OrderOne.legMajorant` | `DISFact/Assembly/OrderOneWardH3.lean` | def | def |  |
+| P4.h8.w.h8 | `DISFact.OrderOne.legMajorant_nonneg_even` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h9 | `DISFact.OrderOne.integrable_legMajorant` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h10 | `DISFact.OrderOne.legWeight_mem` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h11 | `DISFact.OrderOne.legWeight_le_majorant` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.d8 | `DISFact.OrderOne.plusGrowth` | `DISFact/Assembly/OrderOneWardH3.lean` | def | def |  |
+| P4.h8.w.h12 | `DISFact.OrderOne.integrable_plusGrowth` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.d9 | `DISFact.OrderOne.PoleRegular` | `DISFact/Assembly/OrderOneWardH3.lean` | def | def |  |
+| P4.h8.w.h13 | `DISFact.OrderOne.PoleRegular.sum` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.d10 | `DISFact.OrderOne.sliceAmp` | `DISFact/Assembly/OrderOneWardH3.lean` | def | def |  |
+| P4.h8.w.h14 | `DISFact.OrderOne.sliceAmp_eq_zero` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h15 | `DISFact.OrderOne.continuousOn_sliceAmp` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h16 | `DISFact.OrderOne.aestronglyMeasurable_sliceAmp` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.d11 | `DISFact.OrderOne.sliceMajorant` | `DISFact/Assembly/OrderOneWardH3.lean` | def | def |  |
+| P4.h8.w.h17 | `DISFact.OrderOne.integrable_sliceMajorant` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h18 | `DISFact.OrderOne.exists_sliceAmp_bound` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h19 | `DISFact.OrderOne.integrable_sliceAmp` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved |  |
+| P4.h8.w.h20 | `DISFact.OrderOne.exists_poleRegular_sliceAmp` | `DISFact/Assembly/OrderOneWardH3.lean` | theorem | proved | The three-leg amplitude on the slice satisfies the hypotheses of the pole limit [P4.h8.w17] |
+| P4.h8.w.h5a | `DISFact.OrderOne.flatMatD_ward_smul` | `DISFact/Assembly/OrderOneWardHard.lean` | theorem | proved |  |
+| P4.h8.w.h5 | `DISFact.OrderOne.pairHardMatD_adjChain` | `DISFact/Assembly/OrderOneWardHard.lean` | theorem | proved |  |
+| P4.h8.w.h54 | `DISFact.OrderOne.evalD_adjacent_eq_pole` | `DISFact/Assembly/OrderOneWardMatch.lean` | theorem | proved |  |
+| P4.h8.w.h55 | `DISFact.OrderOne.pdfGraphValue_wilson_eq_pole` | `DISFact/Assembly/OrderOneWardMatch.lean` | theorem | proved |  |
+| P4.h8.m15 | `DISFact.OrderOne.evalD_adjacent_eq_wilson` | `DISFact/Assembly/OrderOneWardMatch.lean` | theorem | proved | Ward matching of the representatives at a fixed emission side |
+| P4.h8.w.d31 | `DISFact.OrderOne.wardConst` | `DISFact/Assembly/OrderOneWardPdf.lean` | def | def |  |
+| P4.h8.w.h44 | `DISFact.OrderOne.eikonalProp_mul_coupling` | `DISFact/Assembly/OrderOneWardPdf.lean` | theorem | proved |  |
+| P4.h8.w.h45 | `DISFact.OrderOne.wilsonChainMat_eq` | `DISFact/Assembly/OrderOneWardPdf.lean` | theorem | proved |  |
+| P4.h8.w.h47 | `DISFact.OrderOne.preIntegrandD_wilson_eq` | `DISFact/Assembly/OrderOneWardPdf.lean` | theorem | proved |  |
+| P4.h8.w.h47a | `DISFact.OrderOne.integral_pinned_loops` | `DISFact/Assembly/OrderOneWardPdf.lean` | theorem | proved |  |
+| P4.h8.w.h48 | `DISFact.OrderOne.integral_wilson_eq` | `DISFact/Assembly/OrderOneWardPdf.lean` | theorem | proved | Loop integral of the Wilson representative |
+| P4.h8.w.d22 | `DISFact.OrderOne.wardProj` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.d23 | `DISFact.OrderOne.wardSum` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.d24 | `DISFact.OrderOne.wardSlice` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.h40 | `DISFact.OrderOne.exists_poleRegular_wardSlice` | `DISFact/Assembly/OrderOneWardSlice.lean` | theorem | proved |  |
+| P4.h8.w.h40a | `DISFact.OrderOne.wardSum_eq` | `DISFact/Assembly/OrderOneWardSlice.lean` | theorem | proved |  |
+| P4.h8.w.d25 | `DISFact.OrderOne.adjCoeff` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.d26 | `DISFact.OrderOne.adjQ` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.d27 | `DISFact.OrderOne.wilsonCoeff` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.h41a | `DISFact.OrderOne.ward_loops` | `DISFact/Assembly/OrderOneWardSlice.lean` | theorem | proved |  |
+| P4.h8.w.d33 | `DISFact.OrderOne.loopIx` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.h41b | `DISFact.OrderOne.loopIx_ne` | `DISFact/Assembly/OrderOneWardSlice.lean` | theorem | proved |  |
+| P4.h8.w.h41c | `DISFact.OrderOne.coord_cast` | `DISFact/Assembly/OrderOneWardSlice.lean` | theorem | proved |  |
+| P4.h8.w.d28 | `DISFact.OrderOne.adjRouting` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.d29 | `DISFact.OrderOne.wilsonRouting` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.d30 | `DISFact.OrderOne.lcComb` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.d34 | `DISFact.OrderOne.adjK` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.d35 | `DISFact.OrderOne.wilK` | `DISFact/Assembly/OrderOneWardSlice.lean` | def | def |  |
+| P4.h8.w.h41 | `DISFact.OrderOne.lineMomentum_adjRouting` | `DISFact/Assembly/OrderOneWardSlice.lean` | theorem | proved |  |
+| P4.h8.w.h42 | `DISFact.OrderOne.lineMomentum_wilsonRouting` | `DISFact/Assembly/OrderOneWardSlice.lean` | theorem | proved |  |
+| P4.h8.w.h43 | `DISFact.OrderOne.lcComb_target` | `DISFact/Assembly/OrderOneWardSlice.lean` | theorem | proved |  |
+| P4.h8.w.h1 | `DISFact.OrderOne.flatMatD_metric_vec3_lT` | `DISFact/Assembly/OrderOneWardStep.lean` | theorem | proved |  |
+| P4.h8.w.h2 | `DISFact.OrderOne.flatMatD_momenta_vec3_lT` | `DISFact/Assembly/OrderOneWardStep.lean` | theorem | proved |  |
+| P4.h8.w.h3 | `DISFact.OrderOne.ward_contraction` | `DISFact/Assembly/OrderOneWardStep.lean` | theorem | proved |  |
+| P4.h8.w.h4 | `DISFact.OrderOne.flatMatD_ward` | `DISFact/Assembly/OrderOneWardStep.lean` | theorem | proved |  |
+| P4.h8.w.d15 | `DISFact.OrderOne.WardIdx` | `DISFact/Assembly/OrderOneWardSum.lean` | abbrev | def |  |
+| P4.h8.w.d16 | `DISFact.OrderOne.wardAmp` | `DISFact/Assembly/OrderOneWardSum.lean` | def | def |  |
+| P4.h8.w.d17 | `DISFact.OrderOne.wardColor` | `DISFact/Assembly/OrderOneWardSum.lean` | def | def |  |
+| P4.h8.w.d18 | `DISFact.OrderOne.wardHIdx` | `DISFact/Assembly/OrderOneWardSum.lean` | def | def |  |
+| P4.h8.w.d19 | `DISFact.OrderOne.adjAssign` | `DISFact/Assembly/OrderOneWardSum.lean` | def | def |  |
+| P4.h8.w.d20 | `DISFact.OrderOne.wilsonAssign` | `DISFact/Assembly/OrderOneWardSum.lean` | def | def |  |
+| P4.h8.w.h29 | `DISFact.OrderOne.targetFactorEdges_three` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.d21 | `DISFact.OrderOne.wardSlots` | `DISFact/Assembly/OrderOneWardSum.lean` | def | def |  |
+| P4.h8.w.h30 | `DISFact.OrderOne.targetFactorEdges_adjacent` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h31 | `DISFact.OrderOne.targetFactorEdges_wilson` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h32 | `DISFact.OrderOne.targetFactor_adjAssign` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h33 | `DISFact.OrderOne.targetFactor_wilsonAssign` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h34 | `DISFact.OrderOne.colorFactorD_adjAssign` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h35 | `DISFact.OrderOne.col_eq_of_adjacent` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h36 | `DISFact.OrderOne.sum_adjacent` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h37 | `DISFact.OrderOne.colorFactorD_wilson_eq` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h38 | `DISFact.OrderOne.vertexColorFactor_wilson_op` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
+| P4.h8.w.h39 | `DISFact.OrderOne.sum_wilson` | `DISFact/Assembly/OrderOneWardSum.lean` | theorem | proved |  |
 | R.15a.3.p2j.h18 | `DISFact.CtGraphs.flatMatD_metric_lT` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h19 | `DISFact.CtGraphs.flatMatD_momenta_lT` | `DISFact/Assembly/PartnerIdentity.lean` | theorem | proved |  |
 | R.15a.3.p2j.h22 | `DISFact.CtGraphs.photonChainMat` | `DISFact/Assembly/PartnerIdentity.lean` | def | def | Photon matrix of the Born chain |
@@ -1106,6 +1392,19 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h162 | `DISFact.CtGraphs.qCoeff_four_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
 | R.15a.3.p2j.h163 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_target` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
 | R.15a.3.p2j.h164 | `DISFact.CtGraphs.evalD_target_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved | The `A = {target}` term of the right `ctQuark` handbag vanishes |
+| GE.E32m | `DISFact.lineMomentum_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.lineMomentum_plus_pair` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.sum_lineMomentum_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.chainWilsonGraph` | `DISFact/Assembly/PdfChainGluon.lean` | abbrev | def |  |
+| GE.E32m | `DISFact.chainWilsonGraph_pdfChain` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.chainWilsonGraph_emissions` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.chainWilson_reps` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.eikLinesD_chainWilson_virtual` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved | Eikonal factor, virtual gluon from the quark line |
+| GE.E32m | `DISFact.eikLinesD_chainWilson_real` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved | Eikonal factor, real gluon from the quark line |
+| GE.E32m | `DISFact.propMom_base_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.sum_vertex_four` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.chainWilson_gluon_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
+| GE.E32m | `DISFact.eikLinesD_chainWilson_collins` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved | Collins's denominators |
 | GE.E32l | `DISFact.eikChain_stop` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32l | `DISFact.eikChain_step` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32l | `DISFact.eikNear_of_mem` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
@@ -1730,6 +2029,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d1 | `DISFact.GE.preIntegrand_eta_indep_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.preIntegrandD_eta_indep_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.tendsto_regulator_born` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
+| P5.V.d1 | `DISFact.GE.born_change_variables` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved | The two 4-d evaluators have the same integral on a Born term of the witness |
 | P5.V.d1 | `DISFact.GE.onShellInsertion_eq_false_of_order_zero` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.GE.preIntegrands_eq_zero_of_targetFactor` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
 | P5.V.d1 | `DISFact.norm_spacelikeWitness_exact_cut_pole_le` | `DISFact/Assembly/WitnessDimReg.lean` | theorem | proved |  |
@@ -2289,6 +2589,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.F1e | `DISFact.DR.hasDerivAt_feynPrim` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1f | `DISFact.DR.continuousOn_feynIntegrand` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1 | `DISFact.DR.feynman_two` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved | Two-denominator Feynman parametrization |
+| P0.d40 | `DISFact.DR.IsLimCont` | `DISFact/DimReg/LimitCont.lean` | def | def |  |
+| P0.d41 | `DISFact.DR.limCont` | `DISFact/DimReg/LimitCont.lean` | def | def | The continued limit |
+| P0.d40a | `DISFact.DR.IsLimCont.eq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Uniqueness |
+| P0.d41a | `DISFact.DR.limCont_eq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d40b | `DISFact.DR.exists_isLimCont` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Existence |
+| P0.d42 | `DISFact.DR.limCont_eventuallyEq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | The practical lemma |
+| P0.d42a | `DISFact.DR.limCont_eventuallyEq_limUnder` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Nothing changes where the limit exists on both sides |
+| P0.d42b | `DISFact.DR.limCont_congr` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d42c | `DISFact.DR.limCont_zero` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d42d | `DISFact.DR.limCont_add` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Additivity near `0` |
 | P0.M2.1 | `DISFact.DR.masslessBubble_of_re_pos` | `DISFact/DimReg/MasslessBubbleProof.lean` | theorem | proved | Massless bubble on the convergent strip |
 | P0.M2.2 | `DISFact.DR.masslessBubble_of_not_re_pos` | `DISFact/DimReg/MasslessBubbleProof.lean` | theorem | proved | Massless bubble off the convergent strip |
 | P0.M0c | `DISFact.DR.gamma_ne_zero_codiscrete` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
@@ -3775,6 +4085,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E9 | `DISFact.GE.vertexFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Vertex factor |
 | GE.E10a | `DISFact.GE.quarkLineMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of a quark line |
 | GE.E10b | `DISFact.GE.gluonLineNum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Numerator-over-denominator of a gluon line |
+| GE.E32d | `DISFact.GE.eikNearEnd` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E32d | `DISFact.GE.eikOuterGluons` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E32d | `DISFact.GE.eikEmissions` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E32d | `DISFact.GE.eikPlusAt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E10 | `DISFact.GE.lineFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Line factor |
 | GE.E10c.h1 | `DISFact.GE.pairFlow` | `DISFact/Graphs/GraphExpr.lean` | def | def | Fermion-flow orientation of a pair projection |
 | GE.E10c.h2 | `DISFact.GE.quarkPairFactor` | `DISFact/Graphs/GraphExpr.lean` | def | def | Quark pair-projection factor along the quark flow |
@@ -3816,6 +4130,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E14e | `DISFact.GE.hasCt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E14r | `DISFact.GE.ctCoeff` | `DISFact/Graphs/GraphExpr.lean` | def | def | Counterterm coefficient |
 | GE.E14s | `DISFact.GE.ctOrderSum` | `DISFact/Graphs/GraphExpr.lean` | def | def | Total counterterm order |
+| GE.E15p | `DISFact.GE.termEvalPlusAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d = 4` value at finite `i0 = η` in the variables `(ℓ⁺, ℓ_T)` |
+| GE.E15p1 | `DISFact.GE.termEvalPlusAt_of_integrable` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E15m1 | `DISFact.GE.freePartMinus` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momenta before the cut step in `(ℓ⁻, ℓ_T)` |
+| GE.E15m2 | `DISFact.GE.cutTargetPlus` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell plus component of a cut line |
+| GE.E15m3 | `DISFact.GE.cutSolvePlus` | `DISFact/Graphs/GraphExpr.lean` | def | def | The solved plus components |
+| GE.E15m4 | `DISFact.GE.assembleMinusD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Full loop momenta from `(ℓ⁻, ℓ_T)` |
+| GE.E15m5 | `DISFact.GE.cutJacMinus` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut Jacobian in `(ℓ⁻, ℓ_T)` |
+| GE.E15m6 | `DISFact.GE.hardMapMinus` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell hard kinematics in `(ℓ⁻, ℓ_T)` |
+| GE.E15m7 | `DISFact.GE.hardMapMinus_of_none` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E15 | `DISFact.GE.termEvalAt` | `DISFact/Graphs/GraphExpr.lean` | def | def | The `d = 4` value at finite `i0 = η` |
 | GE.E15a | `DISFact.GE.termEvalAt_of_integrable` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E20 | `DISFact.GE.fmul` | `DISFact/Graphs/GraphExpr.lean` | def | def | Product of flat lines |
@@ -3850,9 +4173,6 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E32a | `DISFact.GE.ndotLine` | `DISFact/Graphs/GraphExpr.lean` | def | def | A slashed vector contracted with `n` |
 | GE.E32b | `DISFact.GE.eikVertexD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Eikonal vertex |
 | GE.E32c | `DISFact.GE.pdfJunction` | `DISFact/Graphs/GraphExpr.lean` | def | def | The operator vertex in the chain |
-| GE.E32d | `DISFact.GE.eikNearEnd` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E32d | `DISFact.GE.eikOuterGluons` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
-| GE.E32d | `DISFact.GE.eikEmissions` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E32d | `DISFact.GE.eikPropagatorPlus` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E32d | `DISFact.GE.eikLinesD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Eikonal propagators |
 | GE.E32e | `DISFact.GE.pdfLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The flat line of a PDF chain |
@@ -3904,6 +4224,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E27d | `DISFact.GE.hardDirs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate regulated directions |
 | GE.E27e | `DISFact.GE.HardShape` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Shape of the dim-reg integration |
 | GE.E27f | `DISFact.GE.targetRows` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target-row matrix |
+| GE.E27g1 | `DISFact.GE.tgtCarriesLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E27g | `DISFact.GE.hardShape` | `DISFact/Graphs/GraphExpr.lean` | def | def | The shape of a routing |
 | GE.E27h | `DISFact.GE.hardShape_of_hardDirs` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E27b | `DISFact.GE.onShellInsertion` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell insertion |
@@ -3940,6 +4261,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E29i | `DISFact.GE.onShellHardPlusIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The on-shell hard loop's `l⁺` integrand |
 | GE.E29j | `DISFact.GE.onShellHardPlusIntegrand_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E29d | `DISFact.GE.hardValue` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's dim-reg integral |
+| GE.E29k | `DISFact.GE.hardMapBlob` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell hard kinematics at a given blob `k⁻` |
+| GE.E29l | `DISFact.GE.termEvalDBlobAt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E29m | `DISFact.GE.withHardDir` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop momenta along the hard direction |
+| GE.E29n | `DISFact.GE.hardValueOne` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's value at fixed blob variables |
+| GE.E29o | `DISFact.GE.hardValueOne_of_none` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.15r | `DISFact.GE.struckValueD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg value of an on-shell insertion |
 | GE.15d | `DISFact.GE.termEvalDBare` | `DISFact/Graphs/GraphExpr.lean` | def | def | The value of [GE.15] without the PDF-counterterm branch |
 | GE.18 | `DISFact.GE.disKin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Kinematic data of a DIS graph value |
@@ -4005,6 +4331,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Four-dimensional integrand of a DIS cut graph |
 | G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Regulated value of a PDF cut graph |
 | GE.E33r | `DISFact.GE.treePdfD_eq_sum_pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | theorem | proved | The order-0 PDF of the PDF-counterterm branch is the sum of the [G.36] values over the PDF cut graphs with `gPower = 0` |
+| GE.15d1 | `DISFact.GE.termEvalDBare_one_eventuallyEq` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | The value of a term with one hard loop |
+| GE.15d2 | `DISFact.GE.termEvalDBare_one_eventuallyEq_limUnder` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | Old value = new value where the old limit exists |
+| GE.E29p | `DISFact.GE.withHardDir_eq_add` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved |  |
+| GE.E29q | `DISFact.GE.withHardDir_target` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | The target legs are fixed |
 | G.16 | `DISFact.GE.pdfOp_signatures_nodup` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | GE.E9c | `DISFact.GE.eikNext_slots_swap` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | GE.E25 | `DISFact.GE.eikonalColor_slots_swap` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
@@ -4598,6 +4928,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33ab.r8 | `DISFact.GE.cutReps_relabel_nil` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r9 | `DISFact.GE.eikCoord_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r10 | `DISFact.GE.annihTarget_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| GE.E33ab.r10a | `DISFact.GE.tgtCarriesLoop_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r11 | `DISFact.GE.hardDirs_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r12 | `DISFact.GE.targetRows_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r13 | `DISFact.GE.hardShape_tree_of_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |

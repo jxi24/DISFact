@@ -10,7 +10,7 @@ import DISFact.Assembly.CtHandbagRelabelRegion
 import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.CtKeep
 import DISFact.Assembly.OrderOneClassify
-import DISFact.Assembly.OrderOneMatch
+import DISFact.Assembly.OrderOneWardMatch
 import DISFact.Assembly.OrderOnePdf
 import DISFact.Assembly.OrderOneTargetOnly
 import DISFact.Assembly.OrderOneWard
@@ -1504,7 +1504,7 @@ theorem sum_born_pdfBare_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Vali
 orientation, the cut-adjacent region terms, summed over both emission sides, equal the weight
 times the Born coefficient times the one-emission Wilson graphs. The class sums are the number of
 labellings times the representatives ([P4.h8.r1], [P4.h8.r2], [P4.h8.m13], [P4.h8.m14]). Rests on the
-Ward step of the representatives at a fixed emission side, [P4.h8.m15] (TODO). -/
+Ward step of the representatives at a fixed emission side, [P4.h8.m15]. -/
 theorem sum_regionTermValue_adjacent_eq_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (f : Fin th.nf) (anti : Bool) :

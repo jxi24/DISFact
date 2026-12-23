@@ -341,7 +341,7 @@ theorem pdfGraphValue_one_eq_zero_of_targetSingleGluon (ren : MSbarScheme th D) 
   -- the only loop is the eikonal-cut loop
   rintro R ⟨i, w, hi, hw⟩ j c' hs'
   exfalso
-  obtain ⟨-, -, heik⟩ := hardShape_one_spec hs'
+  obtain ⟨-, -, heik'⟩ := hardShape_one_spec hs'
   have hgat : Γ.g.halfEdgesAt X.u = {g} := by
     ext z
     simp only [FGraph.halfEdgesAt, Finset.mem_filter, Finset.mem_univ, true_and,
@@ -350,6 +350,8 @@ theorem pdfGraphValue_one_eq_zero_of_targetSingleGluon (ren : MSbarScheme th D) 
   have hg0 : R.loopCoeff g = 0 := by
     have := R.cons_loop X.u
     rwa [hgat, Finset.sum_singleton] at this
+  have heik : eikCoord R j = false :=
+    heik'.resolve_right fun ⟨z, hz, hn⟩ => hn (by rw [hgu z hz]; exact hg0)
   have hpg : Γ.g.pair g = c := by
     have hx : Γ.g.vtx (Γ.g.pair g) = X.x := by
       rcases X.cover (Γ.g.vtx (Γ.g.pair g)) with h | h | h | h
