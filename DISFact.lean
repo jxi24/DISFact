@@ -105,6 +105,7 @@ import DISFact.Regions.Approximator
 import DISFact.Regions.Hypotheses
 import DISFact.Regions.SpacelikeWitness
 import DISFact.Graphs.RelabelValue
+import DISFact.Graphs.RootOffTarget
 import DISFact.Graphs.TreePdfCollins
 import DISFact.Regions.TargetTop
 import DISFact.Ward.Eikonal
