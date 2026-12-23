@@ -2374,6 +2374,14 @@ R.15a.3.p2.v95h | DISFact.vertexLeft_find_target | UVCancelVertexLeftFourPre.lea
 R.15a.3.p2.v95i | DISFact.vertexLeft_preIntegrandD_none | UVCancelVertexLeftFourPre.lean:142 | The pre-integrand of `b` (no pair projection) on `vertexLeft`, Feynman gauge
 R.15a.3.p2.v95j | DISFact.vertexLeft_preIntegrandD_target | UVCancelVertexLeftFourPre.lean:182 | The pre-integrand of `T_{0} b` (projection on the target lines) on `vertexLef...
 R.15a.3.p2.v95k | DISFact.vertexLeft_preIntegrandD_pair | UVCancelVertexLeftFourPre.lean:254 | The pre-integrand of `T_{0,3} b` and of `T_{0} T_{0,3} b` on `vertexLeft`
+R.15a.3.p2.v98d | DISFact.GE.exactPlus | UVCancelVertexLeftFourVal.lean:20 | The plus momentum `ℓ_o⁺` fixed by the exact cut line `c` in [R.15a.3.p2.v91]
+R.15a.3.p2.v98d | DISFact.GE.exactFactor | UVCancelVertexLeftFourVal.lean:28 | The measure and cut factor in front of the `y` integral in [R.15a.3.p2.v91]
+R.15a.3.p2.v98a | DISFact.vertexLeft_targetFactor_frame | UVCancelVertexLeftFourVal.lean:36 | The target factor of `vertexLeft` does not depend on `y = ℓ_u⁺`, if the targe...
+R.15a.3.p2.v98b1 | DISFact.exists_entry_functional | UVCancelVertexLeftFourVal.lean:64 | A weighted sum of matrix entries is a linear functional
+R.15a.3.p2.v98b2 | DISFact.exists_trace_functional | UVCancelVertexLeftFourVal.lean:70 | The projected form
+R.15a.3.p2.v98b | DISFact.vertexLeft_preIntegrandD_line | UVCancelVertexLeftFourVal.lean:87 | The pre-integrand of `b` in the frame
+R.15a.3.p2.v98b | DISFact.vertexLeft_preIntegrandD_target_line | UVCancelVertexLeftFourVal.lean:117 | The pre-integrand of `T_{0} b` in the frame , in the same form
+R.15a.3.p2.v98c | DISFact.vertexLeft_uvBarPoint_exact | UVCancelVertexLeftFourVal.lean:152 | V9.2, items 2 and 3 for the term `b` on `vertexLeft`
 R.15a.3.p3.h5zz38 | DISFact.GE.vertexLeftQ_cutLoop_eq_false_iff | UVCancelVertexLeftFree.lean:26 | (iii) The free loops of `vertexLeft`
 R.15a.3.p3.h5zz38 | DISFact.GE.vertexLeft_cutLoop_eq_false_iff | UVCancelVertexLeftFree.lean:38 | Wrapper (until the consumers use `vertexLeftQ`)
 R.15a.3.p3.h5zz38 | DISFact.GE.vertexLeftQ_freeUnique | UVCancelVertexLeftFree.lean:47 | (iii) `FreeLoop t` is a singleton on `vertexLeft` with the canonical coordinates
