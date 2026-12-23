@@ -84,7 +84,7 @@ theorem evalD_eq_zero_of_offChain {th : QCDTheory} (ct : CounterTerms th.nf)
         rcases hval with h | ⟨h, -⟩
         · exact hv (eq_of_beq h)
         · obtain ⟨e, he, hev⟩ := List.any_eq_true.1 h
-          exact hoff vT h0 (List.find?_some hvT) (List.mem_of_find?_eq_some hh0)
+          exact hoff vT h0 (List.find?_some (p := fun v => Γ.g.kind v == .target) hvT) (List.mem_of_find?_eq_some hh0)
             ⟨e, he, eq_of_beq hev⟩
   have hm : openChains t = none := by
     unfold openChains
@@ -103,7 +103,7 @@ theorem evalD_eq_zero_of_offChain {th : QCDTheory} (ct : CounterTerms th.nf)
       · obtain ⟨hs, hhs, h⟩ := List.any_eq_true.1 h
         obtain ⟨h0, hh0, rfl⟩ := List.mem_map.1 hhs
         obtain ⟨e, he, hev⟩ := List.any_eq_true.1 h
-        exact hoff vT h0 (List.find?_some hvT) (List.mem_filter.1 hh0).1 ⟨e, he, eq_of_beq hev⟩
+        exact hoff vT h0 (List.find?_some (p := fun v => Γ.g.kind v == .target) hvT) (List.mem_filter.1 hh0).1 ⟨e, he, eq_of_beq hev⟩
   have hpair : pairChain t = none := by
     simp [pairChain, hc]
   have hg : openChainG t = none := by
@@ -124,7 +124,7 @@ theorem evalD_eq_zero_of_offChain {th : QCDTheory} (ct : CounterTerms th.nf)
         rcases hval with (h | ⟨h, -⟩) | h
         · exact hv (eq_of_beq h)
         · obtain ⟨e, he, hev⟩ := List.any_eq_true.1 h
-          exact hoff vT h0 (List.find?_some hvT) (List.mem_of_find?_eq_some hh0)
+          exact hoff vT h0 (List.find?_some (p := fun v => Γ.g.kind v == .target) hvT) (List.mem_of_find?_eq_some hh0)
             ⟨e, he, eq_of_beq hev⟩
         · simp [gggTargetFed, hvg] at h
   rw [termEvalD_of_pdfCt_none _ _ hp]

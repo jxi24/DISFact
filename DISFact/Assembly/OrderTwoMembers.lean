@@ -27,6 +27,8 @@ abbrev SkelDIS (n : Fin 4 → Fin 5) (J : Bool) (s : Fin 5 → Bool) : Prop :=
     ((n 2 = 1 ∨ n 2 = 2) ∧ (skelPrev n 2 = 1 ∨ skelPrev n 2 = 2) ∧
       (n 3 = 1 ∨ n 3 = 2) ∧ (skelPrev n 3 = 1 ∨ skelPrev n 3 = 2)))
 
+set_option synthInstance.maxSize 4000 in
+set_option synthInstance.maxHeartbeats 400000 in
 /-- **[P4.h10.a.s1b]** The shapes satisfy [P4.h10.a.s1a]. -/
 theorem skelDIS_shape : ∀ S ∈ OrderTwoShape.all, ∀ anti : Bool,
     SkelDIS (S.next anti) S.joined ![true, true, false, S.sides.1, S.sides.2] := by

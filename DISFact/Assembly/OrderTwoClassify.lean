@@ -680,7 +680,7 @@ theorem skelOK_of_region (hD : Γ.IsDIS) (R : Region Γ)
       exact absurd (by rw [← hw]; exact hT) (hD.wf.no_target_selfloop h (by rw [h1]; exact hT))
     | succ i =>
       refine ⟨i, H.line hD.wf (h := Γ.g.pair h) hw.symm (by rw [pinv, h1]), ?_⟩
-      rw [← H.side, hw, h2]
+      exact (H.side i.succ).symm.trans (by rw [hw, h2])
   · -- `photon_reach`
     obtain ⟨w, f, hw, hp⟩ := hD.photon_reach (V 3) (hkS 2)
     have hw' := hphoton w f hw
@@ -782,11 +782,6 @@ theorem flav_eq {F : Fin 4 → Fin nf} (S : OrderTwoShape) (anti : Bool)
   all_goals
     first
     | rfl
-    | exact (show F 2 = F 0 by simp only [*])
-    | exact (show F 3 = F 0 by simp only [*])
-    | exact (show F 2 = F 1 by simp only [*])
-    | exact (show F 3 = F 1 by simp only [*])
-    | exact (show F 2 = F 3 by simp only [*])
     | exact (show F 2 = F 0 by grind)
     | exact (show F 3 = F 0 by grind)
     | exact (show F 2 = F 1 by grind)

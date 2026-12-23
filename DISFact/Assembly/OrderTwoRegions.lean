@@ -300,6 +300,8 @@ abbrev ContentOK (n : Fin 4 → Fin 5) (J : Bool) (s : Fin 5 → Bool) (c d : Bo
   (∀ i j : Fin 4, i ≠ j → contentSet c d i.succ = false → contentSet c d j.succ = false → contentSet c d (skelPrev n i) = true →
     contentSet c d (skelPrev n j) = true → s i.succ ≠ s j.succ)
 
+set_option synthInstance.maxSize 4000 in
+set_option synthInstance.maxHeartbeats 400000 in
 /-- **[P4.h10.a.c13]** The contents allowed by [P4.h10.a.d13] are those of [P4.h10.a.d12]. -/
 theorem mem_contents_of_contentOK : ∀ S ∈ OrderTwoShape.all, ∀ anti c d : Bool,
     ContentOK (S.next anti) S.joined ![true, true, false, S.sides.1, S.sides.2] c d →
@@ -330,8 +332,8 @@ theorem region_content (hD : Γ.IsDIS) (R : Region Γ) {V : Fin 5 → Fin Γ.g.n
     intro i
     fin_cases i
     · exact ⟨fun _ => rfl, fun _ => hA0⟩
-    · exact ⟨fun h => absurd h hA1, fun h => absurd h (by decide)⟩
-    · exact ⟨fun h => absurd h hA2, fun h => absurd h (by decide)⟩
+    · exact ⟨fun h => absurd h hA1, fun h => absurd (show false = true from h) (by decide)⟩
+    · exact ⟨fun h => absurd h hA2, fun h => absurd (show false = true from h) (by decide)⟩
     · exact (decide_eq_true_iff (p := V 3 ∈ R.A)).symm
     · exact (decide_eq_true_iff (p := V 4 ∈ R.A)).symm
   have hiff' : ∀ i, (![true, false, false, decide (V 3 ∈ R.A), decide (V 4 ∈ R.A)] :

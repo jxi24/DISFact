@@ -648,6 +648,31 @@ abbrev SkelOK (n : Fin 4 → Fin 5) (J sx sy : Bool) : Prop :=
 abbrev IsShape (n : Fin 4 → Fin 5) (J sx sy : Bool) : Prop :=
   ∃ S ∈ OrderTwoShape.all, ∃ anti : Bool, S.next anti = n ∧ S.joined = J ∧ S.sides = (sx, sy)
 
+set_option synthInstance.maxSize 4000 in
+set_option synthInstance.maxHeartbeats 400000 in
+/-- **[P4.h10.a.d9a]** [P4.h10.a.d9] is decidable. -/
+instance decSkelOK (n : Fin 4 → Fin 5) (J sx sy : Bool) : Decidable (SkelOK n J sx sy) := by
+  unfold SkelOK
+  repeat' refine @instDecidableAnd _ _ ?_ ?_
+  all_goals
+    first
+    | infer_instance
+    | (refine @Fintype.decidableForallFintype _ _ (fun c =>
+          @Fintype.decidableForallFintype _ _ (fun d =>
+            @Fintype.decidableExistsFintype _ _ (fun i =>
+              @Fintype.decidableExistsFintype _ _ (fun w => ?_) _) _) _) _
+       repeat' refine @instDecidableAnd _ _ ?_ ?_
+       all_goals infer_instance)
+
+set_option synthInstance.maxSize 4000 in
+set_option synthInstance.maxHeartbeats 400000 in
+/-- **[P4.h10.a.d10a]** [P4.h10.a.d10] is decidable. -/
+instance decIsShape (n : Fin 4 → Fin 5) (J sx sy : Bool) : Decidable (IsShape n J sx sy) := by
+  unfold IsShape
+  infer_instance
+
+set_option synthInstance.maxSize 4000 in
+set_option synthInstance.maxHeartbeats 400000 in
 /-- **[P4.h10.a.m18]** A skeleton with the properties [P4.h10.a.d9] is the skeleton of a shape, up to
 the exchange of the two `qqg` vertices. (Finite check over the quark flows, not over graphs.) -/
 theorem isShape_of_skelOK : ∀ a b c d : Fin 5,

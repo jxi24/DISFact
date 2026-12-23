@@ -46,7 +46,7 @@ equal or different flavours). `A` omits the target `T`.
 | `ladder`, `outer`, `struck none`, `A = ∅` | C¹⊗f⁰ | E24 | nonzero | same graph in the partonic sum [G.37.E35] |
 | `ctCurrent`, `ctStruck` | C¹⊗f⁰ | E24 | nonzero (`ctStruck`: `−½δ₂` × Born, B94-2) | same partonic graph |
 | `struck (some b)` | C¹⊗f⁰ | E24 | **0**, scaleless [GE.E27b] ([P4.h10.b.1]) | same, 0 |
-| `tadpole` | C¹⊗f⁰ | none | **0**, `tr Tᵃ = 0`; in the evaluator by scope | same, 0 |
+| `tadpole` | C¹⊗f⁰ | none | **0**, `tr Tᵃ = 0`; in the evaluator by scope ([P4.h10.b.4]) | same, 0 |
 | `gluonLadder`, `gluonBox`, `A = ∅` | C¹⊗f⁰ | none | 0 by scope | partonic gluon channel, also out of scope (B94-7) |
 
 Counts [S]: C⁰⊗f² 22 terms (ladder 6, outer 8, wilson 6, gluon pair 2), C¹⊗f⁰ 36, together 58. The 24 C⁰⊗f² terms of
@@ -78,5 +78,13 @@ along the quark flow, whether the two gluon ends are joined, and the sides ([P4.
 | regions | [P4.h10.a.3] | `A(R)` is in the list `contents` of section 1 |
 | result | [P4.h10.a] | `orderTwo_classification`: labelling class, numbering `V` of the vertices, content of `R` |
 
-The consumer (as `sum_regionTermValue_one_eq_adjacent` at k = 1) gets the class of `Γ` and can drop the zero classes with [P4.h10.b.1].
+| zeros | [P4.h10.b.1], [P4.h10.b.4], [P4.h10.b.5] | virtual self-energy; tadpoles; gluon targets (scope only). The last two from [P4.h10.b.2]: a vertex no quark line from the target reaches |
+| for consumers | [P4.h10] | `sum_regionTerm_two_eq_zero_or`: region sum 0, or `Γ` in a live class |
+| converse | [P4.h10.a.s2] | the shapes are in `disGraphs nf 2` (`ctStruck`: open) |
+
+Open: `ctStruck` in `disGraphs nf 2`, disjointness of the labelling classes, and the resulting sum over classes (the analogue of
+`sum_regionTermValue_one_eq_adjacent`); that the listed contents are regions (needed to evaluate the sums over `R`).
+
+The consumer (as `sum_regionTermValue_one_eq_adjacent` at k = 1) gets the class of `Γ` and can drop the zero classes. All zeros are
+for the evaluated region terms, without the PDF counterterm of `regionTermValue`, which cancels in the sum over graphs [P4.d1.2].
 Graphs without a region have an empty region sum.

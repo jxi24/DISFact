@@ -61,12 +61,14 @@ theorem routing_selfEnergy {nf : ℕ} {Γ : CutGraph nf} (R : MomentumRouting Γ
 /-- **[P4.h10.b.1c]** Without `ctQuark` vertices there is no residue term [GE.E27r]. -/
 theorem struckCt_eq_none {nf : ℕ} {Γ : CutGraph nf} (h : ∀ v f j, Γ.g.kind v ≠ .ctQuark f j)
     (t : Term Γ) : struckCt t = none := by
-  have hk : ∀ v, (match Γ.g.kind v with | .ctQuark _ _ => true | _ => false) = false := by
-    intro v
-    cases hv : Γ.g.kind v <;> first | rfl | exact absurd hv (h v _ _)
   unfold struckCt
   split
-  · simp [hk]
+  · refine if_neg fun hc => ?_
+    simp only [Bool.or_eq_true, Bool.and_eq_true] at hc
+    rcases hc with ⟨-, hc⟩ | ⟨-, hc⟩ <;> split at hc <;>
+      first
+      | exact absurd (by assumption) (h _ _ _)
+      | cases hc
   · rfl
 
 /-- **[P4.h10.b.1d]** The virtual struck-line self-energy is an on-shell insertion [GE.E27b] for
