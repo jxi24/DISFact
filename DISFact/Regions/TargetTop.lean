@@ -612,8 +612,9 @@ approximation is a single term (`h1` of [P4.d1.17]): either the target has a qua
 it has only gluon legs and then exactly one on each side [RG.T7].
 Old → new (B65 (c), lead 2026-12-14): existence of a region → existence of a region
 plus the hard-part clause [RG.5a] at the singleton target.
-Old → new (B107 (A), project lead 2026-12-23): `Γ.IsDISBase` → `Γ.IsDIS` ([RG.T7c] needs [G.20c]). -/
-theorem IsDIS.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Region Γ)
+Old → new (B107 (A), project lead 2026-12-23): `Γ.IsDISBase` → `Γ.IsDIS` ([RG.T7c] needs [G.20c]);
+the name is unchanged. -/
+theorem IsDISBase.exists_top_target (hD : Γ.IsDIS) (hk : Γ.g.gPower ≤ 2) (R : Region Γ)
     (hSE : ∀ t, Γ.g.kind t = .target → Γ.NoTargetSelfEnergy {t}) :
     ∃ H : Region Γ, IsTop H ∧ (∀ v ∈ H.A, Γ.g.kind v = .target) ∧
       ((quarkAttach Γ H.A true).Nonempty ∨ (quarkAttach Γ H.A false).Nonempty ∨

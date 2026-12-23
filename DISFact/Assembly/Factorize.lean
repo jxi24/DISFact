@@ -509,7 +509,7 @@ theorem sum_regionPdfCt_eq_zero (ren : MSbarScheme th D) (T : TargetSubgraph th.
   · rcases isEmpty_or_nonempty (Region Γ) with hR | hR
     · simp
     obtain ⟨R⟩ := hR
-    obtain ⟨H, hH, htgt, h1⟩ := hD.exists_top_target hk2 R fun t' ht' => by
+    obtain ⟨H, hH, htgt, h1⟩ := CutGraph.IsDISBase.exists_top_target hD hk2 R fun t' ht' => by
       rw [(ht t').1 ht']; exact hSE
     exact sum_regionPdfCt_eq_zero_of_top_target ren T Γ i x Q μr μf ε hH htgt h1
   · exact Finset.sum_eq_zero fun R _ => regionPdfCt_eq_zero_of_pdfCtMap ren T Γ i x Q μr μf ε

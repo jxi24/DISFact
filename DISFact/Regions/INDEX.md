@@ -204,4 +204,4 @@ RG.T7b2 | DISFact.CutGraph.not_two_gluons_and_quark | TargetTop.lean:317 | No QC
 RG.T7c | DISFact.CutGraph.IsDIS.hardPhoton_target | TargetTop.lean:336 | `{T}` satisfies the clause [RG.5b] if a region exists , for a DIS graph with...
 RG.T8 | DISFact.CutGraph.IsDISBase.isRegion_target | TargetTop.lean:531 | `{T}` is a region given a region and the clauses [RG.5a], [RG.5b]
 RG.T9 | DISFact.CutGraph.IsDISBase.exists_target | TargetTop.lean:605 | The target vertex of a DIS graph
-RG.T10 | DISFact.CutGraph.IsDIS.exists_top_target | TargetTop.lean:616 | B32 (g)
+RG.T10 | DISFact.CutGraph.IsDISBase.exists_top_target | TargetTop.lean:617 | B32 (g)
