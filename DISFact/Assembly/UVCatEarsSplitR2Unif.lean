@@ -2,14 +2,14 @@ import DISFact.Assembly.UVCatEarsSplitR2Relabel
 import Mathlib.LinearAlgebra.Lagrange
 
 /-!
-# [R.15a.3.E.h2y13aj]–[R.15a.3.E.h2y13ap] N1c-poly, uniform form (B67)
+# [R.15a.3.E.h2y13aj]–[R.15a.3.E.h2y13ao] N1c-poly, uniform form (B67)
 
 [R.15a.3.E.h2y13ah] writes the N1 pre-integrand as `∑ⱼ splitCoeff t j ε · cⱼ` with `N` and `cⱼ`
 existential, chosen for each hard split. Here the degree bound `18 |hs|` of [R.15a.3.E.h2y13l] is
 kept, so one `N` serves all hard splits, and the coefficients are named: a polynomial of degree at
 most `N` is recovered from its values at the `N + 1` nodes `d = 5, …, N + 5` ([R.15a.3.E.h2y13ak],
 Lagrange), so `cⱼ(H, η)` is the fixed linear combination `∑ᵢ (part j.1 at d = i + 5) · Lᵢⱼ` of the
-`−g` and `P P` parts [R.15a.3.E.h2y13an] of the evaluator [GE.E26b]. The weights `Lᵢⱼ` are numbers;
+`−g` and `P P` parts [R.15a.3.E.h2y13am] of the evaluator [GE.E26b]. The weights `Lᵢⱼ` are numbers;
 all dependence on `(H, η)`, hence on `(z, σ, tt, φ)`, is that of the evaluator at the integer
 dimensions `d ≥ 5`. Measurability in `(z, tt, φ)` and limits `η → 0⁺` pass to `cⱼ` node by node.
 -/

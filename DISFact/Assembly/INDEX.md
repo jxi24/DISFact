@@ -2063,6 +2063,72 @@ R.15a.3.E.h2y13x | DISFact.GE.preIntegrandMCD_eq_poly_r2 | UVCatEarsSplitR2MC.le
 R.15a.3.E.h2y13y | DISFact.GE.preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:194 | The several-chain `r = 2` pre-integrand is a finite `ε`-split without `(d − 4...
 R.15a.3.E.h2y13z | DISFact.GE.n1L_preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:229 | N1 on `catEarsVertexLeftFG`
 R.15a.3.E.h2y13z | DISFact.GE.n1R_preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:251 | N1 on `catEarsVertexRightFG` (as `n1L_preIntegrandMCD_eq_split_r2`; chains `[...
+R.15a.3.E.h2y13ap | DISFact.Chain.Atom.mapV | UVCatEarsSplitR2Meas.lean:28 | Map of the slashed vector of an atom
+R.15a.3.E.h2y13ap | DISFact.Chain.Atom.isLT_mapV | UVCatEarsSplitR2Meas.lean:36 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.Atom.hasLabel_mapV | UVCatEarsSplitR2Meas.lean:39 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.Atom.label?_mapV | UVCatEarsSplitR2Meas.lean:43 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.filterMap_label?_mapV | UVCatEarsSplitR2Meas.lean:46 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.ltCount_mapV | UVCatEarsSplitR2Meas.lean:52 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.labelFree_mapV | UVCatEarsSplitR2Meas.lean:58 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.splitAux_mapV | UVCatEarsSplitR2Meas.lean:64 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.splitLT_mapV | UVCatEarsSplitR2Meas.lean:76 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.splitPair_mapV | UVCatEarsSplitR2Meas.lean:88 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.splitLT2_mapV | UVCatEarsSplitR2Meas.lean:99 | 
+R.15a.3.E.h2y13ap | DISFact.Chain.cpairRev_mapV | UVCatEarsSplitR2Meas.lean:110 | 
+R.15a.3.E.h2y13aq | DISFact.Chain.MTerm | UVCatEarsSplitR2Meas.lean:124 | A flat term whose coefficient and slashed vectors are measurable functions on...
+R.15a.3.E.h2y13aq | DISFact.Chain.atomsAt | UVCatEarsSplitR2Meas.lean:130 | Value at `x` of the atoms of a measurable term
+R.15a.3.E.h2y13aq | DISFact.Chain.MTerm.at | UVCatEarsSplitR2Meas.lean:135 | Value at `x` of a measurable term
+R.15a.3.E.h2y13aq | DISFact.Chain.MShape | UVCatEarsSplitR2Meas.lean:138 | A family of flat lines of constant shape with measurable entries
+R.15a.3.E.h2y13aq | DISFact.Chain.elimN_at | UVCatEarsSplitR2Meas.lean:142 | [N.U8] `elimN` maps a measurable term to finitely many
+R.15a.3.E.h2y13aq | DISFact.Chain.flatMap_elimN_at | UVCatEarsSplitR2Meas.lean:173 | [N.U8] on a list of measurable terms
+R.15a.3.E.h2y13aq | DISFact.Chain.cdrTermEps_at | UVCatEarsSplitR2Meas.lean:183 | [N.E1] `cdrTermEps` on a measurable term
+R.15a.3.E.h2y13aq | DISFact.Chain.mapM_cdrTermEps_at | UVCatEarsSplitR2Meas.lean:216 | [N.E1] on a list of measurable terms
+R.15a.3.E.h2y13aq | DISFact.Chain.uncrossSplitEps_at | UVCatEarsSplitR2Meas.lean:229 | [N.E2] on a list of measurable terms
+R.15a.3.E.h2y13ar | DISFact.Chain.measurable_γ_apply | UVCatEarsSplitR2Meas.lean:259 | Entries of `γ(v)` are measurable in `v`
+R.15a.3.E.h2y13ar | DISFact.Chain.measurable_prod_γ | UVCatEarsSplitR2Meas.lean:263 | 
+R.15a.3.E.h2y13ar | DISFact.Chain.measurable_toWord_eval | UVCatEarsSplitR2Meas.lean:278 | The value of label-free measurable terms is measurable
+R.15a.3.E.h2y13ar | DISFact.Chain.measurable_filter_ne_zero | UVCatEarsSplitR2Meas.lean:301 | Removing the zero terms keeps measurability
+R.15a.3.E.h2y13ar | DISFact.GE.measurable_flatMatD | UVCatEarsSplitR2Meas.lean:320 | The reduced flat line is measurable
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.const | UVCatEarsSplitR2Meas.lean:351 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.append | UVCatEarsSplitR2Meas.lean:362 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.fsmul | UVCatEarsSplitR2Meas.lean:369 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.fmul | UVCatEarsSplitR2Meas.lean:379 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.flatMap | UVCatEarsSplitR2Meas.lean:393 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.foldr_fmul | UVCatEarsSplitR2Meas.lean:400 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.ite | UVCatEarsSplitR2Meas.lean:406 | 
+R.15a.3.E.h2y13as | DISFact.Chain.MShape.photonSubst | UVCatEarsSplitR2Meas.lean:413 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC | UVCatEarsSplitR2Meas.lean:441 | A family of light-cone vectors with measurable components
+R.15a.3.E.h2y13as | DISFact.GE.MLC.const | UVCatEarsSplitR2Meas.lean:450 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.dot | UVCatEarsSplitR2Meas.lean:454 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.neg | UVCatEarsSplitR2Meas.lean:460 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.one_div_dot | UVCatEarsSplitR2Meas.lean:464 | Eikonal denominators
+R.15a.3.E.h2y13as | DISFact.GE.MLC.add_const | UVCatEarsSplitR2Meas.lean:470 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.zlin | UVCatEarsSplitR2Meas.lean:474 | 
+R.15a.3.E.h2y13as | DISFact.GE.MLC.cvec | UVCatEarsSplitR2Meas.lean:481 | 
+R.15a.3.E.h2y13as | DISFact.GE.MSplit | UVCatEarsSplitR2Meas.lean:493 | Measurable family of hard splits for the term `t`
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.momLine | UVCatEarsSplitR2Meas.lean:513 | 
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.denom | UVCatEarsSplitR2Meas.lean:521 | 
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.quarkLineD | UVCatEarsSplitR2Meas.lean:529 | Quark lines [GE.E22]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.MEnd | UVCatEarsSplitR2Meas.lean:544 | A gluon end of constant kind with measurable entries
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.MGl | UVCatEarsSplitR2Meas.lean:549 | Measurable gluon numerator terms [GE.E23a]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.gluonTerms_aux | UVCatEarsSplitR2Meas.lean:553 | The case split of [GE.E23a] over abstract measurable entries
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.MEnd.lin | UVCatEarsSplitR2Meas.lean:594 | 
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.MEnd.vec | UVCatEarsSplitR2Meas.lean:598 | 
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.gluonTermsD | UVCatEarsSplitR2Meas.lean:602 | Gluon terms [GE.E23a]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.chAt | UVCatEarsSplitR2Meas.lean:625 | A gluon choice with measurable terms, at `x`
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.endAtoms | UVCatEarsSplitR2Meas.lean:629 | The atoms at a gluon end
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.vertexLineD | UVCatEarsSplitR2Meas.lean:638 | Vertices [GE.E24c]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.ctVertexLineD | UVCatEarsSplitR2Meas.lean:676 | Counterterm vertices [GE.E24i]
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.chainLineD | UVCatEarsSplitR2Meas.lean:685 | The flat line [GE.E24d] of a chain
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.sections_map | UVCatEarsSplitR2Meas.lean:710 | Sections commute with maps
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_chainMatMD | UVCatEarsSplitR2Meas.lean:720 | The chain matrix [GE.E24q] is measurable , entry by entry, at every `d`
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_chainEntryD | UVCatEarsSplitR2Meas.lean:766 | The chain entries [GE.E24r] are measurable
+R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_prod_chainEntryD | UVCatEarsSplitR2Meas.lean:777 | Products over the chains are measurable
+R.15a.3.E.h2y13au | DISFact.GE.aestronglyMeasurable_mcdPart | UVCatEarsSplitR2Meas.lean:793 | The two parts [R.15a.3.E.h2y13am] are a.e
+R.15a.3.E.h2y13au | DISFact.GE.aestronglyMeasurable_mcdCoeff | UVCatEarsSplitR2Meas.lean:812 | The split coefficients [R.15a.3.E.h2y13am] are a.e
+R.15a.3.E.h2y13au | DISFact.GE.mSplit_base | UVCatEarsSplitR2Meas.lean:821 | The momenta of a base term are measurable when the loop momenta are
+R.15a.3.E.h2y13av | DISFact.GE.dot_add_lsq_eq | UVCatEarsSplitR2Meas.lean:842 | The denominators see `σ` only through the cross term
+R.15a.3.E.h2y13av | DISFact.GE.flatMatD_affine_lsq | UVCatEarsSplitR2Meas.lean:852 | The numerators see `l_reg²` linearly
 R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four_of | UVCatEarsSplitR2Poly.lean:23 | [R.15a.3.E.h2y13i] for any term
 R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_snd_parts_four | UVCatEarsSplitR2Poly.lean:43 | `∑ₛ Qₛ(4) γ(…) = 0` at word level
 R.15a.3.E.h2y13k | DISFact.Chain.list_sum_inv_sub_four_smul | UVCatEarsSplitR2Poly.lean:67 | Division by `d − 4` at matrix level

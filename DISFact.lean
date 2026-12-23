@@ -233,6 +233,7 @@ import DISFact.Assembly.UVCatEarsSplitR2
 import DISFact.Assembly.UVCatEarsSplitR2Four
 import DISFact.Assembly.UVCatEarsSplitR2Label
 import DISFact.Assembly.UVCatEarsSplitR2MC
+import DISFact.Assembly.UVCatEarsSplitR2Meas
 import DISFact.Assembly.UVCatEarsSplitR2Poly
 import DISFact.Assembly.UVCatEarsSplitR2Relabel
 import DISFact.Assembly.UVCatEarsSplitR2Unif
