@@ -1576,9 +1576,128 @@ P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legFirst | WitnessQuarkTargetLeg.lean:
 P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legSecond | WitnessQuarkTargetLeg.lean:103 | Q-TLEG
 P5.V.d2 | DISFact.HasQuarkOrder.kept_of_isDIS | WitnessQuarkTargetLeg.lean:131 | Q-TLEG
 P5.V.d2 | DISFact.dimRegContinuity_spacelikeWitness_le_two_of_kept_orders | WitnessQuarkTargetLeg.lean:147 | The witness clause for `k ≤ 2` from the four kept orderings (Q-TLEG)
+P5.V.d2 | DISFact.GE.contract_sandwich_slash | WitnessStruckCore.lean:25 | `γ^μ a̸ γ_μ = −2 a̸` in four dimensions
+P5.V.d2 | DISFact.GE.slash_struck_real | WitnessStruckCore.lean:42 | Numerator of the real cut
+P5.V.d2 | DISFact.GE.colOne | WitnessStruckCore.lean:66 | The colour `δ` of a quark line, as a matrix
+P5.V.d2 | DISFact.GE.colOf | WitnessStruckCore.lean:69 | Colour label of a half-edge
+P5.V.d2 | DISFact.GE.adjLab | WitnessStruckCore.lean:72 | Adjoint colour label of a half-edge
+P5.V.d2 | DISFact.GE.card_mul_sum_assign | WitnessStruckCore.lean:75 | Averaging over one label changes a sum over assignments by the number of labels
+P5.V.d2 | DISFact.GE.sum_label_quark | WitnessStruckCore.lean:91 | The labels of a quark or antiquark half-edge
+P5.V.d2 | DISFact.GE.sum_label_gluon | WitnessStruckCore.lean:102 | The labels of a gluon half-edge
+P5.V.d2 | DISFact.GE.sum_assign_quark | WitnessStruckCore.lean:112 | The sum over the labels of a quark half-edge joining two matrices
+P5.V.d2 | DISFact.GE.sum_assign_gluon | WitnessStruckCore.lean:139 | The sum over the labels of a gluon half-edge
+P5.V.d2 | DISFact.GE.VertexLegs | WitnessStruckCore.lean:156 | The three half-edges at a quark-gluon vertex, by slot
+P5.V.d2 | DISFact.GE.vertexFactor_qqg | WitnessStruckCore.lean:169 | The factor [GE.E9] of a quark-gluon vertex
+P5.V.d2 | DISFact.GE.gluonScalar | WitnessStruckCore.lean:192 | Scalar factor of a Feynman gluon line [GE.E10b] in Feynman gauge
+P5.V.d2 | DISFact.GE.g_basisSlot | WitnessStruckCore.lean:198 | The metric in the slot basis
+P5.V.d2 | DISFact.GE.lineFactor_gluon | WitnessStruckCore.lean:204 | The factor [GE.E10] of an unmarked gluon line off the target in Feynman gauge
+P5.V.d2 | DISFact.GE.StruckLegs | WitnessStruckCore.lean:224 | Half-edges of the struck-line insertion
+P5.V.d2 | DISFact.GE.spinOf_update_ne | WitnessStruckCore.lean:239 | Changing the label of one half-edge leaves the spin labels of the others
+P5.V.d2 | DISFact.GE.colOf_update_ne | WitnessStruckCore.lean:244 | The same for the colour labels
+P5.V.d2 | DISFact.GE.adjLab_update_ne | WitnessStruckCore.lean:249 | The same for the adjoint labels
+P5.V.d2 | DISFact.GE.struckBody | WitnessStruckCore.lean:255 | Labels at the struck-line insertion
+P5.V.d2 | DISFact.GE.struckMat | WitnessStruckCore.lean:272 | The matrix left between the labels at `x` and `y`
+P5.V.d2 | DISFact.GE.struckCol | WitnessStruckCore.lean:277 | The colour of the insertion, `Σ_A T^A T^A`
+P5.V.d2 | DISFact.GE.sum_struck_core | WitnessStruckCore.lean:282 | The label sum of the struck-line insertion , for any other factor `O` that do...
+P5.V.d2 | DISFact.GE.struckMat_slash | WitnessStruckCuts.lean:28 | The insertion with quark propagators on both sides
+P5.V.d2 | DISFact.GE.struckMat_res | WitnessStruckCuts.lean:42 | The insertion with the residue rules [GE.E27s] on both sides
+P5.V.d2 | DISFact.GE.d4_gamma | WitnessStruckCuts.lean:58 | The `γ` matrices of the evaluator's model
+P5.V.d2 | DISFact.GE.quarkLineMat_uncut | WitnessStruckCuts.lean:61 | An uncut quark line off the target without insertions and residue rule
+P5.V.d2 | DISFact.GE.quarkLineMat_prop | WitnessStruckCuts.lean:71 | An uncut line with the rule `prop`
+P5.V.d2 | DISFact.GE.quarkLineMat_num | WitnessStruckCuts.lean:80 | An uncut line with the rule `num g`
+P5.V.d2 | DISFact.GE.quarkLineMat_cut | WitnessStruckCuts.lean:90 | A cut quark line that leaves the left side along the flow
+P5.V.d2 | DISFact.GE.quarkLineMat_cutRes | WitnessStruckCuts.lean:98 | The same with the rule `cut`
+P5.V.d2 | DISFact.GE.struckInsertion | WitnessStruckCuts.lean:108 | The factor of `preIntegrand_struck` that depends on the cut
+P5.V.d2 | DISFact.GE.StruckGraph.isCut_a | WitnessStruckCuts.lean:119 | `a
+P5.V.d2 | DISFact.GE.StruckGraph.isCut_b | WitnessStruckCuts.lean:124 | `b
+P5.V.d2 | DISFact.GE.StruckGraph.isCut_c | WitnessStruckCuts.lean:129 | `c
+P5.V.d2 | DISFact.GE.StruckGraph.isCut_g | WitnessStruckCuts.lean:134 | The gluon is cut together with `b`
+P5.V.d2 | DISFact.GE.StruckGraph.off_target | WitnessStruckCuts.lean:139 | The lines of the insertion are off the target
+P5.V.d2 | DISFact.GE.struckInsertion_real | WitnessStruckCuts.lean:152 | Real cut (`p` left, `q` right)
+P5.V.d2 | DISFact.GE.struckInsertion_left | WitnessStruckCuts.lean:195 | Virtual cut, loop left (`p`, `q` left) with the rules of [GE.E27s]
+P5.V.d2 | DISFact.GE.struckInsertion_right | WitnessStruckCuts.lean:227 | Virtual cut, loop right (`p`, `q` right) with the rules of [GE.E27s]
+P5.V.d2 | DISFact.GE.filter_finRange_eq_singleton | WitnessStruckCuts.lean:266 | Filtering a list without duplicates by a property of a single member
+P5.V.d2 | DISFact.GE.StruckGraph.quark_cases | WitnessStruckCuts.lean:276 | The quark half-edges off the target are `a, b, c`
+P5.V.d2 | DISFact.LF.struckDisc | WitnessStruckIntegrable.lean:25 | Collinear region of the struck line
+P5.V.d2 | DISFact.LF.measurableSet_struckDisc | WitnessStruckIntegrable.lean:29 | The collinear region is measurable
+P5.V.d2 | DISFact.LF.struckPlusReal_sub_le | WitnessStruckIntegrable.lean:40 | `P⁺_real − P⁺_on ≤ e` in the collinear region
+P5.V.d2 | DISFact.LF.integrableOn_struckDisc | WitnessStruckIntegrable.lean:51 | `1/(l⁻ (P⁻ − l⁻))` is integrable on the collinear region
+P5.V.d2 | DISFact.LF.ae_struckRel_ne_zero | WitnessStruckIntegrable.lean:99 | Almost every point of the momentum space is off the collinear line
+P5.V.d2 | DISFact.LF.integrableOn_struckSum | WitnessStruckIntegrable.lean:112 | The three cuts of the struck line are integrable together on the collinear re...
+P5.V.d2 | DISFact.LF.uvSubtractionRay_of_form | WitnessStruckIntegrable.lean:141 | The ray subtraction [G.35s.d9] of `F(v) = c + (A + B(v))/v²`
+P5.V.d2 | DISFact.LF.rayBound | WitnessStruckIntegrable.lean:204 | The common bound in `l_T`
+P5.V.d2 | DISFact.LF.integrable_rayBound | WitnessStruckIntegrable.lean:207 | The common bound is integrable over the transverse plane
+P5.V.d2 | DISFact.LF.integrableOn_inv_sqrt_mul | WitnessStruckIntegrable.lean:221 | `1/√(x (P − x))` is integrable on `(0, P)`
+P5.V.d2 | DISFact.LF.norm_uvBump_le_rayBound | WitnessStruckIntegrable.lean:250 | The bump of [G.35s.d9] is below the common bound
+P5.V.d2 | DISFact.LF.struckRegionLeft | WitnessStruckIntegrable.lean:268 | Virtual cut of the region term at `P̂ = (0, q⁻, 0_T)`, loop left of the cut,...
+P5.V.d2 | DISFact.LF.struckRegionRight | WitnessStruckIntegrable.lean:275 | As `struckRegionLeft`, loop right of the cut
+P5.V.d2 | DISFact.LF.struckRel_zero | WitnessStruckIntegrable.lean:282 | At `P_T = 0` the relative momentum is `l_T`
+P5.V.d2 | DISFact.LF.struckRegionLeft_eq | WitnessStruckIntegrable.lean:285 | What the ray subtraction leaves of a virtual cut of the region term
+P5.V.d2 | DISFact.LF.struckRegionRight_eq | WitnessStruckIntegrable.lean:311 | As `struckRegionLeft_eq`, loop right of the cut
+P5.V.d2 | DISFact.LF.struckRegion | WitnessStruckIntegrable.lean:337 | The region term `T_{T}` of the struck-line graph, all three cuts , at fixed o...
+P5.V.d2 | DISFact.LF.integrableOn_struckRegion | WitnessStruckIntegrable.lean:349 | The region term `T_{T}` of the struck line is integrable , its three cuts tog...
+P5.V.d2 | DISFact.LF.minusValue_two | WitnessStruckKernel.lean:30 | [LF.27j] for two propagators, as a sum over the poles above the real axis
+P5.V.d2 | DISFact.LF.minusValue_two_of_pos_neg | WitnessStruckKernel.lean:61 | One pole above the real axis
+P5.V.d2 | DISFact.LF.minusValue_two_of_same_sign | WitnessStruckKernel.lean:90 | Both propagators with the same sign of the slope
+P5.V.d2 | DISFact.LF.struckRel | WitnessStruckKernel.lean:127 | Transverse momentum of the gluon relative to the struck line, `δ = l_T − (l⁻/...
+P5.V.d2 | DISFact.LF.struckPlusReal | WitnessStruckKernel.lean:130 | `P⁺` of the struck line on the real cut
+P5.V.d2 | DISFact.LF.struckLoopPlus | WitnessStruckKernel.lean:134 | `l⁺` at the pole of the loop quark on the virtual cuts
+P5.V.d2 | DISFact.LF.struckPlusReal_sub | WitnessStruckKernel.lean:138 | `P⁺_real − P⁺_on = δ² P⁻/(2 l⁻ (P⁻ − l⁻))`
+P5.V.d2 | DISFact.LF.gluonPlus_sub_struckLoopPlus | WitnessStruckKernel.lean:149 | The two poles in `l⁺` differ by the same amount
+P5.V.d2 | DISFact.LF.struck_virtuality | WitnessStruckKernel.lean:156 | Virtuality of the struck line on the real cut, `P² = δ² P⁻²/(l⁻ (P⁻ − l⁻))`
+P5.V.d2 | DISFact.LF.struckRealK | WitnessStruckKernel.lean:169 | Real cut of the struck-line self-energy, `Φ p l = a p + b p · l`
+P5.V.d2 | DISFact.LF.struckLeftK | WitnessStruckKernel.lean:177 | Virtual cut, loop left of the cut , at finite `η`
+P5.V.d2 | DISFact.LF.struckRightK | WitnessStruckKernel.lean:187 | Virtual cut, loop right of the cut , at finite `η`
+P5.V.d2 | DISFact.LF.struckRealK_eq | WitnessStruckKernel.lean:196 | Closed form of the real kernel
+P5.V.d2 | DISFact.LF.struckLeftK_eq | WitnessStruckKernel.lean:219 | Closed form of the left virtual kernel at finite `η`, `0 < l⁻ < P⁻`
+P5.V.d2 | DISFact.LF.struckRightK_eq | WitnessStruckKernel.lean:283 | Closed form of the right virtual kernel at finite `η`, `0 < l⁻ < P⁻`
+P5.V.d2 | DISFact.LF.tendsto_pole_kernel | WitnessStruckKernel.lean:352 | The `i0 → 0⁺` limit of a kernel with one propagator left
+P5.V.d2 | DISFact.LF.tendsto_struckLeftK | WitnessStruckKernel.lean:371 | The left virtual kernel at `η → 0⁺`, off the collinear point
+P5.V.d2 | DISFact.LF.tendsto_struckRightK | WitnessStruckKernel.lean:387 | The right virtual kernel at `η → 0⁺`, off the collinear point
+P5.V.d2 | DISFact.LF.struckSum | WitnessStruckKernel.lean:403 | Sum of the three cuts of the struck-line self-energy at fixed `(P⁻, P_T, l⁻,...
+P5.V.d2 | DISFact.LF.struckSum_eq | WitnessStruckKernel.lean:409 | The `1/P²` of the three cuts cancels
+P5.V.d2 | DISFact.LF.struckSum_eq_of_const | WitnessStruckKernel.lean:433 | If `Φ` takes the same values at `P⁺_real` and `P⁺_on` (the witness amplitude...
+P5.V.d2 | DISFact.LF.norm_struckSum_le | WitnessStruckKernel.lean:453 | Pointwise bound of the summed cuts near the collinear point
 P5.V.d2 | DISFact.HasQuarkOrder.qCoeff_step | WitnessStruckLine.lean:23 | The photon momentum `q` along one step of the quark line into a quark-gluon v...
 P5.V.d2 | DISFact.HasQuarkOrder.onShellInsertion_of_struck | WitnessStruckLine.lean:60 | Virtual cuts of the struck-line self-energy are on-shell insertions
 P5.V.d2 | DISFact.HasQuarkOrder.termEval_eq_struckEval_of_struck | WitnessStruckLine.lean:115 | On the virtual cuts of the struck-line self-energy the 4-d value of every ter...
+P5.V.d2 | DISFact.GE.struckPhi | WitnessStruckLink.lean:23 | The functional outside the insertion
+P5.V.d2 | DISFact.GE.struckPhi_add | WitnessStruckLink.lean:32 | `struckPhi` is additive
+P5.V.d2 | DISFact.GE.struckPhi_smul | WitnessStruckLink.lean:39 | `struckPhi` is homogeneous
+P5.V.d2 | DISFact.GE.slash_affine_plus | WitnessStruckLink.lean:48 | `l̸` is affine in `l⁺`
+P5.V.d2 | DISFact.GE.struckPhi_slash | WitnessStruckLink.lean:57 | The functional at a slashed momentum is affine in its plus component
+P5.V.d2 | DISFact.GE.preIntegrand_eq_struckPhi | WitnessStruckLink.lean:67 | `preIntegrand` as the common functional at the insertion
+P5.V.d2 | DISFact.GE.gluonScalar_pair | WitnessStruckLink.lean:79 | The gluon scalar does not depend on the end at which it is read, if both ends...
+P5.V.d2 | DISFact.GE.StruckGraph.closedFermionLoops_eq_zero | WitnessStruckLink.lean:94 | The struck-line graph has no closed fermion loop
+P5.V.d2 | DISFact.GE.quarkLineMat_target | WitnessStruckLink.lean:174 | Target lines without Dirac insertions carry the identity
+P5.V.d2 | DISFact.GE.targetFactorEdges_struck | WitnessStruckLink.lean:182 | The legs of the target amplitude
+P5.V.d2 | DISFact.GE.disPrefactor_congr | WitnessStruckLink.lean:242 | The prefactor is the same on every cut
+P5.V.d2 | DISFact.GE.vertexFactor_current_congr | WitnessStruckLink.lean:251 | The factor of a photon vertex on two cuts with the vertex on the same side
+P5.V.d2 | DISFact.GE.targetFactor_struck_congr | WitnessStruckLink.lean:273 | The target factor on two cuts at equal leg momenta
+P5.V.d2 | DISFact.GE.struckOuter_congr | WitnessStruckLink.lean:308 | `struckOuter` on two cuts
+P5.V.d2 | DISFact.GE.struckPhi_congr | WitnessStruckLink.lean:341 | The functional is the same on every cut `s`, `s'` with `x` left and `y` right...
+P5.V.d2 | DISFact.GE.StruckGraph.coeffs | WitnessStruckReal.lean:22 | Momentum conservation at the insertion , for every routing
+P5.V.d2 | DISFact.GE.StruckGraph.momenta | WitnessStruckReal.lean:89 | Conservation for the momenta on the lines
+P5.V.d2 | DISFact.GE.cvec_of_add | WitnessStruckReal.lean:107 | `cvec` is additive in the components
+P5.V.d2 | DISFact.GE.factorTerm_of_exact | WitnessStruckReal.lean:114 | A term with exact kinematics is its own factor term [GE.12.h1]
+P5.V.d2 | DISFact.GE.lineMomentum_pair_neg | WitnessStruckReal.lean:121 | The two ends of a line see opposite momenta
+P5.V.d2 | DISFact.GE.tendsto_virtuality | WitnessStruckReal.lean:130 | `P²/((P²)² + η²) → 1/P²`
+P5.V.d2 | DISFact.GE.tendsto_termEvalAt_struck_real | WitnessStruckReal.lean:146 | The real cut of the struck line in the evaluator
+P5.V.d2 | DISFact.GE.StruckGraph | WitnessStruckReduce.lean:23 | Half-edges of a struck-line graph
+P5.V.d2 | DISFact.GE.exists_struckGraph | WitnessStruckReduce.lean:45 | Every graph with ordering `struck` has these half-edges, for every cut
+P5.V.d2 | DISFact.GE.lineRep | WitnessStruckReduce.lean:105 | Representative of the line of `h`
+P5.V.d2 | DISFact.GE.lineRep_cases | WitnessStruckReduce.lean:108 | The representative is one of the two half-edges
+P5.V.d2 | DISFact.GE.lineRep_lt | WitnessStruckReduce.lean:112 | The representative is the smaller half-edge of its line
+P5.V.d2 | DISFact.GE.lineFactor_quarkRep | WitnessStruckReduce.lean:120 | The factor of a quark line, read at the representative
+P5.V.d2 | DISFact.GE.vertexFactor_current | WitnessStruckReduce.lean:140 | The factor [GE.E9] of a photon vertex, by the half-edges in its two slots
+P5.V.d2 | DISFact.GE.vertexFactor_current_none | WitnessStruckReduce.lean:154 | A photon vertex with an empty slot has the factor `0`
+P5.V.d2 | DISFact.GE.vertexFactor_current_update | WitnessStruckReduce.lean:166 | The factor of a photon vertex reads only the labels at the vertex
+P5.V.d2 | DISFact.GE.lineFactor_gluonRep | WitnessStruckReduce.lean:182 | The factor of the gluon line, read at the representative
+P5.V.d2 | DISFact.GE.struckOuter | WitnessStruckReduce.lean:205 | Everything outside the insertion
+P5.V.d2 | DISFact.GE.struckOuter_update | WitnessStruckReduce.lean:215 | `struckOuter` does not read the labels at `p` and `q`
+P5.V.d2 | DISFact.GE.disPrefactor | WitnessStruckReduce.lean:247 | The prefactor of [GE.E13]
+P5.V.d2 | DISFact.GE.preIntegrand_dis | WitnessStruckReduce.lean:252 | [GE.E13] for a DIS term, with the target vertex found
+P5.V.d2 | DISFact.GE.preIntegrand_struck | WitnessStruckReduce.lean:272 | `preIntegrand` of a struck-line graph , for any cut, labelling, routing and r...
 P5.V.d2 | DISFact.LF.lfPole_struckHat_injective | WitnessStruckRegion.lean:28 | Data of the two propagators `l²` and `(P̂ − l)²` at `P̂ = (0, q⁻, 0_T)`, as [...
 P5.V.d2 | DISFact.LF.minusValue_struckHat | WitnessStruckRegion.lean:37 | The `l⁻` value of the projected virtual struck loop , as the residue sum [LF....
 P5.V.d2 | DISFact.LF.minusValue_struckHat_of_pos | WitnessStruckRegion.lean:86 | For `l⁺ > 0`, where the real cut lives, the projected virtual struck loop lef...
@@ -1586,6 +1705,13 @@ P5.V.d2 | DISFact.LF.minusValue_struckHat_of_neg | WitnessStruckRegion.lean:95 |
 P5.V.d2 | DISFact.LF.struckHatReal | WitnessStruckRegion.lean:107 | Kernel of the real cut of the projected struck line in `(l⁺, t = l_T²)`
 P5.V.d2 | DISFact.LF.le_struckHatReal | WitnessStruckRegion.lean:113 | Lower bound of [`struckHatReal`] on the sector `q⁻l⁺/2 < l_T² < q⁻l⁺` (`q⁻/4...
 P5.V.d2 | DISFact.LF.not_integrableOn_struckHatReal | WitnessStruckRegion.lean:139 | The real cut of the projected struck line is not integrable at `l⁺ = l_T = 0`
+P5.V.d2 | DISFact.GE.flatMap_eq_of_single | WitnessStruckRules.lean:22 | A `flatMap` with a single nonempty value
+P5.V.d2 | DISFact.GE.struckLines_struck | WitnessStruckRules.lean:44 | The struck pair [GE.E27q] of a virtual cut
+P5.V.d2 | DISFact.GE.struckSE_struck | WitnessStruckRules.lean:102 | The residue term [GE.E27s] of a virtual cut of the struck line
+P5.V.d2 | DISFact.GE.lineMomentum_plus_eq | WitnessStruckRules.lean:186 | The plus component of a line momentum
+P5.V.d2 | DISFact.GE.lineMomentum_assembleMinusD_minus_perp | WitnessStruckRules.lean:191 | The minus and transverse components of [GE.E15m4] are the coordinates
+P5.V.d2 | DISFact.GE.lineMomentum_assembleMinusD_plus | WitnessStruckRules.lean:201 | The cut `δ⁺` are solved
+P5.V.d2 | DISFact.GE.dot_cutLine_eq_zero | WitnessStruckRules.lean:259 | At `lsq = 0` every cut line but the hard one is on shell, `p² = 0`, if its mi...
 P5.V.d2 | DISFact.GE.openChain_eq_none_of_ggg | WitnessTadpole.lean:33 | A term whose graph has a three-gluon vertex is outside the chain scope [GE.E24]
 P5.V.d2 | DISFact.GE.openChains_eq_none_of_ggg | WitnessTadpole.lean:50 | A term whose graph has a three-gluon vertex is outside the scope of [GE.E24n]
 P5.V.d2 | DISFact.GE.pairChain_eq_none_of_ggg | WitnessTadpole.lean:65 | A term whose graph has a three-gluon vertex is outside the scope of [GE.E24u]
