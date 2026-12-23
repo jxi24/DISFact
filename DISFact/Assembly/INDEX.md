@@ -1793,7 +1793,7 @@ P5.V.d2 | DISFact.GE.StruckBasis.abs_minor | WitnessStruckRouting.lean:228 | The
 P5.V.d2 | DISFact.GE.StruckGraph.cutReps_real | WitnessStruckRouting.lean:237 | The two cut lines of the real cut
 P5.V.d2 | DISFact.GE.cutMat_det_two | WitnessStruckRouting.lean:267 | A `2 × 2` cut matrix
 P5.V.d2 | DISFact.GE.StruckBasis.real | WitnessStruckRouting.lean:276 | On the real cut two solve loops leave no free loop, and the cut matrix has de...
-P5.V.d2 | DISFact.GE.StruckBasis.solveLoops_length | WitnessStruckRouting.lean:302 | The greedy solve loops [GE.E14g] of the real cut are both loops, for every la...
+P5.V.d2 | DISFact.GE.StruckBasis.solveLoops_length | WitnessStruckRouting.lean:302 | The solve loops [GE.E14g] of the real cut are both loops, for every labelling
 P5.V.d2 | DISFact.GE.flatMap_eq_of_single | WitnessStruckRules.lean:22 | A `flatMap` with a single nonempty value
 P5.V.d2 | DISFact.GE.struckLines_struck | WitnessStruckRules.lean:44 | The struck pair [GE.E27q] of a virtual cut
 P5.V.d2 | DISFact.GE.struckSE_struck | WitnessStruckRules.lean:102 | The residue term [GE.E27s] of a virtual cut of the struck line

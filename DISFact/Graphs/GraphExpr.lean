@@ -136,12 +136,30 @@ def isCut (h : Fin Γ.g.nH) : Bool :=
   Γ.g.kind (Γ.g.vtx h) != .target && Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) != .target &&
     Γ.side (Γ.g.vtx h) != Γ.side (Γ.g.vtx (Γ.g.pair h))
 
-/-- **[GE.7a'] Root of the spanning tree:** the photon vertex of smallest index if there is one
-(so that `q` takes a shortest path between the photon vertices, away from the target where
-possible; interface Q-I6), else vertex `0`. It does not depend on the cut (B25, project lead
-2026-12-04: one routing per forward graph). (Old: the photon vertex left of the cut.) -/
+/-- **[GE.7a5]** A line with an end at the target. -/
+def atTarget (h : Fin Γ.g.nH) : Bool :=
+  Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
+
+/-- **[GE.7a9] A vertex with a line off the target:** some half-edge at `v` belongs to a line with no
+end at the target ([GE.7a5]). It does not depend on the cut. -/
+def hasOffTargetLine (v : Fin Γ.g.nV) : Bool :=
+  (List.finRange Γ.g.nH).any fun h => Γ.g.vtx h == v && !atTarget Γ h
+
+/-- **[GE.7a'] Root of the spanning tree:** the photon vertex of smallest index among those with a
+line off the target [GE.7a9]; if there is none, the photon vertex of smallest index; if there is no
+photon vertex (PDF graphs), vertex `0`. So `q` takes a shortest path between the photon vertices,
+away from the target where possible (interface Q-I6). It does not depend on the cut (B25, project
+lead 2026-12-04: one routing per forward graph).
+Old → new (B127 (A), project lead 2026-12-23): the photon vertex of smallest index → the one of
+smallest index among those with a line off the target. Reason: in the cat's-ears graphs with a vertex
+correction at one photon vertex, the other photon vertex has both lines at the target. As the root it
+made the tree enter the vertex correction through the target, and on 19/60 of the labellings
+[GE.19a] then had no entry for it, so the UV subtraction was missing.
+(Before 2026-12-04: the photon vertex left of the cut.) -/
 def isRoot (v : Fin Γ.g.nV) : Bool :=
-  match (List.finRange Γ.g.nV).find? (fun u => (Γ.g.kind u).photonFlavor.isSome) with
+  match ((List.finRange Γ.g.nV).find? fun u =>
+      (Γ.g.kind u).photonFlavor.isSome && hasOffTargetLine Γ u).or
+    ((List.finRange Γ.g.nV).find? fun u => (Γ.g.kind u).photonFlavor.isSome) with
   | some r => v == r
   | none => v.val == 0
 
@@ -155,10 +173,6 @@ def bfsFrom (allowed : Fin Γ.g.nH → Bool) (init : Fin Γ.g.nV → Option (Opt
 /-- **[GE.7b'] The root alone.** -/
 def rootInit : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
   fun v => if isRoot Γ v then some none else none
-
-/-- **[GE.7a5]** A line with an end at the target. -/
-def atTarget (h : Fin Γ.g.nH) : Bool :=
-  Γ.g.kind (Γ.g.vtx h) == .target || Γ.g.kind (Γ.g.vtx (Γ.g.pair h)) == .target
 
 /-- **[GE.7a6]** Computable test for a cut Wilson-line half-edge [G.21a]. -/
 def cutWilson (h : Fin Γ.g.nH) : Bool :=
