@@ -2096,6 +2096,31 @@ R.15a.3.E.h2y13ah | DISFact.GE.n1R_chainOK | UVCatEarsSplitR2Relabel.lean:441 | 
 R.15a.3.E.h2y13ah | DISFact.GE.n1L_preIntegrandD_relabel_eq_split_r2 | UVCatEarsSplitR2Relabel.lean:464 | N1 on every labelling of `catEarsVertexLeftFG`
 R.15a.3.E.h2y13ah | DISFact.GE.n1R_preIntegrandD_relabel_eq_split_r2 | UVCatEarsSplitR2Relabel.lean:483 | N1 on every labelling of `catEarsVertexRightFG` (as `n1L_preIntegrandD_relabe...
 R.15a.3.E.h2y13ai | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_split | UVCatEarsSplitR2Relabel.lean:512 | S5 interface at N1 with the split coefficients
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg | UVCatEarsSplitR2Unif.lean:26 | `f` agrees on `S` with a polynomial of degree at most `N`
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.mono | UVCatEarsSplitR2Unif.lean:34 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.const | UVCatEarsSplitR2Unif.lean:39 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.const_mul | UVCatEarsSplitR2Unif.lean:42 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.mul | UVCatEarsSplitR2Unif.lean:48 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.sum | UVCatEarsSplitR2Unif.lean:56 | 
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.list_prod | UVCatEarsSplitR2Unif.lean:63 | Degrees add along a product over a list
+R.15a.3.E.h2y13aj | DISFact.GE.PolyOnDeg.of_polyOn | UVCatEarsSplitR2Unif.lean:74 | A degree bound off one point extends to any set on which the function is poly...
+R.15a.3.E.h2y13ak | DISFact.GE.nodeWeight | UVCatEarsSplitR2Unif.lean:90 | The weight of the node `d = i + 5` in the coefficient of `d^k`
+R.15a.3.E.h2y13ak | DISFact.GE.nodeCoeff | UVCatEarsSplitR2Unif.lean:94 | The coefficient of `d^k` read off the values of `f` at the nodes
+R.15a.3.E.h2y13ak | DISFact.GE.PolyOnDeg.eq_sum_nodeCoeff | UVCatEarsSplitR2Unif.lean:99 | A function that is polynomial of degree at most `N` on a set containing every...
+R.15a.3.E.h2y13ak | DISFact.GE.measurable_nodeCoeff | UVCatEarsSplitR2Unif.lean:125 | Measurability of the coefficients from that of the values at the nodes
+R.15a.3.E.h2y13ak | DISFact.GE.tendsto_nodeCoeff | UVCatEarsSplitR2Unif.lean:131 | Limits of the coefficients from those of the values at the nodes
+R.15a.3.E.h2y13ak | DISFact.GE.norm_nodeCoeff_sub_le | UVCatEarsSplitR2Unif.lean:137 | Bounds of the coefficients from those of the values at the nodes
+R.15a.3.E.h2y13al | DISFact.GE.polyOnDeg_flatMatD | UVCatEarsSplitR2Unif.lean:151 | [R.15a.3.E.h2y13w] with the degree bound of [R.15a.3.E.h2y13l]
+R.15a.3.E.h2y13al | DISFact.GE.len_mdLine | UVCatEarsSplitR2Unif.lean:186 | The words of the flat line [R.15a.3.E.h2y13o] of one of several chains have l...
+R.15a.3.E.h2y13al | DISFact.GE.polyOnDeg_chainEntryD | UVCatEarsSplitR2Unif.lean:229 | Chain entries [GE.E24r] of [GE.E24q] `chainMatMD` with label-paired words are...
+R.15a.3.E.h2y13am | DISFact.GE.mcdPart | UVCatEarsSplitR2Unif.lean:257 | The `−g` part (`b = false`) and the `P P` part (`b = true`) of [GE.E26b] `pre...
+R.15a.3.E.h2y13am | DISFact.GE.mcdCoeff | UVCatEarsSplitR2Unif.lean:275 | The explicit coefficients `cⱼ(H, η)`, `j = (b, k)`, of the N1 `ε`-split
+R.15a.3.E.h2y13am | DISFact.GE.preIntegrandMCD_eq_mcdPart | UVCatEarsSplitR2Unif.lean:286 | `preIntegrandMCD = −a(d) · (−g part) + b(d) · (P P part)` for every `d`, when...
+R.15a.3.E.h2y13am | DISFact.GE.polyOnDeg_mcdPart | UVCatEarsSplitR2Unif.lean:306 | Both parts are polynomial in `d` of degree at most `18 ∑ |hs|`, a bound free...
+R.15a.3.E.h2y13an | DISFact.GE.preIntegrandMCD_eq_split_unif | UVCatEarsSplitR2Unif.lean:337 | The uniform several-chain `ε`-split
+R.15a.3.E.h2y13ao | DISFact.GE.preIntegrandMCD_relabel_eq_split_unif | UVCatEarsSplitR2Unif.lean:374 | [R.15a.3.E.h2y13ag] in the uniform form [R.15a.3.E.h2y13an]
+R.15a.3.E.h2y13ao | DISFact.GE.n1L_preIntegrandD_relabel_eq_split_unif | UVCatEarsSplitR2Unif.lean:414 | N1 on every labelling of `catEarsVertexLeftFG`, uniform form
+R.15a.3.E.h2y13ao | DISFact.GE.n1R_preIntegrandD_relabel_eq_split_unif | UVCatEarsSplitR2Unif.lean:431 | N1 on every labelling of `catEarsVertexRightFG`, uniform form (as `n1L_preInt...
 R.15a.3.E.h2x5 | DISFact.CtGraphs.uvSubsOf_catEarsFG | UVCatEarsTreeBridge.lean:21 | No UV subgraph in the two-flavour cat's ears
 R.15a.3.E.h2x6 | DISFact.CtGraphs.preIntegrandD_four_catEarsFG | UVCatEarsTreeBridge.lean:39 | `hb` for the two-flavour cat's-ears tree cuts ([R.15c.1.h265])
 R.15a.3.E.h2x7 | DISFact.CtGraphs.disIntegrand_catEarsFG_eq | UVCatEarsTreeBridge.lean:69 | The tree cut integrand in the dim-reg form
