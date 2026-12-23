@@ -6,9 +6,11 @@ transliteration b99_lean_rules.py (mode "minus"), with the quark-line pass [GE.7
 Tested: (1) lsq = 0, d = 4: value after the l^+ residues, absolute normalization, in several labellings;
 (2) lsq != 0: the coefficient of lsq in the three denominators ([GE.E21a], [GE.E21c]);
 (3) the l_T -> infinity coefficients int dl^- A_0 of the four terms, against the ones recorded in B62.
-Not tested: d != 4 numerators, eta > 0, the P P photon term, the antiquark graph, the Right side.
+(4) the d-dimensional numerators (metric and P P photon terms, l_reg^2 = lsq, a general blob matrix), by explicit gamma matrices in
+d = 6, 8 with l_reg in the extra directions; (5) the value for eta > 0 against a quadrature on the real line, both signs of i eta;
+(6) the antiquark graph and the Right side against the transliteration (one point per term).  Not tested: H.extra = false.
 """
-import math, itertools
+import math, itertools, sys
 import numpy as np
 import b99_options_check as O
 import b99_lean_rules as R
@@ -90,7 +92,79 @@ def A0(name, k, lm, q, T):
                    for i in range(n)).real / n
     return (F(T) - F(2 * T)) * 2 * T
 
+def clifford(D):
+    """gamma^0..gamma^{D-1}, size 2^{D/2}; signature + - ... -."""
+    s1, s2, s3 = np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1, -1]); n = D // 2; out = []
+    for i in range(n):
+        for s in (s1, s2):
+            M = np.eye(1)
+            for j in range(n): M = np.kron(M, s3 if j < i else s if j == i else np.eye(2))
+            out.append(M)
+    return [out[0]] + [1j * m for m in out[1:]]
+
+def check_d(D, rng):
+    """(4): numerators as traces normalized to tr 1 = 4; vectors are (plus, minus, x, y, extra ...)."""
+    g = clifford(D); r2 = math.sqrt(2); N = len(g[0]); gp, gm = (g[0] + g[D - 1]) / r2, (g[0] - g[D - 1]) / r2; perp = g[1:D - 1]
+    s = lambda v: v[0] * gm + v[1] * gp - sum(x * m for x, m in zip(v[2:], perp))
+    ip = lambda a, b: a[0] * b[1] + a[1] * b[0] - sum(x * y for x, y in zip(a[2:], b[2:]))
+    tr = lambda *M: np.trace(np.linalg.multi_dot(M)) * 4 / N
+    pair = [(gp, gm, 1), (gm, gp, 1)] + [(m, m, -1) for m in perp]
+    vec = lambda v: np.array([*v, *[0.0] * (D - 4)]); y = 0.77; rho = 1.3
+    lT = vec([0, 0, 0, 0]); lT[4] = rho; lsq = -rho ** 2; k = vec([.4, -.3, .5, .2]); Q = vec([-.3, 2.1, 0, 0]); P = vec([.9, .35, 0, 0])
+    l4 = vec([y, .6, -.8, .45]); l = l4 + lT; A = s(vec(rng.normal(size=4))); n, nb = gp, gm
+    a4, b4, c = k - l4, k - l4 + Q, k + Q; a, b = a4 - lT, b4 - lT; pi = lambda X: gm / 2 * np.trace(gp @ X) / N * 2
+    dev = lambda x, z: abs(x - z) / max(abs(x), 1e-3); w = []
+    for B in (A, pi(A)):                                       # b, and T_0 b with k arbitrary
+        ref = sum(e * f * tr(m2, s(c), r1, s(b), m1, s(a), r2_, B) for m1, m2, e in pair for r1, r2_, f in pair)
+        w.append(dev(ref, -2 * (4 * ip(c, a4) * tr(s(b4), B) + (D - 4) * (tr(s(c), s(a4), s(b4), B)))
+                     + (4 - D) * (4 * ip(c, b4) * tr(s(a4), B) + (D - 4) * tr(s(c), s(b4), s(a4), B)) + (D - 2) * (4 - D) * lsq * tr(s(c), B)))
+        ref = sum(f * tr(s(P), s(c), r1, s(b), s(P), s(a), r2_, B) for r1, r2_, f in pair)
+        w.append(dev(ref, -2 * tr(s(P), s(c), s(a4), s(P), s(b4), B) + (4 - D) * tr(s(P), s(c), s(b4), s(P), s(a4), B)
+                     + (D - 2) * lsq * tr(s(P), s(c), s(P), B)))
+    ch, hh = vec([0, Q[1], 0, 0]), vec([-y, Q[1], 0, 0])       # k-hat + q, h-hat
+    X = pi(s(a) @ n @ A); tA = np.trace(gp @ A) * 4 / N        # T_1 b and (k -> k-hat) T_0 T_1 b
+    ref = sum(e * tr(m2, s(ch), s(l), s(hh), m1, X) for m1, m2, e in pair) / y
+    w.append(dev(ref, (2 - D) * 8 * Q[1] ** 2 * a[0] * tA / 2)); w.append(abs(tr(s(P), s(ch), s(l), s(hh), s(P), X)))
+    w.append(abs(X - pi(s(a) @ n @ pi(A))).max())              # T_0 T_1 b: the inner projection of the blob is redundant
+    return w
+
+def check_eta(sg, eta=0.3):
+    """(5): lim_{delta -> 0} of the damped integral [LF.27a] = principal value at infinity + i pi N_2 / prod a."""
+    a, b, N = [1.2, -0.7, 0.9], [0.4, 1.1, -2.0], [0.3, -1.1, 0.8]
+    f = lambda y: (N[0] + N[1] * y + N[2] * y * y) / np.prod([a[i] * y + b[i] + 1j * sg * eta for i in range(3)], axis=0)
+    x, w = np.polynomial.legendre.leggauss(2000); t = (x + 1) * math.pi / 4; y = np.tan(t)
+    I = np.sum(w * math.pi / 4 * (f(y) + f(-y)) / np.cos(t) ** 2) + 1j * math.pi * N[2] / math.prod(a); tot = 0
+    for j in range(3):
+        if sg * a[j] < 0:
+            z = -(b[j] + 1j * sg * eta) / a[j]
+            tot += 2j * math.pi * (N[0] + N[1] * z + N[2] * z * z) / a[j] / math.prod(a[i] * z + b[i] + 1j * sg * eta for i in range(3) if i != j)
+    return abs(I - tot) / abs(tot)
+
+def graph2(right, anti):
+    """vertexLeft / vertexRight, quark / antiquark: the half-edges of b99_lean_rules.graph, with the flow order PgPg on the Right."""
+    seq = "PgPg" if right else "gPgP"; A = {4, 3 if right else 0}; hes = []; pairs = []
+    for a, b in ((4, 0), (0, 1), (1, 2), (2, 3), (3, 4)): pairs.append((len(hes), len(hes) + 1)); hes += [(a, 'Q' if anti else 'q'), (b, 'q' if anti else 'Q')]
+    gv = [i for i, c in enumerate(seq) if c == 'g']; pairs.append((10, 11)); hes += [(gv[0], 'g'), (gv[1], 'g')]
+    side = [True, False, False, False, True] if right else [True, True, True, False, True]
+    g = R.G(['ph' if c == 'P' else 'g' for c in seq] + ['T'], hes, pairs, side, A); g.names = {h: h for h in range(12)}; g.As = [{4}, A]; return g
+
+def check_graph(right, anti, name, l, q):
+    g = graph2(right, anti); t = R.terms(g, name); k = [K.km, *K.kT]; P = [k[0] + q[1], k[1], k[2]]; L = []
+    seg = ([k, P, sub(P, l), sub(k, l), k] if right else [k, sub(k, l), sub(P, l), P, k]) + [l]
+    for c in g.chords: v = [x * (1 if c % 2 == 0 else -1) for x in seg[c // 2]]; v[0] -= g.qc[c] * q[1]; L.append(v)
+    kk = closed(name, k, l, q)[1]; r = phi(-kk[0], -kk[1], [-x for x in kk[2:]]) / phi(kk[0], kk[1], kk[2:]) if anti else 1.0
+    c = value(name, k, l, q)[0] * r
+    return R.value(t, L, q, None, "minus"), c.conjugate() if right else c
+
 if __name__ == "__main__":
+    rng = np.random.default_rng(5)
+    for D in (6, 8): print(f"(4) d = {D}: b, b PP, T0b, T0b PP, T1b, T1b PP, T0T1b projection:", " ".join(f"{x:.0e}" for x in check_d(D, rng)))
+    print("(5) eta > 0, sign +, -:", " ".join(f"{check_eta(s):.0e}" for s in (1, -1)))
+    for right, anti in itertools.product((False, True), repeat=2):
+        for name in ("G", "0", "C", "0C"):
+            d, c = check_graph(right, anti, name, [0.31, 0.83, -0.42], q)
+            print(f"(6) {'Right' if right else 'Left '} {'antiquark' if anti else 'quark    '} {name:3} definition {d:.8g}  closed {c:.8g}")
+    if "-x" in sys.argv: sys.exit()
     print("q", q, " k^-", K.km, "k_T", K.kT)
     pts = [(0.31, (0.83, -0.42)), (-0.17, (1.21, 0.36))]
     labels = [None, [3, 1, 2, 0, 4], [0, 3, 2, 1, 4], [2, 3, 0, 1, 4]]

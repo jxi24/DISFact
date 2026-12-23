@@ -239,6 +239,10 @@ import DISFact.Assembly.RouteTree
 import DISFact.Assembly.RouteGluonChord
 import DISFact.Assembly.UVCancelVertexFrame
 import DISFact.Assembly.UVCancelVertexFrameFour
+import DISFact.Assembly.LinePoles
+import DISFact.Assembly.UVCrossedFlat
+import DISFact.Assembly.UVCancelVertexLeftFourPre
+import DISFact.Assembly.UVCancelVertexFrameLine
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.UVCancelTwo
