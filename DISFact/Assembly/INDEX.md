@@ -2005,11 +2005,11 @@ R.15a.3.E.h2y13f | DISFact.GE.splitPieceR2 | UVCatEarsSplitR2.lean:257 | Pieces 
 R.15a.3.E.h2y13g | DISFact.GE.preIntegrandD_eq_split_r2 | UVCatEarsSplitR2.lean:279 | The `r = 2` pre-integrand of a single-chain term is a finite `ε`-split
 R.15a.3.E.h2y13h | DISFact.GE.differentiableAt_splitCoeffR2_false | UVCatEarsSplitR2.lean:312 | The degree-`0` coefficients of the `r = 2` split are complex differentiable a...
 R.15a.3.E.h2y13h | DISFact.GE.mul_splitCoeffR2_true | UVCatEarsSplitR2.lean:321 | The `l_ε²` coefficients of the `r = 2` split times `ε`
-R.15a.3.E.h2y13i | DISFact.Chain.le_foldr_max | UVCatEarsSplitR2Four.lean:22 | Every element of a list of naturals is at most its `foldr max 0`
-R.15a.3.E.h2y13i | DISFact.Chain.labelCount_freshLabel | UVCatEarsSplitR2Four.lean:30 | The fresh label of [N.E1] does not occur in the word
-R.15a.3.E.h2y13i | DISFact.Chain.semF_add | UVCatEarsSplitR2Four.lean:42 | [N.U9] is additive in the integrand
-R.15a.3.E.h2y13i | DISFact.Chain.semF_eq_zero | UVCatEarsSplitR2Four.lean:49 | [N.U9] of a vanishing integrand is `0`
-R.15a.3.E.h2y13i | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four | UVCatEarsSplitR2Four.lean:58 | The `l_ε²` part of [N.E1] vanishes at `d = 4` (word level)
+R.15a.3.E.h2y13i | DISFact.Chain.le_foldr_max | UVCatEarsSplitR2Four.lean:23 | Every element of a list of naturals is at most its `foldr max 0`
+R.15a.3.E.h2y13i | DISFact.Chain.labelCount_freshLabel | UVCatEarsSplitR2Four.lean:31 | The fresh label of [N.E1] does not occur in the word
+R.15a.3.E.h2y13i | DISFact.Chain.semF_add | UVCatEarsSplitR2Four.lean:43 | [N.U9] is additive in the integrand
+R.15a.3.E.h2y13i | DISFact.Chain.semF_eq_zero | UVCatEarsSplitR2Four.lean:50 | [N.U9] of a vanishing integrand is `0`
+R.15a.3.E.h2y13i | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four | UVCatEarsSplitR2Four.lean:59 | The `l_ε²` part of [N.E1] vanishes at `d = 4` (word level)
 R.15a.3.E.h2x5 | DISFact.CtGraphs.uvSubsOf_catEarsFG | UVCatEarsTreeBridge.lean:21 | No UV subgraph in the two-flavour cat's ears
 R.15a.3.E.h2x6 | DISFact.CtGraphs.preIntegrandD_four_catEarsFG | UVCatEarsTreeBridge.lean:39 | `hb` for the two-flavour cat's-ears tree cuts ([R.15c.1.h265])
 R.15a.3.E.h2x7 | DISFact.CtGraphs.disIntegrand_catEarsFG_eq | UVCatEarsTreeBridge.lean:69 | The tree cut integrand in the dim-reg form

@@ -228,6 +228,7 @@ import DISFact.Assembly.UVCatEarsRelabelFG
 import DISFact.Assembly.UVCatEarsRelabelPre
 import DISFact.Assembly.UVCatEarsSplitR0
 import DISFact.Assembly.UVCatEarsSplitR2
+import DISFact.Assembly.UVCatEarsSplitR2Four
 import DISFact.Assembly.UVCatEarsTreeBridge
 import DISFact.Assembly.UVCatEarsTreeSwap
 import DISFact.Assembly.UVCatEarsTreeCuts
