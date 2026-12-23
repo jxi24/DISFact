@@ -20,8 +20,6 @@ open scoped Topology
 
 variable {nf : ℕ} {th : QCDTheory}
 
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 namespace GE
 
 variable {Γ : CutGraph nf}
@@ -29,7 +27,7 @@ variable {Γ : CutGraph nf}
 /-- **[R.15a.3.p2.v102a] V9.2 c, any graph:** `η → 0⁺` of the shell average [GE.E30c] at `σ = 0`, for a term in the
 value form with poles apart on large circles. -/
 theorem tendsto_uvBarShell_of_lineForm {t : Term Γ} {u : Fin Γ.g.loops} {ℓ : LoopMomenta Γ} {ε : ℂ} {σ : ℝ}
-    {a B c : Fin 3 → ℝ} {w : Fin 3 → E2} {N : E2 → ℂ[X]}
+    {a B c : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]}
     (h : LF.LineForm σ (uvBarPoint t u ℓ ε 0) a (LF.circleB B c w) N) (ha : ∀ j, a j ≠ 0)
     (hP : LF.PolesApart a B c w) :
     ∀ᶠ tt in atTop, Tendsto (fun η => uvBarShell t u ℓ ε tt η 0) (𝓝[>] 0)
@@ -40,7 +38,7 @@ theorem tendsto_uvBarShell_of_lineForm {t : Term Γ} {u : Fin Γ.g.loops} {ℓ :
 
 /-- **[R.15a.3.p2.v102a]** So [GE.E30a] at `ε = 0` is the shell value for large `tt`. -/
 theorem uvBarInput_zero_of_lineForm {t : Term Γ} {u : Fin Γ.g.loops} {ℓ : LoopMomenta Γ} {σ : ℝ}
-    {a B c : Fin 3 → ℝ} {w : Fin 3 → E2} {N : E2 → ℂ[X]}
+    {a B c : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]}
     (h : LF.LineForm σ (uvBarPoint t u ℓ 0 0) a (LF.circleB B c w) N) (ha : ∀ j, a j ≠ 0)
     (hP : LF.PolesApart a B c w) :
     ∀ᶠ tt in atTop, uvBarInput t u ℓ 0 tt = LF.shellSum σ a (LF.circleB B c w) N tt := by
@@ -49,7 +47,7 @@ theorem uvBarInput_zero_of_lineForm {t : Term Γ} {u : Fin Γ.g.loops} {ℓ : Lo
 
 /-- **[R.15a.3.p2.v102a]** And `A₀` is read off the shell value. -/
 theorem uvLogCoeff_of_lineForm {t : Term Γ} {u : Fin Γ.g.loops} {ℓ : LoopMomenta Γ} {σ : ℝ}
-    {a B c : Fin 3 → ℝ} {w : Fin 3 → E2} {N : E2 → ℂ[X]}
+    {a B c : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]}
     (h : LF.LineForm σ (uvBarPoint t u ℓ 0 0) a (LF.circleB B c w) N) (ha : ∀ j, a j ≠ 0)
     (hP : LF.PolesApart a B c w) {A : ℂ}
     (hA : Tendsto (fun tt : ℝ => (tt : ℂ) * LF.shellSum σ a (LF.circleB B c w) N tt) atTop (𝓝 A)) :
@@ -59,8 +57,8 @@ theorem uvLogCoeff_of_lineForm {t : Term Γ} {u : Fin Γ.g.loops} {ℓ : LoopMom
 
 /-- **[R.15a.3.p2.v102b]** The linear denominator of a line from its momentum in the frame, at `l_reg² = 0`. -/
 theorem line_of_propMom {t : Term Γ} {h : Fin Γ.g.nH} {o u : Fin Γ.g.loops} (hne : o ≠ u)
-    (hall : ∀ j, j = o ∨ j = u) {ℓ : LoopMomenta Γ} {P p s m c : ℝ} {k : E2}
-    (hp : ∀ v y, t.propMom h (frameLoops o u ℓ v P y) = ⟨p + s * y, m, k + c • v⟩) (v : E2) :
+    (hall : ∀ j, j = o ∨ j = u) {ℓ : LoopMomenta Γ} {P p s m c : ℝ} {k : (EuclideanSpace ℝ (Fin 2))}
+    (hp : ∀ v y, t.propMom h (frameLoops o u ℓ v P y) = ⟨p + s * y, m, k + c • v⟩) (v : (EuclideanSpace ℝ (Fin 2))) :
     lineA t o u ℓ v P h = 2 * s * m ∧ lineB t o u ℓ v P 0 h =
       (2 * p * m - ‖k‖ ^ 2) + inner ℝ (-(2 * c) • k) v - c ^ 2 * ‖v‖ ^ 2 := by
   have hs : plusSlope t u h = s := by
@@ -83,7 +81,7 @@ namespace LF
 
 /-- **[R.15a.3.p2.v102c] V9.2 b for `b` and `T_{0} b`:** slopes `l`, `l + δ + e`, `l + δ`, all lines with `|v|²`. For
 `δ = 0` (`T_{0} b`) the two lines with the same slope have poles that differ by a constant. -/
-theorem polesApart_three {l δ e : ℝ} {B : Fin 3 → ℝ} {w : Fin 3 → E2} (h1 : e ≠ 0) (h2 : δ + e ≠ 0)
+theorem polesApart_three {l δ e : ℝ} {B : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} (h1 : e ≠ 0) (h2 : δ + e ≠ 0)
     (h3 : l ≠ 0) (h : δ ≠ 0 ∨ (δ = 0 ∧ w 0 = w 2 ∧ B 0 ≠ B 2)) :
     PolesApart ![2 * l, 2 * (l + δ + e), 2 * (l + δ)] B ![1, 1, 1] w := by
   have h02 : (2 * l * 1 ≠ 2 * (l + δ) * 1) ∨ (2 * l * 1 = 2 * (l + δ) * 1 ∧
@@ -109,7 +107,7 @@ theorem polesApart_three {l δ e : ℝ} {B : Fin 3 → ℝ} {w : Fin 3 → E2} (
 
 /-- **[R.15a.3.p2.v102d] V9.2 b for `T_{0,3} b` and `T_{0} (T_{0,3} b)`:** the line `1` has slope `e` and does not see
 `v`. -/
-theorem polesApart_pair {l δ e : ℝ} {B : Fin 3 → ℝ} {w : Fin 3 → E2} (h1 : e ≠ 0) (h3 : l ≠ 0)
+theorem polesApart_pair {l δ e : ℝ} {B : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} (h1 : e ≠ 0) (h3 : l ≠ 0)
     (h : δ ≠ 0 ∨ (δ = 0 ∧ w 0 = w 2 ∧ B 0 ≠ B 2)) :
     PolesApart ![2 * l, 2 * e, 2 * (l + δ)] B ![1, 0, 1] w := by
   have h02 : (2 * l * 1 ≠ 2 * (l + δ) * 1) ∨ (2 * l * 1 = 2 * (l + δ) * 1 ∧

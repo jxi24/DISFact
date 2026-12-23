@@ -20,8 +20,6 @@ open Chain Finset
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.E.h2y26a]** Photon mode of the summation index: `none` is the `P P` part, `some ρ` the
 metric part at the photon index `ρ`. -/
 def phMode : Option (Fin 4) → PhotonMode
@@ -93,7 +91,7 @@ theorem chainMatMD_photon {g h0 b : Fin Γ.g.nH} (hG : OneGluon Γ g) (k : Kin n
     (tb : Γ.g.kind (Γ.g.vtx (Γ.g.pair b)) = .target) (μT : Fin Γ.g.nH → Fin 4) (pm : PhotonMode)
     (ρ : Option (Fin 4)) (hρ : (pm = .momenta ∧ ρ = none) ∨ (pm = .metric ∧ ρ.isSome = true)) :
     chainMatMD (Term.base k R) H η d pm [h0, b] μT ρ =
-      photonConst k b f • γ (chainPhotonVec k ρ) := by
+      photonConst k b f • DiracModel4.γ (chainPhotonVec k ρ) := by
   have hreps : tgtGluonReps (Γ := Γ) = [] ∧ chainGluonReps (Γ := Γ) [h0, b] = [] := by
     rcases lt_or_gt_of_ne hG.ne with h | h
     · obtain ⟨r1, -, r3⟩ := hG.symm.reps (by rwa [Γ.g.pair_invol]) [h0, b]
@@ -168,10 +166,10 @@ noncomputable def loopE (k : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomenta
 noncomputable def loopC (k : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops)
     (ln : Fin 3 → Fin Γ.g.nH) (V : Matrix (Fin 4) (Fin 4) ℂ) (i j : Fin 4)
     (v : EuclideanSpace ℝ (Fin 2)) (m : Fin Γ.g.loops → ℝ) : Fin 3 → ℂ :=
-  vertexCoeff (γ (cvec ⟨restPlus R k.q u m (ln 0), lineMinus R k.q ℓ (ln 0), linePerp R k.q ℓ u v (ln 0)⟩))
-    (((R.loopCoeff (ln 0) u : ℝ) : ℂ) • γ (cvec ⟨1, 0, 0⟩)) V
-    (γ (cvec ⟨restPlus R k.q u m (ln 1), lineMinus R k.q ℓ (ln 1), linePerp R k.q ℓ u v (ln 1)⟩))
-    (((R.loopCoeff (ln 1) u : ℝ) : ℂ) • γ (cvec ⟨1, 0, 0⟩)) i j
+  vertexCoeff (DiracModel4.γ (cvec ⟨restPlus R k.q u m (ln 0), lineMinus R k.q ℓ (ln 0), linePerp R k.q ℓ u v (ln 0)⟩))
+    (((R.loopCoeff (ln 0) u : ℝ) : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) V
+    (DiracModel4.γ (cvec ⟨restPlus R k.q u m (ln 1), lineMinus R k.q ℓ (ln 1), linePerp R k.q ℓ u v (ln 1)⟩))
+    (((R.loopCoeff (ln 1) u : ℝ) : ℂ) • DiracModel4.γ (cvec ⟨1, 0, 0⟩)) i j
 
 /-- **[R.15a.3.E.h2y26d]** [R.15a.3.E.h2y25e] `vertexLoop` in these data. -/
 theorem vertexLoop_eq (k : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomenta Γ) (u : Fin Γ.g.loops)
@@ -225,7 +223,7 @@ def entryAt (σ : Assign Γ) (h0 hk : Fin Γ.g.nH) : Fin 4 × Fin 4 :=
 noncomputable def loopK (k : Kin nf) (R : MomentumRouting Γ) (K : ℂ) (h0' b' : Fin Γ.g.nH)
     (i : Assign Γ × Option (Fin 4)) : ℂ :=
   mcdPref Γ * phWt k i.2 * colorFactorD (Term.base k R) i.1 *
-    (K * γ (chainPhotonVec k i.2) (entryAt i.1 h0' b').1 (entryAt i.1 h0' b').2)
+    (K * DiracModel4.γ (chainPhotonVec k i.2) (entryAt i.1 h0' b').1 (entryAt i.1 h0' b').2)
 
 /-- **[R.15a.3.E.h2y26d]** The blob weight of the summand `i`, a function of the target-leg plus components:
 `loopK` times the target factor (at loop `u` transverse momentum `0`, on which it does not depend). -/
@@ -249,10 +247,10 @@ theorem preIntegrandD_loopForm (k : Kin nf) (hk : k.pdf = none) (R : MomentumRou
       ∀ (v : EuclideanSpace ℝ (Fin 2)) (m : Fin Γ.g.loops → ℝ) (H : HardSplit Γ), H.extra = true →
       H.loops = plusLoops ℓ u v m → H.lsq = 0 → ∀ (η : ℝ) (i j : Fin 4),
       chainMatMD (Term.base k R) H η 4 pm [h0, a, b, c] μT ρ i j =
-        K₁ * CtGraphs.vertexLoop k R ℓ u v m a b g S (γ (chainPhotonVec k ρ)) i j η)
+        K₁ * CtGraphs.vertexLoop k R ℓ u v m a b g S (DiracModel4.γ (chainPhotonVec k ρ)) i j η)
     (h2 : ∀ (H : HardSplit Γ) (η : ℝ) (μT : Fin Γ.g.nH → Fin 4) (pm : PhotonMode)
       (ρ : Option (Fin 4)), (pm = .momenta ∧ ρ = none) ∨ (pm = .metric ∧ ρ.isSome = true) →
-      chainMatMD (Term.base k R) H η 4 pm [h0', b'] μT ρ = K₂ • γ (chainPhotonVec k ρ))
+      chainMatMD (Term.base k R) H η 4 pm [h0', b'] μT ρ = K₂ • DiracModel4.γ (chainPhotonVec k ρ))
     (hu : ∀ e ∈ targetFactorEdges (Term.base k R) vT, R.loopCoeff e u = 0)
     (dir : Fin Γ.g.loops → ℤ) (v : EuclideanSpace ℝ (Fin 2)) (η : ℝ) (m m' : Fin Γ.g.loops → ℝ)
     (hm : ∀ j, j ≠ u → m j = m' j) :
@@ -260,7 +258,7 @@ theorem preIntegrandD_loopForm (k : Kin nf) (hk : k.pdf = none) (R : MomentumRou
       ∑ i ∈ mcdIdx Γ, blobWeight k R ℓ u vT (K₁ * K₂) h0' b' i m' *
         LF.loopFun (loopX k R ℓ u ![a, b, g] S) (loopR k R u ![a, b, g] m')
           (loopE k R ℓ u ![a, b, g] S v)
-          (loopC k R ℓ u ![a, b, g] (γ (chainPhotonVec k i.2)) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 v m')
+          (loopC k R ℓ u ![a, b, g] (DiracModel4.γ (chainPhotonVec k i.2)) (entryAt i.1 h0 c).1 (entryAt i.1 h0 c).2 v m')
           η (m u) := by
   rw [preIntegrandD_eq_preIntegrandMCD _ hk ho, preIntegrandMCD_eq_sum_two k R _ η hoc hp hv p1 p2]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -285,8 +283,6 @@ open DISFact.GE
 
 variable {nf : ℕ}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.E.h2y26f]** Target legs carry no loop `u`, in the form used by the target factor. -/
 theorem targetFactorEdges_loop_zero {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
     {vT : Fin Γ.g.nV} (hT : Γ.g.kind vT = .target) (u : Fin Γ.g.loops)
@@ -310,7 +306,7 @@ theorem n1L_chainMatMD_photon (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVert
     (μT : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.nH → Fin 4) (pm : PhotonMode)
     (ρ : Option (Fin 4)) (hρ : (pm = .momenta ∧ ρ = none) ∨ (pm = .metric ∧ ρ.isSome = true)) :
     chainMatMD (Term.base k R) H η d pm [σH 2, σH 6] μT ρ =
-      photonConst (Γ := (catEarsVertexLeftFG f g).relabel σV σH) k (σH 6) g • γ (chainPhotonVec k ρ) := by
+      photonConst (Γ := (catEarsVertexLeftFG f g).relabel σV σH) k (σH 6) g • DiracModel4.γ (chainPhotonVec k ρ) := by
   have hG' := (n1L_facts f g).2.2.relabel (σV := σV) (σH := σH)
   refine chainMatMD_photon hG' k R H η d ?_ ?_ ?_ ?_ ?_ μT pm ρ hρ
   · simp [CutGraph.relabel]
@@ -334,7 +330,7 @@ theorem n1L_chainMatMD_vertex (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVert
     chainMatMD (Term.base k R) H η 4 pm [σH 0, σH 8, σH 4, σH 11] μT ρ i j =
       vertexConst (Γ := (catEarsVertexLeftFG f g).relabel σV σH) k (σH 8) (σH 4) (σH 11) (σH 10) f *
         (Chain.i0Sign true : ℂ) *
-        vertexLoop k R ℓ u v m (σH 8) (σH 4) (σH 10) true (γ (chainPhotonVec k ρ)) i j η := by
+        vertexLoop k R ℓ u v m (σH 8) (σH 4) (σH 10) true (DiracModel4.γ (chainPhotonVec k ρ)) i j η := by
   obtain ⟨g', hg', h⟩ := n1L_chainMatMD_eq_loopFun f g σV σH k hξ R ℓ u h0 h2 μT pm ρ hρ
   refine (h v m H hx hL hl η i j).trans ?_
   rcases hg' with rfl | rfl
@@ -365,7 +361,7 @@ theorem n1L_preIntegrandD_loopForm (f g : Fin nf)
         blobWeight k R ℓ u (σV 0) (n1LConst f g σV σH k) (σH 2) (σH 6) i m' *
         LF.loopFun (loopX k R ℓ u ![σH 8, σH 4, σH 10] true) (loopR k R u ![σH 8, σH 4, σH 10] m')
           (loopE k R ℓ u ![σH 8, σH 4, σH 10] true v)
-          (loopC k R ℓ u ![σH 8, σH 4, σH 10] (γ (chainPhotonVec k i.2)) (entryAt i.1 (σH 0) (σH 11)).1
+          (loopC k R ℓ u ![σH 8, σH 4, σH 10] (DiracModel4.γ (chainPhotonVec k i.2)) (entryAt i.1 (σH 0) (σH 11)).1
             (entryAt i.1 (σH 0) (σH 11)).2 v m') η (m u) := by
   obtain ⟨ht, huq, hG⟩ := n1L_facts f g
   obtain ⟨hss, hoc, hp⟩ := openChains_unrelabel_of_gluonPair (σV := σV) (σH := σH) k R ht
@@ -399,7 +395,7 @@ theorem n1R_chainMatMD_photon (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVert
     (μT : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.nH → Fin 4) (pm : PhotonMode)
     (ρ : Option (Fin 4)) (hρ : (pm = .momenta ∧ ρ = none) ∨ (pm = .metric ∧ ρ.isSome = true)) :
     chainMatMD (Term.base k R) H η d pm [σH 0, σH 4] μT ρ =
-      photonConst (Γ := (catEarsVertexRightFG f g).relabel σV σH) k (σH 4) g • γ (chainPhotonVec k ρ) := by
+      photonConst (Γ := (catEarsVertexRightFG f g).relabel σV σH) k (σH 4) g • DiracModel4.γ (chainPhotonVec k ρ) := by
   have hG' := (n1R_facts f g).2.2.relabel (σV := σV) (σH := σH)
   refine chainMatMD_photon hG' k R H η d ?_ ?_ ?_ ?_ ?_ μT pm ρ hρ
   · simp [CutGraph.relabel]
@@ -423,7 +419,7 @@ theorem n1R_chainMatMD_vertex (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVert
     chainMatMD (Term.base k R) H η 4 pm [σH 2, σH 8, σH 6, σH 11] μT ρ i j =
       vertexConst (Γ := (catEarsVertexRightFG f g).relabel σV σH) k (σH 8) (σH 6) (σH 11) (σH 10) f *
         (Chain.i0Sign false : ℂ) *
-        vertexLoop k R ℓ u v m (σH 8) (σH 6) (σH 10) false (γ (chainPhotonVec k ρ)) i j η := by
+        vertexLoop k R ℓ u v m (σH 8) (σH 6) (σH 10) false (DiracModel4.γ (chainPhotonVec k ρ)) i j η := by
   obtain ⟨g', hg', h⟩ := n1R_chainMatMD_eq_loopFun f g σV σH k hξ R ℓ u h0 h2 μT pm ρ hρ
   refine (h v m H hx hL hl η i j).trans ?_
   rcases hg' with rfl | rfl
@@ -454,7 +450,7 @@ theorem n1R_preIntegrandD_loopForm (f g : Fin nf)
         blobWeight k R ℓ u (σV 0) (n1RConst f g σV σH k) (σH 0) (σH 4) i m' *
         LF.loopFun (loopX k R ℓ u ![σH 8, σH 6, σH 10] false) (loopR k R u ![σH 8, σH 6, σH 10] m')
           (loopE k R ℓ u ![σH 8, σH 6, σH 10] false v)
-          (loopC k R ℓ u ![σH 8, σH 6, σH 10] (γ (chainPhotonVec k i.2)) (entryAt i.1 (σH 2) (σH 11)).1
+          (loopC k R ℓ u ![σH 8, σH 6, σH 10] (DiracModel4.γ (chainPhotonVec k i.2)) (entryAt i.1 (σH 2) (σH 11)).1
             (entryAt i.1 (σH 2) (σH 11)).2 v m') η (m u) := by
   obtain ⟨ht, huq, hG⟩ := n1R_facts f g
   obtain ⟨hss, hoc, hp⟩ := openChains_unrelabel_of_gluonPair (σV := σV) (σH := σH) k R ht

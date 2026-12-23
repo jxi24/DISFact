@@ -16,8 +16,6 @@ open MeasureTheory Filter Topology
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-- **[R.15a.3.E.h2y28a]** A nonzero combination of the outer minus components avoids any value a.e. -/
 theorem ae_minus_ne {J : Type} [Fintype J] (c : J → ℤ) (hc : ∃ j, c j ≠ 0) (r : ℝ) :
     ∀ᵐ b : J → LF.Momentum, ∑ j, (c j : ℝ) * (b j).1 + r ≠ 0 := by
@@ -45,7 +43,7 @@ theorem ae_minus_ne {J : Type} [Fintype J] (c : J → ℤ) (hc : ∃ j, c j ≠ 
 
 /-- **[R.15a.3.E.h2y28b]** Minus component of a line at the outer point `(b, l⁻)`. -/
 theorem lineMinus_withHard (R : MomentumRouting Γ) (q : LC) (u : Fin Γ.g.loops)
-    (b : {j // j ≠ u} → LF.Momentum) (lm : ℝ) (w : E2) (h : Fin Γ.g.nH) :
+    (b : {j // j ≠ u} → LF.Momentum) (lm : ℝ) (w : (EuclideanSpace ℝ (Fin 2))) (h : Fin Γ.g.nH) :
     lineMinus R q (withHard u b lm w) h = R.loopCoeff h u * lm +
       (∑ j : {j // j ≠ u}, (R.loopCoeff h j.1 : ℝ) * (b j).1 + R.qCoeff h * q.minus) := by
   rw [lineMinus, Fintype.sum_eq_add_sum_subtype_ne _ u, add_assoc]
@@ -61,7 +59,7 @@ theorem ae_loopX_good (k : Kin nf) (hq : k.q.minus ≠ 0) (R : MomentumRouting �
     (hab : R.loopCoeff b' = R.loopCoeff a) (hqab : R.qCoeff b' ≠ R.qCoeff a)
     (hag : R.loopCoeff a + R.loopCoeff g = R.loopCoeff e) (he : R.loopCoeff e u = 0)
     (hne : R.loopCoeff e ≠ 0) :
-    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : E2,
+    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : (EuclideanSpace ℝ (Fin 2)),
       (∀ n, loopX k R (withHard u b lm w) u ![a, b', g] S n ≠ 0) ∧
         Function.Injective (loopX k R (withHard u b lm w) u ![a, b', g] S) := by
   have hc : ∃ j : {j // j ≠ u}, R.loopCoeff e j.1 ≠ 0 := by
@@ -149,8 +147,6 @@ open DISFact.GE MeasureTheory Filter Topology
 
 variable {nf : ℕ}
 
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-- **[R.15a.3.E.h2y28e]** The loop lines of N1, left vertex: `c₄ = c₈`, `q₄ ≠ q₈`, `c₈ + c₁₀ = c₀`. -/
 theorem n1L_loopLines (f g : Fin nf) (R : MomentumRouting (catEarsVertexLeftFG f g)) :
     R.loopCoeff 4 = R.loopCoeff 8 ∧ R.qCoeff 4 ≠ R.qCoeff 8 ∧
@@ -186,7 +182,7 @@ theorem n1L_ae_tendsto_uvBarShell (f g : Fin nf)
     (u : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops)
     (hu : ∀ e, ((catEarsVertexLeftFG f g).relabel σV σH).g.kind
       (((catEarsVertexLeftFG f g).relabel σV σH).g.vtx e) = .target → R.loopCoeff e u = 0) :
-    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : E2, ∀ᶠ tt in atTop,
+    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : (EuclideanSpace ℝ (Fin 2)), ∀ᶠ tt in atTop,
       Tendsto (fun η => uvBarShell (Term.base k R) u (withHard u b lm w) 0 tt η 0) (𝓝[>] 0)
         (𝓝 (shellLimit k R hc (withHard u b lm w) u (σV 0) (n1LConst f g σV σH k) (σH 0) (σH 11) (σH 2)
           (σH 6) ![σH 8, σH 4, σH 10] true tt)) ∧
@@ -240,7 +236,7 @@ theorem n1R_ae_tendsto_uvBarShell (f g : Fin nf)
     (u : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops)
     (hu : ∀ e, ((catEarsVertexRightFG f g).relabel σV σH).g.kind
       (((catEarsVertexRightFG f g).relabel σV σH).g.vtx e) = .target → R.loopCoeff e u = 0) :
-    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : E2, ∀ᶠ tt in atTop,
+    ∀ᵐ b : {j // j ≠ u} → LF.Momentum, ∀ᵐ lm : ℝ, ∀ w : (EuclideanSpace ℝ (Fin 2)), ∀ᶠ tt in atTop,
       Tendsto (fun η => uvBarShell (Term.base k R) u (withHard u b lm w) 0 tt η 0) (𝓝[>] 0)
         (𝓝 (shellLimit k R hc (withHard u b lm w) u (σV 0) (n1RConst f g σV σH k) (σH 2) (σH 11) (σH 0)
           (σH 4) ![σH 8, σH 6, σH 10] false tt)) ∧

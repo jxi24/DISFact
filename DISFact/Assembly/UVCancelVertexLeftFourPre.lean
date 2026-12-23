@@ -15,8 +15,6 @@ open Chain
 
 variable {nf : ℕ} {th : QCDTheory}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.p2.v95a]** [GE.E24g] ignores a line with coefficient `0`. -/
 theorem GE.flatMatD_append_fsmul_zero {Γ : CutGraph nf} (H : GE.HardSplit Γ) (d : ℂ)
     (ts ts' : List (Chain.FTerm (Fin 4 → ℂ))) :

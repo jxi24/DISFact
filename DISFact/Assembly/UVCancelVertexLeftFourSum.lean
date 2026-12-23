@@ -16,12 +16,8 @@ open scoped Topology
 
 variable {th : QCDTheory}
 
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-local notation "γ" => DiracModel4.γ
-local notation "M4" => Matrix (Fin 4) (Fin 4) ℂ
-
 /-- **[R.15a.3.p2.v109a]** A line of the loop on the circle, with the sign `s = ±1` of the loop taken out. -/
-theorem circle_line {s : ℝ} (hs : s * s = 1) (p m M R κ : ℝ) (k v : E2) (h : p * m = M * R) :
+theorem circle_line {s : ℝ} (hs : s * s = 1) (p m M R κ : ℝ) (k v : (EuclideanSpace ℝ (Fin 2))) (h : p * m = M * R) :
     2 * p * m - ‖κ • k‖ ^ 2 + inner ℝ (-(2 * s) • κ • k) v - 1 * ‖v‖ ^ 2 =
       2 * M * R - ((v 0 + s * κ * k 0) ^ 2 + (v 1 + s * κ * k 1) ^ 2) := by
   simp only [EuclideanSpace.norm_sq_eq, PiLp.inner_apply, Fin.sum_univ_two, PiLp.smul_apply, smul_eq_mul,
@@ -33,7 +29,7 @@ theorem vertexLeft_cut_mom (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) t.route 1 o u) {g : LC → LC}
     (hl7 : ∀ L, (t.lsub 7).apply L o = g (L o)) {ℓ ℓ' : LoopMomenta (CtGraphs.vertexLeft f)}
-    (hℓ : ℓ' o = ℓ o) (v : E2) (P y : ℝ) :
+    (hℓ : ℓ' o = ℓ o) (v : (EuclideanSpace ℝ (Fin 2))) (P y : ℝ) :
     t.propMom 7 (GE.frameLoops o u ℓ' v P y) = t.propMom 7 (GE.frameLoops o u ℓ 0 P 0) := by
   have hcu : t.route.loopCoeff 7 u = 0 := hC.cu
   have hL : GE.frameLoops o u ℓ' v P y o = GE.frameLoops o u ℓ 0 P 0 o := by simp [GE.frameLoops, hℓ]
@@ -43,15 +39,15 @@ theorem vertexLeft_cut_mom (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
 /-- **[R.15a.3.p2.v109c]** The bilinear numerator `m_{μν}` of a term with the numerator matrix [R.15a.3.p2.v95g], read
 by `φ`, with the constant `F`. -/
 noncomputable def vertexLeftBil (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) (F : ℂ)
-    (φ : M4 →ₗ[ℂ] ℂ) (p : LC) (μ ν : Fin 4) : ℂ :=
+    (φ : (Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ] ℂ) (p : LC) (μ ν : Fin 4) : ℂ :=
   -(1 / 2) * (F * (vertexLeftKappa f t * φ (crossBil
-    (GE.photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i) (γ (cvec t.kin.projectorP)) (γ (cvec p))
+    (GE.photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i) (DiracModel4.γ (cvec t.kin.projectorP)) (DiracModel4.γ (cvec p))
       (lcBasis μ) (lcBasis ν))))
 
 /-- **[R.15a.3.p2.v109d] The numerator of `b`, `T_{0} b` in the form of N1c-tt.** -/
-theorem vertexLeft_num_quad (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) (F : ℂ) (φ : M4 →ₗ[ℂ] ℂ)
+theorem vertexLeft_num_quad (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) (F : ℂ) (φ : (Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ] ℂ)
     (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (L : ℝ → GE.FullLoop (CtGraphs.vertexLeft f)) (p : LC)
-    {s r5 r2 m5 m2 : ℝ} (hs : s * s = 1) (k v : E2) (h7 : ∀ y, t.propMom 7 (L y) = p)
+    {s r5 r2 m5 m2 : ℝ} (hs : s * s = 1) (k v : (EuclideanSpace ℝ (Fin 2))) (h7 : ∀ y, t.propMom 7 (L y) = p)
     (h5 : ∀ y, t.propMom 5 (L y) = ⟨s * (r5 + y), s * m5, s • (v + k)⟩)
     (h2 : ∀ y, t.propMom 2 (L y) = ⟨s * (r2 + y), s * m2, s • (v + k)⟩) {N : ℂ[X]}
     (hN : ∀ y : ℝ, N.eval (y : ℂ) = F * (vertexLeftKappa f t * φ (vertexLeftNumMat f t ⟨dir, L y, 0, true⟩
@@ -82,10 +78,10 @@ theorem vertexLeft_uvLogCoeff_cross (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
     (hl2o : ∀ L, (t.factorTerm.lsub 2).apply L o = ⟨(L o).plus, θ * (L o).minus, θ • (L o).perp⟩)
     (hl5 : ∀ L, (t.factorTerm.lsub 5).apply L u = L u)
     (hl5o : ∀ L, (t.factorTerm.lsub 5).apply L o = ⟨(L o).plus, θ * (L o).minus, θ • (L o).perp⟩)
-    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) {P D e : ℝ} {p : LC} {F : ℂ} {φ : M4 →ₗ[ℂ] ℂ}
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) {P D e : ℝ} {p : LC} {F : ℂ} {φ : (Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ] ℂ}
     (h7 : ∀ v y, t.factorTerm.propMom 7 (GE.frameLoops o u ℓ v P y) = p)
     (hD : D = θ * vertexLeftDelta f t o u (ℓ o).1) (he : e = vertexLeftE f t u)
-    {B : Fin 3 → ℝ} {w : Fin 3 → E2} {N : E2 → ℂ[X]}
+    {B : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]}
     (h : GE.ShellForm t u ℓ 1 ![2 * (ℓ u).1, 2 * ((ℓ u).1 + D + e), 2 * ((ℓ u).1 + D)] B ![1, 1, 1] w N)
     (hB : LF.circleB B ![1, 1, 1] w = fun v j => GE.lineB t.factorTerm o u ℓ v P 0 (vertexLeftLines j))
     (hN : ∀ v (y : ℝ), (N v).eval (y : ℂ) = F * (vertexLeftKappa f t.factorTerm * φ
@@ -118,7 +114,7 @@ theorem vertexLeft_uvLogCoeff_cross (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
     · have := h.slope 1; simp at this; simpa [add_assoc] using this
     · have := h.slope 2; simp at this; simpa using this
     · have := h.slope 0; simp at this; simpa using this
-  have hk : ∀ (v : E2), (θ * x) • (ℓ o).2 + s • v = s • (v + (s * (θ * x)) • (ℓ o).2) := fun v => by
+  have hk : ∀ (v : (EuclideanSpace ℝ (Fin 2))), (θ * x) • (ℓ o).2 + s • v = s • (v + (s * (θ * x)) • (ℓ o).2) := fun v => by
     rw [smul_add, smul_smul, ← mul_assoc s s, hs, one_mul, add_comm]
   have r0 : finRotate 3 0 = 1 := by decide
   have r1 : finRotate 3 1 = 2 := by decide
@@ -193,9 +189,9 @@ noncomputable def vertexLeftC (f : Fin th.nf) (b : GE.Term (CtGraphs.vertexLeft 
 
 /-- **[R.15a.3.p2.v109f]** The tree matrix [R.15a.3.p2.v108e] at the momentum of the cut line. -/
 noncomputable def vertexLeftTreeMat (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
-    (o u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (P : ℝ) : M4 :=
+    (o u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (P : ℝ) : (Matrix (Fin 4) (Fin 4) ℂ) :=
   crossBorn (GE.photonSplit 4 t.factorTerm.kin.projectorP t.factorTerm.kin.q t.factorTerm.kin.Q t.factorTerm.kin.i)
-    (γ (cvec t.factorTerm.kin.projectorP)) (γ (cvec (t.factorTerm.propMom 7 (GE.frameLoops o u ℓ 0 P 0))))
+    (DiracModel4.γ (cvec t.factorTerm.kin.projectorP)) (DiracModel4.γ (cvec (t.factorTerm.propMom 7 (GE.frameLoops o u ℓ 0 P 0))))
 
 /-- **[R.15a.3.p2.v109f] The tree value `B`** at the outer point `ℓ_o`: measure and cut factor of `b`, colour and target
 factor, and the tree matrix in the place of the crossed line. -/
@@ -212,11 +208,11 @@ noncomputable def vertexLeftTreeHard (f : Fin th.nf) (t : GE.Term (CtGraphs.vert
   vertexLeftHardFactor f t * vertexLeftTrace f t o u ℓ P (vertexLeftTreeMat f t o u ℓ P)
 
 /-- **[R.15a.3.p2.v110b]** The combination of N1e for the numerator [R.15a.3.p2.v109c] is the tree matrix. -/
-theorem vertexLeftBil_contract (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) (F : ℂ) (φ : M4 →ₗ[ℂ] ℂ)
+theorem vertexLeftBil_contract (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) (F : ℂ) (φ : (Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ] ℂ)
     (p : LC) : -(vertexLeftBil f t F φ p 0 1 + vertexLeftBil f t F φ p 1 0) / 2 +
         (vertexLeftBil f t F φ p 2 2 + vertexLeftBil f t F φ p 3 3) / 2 =
       vertexLeftKappa f t * (F * φ (crossBorn (GE.photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i)
-        (γ (cvec t.kin.projectorP)) (γ (cvec p)))) := by
+        (DiracModel4.γ (cvec t.kin.projectorP)) (DiracModel4.γ (cvec p)))) := by
   unfold vertexLeftBil
   generalize vertexLeftKappa f t = κ
   generalize GE.photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i = ab

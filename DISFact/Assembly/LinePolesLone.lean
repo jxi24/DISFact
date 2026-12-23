@@ -14,8 +14,6 @@ namespace DISFact.LF
 open Polynomial MeasureTheory Filter Finset Complex
 open scoped Topology
 
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-- **[R.15a.3.p2.v106a]** Relabelling the poles. -/
 theorem residue_comp_perm {n : ℕ} (z : Fin n → ℂ) (P : ℂ[X]) (e : Equiv.Perm (Fin n)) (j : Fin n) :
     residue (fun i => z (e i)) P j = residue z P (e j) := by
@@ -97,8 +95,8 @@ theorem eq_of_eval_real {N M : ℂ[X]} (h : ∀ y : ℝ, N.eval (y : ℂ) = M.ev
 its `1/tt` coefficient is `σ A₀`, `A₀` the closed form [R.15a.3.E.h2y31f]. Only `yₙ ≠ 0` and poles apart are needed; `e`
 puts the lone gluon line last. -/
 theorem tendsto_shellSum_quad {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {y : Fin 3 → ℝ} (hy : ∀ n, y n ≠ 0)
-    (r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) {a B c : Fin 3 → ℝ} {w : Fin 3 → E2}
-    {N : E2 → ℂ[X]} (e : Equiv.Perm (Fin 3)) (ha : ∀ n, a (e n) = 2 * y n)
+    (r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) {a B c : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))}
+    {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]} (e : Equiv.Perm (Fin 3)) (ha : ∀ n, a (e n) = 2 * y n)
     (hB : ∀ v n, circleB B c w v (e n) = 2 * y n * r n - ((v 0 + ρ n 0) ^ 2 + (v 1 + ρ n 1) ^ 2))
     (hN : ∀ v, N v = numPoly (quadCoeff (fun μ ν => -2 * m μ ν) (lineVec (r 0) (y 0) fun i => v i + ρ 0 i)
       (lineVec (r 1) (y 1) fun i => v i + ρ 1 i))) (hP : PolesApart a B c w) :

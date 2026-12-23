@@ -14,12 +14,9 @@ namespace DISFact
 
 open Chain GE
 
-local notation "γ" => DiracModel4.γ
-local notation "M4" => Matrix (Fin 4) (Fin 4) ℂ
-
 /-- **[R.15a.3.p2.v108a]** The numerator of the crossed line at `d = 4`, `l_reg = 0`, as a bilinear form in `X = b̸`,
 `Y = a̸`; `ab` is the photon split, `P` the slashed projector vector, `c` the slashed momentum of the cut line. -/
-noncomputable def crossBil (ab : ℂ × ℂ) (P c : M4) : M4 →ₗ[ℂ] M4 →ₗ[ℂ] M4 :=
+noncomputable def crossBil (ab : ℂ × ℂ) (P c : (Matrix (Fin 4) (Fin 4) ℂ)) : (Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ] (Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ] (Matrix (Fin 4) (Fin 4) ℂ) :=
   LinearMap.mk₂ ℂ (fun X Y => (4 * ab.1) • (Y * c * X + c * Y * X) +
       ab.2 • (P * c * ((2 : ℂ) • (Y * X * P) - (2 : ℂ) • (P * X * Y) - (2 : ℂ) • (X * P * Y))))
     (fun X X' Y => by simp only [add_mul, mul_add, mul_sub, smul_add, mul_smul_comm]; module)
@@ -28,20 +25,20 @@ noncomputable def crossBil (ab : ℂ × ℂ) (P c : M4) : M4 →ₗ[ℂ] M4 →�
     (fun k X Y => by simp only [smul_mul_assoc, mul_smul_comm, mul_sub]; module)
 
 /-- **[R.15a.3.p2.v108a]** -/
-theorem crossBil_apply (ab : ℂ × ℂ) (P c X Y : M4) : crossBil ab P c X Y =
+theorem crossBil_apply (ab : ℂ × ℂ) (P c X Y : (Matrix (Fin 4) (Fin 4) ℂ)) : crossBil ab P c X Y =
     (4 * ab.1) • (Y * c * X + c * Y * X) +
       ab.2 • (P * c * ((2 : ℂ) • (Y * X * P) - (2 : ℂ) • (P * X * Y) - (2 : ℂ) • (X * P * Y))) := rfl
 
 /-- **[R.15a.3.p2.v108b]** [R.15a.3.p2.v94c], [R.15a.3.p2.v94d] at `d = 4`. -/
 theorem crossMat_four (x y : ℂ) (P c b a : Fin 4 → ℂ) :
-    (-x) • crossMat 4 0 c b a + y • crossMatP 4 0 P c b a = crossBil (x, y) (γ P) (γ c) (γ b) (γ a) := by
+    (-x) • crossMat 4 0 c b a + y • crossMatP 4 0 P c b a = crossBil (x, y) (DiracModel4.γ P) (DiracModel4.γ c) (DiracModel4.γ b) (DiracModel4.γ a) := by
   simp only [crossMat, crossMatP, crossBil_apply, mul_sub, mul_add, mul_smul_comm]
   module
 
 /-- **[R.15a.3.p2.v108b] The expansion in the light-cone basis:** both lines carry the sign `s = ±1` of the loop. -/
-theorem crossBil_basis (ab : ℂ × ℂ) (P c : M4) (φ : M4 →ₗ[ℂ] ℂ) {s : ℝ} (hs : s * s = 1) (p m p' m' : ℝ)
+theorem crossBil_basis (ab : ℂ × ℂ) (P c : (Matrix (Fin 4) (Fin 4) ℂ)) (φ : (Matrix (Fin 4) (Fin 4) ℂ) →ₗ[ℂ] ℂ) {s : ℝ} (hs : s * s = 1) (p m p' m' : ℝ)
     (t t' : EuclideanSpace ℝ (Fin 2)) :
-    φ (crossBil ab P c (γ (cvec ⟨s * p, s * m, s • t⟩)) (γ (cvec ⟨s * p', s * m', s • t'⟩))) =
+    φ (crossBil ab P c (DiracModel4.γ (cvec ⟨s * p, s * m, s • t⟩)) (DiracModel4.γ (cvec ⟨s * p', s * m', s • t'⟩))) =
       ∑ μ, ∑ ν, (LF.lineVec p m (fun i => t i) μ * LF.lineVec p' m' (fun i => t' i) ν : ℂ) *
         φ (crossBil ab P c (lcBasis μ) (lcBasis ν)) := by
   have hv : ∀ (p m : ℝ) (t : EuclideanSpace ℝ (Fin 2)) μ,
@@ -59,20 +56,20 @@ theorem crossBil_basis (ab : ℂ × ℂ) (P c : M4) (φ : M4 →ₗ[ℂ] ℂ) {s
     φ (crossBil ab P c (lcBasis μ) (lcBasis ν))) * hsc
 
 /-- **[R.15a.3.p2.v108d]** Clifford relations of the light-cone basis. -/
-theorem lcBasis_clifford : lcBasis 0 * lcBasis 1 + lcBasis 1 * lcBasis 0 = (2 : ℂ) • (1 : M4) ∧
+theorem lcBasis_clifford : lcBasis 0 * lcBasis 1 + lcBasis 1 * lcBasis 0 = (2 : ℂ) • (1 : (Matrix (Fin 4) (Fin 4) ℂ)) ∧
     lcBasis 0 * lcBasis 0 = 0 ∧ lcBasis 1 * lcBasis 1 = 0 ∧
-    lcBasis 2 * lcBasis 2 = (-1 : ℂ) • (1 : M4) ∧ lcBasis 3 * lcBasis 3 = (-1 : ℂ) • (1 : M4) ∧
+    lcBasis 2 * lcBasis 2 = (-1 : ℂ) • (1 : (Matrix (Fin 4) (Fin 4) ℂ)) ∧ lcBasis 3 * lcBasis 3 = (-1 : ℂ) • (1 : (Matrix (Fin 4) (Fin 4) ℂ)) ∧
     lcBasis 1 * lcBasis 2 + lcBasis 2 * lcBasis 1 = 0 ∧ lcBasis 1 * lcBasis 3 + lcBasis 3 * lcBasis 1 = 0 := by
   have h2 : ((√2 : ℝ) : ℂ) * ((√2 : ℝ) : ℂ) = 2 := by
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; norm_num
   have h2' : ((√2 : ℝ) : ℂ) ≠ 0 := left_ne_zero_of_mul (h2 ▸ two_ne_zero)
   have hc : (((√2 : ℝ) : ℂ))⁻¹ * (((√2 : ℝ) : ℂ))⁻¹ = 1 / 2 := by rw [← mul_inv, h2]; norm_num
-  have sq : ∀ (a : Fin 4 → ℂ) (g : ℂ), DiracModel4.g a a = g → γ a * γ a = g • (1 : M4) := by
+  have sq : ∀ (a : Fin 4 → ℂ) (g : ℂ), DiracModel4.g a a = g → DiracModel4.γ a * DiracModel4.γ a = g • (1 : (Matrix (Fin 4) (Fin 4) ℂ)) := by
     intro a g hg
     have h := DiracModel4.anticomm a a
     rw [hg, Algebra.algebraMap_eq_smul_one, ← two_smul ℂ, mul_smul] at h
     exact smul_right_injective _ two_ne_zero h
-  have ac : ∀ (a b : Fin 4 → ℂ) (g : ℂ), DiracModel4.g a b = g → γ a * γ b + γ b * γ a = (2 * g) • (1 : M4) := by
+  have ac : ∀ (a b : Fin 4 → ℂ) (g : ℂ), DiracModel4.g a b = g → DiracModel4.γ a * DiracModel4.γ b + DiracModel4.γ b * DiracModel4.γ a = (2 * g) • (1 : (Matrix (Fin 4) (Fin 4) ℂ)) := by
     intro a b g hg
     rw [DiracModel4.anticomm, hg, Algebra.algebraMap_eq_smul_one]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -94,32 +91,32 @@ theorem lcBasis_clifford : lcBasis 0 * lcBasis 1 + lcBasis 1 * lcBasis 0 = (2 : 
 
 /-- **[R.15a.3.p2.v108e] The tree matrix** of the vertex correction at `d = 4`: `−a γ^μ c̸ γ_μ + b P̸ c̸ P̸` with
 `γ^μ c̸ γ_μ = −2 c̸`. -/
-noncomputable def crossBorn (ab : ℂ × ℂ) (P c : M4) : M4 := (2 * ab.1) • c + ab.2 • (P * c * P)
+noncomputable def crossBorn (ab : ℂ × ℂ) (P c : (Matrix (Fin 4) (Fin 4) ℂ)) : (Matrix (Fin 4) (Fin 4) ℂ) := (2 * ab.1) • c + ab.2 • (P * c * P)
 
 /-- **[R.15a.3.p2.v108e] The matrix identity of N1e for the crossed line:** the contraction
 `−½ (m₀₁ + m₁₀) + ½ (m₂₂ + m₃₃)` of `m = −½ crossBil` is the tree matrix. -/
 theorem crossBil_contract (ab : ℂ × ℂ) (vP vc : Fin 4 → ℂ) :
-    (1 / 4 : ℂ) • (crossBil ab (γ vP) (γ vc) (lcBasis 0) (lcBasis 1) +
-        crossBil ab (γ vP) (γ vc) (lcBasis 1) (lcBasis 0)) -
-      (1 / 4 : ℂ) • (crossBil ab (γ vP) (γ vc) (lcBasis 2) (lcBasis 2) +
-        crossBil ab (γ vP) (γ vc) (lcBasis 3) (lcBasis 3)) = crossBorn ab (γ vP) (γ vc) := by
+    (1 / 4 : ℂ) • (crossBil ab (DiracModel4.γ vP) (DiracModel4.γ vc) (lcBasis 0) (lcBasis 1) +
+        crossBil ab (DiracModel4.γ vP) (DiracModel4.γ vc) (lcBasis 1) (lcBasis 0)) -
+      (1 / 4 : ℂ) • (crossBil ab (DiracModel4.γ vP) (DiracModel4.γ vc) (lcBasis 2) (lcBasis 2) +
+        crossBil ab (DiracModel4.γ vP) (DiracModel4.γ vc) (lcBasis 3) (lcBasis 3)) = crossBorn ab (DiracModel4.γ vP) (DiracModel4.γ vc) := by
   obtain ⟨h01, -, -, h2, h3, -, -⟩ := lcBasis_clifford
   have sP := lcBasis_sandwich vP
   have sc := lcBasis_sandwich vc
-  generalize γ vP = P at *
-  generalize γ vc = c at *
+  generalize DiracModel4.γ vP = P at *
+  generalize DiracModel4.γ vc = c at *
   generalize lcBasis 0 = B0 at *
   generalize lcBasis 1 = B1 at *
   generalize lcBasis 2 = B2 at *
   generalize lcBasis 3 = B3 at *
   -- `Σ w Y Z X` for `Z = c`, `P`, `1`
-  have hk : ∀ Z : M4, (-(1 / 2) : ℂ) • (B0 * Z * B1 + B1 * Z * B0) + (1 / 2 : ℂ) • (B2 * Z * B2 + B3 * Z * B3) = Z →
+  have hk : ∀ Z : (Matrix (Fin 4) (Fin 4) ℂ), (-(1 / 2) : ℂ) • (B0 * Z * B1 + B1 * Z * B0) + (1 / 2 : ℂ) • (B2 * Z * B2 + B3 * Z * B3) = Z →
       (1 / 4 : ℂ) • (B1 * Z * B0 + B0 * Z * B1) - (1 / 4 : ℂ) • (B2 * Z * B2 + B3 * Z * B3) = (-(1 / 2) : ℂ) • Z := by
     intro Z h
     have e : (1 / 4 : ℂ) • (B1 * Z * B0 + B0 * Z * B1) - (1 / 4 : ℂ) • (B2 * Z * B2 + B3 * Z * B3) = (-(1 / 2) : ℂ) •
         ((-(1 / 2) : ℂ) • (B0 * Z * B1 + B1 * Z * B0) + (1 / 2 : ℂ) • (B2 * Z * B2 + B3 * Z * B3)) := by module
     rw [e, h]
-  have k1 : (1 / 4 : ℂ) • (B1 * B0 + B0 * B1) - (1 / 4 : ℂ) • (B2 * B2 + B3 * B3) = (1 : M4) := by
+  have k1 : (1 / 4 : ℂ) • (B1 * B0 + B0 * B1) - (1 / 4 : ℂ) • (B2 * B2 + B3 * B3) = (1 : (Matrix (Fin 4) (Fin 4) ℂ)) := by
     rw [add_comm (B1 * B0), h01, h2, h3]; module
   have kc := hk c sc
   have kP := hk P sP
@@ -158,7 +155,7 @@ theorem crossBil_trace (ab : ℂ × ℂ) (Q p : ℂ) :
     push_cast at h
     linear_combination h / 2
   -- the momenta part dies on the left of the trace
-  have hP : ∀ Z : M4, Matrix.trace (B0 * (B1 * Z) * B0) = 0 := fun Z => by
+  have hP : ∀ Z : (Matrix (Fin 4) (Fin 4) ℂ), Matrix.trace (B0 * (B1 * Z) * B0) = 0 := fun Z => by
     rw [Matrix.trace_mul_comm, ← mul_assoc, h00, zero_mul, Matrix.trace_zero]
   have hbil : ∀ X Y, Matrix.trace (crossBil ab (p • B0) (Q • B1) X Y * B0) =
       4 * ab.1 * Q * (Matrix.trace (Y * B1 * X * B0) + Matrix.trace (B1 * Y * X * B0)) := by
@@ -171,7 +168,7 @@ theorem crossBil_trace (ab : ℂ × ℂ) (Q p : ℂ) :
     rw [this, Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul, hP, Matrix.trace_add]
     simp only [smul_eq_mul]
     ring
-  have hT : ∀ T : M4, B1 * T + T * B1 = 0 → Matrix.trace (T * B1 * T * B0) + Matrix.trace (B1 * T * T * B0) = 0 := by
+  have hT : ∀ T : (Matrix (Fin 4) (Fin 4) ℂ), B1 * T + T * B1 = 0 → Matrix.trace (T * B1 * T * B0) + Matrix.trace (B1 * T * T * B0) = 0 := by
     intro T h
     rw [← Matrix.trace_add, ← add_mul, ← add_mul, add_comm (T * B1), h, zero_mul, zero_mul, Matrix.trace_zero]
   have h101 : B1 * B0 * B1 = (2 : ℂ) • B1 := by
@@ -197,8 +194,8 @@ variable {th : QCDTheory}
 theorem vertexLeftNumMat_four (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (L : GE.FullLoop (CtGraphs.vertexLeft f)) :
     vertexLeftNumMat f t ⟨dir, L, 0, true⟩ (4 - 2 * 0) =
-      crossBil (GE.photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i) (γ (cvec t.kin.projectorP))
-        (γ (cvec (t.propMom 7 L))) (γ (cvec (t.propMom 5 L))) (γ (cvec (t.propMom 2 L))) := by
+      crossBil (GE.photonSplit 4 t.kin.projectorP t.kin.q t.kin.Q t.kin.i) (DiracModel4.γ (cvec t.kin.projectorP))
+        (DiracModel4.γ (cvec (t.propMom 7 L))) (DiracModel4.γ (cvec (t.propMom 5 L))) (DiracModel4.γ (cvec (t.propMom 2 L))) := by
   rw [← crossMat_four]
   simp only [vertexLeftNumMat, mul_zero, sub_zero, Complex.ofReal_zero, zero_mul]
 

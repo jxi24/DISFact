@@ -16,8 +16,6 @@ namespace DISFact
 
 namespace LF
 
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-! ### Continuity in the parameters -/
 
 /-- **[R.15a.3.p2.v100a]** A polynomial of degree at most two from its values at `0, 1, −1`. -/
@@ -74,7 +72,7 @@ attribute [local irreducible] lineSum
 /-! ### The circle -/
 
 /-- **[R.15a.3.p2.v100d]** The point of the circle `|v|² = tt` at the angle `φ` ([GE.E30c] at `σ = 0`). -/
-noncomputable def circlePt (tt φ : ℝ) : E2 := Real.sqrt (tt * (1 - 0)) • !₂[Real.cos φ, Real.sin φ]
+noncomputable def circlePt (tt φ : ℝ) : (EuclideanSpace ℝ (Fin 2)) := Real.sqrt (tt * (1 - 0)) • !₂[Real.cos φ, Real.sin φ]
 
 /-- **[R.15a.3.p2.v100d]** Continuity in the angle. -/
 theorem continuous_circlePt (tt : ℝ) : Continuous (circlePt tt) := by
@@ -83,7 +81,7 @@ theorem continuous_circlePt (tt : ℝ) : Continuous (circlePt tt) := by
     refine continuous_pi fun i => ?_
     fin_cases i
     exacts [Real.continuous_cos, Real.continuous_sin]
-  have h2 : Continuous fun φ : ℝ => (!₂[Real.cos φ, Real.sin φ] : E2) :=
+  have h2 : Continuous fun φ : ℝ => (!₂[Real.cos φ, Real.sin φ] : (EuclideanSpace ℝ (Fin 2))) :=
     (PiLp.continuous_toLp 2 fun _ : Fin 2 => ℝ).comp h
   fun_prop
 
@@ -94,15 +92,15 @@ theorem norm_circlePt {tt : ℝ} (h : 0 ≤ tt) (φ : ℝ) : ‖circlePt tt φ�
   simp
 
 /-- **[R.15a.3.p2.v100e] The shell value:** the circle average of the residue sum at `η = 0`. -/
-noncomputable def shellSum (σ : ℝ) (a : Fin 3 → ℝ) (b : E2 → Fin 3 → ℝ) (N : E2 → ℂ[X]) (tt : ℝ) : ℂ :=
+noncomputable def shellSum (σ : ℝ) (a : Fin 3 → ℝ) (b : (EuclideanSpace ℝ (Fin 2)) → Fin 3 → ℝ) (N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]) (tt : ℝ) : ℂ :=
   (2 * Real.pi : ℂ)⁻¹ * ∫ φ in (0 : ℝ)..(2 * Real.pi),
     lineSum σ a (b (circlePt tt φ)) (N (circlePt tt φ)) 0
 
 /-- **[R.15a.3.p2.v100f]** On a circle with poles apart, the residue sum is jointly continuous in `η` and the angle. -/
-theorem continuous_circle_lineSum {σ : ℝ} {a : Fin 3 → ℝ} {b : E2 → Fin 3 → ℝ} {N : E2 → ℂ[X]}
+theorem continuous_circle_lineSum {σ : ℝ} {a : Fin 3 → ℝ} {b : (EuclideanSpace ℝ (Fin 2)) → Fin 3 → ℝ} {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]}
     (hd : ∀ v, (N v).natDegree ≤ 2) (hN : ∀ y : ℝ, Continuous fun v => (N v).eval (y : ℂ))
     (ha : ∀ j, a j ≠ 0) (hb : Continuous b) {tt : ℝ} (htt : 0 ≤ tt)
-    (hab : ∀ v : E2, ‖v‖ ^ 2 = tt → ∀ i j, i ≠ j → a i * b v j ≠ a j * b v i) :
+    (hab : ∀ v : (EuclideanSpace ℝ (Fin 2)), ‖v‖ ^ 2 = tt → ∀ i j, i ≠ j → a i * b v j ≠ a j * b v i) :
     Continuous (Function.uncurry fun (η φ : ℝ) =>
       lineSum σ a (b (circlePt tt φ)) (N (circlePt tt φ)) η) := by
   have hc := continuous_circlePt tt
@@ -124,9 +122,9 @@ theorem continuous_circle_lineSum {σ : ℝ} {a : Fin 3 → ℝ} {b : E2 → Fin
   simpa only [Function.comp_def, Function.uncurry_def, Prod.fst_swap, Prod.snd_swap] using hC
 
 /-- **[R.15a.3.p2.v100f] `η → 0⁺` under the circle average**, at fixed `tt` with poles apart on the circle. -/
-theorem tendsto_circle_average {σ : ℝ} {G : E2 → ℝ → ℂ} {a : Fin 3 → ℝ} {b : E2 → Fin 3 → ℝ}
-    {N : E2 → ℂ[X]} (h : LineForm σ G a b N) (ha : ∀ j, a j ≠ 0) (hb : Continuous b) {tt : ℝ}
-    (htt : 0 ≤ tt) (hab : ∀ v : E2, ‖v‖ ^ 2 = tt → ∀ i j, i ≠ j → a i * b v j ≠ a j * b v i) :
+theorem tendsto_circle_average {σ : ℝ} {G : (EuclideanSpace ℝ (Fin 2)) → ℝ → ℂ} {a : Fin 3 → ℝ} {b : (EuclideanSpace ℝ (Fin 2)) → Fin 3 → ℝ}
+    {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]} (h : LineForm σ G a b N) (ha : ∀ j, a j ≠ 0) (hb : Continuous b) {tt : ℝ}
+    (htt : 0 ≤ tt) (hab : ∀ v : (EuclideanSpace ℝ (Fin 2)), ‖v‖ ^ 2 = tt → ∀ i j, i ≠ j → a i * b v j ≠ a j * b v i) :
     Tendsto (fun η : ℝ => (2 * Real.pi : ℂ)⁻¹ * ∫ φ in (0 : ℝ)..(2 * Real.pi), G (circlePt tt φ) η)
       (𝓝[>] 0) (𝓝 (shellSum σ a b N tt)) := by
   have hab' := fun φ => hab (circlePt tt φ) (norm_circlePt htt φ)
@@ -141,36 +139,36 @@ theorem tendsto_circle_average {σ : ℝ} {G : E2 → ℝ → ℂ} {a : Fin 3 �
 /-! ### Poles apart on large circles -/
 
 /-- **[R.15a.3.p2.v100g] The denominators of a loop on the circle:** `b_j(v) = B_j + ⟪w_j, v⟫ − c_j |v|²`. -/
-noncomputable def circleB (B c : Fin 3 → ℝ) (w : Fin 3 → E2) (v : E2) (j : Fin 3) : ℝ :=
+noncomputable def circleB (B c : Fin 3 → ℝ) (w : Fin 3 → (EuclideanSpace ℝ (Fin 2))) (v : (EuclideanSpace ℝ (Fin 2))) (j : Fin 3) : ℝ :=
   B j + inner ℝ (w j) v - c j * ‖v‖ ^ 2
 
 /-- **[R.15a.3.p2.v100g]** Continuity. -/
-theorem continuous_circleB (B c : Fin 3 → ℝ) (w : Fin 3 → E2) : Continuous (circleB B c w) := by
+theorem continuous_circleB (B c : Fin 3 → ℝ) (w : Fin 3 → (EuclideanSpace ℝ (Fin 2))) : Continuous (circleB B c w) := by
   refine continuous_pi fun j => ?_
   unfold circleB
   fun_prop
 
 /-- **[R.15a.3.p2.v100h]** For each pair of lines the leading coefficient of `a_i b_j − a_j b_i` is not `0`, or it is a
 nonzero constant (two lines with the same slope whose poles differ by a constant). -/
-def PolesApart (a B c : Fin 3 → ℝ) (w : Fin 3 → E2) : Prop :=
+def PolesApart (a B c : Fin 3 → ℝ) (w : Fin 3 → (EuclideanSpace ℝ (Fin 2))) : Prop :=
   ∀ i j, i ≠ j → a i * c j ≠ a j * c i ∨
     (a i * c j = a j * c i ∧ a i • w j = a j • w i ∧ a i * B j ≠ a j * B i)
 
 /-- **[R.15a.3.p2.v100h] V9.2 b, abstract:** then the poles are distinct on every large circle. -/
-theorem PolesApart.eventually {a B c : Fin 3 → ℝ} {w : Fin 3 → E2} (h : PolesApart a B c w) :
-    ∀ᶠ tt : ℝ in atTop, ∀ v : E2, ‖v‖ ^ 2 = tt → ∀ i j, i ≠ j →
+theorem PolesApart.eventually {a B c : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} (h : PolesApart a B c w) :
+    ∀ᶠ tt : ℝ in atTop, ∀ v : (EuclideanSpace ℝ (Fin 2)), ‖v‖ ^ 2 = tt → ∀ i j, i ≠ j →
       a i * circleB B c w v j ≠ a j * circleB B c w v i := by
-  have key : ∀ i j, ∀ᶠ tt : ℝ in atTop, i ≠ j → ∀ v : E2, ‖v‖ ^ 2 = tt →
+  have key : ∀ i j, ∀ᶠ tt : ℝ in atTop, i ≠ j → ∀ v : (EuclideanSpace ℝ (Fin 2)), ‖v‖ ^ 2 = tt →
       a i * circleB B c w v j ≠ a j * circleB B c w v i := by
     intro i j
     by_cases hij : i = j
     · exact Eventually.of_forall fun _ h => absurd hij h
-    have e : ∀ v : E2, a i * circleB B c w v j - a j * circleB B c w v i =
+    have e : ∀ v : (EuclideanSpace ℝ (Fin 2)), a i * circleB B c w v j - a j * circleB B c w v i =
         (a j * c i - a i * c j) * ‖v‖ ^ 2 + inner ℝ (a i • w j - a j • w i) v +
           (a i * B j - a j * B i) := fun v => by
       simp only [circleB, inner_sub_left, real_inner_smul_left]; ring
     rcases h i j hij with h1 | ⟨h1, h2, h3⟩
-    · filter_upwards [eventually_one_le_abs_quadratic (E := E2) (c := a i * B j - a j * B i)
+    · filter_upwards [eventually_one_le_abs_quadratic (E := (EuclideanSpace ℝ (Fin 2))) (c := a i * B j - a j * B i)
         (w := a i • w j - a j • w i) (sub_ne_zero.mpr h1.symm)] with tt ht _ v hv he
       have := ht v hv
       rw [← e v, he, sub_self, abs_zero] at this
@@ -187,7 +185,7 @@ theorem PolesApart.eventually {a B c : Fin 3 → ℝ} {w : Fin 3 → E2} (h : Po
 /-! ### The coefficient `A₀` for a linear numerator free of `v` (V9.3 b) -/
 
 /-- **[R.15a.3.p2.v100i]** On large circles the poles at `η = 0` scale with `tt`, uniformly in the angle. -/
-theorem tendsto_linePole_circle (σ : ℝ) (a B c : Fin 3 → ℝ) (w : Fin 3 → E2) (j : Fin 3) :
+theorem tendsto_linePole_circle (σ : ℝ) (a B c : Fin 3 → ℝ) (w : Fin 3 → (EuclideanSpace ℝ (Fin 2))) (j : Fin 3) :
     Tendsto (fun p : ℝ × ℝ => linePole σ (a j) (circleB B c w (circlePt p.1 p.2) j) 0 / p.1)
       (atTop ×ˢ ⊤) (𝓝 (linePole σ (a j) (-c j) 0)) := by
   have hq : Tendsto (fun p : ℝ × ℝ => circleB B c w (circlePt p.1 p.2) j / p.1) (atTop ×ˢ ⊤)
@@ -280,7 +278,7 @@ theorem mul_lineSum_linear (σ : ℝ) (a b : Fin 3 → ℝ) (n₀ n₁ : ℂ) {t
 
 /-- **[R.15a.3.p2.v100m] `A₀` of a linear numerator free of `v`:** if the ratios `c_j/a_j` are pairwise distinct, the
 shell value is `A₀/tt` up to a smaller term, `A₀` the residue sum at the scaled poles. -/
-theorem tendsto_mul_shellSum_linear {σ : ℝ} {a c : Fin 3 → ℝ} (B : Fin 3 → ℝ) (w : Fin 3 → E2)
+theorem tendsto_mul_shellSum_linear {σ : ℝ} {a c : Fin 3 → ℝ} (B : Fin 3 → ℝ) (w : Fin 3 → (EuclideanSpace ℝ (Fin 2)))
     (n₀ n₁ : ℂ) (ha : ∀ j, a j ≠ 0) (hc : ∀ i j, i ≠ j → a i * c j ≠ a j * c i) :
     Tendsto (fun tt : ℝ => (tt : ℂ) * shellSum σ a (circleB B c w) (fun _ => C n₁ * X + C n₀) tt) atTop
       (𝓝 (lineSum σ a (fun j => -c j) (C n₁ * X) 0)) := by

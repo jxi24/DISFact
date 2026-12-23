@@ -139,41 +139,39 @@ theorem aestronglyMeasurable_amp_comp {E : Type*} [TopologicalSpace E] [Measurab
     · have := (hx1' j).2; rw [div_lt_iff₀ hP] at this; exact this.le
   exact ((aestronglyMeasurable_indicator_iff hV).2 (hcon.aestronglyMeasurable hV)).congr hae
 
-local notation "LX" => ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))
-
 /-- **[R.15a.3.E.h2w74] The four target legs of two loops** `z = (z₁, z₂)` with external shifts
 `y`, `y'`: `z₁, z₁ + y, z₂, z₂ + y'` in `(k⁺, k⁻, k_T)` coordinates. -/
-def twoLoopLeg (y y' : LX) (i : Fin 4) (z : LX × LX) : LX :=
+def twoLoopLeg (y y' : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) (i : Fin 4) (z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) :=
   ![z.1, z.1 + y, z.2, z.2 + y'] i
 
 /-- **[R.15a.3.E.h2w74]** The one-loop majorant is nonnegative. -/
-theorem loopMaj_nonneg (mu P e : ℝ) (y x : LX) : 0 ≤ loopMaj mu P e y x := by
+theorem loopMaj_nonneg (mu P e : ℝ) (y x : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) : 0 ≤ loopMaj mu P e y x := by
   have hp0 : ∀ a b, 0 ≤ loopPlus P a e b := fun a b =>
     Set.indicator_nonneg (fun _ _ => by positivity) _
   have hw0 : ∀ z, 0 ≤ loopW mu z := fun z => by unfold loopW; positivity
   exact add_nonneg (mul_nonneg (hp0 _ _) (hw0 _)) (mul_nonneg (hp0 _ _) (hw0 _))
 
 /-- **[R.15a.3.E.h2w74]** The plus component of one loop's momentum avoids any value a.e. -/
-theorem ae_fst_fst_ne (b : ℝ) : ∀ᵐ z : LX × LX, z.1.1 ≠ b := by
+theorem ae_fst_fst_ne (b : ℝ) : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), z.1.1 ≠ b := by
   have : (volume : Measure (ℝ × EuclideanSpace ℝ (Fin 2))).IsAddHaarMeasure :=
     Measure.prod.instIsAddHaarMeasure _ _
-  have : (volume : Measure LX).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  have : (volume : Measure (LX × LX)).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  exact ae_linearMap_ne volume ((LinearMap.fst ℝ ℝ _).comp (LinearMap.fst ℝ LX LX))
+  have : (volume : Measure (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  have : (volume : Measure ((ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  exact ae_linearMap_ne volume ((LinearMap.fst ℝ ℝ _).comp (LinearMap.fst ℝ (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))))
     (x₀ := ((1, 0), 0)) (by simp) b
 
 /-- **[R.15a.3.E.h2w74]** The same for the second loop. -/
-theorem ae_snd_fst_ne (b : ℝ) : ∀ᵐ z : LX × LX, z.2.1 ≠ b := by
+theorem ae_snd_fst_ne (b : ℝ) : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), z.2.1 ≠ b := by
   have : (volume : Measure (ℝ × EuclideanSpace ℝ (Fin 2))).IsAddHaarMeasure :=
     Measure.prod.instIsAddHaarMeasure _ _
-  have : (volume : Measure LX).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  have : (volume : Measure (LX × LX)).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  exact ae_linearMap_ne volume ((LinearMap.fst ℝ ℝ _).comp (LinearMap.snd ℝ LX LX))
+  have : (volume : Measure (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  have : (volume : Measure ((ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  exact ae_linearMap_ne volume ((LinearMap.fst ℝ ℝ _).comp (LinearMap.snd ℝ (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))))
     (x₀ := (0, (1, 0))) (by simp) b
 
 /-- **[R.15a.3.E.h2w74]** Each of the four legs has plus component `≠ b` a.e. -/
-theorem ae_twoLoopLeg_ne (y y' : LX) (i : Fin 4) (b : ℝ) :
-    ∀ᵐ z : LX × LX, (twoLoopLeg y y' i z).1 ≠ b := by
+theorem ae_twoLoopLeg_ne (y y' : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) (i : Fin 4) (b : ℝ) :
+    ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), (twoLoopLeg y y' i z).1 ≠ b := by
   fin_cases i
   · filter_upwards [ae_fst_fst_ne b] with z hz; simpa [twoLoopLeg] using hz
   · filter_upwards [ae_fst_fst_ne (b - y.1)] with z hz
@@ -199,21 +197,21 @@ theorem integrable_amp_twoLoop {T : TargetSubgraph nf} (hT : T.CollinearScaling)
     (legs : List (FieldKind nf × Bool))
     (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
     (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx)
-    (g : LX × LX → Fin legs.length → LC)
+    (g : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) → Fin legs.length → LC)
     (hp : ∀ j, Continuous fun z => (g z j).plus) (hm : ∀ j, Continuous fun z => (g z j).minus)
     (hv : ∀ j, Continuous fun z => (g z j).perp)
-    (y y' : LX) (hy : y.1 ≠ 0) (hy' : y'.1 ≠ 0) (π : Fin legs.length ≃ Fin 4)
+    (y y' : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) (hy : y.1 ≠ 0) (hy' : y'.1 ≠ 0) (π : Fin legs.length ≃ Fin 4)
     (hgp : ∀ z j, |(g z j).plus| = |(twoLoopLeg y y' (π j) z).1|)
     (hgw : ∀ z j, legW T.m ((g z j).plus, ((g z j).minus, (g z j).perp)) =
       legW T.m (twoLoopLeg y y' (π j) z))
-    (htot : ∀ᵐ z : LX × LX, ∑ j with (legs.get j).2 = true, (g z j).plus ≠ T.Pplus) :
+    (htot : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), ∑ j with (legs.get j).2 = true, (g z j).plus ≠ T.Pplus) :
     Integrable (fun z => T.amp legs (g z) spins colors) := by
   have hP : 0 < T.Pplus := T.Pplus_pos
   have hmu : 0 < T.m := T.m_pos
   obtain ⟨η, hη0, hη1, hdec⟩ := hT.decay
   obtain ⟨C, hC⟩ := hdec legs spins colors 4
-  have hleg : ∀ᵐ z : LX × LX, ∀ j, (g z j).plus ≠ 0 ∧ |(g z j).plus| ≠ T.Pplus := by
-    have h4 : ∀ᵐ z : LX × LX, ∀ i : Fin 4, (twoLoopLeg y y' i z).1 ≠ 0 ∧
+  have hleg : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), ∀ j, (g z j).plus ≠ 0 ∧ |(g z j).plus| ≠ T.Pplus := by
+    have h4 : ∀ᵐ z : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), ∀ i : Fin 4, (twoLoopLeg y y' i z).1 ≠ 0 ∧
         (twoLoopLeg y y' i z).1 ≠ T.Pplus ∧ (twoLoopLeg y y' i z).1 ≠ -T.Pplus :=
       ae_all_iff.2 fun i => (ae_twoLoopLeg_ne y y' i 0).and
         ((ae_twoLoopLeg_ne y y' i _).and (ae_twoLoopLeg_ne y y' i _))
@@ -292,8 +290,8 @@ theorem measurePreserving_twoLoopLX :
   have h1 := (measurePreserving_arrowProdEquivProdArrow LF.Momentum ℝ (Fin 2)
     (fun _ => volume) (fun _ => volume)).symm
   have h2 := measurePreserving_pi (fun _ : Fin 2 => (volume : Measure (LF.Momentum × ℝ)))
-    (fun _ : Fin 2 => (volume : Measure LX)) (f := fun _ a => (a.1.1, (a.2, a.1.2))) fun _ => hr
-  have h3 := measurePreserving_finTwoArrow (volume : Measure LX)
+    (fun _ : Fin 2 => (volume : Measure (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))))) (f := fun _ a => (a.1.1, (a.2, a.1.2))) fun _ => hr
+  have h3 := measurePreserving_finTwoArrow (volume : Measure (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))))
   exact h3.comp (h2.comp h1)
 
 end DISFact.CtGraphs

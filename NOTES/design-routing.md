@@ -14,6 +14,8 @@ Only the spanning tree of graphs **without** a cut Wilson line, i.e. every DIS g
 | [GE.7b6], cut Wilson line (PDF) | two passes without the cut Wilson line | unchanged |
 | [GE.7b''] `bfs`, [GE.7c]–[GE.7p'], [GE.7] `routing` | | text unchanged, they read the new tree |
 
+- **Root, changed 2026-12-23 (B127 (A)):** [GE.7a'] is the photon vertex of smallest index among those with a line off the target ([GE.7a9]), else as before. The tables below
+  were made with the old root; `scripts/b127_root_check.py` compares both.
 - **Why PDF graphs are left alone** (decided by agent): the hard cut [RG.11.d12], [GE.E14n] occurs only in DIS region terms, the prototype behind the
   decision (`route(…, quark_first=True)`) had the pass only in this branch, and the PDF loop variables of B102 then hold unchanged.
 - **Why it works** [P]: the root is a photon vertex. If the quark line between the photon vertices and the gluon vertices is off the target, the first pass

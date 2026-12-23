@@ -1,4 +1,5 @@
 import DISFact.Assembly.RouteVertex
+import DISFact.Graphs.RootOffTarget
 
 /-!
 # [R.15a.3.p2.v81] The canonical routing puts one loop on a target line
@@ -133,17 +134,10 @@ theorem exists_coord_at_target (hW : Canon.hasCutWilson Γ = false) {S : Finset 
   · obtain ⟨j, hj⟩ := exists_coord_of_not_isTree hR hna (by simpa using h1)
     exact ⟨j, by tauto⟩
 
-/-- **[R.15a.3.p2.v81f]** With a photon vertex, the root [GE.7a'] is one. -/
+/-- **[R.15a.3.p2.v81f]** With a photon vertex, the root [GE.7a'] is one ([GE.7a17]). -/
 theorem Canon.isRoot_photon {u v : Fin Γ.g.nV} (hu : (Γ.g.kind u).photonFlavor.isSome = true)
     (hv : Canon.isRoot Γ v = true) : (Γ.g.kind v).photonFlavor.isSome = true := by
-  unfold Canon.isRoot at hv
-  cases hf : (List.finRange Γ.g.nV).find? (fun u => (Γ.g.kind u).photonFlavor.isSome) with
-  | none => exact absurd hu (by simpa using List.find?_eq_none.mp hf u (List.mem_finRange u))
-  | some r =>
-    rw [hf] at hv
-    have hr := List.find?_some hf
-    simp only [beq_iff_eq] at hv
-    rw [hv]; exact hr
+  exact Canon.isRoot_photonFlavor hu hv
 
 /-- **[R.15a.3.p2.v81g] The centre from one coordinate on a line with `β = 0`:** in a frame whose
 half-edges have `β = 0`, `α = ±1` or `β = ±1`, `α = −κ β`, with two loops. -/

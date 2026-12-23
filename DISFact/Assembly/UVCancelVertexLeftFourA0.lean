@@ -11,10 +11,8 @@ open scoped Topology
 
 variable {th : QCDTheory}
 
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-- **[R.15a.3.p2.v104a]** Equal data. -/
-theorem LF.LineForm.congr {σ : ℝ} {G : E2 → ℝ → ℂ} {a a' : Fin 3 → ℝ} {b b' : E2 → Fin 3 → ℝ} {N : E2 → ℂ[X]}
+theorem LF.LineForm.congr {σ : ℝ} {G : (EuclideanSpace ℝ (Fin 2)) → ℝ → ℂ} {a a' : Fin 3 → ℝ} {b b' : (EuclideanSpace ℝ (Fin 2)) → Fin 3 → ℝ} {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]}
     (h : LF.LineForm σ G a b N) (ha : a = a') (hb : b = b') : LF.LineForm σ G a' b' N := by
   subst ha hb; exact h
 
@@ -22,7 +20,7 @@ theorem LF.LineForm.congr {σ : ℝ} {G : E2 → ℝ → ℂ} {a a' : Fin 3 → 
 form, and for large `tt` the shell average [GE.E30c] tends to the shell value as `η → 0⁺` and [GE.E30a] is the shell
 value. -/
 structure GE.ShellForm {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ)
-    (σ : ℝ) (a B c : Fin 3 → ℝ) (w : Fin 3 → E2) (N : E2 → ℂ[X]) : Prop where
+    (σ : ℝ) (a B c : Fin 3 → ℝ) (w : Fin 3 → (EuclideanSpace ℝ (Fin 2))) (N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]) : Prop where
   form : LF.LineForm σ (GE.uvBarPoint t u ℓ 0 0) a (LF.circleB B c w) N
   slope : ∀ j, a j ≠ 0
   apart : LF.PolesApart a B c w
@@ -32,7 +30,7 @@ structure GE.ShellForm {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ) (u : Fin �
 
 /-- **[R.15a.3.p2.v104b]** From the value form, nonzero slopes and separated poles. -/
 theorem GE.ShellForm.of {nf : ℕ} {Γ : CutGraph nf} {t : GE.Term Γ} {u : Fin Γ.g.loops} {ℓ : LoopMomenta Γ}
-    {σ : ℝ} {a B c : Fin 3 → ℝ} {w : Fin 3 → E2} {N : E2 → ℂ[X]}
+    {σ : ℝ} {a B c : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} {N : (EuclideanSpace ℝ (Fin 2)) → ℂ[X]}
     (h : LF.LineForm σ (GE.uvBarPoint t u ℓ 0 0) a (LF.circleB B c w) N) (ha : ∀ j, a j ≠ 0)
     (hP : LF.PolesApart a B c w) : GE.ShellForm t u ℓ σ a B c w N :=
   ⟨h, ha, hP, GE.tendsto_uvBarShell_of_lineForm h ha hP, GE.uvBarInput_zero_of_lineForm h ha hP⟩
@@ -264,7 +262,7 @@ theorem vertexLeft_shellForm_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
       (fun L j => (hC.all j).elim (fun h => h ▸ a01 5 L (by simp))
         fun h => h ▸ (a0 T₁ rfl 5 L (by simp)).2.trans (a1p 5 L u (by simp))) ℓ
     have ea' := ea.trans (show _ = ![2 * l, 2 * e, 2 * (l + 0)] by simp only [zero_mul]; rfl)
-    have hw : ∀ (s : ℝ) (x : ℝ), (![0, 0, -(2 * s) • (0 * x) • (ℓ o).2] : Fin 3 → E2) = fun _ => 0 := by
+    have hw : ∀ (s : ℝ) (x : ℝ), (![0, 0, -(2 * s) • (0 * x) • (ℓ o).2] : Fin 3 → (EuclideanSpace ℝ (Fin 2))) = fun _ => 0 := by
       intro s x; funext j; fin_cases j <;> simp
     rw [hw] at eb
     refine ⟨_, hB, GE.ShellForm.of (LF.LineForm.congr r01 ea' eb) (fun j => ?_)
@@ -278,7 +276,7 @@ theorem vertexLeft_shellForm_regions (f : Fin th.nf) (b : GE.Term (CtGraphs.vert
 /-- **[R.15a.3.p2.v105a] `A₀` for three lines of which one does not see `v`**, linear numerator free of `v`: a step
 function of `l⁻`, nonzero only between the zeros of the two other slopes. Any graph, both sides of the cut. -/
 theorem GE.ShellForm.uvLogCoeff_pair {nf : ℕ} {Γ : CutGraph nf} {t : GE.Term Γ} {u : Fin Γ.g.loops}
-    {ℓ : LoopMomenta Γ} {σ l δ e : ℝ} {B : Fin 3 → ℝ} {w : Fin 3 → E2} {n₀ n₁ : ℂ}
+    {ℓ : LoopMomenta Γ} {σ l δ e : ℝ} {B : Fin 3 → ℝ} {w : Fin 3 → (EuclideanSpace ℝ (Fin 2))} {n₀ n₁ : ℂ}
     (h : GE.ShellForm t u ℓ σ ![2 * l, 2 * e, 2 * (l + δ)] B ![1, 0, 1] w (fun _ => C n₁ * X + C n₀))
     (he : e ≠ 0) (hδ : δ ≠ 0) :
     uvLogCoeff (GE.uvBarInput t u ℓ 0) = 2 * Real.pi * Complex.I * n₁ / (4 * e * δ) *
@@ -309,7 +307,7 @@ theorem vertexLeft_integral_uvLogCoeff_pair (f : Fin th.nf) (b : GE.Term (CtGrap
     {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
-    (hq5 : b.route.qCoeff 5 = b.route.qCoeff 7) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (x : E2) :
+    (hq5 : b.route.qCoeff 5 = b.route.qCoeff 7) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (x : (EuclideanSpace ℝ (Fin 2))) :
     let T₁ := GE.pairRegionTerm (.quark 2 1) {0, 3} b
     let T₀₁ := GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b)
     VertexLeftOuter f T₁ o u (ℓ o).1 →

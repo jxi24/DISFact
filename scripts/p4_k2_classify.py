@@ -455,13 +455,15 @@ def labelled(g, rng):
     return vp, vtx, fld, pair, kinds, sides
 
 
-def route(L, S=frozenset(), quark_first=False):
+def route(L, S=frozenset(), quark_first=False, root_off=False):
     vp, vtx, fld, pair, kinds, sides = L
     nH, nV = len(vtx), len(kinds)
     tgt = lambda h: kinds[vtx[h]] == T or kinds[vtx[pair[h]]] == T
     iscut = lambda h: not tgt(h) and sides[vtx[h]] != sides[vtx[pair[h]]]
     cw = lambda h: iscut(h) and fld[h] == 'e'
     ph = [v for v in range(nV) if kinds[v] in PHOTON]
+    if root_off:  # [GE.7a'] since 2026-12-23 (B127): photon vertices with a line off the target first
+        ph = [v for v in ph if any(vtx[h] == v and not tgt(h) for h in range(nH))] or ph
     root = ph[0] if ph else 0
 
     def bfs(allowed, vis):

@@ -16,8 +16,6 @@ namespace DISFact.CtGraphs
 
 variable {nf : ℕ}
 
-local notation "LX" => ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))
-
 /-- **[R.15a.3.E.h2w76] Reindexing a finite product** along `e : ι' ≃ ι` is volume preserving. -/
 theorem measurePreserving_reindex {ι ι' M : Type*} [Fintype ι] [Fintype ι'] [MeasureSpace M] [SigmaFinite (volume : Measure M)] (e : ι' ≃ ι) :
     MeasurePreserving (fun x : ι → M => fun i => x (e i)) volume volume := by
@@ -26,10 +24,10 @@ theorem measurePreserving_reindex {ι ι' M : Type*} [Fintype ι] [Fintype ι'] 
   simp [MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft, Equiv.piCongrLeft']
 
 /-- **[R.15a.3.E.h2w76]** `(k⁺, k⁻, k_T)` coordinates as a light-cone vector. -/
-def toLC (x : LX) : LC := ⟨x.1, x.2.1, x.2.2⟩
+def toLC (x : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) : LC := ⟨x.1, x.2.1, x.2.2⟩
 
 /-- **[R.15a.3.E.h2w76]** Each leg of [R.15a.3.E.h2w74] is continuous. -/
-theorem continuous_twoLoopLeg (y y' : LX) (i : Fin 4) : Continuous (twoLoopLeg y y' i) := by
+theorem continuous_twoLoopLeg (y y' : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) (i : Fin 4) : Continuous (twoLoopLeg y y' i) := by
   have : twoLoopLeg y y' i = fun z => ![z.1, z.1 + y, z.2, z.2 + y'] i := rfl
   rw [this]
   fin_cases i
@@ -39,7 +37,7 @@ theorem continuous_twoLoopLeg (y y' : LX) (i : Fin 4) : Continuous (twoLoopLeg y
   · exact continuous_snd.add continuous_const
 
 /-- **[R.15a.3.E.h2w76]** The leg weight is even. -/
-theorem legW_zsmul_sign (mu : ℝ) (s : ℤ) (hs : s = 1 ∨ s = -1) (x : LX) :
+theorem legW_zsmul_sign (mu : ℝ) (s : ℤ) (hs : s = 1 ∨ s = -1) (x : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) :
     legW mu ((s : ℝ) * x.1, ((s : ℝ) * x.2.1, (s : ℝ) • x.2.2)) = legW mu x := by
   rcases hs with rfl | rfl <;> simp [legW]
 
@@ -47,7 +45,7 @@ theorem legW_zsmul_sign (mu : ℝ) (s : ℤ) (hs : s = 1 ∨ s = -1) (x : LX) :
 loops by `ι`, `(ℓ, m) ↦ ((ℓ_a⁺, m_{ι a}, ℓ_{a,T}), (ℓ_b⁺, m_{ι b}, ℓ_{b,T})) + u` is measure
 preserving onto `(ℝ×(ℝ×ℝ²))²` when `a ≠ b` are the two loops. -/
 theorem measurePreserving_loopsLX {n : ℕ} {F : Type*} [Fintype F] (ι : Fin n ≃ F) (hn : n = 2)
-    {a b : Fin n} (hab : a ≠ b) (u : LX × LX) :
+    {a b : Fin n} (hab : a ≠ b) (u : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))) :
     MeasurePreserving (fun z : (Fin n → LF.Momentum) × (F → ℝ) =>
       (u + (((z.1 a).1, (z.2 (ι a), (z.1 a).2)), ((z.1 b).1, (z.2 (ι b), (z.1 b).2)))))
       ((volume : Measure (Fin n → LF.Momentum)).prod volume) volume := by
@@ -60,9 +58,9 @@ theorem measurePreserving_loopsLX {n : ℕ} {F : Type*} [Fintype F] (ι : Fin n 
   have h2 := measurePreserving_reindex (M := ℝ) (e.trans ι)
   have : (volume : Measure (ℝ × EuclideanSpace ℝ (Fin 2))).IsAddHaarMeasure :=
     Measure.prod.instIsAddHaarMeasure _ _
-  have : (volume : Measure LX).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  have : (volume : Measure (LX × LX)).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  have h4 := (measurePreserving_add_left (volume : Measure (LX × LX)) u).comp
+  have : (volume : Measure (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2)))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  have : (volume : Measure ((ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))))).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  have h4 := (measurePreserving_add_left (volume : Measure ((ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))))) u).comp
     (measurePreserving_twoLoopLX.comp (h1.prod h2))
   convert h4 using 1
   funext z
@@ -85,7 +83,7 @@ theorem integrable_targetFactor_twoLeg {Γ : CutGraph nf} (k : Kin nf) (R : Mome
     (hd : [h0, h1, h2, h3].Nodup)
     (hs0 : Γ.side (Γ.g.vtx (Γ.g.pair h0)) = true) (hs1 : Γ.side (Γ.g.vtx (Γ.g.pair h1)) = true)
     (hs2 : Γ.side (Γ.g.vtx (Γ.g.pair h2)) = false) (hs3 : Γ.side (Γ.g.vtx (Γ.g.pair h3)) = false)
-    {a b : Fin Γ.g.loops} (hΦ : ∀ w : LX × LX, MeasurePreserving (fun x => w +
+    {a b : Fin Γ.g.loops} (hΦ : ∀ w : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))), MeasurePreserving (fun x => w +
       (((L x a).plus, ((L x a).minus, (L x a).perp)), ((L x b).plus, ((L x b).minus, (L x b).perp)))) μ volume)
     (s s' : ℤ) (hs : s = 1 ∨ s = -1) (hs' : s' = 1 ∨ s' = -1)
     (hc0 : R.loopCoeff h0 = s • Pi.single a 1) (hc1 : R.loopCoeff h1 = -(s • Pi.single a 1))
@@ -98,10 +96,10 @@ theorem integrable_targetFactor_twoLeg {Γ : CutGraph nf} (k : Kin nf) (R : Mome
     fun h hh => by simpa using hperm.subset hh
   simp only [List.nodup_cons, List.mem_cons, List.mem_singleton, not_or] at hd
   obtain ⟨⟨h01, h02, h03, -⟩, ⟨h12, h13, -⟩, ⟨h23, -⟩, -⟩ := hd
-  let qX : LX := (k.q.plus, (k.q.minus, k.q.perp))
-  let y : LX := (s : ℝ) • qX
-  let y' : LX := (-(s' : ℝ)) • qX
-  let u : LX × LX := (((s * R.qCoeff h0 : ℤ) : ℝ) • qX, ((s' * R.qCoeff h2 : ℤ) : ℝ) • qX)
+  let qX : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) := (k.q.plus, (k.q.minus, k.q.perp))
+  let y : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) := (s : ℝ) • qX
+  let y' : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) := (-(s' : ℝ)) • qX
+  let u : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) := (((s * R.qCoeff h0 : ℤ) : ℝ) • qX, ((s' * R.qCoeff h2 : ℤ) : ℝ) • qX)
   let φ : Fin Γ.g.nH → Fin 4 := fun h =>
     if h = h0 then 0 else if h = h1 then 1 else if h = h2 then 2 else 3
   let sg : Fin 4 → ℤ := ![s, -s, -s', s']
@@ -129,7 +127,7 @@ theorem integrable_targetFactor_twoLeg {Γ : CutGraph nf} (k : Kin nf) (R : Mome
   have hlen : legs.length = 4 := by simp [legs, hperm.length_eq]
   let π : Fin legs.length ≃ Fin 4 := Equiv.ofBijective _
     ((Fintype.bijective_iff_injective_and_card _).2 ⟨hinj, by simp [hlen]⟩)
-  let G : LX × LX → Fin legs.length → LC := fun X j =>
+  let G : (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) × (ℝ × (ℝ × EuclideanSpace ℝ (Fin 2))) → Fin legs.length → LC := fun X j =>
     lcZsmul (sg (π j)) (toLC (twoLoopLeg y y' (π j) X))
   have hy : y.1 ≠ 0 := by
     simp only [y, qX, Prod.smul_fst, smul_eq_mul]

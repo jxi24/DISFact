@@ -275,40 +275,35 @@ theorem card_labellings_of_rigid_nbr (Γ₀ : CutGraph nf)
   rw [labellings, Finset.card_image_of_injective _ inj, Finset.card_univ, Fintype.card_prod,
     Fintype.card_perm, Fintype.card_perm, Fintype.card_fin, Fintype.card_fin]
 
-/-- **[R.15a.3.p2.v31]** Tactic for the vertex hypothesis of [R.15a.3.p2.v30] on a vertex skeleton:
-distinct vertices differ in kind, side or the (species, far-end kind) of one half-edge. -/
-local macro "vtx_rigid_tac" : tactic => `(tactic| (
-  intro v w hk hs hn
-  fin_cases v <;> fin_cases w <;>
-    first
-    | rfl
-    | (exfalso; simp [repVtx] at hk; done)
-    | (exfalso; simp [repVtx] at hs; done)
-    | (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (0 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (1 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (2 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (3 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (4 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (5 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (6 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (7 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (8 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (9 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (10 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
-      (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (11 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done)))
-
 set_option maxHeartbeats 4000000 in
 /-- **[R.15a.3.p2.v32] (V7)** Each vertex skeleton has `nV! · nH!` labellings (no nontrivial
-automorphism: the two `qqg` vertices differ by their target/current neighbours). -/
+automorphism: the two `qqg` vertices differ by their target/current neighbours). Vertex hypothesis of
+[R.15a.3.p2.v30] ([R.15a.3.p2.v31]): distinct vertices differ in kind, side or the (species, far-end
+kind) of one half-edge. -/
 theorem card_labellings_repVtx (f : Fin nf) (c : Fin 4) :
     (labellings (repVtx f c)).card =
       Nat.factorial (repVtx f c).g.nV * Nat.factorial (repVtx f c).g.nH := by
   apply card_labellings_of_rigid_nbr
   · match c with
-    | 0 => vtx_rigid_tac
-    | 1 => vtx_rigid_tac
-    | 2 => vtx_rigid_tac
-    | 3 => vtx_rigid_tac
+    | 0 | 1 | 2 | 3 =>
+      intro v w hk hs hn
+      fin_cases v <;> fin_cases w <;>
+        first
+        | rfl
+        | (exfalso; simp [repVtx] at hk; done)
+        | (exfalso; simp [repVtx] at hs; done)
+        | (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (0 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (1 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (2 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (3 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (4 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (5 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (6 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (7 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (8 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (9 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (10 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done) |
+          (exfalso; obtain ⟨b, hb, hf, hk'⟩ := hn (11 : Fin 12) rfl; fin_cases b <;> simp_all [repVtx, FieldKind.dual]; done)
   · match c with
     | 0 => intro a b; fin_cases a <;> fin_cases b <;> simp [repVtx]
     | 1 => intro a b; fin_cases a <;> fin_cases b <;> simp [repVtx]

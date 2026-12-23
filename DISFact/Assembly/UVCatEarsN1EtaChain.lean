@@ -15,8 +15,6 @@ open Chain
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-local notation "γ" => DiracModel4.γ
-
 /-- **[R.15a.3.E.h2y23a]** The `r = 2` pipeline succeeds on the four-term vertex line. -/
 theorem uncrossSplitEps_vertex_isSome (j : ℕ) (d c₀ c₁ c₂ c₃ : ℂ) (a b e : Fin 4 → ℂ) :
     (uncrossSplitEps FourD.nP FourD.nM FourD.e1 FourD.e2 d
@@ -35,8 +33,8 @@ theorem flatMatD_vertex_four (H : HardSplit Γ) (hx : H.extra = true) (j : ℕ) 
     flatMatD H 4 [(c₀, [.idx j, .vec a, .vec b, .vec e, .idx j]),
         (c₁, [.idx j, .vec a, .vec b, .lT, .idx j]), (c₂, [.idx j, .lT, .vec b, .vec e, .idx j]),
         (c₃, [.idx j, .lT, .vec b, .lT, .idx j])] =
-      c₀ • ((2 : ℂ) • (γ e * γ a * γ b) - (2 : ℂ) • (γ b * γ a * γ e) +
-        (2 - 4 : ℂ) • (γ a * γ b * γ e)) := by
+      c₀ • ((2 : ℂ) • (DiracModel4.γ e * DiracModel4.γ a * DiracModel4.γ b) - (2 : ℂ) • (DiracModel4.γ b * DiracModel4.γ a * DiracModel4.γ e) +
+        (2 - 4 : ℂ) • (DiracModel4.γ a * DiracModel4.γ b * DiracModel4.γ e)) := by
   obtain ⟨⟨w₀, w₁⟩, h⟩ := Option.isSome_iff_exists.1
     (uncrossSplitEps_vertex_isSome j 4 c₀ c₁ c₂ c₃ a b e)
   have he : Chain.elimN 4 5 (c₀, [Chain.Atom.idx j, .vec a, .vec b, .vec e, .idx j]) =
@@ -57,7 +55,7 @@ theorem flatMatD_vertex_four (H : HardSplit Γ) (hx : H.extra = true) (j : ℕ) 
   rw [hf]
   have hw : ∀ (z : ℂ) (u v w : Fin 4 → ℂ) (l : List (FTerm (Fin 4 → ℂ))),
       (toWord ((z, [.vec u, .vec v, .vec w]) :: l)).eval (DiracModelD.rules 4) =
-        z • (γ u * γ v * γ w) + (toWord l).eval (DiracModelD.rules 4) := fun z u v w l => by
+        z • (DiracModel4.γ u * DiracModel4.γ v * DiracModel4.γ w) + (toWord l).eval (DiracModelD.rules 4) := fun z u v w l => by
     simp [Chain.toWord, Chain.wsum, Chain.Atom.vecOf, Chain.DiracWord.prod, Chain.rules_γ, mul_assoc]
   have h0 : (toWord ([] : List (FTerm (Fin 4 → ℂ)))).eval (DiracModelD.rules 4) = 0 := by
     simp [Chain.toWord, Chain.wsum, Chain.LPoly.zeroW]
@@ -235,12 +233,12 @@ theorem chainMatMD_vertex_four {g h0 a b c : Fin Γ.g.nH} (hG : OneGluon Γ g) (
     chainMatMD (Term.base k R) H η 4 pm [h0, a, b, c] μT ρ =
       (vertexConst k a b c g f₂ /
           (lineDen k R H η a * lineDen k R H η b * lineDen k R H η g)) •
-        ((2 : ℂ) • (γ (cvec ((Term.base k R).propMom a H.loops)) *
-              γ (cvec ((Term.base k R).propMom b H.loops)) * γ (chainPhotonVec k ρ)) -
-          (2 : ℂ) • (γ (chainPhotonVec k ρ) * γ (cvec ((Term.base k R).propMom b H.loops)) *
-              γ (cvec ((Term.base k R).propMom a H.loops))) +
-          (2 - 4 : ℂ) • (γ (cvec ((Term.base k R).propMom b H.loops)) * γ (chainPhotonVec k ρ) *
-              γ (cvec ((Term.base k R).propMom a H.loops)))) := by
+        ((2 : ℂ) • (DiracModel4.γ (cvec ((Term.base k R).propMom a H.loops)) *
+              DiracModel4.γ (cvec ((Term.base k R).propMom b H.loops)) * DiracModel4.γ (chainPhotonVec k ρ)) -
+          (2 : ℂ) • (DiracModel4.γ (chainPhotonVec k ρ) * DiracModel4.γ (cvec ((Term.base k R).propMom b H.loops)) *
+              DiracModel4.γ (cvec ((Term.base k R).propMom a H.loops))) +
+          (2 - 4 : ℂ) • (DiracModel4.γ (cvec ((Term.base k R).propMom b H.loops)) * DiracModel4.γ (chainPhotonVec k ρ) *
+              DiracModel4.γ (cvec ((Term.base k R).propMom a H.loops)))) := by
   obtain ⟨hr1, hr2, -⟩ := hG.reps hlt [h0, a, b, c]
   have hr := hr2 (hv.elim (fun h => ⟨a, by simp, h⟩) fun h => ⟨c, by simp, h⟩)
   have he : ∀ x, x = g ∨ x = Γ.g.pair g → Γ.g.kind (Γ.g.vtx (Γ.g.pair x)) ≠ .eikonalG := by

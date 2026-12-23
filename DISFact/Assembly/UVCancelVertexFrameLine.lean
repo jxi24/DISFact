@@ -20,8 +20,6 @@ open scoped Topology
 
 variable {nf : ℕ} {th : QCDTheory}
 
-local notation "γ" => DiracModel4.γ
-
 namespace GE
 
 variable {Γ : CutGraph nf}

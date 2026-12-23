@@ -24,6 +24,7 @@ import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.VertexClass
 import DISFact.Assembly.UVCancelCatEarsPower
+import DISFact.Assembly.UVCatEarsN1Entry
 import DISFact.Subtraction.Remainder
 import DISFact.Regions.TargetTop
 
@@ -1135,7 +1136,7 @@ theorem sum_notKeep_remainderUVValueD_lowOrder (D : DimReg) (ct : CounterTerms t
     fun R _ => uvSubsOf_eq_nil_of_lowOrder hk hm R]
   rfl
 
-/-- **[R.15a.3.E.h2n] (TODO) The order-two non-`Keep` UV values tend to a multiple of the
+/-- **[R.15a.3.E.h2n] The order-two non-`Keep` UV values tend to a multiple of the
 two-flavour cat's-ears tree values** ((A-pw), project lead 2026-12-21, B67, section "E.h2p route";
 two-flavour form: lead decision 2026-12-22, B67 "E.h2 S9" fix (a)): for the hypotheses of [R.15a]
 there are coefficients `c f g = O(1)` such that, for all large `Q`, the values [R.15a.d1] summed
@@ -1143,13 +1144,10 @@ over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to
 `Σ_{f,g} c f g Q · V_{fg}(Q)`, `V_{fg}` the `k = 0` two-flavour cat's-ears tree value
 [R.15a.3.E.h2v7] at `F1` (`V_{ff}` = [R.15a.3.E.h2v], [R.15a.3.E.h2v8]; ordered pairs: the
 skeletons for `(f, g)` and `(g, f)` are disjoint classes, [R.15a.3.E.h2s11]).
-Physics value (B67, "E.h2 power bound vs H1–H5"): the poles cancel per UV subgraph (h2l) and the
-limit is `L Q = −ξC_F Σ_i T_i'(0) = 2ξC_F Σ_s T₀,s'(0)` (cat's-ears tree slopes, from h2i10, h13,
-h2l), with `T₀^{F1}'(0) = T₀^{F1}(0)` ([R.15a.3.E.h2i11]), `T₀^{F2}'(0) = (Pq/Pt2) T₀^{F1}(0)` (the
-`photonSplit` inversion, [R.15a.3.E.h2n10]; `Pq/Pt2 → 2x` is bounded) and, per flavour pair,
-`Σ_s T₀,s^{F1}(0) = V_{fg}(Q)` (identification (v)); so `c f g = 2ξC_F` for `F1`,
-`2ξC_F Pq/Pt2` for `F2`, up to the normalization of (v). Open: the `r = 0` question of B67
-([GE.E30a]) bears on the existence of this limit.
+**Proof** ([R.15a.3.E.h2n18]): the poles of the N1 graphs and of the `ctCurrent` graphs cancel ([R.15a.3.E.h2n16]),
+since every labelling of N1 has its [GE.19a] entry ([R.15a.3.E.h2n17], with the root rule [GE.7a'] of B127 (A)). The
+coefficients are `c f g = −C_F · 3!8!` for `F1` and `−C_F · 3!8! · r(Q)` for `F2`, with `r = P·q/(P² + (P·q)²/Q²)`
+([R.15a.3.E.h2w82]), `|r| ≤ 2x`; `3!8!` is the number of labellings of a tree graph.
 Old → new (B103 (D), project lead 2026-12-23): new hypothesis `ξ = 1` (`th.gaugeParam = 1`), as in
 [P5.1]; general `ξ` is deferred (#57). -/
 theorem tendsto_sum_notKeep_remainderUVValueD_two_catEars (hξ : th.gaugeParam = 1)
@@ -1163,13 +1161,13 @@ theorem tendsto_sum_notKeep_remainderUVValueD_two_catEars (hξ : th.gaugeParam =
         Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => ¬ Keep Γ),
             remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0)
           (𝓝 (∑ f, ∑ g, c f g Q * catEarsTreeValueFG th ren.ct T f g .F1 x Q μr)) := by
-  sorry
+  exact CtGraphs.exists_coeff_tendsto_sum_notKeep hξ ren hren T hT hfin i x.2.1 x.2.2 hμr
 
 /-- **[R.15a.3.E.h2] The order-two case of [R.15a.3.E]** ((A-pw), project lead 2026-12-21, B67;
 restated from the limit `0`): for the hypotheses of [R.15a] and all large `Q`, the values
 [R.15a.d1] summed over the DIS cut graphs with `gPower = 2` failing [R.15a.3.keep] tend to a
-power-suppressed limit `L Q` (the finite part `2ξC_F T₀'(0)`-type of the cat's-ears UV subgraphs,
-B67 progress 5/6); the poles cancel per UV subgraph (h2l). These are the four-leg cat's-ears family
+power-suppressed limit `L Q` (`−C_F · 3!8! · c_i(Q) Σ_{f,g} V_{fg}^{F1}(Q)`, `c_{F1} = 1`,
+`c_{F2} = f2Ratio`; [R.15a.3.E.h2n]); the poles cancel per UV subgraph (h2l). These are the four-leg cat's-ears family
 [G.45] with a current vertex loop (ordinary graphs) or a `ctCurrent` insertion (counterterm graphs).
 (Q-TLEG, 2026-12-22: the graphs with a target-leg self-energy or `ctQuark` are no longer DIS
 graphs.) **Proof:** `L Q := Σ_{f,g} c f g Q · V_{fg}(Q)`
