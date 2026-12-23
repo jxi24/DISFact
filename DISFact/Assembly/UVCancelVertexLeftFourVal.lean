@@ -5,7 +5,7 @@ import DISFact.Assembly.UVCancelVertexFrameLine
 
 The pre-integrands of `b` and `T_{0} b` at the frame momenta as numerator over denominators, and
 [GE.E30b] of `b`
-for `η > 0` and `η → 0⁺`. Feynman gauge, `d ≠ 4`.
+for `η > 0` and `η → 0⁺`. Feynman gauge, `d ≠ 4` or `l_reg² = 0`.
 -/
 
 namespace DISFact
@@ -92,7 +92,7 @@ theorem vertexLeft_preIntegrandD_line (f : Fin th.nf) (t : GE.Term (CtGraphs.ver
     (h0 : t.route.loopCoeff 0 u = 0) (h1 : t.route.loopCoeff 1 u = 0)
     (h7 : GE.plusSlope t u 7 = 0) (h7' : GE.ltCoeff t.factorTerm (Pi.single u 1) 7 = 0)
     (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2)) (P lsq : ℝ) (d : ℂ)
-    (hd : d ≠ 4) :
+    (hd : d ≠ 4 ∨ lsq = 0) :
     ∃ N : ℂ[X], N.natDegree ≤ 2 ∧ ∀ η y : ℝ,
       GE.preIntegrandD t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η d =
         N.eval (y : ℂ) / ∏ j, ((GE.lineA t.factorTerm o u ℓ v P (vertexLeftLines j) : ℂ) * y +
@@ -122,7 +122,7 @@ theorem vertexLeft_preIntegrandD_target_line (f : Fin th.nf)
     (h0 : t.route.loopCoeff 0 u = 0) (h1 : t.route.loopCoeff 1 u = 0)
     (h7 : GE.plusSlope t u 7 = 0) (h7' : GE.ltCoeff t.factorTerm (Pi.single u 1) 7 = 0)
     (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2)) (P lsq : ℝ) (d : ℂ)
-    (hd : d ≠ 4) :
+    (hd : d ≠ 4 ∨ lsq = 0) :
     ∃ N : ℂ[X], N.natDegree ≤ 2 ∧ ∀ η y : ℝ,
       GE.preIntegrandD t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η d =
         N.eval (y : ℂ) / ∏ j, ((GE.lineA t.factorTerm o u ℓ v P (vertexLeftLines j) : ℂ) * y +
@@ -156,7 +156,7 @@ theorem vertexLeft_uvBarPoint_exact (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
     (hP : t.hardPlus = none) {κ : ℤ} {o u : Fin (CtGraphs.vertexLeft f).g.loops}
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) t.route κ o u)
     (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2)) (lsq : ℝ) (ε : ℂ)
-    (hε : ε ≠ 0) :
+    (hε : ε ≠ 0 ∨ lsq = 0) :
     ∃ N : ℂ[X], N.natDegree ≤ 2 ∧
       ((∀ j, GE.lineA t.factorTerm o u ℓ v (GE.exactPlus t 7 o ℓ) (vertexLeftLines j) ≠ 0) →
         (∀ i j, i ≠ j → GE.lineA t.factorTerm o u ℓ v (GE.exactPlus t 7 o ℓ) (vertexLeftLines i) *
@@ -193,7 +193,7 @@ theorem vertexLeft_uvBarPoint_exact (f : Fin th.nf) (t : GE.Term (CtGraphs.verte
   obtain ⟨N, hN, hE⟩ := vertexLeft_preIntegrandD_line f t hp hpdf hins hres h4 h9 hξ hv
     hC.ne
     hC.all (hF 0 rfl) (hF 1 rfl) h7 h7' ℓ v (GE.exactPlus t 7 o ℓ) lsq (4 - 2 * ε)
-    (by intro h; exact hε (by linear_combination (-1 / 2 : ℂ) * h))
+    (hε.imp_left fun h0 h => h0 (by linear_combination (-1 / 2 : ℂ) * h))
   refine ⟨N, hN, fun ha hab => ?_⟩
   obtain ⟨l1, l2⟩ := limUnder_of_line ha hab (by omega) (fun η _ => ae_of_all _ (hE η))
   refine ⟨fun η hη => ?_, ?_⟩

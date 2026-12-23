@@ -190,6 +190,34 @@ theorem ae_quadratic_ne_zero {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
       ring
     rw [mem_sphere_iff_norm, ← hs, Real.sqrt_sq (norm_nonneg _)]
 
+/-- **[R.15a.3.p2.v93k]** For `α ≠ 0`, `α ‖v‖² + ⟪w, v⟫ + c` is bounded away from `0` on every sphere
+`‖v‖² = t` with `t` large, uniformly in the direction: on the shells of [GE.E30c] two poles with different
+slopes stay apart. -/
+theorem eventually_one_le_abs_quadratic {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {α c : ℝ} {w : E} (hα : α ≠ 0) :
+    ∀ᶠ t : ℝ in atTop, ∀ v : E, ‖v‖ ^ 2 = t → 1 ≤ |α * ‖v‖ ^ 2 + inner ℝ w v + c| := by
+  have hα' : 0 < |α| := abs_pos.mpr hα
+  set K : ℝ := ‖w‖ + |c| + 1 with hK
+  have hK1 : 1 ≤ K := by have := norm_nonneg w; have := abs_nonneg c; linarith
+  filter_upwards [eventually_ge_atTop ((K / |α| + 1) ^ 2)] with t ht v hv
+  have hB : 0 ≤ K / |α| := by positivity
+  have hr : K / |α| + 1 ≤ ‖v‖ := by
+    refine le_of_sq_le_sq ?_ (norm_nonneg v)
+    rw [hv]; exact ht
+  have h1 : K ≤ |α| * ‖v‖ := by
+    have := mul_le_mul_of_nonneg_left (show K / |α| ≤ ‖v‖ by linarith) hα'.le
+    rwa [mul_div_cancel₀ _ hα'.ne'] at this
+  have hr1 : 1 ≤ ‖v‖ := by linarith
+  have h2 : K * ‖v‖ ≤ |α| * ‖v‖ ^ 2 := by nlinarith [norm_nonneg v]
+  have h3 : ‖w‖ * ‖v‖ + |c| + 1 ≤ K * ‖v‖ := by
+    rw [hK]; nlinarith [abs_nonneg c]
+  have h4 : |inner ℝ w v| ≤ ‖w‖ * ‖v‖ := abs_real_inner_le_norm w v
+  have h5 : |α| * ‖v‖ ^ 2 = |α * ‖v‖ ^ 2| := by rw [abs_mul, abs_of_nonneg (sq_nonneg ‖v‖)]
+  have h6 : |α * ‖v‖ ^ 2| ≤ |α * ‖v‖ ^ 2 + inner ℝ w v + c| + |inner ℝ w v| + |c| := by
+    calc |α * ‖v‖ ^ 2| = |(α * ‖v‖ ^ 2 + inner ℝ w v + c) - inner ℝ w v - c| := by congr 1; ring
+      _ ≤ _ := (abs_sub _ _).trans (add_le_add_left (abs_sub _ _) _)
+  linarith
+
 end LF
 
 end DISFact

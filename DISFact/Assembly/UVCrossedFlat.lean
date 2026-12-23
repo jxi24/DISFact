@@ -101,11 +101,11 @@ theorem GE.flatMatD_cross_metric {Γ : CutGraph nf} (H : GE.HardSplit Γ) (hx : 
 
 set_option maxHeartbeats 3200000 in
 /-- **[R.15a.3.p2.v94f]** [GE.E24g] of the crossed line, momenta photon mode (`H.extra = true`),
-`d ≠ 4`: at
+`d ≠ 4` or `l_reg² = 0`: at
 `d = 4` the pipeline [N.E2] divides by `d − 4 = 0`, and the `l_reg²` part of the Lean value is
 `0`. -/
 theorem GE.flatMatD_cross_momenta {Γ : CutGraph nf} (H : GE.HardSplit Γ) (hx : H.extra = true)
-    (d c₀ c₁ c₂ c₃ : ℂ) (hd : d ≠ 4) (P a b c : Fin 4 → ℂ) :
+    (d c₀ c₁ c₂ c₃ : ℂ) (hd : d ≠ 4 ∨ H.lsq = 0) (P a b c : Fin 4 → ℂ) :
     GE.flatMatD H d [(c₀, [.vec P, .vec c, .idx 4, .vec b, .vec P, .vec a, .idx 4]),
         (c₁, [.vec P, .vec c, .idx 4, .vec b, .vec P, .lT, .idx 4]),
         (c₂, [.vec P, .vec c, .idx 4, .lT, .vec P, .vec a, .idx 4]),
@@ -117,8 +117,10 @@ theorem GE.flatMatD_cross_momenta {Γ : CutGraph nf} (H : GE.HardSplit Γ) (hx :
   have h1'' := fun X => (gamma_lc_squares_mul X).2.1
   have h2'' := fun X => (gamma_lc_squares_mul X).2.2
   obtain ⟨r, hr⟩ : ∃ r : ℂ, c₃ / (d - 4) = r := ⟨_, rfl⟩
-  have hc : c₃ = r * (d - 4) := by rw [← hr, div_mul_cancel₀ _ (sub_ne_zero.mpr hd)]
-  have hc' : c₃ * (H.lsq * (d - 2)) = r * (d - 4) * (H.lsq * (d - 2)) := by rw [← hc]
+  have hc' : c₃ * (H.lsq * (d - 2)) = r * (d - 4) * (H.lsq * (d - 2)) := by
+    rcases hd with hd | hd
+    · rw [← hr, div_mul_cancel₀ _ (sub_ne_zero.mpr hd)]
+    · simp [hd]
   rw [hc']
   by_cases h0 : c₀ = 0 <;> by_cases h1 : c₁ = 0 <;> by_cases h2 : c₂ = 0 <;>
     by_cases h3 : c₃ = 0 <;>

@@ -86,9 +86,9 @@ theorem vertexLeft_cross_metric (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLef
       Model.SM.lineRule, Model.SM.qqg, Model.SM.V_74, Model.SM.GC_11, Chain.sideConj, h7]
 
 set_option maxHeartbeats 1600000 in
-/-- **[R.15a.3.p2.v95e]** As [R.15a.3.p2.v95d], momenta photon mode, `d ≠ 4`. -/
+/-- **[R.15a.3.p2.v95e]** As [R.15a.3.p2.v95d], momenta photon mode, `d ≠ 4` or `l_reg² = 0`. -/
 theorem vertexLeft_cross_momenta (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = true) (η : ℝ) (d s : ℂ) (hd : d ≠ 4)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = true) (η : ℝ) (d s : ℂ) (hd : d ≠ 4 ∨ H.lsq = 0)
     (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h7 : GE.ltCoeff t H.dir 7 = 0) :
     GE.flatMatD H d (GE.chainLineD t H η .momenta [0, 2, 5, 7, 10] [(4, (s, .label, .label))]) =
         vertexLeftK f t H η s • crossMatP d (H.lsq * (GE.ltCoeff t H.dir 5 * GE.ltCoeff t H.dir 2))
@@ -141,7 +141,7 @@ theorem vertexLeft_find_target (f : Fin th.nf) :
 gauge. -/
 theorem vertexLeft_preIntegrandD_none (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (hp : t.pairProj = []) (hpdf : t.kin.pdf = none) (H : GE.HardSplit (CtGraphs.vertexLeft f))
-    (hx : H.extra = true) (η : ℝ) (d s : ℂ) (hd : d ≠ 4) (e e' : GE.GEnd)
+    (hx : H.extra = true) (η : ℝ) (d s : ℂ) (hd : d ≠ 4 ∨ H.lsq = 0) (e e' : GE.GEnd)
     (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h7 : GE.ltCoeff t.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t.factorTerm H η 4 = [(s, .label, .label), (0, e, e')]) :
@@ -181,7 +181,7 @@ Feynman gauge: the matrix of [R.15a.3.p2.v95i] in the trace with `γ⁻/2`, time
 target. -/
 theorem vertexLeft_preIntegrandD_target (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (hp : t.pairProj = [.quark 0 1]) (hpdf : t.kin.pdf = none)
-    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = true) (η : ℝ) (d s : ℂ) (hd : d ≠ 4)
+    (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = true) (η : ℝ) (d s : ℂ) (hd : d ≠ 4 ∨ H.lsq = 0)
     (e e' : GE.GEnd) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none)
     (h7 : GE.ltCoeff t.factorTerm H.dir 7 = 0)
     (hg : GE.gluonTermsD t.factorTerm H η 4 = [(s, .label, .label), (0, e, e')]) :

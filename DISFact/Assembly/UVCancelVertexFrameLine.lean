@@ -205,15 +205,15 @@ theorem vertexLeftNumMat_quadratic (f : Fin th.nf) (t : GE.Term (CtGraphs.vertex
 
 /-- **[R.15a.3.p2.v96j] The scalar of `T_{0,3} b`, `T_{0} T_{0,3} b` in closed form:** with `p₇ =
 (0, Q, 0)`,
-`p₅ = (−y, Q, 0)`, gluon `k = (−y, −l⁻, −w)`, `P̂ = (p, 0, 0)` and the coefficient `c = r/y`, the
+`p₅ = (−y, Q, 0)`, gluon `k = (y, l⁻, w)`, `P̂ = (p, 0, 0)` and the coefficient `c = r/y`, the
 factor
 `1/y` cancels for `y ≠ 0` and the momenta photon term vanishes. `D₅`, `D₂` are the Feynman
 denominators. -/
 theorem vertexLeft_pair_traces (d : ℂ) (Q y l p : ℝ) (w : EuclideanSpace ℝ (Fin 2)) :
-    2 * lcTr4 ⟨-y, Q, 0⟩ ⟨0, Q, 0⟩ ⟨-y, -l, -w⟩ ⟨1, 0, 0⟩ -
-        2 * lcTr4 ⟨-y, -l, -w⟩ ⟨0, Q, 0⟩ ⟨-y, Q, 0⟩ ⟨1, 0, 0⟩ +
-        (2 - d) * lcTr4 ⟨0, Q, 0⟩ ⟨-y, -l, -w⟩ ⟨-y, Q, 0⟩ ⟨1, 0, 0⟩ = -(8 * (2 - d) * Q ^ 2 * y) ∧
-      lcTr6 ⟨p, 0, 0⟩ ⟨0, Q, 0⟩ ⟨-y, -l, -w⟩ ⟨-y, Q, 0⟩ ⟨p, 0, 0⟩ ⟨1, 0, 0⟩ = 0 := by
+    2 * lcTr4 ⟨-y, Q, 0⟩ ⟨0, Q, 0⟩ ⟨y, l, w⟩ ⟨1, 0, 0⟩ -
+        2 * lcTr4 ⟨y, l, w⟩ ⟨0, Q, 0⟩ ⟨-y, Q, 0⟩ ⟨1, 0, 0⟩ +
+        (2 - d) * lcTr4 ⟨0, Q, 0⟩ ⟨y, l, w⟩ ⟨-y, Q, 0⟩ ⟨1, 0, 0⟩ = 8 * (2 - d) * Q ^ 2 * y ∧
+      lcTr6 ⟨p, 0, 0⟩ ⟨0, Q, 0⟩ ⟨y, l, w⟩ ⟨-y, Q, 0⟩ ⟨p, 0, 0⟩ ⟨1, 0, 0⟩ = 0 := by
   constructor <;> simp [lcTr6, lcTr4, LC.dot] <;> ring
 
 /-- **[R.15a.3.p2.v97a] Items 2 and 3 of V9.2, abstract:** an integrand equal a.e. to `N(y)/∏ (aⱼ
@@ -276,14 +276,14 @@ theorem vertexLeft_cross_line (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft 
 
 /-- **[R.15a.3.p2.v97d] Numerator over denominators for `T_{0,3} b`, `T_{0} T_{0,3} b`:** at the
 hard momenta
-`p₇ = (0, Q, 0)`, `p₅ = (−y, Q, 0)`, `p₄ = (−y, −l⁻, −w)` (minus the gluon momentum), `P̂ = (p, 0,
+`p₇ = (0, Q, 0)`, `p₅ = (−y, Q, 0)`, `p₄ = (y, l⁻, w)` (`p₇⁺ = p₄⁺ + p₅⁺` at vertex `4`), `P̂ = (p, 0,
 0)`, `p₂⁺ = k⁺ − y`, the
 scalar [R.15a.3.p3.h5zz17] with the K-gluon coefficient is a polynomial of degree one over the three
 denominators, for `y ≠ 0`: `1/y` cancels. The momenta photon term does not contribute. -/
 theorem vertexLeftS1_line (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (η : ℝ) (d : ℂ) (ab : ℂ × ℂ) {Q y l p kp : ℝ}
     {w : EuclideanSpace ℝ (Fin 2)} (hy : y ≠ 0) (h7 : t.propMom 7 H.loops = ⟨0, Q, 0⟩)
-    (h5 : t.propMom 5 H.loops = ⟨-y, Q, 0⟩) (h4 : t.propMom 4 H.loops = ⟨-y, -l, -w⟩)
+    (h5 : t.propMom 5 H.loops = ⟨-y, Q, 0⟩) (h4 : t.propMom 4 H.loops = ⟨y, l, w⟩)
     (h2 : (t.propMom 2 H.loops).plus = kp - y) (hP : t.kin.projectorP = ⟨p, 0, 0⟩) :
     vertexLeftS1 f t H η d (Chain.sideConj true (-Complex.I) /
           Model.SM.feynmanDenom true (GE.sqD t H 4) η *
@@ -295,7 +295,7 @@ theorem vertexLeftS1_line (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
           Model.SM.feynmanDenom true (GE.sqD t H 2) η) := by
   have hyc : (y : ℂ) ≠ 0 := by exact_mod_cast hy
   obtain ⟨e1, e2⟩ := vertexLeft_pair_traces d Q y l p w
-  have hn : LC.dot wilsonDir (GE.lcNeg (t.propMom 4 H.loops)) = y := by
+  have hn : LC.dot wilsonDir (GE.lcNeg (t.propMom 4 H.loops)) = -y := by
     rw [h4, LC.dot_wilsonDir_left]; simp [GE.lcNeg]
   rw [vertexLeftS1_eq, hn, LC.dot_wilsonDir_left, h2, h7, h5, h4, hP, e1, e2]
   simp only [Chain.sideConj, ite_true, div_eq_mul_inv, mul_inv, one_mul]

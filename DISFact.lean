@@ -253,6 +253,7 @@ import DISFact.Assembly.UVCrossedFlat
 import DISFact.Assembly.UVCancelVertexLeftFourPre
 import DISFact.Assembly.UVCancelVertexFrameLine
 import DISFact.Assembly.UVCancelVertexLeftFourVal
+import DISFact.Assembly.UVCancelVertexLeftFourReg
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.UVCancelTwo

@@ -977,6 +977,7 @@ R.15a.3.p2.v93g | DISFact.LF.tendsto_limUnder_line | LinePoles.lean:117 | The it
 R.15a.3.p2.v93h | DISFact.LF.lineSum_of_pos | LinePoles.lean:128 | All poles below the real axis
 R.15a.3.p2.v93i | DISFact.LF.lineSum_of_neg | LinePoles.lean:135 | All poles above the real axis
 R.15a.3.p2.v93j | DISFact.LF.ae_quadratic_ne_zero | LinePoles.lean:151 | The zero set of `α ‖v‖² + ⟪w, v⟫ + c` is a null set unless the function is `0`
+R.15a.3.p2.v93k | DISFact.LF.eventually_one_le_abs_quadratic | LinePoles.lean:196 | For `α ≠ 0`, `α ‖v‖² + ⟪w, v⟫ + c` is bounded away from `0` on every sphere `...
 R.15c.1.h191 | DISFact.lowOrder_nonTarget_kind | LowOrderChain.lean:16 | At order at most one, every non-target vertex is a current or a quark-gluon v...
 R.15c.1.h192 | DISFact.lowOrder_quark_slots | LowOrderChain.lean:63 | Each non-target vertex has a unique quark and a unique antiquark slot, of the...
 R.15c.1.h193 | DISFact.GE.nextQuark_lowOrder | LowOrderChain.lean:94 | At a non-target vertex, the quark walk has a unique next edge, with the same...
@@ -2653,13 +2654,26 @@ R.15a.3.p2.v95a | DISFact.GE.flatMatD_eight_tail_zero | UVCancelVertexLeftFourPr
 R.15a.3.p2.v95b | DISFact.vertexLeft_gluonTermsD_feynman | UVCancelVertexLeftFourPre.lean:37 | The gluon `3`–`4` in Feynman gauge
 R.15a.3.p2.v95c | DISFact.vertexLeftK | UVCancelVertexLeftFourPre.lean:51 | The coupling and propagator factor of the crossed line, gluon coefficient `s`...
 R.15a.3.p2.v95d | DISFact.vertexLeft_cross_metric | UVCancelVertexLeftFourPre.lean:62 | The full line and the hard line `E[1..7]` of a term on `vertexLeft` with the...
-R.15a.3.p2.v95e | DISFact.vertexLeft_cross_momenta | UVCancelVertexLeftFourPre.lean:90 | As [R.15a.3.p2.v95d], momenta photon mode, `d ≠ 4`
+R.15a.3.p2.v95e | DISFact.vertexLeft_cross_momenta | UVCancelVertexLeftFourPre.lean:90 | As [R.15a.3.p2.v95d], momenta photon mode, `d ≠ 4` or `l_reg² = 0`
 R.15a.3.p2.v95f | DISFact.vertexLeftPref | UVCancelVertexLeftFourPre.lean:118 | The label, colour-trace and coupling prefactor of [GE.E26] on `vertexLeft`
 R.15a.3.p2.v95g | DISFact.vertexLeftNumMat | UVCancelVertexLeftFourPre.lean:125 | The numerator matrix of `b` and `T_{0} b`
 R.15a.3.p2.v95h | DISFact.vertexLeft_find_target | UVCancelVertexLeftFourPre.lean:135 | The target vertex of `vertexLeft` is `0`
 R.15a.3.p2.v95i | DISFact.vertexLeft_preIntegrandD_none | UVCancelVertexLeftFourPre.lean:142 | The pre-integrand of `b` (no pair projection) on `vertexLeft`, Feynman gauge
 R.15a.3.p2.v95j | DISFact.vertexLeft_preIntegrandD_target | UVCancelVertexLeftFourPre.lean:182 | The pre-integrand of `T_{0} b` (projection on the target lines) on `vertexLef...
 R.15a.3.p2.v95k | DISFact.vertexLeft_preIntegrandD_pair | UVCancelVertexLeftFourPre.lean:254 | The pre-integrand of `T_{0,3} b` and of `T_{0} T_{0,3} b` on `vertexLeft`
+R.15a.3.p2.v99a | DISFact.GE.lineMomentum_two | UVCancelVertexLeftFourReg.lean:23 | A line momentum with two loops
+R.15a.3.p2.v99b | DISFact.GE.pairRegionTerm_lsub_apply | UVCancelVertexLeftFourReg.lean:35 | The line substitution of a region term, applied
+R.15a.3.p2.v99c | DISFact.GE.OneCut.slope_hard | UVCancelVertexLeftFourReg.lean:48 | The cut line that sees only `ℓ_o⁺` has no slope in `ℓ_u⁺`, no `l̸_T`
+R.15a.3.p2.v99d | DISFact.GE.hardFrameValue_line | UVCancelVertexLeftFourReg.lean:66 | The hard one-cut value [R.15a.3.p2.v92g] from the numerator over three denomi...
+R.15a.3.p2.v99e | DISFact.vertexLeft_pair_moms | UVCancelVertexLeftFourReg.lean:97 | The hard momenta of `T_{0,3} b`, `T_{0} T_{0,3} b` on `vertexLeft` at the she...
+R.15a.3.p2.v99f | DISFact.vertexLeft_preIntegrandD_pair_line | UVCancelVertexLeftFourReg.lean:150 | The pre-integrand of `T_{0,3} b` and `T_{0} T_{0,3} b` in the frame
+R.15a.3.p2.v99g | DISFact.VertexLeftLineValue | UVCancelVertexLeftFourReg.lean:234 | The value form of a region term on `vertexLeft` (V9.2, items 2 and 3)
+R.15a.3.p2.v99g | DISFact.vertexLeftLineValue_of | UVCancelVertexLeftFourReg.lean:248 | From the hard one-cut value and the numerator over the denominators
+R.15a.3.p2.v99h | DISFact.vertexLeft_inflow | UVCancelVertexLeftFourReg.lean:266 | Inflow loops at a shell centre of `vertexLeft`
+R.15a.3.p2.v99i | DISFact.vertexLeft_region_marks | UVCancelVertexLeftFourReg.lean:305 | The marks of the region terms on `vertexLeft`
+R.15a.3.p2.v99j | DISFact.collinearProj_ite | UVCancelVertexLeftFourReg.lean:322 | Two collinear projections, the inner one present
+R.15a.3.p2.v99j | DISFact.collinearProj_ite_plus | UVCancelVertexLeftFourReg.lean:329 | Collinear projections keep the plus component
+R.15a.3.p2.v99 | DISFact.vertexLeft_uvBarPoint_regions_line | UVCancelVertexLeftFourReg.lean:339 | V9.2, items 2 and 3 for the three region terms on `vertexLeft`
 R.15a.3.p2.v98d | DISFact.GE.exactPlus | UVCancelVertexLeftFourVal.lean:20 | The plus momentum `ℓ_o⁺` fixed by the exact cut line `c` in [R.15a.3.p2.v91]
 R.15a.3.p2.v98d | DISFact.GE.exactFactor | UVCancelVertexLeftFourVal.lean:28 | The measure and cut factor in front of the `y` integral in [R.15a.3.p2.v91]
 R.15a.3.p2.v98a | DISFact.vertexLeft_targetFactor_frame | UVCancelVertexLeftFourVal.lean:36 | The target factor of `vertexLeft` does not depend on `y = ℓ_u⁺`, if the targe...
@@ -4019,7 +4033,7 @@ R.15a.3.p2.v94b1 | DISFact.gamma_lc_squares_mul | UVCrossedFlat.lean:45 | [R.15a
 R.15a.3.p2.v94c | DISFact.crossMat | UVCrossedFlat.lean:53 | The matrix of the metric photon mode
 R.15a.3.p2.v94d | DISFact.crossMatP | UVCrossedFlat.lean:59 | The matrix of the momenta photon mode
 R.15a.3.p2.v94e | DISFact.GE.flatMatD_cross_metric | UVCrossedFlat.lean:67 | [GE.E24g] of the crossed line, metric photon mode (`H.extra = true`)
-R.15a.3.p2.v94f | DISFact.GE.flatMatD_cross_momenta | UVCrossedFlat.lean:107 | [GE.E24g] of the crossed line, momenta photon mode (`H.extra = true`), `d ≠ 4`
+R.15a.3.p2.v94f | DISFact.GE.flatMatD_cross_momenta | UVCrossedFlat.lean:107 | [GE.E24g] of the crossed line, momenta photon mode (`H.extra = true`), `d ≠ 4...
 R.15a.3.p3.h4r | DISFact.CtGraphs.vertexLeft | UVSkeleton.lean:24 | Vertex-correction handbag on the left for flavor `f`
 R.15a.3.p3.h4s | DISFact.CtGraphs.selfEnergyLeft | UVSkeleton.lean:39 | Self-energy handbag on the left for flavor `f`
 R.15a.3.p3.h4t | DISFact.CtGraphs.vertexLeft_mem_disGraphs | UVSkeleton.lean:52 | The left vertex-correction handbag is a DIS cut graph with `gPower = 2`
