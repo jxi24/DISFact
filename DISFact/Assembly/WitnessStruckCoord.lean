@@ -38,20 +38,26 @@ theorem Canon.bfsFrom_ne_none_of_le (allowed : Fin Γ.g.nH → Bool) (init : Can
 theorem StruckGraph.root (S : StruckGraph Γ f T p q x y a b c g l r) :
     Canon.isRoot Γ x = true ∨ Canon.isRoot Γ y = true := by
   unfold Canon.isRoot
-  cases h : (List.finRange Γ.g.nV).find? (fun u => (Γ.g.kind u).photonFlavor.isSome) with
+  cases h : ((List.finRange Γ.g.nV).find? fun u =>
+      (Γ.g.kind u).photonFlavor.isSome && Canon.hasOffTargetLine Γ u).or
+    ((List.finRange Γ.g.nV).find? fun u => (Γ.g.kind u).photonFlavor.isSome) with
   | none =>
-    have h1 := List.find?_eq_none.mp h x (List.mem_finRange _)
+    have h1 := List.find?_eq_none.mp (Option.or_eq_none_iff.mp h).2 x (List.mem_finRange _)
     rw [S.kx] at h1
     exact absurd rfl h1
   | some v =>
-    have h1 : (Γ.g.kind v).photonFlavor.isSome = true :=
-      List.find?_some (p := fun u => (Γ.g.kind u).photonFlavor.isSome) h
+    have h1 : (Γ.g.kind v).photonFlavor.isSome = true := by
+      rcases Option.or_eq_some_iff.mp h with h | ⟨-, h⟩
+      · have h2 : ((Γ.g.kind v).photonFlavor.isSome && Canon.hasOffTargetLine Γ v) = true :=
+          List.find?_some (p := fun u => (Γ.g.kind u).photonFlavor.isSome && Canon.hasOffTargetLine Γ u) h
+        exact (Bool.and_eq_true_iff.mp h2).1
+      · exact List.find?_some (p := fun u => (Γ.g.kind u).photonFlavor.isSome) h
     rcases S.cover v with e | e | e | e | e
     · rw [e, S.kT] at h1; cases h1
     · rw [e, S.legs.Vp.kind] at h1; cases h1
     · rw [e, S.legs.Vq.kind] at h1; cases h1
-    · left; simp [e]
-    · right; simp [e]
+    · left; exact beq_iff_eq.mpr e.symm
+    · right; exact beq_iff_eq.mpr e.symm
 
 /-- **[P5.V.d2]** The quark pass [GE.7b7] reaches every vertex but the target. -/
 theorem StruckGraph.quarkSeed_ne_none (S : StruckGraph Γ f T p q x y a b c g l r) {v : Fin Γ.g.nV} (hv : v ≠ T) :
