@@ -297,8 +297,8 @@ theorem StruckBasis.real {t : Term Γ} {jg jt : Fin Γ.g.loops} (B : StruckBasis
       rw [cutMat_det_two t hc h', hb, hb, B.ag, B.gt] <;>
       rcases B.gg with h | h <;> rcases B.at' with h'' | h'' <;> rw [h, h''] <;> norm_num
 
-/-- **[P5.V.d2]** The greedy solve loops [GE.E14g] of the real cut are both loops, for every labelling: the gluon's line
-is a coordinate, the quark's is not. -/
+/-- **[P5.V.d2]** The solve loops [GE.E14g] of the real cut are both loops, for every labelling: in the greedy list
+[GE.E14g5] the gluon's line is a coordinate, the quark's is not; a candidate [GE.E14g7] has one loop per cut line. -/
 theorem StruckBasis.solveLoops_length {t : Term Γ} {jg jt : Fin Γ.g.loops}
     (B : StruckBasis t.route a g jg jt) (S : StruckGraph Γ f T p q x y a b c g l r)
     (sx : Γ.side x = true) (sp : Γ.side p = true) (sq : Γ.side q = false) (sy : Γ.side y = false)
@@ -351,7 +351,12 @@ theorem StruckBasis.solveLoops_length {t : Term Γ} {jg jt : Fin Γ.g.loops}
       rw [List.find?_eq_none] at h
       exact absurd (by simp [b1, hacc, he, B.ne.symm]) (h jt (List.mem_finRange _))
     | some j => simp
-  unfold solveLoops
+  rcases solveLoops_cases t with hs | hs
+  swap
+  · rw [(List.mem_sublistsLen.1 hs).2]
+    rcases S.cutReps_real sx sp sq sy with hc | hc <;> rw [hc] <;> rfl
+  rw [hs]
+  unfold solveLoopsGreedy
   rcases S.cutReps_real sx sp sq sy with hc | hc
   · rw [hc]
     simp only [List.filterMap_cons, hB, hG, List.filterMap_nil, List.foldl_cons, List.foldl_nil]
