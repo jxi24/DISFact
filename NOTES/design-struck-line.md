@@ -62,6 +62,8 @@ See the last section for the status of each lemma.
   [R.15a.3] itself keeps its text.
 
 ## 6. Status in Lean
+- **B99 (OPEN):** the checks of §4 hold for the exact graph; for its region term `T_{T}` the virtual integrand is `0` at `l⁺ ≠ 0` and the
+  real cut is left alone.
 - [R.15a.3.p2h] restated with `hcut` (no on-shell insertion) and proved, in the merge on `lead/collins-target-legs`.
 - Proved: all other users of the value 0. Lemmas that need "the pre-integrand vanishes" now ask it for every choice of rules (`Term.withRes`).
 - Checks (`Assembly/StruckLineCheck.lean`): `struckCt_ctCutLeft`, `chainMatTD_ctCutLeft` (chain with rules = `−1 ×` the bare chain).

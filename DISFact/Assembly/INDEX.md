@@ -645,7 +645,7 @@ P4.h8.s1.z15 | DISFact.targetOnlyDISGraph_not_mem | OrderOneTargetOnlyScope.lean
 P4.h8.s1.z17 | DISFact.targetOnlyDISGraph_region | OrderOneTargetOnlyScope.lean:58 | Every region of [P4.h8.d3] has the collinear set `{target, qqg vertex}`
 P4.h8.s2.z35 | DISFact.targetOnlyPDFGraph_isTargetOnly | OrderOneTargetOnlyScope.lean:91 | The graph [P4.h8.d4] is a target-only insertion [P4.h8.s1.z1]
 P4.h8.s2.z34 | DISFact.targetOnlyPDFGraph_not_mem | OrderOneTargetOnlyScope.lean:97 | The graph [P4.h8.d4] is not a PDF graph
-P4.h8.s2.z36 | DISFact.targetOnlyPDFGraph_pdfChain | OrderOneTargetOnlyScope.lean:107 | The PDF chain [GE.E32] covers [P4.h8.d4]
+P4.h8.s2.z36 | DISFact.targetOnlyPDFGraph_pdfChain | OrderOneTargetOnlyScope.lean:108 | The target's gluon in [P4.h8.d4] ends on the quark chain, so the target does...
 P4.h8.d1 | DISFact.orderOneAdjacentGraph | OrderOneWard.lean:16 | The DIS representative with the longitudinal insertion between the two currents
 P4.h8.d2 | DISFact.orderOneWilsonGraph | OrderOneWard.lean:34 | The associated PDF representative with a single Wilson emission
 P4.h8.h4 | DISFact.card_orderOneAdjacentLabellings | OrderOneWard.lean:52 | Each cut-adjacent DIS representative has the full labelling orbit, for either...
@@ -1081,6 +1081,31 @@ R.15a.3.p2j.h161 | DISFact.CtGraphs.propMom_four_ctQuarkRight | PartnerIdentityV
 R.15a.3.p2j.h162 | DISFact.CtGraphs.qCoeff_four_ctQuarkRight | PartnerIdentityValues.lean:284 | `q` avoids the target legs of the right `ctQuark` handbag (Q-I6, [GE.7u])
 R.15a.3.p2j.h163 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_target | PartnerIdentityValues.lean:295 | The pre-integrand [GE.E26] of the `A = {target}` term of the right `ctQuark`...
 R.15a.3.p2j.h164 | DISFact.CtGraphs.evalD_target_ctQuarkRight | PartnerIdentityValues.lean:335 | The `A = {target}` term of the right `ctQuark` handbag vanishes
+GE.E32l | DISFact.eikChain_stop | PdfTwoEmission.lean:23 | The outward walk [GE.E9d] ends at a cut segment
+GE.E32l | DISFact.eikChain_step | PdfTwoEmission.lean:29 | One outward step of the walk [GE.E9d] through an emission
+GE.E32l | DISFact.eikNear_of_mem | PdfTwoEmission.lean:34 | The half-edges on the walk from an operator are near ends [GE.E9a]
+GE.E32l | DISFact.eikOuterGluons_one | PdfTwoEmission.lean:40 | One emission
+GE.E32l | DISFact.eikOuterGluons_two | PdfTwoEmission.lean:54 | Two emissions on one side
+GE.E32g | DISFact.twoEmissionLeft | PdfTwoEmission.lean:82 | Two target gluons on the left part of the Wilson line
+GE.E32g | DISFact.twoEmissionBoth | PdfTwoEmission.lean:96 | One target gluon on each side of the cut
+GE.E32k | DISFact.twoEmissionLeft_wilson_paths | PdfTwoEmission.lean:109 | Every eikonal half-edge of [GE.E32g] `twoEmissionLeft` lies on an operator-to...
+GE.E32k | DISFact.twoEmissionLeft_isPDF | PdfTwoEmission.lean:130 | The graph [GE.E32g] `twoEmissionLeft` is a quark PDF cut graph
+GE.E32k | DISFact.twoEmissionLeft_mem_pdfGraphs | PdfTwoEmission.lean:175 | The graph [GE.E32g] `twoEmissionLeft` is an order-two PDF graph
+GE.E32k | DISFact.twoEmissionBoth_wilson_paths | PdfTwoEmission.lean:180 | Every eikonal half-edge of [GE.E32g] `twoEmissionBoth` lies on an operator-to...
+GE.E32k | DISFact.twoEmissionBoth_isPDF | PdfTwoEmission.lean:202 | The graph [GE.E32g] `twoEmissionBoth` is a quark PDF cut graph
+GE.E32k | DISFact.twoEmissionBoth_mem_pdfGraphs | PdfTwoEmission.lean:247 | The graph [GE.E32g] `twoEmissionBoth` is an order-two PDF graph
+GE.E32g | DISFact.twoEmissionLeft_target | PdfTwoEmission.lean:252 | The target of [GE.E32g] has the shape [GE.E32] `pdfGluonLegTarget`
+GE.E32g | DISFact.twoEmissionBoth_target | PdfTwoEmission.lean:257 | The target of [GE.E32g] has the shape [GE.E32] `pdfGluonLegTarget`
+GE.E32h | DISFact.twoEmissionLeft_pdfChain | PdfTwoEmission.lean:262 | The two-emission graph (same side) is in the scope of the PDF chain [GE.E32]
+GE.E32h | DISFact.twoEmissionBoth_pdfChain | PdfTwoEmission.lean:271 | The graph with one emission on each side is in the scope of the PDF chain [GE...
+GE.E32i | DISFact.twoEmissionLeft_emissions | PdfTwoEmission.lean:280 | Emissions seen by the uncut segments of [GE.E32g], same side
+GE.E32i | DISFact.twoEmissionBoth_emissions | PdfTwoEmission.lean:294 | Emissions seen by the uncut segments of [GE.E32g], opposite sides
+GE.E32i | DISFact.eikLinesD_twoEmissionLeft | PdfTwoEmission.lean:310 | Eikonal factor, two emissions on the left (Collins (7.51), Q7)
+GE.E32i | DISFact.eikLinesD_twoEmissionBoth | PdfTwoEmission.lean:331 | Eikonal factor, one emission on each side
+GE.E32j | DISFact.orderOneWilson_outerGluons_left | PdfTwoEmission.lean:351 | The uncut Wilson segment of [P4.h8.d2], emission on the left, sees the one gluon
+GE.E32j | DISFact.orderOneWilson_outerGluons_right | PdfTwoEmission.lean:370 | The uncut Wilson segment of [P4.h8.d2], emission on the right, sees the one g...
+GE.E32j | DISFact.eikPropagatorPlus_orderOneWilson | PdfTwoEmission.lean:389 | One emission
+GE.E32j | DISFact.orderOnePdf_target_gluon_eikonalG | PdfTwoEmission.lean:412 | On order-one quark or antiquark PDF graphs without `ggg` and ghost vertices (...
 RG.11.d13a | DISFact.targetLoop_congr_route | RemainderPieces.lean:28 | The hard-cut coordinate [RG.11.d12] depends on the routing only
 RG.11.d13b | DISFact.onShellHard_onShellHard | RemainderPieces.lean:39 | The on-shell hard map [RG.11.d13] is idempotent
 RG.11.d13c.h1 | DISFact.approxTerm_support_kinematics | RemainderPieces.lean:43 | Approximation sets the leading-power flag alongside the on-shell loop
@@ -1243,9 +1268,24 @@ P5.V.d2 | DISFact.QuarkLineVertices.swap_gluon | WitnessQuarkOrder.lean:291 | Ex
 P5.V.d2 | DISFact.QuarkLineVertices.swap_photon | WitnessQuarkOrder.lean:304 | Exchanging the two photon vertices
 P5.V.d2 | DISFact.HasQuarkLoop | WitnessQuarkOrder.lean:318 | A closed quark loop through the quark-gluon vertex `N` and at most one photon...
 P5.V.d2 | DISFact.orderTwo_quarkOrder_or_loop | WitnessQuarkOrder.lean:330 | Completeness of the list of orderings (step (a''))
+P5.V.d2 | DISFact.QuarkLineOrder.Kept | WitnessQuarkTargetLeg.lean:17 | Orderings that remain DIS graphs after Q-TLEG [G.20c]
+P5.V.d2 | DISFact.HasQuarkOrder.isTargetLegCorrection_pair | WitnessQuarkTargetLeg.lean:27 | The self-energy pair `{p, q}` is a correction on a single target leg [G.20c2]...
+P5.V.d2 | DISFact.HasQuarkOrder.line_cases | WitnessQuarkTargetLeg.lean:56 | At a vertex of the quark line with successor `b` and predecessor `a`, every l...
+P5.V.d2 | DISFact.HasQuarkOrder.gluon_end | WitnessQuarkTargetLeg.lean:76 | The gluon line of an ordering joins `p` and `q`, from either end
+P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legFirst | WitnessQuarkTargetLeg.lean:82 | Q-TLEG
+P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legSecond | WitnessQuarkTargetLeg.lean:103 | Q-TLEG
+P5.V.d2 | DISFact.HasQuarkOrder.kept_of_isDIS | WitnessQuarkTargetLeg.lean:131 | Q-TLEG
+P5.V.d2 | DISFact.dimRegContinuity_spacelikeWitness_le_two_of_kept_orders | WitnessQuarkTargetLeg.lean:147 | The witness clause for `k ≤ 2` from the four kept orderings (Q-TLEG)
 P5.V.d2 | DISFact.HasQuarkOrder.qCoeff_step | WitnessStruckLine.lean:23 | The photon momentum `q` along one step of the quark line into a quark-gluon v...
 P5.V.d2 | DISFact.HasQuarkOrder.onShellInsertion_of_struck | WitnessStruckLine.lean:60 | Virtual cuts of the struck-line self-energy are on-shell insertions
 P5.V.d2 | DISFact.HasQuarkOrder.termEval_eq_struckEval_of_struck | WitnessStruckLine.lean:115 | On the virtual cuts of the struck-line self-energy the 4-d value of every ter...
+P5.V.d2 | DISFact.LF.lfPole_struckHat_injective | WitnessStruckRegion.lean:26 | Data of the two propagators `l²` and `(P̂ − l)²` at `P̂ = (0, q⁻, 0_T)`, as [...
+P5.V.d2 | DISFact.LF.minusValue_struckHat | WitnessStruckRegion.lean:35 | The `l⁻` value of the projected virtual struck loop , as the residue sum [LF....
+P5.V.d2 | DISFact.LF.minusValue_struckHat_of_pos | WitnessStruckRegion.lean:84 | For `l⁺ > 0`, where the real cut lives, the projected virtual struck loop lef...
+P5.V.d2 | DISFact.LF.minusValue_struckHat_of_neg | WitnessStruckRegion.lean:93 | For `l⁺ < 0` the projected virtual struck loop left of the cut is a constant...
+P5.V.d2 | DISFact.LF.struckHatReal | WitnessStruckRegion.lean:105 | Kernel of the real cut of the projected struck line in `(l⁺, t = l_T²)`
+P5.V.d2 | DISFact.LF.le_struckHatReal | WitnessStruckRegion.lean:111 | Lower bound of [`struckHatReal`] on the sector `q⁻l⁺/2 < l_T² < q⁻l⁺` (`q⁻/4...
+P5.V.d2 | DISFact.LF.not_integrableOn_struckHatReal | WitnessStruckRegion.lean:137 | The real cut of the projected struck line is not integrable at `l⁺ = l_T = 0`
 P5.V.d2 | DISFact.GE.openChain_eq_none_of_ggg | WitnessTadpole.lean:33 | A term whose graph has a three-gluon vertex is outside the chain scope [GE.E24]
 P5.V.d2 | DISFact.GE.openChains_eq_none_of_ggg | WitnessTadpole.lean:50 | A term whose graph has a three-gluon vertex is outside the scope of [GE.E24n]
 P5.V.d2 | DISFact.GE.pairChain_eq_none_of_ggg | WitnessTadpole.lean:65 | A term whose graph has a three-gluon vertex is outside the scope of [GE.E24u]
