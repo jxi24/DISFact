@@ -1722,6 +1722,8 @@ R.15a.3.E.h2l2 | DISFact.CatEarsResidue.tendsto_pair | UVCancelCatEarsResidue.le
 R.15a.3.E.h2l3 | DISFact.CatEarsResidue.tendsto_pair_of_isLittleO | UVCancelCatEarsResidue.lean:162 | Pair limit with the ordinary value up to `o(1)`
 R.15a.3.E.h2k0 | DISFact.CatEarsResidue.tendsto_coupling_mul_sub_poleFactor | UVCancelCatEarsResidue.lean:176 | Ordinary value with its coupling factor
 R.15a.3.E.h2k1 | DISFact.CatEarsResidue.uvSubValueD_coupling_sub_poleFactor | UVCancelCatEarsResidue.lean:199 | Ordinary UV entry for a finite separable `ε`-dependence
+R.15a.3.E.h2k3 | DISFact.CatEarsResidue.uvSubValueD_coupling_eventually_eq | UVCancelCatEarsResidue.lean:221 | Ordinary UV value with the loop's `l⁻` integrated first
+R.15a.3.E.h2k4 | DISFact.CatEarsResidue.tendsto_sum_uvSubValueD_add_ct | UVCancelCatEarsResidue.lean:241 | Limit of ordinary UV entries plus the counterterm
 R.15c.1.h23 | DISFact.regionRemainderExpr_eq_zero_of_routing_none | UVCancelNonCt.lean:24 | No routing, no remainder
 R.15c.1.h27 | DISFact.card_gPower_pos_le | UVCancelNonCt.lean:41 | Coupling-power count
 R.15c.1.h34 | DISFact.uvSubsOf_kind_ne_selfEnergy | UVCancelNonCt.lean:57 | No quark self-energy at `gPower ≤ 1`
@@ -2310,7 +2312,7 @@ R.15a.3.E.h2m12 | DISFact.CtGraphs.FurryUV.UVLimits | UVCatEarsFurry.lean:298 | 
 R.15a.3.E.h2m12a | DISFact.CtGraphs.FurryUV.uvLead_neg | UVCatEarsFurry.lean:303 | `uvLead` is odd on convergent inputs
 R.15a.3.E.h2m12b | DISFact.CtGraphs.FurryUV.uvLogCoeff_neg | UVCatEarsFurry.lean:308 | `uvLogCoeff` is odd when its limits exist
 R.15a.3.E.h2m12c | DISFact.CtGraphs.FurryUV.uvSubtraction_neg | UVCatEarsFurry.lean:319 | The UV subtraction is odd in its input when the large-`t` limits exist ([R.15...
-R.15a.3.E.h2m8 | DISFact.CtGraphs.FurryUV.uvSubValueD_eq_neg_of | UVCatEarsFurry.lean:335 | Opposite UV inputs give opposite UV values ([R.15a.d1a]; step (4) of the [h2m...
+R.15a.3.E.h2m8 | DISFact.CtGraphs.FurryUV.uvSubValueD_eq_neg_of | UVCatEarsFurry.lean:336 | Opposite UV inputs give opposite UV values ([R.15a.d1a]; step (4) of the [h2m...
 R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsHaarNull.lean:16 | Affine hyperplanes are Haar-null
 R.15a.3.E.h2y17a | DISFact.CauchyHolder.wt | UVCatEarsHolderDecay.lean:18 | Weight `(1 + |w|)^{−N}`
 R.15a.3.E.h2y17b | DISFact.CauchyHolder.wt_nonneg | UVCatEarsHolderDecay.lean:21 | The weight is nonnegative
@@ -2344,6 +2346,52 @@ R.15a.3.E.h2y16h | DISFact.LF.lfPole_sub_im_pos | UVCatEarsLonePole.lean:83 | Fo
 R.15a.3.E.h2y16i | DISFact.LF.abs_le_norm_lfPole_sub | UVCatEarsLonePole.lean:90 | Lower bound of the pole difference, uniform in `η`
 R.15a.3.E.h2y16j | DISFact.LF.tendsto_lfLoop_lone_neg | UVCatEarsLonePole.lean:97 | The `l⁻` value on a lone pole, `x_r < 0` ([LF.27j] with h2y16c)
 R.15a.3.E.h2y16k | DISFact.LF.tendsto_lfLoop_lone_pos | UVCatEarsLonePole.lean:112 | The `l⁻` value on a lone pole, `x_r > 0` ([LF.27j] with h2y16d)
+R.15a.3.E.h2y19 | DISFact.LF.numPoly | UVCatEarsN1Eta.lean:26 | Loop numerator of degree `≤ n − 1` with coefficients `c`
+R.15a.3.E.h2y19 | DISFact.LF.eval_numPoly | UVCatEarsN1Eta.lean:29 | 
+R.15a.3.E.h2y19 | DISFact.LF.natDegree_numPoly | UVCatEarsN1Eta.lean:34 | 
+R.15a.3.E.h2y19 | DISFact.LF.coeff_numPoly | UVCatEarsN1Eta.lean:41 | 
+R.15a.3.E.h2y19 | DISFact.LF.norm_eval_numPoly_le | UVCatEarsN1Eta.lean:51 | 
+R.15a.3.E.h2y19a | DISFact.LF.loopValue | UVCatEarsN1Eta.lean:65 | The virtual-loop value [LF.27j] at `η`, with numerator coefficients `c`
+R.15a.3.E.h2y19a | DISFact.LF.loopFun | UVCatEarsN1Eta.lean:71 | The loop integrand at `η`
+R.15a.3.E.h2y19b | DISFact.LF.le_norm_line | UVCatEarsN1Eta.lean:75 | A line denominator grows linearly , uniformly for bounded shifts
+R.15a.3.E.h2y19b | DISFact.LF.norm_damp_le | UVCatEarsN1Eta.lean:112 | The damping factor decays linearly
+R.15a.3.E.h2y19b | DISFact.LF.norm_loopFun_le | UVCatEarsN1Eta.lean:130 | The loop integrand decays like `1/|m|` at fixed `η > 0`, uniformly for bounde...
+R.15a.3.E.h2y19d | DISFact.LF.norm_residue_le | UVCatEarsN1Eta.lean:163 | Residue bound from a lower bound of the pole differences
+R.15a.3.E.h2y19d | DISFact.LF.norm_lfPole_le | UVCatEarsN1Eta.lean:174 | The poles are bounded, uniformly in `η ∈ [0, H]`
+R.15a.3.E.h2y19d | DISFact.LF.exists_norm_lfPole_le | UVCatEarsN1Eta.lean:186 | A common bound of all poles
+R.15a.3.E.h2y19d | DISFact.LF.exists_im_gap | UVCatEarsN1Eta.lean:198 | Distinct minus components separate the imaginary parts of the poles
+R.15a.3.E.h2y19d | DISFact.LF.exists_norm_residue_le | UVCatEarsN1Eta.lean:213 | At fixed `η > 0` the residues are bounded, uniformly for bounded `r`, `E`, `c...
+R.15a.3.E.h2y19c | DISFact.LF.measurable_loopFun | UVCatEarsN1Eta.lean:239 | Joint measurability of the loop integrand
+R.15a.3.E.h2y19c | DISFact.LF.integrable_damp_loopFun | UVCatEarsN1Eta.lean:251 | At `δ, η > 0` the damped integrand is integrable on the blob variables times...
+R.15a.3.E.h2y19c | DISFact.LF.tendsto_integral_damp_loopFun | UVCatEarsN1Eta.lean:281 | The damped value under a blob, at `η > 0`
+R.15a.3.E.h2y19e | DISFact.LF.poleGap | UVCatEarsN1Eta.lean:346 | Real part of the pole difference `z_j − z_k` ([R.15a.3.E.h2y16g]); no `η`
+R.15a.3.E.h2y19e | DISFact.LF.poleGap_comm | UVCatEarsN1Eta.lean:350 | 
+R.15a.3.E.h2y19f | DISFact.LF.loneValue | UVCatEarsN1Eta.lean:358 | The loop value closed on the side with fewer poles
+R.15a.3.E.h2y19f | DISFact.LF.loopValue_eq_loneValue | UVCatEarsN1Eta.lean:367 | At `η > 0` it is the loop value [R.15a.3.E.h2y19a]
+R.15a.3.E.h2y19f | DISFact.LF.lone_of_three | UVCatEarsN1Eta.lean:379 | For three lines, a line on the side with fewer poles is alone there
+R.15a.3.E.h2y19f | DISFact.LF.tendsto_residue_zero | UVCatEarsN1Eta.lean:396 | A residue at a line separated from the others is continuous at `η = 0`
+R.15a.3.E.h2y19g | DISFact.LF.tendsto_loneValue | UVCatEarsN1Eta.lean:417 | The three-line loop value as `η → 0⁺` when opposite-sign lines have separated...
+R.15a.3.E.h2y19g | DISFact.LF.exists_norm_loneValue_le | UVCatEarsN1Eta.lean:435 | Bound of the three-line loop value, uniform in `η ∈ [0, 1]` , for bounded `r`...
+R.15a.3.E.h2y19h | DISFact.LF.measurable_loneValue | UVCatEarsN1Eta.lean:479 | Measurability of the loop value in the blob variables
+R.15a.3.E.h2y19h | DISFact.LF.tendsto_integral_loopValue | UVCatEarsN1Eta.lean:501 | N1c-η, analytic core
+R.15a.3.E.h2y19k | DISFact.LF.tendsto_limUnder_damp_loopFun | UVCatEarsN1Eta.lean:535 | N1c-η in the form of [GE.E30b]
+R.15a.3.E.h2y19i | DISFact.LF.le_abs_poleGap | UVCatEarsN1Eta.lean:553 | The gap from a lower bound of the transverse energies
+R.15a.3.E.h2y19j | DISFact.LF.shell_energy_bounds | UVCatEarsN1Eta.lean:571 | Transverse energies on the shell [GE.E30c]
+R.15a.3.E.h2y20a | DISFact.LF.measurePreserving_funUnique' | UVCatEarsN1EtaPoint.lean:31 | `volume_preserving_funUnique` for any `Fintype` instance
+R.15a.3.E.h2y20a | DISFact.LF.splitUnique | UVCatEarsN1EtaPoint.lean:37 | The index set of the split-off coordinate
+R.15a.3.E.h2y20a | DISFact.LF.splitEquiv | UVCatEarsN1EtaPoint.lean:41 | Splitting off the coordinate `u`, as a measurable equivalence
+R.15a.3.E.h2y20a | DISFact.LF.splitEquiv_apply | UVCatEarsN1EtaPoint.lean:47 | 
+R.15a.3.E.h2y20a | DISFact.LF.measurePreserving_splitEquiv | UVCatEarsN1EtaPoint.lean:51 | 
+R.15a.3.E.h2y20a | DISFact.LF.integral_pi_split | UVCatEarsN1EtaPoint.lean:60 | Splitting off the coordinate `u`
+R.15a.3.E.h2y20a | DISFact.LF.lfDamp_single | UVCatEarsN1EtaPoint.lean:66 | Only the coordinate `u` is damped
+R.15a.3.E.h2y20a | DISFact.LF.minusValue_blob_loop | UVCatEarsN1EtaPoint.lean:73 | The value [LF.27a] of a blob times a loop at `η > 0`
+R.15a.3.E.h2y20c | DISFact.LF.intervalIntegrable_loopValue | UVCatEarsN1EtaPoint.lean:99 | For `0 < η ≤ 1` the loop value under the blob is interval integrable in the a...
+R.15a.3.E.h2y20c | DISFact.LF.tendsto_intervalIntegral_loopValue | UVCatEarsN1EtaPoint.lean:128 | Angle average of the loop values as `η → 0⁺`
+R.15a.3.E.h2y20b | DISFact.GE.plusLoops | UVCatEarsN1EtaPoint.lean:172 | The full loop momenta of a base term without cut loops, at the light-front po...
+R.15a.3.E.h2y20b | DISFact.GE.uvBarPoint_eq_of_loopForm | UVCatEarsN1EtaPoint.lean:178 | [GE.E30b] at `η > 0` from the loop form
+R.15a.3.E.h2y20d | DISFact.GE.tendsto_uvBarShell_of_loopForm | UVCatEarsN1EtaPoint.lean:213 | N1c-η for the shell average [GE.E30c] , for any graph, routing and sign of `q`
+R.15a.3.E.h2y20e | DISFact.GE.uvBarInput_zero | UVCatEarsN1EtaPoint.lean:262 | [GE.E30a] at `ε = 0` is the `η → 0⁺` limit of the shell average at `σ = 0`; t...
+R.15a.3.E.h2y20e | DISFact.GE.uvLogCoeff_uvBarInput_zero | UVCatEarsN1EtaPoint.lean:269 | The coefficient `A₀` from an expansion of the shell limits
 R.15a.3.E.h2y13aw | DISFact.CtGraphs.TgtPlusOK | UVCatEarsN1TargetMeas.lean:24 | The outer point is off the target's support boundary
 R.15a.3.E.h2y13bg | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_base_ae | UVCatEarsN1TargetMeas.lean:37 | Measurability of the target factor of a base term along a family of loop mome...
 R.15a.3.E.h2y13bh | DISFact.CtGraphs.hardMapMinus_base_of_noCut | UVCatEarsN1TargetMeas.lean:107 | The hard map [GE.E15m6] of a base term without cut loops and `hardPlus` is th...

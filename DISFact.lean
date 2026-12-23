@@ -274,6 +274,8 @@ import DISFact.Assembly.UVCatEarsCauchyHolder
 import DISFact.Assembly.UVCatEarsHolderDecay
 import DISFact.Assembly.UVCatEarsPolePart
 import DISFact.Assembly.UVCatEarsLonePole
+import DISFact.Assembly.UVCatEarsN1Eta
+import DISFact.Assembly.UVCatEarsN1EtaPoint
 import DISFact.Assembly.UVCatEarsTreeSum
 import DISFact.Assembly.UVCatEarsTreeSwap
 import DISFact.Assembly.UVCatEarsTreeTransport

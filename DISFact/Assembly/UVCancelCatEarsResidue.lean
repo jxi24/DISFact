@@ -213,6 +213,55 @@ theorem uvSubValueD_coupling_sub_poleFactor {th : QCDTheory} {Γ : CutGraph th.n
   tendsto_coupling_mul_sub_poleFactor _ hμ _ _
     (uvSubValueD_sub_pole_tendsto_of_sum t u hμ f c hf hc hr hA)
 
+/-- **[R.15a.3.E.h2k3] Ordinary UV value with the loop's `l⁻` integrated first:** if the `l⁻` integral
+of the UV coefficient `A₀` ([G.35s.d6] at `ε = 0`) is `c · B(b)` for almost every outer point `b`, then
+near `ε = 0` `μ^{2ε}` times the dim-reg value [R.15a.d1a] is exactly `P̃(ε)/ε · c ∫B`
+([R.15a.3.h10] with [R.15a.3.E.h2l0]). Only the iterated integral enters: `A₀` need not be integrable
+in `(b, l⁻)` (B103, "N1e check"), nor `B` (both sides then use the same integral). -/
+theorem uvSubValueD_coupling_eventually_eq {th : QCDTheory} {Γ : CutGraph th.nf}
+    (t : GE.Term Γ) (u : Fin Γ.g.loops) (hμ : 0 < t.kin.μ) (c : ℂ)
+    (B : ({k // k ≠ u} → LF.Momentum) → ℂ)
+    (hB : ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1),
+      ∫ lm : ℝ, uvLogCoeff (GE.uvBarInput t u (GE.withHard u b lm 0) 0) = c * B b) :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℂ),
+      FR.couplingSqFactor t.kin.μ ε * uvSubValueD radialDimReg t u ε =
+        poleFactor ε / ε *
+          (c * ∫ b, B b ∂(GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1)) := by
+  filter_upwards [uvSubValueD_radialDimReg_eventually t u hμ] with ε hε
+  rw [hε, MeasureTheory.integral_congr_ae hB, MeasureTheory.integral_const_mul]
+  have e := h13_prefactor_mul_coupling t.kin.μ hμ ε
+  simp only [FR.couplingSqFactor, poleFactor]
+  rw [← e]
+  ring
+
+/-- **[R.15a.3.E.h2k4] Limit of ordinary UV entries plus the counterterm:** for finitely many UV entries
+`j` with weights `w_j`, `l⁻` integrals `c_j · B_j(b)` ([R.15a.3.E.h2k3]) and a counterterm value
+`δ₂(ε) V(ε)` near `0`, if the poles match, `π Σ_j w_j c_j ∫B_j = ξ C_F V(0)`, the sum tends to
+`−ξ C_F V'(0)` ([R.15a.3.E.h2l2]). -/
+theorem tendsto_sum_uvSubValueD_add_ct {th : QCDTheory} {ι : Type*} (s : Finset ι)
+    {Γ : ι → CutGraph th.nf} (t : ∀ j, GE.Term (Γ j)) (u : ∀ j, Fin (Γ j).g.loops)
+    (hμ : ∀ j ∈ s, 0 < (t j).kin.μ) (w c : ι → ℂ)
+    (B : ∀ j, ({k // k ≠ u j} → LF.Momentum) → ℂ)
+    (hB : ∀ j ∈ s, ∀ᵐ b ∂(GE.pinMeasure fun k : {k // k ≠ u j} => GE.pinPlus (t j) k.1),
+      ∫ lm : ℝ, uvLogCoeff (GE.uvBarInput (t j) (u j) (GE.withHard (u j) b lm 0) 0) = c j * B j b)
+    (ξ : ℝ) {V C : ℂ → ℂ} (hV : DifferentiableAt ℂ V 0)
+    (hC : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), C ε = SE.msbarDelta2 ξ ε * V ε)
+    (hres : (Real.pi : ℂ) * ∑ j ∈ s, w j * (c j *
+        ∫ b, B j b ∂(GE.pinMeasure fun k : {k // k ≠ u j} => GE.pinPlus (t j) k.1)) =
+      (ξ : ℂ) * FR.CF * V 0) :
+    Tendsto (fun ε => (∑ j ∈ s, w j * (FR.couplingSqFactor (t j).kin.μ ε *
+        uvSubValueD radialDimReg (t j) (u j) ε)) + C ε) (𝓝[≠] 0)
+      (𝓝 (-(ξ : ℂ) * FR.CF * deriv V 0)) := by
+  refine (tendsto_pair ξ _ hV hres).congr' ?_
+  have hO := (Filter.eventually_all_finset s).2 fun j hj =>
+    uvSubValueD_coupling_eventually_eq (t j) (u j) (hμ j hj) (c j) (B j) (hB j hj)
+  filter_upwards [hO, hC] with ε h1 h2
+  rw [h2, Finset.mul_sum]
+  congr 1
+  refine Finset.sum_congr rfl fun j hj => ?_
+  rw [h1 j hj]
+  ring
+
 end CatEarsResidue
 
 end DISFact
