@@ -470,7 +470,7 @@ end GE
 
 open Subtraction in
 /-- **[R.15a.3.p2.v55] Structural transport of the remainder UV value, from the value of one term**
-(the statement of [R.15a.3.p2.v41] for a well-formed graph): it holds if [R.15a.d1b] is invariant
+for a well-formed graph: it holds if [R.15a.d1b] is invariant
 under the pull-back [R.15a.3.p2.v49] on a class `P` of terms that contains the base term and is
 stable under [RG.11.d8]. -/
 theorem remainderUVValueDAt_unrelabel_of_term (D : DimReg) (th : QCDTheory)
@@ -524,10 +524,11 @@ theorem remainderUVValueDAt_unrelabel_of_term (D : DimReg) (th : QCDTheory)
   rw [Finsupp.linearCombination_apply, Finsupp.linearCombination_apply]
   exact Finsupp.sum_congr fun t ht => congrArg _ (hval t (hmem ht)).symm
 
-/-- **[R.15a.3.p2.v57] (V6, class form, without [R.15a.3.p2.v41])** The conclusion of
-[R.15a.3.p2.v47] from the structural transport `hterm` on this class only (supplied by
-[R.15a.3.p2.v55]) and the routing change `hroute`. Use this form, not [R.15a.3.p2.v47], as long as
-[R.15a.3.p2.v41] is open (its scope is in doubt, `NOTES/blockers/B100.md`). -/
+/-- **[R.15a.3.p2.v57] (V6, class form)** The input `hvtx` of [R.15a.3.p2.v29] for
+`V = remainderUVValueD …` on the labellings of a well-formed graph `Γ₀` with a vertex, total `q`
+source `0` and no cut Wilson line, from the structural transport `hterm` on this class (supplied by
+[R.15a.3.p2.v55]) and the routing change `hroute`. Every labelling has a routing
+([R.15a.3.p2i.h46]). -/
 theorem remainderUVValueD_labellings_of_transport (D : DimReg) (th : QCDTheory)
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {Γ₀ : CutGraph th.nf}
     (hwf : Γ₀.g.WellFormed) (hV : 0 < Γ₀.g.nV) (hq : ∑ v, GE.qSource Γ₀ v = 0)

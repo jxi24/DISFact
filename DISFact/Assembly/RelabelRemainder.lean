@@ -4,24 +4,25 @@ import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Regions.Hypotheses
 
 /-!
-# [R.15a.3.p2.v34]–[R.15a.3.p2.v47] Relabel invariance of the UV value of a remainder (V6)
+# [R.15a.3.p2.v34]–[R.15a.3.p2.v45] Relabel invariance of the UV value of a remainder (V6)
 
 Rung V6 of [R.15a.3.p2] (`NOTES/blockers/B62.md`, "V6 route"): the input `hvtx` of
 [R.15a.3.p2.v29] `sum_keep_eq_sum_card_vertexClass` for `V = remainderUVValueD … ε`.
 
-Route (general, not per skeleton). The value of a relabelled graph is split in two steps:
+Route. The value of a relabelled graph is split in two steps:
 * (A) structural transport: with the pulled-back routing `R'.unrelabel`, every term of the remainder
-  of `Γ.relabel σV σH` corresponds to a term of the remainder of `Γ` with the same UV value
-  ([R.15a.3.p2.v41], TODO; it is [R.15a.3.p2.v37] with `φ` the term transport);
+  of `Γ.relabel σV σH` corresponds to a term of the remainder of `Γ` with the same UV value. It is
+  not claimed for every graph (`NOTES/blockers/B100.md`); [R.15a.3.p2.v55] / [R.15a.3.p2.v58] prove
+  it from the transport of one term / of the pre-integrand;
 * (B) routing change on `Γ`: from `R'.unrelabel` to the routing `routing Γ` of the values. This is
   not true for every pair of routings (`uvSubsOf` reads the fundamental cycles of the spanning
-  tree), so it is a hypothesis `hroute` of [R.15a.3.p2.v42] / [R.15a.3.p2.v43], to be discharged
-  per class. `hnone` holds for every well-formed graph without cut Wilson line ([R.15a.3.p2.v46],
-  [R.15a.3.p2.v47]). On the vertex skeletons the risk of (B) is settled: every labelling's
-  canonical spanning tree contains two lines of the vertex triangle (the first search pass avoids
-  the target lines, and the triangle with the cut line spans the non-target vertices), so its chord
-  in the triangle has the triangle as fundamental cycle and `uvSubsOf` finds the vertex loop; what
-  remains of (B) is the routing change of the integrals (`NOTES/blockers/B62.md`, "V6 route").
+  tree), so it is a hypothesis `hroute`, to be discharged per class.
+The class form with both inputs is [R.15a.3.p2.v57] (`RelabelTerm.lean`). On the vertex skeletons
+the risk of (B) is settled: every labelling's canonical spanning tree contains two lines of the
+vertex triangle (the first search pass avoids the target lines, and the triangle with the cut line
+spans the non-target vertices), so its chord in the triangle has the triangle as fundamental cycle
+and `uvSubsOf` finds the vertex loop; what remains of (B) is the routing change of the integrals
+(`NOTES/blockers/B62.md`, "V6 route").
 The abstract part ([R.15a.3.p2.v34], [R.15a.3.p2.v35]: the subtraction recursion commutes with an
 order isomorphism of the regions and an additive map intertwining the approximators) is proved.
 -/
@@ -107,88 +108,6 @@ theorem remainderUVValueD_of_routing_none (D : DimReg) (th : QCDTheory)
   unfold remainderUVValueD regionRemainderExpr GE.disExpr
   rw [h]
   simp [Subtraction.remainder_zero]
-
-/-- **[R.15a.3.p2.v41] (TODO, step (A) of V6)** Structural transport: the UV value of the
-remainder of a relabelled graph, started from a routing `R'`, is that of the original graph
-started from the pulled-back routing `R'.unrelabel` (same loops, regions mapped by `σV`).
-Route: [R.15a.3.p2.v37] with `φ = Finsupp.mapDomain` of the term transport along `σV`, `σH`
-(routing, substitutions, insertions, pair projections, `uvSub`, residues) and `e` the region map
-of [R.15a.3.p2i.r1.h10]; needs `approxTerm`- and `termUVValueD`-equivariance of the transport. -/
-theorem remainderUVValueDAt_unrelabel (D : DimReg) (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf) (σV : Equiv.Perm (Fin Γ.g.nV))
-    (σH : Equiv.Perm (Fin Γ.g.nH)) (i : StructFn) (x Q μr : ℝ)
-    (R' : GE.MomentumRouting (Γ.relabel σV σH)) :
-    remainderUVValueDAt D th ct T (Γ.relabel σV σH) i x Q μr R' =
-      remainderUVValueDAt D th ct T Γ i x Q μr R'.unrelabel := by
-  sorry
-
-/-- **[R.15a.3.p2.v42] (V6)** Relabel invariance of [R.15a.d1], given the routing change (B) on `Γ`
-(`hroute`: the value started from the pulled-back routing of the relabelled graph is the value of
-`Γ`) and, if the relabelled graph has no routing, that the value of `Γ` vanishes. -/
-theorem remainderUVValueD_relabel_of_route (D : DimReg) (th : QCDTheory)
-    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (Γ : CutGraph th.nf)
-    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) (i : StructFn) (x Q μr : ℝ)
-    (hroute : ∀ R' : GE.MomentumRouting (Γ.relabel σV σH),
-      GE.routing (Γ.relabel σV σH) = some R' →
-        remainderUVValueDAt D th ct T Γ i x Q μr R'.unrelabel =
-          remainderUVValueD D th ct T Γ i x Q μr)
-    (hnone : GE.routing (Γ.relabel σV σH) = none → remainderUVValueD D th ct T Γ i x Q μr = 0) :
-    remainderUVValueD D th ct T (Γ.relabel σV σH) i x Q μr =
-      remainderUVValueD D th ct T Γ i x Q μr := by
-  rcases h : GE.routing (Γ.relabel σV σH) with _ | R'
-  · rw [remainderUVValueD_of_routing_none D th ct T _ i x Q μr h, hnone h]
-  · rw [remainderUVValueD_eq_at D th ct T _ i x Q μr R' h, remainderUVValueDAt_unrelabel,
-      hroute R' h]
-
-open Classical in
-/-- **[R.15a.3.p2.v43] (V6, class form)** The input `hvtx` of [R.15a.3.p2.v29] for
-`V = remainderUVValueD … ε`, on the labellings of any graph `Γ₀`, given the routing change (B) of
-[R.15a.3.p2.v42] for every pair of permutations. -/
-theorem remainderUVValueD_labellings (D : DimReg) (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (Γ₀ : CutGraph th.nf) (i : StructFn) (x Q μr : ℝ)
-    (hroute : ∀ (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
-      (R' : GE.MomentumRouting (Γ₀.relabel σV σH)), GE.routing (Γ₀.relabel σV σH) = some R' →
-      remainderUVValueDAt D th ct T Γ₀ i x Q μr R'.unrelabel =
-        remainderUVValueD D th ct T Γ₀ i x Q μr)
-    (hnone : ∀ (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH)),
-      GE.routing (Γ₀.relabel σV σH) = none → remainderUVValueD D th ct T Γ₀ i x Q μr = 0)
-    (ε : ℂ) :
-    ∀ Γ ∈ CtGraphs.labellings Γ₀,
-      remainderUVValueD D th ct T Γ i x Q μr ε = remainderUVValueD D th ct T Γ₀ i x Q μr ε := by
-  intro Γ hΓ
-  obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp hΓ
-  rw [remainderUVValueD_relabel_of_route D th ct T Γ₀ σ.1 σ.2 i x Q μr (hroute σ.1 σ.2)
-    (hnone σ.1 σ.2)]
-
-/-- **[R.15a.3.p2.v46] (V6)** The hypothesis `hnone` of [R.15a.3.p2.v42]: for a well-formed graph
-with a vertex, total `q` source `0` and no cut Wilson line, every labelling has a routing
-([R.15a.3.p2i.h46]), so the premise is false. -/
-theorem remainderUVValueD_hnone (D : DimReg) (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) {Γ₀ : CutGraph th.nf} (hwf : Γ₀.g.WellFormed) (hV : 0 < Γ₀.g.nV)
-    (hq : ∑ v, GE.qSource Γ₀ v = 0) (hW : GE.Canon.hasCutWilson Γ₀ = false) (i : StructFn)
-    (x Q μr : ℝ) (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
-    (h : GE.routing (Γ₀.relabel σV σH) = none) : remainderUVValueD D th ct T Γ₀ i x Q μr = 0 := by
-  obtain ⟨R, hR⟩ := CtGraphs.exists_routing_relabel hwf hV hq hW σV σH
-  rw [hR] at h
-  exact absurd h (Option.some_ne_none R)
-
-open Classical in
-/-- **[R.15a.3.p2.v47] (V6, class form)** [R.15a.3.p2.v43] with `hnone` discharged by
-[R.15a.3.p2.v46]: on the labellings of a well-formed graph without cut Wilson line, only the
-routing change (B) `hroute` remains. -/
-theorem remainderUVValueD_labellings_of_route (D : DimReg) (th : QCDTheory)
-    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {Γ₀ : CutGraph th.nf}
-    (hwf : Γ₀.g.WellFormed) (hV : 0 < Γ₀.g.nV) (hq : ∑ v, GE.qSource Γ₀ v = 0)
-    (hW : GE.Canon.hasCutWilson Γ₀ = false) (i : StructFn) (x Q μr : ℝ)
-    (hroute : ∀ (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
-      (R' : GE.MomentumRouting (Γ₀.relabel σV σH)), GE.routing (Γ₀.relabel σV σH) = some R' →
-      remainderUVValueDAt D th ct T Γ₀ i x Q μr R'.unrelabel =
-        remainderUVValueD D th ct T Γ₀ i x Q μr)
-    (ε : ℂ) :
-    ∀ Γ ∈ CtGraphs.labellings Γ₀,
-      remainderUVValueD D th ct T Γ i x Q μr ε = remainderUVValueD D th ct T Γ₀ i x Q μr ε :=
-  remainderUVValueD_labellings D th ct T Γ₀ i x Q μr hroute
-    (fun σV σH h => remainderUVValueD_hnone D th ct T hwf hV hq hW i x Q μr σV σH h) ε
 
 namespace CutGraph.RelabelIso
 

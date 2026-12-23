@@ -5,7 +5,7 @@ import DISFact.Assembly.UVCancelTwo
 # [R.15a.3.p2.v48] Routing change of a UV subtraction value (V6, step (B))
 
 Step (B) of rung V6 (`NOTES/blockers/B62.md`, "V6 route"; `NOTES/blockers/B100.md`): the
-hypothesis `hroute` of [R.15a.3.p2.v47] compares the remainder UV value of `Γ₀` started from the
+hypothesis `hroute` of [R.15a.3.p2.v57] compares the remainder UV value of `Γ₀` started from the
 pulled-back routing of a labelling with that at `routing Γ₀`. On the vertex skeletons both routings
 have the vertex loop as their only UV subtraction, and the loop variables differ by a unimodular map
 `ℓ_u ↦ ±ℓ_u ± ℓ_k + c q`, `ℓ_k ↦ ±ℓ_k + c' q`. The shift of `ℓ_u` by `ℓ_k` moves the origin of the
