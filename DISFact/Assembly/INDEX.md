@@ -1618,46 +1618,46 @@ P5.V.d2 | DISFact.GE.struckInsertion_left | WitnessStruckCuts.lean:195 | Virtual
 P5.V.d2 | DISFact.GE.struckInsertion_right | WitnessStruckCuts.lean:227 | Virtual cut, loop right (`p`, `q` right) with the rules of [GE.E27s]
 P5.V.d2 | DISFact.GE.filter_finRange_eq_singleton | WitnessStruckCuts.lean:266 | Filtering a list without duplicates by a property of a single member
 P5.V.d2 | DISFact.GE.StruckGraph.quark_cases | WitnessStruckCuts.lean:276 | The quark half-edges off the target are `a, b, c`
-P5.V.d2 | DISFact.LF.struckDisc | WitnessStruckIntegrable.lean:27 | Collinear region of the struck line
-P5.V.d2 | DISFact.LF.measurableSet_struckDisc | WitnessStruckIntegrable.lean:31 | The collinear region is measurable
-P5.V.d2 | DISFact.LF.struckPlusReal_sub_le | WitnessStruckIntegrable.lean:42 | `P⁺_real − P⁺_on ≤ e` in the collinear region
-P5.V.d2 | DISFact.LF.integrableOn_struckDisc | WitnessStruckIntegrable.lean:53 | `1/(l⁻ (P⁻ − l⁻))` is integrable on the collinear region
-P5.V.d2 | DISFact.LF.ae_struckRel_ne_zero | WitnessStruckIntegrable.lean:101 | Almost every point of the momentum space is off the collinear line
-P5.V.d2 | DISFact.LF.integrableOn_struckSum | WitnessStruckIntegrable.lean:114 | The three cuts of the struck line are integrable together on the collinear re...
-P5.V.d2 | DISFact.LF.uvSubtractionRay_of_form | WitnessStruckIntegrable.lean:143 | The ray subtraction [G.35s.d9] of `F(v) = c + (A + B(v))/v²`
-P5.V.d2 | DISFact.LF.rayBound | WitnessStruckIntegrable.lean:206 | The common bound in `l_T`
-P5.V.d2 | DISFact.LF.integrable_rayBound | WitnessStruckIntegrable.lean:209 | The common bound is integrable over the transverse plane
-P5.V.d2 | DISFact.LF.integrableOn_inv_sqrt_mul | WitnessStruckIntegrable.lean:223 | `1/√(x (P − x))` is integrable on `(0, P)`
-P5.V.d2 | DISFact.LF.norm_uvBump_le_rayBound | WitnessStruckIntegrable.lean:252 | The bump of [G.35s.d9] is below the common bound
-P5.V.d2 | DISFact.LF.struckRegionLeft | WitnessStruckIntegrable.lean:270 | Virtual cut of the region term at `P̂ = (0, q⁻, 0_T)`, loop left of the cut,...
-P5.V.d2 | DISFact.LF.struckRegionRight | WitnessStruckIntegrable.lean:277 | As `struckRegionLeft`, loop right of the cut
-P5.V.d2 | DISFact.LF.struckRel_zero | WitnessStruckIntegrable.lean:284 | At `P_T = 0` the relative momentum is `l_T`
-P5.V.d2 | DISFact.LF.struckRegionLeft_eq | WitnessStruckIntegrable.lean:287 | What the ray subtraction leaves of a virtual cut of the region term
-P5.V.d2 | DISFact.LF.struckRegionRight_eq | WitnessStruckIntegrable.lean:313 | As `struckRegionLeft_eq`, loop right of the cut
-P5.V.d2 | DISFact.LF.struckRegion | WitnessStruckIntegrable.lean:339 | The region term `T_{T}` of the struck-line graph, all three cuts , at fixed o...
-P5.V.d2 | DISFact.LF.integrableOn_struckRegion | WitnessStruckIntegrable.lean:351 | The region term `T_{T}` of the struck line is integrable , its three cuts tog...
-P5.V.d2 | DISFact.LF.minusValue_two | WitnessStruckKernel.lean:33 | [LF.27j] for two propagators, as a sum over the poles above the real axis
-P5.V.d2 | DISFact.LF.minusValue_two_of_pos_neg | WitnessStruckKernel.lean:64 | One pole above the real axis
-P5.V.d2 | DISFact.LF.minusValue_two_of_same_sign | WitnessStruckKernel.lean:93 | Both propagators with the same sign of the slope
-P5.V.d2 | DISFact.LF.struckRel | WitnessStruckKernel.lean:130 | Transverse momentum of the gluon relative to the struck line, `δ = l_T − (l⁻/...
-P5.V.d2 | DISFact.LF.struckPlusReal | WitnessStruckKernel.lean:133 | `P⁺` of the struck line on the real cut
-P5.V.d2 | DISFact.LF.struckLoopPlus | WitnessStruckKernel.lean:137 | `l⁺` at the pole of the loop quark on the virtual cuts
-P5.V.d2 | DISFact.LF.struckPlusReal_sub | WitnessStruckKernel.lean:141 | `P⁺_real − P⁺_on = δ² P⁻/(2 l⁻ (P⁻ − l⁻))`
-P5.V.d2 | DISFact.LF.gluonPlus_sub_struckLoopPlus | WitnessStruckKernel.lean:152 | The two poles in `l⁺` differ by the same amount
-P5.V.d2 | DISFact.LF.struck_virtuality | WitnessStruckKernel.lean:159 | Virtuality of the struck line on the real cut, `P² = δ² P⁻²/(l⁻ (P⁻ − l⁻))`
-P5.V.d2 | DISFact.LF.struckRealK | WitnessStruckKernel.lean:172 | Real cut of the struck-line self-energy, `Φ p l = a p + b p · l`
-P5.V.d2 | DISFact.LF.struckLeftK | WitnessStruckKernel.lean:180 | Virtual cut, loop left of the cut , at finite `η`
-P5.V.d2 | DISFact.LF.struckRightK | WitnessStruckKernel.lean:190 | Virtual cut, loop right of the cut , at finite `η`
-P5.V.d2 | DISFact.LF.struckRealK_eq | WitnessStruckKernel.lean:199 | Closed form of the real kernel
-P5.V.d2 | DISFact.LF.struckLeftK_eq | WitnessStruckKernel.lean:222 | Closed form of the left virtual kernel at finite `η`, `0 < l⁻ < P⁻`
-P5.V.d2 | DISFact.LF.struckRightK_eq | WitnessStruckKernel.lean:286 | Closed form of the right virtual kernel at finite `η`, `0 < l⁻ < P⁻`
-P5.V.d2 | DISFact.LF.tendsto_pole_kernel | WitnessStruckKernel.lean:355 | The `i0 → 0⁺` limit of a kernel with one propagator left
-P5.V.d2 | DISFact.LF.tendsto_struckLeftK | WitnessStruckKernel.lean:374 | The left virtual kernel at `η → 0⁺`, off the collinear point
-P5.V.d2 | DISFact.LF.tendsto_struckRightK | WitnessStruckKernel.lean:390 | The right virtual kernel at `η → 0⁺`, off the collinear point
-P5.V.d2 | DISFact.LF.struckSum | WitnessStruckKernel.lean:406 | Sum of the three cuts of the struck-line self-energy at fixed `(P⁻, P_T, l⁻,...
-P5.V.d2 | DISFact.LF.struckSum_eq | WitnessStruckKernel.lean:412 | The `1/P²` of the three cuts cancels
-P5.V.d2 | DISFact.LF.struckSum_eq_of_const | WitnessStruckKernel.lean:436 | If `Φ` takes the same values at `P⁺_real` and `P⁺_on` (the witness amplitude...
-P5.V.d2 | DISFact.LF.norm_struckSum_le | WitnessStruckKernel.lean:456 | Pointwise bound of the summed cuts near the collinear point
+P5.V.d2 | DISFact.LF.struckDisc | WitnessStruckIntegrable.lean:25 | Collinear region of the struck line
+P5.V.d2 | DISFact.LF.measurableSet_struckDisc | WitnessStruckIntegrable.lean:29 | The collinear region is measurable
+P5.V.d2 | DISFact.LF.struckPlusReal_sub_le | WitnessStruckIntegrable.lean:40 | `P⁺_real − P⁺_on ≤ e` in the collinear region
+P5.V.d2 | DISFact.LF.integrableOn_struckDisc | WitnessStruckIntegrable.lean:51 | `1/(l⁻ (P⁻ − l⁻))` is integrable on the collinear region
+P5.V.d2 | DISFact.LF.ae_struckRel_ne_zero | WitnessStruckIntegrable.lean:99 | Almost every point of the momentum space is off the collinear line
+P5.V.d2 | DISFact.LF.integrableOn_struckSum | WitnessStruckIntegrable.lean:112 | The three cuts of the struck line are integrable together on the collinear re...
+P5.V.d2 | DISFact.LF.uvSubtractionRay_of_form | WitnessStruckIntegrable.lean:141 | The ray subtraction [G.35s.d9] of `F(v) = c + (A + B(v))/v²`
+P5.V.d2 | DISFact.LF.rayBound | WitnessStruckIntegrable.lean:204 | The common bound in `l_T`
+P5.V.d2 | DISFact.LF.integrable_rayBound | WitnessStruckIntegrable.lean:207 | The common bound is integrable over the transverse plane
+P5.V.d2 | DISFact.LF.integrableOn_inv_sqrt_mul | WitnessStruckIntegrable.lean:221 | `1/√(x (P − x))` is integrable on `(0, P)`
+P5.V.d2 | DISFact.LF.norm_uvBump_le_rayBound | WitnessStruckIntegrable.lean:250 | The bump of [G.35s.d9] is below the common bound
+P5.V.d2 | DISFact.LF.struckRegionLeft | WitnessStruckIntegrable.lean:268 | Virtual cut of the region term at `P̂ = (0, q⁻, 0_T)`, loop left of the cut,...
+P5.V.d2 | DISFact.LF.struckRegionRight | WitnessStruckIntegrable.lean:275 | As `struckRegionLeft`, loop right of the cut
+P5.V.d2 | DISFact.LF.struckRel_zero | WitnessStruckIntegrable.lean:282 | At `P_T = 0` the relative momentum is `l_T`
+P5.V.d2 | DISFact.LF.struckRegionLeft_eq | WitnessStruckIntegrable.lean:285 | What the ray subtraction leaves of a virtual cut of the region term
+P5.V.d2 | DISFact.LF.struckRegionRight_eq | WitnessStruckIntegrable.lean:311 | As `struckRegionLeft_eq`, loop right of the cut
+P5.V.d2 | DISFact.LF.struckRegion | WitnessStruckIntegrable.lean:337 | The region term `T_{T}` of the struck-line graph, all three cuts , at fixed o...
+P5.V.d2 | DISFact.LF.integrableOn_struckRegion | WitnessStruckIntegrable.lean:349 | The region term `T_{T}` of the struck line is integrable , its three cuts tog...
+P5.V.d2 | DISFact.LF.minusValue_two | WitnessStruckKernel.lean:30 | [LF.27j] for two propagators, as a sum over the poles above the real axis
+P5.V.d2 | DISFact.LF.minusValue_two_of_pos_neg | WitnessStruckKernel.lean:61 | One pole above the real axis
+P5.V.d2 | DISFact.LF.minusValue_two_of_same_sign | WitnessStruckKernel.lean:90 | Both propagators with the same sign of the slope
+P5.V.d2 | DISFact.LF.struckRel | WitnessStruckKernel.lean:127 | Transverse momentum of the gluon relative to the struck line, `δ = l_T − (l⁻/...
+P5.V.d2 | DISFact.LF.struckPlusReal | WitnessStruckKernel.lean:130 | `P⁺` of the struck line on the real cut
+P5.V.d2 | DISFact.LF.struckLoopPlus | WitnessStruckKernel.lean:134 | `l⁺` at the pole of the loop quark on the virtual cuts
+P5.V.d2 | DISFact.LF.struckPlusReal_sub | WitnessStruckKernel.lean:138 | `P⁺_real − P⁺_on = δ² P⁻/(2 l⁻ (P⁻ − l⁻))`
+P5.V.d2 | DISFact.LF.gluonPlus_sub_struckLoopPlus | WitnessStruckKernel.lean:149 | The two poles in `l⁺` differ by the same amount
+P5.V.d2 | DISFact.LF.struck_virtuality | WitnessStruckKernel.lean:156 | Virtuality of the struck line on the real cut, `P² = δ² P⁻²/(l⁻ (P⁻ − l⁻))`
+P5.V.d2 | DISFact.LF.struckRealK | WitnessStruckKernel.lean:169 | Real cut of the struck-line self-energy, `Φ p l = a p + b p · l`
+P5.V.d2 | DISFact.LF.struckLeftK | WitnessStruckKernel.lean:177 | Virtual cut, loop left of the cut , at finite `η`
+P5.V.d2 | DISFact.LF.struckRightK | WitnessStruckKernel.lean:187 | Virtual cut, loop right of the cut , at finite `η`
+P5.V.d2 | DISFact.LF.struckRealK_eq | WitnessStruckKernel.lean:196 | Closed form of the real kernel
+P5.V.d2 | DISFact.LF.struckLeftK_eq | WitnessStruckKernel.lean:219 | Closed form of the left virtual kernel at finite `η`, `0 < l⁻ < P⁻`
+P5.V.d2 | DISFact.LF.struckRightK_eq | WitnessStruckKernel.lean:283 | Closed form of the right virtual kernel at finite `η`, `0 < l⁻ < P⁻`
+P5.V.d2 | DISFact.LF.tendsto_pole_kernel | WitnessStruckKernel.lean:352 | The `i0 → 0⁺` limit of a kernel with one propagator left
+P5.V.d2 | DISFact.LF.tendsto_struckLeftK | WitnessStruckKernel.lean:371 | The left virtual kernel at `η → 0⁺`, off the collinear point
+P5.V.d2 | DISFact.LF.tendsto_struckRightK | WitnessStruckKernel.lean:387 | The right virtual kernel at `η → 0⁺`, off the collinear point
+P5.V.d2 | DISFact.LF.struckSum | WitnessStruckKernel.lean:403 | Sum of the three cuts of the struck-line self-energy at fixed `(P⁻, P_T, l⁻,...
+P5.V.d2 | DISFact.LF.struckSum_eq | WitnessStruckKernel.lean:409 | The `1/P²` of the three cuts cancels
+P5.V.d2 | DISFact.LF.struckSum_eq_of_const | WitnessStruckKernel.lean:433 | If `Φ` takes the same values at `P⁺_real` and `P⁺_on` (the witness amplitude...
+P5.V.d2 | DISFact.LF.norm_struckSum_le | WitnessStruckKernel.lean:453 | Pointwise bound of the summed cuts near the collinear point
 P5.V.d2 | DISFact.HasQuarkOrder.qCoeff_step | WitnessStruckLine.lean:23 | The photon momentum `q` along one step of the quark line into a quark-gluon v...
 P5.V.d2 | DISFact.HasQuarkOrder.onShellInsertion_of_struck | WitnessStruckLine.lean:60 | Virtual cuts of the struck-line self-energy are on-shell insertions
 P5.V.d2 | DISFact.HasQuarkOrder.termEval_eq_struckEval_of_struck | WitnessStruckLine.lean:115 | On the virtual cuts of the struck-line self-energy the 4-d value of every ter...
