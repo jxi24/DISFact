@@ -1554,7 +1554,7 @@ theorem sum_born_pdfBare_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Vali
   rw [sum_parton_eq, sum_disTree_eq_sum_bornLabellings th .gluon i]
   simp only [bornLabellings, Finset.sum_empty, zero_mul, zero_add]
   refine Finset.sum_congr rfl fun p _ => ?_
-  rw [MSbarScheme.pdfBare, hε p]
+  rw [MSbarScheme.pdfBare_of_ne_two ren T (by decide), hε p]
 
 /-- **[P4.h8.s3] Family matching at order one.** For each flavour and fermion
 orientation, the cut-adjacent region terms, summed over both emission sides, equal the weight

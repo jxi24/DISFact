@@ -517,30 +517,30 @@ P4.h1 | DISFact.bornCutFraction_lt_bjorken | AssemblyBorn.lean:28 | At positive 
 P4.h2 | DISFact.partonicDISSum_tree_eq_delta | AssemblyBorn.lean:43 | The regulated partonic DIS sum at order zero is a scale-independent pure delt...
 P4.h3 | DISFact.coeff_tree_eq_delta | AssemblyBorn.lean:67 | The order-zero coefficient chosen by [A.1] is the pure Born delta for each pa...
 P4.h4 | DISFact.pdf_tree_eq_collins | AssemblyBorn.lean:88 | The renormalized quark and antiquark tree PDFs are the two Collins target sli...
-P4.h5 | DISFact.tendsto_sum_conv_coeff_tree | AssemblyBorn.lean:110 | The Born part of the regulated factorized sum converges by the fixed-fraction...
-P4.h6 | DISFact.pdfRenEps_two_eq_bare_add_ct | AssemblyBorn.lean:123 | Under H2 the regulated order-two PDF splits into the order-two bare PDF and t...
-P4.h7.h1 | DISFact.bornHardPhoton | AssemblyBorn.lean:141 | A leading-power DIS term routes the virtual photon with `q⁺ = −xP⁺` and `q⁻ =...
-P4.h7.h2 | DISFact.bornHardMap_eq_bjorken | AssemblyBorn.lean:150 | In the Born cut, the projected propagator at zero incoming plus momentum carr...
-P4.h7.h3 | DISFact.bornHardPhotonSplit_metric | AssemblyBorn.lean:169 | The massless Born metric-projector coefficient is `1 / (d - 2)` for F₁ and `2...
-P4.h7.h4 | DISFact.bornHardPhotonSplit_momenta | AssemblyBorn.lean:185 | For the massless Born cut, the momentum-projector numerator is proportional t...
-P4.h7.h5 | DISFact.bornHardPhotonTrace | AssemblyBorn.lean:203 | The massless Born photon trace, including the spin projection, hard-cut Jacob...
-P4.h7.h6 | DISFact.antiHandbag_approxTerm_chain | AssemblyBorn.lean:236 | The canonical antiquark handbag selects the pair of target legs `0`, `1` and...
-P4.h7.h7 | DISFact.card_bornHandbagLabellings | AssemblyBorn.lean:263 | The two canonical Born handbags each have `3! · 6!` labellings
-P4.h7.h8 | DISFact.partonicTreeLegs_relabel | AssemblyBorn.lean:270 | Relabelling preserves the external-leg test for a Born coefficient
-P4.h7.h9 | DISFact.sum_bornHandbagLabellings_delta | AssemblyBorn.lean:284 | For the canonical quark and antiquark handbags, summing the labelled partonic...
-P4.h7.h10 | DISFact.bornHandbag_preIntegrandD | AssemblyBorn.lean:317 | The two canonical projected Born pre-integrands use the target-line contracti...
-P4.h7.h11 | DISFact.bornHandbag_pairHardMatD | AssemblyBorn.lean:342 | Both canonical Born hard matrices use the left, positive-energy cut slash
-P4.h7.h12 | DISFact.integral_bornCutMinus | AssemblyBorn.lean:377 | At fixed nonzero transverse momentum, the exact Born cut maps the two plus br...
-P4.h7.h13 | DISFact.bornHardMatrix_cut_weight | AssemblyBorn.lean:406 | The leading hard cut and the projected hard matrix give the Born endpoint wei...
-P4.h7.h14 | DISFact.integral_bornCut_slices | AssemblyBorn.lean:435 | For an integrable Born integrand, the exact cut Jacobian transforms the plus...
-P4.h7.h15 | DISFact.bornHandbag_preIntegrandPPT | AssemblyBorn.lean:455 | The spin sum in each canonical projected pre-integrand contracts the hard mat...
-P4.h7.h16 | DISFact.bornHandbag_targetFactor | AssemblyBorn.lean:534 | The canonical Born amplitudes read the target momenta and labels in left–righ...
-P4.h7.h17 | DISFact.bornHandbag_colorFactorD | AssemblyBorn.lean:563 | The colour factors of the two canonical Born handbags are the `δ`s of their l...
-P4.h7.h17a | DISFact.bornAntiHandbag_colorFactorD | AssemblyBorn.lean:581 | The colour factor of the canonical antiquark Born handbag
-P4.h7.h18 | DISFact.sum_bornHandbag | AssemblyBorn.lean:602 | Index sums of the two canonical Born handbags ([GE.E26], precedent [R.15a.3.p...
-P4.h7.h19 | DISFact.sum_bornHandbag_collins | AssemblyBorn.lean:718 | With the Collins projector `γ⁺/2`, the index sums of the canonical Born handb...
-P4.h7.h20 | DISFact.bornHandbag_preIntegrandPPT_density | AssemblyBorn.lean:750 | The canonical projected Born pre-integrands are the labelling factor times th...
-P4.h8.h1 | DISFact.conv_coeff_tree_pdfRenEps_one | AssemblyBorn.lean:791 | On the factorized side at order one, the Born coefficients evaluate the bare...
+P4.h5 | DISFact.tendsto_sum_conv_coeff_tree | AssemblyBorn.lean:111 | The Born part of the regulated factorized sum converges by the fixed-fraction...
+P4.h6 | DISFact.pdfRenEps_two_eq_bare_add_ct | AssemblyBorn.lean:124 | Under H2 the regulated order-two PDF splits into the order-two bare PDF and t...
+P4.h7.h1 | DISFact.bornHardPhoton | AssemblyBorn.lean:142 | A leading-power DIS term routes the virtual photon with `q⁺ = −xP⁺` and `q⁻ =...
+P4.h7.h2 | DISFact.bornHardMap_eq_bjorken | AssemblyBorn.lean:151 | In the Born cut, the projected propagator at zero incoming plus momentum carr...
+P4.h7.h3 | DISFact.bornHardPhotonSplit_metric | AssemblyBorn.lean:170 | The massless Born metric-projector coefficient is `1 / (d - 2)` for F₁ and `2...
+P4.h7.h4 | DISFact.bornHardPhotonSplit_momenta | AssemblyBorn.lean:186 | For the massless Born cut, the momentum-projector numerator is proportional t...
+P4.h7.h5 | DISFact.bornHardPhotonTrace | AssemblyBorn.lean:204 | The massless Born photon trace, including the spin projection, hard-cut Jacob...
+P4.h7.h6 | DISFact.antiHandbag_approxTerm_chain | AssemblyBorn.lean:237 | The canonical antiquark handbag selects the pair of target legs `0`, `1` and...
+P4.h7.h7 | DISFact.card_bornHandbagLabellings | AssemblyBorn.lean:264 | The two canonical Born handbags each have `3! · 6!` labellings
+P4.h7.h8 | DISFact.partonicTreeLegs_relabel | AssemblyBorn.lean:271 | Relabelling preserves the external-leg test for a Born coefficient
+P4.h7.h9 | DISFact.sum_bornHandbagLabellings_delta | AssemblyBorn.lean:285 | For the canonical quark and antiquark handbags, summing the labelled partonic...
+P4.h7.h10 | DISFact.bornHandbag_preIntegrandD | AssemblyBorn.lean:318 | The two canonical projected Born pre-integrands use the target-line contracti...
+P4.h7.h11 | DISFact.bornHandbag_pairHardMatD | AssemblyBorn.lean:343 | Both canonical Born hard matrices use the left, positive-energy cut slash
+P4.h7.h12 | DISFact.integral_bornCutMinus | AssemblyBorn.lean:378 | At fixed nonzero transverse momentum, the exact Born cut maps the two plus br...
+P4.h7.h13 | DISFact.bornHardMatrix_cut_weight | AssemblyBorn.lean:407 | The leading hard cut and the projected hard matrix give the Born endpoint wei...
+P4.h7.h14 | DISFact.integral_bornCut_slices | AssemblyBorn.lean:436 | For an integrable Born integrand, the exact cut Jacobian transforms the plus...
+P4.h7.h15 | DISFact.bornHandbag_preIntegrandPPT | AssemblyBorn.lean:456 | The spin sum in each canonical projected pre-integrand contracts the hard mat...
+P4.h7.h16 | DISFact.bornHandbag_targetFactor | AssemblyBorn.lean:535 | The canonical Born amplitudes read the target momenta and labels in left–righ...
+P4.h7.h17 | DISFact.bornHandbag_colorFactorD | AssemblyBorn.lean:564 | The colour factors of the two canonical Born handbags are the `δ`s of their l...
+P4.h7.h17a | DISFact.bornAntiHandbag_colorFactorD | AssemblyBorn.lean:582 | The colour factor of the canonical antiquark Born handbag
+P4.h7.h18 | DISFact.sum_bornHandbag | AssemblyBorn.lean:603 | Index sums of the two canonical Born handbags ([GE.E26], precedent [R.15a.3.p...
+P4.h7.h19 | DISFact.sum_bornHandbag_collins | AssemblyBorn.lean:719 | With the Collins projector `γ⁺/2`, the index sums of the canonical Born handb...
+P4.h7.h20 | DISFact.bornHandbag_preIntegrandPPT_density | AssemblyBorn.lean:751 | The canonical projected Born pre-integrands are the labelling factor times th...
+P4.h8.h1 | DISFact.conv_coeff_tree_pdfRenEps_one | AssemblyBorn.lean:792 | On the factorized side at order one, the Born coefficients evaluate the bare...
 P4.h7.h78 | DISFact.born_vertex_kind | AssemblyBornClassify.lean:14 | A vertex of an order-zero DIS graph is the target or a current
 P4.h7.h79 | DISFact.born_current_partner | AssemblyBornClassify.lean:23 | At a current, the two incident half-edges carry opposite quark species
 P4.h7.h80 | DISFact.born_labellings_of_targetLegs | AssemblyBornClassify.lean:53 | With one target leg on each side, an order-zero DIS graph is a labelling of t...
@@ -657,13 +657,13 @@ A.1e | DISFact.coeffEpsPairing | Coefficient.lean:67 | Subtracted `ε`-pairing o
 A.1f | DISFact.IsCoeffLimit | Coefficient.lean:77 | Limit predicate (decision Q-A1 (A), 2026-12-13)
 A.1g | DISFact.chooseCoeff | Coefficient.lean:83 | Choice with tie-break (decision Q-A1 (A), 2026-12-13)
 A.1h | DISFact.coeffRec | Coefficient.lean:91 | Coefficient functions of all orders below and at `j` , by strong recursion on...
-A.1 | DISFact.coeff | Coefficient.lean:104 | Coefficient function `C^{(j)}_{i,a}(z; r_r, r_f)` with `r_r = μ_r/Q` and `r_f...
-A.1i | DISFact.chooseCoeff_regular | Coefficient.lean:109 | A choice made by `chooseCoeff` is regular when every candidate is
-A.1j | DISFact.chooseCoeff_eq_delta | Coefficient.lean:119 | If `⟨c, 0, 0⟩` is the only `δ`-only representative satisfying `P`, then `choo...
-A.1k | DISFact.isCoeffLimit_zero_iff | Coefficient.lean:128 | The `ε`-pairing that vanishes identically has the `δ`-only limit `0` and no o...
-A.1l | DISFact.partonicDISSum_zero_gluon | Coefficient.lean:145 | On a gluon target there is no tree-level partonic structure function
-A.3 | DISFact.coeff_regular | Coefficient.lean:167 | The coefficient functions are regular (`CoeffFn.Regular`, Q15)
-A.2 | DISFact.coeff_zero_gluon | Coefficient.lean:175 | At tree level (`a_s^0`, decision Q-D6, 2026-12-02
+A.1 | DISFact.coeff | Coefficient.lean:106 | Coefficient function `C^{(j)}_{i,a}(z; r_r, r_f)` with `r_r = μ_r/Q` and `r_f...
+A.1i | DISFact.chooseCoeff_regular | Coefficient.lean:111 | A choice made by `chooseCoeff` is regular when every candidate is
+A.1j | DISFact.chooseCoeff_eq_delta | Coefficient.lean:121 | If `⟨c, 0, 0⟩` is the only `δ`-only representative satisfying `P`, then `choo...
+A.1k | DISFact.isCoeffLimit_zero_iff | Coefficient.lean:130 | The `ε`-pairing that vanishes identically has the `δ`-only limit `0` and no o...
+A.1l | DISFact.partonicDISSum_zero_gluon | Coefficient.lean:147 | On a gluon target there is no tree-level partonic structure function
+A.3 | DISFact.coeff_regular | Coefficient.lean:169 | The coefficient functions are regular (`CoeffFn.Regular`, Q15)
+A.2 | DISFact.coeff_zero_gluon | Coefficient.lean:177 | At tree level (`a_s^0`, decision Q-D6, 2026-12-02
 R.15a.3.p2h.h1 | DISFact.CtGraphs.evalD_disExpr_and_regions_of_routing | CtClassify.lean:21 | A vanishing criterion depending only on the routing and DIS kinematics applie...
 R.15a.3.p2h.h2 | DISFact.CtGraphs.evalD_disExpr_and_regions_of_onShellInsertion | CtClassify.lean:62 | A cut-line insertion detected by [GE.E27b] vanishes before and after the regi...
 R.15a.3.p2h.h3 | DISFact.CtGraphs.termEvalDBare_eq_zero_of_termEvalDAt | CtClassify.lean:78 | Vanishing of the reduced light-front integrand at every hard direction implie...
@@ -968,6 +968,40 @@ P4.h8.s3 | DISFact.sum_regionTermValue_adjacent_eq_wilson | Factorize.lean:1564 
 P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1612 | Labelled order-one Ward matching
 P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1643 | [TODO-def] Assembly into `C ⊗ f`
 P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1674 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P4.h14.a1 | DISFact.norm_plusTest_le | HardKernelLimit.lean:19 | Hölder estimate behind the plus prescription in [R.8] `conv`
+P4.h14.a2 | DISFact.tendsto_conv_of_dominated | HardKernelLimit.lean:61 | Limit of a kernel against a Hölder function
+P4.h14.c1 | DISFact.isCoeffLimit_of_dominated | HardKernelLimit.lean:161 | `IsCoeffLimit` witness from a dominated kernel
+P4.h14.c2 | DISFact.nloQuarkF2 | HardKernelLimit.lean:195 | Textbook MS-bar quark coefficient of `F₂/x` at order `a_s = (g_s/4π)²`, divid...
+P4.h14.c3 | DISFact.integrableOn_log_one_sub | HardKernelLimit.lean:201 | The logarithm at the endpoint is integrable
+P4.h14.c4 | DISFact.nloQuarkF2_regular | HardKernelLimit.lean:207 | The textbook quark coefficient is regular ([R.5a])
+P4.h14.d0 | DISFact.HardKernel.eventually_norm_lt | HardKernelQuark.lean:24 | `‖ε‖ < r` near `ε = 0`
+P4.h14.d1 | DISFact.HardKernel.gammaRatio | HardKernelQuark.lean:30 | `Γ(1 − ε)²/Γ(1 − 2ε)`, the regular factor of `realB1` [G.37.R12b]
+P4.h14.d2 | DISFact.HardKernel.coefReg | HardKernelQuark.lean:34 | `ε/(d − 2)` times the coefficients `realCoef` [G.37.R12c], in a form regular...
+P4.h14.d3 | DISFact.HardKernel.coefZero | HardKernelQuark.lean:43 | Values of [P4.h14.d2] at `ε = 0`
+P4.h14.d4 | DISFact.HardKernel.coefDeriv | HardKernelQuark.lean:49 | Derivatives of [P4.h14.d2] at `ε = 0`
+P4.h14.d5 | DISFact.HardKernel.differentiableAt_gamma_affine | HardKernelQuark.lean:55 | `Γ` along an affine map is differentiable where the argument has positive rea...
+P4.h14.d6 | DISFact.HardKernel.hasDerivAt_gammaRatio | HardKernelQuark.lean:66 | The regular Gamma factor is `1 + O(ε²)`
+P4.h14.d7 | DISFact.HardKernel.realB2_zero | HardKernelQuark.lean:93 | `realB2` is differentiable at `0` with value `1`
+P4.h14.d8 | DISFact.HardKernel.realB3_zero | HardKernelQuark.lean:104 | `realB3` is differentiable at `0` with value `1/2`
+P4.h14.d9 | DISFact.HardKernel.hasDerivAt_mul_self | HardKernelQuark.lean:118 | `ε Y(ε)` has derivative `Y(0)` at `0`
+P4.h14.d10 | DISFact.HardKernel.hasDerivAt_coefReg | HardKernelQuark.lean:125 | The regular coefficients at `0`
+P4.h14.d11 | DISFact.HardKernel.realCoef_div | HardKernelQuark.lean:173 | `realCoef/(d − 2)` is the regular coefficient over `ε`, for `ε ≠ 0`
+P4.h14.d12 | DISFact.HardKernel.kernelLog | HardKernelQuark.lean:190 | The logarithm of the kernel , `L = ln(μ_r² z/(Q²(1 − z)))`
+P4.h14.d13 | DISFact.HardKernel.powers_eq_exp | HardKernelQuark.lean:194 | The powers of [G.37.R12] combine to `exp(ε L)`
+P4.h14.d14 | DISFact.HardKernel.splitCoef | HardKernelQuark.lean:209 | Weights of the splitting function `1 + z²`
+P4.h14.d | DISFact.HardKernel.quarkKernel | HardKernelQuark.lean:216 | The one-loop quark kernel of `F₂/x` at finite `ε` (order `a_s`, divided by `e...
+P4.h14.d15 | DISFact.HardKernel.quarkLimit | HardKernelQuark.lean:225 | The limit of the kernel
+P4.h14.d16 | DISFact.HardKernel.quarkKernel_delta | HardKernelQuark.lean:231 | The `δ` coefficient of the kernel vanishes for `0 < ‖ε‖ < 1/2` ([G.37.R17])
+P4.h14.d17 | DISFact.HardKernel.quarkKernel_plus_eq | HardKernelQuark.lean:237 | The kernel with the pole cancelled
+P4.h14.d18 | DISFact.HardKernel.tendsto_quarkKernel_plus | HardKernelQuark.lean:282 | Pointwise limit of the kernel on `(0, 1)`, with `lf = ln(Q²/μ_f²)`
+P4.h14.d19 | DISFact.HardKernel.norm_exp_sub_one_div_le | HardKernelQuark.lean:332 | `‖(e^{εL} − 1)/ε‖ ≤ e^{2σ|L|}/σ` for `0 < ‖ε‖ ≤ σ`
+P4.h14.d20 | DISFact.HardKernel.exp_abs_kernelLog_le | HardKernelQuark.lean:350 | The exponential of the logarithm [P4.h14.d12]
+P4.h14.d21 | DISFact.HardKernel.exists_quarkKernel_bound | HardKernelQuark.lean:365 | Majorant of the kernel
+P4.h14.d22 | DISFact.HardKernel.integrableOn_majorant | HardKernelQuark.lean:440 | The majorant [P4.h14.d21] is integrable on `(0, x]`, and with a factor `(1 −...
+P4.h14.d23 | DISFact.HardKernel.aestronglyMeasurable_quarkKernel_plus | HardKernelQuark.lean:472 | The kernel's plus function is measurable near `ε = 0`
+P4.h14.d24 | DISFact.HardKernel.quarkLimit_regular | HardKernelQuark.lean:491 | The limit coefficient is regular ([R.5a])
+P4.h14.d25 | DISFact.HardKernel.isCoeffLimit_quarkKernel | HardKernelQuark.lean:526 | The limit predicate for the quark kernel
+P4.h14.d26 | DISFact.HardKernel.tendsto_conv_quarkKernel_treePdf | HardKernelQuark.lean:547 | The kernel against the tree PDF
 R.15a.3.p2.v93a | DISFact.LF.linePole | LinePoles.lean:23 | The zero of the denominator `a y + b + σ i η`
 R.15a.3.p2.v93b | DISFact.LF.lineSum | LinePoles.lean:27 | The residue sum of `P(y)/∏ⱼ (aⱼ y + bⱼ + σ i η)` over the poles in the upper...
 R.15a.3.p2.v93c | DISFact.LF.linePole_injective | LinePoles.lean:32 | The poles are distinct for every `η` if they are at `η = 0`
@@ -2334,6 +2368,30 @@ R.15a.3.p2.v80d | DISFact.vertexRightQ_uvSubsOf | RouteVertex.lean:73 | The UV s
 R.15a.3.p2.v80e | DISFact.remainderUVValueDAt_eq_of_centre | RouteVertex.lean:87 | [R.15a.3.p2.v79b] at two routings of one shell centre in a frame, with the sa...
 R.15a.3.p2.v80 | DISFact.vertexLeftQ_remainderUVValueDAt_eq | RouteVertex.lean:119 | Exact routing change on `vertexLeftQ a f` within one shell centre and orienta...
 R.15a.3.p2.v80 | DISFact.vertexRightQ_remainderUVValueDAt_eq | RouteVertex.lean:143 | Exact routing change on `vertexRightQ a f` within one shell centre and orient...
+R.15a.3.E.h2y30a | DISFact.LF.AvgExp | ShellAverage.lean:18 | The angle average of `F t φ r` is `G + A(r)/t + O(1/t²)` uniformly for `|rₙ|...
+R.15a.3.E.h2y30a | DISFact.LF.AvgExp.intervalIntegrable | ShellAverage.lean:27 | 
+R.15a.3.E.h2y30b | DISFact.LF.AvgExp.const | ShellAverage.lean:35 | A constant
+R.15a.3.E.h2y30b | DISFact.LF.AvgExp.add | ShellAverage.lean:45 | Sums
+R.15a.3.E.h2y30b | DISFact.LF.AvgExp.const_mul | ShellAverage.lean:61 | Constant factors
+R.15a.3.E.h2y30b | DISFact.LF.AvgExp.sum | ShellAverage.lean:75 | Finite sums
+R.15a.3.E.h2y30b | DISFact.LF.AvgExp.congr | ShellAverage.lean:86 | Only large `t` matter; the coefficients may be rewritten
+R.15a.3.E.h2y30c | DISFact.LF.ParityExp.avgExp | ShellAverage.lean:96 | From a real expansion [R.15a.3.E.h2y29b] in `δ = 1/√t`
+R.15a.3.E.h2y30d | DISFact.LF.AvgExp.weighted | ShellAverage.lean:112 | The weighted average
+R.15a.3.E.h2y30e | DISFact.LF.tendsto_of_expansion | ShellAverage.lean:167 | The two limits that define `uvLead` and `uvLogCoeff`, from a `C/t²` bound
+R.15a.3.E.h2y29a | DISFact.LF.unifF | ShellExpand.lean:19 | `δ → 0⁺`, uniformly on `K`
+R.15a.3.E.h2y29a | DISFact.LF.isBigO_one_unifF | ShellExpand.lean:22 | A continuous function is bounded for small `δ`, uniformly on a compact set
+R.15a.3.E.h2y29a | DISFact.LF.tendsto_fst_unifF | ShellExpand.lean:35 | 
+R.15a.3.E.h2y29b | DISFact.LF.ParityExp | ShellExpand.lean:40 | The expansion `f = a₀ + a₁δ + a₂δ² + a₃δ³ + O(δ⁴)`, uniform on `K`, with cont...
+R.15a.3.E.h2y29b | DISFact.LF.ParityExp.quadratic | ShellExpand.lean:49 | A polynomial of degree `≤ 2` in `δ`
+R.15a.3.E.h2y29b | DISFact.LF.ParityExp.isBigO_one | ShellExpand.lean:57 | Boundedness of an expandable function
+R.15a.3.E.h2y29c | DISFact.LF.ParityExp.mul | ShellExpand.lean:66 | Products
+R.15a.3.E.h2y29d | DISFact.LF.ParityExp.inv | ShellExpand.lean:89 | The inverse, if the leading coefficient is a nonzero constant
+R.15a.3.E.h2y29e | DISFact.LF.rBox | ShellExpand.lean:146 | The parameters
+R.15a.3.E.h2y29e | DISFact.LF.isCompact_rBox | ShellExpand.lean:149 | 
+R.15a.3.E.h2y29e | DISFact.LF.angleRefl | ShellExpand.lean:157 | The reflection of the angle
+R.15a.3.E.h2y29e | DISFact.LF.integral_eq_zero_of_antiperiodic | ShellExpand.lean:160 | An odd function averages to zero
+R.15a.3.E.h2y29f | DISFact.LF.ParityExp.average | ShellExpand.lean:171 | The average of an expansion
+R.15a.3.E.h2y29f | DISFact.LF.average_quadratic | ShellExpand.lean:243 | The average of `c + ω·Q·ω` over the unit circle
 R.15a.3.c14 | DISFact.CtGraphs.ctCutLeft | StruckLineCheck.lean:23 | Handbag with the quark counterterm on the cut line, left of the cut , for fla...
 R.15a.3.c14r | DISFact.CtGraphs.ctCutLeftRes | StruckLineCheck.lean:36 | The residue rules [GE.11g] of [R.15a.3.c14]
 R.15a.3.c14.h1 | DISFact.CtGraphs.coeff_two_six_ctCutLeft | StruckLineCheck.lean:41 | The cut line and the uncut line at the counterterm have the same routing (con...
@@ -2346,6 +2404,65 @@ P5.V.d2 | DISFact.GE.subtracted_eq_zero_of_preIntegrand | StruckZero.lean:43 | T
 P5.V.d2 | DISFact.GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD | StruckZero.lean:64 | A term whose pre-integrands vanish in four and in `d` dimensions has [GE.14]...
 P5.V.d2 | DISFact.uvSubValueD_radial_eq_zero_of_preIntegrandD | StruckZero.lean:82 | The dim-reg value [R.15a.d1a] of a UV subtraction of a term with vanishing `d...
 P5.V.d2 | DISFact.termUVValueD_radial_eq_zero_of_preIntegrandD | StruckZero.lean:95 | The UV-subtraction value [R.15a.d1b] of a DIS term without counterterm whose...
+R.15a.3.E.h2y31a | DISFact.LF.Lone | ThreeLineLoop.lean:18 | The line `k` is alone on its side of the real axis
+R.15a.3.E.h2y31b | DISFact.LF.lineVec | ThreeLineLoop.lean:21 | Components of a line momentum
+R.15a.3.E.h2y31c | DISFact.LF.quadCoeff | ThreeLineLoop.lean:24 | The coefficients in `z` of `Σ_{μν} (P + z e₊)_μ (Q + z e₊)_ν m_{μν}`
+R.15a.3.E.h2y31d | DISFact.LF.loneBracket | ThreeLineLoop.lean:29 | The Dirac bracket of the closed form for the lone line `k` (B67), in terms of...
+R.15a.3.E.h2y31e | DISFact.LF.lonePref | ThreeLineLoop.lean:45 | The factor `sgn(y_k)/∏ⱼ (yⱼ − y_k)`
+R.15a.3.E.h2y31f | DISFact.LF.loopA0 | ThreeLineLoop.lean:51 | The closed form of `A₀` (B67), for the numerator `−2 Σ P_μ Q_ν m_{μν}`
+R.15a.3.E.h2y32a | DISFact.LF.eval_quadCoeff | ThreeLineLoop.lean:57 | 
+R.15a.3.E.h2y32b | DISFact.LF.residue_three | ThreeLineLoop.lean:65 | 
+R.15a.3.E.h2y32c | DISFact.LF.loneValue_three | ThreeLineLoop.lean:73 | `loneValue` for three lines
+R.15a.3.E.h2y33a | DISFact.LF.angQuad | ThreeLineLoop.lean:97 | A quadratic polynomial in `δ` whose linear coefficient is linear in `(cos φ,...
+R.15a.3.E.h2y33a | DISFact.LF.parityExp_angQuad | ThreeLineLoop.lean:101 | 
+R.15a.3.E.h2y33b | DISFact.LF.avgFour | ThreeLineLoop.lean:109 | The `δ²` coefficient, averaged over the angle, of `(a + α·ω δ + a₂δ²)(b + β·ω...
+R.15a.3.E.h2y33c | DISFact.LF.avgExp_four | ThreeLineLoop.lean:116 | 
+R.15a.3.E.h2y33d | DISFact.LF.vec0 | ThreeLineLoop.lean:150 | Coefficients of the scaled momentum of the line `c` at the pole of the line `k`
+R.15a.3.E.h2y33d | DISFact.LF.vec1 | ThreeLineLoop.lean:153 | 
+R.15a.3.E.h2y33d | DISFact.LF.vec2 | ThreeLineLoop.lean:157 | 
+R.15a.3.E.h2y33d | DISFact.LF.gap1 | ThreeLineLoop.lean:161 | Coefficients of the scaled pole difference `z_k − z_j`
+R.15a.3.E.h2y33d | DISFact.LF.gap2 | ThreeLineLoop.lean:165 | 
+R.15a.3.E.h2y33d | DISFact.LF.continuous_vec2 | ThreeLineLoop.lean:169 | 
+R.15a.3.E.h2y33e | DISFact.LF.brMat | ThreeLineLoop.lean:174 | The bracket coefficients as a matrix; `k` the lone line, `j`, `l` the others
+R.15a.3.E.h2y33e | DISFact.LF.brMat_comm | ThreeLineLoop.lean:185 | 
+R.15a.3.E.h2y33e | DISFact.LF.loneBracket_eq | ThreeLineLoop.lean:191 | 
+R.15a.3.E.h2y33f | DISFact.LF.coeff00_perp | ThreeLineLoop.lean:197 | One transverse component of the coefficient `(0, 0)`; `D = y_j − p`, `F = y_l...
+R.15a.3.E.h2y33f | DISFact.LF.coeff00_plus | ThreeLineLoop.lean:218 | The plus components in the coefficient `(0, 0)`
+R.15a.3.E.h2y33f | DISFact.LF.coeff00 | ThreeLineLoop.lean:229 | The coefficient `(0, 0)`
+R.15a.3.E.h2y33f | DISFact.LF.coeff0i | ThreeLineLoop.lean:251 | The coefficient `(0, i)`
+R.15a.3.E.h2y33f | DISFact.LF.avgFour_eq_brCoeff | ThreeLineLoop.lean:262 | The averaged residue coefficients are the bracket coefficients
+R.15a.3.E.h2y34a | DISFact.LF.residue_scaled | ThreeLineLoop.lean:343 | The residue of the lone line at `|v|² = t` in the scaled variables, `δ = 1/√t`
+R.15a.3.E.h2y34b | DISFact.LF.avgExp_loneTerm | ThreeLineLoop.lean:404 | The averaged expansion of one term of [R.15a.3.E.h2y32c]
+R.15a.3.E.h2y34c | DISFact.LF.Lone.ne | ThreeLineLoop.lean:435 | A lone line has a pole different from the two others
+R.15a.3.E.h2y34c | DISFact.LF.avgExp_loneValue | ThreeLineLoop.lean:444 | N1c-tt
+R.15a.3.E.h2y35a | DISFact.LF.tgtMat | ThreeLineLoopIntegral.lean:16 | The value of the `l⁻` integral, as a coefficient matrix
+R.15a.3.E.h2y35b | DISFact.LF.brMat_affine | ThreeLineLoopIntegral.lean:21 | The bracket is affine in `l⁻`
+R.15a.3.E.h2y35b | DISFact.LF.continuous_brMat | ThreeLineLoopIntegral.lean:27 | 
+R.15a.3.E.h2y35b | DISFact.LF.integral_brMat | ThreeLineLoopIntegral.lean:33 | The integral of an affine function by the midpoint
+R.15a.3.E.h2y35c | DISFact.LF.brMat_midpoints | ThreeLineLoopIntegral.lean:46 | The coefficients
+R.15a.3.E.h2y35d | DISFact.LF.lone_top | ThreeLineLoopIntegral.lean:56 | The top line is alone exactly for `−M_t < l⁻ < −M_m`
+R.15a.3.E.h2y35d | DISFact.LF.lone_bot | ThreeLineLoopIntegral.lean:67 | The bottom line is alone exactly for `−M_m < l⁻ < −M_b`
+R.15a.3.E.h2y35d | DISFact.LF.not_lone_mid | ThreeLineLoopIntegral.lean:78 | The middle line is never alone
+R.15a.3.E.h2y35e | DISFact.LF.loneTerm | ThreeLineLoopIntegral.lean:86 | The term of the line `k` in [R.15a.3.E.h2y31f], with the two other lines named
+R.15a.3.E.h2y35e | DISFact.LF.loneTerm_comm | ThreeLineLoopIntegral.lean:92 | 
+R.15a.3.E.h2y35e | DISFact.LF.loopA0_eq_loneTerm | ThreeLineLoopIntegral.lean:97 | 
+R.15a.3.E.h2y35e | DISFact.LF.loopA0_eq_three | ThreeLineLoopIntegral.lean:103 | With the lines ordered in any way
+R.15a.3.E.h2y35f | DISFact.LF.integral_interval | ThreeLineLoopIntegral.lean:119 | On one interval
+R.15a.3.E.h2y35g | DISFact.LF.integral_loopA0_of_lt | ThreeLineLoopIntegral.lean:146 | N1e for lines ordered as `M_b < M_c < M_t`
+R.15a.3.E.h2y35h | DISFact.LF.integral_loopA0 | ThreeLineLoopIntegral.lean:190 | N1e
+R.15a.3.E.h2y36a | DISFact.LF.loopA0_affine | ThreeLineLoopIntegral.lean:215 | The closed form is affine in `r`
+R.15a.3.E.h2y36b | DISFact.LF.integral_weighted_loopA0 | ThreeLineLoopIntegral.lean:251 | N1e under the blob
+P4.h14.b1 | DISFact.treeDom | TreePdfHolder.lean:20 | Majorant in `(k⁻, k_T)` of the two-leg amplitude for plus fractions `≥ δ`
+P4.h14.b2 | DISFact.treeDom_nonneg | TreePdfHolder.lean:24 | The majorant [P4.h14.b1] is nonnegative
+P4.h14.b3 | DISFact.integrable_treeDom | TreePdfHolder.lean:29 | The majorant [P4.h14.b1] is integrable in `(k_T, k⁻)` for `δ > 0`
+P4.h14.b4 | DISFact.decayWeight_two_le_treeDom | TreePdfHolder.lean:43 | The [H3] weight at `N = 2` of `![k, k]`, `k = (ξP⁺, k⁻, k_T)`, is at most the...
+P4.h14.b5 | DISFact.HolderDensity | TreePdfHolder.lean:69 | Bounds of a leg density `ρ` as a function of the plus fraction, with exponent...
+P4.h14.b6 | DISFact.HolderDensity.sum | TreePdfHolder.lean:77 | Finite sums of densities with [P4.h14.b5] have it
+P4.h14.b7 | DISFact.HolderDensity.const_mul | TreePdfHolder.lean:90 | Constant multiples of a density with [P4.h14.b5] have it
+P4.h14.b8 | DISFact.exists_holderDensity_amp | TreePdfHolder.lean:103 | The two-leg amplitude at `![k, k]` has the bounds [P4.h14.b5] , from [H3] `de...
+P4.h14.b9 | DISFact.HolderDensity.collinsTreePdf_bounds | TreePdfHolder.lean:209 | The tree PDF of a density with [P4.h14.b5] is bounded on `[δ, 1]` and Hölder...
+P4.h14.b10 | DISFact.exists_holderAt_of_interior | TreePdfHolder.lean:248 | Endpoint form for [P4.h14.a2]
+P4.h14.b | DISFact.exists_treePdf_holderAt | TreePdfHolder.lean:295 | The tree PDFs `f⁰` under H3 ([P4.h4])
 R.15a.3.h1 | DISFact.remainderUVValueD_eq_of_isTop | UVCancel.lean:25 | At a top region, the UV-subtraction value is the value of `(1 − T_H) Γ` minus...
 R.15a.3.h5 | DISFact.approxTerm_pairProj_ne_nil | UVCancel.lean:45 | A further approximation preserves the presence of a pair projection
 R.15a.3.h7 | DISFact.radialDimReg_uvSubtraction_apply | UVCancel.lean:64 | At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]...
@@ -3262,8 +3379,9 @@ R.15a.3.E.h2w76 | DISFact.CtGraphs.continuous_twoLoopLeg | UVCatEarsCtFGHintLegs
 R.15a.3.E.h2w76 | DISFact.CtGraphs.legW_zsmul_sign | UVCatEarsCtFGHintLegs.lean:42 | The leg weight is even
 R.15a.3.E.h2w76 | DISFact.CtGraphs.measurePreserving_loopsLX | UVCatEarsCtFGHintLegs.lean:49 | Reindexing two loops' variables
 R.15a.3.E.h2w77 | DISFact.CtGraphs.lc_eq_of | UVCatEarsCtFGHintLegs.lean:72 | Componentwise equality of light-cone vectors
-R.15a.3.E.h2w77 | DISFact.CtGraphs.integrable_targetFactor_twoChain | UVCatEarsCtFGHintLegs.lean:81 | Target factor of a two-chain base term is integrable
-R.15a.3.E.h2w77 | DISFact.CtGraphs.twoChain_coeffs | UVCatEarsCtFGHintLegs.lean:196 | Two chains on two loops
+R.15a.3.E.h2w77 | DISFact.CtGraphs.integrable_targetFactor_twoLeg | UVCatEarsCtFGHintLegs.lean:80 | Target factor on two independent target-leg loops is integrable
+R.15a.3.E.h2w77 | DISFact.CtGraphs.integrable_targetFactor_twoChain | UVCatEarsCtFGHintLegs.lean:197 | Target factor of a two-chain base term is integrable
+R.15a.3.E.h2w77 | DISFact.CtGraphs.twoChain_coeffs | UVCatEarsCtFGHintLegs.lean:220 | Two chains on two loops
 R.15a.3.E.h2w66 | DISFact.CtGraphs.integrable_loopMaj | UVCatEarsCtFGHintMaj.lean:22 | Fubini majorant
 R.15a.3.E.h2w67 | DISFact.CtGraphs.intervalIntegrable_abs_rpow | UVCatEarsCtFGHintMaj.lean:75 | `|x|^e` is interval integrable for `e > −1`
 R.15a.3.E.h2w67 | DISFact.CtGraphs.integrable_loopPlus | UVCatEarsCtFGHintMaj.lean:94 | Small-`k⁺` factor
@@ -3460,6 +3578,27 @@ R.15a.3.E.h2y16h | DISFact.LF.lfPole_sub_im_pos | UVCatEarsLonePole.lean:83 | Fo
 R.15a.3.E.h2y16i | DISFact.LF.abs_le_norm_lfPole_sub | UVCatEarsLonePole.lean:90 | Lower bound of the pole difference, uniform in `η`
 R.15a.3.E.h2y16j | DISFact.LF.tendsto_lfLoop_lone_neg | UVCatEarsLonePole.lean:97 | The `l⁻` value on a lone pole, `x_r < 0` ([LF.27j] with h2y16c)
 R.15a.3.E.h2y16k | DISFact.LF.tendsto_lfLoop_lone_pos | UVCatEarsLonePole.lean:112 | The `l⁻` value on a lone pole, `x_r > 0` ([LF.27j] with h2y16d)
+R.15a.3.E.h2y38a | DISFact.GE.linePerp_withHard | UVCatEarsN1Born.lean:21 | The transverse momentum of a line at `v`, from the one at `0`
+R.15a.3.E.h2y38b | DISFact.GE.loopM | UVCatEarsN1Born.lean:30 | `Mₙ` of the three lines at the outer point `b`
+R.15a.3.E.h2y38b | DISFact.GE.loopRho | UVCatEarsN1Born.lean:35 | `ρₙ` of the three lines at the outer point `b`
+R.15a.3.E.h2y38b | DISFact.GE.loopCoeff_mul_lineMinus | UVCatEarsN1Born.lean:40 | The minus components are `l⁻ + Mₙ`
+R.15a.3.E.h2y38c | DISFact.GE.loneValue_loop_eq | UVCatEarsN1Born.lean:48 | The loop value of N1 in the variables of [R.15a.3.E.h2y34c]
+R.15a.3.E.h2y38d | DISFact.GE.blobWeight_withHard | UVCatEarsN1Born.lean:111 | The blob weight does not depend on the hard loop's `l⁻`
+R.15a.3.E.h2y38e | DISFact.GE.shellBorn | UVCatEarsN1Born.lean:127 | The Born value at the outer point
+R.15a.3.E.h2y38f | DISFact.GE.integral_uvLogCoeff_of_shellLimit | UVCatEarsN1Born.lean:137 | N1c-tt and N1e at one outer point `b` , abstract in the graph
+R.15a.3.E.h2y38f | DISFact.GE.integral_uvLogCoeff_of_twoLegs | UVCatEarsN1Born.lean:198 | [R.15a.3.E.h2y38f] for almost every outer point, from the leg structure [R.15...
+R.15a.3.E.h2y38g | DISFact.CtGraphs.n1L_twoLegs | UVCatEarsN1Born.lean:237 | The leg structure [R.15a.3.E.h2y27d] of N1, vertex `L`, on every labelling
+R.15a.3.E.h2y38g | DISFact.CtGraphs.n1R_twoLegs | UVCatEarsN1Born.lean:263 | The leg structure [R.15a.3.E.h2y27d] of N1, vertex `R`, on every labelling
+R.15a.3.E.h2y38h | DISFact.CtGraphs.n1L_integral_uvLogCoeff | UVCatEarsN1Born.lean:292 | N1c-tt and N1e for N1, vertex `L`
+R.15a.3.E.h2y38h | DISFact.CtGraphs.n1R_integral_uvLogCoeff | UVCatEarsN1Born.lean:325 | N1c-tt and N1e for N1, vertex `R`
+R.15a.3.E.h2y37a | DISFact.GE.lcBasis | UVCatEarsN1Coeff.lean:19 | The slashed basis `(n̸, n̸', T₁, T₂)`
+R.15a.3.E.h2y37a | DISFact.GE.slash_eq_sum | UVCatEarsN1Coeff.lean:23 | A slashed momentum in this basis
+R.15a.3.E.h2y37b | DISFact.GE.vertexNum_slash | UVCatEarsN1Coeff.lean:34 | The vertex numerator of slashed vectors is `−2 a̸ V̸ b̸` (Clifford relation)
+R.15a.3.E.h2y37b | DISFact.GE.vertexNum_slash' | UVCatEarsN1Coeff.lean:41 | 
+R.15a.3.E.h2y37c | DISFact.GE.slash_sandwich | UVCatEarsN1Coeff.lean:46 | A symmetrized sandwich of slashed vectors, from the Clifford relation
+R.15a.3.E.h2y37c | DISFact.GE.lcBasis_sandwich | UVCatEarsN1Coeff.lean:55 | The matrix identity of N1e
+R.15a.3.E.h2y37d | DISFact.GE.lcNum | UVCatEarsN1Coeff.lean:90 | The bilinear numerator of the vertex `V` at the entry `(i, j)`
+R.15a.3.E.h2y37d | DISFact.GE.vertexCoeff_eq_quadCoeff | UVCatEarsN1Coeff.lean:95 | The coefficients `vertexCoeff` in terms of `quadCoeff`
 R.15a.3.E.h2y19 | DISFact.LF.numPoly | UVCatEarsN1Eta.lean:26 | Loop numerator of degree `≤ n − 1` with coefficients `c`
 R.15a.3.E.h2y19 | DISFact.LF.eval_numPoly | UVCatEarsN1Eta.lean:29 | 
 R.15a.3.E.h2y19 | DISFact.LF.natDegree_numPoly | UVCatEarsN1Eta.lean:34 | 
@@ -3491,6 +3630,15 @@ R.15a.3.E.h2y19h | DISFact.LF.tendsto_integral_loopValue | UVCatEarsN1Eta.lean:5
 R.15a.3.E.h2y19k | DISFact.LF.tendsto_limUnder_damp_loopFun | UVCatEarsN1Eta.lean:535 | N1c-η in the form of [GE.E30b]
 R.15a.3.E.h2y19i | DISFact.LF.le_abs_poleGap | UVCatEarsN1Eta.lean:553 | The gap from a lower bound of the transverse energies
 R.15a.3.E.h2y19j | DISFact.LF.shell_energy_bounds | UVCatEarsN1Eta.lean:571 | Transverse energies on the shell [GE.E30c]
+R.15a.3.E.h2y28a | DISFact.GE.ae_minus_ne | UVCatEarsN1EtaAe.lean:22 | A nonzero combination of the outer minus components avoids any value a.e
+R.15a.3.E.h2y28b | DISFact.GE.lineMinus_withHard | UVCatEarsN1EtaAe.lean:47 | Minus component of a line at the outer point `(b, l⁻)`
+R.15a.3.E.h2y28c | DISFact.GE.ae_loopX_good | UVCatEarsN1EtaAe.lean:59 | The minus components of the vertex-loop lines `a, b', g` are nonzero and dist...
+R.15a.3.E.h2y28d | DISFact.GE.kin_q_minus_ne | UVCatEarsN1EtaAe.lean:138 | `q⁻ ≠ 0` from `q⁺ ≠ 0` and `Q ≠ 0`
+R.15a.3.E.h2y28e | DISFact.CtGraphs.n1L_loopLines | UVCatEarsN1EtaAe.lean:155 | The loop lines of N1, left vertex
+R.15a.3.E.h2y28f | DISFact.CtGraphs.n1L_ae_tendsto_uvBarShell | UVCatEarsN1EtaAe.lean:180 | N1c-η for N1, left vertex, almost everywhere
+R.15a.3.E.h2y28e | DISFact.CtGraphs.n1R_loopLines | UVCatEarsN1EtaAe.lean:209 | The loop lines of N1, right vertex
+R.15a.3.E.h2y28f | DISFact.CtGraphs.n1R_ae_tendsto_uvBarShell | UVCatEarsN1EtaAe.lean:234 | N1c-η for N1, right vertex, almost everywhere
+R.15a.3.E.h2y28g | DISFact.CtGraphs.loopCoeff_target_eq_zero_of_uvSub | UVCatEarsN1EtaAe.lean:264 | The hypothesis `hu` of [R.15a.3.E.h2y28f] for the loop of a `uvSub` entry on...
 R.15a.3.E.h2y21a | DISFact.CtGraphs.measurePreserving_prodComm4 | UVCatEarsN1EtaBlob.lean:18 | Exchange of the middle factors of `(A × C) × (B × D)`
 R.15a.3.E.h2y21a | DISFact.CtGraphs.ae_integrable_slice | UVCatEarsN1EtaBlob.lean:33 | Fubini slice
 R.15a.3.E.h2y21 | DISFact.CtGraphs.ae_integrable_amp_plus | UVCatEarsN1EtaBlob.lean:44 | The blob is integrable in the plus components at almost every `(k⁻, k_T, k'⁻,...
@@ -3537,6 +3685,38 @@ R.15a.3.E.h2y25d | DISFact.CtGraphs.n1L_isCut | UVCatEarsN1EtaLabel.lean:161 | N
 R.15a.3.E.h2y25e | DISFact.CtGraphs.n1L_chainMatMD_eq_loopFun | UVCatEarsN1EtaLabel.lean:171 | The vertex chain `[0, 8, 4, 11]` of N1 in loop form , on every labelling and...
 R.15a.3.E.h2y25d | DISFact.CtGraphs.n1R_isCut | UVCatEarsN1EtaLabel.lean:207 | No labelling of `catEarsVertexRightFG` has a cut line
 R.15a.3.E.h2y25e | DISFact.CtGraphs.n1R_chainMatMD_eq_loopFun | UVCatEarsN1EtaLabel.lean:217 | The vertex chain `[2, 8, 6, 11]` of N1 in loop form , on every labelling and...
+R.15a.3.E.h2y27a | DISFact.GE.extPlus | UVCatEarsN1EtaLimit.lean:26 | The plus components of all loops from those of the loops `≠ u` (`0` at `u`)
+R.15a.3.E.h2y27a | DISFact.GE.extPlus_restrict | UVCatEarsN1EtaLimit.lean:31 | 
+R.15a.3.E.h2y27a | DISFact.GE.continuous_extPlus | UVCatEarsN1EtaLimit.lean:37 | 
+R.15a.3.E.h2y27b | DISFact.GE.continuous_gamma_cvec | UVCatEarsN1EtaLimit.lean:47 | 
+R.15a.3.E.h2y27b | DISFact.GE.continuous_restPlus | UVCatEarsN1EtaLimit.lean:57 | 
+R.15a.3.E.h2y27b | DISFact.GE.continuous_linePerp | UVCatEarsN1EtaLimit.lean:62 | 
+R.15a.3.E.h2y27b | DISFact.GE.continuous_vertexNum | UVCatEarsN1EtaLimit.lean:67 | 
+R.15a.3.E.h2y27b | DISFact.GE.continuous_vec3 | UVCatEarsN1EtaLimit.lean:80 | 
+R.15a.3.E.h2y27b | DISFact.GE.continuous_loopC | UVCatEarsN1EtaLimit.lean:87 | 
+R.15a.3.E.h2y27b | DISFact.GE.continuous_loopR | UVCatEarsN1EtaLimit.lean:108 | 
+R.15a.3.E.h2y27b | DISFact.GE.continuous_loopE | UVCatEarsN1EtaLimit.lean:113 | 
+R.15a.3.E.h2y27c | DISFact.GE.abs_plus_le_of_targetFactor | UVCatEarsN1EtaLimit.lean:121 | On the support of the target factor every target leg has `|k⁺| ≤ P⁺` ([H3] `l...
+R.15a.3.E.h2y27d | DISFact.GE.TwoLegs | UVCatEarsN1EtaLimit.lean:139 | Leg structure used by the limit
+R.15a.3.E.h2y27d | DISFact.GE.TwoLegs.edges_zero | UVCatEarsN1EtaLimit.lean:161 | No target leg carries the loop `u`
+R.15a.3.E.h2y27c | DISFact.GE.TwoLegs.exists_bound | UVCatEarsN1EtaLimit.lean:174 | On the support of the blob the outer plus components are bounded , uniformly...
+R.15a.3.E.h2y27d | DISFact.GE.measurePreserving_twoLoops | UVCatEarsN1EtaLimit.lean:215 | `(b, a) ↦` the momenta of the two target-leg loops, up to a shift, is measure...
+R.15a.3.E.h2y27d | DISFact.GE.TwoLegs.ae_integrable | UVCatEarsN1EtaLimit.lean:236 | The target factor is integrable in the plus components `a` for almost every o...
+R.15a.3.E.h2y27e | DISFact.GE.half_le_linePerp | UVCatEarsN1EtaLimit.lean:292 | The transverse energy of a loop line is at least `tt/2` on the shell
+R.15a.3.E.h2y27e | DISFact.GE.eventually_gap | UVCatEarsN1EtaLimit.lean:311 | The poles of opposite-sign lines are at least `1` apart for large `tt`, unifo...
+R.15a.3.E.h2y27f | DISFact.GE.shellV | UVCatEarsN1EtaLimit.lean:357 | The transverse momentum on the shell [GE.E30c] at `σ = 0`
+R.15a.3.E.h2y27f | DISFact.GE.continuous_shellV | UVCatEarsN1EtaLimit.lean:360 | 
+R.15a.3.E.h2y27f | DISFact.GE.norm_shellV | UVCatEarsN1EtaLimit.lean:371 | 
+R.15a.3.E.h2y27f | DISFact.GE.shellLimit | UVCatEarsN1EtaLimit.lean:379 | The value of N1c-η
+R.15a.3.E.h2y27f | DISFact.GE.tendsto_uvBarShell_of_legs | UVCatEarsN1EtaLimit.lean:395 | N1c-η, abstract in the graph
+R.15a.3.E.h2y27g | DISFact.CtGraphs.exists_two_loops | UVCatEarsN1EtaLimit.lean:486 | Three loops, `u` not on the target
+R.15a.3.E.h2y27g | DISFact.CtGraphs.exists_twoLegs_relabel | UVCatEarsN1EtaLimit.lean:525 | The leg structure on a labelling , from facts on the skeleton
+R.15a.3.E.h2y27g | DISFact.CtGraphs.n1L_lines | UVCatEarsN1EtaLimit.lean:564 | Routing of `catEarsVertexLeftFG`
+R.15a.3.E.h2y27g | DISFact.CtGraphs.n1L_cutReps_relabel | UVCatEarsN1EtaLimit.lean:594 | No labelling of `catEarsVertexLeftFG` has cut lines
+R.15a.3.E.h2y27h | DISFact.CtGraphs.n1L_tendsto_uvBarShell | UVCatEarsN1EtaLimit.lean:605 | N1c-η for N1, left vertex , on every labelling and routing, `ξ = 1`
+R.15a.3.E.h2y27g | DISFact.CtGraphs.n1R_lines | UVCatEarsN1EtaLimit.lean:651 | Routing of `catEarsVertexRightFG`
+R.15a.3.E.h2y27g | DISFact.CtGraphs.n1R_cutReps_relabel | UVCatEarsN1EtaLimit.lean:681 | No labelling of `catEarsVertexRightFG` has cut lines
+R.15a.3.E.h2y27h | DISFact.CtGraphs.n1R_tendsto_uvBarShell | UVCatEarsN1EtaLimit.lean:692 | N1c-η for N1, right vertex , on every labelling and routing, `ξ = 1`
 R.15a.3.E.h2y20a | DISFact.LF.measurePreserving_funUnique' | UVCatEarsN1EtaPoint.lean:31 | `volume_preserving_funUnique` for any `Fintype` instance
 R.15a.3.E.h2y20a | DISFact.LF.splitUnique | UVCatEarsN1EtaPoint.lean:37 | The index set of the split-off coordinate
 R.15a.3.E.h2y20a | DISFact.LF.splitEquiv | UVCatEarsN1EtaPoint.lean:41 | Splitting off the coordinate `u`, as a measurable equivalence
@@ -3552,6 +3732,37 @@ R.15a.3.E.h2y20b | DISFact.GE.uvBarPoint_eq_of_loopForm | UVCatEarsN1EtaPoint.le
 R.15a.3.E.h2y20d | DISFact.GE.tendsto_uvBarShell_of_loopForm | UVCatEarsN1EtaPoint.lean:213 | N1c-η for the shell average [GE.E30c] , for any graph, routing and sign of `q`
 R.15a.3.E.h2y20e | DISFact.GE.uvBarInput_zero | UVCatEarsN1EtaPoint.lean:262 | [GE.E30a] at `ε = 0` is the `η → 0⁺` limit of the shell average at `σ = 0`; t...
 R.15a.3.E.h2y20e | DISFact.GE.uvLogCoeff_uvBarInput_zero | UVCatEarsN1EtaPoint.lean:269 | The coefficient `A₀` from an expansion of the shell limits
+R.15a.3.E.h2y26a | DISFact.GE.phMode | UVCatEarsN1EtaPre.lean:27 | Photon mode of the summation index
+R.15a.3.E.h2y26a | DISFact.GE.phMode_spec | UVCatEarsN1EtaPre.lean:32 | 
+R.15a.3.E.h2y26a | DISFact.GE.phWt | UVCatEarsN1EtaPre.lean:37 | Weight of the photon mode at `d = 4` ([GE.E23b] and the metric)
+R.15a.3.E.h2y26a | DISFact.GE.mcdPref | UVCatEarsN1EtaPre.lean:42 | Labelling factor, `1/(4π)` and loop sign of [GE.E26b]
+R.15a.3.E.h2y26a | DISFact.GE.mcdIdx | UVCatEarsN1EtaPre.lean:47 | The summation indices
+R.15a.3.E.h2y26a | DISFact.GE.preIntegrandMCD_eq_sum_two | UVCatEarsN1EtaPre.lean:52 | The several-chain pre-integrand at `d = 4` with two chains , one photon verte...
+R.15a.3.E.h2y26b | DISFact.GE.photonConst | UVCatEarsN1EtaPre.lean:84 | Constant of the chain with only a photon vertex
+R.15a.3.E.h2y26b | DISFact.GE.chainMatMD_photon | UVCatEarsN1EtaPre.lean:89 | The chain `target – photon vertex – target` is a constant matrix
+R.15a.3.E.h2y26c | DISFact.GE.targetFactor_congr_legs | UVCatEarsN1EtaPre.lean:122 | The target factor reads the loop momenta only through its legs
+R.15a.3.E.h2y26c | DISFact.GE.restPlus_congr | UVCatEarsN1EtaPre.lean:131 | The plus component without the loop `u` does not read `m_u`
+R.15a.3.E.h2y26c | DISFact.GE.targetFactor_plusLoops | UVCatEarsN1EtaPre.lean:138 | The target factor does not depend on the vertex loop `u`, if no target leg does
+R.15a.3.E.h2y26d | DISFact.GE.loopX | UVCatEarsN1EtaPre.lean:153 | `x` of the three lines `ln` on the side `S`
+R.15a.3.E.h2y26d | DISFact.GE.loopR | UVCatEarsN1EtaPre.lean:158 | `r` of the three lines, from the plus components `m`
+R.15a.3.E.h2y26d | DISFact.GE.loopE | UVCatEarsN1EtaPre.lean:163 | `E` of the three lines at the transverse momentum `v`
+R.15a.3.E.h2y26d | DISFact.GE.loopC | UVCatEarsN1EtaPre.lean:168 | Numerator coefficients of the entry `(i, j)`, vertex matrix `V`
+R.15a.3.E.h2y26d | DISFact.GE.vertexLoop_eq | UVCatEarsN1EtaPre.lean:177 | [R.15a.3.E.h2y25e] `vertexLoop` in these data
+R.15a.3.E.h2y26d | DISFact.GE.vertexLoop_pair | UVCatEarsN1EtaPre.lean:185 | The loop function does not depend on which end names the gluon line
+R.15a.3.E.h2y26d | DISFact.GE.vertexConst_mul_vertexLoop_pair | UVCatEarsN1EtaPre.lean:209 | The vertex chain does not depend on which end names the gluon line
+R.15a.3.E.h2y26d | DISFact.GE.entryAt | UVCatEarsN1EtaPre.lean:220 | Row and column of the entry of a chain `h₀ … h_k` at the assignment `σ`
+R.15a.3.E.h2y26d | DISFact.GE.loopK | UVCatEarsN1EtaPre.lean:225 | The constant of the summand `i`
+R.15a.3.E.h2y26d | DISFact.GE.blobWeight | UVCatEarsN1EtaPre.lean:232 | The blob weight of the summand `i`, a function of the target-leg plus components
+R.15a.3.E.h2y26e | DISFact.GE.preIntegrandD_loopForm | UVCatEarsN1EtaPre.lean:241 | The loop form of the pre-integrand at `d = 4` , abstract in the graph
+R.15a.3.E.h2y26f | DISFact.CtGraphs.targetFactorEdges_loop_zero | UVCatEarsN1EtaPre.lean:291 | Target legs carry no loop `u`, in the form used by the target factor
+R.15a.3.E.h2y26f | DISFact.CtGraphs.n1LConst | UVCatEarsN1EtaPre.lean:300 | Constant of N1, left vertex
+R.15a.3.E.h2y26f | DISFact.CtGraphs.n1L_chainMatMD_photon | UVCatEarsN1EtaPre.lean:306 | The chain `[2, 6]` of N1, left vertex, is constant on every labelling
+R.15a.3.E.h2y26f | DISFact.CtGraphs.n1L_chainMatMD_vertex | UVCatEarsN1EtaPre.lean:323 | The vertex chain of N1, left vertex, with the gluon line named by `σH 10`
+R.15a.3.E.h2y26f | DISFact.CtGraphs.n1L_preIntegrandD_loopForm | UVCatEarsN1EtaPre.lean:352 | The loop form of the N1 pre-integrand, left vertex , on every labelling and r...
+R.15a.3.E.h2y26f | DISFact.CtGraphs.n1RConst | UVCatEarsN1EtaPre.lean:389 | Constant of N1, right vertex
+R.15a.3.E.h2y26f | DISFact.CtGraphs.n1R_chainMatMD_photon | UVCatEarsN1EtaPre.lean:395 | The chain `[0, 4]` of N1, right vertex, is constant on every labelling
+R.15a.3.E.h2y26f | DISFact.CtGraphs.n1R_chainMatMD_vertex | UVCatEarsN1EtaPre.lean:412 | The vertex chain of N1, right vertex, with the gluon line named by `σH 10`
+R.15a.3.E.h2y26f | DISFact.CtGraphs.n1R_preIntegrandD_loopForm | UVCatEarsN1EtaPre.lean:441 | The loop form of the N1 pre-integrand, right vertex , on every labelling and...
 R.15a.3.E.h2y13aw | DISFact.CtGraphs.TgtPlusOK | UVCatEarsN1TargetMeas.lean:24 | The outer point is off the target's support boundary
 R.15a.3.E.h2y13bg | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_base_ae | UVCatEarsN1TargetMeas.lean:37 | Measurability of the target factor of a base term along a family of loop mome...
 R.15a.3.E.h2y13bh | DISFact.CtGraphs.hardMapMinus_base_of_noCut | UVCatEarsN1TargetMeas.lean:107 | The hard map [GE.E15m6] of a base term without cut loops and `hardPlus` is th...

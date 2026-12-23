@@ -13,6 +13,8 @@ At tree level the external pair fixes the incoming momentum and the cut puts `z 
 The spin and colour averaged Born weights are `e_f²/2` for `F₁` and `e_f²` for `F₂` at
 the endpoint (Q9, Q-G5, B26). The order-two branches use the amputated
 evaluator, including the antiquark branch with the B49 cut rule.
+For `F₂` the value is the partonic `F̂₂(z)/z`, the coefficient of `F₂/x` (old: `F̂₂(z)`; B120 item 1 (A),
+project lead 2026-12-23; the tree term at `z = 1` is the same).
 Higher orders remain TODO. -/
 noncomputable def partonicDISValue (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a : Parton th.nf) (Γ : CutGraph th.nf) (i : StructFn) (Q μ : ℝ) (ε : ℂ) : CoeffFn :=
@@ -97,11 +99,15 @@ noncomputable def partonicDISOrderTwo (th : QCDTheory) (D : DimReg) (ct : Counte
     (fun Γ => PartonicEval.treeResidue ct a ε (value Γ))
 
 /-- **[G.38.E8]** The order-two partonic PDF coefficient, with the residue
-of the order-zero labelled graphs included once. -/
+of the order-zero labelled graphs included once, and the field counterterm `+δ₂` of the operator's
+bare quark fields on the order-zero graphs, as in [H2.d3] `pdfBare`. For a quark in a quark the two
+cancel. Old → new (B120 item 2 (A), project lead 2026-12-23): residue → residue plus
+[H2.d3a] `pdfFieldCt` times the order-zero value. -/
 noncomputable def partonicPDFOrderTwo (th : QCDTheory) (D : DimReg) (ct : CounterTerms th.nf)
     (a b : Parton th.nf) (μ : ℝ) (ε : ℂ) : CoeffFn :=
   let value := fun Γ => partonicPDFValue th D ct a b Γ μ ε
   PartonicEval.sumWithResidue (pdfGraphs th.nf b 2) value (pdfGraphs th.nf b 0)
-    (fun Γ => PartonicEval.treeResidue ct a ε (value Γ))
+    (fun Γ => ⟨(PartonicEval.treeResidue ct a ε (value Γ)).delta + pdfFieldCt ct b ε * (value Γ).delta,
+      0, 0⟩)
 
 end DISFact

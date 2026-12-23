@@ -25,6 +25,14 @@ structure MSbarScheme (th : QCDTheory) (D : DimReg) where
   /-- order-`j` PDF renormalization kernel `Z^{(j)}_{ab}(ε)` -/
   Z : ℕ → Parton th.nf → Parton th.nf → ℂ → CoeffFn
 
+/-- **[H2.d3a] Field counterterm of the PDF operator** for parton `a`, order `a_s`: `δ₂ = ct (ctQuark f 1)`
+for a quark or antiquark, from `ψ₀ = Z₂^{1/2} ψ` in the operator with bare quark fields (B120 item 2 (A),
+project lead 2026-12-23). `0` for the gluon: the analogous `δ₃` is not included (B120, open point). -/
+noncomputable def pdfFieldCt {nf : ℕ} (ct : CounterTerms nf) (a : Parton nf) (ε : ℂ) : ℂ :=
+  match a with
+  | .quark f | .antiquark f => ct (.ctQuark f 1) ε
+  | .gluon => 0
+
 namespace MSbarScheme
 
 variable {th : QCDTheory} {D : DimReg} (ren : MSbarScheme th D)
@@ -38,10 +46,33 @@ noncomputable def disSum (T : TargetSubgraph th.nf) (k : ℕ) (i : StructFn) (x 
 
 /-- **[H2.d3] Bare PDF at `g_s` power `k`:** sum of the regulated values of all PDF cut graphs for
 parton `a` with `gPower = k`, i.e. the coefficient of `(g_s/4π)^k = a_s(μ_r)^{k/2}` (decision
-Q-D6, 2026-12-02) with the QCD vertices renormalized at the renormalization scale `μr`. -/
+Q-D6, 2026-12-02) with the QCD vertices renormalized at the renormalization scale `μr`.
+The operator has bare quark fields, `ψ̄₀ψ₀ = Z₂ ψ̄ψ`, so order two has the term `δ₂(μ_r)` [H2.d3a] times the
+order-zero sum. Then finiteness gives the MS-bar `Z¹` with pole `−P/ε · S_ε` at `μ_f` (Collins (8.11): `Z_jj`
+acts on the bare operator).
+Old → new (B120 item 2 (A), project lead 2026-12-23): graph sum → graph sum, plus this term at `k = 2`;
+`k ≠ 2` is unchanged ([H2.d3b]). -/
 noncomputable def pdfBare (T : TargetSubgraph th.nf) (k : ℕ) (a : Parton th.nf) (μr : ℝ)
     (ε : ℂ) (ξ : ℝ) : ℂ :=
-  ∑ Γ ∈ pdfGraphs th.nf a k, pdfGraphValue th D ren.ct T a Γ ξ μr ε
+  (∑ Γ ∈ pdfGraphs th.nf a k, pdfGraphValue th D ren.ct T a Γ ξ μr ε) +
+    if k = 2 then pdfFieldCt ren.ct a ε *
+      ∑ Γ ∈ pdfGraphs th.nf a 0, pdfGraphValue th D ren.ct T a Γ ξ μr ε
+    else 0
+
+/-- **[H2.d3b]** Away from order two the bare PDF is the graph sum. -/
+theorem pdfBare_of_ne_two (T : TargetSubgraph th.nf) {k : ℕ} (hk : k ≠ 2) (a : Parton th.nf)
+    (μr : ℝ) (ε : ℂ) (ξ : ℝ) :
+    ren.pdfBare T k a μr ε ξ =
+      ∑ Γ ∈ pdfGraphs th.nf a k, pdfGraphValue th D ren.ct T a Γ ξ μr ε := by
+  simp [pdfBare, hk]
+
+/-- **[H2.d3c]** At order two the bare PDF is the graph sum plus the field counterterm of the operator
+times the order-zero bare PDF. -/
+theorem pdfBare_two (T : TargetSubgraph th.nf) (a : Parton th.nf) (μr : ℝ) (ε : ℂ) (ξ : ℝ) :
+    ren.pdfBare T 2 a μr ε ξ =
+      (∑ Γ ∈ pdfGraphs th.nf a 2, pdfGraphValue th D ren.ct T a Γ ξ μr ε) +
+        pdfFieldCt ren.ct a ε * ren.pdfBare T 0 a μr ε ξ := by
+  simp [pdfBare]
 
 /-- **[H2.d5] Leading coefficient of the coupling re-expansion** (Q-H2d5).
 The factor on each power of the coupling is `ρ^{−2ε}`, since the counterterm ratio is
