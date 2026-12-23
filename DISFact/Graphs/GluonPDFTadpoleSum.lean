@@ -137,4 +137,23 @@ theorem preIntegrand_cubic_loop (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
   simp only [preIntegrand, body, zero_mul, Finset.sum_const_zero, mul_zero]
   split <;> rfl
 
+/-- **[G.38]** The base term of a cubic tadpole vanishes after the
+light-front minus integration for every routing and regulator. -/
+theorem termEvalAt_base_cubic_loop (ok : Γ.IsGluonPDF) (u : Fin Γ.g.nV)
+    (hu : Γ.g.kind u = .ggg)
+    (loop : ∃ h, Γ.g.vtx h = u ∧ Γ.g.vtx (Γ.g.pair h) = u)
+    (kin : Kin nf) (R : MomentumRouting Γ) (ℓ : LoopMomenta Γ) (η : ℝ) :
+    termEvalAt (Term.base kin R) ℓ η = 0 := by
+  obtain ⟨h, vh, vp⟩ := loop
+  have oriented : ∃ j, Γ.g.vtx j = u ∧ Γ.g.vtx (Γ.g.pair j) = u ∧ j < Γ.g.pair j := by
+    rcases lt_or_gt_of_ne (ok.wf.no_external h) with lt | gt
+    · exact ⟨Γ.g.pair h, vp, by rw [Γ.g.pair_invol, vh], by rw [Γ.g.pair_invol]; exact lt⟩
+    · exact ⟨h, vh, vp, gt⟩
+  obtain ⟨j, vj, vpj, lt⟩ := oriented
+  have free : j ∉ pairEdges (Term.base kin R).factorTerm := by
+    rw [Term.factorTerm_base]
+    simp [pairEdges, Term.base]
+  have zero := preIntegrand_cubic_loop ok u hu j vj vpj lt (Term.base kin R) free
+  simp only [termEvalAt, zero, mul_zero, LF.minusValue_zero]
+
 end DISFact.GluonPDF

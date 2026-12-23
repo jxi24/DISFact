@@ -3345,6 +3345,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.38 | `DISFact.GluonPDF.sum_oneContactCubic` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.cubic_vertex_line_zero` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.preIntegrand_cubic_loop` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.termEvalAt_base_cubic_loop` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.cubic_spare` | `DISFact/Graphs/GluonPDFThird.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.cubic_contact_target` | `DISFact/Graphs/GluonPDFThird.lean` | theorem | proved |  |
 | G.38 | `DISFact.GluonPDF.same_target_leg` | `DISFact/Graphs/GluonPDFThird.lean` | theorem | proved |  |

@@ -41,7 +41,9 @@ theorem reflected_valid : reflected.IsGluonPDF := by
     rw [cut]
   refine ⟨mixed_valid.wf, mixed_valid.one_target, ?_, mixed_valid.no_current,
     mixed_valid.op_orient, fun h hh => mixed_valid.cut_ok h ((cut h).mp hh),
-    by decide, ?_, ?_⟩
+    by decide, ?_, ?_,
+    CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK, reflected, mixed] at hv⟩
   · exact ⟨2, 1, by decide, rfl, rfl, rfl, rfl, by decide⟩
   · intro v t ht
     rw [ce]

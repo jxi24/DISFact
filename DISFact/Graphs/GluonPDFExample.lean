@@ -24,7 +24,9 @@ theorem doubleContact_slots : ∀ v, doubleContact.g.IsGluonContact v ↔ v = 1 
 the cut condition. The cut gluon is distinct from the Wilson propagator. -/
 theorem doubleContact_valid : doubleContact.IsGluonPDF := by
   refine ⟨⟨by decide, by decide, by decide, ?_, ?_, ?_⟩, ?_, ?_, by decide,
-    by decide, ?_, by decide, ?_, ?_⟩
+    by decide, ?_, by decide, ?_, ?_,
+    CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK, doubleContact] at hv⟩
   · intro v s hs
     by_cases hv : v = 0
     · subst v

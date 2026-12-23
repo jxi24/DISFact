@@ -33,7 +33,9 @@ theorem mixed_slots : ∀ v, mixed.g.IsGluonContact v ↔ v = 1 := by
 line, including the emission via the uncut operator segment. -/
 theorem mixed_valid : mixed.IsGluonPDF := by
   refine ⟨⟨by decide, by decide, by decide, ?_, ?_, ?_⟩, ?_, ?_, by decide,
-    by decide, ?_, by decide, ?_, ?_⟩
+    by decide, ?_, by decide, ?_, ?_,
+    CutGraph.noTargetLegCorrection_of_forall _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK, mixed] at hv⟩
   · intro v s hs
     by_cases hv : v = 1
     · exact Or.inl ((mixed_slots v).mpr hv)

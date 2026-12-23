@@ -88,6 +88,8 @@ structure IsGluonPDF : Prop where
     Relation.ReflTransGen (fun a b => ∃ h, Γ.g.vtx h = a ∧
       Γ.g.vtx (Γ.g.pair h) = b ∧ ¬Γ.IsCutEikonal h) v t
   wilson_paths : ∀ h, Γ.g.field h = .eikonal → Γ.OnWilsonPath .gluon h
+  /-- **[G.21]** Q-TLEG assigns corrections on one target leg to the target amplitude. -/
+  no_target_leg : Γ.NoTargetLegCorrection
 
 variable {Γ}
 
@@ -97,7 +99,7 @@ theorem isPDF_gluon_iff :
   constructor
   · intro h
     refine ⟨⟨?_, h.one_target, h.ops, h.no_current, ?_, h.cut_ok, h.target_side,
-      h.wilson_reach, h.wilson_paths⟩, ?_⟩
+      h.wilson_reach, h.wilson_paths, h.no_target_leg⟩, ?_⟩
     · exact ⟨h.wf.no_external, h.wf.dual, h.wf.no_target_selfloop,
         fun v s hs => Or.inr (h.wf.signature v s hs), h.wf.ct_pos, h.wf.connected⟩
     · simpa [Parton.toField, FieldKind.dual] using h.op_orient
@@ -105,7 +107,7 @@ theorem isPDF_gluon_iff :
       simp [FGraph.gluonContacts, h.wf.no_gluon_contact]
   · rintro ⟨h, hempty⟩
     refine ⟨?_, h.one_target, h.ops, h.no_current, ?_, h.cut_ok, h.target_side,
-      h.wilson_reach, h.wilson_paths⟩
+      h.wilson_reach, h.wilson_paths, h.no_target_leg⟩
     · refine ⟨h.wf.no_external, h.wf.dual, h.wf.no_target_selfloop, ?_,
         h.wf.ct_pos, h.wf.connected⟩
       intro v s hs

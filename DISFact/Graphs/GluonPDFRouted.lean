@@ -172,7 +172,10 @@ theorem realCubic_slots : ∀ v, realCubic.g.IsGluonContact v ↔ v = 1 := by
 /-- **[G.21]** The right operator reaches the target via the cubic vertex. -/
 theorem realCubic_valid : realCubic.IsGluonPDF := by
   refine ⟨⟨by decide, by decide, by decide, ?_, ?_, ?_⟩, ?_, ?_, by decide,
-    by decide, ?_, by decide, ?_, ?_⟩
+    by decide, ?_, by decide, ?_, ?_,
+    CutGraph.noTargetLegCorrection_of_two_lines _ fun v hv => by
+      fin_cases v <;> simp [CutGraph.LegVertexOK, realCubic] at hv
+      exact ⟨7, 8, by decide, rfl, rfl, by simp [CutGraph.LegVertexOK]⟩⟩
   · intro v s hs
     by_cases hv : v = 1
     · exact Or.inl ((realCubic_slots v).mpr hv)
