@@ -84,6 +84,54 @@ theorem list_sum_inv_sub_four_smul {α : Type*} (M : α → Matrix (Fin 4) (Fin 
     rw [List.smul_sum, List.map_map]; rfl
   rw [hW, List.sum_map_add, h1, h0, smul_zero, zero_add]
 
+/-- **[R.15a.3.E.h2y13n]** Summing an indicator over a list of naturals counts the occurrences. -/
+theorem sum_map_ite_eq_count (j : ℕ) : ∀ ℓs : List ℕ,
+    (ℓs.map fun k => if j = k then 1 else 0).sum = ℓs.count j
+  | [] => rfl
+  | k :: ℓs => by
+    rw [List.map_cons, List.sum_cons, sum_map_ite_eq_count j ℓs, List.count_cons]
+    by_cases h : j = k
+    · subst h; simp; omega
+    · simp [h, Ne.symm h]
+
+/-- **[R.15a.3.E.h2y13n]** Distinct labels and `l̸_ε` atoms occupy distinct places of a word:
+`∑_{k ∈ ℓs} #k + #l̸_ε ≤ |w|` for `ℓs` without repetition. -/
+theorem sum_labelCount_add_ltCount_le {V : Type*} (ℓs : List ℕ) (hnd : ℓs.Nodup) :
+    ∀ w : List (Atom V), (ℓs.map fun k => labelCount k w).sum + ltCount w ≤ w.length
+  | [] => by simp [labelCount, ltCount]
+  | a :: w => by
+    have ih := sum_labelCount_add_ltCount_le ℓs hnd w
+    have ha : (ℓs.map fun k => if a.hasLabel k = true then 1 else 0).sum +
+        (if a.isLT = true then 1 else 0) ≤ 1 := by
+      cases a with
+      | vec v => simp [Atom.hasLabel, Atom.isLT]
+      | lT => simp [Atom.hasLabel, Atom.isLT]
+      | idx j =>
+        have h1 := List.nodup_iff_count_le_one.1 hnd j
+        have h2 := sum_map_ite_eq_count j ℓs
+        simp only [Atom.hasLabel, Atom.isLT, beq_iff_eq] at h2 ⊢
+        simp only [Bool.false_eq_true, ↓reduceIte, add_zero]
+        omega
+    have hs : (ℓs.map fun k => labelCount k (a :: w)) = (ℓs.map fun k =>
+        labelCount k w + if a.hasLabel k = true then 1 else 0) :=
+      List.map_congr_left fun k _ => by simp [labelCount, List.countP_cons]
+    rw [hs, List.sum_map_add]
+    simp only [ltCount, List.countP_cons, List.length_cons] at ih ⊢
+    omega
+
+/-- **[R.15a.3.E.h2y13n]** The length condition of [R.15a.3.E.h2y13i] follows from the pairing:
+a word with two `l̸_ε` and the labels `ℓs`, each twice, has length at least `|ℓs| + 1`. -/
+theorem length_of_paired_lt_two {V : Type*} (w : List (Atom V)) (ℓs : List ℕ) (hnd : ℓs.Nodup)
+    (hc : ∀ k, labelCount k w = if k ∈ ℓs then 2 else 0) (h2 : ltCount w = 2) :
+    ℓs.length + 1 ≤ w.length := by
+  have hle := sum_labelCount_add_ltCount_le ℓs hnd w
+  have hl : ℓs.length ≤ (ℓs.map fun k => labelCount k w).sum := by
+    have := List.length_le_sum_of_one_le (ℓs.map fun k => labelCount k w) (fun i hi => by
+      obtain ⟨k, hk, rfl⟩ := List.mem_map.1 hi
+      rw [hc k, if_pos hk]; omega)
+    simpa using this
+  omega
+
 end Chain
 
 open Chain Polynomial in
@@ -213,6 +261,24 @@ theorem chainMatTD_eq_poly_r2 (t : Term Γ) (H : HardSplit Γ) (hx : H.extra = t
     list_sum_eval_smul M (fun s => s.1) _ d W₀ fun s hs' => hdeg s (List.mem_append_left _ hs'),
     list_sum_eval_smul M (fun s => s.1) _ d W₂ fun s hs' => hdeg s (List.mem_append_right _ hs')]
   rfl
+
+/-- **[R.15a.3.E.h2y13n]** [R.15a.3.E.h2y13m] with the pairing alone (the length condition by
+[R.15a.3.E.h2y13n]): the remaining input of step (ii) is that every nonzero chain term with two
+`l̸_ε` carries labels occurring exactly twice. -/
+theorem chainMatTD_eq_poly_r2_of_paired (t : Term Γ) (H : HardSplit Γ) (hx : H.extra = true)
+    (η : ℝ) (pm : PhotonMode) (hs : List (Fin Γ.g.nH)) (μT : Fin Γ.g.nH → Fin 4)
+    (hlab : ∀ s ∈ ((innerGluonReps (Γ := Γ)).map fun h =>
+      (gluonTermsD t H η h).map fun x => (h, x)).sections.flatMap fun ch =>
+        chainLineD t H η pm hs (ch ++ (tgtGluonReps (Γ := Γ)).map (tgtGluonEntry μT)),
+      s.1 ≠ 0 → ltCount s.2 = 2 → ∃ ℓs : List ℕ, ℓs.Nodup ∧
+        ∀ k, labelCount k s.2 = if k ∈ ℓs then 2 else 0) :
+    ∃ A : Bool → ℕ → Matrix (Fin 4) (Fin 4) ℂ, ∀ d : ℂ, d ≠ 4 →
+      chainMatTD t H η d pm hs μT =
+        ∑ k ∈ Finset.range (18 * hs.length + 1), d ^ k • A false k +
+          (H.lsq : ℂ) • ∑ k ∈ Finset.range (18 * hs.length + 1), d ^ k • A true k :=
+  chainMatTD_eq_poly_r2 t H hx η pm hs μT fun s hs' h0 h2 => by
+    obtain ⟨ℓs, hnd, hc⟩ := hlab s hs' h0 h2
+    exact ⟨ℓs, hnd, hc, length_of_paired_lt_two s.2 ℓs hnd hc h2⟩
 
 end GE
 
