@@ -1455,12 +1455,11 @@ theorem sum_born_pdfBare_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Vali
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [MSbarScheme.pdfBare, hε p]
 
-/-- **[P4.h8.s3] (TODO) Family matching at order one.** For each flavour and fermion
+/-- **[P4.h8.s3] Family matching at order one.** For each flavour and fermion
 orientation, the cut-adjacent region terms, summed over both emission sides, equal the weight
-times the Born coefficient times the one-emission Wilson graphs. Remaining work: labelling
-orbits [P4.h8.h4]/[P4.h8.h5], region [P4.h8.h6], colour [P4.h8.h9]/[P4.h8.h10], cut weights
-[P4.h8.h11]/[P4.h8.h12], contraction [P4.h8.h13]/[P4.h8.h14], and the regulator limits: DIS
-side by the rescaling [P4.h8.h15], Wilson side by [P4.h8.w17] with [P4.h8.w12]. -/
+times the Born coefficient times the one-emission Wilson graphs. The class sums are the number of
+labellings times the representatives ([P4.h8.r1], [P4.h8.r2], [P4.h8.m13], [P4.h8.m14]). Rests on the
+Ward step of the representatives at a fixed emission side, [P4.h8.m15] (TODO). -/
 theorem sum_regionTermValue_adjacent_eq_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (f : Fin th.nf) (anti : Bool) :
