@@ -1991,6 +1991,25 @@ R.15a.3.E.h2k2f | DISFact.GE.splitPieceR0 | UVCatEarsSplitR0.lean:326 | Pieces o
 R.15a.3.E.h2k2g | DISFact.GE.preIntegrandD_eq_split_r0 | UVCatEarsSplitR0.lean:348 | The `r = 0` pre-integrand of a single-chain term is a finite `ε`-split
 R.15a.3.E.h2k2h | DISFact.limUnder_sum_mul_of_tendsto | UVCatEarsSplitR0.lean:388 | A limit of a finite combination (used for the `i0 → 0⁺` limit of [GE.E30a], t...
 R.15a.3.E.h2k2h | DISFact.uvLogCoeff_eq_sum_of_tendsto | UVCatEarsSplitR0.lean:395 | The `t⁻¹` coefficient [G.35s.d6] of a finite combination
+R.15a.3.E.h2y13a | DISFact.Chain.cdrTermEps_eq_map_five | UVCatEarsSplitR2.lean:30 | Extra-dimension CDR [N.E1] at `d` is CDR at `d = 5` with the `l_ε²` part resc...
+R.15a.3.E.h2y13a | DISFact.Chain.mapM_cdrTermEps_eq_map_five | UVCatEarsSplitR2.lean:43 | The same for a list of terms (`List.mapM`)
+R.15a.3.E.h2y13b | DISFact.Chain.uncrossSplitEps_eq_of_five | UVCatEarsSplitR2.lean:57 | Output of the `r = 2` pipeline [N.E2] in terms of `d = 5`
+R.15a.3.E.h2y13c | DISFact.Chain.cdrTermEps_length | UVCatEarsSplitR2.lean:87 | Extra-dimension CDR [N.E1] keeps the length of every term
+R.15a.3.E.h2y13c | DISFact.Chain.mem_of_mapM_some | UVCatEarsSplitR2.lean:111 | Every part of a successful `List.mapM` comes from a term
+R.15a.3.E.h2y13d | DISFact.GE.flatMatD_eq_sep_r2 | UVCatEarsSplitR2.lean:138 | The `r = 2` flat-line reduction is separable in `d`
+R.15a.3.E.h2y13e | DISFact.GE.chainMatTD_eq_sep_r2 | UVCatEarsSplitR2.lean:208 | The `r = 2` chain matrix [GE.E24l] is separable in `d`
+R.15a.3.E.h2y13e | DISFact.GE.chainCoeffR2 | UVCatEarsSplitR2.lean:235 | Coefficient matrices of [R.15a.3.E.h2y13e] (a choice)
+R.15a.3.E.h2y13e | DISFact.GE.chainMatTD_eq_chainCoeffR2 | UVCatEarsSplitR2.lean:241 | The defining property of `chainCoeffR2`
+R.15a.3.E.h2y13f | DISFact.GE.splitCoeffR2 | UVCatEarsSplitR2.lean:252 | Coefficients of the `r = 2` `ε`-split , index `j = (b, p, k)`
+R.15a.3.E.h2y13f | DISFact.GE.splitPieceR2 | UVCatEarsSplitR2.lean:257 | Pieces of the `r = 2` `ε`-split of [GE.E26]
+R.15a.3.E.h2y13g | DISFact.GE.preIntegrandD_eq_split_r2 | UVCatEarsSplitR2.lean:279 | The `r = 2` pre-integrand of a single-chain term is a finite `ε`-split
+R.15a.3.E.h2y13h | DISFact.GE.differentiableAt_splitCoeffR2_false | UVCatEarsSplitR2.lean:312 | The degree-`0` coefficients of the `r = 2` split are complex differentiable a...
+R.15a.3.E.h2y13h | DISFact.GE.mul_splitCoeffR2_true | UVCatEarsSplitR2.lean:321 | The `l_ε²` coefficients of the `r = 2` split times `ε`
+R.15a.3.E.h2y13i | DISFact.Chain.le_foldr_max | UVCatEarsSplitR2Four.lean:22 | Every element of a list of naturals is at most its `foldr max 0`
+R.15a.3.E.h2y13i | DISFact.Chain.labelCount_freshLabel | UVCatEarsSplitR2Four.lean:30 | The fresh label of [N.E1] does not occur in the word
+R.15a.3.E.h2y13i | DISFact.Chain.semF_add | UVCatEarsSplitR2Four.lean:42 | [N.U9] is additive in the integrand
+R.15a.3.E.h2y13i | DISFact.Chain.semF_eq_zero | UVCatEarsSplitR2Four.lean:49 | [N.U9] of a vanishing integrand is `0`
+R.15a.3.E.h2y13i | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four | UVCatEarsSplitR2Four.lean:58 | The `l_ε²` part of [N.E1] vanishes at `d = 4` (word level)
 R.15a.3.E.h2x5 | DISFact.CtGraphs.uvSubsOf_catEarsFG | UVCatEarsTreeBridge.lean:21 | No UV subgraph in the two-flavour cat's ears
 R.15a.3.E.h2x6 | DISFact.CtGraphs.preIntegrandD_four_catEarsFG | UVCatEarsTreeBridge.lean:39 | `hb` for the two-flavour cat's-ears tree cuts ([R.15c.1.h265])
 R.15a.3.E.h2x7 | DISFact.CtGraphs.disIntegrand_catEarsFG_eq | UVCatEarsTreeBridge.lean:69 | The tree cut integrand in the dim-reg form
