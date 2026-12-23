@@ -291,12 +291,20 @@ theorem termEvalDBare_radial_eq_zero (t : Term Γ)
     split
     · simp only [hA, MeasureTheory.integral_zero]
       exact tendsto_const_nhds.limUnder_eq
-    · have hv : ∀ j c b η, hardValue radialDimReg t j c b η ε = 0 := by
-        intro j c b η
+    · have hB : ∀ hard dir lsq ℓ η ε, termEvalDBlobAt t hard dir lsq ℓ η ε = 0 := by
+        intro hard dir lsq ℓ η ε
+        simp only [termEvalDBlobAt, h0, mul_zero, LF.minusValue_zero]
+      have hv : ∀ j c b η ε, hardValueOne radialDimReg t j c b η ε = 0 := by
+        intro j c b η ε
+        unfold hardValueOne
+        split
+        · simp only [hA, hI]
+        split
+        · simp only [hB, hI, MeasureTheory.integral_zero]
         simp only [hardValue, hardPlusIntegrand, hardIntegrand, hA, hI, DR.endpointDR,
           DR.endpointRegAny_zero_fun, List.map_const', List.sum_replicate, smul_zero]
       simp only [hv, MeasureTheory.integral_zero]
-      exact tendsto_const_nhds.limUnder_eq
+      exact DR.limCont_zero ε
     · rfl
 
 /-- **[R.15c.1.h61] The `d`-dimensional pre-integrand of a bubble is `0`:** in a DIS cut graph with
