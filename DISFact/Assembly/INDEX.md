@@ -647,7 +647,7 @@ P4.h8.s1.z15 | DISFact.targetOnlyDISGraph_not_mem | OrderOneTargetOnlyScope.lean
 P4.h8.s1.z17 | DISFact.targetOnlyDISGraph_region | OrderOneTargetOnlyScope.lean:58 | Every region of [P4.h8.d3] has the collinear set `{target, qqg vertex}`
 P4.h8.s2.z35 | DISFact.targetOnlyPDFGraph_isTargetOnly | OrderOneTargetOnlyScope.lean:91 | The graph [P4.h8.d4] is a target-only insertion [P4.h8.s1.z1]
 P4.h8.s2.z34 | DISFact.targetOnlyPDFGraph_not_mem | OrderOneTargetOnlyScope.lean:97 | The graph [P4.h8.d4] is not a PDF graph
-P4.h8.s2.z36 | DISFact.targetOnlyPDFGraph_pdfChain | OrderOneTargetOnlyScope.lean:107 | The PDF chain [GE.E32] covers [P4.h8.d4]
+P4.h8.s2.z36 | DISFact.targetOnlyPDFGraph_pdfChain | OrderOneTargetOnlyScope.lean:108 | The target's gluon in [P4.h8.d4] ends on the quark chain, so the target does...
 P4.h8.d1 | DISFact.orderOneAdjacentGraph | OrderOneWard.lean:16 | The DIS representative with the longitudinal insertion between the two currents
 P4.h8.d2 | DISFact.orderOneWilsonGraph | OrderOneWard.lean:34 | The associated PDF representative with a single Wilson emission
 P4.h8.h4 | DISFact.card_orderOneAdjacentLabellings | OrderOneWard.lean:52 | Each cut-adjacent DIS representative has the full labelling orbit, for either...
@@ -1083,6 +1083,31 @@ R.15a.3.p2j.h161 | DISFact.CtGraphs.propMom_four_ctQuarkRight | PartnerIdentityV
 R.15a.3.p2j.h162 | DISFact.CtGraphs.qCoeff_four_ctQuarkRight | PartnerIdentityValues.lean:284 | `q` avoids the target legs of the right `ctQuark` handbag (Q-I6, [GE.7u])
 R.15a.3.p2j.h163 | DISFact.CtGraphs.preIntegrandD_ctQuarkRight_target | PartnerIdentityValues.lean:295 | The pre-integrand [GE.E26] of the `A = {target}` term of the right `ctQuark`...
 R.15a.3.p2j.h164 | DISFact.CtGraphs.evalD_target_ctQuarkRight | PartnerIdentityValues.lean:335 | The `A = {target}` term of the right `ctQuark` handbag vanishes
+GE.E32l | DISFact.eikChain_stop | PdfTwoEmission.lean:23 | The outward walk [GE.E9d] ends at a cut segment
+GE.E32l | DISFact.eikChain_step | PdfTwoEmission.lean:29 | One outward step of the walk [GE.E9d] through an emission
+GE.E32l | DISFact.eikNear_of_mem | PdfTwoEmission.lean:34 | The half-edges on the walk from an operator are near ends [GE.E9a]
+GE.E32l | DISFact.eikOuterGluons_one | PdfTwoEmission.lean:40 | One emission
+GE.E32l | DISFact.eikOuterGluons_two | PdfTwoEmission.lean:54 | Two emissions on one side
+GE.E32g | DISFact.twoEmissionLeft | PdfTwoEmission.lean:82 | Two target gluons on the left part of the Wilson line
+GE.E32g | DISFact.twoEmissionBoth | PdfTwoEmission.lean:96 | One target gluon on each side of the cut
+GE.E32k | DISFact.twoEmissionLeft_wilson_paths | PdfTwoEmission.lean:109 | Every eikonal half-edge of [GE.E32g] `twoEmissionLeft` lies on an operator-to...
+GE.E32k | DISFact.twoEmissionLeft_isPDF | PdfTwoEmission.lean:130 | The graph [GE.E32g] `twoEmissionLeft` is a quark PDF cut graph
+GE.E32k | DISFact.twoEmissionLeft_mem_pdfGraphs | PdfTwoEmission.lean:175 | The graph [GE.E32g] `twoEmissionLeft` is an order-two PDF graph
+GE.E32k | DISFact.twoEmissionBoth_wilson_paths | PdfTwoEmission.lean:180 | Every eikonal half-edge of [GE.E32g] `twoEmissionBoth` lies on an operator-to...
+GE.E32k | DISFact.twoEmissionBoth_isPDF | PdfTwoEmission.lean:202 | The graph [GE.E32g] `twoEmissionBoth` is a quark PDF cut graph
+GE.E32k | DISFact.twoEmissionBoth_mem_pdfGraphs | PdfTwoEmission.lean:247 | The graph [GE.E32g] `twoEmissionBoth` is an order-two PDF graph
+GE.E32g | DISFact.twoEmissionLeft_target | PdfTwoEmission.lean:252 | The target of [GE.E32g] has the shape [GE.E32] `pdfGluonLegTarget`
+GE.E32g | DISFact.twoEmissionBoth_target | PdfTwoEmission.lean:257 | The target of [GE.E32g] has the shape [GE.E32] `pdfGluonLegTarget`
+GE.E32h | DISFact.twoEmissionLeft_pdfChain | PdfTwoEmission.lean:262 | The two-emission graph (same side) is in the scope of the PDF chain [GE.E32]
+GE.E32h | DISFact.twoEmissionBoth_pdfChain | PdfTwoEmission.lean:271 | The graph with one emission on each side is in the scope of the PDF chain [GE...
+GE.E32i | DISFact.twoEmissionLeft_emissions | PdfTwoEmission.lean:280 | Emissions seen by the uncut segments of [GE.E32g], same side
+GE.E32i | DISFact.twoEmissionBoth_emissions | PdfTwoEmission.lean:294 | Emissions seen by the uncut segments of [GE.E32g], opposite sides
+GE.E32i | DISFact.eikLinesD_twoEmissionLeft | PdfTwoEmission.lean:310 | Eikonal factor, two emissions on the left (Collins (7.51), Q7)
+GE.E32i | DISFact.eikLinesD_twoEmissionBoth | PdfTwoEmission.lean:331 | Eikonal factor, one emission on each side
+GE.E32j | DISFact.orderOneWilson_outerGluons_left | PdfTwoEmission.lean:351 | The uncut Wilson segment of [P4.h8.d2], emission on the left, sees the one gluon
+GE.E32j | DISFact.orderOneWilson_outerGluons_right | PdfTwoEmission.lean:370 | The uncut Wilson segment of [P4.h8.d2], emission on the right, sees the one g...
+GE.E32j | DISFact.eikPropagatorPlus_orderOneWilson | PdfTwoEmission.lean:389 | One emission
+GE.E32j | DISFact.orderOnePdf_target_gluon_eikonalG | PdfTwoEmission.lean:412 | On order-one quark or antiquark PDF graphs without `ggg` and ghost vertices (...
 R.15a.3.p2.v59q | DISFact.GE.OneGluonLine | RelabelChainMat.lean:19 | One gluon line, with representative `r`, and it is not at the target
 R.15a.3.p2.v59q | DISFact.GE.mem_innerGluonReps_iff | RelabelChainMat.lean:26 | Membership in the inner gluon representatives [GE.E24k]
 R.15a.3.p2.v59q | DISFact.GE.mem_tgtGluonReps_iff | RelabelChainMat.lean:34 | Membership in the target gluon representatives [GE.E24j]
