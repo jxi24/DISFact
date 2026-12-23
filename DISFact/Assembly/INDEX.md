@@ -4184,6 +4184,21 @@ R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_false | UVSkeletonQ.lean:40 | `ver
 R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_true | UVSkeletonQ.lean:43 | `vertexRightQ true f` is [R.15a.3.p3.h4z3] `antiVertexRight f`
 R.15a.3.p3.q2 | DISFact.CtGraphs.routingOfFieldMap | UVSkeletonQ.lean:48 | Routing transport along a field map (generalises [R.15a.3.p2m.h8])
 R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexLeftQ_targetVertex | UVSkeletonQ.lean:63 | Inflow loops of target plus vertex on `vertexLeftQ a f` (both flavours)
+R.15a.3.p2.v170 | DISFact.vtxTerms | UVVertexInput.lean:23 | The four terms of the remainder for two nested regions `A₁ ⊇ A₀`
+R.15a.3.p2.v170a | DISFact.vtxCoeff | UVVertexInput.lean:31 | The coefficients of the four `l⁻` integrals in units of `c · tree`
+R.15a.3.p2.v171 | DISFact.LoopInput | UVVertexInput.lean:40 | The loop input of a vertex graph
+R.15a.3.p2.v172 | DISFact.LoopInput.value | UVVertexInput.lean:51 | The UV value from the loop input
+R.15a.3.p2.v173 | DISFact.termUVValueD_of_entry | UVVertexInput.lean:77 | The UV value [R.15a.d1b] of a term with one [GE.19a] entry on an ordinary gra...
+R.15a.3.p2.v174 | DISFact.remainderUVValueDAt_eq_four | UVVertexInput.lean:90 | The UV value of a graph with two nested regions , started from any routing wi...
+R.15a.3.p2.v175 | DISFact.ae_outer | UVVertexInput.lean:115 | A property of almost every momentum of the outer loop `o` holds for almost ev...
+R.15a.3.p2.v175a | DISFact.withHard_eq_update | UVVertexInput.lean:120 | The loop momenta of [GE.E29c] as an update at the UV loop
+R.15a.3.p2.v176 | DISFact.vertexLeft_loopInput | UVVertexInput.lean:129 | The loop input on `vertexLeft` (quark, Left), for every routing with the shel...
+R.15a.3.p2.v177 | DISFact.CtGraphs.LabelRoute | UVVertexSide.lean:19 | A routing of `Γ` that comes from the routing [GE.7] of some labelling of `Γ`
+R.15a.3.p2.v178 | DISFact.CtGraphs.GraphInput | UVVertexSide.lean:25 | The per-graph input of V11 , the same for the four vertex graphs
+R.15a.3.p2.v179 | DISFact.CtGraphs.GraphInput.labellings | UVVertexSide.lean:33 | The UV value of every labelling from the input
+R.15a.3.p2.v180 | DISFact.CtGraphs.vertexQ_qSource | UVVertexSide.lean:57 | The `q` sources of a vertex graph cancel
+R.15a.3.p2.v180 | DISFact.CtGraphs.vertexQ_gPower | UVVertexSide.lean:64 | The order of a vertex graph is two
+R.15a.3.p2.v181 | DISFact.CtGraphs.vertexLeftQ_labellings_value | UVVertexSide.lean:69 | [R.15a.3.p2.v179] on the Left graphs
 R.15a.3.p2.v1 | DISFact.struckClass_relabel | VertexClass.lean:16 | `StruckClass` is invariant under relabelling [GE.E33ab]
 R.15a.3.p2.v2 | DISFact.struckClass_of_mem_labellings | VertexClass.lean:29 | `StruckClass` holds on a labelling class iff it holds on the representative
 R.15a.3.p2.v3 | DISFact.vertex_not_struckClass | VertexClass.lean:37 | The four vertex skeletons are not in the struck-line class
