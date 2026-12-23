@@ -62,15 +62,7 @@ theorem ae_dot_lineMom_ne_zero {n : ℕ} {J : Type*} [Fintype J] [DecidableEq J]
   field_simp
   linarith
 
-/-- **[R.15a.3.E.h2w40] Hard map without cut lines**: if the graph has no cut line and the term no
-`hardPlus`, the full loop momenta at `(ℓ, m)` are `(ℓ⁺, m, ℓ_T)`. -/
-theorem hardMap_fst_of_nil {Γ : CutGraph nf} (t : Term Γ) (hc : cutReps (Γ := Γ) = [])
-    (ht : t.hardPlus = none) (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ) :
-    (hardMap t 0 0 ℓ m).1 = fun j => ⟨(ℓ j).1, m ⟨j, by simp [cutLoop, solveLoops, hc]⟩, (ℓ j).2⟩ := by
-  have hcl : ∀ j, cutLoop t j = false := fun j => by simp [cutLoop, solveLoops, hc]
-  rw [hardMap_of_none t ht]
-  funext j
-  simp [assembleD, hcl]
+-- [R.15a.3.E.h2w40] `hardMap_fst_of_nil` moved to `UVCatEarsCtFGSplitF2`.
 
 /-- **[R.15a.3.E.h2w41] `hsm` and `hnull` without cut lines**: on a graph without cut lines, for a
 term without `hardPlus`, `p²` of a line with loop coefficients `c` (`c j₀ ≠ 0`) and constant part

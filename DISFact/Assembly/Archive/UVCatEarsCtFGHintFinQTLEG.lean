@@ -23,25 +23,7 @@ namespace DISFact.CtGraphs
 
 variable {nf : ℕ}
 
-/-- **[R.15a.3.E.h2w79]** For `0 < x < 1`: `q⁺ ≠ 0` and the total left plus momentum `−q⁺ = x_N P⁺`
-is not `P⁺` (`x_N ≤ x`). -/
-theorem kin_q_plus_ne (k : Kin nf) (hx0 : 0 < k.x) (hx1 : k.x < 1) :
-    k.q.plus ≠ 0 ∧ -k.q.plus ≠ k.T.Pplus := by
-  have hP := k.T.Pplus_pos
-  set M : ℝ := if k.leadingPower then 0 else k.T.m with hM
-  have hs : 1 ≤ Real.sqrt (1 + 4 * k.x ^ 2 * M ^ 2 / k.Q ^ 2) := by
-    have h0 : 0 ≤ 4 * k.x ^ 2 * M ^ 2 / k.Q ^ 2 := by positivity
-    have h := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ 1 + 4 * k.x ^ 2 * M ^ 2 / k.Q ^ 2 by linarith)
-    simpa using h
-  have hxN0 : 0 < xNachtmann M k.x k.Q := by unfold xNachtmann; positivity
-  have hxN1 : xNachtmann M k.x k.Q < 1 := by
-    unfold xNachtmann
-    rw [div_lt_one (by positivity)]
-    linarith
-  have hq : k.q.plus = -(xNachtmann M k.x k.Q * k.T.Pplus) := rfl
-  rw [hq]
-  refine ⟨by nlinarith, fun h => ?_⟩
-  nlinarith
+-- [R.15a.3.E.h2w79] `kin_q_plus_ne` moved to `UVCatEarsCtFGSplitF2`.
 
 /-- **[R.15a.3.E.h2w78]** Leg structure of every routing of `catEarsCtQuarkLeftFG`: target legs `0, 1` on one
 chain, `2, 3` on the other, every line `±c₀` or `±c₂` (conservation, `pair`). -/
