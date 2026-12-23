@@ -991,25 +991,34 @@ theorem remainderUVValueD_eq_zero_of_lowOrder (D : DimReg) (ct : CounterTerms th
 /-- **[R.15a.3.p2] (TODO) Each vertex `uvSub` cancels its `ctCurrent` graph in the limit**
 (B95 (A) and Q-TLEG, project lead 2026-12-22): for the hypotheses of [R.15a] and all large
 `Q`, the UV values [R.15a.d1] of the `Keep` graphs [R.15a.3.keep] with `gPower = k` outside the
-struck-line class [R.15a.3.struck] sum to a function that tends to `0`. At `k = 2` these are the
+struck-line class [R.15a.3.struck] sum to a function that tends to a power-suppressed limit `L Q`,
+`L = O((m/Q)^p log^N(Q/m))`. At `k = 2` these are the
 `ctCurrent` handbags, value `δ₁ (Born − T₀ Born)`, and the vertex graphs, whose `uvSub` has the
 value `−δ₁ (Born − T₀ Born) + o(1)` ([G.35s.5a]); the other graphs of the class have neither. The
 regrouping of the counterterm graphs is [R.15a.3.p2h], [R.15a.3.p2i], [R.15a.3.p2f.h29]. Paper
 check: `NOTES/design-target-legs.md` §3.
 Old → new: `∑ = 0` near `ε = 0` over the counterterm graphs alone, by the pairs
 `ctCurrent`/`ctQuark` on a target leg → this limit. The `ctQuark` graphs on target legs are no longer
-DIS graphs ([R.15a.3.c18]), so the old statement is false (`2δ₁ (Born − T₀ Born)` is left). -/
-theorem tendsto_sum_vertexClass_remainderUVValueD (ren : MSbarScheme th radialDimReg)
+DIS graphs ([R.15a.3.c18]), so the old statement is false (`2δ₁ (Born − T₀ Born)` is left).
+Old → new (project lead, 2026-12-23; B62, B100 case 3): limit `0` → power-suppressed `L Q`, and new
+hypothesis `ξ = 1` (`th.gaugeParam = 1`), as in [R.15a.3.E]. The poles cancel, but the `ε`-slope of the
+photon projector [GE.E23b] in the `ctCurrent` graphs leaves a finite rest of relative size `O(m²/Q²)`
+that the subtraction side does not have; for `ξ ≠ 1` a pole is left too. Both are paper arguments. A
+treatment of the power-suppressed terms themselves is a later extension (project lead). -/
+theorem tendsto_sum_vertexClass_remainderUVValueD (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ ((disGraphs th.nf k).filter (fun Γ => Keep Γ)).filter
           (fun Γ => ¬ StruckClass Γ),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
   rcases Nat.lt_or_ge k 2 with hk2 | hk2
-  · refine Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_
+  · refine ⟨fun _ => 0, ⟨1, one_pos, 0, isBigO_zero _ _⟩,
+      Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_⟩
     refine (Finset.sum_eq_zero fun Γ hΓ => ?_).symm
     rw [remainderUVValueD_eq_zero_of_lowOrder radialDimReg ren.ct T (by omega)
       (Finset.mem_filter.mp (Finset.mem_filter.mp hΓ).1).1 i x Q μr]
@@ -1056,20 +1065,27 @@ the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-
 [G.35s.5a] at the real and on-shell kinematics, (c2.iii) `T_H`-invariance of `s_c`.
 Restricted to the `Keep` graphs [R.15a.3.keep] by B67 (Codex proposal approved by the project
 lead 2026-12-14; old statement: the sum over all DIS cut graphs at `gPower = k`); the other graphs
-are [R.15a.3.E]. -/
-theorem tendsto_sum_remainderUVValueD (ren : MSbarScheme th radialDimReg)
+are [R.15a.3.E].
+Old → new (project lead, 2026-12-23): limit `0` → the power-suppressed limit `L Q` of [R.15a.3.p2],
+and `ξ = 1`. -/
+theorem tendsto_sum_remainderUVValueD (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => Keep Γ),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
+  obtain ⟨L, hL, hE⟩ :=
+    tendsto_sum_vertexClass_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
+  refine ⟨L, hL, ?_⟩
   filter_upwards [tendsto_sum_struckClass_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr,
-    tendsto_sum_vertexClass_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr]
+    hE]
     with Q h2 h3
   have := h2.add h3
-  rw [add_zero] at this
+  rw [zero_add] at this
   refine this.congr fun ε => ?_
   exact Finset.sum_filter_add_sum_filter_not _ _ _
 
@@ -1195,24 +1211,28 @@ its parent's.
 
 B67 (Codex proposal approved by the project lead 2026-12-14, "Full-sum bridge"): the summed
 source carries `− E ε`, `E` the UV values of the graphs failing [R.15a.3.keep] ([R.15a.3.E]); old
-statement: the source without `− E ε`. -/
-theorem tendsto_sum_regionRemainderValue (ren : MSbarScheme th radialDimReg)
+statement: the source without `− E ε`.
+Old → new (project lead, 2026-12-23): the limit has the extra power-suppressed term `L Q` of
+[R.15a.3], and `ξ = 1`. -/
+theorem tendsto_sum_regionRemainderValue (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ disGraphs th.nf k, regionRemainderValue ren T Γ i x Q μr ε -
           ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
             remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε)
         (𝓝[≠] 0)
-        (𝓝 (∑ G ∈ forwardGraphs th.nf k,
+        (𝓝 ((∑ G ∈ forwardGraphs th.nf k,
           ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
-            ∂fwdMeasure G)) := by
-  filter_upwards [tendsto_sum_remainderValueDExt hPC hk i x hμr,
-    tendsto_sum_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr] with Q h1 h2
+            ∂fwdMeasure G) + L Q)) := by
+  obtain ⟨L, hL, hE⟩ := tendsto_sum_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
+  refine ⟨L, hL, ?_⟩
+  filter_upwards [tendsto_sum_remainderValueDExt hPC hk i x hμr, hE] with Q h1 h2
   have := h1.add h2
-  rw [add_zero] at this
   refine this.congr fun ε => ?_
   rw [eq_sub_iff_add_eq, add_assoc, Finset.sum_filter_add_sum_filter_not,
     ← Finset.sum_add_distrib]
@@ -1257,27 +1277,35 @@ B67 (Codex proposal approved by the project lead 2026-12-14, "Full-sum bridge"):
 source carries `+ E ε`, `E` the UV values of the graphs failing [R.15a.3.keep] ([R.15a.3.E]); old
 statement: the source without `+ E ε`.
 
+Old → new (project lead, 2026-12-23): the limit has the extra power-suppressed term `− L Q` of
+[R.15a], and `ξ = 1`; [P5.1a] adds it to the bound of [P3].
+
 **All-orders:** one-loop split with a 4-d remainder (#48); restate without `k ≤ 2` once H4/H5 do
 (#53). -/
-theorem F_eq_remainder_add_regionTerms (ren : MSbarScheme th radialDimReg)
+theorem F_eq_remainder_add_regionTerms (hξ : th.gaugeParam = 1)
+    (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr μf : ℝ} (hμr : 0 < μr) (hμf : 0 < μf) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => (∑ Γ ∈ disGraphs th.nf k, ∑ R : Region Γ,
           regionTermValue ren T Γ i x Q μr μf R ε) +
           ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => ¬ Keep Γ),
             remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0)
         (𝓝 (F ren T k i x Q μr -
-          ∑ G ∈ forwardGraphs th.nf k,
+          (∑ G ∈ forwardGraphs th.nf k,
             ∫ ℓ, sumCuts k G (fun Γ => regionRemainder th ren.ct T Γ i x Q μr) ℓ
-              ∂fwdMeasure G)) := by
-  filter_upwards [tendsto_sum_regionRemainderValue ren hren T hT hfin hLR hPC hk i x hμr,
+              ∂fwdMeasure G) - L Q)) := by
+  obtain ⟨L, hL, hE⟩ := tendsto_sum_regionRemainderValue hξ ren hren T hT hfin hLR hPC hk i x hμr
+  refine ⟨L, hL, ?_⟩
+  filter_upwards [hE,
     eventually_gt_atTop (0 : ℝ)] with Q hrem hQ
   obtain ⟨L, hL⟩ := hfin.dis_finite k hk i x Q μr x.2.1 x.2.2 hQ hμr
   have hF : Tendsto (ren.disSum T k i x Q μr) (𝓝[≠] 0) (𝓝 (F ren T k i x Q μr)) :=
     tendsto_nhds_limUnder ⟨L, hL⟩
+  rw [sub_sub]
   refine (hF.sub hrem).congr fun ε => ?_
   rw [← sum_regionTermValue_add_remainderValue ren T hk i x Q μr μf ε]
   ring
@@ -1629,9 +1657,12 @@ theorem oneLoop_bound_of_R15_P4_P3 (hξ : th.gaugeParam = 1)
   obtain ⟨p, hp, N, hO⟩ := remainder_bound ren T hLR hPC hk i x hμr
   obtain ⟨L, ⟨p', hp', N', hL⟩, hE⟩ :=
     tendsto_sum_notKeep_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
-  obtain ⟨q, hq, M, hO'⟩ := isBigO_add_powerScale T.m_pos hp hp' hO hL
+  obtain ⟨L₂, ⟨p₂, hp₂, N₂, hL₂⟩, hF⟩ :=
+    F_eq_remainder_add_regionTerms hξ ren hren T hT hfin hLR hPC hk i x hμr hμf
+  obtain ⟨q₁, hq₁, M₁, hO₁⟩ := isBigO_add_powerScale T.m_pos hp hp' hO hL
+  obtain ⟨q, hq, M, hO'⟩ := isBigO_add_powerScale T.m_pos hq₁ hp₂ hO₁ hL₂
   refine ⟨q, hq, M, hO'.congr' ?_ (Eventually.of_forall fun Q => rfl)⟩
-  filter_upwards [F_eq_remainder_add_regionTerms ren hren T hT hfin hLR hPC hk i x hμr hμf,
+  filter_upwards [hF,
     tendsto_sum_regionTermValue ren hren T hT hfin hk i x hμr hμf, hE] with Q h1 h2 h3
   have h1' := h1.sub h3
   simp only [add_sub_cancel_right] at h1'
