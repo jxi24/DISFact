@@ -258,11 +258,14 @@ import DISFact.Assembly.RouteGluonChord
 import DISFact.Assembly.UVCancelVertexFrame
 import DISFact.Assembly.UVCancelVertexFrameFour
 import DISFact.Assembly.LinePoles
+import DISFact.Assembly.LinePolesShell
 import DISFact.Assembly.UVCrossedFlat
 import DISFact.Assembly.UVCancelVertexLeftFourPre
 import DISFact.Assembly.UVCancelVertexFrameLine
 import DISFact.Assembly.UVCancelVertexLeftFourVal
 import DISFact.Assembly.UVCancelVertexLeftFourReg
+import DISFact.Assembly.UVCancelVertexLeftFourShell
+import DISFact.Assembly.UVCancelVertexLeftFourA0
 import DISFact.Assembly.UVCancel
 import DISFact.Assembly.UVCancelNonCt
 import DISFact.Assembly.UVCancelTwo

@@ -144,6 +144,34 @@ theorem vertexLeft_pair_moms (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f
   · simp only [GE.Term.propMom, GE.lineMomentum_two _ _ _ hC.ne hC.all, hl2, hto, hq2, Lo, Lu, hz]
     simp [s]
 
+/-- **[R.15a.3.p2.v99f1]** The constant of the numerator of `T_{0,3} b`, `T_{0} T_{0,3} b`, at the outer point
+`ℓ_o` (loop `u` is set to `0`: the constant does not see `ℓ_u`). -/
+noncomputable def vertexLeftPairConst (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (o u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (d : ℂ) : ℂ :=
+  let P : ℝ := -(t.route.loopCoeff 7 o * (t.route.qCoeff 7 * t.factorTerm.kin.q.plus))
+  let ab := GE.photonSplit d t.factorTerm.kin.projectorP t.factorTerm.kin.q t.kin.Q t.kin.i
+  let Q : ℝ := t.route.qCoeff 7 * t.factorTerm.kin.q.minus
+  let S : ℂ := ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
+    GE.colorFactorD t.factorTerm σ *
+        GE.targetFactor t σ (GE.frameLoops o u (Function.update ℓ u 0) 0 P 0) 0 *
+      DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩) (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
+        (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)
+  vertexLeftPref f * S *
+    (64 * Real.pi ^ 2 * (t.kin.charge f : ℂ) ^ 2 * Complex.I * (ab.1 * (2 - d)) * (Q : ℂ) ^ 2)
+
+/-- **[R.15a.3.p2.v99f1]** It does not see the loop `u`. -/
+theorem vertexLeftPairConst_update (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (o u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (d : ℂ)
+    (x : LF.Momentum) :
+    vertexLeftPairConst f t o u (Function.update ℓ u x) d = vertexLeftPairConst f t o u ℓ d := by
+  simp only [vertexLeftPairConst, Function.update_idem]
+
+/-- **[R.15a.3.p2.v99f1]** The numerator of `T_{0,3} b`, `T_{0} T_{0,3} b`: `K (s y − r q̂⁺)`. -/
+noncomputable def vertexLeftPairNum (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    (o u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (d : ℂ) : ℂ[X] :=
+  C (vertexLeftPairConst f t o u ℓ d * ((t.route.loopCoeff 2 u : ℤ) : ℝ)) * X +
+    C (vertexLeftPairConst f t o u ℓ d * (-(t.route.qCoeff 7 * t.factorTerm.kin.q.plus) : ℝ))
+
 /-- **[R.15a.3.p2.v99f] The pre-integrand of `T_{0,3} b` and `T_{0} T_{0,3} b` in the frame:** a
 polynomial in `y` over the three linear denominators, for `y ≠ 0`; in fact `K (−r q̂⁺ + s y)` with `K`
 free of `y`, `η` and `v`. -/
@@ -159,14 +187,14 @@ theorem vertexLeft_preIntegrandD_pair_line (f : Fin th.nf) (t : GE.Term (CtGraph
     (hl5 : ∀ L j, (t.lsub 5).apply L j = ⟨(L j).plus, 0, 0⟩)
     (hl4 : ∀ L, (t.lsub 4).apply L u = L u)
     (hl2 : ∀ L j, ((t.lsub 2).apply L j).plus = (L j).plus)
-    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2)) (lsq : ℝ) (d : ℂ) :
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (lsq : ℝ) (d : ℂ) :
     let P : ℝ := -(t.route.loopCoeff 7 o * (t.route.qCoeff 7 * t.factorTerm.kin.q.plus))
-    ∃ N : ℂ[X], N.natDegree ≤ 2 ∧ ∀ η y : ℝ, y ≠ 0 →
+    ∀ (v : EuclideanSpace ℝ (Fin 2)) (η y : ℝ), y ≠ 0 →
       GE.preIntegrandD t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η d =
-        N.eval (y : ℂ) / ∏ j, ((GE.lineA t.factorTerm o u ℓ v P (vertexLeftLines j) : ℂ) * y +
+        (vertexLeftPairNum f t o u ℓ d).eval (y : ℂ) / ∏ j, ((GE.lineA t.factorTerm o u ℓ v P (vertexLeftLines j) : ℂ) * y +
           GE.lineB t.factorTerm o u ℓ v P lsq (vertexLeftLines j) +
             ((1 : ℝ) * η : ℝ) * Complex.I) := by
-  intro P
+  intro P v η y hy
   set s : ℝ := ((t.route.loopCoeff 2 u : ℤ) : ℝ) with hs
   have hs0 : s ≠ 0 := by
     have : t.route.loopCoeff 2 u = 1 ∨ t.route.loopCoeff 2 u = -1 := hC.tu
@@ -190,13 +218,12 @@ theorem vertexLeft_preIntegrandD_pair_line (f : Fin th.nf) (t : GE.Term (CtGraph
   let Q : ℝ := t.route.qCoeff 7 * t.factorTerm.kin.q.minus
   let kp : ℝ := -(t.route.qCoeff 7 * t.factorTerm.kin.q.plus)
   let S : ℂ := ∑ σ ∈ Finset.univ.filter (fun σ : GE.Assign (CtGraphs.vertexLeft f) => GE.tgtSpinOnly σ),
-    GE.colorFactorD t.factorTerm σ * GE.targetFactor t σ (GE.frameLoops o u ℓ v P 0) 0 *
+    GE.colorFactorD t.factorTerm σ * GE.targetFactor t σ (GE.frameLoops o u (Function.update ℓ u 0) 0 P 0) 0 *
       DiracModel4.γ (GE.cvec ⟨0, 1, 0⟩) (GE.spin4 ((CtGraphs.vertexLeft f).g.field 1) (σ 1).1)
         (GE.spin4 ((CtGraphs.vertexLeft f).g.field 0) (σ 0).1)
   let K : ℂ := vertexLeftPref f * S *
     (64 * Real.pi ^ 2 * (t.kin.charge f : ℂ) ^ 2 * Complex.I * (ab.1 * (2 - d)) * (Q : ℂ) ^ 2)
-  refine ⟨C (K * s) * X + C (K * kp), ?_, fun η y hy => ?_⟩
-  · exact (natDegree_linear_le).trans (by norm_num)
+  change _ = (C (K * s) * X + C (K * kp) : ℂ[X]).eval (y : ℂ) / _
   obtain ⟨m7, m5, m4, m2⟩ := hm y
   have hg := GE.gluonTermsD_kGluon_pair t.factorTerm
     ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η 4 rfl h4 h9
@@ -205,7 +232,8 @@ theorem vertexLeft_preIntegrandD_pair_line (f : Fin th.nf) (t : GE.Term (CtGraph
     (mul_ne_zero (neg_ne_zero.mpr hs0) hy) m7 m5 m4 m2 hP
   have hpre := vertexLeft_preIntegrandD_pair f t hp hpdf
     ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η d _ _ hins hres h5' h7' hg
-  have hT := fun σ => vertexLeft_targetFactor_frame f t hv (hF 0 rfl) (hF 1 rfl) hC.all ℓ v P y σ
+  have hT := fun σ => vertexLeft_targetFactor_frame f t hv (hF 0 rfl) (hF 1 rfl) hC.all
+    (ℓ := ℓ) (ℓ' := Function.update ℓ u 0) (by rw [Function.update_of_ne hC.ne]) v P y σ
   rw [hpre]
   have hside : (CtGraphs.vertexLeft f).side ((CtGraphs.vertexLeft f).g.vtx 4) = true := rfl
   rw [hside, hS1]
@@ -228,38 +256,43 @@ theorem vertexLeft_preIntegrandD_pair_line (f : Fin th.nf) (t : GE.Term (CtGraph
   ring
 
 /-- **[R.15a.3.p2.v99g] The value form of a region term on `vertexLeft`** (V9.2, items 2 and 3): outside the
-set where a slope of the lines `4`, `5`, `2` vanishes or two poles meet, [GE.E30b] is the prefactor times the
-residue sum [R.15a.3.p2.v93b] of a numerator of degree at most two, for `η > 0`, and converges to its value
-at `η = 0`. -/
+set where a slope of the lines `4`, `5`, `2` vanishes or two poles meet, [GE.E30b] is the residue sum
+[R.15a.3.p2.v93b] of a numerator of degree at most two, continuous in `v`, for `η > 0`. -/
 def VertexLeftLineValue (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (o u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ)
-    (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : Prop :=
+    (lsq : ℝ) (N : EuclideanSpace ℝ (Fin 2) → ℂ[X]) : Prop :=
   let P : ℝ := -(t.route.loopCoeff 7 o * (t.route.qCoeff 7 * t.factorTerm.kin.q.plus))
-  let a := fun j => GE.lineA t.factorTerm o u ℓ v P (vertexLeftLines j)
-  let b := fun j => GE.lineB t.factorTerm o u ℓ v P lsq (vertexLeftLines j)
-  let pre : ℂ := ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeft f).g.loops))⁻¹
-  ∃ N : ℂ[X], N.natDegree ≤ 2 ∧ ((∀ j, a j ≠ 0) → (∀ i j, i ≠ j → a i * b j ≠ a j * b i) →
-    (∀ η, 0 < η → GE.uvBarPoint t u ℓ ε lsq v η = pre * LF.lineSum 1 a b
-        (C (LF.cutFactor (t.route.qCoeff 7 * t.factorTerm.kin.q.minus) : ℂ) * N) η) ∧
-      Tendsto (GE.uvBarPoint t u ℓ ε lsq v) (𝓝[>] 0) (𝓝 (pre * LF.lineSum 1 a b
-        (C (LF.cutFactor (t.route.qCoeff 7 * t.factorTerm.kin.q.minus) : ℂ) * N) 0)))
+  LF.LineForm 1 (GE.uvBarPoint t u ℓ ε lsq)
+    (fun j => GE.lineA t.factorTerm o u ℓ 0 P (vertexLeftLines j))
+    (fun v j => GE.lineB t.factorTerm o u ℓ v P lsq (vertexLeftLines j)) N
+
+/-- **[R.15a.3.p2.v99g]** The prefactor and the cut factor of a region term on `vertexLeft`. -/
+noncomputable def vertexLeftHardFactor (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f)) : ℂ :=
+  ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeft f).g.loops))⁻¹ *
+    (LF.cutFactor (t.route.qCoeff 7 * t.factorTerm.kin.q.minus) : ℂ)
 
 /-- **[R.15a.3.p2.v99g]** From the hard one-cut value and the numerator over the denominators. -/
 theorem vertexLeftLineValue_of (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
-    (o u : Fin (CtGraphs.vertexLeft f).g.loops) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ)
-    (lsq : ℝ) (v : EuclideanSpace ℝ (Fin 2))
-    (hU : ∀ η, GE.uvBarPoint t u ℓ ε lsq v η = GE.hardFrameValue t (7 : Fin 12) o u ℓ ε lsq v η)
-    (hN : let P : ℝ := -(t.route.loopCoeff 7 o * (t.route.qCoeff 7 * t.factorTerm.kin.q.plus))
-      ∃ N : ℂ[X], N.natDegree ≤ 2 ∧ ∀ η y : ℝ, y ≠ 0 →
+    {o u : Fin (CtGraphs.vertexLeft f).g.loops} (hne : o ≠ u) (hall : ∀ j, j = o ∨ j = u)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (ε : ℂ) (lsq : ℝ)
+    (hU : ∀ v η, GE.uvBarPoint t u ℓ ε lsq v η = GE.hardFrameValue t (7 : Fin 12) o u ℓ ε lsq v η)
+    {N : EuclideanSpace ℝ (Fin 2) → ℂ[X]} (hd : ∀ v, (N v).natDegree ≤ 2)
+    (hc : ∀ y : ℝ, Continuous fun v => (N v).eval (y : ℂ))
+    (hE : let P : ℝ := -(t.route.loopCoeff 7 o * (t.route.qCoeff 7 * t.factorTerm.kin.q.plus))
+      ∀ v (η y : ℝ), y ≠ 0 →
         GE.preIntegrandD t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η (4 - 2 * ε) =
-          N.eval (y : ℂ) / ∏ j, ((GE.lineA t.factorTerm o u ℓ v P (vertexLeftLines j) : ℂ) * y +
+          (N v).eval (y : ℂ) / ∏ j, ((GE.lineA t.factorTerm o u ℓ v P (vertexLeftLines j) : ℂ) * y +
             GE.lineB t.factorTerm o u ℓ v P lsq (vertexLeftLines j) +
               ((1 : ℝ) * η : ℝ) * Complex.I)) :
-    VertexLeftLineValue f t o u ℓ ε lsq v := by
-  obtain ⟨N, hd, hE⟩ := hN
-  refine ⟨N, hd, fun ha hab => ?_⟩
-  obtain ⟨h1, h2⟩ := GE.hardFrameValue_line t (7 : Fin 12) o u ℓ ε lsq v ha hab hd hE
-  exact ⟨fun η hη => (hU η).trans (h1 η hη), h2.congr fun η => (hU η).symm⟩
+    VertexLeftLineValue f t o u ℓ ε lsq (fun v => C (vertexLeftHardFactor f t) * N v) := by
+  refine ⟨fun v => (natDegree_C_mul_le _ _).trans (hd v), fun y => ?_, fun ha v hab η hη => ?_⟩
+  · simp only [eval_mul, eval_C]
+    exact (hc y).const_mul _
+  have hA := fun j => GE.lineA_frame t.factorTerm hne hall ℓ v
+    (-(t.route.loopCoeff 7 o * (t.route.qCoeff 7 * t.factorTerm.kin.q.plus))) (vertexLeftLines j)
+  have h1 := (GE.hardFrameValue_line t (7 : Fin 12) o u ℓ ε lsq v ha hab (hd v)
+    fun η y hy => (hE v η y hy).trans (by simp only [hA])).1 η hη
+  rw [hU, h1, LF.lineSum_C_mul, LF.lineSum_C_mul, vertexLeftHardFactor, mul_assoc]
 
 /-- **[R.15a.3.p2.v99h] Inflow loops at a shell centre of `vertexLeft`:** `{0}` sees `ℓ_o` only, `{0, 3}`
 sees both loops. -/
@@ -344,14 +377,20 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
     (hC : GE.Centre (CtGraphs.vertexLeftQFrame false f) b.route 1 o u)
     (hq2 : b.route.qCoeff 2 = 0) (hq4 : b.route.qCoeff 4 = 0)
     (hq5 : b.route.qCoeff 5 = b.route.qCoeff 7)
-    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (v : EuclideanSpace ℝ (Fin 2)) (lsq : ℝ) (ε : ℂ) :
-    (ε ≠ 0 ∨ lsq = 0 →
-        VertexLeftLineValue f (GE.pairRegionTerm (.quark 0 1) {0} b) o u ℓ ε lsq v) ∧
-      VertexLeftLineValue f (GE.pairRegionTerm (.quark 2 1) {0, 3} b) o u ℓ ε lsq v ∧
-      VertexLeftLineValue f
-        (GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b)) o u ℓ ε lsq v := by
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (lsq : ℝ) (ε : ℂ) :
+    let T₀ := GE.pairRegionTerm (.quark 0 1) {0} b
+    let T₁ := GE.pairRegionTerm (.quark 2 1) {0, 3} b
+    let T₀₁ := GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b)
+    (ε ≠ 0 ∨ lsq = 0 → ∃ N, VertexLeftLineValue f T₀ o u ℓ ε lsq N) ∧
+      VertexLeftLineValue f T₁ o u ℓ ε lsq
+        (fun _ => C (vertexLeftHardFactor f T₁) * vertexLeftPairNum f T₁ o u ℓ (4 - 2 * ε)) ∧
+      VertexLeftLineValue f T₀₁ o u ℓ ε lsq
+        (fun _ => C (vertexLeftHardFactor f T₀₁) * vertexLeftPairNum f T₀₁ o u ℓ (4 - 2 * ε)) := by
+  intro T₀ T₁ T₀₁
+  have hdeg : ∀ (t : GE.Term (CtGraphs.vertexLeft f)) d, (vertexLeftPairNum f t o u ℓ d).natDegree ≤ 2 :=
+    fun t d => natDegree_linear_le.trans (by norm_num)
   obtain ⟨io, iu, ia⟩ := vertexLeft_inflow f b.route hC
-  have hU := fun η => vertexLeftQ_uvBarPoint_regions false f (hl _) hC ℓ ε lsq v η
+  have hU := fun v η => vertexLeftQ_uvBarPoint_regions false f (hl _) hC ℓ ε lsq v η
   have hid : ∀ h L, (b.lsub h).apply L = L := fun h L => by rw [hl, GE.MomSub.id_apply]
   have hF : ∀ x, (CtGraphs.vertexLeftQFrame false f).β x = 0 → b.route.loopCoeff x u = 0 := by
     intro x hx
@@ -379,27 +418,29 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
     rw [GE.pairRegionTerm_lsub_apply, a1]
     rfl
   refine ⟨fun hε => ?_, ?_, ?_⟩
-  · refine vertexLeftLineValue_of f _ o u ℓ ε lsq v (fun η => (hU η).1) ?_
-    have hsl := GE.OneCut.slope_hard
+  · have hsl := GE.OneCut.slope_hard
       ((vertexLeftQ_oneCut false f b hC).region (.quark 0 1) {0}) (fun L => by
         rw [GE.pairRegionTerm_lsub_apply, hid,
           if_pos ⟨(vertexLeftQ_cut_outside false f {0} (Or.inl rfl)).1, io⟩]
         rfl)
-    obtain ⟨N, hN, hE⟩ := vertexLeft_preIntegrandD_target_line f
+    obtain ⟨N, hN, hcN, hE⟩ := vertexLeft_preIntegrandD_target_line f
       (GE.pairRegionTerm (.quark 0 1) {0} b) (by simp [addPair, kGluonsExcept, onShellHard, momProj, hp])
       hpdf hins hres (by rw [g0, h4]) (by rw [g0, h9]) hξ (by rw [v0, hv]) hC.ne hC.all
-      (hF 0 rfl) (hF 1 rfl) hsl.1 hsl.2 ℓ v
+      (hF 0 rfl) (hF 1 rfl) hsl.1 hsl.2 ℓ
       (-(b.route.loopCoeff 7 o * (b.route.qCoeff 7 *
         (GE.pairRegionTerm (.quark 0 1) {0} b).factorTerm.kin.q.plus))) lsq (4 - 2 * ε)
       (hε.imp_left fun h0 h => h0 (by linear_combination (-1 / 2 : ℂ) * h))
-    exact ⟨N, hN, fun η y _ => hE η y⟩
-  · refine vertexLeftLineValue_of f _ o u ℓ ε lsq v (fun η => (hU η).2.1) ?_
+    exact ⟨_, vertexLeftLineValue_of f _ hC.ne hC.all ℓ ε lsq (fun v η => (hU v η).1) hN hcN
+      fun v η y _ => hE v η y⟩
+  · refine vertexLeftLineValue_of f _ hC.ne hC.all ℓ ε lsq (fun v η => (hU v η).2.1)
+      (fun _ => hdeg _ _) (fun _ => continuous_const) ?_
     exact vertexLeft_preIntegrandD_pair_line f (GE.pairRegionTerm (.quark 2 1) {0, 3} b)
       (by simp [addPair, kGluonsExcept, onShellHard, momProj, hp]) hpdf rfl hins hres
       (by rw [g4, h4]; simp) g9 (by rw [v1, hv]) hC hq2 hq4 hq5
       (fun L => by rw [a1]; rfl) (fun L j => by rw [a1]; rfl) (fun L => by rw [a1]; rfl)
-      (fun L j => by rw [a1]; rfl) ℓ v lsq (4 - 2 * ε)
-  · refine vertexLeftLineValue_of f _ o u ℓ ε lsq v (fun η => (hU η).2.2) ?_
+      (fun L j => by rw [a1]; rfl) ℓ lsq (4 - 2 * ε)
+  · refine vertexLeftLineValue_of f _ hC.ne hC.all ℓ ε lsq (fun v η => (hU v η).2.2)
+      (fun _ => hdeg _ _) (fun _ => continuous_const) ?_
     exact vertexLeft_preIntegrandD_pair_line f
       (GE.pairRegionTerm (.quark 0 1) {0} (GE.pairRegionTerm (.quark 2 1) {0, 3} b))
       (by simp [addPair, kGluonsExcept, onShellHard, momProj, hp]) hpdf rfl hins hres
@@ -407,7 +448,7 @@ theorem vertexLeft_uvBarPoint_regions_line (f : Fin th.nf) (b : GE.Term (CtGraph
       (fun L => (a2 7 L o).trans (collinearProj_ite _ _ (by simp) _))
       (fun L j => (a2 5 L j).trans (collinearProj_ite _ _ (by simp) _))
       (fun L => by rw [a2, if_neg fun h => iu h.2]; rfl)
-      (fun L j => (congrArg LC.plus (a2 2 L j)).trans (collinearProj_ite_plus _ _ _)) ℓ v lsq
+      (fun L j => (congrArg LC.plus (a2 2 L j)).trans (collinearProj_ite_plus _ _ _)) ℓ lsq
       (4 - 2 * ε)
 
 end DISFact

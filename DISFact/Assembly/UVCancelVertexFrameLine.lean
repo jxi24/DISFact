@@ -1,6 +1,6 @@
 import DISFact.Assembly.UVCancelVertexFrameFour
 import DISFact.Assembly.UVCancelVertexLeftFourPre
-import DISFact.Assembly.LinePoles
+import DISFact.Assembly.LinePolesShell
 import DISFact.Assembly.UVCancelVertexLeftPoly
 
 /-!
@@ -66,6 +66,56 @@ theorem propMom_frameLoops (t : Term Γ) (h : Fin Γ.g.nH) {o u : Fin Γ.g.loops
     Finset.mem_univ, ite_true]
   simp only [mul_assoc]
 
+/-- **[R.15a.3.p2.v101a]** The coefficient of `v = ℓ_{u,T}` in the transverse momentum of line `h`. -/
+noncomputable def perpSlope (t : Term Γ) (u : Fin Γ.g.loops) (h : Fin Γ.g.nH) : ℝ :=
+  ∑ j, (t.route.loopCoeff h j : ℝ) * (t.lsub h j u).perp
+
+/-- **[R.15a.3.p2.v101b]** Line momenta in the frame are affine in `v`, only in the transverse part. -/
+theorem propMom_frameLoops_perp (t : Term Γ) (h : Fin Γ.g.nH) {o u : Fin Γ.g.loops} (hne : o ≠ u)
+    (hall : ∀ j, j = o ∨ j = u) (ℓ : LoopMomenta Γ) (v : EuclideanSpace ℝ (Fin 2)) (P y : ℝ) :
+    t.propMom h (frameLoops o u ℓ v P y) =
+      ⟨(t.propMom h (frameLoops o u ℓ 0 P y)).plus, (t.propMom h (frameLoops o u ℓ 0 P y)).minus,
+        (t.propMom h (frameLoops o u ℓ 0 P y)).perp + perpSlope t u h • v⟩ := by
+  have e : frameLoops o u ℓ v P y = fun k => ⟨(frameLoops o u ℓ 0 P y k).plus,
+      (frameLoops o u ℓ 0 P y k).minus,
+      (frameLoops o u ℓ 0 P y k).perp + (if k = u then (1 : ℝ) else 0) • v⟩ := by
+    funext k
+    by_cases hk : k = o
+    · subst hk; simp [frameLoops, hne]
+    · have hu : k = u := (hall k).resolve_left hk
+      subst hu; simp [frameLoops, hk]
+  have hs : ∀ j, ∑ k, (t.lsub h j k).perp • ((if k = u then (1 : ℝ) else 0) • v) =
+      (t.lsub h j u).perp • v := fun j => by
+    rw [Finset.sum_eq_single u (fun k _ hk => by simp [hk]) (by simp)]
+    simp
+  rw [e]
+  simp only [Term.propMom, lineMomentum, MomSub.apply, CompScale.apply, zlin, lcAdd, lcZsmul,
+    smul_add, Finset.sum_add_distrib, hs, perpSlope, Finset.sum_smul, mul_smul]
+  congr 1
+  abel
+
+/-- **[R.15a.3.p2.v101c]** The slashed vector is continuous in the transverse momentum. -/
+theorem continuous_gamma_perp {Ω : Type*} [TopologicalSpace Ω] (a b : ℝ)
+    {V : Ω → EuclideanSpace ℝ (Fin 2)} (hV : Continuous V) :
+    Continuous fun x => DiracModel4.γ (cvec ⟨a, b, V x⟩) := by
+  refine (LinearMap.continuous_of_finiteDimensional DiracModel4.γ).comp (continuous_pi fun μ => ?_)
+  have h0 : Continuous fun x => V x 0 := by fun_prop
+  have h1 : Continuous fun x => V x 1 := by fun_prop
+  unfold cvec
+  refine continuous_const.mul (Complex.continuous_ofReal.comp ?_)
+  unfold LC.toMink
+  fin_cases μ
+  exacts [continuous_const, h0, h1, continuous_const]
+
+/-- **[R.15a.3.p2.v101c]** The slot vectors of the lines are continuous in `v`. -/
+theorem continuous_gamma_propMom (t : Term Γ) (h : Fin Γ.g.nH) {o u : Fin Γ.g.loops} (hne : o ≠ u)
+    (hall : ∀ j, j = o ∨ j = u) (ℓ : LoopMomenta Γ) (P y : ℝ) :
+    Continuous fun v => DiracModel4.γ (cvec (t.propMom h (frameLoops o u ℓ v P y))) := by
+  exact (continuous_gamma_perp (t.propMom h (frameLoops o u ℓ 0 P y)).plus
+    (t.propMom h (frameLoops o u ℓ 0 P y)).minus
+    (continuous_const.add (continuous_const_smul (perpSlope t u h)))).congr fun v =>
+      congrArg (fun k => DiracModel4.γ (cvec k)) (propMom_frameLoops_perp t h hne hall ℓ v P y).symm
+
 /-- **[R.15a.3.p2.v96d] A denominator in the frame is linear in `y`:** slope `2 s p⁻`, `s`
 [R.15a.3.p2.v96a], and constant `p² + c² l_reg²` at `y = 0`. -/
 theorem sqD_frameLoops (t : Term Γ) (h : Fin Γ.g.nH) {o u : Fin Γ.g.loops} (hne : o ≠ u)
@@ -114,6 +164,25 @@ noncomputable def lineA (t : Term Γ) (o u : Fin Γ.g.loops) (ℓ : LoopMomenta 
 noncomputable def lineB (t : Term Γ) (o u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ)
     (v : EuclideanSpace ℝ (Fin 2)) (P lsq : ℝ) (h : Fin Γ.g.nH) : ℝ :=
   (sqD t ⟨Pi.single u 1, frameLoops o u ℓ v P 0, lsq, true⟩ h).re
+
+/-- **[R.15a.3.p2.v101d]** The slope of a denominator does not depend on `v`. -/
+theorem lineA_frame (t : Term Γ) {o u : Fin Γ.g.loops} (hne : o ≠ u) (hall : ∀ j, j = o ∨ j = u)
+    (ℓ : LoopMomenta Γ) (v : EuclideanSpace ℝ (Fin 2)) (P : ℝ) (h : Fin Γ.g.nH) :
+    lineA t o u ℓ v P h = lineA t o u ℓ 0 P h := by
+  rw [lineA, lineA, propMom_frameLoops_perp t h hne hall ℓ v]
+
+/-- **[R.15a.3.p2.v101d]** The constant of a denominator is quadratic in `v`, in the form of
+[R.15a.3.p2.v100g]. -/
+theorem lineB_frame (t : Term Γ) {o u : Fin Γ.g.loops} (hne : o ≠ u) (hall : ∀ j, j = o ∨ j = u)
+    (ℓ : LoopMomenta Γ) (v : EuclideanSpace ℝ (Fin 2)) (P lsq : ℝ) (h : Fin Γ.g.nH) :
+    lineB t o u ℓ v P lsq h = lineB t o u ℓ 0 P lsq h +
+      inner ℝ (-(2 * perpSlope t u h) • (t.propMom h (frameLoops o u ℓ 0 P 0)).perp) v -
+        perpSlope t u h ^ 2 * ‖v‖ ^ 2 := by
+  simp only [lineB, sqD, Complex.add_re, Complex.ofReal_re]
+  rw [propMom_frameLoops_perp t h hne hall ℓ v]
+  simp only [LC.dot, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
+    real_inner_self_eq_norm_sq, real_inner_comm v, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+  ring
 
 /-- **[R.15a.3.p2.v96m]** The Feynman denominators in the frame, in the form of [R.15a.3.p2.v93d].
 -/
@@ -203,6 +272,56 @@ theorem vertexLeftNumMat_quadratic (f : Fin th.nf) (t : GE.Term (CtGraphs.vertex
   simp only [vertexLeftNumMat, hc7, hc 5 y, hc 2 y]
   rfl
 
+/-- **[R.15a.3.p2.v101e]** The crossed matrices are continuous in the slashed vectors. -/
+theorem continuous_crossMat {Ω : Type*} [TopologicalSpace Ω] (d s s' x x' : ℂ) (P : Fin 4 → ℂ)
+    {c b a : Ω → Fin 4 → ℂ} (hc : Continuous fun v => DiracModel4.γ (c v))
+    (hb : Continuous fun v => DiracModel4.γ (b v)) (ha : Continuous fun v => DiracModel4.γ (a v)) :
+    Continuous fun v => x • crossMat d s (c v) (b v) (a v) + x' • crossMatP d s' P (c v) (b v) (a v) := by
+  unfold crossMat crossMatP
+  have p1 := ((hb.mul hc).mul ha).const_smul (8 - 2 * d)
+  have p2 := ((ha.mul hc).mul hb).const_smul (4 : ℂ)
+  have p3 := ((hc.mul hb).mul ha).const_smul ((d - 2) * (d - 4))
+  have p4 := ((hc.mul ha).mul hb).const_smul (4 - 2 * d)
+  have p5 := hc.const_smul (s * ((d - 2) * (4 - d)))
+  have hP : Continuous fun _ : Ω => DiracModel4.γ P := continuous_const
+  have q1 := ((ha.mul hb).mul hP).const_smul (2 : ℂ)
+  have q2 := ((hP.mul hb).mul ha).const_smul (2 : ℂ)
+  have q3 := ((hb.mul hP).mul ha).const_smul (2 - d)
+  have q4 := ((hP.mul hc).mul hP).const_smul (s' * (d - 2))
+  exact (((((p1.sub p2).sub p3).add p4).add p5).const_smul x).add
+    ((((hP.mul hc).mul ((q1.sub q2).add q3)).add q4).const_smul x')
+
+/-- **[R.15a.3.p2.v101e]** The numerator matrix [R.15a.3.p2.v95g] in the frame is continuous in `v`. -/
+theorem continuous_vertexLeftNumMat (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    {o u : Fin (CtGraphs.vertexLeft f).g.loops} (hne : o ≠ u) (hall : ∀ j, j = o ∨ j = u)
+    (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (P lsq y : ℝ)
+    (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (d : ℂ) :
+    Continuous fun v => vertexLeftNumMat f t ⟨dir, GE.frameLoops o u ℓ v P y, lsq, true⟩ d := by
+  have g7 := GE.continuous_gamma_propMom t 7 hne hall ℓ P y
+  have g5 := GE.continuous_gamma_propMom t 5 hne hall ℓ P y
+  have g2 := GE.continuous_gamma_propMom t 2 hne hall ℓ P y
+  unfold vertexLeftNumMat
+  dsimp only
+  exact continuous_crossMat d _ _ _ _ _ g7 g5 g2
+
+/-- **[R.15a.3.p2.v101e] The numerator of `b` and `T_{0} b` as a family in `v`,** continuous in `v`. -/
+theorem vertexLeftNumMat_family (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
+    {o u : Fin (CtGraphs.vertexLeft f).g.loops} (hne : o ≠ u) (hall : ∀ j, j = o ∨ j = u)
+    (h7 : GE.plusSlope t u 7 = 0) (ℓ : LoopMomenta (CtGraphs.vertexLeft f)) (P lsq : ℝ)
+    (dir : Fin (CtGraphs.vertexLeft f).g.loops → ℤ) (d : ℂ)
+    (φ : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] ℂ) :
+    ∃ N : EuclideanSpace ℝ (Fin 2) → ℂ[X], (∀ v, (N v).natDegree ≤ 2) ∧
+      (∀ y : ℝ, Continuous fun v => (N v).eval (y : ℂ)) ∧ ∀ v (y : ℝ), (N v).eval (y : ℂ) =
+        φ (vertexLeftNumMat f t ⟨dir, GE.frameLoops o u ℓ v P y, lsq, true⟩ d) := by
+  have hq := fun v => vertexLeftNumMat_quadratic f t hne hall h7 ℓ v P lsq dir d φ
+  have hcm := fun y => continuous_vertexLeftNumMat f t hne hall ℓ P lsq y dir d
+  revert hq hcm
+  generalize vertexLeftNumMat f t = M
+  intro hq hcm
+  choose N hN hE using hq
+  refine ⟨N, hN, fun y => ?_, hE⟩
+  exact ((LinearMap.continuous_of_finiteDimensional φ).comp (hcm y)).congr fun v => (hE v y).symm
+
 /-- **[R.15a.3.p2.v96j] The scalar of `T_{0,3} b`, `T_{0} T_{0,3} b` in closed form:** with `p₇ =
 (0, Q, 0)`,
 `p₅ = (−y, Q, 0)`, gluon `k = (y, l⁻, w)`, `P̂ = (p, 0, 0)` and the coefficient `c = r/y`, the
@@ -251,21 +370,20 @@ degree at most two in `y` over the three linear denominators. -/
 theorem vertexLeft_cross_line (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     {o u : Fin (CtGraphs.vertexLeft f).g.loops} (hne : o ≠ u) (hall : ∀ j, j = o ∨ j = u)
     (h7 : GE.plusSlope t u 7 = 0) (ℓ : LoopMomenta (CtGraphs.vertexLeft f))
-    (v : EuclideanSpace ℝ (Fin 2)) (P lsq : ℝ) (d : ℂ)
-    (φ : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] ℂ) :
-    ∃ N : ℂ[X], N.natDegree ≤ 2 ∧ ∀ η y : ℝ,
+    (P lsq : ℝ) (d : ℂ) (φ : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] ℂ) :
+    ∃ N : EuclideanSpace ℝ (Fin 2) → ℂ[X], (∀ v, (N v).natDegree ≤ 2) ∧
+      (∀ y : ℝ, Continuous fun v => (N v).eval (y : ℂ)) ∧ ∀ v (η y : ℝ),
       φ (vertexLeftK f t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ η
           (-Complex.I / Model.SM.feynmanDenom true
             (GE.sqD t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ 4) η) •
         vertexLeftNumMat f t ⟨Pi.single u 1, GE.frameLoops o u ℓ v P y, lsq, true⟩ d) =
-      N.eval (y : ℂ) / ∏ j, ((GE.lineA t o u ℓ v P (vertexLeftLines j) : ℂ) * y +
+      (N v).eval (y : ℂ) / ∏ j, ((GE.lineA t o u ℓ v P (vertexLeftLines j) : ℂ) * y +
         GE.lineB t o u ℓ v P lsq (vertexLeftLines j) + ((1 : ℝ) * η : ℝ) * Complex.I) := by
   let κ : ℂ := -Complex.I * (Complex.I * (t.kin.charge f : ℂ)) * (-Complex.I * (t.kin.charge f :
     ℂ)) *
     ((Complex.I * ((4 * Real.pi : ℝ) : ℂ)) ^ 2 * Complex.I * Complex.I)
-  obtain ⟨N, hN, hE⟩ := vertexLeftNumMat_quadratic f t hne hall h7 ℓ v P lsq (Pi.single u 1) d (κ
-    • φ)
-  refine ⟨N, hN, fun η y => ?_⟩
+  obtain ⟨N, hN, hc, hE⟩ := vertexLeftNumMat_family f t hne hall h7 ℓ P lsq (Pi.single u 1) d (κ • φ)
+  refine ⟨N, hN, hc, fun v η y => ?_⟩
   rw [hE, map_smul, vertexLeftK, Fin.prod_univ_three]
   simp only [vertexLeftLines, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons, LinearMap.smul_apply, smul_eq_mul, κ]
