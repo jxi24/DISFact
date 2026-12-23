@@ -209,6 +209,7 @@ import DISFact.Assembly.UVCatEarsClosedLoop
 import DISFact.Assembly.UVCatEarsCut
 import DISFact.Assembly.UVCatEarsCutRelabel
 import DISFact.Assembly.UVCatEarsCoeffR0
+import DISFact.Assembly.UVCatEarsCtCurrentRegroup
 import DISFact.Assembly.UVCatEarsCtRegroup
 import DISFact.Assembly.UVCatEarsCtChainD
 import DISFact.Assembly.UVCatEarsCtFG
@@ -247,6 +248,7 @@ import DISFact.Assembly.UVCatEarsSplitR2Poly
 import DISFact.Assembly.UVCatEarsSplitR2Relabel
 import DISFact.Assembly.UVCatEarsSplitR2Unif
 import DISFact.Assembly.UVCatEarsTreeBridge
+import DISFact.Assembly.UVCatEarsTreeSum
 import DISFact.Assembly.UVCatEarsTreeSwap
 import DISFact.Assembly.UVCatEarsTreeTransport
 import DISFact.Assembly.UVCatEarsTreeCuts
