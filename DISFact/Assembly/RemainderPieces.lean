@@ -112,7 +112,9 @@ with `ρ(ε) = A_ε` its `t⁻¹` coefficient [G.35s.d6], the compensated subtra
 MS-bar counterterm entry, [G.35s.5], as soon as `ε ↦ A_ε` is differentiable at `0`. The lemma
 does not look at the kinematics: it holds verbatim for the on-shell terms of `approxTerm`
 (`hardPlus` set, `k̂⁺` from [GE.E14m], B24 (a) mapping (d)), where the kinematics enter only
-through the differentiability hypothesis. For `K̂⁺ > 0` the hard map is smooth near `l_T = ∞`;
+through the differentiability hypothesis. Since 2026-12-23 (B105) the subtraction [G.35s.d8] has the
+first-order coefficient `A₀ + ε C` instead of `A_ε`; this lemma, for the full `A_ε`, stays true and
+shows that both have the same limit. For `K̂⁺ > 0` the hard map is smooth near `l_T = ∞`;
 B21's zero mode (the failure of differentiability) arose only at `K̂⁺ = 0`, which mapping (d)
 avoids. -/
 theorem tendsto_uvBarInput_compensated {Γ : CutGraph nf} (u : GE.Term Γ) (j : Fin Γ.g.loops)
