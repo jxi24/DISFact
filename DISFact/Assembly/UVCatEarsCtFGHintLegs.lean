@@ -73,27 +73,26 @@ theorem lc_eq_of {k k' : LC} (h1 : k.plus = k'.plus) (h2 : k.minus = k'.minus)
     (h3 : k.perp = k'.perp) : k = k' := by
   cases k; cases k'; simp_all
 
-/-- **[R.15a.3.E.h2w77] Target factor of a two-chain base term is integrable**: on a graph with two
-loops and no cut line, if the four target legs `h₀, h₁` (left) and `h₂, h₃` (right) carry
-`s ℓ_a + n q`, `−(s ℓ_a + (n+1) q)`, `s' ℓ_b + n' q`, `−(s' ℓ_b + (n'−1) q)` (`s, s' = ±1`,
-`a ≠ b`), `q⁺ ≠ 0` and `−q⁺ ≠ P⁺` (the total left plus momentum), then the target factor at the
-hard map is integrable ([R.15a.3.E.h2w74], [R.15a.3.E.h2w76]). -/
-theorem integrable_targetFactor_twoChain {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
+/-- **[R.15a.3.E.h2w77] Target factor on two independent target-leg loops is integrable**: if the four target
+legs `h₀, h₁` (left) and `h₂, h₃` (right) carry `s ℓ_a + n q`, `−(s ℓ_a + (n+1) q)`, `s' ℓ_b + n' q`,
+`−(s' ℓ_b + (n'−1) q)` (`s, s' = ±1`), `q⁺ ≠ 0`, `−q⁺ ≠ P⁺`, and the family `L` of loop momenta carries the
+measure to Lebesgue measure in `(ℓ_a, ℓ_b)`. Any number of loops; the others do not enter. -/
+theorem integrable_targetFactor_twoLeg {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
     (hT : k.T.CollinearScaling) (hq : k.q.plus ≠ 0) (htot : -k.q.plus ≠ k.T.Pplus)
-    (hL : Γ.g.loops = 2) {F : Type*} [Fintype F] (ι : Fin Γ.g.loops ≃ F) (vT : Fin Γ.g.nV)
+    {X : Type*} [MeasurableSpace X] {μ : Measure X} (L : X → FullLoop Γ) (vT : Fin Γ.g.nV)
     (h0 h1 h2 h3 : Fin Γ.g.nH)
     (hperm : (targetFactorEdges (Term.base k R) vT).Perm [h0, h1, h2, h3])
     (hd : [h0, h1, h2, h3].Nodup)
     (hs0 : Γ.side (Γ.g.vtx (Γ.g.pair h0)) = true) (hs1 : Γ.side (Γ.g.vtx (Γ.g.pair h1)) = true)
     (hs2 : Γ.side (Γ.g.vtx (Γ.g.pair h2)) = false) (hs3 : Γ.side (Γ.g.vtx (Γ.g.pair h3)) = false)
-    {a b : Fin Γ.g.loops} (hab : a ≠ b) (s s' : ℤ) (hs : s = 1 ∨ s = -1) (hs' : s' = 1 ∨ s' = -1)
+    {a b : Fin Γ.g.loops} (hΦ : ∀ w : LX × LX, MeasurePreserving (fun x => w +
+      (((L x a).plus, ((L x a).minus, (L x a).perp)), ((L x b).plus, ((L x b).minus, (L x b).perp)))) μ volume)
+    (s s' : ℤ) (hs : s = 1 ∨ s = -1) (hs' : s' = 1 ∨ s' = -1)
     (hc0 : R.loopCoeff h0 = s • Pi.single a 1) (hc1 : R.loopCoeff h1 = -(s • Pi.single a 1))
     (hc2 : R.loopCoeff h2 = s' • Pi.single b 1) (hc3 : R.loopCoeff h3 = -(s' • Pi.single b 1))
     (hn1 : R.qCoeff h1 = -R.qCoeff h0 - 1) (hn3 : R.qCoeff h3 = 1 - R.qCoeff h2)
     (σ : Assign Γ) :
-    Integrable (fun z : (Fin Γ.g.loops → LF.Momentum) × (F → ℝ) =>
-      targetFactor (Term.base k R) σ (fun j => ⟨(z.1 j).1, z.2 (ι j), (z.1 j).2⟩) vT)
-      ((volume : Measure (Fin Γ.g.loops → LF.Momentum)).prod volume) := by
+    Integrable (fun x => targetFactor (Term.base k R) σ (L x) vT) μ := by
   have hnd : (targetFactorEdges (Term.base k R) vT).Nodup := hperm.nodup_iff.2 hd
   have hmem : ∀ h ∈ targetFactorEdges (Term.base k R) vT, h = h0 ∨ h = h1 ∨ h = h2 ∨ h = h3 :=
     fun h hh => by simpa using hperm.subset hh
@@ -103,7 +102,6 @@ theorem integrable_targetFactor_twoChain {Γ : CutGraph nf} (k : Kin nf) (R : Mo
   let y : LX := (s : ℝ) • qX
   let y' : LX := (-(s' : ℝ)) • qX
   let u : LX × LX := (((s * R.qCoeff h0 : ℤ) : ℝ) • qX, ((s' * R.qCoeff h2 : ℤ) : ℝ) • qX)
-  have hΦ := measurePreserving_loopsLX ι hL hab u
   let φ : Fin Γ.g.nH → Fin 4 := fun h =>
     if h = h0 then 0 else if h = h1 then 1 else if h = h2 then 2 else 3
   let sg : Fin 4 → ℤ := ![s, -s, -s', s']
@@ -173,13 +171,13 @@ theorem integrable_targetFactor_twoChain {Γ : CutGraph nf} (k : Kin nf) (R : Mo
       intro h
       apply htot
       rcases hs with rfl | rfl <;> push_cast at h ⊢ <;> linarith)
-  refine (hΦ.integrable_comp_of_integrable hI).congr (Eventually.of_forall fun z => ?_)
+  refine ((hΦ u).integrable_comp_of_integrable hI).congr (Eventually.of_forall fun z => ?_)
   simp only [Function.comp_apply, targetFactor, targetFactorOn]
   congr 1
   funext j
-  have hG : G (u + (((z.1 a).1, (z.2 (ι a), (z.1 a).2)), ((z.1 b).1, (z.2 (ι b), (z.1 b).2)))) j
+  have hG : G (u + (((L z a).plus, ((L z a).minus, (L z a).perp)), ((L z b).plus, ((L z b).minus, (L z b).perp)))) j
       = lcZsmul (sg (φ (edge j))) (toLC (twoLoopLeg y y' (φ (edge j))
-        (u + (((z.1 a).1, (z.2 (ι a), (z.1 a).2)), ((z.1 b).1, (z.2 (ι b), (z.1 b).2)))))) := rfl
+        (u + (((L z a).plus, ((L z a).minus, (L z a).perp)), ((L z b).plus, ((L z b).minus, (L z b).perp)))))) := rfl
   rw [hG]
   rcases hcase j with ⟨he, hp⟩ | ⟨he, hp⟩ | ⟨he, hp⟩ | ⟨he, hp⟩ <;> rw [hp] <;>
     simp only [edge] at he <;> rw [he] <;>
@@ -190,6 +188,32 @@ theorem integrable_targetFactor_twoChain {Γ : CutGraph nf} (k : Kin nf) (R : Mo
     rcases hs with rfl | rfl <;> rcases hs' with rfl | rfl <;> push_cast <;>
     first | ring1 | module | (simp only [one_smul, neg_smul, smul_neg, neg_neg, sub_smul, add_smul,
       neg_add_rev, smul_add]; abel)
+
+/-- **[R.15a.3.E.h2w77] Target factor of a two-chain base term is integrable**: on a graph with two
+loops and no cut line, if the four target legs `h₀, h₁` (left) and `h₂, h₃` (right) carry
+`s ℓ_a + n q`, `−(s ℓ_a + (n+1) q)`, `s' ℓ_b + n' q`, `−(s' ℓ_b + (n'−1) q)` (`s, s' = ±1`,
+`a ≠ b`), `q⁺ ≠ 0` and `−q⁺ ≠ P⁺` (the total left plus momentum), then the target factor at the
+hard map is integrable ([R.15a.3.E.h2w74], [R.15a.3.E.h2w76]). -/
+theorem integrable_targetFactor_twoChain {Γ : CutGraph nf} (k : Kin nf) (R : MomentumRouting Γ)
+    (hT : k.T.CollinearScaling) (hq : k.q.plus ≠ 0) (htot : -k.q.plus ≠ k.T.Pplus)
+    (hL : Γ.g.loops = 2) {F : Type*} [Fintype F] (ι : Fin Γ.g.loops ≃ F) (vT : Fin Γ.g.nV)
+    (h0 h1 h2 h3 : Fin Γ.g.nH)
+    (hperm : (targetFactorEdges (Term.base k R) vT).Perm [h0, h1, h2, h3])
+    (hd : [h0, h1, h2, h3].Nodup)
+    (hs0 : Γ.side (Γ.g.vtx (Γ.g.pair h0)) = true) (hs1 : Γ.side (Γ.g.vtx (Γ.g.pair h1)) = true)
+    (hs2 : Γ.side (Γ.g.vtx (Γ.g.pair h2)) = false) (hs3 : Γ.side (Γ.g.vtx (Γ.g.pair h3)) = false)
+    {a b : Fin Γ.g.loops} (hab : a ≠ b) (s s' : ℤ) (hs : s = 1 ∨ s = -1) (hs' : s' = 1 ∨ s' = -1)
+    (hc0 : R.loopCoeff h0 = s • Pi.single a 1) (hc1 : R.loopCoeff h1 = -(s • Pi.single a 1))
+    (hc2 : R.loopCoeff h2 = s' • Pi.single b 1) (hc3 : R.loopCoeff h3 = -(s' • Pi.single b 1))
+    (hn1 : R.qCoeff h1 = -R.qCoeff h0 - 1) (hn3 : R.qCoeff h3 = 1 - R.qCoeff h2)
+    (σ : Assign Γ) :
+    Integrable (fun z : (Fin Γ.g.loops → LF.Momentum) × (F → ℝ) =>
+      targetFactor (Term.base k R) σ (fun j => ⟨(z.1 j).1, z.2 (ι j), (z.1 j).2⟩) vT)
+      ((volume : Measure (Fin Γ.g.loops → LF.Momentum)).prod volume) :=
+  integrable_targetFactor_twoLeg k R hT hq htot
+    (fun (z : (Fin Γ.g.loops → LF.Momentum) × (F → ℝ)) j => ⟨(z.1 j).1, z.2 (ι j), (z.1 j).2⟩) vT h0 h1 h2 h3
+    hperm hd hs0 hs1 hs2 hs3 (fun w => measurePreserving_loopsLX ι hL hab w) s s' hs hs' hc0 hc1 hc2 hc3 hn1
+    hn3 σ
 
 /-- **[R.15a.3.E.h2w77] Two chains on two loops**: if every coordinate vector `e_i` is `±c₀` or
 `±c₂` (two loops), then `c₀ = s e_a`, `c₂ = s' e_b` with `a ≠ b`, `s, s' = ±1`. -/
