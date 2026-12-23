@@ -122,7 +122,7 @@ theorem dis_factorization_oneLoop {th : QCDTheory} (hξ : th.gaugeParam = 1)
   refine ⟨oneLoopCoeff ren, fun j i a rr rf => oneLoopCoeff_regular ren hren j i a rr rf,
     fun T hT hfin hLR hPC k hk i x μr μf hμr hμf => ?_⟩
   simpa only [sum_conv_oneLoopCoeff_eq ren T hk] using
-    oneLoop_bound_of_R15_P4_P3 ren hren T hT hfin hLR hPC hk i x hμr hμf
+    oneLoop_bound_of_R15_P4_P3 hξ ren hren T hT hfin hLR hPC hk i x hμr hμf
 
 /-- **[P5.V] (TODO) The hypotheses of the one-loop theorem are jointly satisfiable, by a
 nontrivial target** (decision of the project lead, 2026-12-03). For every theory in Feynman gauge
