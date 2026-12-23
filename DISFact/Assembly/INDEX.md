@@ -1884,6 +1884,16 @@ R.15a.3.E.h2y13ay | DISFact.CtGraphs.hardMap_base_of_noCut | UVCatEarsN1TargetMe
 R.15a.3.E.h2y13az | DISFact.CtGraphs.aestronglyMeasurable_targetFactor_withHard | UVCatEarsN1TargetMeas.lean:118 | The hypothesis `hT` of [R.15a.3.E.h2y13au] at N1
 R.15a.3.E.h2y13ba | DISFact.CtGraphs.ae_withHard_plus_ne | UVCatEarsN1TargetMeas.lean:139 | An affine function of the plus components with a nonzero coefficient on an ou...
 R.15a.3.E.h2y13ba | DISFact.CtGraphs.ae_tgtPlusOK | UVCatEarsN1TargetMeas.lean:179 | Almost every outer point is off the support boundary , if every target leg de...
+R.15a.3.E.h2y13bb | DISFact.CtGraphs.not_span_two | UVCatEarsN1TargetRouting.lean:23 | Three distinct unit vectors are not spanned by two integer vectors
+R.15a.3.E.h2y13bb | DISFact.CtGraphs.legs_ne_zero_of_span | UVCatEarsN1TargetRouting.lean:49 | With at least three loops and every line in the span of `c₀, c₂, c₁₀`, `c₀` a...
+R.15a.3.E.h2y13bb | DISFact.CtGraphs.ae_tgtPlusOK_relabel_of_legs | UVCatEarsN1TargetRouting.lean:61 | [R.15a.3.E.h2y13ba] on a labelling, from the leg structure of the skeleton
+R.15a.3.E.h2y13be | DISFact.CtGraphs.aestronglyMeasurable_mcdCoeff_withHard | UVCatEarsN1TargetRouting.lean:119 | The split coefficients [R.15a.3.E.h2y13am] along the hard shell
+R.15a.3.E.h2y13bc | DISFact.CtGraphs.n1L_legRouting | UVCatEarsN1TargetRouting.lean:150 | Routing of `catEarsVertexLeftFG`
+R.15a.3.E.h2y13bd | DISFact.CtGraphs.n1L_ae_tgtPlusOK | UVCatEarsN1TargetRouting.lean:215 | Almost every outer point of an N1 term is off the support boundary , on every...
+R.15a.3.E.h2y13bf | DISFact.CtGraphs.n1L_ae_aestronglyMeasurable_mcdCoeff | UVCatEarsN1TargetRouting.lean:240 | Measurability of the N1 split coefficients along the hard shell , on every la...
+R.15a.3.E.h2y13bc | DISFact.CtGraphs.n1R_legRouting | UVCatEarsN1TargetRouting.lean:272 | Routing of `catEarsVertexRightFG`
+R.15a.3.E.h2y13bd | DISFact.CtGraphs.n1R_ae_tgtPlusOK | UVCatEarsN1TargetRouting.lean:337 | Almost every outer point of an N1 term is off the support boundary , on every...
+R.15a.3.E.h2y13bf | DISFact.CtGraphs.n1R_ae_aestronglyMeasurable_mcdCoeff | UVCatEarsN1TargetRouting.lean:362 | Measurability of the N1 split coefficients along the hard shell , on every la...
 R.15a.3.E.h2j1a | DISFact.CtGraphs.catEarsVertexLeftFG | UVCatEarsOrdinary.lean:22 | Two-flavor cat's ears with a vertex correction at the left photon vertex
 R.15a.3.E.h2j1b | DISFact.CtGraphs.catEarsVertexLeftFG_mem_disGraphs | UVCatEarsOrdinary.lean:35 | `catEarsVertexLeftFG f g` is a DIS cut graph with `gPower = 2` and fails [R.1...
 R.15a.3.E.h2j2a | DISFact.CtGraphs.catEarsTriangleLeftFG | UVCatEarsOrdinary.lean:82 | Two-flavor cat's ears with a quark triangle at the left photon vertex
@@ -2156,10 +2166,10 @@ R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_chainMatMD | UVCatEarsSplitR2Me
 R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_chainEntryD | UVCatEarsSplitR2Meas.lean:766 | The chain entries [GE.E24r] are measurable
 R.15a.3.E.h2y13at | DISFact.GE.MSplit.measurable_prod_chainEntryD | UVCatEarsSplitR2Meas.lean:777 | Products over the chains are measurable
 R.15a.3.E.h2y13au | DISFact.GE.aestronglyMeasurable_mcdPart | UVCatEarsSplitR2Meas.lean:793 | The two parts [R.15a.3.E.h2y13am] are a.e
-R.15a.3.E.h2y13au | DISFact.GE.aestronglyMeasurable_mcdCoeff | UVCatEarsSplitR2Meas.lean:812 | The split coefficients [R.15a.3.E.h2y13am] are a.e
-R.15a.3.E.h2y13au | DISFact.GE.mSplit_base | UVCatEarsSplitR2Meas.lean:821 | The momenta of a base term are measurable when the loop momenta are
-R.15a.3.E.h2y13av | DISFact.GE.dot_add_lsq_eq | UVCatEarsSplitR2Meas.lean:842 | The denominators see `σ` only through the cross term
-R.15a.3.E.h2y13av | DISFact.GE.flatMatD_affine_lsq | UVCatEarsSplitR2Meas.lean:852 | The numerators see `l_reg²` linearly
+R.15a.3.E.h2y13au | DISFact.GE.aestronglyMeasurable_mcdCoeff | UVCatEarsSplitR2Meas.lean:814 | The split coefficients [R.15a.3.E.h2y13am] are a.e
+R.15a.3.E.h2y13au | DISFact.GE.mSplit_base | UVCatEarsSplitR2Meas.lean:824 | The momenta of a base term are measurable when the loop momenta are
+R.15a.3.E.h2y13av | DISFact.GE.dot_add_lsq_eq | UVCatEarsSplitR2Meas.lean:845 | The denominators see `σ` only through the cross term
+R.15a.3.E.h2y13av | DISFact.GE.flatMatD_affine_lsq | UVCatEarsSplitR2Meas.lean:855 | The numerators see `l_reg²` linearly
 R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four_of | UVCatEarsSplitR2Poly.lean:23 | [R.15a.3.E.h2y13i] for any term
 R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_snd_parts_four | UVCatEarsSplitR2Poly.lean:43 | `∑ₛ Qₛ(4) γ(…) = 0` at word level
 R.15a.3.E.h2y13k | DISFact.Chain.list_sum_inv_sub_four_smul | UVCatEarsSplitR2Poly.lean:67 | Division by `d − 4` at matrix level

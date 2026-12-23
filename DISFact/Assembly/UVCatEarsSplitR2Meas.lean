@@ -792,15 +792,17 @@ end MSplit
 `d` if the target factors are. -/
 theorem aestronglyMeasurable_mcdPart {t : Term Γ} {H : X → HardSplit Γ} {η : X → ℝ}
     {c : Fin Γ.g.loops → ℤ} (S : MSplit t.factorTerm H η c) (μ : Measure X)
-    (hT : ∀ (σ : Assign Γ) vT, AEStronglyMeasurable (fun x => targetFactor t σ (H x).loops vT) μ)
+    (hT : ∀ (σ : Assign Γ) vT, Γ.g.kind vT = .target →
+      AEStronglyMeasurable (fun x => targetFactor t σ (H x).loops vT) μ)
     (b : Bool) (d : ℂ) : AEStronglyMeasurable (fun x => mcdPart t (H x) (η x) b d) μ := by
   unfold mcdPart
   rcases openChains t with _ | hss
   · exact aestronglyMeasurable_const
-  rcases (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with _ | vT
+  rcases hv : (List.finRange Γ.g.nV).find? (fun v => Γ.g.kind v == .target) with _ | vT
   · exact aestronglyMeasurable_const
+  have hk : Γ.g.kind vT = .target := by simpa using List.find?_some hv
   refine (Finset.aestronglyMeasurable_fun_sum _ fun σ _ =>
-    ((hT σ vT).const_mul _).mul ?_).const_mul _
+    ((hT σ vT hk).const_mul _).mul ?_).const_mul _
   cases b
   · simp only [Bool.false_eq_true, ite_false]
     exact (Finset.measurable_sum _ fun ρ _ =>
@@ -811,7 +813,8 @@ theorem aestronglyMeasurable_mcdPart {t : Term Γ} {H : X → HardSplit Γ} {η 
 along a measurable family of hard splits, if the target factors are. -/
 theorem aestronglyMeasurable_mcdCoeff {t : Term Γ} {H : X → HardSplit Γ} {η : X → ℝ}
     {c : Fin Γ.g.loops → ℤ} (S : MSplit t.factorTerm H η c) (μ : Measure X)
-    (hT : ∀ (σ : Assign Γ) vT, AEStronglyMeasurable (fun x => targetFactor t σ (H x).loops vT) μ)
+    (hT : ∀ (σ : Assign Γ) vT, Γ.g.kind vT = .target →
+      AEStronglyMeasurable (fun x => targetFactor t σ (H x).loops vT) μ)
     (N : ℕ) (j : Bool × ℕ) : AEStronglyMeasurable (fun x => mcdCoeff t N (H x) (η x) j) μ := by
   unfold mcdCoeff nodeCoeff
   exact Finset.aestronglyMeasurable_fun_sum _ fun i _ =>
