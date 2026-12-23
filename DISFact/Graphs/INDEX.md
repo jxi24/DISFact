@@ -1466,6 +1466,32 @@ G.38.E92 | DISFact.PartonicEval.linearGluonPDFNumerator_scaling | PartonicPDFSca
 G.38.E21 | DISFact.PartonicEval.fermionPDFOneLoop_scaleless | PartonicPDFScaleless.lean:2466 | Each order-two fermion-PDF graph vanishes in radial dimensional regularizatio...
 G.38.E22 | DISFact.PartonicEval.linearGluonPDF_scaleless | PartonicPDFScaleless.lean:2504 | The order-two linear gluon operator on a fermion target vanishes in radial di...
 G.38.E23 | DISFact.PartonicEval.partonicPDFValue_scaleless | PartonicPDFScaleless.lean:2536 | Dispatch the per-graph results through [G.38] for the order-two channels cove...
+P4.h13.a1 | DISFact.PartonicEval.Lead | PartonicQuarkChain.lean:23 | The flat line `ts` is the word `w` with coefficient `a`, followed by words wi...
+P4.h13.a1 | DISFact.PartonicEval.Lead.single | PartonicQuarkChain.lean:27 | One word
+P4.h13.a1 | DISFact.PartonicEval.Lead.fmul | PartonicQuarkChain.lean:31 | Products
+P4.h13.a1 | DISFact.PartonicEval.Lead.fsmul | PartonicQuarkChain.lean:46 | Scalar multiples
+P4.h13.a1 | DISFact.PartonicEval.Lead.map | PartonicQuarkChain.lean:54 | Replacing atoms
+P4.h13.a2 | DISFact.PartonicEval.Lead.flatMatD | PartonicQuarkChain.lean:63 | [GE.E24g] sees the word with nonzero coefficient only
+P4.h13.a3 | DISFact.PartonicEval.ltCoeff_dir_zero | PartonicQuarkChain.lean:80 | At regulated direction `0` no line carries the regulated momentum
+P4.h13.a3 | DISFact.PartonicEval.lead_momLine | PartonicQuarkChain.lean:85 | The slashed momentum of a line
+P4.h13.a3 | DISFact.PartonicEval.matLine_one | PartonicQuarkChain.lean:90 | Without insertion
+P4.h13.a3 | DISFact.PartonicEval.lead_target | PartonicQuarkChain.lean:94 | A target leg has the numerator `1`
+P4.h13.a3 | DISFact.PartonicEval.lead_cut | PartonicQuarkChain.lean:103 | A cut quark line, outgoing half-edge left of the cut
+P4.h13.a3 | DISFact.PartonicEval.lead_prop | PartonicQuarkChain.lean:116 | An uncut quark line
+P4.h13.a4 | DISFact.PartonicEval.lead_current | PartonicQuarkChain.lean:136 | A current vertex in the metric mode
+P4.h13.a4 | DISFact.PartonicEval.lead_qqg | PartonicQuarkChain.lean:145 | A quark–gluon vertex whose gluon line has the metric numerator
+P4.h13.a5 | DISFact.PartonicEval.lead_chain5 | PartonicQuarkChain.lean:159 | The word of an open chain with five quark lines `h₀, …, h₄` whose first and l...
+P4.h13.b1 | DISFact.PartonicEval.flatMatD_nested | PartonicQuarkChain.lean:189 | Nested contraction `γ^m a̸ γ^n b̸ γ_n c̸ γ_m`
+P4.h13.b2 | DISFact.PartonicEval.flatMatD_crossed | PartonicQuarkChain.lean:204 | Crossed contraction `γ^m a̸ γ^n b̸ γ_m c̸ γ_n`
+P4.h13.b3 | DISFact.PartonicEval.flatMatD_rung | PartonicQuarkChain.lean:222 | The rung in the momentum projection, `γ^m a̸ p̸ b̸ p̸ c̸ γ_m`
+P4.h13.b4 | DISFact.PartonicEval.flatMatD_left | PartonicQuarkChain.lean:243 | A word between two `p̸`
+P4.h13.b4 | DISFact.PartonicEval.flatMatD_right | PartonicQuarkChain.lean:259 | The mirror word, `p̸` at the right end
+P4.h13.b4 | DISFact.PartonicEval.flatMatD_struck | PartonicQuarkChain.lean:275 | The struck line in the momentum projection, `p̸ a̸ γ^n b̸ γ_n c̸ p̸`
+P4.h13.c1 | DISFact.PartonicEval.trace4 | PartonicQuarkChain.lean:291 | `tr(a̸ b̸ c̸ e̸)`, products to the right
+P4.h13.c1 | DISFact.PartonicEval.trace2 | PartonicQuarkChain.lean:301 | `tr(a̸ b̸)`
+P4.h13.c2 | DISFact.PartonicEval.slash_sq_zero | PartonicQuarkChain.lean:306 | `p̸ p̸ = 0` for lightlike `p`
+P4.h13.c2 | DISFact.PartonicEval.slash_sandwich | PartonicQuarkChain.lean:311 | `p̸ v̸ p̸ = 2 (p·v) p̸` for lightlike `p`
+P4.h13.c3 | DISFact.PartonicEval.trace_rung | PartonicQuarkChain.lean:318 | The trace of the rung in the momentum projection
 G.37.R0 | DISFact.PartonicR.realNum | PartonicReal.lean:25 | The numerator `N(y, z)` of the `−g`-projected `γ*q → qg` matrix element
 G.37.R1 | DISFact.PartonicR.realYIntegrand | PartonicReal.lean:30 | The `y`-integrand of real emission at fixed `z`, `−g` projection
 G.37.R2 | DISFact.PartonicR.endpointDR_realYIntegrand | PartonicReal.lean:37 | The `y` integral of real emission

@@ -143,9 +143,9 @@ theorem quarkDISNumerator_line (t : Term Γ) (f : Fin nf) (H : HardSplit Γ) (η
       (photonSub Γ.g.nH) = [.vec (cvec (momentum 1)), .vec (cvec k), .vec (cvec (momentum 1))] := by
     simp [photonSub]
   rw [e, hcl, hcon, hL.flatMatD H d, (hL.map (List.map (photonSub Γ.g.nH))).flatMatD H d, hw, m1, m2,
-    mul_add, Matrix.trace_add, mul_smul_comm, mul_smul_comm, Matrix.trace_smul, Matrix.trace_smul,
-    trace_left_zero, mul_smul_comm, Matrix.trace_smul, trace2, g_cvec]
-  simp only [smul_eq_mul, pow_zero, mul_one, mul_zero, add_zero]
+    mul_add, Matrix.trace_add]
+  simp only [mul_smul_comm, Matrix.trace_smul, trace_left_zero, trace2, g_cvec, smul_eq_mul, pow_zero,
+    mul_one, mul_zero, add_zero]
   ring
 
 /-! ### Residue rules and counterterm vertices in the chain -/
@@ -360,6 +360,194 @@ theorem lineMomentum_K (R : MomentumRouting Γ) {q : LC} {L : FullLoop Γ} {h a 
     lineMomentum R q h L = lcAdd (momentum 1) (lcZsmul 1 q) := by
   rw [lineMomentum_shift R q L 1 hl hq, h0]
 
+/-- **[P4.h13.z17]** The colour `δ` of a current, `ctCurrent` or `ctQuark` vertex with quark half-edge `o` and antiquark
+half-edge `i`. -/
+theorem vertexColor_two (t : Term Γ) (f : Fin nf) (σ : Assign Γ) {v : Fin Γ.g.nV} {o i : Fin Γ.g.nH}
+    (hk : Γ.g.kind v = .current f ∨ Γ.g.kind v = .ctCurrent f 1 ∨ Γ.g.kind v = .ctQuark f 1)
+    (ho : findField Γ v (.quark f) 0 = some o) (hi : findField Γ v (.antiquark f) 0 = some i) :
+    vertexColor t σ v = if colAt σ o = colAt σ i then 1 else 0 := by
+  rcases hk with hk | hk | hk <;>
+    simp [vertexColor, hk, isPdfOp, slotHE, Model.SM.slotKinds, Model.SM.lineRule, slotField, ho, hi,
+      Matrix.one_apply, colAt] <;>
+    split_ifs with hc <;> simp [hc]
+
+/-- **[P4.h13.z17]** -/
+theorem vertexColor_ne_zero (t : Term Γ) (f : Fin nf) {σ : Assign Γ} {v : Fin Γ.g.nV} {o i : Fin Γ.g.nH}
+    (hk : Γ.g.kind v = .current f ∨ Γ.g.kind v = .ctCurrent f 1 ∨ Γ.g.kind v = .ctQuark f 1)
+    (ho : findField Γ v (.quark f) 0 = some o) (hi : findField Γ v (.antiquark f) 0 = some i)
+    (h : vertexColor t σ v ≠ 0) : colAt σ o = colAt σ i := by
+  by_contra hc
+  exact h ((vertexColor_two t f σ hk ho hi).trans (ite_eq_right hc))
+
+/-- **[P4.h13.z17]** Equal colours on all half-edges. -/
+theorem vertexColor_line (t : Term Γ) (f : Fin nf) (_hq : ∀ h, Γ.g.field h = .quark f ∨ Γ.g.field h = .antiquark f)
+    {σ : Assign Γ} {a : Fin Γ.g.nH} (hσ : ∀ h, colAt σ h = colAt σ a) (v : Fin Γ.g.nV)
+    (hk : Γ.g.kind v = .target ∨ Γ.g.kind v = .current f ∨ Γ.g.kind v = .ctCurrent f 1 ∨
+      Γ.g.kind v = .ctQuark f 1)
+    (ho : ∃ o, findField Γ v (.quark f) 0 = some o) (hi : ∃ i, findField Γ v (.antiquark f) 0 = some i) :
+    vertexColor t σ v = 1 := by
+  rcases hk with hk | hk
+  · simp [vertexColor, hk]
+  · obtain ⟨o, ho⟩ := ho
+    obtain ⟨i, hi⟩ := hi
+    rw [vertexColor_two t f σ hk ho hi, hσ o, hσ i]
+    simp
+
+/-- **[P4.h13.z15]** An uncut internal line routed like a cut line is an on-shell insertion. -/
+theorem onShellInsertion_of_same (t : Term Γ) {u k : Fin Γ.g.nH} (hu : Canon.isCut Γ u = false)
+    (hu1 : Γ.g.kind (Γ.g.vtx u) ≠ .target) (hu2 : Γ.g.kind (Γ.g.vtx (Γ.g.pair u)) ≠ .target)
+    (hu3 : Γ.g.field u ≠ .eikonal) (hk : Canon.isCut Γ k = true) (hk1 : Γ.g.field k ≠ .eikonal)
+    (hl : t.route.loopCoeff u = t.route.loopCoeff k) (hq : t.route.qCoeff u = t.route.qCoeff k) :
+    onShellInsertion t = true := by
+  simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and, Bool.and_eq_true,
+    Bool.not_eq_true', bne_iff_ne, beq_iff_eq, List.all_eq_true, forall_const, Bool.or_eq_true]
+  exact ⟨u, ⟨⟨⟨hu, hu1⟩, hu2⟩, hu3⟩, k, ⟨hk, hk1⟩, .inl ⟨fun j => congrFun hl j, hq⟩⟩
+
+/-- **[P4.h13.z15]** Vertex momenta of a base term. -/
+theorem vertexMom_base (kin : Kin nf) (R : MomentumRouting Γ) (h : Fin Γ.g.nH) (L : FullLoop Γ) :
+    (Term.base kin R).vertexMom h L = lineMomentum R kin.q h L := by
+  simp [Term.vertexMom, Term.base, MomSub.id_apply]
+
+/-- **[P4.h13.z13]** The struck line with `ctQuark` right of the cut ([R.15a.3.c14] is the left one). -/
+abbrev ctCutRightG (f : Fin nf) : CutGraph nf where
+  g :=
+    { nV := 4
+      nH := 8
+      vtx := ![0, 0, 1, 1, 2, 2, 3, 3]
+      kind := ![.target, .current f, .current f, .ctQuark f 1]
+      pair := ![3, 4, 7, 0, 1, 6, 5, 2]
+      pair_invol := by decide
+      field := ![.quark f, .antiquark f, .quark f, .antiquark f, .quark f, .antiquark f,
+        .quark f, .antiquark f] }
+  side := ![true, true, false, false]
+
+/-- **[P4.h13.z13]** They are the representatives [P4.h10.a.d11]. -/
+theorem ctStruck_eq (f : Fin nf) :
+    ctStruck f true false = ctCutLeft f ∧ ctStruck f false false = ctCutRightG f := by
+  have hF : (ctStruck f true false).g.field = (ctCutLeft f).g.field := by
+    funext h; fin_cases h <;> rfl
+  constructor
+  · exact congrArg (fun F : Fin 8 → FieldKind nf => ({
+      g :=
+        { nV := 4
+          nH := 8
+          vtx := ![0, 0, 1, 1, 2, 2, 3, 3]
+          kind := ![.target, .current f, .current f, .ctQuark f 1]
+          pair := ![3, 4, 7, 0, 1, 6, 5, 2]
+          pair_invol := by decide
+          field := F }
+      side := ![true, true, false, true] } : CutGraph nf)) hF
+  · exact congrArg (fun F : Fin 8 → FieldKind nf => ({
+      g :=
+        { nV := 4
+          nH := 8
+          vtx := ![0, 0, 1, 1, 2, 2, 3, 3]
+          kind := ![.target, .current f, .current f, .ctQuark f 1]
+          pair := ![3, 4, 7, 0, 1, 6, 5, 2]
+          pair_invol := by decide
+          field := F }
+      side := ![true, true, false, false] } : CutGraph nf)) hF
+
+/-- **[P4.h13.z16]** The residue term [GE.E27r] of the right cut-line counterterm. -/
+theorem struckCt_ctCutRightG (f : Fin nf) (t : Term (ctCutRightG f))
+    (hl : t.route.loopCoeff 6 = t.route.loopCoeff 2) (hq : t.route.qCoeff 6 = t.route.qCoeff 2) :
+    struckCt t = some (t.withRes fun h => if h = 2 then some .cut else if h = 6 then some .prop else none) := by
+  have hg : (ctCutRightG f).g.gPower = 2 := by
+    simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower]
+  have hs : struckLines t = [(2, 6)] := by
+    unfold struckLines
+    rw [ite_eq_left hg]
+    change ([2] : List (Fin 8)).flatMap (fun c =>
+      (([2, 6] : List (Fin 8)).filter fun u => !Canon.isCut (ctCutRightG f) u &&
+        t.route.qCoeff u == t.route.qCoeff c &&
+        (List.finRange (ctCutRightG f).g.loops).all fun j =>
+          t.route.loopCoeff u j == t.route.loopCoeff c j).map fun u => (c, u)) = _
+    have h2 : Canon.isCut (ctCutRightG f) 2 = true := rfl
+    have h6 : Canon.isCut (ctCutRightG f) 6 = false := rfl
+    simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.filter_cons,
+      List.filter_nil, h2, h6, hl, hq, beq_self_eq_true, Bool.not_false, Bool.not_true,
+      Bool.false_and, Bool.false_eq_true, ite_false]
+    simp
+  unfold struckCt
+  rw [hs]
+  simp (config := {decide := true})
+
+/-- **[P4.h13.z14]** `ctCutLeft` is a DIS graph. -/
+theorem ctCutLeft_isDIS (f : Fin nf) : (ctCutLeft f).IsDIS where
+  wf :=
+    { no_external := by intro h; fin_cases h <;> simp
+      dual := by intro h; fin_cases h <;> rfl
+      no_target_selfloop := by intro h; fin_cases h <;> simp
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig <;> exact .inl rfl
+      ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+      connected := FGraph.connected_of_root _ 0 fun v => by
+        fin_cases v
+        · rfl
+        · exact .single ⟨0, rfl, rfl⟩
+        · exact .single ⟨1, rfl, rfl⟩
+        · exact Relation.ReflTransGen.tail (.single ⟨0, rfl, rfl⟩) ⟨2, rfl, rfl⟩ }
+  one_target := Finset.card_eq_one.mpr ⟨0, by
+    ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+  currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+    intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+  no_eikonal := by intro v; fin_cases v <;> simp
+  no_pdfOp := by intro v a; fin_cases v <;> simp
+  cut_ok := by intro h _; fin_cases h <;> trivial
+  target_side := by intro v hv; fin_cases v <;> simp_all
+  target_cut := by
+    intro v hv s; fin_cases v <;> simp at hv
+    cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+  photon_reach := by
+    intro v hv; fin_cases v
+    · simp at hv
+    · exact ⟨1, f, rfl, .refl⟩
+    · exact ⟨2, f, rfl, .refl⟩
+    · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 7, rfl, rfl⟩⟩
+  no_target_leg := fun X hX => by
+    obtain ⟨h, hh, ht⟩ := hX.target_line
+    have hv := hX.vertex_ok _ hh
+    fin_cases h <;> simp [CutGraph.LegVertexOK] at hv ht
+
+/-- **[P4.h13.z14]** `ctCutRightG` is a DIS graph. -/
+theorem ctCutRightG_isDIS (f : Fin nf) : (ctCutRightG f).IsDIS where
+  wf :=
+    { no_external := by intro h; fin_cases h <;> simp
+      dual := by intro h; fin_cases h <;> rfl
+      no_target_selfloop := by intro h; fin_cases h <;> simp
+      signature := by
+        intro v sig hsig
+        fin_cases v <;> cases hsig <;> exact .inl rfl
+      ct_pos := by intro v j hj; fin_cases v <;> simp_all [VertexKind.ctOrder]
+      connected := FGraph.connected_of_root _ 0 fun v => by
+        fin_cases v
+        · rfl
+        · exact .single ⟨0, rfl, rfl⟩
+        · exact .single ⟨1, rfl, rfl⟩
+        · exact Relation.ReflTransGen.tail (.single ⟨0, rfl, rfl⟩) ⟨2, rfl, rfl⟩ }
+  one_target := Finset.card_eq_one.mpr ⟨0, by
+    ext v; fin_cases v <;> simp [CutGraph.verticesOfKind]⟩
+  currents := ⟨f, f, 1, 2, by simp, rfl, rfl, rfl, rfl, by
+    intro u f'' hu; fin_cases u <;> simp_all [VertexKind.photonFlavor]⟩
+  no_eikonal := by intro v; fin_cases v <;> simp
+  no_pdfOp := by intro v a; fin_cases v <;> simp
+  cut_ok := by intro h _; fin_cases h <;> trivial
+  target_side := by intro v hv; fin_cases v <;> simp_all
+  target_cut := by
+    intro v hv s; fin_cases v <;> simp at hv
+    cases s; exacts [⟨1, rfl, rfl⟩, ⟨0, rfl, rfl⟩]
+  photon_reach := by
+    intro v hv; fin_cases v
+    · simp at hv
+    · exact ⟨1, f, rfl, .refl⟩
+    · exact ⟨2, f, rfl, .refl⟩
+    · exact ⟨1, f, rfl, .single ⟨by simp, by simp, 7, rfl, rfl⟩⟩
+  no_target_leg := fun X hX => by
+    obtain ⟨h, hh, ht⟩ := hX.target_line
+    have hv := hX.vertex_ok _ hh
+    fin_cases h <;> simp [CutGraph.LegVertexOK] at hv ht
+
 section Current
 
 variable (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (μ : ℝ) (hQ : 0 < Q)
@@ -427,7 +615,7 @@ theorem disOneLoop_ctCurrentLeft :
   · simp (config := {decide := true}) [gluonReps, List.finRange_succ]
   · simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
       List.finRange_succ]
-  · refine quarkContraction_line t f (by decide) (fun h => by fin_cases h <;> simp)
+  · refine quarkContraction_line t f (by simp) (fun h => by fin_cases h <;> simp)
       (fun h => by fin_cases h <;> simp) (fun σ hσ => ?_) (fun σ hσ => ?_)
     · refine (colorFactorD_ctCurrentLeft f t.kin R σ).trans (ite_eq_left ?_)
       simp only [hσ 1, hσ 2, hσ 3, hσ 4, hσ 5, and_self]
@@ -436,6 +624,379 @@ theorem disOneLoop_ctCurrentLeft :
           colAt σ 2 = colAt σ 3 ∧ colAt σ 4 = colAt σ 5 := by
         by_contra hc; exact hσ (h'.trans (ite_eq_right hc))
       obtain ⟨x1, x2, x3, x4, x5⟩ := hc
+      intro h; fin_cases h <;> grind
+
+set_option maxHeartbeats 3200000 in
+/-- **[P4.h13.z12] The right current counterterm:** `ct(ctCurrent f 1) ×` Born. -/
+theorem disOneLoop_ctCurrentRight :
+    disOneLoop th radialDimReg ct (.quark f) (ctCurrentRight f) .F2 Q μ ε =
+      partonicTreeDelta (ctCurrentRight f) (ct (.ctCurrent f 1) ε * (th.charge f : ℂ) ^ 2) := by
+  have hD : (ctCurrentRight f).IsDIS := ((Set.Finite.mem_toFinset _).1 (ctCurrentRight_mem_disGraphs f)).1
+  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCurrentRight f) rfl
+    (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 2) (by simp [qSource, Fin.sum_univ_succ]))
+  have hpm := fun j h => loopCoeff_pm_ctCurrentRight f R j h
+  have htree : hardShape R = .tree := hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl
+    fun j => loopCoeff_ne_zero_of_pm R j 0 (hpm j)
+  have hT : (List.finRange (ctCurrentRight f).g.nH).filter (fun h =>
+      (ctCurrentRight f).g.kind ((ctCurrentRight f).g.vtx h) == .target) = [0, 1] := by
+    simp (config := {decide := true}) [List.finRange_succ]
+  obtain ⟨L, hL, hL0⟩ := externalPoint_one R (by simp [FGraph.loops]) hpm hT rfl rfl (photonMom 1 0 1 Q)
+  obtain ⟨hext, hon⟩ := insertions_of_no_uncut R fun u => by
+    fin_cases u <;> simp [Canon.isCut]
+  have hcut : cutReps (Γ := ctCurrentRight f) = [2] := by
+    simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]
+  rw [disOneLoop_one ct f hR hD (legs_of hT rfl rfl rfl rfl) hext hon hcut μ hQ ε hL]
+  set t := disTerm th ct R .F2 Q μ 1 hQ one_pos with ht
+  have hq : t.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R .F2 Q μ 1 hQ one_pos
+  have hK : t.propMom 2 L = lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)) := by
+    refine (propMom_base t.kin R 2 L).trans ?_
+    rw [hq]
+    refine lineMomentum_K R hL0 (funext fun j => ?_) ?_
+    · have e1 := congrFun (R.cons_loop 1) j
+      have p0 := congrFun (R.pair_loop 0) j
+      simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e1 p0
+      omega
+    · have e1 := R.cons_q 1
+      have p0 := R.pair_q 0
+      simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at e1 p0
+      omega
+  have hLd := lead_chain3 t ⟨0, L, 0, false⟩ 0
+    (lead_target t (fun _ => rfl) _ 0 (ho := 0) rfl)
+    (lead_cut t (fun _ => rfl) (fun _ => rfl) rfl 0 (ho := 2) rfl rfl rfl)
+    (lead_target t (fun _ => rfl) _ 0 (ho := 4) rfl)
+    (lead_current t _ [] (ho := 2) (f := f) rfl)
+    (lead_ctCurrent t _ (ho := 4) (f := f) (n := 1) rfl
+      (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]))
+  have hc : ctCoeff t ε = ct (.ctCurrent f 1) ε := by
+    simp [ctCoeff, Fin.prod_univ_succ, VertexKind.ctOrder]; rfl
+  have hC : Chain.sideConj ((ctCurrentRight f).side ((ctCurrentRight f).g.vtx 4)) (I * (t.kin.charge f : ℂ)) *
+      (1 * Chain.sideConj ((ctCurrentRight f).side ((ctCurrentRight f).g.vtx 2)) (I * (t.kin.charge f : ℂ))) =
+      (th.charge f : ℂ) ^ 2 := by
+    change star (I * (th.charge f : ℂ)) * (1 * (I * (th.charge f : ℂ))) = _
+    simp
+    linear_combination (-(th.charge f : ℂ) ^ 2) * I_sq
+  rw [hC] at hLd
+  rw [disEndpoint_line t L hQ h1 rfl hq rfl htree
+    (by simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower])
+    (by simp [ctOrderSum, Fin.sum_univ_succ, VertexKind.ctOrder]) (C := (th.charge f : ℂ) ^ 2) ?_, hc]
+  rw [← hK]
+  refine quarkDISNumerator_line t f _ 0 _ (a := 0) (b := 1) (hs := [2, 4]) ?_ ?_ rfl ?_ hLd ?_
+  · simp (config := {decide := true}) [openChain, hList, walkQuark, nextQuark, findField,
+      List.finRange_succ, List.find?, List.filter, ht, disTerm, Term.base, disKin]
+  · simp (config := {decide := true}) [gluonReps, List.finRange_succ]
+  · simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ]
+  · refine quarkContraction_line t f (by simp) (fun h => by fin_cases h <;> simp)
+      (fun h => by fin_cases h <;> simp) (fun σ hσ => ?_) (fun σ hσ => ?_)
+    · refine (colorFactorD_ctCurrentRight f t.kin R σ).trans (ite_eq_left ?_)
+      simp only [hσ 1, hσ 2, hσ 3, hσ 4, hσ 5, and_self]
+    · have h' := colorFactorD_ctCurrentRight f t.kin R σ
+      have hc : colAt σ 0 = colAt σ 3 ∧ colAt σ 1 = colAt σ 4 ∧ colAt σ 2 = colAt σ 5 ∧
+          colAt σ 2 = colAt σ 3 ∧ colAt σ 4 = colAt σ 5 := by
+        by_contra hc; exact hσ (h'.trans (ite_eq_right hc))
+      obtain ⟨x1, x2, x3, x4, x5⟩ := hc
+      intro h; fin_cases h <;> grind
+
+set_option maxHeartbeats 3200000 in
+/-- **[P4.h13.z18] The cut-line `ctQuark` left of the cut:** `−½ ct(ctQuark f 1) ×` Born. -/
+theorem disOneLoop_ctCutLeft (hG : th.gaugeParam = 1) :
+    disOneLoop th radialDimReg ct (.quark f) (ctCutLeft f) .F2 Q μ ε =
+      partonicTreeDelta (ctCutLeft f) (1 / 2 * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2)) := by
+  have hD := ctCutLeft_isDIS f
+  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCutLeft f) rfl
+    (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
+  have eqs : ∀ j, R.loopCoeff 1 j = -R.loopCoeff 0 j ∧ R.loopCoeff 3 j = -R.loopCoeff 0 j ∧
+      R.loopCoeff 2 j = R.loopCoeff 0 j ∧ R.loopCoeff 7 j = -R.loopCoeff 0 j ∧
+      R.loopCoeff 6 j = R.loopCoeff 0 j ∧ R.loopCoeff 5 j = -R.loopCoeff 0 j ∧
+      R.loopCoeff 4 j = R.loopCoeff 0 j := by
+    intro j
+    have e0 := congrFun (R.cons_loop 0) j
+    have e1 := congrFun (R.cons_loop 1) j
+    have e2 := congrFun (R.cons_loop 2) j
+    have e3 := congrFun (R.cons_loop 3) j
+    have p0 := congrFun (R.pair_loop 0) j
+    have p2 := congrFun (R.pair_loop 2) j
+    have p5 := congrFun (R.pair_loop 5) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e0 e1 e2 e3 p0 p2 p5
+    omega
+  have qeqs : R.qCoeff 1 = -R.qCoeff 0 ∧ R.qCoeff 2 = R.qCoeff 0 + 1 ∧ R.qCoeff 6 = R.qCoeff 0 + 1 ∧
+      R.qCoeff 7 = -(R.qCoeff 0 + 1) ∧ R.qCoeff 5 = -(R.qCoeff 0 + 1) := by
+    have e0 := R.cons_q 0
+    have e1 := R.cons_q 1
+    have e3 := R.cons_q 3
+    have p0 := R.pair_q 0
+    have p2 := R.pair_q 2
+    have p5 := R.pair_q 5
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at e0 e1 e3 p0 p2 p5
+    omega
+  have hpm : ∀ j h, R.loopCoeff h j = R.loopCoeff 0 j ∨ R.loopCoeff h j = -R.loopCoeff 0 j := by
+    intro j h
+    obtain ⟨x1, x3, x2, x7, x6, x5, x4⟩ := eqs j
+    fin_cases h
+    exacts [.inl rfl, .inr x1, .inl x2, .inr x3, .inl x4, .inr x5, .inl x6, .inr x7]
+  have hl62 : R.loopCoeff 6 = R.loopCoeff 2 := funext fun j => by
+    obtain ⟨-, -, x2, -, x6, -, -⟩ := eqs j; rw [x2, x6]
+  have hq62 : R.qCoeff 6 = R.qCoeff 2 := by omega
+  have htree : hardShape R = .tree := hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl
+    fun j => loopCoeff_ne_zero_of_pm R j 0 (hpm j)
+  have hT : (List.finRange (ctCutLeft f).g.nH).filter (fun h =>
+      (ctCutLeft f).g.kind ((ctCutLeft f).g.vtx h) == .target) = [0, 1] := by
+    simp (config := {decide := true}) [List.finRange_succ]
+  obtain ⟨L, hL, hL0⟩ := externalPoint_one R (by simp [FGraph.loops]) hpm hT rfl rfl (photonMom 1 0 1 Q)
+  have hext : externalInsertion R = false := by
+    have hj0 : ∃ j : Fin (ctCutLeft f).g.loops, R.loopCoeff 0 j ≠ 0 :=
+      ⟨⟨0, by simp [FGraph.loops]⟩, loopCoeff_ne_zero_of_pm R _ 0 (hpm _)⟩
+    obtain ⟨j, hj⟩ := hj0
+    obtain ⟨x1, x3, x2, x7, x6, x5, x4⟩ := eqs j
+    obtain ⟨q1, q2, q6, q7, q5⟩ := qeqs
+    have p0 := R.pair_q 0
+    have p1 := R.pair_q 1
+    simp at p0 p1
+    rw [Bool.eq_false_iff]
+    intro H
+    simp only [externalInsertion, List.any_eq_true, List.mem_finRange, true_and, Bool.and_eq_true,
+      Bool.not_eq_true', beq_eq_false_iff_ne, bne_iff_ne, beq_iff_eq, List.all_eq_true, forall_const,
+      Bool.or_eq_true] at H
+    obtain ⟨u, ⟨⟨⟨⟨u1, u2⟩, u3⟩, -⟩, k, ⟨kT, -⟩, hsame⟩⟩ := H
+    have hsame' : (R.qCoeff u = R.qCoeff k ∧ R.loopCoeff u j = R.loopCoeff k j) ∨
+        (R.qCoeff u = -R.qCoeff k ∧ R.loopCoeff u j = -R.loopCoeff k j) := by
+      rcases hsame with ⟨x, y⟩ | ⟨x, y⟩
+      · exact .inl ⟨x, y j⟩
+      · exact .inr ⟨x.trans (R.pair_q k), (y j).trans (congrFun (R.pair_loop k) j)⟩
+    clear hsame
+    fin_cases u <;> simp [Canon.isCut] at u1 u2 u3 <;> fin_cases k <;> simp at kT hsame' <;> omega
+  have hon : ∀ t : Term (ctCutLeft f), t.route = R → onShellInsertion t = true := by
+    rintro t rfl
+    exact onShellInsertion_of_same t (u := 2) (k := 6) rfl (by simp) (by simp) (by simp) rfl (by simp)
+      hl62.symm hq62.symm
+  have hcut : cutReps (Γ := ctCutLeft f) = [6] := by
+    simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]
+  refine disOneLoop_cutCt ct f hR hD (legs_of hT rfl rfl rfl rfl) hext hon hG hcut μ hQ ε hL
+    (struckCt_ctCutLeft f _) ?_
+  set t0 := disTerm th ct R .F2 Q μ 1 hQ one_pos with ht0
+  have hq : t0.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R .F2 Q μ 1 hQ one_pos
+  have hK : t0.vertexMom 6 L = lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)) := by
+    refine (vertexMom_base t0.kin R 6 L).trans ?_
+    rw [hq]
+    exact lineMomentum_K R hL0 (funext fun j => (eqs j).2.2.2.2.1) qeqs.2.2.1
+  set r : Fin (ctCutLeft f).g.nH → Option (LineRes (ctCutLeft f)) := ctCutLeftRes f with hr
+  have hLd := lead_chain4 (t0.withRes r) ⟨0, L, 0, false⟩ 0
+    (lead_target (t0.withRes r) (fun _ => rfl) _ 0 (ho := 0) rfl)
+    (lead_resProp (t0.withRes r) (fun _ => rfl) _ 0 (ho := 2) rfl rfl rfl)
+    (lead_resCut (t0.withRes r) (fun _ => rfl) _ 0 (ho := 6) rfl rfl rfl rfl)
+    (lead_target (t0.withRes r) (fun _ => rfl) _ 0 (ho := 4) rfl)
+    (lead_current (t0.withRes r) _ [] (ho := 2) (f := f) rfl)
+    (lead_ctQuark (t0.withRes r) (H := ⟨0, L, 0, false⟩) rfl (ho := 6) (f := f) (n := 1) rfl
+      (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]))
+    (lead_current (t0.withRes r) _ [] (ho := 4) (f := f) rfl)
+  have hc : ctCoeff (t0.withRes r) ε = ct (.ctQuark f 1) ε := by
+    simp [ctCoeff, Fin.prod_univ_succ, VertexKind.ctOrder]; rfl
+  obtain ⟨C, hC⟩ : ∃ C : ℂ, C = -(th.charge f : ℂ) ^ 2 := ⟨_, rfl⟩
+  replace hLd : Lead (chainLineD (t0.withRes r) ⟨0, L, 0, false⟩ 0 .metric [0, 2, 6, 4] []) C
+      [.idx (ctCutLeft f).g.nH, .vec (cvec (t0.vertexMom 6 L)), .idx (ctCutLeft f).g.nH] := by
+    convert hLd using 1
+    swap
+    · rfl
+    rw [hC]
+    change _ = star (I * (th.charge f : ℂ)) * (1 * (I * (I * (I * (th.charge f : ℂ)))))
+    simp
+    ring_nf
+    simp only [I_sq, show (I : ℂ) ^ 4 = 1 from I_pow_four]
+    try ring
+  rw [← hC, disEndpoint_line (t0.withRes r) L hQ h1 rfl hq rfl htree
+    (by simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower])
+    (by simp [ctOrderSum, Fin.sum_univ_succ, VertexKind.ctOrder]) (C := C) ?_, hc]
+  rw [← hK]
+  refine quarkDISNumerator_line (t0.withRes r) f _ 0 _ (a := 0) (b := 1) (hs := [2, 6, 4]) ?_ ?_ rfl ?_ hLd ?_
+  · simp (config := {decide := true}) [openChain, hList, walkQuark, nextQuark, findField,
+      List.finRange_succ, List.find?, List.filter, ht0, disTerm, Term.base, disKin, Term.withRes]
+  · simp (config := {decide := true}) [gluonReps, List.finRange_succ]
+  · simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ]
+  · refine quarkContraction_line (t0.withRes r) f (by simp) (fun h => by fin_cases h <;> simp)
+      (fun h => by fin_cases h <;> simp) (fun σ hσ => ?_) (fun σ hσ => ?_)
+    · rw [colorFactorD_eq_vertexLine]
+      refine (congrArg₂ (· * ·) (Finset.prod_eq_one fun v _ => ?_)
+        (Finset.prod_eq_one fun h _ => ?_)).trans (one_mul 1)
+      · exact vertexColor_line (t0.withRes r) f (fun h => by fin_cases h <;> simp) hσ v
+          (by fin_cases v <;> simp) (by fin_cases v <;> simp (config := {decide := true}) [findField, hList,
+            List.finRange_succ]) (by fin_cases v <;> simp (config := {decide := true}) [findField, hList,
+            List.finRange_succ])
+      · rw [lineColor_quark (f := f) σ (by fin_cases h <;> simp)]
+        exact ite_eq_left ((hσ h).trans (hσ _).symm)
+    · rw [colorFactorD_eq_vertexLine] at hσ
+      have hV := Finset.prod_ne_zero_iff.1 (left_ne_zero_of_mul hσ)
+      have hLn := Finset.prod_ne_zero_iff.1 (right_ne_zero_of_mul hσ)
+      have ln : ∀ h : Fin 8, h < (ctCutLeft f).g.pair h → colAt σ h = colAt σ ((ctCutLeft f).g.pair h) := by
+        intro h hlt
+        by_contra hc
+        exact hLn h (Finset.mem_filter.2 ⟨Finset.mem_univ _, hlt⟩)
+          ((lineColor_quark (f := f) σ (by fin_cases h <;> simp)).trans (ite_eq_right hc))
+      have x0 := ln 0 (by simp [Fin.lt_def])
+      have x1 := ln 1 (by simp [Fin.lt_def])
+      have x2 := ln 2 (by simp [Fin.lt_def])
+      have x5 := ln 5 (by simp [Fin.lt_def])
+      have y1 := vertexColor_ne_zero (t0.withRes r) f (v := 1) (o := 2) (i := 3) (by simp)
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ])
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) (hV 1 (Finset.mem_univ _))
+      have y2 := vertexColor_ne_zero (t0.withRes r) f (v := 2) (o := 4) (i := 5) (by simp)
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ])
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) (hV 2 (Finset.mem_univ _))
+      have y3 := vertexColor_ne_zero (t0.withRes r) f (v := 3) (o := 6) (i := 7) (by simp)
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ])
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) (hV 3 (Finset.mem_univ _))
+      simp at x0 x1 x2 x5
+      intro h; fin_cases h <;> grind
+
+set_option maxHeartbeats 3200000 in
+/-- **[P4.h13.z19] The cut-line `ctQuark` right of the cut:** `−½ ct(ctQuark f 1) ×` Born. -/
+theorem disOneLoop_ctCutRight (hG : th.gaugeParam = 1) :
+    disOneLoop th radialDimReg ct (.quark f) (ctCutRightG f) .F2 Q μ ε =
+      partonicTreeDelta (ctCutRightG f) (1 / 2 * (ct (.ctQuark f 1) ε * -(th.charge f : ℂ) ^ 2)) := by
+  have hD := ctCutRightG_isDIS f
+  obtain ⟨R, hR⟩ := exists_routing_of_canonical (ctCutRightG f) rfl
+    (canonicalRouting_isSome _ hD.wf (Nat.zero_lt_succ 3) (by simp [qSource, Fin.sum_univ_succ]))
+  have eqs : ∀ j, R.loopCoeff 1 j = -R.loopCoeff 0 j ∧ R.loopCoeff 3 j = -R.loopCoeff 0 j ∧
+      R.loopCoeff 2 j = R.loopCoeff 0 j ∧ R.loopCoeff 7 j = -R.loopCoeff 0 j ∧
+      R.loopCoeff 6 j = R.loopCoeff 0 j ∧ R.loopCoeff 5 j = -R.loopCoeff 0 j ∧
+      R.loopCoeff 4 j = R.loopCoeff 0 j := by
+    intro j
+    have e0 := congrFun (R.cons_loop 0) j
+    have e1 := congrFun (R.cons_loop 1) j
+    have e2 := congrFun (R.cons_loop 2) j
+    have e3 := congrFun (R.cons_loop 3) j
+    have p0 := congrFun (R.pair_loop 0) j
+    have p2 := congrFun (R.pair_loop 2) j
+    have p5 := congrFun (R.pair_loop 5) j
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e0 e1 e2 e3 p0 p2 p5
+    omega
+  have qeqs : R.qCoeff 1 = -R.qCoeff 0 ∧ R.qCoeff 2 = R.qCoeff 0 + 1 ∧ R.qCoeff 6 = R.qCoeff 0 + 1 ∧
+      R.qCoeff 7 = -(R.qCoeff 0 + 1) ∧ R.qCoeff 5 = -(R.qCoeff 0 + 1) := by
+    have e0 := R.cons_q 0
+    have e1 := R.cons_q 1
+    have e3 := R.cons_q 3
+    have p0 := R.pair_q 0
+    have p2 := R.pair_q 2
+    have p5 := R.pair_q 5
+    simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ, qSource] at e0 e1 e3 p0 p2 p5
+    omega
+  have hpm : ∀ j h, R.loopCoeff h j = R.loopCoeff 0 j ∨ R.loopCoeff h j = -R.loopCoeff 0 j := by
+    intro j h
+    obtain ⟨x1, x3, x2, x7, x6, x5, x4⟩ := eqs j
+    fin_cases h
+    exacts [.inl rfl, .inr x1, .inl x2, .inr x3, .inl x4, .inr x5, .inl x6, .inr x7]
+  have hl62 : R.loopCoeff 6 = R.loopCoeff 2 := funext fun j => by
+    obtain ⟨-, -, x2, -, x6, -, -⟩ := eqs j; rw [x2, x6]
+  have hq62 : R.qCoeff 6 = R.qCoeff 2 := by omega
+  have htree : hardShape R = .tree := hardShape_eq_tree_of R (by simp [FGraph.loops]) 0 rfl
+    fun j => loopCoeff_ne_zero_of_pm R j 0 (hpm j)
+  have hT : (List.finRange (ctCutRightG f).g.nH).filter (fun h =>
+      (ctCutRightG f).g.kind ((ctCutRightG f).g.vtx h) == .target) = [0, 1] := by
+    simp (config := {decide := true}) [List.finRange_succ]
+  obtain ⟨L, hL, hL0⟩ := externalPoint_one R (by simp [FGraph.loops]) hpm hT rfl rfl (photonMom 1 0 1 Q)
+  have hext : externalInsertion R = false := by
+    have hj0 : ∃ j : Fin (ctCutRightG f).g.loops, R.loopCoeff 0 j ≠ 0 :=
+      ⟨⟨0, by simp [FGraph.loops]⟩, loopCoeff_ne_zero_of_pm R _ 0 (hpm _)⟩
+    obtain ⟨j, hj⟩ := hj0
+    obtain ⟨x1, x3, x2, x7, x6, x5, x4⟩ := eqs j
+    obtain ⟨q1, q2, q6, q7, q5⟩ := qeqs
+    have p0 := R.pair_q 0
+    have p1 := R.pair_q 1
+    simp at p0 p1
+    rw [Bool.eq_false_iff]
+    intro H
+    simp only [externalInsertion, List.any_eq_true, List.mem_finRange, true_and, Bool.and_eq_true,
+      Bool.not_eq_true', beq_eq_false_iff_ne, bne_iff_ne, beq_iff_eq, List.all_eq_true, forall_const,
+      Bool.or_eq_true] at H
+    obtain ⟨u, ⟨⟨⟨⟨u1, u2⟩, u3⟩, -⟩, k, ⟨kT, -⟩, hsame⟩⟩ := H
+    have hsame' : (R.qCoeff u = R.qCoeff k ∧ R.loopCoeff u j = R.loopCoeff k j) ∨
+        (R.qCoeff u = -R.qCoeff k ∧ R.loopCoeff u j = -R.loopCoeff k j) := by
+      rcases hsame with ⟨x, y⟩ | ⟨x, y⟩
+      · exact .inl ⟨x, y j⟩
+      · exact .inr ⟨x.trans (R.pair_q k), (y j).trans (congrFun (R.pair_loop k) j)⟩
+    clear hsame
+    fin_cases u <;> simp [Canon.isCut] at u1 u2 u3 <;> fin_cases k <;> simp at kT hsame' <;> omega
+  have hon : ∀ t : Term (ctCutRightG f), t.route = R → onShellInsertion t = true := by
+    rintro t rfl
+    exact onShellInsertion_of_same t (u := 6) (k := 2) rfl (by simp) (by simp) (by simp) rfl (by simp)
+      hl62 hq62
+  have hcut : cutReps (Γ := ctCutRightG f) = [2] := by
+    simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ]
+  refine disOneLoop_cutCt ct f hR hD (legs_of hT rfl rfl rfl rfl) hext hon hG hcut μ hQ ε hL
+    (struckCt_ctCutRightG f _ hl62 hq62) ?_
+  set t0 := disTerm th ct R .F2 Q μ 1 hQ one_pos with ht0
+  have hq : t0.kin.q = photonMom 1 0 1 Q := disTerm_q th ct R .F2 Q μ 1 hQ one_pos
+  have hK : t0.vertexMom 6 L = lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)) := by
+    refine (vertexMom_base t0.kin R 6 L).trans ?_
+    rw [hq]
+    exact lineMomentum_K R hL0 (funext fun j => (eqs j).2.2.2.2.1) qeqs.2.2.1
+  set r : Fin (ctCutRightG f).g.nH → Option (LineRes (ctCutRightG f)) := fun h => if h = 2 then some .cut else if h = 6 then some .prop else none with hr
+  have hLd := lead_chain4 (t0.withRes r) ⟨0, L, 0, false⟩ 0
+    (lead_target (t0.withRes r) (fun _ => rfl) _ 0 (ho := 0) rfl)
+    (lead_resCut (t0.withRes r) (fun _ => rfl) _ 0 (ho := 2) rfl rfl rfl rfl)
+    (lead_resProp (t0.withRes r) (fun _ => rfl) _ 0 (ho := 6) rfl rfl rfl)
+    (lead_target (t0.withRes r) (fun _ => rfl) _ 0 (ho := 4) rfl)
+    (lead_current (t0.withRes r) _ [] (ho := 2) (f := f) rfl)
+    (lead_ctQuark (t0.withRes r) (H := ⟨0, L, 0, false⟩) rfl (ho := 6) (f := f) (n := 1) rfl
+      (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]))
+    (lead_current (t0.withRes r) _ [] (ho := 4) (f := f) rfl)
+  have hc : ctCoeff (t0.withRes r) ε = ct (.ctQuark f 1) ε := by
+    simp [ctCoeff, Fin.prod_univ_succ, VertexKind.ctOrder]; rfl
+  obtain ⟨C, hC⟩ : ∃ C : ℂ, C = -(th.charge f : ℂ) ^ 2 := ⟨_, rfl⟩
+  replace hLd : Lead (chainLineD (t0.withRes r) ⟨0, L, 0, false⟩ 0 .metric [0, 2, 6, 4] []) C
+      [.idx (ctCutRightG f).g.nH, .vec (cvec (t0.vertexMom 6 L)), .idx (ctCutRightG f).g.nH] := by
+    convert hLd using 1
+    swap
+    · rfl
+    rw [hC]
+    change _ = star (I * (th.charge f : ℂ)) * (star I * (star I * (1 * (I * (th.charge f : ℂ)))))
+    simp
+    ring_nf
+    simp only [I_sq, show (I : ℂ) ^ 4 = 1 from I_pow_four]
+    try ring
+  rw [← hC, disEndpoint_line (t0.withRes r) L hQ h1 rfl hq rfl htree
+    (by simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower])
+    (by simp [ctOrderSum, Fin.sum_univ_succ, VertexKind.ctOrder]) (C := C) ?_, hc]
+  rw [← hK]
+  refine quarkDISNumerator_line (t0.withRes r) f _ 0 _ (a := 0) (b := 1) (hs := [2, 6, 4]) ?_ ?_ rfl ?_ hLd ?_
+  · simp (config := {decide := true}) [openChain, hList, walkQuark, nextQuark, findField,
+      List.finRange_succ, List.find?, List.filter, ht0, disTerm, Term.base, disKin, Term.withRes]
+  · simp (config := {decide := true}) [gluonReps, List.finRange_succ]
+  · simp (config := {decide := true}) [closedFermionLoops, walkQuark, nextQuark, findField, hList,
+      List.finRange_succ]
+  · refine quarkContraction_line (t0.withRes r) f (by simp) (fun h => by fin_cases h <;> simp)
+      (fun h => by fin_cases h <;> simp) (fun σ hσ => ?_) (fun σ hσ => ?_)
+    · rw [colorFactorD_eq_vertexLine]
+      refine (congrArg₂ (· * ·) (Finset.prod_eq_one fun v _ => ?_)
+        (Finset.prod_eq_one fun h _ => ?_)).trans (one_mul 1)
+      · exact vertexColor_line (t0.withRes r) f (fun h => by fin_cases h <;> simp) hσ v
+          (by fin_cases v <;> simp) (by fin_cases v <;> simp (config := {decide := true}) [findField, hList,
+            List.finRange_succ]) (by fin_cases v <;> simp (config := {decide := true}) [findField, hList,
+            List.finRange_succ])
+      · rw [lineColor_quark (f := f) σ (by fin_cases h <;> simp)]
+        exact ite_eq_left ((hσ h).trans (hσ _).symm)
+    · rw [colorFactorD_eq_vertexLine] at hσ
+      have hV := Finset.prod_ne_zero_iff.1 (left_ne_zero_of_mul hσ)
+      have hLn := Finset.prod_ne_zero_iff.1 (right_ne_zero_of_mul hσ)
+      have ln : ∀ h : Fin 8, h < (ctCutRightG f).g.pair h → colAt σ h = colAt σ ((ctCutRightG f).g.pair h) := by
+        intro h hlt
+        by_contra hc
+        exact hLn h (Finset.mem_filter.2 ⟨Finset.mem_univ _, hlt⟩)
+          ((lineColor_quark (f := f) σ (by fin_cases h <;> simp)).trans (ite_eq_right hc))
+      have x0 := ln 0 (by simp [Fin.lt_def])
+      have x1 := ln 1 (by simp [Fin.lt_def])
+      have x2 := ln 2 (by simp [Fin.lt_def])
+      have x5 := ln 5 (by simp [Fin.lt_def])
+      have y1 := vertexColor_ne_zero (t0.withRes r) f (v := 1) (o := 2) (i := 3) (by simp)
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ])
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) (hV 1 (Finset.mem_univ _))
+      have y2 := vertexColor_ne_zero (t0.withRes r) f (v := 2) (o := 4) (i := 5) (by simp)
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ])
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) (hV 2 (Finset.mem_univ _))
+      have y3 := vertexColor_ne_zero (t0.withRes r) f (v := 3) (o := 6) (i := 7) (by simp)
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ])
+        (by simp (config := {decide := true}) [findField, hList, List.finRange_succ]) (hV 3 (Finset.mem_univ _))
+      simp at x0 x1 x2 x5
       intro h; fin_cases h <;> grind
 
 end Current
