@@ -708,7 +708,7 @@ theorem termEvalDAt_adjTerm₀_cut (f : Fin nf) (left anti : Bool) (k : Kin nf)
   have hoff : (orderOneAdjacentGraph f left anti).g.vtx (adjCutEnd left) ∉ ({0} : Finset (Fin 4)) ∧
       (orderOneAdjacentGraph f left anti).g.vtx
         ((orderOneAdjacentGraph f left anti).g.pair (adjCutEnd left)) ∉ ({0} : Finset (Fin 4)) := by
-    cases left <;> exact ⟨by decide, by decide⟩
+    cases left <;> constructor <;> simp [adjCutEnd]
   have hmom := fun (k' : Kin nf) L => (projTerm_momenta (Γ := orderOneAdjacentGraph f left anti)
     (.quark (0 : Fin 10) (1 : Fin 10)) ({0} : Finset (Fin 4)) k' R hin (adjCutEnd left) L).1
   have hF : ∀ L, (adjTerm₀ f left anti k R).factorTerm.propMom (adjCutEnd left) L =
