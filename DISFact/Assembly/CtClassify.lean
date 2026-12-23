@@ -18,7 +18,7 @@ variable {th : QCDTheory} {nf : ℕ}
 
 /-- **[R.15a.3.p2h.h1]** A vanishing criterion depending only on the routing and DIS kinematics
 applies both to the graph expression and to every subtraction term. -/
-private theorem evalD_disExpr_and_regions_of_routing
+theorem evalD_disExpr_and_regions_of_routing
     (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf}
     (i : StructFn) (x Q μr : ℝ) (ε : ℂ) (P : MomentumRouting Γ → Prop)
     (hR : ∀ R, routing Γ = some R → P R)
@@ -75,7 +75,7 @@ theorem evalD_disExpr_and_regions_of_onShellInsertion
 
 /-- **[R.15a.3.p2h.h3]** Vanishing of the reduced light-front integrand at every hard direction
 implies vanishing of the bare radial dim-reg value. -/
-private theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Term Γ)
+theorem termEvalDBare_eq_zero_of_termEvalDAt {Γ : CutGraph nf} (t : Term Γ)
     (hr : ∀ r hard dir lsq ℓ η ε, termEvalDAt (t.withRes r) hard dir lsq ℓ η ε = 0)
     (hbl : ∀ hard dir lsq ℓ η ε, termEvalDBlobAt t hard dir lsq ℓ η ε = 0) (ε : ℂ) :
     termEvalDBare radialDimReg t ε = 0 := by
