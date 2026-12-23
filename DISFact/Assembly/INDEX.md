@@ -981,6 +981,94 @@ P4.h8.w.h36 | DISFact.OrderOne.sum_adjacent | OrderOneWardSum.lean:243 | Index s
 P4.h8.w.h37 | DISFact.OrderOne.colorFactorD_wilson_eq | OrderOneWardSum.lean:330 | Colour factor of the Wilson graph on an assignment
 P4.h8.w.h38 | DISFact.OrderOne.vertexColorFactor_wilson_op | OrderOneWardSum.lean:365 | Operator colour deltas of the Wilson graph
 P4.h8.w.h39 | DISFact.OrderOne.sum_wilson | OrderOneWardSum.lean:383 | Index sum of the Wilson graph; the antiquark orientation has the sign of Q7
+P4.h10.a.c0 | DISFact.OrderTwo.legVertexOK_of_inner | OrderTwoClassify.lean:27 | An inner vertex of a DIS graph may belong to a target-leg correction
+P4.h10.a.c1 | DISFact.OrderTwo.isTargetLegCorrection_one | OrderTwoClassify.lean:32 | One vertex with a line to the target, self-loops, and at most one other line...
+P4.h10.a.c2 | DISFact.OrderTwo.isTargetLegCorrection_pair | OrderTwoClassify.lean:52 | Two joined vertices with a line to the target and at most one line to other v...
+P4.h10.a.c3 | DISFact.OrderTwo.false_of_tadpole | OrderTwoClassify.lean:83 | No tadpoles in a region graph
+P4.h10.a.c4 | DISFact.OrderTwo.not_gluonic_of_region | OrderTwoClassify.lean:176 | No three-gluon or ghost vertex
+P4.h10.a.c5 | DISFact.OrderTwo.orderTwo_vertices | OrderTwoClassify.lean:239 | Vertices of the order-two DIS graphs with a region
+P4.h10.a.c6a | DISFact.OrderTwo.skelPrev_eq | OrderTwoClassify.lean:350 | `skelPrev` inverts the quark flow
+P4.h10.a.c6b | DISFact.OrderTwo.skelPrev_eq_zero | OrderTwoClassify.lean:363 | A vertex that no quark line enters comes after the target
+P4.h10.a.c6 | DISFact.OrderTwo.exists_hasSkel | OrderTwoClassify.lean:370 | Skeleton of a graph whose vertices `V` have the kinds [P4.h10.a.d1]
+P4.h10.a.c7 | DISFact.OrderTwo.HasSkel.line | OrderTwoClassify.lean:474 | Every half-edge gives a line of the skeleton
+P4.h10.a.c8 | DISFact.OrderTwo.skel_local | OrderTwoClassify.lean:489 | Restrictions at the first `qqg` vertex `x`
+P4.h10.a.c9 | DISFact.OrderTwo.skelOK_of_region | OrderTwoClassify.lean:574 | The skeleton of a DIS graph with a region has the properties [P4.h10.a.d9]
+P4.h10.a.c10 | DISFact.OrderTwo.fin4_ext | OrderTwoClassify.lean:758 | A function on four values is fixed by its values
+P4.h10.a.c11 | DISFact.OrderTwo.flav_eq | OrderTwoClassify.lean:764 | Flavour conservation along the quark flow of a shape leaves the flavours of t...
+P4.h10.a.1 | DISFact.OrderTwo.mem_labellings_of_region_qqg | OrderTwoClassify.lean:794 | Classification without counterterms
+P4.h10.a.s1a | DISFact.OrderTwo.SkelDIS | OrderTwoMembers.lean:21 | Conditions on a skeleton that make the graph a DIS graph
+P4.h10.a.s1b | DISFact.OrderTwo.skelDIS_shape | OrderTwoMembers.lean:33 | The shapes satisfy [P4.h10.a.s1a]
+P4.h10.a.s1 | DISFact.OrderTwo.isDIS_of_hasSkel | OrderTwoMembers.lean:38 | A well-formed graph whose skeleton satisfies [P4.h10.a.s1a] is a DIS graph
+P4.h10.a.s2 | DISFact.OrderTwo.OrderTwoShape.graph_mem_disGraphs | OrderTwoMembers.lean:198 | Every representative [P4.h10.a.d6] is an order-two DIS graph
+P4.h10.a.d11 | DISFact.OrderTwo.ctStruck | OrderTwoRegions.lean:25 | The quark line `T – cur – ctQuark – cur – T`, with the counterterm on side `l...
+P4.h10.a.c12 | DISFact.OrderTwo.ctStruck_wf | OrderTwoRegions.lean:40 | [P4.h10.a.d11] is well-formed
+P4.h10.a.2 | DISFact.OrderTwo.mem_labellings_ctStruck | OrderTwoRegions.lean:70 | Classification of the `ctQuark` graphs
+P4.h10.a.d12 | DISFact.OrderTwo.OrderTwoShape.contents | OrderTwoRegions.lean:280 | The regions of a shape
+P4.h10.a.d12a | DISFact.OrderTwo.contentSet | OrderTwoRegions.lean:287 | Which vertices are collinear, for the content `(c, d)`
+P4.h10.a.d13 | DISFact.OrderTwo.ContentOK | OrderTwoRegions.lean:292 | Consequences of the region clauses for the content `(c, d)`
+P4.h10.a.c13 | DISFact.OrderTwo.mem_contents_of_contentOK | OrderTwoRegions.lean:306 | The contents allowed by [P4.h10.a.d13] are those of [P4.h10.a.d12]
+P4.h10.a.c14 | DISFact.OrderTwo.OrderTwoShape.mem_all | OrderTwoRegions.lean:312 | The list [P4.h10.a.d5a] is complete
+P4.h10.a.3 | DISFact.OrderTwo.region_content | OrderTwoRegions.lean:317 | Regions of the shapes
+P4.h10.a | DISFact.OrderTwo.orderTwo_classification | OrderTwoRegions.lean:435 | Classification of the order-two DIS graphs with a region
+P4.h10.b.2a | DISFact.OrderTwo.walkQuark_mem | OrderTwoScope.lean:21 | The quark walk [GE.E12a] stays in a set `C` of vertices closed under the quar...
+P4.h10.b.2 | DISFact.OrderTwo.evalD_eq_zero_of_offChain | OrderTwoScope.lean:53 | Off-chain vertices
+P4.h10.b.3 | DISFact.OrderTwo.evalD_eq_zero_of_skel | OrderTwoScope.lean:145 | Skeleton form of [P4.h10.b.2]
+P4.h10.b.4 | DISFact.OrderTwo.evalD_tadpole | OrderTwoScope.lean:202 | Quark tadpoles vanish
+P4.h10.b.5 | DISFact.OrderTwo.evalD_gluonTarget | OrderTwoScope.lean:218 | Gluon-target graphs are outside the evaluator's scope (B94 item 7)
+P4.h10.a.d14 | DISFact.OrderTwo.OrderTwoShape.live | OrderTwoScope.lean:232 | The shapes whose region terms the evaluator does not send to `0`
+P4.h10 | DISFact.OrderTwo.sum_regionTerm_two_eq_zero_or | OrderTwoScope.lean:243 | Region sums of the order-two DIS graphs
+P4.h10.a.m0 | DISFact.OrderTwo.map_field_eq | OrderTwoSkeleton.lean:25 | The species at a vertex that is no PDF operator are its signature
+P4.h10.a.m0a | DISFact.OrderTwo.exists_halfEdge | OrderTwoSkeleton.lean:31 | Every species of the signature has a half-edge
+P4.h10.a.m0b | DISFact.OrderTwo.field_mem | OrderTwoSkeleton.lean:40 | The species of a half-edge lies in the signature of its vertex
+P4.h10.a.m0c | DISFact.OrderTwo.halfEdge_unique | OrderTwoSkeleton.lean:48 | If the signature has no repeated species, a half-edge is fixed by its vertex...
+P4.h10.a.m1 | DISFact.OrderTwo.mem_labellings_of_match | OrderTwoSkeleton.lean:60 | Two well-formed graphs whose vertices correspond (kinds, sides), whose non-ta...
+P4.h10.a.d1 | DISFact.OrderTwo.skelKind | OrderTwoSkeleton.lean:156 | Vertex kinds of the graphs with two `qqg` vertices
+P4.h10.a.d2 | DISFact.OrderTwo.skelPrev | OrderTwoSkeleton.lean:160 | The vertex before `i + 1` along the quark flow `n` (`0` = target)
+P4.h10.a.d3 | DISFact.OrderTwo.HasSkel | OrderTwoSkeleton.lean:167 | Skeleton of a graph with vertices `V`
+P4.h10.a.m2 | DISFact.skel_sig | OrderTwoSkeleton.lean:182 | The signature of a non-target vertex of a skeleton
+P4.h10.a.m3 | DISFact.skelKind_succ_ne | OrderTwoSkeleton.lean:190 | Only the vertex `0` of a skeleton is the target
+P4.h10.a.m4 | DISFact.mem_labellings_of_hasSkel | OrderTwoSkeleton.lean:194 | Well-formed graphs with the same skeleton are relabellings of each other
+P4.h10.a.m5 | DISFact.swapNext | OrderTwoSkeleton.lean:230 | Exchanging the two `qqg` vertices of a skeleton
+P4.h10.a.m6 | DISFact.skelPrev_swapNext | OrderTwoSkeleton.lean:234 | `skelPrev` after exchanging the two `qqg` vertices
+P4.h10.a.m7 | DISFact.HasSkel.swap | OrderTwoSkeleton.lean:241 | The skeleton with the two `qqg` vertices exchanged
+P4.h10.a.d4a | DISFact.repVtx | OrderTwoSkeleton.lean:275 | Vertices of the half-edges
+P4.h10.a.d4b | DISFact.repField | OrderTwoSkeleton.lean:279 | The species of the half-edges [P4.h10.a.d4a], with the quark flow reversed fo...
+P4.h10.a.d4 | DISFact.repGraph | OrderTwoSkeleton.lean:287 | The graph with two `qqg` vertices, two target legs and pairing `p`
+P4.h10.a.d4c | DISFact.repVtxW | OrderTwoSkeleton.lean:301 | Vertices of the half-edges of the graphs with two gluon legs on the target
+P4.h10.a.d4d | DISFact.repFieldW | OrderTwoSkeleton.lean:304 | The species of the half-edges [P4.h10.a.d4c]
+P4.h10.a.d4e | DISFact.repGraphW | OrderTwoSkeleton.lean:312 | The quark line `T – cur – x – y – cur – T` with the gluons of `x` and `y` end...
+P4.h10.a.d5 | DISFact.OrderTwoShape | OrderTwoSkeleton.lean:336 | Shapes of the order-two DIS graphs with two `qqg` vertices and a region (`c`...
+P4.h10.a.d5a | DISFact.OrderTwoShape.all | OrderTwoSkeleton.lean:349 | All shapes
+P4.h10.a.d6 | DISFact.OrderTwoShape.graph | OrderTwoSkeleton.lean:356 | The representative graph of a shape
+P4.h10.a.d6a | DISFact.OrderTwoShape.flav | OrderTwoSkeleton.lean:376 | The flavours of the representative [P4.h10.a.d6]
+P4.h10.a.d7 | DISFact.OrderTwoShape.next | OrderTwoSkeleton.lean:382 | The quark flow of the representative [P4.h10.a.d6]
+P4.h10.a.d7a | DISFact.OrderTwoShape.joined | OrderTwoSkeleton.lean:393 | Whether the two gluon half-edges of the shape are joined
+P4.h10.a.d7b | DISFact.OrderTwoShape.sides | OrderTwoSkeleton.lean:398 | The sides of the two `qqg` vertices of the shape
+P4.h10.a.m8 | DISFact.connected_of_rank | OrderTwoSkeleton.lean:408 | A graph is connected if every vertex other than the root has a line to a vert...
+P4.h10.a.m9 | DISFact.repGraph_wf | OrderTwoSkeleton.lean:420 | [P4.h10.a.d4] is well-formed if the pairing joins dual species, has no fixed...
+P4.h10.a.m10 | DISFact.repQ | OrderTwoSkeleton.lean:455 | The quark half-edge of vertex `i + 1` in [P4.h10.a.d4]
+P4.h10.a.m11 | DISFact.eq_repQ | OrderTwoSkeleton.lean:458 | The half-edge [P4.h10.a.m10] is the only quark half-edge at its vertex
+P4.h10.a.m12 | DISFact.eq_repQ_not | OrderTwoSkeleton.lean:468 | The antiquark half-edge at a vertex of [P4.h10.a.d4]
+P4.h10.a.m13 | DISFact.eq_repG | OrderTwoSkeleton.lean:478 | The gluon half-edges of [P4.h10.a.d4] at the `qqg` vertices
+P4.h10.a.m14 | DISFact.repGraph_hasSkel | OrderTwoSkeleton.lean:489 | The skeleton of [P4.h10.a.d4], read off its pairing
+P4.h10.a.m15 | DISFact.repGraphW_wf | OrderTwoSkeleton.lean:512 | [P4.h10.a.d4e] is well-formed
+P4.h10.a.m16a | DISFact.repQW | OrderTwoSkeleton.lean:543 | The quark half-edge of vertex `i + 1` in [P4.h10.a.d4e]
+P4.h10.a.m16b | DISFact.eq_repQW | OrderTwoSkeleton.lean:546 | The quark and antiquark half-edges of [P4.h10.a.d4e]
+P4.h10.a.m16c | DISFact.eq_repGW | OrderTwoSkeleton.lean:558 | The gluon half-edges of [P4.h10.a.d4e] at the `qqg` vertices
+P4.h10.a.m16 | DISFact.repGraphW_hasSkel | OrderTwoSkeleton.lean:568 | The skeleton of [P4.h10.a.d4e]
+P4.h10.a.m17 | DISFact.OrderTwoShape.graph_spec | OrderTwoSkeleton.lean:588 | Every representative is well-formed and has the skeleton of its shape
+P4.h10.a.d8 | DISFact.SkelLine | OrderTwoSkeleton.lean:619 | Vertex `i + 1` has a line to `w` in the skeleton `(n, J)`
+P4.h10.a.d8a | DISFact.skelSide | OrderTwoSkeleton.lean:624 | The sides of the vertices of a skeleton
+P4.h10.a.d9 | DISFact.SkelOK | OrderTwoSkeleton.lean:632 | Consequences of `IsDIS` and of a region for a skeleton
+P4.h10.a.d10 | DISFact.IsShape | OrderTwoSkeleton.lean:648 | `(n, J, sx, sy)` is the skeleton of a shape
+P4.h10.a.d9a | DISFact.decSkelOK | OrderTwoSkeleton.lean:654 | [P4.h10.a.d9] is decidable
+P4.h10.a.d10a | DISFact.decIsShape | OrderTwoSkeleton.lean:670 | [P4.h10.a.d10] is decidable
+P4.h10.a.m18 | DISFact.isShape_of_skelOK | OrderTwoSkeleton.lean:678 | A skeleton with the properties [P4.h10.a.d9] is the skeleton of a shape, up t...
+P4.h10.b.1a | DISFact.OrderTwo.routing_trivalent | OrderTwoZeros.lean:17 | Conservation at a trivalent vertex without photon
+P4.h10.b.1b | DISFact.OrderTwo.routing_selfEnergy | OrderTwoZeros.lean:39 | Two trivalent vertices joined by two lines `i – i'` and `g – g'`
+P4.h10.b.1c | DISFact.OrderTwo.struckCt_eq_none | OrderTwoZeros.lean:62 | Without `ctQuark` vertices there is no residue term [GE.E27r]
+P4.h10.b.1d | DISFact.OrderTwo.onShellInsertion_of_struck | OrderTwoZeros.lean:76 | The virtual struck-line self-energy is an on-shell insertion [GE.E27b] for ev...
+P4.h10.b.1 | DISFact.OrderTwo.evalD_struck_virtual | OrderTwoZeros.lean:162 | The virtual struck-line self-energy vanishes
 R.15a.3.p2j.h18 | DISFact.CtGraphs.flatMatD_metric_lT | PartnerIdentity.lean:25 | [GE.E24g] of the metric Born line `c γ^μ v̸ γ_μ` plus a zero `l̸_T` term
 R.15a.3.p2j.h19 | DISFact.CtGraphs.flatMatD_momenta_lT | PartnerIdentity.lean:41 | [GE.E24g] of the momenta Born line `c P̸ v̸ P̸` plus a zero `l̸_T` term
 R.15a.3.p2j.h22 | DISFact.CtGraphs.photonChainMat | PartnerIdentity.lean:54 | Photon matrix of the Born chain in a photon mode [GE.E24b]
@@ -1793,7 +1881,7 @@ P5.V.d2 | DISFact.GE.StruckBasis.abs_minor | WitnessStruckRouting.lean:228 | The
 P5.V.d2 | DISFact.GE.StruckGraph.cutReps_real | WitnessStruckRouting.lean:237 | The two cut lines of the real cut
 P5.V.d2 | DISFact.GE.cutMat_det_two | WitnessStruckRouting.lean:267 | A `2 × 2` cut matrix
 P5.V.d2 | DISFact.GE.StruckBasis.real | WitnessStruckRouting.lean:276 | On the real cut two solve loops leave no free loop, and the cut matrix has de...
-P5.V.d2 | DISFact.GE.StruckBasis.solveLoops_length | WitnessStruckRouting.lean:302 | The greedy solve loops [GE.E14g] of the real cut are both loops, for every la...
+P5.V.d2 | DISFact.GE.StruckBasis.solveLoops_length | WitnessStruckRouting.lean:302 | The solve loops [GE.E14g] of the real cut are both loops, for every labelling
 P5.V.d2 | DISFact.GE.flatMap_eq_of_single | WitnessStruckRules.lean:22 | A `flatMap` with a single nonempty value
 P5.V.d2 | DISFact.GE.struckLines_struck | WitnessStruckRules.lean:44 | The struck pair [GE.E27q] of a virtual cut
 P5.V.d2 | DISFact.GE.struckSE_struck | WitnessStruckRules.lean:102 | The residue term [GE.E27s] of a virtual cut of the struck line
