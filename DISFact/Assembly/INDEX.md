@@ -2032,17 +2032,23 @@ R.15a.3.p2.v13 | DISFact.selfEnergy_classes_absurd | VertexClass.lean:200 | The 
 R.15a.3.p2.v15 | DISFact.vertex_classify_of_entry | VertexClass.lean:222 | (V3) A `Keep` graph in `disGraphs nf 2` outside the struck-line class, withou...
 R.15a.3.p2.v14 | DISFact.ctQuark_struckClass | VertexClass.lean:240 | (V4) An order-two `Keep` DIS graph whose counterterm is a `ctQuark` is in the...
 R.15a.3.p2.v16 | DISFact.vertexClass_cases | VertexClass.lean:283 | (V5, classification) A `Keep` graph in `disGraphs nf 2` outside the struck-li...
-R.15a.3.p2.v18 | DISFact.CtGraphs.repVtx | VertexClassRegroup.lean:16 | The four vertex skeletons of flavor `f`
-R.15a.3.p2.v18 | DISFact.CtGraphs.vSide | VertexClassRegroup.lean:23 | The side of the `qqg` target leg of `repVtx f c`
-R.15a.3.p2.v18 | DISFact.CtGraphs.vField | VertexClassRegroup.lean:29 | The field of the `qqg` vertex's half-edge paired to the target in `repVtx f c`
-R.15a.3.p2.v19 | DISFact.CtGraphs.hasCtLeg_repVtx | VertexClassRegroup.lean:34 | Each vertex skeleton has its `qqg` target leg
-R.15a.3.p2.v20 | DISFact.CtGraphs.hasCtLeg_repVtx_qqg | VertexClassRegroup.lean:43 | The only `qqg` target leg of a vertex skeleton is its own
-R.15a.3.p2.v21 | DISFact.CtGraphs.not_hasCtLeg_repAll_qqg | VertexClassRegroup.lean:51 | The `ctCurrent` (and `ctQuark`) handbags have no `qqg` target leg
-R.15a.3.p2.v22 | DISFact.CtGraphs.hasCtLeg_of_mem_labellings | VertexClassRegroup.lean:59 | `HasCtLeg` transports to the labellings
-R.15a.3.p2.v23 | DISFact.CtGraphs.eq_of_mem_labellings_repVtx | VertexClassRegroup.lean:66 | Labelling classes of different vertex skeletons are disjoint
-R.15a.3.p2.v24 | DISFact.CtGraphs.not_mem_labellings_repAll_of_repVtx | VertexClassRegroup.lean:77 | A vertex labelling class is disjoint from the counterterm handbags' classes
-R.15a.3.p2.v25 | DISFact.CtGraphs.keep_repVtx | VertexClassRegroup.lean:84 | The four vertex skeletons satisfy `Keep` (as [R.15a.3.keep.h3a])
-R.15a.3.p2.v26 | DISFact.CtGraphs.labellings_repVtx_subset | VertexClassRegroup.lean:92 | The labellings of a vertex skeleton lie in the summation set of [R.15a.3.p2]
+R.15a.3.p2.v18 | DISFact.CtGraphs.repVtx | VertexClassRegroup.lean:18 | The four vertex skeletons of flavor `f`
+R.15a.3.p2.v18 | DISFact.CtGraphs.vSide | VertexClassRegroup.lean:25 | The side of the `qqg` target leg of `repVtx f c`
+R.15a.3.p2.v18 | DISFact.CtGraphs.vField | VertexClassRegroup.lean:31 | The field of the `qqg` vertex's half-edge paired to the target in `repVtx f c`
+R.15a.3.p2.v19 | DISFact.CtGraphs.hasCtLeg_repVtx | VertexClassRegroup.lean:36 | Each vertex skeleton has its `qqg` target leg
+R.15a.3.p2.v20 | DISFact.CtGraphs.hasCtLeg_repVtx_qqg | VertexClassRegroup.lean:45 | The only `qqg` target leg of a vertex skeleton is its own
+R.15a.3.p2.v21 | DISFact.CtGraphs.not_hasCtLeg_repAll_qqg | VertexClassRegroup.lean:53 | The `ctCurrent` (and `ctQuark`) handbags have no `qqg` target leg
+R.15a.3.p2.v22 | DISFact.CtGraphs.hasCtLeg_of_mem_labellings | VertexClassRegroup.lean:61 | `HasCtLeg` transports to the labellings
+R.15a.3.p2.v23 | DISFact.CtGraphs.eq_of_mem_labellings_repVtx | VertexClassRegroup.lean:68 | Labelling classes of different vertex skeletons are disjoint
+R.15a.3.p2.v24 | DISFact.CtGraphs.not_mem_labellings_repAll_of_repVtx | VertexClassRegroup.lean:79 | A vertex labelling class is disjoint from the counterterm handbags' classes
+R.15a.3.p2.v25 | DISFact.CtGraphs.keep_repVtx | VertexClassRegroup.lean:86 | The four vertex skeletons satisfy `Keep` (as [R.15a.3.keep.h3a])
+R.15a.3.p2.v26 | DISFact.CtGraphs.labellings_repVtx_subset | VertexClassRegroup.lean:94 | The labellings of a vertex skeleton lie in the summation set of [R.15a.3.p2]
+R.15a.3.p2.v27 | DISFact.CtGraphs.labellings_repAll_subset | VertexClassRegroup.lean:120 | The `ctCurrent` labelling classes lie in the summation set of [R.15a.3.p2]
+R.15a.3.p2.v28 | DISFact.CtGraphs.sum_keep_eq_sum_vertexClass | VertexClassRegroup.lean:142 | (V8) Regrouping by the 8 classes per flavor
+R.15a.3.p2.v29 | DISFact.CtGraphs.sum_keep_eq_sum_card_vertexClass | VertexClassRegroup.lean:195 | (V8) [R.15a.3.p2.v28] for a function constant on each class
+R.15a.3.p2.v30 | DISFact.CtGraphs.card_labellings_of_rigid_nbr | VertexClassRegroup.lean:216 | A graph whose vertices are told apart by (kind, side) and the (species, far-e...
+R.15a.3.p2.v32 | DISFact.CtGraphs.card_labellings_repVtx | VertexClassRegroup.lean:303 | (V7) Each vertex skeleton has `nV! · nH!` labellings (no nontrivial automorphism
+R.15a.3.p2.v33 | DISFact.CtGraphs.card_labellings_repVtx_mul_label | VertexClassRegroup.lean:320 | (V7) With the label factor `1/(nV! nH!)` of the evaluator, each vertex labell...
 P4.h8.w1 | DISFact.wilsonCutoff | WilsonPole.lean:22 | The piecewise linear even cutoff `max 0 (min 1 (2 − |s|/a))`
 P4.h8.w2 | DISFact.continuous_wilsonCutoff | WilsonPole.lean:25 | The Wilson cutoff is continuous
 P4.h8.w3 | DISFact.wilsonCutoff_even | WilsonPole.lean:30 | The Wilson cutoff is even
