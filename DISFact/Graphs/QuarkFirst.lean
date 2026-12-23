@@ -16,9 +16,9 @@ variable {nf : ℕ} {Γ : CutGraph nf}
 
 /-- **[GE.7b8]** A vertex reached by the quark pass [GE.7b7] keeps the half-edge recorded there, a
 quark line off the target. -/
-theorem Canon.up_isQuark (hW : Canon.hasCutWilson Γ = false) {v : Fin Γ.g.nV} {h : Fin Γ.g.nH}
+theorem Canon.up_isQuarkLine (hW : Canon.hasCutWilson Γ = false) {v : Fin Γ.g.nV} {h : Fin Γ.g.nH}
     (hv : Canon.quarkSeed Γ v ≠ none) (hu : Canon.up Γ v = some h) :
-    Canon.isQuark Γ h = true ∧ Canon.atTarget Γ h = false := by
+    Canon.isQuarkLine Γ h = true ∧ Canon.atTarget Γ h = false := by
   have h1 : Canon.bfsSeed Γ v = Canon.quarkSeed Γ v := by
     unfold Canon.bfsSeed
     rw [hW]
@@ -37,7 +37,7 @@ theorem Canon.up_isQuark (hW : Canon.hasCutWilson Γ = false) {v : Fin Γ.g.nV} 
     split at h3 <;> simp at h3
   · have h4 := h3.1
     simp only [Bool.and_eq_true, Bool.not_eq_true'] at h4
-    exact ⟨h4.2, h4.1⟩
+    exact h4
 
 /-- **[GE.7b9] A gluon on the quark line is a chord** (B94 item 4 (A)): a line that is not a quark
 line, with both ends reached by the quark pass [GE.7b7], is not on the spanning tree. It holds for every
@@ -45,16 +45,16 @@ labelling of the graph. -/
 theorem Canon.not_isTree_of_quarkSeed (hW : Canon.hasCutWilson Γ = false) {h : Fin Γ.g.nH}
     (h1 : Canon.quarkSeed Γ (Γ.g.vtx h) ≠ none)
     (h2 : Canon.quarkSeed Γ (Γ.g.vtx (Γ.g.pair h)) ≠ none)
-    (hg : Canon.isQuark Γ h = false) (hg' : Canon.isQuark Γ (Γ.g.pair h) = false) :
+    (hg : Canon.isQuarkLine Γ h = false) (hg' : Canon.isQuarkLine Γ (Γ.g.pair h) = false) :
     Canon.isTree Γ h = false := by
   rw [Bool.eq_false_iff]
   intro ht
   unfold Canon.isTree at ht
   rw [Bool.or_eq_true, beq_iff_eq, beq_iff_eq] at ht
   rcases ht with ht | ht
-  · rw [(Canon.up_isQuark hW h1 ht).1] at hg
+  · rw [(Canon.up_isQuarkLine hW h1 ht).1] at hg
     cases hg
-  · rw [(Canon.up_isQuark hW h2 ht).1] at hg'
+  · rw [(Canon.up_isQuarkLine hW h2 ht).1] at hg'
     cases hg'
 
 end GE

@@ -8,7 +8,7 @@ Only the spanning tree of graphs **without** a cut Wilson line, i.e. every DIS g
 
 | Definition | Old | New |
 |---|---|---|
-| [GE.7a8] `Canon.isQuark` | | new: quark or antiquark half-edge |
+| [GE.7a8] `Canon.isQuarkLine` | | new: quark or antiquark half-edge |
 | [GE.7b7] `Canon.quarkSeed` | | new: `nV` sweeps from the root through quark lines with no end at the target |
 | [GE.7b6] `Canon.bfsSeed`, no cut Wilson line | off-target pass from `rootInit` | off-target pass from `quarkSeed` |
 | [GE.7b6], cut Wilson line (PDF) | two passes without the cut Wilson line | unchanged |
@@ -58,7 +58,7 @@ Kept graphs (Q-TLEG), 200 random labellings (vertices and half-edges) of each.
   unchanged, no new `sorry`.
 - **PR #167** (branch `agent-p3-k2`, not edited). [S] The routings of `vertexLeft`, `vertexRight`, `selfEnergyLeft`, `selfEnergyRight`, `selfEnergyCutLeft`
   and the `ctQuark`/`ctCurrent` graphs do not change: chords stay `[1, 4]` and `[1]`. Its results stay true, three proofs unfold [GE.7b6] and need a repair:
-  - `UVCancelVertexLeftRouting.vertexLeftQ_up`, `UVCancelVertexRightRouting.vertexRightQ_up`: unfold `quarkSeed` too, and one lemma that `isQuark` does not depend on `f`;
+  - `UVCancelVertexLeftRouting.vertexLeftQ_up`, `UVCancelVertexRightRouting.vertexRightQ_up`: unfold `quarkSeed` too, and one lemma that `isQuarkLine` does not depend on `f`;
   - `RouteTree.lean`: the lemma at line 64 (a tree line recorded by the seed is off the target) gets one more case, the one at line 226 one more `bfsFrom_mono`.
   - Statements there that quantify over labellings and allow a loop-quark chord stay true, some cases become empty.
 
