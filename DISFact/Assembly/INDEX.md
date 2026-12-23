@@ -2048,6 +2048,19 @@ R.15a.3.E.h2y13t | DISFact.GE.n1R_mdLine_paired | UVCatEarsSplitR2Label.lean:606
 R.15a.3.E.h2y13t | DISFact.GE.n1R_chainMatMD_eq_poly_r2 | UVCatEarsSplitR2Label.lean:648 | The N1 chain matrices are polynomial in `d` off `d = 4` ([R.15a.3.E.h2y13o] w...
 R.15a.3.E.h2y13u | DISFact.GE.n1L_openChains | UVCatEarsSplitR2Label.lean:663 | The open chains [GE.E24n] of a base term on `catEarsVertexLeftFG` are `[0, 8,...
 R.15a.3.E.h2y13u | DISFact.GE.n1R_openChains | UVCatEarsSplitR2Label.lean:678 | The open chains [GE.E24n] of a base term on `catEarsVertexRightFG` are `[0, 4...
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn | UVCatEarsSplitR2MC.lean:28 | `f` agrees with a polynomial on `S`
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn.const | UVCatEarsSplitR2MC.lean:35 | 
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn.mul | UVCatEarsSplitR2MC.lean:38 | 
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn.sum | UVCatEarsSplitR2MC.lean:45 | 
+R.15a.3.E.h2y13v | DISFact.GE.PolyOn.list_prod | UVCatEarsSplitR2MC.lean:52 | 
+R.15a.3.E.h2y13v | DISFact.GE.polyOn_entry | UVCatEarsSplitR2MC.lean:65 | An entry of a matrix polynomial in `d` on `S` is polynomial on `S`
+R.15a.3.E.h2y13v | DISFact.GE.polyOn_chainEntryD | UVCatEarsSplitR2MC.lean:75 | The chain entry [GE.E24r] of a matrix polynomial in `d` on `S`
+R.15a.3.E.h2y13w | DISFact.GE.flatMatD_eq_poly_r2_lsq | UVCatEarsSplitR2MC.lean:90 | The `r = 2` flat-line reduction, polynomial off `d = 4` or at `l_reg² = 0`
+R.15a.3.E.h2y13w | DISFact.GE.chainMatMD_eq_poly_r2_lsq | UVCatEarsSplitR2MC.lean:117 | [R.15a.3.E.h2y13o] for `chainMatMD`, off `d = 4` or at `l_reg² = 0`
+R.15a.3.E.h2y13x | DISFact.GE.preIntegrandMCD_eq_poly_r2 | UVCatEarsSplitR2MC.lean:144 | The several-chain `r = 2` pre-integrand is polynomial in `d` (off `d = 4`, or...
+R.15a.3.E.h2y13y | DISFact.GE.preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:194 | The several-chain `r = 2` pre-integrand is a finite `ε`-split without `(d − 4...
+R.15a.3.E.h2y13z | DISFact.GE.n1L_preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:229 | N1 on `catEarsVertexLeftFG`
+R.15a.3.E.h2y13z | DISFact.GE.n1R_preIntegrandMCD_eq_split_r2 | UVCatEarsSplitR2MC.lean:251 | N1 on `catEarsVertexRightFG` (as `n1L_preIntegrandMCD_eq_split_r2`; chains `[...
 R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_cdrTermEps_snd_four_of | UVCatEarsSplitR2Poly.lean:23 | [R.15a.3.E.h2y13i] for any term
 R.15a.3.E.h2y13j | DISFact.Chain.fsum_elimN_snd_parts_four | UVCatEarsSplitR2Poly.lean:43 | `∑ₛ Qₛ(4) γ(…) = 0` at word level
 R.15a.3.E.h2y13k | DISFact.Chain.list_sum_inv_sub_four_smul | UVCatEarsSplitR2Poly.lean:67 | Division by `d − 4` at matrix level
