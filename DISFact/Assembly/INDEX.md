@@ -2377,6 +2377,16 @@ R.15a.3.E.h2y19h | DISFact.LF.tendsto_integral_loopValue | UVCatEarsN1Eta.lean:5
 R.15a.3.E.h2y19k | DISFact.LF.tendsto_limUnder_damp_loopFun | UVCatEarsN1Eta.lean:535 | N1c-η in the form of [GE.E30b]
 R.15a.3.E.h2y19i | DISFact.LF.le_abs_poleGap | UVCatEarsN1Eta.lean:553 | The gap from a lower bound of the transverse energies
 R.15a.3.E.h2y19j | DISFact.LF.shell_energy_bounds | UVCatEarsN1Eta.lean:571 | Transverse energies on the shell [GE.E30c]
+R.15a.3.E.h2y21a | DISFact.CtGraphs.measurePreserving_prodComm4 | UVCatEarsN1EtaBlob.lean:18 | Exchange of the middle factors of `(A × C) × (B × D)`
+R.15a.3.E.h2y21a | DISFact.CtGraphs.ae_integrable_slice | UVCatEarsN1EtaBlob.lean:33 | Fubini slice
+R.15a.3.E.h2y21 | DISFact.CtGraphs.ae_integrable_amp_plus | UVCatEarsN1EtaBlob.lean:44 | The blob is integrable in the plus components at almost every `(k⁻, k_T, k'⁻,...
+R.15a.3.E.h2y22a | DISFact.CtGraphs.cutLoop_eq_false_of_noCut | UVCatEarsN1EtaFrame.lean:19 | Without cut lines there are no cut loops
+R.15a.3.E.h2y22a | DISFact.CtGraphs.cutJacMinus_eq_one_of_noCut | UVCatEarsN1EtaFrame.lean:25 | Without cut lines the cut Jacobian [GE.E15m5] is `1`
+R.15a.3.E.h2y22b | DISFact.CtGraphs.virtFree_base_eq_decide | UVCatEarsN1EtaFrame.lean:33 | The only virtual loop
+R.15a.3.E.h2y22c | DISFact.CtGraphs.cutReps_catEarsVertexLeftFG | UVCatEarsN1EtaFrame.lean:78 | `catEarsVertexLeftFG` has no cut line
+R.15a.3.E.h2y22c | DISFact.CtGraphs.cutReps_catEarsVertexRightFG | UVCatEarsN1EtaFrame.lean:84 | `catEarsVertexRightFG` has no cut line
+R.15a.3.E.h2y22d | DISFact.CtGraphs.n1L_virtFree | UVCatEarsN1EtaFrame.lean:92 | N1, left vertex
+R.15a.3.E.h2y22d | DISFact.CtGraphs.n1R_virtFree | UVCatEarsN1EtaFrame.lean:112 | N1, right vertex (as [R.15a.3.E.h2y22d] `n1L_virtFree`)
 R.15a.3.E.h2y20a | DISFact.LF.measurePreserving_funUnique' | UVCatEarsN1EtaPoint.lean:31 | `volume_preserving_funUnique` for any `Fintype` instance
 R.15a.3.E.h2y20a | DISFact.LF.splitUnique | UVCatEarsN1EtaPoint.lean:37 | The index set of the split-off coordinate
 R.15a.3.E.h2y20a | DISFact.LF.splitEquiv | UVCatEarsN1EtaPoint.lean:41 | Splitting off the coordinate `u`, as a measurable equivalence
