@@ -53,9 +53,12 @@ theorem spacelikeQuarkTarget_amp_plus (nf : ℕ) (f : Fin nf) (φ φ' : FieldKin
           ‖((![v, v] : Fin 2 → LC) j).perp‖ ^ 2) / 1 ^ 2)) : ℝ) : ℂ) := by
       refine congrArg Complex.ofReal (Finset.prod_congr rfl fun j _ => ?_)
       rw [h0 j, h1 j]
-    by_cases hG : GaussLegs [(φ, true), (φ', false)]
-    · exact (ite_eq_left ⟨hG, hw u hu⟩).trans (hE.trans (ite_eq_left ⟨hG, hw v hv⟩).symm)
-    · exact (ite_eq_right fun h => hG h.1).trans (ite_eq_right fun h => hG h.1).symm
+    have gen : ∀ (A B C : Prop) {_ : Decidable (A ∧ B)} {_ : Decidable (A ∧ C)} (e e' : ℂ), B → C → e = e' →
+        (if A ∧ B then e else 0) = (if A ∧ C then e' else 0) := by
+      intro A B C _ _ e e' hB hC he
+      subst he
+      by_cases hA : A <;> simp [hA, hB, hC]
+    exact gen _ _ _ _ _ (hw u hu) (hw v hv) hE
 
 namespace GE
 

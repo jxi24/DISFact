@@ -1577,6 +1577,23 @@ P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legFirst | WitnessQuarkTargetLeg.lean:
 P5.V.d2 | DISFact.HasQuarkOrder.not_isDIS_legSecond | WitnessQuarkTargetLeg.lean:103 | Q-TLEG
 P5.V.d2 | DISFact.HasQuarkOrder.kept_of_isDIS | WitnessQuarkTargetLeg.lean:131 | Q-TLEG
 P5.V.d2 | DISFact.dimRegContinuity_spacelikeWitness_le_two_of_kept_orders | WitnessQuarkTargetLeg.lean:147 | The witness clause for `k ≤ 2` from the four kept orderings (Q-TLEG)
+P5.V.d2 | DISFact.spacelikeQuarkTarget_amp_plus | WitnessStruckAmp.lean:15 | On one leg on each side at equal momenta the spacelike witness amplitude [H3....
+P5.V.d2 | DISFact.GE.StruckGraph.leg_momentum | WitnessStruckAmp.lean:72 | What leaves the target through `l` returns through `r`
+P5.V.d2 | DISFact.GE.StruckGraph.targetFactor_eq | WitnessStruckAmp.lean:110 | The target factor of the struck-line graph at the leg momentum `k`
+P5.V.d2 | DISFact.GE.targetFactor_witness_congr | WitnessStruckAmp.lean:136 | The witness target factor on two cuts whose leg momenta differ only in `k⁺`,...
+P5.V.d2 | DISFact.GE.struckPhi_congr_of_target | WitnessStruckAmp.lean:153 | `struckPhi_congr` from the equality of the target factors
+P5.V.d2 | DISFact.GE.struckPhi_witness | WitnessStruckAmp.lean:212 | The input `hL` for the witness, `M = 0`
+P5.V.d2 | DISFact.GE.struckTgt | WitnessStruckApprox.lean:21 | The term of `T_{T}Γ` ([RG.11.d8] with one quark leg on each side)
+P5.V.d2 | DISFact.GE.StruckGraph.at_target | WitnessStruckApprox.lean:25 | The half-edges at the target
+P5.V.d2 | DISFact.GE.StruckGraph.quarkAttach_left | WitnessStruckApprox.lean:48 | The quark attachment [RG.11.d9] of `{T}` left of the cut
+P5.V.d2 | DISFact.GE.StruckGraph.quarkAttach_right | WitnessStruckApprox.lean:68 | The quark attachment [RG.11.d9] of `{T}` right of the cut
+P5.V.d2 | DISFact.GE.StruckGraph.approxTerm_target | WitnessStruckApprox.lean:88 | `approxTerm {T}` of a term without projections is one term
+P5.V.d2 | DISFact.GE.StruckBasis.inflowLoops_target | WitnessStruckApprox.lean:96 | The only inflow loop [RG.11.d3] of `{T}` is the struck line's
+P5.V.d2 | DISFact.GE.StruckBasis.hardSub_target | WitnessStruckApprox.lean:122 | The hard-part substitution [RG.11.d4] of `{T}` projects the struck line's loop
+P5.V.d2 | DISFact.GE.MomSub.comp_id | WitnessStruckApprox.lean:128 | Composition with the identity substitution
+P5.V.d2 | DISFact.GE.StruckRoute.targetLoop | WitnessStruckApprox.lean:133 | The hard-cut coordinate [RG.11.d12] on a virtual cut
+P5.V.d2 | DISFact.GE.StruckBasis.targetLoop_real | WitnessStruckApprox.lean:139 | The hard-cut coordinate [RG.11.d12] on the real cut
+P5.V.d2 | DISFact.GE.StruckGraph.targetTerm | WitnessStruckApprox.lean:160 | `T_{T}Γ` has the data `TargetTerm`
 P5.V.d2 | DISFact.GE.ExactTerm | WitnessStruckCancel.lean:21 | The data of an exact Feynman-gauge term without insertions
 P5.V.d2 | DISFact.GE.tendsto_struck_real_basis | WitnessStruckCancel.lean:35 | The real cut with the routing hypotheses discharged
 P5.V.d2 | DISFact.GE.lineMomentum_minusCoord | WitnessStruckCancel.lean:87 | The minus and transverse components of a line in the coordinates `(ℓ⁻, ℓ_T)`
@@ -1584,6 +1601,17 @@ P5.V.d2 | DISFact.GE.lineMomentum_shift | WitnessStruckCancel.lean:95 | Lines wi
 P5.V.d2 | DISFact.GE.struckPhi_eq_across | WitnessStruckCancel.lean:104 | The functional on two cuts of one forward graph agrees at the same momentum o...
 P5.V.d2 | DISFact.GE.struckRays | WitnessStruckCancel.lean:132 | Half the ray subtractions of the residue term in [GE.14r]
 P5.V.d2 | DISFact.GE.norm_struck_three_cuts_le | WitnessStruckCancel.lean:141 | The three cuts of the struck line, in the evaluator
+P5.V.d2 | DISFact.GE.Canon.bfsFrom_succ_grow | WitnessStruckCoord.lean:21 | One more sweep reaches the vertices with an allowed line to a visited one
+P5.V.d2 | DISFact.GE.Canon.bfsFrom_ne_none_of_le | WitnessStruckCoord.lean:28 | Visited vertices stay visited
+P5.V.d2 | DISFact.GE.StruckGraph.root | WitnessStruckCoord.lean:38 | The root of the search is one of the two photon vertices
+P5.V.d2 | DISFact.GE.StruckGraph.quarkSeed_ne_none | WitnessStruckCoord.lean:57 | The quark pass [GE.7b7] reaches every vertex but the target
+P5.V.d2 | DISFact.GE.StruckGraph.gluon_off_tree | WitnessStruckCoord.lean:104 | The gluon is a chord
+P5.V.d2 | DISFact.GE.StruckGraph.leg_off_tree | WitnessStruckCoord.lean:117 | One of the two target legs is a chord
+P5.V.d2 | DISFact.GE.StruckGraph.exists_basis | WitnessStruckCoord.lean:144 | `StruckBasis` for every labelling
+P5.V.d2 | DISFact.GE.StruckGraph.canonicalRoutingAvoiding_isSome | WitnessStruckCoord.lean:218 | [TODO-def] The routing [GE.7] of a struck-line graph is the canonical one off...
+P5.V.d2 | DISFact.GE.StruckGraph.exists_basis_routing | WitnessStruckCoord.lean:223 | `StruckBasis` for the routing [GE.7] used by the graph values
+P5.V.d2 | DISFact.GE.struckRealLabelled | WitnessStruckCoord.lean:238 | A labelling of the struck-line graph, real cut
+P5.V.d2 | DISFact.GE.exists_qCoeff_gluon_ne_zero | WitnessStruckCoord.lean:253 | The photon momentum may run through the gluon (B126)
 P5.V.d2 | DISFact.GE.contract_sandwich_slash | WitnessStruckCore.lean:25 | `γ^μ a̸ γ_μ = −2 a̸` in four dimensions
 P5.V.d2 | DISFact.GE.slash_struck_real | WitnessStruckCore.lean:42 | Numerator of the real cut
 P5.V.d2 | DISFact.GE.colOne | WitnessStruckCore.lean:66 | The colour `δ` of a quark line, as a matrix
@@ -1748,7 +1776,7 @@ P5.V.d2 | DISFact.GE.StruckBasis.abs_minor | WitnessStruckRouting.lean:228 | The
 P5.V.d2 | DISFact.GE.StruckGraph.cutReps_real | WitnessStruckRouting.lean:237 | The two cut lines of the real cut
 P5.V.d2 | DISFact.GE.cutMat_det_two | WitnessStruckRouting.lean:267 | A `2 × 2` cut matrix
 P5.V.d2 | DISFact.GE.StruckBasis.real | WitnessStruckRouting.lean:276 | On the real cut two solve loops leave no free loop, and the cut matrix has de...
-P5.V.d2 | DISFact.GE.StruckBasis.solveLoops_length | WitnessStruckRouting.lean:302 | The greedy solve loops [GE.E14g] of the real cut are both loops, for every la...
+P5.V.d2 | DISFact.GE.StruckBasis.solveLoops_length | WitnessStruckRouting.lean:302 | The solve loops [GE.E14g] of the real cut are both loops, for every labelling
 P5.V.d2 | DISFact.GE.flatMap_eq_of_single | WitnessStruckRules.lean:22 | A `flatMap` with a single nonempty value
 P5.V.d2 | DISFact.GE.struckLines_struck | WitnessStruckRules.lean:44 | The struck pair [GE.E27q] of a virtual cut
 P5.V.d2 | DISFact.GE.struckSE_struck | WitnessStruckRules.lean:102 | The residue term [GE.E27s] of a virtual cut of the struck line
@@ -1767,6 +1795,14 @@ P5.V.d2 | DISFact.GE.plusCoeff_tgtSub | WitnessStruckTarget.lean:198 | The coeff
 P5.V.d2 | DISFact.GE.tendsto_termEvalAt_target_of_insertion | WitnessStruckTarget.lean:207 | A virtual cut of `T_{T}Γ` in the evaluator , from the form of the insertion
 P5.V.d2 | DISFact.GE.tendsto_termEvalAt_target_left | WitnessStruckTarget.lean:423 | `T_{T}Γ` on the cut with the loop left , residue rules of [GE.E27s]
 P5.V.d2 | DISFact.GE.tendsto_termEvalAt_target_right | WitnessStruckTarget.lean:460 | `T_{T}Γ` on the cut with the loop right , residue rules of [GE.E27s]
+P5.V.d2 | DISFact.GE.hardMapMinus_minus_perp | WitnessStruckTargetCancel.lean:19 | The hard map [GE.E15m6] keeps the minus and transverse coordinates
+P5.V.d2 | DISFact.GE.propMom_target_minus_perp | WitnessStruckTargetCancel.lean:34 | The minus and transverse components of a projected line in the coordinates
+P5.V.d2 | DISFact.GE.target_legs_eq | WitnessStruckTargetCancel.lean:45 | On two cuts with the same `P̂⁺` the target legs carry the same exact momenta
+P5.V.d2 | DISFact.GE.TargetTerm.withRes | WitnessStruckTargetCancel.lean:103 | The residue rules do not change the data of `T_{T}Γ`
+P5.V.d2 | DISFact.GE.struckTgtVirt | WitnessStruckTargetCancel.lean:108 | The common value of a virtual cut of `T_{T}Γ` before its rays
+P5.V.d2 | DISFact.GE.struckEval_target_left | WitnessStruckTargetCancel.lean:119 | [GE.14r] for `T_{T}Γ` on the cut with the loop left , and `P̂` is on shell there
+P5.V.d2 | DISFact.GE.struckEval_target_right | WitnessStruckTargetCancel.lean:176 | [GE.14r] for `T_{T}Γ` on the cut with the loop right , and `P̂` is on shell t...
+P5.V.d2 | DISFact.GE.norm_struck_target_cuts_le | WitnessStruckTargetCancel.lean:235 | The three cuts of `T_{T}Γ`, in the evaluator
 P5.V.d2 | DISFact.GE.tendsto_termEvalAt_target_real | WitnessStruckTargetReal.lean:23 | The real cut of `T_{T}Γ` in the evaluator
 P5.V.d2 | DISFact.GE.StruckRoute | WitnessStruckVirtual.lean:24 | Routing of a virtual cut
 P5.V.d2 | DISFact.GE.struckMinor | WitnessStruckVirtual.lean:36 | The routing minor of the cut line and the gluon
