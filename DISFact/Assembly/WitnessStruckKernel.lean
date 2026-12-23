@@ -24,9 +24,6 @@ namespace LF
 
 open Complex MeasureTheory Polynomial Finset Filter Topology
 
-/-- Transverse momenta. -/
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-! ### Two propagators in one light-front variable -/
 
 /-- **[P5.V.d2]** [LF.27j] for two propagators, as a sum over the poles above the real axis. -/
@@ -127,19 +124,19 @@ theorem minusValue_two_of_same_sign {x₁ x₂ : ℝ} (r₁ r₂ E₁ E₂ : ℝ
 
 /-- **[P5.V.d2]** Transverse momentum of the gluon relative to the struck line,
 `δ = l_T − (l⁻/P⁻) P_T`: the collinear point is `δ = 0`. -/
-noncomputable def struckRel (Pm lm : ℝ) (PT lT : E2) : E2 := lT - (lm / Pm) • PT
+noncomputable def struckRel (Pm lm : ℝ) (PT lT : EuclideanSpace ℝ (Fin 2)) : (EuclideanSpace ℝ (Fin 2)) := lT - (lm / Pm) • PT
 
 /-- **[P5.V.d2]** `P⁺` of the struck line on the real cut: gluon and quark on shell. -/
-noncomputable def struckPlusReal (Pm lm : ℝ) (PT lT : E2) : ℝ :=
+noncomputable def struckPlusReal (Pm lm : ℝ) (PT lT : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   ‖lT‖ ^ 2 / (2 * lm) + ‖PT - lT‖ ^ 2 / (2 * (Pm - lm))
 
 /-- **[P5.V.d2]** `l⁺` at the pole of the loop quark on the virtual cuts. -/
-noncomputable def struckLoopPlus (Pm lm : ℝ) (PT lT : E2) : ℝ :=
+noncomputable def struckLoopPlus (Pm lm : ℝ) (PT lT : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   ‖PT‖ ^ 2 / (2 * Pm) - ‖PT - lT‖ ^ 2 / (2 * (Pm - lm))
 
 /-- **[P5.V.d2]** `P⁺_real − P⁺_on = δ² P⁻/(2 l⁻ (P⁻ − l⁻))`. -/
 theorem struckPlusReal_sub {Pm lm : ℝ} (h0 : lm ≠ 0) (h1 : Pm - lm ≠ 0) (hP : Pm ≠ 0)
-    (PT lT : E2) :
+    (PT lT : EuclideanSpace ℝ (Fin 2)) :
     struckPlusReal Pm lm PT lT - ‖PT‖ ^ 2 / (2 * Pm) =
       Pm / (2 * lm * (Pm - lm)) * ‖struckRel Pm lm PT lT‖ ^ 2 := by
   simp only [struckPlusReal, struckRel, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two,
@@ -149,14 +146,14 @@ theorem struckPlusReal_sub {Pm lm : ℝ} (h0 : lm ≠ 0) (h1 : Pm - lm ≠ 0) (h
 
 /-- **[P5.V.d2]** The two poles in `l⁺` differ by the same amount: at `δ = 0` gluon and loop quark
 are on shell together. -/
-theorem gluonPlus_sub_struckLoopPlus (Pm lm : ℝ) (PT lT : E2) :
+theorem gluonPlus_sub_struckLoopPlus (Pm lm : ℝ) (PT lT : EuclideanSpace ℝ (Fin 2)) :
     ‖lT‖ ^ 2 / (2 * lm) - struckLoopPlus Pm lm PT lT =
       struckPlusReal Pm lm PT lT - ‖PT‖ ^ 2 / (2 * Pm) := by
   simp only [struckPlusReal, struckLoopPlus]
   ring
 
 /-- **[P5.V.d2]** Virtuality of the struck line on the real cut, `P² = δ² P⁻²/(l⁻ (P⁻ − l⁻))`. -/
-theorem struck_virtuality {Pm lm : ℝ} (h0 : lm ≠ 0) (h1 : Pm - lm ≠ 0) (hP : Pm ≠ 0) (PT lT : E2) :
+theorem struck_virtuality {Pm lm : ℝ} (h0 : lm ≠ 0) (h1 : Pm - lm ≠ 0) (hP : Pm ≠ 0) (PT lT : EuclideanSpace ℝ (Fin 2)) :
     2 * struckPlusReal Pm lm PT lT * Pm - ‖PT‖ ^ 2 =
       Pm ^ 2 / (lm * (Pm - lm)) * ‖struckRel Pm lm PT lT‖ ^ 2 := by
   have h := struckPlusReal_sub h0 h1 hP PT lT
@@ -169,7 +166,7 @@ theorem struck_virtuality {Pm lm : ℝ} (h0 : lm ≠ 0) (h1 : Pm - lm ≠ 0) (hP
 /-! ### The kernels -/
 
 /-- **[P5.V.d2] Real cut** of the struck-line self-energy, `Φ p l = a p + b p · l`. -/
-noncomputable def struckRealK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : E2) : ℂ :=
+noncomputable def struckRealK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : EuclideanSpace ℝ (Fin 2)) : ℂ :=
   (cutFactor lm * cutFactor (Pm - lm) : ℝ) *
     (2 * (a (struckPlusReal Pm lm PT lT) +
         b (struckPlusReal Pm lm PT lT) * (‖lT‖ ^ 2 / (2 * lm) : ℝ)) /
@@ -177,7 +174,7 @@ noncomputable def struckRealK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : E2) : �
 
 /-- **[P5.V.d2] Virtual cut, loop left of the cut**, at finite `η`: half the residue integrand
 [GE.14r], `l⁺` integrated by [LF.27a]. -/
-noncomputable def struckLeftK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : E2) (η : ℝ) : ℂ :=
+noncomputable def struckLeftK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : EuclideanSpace ℝ (Fin 2)) (η : ℝ) : ℂ :=
   (1 / 2 : ℂ) * ((cutFactor Pm : ℝ) *
     minusValue (fun _ : Unit => true) fun m : Unit → ℝ =>
       2 * I * (a (‖PT‖ ^ 2 / (2 * Pm)) + b (‖PT‖ ^ 2 / (2 * Pm)) * (m default : ℂ)) /
@@ -187,7 +184,7 @@ noncomputable def struckLeftK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : E2) (η
 
 /-- **[P5.V.d2] Virtual cut, loop right of the cut**, at finite `η`: conjugated couplings and
 propagators. -/
-noncomputable def struckRightK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : E2) (η : ℝ) : ℂ :=
+noncomputable def struckRightK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : EuclideanSpace ℝ (Fin 2)) (η : ℝ) : ℂ :=
   (1 / 2 : ℂ) * ((cutFactor Pm : ℝ) *
     minusValue (fun _ : Unit => true) fun m : Unit → ℝ =>
       -(2 * I) * (a (‖PT‖ ^ 2 / (2 * Pm)) + b (‖PT‖ ^ 2 / (2 * Pm)) * (m default : ℂ)) /
@@ -196,7 +193,7 @@ noncomputable def struckRightK (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : E2) (�
             (‖PT - lT‖ ^ 2 : ℝ) - η * I)))
 
 /-- **[P5.V.d2]** Closed form of the real kernel: `2π²/P⁻² · Φ/δ²`. -/
-theorem struckRealK_eq (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) (PT lT : E2) :
+theorem struckRealK_eq (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) (PT lT : EuclideanSpace ℝ (Fin 2)) :
     struckRealK a b Pm lm PT lT = (Real.pi ^ 2 / Pm ^ 2 : ℝ) *
       (2 * (a (struckPlusReal Pm lm PT lT) +
         b (struckPlusReal Pm lm PT lT) * (‖lT‖ ^ 2 / (2 * lm) : ℝ))) /
@@ -220,7 +217,7 @@ theorem struckRealK_eq (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm 
 /-- **[P5.V.d2]** Closed form of the left virtual kernel at finite `η`, `0 < l⁻ < P⁻`: the pole of the
 loop quark. -/
 theorem struckLeftK_eq (a b : ℝ → ℂ) {Pm lm η : ℝ} (hη : 0 < η) (h0 : 0 < lm) (h1 : lm < Pm)
-    (PT lT : E2) :
+    (PT lT : EuclideanSpace ℝ (Fin 2)) :
     struckLeftK a b Pm lm PT lT η = (Real.pi ^ 2 / Pm ^ 2 : ℝ) *
       (a (‖PT‖ ^ 2 / (2 * Pm)) + b (‖PT‖ ^ 2 / (2 * Pm)) *
         ((struckLoopPlus Pm lm PT lT : ℝ) + (η / (2 * (Pm - lm)) : ℝ) * I)) /
@@ -284,7 +281,7 @@ theorem struckLeftK_eq (a b : ℝ → ℂ) {Pm lm η : ℝ} (hη : 0 < η) (h0 :
 /-- **[P5.V.d2]** Closed form of the right virtual kernel at finite `η`, `0 < l⁻ < P⁻`: the pole of the
 gluon. -/
 theorem struckRightK_eq (a b : ℝ → ℂ) {Pm lm η : ℝ} (hη : 0 < η) (h0 : 0 < lm) (h1 : lm < Pm)
-    (PT lT : E2) :
+    (PT lT : EuclideanSpace ℝ (Fin 2)) :
     struckRightK a b Pm lm PT lT η = -((Real.pi ^ 2 / Pm ^ 2 : ℝ) *
       (a (‖PT‖ ^ 2 / (2 * Pm)) + b (‖PT‖ ^ 2 / (2 * Pm)) *
         ((‖lT‖ ^ 2 / (2 * lm) : ℝ) + (η / (2 * lm) : ℝ) * I)) /
@@ -371,7 +368,7 @@ theorem tendsto_pole_kernel (K A B z D : ℂ) (c : ℝ) (hD : D ≠ 0) :
   rwa [zero_mul, add_zero, add_zero] at h
 
 /-- **[P5.V.d2]** The left virtual kernel at `η → 0⁺`, off the collinear point. -/
-theorem tendsto_struckLeftK (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : E2}
+theorem tendsto_struckLeftK (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : EuclideanSpace ℝ (Fin 2)}
     (hd : struckRel Pm lm PT lT ≠ 0) :
     Tendsto (struckLeftK a b Pm lm PT lT) (𝓝[>] 0) (𝓝 (-((Real.pi ^ 2 / Pm ^ 2 : ℝ) *
       (a (‖PT‖ ^ 2 / (2 * Pm)) + b (‖PT‖ ^ 2 / (2 * Pm)) * (struckLoopPlus Pm lm PT lT : ℝ)) /
@@ -387,7 +384,7 @@ theorem tendsto_struckLeftK (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 
   exact (struckLeftK_eq a b hη h0 h1 PT lT).symm
 
 /-- **[P5.V.d2]** The right virtual kernel at `η → 0⁺`, off the collinear point. -/
-theorem tendsto_struckRightK (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : E2}
+theorem tendsto_struckRightK (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : EuclideanSpace ℝ (Fin 2)}
     (hd : struckRel Pm lm PT lT ≠ 0) :
     Tendsto (struckRightK a b Pm lm PT lT) (𝓝[>] 0) (𝓝 (-((Real.pi ^ 2 / Pm ^ 2 : ℝ) *
       (a (‖PT‖ ^ 2 / (2 * Pm)) + b (‖PT‖ ^ 2 / (2 * Pm)) * (‖lT‖ ^ 2 / (2 * lm) : ℝ)) /
@@ -403,13 +400,13 @@ theorem tendsto_struckRightK (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1
 
 /-- **[P5.V.d2] Sum of the three cuts** of the struck-line self-energy at fixed `(P⁻, P_T, l⁻, l_T)`,
 with the `i0 → 0⁺` values of the virtual cuts. -/
-noncomputable def struckSum (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : E2) : ℂ :=
+noncomputable def struckSum (a b : ℝ → ℂ) (Pm lm : ℝ) (PT lT : EuclideanSpace ℝ (Fin 2)) : ℂ :=
   struckRealK a b Pm lm PT lT + limUnder (𝓝[>] 0) (struckLeftK a b Pm lm PT lT) +
     limUnder (𝓝[>] 0) (struckRightK a b Pm lm PT lT)
 
 /-- **[P5.V.d2] The `1/P²` of the three cuts cancels:** the sum is
 `(π²/P⁻²)/δ² · [2(Φ(P⁺_real) − Φ(P⁺_on)) + b(P⁺_on)(P⁺_real − P⁺_on)]`, `P⁺_real − P⁺_on ∝ δ²`. -/
-theorem struckSum_eq (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : E2}
+theorem struckSum_eq (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : EuclideanSpace ℝ (Fin 2)}
     (hd : struckRel Pm lm PT lT ≠ 0) :
     struckSum a b Pm lm PT lT = (Real.pi ^ 2 / Pm ^ 2 : ℝ) *
       (2 * ((a (struckPlusReal Pm lm PT lT) +
@@ -433,7 +430,7 @@ theorem struckSum_eq (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < 
 /-- **[P5.V.d2]** If `Φ` takes the same values at `P⁺_real` and `P⁺_on` (the witness amplitude does not
 depend on `k⁺` inside its support), the sum of the three cuts is exactly
 `π² b/(2 P⁻ l⁻ (P⁻ − l⁻))`: no transverse momentum is left. -/
-theorem struckSum_eq_of_const (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : E2}
+theorem struckSum_eq_of_const (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : EuclideanSpace ℝ (Fin 2)}
     (hd : struckRel Pm lm PT lT ≠ 0)
     (ha : a (struckPlusReal Pm lm PT lT) = a (‖PT‖ ^ 2 / (2 * Pm)))
     (hb : b (struckPlusReal Pm lm PT lT) = b (‖PT‖ ^ 2 / (2 * Pm))) :
@@ -453,7 +450,7 @@ theorem struckSum_eq_of_const (a b : ℝ → ℂ) {Pm lm : ℝ} (h0 : 0 < lm) (h
 /-- **[P5.V.d2] Pointwise bound of the summed cuts** near the collinear point: if `Φ(·, l⁺)` is
 Lipschitz between the two values of `P⁺`, the sum of the cuts is at most
 `π²/(2P⁻ l⁻ (P⁻ − l⁻)) (2L + |b|)`, with no `1/δ²` left. -/
-theorem norm_struckSum_le (a b : ℝ → ℂ) {Pm lm L : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : E2}
+theorem norm_struckSum_le (a b : ℝ → ℂ) {Pm lm L : ℝ} (h0 : 0 < lm) (h1 : lm < Pm) {PT lT : EuclideanSpace ℝ (Fin 2)}
     (hd : struckRel Pm lm PT lT ≠ 0)
     (hL : ‖(a (struckPlusReal Pm lm PT lT) +
             b (struckPlusReal Pm lm PT lT) * (‖lT‖ ^ 2 / (2 * lm) : ℝ)) -

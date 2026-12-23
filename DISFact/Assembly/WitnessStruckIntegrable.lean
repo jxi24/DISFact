@@ -19,16 +19,14 @@ namespace LF
 
 open Complex MeasureTheory Set Filter Topology
 
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
 /-! ### The collinear region -/
 
 /-- **[P5.V.d2] Collinear region** of the struck line: `0 < l⁻ < P⁻` and `P⁺_real − P⁺_on ≤ e`. -/
-def struckDisc (e Pm : ℝ) (PT : E2) : Set Momentum :=
+def struckDisc (e Pm : ℝ) (PT : EuclideanSpace ℝ (Fin 2)) : Set Momentum :=
   {z | 0 < z.1 ∧ z.1 < Pm ∧ ‖struckRel Pm z.1 PT z.2‖ ^ 2 ≤ 2 * e * (z.1 * (Pm - z.1)) / Pm}
 
 /-- **[P5.V.d2]** The collinear region is measurable. -/
-theorem measurableSet_struckDisc (e Pm : ℝ) (PT : E2) : MeasurableSet (struckDisc e Pm PT) := by
+theorem measurableSet_struckDisc (e Pm : ℝ) (PT : EuclideanSpace ℝ (Fin 2)) : MeasurableSet (struckDisc e Pm PT) := by
   have h : MeasurableSet {z : Momentum | ‖struckRel Pm z.1 PT z.2‖ ^ 2 ≤
       2 * e * (z.1 * (Pm - z.1)) / Pm} := by
     unfold struckRel
@@ -39,7 +37,7 @@ theorem measurableSet_struckDisc (e Pm : ℝ) (PT : E2) : MeasurableSet (struckD
   exact h1.inter (h2.inter h)
 
 /-- **[P5.V.d2]** `P⁺_real − P⁺_on ≤ e` in the collinear region. -/
-theorem struckPlusReal_sub_le {e Pm : ℝ} {PT : E2} {z : Momentum} (hz : z ∈ struckDisc e Pm PT) :
+theorem struckPlusReal_sub_le {e Pm : ℝ} {PT : EuclideanSpace ℝ (Fin 2)} {z : Momentum} (hz : z ∈ struckDisc e Pm PT) :
     struckPlusReal Pm z.1 PT z.2 - ‖PT‖ ^ 2 / (2 * Pm) ≤ e := by
   obtain ⟨h0, h1, h2⟩ := hz
   have hP : 0 < Pm := h0.trans h1
@@ -50,7 +48,7 @@ theorem struckPlusReal_sub_le {e Pm : ℝ} {PT : E2} {z : Momentum} (hz : z ∈ 
 
 /-- **[P5.V.d2]** `1/(l⁻ (P⁻ − l⁻))` is integrable on the collinear region: the area in `l_T` is
 `2π e l⁻ (P⁻ − l⁻)/P⁻`. -/
-theorem integrableOn_struckDisc {e Pm : ℝ} (he : 0 < e) (hP : 0 < Pm) (PT : E2) :
+theorem integrableOn_struckDisc {e Pm : ℝ} (he : 0 < e) (hP : 0 < Pm) (PT : EuclideanSpace ℝ (Fin 2)) :
     IntegrableOn (fun z : Momentum => (z.1 * (Pm - z.1))⁻¹) (struckDisc e Pm PT) := by
   have hm := measurableSet_struckDisc e Pm PT
   rw [← integrable_indicator_iff hm]
@@ -61,7 +59,7 @@ theorem integrableOn_struckDisc {e Pm : ℝ} (he : 0 < e) (hP : 0 < Pm) (PT : E2
   refine ⟨hmeas.aestronglyMeasurable, ?_⟩
   rw [hasFiniteIntegral_iff_enorm, Measure.volume_eq_prod,
     lintegral_prod _ hmeas.enorm.aemeasurable]
-  have hslice : ∀ x : ℝ, ∫⁻ y : E2, ‖(struckDisc e Pm PT).indicator
+  have hslice : ∀ x : ℝ, ∫⁻ y : (EuclideanSpace ℝ (Fin 2)), ‖(struckDisc e Pm PT).indicator
       (fun z : Momentum => (z.1 * (Pm - z.1))⁻¹) (x, y)‖ₑ ≤
       (Ioo 0 Pm).indicator (fun _ => ENNReal.ofReal (2 * e / Pm * Real.pi)) x := by
     intro x
@@ -71,7 +69,7 @@ theorem integrableOn_struckDisc {e Pm : ℝ} (he : 0 < e) (hP : 0 < Pm) (PT : E2
       set r := Real.sqrt (2 * e * (x * (Pm - x)) / Pm) with hr
       have hr2 : r ^ 2 = 2 * e * (x * (Pm - x)) / Pm := Real.sq_sqrt (by positivity)
       rw [indicator_of_mem hx]
-      have h1 : ∀ y : E2, ‖(struckDisc e Pm PT).indicator
+      have h1 : ∀ y : (EuclideanSpace ℝ (Fin 2)), ‖(struckDisc e Pm PT).indicator
           (fun z : Momentum => (z.1 * (Pm - z.1))⁻¹) (x, y)‖ₑ ≤
           (Metric.closedBall ((x / Pm) • PT) r).indicator
             (fun _ => ENNReal.ofReal (x * (Pm - x))⁻¹) y := by
@@ -98,20 +96,20 @@ theorem integrableOn_struckDisc {e Pm : ℝ} (he : 0 < e) (hP : 0 < Pm) (PT : E2
   exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (by simp)
 
 /-- **[P5.V.d2]** Almost every point of the momentum space is off the collinear line. -/
-theorem ae_struckRel_ne_zero (Pm : ℝ) (PT : E2) :
+theorem ae_struckRel_ne_zero (Pm : ℝ) (PT : EuclideanSpace ℝ (Fin 2)) :
     ∀ᵐ z : Momentum, struckRel Pm z.1 PT z.2 ≠ 0 := by
   have hm : MeasurableSet {z : Momentum | struckRel Pm z.1 PT z.2 ≠ 0} := by
     unfold struckRel
     exact (measurableSet_eq_fun (by fun_prop) measurable_const).compl
   rw [Measure.volume_eq_prod, Measure.ae_prod_iff_ae_ae hm]
   refine Eventually.of_forall fun x => ?_
-  have h0 : ∀ᵐ y : E2, y ≠ (x / Pm) • PT := compl_mem_ae_iff.mpr (measure_singleton _)
+  have h0 : ∀ᵐ y : (EuclideanSpace ℝ (Fin 2)), y ≠ (x / Pm) • PT := compl_mem_ae_iff.mpr (measure_singleton _)
   exact h0.mono fun y hy h => hy (sub_eq_zero.mp h)
 
 /-- **[P5.V.d2] The three cuts of the struck line are integrable together** on the collinear region, for the
 exact graph and for the region term `T_{T}`: `Φ` may depend on `(l⁻, l_T)`, takes the same values at `P⁺_real` and
 `P⁺_on`, and its `l⁺` coefficient at `P⁺_on` is bounded. Each cut alone has a `1/δ²`. -/
-theorem integrableOn_struckSum {e Pm : ℝ} (he : 0 < e) (hP : 0 < Pm) (PT : E2)
+theorem integrableOn_struckSum {e Pm : ℝ} (he : 0 < e) (hP : 0 < Pm) (PT : EuclideanSpace ℝ (Fin 2))
     (a b : Momentum → ℝ → ℂ) {B : ℝ}
     (hbm : Measurable fun z => b z (‖PT‖ ^ 2 / (2 * Pm)))
     (hB : ∀ z, ‖b z (‖PT‖ ^ 2 / (2 * Pm))‖ ≤ B)
@@ -140,8 +138,8 @@ theorem integrableOn_struckSum {e Pm : ℝ} (he : 0 < e) (hP : 0 < Pm) (PT : E2)
 /-! ### The ray subtraction of the virtual cuts at `P_T = 0` -/
 
 /-- **[P5.V.d2]** The ray subtraction [G.35s.d9] of `F(v) = c + (A + B(v))/v²`. -/
-theorem uvSubtractionRay_of_form {F : E2 → ℂ} {c A : ℂ} (B : E2 →L[ℝ] ℂ)
-    (hF : ∀ v ≠ 0, F v = c + (A + B v) / ((‖v‖ : ℂ) ^ 2)) (Fbar : ℂ → ℝ → ℂ) (μ : ℝ) {v : E2}
+theorem uvSubtractionRay_of_form {F : (EuclideanSpace ℝ (Fin 2)) → ℂ} {c A : ℂ} (B : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ℂ)
+    (hF : ∀ v ≠ 0, F v = c + (A + B v) / ((‖v‖ : ℂ) ^ 2)) (Fbar : ℂ → ℝ → ℂ) (μ : ℝ) {v : EuclideanSpace ℝ (Fin 2)}
     (hv : v ≠ 0) :
     uvSubtractionRay F Fbar μ v = c + B v / ((‖v‖ : ℂ) ^ 2) +
       A / ((‖v‖ : ℂ) ^ 2 + (μ : ℂ) ^ 2) - (Real.pi : ℂ) * uvCompensator Fbar * uvBump μ (‖v‖ ^ 2) := by
@@ -203,11 +201,11 @@ theorem uvSubtractionRay_of_form {F : E2 → ℂ} {c A : ℂ} (B : E2 →L[ℝ] 
 /-! ### Bounds in `l_T` -/
 
 /-- **[P5.V.d2]** The common bound in `l_T`: `1/(|v| (v² + μ²))`. -/
-noncomputable def rayBound (μ : ℝ) (v : E2) : ℝ := (‖v‖ * (‖v‖ ^ 2 + μ ^ 2))⁻¹
+noncomputable def rayBound (μ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : ℝ := (‖v‖ * (‖v‖ ^ 2 + μ ^ 2))⁻¹
 
 /-- **[P5.V.d2]** The common bound is integrable over the transverse plane. -/
 theorem integrable_rayBound {μ : ℝ} (hμ : 0 < μ) : Integrable (rayBound μ) := by
-  have h := (integrable_fun_norm_addHaar (volume : Measure E2)
+  have h := (integrable_fun_norm_addHaar (volume : Measure (EuclideanSpace ℝ (Fin 2)))
     (f := fun y : ℝ => (y * (y ^ 2 + μ ^ 2))⁻¹)).mpr ?_
   · exact h
   have h1 : Integrable fun y : ℝ => (μ ^ 2)⁻¹ * (1 + (μ⁻¹ * y) ^ 2)⁻¹ :=
@@ -249,7 +247,7 @@ theorem integrableOn_inv_sqrt_mul {P : ℝ} (hP : 0 < P) :
   exact le_mul_of_one_le_right (by positivity) ((one_le_div s3).mpr hle)
 
 /-- **[P5.V.d2]** The bump of [G.35s.d9] is below the common bound. -/
-theorem norm_uvBump_le_rayBound {μ : ℝ} (hμ : 0 < μ) {v : E2} (hv : v ≠ 0) :
+theorem norm_uvBump_le_rayBound {μ : ℝ} (hμ : 0 < μ) {v : EuclideanSpace ℝ (Fin 2)} (hv : v ≠ 0) :
     ‖uvBump μ (‖v‖ ^ 2)‖ ≤ μ * rayBound μ v := by
   have hn : 0 < ‖v‖ := norm_pos_iff.mpr hv
   rw [uvBump, norm_real, Real.norm_of_nonneg (by positivity), rayBound, ← div_eq_mul_inv,
@@ -267,32 +265,32 @@ theorem norm_uvBump_le_rayBound {μ : ℝ} (hμ : 0 < μ) {v : E2} (hv : v ≠ 0
 
 /-- **[P5.V.d2]** Virtual cut of the region term at `P̂ = (0, q⁻, 0_T)`, loop left of the cut, minus its ray
 subtraction [G.35s.d9], as [GE.14r] takes it: `Φ p l = χ p (A₀ + B₀·l_T + b₀ l)`. -/
-noncomputable def struckRegionLeft (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : E2 →L[ℝ] ℂ) (Pm μ : ℝ)
-    (Fbar : ℂ → ℝ → ℂ) (lm : ℝ) (v : E2) : ℂ :=
-  let F : E2 → ℂ := fun w => limUnder (𝓝[>] 0)
+noncomputable def struckRegionLeft (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ℂ) (Pm μ : ℝ)
+    (Fbar : ℂ → ℝ → ℂ) (lm : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : ℂ :=
+  let F : (EuclideanSpace ℝ (Fin 2)) → ℂ := fun w => limUnder (𝓝[>] 0)
     (struckLeftK (fun p => χ p * (A₀ + B₀ w)) (fun p => χ p * b₀) Pm lm 0 w)
   F v - uvSubtractionRay F Fbar μ v
 
 /-- **[P5.V.d2]** As `struckRegionLeft`, loop right of the cut. -/
-noncomputable def struckRegionRight (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : E2 →L[ℝ] ℂ) (Pm μ : ℝ)
-    (Fbar : ℂ → ℝ → ℂ) (lm : ℝ) (v : E2) : ℂ :=
-  let F : E2 → ℂ := fun w => limUnder (𝓝[>] 0)
+noncomputable def struckRegionRight (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ℂ) (Pm μ : ℝ)
+    (Fbar : ℂ → ℝ → ℂ) (lm : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : ℂ :=
+  let F : (EuclideanSpace ℝ (Fin 2)) → ℂ := fun w => limUnder (𝓝[>] 0)
     (struckRightK (fun p => χ p * (A₀ + B₀ w)) (fun p => χ p * b₀) Pm lm 0 w)
   F v - uvSubtractionRay F Fbar μ v
 
 /-- **[P5.V.d2]** At `P_T = 0` the relative momentum is `l_T`. -/
-theorem struckRel_zero (Pm lm : ℝ) (v : E2) : struckRel Pm lm 0 v = v := by simp [struckRel]
+theorem struckRel_zero (Pm lm : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : struckRel Pm lm 0 v = v := by simp [struckRel]
 
 /-- **[P5.V.d2]** What the ray subtraction leaves of a virtual cut of the region term. -/
-theorem struckRegionLeft_eq (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : E2 →L[ℝ] ℂ) {Pm μ lm : ℝ}
-    (Fbar : ℂ → ℝ → ℂ) (h0 : 0 < lm) (h1 : lm < Pm) {v : E2} (hv : v ≠ 0) :
+theorem struckRegionLeft_eq (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ℂ) {Pm μ lm : ℝ}
+    (Fbar : ℂ → ℝ → ℂ) (h0 : 0 < lm) (h1 : lm < Pm) {v : EuclideanSpace ℝ (Fin 2)} (hv : v ≠ 0) :
     struckRegionLeft χ A₀ b₀ B₀ Pm μ Fbar lm v =
       -((Real.pi ^ 2 / Pm ^ 2 : ℝ) * (χ 0 * A₀)) *
           (1 / (‖v‖ : ℂ) ^ 2 - 1 / ((‖v‖ : ℂ) ^ 2 + (μ : ℂ) ^ 2)) +
         (Real.pi : ℂ) * uvCompensator Fbar * uvBump μ (‖v‖ ^ 2) := by
   have h2 : 0 < Pm - lm := sub_pos.mpr h1
   set K : ℂ := ((Real.pi ^ 2 / Pm ^ 2 : ℝ) : ℂ) with hK
-  have hF : ∀ w : E2, w ≠ 0 → limUnder (𝓝[>] 0)
+  have hF : ∀ w : (EuclideanSpace ℝ (Fin 2)), w ≠ 0 → limUnder (𝓝[>] 0)
       (struckLeftK (fun p => χ p * (A₀ + B₀ w)) (fun p => χ p * b₀) Pm lm 0 w) =
       K * χ 0 * b₀ / (2 * (Pm - lm)) +
         (-(K * (χ 0 * A₀)) + (-(K * χ 0) • B₀) w) / ((‖w‖ : ℂ) ^ 2) := by
@@ -310,14 +308,14 @@ theorem struckRegionLeft_eq (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : E2 →L
   ring
 
 /-- **[P5.V.d2]** As `struckRegionLeft_eq`, loop right of the cut. -/
-theorem struckRegionRight_eq (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : E2 →L[ℝ] ℂ) {Pm μ lm : ℝ}
-    (Fbar : ℂ → ℝ → ℂ) (h0 : 0 < lm) (h1 : lm < Pm) {v : E2} (hv : v ≠ 0) :
+theorem struckRegionRight_eq (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ℂ) {Pm μ lm : ℝ}
+    (Fbar : ℂ → ℝ → ℂ) (h0 : 0 < lm) (h1 : lm < Pm) {v : EuclideanSpace ℝ (Fin 2)} (hv : v ≠ 0) :
     struckRegionRight χ A₀ b₀ B₀ Pm μ Fbar lm v =
       -((Real.pi ^ 2 / Pm ^ 2 : ℝ) * (χ 0 * A₀)) *
           (1 / (‖v‖ : ℂ) ^ 2 - 1 / ((‖v‖ : ℂ) ^ 2 + (μ : ℂ) ^ 2)) +
         (Real.pi : ℂ) * uvCompensator Fbar * uvBump μ (‖v‖ ^ 2) := by
   set K : ℂ := ((Real.pi ^ 2 / Pm ^ 2 : ℝ) : ℂ) with hK
-  have hF : ∀ w : E2, w ≠ 0 → limUnder (𝓝[>] 0)
+  have hF : ∀ w : (EuclideanSpace ℝ (Fin 2)), w ≠ 0 → limUnder (𝓝[>] 0)
       (struckRightK (fun p => χ p * (A₀ + B₀ w)) (fun p => χ p * b₀) Pm lm 0 w) =
       -(K * χ 0 * b₀ / (2 * lm)) +
         (-(K * (χ 0 * A₀)) + (-(K * χ 0) • B₀) w) / ((‖w‖ : ℂ) ^ 2) := by
@@ -336,7 +334,7 @@ theorem struckRegionRight_eq (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ : E2 →
 
 /-- **[P5.V.d2] The region term `T_{T}` of the struck-line graph, all three cuts**, at fixed outer variables: the
 real cut and the two virtual cuts with their ray subtractions. `A₀ = α₀ + α₁ l⁻`. -/
-noncomputable def struckRegion (χ : ℝ → ℂ) (α₀ α₁ b₀ : ℂ) (B₀ : E2 →L[ℝ] ℂ) (Pm μ : ℝ)
+noncomputable def struckRegion (χ : ℝ → ℂ) (α₀ α₁ b₀ : ℂ) (B₀ : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ℂ) (Pm μ : ℝ)
     (FL FR : ℝ → ℂ → ℝ → ℂ) (z : Momentum) : ℂ :=
   struckRealK (fun p => χ p * (α₀ + α₁ * z.1 + B₀ z.2)) (fun p => χ p * b₀) Pm z.1 0 z.2 +
     struckRegionLeft χ (α₀ + α₁ * z.1) b₀ B₀ Pm μ (FL z.1) z.1 z.2 +
@@ -350,7 +348,7 @@ integrable in `l⁻`. Corners: `l_T → 0` (real against virtual), `l⁻ → 0`,
 support of the real cut), `l_T → ∞` (ray subtraction). -/
 theorem integrableOn_struckRegion {e Pm μ : ℝ} (he : 0 < e) (hP : 0 < Pm) (hμ : 0 < μ)
     (χ : ℝ → ℂ) (hχ1 : ∀ p, 0 ≤ p → p ≤ e → χ p = χ 0) (hχ2 : ∀ p, e < p → χ p = 0)
-    (α₀ α₁ b₀ : ℂ) (B₀ : E2 →L[ℝ] ℂ) (FL FR : ℝ → ℂ → ℝ → ℂ)
+    (α₀ α₁ b₀ : ℂ) (B₀ : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ℂ) (FL FR : ℝ → ℂ → ℝ → ℂ)
     (hC : IntegrableOn (fun lm => uvCompensator (FL lm) + uvCompensator (FR lm)) (Ioo 0 Pm)) :
     IntegrableOn (struckRegion χ α₀ α₁ b₀ B₀ Pm μ FL FR) (Ioo 0 Pm ×ˢ univ) := by
   classical
@@ -367,7 +365,7 @@ theorem integrableOn_struckRegion {e Pm μ : ℝ} (he : 0 < e) (hP : 0 < Pm) (h�
   let G₂ : Momentum → ℂ := Dᶜ.indicator fun z =>
     -(2 * K * χ 0 * α z.1) * (1 / (‖z.2‖ : ℂ) ^ 2 - 1 / ((‖z.2‖ : ℂ) ^ 2 + (μ : ℂ) ^ 2))
   let G₃ : Momentum → ℂ := fun z => Cz z.1 * ((Real.pi : ℂ) * uvBump μ (‖z.2‖ ^ 2))
-  have hSm : MeasurableSet (Ioo (0 : ℝ) Pm ×ˢ (univ : Set E2)) := measurableSet_Ioo.prod .univ
+  have hSm : MeasurableSet (Ioo (0 : ℝ) Pm ×ˢ (univ : Set (EuclideanSpace ℝ (Fin 2)))) := measurableSet_Ioo.prod .univ
   have hz0 : ∀ᵐ z : Momentum, z.2 ≠ 0 := by
     have := ae_struckRel_ne_zero 1 0
     exact this.mono fun z hz => by rwa [struckRel_zero] at hz
@@ -437,7 +435,7 @@ theorem integrableOn_struckRegion {e Pm μ : ℝ} (he : 0 < e) (hP : 0 < Pm) (h�
     refine h3.trans ?_
     rw [div_le_iff₀ hP, hM]
     nlinarith [sq_nonneg (z.1 - Pm / 2), he]
-  have hrb : ∀ v : E2, v ≠ 0 → 0 < rayBound μ v := fun v hv => by
+  have hrb : ∀ v : (EuclideanSpace ℝ (Fin 2)), v ≠ 0 → 0 < rayBound μ v := fun v hv => by
     have : 0 < ‖v‖ := norm_pos_iff.mpr hv
     unfold rayBound; positivity
   have b1 : IntegrableOn G₁ (Ioo 0 Pm ×ˢ univ) := by
@@ -564,12 +562,12 @@ theorem integrableOn_struckRegion {e Pm μ : ℝ} (he : 0 < e) (hP : 0 < Pm) (h�
               exact hα _ hz1
           _ = _ := by ring
   have b3 : IntegrableOn G₃ (Ioo 0 Pm ×ˢ univ) := by
-    have hb : Integrable fun v : E2 => (Real.pi : ℂ) * uvBump μ (‖v‖ ^ 2) := by
+    have hb : Integrable fun v : (EuclideanSpace ℝ (Fin 2)) => (Real.pi : ℂ) * uvBump μ (‖v‖ ^ 2) := by
       refine Integrable.mono' ((integrable_rayBound hμ).const_mul (Real.pi * μ)) ?_ ?_
       · refine Measurable.aestronglyMeasurable (Measurable.const_mul ?_ _)
         unfold uvBump
         exact measurable_ofReal.comp (by fun_prop)
-      · filter_upwards [compl_mem_ae_iff.mpr (measure_singleton (0 : E2))] with v hv
+      · filter_upwards [compl_mem_ae_iff.mpr (measure_singleton (0 : EuclideanSpace ℝ (Fin 2)))] with v hv
         rw [norm_mul, norm_real, Real.norm_of_nonneg Real.pi_pos.le, mul_assoc]
         exact mul_le_mul_of_nonneg_left (norm_uvBump_le_rayBound hμ hv) Real.pi_pos.le
     rw [IntegrableOn, Measure.volume_eq_prod, ← Measure.prod_restrict, Measure.restrict_univ]
