@@ -28,9 +28,7 @@ loop [GE.E14g] of the only cut line, if the line depends on it. -/
 theorem solveLoops_eq_of_oneCut (t : Term Γ) (c : Fin Γ.g.nH) (j0 : Fin Γ.g.loops)
     (hj : ∀ j, j = j0) (hc : cutReps (Γ := Γ) = [c]) (hne : t.route.loopCoeff c j0 ≠ 0)
     (heik : eikCoord t.route j0 = false) : solveLoops t = [j0] := by
-  unfold solveLoops
-  rw [hc]
-  simp only [List.foldl_cons, List.foldl_nil]
+  rw [solveLoops_of_oneCut t hc]
   unfold solveStep
   cases hco : coordLoop t c with
   | some j => simp [hj j]

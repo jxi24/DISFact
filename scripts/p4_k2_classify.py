@@ -301,7 +301,18 @@ def region_fail(g, A):
             return 'target_one_quark'
         if any(f[0] in 'cC' for f in tl):
             return 'target_no_ghost'
-    return None if no_target_se(g, A) else 'no_target_selfEnergy'
+    if not no_target_se(g, A):
+        return 'no_target_selfEnergy'
+    return None if not RG5B or h_photon(g, A) else 'H_photon'
+
+
+RG5B = True      # clause [RG.5b] of [RG.5] (B107 (A), project lead 2026-12-23); False = the region condition before it
+
+
+def h_photon(g, A):
+    """[RG.5b]: every piece of the hard part joined by uncut lines contains a photon vertex."""
+    H = {v for v in range(g.n) if v not in A}
+    return all(any(g.kinds[u] in PHOTON for u in g.reach(v, lambda e: not g.cut(e), lambda u: u in H)) for v in H)
 
 
 def attachments(g, A):
@@ -765,6 +776,43 @@ def contents(k):
         print('  %-14s| %-14s| %s | %d %d %d | %d %d %d | x%d' % (t + (n,)))
 
 
+def rg5b_check():
+    """What the clause [RG.5b] removes, whether the PDF partners survive, and whether {T} is still the top region."""
+    global RG5B
+    for k in (0, 1, 2):
+        for scope in ('kept',):
+            dis = [g for g in enumerate_graphs(k, True).values() if scope == 'all' or not leg_correction(g)]
+            pk = defaultdict(int)
+            for op in ('q0', 'Q0', 'g'):
+                for g in enumerate_graphs(k, False, op).values():
+                    if scope == 'all' or not leg_correction(g):
+                        pk[content(g, frozenset(v for v in range(g.n) if g.kinds[v] not in (OP, EIK)))] += 1
+            RG5B = False
+            old = [regions(g) for g in dis]
+            RG5B = True
+            new = [regions(g) for g in dis]
+            tab, lost, bad = Counter(), defaultdict(list), []
+            for g, o, n in zip(dis, old, new):
+                assert set(n) <= set(o)
+                for A in o:
+                    att = attachments(g, A)
+                    nk = sum(f == 'g' for f, _, _ in att) - (0 if any(isq(f) for f, _, _ in att) else 2)
+                    if sum(POWER[g.kinds[v]] for v in range(g.n) if v not in A) == nk:
+                        lost[content(g, A)].append(A in n)
+                    if A not in n:
+                        tab['nonzero' if dis_chain(g) and not wall_zero(g) else 'zero: ' + (wall_zero(g) or 'scope')] += 1
+                if n and frozenset((0,)) not in n and no_target_se(g, frozenset((0,))):
+                    bad.append((show(g)[0], [sorted(A) for A in n]))
+            print('k = %d, %s graphs %d: region terms %d -> %d, removed %s; graphs with a region %d -> %d' % (
+                k, scope, len(dis), sum(map(len, old)), sum(map(len, new)), dict(tab), sum(map(bool, old)), sum(map(bool, new))))
+            print('   tree-H contents: %d; without PDF graph before / after: %d / %d; contents that lose every DIS term: %d, of these with a PDF graph: %d' % (
+                len(lost), sum(c not in pk for c in lost), sum(any(l) and c not in pk for c, l in lost.items()),
+                sum(not any(l) for l in lost.values()), sum(not any(l) and c in pk for c, l in lost.items())))
+            print('   [RG.T8]: graphs with a region, {T} passes [RG.5a], {T} not a region: %d' % len(bad))
+            for b in bad:
+                print('      ', *b)
+
+
 def full_blob_compare():
     """Counts with and without the full-blob rule, and the variants of its wording."""
     for k in (0, 1, 2):
@@ -804,6 +852,10 @@ if __name__ == '__main__':
     FULL_BLOB = '--full-blob' in sys.argv
     if '--full-blob-compare' in sys.argv:
         full_blob_compare()
+        sys.exit()
+    if '--rg5b' in sys.argv:
+        FULL_BLOB = True
+        rg5b_check()
         sys.exit()
     if '--ward' in sys.argv:
         ward_check()

@@ -594,9 +594,7 @@ theorem exists_solveLoops_single {Γ : CutGraph nf} (t : Term Γ) {c : Fin Γ.g.
     (hc : cutReps (Γ := Γ) = [c]) (he : ∀ x, eikCoord t.route x = false)
     (hx : ∃ x, t.route.loopCoeff c x ≠ 0) :
     ∃ j, solveLoops t = [j] ∧ t.route.loopCoeff c j ≠ 0 := by
-  unfold solveLoops
-  rw [hc]
-  simp only [List.foldl_cons, List.foldl_nil]
+  rw [solveLoops_of_oneCut t hc]
   unfold solveStep
   cases hco : coordLoop t c with
   | some j =>

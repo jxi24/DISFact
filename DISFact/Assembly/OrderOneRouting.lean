@@ -265,7 +265,7 @@ theorem termEvalDAt_of_noCut {Γ : CutGraph nf} (t : Term Γ) (hc : cutReps (Γ 
     termEvalDAt t false 0 0 ℓ η ε = ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
       ∫ x : Fin Γ.g.loops → ℝ,
         preIntegrandD t ⟨0, fun j => ⟨(ℓ j).1, x j, (ℓ j).2⟩, 0, true⟩ η (4 - 2 * ε) := by
-  have hs : solveLoops t = [] := by simp [solveLoops, hc]
+  have hs : solveLoops t = [] := solveLoops_of_noCut t hc
   have hcl : ∀ j, cutLoop t j = false := fun j => by simp [cutLoop, hs]
   rw [termEvalDAt_of_virtFree t false 0 0 ℓ η ε (fun j => by simp [virtFree, hv]),
     cutJac_orderOneWilson t ℓ hc]

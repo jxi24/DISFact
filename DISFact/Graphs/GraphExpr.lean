@@ -1962,15 +1962,15 @@ def solveStep (t : Term Γ) (taken : List (Fin Γ.g.loops)) (acc : List (Fin Γ.
     | some j => acc ++ [j]
     | none => acc
 
-/-- **[GE.E14g] Solve loops** (B25, project lead 2026-12-04: one routing per forward graph, so a
+/-- **[GE.E14g5] Greedy solve loops** (B25, project lead 2026-12-04: one routing per forward graph, so a
 cut line need not be a loop coordinate): for each cut line in turn, the loop whose minus component
 its `δ⁺` fixes. It is the line's coordinate loop [GE.E14g'] if there is one (so that the old rule,
 cut lines as coordinates, is kept where it applies), else the first loop with a nonzero coefficient
 on the line that is not taken yet, is no cut line's coordinate loop, and is not the eikonal-cut
-loop. A cut line with no such loop adds nothing; the cut matrix [GE.E14h] is then singular and the
-value `0`. (Old: one pass, so a cut line that is not a coordinate could take a later cut line's
+loop. A cut line with no such loop adds nothing. This was [GE.E14g] before B106 (A); it can fail although
+the cut lines are independent, because an earlier line can take the only loop left for a later one. (Old: one pass, so a cut line that is not a coordinate could take a later cut line's
 coordinate loop, leaving that line without a solve loop and the cut matrix singular.) -/
-def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
+def solveLoopsGreedy (t : Term Γ) : List (Fin Γ.g.loops) :=
   (cutReps (Γ := Γ)).foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) []
 
 /-- **[GE.E14g3]** A solve step appends at most one loop, not yet in the list. -/
@@ -1991,10 +1991,10 @@ theorem solveStep_cases (t : Term Γ) (taken acc : List (Fin Γ.g.loops)) (h : F
       exact this.1.1.2
     · exact Or.inl rfl
 
-/-- **[GE.E14g4] The solve loops are distinct, at most one per cut line.** -/
-theorem solveLoops_nodup_length (t : Term Γ) :
-    (solveLoops t).Nodup ∧ (solveLoops t).length ≤ (cutReps (Γ := Γ)).length := by
-  unfold solveLoops
+/-- **[GE.E14g4a]** The greedy solve loops are distinct, at most one per cut line. -/
+theorem solveLoopsGreedy_nodup_length (t : Term Γ) :
+    (solveLoopsGreedy t).Nodup ∧ (solveLoopsGreedy t).length ≤ (cutReps (Γ := Γ)).length := by
+  unfold solveLoopsGreedy
   suffices H : ∀ (l : List (Fin Γ.g.nH)) (acc : List (Fin Γ.g.loops)), acc.Nodup →
       (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).Nodup ∧
         (l.foldl (solveStep t ((cutReps (Γ := Γ)).filterMap (coordLoop t))) acc).length ≤
@@ -2024,6 +2024,121 @@ theorem solveLoops_nodup_length (t : Term Γ) :
       have h2 := this.2
       simp only [List.length_cons, List.length_append, List.length_nil] at h2 ⊢
       omega
+
+/-- **[GE.E14g6] Cut matrix of a list of loops:** the integer coefficient of the `i'`-th loop of `l`
+in the `i`-th cut line [GE.E14f]; a missing loop gives a zero column. For `l = solveLoops t` it is the
+cut matrix [GE.E14h] over the integers. -/
+def solveMat (t : Term Γ) (l : List (Fin Γ.g.loops)) :
+    Matrix (Fin (cutReps (Γ := Γ)).length) (Fin (cutReps (Γ := Γ)).length) ℤ :=
+  fun i i' => match l[(i' : ℕ)]? with
+    | some j => t.route.loopCoeff ((cutReps (Γ := Γ)).get i) j
+    | none => 0
+
+/-- **[GE.E14g7] Candidate solve loops:** the lists of as many loops as there are cut lines, in
+increasing order, without the eikonal-cut loop, in the fixed order of `List.sublistsLen`. A
+coordinate loop of a cut line is in every candidate with an invertible matrix [GE.E14g6] as soon as
+the line depends on no other loop. -/
+def solveCands (t : Term Γ) : List (List (Fin Γ.g.loops)) :=
+  ((List.finRange Γ.g.loops).filter fun j => !eikCoord t.route j).sublistsLen
+    (cutReps (Γ := Γ)).length
+
+/-- **[GE.E14g14] Choice of the solve loops** from the matrices `M`, the candidates and the greedy list
+`g`: `g` if `M g` is invertible, else the first candidate with an invertible matrix, else `g`. -/
+def pickLoops {n L : ℕ} (M : List (Fin L) → Matrix (Fin n) (Fin n) ℤ) (cands : List (List (Fin L)))
+    (g : List (Fin L)) : List (Fin L) :=
+  if (M g).det ≠ 0 then g else (cands.find? fun l => decide ((M l).det ≠ 0)).getD g
+
+/-- **[GE.E14g] Solve loops:** the loops whose minus components the cut `δ⁺` fix. The greedy list
+[GE.E14g5] if its cut matrix [GE.E14g6] is invertible; else the first candidate [GE.E14g7] with an
+invertible cut matrix; else the greedy list (the cut lines are then dependent, the cut matrix is
+singular and the value `0`).
+Old → new (B106 (A), project lead 2026-12-23): the greedy list → this. Which loop component solves
+for a cut line is a choice of variables; the greedy choice failed for some labellings of `k = 2`
+graphs. Nothing changes where the greedy list works ([GE.E14g8]), in particular with at most one cut
+line ([GE.E14g9]). -/
+def solveLoops (t : Term Γ) : List (Fin Γ.g.loops) :=
+  pickLoops (solveMat t) (solveCands t) (solveLoopsGreedy t)
+
+/-- **[GE.E14g8]** The solve loops are the greedy list wherever it gives an invertible cut matrix. -/
+theorem solveLoops_eq_greedy (t : Term Γ) (h : (solveMat t (solveLoopsGreedy t)).det ≠ 0) :
+    solveLoops t = solveLoopsGreedy t := by
+  unfold solveLoops pickLoops
+  exact if_pos h
+
+/-- **[GE.E14g4b]** The solve loops are the greedy list or a candidate [GE.E14g7]. -/
+theorem solveLoops_cases (t : Term Γ) :
+    solveLoops t = solveLoopsGreedy t ∨ solveLoops t ∈ solveCands t := by
+  unfold solveLoops pickLoops
+  split
+  · exact Or.inl rfl
+  · cases h : (solveCands t).find? fun l => decide ((solveMat t l).det ≠ 0) with
+    | none => exact Or.inl rfl
+    | some l => exact Or.inr (List.mem_of_find?_eq_some h)
+
+/-- **[GE.E14g4] The solve loops are distinct, at most one per cut line.** -/
+theorem solveLoops_nodup_length (t : Term Γ) :
+    (solveLoops t).Nodup ∧ (solveLoops t).length ≤ (cutReps (Γ := Γ)).length := by
+  rcases solveLoops_cases t with h | h
+  · rw [h]; exact solveLoopsGreedy_nodup_length t
+  · obtain ⟨h1, h2⟩ := List.mem_sublistsLen.1 h
+    exact ⟨h1.nodup ((List.nodup_finRange _).filter _), h2.le⟩
+
+/-- **[GE.E14g9a]** Without cut lines there are no solve loops. -/
+theorem solveLoops_of_noCut (t : Term Γ) (hc : cutReps (Γ := Γ) = []) : solveLoops t = [] :=
+  List.length_eq_zero_iff.1 (by have := (solveLoops_nodup_length t).2; rw [hc] at this; simpa using this)
+
+/-- **[GE.E14g9]** With one cut line the solve loops are the greedy list: if the greedy step finds no
+loop, there is no loop to find. -/
+theorem solveLoops_of_oneCut (t : Term Γ) {c : Fin Γ.g.nH} (hc : cutReps (Γ := Γ) = [c]) :
+    solveLoops t = solveStep t ([c].filterMap (coordLoop t)) [] c := by
+  have hg : solveLoopsGreedy t = solveStep t ([c].filterMap (coordLoop t)) [] c := by
+    simp only [solveLoopsGreedy, hc, List.foldl_cons, List.foldl_nil]
+  have hlen : (cutReps (Γ := Γ)).length = 1 := by rw [hc]; rfl
+  have hget : ∀ i : Fin (cutReps (Γ := Γ)).length, (cutReps (Γ := Γ)).get i = c := fun i =>
+    List.mem_singleton.1 (hc ▸ List.get_mem _ i)
+  have hdet : ∀ j, (solveMat t [j]).det = t.route.loopCoeff c j := by
+    intro j
+    rw [Matrix.det_eq_elem_of_card_eq_one (by simp [hlen]) ⟨0, by omega⟩]
+    simp only [solveMat, hget]
+    rfl
+  rw [← hg]
+  by_cases hd : (solveMat t (solveLoopsGreedy t)).det ≠ 0
+  · exact solveLoops_eq_greedy t hd
+  have hnone : (solveCands t).find? (fun l => decide ((solveMat t l).det ≠ 0)) = none := by
+    rw [List.find?_eq_none]
+    intro l hl
+    obtain ⟨h1, h2⟩ := List.mem_sublistsLen.1 hl
+    obtain ⟨j, rfl⟩ := List.length_eq_one_iff.1 (h2.trans hlen)
+    have hj := List.mem_filter.1 (h1.subset (List.mem_singleton_self j))
+    simp only [ne_eq, decide_not, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not,
+      not_not]
+    rw [hdet]
+    by_contra hcj
+    apply hd
+    rw [hg]
+    unfold solveStep
+    cases hco : coordLoop t c with
+    | some i =>
+      have h := List.find?_some hco
+      simp only [Bool.and_eq_true, bne_iff_ne] at h
+      simpa [hdet] using h.1.1
+    | none =>
+      simp only [List.filterMap_cons, hco, List.filterMap_nil]
+      split
+      · rename_i i hi
+        have h := List.find?_some hi
+        simp only [Bool.and_eq_true, bne_iff_ne] at h
+        simpa [hdet] using h.1.1.1
+      · rename_i hn
+        have h := List.find?_eq_none.1 hn j (List.mem_finRange j)
+        have := hj.2
+        simp_all
+  unfold solveLoops pickLoops
+  rw [if_neg hd, hnone]
+  rfl
+
+-- Definitional unfolding must not evaluate the determinants when two terms are compared.
+attribute [irreducible] pickLoops
 
 /-- **[GE.E8] Loop classes:** a loop whose minus component a cut `δ⁺` fixes [GE.E14g] ([LF.9]); a
 target-leg loop, one that runs through the target (a target half-edge depends on it; Lebesgue
