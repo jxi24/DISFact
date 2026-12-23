@@ -115,18 +115,22 @@ section
 
 variable {f : Fin nf} {T p q x y : Fin Γ.g.nV} {a b c g l r : Fin Γ.g.nH}
 
+/-- **[P5.V.d2]** `a : x → p` is cut if `x`, `p` are on opposite sides. -/
 theorem StruckGraph.isCut_a (S : StruckGraph Γ f T p q x y a b c g l r) :
     Canon.isCut Γ a = (Γ.side x != Γ.side p) := by
   simp [Canon.isCut, S.ax, S.legs.Vp.vi, S.kx, S.legs.Vp.kind]
 
+/-- **[P5.V.d2]** `b : p → q` is cut if `p`, `q` are on opposite sides. -/
 theorem StruckGraph.isCut_b (S : StruckGraph Γ f T p q x y a b c g l r) :
     Canon.isCut Γ b = (Γ.side p != Γ.side q) := by
   simp [Canon.isCut, S.legs.Vp.vo, S.legs.Vq.vi, S.legs.Vq.kind, S.legs.Vp.kind]
 
+/-- **[P5.V.d2]** `c : q → y` is cut if `q`, `y` are on opposite sides. -/
 theorem StruckGraph.isCut_c (S : StruckGraph Γ f T p q x y a b c g l r) :
     Canon.isCut Γ c = (Γ.side q != Γ.side y) := by
   simp [Canon.isCut, S.cy, S.legs.Vq.vo, S.legs.Vq.kind, S.ky]
 
+/-- **[P5.V.d2]** The gluon is cut together with `b`. -/
 theorem StruckGraph.isCut_g (S : StruckGraph Γ f T p q x y a b c g l r) :
     Canon.isCut Γ g = (Γ.side p != Γ.side q) := by
   simp [Canon.isCut, S.legs.Vp.vg, S.legs.Vq.vg, S.legs.Vq.kind, S.legs.Vp.kind]

@@ -104,9 +104,11 @@ theorem exists_struckGraph {G : FGraph nf} {f : Fin nf} {T p q x y : Fin G.nV}
 /-- **[P5.V.d2]** Representative of the line of `h`: the smaller of its two half-edges. -/
 def lineRep (h : Fin Γ.g.nH) : Fin Γ.g.nH := if h < Γ.g.pair h then h else Γ.g.pair h
 
+/-- **[P5.V.d2]** The representative is one of the two half-edges. -/
 theorem lineRep_cases (h : Fin Γ.g.nH) : lineRep h = h ∨ lineRep h = Γ.g.pair h := by
   unfold lineRep; split_ifs <;> simp
 
+/-- **[P5.V.d2]** The representative is the smaller half-edge of its line. -/
 theorem lineRep_lt (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) : lineRep h < Γ.g.pair (lineRep h) := by
   unfold lineRep
   split_ifs with hh

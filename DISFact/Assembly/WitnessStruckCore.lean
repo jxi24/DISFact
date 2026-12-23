@@ -235,14 +235,17 @@ structure StruckLegs (Γ : CutGraph nf) (f : Fin nf) (p q : Fin Γ.g.nV) (a b c 
   ka : Γ.g.kind (Γ.g.vtx a) ≠ .target
   kc : Γ.g.kind (Γ.g.vtx (Γ.g.pair c)) ≠ .target
 
+/-- **[P5.V.d2]** Changing the label of one half-edge leaves the spin labels of the others. -/
 theorem spinOf_update_ne {σ : Assign Γ} {h h' : Fin Γ.g.nH} (hn : h' ≠ h) (i : HIdx Γ h) :
     spinOf (Function.update σ h i) h' = spinOf σ h' := by
   simp [spinOf, Function.update_of_ne hn]
 
+/-- **[P5.V.d2]** The same for the colour labels. -/
 theorem colOf_update_ne {σ : Assign Γ} {h h' : Fin Γ.g.nH} (hn : h' ≠ h) (i : HIdx Γ h) :
     colOf (Function.update σ h i) h' = colOf σ h' := by
   simp [colOf, Function.update_of_ne hn]
 
+/-- **[P5.V.d2]** The same for the adjoint labels. -/
 theorem adjLab_update_ne {σ : Assign Γ} {h h' : Fin Γ.g.nH} (hn : h' ≠ h) (i : HIdx Γ h) :
     adjLab (Function.update σ h i) h' = adjLab σ h' := by
   simp [adjLab, Function.update_of_ne hn]

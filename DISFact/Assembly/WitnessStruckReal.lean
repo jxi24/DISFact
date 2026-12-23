@@ -110,6 +110,13 @@ theorem cvec_of_add {P s k : LC} (h1 : P.plus = s.plus + k.plus) (h2 : P.minus =
   simp only [cvec, Pi.add_apply, LC.toMink, h1, h2, h3]
   fin_cases μ <;> simp <;> ring
 
+/-- **[P5.V.d2]** A term with exact kinematics is its own factor term [GE.12.h1]. -/
+theorem factorTerm_of_exact (t : Term Γ) (h : t.leadingPower = false) : t.factorTerm = t := by
+  cases t
+  simp only at h
+  subst h
+  simp only [Term.factorTerm, Bool.or_false] <;> rfl
+
 /-- **[P5.V.d2]** The two ends of a line see opposite momenta. -/
 theorem lineMomentum_pair_neg (R : MomentumRouting Γ) (k : LC) (h : Fin Γ.g.nH) (L : FullLoop Γ) :
     lineMomentum R k (Γ.g.pair h) L = lcNeg (lineMomentum R k h L) := by
@@ -165,9 +172,7 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
   have hs0 : 0 < s.minus := by
     have : P.minus = s.minus + k.minus := m2
     linarith
-  have hft : t.factorTerm = t := by
-    simp only [Term.factorTerm, hlp, Bool.or_false]
-    rfl
+  have hft : t.factorTerm = t := factorTerm_of_exact t hlp
   have hprop : ∀ h, t.factorTerm.propMom h L = lineMomentum t.route t.kin.q h L := by
     intro h
     rw [hft, Term.propMom, hls h, MomSub.id_apply]

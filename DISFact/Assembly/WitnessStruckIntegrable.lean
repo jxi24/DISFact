@@ -27,6 +27,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 def struckDisc (e Pm : ℝ) (PT : E2) : Set Momentum :=
   {z | 0 < z.1 ∧ z.1 < Pm ∧ ‖struckRel Pm z.1 PT z.2‖ ^ 2 ≤ 2 * e * (z.1 * (Pm - z.1)) / Pm}
 
+/-- **[P5.V.d2]** The collinear region is measurable. -/
 theorem measurableSet_struckDisc (e Pm : ℝ) (PT : E2) : MeasurableSet (struckDisc e Pm PT) := by
   have h : MeasurableSet {z : Momentum | ‖struckRel Pm z.1 PT z.2‖ ^ 2 ≤
       2 * e * (z.1 * (Pm - z.1)) / Pm} := by
@@ -204,6 +205,7 @@ theorem uvSubtractionRay_of_form {F : E2 → ℂ} {c A : ℂ} (B : E2 →L[ℝ] 
 /-- **[P5.V.d2]** The common bound in `l_T`: `1/(|v| (v² + μ²))`. -/
 noncomputable def rayBound (μ : ℝ) (v : E2) : ℝ := (‖v‖ * (‖v‖ ^ 2 + μ ^ 2))⁻¹
 
+/-- **[P5.V.d2]** The common bound is integrable over the transverse plane. -/
 theorem integrable_rayBound {μ : ℝ} (hμ : 0 < μ) : Integrable (rayBound μ) := by
   have h := (integrable_fun_norm_addHaar (volume : Measure E2)
     (f := fun y : ℝ => (y * (y ^ 2 + μ ^ 2))⁻¹)).mpr ?_
@@ -278,6 +280,7 @@ noncomputable def struckRegionRight (χ : ℝ → ℂ) (A₀ b₀ : ℂ) (B₀ :
     (struckRightK (fun p => χ p * (A₀ + B₀ w)) (fun p => χ p * b₀) Pm lm 0 w)
   F v - uvSubtractionRay F Fbar μ v
 
+/-- **[P5.V.d2]** At `P_T = 0` the relative momentum is `l_T`. -/
 theorem struckRel_zero (Pm lm : ℝ) (v : E2) : struckRel Pm lm 0 v = v := by simp [struckRel]
 
 /-- **[P5.V.d2]** What the ray subtraction leaves of a virtual cut of the region term. -/
