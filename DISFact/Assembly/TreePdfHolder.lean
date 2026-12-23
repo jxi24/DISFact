@@ -1,5 +1,4 @@
 import DISFact.Assembly.AssemblyBorn
-import DISFact.Assembly.HardKernelLimit
 import DISFact.Assembly.PartnerIdentityProjectedDecay
 
 /-!

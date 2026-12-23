@@ -84,9 +84,11 @@ theorem tendsto_conv_of_dominated {l : Filter ℂ} [l.IsCountablyGenerated] {K :
     refine (hfc.comp (continuousOn_const.div continuousOn_id h0) fun z hz => ?_).div
       Complex.continuous_ofReal.continuousOn fun z hz => by exact_mod_cast h0 z hz
     have hz0 : 0 < z := hx.1.trans hz.1
-    exact ⟨by rw [id, lt_div_iff₀ hz0]; nlinarith [hz.2, hx.1], by rw [id, div_lt_one hz0]; exact hz.1⟩
-  have hu1 : Ι x 1 = Ioc x 1 := uIoc_of_le hx.2.le
-  have hu0 : Ι 0 x = Ioc 0 x := uIoc_of_le hx.1.le
+    have h1 : x < x / z := by rw [lt_div_iff₀ hz0]; nlinarith [hz.2, hx.1]
+    have h2 : x / z < 1 := by rw [div_lt_one hz0]; exact hz.1
+    exact ⟨h1, h2⟩
+  have hu1 : uIoc x 1 = Ioc x 1 := uIoc_of_le hx.2.le
+  have hu0 : uIoc 0 x = Ioc 0 x := uIoc_of_le hx.1.le
   have hI1 : Tendsto (fun ε => ∫ z in x..1, (K ε).plus z * (f (x / z) / z - f x)) l
       (𝓝 (∫ z in x..1, C.plus z * (f (x / z) / z - f x))) := by
     refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence
@@ -248,8 +250,8 @@ theorem nloQuarkF2_regular (lf : ℝ) : (nloQuarkF2 lf).Regular where
     have hD : IntegrableOn (fun z : ℝ => 6 + 4 * z) (Icc δ 1) :=
       Continuous.integrableOn_Icc (by fun_prop)
     refine (((hA.sub hB).add hD).ofReal (𝕜 := ℂ)).congr (Eventually.of_forall fun z => ?_)
-    simp only [nloQuarkF2, Pi.add_apply, Pi.sub_apply]
-    norm_cast
-    ring
+    have e : -2 * (1 + z) * Real.log (1 - z) - 2 * (1 + z ^ 2) * (Real.log z / (1 - z)) + (6 + 4 * z) =
+        -2 * (1 + z) * Real.log (1 - z) - 2 * (1 + z ^ 2) * (Real.log z / (1 - z)) + 6 + 4 * z := by ring
+    exact congrArg Complex.ofReal e
 
 end DISFact

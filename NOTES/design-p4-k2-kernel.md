@@ -1,5 +1,8 @@
 # P4 at k = 2: the hard kernel, end to end (P4.h13, P4.h14)
 
+**Status:** B120 option (A) for both items is decided (2026-12-23) and implemented; "as defined" below means before that change. With the new definitions
+the script reproduces the textbook for `F₁` and `F₂`, quark and gluon channel, at `μ_r = μ_f` and `μ_r ≠ μ_f`.
+
 **Summary**
 1. `F₁`, quark channel: the region terms, the partonic side and the textbook NLO coefficient agree, finite parts included.
 2. `F₂`: [P4] fails with the definitions as they are. The partonic value needs a factor `1/z` (B120 item 1). With it everything agrees.
@@ -7,7 +10,8 @@
 4. No other mismatch: `S_ε`, `(4π)` powers, `d`-dimensional spin sums, the photon weight and all O(ε) × 1/ε terms are consistent.
 
 Labels: **[S]** `scripts/p4_k2_end_to_end.py`, a hand transliteration of the definitions, traces exact in `d`; **[P]** paper argument; **[C]** Collins.
-Scope: Feynman gauge, quark target legs, one flavour, `Q = 1`. The gluon channel and the antiquark were not run.
+Scope: Feynman gauge, quark target legs, one flavour, `Q = 1`. The gluon channel: `coeff` only, against (9.43), (9.45) (script part 5; the region side is 0 by scope).
+The antiquark was not run separately: its traces are the reversed quark traces [P].
 Not tested by the script: graph enumeration, routing, labelling factors, the `η → 0` limits, [GE.14]/[GE.15] themselves.
 
 ## 1. The identity with the definitions
@@ -60,6 +64,7 @@ The last two rows differ from the textbook by exactly `B C_F ln(μ_r²/μ_f²) f
 | P4.h14.a1, a2 | dominated `ε → 0` limit of `K_ε ⊗ f` for `f` Hölder at `x` | `Assembly/HardKernelLimit.lean` |
 | P4.h14.c1 | [A.1f] witness from a dominated kernel | same file |
 | P4.h14.c2–c4 | textbook coefficient as a `CoeffFn`, regular | same file |
-| P4.h14.b | `f⁰` ([P4.h4] `collinsTreePdf`) bounded on `[x, 1]` and Hölder at `x` from H3 `decay`, `holder` | see the file / PR |
-| P4.h14.d | explicit `K_ε` of section 2: closed form, `K_ε − B f̂` converges, majorant `M(1−z)^{−1−σ}`, `0 < σ < α` | open; wait for B120 |
-| P4.h13 | region terms and `disOneLoop` equal the explicit kernel (graph evaluation, labellings) | open; wait for B120 |
+| P4.h14.b | `f⁰` ([P4.h4] `collinsTreePdf`) bounded on `[x, 1]` and Hölder at `x` from H3 `decay`, `holder` | `Assembly/TreePdfHolder.lean` |
+| P4.h14.d | `F₂` quark kernel: [G.37.R14], [G.37.V6], [H.P2]; `δ` part 0 at every `ε` ([G.37.R17]); limit, majorant, [A.1f], limit against `f⁰` | `Assembly/HardKernelQuark.lean` |
+| P4.h14.e | the same for `F₁` (or `F_L`), and the gluon kernel for `coeff` | open |
+| P4.h13 | region terms and `disOneLoop` equal the explicit kernel ([G.37.R14.check], [G.37.V6.check], cut-line terms, region side) | open |

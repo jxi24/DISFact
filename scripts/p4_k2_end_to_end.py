@@ -60,6 +60,18 @@ def real(z, u, eps, i, parts='abc', x=None):
     if 'c' in parts: r -= projected(lambda m, n: [kp, A, K, m, p, n, K, A], d, dot, ab, Pv) / K2 ** 2
     return r / 2
 
+def fusion(z, u, eps, i):
+    """gamma* g -> q qbar: closed quark trace, gluon density -g/(d-2) (the n nbar terms of [G.37.E15] drop out by the Ward identity)."""
+    d = 4 - 2 * eps; y = 1 - u; s = (1 - z) / z; qp, qm = -z, 1 / (2 * z)
+    lp = y * (1 - z); lm = y * u * s / (2 * lp)          # l = quark, K - l = antiquark
+    dot = mkdot({('p', 'p'): Fr(0), ('p', 'q'): qm, ('q', 'q'): Fr(-1), ('l', 'p'): lm, ('l', 'q'): lp * qm + lm * qp, ('l', 'l'): Fr(0)})
+    k1, k2, s1, s2 = V(l=1), V(p=1, q=1, l=-1), V(l=1, q=-1), V(l=1, p=-1)
+    D = {0: dot(s1[1], s1[1]), 1: dot(s2[1], s2[1])}; ab = split(d, Fr(0), qm, Fr(1), i); r = Fr(0)
+    L = {0: lambda m: [m, s1, A], 1: lambda m: [A, s2, m]}; R = {0: lambda n: [A, s1, n], 1: lambda n: [n, s2, A]}
+    for a in (0, 1):
+        for b in (0, 1): r -= projected(lambda m, n: [k1] + L[a](m) + [k2] + R[b](n), d, dot, ab, V(p=1)) / (D[a] * D[b])
+    return r / (d - 2)
+
 def fit(f, n, extra=1, start=2):                       # exact polynomial through n points, checked at one more
     xs = [Fr(1, start + k) for k in range(n)]; ys = [f(x) for x in xs]; c = [Fr(0)] * n
     for i in range(n):
@@ -82,13 +94,15 @@ def measure(eps, mu): return mu ** (2 * eps) * (2 * PI) ** (-(4 - 2 * eps)) * (4
 def real_profile(eps, i, mu, parts='abc'):
     """R(z) = c ((1-z)/z)^(-eps) r(z)/(z^a (1-z)); returns c, [r_k], a."""
     def ry(z):                                         # y integral, exact in z only after the Beta functions: keep coefficients in u
+        if parts == 'g': return fit(lambda u: (u * (1 - u)) ** 2 * fusion(z, u, eps, i), 7)
         return fit(lambda u: u ** 2 * real(z, u, eps, i, parts), 5)
     fe = float(eps); om = 2 * PI ** (1 - fe) / G(1 - fe)
     c = measure(fe, mu) * 2 * PI ** 2 * om / 2; tot = None
-    for m in range(5):                                  # coefficient of u^(m-2), as a function of z
+    q = 2 if parts == 'g' else 0
+    for m in range(7 if q else 5):                      # coefficient of u^(m-2) y^(-q), as a function of z
         cz = fit(lambda z: (1 - z) * z * ry(z)[m], 7)
-        if m == 0: assert all(v == 0 for v in cz); continue
-        b = B(1 - fe, m - 1 - fe); w = [float(v) * b for v in cz]
+        if m == 0 and not q: assert all(v == 0 for v in cz); continue
+        b = B(1 - fe - q, m - 1 - fe); w = [float(v) * b for v in cz]
         tot = w if tot is None else [p + q for p, q in zip(tot, w)]
     return c, tot, 1
 
@@ -128,8 +142,8 @@ Pplus = lambda z: 2 * (1 + z * z) / (1 - z)            # P_qq = [Pplus]_+ in a_s
 B0 = {1: 0.5, 2: 1.0}
 
 def pairing(eps, i, mur, muf, f, x, w, bare=False):
-    """coeffEpsPairing 1 at Q = 1: DIS - C0 (f_ren).  w = 0: definitions as they are; w = 1: profile divided by z for F2.
-    bare: B120 item 2, option (A).
+    """coeffEpsPairing 1 at Q = 1: DIS - C0 (f_ren).  w = 1: profile divided by i.weight z, as [G.37.E33] since B120 item 1 (A); w = 0: before.
+    bare: operator with bare quark fields, as [H2.d3] and [G.38.E8] since B120 item 2 (A).
     Counterterms: 2 d1 - d2 (cut line) - d2 (treeResidue) = 0 with d1 = d2.  f_ren = rho^(-2eps) Z1 - d2 = -S P/eps (pinned by finiteness)."""
     fe = float(eps); pr = real_profile(eps, i, mur); w = w if i == 2 else 0
     D = Rint(pr, fe, w) + vertex(eps, i, mur); R = lambda z: Rval(pr, fe, z, w)
@@ -137,7 +151,7 @@ def pairing(eps, i, mur, muf, f, x, w, bare=False):
     d2 = -S(fe) / fe                                   # Feynman gauge
     Z = (muf / mur) ** (-2 * fe) * -S(fe) / fe         # times the kernel P + 1 delta (self-energy part removed)
     pdf = Z * (conv(0, Pplus, lambda z: 0.0, f, x) + f(x)) - d2 * f(x)
-    if bare: pdf = Z * conv(0, Pplus, lambda z: 0.0, f, x)     # operator with bare fields: + d2 on the bare PDF, Z1 = -S P/eps
+    if bare: pdf = Z * conv(0, Pplus, lambda z: 0.0, f, x)     # + d2 on the bare PDF: f_ren = rho^(-2eps) Z1, Z1 = -S P/eps
     return dis, B0[i] * pdf
 
 def textbook(i, muf, f, x):
@@ -146,6 +160,19 @@ def textbook(i, muf, f, x):
     pl = lambda z: (4 * math.log(1 - z) - 3) / (1 - z) + L * Pplus(z)
     rg = lambda z: -2 * (1 + z) * math.log(1 - z) - 2 * (1 + z * z) / (1 - z) * math.log(z) + 6 + 4 * z - (4 * z if i == 1 else 0)
     return B0[i] * conv(-9 - 2 * PI ** 2 / 3, pl, rg, f, x)
+
+Pqg = lambda z: 2 * (z * z + (1 - z) ** 2)             # P_qg / T_F in a_s units
+
+def pairing_gluon(eps, i, mur, muf, f, x):
+    """Gluon target, coefficient of T_F e_f^2 a_s: fusion minus C0 x (quark and antiquark in gluon, f_ren = rho^(-2eps) Z1)."""
+    fe = float(eps); pr = real_profile(eps, i, mur, 'g'); Z = (muf / mur) ** (-2 * fe) * -S(fe) / fe
+    return conv(0, lambda z: 0.0, lambda z: Rval(pr, fe, z, 1 if i == 2 else 0) - B0[i] * 2 * Z * Pqg(z), f, x)
+
+def textbook_gluon(i, muf, f, x):
+    """Collins (9.43)/(9.45): F2g/z = 4 T_F a_s {(1 - 2z + 2z^2) ln[Q^2 (1-z)/(mu^2 z)] - 1 + 8z(1-z)}; C_L = 16 T_F z(1-z)."""
+    L = math.log(1 / muf ** 2)
+    c2 = lambda z: 4 * ((1 - 2 * z + 2 * z * z) * (math.log((1 - z) / z) + L) - 1 + 8 * z * (1 - z))
+    return conv(0, lambda z: 0.0, lambda z: c2(z) if i == 2 else (c2(z) - 16 * z * (1 - z)) / 2, f, x)
 
 def limit(g, hs=(Fr(1, 50), Fr(1, 30), Fr(1, 20), Fr(1, 15))):  # even part, polynomial extrapolation in eps^2
     pts = [(float(h) ** 2, (g(h) + g(-h)) / 2) for h in hs]; r = 0
@@ -174,7 +201,7 @@ def main():
     for i, w in ((1, 0), (2, 0), (2, 1)):
         v = []
         for e in (Fr(1, 400), Fr(1, 800)): a, b = pairing(e, i, 1.0, 1.0, f, x, w); v.append(float(e) * (a - b))
-        print(f'  F{i} {"as defined" if w == 0 else "profile / z"}: {v[0]:+.6f} {v[1]:+.6f}')
+        print(f'  F{i} {"profile / weight" if w or i == 1 else "old definition"}: {v[0]:+.6f} {v[1]:+.6f}')
         if i == 2 and w == 0: rep('F2 residue = C0 x [P(1-z)] pairing', 2 * v[1] - v[0], quad(lambda z: Pplus(z) * (1 - z) * f(x / z) / z, x, 1), 1e-3)
     print('4. Limit of the pairing against the textbook coefficient (Q = 1)')
     for mur, muf in ((1.0, 1.0), (1.3, 1.3), (1.3, 0.7)):
@@ -182,8 +209,11 @@ def main():
             g = lambda e: (lambda t: t[0] - t[1])(pairing(e, i, mur, muf, f, x, 1))
             extra = 2 * math.log(mur / muf) * B0[i] * f(x)       # field renormalization at mu_r, Z1 at mu_f (B120 item 2)
             tag = f'F{i}{"" if i == 1 else " (profile / z)"} mu_r={mur} mu_f={muf}'
-            v = limit(g); rep(tag + ', textbook + B ln(mu_r^2/mu_f^2) delta', v, textbook(i, muf, f, x) + extra, 1e-7)
+            v = limit(g); rep(tag + ', old operator: textbook + B ln(mu_r^2/mu_f^2) delta', v, textbook(i, muf, f, x) + extra, 1e-7)
             g2 = lambda e: (lambda t: t[0] - t[1])(pairing(e, i, mur, muf, f, x, 1, True))
-            rep(tag + ', bare-field PDF operator, textbook', limit(g2), textbook(i, muf, f, x), 1e-7)
+            rep(tag + ', definitions as changed: textbook', limit(g2), textbook(i, muf, f, x), 1e-7)
+    print('5. Gluon channel, coeff only (region side 0 by scope), definitions as changed')
+    for mur, muf in ((1.0, 1.0), (1.3, 0.7)):
+        for i in (1, 2): rep(f'F{i} gluon mu_r={mur} mu_f={muf}', limit(lambda e: pairing_gluon(e, i, mur, muf, f, x)), textbook_gluon(i, muf, f, x), 1e-7)
     print('ALL OK' if ok else 'SOME CHECKS FAIL')
 main()

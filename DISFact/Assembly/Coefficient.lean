@@ -100,7 +100,9 @@ termination_by j
 smooth test function equals the `ε → 0` limit of the subtracted `ε`-pairing
 `F^{(2j)}_{i, partonic a} − ∑_{l<j} ∑_b C^{(l)}_{i,b} ⊗ f^{(2(j−l))}_{b/a}(μ_f; μ_r)` at `Q = 1`,
 `μ_r = rr`, `ρ = rf/rr` ([A.1e]), preferring the `δ`-only representative; `0` if no regular
-limit exists. -/
+limit exists. For `F₂` it is the coefficient of `F₂/x`, `C₂(z) = F̂₂(z)/z`, as the weight [G.3a] of the
+factorized sum requires; the factor `1/z` is in [G.37.E33] (old: `F̂₂(z)`, for which no limit exists at
+`j = 1`; B120 item 1 (A), project lead 2026-12-23). -/
 noncomputable def coeff (ren : MSbarScheme th D) (j : ℕ) (i : StructFn) (a : Parton th.nf)
     (rr rf : ℝ) : CoeffFn :=
   coeffRec ren i rr rf j a
