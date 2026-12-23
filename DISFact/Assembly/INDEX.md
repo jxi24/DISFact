@@ -1948,24 +1948,28 @@ R.15a.3.E.h2p10 | DISFact.GE.targetFactorEdges_relabel_ge_three | UVCatEarsRelab
 R.15a.3.E.h2p11 | DISFact.GE.targetFactorOn_base_unrelabel_map | UVCatEarsRelabelPre.lean:456 | The target amplitude [GE.E11] of a relabelled base term on the image of an or...
 R.15a.3.E.h2p12 | DISFact.GE.targetFactor_unrelabel_of_keys | UVCatEarsRelabelPre.lean:515 | The `htgt` input of [R.15a.3.E.h2p6] for a target with at least three legs an...
 R.15a.3.E.h2p13 | DISFact.GE.preIntegrandD_unrelabel_of_slots | UVCatEarsRelabelPre.lean:533 | `hpre` from slot facts
-R.15a.3.E.h2y0 | DISFact.CatEarsSigmaCont.sigmaCont | UVCatEarsSigmaCont.lean:26 | `σ`-continuation `𝒞_ε[G] = G 0 − ε ∫₀¹ σ^{−1−ε} (G σ − G 0) dσ` of the `S^{d−...
-R.15a.3.E.h2y0a | DISFact.CatEarsSigmaCont.cpow_mul_pow_succ | UVCatEarsSigmaCont.lean:30 | On `σ ≠ 0`, `σ^{−1−ε} σ^{k+1} = σ^{k−ε}`
-R.15a.3.E.h2y0b | DISFact.CatEarsSigmaCont.intervalIntegrable_monomial | UVCatEarsSigmaCont.lean:39 | `σ ↦ σ^{−1−ε} σ^{k+1}` is integrable on `[0, 1]` for `Re ε < 1`
-R.15a.3.E.h2y0c | DISFact.CatEarsSigmaCont.integral_monomial | UVCatEarsSigmaCont.lean:54 | `∫₀¹ σ^{−1−ε} σ^{k+1} dσ = 1/(k+1−ε)` for `Re ε < 1`
-R.15a.3.E.h2y1 | DISFact.CatEarsSigmaCont.sigmaCont_poly | UVCatEarsSigmaCont.lean:81 | `𝒞_ε` of a polynomial in `σ` (N1a)
-R.15a.3.E.h2y2 | DISFact.CatEarsSigmaCont.sepFactor | UVCatEarsSigmaCont.lean:110 | Separable `ε`-factors of N1a
-R.15a.3.E.h2y2a | DISFact.CatEarsSigmaCont.sepFactor_succ | UVCatEarsSigmaCont.lean:114 | `f (k+1) = −ε/(k+1−ε)` ([R.15a.3.E.h2y2])
-R.15a.3.E.h2y3 | DISFact.CatEarsSigmaCont.differentiableAt_sepFactor | UVCatEarsSigmaCont.lean:120 | Each [R.15a.3.E.h2y2] factor is complex differentiable at `0`
-R.15a.3.E.h2y4 | DISFact.CatEarsSigmaCont.sigmaCont_poly_eq_sum_sepFactor | UVCatEarsSigmaCont.lean:138 | N1d
-R.15a.3.E.h2y5 | DISFact.CatEarsSigmaCont.tendsto_sigmaCont | UVCatEarsSigmaCont.lean:172 | N1b, limits through `𝒞_ε`
-R.15a.3.E.h2y6 | DISFact.CatEarsSigmaCont.mul_sub_sigmaCont | UVCatEarsSigmaCont.lean:207 | Linearity of `𝒞_ε`
-R.15a.3.E.h2y7 | DISFact.CatEarsSigmaCont.uvLogCoeff_sigmaCont | UVCatEarsSigmaCont.lean:223 | N1b, `uvLogCoeff` through `𝒞_ε`
-R.15a.3.E.h2y9 | DISFact.CatEarsSigmaCont.uvBarInput_eq_limUnder_sigmaCont | UVCatEarsSigmaCont.lean:244 | [GE.E30a] is the `η → 0⁺` limit of `𝒞_ε` of the shell average [GE.E30c]
-R.15a.3.E.h2y10 | DISFact.CatEarsSigmaCont.uvBarInput_eq_sigmaCont | UVCatEarsSigmaCont.lean:251 | N1b for `η → 0⁺`
-R.15a.3.E.h2y8 | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly | UVCatEarsSigmaCont.lean:273 | S5 interface at N1 ([R.15a.3.E.h2k1] with N1d)
-R.15a.3.E.h2y11a | DISFact.CatEarsSigmaCont.intervalIntegrable_of_bound | UVCatEarsSigmaCont.lean:296 | Integrability of the `𝒞_ε` integrand from the domination `‖G σ − G 0‖ ≤ C σ`...
-R.15a.3.E.h2y11 | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont | UVCatEarsSigmaCont.lean:325 | N1b assembled (`uvLogCoeff ∘ lim_η ∘ 𝒞_ε`)
-R.15a.3.E.h2y8b | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_eps | UVCatEarsSigmaCont.lean:368 | S5 interface at N1 with `ε`-dependent coefficients (the `d = 4 − 2ε` numerato...
+R.15a.3.E.h2y0 | DISFact.CatEarsSigmaCont.sigmaCont | UVCatEarsSigmaCont.lean:27 | `σ`-continuation `𝒞_ε[G] = G 0 − ε ∫₀¹ σ^{−1−ε} (G σ − G 0) dσ` of the `S^{d−...
+R.15a.3.E.h2y0a | DISFact.CatEarsSigmaCont.cpow_mul_pow_succ | UVCatEarsSigmaCont.lean:31 | On `σ ≠ 0`, `σ^{−1−ε} σ^{k+1} = σ^{k−ε}`
+R.15a.3.E.h2y0b | DISFact.CatEarsSigmaCont.intervalIntegrable_monomial | UVCatEarsSigmaCont.lean:40 | `σ ↦ σ^{−1−ε} σ^{k+1}` is integrable on `[0, 1]` for `Re ε < 1`
+R.15a.3.E.h2y0c | DISFact.CatEarsSigmaCont.integral_monomial | UVCatEarsSigmaCont.lean:55 | `∫₀¹ σ^{−1−ε} σ^{k+1} dσ = 1/(k+1−ε)` for `Re ε < 1`
+R.15a.3.E.h2y1 | DISFact.CatEarsSigmaCont.sigmaCont_poly | UVCatEarsSigmaCont.lean:82 | `𝒞_ε` of a polynomial in `σ` (N1a)
+R.15a.3.E.h2y2 | DISFact.CatEarsSigmaCont.sepFactor | UVCatEarsSigmaCont.lean:111 | Separable `ε`-factors of N1a
+R.15a.3.E.h2y2a | DISFact.CatEarsSigmaCont.sepFactor_succ | UVCatEarsSigmaCont.lean:115 | `f (k+1) = −ε/(k+1−ε)` ([R.15a.3.E.h2y2])
+R.15a.3.E.h2y3 | DISFact.CatEarsSigmaCont.differentiableAt_sepFactor | UVCatEarsSigmaCont.lean:121 | Each [R.15a.3.E.h2y2] factor is complex differentiable at `0`
+R.15a.3.E.h2y4 | DISFact.CatEarsSigmaCont.sigmaCont_poly_eq_sum_sepFactor | UVCatEarsSigmaCont.lean:139 | N1d
+R.15a.3.E.h2y5 | DISFact.CatEarsSigmaCont.tendsto_sigmaCont | UVCatEarsSigmaCont.lean:173 | N1b, limits through `𝒞_ε`
+R.15a.3.E.h2y6 | DISFact.CatEarsSigmaCont.mul_sub_sigmaCont | UVCatEarsSigmaCont.lean:208 | Linearity of `𝒞_ε`
+R.15a.3.E.h2y7 | DISFact.CatEarsSigmaCont.uvLogCoeff_sigmaCont | UVCatEarsSigmaCont.lean:224 | N1b, `uvLogCoeff` through `𝒞_ε`
+R.15a.3.E.h2y9 | DISFact.CatEarsSigmaCont.uvBarInput_eq_limUnder_sigmaCont | UVCatEarsSigmaCont.lean:245 | [GE.E30a] is the `η → 0⁺` limit of `𝒞_ε` of the shell average [GE.E30c]
+R.15a.3.E.h2y10 | DISFact.CatEarsSigmaCont.uvBarInput_eq_sigmaCont | UVCatEarsSigmaCont.lean:252 | N1b for `η → 0⁺`
+R.15a.3.E.h2y8 | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly | UVCatEarsSigmaCont.lean:274 | S5 interface at N1 ([R.15a.3.E.h2k1] with N1d)
+R.15a.3.E.h2y11a | DISFact.CatEarsSigmaCont.intervalIntegrable_of_bound | UVCatEarsSigmaCont.lean:297 | Integrability of the `𝒞_ε` integrand from the domination `‖G σ − G 0‖ ≤ C σ`...
+R.15a.3.E.h2y11 | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont | UVCatEarsSigmaCont.lean:326 | N1b assembled (`uvLogCoeff ∘ lim_η ∘ 𝒞_ε`)
+R.15a.3.E.h2y12a | DISFact.CatEarsSigmaCont.norm_div_ofReal_of_pos | UVCatEarsSigmaCont.lean:366 | `‖c / x‖ = ‖c‖ / x` for real `x > 0`
+R.15a.3.E.h2y12b | DISFact.CatEarsSigmaCont.tendsto_zero_of_norm_le_div | UVCatEarsSigmaCont.lean:370 | `‖f x‖ ≤ K / x` eventually gives `f → 0` at `∞`
+R.15a.3.E.h2y12c | DISFact.CatEarsSigmaCont.mul_sub_eq_add_mul_rem | UVCatEarsSigmaCont.lean:375 | `x (a − b) − x (c − d) = (e − f) + x ((a − b − e/x) − (c − d − f/x))`
+R.15a.3.E.h2y12 | DISFact.CatEarsSigmaCont.uvLogCoeff_uvBarInput_eq_sigmaCont_of_expansion | UVCatEarsSigmaCont.lean:385 | N1c-tt interface (expansion with remainder)
+R.15a.3.E.h2y8b | DISFact.CatEarsSigmaCont.uvSubValueD_coupling_sub_poleFactor_of_poly_eps | UVCatEarsSigmaCont.lean:504 | S5 interface at N1 with `ε`-dependent coefficients (the `d = 4 − 2ε` numerato...
 R.15a.3.E.h2k2a | DISFact.Chain.cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:28 | CDR [N.U11] at `d` is CDR at `d = 3` with the `l_T²` part rescaled by `(d − 2...
 R.15a.3.E.h2k2a | DISFact.Chain.mapM_cdrTerm_eq_map_three | UVCatEarsSplitR0.lean:41 | The same for a list of terms (`List.mapM`)
 R.15a.3.E.h2k2b | DISFact.Chain.elimNP_mul | UVCatEarsSplitR0.lean:51 | Elimination [N.U8] with polynomial coefficients is linear in the coefficient

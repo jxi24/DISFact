@@ -13,6 +13,7 @@ abstract rungs of the N1 ladder (B67):
 * [R.15a.3.E.h2y8] S5 at N1 reduced to N1c (polynomial `σ`-dependence of the log coefficient) and N1e.
 * [R.15a.3.E.h2y8b] the same with `ε`-dependent polynomial coefficients (`d`-dimensional numerators);
 * [R.15a.3.E.h2y11] `uvLogCoeff ∘ lim_η ∘ 𝒞_ε` assembled from h2y10 (per `tt`) and h2y5 (in `tt`).
+* [R.15a.3.E.h2y12] the same from an expansion `Ḡ_tt = G₀ + A/tt + O(σ/tt²)` (N1c-tt interface).
 -/
 
 namespace DISFact
@@ -360,6 +361,141 @@ theorem uvLogCoeff_uvBarInput_eq_sigmaCont {nf : ℕ} {Γ : CutGraph nf} (t : GE
   filter_upwards [hη, hmeas, hbd] with tt h1 h2 h3
   rw [h1]
   exact (mul_sub_sigmaCont _ _ _ _ (intervalIntegrable_of_bound _ hε C h2 h3) hint₀).symm
+
+/-- **[R.15a.3.E.h2y12a]** `‖c / x‖ = ‖c‖ / x` for real `x > 0`. -/
+theorem norm_div_ofReal_of_pos (c : ℂ) {x : ℝ} (hx : 0 < x) : ‖c / (x : ℂ)‖ = ‖c‖ / x := by
+  rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hx.le]
+
+/-- **[R.15a.3.E.h2y12b]** `‖f x‖ ≤ K / x` eventually gives `f → 0` at `∞`. -/
+theorem tendsto_zero_of_norm_le_div {f : ℝ → ℂ} (K : ℝ) (h : ∀ᶠ x in atTop, ‖f x‖ ≤ K / x) :
+    Tendsto f atTop (𝓝 0) :=
+  squeeze_zero_norm' h (tendsto_const_nhds.div_atTop tendsto_id)
+
+/-- **[R.15a.3.E.h2y12c]** `x (a − b) − x (c − d) = (e − f) + x ((a − b − e/x) − (c − d − f/x))`. -/
+theorem mul_sub_eq_add_mul_rem (a b c d e f x : ℂ) (hx : x ≠ 0) :
+    x * (a - b) - x * (c - d) = (e - f) + x * ((a - b - e / x) - (c - d - f / x)) := by
+  have h1 : x * (e / x) = e := mul_div_cancel₀ e hx
+  have h2 : x * (f / x) = f := mul_div_cancel₀ f hx
+  linear_combination h1 - h2
+
+/-- **[R.15a.3.E.h2y12] N1c-tt interface (expansion with remainder):** if for large `tt` [GE.E30a]
+is `𝒞_ε[Ḡ_tt]` and `Ḡ_tt = G₀ + A/tt + R_tt` with `‖G₀ σ − G₀ 0‖, ‖A σ − A 0‖ ≤ C σ`,
+`‖R_tt σ − R_tt 0‖ ≤ C σ/tt²` and `‖R_tt 0‖ ≤ C/tt²`, then `uvLogCoeff ([GE.E30a]) = 𝒞_ε[A]`
+([R.15a.3.E.h2y11] with constant `3C`). -/
+theorem uvLogCoeff_uvBarInput_eq_sigmaCont_of_expansion {nf : ℕ} {Γ : CutGraph nf}
+    (t : GE.Term Γ) (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) {ε : ℂ} (hε : ε.re < 1)
+    (Gbar : ℝ → ℝ → ℂ) (G₀ A : ℝ → ℂ) (C : ℝ)
+    (hη : ∀ᶠ tt in atTop, GE.uvBarInput t u ℓ ε tt = sigmaCont (Gbar tt) ε)
+    (hmeas : ∀ᶠ tt in atTop, MeasureTheory.AEStronglyMeasurable
+      (fun σ : ℝ => (σ : ℂ) ^ (-1 - ε) * (Gbar tt σ - Gbar tt 0))
+      (MeasureTheory.volume.restrict (Set.uIoc 0 1)))
+    (hmeas₀ : MeasureTheory.AEStronglyMeasurable
+      (fun σ : ℝ => (σ : ℂ) ^ (-1 - ε) * (G₀ σ - G₀ 0))
+      (MeasureTheory.volume.restrict (Set.uIoc 0 1)))
+    (hG₀ : ∀ σ ∈ Set.Ioc (0 : ℝ) 1, ‖G₀ σ - G₀ 0‖ ≤ C * σ)
+    (hA : ∀ σ ∈ Set.Ioc (0 : ℝ) 1, ‖A σ - A 0‖ ≤ C * σ)
+    (hR : ∀ᶠ tt : ℝ in atTop, ∀ σ ∈ Set.Ioc (0 : ℝ) 1,
+      ‖(Gbar tt σ - G₀ σ - A σ / tt) - (Gbar tt 0 - G₀ 0 - A 0 / tt)‖ ≤ C * σ / tt ^ 2)
+    (hR0 : ∀ᶠ tt : ℝ in atTop, ‖Gbar tt 0 - G₀ 0 - A 0 / tt‖ ≤ C / tt ^ 2) :
+    uvLogCoeff (GE.uvBarInput t u ℓ ε) = sigmaCont A ε := by
+  have hC : 0 ≤ C := by
+    have h := (norm_nonneg _).trans (hA 1 ⟨one_pos, le_rfl⟩)
+    linarith
+  have hge := eventually_ge_atTop (1 : ℝ)
+  have hdiv2 : ∀ K x : ℝ, 0 ≤ K → 1 ≤ x → K / x ^ 2 ≤ K / x := fun K x hK hx =>
+    div_le_div_of_nonneg_left hK (by linarith) (by nlinarith)
+  have hdiv1 : ∀ K x : ℝ, 0 ≤ K → 1 ≤ x → K / x ≤ K := fun K x hK hx => div_le_self hK hx
+  have hmulrem : ∀ (w : ℂ) (K x : ℝ), 1 ≤ x → ‖w‖ ≤ K / x ^ 2 → ‖(x : ℂ) * w‖ ≤ K / x :=
+    fun w K x hx hw => by
+      have hx0 : (0 : ℝ) < x := by linarith
+      rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hx0.le]
+      calc x * ‖w‖ ≤ x * (K / x ^ 2) := mul_le_mul_of_nonneg_left hw hx0.le
+        _ = K / x := by field_simp <;> ring
+  refine uvLogCoeff_uvBarInput_eq_sigmaCont t u ℓ hε Gbar G₀ A (3 * C) hη hmeas ?_ ?_ ?_
+    (intervalIntegrable_of_bound G₀ hε C hmeas₀ hG₀) ?_ ?_ ?_ ?_
+  · filter_upwards [hR, hge] with tt h1 htt σ hσ
+    have htt0 : (0 : ℝ) < tt := by linarith
+    have hσ0 : 0 ≤ C * σ := mul_nonneg hC hσ.1.le
+    have hdec : Gbar tt σ - Gbar tt 0 = (G₀ σ - G₀ 0) + (A σ - A 0) / (tt : ℂ) +
+        ((Gbar tt σ - G₀ σ - A σ / tt) - (Gbar tt 0 - G₀ 0 - A 0 / tt)) := by ring
+    rw [hdec]
+    have hn := norm_add_le ((G₀ σ - G₀ 0) + (A σ - A 0) / (tt : ℂ))
+      ((Gbar tt σ - G₀ σ - A σ / tt) - (Gbar tt 0 - G₀ 0 - A 0 / tt))
+    have hn2 := norm_add_le (G₀ σ - G₀ 0) ((A σ - A 0) / (tt : ℂ))
+    rw [norm_div_ofReal_of_pos _ htt0] at hn2
+    have h2 := div_le_div_of_nonneg_right (hA σ hσ) htt0.le
+    have h3 := hdiv1 _ tt hσ0 htt
+    have h4 := hdiv2 _ tt hσ0 htt
+    have h5 := hG₀ σ hσ
+    have h6 := h1 σ hσ
+    linarith
+  · intro σ hσ
+    have h1 : Tendsto (fun tt : ℝ => (A σ - A 0) / (tt : ℂ)) atTop (𝓝 0) :=
+      tendsto_zero_of_norm_le_div ‖A σ - A 0‖ (by
+        filter_upwards [eventually_gt_atTop (0 : ℝ)] with tt htt
+        rw [norm_div_ofReal_of_pos _ htt])
+    have h2 : Tendsto (fun tt : ℝ =>
+        (Gbar tt σ - G₀ σ - A σ / tt) - (Gbar tt 0 - G₀ 0 - A 0 / tt)) atTop (𝓝 0) :=
+      tendsto_zero_of_norm_le_div (C * σ) (by
+        filter_upwards [hR, hge] with tt h htt
+        exact (h σ hσ).trans (hdiv2 _ _ (mul_nonneg hC hσ.1.le) htt))
+    have h3 := ((tendsto_const_nhds (x := G₀ σ - G₀ 0)).add h1).add h2
+    rw [add_zero, add_zero] at h3
+    refine h3.congr' (Eventually.of_forall fun tt => ?_)
+    dsimp only
+    ring
+  · have h1 : Tendsto (fun tt : ℝ => A 0 / (tt : ℂ)) atTop (𝓝 0) :=
+      tendsto_zero_of_norm_le_div ‖A 0‖ (by
+        filter_upwards [eventually_gt_atTop (0 : ℝ)] with tt htt
+        rw [norm_div_ofReal_of_pos _ htt])
+    have h2 : Tendsto (fun tt : ℝ => Gbar tt 0 - G₀ 0 - A 0 / tt) atTop (𝓝 0) :=
+      tendsto_zero_of_norm_le_div C (by
+        filter_upwards [hR0, hge] with tt h htt
+        exact h.trans (hdiv2 _ _ hC htt))
+    have h3 := ((tendsto_const_nhds (x := G₀ 0)).add h1).add h2
+    rw [add_zero, add_zero] at h3
+    refine h3.congr' (Eventually.of_forall fun tt => ?_)
+    dsimp only
+    ring
+  · filter_upwards [hmeas] with tt h
+    refine ((h.const_mul (tt : ℂ)).sub (hmeas₀.const_mul (tt : ℂ))).congr
+      (Eventually.of_forall fun σ => ?_)
+    simp only [Pi.sub_apply]
+    ring
+  · filter_upwards [hR, hge] with tt h1 htt σ hσ
+    have htt0 : (tt : ℂ) ≠ 0 := by
+      have : (0 : ℝ) < tt := by linarith
+      exact_mod_cast this.ne'
+    rw [mul_sub_eq_add_mul_rem _ _ _ _ (A σ) (A 0) _ htt0]
+    have hσ0 : 0 ≤ C * σ := mul_nonneg hC hσ.1.le
+    have h2 := hmulrem _ _ tt htt (h1 σ hσ)
+    have h3 := hdiv1 _ tt hσ0 htt
+    have h4 := hA σ hσ
+    have h5 := norm_add_le (A σ - A 0) ((tt : ℂ) *
+      ((Gbar tt σ - G₀ σ - A σ / tt) - (Gbar tt 0 - G₀ 0 - A 0 / tt)))
+    linarith
+  · intro σ hσ
+    have h2 : Tendsto (fun tt : ℝ => (tt : ℂ) *
+        ((Gbar tt σ - G₀ σ - A σ / tt) - (Gbar tt 0 - G₀ 0 - A 0 / tt))) atTop (𝓝 0) :=
+      tendsto_zero_of_norm_le_div (C * σ) (by
+        filter_upwards [hR, hge] with tt h htt
+        exact hmulrem _ _ tt htt (h σ hσ))
+    have h3 := (tendsto_const_nhds (x := A σ - A 0)).add h2
+    rw [add_zero] at h3
+    refine h3.congr' ?_
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with tt htt
+    exact (mul_sub_eq_add_mul_rem _ _ _ _ (A σ) (A 0) _ (by exact_mod_cast htt.ne')).symm
+  · have h2 : Tendsto (fun tt : ℝ => (tt : ℂ) * (Gbar tt 0 - G₀ 0 - A 0 / tt)) atTop (𝓝 0) :=
+      tendsto_zero_of_norm_le_div C (by
+        filter_upwards [hR0, hge] with tt h htt
+        exact hmulrem _ _ tt htt h)
+    have h3 := (tendsto_const_nhds (x := A 0)).add h2
+    rw [add_zero] at h3
+    refine h3.congr' ?_
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with tt htt
+    have htt0 : (tt : ℂ) ≠ 0 := by exact_mod_cast htt.ne'
+    have h : (tt : ℂ) * (A 0 / tt) = A 0 := mul_div_cancel₀ _ htt0
+    linear_combination -h
 
 /-- **[R.15a.3.E.h2y8b] S5 interface at N1 with `ε`-dependent coefficients** (the `d = 4 − 2ε`
 numerators make the `σ`-polynomial's coefficients polynomials in `ε`): as [R.15a.3.E.h2y8], with
