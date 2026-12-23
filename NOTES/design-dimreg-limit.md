@@ -119,7 +119,7 @@ The convergence statements for `Re ε < 0` follow from the listed exponents [P];
 | Definition | Old | New |
 |---|---|---|
 | [P0.d40], [P0.d41] `DR.IsLimCont`, `DR.limCont` | | new, `DimReg/LimitCont.lean`; [P0.d42] practical lemma, [P0.d42a] old = new, [P0.d42d] additivity: proved |
-| [GE.E27g] `hardShape` | never the cut Wilson line | the cut Wilson line if the direction touches it and a target leg carries a loop momentum, else as before |
+| [GE.E27g] `hardShape` | never the cut Wilson line | the cut Wilson line if the direction touches it and a target leg carries a loop momentum ([GE.E27g1]), else as before |
 | [GE.E29k], [GE.E29l] | | new: [GE.E14m], [GE.E29] at given blob `k⁻`, no slope |
 | [GE.E29m] `withHardDir` | | new: hard momentum along `c` at fixed target legs ([GE.E29q] proved) |
 | [GE.E29n] `hardValueOne` | [GE.E29d] for every term | pinned loop / `hardPlus` / other terms: section 2, section 4 (A), [GE.E29d] |
