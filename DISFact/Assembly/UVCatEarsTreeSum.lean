@@ -155,10 +155,88 @@ theorem exists_routing_catEarsFG_cuts (f g : Fin nf) :
   rw [catEarsFG_cut_swap]
   exact exists_routing_relabel hD'.1.wf (Nat.zero_lt_succ _) (hq g f) rfl catEarsSwapV catEarsSwapH
 
+/-- **[R.15a.3.E.h2x17g]** The `d = 4` pre-integrand of tree cut 1 is integrable over all loop
+components, for every routing ([R.15a.3.E.h2w85], [R.15a.3.E.h2x8]). -/
+theorem integrable_preIntegrandD_catEarsFGCut1 (f g : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (hT : k.T.CollinearScaling) (hx0 : 0 < k.x) (hx1 : k.x < 1)
+    (R : MomentumRouting (catEarsFGCut1 f g)) :
+    Integrable (fun z : LoopMomenta (catEarsFGCut1 f g) ×
+        (Fin (catEarsFGCut1 f g).g.loops → ℝ) =>
+      preIntegrandD (Term.base k R) ⟨0, freeAll z.1 z.2, 0, true⟩ 0 4) (volume.prod volume) := by
+  have hc := (cutReps_catEarsCtFG f g).1
+  let R' := routingTreeToCL f g R
+  have h := integrable_preIntegrandD_catEarsCtCurrentLeftFG f g (Equiv.refl _) (Equiv.refl _) k hk R'
+    hc hT hx0 hx1
+  have hcl : ∀ j, cutLoop (Term.base k R') j = false := fun j => by simp [cutLoop, solveLoops, hc]
+  let e : FreeLoop (Term.base k R') ≃ Fin (catEarsCtCurrentLeftFG f g).g.loops :=
+    Equiv.subtypeUnivEquiv hcl
+  have hmp := (volume_preserving_arrowCongr' e (MeasurableEquiv.refl ℝ)
+    (MeasurePreserving.id volume)).symm
+  have h' := ((MeasurePreserving.id (volume : Measure
+    (LoopMomenta (catEarsCtCurrentLeftFG f g)))).prod hmp).integrable_comp_of_integrable h
+  refine h'.congr (ae_of_all _ fun z => ?_)
+  exact preIntegrandD_catEarsCtCurrentLeftFG_eq_tree f g k hk R' (freeAll z.1 z.2) 0 4
+
+/-- **[R.15a.3.E.h2x17h]** [R.15a.3.E.h2x17g] on every labelling of the tree cut ([R.15a.3.E.h2x14d]). -/
+theorem integrable_preIntegrandD_catEarsFG_relabel (f g : Fin nf) (k : Kin nf) (hk : k.pdf = none)
+    (hT : k.T.CollinearScaling) (hx0 : 0 < k.x) (hx1 : k.x < 1)
+    (σV : Equiv.Perm (Fin (catEarsFG f g).g.nV)) (σH : Equiv.Perm (Fin (catEarsFG f g).g.nH))
+    {Γ : CutGraph nf} (hΓ : Γ = (catEarsFG f g).relabel σV σH) (R : MomentumRouting Γ) :
+    Integrable (fun z : LoopMomenta Γ × (Fin Γ.g.loops → ℝ) =>
+      preIntegrandD (Term.base k R) ⟨0, freeAll z.1 z.2, 0, true⟩ 0 4) (volume.prod volume) := by
+  subst hΓ
+  refine (integrable_preIntegrandD_catEarsFGCut1 f g k hk hT hx0 hx1 R.unrelabel).congr
+    (ae_of_all _ fun z => ?_)
+  exact (preIntegrandD_catEarsFG_unrelabel f g σV σH k hk R (freeAll z.1 z.2) 0 4).symm
+
+/-- **[R.15a.3.E.h2x7f] The integrand [G.35] of tree cut 1** is integrable, and its integral over
+`(ℓ⁻, ℓ_T)` is that of [GE.E29] at `η = 0`, `ε = 0` over `(ℓ⁺, ℓ_T)` ([R.15a.3.E.h2x7e]). -/
+theorem integral_disIntegrand_catEarsFGCut1_eq (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f g : Fin th.nf) (i : StructFn)
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (Q μr : ℝ) (R : MomentumRouting (catEarsFGCut1 f g))
+    (hR : routing (catEarsFGCut1 f g) = some R) :
+    Integrable (disIntegrand th ct T (catEarsFGCut1 f g) i x Q μr) ∧
+      ∫ ℓ, disIntegrand th ct T (catEarsFGCut1 f g) i x Q μr ℓ =
+        ∫ ℓ, termEvalDAt (Term.base (disKin th ct T i x Q μr) R) false 0 0 ℓ 0 0 := by
+  have hadj := tgtAdj_catEarsFGCut1 f g
+  have h := integral_limUnder_termEvalAt_of_noCut (disKin th ct T i x Q μr) R rfl hadj.1 hadj.2
+    (cutReps_catEarsFG f g) (virtFree_base_of_tgtCover (tgtCover_catEarsFGCut1 f g) _ R)
+    (fun L η => preIntegrandD_four_catEarsFG f g _ (Or.inl rfl) _ rfl R L η)
+    (integrable_preIntegrandD_catEarsFGCut1 f g _ rfl hT hx0 hx1 R)
+  have hl := funext (disIntegrand_catEarsFG_eq th ct T f g _ (Or.inl rfl) i x Q μr R hR)
+  rw [hl]
+  exact h
+
+/-- **[R.15a.3.E.h2x7f] The integrand [G.35] of tree cut 2**, as for tree cut 1. -/
+theorem integral_disIntegrand_catEarsFGCut2_eq (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f g : Fin th.nf) (i : StructFn)
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (Q μr : ℝ)
+    (R : MomentumRouting (⟨(catEarsFG f g).g, ![true, false, true]⟩ : CutGraph th.nf))
+    (hR : routing (⟨(catEarsFG f g).g, ![true, false, true]⟩ : CutGraph th.nf) = some R) :
+    Integrable (disIntegrand th ct T ⟨(catEarsFG f g).g, ![true, false, true]⟩ i x Q μr) ∧
+      ∫ ℓ, disIntegrand th ct T ⟨(catEarsFG f g).g, ![true, false, true]⟩ i x Q μr ℓ =
+        ∫ ℓ, termEvalDAt (Term.base (disKin th ct T i x Q μr) R) false 0 0 ℓ 0 0 := by
+  have hcov : TgtCover (⟨(catEarsFG f g).g, ![true, false, true]⟩ : CutGraph th.nf) := by
+    rw [catEarsFG_cut_swap]
+    exact tgtCover_relabel (tgtCover_catEarsFGCut1 g f) catEarsSwapV catEarsSwapH
+  have hc : cutReps (Γ := (⟨(catEarsFG f g).g, ![true, false, true]⟩ : CutGraph th.nf)) = [] := by
+    simp [GE.cutReps, GE.Canon.isCut, List.filter_eq_nil_iff, Fin.forall_fin_succ]
+  have h := integral_limUnder_termEvalAt_of_noCut (disKin th ct T i x Q μr) R rfl
+    (fun h => by fin_cases h <;> simp) (fun v => by fin_cases v <;> simp) hc
+    (virtFree_base_of_tgtCover hcov _ R)
+    (fun L η => preIntegrandD_four_catEarsFG f g _ (Or.inr rfl) _ rfl R L η)
+    (integrable_preIntegrandD_catEarsFG_relabel g f _ rfl hT hx0 hx1 catEarsSwapV catEarsSwapH
+      (catEarsFG_cut_swap f g) R)
+  have hl := funext (disIntegrand_catEarsFG_eq th ct T f g _ (Or.inr rfl) i x Q μr R hR)
+  rw [hl]
+  exact h
+
 /-- **[R.15a.3.E.h2x18b]** The integral of tree cut 1 [G.35] is that of [GE.E29] at `η = 0`, `ε = 0` for
-every routing ([R.15a.3.E.h2x7], [R.15a.3.E.h2x14a]). -/
+every routing ([R.15a.3.E.h2x7f], [R.15a.3.E.h2x14a]). Old → new (B99 (A), 4-d side): H3 collinear
+scaling and `0 < x < 1` added, for the change of variables [R.15a.3.E.h2x7e]. -/
 theorem integral_termEvalDAt_catEarsFGCut1 (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn) (x Q μr : ℝ)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f g : Fin th.nf) (i : StructFn)
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (Q μr : ℝ)
     (R : MomentumRouting (catEarsFGCut1 f g)) :
     ∫ ℓ : LoopMomenta (catEarsFGCut1 f g),
         termEvalDAt (Term.base (disKin th ct T i x Q μr) R) false 0 0 ℓ 0 0 =
@@ -170,10 +248,14 @@ theorem integral_termEvalDAt_catEarsFGCut1 (th : QCDTheory) (ct : CounterTerms t
     (fun i => by fin_cases i <;> rfl) catEarsCombA8 catEarsCombB8 (comb_catEarsFG f g)
     fun η L L' hL' => preIntegrandD_base_route _ R R1 L L' 0 true η _ hL'
       (fun v => by fin_cases v <;> simp)
-  have hl := disIntegrand_catEarsFG_eq th ct T f g _ (Or.inl rfl) i x Q μr R1 hR1
-  refine Eq.trans ?_ (h.trans (integral_congr_ae (ae_of_all _ fun ℓ => (hl ℓ).symm)))
-  exact integral_congr_ae (ae_of_all _ fun ℓ =>
-    (limUnder_termEvalDAt_of_tgtAdj _ rfl hadj.1 hadj.2 ℓ 0).symm)
+  have e : ∀ R' : MomentumRouting (catEarsFGCut1 f g), ∀ ℓ,
+      limUnder (𝓝[>] (0 : ℝ)) (fun η => termEvalDAt
+        (Term.base (disKin th ct T i x Q μr) R') false 0 0 ℓ η 0) =
+      termEvalDAt (Term.base (disKin th ct T i x Q μr) R') false 0 0 ℓ 0 0 := fun R' ℓ =>
+    limUnder_termEvalDAt_of_tgtAdj _ rfl hadj.1 hadj.2 ℓ 0
+  refine Eq.trans (integral_congr_ae (ae_of_all _ fun ℓ => (e R ℓ).symm)) (h.trans ?_)
+  exact (integral_congr_ae (ae_of_all _ (e R1))).trans
+    (integral_disIntegrand_catEarsFGCut1_eq th ct T hT f g i hx0 hx1 Q μr R1 hR1).2.symm
 
 /-- **[R.15a.3.E.h2x17d]** The integrand [G.35] of a cut graph is integrable if it is the `η → 0⁺` limit of
 an integrable [GE.E29] value of a term whose lines all end on the target. -/
@@ -196,10 +278,7 @@ theorem integrable_disIntegrand_catEarsFGCut1 (th : QCDTheory) (ct : CounterTerm
     Integrable (disIntegrand th ct T (catEarsFGCut1 f g) i x Q μr)
       (cutMeasure (catEarsFGCut1 f g)) := by
   obtain ⟨⟨R1, hR1⟩, -⟩ := exists_routing_catEarsFG_cuts f g
-  have hadj := tgtAdj_catEarsFGCut1 f g
-  exact integrable_disIntegrand_of_limUnder (Term.base (disKin th ct T i x Q μr) R1) rfl
-    hadj.1 hadj.2 (integrable_termEvalDAt_catEarsFGCut1 f g _ rfl hT hx0 hx1 R1)
-    (disIntegrand_catEarsFG_eq th ct T f g _ (Or.inl rfl) i x Q μr R1 hR1)
+  exact (integral_disIntegrand_catEarsFGCut1_eq th ct T hT f g i hx0 hx1 Q μr R1 hR1).1
 
 /-- **[R.15a.3.E.h2x17f]** The integrand [G.35] of tree cut 2 is integrable. -/
 theorem integrable_disIntegrand_catEarsFGCut2 (th : QCDTheory) (ct : CounterTerms th.nf)
@@ -208,11 +287,82 @@ theorem integrable_disIntegrand_catEarsFGCut2 (th : QCDTheory) (ct : CounterTerm
     Integrable (disIntegrand th ct T ⟨(catEarsFG f g).g, ![true, false, true]⟩ i x Q μr)
       (cutMeasure (⟨(catEarsFG f g).g, ![true, false, true]⟩ : CutGraph th.nf)) := by
   obtain ⟨-, ⟨R2, hR2⟩⟩ := exists_routing_catEarsFG_cuts f g
-  have hI := integrable_termEvalDAt_catEarsFG_relabel g f (disKin th ct T i x Q μr) rfl hT hx0 hx1
-    catEarsSwapV catEarsSwapH (catEarsFG_cut_swap f g) R2
-  exact integrable_disIntegrand_of_limUnder (Term.base (disKin th ct T i x Q μr) R2) rfl
-    (fun h => by fin_cases h <;> simp) (fun v => by fin_cases v <;> simp) hI
-    (disIntegrand_catEarsFG_eq th ct T f g _ (Or.inr rfl) i x Q μr R2 hR2)
+  exact (integral_disIntegrand_catEarsFGCut2_eq th ct T hT f g i hx0 hx1 Q μr R2 hR2).1
+
+/-- **[R.15a.3.E.h2x14] Relabel invariance of the second tree cut (S9 T5):** the integral of the
+cut integrand [G.35] of the cut `![t, f, t]` of `(catEarsFG f g).g` equals that of the cut
+`![t, t, f]` of `(catEarsFG g f).g` ([R.15a.3.E.h2x1], [R.15a.3.E.h2x7], [R.15a.3.E.h2o17] with
+[R.15a.3.E.h2x14d], [R.15a.3.E.h2x14a]). Old → new (B99 (A), 4-d side): H3 collinear scaling and
+`0 < x < 1` added, for the change of variables [R.15a.3.E.h2x7e]. -/
+theorem integral_disIntegrand_catEarsFG_cut_swap (th : QCDTheory) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f g : Fin th.nf) (i : StructFn)
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (Q μr : ℝ) :
+    ∫ ℓ, disIntegrand th ct T ⟨(catEarsFG f g).g, ![true, false, true]⟩ i x Q μr ℓ
+        ∂fwdMeasure (catEarsFG f g).g =
+      ∫ ℓ, disIntegrand th ct T (catEarsFGCut1 g f) i x Q μr ℓ ∂fwdMeasure (catEarsFG g f).g := by
+  let k := disKin th ct T i x Q μr
+  have hk : k.pdf = none := rfl
+  have hD := catEarsFG_mem_disGraphs g f
+  simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hD
+  have hq : ∑ v, qSource (catEarsFG g f) v = 0 := by simp [qSource, Fin.sum_univ_succ]
+  obtain ⟨R1, hR1⟩ := exists_routing_of_canonical (catEarsFG g f) rfl
+    (canonicalRouting_isSome _ hD.1.wf (Nat.zero_lt_succ _) hq)
+  obtain ⟨R, hR⟩ := exists_routing_relabel hD.1.wf (Nat.zero_lt_succ _) hq rfl
+    catEarsSwapV catEarsSwapH
+  obtain ⟨R2, hR2⟩ : ∃ R2, routing (⟨(catEarsFG f g).g, ![true, false, true]⟩ : CutGraph th.nf) =
+      some R2 := by
+    rw [catEarsFG_cut_swap]; exact ⟨R, hR⟩
+  have hL : (catEarsFG g f).g.loops = 2 := by simp [FGraph.loops]
+  have hcl : ∀ i, (catEarsFG g f).g.kind ((catEarsFG g f).g.vtx
+      ((![0, 2] : Fin 2 → Fin 8) i)) = .target := fun i => by fin_cases i <;> rfl
+  -- the relabelled cut: pointwise transport to the pulled-back routing, then routing independence
+  have key : ∀ (Γ : CutGraph th.nf), Γ = (catEarsFG g f).relabel catEarsSwapV catEarsSwapH →
+      ∀ R' : MomentumRouting Γ,
+      ∫ ℓ, limUnder (𝓝[>] (0 : ℝ)) (fun η => termEvalDAt (Term.base k R') false 0 0 ℓ η 0)
+          ∂cutMeasure Γ =
+        ∫ ℓ, limUnder (𝓝[>] (0 : ℝ)) (fun η => termEvalDAt (Term.base k R1) false 0 0 ℓ η 0)
+          ∂fwdMeasure (catEarsFG g f).g := by
+    rintro Γ rfl R'
+    have e : ∀ φ : Fin 2 → ℤ, ∑ i : Fin (catEarsFG g f).g.loops, φ (Fin.cast hL i) = ∑ i, φ i :=
+      fun φ => Fintype.sum_equiv (finCongr hL) _ _ fun i => rfl
+    have hC : |(Matrix.of fun i j =>
+        (R'.unrelabel.loopCoeff ((![0, 2] : Fin 2 → Fin 8) (Fin.cast hL i)) j : ℝ)).det| = 1 :=
+      abs_det_eq_one_of_comb R'.unrelabel (fun i => (![0, 2] : Fin 2 → Fin 8) (Fin.cast hL i))
+        (fun h i => catEarsCombA8 h (Fin.cast hL i)) fun h j =>
+          ((comb_catEarsFG g f R'.unrelabel h).1 j).trans
+            (e fun i => catEarsCombA8 h i * R'.unrelabel.loopCoeff
+              ((![0, 2] : Fin 2 → Fin 8) i) j).symm
+    have hrT : ∀ i, ((catEarsFG g f).relabel catEarsSwapV catEarsSwapH).g.kind
+        (((catEarsFG g f).relabel catEarsSwapV catEarsSwapH).g.vtx
+          (catEarsSwapH ((![0, 2] : Fin 2 → Fin 8) i))) = .target :=
+      fun i => by erw [relabel_vtx, relabel_kind]; exact hcl i
+    have hpt : ∀ ℓ η, termEvalDAt (Term.base k R') false 0 0 ℓ η 0 =
+        termEvalDAt (Term.base k R'.unrelabel) false 0 0 ℓ η 0 := fun ℓ η =>
+      termEvalDAt_unrelabel_noCut k R' (cutReps_catEarsFG g f)
+        (virtFree_base_eq_false_of_tgt k R'
+          (fun i => catEarsSwapH ((![0, 2] : Fin 2 → Fin 8) (Fin.cast hL i))) (fun i => hrT _) hC)
+        (virtFree_base_eq_false_of_tgt k R'.unrelabel
+          (fun i => (![0, 2] : Fin 2 → Fin 8) (Fin.cast hL i)) (fun i => hcl _) hC)
+        ℓ η 0 (fun L => preIntegrandD_catEarsFG_unrelabel g f _ _ k hk R' L η _)
+    simp_rw [hpt]
+    exact integral_limUnder_termEvalDAt_eq_noCut_of_comb_two k R'.unrelabel R1
+      (cutReps_catEarsFG g f) hL (![0, 2] : Fin 2 → Fin 8) hcl catEarsCombA8 catEarsCombB8
+      (comb_catEarsFG g f)
+      fun η L L' hL' => preIntegrandD_base_route k _ R1 L L' 0 true η _ hL'
+        (fun v => by fin_cases v <;> simp)
+  have hl := (integral_disIntegrand_catEarsFGCut2_eq th ct T hT f g i hx0 hx1 Q μr R2 hR2).2
+  have hr := (integral_disIntegrand_catEarsFGCut1_eq th ct T hT g f i hx0 hx1 Q μr R1 hR1).2
+  have hadj := tgtAdj_catEarsFGCut1 g f
+  have h2 : ∀ ℓ, termEvalDAt (Term.base k R2) false 0 0 ℓ 0 0 =
+      limUnder (𝓝[>] (0 : ℝ)) (fun η => termEvalDAt (Term.base k R2) false 0 0 ℓ η 0) := fun ℓ =>
+    (limUnder_termEvalDAt_of_tgtAdj (Term.base k R2) hk (fun h => by fin_cases h <;> simp)
+      (fun v => by fin_cases v <;> simp) ℓ 0).symm
+  have h1 : ∀ ℓ, termEvalDAt (Term.base k R1) false 0 0 ℓ 0 0 =
+      limUnder (𝓝[>] (0 : ℝ)) (fun η => termEvalDAt (Term.base k R1) false 0 0 ℓ η 0) := fun ℓ =>
+    (limUnder_termEvalDAt_of_tgtAdj (Term.base k R1) hk hadj.1 hadj.2 ℓ 0).symm
+  refine hl.trans (Eq.trans ?_ hr.symm)
+  exact (integral_congr_ae (ae_of_all _ h2)).trans
+    ((key _ (catEarsFG_cut_swap f g) R2).trans (integral_congr_ae (ae_of_all _ h1)).symm)
 
 /-- **[R.15a.3.E.h2x18] The two-flavour tree value as `cut₁(f, g) + cut₁(g, f)`** ([R.15a.3.E.h2x4],
 [R.15a.3.E.h2x14]; the split of the integral uses [H3] collinear scaling and `0 < x < 1`). -/
@@ -225,7 +375,7 @@ theorem catEarsTreeValueFG_eq_cut_add_cut (th : QCDTheory) (ct : CounterTerms th
   (catEarsTreeValueFG_eq_two_cuts th ct T f g i x Q μr).trans
     ((integral_add (integrable_disIntegrand_catEarsFGCut1 th ct T hT f g i hx0 hx1 Q μr)
       (integrable_disIntegrand_catEarsFGCut2 th ct T hT f g i hx0 hx1 Q μr)).trans
-      (congrArg _ (integral_disIntegrand_catEarsFG_cut_swap th ct T f g i x Q μr)))
+      (congrArg _ (integral_disIntegrand_catEarsFG_cut_swap th ct T hT f g i hx0 hx1 Q μr)))
 
 /-- **[R.15a.3.E.h2z1a] The S8 value at `ε`** of a `ctCurrent` tree from its `ε = 0` values `V₁` (`F1`), `V₂` (`F2`),
 `d = 4 − 2ε`, `r = f2Ratio k` ([R.15a.3.E.h2w17], [R.15a.3.E.h2w86]): `2/(d−2) V₁` for `F1`,
@@ -243,7 +393,8 @@ theorem s8Value_add (i : StructFn) (r ε V₁ V₂ W₁ W₂ : ℂ) :
 /-- **[R.15a.3.E.h2x19a]** The `ε = 0` tree value of `catEarsCtCurrentLeftFG f g` is the integral of tree cut 1
 of `catEarsFG f g` (S9 T3, ratio `1`). -/
 theorem treeValue_zero_catEarsCtCurrentLeftFG (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn) (x Q μr : ℝ)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f g : Fin th.nf) (i : StructFn)
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (Q μr : ℝ)
     (R : MomentumRouting (catEarsCtCurrentLeftFG f g)) :
     limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => ∫ ℓ, termEvalDAt (Term.base (disKin th ct T i x Q μr) R)
         false 0 0 ℓ η 0 ∂pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μr) R))) =
@@ -253,7 +404,7 @@ theorem treeValue_zero_catEarsCtCurrentLeftFG (th : QCDTheory) (ct : CounterTerm
     (fun h => by fin_cases h <;> simp) (fun v => by fin_cases v <;> simp) volume 0).limUnder_eq.trans ?_
   refine Eq.trans (integral_congr_ae (ae_of_all _ fun ℓ =>
     termEvalDAt_catEarsCtCurrentLeftFG_eq_tree f g (disKin th ct T i x Q μr) rfl R ℓ 0 0)) ?_
-  exact integral_termEvalDAt_catEarsFGCut1 th ct T f g i x Q μr (routingCLtoTree f g R)
+  exact integral_termEvalDAt_catEarsFGCut1 th ct T hT f g i hx0 hx1 Q μr (routingCLtoTree f g R)
 
 /-- **[R.15a.3.E.h2z1c] The dim-reg value of `catEarsCtCurrentLeftFG f g`** (S8 with S9): the counterterm
 coefficient times the S8 value [R.15a.3.E.h2z1a] of the integrals of tree cut 1 of `catEarsFG f g`. -/
@@ -274,8 +425,8 @@ theorem evalD_catEarsCtCurrentLeftFG_eq_s8Value {th : QCDTheory} (D : DimReg) (c
   have hcf : FR.couplingFactor μr ε 0 = 1 := by simp [FR.couplingFactor]
   rw [h ε, hn, hcf, one_mul, hb]
   refine congrArg _ ?_
-  have z1 := treeValue_zero_catEarsCtCurrentLeftFG th ct T f g .F1 x Q μr R
-  have z2 := treeValue_zero_catEarsCtCurrentLeftFG th ct T f g .F2 x Q μr R
+  have z1 := treeValue_zero_catEarsCtCurrentLeftFG th ct T hT f g .F1 hx0 hx1 Q μr R
+  have z2 := treeValue_zero_catEarsCtCurrentLeftFG th ct T hT f g .F2 hx0 hx1 Q μr R
   match i with
   | .F1 =>
     have h8 := treeValue_catEarsCtCurrentLeftFG_F1' f g (Equiv.refl _) (Equiv.refl _)
@@ -290,7 +441,8 @@ theorem evalD_catEarsCtCurrentLeftFG_eq_s8Value {th : QCDTheory} (D : DimReg) (c
 /-- **[R.15a.3.E.h2x19b]** The `ε = 0` tree value of `catEarsCtCurrentRightFG f g` is the integral of tree cut 1
 of `catEarsFG g f` (S9 T3, ratio `1`). -/
 theorem treeValue_zero_catEarsCtCurrentRightFG (th : QCDTheory) (ct : CounterTerms th.nf)
-    (T : TargetSubgraph th.nf) (f g : Fin th.nf) (i : StructFn) (x Q μr : ℝ)
+    (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (f g : Fin th.nf) (i : StructFn)
+    {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (Q μr : ℝ)
     (R : MomentumRouting (catEarsCtCurrentRightFG f g)) :
     limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ => ∫ ℓ, termEvalDAt (Term.base (disKin th ct T i x Q μr) R)
         false 0 0 ℓ η 0 ∂pinMeasure (pinPlus (Term.base (disKin th ct T i x Q μr) R))) =
@@ -300,7 +452,7 @@ theorem treeValue_zero_catEarsCtCurrentRightFG (th : QCDTheory) (ct : CounterTer
     (fun h => by fin_cases h <;> simp) (fun v => by fin_cases v <;> simp) volume 0).limUnder_eq.trans ?_
   refine Eq.trans (integral_congr_ae (ae_of_all _ fun ℓ =>
     termEvalDAt_catEarsCtCurrentRightFG_eq_tree f g (disKin th ct T i x Q μr) rfl R ℓ 0 0)) ?_
-  exact integral_termEvalDAt_catEarsFGCut1 th ct T g f i x Q μr (routingCRtoTree f g R)
+  exact integral_termEvalDAt_catEarsFGCut1 th ct T hT g f i hx0 hx1 Q μr (routingCRtoTree f g R)
 
 /-- **[R.15a.3.E.h2z1d] The dim-reg value of `catEarsCtCurrentRightFG f g`** (S8 with S9): the counterterm
 coefficient times the S8 value [R.15a.3.E.h2z1a] of the integrals of tree cut 1 of `catEarsFG g f`. -/
@@ -321,8 +473,8 @@ theorem evalD_catEarsCtCurrentRightFG_eq_s8Value {th : QCDTheory} (D : DimReg) (
   have hcf : FR.couplingFactor μr ε 0 = 1 := by simp [FR.couplingFactor]
   rw [h ε, hn, hcf, one_mul, hb]
   refine congrArg _ ?_
-  have z1 := treeValue_zero_catEarsCtCurrentRightFG th ct T f g .F1 x Q μr R
-  have z2 := treeValue_zero_catEarsCtCurrentRightFG th ct T f g .F2 x Q μr R
+  have z1 := treeValue_zero_catEarsCtCurrentRightFG th ct T hT f g .F1 hx0 hx1 Q μr R
+  have z2 := treeValue_zero_catEarsCtCurrentRightFG th ct T hT f g .F2 hx0 hx1 Q μr R
   match i with
   | .F1 =>
     have h8 := treeValue_catEarsCtCurrentRightFG_F1' f g (Equiv.refl _) (Equiv.refl _)
@@ -355,7 +507,8 @@ theorem card_mul_treeValue_zero_add_eq (th : QCDTheory) (ct : CounterTerms th.nf
     card_labellings_catEarsCtRep f g 0
   have hR : (labellings (catEarsCtCurrentRightFG f g)).card = Nat.factorial 3 * Nat.factorial 8 :=
     card_labellings_catEarsCtRep f g 1
-  rw [hL, hR, treeValue_zero_catEarsCtCurrentLeftFG, treeValue_zero_catEarsCtCurrentRightFG,
+  rw [hL, hR, treeValue_zero_catEarsCtCurrentLeftFG th ct T hT f g i hx0 hx1,
+    treeValue_zero_catEarsCtCurrentRightFG th ct T hT f g i hx0 hx1,
     ← mul_add, ← catEarsTreeValueFG_eq_cut_add_cut th ct T hT f g i hx0 hx1 Q μr]
 
 /-- **[R.15a.3.E.h2z2] The `ctCurrent` part of the h2n sum** (S3(c), S8, S9; B67): for `ε ≠ 1`, the

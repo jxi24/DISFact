@@ -1,6 +1,7 @@
 import DISFact.Assembly.UVCatEarsTreeCuts
 import DISFact.Assembly.LowOrderChainBridge
 import DISFact.Assembly.DimRegTreeLimit
+import DISFact.Assembly.UVCatEarsTreeVariables
 
 /-!
 # [R.15a.3.E.h2x5]–[R.15a.3.E.h2x6] The two-flavour cat's-ears tree cuts in the dim-reg pipeline (S9 T2, B67)
@@ -62,10 +63,21 @@ theorem preIntegrandD_four_catEarsFG (f g : Fin nf) (s : Fin 3 → Bool)
   rintro ⟨a, b, hab, hv, hph, hp, hnt⟩
   fin_cases a <;> fin_cases b <;> simp_all
 
-/-- **[R.15a.3.E.h2x7] The tree cut integrand in the dim-reg form:** on both DIS cuts of the
-two-flavour cat's ears with routing `R`, the integrand [G.35] at `ℓ` is the `η → 0⁺` limit of
-[GE.E29] at `ε = 0` without hard factor ([R.15a.3.E.h2x5], [R.15a.3.E.h2x6], [R.15c.1.h85]; no
-counterterm vertex, no on-shell insertion since every line ends on the target). -/
+/-- **[R.15a.3.E.h2x7g] The tree cuts at `ε = 0` in the variables `(ℓ⁺, ℓ_T)`:** [GE.E29] at `ε = 0`
+without hard factor is [GE.E15p] ([R.15a.3.E.h2x6], [R.15c.1.h85]). -/
+theorem termEvalDAt_catEarsFG_eq_termEvalPlusAt (f g : Fin nf) (s : Fin 3 → Bool)
+    (hs : s = ![true, true, false] ∨ s = ![true, false, true]) (k : Kin nf) (hk : k.pdf = none)
+    (R : MomentumRouting (⟨(catEarsFG f g).g, s⟩ : CutGraph nf))
+    (ℓ : LoopMomenta (⟨(catEarsFG f g).g, s⟩ : CutGraph nf)) (η : ℝ) :
+    termEvalDAt (Term.base k R) false 0 0 ℓ η 0 = termEvalPlusAt (Term.base k R) ℓ η :=
+  termEvalDAt_zero_eq_termEvalPlusAt _
+    (fun L η => preIntegrandD_four_catEarsFG f g s hs k hk R L η) ℓ η
+
+/-- **[R.15a.3.E.h2x7] The tree cut integrand:** on both DIS cuts of the two-flavour cat's ears with
+routing `R`, the integrand [G.35] at `ℓ = (ℓ⁻, ℓ_T)` is the `η → 0⁺` limit of [GE.E15]
+([R.15a.3.E.h2x5]; no counterterm vertex, no on-shell insertion since every line ends on the target).
+Old → new (B99 (A), 4-d side): right side [GE.E29] at `ε = 0`, which is now [GE.E15p]
+([R.15a.3.E.h2x7g]) → [GE.E15]; the integrals of the two agree by [R.15a.3.E.h2x7e]. -/
 theorem disIntegrand_catEarsFG_eq (th : QCDTheory) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) (f g : Fin th.nf) (s : Fin 3 → Bool)
     (hs : s = ![true, true, false] ∨ s = ![true, false, true]) (i : StructFn) (x Q μr : ℝ)
@@ -74,7 +86,7 @@ theorem disIntegrand_catEarsFG_eq (th : QCDTheory) (ct : CounterTerms th.nf)
     (ℓ : LoopMomenta (⟨(catEarsFG f g).g, s⟩ : CutGraph th.nf)) :
     disIntegrand th ct T ⟨(catEarsFG f g).g, s⟩ i x Q μr ℓ =
       limUnder (𝓝[>] (0 : ℝ)) (fun η : ℝ =>
-        termEvalDAt (Term.base (disKin th ct T i x Q μr) R) false 0 0 ℓ η 0) := by
+        termEvalAt (Term.base (disKin th ct T i x Q μr) R) ℓ η) := by
   have hct : hasCt (Γ := (⟨(catEarsFG f g).g, s⟩ : CutGraph th.nf)) = false := by
     rw [hasCt, List.any_eq_false]; intro v _; fin_cases v <;> simp [VertexKind.ctOrder]
   have hos : onShellInsertion (Term.base (disKin th ct T i x Q μr) R) = false := by
@@ -84,10 +96,7 @@ theorem disIntegrand_catEarsFG_eq (th : QCDTheory) (ct : CounterTerms th.nf)
   change termEval (Term.base (disKin th ct T i x Q μr) R) ℓ = _
   simp only [termEval, Term.base, hpdf, hct, Option.isSome_none, Bool.false_or, Bool.or_false,
     List.map_nil, List.sum_nil, sub_zero]
-  refine (ite_eq_right fun hh => absurd (hos.symm.trans hh) Bool.false_ne_true).trans ?_
-  refine congrArg (limUnder _) (funext fun η => ?_)
-  exact (termEvalDAt_zero_eq_termEvalAt _
-    (fun L η => preIntegrandD_four_catEarsFG f g s hs _ hpdf R L η) ℓ η).symm
+  exact ite_eq_right fun hh => absurd (hos.symm.trans hh) Bool.false_ne_true
 
 /-- **[R.15a.3.E.h2x8a] Tree cut 1** of the two-flavour cat's ears ([R.15a.3.E.h2x3]): left vertices
 `0, 1` on the left of the cut. -/

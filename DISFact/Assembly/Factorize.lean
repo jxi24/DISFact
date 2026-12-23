@@ -10,6 +10,7 @@ import DISFact.Assembly.CtHandbagRelabelRegion
 import DISFact.Assembly.CtHandbagRelabelValue
 import DISFact.Assembly.CtKeep
 import DISFact.Assembly.OrderOneClassify
+import DISFact.Assembly.OrderOneMatch
 import DISFact.Assembly.OrderOnePdf
 import DISFact.Assembly.OrderOneTargetOnly
 import DISFact.Assembly.OrderOneWard
@@ -1499,12 +1500,11 @@ theorem sum_born_pdfBare_one_eq_wilson (ren : MSbarScheme th D) (hren : ren.Vali
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [MSbarScheme.pdfBare, hε p]
 
-/-- **[P4.h8.s3] (TODO) Family matching at order one.** For each flavour and fermion
+/-- **[P4.h8.s3] Family matching at order one.** For each flavour and fermion
 orientation, the cut-adjacent region terms, summed over both emission sides, equal the weight
-times the Born coefficient times the one-emission Wilson graphs. Remaining work: labelling
-orbits [P4.h8.h4]/[P4.h8.h5], region [P4.h8.h6], colour [P4.h8.h9]/[P4.h8.h10], cut weights
-[P4.h8.h11]/[P4.h8.h12], contraction [P4.h8.h13]/[P4.h8.h14], and the regulator limits: DIS
-side by the rescaling [P4.h8.h15], Wilson side by [P4.h8.w17] with [P4.h8.w12]. -/
+times the Born coefficient times the one-emission Wilson graphs. The class sums are the number of
+labellings times the representatives ([P4.h8.r1], [P4.h8.r2], [P4.h8.m13], [P4.h8.m14]). Rests on the
+Ward step of the representatives at a fixed emission side, [P4.h8.m15] (TODO). -/
 theorem sum_regionTermValue_adjacent_eq_wilson (ren : MSbarScheme th D) (hren : ren.Valid)
     (T : TargetSubgraph th.nf) (hT : T.CollinearScaling) (i : StructFn)
     (x : Ioo (0 : ℝ) 1) (μr μf : ℝ) (f : Fin th.nf) (anti : Bool) :
@@ -1517,7 +1517,36 @@ theorem sum_regionTermValue_adjacent_eq_wilson (ren : MSbarScheme th D) (hren : 
             ∑ left : Bool, ∑ Γ ∈ CtGraphs.labellings (orderOneWilsonGraph f left anti),
               pdfGraphValue th D ren.ct T
                 (if anti then Parton.antiquark f else Parton.quark f) Γ x μr ε) := by
-  sorry
+  classical
+  have hεev : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), (4 - 2 * ε : ℂ) ≠ 2 := by
+    have hc : ContinuousAt (fun ε : ℂ => (4 - 2 * ε : ℂ)) 0 := by fun_prop
+    exact (hc.eventually_ne (by norm_num)).filter_mono nhdsWithin_le_nhds
+  filter_upwards [eventually_ne_atTop (0 : ℝ)] with Q hQ
+  filter_upwards [hεev] with ε hε
+  have hB : (∑ Γ ∈ disGraphs th.nf 0, (PartonicEval.disTree th
+      (if anti then Parton.antiquark f else Parton.quark f) Γ i).delta) =
+      (th.charge f : ℂ) ^ 2 * (if i = .F1 then 1 / 2 else 1) := by
+    rw [sum_disTree_eq_sum_bornLabellings]
+    cases anti
+    · exact (sum_bornHandbagLabellings_delta th f i).1
+    · exact (sum_bornHandbagLabellings_delta th f i).2
+  rw [hB, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun left _ => ?_
+  have hreg : ∀ Γ ∈ CtGraphs.labellings (orderOneAdjacentGraph f left anti),
+      (∑ R : Region Γ, regionTermValue ren T Γ i x Q μr μf R ε) =
+        GE.evalD D (Finsupp.linearCombination ℂ (approxTerm ({0} : Finset (Fin 4)))
+          (GE.disExpr th ren.ct T (orderOneAdjacentGraph f left anti) i x Q μr)) ε := by
+    intro Γ hΓ
+    have hp : Γ.g.gPower < 2 := by
+      have h := orderOneAdjacentLabellings_subset f left anti hΓ
+      simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at h
+      omega
+    simp only [regionTermValue, regionPdfCt_eq_zero_of_gPower_lt_two ren T hp, sub_zero]
+    exact OrderOne.sum_regionTerm_adjacent D ren.ct T f left anti hΓ i x.2.1 hQ μr ε
+  rw [Finset.sum_congr rfl hreg, Finset.sum_const, card_orderOneAdjacentLabellings, nsmul_eq_mul,
+    OrderOne.sum_pdfGraphValue_wilson,
+    OrderOne.evalD_adjacent_eq_wilson D ren.ct T hT f left anti i x μr hQ hε]
+  ring
 
 /-- **[P4.h8] Labelled order-one Ward matching.** At order one the region sum of the
 DIS graphs equals the Born pairing with the bare order-one PDF, `i.weight x · Σ_a Bᵢₐ

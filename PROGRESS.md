@@ -1106,6 +1106,31 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h162 | `DISFact.CtGraphs.qCoeff_four_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
 | R.15a.3.p2j.h163 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_target` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
 | R.15a.3.p2j.h164 | `DISFact.CtGraphs.evalD_target_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved | The `A = {target}` term of the right `ctQuark` handbag vanishes |
+| GE.E32l | `DISFact.eikChain_stop` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32l | `DISFact.eikChain_step` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32l | `DISFact.eikNear_of_mem` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32l | `DISFact.eikOuterGluons_one` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved | One emission |
+| GE.E32l | `DISFact.eikOuterGluons_two` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved | Two emissions on one side |
+| GE.E32g | `DISFact.twoEmissionLeft` | `DISFact/Assembly/PdfTwoEmission.lean` | abbrev | def |  |
+| GE.E32g | `DISFact.twoEmissionBoth` | `DISFact/Assembly/PdfTwoEmission.lean` | abbrev | def |  |
+| GE.E32k | `DISFact.twoEmissionLeft_wilson_paths` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32k | `DISFact.twoEmissionLeft_isPDF` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32k | `DISFact.twoEmissionLeft_mem_pdfGraphs` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32k | `DISFact.twoEmissionBoth_wilson_paths` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32k | `DISFact.twoEmissionBoth_isPDF` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32k | `DISFact.twoEmissionBoth_mem_pdfGraphs` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32g | `DISFact.twoEmissionLeft_target` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32g | `DISFact.twoEmissionBoth_target` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32h | `DISFact.twoEmissionLeft_pdfChain` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32h | `DISFact.twoEmissionBoth_pdfChain` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32i | `DISFact.twoEmissionLeft_emissions` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32i | `DISFact.twoEmissionBoth_emissions` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32i | `DISFact.eikLinesD_twoEmissionLeft` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved | Eikonal factor, two emissions on the left |
+| GE.E32i | `DISFact.eikLinesD_twoEmissionBoth` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved | Eikonal factor, one emission on each side |
+| GE.E32j | `DISFact.orderOneWilson_outerGluons_left` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32j | `DISFact.orderOneWilson_outerGluons_right` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32j | `DISFact.eikPropagatorPlus_orderOneWilson` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| GE.E32j | `DISFact.orderOnePdf_target_gluon_eikonalG` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | RG.11.d13a | `DISFact.targetLoop_congr_route` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13b | `DISFact.approxTerm_support_kinematics` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13c | `DISFact.approxTerm_support_fields` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Fields kept by the approximation |
@@ -3820,12 +3845,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E24m | `DISFact.GE.tgtGluonEntry` | `DISFact/Graphs/GraphExpr.lean` | def | def | The chain entry of a target gluon line |
 | GE.E24m | `DISFact.GE.tgtGluonKEntry` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E24l | `DISFact.GE.chainMatTD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dirac matrix of the chain with target gluon legs |
-| GE.E32 | `DISFact.GE.pdfThreeLegTarget` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E32 | `DISFact.GE.pdfGluonLegTarget` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E32 | `DISFact.GE.pdfChain` | `DISFact/Graphs/GraphExpr.lean` | def | def | The quark chain of a PDF term |
 | GE.E32a | `DISFact.GE.ndotLine` | `DISFact/Graphs/GraphExpr.lean` | def | def | A slashed vector contracted with `n` |
 | GE.E32b | `DISFact.GE.eikVertexD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Eikonal vertex |
 | GE.E32c | `DISFact.GE.pdfJunction` | `DISFact/Graphs/GraphExpr.lean` | def | def | The operator vertex in the chain |
-| GE.E32d | `DISFact.GE.eikPropagatorEnd` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E32d | `DISFact.GE.eikNearEnd` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E32d | `DISFact.GE.eikOuterGluons` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E32d | `DISFact.GE.eikEmissions` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E32d | `DISFact.GE.eikPropagatorPlus` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E32d | `DISFact.GE.eikLinesD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Eikonal propagators |
 | GE.E32e | `DISFact.GE.pdfLineD` | `DISFact/Graphs/GraphExpr.lean` | def | def | The flat line of a PDF chain |

@@ -255,7 +255,7 @@ theorem gluonTermsD_route (η : ℝ) (h : Fin Γ.g.nH) :
 theorem eikPropagatorPlus_route (h : Fin Γ.g.nH) :
     eikPropagatorPlus t ⟨0, L, lsq, ex⟩ h =
       eikPropagatorPlus ({ t with route := R' } : Term Γ) ⟨0, L', lsq, ex⟩ h := by
-  simp only [eikPropagatorPlus, hp]
+  simp only [eikPropagatorPlus, eikPlusAt, hp]
 
 include hv
 

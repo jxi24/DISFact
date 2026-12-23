@@ -160,6 +160,35 @@ theorem termEval_of_uvSub_nil {Γ : CutGraph th.nf} (t : GE.Term Γ) (hct : t.pd
     GE.termEval t ℓ = limUnder (𝓝[>] (0 : ℝ)) fun η => GE.termEvalAt t ℓ η := by
   simp [GE.termEval, hct, hpdf, hhas, hos, huv]
 
+/-- **[R.15c.1.h18a] One tree term, general limit integrand:** [R.15c.1.h18] with any function `g` in
+place of the 4-d integrand: the dim-reg side tends to `∫ g` (split off for B99 (A), where the
+`ε = 0` value [GE.E15p] and the 4-d value [GE.E15] are in different variables). -/
+theorem tendsto_term_of_tree_integrand (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ)
+    (hct : t.pdfCt = none) (hpdf : t.kin.pdf = none) (hhas : GE.hasCt (Γ := Γ) = false)
+    (hos : GE.onShellInsertion t = false) (huv : t.uvSub = [])
+    (htree : GE.hardShape t.route = .tree) (hμ : t.kin.μ ≠ 0)
+    {G : LoopMomenta Γ → ℂ → ℂ} {B : LoopMomenta Γ → ℝ} (hB : Integrable B)
+    (hmeas : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᶠ η in 𝓝[>] (0 : ℝ),
+      AEStronglyMeasurable (fun ℓ => GE.termEvalDAt t false 0 0 ℓ η ε))
+    (hbound : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ ℓ,
+      ‖GE.termEvalDAt t false 0 0 ℓ η ε‖ ≤ B ℓ)
+    (hη : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᵐ ℓ,
+      Tendsto (fun η => GE.termEvalDAt t false 0 0 ℓ η ε) (𝓝[>] 0) (𝓝 (G ℓ ε)))
+    {g : LoopMomenta Γ → ℂ} (hε : ∀ᵐ ℓ, Tendsto (G ℓ) (𝓝[≠] 0) (𝓝 (g ℓ))) :
+    Integrable g ∧
+      Tendsto (fun ε => GE.termEvalD D t ε - termUVValueD (th := th) D t ε) (𝓝[≠] 0)
+        (𝓝 (∫ ℓ, g ℓ)) := by
+  obtain ⟨hint, hlim⟩ := tendsto_limUnder_integral_of_dominated hB hmeas hbound hη hε
+  refine ⟨hint, ?_⟩
+  have hcf : Tendsto (fun ε => FR.couplingFactor t.kin.μ ε Γ.g.gPower) (𝓝[≠] 0) (𝓝 1) := by
+    have hc : ContinuousAt (fun ε : ℂ => (t.kin.μ : ℂ) ^ ((Γ.g.gPower : ℂ) * ε)) 0 :=
+      (continuousAt_const_cpow (Complex.ofReal_ne_zero.2 hμ)).comp
+        (continuous_const.mul continuous_id).continuousAt
+    have := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))
+    simpa [FR.couplingFactor] using this
+  simp only [termEvalD_sub_termUVValueD_of_tree D t hct hpdf hhas hos huv htree]
+  simpa using hcf.mul hlim
+
 /-- **[R.15c.1.h18] One tree term, from the hypotheses of [R.15c.1.h14]:** if the integrand
 [GE.E29] `termEvalDAt t false 0 0 ℓ η ε` is dominated uniformly for small `η > 0` and small
 `ε ≠ 0`, has pointwise limits `G ℓ ε` as `η → 0⁺`, and these tend to the 4-d integrand
@@ -183,17 +212,8 @@ theorem tendsto_term_of_tree (D : DimReg) {Γ : CutGraph th.nf} (t : GE.Term Γ)
         (𝓝 (∫ ℓ, GE.termEval t ℓ)) := by
   have e4 : GE.termEval t = fun ℓ => limUnder (𝓝[>] (0 : ℝ)) fun η => GE.termEvalAt t ℓ η :=
     funext (termEval_of_uvSub_nil t hct hpdf hhas hos huv)
-  obtain ⟨hint, hlim⟩ := tendsto_limUnder_integral_of_dominated hB hmeas hbound hη hε
-  refine ⟨e4 ▸ hint, ?_⟩
-  have hcf : Tendsto (fun ε => FR.couplingFactor t.kin.μ ε Γ.g.gPower) (𝓝[≠] 0) (𝓝 1) := by
-    have hc : ContinuousAt (fun ε : ℂ => (t.kin.μ : ℂ) ^ ((Γ.g.gPower : ℂ) * ε)) 0 :=
-      (continuousAt_const_cpow (Complex.ofReal_ne_zero.2 hμ)).comp
-        (continuous_const.mul continuous_id).continuousAt
-    have := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))
-    simpa [FR.couplingFactor] using this
   rw [e4]
-  simp only [termEvalD_sub_termUVValueD_of_tree D t hct hpdf hhas hos huv htree]
-  simpa using hcf.mul hlim
+  exact tendsto_term_of_tree_integrand D t hct hpdf hhas hos huv htree hμ hB hmeas hbound hη hε
 
 /-- **[R.15c.1.h20] The remainder stays in an invariant subgroup:** if `Γ` lies in an additive
 subgroup `S` that every `T R` maps into itself, so do all subtraction terms [P2.d1] and the
@@ -267,6 +287,33 @@ theorem tendsto_term_of_remainder_tree (D : DimReg) (ct : CounterTerms th.nf)
         (𝓝 (∫ ℓ, GE.termEval u ℓ)) := by
   obtain ⟨h1, h2, h3, h4⟩ := regionRemainderExpr_support_fields th ct T Γ i x Q μr hR u hu
   exact tendsto_term_of_tree D u h4 (by rw [h2]; rfl) hhas hos (h3.trans huv) (h1 ▸ htree)
+    (by rw [h2]; exact hμ) hB hmeas hbound hη hε
+
+/-- **[R.15c.1.h22a] Remainder terms of a tree graph, general limit integrand** ([R.15c.1.h22] with
+any function `g` in place of the 4-d integrand, as in [R.15c.1.h18a]): for a routed cut graph without counterterm
+vertices, without one-loop UV subgraphs ([GE.19a] `uvSubsOf R = []`) and with tree hard shape, and
+`μr ≠ 0`, every term `u` of the remainder expression that is not an on-shell insertion satisfies
+the per-term statement of [R.15c.1.h15] under the hypotheses (a)–(d) of [R.15c.1.h18] on its
+integrand [GE.E29]. -/
+theorem tendsto_term_of_remainder_tree_integrand (D : DimReg) (ct : CounterTerms th.nf)
+    (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (i : StructFn) (x Q μr : ℝ)
+    {R : GE.MomentumRouting Γ} (hR : GE.routing Γ = some R) (hhas : GE.hasCt (Γ := Γ) = false)
+    (huv : GE.uvSubsOf R = []) (htree : GE.hardShape R = .tree) (hμ : μr ≠ 0)
+    {u : GE.Term Γ} (hu : u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support)
+    (hos : GE.onShellInsertion u = false)
+    {G : LoopMomenta Γ → ℂ → ℂ} {B : LoopMomenta Γ → ℝ} (hB : Integrable B)
+    (hmeas : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᶠ η in 𝓝[>] (0 : ℝ),
+      AEStronglyMeasurable (fun ℓ => GE.termEvalDAt u false 0 0 ℓ η ε))
+    (hbound : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ ℓ,
+      ‖GE.termEvalDAt u false 0 0 ℓ η ε‖ ≤ B ℓ)
+    (hη : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ∀ᵐ ℓ,
+      Tendsto (fun η => GE.termEvalDAt u false 0 0 ℓ η ε) (𝓝[>] 0) (𝓝 (G ℓ ε)))
+    {g : LoopMomenta Γ → ℂ} (hε : ∀ᵐ ℓ, Tendsto (G ℓ) (𝓝[≠] 0) (𝓝 (g ℓ))) :
+    Integrable g ∧
+      Tendsto (fun ε => GE.termEvalD D u ε - termUVValueD (th := th) D u ε) (𝓝[≠] 0)
+        (𝓝 (∫ ℓ, g ℓ)) := by
+  obtain ⟨h1, h2, h3, h4⟩ := regionRemainderExpr_support_fields th ct T Γ i x Q μr hR u hu
+  exact tendsto_term_of_tree_integrand D u h4 (by rw [h2]; rfl) hhas hos (h3.trans huv) (h1 ▸ htree)
     (by rw [h2]; exact hμ) hB hmeas hbound hη hε
 
 end DISFact

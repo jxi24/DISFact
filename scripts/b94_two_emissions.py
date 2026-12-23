@@ -78,6 +78,22 @@ def dot(p, q):
     return sum(MET[m] * p[m] * q[m] for m in range(4))
 
 
+def vec(plus, minus, x):
+    """Cartesian components of (v^+, v^-, v_T = (x, 0))."""
+    return [(plus + minus) / R2, x, 0, (plus - minus) / R2]
+
+
+def hard_one(left, g):
+    """One K-contracted insertion next to the cut quark: coefficient of the cut slash, divided by n.k."""
+    p, s = vec(0, 1.3, 0), -1 if left else 1
+    r = [a + s * b for a, b in zip(p, vec(g, 0, 0))]
+    A = [slash(p), scale(vert(left) / g, slash(vec(g, 0, 0))), scale((1j if left else -1j) / dot(r, r), slash(r))]
+    M, Q = mul(*(A if left else A[::-1])), slash(p)
+    i, j = max(((a, b) for a in range(4) for b in range(4)), key=lambda x: abs(Q[x[0]][x[1]]))
+    lam = M[i][j] / Q[i][j]
+    return lam, max(abs(M[a][b] - lam * Q[a][b]) for a in range(4) for b in range(4))
+
+
 def hard(left, inner, outer):
     """Coefficient of the cut slash for the K-contracted insertions (each gluon slot divided by n.k)."""
     pm = 1.3  # cut quark (0, p^-, 0) in the collinear projection
