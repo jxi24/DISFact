@@ -100,16 +100,22 @@ theorem targetOnlyPDFGraph_not_mem (f : Fin nf) :
   exact fun h => not_isTargetOnlyInsertion h.1.wf h.1.no_target_leg
     (targetOnlyPDFGraph_isTargetOnly f)
 
-set_option maxHeartbeats 1000000 in
-/-- **[P4.h8.s2.z36]** The PDF chain [GE.E32] covers [P4.h8.d4]: the target's quark runs through
-the `qqg` vertex into the left operator, and the right operator returns it to the target. So the
-value of this target-only insertion is not `0` by scope (B90). -/
+/-- **[P4.h8.s2.z36]** The target's gluon in [P4.h8.d4] ends on the quark chain, so the target does
+not have the shape [GE.E32] `pdfGluonLegTarget`.
+
+Old → new (B94 item 1 (A), project lead 2026-12-22): `pdfChain` is `some` → `none`. The graph is not a PDF
+graph ([P4.h8.s2.z34]), so no PDF value changes. -/
 theorem targetOnlyPDFGraph_pdfChain (f : Fin nf) (k : Kin nf) (ξ : ℝ)
     (hk : k.pdf = some (.quark f, ξ)) (R : MomentumRouting (targetOnlyPDFGraph f)) :
-    pdfChain (Term.base k R) = some ([(0 : Fin 10), (8 : Fin 10)], [(5 : Fin 10)], 1) := by
-  simp [pdfChain, Term.base, hk, hList, walkQuark, nextQuark, findField, isPdfOp,
-    List.finRange, List.find?, pdfThreeLegTarget, FGraph.gPower, Fin.sum_univ_four,
-    VertexKind.gPower]
-  rfl
+    pdfChain (Term.base k R) = none := by
+  have hs : pdfGluonLegTarget (Γ := targetOnlyPDFGraph f) (0 : Fin 4) = false := by
+    simp [pdfGluonLegTarget, hList, List.finRange]
+  have hl : (hList (targetOnlyPDFGraph f) (0 : Fin 4)).length ≠ 2 := by
+    simp [hList, List.finRange]
+  have hT : (List.finRange (targetOnlyPDFGraph f).g.nV).find?
+      (fun v => (targetOnlyPDFGraph f).g.kind v == .target) = some (0 : Fin 4) := by
+    simp [List.finRange]
+  simp only [pdfChain, Term.base, hk, hT]
+  split <;> [split <;> [split <;> simp [hs, hl]; rfl]; rfl]
 
 end DISFact
