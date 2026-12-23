@@ -1385,6 +1385,10 @@ R.15a.3.p2.v68b | DISFact.tendsto_sub_of_references | RouteClassLimit.lean:73 | 
 R.15a.3.p2.v68c | DISFact.tendsto_sum_sub_card_mul | RouteClassLimit.lean:82 | The sum over a finite class
 R.15a.3.p2.v68d | DISFact.tendsto_sum_labellings_sub | RouteClassLimit.lean:93 | The class sum of [R.15a.3.p2.v68] when all references have the same asymptoti...
 R.15a.3.p2.v68e | DISFact.CtGraphs.tendsto_sum_keep_sub_sum_card_vertexClass | RouteClassLimit.lean:109 | (V8 up to `o(1)`) [R.15a.3.p2.v29] with values that agree on each class up to...
+R.15a.3.p2.v85 | DISFact.vertexRight_isRegion_pair | RouteClassRight.lean:19 | `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexRight` ([RG.5])
+R.15a.3.p2.v85 | DISFact.vertexRightQ_isRegion_pair | RouteClassRight.lean:73 | Both flavours (route (Q))
+R.15a.3.p2.v86 | DISFact.vertexRightQ_seenQ | RouteClassRight.lean:80 | The `q` search on a relabelled `vertexRightQ a f` reaches both currents
+R.15a.3.p2.v87 | DISFact.vertexRightQ_labellings_tendsto | RouteClassRight.lean:121 | V6 on `vertexRightQ a f`, class form up to `o(1)`
 R.15a.3.p2.v76 | DISFact.LF.minusValue_flip | RouteEval.lean:21 | The virtual-loop value [LF.27a] under a relabelling of the variables with sig...
 R.15a.3.p2.v77a | DISFact.GE.LoopFlip.mom3 | RouteEval.lean:66 | Loop momenta without minus components, of `R` from those of `R'`
 R.15a.3.p2.v77b | DISFact.GE.LoopFlip.s_cases | RouteEval.lean:70 | The signs are `±1`
