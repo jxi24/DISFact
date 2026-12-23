@@ -180,6 +180,14 @@ its `l_T` integral is `∝ (l⁻)^{−1−ε}`, whose `l⁻` integral is scalele
 - New: labellings whose chord is the loop quark, not the gluon. In the new variables the final-state collinear cancellation holds there too.
 - Not covered: the `P^ρP^ρ'` part of the photon weight, general blobs, colour, counterterm graphs. The matrix sums of `termEval` were not reduced in Lean.
 
+**Infrared scan for all labellings** [S] `scripts/b99_label_scan.py`: `Γ` and all region terms, sum over cuts, 378 directions for each chord choice, `λ ≥ 1e-2`,
+no `uvSub`, UV corners not scanned. Control: the real cut alone is flagged in every case.
+- Clean: struck, vertex, rung with the gluon as chord; struck and rung with a loop quark as chord.
+- Vertex with the hard cut quark as chord (12 of 24 vertex orders): 2 directions flagged at the soft-gluon point `l → 0`. Followed to `λ = 1e-5`, the weighted sum
+  falls (like `λ^{1/2}` or `λ`), so no divergence, but `C_xR + Γ` cancels badly there. Cause: B94 item 4, not the variables. In this labelling `hardCut` puts the collinear
+  gluon on shell instead of the hard quark; `C_xR` then differs from its value in the other labelling at the same momenta (ratio 0.42 at one hard point).
+- So the pointwise accuracy asked by H4/H5 should be checked at `k = 2` only after B94 item 4 (A) (quark lines first in the routing), which removes this labelling.
+
 ### 7.3 Definitions
 The loop choice (`solveLoops`, `cutMat`, `FreeLoop`, `virtFree`, `hardCut`, `targetLoop`) is unchanged. Only which light-front component is given and
 which is solved for changes. IDs `[GE.E15m1–6]` are new.
@@ -205,7 +213,9 @@ which is solved for changes. IDs `[GE.E15m1–6]` are new.
   value by a constant in `l_T`, removed by `F₀`. Not a convention question: no subtracted value depends on it.
 - **K-gluon.** `1/(n·l) = 1/l⁺` is now a function of the integration variable. In `C_x`, `T₀C_x` the hard chain is `K̂ l̸ (K̂ − l̂)` with `K̂ = q⁻γ⁺`;
   since `γ⁺γ⁺ = γ⁺γ_Tγ⁺ = 0`, only terms with a factor `l⁺` are left, so there is no pole at `l⁺ = 0`.
-- **Target-leg loops** (Q-G3) that no cut fixes are integrated by Lebesgue over `k⁺`. None occurs in the orderings above; for more target legs than cuts the blob must be integrable in `k⁺`. Not checked.
+- **Target-leg loops** (Q-G3) that no cut fixes are integrated by Lebesgue over `k⁺`. None occurs in the orderings above.
+  With more target legs than cuts, H3 bounds the inner integral at fixed `(k⁻, k_T)`: `abs(k⁺) ≤ P⁺` (`leg_support`), growth at most `abs(k⁺/P⁺)^{η−1}`, `η > 0`
+  (`decay`) [P]. The small-`k⁺` problem of the outer integral (B15 list) is the same as before. The `η → 0⁺` limit there was not worked out.
 
 ### 7.4 Direct rule or pullback along `k⁻ = k_T²/(2(k⁺+q⁺)) − q⁻`, `l⁻ = l_T²/(2l⁺)`? Decision: direct
 - Pullback: nothing to redo at `k ≤ 1`, and it is a change of variables common to all cuts, so the pointwise cancellations survive at `k = 2`. But the map needs
