@@ -316,7 +316,7 @@ theorem preIntegrandD_adjTerm (f : Fin nf) (left anti : Bool)
   have ho₀ : pairOnTargets
       (adjChain anti : List (Fin Γ.g.nH)) t₀.pairProj = true := by
     rw [hp₀]; cases anti <;> rfl
-  have hoR : pairOnTargets
+  have hoR : pairOnTargets (Γ := Γ.relabel σV σH)
       ((adjChain anti : List (Fin Γ.g.nH)).map σH) tR.pairProj = true := by
     rw [hpR]
     erw [pairOnTargets_relabel]
@@ -329,7 +329,7 @@ theorem preIntegrandD_adjTerm (f : Fin nf) (left anti : Bool)
   unfold preIntegrandPPD
   rw [hc, hc₀, findTarget_relabel ht, ht₀']
   simp only [Option.map_some]
-  rw [ite_eq_left hoR, ite_eq_left ho₀]
+  refine (ite_eq_left hoR).trans (Eq.trans ?_ (ite_eq_left ho₀).symm)
   refine preIntegrandPPT_relabel_of t₀ tR hkin rfl hp hins (fun _ => rfl) (fun _ => rfl) hpR hp₀
     (closedFermionLoops_adjacent_relabel f left anti σV σH)
     (fun σ => colorFactorD_adjacent_relabel f left anti σV σH t₀ tR hkin σ) (0 : Fin 4)
@@ -361,14 +361,12 @@ theorem termEvalDAt_adjTerm (f : Fin nf) (left anti : Bool)
       obtain ⟨c, hc⟩ := List.length_eq_one_iff.1 h
       simp only [solveLoops, hc, List.foldl_cons, List.foldl_nil]
       rcases solveStep_cases t ([c].filterMap (coordLoop t)) [] c with h | ⟨j, -, h⟩ <;> simp [h]
+    have hlist : ∀ {α : Type} (a b : List α), a.head? = b.head? → a.length ≤ 1 → b.length ≤ 1 →
+        a = b := by
+      intro α a b h l1 l2
+      rcases a with _ | ⟨a, _ | ⟨_, _⟩⟩ <;> rcases b with _ | ⟨b, _ | ⟨_, _⟩⟩ <;> simp_all
     simp only [targetLoop, hone, honeR, ite_true] at hT
-    have l1 := hlen (Term.base k R) honeR
-    have l2 := hlen (Term.base k R.unrelabel) hone
-    revert hT l1 l2
-    generalize solveLoops (Term.base k R) = a
-    generalize solveLoops (Term.base k R.unrelabel) = b
-    intro hT l1 l2
-    rcases a with _ | ⟨a, _ | ⟨_, _⟩⟩ <;> rcases b with _ | ⟨b, _ | ⟨_, _⟩⟩ <;> simp_all
+    exact hlist _ _ hT (hlen (Term.base k R) honeR) (hlen (Term.base k R.unrelabel) hone)
   exact termEvalDAt_unrelabel_of (adjTerm₀ f left anti k R.unrelabel)
     (adjTerm f left anti σV σH k R) rfl rfl (by rw [hcR, hc]; rfl) hs
     (hardPlus_approx_relabel k R ({0} : Finset (Fin 4)) (0 : Fin 10) (1 : Fin 10))
@@ -376,6 +374,134 @@ theorem termEvalDAt_adjTerm (f : Fin nf) (left anti : Bool)
     (fun h L => propMom_approx_relabel { k with leadingPower := k.leadingPower || true } R
       ({0} : Finset (Fin 4)) (0 : Fin 10) (1 : Fin 10) h L) ℓ η ε
     fun L => preIntegrandD_adjTerm f left anti σV σH k hk R ⟨0, L, 0, true⟩ η _
+
+/-- **[P4.h8.m16]** The target legs of a two-loop routing that they span are not all proportional to
+one coefficient vector. -/
+theorem not_proportional_of_spans {Γ : CutGraph nf} (hL : Γ.g.loops = 2) {R : MomentumRouting Γ}
+    (hsp : TargetSpans R) (a : Fin Γ.g.loops → ℤ)
+    (h : ∀ e, Γ.g.kind (Γ.g.vtx e) = .target → ∃ κ : ℤ, ∀ j, R.loopCoeff e j = κ * a j) :
+    False := by
+  classical
+  have hj : ∃ j i : Fin Γ.g.loops, i ≠ j := by
+    rw [hL]; exact ⟨0, 1, by decide⟩
+  obtain ⟨j, i, hij⟩ := hj
+  have hu : (Finset.univ : Finset (Fin Γ.g.loops)) = {j, i} := by
+    symm
+    refine Finset.eq_univ_of_card _ ?_
+    rw [Finset.card_pair hij.symm, Fintype.card_fin, hL]
+  have h0 := hsp (fun k => if k = j then (a i : ℚ) else -(a j : ℚ)) (fun e he => by
+    obtain ⟨κ, hκ⟩ := h e he
+    rw [hu, Finset.sum_pair hij.symm]
+    simp only [hκ, ite_true, hij, ite_false]
+    push_cast
+    ring)
+  have hi : a i = 0 := by
+    have := congrFun h0 j
+    simpa using this
+  have hj' : a j = 0 := by
+    have := congrFun h0 i
+    simpa [hij] using this
+  have ha : ∀ k, a k = 0 := by
+    intro k
+    have : k ∈ ({j, i} : Finset (Fin Γ.g.loops)) := hu ▸ Finset.mem_univ k
+    rcases Finset.mem_insert.1 this with rfl | hk
+    · exact hj'
+    · rw [Finset.mem_singleton.1 hk]; exact hi
+  have h1 := hsp (fun _ => 1) (fun e he => by
+    obtain ⟨κ, hκ⟩ := h e he
+    simp [hκ, ha])
+  simpa using congrFun h1 j
+
+/-- **[P4.h8.m17]** The uncut and the cut quark line of the cut-adjacent graph do not carry the same
+loop momentum, up to orientation: the gluon momentum separates them. -/
+theorem lines_ne_adjacent (f : Fin nf) (left anti : Bool)
+    (R : MomentumRouting (orderOneAdjacentGraph f left anti))
+    (h : (∀ j, R.loopCoeff (4 : Fin 10) j = R.loopCoeff (5 : Fin 10) j) ∨
+      ∀ j, R.loopCoeff (4 : Fin 10) j = -R.loopCoeff (5 : Fin 10) j) : False := by
+  have hL : (orderOneAdjacentGraph f left anti).g.loops = 2 := by simp [FGraph.loops]
+  have legs : ∀ j, R.loopCoeff (0 : Fin 10) j = R.loopCoeff (4 : Fin 10) j ∧
+      R.loopCoeff (1 : Fin 10) j = R.loopCoeff (5 : Fin 10) j ∧
+      R.loopCoeff (2 : Fin 10) j =
+        -R.loopCoeff (4 : Fin 10) j - R.loopCoeff (5 : Fin 10) j := by
+    intro j
+    obtain ⟨hp, hv⟩ := isFlow_loop R j
+    have p0 : R.loopCoeff (3 : Fin 10) j = -R.loopCoeff (0 : Fin 10) j := hp (0 : Fin 10)
+    have p1 : R.loopCoeff (6 : Fin 10) j = -R.loopCoeff (1 : Fin 10) j := hp (1 : Fin 10)
+    have s0 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (0 : Fin 4) =
+        ({0, 1, 2} : Finset (Fin 10)) := by
+      ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+    have s1 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (1 : Fin 4) =
+        ({3, 4} : Finset (Fin 10)) := by
+      ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+    have s2 : (orderOneAdjacentGraph f left anti).g.halfEdgesAt (2 : Fin 4) =
+        ({5, 6} : Finset (Fin 10)) := by
+      ext e; fin_cases e <;> simp [FGraph.halfEdgesAt]
+    have v0 := hv (0 : Fin 4)
+    have v1 := hv (1 : Fin 4)
+    have v2 := hv (2 : Fin 4)
+    rw [s0, Finset.sum_insert (show (0 : Fin 10) ∉ ({1, 2} : Finset (Fin 10)) by decide),
+      Finset.sum_pair (show (1 : Fin 10) ≠ 2 by decide)] at v0
+    rw [s1, Finset.sum_pair (show (3 : Fin 10) ≠ 4 by decide)] at v1
+    rw [s2, Finset.sum_pair (show (5 : Fin 10) ≠ 6 by decide)] at v2
+    refine ⟨by linarith, by linarith, by linarith⟩
+  have htgt : ∀ e : Fin 10, (orderOneAdjacentGraph f left anti).g.kind
+      ((orderOneAdjacentGraph f left anti).g.vtx e) = .target → e = 0 ∨ e = 1 ∨ e = 2 := by
+    intro e; fin_cases e <;> simp
+  refine not_proportional_of_spans hL (targetSpans_adjacent f left anti R)
+    (fun j => R.loopCoeff (5 : Fin 10) j) fun e he => ?_
+  rcases h with h | h <;> rcases htgt e he with rfl | rfl | rfl
+  · exact ⟨1, fun j => by rw [(legs j).1, h j]; ring⟩
+  · exact ⟨1, fun j => by rw [(legs j).2.1]; ring⟩
+  · exact ⟨-2, fun j => by rw [(legs j).2.2, h j]; ring⟩
+  · exact ⟨-1, fun j => by rw [(legs j).1, h j]; ring⟩
+  · exact ⟨1, fun j => by rw [(legs j).2.1]; ring⟩
+  · exact ⟨0, fun j => by rw [(legs j).2.2, h j]; ring⟩
+
+/-- **[P4.h8.m18]** The cut-adjacent graph has no on-shell self-energy insertion [GE.E27b]. -/
+theorem onShellInsertion_adjacent (f : Fin nf) (left anti : Bool) (k : Kin nf)
+    (R : MomentumRouting (orderOneAdjacentGraph f left anti)) :
+    onShellInsertion (Term.base k R) = false := by
+  rw [Bool.eq_false_iff]
+  intro H
+  unfold onShellInsertion at H
+  simp only [List.any_eq_true, List.mem_finRange, true_and, Bool.and_eq_true, Bool.or_eq_true,
+    List.all_eq_true, true_implies] at H
+  obtain ⟨h, ⟨⟨⟨c1, c2⟩, c3⟩, -⟩, h', ⟨c5, -⟩, hs⟩ := H
+  have p4 : ∀ j, R.loopCoeff (7 : Fin 10) j = -R.loopCoeff (4 : Fin 10) j := fun j =>
+    congrFun (R.pair_loop (4 : Fin 10)) j
+  have p5 : ∀ j, R.loopCoeff (8 : Fin 10) j = -R.loopCoeff (5 : Fin 10) j := fun j =>
+    congrFun (R.pair_loop (5 : Fin 10)) j
+  have hh : ∀ e : Fin 10, (!Canon.isCut (orderOneAdjacentGraph f left anti) e) = true →
+      ((orderOneAdjacentGraph f left anti).g.kind
+        ((orderOneAdjacentGraph f left anti).g.vtx e) != .target) = true →
+      ((orderOneAdjacentGraph f left anti).g.kind ((orderOneAdjacentGraph f left anti).g.vtx
+        ((orderOneAdjacentGraph f left anti).g.pair e)) != .target) = true →
+      (left = true ∧ (e = 4 ∨ e = 7)) ∨ (left = false ∧ (e = 5 ∨ e = 8)) := by
+    intro e
+    cases left <;> fin_cases e <;> simp (config := {decide := true}) [Canon.isCut]
+  have hh' : ∀ e : Fin 10, Canon.isCut (orderOneAdjacentGraph f left anti) e = true →
+      (left = true ∧ (e = 5 ∨ e = 8)) ∨ (left = false ∧ (e = 4 ∨ e = 7)) := by
+    intro e
+    cases left <;> fin_cases e <;> simp (config := {decide := true}) [Canon.isCut]
+  have hpr : ∀ e : Fin 10, ∀ j, R.loopCoeff ((orderOneAdjacentGraph f left anti).g.pair e) j =
+      -R.loopCoeff e j := fun e j => congrFun (R.pair_loop e) j
+  have hs' : (∀ j, R.loopCoeff h j = R.loopCoeff h' j) ∨
+      ∀ j, R.loopCoeff h j = -R.loopCoeff h' j := by
+    rcases hs with ⟨hs, -⟩ | ⟨hs, -⟩
+    · exact Or.inl fun j => beq_iff_eq.1 (hs j)
+    · exact Or.inr fun j => (beq_iff_eq.1 (hs j)).trans (hpr h' j)
+  refine lines_ne_adjacent f left anti R ?_
+  rcases hh h c1 c2 c3 with ⟨l1, rfl | rfl⟩ | ⟨l1, rfl | rfl⟩ <;>
+    rcases hh' h' c5 with ⟨l2, rfl | rfl⟩ | ⟨l2, rfl | rfl⟩ <;>
+    first
+    | (exfalso; rw [l1] at l2; exact Bool.noConfusion l2)
+    | (rcases hs' with hs' | hs'
+       · first
+         | exact Or.inl fun j => by linarith [hs' j, p4 j, p5 j]
+         | exact Or.inr fun j => by linarith [hs' j, p4 j, p5 j]
+       · first
+         | exact Or.inl fun j => by linarith [hs' j, p4 j, p5 j]
+         | exact Or.inr fun j => by linarith [hs' j, p4 j, p5 j])
 
 /-- **[P4.h8.m12] (TODO) Routing independence of the projected cut-adjacent term.** At fixed `η` the
 integral over the loop variables does not depend on the routing, for routings without `q` on the
@@ -415,7 +541,7 @@ theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
   have hV : 0 < Γ.g.nV := by simp [Γ]
   have hq : ∑ v, qSource Γ v = 0 := by
     cases left <;> simp [Γ, qSource, Fin.sum_univ_succ, VertexKind.photonFlavor]
-  have hW := Canon.hasCutWilson_eq_false_of_isDIS hD
+  have hW := Canon.hasCutWilson_eq_false_of_isDIS hD.toIsDISBase
   have hfix : ∀ h, Γ.g.pair h ≠ h := by
     intro h; fin_cases h <;> simp (config := {decide := true}) [Γ]
   have hfixR : ∀ h, (Γ.relabel σV σH).g.pair h ≠ h := by
@@ -423,14 +549,8 @@ theorem evalD_adjacent_relabel {th : QCDTheory} (D : DimReg) (ct : CounterTerms 
     obtain ⟨a, rfl⟩ := σH.surjective h
     erw [relabel_pair]
     exact fun e => hfix a (σH.injective e)
-  have hOn (k : Kin th.nf) (R : MomentumRouting Γ) : onShellInsertion (Term.base k R) = false := by
-    rw [Bool.eq_false_iff]
-    intro H
-    simp only [onShellInsertion, List.any_eq_true, List.mem_finRange, true_and,
-      Bool.and_eq_true] at H
-    obtain ⟨h, H⟩ := H
-    revert H
-    cases left <;> cases anti <;> fin_cases h <;> simp [Γ, Canon.isCut, FieldKind.dual]
+  have hOn (k : Kin th.nf) (R : MomentumRouting Γ) : onShellInsertion (Term.base k R) = false :=
+    onShellInsertion_adjacent f left anti k R
   obtain ⟨R0, hR0⟩ := exists_routing_of_canonical Γ hW (canonicalRouting_isSome Γ hD.wf hV hq)
   obtain ⟨R, hR⟩ := exists_routing_relabel hD.wf hV hq hW σV σH
   let k := disKin th ct T i x Q μ
@@ -535,7 +655,7 @@ theorem pdfGraphValue_wilson_relabel {th : QCDTheory} (D : DimReg) (ct : Counter
   let k : Kin th.nf := ⟨th.charge, th.gaugeParam, ct, T, .F2, x, μ, μ, some (a, (x : ℝ)), false⟩
   have hk : k.pdf = some (a, (x : ℝ)) := rfl
   have hc := (orderOneWard_cutReps f left anti).2
-  have hcR := cutReps_relabel_nil (σV := σV) (σH := σH) hc
+  have hcR := cutReps_relabel_nil _ σV σH hc
   rw [pdfGraphValue_of_spans D ct T a hPR hR
       (targetSpans_of_unrelabel R (targetSpans_wilson f left anti _))
       (fun k => (onShellInsertion_unrelabel ..).trans (hOn k _)) x μ ε,
