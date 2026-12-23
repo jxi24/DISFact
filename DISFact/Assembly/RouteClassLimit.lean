@@ -42,6 +42,25 @@ theorem remainderUVValueD_labellings_tendsto (D : DimReg) (th : QCDTheory)
   rw [remainderUVValueD_eq_at D th ct T _ i x Q μr R' hR', hterm σ.1 σ.2 R']
   exact hs
 
+/-- **[R.15a.3.p2.v68f]** [R.15a.3.p2.v68] with one asymptotic form `G` for the whole class. -/
+theorem remainderUVValueD_labellings_tendsto_one (D : DimReg) (th : QCDTheory)
+    (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) {Γ₀ : CutGraph th.nf}
+    (hwf : Γ₀.g.WellFormed) (hV : 0 < Γ₀.g.nV) (hq : ∑ v, GE.qSource Γ₀ v = 0)
+    (hW : GE.Canon.hasCutWilson Γ₀ = false) (i : StructFn) (x Q μr : ℝ)
+    (hterm : ∀ (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
+      (R' : GE.MomentumRouting (Γ₀.relabel σV σH)),
+      remainderUVValueDAt D th ct T (Γ₀.relabel σV σH) i x Q μr R' =
+        remainderUVValueDAt D th ct T Γ₀ i x Q μr R'.unrelabel)
+    (G : ℂ → ℂ)
+    (hroute : ∀ (σV : Equiv.Perm (Fin Γ₀.g.nV)) (σH : Equiv.Perm (Fin Γ₀.g.nH))
+      (R' : GE.MomentumRouting (Γ₀.relabel σV σH)), GE.routing (Γ₀.relabel σV σH) = some R' →
+      Tendsto (fun ε => remainderUVValueDAt D th ct T Γ₀ i x Q μr R'.unrelabel ε - G ε)
+        (𝓝[≠] 0) (𝓝 0)) :
+    ∀ Γ ∈ CtGraphs.labellings Γ₀,
+      Tendsto (fun ε => remainderUVValueD D th ct T Γ i x Q μr ε - G ε) (𝓝[≠] 0) (𝓝 0) :=
+  fun Γ hΓ => (remainderUVValueD_labellings_tendsto D th ct T hwf hV hq hW i x Q μr hterm
+    (fun _ : Unit => G) (fun σV σH R' hR' => ⟨(), hroute σV σH R' hR'⟩) Γ hΓ).elim fun _ h => h
+
 /-- **[R.15a.3.p2.v68a]** An identity near `ε = 0`, `ε ≠ 0` (e.g. for `Re ε < 1`), gives a
 difference that tends to `0`: the form in which exact values within one centre enter
 [R.15a.3.p2.v68]. -/

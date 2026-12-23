@@ -206,7 +206,9 @@ import DISFact.Assembly.RelabelTermEval
 import DISFact.Assembly.RelabelVertexFacts
 import DISFact.Assembly.RelabelRemainderRoute
 import DISFact.Assembly.RemainderPieces
+import DISFact.Assembly.RouteAvoid
 import DISFact.Assembly.RouteChange
+import DISFact.Assembly.RouteClass
 import DISFact.Assembly.RouteClassLimit
 import DISFact.Assembly.RoutePreint
 import DISFact.Assembly.RouteEval
