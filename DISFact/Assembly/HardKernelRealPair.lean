@@ -39,6 +39,7 @@ theorem poly_eq {z : ℝ} (hz : z ∈ Ioo (0 : ℝ) 1) (ε k0 k1 k2 : ℂ) :
     show (0 : ℂ) + -1 * ε - 1 = -ε + -1 by ring,
     cpow_add _ _ hzc, cpow_add _ _ hzc, cpow_add _ _ h1zc, cpow_neg_one, cpow_one, cpow_natCast, hzp]
   field_simp
+  ring
 
 /-- **[P4.h13.w3]** For `Re ε < 0` a `CoeffFn` with such a plus part, the endpoint-regulated `δ` part and no
 regular part is an integrable function. -/
@@ -232,9 +233,38 @@ theorem sum_pair_real (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn 
   refine intervalIntegral.integral_congr_uIoo fun z hz => ?_
   rw [uIoo_of_le zero_le_one] at hz
   have h := sum_disOneLoop_plus th ct f (μ := μ) hQ hz.1 hz.2 h0 h1
-  dsimp only
   linear_combination φ z * h
 
 end Four
+
+/-- **[P4.h13.x1]** (TODO) The two-cut order-two DIS graphs of a quark target are the labellings of the four
+representatives. True because: (i) with the legs of a quark target ([G.37] `partonicTreeLegs`) and two cut lines the
+flow classification [P4.h10.a] leaves `ladder`, the two real `outer` graphs and `struck none`, all others have
+value 0 (no open chain through every vertex); (ii) the four classes are disjoint and their graphs have no automorphism, so
+each has `5! 12!` labellings; (iii) the value does not depend on the labelling: [P4.h13.v3] holds for every
+routing, and if the first cut half-edge is the gluon's, `y ↦ 1 − y` maps the integral to the same one. -/
+theorem sum_twoCut_eq (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q μ : ℝ} {ε : ℂ}
+    (hQ : 0 < Q) (hμ : 0 < μ) (hGauge : th.gaugeParam = 1) (hε : ε.re < 0) (hNorm : ‖ε‖ < 1)
+    (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
+      FR.pair (partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ) =
+    ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) *
+      (FR.pair (partonicDISValue th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) φ +
+        FR.pair (partonicDISValue th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) φ +
+        FR.pair (partonicDISValue th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) φ +
+        FR.pair (partonicDISValue th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) φ) := by
+  sorry
+
+/-- **[P4.h13.x2]** [G.37.R14.check] (`PartonicEval.realEmission_agreement`) from the labelling count [P4.h13.x1]. -/
+theorem realEmission_of_labellings (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q μ : ℝ}
+    {ε : ℂ} (hQ : 0 < Q) (hμ : 0 < μ) (hGauge : th.gaugeParam = 1) (hε : ε.re < 0) (hNorm : ‖ε‖ < 1)
+    (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
+      FR.pair (partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ) =
+      (th.charge f : ℂ) ^ 2 * FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ := by
+  have h0 : ε ≠ 0 := by rintro rfl; simp at hε
+  rw [sum_twoCut_eq th ct f hQ hμ hGauge hε hNorm φ hφ, sum_pair_real th ct f μ hQ h0 hNorm hε φ hφ,
+    ← mul_assoc, mul_one_div_cancel (mul_ne_zero (by exact_mod_cast Nat.factorial_ne_zero 5)
+      (by exact_mod_cast Nat.factorial_ne_zero 12)), one_mul]
 
 end DISFact.HardKernelReal

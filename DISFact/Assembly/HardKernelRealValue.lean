@@ -292,7 +292,9 @@ theorem disOneLoop_plus (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
     have hkin := realKin_of_point (Q := Q) hz0 hz1 hy.1 (lineMomentum R (photonMom 1 0 z Q) e H.loops)
       (by rw [hke]) (by rw [hke]; simp only [hρ2]) (by
         rw [hke]
-        simp only [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, hs2, one_mul, EuclideanSpace.norm_single]
+        simp only [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, hs2, one_mul]
+        rw [show ‖(EuclideanSpace.single 0 ρ : EuclideanSpace ℝ (Fin 2))‖ ^ 2 = ρ ^ 2 by
+          simp [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]]
         exact hρ2)
     have hN := hnum R t.kin rfl hq H rfl y hy.1 hy.2 (by rw [hq]; exact hk0) (by rw [hq]; exact hkin)
     have hN' : quarkDISNumerator t H 0 (4 - 2 * ε) = _ := hN
@@ -301,14 +303,16 @@ theorem disOneLoop_plus (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.n
         (2 * z / (2 - 2 * ε), 8 * (3 - 2 * ε) * z ^ 3 / (Q ^ 2 * (2 - 2 * ε))) := by
       rw [hq]; exact hF
     rw [hF'] at hN'
-    change DR.sphereArea _ * _ / 2 * quarkDISNumerator t H 0 (4 - 2 * ε) = _
+    change DR.sphereArea (FR.transverseDim ε) * ((Q ^ 2 * (1 - z) / z * (y * (1 - y)) : ℝ) : ℂ) ^
+      ((FR.transverseDim ε - 2) / 2) / 2 * quarkDISNumerator t H 0 (4 - 2 * ε) = _
     rw [hN']
     simp only [DR.sphereIntegral, PartonicR.shat]
     change _ * (realPre (th.charge f) * _) = _
     ring
   have hE : ∀ G : ℂ → ℝ → ℂ, DR.endpointDR G 1 ε = DR.endpointRegAny (G ε) 1 := fun _ => rfl
   rw [hE]
-  refine (congrArg _ hY).trans ?_
+  refine (congrArg (fun x : ℂ => 1 * FR.couplingFactor t.kin.μ ε (2 - 2 * 0) * hardMeasure ε *
+    (2 * (Real.pi : ℂ) ^ 2 * x)) hY).trans ?_
   simp only [realNorm, yInt]
   change 1 * FR.couplingFactor μ ε 2 * _ * _ = _
   ring

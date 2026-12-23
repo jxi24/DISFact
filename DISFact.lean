@@ -43,6 +43,7 @@ import DISFact.Graphs.PartonicRealZ
 import DISFact.Graphs.PartonicEval
 import DISFact.Graphs.PartonicExpansion
 import DISFact.Graphs.PartonicValues
+import DISFact.Graphs.PartonicQuarkChain
 import DISFact.Graphs.BoostEquivariance
 import DISFact.Graphs.BoostScaling
 import DISFact.Graphs.PartonicPDFScaleless
@@ -163,6 +164,11 @@ import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
 import DISFact.Assembly.HardKernelLimit
 import DISFact.Assembly.HardKernelQuark
+import DISFact.Assembly.HardKernelReal
+import DISFact.Assembly.HardKernelRealNum
+import DISFact.Assembly.HardKernelRealRoute
+import DISFact.Assembly.HardKernelRealValue
+import DISFact.Assembly.HardKernelRealPair
 import DISFact.Assembly.OrderOneCutRouting
 import DISFact.Assembly.OrderOneMatch
 import DISFact.Assembly.OrderOneRelabel
