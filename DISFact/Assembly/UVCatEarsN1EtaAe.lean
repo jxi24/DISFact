@@ -1,5 +1,7 @@
 import DISFact.Assembly.UVCatEarsN1EtaLimit
 import DISFact.Assembly.UVCatEarsHaarNull
+import DISFact.Assembly.UVCancelTwo
+import DISFact.Assembly.PartnerIdentityRegroup
 
 /-!
 # [R.15a.3.E.h2y28] N1c-η at almost every outer point
@@ -256,5 +258,16 @@ theorem n1R_ae_tendsto_uvBarShell (f g : Fin nf)
       c8 l1 l2 l3 z2 n2] with b h1 h2
   filter_upwards [h2] with lm h3 w
   exact h1 lm w (h3 w).1 (h3 w).2
+
+/-- **[R.15a.3.E.h2y28g]** The hypothesis `hu` of [R.15a.3.E.h2y28f] for the loop of a `uvSub` entry on a
+labelling, from [R.15a.3.p3.h4i]: no target half-edge carries it. -/
+theorem loopCoeff_target_eq_zero_of_uvSub {Γ : CutGraph nf} (hwf : Γ.g.WellFormed)
+    (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH))
+    (R : MomentumRouting (Γ.relabel σV σH)) {e : UVSub (Γ.relabel σV σH)} (he : e ∈ uvSubsOf R)
+    (h : Fin (Γ.relabel σV σH).g.nH)
+    (ht : (Γ.relabel σV σH).g.kind ((Γ.relabel σV σH).g.vtx h) = .target) :
+    R.loopCoeff h e.loop = 0 := by
+  by_contra hh
+  exact (GE.uvSubsOf_loop_ne_target (CutGraph.wellFormed_relabel hwf σV σH) R he hh).1 ht
 
 end DISFact.CtGraphs

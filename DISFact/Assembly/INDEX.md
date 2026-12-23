@@ -2378,14 +2378,15 @@ R.15a.3.E.h2y19h | DISFact.LF.tendsto_integral_loopValue | UVCatEarsN1Eta.lean:5
 R.15a.3.E.h2y19k | DISFact.LF.tendsto_limUnder_damp_loopFun | UVCatEarsN1Eta.lean:535 | N1c-η in the form of [GE.E30b]
 R.15a.3.E.h2y19i | DISFact.LF.le_abs_poleGap | UVCatEarsN1Eta.lean:553 | The gap from a lower bound of the transverse energies
 R.15a.3.E.h2y19j | DISFact.LF.shell_energy_bounds | UVCatEarsN1Eta.lean:571 | Transverse energies on the shell [GE.E30c]
-R.15a.3.E.h2y28a | DISFact.GE.ae_minus_ne | UVCatEarsN1EtaAe.lean:20 | A nonzero combination of the outer minus components avoids any value a.e
-R.15a.3.E.h2y28b | DISFact.GE.lineMinus_withHard | UVCatEarsN1EtaAe.lean:45 | Minus component of a line at the outer point `(b, l⁻)`
-R.15a.3.E.h2y28c | DISFact.GE.ae_loopX_good | UVCatEarsN1EtaAe.lean:57 | The minus components of the vertex-loop lines `a, b', g` are nonzero and dist...
-R.15a.3.E.h2y28d | DISFact.GE.kin_q_minus_ne | UVCatEarsN1EtaAe.lean:136 | `q⁻ ≠ 0` from `q⁺ ≠ 0` and `Q ≠ 0`
-R.15a.3.E.h2y28e | DISFact.CtGraphs.n1L_loopLines | UVCatEarsN1EtaAe.lean:153 | The loop lines of N1, left vertex
-R.15a.3.E.h2y28f | DISFact.CtGraphs.n1L_ae_tendsto_uvBarShell | UVCatEarsN1EtaAe.lean:178 | N1c-η for N1, left vertex, almost everywhere
-R.15a.3.E.h2y28e | DISFact.CtGraphs.n1R_loopLines | UVCatEarsN1EtaAe.lean:207 | The loop lines of N1, right vertex
-R.15a.3.E.h2y28f | DISFact.CtGraphs.n1R_ae_tendsto_uvBarShell | UVCatEarsN1EtaAe.lean:232 | N1c-η for N1, right vertex, almost everywhere
+R.15a.3.E.h2y28a | DISFact.GE.ae_minus_ne | UVCatEarsN1EtaAe.lean:22 | A nonzero combination of the outer minus components avoids any value a.e
+R.15a.3.E.h2y28b | DISFact.GE.lineMinus_withHard | UVCatEarsN1EtaAe.lean:47 | Minus component of a line at the outer point `(b, l⁻)`
+R.15a.3.E.h2y28c | DISFact.GE.ae_loopX_good | UVCatEarsN1EtaAe.lean:59 | The minus components of the vertex-loop lines `a, b', g` are nonzero and dist...
+R.15a.3.E.h2y28d | DISFact.GE.kin_q_minus_ne | UVCatEarsN1EtaAe.lean:138 | `q⁻ ≠ 0` from `q⁺ ≠ 0` and `Q ≠ 0`
+R.15a.3.E.h2y28e | DISFact.CtGraphs.n1L_loopLines | UVCatEarsN1EtaAe.lean:155 | The loop lines of N1, left vertex
+R.15a.3.E.h2y28f | DISFact.CtGraphs.n1L_ae_tendsto_uvBarShell | UVCatEarsN1EtaAe.lean:180 | N1c-η for N1, left vertex, almost everywhere
+R.15a.3.E.h2y28e | DISFact.CtGraphs.n1R_loopLines | UVCatEarsN1EtaAe.lean:209 | The loop lines of N1, right vertex
+R.15a.3.E.h2y28f | DISFact.CtGraphs.n1R_ae_tendsto_uvBarShell | UVCatEarsN1EtaAe.lean:234 | N1c-η for N1, right vertex, almost everywhere
+R.15a.3.E.h2y28g | DISFact.CtGraphs.loopCoeff_target_eq_zero_of_uvSub | UVCatEarsN1EtaAe.lean:264 | The hypothesis `hu` of [R.15a.3.E.h2y28f] for the loop of a `uvSub` entry on...
 R.15a.3.E.h2y21a | DISFact.CtGraphs.measurePreserving_prodComm4 | UVCatEarsN1EtaBlob.lean:18 | Exchange of the middle factors of `(A × C) × (B × D)`
 R.15a.3.E.h2y21a | DISFact.CtGraphs.ae_integrable_slice | UVCatEarsN1EtaBlob.lean:33 | Fubini slice
 R.15a.3.E.h2y21 | DISFact.CtGraphs.ae_integrable_amp_plus | UVCatEarsN1EtaBlob.lean:44 | The blob is integrable in the plus components at almost every `(k⁻, k_T, k'⁻,...
