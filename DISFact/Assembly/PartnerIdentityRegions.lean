@@ -56,7 +56,8 @@ theorem isRegion_ctCurrentLeft (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p2j.h127]** `A = {target}` is a region of the right `ctCurrent` handbag. -/
 theorem isRegion_ctCurrentRight (f : Fin nf) :
@@ -96,7 +97,8 @@ theorem isRegion_ctCurrentRight (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p2j.h128] The left quark-counterterm handbag excludes the target-only region.**
 Old → new (B65 (c), lead 2026-12-14):
@@ -149,7 +151,8 @@ theorem isRegion_ctQuarkLeft_pair (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p2j.h130] The right quark-counterterm handbag excludes the target-only region.**
 Old → new (B65 (c), lead 2026-12-14):
@@ -202,7 +205,8 @@ theorem isRegion_ctQuarkRight_pair (f : Fin nf) :
       intro s h hh
       cases s <;> simp only [hLT, hLF, Finset.mem_singleton] at hh <;> subst hh <;>
         simp [CutGraph.isGhostLike]
-    no_target_selfEnergy := of_decide_eq_true rfl }
+    no_target_selfEnergy := of_decide_eq_true rfl
+    H_photon := of_decide_eq_true rfl }
 
 /-- **[R.15a.3.p2j.h132]** The regions of the left `ctCurrent` handbag: only `A = {target}`
 (the target is in `A`, the photon vertices are not). -/
