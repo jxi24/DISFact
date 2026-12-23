@@ -1622,25 +1622,25 @@ R.15a.3.p3.h5zz22 | DISFact.trace_gamma_four_six | UVCancelVertexLeftScalar.lean
 R.15a.3.p3.h5zz23 | DISFact.vertexLeftS1_eq | UVCancelVertexLeftScalar.lean:306 | The `T₁V` scalar in dot products (assembly step A4, `T₁V` side)
 R.15a.3.E.h2y15a | DISFact.CauchyHolder.cauchyInt | UVCatEarsCauchyHolder.lean:17 | Cauchy integral `∫ f(w)/(w + iη) dw`
 R.15a.3.E.h2y15b | DISFact.CauchyHolder.kernel_ne_zero | UVCatEarsCauchyHolder.lean:20 | `w + iη ≠ 0` for `η ≠ 0`
-R.15a.3.E.h2y15c | DISFact.CauchyHolder.norm_kernel_le | UVCatEarsCauchyHolder.lean:26 | `‖(w + iη)⁻¹‖ ≤ |w|⁻¹` (also at `w = 0`, `η = 0`), for `w ≠ 0`
-R.15a.3.E.h2y15d | DISFact.CauchyHolder.norm_kernel_le_eta | UVCatEarsCauchyHolder.lean:33 | `‖(w + iη)⁻¹‖ ≤ |η|⁻¹` for `η ≠ 0`
-R.15a.3.E.h2y15e | DISFact.CauchyHolder.continuous_kernel | UVCatEarsCauchyHolder.lean:40 | The kernel is continuous for `η ≠ 0`
-R.15a.3.E.h2y15f | DISFact.CauchyHolder.integrable_kernel_mul | UVCatEarsCauchyHolder.lean:44 | `(w + iη)⁻¹ f(w)` is integrable for integrable `f` and `η ≠ 0`
-R.15a.3.E.h2y15g | DISFact.CauchyHolder.integral_kernel | UVCatEarsCauchyHolder.lean:50 | `∫_{−1}^{1} dw/(w + iη) = −2i arctan(1/η)` for `η > 0`
-R.15a.3.E.h2y15h | DISFact.CauchyHolder.integrableOn_abs_rpow | UVCatEarsCauchyHolder.lean:86 | `|w|^{γ−1}` is integrable on `(−1, 1]` for `γ > 0`
-R.15a.3.E.h2y15i | DISFact.CauchyHolder.holderConst | UVCatEarsCauchyHolder.lean:100 | The constant `c_γ = ∫_{−1}^{1} |w|^{γ−1} dw`
-R.15a.3.E.h2y15j | DISFact.CauchyHolder.holderConst_nonneg | UVCatEarsCauchyHolder.lean:103 | `c_γ ≥ 0`
-R.15a.3.E.h2y15k | DISFact.CauchyHolder.norm_kernel_mul_sub_le | UVCatEarsCauchyHolder.lean:107 | The subtracted integrand is bounded by `K |w|^{γ−1}`
-R.15a.3.E.h2y15l | DISFact.CauchyHolder.ae_ne_zero | UVCatEarsCauchyHolder.lean:117 | Almost every `w` is nonzero, on any restriction
-R.15a.3.E.h2y15m | DISFact.CauchyHolder.cauchyInt_eq | UVCatEarsCauchyHolder.lean:121 | Decomposition
-R.15a.3.E.h2y15n | DISFact.CauchyHolder.norm_cauchyInt_le | UVCatEarsCauchyHolder.lean:140 | Bound uniform in `η > 0`
-R.15a.3.E.h2y15o | DISFact.CauchyHolder.cauchyLim | UVCatEarsCauchyHolder.lean:165 | The value at `η → 0⁺`
-R.15a.3.E.h2y15p | DISFact.CauchyHolder.tendsto_kernel | UVCatEarsCauchyHolder.lean:170 | The kernel tends to `w⁻¹` for `w ≠ 0`
-R.15a.3.E.h2y15q | DISFact.CauchyHolder.tendsto_cauchyInt | UVCatEarsCauchyHolder.lean:178 | The `η → 0⁺` limit exists (Plemelj) for integrable `f`, Hölder at `0`
-R.15a.3.E.h2y15r | DISFact.CauchyHolder.le_mul_of_le_sq | UVCatEarsCauchyHolder.lean:213 | `b ≤ K x²` and `b ≤ K y²` give `b ≤ K x y` (`K, x, y ≥ 0`)
-R.15a.3.E.h2y15s | DISFact.CauchyHolder.abs_rpow_eq_sq | UVCatEarsCauchyHolder.lean:220 | `|x|^α = (|x|^{α/2})²`
-R.15a.3.E.h2y15t | DISFact.CauchyHolder.norm_cauchyInt_shift_sub_le | UVCatEarsCauchyHolder.lean:230 | Hölder dependence on the pole, uniform in `η`
-R.15a.3.E.h2y15u | DISFact.CauchyHolder.cauchyInt_neg | UVCatEarsCauchyHolder.lean:276 | The conjugate kernel
+R.15a.3.E.h2y15c | DISFact.CauchyHolder.norm_kernel_le | UVCatEarsCauchyHolder.lean:24 | `‖(w + iη)⁻¹‖ ≤ |w|⁻¹` (also at `w = 0`, `η = 0`), for `w ≠ 0`
+R.15a.3.E.h2y15d | DISFact.CauchyHolder.norm_kernel_le_eta | UVCatEarsCauchyHolder.lean:31 | `‖(w + iη)⁻¹‖ ≤ |η|⁻¹` for `η ≠ 0`
+R.15a.3.E.h2y15e | DISFact.CauchyHolder.continuous_kernel | UVCatEarsCauchyHolder.lean:38 | The kernel is continuous for `η ≠ 0`
+R.15a.3.E.h2y15f | DISFact.CauchyHolder.integrable_kernel_mul | UVCatEarsCauchyHolder.lean:42 | `(w + iη)⁻¹ f(w)` is integrable for integrable `f` and `η ≠ 0`
+R.15a.3.E.h2y15g | DISFact.CauchyHolder.integral_kernel | UVCatEarsCauchyHolder.lean:48 | `∫_{−1}^{1} dw/(w + iη) = −2i arctan(1/η)` for `η > 0`
+R.15a.3.E.h2y15h | DISFact.CauchyHolder.integrableOn_abs_rpow | UVCatEarsCauchyHolder.lean:84 | `|w|^{γ−1}` is integrable on `(−1, 1]` for `γ > 0`
+R.15a.3.E.h2y15i | DISFact.CauchyHolder.holderConst | UVCatEarsCauchyHolder.lean:98 | The constant `c_γ = ∫_{−1}^{1} |w|^{γ−1} dw`
+R.15a.3.E.h2y15j | DISFact.CauchyHolder.holderConst_nonneg | UVCatEarsCauchyHolder.lean:101 | `c_γ ≥ 0`
+R.15a.3.E.h2y15k | DISFact.CauchyHolder.norm_kernel_mul_sub_le | UVCatEarsCauchyHolder.lean:105 | The subtracted integrand is bounded by `K |w|^{γ−1}`
+R.15a.3.E.h2y15l | DISFact.CauchyHolder.ae_ne_zero | UVCatEarsCauchyHolder.lean:115 | Almost every `w` is nonzero, on any restriction
+R.15a.3.E.h2y15m | DISFact.CauchyHolder.cauchyInt_eq | UVCatEarsCauchyHolder.lean:119 | Decomposition
+R.15a.3.E.h2y15n | DISFact.CauchyHolder.norm_cauchyInt_le | UVCatEarsCauchyHolder.lean:138 | Bound uniform in `η > 0`
+R.15a.3.E.h2y15o | DISFact.CauchyHolder.cauchyLim | UVCatEarsCauchyHolder.lean:163 | The value at `η → 0⁺`
+R.15a.3.E.h2y15p | DISFact.CauchyHolder.tendsto_kernel | UVCatEarsCauchyHolder.lean:168 | The kernel tends to `w⁻¹` for `w ≠ 0`
+R.15a.3.E.h2y15q | DISFact.CauchyHolder.tendsto_cauchyInt | UVCatEarsCauchyHolder.lean:176 | The `η → 0⁺` limit exists (Plemelj) for integrable `f`, Hölder at `0`
+R.15a.3.E.h2y15r | DISFact.CauchyHolder.le_mul_of_le_sq | UVCatEarsCauchyHolder.lean:211 | `b ≤ K x²` and `b ≤ K y²` give `b ≤ K x y` (`K, x, y ≥ 0`)
+R.15a.3.E.h2y15s | DISFact.CauchyHolder.abs_rpow_eq_sq | UVCatEarsCauchyHolder.lean:218 | `|x|^α = (|x|^{α/2})²`
+R.15a.3.E.h2y15t | DISFact.CauchyHolder.norm_cauchyInt_shift_sub_le | UVCatEarsCauchyHolder.lean:228 | Hölder dependence on the pole, uniform in `η`
+R.15a.3.E.h2y15u | DISFact.CauchyHolder.cauchyInt_neg | UVCatEarsCauchyHolder.lean:274 | The conjugate kernel
 R.15a.3.E.h2q0 | DISFact.GE.lc_ext' | UVCatEarsChange.lean:27 | Light-cone vectors with equal components are equal
 R.15a.3.E.h2q1a | DISFact.GE.lineMomentum_freeAll_minus | UVCatEarsChange.lean:32 | Minus component of a line momentum at all-free minus components
 R.15a.3.E.h2q1b | DISFact.GE.lineMomentum_freeAll_lf | UVCatEarsChange.lean:40 | Plus and transverse components of a line momentum at all-free minus component...
@@ -2001,6 +2001,27 @@ R.15a.3.E.h2m12b | DISFact.CtGraphs.FurryUV.uvLogCoeff_neg | UVCatEarsFurry.lean
 R.15a.3.E.h2m12c | DISFact.CtGraphs.FurryUV.uvSubtraction_neg | UVCatEarsFurry.lean:319 | The UV subtraction is odd in its input when the large-`t` limits exist ([R.15...
 R.15a.3.E.h2m8 | DISFact.CtGraphs.FurryUV.uvSubValueD_eq_neg_of | UVCatEarsFurry.lean:335 | Opposite UV inputs give opposite UV values ([R.15a.d1a]; step (4) of the [h2m...
 R.15a.3.E.h2w38 | DISFact.CtGraphs.ae_linearMap_ne | UVCatEarsHaarNull.lean:16 | Affine hyperplanes are Haar-null
+R.15a.3.E.h2y17a | DISFact.CauchyHolder.wt | UVCatEarsHolderDecay.lean:18 | Weight `(1 + |w|)^{−N}`
+R.15a.3.E.h2y17b | DISFact.CauchyHolder.wt_nonneg | UVCatEarsHolderDecay.lean:21 | The weight is nonnegative
+R.15a.3.E.h2y17c | DISFact.CauchyHolder.wt_le_one | UVCatEarsHolderDecay.lean:24 | The weight is at most `1` for `N ≥ 0`
+R.15a.3.E.h2y17d | DISFact.CauchyHolder.integrable_wt | UVCatEarsHolderDecay.lean:28 | The weight is integrable for `N > 1`
+R.15a.3.E.h2y17e | DISFact.CauchyHolder.one_add_mul_wt | UVCatEarsHolderDecay.lean:34 | `(1 + |w|) · wt N w = wt (N − 1) w`
+R.15a.3.E.h2y17f | DISFact.CauchyHolder.HolderDecay | UVCatEarsHolderDecay.lean:39 | Hölder functions with power decay
+R.15a.3.E.h2y17g | DISFact.CauchyHolder.HolderDecay.nonneg | UVCatEarsHolderDecay.lean:50 | `K ≥ 0`
+R.15a.3.E.h2y17h | DISFact.CauchyHolder.HolderDecay.hold' | UVCatEarsHolderDecay.lean:55 | The Hölder bound without the restriction `|w − v| ≤ 1`
+R.15a.3.E.h2y17i | DISFact.CauchyHolder.HolderDecay.hold_unif | UVCatEarsHolderDecay.lean:66 | Unweighted Hölder bound
+R.15a.3.E.h2y17j | DISFact.CauchyHolder.HolderDecay.continuous | UVCatEarsHolderDecay.lean:73 | Continuity
+R.15a.3.E.h2y17k | DISFact.CauchyHolder.HolderDecay.integrable | UVCatEarsHolderDecay.lean:85 | Integrability for `N > 1`
+R.15a.3.E.h2y17l | DISFact.CauchyHolder.HolderDecay.integral_shift_le | UVCatEarsHolderDecay.lean:90 | `L¹` Hölder bound for translates
+R.15a.3.E.h2y17m | DISFact.CauchyHolder.HolderDecay.add | UVCatEarsHolderDecay.lean:106 | Sum
+R.15a.3.E.h2y17n | DISFact.CauchyHolder.HolderDecay.const_mul | UVCatEarsHolderDecay.lean:114 | Constant multiple
+R.15a.3.E.h2y17o | DISFact.CauchyHolder.HolderDecay.mono | UVCatEarsHolderDecay.lean:124 | Weaker decay
+R.15a.3.E.h2y17p | DISFact.CauchyHolder.HolderDecay.id_mul | UVCatEarsHolderDecay.lean:132 | Multiplication by `w` costs one power of decay (`0 < α ≤ 1`)
+R.15a.3.E.h2y17q | DISFact.CauchyHolder.HolderDecay.quad_mul | UVCatEarsHolderDecay.lean:176 | Multiplication by a quadratic polynomial costs two powers of decay
+R.15a.3.E.h2y17r | DISFact.CauchyHolder.HolderDecay.integral_right | UVCatEarsHolderDecay.lean:191 | Partial integration over a second variable with an integrable weight `g` (the...
+R.15a.3.E.h2y17s | DISFact.CauchyHolder.HolderDecay.tendsto_cauchyInt | UVCatEarsHolderDecay.lean:210 | `η → 0⁺` limit of the Cauchy integral with pole at `a` (`N > 1`)
+R.15a.3.E.h2y17t | DISFact.CauchyHolder.HolderDecay.norm_cauchyInt_le | UVCatEarsHolderDecay.lean:218 | Uniform bound of the Cauchy integral, in `η > 0` and in the pole `a`
+R.15a.3.E.h2y17u | DISFact.CauchyHolder.HolderDecay.norm_cauchyInt_sub_le | UVCatEarsHolderDecay.lean:235 | Hölder dependence on the pole , exponent `α/2`, uniform in `η > 0`
 R.15a.3.E.h2y16a | DISFact.LF.sum_residue_eq_coeff | UVCatEarsLonePole.lean:20 | For `deg P ≤ n − 1` the residues sum to the coefficient of `X^{n−1}` (extends...
 R.15a.3.E.h2y16b | DISFact.LF.lfPole_injective | UVCatEarsLonePole.lean:30 | Lines with distinct plus components have distinct poles (`η ≠ 0`)
 R.15a.3.E.h2y16c | DISFact.LF.sum_residue_lone_neg | UVCatEarsLonePole.lean:41 | One line `r` with `x_r < 0`, all others `> 0`
@@ -2081,6 +2102,19 @@ R.15a.3.E.h2j34 | DISFact.CtGraphs.GE.catEarsSelfEnergy_inner | UVCatEarsOrdinar
 R.15a.3.E.h2j35 | DISFact.CtGraphs.GE.catEarsSelfEnergy_half | UVCatEarsOrdinaryN4.lean:305 | A self-energy entry with a chained third leg (B67, h2j step 2b)
 R.15a.3.E.h2j36 | DISFact.CtGraphs.GE.catEarsSelfEnergy_classify | UVCatEarsOrdinaryN4.lean:356 | Self-energy entries on the gluon line are N4 (B67, h2j step 2b)
 R.15a.3.E.h2j37 | DISFact.CtGraphs.GE.catEars_ordinary_classify | UVCatEarsOrdinaryN4.lean:411 | Ordinary classification at `k = 2` (B67, h2j)
+R.15a.3.E.h2y18a | DISFact.CauchyHolder.polePart | UVCatEarsPolePart.lean:17 | One-pole integral `∫ S(w)/(w − a + iη) dw`
+R.15a.3.E.h2y18b | DISFact.CauchyHolder.polePart_eq | UVCatEarsPolePart.lean:20 | Translation to [R.15a.3.E.h2y15a]
+R.15a.3.E.h2y18c | DISFact.CauchyHolder.shift_ne_zero | UVCatEarsPolePart.lean:26 | The shifted kernel does not vanish for `η ≠ 0`
+R.15a.3.E.h2y18d | DISFact.CauchyHolder.integrable_pole | UVCatEarsPolePart.lean:31 | Integrability of the one-pole integrand
+R.15a.3.E.h2y18e | DISFact.CauchyHolder.HolderDecay.pow_mul | UVCatEarsPolePart.lean:38 | Moment functions `w^i S(w)`, `i ≤ 2`, are Hölder with decay `N − 2`
+R.15a.3.E.h2y18f | DISFact.CauchyHolder.quadPole | UVCatEarsPolePart.lean:60 | Quadratic numerator over one pole
+R.15a.3.E.h2y18g | DISFact.CauchyHolder.quadPole_eq | UVCatEarsPolePart.lean:68 | Linear in the coefficients
+R.15a.3.E.h2y18h | DISFact.CauchyHolder.quadLim | UVCatEarsPolePart.lean:81 | Limit value of the one-pole integral
+R.15a.3.E.h2y18i | DISFact.CauchyHolder.tendsto_quadPole | UVCatEarsPolePart.lean:86 | `η → 0⁺` with one pole
+R.15a.3.E.h2y18j | DISFact.CauchyHolder.poleConst | UVCatEarsPolePart.lean:103 | Constant of the estimates h2y18k
+R.15a.3.E.h2y18k | DISFact.CauchyHolder.norm_quadPole_sub_le | UVCatEarsPolePart.lean:109 | Dependence on the pole and on the coefficients, uniform in `η > 0`
+R.15a.3.E.h2y18l | DISFact.CauchyHolder.integral_two_poles | UVCatEarsPolePart.lean:151 | Two poles `a ≠ b` (partial fractions, `r = 0` in B103)
+R.15a.3.E.h2y18m | DISFact.CauchyHolder.tendsto_two_poles | UVCatEarsPolePart.lean:180 | `η → 0⁺` with two poles on the same side, `a ≠ b`
 R.15a.3.E.h2o1 | DISFact.GE.lfMom_eq_sum | UVCatEarsRelabel.lean:26 | The light-front line momentum is affine in the loop variables (any number of...
 R.15a.3.E.h2o2 | DISFact.GE.integral_eq_of_lfMom_eq_equiv | UVCatEarsRelabel.lean:37 | Change of loop variables matching cut momenta (multi-loop form of [R.15a.3.p2...
 R.15a.3.E.h2o3 | DISFact.GE.matMap | UVCatEarsRelabel.lean:53 | Matrix map on a product of copies of a vector space

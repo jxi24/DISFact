@@ -18,9 +18,7 @@ noncomputable def cauchyInt (f : ℝ → ℂ) (η : ℝ) : ℂ := ∫ w : ℝ, (
 
 /-- **[R.15a.3.E.h2y15b]** `w + iη ≠ 0` for `η ≠ 0`. -/
 theorem kernel_ne_zero {η : ℝ} (hη : η ≠ 0) (w : ℝ) : (w : ℂ) + η * I ≠ 0 := fun h => by
-  have := congrArg Complex.im h
-  simp at this
-  exact hη this
+  exact hη (by simpa using congrArg Complex.im h)
 
 /-- **[R.15a.3.E.h2y15c]** `‖(w + iη)⁻¹‖ ≤ |w|⁻¹` (also at `w = 0`, `η = 0`), for `w ≠ 0`. -/
 theorem norm_kernel_le {w : ℝ} (hw : w ≠ 0) (η : ℝ) : ‖((w : ℂ) + η * I)⁻¹‖ ≤ |w|⁻¹ := by

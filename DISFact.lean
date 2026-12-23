@@ -250,6 +250,8 @@ import DISFact.Assembly.UVCatEarsSplitR2Unif
 import DISFact.Assembly.UVCatEarsTreeBridge
 import DISFact.Assembly.UVCatEarsSigmaContRpow
 import DISFact.Assembly.UVCatEarsCauchyHolder
+import DISFact.Assembly.UVCatEarsHolderDecay
+import DISFact.Assembly.UVCatEarsPolePart
 import DISFact.Assembly.UVCatEarsLonePole
 import DISFact.Assembly.UVCatEarsTreeSum
 import DISFact.Assembly.UVCatEarsTreeSwap
