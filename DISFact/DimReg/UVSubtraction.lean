@@ -38,21 +38,36 @@ noncomputable def uvCompensator (F : ℂ → ℝ → ℂ) : ℂ := deriv (fun ε
 
 /-- **[G.35s.d8] The option (iii′) subtraction term** of one UV subgraph at fixed `l⁺`, `r = 0`
 (decision of the project lead, 2026-12-04):
-`s(ε, t) = F₀(ε) + A(ε)/(t + μ²) − π C · b(t)`, with `C` independent of `ε`. The factor `π` is the
-angular factor of the pole term (B38 fallback, project lead 2026-12-07; old: `− C · b(t)`).
-The 4-dimensional `termEval` subtracts it at `ε = 0` (in the ray form [G.35s.d9]). `termEvalD` does not use it: it
-gives the bare dim-reg value (B21 (b); decision of the project lead, 2026-12-04, on #24), and the
-dim-reg value `DR[s]` of this term at `ε` is a separate quantity, used by R.15's scheme lemma.
-By [G.35s.5], [G.35s.6] and [G.35s.7], its dim-reg value is the MS-bar counterterm up to `O(ε)`,
-when `ε ↦ A(ε)` is differentiable at `0`. Valid for the real-target integrand (`K⁺ > 0`); see
+`s(ε, t) = F₀(ε) + (A(0) + ε C)/(t + μ²) − π C · b(t)`, with `C = ∂_ε A|₀` independent of `ε`. Old
+→ new (project lead, 2026-12-23, B105): the asymptote's coefficient was the full `A(ε)`; it is now
+its first-order part `A(0) + ε C`. Reason (B103): the `ε²` rest `A(ε) − A(0) − ε C` depends on the
+outer momenta as `k_T²/(k⁻p⁻)` and is not integrable over them, so at order two the dim-reg value
+was junk `0` and the poles did not cancel. Now the dim-reg value is (scheme factor)`/ε · A(0)`
+exactly ([R.15a.3.h9]), a pole with `ε`-independent coefficient, as MS-bar requires (Collins,
+*Foundations of Perturbative QCD* (2011), §3.2.6, pp. 43–44; §9.5.1, eq. (9.26), p. 294: the
+`ε`-dependent asymptote plus a correction exact in `ε`). The value at `ε = 0` is unchanged
+([G.35s.9]). The factor `π` is the angular factor of the pole term (B38 fallback, project lead
+2026-12-07; old: `− C · b(t)`). The 4-dimensional `termEval` subtracts it at `ε = 0` (in the ray
+form [G.35s.d9]). `termEvalD` does not use it: it gives the bare dim-reg value (B21 (b); decision
+of the project lead, 2026-12-04, on #24), and the dim-reg value `DR[s]` of this term at `ε` is a
+separate quantity, used by R.15's scheme lemma. By [G.35s.5], [G.35s.6] and [G.35s.7], its dim-reg
+value is the MS-bar counterterm up to `O(ε)`. Valid for the real-target integrand (`K⁺ > 0`); see
 `NOTES/report-agent-M-phaseT-vertex.md` §5 for exact `K⁺ = 0` kinematics. For `r = 0` integrands
 that depend on `t` only; the 4-dimensional `termEval` with `k_T ≠ 0` uses the ray version
 [G.35s.d9].
 
 **All-orders:** one subtraction per subgraph at `r = 0`; forests needed beyond one loop (#49). -/
 noncomputable def uvSubtraction (F : ℂ → ℝ → ℂ) (μ : ℝ) (ε : ℂ) (t : ℝ) : ℂ :=
-  uvLead (F ε) + uvLogCoeff (F ε) / ((t : ℂ) + (μ : ℂ) ^ 2) -
+  uvLead (F ε) + (uvLogCoeff (F 0) + ε * uvCompensator F) / ((t : ℂ) + (μ : ℂ) ^ 2) -
     (Real.pi : ℂ) * uvCompensator F * uvBump μ t
+
+/-- **[G.35s.9]** At `ε = 0` the subtraction [G.35s.d8] is the 4-dimensional asymptote with the
+compensator, `F₀(0) + A(0)/(t + μ²) − π C · b(t)`: the change of 2026-12-23 (`A(ε)` → `A(0) + ε C`)
+does not alter it. -/
+theorem uvSubtraction_zero (F : ℂ → ℝ → ℂ) (μ t : ℝ) :
+    uvSubtraction F μ 0 t = uvLead (F 0) + uvLogCoeff (F 0) / ((t : ℂ) + (μ : ℂ) ^ 2) -
+      (Real.pi : ℂ) * uvCompensator F * uvBump μ t := by
+  simp [uvSubtraction]
 
 /-- **[G.35s.6] The bump has dim-reg value `→ 1`** (obligation 1 of the lead's review of #22): with
 `radialDimReg` in `s` transverse dimensions, `(M²/π) ∫ dˢk (k² + M²)^{−2} → 1` as `s → 2`. -/
@@ -125,10 +140,12 @@ noncomputable def rayLog (F : EuclideanSpace ℝ (Fin 2) → ℂ) (w : Euclidean
 `Fbar ε t` (the input of [G.35s.d8]):
 `s(v) = F₀(v̂) + F₋₁(v̂)/|v| + A(v̂)/(|v|² + μ²) − π C · b(|v|²)`, `C = uvCompensator Fbar`
 (factor `π`: B38 fallback, project lead 2026-12-07; old: `− C · b(|v|²)`).
-Then `F − s = o(|v|⁻²)` along every ray, with no leftover angular `|v|⁻²` term; the extra terms
-are bounded or `O(|v|⁻¹)` near `v = 0`, hence locally integrable in 2 dimensions, and in dim reg
-the `F₀`, `F₋₁` terms are scaleless while the `A` term sees only the angular average, so the
-dim-reg value is the one of [G.35s.d8] (at `v = 0` the junk value is irrelevant: a null set). -/
+Then `F − s = o(|v|⁻²)` along every ray, with no leftover angular `|v|⁻²` term; the extra terms are
+bounded or `O(|v|⁻¹)` near `v = 0`, hence locally integrable in 2 dimensions, and in dim reg the
+`F₀`, `F₋₁` terms are scaleless while the `A` term sees only the angular average, so the dim-reg
+value is the one of [G.35s.d8], whose coefficient at `ε` is the first-order part `A(0) + ε C` of
+the averaged family (2026-12-23, B105; at `ε = 0`, here, nothing changes) (at `v = 0` the junk
+value is irrelevant: a null set). -/
 noncomputable def uvSubtractionRay (F : EuclideanSpace ℝ (Fin 2) → ℂ) (Fbar : ℂ → ℝ → ℂ)
     (μ : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : ℂ :=
   rayLead F (‖v‖⁻¹ • v) + rayLin F (‖v‖⁻¹ • v) / (‖v‖ : ℂ) +
