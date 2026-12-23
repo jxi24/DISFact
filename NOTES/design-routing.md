@@ -42,7 +42,7 @@ Kept graphs (Q-TLEG), 200 random labellings (vertices and half-edges) of each.
   quark with both ends in the hard part in all labellings. The other 10 have the same hard line with the old and the new routing:
   - 4 in scope and 2 out of scope with support 0 (a connected piece of the cut graph without a target leg);
   - 2 gluon-channel terms, value 0 by scope: hard or collinear quark (known, B94 item 4: "(A) does not repair");
-  - **2 in scope, not zero by these tests:** three cut quark lines and a target gluon on each side, `A = {T}`: see `NOTES/blockers/B105.md`.
+  - **2 in scope, not zero by these tests:** three cut quark lines and a target gluon on each side, `A = {T}`: see `NOTES/blockers/B107.md`.
 - **Hard loop.** For the struck, vertex and rung graphs the chords are one target leg and the gluon in 400 of 400 labellings each.
 - **PDF graphs:** routing unchanged; part 1 of `b102_limit_and_loops.py` rerun: 120 of 120 for each graph.
 - **Explicit graphs in Lean**: the routing of every graph literal that could be read from the sources of main and #167 (30) is unchanged. Not read: `orderOneWilsonGraph` (PDF,
@@ -68,4 +68,4 @@ quark line and joins two such vertices is a chord, for every labelling.
 
 ## 6. Open
 - A Lean lemma (from [GE.7b9]) that `hardCut` is the struck quark line for the kept k = 2 region terms.
-- B105.
+- B107.

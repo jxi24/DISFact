@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""B105: region term T_{T} of the graph with one target gluon per side and three cut quark lines.
-Run: python3 -B scripts/b105_check.py [labellings].  Paper-side check on the transliteration b99_lean_rules.py; no Lean is run.
+"""B107: region term T_{T} of the graph with one target gluon per side and three cut quark lines.
+Run: python3 -B scripts/b107_check.py [labellings].  Paper-side check on the transliteration b99_lean_rules.py; no Lean is run.
 Quark flow T -> cur2(R) -b-> qqg1(L) -c-> qqg2(R) -a-> cur1(L) -> T, gluons T-qqg1, T-qqg2; a, b, c are all cut.  Loops 3, cut lines 3, so
 no free minus component: the 4-d value ([GE.E15m5-6], mode "minus") and the dim-reg tree value ([GE.E14a], [GE.E14m], mode "plus") are pointwise.
 1. T_{T} pointwise in random labellings, by hard cut line; substituted cut momenta after hardMap.
