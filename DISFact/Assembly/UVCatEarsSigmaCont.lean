@@ -11,6 +11,8 @@ abstract rungs of the N1 ladder (B67):
 * [R.15a.3.E.h2y5]–[R.15a.3.E.h2y7] limits (`η → 0⁺`, `uvLead`, `uvLogCoeff`) pass through `𝒞_ε`
   under a domination `‖G(σ) − G(0)‖ ≤ Cσ` (N1b);
 * [R.15a.3.E.h2y8] S5 at N1 reduced to N1c (polynomial `σ`-dependence of the log coefficient) and N1e.
+* [R.15a.3.E.h2y8b] the same with `ε`-dependent polynomial coefficients (`d`-dimensional numerators);
+* [R.15a.3.E.h2y11] `uvLogCoeff ∘ lim_η ∘ 𝒞_ε` assembled from h2y10 (per `tt`) and h2y5 (in `tt`).
 -/
 
 namespace DISFact
@@ -288,6 +290,108 @@ theorem uvSubValueD_coupling_sub_poleFactor_of_poly {th : QCDTheory} {Γ : CutGr
   filter_upwards [hA] with z hz ε hε
   rw [hz ε hε]
   exact sigmaCont_poly_eq_sum_sepFactor (fun j => a j z) ((Complex.re_le_norm ε).trans_lt hε)
+
+/-- **[R.15a.3.E.h2y11a]** Integrability of the `𝒞_ε` integrand from the domination
+`‖G σ − G 0‖ ≤ C σ` on `(0, 1]` (`Re ε < 1`; bound `C σ^{−Re ε}`). -/
+theorem intervalIntegrable_of_bound (G : ℝ → ℂ) {ε : ℂ} (hε : ε.re < 1) (C : ℝ)
+    (hmeas : MeasureTheory.AEStronglyMeasurable (fun σ : ℝ => (σ : ℂ) ^ (-1 - ε) * (G σ - G 0))
+      (MeasureTheory.volume.restrict (Set.uIoc 0 1)))
+    (hbd : ∀ σ ∈ Set.Ioc (0 : ℝ) 1, ‖G σ - G 0‖ ≤ C * σ) :
+    IntervalIntegrable (fun σ : ℝ => (σ : ℂ) ^ (-1 - ε) * (G σ - G 0)) MeasureTheory.volume 0 1 := by
+  have hre : -1 < -ε.re := by linarith
+  rw [intervalIntegrable_iff]
+  have hg : MeasureTheory.IntegrableOn (fun σ : ℝ => C * σ ^ (-ε.re)) (Set.uIoc 0 1) :=
+    (intervalIntegrable_iff.mp ((intervalIntegral.intervalIntegrable_rpow' hre).const_mul C))
+  refine MeasureTheory.Integrable.mono' hg hmeas ?_
+  refine (MeasureTheory.ae_restrict_iff' measurableSet_uIoc).mpr
+    (Filter.Eventually.of_forall fun σ hσ => ?_)
+  rw [Set.uIoc_of_le zero_le_one] at hσ
+  have hpos : 0 < σ := hσ.1
+  rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hpos]
+  have hpow : σ ^ (-1 - ε).re = σ ^ (-ε.re) / σ := by
+    rw [← Real.rpow_sub_one hpos.ne']
+    congr 1
+    simp only [Complex.sub_re, Complex.neg_re, Complex.one_re]
+    ring
+  rw [hpow]
+  calc σ ^ (-ε.re) / σ * ‖G σ - G 0‖ ≤ σ ^ (-ε.re) / σ * (C * σ) :=
+        mul_le_mul_of_nonneg_left (hbd σ hσ) (div_nonneg (Real.rpow_nonneg hpos.le _) hpos.le)
+    _ = C * σ ^ (-ε.re) := by field_simp
+
+/-- **[R.15a.3.E.h2y11] N1b assembled (`uvLogCoeff ∘ lim_η ∘ 𝒞_ε`):** if, for large `tt`, [GE.E30a]
+is `𝒞_ε[Ḡ_tt]` (from [R.15a.3.E.h2y10] per `tt`), `Ḡ_tt → G₀` and `tt (Ḡ_tt − G₀) → A` with the
+dominations of [R.15a.3.E.h2y5] (uniform in `σ`, eventually in `tt`), then
+`uvLogCoeff ([GE.E30a]) = 𝒞_ε[A]`. -/
+theorem uvLogCoeff_uvBarInput_eq_sigmaCont {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ)
+    (u : Fin Γ.g.loops) (ℓ : LoopMomenta Γ) {ε : ℂ} (hε : ε.re < 1) (Gbar : ℝ → ℝ → ℂ)
+    (G₀ A : ℝ → ℂ) (C : ℝ)
+    (hη : ∀ᶠ tt in atTop, GE.uvBarInput t u ℓ ε tt = sigmaCont (Gbar tt) ε)
+    (hmeas : ∀ᶠ tt in atTop, MeasureTheory.AEStronglyMeasurable
+      (fun σ : ℝ => (σ : ℂ) ^ (-1 - ε) * (Gbar tt σ - Gbar tt 0))
+      (MeasureTheory.volume.restrict (Set.uIoc 0 1)))
+    (hbd : ∀ᶠ tt in atTop, ∀ σ ∈ Set.Ioc (0 : ℝ) 1, ‖Gbar tt σ - Gbar tt 0‖ ≤ C * σ)
+    (hlim : ∀ σ ∈ Set.Ioc (0 : ℝ) 1,
+      Tendsto (fun tt => Gbar tt σ - Gbar tt 0) atTop (𝓝 (G₀ σ - G₀ 0)))
+    (h0 : Tendsto (fun tt => Gbar tt 0) atTop (𝓝 (G₀ 0)))
+    (hint₀ : IntervalIntegrable (fun σ : ℝ => (σ : ℂ) ^ (-1 - ε) * (G₀ σ - G₀ 0))
+      MeasureTheory.volume 0 1)
+    (hmeas' : ∀ᶠ tt : ℝ in atTop, MeasureTheory.AEStronglyMeasurable
+      (fun σ : ℝ => (σ : ℂ) ^ (-1 - ε) *
+        ((tt : ℂ) * (Gbar tt σ - G₀ σ) - (tt : ℂ) * (Gbar tt 0 - G₀ 0)))
+      (MeasureTheory.volume.restrict (Set.uIoc 0 1)))
+    (hbd' : ∀ᶠ tt : ℝ in atTop, ∀ σ ∈ Set.Ioc (0 : ℝ) 1,
+      ‖(tt : ℂ) * (Gbar tt σ - G₀ σ) - (tt : ℂ) * (Gbar tt 0 - G₀ 0)‖ ≤ C * σ)
+    (hlim' : ∀ σ ∈ Set.Ioc (0 : ℝ) 1, Tendsto
+      (fun tt : ℝ => (tt : ℂ) * (Gbar tt σ - G₀ σ) - (tt : ℂ) * (Gbar tt 0 - G₀ 0)) atTop
+      (𝓝 (A σ - A 0)))
+    (h0' : Tendsto (fun tt : ℝ => (tt : ℂ) * (Gbar tt 0 - G₀ 0)) atTop (𝓝 (A 0))) :
+    uvLogCoeff (GE.uvBarInput t u ℓ ε) = sigmaCont A ε := by
+  have hL1 : Tendsto (fun tt => sigmaCont (Gbar tt) ε) atTop (𝓝 (sigmaCont G₀ ε)) :=
+    tendsto_sigmaCont Gbar G₀ hε C hmeas hbd hlim h0
+  have hF : Tendsto (GE.uvBarInput t u ℓ ε) atTop (𝓝 (sigmaCont G₀ ε)) :=
+    hL1.congr' (hη.mono fun _ h => h.symm)
+  have hL : uvLead (GE.uvBarInput t u ℓ ε) = sigmaCont G₀ ε := hF.limUnder_eq
+  have hL2 : Tendsto (fun tt : ℝ => sigmaCont (fun σ => (tt : ℂ) * (Gbar tt σ - G₀ σ)) ε) atTop
+      (𝓝 (sigmaCont A ε)) :=
+    tendsto_sigmaCont (fun (tt : ℝ) σ => (tt : ℂ) * (Gbar tt σ - G₀ σ)) A hε C hmeas' hbd' hlim' h0'
+  unfold uvLogCoeff
+  rw [hL]
+  refine (hL2.congr' ?_).limUnder_eq
+  filter_upwards [hη, hmeas, hbd] with tt h1 h2 h3
+  rw [h1]
+  exact (mul_sub_sigmaCont _ _ _ _ (intervalIntegrable_of_bound _ hε C h2 h3) hint₀).symm
+
+/-- **[R.15a.3.E.h2y8b] S5 interface at N1 with `ε`-dependent coefficients** (the `d = 4 − 2ε`
+numerators make the `σ`-polynomial's coefficients polynomials in `ε`): as [R.15a.3.E.h2y8], with
+`uvLogCoeff ([GE.E30a]) = 𝒞_ε[Σ_{j≤n} (Σ_{k≤m} ε^k a_{jk}(z)) σ^j]`; separable factors
+`sepFactor j ε · ε^k`, reindexed by `finProdFinEquiv`. -/
+theorem uvSubValueD_coupling_sub_poleFactor_of_poly_eps {th : QCDTheory} {Γ : CutGraph th.nf}
+    (t : GE.Term Γ) (u : Fin Γ.g.loops) (hμ : 0 < t.kin.μ) {n m : ℕ}
+    (a : Fin (n + 1) → Fin (m + 1) → ({k // k ≠ u} → LF.Momentum) × ℝ → ℂ)
+    (ha : ∀ j k, MeasureTheory.Integrable (a j k)
+      ((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
+    (hA : ∀ᵐ z ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod
+      MeasureTheory.volume), ∀ ε : ℂ, ‖ε‖ < 1 →
+        uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) ε) =
+          sigmaCont (fun σ => ∑ j, (∑ k : Fin (m + 1), ε ^ k.val * a j k z) * (σ : ℂ) ^ (j : ℕ)) ε) :
+    Tendsto (fun ε => FR.couplingSqFactor t.kin.μ ε * uvSubValueD radialDimReg t u ε -
+        CatEarsResidue.poleFactor ε / ε *
+          ∫ z, uvLogCoeff (GE.uvBarInput t u (GE.withHard u z.1 z.2 0) 0)
+            ∂((GE.pinMeasure fun k : {k // k ≠ u} => GE.pinPlus t k.1).prod MeasureTheory.volume))
+      (𝓝[≠] 0) (𝓝 0) := by
+  let e := (finProdFinEquiv (m := n + 1) (n := m + 1)).symm
+  refine CatEarsResidue.uvSubValueD_coupling_sub_poleFactor t u hμ
+    (fun i ε => sepFactor ((e i).1 : ℕ) ε * ε ^ ((e i).2 : ℕ)) (fun i => a (e i).1 (e i).2)
+    (fun i => (differentiableAt_sepFactor _).mul (differentiableAt_pow _))
+    (fun i => ha _ _) one_pos ?_
+  filter_upwards [hA] with z hz ε hε
+  rw [hz ε hε,
+    sigmaCont_poly_eq_sum_sepFactor (fun j => ∑ k : Fin (m + 1), ε ^ k.val * a j k z)
+      ((Complex.re_le_norm ε).trans_lt hε)]
+  rw [← e.symm.sum_comp, Fintype.sum_prod_type]
+  simp only [Equiv.apply_symm_apply, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+  ring
 
 end CatEarsSigmaCont
 
