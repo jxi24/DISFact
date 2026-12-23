@@ -118,7 +118,9 @@ theorem hardShape_one_spec {Γ : CutGraph nf} {R : MomentumRouting Γ} {j : Fin 
       rcases Option.or_eq_some_iff.1 hj' with hf | ⟨-, hf⟩
       · have hf := List.find?_some hf
         simp only [Bool.and_eq_true, bne_iff_ne, ne_eq] at hf
-        obtain ⟨h, -, hh⟩ := List.any_eq_true.1 hf.2
+        have ht := hf.2
+        unfold tgtCarriesLoop at ht
+        obtain ⟨h, -, hh⟩ := List.any_eq_true.1 ht
         simp only [Bool.and_eq_true, beq_iff_eq] at hh
         obtain ⟨i, -, hi⟩ := List.any_eq_true.1 hh.2
         refine ⟨hf.1.1, .inr ⟨h, hh.1, fun h0 => ?_⟩⟩

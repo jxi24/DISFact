@@ -4162,6 +4162,12 @@ inductive HardShape (n : ℕ)
 def targetRows {Γ : CutGraph nf} (R : MomentumRouting Γ) : Matrix (Fin Γ.g.nH) (Fin Γ.g.loops) ℚ :=
   fun h k => if Γ.g.kind (Γ.g.vtx h) = .target then (R.loopCoeff h k : ℚ) else 0
 
+/-- **[GE.E27g1]** Some target leg carries a loop momentum, i.e. the graph has a blob variable
+(false for the target tadpole). -/
+def tgtCarriesLoop {Γ : CutGraph nf} (R : MomentumRouting Γ) : Bool :=
+  (List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target &&
+    (List.finRange Γ.g.loops).any fun i => R.loopCoeff h i != 0
+
 /-- **[GE.E27g] The shape of a routing** [GE.E27e]: one hard direction when there is exactly one
 candidate [GE.E27d], integrated along the eikonal-cut loop [GE.E8c] of a PDF graph if the direction
 has a nonzero entry there, else along its first loop with a nonzero entry; a tree when there is
@@ -4178,8 +4184,7 @@ noncomputable def hardShape {Γ : CutGraph nf} (R : MomentumRouting Γ) : HardSh
   match hardDirs R with
   | [c] =>
     match ((List.finRange Γ.g.loops).find? (fun k => c k != 0 && eikCoord R k &&
-        (List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target &&
-          (List.finRange Γ.g.loops).any fun i => R.loopCoeff h i != 0)).or
+        tgtCarriesLoop R)).or
         ((List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k)) with
     | some j => .one j c
     | none => .other
@@ -4195,8 +4200,7 @@ theorem hardShape_of_hardDirs {Γ : CutGraph nf} (R : MomentumRouting Γ) (c : F
     (hj : (List.finRange Γ.g.loops).find? (fun k => c k != 0 && !eikCoord R k) = some j) :
     hardShape R = .one j c := by
   have hn : (List.finRange Γ.g.loops).find? (fun k => c k != 0 && eikCoord R k &&
-      (List.finRange Γ.g.nH).any fun h => Γ.g.kind (Γ.g.vtx h) == .target &&
-        (List.finRange Γ.g.loops).any fun i => R.loopCoeff h i != 0) = none := by
+      tgtCarriesLoop R) = none := by
     rw [List.find?_eq_none]
     intro k _ hk
     simp only [Bool.and_eq_true, bne_iff_ne] at hk

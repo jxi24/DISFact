@@ -47,13 +47,23 @@ theorem hardShape_unrelabel (R : MomentumRouting (Γ.relabel σV σH)) :
     apply List.find?_congr
     intro j _
     rw [eikCoord_unrelabel]
+  have hp (c : Fin Γ.g.loops → ℤ) :
+      ((List.finRange Γ.g.loops).find? fun j => c j != 0 && eikCoord R j && tgtCarriesLoop R) =
+        ((List.finRange Γ.g.loops).find? fun j =>
+          c j != 0 && eikCoord R.unrelabel j && tgtCarriesLoop R.unrelabel) := by
+    apply List.find?_congr
+    intro j _
+    rw [eikCoord_unrelabel, tgtCarriesLoop_unrelabel]
   unfold hardShape
   rw [hardDirs_unrelabel, hr]
   rcases hardDirs R.unrelabel with _ | ⟨c, _ | _⟩
   · rfl
   · dsimp only
-    erw [hf c]
-    cases (List.finRange Γ.g.loops).find? (fun j => c j != 0 && !eikCoord R.unrelabel j) <;> rfl
+    erw [hp c, hf c]
+    all_goals
+      cases (List.finRange Γ.g.loops).find? (fun j =>
+        c j != 0 && eikCoord R.unrelabel j && tgtCarriesLoop R.unrelabel) <;>
+      cases (List.finRange Γ.g.loops).find? (fun j => c j != 0 && !eikCoord R.unrelabel j) <;> rfl
   · rfl
 
 /-- **[R.15a.3.p2i.h5]** Relabelling preserves the coupling factor of the bare dim-reg value. -/
