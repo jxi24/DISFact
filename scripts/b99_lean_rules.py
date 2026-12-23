@@ -18,6 +18,7 @@ def dot(a, b): return a[0] * b[1] + a[1] * b[0] - a[2] * b[2] - a[3] * b[3]
 I4 = np.eye(4).astype(complex)
 
 class G:                                                       # CutGraph: g and side
+    quark_first = False                                        # True: the routing of B94 item 4 (A), b94_routing_check.py
     def __init__(s, kinds, hes, pairs, side, A):
         """kinds[v] in 'T','ph','g'; hes[h] = (vertex, field) with field 'q' (outgoing quark), 'Q', 'g'."""
         s.kinds, s.hes, s.side, s.A = kinds, hes, side, A
@@ -51,7 +52,8 @@ class G:                                                       # CutGraph: g and
         return c
     def build(s):
         root = {min(v for v in range(s.nV) if s.kinds[v] == 'ph'): None}                            # GE:144 isRoot
-        up = s.bfs(lambda h: True, s.bfs(lambda h: not s.atT(h), root))                             # GE:177-191 bfsSeed, bfs
+        seed = s.bfs(lambda h: not s.atT(h) and s.field[h] in 'qQ', root) if s.quark_first else root  # B94 item 4 (A)
+        up = s.bfs(lambda h: True, s.bfs(lambda h: not s.atT(h), seed))                             # GE:177-191 bfsSeed, bfs
         tree = {h for h in up.values() if h is not None}
         s.chords = [h for h in range(s.nH) if h < s.pair[h] and h not in tree and s.pair[h] not in tree]   # GE:233
         assert len(s.chords) == s.loops

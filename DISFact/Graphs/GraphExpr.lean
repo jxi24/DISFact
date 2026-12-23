@@ -179,14 +179,30 @@ theorem cutWilson_pair (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) :
 def hasCutWilson : Bool :=
   (List.finRange Γ.g.nH).any (cutWilson Γ)
 
+/-- **[GE.7a8]** A quark or antiquark half-edge (both ends of a quark line are, [G.6] `dual`). -/
+def isQuark (h : Fin Γ.g.nH) : Bool :=
+  match Γ.g.field h with
+  | .quark _ | .antiquark _ => true
+  | _ => false
+
+/-- **[GE.7b7] Quark lines first:** the search from the root through the quark lines with no end at the
+target (B94 item 4 (A)). It is the start of the passes [GE.7b6] for a graph without a cut Wilson line. -/
+def quarkSeed : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
+  bfsFrom Γ (fun h => !atTarget Γ h && isQuark Γ h) (rootInit Γ) Γ.g.nV
+
 /-- **[GE.7b6]** Initial spanning-tree passes. For a PDF cut Wilson line, both passes
-omit that line. The first pass prefers lines away from the target. -/
+omit that line. The first pass prefers lines away from the target. Without a cut Wilson line (every
+DIS graph), quark lines away from the target come before the other lines away from the target, so that
+a gluon between two quark-line vertices is a chord and the on-shell hard condition [GE.E14n] falls on
+the struck quark in every labelling (`NOTES/design-routing.md`).
+Old → new (B94 item 4 (A), project lead 2026-12-22), second branch only: the pass over the lines away
+from the target starts from `rootInit` → from `quarkSeed` [GE.7b7]. -/
 def bfsSeed : Fin Γ.g.nV → Option (Option (Fin Γ.g.nH)) :=
   if hasCutWilson Γ then
     bfsFrom Γ (fun h => !cutWilson Γ h)
       (bfsFrom Γ (fun h => !atTarget Γ h && !cutWilson Γ h) (rootInit Γ) Γ.g.nV) Γ.g.nV
   else
-    bfsFrom Γ (fun h => !atTarget Γ h) (rootInit Γ) Γ.g.nV
+    bfsFrom Γ (fun h => !atTarget Γ h) (quarkSeed Γ) Γ.g.nV
 
 /-- **[GE.7b''] The spanning-tree search.** First prefer lines away from the target.
 For PDF graphs, search without the cut Wilson line before admitting it (B35/B39).
@@ -968,8 +984,9 @@ theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot 
     IsTree Γ (up Γ) r := by
   have h1 : BfsInv Γ (bfsSeed Γ) := by
     unfold bfsSeed
-    split <;> repeat' apply bfsFrom_inv
-    all_goals exact rootInit_inv
+    split
+    · exact bfsFrom_inv _ _ (bfsFrom_inv _ _ rootInit_inv _) _
+    · exact bfsFrom_inv _ _ (bfsFrom_inv _ _ rootInit_inv _) _
   have hr1 : bfsSeed Γ r ≠ none := by
     have hroot : rootInit Γ r ≠ none := by simp [rootInit, (hr r).mpr rfl]
     unfold bfsSeed
@@ -977,7 +994,10 @@ theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot 
     · rw [bfsFrom_mono _ _ _ r (by rw [bfsFrom_mono _ _ _ r hroot]; exact hroot),
         bfsFrom_mono _ _ _ r hroot]
       exact hroot
-    · rwa [bfsFrom_mono _ _ _ r hroot]
+    · have hq : quarkSeed Γ r ≠ none := by
+        unfold quarkSeed
+        rwa [bfsFrom_mono _ _ _ r hroot]
+      rwa [bfsFrom_mono _ _ _ r hq]
   exact isTree_of_inv _ (bfsFrom_inv _ _ h1 Γ.g.nV)
     (bfsFrom_all _ (fun _ => rfl) hwf.connected _ r hr1) r hr
 

@@ -69,7 +69,7 @@ theorem up_pdfTree : Canon.up (pdfTree a) = ![none, some 2, some 4] := by
   funext v
   fin_cases v <;>
   simp (config := {decide := true}) [Canon.up, Canon.bfs, Canon.bfsFrom, Canon.bfsStep,
-    Canon.rootInit, Canon.isRoot, Canon.atTarget, Canon.bfsSeed, Canon.hasCutWilson,
+    Canon.rootInit, Canon.isRoot, Canon.atTarget, Canon.bfsSeed, Canon.quarkSeed, Canon.isQuark, Canon.hasCutWilson,
     Canon.cutWilson, Canon.isCut, List.finRange_succ, Function.update] <;>
   cases a <;> rfl
 /-- **[GE.E33w.h2] The chord of the tree graph** [GE.7e] is the cut Wilson line `3`–`5`. -/
