@@ -286,6 +286,9 @@ import DISFact.Assembly.UVCatEarsN1Eta
 import DISFact.Assembly.UVCatEarsN1EtaPoint
 import DISFact.Assembly.UVCatEarsN1EtaBlob
 import DISFact.Assembly.UVCatEarsN1EtaFrame
+import DISFact.Assembly.UVCatEarsN1EtaChain
+import DISFact.Assembly.UVCatEarsN1EtaForm
+import DISFact.Assembly.UVCatEarsN1EtaLabel
 import DISFact.Assembly.UVCatEarsTreeSum
 import DISFact.Assembly.UVCatEarsTreeSwap
 import DISFact.Assembly.UVCatEarsTreeTransport

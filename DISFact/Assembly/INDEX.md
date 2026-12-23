@@ -2380,6 +2380,33 @@ R.15a.3.E.h2y19j | DISFact.LF.shell_energy_bounds | UVCatEarsN1Eta.lean:571 | Tr
 R.15a.3.E.h2y21a | DISFact.CtGraphs.measurePreserving_prodComm4 | UVCatEarsN1EtaBlob.lean:18 | Exchange of the middle factors of `(A × C) × (B × D)`
 R.15a.3.E.h2y21a | DISFact.CtGraphs.ae_integrable_slice | UVCatEarsN1EtaBlob.lean:33 | Fubini slice
 R.15a.3.E.h2y21 | DISFact.CtGraphs.ae_integrable_amp_plus | UVCatEarsN1EtaBlob.lean:44 | The blob is integrable in the plus components at almost every `(k⁻, k_T, k'⁻,...
+R.15a.3.E.h2y23a | DISFact.GE.uncrossSplitEps_vertex_isSome | UVCatEarsN1EtaChain.lean:21 | The `r = 2` pipeline succeeds on the four-term vertex line
+R.15a.3.E.h2y23b | DISFact.GE.flatMatD_vertex_four | UVCatEarsN1EtaChain.lean:33 | [GE.E24g] at `d = 4`, scheme `r = 2`, of the vertex line `γ^μ (a̸ + l̸_T) b̸...
+R.15a.3.E.h2y23c | DISFact.GE.flatMatD_append_zero | UVCatEarsN1EtaChain.lean:68 | Terms with zero coefficient do not change [GE.E24g]
+R.15a.3.E.h2y23d | DISFact.GE.phWord | UVCatEarsN1EtaChain.lean:77 | The photon atom of a chain
+R.15a.3.E.h2y23d | DISFact.GE.vertexLineD_current_eq | UVCatEarsN1EtaChain.lean:82 | The photon vertex as a one-term flat line
+R.15a.3.E.h2y23d | DISFact.GE.vertexLineD_qqg_label | UVCatEarsN1EtaChain.lean:90 | The `qqg` vertex at a label end of the gluon line `g`
+R.15a.3.E.h2y23e | DISFact.GE.gluonTermsD_feynman | UVCatEarsN1EtaChain.lean:102 | At `ξ = 1` the gluon line of a base term is `s g^{μν}` plus a term with zero...
+R.15a.3.E.h2y23f | DISFact.GE.quarkLineD_uncut | UVCatEarsN1EtaChain.lean:115 | An uncut quark line of a base term off the target
+R.15a.3.E.h2y23f | DISFact.GE.quarkLineD_tgt | UVCatEarsN1EtaChain.lean:131 | A quark line of a base term at the target is the unit line
+R.15a.3.E.h2y23g | DISFact.GE.vertexConst | UVCatEarsN1EtaChain.lean:144 | The constant of the vertex chain
+R.15a.3.E.h2y23g | DISFact.GE.lineDen | UVCatEarsN1EtaChain.lean:152 | Denominator of the line of `h` on its side of the cut
+R.15a.3.E.h2y23g | DISFact.GE.chainPhotonVec | UVCatEarsN1EtaChain.lean:158 | The photon vector of a chain
+R.15a.3.E.h2y23h | DISFact.GE.mdLine_vertex | UVCatEarsN1EtaChain.lean:163 | The flat line of the vertex chain, from its lines and vertices
+R.15a.3.E.h2y23i | DISFact.GE.vertexConst_aux | UVCatEarsN1EtaChain.lean:193 | Collecting the constants of the vertex chain
+R.15a.3.E.h2y23i | DISFact.GE.chainMatMD_feynman | UVCatEarsN1EtaChain.lean:199 | At `ξ = 1` only the `g^{μν}` term of the chain's gluon line survives in the c...
+R.15a.3.E.h2y23h | DISFact.GE.chainMatMD_vertex_four | UVCatEarsN1EtaChain.lean:221 | The vertex chain at `d = 4`, `ξ = 1` , for any hard split of the scheme `r = 2`
+R.15a.3.E.h2y24a | DISFact.GE.restPlus | UVCatEarsN1EtaForm.lean:22 | Plus component of the line of `h` without the loop `u`
+R.15a.3.E.h2y24a | DISFact.GE.lineMinus | UVCatEarsN1EtaForm.lean:27 | Minus component of the line of `h`
+R.15a.3.E.h2y24a | DISFact.GE.linePerp | UVCatEarsN1EtaForm.lean:32 | Transverse component of the line of `h`, loop `u` at `v`
+R.15a.3.E.h2y24a | DISFact.GE.propMom_plusLoops | UVCatEarsN1EtaForm.lean:38 | Line momenta at the light-front point
+R.15a.3.E.h2y24b | DISFact.GE.lineDen_plusLoops | UVCatEarsN1EtaForm.lean:64 | A line denominator in loop form at `l_reg² = 0`
+R.15a.3.E.h2y24c | DISFact.GE.slash_plusLoops | UVCatEarsN1EtaForm.lean:82 | A slashed line momentum is affine in `m_u`
+R.15a.3.E.h2y24d | DISFact.GE.vertexNum | UVCatEarsN1EtaForm.lean:91 | The vertex numerator of [R.15a.3.E.h2y23h] (`= −2 A̸ V̸ B̸`)
+R.15a.3.E.h2y24d | DISFact.GE.vertexCoeff | UVCatEarsN1EtaForm.lean:95 | Its coefficients in the loop variable
+R.15a.3.E.h2y24d | DISFact.GE.vertexNum_eq_eval | UVCatEarsN1EtaForm.lean:99 | The vertex numerator is a polynomial of degree `≤ 2`
+R.15a.3.E.h2y24e | DISFact.GE.i0Sign_cube | UVCatEarsN1EtaForm.lean:111 | The sign `ς = ±1` of the side of the vertex
+R.15a.3.E.h2y24f | DISFact.GE.vertex_eq_loopFun | UVCatEarsN1EtaForm.lean:120 | The vertex matrix in loop form
 R.15a.3.E.h2y22a | DISFact.CtGraphs.cutLoop_eq_false_of_noCut | UVCatEarsN1EtaFrame.lean:19 | Without cut lines there are no cut loops
 R.15a.3.E.h2y22a | DISFact.CtGraphs.cutJacMinus_eq_one_of_noCut | UVCatEarsN1EtaFrame.lean:25 | Without cut lines the cut Jacobian [GE.E15m5] is `1`
 R.15a.3.E.h2y22b | DISFact.CtGraphs.virtFree_base_eq_decide | UVCatEarsN1EtaFrame.lean:33 | The only virtual loop
@@ -2387,6 +2414,15 @@ R.15a.3.E.h2y22c | DISFact.CtGraphs.cutReps_catEarsVertexLeftFG | UVCatEarsN1Eta
 R.15a.3.E.h2y22c | DISFact.CtGraphs.cutReps_catEarsVertexRightFG | UVCatEarsN1EtaFrame.lean:84 | `catEarsVertexRightFG` has no cut line
 R.15a.3.E.h2y22d | DISFact.CtGraphs.n1L_virtFree | UVCatEarsN1EtaFrame.lean:92 | N1, left vertex
 R.15a.3.E.h2y22d | DISFact.CtGraphs.n1R_virtFree | UVCatEarsN1EtaFrame.lean:112 | N1, right vertex (as [R.15a.3.E.h2y22d] `n1L_virtFree`)
+R.15a.3.E.h2y25a | DISFact.CtGraphs.chainMatMD_vertex_relabel | UVCatEarsN1EtaLabel.lean:21 | The vertex chain on a labelling, from the facts on the skeleton
+R.15a.3.E.h2y25b | DISFact.CtGraphs.sq_eq_one_of_mul | UVCatEarsN1EtaLabel.lean:84 | An integer that divides one squares to one
+R.15a.3.E.h2y25c | DISFact.CtGraphs.n1L_loopCoeff_sq | UVCatEarsN1EtaLabel.lean:89 | On `catEarsVertexLeftFG` the virtual loop runs through the lines `8`, `4`, `1...
+R.15a.3.E.h2y25c | DISFact.CtGraphs.n1R_loopCoeff_sq | UVCatEarsN1EtaLabel.lean:118 | On `catEarsVertexRightFG` the virtual loop runs through the lines `8`, `6`, `...
+R.15a.3.E.h2y25e | DISFact.CtGraphs.vertexLoop | UVCatEarsN1EtaLabel.lean:148 | The three-line loop function of the vertex `V` between the lines `a`, `b` joi...
+R.15a.3.E.h2y25d | DISFact.CtGraphs.n1L_isCut | UVCatEarsN1EtaLabel.lean:161 | No labelling of `catEarsVertexLeftFG` has a cut line
+R.15a.3.E.h2y25e | DISFact.CtGraphs.n1L_chainMatMD_eq_loopFun | UVCatEarsN1EtaLabel.lean:171 | The vertex chain `[0, 8, 4, 11]` of N1 in loop form , on every labelling and...
+R.15a.3.E.h2y25d | DISFact.CtGraphs.n1R_isCut | UVCatEarsN1EtaLabel.lean:207 | No labelling of `catEarsVertexRightFG` has a cut line
+R.15a.3.E.h2y25e | DISFact.CtGraphs.n1R_chainMatMD_eq_loopFun | UVCatEarsN1EtaLabel.lean:217 | The vertex chain `[2, 8, 6, 11]` of N1 in loop form , on every labelling and...
 R.15a.3.E.h2y20a | DISFact.LF.measurePreserving_funUnique' | UVCatEarsN1EtaPoint.lean:31 | `volume_preserving_funUnique` for any `Fintype` instance
 R.15a.3.E.h2y20a | DISFact.LF.splitUnique | UVCatEarsN1EtaPoint.lean:37 | The index set of the split-off coordinate
 R.15a.3.E.h2y20a | DISFact.LF.splitEquiv | UVCatEarsN1EtaPoint.lean:41 | Splitting off the coordinate `u`, as a measurable equivalence
