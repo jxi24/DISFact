@@ -54,7 +54,8 @@ Kept graphs (Q-TLEG), 200 random labellings (vertices and half-edges) of each.
     double-precision scan cannot resolve it (it flags noise `∼ 1e-14/l_T⁴`); that is why the pointwise comparison is used.
 
 ## 4. Users
-- Repairs in main: LEANUSERS
+- Repairs in main: only `up_isTree` [GE.7q.h47] and the `simp` list of `up_pdfTree` (`TreePdfCollins.lean`). Every other proof (P4 at k ≤ 1, witness, examples) compiles
+  unchanged, no new `sorry`.
 - **PR #167** (branch `agent-p3-k2`, not edited). [S] The routings of `vertexLeft`, `vertexRight`, `selfEnergyLeft`, `selfEnergyRight`, `selfEnergyCutLeft`
   and the `ctQuark`/`ctCurrent` graphs do not change: chords stay `[1, 4]` and `[1]`. Its results stay true, three proofs unfold [GE.7b6] and need a repair:
   - `UVCancelVertexLeftRouting.vertexLeftQ_up`, `UVCancelVertexRightRouting.vertexRightQ_up`: unfold `quarkSeed` too, and one lemma that `isQuark` does not depend on `f`;
@@ -66,5 +67,5 @@ Kept graphs (Q-TLEG), 200 random labellings (vertices and half-edges) of each.
 quark line and joins two such vertices is a chord, for every labelling.
 
 ## 6. Open
-- A Lean lemma that `hardCut` is the struck quark line for the kept k = 2 region terms.
+- A Lean lemma (from [GE.7b9]) that `hardCut` is the struck quark line for the kept k = 2 region terms.
 - B105.
