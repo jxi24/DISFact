@@ -2,10 +2,10 @@ import DISFact.Assembly.UVCatEarsN1Coeff
 import DISFact.Assembly.UVCancelCatEarsResidue
 
 /-!
-# [R.15a.3.E.h2z8] N1c-tt and N1e for the N1 graphs
+# [R.15a.3.E.h2y38] N1c-tt and N1e for the N1 graphs
 
 `A₀(b, l⁻)` of `uvBarInput … 0` for a.e. outer point `b` and a.e. `l⁻`, from [R.15a.3.E.h2y28f] and
-[R.15a.3.E.h2z4c], and `∫dl⁻ A₀ = iπ · Born(b)` in the form of the hypothesis `hB` of [R.15a.3.E.h2k3], [R.15a.3.E.h2k4].
+[R.15a.3.E.h2y34c], and `∫dl⁻ A₀ = iπ · Born(b)` in the form of the hypothesis `hB` of [R.15a.3.E.h2k3], [R.15a.3.E.h2k4].
 -/
 
 namespace DISFact.GE
@@ -17,7 +17,7 @@ variable {nf : ℕ} {Γ : CutGraph nf}
 local notation "γ" => DiracModel4.γ
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **[R.15a.3.E.h2z8a]** The transverse momentum of a line at `v`, from the one at `0`. -/
+/-- **[R.15a.3.E.h2y38a]** The transverse momentum of a line at `v`, from the one at `0`. -/
 theorem linePerp_withHard (R : MomentumRouting Γ) (q : LC) (u : Fin Γ.g.loops) (b : {j // j ≠ u} → LF.Momentum)
     (lm : ℝ) (w v : E2) (h : Fin Γ.g.nH) : linePerp R q (withHard u b lm w) u v h =
       (R.loopCoeff h u : ℝ) • v + linePerp R q (withHard u b 0 0) u 0 h := by
@@ -26,17 +26,17 @@ theorem linePerp_withHard (R : MomentumRouting Γ) (q : LC) (u : Fin Γ.g.loops)
     Finset.sum_congr rfl fun j hj => by simp [withHard, Finset.ne_of_mem_erase hj]
   simp only [linePerp, e, smul_zero, zero_add, add_assoc]
 
-/-- **[R.15a.3.E.h2z8b]** `Mₙ` of the three lines at the outer point `b`. -/
+/-- **[R.15a.3.E.h2y38b]** `Mₙ` of the three lines at the outer point `b`. -/
 noncomputable def loopM (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.loops) (b : {j // j ≠ u} → LF.Momentum)
     (ln : Fin 3 → Fin Γ.g.nH) (n : Fin 3) : ℝ :=
   R.loopCoeff (ln n) u * lineMinus R k.q (withHard u b 0 0) (ln n)
 
-/-- **[R.15a.3.E.h2z8b]** `ρₙ` of the three lines at the outer point `b`. -/
+/-- **[R.15a.3.E.h2y38b]** `ρₙ` of the three lines at the outer point `b`. -/
 noncomputable def loopRho (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.loops)
     (b : {j // j ≠ u} → LF.Momentum) (ln : Fin 3 → Fin Γ.g.nH) (n : Fin 3) (i : Fin 2) : ℝ :=
   R.loopCoeff (ln n) u * linePerp R k.q (withHard u b 0 0) u 0 (ln n) i
 
-/-- **[R.15a.3.E.h2z8b]** The minus components are `l⁻ + Mₙ`. -/
+/-- **[R.15a.3.E.h2y38b]** The minus components are `l⁻ + Mₙ`. -/
 theorem loopCoeff_mul_lineMinus (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.loops)
     (b : {j // j ≠ u} → LF.Momentum) (ln : Fin 3 → Fin Γ.g.nH) (lm : ℝ) (w : E2) (n : Fin 3)
     (hs : (R.loopCoeff (ln n) u : ℝ) * R.loopCoeff (ln n) u = 1) :
@@ -44,7 +44,7 @@ theorem loopCoeff_mul_lineMinus (k : Kin nf) (R : MomentumRouting Γ) (u : Fin �
   simp only [loopM, lineMinus_withHard]
   linear_combination lm * hs
 
-/-- **[R.15a.3.E.h2z8c] The loop value of N1 in the variables of [R.15a.3.E.h2z4c].** -/
+/-- **[R.15a.3.E.h2y38c] The loop value of N1 in the variables of [R.15a.3.E.h2y34c].** -/
 theorem loneValue_loop_eq (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.loops) (b : {j // j ≠ u} → LF.Momentum)
     (ln : Fin 3 → Fin Γ.g.nH) (S : Bool) (hs : ∀ n, (R.loopCoeff (ln n) u : ℝ) * R.loopCoeff (ln n) u = 1)
     (h01 : R.loopCoeff (ln 0) u = R.loopCoeff (ln 1) u) (V : Fin 4 → ℂ) (i j : Fin 4) (lm : ℝ) (tt φ : ℝ)
@@ -107,7 +107,7 @@ theorem loneValue_loop_eq (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.lo
   rw [hx, hE, hC, hTT, hTT]
   simp only [hss, one_mul]
 
-/-- **[R.15a.3.E.h2z8d]** The blob weight does not depend on the hard loop's `l⁻`. -/
+/-- **[R.15a.3.E.h2y38d]** The blob weight does not depend on the hard loop's `l⁻`. -/
 theorem blobWeight_withHard (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.loops) (vT : Fin Γ.g.nV)
     (hu : ∀ e ∈ targetFactorEdges (Term.base k R) vT, R.loopCoeff e u = 0) (K : ℂ) (h0' b' : Fin Γ.g.nH)
     (i : Assign Γ × Option (Fin 4)) (b : {j // j ≠ u} → LF.Momentum) (lm : ℝ) (m : Fin Γ.g.loops → ℝ) :
@@ -121,7 +121,7 @@ theorem blobWeight_withHard (k : Kin nf) (R : MomentumRouting Γ) (u : Fin Γ.g.
     linePerp_withHard, linePerp_withHard (lm := 0), hu e he]
   simp
 
-/-- **[R.15a.3.E.h2z8e] The Born value at the outer point:** the shell value [R.15a.3.E.h2y27f] with the loop
+/-- **[R.15a.3.E.h2y38e] The Born value at the outer point:** the shell value [R.15a.3.E.h2y27f] with the loop
 taken out and the vertex chain replaced by the bare photon vertex; `K` contains the vertex constant and the
 `i0` sign of the side. -/
 noncomputable def shellBorn (k : Kin nf) (R : MomentumRouting Γ) (hc : ∀ j, cutLoop (Term.base k R) j = false)
@@ -131,7 +131,7 @@ noncomputable def shellBorn (k : Kin nf) (R : MomentumRouting Γ) (hc : ∀ j, c
       ∫ a : {j : FreeLoop (Term.base k R) // j ≠ ⟨u, hc u⟩} → ℝ,
         blobWeight k R (withHard u b 0 0) u vT K h0' b' i (extPlus hc u a)
 
-/-- **[R.15a.3.E.h2z8f] N1c-tt and N1e at one outer point `b`**, abstract in the graph: if the blob is integrable,
+/-- **[R.15a.3.E.h2y38f] N1c-tt and N1e at one outer point `b`**, abstract in the graph: if the blob is integrable,
 `r` bounded on its support, and [GE.E30c] tends to `shellLimit` for a.e. `l⁻`, then
 `∫dl⁻ A₀ = iπ · shellBorn`. -/
 theorem integral_uvLogCoeff_of_shellLimit {k : Kin nf} {R : MomentumRouting Γ}
@@ -194,7 +194,7 @@ theorem integral_uvLogCoeff_of_shellLimit {k : Kin nf} {R : MomentumRouting Γ}
   rw [← hV]
   ring
 
-/-- **[R.15a.3.E.h2z8f]** [R.15a.3.E.h2z8f] for almost every outer point, from the leg structure [R.15a.3.E.h2y27d]. -/
+/-- **[R.15a.3.E.h2y38f]** [R.15a.3.E.h2y38f] for almost every outer point, from the leg structure [R.15a.3.E.h2y27d]. -/
 theorem integral_uvLogCoeff_of_twoLegs {k : Kin nf} {R : MomentumRouting Γ}
     {hc : ∀ j, cutLoop (Term.base k R) j = false} {u p q : Fin Γ.g.loops} {vT : Fin Γ.g.nV}
     {e0 e1 e2 e3 : Fin Γ.g.nH} {s s' : ℤ} (T : TwoLegs k R vT u p q e0 e1 e2 e3 s s')
@@ -233,7 +233,7 @@ variable {nf : ℕ}
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-/-- **[R.15a.3.E.h2z8g]** The leg structure [R.15a.3.E.h2y27d] of N1, vertex `L`, on every labelling. -/
+/-- **[R.15a.3.E.h2y38g]** The leg structure [R.15a.3.E.h2y27d] of N1, vertex `L`, on every labelling. -/
 theorem n1L_twoLegs (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nV))
     (σH : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nH)) (k : Kin nf)
     (R : MomentumRouting ((catEarsVertexLeftFG f g).relabel σV σH)) (u : Fin ((catEarsVertexLeftFG f g).relabel σV σH).g.loops)
@@ -259,7 +259,7 @@ theorem n1L_twoLegs (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLeftFG f
     (by decide : [(0 : Fin 14), 1, 2, 3].Nodup) rfl rfl rfl rfl e1 e3 q1 q3 u z0 z2 (hall u z0 z2)
   exact ⟨p, q, s, s', T⟩
 
-/-- **[R.15a.3.E.h2z8g]** The leg structure [R.15a.3.E.h2y27d] of N1, vertex `R`, on every labelling. -/
+/-- **[R.15a.3.E.h2y38g]** The leg structure [R.15a.3.E.h2y27d] of N1, vertex `R`, on every labelling. -/
 theorem n1R_twoLegs (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nV))
     (σH : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nH)) (k : Kin nf)
     (R : MomentumRouting ((catEarsVertexRightFG f g).relabel σV σH)) (u : Fin ((catEarsVertexRightFG f g).relabel σV σH).g.loops)
@@ -285,9 +285,9 @@ theorem n1R_twoLegs (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRightFG 
     (by decide : [(0 : Fin 14), 1, 2, 3].Nodup) rfl rfl rfl rfl e1 e3 q1 q3 u z0 z2 (hall u z0 z2)
   exact ⟨p, q, s, s', T⟩
 
-/-- **[R.15a.3.E.h2z8h] N1c-tt and N1e for N1, vertex `L`:** on every labelling and routing, `ξ = 1`, `0 < x < 1`,
+/-- **[R.15a.3.E.h2y38h] N1c-tt and N1e for N1, vertex `L`:** on every labelling and routing, `ξ = 1`, `0 < x < 1`,
 `Q ≠ 0`, for a.e. outer point `b` the `l⁻` integral of the UV coefficient `A₀` is `iπ` times the Born value
-[R.15a.3.E.h2z8e]; `K = vertexConst · S · photonConst`. This is `hB` of [R.15a.3.E.h2k3], [R.15a.3.E.h2k4], `c = iπ`. The projector is
+[R.15a.3.E.h2y38e]; `K = vertexConst · S · photonConst`. This is `hB` of [R.15a.3.E.h2k3], [R.15a.3.E.h2k4], `c = iπ`. The projector is
 the one of `k`, so `F₁` and `F₂` are both covered. -/
 theorem n1L_integral_uvLogCoeff (f g : Fin nf)
     (σV : Equiv.Perm (Fin (catEarsVertexLeftFG f g).g.nV))
@@ -318,9 +318,9 @@ theorem n1L_integral_uvLogCoeff (f g : Fin nf)
     (ae_loopX_good k (kin_q_minus_ne k hq hQ) R u (σH 8) (σH 4) (σH 10) (σH 0) true c8 l1 l2 l3 z0 n0)
     (n1L_ae_tendsto_uvBarShell f g σV σH k hk hξ hT hx0 hx1 hQ R hc u hu)
 
-/-- **[R.15a.3.E.h2z8h] N1c-tt and N1e for N1, vertex `R`:** on every labelling and routing, `ξ = 1`, `0 < x < 1`,
+/-- **[R.15a.3.E.h2y38h] N1c-tt and N1e for N1, vertex `R`:** on every labelling and routing, `ξ = 1`, `0 < x < 1`,
 `Q ≠ 0`, for a.e. outer point `b` the `l⁻` integral of the UV coefficient `A₀` is `iπ` times the Born value
-[R.15a.3.E.h2z8e]; `K = vertexConst · S · photonConst`. This is `hB` of [R.15a.3.E.h2k3], [R.15a.3.E.h2k4], `c = iπ`. The projector is
+[R.15a.3.E.h2y38e]; `K = vertexConst · S · photonConst`. This is `hB` of [R.15a.3.E.h2k3], [R.15a.3.E.h2k4], `c = iπ`. The projector is
 the one of `k`, so `F₁` and `F₂` are both covered. -/
 theorem n1R_integral_uvLogCoeff (f g : Fin nf)
     (σV : Equiv.Perm (Fin (catEarsVertexRightFG f g).g.nV))

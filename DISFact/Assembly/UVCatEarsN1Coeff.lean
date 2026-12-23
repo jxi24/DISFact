@@ -2,10 +2,10 @@ import DISFact.Assembly.ThreeLineLoopIntegral
 import DISFact.Assembly.UVCatEarsN1EtaAe
 
 /-!
-# [R.15a.3.E.h2z7] N1c-tt and N1e at vertex level: the Dirac matrices
+# [R.15a.3.E.h2y37] N1c-tt and N1e at vertex level: the Dirac matrices
 
 The numerator `vertexCoeff` [R.15a.3.E.h2y24d] of the vertex `V̸` between two slashed momenta is the bilinear
-numerator of [R.15a.3.E.h2z4c] with `m_{μν} = s_a s_b (M_μ V̸ M_ν)`, `M = (n̸, n̸', T₁, T₂)`, and
+numerator of [R.15a.3.E.h2y34c] with `m_{μν} = s_a s_b (M_μ V̸ M_ν)`, `M = (n̸, n̸', T₁, T₂)`, and
 `−½ (n̸ V̸ n̸' + n̸' V̸ n̸) + ½ (T₁ V̸ T₁ + T₂ V̸ T₂) = V̸`.
 -/
 
@@ -15,11 +15,11 @@ open Chain
 
 local notation "γ" => DiracModel4.γ
 
-/-- **[R.15a.3.E.h2z7a]** The slashed basis `(n̸, n̸', T₁, T₂)`: `γ` of the unit plus, minus and transverse momenta. -/
+/-- **[R.15a.3.E.h2y37a]** The slashed basis `(n̸, n̸', T₁, T₂)`: `γ` of the unit plus, minus and transverse momenta. -/
 noncomputable def lcBasis : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ :=
   ![γ (cvec ⟨1, 0, 0⟩), γ (cvec ⟨0, 1, 0⟩), γ (cvec ⟨0, 0, !₂[1, 0]⟩), γ (cvec ⟨0, 0, !₂[0, 1]⟩)]
 
-/-- **[R.15a.3.E.h2z7a]** A slashed momentum in this basis. -/
+/-- **[R.15a.3.E.h2y37a]** A slashed momentum in this basis. -/
 theorem slash_eq_sum (p m : ℝ) (t : EuclideanSpace ℝ (Fin 2)) :
     γ (cvec ⟨p, m, t⟩) = ∑ μ, (LF.lineVec p m (fun i => t i) μ : ℂ) • lcBasis μ := by
   have h : cvec ⟨p, m, t⟩ = (p : ℂ) • cvec ⟨1, 0, 0⟩ + (m : ℂ) • cvec ⟨0, 1, 0⟩ +
@@ -30,19 +30,19 @@ theorem slash_eq_sum (p m : ℝ) (t : EuclideanSpace ℝ (Fin 2)) :
   simp only [map_add, map_smul]
   rfl
 
-/-- **[R.15a.3.E.h2z7b]** The vertex numerator of slashed vectors is `−2 a̸ V̸ b̸` (Clifford relation). -/
+/-- **[R.15a.3.E.h2y37b]** The vertex numerator of slashed vectors is `−2 a̸ V̸ b̸` (Clifford relation). -/
 theorem vertexNum_slash (A : Matrix (Fin 4) (Fin 4) ℂ) (v b : Fin 4 → ℂ) :
     vertexNum A (γ v) (γ b) = (-2 : ℂ) • (A * γ v * γ b) + (2 : ℂ) • (A * (γ v * γ b + γ b * γ v) -
       (γ v * γ b + γ b * γ v) * A) := by
   simp only [vertexNum, mul_add, add_mul, Matrix.mul_assoc]
   module
 
-/-- **[R.15a.3.E.h2z7b]** -/
+/-- **[R.15a.3.E.h2y37b]** -/
 theorem vertexNum_slash' (A : Matrix (Fin 4) (Fin 4) ℂ) (v b : Fin 4 → ℂ) :
     vertexNum A (γ v) (γ b) = (-2 : ℂ) • (A * γ v * γ b) := by
   rw [vertexNum_slash, DiracModel4.anticomm, Algebra.commutes, sub_self, smul_zero, add_zero]
 
-/-- **[R.15a.3.E.h2z7c]** A symmetrized sandwich of slashed vectors, from the Clifford relation. -/
+/-- **[R.15a.3.E.h2y37c]** A symmetrized sandwich of slashed vectors, from the Clifford relation. -/
 theorem slash_sandwich (a b v : Fin 4 → ℂ) : γ a * γ v * γ b + γ b * γ v * γ a =
     γ ((2 * DiracModel4.g a v) • b + (2 * DiracModel4.g b v) • a - (2 * DiracModel4.g a b) • v) := by
   have h : γ a * γ v * γ b + γ b * γ v * γ a = (γ a * γ v + γ v * γ a) * γ b + (γ b * γ v + γ v * γ b) * γ a -
@@ -51,7 +51,7 @@ theorem slash_sandwich (a b v : Fin 4 → ℂ) : γ a * γ v * γ b + γ b * γ 
   simp only [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, map_add, map_sub,
     map_smul]
 
-/-- **[R.15a.3.E.h2z7c] The matrix identity of N1e:** `−½ (n̸ V̸ n̸' + n̸' V̸ n̸) + ½ (T₁ V̸ T₁ + T₂ V̸ T₂) = V̸`. -/
+/-- **[R.15a.3.E.h2y37c] The matrix identity of N1e:** `−½ (n̸ V̸ n̸' + n̸' V̸ n̸) + ½ (T₁ V̸ T₁ + T₂ V̸ T₂) = V̸`. -/
 theorem lcBasis_sandwich (v : Fin 4 → ℂ) :
     (-(1 / 2) : ℂ) • (lcBasis 0 * γ v * lcBasis 1 + lcBasis 1 * γ v * lcBasis 0) +
       (1 / 2 : ℂ) • (lcBasis 2 * γ v * lcBasis 2 + lcBasis 3 * γ v * lcBasis 3) = γ v := by
@@ -86,11 +86,11 @@ theorem lcBasis_sandwich (v : Fin 4 → ℂ) :
   refine congrArg (fun w => γ w) (funext fun μ => ?_)
   fin_cases μ <;> simp [DiracModel4.g] <;> ring
 
-/-- **[R.15a.3.E.h2z7d]** The bilinear numerator of the vertex `V` at the entry `(i, j)`. -/
+/-- **[R.15a.3.E.h2y37d]** The bilinear numerator of the vertex `V` at the entry `(i, j)`. -/
 noncomputable def lcNum (V : Matrix (Fin 4) (Fin 4) ℂ) (i j : Fin 4) (μ ν : Fin 4) : ℂ :=
   (lcBasis μ * V * lcBasis ν) i j
 
-/-- **[R.15a.3.E.h2z7d]** The coefficients `vertexCoeff` in terms of `quadCoeff`: the lines have momenta
+/-- **[R.15a.3.E.h2y37d]** The coefficients `vertexCoeff` in terms of `quadCoeff`: the lines have momenta
 `s (r, y, t)`, `s' (r', y', t')`. -/
 theorem vertexCoeff_eq_quadCoeff (s s' p m p' m' : ℝ) (t t' : EuclideanSpace ℝ (Fin 2)) (v : Fin 4 → ℂ)
     (i j : Fin 4) :

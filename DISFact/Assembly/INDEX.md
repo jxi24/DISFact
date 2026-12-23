@@ -1634,54 +1634,54 @@ P5.V.d2 | DISFact.GE.subtracted_eq_zero_of_preIntegrand | StruckZero.lean:43 | T
 P5.V.d2 | DISFact.GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD | StruckZero.lean:64 | A term whose pre-integrands vanish in four and in `d` dimensions has [GE.14]...
 P5.V.d2 | DISFact.uvSubValueD_radial_eq_zero_of_preIntegrandD | StruckZero.lean:82 | The dim-reg value [R.15a.d1a] of a UV subtraction of a term with vanishing `d...
 P5.V.d2 | DISFact.termUVValueD_radial_eq_zero_of_preIntegrandD | StruckZero.lean:95 | The UV-subtraction value [R.15a.d1b] of a DIS term without counterterm whose...
-R.15a.3.E.h2z1a | DISFact.LF.Lone | ThreeLineLoop.lean:18 | The line `k` is alone on its side of the real axis
-R.15a.3.E.h2z1b | DISFact.LF.lineVec | ThreeLineLoop.lean:21 | Components of a line momentum
-R.15a.3.E.h2z1c | DISFact.LF.quadCoeff | ThreeLineLoop.lean:24 | The coefficients in `z` of `Σ_{μν} (P + z e₊)_μ (Q + z e₊)_ν m_{μν}`
-R.15a.3.E.h2z1d | DISFact.LF.loneBracket | ThreeLineLoop.lean:29 | The Dirac bracket of the closed form for the lone line `k` (B67), in terms of...
-R.15a.3.E.h2z1e | DISFact.LF.lonePref | ThreeLineLoop.lean:45 | The factor `sgn(y_k)/∏ⱼ (yⱼ − y_k)`
-R.15a.3.E.h2z1f | DISFact.LF.loopA0 | ThreeLineLoop.lean:51 | The closed form of `A₀` (B67), for the numerator `−2 Σ P_μ Q_ν m_{μν}`
-R.15a.3.E.h2z2a | DISFact.LF.eval_quadCoeff | ThreeLineLoop.lean:57 | 
-R.15a.3.E.h2z2b | DISFact.LF.residue_three | ThreeLineLoop.lean:65 | 
-R.15a.3.E.h2z2c | DISFact.LF.loneValue_three | ThreeLineLoop.lean:73 | `loneValue` for three lines
-R.15a.3.E.h2z3a | DISFact.LF.angQuad | ThreeLineLoop.lean:97 | A quadratic polynomial in `δ` whose linear coefficient is linear in `(cos φ,...
-R.15a.3.E.h2z3a | DISFact.LF.parityExp_angQuad | ThreeLineLoop.lean:101 | 
-R.15a.3.E.h2z3b | DISFact.LF.avgFour | ThreeLineLoop.lean:109 | The `δ²` coefficient, averaged over the angle, of `(a + α·ω δ + a₂δ²)(b + β·ω...
-R.15a.3.E.h2z3c | DISFact.LF.avgExp_four | ThreeLineLoop.lean:116 | 
-R.15a.3.E.h2z3d | DISFact.LF.vec0 | ThreeLineLoop.lean:150 | Coefficients of the scaled momentum of the line `c` at the pole of the line `k`
-R.15a.3.E.h2z3d | DISFact.LF.vec1 | ThreeLineLoop.lean:153 | 
-R.15a.3.E.h2z3d | DISFact.LF.vec2 | ThreeLineLoop.lean:157 | 
-R.15a.3.E.h2z3d | DISFact.LF.gap1 | ThreeLineLoop.lean:161 | Coefficients of the scaled pole difference `z_k − z_j`
-R.15a.3.E.h2z3d | DISFact.LF.gap2 | ThreeLineLoop.lean:165 | 
-R.15a.3.E.h2z3d | DISFact.LF.continuous_vec2 | ThreeLineLoop.lean:169 | 
-R.15a.3.E.h2z3e | DISFact.LF.brMat | ThreeLineLoop.lean:174 | The bracket coefficients as a matrix; `k` the lone line, `j`, `l` the others
-R.15a.3.E.h2z3e | DISFact.LF.brMat_comm | ThreeLineLoop.lean:185 | 
-R.15a.3.E.h2z3e | DISFact.LF.loneBracket_eq | ThreeLineLoop.lean:191 | 
-R.15a.3.E.h2z3f | DISFact.LF.coeff00_perp | ThreeLineLoop.lean:197 | One transverse component of the coefficient `(0, 0)`; `D = y_j − p`, `F = y_l...
-R.15a.3.E.h2z3f | DISFact.LF.coeff00_plus | ThreeLineLoop.lean:218 | The plus components in the coefficient `(0, 0)`
-R.15a.3.E.h2z3f | DISFact.LF.coeff00 | ThreeLineLoop.lean:229 | The coefficient `(0, 0)`
-R.15a.3.E.h2z3f | DISFact.LF.coeff0i | ThreeLineLoop.lean:251 | The coefficient `(0, i)`
-R.15a.3.E.h2z3f | DISFact.LF.avgFour_eq_brCoeff | ThreeLineLoop.lean:262 | The averaged residue coefficients are the bracket coefficients
-R.15a.3.E.h2z4a | DISFact.LF.residue_scaled | ThreeLineLoop.lean:343 | The residue of the lone line at `|v|² = t` in the scaled variables, `δ = 1/√t`
-R.15a.3.E.h2z4b | DISFact.LF.avgExp_loneTerm | ThreeLineLoop.lean:404 | The averaged expansion of one term of [R.15a.3.E.h2z2c]
-R.15a.3.E.h2z4c | DISFact.LF.Lone.ne | ThreeLineLoop.lean:435 | A lone line has a pole different from the two others
-R.15a.3.E.h2z4c | DISFact.LF.avgExp_loneValue | ThreeLineLoop.lean:444 | N1c-tt
-R.15a.3.E.h2z5a | DISFact.LF.tgtMat | ThreeLineLoopIntegral.lean:16 | The value of the `l⁻` integral, as a coefficient matrix
-R.15a.3.E.h2z5b | DISFact.LF.brMat_affine | ThreeLineLoopIntegral.lean:21 | The bracket is affine in `l⁻`
-R.15a.3.E.h2z5b | DISFact.LF.continuous_brMat | ThreeLineLoopIntegral.lean:27 | 
-R.15a.3.E.h2z5b | DISFact.LF.integral_brMat | ThreeLineLoopIntegral.lean:33 | The integral of an affine function by the midpoint
-R.15a.3.E.h2z5c | DISFact.LF.brMat_midpoints | ThreeLineLoopIntegral.lean:46 | The coefficients
-R.15a.3.E.h2z5d | DISFact.LF.lone_top | ThreeLineLoopIntegral.lean:56 | The top line is alone exactly for `−M_t < l⁻ < −M_m`
-R.15a.3.E.h2z5d | DISFact.LF.lone_bot | ThreeLineLoopIntegral.lean:67 | The bottom line is alone exactly for `−M_m < l⁻ < −M_b`
-R.15a.3.E.h2z5d | DISFact.LF.not_lone_mid | ThreeLineLoopIntegral.lean:78 | The middle line is never alone
-R.15a.3.E.h2z5e | DISFact.LF.loneTerm | ThreeLineLoopIntegral.lean:86 | The term of the line `k` in [R.15a.3.E.h2z1f], with the two other lines named
-R.15a.3.E.h2z5e | DISFact.LF.loneTerm_comm | ThreeLineLoopIntegral.lean:92 | 
-R.15a.3.E.h2z5e | DISFact.LF.loopA0_eq_loneTerm | ThreeLineLoopIntegral.lean:97 | 
-R.15a.3.E.h2z5e | DISFact.LF.loopA0_eq_three | ThreeLineLoopIntegral.lean:103 | With the lines ordered in any way
-R.15a.3.E.h2z5f | DISFact.LF.integral_interval | ThreeLineLoopIntegral.lean:119 | On one interval
-R.15a.3.E.h2z5g | DISFact.LF.integral_loopA0_of_lt | ThreeLineLoopIntegral.lean:146 | N1e for lines ordered as `M_b < M_c < M_t`
-R.15a.3.E.h2z5h | DISFact.LF.integral_loopA0 | ThreeLineLoopIntegral.lean:190 | N1e
-R.15a.3.E.h2z6a | DISFact.LF.loopA0_affine | ThreeLineLoopIntegral.lean:215 | The closed form is affine in `r`
-R.15a.3.E.h2z6b | DISFact.LF.integral_weighted_loopA0 | ThreeLineLoopIntegral.lean:251 | N1e under the blob
+R.15a.3.E.h2y31a | DISFact.LF.Lone | ThreeLineLoop.lean:18 | The line `k` is alone on its side of the real axis
+R.15a.3.E.h2y31b | DISFact.LF.lineVec | ThreeLineLoop.lean:21 | Components of a line momentum
+R.15a.3.E.h2y31c | DISFact.LF.quadCoeff | ThreeLineLoop.lean:24 | The coefficients in `z` of `Σ_{μν} (P + z e₊)_μ (Q + z e₊)_ν m_{μν}`
+R.15a.3.E.h2y31d | DISFact.LF.loneBracket | ThreeLineLoop.lean:29 | The Dirac bracket of the closed form for the lone line `k` (B67), in terms of...
+R.15a.3.E.h2y31e | DISFact.LF.lonePref | ThreeLineLoop.lean:45 | The factor `sgn(y_k)/∏ⱼ (yⱼ − y_k)`
+R.15a.3.E.h2y31f | DISFact.LF.loopA0 | ThreeLineLoop.lean:51 | The closed form of `A₀` (B67), for the numerator `−2 Σ P_μ Q_ν m_{μν}`
+R.15a.3.E.h2y32a | DISFact.LF.eval_quadCoeff | ThreeLineLoop.lean:57 | 
+R.15a.3.E.h2y32b | DISFact.LF.residue_three | ThreeLineLoop.lean:65 | 
+R.15a.3.E.h2y32c | DISFact.LF.loneValue_three | ThreeLineLoop.lean:73 | `loneValue` for three lines
+R.15a.3.E.h2y33a | DISFact.LF.angQuad | ThreeLineLoop.lean:97 | A quadratic polynomial in `δ` whose linear coefficient is linear in `(cos φ,...
+R.15a.3.E.h2y33a | DISFact.LF.parityExp_angQuad | ThreeLineLoop.lean:101 | 
+R.15a.3.E.h2y33b | DISFact.LF.avgFour | ThreeLineLoop.lean:109 | The `δ²` coefficient, averaged over the angle, of `(a + α·ω δ + a₂δ²)(b + β·ω...
+R.15a.3.E.h2y33c | DISFact.LF.avgExp_four | ThreeLineLoop.lean:116 | 
+R.15a.3.E.h2y33d | DISFact.LF.vec0 | ThreeLineLoop.lean:150 | Coefficients of the scaled momentum of the line `c` at the pole of the line `k`
+R.15a.3.E.h2y33d | DISFact.LF.vec1 | ThreeLineLoop.lean:153 | 
+R.15a.3.E.h2y33d | DISFact.LF.vec2 | ThreeLineLoop.lean:157 | 
+R.15a.3.E.h2y33d | DISFact.LF.gap1 | ThreeLineLoop.lean:161 | Coefficients of the scaled pole difference `z_k − z_j`
+R.15a.3.E.h2y33d | DISFact.LF.gap2 | ThreeLineLoop.lean:165 | 
+R.15a.3.E.h2y33d | DISFact.LF.continuous_vec2 | ThreeLineLoop.lean:169 | 
+R.15a.3.E.h2y33e | DISFact.LF.brMat | ThreeLineLoop.lean:174 | The bracket coefficients as a matrix; `k` the lone line, `j`, `l` the others
+R.15a.3.E.h2y33e | DISFact.LF.brMat_comm | ThreeLineLoop.lean:185 | 
+R.15a.3.E.h2y33e | DISFact.LF.loneBracket_eq | ThreeLineLoop.lean:191 | 
+R.15a.3.E.h2y33f | DISFact.LF.coeff00_perp | ThreeLineLoop.lean:197 | One transverse component of the coefficient `(0, 0)`; `D = y_j − p`, `F = y_l...
+R.15a.3.E.h2y33f | DISFact.LF.coeff00_plus | ThreeLineLoop.lean:218 | The plus components in the coefficient `(0, 0)`
+R.15a.3.E.h2y33f | DISFact.LF.coeff00 | ThreeLineLoop.lean:229 | The coefficient `(0, 0)`
+R.15a.3.E.h2y33f | DISFact.LF.coeff0i | ThreeLineLoop.lean:251 | The coefficient `(0, i)`
+R.15a.3.E.h2y33f | DISFact.LF.avgFour_eq_brCoeff | ThreeLineLoop.lean:262 | The averaged residue coefficients are the bracket coefficients
+R.15a.3.E.h2y34a | DISFact.LF.residue_scaled | ThreeLineLoop.lean:343 | The residue of the lone line at `|v|² = t` in the scaled variables, `δ = 1/√t`
+R.15a.3.E.h2y34b | DISFact.LF.avgExp_loneTerm | ThreeLineLoop.lean:404 | The averaged expansion of one term of [R.15a.3.E.h2y32c]
+R.15a.3.E.h2y34c | DISFact.LF.Lone.ne | ThreeLineLoop.lean:435 | A lone line has a pole different from the two others
+R.15a.3.E.h2y34c | DISFact.LF.avgExp_loneValue | ThreeLineLoop.lean:444 | N1c-tt
+R.15a.3.E.h2y35a | DISFact.LF.tgtMat | ThreeLineLoopIntegral.lean:16 | The value of the `l⁻` integral, as a coefficient matrix
+R.15a.3.E.h2y35b | DISFact.LF.brMat_affine | ThreeLineLoopIntegral.lean:21 | The bracket is affine in `l⁻`
+R.15a.3.E.h2y35b | DISFact.LF.continuous_brMat | ThreeLineLoopIntegral.lean:27 | 
+R.15a.3.E.h2y35b | DISFact.LF.integral_brMat | ThreeLineLoopIntegral.lean:33 | The integral of an affine function by the midpoint
+R.15a.3.E.h2y35c | DISFact.LF.brMat_midpoints | ThreeLineLoopIntegral.lean:46 | The coefficients
+R.15a.3.E.h2y35d | DISFact.LF.lone_top | ThreeLineLoopIntegral.lean:56 | The top line is alone exactly for `−M_t < l⁻ < −M_m`
+R.15a.3.E.h2y35d | DISFact.LF.lone_bot | ThreeLineLoopIntegral.lean:67 | The bottom line is alone exactly for `−M_m < l⁻ < −M_b`
+R.15a.3.E.h2y35d | DISFact.LF.not_lone_mid | ThreeLineLoopIntegral.lean:78 | The middle line is never alone
+R.15a.3.E.h2y35e | DISFact.LF.loneTerm | ThreeLineLoopIntegral.lean:86 | The term of the line `k` in [R.15a.3.E.h2y31f], with the two other lines named
+R.15a.3.E.h2y35e | DISFact.LF.loneTerm_comm | ThreeLineLoopIntegral.lean:92 | 
+R.15a.3.E.h2y35e | DISFact.LF.loopA0_eq_loneTerm | ThreeLineLoopIntegral.lean:97 | 
+R.15a.3.E.h2y35e | DISFact.LF.loopA0_eq_three | ThreeLineLoopIntegral.lean:103 | With the lines ordered in any way
+R.15a.3.E.h2y35f | DISFact.LF.integral_interval | ThreeLineLoopIntegral.lean:119 | On one interval
+R.15a.3.E.h2y35g | DISFact.LF.integral_loopA0_of_lt | ThreeLineLoopIntegral.lean:146 | N1e for lines ordered as `M_b < M_c < M_t`
+R.15a.3.E.h2y35h | DISFact.LF.integral_loopA0 | ThreeLineLoopIntegral.lean:190 | N1e
+R.15a.3.E.h2y36a | DISFact.LF.loopA0_affine | ThreeLineLoopIntegral.lean:215 | The closed form is affine in `r`
+R.15a.3.E.h2y36b | DISFact.LF.integral_weighted_loopA0 | ThreeLineLoopIntegral.lean:251 | N1e under the blob
 R.15a.3.h1 | DISFact.remainderUVValueD_eq_of_isTop | UVCancel.lean:25 | At a top region, the UV-subtraction value is the value of `(1 − T_H) Γ` minus...
 R.15a.3.h5 | DISFact.approxTerm_pairProj_ne_nil | UVCancel.lean:45 | A further approximation preserves the presence of a pair projection
 R.15a.3.h7 | DISFact.radialDimReg_uvSubtraction_apply | UVCancel.lean:64 | At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]...
@@ -2420,27 +2420,27 @@ R.15a.3.E.h2y16h | DISFact.LF.lfPole_sub_im_pos | UVCatEarsLonePole.lean:83 | Fo
 R.15a.3.E.h2y16i | DISFact.LF.abs_le_norm_lfPole_sub | UVCatEarsLonePole.lean:90 | Lower bound of the pole difference, uniform in `η`
 R.15a.3.E.h2y16j | DISFact.LF.tendsto_lfLoop_lone_neg | UVCatEarsLonePole.lean:97 | The `l⁻` value on a lone pole, `x_r < 0` ([LF.27j] with h2y16c)
 R.15a.3.E.h2y16k | DISFact.LF.tendsto_lfLoop_lone_pos | UVCatEarsLonePole.lean:112 | The `l⁻` value on a lone pole, `x_r > 0` ([LF.27j] with h2y16d)
-R.15a.3.E.h2z8a | DISFact.GE.linePerp_withHard | UVCatEarsN1Born.lean:21 | The transverse momentum of a line at `v`, from the one at `0`
-R.15a.3.E.h2z8b | DISFact.GE.loopM | UVCatEarsN1Born.lean:30 | `Mₙ` of the three lines at the outer point `b`
-R.15a.3.E.h2z8b | DISFact.GE.loopRho | UVCatEarsN1Born.lean:35 | `ρₙ` of the three lines at the outer point `b`
-R.15a.3.E.h2z8b | DISFact.GE.loopCoeff_mul_lineMinus | UVCatEarsN1Born.lean:40 | The minus components are `l⁻ + Mₙ`
-R.15a.3.E.h2z8c | DISFact.GE.loneValue_loop_eq | UVCatEarsN1Born.lean:48 | The loop value of N1 in the variables of [R.15a.3.E.h2z4c]
-R.15a.3.E.h2z8d | DISFact.GE.blobWeight_withHard | UVCatEarsN1Born.lean:111 | The blob weight does not depend on the hard loop's `l⁻`
-R.15a.3.E.h2z8e | DISFact.GE.shellBorn | UVCatEarsN1Born.lean:127 | The Born value at the outer point
-R.15a.3.E.h2z8f | DISFact.GE.integral_uvLogCoeff_of_shellLimit | UVCatEarsN1Born.lean:137 | N1c-tt and N1e at one outer point `b` , abstract in the graph
-R.15a.3.E.h2z8f | DISFact.GE.integral_uvLogCoeff_of_twoLegs | UVCatEarsN1Born.lean:198 | [R.15a.3.E.h2z8f] for almost every outer point, from the leg structure [R.15a...
-R.15a.3.E.h2z8g | DISFact.CtGraphs.n1L_twoLegs | UVCatEarsN1Born.lean:237 | The leg structure [R.15a.3.E.h2y27d] of N1, vertex `L`, on every labelling
-R.15a.3.E.h2z8g | DISFact.CtGraphs.n1R_twoLegs | UVCatEarsN1Born.lean:263 | The leg structure [R.15a.3.E.h2y27d] of N1, vertex `R`, on every labelling
-R.15a.3.E.h2z8h | DISFact.CtGraphs.n1L_integral_uvLogCoeff | UVCatEarsN1Born.lean:292 | N1c-tt and N1e for N1, vertex `L`
-R.15a.3.E.h2z8h | DISFact.CtGraphs.n1R_integral_uvLogCoeff | UVCatEarsN1Born.lean:325 | N1c-tt and N1e for N1, vertex `R`
-R.15a.3.E.h2z7a | DISFact.GE.lcBasis | UVCatEarsN1Coeff.lean:19 | The slashed basis `(n̸, n̸', T₁, T₂)`
-R.15a.3.E.h2z7a | DISFact.GE.slash_eq_sum | UVCatEarsN1Coeff.lean:23 | A slashed momentum in this basis
-R.15a.3.E.h2z7b | DISFact.GE.vertexNum_slash | UVCatEarsN1Coeff.lean:34 | The vertex numerator of slashed vectors is `−2 a̸ V̸ b̸` (Clifford relation)
-R.15a.3.E.h2z7b | DISFact.GE.vertexNum_slash' | UVCatEarsN1Coeff.lean:41 | 
-R.15a.3.E.h2z7c | DISFact.GE.slash_sandwich | UVCatEarsN1Coeff.lean:46 | A symmetrized sandwich of slashed vectors, from the Clifford relation
-R.15a.3.E.h2z7c | DISFact.GE.lcBasis_sandwich | UVCatEarsN1Coeff.lean:55 | The matrix identity of N1e
-R.15a.3.E.h2z7d | DISFact.GE.lcNum | UVCatEarsN1Coeff.lean:90 | The bilinear numerator of the vertex `V` at the entry `(i, j)`
-R.15a.3.E.h2z7d | DISFact.GE.vertexCoeff_eq_quadCoeff | UVCatEarsN1Coeff.lean:95 | The coefficients `vertexCoeff` in terms of `quadCoeff`
+R.15a.3.E.h2y38a | DISFact.GE.linePerp_withHard | UVCatEarsN1Born.lean:21 | The transverse momentum of a line at `v`, from the one at `0`
+R.15a.3.E.h2y38b | DISFact.GE.loopM | UVCatEarsN1Born.lean:30 | `Mₙ` of the three lines at the outer point `b`
+R.15a.3.E.h2y38b | DISFact.GE.loopRho | UVCatEarsN1Born.lean:35 | `ρₙ` of the three lines at the outer point `b`
+R.15a.3.E.h2y38b | DISFact.GE.loopCoeff_mul_lineMinus | UVCatEarsN1Born.lean:40 | The minus components are `l⁻ + Mₙ`
+R.15a.3.E.h2y38c | DISFact.GE.loneValue_loop_eq | UVCatEarsN1Born.lean:48 | The loop value of N1 in the variables of [R.15a.3.E.h2y34c]
+R.15a.3.E.h2y38d | DISFact.GE.blobWeight_withHard | UVCatEarsN1Born.lean:111 | The blob weight does not depend on the hard loop's `l⁻`
+R.15a.3.E.h2y38e | DISFact.GE.shellBorn | UVCatEarsN1Born.lean:127 | The Born value at the outer point
+R.15a.3.E.h2y38f | DISFact.GE.integral_uvLogCoeff_of_shellLimit | UVCatEarsN1Born.lean:137 | N1c-tt and N1e at one outer point `b` , abstract in the graph
+R.15a.3.E.h2y38f | DISFact.GE.integral_uvLogCoeff_of_twoLegs | UVCatEarsN1Born.lean:198 | [R.15a.3.E.h2y38f] for almost every outer point, from the leg structure [R.15...
+R.15a.3.E.h2y38g | DISFact.CtGraphs.n1L_twoLegs | UVCatEarsN1Born.lean:237 | The leg structure [R.15a.3.E.h2y27d] of N1, vertex `L`, on every labelling
+R.15a.3.E.h2y38g | DISFact.CtGraphs.n1R_twoLegs | UVCatEarsN1Born.lean:263 | The leg structure [R.15a.3.E.h2y27d] of N1, vertex `R`, on every labelling
+R.15a.3.E.h2y38h | DISFact.CtGraphs.n1L_integral_uvLogCoeff | UVCatEarsN1Born.lean:292 | N1c-tt and N1e for N1, vertex `L`
+R.15a.3.E.h2y38h | DISFact.CtGraphs.n1R_integral_uvLogCoeff | UVCatEarsN1Born.lean:325 | N1c-tt and N1e for N1, vertex `R`
+R.15a.3.E.h2y37a | DISFact.GE.lcBasis | UVCatEarsN1Coeff.lean:19 | The slashed basis `(n̸, n̸', T₁, T₂)`
+R.15a.3.E.h2y37a | DISFact.GE.slash_eq_sum | UVCatEarsN1Coeff.lean:23 | A slashed momentum in this basis
+R.15a.3.E.h2y37b | DISFact.GE.vertexNum_slash | UVCatEarsN1Coeff.lean:34 | The vertex numerator of slashed vectors is `−2 a̸ V̸ b̸` (Clifford relation)
+R.15a.3.E.h2y37b | DISFact.GE.vertexNum_slash' | UVCatEarsN1Coeff.lean:41 | 
+R.15a.3.E.h2y37c | DISFact.GE.slash_sandwich | UVCatEarsN1Coeff.lean:46 | A symmetrized sandwich of slashed vectors, from the Clifford relation
+R.15a.3.E.h2y37c | DISFact.GE.lcBasis_sandwich | UVCatEarsN1Coeff.lean:55 | The matrix identity of N1e
+R.15a.3.E.h2y37d | DISFact.GE.lcNum | UVCatEarsN1Coeff.lean:90 | The bilinear numerator of the vertex `V` at the entry `(i, j)`
+R.15a.3.E.h2y37d | DISFact.GE.vertexCoeff_eq_quadCoeff | UVCatEarsN1Coeff.lean:95 | The coefficients `vertexCoeff` in terms of `quadCoeff`
 R.15a.3.E.h2y19 | DISFact.LF.numPoly | UVCatEarsN1Eta.lean:26 | Loop numerator of degree `≤ n − 1` with coefficients `c`
 R.15a.3.E.h2y19 | DISFact.LF.eval_numPoly | UVCatEarsN1Eta.lean:29 | 
 R.15a.3.E.h2y19 | DISFact.LF.natDegree_numPoly | UVCatEarsN1Eta.lean:34 | 

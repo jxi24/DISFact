@@ -1,9 +1,9 @@
 import DISFact.Assembly.ThreeLineLoop
 
 /-!
-# [R.15a.3.E.h2z5] N1e: the `l⁻` integral of the closed form
+# [R.15a.3.E.h2y35] N1e: the `l⁻` integral of the closed form
 
-`yₙ = l⁻ + Mₙ` with pairwise distinct `Mₙ`. `A₀(l⁻)` [R.15a.3.E.h2z1f] vanishes outside
+`yₙ = l⁻ + Mₙ` with pairwise distinct `Mₙ`. `A₀(l⁻)` [R.15a.3.E.h2y31f] vanishes outside
 `(−max M, −min M)` and is affine on each of the two intervals between the points `−Mₙ`. Its integral is
 `iπ [−½(m₀₁ + m₁₀) + ½(m₂₂ + m₃₃)]`: no outer transverse or plus momentum is left.
 -/
@@ -12,24 +12,24 @@ namespace DISFact.LF
 
 open Finset MeasureTheory
 
-/-- **[R.15a.3.E.h2z5a]** The value of the `l⁻` integral, as a coefficient matrix. -/
+/-- **[R.15a.3.E.h2y35a]** The value of the `l⁻` integral, as a coefficient matrix. -/
 noncomputable def tgtMat : Matrix (Fin 4) (Fin 4) ℝ :=
   !![0, -(1 / 2), 0, 0; -(1 / 2), 0, 0, 0; 0, 0, 1 / 2, 0; 0, 0, 0, 1 / 2]
 
 set_option maxRecDepth 8000 in
-/-- **[R.15a.3.E.h2z5b]** The bracket is affine in `l⁻`. -/
+/-- **[R.15a.3.E.h2y35b]** The bracket is affine in `l⁻`. -/
 theorem brMat_affine (M r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k j l : Fin 3) (μ ν : Fin 4) (s : ℝ) :
     brMat (fun n => s + M n) r ρ k j l μ ν = brMat (fun n => 0 + M n) r ρ k j l μ ν +
       (brMat (fun n => 1 + M n) r ρ k j l μ ν - brMat (fun n => 0 + M n) r ρ k j l μ ν) * s := by
   fin_cases μ <;> fin_cases ν <;> simp [brMat, add_sub_add_left_eq_sub] <;> ring
 
-/-- **[R.15a.3.E.h2z5b]** -/
+/-- **[R.15a.3.E.h2y35b]** -/
 theorem continuous_brMat (M r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k j l : Fin 3) (μ ν : Fin 4) :
     Continuous fun s : ℝ => brMat (fun n => s + M n) r ρ k j l μ ν := by
   rw [funext (brMat_affine M r ρ k j l μ ν)]
   fun_prop
 
-/-- **[R.15a.3.E.h2z5b]** The integral of an affine function by the midpoint. -/
+/-- **[R.15a.3.E.h2y35b]** The integral of an affine function by the midpoint. -/
 theorem integral_brMat (M r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k j l : Fin 3) (μ ν : Fin 4) (a b : ℝ) :
     ∫ s in a..b, brMat (fun n => s + M n) r ρ k j l μ ν =
       (b - a) * brMat (fun n => (a + b) / 2 + M n) r ρ k j l μ ν := by
@@ -41,7 +41,7 @@ theorem integral_brMat (M r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k j
   ring
 
 set_option maxRecDepth 8000 in
-/-- **[R.15a.3.E.h2z5c] The coefficients:** the two intervals together, for `t`, `m`, `b` the lines with the
+/-- **[R.15a.3.E.h2y35c] The coefficients:** the two intervals together, for `t`, `m`, `b` the lines with the
 largest, middle and smallest `Mₙ`. -/
 theorem brMat_midpoints {M : Fin 3 → ℝ} (r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) {t m b : Fin 3}
     (h1 : M m - M t ≠ 0) (h2 : M b - M t ≠ 0) (h3 : M m - M b ≠ 0) (μ ν : Fin 4) :
@@ -52,7 +52,7 @@ theorem brMat_midpoints {M : Fin 3 → ℝ} (r : Fin 3 → ℝ) (ρ : Fin 3 → 
   fin_cases μ <;> fin_cases ν <;> simp [brMat, tgtMat, add_sub_add_left_eq_sub] <;>
     rw [← neg_sub (M t) (M b)] at * <;> field_simp <;> ring
 
-/-- **[R.15a.3.E.h2z5d]** The top line is alone exactly for `−M_t < l⁻ < −M_m`. -/
+/-- **[R.15a.3.E.h2y35d]** The top line is alone exactly for `−M_t < l⁻ < −M_m`. -/
 theorem lone_top {s t m b : ℝ} (h1 : b < m) (h2 : m < t) :
     ((s + m) * (s + t) < 0 ∧ (s + b) * (s + t) < 0) ↔ s ∈ Set.Ioo (-t) (-m) := by
   constructor
@@ -63,7 +63,7 @@ theorem lone_top {s t m b : ℝ} (h1 : b < m) (h2 : m < t) :
   · rintro ⟨h, h'⟩
     exact ⟨mul_neg_of_neg_of_pos (by linarith) (by linarith), mul_neg_of_neg_of_pos (by linarith) (by linarith)⟩
 
-/-- **[R.15a.3.E.h2z5d]** The bottom line is alone exactly for `−M_m < l⁻ < −M_b`. -/
+/-- **[R.15a.3.E.h2y35d]** The bottom line is alone exactly for `−M_m < l⁻ < −M_b`. -/
 theorem lone_bot {s t m b : ℝ} (h1 : b < m) (h2 : m < t) :
     ((s + m) * (s + b) < 0 ∧ (s + t) * (s + b) < 0) ↔ s ∈ Set.Ioo (-m) (-b) := by
   constructor
@@ -74,7 +74,7 @@ theorem lone_bot {s t m b : ℝ} (h1 : b < m) (h2 : m < t) :
   · rintro ⟨h, h'⟩
     exact ⟨mul_neg_of_pos_of_neg (by linarith) (by linarith), mul_neg_of_pos_of_neg (by linarith) (by linarith)⟩
 
-/-- **[R.15a.3.E.h2z5d]** The middle line is never alone. -/
+/-- **[R.15a.3.E.h2y35d]** The middle line is never alone. -/
 theorem not_lone_mid {s t m b : ℝ} (h1 : b < m) (h2 : m < t) :
     ¬ ((s + t) * (s + m) < 0 ∧ (s + b) * (s + m) < 0) := by
   rintro ⟨h, h'⟩
@@ -82,24 +82,24 @@ theorem not_lone_mid {s t m b : ℝ} (h1 : b < m) (h2 : m < t) :
     linarith [h.1, h.2, h'.1, h'.2]
 
 open Classical in
-/-- **[R.15a.3.E.h2z5e]** The term of the line `k` in [R.15a.3.E.h2z1f], with the two other lines named. -/
+/-- **[R.15a.3.E.h2y35e]** The term of the line `k` in [R.15a.3.E.h2y31f], with the two other lines named. -/
 noncomputable def loneTerm (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) (k j l : Fin 3) : ℂ :=
   if y j * y k < 0 ∧ y l * y k < 0 then Real.pi * Complex.I *
     (((if y k < 0 then -1 else 1) / ((y j - y k) * (y l - y k)) : ℝ) *
       ∑ μ, ∑ ν, (brMat y r ρ k j l μ ν : ℂ) * m μ ν) else 0
 
-/-- **[R.15a.3.E.h2z5e]** -/
+/-- **[R.15a.3.E.h2y35e]** -/
 theorem loneTerm_comm (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) (k j l : Fin 3) :
     loneTerm y r ρ m k j l = loneTerm y r ρ m k l j := by
   simp only [loneTerm, brMat_comm y r ρ k j l, and_comm (a := y j * y k < 0), mul_comm (y j - y k)]
 
-/-- **[R.15a.3.E.h2z5e]** -/
+/-- **[R.15a.3.E.h2y35e]** -/
 theorem loopA0_eq_loneTerm (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) :
     loopA0 y r ρ m = ∑ k, loneTerm y r ρ m k (k + 1) (k + 2) := by
   refine Finset.sum_congr rfl fun k _ => ?_
   simp only [loneTerm, loneBracket_eq, Lone, lonePref]
 
-/-- **[R.15a.3.E.h2z5e]** With the lines ordered in any way. -/
+/-- **[R.15a.3.E.h2y35e]** With the lines ordered in any way. -/
 theorem loopA0_eq_three (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) {t c b : Fin 3}
     (h1 : t ≠ c) (h2 : t ≠ b) (h3 : c ≠ b) :
     loopA0 y r ρ m = loneTerm y r ρ m t c b + loneTerm y r ρ m c t b + loneTerm y r ρ m b c t := by
@@ -115,7 +115,7 @@ theorem loopA0_eq_three (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m 
     Finset.sum_singleton, key t c b h1 h2 h3, key c t b h1.symm h3 h2, key b c t h3.symm h2.symm h1.symm]
   ring
 
-/-- **[R.15a.3.E.h2z5f]** On one interval: `A₀` is a continuous function times an indicator. -/
+/-- **[R.15a.3.E.h2y35f]** On one interval: `A₀` is a continuous function times an indicator. -/
 theorem integral_interval (M r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) (k j l : Fin 3)
     (c a b : ℝ) (hab : a ≤ b) {f : ℝ → ℂ} (hf : f = (Set.Ioo a b).indicator fun s =>
       Real.pi * Complex.I * ((c : ℂ) * ∑ μ, ∑ ν, (brMat (fun n => s + M n) r ρ k j l μ ν : ℂ) * m μ ν)) :
@@ -142,7 +142,7 @@ theorem integral_interval (M r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (
   rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_ofReal, integral_brMat]
   push_cast; ring
 
-/-- **[R.15a.3.E.h2z5g]** N1e for lines ordered as `M_b < M_c < M_t`. -/
+/-- **[R.15a.3.E.h2y35g]** N1e for lines ordered as `M_b < M_c < M_t`. -/
 theorem integral_loopA0_of_lt {M : Fin 3 → ℝ} (r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ)
     {t c b : Fin 3} (h1 : M b < M c) (h2 : M c < M t) :
     Integrable (fun s : ℝ => loopA0 (fun n => s + M n) r ρ m) ∧
@@ -185,7 +185,7 @@ theorem integral_loopA0_of_lt {M : Fin 3 → ℝ} (r : Fin 3 → ℝ) (ρ : Fin 
   rw [← add_mul, ← Complex.ofReal_add, brMat_comm _ r ρ b c t,
     brMat_midpoints r ρ (sub_ne_zero.2 h2.ne) (sub_ne_zero.2 (h1.trans h2).ne) (sub_ne_zero.2 h1.ne')]
 
-/-- **[R.15a.3.E.h2z5h] N1e:** for pairwise distinct `Mₙ`, `l⁻ ↦ A₀(l⁻)` is integrable and its integral is
+/-- **[R.15a.3.E.h2y35h] N1e:** for pairwise distinct `Mₙ`, `l⁻ ↦ A₀(l⁻)` is integrable and its integral is
 `iπ [−½(m₀₁ + m₁₀) + ½(m₂₂ + m₃₃)]`, for every numerator `m`. -/
 theorem integral_loopA0 {M : Fin 3 → ℝ} (hM : Function.Injective M) (r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ)
     (m : Fin 4 → Fin 4 → ℂ) :
@@ -211,7 +211,7 @@ theorem integral_loopA0 {M : Fin 3 → ℝ} (hM : Function.Injective M) (r : Fin
 
 /-! ### With an integrable weight in the plus components -/
 
-/-- **[R.15a.3.E.h2z6a]** The closed form is affine in `r`. -/
+/-- **[R.15a.3.E.h2y36a]** The closed form is affine in `r`. -/
 theorem loopA0_affine (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) :
     loopA0 y r ρ m = loopA0 y 0 ρ m +
       ∑ n, (r n : ℂ) * (loopA0 y (Pi.single n 1) ρ m - loopA0 y 0 ρ m) := by
@@ -246,7 +246,7 @@ theorem loopA0_affine (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : 
     exact alg _ _ _ _ _
   · simp only [h, ite_false, sub_self, mul_zero, Finset.sum_const_zero, add_zero]
 
-/-- **[R.15a.3.E.h2z6b] N1e under the blob:** for `w` integrable, `|rₙ| ≤ R` where `w ≠ 0`, and pairwise distinct
+/-- **[R.15a.3.E.h2y36b] N1e under the blob:** for `w` integrable, `|rₙ| ≤ R` where `w ≠ 0`, and pairwise distinct
 `Mₙ`, the `l⁻` integral of `∫ w(a) A₀(l⁻, r(a))` is `iπ [−½(m₀₁ + m₁₀) + ½(m₂₂ + m₃₃)] ∫ w`. -/
 theorem integral_weighted_loopA0 {α : Type*} [MeasurableSpace α] {μ : Measure α} {w : α → ℂ}
     (hw : Integrable w μ) {r : α → Fin 3 → ℝ} (hr : Measurable r) {R : ℝ} (hwr : ∀ a, w a ≠ 0 → r a ∈ rBox R)

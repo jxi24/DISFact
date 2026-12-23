@@ -2,7 +2,7 @@ import DISFact.Assembly.UVCatEarsN1Eta
 import DISFact.Assembly.ShellAverage
 
 /-!
-# [R.15a.3.E.h2z] N1c-tt: the coefficient of `1/t` of a three-line loop
+# [R.15a.3.E.h2y31] N1c-tt: the coefficient of `1/t` of a three-line loop
 
 Three lines `n = a, b, g` with momenta `l + (rₙ, Mₙ, ρₙ)`; `yₙ = l⁻ + Mₙ`, `xₙ = S yₙ`, `Eₙ = S|v + ρₙ|²`, `S = ±1`.
 The numerator is bilinear in the momenta of `a` and `b`: `Σ_{μν} P_μ Q_ν m_{μν}`, components
@@ -14,17 +14,17 @@ namespace DISFact.LF
 
 open Finset
 
-/-- **[R.15a.3.E.h2z1a]** The line `k` is alone on its side of the real axis. -/
+/-- **[R.15a.3.E.h2y31a]** The line `k` is alone on its side of the real axis. -/
 def Lone (y : Fin 3 → ℝ) (k : Fin 3) : Prop := y (k + 1) * y k < 0 ∧ y (k + 2) * y k < 0
 
-/-- **[R.15a.3.E.h2z1b]** Components of a line momentum: plus, minus, transverse. -/
+/-- **[R.15a.3.E.h2y31b]** Components of a line momentum: plus, minus, transverse. -/
 def lineVec (p m : ℝ) (t : Fin 2 → ℝ) : Fin 4 → ℝ := ![p, m, t 0, t 1]
 
-/-- **[R.15a.3.E.h2z1c]** The coefficients in `z` of `Σ_{μν} (P + z e₊)_μ (Q + z e₊)_ν m_{μν}`. -/
+/-- **[R.15a.3.E.h2y31c]** The coefficients in `z` of `Σ_{μν} (P + z e₊)_μ (Q + z e₊)_ν m_{μν}`. -/
 noncomputable def quadCoeff (m : Fin 4 → Fin 4 → ℂ) (P Q : Fin 4 → ℝ) : Fin 3 → ℂ :=
   ![∑ μ, ∑ ν, (P μ * Q ν : ℂ) * m μ ν, ∑ ν, (Q ν : ℂ) * m 0 ν + ∑ μ, (P μ : ℂ) * m μ 0, m 0 0]
 
-/-- **[R.15a.3.E.h2z1d]** The Dirac bracket of the closed form for the lone line `k` (B67), in terms of
+/-- **[R.15a.3.E.h2y31d]** The Dirac bracket of the closed form for the lone line `k` (B67), in terms of
 the bilinear numerator `m` (`m_{μν} = M_μ V M_ν`, `M = (n̸, n̸', T₁, T₂)`). -/
 noncomputable def loneBracket (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ)
     (k : Fin 3) : ℂ :=
@@ -41,19 +41,19 @@ noncomputable def loneBracket (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → �
     ((W 1 0 : ℝ) : ℂ) * m 0 2 + ((W 1 1 : ℝ) : ℂ) * m 0 3 +
     ((W 0 0 : ℝ) : ℂ) * m 2 0 + ((W 0 1 : ℝ) : ℂ) * m 3 0 + (y k : ℂ) * (m 2 2 + m 3 3)
 
-/-- **[R.15a.3.E.h2z1e]** The factor `sgn(y_k)/∏ⱼ (yⱼ − y_k)`. -/
+/-- **[R.15a.3.E.h2y31e]** The factor `sgn(y_k)/∏ⱼ (yⱼ − y_k)`. -/
 noncomputable def lonePref (y : Fin 3 → ℝ) (k : Fin 3) : ℝ :=
   (if y k < 0 then -1 else 1) / ((y (k + 1) - y k) * (y (k + 2) - y k))
 
 open Classical in
-/-- **[R.15a.3.E.h2z1f] The closed form of `A₀`** (B67), for the numerator `−2 Σ P_μ Q_ν m_{μν}`: `iπ` times
+/-- **[R.15a.3.E.h2y31f] The closed form of `A₀`** (B67), for the numerator `−2 Σ P_μ Q_ν m_{μν}`: `iπ` times
 the bracket of the line that is alone on its side; `0` if all `yₙ` have one sign. -/
 noncomputable def loopA0 (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) : ℂ :=
   ∑ k, if Lone y k then Real.pi * Complex.I * (lonePref y k * loneBracket y r ρ m k) else 0
 
 /-! ### The loop value as a sum over lone lines -/
 
-/-- **[R.15a.3.E.h2z2a]** -/
+/-- **[R.15a.3.E.h2y32a]** -/
 theorem eval_quadCoeff (m : Fin 4 → Fin 4 → ℂ) (P Q : Fin 4 → ℝ) (z : ℂ) :
     (numPoly (quadCoeff m P Q)).eval z =
       ∑ μ, ∑ ν, ((P μ + if μ = 0 then z else 0) * (Q ν + if ν = 0 then z else 0)) * m μ ν := by
@@ -61,7 +61,7 @@ theorem eval_quadCoeff (m : Fin 4 → Fin 4 → ℂ) (P Q : Fin 4 → ℝ) (z : 
   simp [quadCoeff, Fin.sum_univ_succ]
   ring
 
-/-- **[R.15a.3.E.h2z2b]** -/
+/-- **[R.15a.3.E.h2y32b]** -/
 theorem residue_three (z : Fin 3 → ℂ) (P : Polynomial ℂ) (k : Fin 3) :
     residue z P k = P.eval (z k) * ((z k - z (k + 1))⁻¹ * (z k - z (k + 2))⁻¹) := by
   have h : univ.erase k = {k + 1, k + 2} := by revert k; decide
@@ -69,7 +69,7 @@ theorem residue_three (z : Fin 3 → ℂ) (P : Polynomial ℂ) (k : Fin 3) :
   rw [residue, h, Finset.prod_pair h', div_eq_mul_inv, mul_inv]
 
 open Classical in
-/-- **[R.15a.3.E.h2z2c]** `loneValue` for three lines: a constant and the residues of the lone lines. -/
+/-- **[R.15a.3.E.h2y32c]** `loneValue` for three lines: a constant and the residues of the lone lines. -/
 theorem loneValue_three {x : Fin 3 → ℝ} (hx : ∀ n, x n ≠ 0) (r E : Fin 3 → ℝ) (c : Fin 3 → ℂ) (η : ℝ) :
     loneValue x r E c η = (∏ j, (2 * (x j : ℂ)))⁻¹ * (2 * Real.pi * Complex.I *
       ((if (univ.filter fun j => x j < 0).card ≤ 1 then 0 else c 2) +
@@ -93,18 +93,18 @@ theorem loneValue_three {x : Fin 3 → ℝ} (hx : ∀ n, x n ≠ 0) (r E : Fin 3
 
 /-! ### The scaled residue of the lone line -/
 
-/-- **[R.15a.3.E.h2z3a]** A quadratic polynomial in `δ` whose linear coefficient is linear in `(cos φ, sin φ)`. -/
+/-- **[R.15a.3.E.h2y33a]** A quadratic polynomial in `δ` whose linear coefficient is linear in `(cos φ, sin φ)`. -/
 noncomputable def angQuad (a : ℝ) (α : Fin 2 → ℝ) (c : (Fin 3 → ℝ) → ℝ) (δ : ℝ) (p : ℝ × (Fin 3 → ℝ)) : ℝ :=
   a + (α 0 * Real.cos p.1 + α 1 * Real.sin p.1) * δ + c p.2 * δ ^ 2
 
-/-- **[R.15a.3.E.h2z3a]** -/
+/-- **[R.15a.3.E.h2y33a]** -/
 theorem parityExp_angQuad (K : Set (ℝ × (Fin 3 → ℝ))) (a : ℝ) (α : Fin 2 → ℝ) {c : (Fin 3 → ℝ) → ℝ}
     (hc : Continuous c) : ParityExp angleRefl K (angQuad a α c) (fun _ => a)
       (fun p => α 0 * Real.cos p.1 + α 1 * Real.sin p.1) (fun p => c p.2) :=
   ParityExp.quadratic (by fun_prop) (by fun_prop) (hc.comp continuous_snd)
     (fun p => ⟨rfl, by simp only [angleRefl, Real.cos_add_pi, Real.sin_add_pi]; ring, rfl⟩) fun _ _ => rfl
 
-/-- **[R.15a.3.E.h2z3b]** The `δ²` coefficient, averaged over the angle, of
+/-- **[R.15a.3.E.h2y33b]** The `δ²` coefficient, averaged over the angle, of
 `(a + α·ω δ + a₂δ²)(b + β·ω δ + b₂δ²)/((d + g·ω δ + d₂δ²)(e + h·ω δ + e₂δ²))`. -/
 noncomputable def avgFour (a b d e : ℝ) (α β g h : Fin 2 → ℝ) (a₂ b₂ d₂ e₂ : ℝ) : ℝ :=
   (a₂ * b + a * b₂) / (d * e) + (α 0 * β 0 + α 1 * β 1) / (2 * (d * e)) -
@@ -112,7 +112,7 @@ noncomputable def avgFour (a b d e : ℝ) (α β g h : Fin 2 → ℝ) (a₂ b₂
     a * b / (d * e) * ((g 0 ^ 2 + g 1 ^ 2) / (2 * d ^ 2) - d₂ / d + (h 0 ^ 2 + h 1 ^ 2) / (2 * e ^ 2) - e₂ / e +
       (g 0 * h 0 + g 1 * h 1) / (2 * (d * e)))
 
-/-- **[R.15a.3.E.h2z3c]** -/
+/-- **[R.15a.3.E.h2y33c]** -/
 theorem avgExp_four (R : ℝ) (a b : ℝ) {d e : ℝ} (hd : d ≠ 0) (he : e ≠ 0) (α β g h : Fin 2 → ℝ)
     {a₂ b₂ d₂ e₂ : (Fin 3 → ℝ) → ℝ} (ha : Continuous a₂) (hb : Continuous b₂) (hd₂ : Continuous d₂)
     (he₂ : Continuous e₂) :
@@ -146,31 +146,31 @@ theorem avgExp_four (R : ℝ) (a b : ℝ) {d e : ℝ} (hd : d ≠ 0) (he : e ≠
   field_simp
   ring
 
-/-- **[R.15a.3.E.h2z3d]** Coefficients of the scaled momentum of the line `c` at the pole of the line `k`. -/
+/-- **[R.15a.3.E.h2y33d]** Coefficients of the scaled momentum of the line `c` at the pole of the line `k`. -/
 noncomputable def vec0 (y : Fin 3 → ℝ) (k : Fin 3) : Fin 4 → ℝ := ![1 / (2 * y k), 0, 0, 0]
 
-/-- **[R.15a.3.E.h2z3d]** -/
+/-- **[R.15a.3.E.h2y33d]** -/
 noncomputable def vec1 (y : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k : Fin 3) : Fin 4 → Fin 2 → ℝ :=
   ![fun i => ρ k i / y k, fun _ => 0, ![1, 0], ![0, 1]]
 
-/-- **[R.15a.3.E.h2z3d]** -/
+/-- **[R.15a.3.E.h2y33d]** -/
 noncomputable def vec2 (y : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k c : Fin 3) (r : Fin 3 → ℝ) : Fin 4 → ℝ :=
   ![(ρ k 0 ^ 2 + ρ k 1 ^ 2) / (2 * y k) + r c - r k, y c, ρ c 0, ρ c 1]
 
-/-- **[R.15a.3.E.h2z3d]** Coefficients of the scaled pole difference `z_k − z_j`. -/
+/-- **[R.15a.3.E.h2y33d]** Coefficients of the scaled pole difference `z_k − z_j`. -/
 noncomputable def gap1 (y : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k j : Fin 3) (i : Fin 2) : ℝ :=
   ρ k i / y k - ρ j i / y j
 
-/-- **[R.15a.3.E.h2z3d]** -/
+/-- **[R.15a.3.E.h2y33d]** -/
 noncomputable def gap2 (y : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k j : Fin 3) (r : Fin 3 → ℝ) : ℝ :=
   (ρ k 0 ^ 2 + ρ k 1 ^ 2) / (2 * y k) - (ρ j 0 ^ 2 + ρ j 1 ^ 2) / (2 * y j) - r k + r j
 
-/-- **[R.15a.3.E.h2z3d]** -/
+/-- **[R.15a.3.E.h2y33d]** -/
 theorem continuous_vec2 (y : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k c : Fin 3) (μ : Fin 4) :
     Continuous fun r => vec2 y ρ k c r μ := by
   fin_cases μ <;> simp only [vec2] <;> simp <;> fun_prop
 
-/-- **[R.15a.3.E.h2z3e]** The bracket coefficients as a matrix; `k` the lone line, `j`, `l` the others. -/
+/-- **[R.15a.3.E.h2y33e]** The bracket coefficients as a matrix; `k` the lone line, `j`, `l` the others. -/
 noncomputable def brMat (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k j l : Fin 3) : Matrix (Fin 4) (Fin 4) ℝ :=
   let G : Fin 3 → Fin 2 → ℝ := fun j i => (ρ j i - ρ k i) / (y j - y k)
   let W : Fin 3 → Fin 2 → ℝ := fun c i => ρ c i - ρ k i + y k * (G j i + G l i)
@@ -181,19 +181,19 @@ noncomputable def brMat (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k 
     y 1, W 1 0, W 1 1;
     y 0, 0, 0, 0; W 0 0, 0, y k, 0; W 0 1, 0, 0, y k]
 
-/-- **[R.15a.3.E.h2z3e]** -/
+/-- **[R.15a.3.E.h2y33e]** -/
 theorem brMat_comm (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k j l : Fin 3) :
     brMat y r ρ k j l = brMat y r ρ k l j := by
   ext μ ν
   fin_cases μ <;> fin_cases ν <;> simp [brMat] <;> first | ring1 | exact Or.inl (by ring)
 
-/-- **[R.15a.3.E.h2z3e]** -/
+/-- **[R.15a.3.E.h2y33e]** -/
 theorem loneBracket_eq (y r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) (k : Fin 3) :
     loneBracket y r ρ m k = ∑ μ, ∑ ν, (brMat y r ρ k (k + 1) (k + 2) μ ν : ℂ) * m μ ν := by
   simp [loneBracket, brMat, Fin.sum_univ_four]
   ring
 
-/-- **[R.15a.3.E.h2z3f]** One transverse component of the coefficient `(0, 0)`; `D = y_j − p`, `F = y_l − p`. -/
+/-- **[R.15a.3.E.h2y33f]** One transverse component of the coefficient `(0, 0)`; `D = y_j − p`, `F = y_l − p`. -/
 theorem coeff00_perp {p D F : ℝ} (hp : p ≠ 0) (hD : D ≠ 0) (hF : F ≠ 0) (h1 : p + D ≠ 0) (h2 : p + F ≠ 0)
     (u v w : ℝ) :
     (u ^ 2 / (2 * p) * (1 / (2 * p)) + 1 / (2 * p) * (u ^ 2 / (2 * p))) /
@@ -214,7 +214,7 @@ theorem coeff00_perp {p D F : ℝ} (hp : p ≠ 0) (hD : D ≠ 0) (hF : F ≠ 0) 
   field_simp
   ring
 
-/-- **[R.15a.3.E.h2z3f]** The plus components in the coefficient `(0, 0)`. -/
+/-- **[R.15a.3.E.h2y33f]** The plus components in the coefficient `(0, 0)`. -/
 theorem coeff00_plus {p D F : ℝ} (hp : p ≠ 0) (hD : D ≠ 0) (hF : F ≠ 0) (h1 : p + D ≠ 0) (h2 : p + F ≠ 0)
     (a b k j l : ℝ) :
     ((a - k) * (1 / (2 * p)) + 1 / (2 * p) * (b - k)) / (D / (2 * p * (p + D)) * (F / (2 * p * (p + F)))) +
@@ -225,7 +225,7 @@ theorem coeff00_plus {p D F : ℝ} (hp : p ≠ 0) (hD : D ≠ 0) (hF : F ≠ 0) 
   field_simp
   ring
 
-/-- **[R.15a.3.E.h2z3f]** The coefficient `(0, 0)`. -/
+/-- **[R.15a.3.E.h2y33f]** The coefficient `(0, 0)`. -/
 theorem coeff00 {p D F : ℝ} (hp : p ≠ 0) (hD : D ≠ 0) (hF : F ≠ 0) (h1 : p + D ≠ 0) (h2 : p + F ≠ 0)
     (a b k j l u v w u' v' w' : ℝ) :
     avgFour (1 / (2 * p)) (1 / (2 * p)) (D / (2 * p * (p + D))) (F / (2 * p * (p + F)))
@@ -247,7 +247,7 @@ theorem coeff00 {p D F : ℝ} (hp : p ≠ 0) (hD : D ≠ 0) (hF : F ≠ 0) (h1 :
   generalize F / (2 * p * (p + F)) = f at *
   linear_combination e + e' + e''
 
-/-- **[R.15a.3.E.h2z3f]** The coefficient `(0, i)`: one transverse component `α = e_i`, `x = ρ_i` of the other line. -/
+/-- **[R.15a.3.E.h2y33f]** The coefficient `(0, i)`: one transverse component `α = e_i`, `x = ρ_i` of the other line. -/
 theorem coeff0i {p D F : ℝ} (hp : p ≠ 0) (hD : D ≠ 0) (hF : F ≠ 0) (h1 : p + D ≠ 0) (h2 : p + F ≠ 0)
     (x u v w : ℝ) :
     1 / (2 * p) * x / (D / (2 * p * (p + D)) * (F / (2 * p * (p + F)))) +
@@ -258,7 +258,7 @@ theorem coeff0i {p D F : ℝ} (hp : p ≠ 0) (hD : D ≠ 0) (hF : F ≠ 0) (h1 :
   field_simp
   ring
 
-/-- **[R.15a.3.E.h2z3f]** The averaged residue coefficients are the bracket coefficients. -/
+/-- **[R.15a.3.E.h2y33f]** The averaged residue coefficients are the bracket coefficients. -/
 theorem avgFour_eq_brCoeff {y : Fin 3 → ℝ} (r : Fin 3 → ℝ) (ρ : Fin 3 → Fin 2 → ℝ) (k : Fin 3)
     (hk : y k ≠ 0) (h1 : y (k + 1) ≠ 0) (h2 : y (k + 2) ≠ 0) (d1 : y (k + 1) - y k ≠ 0)
     (d2 : y (k + 2) - y k ≠ 0) (μ ν : Fin 4) :
@@ -339,7 +339,7 @@ theorem avgFour_eq_brCoeff {y : Fin 3 → ℝ} (r : Fin 3 → ℝ) (ρ : Fin 3 �
   | 2, 2 => rw [b22, b0 2 h20, v2, ← hdf]; simp [avgFour]
   | 3, 3 => rw [b33, b0 3 h30, v3, ← hdf]; simp [avgFour]
 
-/-- **[R.15a.3.E.h2z4a]** The residue of the lone line at `|v|² = t` in the scaled variables, `δ = 1/√t`. -/
+/-- **[R.15a.3.E.h2y34a]** The residue of the lone line at `|v|² = t` in the scaled variables, `δ = 1/√t`. -/
 theorem residue_scaled {y : Fin 3 → ℝ} (hy : ∀ n, y n ≠ 0) (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ)
     {S : ℝ} (hS : S = 1 ∨ S = -1) {tt : ℝ} (ht : 1 ≤ tt) (φ : ℝ) (r : Fin 3 → ℝ) (k : Fin 3)
     (v : Fin 2 → ℝ) (hv : v = ![Real.sqrt tt * Real.cos φ, Real.sqrt tt * Real.sin φ]) :
@@ -400,7 +400,7 @@ theorem residue_scaled {y : Fin 3 → ℝ} (hy : ∀ n, y n ≠ 0) (ρ : Fin 3 �
   exact key _ _ _ _ _ _ _ (mul_inv_cancel₀ ht0)
 
 open Classical in
-/-- **[R.15a.3.E.h2z4b]** The averaged expansion of one term of [R.15a.3.E.h2z2c]. -/
+/-- **[R.15a.3.E.h2y34b]** The averaged expansion of one term of [R.15a.3.E.h2y32c]. -/
 theorem avgExp_loneTerm {y : Fin 3 → ℝ} (hy : ∀ n, y n ≠ 0) (ρ : Fin 3 → Fin 2 → ℝ)
     (m : Fin 4 → Fin 4 → ℂ) {S : ℝ} (hS : S = 1 ∨ S = -1) (R : ℝ) (k : Fin 3)
     (hk1 : y (k + 1) ≠ y k) (hk2 : y (k + 2) ≠ y k) :
@@ -431,16 +431,16 @@ theorem avgExp_loneTerm {y : Fin 3 → ℝ} (hy : ∀ n, y n ≠ 0) (ρ : Fin 3 
   push_cast
   ring
 
-/-- **[R.15a.3.E.h2z4c]** A lone line has a pole different from the two others. -/
+/-- **[R.15a.3.E.h2y34c]** A lone line has a pole different from the two others. -/
 theorem Lone.ne {y : Fin 3 → ℝ} {k : Fin 3} (h : Lone y k) : y (k + 1) ≠ y k ∧ y (k + 2) ≠ y k :=
   ⟨fun e => (mul_self_nonneg (y k)).not_gt (by simpa only [e] using h.1),
     fun e => (mul_self_nonneg (y k)).not_gt (by simpa only [e] using h.2)⟩
 
 open Classical in
-/-- **[R.15a.3.E.h2z4c] N1c-tt:** for all `yₙ ≠ 0` (two lines on the same side may have equal `yₙ`; the lone line
-differs from both by its sign, [R.15a.3.E.h2z4c] `Lone.ne`), the angle average of the loop value
+/-- **[R.15a.3.E.h2y34c] N1c-tt:** for all `yₙ ≠ 0` (two lines on the same side may have equal `yₙ`; the lone line
+differs from both by its sign, [R.15a.3.E.h2y34c] `Lone.ne`), the angle average of the loop value
 [R.15a.3.E.h2y19f] at `|v|² = t`, numerator `−2 Σ P_μ Q_ν m_{μν}`, is `G₀ + A₀(r)/t + O(1/t²)`, uniformly for
-`|rₙ| ≤ R`; `G₀` does not depend on `r`, and `A₀` is the closed form [R.15a.3.E.h2z1f]. -/
+`|rₙ| ≤ R`; `G₀` does not depend on `r`, and `A₀` is the closed form [R.15a.3.E.h2y31f]. -/
 theorem avgExp_loneValue {y : Fin 3 → ℝ} (hy : ∀ n, y n ≠ 0)
     (ρ : Fin 3 → Fin 2 → ℝ) (m : Fin 4 → Fin 4 → ℂ) {S : ℝ} (hS : S = 1 ∨ S = -1) (R : ℝ) :
     ∃ G₀ : ℂ, AvgExp R (fun tt φ r => loneValue (fun n => S * y n) r
