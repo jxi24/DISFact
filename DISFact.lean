@@ -204,6 +204,7 @@ import DISFact.Assembly.WitnessStruckLine
 import DISFact.Assembly.WitnessStruckLink
 import DISFact.Assembly.WitnessStruckPole
 import DISFact.Assembly.WitnessStruckProjected
+import DISFact.Assembly.WitnessStruckRays
 import DISFact.Assembly.WitnessStruckReal
 import DISFact.Assembly.WitnessStruckReduce
 import DISFact.Assembly.WitnessStruckRegion

@@ -2803,14 +2803,15 @@ noncomputable def hardCutOf (t : Term Γ) : Option (Fin (cutReps (Γ := Γ)).len
 [GE.E15m6], and its exact solve is only the coordinate map `ℓₖ⁺ ↦ k⁻` of [GE.E14m]. Without a hard cut line (exact graphs,
 PDF graphs) it is `t`. -/
 noncomputable def cutTerm (t : Term Γ) (i : Fin (cutReps (Γ := Γ)).length) : Term Γ :=
-  match hardCutOf t with
-  | none => t
-  | some i' => if i = i' then t else t.factorTerm
+  { t with kin := match hardCutOf t with
+      | none => t.kin
+      | some i' => if i = i' then t.kin else t.factorTerm.kin }
 
 /-- **[GE.E14u1]** Without a hard cut line every cut line reads the term itself: nothing changes for exact terms. -/
 theorem cutTerm_of_none (t : Term Γ) (h : hardCutOf t = none) (i : Fin (cutReps (Γ := Γ)).length) :
     cutTerm t i = t := by
-  simp [cutTerm, h]
+  unfold cutTerm
+  rw [h] <;> rfl
 
 /-- **[GE.E14u2]** A term without `hardPlus` has no hard cut line. -/
 theorem cutTerm_of_hardPlus_none (t : Term Γ) (h : t.hardPlus = none) (i : Fin (cutReps (Γ := Γ)).length) :
@@ -2820,7 +2821,10 @@ theorem cutTerm_of_hardPlus_none (t : Term Γ) (h : t.hardPlus = none) (i : Fin 
 /-- **[GE.E14u3]** The hard cut line reads the term itself. -/
 theorem cutTerm_of_hard (t : Term Γ) {i : Fin (cutReps (Γ := Γ)).length} (h : hardCutOf t = some i) :
     cutTerm t i = t := by
-  simp [cutTerm, h]
+  unfold cutTerm
+  rw [h]
+  dsimp only
+  rw [ite_eq_left rfl] <;> rfl
 
 /-- **[GE.E14u4]** With a single cut line nothing changes: it is the hard one, or there is none (`k ≤ 1`). -/
 theorem cutTerm_of_subsingleton [Subsingleton (Fin (cutReps (Γ := Γ)).length)] (t : Term Γ)
@@ -2838,7 +2842,10 @@ theorem cutTerm_of_length_le_one (t : Term Γ) (h : (cutReps (Γ := Γ)).length 
 /-- **[GE.E14u5]** The other cut lines of a term with a hard cut line read the factor term. -/
 theorem cutTerm_of_ne (t : Term Γ) {i i' : Fin (cutReps (Γ := Γ)).length} (h : hardCutOf t = some i') (hne : i ≠ i') :
     cutTerm t i = t.factorTerm := by
-  simp [cutTerm, h, hne]
+  unfold cutTerm
+  rw [h]
+  dsimp only
+  rw [ite_eq_right hne] <;> rfl
 
 /-- **[GE.E14j] The solved minus components.** The cut lines' minus components are linear in the
 solve loops' ones: `pᵢ⁻ = pᵢ⁻(free part) + Σ_{i'} A i i' m_{i'}`. So the cut `δ⁺` fix

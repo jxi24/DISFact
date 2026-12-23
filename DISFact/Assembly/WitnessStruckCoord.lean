@@ -6,7 +6,7 @@ import DISFact.Graphs.QuarkFirst
 
 In the canonical routing the two chords of a struck-line graph are the gluon ([GE.7b9]) and one target leg, for every
 labelling, so `StruckBasis` holds. The photon tree [GE.7c'] is not searched along quark lines first: in some labellings
-the photon momentum runs through the gluon (`exists_qCoeff_gluon_ne_zero`, blocker B126).
+the photon momentum runs through the gluon (`exists_qCoeff_gluon_ne_zero`). No value depends on that since B126 (B).
 -/
 
 namespace DISFact
@@ -213,8 +213,7 @@ theorem StruckGraph.exists_basis (S : StruckGraph Γ f T p q x y a b c g l r) (h
 
 /-- **[P5.V.d2] (TODO)** The routing [GE.7] of a struck-line graph is the canonical one off `⋃_R A(R)`. True because a photon
 path off `⋃_R A(R)` exists ([GE.7t]) and can only be `x, p, q, y`, so the photon tree reaches both currents and the checks
-[GE.7o] hold ([GE.7q.h63] proves them for the empty avoided set). To be proved after the decision on B126, which may change
-the photon tree. -/
+[GE.7o] hold ([GE.7q.h63] proves them for the empty avoided set). -/
 theorem StruckGraph.canonicalRoutingAvoiding_isSome (_S : StruckGraph Γ f T p q x y a b c g l r) (_hD : Γ.IsDIS)
     (_hg : Γ.g.gPower ≤ 2) : (canonicalRoutingAvoiding Γ Γ.regionUnion).isSome = true := by
   sorry
