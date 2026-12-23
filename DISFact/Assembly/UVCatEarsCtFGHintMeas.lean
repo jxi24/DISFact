@@ -1,5 +1,6 @@
 import DISFact.Assembly.PartnerIdentityIntegrable
-import DISFact.Assembly.UVCatEarsCtFGNull
+import DISFact.Assembly.UVCatEarsCtFGDCT
+import DISFact.Assembly.UVCatEarsHaarNull
 import DISFact.Assembly.UVCatEarsCtFGHintMaj
 
 /-!
