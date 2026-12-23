@@ -879,6 +879,16 @@ P0.G4.h97 | DISFact.DR.benign_piece | SplitMasslessCore.lean:277 | Benign pieces
 P0.G4.h98 | DISFact.DR.exists_sep | SplitMasslessCore.lean:292 | Distinct massless points are uniformly separated
 P0.G4.h99 | DISFact.DR.splitGood_hardLoop_distinct | SplitMasslessCore.lean:311 | The massless hard loop with distinct massless points is good
 P0.G4.h100 | DISFact.DR.masslessHardLoopGood_of_pos | SplitMasslessCore.lean:432 | The massless hard loop is good ([P0.G4.d1], for `r ≥ 1`)
+R.15a.3.E.h2m11a | DISFact.DR.nonempty_radialAdmissible_neg | SplitNeg.lean:16 | Radial admissibility passes to the negated profile
+R.15a.3.E.h2m11b | DISFact.DR.radialDRAny_neg | SplitNeg.lean:21 | The radial continuation is odd (every profile, every `s`)
+R.15a.3.E.h2m11c | DISFact.DR.transverseDR_neg | SplitNeg.lean:35 | The transverse continuation is odd
+R.15a.3.E.h2m11d | DISFact.DR.ContinuesPiece.neg | SplitNeg.lean:42 | Continuations of pieces of `−f` are the negated continuations
+R.15a.3.E.h2m11e | DISFact.DR.IRContinues.neg | SplitNeg.lean:55 | IR continuation of `−f`
+R.15a.3.E.h2m11f | DISFact.DR.UVContinues.neg | SplitNeg.lean:60 | UV continuation of `−f`
+R.15a.3.E.h2m11g | DISFact.DR.splitValue_neg | SplitNeg.lean:66 | The split value of `−f` is minus that of `f` where both pieces of `f` continue
+R.15a.3.E.h2m11h | DISFact.DR.StableRadius.neg | SplitNeg.lean:81 | A stable radius of `f` is a stable radius of `−f`
+R.15a.3.E.h2m11 | DISFact.DR.splitDR_neg | SplitNeg.lean:90 | The split continuation is odd (every integrand)
+R.15a.3.E.h2m11i | DISFact.DR.radialDimReg_integral_neg | SplitNeg.lean:101 | `radialDimReg` is odd in the integrand
 P0.G4.h74 | DISFact.DR.exists_rotation_cmd' | SplitPieces.lean:21 | A common rotation for masses in `complexMassDomain`, strict on the massive ones
 P0.G4.h75 | DISFact.DR.re_mul_massAt | SplitPieces.lean:37 | `Re(ω μⱼ(v)) = ‖v + pⱼ‖² + Re(ω μⱼ)` when `Re ω = 1`
 P0.G4.h76 | DISFact.DR.massAt_mem_lowerSlit_cmd | SplitPieces.lean:45 | A mass `μⱼ(v)` with `μⱼ ∈ complexMassDomain` is in `lowerSlit` unless `μⱼ = 0...
