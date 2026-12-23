@@ -201,6 +201,12 @@ import DISFact.Assembly.WitnessStruckRules
 import DISFact.Assembly.WitnessStruckRegion
 import DISFact.Assembly.WitnessTadpole
 import DISFact.Assembly.WitnessTadpoleColor
+import DISFact.Assembly.OrderTwoSkeleton
+import DISFact.Assembly.OrderTwoClassify
+import DISFact.Assembly.OrderTwoRegions
+import DISFact.Assembly.OrderTwoZeros
+import DISFact.Assembly.OrderTwoScope
+import DISFact.Assembly.OrderTwoMembers
 import DISFact.Assembly.PartnerIdentity
 import DISFact.Assembly.PartnerIdentityAnti
 import DISFact.Assembly.PartnerIdentityAntiBare
