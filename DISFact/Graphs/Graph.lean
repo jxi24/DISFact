@@ -281,9 +281,12 @@ theorem WellFormed.card_halfEdgesAt_le {G : FGraph nf} (hG : G.WellFormed) (v : 
     rw [Finset.card_def, this]
     simp
 
-/-- **[G.16d]** A well-formed graph has at most eight half-edges per vertex: non-target vertices
-have at most four, and the target's half-edges are paired injectively with non-target ones. -/
-theorem WellFormed.nH_le {G : FGraph nf} (hG : G.WellFormed) : G.nH ≤ 8 * G.nV := by
+/-- **[G.16d]** The half-edge bound uses only the non-target valence bound
+and the ban on target self-loops. This also covers the B44 contact endpoint. -/
+theorem nH_le_of_valence {G : FGraph nf}
+    (hself : ∀ h, G.kind (G.vtx h) = .target → G.kind (G.vtx (G.pair h)) ≠ .target)
+    (hval : ∀ v, G.kind v ≠ .target → (G.halfEdgesAt v).card ≤ 4) :
+    G.nH ≤ 8 * G.nV := by
   classical
   set NT : Finset (Fin G.nH) := Finset.univ.filter fun h => G.kind (G.vtx h) ≠ .target
   set TT : Finset (Fin G.nH) := Finset.univ.filter fun h => ¬ G.kind (G.vtx h) ≠ .target
@@ -311,7 +314,7 @@ theorem WellFormed.nH_le {G : FGraph nf} (hG : G.WellFormed) : G.nH ≤ 8 * G.nV
                   intro h hh
                   simp only [NT, Finset.mem_filter, Finset.mem_univ, true_and] at hh
                   simp [halfEdgesAt, hh.2]
-              _ ≤ 4 := hG.card_halfEdgesAt_le v hv
+              _ ≤ 4 := hval v hv
       _ = 4 * G.nV := by simp [mul_comm]
   -- target half-edges inject into non-target ones via `pair`
   have hTT : TT.card ≤ NT.card := by
@@ -320,11 +323,16 @@ theorem WellFormed.nH_le {G : FGraph nf} (hG : G.WellFormed) : G.nH ≤ 8 * G.nV
       simp only [TT, Finset.coe_filter, Finset.mem_univ, true_and, not_not,
         Set.mem_ofPred_eq] at hh
       simp only [NT, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq]
-      exact hG.no_target_selfloop h hh
+      exact hself h hh
     · intro a _ b _ hab
       have := congrArg G.pair hab
       rwa [G.pair_invol, G.pair_invol] at this
   omega
+
+/-- **[G.16d]** A well-formed graph has at most eight half-edges per vertex: non-target vertices
+have at most four, and the target's half-edges are paired injectively with non-target ones. -/
+theorem WellFormed.nH_le {G : FGraph nf} (hG : G.WellFormed) : G.nH ≤ 8 * G.nV := by
+  exact nH_le_of_valence hG.no_target_selfloop hG.card_halfEdgesAt_le
 
 end FGraph
 

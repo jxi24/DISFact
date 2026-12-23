@@ -206,6 +206,23 @@ theorem pdfTreeLabellings_subset_pdfGraphs_zero (b : Parton nf) :
   · rw [CutGraph.gPower_relabel]
     simp [FGraph.gPower, Fin.sum_univ_three, VertexKind.gPower]
 
+/-- **[GE.7.w10]** Graph properties used by the Wilson routing proof,
+independent of the operator's local field signature. -/
+structure WilsonRoutingData (Γ : CutGraph nf) : Prop where
+  no_external : ∀ h, Γ.g.pair h ≠ h
+  dual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual
+  connected : Γ.g.Connected
+  one_target : (Γ.verticesOfKind .target).card = 1
+  no_current : ∀ v, (Γ.g.kind v).photonFlavor = none
+  wilson_reach : ∀ v t, Γ.g.kind t = .target →
+    Relation.ReflTransGen (fun a b => ∃ h, Γ.g.vtx h = a ∧
+      Γ.g.vtx (Γ.g.pair h) = b ∧ ¬Γ.IsCutEikonal h) v t
+
+/-- **[GE.7.w10]** Ordinary PDF graphs provide the Wilson routing hypotheses. -/
+theorem WilsonRoutingData.of_pdf {Γ : CutGraph nf} {b : Parton nf} (hp : Γ.IsPDF b) :
+    WilsonRoutingData Γ :=
+  ⟨hp.wf.no_external, hp.wf.dual, hp.wf.connected, hp.one_target, hp.no_current, hp.wilson_reach⟩
+
 namespace Canon
 
 variable {Γ : CutGraph nf}
@@ -228,8 +245,8 @@ private theorem wilson_frontier_of_path (vis : VisMap Γ) {v w : Fin Γ.g.nV}
       · exact absurd ((cutWilson_iff Γ e).mp hc) hallowed
     · exact ih hu
 
-/-- **[GE.7.w7]** In a PDF graph the search that omits cut Wilson lines visits every vertex. -/
-private theorem bfsSeed_complete_pdf {b : Parton nf} (hp : Γ.IsPDF b)
+/-- **[GE.7.w7]** Wilson reachability makes the initial search complete. -/
+private theorem bfsSeed_complete_wilson (hp : WilsonRoutingData Γ)
     (hcut : hasCutWilson Γ = true) : ∀ v, bfsSeed Γ v ≠ none := by
   obtain ⟨t, ht⟩ := Finset.card_eq_one.mp hp.one_target
   have htk : Γ.g.kind t = .target := by
@@ -251,7 +268,7 @@ private theorem bfsSeed_complete_pdf {b : Parton nf} (hp : Γ.IsPDF b)
           ¬Γ.IsCutEikonal h
       haveI : Std.Symm R := ⟨fun a b ⟨h, he, he', hall⟩ => by
         refine ⟨Γ.g.pair h, he', by simpa [Γ.g.pair_invol] using he, ?_⟩
-        simpa [← cutWilson_iff, cutWilson_pair Γ hp.wf] using hall⟩
+        simpa [← cutWilson_iff, cutWilson_pair_of_dual Γ hp.dual] using hall⟩
       have hpath : Relation.ReflTransGen R a t := hp.wilson_reach a t htk
       exact wilson_frontier_of_path (Γ := Γ) vis (symm hpath) ht' ha
     · exact wilson_frontier_of_path vis (hp.wilson_reach b t htk) hb ht'
@@ -261,6 +278,11 @@ private theorem bfsSeed_complete_pdf {b : Parton nf} (hp : Γ.IsPDF b)
       (fun h => !cutWilson Γ h) init Γ.g.nV))
     simp only [Fintype.card_fin] at this
     omega
+
+/-- **[GE.7.w7]** In a PDF graph the search that omits cut Wilson lines visits every vertex. -/
+private theorem bfsSeed_complete_pdf {b : Parton nf} (hp : Γ.IsPDF b)
+    (hcut : hasCutWilson Γ = true) : ∀ v, bfsSeed Γ v ≠ none :=
+  bfsSeed_complete_wilson (WilsonRoutingData.of_pdf hp) hcut
 
 /-- **[GE.7.w8]** A search only records half-edges allowed by its predicate or inherited from
 its initial state. -/
@@ -295,15 +317,15 @@ private theorem bfsFrom_records {allowed : Fin Γ.g.nH → Bool}
     · exact Or.inl h
     · exact ih h
 
-/-- **[GE.7.w9]** A cut Wilson line in a PDF graph is a chord of the canonical tree. -/
-theorem isTree_eq_false_of_pdf_cutWilson {b : Parton nf} (hp : Γ.IsPDF b) (h : Fin Γ.g.nH)
+/-- **[GE.7.w9]** The initial search omits both ends of the cut Wilson line. -/
+theorem isTree_eq_false_of_wilson (hp : WilsonRoutingData Γ) (h : Fin Γ.g.nH)
     (hw : cutWilson Γ h = true) : isTree Γ h = false := by
   have hhas : hasCutWilson Γ = true := List.any_eq_true.mpr ⟨h, List.mem_finRange _, hw⟩
   have hno (e : Fin Γ.g.nH) (he : cutWilson Γ e = true) :
       up Γ (Γ.g.vtx e) ≠ some e := by
     intro hu
     unfold up bfs at hu
-    rw [bfsFrom_mono _ _ _ _ (bfsSeed_complete_pdf hp hhas _)] at hu
+    rw [bfsFrom_mono _ _ _ _ (bfsSeed_complete_wilson hp hhas _)] at hu
     obtain ⟨x, hx, he'⟩ := Option.bind_eq_some_iff.mp hu
     simp only [id] at he'
     rw [he'] at hx
@@ -314,13 +336,17 @@ theorem isTree_eq_false_of_pdf_cutWilson {b : Parton nf} (hp : Γ.IsPDF b) (h : 
     · rcases bfsFrom_records Γ.g.nV _ _ hab with hab' | hab'
       · simp [he] at hab'
       · simp [rootInit] at hab'
-  simp [isTree, hno h hw, hno _ (by rwa [cutWilson_pair Γ hp.wf])]
+  simp [isTree, hno h hw, hno _ (by rwa [cutWilson_pair_of_dual Γ hp.dual])]
+
+/-- **[GE.7.w9]** A cut Wilson line in a PDF graph is a chord of the canonical tree. -/
+theorem isTree_eq_false_of_pdf_cutWilson {b : Parton nf} (hp : Γ.IsPDF b) (h : Fin Γ.g.nH)
+    (hw : cutWilson Γ h = true) : isTree Γ h = false :=
+  isTree_eq_false_of_wilson (WilsonRoutingData.of_pdf hp) h hw
 
 end Canon
 
-/-- **[GE.7.w10]** The routing of a PDF graph takes each left cut Wilson half-edge as a
-coordinate, with zero external momentum coefficients. -/
-theorem routing_pdf_cutWilson {Γ : CutGraph nf} {b : Parton nf} (hp : Γ.IsPDF b)
+/-- **[GE.7.w10]** A left cut Wilson end is a coordinate for any admissible signature. -/
+theorem routing_of_wilson {Γ : CutGraph nf} (hp : WilsonRoutingData Γ)
     (h : Fin Γ.g.nH) (hw : Canon.cutWilson Γ h = true) (hl : Γ.side (Γ.g.vtx h) = true) :
     ∃ R ∈ routing Γ, (∃ j, R.coord j = h) ∧ ∀ e, R.qCoeff e = 0 := by
   have hhas : Canon.hasCutWilson Γ = true := List.any_eq_true.mpr ⟨h, List.mem_finRange _, hw⟩
@@ -329,22 +355,23 @@ theorem routing_pdf_cutWilson {Γ : CutGraph nf} {b : Parton nf} (hp : Γ.IsPDF 
     simp [Canon.qCoeff, Canon.subQ, hz]
   have hn : 0 < Γ.g.nV := Fin.pos (Γ.g.vtx h)
   obtain ⟨r, hr⟩ := Canon.root_exists (Γ := Γ) hn
-  have hlen := Canon.chords_length hp.wf hn r (Canon.up_isTree hp.wf r hr)
-  have hc := Canon.checks_empty hp.wf hn (by simp [hz]) hlen
+  have hlen := Canon.chords_length_of_pair (Γ := Γ) hp.no_external hn r
+    (Canon.up_isTree_of_connected (Γ := Γ) hp.connected r hr)
+  have hc := Canon.checks_empty_of_incidence (Γ := Γ) hp.connected hp.no_external hn (by simp [hz]) hlen
   let R : MomentumRouting Γ :=
     ⟨Canon.loopCoeff hlen, Canon.qCoeff ∅, hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1,
       Canon.coord hlen, hc.2.2.2.2⟩
   have hR : canonicalRouting Γ = some R := by
     unfold canonicalRouting canonicalRoutingAvoiding
     rw [dite_eq_left hlen, dite_eq_left hc]
-  have ht := Canon.isTree_eq_false_of_pdf_cutWilson hp h hw
+  have ht := Canon.isTree_eq_false_of_wilson hp h hw
   have inChords (e : Fin Γ.g.nH) (he : e < Γ.g.pair e) (ht' : Canon.isTree Γ e = false) :
       e ∈ Canon.chords Γ := by simp [Canon.chords, he, ht']
   have coordOf {e : Fin Γ.g.nH} (he : e ∈ Canon.chords Γ) : ∃ j, R.coord j = e := by
     obtain ⟨i, hi⟩ := List.get_of_mem he
     exact ⟨⟨i.val, by simpa [← hlen] using i.isLt⟩, hi⟩
   refine ⟨R.orientWilson, by simp [routing, hhas, hR], ?_, hq⟩
-  rcases lt_or_gt_of_ne ((hp.wf.no_external h).symm) with hh | hh
+  rcases lt_or_gt_of_ne ((hp.no_external h).symm) with hh | hh
   · obtain ⟨j, hj⟩ := coordOf (inChords h hh ht)
     refine ⟨j, ?_⟩
     change (if Canon.cutWilson Γ (R.coord j) && !Γ.side (Γ.g.vtx (R.coord j))
@@ -360,7 +387,14 @@ theorem routing_pdf_cutWilson {Γ : CutGraph nf} {b : Parton nf} (hp : Γ.IsPDF 
     refine ⟨j, ?_⟩
     change (if Canon.cutWilson Γ (R.coord j) && !Γ.side (Γ.g.vtx (R.coord j))
       then Γ.g.pair (R.coord j) else R.coord j) = h
-    simp [hj, hright, Γ.g.pair_invol, Canon.cutWilson_pair Γ hp.wf, hw]
+    simp [hj, hright, Γ.g.pair_invol, Canon.cutWilson_pair_of_dual Γ hp.dual, hw]
+
+/-- **[GE.7.w10]** The routing of a PDF graph takes each left cut Wilson half-edge as a
+coordinate, with zero external momentum coefficients. -/
+theorem routing_pdf_cutWilson {Γ : CutGraph nf} {b : Parton nf} (hp : Γ.IsPDF b)
+    (h : Fin Γ.g.nH) (hw : Canon.cutWilson Γ h = true) (hl : Γ.side (Γ.g.vtx h) = true) :
+    ∃ R ∈ routing Γ, (∃ j, R.coord j = h) ∧ ∀ e, R.qCoeff e = 0 :=
+  routing_of_wilson (WilsonRoutingData.of_pdf hp) h hw hl
 
 /-- **[GE.E31d]** In a PDF graph every cut Wilson line has a nonzero loop coefficient in the
 chosen routing. The left half-edge is a coordinate and the right has the opposite coefficient. -/

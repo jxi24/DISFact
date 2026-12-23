@@ -168,12 +168,17 @@ def cutWilson (h : Fin Γ.g.nH) : Bool :=
 theorem cutWilson_iff (h : Fin Γ.g.nH) : cutWilson Γ h = true ↔ Γ.IsCutEikonal h := by
   simp [cutWilson, isCut, CutGraph.IsCutEikonal, CutGraph.IsCut, and_assoc]
 
-/-- **[GE.7.w5]** The two ends of a Wilson-line propagator agree on its cut status. -/
-theorem cutWilson_pair (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) :
+/-- **[GE.7.w5]** Both ends have the same cut status by field duality. -/
+theorem cutWilson_pair_of_dual (dual : ∀ h, Γ.g.field (Γ.g.pair h) = (Γ.g.field h).dual) (h : Fin Γ.g.nH) :
     cutWilson Γ (Γ.g.pair h) = cutWilson Γ h := by
   apply Bool.eq_iff_iff.mpr
-  simp only [cutWilson_iff, CutGraph.IsCutEikonal, CutGraph.IsCut, Γ.g.pair_invol, hwf.dual]
+  simp only [cutWilson_iff, CutGraph.IsCutEikonal, CutGraph.IsCut, Γ.g.pair_invol, dual]
   cases Γ.g.field h <;> simp [FieldKind.dual] <;> tauto
+
+/-- **[GE.7.w5]** The two ends of a Wilson-line propagator agree on its cut status. -/
+theorem cutWilson_pair (hwf : Γ.g.WellFormed) (h : Fin Γ.g.nH) :
+    cutWilson Γ (Γ.g.pair h) = cutWilson Γ h :=
+  cutWilson_pair_of_dual Γ hwf.dual h
 
 /-- **[GE.7a7]** The graph has a cut Wilson line. -/
 def hasCutWilson : Bool :=
@@ -963,8 +968,8 @@ theorem isTree_of_inv (F : VisMap Γ) (hI : BfsInv Γ F)
   rw [hx]
   cases x <;> simp
 
-/-- **[GE.7q.h47]** The spanning-tree search [GE.7b''] gives a spanning tree. -/
-theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+/-- **[GE.7q.h47]** Connectivity suffices for the spanning-tree search. -/
+theorem up_isTree_of_connected (connected : Γ.g.Connected) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
     IsTree Γ (up Γ) r := by
   have h1 : BfsInv Γ (bfsSeed Γ) := by
     unfold bfsSeed
@@ -979,14 +984,24 @@ theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot 
       exact hroot
     · rwa [bfsFrom_mono _ _ _ r hroot]
   exact isTree_of_inv _ (bfsFrom_inv _ _ h1 Γ.g.nV)
-    (bfsFrom_all _ (fun _ => rfl) hwf.connected _ r hr1) r hr
+    (bfsFrom_all _ (fun _ => rfl) connected _ r hr1) r hr
 
-/-- **[GE.7q.h48]** With nothing avoided, the `q` search [GE.7c'] gives a spanning tree. -/
-theorem qUp_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+/-- **[GE.7q.h47]** The spanning-tree search [GE.7b''] gives a spanning tree. -/
+theorem up_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+    IsTree Γ (up Γ) r :=
+  up_isTree_of_connected (Γ := Γ) hwf.connected r hr
+
+/-- **[GE.7q.h48]** Connectivity suffices for the unrestricted source search. -/
+theorem qUp_isTree_of_connected (connected : Γ.g.Connected) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
     IsTree Γ (qUp Γ ∅) r := by
   have hr1 : rootInit Γ r ≠ none := by simp [rootInit, (hr r).mpr rfl]
   exact isTree_of_inv _ (bfsFrom_inv _ _ rootInit_inv Γ.g.nV)
-    (bfsFrom_all _ (fun _ => by simp) hwf.connected _ r hr1) r hr
+    (bfsFrom_all _ (fun _ => by simp) connected _ r hr1) r hr
+
+/-- **[GE.7q.h48]** With nothing avoided, the `q` search [GE.7c'] gives a spanning tree. -/
+theorem qUp_isTree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hr : ∀ v, isRoot Γ v = true ↔ v = r) :
+    IsTree Γ (qUp Γ ∅) r :=
+  qUp_isTree_of_connected (Γ := Γ) hwf.connected r hr
 
 /-- **[GE.7q.h49]** `qTreePath` [GE.7c'''] is the generic tree path of the `q` search. -/
 theorem qTreePath_eq (S : Finset (Fin Γ.g.nV)) (n : ℕ) (u : Fin Γ.g.nV) :
@@ -1044,12 +1059,12 @@ theorem chordCoeff_tree (hlen : (chords Γ).length = Γ.g.loops) (h : Fin Γ.g.n
   · intro e; rw [e] at hm; have := (chords_spec _ hm).2; rw [isTree_pair, ht] at this; cases this
   · intro e; rw [e] at hm; have := (chords_spec _ hm).2; rw [ht] at this; cases this
 
-/-- **[GE.7q.h56]** Chord coefficients are antisymmetric under `pair`. -/
-theorem chordCoeff_pair (hwf : Γ.g.WellFormed) (hlen : (chords Γ).length = Γ.g.loops)
+/-- **[GE.7q.h56]** Chord antisymmetry only needs distinct ends. -/
+theorem chordCoeff_pair_of_pair (noExt : ∀ h, Γ.g.pair h ≠ h) (hlen : (chords Γ).length = Γ.g.loops)
     (h : Fin Γ.g.nH) (j : Fin Γ.g.loops) : chordCoeff hlen (Γ.g.pair h) j = -chordCoeff hlen h j := by
   unfold chordCoeff
   rw [Γ.g.pair_invol]
-  have hne := hwf.no_external h
+  have hne := noExt h
   generalize (chords Γ).get ⟨j, by rw [hlen]; exact j.isLt⟩ = c
   by_cases h1 : c = h
   · subst h1
@@ -1058,6 +1073,11 @@ theorem chordCoeff_pair (hwf : Γ.g.WellFormed) (hlen : (chords Γ).length = Γ.
   · by_cases h2 : c = Γ.g.pair h
     · simp [h2, hne]
     · simp [h1, h2]
+
+/-- **[GE.7q.h56]** Chord coefficients are antisymmetric under `pair`. -/
+theorem chordCoeff_pair (hwf : Γ.g.WellFormed) (hlen : (chords Γ).length = Γ.g.loops)
+    (h : Fin Γ.g.nH) (j : Fin Γ.g.loops) : chordCoeff hlen (Γ.g.pair h) j = -chordCoeff hlen h j :=
+  chordCoeff_pair_of_pair (Γ := Γ) hwf.no_external hlen h j
 
 /-- **[GE.7q.h57]** The loop coefficients are the tree flow of the chord sources plus the chord
 coefficients. -/
@@ -1089,8 +1109,8 @@ theorem sum_halfEdgesAt (f : Fin Γ.g.nH → ℤ) : ∑ u, ∑ h ∈ Γ.g.halfEd
 
 /-! ### Counting the chords -/
 
-/-- **[GE.7q.h60]** Each line has exactly one smaller half-edge, so there are `nH/2` of them. -/
-theorem card_lt_pair (hwf : Γ.g.WellFormed) :
+/-- **[GE.7q.h60]** Count representatives when pairing has no fixed points. -/
+theorem card_lt_pair_of_pair (noExt : ∀ h, Γ.g.pair h ≠ h) :
     (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h).card * 2 = Γ.g.nH := by
   set A := univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h
   set B := univ.filter fun h : Fin Γ.g.nH => Γ.g.pair h < h
@@ -1112,13 +1132,18 @@ theorem card_lt_pair (hwf : Γ.g.WellFormed) :
   have hunion : A ∪ B = univ := by
     ext h
     simp only [A, B, mem_union, mem_filter, mem_univ, true_and, iff_true]
-    exact lt_or_gt_of_ne (fun e => hwf.no_external h e.symm)
+    exact lt_or_gt_of_ne (fun e => noExt h e.symm)
   have := Finset.card_union_of_disjoint hdisj
   rw [hunion, card_univ, Fintype.card_fin] at this
   omega
 
-/-- **[GE.7q.h61]** The tree has `nV − 1` lines. -/
-theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up Γ) r) :
+/-- **[GE.7q.h60]** Each line has exactly one smaller half-edge, so there are `nH/2` of them. -/
+theorem card_lt_pair (hwf : Γ.g.WellFormed) :
+    (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h).card * 2 = Γ.g.nH :=
+  card_lt_pair_of_pair (Γ := Γ) hwf.no_external
+
+/-- **[GE.7q.h61]** Count tree edges with distinct ends. -/
+theorem card_tree_of_pair (noExt : ∀ h, Γ.g.pair h ≠ h) (r : Fin Γ.g.nV) (hT : IsTree Γ (up Γ) r) :
     (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ isTree Γ h = true).card = Γ.g.nV - 1 := by
   have hnr : (univ.filter fun v : Fin Γ.g.nV => v ≠ r).card = Γ.g.nV - 1 := by
     rw [Finset.filter_ne' univ r, card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]
@@ -1163,7 +1188,7 @@ theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up 
     simp only [mem_filter, mem_univ, true_and] at hv
     obtain ⟨e, he⟩ := Option.ne_none_iff_exists'.mp (fun x => hv ((hT.none_iff v).mp x))
     have hve := hT.vtx_up v e he
-    rcases lt_or_gt_of_ne (fun x => hwf.no_external e x.symm) with hlt | hlt
+    rcases lt_or_gt_of_ne (fun x => noExt e x.symm) with hlt | hlt
     · refine ⟨e, ?_, ?_⟩
       · simp only [mem_filter, mem_univ, true_and, htree]
         exact ⟨hlt, Or.inl (by rw [hve]; exact he)⟩
@@ -1174,16 +1199,21 @@ theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up 
       · have := hT.nocycle v e he
         simp only [this, ↓reduceIte, Γ.g.pair_invol, hve]
 
-/-- **[GE.7q.h62]** There are `nH/2 + 1 − nV = loops` chords. -/
-theorem chords_length (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.nV)
+/-- **[GE.7q.h61]** The tree has `nV − 1` lines. -/
+theorem card_tree (hwf : Γ.g.WellFormed) (r : Fin Γ.g.nV) (hT : IsTree Γ (up Γ) r) :
+    (univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ isTree Γ h = true).card = Γ.g.nV - 1 :=
+  card_tree_of_pair (Γ := Γ) hwf.no_external r hT
+
+/-- **[GE.7q.h62]** Count chords without a vertex signature assumption. -/
+theorem chords_length_of_pair (noExt : ∀ h, Γ.g.pair h ≠ h) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.nV)
     (hT : IsTree Γ (up Γ) r) : (chords Γ).length = Γ.g.loops := by
   have hc : (chords Γ).length =
       (univ.filter fun h : Fin Γ.g.nH => (decide (h < Γ.g.pair h) && !isTree Γ h) = true).card := by
     rfl
   have hsplit := Finset.card_filter_add_card_filter_not
     (s := univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h) (fun h => isTree Γ h = true)
-  rw [Finset.filter_filter, Finset.filter_filter, card_tree hwf r hT] at hsplit
-  have h2 := card_lt_pair hwf
+  rw [Finset.filter_filter, Finset.filter_filter, card_tree_of_pair (Γ := Γ) noExt r hT] at hsplit
+  have h2 := card_lt_pair_of_pair (Γ := Γ) noExt
   have heq : (univ.filter fun h : Fin Γ.g.nH => (decide (h < Γ.g.pair h) && !isTree Γ h) = true) =
       univ.filter fun h : Fin Γ.g.nH => h < Γ.g.pair h ∧ ¬isTree Γ h = true := by
     apply Finset.filter_congr; intro h _; simp
@@ -1191,21 +1221,27 @@ theorem chords_length (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.n
   unfold FGraph.loops
   omega
 
+/-- **[GE.7q.h62]** There are `nH/2 + 1 − nV = loops` chords. -/
+theorem chords_length (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (r : Fin Γ.g.nV)
+    (hT : IsTree Γ (up Γ) r) : (chords Γ).length = Γ.g.loops :=
+  chords_length_of_pair (Γ := Γ) hwf.no_external hV r hT
+
 /-! ### The checks -/
 
-/-- **[GE.7q.h63]** The canonical candidate passes its checks [GE.7o] with nothing avoided. -/
-theorem checks_empty (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSource Γ v = 0)
+/-- **[GE.7q.h63]** Connectivity and distinct line ends suffice for the routing checks. -/
+theorem checks_empty_of_incidence (connected : Γ.g.Connected)
+    (noExt : ∀ h, Γ.g.pair h ≠ h) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSource Γ v = 0)
     (hlen : (chords Γ).length = Γ.g.loops) : Checks ∅ hlen := by
   obtain ⟨r, hr⟩ := root_exists (Γ := Γ) hV
-  have hT := up_isTree hwf r hr
-  have hQ := qUp_isTree hwf r hr
+  have hT := up_isTree_of_connected (Γ := Γ) connected r hr
+  have hQ := qUp_isTree_of_connected (Γ := Γ) connected r hr
   have hsrc : ∀ j, ∑ u, chordSrc hlen j u = 0 := by
     intro j
     simp only [chordSrc, Finset.sum_neg_distrib, sum_halfEdgesAt, neg_eq_zero]
-    exact sum_pair_antisymm _ (fun h => chordCoeff_pair hwf hlen h j)
+    exact sum_pair_antisymm _ (fun h => chordCoeff_pair_of_pair (Γ := Γ) noExt hlen h j)
   refine ⟨fun h => ?_, fun h => ?_, fun v => ?_, fun v => ?_, fun j => ?_⟩
   · funext j
-    rw [Pi.neg_apply, loopCoeff_eq, loopCoeff_eq, hT.tc_pair, chordCoeff_pair hwf]
+    rw [Pi.neg_apply, loopCoeff_eq, loopCoeff_eq, hT.tc_pair, chordCoeff_pair_of_pair (Γ := Γ) noExt]
     ring
   · rw [qCoeff_eq, qCoeff_eq, hQ.tc_pair]
   · funext j
@@ -1241,6 +1277,11 @@ theorem checks_empty (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSo
         exact absurd (lt_trans this ‹_›) (lt_irrefl _)
       · intro e
         exact hkj (Fin.ext (by simpa using (hnd.get_inj_iff).mp e))
+
+/-- **[GE.7q.h63]** The canonical candidate passes its checks [GE.7o] with nothing avoided. -/
+theorem checks_empty (hwf : Γ.g.WellFormed) (hV : 0 < Γ.g.nV) (hq : ∑ v, qSource Γ v = 0)
+    (hlen : (chords Γ).length = Γ.g.loops) : Checks ∅ hlen :=
+  checks_empty_of_incidence (Γ := Γ) hwf.connected hwf.no_external hV hq hlen
 
 end Canon
 
@@ -1784,11 +1825,11 @@ def evColor : FieldKind nf → Type
   | .eikonal => Fin 3
   | f => f.colorIdx
 
-/-- **[GE.E1e]** -/
+/-- **[GE.E1e]** Evaluator colour labels form a finite type for each field. -/
 instance evColorFintype (f : FieldKind nf) : Fintype (evColor f) := by
   cases f <;> unfold evColor <;> infer_instance
 
-/-- **[GE.E1f]** -/
+/-- **[GE.E1f]** Equality of evaluator colour labels is decidable. -/
 instance evColorDecEq (f : FieldKind nf) : DecidableEq (evColor f) := by
   cases f <;> unfold evColor <;> infer_instance
 
@@ -2369,11 +2410,11 @@ cut of their other end. -/
 def tLegs (vT : Fin Γ.g.nV) : List (FieldKind nf × Bool) :=
   (hList Γ vT).map fun h => (Γ.g.field h, Γ.side (Γ.g.vtx (Γ.g.pair h)))
 
-/-- **[GE.E11b]** -/
+/-- **[GE.E11b]** The target leg list has one entry per incident half-edge. -/
 theorem tLegs_length (vT : Fin Γ.g.nV) : (tLegs vT).length = (hList Γ vT).length :=
   List.length_map _
 
-/-- **[GE.E11c]** -/
+/-- **[GE.E11c]** Each target leg carries the field of the corresponding half-edge. -/
 theorem tLegs_get (vT : Fin Γ.g.nV) (j : Fin (tLegs vT).length) :
     ((tLegs vT).get j).1 = Γ.g.field ((hList Γ vT).get (Fin.cast (tLegs_length vT) j)) := by
   obtain ⟨j, hj⟩ := j

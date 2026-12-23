@@ -130,6 +130,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h7.h76.h1 | `DISFact.targetFinset_relabel_singleton` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
 | P4.h7.h76 | `DISFact.sum_evalD_target_bornHandbag_labellings` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
 | P4.h7.h77 | `DISFact.sum_evalD_target_bornAntiHandbag_labellings` | `DISFact/Assembly/AssemblyBornRelabel.lean` | theorem | proved |  |
+| A.1e | `DISFact.conv_coeff_tree_eq_delta_mul` | `DISFact/Assembly/BornSubtraction.lean` | theorem | proved |  |
+| A.1e | `DISFact.coeffEpsPairing_succ_born` | `DISFact/Assembly/BornSubtraction.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicPDFRenConv_two_eq` | `DISFact/Assembly/BornSubtraction.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicPDFRenConv_four_split` | `DISFact/Assembly/BornSubtraction.lean` | theorem | proved |  |
+| A.1e | `DISFact.coeffEpsPairing_two_split` | `DISFact/Assembly/BornSubtraction.lean` | theorem | proved |  |
 | R.15c.1.m1 | `DISFact.flipFun` | `DISFact/Assembly/BornVariables.lean` | def | def |  |
 | R.15c.1.m2 | `DISFact.flipFun_flipFun` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
 | R.15c.1.m3 | `DISFact.measurable_flipFun` | `DISFact/Assembly/BornVariables.lean` | theorem | proved |  |
@@ -178,6 +183,20 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | A.1l | `DISFact.partonicDISSum_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
 | A.3 | `DISFact.coeff_regular` | `DISFact/Assembly/Coefficient.lean` | theorem | proved | The coefficient functions are regular |
 | A.2 | `DISFact.coeff_zero_gluon` | `DISFact/Assembly/Coefficient.lean` | theorem | proved |  |
+| A.1g | `DISFact.chooseCoeff_spec_of_exists` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| A.1h | `DISFact.coeff_eq_chooseCoeff` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| A.1 | `DISFact.coeff_limits_through` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| A.1e | `DISFact.coeffEpsPairing_two` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| A.1e | `DISFact.coeffEpsPairing_two_oneLoopCoeff` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| A.1 | `DISFact.coeff_two_isLimit` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| A.1f | `DISFact.IsCoeffLimit.conv_eq_of_same_pair` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| A.1 | `DISFact.conv_coeff_two_eq_of_limit` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| P5.F | `DISFact.sum_conv_coeff_even` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| P5.F | `DISFact.sum_conv_coeff_four` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.pdfKernel_four` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicPDFRenConv_four` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.pdfRenEps_four` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.sum_conv_Z_zero_eq` | `DISFact/Assembly/CoefficientInduction.lean` | theorem | proved |  |
 | R.15a.3.p2h.h1 | `DISFact.CtGraphs.evalD_disExpr_and_regions_of_routing` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
 | R.15a.3.p2h.h2 | `DISFact.CtGraphs.evalD_disExpr_and_regions_of_onShellInsertion` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
 | R.15a.3.p2h.h3 | `DISFact.CtGraphs.termEvalDBare_eq_zero_of_termEvalDAt` | `DISFact/Assembly/CtClassify.lean` | theorem | proved |  |
@@ -589,6 +608,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h256 | `DISFact.GE.prod_vertexDirac_walk` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
 | R.15c.1.h257 | `DISFact.GE.diracBody_liftSpin_eq_paths` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
 | R.15c.1.h258 | `DISFact.GE.fibreSum_diracBody_openChains` | `DISFact/Assembly/LowOrderChainDirac.lean` | theorem | proved |  |
+| P5.F | `DISFact.sum_conv_coeff_odd` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
+| P5.F | `DISFact.sum_conv_coeff_eq_of_agree` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
+| P5.F | `DISFact.sum_conv_oneLoopCoeff_three` | `DISFact/Assembly/OddOrder.lean` | theorem | proved |  |
 | P5.1.h1 | `DISFact.oneLoopCoeff` | `DISFact/Assembly/OneLoopCoeff.lean` | def | def |  |
 | P5.1.h2 | `DISFact.coeff_regular_oneLoop` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
 | P5.1.h3 | `DISFact.oneLoopCoeff_regular` | `DISFact/Assembly/OneLoopCoeff.lean` | theorem | proved |  |
@@ -716,6 +738,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8.s2.z22 | `DISFact.breakpoints_length_le_one` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z23 | `DISFact.termEvalD_eq_zero_of_breakpoints` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z24 | `DISFact.hardShape_one_spec` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
+| P4.h8.s2.z24a | `DISFact.eikCoord_eq_false_of_single_line` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z25 | `DISFact.loopCoeff_of_target_like` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z26 | `DISFact.exists_cutWilson_left` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
 | P4.h8.s2.z27 | `DISFact.pdfGraphValue_eq_zero_of_single_line` | `DISFact/Assembly/OrderOnePdfVanish.lean` | theorem | proved |  |
@@ -1390,6 +1413,17 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2j.h162 | `DISFact.CtGraphs.qCoeff_four_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
 | R.15a.3.p2j.h163 | `DISFact.CtGraphs.preIntegrandD_ctQuarkRight_target` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved |  |
 | R.15a.3.p2j.h164 | `DISFact.CtGraphs.evalD_target_ctQuarkRight` | `DISFact/Assembly/PartnerIdentityValues.lean` | theorem | proved | The `A = {target}` term of the right `ctQuark` handbag vanishes |
+| A.1c | `DISFact.partonicPDFTreeWeight` | `DISFact/Assembly/PartonicKernel.lean` | def | def |  |
+| A.1c | `DISFact.partonicPDFSum_tree_eq_delta` | `DISFact/Assembly/PartonicKernel.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicKernel_of_diagonal` | `DISFact/Assembly/PartonicKernel.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicKernel_tree` | `DISFact/Assembly/PartonicKernel.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicKernel_two` | `DISFact/Assembly/PartonicKernel.lean` | theorem | proved |  |
+| A.1c | `DISFact.partonicPDFSum_zero_of_ne` | `DISFact/Assembly/PartonicPDFReduction.lean` | theorem | proved |  |
+| G.38.E8 | `DISFact.partonicPDFSum_two_eq_treeResidue` | `DISFact/Assembly/PartonicPDFReduction.lean` | theorem | proved |  |
+| A.1c | `DISFact.partonicPDFSum_two_of_ne` | `DISFact/Assembly/PartonicPDFReduction.lean` | theorem | proved |  |
+| G.38.E8 | `DISFact.conv_partonicPDFSum_two_fermion` | `DISFact/Assembly/PartonicTwoLoop.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicPDFRenConv_four_diagonal` | `DISFact/Assembly/PartonicTwoLoop.lean` | theorem | proved |  |
+| A.1d | `DISFact.partonicPDFRenConv_four_fermion` | `DISFact/Assembly/PartonicTwoLoop.lean` | theorem | proved |  |
 | GE.E32m | `DISFact.lineMomentum_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
 | GE.E32m | `DISFact.lineMomentum_plus_pair` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
 | GE.E32m | `DISFact.sum_lineMomentum_plus` | `DISFact/Assembly/PdfChainGluon.lean` | theorem | proved |  |
@@ -1447,6 +1481,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.GE.termEval_eq_zero_of_preIntegrand_of_preIntegrandD` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.uvSubValueD_radial_eq_zero_of_preIntegrandD` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.termUVValueD_radial_eq_zero_of_preIntegrandD` | `DISFact/Assembly/StruckZero.lean` | theorem | proved |  |
+| A.1f | `DISFact.tendsto_sub_of_split_singular` | `DISFact/Assembly/TwoLoopLimit.lean` | theorem | proved |  |
+| A.1 | `DISFact.coeff_two_limits_of_split_singular` | `DISFact/Assembly/TwoLoopLimit.lean` | theorem | proved |  |
+| A.1f | `DISFact.tendsto_sub_range_of_split_singular` | `DISFact/Assembly/TwoLoopLimit.lean` | theorem | proved |  |
+| A.1 | `DISFact.coeff_limit_of_split_singular` | `DISFact/Assembly/TwoLoopLimit.lean` | theorem | proved |  |
 | R.15a.3.h1 | `DISFact.remainderUVValueD_eq_of_isTop` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.h5 | `DISFact.approxTerm_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.h7 | `DISFact.radialDimReg_uvSubtraction_apply` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
@@ -2064,6 +2102,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P0.F1e | `DISFact.DR.hasDerivAt_feynPrim` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1f | `DISFact.DR.continuousOn_feynIntegrand` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved |  |
 | P0.F1 | `DISFact.DR.feynman_two` | `DISFact/DimReg/FeynmanParam.lean` | theorem | proved | Two-denominator Feynman parametrization |
+| P0.d40 | `DISFact.DR.IsLimCont` | `DISFact/DimReg/LimitCont.lean` | def | def |  |
+| P0.d41 | `DISFact.DR.limCont` | `DISFact/DimReg/LimitCont.lean` | def | def | The continued limit |
+| P0.d40a | `DISFact.DR.IsLimCont.eq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Uniqueness |
+| P0.d41a | `DISFact.DR.limCont_eq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d40b | `DISFact.DR.exists_isLimCont` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Existence |
+| P0.d42 | `DISFact.DR.limCont_eventuallyEq` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | The practical lemma |
+| P0.d42a | `DISFact.DR.limCont_eventuallyEq_limUnder` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Nothing changes where the limit exists on both sides |
+| P0.d42b | `DISFact.DR.limCont_congr` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d42c | `DISFact.DR.limCont_zero` | `DISFact/DimReg/LimitCont.lean` | theorem | proved |  |
+| P0.d42d | `DISFact.DR.limCont_add` | `DISFact/DimReg/LimitCont.lean` | theorem | proved | Additivity near `0` |
 | P0.M2.1 | `DISFact.DR.masslessBubble_of_re_pos` | `DISFact/DimReg/MasslessBubbleProof.lean` | theorem | proved | Massless bubble on the convergent strip |
 | P0.M2.2 | `DISFact.DR.masslessBubble_of_not_re_pos` | `DISFact/DimReg/MasslessBubbleProof.lean` | theorem | proved | Massless bubble off the convergent strip |
 | P0.M0c | `DISFact.DR.gamma_ne_zero_codiscrete` | `DISFact/DimReg/MasterIntegrals.lean` | theorem | proved |  |
@@ -3336,6 +3384,344 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h98 | `DISFact.GE.flatMatD_eq_poly` | `DISFact/Graphs/FlatMatPoly.lean` | theorem | proved | The flat-line reduction is polynomial in `d` at `l_reg² = 0` |
 | GE.15.g3 | `DISFact.Model.SM.bosonColor_ggg_ne_zero` | `DISFact/Graphs/GggChainDCheck.lean` | theorem | proved |  |
 | GE.15.g3 | `DISFact.Model.SM.bosonRule_ggg_eq_color_mul` | `DISFact/Graphs/GggChainDCheck.lean` | theorem | proved |  |
+| G.7 | `DISFact.FGraph.IsGluonContact` | `DISFact/Graphs/GluonPDF.lean` | def | def |  |
+| G.8 | `DISFact.FGraph.gluonContacts` | `DISFact/Graphs/GluonPDF.lean` | def | def |  |
+| G.12 | `DISFact.FGraph.gluonPower` | `DISFact/Graphs/GluonPDF.lean` | def | def |  |
+| G.16 | `DISFact.FGraph.GluonWellFormed` | `DISFact/Graphs/GluonPDF.lean` | structure | def |  |
+| G.16 | `DISFact.FGraph.WellFormed.no_gluon_contact` | `DISFact/Graphs/GluonPDF.lean` | theorem | proved |  |
+| G.16 | `DISFact.FGraph.GluonWellFormed.nH_le` | `DISFact/Graphs/GluonPDF.lean` | theorem | proved |  |
+| G.21 | `DISFact.CutGraph.IsGluonPDF` | `DISFact/Graphs/GluonPDF.lean` | structure | def |  |
+| G.21 | `DISFact.CutGraph.isPDF_gluon_iff` | `DISFact/Graphs/GluonPDF.lean` | theorem | proved |  |
+| G.21 | `DISFact.CutGraph.IsGluonPDF.contacts_le_two` | `DISFact/Graphs/GluonPDF.lean` | theorem | proved |  |
+| G.24 | `DISFact.finite_gluonPDFGraphs` | `DISFact/Graphs/GluonPDF.lean` | theorem | proved |  |
+| G.26 | `DISFact.gluonPDFGraphs` | `DISFact/Graphs/GluonPDF.lean` | def | def |  |
+| G.26 | `DISFact.gluonPDFGraphs_linear` | `DISFact/Graphs/GluonPDF.lean` | theorem | proved |  |
+| G.26 | `DISFact.gluonPDFGraphs_zero` | `DISFact/Graphs/GluonPDF.lean` | theorem | proved |  |
+| G.26 | `DISFact.sum_gluonPDFGraphs` | `DISFact/Graphs/GluonPDF.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.distinct_target_rows` | `DISFact/Graphs/GluonPDFAxes.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.target_rows` | `DISFact/Graphs/GluonPDFAxes.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.target_axis` | `DISFact/Graphs/GluonPDFAxes.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.axis_candidates` | `DISFact/Graphs/GluonPDFAxes.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.hardDirs_of_rows` | `DISFact/Graphs/GluonPDFAxes.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.hardDirs_axis` | `DISFact/Graphs/GluonPDFAxes.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.profile_axes` | `DISFact/Graphs/GluonPDFAxes.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.base_zero` | `DISFact/Graphs/GluonPDFBase.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_base_zero` | `DISFact/Graphs/GluonPDFBase.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.signed_coord` | `DISFact/Graphs/GluonPDFBothCuts.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.mixed_candidates` | `DISFact/Graphs/GluonPDFBothCuts.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.target_sum` | `DISFact/Graphs/GluonPDFBothCuts.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.mixed_direction` | `DISFact/Graphs/GluonPDFBothCuts.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.profile_both_cuts` | `DISFact/Graphs/GluonPDFBothCuts.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_canonical` | `DISFact/Graphs/GluonPDFCanonical.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.linear_card` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.linear_slots` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.internal_row` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.cubic_slots` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.vertices` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.cubic_loop_count` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.two_loops` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.other_chord` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.second_index` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.profile_wire` | `DISFact/Graphs/GluonPDFChords.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.linear_label` | `DISFact/Graphs/GluonPDFClassify.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_loop_color` | `DISFact/Graphs/GluonPDFClassify.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_classify` | `DISFact/Graphs/GluonPDFClassify.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_loop_weighted` | `DISFact/Graphs/GluonPDFClassify.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_loop_slots` | `DISFact/Graphs/GluonPDFClassify.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GluonPDF.adjointGenerator` | `DISFact/Graphs/GluonPDFColor.lean` | def | def |  |
+| GE.E25 | `DISFact.GluonPDF.adjointGenerator_swap` | `DISFact/Graphs/GluonPDFColor.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GluonPDF.adjointGenerator_casimir` | `DISFact/Graphs/GluonPDFColor.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GluonPDF.wilsonEmission` | `DISFact/Graphs/GluonPDFColor.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.contact` | `DISFact/Graphs/GluonPDFColor.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.contact_swap` | `DISFact/Graphs/GluonPDFColor.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.contact_123` | `DISFact/Graphs/GluonPDFColor.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.star_structConst` | `DISFact/Graphs/GluonPDFContraction.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cut_color_sum` | `DISFact/Graphs/GluonPDFContraction.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cutColors` | `DISFact/Graphs/GluonPDFContraction.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.doubleContact_sum` | `DISFact/Graphs/GluonPDFContraction.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GluonPDF.wilson_in_contact_order` | `DISFact/Graphs/GluonPDFContraction.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.mixed_sum` | `DISFact/Graphs/GluonPDFContraction.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.target_color_average` | `DISFact/Graphs/GluonPDFContraction.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.pin_of_unit` | `DISFact/Graphs/GluonPDFCoverage.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.unit_of_pin` | `DISFact/Graphs/GluonPDFCoverage.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cutSlope_pair` | `DISFact/Graphs/GluonPDFCoverage.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.opposite_slopes` | `DISFact/Graphs/GluonPDFCoverage.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.profile_of_rows` | `DISFact/Graphs/GluonPDFCoverage.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.free_vertex` | `DISFact/Graphs/GluonPDFCubic.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.matter_incident` | `DISFact/Graphs/GluonPDFCubic.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.matter_loop` | `DISFact/Graphs/GluonPDFCubic.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cut_gluon` | `DISFact/Graphs/GluonPDFCubic.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtual_iff` | `DISFact/Graphs/GluonPDFCubic.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.tadpole_colors` | `DISFact/Graphs/GluonPDFCubic.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtual_same_side` | `DISFact/Graphs/GluonPDFCubic.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtual_cubic_side` | `DISFact/Graphs/GluonPDFCubic.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubicSector` | `DISFact/Graphs/GluonPDFCubicSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realCubicSector_iff` | `DISFact/Graphs/GluonPDFCubicSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubicTerm` | `DISFact/Graphs/GluonPDFCubicSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realCubicTerm_eq` | `DISFact/Graphs/GluonPDFCubicSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.sum_realCubicTerm` | `DISFact/Graphs/GluonPDFCubicSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_mem_sector` | `DISFact/Graphs/GluonPDFCubicSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.slots_at_gluon` | `DISFact/Graphs/GluonPDFCut.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.ContactSlots.openCut` | `DISFact/Graphs/GluonPDFCut.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.openCut_eq` | `DISFact/Graphs/GluonPDFCut.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.ContactSlots.mixedTensor` | `DISFact/Graphs/GluonPDFCut.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.mixedTensor_zero` | `DISFact/Graphs/GluonPDFCut.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.targetTransverse` | `DISFact/Graphs/GluonPDFCut.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.doubleTensor_zero` | `DISFact/Graphs/GluonPDFCut.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.doubleContact_unmarked` | `DISFact/Graphs/GluonPDFCut.lean` | theorem | proved |  |
+| GE.E23a | `DISFact.GluonPDF.ordinary_terms` | `DISFact/Graphs/GluonPDFCutTerms.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.contractTerms` | `DISFact/Graphs/GluonPDFCutTerms.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.mixed_terms_zero` | `DISFact/Graphs/GluonPDFCutTerms.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.double_terms_zero` | `DISFact/Graphs/GluonPDFCutTerms.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.densityEnd` | `DISFact/Graphs/GluonPDFDensity.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.density_contract` | `DISFact/Graphs/GluonPDFDensity.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.density_zero` | `DISFact/Graphs/GluonPDFDensity.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.densityPlus` | `DISFact/Graphs/GluonPDFDensity.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.densityPlus_end` | `DISFact/Graphs/GluonPDFDensity.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.densityVectors` | `DISFact/Graphs/GluonPDFDensity.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.projected_density_zero` | `DISFact/Graphs/GluonPDFDensity.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.double_density_zero` | `DISFact/Graphs/GluonPDFDensity.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cutSlope` | `DISFact/Graphs/GluonPDFDirection.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realDirection` | `DISFact/Graphs/GluonPDFDirection.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realDirection_iff` | `DISFact/Graphs/GluonPDFDirection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_cut_direction` | `DISFact/Graphs/GluonPDFDirection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_pdf_direction` | `DISFact/Graphs/GluonPDFDirection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realBaseIntegral` | `DISFact/Graphs/GluonPDFDirection.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realCubic_canonical_zero` | `DISFact/Graphs/GluonPDFDirection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.incoming_pin` | `DISFact/Graphs/GluonPDFEndpoint.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.wilson_row` | `DISFact/Graphs/GluonPDFEndpoint.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.wilson_momentum` | `DISFact/Graphs/GluonPDFEndpoint.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtualEndpoint` | `DISFact/Graphs/GluonPDFEndpoint.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.endpoint_zero` | `DISFact/Graphs/GluonPDFEndpoint.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.ContactSlots` | `DISFact/Graphs/GluonPDFEvaluator.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.contactSlots_exist` | `DISFact/Graphs/GluonPDFEvaluator.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.ContactSlots.eval` | `DISFact/Graphs/GluonPDFEvaluator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.eval_independent` | `DISFact/Graphs/GluonPDFEvaluator.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.contactValue` | `DISFact/Graphs/GluonPDFEvaluator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.doubleContact_values` | `DISFact/Graphs/GluonPDFEvaluator.lean` | theorem | proved |  |
+| G.21 | `DISFact.GluonPDF.doubleContact` | `DISFact/Graphs/GluonPDFExample.lean` | abbrev | def |  |
+| G.7 | `DISFact.GluonPDF.doubleContact_slots` | `DISFact/Graphs/GluonPDFExample.lean` | theorem | proved |  |
+| G.21 | `DISFact.GluonPDF.doubleContact_valid` | `DISFact/Graphs/GluonPDFExample.lean` | theorem | proved |  |
+| G.26 | `DISFact.GluonPDF.doubleContact_order_two` | `DISFact/Graphs/GluonPDFExample.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.gluon_born_weight` | `DISFact/Graphs/GluonPDFExternal.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.gluon_tree_residue` | `DISFact/Graphs/GluonPDFExternal.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.traced` | `DISFact/Graphs/GluonPDFExternal.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.traced_eq` | `DISFact/Graphs/GluonPDFExternal.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.traced_zero` | `DISFact/Graphs/GluonPDFExternal.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.traced_zero` | `DISFact/Graphs/GluonPDFExternal.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realThree_of_incidence` | `DISFact/Graphs/GluonPDFIncidence.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_incidence` | `DISFact/Graphs/GluonPDFIncidence.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realKernel` | `DISFact/Graphs/GluonPDFIntegration.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.real_zero` | `DISFact/Graphs/GluonPDFIntegration.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtual_zero` | `DISFact/Graphs/GluonPDFIntegration.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.real_reduction` | `DISFact/Graphs/GluonPDFIntegration.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtual_tadpole` | `DISFact/Graphs/GluonPDFIntegration.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.cutSum` | `DISFact/Graphs/GluonPDFLines.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.cutSum_eq` | `DISFact/Graphs/GluonPDFLines.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.lines` | `DISFact/Graphs/GluonPDFLines.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.lines_eq` | `DISFact/Graphs/GluonPDFLines.lean` | theorem | proved |  |
+| G.21 | `DISFact.GluonPDF.mixed` | `DISFact/Graphs/GluonPDFMixed.lean` | abbrev | def |  |
+| G.21b | `DISFact.GluonPDF.mixed_route` | `DISFact/Graphs/GluonPDFMixed.lean` | theorem | proved |  |
+| G.7 | `DISFact.GluonPDF.mixed_slots` | `DISFact/Graphs/GluonPDFMixed.lean` | theorem | proved |  |
+| G.21 | `DISFact.GluonPDF.mixed_valid` | `DISFact/Graphs/GluonPDFMixed.lean` | theorem | proved |  |
+| G.26 | `DISFact.GluonPDF.mixed_order_two` | `DISFact/Graphs/GluonPDFMixed.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.mixedColors` | `DISFact/Graphs/GluonPDFMixed.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.mixedFactor` | `DISFact/Graphs/GluonPDFMixed.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.mixedFactor_sum` | `DISFact/Graphs/GluonPDFMixed.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.mixedFactor_average` | `DISFact/Graphs/GluonPDFMixed.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.adjointAssignments` | `DISFact/Graphs/GluonPDFNumerator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput` | `DISFact/Graphs/GluonPDFNumerator.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.graphWeight` | `DISFact/Graphs/GluonPDFNumerator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput.doubleNumerator` | `DISFact/Graphs/GluonPDFNumerator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput.doubleSamples` | `DISFact/Graphs/GluonPDFNumerator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput.double_expand` | `DISFact/Graphs/GluonPDFNumerator.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealInput.mixedWeight` | `DISFact/Graphs/GluonPDFNumerator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput.mixedNumerator` | `DISFact/Graphs/GluonPDFNumerator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput.mixedSamples` | `DISFact/Graphs/GluonPDFNumerator.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput.mixed_expand` | `DISFact/Graphs/GluonPDFNumerator.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_lookup` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicAt` | `DISFact/Graphs/GluonPDFOrder.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.cubic_rotate` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_swap` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.reorder_three` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_reorder` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicRead` | `DISFact/Graphs/GluonPDFOrder.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.cubic_rule` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.rule` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.rule` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_loop_lookup` | `DISFact/Graphs/GluonPDFOrder.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_phase` | `DISFact/Graphs/GluonPDFPhase.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.line_weight` | `DISFact/Graphs/GluonPDFPhase.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.numerator` | `DISFact/Graphs/GluonPDFProfile.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.lines_base_eq` | `DISFact/Graphs/GluonPDFProfile.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.profile_iff` | `DISFact/Graphs/GluonPDFProfile.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_profile` | `DISFact/Graphs/GluonPDFProfile.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.readVertex` | `DISFact/Graphs/GluonPDFProjected.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.readVertex_eq` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.derivative` | `DISFact/Graphs/GluonPDFProjected.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.projected` | `DISFact/Graphs/GluonPDFProjected.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.projected_cut` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.projected_eq` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.projected_zero` | `DISFact/Graphs/GluonPDFProjected.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.threeContact_congr` | `DISFact/Graphs/GluonPDFRay.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.routed` | `DISFact/Graphs/GluonPDFRay.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.labelled` | `DISFact/Graphs/GluonPDFRay.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.paired_colors` | `DISFact/Graphs/GluonPDFRay.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.labelled_fixed` | `DISFact/Graphs/GluonPDFRay.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.labelled_zero` | `DISFact/Graphs/GluonPDFRay.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealInput.double_zero` | `DISFact/Graphs/GluonPDFRealSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealInput.mixed_zero` | `DISFact/Graphs/GluonPDFRealSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealInput.numerator` | `DISFact/Graphs/GluonPDFRealSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput.selectedMixed` | `DISFact/Graphs/GluonPDFRealSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealInput.selected_unmarked` | `DISFact/Graphs/GluonPDFRealSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealInput.numerator_mixed` | `DISFact/Graphs/GluonPDFRealSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealInput.numerator_double` | `DISFact/Graphs/GluonPDFRealSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealInput.real_sum` | `DISFact/Graphs/GluonPDFRealSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.endpoint_derivatives` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.21 | `DISFact.GluonPDF.reflected` | `DISFact/Graphs/GluonPDFReflection.lean` | abbrev | def |  |
+| G.21 | `DISFact.GluonPDF.reflected_route` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.21 | `DISFact.GluonPDF.reflected_valid` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.26 | `DISFact.GluonPDF.reflected_order_two` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.mixedPlus` | `DISFact/Graphs/GluonPDFReflection.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.mixedPlus_route` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.unmarkedCut` | `DISFact/Graphs/GluonPDFReflection.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.mixedOpen` | `DISFact/Graphs/GluonPDFReflection.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.mixed_unmarked_zero` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.reflected_unmarked_zero` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.mixed_mass_shell` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.mixed_real_profile_zero` | `DISFact/Graphs/GluonPDFReflection.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts` | `DISFact/Graphs/GluonPDFRouted.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.slot` | `DISFact/Graphs/GluonPDFRouted.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.colors` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.vertex` | `DISFact/Graphs/GluonPDFRouted.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.vertex_eq` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.momenta` | `DISFact/Graphs/GluonPDFRouted.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.wilson_plus` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.plus_fixed` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.factor` | `DISFact/Graphs/GluonPDFRouted.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.factor_fixed` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.integral_zero` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.21 | `DISFact.GluonPDF.realCubic` | `DISFact/Graphs/GluonPDFRouted.lean` | abbrev | def |  |
+| G.7 | `DISFact.GluonPDF.realCubic_slots` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.21 | `DISFact.GluonPDF.realCubic_valid` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.26 | `DISFact.GluonPDF.realCubic_order_two` | `DISFact/Graphs/GluonPDFRouted.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubicPorts` | `DISFact/Graphs/GluonPDFRouted.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realCubicRoute` | `DISFact/Graphs/GluonPDFRouting.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realCubic_hardShape` | `DISFact/Graphs/GluonPDFRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_externalPoint` | `DISFact/Graphs/GluonPDFRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cut_on_side` | `DISFact/Graphs/GluonPDFSelect.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cut_to_left` | `DISFact/Graphs/GluonPDFSelect.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.operator_same_side` | `DISFact/Graphs/GluonPDFSelect.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_alone` | `DISFact/Graphs/GluonPDFSelect.lean` | theorem | proved |  |
+| G.38.E3 | `DISFact.GluonPDF.cubic_measure` | `DISFact/Graphs/GluonPDFSelect.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.select` | `DISFact/Graphs/GluonPDFSelect.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.select` | `DISFact/Graphs/GluonPDFSelect.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_selected` | `DISFact/Graphs/GluonPDFSelected.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.real_spin_sum` | `DISFact/Graphs/GluonPDFSpin.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtual_spin_sum` | `DISFact/Graphs/GluonPDFSpin.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.spin_affine` | `DISFact/Graphs/GluonPDFSpin.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.spin_density` | `DISFact/Graphs/GluonPDFSpin.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.target_color` | `DISFact/Graphs/GluonPDFSpin.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.target_density` | `DISFact/Graphs/GluonPDFSpin.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.DoubleSample` | `DISFact/Graphs/GluonPDFSum.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.DoubleSample.value` | `DISFact/Graphs/GluonPDFSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.DoubleSample.ordinary` | `DISFact/Graphs/GluonPDFSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.DoubleSample.value_zero` | `DISFact/Graphs/GluonPDFSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.ordinaryTarget` | `DISFact/Graphs/GluonPDFSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.sum_order_two` | `DISFact/Graphs/GluonPDFSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.MixedPorts` | `DISFact/Graphs/GluonPDFSum.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.mixed_ports_examples` | `DISFact/Graphs/GluonPDFSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.MixedSample` | `DISFact/Graphs/GluonPDFSum.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.MixedSample.value` | `DISFact/Graphs/GluonPDFSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.ordinaryMixed` | `DISFact/Graphs/GluonPDFSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.sum_single_contacts` | `DISFact/Graphs/GluonPDFSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.oneContactCubic` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.cubicFactor` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.cubicFactor.of_bosonRule` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicFactor.zero` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.sum_oneContactCubic` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_vertex_line_zero` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.preIntegrand_cubic_loop` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.termEvalAt_base_cubic_loop` | `DISFact/Graphs/GluonPDFTadpoleSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_spare` | `DISFact/Graphs/GluonPDFThird.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_contact_target` | `DISFact/Graphs/GluonPDFThird.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.same_target_leg` | `DISFact/Graphs/GluonPDFThird.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_from_cut` | `DISFact/Graphs/GluonPDFThird.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_from_cut` | `DISFact/Graphs/GluonPDFThird.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realThreeVertex` | `DISFact/Graphs/GluonPDFThreeReal.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realThreeVertex_reduce` | `DISFact/Graphs/GluonPDFThreeReal.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realThreeVertex_sum` | `DISFact/Graphs/GluonPDFThreeReal.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realThreeKernel` | `DISFact/Graphs/GluonPDFThreeReal.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.realThree_zero` | `DISFact/Graphs/GluonPDFThreeReal.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realThreeVertex_integral` | `DISFact/Graphs/GluonPDFThreeReal.lean` | theorem | proved |  |
+| G.26 | `DISFact.GluonPDF.one_contact_vertex` | `DISFact/Graphs/GluonPDFTopology.lean` | theorem | proved |  |
+| G.26 | `DISFact.GluonPDF.two_contact_vertices` | `DISFact/Graphs/GluonPDFTopology.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.gluon_legs` | `DISFact/Graphs/GluonPDFTopology.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.target_slots` | `DISFact/Graphs/GluonPDFTopology.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.ContactSlots.free` | `DISFact/Graphs/GluonPDFTopology.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.ContactSlots.cases_gluon` | `DISFact/Graphs/GluonPDFTopology.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.DoublePorts` | `DISFact/Graphs/GluonPDFTopology.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.double_ports` | `DISFact/Graphs/GluonPDFTopology.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.metricTrace` | `DISFact/Graphs/GluonPDFTrace.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.metricTrace_eq` | `DISFact/Graphs/GluonPDFTrace.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.transverseTrace` | `DISFact/Graphs/GluonPDFTrace.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.transverseTrace_eq` | `DISFact/Graphs/GluonPDFTrace.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.traceEnds` | `DISFact/Graphs/GluonPDFTrace.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.densityTrace` | `DISFact/Graphs/GluonPDFTrace.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.densityTrace_eq` | `DISFact/Graphs/GluonPDFTrace.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.densityTrace_cases` | `DISFact/Graphs/GluonPDFTrace.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.densityTrace_component` | `DISFact/Graphs/GluonPDFTrace.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GluonPDF.close_quark_color` | `DISFact/Graphs/GluonPDFVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GluonPDF.close_quark_rule` | `DISFact/Graphs/GluonPDFVertices.lean` | theorem | proved |  |
+| GE.E25 | `DISFact.GluonPDF.close_ghost_vertex` | `DISFact/Graphs/GluonPDFVertices.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.threeContact` | `DISFact/Graphs/GluonPDFVertices.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.threeContact_reduce` | `DISFact/Graphs/GluonPDFVertices.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.threeContact_sum` | `DISFact/Graphs/GluonPDFVertices.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualWilson` | `DISFact/Graphs/GluonPDFVirtual.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.wilsonExchange` | `DISFact/Graphs/GluonPDFVirtual.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.wilsonExchange_zero` | `DISFact/Graphs/GluonPDFVirtual.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.wilsonLoop_zero` | `DISFact/Graphs/GluonPDFVirtual.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.twoGluonExchange` | `DISFact/Graphs/GluonPDFVirtual.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.twoGluon_scale` | `DISFact/Graphs/GluonPDFVirtual.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.twoGluonLoop_zero` | `DISFact/Graphs/GluonPDFVirtual.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree` | `DISFact/Graphs/GluonPDFVirtual.lean` | structure | def |  |
+| G.38 | `DISFact.GluonPDF.threeExchange` | `DISFact/Graphs/GluonPDFVirtual.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.threeLoop_zero` | `DISFact/Graphs/GluonPDFVirtual.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.quarkRuleLoop_zero` | `DISFact/Graphs/GluonPDFVirtual.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.ghostLoop_zero` | `DISFact/Graphs/GluonPDFVirtual.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtualBaseIntegral` | `DISFact/Graphs/GluonPDFVirtualProfile.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.contracted_density` | `DISFact/Graphs/GluonPDFVirtualProfile.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.numerator` | `DISFact/Graphs/GluonPDFVirtualProfile.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.profile_zero` | `DISFact/Graphs/GluonPDFVirtualProfile.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.linear_target` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.only_wire` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.pinned_shape` | `DISFact/Graphs/GluonPDFVirtualRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.readVertex` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.readVertex_eq` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.contracted` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.contracted_eq` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.contracted_zero` | `DISFact/Graphs/GluonPDFVirtualRule.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.virtualCubicSector` | `DISFact/Graphs/GluonPDFVirtualSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.virtualCubic_ports` | `DISFact/Graphs/GluonPDFVirtualSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubicComponents` | `DISFact/Graphs/GluonPDFVirtualSum.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.cubicComponents_eq` | `DISFact/Graphs/GluonPDFVirtualSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.sum_cubicComponents` | `DISFact/Graphs/GluonPDFVirtualSum.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.metricLine` | `DISFact/Graphs/GluonPDFWeights.lean` | def | def |  |
+| G.38 | `DISFact.GluonPDF.metricLine_same` | `DISFact/Graphs/GluonPDFWeights.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.line_weights` | `DISFact/Graphs/GluonPDFWeights.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.density_component` | `DISFact/Graphs/GluonPDFWeights.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.density_factor` | `DISFact/Graphs/GluonPDFWeights.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.VirtualThree.weighted_zero` | `DISFact/Graphs/GluonPDFWeights.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.weighted_zero` | `DISFact/Graphs/GluonPDFWeights.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.wilson_data` | `DISFact/Graphs/GluonPDFWilsonRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.wilson_coordinate` | `DISFact/Graphs/GluonPDFWilsonRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.RealThreePorts.profile_zero` | `DISFact/Graphs/GluonPDFWilsonRouting.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_wire` | `DISFact/Graphs/GluonPDFWire.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_linear_wire` | `DISFact/Graphs/GluonPDFWire.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.cubic_ports` | `DISFact/Graphs/GluonPDFWire.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.realCubic_wire_ports` | `DISFact/Graphs/GluonPDFWire.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.target_opposite` | `DISFact/Graphs/GluonPDFWire.lean` | theorem | proved |  |
+| G.38 | `DISFact.GluonPDF.partonic_cubic_ports` | `DISFact/Graphs/GluonPDFWire.lean` | theorem | proved |  |
 | G.1 | `DISFact.QCDTheory` | `DISFact/Graphs/Graph.lean` | structure | def | QCD with photon couplings |
 | G.2 | `DISFact.Parton` | `DISFact/Graphs/Graph.lean` | inductive | def | Parton species |
 | G.3 | `DISFact.StructFn` | `DISFact/Graphs/Graph.lean` | inductive | def | Structure-function label |
@@ -3358,6 +3744,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.16b | `DISFact.FGraph.nV_le_card_zero_add_gPower` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
 | G.7a | `DISFact.VertexKind.signature_card_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
 | G.16c | `DISFact.FGraph.WellFormed.card_halfEdgesAt_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
+| G.16d | `DISFact.FGraph.nH_le_of_valence` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
 | G.16d | `DISFact.FGraph.WellFormed.nH_le` | `DISFact/Graphs/Graph.lean` | theorem | proved |  |
 | GE.1 | `DISFact.GE.FullLoop` | `DISFact/Graphs/GraphExpr.lean` | abbrev | def | Full loop momenta |
 | GE.1a | `DISFact.GE.fullOf` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
@@ -3377,6 +3764,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.7a5 | `DISFact.GE.Canon.atTarget` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7a6 | `DISFact.GE.Canon.cutWilson` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7.w4 | `DISFact.GE.Canon.cutWilson_iff` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7.w5 | `DISFact.GE.Canon.cutWilson_pair_of_dual` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7.w5 | `DISFact.GE.Canon.cutWilson_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7a7 | `DISFact.GE.Canon.hasCutWilson` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.7b6 | `DISFact.GE.Canon.bfsSeed` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
@@ -3448,7 +3836,9 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.7q.h44 | `DISFact.GE.Canon.IsTree.tc_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h45 | `DISFact.GE.Canon.IsTree.tc_sum` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h46 | `DISFact.GE.Canon.isTree_of_inv` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h47 | `DISFact.GE.Canon.up_isTree_of_connected` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h47 | `DISFact.GE.Canon.up_isTree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h48 | `DISFact.GE.Canon.qUp_isTree_of_connected` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h48 | `DISFact.GE.Canon.qUp_isTree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h49 | `DISFact.GE.Canon.qTreePath_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h50 | `DISFact.GE.Canon.path_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
@@ -3457,13 +3847,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.7q.h53 | `DISFact.GE.Canon.isTree_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h54 | `DISFact.GE.Canon.chords_spec` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h55 | `DISFact.GE.Canon.chordCoeff_tree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h56 | `DISFact.GE.Canon.chordCoeff_pair_of_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h56 | `DISFact.GE.Canon.chordCoeff_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h57 | `DISFact.GE.Canon.loopCoeff_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h58 | `DISFact.GE.Canon.sum_pair_antisymm` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h59 | `DISFact.GE.Canon.sum_halfEdgesAt` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h60 | `DISFact.GE.Canon.card_lt_pair_of_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h60 | `DISFact.GE.Canon.card_lt_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h61 | `DISFact.GE.Canon.card_tree_of_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h61 | `DISFact.GE.Canon.card_tree` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h62 | `DISFact.GE.Canon.chords_length_of_pair` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h62 | `DISFact.GE.Canon.chords_length` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.7q.h63 | `DISFact.GE.Canon.checks_empty_of_incidence` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q.h63 | `DISFact.GE.Canon.checks_empty` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.7q | `DISFact.GE.canonicalRouting_isSome` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved | Existence of the canonical routing |
 | GE.7r | `DISFact.GE.MomentumRouting.QAvoids` | `DISFact/Graphs/GraphExpr.lean` | def | def | `q` avoids a vertex set |
@@ -3689,6 +4084,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E27d | `DISFact.GE.hardDirs` | `DISFact/Graphs/GraphExpr.lean` | def | def | Candidate regulated directions |
 | GE.E27e | `DISFact.GE.HardShape` | `DISFact/Graphs/GraphExpr.lean` | inductive | def | Shape of the dim-reg integration |
 | GE.E27f | `DISFact.GE.targetRows` | `DISFact/Graphs/GraphExpr.lean` | def | def | Target-row matrix |
+| GE.E27g1 | `DISFact.GE.tgtCarriesLoop` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
 | GE.E27g | `DISFact.GE.hardShape` | `DISFact/Graphs/GraphExpr.lean` | def | def | The shape of a routing |
 | GE.E27h | `DISFact.GE.hardShape_of_hardDirs` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E27b | `DISFact.GE.onShellInsertion` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell insertion |
@@ -3725,6 +4121,11 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E29i | `DISFact.GE.onShellHardPlusIntegrand` | `DISFact/Graphs/GraphExpr.lean` | def | def | The on-shell hard loop's `l⁺` integrand |
 | GE.E29j | `DISFact.GE.onShellHardPlusIntegrand_eq` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E29d | `DISFact.GE.hardValue` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's dim-reg integral |
+| GE.E29k | `DISFact.GE.hardMapBlob` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell hard kinematics at a given blob `k⁻` |
+| GE.E29l | `DISFact.GE.termEvalDBlobAt` | `DISFact/Graphs/GraphExpr.lean` | def | def |  |
+| GE.E29m | `DISFact.GE.withHardDir` | `DISFact/Graphs/GraphExpr.lean` | def | def | Loop momenta along the hard direction |
+| GE.E29n | `DISFact.GE.hardValueOne` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard loop's value at fixed blob variables |
+| GE.E29o | `DISFact.GE.hardValueOne_of_none` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.15r | `DISFact.GE.struckValueD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Dim-reg value of an on-shell insertion |
 | GE.15d | `DISFact.GE.termEvalDBare` | `DISFact/Graphs/GraphExpr.lean` | def | def | The value of [GE.15] without the PDF-counterterm branch |
 | GE.18 | `DISFact.GE.disKin` | `DISFact/Graphs/GraphExpr.lean` | def | def | Kinematic data of a DIS graph value |
@@ -3790,6 +4191,10 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | G.35 | `DISFact.disIntegrand` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Four-dimensional integrand of a DIS cut graph |
 | G.36 | `DISFact.pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | def | def | TODO-def. Regulated value of a PDF cut graph |
 | GE.E33r | `DISFact.GE.treePdfD_eq_sum_pdfGraphValue` | `DISFact/Graphs/GraphValues.lean` | theorem | proved | The order-0 PDF of the PDF-counterterm branch is the sum of the [G.36] values over the PDF cut graphs with `gPower = 0` |
+| GE.15d1 | `DISFact.GE.termEvalDBare_one_eventuallyEq` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | The value of a term with one hard loop |
+| GE.15d2 | `DISFact.GE.termEvalDBare_one_eventuallyEq_limUnder` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | Old value = new value where the old limit exists |
+| GE.E29p | `DISFact.GE.withHardDir_eq_add` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved |  |
+| GE.E29q | `DISFact.GE.withHardDir_target` | `DISFact/Graphs/HardLoopValue.lean` | theorem | proved | The target legs are fixed |
 | G.16 | `DISFact.GE.pdfOp_signatures_nodup` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | GE.E9c | `DISFact.GE.eikNext_slots_swap` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
 | GE.E25 | `DISFact.GE.eikonalColor_slots_swap` | `DISFact/Graphs/LegSymmetry.lean` | theorem | proved |  |
@@ -4363,10 +4768,15 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33ab.h3 | `DISFact.CutGraph.gPower_relabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33z | `DISFact.GE.pdfTreeLabellings` | `DISFact/Graphs/RelabelValue.lean` | def | def | The labellings of the tree PDF graph |
 | GE.E33ab.h4 | `DISFact.GE.pdfTreeLabellings_subset_pdfGraphs_zero` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| GE.7.w10 | `DISFact.GE.WilsonRoutingData` | `DISFact/Graphs/RelabelValue.lean` | structure | def |  |
+| GE.7.w10 | `DISFact.GE.WilsonRoutingData.of_pdf` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.7.w6 | `DISFact.GE.Canon.wilson_frontier_of_path` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| GE.7.w7 | `DISFact.GE.Canon.bfsSeed_complete_wilson` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.7.w7 | `DISFact.GE.Canon.bfsSeed_complete_pdf` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.7.w8 | `DISFact.GE.Canon.bfsFrom_records` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| GE.7.w9 | `DISFact.GE.Canon.isTree_eq_false_of_wilson` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.7.w9 | `DISFact.GE.Canon.isTree_eq_false_of_pdf_cutWilson` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| GE.7.w10 | `DISFact.GE.routing_of_wilson` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.7.w10 | `DISFact.GE.routing_pdf_cutWilson` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E31d | `DISFact.GE.pdfExpr_guard_false` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.h9 | `DISFact.GE.MomentumRouting.unrelabel` | `DISFact/Graphs/RelabelValue.lean` | def | def |  |
@@ -4383,6 +4793,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E33ab.r8 | `DISFact.GE.cutReps_relabel_nil` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r9 | `DISFact.GE.eikCoord_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r10 | `DISFact.GE.annihTarget_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
+| GE.E33ab.r10a | `DISFact.GE.tgtCarriesLoop_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r11 | `DISFact.GE.hardDirs_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r12 | `DISFact.GE.targetRows_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
 | GE.E33ab.r13 | `DISFact.GE.hardShape_tree_of_unrelabel` | `DISFact/Graphs/RelabelValue.lean` | theorem | proved |  |
@@ -4816,14 +5227,69 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.T8 | `DISFact.CutGraph.IsDISBase.isRegion_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | `{T}` is a region given a region and the hard-part clause [RG.5a] |
 | RG.T9 | `DISFact.CutGraph.IsDISBase.exists_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | The target vertex |
 | RG.T10 | `DISFact.CutGraph.IsDISBase.exists_top_target` | `DISFact/Regions/TargetTop.lean` | theorem | proved | B32 (g): the top region is target-only, with one parton per side |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_comp_mul_pow` | `DISFact/Renorm/CouplingComposition.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.first_Za` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.square_coeff_two` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.offDiagonal_of_matching` | `DISFact/Renorm/CouplingExpansion.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.factorSeries` | `DISFact/Renorm/CouplingFactors.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.factorSeries_coeff` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa` | `DISFact/Renorm/CouplingFactors.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_linear_pos` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_linear_zero` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_eq_ghostZa` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.schemeZa_eq_qqgZa` | `DISFact/Renorm/CouplingFactors.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG` | `DISFact/Renorm/CouplingFlavor.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG_eq_iff` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.firstZaQQG_eq_zeroFlavor` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.existsUnique_firstZaQQG_iff` | `DISFact/Renorm/CouplingFlavor.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa` | `DISFact/Renorm/CouplingGhost.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.eq_ghostZa_iff` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_linear` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_eq_qqgZa_iff` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.ghostZa_eq_qqgZa_of_vertex_identity` | `DISFact/Renorm/CouplingGhost.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff` | `DISFact/Renorm/CouplingMatching.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_unique` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_diag` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_next` | `DISFact/Renorm/CouplingMatching.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower` | `DISFact/Renorm/CouplingPower.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_scalePower_matching` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_diag` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_zero_of_pos` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_of_lt` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_one_two` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.scalePower_one` | `DISFact/Renorm/CouplingPower.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.linear_coeff_pow` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_next_QQG` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.universal_difference_of_QQG` | `DISFact/Renorm/CouplingQQG.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa` | `DISFact/Renorm/CouplingSeries.lean` | def | def |  |
+| H2.d5 | `DISFact.CouplingExpansion.eq_qqgZa_iff` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_constant` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.linear_product` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_linear` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.qqgZa_matched_next` | `DISFact/Renorm/CouplingSeries.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_matching_power` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.coeff_pow_eq_matchedCoeff` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_matching_truncation` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_congr` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.matchedCoeff_trunc_stable` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.CouplingExpansion.exists_matching_powers` | `DISFact/Renorm/CouplingSubstitution.lean` | theorem | proved |  |
 | H2.d1 | `DISFact.MSbarScheme` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization data |
 | H2.d2 | `DISFact.MSbarScheme.disSum` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
 | H2.d3 | `DISFact.MSbarScheme.pdfBare` | `DISFact/Renorm/Hypotheses.lean` | def | def | Bare PDF at `g_s` power `k` |
 | H2.d5 | `DISFact.MSbarScheme.couplingPowDiagonal` | `DISFact/Renorm/Hypotheses.lean` | def | def | Leading coefficient of the coupling re-expansion |
-| H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | TODO-def | TODO-def (higher off-diagonal orders). Re-expansion of the coupling |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa` | `DISFact/Renorm/Hypotheses.lean` | def | def |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_constant` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow` | `DISFact/Renorm/Hypotheses.lean` | def | def | Re-expansion of the coupling |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_eq_scalePower` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_one_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_linear_quark` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingZa_linear_ghost` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.exists_couplingPow_matching` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
+| H2.d5 | `DISFact.MSbarScheme.couplingPow_same_scale` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.couplingPow_zero_of_pos` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.couplingPow_of_lt` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d4 | `DISFact.MSbarScheme.pdfRenEps` | `DISFact/Renorm/Hypotheses.lean` | def | def | Renormalized PDF at `ε ≠ 0` |
+| H2.d5 | `DISFact.MSbarScheme.pdfRenEps_same_scale` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.pdfRenEps_of_lt_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2.d5 | `DISFact.MSbarScheme.pdfRenEps_two` | `DISFact/Renorm/Hypotheses.lean` | theorem | proved |  |
 | H2 | `DISFact.MSbarScheme.Valid` | `DISFact/Renorm/Hypotheses.lean` | structure | def | MS-bar renormalization is valid |
