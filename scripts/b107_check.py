@@ -84,7 +84,7 @@ def part1(n):
         for i in range(n):
             g = graph(rng if i else None, conj); G = R.Term(g); T0 = G.approx(g.A)
             c = hardline(g, T0); cls[c] += 1
-            if len(g.solve) < len(g.reps): cls['no solve loops'] += 1; continue               # [GE.E14g] fails: every value is 0 (B106)
+            if len(g.solve) < len(g.reps): cls['no solve loops'] += 1; continue               # greedy [GE.E14g] failed: every value was 0 (B106); does not occur with the rule of B106 (A)
             ok[c] += 1
             for mode in ('minus', 'plus'):
                 for j, x in enumerate(pts):
@@ -135,7 +135,7 @@ def lonely(g, A):
     return False
 
 def part4():
-    M.FULL_BLOB = True; print('4. classification, kept k = 2 graphs')
+    M.FULL_BLOB = True; M.RG5B = False; print('4. classification, kept k = 2 graphs')
     dis = [g for g in M.enumerate_graphs(2, True).values() if not M.leg_correction(g)]
     pdf = defaultdict(list)
     for op in ('q0', 'Q0', 'g'):

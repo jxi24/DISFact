@@ -780,7 +780,7 @@ def rg5b_check():
     """What the clause [RG.5b] removes, whether the PDF partners survive, and whether {T} is still the top region."""
     global RG5B
     for k in (0, 1, 2):
-        for scope in ('all', 'kept'):
+        for scope in ('kept',):
             dis = [g for g in enumerate_graphs(k, True).values() if scope == 'all' or not leg_correction(g)]
             pk = defaultdict(int)
             for op in ('q0', 'Q0', 'g'):
@@ -852,6 +852,10 @@ if __name__ == '__main__':
     FULL_BLOB = '--full-blob' in sys.argv
     if '--full-blob-compare' in sys.argv:
         full_blob_compare()
+        sys.exit()
+    if '--rg5b' in sys.argv:
+        FULL_BLOB = True
+        rg5b_check()
         sys.exit()
     if '--ward' in sys.argv:
         ward_check()

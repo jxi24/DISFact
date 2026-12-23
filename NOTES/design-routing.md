@@ -68,4 +68,5 @@ quark line and joins two such vertices is a chord, for every labelling.
 
 ## 6. Open
 - A Lean lemma (from [GE.7b9]) that `hardCut` is the struck quark line for the kept k = 2 region terms.
-- B107.
+
+Later (2026-12-23): the counts of region terms above (90) are those before the clause [RG.5b]; now 58 (`B107.md`). With it the hard cut line is the hard quark in every labelling for all in-scope region terms; only the 2 gluon-channel terms (0 by scope) still depend on the labelling [S, 40 labellings].

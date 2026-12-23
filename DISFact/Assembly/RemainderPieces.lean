@@ -33,7 +33,14 @@ theorem targetLoop_congr_route {Γ : CutGraph nf} {t t' : GE.Term Γ} (h : t'.ro
   have hstep (taken : List (Fin Γ.g.loops)) : GE.solveStep t' taken = GE.solveStep t taken := by
     funext acc c
     simp only [GE.solveStep, hcoord, h]
-  simp only [targetLoop, GE.solveLoops, hcoord, hstep, GE.tgtLoop, h]
+  have hmat (l : List (Fin Γ.g.loops)) : GE.solveMat t' l = GE.solveMat t l := by
+    funext i i'
+    simp only [GE.solveMat, h]
+  have hgr : GE.solveLoopsGreedy t' = GE.solveLoopsGreedy t := by
+    simp only [GE.solveLoopsGreedy, hcoord, hstep]
+  have hcand : GE.solveCands t' = GE.solveCands t := by
+    simp only [GE.solveCands, h]
+  simp only [targetLoop, GE.solveLoops, hgr, hcand, hmat, GE.tgtLoop, h]
 
 /-- **[RG.11.d13b]** The on-shell hard map [RG.11.d13] is idempotent. -/
 @[simp] theorem onShellHard_onShellHard {Γ : CutGraph nf} (t : GE.Term Γ) :

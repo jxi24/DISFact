@@ -17,8 +17,18 @@ def sl(v): return v[0] * GM + v[1] * GP - v[2] * GT[0] - v[3] * GT[1]     # cvec
 def dot(a, b): return a[0] * b[1] + a[1] * b[0] - a[2] * b[2] - a[3] * b[3]
 I4 = np.eye(4).astype(complex)
 
+def sublists_len(n, l):                                        # List.sublistsLen, same order
+    if n == 0: return [[]]
+    return sublists_len(n, l[1:]) + [[l[0]] + x for x in sublists_len(n - 1, l[1:])] if l else []
+def pick_solve(rows, loops, greedy):
+    """[GE.E14g] (B106 (A)): greedy list if its cut matrix is invertible, else the first invertible candidate, else greedy.
+    rows: loop coefficients of the cut lines; loops: the loops without the eikonal-cut loop."""
+    ok = lambda l: len(l) == len(rows) and abs(np.linalg.det(np.array([[r[j] for j in l] for r in rows], float).reshape(len(l), len(l)))) > .5
+    return greedy if ok(greedy) else next((l for l in sublists_len(len(rows), loops) if ok(l)), greedy)
+
 class G:                                                       # CutGraph: g and side
     quark_first = False                                        # True: the routing of B94 item 4 (A), b94_routing_check.py
+    new_solve = True                                           # False: the greedy solve loops, before B106 (A)
     def __init__(s, kinds, hes, pairs, side, A):
         """kinds[v] in 'T','ph','g'; hes[h] = (vertex, field) with field 'q' (outgoing quark), 'Q', 'g'."""
         s.kinds, s.hes, s.side, s.A = kinds, hes, side, A
@@ -74,9 +84,10 @@ class G:                                                       # CutGraph: g and
             j = coord(h)
             if j is None: j = next((j for j in range(s.loops) if s.lc[h][j] and j not in acc and j not in taken), None)
             if j is not None and j not in acc: acc.append(j)
-        s.solve = acc
+        s.greedy = acc
+        s.solve = pick_solve([s.lc[h] for h in s.reps], [j for j in range(s.loops)], acc) if s.new_solve else acc   # [GE.E14g], B106 (A)
         s.tgtLoop = [any(s.tgt(h) and s.lc[h][j] for h in range(s.nH)) for j in range(s.loops)]     # GE:2016
-        s.free = [j for j in range(s.loops) if j not in acc]
+        s.free = [j for j in range(s.loops) if j not in s.solve]
 
 ONE, COL, ZERO = (1, 1, 1), (1, 0, 0), (0, 0, 0)
 class Term:                                                    # GE:1691 Term.base
