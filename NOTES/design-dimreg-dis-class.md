@@ -137,6 +137,7 @@ to `disIntegrand` on the R.15 path.
   - `pdfGraphValue` and `pdfRenEps` are pointwise in `ξ ∈ (0, 1]`.
   - Decision needed: combine real and virtual Wilson-line graphs at integrand level (plus
     prescription), or make the PDF values `CoeffFn`-valued like the partonic coefficients (G.37).
+  - Studied 2026-12-22: real, and wider than the Wilson line. See `NOTES/design-rapidity.md` and B102 (open).
 - **R3. Integrability of the outer 4-dimensional blob-leg integral: PARKED until phase T (project
   lead, 2026-12-03).** It only arises when target legs are integrated with `k² ≠ 0`. The hard part has
   singularities where a target leg goes on shell (`k² → 0`, logarithms at one loop). These should

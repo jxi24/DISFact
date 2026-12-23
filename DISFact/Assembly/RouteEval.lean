@@ -91,13 +91,13 @@ theorem plusCoeff_term {t : Term Γ} (ht : t.route = R) (k : Fin Γ.g.loops) (h 
 variable {t : Term Γ} (ht : t.route = R)
 include ht
 
-/-- **[R.15a.3.p2.v77e]** The on-shell minus target [GE.E28] of a cut line transports. -/
-theorem cutTarget_term (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : FullLoop Γ) (h : Fin Γ.g.nH) :
-    cutTarget (L.term t) dir lsq ℓ h = cutTarget t (L.dirOf dir) lsq (L.mom ℓ) h := by
+/-- **[R.15a.3.p2.v77e]** The on-shell plus target [GE.E15m2] of a cut line transports. -/
+theorem cutTargetPlus_term (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : FullLoop Γ) (h : Fin Γ.g.nH) :
+    cutTargetPlus (L.term t) dir lsq ℓ h = cutTargetPlus t (L.dirOf dir) lsq (L.mom ℓ) h := by
   have h1 : lineMomentum (L.term t).route (L.term t).kin.q h ℓ =
       lineMomentum t.route t.kin.q h (L.mom ℓ) := by
     subst ht; exact L.lineMomentum_eq _ _ _
-  simp only [cutTarget, h1, L.ltCoeff_term ht]
+  simp only [cutTargetPlus, h1, L.ltCoeff_term ht]
 
 variable {n : ℕ} (g : Fin n → Fin Γ.g.nH)
 
@@ -163,25 +163,30 @@ theorem abs_det_coreMat_term (S : List (Fin Γ.g.loops)) :
     rcases mul_self_eq_one_iff.mp (L.colSign_sq ht S i) with h | h <;> simp [h]
   rw [L.coreMat_term ht g S, Matrix.det_mul, Matrix.det_diagonal, abs_mul, h, mul_one]
 
+/-- **[R.15a.3.p2.v77l0]** The hard cut line of the term transports. -/
+theorem bind_coreHardCut_term : (L.term t).hardPlus.bind (coreHardCut (L.term t) g) =
+    t.hardPlus.bind (coreHardCut t g) := by
+  rw [show (L.term t).hardPlus = t.hardPlus.map L.e from rfl]
+  cases t.hardPlus with
+  | none => rfl
+  | some k => exact L.coreHardCut_term ht g k
+
 /-- **[R.15a.3.p2.v77l]** The cut Jacobian [R.15a.3.p2.v56d] transports. -/
 theorem coreJac_term (S : List (Fin Γ.g.loops)) (ℓ : LoopMomenta Γ) :
     coreJac (L.term t) g (S.map L.e) ℓ = coreJac t g S (L.mom3 ℓ) := by
-  have h1 : (L.term t).hardPlus.bind (coreHardCut (L.term t) g) =
-      t.hardPlus.bind (coreHardCut t g) := by
-    rw [show (L.term t).hardPlus = t.hardPlus.map L.e from rfl]
-    cases t.hardPlus with
-    | none => rfl
-    | some k => exact L.coreHardCut_term ht g k
-  have h2 : ∀ h, lineMomentum (L.term t).route (L.term t).kin.q h (fullOf ℓ 0) =
-      lineMomentum t.route t.kin.q h (fullOf (L.mom3 ℓ) 0) := fun h => by
-    have h3 : L.mom (fullOf ℓ 0) = fullOf (L.mom3 ℓ) 0 := by
+  have h2 : ∀ h, lineMomentum (L.term t).route (L.term t).kin.q h
+        (fun j => (⟨0, (ℓ j).1, (ℓ j).2⟩ : LC)) =
+      lineMomentum t.route t.kin.q h
+        (fun j => (⟨0, (L.mom3 ℓ j).1, (L.mom3 ℓ j).2⟩ : LC)) := fun h => by
+    have h3 : L.mom (fun j => (⟨0, (ℓ j).1, (ℓ j).2⟩ : LC)) =
+        fun j => (⟨0, (L.mom3 ℓ j).1, (L.mom3 ℓ j).2⟩ : LC) := by
       funext j
-      simp [mom, fullOf, mom3, lcZsmul]
+      simp [mom, mom3, lcZsmul]
     subst ht
     rw [← h3]
     exact L.lineMomentum_eq _ _ _
   unfold coreJac
-  simp only [h1, h2, L.abs_det_coreMat_term ht g S]
+  simp only [L.bind_coreHardCut_term ht g, h2, L.abs_det_coreMat_term ht g S]
 
 omit ht in
 /-- **[R.15a.3.p2.v77m]** Membership in the mapped solve loops. -/
@@ -204,7 +209,7 @@ theorem colSign_idxOf {S : List (Fin Γ.g.loops)} {j : Fin Γ.g.loops} (hj : S.c
   simp [colSign, List.getElem?_idxOf hm]
 
 omit ht in
-/-- **[R.15a.3.p2.v77p]** The free minus components of `R` from those of `R'`. -/
+/-- **[R.15a.3.p2.v77p]** The free plus components of `R` from those of `R'`. -/
 def freeOf (S : List (Fin Γ.g.loops))
     (m : {j : Fin Γ.g.loops // (S.map L.e).contains j = false} → ℝ) :
     {j : Fin Γ.g.loops // S.contains j = false} → ℝ :=
@@ -215,10 +220,10 @@ theorem coreAssemble_term (S : List (Fin Γ.g.loops)) (dir : Fin Γ.g.loops → 
     (ℓ : LoopMomenta Γ) (m : {j : Fin Γ.g.loops // (S.map L.e).contains j = false} → ℝ) :
     L.mom (coreAssemble (L.term t) g (S.map L.e) dir lsq ℓ m) =
       coreAssemble t g S (L.dirOf dir) lsq (L.mom3 ℓ) (L.freeOf S m) := by
-  have hL0 : L.mom (fun j => (⟨(ℓ j).1, if h : (S.map L.e).contains j = true then 0
-      else m ⟨j, by simpa using h⟩, (ℓ j).2⟩ : LC)) =
-      fun j => ⟨(L.mom3 ℓ j).1, if h : S.contains j = true then 0
-        else L.freeOf S m ⟨j, by simpa using h⟩, (L.mom3 ℓ j).2⟩ := by
+  have hL0 : L.mom (fun j => (⟨if h : (S.map L.e).contains j = true then 0
+      else m ⟨j, by simpa using h⟩, (ℓ j).1, (ℓ j).2⟩ : LC)) =
+      fun j => ⟨if h : S.contains j = true then 0
+        else L.freeOf S m ⟨j, by simpa using h⟩, (L.mom3 ℓ j).1, (L.mom3 ℓ j).2⟩ := by
     funext j
     by_cases h : S.contains j = true
     · have h' := (L.contains_map S j).trans h
@@ -238,7 +243,7 @@ theorem coreAssemble_term (S : List (Fin Γ.g.loops)) (dir : Fin Γ.g.loops → 
     by_cases hi : S.idxOf j < n
     · simp only [hi, dite_true]
       rw [L.coreMat_inv_term ht g S, L.colSign_idxOf ht h hi, ← mul_assoc, hj, one_mul]
-      simp only [L.cutTarget_term ht, hlin, hL0]
+      simp only [L.bind_coreHardCut_term ht g, L.cutTargetPlus_term ht, hlin, hL0]
     · simp only [hi, dite_false, mul_zero]
   · have h' : ¬ (S.map L.e).contains (L.e j) = true := by rwa [L.contains_map S j]
     simp only [mom, coreAssemble, lcZsmul, h, h', Bool.false_eq_true, dite_false]
@@ -300,25 +305,8 @@ theorem coreHardMap_term (S : List (Fin Γ.g.loops)) (dir : Fin Γ.g.loops → �
         rw [div_mul_eq_div_div_swap, mul_div_assoc', ← mul_div_assoc', ]
         rcases L.s_cases k with h | h <;> simp [h, div_neg]
       · dsimp only
-        rw [hp0, L.plusCoeff_term ht, L.contains_map S k, L.idxOf_map S k, hlc, abs_mul, hs1,
-          one_mul, abs_mul, hs1, one_mul]
-        congr 2
-        by_cases hS : S.contains k = true
-        · simp only [hS, if_true]
-          by_cases hi : S.idxOf k < n
-          · simp only [hi, dite_true]
-            rw [L.coreMat_inv_term ht g S, abs_mul, L.colSign_idxOf ht hS hi, hs1, one_mul]
-            simp only [hlc, L.cutTarget_term ht, hlin]
-            rw [show (fun i => cutTarget t (L.dirOf dir) lsq (L.mom A') (g i) /
-                (lineMomentum t.route t.kin.q (g i) (L.mom A')).plus *
-                  -(L.s k * (t.route.loopCoeff (g i) k : ℝ))) = (L.s k : ℝ) • fun i =>
-                cutTarget t (L.dirOf dir) lsq (L.mom A') (g i) /
-                (lineMomentum t.route t.kin.q (g i) (L.mom A')).plus *
-                  -(t.route.loopCoeff (g i) k : ℝ) from by
-              funext i; simp only [Pi.smul_apply, smul_eq_mul]; ring, Matrix.mulVec_smul,
-              Pi.smul_apply, smul_eq_mul, abs_mul, hs1, one_mul]
-          · simp only [hi, dite_false]
-        · simp only [hS, if_false, Bool.false_eq_true]
+        rw [hp0, L.plusCoeff_term ht, L.contains_map S k, hlc, abs_mul, hs1, one_mul, abs_mul, hs1,
+          one_mul]
 
 /-- **[R.15a.3.p2.v77t] Cut Jacobian times virtual-loop value** [R.15a.3.p2.v56f] transports if the
 damped free loops keep their orientation. -/

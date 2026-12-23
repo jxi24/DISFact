@@ -123,7 +123,7 @@ theorem vertexLeftQ_seenQ {nf : ℕ} (a : Bool) (f : Fin nf)
     fun n w h => Canon.bfsFrom_succ h
   have key : SeenQ (vertexLeftQ a f) σV σH 5 (1 : Fin 5) ∧
       SeenQ (vertexLeftQ a f) σV σH 5 (2 : Fin 5) := by
-    obtain ⟨w, hw, h0⟩ := exists_seen_photon (Γ := vertexLeftQ a f) (σV := σV) (σH := σH)
+    obtain ⟨w, hw, h0⟩ := exists_rootInit_photon (Γ := vertexLeftQ a f) (σV := σV) (σH := σH)
       (u := (1 : Fin 5)) rfl
     have h0 : SeenQ (vertexLeftQ a f) σV σH 0 w := h0
     have hw' : w = (1 : Fin 5) ∨ w = (2 : Fin 5) := by

@@ -238,8 +238,8 @@ theorem minusValue_subtype_congr {n : ℕ} {c₁ c₂ : Fin n → Bool} (hc : �
 
 /-- **[R.15a.3.p3.h5m] The frame of [GE.E30a] reads the line substitutions only on the cut
 lines:** for two terms with the same kinematics, routing and `hardPlus`, and the same `lsub` on the
-cut lines [GE.E14f], the free loops, the cut Jacobian [GE.E14a] and the on-shell hard kinematics
-[GE.E14m] agree ([R.15a.3.p3.h5m1]–[R.15a.3.p3.h5m3]), so the pointwise input [GE.E30b] of `t₂` is `t₁`'s frame around
+cut lines [GE.E14f], the free loops, the cut Jacobian [GE.E15m5] and the on-shell hard kinematics
+[GE.E15m6] agree ([R.15a.3.p3.h5m1]–[R.15a.3.p3.h5m3]), so the pointwise input [GE.E30b] of `t₂` is `t₁`'s frame around
 `t₂`'s pre-integrand [GE.E26]. -/
 theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
     (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h)
@@ -248,43 +248,47 @@ theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.r
     (η : ℝ) :
     GE.uvBarPoint t₂ u ℓ ε lsq v η =
       ((2 * Real.pi : ℂ) ^ (4 * Γ.g.loops))⁻¹ *
-        (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, v)) : ℂ) *
+        (GE.cutJacMinus t₁ (Function.update ℓ u ((ℓ u).1, v)) : ℂ) *
         LF.minusValue (GE.virtFree t₁) fun m : GE.FreeLoop t₁ → ℝ =>
-          ((GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
+          ((GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
             GE.preIntegrandD t₂ ⟨Pi.single u 1,
-              (GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
+              (GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
               true⟩ η (4 - 2 * ε) := by
   obtain ⟨hS, hMat, hH, hJ⟩ := cutFrame_congr hk hr hp hl
   have hD := cutLine_data_congr hk hr hl
+  have hHC : GE.hardCutOf t₂ = GE.hardCutOf t₁ := by unfold GE.hardCutOf; rw [hH, hp]
   have hFL : ∀ j, GE.cutLoop t₂ j = GE.cutLoop t₁ j := fun j => by simp only [GE.cutLoop, hS]
-  have hFP : ∀ (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.freePart t₂ ℓ m =
-      GE.freePart t₁ ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
-    intro ℓ m; funext j; simp only [GE.freePart, hFL]
-  have hCS : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.cutSolve t₂ dir lsq ℓ m =
-      GE.cutSolve t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
+  have hFP : ∀ (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.freePartMinus t₂ ℓ m =
+      GE.freePartMinus t₁ ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
+    intro ℓ m; funext j; simp only [GE.freePartMinus, hFL]
+  have hCS : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.cutSolvePlus t₂ dir lsq ℓ m =
+      GE.cutSolvePlus t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m
-    simp only [GE.cutSolve, hFP, hMat, fun i => (hD i).2.2.2, hr, hk]
-  have hA : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.assembleD t₂ dir lsq ℓ m =
-      GE.assembleD t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
-    intro dir lsq ℓ m; funext j; simp only [GE.assembleD, hFL, hS, hCS]
+    simp only [GE.cutSolvePlus, hFP, hMat, GE.cutTargetPlus, hHC,
+      fun i => (hD i).2.2.1, hr, hk]
+  have hA : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.assembleMinusD t₂ dir lsq ℓ m =
+      GE.assembleMinusD t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
+    intro dir lsq ℓ m; funext j; simp only [GE.assembleMinusD, hFL, hS, hCS]
   have hFT : ∀ (i : Fin (GE.cutReps (Γ := Γ)).length) (L : GE.FullLoop Γ),
       t₂.factorTerm.propMom ((GE.cutReps (Γ := Γ)).get i) L =
         t₁.factorTerm.propMom ((GE.cutReps (Γ := Γ)).get i) L := by
     intro i L
     simp only [GE.Term.factorTerm, GE.Term.propMom, hk, hlp, hr, hl _ (List.get_mem _ _)]
-  have hCSl : GE.cutSlope t₂ = GE.cutSlope t₁ := by
-    funext dir lsq L k; simp only [GE.cutSlope, hMat, fun i => (hD i).2.2.2, hr, hk]
-  have hM : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.hardMap t₂ dir lsq ℓ m =
-      GE.hardMap t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
+  have hM : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.hardMapMinus t₂ dir lsq ℓ m =
+      GE.hardMapMinus t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m
-    simp only [GE.hardMap, hA, hp, hH, fun i => (hD i).1, fun i => (hD i).2.1,
-      fun i => (hD i).2.2.1, hFL, hS, hCSl, hr, hFT]
-  simp only [GE.uvBarPoint, hJ, hM]
+    simp only [GE.hardMapMinus, hA, hp, hH, fun i => (hD i).1, fun i => (hD i).2.1,
+      fun i => (hD i).2.2.1, hFL, hr, hFT]
+  have hJ' : GE.cutJacMinus t₂ = GE.cutJacMinus t₁ := by
+    funext L
+    have hF0 : GE.freePartMinus t₂ L 0 = GE.freePartMinus t₁ L 0 := hFP L 0
+    simp only [GE.cutJacMinus, hHC, hMat, hF0, hr, hk]
+  simp only [GE.uvBarPoint, hJ', hM]
   congr 1
   exact minusValue_subtype_congr hFL _ _ (fun j => by simp only [GE.virtFree, GE.tgtLoop, hr])
-    (fun m => ((GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
+    (fun m => ((GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
       GE.preIntegrandD t₂ ⟨Pi.single u 1,
-        (GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
+        (GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
         true⟩ η (4 - 2 * ε))
 
 end Frame
@@ -313,11 +317,11 @@ theorem vertexLeft_uvBarPoint_frame (f : Fin th.nf) {b t₀ t₁ t₂ : GE.Term 
     (η : ℝ) :
     GE.uvBarPoint t₂ u ℓ ε lsq v η =
       ((2 * Real.pi : ℂ) ^ (4 * (CtGraphs.vertexLeft f).g.loops))⁻¹ *
-        (GE.cutJac t₁ (Function.update ℓ u ((ℓ u).1, v)) : ℂ) *
+        (GE.cutJacMinus t₁ (Function.update ℓ u ((ℓ u).1, v)) : ℂ) *
         LF.minusValue (GE.virtFree t₁) fun m : GE.FreeLoop t₁ → ℝ =>
-          ((GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
+          ((GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).2 : ℂ) *
             GE.preIntegrandD t₂ ⟨Pi.single u 1,
-              (GE.hardMap t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
+              (GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
               true⟩ η (4 - 2 * ε) := by
   obtain ⟨r0, -, k0, -⟩ := approxTerm_support_fields {0} b t₀ h₀
   obtain ⟨r1, p1, k1, -⟩ := approxTerm_support_fields {0, 3} b t₁ h₁

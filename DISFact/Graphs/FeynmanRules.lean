@@ -316,7 +316,10 @@ end TargetSubgraph
 loop ([LF.6]). Each loop's `k⁻` integral is done first: by residues for a virtual loop ([G.35b]),
 or by the cut `δ⁺` for a loop through a cut line ([LF.9], [LF.10]). Changed from
 `Fin Γ.g.loops → Mink` by the approved light-front design (`NOTES/design-lightfront.md` §1, project
-lead 2026-12-02 and 2026-12-03). -/
+lead 2026-12-02 and 2026-12-03).
+Meaning of the coordinate, old → new (B99 (A), project lead 2026-12-22; type unchanged): for the 4-d
+DIS integrands [GE.14] `(ℓ j).1` is `ℓⱼ⁻`, and the plus components are fixed by the cuts or integrated
+([GE.E15]); for the dim-reg integrands [GE.15] and the PDF side it is `ℓⱼ⁺`, as described above. -/
 abbrev LoopMomenta {nf : ℕ} (Γ : CutGraph nf) : Type := Fin Γ.g.loops → LF.Momentum
 
 /-- **[G.32] Integrands** on the loop-momentum space of a cut graph. -/
@@ -328,7 +331,9 @@ been integrated against its `k⁻` (or solved for the component that is not an i
 amendment of 2026-12-03), and the leftover factor `2π θ(k⁺)/(2k⁺)` ([LF.10]) lives in the
 integrand [G.35]. So all the cut structure is in `disIntegrand`. Integrands are integrated, and
 bounded almost everywhere, with respect to this measure (H4, H5, [R.15], [P3]). Formerly a
-TODO-def (decision Q-D1, 2026-12-02). -/
+TODO-def (decision Q-D1, 2026-12-02).
+For the 4-d DIS integrands the variables are `(ℓ⁻, ℓ_T)` and the leftover factor is `2π θ(k⁻)/(2k⁻)`
+([GE.E15m5]; B99 (A), project lead 2026-12-22); the measure is the same. -/
 noncomputable def cutMeasure {nf : ℕ} (Γ : CutGraph nf) : Measure (LoopMomenta Γ) :=
   volume
 

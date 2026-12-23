@@ -4,7 +4,7 @@ import DISFact.Assembly.RemainderPieces
 /-!
 # Evaluator transport along a relabelling, one cut line (V6 step (A) of [R.15a.3.p2] at k = 2)
 
-The minus solve, the cut Jacobian and the on-shell hard kinematics of a term read the cut lines only
+The plus solve [GE.E15m3], the cut Jacobian and the on-shell hard kinematics of a term read the cut lines only
 through the function `Fin n → half-edge` of the cut representatives and the list of solve loops. The
 `core…` functions below take these two as arguments. With one cut line both are transported by
 [R.15a.3.p2.v49] `Term.unrelabel`, so [GE.E30b], [GE.E30a], [R.15a.d1a] and [R.15a.d1b] are invariant as
@@ -28,19 +28,6 @@ noncomputable def coreMat (t : Term G) (g : Fin n → Fin G.g.nH) (S : List (Fin
     Matrix (Fin n) (Fin n) ℝ :=
   fun i i' => (S[(i' : ℕ)]?).elim 0 fun j => (t.route.loopCoeff (g i) j : ℝ)
 
-/-- **[R.15a.3.p2.v56b]** [GE.E14c] for given cut lines `g` and solve loops `S`. -/
-noncomputable def coreAssemble (t : Term G) (g : Fin n → Fin G.g.nH) (S : List (Fin G.g.loops))
-    (dir : Fin G.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta G)
-    (m : {j : Fin G.g.loops // S.contains j = false} → ℝ) : FullLoop G :=
-  let L0 : FullLoop G := fun j =>
-    ⟨(ℓ j).1, if h : S.contains j = true then 0 else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
-  fun j => ⟨(ℓ j).1,
-    if h : S.contains j = true then
-      (if hi : S.idxOf j < n then
-        Matrix.mulVec (coreMat t g S)⁻¹ (fun i => cutTarget t dir lsq L0 (g i) -
-          (lineMomentum t.route t.kin.q (g i) L0).minus) ⟨_, hi⟩ else 0)
-    else m ⟨j, by simpa using h⟩, (ℓ j).2⟩
-
 /-- **[R.15a.3.p2.v56c]** [GE.E14n] for given cut lines `g`. -/
 noncomputable def coreHardCut (t : Term G) (g : Fin n → Fin G.g.nH) (k : Fin G.g.loops) :
     Option (Fin n) :=
@@ -51,13 +38,31 @@ noncomputable def coreHardCut (t : Term G) (g : Fin n → Fin G.g.nH) (k : Fin G
         (fun i' => i' == i || t.route.loopCoeff (g i') k == 0) then some i else none
   | _ => none
 
-/-- **[R.15a.3.p2.v56d]** [GE.E14a] for given cut lines `g` and solve loops `S`. -/
+/-- **[R.15a.3.p2.v56b]** [GE.E15m4] for given cut lines `g` and solve loops `S` (old, before B99 (A):
+[GE.E14c]). -/
+noncomputable def coreAssemble (t : Term G) (g : Fin n → Fin G.g.nH) (S : List (Fin G.g.loops))
+    (dir : Fin G.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta G)
+    (m : {j : Fin G.g.loops // S.contains j = false} → ℝ) : FullLoop G :=
+  let L0 : FullLoop G := fun j =>
+    ⟨if h : S.contains j = true then 0 else m ⟨j, by simpa using h⟩, (ℓ j).1, (ℓ j).2⟩
+  fun j => ⟨if h : S.contains j = true then
+      (if hi : S.idxOf j < n then
+        Matrix.mulVec (coreMat t g S)⁻¹ (fun i =>
+          if t.hardPlus.bind (coreHardCut t g) = some i then 0 else
+            cutTargetPlus t dir lsq L0 (g i) -
+              (lineMomentum t.route t.kin.q (g i) L0).plus) ⟨_, hi⟩ else 0)
+    else m ⟨j, by simpa using h⟩, (ℓ j).1, (ℓ j).2⟩
+
+/-- **[R.15a.3.p2.v56d]** [GE.E15m5] for given cut lines `g` and solve loops `S` (old, before B99 (A):
+[GE.E14a]). -/
 noncomputable def coreJac (t : Term G) (g : Fin n → Fin G.g.nH) (S : List (Fin G.g.loops))
     (ℓ : LoopMomenta G) : ℝ :=
   (∏ i, if t.hardPlus.bind (coreHardCut t g) = some i then 1 else LF.cutFactor
-      (lineMomentum t.route t.kin.q (g i) (fullOf ℓ 0)).plus) * |(coreMat t g S).det|⁻¹
+      (lineMomentum t.route t.kin.q (g i) (fun j => ⟨0, (ℓ j).1, (ℓ j).2⟩)).minus) *
+    |(coreMat t g S).det|⁻¹
 
-/-- **[R.15a.3.p2.v56e]** [GE.E14m] for given cut lines `g` and solve loops `S`. -/
+/-- **[R.15a.3.p2.v56e]** [GE.E15m6] for given cut lines `g` and solve loops `S` (old, before B99 (A):
+[GE.E14m]). -/
 noncomputable def coreHardMap (t : Term G) (g : Fin n → Fin G.g.nH) (S : List (Fin G.g.loops))
     (dir : Fin G.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta G)
     (m : {j : Fin G.g.loops // S.contains j = false} → ℝ) : FullLoop G × ℝ :=
@@ -74,16 +79,11 @@ noncomputable def coreHardMap (t : Term G) (g : Fin n → Fin G.g.nH) (S : List 
       let α := plusCoeff t k h
       let khat : ℝ :=
         ((‖p0.perp‖ ^ 2 - (ltCoeff t dir h).re ^ 2 * lsq) / (2 * p0.minus) - p0.plus) / α
-      let slope : ℝ :=
-        if S.contains k then
-          (if hi : S.idxOf k < n then
-            Matrix.mulVec (coreMat t g S)⁻¹ (fun i =>
-              (cutTarget t dir lsq L (g i) / (lineMomentum t.route t.kin.q (g i) L).plus) *
-                (-(t.route.loopCoeff (g i) k : ℝ))) ⟨_, hi⟩ else 0)
-        else 0
       (Function.update L k ⟨khat, (L k).minus, (L k).perp⟩,
-        |(t.route.loopCoeff h k : ℝ)| * Real.pi * (if 0 < p0.minus then 1 else 0) * |slope| /
-          (|α| * |p0.minus|))
+        if S.contains k then
+          |(t.route.loopCoeff h k : ℝ)| * Real.pi * (if 0 < p0.minus then 1 else 0) /
+            (|α| * |p0.minus|)
+        else 0)
 
 /-- **[R.15a.3.p2.v56f]** Cut Jacobian times virtual-loop value of a function `F` of the solved
 momenta (the common part of [GE.E29] and [GE.E30b]), for given cut lines `g`, solve loops `S` and
@@ -105,14 +105,6 @@ theorem cutMat_eq_core (t : Term G) :
   unfold cutMat coreMat
   cases (solveLoops t)[(i' : ℕ)]? <;> rfl
 
-/-- **[R.15a.3.p2.v56g1]** [GE.E14c] is [R.15a.3.p2.v56b] at the cut data of the term. -/
-theorem assembleD_eq_core (t : Term G) (dir : Fin G.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta G)
-    (m : FreeLoop t → ℝ) : assembleD t dir lsq ℓ m =
-      coreAssemble t (cutReps (Γ := G)).get (solveLoops t) dir lsq ℓ m := by
-  unfold assembleD coreAssemble cutSolve
-  rw [cutMat_eq_core]
-  rfl
-
 /-- **[R.15a.3.p2.v56g2]** [GE.E14n] is [R.15a.3.p2.v56c] at the cut data of the term. -/
 theorem hardCut_eq_core (t : Term G) (k : Fin G.g.loops) :
     hardCut t k = coreHardCut t (cutReps (Γ := G)).get k := by
@@ -121,19 +113,31 @@ theorem hardCut_eq_core (t : Term G) (k : Fin G.g.loops) :
   generalize List.filter _ _ = F
   rcases F with _ | ⟨i, _ | _⟩ <;> rfl
 
-/-- **[R.15a.3.p2.v56g3]** [GE.E14a] is [R.15a.3.p2.v56d] at the cut data of the term. -/
-theorem cutJac_eq_core (t : Term G) (ℓ : LoopMomenta G) :
-    cutJac t ℓ = coreJac t (cutReps (Γ := G)).get (solveLoops t) ℓ := by
-  unfold cutJac coreJac hardCutOf
+/-- **[R.15a.3.p2.v56g1]** [GE.E15m4] is [R.15a.3.p2.v56b] at the cut data of the term. -/
+theorem assembleMinusD_eq_core (t : Term G) (dir : Fin G.g.loops → ℤ) (lsq : ℝ)
+    (ℓ : LoopMomenta G) (m : FreeLoop t → ℝ) : assembleMinusD t dir lsq ℓ m =
+      coreAssemble t (cutReps (Γ := G)).get (solveLoops t) dir lsq ℓ m := by
+  unfold assembleMinusD coreAssemble cutSolvePlus hardCutOf
   rw [cutMat_eq_core, show hardCut t = coreHardCut t (cutReps (Γ := G)).get from
     funext (hardCut_eq_core t)]
+  rfl
 
-/-- **[R.15a.3.p2.v56g4]** [GE.E14m] is [R.15a.3.p2.v56e] at the cut data of the term. -/
-theorem hardMap_eq_core (t : Term G) (dir : Fin G.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta G)
-    (m : FreeLoop t → ℝ) : hardMap t dir lsq ℓ m =
+/-- **[R.15a.3.p2.v56g3]** [GE.E15m5] is [R.15a.3.p2.v56d] at the cut data of the term. -/
+theorem cutJacMinus_eq_core (t : Term G) (ℓ : LoopMomenta G) :
+    cutJacMinus t ℓ = coreJac t (cutReps (Γ := G)).get (solveLoops t) ℓ := by
+  have h0 : freePartMinus t ℓ 0 = fun j => (⟨0, (ℓ j).1, (ℓ j).2⟩ : LC) := by
+    funext j
+    simp [freePartMinus]
+  unfold cutJacMinus coreJac hardCutOf
+  rw [cutMat_eq_core, h0, show hardCut t = coreHardCut t (cutReps (Γ := G)).get from
+    funext (hardCut_eq_core t)]
+
+/-- **[R.15a.3.p2.v56g4]** [GE.E15m6] is [R.15a.3.p2.v56e] at the cut data of the term. -/
+theorem hardMapMinus_eq_core (t : Term G) (dir : Fin G.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta G)
+    (m : FreeLoop t → ℝ) : hardMapMinus t dir lsq ℓ m =
       coreHardMap t (cutReps (Γ := G)).get (solveLoops t) dir lsq ℓ m := by
-  unfold hardMap coreHardMap
-  rw [assembleD_eq_core]
+  unfold hardMapMinus coreHardMap
+  rw [assembleMinusD_eq_core]
   cases t.hardPlus with
   | none => rfl
   | some k =>
@@ -141,10 +145,7 @@ theorem hardMap_eq_core (t : Term G) (dir : Fin G.g.loops → ℤ) (lsq : ℝ) (
     rw [hardCut_eq_core]
     cases coreHardCut t (cutReps (Γ := G)).get k with
     | none => rfl
-    | some i =>
-      unfold cutSlope
-      rw [cutMat_eq_core]
-      rfl
+    | some i => rfl
 
 /-- **[R.15a.3.p2.v56h]** [GE.E30b] through [R.15a.3.p2.v56f]. -/
 theorem uvBarPoint_eq_core (t : Term G) (u : Fin G.g.loops) (ℓ : LoopMomenta G) (ε : ℂ) (lsq : ℝ)
@@ -155,7 +156,7 @@ theorem uvBarPoint_eq_core (t : Term G) (u : Fin G.g.loops) (ℓ : LoopMomenta G
         (fun L => preIntegrandD t ⟨Pi.single u 1, L, lsq, true⟩ η (4 - 2 * ε)) := by
   unfold uvBarPoint coreValue
   dsimp only
-  simp only [hardMap_eq_core, cutJac_eq_core, mul_assoc]
+  simp only [hardMapMinus_eq_core, cutJacMinus_eq_core, mul_assoc]
   rfl
 
 /-- **[R.15a.3.p2.v56i]** With one cut line `c`, [R.15a.3.p2.v56f] is its value at the constant
@@ -256,19 +257,21 @@ theorem coreMat_unrelabel : coreMat (G := Γ.relabel σV σH) t (fun i => σH (g
     coreMat (G := Γ) t.unrelabel g S := by
   rfl
 
-/-- **[R.15a.3.p2.v56n2]** The solved momenta [R.15a.3.p2.v56b] transport. -/
-theorem coreAssemble_unrelabel (m : {j : Fin Γ.g.loops // S.contains j = false} → ℝ) :
-    coreAssemble (G := Γ.relabel σV σH) t (fun i => σH (g i)) S dir lsq ℓ m =
-      coreAssemble (G := Γ) t.unrelabel g S dir lsq ℓ m := by
-  unfold coreAssemble
-  rw [coreMat_unrelabel t g S]
-  rfl
-
 /-- **[R.15a.3.p2.v56n3]** The hard cut line [R.15a.3.p2.v56c] transports. -/
 theorem coreHardCut_unrelabel (k : Fin Γ.g.loops) :
     coreHardCut (G := Γ.relabel σV σH) t (fun i => σH (g i)) k =
       coreHardCut (G := Γ) t.unrelabel g k := by
   unfold coreHardCut
+  rfl
+
+/-- **[R.15a.3.p2.v56n2]** The solved momenta [R.15a.3.p2.v56b] transport. -/
+theorem coreAssemble_unrelabel (m : {j : Fin Γ.g.loops // S.contains j = false} → ℝ) :
+    coreAssemble (G := Γ.relabel σV σH) t (fun i => σH (g i)) S dir lsq ℓ m =
+      coreAssemble (G := Γ) t.unrelabel g S dir lsq ℓ m := by
+  have h : coreHardCut (G := Γ.relabel σV σH) t (fun i => σH (g i)) =
+      coreHardCut (G := Γ) t.unrelabel g := funext (coreHardCut_unrelabel t g)
+  unfold coreAssemble
+  rw [coreMat_unrelabel t g S, h]
   rfl
 
 /-- **[R.15a.3.p2.v56n4]** The cut Jacobian [R.15a.3.p2.v56d] transports. -/
@@ -285,7 +288,7 @@ theorem coreHardMap_unrelabel (m : {j : Fin Γ.g.loops // S.contains j = false} 
     coreHardMap (G := Γ.relabel σV σH) t (fun i => σH (g i)) S dir lsq ℓ m =
       coreHardMap (G := Γ) t.unrelabel g S dir lsq ℓ m := by
   unfold coreHardMap
-  rw [coreAssemble_unrelabel t g S dir lsq ℓ m, coreMat_unrelabel t g S,
+  rw [coreAssemble_unrelabel t g S dir lsq ℓ m,
     show t.unrelabel.hardPlus = t.hardPlus from rfl]
   cases t.hardPlus with
   | none => rfl

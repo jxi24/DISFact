@@ -15,9 +15,10 @@ namespace GE
 
 variable {nf : ℕ} {Γ : CutGraph nf}
 
-/-- **[R.15a.3.p2.v81a]** The search from the root records only allowed half-edges. -/
-theorem Canon.bfsFrom_allowed (allowed : Fin Γ.g.nH → Bool) (n : ℕ) :
-    ∀ v h, Canon.bfsFrom Γ allowed (Canon.rootInit Γ) n v = some (some h) → allowed h = true := by
+/-- **[R.15a.3.p2.v81a0]** The search records only allowed half-edges if its start does. -/
+theorem Canon.bfsFrom_allowed_of_init (allowed : Fin Γ.g.nH → Bool) (init : Canon.VisMap Γ)
+    (hi : ∀ v h, init v = some (some h) → allowed h = true) (n : ℕ) :
+    ∀ v h, Canon.bfsFrom Γ allowed init n v = some (some h) → allowed h = true := by
   have hstep : ∀ (l : List (Fin Γ.g.nH)) (vis : Canon.VisMap Γ),
       (∀ v h, vis v = some (some h) → allowed h = true) →
       ∀ v h, l.foldl (Canon.stepFn Γ allowed) vis v = some (some h) → allowed h = true := by
@@ -38,12 +39,16 @@ theorem Canon.bfsFrom_allowed (allowed : Fin Γ.g.nH → Bool) (n : ℕ) :
         · rw [Function.update_of_ne hve] at hh
           exact hv v h hh
   induction n with
-  | zero =>
-    intro v h hh
-    simp only [Canon.bfsFrom, Canon.rootInit] at hh
-    split_ifs at hh
-    cases hh
+  | zero => exact hi
   | succ n ih => exact hstep _ _ ih
+
+/-- **[R.15a.3.p2.v81a]** The search from the root records only allowed half-edges. -/
+theorem Canon.bfsFrom_allowed (allowed : Fin Γ.g.nH → Bool) (n : ℕ) :
+    ∀ v h, Canon.bfsFrom Γ allowed (Canon.rootInit Γ) n v = some (some h) → allowed h = true :=
+  Canon.bfsFrom_allowed_of_init allowed _ (fun v h hh => by
+    simp only [Canon.rootInit] at hh
+    split_ifs at hh
+    cases hh) n
 
 /-- **[R.15a.3.p2.v81b]** One more sweep visits a neighbour along an allowed line. -/
 theorem Canon.bfsFrom_step {allowed : Fin Γ.g.nH → Bool} {init : Canon.VisMap Γ} {n : ℕ}
@@ -72,7 +77,12 @@ theorem Canon.up_not_atTarget (hW : Canon.hasCutWilson Γ = false) {v : Fin Γ.g
     | some z => simpa [hb] using hu
   unfold Canon.bfsSeed at h2
   rw [hW] at h2
-  simpa using Canon.bfsFrom_allowed _ _ v h h2
+  have h3 := Canon.bfsFrom_allowed_of_init (fun h => !Canon.atTarget Γ h) (Canon.quarkSeed Γ)
+    (fun w x hx => by
+      have := Canon.bfsFrom_allowed _ _ w x hx
+      simp only [Bool.and_eq_true] at this
+      exact this.2) _ v h h2
+  simpa using h3
 
 /-- **[R.15a.3.p2.v81e]** A line off the spanning tree carries a loop coordinate of the canonical
 routing [GE.7p']. -/
@@ -167,11 +177,12 @@ section Relabel
 
 variable {σV : Equiv.Perm (Fin Γ.g.nV)} {σH : Equiv.Perm (Fin Γ.g.nH)}
 
-/-- **[R.15a.3.p2.v81h]** The first pass of the search on a relabelled graph, at an old vertex. -/
+/-- **[R.15a.3.p2.v81h]** The pass off the target of [GE.7b6] on a relabelled graph, at an old vertex
+(old → new, B94 item 4: started from the root → from the quark-line pass [GE.7b7]). -/
 def Seen (Γ : CutGraph nf) (σV : Equiv.Perm (Fin Γ.g.nV)) (σH : Equiv.Perm (Fin Γ.g.nH)) (n : ℕ)
     (w : Fin Γ.g.nV) : Prop :=
   Canon.bfsFrom (Γ.relabel σV σH) (fun h => !Canon.atTarget (Γ.relabel σV σH) h)
-    (Canon.rootInit (Γ.relabel σV σH)) n (σV w) ≠ none
+    (Canon.quarkSeed (Γ.relabel σV σH)) n (σV w) ≠ none
 
 /-- **[R.15a.3.p2.v81h]** One more sweep sees a neighbour along a line off the target. -/
 theorem Seen.step {n : ℕ} (h : Fin Γ.g.nH) (ha : Canon.atTarget Γ h = false)
@@ -184,7 +195,7 @@ theorem Seen.step {n : ℕ} (h : Fin Γ.g.nH) (ha : Canon.atTarget Γ h = false)
     simp only [Canon.atTarget, relabel_pair, relabel_vtx, relabel_kind]
   have h1 := Canon.bfsFrom_step (Γ := Γ.relabel σV σH)
     (allowed := fun h => !Canon.atTarget (Γ.relabel σV σH) h)
-    (init := Canon.rootInit (Γ.relabel σV σH)) (n := n) (σH h) (by simp [ha'])
+    (init := Canon.quarkSeed (Γ.relabel σV σH)) (n := n) (σH h) (by simp [ha'])
     (by rw [e2]; exact hp)
   rw [e1] at h1
   exact h1
@@ -193,18 +204,28 @@ theorem Seen.step {n : ℕ} (h : Fin Γ.g.nH) (ha : Canon.atTarget Γ h = false)
 theorem Seen.succ {n : ℕ} {w : Fin Γ.g.nV} (h : Seen Γ σV σH n w) : Seen Γ σV σH (n + 1) w :=
   Canon.bfsFrom_succ h
 
+/-- **[R.15a.3.p2.v81i0]** The root of a relabelled graph with a photon vertex is an old photon
+vertex. -/
+theorem exists_rootInit_photon {u : Fin Γ.g.nV} (hu : (Γ.g.kind u).photonFlavor.isSome = true) :
+    ∃ w, (Γ.g.kind w).photonFlavor.isSome = true ∧
+      Canon.rootInit (Γ.relabel σV σH) (σV w) ≠ none := by
+  obtain ⟨r, hr⟩ := Canon.root_exists (Γ := Γ.relabel σV σH) (Fin.pos u)
+  obtain ⟨w, rfl⟩ := σV.surjective r
+  have h1 : Canon.isRoot (Γ.relabel σV σH) (σV w) = true := (hr _).mpr rfl
+  refine ⟨w, ?_, by simp [Canon.rootInit, h1]⟩
+  have h2 := Canon.isRoot_photon (Γ := Γ.relabel σV σH) (u := σV u)
+    (by rw [relabel_kind]; exact hu) h1
+  rwa [relabel_kind] at h2
+
 /-- **[R.15a.3.p2.v81i]** The search on a relabelled graph with a photon vertex starts at an old
 photon vertex. -/
 theorem exists_seen_photon {u : Fin Γ.g.nV} (hu : (Γ.g.kind u).photonFlavor.isSome = true) :
     ∃ w, (Γ.g.kind w).photonFlavor.isSome = true ∧ Seen Γ σV σH 0 w := by
-  obtain ⟨r, hr⟩ := Canon.root_exists (Γ := Γ.relabel σV σH) (Fin.pos u)
-  obtain ⟨w, rfl⟩ := σV.surjective r
-  have h1 : Canon.isRoot (Γ.relabel σV σH) (σV w) = true := (hr _).mpr rfl
-  refine ⟨w, ?_, ?_⟩
-  · have h2 := Canon.isRoot_photon (Γ := Γ.relabel σV σH) (u := σV u)
-      (by rw [relabel_kind]; exact hu) h1
-    rwa [relabel_kind] at h2
-  · simp [Seen, Canon.bfsFrom, Canon.rootInit, h1]
+  obtain ⟨w, hw, h0⟩ := exists_rootInit_photon (σV := σV) (σH := σH) hu
+  refine ⟨w, hw, ?_⟩
+  change Canon.quarkSeed (Γ.relabel σV σH) (σV w) ≠ none
+  unfold Canon.quarkSeed
+  rwa [Canon.bfsFrom_mono (Γ := Γ.relabel σV σH) _ _ _ (σV w) h0]
 
 /-- **[R.15a.3.p2.v81j] [R.15a.3.p2.v81] on a relabelled graph**, in the old labels. -/
 theorem exists_coord_at_target_unrelabel (hwf : Γ.g.WellFormed)

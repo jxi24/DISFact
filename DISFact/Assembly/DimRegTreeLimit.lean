@@ -9,7 +9,7 @@ reduced to statements that do not mix `η` and `ε` (`NOTES/blockers/B61.md`, "P
 (agent-r15c1-limits)"):
 
 * [R.15c.1.h85] the `d = 4` bridge for the integrated value: [GE.E29] at `ε = 0` (no hard
-  direction, `l_reg² = 0`) is [GE.E15] as soon as the pre-integrands agree, [GE.E26] at `d = 4`
+  direction, `l_reg² = 0`) is [GE.E15p] as soon as the pre-integrands agree, [GE.E26] at `d = 4`
   with [GE.E13];
 * [R.15c.1.h86] (a)–(d) of [R.15c.1.h14] for a family that is a finite sum
   `∑ⱼ cⱼ(ε) Fⱼ(ℓ, η)`, with `cⱼ` continuous at `0` and each `Fⱼ` dominated, measurable and
@@ -29,14 +29,16 @@ variable {th : QCDTheory}
 /-- **[R.15c.1.h85] The `d = 4` bridge, integrated:** if the `d`-dimensional pre-integrand
 [GE.E26] without hard direction (`dir = 0`, `l_reg² = 0`, scheme `r = 2`) agrees at `d = 4` with
 the four-dimensional pre-integrand [GE.E13], then [GE.E29] at `ε = 0` (no hard factor) is the
-four-dimensional value [GE.E15] at finite `η`. -/
-theorem termEvalDAt_zero_eq_termEvalAt {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ)
+four-dimensional value [GE.E15p] in `(ℓ⁺, ℓ_T)` at finite `η`. Old → new (B99 (A), project lead
+2026-12-22): right side [GE.E15] → [GE.E15p], its former body; [GE.E15] is now in `(ℓ⁻, ℓ_T)` and equals
+this only after integration ([R.15c.1.m16]). -/
+theorem termEvalDAt_zero_eq_termEvalPlusAt {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ)
     (hb : ∀ (L : GE.FullLoop Γ) (η : ℝ),
       GE.preIntegrandD t ⟨0, L, 0, true⟩ η 4 = GE.preIntegrand t L η)
     (ℓ : LoopMomenta Γ) (η : ℝ) :
-    GE.termEvalDAt t false 0 0 ℓ η 0 = GE.termEvalAt t ℓ η := by
+    GE.termEvalDAt t false 0 0 ℓ η 0 = GE.termEvalPlusAt t ℓ η := by
   have h4 : (4 : ℂ) - 2 * 0 = 4 := by ring
-  simp only [GE.termEvalDAt, GE.termEvalAt, Bool.false_eq_true, ↓reduceIte, mul_one, h4, hb]
+  simp only [GE.termEvalDAt, GE.termEvalPlusAt, Bool.false_eq_true, ↓reduceIte, mul_one, h4, hb]
 
 /-- **[R.15c.1.h86] Hypotheses of [R.15c.1.h14] from a finite `ε`-decomposition.** Let
 `g ℓ η ε = ∑ⱼ cⱼ(ε) Fⱼ(ℓ, η)` for `ε` near `0` and `η > 0`, with each `cⱼ` continuous at `0`, and
@@ -96,15 +98,20 @@ theorem dominated_hyps_of_decomp {X ι : Type*} [MeasurableSpace X] {μ : Measur
 /-- **[R.15c.1.h87] Remainder terms of a tree graph from a decomposition:** in the setting of
 [R.15c.1.h22], let the integrand [GE.E29] be `∑ⱼ cⱼ(ε) Fⱼ(ℓ, η)` for `ε` near `0` (including
 `ε = 0`) and `η > 0`, with `cⱼ` continuous at `0` and each `Fⱼ` dominated, measurable and
-convergent as `η → 0⁺` ([R.15c.1.h86]), and let [GE.E29] at `ε = 0` be [GE.E15] (the bridge,
-[R.15c.1.h85]). Then the term satisfies the per-term statement of [R.15c.1.h15]. -/
+convergent as `η → 0⁺` ([R.15c.1.h86]), and let [GE.E29] at `ε = 0` be [GE.E15p] (the bridge,
+[R.15c.1.h85]). Then the term satisfies the per-term statement of [R.15c.1.h15]. Old → new (B99 (A),
+project lead 2026-12-22): the bridge is to [GE.E15p], and `hcv` is new: the `η → 0⁺` limits of [GE.E15p]
+and the 4-d value [GE.14] have the same integral over the loop variables. -/
 theorem tendsto_term_of_remainder_tree_decomp (D : DimReg) (ct : CounterTerms th.nf)
     (T : TargetSubgraph th.nf) {Γ : CutGraph th.nf} (i : StructFn) (x Q μr : ℝ)
     {R : GE.MomentumRouting Γ} (hR : GE.routing Γ = some R) (hhas : GE.hasCt (Γ := Γ) = false)
     (huv : GE.uvSubsOf R = []) (htree : GE.hardShape R = .tree) (hμ : μr ≠ 0)
     {u : GE.Term Γ} (hu : u ∈ (regionRemainderExpr th ct T Γ i x Q μr).support)
     (hos : GE.onShellInsertion u = false)
-    (hbridge : ∀ ℓ η, GE.termEvalDAt u false 0 0 ℓ η 0 = GE.termEvalAt u ℓ η)
+    (hbridge : ∀ ℓ η, GE.termEvalDAt u false 0 0 ℓ η 0 = GE.termEvalPlusAt u ℓ η)
+    (hcv : Integrable (fun ℓ => limUnder (𝓝[>] (0 : ℝ)) fun η => GE.termEvalPlusAt u ℓ η) →
+      Integrable (GE.termEval u) ∧ ∫ ℓ, GE.termEval u ℓ =
+        ∫ ℓ, limUnder (𝓝[>] (0 : ℝ)) fun η => GE.termEvalPlusAt u ℓ η)
     {ι : Type*} (s : Finset ι) {c : ι → ℂ → ℂ} {F : ι → LoopMomenta Γ → ℝ → ℂ}
     {F0 : ι → LoopMomenta Γ → ℂ} {B : ι → LoopMomenta Γ → ℝ}
     (hdec : ∀ᶠ ε in 𝓝 (0 : ℂ), ∀ η : ℝ, 0 < η → ∀ ℓ,
@@ -117,15 +124,20 @@ theorem tendsto_term_of_remainder_tree_decomp (D : DimReg) (ct : CounterTerms th
       Tendsto (fun ε => GE.termEvalD D u ε - termUVValueD (th := th) D u ε) (𝓝[≠] 0)
         (𝓝 (∫ ℓ, GE.termEval u ℓ)) := by
   obtain ⟨hBi, hm, hb, hη, hε⟩ := dominated_hyps_of_decomp s hdec hc hB hmeas hbound hlim
-  refine tendsto_term_of_remainder_tree D ct T i x Q μr hR hhas huv htree hμ hu hos hBi hm hb hη ?_
+  suffices h : ∀ᵐ ℓ, Tendsto (fun ε => ∑ j ∈ s, c j ε * F0 j ℓ) (𝓝[≠] 0)
+      (𝓝 (limUnder (𝓝[>] (0 : ℝ)) fun η => GE.termEvalPlusAt u ℓ η)) by
+    obtain ⟨h1, h2⟩ := tendsto_term_of_remainder_tree_integrand D ct T i x Q μr hR hhas huv htree hμ
+      hu hos hBi hm hb hη h
+    obtain ⟨h3, h4⟩ := hcv h1
+    exact ⟨h3, h4 ▸ h2⟩
   -- the 4-d `η`-limit is the decomposition at `ε = 0`, by the bridge
   have h0 := hdec.self_of_nhds
   filter_upwards [hε, (eventually_all_finset s).2 hlim] with ℓ hℓ hl
-  have hT : Tendsto (fun η => GE.termEvalAt u ℓ η) (𝓝[>] 0) (𝓝 (∑ j ∈ s, c j 0 * F0 j ℓ)) := by
+  have hT : Tendsto (fun η => GE.termEvalPlusAt u ℓ η) (𝓝[>] 0) (𝓝 (∑ j ∈ s, c j 0 * F0 j ℓ)) := by
     have hpos : ∀ᶠ η in 𝓝[>] (0 : ℝ), 0 < η := self_mem_nhdsWithin
     refine Tendsto.congr' (hpos.mono fun η hη => ?_)
       (tendsto_finsetSum s fun j hj => (hl j hj).const_mul _)
-    show _ = GE.termEvalAt u ℓ η
+    show _ = GE.termEvalPlusAt u ℓ η
     rw [← hbridge ℓ η, h0 η hη ℓ]
   rw [hT.limUnder_eq]
   exact hℓ
@@ -133,7 +145,7 @@ theorem tendsto_term_of_remainder_tree_decomp (D : DimReg) (ct : CounterTerms th
 /-- **[R.15c.1.h88] The decomposition of [GE.E29] from the pre-integrand:** if for `ε` near `0`
 and `η > 0` the pre-integrand [GE.E26] (no hard direction, `l_reg² = 0`, `d = 4 − 2ε`) is
 `∑ⱼ cⱼ(ε) pⱼ(L, η)`, and each piece, times the hard Jacobian factor, is integrable over the free
-minus components, then [GE.E29] is `∑ⱼ cⱼ(ε) Fⱼ(ℓ, η)` with `Fⱼ` the value [GE.E15] of the piece
+minus components, then [GE.E29] is `∑ⱼ cⱼ(ε) Fⱼ(ℓ, η)` with `Fⱼ` the value [GE.E15p] of the piece
 `pⱼ`: `(2π)^{−4·loops}`, the cut Jacobian and the Lebesgue integral over the free minus
 components. -/
 theorem termEvalDAt_eq_sum_of_decomp {nf : ℕ} {Γ : CutGraph nf} (t : GE.Term Γ) {ι : Type*}

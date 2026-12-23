@@ -103,6 +103,11 @@ theorem vertexLeft_atTarget (f : Fin nf) :
     Canon.atTarget (vertexLeft f) = Canon.atTarget (vertexLeft (0 : Fin 1)) :=
   vertexLeftQ_atTarget false f
 
+/-- **[R.15a.3.p2.v90]** The quark-line test [GE.7a8] does not see the flavour. -/
+theorem vertexLeftQ_isQuarkLine (a : Bool) (f : Fin nf) :
+    Canon.isQuarkLine (vertexLeftQ a f) = Canon.isQuarkLine (vertexLeftQ a (0 : Fin 1)) := by
+  funext h; cases a <;> fin_cases h <;> rfl
+
 /-- **[R.15a.3.p3.h5zz35]** `vertexLeft` has no cut Wilson line. -/
 theorem vertexLeftQ_hasCutWilson (a : Bool) (f : Fin nf) : Canon.hasCutWilson (vertexLeftQ a f) = false := by
   cases a <;>
@@ -117,10 +122,10 @@ theorem vertexLeft_hasCutWilson (f : Fin nf) : Canon.hasCutWilson (vertexLeft f)
 /-- **[R.15a.3.p3.h5zz35]** The spanning tree [GE.7c] of `vertexLeft f` is the `f`-free one. -/
 theorem vertexLeftQ_up (a : Bool) (f : Fin nf) : Canon.up (vertexLeftQ a f) = Canon.up (vertexLeftQ a (0 : Fin 1)) := by
   have h0 := vertexLeftQ_hasCutWilson a (0 : Fin 1)
-  unfold Canon.up Canon.bfs Canon.bfsSeed
+  unfold Canon.up Canon.bfs Canon.bfsSeed Canon.quarkSeed
   rw [vertexLeftQ_hasCutWilson a f, h0]
   simp only [Bool.false_eq_true, ite_false]
-  rw [vertexLeftQ_atTarget a f, vertexLeftQ_rootInit a f]
+  rw [vertexLeftQ_atTarget a f, vertexLeftQ_rootInit a f, vertexLeftQ_isQuarkLine a f]
   simp only [vertexLeftQ_bfsFrom a f]
 
 /-- **[R.15a.3.p3.h5zz35]** Wrapper (until the consumers use
