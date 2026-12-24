@@ -4358,6 +4358,18 @@ R.15a.3.p2.v213 | DISFact.su3_conj | UVVertexRightMirror.lean:296 | The generato
 R.15a.3.p2.v213a | DISFact.colorFactorD_rightAssign | UVVertexRightMirror.lean:304 | The colour factors [GE.E25] are conjugate assignment by assignment
 R.15a.3.p2.v214 | DISFact.targetFactor_rightMirror | UVVertexRightMirror.lean:366 | The target factors [GE.E11] of a term and of its mirror
 R.15a.3.p2.v215 | DISFact.rightMirror_sum_assign | UVVertexRightMirror.lean:401 | The assignment sum [GE.E26] of `vertexRightQ a f` with the matrix `γ⁰ M† γ⁰`...
+R.15a.3.p2.v235 | DISFact.conj_dim_zero | UVVertexRightPoint.lean:19 | The dimension at `ε = 0` is real
+R.15a.3.p2.v235 | DISFact.RightData | UVVertexRightPoint.lean:22 | The data of a term that the conjugation lemmas use
+R.15a.3.p2.v235a | DISFact.preConj_target | UVVertexRightPoint.lean:33 | [R.15a.3.p2.v232c] for a term with the target projection
+R.15a.3.p2.v235b | DISFact.preConj_pair | UVVertexRightPoint.lean:46 | [R.15a.3.p2.v232c] for a term with the inner projection
+R.15a.3.p2.v236 | DISFact.rightRegion_marks | UVVertexRightPoint.lean:58 | The marks of the region terms at the gluon ends `4`, `9`
+R.15a.3.p2.v236a | DISFact.RightData.region | UVVertexRightPoint.lean:66 | A region term keeps the data, if its mark at `4` is kept
+R.15a.3.p2.v236b | DISFact.rightRegion_perp | UVVertexRightPoint.lean:77 | Behind the vertex, the lines `5`, `7` of the region term of `{0, 3}` see no t...
+R.15a.3.p2.v236c | DISFact.rightRegion_perp' | UVVertexRightPoint.lean:85 | The same after a further region term
+R.15a.3.p2.v236d | DISFact.uvBarPoint_conj_of_hard | UVVertexRightPoint.lean:94 | From the hard one-cut values to the pointwise UV inputs
+R.15a.3.p2.v236e | DISFact.preConj_pair_perp | UVVertexRightPoint.lean:104 | [R.15a.3.p2.v235b] from the lines `5`, `7` without transverse momentum
+R.15a.3.p2.v236f | DISFact.preConj_T0 | UVVertexRightPoint.lean:112 | [R.15a.3.p2.v232c] for `T_{0} b`
+R.15a.3.p2.v236g | DISFact.preConj_T1 | UVVertexRightPoint.lean:127 | [R.15a.3.p2.v232c] for `T_{0,3} b` and `T_{0} T_{0,3} b`
 R.15a.3.p2.v220 | DISFact.gluonTermsD_side | UVVertexRightPre.lean:23 | The two gluon numerators used on the vertex graphs, on either side of the cut
 R.15a.3.p2.v220a | DISFact.rightMirror_factorTerm | UVVertexRightPre.lean:42 | The mirror commutes with the factor kinematics [GE.12.h1]
 R.15a.3.p2.v220b | DISFact.kin_bar_data | UVVertexRightPre.lean:48 | The kinematic data read by the pre-integrand do not see the target amplitude
@@ -4395,6 +4407,51 @@ R.15a.3.p2.v227a | DISFact.vertexRight_mirror_S1 | UVVertexRightPre.lean:744 | T
 R.15a.3.p2.v227b | DISFact.vertexRight_preIntegrandD_pair | UVVertexRightPre.lean:765 | Second lemma of V9.5, inner projection, quark flow (`T_{0,3} b`, `T_{0} T_{0,...
 R.15a.3.p2.v227aa | DISFact.antiVertexRight_mirror_S1 | UVVertexRightPre.lean:824 | The scalar of the Right graph, antiquark flow, is the conjugate of the one of...
 R.15a.3.p2.v227ba | DISFact.antiVertexRight_preIntegrandD_pair | UVVertexRightPre.lean:855 | Second lemma of V9.5, inner projection, antiquark flow (`T_{0,3} b`, `T_{0} T...
+R.15a.3.p2.v230 | DISFact.projSub | UVVertexRightRegion.lean:20 | The hard-part substitution [RG.11.d4] composed with `σ`, plain index types
+R.15a.3.p2.v230 | DISFact.inflowR | UVVertexRightRegion.lean:27 | Inflow loops [RG.11.d3] on `vertexRightQ a f`, plain index type
+R.15a.3.p2.v230 | DISFact.inflowL | UVVertexRightRegion.lean:31 | Inflow loops [RG.11.d3] on `vertexLeftQ a f`, plain index type
+R.15a.3.p2.v230a | DISFact.inflow_mirror | UVVertexRightRegion.lean:35 | The inflow loops of the two regions are those of the mirror
+R.15a.3.p2.v230b | DISFact.region_subR | UVVertexRightRegion.lean:49 | The substitutions of a region term on `vertexRightQ a f`
+R.15a.3.p2.v230b | DISFact.region_subL | UVVertexRightRegion.lean:56 | The substitutions of a region term on `vertexLeftQ a f`
+R.15a.3.p2.v230c | DISFact.region_nu | UVVertexRightRegion.lean:63 | The two regions are stable under the vertex map, and `χ` exchanges the ends o...
+R.15a.3.p2.v230d | DISFact.region_gnum_eq | UVVertexRightRegion.lean:69 | The marks [RG.11.d6] of a region term, on any graph
+R.15a.3.p2.v230d | DISFact.region_gnum | UVVertexRightRegion.lean:80 | The gluon marks [RG.11.d6]
+R.15a.3.p2.v230e | DISFact.region_same | UVVertexRightRegion.lean:86 | The fields of a region term that are those of the term, on any graph
+R.15a.3.p2.v230e | DISFact.hplusR | UVVertexRightRegion.lean:94 | The on-shell loop [RG.11.d13] on `vertexRightQ a f`, plain index type
+R.15a.3.p2.v230e | DISFact.hplusL | UVVertexRightRegion.lean:97 | The on-shell loop [RG.11.d13] on `vertexLeftQ a f`, plain index type
+R.15a.3.p2.v230e | DISFact.hplus_mk | UVVertexRightRegion.lean:100 | On-shell loop of the mirror of an explicit term
+R.15a.3.p2.v230e | DISFact.lp_mk | UVVertexRightRegion.lean:105 | Power flag of the mirror of an explicit term
+R.15a.3.p2.v230e | DISFact.blobMap_mk | UVVertexRightRegion.lean:110 | Blob map of the mirror of an explicit term
+R.15a.3.p2.v230e | DISFact.mirror_kin | UVVertexRightRegion.lean:115 | Kinematics of the mirror
+R.15a.3.p2.v230e | DISFact.mirror_route | UVVertexRightRegion.lean:119 | Routing of the mirror
+R.15a.3.p2.v230e | DISFact.mirror_ins | UVVertexRightRegion.lean:123 | Insertions of the mirror
+R.15a.3.p2.v230e | DISFact.mirror_hplus | UVVertexRightRegion.lean:127 | On-shell loop of the mirror
+R.15a.3.p2.v230e | DISFact.mirror_lp | UVVertexRightRegion.lean:133 | Power flag of the mirror
+R.15a.3.p2.v230e | DISFact.mirror_none | UVVertexRightRegion.lean:139 | No PDF counterterm and no UV subtraction on the mirror
+R.15a.3.p2.v230e | DISFact.mirror_pairProj | UVVertexRightRegion.lean:143 | Pair projections of the mirror
+R.15a.3.p2.v230e | DISFact.mirror_blobMap | UVVertexRightRegion.lean:147 | Blob map of the mirror
+R.15a.3.p2.v230e | DISFact.mirror_res | UVVertexRightRegion.lean:153 | No residue rule on the mirror
+R.15a.3.p2.v230e | DISFact.region_mirror_kin | UVVertexRightRegion.lean:157 | Kinematics
+R.15a.3.p2.v230f | DISFact.region_mirror_route | UVVertexRightRegion.lean:162 | Routing
+R.15a.3.p2.v230g | DISFact.region_mirror_sub | UVVertexRightRegion.lean:167 | Substitutions
+R.15a.3.p2.v230h | DISFact.region_mirror_ins | UVVertexRightRegion.lean:186 | Insertions
+R.15a.3.p2.v230i | DISFact.region_mirror_gnum | UVVertexRightRegion.lean:195 | Gluon marks
+R.15a.3.p2.v230j | DISFact.region_mirror_pairProj | UVVertexRightRegion.lean:212 | Pair projections
+R.15a.3.p2.v230k | DISFact.region_mirror_blobMap | UVVertexRightRegion.lean:219 | Blob map
+R.15a.3.p2.v230l | DISFact.region_mirror_hardPlus | UVVertexRightRegion.lean:224 | On-shell loop
+R.15a.3.p2.v230m | DISFact.region_mirror_rest | UVVertexRightRegion.lean:233 | The remaining fields
+R.15a.3.p2.v231 | DISFact.rightMirror_region | UVVertexRightRegion.lean:243 | The mirror of a region term [R.15a.3.p2.v92a] is the region term of the mirro...
+R.15a.3.p2.v232 | DISFact.limUnder_damped_conj | UVVertexRightRegion.lean:261 | The damped `y` integral of a reflected conjugate integrand, with a real facto...
+R.15a.3.p2.v232a | DISFact.negLF | UVVertexRightRegion.lean:282 | The opposite light-front loop momenta, plain index type
+R.15a.3.p2.v232a | DISFact.frameFun | UVVertexRightRegion.lean:285 | `frameLoops` with the plain index type
+R.15a.3.p2.v232a | DISFact.negL_frameFun | UVVertexRightRegion.lean:290 | Opposite loop momenta in the frame
+R.15a.3.p2.v232b | DISFact.framePre | UVVertexRightRegion.lean:298 | The integrand of the frame values at `ε = 0`, `l_reg² = 0`, on `vertexLeftQ a f`
+R.15a.3.p2.v232b | DISFact.FrameLimit | UVVertexRightRegion.lean:304 | The limit `δ → 0⁺` of the damped `y` integral exists (from [R.15a.3.p2.v104b]...
+R.15a.3.p2.v232c | DISFact.PreConj | UVVertexRightRegion.lean:310 | The conjugation identity of [GE.E26] on a term
+R.15a.3.p2.v232d | DISFact.framePre_conj | UVVertexRightRegion.lean:317 | The integrand on the Right graph
+R.15a.3.p2.v233 | DISFact.rightMirror_cut | UVVertexRightRegion.lean:328 | The mirror at the cut line
+R.15a.3.p2.v233a | DISFact.hardFrameValue_plain | UVVertexRightRegion.lean:336 | The hard one-cut value [R.15a.3.p2.v92g] in plain index types
+R.15a.3.p2.v234 | DISFact.hardFrameValue_conj | UVVertexRightRegion.lean:352 | The hard one-cut value of a Right term is the conjugate of that of its mirror...
 R.15a.3.p2.v168 | DISFact.CtGraphs.uvLogCoeff_conj | UVVertexRightRoute.lean:17 | `A₀` of a conjugate input , if the two limits exist
 R.15a.3.p2.v169 | DISFact.CtGraphs.rightChi | UVVertexRightRoute.lean:29 | The line map `χ` from `vertexLeftQ a f` to `vertexRightQ a f` (B62 V9.5)
 R.15a.3.p2.v169 | DISFact.CtGraphs.rightChiInv | UVVertexRightRoute.lean:32 | Its inverse
