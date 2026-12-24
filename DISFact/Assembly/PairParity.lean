@@ -111,13 +111,24 @@ theorem pairNestAmpD_flipLT (H : HardSplit Γ) (hx : H.extra = true) (d : ℂ)
   | nil => rfl
   | cons hard rest =>
     unfold pairNestAmpD
-    dsimp only [List.map_cons]
+    rw [List.map_cons]
+    dsimp only
     rw [← List.map_reverse]
     cases rest.reverse with
     | nil => rfl
     | cons outer mids =>
-      dsimp only [List.map_cons]
+      rw [List.map_cons]
+      dsimp only
       simp only [hf, List.map_map, Function.comp_def]
+
+/-- **[P4.h11.c1.p19a]** `List.all` of tests that agree on the list. -/
+theorem all_congr_mem {α : Type*} {l : List α} {p q : α → Bool} (h : ∀ a ∈ l, p a = q a) :
+    l.all p = l.all q := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    rw [List.all_cons, List.all_cons, h a List.mem_cons_self,
+      ih fun b hb => h b (List.mem_cons_of_mem _ hb)]
 
 /-- **[P4.h11.c1.p20] The nested pre-integrand [GE.E26e] is even in the regulated direction**, if the
 gluon lines enter through labels only and do not see the direction. -/
@@ -186,13 +197,10 @@ theorem preIntegrandPPN_neg_dir (t : Term Γ) (H : HardSplit Γ) (hx : H.extra =
                 pairNestAmpD H d (pairPieceLines t.factorTerm H η pm hs cs ch) a₀ b₀).sum)
           else 0) := by
       intro pm a₀ b₀
-      have e1 := List.all_congr (rfl : ((innerGluonReps (Γ := Γ)).map fun h =>
-        [(h, ((-1 : ℂ), GEnd.label, GEnd.label))]).sections = _)
-          fun ch hch => (hamp pm cs a₀ b₀ ch hch).1
-      have e2 := List.map_congr_left fun ch hch =>
-        congrArg (fun z => (ch.map fun e : Fin Γ.g.nH × (ℂ × GEnd × GEnd) => e.2.1).prod * z)
-          (hamp pm cs a₀ b₀ ch hch).2
-      rw [e1, e2]
+      refine if_congr (iff_of_eq (congrArg (· = true)
+        (all_congr_mem fun ch hch => (hamp pm cs a₀ b₀ ch hch).1))) ?_ rfl
+      exact congrArg List.sum (List.map_congr_left fun ch hch =>
+        congrArg _ (hamp pm cs a₀ b₀ ch hch).2)
     exact congrArg₂ (· + ·) (congrArg _ (key .metric _ _)) (congrArg _ (key .momenta _ _))
   · rfl
 

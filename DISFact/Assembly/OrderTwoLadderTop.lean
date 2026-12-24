@@ -13,7 +13,7 @@ variable {nf : ℕ}
 
 namespace OrderTwo
 
-open CutGraph GE MeasureTheory
+open CutGraph GE CtGraphs MeasureTheory
 
 variable {f : Fin nf} {anti : Bool}
   (σV : Equiv.Perm (Fin (ladderRep f anti).g.nV)) (σH : Equiv.Perm (Fin (ladderRep f anti).g.nH))
@@ -36,20 +36,17 @@ theorem ladder_uvSubsOf_relabel {R' : MomentumRouting ((ladderRep f anti).relabe
     {k j : Fin (ladderRep f anti).g.loops} (h : LadderRoute R'.unrelabel k j) : uvSubsOf R' = [] := by
   have hfix := (ladder_oneGluonLine f anti).fix
   have hp : ∀ e, ((ladderRep f anti).relabel σV σH).g.pair (σH e) ≠ σH e := fun e hh => by
-    rw [relabel_pair] at hh
-    exact hfix e (σH.injective hh)
+    exact hfix e (σH.injective ((relabel_pair _ _ _ _).symm.trans hh))
   refine uvSubsOf_eq_nil_of_lines R' fun u => ?_
   rcases h.all u with rfl | rfl
   · refine ⟨σH (0 : Fin 12), ?_, hp _, .inl ?_⟩
     · change R'.unrelabel.loopCoeff (0 : Fin 12) u ≠ 0
       rcases h.pk with hh | hh <;> rw [hh] <;> decide
-    · rw [relabel_vtx, relabel_kind]
-      rfl
+    · exact kind_vtx_relabel (Γ := ladderRep f anti) σV σH (0 : Fin 12)
   · refine ⟨σH (8 : Fin 12), ?_, hp _, .inr ?_⟩
     · change R'.unrelabel.loopCoeff (8 : Fin 12) u ≠ 0
       rcases h.gj with hh | hh <;> rw [hh] <;> decide
-    · rw [isCut_relabel]
-      rfl
+    · exact isCut_relabel (Γ := ladderRep f anti) (σV := σV) (σH := σH) (8 : Fin 12)
 
 /-- **[P4.h11.c1.v3]** The ladder has no on-shell self-energy insertion [GE.E27b]: the uncut quark lines
 carry `p − l` without `q`. -/
@@ -229,18 +226,8 @@ theorem evalD_ladder_relabel {th : QCDTheory} {f : Fin th.nf} {anti : Bool}
     (Canon.hasCutWilson_eq_false_of_isDIS hD.toIsDISBase) σV σH
   obtain ⟨k, j, h⟩ := exists_ladderRoute σV σH hR
   refine ⟨R'.unrelabel, k, j, h, fun ε => ?_⟩
-  have hL : quarkAttach ((ladderRep f anti).relabel σV σH)
-      ((ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map σV.toEmbedding) true =
-        {σH (6 : Fin 12)} := by
-    rw [quarkAttach_relabel]
-    erw [ladder_quarkAttach f anti true, Finset.map_singleton]
-    rfl
-  have hR' : quarkAttach ((ladderRep f anti).relabel σV σH)
-      ((ladderTop : Finset (Fin (ladderRep f anti).g.nV)).map σV.toEmbedding) false =
-        {σH (10 : Fin 12)} := by
-    rw [quarkAttach_relabel]
-    erw [ladder_quarkAttach f anti false, Finset.map_singleton]
-    rfl
+  have hL := ladder_quarkAttach_relabel (f := f) (anti := anti) σV σH true
+  have hR' := ladder_quarkAttach_relabel (f := f) (anti := anti) σV σH false
   refine (evalD_approx_disExpr_of_one radialDimReg ct T i x Q μ hR
     (ladder_hardShape_relabel σV σH h) (ladder_uvSubsOf_relabel σV σH h) _ (σH (6 : Fin 12))
     (σH (10 : Fin 12)) (by rw [hL, Finset.toList_singleton]) (by rw [hR', Finset.toList_singleton])

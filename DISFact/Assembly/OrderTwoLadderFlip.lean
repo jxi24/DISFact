@@ -16,67 +16,84 @@ namespace DISFact
 
 variable {nf : ℕ}
 
+/-- **[P4.h11.c1.g8]** A cut gluon line with the numerator of the base term is `−g^{μν}` [GE.E23a]. -/
+theorem GE.gluonTermsD_cut_base {Γ : CutGraph nf} (t : GE.Term Γ) (H : GE.HardSplit Γ) (η : ℝ)
+    {k : GE.Kin nf} {R : GE.MomentumRouting Γ} {h : Fin Γ.g.nH} (hc : GE.Canon.isCut Γ h = true)
+    (ha : t.gnum h = (GE.Term.base k R).gnum h)
+    (hb : t.gnum (Γ.g.pair h) = (GE.Term.base k R).gnum (Γ.g.pair h)) :
+    GE.gluonTermsD t H η h = [(-1, .label, .label)] := by
+  unfold GE.gluonTermsD
+  dsimp only
+  rw [if_pos hc, ha, hb]
+  rfl
+
+/-- **[P4.h11.c1.w0]** The region term commutes with a signed loop relabelling. -/
+theorem GE.LoopFlip.quarkRegionTerm_term {Γ : CutGraph nf} {R R' : GE.MomentumRouting Γ}
+    (L : GE.LoopFlip R R') {t : GE.Term Γ} (ht : t.route = R) {A : Finset (Fin Γ.g.nV)}
+    (h : targetLoop (L.term (momProj A t)) = (targetLoop (momProj A t)).map L.e)
+    (a b : Fin Γ.g.nH) :
+    GE.quarkRegionTerm A a b (L.term t) = L.term (GE.quarkRegionTerm A a b t) := by
+  unfold GE.quarkRegionTerm
+  rw [L.momProj_term ht, L.onShellHard_term h]
+  rfl
+
 namespace OrderTwo
 
-open CutGraph GE MeasureTheory
+open CutGraph GE CtGraphs MeasureTheory
 
 variable {f : Fin nf} {anti : Bool}
 
-/-- **[P4.h11.c1.g6]** The ladder has one gluon line on one open chain [R.15a.3.p2.v59w]. -/
-theorem ladder_oneGluonChain (f : Fin nf) (anti : Bool) :
-    OneGluonChain (ladderRep f anti) (0 : Fin 5) (8 : Fin 12) (ladderChain anti) where
-  line := ladder_oneGluonLine f anti
-  target := by
-    intro v
-    change Fin 5 at v
-    fin_cases v <;> simp [OrderTwoShape.graph, repGraph, skelKind]
-  legs := ⟨(0 : Fin 12), (1 : Fin 12), .refl _, rfl, rfl⟩
+/-- **[P4.h11.c1.g6]** The ladder has one gluon line on one open chain, on the literal graph. -/
+theorem ladderLit_oneGluonChain (f : Fin nf) (anti : Bool) :
+    OneGluonChain (ladderLit f anti) 0 8 (ladderChain anti) where
+  line := ladderLit_oneGluonLine f anti
+  target := by intro v; fin_cases v <;> simp (config := {decide := true})
+  legs := ⟨0, 1, .refl _, rfl, rfl⟩
   start := by
     cases anti
-    · exact ⟨(0 : Fin 12), by simp (config := {decide := true}) [hList, List.finRange_succ, List.filter,
-        OrderTwoShape.graph, repGraph, repVtx, repField, FieldKind.dual]⟩
-    · exact ⟨(1 : Fin 12), by simp (config := {decide := true}) [hList, List.finRange_succ, List.filter,
-        OrderTwoShape.graph, repGraph, repVtx, repField, FieldKind.dual]⟩
+    · exact ⟨0, by simp (config := {decide := true}) [hList, List.finRange_succ, List.filter, repField]⟩
+    · exact ⟨1, by simp (config := {decide := true}) [hList, List.finRange_succ, List.filter, repField,
+        FieldKind.dual]⟩
   slots v := by
-    change Fin 5 at v
     refine ⟨?_, ?_, fun f' => slots_of_nodup ?_ f'⟩
-    · fin_cases v <;> rfl
-    · fin_cases v <;> simp [OrderTwoShape.graph, repGraph, skelKind]
+    · fin_cases v <;> simp (config := {decide := true}) [isPdfOp]
+    · fin_cases v <;> simp (config := {decide := true})
     · cases anti <;> fin_cases v <;>
-        simp (config := {decide := true}) [hList, List.finRange_succ, FieldKind.dual,
-          OrderTwoShape.graph, repGraph, repVtx, repField]
+        simp (config := {decide := true}) [hList, List.finRange_succ, FieldKind.dual, repField]
   colour σ h := by
-    change Fin 12 at h
-    cases anti <;> unfold pairColorFactor <;> fin_cases h <;>
-      simp [FieldKind.dual, OrderTwoShape.graph, repGraph, repVtx, repField] <;>
+    cases anti <;> unfold pairColorFactor <;> fin_cases h <;> simp [FieldKind.dual, repField] <;>
       split_ifs <;> simp_all [eq_comm]
   acyclic := by
-    intro h
-    change Fin 12 at h
-    cases anti <;> fin_cases h <;> simp (config := {decide := true})
+    cases anti <;> intro h <;> fin_cases h <;> simp (config := {decide := true})
       [walkQuark, nextQuark, findField, hList, List.finRange_succ, List.filter, FieldKind.dual,
-        OrderTwoShape.graph, repGraph, repVtx, repField]
+        repField]
   verts := by
     cases anti <;> simp (config := {decide := true}) [ChainVerts, findField, hList,
-      List.finRange_succ, List.filter, FieldKind.dual, ladderChain, OrderTwoShape.graph, repGraph,
-      repVtx, repField, skelKind]
+      List.finRange_succ, List.filter, FieldKind.dual, ladderChain, repField]
   sign := by
     cases anti <;> simp (config := {decide := true}) [chainSg, vSg, findField, hList,
-      List.finRange_succ, List.filter, FieldKind.dual, ladderChain, OrderTwoShape.graph, repGraph,
-      repVtx, repField, skelKind]
-  chain k R hk := ladder_openChain f anti _ rfl hk
+      List.finRange_succ, List.filter, FieldKind.dual, ladderChain, repField]
+  chain k R hk := ladderLit_openChain f anti _ rfl hk
+
+/-- **[P4.h11.c1.g6]** The ladder has one gluon line on one open chain [R.15a.3.p2.v59w]. -/
+theorem ladder_oneGluonChain (f : Fin nf) (anti : Bool) :
+    OneGluonChain (ladderRep f anti) (0 : Fin 5) (8 : Fin 12) (ladderChain anti) :=
+  ladderLit_oneGluonChain f anti
 
 /-- **[P4.h11.c1.g7]** The projection of the region term is on chain lines, not on the target lines. -/
 theorem ladder_pairCuts (f : Fin nf) (anti : Bool) :
     pairOnTargets (Γ := ladderRep f anti) (ladderChain anti) [.quark (6 : Fin 12) (10 : Fin 12)] = false ∧
       (pairCuts (Γ := ladderRep f anti) (ladderChain anti)
         [.quark (6 : Fin 12) (10 : Fin 12)]).isSome = true := by
-  cases anti <;> exact ⟨rfl, rfl⟩
+  refine ⟨by cases anti <;> rfl, ?_⟩
+  change (pairCuts (Γ := ladderLit f anti) (ladderChain anti) [.quark 6 10]).isSome = true
+  cases anti <;> simp (config := {decide := true}) [ladderChain, pairCuts, pairPos, pairFlow,
+    pairPosAt, pairNested, repField, FieldKind.dual, List.idxOf_cons]
 
 /-- **[P4.h11.c1.d6]** The region term on the representative, for a routing `R`. -/
 noncomputable abbrev topTerm (K : Kin nf) (R : MomentumRouting (ladderRep f anti)) :
     Term (ladderRep f anti) :=
-  regionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12) (Term.base K R)
+  quarkRegionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12) (Term.base K R)
 
 /-- **[P4.h11.c1.w1]** The pre-integrand of the region term is even in the regulated direction. -/
 theorem topTerm_neg_dir (K : Kin nf) (hK : K.pdf = none) (R : MomentumRouting (ladderRep f anti))
@@ -94,24 +111,20 @@ theorem topTerm_neg_dir (K : Kin nf) (hK : K.pdf = none) (R : MomentumRouting (l
     rfl
   have hnk : ∀ e : Fin 12, e = 8 ∨ e = 11 → (topTerm K R).factorTerm.gnum e = (Term.base K R).gnum e := by
     intro e he
-    refine if_neg fun hh => ?_
-    have h3 := (Finset.mem_filter.1 hh.1).2.1
+    refine quarkRegionTerm_gnum_of_not (Γ := ladderRep f anti) (A := ladderTop) (6 : Fin 12)
+      (10 : Fin 12) (Term.base K R) (e := e)
+      fun hh => ?_
+    have h3 := ((ladder_mem_hardAttach f anti e).1 hh).1
     rcases he with rfl | rfl
     · exact h3 (by decide : (3 : Fin 5) ∈ ladderTop)
     · exact h3 (by decide : (4 : Fin 5) ∈ ladderTop)
   have hg : ∀ h ∈ innerGluonReps (Γ := ladderRep f anti), ∀ H' : HardSplit (ladderRep f anti),
       gluonTermsD (topTerm K R).factorTerm H' η h = [(-1, .label, .label)] := by
     intro h hh H'
-    rw [(ladder_oneGluonLine f anti).inner, List.mem_singleton] at hh
-    subst hh
-    unfold gluonTermsD
-    dsimp only
-    rw [if_pos (rfl : Canon.isCut (ladderRep f anti) (8 : Fin 12) = true)]
-    have a := hnk 8 (.inl rfl)
-    have b : (topTerm K R).factorTerm.gnum ((ladderRep f anti).g.pair (8 : Fin 12)) =
-        (Term.base K R).gnum (11 : Fin 12) := hnk 11 (.inr rfl)
-    rw [a, b]
-    rfl
+    rw [(ladder_oneGluonLine f anti).inner] at hh
+    obtain rfl : h = (8 : Fin 12) := List.mem_singleton.1 hh
+    exact GE.gluonTermsD_cut_base (topTerm K R).factorTerm H' η (k := K) (R := R)
+      (rfl : Canon.isCut (ladderRep f anti) (8 : Fin 12) = true) (hnk 8 (.inl rfl)) (hnk 11 (.inr rfl))
   have hv : (List.finRange (ladderRep f anti).g.nV).find? (fun v => (ladderRep f anti).g.kind v ==
       .target) = some (0 : Fin 5) := rfl
   rw [preIntegrandD_of_pairProj _ hK (by rw [hpp]; simp),
@@ -147,12 +160,10 @@ theorem LadderRoute.exists_flip {R R₂ : MomentumRouting (ladderRep f anti)}
     (ladderFrame f anti).qCoeff_eq R R₂ (h₂.q0.trans h.q0.symm) (h₂.q8.trans h.q8.symm)⟩, he, he',
     if_pos rfl, if_neg h.ne.symm⟩
   · intro i
-    dsimp only
     split_ifs
     · linear_combination (R.loopCoeff (0 : Fin 12) k * R.loopCoeff (0 : Fin 12) k) * p2 + p1
     · linear_combination (R.loopCoeff (8 : Fin 12) j * R.loopCoeff (8 : Fin 12) j) * g2 + g1
   · intro x i
-    dsimp only
     rcases h.all i with rfl | rfl
     · rw [if_pos rfl, he, ladder_loopCoeff R₂ x, ladder_loopCoeff R x, h₂.gk, h.gk]
       linear_combination -((ladderFrame f anti).α x * R₂.loopCoeff (0 : Fin 12) k₂) * p1
@@ -165,7 +176,9 @@ theorem LadderRoute.targetLoop_eq {R : MomentumRouting (ladderRep f anti)}
     (ht : t.route = R) : targetLoop t = some k := by
   subst ht
   unfold targetLoop
-  rw [if_neg (by rw [ladder_cutReps]; simp)]
+  rw [if_neg (by
+    rw [ladder_cutReps]
+    exact fun h2 => absurd (show (2 : ℕ) = 1 from h2) (by decide))]
   have hT : ∀ e : Fin 12, (ladderRep f anti).g.kind ((ladderRep f anti).g.vtx e) = .target →
       e = 0 ∨ e = 1 := by
     intro e he
@@ -220,10 +233,9 @@ theorem topInt_flip (K : Kin nf) (hK : K.pdf = none) {R R₂ : MomentumRouting (
     simp only [LoopFlip.term, Term.base, L.sub_id]
     rfl
   have hterm : topTerm K R₂ = L.term (topTerm K R) := by
-    unfold topTerm regionTerm
-    rw [hbase, L.momProj_term rfl, L.onShellHard_term]
-    · rfl
-    · rw [h₂.targetLoop_eq _ rfl, h.targetLoop_eq _ rfl, Option.map_some, hk]
+    refine (congrArg (quarkRegionTerm (Γ := ladderRep f anti) ladderTop (6 : Fin 12) (10 : Fin 12))
+      hbase).trans (L.quarkRegionTerm_term rfl ?_ _ _)
+    rw [h₂.targetLoop_eq _ rfl, h.targetLoop_eq _ rfl, Option.map_some, hk]
   have hsk : (L.s k : ℝ) = 1 ∨ (L.s k : ℝ) = -1 := by
     rw [sk]
     rcases h.pk with a | a <;> rcases h₂.pk with b | b <;> rw [a, b] <;> norm_num
@@ -306,7 +318,10 @@ theorem topValue_eq (K : Kin nf) (hK : K.pdf = none) {R R₂ : MomentumRouting (
     rcases ha with rfl | rfl
     · simp only [one_smul]
     · simp only [neg_smul, one_smul]
-      exact integral_neg_eq_self F volume
+      have hm : MeasurePreserving (fun p : LF.Momentum => -p) volume volume :=
+        (Measure.measurePreserving_neg (volume : Measure ℝ)).prod
+          (Measure.measurePreserving_neg (volume : Measure (EuclideanSpace ℝ (Fin 2))))
+      exact hm.integral_comp (MeasurableEquiv.neg LF.Momentum).measurableEmbedding F
   unfold topValue
   simp only [hF]
   rw [hP fun p => ∫ lp : ℝ, radialDimReg.integral (FR.transverseDim ε) 2 fun v ρ =>

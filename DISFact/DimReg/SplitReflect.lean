@@ -50,12 +50,12 @@ theorem splitDR_reflect {r : ℕ} (f : DRIntegrand r) : splitDR r (reflect f) = 
   have e3 : splitValue r (reflect f) = splitValue r f := by
     funext R
     unfold splitValue irValue uvValue
-    simp only [e1, e2]
+    rw [e1, e2]
   have e4 : StableRadius r (reflect f) = StableRadius r f := by
     funext R
     unfold StableRadius
     simp only [e1, e2, e3]
   unfold splitDR
-  simp only [e3, e4]
+  rw [e3, e4]
 
 end DISFact.DR

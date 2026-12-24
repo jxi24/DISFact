@@ -147,7 +147,6 @@ theorem assembleD_gluon (H : TwoCut t k j hq hg a b s) (ρ : ℝ) (ℓ : LoopMom
       (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i) (freePart t ℓ m)).minus)
     ig ⟨_, hidx⟩ (fun i hi => by
       unfold cutMat
-      dsimp only
       cases hx : (solveLoops t)[(i : ℕ)]? with
       | none => rfl
       | some x =>
@@ -182,9 +181,7 @@ theorem assembleD_gluon (H : TwoCut t k j hq hg a b s) (ρ : ℝ) (ℓ : LoopMom
     simp only [mul_zero, sub_zero, Complex.intCast_re]
     rw [show ((s : ℝ)) ^ 2 = 1 by rw [sq, hss]]
     ring
-  rw [hent] at hrow
-  dsimp only at hrow
-  rw [h2, hr] at hrow
+  rw [hent, h2, hr] at hrow
   unfold assembleD
   rw [dif_pos (hcl j), dif_pos hidx]
   congr 1
@@ -215,7 +212,6 @@ theorem hardMapBlob_eq (H : TwoCut t k j hq hg a b s) (ρ : ℝ) (ℓ : LoopMome
   · rw [Function.update_self, if_pos rfl]
     congr 1
     simp
-    ring
   · rw [Function.update_of_ne H.ne.symm, if_neg H.ne.symm, H.assembleD_gluon]
 
 /-- **[P4.h11.v] The value [GE.E29l] with two cut lines.** -/
