@@ -180,8 +180,8 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
   have ong := lineMomentum_assembleMinusD_plus t 0 0 ℓ 0 hlen hdet ig (by rw [hhc]; simp)
   obtain ⟨b2, b3⟩ := lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ 0 b
   obtain ⟨g2, g3⟩ := lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ 0 g
-  rw [hib, cutTargetPlus] at onb
-  rw [hig, cutTargetPlus] at ong
+  rw [cutTerm_of_none t hhc, hib, cutTargetPlus] at onb
+  rw [cutTerm_of_none t hhc, hig, cutTargetPlus] at ong
   simp only [mul_zero, zero_div, sub_zero, ← b2, ← b3, LF.onShellMinus] at onb
   simp only [mul_zero, zero_div, sub_zero, ← g2, ← g3, LF.onShellMinus] at ong
   have hsp : s.plus = ‖s.perp‖ ^ 2 / (2 * s.minus) := onb
@@ -244,7 +244,7 @@ theorem tendsto_termEvalAt_struck_real (S : StruckGraph Γ f T p q x y a b c g l
     classical
     have huniv : (univ : Finset (Fin (cutReps (Γ := Γ)).length)) = {ib, ig} := by
       ext i; simpa using hrep i
-    rw [cutJacMinus, huniv, prod_pair hbg, hhc, hib, hig]
+    rw [cutJacMinus, huniv, prod_pair hbg, cutTerm_of_none t hhc, cutTerm_of_none t hhc, hhc, hib, hig]
     simp only [reduceCtorEq, ite_false]
     have e1 : (lineMomentum t.route t.kin.q b (freePartMinus t ℓ 0)).minus = P.minus - k.minus := by
       rw [← b2, ← hsm]

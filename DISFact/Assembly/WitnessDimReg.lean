@@ -1200,7 +1200,7 @@ private theorem integrable_born_exact_piece {nf : ℕ} {Γ : CutGraph nf}
     rfl
   have hJ (ℓ : LoopMomenta Γ) : cutJac t ℓ = LF.cutFactor (lfMom R k.q c ℓ).1 := by
     rw [cutJac, show hardCutOf t = none from rfl, Matrix.det_unique, hmat,
-      Fintype.prod_subsingleton _ default]
+      Fintype.prod_subsingleton _ default, cutTerm_of_subsingleton]
     simp only [reduceCtorEq, ite_false, cutReps_get_of_oneCut c hreps, lfMom]
     rcases ha with h | h <;> simp [h, t, Term.base]
   let S := [a, c, Γ.g.pair b]

@@ -374,6 +374,7 @@ theorem termEvalDAt_adjTerm (f : Fin nf) (left anti : Bool)
   exact termEvalDAt_unrelabel_of (adjTerm₀ f left anti k R.unrelabel)
     (adjTerm f left anti σV σH k R) rfl rfl (by rw [hcR, hc]; rfl) hs
     (hardPlus_approx_relabel k R ({0} : Finset (Fin 4)) (0 : Fin 10) (1 : Fin 10))
+    (cutTerm_of_length_le_one _ hone.le) (cutTerm_of_length_le_one _ honeR.le)
     (fun h L => propMom_approx_relabel k R ({0} : Finset (Fin 4)) (0 : Fin 10) (1 : Fin 10) h L)
     (fun h L => propMom_approx_relabel { k with leadingPower := k.leadingPower || true } R
       ({0} : Finset (Fin 4)) (0 : Fin 10) (1 : Fin 10) h L) ℓ η ε
@@ -979,6 +980,7 @@ theorem pdfGraphValue_wilson_relabel {th : QCDTheory} (D : DimReg) (ct : Counter
       (by rw [hcR, hc]; rfl)
       ((show solveLoops (Term.base k R) = [] from solveLoops_of_noCut _ hcR).trans
         (show solveLoops (Term.base k R.unrelabel) = [] from solveLoops_of_noCut _ hc).symm) rfl
+      (cutTerm_of_hardPlus_none _ rfl) (cutTerm_of_hardPlus_none _ rfl)
       (fun h L => propMom_base_unrelabel k R h L)
       (fun h L => propMom_base_unrelabel { k with leadingPower := false } R h L) ℓ η ε
       fun L => preIntegrandD_wilson_relabel f left anti k hk R L η _
