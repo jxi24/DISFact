@@ -111,7 +111,6 @@ theorem radialDimReg_vertex {Δ : ℝ} (hΔ : 0 < Δ) {ε : ℂ} (h0 : ε ≠ 0)
     push_cast
     simp only [div_eq_mul_inv, mul_inv]
     ring
-  dsimp only
   rw [hc, DR.radialDRAny_add_smul a1 a2', DR.radialDRAny_const_mul a2]
   ring
 

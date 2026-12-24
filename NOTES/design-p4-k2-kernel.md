@@ -70,10 +70,11 @@ The last two rows differ from the textbook by exactly `B C_F ln(μ_r²/μ_f²) f
 | P4.h13.a–f | real emission, partonic side: chain, colour, traces of the four graphs in `d` dimensions | proved, `Graphs/PartonicQuarkChain.lean`, `Assembly/HardKernelReal.lean`, `…RealNum.lean` |
 | P4.h13.r | one hard direction and no insertion, for every momentum routing of the four graphs | proved, `…RealRoute.lean` |
 | P4.h13.v10, w8 | the four values of `disOneLoop` sum to `e_f²/(5! 12!) ×` `realC2` / `realC2Coeff` (`δ` part included) | proved, `…RealValue.lean`, `…RealPair.lean` |
-| P4.h13.x1 | the two-cut graphs are the `5! 12!` labellings of each of the four | TODO (sorry); [G.37.R14.check] follows from it (`realEmission_of_labellings`) |
-| P4.h13.z | `ctCurrent` (one per side) on the partonic side | `Assembly/HardKernelCt.lean` |
-| P4.h13 virtual | [G.37.V6.check] `vertex_agreement` | open |
-| P4.h13 region | `evalD (T_{T}Γ)` = weight × kernel ⊗ `f⁰` | open; the struck graph needs B126 (B) in the dim-reg evaluator (B129) |
+| P4.h13.l–n, x | every labelling has the value of its representative; the two-cut graphs with an open chain are the `5! 12!` labellings of the four; hence [G.37.R14.check] | proved, `HardKernelRelabel.lean`, `…RelabelValue.lean`, `HardKernelTwoCut.lean`, `Graphs/PartonicAgreement.lean` |
+| P4.h13.z | `ctCurrent` (one per side) and cut-line `ctQuark` on the partonic side | proved, `Assembly/HardKernelCt.lean` |
+| P4.h13.u | virtual vertex left of the cut, `disOneLoop` on `vertexG` = `e_f² F_V/(5! 12!)` [G.37.V6], every routing | proved, `HardKernelVertex*.lean` |
+| P4.h13 virtual, rest | the conjugate vertex, and the transport to `vertexCorrLeft`, i.e. [G.37.V6.check] itself | open |
+| P4.h13 region | `evalD (T_{T}Γ)` = weight × kernel ⊗ `f⁰` | open; B126 (B) is on main (#241, `cutTerm` [GE.E14u]) |
 
 ### Real emission, graph by graph (coefficients of the photon weights `(a, b)` [GE.E23b], `y` = plus fraction of the quark)
 | Graph (`outer m s` of [P4.h10.a.d6]) | `a` | `b` |

@@ -118,6 +118,47 @@ theorem vertexKin_of {Q X m ρ : ℝ} (l : LC) (h1 : l.plus = X) (h2 : l.minus =
       inner_smul_left, inner_smul_right, hn, h1, h2, Int.cast_neg, Int.cast_one, one_mul, conj_trivial] <;>
     push_cast <;> ring
 
+/-- **[P4.h13.u20a]** Linear relations between the momenta. -/
+theorem lc_eight (p q v : LC) : lcAdd (lcAdd (lcZsmul 1 p) (lcZsmul (-1) v)) (lcZsmul 1 q) =
+    lcAdd (lcAdd p (lcZsmul 1 q)) (lcZsmul (-1) v) := by
+  simp only [lcAdd, lcZsmul, LC.mk.injEq]; push_cast
+  exact ⟨by ring, by ring, by module⟩
+
+/-- **[P4.h13.u20a]** -/
+theorem lc_six (p q v : LC) : lcAdd (lcAdd (lcZsmul 0 p) (lcZsmul 1 v)) (lcZsmul (-1) q) =
+    lcAdd p (lcZsmul (-1) (lcAdd (lcAdd p (lcZsmul 1 q)) (lcZsmul (-1) v))) := by
+  simp only [lcAdd, lcZsmul, LC.mk.injEq]; push_cast
+  exact ⟨by ring, by ring, by module⟩
+
+/-- **[P4.h13.u20a]** -/
+theorem lc_two (p q v : LC) : v = lcAdd (lcAdd p (lcZsmul 1 q))
+    (lcZsmul (-1) (lcAdd (lcAdd p (lcZsmul 1 q)) (lcZsmul (-1) v))) := by
+  obtain ⟨a, b, w⟩ := v
+  simp only [lcAdd, lcZsmul, LC.mk.injEq]; push_cast
+  exact ⟨by ring, by ring, by module⟩
+
+/-- **[P4.h13.u20a]** -/
+theorem lc_nine (p q v : LC) : lcAdd (lcAdd (lcZsmul 1 p) (lcZsmul 0 v)) (lcZsmul 1 q) =
+    lcAdd p (lcZsmul 1 q) := by
+  simp only [lcAdd, lcZsmul, LC.mk.injEq]; push_cast
+  exact ⟨by ring, by ring, by module⟩
+
+/-- **[P4.h13.u20b]** The numerator [P4.h13.u6] in the variables of [P4.h13.u7]. -/
+theorem numerator_eq_vertexMinus (Q X m ρ η : ℝ) (ε p a : ℂ) :
+    p * (I * a * (8 * (1 - ε) * (-Q ^ 4 + 2 * Q ^ 2 * m + 2 * Q ^ 2 * (X * Q ^ 2 / 2 : ℝ) +
+        ε * Q ^ 2 * (2 * X * m - ρ ^ 2 : ℝ) - 4 * m * (X * Q ^ 2 / 2 : ℝ))) /
+      (Model.SM.feynmanDenom true ((2 * X * m - ρ ^ 2 : ℝ) : ℂ) η *
+        Model.SM.feynmanDenom true ((2 * X * m - ρ ^ 2 - 2 * m : ℝ) : ℂ) η *
+        Model.SM.feynmanDenom true ((2 * X * m - ρ ^ 2 - 2 * (X * Q ^ 2 / 2) : ℝ) : ℂ) η)) =
+      p * (I * a) * vertexMinus Q X (ρ ^ 2) ε η m := by
+  rw [vertexMinus, show 2 * X * m - ρ ^ 2 - 2 * (X * Q ^ 2 / 2) = 2 * X * m - ρ ^ 2 - X * Q ^ 2 by ring]
+  generalize Model.SM.feynmanDenom true ((2 * X * m - ρ ^ 2 : ℝ) : ℂ) η = D1
+  generalize Model.SM.feynmanDenom true ((2 * X * m - ρ ^ 2 - 2 * m : ℝ) : ℂ) η = D2
+  generalize Model.SM.feynmanDenom true ((2 * X * m - ρ ^ 2 - X * Q ^ 2 : ℝ) : ℂ) η = D3
+  push_cast
+  ring
+
+set_option maxRecDepth 8192 in
 set_option maxHeartbeats 6400000 in
 /-- **[P4.h13.u21] The virtual vertex left of the cut** is `e_f² F_V` times the Born endpoint. -/
 theorem disOneLoop_vertexG (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) (hG : th.gaugeParam = 1)
@@ -156,9 +197,13 @@ theorem disOneLoop_vertexG (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin t
   set σ : ℤ := R.loopCoeff (2 : Fin 12) i0 * c i0 + R.loopCoeff (2 : Fin 12) i1 * c i1 with hσ
   have hsl : ∀ h : Fin 12, (∑ k, R.loopCoeff h k * c k) = (![0, 0, 1, -1, 0, 0, 1, 0, -1, 0, -1, 1] : Fin 12 → ℤ) h * σ := by
     intro h
-    rw [(two_loops f).2.2.1 fun k => R.loopCoeff h k * c k, hr.eq h i0, hr.eq h i1]
-    fin_cases h <;> simp <;> first | linear_combination hac | linear_combination -hac | (rw [hσ]; ring) |
-      linear_combination hac - hσ | linear_combination -hac + hσ
+    have e2 : (![0, 0, 1, -1, 0, 0, 1, 0, -1, 0, -1, 1] : Fin 12 → ℤ) h = ((![(1, 0), (-1, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 1), (-1, 0), (1, -1), (1, 0),
+      (0, -1), (-1, 1)] : Fin 12 → ℤ × ℤ) h).2 := by
+      fin_cases h <;> rfl
+    rw [(two_loops f).2.2.1 fun k => R.loopCoeff h k * c k, hr.eq h i0, hr.eq h i1, e2]
+    generalize (![(1, 0), (-1, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 1), (-1, 0), (1, -1), (1, 0),
+      (0, -1), (-1, 1)] : Fin 12 → ℤ × ℤ) h = v
+    linear_combination v.1 * hac - v.2 * hσ
   -- the momenta at any loop point
   have hlin : ∀ (h : Fin 12) (M : FullLoop (vertexG f)), lineMomentum R (photonMom 1 0 1 Q) h M =
       lcAdd (lcAdd (lcZsmul ((![(1, 0), (-1, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (0, 1), (-1, 0), (1, -1), (1, 0),
@@ -195,11 +240,12 @@ theorem disOneLoop_vertexG (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin t
     have e1 : bp h = -(lineMomentum R (photonMom 1 0 1 Q) h L).plus / ((∑ k, R.loopCoeff h k * c k : ℤ) : ℝ) := by
       change -(t.propMom h L).plus / _ = _
       rw [hpm]
+      rfl
     rw [e1, hsl h, hlin h L, hL0, ← hs0]
     rw [hsl h] at hh
     rcases hσR with e | e <;> fin_cases h <;>
       simp [lcAdd, lcZsmul, momentum, photonMom_eq, e] at hh ⊢ <;>
-      first | (left; ring) | (right; ring) | exact absurd rfl hh
+      (first | (left; ring1) | (right; ring1) | ring1 | linarith | exact absurd rfl hh)
   have hlist : ∀ v : ℝ, v ∈ ((List.finRange (vertexG f).g.nH).filter
       (fun h => (∑ k, t.route.loopCoeff h k * c k : ℤ) != 0)).map bp ↔
       v = -(σ : ℝ) * s0.plus ∨ v = -(σ : ℝ) * (1 + s0.plus) := by
@@ -213,6 +259,7 @@ theorem disOneLoop_vertexG (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin t
         have e1 : bp (2 : Fin 12) = -s0.plus / ((∑ k, R.loopCoeff (2 : Fin 12) k * c k : ℤ) : ℝ) := by
           change -(t.propMom (2 : Fin 12) L).plus / _ = _
           rw [hpm]
+          rfl
         rw [e1, hsl]
         rcases hσR with e | e <;> simp [e]
       have e6 : bp (6 : Fin 12) = -(σ : ℝ) * (1 + s0.plus) := by
@@ -220,6 +267,7 @@ theorem disOneLoop_vertexG (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin t
             ((∑ k, R.loopCoeff (6 : Fin 12) k * c k : ℤ) : ℝ) := by
           change -(t.propMom (6 : Fin 12) L).plus / _ = _
           rw [hpm]
+          rfl
         rw [e1, hsl, hlin, ← hs0]
         rcases hσR with e | e <;> simp [e, lcAdd, lcZsmul, photonMom_eq] <;> ring
       rintro (rfl | rfl)
@@ -254,7 +302,7 @@ theorem disOneLoop_vertexG (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin t
           simp [lcAdd, lcZsmul, momentum]
         have hP2 : lineMomentum R (photonMom 1 0 1 Q) (2 : Fin 12) H.loops =
             lcAdd s0 (lcZsmul σ ⟨lp, lm, EuclideanSpace.single 0 ρ⟩) := by
-          rw [hH, lineMomentum_hardPoint, hsl]; simp
+          rw [hH, lineMomentum_hardPoint, hsl]; simp; rfl
         let l : LC := lcAdd (lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)))
           (lcZsmul (-1) (lcAdd s0 (lcZsmul σ ⟨lp, lm, EuclideanSpace.single 0 ρ⟩)))
         have hσ2 : (σ : ℝ) ^ 2 = 1 := by rcases hσR with e | e <;> rw [e] <;> norm_num
@@ -266,30 +314,18 @@ theorem disOneLoop_vertexG (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin t
               simp [l, lcAdd, lcZsmul, momentum, photonMom_eq, hs0p]
             rw [this, norm_neg, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, hσ2, one_mul]
             simp [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two])
-        have ext_lc : ∀ a b : LC, a.plus = b.plus → a.minus = b.minus → a.perp = b.perp → a = b := by
-          rintro ⟨⟩ ⟨⟩ h1 h2 h3; simp_all
         have m8 : t.propMom (8 : Fin 12) H.loops = l := by
-          rw [hpm, hlin, hP0, hP2]
-          refine ext_lc _ _ ?_ ?_ ?_ <;> simp [l, lcAdd, lcZsmul] <;> first | ring | module
+          rw [hpm, hlin, hP0, hP2]; exact lc_eight _ _ _
         have m6 : t.propMom (6 : Fin 12) H.loops = lcAdd (momentum 1) (lcZsmul (-1) l) := by
-          rw [hpm, hlin, hP0, hP2]
-          refine ext_lc _ _ ?_ ?_ ?_ <;> simp [l, lcAdd, lcZsmul] <;> first | ring | module
+          rw [hpm, hlin, hP0, hP2]; exact lc_six _ _ _
         have m2 : t.propMom (2 : Fin 12) H.loops =
             lcAdd (lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q))) (lcZsmul (-1) l) := by
-          rw [hpm, hP2]
-          refine ext_lc _ _ ?_ ?_ ?_ <;> simp [l, lcAdd, lcZsmul] <;> first | ring | module
+          rw [hpm, hP2]; exact lc_two _ _ _
         have m9 : t.propMom (9 : Fin 12) H.loops = lcAdd (momentum 1) (lcZsmul 1 (photonMom 1 0 1 Q)) := by
-          rw [hpm, hlin, hP0, hP2]
-          refine ext_lc _ _ ?_ ?_ ?_ <;> simp [lcAdd, lcZsmul]
+          rw [hpm, hlin, hP0, hP2]; exact lc_nine _ _ _
         have hn := numerator_vertex f t.kin rfl hG R H rfl η ε hv m8 m6 m2 m9
-        refine hn.trans ?_
-        rw [hsp]
-        simp only [vertexMinus]
-        change realPre (th.charge f) * _ = _
-        rw [mul_assoc (realPre (th.charge f)), mul_div_assoc (I * (2 / (2 - 2 * ε)))]
-        congr 3
-        push_cast
-        ring
+        rw [hsp] at hn
+        exact hn.trans (numerator_eq_vertexMinus Q X _ ρ η ε _ _)
       simp only [hpt]
       rw [integral_const_mul, integral_shift (g := fun m => vertexMinus Q X (ρ ^ 2) ε η m) _ hbc]
     simp only [hη]

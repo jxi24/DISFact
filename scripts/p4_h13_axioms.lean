@@ -1,6 +1,6 @@
 import DISFact.Assembly.HardKernelCt
 import DISFact.Assembly.HardKernelTwoCut
-import DISFact.Assembly.HardKernelVertex
+import DISFact.Assembly.HardKernelVertexLoop
 
 /-! Axioms of the P4.h13 results. Run with `lake env lean scripts/p4_h13_axioms.lean`. The `partonicDISValue` version
 shows `sorryAx` because [G.37] has a TODO branch above order two. -/
@@ -16,3 +16,5 @@ shows `sorryAx` because [G.37] has a TODO branch above order two. -/
 #print axioms DISFact.HardKernelReal.disOneLoop_ctCutLeft
 #print axioms DISFact.HardKernelReal.disOneLoop_ctCutRight
 #print axioms DISFact.HardKernelReal.numerator_vertex
+#print axioms DISFact.HardKernelReal.tendsto_vertex_minus
+#print axioms DISFact.HardKernelReal.disOneLoop_vertexG

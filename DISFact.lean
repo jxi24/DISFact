@@ -177,6 +177,9 @@ import DISFact.Assembly.HardKernelRelabel
 import DISFact.Assembly.HardKernelRelabelValue
 import DISFact.Assembly.HardKernelTwoCut
 import DISFact.Assembly.HardKernelVertex
+import DISFact.Assembly.HardKernelVertexMinus
+import DISFact.Assembly.HardKernelVertexValue
+import DISFact.Assembly.HardKernelVertexLoop
 import DISFact.Assembly.OrderOneCutRouting
 import DISFact.Assembly.OrderOneMatch
 import DISFact.Assembly.OrderOneRelabel
