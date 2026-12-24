@@ -224,7 +224,6 @@ theorem cutFrame_congr (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
   funext L
   have hO : GE.hardCutOf t₂ = GE.hardCutOf t₁ := by simp only [GE.hardCutOf, hH, hp]
   simp only [GE.cutJac, hO, hM, hr, cutTerm_kin_congr hk hlp hO]
-  rfl
 
 /-- **[R.15a.3.p3.h5m4]** The cut data in `(ℓ⁻, ℓ_T)` ([GE.E15m2], [GE.E15m5]) agree under the
 hypotheses of [R.15a.3.p3.h5m2] (B99 (A), 4-d side; `hlp` added for B126 (B)). -/
