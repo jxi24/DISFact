@@ -42,3 +42,5 @@
   leaving `T` on the left of the cut (the sum over the legs with `(legs.get j).2 = true`, as in `support` and `conservation`) has square `≤ 0`. Not leg by leg:
   with several target legs a single leg may be timelike even for a stable target. For two-leg amplitudes, quark, antiquark or gluon, the two forms agree by
   `conservation`. Physical reason: a stable target with spectator mass `M_X ≥ M`. The H3.1 witness `gaussQuarkTarget` is replaced by `spacelikeQuarkTarget`.
+
+  **Implemented 2026-12-24** (branch `claude-h3-spacelike`): clause `spacelike` of [H3]; [H3.b1] `CollinearScalingBase` has the other clauses, for the Gaussian targets.
