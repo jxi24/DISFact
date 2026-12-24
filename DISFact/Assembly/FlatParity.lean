@@ -112,7 +112,7 @@ theorem ltCoeff_neg_dir (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (h : Fin Γ
 /-- **[P4.h11.c1.p8]** Slashed line momenta [GE.E21b] at the reversed direction. -/
 theorem momLine_neg_dir (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) (v : LC) :
     momLine t ⟨-H.dir, H.loops, H.lsq, H.extra⟩ h v = flipLT (momLine t H h v) := by
-  simp [momLine, flipLT, ltFlip, Chain.ltCount, ltCoeff_neg_dir]
+  simp [momLine, flipLT, ltFlip, Chain.ltCount, Chain.Atom.isLT, ltCoeff_neg_dir]
 
 /-- **[P4.h11.c1.p9]** Squared line momenta [GE.E21c] are even in the direction. -/
 theorem sqD_neg_dir (t : Term Γ) (H : HardSplit Γ) (h : Fin Γ.g.nH) :
@@ -125,9 +125,11 @@ theorem flipLT_matLine (M : Matrix (Fin 4) (Fin 4) ℂ) : flipLT (matLine M) = m
   have h0 : ∀ l : List (Fin 4),
       Chain.ltCount (l.map fun μ => (Chain.Atom.vec (Pi.single μ 1) : Chain.Atom (Fin 4 → ℂ))) = 0 := by
     intro l
-    induction l with
-    | nil => simp [Chain.ltCount]
-    | cons a l ih => simpa [Chain.ltCount] using ih
+    unfold Chain.ltCount
+    rw [List.countP_eq_zero]
+    intro a ha
+    obtain ⟨μ, -, rfl⟩ := List.mem_map.1 ha
+    exact Bool.false_ne_true
   unfold matLine
   split_ifs
   · exact flipLT_fone
@@ -138,16 +140,20 @@ theorem flipLT_matLine (M : Matrix (Fin 4) (Fin 4) ℂ) : flipLT (matLine M) = m
     refine Prod.ext ?_ rfl
     simp [ltFlip, h0]
 
+set_option maxHeartbeats 800000 in
 /-- **[P4.h11.c1.p11]** Quark lines [GE.E22] at the reversed direction. -/
 theorem quarkLineD_neg_dir (t : Term Γ) (H : HardSplit Γ) (η : ℝ) (ho : Fin Γ.g.nH) :
     quarkLineD t ⟨-H.dir, H.loops, H.lsq, H.extra⟩ η ho = flipLT (quarkLineD t H η ho) := by
   unfold quarkLineD
-  simp only [flipLT_fmul, flipLT_matLine]
+  dsimp only
+  rw [flipLT_fmul, flipLT_fmul, flipLT_matLine, flipLT_matLine]
   refine congrArg _ (congrArg (fun x => fmul x _) ?_)
-  simp only [momLine_neg_dir, sqD_neg_dir]
+  generalize t.res ho = r
   split_ifs
   · exact flipLT_fone.symm
-  all_goals split <;> first | rfl | simp only [flipLT_fsmul, flipLT_fone]
+  all_goals
+    rcases r with _ | (_ | _ | _) <;>
+      simp only [momLine_neg_dir, sqD_neg_dir, flipLT_fsmul, flipLT_fone]
 
 /-- **[P4.h11.c1.p12]** Label counts do not see the reversal [GE.E24z3]. -/
 theorem labelsPaired_flipLT (ts : List (Chain.FTerm (Fin 4 → ℂ))) :

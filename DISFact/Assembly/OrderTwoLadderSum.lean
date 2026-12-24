@@ -1,9 +1,9 @@
-import DISFact.Assembly.OrderTwoLadderRoute
+import DISFact.Assembly.OrderTwoLadderTop
 
 /-!
 # [P4.h11.c] The class sum of the ladder region `{T, x, y}`
 
-The open value lemmas [P4.h11.c1], [P4.h11.c2], [P4.h11.c3] and the class sum that follows from them.
+Relabelling invariance [P4.h11.c1], the open value lemmas [P4.h11.c2], [P4.h11.c3], and the class sum that follows from them.
 -/
 
 namespace DISFact
@@ -20,7 +20,7 @@ variable {Γ : CutGraph nf}
 
 /-! ### Values: the open lemmas -/
 
-/-- **[P4.h11.c1] (TODO) Relabelling invariance of the region term `T_{T,x,y}` of the ladder.** Two
+/-- **[P4.h11.c1] Relabelling invariance of the region term `T_{T,x,y}` of the ladder.** Two
 labellings have the same value near `ε = 0`. True because the spanning tree [GE.7b6] first follows the
 quark line `x c c' y` off the target, so for every labelling the loop variables are the target leg `p` and
 the gluon `l`, up to signs and order; the change of variables has determinant `±1` and keeps the outer
@@ -43,7 +43,12 @@ theorem evalD_ladder_top_relabel {th : QCDTheory} (ct : CounterTerms th.nf)
         (GE.disExpr th ct T Γ i x Q μ)) ε =
       GE.evalD radialDimReg (Finsupp.linearCombination ℂ (approxTerm (skelSet V₀ (true, true)))
         (GE.disExpr th ct T Γ₀ i x Q μ)) ε := by
-  sorry
+  obtain ⟨σ, rfl, hσ⟩ := ladder_labelling hD.wf H
+  obtain ⟨τ, rfl, hτ⟩ := ladder_labelling hD₀.wf H₀
+  refine Filter.Eventually.of_forall fun ε => ?_
+  dsimp only at hσ hτ
+  rw [hσ, hτ]
+  exact evalD_ladder_relabel_eq σ τ ct T i x Q μ ε
 
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in

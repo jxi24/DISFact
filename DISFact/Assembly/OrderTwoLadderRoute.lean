@@ -159,11 +159,37 @@ theorem ladder_qCoeff {R : MomentumRouting (ladderRep f anti)}
   have q6 : R.qCoeff (6 : Fin 12) = 0 := hR (6 : Fin 12) (hm 3 (by decide))
   have q3 : R.qCoeff (3 : Fin 12) = -R.qCoeff (6 : Fin 12) := R.pair_q (6 : Fin 12)
   refine ⟨hR (0 : Fin 12) (hm 0 (by decide)), hR (8 : Fin 12) (hm 3 (by decide)), ?_⟩
-  have s1 : (Finset.univ.filter fun h : Fin 12 => repVtx h = 1) = {2, 3} := by decide
-  have e1 : ∑ h ∈ Finset.univ.filter (fun h : Fin 12 => repVtx h = 1), R.qCoeff h = 1 :=
-    R.cons_q (1 : Fin 5)
-  rw [s1, Finset.sum_pair (by decide), q3, q6, neg_zero, add_zero] at e1
+  have key : ∀ y : Fin 12 → ℤ, ∑ h ∈ Finset.univ.filter (fun h : Fin 12 => repVtx h = 1), y h = 1 →
+      y 2 + y 3 = 1 := by
+    intro y hy
+    have s1 : (Finset.univ.filter fun h : Fin 12 => repVtx h = 1) = {2, 3} := by decide
+    rwa [s1, Finset.sum_pair (by decide)] at hy
+  have e1 : R.qCoeff (2 : Fin 12) + R.qCoeff (3 : Fin 12) = 1 := key R.qCoeff (R.cons_q (1 : Fin 5))
+  rw [q3, q6, neg_zero, add_zero] at e1
   exact e1
+
+/-- **[P4.h11.c1.r7a]** The ladder has two loops. -/
+theorem ladderRep_loops : (ladderRep f anti).g.loops = 2 := by
+  simp [FGraph.loops, OrderTwoShape.graph, repGraph]
+
+/-- **[P4.h11.c1.r7b]** The two elements of `Fin 2`. -/
+theorem exists_two {n : ℕ} (hn : n = 2) : ∃ i0 i1 : Fin n, i0 ≠ i1 ∧ ∀ i, i = i0 ∨ i = i1 := by
+  subst hn
+  exact ⟨0, 1, by decide, by decide⟩
+
+/-- **[P4.h11.c1.r7c]** The candidate directions [GE.E27d] with two loops that vanish on loop `k`. -/
+theorem hardDirs_two {n : ℕ} (hn : n = 2) {k j : Fin n} (hne : k ≠ j) (p : (Fin n → ℤ) → Bool)
+    (hp : ∀ c, p c = decide (c k = 0)) :
+    ((List.finRange n).map (fun j => (Pi.single j 1 : Fin n → ℤ)) ++
+      (List.finRange n).flatMap fun j => ((List.finRange n).filter fun k => decide (j < k)).flatMap
+        fun k => [Pi.single j 1 - Pi.single k 1, Pi.single j 1 + Pi.single k 1]).filter p =
+          [Pi.single j 1] := by
+  subst hn
+  have hF : List.finRange 2 = [(0 : Fin 2), 1] := by decide
+  rw [List.filter_congr fun c _ => hp c, hF]
+  have key : ∀ k j : Fin 2, k ≠ j → (k = 0 ∧ j = 1) ∨ (k = 1 ∧ j = 0) := by decide
+  have hkj := key k j hne
+  rcases hkj with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp [List.filter_cons]
 
 /-- **[P4.h11.c1.r8] Two loops:** if each loop's coordinate line is a target leg or the gluon, one loop is
 the target leg, the other the gluon. -/
@@ -212,17 +238,7 @@ theorem ladderRoute_of_coord {R : MomentumRouting (ladderRep f anti)}
       ∀ i'', R.loopCoeff (8 : Fin 12) i'' = Pi.single (M := fun _ => ℤ) i 1 i'' ∨
         R.loopCoeff (8 : Fin 12) i'' = -Pi.single (M := fun _ => ℤ) i 1 i'' :=
     fun i => (key i i).imp (fun h => h.2) id
-  let i0 : Fin (ladderRep f anti).g.loops := (0 : Fin 2)
-  let i1 : Fin (ladderRep f anti).g.loops := (1 : Fin 2)
-  have h01 : i0 ≠ i1 := by
-    intro h
-    exact absurd (congrArg Fin.val h) (by decide)
-  have hall : ∀ i, i = i0 ∨ i = i1 := by
-    intro i
-    change Fin 2 at i
-    fin_cases i
-    · exact .inl rfl
-    · exact .inr rfl
+  obtain ⟨i0, i1, h01, hall⟩ := exists_two ladderRep_loops
   have mk : ∀ k j, k ≠ j → (∀ i, i = k ∨ i = j) →
       (∀ i'', R.loopCoeff (0 : Fin 12) i'' = Pi.single (M := fun _ => ℤ) k 1 i'' ∨
         R.loopCoeff (0 : Fin 12) i'' = -Pi.single (M := fun _ => ℤ) k 1 i'') →
@@ -259,11 +275,11 @@ theorem exists_ladderRoute (σV : Equiv.Perm (Fin (ladderRep f anti).g.nV))
     ∃ k j, LadderRoute R'.unrelabel k j := by
   have hD : (ladderRep f anti).IsDIS :=
     ((Set.Finite.mem_toFinset _).mp (OrderTwoShape.ladder.graph_mem_disGraphs f f anti)).1
-  obtain ⟨hcan, hq⟩ := canonical_of_routing_relabel (σV := σV) (σH := σH) hD.wf (by decide)
+  obtain ⟨hcan, hq⟩ := canonical_of_routing_relabel (σV := σV) (σH := σH) hD.wf (Nat.succ_pos 4 : 0 < 5)
     (by
-      change ∑ v : Fin 5, qSource (ladderRep f anti) v = 0
-      rw [Fin.sum_univ_five]
-      rfl)
+      have key : ∀ g : Fin 5 → ℤ, g 0 + g 1 + g 2 + g 3 + g 4 = 0 → ∑ v, g v = 0 := fun g h => by
+        rw [Fin.sum_univ_five]; exact h
+      exact key (qSource (ladderRep f anti)) rfl)
     (Canon.hasCutWilson_eq_false_of_isDIS hD.toIsDISBase) (ladderRep_seenQ σV σH) hR
   refine ladderRoute_of_coord hq fun i => ?_
   have H := (ladderRep_hasSkel (f := f) (anti := anti)).map (CutGraph.relabelIso _ σV σH)
@@ -278,9 +294,14 @@ theorem exists_ladderRoute (σV : Equiv.Perm (Fin (ladderRep f anti).g.nV))
   rw [relabel_field, relabel_pair, relabel_vtx, relabel_vtx, relabel_kind, relabel_kind] at h1
   clear he he' H hcan hq hR
   change Fin 12 at e
-  cases anti <;> fin_cases e <;> first
-    | decide
-    | exact absurd h1 (by rintro (h | h) <;> exact absurd h (by simp [OrderTwoShape.graph, repGraph, repVtx, repField, skelKind, FieldKind.dual]))
+  have hm : ∀ e : Fin 12, e ∈ ({0, 1, 7, 8, 9, 11} : Finset (Fin 12)) ∨
+      (e = 2 ∨ e = 3 ∨ e = 4 ∨ e = 5 ∨ e = 6 ∨ e = 10) := by decide
+  refine (hm e).resolve_right fun hr => ?_
+  rcases h1 with h1 | h1
+  · cases anti <;> rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact Bool.noConfusion (show true = false from h1)
+  · rcases hr with rfl | rfl | rfl | rfl | rfl | rfl <;>
+      exact Bool.noConfusion (show false = true from h1)
 
 /-- **[P4.h11.c1.r10] One hard direction:** the hard loop [GE.E27g] of the ladder is the gluon loop. -/
 theorem ladder_hardShape {R : MomentumRouting (ladderRep f anti)}
@@ -310,26 +331,8 @@ theorem ladder_hardShape {R : MomentumRouting (ladderRep f anti)}
         rcases he with rfl | rfl <;> simp [ladderFrame]
       · refine Bool.or_eq_true_iff.2 (.inl ?_)
         fin_cases e <;> first | exact absurd (.inl rfl) he | exact absurd (.inr rfl) he | rfl
-  have hl : List.finRange (ladderRep f anti).g.loops = [(0 : Fin 2), (1 : Fin 2)] := by decide +revert
-  unfold hardDirs
-  have hne := h.ne
-  have hall := h.all
-  clear h
-  revert hT hne hall
-  generalize annihTarget R = p
-  intro hT hne hall
-  change Fin 2 at k j
-  have hF : List.finRange 2 = [(0 : Fin 2), 1] := by decide
-  change (((List.finRange 2).map fun j => (Pi.single j 1 : Fin 2 → ℤ)) ++
-    (List.finRange 2).flatMap fun j => ((List.finRange 2).filter fun k => decide (j < k)).flatMap
-      fun k => [Pi.single j 1 - Pi.single k 1, Pi.single j 1 + Pi.single k 1]).filter p =
-        [Pi.single j 1]
-  have hp : ∀ c : Fin 2 → ℤ, p c = decide (c k = 0) := fun c => by
+  exact hardDirs_two ladderRep_loops h.ne _ fun c => by
     rw [Bool.eq_iff_iff, decide_eq_true_eq]; exact hT c
-  rw [List.filter_congr fun c _ => hp c, hF]
-  fin_cases k <;> fin_cases j <;> first
-    | exact absurd rfl hne
-    | simp [List.filter_cons]
 
 end OrderTwo
 
