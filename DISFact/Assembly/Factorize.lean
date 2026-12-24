@@ -1,4 +1,5 @@
 import DISFact.Assembly.FactorizeRemainder
+import DISFact.Assembly.UVStruckLabelSide
 import DISFact.Assembly.UVVertexRightInput
 import DISFact.Assembly.UVVertexTreeValue
 
@@ -60,35 +61,40 @@ theorem tendsto_sum_vertexClass_remainderUVValueD (hξ : th.gaugeParam = 1)
   filter_upwards [eventually_ne_atTop 0] with Q hQ f
   exact CtGraphs.vertexInput_all hξ ren.ct T f i x.2.1 x.2.2 hQ μr
 
-/-- **[R.15a.3.p3] (TODO) The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the
+/-- **[R.15a.3.p3] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the
 limit** (B95 (A) and Q-TLEG, project lead 2026-12-22): for the hypotheses of [R.15a] and
 all large `Q`, the UV values [R.15a.d1] of the `Keep` graphs with `gPower = k` in the struck-line
-class [R.15a.3.struck] sum to a function that tends to `0`. At `k = 2` each of the two cut-line
+class [R.15a.3.struck] sum to a function that tends to a power-suppressed limit `L Q`,
+`L = O((m/Q)^p log^N(Q/m))`. At `k = 2` each of the two cut-line
 `ctQuark` graphs has the value `−½ δ₂ (Born − T₀ Born)` (B94 item 2 (A)) and the `uvSub` of each
-virtual struck-line cut `+½ δ₂ (Born − T₀ Born) + o(1)` (B93 (A)); the real cut has neither. Before
-these two evaluator changes all of these values are `0` ([GE.E27b]), so the statement holds in both
-states. Paper check: `NOTES/design-target-legs.md` §3.
+virtual struck-line cut `+½ δ₂ (Born − T₀ Born)` at `ε = 0` up to `o(1)` (B93 (A)); the real cut has
+neither. For `ξ ≠ 1` all of these values are `0`, so `L = 0`. Check: last section of B95.
 Old → new: the graphs without counterterm vertex (vertex against leg self-energy `uvSub`s) → the
 struck-line class. The leg self-energies are no longer DIS graphs; the vertex graphs moved to
-[R.15a.3.p2]. The two classes together are the same set of graphs as before. -/
+[R.15a.3.p2]. The two classes together are the same set of graphs as before.
+Old → new (project lead, 2026-12-24; B95): limit `0` → power-suppressed `L Q`. At `ξ = 1` the poles
+cancel, but the `ε`-slope of the photon projector [GE.E23b] in the `ctQuark` graphs leaves a finite
+rest, `−½` times that of [R.15a.3.p2] (numerics and paper argument). -/
 theorem tendsto_sum_struckClass_remainderUVValueD (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
     (hfin : ren.FiniteFor T 2) (hLR : LeadingRegions.InclusiveDIS ren T)
     (hPC : ApproximatorBounds ren T hLR) {k : ℕ} (hk : k ≤ 2)
     (i : StructFn) (x : Ioo (0 : ℝ) 1) {μr : ℝ} (hμr : 0 < μr) :
-    ∀ᶠ Q in atTop,
+    ∃ L : ℝ → ℂ, (∃ p > (0 : ℝ), ∃ N : ℕ, L =O[atTop] powerScale T.m p N) ∧
+      ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ ((disGraphs th.nf k).filter (fun Γ => Keep Γ)).filter
           (fun Γ => StruckClass Γ),
-          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 0) := by
+          remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
   rcases Nat.lt_or_ge k 2 with hk2 | hk2
-  · refine Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_
+  · refine ⟨fun _ => 0, ⟨1, one_pos, 0, isBigO_zero _ _⟩,
+      Eventually.of_forall fun Q => tendsto_const_nhds.congr fun ε => ?_⟩
     refine (Finset.sum_eq_zero fun Γ hΓ => ?_).symm
     rw [remainderUVValueD_eq_zero_of_lowOrder radialDimReg ren.ct T (by omega)
       (Finset.mem_filter.mp (Finset.mem_filter.mp hΓ).1).1 i x Q μr]
     rfl
   obtain rfl : k = 2 := le_antisymm hk hk2
-  -- `k = 2`: struck-line `uvSub` against cut-line `ctQuark`, `NOTES/design-target-legs.md` §3
-  sorry
+  -- `k = 2`: struck-line `uvSub` against cut-line `ctQuark`; `ξ ≠ 1`: [R.15a.3.p3.s157], `ξ = 1`: [R.15a.3.p3.s140]
+  exact CtStruck.tendsto_sum_struckClass_two ren hren T hT hfin hLR hPC i x hμr fun hξ => struckSide hξ ren T i x hμr
 
 /-- **[R.15a.3] B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in
 the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-reg values
@@ -99,8 +105,8 @@ the sum over graphs.** For the hypotheses of [R.15a] and all large `Q`, the dim-
 Restricted to the `Keep` graphs [R.15a.3.keep] by B67 (Codex proposal approved by the project
 lead 2026-12-14; old statement: the sum over all DIS cut graphs at `gPower = k`); the other graphs
 are [R.15a.3.E].
-Old → new (project lead, 2026-12-23): limit `0` → the power-suppressed limit `L Q` of [R.15a.3.p2],
-and `ξ = 1`. -/
+Old → new (project lead, 2026-12-23): limit `0` → a power-suppressed limit `L Q`, and `ξ = 1`; `L` is
+the sum of the limits of [R.15a.3.p2] and [R.15a.3.p3] (2026-12-24). -/
 theorem tendsto_sum_remainderUVValueD (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg)
     (hren : ren.Valid) (T : TargetSubgraph th.nf) (hT : T.CollinearScaling)
@@ -111,15 +117,13 @@ theorem tendsto_sum_remainderUVValueD (hξ : th.gaugeParam = 1)
       ∀ᶠ Q in atTop,
       Tendsto (fun ε => ∑ Γ ∈ (disGraphs th.nf k).filter (fun Γ => Keep Γ),
           remainderUVValueD radialDimReg th ren.ct T Γ i x Q μr ε) (𝓝[≠] 0) (𝓝 (L Q)) := by
-  obtain ⟨L, hL, hE⟩ :=
+  obtain ⟨L₃, ⟨p₃, hp₃, N₃, hL₃⟩, h₃⟩ :=
+    tendsto_sum_struckClass_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr
+  obtain ⟨L₂, ⟨p₂, hp₂, N₂, hL₂⟩, h₂⟩ :=
     tendsto_sum_vertexClass_remainderUVValueD hξ ren hren T hT hfin hLR hPC hk i x hμr
-  refine ⟨L, hL, ?_⟩
-  filter_upwards [tendsto_sum_struckClass_remainderUVValueD ren hren T hT hfin hLR hPC hk i x hμr,
-    hE]
-    with Q h2 h3
-  have := h2.add h3
-  rw [zero_add] at this
-  refine this.congr fun ε => ?_
+  refine ⟨fun Q => L₃ Q + L₂ Q, isBigO_add_powerScale T.m_pos hp₃ hp₂ hL₃ hL₂, ?_⟩
+  filter_upwards [h₃, h₂] with Q h h'
+  refine (h.add h').congr fun ε => ?_
   exact Finset.sum_filter_add_sum_filter_not _ _ _
 
 /-- **[R.15a.3.E.h1] The low-order case of [R.15a.3.E]** (B67): at `gPower = k ≤ 1` a DIS cut
