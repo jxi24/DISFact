@@ -434,6 +434,8 @@ import DISFact.Assembly.UVVertexTreeForm
 import DISFact.Assembly.UVVertexTreeInt
 import DISFact.Assembly.UVVertexTreeValue
 import DISFact.Assembly.UVSkeleton
+import DISFact.Assembly.UVStruckClass
+import DISFact.Assembly.UVStruckClassSum
 import DISFact.Assembly.UVStruckColor
 import DISFact.Assembly.UVStruckForm
 import DISFact.Assembly.UVStruckFour
