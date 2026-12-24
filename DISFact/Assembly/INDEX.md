@@ -4248,6 +4248,17 @@ R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_false | UVSkeletonQ.lean:40 | `ver
 R.15a.3.p3.q1 | DISFact.CtGraphs.vertexRightQ_true | UVSkeletonQ.lean:43 | `vertexRightQ true f` is [R.15a.3.p3.h4z3] `antiVertexRight f`
 R.15a.3.p3.q2 | DISFact.CtGraphs.routingOfFieldMap | UVSkeletonQ.lean:48 | Routing transport along a field map (generalises [R.15a.3.p2m.h8])
 R.15a.3.p3.h4z10 | DISFact.CtGraphs.inflowLoops_vertexLeftQ_targetVertex | UVSkeletonQ.lean:63 | Inflow loops of target plus vertex on `vertexLeftQ a f` (both flavours)
+R.15a.3.p2.v152 | DISFact.CtGraphs.cjM_handbagMat | UVVertexAntiLeft.lean:21 | The projected Born matrix [R.15a.3.p2j.h47] is fixed by `M ↦ C Mᵀ C` [R.15a.3...
+R.15a.3.p2.v152a | DISFact.CtGraphs.sum_handbagAmp_cj | UVVertexAntiLeft.lean:26 | Quark handbag sum with the target `C T C` against `M`
+R.15a.3.p2.v152b | DISFact.CtGraphs.ctCurrentVal_cj | UVVertexAntiLeft.lean:35 | The bare Born integrands agree
+R.15a.3.p2.v152c | DISFact.CtGraphs.treeQuarkDensity_cj | UVVertexAntiLeft.lean:42 | The tree quark density of `C T C` is the tree antiquark density of `T`
+R.15a.3.p2.v153 | DISFact.CtGraphs.bornSub1_cj | UVVertexAntiLeft.lean:58 | The Born-level identity
+R.15a.3.p2.v153a | DISFact.CtGraphs.vtxResidue_cj | UVVertexAntiLeft.lean:68 | The residues [R.15a.3.p2.v184] agree
+R.15a.3.p2.v154 | DISFact.CtGraphs.vertexLeftTreeValue_uvSub | UVVertexAntiLeft.lean:73 | [R.15a.3.p2.v199] for any list of UV subtractions
+R.15a.3.p2.v155 | DISFact.CtGraphs.antiMirror_base | UVVertexAntiLeft.lean:100 | The mirror [R.15a.3.p2.v142c] of the bare term is the bare term with target `...
+R.15a.3.p2.v156 | DISFact.CtGraphs.antiVertexLeft_routing_facts | UVVertexAntiLeft.lean:107 | Routing facts [R.15a.3.p2.v113k] on `antiVertexLeft`
+R.15a.3.p2.v157 | DISFact.CtGraphs.antiVertexLeft_loopInput | UVVertexAntiLeft.lean:125 | The loop input on `antiVertexLeft` ([R.15a.3.p2.v176] with [R.15a.3.p2.v151])
+R.15a.3.p2.v158 | DISFact.CtGraphs.vertexInput_antiVertexLeft | UVVertexAntiLeft.lean:179 | The input on `antiVertexLeft` [R.15a.3.p2.v185] at `ξ = 1`, without a hypothe...
 R.15a.3.p2.v170 | DISFact.vtxTerms | UVVertexInput.lean:23 | The four terms of the remainder for two nested regions `A₁ ⊇ A₀`
 R.15a.3.p2.v170a | DISFact.vtxCoeff | UVVertexInput.lean:31 | The coefficients of the four `l⁻` integrals in units of `c · tree`
 R.15a.3.p2.v171 | DISFact.LoopInput | UVVertexInput.lean:40 | The loop input of a vertex graph
