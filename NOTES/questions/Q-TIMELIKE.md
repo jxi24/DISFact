@@ -1,4 +1,4 @@
-- **Q-TIMELIKE — target legs with `p² > 0` at k = 2: the ladder value is 0, and [P4] looks false for such targets. OPEN (2026-12-23).**
+- **Q-TIMELIKE — target legs with `p² > 0` at k = 2: the ladder value is 0, and [P4] looks false for such targets. DECIDED (A), on the total momentum (project lead, 2026-12-24).**
   Labels: [D] read off the definitions, [P] paper argument, [S] short numerical integral (one kinematic point), nothing in Lean. No statement was changed.
 
   **What happens**
