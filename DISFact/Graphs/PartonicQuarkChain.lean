@@ -197,7 +197,7 @@ theorem flatMatD_nested (H : HardSplit Γ) (d C : ℂ) (a b c : Fin 4 → ℂ) {
       wsum, Atom.vecOf, ltCount, labelFree, DiracWord.prod, rules_γ, Atom.isLT, LPoly.zeroW,
       List.countP_cons, List.findSome?_cons, elimN, pickLabel, List.filterMap, innermost, Atom.label?, elimTerm,
       splitPair, splitAux, Atom.hasLabel, cpair, cpairRev, mul_assoc]
-  all_goals first | module | (trace_state; sorry)
+  all_goals module
 
 open Chain in
 /-- **[P4.h13.b2]** Crossed contraction `γ^m a̸ γ^n b̸ γ_m c̸ γ_n`. -/
@@ -215,7 +215,7 @@ theorem flatMatD_crossed (H : HardSplit Γ) (d C : ℂ) (a b c : Fin 4 → ℂ) 
       wsum, Atom.vecOf, ltCount, labelFree, DiracWord.prod, rules_γ, Atom.isLT, LPoly.zeroW,
       List.countP_cons, List.findSome?_cons, elimN, pickLabel, List.filterMap, innermost, Atom.label?, elimTerm,
       splitPair, splitAux, Atom.hasLabel, cpair, cpairRev, mul_assoc]
-  all_goals first | module | (trace_state; sorry)
+  all_goals module
 
 open Chain in
 /-- **[P4.h13.b3]** The rung in the momentum projection, `γ^m a̸ p̸ b̸ p̸ c̸ γ_m`. -/
@@ -236,7 +236,7 @@ theorem flatMatD_rung (H : HardSplit Γ) (d C : ℂ) (a p b c : Fin 4 → ℂ) (
       wsum, Atom.vecOf, ltCount, labelFree, DiracWord.prod, rules_γ, Atom.isLT, LPoly.zeroW,
       List.countP_cons, List.findSome?_cons, elimN, pickLabel, List.filterMap, innermost, Atom.label?, elimTerm,
       splitPair, splitAux, Atom.hasLabel, cpair, cpairRev, mul_assoc]
-  all_goals first | module | (trace_state; sorry)
+  all_goals module
 
 open Chain in
 /-- **[P4.h13.b4]** A word between two `p̸`: one contraction inside, `p̸` at the left end. -/
@@ -252,7 +252,7 @@ theorem flatMatD_left (H : HardSplit Γ) (d C : ℂ) (p a b q c : Fin 4 → ℂ)
       wsum, Atom.vecOf, ltCount, labelFree, DiracWord.prod, rules_γ, Atom.isLT, LPoly.zeroW,
       List.countP_cons, List.findSome?_cons, elimN, pickLabel, List.filterMap, innermost, Atom.label?, elimTerm,
       splitPair, splitAux, Atom.hasLabel, cpair, cpairRev, mul_assoc, mul_add, mul_sub]
-  all_goals first | module | (trace_state; sorry)
+  all_goals module
 
 open Chain in
 /-- **[P4.h13.b4]** The mirror word, `p̸` at the right end. -/
@@ -268,7 +268,7 @@ theorem flatMatD_right (H : HardSplit Γ) (d C : ℂ) (p a b q c : Fin 4 → ℂ
       wsum, Atom.vecOf, ltCount, labelFree, DiracWord.prod, rules_γ, Atom.isLT, LPoly.zeroW,
       List.countP_cons, List.findSome?_cons, elimN, pickLabel, List.filterMap, innermost, Atom.label?, elimTerm,
       splitPair, splitAux, Atom.hasLabel, cpair, cpairRev, mul_assoc, add_mul, sub_mul]
-  all_goals first | module | (trace_state; sorry)
+  all_goals module
 
 open Chain in
 /-- **[P4.h13.b4]** The struck line in the momentum projection, `p̸ a̸ γ^n b̸ γ_n c̸ p̸`. -/
@@ -283,7 +283,7 @@ theorem flatMatD_struck (H : HardSplit Γ) (d C : ℂ) (p a b c : Fin 4 → ℂ)
       wsum, Atom.vecOf, ltCount, labelFree, DiracWord.prod, rules_γ, Atom.isLT, LPoly.zeroW,
       List.countP_cons, List.findSome?_cons, elimN, pickLabel, List.filterMap, innermost, Atom.label?, elimTerm,
       splitPair, splitAux, Atom.hasLabel, cpair, cpairRev, mul_assoc]
-  all_goals first | module | (trace_state; sorry)
+  all_goals module
 
 /-! ### Traces -/
 

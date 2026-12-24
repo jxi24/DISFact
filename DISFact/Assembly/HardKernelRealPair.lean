@@ -190,21 +190,14 @@ theorem isPoly_real :
 
 /-- **[P4.h13.w8] [G.37.R14.check] on the representatives.** For `Re ε < 0` the four labelled real-emission
 graphs, each with its factor `1/(5! 12!)`, pair with `φ` like `e_f²/(5! 12!)` times `realC2Coeff` [G.37.R14],
-`δ` part included. -/
-theorem sum_pair_real (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
-    FR.pair (partonicDISValue th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) φ +
-      FR.pair (partonicDISValue th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) φ +
-      FR.pair (partonicDISValue th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) φ +
-      FR.pair (partonicDISValue th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) φ =
+`δ` part included. Stated for `disOneLoop` [G.37.E33]: `partonicDISValue` [G.37] still has a TODO branch at higher orders. -/
+theorem sum_pair_oneLoop (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    FR.pair (disOneLoop th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) φ +
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) φ +
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) φ +
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) φ =
     1 / ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) * ((th.charge f : ℂ) ^ 2 *
       FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ) := by
-  have hv : ∀ {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool},
-      partonicDISValue th radialDimReg ct (.quark f) (realG f p hp sx sy) .F2 Q μ ε =
-        disOneLoop th radialDimReg ct (.quark f) (realG f p hp sx sy) .F2 Q μ ε := by
-    intro p hp sx sy
-    have hgp : (realG f p hp sx sy).g.gPower = 2 := by
-      simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower]
-    simp [partonicDISValue, hgp]
   obtain ⟨P1, P2, P3, P4⟩ := isPoly_real th ct f μ hQ h0 h1
   have d1 := disOneLoop_two_parts th ct f (fun R => route_ladder R) (insertions_ladder f) (e' := 8)
     (by simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ])
@@ -222,7 +215,7 @@ theorem sum_pair_real (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn 
   obtain ⟨i2, -, p2⟩ := pair_of_isPoly h1 hneg P2 d2.1 d2.2
   obtain ⟨i3, -, p3⟩ := pair_of_isPoly h1 hneg P3 d3.1 d3.2
   obtain ⟨i4, -, p4⟩ := pair_of_isPoly h1 hneg P4 d4.1 d4.2
-  rw [hv, hv, hv, hv, p1 φ hφ, p2 φ hφ, p3 φ hφ, p4 φ hφ,
+  rw [p1 φ hφ, p2 φ hφ, p3 φ hφ, p4 φ hφ,
     PartonicR.pair_realC2Coeff μ (pow_pos hQ 2) h0 h1 hneg hφ,
     ← intervalIntegral.integral_add (i1.mul_continuousOn hφ) (i2.mul_continuousOn hφ),
     ← intervalIntegral.integral_add ((i1.mul_continuousOn hφ).add (i2.mul_continuousOn hφ))
@@ -234,6 +227,26 @@ theorem sum_pair_real (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn 
   rw [uIoo_of_le zero_le_one] at hz
   have h := sum_disOneLoop_plus th ct f (μ := μ) hQ hz.1 hz.2 h0 h1
   linear_combination φ z * h
+
+/-- **[P4.h13.w9] [G.37.R14.check] on the representatives.** For `Re ε < 0` the four labelled real-emission
+graphs, each with its factor `1/(5! 12!)`, pair with `φ` like `e_f²/(5! 12!)` times `realC2Coeff` [G.37.R14],
+`δ` part included, for [G.37] `partonicDISValue`. -/
+theorem sum_pair_real (hneg : ε.re < 0) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    FR.pair (partonicDISValue th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) φ +
+      FR.pair (partonicDISValue th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) φ +
+      FR.pair (partonicDISValue th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) φ +
+      FR.pair (partonicDISValue th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) φ =
+    1 / ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) * ((th.charge f : ℂ) ^ 2 *
+      FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ) := by
+  have hv : ∀ {p : Fin 12 → Fin 12} {hp : ∀ h, p (p h) = h} {sx sy : Bool},
+      partonicDISValue th radialDimReg ct (.quark f) (realG f p hp sx sy) .F2 Q μ ε =
+        disOneLoop th radialDimReg ct (.quark f) (realG f p hp sx sy) .F2 Q μ ε := by
+    intro p hp sx sy
+    have hgp : (realG f p hp sx sy).g.gPower = 2 := by
+      simp [FGraph.gPower, Fin.sum_univ_succ, VertexKind.gPower]
+    simp [partonicDISValue, hgp]
+  rw [hv, hv, hv, hv]
+  exact sum_pair_oneLoop th ct f μ hQ h0 h1 hneg φ hφ
 
 end Four
 

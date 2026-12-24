@@ -321,6 +321,14 @@ theorem graph_cases {S : OrderTwoShape}
   rcases hS with rfl | rfl | rfl | rfl
   exacts [.inl e1, .inr (.inl e2), .inr (.inr (.inl e3)), .inr (.inr (.inr e4))]
 
+/-- **[P4.h13.x12c]** Membership along one of four equalities. -/
+theorem mem_labellings_of_eq {G A B C D : CutGraph nf} (h : G = A ∨ G = B ∨ G = C ∨ G = D)
+    (hm : Γ ∈ labellings G) :
+    Γ ∈ labellings A ∨ Γ ∈ labellings B ∨ Γ ∈ labellings C ∨ Γ ∈ labellings D := by
+  rcases h with rfl | rfl | rfl | rfl
+  exacts [.inl hm, .inr (.inl hm), .inr (.inr (.inl hm)), .inr (.inr (.inr hm))]
+
+set_option maxRecDepth 16384 in
 /-- **[P4.h13.x12b]** A graph with the skeleton of one of the four shapes and a quark line of flavour `f`. -/
 theorem mem_real_of_skel (hD : Γ.IsDIS) {f : Fin nf} {V' : Fin 5 → Fin Γ.g.nV} {F' : Fin 4 → Fin nf}
     {n' : Fin 4 → Fin 5} {a b : Bool} (H' : HasSkel Γ V' F' n' true ![true, true, false, a, b])
@@ -344,8 +352,7 @@ theorem mem_real_of_skel (hD : Γ.IsDIS) {f : Fin nf} {V' : Fin 5 → Fin Γ.g.n
     rw [hfl, hj, hs]; exact H'
   have hm := mem_labellings_of_hasSkel hwf hD.wf H₀ H''
   rw [hF2] at hm
-  rcases graph_cases hS f (F' 3) with e | e | e | e <;> rw [e] at hm
-  exacts [.inl hm, .inr (.inl hm), .inr (.inr (.inl hm)), .inr (.inr (.inr hm))]
+  exact mem_labellings_of_eq (graph_cases hS f (F' 3)) hm
 
 set_option maxHeartbeats 6400000 in
 set_option maxRecDepth 16384 in
@@ -677,23 +684,19 @@ set_option maxHeartbeats 3200000 in
 set_option maxRecDepth 8192 in
 /-- **[P4.h13.x1]** The two-cut order-two DIS graphs of a quark target: the sum of the pairings is `5! 12!` times the
 sum over the four representatives. -/
-theorem sum_twoCut (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (μ : ℝ) {ε : ℂ}
+theorem sum_twoCut_oneLoop (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (μ : ℝ) {ε : ℂ}
     (hQ : 0 < Q) (hε : ε.re < 0) (hNorm : ‖ε‖ < 1) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
-      FR.pair (partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ) =
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ) =
     ((Nat.factorial 5 : ℂ) * (Nat.factorial 12 : ℂ)) *
-      (FR.pair (partonicDISValue th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) φ +
-        FR.pair (partonicDISValue th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) φ +
-        FR.pair (partonicDISValue th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) φ +
-        FR.pair (partonicDISValue th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) φ) := by
+      (FR.pair (disOneLoop th radialDimReg ct (.quark f) (ladderG f) .F2 Q μ ε) φ +
+        FR.pair (disOneLoop th radialDimReg ct (.quark f) (outerLeftG f) .F2 Q μ ε) φ +
+        FR.pair (disOneLoop th radialDimReg ct (.quark f) (outerRightG f) .F2 Q μ ε) φ +
+        FR.pair (disOneLoop th radialDimReg ct (.quark f) (struckG f) .F2 Q μ ε) φ) := by
   classical
   have h0 : ε ≠ 0 := by rintro rfl; simp at hε
-  let g : CutGraph th.nf → ℂ := fun Γ => FR.pair (partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ
+  let g : CutGraph th.nf → ℂ := fun Γ => FR.pair (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ
   let s := (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2)
-  have hval : ∀ Γ : CutGraph th.nf, Γ.g.gPower = 2 →
-      partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε =
-        disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε := by
-    intro Γ h; simp [partonicDISValue, h]
   have hsub : ∀ Γ₀ : CutGraph th.nf, Γ₀.IsDIS → Γ₀.g.gPower = 2 → (cutReps (Γ := Γ₀)).length = 2 →
       labellings Γ₀ ⊆ s := by
     intro Γ₀ hD hg hc Γ hΓ
@@ -721,7 +724,6 @@ theorem sum_twoCut (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q
     refine Finset.sum_subset (Finset.union_subset s1 (Finset.union_subset s2 (Finset.union_subset s3 s4)))
       fun Γ hΓ hn => ?_
     obtain ⟨hΓ, hc⟩ := Finset.mem_filter.1 hΓ
-    have hg : Γ.g.gPower = 2 := ((Set.Finite.mem_toFinset _).mp hΓ).2
     have hz : disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε = 0 := by
       by_cases hl : partonicTreeLegs Γ (.quark f)
       · refine disOneLoop_eq_zero ct f hc (fun k R => ?_) Q μ ε
@@ -734,7 +736,7 @@ theorem sum_twoCut (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q
       · unfold disOneLoop
         rw [dite_eq_left hQ, ite_eq_right fun h => hl h.2]
     change FR.pair _ φ = 0
-    rw [hval Γ hg, hz]
+    rw [hz]
     change FR.pair (⟨0, 0, 0⟩ : CoeffFn) φ = 0
     simp [FR.pair]
   have hcl : ∀ Γ₀ : CutGraph th.nf, (labellings Γ₀).card = Nat.factorial 5 * Nat.factorial 12 →
@@ -747,34 +749,41 @@ theorem sum_twoCut (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q
   obtain ⟨c1, c2, c3, c4⟩ := card_labellings_real f
   have g1 := hcl (ladderG f) c1 fun σV σH => by
     change FR.pair _ φ = FR.pair _ φ
-    rw [hval _ hgp, hval _ ((CutGraph.gPower_relabel _ _ _).trans hgp)]
     exact pair_relabel_ladder th ct f σV σH μ hQ h0 hNorm hε φ hφ
   have g2 := hcl (outerLeftG f) c2 fun σV σH => by
     change FR.pair _ φ = FR.pair _ φ
-    rw [hval _ hgp, hval _ ((CutGraph.gPower_relabel _ _ _).trans hgp)]
     exact pair_relabel_outerLeft th ct f σV σH μ hQ h0 hNorm hε φ hφ
   have g3 := hcl (outerRightG f) c3 fun σV σH => by
     change FR.pair _ φ = FR.pair _ φ
-    rw [hval _ hgp, hval _ ((CutGraph.gPower_relabel _ _ _).trans hgp)]
     exact pair_relabel_outerRight th ct f σV σH μ hQ h0 hNorm hε φ hφ
   have g4 := hcl (struckG f) c4 fun σV σH => by
     change FR.pair _ φ = FR.pair _ φ
-    rw [hval _ hgp, hval _ ((CutGraph.gPower_relabel _ _ _).trans hgp)]
     exact pair_relabel_struck th ct f σV σH μ hQ h0 hNorm hε φ hφ
   change (∑ Γ ∈ s, g Γ) = _ * (g (ladderG f) + g (outerLeftG f) + g (outerRightG f) + g (struckG f))
   rw [hU, Finset.sum_union (Finset.disjoint_union_right.2 ⟨d12, Finset.disjoint_union_right.2 ⟨d13, d14⟩⟩),
     Finset.sum_union (Finset.disjoint_union_right.2 ⟨d23, d24⟩), Finset.sum_union d34, g1, g2, g3, g4]
   ring
 
-/-- **[P4.h13.x2] [G.37.R14.check]** (`PartonicEval.realEmission_agreement`, same statement up to unused hypotheses). -/
+/-- **[P4.h13.x2] [G.37.R14.check] for `disOneLoop`** [G.37.E33]. -/
+theorem realEmission_oneLoop (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (μ : ℝ)
+    {ε : ℂ} (hQ : 0 < Q) (hε : ε.re < 0) (hNorm : ‖ε‖ < 1) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
+    (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
+      FR.pair (disOneLoop th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ) =
+      (th.charge f : ℂ) ^ 2 * FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ := by
+  have h0 : ε ≠ 0 := by rintro rfl; simp at hε
+  rw [sum_twoCut_oneLoop th ct f μ hQ hε hNorm φ hφ, sum_pair_oneLoop th ct f μ hQ h0 hNorm hε φ hφ,
+    ← mul_assoc, mul_one_div_cancel (mul_ne_zero (by exact_mod_cast Nat.factorial_ne_zero 5)
+      (by exact_mod_cast Nat.factorial_ne_zero 12)), one_mul]
+
+/-- **[P4.h13.x2a] [G.37.R14.check]** (`PartonicEval.realEmission_agreement`, same statement up to unused hypotheses). -/
 theorem realEmission_agreement' (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf) {Q : ℝ} (μ : ℝ)
     {ε : ℂ} (hQ : 0 < Q) (hε : ε.re < 0) (hNorm : ‖ε‖ < 1) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
     (∑ Γ ∈ (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2),
       FR.pair (partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ) =
       (th.charge f : ℂ) ^ 2 * FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ := by
-  have h0 : ε ≠ 0 := by rintro rfl; simp at hε
-  rw [sum_twoCut th ct f μ hQ hε hNorm φ hφ, sum_pair_real th ct f μ hQ h0 hNorm hε φ hφ,
-    ← mul_assoc, mul_one_div_cancel (mul_ne_zero (by exact_mod_cast Nat.factorial_ne_zero 5)
-      (by exact_mod_cast Nat.factorial_ne_zero 12)), one_mul]
+  rw [← realEmission_oneLoop th ct f μ hQ hε hNorm φ hφ]
+  refine Finset.sum_congr rfl fun Γ hΓ => ?_
+  have hg : Γ.g.gPower = 2 := ((Set.Finite.mem_toFinset _).mp (Finset.mem_filter.1 hΓ).1).2
+  simp [partonicDISValue, hg]
 
 end DISFact.HardKernelReal
