@@ -24,7 +24,7 @@ theorem volume_shell_le (A : ℝ) {ε : ℝ} (hε : 0 ≤ ε) :
       intro _
       exact lt_of_lt_of_le hA (sq_nonneg _)
     rw [h0, measure_empty]
-    exact zero_le _
+    exact zero_le
   have big : volume (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) (Real.sqrt A)) =
       ENNReal.ofReal (Real.pi * A) := by
     rw [EuclideanSpace.volume_closedBall_fin_two, ← ENNReal.ofReal_pow (Real.sqrt_nonneg _), Real.sq_sqrt hA,
@@ -51,7 +51,7 @@ theorem volume_shell_le (A : ℝ) {ε : ℝ} (hε : 0 ≤ ε) :
       rw [Real.sq_sqrt hB] at h2
       exact absurd hv.1 (not_lt.mpr h2)
     refine (measure_mono sub').trans ?_
-    rw [measure_diff (Metric.closedBall_subset_closedBall (Real.sqrt_le_sqrt (by linarith)))
+    rw [measure_sdiff (Metric.closedBall_subset_closedBall (Real.sqrt_le_sqrt (by linarith)))
       measurableSet_closedBall.nullMeasurableSet (by rw [small]; exact ENNReal.ofReal_ne_top), big, small,
       ← ENNReal.ofReal_sub _ (mul_nonneg Real.pi_pos.le hB)]
     exact ENNReal.ofReal_le_ofReal (by linarith)
@@ -75,7 +75,8 @@ theorem lintegral_edge_le (A : ℝ) {c : ℝ} (hc : 0 ≤ c) (Λ : ℝ) :
   rcases eq_or_ne (‖δ‖ ^ 2) 0 with h | h
   · rw [h]
     simpa using mul_nonneg Real.pi_pos.le hc
-  · exact le_of_eq (by field_simp)
+  · have hn : ‖δ‖ ≠ 0 := fun e => h (by rw [e]; norm_num)
+    exact le_of_eq (by field_simp)
 
 /-- **[P5.V.d2]** The edge `E` lies between `P⁺` on the virtual and on the real cut iff `P_T` is in the shell of
 `lintegral_edge_le`, with `A = 2 P⁻ E` and `c = P⁻²/(l⁻ (P⁻ − l⁻))`. -/

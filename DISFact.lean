@@ -202,6 +202,8 @@ import DISFact.Assembly.WitnessStruckCoord
 import DISFact.Assembly.WitnessStruckCore
 import DISFact.Assembly.WitnessStruckCuts
 import DISFact.Assembly.WitnessStruckEdge
+import DISFact.Assembly.WitnessStruckEdgeInt
+import DISFact.Assembly.WitnessStruckEdgeLeg
 import DISFact.Assembly.WitnessStruckIntegrable
 import DISFact.Assembly.WitnessStruckKernel
 import DISFact.Assembly.WitnessStruckLine
