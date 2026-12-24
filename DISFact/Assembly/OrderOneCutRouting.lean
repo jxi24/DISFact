@@ -200,6 +200,7 @@ theorem assembleD_two_loops {Γ : CutGraph nf} (hL : Γ.g.loops = 2) (t : Term �
       simp only [cutMat, hsl, cutIdx_val_eq_zero c hc l, cutReps_get_of_oneCut c hc k]
       exact hs
     unfold cutSolve
+    simp only [cutTerm_of_subsingleton]
     rw [inv_mulVec_of_subsingleton _ _ (by rw [hmat]; exact hs0), hmat,
       cutReps_get_of_oneCut c hc]
     rw [cutTarget_two_loops hL t hij hqc hs hr ℓ (freePart t ℓ m) (fun _ => rfl) (fun _ => rfl),

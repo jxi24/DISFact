@@ -76,7 +76,7 @@ theorem tendsto_struck_real_basis (S : StruckGraph Γ f T p q x y a b c g l r) (
   refine ⟨?_, key.1, ?_⟩
   · have h := lineMomentum_assembleMinusD_plus t 0 0 ℓ 0 (hlen.trans hl2.symm) hdet0 ig (by rw [hhc]; simp)
     obtain ⟨g2, g3⟩ := lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ 0 g
-    rw [hig, cutTargetPlus] at h
+    rw [cutTerm_of_none t hhc, hig, cutTargetPlus] at h
     simp only [mul_zero, zero_div, sub_zero, LF.onShellMinus, ← g2, ← g3] at h
     exact h
   · have h := key.2

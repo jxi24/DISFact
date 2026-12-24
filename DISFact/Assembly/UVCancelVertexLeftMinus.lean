@@ -32,6 +32,12 @@ theorem cutTarget_freePart (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : �
     cutTarget t dir lsq (freePart t ℓ m) h = cutTarget t dir lsq (freePart t ℓ m') h := by
   simp only [cutTarget, lineMomentum, zlin, lcAdd, lcZsmul, freePart]
 
+/-- **[R.15a.3.p3.h5zz29]** The same with the photon momentum of another term `u` (for [GE.E14u], B126 (B)). -/
+theorem cutTarget_freePart_of (u t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
+    (m m' : FreeLoop t → ℝ) (h : Fin Γ.g.nH) :
+    cutTarget u dir lsq (freePart t ℓ m) h = cutTarget u dir lsq (freePart t ℓ m') h := by
+  simp only [cutTarget, lineMomentum, zlin, lcAdd, lcZsmul, freePart]
+
 /-- **[R.15a.3.p3.h5zz29] The solved minus components are affine in the free ones** [GE.E14j]:
 `cutSolve m = cutSolve 0 − A⁻¹ v(m)`, `v(m)ᵢ = Σⱼ cᵢⱼ (freePart m)ⱼ⁻` linear in `m`. -/
 theorem cutSolve_eq_sub (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ) (ℓ : LoopMomenta Γ)
@@ -44,7 +50,7 @@ theorem cutSolve_eq_sub (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : ℝ)
   rw [← Matrix.mulVec_sub]
   congr 1
   funext i
-  rw [cutTarget_freePart t dir lsq ℓ m 0]
+  rw [cutTarget_freePart_of (cutTerm t i) t dir lsq ℓ m 0]
   simp only [Pi.sub_apply, lineMomentum, zlin, lcAdd, lcZsmul, h0, mul_zero,
     Finset.sum_const_zero]
   ring

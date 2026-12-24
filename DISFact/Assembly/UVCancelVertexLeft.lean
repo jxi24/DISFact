@@ -202,10 +202,20 @@ theorem cutLine_data_congr (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.ro
   refine ⟨hP, fun k => by simp only [GE.plusCoeff, hP], hLT, fun dir lsq L => ?_⟩
   simp only [GE.cutTarget, hLT, hk, hr]
 
+/-- **[R.15a.3.p3.h5m1b]** The photon momentum read by a cut line [GE.E14u] agrees for two terms with the same
+kinematics, hard cut line and `leadingPower` (B126 (B)). -/
+theorem cutTerm_kin_congr (hk : t₂.kin = t₁.kin) (hlp : t₂.leadingPower = t₁.leadingPower)
+    (hO : GE.hardCutOf t₂ = GE.hardCutOf t₁) (i : Fin (GE.cutReps (Γ := Γ)).length) :
+    (GE.cutTerm t₂ i).kin = (GE.cutTerm t₁ i).kin := by
+  have hF : t₂.factorTerm.kin = t₁.factorTerm.kin := by simp only [GE.Term.factorTerm, hk, hlp]
+  simp only [GE.cutTerm, hO, hk, hF]
+
 /-- **[R.15a.3.p3.h5m2] Solve loops, hard cut line and cut Jacobian** ([GE.E14g], [GE.E14n],
-[GE.E14a]) agree under the hypotheses of [R.15a.3.p3.h5m1] and equal `hardPlus`. -/
+[GE.E14a]) agree under the hypotheses of [R.15a.3.p3.h5m1] and equal `hardPlus`. Old → new (B126 (B), project lead
+2026-12-23): hypothesis `hlp` added, since [GE.E14a] reads the factor photon on the cut lines off the hard one [GE.E14u]. -/
 theorem cutFrame_congr (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
-    (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h) :
+    (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h)
+    (hlp : t₂.leadingPower = t₁.leadingPower) :
     GE.solveLoops t₂ = GE.solveLoops t₁ ∧ GE.cutMat t₂ = GE.cutMat t₁ ∧
       GE.hardCut t₂ = GE.hardCut t₁ ∧ GE.cutJac t₂ = GE.cutJac t₁ := by
   have hC : GE.coordLoop t₂ = GE.coordLoop t₁ := by
@@ -227,23 +237,24 @@ theorem cutFrame_congr (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
     simp only [GE.hardCut, fun i => (cutLine_data_congr hk hr hl i).2.1 k, hr]
   refine ⟨hS, hM, hH, ?_⟩
   funext L
-  simp only [GE.cutJac, GE.hardCutOf, hH, hp, hM, hr, hk]
-  rfl
+  have hO : GE.hardCutOf t₂ = GE.hardCutOf t₁ := by simp only [GE.hardCutOf, hH, hp]
+  simp only [GE.cutJac, hO, hM, hr, cutTerm_kin_congr hk hlp hO]
 
 /-- **[R.15a.3.p3.h5m4]** The cut data in `(ℓ⁻, ℓ_T)` ([GE.E15m2], [GE.E15m5]) agree under the
-hypotheses of [R.15a.3.p3.h5m2] (B99 (A), 4-d side). -/
+hypotheses of [R.15a.3.p3.h5m2] (B99 (A), 4-d side; `hlp` added for B126 (B)). -/
 theorem cutFrameMinus_congr (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.route)
-    (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h) :
+    (hp : t₂.hardPlus = t₁.hardPlus) (hl : ∀ h ∈ GE.cutReps (Γ := Γ), t₂.lsub h = t₁.lsub h)
+    (hlp : t₂.leadingPower = t₁.leadingPower) :
     (∀ (i : Fin (GE.cutReps (Γ := Γ)).length) dir lsq L,
       GE.cutTargetPlus t₂ dir lsq L ((GE.cutReps (Γ := Γ)).get i) =
         GE.cutTargetPlus t₁ dir lsq L ((GE.cutReps (Γ := Γ)).get i)) ∧
       GE.hardCutOf t₂ = GE.hardCutOf t₁ ∧ GE.cutJacMinus t₂ = GE.cutJacMinus t₁ := by
-  obtain ⟨-, hM, hH, -⟩ := cutFrame_congr hk hr hp hl
+  obtain ⟨-, hM, hH, -⟩ := cutFrame_congr hk hr hp hl hlp
   have hO : GE.hardCutOf t₂ = GE.hardCutOf t₁ := by simp only [GE.hardCutOf, hH, hp]
   refine ⟨fun i dir lsq L => ?_, hO, ?_⟩
   · simp only [GE.cutTargetPlus, fun d => (cutLine_data_congr hk hr hl i).2.2.1 d, hr, hk]
   · funext L
-    simp only [GE.cutJacMinus, hO, hM, hr, hk]
+    simp only [GE.cutJacMinus, hO, hM, hr, cutTerm_kin_congr hk hlp hO]
     rfl
 
 /-- **[R.15a.3.p3.h5m3] Transport of [LF.27a] along equal free-loop predicates:** the virtual-loop
@@ -277,8 +288,13 @@ theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.r
             GE.preIntegrandD t₂ ⟨Pi.single u 1,
               (GE.hardMapMinus t₁ (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m).1, lsq,
               true⟩ η (4 - 2 * ε) := by
-  obtain ⟨hS, hMat, hH, -⟩ := cutFrame_congr hk hr hp hl
-  obtain ⟨hT, hO, hJ⟩ := cutFrameMinus_congr hk hr hp hl
+  obtain ⟨hS, hMat, hH, -⟩ := cutFrame_congr hk hr hp hl hlp
+  obtain ⟨-, hO, hJ⟩ := cutFrameMinus_congr hk hr hp hl hlp
+  have hU := cutTerm_kin_congr hk hlp hO
+  have hT : ∀ (i : Fin (GE.cutReps (Γ := Γ)).length) dir lsq L,
+      GE.cutTargetPlus (GE.cutTerm t₂ i) dir lsq L ((GE.cutReps (Γ := Γ)).get i) =
+        GE.cutTargetPlus (GE.cutTerm t₁ i) dir lsq L ((GE.cutReps (Γ := Γ)).get i) := fun i =>
+    (cutFrameMinus_congr (t₁ := GE.cutTerm t₁ i) (t₂ := GE.cutTerm t₂ i) (hU i) hr hp hl hlp).1 i
   have hD := cutLine_data_congr hk hr hl
   have hHC : GE.hardCutOf t₂ = GE.hardCutOf t₁ := by unfold GE.hardCutOf; rw [hH, hp]
   have hFL : ∀ j, GE.cutLoop t₂ j = GE.cutLoop t₁ j := fun j => by simp only [GE.cutLoop, hS]
@@ -288,7 +304,7 @@ theorem uvBarPoint_eq_frame (hk : t₂.kin = t₁.kin) (hr : t₂.route = t₁.r
   have hCS : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.cutSolvePlus t₂ dir lsq ℓ m =
       GE.cutSolvePlus t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m
-    simp only [GE.cutSolvePlus, hFP, hMat, hT, hO, hr, hk]
+    simp only [GE.cutSolvePlus, hFP, hMat, hT, hO, hr, hU]
   have hA : ∀ dir lsq (ℓ : LoopMomenta Γ) (m : GE.FreeLoop t₂ → ℝ), GE.assembleMinusD t₂ dir lsq ℓ m =
       GE.assembleMinusD t₁ dir lsq ℓ (fun j => m ⟨j.1, (hFL j.1).trans j.2⟩) := by
     intro dir lsq ℓ m; funext j; simp only [GE.assembleMinusD, hFL, hS, hCS]

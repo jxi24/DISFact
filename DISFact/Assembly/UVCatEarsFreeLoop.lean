@@ -101,7 +101,7 @@ theorem termEvalDAt_base_of_oneCut_free (k : Kin nf) (R : MomentumRouting Γ) (c
     rfl
   have hJ : cutJac (Term.base k R) ℓ = LF.cutFactor (lineMomentum R k.q c (fullOf ℓ 0)).plus := by
     have hh : hardCutOf (Term.base k R) = none := rfl
-    rw [cutJac, hh, Matrix.det_unique, hmat, Fintype.prod_subsingleton _ default]
+    rw [cutJac, hh, Matrix.det_unique, hmat, Fintype.prod_subsingleton _ default, cutTerm_of_subsingleton]
     simp only [reduceCtorEq, ite_false, cutReps_get_of_oneCut c hc]
     rcases ha with h | h <;> simp [h, Term.base]
   rw [termEvalDAt_of_virtFree _ _ _ _ _ _ _ hv, hJ]
@@ -154,7 +154,7 @@ theorem assembleD_freeLoopEquivNe (t : Term Γ) (c : Fin Γ.g.nH) (j0 : Fin Γ.g
   by_cases hj : j = j0
   · subst hj
     have hcl : cutLoop t j = true := by simp [cutLoop, hs]
-    simp only [assembleD, hcl, cutSolve, dite_true, dif_pos hi, ite_true]
+    simp only [assembleD, hcl, cutSolve, cutTerm_of_subsingleton, dite_true, dif_pos hi, ite_true]
     rw [inv_mulVec_of_subsingleton _ _ (by rw [hmat]; exact_mod_cast hne), hmat,
       cutReps_get_of_oneCut c hc, hfp]
     simp [cutTarget]

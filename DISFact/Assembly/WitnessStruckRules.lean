@@ -202,9 +202,9 @@ theorem lineMomentum_assembleMinusD_plus (t : Term Γ) (dir : Fin Γ.g.loops →
     (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ)
     (hlen : (solveLoops t).length = (cutReps (Γ := Γ)).length) (hdet : (cutMat t).det ≠ 0)
     (i : Fin (cutReps (Γ := Γ)).length) (hi : hardCutOf t ≠ some i) :
-    (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i)
+    (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i)
         (assembleMinusD t dir lsq ℓ m)).plus =
-      cutTargetPlus t dir lsq (freePartMinus t ℓ m) ((cutReps (Γ := Γ)).get i) := by
+      cutTargetPlus (cutTerm t i) dir lsq (freePartMinus t ℓ m) ((cutReps (Γ := Γ)).get i) := by
   classical
   set X := cutSolvePlus t dir lsq ℓ m with hX
   let sl : Fin (cutReps (Γ := Γ)).length → Fin Γ.g.loops := fun i' =>
@@ -235,8 +235,8 @@ theorem lineMomentum_assembleMinusD_plus (t : Term Γ) (dir : Fin Γ.g.loops →
       rw [List.getElem?_eq_getElem (by rw [hlen]; exact i'.2)]
       simp [sl]
     simp only [cutMat, this]
-  have hsolve : (cutMat t).mulVec X i = cutTargetPlus t dir lsq (freePartMinus t ℓ m)
-      ((cutReps (Γ := Γ)).get i) - (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i)
+  have hsolve : (cutMat t).mulVec X i = cutTargetPlus (cutTerm t i) dir lsq (freePartMinus t ℓ m)
+      ((cutReps (Γ := Γ)).get i) - (lineMomentum t.route (cutTerm t i).kin.q ((cutReps (Γ := Γ)).get i)
         (freePartMinus t ℓ m)).plus := by
     rw [hX, cutSolvePlus]
     rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hdet),
@@ -259,12 +259,13 @@ is not `0`. -/
 theorem dot_cutLine_eq_zero (t : Term Γ) (dir : Fin Γ.g.loops → ℤ)
     (ℓ : LoopMomenta Γ) (m : FreeLoop t → ℝ)
     (hlen : (solveLoops t).length = (cutReps (Γ := Γ)).length) (hdet : (cutMat t).det ≠ 0)
-    (i : Fin (cutReps (Γ := Γ)).length) (hi : hardCutOf t ≠ some i)
+    (i : Fin (cutReps (Γ := Γ)).length) (hi : hardCutOf t ≠ some i) (hu : cutTerm t i = t)
     (hm : (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (freePartMinus t ℓ m)).minus ≠ 0) :
     LC.dot (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (assembleMinusD t dir 0 ℓ m))
       (lineMomentum t.route t.kin.q ((cutReps (Γ := Γ)).get i) (assembleMinusD t dir 0 ℓ m)) = 0 := by
   obtain ⟨h1, h2⟩ := lineMomentum_assembleMinusD_minus_perp t dir 0 ℓ m ((cutReps (Γ := Γ)).get i)
   have h3 := lineMomentum_assembleMinusD_plus t dir 0 ℓ m hlen hdet i hi
+  rw [hu] at h3
   simp only [LC.dot, h1, h2, h3, cutTargetPlus, mul_zero, zero_div, sub_zero, LF.onShellMinus,
     real_inner_self_eq_norm_sq]
   field_simp
