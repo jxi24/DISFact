@@ -16,7 +16,7 @@ variable {nf : ℕ} {Γ : CutGraph nf} {σV : Equiv.Perm (Fin Γ.g.nV)} {σH : E
 
 /-- **[R.15a.3.p2.v59u]** The colour factor [GE.E25] transports if every vertex carries each species
 at most once and the line colour factors are symmetric (general form of [R.15a.3.p2i.h33]). -/
-theorem colorFactorD_unrelabel_of_slots
+theorem colorFactorD_unrelabel_slots
     (hsl : ∀ v, isPdfOp (Γ := Γ) v = false ∧ Γ.g.kind v ≠ .eikonalG ∧
       ∀ f, ((hList Γ v).filter fun h => Γ.g.field h = f).length ≤ 1)
     (hfix : ∀ h, Γ.g.pair h ≠ h)
@@ -161,7 +161,7 @@ theorem preIntegrandD_unrelabel_oneGluon (t : Term (Γ.relabel σV σH)) {vT : F
   obtain rfl : σH hk' = hk'' := Option.some.inj e2
   rw [sum_assign_unrelabel]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [colorFactorD_unrelabel_of_slots hG.slots hG.line.fix hG.colour t.unrelabel.factorTerm
+  rw [colorFactorD_unrelabel_slots hG.slots hG.line.fix hG.colour t.unrelabel.factorTerm
       t.factorTerm rfl σ,
     targetFactor_unrelabel_term t σ H.loops hb hvs hp ha' hc']
   refine congrArg₂ (· * ·) rfl ?_

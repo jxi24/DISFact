@@ -77,7 +77,7 @@ theorem preIntegrandPPT_unrelabel_oneGluon (t : Term (Γ.relabel σV σH)) {vT :
   dsimp only [Option.map]
   rw [hG.loops, sum_assign_unrelabel]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [colorFactorD_unrelabel_of_slots hG.slots hG.line.fix hG.colour t.unrelabel.factorTerm
+  rw [colorFactorD_unrelabel_slots hG.slots hG.line.fix hG.colour t.unrelabel.factorTerm
       t.factorTerm rfl σ,
     targetFactor_unrelabel_term t σ H.loops hb hvs hp ha' hc']
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_)
@@ -338,7 +338,7 @@ theorem preIntegrandPPN_unrelabel_oneGluon (t : Term (Γ.relabel σV σH)) {vT :
   dsimp only [Option.map]
   rw [hG.loops, sum_assign_unrelabel]
   refine congrArg₂ (· * ·) rfl (Finset.sum_congr rfl fun σ _ => ?_)
-  rw [colorFactorD_unrelabel_of_slots hG.slots hG.line.fix hG.colour t.unrelabel.factorTerm
+  rw [colorFactorD_unrelabel_slots hG.slots hG.line.fix hG.colour t.unrelabel.factorTerm
       t.factorTerm rfl σ,
     targetFactor_unrelabel_term t σ H.loops hb hvs hp ha' hc']
   refine congrArg₂ (· * ·) rfl ?_

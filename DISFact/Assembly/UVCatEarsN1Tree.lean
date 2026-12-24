@@ -79,7 +79,7 @@ theorem closedFermionLoops_relabel_eq_zero {Γ : CutGraph nf} (σV : Equiv.Perm 
   exact ha a (σH.injective he ▸ hb)
 
 /-- **[R.15a.3.E.h2n13c]** The colour factor on a labelling, at the transported assignment. -/
-theorem colorFactorD_unrelabel_base {Γ : CutGraph nf} (σV : Equiv.Perm (Fin Γ.g.nV))
+theorem colorFactorD_unrelabel_of_slots {Γ : CutGraph nf} (σV : Equiv.Perm (Fin Γ.g.nV))
     (σH : Equiv.Perm (Fin Γ.g.nH)) (k : Kin nf) (R : MomentumRouting (Γ.relabel σV σH))
     (hu : ∀ v, Γ.g.kind v ≠ .target → ∀ f', ((hList Γ v).filter fun h => Γ.g.field h = f').length ≤ 1)
     (hop : ∀ v, isPdfOp (Γ := Γ) v = false) (heik : ∀ v, Γ.g.kind v ≠ .eikonalG) (hfix : ∀ h, Γ.g.pair h ≠ h)
@@ -326,7 +326,7 @@ theorem n1L_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexLef
         (DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ 0 11).1 (entryAt σ 0 11).2 *
           DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ 2 6).1 (entryAt σ 2 6).2)) _ ?_]
     · refine Finset.sum_congr rfl fun σ _ => ?_
-      rw [colorFactorD_unrelabel_base σV σH k R huq hop heik hfix hsym σ,
+      rw [colorFactorD_unrelabel_of_slots σV σH k R huq hop heik hfix hsym σ,
         targetFactor_unrelabel_of_keys k R σ L 0 (by rw [hh]; simp) hkey,
         entryAt_unrelabel σV σH σ, entryAt_unrelabel σV σH σ]
     · intro τ a4 a5 a8 a10 a12 a13
@@ -484,7 +484,7 @@ theorem n1R_born_eq_tree (f g : Fin nf) (σV : Equiv.Perm (Fin (catEarsVertexRig
         (DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ 2 11).1 (entryAt σ 2 11).2 *
           DiracModel4.γ (chainPhotonVec k ρ) (entryAt σ 0 4).1 (entryAt σ 0 4).2)) _ ?_]
     · refine Finset.sum_congr rfl fun σ _ => ?_
-      rw [colorFactorD_unrelabel_base σV σH k R huq hop heik hfix hsym σ,
+      rw [colorFactorD_unrelabel_of_slots σV σH k R huq hop heik hfix hsym σ,
         targetFactor_unrelabel_of_keys k R σ L 0 (by rw [hh]; simp) hkey,
         entryAt_unrelabel σV σH σ, entryAt_unrelabel σV σH σ]
     · intro τ a4 a5 a8 a10 a12 a13

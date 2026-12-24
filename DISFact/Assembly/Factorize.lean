@@ -1,4 +1,5 @@
 import DISFact.Assembly.FactorizeRemainder
+import DISFact.Assembly.UVVertexRightInput
 import DISFact.Assembly.UVVertexTreeValue
 
 /-!
@@ -17,7 +18,7 @@ open Filter Set Topology MeasureTheory Asymptotics
 
 variable {th : QCDTheory} {D : DimReg}
 
-/-- **[R.15a.3.p2] (TODO) Each vertex `uvSub` cancels its `ctCurrent` graph in the limit**
+/-- **[R.15a.3.p2] Each vertex `uvSub` cancels its `ctCurrent` graph in the limit**
 (B95 (A) and Q-TLEG, project lead 2026-12-22): for the hypotheses of [R.15a] and all large
 `Q`, the UV values [R.15a.d1] of the `Keep` graphs [R.15a.3.keep] with `gPower = k` outside the
 struck-line class [R.15a.3.struck] sum to a function that tends to a power-suppressed limit `L Q`,
@@ -32,7 +33,7 @@ DIS graphs ([R.15a.3.c18]), so the old statement is false (`2δ₁ (Born − T�
 Old → new (project lead, 2026-12-23; B62, B100 case 3): limit `0` → power-suppressed `L Q`, and new
 hypothesis `ξ = 1` (`th.gaugeParam = 1`), as in [R.15a.3.E]. The poles cancel, but the `ε`-slope of the
 photon projector [GE.E23b] in the `ctCurrent` graphs leaves a finite rest of relative size `O(m²/Q²)`
-that the subtraction side does not have; for `ξ ≠ 1` a pole is left too. Both are paper arguments. A
+that the subtraction side does not have; for `ξ ≠ 1` a pole is left too (paper argument). A
 treatment of the power-suppressed terms themselves is a later extension (project lead). -/
 theorem tendsto_sum_vertexClass_remainderUVValueD (hξ : th.gaugeParam = 1)
     (ren : MSbarScheme th radialDimReg)
@@ -53,8 +54,11 @@ theorem tendsto_sum_vertexClass_remainderUVValueD (hξ : th.gaugeParam = 1)
       (Finset.mem_filter.mp (Finset.mem_filter.mp hΓ).1).1 i x Q μr]
     rfl
   obtain rfl : k = 2 := le_antisymm hk hk2
-  -- `k = 2`: vertex `uvSub` against `ctCurrent`, `NOTES/design-target-legs.md` §3
-  sorry
+  -- `k = 2`: vertex `uvSub` against `ctCurrent` ([R.15a.3.p2.v138]) from the four vertex inputs ([R.15a.3.p2.v269b])
+  refine CtGraphs.tendsto_sum_vertexClass_of_vertexSide hξ ren hren T hT hfin hLR hPC i x hμr
+    (CtGraphs.vertexSide_of_input ren T i x hμr ?_)
+  filter_upwards [eventually_ne_atTop 0] with Q hQ f
+  exact CtGraphs.vertexInput_all hξ ren.ct T f i x.2.1 x.2.2 hQ μr
 
 /-- **[R.15a.3.p3] (TODO) The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the
 limit** (B95 (A) and Q-TLEG, project lead 2026-12-22): for the hypotheses of [R.15a] and
