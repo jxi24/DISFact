@@ -79,27 +79,28 @@ theorem assembleD_eq_shift (t : Term Γ) (dir : Fin Γ.g.loops → ℤ) (lsq : �
 
 end GE
 
-/-- **[R.15a.3.p3.h5zz30] Terms on `vertexLeft` have a target loop** [RG.11.d13], for any routing:
+/-- **[R.15a.3.p3.h5zz30] Terms on `vertexLeftQ a f` have a target loop** (both flavours) [RG.11.d13], for any routing:
 if no loop ran through the target line `0`–`3`, every half-edge's loop coefficients would be a fixed
 multiple (`0`, `±1`) of the gluon's, so the two loops could not both have coordinate half-edges
 [GE.8a]. Hence the approximated terms of [R.15a.3.p3.h5k] (`hardPlus = targetLoop b`,
 [RG.11.1]) have `hardPlus = some k`, and [GE.E14m] uses the hard-cut branch, not `(assembleD, 1)`. -/
-theorem vertexLeft_targetLoop_isSome {th : QCDTheory} (f : Fin th.nf)
-    (t : GE.Term (CtGraphs.vertexLeft f)) : (targetLoop t).isSome = true := by
-  have hcr : GE.cutReps (Γ := CtGraphs.vertexLeft f) = [7] := by
-    simp (config := {decide := true}) [GE.cutReps, GE.Canon.isCut, List.finRange_succ]
+theorem vertexLeftQ_targetLoop_isSome {th : QCDTheory} (a : Bool) (f : Fin th.nf)
+    (t : GE.Term (CtGraphs.vertexLeftQ a f)) : (targetLoop t).isSome = true := by
+  have hcr : GE.cutReps (Γ := CtGraphs.vertexLeftQ a f) = [7] := by
+    cases a <;>
+      simp (config := {decide := true}) [GE.cutReps, GE.Canon.isCut, List.finRange_succ, FieldKind.dual]
   by_contra hn
   rw [Option.not_isSome_iff_eq_none, targetLoop, hcr] at hn
   simp only [List.length_singleton, ↓reduceIte] at hn
   have h0 : ∀ j, t.route.loopCoeff 7 j = 0 := by
     intro j
     by_contra hj
-    have hfe : (CtGraphs.vertexLeft f).g.field (t.route.coord j) ≠ .eikonal := by
+    have hfe : (CtGraphs.vertexLeftQ a f).g.field (t.route.coord j) ≠ .eikonal := by
       generalize t.route.coord j = x
-      fin_cases x <;> (intro h; cases h)
-    have heik : GE.eikCoord t.route j = false := by simp [GE.eikCoord, hfe]
-    unfold GE.solveLoops at hn
-    rw [hcr] at hn
+      cases a <;> fin_cases x <;> simp [FieldKind.dual]
+    have heik : GE.eikCoord t.route j = false := by
+      simp only [GE.eikCoord, beq_eq_false_iff_ne.mpr hfe, Bool.and_false]
+    rw [GE.solveLoops_of_oneCut t hcr] at hn
     cases hco : GE.coordLoop t 7 with
     | some j' => simp [GE.solveStep, hco] at hn
     | none =>
@@ -127,7 +128,7 @@ theorem vertexLeft_targetLoop_isSome {th : QCDTheory} (f : Fin th.nf)
     have p7 := congrFun (R.pair_loop 7) j
     simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e0 e1 e2 e3 p0 p1 p2 p4 p5 p7
     fin_cases h <;> simp <;> omega
-  have hj : (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeft f).g.loops) ≠
+  have hj : (⟨1, by simp [FGraph.loops]⟩ : Fin (CtGraphs.vertexLeftQ a f).g.loops) ≠
       ⟨0, by simp [FGraph.loops]⟩ := fun h => by simpa using congrArg Fin.val h
   have a0 := congrFun (R.coord_loop ⟨0, by simp [FGraph.loops]⟩) ⟨0, by simp [FGraph.loops]⟩
   have a1 := congrFun (R.coord_loop ⟨0, by simp [FGraph.loops]⟩) ⟨1, by simp [FGraph.loops]⟩
@@ -138,5 +139,11 @@ theorem vertexLeft_targetLoop_isSome {th : QCDTheory} (f : Fin th.nf)
   generalize R.coord ⟨0, by simp [FGraph.loops]⟩ = x at a0 a1
   generalize R.coord ⟨1, by simp [FGraph.loops]⟩ = y at b1
   fin_cases x <;> fin_cases y <;> simp at a0 a1 b1 <;> omega
+
+/-- **[R.15a.3.p3.h5zz30]** [R.15a.3.p3.h5zz30] at `a = false` (wrapper until the consumers use
+`vertexLeftQ`). -/
+theorem vertexLeft_targetLoop_isSome {th : QCDTheory} (f : Fin th.nf)
+    (t : GE.Term (CtGraphs.vertexLeft f)) : (targetLoop t).isSome = true :=
+  vertexLeftQ_targetLoop_isSome false f t
 
 end DISFact

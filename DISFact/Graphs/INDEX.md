@@ -1324,6 +1324,7 @@ GE.15.pf4a | DISFact.GE.pairPos_quark_of_antiquark | PairFlow.lean:116 | Antiqua
 GE.15.pf5 | DISFact.GE.sum_pairSpinFactor_update | PairFlow.lean:135 | The hard contraction of [GE.E26d] is a trace along the quark flow
 GE.15.pf7 | DISFact.GE.sum_pairSpinFactor_pairFlow_of_antiquark | PairFlow.lean:154 | Antiquark targets
 GE.15.pf6 | DISFact.GE.preIntegrandPPT_of_not_antiquark | PairFlow.lean:171 | Quark targets
+GE.15.pf8 | DISFact.GE.preIntegrandPPT_of_antiquark | PairFlowAnti.lean:21 | Antiquark targets
 GE.15.pf8.h1 | DISFact.GE.ctQuarkLeftBar | PairFlowExamples.lean:26 | The `ctQuark` handbag with the quark flow reversed (the antiquark-target vers...
 GE.15.pf8.h2 | DISFact.GE.ctQuarkLeftBar_quarkAttach | PairFlowExamples.lean:40 | The quark attachments [RG.11.d9] of `A = {0, 3}` in `ctQuarkLeftBar`
 GE.15.pf8.h3 | DISFact.GE.ctQuarkLeftBar_approxTerm | PairFlowExamples.lean:50 | The region term of `A = {0, 3}` in `ctQuarkLeftBar` is the single term with t...

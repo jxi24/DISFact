@@ -23,87 +23,167 @@ open CtGraphs
 
 /-- **[R.15a.3.p3.h5zz38] (iii) The free loops of `vertexLeft`:** with the canonical coordinates,
 loop `j` is not fixed by the cut iff it is loop `1` (the gluon). -/
-theorem vertexLeft_cutLoop_eq_false_iff (f : Fin nf) (t : Term (vertexLeft f))
+theorem vertexLeftQ_cutLoop_eq_false_iff (a : Bool) (f : Fin nf) (t : Term (vertexLeftQ a f))
     (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
-    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) (j : Fin (vertexLeft f).g.loops) :
+    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) (j : Fin (vertexLeftQ a f).g.loops) :
     cutLoop t j = false ↔ j = ⟨1, by simp [FGraph.loops]⟩ := by
   obtain ⟨j, hj⟩ := j
   have h2 : j < 2 := by simpa [FGraph.loops] using hj
   unfold cutLoop
-  rw [vertexLeft_solveLoops f t hc0 hc1]
+  rw [vertexLeftQ_solveLoops a f t hc0 hc1]
   interval_cases j <;> simp [Fin.ext_iff]
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_cutLoop_eq_false_iff` at `a = false`. -/
+theorem vertexLeft_cutLoop_eq_false_iff (f : Fin nf) (t : Term (vertexLeft f))
+    (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) (j : Fin (vertexLeft f).g.loops) :
+    cutLoop t j = false ↔ j = ⟨1, by simp [FGraph.loops]⟩ :=
+  vertexLeftQ_cutLoop_eq_false_iff false f t hc0 hc1 j
 
 /-- **[R.15a.3.p3.h5zz38] (iii) `FreeLoop t` is a singleton** on `vertexLeft` with the canonical
 coordinates: its element is loop `1`. -/
 @[instance_reducible]
-def vertexLeft_freeUnique (f : Fin nf) (t : Term (vertexLeft f))
+def vertexLeftQ_freeUnique (a : Bool) (f : Fin nf) (t : Term (vertexLeftQ a f))
     (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
     (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) : Unique (FreeLoop t) where
-  default := ⟨⟨1, by simp [FGraph.loops]⟩, (vertexLeft_cutLoop_eq_false_iff f t hc0 hc1 _).2 rfl⟩
-  uniq := fun j => Subtype.ext ((vertexLeft_cutLoop_eq_false_iff f t hc0 hc1 j.1).1 j.2)
+  default := ⟨⟨1, by simp [FGraph.loops]⟩, (vertexLeftQ_cutLoop_eq_false_iff a f t hc0 hc1 _).2 rfl⟩
+  uniq := fun j => Subtype.ext ((vertexLeftQ_cutLoop_eq_false_iff a f t hc0 hc1 j.1).1 j.2)
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_freeUnique` at `a = false`. -/
+def vertexLeft_freeUnique (f : Fin nf) (t : Term (vertexLeft f))
+    (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) : Unique (FreeLoop t) :=
+  vertexLeftQ_freeUnique false f t hc0 hc1
 
 /-- **[R.15a.3.p3.h5zz38]** The free loop of [R.15a.3.p3.h5zz38] `vertexLeft_freeUnique` is loop
 `1`. -/
+theorem vertexLeftQ_freeUnique_default (a : Bool) (f : Fin nf) (t : Term (vertexLeftQ a f))
+    (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) :
+    ((vertexLeftQ_freeUnique a f t hc0 hc1).default : FreeLoop t).1 =
+      ⟨1, by simp [FGraph.loops]⟩ := rfl
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_freeUnique_default` at `a = false`. -/
 theorem vertexLeft_freeUnique_default (f : Fin nf) (t : Term (vertexLeft f))
     (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
     (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) :
     ((vertexLeft_freeUnique f t hc0 hc1).default : FreeLoop t).1 =
-      ⟨1, by simp [FGraph.loops]⟩ := rfl
+      ⟨1, by simp [FGraph.loops]⟩ :=
+  vertexLeftQ_freeUnique_default false f t hc0 hc1
 
 /-- **[R.15a.3.p3.h5zz38]** Only the half-edges `0`, `1` of `vertexLeft` sit at the target. -/
-theorem vertexLeft_target_halfEdge (f : Fin nf) (h : Fin 12)
-    (hh : (vertexLeft f).g.kind ((vertexLeft f).g.vtx h) = .target) : h = 0 ∨ h = 1 := by
+theorem vertexLeftQ_target_halfEdge (a : Bool) (f : Fin nf) (h : Fin 12)
+    (hh : (vertexLeftQ a f).g.kind ((vertexLeftQ a f).g.vtx h) = .target) : h = 0 ∨ h = 1 := by
   fin_cases h <;> simp at hh ⊢
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_target_halfEdge` at `a = false`. -/
+theorem vertexLeft_target_halfEdge (f : Fin nf) (h : Fin 12)
+    (hh : (vertexLeft f).g.kind ((vertexLeft f).g.vtx h) = .target) : h = 0 ∨ h = 1 :=
+  vertexLeftQ_target_halfEdge false f h hh
 
 /-- **[R.15a.3.p3.h5zz38]** Loop `1` (the gluon) of `vertexLeft` is no target-leg loop [GE.E8a]
 when loop `0` has its coordinate on half-edge `1` (h5zz34). -/
-theorem vertexLeft_tgtLoop_one {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeft f))
+theorem vertexLeftQ_tgtLoop_one (a : Bool) {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeftQ a f))
     (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1) :
     tgtLoop t ⟨1, by simp [FGraph.loops]⟩ = false := by
   unfold tgtLoop
   rw [List.any_eq_false]
   intro h _
-  by_cases hk : (vertexLeft f).g.kind ((vertexLeft f).g.vtx h) = .target
-  · rcases vertexLeft_target_halfEdge f h hk with rfl | rfl
-    · simp [vertexLeft_loopCoeff_one_eq_zero f t.route hc0 0 (by decide)]
-    · simp [vertexLeft_loopCoeff_one_eq_zero f t.route hc0 1 (by decide)]
+  by_cases hk : (vertexLeftQ a f).g.kind ((vertexLeftQ a f).g.vtx h) = .target
+  · rcases vertexLeftQ_target_halfEdge a f h hk with rfl | rfl
+    · simp [vertexLeftQ_loopCoeff_one_eq_zero a f t.route hc0 0 (by decide)]
+    · simp [vertexLeftQ_loopCoeff_one_eq_zero a f t.route hc0 1 (by decide)]
   · simp [hk]
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_tgtLoop_one` at `a = false`. -/
+theorem vertexLeft_tgtLoop_one {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeft f))
+    (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1) :
+    tgtLoop t ⟨1, by simp [FGraph.loops]⟩ = false :=
+  vertexLeftQ_tgtLoop_one false f t hc0
 
 /-- **[R.15a.3.p3.h5zz38] (iii) The free loop of `vertexLeft` is virtual** ([GE.E14n]
 `virtFree`): it is no target-leg loop and its coordinate line `4` is a gluon, not a cut eikonal
 line [GE.E8c]. -/
-theorem vertexLeft_virtFree {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeft f))
+theorem vertexLeftQ_virtFree (a : Bool) {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeftQ a f))
     (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
     (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) :
     virtFree t = fun _ => true := by
   funext j
-  have hj := (vertexLeft_cutLoop_eq_false_iff f t hc0 hc1 j.1).1 j.2
-  simp only [virtFree, hj, vertexLeft_tgtLoop_one f t hc0, eikCoord, hc1]
-  simp
+  have hj := (vertexLeftQ_cutLoop_eq_false_iff a f t hc0 hc1 j.1).1 j.2
+  simp only [virtFree, hj, vertexLeftQ_tgtLoop_one a f t hc0, eikCoord, hc1]
+  cases a <;> simp [FieldKind.dual]
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_virtFree` at `a = false`. -/
+theorem vertexLeft_virtFree {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeft f))
+    (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) :
+    virtFree t = fun _ => true :=
+  vertexLeftQ_virtFree false f t hc0 hc1
 
 /-- **[R.15a.3.p3.h5zz38]** The cut representatives of `vertexLeft` are the half-edge `7`. -/
-theorem vertexLeft_cutReps_get (f : Fin nf) (i : Fin (cutReps (Γ := vertexLeft f)).length) :
-    (cutReps (Γ := vertexLeft f)).get i = 7 := by
+theorem vertexLeftQ_cutReps_get (a : Bool) (f : Fin nf) (i : Fin (cutReps (Γ := vertexLeftQ a f)).length) :
+    (cutReps (Γ := vertexLeftQ a f)).get i = 7 := by
   have key : ∀ (l : List (Fin 12)) (_ : l = [7]) (i : Fin l.length), l.get i = 7 := by
     rintro _ rfl i
     fin_cases i
     rfl
-  exact key _ (vertexLeft_cutReps f) i
+  exact key _ (vertexLeftQ_cutReps a f) i
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_cutReps_get` at `a = false`. -/
+theorem vertexLeft_cutReps_get (f : Fin nf) (i : Fin (cutReps (Γ := vertexLeft f)).length) :
+    (cutReps (Γ := vertexLeft f)).get i = 7 :=
+  vertexLeftQ_cutReps_get false f i
 
 /-- **[R.15a.3.p3.h5zz38] `hfree` of h5zz31/h5zz33 on `vertexLeft`:** the cut line `4`–`2`
 carries no free loop. -/
+theorem vertexLeftQ_hfree (a : Bool) {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeftQ a f))
+    (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) :
+    ∀ (i : Fin (cutReps (Γ := vertexLeftQ a f)).length) (j : Fin (vertexLeftQ a f).g.loops),
+      cutLoop t j = false → t.route.loopCoeff ((cutReps (Γ := vertexLeftQ a f)).get i) j = 0 := by
+  intro i j hj
+  rw [vertexLeftQ_cutReps_get a f i, (vertexLeftQ_cutLoop_eq_false_iff a f t hc0 hc1 j).1 hj]
+  exact vertexLeftQ_loopCoeff_one_eq_zero a f t.route hc0 7 (by decide)
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_hfree` at `a = false`. -/
 theorem vertexLeft_hfree {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeft f))
     (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
     (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4) :
     ∀ (i : Fin (cutReps (Γ := vertexLeft f)).length) (j : Fin (vertexLeft f).g.loops),
-      cutLoop t j = false → t.route.loopCoeff ((cutReps (Γ := vertexLeft f)).get i) j = 0 := by
-  intro i j hj
-  rw [vertexLeft_cutReps_get f i, (vertexLeft_cutLoop_eq_false_iff f t hc0 hc1 j).1 hj]
-  exact vertexLeft_loopCoeff_one_eq_zero f t.route hc0 7 (by decide)
+      cutLoop t j = false → t.route.loopCoeff ((cutReps (Γ := vertexLeft f)).get i) j = 0 :=
+  vertexLeftQ_hfree false f t hc0 hc1
 
 /-- **[R.15a.3.p3.h5zz38] (iv) `hlsub` of h5zz31/h5zz33 on `vertexLeft`:** if the substitution
 of the cut line `4`–`2` has no minus entry from loop `1` into loop `0`, the free minus component
 does not enter the cut line's minus momentum. -/
+theorem vertexLeftQ_hlsub (a : Bool) {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeftQ a f))
+    (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4)
+    (hoff : (t.lsub 7 ⟨0, by simp [FGraph.loops]⟩ ⟨1, by simp [FGraph.loops]⟩).minus = 0)
+    (i : Fin (cutReps (Γ := vertexLeftQ a f)).length) :
+    ∀ j', cutLoop t j' = false →
+      ∑ j, (t.route.loopCoeff ((cutReps (Γ := vertexLeftQ a f)).get i) j : ℝ) *
+        (t.lsub ((cutReps (Γ := vertexLeftQ a f)).get i) j j').minus = 0 := by
+  intro j' hj'
+  rw [vertexLeftQ_cutReps_get a f i, (vertexLeftQ_cutLoop_eq_false_iff a f t hc0 hc1 j').1 hj']
+  apply Finset.sum_eq_zero
+  rintro ⟨j, hj⟩ _
+  have h2 : j < 2 := by simpa [FGraph.loops] using hj
+  interval_cases j
+  · rw [hoff, mul_zero]
+  · rw [vertexLeftQ_loopCoeff_one_eq_zero a f t.route hc0 7 (by decide)]
+    simp
+
+/-- **[R.15a.3.p3.h5zz38]** Wrapper (until the consumers use
+`vertexLeftQ`): `vertexLeftQ_hlsub` at `a = false`. -/
 theorem vertexLeft_hlsub {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeft f))
     (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
     (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4)
@@ -111,16 +191,8 @@ theorem vertexLeft_hlsub {th : QCDTheory} (f : Fin th.nf) (t : Term (vertexLeft 
     (i : Fin (cutReps (Γ := vertexLeft f)).length) :
     ∀ j', cutLoop t j' = false →
       ∑ j, (t.route.loopCoeff ((cutReps (Γ := vertexLeft f)).get i) j : ℝ) *
-        (t.lsub ((cutReps (Γ := vertexLeft f)).get i) j j').minus = 0 := by
-  intro j' hj'
-  rw [vertexLeft_cutReps_get f i, (vertexLeft_cutLoop_eq_false_iff f t hc0 hc1 j').1 hj']
-  apply Finset.sum_eq_zero
-  rintro ⟨j, hj⟩ _
-  have h2 : j < 2 := by simpa [FGraph.loops] using hj
-  interval_cases j
-  · rw [hoff, mul_zero]
-  · rw [vertexLeft_loopCoeff_one_eq_zero f t.route hc0 7 (by decide)]
-    simp
+        (t.lsub ((cutReps (Γ := vertexLeft f)).get i) j j').minus = 0 :=
+  vertexLeftQ_hlsub false f t hc0 hc1 hoff i
 
 end GE
 
@@ -163,8 +235,8 @@ theorem approxTerm_support_lsub {Γ : CutGraph nf} (A : Finset (Fin Γ.g.nV)) (t
 /-- **[R.15a.3.p3.h5zz39] The approximated terms of `vertexLeft` keep the canonical coordinates
 and the `hlsub` hypothesis** (step 2 and (iv) of B62 A5): the routing is kept ([RG.11.d13c]) and a
 vanishing `(lsub 7)₀₁⁻` survives the momentum projection. -/
-theorem approxTerm_vertexLeft_fields (f : Fin nf) (A : Finset (Fin (CtGraphs.vertexLeft f).g.nV))
-    (t : GE.Term (CtGraphs.vertexLeft f))
+theorem approxTerm_vertexLeftQ_fields (a : Bool) (f : Fin nf) (A : Finset (Fin (CtGraphs.vertexLeftQ a f).g.nV))
+    (t : GE.Term (CtGraphs.vertexLeftQ a f))
     (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
     (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4)
     (hoff : (t.lsub 7 ⟨0, by simp [FGraph.loops]⟩ ⟨1, by simp [FGraph.loops]⟩).minus = 0) :
@@ -178,6 +250,19 @@ theorem approxTerm_vertexLeft_fields (f : Fin nf) (A : Finset (Fin (CtGraphs.ver
   refine ⟨hr ▸ hc0, hr ▸ hc1, ?_⟩
   rw [hl]
   exact momProj_lsub_minus_offdiag A t 7 hoff
+
+/-- **[R.15a.3.p3.h5zz39]** Wrapper (until the consumers use
+`vertexLeftQ`): `approxTerm_vertexLeftQ_fields` at `a = false`. -/
+theorem approxTerm_vertexLeft_fields (f : Fin nf) (A : Finset (Fin (CtGraphs.vertexLeft f).g.nV))
+    (t : GE.Term (CtGraphs.vertexLeft f))
+    (hc0 : t.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (hc1 : t.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4)
+    (hoff : (t.lsub 7 ⟨0, by simp [FGraph.loops]⟩ ⟨1, by simp [FGraph.loops]⟩).minus = 0) :
+    ∀ u ∈ (approxTerm A t).support,
+      u.route.coord ⟨0, by simp [FGraph.loops]⟩ = 1 ∧
+      u.route.coord ⟨1, by simp [FGraph.loops]⟩ = 4 ∧
+      (u.lsub 7 ⟨0, by simp [FGraph.loops]⟩ ⟨1, by simp [FGraph.loops]⟩).minus = 0 :=
+  approxTerm_vertexLeftQ_fields false f A t hc0 hc1 hoff
 
 /-- **[R.15a.3.p3.h5zz39]** A line substitution equal to the identity [GE.10a] has vanishing
 off-diagonal entries. -/
