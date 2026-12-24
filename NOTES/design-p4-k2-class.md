@@ -80,11 +80,68 @@ along the quark flow, whether the two gluon ends are joined, and the sides ([P4.
 
 | zeros | [P4.h10.b.1], [P4.h10.b.4], [P4.h10.b.5] | virtual self-energy; tadpoles; gluon targets (scope only). The last two from [P4.h10.b.2]: a vertex no quark line from the target reaches |
 | for consumers | [P4.h10] | `sum_regionTerm_two_eq_zero_or`: region sum 0, or `Γ` in a live class |
-| converse | [P4.h10.a.s2] | the shapes are in `disGraphs nf 2` (`ctStruck`: open) |
-
-Open: `ctStruck` in `disGraphs nf 2`, disjointness of the labelling classes, and the resulting sum over classes (the analogue of
-`sum_regionTermValue_one_eq_adjacent`); that the listed contents are regions (needed to evaluate the sums over `R`).
+| converse | [P4.h10.a.s2], [P4.h10.s9] | the shapes and `ctStruck` are in `disGraphs nf 2` |
+| sum over classes | [P4.h10.s] | `sum_regionTerm_two_eq_classes`: live shapes + `ctCurrent` triangles + `ctStruck`; classes disjoint [P4.h10.s14] |
+| PDF counterterms | [P4.h10.s17] | `∑ regionTermValue` = `∑ evalD (regionTermExpr …)` over `disGraphs nf 2`, by [P4.d1.2] |
+| regions = contents | [P4.h10.r] | `sum_region_eq_contents`: `∑ R` = sum over `contents`; every listed content is a region [P4.h10.r1] |
 
 The consumer (as `sum_regionTermValue_one_eq_adjacent` at k = 1) gets the class of `Γ` and can drop the zero classes. All zeros are
 for the evaluated region terms, without the PDF counterterm of `regionTermValue`, which cancels in the sum over graphs [P4.d1.2].
 Graphs without a region have an empty region sum.
+
+## 5. Ladder, `A = {T, x, y}` ([P4.h11])
+
+**Result: it matches on paper, factor by factor. The value lemmas are open (TODO) in Lean.** Labels: [D] read off the definitions, [P] paper, [S] script.
+The PDF ladder [P4.h11.d2] has the vertices and the pairing of the DIS ladder; the cut line `c c'` becomes the cut Wilson line [L].
+
+| Factor | DIS, `T_{T,x,y}` | PDF ladder | |
+|---|---|---|---|
+| number of labellings, label factor | `5! 12!`, `1/(5! 12!)` | same | [L], [D] |
+| loops, measure | 2, `(2π)^{-8} (2π)^{2ε}` | same | [D] |
+| coupling | `couplingFactor μ ε 2` | same | [D] |
+| cut gluon | `π θ(l⁺)/l⁺` | same | [D] |
+| cut quark / Wilson line | hard cut `π θ(q̂⁻)/q̂⁻`, `p⁺ − l⁺ = xP⁺` | pin `ξP⁺` at `ξ = x`, factor 1 | [D] |
+| chain | hard trace × `γ^α k̸ (γ⁺/2) k̸ γ_α`, `k = p − l`, reduced in `d` dimensions | `γ^α k̸ (γ⁺/2) k̸ γ_α` | [P]; ratio constant to 1e-15 at 40 points [S] (`b104_region_terms.py`) |
+| photon part | `1/(4π)`, projectors, `e_f²`, `π/q̂⁻`: the Born coefficient, as in [P4.h7] | — | [P] |
+| subtraction | none, `{T,x,y}` is minimal [P4.h11.b4] | — | [L] |
+| variables | outside `p⁻, p_T`, inside `l⁺, l_T` | outside `p⁺, p_T`, inside `p⁻, l_T` | Fubini at `Re ε < 0`: open |
+
+- The script fixes the ratio to be constant (−4π² in its units, the same for the rung and for the real Wilson graph). It does not test the absolute normalization.
+- **Labelling** [P]: the tree [GE.7b6] takes the quark line `x c c' y` first, so the chords are always one target leg and the gluon. The outer variable is
+  the target leg for every labelling. (With the cut quark as a chord the outer integral would diverge for `Re ε < 0`.)
+- **B126** [P]: `q` runs through `c c'` only (path of length one). The gluon does not carry `q`, and the hard cut already uses `factorTerm`. Values do not
+  depend on (A) or (B).
+- `limCont` uses the integrals only at `Re ε < 0`. Equal integrals at each `η` therefore give equal values, also if no continuation exists.
+- **Timelike target legs**: for `p² > 0` both values are 0 (`1/(k⁴ + η²)` grows like `1/η`); consequences in `NOTES/questions/Q-TIMELIKE.md` (decided (A)).
+
+## 6. Status and estimate
+
+| ID | Content | Status |
+|---|---|---|
+| P4.h10.s, .r | sum over classes, regions = contents | proved |
+| P4.h11.d2, .a1–.a6 | PDF ladder, in `pdfGraphs`, number of labellings | proved |
+| P4.h11.b1–.b4 | `{T,x,y}` is the region with 3 vertices, `C_R = T_R` | proved |
+| P4.h11.b5 | `limCont (C w) = C limCont w`; only `Re ε < 0` is needed | proved |
+| P4.h11.c0a, .c0b | both values as a continued limit of [GE.E29n] integrals | proved |
+| P4.h11.c1a–.c1f | every labelling: loop coordinates are the gluon or a target leg, never the cut quark line | proved |
+| P4.h11.v | closed form of [GE.E29l] with two cut lines and two loops (`TwoCut`), any graph | proved |
+| P4.h11.c1 | relabelling invariance of `T_{T,x,y}`, at every `ε`; `evalD_ladder_relabel` gives the value as an integral over `p`, `l` | proved |
+| P4.h11.c2 | relabelling invariance of the PDF ladder | TODO |
+| P4.h11.c3 | representatives: `T_{T,x,y}` = weight × Born × PDF ladder | TODO |
+| P4.h11.c | class sum of the ladder | proved from c1–c3 |
+| P4.h10.c | classification of the PDF graphs at k = 2 | not started |
+
+Relabelling invariance is stated for the ladder only. For the struck line it is false before B126 (B) is on `main`; state it for the other classes after that.
+
+Region terms that need a Wilson-line gluon (P4.h12): `ladder` with `A = {T,x}`, `{T,y}`; `outer m m` and `outer m (!m)` with `A = {T,x}`; `wilson (some b)` and
+`wilson none` with `A = {T}`. In `{T,x}`, `{T,y}` of the ladder the nested term `T_{T,x} T_{T,x,y} Γ` is subtracted; its value was not checked here.
+
+Estimate, in agent runs of about 60 tool calls (a guess from the k = 1 work, where the same steps took about 6000 lines):
+
+| Step | Runs |
+|---|---|
+| h11.c2 (as c1; needs the Wilson pre-integrand along relabellings and `withHardDir`) | 1–2 |
+| h11.c3 (closed forms of both sides, Fubini with the continued `l_T` integral) | 2–4 |
+| h12.a one K gluon, h12.b two K gluons, with h10.c | 4–7 |
+| h15 | 1 |
+| h16 | 0–1 |

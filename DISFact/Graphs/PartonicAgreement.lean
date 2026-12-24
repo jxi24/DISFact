@@ -1,6 +1,7 @@
 import DISFact.Graphs.PartonicValues
 import DISFact.Graphs.PartonicRealZ
 import DISFact.Graphs.GraphExprExamples
+import DISFact.Assembly.HardKernelTwoCut
 
 /-! # Agreement of labelled partonic graph values with the phase-C library -/
 
@@ -8,9 +9,10 @@ namespace DISFact.PartonicEval
 
 open Set Complex MeasureTheory _root_.DISFact.GE
 
-/-- **[G.37.R14.check]** (TODO) The labelled two-particle quark DIS
+/-- **[G.37.R14.check]** The labelled two-particle quark DIS
 contributions give `C₂ = F₂/z` [G.37.R14]. Old → new (B120 item 1 (A), project lead
-2026-12-23): physical `F₂`, pairing with `z φ z` → `F₂/z`, pairing with `φ`. -/
+2026-12-23): physical `F₂`, pairing with `z φ z` → `F₂/z`, pairing with `φ`. Proved by [P4.h13.x2a]
+(`Assembly/HardKernelTwoCut.lean`). -/
 theorem realEmission_agreement (th : QCDTheory) (ct : CounterTerms th.nf) (f : Fin th.nf)
     (Q μ : ℝ) (ε : ℂ) (hQ : 0 < Q) (hμ : 0 < μ) (hGauge : th.gaugeParam = 1)
     (hε : ε.re < 0) (hNorm : ‖ε‖ < 1) (φ : ℝ → ℂ) (hφ : ContinuousOn φ (uIcc 0 1)) :
@@ -18,42 +20,7 @@ theorem realEmission_agreement (th : QCDTheory) (ct : CounterTerms th.nf) (f : F
       FR.pair (partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε) φ) =
       (th.charge f : ℂ) ^ 2 *
         FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ := by
-  classical
-  let s := (disGraphs th.nf 2).filter (fun Γ => (cutReps (Γ := Γ)).length = 2)
-  let C := fun Γ => partonicDISValue th radialDimReg ct (.quark f) Γ .F2 Q μ ε
-  let q2 : ℂ := (th.charge f : ℂ) ^ 2
-  change (∑ Γ ∈ s, FR.pair (C Γ) φ) = q2 *
-    FR.pair (PartonicR.realC2Coeff μ (Q ^ 2) ε) φ
-  have hε₀ : ε ≠ 0 := by rintro rfl; simp at hε
-  have hQ₂ : 0 < Q ^ 2 := pow_pos hQ 2
-  rw [PartonicR.pair_realC2Coeff μ hQ₂ hε₀ hNorm hε hφ]
-  suffices h :
-      (∀ Γ ∈ s, IntervalIntegrable (C Γ).plus volume 0 1 ∧
-        (C Γ).delta = (∫ z in (0 : ℝ)..1, (C Γ).plus z) ∧ (C Γ).reg = 0) ∧
-      (∀ z ∈ Ioo (0 : ℝ) 1, (∑ Γ ∈ s, (C Γ).plus z) =
-        q2 * PartonicR.realC2 μ (Q ^ 2) ε z) by
-    obtain ⟨hgraph, hsum⟩ := h
-    calc
-      _ = ∑ Γ ∈ s, ∫ z in (0 : ℝ)..1, (C Γ).plus z * φ z := by
-        apply Finset.sum_congr rfl
-        intro Γ hΓ
-        obtain ⟨hi, hd, hr⟩ := hgraph Γ hΓ
-        have hc : C Γ = ⟨(∫ z in (0 : ℝ)..1, (C Γ).plus z), (C Γ).plus, 0⟩ := by
-          cases hC : C Γ
-          simp_all only
-        simpa only [← hc] using FR.pair_ofIntegrable hi hφ
-      _ = ∫ z in (0 : ℝ)..1, ∑ Γ ∈ s, (C Γ).plus z * φ z :=
-        (intervalIntegral.integral_finsetSum fun Γ hΓ =>
-          (hgraph Γ hΓ).1.mul_continuousOn hφ).symm
-      _ = q2 * ∫ z in (0 : ℝ)..1, PartonicR.realC2 μ (Q ^ 2) ε z * φ z := by
-        rw [← intervalIntegral.integral_const_mul]
-        apply intervalIntegral.integral_congr_uIoo
-        rw [uIoo_of_le (by norm_num)]
-        intro z hz
-        dsimp only
-        rw [← Finset.sum_mul, hsum z hz]
-        ring
-  sorry
+  exact HardKernelReal.realEmission_agreement' th ct f μ hQ hε hNorm φ hφ
 
 /-- **[G.37.G9.check]** A two-particle gluon-target graph contributes
 only to the regular part. -/
