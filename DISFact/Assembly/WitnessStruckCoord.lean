@@ -217,19 +217,15 @@ theorem StruckGraph.exists_basis (S : StruckGraph Γ f T p q x y a b c g l r) (h
   exact ⟨jg, jt, S.basis_of_coord _ two ne hg ht, hg, off S.legs.Vp.vo S.legs.Vq.vi kp kq,
     off S.legs.Vq.vi (by rw [Γ.g.pair_invol]; exact S.legs.Vp.vo) kq kp⟩
 
-/-- **[P5.V.d2] (TODO)** The routing [GE.7] of a struck-line graph is the canonical one off `⋃_R A(R)`. True because a photon
-path off `⋃_R A(R)` exists ([GE.7t]) and can only be `x, p, q, y`, so the photon tree reaches both currents and the checks
-[GE.7o] hold ([GE.7q.h63] proves them for the empty avoided set). -/
-theorem StruckGraph.canonicalRoutingAvoiding_isSome (_S : StruckGraph Γ f T p q x y a b c g l r) (_hD : Γ.IsDIS)
-    (_hg : Γ.g.gPower ≤ 2) : (canonicalRoutingAvoiding Γ Γ.regionUnion).isSome = true := by
-  sorry
-
-/-- **[P5.V.d2]** `StruckBasis` for the routing [GE.7] used by the graph values. -/
+/-- **[P5.V.d2]** `StruckBasis` for the routing [GE.7] used by the graph values. `hS`: the canonical routing off
+`⋃_R A(R)` passes its checks. Not proved yet; expected for every struck-line graph, because a photon path off `⋃_R A(R)`
+exists ([GE.7t]) and can only be `x, p, q, y`. -/
 theorem StruckGraph.exists_basis_routing (S : StruckGraph Γ f T p q x y a b c g l r) (hD : Γ.IsDIS)
-    (hL : Γ.g.loops = 2) (hg : Γ.g.gPower ≤ 2) {R : MomentumRouting Γ} (hR : routing Γ = some R) :
+    (hL : Γ.g.loops = 2) (hS : (canonicalRoutingAvoiding Γ Γ.regionUnion).isSome = true)
+    {R : MomentumRouting Γ} (hR : routing Γ = some R) :
     ∃ jg jt, StruckBasis R a g jg jt ∧ (R.coord jg = g ∨ R.coord jg = Γ.g.pair g) ∧
       R.coord jt ≠ b ∧ R.coord jt ≠ Γ.g.pair b := by
-  obtain ⟨R', hR'⟩ := Option.isSome_iff_exists.mp (S.canonicalRoutingAvoiding_isSome hD hg)
+  obtain ⟨R', hR'⟩ := Option.isSome_iff_exists.mp hS
   have h : routing Γ = some R' := by
     unfold routing
     rw [ite_eq_right (by simp [Canon.hasCutWilson_eq_false_of_isDIS hD.toIsDISBase]), hR']

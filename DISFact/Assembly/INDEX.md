@@ -3415,10 +3415,9 @@ P5.V.d2 | DISFact.GE.StruckGraph.quarkSeed_ne_none | WitnessStruckCoord.lean:63 
 P5.V.d2 | DISFact.GE.StruckGraph.gluon_off_tree | WitnessStruckCoord.lean:110 | The gluon is a chord
 P5.V.d2 | DISFact.GE.StruckGraph.leg_off_tree | WitnessStruckCoord.lean:123 | One of the two target legs is a chord
 P5.V.d2 | DISFact.GE.StruckGraph.exists_basis | WitnessStruckCoord.lean:150 | `StruckBasis` for every labelling
-P5.V.d2 | DISFact.GE.StruckGraph.canonicalRoutingAvoiding_isSome | WitnessStruckCoord.lean:223 | [TODO-def] The routing [GE.7] of a struck-line graph is the canonical one off...
-P5.V.d2 | DISFact.GE.StruckGraph.exists_basis_routing | WitnessStruckCoord.lean:228 | `StruckBasis` for the routing [GE.7] used by the graph values
-P5.V.d2 | DISFact.GE.struckRealLabelled | WitnessStruckCoord.lean:243 | A labelling of the struck-line graph, real cut
-P5.V.d2 | DISFact.GE.exists_qCoeff_gluon_ne_zero | WitnessStruckCoord.lean:258 | The photon momentum may run through the gluon (B126)
+P5.V.d2 | DISFact.GE.StruckGraph.exists_basis_routing | WitnessStruckCoord.lean:223 | `StruckBasis` for the routing [GE.7] used by the graph values
+P5.V.d2 | DISFact.GE.struckRealLabelled | WitnessStruckCoord.lean:239 | A labelling of the struck-line graph, real cut
+P5.V.d2 | DISFact.GE.exists_qCoeff_gluon_ne_zero | WitnessStruckCoord.lean:254 | The photon momentum may run through the gluon (B126)
 P5.V.d2 | DISFact.GE.contract_sandwich_slash | WitnessStruckCore.lean:25 | `γ^μ a̸ γ_μ = −2 a̸` in four dimensions
 P5.V.d2 | DISFact.GE.slash_struck_real | WitnessStruckCore.lean:42 | Numerator of the real cut
 P5.V.d2 | DISFact.GE.colOne | WitnessStruckCore.lean:66 | The colour `δ` of a quark line, as a matrix
