@@ -311,6 +311,42 @@ theorem length_cutReps_of_mem {Γ₀ : CutGraph nf} (h : Γ ∈ labellings Γ₀
   obtain ⟨σ, -, rfl⟩ := Finset.mem_image.mp h
   exact (cutReps_relabel_perm (Γ := Γ₀) (σV := σ.1) (σH := σ.2)).length_eq.trans (List.length_map ..)
 
+/-- **[P4.h13.x12a]** The representatives of the four shapes. -/
+theorem graph_cases {S : OrderTwoShape}
+    (hS : S ∈ [OrderTwoShape.ladder, .outer true false, .outer false true, .struck none]) (f f' : Fin nf) :
+    S.graph f f' false = ladderG f ∨ S.graph f f' false = outerLeftG f ∨
+      S.graph f f' false = outerRightG f ∨ S.graph f f' false = struckG f := by
+  obtain ⟨e1, e2, e3, e4⟩ := graph_eq f f'
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hS
+  rcases hS with rfl | rfl | rfl | rfl
+  exacts [.inl e1, .inr (.inl e2), .inr (.inr (.inl e3)), .inr (.inr (.inr e4))]
+
+/-- **[P4.h13.x12b]** A graph with the skeleton of one of the four shapes and a quark line of flavour `f`. -/
+theorem mem_real_of_skel (hD : Γ.IsDIS) {f : Fin nf} {V' : Fin 5 → Fin Γ.g.nV} {F' : Fin 4 → Fin nf}
+    {n' : Fin 4 → Fin 5} {a b : Bool} (H' : HasSkel Γ V' F' n' true ![true, true, false, a, b])
+    (hF' : ∀ i k : Fin 4, n' i = k.succ → F' i = F' k) (hi : ∃ i, F' i = f) (hR : IsReal n' a b) :
+    Γ ∈ labellings (ladderG f) ∨ Γ ∈ labellings (outerLeftG f) ∨ Γ ∈ labellings (outerRightG f) ∨
+      Γ ∈ labellings (struckG f) := by
+  obtain ⟨i, hi⟩ := hi
+  obtain ⟨S, hS, rfl, hs⟩ := hR
+  have hfl := flav_eq S false hF'
+  have hS' : S = .ladder ∨ S = .outer true false ∨ S = .outer false true ∨ S = .struck none := by
+    simpa only [List.mem_cons, List.not_mem_nil, or_false] using hS
+  have hj : S.joined = true := by rcases hS' with h | h | h | h <;> rw [h] <;> rfl
+  have hconst : S.flav (F' 2) (F' 3) = fun _ => F' 2 := by
+    rcases hS' with h | h | h | h <;> rw [h] <;> rfl
+  have hF2 : F' 2 = f := by
+    rw [hconst] at hfl
+    rw [← hi, ← hfl]
+  obtain ⟨hwf, V₀, H₀⟩ := S.graph_spec (F' 2) (F' 3) false
+  have H'' : HasSkel Γ V' (S.flav (F' 2) (F' 3)) (S.next false) S.joined
+      ![true, true, false, S.sides.1, S.sides.2] := by
+    rw [hfl, hj, hs]; exact H'
+  have hm := mem_labellings_of_hasSkel hwf hD.wf H₀ H''
+  rw [hF2] at hm
+  rcases graph_cases hS f (F' 3) with e | e | e | e <;> rw [e] at hm
+  exacts [.inl hm, .inr (.inl hm), .inr (.inr (.inl hm)), .inr (.inr (.inr hm))]
+
 set_option maxHeartbeats 6400000 in
 set_option maxRecDepth 16384 in
 /-- **[P4.h13.x13] Two-cut graphs of a quark target with an open chain** are the labellings of the four
@@ -564,39 +600,9 @@ theorem mem_labellings_twoCut (hΓ : Γ ∈ disGraphs nf 2) (hc2 : (cutReps (Γ 
     · cases h
     · exact (FieldKind.antiquark.inj h).symm
     · cases h
-  have finish : ∀ {V' : Fin 5 → Fin Γ.g.nV} {F' : Fin 4 → Fin nf} {n' : Fin 4 → Fin 5}
-      {a b : Bool}, HasSkel Γ V' F' n' true ![true, true, false, a, b] →
-      (∀ i k : Fin 4, n' i = k.succ → F' i = F' k) → (∃ i, F' i = f) → IsReal n' a b →
-      Γ ∈ labellings (ladderG f) ∨ Γ ∈ labellings (outerLeftG f) ∨ Γ ∈ labellings (outerRightG f) ∨
-        Γ ∈ labellings (struckG f) := by
-    rintro V' F' n' a b H' hF' ⟨i, hi⟩ ⟨S, hS, rfl, hs⟩
-    have hfl := flav_eq S false hF'
-    have hj : S.joined = true := by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hS
-      rcases hS with rfl | rfl | rfl | rfl <;> rfl
-    have hconst : S.flav (F' 2) (F' 3) = fun _ => F' 2 := by
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hS
-      rcases hS with rfl | rfl | rfl | rfl <;> rfl
-    have hF2 : F' 2 = f := by
-      rw [hconst] at hfl
-      rw [← hi, ← hfl]
-    obtain ⟨hwf, V₀, H₀⟩ := S.graph_spec (F' 2) (F' 3) false
-    have H'' : HasSkel Γ V' (S.flav (F' 2) (F' 3)) (S.next false) S.joined
-        ![true, true, false, S.sides.1, S.sides.2] := by
-      rw [hfl, hj, hs]; exact H'
-    have hm := mem_labellings_of_hasSkel hwf hD.wf H₀ H''
-    rw [hF2] at hm
-    have key : ∀ {G G' : CutGraph nf}, G = G' → Γ ∈ labellings G → Γ ∈ labellings G' := fun h m => h ▸ m
-    obtain ⟨e1, e2, e3, e4⟩ := graph_eq f (F' 3)
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hS
-    rcases hS with rfl | rfl | rfl | rfl
-    · exact .inl (key e1 hm)
-    · exact .inr (.inl (key e2 hm))
-    · exact .inr (.inr (.inl (key e3 hm)))
-    · exact .inr (.inr (.inr (key e4 hm)))
   rcases hfin with h | h
-  · exact finish H hF hflav h
-  · refine finish (H.swap hn) (fun i k hik => ?_) ?_ h
+  · exact mem_real_of_skel hD H hF hflav h
+  · refine mem_real_of_skel hD (H.swap hn) (fun i k hik => ?_) ?_ h
     · refine hF _ _ ?_
       have hs : ∀ k : Fin 4, Equiv.swap (3 : Fin 5) 4 k.succ = (Equiv.swap (2 : Fin 4) 3 k).succ := by
         decide
