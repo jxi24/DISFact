@@ -249,4 +249,15 @@ theorem vertexLeft_loopCoeff_one_eq_zero {th : QCDTheory} (f : Fin th.nf)
   simp [FGraph.halfEdgesAt, Finset.sum_filter, Fin.sum_univ_succ] at e0 e2 e4 p0 p1 p7
   fin_cases h <;> simp at hh ⊢ <;> omega
 
+
+/-- **[R.15a.3.p3.q2]** [R.15a.3.p3.h5zz34] for both flavours: the loop-`1` coefficient vanishes on
+the lines `0, 3, 1, 10, 7, 11` of `vertexLeftQ a f` (transport by `routingOfFieldMap`). -/
+theorem vertexLeftQ_loopCoeff_one_eq_zero {th : QCDTheory} (a : Bool) (f : Fin th.nf)
+    (R : GE.MomentumRouting (CtGraphs.vertexLeftQ a f))
+    (hc0 : R.coord ⟨0, by simp [FGraph.loops]⟩ = 1)
+    (h : Fin 12) (hh : h ∈ ({0, 3, 1, 10, 7, 11} : Finset (Fin 12))) :
+    R.loopCoeff h ⟨1, by simp [FGraph.loops]⟩ = 0 :=
+  vertexLeft_loopCoeff_one_eq_zero f
+    (CtGraphs.routingOfFieldMap (CtGraphs.vertexLeft f) _ R) hc0 h hh
+
 end DISFact

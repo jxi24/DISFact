@@ -100,7 +100,7 @@ noncomputable def vertexLeftC2 (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft
 `l_reg²` part carries `H.lsq · C · ltCoeff 4 · ltCoeff 2 / (d − 2)`. -/
 theorem vertexLeftS2_eq (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
     (H : GE.HardSplit (CtGraphs.vertexLeft f)) (hx : H.extra = false) (η : ℝ) (d c : ℂ) (k : LC)
-    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (h5 : GE.ltCoeff t H.dir 5 = 0)
+    (ab : ℂ × ℂ) (hins : ∀ h, t.ins h = 1) (hres : ∀ e, t.res e = none) (h5 : GE.ltCoeff t H.dir 5 = 0)
     (h7 : GE.ltCoeff t H.dir 7 = 0) :
     vertexLeftS2 f t H η d c k ab =
       c * ((-ab.1) * ((1 / 2 : ℂ) * (vertexLeftC2 f t H η * (2 * lcTr6 (t.propMom 5 H.loops) (t.propMom 7 H.loops) k (t.propMom 2 H.loops) wilsonDir ⟨1, 0, 0⟩ -
@@ -118,8 +118,8 @@ theorem vertexLeftS2_eq (f : Fin th.nf) (t : GE.Term (CtGraphs.vertexLeft f))
   have hD : GE.D4.γ = DiracModel4.γ := rfl
   have h4 := fun a b c e => (trace_gamma_four_six a b c e a a).1
   have h6 := fun a b c e f g => (trace_gamma_four_six a b c e f g).2
-  rw [vertexLeftS2, vertexLeft_hard_T0T1V f t H hx η d c k hins h5 h7,
-    vertexLeft_hard_T0T1V_momenta f t H hx η d c k hins h5 h7]
+  rw [vertexLeftS2, vertexLeft_hard_T0T1V f t H hx η d c k hins hres h5 h7,
+    vertexLeft_hard_T0T1V_momenta f t H hx η d c k hins hres h5 h7]
   simp only [hP, hM, hD, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, Matrix.add_mul,
     Matrix.sub_mul, Matrix.trace_add, Matrix.trace_sub, h4, h6, trace_gamma_eight, smul_eq_mul]
   rw [vertexLeftC2]
