@@ -168,7 +168,7 @@ theorem termEvalDAt_withRes_of_oneCut (k : Kin nf) (R : MomentumRouting Γ)
   have hJ : cutJac ((Term.base k R).withRes r) ℓ = LF.cutFactor (lineMomentum R k.q c (fullOf ℓ 0)).plus := by
     have hh : hardCutOf ((Term.base k R).withRes r) = none := rfl
     rw [cutJac, hh, Matrix.det_unique, hmat, Fintype.prod_subsingleton _ default]
-    simp only [reduceCtorEq, if_false, cutReps_get_of_oneCut c hc]
+    simp only [reduceCtorEq, if_false, cutReps_get_of_oneCut c hc, cutTerm_of_none _ hh]
     rcases ha with h | h <;> simp [h, Term.withRes, Term.base]
   rw [termEvalDAt, hJ]
   simp only [hardMap_of_none ((Term.base k R).withRes r) rfl, Bool.false_eq_true, if_false, mul_one,

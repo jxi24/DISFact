@@ -1786,6 +1786,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v57 | `DISFact.remainderUVValueD_labellings_of_transport` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved | (V6, class form) |
 | R.15a.3.p2.v56a | `DISFact.GE.coreMat` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
 | R.15a.3.p2.v56c | `DISFact.GE.coreHardCut` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
+| R.15a.3.p2.v56c1 | `DISFact.GE.coreCutTerm` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
 | R.15a.3.p2.v56b | `DISFact.GE.coreAssemble` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
 | R.15a.3.p2.v56d | `DISFact.GE.coreJac` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
 | R.15a.3.p2.v56e | `DISFact.GE.coreHardMap` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
@@ -1793,6 +1794,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v56g | `DISFact.GE.virtB` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
 | R.15a.3.p2.v56g0 | `DISFact.GE.cutMat_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v56g2 | `DISFact.GE.hardCut_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56g5 | `DISFact.GE.hardCutOf_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56g6 | `DISFact.GE.cutTerm_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v56g1 | `DISFact.GE.assembleMinusD_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v56g3 | `DISFact.GE.cutJacMinus_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v56g4 | `DISFact.GE.hardMapMinus_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
@@ -1892,6 +1895,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v77j | `DISFact.GE.LoopFlip.coreMat_inv_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v77k | `DISFact.GE.LoopFlip.abs_det_coreMat_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v77l0 | `DISFact.GE.LoopFlip.bind_coreHardCut_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77l1 | `DISFact.GE.LoopFlip.coreCutTerm_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v77l | `DISFact.GE.LoopFlip.coreJac_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v77m | `DISFact.GE.LoopFlip.contains_map` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
 | R.15a.3.p2.v77n | `DISFact.GE.LoopFlip.idxOf_map` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
@@ -2356,6 +2360,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5l | `DISFact.vertexLeftQ_nested_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₁V` and `T₀T₁V` away from `{0, 3}` |
 | R.15a.3.p3.h5l | `DISFact.vertexLeft_nested_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
 | R.15a.3.p3.h5m1 | `DISFact.cutLine_data_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The cut-line data of [GE.E14] |
+| R.15a.3.p3.h5m1b | `DISFact.cutTerm_kin_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
 | R.15a.3.p3.h5m2 | `DISFact.cutFrame_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Solve loops, hard cut line and cut Jacobian |
 | R.15a.3.p3.h5m4 | `DISFact.cutFrameMinus_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
 | R.15a.3.p3.h5m3 | `DISFact.minusValue_subtype_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Transport of [LF.27a] along equal free-loop predicates |
@@ -2679,6 +2684,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5zz5 | `DISFact.vertexLeft_ltCoeff_single` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz29 | `DISFact.GE.freePart_plus_perp` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | Plus and transverse parts of the cut step's input |
 | R.15a.3.p3.h5zz29 | `DISFact.GE.cutTarget_freePart` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The on-shell targets of the cut step |
+| R.15a.3.p3.h5zz29 | `DISFact.GE.cutTarget_freePart_of` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz29 | `DISFact.GE.cutSolve_eq_sub` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The solved minus components are affine in the free ones |
 | R.15a.3.p3.h5zz29 | `DISFact.GE.assembleD_eq_shift` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The full loop momenta are a minus shift |
 | R.15a.3.p3.h5zz30 | `DISFact.vertexLeftQ_targetLoop_isSome` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | Terms on `vertexLeftQ a f` have a target loop |
@@ -5148,6 +5154,23 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.HasQuarkOrder.not_isDIS_legSecond` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | Q-TLEG |
 | P5.V.d2 | `DISFact.HasQuarkOrder.kept_of_isDIS` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | Q-TLEG |
 | P5.V.d2 | `DISFact.dimRegContinuity_spacelikeWitness_le_two_of_kept_orders` | `DISFact/Assembly/WitnessQuarkTargetLeg.lean` | theorem | proved | The witness clause for `k ≤ 2` from the four kept orderings |
+| P5.V.d2 | `DISFact.spacelikeQuarkTarget_amp_plus` | `DISFact/Assembly/WitnessStruckAmp.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.leg_momentum` | `DISFact/Assembly/WitnessStruckAmp.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.targetFactor_eq` | `DISFact/Assembly/WitnessStruckAmp.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.targetFactor_witness_congr` | `DISFact/Assembly/WitnessStruckAmp.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckPhi_congr_of_target` | `DISFact/Assembly/WitnessStruckAmp.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckPhi_witness` | `DISFact/Assembly/WitnessStruckAmp.lean` | theorem | proved | The input `hL` for the witness, `M = 0` |
+| P5.V.d2 | `DISFact.GE.struckTgt` | `DISFact/Assembly/WitnessStruckApprox.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.at_target` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.quarkAttach_left` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.quarkAttach_right` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.approxTerm_target` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckBasis.inflowLoops_target` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckBasis.hardSub_target` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.MomSub.comp_id` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckRoute.targetLoop` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckBasis.targetLoop_real` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.targetTerm` | `DISFact/Assembly/WitnessStruckApprox.lean` | theorem | proved | `T_{T}Γ` has the data `TargetTerm` |
 | P5.V.d2 | `DISFact.GE.ExactTerm` | `DISFact/Assembly/WitnessStruckCancel.lean` | structure | def |  |
 | P5.V.d2 | `DISFact.GE.tendsto_struck_real_basis` | `DISFact/Assembly/WitnessStruckCancel.lean` | theorem | proved | The real cut with the routing hypotheses discharged |
 | P5.V.d2 | `DISFact.GE.lineMomentum_minusCoord` | `DISFact/Assembly/WitnessStruckCancel.lean` | theorem | proved |  |
@@ -5155,6 +5178,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.GE.struckPhi_eq_across` | `DISFact/Assembly/WitnessStruckCancel.lean` | theorem | proved | The functional on two cuts of one forward graph |
 | P5.V.d2 | `DISFact.GE.struckRays` | `DISFact/Assembly/WitnessStruckCancel.lean` | def | def |  |
 | P5.V.d2 | `DISFact.GE.norm_struck_three_cuts_le` | `DISFact/Assembly/WitnessStruckCancel.lean` | theorem | proved | The three cuts of the struck line, in the evaluator |
+| P5.V.d2 | `DISFact.GE.Canon.bfsFrom_succ_grow` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.Canon.bfsFrom_ne_none_of_le` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.root` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.quarkSeed_ne_none` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.gluon_off_tree` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.leg_off_tree` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.StruckGraph.exists_basis` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved | `StruckBasis` for every labelling |
+| P5.V.d2 | `DISFact.GE.StruckGraph.exists_basis_routing` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckRealLabelled` | `DISFact/Assembly/WitnessStruckCoord.lean` | abbrev | def |  |
+| P5.V.d2 | `DISFact.GE.exists_qCoeff_gluon_ne_zero` | `DISFact/Assembly/WitnessStruckCoord.lean` | theorem | proved | The photon momentum may run through the gluon |
 | P5.V.d2 | `DISFact.GE.contract_sandwich_slash` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.slash_struck_real` | `DISFact/Assembly/WitnessStruckCore.lean` | theorem | proved | Numerator of the real cut |
 | P5.V.d2 | `DISFact.GE.colOne` | `DISFact/Assembly/WitnessStruckCore.lean` | def | def |  |
@@ -5275,6 +5308,8 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.GE.preIntegrand_eq_struckPhiP` | `DISFact/Assembly/WitnessStruckProjected.lean` | theorem | proved | `preIntegrand` as the common functional at the insertion |
 | P5.V.d2 | `DISFact.GE.struckOuterP_congr` | `DISFact/Assembly/WitnessStruckProjected.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.struckPhiP_congr` | `DISFact/Assembly/WitnessStruckProjected.lean` | theorem | proved | The functional is the same on every cut |
+| P5.V.d2 | `DISFact.LF.uvSubtractionRay_of_shifted` | `DISFact/Assembly/WitnessStruckRays.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.LF.sub_uvSubtractionRay_const` | `DISFact/Assembly/WitnessStruckRays.lean` | theorem | proved | An `l_T`-independent virtual cut |
 | P5.V.d2 | `DISFact.GE.StruckGraph.coeffs` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved | Momentum conservation at the insertion |
 | P5.V.d2 | `DISFact.GE.StruckGraph.momenta` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved |  |
 | P5.V.d2 | `DISFact.GE.cvec_of_add` | `DISFact/Assembly/WitnessStruckReal.lean` | theorem | proved |  |
@@ -5338,6 +5373,14 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P5.V.d2 | `DISFact.GE.tendsto_termEvalAt_target_of_insertion` | `DISFact/Assembly/WitnessStruckTarget.lean` | theorem | proved | A virtual cut of `T_{T}Γ` in the evaluator |
 | P5.V.d2 | `DISFact.GE.tendsto_termEvalAt_target_left` | `DISFact/Assembly/WitnessStruckTarget.lean` | theorem | proved | `T_{T}Γ` on the cut with the loop left |
 | P5.V.d2 | `DISFact.GE.tendsto_termEvalAt_target_right` | `DISFact/Assembly/WitnessStruckTarget.lean` | theorem | proved | `T_{T}Γ` on the cut with the loop right |
+| P5.V.d2 | `DISFact.GE.hardMapMinus_minus_perp` | `DISFact/Assembly/WitnessStruckTargetCancel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.propMom_target_minus_perp` | `DISFact/Assembly/WitnessStruckTargetCancel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.target_legs_eq` | `DISFact/Assembly/WitnessStruckTargetCancel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.TargetTerm.withRes` | `DISFact/Assembly/WitnessStruckTargetCancel.lean` | theorem | proved |  |
+| P5.V.d2 | `DISFact.GE.struckTgtVirt` | `DISFact/Assembly/WitnessStruckTargetCancel.lean` | def | def |  |
+| P5.V.d2 | `DISFact.GE.struckEval_target_left` | `DISFact/Assembly/WitnessStruckTargetCancel.lean` | theorem | proved | [GE.14r] for `T_{T}Γ` on the cut with the loop left |
+| P5.V.d2 | `DISFact.GE.struckEval_target_right` | `DISFact/Assembly/WitnessStruckTargetCancel.lean` | theorem | proved | [GE.14r] for `T_{T}Γ` on the cut with the loop right |
+| P5.V.d2 | `DISFact.GE.norm_struck_target_cuts_le` | `DISFact/Assembly/WitnessStruckTargetCancel.lean` | theorem | proved | The three cuts of `T_{T}Γ`, in the evaluator |
 | P5.V.d2 | `DISFact.GE.tendsto_termEvalAt_target_real` | `DISFact/Assembly/WitnessStruckTargetReal.lean` | theorem | proved | The real cut of `T_{T}Γ` in the evaluator |
 | P5.V.d2 | `DISFact.GE.StruckRoute` | `DISFact/Assembly/WitnessStruckVirtual.lean` | structure | def | Routing of a virtual cut |
 | P5.V.d2 | `DISFact.GE.struckMinor` | `DISFact/Assembly/WitnessStruckVirtual.lean` | def | def |  |
@@ -7375,11 +7418,18 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E14i | `DISFact.GE.freePart` | `DISFact/Graphs/GraphExpr.lean` | def | def | Momenta before the cut step |
 | GE.E14 | `DISFact.GE.cutTarget` | `DISFact/Graphs/GraphExpr.lean` | def | def | On-shell minus component of a cut line |
 | GE.E14h | `DISFact.GE.cutMat` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut matrix |
+| GE.E14n | `DISFact.GE.hardCut` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard cut line |
+| GE.E14q | `DISFact.GE.hardCutOf` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard cut line of a term |
+| GE.E14u | `DISFact.GE.cutTerm` | `DISFact/Graphs/GraphExpr.lean` | def | def | The term whose photon momentum a cut line reads |
+| GE.E14u1 | `DISFact.GE.cutTerm_of_none` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E14u2 | `DISFact.GE.cutTerm_of_hardPlus_none` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E14u3 | `DISFact.GE.cutTerm_of_hard` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E14u4 | `DISFact.GE.cutTerm_of_subsingleton` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E14u6 | `DISFact.GE.cutTerm_of_length_le_one` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
+| GE.E14u5 | `DISFact.GE.cutTerm_of_ne` | `DISFact/Graphs/GraphExpr.lean` | theorem | proved |  |
 | GE.E14j | `DISFact.GE.cutSolve` | `DISFact/Graphs/GraphExpr.lean` | def | def | The solved minus components |
 | GE.E14c | `DISFact.GE.assembleD` | `DISFact/Graphs/GraphExpr.lean` | def | def | Full loop momenta in `d` dimensions |
 | GE.E14d | `DISFact.GE.assemble` | `DISFact/Graphs/GraphExpr.lean` | def | def | Four-dimensional full loop momenta |
-| GE.E14n | `DISFact.GE.hardCut` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard cut line |
-| GE.E14q | `DISFact.GE.hardCutOf` | `DISFact/Graphs/GraphExpr.lean` | def | def | The hard cut line of a term |
 | GE.E14a | `DISFact.GE.cutJac` | `DISFact/Graphs/GraphExpr.lean` | def | def | Cut Jacobian |
 | GE.E14l | `DISFact.GE.cutSlope` | `DISFact/Graphs/GraphExpr.lean` | def | def | Slope of the exact solve in a plus component |
 | GE.E14m | `DISFact.GE.hardMap` | `DISFact/Graphs/GraphExpr.lean` | def | def | B24 (a): on-shell hard kinematics and its Jacobian |
