@@ -69,3 +69,4 @@ Q-H2d5-off | decided | H2.d5 couplingPow off-diagonal m > j ≥ 1: Z_g from ct (
 Q-FLOW | decided | order of Dirac/colour products along fermion lines: always follow the line backwards along the fermion direction (row = ψ̄ end); Wilson lines by colour flow; audit all evaluators (lead 2026-12-17) | NOTES/questions/Q-FLOW.md
 Q-PDF-self | superseded by Q-TLEG | PDF graphs with a ggg/ghost vertex entirely on the target: keep scope-based 0; settle IsPDF exclusion before extending PDF chains [GE.E32] (B85) | NOTES/questions/Q-PDF-self.md
 Q-TLEG | decided | corrections on one target leg are part of T.amp = Collins's B (full leg propagators, no rungs); excluded from IsDIS and IsPDF | NOTES/questions/Q-TLEG.md
+Q-TIMELIKE | decided (A) | timelike target legs make the k = 2 ladder diverge like `1/η`; new H3 clause: total momentum leaving `T` on the left has square ≤ 0 (lead 2026-12-24; branch claude-h3-spacelike) | NOTES/questions/Q-TIMELIKE.md
