@@ -9,13 +9,16 @@ Decision of the project lead, 2026-12-04 (`NOTES/questions.md` Q-H3-witness, ame
 `gaussQuarkTarget` [H3.1.d3] whose amplitude vanishes unless every leg has `k⁻ < 0`. On its support
 every leg also has `k⁺ > 0`, so `k² = 2k⁺k⁻ − |k_T|² < 0`: every one-loop external invariant is
 spacelike or lightlike, there are no non-pinch ring zeros (B15) and every one-loop mass is `≥ 0`
-(so B17's mixed-sign `i0` limits do not arise). H3 and the statement of [P5.V] are unchanged;
-`gaussQuarkTarget` stays the H3.1 witness.
+(so B17's mixed-sign `i0` limits do not arise).
+
+Since 2026-12-24 (Q-TIMELIKE, option (A), project lead) H3 asks for a total momentum with square `≤ 0`.
+The Gaussian targets obey only the other clauses [H3.b1], and `spacelikeQuarkTarget` is also the H3.1
+witness: [H3.1] and [H3.1.g] are proved here, with unchanged statements.
 
 The cutoff in `k⁻` is the Lipschitz ramp `ψ(u) = min(1, max(0, −u))` [H3.1.d5], not a sharp
 indicator: H3's Hölder clause measures `collinearDist`, which contains `|Δk⁻|`. A ramp is bounded,
 so the decay clause is untouched; H3 follows from [H3.1.e] by the momentum-dependent version
-[H3.3] of [H3.2].
+[H3.3.e] of [H3.2.b].
 -/
 
 namespace DISFact
@@ -65,11 +68,11 @@ theorem TargetSubgraph.interior_prod_plus_ge {nf : ℕ} (T : TargetSubgraph nf) 
   rw [abs_div, abs_of_pos T.Pplus_pos, le_div_iff₀ T.Pplus_pos]
   exact (h.2.2.1 j).1
 
-/-- **[H3.3.c] Interior bound of an H3 amplitude:** if `T` obeys H3, then for every margin `δ > 0`
+/-- **[H3.3.f] Interior bound from the clauses [H3.b1]:** if `T` obeys them, then for every margin `δ > 0`
 and power `N` there is `K ≥ 0` with `|amp| ≤ K w_N` on interior configurations (the decay clause,
 with the small-`k⁺` factor bounded below by [H3.3.b]). -/
-theorem TargetSubgraph.CollinearScaling.interior_amp_le {nf : ℕ} {T : TargetSubgraph nf}
-    (hT : T.CollinearScaling) (legs : List (FieldKind nf × Bool))
+theorem TargetSubgraph.CollinearScalingBase.interior_amp_le {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScalingBase) (legs : List (FieldKind nf × Bool))
     (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
     (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx) {δ : ℝ} (hδ : 0 < δ) (N : ℝ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ ks, T.InteriorConserving δ legs ks →
@@ -90,14 +93,26 @@ theorem TargetSubgraph.CollinearScaling.interior_amp_le {nf : ℕ} {T : TargetSu
     _ ≤ C * T.decayWeight N ks := by rw [mul_comm]; exact h1
     _ ≤ max C 0 * T.decayWeight N ks := mul_le_mul_of_nonneg_right (le_max_left _ _) hW
 
-/-- **[H3.3] H3 is preserved by a bounded Hölder momentum-dependent weight:** if `T` obeys H3,
+/-- **[H3.3.c] Interior bound of an H3 amplitude:** if `T` obeys H3, then for every margin `δ > 0`
+and power `N` there is `K ≥ 0` with `|amp| ≤ K w_N` on interior configurations (the decay clause,
+with the small-`k⁺` factor bounded below by [H3.3.b]). -/
+theorem TargetSubgraph.CollinearScaling.interior_amp_le {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScaling) (legs : List (FieldKind nf × Bool))
+    (spins : (j : Fin legs.length) → (legs.get j).1.spinIdx)
+    (colors : (j : Fin legs.length) → (legs.get j).1.colorIdx) {δ : ℝ} (hδ : 0 < δ) (N : ℝ) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ ks, T.InteriorConserving δ legs ks →
+      ‖T.amp legs ks spins colors‖ ≤ K * T.decayWeight N ks :=
+  hT.toBase.interior_amp_le legs spins colors hδ N
+
+/-- **[H3.3.e] The clauses [H3.b1] are preserved by a bounded Hölder momentum-dependent weight:** if `T`
+obeys them,
 `w` is permutation-invariant with `‖w‖ ≤ B` and is Hölder with exponent `β ∈ (0, 1]` in `collinearDist` on interior
 configurations and across zero gluon plus ([H3.d3g]; B83, option (B), project lead 2026-12-18),
 and the amplitude obeys the decay bound `‖amp‖ ≤ K w_N` on the gluon-endpoint domain, then the
-reweighted target obeys H3, with the same `η` and Hölder exponent
+reweighted target obeys them, with the same `η` and Hölder exponent
 `min(α, β)`. -/
-theorem TargetSubgraph.CollinearScaling.mulMomWeight {nf : ℕ} {T : TargetSubgraph nf}
-    (hT : T.CollinearScaling)
+theorem TargetSubgraph.CollinearScalingBase.mulMomWeight {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScalingBase)
     (w : (legs : List (FieldKind nf × Bool)) → (Fin legs.length → LC) →
       ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
       ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ)
@@ -113,7 +128,7 @@ theorem TargetSubgraph.CollinearScaling.mulMomWeight {nf : ℕ} {T : TargetSubgr
     (hA : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ N : ℝ, ∃ K : ℝ, 0 ≤ K ∧
       ∀ (i : Fin legs.length) ks, T.GluonEndpointConserving δ legs i ks →
         ‖T.amp legs ks spins colors‖ ≤ K * T.decayWeight N ks) :
-    (T.mulMomWeight w hw).CollinearScaling where
+    (T.mulMomWeight w hw).CollinearScalingBase where
   support legs ks spins colors h := hT.support legs ks spins colors (right_ne_zero_of_mul h)
   leg_support legs ks spins colors h := hT.leg_support legs ks spins colors (right_ne_zero_of_mul h)
   conservation legs ks spins colors h :=
@@ -249,6 +264,33 @@ theorem TargetSubgraph.CollinearScaling.mulMomWeight {nf : ℕ} {T : TargetSubgr
           · exact hB legs ks spins colors
       _ = (B * max (max C 0) K + max (max L 0) (2 * B) * K) * d ^ min α β * S := by ring
 
+/-- **[H3.3] H3 is preserved by a bounded Hölder momentum-dependent weight:** if `T` obeys H3,
+`w` is permutation-invariant with `‖w‖ ≤ B` and is Hölder with exponent `β ∈ (0, 1]` in `collinearDist` on interior
+configurations and across zero gluon plus ([H3.d3g]; B83, option (B), project lead 2026-12-18),
+and the amplitude obeys the decay bound `‖amp‖ ≤ K w_N` on the gluon-endpoint domain, then the
+reweighted target obeys H3, with the same `η` and Hölder exponent
+`min(α, β)`. -/
+theorem TargetSubgraph.CollinearScaling.mulMomWeight {nf : ℕ} {T : TargetSubgraph nf}
+    (hT : T.CollinearScaling)
+    (w : (legs : List (FieldKind nf × Bool)) → (Fin legs.length → LC) →
+      ((j : Fin legs.length) → (legs.get j).1.spinIdx) →
+      ((j : Fin legs.length) → (legs.get j).1.colorIdx) → ℂ)
+    (hw : TargetLegAmplitude.ExchangeLaw w (fun _ => 1))
+    {B L β : ℝ} (hB0 : 0 ≤ B) (hB : ∀ legs ks spins colors, ‖w legs ks spins colors‖ ≤ B)
+    (hβ0 : 0 < β)
+    (hL : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ ks ks', T.InteriorConserving δ legs ks →
+      T.InteriorConserving δ legs ks' →
+        ‖w legs ks spins colors - w legs ks' spins colors‖ ≤ L * T.collinearDist ks ks' ^ β)
+    (hLg : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ (i : Fin legs.length) ks ks',
+      T.GluonEndpointConserving δ legs i ks → T.GluonEndpointConserving δ legs i ks' →
+        ‖w legs ks spins colors - w legs ks' spins colors‖ ≤ L * T.collinearDist ks ks' ^ β)
+    (hA : ∀ legs spins colors (δ : ℝ), 0 < δ → ∀ N : ℝ, ∃ K : ℝ, 0 ≤ K ∧
+      ∀ (i : Fin legs.length) ks, T.GluonEndpointConserving δ legs i ks →
+        ‖T.amp legs ks spins colors‖ ≤ K * T.decayWeight N ks) :
+    (T.mulMomWeight w hw).CollinearScaling :=
+  (hT.toBase.mulMomWeight w hw hB0 hB hβ0 hL hLg hA).toCollinearScaling
+    fun legs ks spins colors h => hT.spacelike legs ks spins colors (right_ne_zero_of_mul h)
+
 /-- **[H3.3.d]** For factors with `|aⱼ|, |bⱼ| ≤ 1`, `|∏ⱼ aⱼ − ∏ⱼ bⱼ| ≤ Σⱼ |aⱼ − bⱼ|`. -/
 theorem abs_prod_sub_prod_le_sum {n : ℕ} (a b : Fin n → ℝ) (ha : ∀ j, |a j| ≤ 1)
     (hb : ∀ j, |b j| ≤ 1) : |∏ j, a j - ∏ j, b j| ≤ ∑ j, |a j - b j| := by
@@ -343,10 +385,10 @@ theorem eq_of_quarkPairWeight_ne_zero {nf : ℕ} {f : Fin nf} {legs : List (Fiel
     all_goals simp at h
   · exact absurd rfl h
 
-/-- **[H3.1.h] The spacelike witness obeys H3** ([H3.3] with [H3.1.e]: the weight is bounded by
+/-- **[H3.1.h1] The spacelike witness obeys the clauses [H3.b1]** ([H3.3.e] with [H3.1.e]: the weight is bounded by
 `1` ([H3.1.c13]) and 1-Lipschitz in `Σⱼ |Δkⱼ⁻| ≤ collinearDist` ([H3.3.d], [H3.1.c14])). -/
-theorem spacelikeQuarkTarget_collinearScaling (nf : ℕ) (f : Fin nf) :
-    (spacelikeQuarkTarget nf f).CollinearScaling := by
+theorem spacelikeQuarkTarget_collinearScalingBase (nf : ℕ) (f : Fin nf) :
+    (spacelikeQuarkTarget nf f).CollinearScalingBase := by
   refine (gaussQuarkTarget_collinearScaling nf f).mulMomWeight spacelikeWeight spacelikeWeight_exchange zero_le_one
     (fun legs ks spins colors => ?_) one_pos
     (L := 1) (fun legs spins colors δ hδ ks ks' _ _ => ?_)
@@ -413,6 +455,26 @@ theorem spacelikeQuarkTarget_leg_spacelike (nf : ℕ) (f : Fin nf)
   have := mul_neg_of_pos_of_neg (hplus j) (hminus j)
   nlinarith [sq_nonneg ‖(ks j).perp‖]
 
+/-- **[H3.1.h] The spacelike witness obeys H3:** the clauses [H3.b1] by [H3.1.h1]; its only leg list is the
+quark pair, so the total momentum on the left is that of the quark leg, spacelike by [H3.1.i]. -/
+theorem spacelikeQuarkTarget_collinearScaling (nf : ℕ) (f : Fin nf) :
+    (spacelikeQuarkTarget nf f).CollinearScaling := by
+  refine (spacelikeQuarkTarget_collinearScalingBase nf f).toCollinearScaling
+    fun legs ks spins colors h => ?_
+  have hq : quarkPairWeight f legs spins colors ≠ 0 :=
+    left_ne_zero_of_mul (right_ne_zero_of_mul h)
+  have hd := spacelikeQuarkTarget_leg_spacelike nf f legs ks spins colors h
+  obtain rfl := eq_of_quarkPairWeight_ne_zero hq
+  have h0 : LC.dot (ks 0) (ks 0) ≤ 0 := (hd 0).2.2.le
+  have e1 : (∑ j with ([(FieldKind.quark f, true), (FieldKind.antiquark f, false)].get j).2 = true,
+      (ks j).plus) = (ks 0).plus := by simp [Finset.sum_filter, Fin.sum_univ_two]
+  have e2 : (∑ j with ([(FieldKind.quark f, true), (FieldKind.antiquark f, false)].get j).2 = true,
+      (ks j).minus) = (ks 0).minus := by simp [Finset.sum_filter, Fin.sum_univ_two]
+  have e3 : (∑ j with ([(FieldKind.quark f, true), (FieldKind.antiquark f, false)].get j).2 = true,
+      (ks j).perp) = (ks 0).perp := by simp [Finset.sum_filter, Fin.sum_univ_two]
+  rw [e1, e2, e3]
+  exact h0
+
 /-- **[H3.1.j] The spacelike witness has a nonzero tree-level quark density:** at
 `k = (½, −1, 0_T)` the integrand [H3.d4] is `3 · tr[(γ⁺/2) γ⁻] · e^{−2} = 6 e^{−2}` (`ψ(−1) = 1`,
 and each of the two legs contributes `e^{−|k⁻|} = e^{−1}`). -/
@@ -463,5 +525,29 @@ theorem exists_collinearScaling_spacelike_quarkDensity_ne_zero (nf : ℕ) (f : F
     ⟨1 / 2, -1, 0⟩, by
       rw [spacelikeQuarkTarget_treeQuarkDensity]
       exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.2 (Real.exp_pos _).ne')⟩
+
+/-- **[H3.1] H3 is not vacuous:** some target subgraph with a nonzero two-quark amplitude
+satisfies collinear scaling, including per-leg support, momentum conservation, decay faster
+than any power, Hölder continuity in the interior of the support, and a spacelike total momentum.
+Witness, old → new (Q-TIMELIKE, project lead 2026-12-24): [H3.1.d1] `gaussTarget` → [H3.1.d4]
+`spacelikeQuarkTarget`; the statement is unchanged. -/
+theorem exists_collinearScaling_nontrivial (nf : ℕ) (f : Fin nf) :
+    ∃ T : TargetSubgraph nf, T.CollinearScaling ∧
+      ∃ ks spins colors, T.amp [(.quark f, true), (.antiquark f, false)] ks spins colors ≠ 0 := by
+  refine ⟨spacelikeQuarkTarget nf f, spacelikeQuarkTarget_collinearScaling nf f, ?_⟩
+  by_contra hcon
+  push Not at hcon
+  have h := spacelikeQuarkTarget_treeQuarkDensity nf f
+  simp only [TargetSubgraph.treeQuarkDensity, hcon, mul_zero, Finset.sum_const_zero] at h
+  exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.2 (Real.exp_pos _).ne') h.symm
+
+/-- **[H3.1.g] Quark-only witness, summary:** for every flavor `f` there is a target obeying H3
+whose tree-level quark density is nonzero. Witness, old → new (Q-TIMELIKE, project lead 2026-12-24):
+[H3.1.d3] `gaussQuarkTarget` → [H3.1.d4] `spacelikeQuarkTarget`; the statement is unchanged. -/
+theorem exists_collinearScaling_quarkDensity_ne_zero (nf : ℕ) (f : Fin nf) :
+    ∃ T : TargetSubgraph nf, T.CollinearScaling ∧ ∃ k, T.treeQuarkDensity f k ≠ 0 :=
+  ⟨spacelikeQuarkTarget nf f, spacelikeQuarkTarget_collinearScaling nf f, ⟨1 / 2, -1, 0⟩, by
+    rw [spacelikeQuarkTarget_treeQuarkDensity]
+    exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.2 (Real.exp_pos _).ne')⟩
 
 end DISFact
