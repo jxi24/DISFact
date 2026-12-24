@@ -201,10 +201,12 @@ import DISFact.Assembly.WitnessStruckCancel
 import DISFact.Assembly.WitnessStruckCoord
 import DISFact.Assembly.WitnessStruckCore
 import DISFact.Assembly.WitnessStruckCuts
+import DISFact.Assembly.WitnessStruckEdge
 import DISFact.Assembly.WitnessStruckIntegrable
 import DISFact.Assembly.WitnessStruckKernel
 import DISFact.Assembly.WitnessStruckLine
 import DISFact.Assembly.WitnessStruckLink
+import DISFact.Assembly.WitnessStruckPhoton
 import DISFact.Assembly.WitnessStruckPole
 import DISFact.Assembly.WitnessStruckProjected
 import DISFact.Assembly.WitnessStruckRays
