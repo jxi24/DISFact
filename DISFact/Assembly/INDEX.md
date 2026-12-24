@@ -458,6 +458,22 @@ R.15a.3.p2j | DISFact.ctHandbag_partner_sum_eq_zero | FactorizeRemainder.lean:79
 R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | FactorizeRemainder.lean:891 | The antiquark-flow partner identity (B63, decision (A), project lead 2026-12-14)
 R.15a.3.p2n | DISFact.remainderUVValueD_eq_zero_of_lowOrder | FactorizeRemainder.lean:985 | At `gPower = k ≤ 1` the UV value [R.15a.d1] of every DIS cut graph is `0`
 R.15a.3.p2.v17 | DISFact.remainderUVValueD_eq_zero_of_not_vertexClass | FactorizeRemainder.lean:1000 | (V5) The zero lemma at `k = 2`
+P4.h11.c1.p1 | DISFact.GE.ltFlip | FlatParity.lean:18 | `l̸_T → −l̸_T` in one term of a flat line
+P4.h11.c1.p2 | DISFact.GE.flipLT | FlatParity.lean:22 | `l̸_T → −l̸_T` in a flat line
+P4.h11.c1.p3 | DISFact.GE.ltCount_append | FlatParity.lean:26 | The number of `l̸_T` is additive
+P4.h11.c1.p4 | DISFact.GE.flipLT_fone | FlatParity.lean:31 | The unit line has no `l̸_T`
+P4.h11.c1.p4 | DISFact.GE.flipLT_append | FlatParity.lean:35 | The reversal of a sum of lines
+P4.h11.c1.p4 | DISFact.GE.flipLT_fsmul | FlatParity.lean:39 | The reversal of a multiple of a line
+P4.h11.c1.p4 | DISFact.GE.flipLT_fmul | FlatParity.lean:47 | The reversal of a product of lines
+P4.h11.c1.p4 | DISFact.GE.flipLT_foldr | FlatParity.lean:57 | The reversal of an ordered product of lines
+P4.h11.c1.p5 | DISFact.GE.cdrTermEps_ltFlip | FlatParity.lean:64 | The extra-dimensional average [N.E1] of a term does not see the sign of `l̸_T`
+P4.h11.c1.p6 | DISFact.GE.flatMatD_flipLT | FlatParity.lean:79 | The Dirac matrix [GE.E24g] of a flat line in the `r = 2` scheme does not see...
+P4.h11.c1.p7 | DISFact.GE.ltCoeff_neg_dir | FlatParity.lean:104 | The regulated coefficient [GE.E21a] is odd in the direction
+P4.h11.c1.p8 | DISFact.GE.momLine_neg_dir | FlatParity.lean:113 | Slashed line momenta [GE.E21b] at the reversed direction
+P4.h11.c1.p9 | DISFact.GE.sqD_neg_dir | FlatParity.lean:118 | Squared line momenta [GE.E21c] are even in the direction
+P4.h11.c1.p10 | DISFact.GE.flipLT_matLine | FlatParity.lean:123 | Dirac insertions carry no `l̸_T`
+P4.h11.c1.p11 | DISFact.GE.quarkLineD_neg_dir | FlatParity.lean:145 | Quark lines [GE.E22] at the reversed direction
+P4.h11.c1.p12 | DISFact.GE.labelsPaired_flipLT | FlatParity.lean:159 | Label counts do not see the reversal [GE.E24z3]
 P4.h13.z1 | DISFact.HardKernelReal.quarkContraction_line | HardKernelCt.lean:25 | Colour and spin contraction of a single quark line
 P4.h13.z2 | DISFact.HardKernelReal.quarkDISNumerator_line | HardKernelCt.lean:94 | [G.37.E28] for a chain without gluons whose word is `γ^ρ k̸ γ_ρ` with coeffic...
 P4.h13.z3 | DISFact.HardKernelReal.lead_ctCurrent | HardKernelCt.lean:154 | A `ctCurrent` vertex in the metric mode
@@ -1259,10 +1275,132 @@ P4.h10.a.c9 | DISFact.OrderTwo.skelOK_of_region | OrderTwoClassify.lean:574 | Th
 P4.h10.a.c10 | DISFact.OrderTwo.fin4_ext | OrderTwoClassify.lean:758 | A function on four values is fixed by its values
 P4.h10.a.c11 | DISFact.OrderTwo.flav_eq | OrderTwoClassify.lean:764 | Flavour conservation along the quark flow of a shape leaves the flavours of t...
 P4.h10.a.1 | DISFact.OrderTwo.mem_labellings_of_region_qqg | OrderTwoClassify.lean:794 | Classification without counterterms
+P4.h11.d1 | DISFact.OrderTwo.ladderParton | OrderTwoLadder.lean:27 | The parton of the ladder
+P4.h11.d2 | DISFact.OrderTwo.pdfLadder | OrderTwoLadder.lean:33 | The PDF ladder
+P4.h11.a1 | DISFact.OrderTwo.pdfLadder_incidence | OrderTwoLadder.lean:49 | The DIS ladder and the PDF ladder have the same incidence data
+P4.h11.a2 | DISFact.OrderTwo.pdfLadder_wilson_paths | OrderTwoLadder.lean:56 | Every eikonal half-edge of the PDF ladder is on an operator-to-cut path
+P4.h11.a3 | DISFact.OrderTwo.pdfLadder_isPDF | OrderTwoLadder.lean:71 | The PDF ladder is a PDF cut graph for its parton
+P4.h11.a4 | DISFact.OrderTwo.pdfLadder_mem_pdfGraphs | OrderTwoLadder.lean:149 | The PDF ladder is an order-two PDF graph
+P4.h11.a5 | DISFact.OrderTwo.card_labellings_pdfLadder | OrderTwoLadder.lean:157 | The PDF ladder has `5! · 12!` labellings
+P4.h11.a6 | DISFact.OrderTwo.card_labellings_ladder | OrderTwoLadder.lean:168 | The DIS ladder has `5! · 12!` labellings
+P4.h11.b1 | DISFact.OrderTwo.card_skelSet | OrderTwoLadder.lean:186 | The number of vertices of the content `c`
+P4.h11.b2 | DISFact.OrderTwo.sum_region_card_three | OrderTwoLadder.lean:201 | In a graph with the skeleton of the ladder, the region `{T, x, y}` is the onl...
+P4.h11.b3 | DISFact.OrderTwo.regionTermExpr_of_isMin | OrderTwoLadder.lean:224 | For a minimal region in the order [RG.8] (no region has a larger collinear pa...
+P4.h11.b4 | DISFact.OrderTwo.regionTermExpr_ladder_top | OrderTwoLadder.lean:237 | `{T, x, y}` is minimal in the ladder, so its region term is `T_R Γ`
+P4.h11.b5a | DISFact.OrderTwo.isLimCont_mul | OrderTwoLadder.lean:259 | One direction of [P4.h11.b5]
+P4.h11.b5 | DISFact.OrderTwo.limCont_eq_mul | OrderTwoLadder.lean:276 | The continued limit [P0.d41] is fixed by the values at `Re ε < 0`
+P4.h11.c1.g0 | DISFact.OrderTwo.ladderChain | OrderTwoLadderChain.lean:23 | The chain of the ladder along the fermion flow
+P4.h11.c1.g1 | DISFact.OrderTwo.ladder_cutReps | OrderTwoLadderChain.lean:26 | The cut lines of the ladder
+P4.h11.c1.g1a | DISFact.OrderTwo.ladderLit | OrderTwoLadderChain.lean:37 | The representative with its data written out, for the finite checks
+P4.h11.c1.g1b | DISFact.OrderTwo.ladderLit_eq | OrderTwoLadderChain.lean:49 | The literal graph is the representative
+P4.h11.c1.g2 | DISFact.OrderTwo.ladderLit_oneGluonLine | OrderTwoLadderChain.lean:52 | The gluon line of the ladder
+P4.h11.c1.g2 | DISFact.OrderTwo.ladder_oneGluonLine | OrderTwoLadderChain.lean:66 | The gluon line of the ladder, on the representative
+P4.h11.c1.g3 | DISFact.OrderTwo.ladderLit_openChain | OrderTwoLadderChain.lean:70 | The open chain of the ladder [GE.E24b]
+P4.h11.c1.g3 | DISFact.OrderTwo.ladder_openChain | OrderTwoLadderChain.lean:77 | The open chain, on the representative
+P4.h11.c1.g4 | DISFact.OrderTwo.ladderLit_quarkAttach | OrderTwoLadderChain.lean:82 | The quark attachments of the region `{T, x, y}`, on the literal graph
+P4.h11.c1.g4 | DISFact.OrderTwo.ladder_quarkAttach | OrderTwoLadderChain.lean:93 | The quark attachments of the region `{T, x, y}`
+P4.h11.c1.g5b | DISFact.OrderTwo.mem_hardAttach_iff | OrderTwoLadderChain.lean:99 | Membership in the hard ends [RG.11.d2]
+P4.h11.c1.g5a | DISFact.OrderTwo.ladder_mem_hardAttach | OrderTwoLadderChain.lean:106 | Hard ends of the lines that enter the hard part of `{T, x, y}`
+P4.h11.c1.g5 | DISFact.OrderTwo.ladder_gluon_not_mem_hardAttach | OrderTwoLadderChain.lean:113 | The gluon is inside the region `{T, x, y}`
+P4.h11.c1.g8 | DISFact.GE.gluonTermsD_cut_base | OrderTwoLadderFlip.lean:20 | A cut gluon line with the numerator of the base term is `−g^{μν}` [GE.E23a]
+P4.h11.c1.w0 | DISFact.GE.LoopFlip.quarkRegionTerm_term | OrderTwoLadderFlip.lean:31 | The region term commutes with a signed loop relabelling
+P4.h11.c1.g6 | DISFact.OrderTwo.ladderLit_oneGluonChain | OrderTwoLadderFlip.lean:47 | The ladder has one gluon line on one open chain, on the literal graph
+P4.h11.c1.g6 | DISFact.OrderTwo.ladder_oneGluonChain | OrderTwoLadderFlip.lean:79 | The ladder has one gluon line on one open chain [R.15a.3.p2.v59w]
+P4.h11.c1.g7 | DISFact.OrderTwo.ladder_pairCuts | OrderTwoLadderFlip.lean:84 | The projection of the region term is on chain lines, not on the target lines
+P4.h11.c1.d6 | DISFact.OrderTwo.topTerm | OrderTwoLadderFlip.lean:94 | The region term on the representative, for a routing `R`
+P4.h11.c1.w1 | DISFact.OrderTwo.topTerm_neg_dir | OrderTwoLadderFlip.lean:99 | The pre-integrand of the region term is even in the regulated direction
+P4.h11.c1.w2 | DISFact.OrderTwo.LadderRoute.exists_flip | OrderTwoLadderFlip.lean:140 | Two routings of the ladder differ by a signed loop relabelling
+P4.h11.c1.w2a | DISFact.OrderTwo.LadderRoute.targetLoop_eq | OrderTwoLadderFlip.lean:174 | The hard-cut coordinate [RG.11.d12] on the representative
+P4.h11.c1.d6a | DISFact.OrderTwo.pairMom | OrderTwoLadderFlip.lean:210 | The loop momenta of the pair `(p, l)`
+P4.h11.c1.d7 | DISFact.OrderTwo.topInt | OrderTwoLadderFlip.lean:216 | The integrand of `T_{T,x,y}` in the blob variables `p = (p⁻, p_T)` and the gl...
+P4.h11.c1.w3 | DISFact.OrderTwo.topInt_flip | OrderTwoLadderFlip.lean:227 | Change of routing in the integrand
+P4.h11.c1.d8 | DISFact.OrderTwo.topValue | OrderTwoLadderFlip.lean:293 | The integral of the region term over `p` and `l`
+P4.h11.c1.w4 | DISFact.OrderTwo.topValue_eq | OrderTwoLadderFlip.lean:299 | The integral does not depend on the routing
+P4.h11.c1.d1 | DISFact.OrderTwo.ladderRep | OrderTwoLadderRoute.lean:24 | The representative of the DIS ladder [P4.h10.a.d6]
+P4.h11.c1.r1 | DISFact.OrderTwo.ladderFrame | OrderTwoLadderRoute.lean:30 | Every conserved flow on the ladder is fixed by its values on the target leg `...
+P4.h11.c1.d2 | DISFact.OrderTwo.LadderRoute | OrderTwoLadderRoute.lean:68 | The routings of the ladder in use
+P4.h11.c1.r2 | DISFact.OrderTwo.ladder_loopCoeff | OrderTwoLadderRoute.lean:83 | The loop coefficients of a line of the ladder
+P4.h11.c1.r3 | DISFact.OrderTwo.ladderRep_not_mem_regionUnion | OrderTwoLadderRoute.lean:90 | The photon vertices of the ladder are in no region
+P4.h11.c1.r4 | DISFact.OrderTwo.ladderRep_hasSkel | OrderTwoLadderRoute.lean:99 | The numbering of the representative by its own labels is a skeleton
+P4.h11.c1.r5 | DISFact.OrderTwo.ladderRep_isRegion | OrderTwoLadderRoute.lean:106 | The target, `x` and `y` form a region of the ladder
+P4.h11.c1.r5a | DISFact.OrderTwo.skelSet_top | OrderTwoLadderRoute.lean:111 | The vertices of [P4.h11.c1.r5]
+P4.h11.c1.r6 | DISFact.OrderTwo.ladderRep_seenQ | OrderTwoLadderRoute.lean:118 | The `q` search on a relabelled ladder reaches both currents
+P4.h11.c1.r7 | DISFact.OrderTwo.ladder_qCoeff | OrderTwoLadderRoute.lean:151 | `q` runs through the line `c c'` only, for a routing that keeps `q` off the r...
+P4.h11.c1.r7a | DISFact.OrderTwo.ladderRep_loops | OrderTwoLadderRoute.lean:172 | The ladder has two loops
+P4.h11.c1.r7b | DISFact.OrderTwo.exists_two | OrderTwoLadderRoute.lean:176 | The two elements of `Fin 2`
+P4.h11.c1.r7c | DISFact.OrderTwo.hardDirs_two | OrderTwoLadderRoute.lean:181 | The candidate directions [GE.E27d] with two loops that vanish on loop `k`
+P4.h11.c1.r8 | DISFact.OrderTwo.ladderRoute_of_coord | OrderTwoLadderRoute.lean:196 | Two loops
+P4.h11.c1.r9 | DISFact.OrderTwo.exists_ladderRoute | OrderTwoLadderRoute.lean:271 | Every routing [GE.7] of a labelling of the ladder has one target loop and one...
+P4.h11.c1.r10 | DISFact.OrderTwo.ladder_hardShape | OrderTwoLadderRoute.lean:307 | One hard direction
+P4.h11.c1.t1 | DISFact.GE.solveLoops_two_cut | OrderTwoLadderTerm.lean:22 | Solve loops [GE.E14g] of two cut lines
+P4.h11.c1.t2 | DISFact.GE.momSub_comp_id | OrderTwoLadderTerm.lean:103 | The identity substitution on the right [GE.10]
+P4.h11.c1.t3 | DISFact.GE.hardSub_apply_of_all | OrderTwoLadderTerm.lean:117 | The hard-part substitution [RG.11.d4] when every loop flows into the hard part
+P4.h11.c1.t4 | DISFact.GE.uvSubsOf_eq_nil_of_lines | OrderTwoLadderTerm.lean:132 | No UV subtraction [GE.19a] if every loop runs through a target leg or a cut line
+P4.h11.c1.t4a | DISFact.GE.kind_vtx_relabel | OrderTwoLadderTerm.lean:169 | The kind of the vertex of a relabelled half-edge
+P4.h11.c1.d3 | DISFact.GE.quarkRegionTerm | OrderTwoLadderTerm.lean:175 | The term of [RG.11.d8] with one quark attachment on each side
+P4.h11.c1.d3a | DISFact.GE.quarkRegionTerm_lsub_hard | OrderTwoLadderTerm.lean:179 | Lines of the hard part see the projected momenta
+P4.h11.c1.d3b | DISFact.GE.quarkRegionTerm_lsub_of_not | OrderTwoLadderTerm.lean:186 | Other lines keep their substitution
+P4.h11.c1.d3c | DISFact.GE.quarkRegionTerm_gnum_of_not | OrderTwoLadderTerm.lean:193 | Gluons that do not enter the hard part keep their numerator
+P4.h11.c1.d3d | DISFact.GE.quarkRegionTerm_hardPlus | OrderTwoLadderTerm.lean:199 | The hard-cut coordinate reads the routing only
+P4.h11.c1.d4 | DISFact.OrderTwo.ladderTop | OrderTwoLadderTerm.lean:213 | The region `{T, x, y}` of the representative
+P4.h11.c1.t5 | DISFact.OrderTwo.LadderRoute.coords | OrderTwoLadderTerm.lean:216 | The coordinate lines of a routing [P4.h11.c1.d2]
+P4.h11.c1.t6 | DISFact.OrderTwo.LadderRoute.two | OrderTwoLadderTerm.lean:243 | The loop coefficients of the line `c c'`
+P4.h11.c1.t7 | DISFact.OrderTwo.LadderRoute.inflow | OrderTwoLadderTerm.lean:256 | Both loops flow into the hard part of `{T, x, y}`
+P4.h11.c1.t8 | DISFact.OrderTwo.LadderRoute.hardMom | OrderTwoLadderTerm.lean:271 | The hard cut line of the region term sees `p⁺ − l⁺` and `q` only
+P4.h11.c1.t8a | DISFact.OrderTwo.LadderRoute.gluonMom | OrderTwoLadderTerm.lean:293 | The momentum of the gluon
+P4.h11.c1.t9 | DISFact.OrderTwo.ladder_field_ne | OrderTwoLadderTerm.lean:310 | No line of the ladder is eikonal
+P4.h11.c1.t10 | DISFact.OrderTwo.ladder_eikCoord | OrderTwoLadderTerm.lean:316 | No eikonal coordinates on a labelling of the ladder
+P4.h11.c1.t11 | DISFact.OrderTwo.ladder_cutReps_relabel | OrderTwoLadderTerm.lean:325 | The two cut lines of a labelling of the ladder
+P4.h11.c1.t11a | DISFact.OrderTwo.ladder_quarkAttach_relabel | OrderTwoLadderTerm.lean:333 | The quark attachments of the image of `{T, x, y}`
+P4.h11.c1.d5 | DISFact.OrderTwo.ladderTerm | OrderTwoLadderTerm.lean:341 | The region term of a labelling
+P4.h11.c1.t12 | DISFact.OrderTwo.ladderTerm_unrelabel | OrderTwoLadderTerm.lean:348 | The region term pulls back to that of the representative
+P4.h11.c1.t13 | DISFact.OrderTwo.ladderTerm_twoCut | OrderTwoLadderTerm.lean:364 | The two-cut data [P4.h11.v.d1] of the region term of every labelling
+P4.h11.c1.v1 | DISFact.OrderTwo.ladder_hardShape_relabel | OrderTwoLadderTop.lean:22 | The hard loop [GE.E27g] of every labelling is the gluon loop
+P4.h11.c1.v2 | DISFact.OrderTwo.ladder_uvSubsOf_relabel | OrderTwoLadderTop.lean:36 | No UV subtraction on a labelling of the ladder
+P4.h11.c1.v3 | DISFact.OrderTwo.ladder_onShellInsertion | OrderTwoLadderTop.lean:54 | The ladder has no on-shell self-energy insertion [GE.E27b]
+P4.h11.c1.v4 | DISFact.OrderTwo.ladderTerm_preIntegrandD | OrderTwoLadderTop.lean:152 | The pre-integrand of the region term transports to the representative
+P4.h11.c1.v5 | DISFact.OrderTwo.ladderTerm_hardValueOne | OrderTwoLadderTop.lean:175 | The hard loop's value [GE.E29n] of the region term
+P4.h11.c1.v5a | DISFact.OrderTwo.integral_fun_unique | OrderTwoLadderTop.lean:213 | An integral over a one-element family
+P4.h11.c1.v5b | DISFact.OrderTwo.integral_one_loop | OrderTwoLadderTop.lean:220 | With two loops the outer integral of a DIS term is over one momentum
+P4.h11.c1.v5c | DISFact.OrderTwo.ctCoeff_base_route | OrderTwoLadderTop.lean:231 | The counterterm coefficient of a base term does not read the routing
+P4.h11.c1.v6 | DISFact.OrderTwo.evalD_ladder_relabel | OrderTwoLadderTop.lean:238 | The value of `T_{T,x,y}` on a labelling of the ladder as a continued limit of...
+P4.h11.c1.v7a | DISFact.OrderTwo.limCont_congr_mul | OrderTwoLadderTop.lean:274 | Equal prefactors and equal integrals give equal continued limits
+P4.h11.c1.v7 | DISFact.OrderTwo.evalD_ladder_relabel_eq | OrderTwoLadderTop.lean:281 | Two labellings of the ladder have the same value of `T_{T,x,y}`, at every `ε`
+P4.h11.c1.v8 | DISFact.OrderTwo.exists_relabel_of_mem | OrderTwoLadderTop.lean:299 | A labelling is a relabelled graph
+P4.h11.c1.v8c | DISFact.OrderTwo.exists_relabel_of_skel | OrderTwoLadderTop.lean:305 | A graph with the skeleton of a shape is a relabelling of the representative
+P4.h11.c1.v8a | DISFact.OrderTwo.skelSet_image | OrderTwoLadderTop.lean:315 | The content `{T, x, y}` of a numbering that is the image of the vertices of t...
+P4.h11.c1.v8b | DISFact.OrderTwo.skelSet_relabel | OrderTwoLadderTop.lean:328 | The region `{T, x, y}` of a labelling is the image of that of the representative
+P4.h11.c1.v9 | DISFact.OrderTwo.evalD_ladder_of_skel | OrderTwoLadderTop.lean:348 | The value of `T_{T,x,y}` on a graph with the skeleton of the ladder is that o...
+P4.h11.c0a | DISFact.OrderTwo.evalD_approx_disExpr_of_one | OrderTwoLadderValue.lean:31 | The value of `T_A Γ` for a routing with one hard direction `c` along the loop...
+P4.h11.c0b | DISFact.OrderTwo.pdfGraphValue_of_one | OrderTwoLadderValue.lean:65 | The value of a PDF graph for a routing with one hard direction
+P4.h11.c1a | DISFact.OrderTwo.ladder_flow | OrderTwoLadderValue.lean:95 | The quark flow of the ladder, in both orientations
+P4.h11.c1b | DISFact.OrderTwo.HasSkel.quark_partner | OrderTwoLadderValue.lean:112 | Lines of a skeleton
+P4.h11.c1c | DISFact.OrderTwo.HasSkel.quark_unique | OrderTwoLadderValue.lean:127 | Two quark half-edges at a vertex of a skeleton with the same partner vertex a...
+P4.h11.c1d | DISFact.OrderTwo.quarkOff_pair | OrderTwoLadderValue.lean:145 | The other end of a quark line off the target is again such a half-edge
+P4.h11.c1e | DISFact.OrderTwo.ladder_isTree | OrderTwoLadderValue.lean:158 | The quark lines of the ladder off the target lie on the spanning tree [GE.7d]...
+P4.h11.c1f | DISFact.OrderTwo.ladder_coord | OrderTwoLadderValue.lean:359 | Loop coordinates of the ladder
 P4.h10.a.s1a | DISFact.OrderTwo.SkelDIS | OrderTwoMembers.lean:21 | Conditions on a skeleton that make the graph a DIS graph
 P4.h10.a.s1b | DISFact.OrderTwo.skelDIS_shape | OrderTwoMembers.lean:33 | The shapes satisfy [P4.h10.a.s1a]
 P4.h10.a.s1 | DISFact.OrderTwo.isDIS_of_hasSkel | OrderTwoMembers.lean:38 | A well-formed graph whose skeleton satisfies [P4.h10.a.s1a] is a DIS graph
 P4.h10.a.s2 | DISFact.OrderTwo.OrderTwoShape.graph_mem_disGraphs | OrderTwoMembers.lean:198 | Every representative [P4.h10.a.d6] is an order-two DIS graph
+P4.h10.r.d1 | DISFact.OrderTwo.reachB | OrderTwoRegionList.lean:27 | `w` is reached from `v` in at most `k` steps along half-edges with `ok`
+P4.h10.r.h1 | DISFact.OrderTwo.reachB_sound | OrderTwoRegionList.lean:34 | [P4.h10.r.d1] gives a path
+P4.h10.r.d2 | DISFact.OrderTwo.RegionCheck | OrderTwoRegionList.lean:48 | The region clauses [RG.5] for the vertex set `A`, on the incidence data
+P4.h10.r.h2 | DISFact.OrderTwo.isRegion_of_check | OrderTwoRegionList.lean:76 | Region from the check
+P4.h10.r.d2a | (instance) | OrderTwoRegionList.lean:156 | The check [P4.h10.r.d2] is decidable
+P4.h10.r.d3 | DISFact.OrderTwo.skelPh | OrderTwoRegionList.lean:170 | The photon vertices of a skeleton
+P4.h10.r.d4 | DISFact.OrderTwo.skelTg | OrderTwoRegionList.lean:173 | The target of a skeleton
+P4.h10.r.d5 | DISFact.OrderTwo.repQl | OrderTwoRegionList.lean:176 | The quark half-edges of [P4.h10.a.d4]; `g`
+P4.h10.r.d6 | DISFact.OrderTwo.repQlW | OrderTwoRegionList.lean:180 | The quark half-edges of [P4.h10.a.d4e]
+P4.h10.r.h3 | DISFact.OrderTwo.isRegion_repGraph | OrderTwoRegionList.lean:184 | Regions of the representatives with two target legs [P4.h10.a.d4]
+P4.h10.r.h4 | DISFact.OrderTwo.isRegion_repGraphW | OrderTwoRegionList.lean:201 | Regions of the representatives with two target gluons [P4.h10.a.d4e]
+P4.h10.r.d7 | DISFact.OrderTwo.skelSet | OrderTwoRegionList.lean:215 | The vertices of the content `c` in a graph with numbering `V`
+P4.h10.r.d7a | DISFact.OrderTwo.mem_skelSet | OrderTwoRegionList.lean:219 | Membership in [P4.h10.r.d7]
+P4.h10.r.h5 | DISFact.OrderTwo.OrderTwoShape.isRegion_graph | OrderTwoRegionList.lean:227 | Every representative has a skeleton numbering for which all listed contents [...
+P4.h10.r1 | DISFact.OrderTwo.isRegion_skelSet | OrderTwoRegionList.lean:257 | Converse of [P4.h10.a.3]
+P4.h10.r2 | DISFact.OrderTwo.skelRegion | OrderTwoRegionList.lean:274 | The region with content `c`
+P4.h10.r3 | DISFact.OrderTwo.skelRegion_bijective | OrderTwoRegionList.lean:281 | The regions of a graph with the skeleton of a shape are exactly the listed co...
+P4.h10.r | DISFact.OrderTwo.sum_region_eq_contents | OrderTwoRegionList.lean:301 | Region sums of the shapes
 P4.h10.a.d11 | DISFact.OrderTwo.ctStruck | OrderTwoRegions.lean:25 | The quark line `T – cur – ctQuark – cur – T`, with the counterterm on side `l...
 P4.h10.a.c12 | DISFact.OrderTwo.ctStruck_wf | OrderTwoRegions.lean:40 | [P4.h10.a.d11] is well-formed
 P4.h10.a.2 | DISFact.OrderTwo.mem_labellings_ctStruck | OrderTwoRegions.lean:70 | Classification of the `ctQuark` graphs
@@ -1327,11 +1465,52 @@ P4.h10.a.d10 | DISFact.IsShape | OrderTwoSkeleton.lean:648 | `(n, J, sx, sy)` is
 P4.h10.a.d9a | DISFact.decSkelOK | OrderTwoSkeleton.lean:654 | [P4.h10.a.d9] is decidable
 P4.h10.a.d10a | DISFact.decIsShape | OrderTwoSkeleton.lean:670 | [P4.h10.a.d10] is decidable
 P4.h10.a.m18 | DISFact.isShape_of_skelOK | OrderTwoSkeleton.lean:678 | A skeleton with the properties [P4.h10.a.d9] is the skeleton of a shape, up t...
+P4.h10.s1 | DISFact.OrderTwo.HasSkel.map | OrderTwoSum.lean:30 | Skeletons transport along an isomorphism of cut graphs
+P4.h10.s2 | DISFact.OrderTwo.HasSkel.eq_of_same | OrderTwoSum.lean:62 | Two skeletons with the same numbering of the vertices agree
+P4.h10.s3 | DISFact.OrderTwo.HasSkel.vertices_eq | OrderTwoSum.lean:89 | Two numberings of the vertices of a graph with a skeleton agree up to the exc...
+P4.h10.s4a | DISFact.OrderTwo.next_injOn | OrderTwoSum.lean:125 | The quark flow of a shape is injective away from the target
+P4.h10.s4b | DISFact.OrderTwo.shape_eq_of_skel | OrderTwoSum.lean:131 | Shape and orientation are fixed by the skeleton, also up to the exchange of t...
+P4.h10.s4 | DISFact.OrderTwo.HasSkel.shape_unique | OrderTwoSum.lean:140 | The skeleton of a shape is unique
+P4.h10.s5 | DISFact.OrderTwo.hasSkel_of_mem_labellings | OrderTwoSum.lean:156 | A relabelling of a representative has the skeleton of its shape
+P4.h10.s6 | DISFact.OrderTwo.labellings_subset | OrderTwoSum.lean:166 | The labellings of an order-two DIS graph are order-two DIS graphs
+P4.h10.s7 | DISFact.OrderTwo.eq_of_mem_labellings_graph | OrderTwoSum.lean:174 | The labelling classes of the live shapes are disjoint
+P4.h10.s8a | DISFact.OrderTwo.ctStruck_target | OrderTwoSum.lean:194 | The vertex `0` is the target of [P4.h10.a.d11]
+P4.h10.s8 | DISFact.OrderTwo.ctStruck_isDIS | OrderTwoSum.lean:205 | The struck line with a `ctQuark` insertion [P4.h10.a.d11] is a DIS cut graph
+P4.h10.s9 | DISFact.OrderTwo.ctStruck_mem_disGraphs | OrderTwoSum.lean:233 | [P4.h10.a.d11] is an order-two DIS graph
+P4.h10.s10 | DISFact.OrderTwo.eq_of_mem_labellings_ctStruck | OrderTwoSum.lean:242 | The labelling classes of [P4.h10.a.d11] are disjoint
+P4.h10.s11 | DISFact.OrderTwo.liveShapes | OrderTwoSum.lean:271 | The live shapes [P4.h10.a.d14]
+P4.h10.s11a | DISFact.OrderTwo.mem_liveShapes | OrderTwoSum.lean:274 | Membership in [P4.h10.s11]
+P4.h10.s12 | DISFact.OrderTwo.LiveClass | OrderTwoSum.lean:279 | Index of the labelling classes that carry the order-two region sum
+P4.h10.s12a | DISFact.OrderTwo.LiveClass.graph | OrderTwoSum.lean:283 | The representative of a class [P4.h10.s12]
+P4.h10.s12c | DISFact.OrderTwo.LiveClass.graph_shape | OrderTwoSum.lean:289 | The representative of a live shape
+P4.h10.s12d | DISFact.OrderTwo.LiveClass.graph_cur | OrderTwoSum.lean:293 | The representative of a current-counterterm triangle
+P4.h10.s12e | DISFact.OrderTwo.LiveClass.graph_struck | OrderTwoSum.lean:297 | The representative of a struck line with `ctQuark`
+P4.h10.s12b | DISFact.OrderTwo.liveClasses | OrderTwoSum.lean:301 | The classes [P4.h10.s12] that occur
+P4.h10.s13 | DISFact.OrderTwo.LiveClass.graph_mem_disGraphs | OrderTwoSum.lean:305 | The representatives [P4.h10.s12a] are order-two DIS graphs
+P4.h10.s14a | DISFact.OrderTwo.nV_of_mem_labellings | OrderTwoSum.lean:315 | Relabelling keeps the number of vertices
+P4.h10.s14b | DISFact.OrderTwo.LiveClass.nV_graph | OrderTwoSum.lean:321 | Number of vertices of the representatives
+P4.h10.s14 | DISFact.OrderTwo.LiveClass.eq_of_mem_labellings | OrderTwoSum.lean:332 | The labelling classes [P4.h10.s12] are disjoint
+P4.h10.s15 | DISFact.OrderTwo.sum_disGraphs_two_eq_classes | OrderTwoSum.lean:355 | The order-two DIS sum over classes
+P4.h10.s16a | DISFact.OrderTwo.not_mem_of_not_class_shape | OrderTwoSum.lean:369 | A graph outside the classes is not a relabelling of a live shape
+P4.h10.s16b | DISFact.OrderTwo.not_mem_of_not_class_cur | OrderTwoSum.lean:386 | A graph outside the classes is not a relabelling of a current-counterterm tri...
+P4.h10.s16c | DISFact.OrderTwo.not_mem_of_not_class_struck | OrderTwoSum.lean:412 | A graph outside the classes is not a relabelling of [P4.h10.a.d11]
+P4.h10.s16 | DISFact.OrderTwo.sum_regionTerm_two_eq_zero_of_not_class | OrderTwoSum.lean:423 | Region sums outside the classes vanish ([P4.h10] in the index [P4.h10.s12])
+P4.h10.s | DISFact.OrderTwo.sum_regionTerm_two_eq_classes | OrderTwoSum.lean:437 | The order-two region sum over classes
+P4.h10.s17 | DISFact.OrderTwo.sum_regionTermValue_two_eq | OrderTwoSum.lean:458 | The order-two sum of the region values `regionTermValue` [P4.d1] is the sum o...
 P4.h10.b.1a | DISFact.OrderTwo.routing_trivalent | OrderTwoZeros.lean:17 | Conservation at a trivalent vertex without photon
 P4.h10.b.1b | DISFact.OrderTwo.routing_selfEnergy | OrderTwoZeros.lean:39 | Two trivalent vertices joined by two lines `i – i'` and `g – g'`
 P4.h10.b.1c | DISFact.OrderTwo.struckCt_eq_none | OrderTwoZeros.lean:62 | Without `ctQuark` vertices there is no residue term [GE.E27r]
 P4.h10.b.1d | DISFact.OrderTwo.onShellInsertion_of_struck | OrderTwoZeros.lean:76 | The virtual struck-line self-energy is an on-shell insertion [GE.E27b] for ev...
 P4.h10.b.1 | DISFact.OrderTwo.evalD_struck_virtual | OrderTwoZeros.lean:162 | The virtual struck-line self-energy vanishes
+P4.h11.c1.p13 | DISFact.GE.HardSplit.negDir | PairParity.lean:15 | The split [GE.E21] with the reversed direction
+P4.h11.c1.p14 | DISFact.GE.flipLT_single | PairParity.lean:18 | A single atom other than `l̸_T`
+P4.h11.c1.p15 | DISFact.GE.ctVertexLineD_neg_dir | PairParity.lean:23 | Counterterm vertices at the reversed direction
+P4.h11.c1.p16 | DISFact.GE.flipLT_vertexLineD | PairParity.lean:42 | Vertices [GE.E24c] with labelled gluon slots carry no `l̸_T`
+P4.h11.c1.p17 | DISFact.GE.chainElemsD_neg_dir | PairParity.lean:68 | Chain factors [GE.E24f] at the reversed direction
+P4.h11.c1.p18 | DISFact.GE.pairPieceLines_neg_dir | PairParity.lean:84 | The pieces [GE.E24z2] at the reversed direction
+P4.h11.c1.p19 | DISFact.GE.pairNestAmpD_flipLT | PairParity.lean:105 | The amplitude of the pieces [GE.E24z4] does not see the sign of `l̸_T`
+P4.h11.c1.p19a | DISFact.GE.all_congr_mem | PairParity.lean:125 | `List.all` of tests that agree on the list
+P4.h11.c1.p20 | DISFact.GE.preIntegrandPPN_neg_dir | PairParity.lean:135 | The nested pre-integrand [GE.E26e] is even in the regulated direction , if th...
 R.15a.3.p2j.h18 | DISFact.CtGraphs.flatMatD_metric_lT | PartnerIdentity.lean:25 | [GE.E24g] of the metric Born line `c γ^μ v̸ γ_μ` plus a zero `l̸_T` term
 R.15a.3.p2j.h19 | DISFact.CtGraphs.flatMatD_momenta_lT | PartnerIdentity.lean:41 | [GE.E24g] of the momenta Born line `c P̸ v̸ P̸` plus a zero `l̸_T` term
 R.15a.3.p2j.h22 | DISFact.CtGraphs.photonChainMat | PartnerIdentity.lean:54 | Photon matrix of the Born chain in a photon mode [GE.E24b]
@@ -2272,6 +2451,16 @@ P4.h14.b8 | DISFact.exists_holderDensity_amp | TreePdfHolder.lean:103 | The two-
 P4.h14.b9 | DISFact.HolderDensity.collinsTreePdf_bounds | TreePdfHolder.lean:209 | The tree PDF of a density with [P4.h14.b5] is bounded on `[δ, 1]` and Hölder...
 P4.h14.b10 | DISFact.exists_holderAt_of_interior | TreePdfHolder.lean:248 | Endpoint form for [P4.h14.a2]
 P4.h14.b | DISFact.exists_treePdf_holderAt | TreePdfHolder.lean:295 | The tree PDFs `f⁰` under H3 ([P4.h4])
+P4.h11.v1 | DISFact.GE.mulVec_inv_row | TwoCutValue.lean:16 | One row of a linear system whose row `g` has a single entry, in column `c`
+P4.h11.v.d1 | DISFact.GE.TwoCut | TwoCutValue.lean:29 | Two loops and two cut lines
+P4.h11.v.d2 | DISFact.GE.twoCutMom | TwoCutValue.lean:53 | The momenta of [GE.E29k] for two cut lines
+P4.h11.v2 | DISFact.GE.TwoCut.lineMom | TwoCutValue.lean:64 | The momentum of the gluon line
+P4.h11.v3 | DISFact.GE.TwoCut.index | TwoCutValue.lean:77 | The two cut lines by index
+P4.h11.v4 | DISFact.GE.TwoCut.hardCut_eq | TwoCutValue.lean:90 | The hard cut line [GE.E14n]
+P4.h11.v5 | DISFact.GE.TwoCut.cutJac_eq | TwoCutValue.lean:115 | The cut Jacobian [GE.E14a]
+P4.h11.v6 | DISFact.GE.TwoCut.assembleD_gluon | TwoCutValue.lean:129 | The solved gluon momentum [GE.E14c]
+P4.h11.v7 | DISFact.GE.TwoCut.hardMapBlob_eq | TwoCutValue.lean:192 | On-shell hard kinematics [GE.E29k] with two cut lines
+P4.h11.v | DISFact.GE.TwoCut.termEvalDBlobAt_eq | TwoCutValue.lean:218 | The value [GE.E29l] with two cut lines
 R.15a.3.h1 | DISFact.remainderUVValueD_eq_of_isTop | UVCancel.lean:25 | At a top region, the UV-subtraction value is the value of `(1 − T_H) Γ` minus...
 R.15a.3.h5 | DISFact.approxTerm_pairProj_ne_nil | UVCancel.lean:45 | A further approximation preserves the presence of a pair projection
 R.15a.3.h7 | DISFact.radialDimReg_uvSubtraction_apply | UVCancel.lean:64 | At fixed outer variables, the continued transverse subtraction in [R.15a.d1a]...

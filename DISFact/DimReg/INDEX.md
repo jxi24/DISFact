@@ -911,6 +911,9 @@ P0.G4.h18 | DISFact.DR.meromorphicAt_recurIter | SplitRecurrence.lean:46 | The `
 P0.G4.h19 | DISFact.DR.recurIter_succ_eq | SplitRecurrence.lean:63 | One more step does not change the `N`-th iterate on `Re s > −κ(i) − N`
 P0.G4.h20 | DISFact.DR.recurIter_add_eq | SplitRecurrence.lean:80 | Any number of further steps does not change the `N`-th iterate
 P0.G4.h21 | DISFact.DR.exists_meromorphic_of_degreeRecurrence | SplitRecurrence.lean:92 | Continuation by a degree-raising recurrence
+P4.h11.c1.n1 | DISFact.DR.reflect | SplitReflect.lean:15 | An integrand at the reflected parallel momentum
+P4.h11.c1.n2 | DISFact.DR.continuesPiece_reflect | SplitReflect.lean:18 | Continuation of a piece over a symmetric set
+P4.h11.c1.n3 | DISFact.DR.splitDR_reflect | SplitReflect.lean:39 | The split continuation [P0.d38] is invariant under `v ↦ −v`
 P0.T1 | DISFact.DR.exists_bound_cpow_ofReal_add | SplitTranslated.lean:24 | Uniform bound of `(X + μ)^w` for `X ∈ [0, X₁]` and `w` near `w₀`
 P0.T2a | DISFact.DR.norm_add_sq_cast | SplitTranslated.lean:56 | The translated isotropic integrand, written with a real base
 P0.T2b | DISFact.DR.continuous_translatedIsotropic | SplitTranslated.lean:60 | The translated isotropic integrand is continuous in `v`
