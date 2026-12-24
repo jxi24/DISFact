@@ -4336,6 +4336,35 @@ R.15a.3.p2.v255b | DISFact.uvBarPoint_exactR | UVVertexRightConj.lean:281 | [R.1
 R.15a.3.p2.v255c | DISFact.preConj_none | UVVertexRightConj.lean:295 | [R.15a.3.p2.v232c] for the bare term
 R.15a.3.p2.v256 | DISFact.vertexRight_point_exact | UVVertexRightConj.lean:309 | Step r4 for the term `b`
 R.15a.3.p2.v257 | DISFact.rightCoeff_of_point | UVVertexRightConj.lean:332 | `A₀` on the Right from the pointwise identity , a term `M` on `vertexLeftQ a...
+R.15a.3.p2.v261 | DISFact.LeftPartner | UVVertexRightInput.lean:22 | The partner `m` on `vertexLeft f` of a term `M` on `vertexLeftQ a f`
+R.15a.3.p2.v261a | DISFact.leftPartner_self | UVVertexRightInput.lean:36 | On `vertexLeft f` a term is its own partner
+R.15a.3.p2.v261b | DISFact.leftPartner_anti | UVVertexRightInput.lean:48 | On `vertexLeftQ true f` the partner is the mirror [R.15a.3.p2.v142c]
+R.15a.3.p2.v262 | DISFact.LeftPoint | UVVertexRightInput.lean:54 | The outer and inner points of V9.2 for `b` and for its region terms
+R.15a.3.p2.v263 | DISFact.rightCoeff_exact | UVVertexRightInput.lean:68 | `A₀(b)` on the Right graphs
+R.15a.3.p2.v263a | DISFact.rightCoeff_T0 | UVVertexRightInput.lean:74 | `A₀(T_{0} b)` on the Right graphs
+R.15a.3.p2.v263b | DISFact.rightCoeff_T1 | UVVertexRightInput.lean:81 | `A₀(T_{0,3} b)` on the Right graphs
+R.15a.3.p2.v263c | DISFact.rightCoeff_T01 | UVVertexRightInput.lean:88 | `A₀(T_{0} T_{0,3} b)` on the Right graphs
+R.15a.3.p2.v263d | DISFact.rightCoeff | UVVertexRightInput.lean:96 | `A₀` of the four terms on the Right graphs
+R.15a.3.p2.v264 | DISFact.ae_reflect | UVVertexRightInput.lean:110 | Almost every property is reflected in the outer and inner variables
+R.15a.3.p2.v264a | DISFact.hardPt | UVVertexRightInput.lean:116 | `withHard` at zero transverse momentum, plain index type
+R.15a.3.p2.v264a | DISFact.negLF_hardPt | UVVertexRightInput.lean:120 | Its reflection
+R.15a.3.p2.v264b | DISFact.withHard_hardPt | UVVertexRightInput.lean:128 | `withHard` on the two graphs
+R.15a.3.p2.v264c | DISFact.ae_leftPoint | UVVertexRightInput.lean:132 | Almost every point is allowed for the bare term with DIS kinematics
+R.15a.3.p2.v265 | DISFact.leftBare_base | UVVertexRightInput.lean:158 | The bare term on a Left vertex graph
+R.15a.3.p2.v265a | DISFact.rightBare_base | UVVertexRightInput.lean:173 | The bare term on a Right vertex graph
+R.15a.3.p2.v265b | DISFact.rightMirror_vsub_id | UVVertexRightInput.lean:184 | No vertex substitution on the mirror of a term without substitutions
+R.15a.3.p2.v265c | DISFact.rightMirror_base | UVVertexRightInput.lean:192 | The mirror of the bare term is the bare term with target `γ⁰ T† γ⁰` and the m...
+R.15a.3.p2.v266a | DISFact.leftCoeffAt | UVVertexRightInput.lean:203 | `A₀` of the four terms on `vertexLeft f` at a point, plain index types
+R.15a.3.p2.v266b | DISFact.rightCoeff_ae | UVVertexRightInput.lean:208 | `A₀` on the Right graphs at almost every point
+R.15a.3.p2.v266c | DISFact.leftCoeffAt_loop | UVVertexRightInput.lean:222 | The loop input [R.15a.3.p2.v171] on `vertexLeft f`, plain index types
+R.15a.3.p2.v266d | DISFact.rightLoop_of_conj | UVVertexRightInput.lean:230 | [R.15a.3.p2.v167] on a Right vertex graph, plain index types
+R.15a.3.p2.v266e | DISFact.ae_leftPoint_plain | UVVertexRightInput.lean:242 | [R.15a.3.p2.v264c], plain index types
+R.15a.3.p2.v266 | DISFact.vertexRight_loopInput | UVVertexRightInput.lean:248 | The loop input on a Right graph from a partner of the mirror that is a bare t...
+R.15a.3.p2.v267 | DISFact.vertexRight_partner | UVVertexRightInput.lean:268 | The partner of the mirror of the bare term, for both flows, with its target,...
+R.15a.3.p2.v268 | DISFact.vertexRight_graphInput | UVVertexRightInput.lean:290 | The input [R.15a.3.p2.v178] on the Right vertex graphs at `ξ = 1`, both flows
+R.15a.3.p2.v269 | DISFact.CtGraphs.vertexInput_vertexRight | UVVertexRightInput.lean:306 | The input on `vertexRight` [R.15a.3.p2.v185] at `ξ = 1`, without a hypothesis...
+R.15a.3.p2.v269a | DISFact.CtGraphs.vertexInput_antiVertexRight | UVVertexRightInput.lean:312 | The input on `antiVertexRight` [R.15a.3.p2.v185] at `ξ = 1`, without a hypoth...
+R.15a.3.p2.v269b | DISFact.CtGraphs.vertexInput_all | UVVertexRightInput.lean:318 | The input [R.15a.3.p2.v185] on the four vertex graphs at `ξ = 1`
 R.15a.3.p2.v240 | DISFact.LeftBare | UVVertexRightLimit.lean:20 | A bare term on a Left vertex graph
 R.15a.3.p2.v240a | DISFact.LeftRouted | UVVertexRightLimit.lean:33 | The routing facts of the frame on `vertexLeft f`
 R.15a.3.p2.v241 | DISFact.frameLimit_of_line | UVVertexRightLimit.lean:40 | [R.15a.3.p2.v232b] from the pre-integrand as a numerator over three linear de...
