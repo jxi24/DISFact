@@ -1,4 +1,4 @@
-import DISFact.Graphs.RelabelValue
+import DISFact.Assembly.RouteVertex
 import DISFact.Graphs.RootOffTarget
 
 /-!
@@ -6,8 +6,8 @@ import DISFact.Graphs.RootOffTarget
 
 The spanning tree [GE.7b''] reaches every vertex off the target through lines off the target first. So
 on a graph with two target legs exactly one target line is on the tree and the other carries a loop
-coordinate. This is the graph-independent part of the file of the same name on `agent-p3-k2` (same names and
-IDs; the application to the vertex skeletons stays there), used here for [R.15a.3.E.h2n17].
+coordinate. On the vertex skeletons the second loop then lies on the triangle, and every canonical
+routing has one of the two shell centres of [R.15a.3.p2.v69h].
 -/
 
 namespace DISFact
@@ -136,8 +136,36 @@ theorem exists_coord_at_target (hW : Canon.hasCutWilson Γ = false) {S : Finset 
 
 /-- **[R.15a.3.p2.v81f]** With a photon vertex, the root [GE.7a'] is one ([GE.7a17]). -/
 theorem Canon.isRoot_photon {u v : Fin Γ.g.nV} (hu : (Γ.g.kind u).photonFlavor.isSome = true)
-    (hv : Canon.isRoot Γ v = true) : (Γ.g.kind v).photonFlavor.isSome = true :=
-  Canon.isRoot_photonFlavor hu hv
+    (hv : Canon.isRoot Γ v = true) : (Γ.g.kind v).photonFlavor.isSome = true := by
+  exact Canon.isRoot_photonFlavor hu hv
+
+/-- **[R.15a.3.p2.v81g] The centre from one coordinate on a line with `β = 0`:** in a frame whose
+half-edges have `β = 0`, `α = ±1` or `β = ±1`, `α = −κ β`, with two loops. -/
+theorem centre_of_outer (F : TwoLoopFrame Γ) (R : MomentumRouting Γ) (K : ℤ → Prop)
+    (hn : Γ.g.loops = 2)
+    (hF : ∀ x, (F.β x = 0 ∧ (F.α x = 1 ∨ F.α x = -1)) ∨
+      ((F.β x = 1 ∨ F.β x = -1) ∧ ∃ κ, K κ ∧ F.α x = -κ * F.β x))
+    {o : Fin Γ.g.loops} (ho : F.β (R.coord o) = 0) :
+    ∃ κ u, K κ ∧ Centre F R κ o u := by
+  obtain ⟨u, hne, hall⟩ : ∃ u, o ≠ u ∧ ∀ j, j = o ∨ j = u := by
+    have : ∀ (n : ℕ), n = 2 → ∀ o : Fin n, ∃ u, o ≠ u ∧ ∀ j, j = o ∨ j = u := by
+      rintro n rfl; decide
+    exact this _ hn o
+  have hao : F.α (R.coord o) = 1 ∨ F.α (R.coord o) = -1 := by
+    rcases hF (R.coord o) with h | ⟨h, -⟩
+    · exact h.2
+    · rw [ho] at h; omega
+  rcases hF (R.coord u) with ⟨hb, -⟩ | ⟨hb, κ, hK, ha⟩
+  · exfalso
+    have ou := F.eq _ (R.conserved u) (R.coord o)
+    have uu := F.eq _ (R.conserved u) (R.coord u)
+    simp only [R.coord_loop, Pi.single_eq_same, Pi.single_eq_of_ne hne.symm, ho, hb,
+      zero_mul, add_zero] at ou uu
+    have hcu : R.loopCoeff F.c u = 0 := by
+      rcases hao with h | h <;> rw [h] at ou <;> omega
+    rw [hcu] at uu
+    omega
+  · exact ⟨κ, u, hK, centre_of_coord F R κ hne hall hao ho hb ha⟩
 
 section Relabel
 
@@ -233,5 +261,96 @@ theorem exists_coord_at_target_unrelabel (hwf : Γ.g.WellFormed)
 end Relabel
 
 end GE
+
+open CtGraphs DISFact.GE
+
+/-- **[R.15a.3.p2.v81k]** The first pass sees the neighbours of the target on `vertexLeftQ a f`. -/
+theorem vertexLeftQ_seen {nf : ℕ} (a : Bool) (f : Fin nf)
+    (σV : Equiv.Perm (Fin (vertexLeftQ a f).g.nV)) (σH : Equiv.Perm (Fin (vertexLeftQ a f).g.nH)) :
+    Seen (vertexLeftQ a f) σV σH 5 (3 : Fin 5) ∧ Seen (vertexLeftQ a f) σV σH 5 (2 : Fin 5) := by
+  obtain ⟨w, hw, h0⟩ := exists_seen_photon (Γ := vertexLeftQ a f) (σV := σV) (σH := σH)
+    (u := (1 : Fin 5)) rfl
+  have hw' : w = (1 : Fin 5) ∨ w = (2 : Fin 5) := by
+    fin_cases w <;> first | exact Or.inl rfl | exact Or.inr rfl | exact absurd hw (by simp [VertexKind.photonFlavor])
+  rcases hw' with rfl | rfl
+  · have h4 : Seen (vertexLeftQ a f) σV σH 1 (4 : Fin 5) :=
+      Seen.step (Γ := vertexLeftQ a f) (n := 0) (8 : Fin 12) rfl h0
+    have h3 : Seen (vertexLeftQ a f) σV σH 1 (3 : Fin 5) :=
+      Seen.step (Γ := vertexLeftQ a f) (n := 0) (2 : Fin 12) rfl h0
+    have h2 : Seen (vertexLeftQ a f) σV σH 2 (2 : Fin 5) :=
+      Seen.step (Γ := vertexLeftQ a f) (n := 1) (11 : Fin 12) rfl h4
+    exact ⟨h3.succ.succ.succ.succ, h2.succ.succ.succ⟩
+  · have h4 : Seen (vertexLeftQ a f) σV σH 1 (4 : Fin 5) :=
+      Seen.step (Γ := vertexLeftQ a f) (n := 0) (7 : Fin 12) rfl h0
+    have h3 : Seen (vertexLeftQ a f) σV σH 2 (3 : Fin 5) :=
+      Seen.step (Γ := vertexLeftQ a f) (n := 1) (4 : Fin 12) rfl h4
+    exact ⟨h3.succ.succ.succ, h0.succ.succ.succ.succ.succ⟩
+
+/-- **[R.15a.3.p2.v81k]** The first pass sees the neighbours of the target on `vertexRightQ a f`. -/
+theorem vertexRightQ_seen {nf : ℕ} (a : Bool) (f : Fin nf)
+    (σV : Equiv.Perm (Fin (vertexRightQ a f).g.nV)) (σH : Equiv.Perm (Fin (vertexRightQ a f).g.nH)) :
+    Seen (vertexRightQ a f) σV σH 5 (1 : Fin 5) ∧ Seen (vertexRightQ a f) σV σH 5 (3 : Fin 5) := by
+  obtain ⟨w, hw, h0⟩ := exists_seen_photon (Γ := vertexRightQ a f) (σV := σV) (σH := σH)
+    (u := (1 : Fin 5)) rfl
+  have hw' : w = (1 : Fin 5) ∨ w = (2 : Fin 5) := by
+    fin_cases w <;> first | exact Or.inl rfl | exact Or.inr rfl | exact absurd hw (by simp [VertexKind.photonFlavor])
+  rcases hw' with rfl | rfl
+  · have h4 : Seen (vertexRightQ a f) σV σH 1 (4 : Fin 5) :=
+      Seen.step (Γ := vertexRightQ a f) (n := 0) (8 : Fin 12) rfl h0
+    have h3 : Seen (vertexRightQ a f) σV σH 2 (3 : Fin 5) :=
+      Seen.step (Γ := vertexRightQ a f) (n := 1) (4 : Fin 12) rfl h4
+    exact ⟨h0.succ.succ.succ.succ.succ, h3.succ.succ.succ⟩
+  · have h4 : Seen (vertexRightQ a f) σV σH 1 (4 : Fin 5) :=
+      Seen.step (Γ := vertexRightQ a f) (n := 0) (7 : Fin 12) rfl h0
+    have h3 : Seen (vertexRightQ a f) σV σH 1 (3 : Fin 5) :=
+      Seen.step (Γ := vertexRightQ a f) (n := 0) (3 : Fin 12) rfl h0
+    have h1 : Seen (vertexRightQ a f) σV σH 2 (1 : Fin 5) :=
+      Seen.step (Γ := vertexRightQ a f) (n := 1) (5 : Fin 12) rfl h4
+    exact ⟨h1.succ.succ.succ, h3.succ.succ.succ.succ⟩
+
+/-- **[R.15a.3.p2.v82] Every canonical routing of a relabelled `vertexLeftQ a f` has one of the two
+shell centres** `κ = 0` (quark chord) or `κ = 1` (gluon chord). -/
+theorem vertexLeftQ_exists_centre {nf : ℕ} (a : Bool) (f : Fin nf)
+    {σV : Equiv.Perm (Fin (vertexLeftQ a f).g.nV)} {σH : Equiv.Perm (Fin (vertexLeftQ a f).g.nH)}
+    {S : Finset (Fin ((vertexLeftQ a f).relabel σV σH).g.nV)}
+    {R' : MomentumRouting ((vertexLeftQ a f).relabel σV σH)}
+    (hR : canonicalRoutingAvoiding ((vertexLeftQ a f).relabel σV σH) S = some R') :
+    ∃ κ o u, (κ = 0 ∨ κ = 1) ∧ Centre (vertexLeftQFrame a f) R'.unrelabel κ o u := by
+  have hI := vertexLeftQ_isDIS a f
+  obtain ⟨h3, h2⟩ := vertexLeftQ_seen a f σV σH
+  obtain ⟨o, ho⟩ := exists_coord_at_target_unrelabel hI.1.wf
+    (Canon.hasCutWilson_eq_false_of_isDIS hI.1.toIsDISBase) hR
+    (a := (0 : Fin 12)) (b := (1 : Fin 12)) (by simp) rfl rfl h3 h2
+  obtain ⟨κ, u, hκ, hC⟩ := centre_of_outer (vertexLeftQFrame a f) R'.unrelabel
+    (fun κ => κ = 0 ∨ κ = 1) (by simp [FGraph.loops]) (fun x => by
+      fin_cases x <;> first
+        | exact Or.inl ⟨rfl, Or.inl rfl⟩ | exact Or.inl ⟨rfl, Or.inr rfl⟩
+        | exact Or.inr ⟨Or.inl rfl, 0, Or.inl rfl, rfl⟩ | exact Or.inr ⟨Or.inr rfl, 0, Or.inl rfl, rfl⟩
+        | exact Or.inr ⟨Or.inl rfl, 1, Or.inr rfl, rfl⟩ | exact Or.inr ⟨Or.inr rfl, 1, Or.inr rfl, rfl⟩)
+    (o := o) (by rcases ho with h | h | h | h <;> rw [h] <;> rfl)
+  exact ⟨κ, o, u, hκ, hC⟩
+
+/-- **[R.15a.3.p2.v82] Every canonical routing of a relabelled `vertexRightQ a f` has one of the two
+shell centres** `κ = 0` (quark chord) or `κ = −1` (gluon chord). -/
+theorem vertexRightQ_exists_centre {nf : ℕ} (a : Bool) (f : Fin nf)
+    {σV : Equiv.Perm (Fin (vertexRightQ a f).g.nV)} {σH : Equiv.Perm (Fin (vertexRightQ a f).g.nH)}
+    {S : Finset (Fin ((vertexRightQ a f).relabel σV σH).g.nV)}
+    {R' : MomentumRouting ((vertexRightQ a f).relabel σV σH)}
+    (hR : canonicalRoutingAvoiding ((vertexRightQ a f).relabel σV σH) S = some R') :
+    ∃ κ o u, (κ = 0 ∨ κ = -1) ∧ Centre (vertexRightQFrame a f) R'.unrelabel κ o u := by
+  have hI := vertexRightQ_isDIS a f
+  obtain ⟨h1, h3⟩ := vertexRightQ_seen a f σV σH
+  obtain ⟨o, ho⟩ := exists_coord_at_target_unrelabel hI.1.wf
+    (Canon.hasCutWilson_eq_false_of_isDIS hI.1.toIsDISBase) hR
+    (a := (0 : Fin 12)) (b := (1 : Fin 12)) (by simp) rfl rfl h1 h3
+  obtain ⟨κ, u, hκ, hC⟩ := centre_of_outer (vertexRightQFrame a f) R'.unrelabel
+    (fun κ => κ = 0 ∨ κ = -1) (by simp [FGraph.loops]) (fun x => by
+      fin_cases x <;> first
+        | exact Or.inl ⟨rfl, Or.inl rfl⟩ | exact Or.inl ⟨rfl, Or.inr rfl⟩
+        | exact Or.inr ⟨Or.inl rfl, 0, Or.inl rfl, rfl⟩ | exact Or.inr ⟨Or.inr rfl, 0, Or.inl rfl, rfl⟩
+        | exact Or.inr ⟨Or.inl rfl, -1, Or.inr rfl, rfl⟩
+        | exact Or.inr ⟨Or.inr rfl, -1, Or.inr rfl, rfl⟩)
+    (o := o) (by rcases ho with h | h | h | h <;> rw [h] <;> rfl)
+  exact ⟨κ, o, u, hκ, hC⟩
 
 end DISFact

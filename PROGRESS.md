@@ -414,52 +414,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15c.1.h114 | `DISFact.GE.splitTerm` | `DISFact/Assembly/DimRegTreeSplit.lean` | def | def | Integrated piece of the `ε`-split |
 | R.15c.1.h115 | `DISFact.termEvalDAt_eq_split` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | [GE.E29] of a single-chain term is a finite `ε`-split |
 | R.15c.1.h116 | `DISFact.tendsto_term_of_remainder_tree_chain` | `DISFact/Assembly/DimRegTreeSplit.lean` | theorem | proved | Single-chain remainder terms of a tree graph |
-| P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/Factorize.lean` | def | def | Parton of a field label |
-| P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/Factorize.lean` | def | def | Parton entering `H` from `A` |
-| P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/Factorize.lean` | def | def | Order of the collinear subgraph |
-| P4.d1.d6 | `DISFact.CoeffFn.scale` | `DISFact/Assembly/Factorize.lean` | def | def | Scaled kernel |
-| P4.d1.d12 | `DISFact.targetSelfEnergyVertices` | `DISFact/Assembly/Factorize.lean` | def | def | Target-leg self-energy vertices |
-| P4.d1.d7 | `DISFact.pdfCtTerm` | `DISFact/Assembly/Factorize.lean` | def | def | MS-bar PDF counterterm of one term |
-| P4.d1.d8 | `DISFact.pdfCtMap` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm map |
-| P4.d1.d9 | `DISFact.regionTermExprRen` | `DISFact/Assembly/Factorize.lean` | def | def | Region term with the renormalizing approximator |
-| P4.d1.1 | `DISFact.regionPdfCt` | `DISFact/Assembly/Factorize.lean` | def | def | MS-bar PDF counterterm of a region term |
-| P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of a subtraction term |
-| P4.d1.d2 | `DISFact.regionRemainderValue` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of the remainder |
-| P4.d1.4 | `DISFact.regionTermValue_eq_ren` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.d1.d10 | `DISFact.pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm terms |
-| P4.d1.5 | `DISFact.approx_mem_pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.d1.6 | `DISFact.pdfCtMap_mem_pdfCtExprs` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.d1.19 | `DISFact.pdfCtMap_eq_zero_of_order` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm at collinear order `0` |
-| P4.d1.9 | `DISFact.pdfCtMap_eq_zero_of_target` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm for the all-hard region |
-| P4.d1.10 | `DISFact.plusPart_hardSub_comp` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.d1.11 | `DISFact.termEvalD_kGluonsExcept_momProj` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One approximated piece of a PDF-counterterm term has the term's value |
-| P4.d1.12 | `DISFact.termEvalD_addPair` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.d1.13 | `DISFact.evalD_approxTerm_eq` | `DISFact/Assembly/Factorize.lean` | theorem | proved | `T_R` keeps the value of a PDF-counterterm term |
-| P4.d1.d11 | `DISFact.pdfCtExprsAbove` | `DISFact/Assembly/Factorize.lean` | def | def | PDF-counterterm terms above `A` |
-| P4.d1.14 | `DISFact.approx_mem_pdfCtExprsAbove` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.d1.15 | `DISFact.pdfCtMap_mem_pdfCtExprsAbove` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.d1.16 | `DISFact.regionTermExpr_sub_ren_mem_above` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| P4.d1.17 | `DISFact.evalD_approx_eq_of_above` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (iii) of [P4.d1.8] from [P4.d1.13] |
-| P4.d1.7 | `DISFact.regionTermExpr_sub_ren_mem` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The PDF counterterm of a region term is the value of PDF-counterterm terms only |
-| P4.d1.8 | `DISFact.sum_regionPdfCt_eq_zero_of_isTop` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Reduction of [P4.d1.2] to the top region |
-| P4.d1.18 | `DISFact.sum_regionPdfCt_eq_zero_of_top_target` | `DISFact/Assembly/Factorize.lean` | theorem | proved | [P4.d1.2] at a target-only top region with one parton per side |
-| P4.d1.20 | `DISFact.regionPdfCt_eq_zero_of_pdfCtMap` | `DISFact/Assembly/Factorize.lean` | theorem | proved | No PDF counterterm in any region |
-| P4.d1.21 | `DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy` | `DISFact/Assembly/Factorize.lean` | theorem | proved | A target-leg self-energy carries most of the `g_s` power |
-| P4.d1.2 | `DISFact.sum_regionPdfCt_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | PDF counterterm cancellation |
-| P4.d1.3 | `DISFact.sum_regionTermValue_add_remainderValue` | `DISFact/Assembly/Factorize.lean` | theorem | proved | One-loop subtraction identity |
-| R.15a.1 | `DISFact.tendsto_sum_remainderValueDExt_of_dimReg` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) Dim-reg continuity of the remainder of one forward graph |
-| R.15a.2 | `DISFact.tendsto_sum_remainderValueDExt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | (c2.0) summed over graphs |
-| R.15a.3.p2d | `DISFact.two_le_of_mem_disGraphs_hasCt` | `DISFact/Assembly/Factorize.lean` | theorem | proved | A counterterm graph has `gPower ≥ 2` |
-| R.15a.3.p2k | `DISFact.regionValueD` | `DISFact/Assembly/Factorize.lean` | def | def | Dim-reg value of the region terms of a DIS cut graph |
-| R.15a.3.keep.h7 | `DISFact.regionValueD_eq_zero_of_not_keep` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| R.15a.3.p2l | `DISFact.remainderUVValueD_ct_eq` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The UV value of a counterterm graph's remainder |
-| R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Classification of the counterterm graphs at `gPower = 2` |
-| R.15a.3.p2i.r1 | `DISFact.regionValueD_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Relabelling invariance of the counterterm handbags' region terms |
-| R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Relabelling invariance of the counterterm handbags' values |
-| R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The partner identity |
-| R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The antiquark-flow partner identity |
-| R.15a.3.p2n | `DISFact.remainderUVValueD_eq_zero_of_lowOrder` | `DISFact/Assembly/Factorize.lean` | theorem | proved |  |
-| R.15a.3.p2 | `DISFact.tendsto_sum_vertexClass_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Each vertex `uvSub` cancels its `ctCurrent` graph in the limit |
+| R.15a.3.p2 | `DISFact.tendsto_sum_vertexClass_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Each vertex `uvSub` cancels its `ctCurrent` graph in the limit |
 | R.15a.3.p3 | `DISFact.tendsto_sum_struckClass_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in the limit |
 | R.15a.3 | `DISFact.tendsto_sum_remainderUVValueD` | `DISFact/Assembly/Factorize.lean` | theorem | proved | B21 (c2.i)–(c2.iii): the dim-reg values of the UV subtractions vanish in the sum over graphs |
 | R.15a.3.E.h1 | `DISFact.sum_notKeep_remainderUVValueD_lowOrder` | `DISFact/Assembly/Factorize.lean` | theorem | proved | The low-order case of [R.15a.3.E] |
@@ -481,6 +436,52 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h8 | `DISFact.sum_regionTermValue_one_ward` | `DISFact/Assembly/Factorize.lean` | theorem | proved | Labelled order-one Ward matching |
 | P4 | `DISFact.tendsto_sum_regionTermValue` | `DISFact/Assembly/Factorize.lean` | theorem | sorry | (TODO) Assembly into `C ⊗ f` |
 | P5.1a | `DISFact.oneLoop_bound_of_R15_P4_P3` | `DISFact/Assembly/Factorize.lean` | theorem | proved | P5.1 for one instance, from [R.15], [P4] and [P3] |
+| P4.d1.d3 | `DISFact.partonOfField` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Parton of a field label |
+| P4.d1.d4 | `DISFact.partonIn` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Parton entering `H` from `A` |
+| P4.d1.d5 | `DISFact.collinearOrder` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Order of the collinear subgraph |
+| P4.d1.d6 | `DISFact.CoeffFn.scale` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Scaled kernel |
+| P4.d1.d12 | `DISFact.targetSelfEnergyVertices` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Target-leg self-energy vertices |
+| P4.d1.d7 | `DISFact.pdfCtTerm` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | MS-bar PDF counterterm of one term |
+| P4.d1.d8 | `DISFact.pdfCtMap` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | PDF-counterterm map |
+| P4.d1.d9 | `DISFact.regionTermExprRen` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Region term with the renormalizing approximator |
+| P4.d1.1 | `DISFact.regionPdfCt` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | MS-bar PDF counterterm of a region term |
+| P4.d1 | `DISFact.regionTermValue` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Dim-reg value of a subtraction term |
+| P4.d1.d2 | `DISFact.regionRemainderValue` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Dim-reg value of the remainder |
+| P4.d1.4 | `DISFact.regionTermValue_eq_ren` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| P4.d1.d10 | `DISFact.pdfCtExprs` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | PDF-counterterm terms |
+| P4.d1.5 | `DISFact.approx_mem_pdfCtExprs` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| P4.d1.6 | `DISFact.pdfCtMap_mem_pdfCtExprs` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| P4.d1.19 | `DISFact.pdfCtMap_eq_zero_of_order` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | No PDF counterterm at collinear order `0` |
+| P4.d1.9 | `DISFact.pdfCtMap_eq_zero_of_target` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | No PDF counterterm for the all-hard region |
+| P4.d1.10 | `DISFact.plusPart_hardSub_comp` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| P4.d1.11 | `DISFact.termEvalD_kGluonsExcept_momProj` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | One approximated piece of a PDF-counterterm term has the term's value |
+| P4.d1.12 | `DISFact.termEvalD_addPair` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| P4.d1.13 | `DISFact.evalD_approxTerm_eq` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | `T_R` keeps the value of a PDF-counterterm term |
+| P4.d1.d11 | `DISFact.pdfCtExprsAbove` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | PDF-counterterm terms above `A` |
+| P4.d1.14 | `DISFact.approx_mem_pdfCtExprsAbove` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| P4.d1.15 | `DISFact.pdfCtMap_mem_pdfCtExprsAbove` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| P4.d1.16 | `DISFact.regionTermExpr_sub_ren_mem_above` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| P4.d1.17 | `DISFact.evalD_approx_eq_of_above` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | (iii) of [P4.d1.8] from [P4.d1.13] |
+| P4.d1.7 | `DISFact.regionTermExpr_sub_ren_mem` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | The PDF counterterm of a region term is the value of PDF-counterterm terms only |
+| P4.d1.8 | `DISFact.sum_regionPdfCt_eq_zero_of_isTop` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | Reduction of [P4.d1.2] to the top region |
+| P4.d1.18 | `DISFact.sum_regionPdfCt_eq_zero_of_top_target` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | [P4.d1.2] at a target-only top region with one parton per side |
+| P4.d1.20 | `DISFact.regionPdfCt_eq_zero_of_pdfCtMap` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | No PDF counterterm in any region |
+| P4.d1.21 | `DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | A target-leg self-energy carries most of the `g_s` power |
+| P4.d1.2 | `DISFact.sum_regionPdfCt_eq_zero` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | PDF counterterm cancellation |
+| P4.d1.3 | `DISFact.sum_regionTermValue_add_remainderValue` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | One-loop subtraction identity |
+| R.15a.1 | `DISFact.tendsto_sum_remainderValueDExt_of_dimReg` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | (c2.0) Dim-reg continuity of the remainder of one forward graph |
+| R.15a.2 | `DISFact.tendsto_sum_remainderValueDExt` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | (c2.0) summed over graphs |
+| R.15a.3.p2d | `DISFact.two_le_of_mem_disGraphs_hasCt` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | A counterterm graph has `gPower ≥ 2` |
+| R.15a.3.p2k | `DISFact.regionValueD` | `DISFact/Assembly/FactorizeRemainder.lean` | def | def | Dim-reg value of the region terms of a DIS cut graph |
+| R.15a.3.keep.h7 | `DISFact.regionValueD_eq_zero_of_not_keep` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| R.15a.3.p2l | `DISFact.remainderUVValueD_ct_eq` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | The UV value of a counterterm graph's remainder |
+| R.15a.3.p2h | `DISFact.evalD_disExpr_ct_of_not_mem_labellings` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | Classification of the counterterm graphs at `gPower = 2` |
+| R.15a.3.p2i.r1 | `DISFact.regionValueD_ctHandbag_relabel` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | Relabelling invariance of the counterterm handbags' region terms |
+| R.15a.3.p2i | `DISFact.evalD_disExpr_ctHandbag_relabel` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | Relabelling invariance of the counterterm handbags' values |
+| R.15a.3.p2j | `DISFact.ctHandbag_partner_sum_eq_zero` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | The partner identity |
+| R.15a.3.p2m | `DISFact.ctHandbag_partner_sum_eq_zero_anti` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | The antiquark-flow partner identity |
+| R.15a.3.p2n | `DISFact.remainderUVValueD_eq_zero_of_lowOrder` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved |  |
+| R.15a.3.p2.v17 | `DISFact.remainderUVValueD_eq_zero_of_not_vertexClass` | `DISFact/Assembly/FactorizeRemainder.lean` | theorem | proved | (V5) The zero lemma at `k = 2` |
 | P4.h14.a1 | `DISFact.norm_plusTest_le` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved |  |
 | P4.h14.a2 | `DISFact.tendsto_conv_of_dominated` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved | Limit of a kernel against a Hölder function |
 | P4.h14.c1 | `DISFact.isCoeffLimit_of_dominated` | `DISFact/Assembly/HardKernelLimit.lean` | theorem | proved | `IsCoeffLimit` witness from a dominated kernel |
@@ -515,6 +516,55 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | P4.h14.d24 | `DISFact.HardKernel.quarkLimit_regular` | `DISFact/Assembly/HardKernelQuark.lean` | theorem | proved |  |
 | P4.h14.d25 | `DISFact.HardKernel.isCoeffLimit_quarkKernel` | `DISFact/Assembly/HardKernelQuark.lean` | theorem | proved | The limit predicate for the quark kernel |
 | P4.h14.d26 | `DISFact.HardKernel.tendsto_conv_quarkKernel_treePdf` | `DISFact/Assembly/HardKernelQuark.lean` | theorem | proved | The kernel against the tree PDF |
+| R.15a.3.p2.v93a | `DISFact.LF.linePole` | `DISFact/Assembly/LinePoles.lean` | def | def |  |
+| R.15a.3.p2.v93b | `DISFact.LF.lineSum` | `DISFact/Assembly/LinePoles.lean` | def | def |  |
+| R.15a.3.p2.v93c | `DISFact.LF.linePole_injective` | `DISFact/Assembly/LinePoles.lean` | theorem | proved |  |
+| R.15a.3.p2.v93d | `DISFact.LF.tendsto_line_damped` | `DISFact/Assembly/LinePoles.lean` | theorem | proved | The value for `η > 0` |
+| R.15a.3.p2.v93e | `DISFact.LF.tendsto_linePole` | `DISFact/Assembly/LinePoles.lean` | theorem | proved |  |
+| R.15a.3.p2.v93f | `DISFact.LF.tendsto_lineSum` | `DISFact/Assembly/LinePoles.lean` | theorem | proved | The limit `η → 0⁺` |
+| R.15a.3.p2.v93g | `DISFact.LF.tendsto_limUnder_line` | `DISFact/Assembly/LinePoles.lean` | theorem | proved |  |
+| R.15a.3.p2.v93h | `DISFact.LF.lineSum_of_pos` | `DISFact/Assembly/LinePoles.lean` | theorem | proved |  |
+| R.15a.3.p2.v93i | `DISFact.LF.lineSum_of_neg` | `DISFact/Assembly/LinePoles.lean` | theorem | proved |  |
+| R.15a.3.p2.v93j | `DISFact.LF.ae_quadratic_ne_zero` | `DISFact/Assembly/LinePoles.lean` | theorem | proved |  |
+| R.15a.3.p2.v93k | `DISFact.LF.eventually_one_le_abs_quadratic` | `DISFact/Assembly/LinePoles.lean` | theorem | proved |  |
+| R.15a.3.p2.v111a | `DISFact.LF.integral_cross_of_ae` | `DISFact/Assembly/LinePolesIntegral.lean` | theorem | proved |  |
+| R.15a.3.p2.v111b | `DISFact.LF.integral_same_of_ae` | `DISFact/Assembly/LinePolesIntegral.lean` | theorem | proved |  |
+| R.15a.3.p2.v111c | `DISFact.LF.integral_step_of_ae` | `DISFact/Assembly/LinePolesIntegral.lean` | theorem | proved |  |
+| R.15a.3.p2.v111d | `DISFact.LF.integral_four` | `DISFact/Assembly/LinePolesIntegral.lean` | theorem | proved | The sum of the four terms |
+| R.15a.3.p2.v111e | `DISFact.LF.target_arith` | `DISFact/Assembly/LinePolesIntegral.lean` | theorem | proved |  |
+| R.15a.3.p2.v111f | `DISFact.LF.pair_arith` | `DISFact/Assembly/LinePolesIntegral.lean` | theorem | proved |  |
+| R.15a.3.p2.v106a | `DISFact.LF.residue_comp_perm` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved |  |
+| R.15a.3.p2.v106a | `DISFact.LF.lineSum_comp_perm` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved |  |
+| R.15a.3.p2.v106b | `DISFact.LF.sum_residue_three` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved |  |
+| R.15a.3.p2.v106 | `DISFact.LF.lineSum_eq_loneValue` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved | V9.3 a: `lineSum` = `loneValue` |
+| R.15a.3.p2.v106c | `DISFact.LF.eq_of_eval_real` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved |  |
+| R.15a.3.p2.v106d | `DISFact.LF.tendsto_shellSum_quad` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved | V9.3 a: the shell sum of a bilinear numerator |
+| R.15a.3.p2.v107a | `DISFact.LF.integral_indicator_linear` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved |  |
+| R.15a.3.p2.v107b | `DISFact.LF.loopA0_degenerate` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved |  |
+| R.15a.3.p2.v107 | `DISFact.LF.integral_loopA0_degenerate` | `DISFact/Assembly/LinePolesLone.lean` | theorem | proved | The case `M_a = M_g` of N1e |
+| R.15a.3.p2.v100a | `DISFact.LF.eval_of_natDegree_le_two` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100b | `DISFact.LF.LineForm` | `DISFact/Assembly/LinePolesShell.lean` | def | def | The value form of a family |
+| R.15a.3.p2.v100c | `DISFact.LF.continuous_lineSum` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100n | `DISFact.LF.tendsto_ofReal_inv_atTop` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100d | `DISFact.LF.circlePt` | `DISFact/Assembly/LinePolesShell.lean` | def | def |  |
+| R.15a.3.p2.v100d | `DISFact.LF.continuous_circlePt` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100d | `DISFact.LF.norm_circlePt` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100e | `DISFact.LF.shellSum` | `DISFact/Assembly/LinePolesShell.lean` | def | def | The shell value |
+| R.15a.3.p2.v100f | `DISFact.LF.continuous_circle_lineSum` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100f | `DISFact.LF.tendsto_circle_average` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved | `η → 0⁺` under the circle average |
+| R.15a.3.p2.v100g | `DISFact.LF.circleB` | `DISFact/Assembly/LinePolesShell.lean` | def | def | The denominators of a loop on the circle |
+| R.15a.3.p2.v100g | `DISFact.LF.continuous_circleB` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100h | `DISFact.LF.PolesApart` | `DISFact/Assembly/LinePolesShell.lean` | def | def |  |
+| R.15a.3.p2.v100h | `DISFact.LF.PolesApart.eventually` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved | V9.2 b, abstract |
+| R.15a.3.p2.v100i | `DISFact.LF.tendsto_linePole_circle` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100j | `DISFact.LF.tendsto_average_of_uniform` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100k | `DISFact.LF.lineSum_C_mul` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100l | `DISFact.LF.mul_lineSum_linear` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100m | `DISFact.LF.tendsto_mul_shellSum_linear` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved | `A₀` of a linear numerator free of `v` |
+| R.15a.3.p2.v100n | `DISFact.LF.tendsto_zero_of_mul` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100o | `DISFact.LF.lineSum_step` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v100p | `DISFact.LF.tendsto_mul_shellSum_same` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved | Two lines with the same slope |
+| R.15a.3.p2.v100q | `DISFact.LF.integral_step` | `DISFact/Assembly/LinePolesShell.lean` | theorem | proved | The step integrates to its length |
 | R.15c.1.h191 | `DISFact.lowOrder_nonTarget_kind` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
 | R.15c.1.h192 | `DISFact.lowOrder_quark_slots` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
 | R.15c.1.h193 | `DISFact.GE.nextQuark_lowOrder` | `DISFact/Assembly/LowOrderChain.lean` | theorem | proved |  |
@@ -1553,6 +1603,231 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.E32j | `DISFact.orderOneWilson_outerGluons_right` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32j | `DISFact.eikPropagatorPlus_orderOneWilson` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
 | GE.E32j | `DISFact.orderOnePdf_target_gluon_eikonalG` | `DISFact/Assembly/PdfTwoEmission.lean` | theorem | proved |  |
+| R.15a.3.p2.v59q | `DISFact.GE.OneGluonLine` | `DISFact/Assembly/RelabelChainMat.lean` | structure | def |  |
+| R.15a.3.p2.v59q | `DISFact.GE.mem_innerGluonReps_iff` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59q | `DISFact.GE.mem_tgtGluonReps_iff` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59q | `DISFact.GE.OneGluonLine.facts` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59q | `DISFact.GE.eq_singleton_of_mem_iff` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59q | `DISFact.GE.OneGluonLine.relabel` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved | The representative of the gluon line in the relabelled graph |
+| R.15a.3.p2.v59r | `DISFact.GE.FlipTerm` | `DISFact/Assembly/RelabelChainMat.lean` | structure | def |  |
+| R.15a.3.p2.v59r | `gluonTermsD_oriented` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved | The gluon terms at the two representatives are related |
+| R.15a.3.p2.v59s | `FRel.flatMap` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59s | `sections_one_flatMap` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59s | `chainSg_one` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59s | `ChainVerts` | `DISFact/Assembly/RelabelChainMat.lean` | def | def |  |
+| R.15a.3.p2.v59t | `exists_label_perm` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59t | `chainMatTD_one` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59t | `pairHardMatD_one` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59t | `chainElemsD_oriented` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59t | `ERel.line` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59t | `chainMatTD_unrelabel_oneGluon` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved | The chain matrix [GE.E24l] transports |
+| R.15a.3.p2.v59t | `pairHardMatD_unrelabel_oneGluon` | `DISFact/Assembly/RelabelChainMat.lean` | theorem | proved | The matrix of the hard part of the chain [GE.E24x] transports |
+| R.15a.3.p2.v59a | `DISFact.Chain.Atom.tw` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59a | `DISFact.Chain.Atom.sg` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59a | `DISFact.Chain.wsg` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59a | `DISFact.Chain.ftTw` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.filterMap_label?_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.innermost_map` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.pickLabel_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.ltCount_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.labelFree_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.splitLT_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.splitLT2_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.splitAux_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59b | `DISFact.Chain.splitPair_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59c | `DISFact.Chain.cpairRev_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59c | `DISFact.Chain.wsg_cpairRev` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59c | `DISFact.Chain.elimTerm_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59c | `DISFact.Chain.elimN_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59d | `DISFact.Chain.TwRel` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59d | `DISFact.Chain.lt_freshLabel` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59d | `DISFact.Chain.exists_perm_fresh` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59d | `DISFact.Chain.cdrTermEps_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59e | `DISFact.Chain.elim_flatMap_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59e | `DISFact.Chain.all_labelFree_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59e | `DISFact.Chain.mapM_cdr_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59f | `DISFact.Chain.eval_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59g | `DISFact.GE.flatVal` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59g | `DISFact.GE.flatMatD_tw` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved | The flat matrix [GE.E24g] of an image |
+| R.15a.3.p2.v59h | `DISFact.GE.SVec` | `DISFact/Assembly/RelabelFlat.lean` | abbrev | def |  |
+| R.15a.3.p2.v59h | `DISFact.GE.sSgn` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59h | `DISFact.GE.sVec` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59h | `DISFact.GE.FRel` | `DISFact/Assembly/RelabelFlat.lean` | def | def |  |
+| R.15a.3.p2.v59h | `DISFact.GE.FRel.flatMatD` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved | Related flat lines have proportional flat matrices |
+| R.15a.3.p2.v59i | `DISFact.GE.FRel.mul` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59i | `DISFact.GE.FRel.append` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59i | `DISFact.GE.FRel.smul` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59i | `DISFact.GE.FRel.refl` | `DISFact/Assembly/RelabelFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v59j | `DISFact.GE.HardSplit.unrelabel` | `DISFact/Assembly/RelabelGluon.lean` | abbrev | def |  |
+| R.15a.3.p2.v59j | `DISFact.GE.propMom_unrelabel_term` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59j | `DISFact.GE.ltCoeff_unrelabel_term` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59j | `DISFact.GE.gluonTermsD_unrelabel_term` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59j | `DISFact.GE.quarkLineD_unrelabel_term` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59k | `DISFact.GE.propMom_pair_term` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59k | `DISFact.GE.ltCoeff_pair_term` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59k | `DISFact.GE.cvec_lcNeg_eq` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59k | `DISFact.GE.dot_lcNeg_right` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59k | `DISFact.GE.sqD_pair_term` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59l | `DISFact.GE.EndRel` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59l | `DISFact.GE.EntRel` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59l | `DISFact.GE.swapEnds` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59l | `DISFact.GE.FRel.vec` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59l | `DISFact.GE.FRel.mom` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59l | `DISFact.GE.FRel.mom_neg` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59l | `DISFact.GE.FRel.mom_neg_neg` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59l | `DISFact.GE.FRel.neg_mom_neg` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59l | `DISFact.GE.gluonTermsD_refl` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59l | `DISFact.GE.gluonTermsD_pair` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved | Flip of the representative of a gluon line |
+| R.15a.3.p2.v59m | `DISFact.GE.endLine` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59m | `DISFact.GE.EndRel.line` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59m | `DISFact.GE.vCoup` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59m | `DISFact.GE.vertexLineD_qqg` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59m | `DISFact.GE.photonLine` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59m | `DISFact.GE.vertexLineD_current` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59m | `DISFact.GE.FRel.smul'` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59n | `DISFact.GE.vSg` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59n | `DISFact.GE.Oriented` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59n | `DISFact.GE.vertexLineD_rel` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved | The vertex line [GE.E24c] transports |
+| R.15a.3.p2.v59o | `DISFact.GE.ERel` | `DISFact/Assembly/RelabelGluon.lean` | inductive | def |  |
+| R.15a.3.p2.v59o | `DISFact.GE.ERel.append` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59o | `DISFact.GE.ERel.drop` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59o | `DISFact.GE.ERel.take` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59o | `DISFact.GE.ERel.length` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59o | `DISFact.GE.ERel.dropLast` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59o | `DISFact.GE.ERel.foldr` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59o | `DISFact.GE.quarkLineD_noIdx` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved |  |
+| R.15a.3.p2.v59p | `DISFact.GE.chainSg` | `DISFact/Assembly/RelabelGluon.lean` | def | def |  |
+| R.15a.3.p2.v59p | `DISFact.GE.chainElemsD_rel` | `DISFact/Assembly/RelabelGluon.lean` | theorem | proved | The chain factors [GE.E24f] transport |
+| R.15a.3.p2.v64 | `DISFact.GE.PairClass` | `DISFact/Assembly/RelabelPairClass.lean` | structure | def | The class of terms |
+| R.15a.3.p2.v64a | `DISFact.GE.PairClass.base` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v64b | `DISFact.GE.PairClass.approx` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v64c | `DISFact.GE.unrelabel_of_mem_approxTerm` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v65a | `DISFact.GE.PairProj.eq_of_unrelabel_quark` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v65 | `DISFact.GE.PairClass.preIntegrandD` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hpre` on the class |
+| R.15a.3.p2.v66 | `DISFact.remainderUVValueDAt_unrelabel_oneGluon` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hterm` of [R.15a.3.p2.v57] from finite checks |
+| R.15a.3.p2.v66a | `DISFact.vertexLeftQ_region_checks` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v66b | `DISFact.vertexRightQ_region_checks` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v67a | `DISFact.GE.MomentumRouting.not_all_multiple` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v67b | `DISFact.vertexLeftQ_loopCoeff_table` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v67c | `DISFact.vertexLeftQ_not_multiple` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v67 | `DISFact.vertexLeftQ_onShellInsertion_any` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | No term of `vertexLeftQ a f` is an on-shell insertion |
+| R.15a.3.p2.v67b | `DISFact.vertexRightQ_loopCoeff_table` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v67c | `DISFact.vertexRightQ_not_multiple` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v67 | `DISFact.vertexRightQ_onShellInsertion_any` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | No term of `vertexRightQ a f` is an on-shell insertion |
+| R.15a.3.p2.v66c | `DISFact.vertexLeftQ_remainderUVValueDAt_unrelabel` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hterm` of [R.15a.3.p2.v57] on `vertexLeftQ a f` |
+| R.15a.3.p2.v66d | `DISFact.vertexRightQ_remainderUVValueDAt_unrelabel` | `DISFact/Assembly/RelabelPairClass.lean` | theorem | proved | `hterm` of [R.15a.3.p2.v57] on `vertexRightQ a f` |
+| R.15a.3.p2.v61a | `DISFact.GE.chainSg_inner_prod` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v61b | `DISFact.GE.length_chainSg` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v61c | `DISFact.GE.preIntegrandPPT_unrelabel_oneGluon` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62a | `DISFact.GE.labelsPaired_ftTw` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62a | `DISFact.GE.FRel.labelsPaired` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62b | `DISFact.GE.cutPieces` | `DISFact/Assembly/RelabelPairPre.lean` | def | def |  |
+| R.15a.3.p2.v62c | `DISFact.GE.elemSlice_prod` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62d | `DISFact.GE.ERel.slice` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62e | `DISFact.GE.cutPieces_rel` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62f | `DISFact.GE.pairCuts_single` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62g | `DISFact.GE.guardedSum_congr` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62h | `DISFact.GE.sections_one_map` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62h | `DISFact.GE.nestAmp_one` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62i | `DISFact.GE.nestAmp_unrelabel_oneGluon` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v62 | `DISFact.GE.preIntegrandPPN_unrelabel_oneGluon` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v63 | `DISFact.GE.preIntegrandD_unrelabel_oneGluon_pair` | `DISFact/Assembly/RelabelPairPre.lean` | theorem | proved | `hpre` on the pair-projected terms |
+| R.15a.3.p2.v59u | `DISFact.GE.colorFactorD_unrelabel_slots` | `DISFact/Assembly/RelabelPreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v59v | `DISFact.GE.targetFactor_eq_base` | `DISFact/Assembly/RelabelPreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v59v | `DISFact.GE.targetFactor_unrelabel_term` | `DISFact/Assembly/RelabelPreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v59w | `DISFact.GE.openChain_eq_base` | `DISFact/Assembly/RelabelPreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v59w | `DISFact.GE.OneGluonChain` | `DISFact/Assembly/RelabelPreint.lean` | structure | def |  |
+| R.15a.3.p2.v59w | `DISFact.GE.OneGluonChain.loops` | `DISFact/Assembly/RelabelPreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v59w | `DISFact.GE.OneGluonChain.gluonSlot` | `DISFact/Assembly/RelabelPreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v59x | `DISFact.GE.preIntegrandD_unrelabel_oneGluon` | `DISFact/Assembly/RelabelPreint.lean` | theorem | proved | `hpre` on the unprojected terms |
+| R.15a.3.p2.v34 | `DISFact.Subtraction.subtractionTerm_map` | `DISFact/Assembly/RelabelRemainder.lean` | theorem | proved |  |
+| R.15a.3.p2.v35 | `DISFact.Subtraction.remainder_map` | `DISFact/Assembly/RelabelRemainder.lean` | theorem | proved |  |
+| R.15a.3.p2.v36 | `DISFact.Subtraction.remainder_zero` | `DISFact/Assembly/RelabelRemainder.lean` | theorem | proved |  |
+| R.15a.3.p2.v37 | `DISFact.value_regionRemainderExpr_eq_of_transport` | `DISFact/Assembly/RelabelRemainder.lean` | theorem | proved |  |
+| R.15a.3.p2.v38 | `DISFact.remainderUVValueDAt` | `DISFact/Assembly/RelabelRemainder.lean` | def | def | Dim-reg UV value of the remainder started from a routing |
+| R.15a.3.p2.v39 | `DISFact.remainderUVValueD_eq_at` | `DISFact/Assembly/RelabelRemainder.lean` | theorem | proved |  |
+| R.15a.3.p2.v40 | `DISFact.remainderUVValueD_of_routing_none` | `DISFact/Assembly/RelabelRemainder.lean` | theorem | proved |  |
+| R.15a.3.p2.v44 | `DISFact.CutGraph.RelabelIso.symm` | `DISFact/Assembly/RelabelRemainder.lean` | def | def |  |
+| R.15a.3.p2.v45 | `DISFact.CutGraph.RelabelIso.regionIso` | `DISFact/Assembly/RelabelRemainder.lean` | def | def |  |
+| R.15a.3.p2.v48 | `DISFact.uvSubValueD_eq_of_change` | `DISFact/Assembly/RelabelRemainderRoute.lean` | theorem | proved | (V6, step (B)) Change of variables in one UV subtraction value |
+| R.15a.3.p2.v49a | `DISFact.GE.LineRes.unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | def | def |  |
+| R.15a.3.p2.v49b | `DISFact.GE.PairProj.unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | def | def |  |
+| R.15a.3.p2.v49e | `DISFact.GE.PairProj.unrelabel_quark` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v49f | `DISFact.GE.PairProj.unrelabel_gluon` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v49c | `DISFact.GE.PdfCt.unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | def | def |  |
+| R.15a.3.p2.v49d | `DISFact.GE.UVSub.unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | def | def |  |
+| R.15a.3.p2.v49 | `DISFact.GE.Term.unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | def | def | Term transport along a relabelling |
+| R.15a.3.p2.v50 | `DISFact.GE.targetLoop_congr_route` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v51 | `DISFact.GE.targetLoop_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v52a | `DISFact.GE.momProj_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v52b | `DISFact.GE.onShellHard_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v52c | `DISFact.GE.kGluonsExcept_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v52d | `DISFact.GE.addPair_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v53a | `DISFact.GE.quarkAttach_relabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v53b | `DISFact.GE.gluonAttach_relabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v53c | `DISFact.GE.physGluonAttach_relabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v54a | `DISFact.GE.approxTerm_eq_quark` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v54b | `DISFact.GE.approxTerm_eq_empty` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v54c | `DISFact.GE.approxTerm_eq_else` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v54 | `DISFact.GE.approxTerm_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved | The approximator commutes with the pull-back |
+| R.15a.3.p2.v55a | `DISFact.GE.any_pairReps` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v55b | `DISFact.GE.two_mul_length_pairReps` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v55c | `DISFact.GE.any_pairReps_equiv` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v55d | `DISFact.GE.length_pairReps_equiv` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v55e | `DISFact.GE.uvSubPick` | `DISFact/Assembly/RelabelTerm.lean` | def | def |  |
+| R.15a.3.p2.v55f | `DISFact.GE.uvSubPick_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v55g | `DISFact.GE.isQuarkB` | `DISFact/Assembly/RelabelTerm.lean` | def | def |  |
+| R.15a.3.p2.v55h | `DISFact.GE.loopLines` | `DISFact/Assembly/RelabelTerm.lean` | def | def |  |
+| R.15a.3.p2.v55i | `DISFact.GE.uvSubsOf_eq_pick` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v55j | `DISFact.GE.any_loopLines_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v55k | `DISFact.GE.length_loopLines_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved |  |
+| R.15a.3.p2.v55l | `DISFact.GE.uvSubsOf_unrelabel` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved | The UV subtractions [GE.19a] commute with the pull-back |
+| R.15a.3.p2.v55 | `DISFact.remainderUVValueDAt_unrelabel_of_term` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved | Structural transport of the remainder UV value, from the value of one term |
+| R.15a.3.p2.v57 | `DISFact.remainderUVValueD_labellings_of_transport` | `DISFact/Assembly/RelabelTerm.lean` | theorem | proved | (V6, class form) |
+| R.15a.3.p2.v56a | `DISFact.GE.coreMat` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
+| R.15a.3.p2.v56c | `DISFact.GE.coreHardCut` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
+| R.15a.3.p2.v56b | `DISFact.GE.coreAssemble` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
+| R.15a.3.p2.v56d | `DISFact.GE.coreJac` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
+| R.15a.3.p2.v56e | `DISFact.GE.coreHardMap` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
+| R.15a.3.p2.v56f | `DISFact.GE.coreValue` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
+| R.15a.3.p2.v56g | `DISFact.GE.virtB` | `DISFact/Assembly/RelabelTermEval.lean` | def | def |  |
+| R.15a.3.p2.v56g0 | `DISFact.GE.cutMat_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56g2 | `DISFact.GE.hardCut_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56g1 | `DISFact.GE.assembleMinusD_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56g3 | `DISFact.GE.cutJacMinus_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56g4 | `DISFact.GE.hardMapMinus_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56h | `DISFact.GE.uvBarPoint_eq_core` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56i | `DISFact.GE.coreValue_of_singleton` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56j | `DISFact.GE.solveLoops_of_singleton` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56k | `DISFact.GE.coordLoop_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56l1 | `DISFact.GE.solveStep_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56l | `DISFact.GE.solveLoops_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56m | `DISFact.GE.virtB_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56n1 | `DISFact.GE.coreMat_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56n3 | `DISFact.GE.coreHardCut_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56n2 | `DISFact.GE.coreAssemble_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56n4 | `DISFact.GE.coreJac_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56n5 | `DISFact.GE.coreHardMap_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56n | `DISFact.GE.coreValue_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56o | `DISFact.GE.uvBarPoint_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved | The pointwise UV input [GE.E30b] transports |
+| R.15a.3.p2.v56p | `DISFact.GE.uvBarInput_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56q | `DISFact.GE.pinPlus_unrelabel_term` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56r | `DISFact.uvSubValueD_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved | One UV subtraction value [R.15a.d1a] transports |
+| R.15a.3.p2.v56s | `DISFact.GE.ctCoeff_unrelabel` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56t0 | `DISFact.GE.onShellInsertion_congr_route` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56t | `DISFact.GE.onShellInsertion_unrelabel_term` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56u | `DISFact.termUVValueD_of_generic` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v56 | `DISFact.termUVValueD_unrelabel_of_pre` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved | The UV value of one term [R.15a.d1b] transports |
+| R.15a.3.p2.v58 | `DISFact.remainderUVValueDAt_unrelabel_of_pre` | `DISFact/Assembly/RelabelTermEval.lean` | theorem | proved | Structural transport for graphs with one cut line, from the pre-integrand |
+| R.15a.3.p2.v60a | `DISFact.slots_of_nodup` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved |  |
+| R.15a.3.p2.v60b | `DISFact.vertexLeftQ_oneGluonLine` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved |  |
+| R.15a.3.p2.v60b | `DISFact.vertexRightQ_oneGluonLine` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved |  |
+| R.15a.3.p2.v60c | `DISFact.vertexLeftQ_chainVerts` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved |  |
+| R.15a.3.p2.v60c | `DISFact.vertexRightQ_chainVerts` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved |  |
+| R.15a.3.p2.v60d | `DISFact.vertexLeftQ_chainSg` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved |  |
+| R.15a.3.p2.v60d | `DISFact.vertexRightQ_chainSg` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved |  |
+| R.15a.3.p2.v60 | `DISFact.vertexLeftQ_oneGluonChain` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved | `vertexLeftQ a f` has one gluon line on one open chain |
+| R.15a.3.p2.v60 | `DISFact.vertexRightQ_oneGluonChain` | `DISFact/Assembly/RelabelVertexFacts.lean` | theorem | proved | `vertexRightQ a f` has one gluon line on one open chain |
 | RG.11.d13a | `DISFact.targetLoop_congr_route` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13b | `DISFact.approxTerm_support_kinematics` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | RG.11.d13c | `DISFact.approxTerm_support_fields` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Fields kept by the approximation |
@@ -1561,11 +1836,112 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | RG.11.d13e | `DISFact.onShellHard_of_mem_approxTerm` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved |  |
 | G.35s.5a | `DISFact.tendsto_uvBarInput_compensated` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | The compensator lemma for one term |
 | P0.6g | `DISFact.DR.tendsto_radialDR_radialIntegral` | `DISFact/Assembly/RemainderPieces.lean` | theorem | proved | Dim-reg continuity for one integrand |
+| R.15a.3.p2.v83a | `DISFact.GE.Canon.treePath_congr` | `DISFact/Assembly/RouteAvoid.lean` | theorem | proved |  |
+| R.15a.3.p2.v83b | `DISFact.GE.Canon.treeCoeff_eq_of_extends` | `DISFact/Assembly/RouteAvoid.lean` | theorem | proved |  |
+| R.15a.3.p2.v83 | `DISFact.GE.Canon.checks_avoiding` | `DISFact/Assembly/RouteAvoid.lean` | theorem | proved | The checks [GE.7o] with `q` off `S` |
+| R.15a.3.p2.v69a | `DISFact.GE.Conserved` | `DISFact/Assembly/RouteChange.lean` | structure | def |  |
+| R.15a.3.p2.v69b | `DISFact.GE.MomentumRouting.conserved` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v69c | `DISFact.GE.MomentumRouting.conserved_q` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v69 | `DISFact.GE.TwoLoopFrame` | `DISFact/Assembly/RouteChange.lean` | structure | def |  |
+| R.15a.3.p2.v69d | `DISFact.GE.TwoLoopFrame.qCoeff_eq` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v69e | `DISFact.GE.Centre` | `DISFact/Assembly/RouteChange.lean` | structure | def | Shell centre of a routing |
+| R.15a.3.p2.v69g | `DISFact.GE.centre_of_coord` | `DISFact/Assembly/RouteChange.lean` | theorem | proved | The centre from the coordinates |
+| R.15a.3.p2.v70 | `DISFact.GE.LoopFlip` | `DISFact/Assembly/RouteChange.lean` | structure | def | Signed loop relabelling |
+| R.15a.3.p2.v70a | `DISFact.GE.Centre.exists_perm` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v70b | `DISFact.GE.Centre.exists_loopFlip` | `DISFact/Assembly/RouteChange.lean` | theorem | proved | Within one centre |
+| R.15a.3.p2.v70c | `DISFact.GE.Centre.loopCoeff_shear` | `DISFact/Assembly/RouteChange.lean` | theorem | proved | Between two centres |
+| R.15a.3.p2.v71a | `DISFact.GE.LoopFlip.mom` | `DISFact/Assembly/RouteChange.lean` | def | def |  |
+| R.15a.3.p2.v71 | `DISFact.GE.LoopFlip.lineMomentum_eq` | `DISFact/Assembly/RouteChange.lean` | theorem | proved | Line momenta |
+| R.15a.3.p2.v71b | `DISFact.GE.LoopFlip.sub` | `DISFact/Assembly/RouteChange.lean` | def | def |  |
+| R.15a.3.p2.v71c | `DISFact.GE.LoopFlip.sq_real` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v71d | `DISFact.GE.LoopFlip.mom_sub_apply` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v71e | `DISFact.GE.LoopFlip.sub_id` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v69f | `DISFact.CtGraphs.vertexLeftQFrame` | `DISFact/Assembly/RouteChange.lean` | def | def |  |
+| R.15a.3.p2.v69f | `DISFact.CtGraphs.vertexRightQFrame` | `DISFact/Assembly/RouteChange.lean` | def | def |  |
+| R.15a.3.p2.v69h | `DISFact.CtGraphs.vertexLeftQ_centre_quark` | `DISFact/Assembly/RouteChange.lean` | theorem | proved | The two shell centres of `vertexLeftQ a f` |
+| R.15a.3.p2.v69h | `DISFact.CtGraphs.vertexLeftQ_centre_gluon` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v69h | `DISFact.CtGraphs.vertexRightQ_centre_quark` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v69h | `DISFact.CtGraphs.vertexRightQ_centre_gluon` | `DISFact/Assembly/RouteChange.lean` | theorem | proved |  |
+| R.15a.3.p2.v84a | `DISFact.GE.mem_regionUnion_relabel` | `DISFact/Assembly/RouteClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v84b | `DISFact.GE.SeenQ` | `DISFact/Assembly/RouteClass.lean` | def | def |  |
+| R.15a.3.p2.v84b | `DISFact.GE.SeenQ.step` | `DISFact/Assembly/RouteClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v84c | `DISFact.GE.canonical_of_routing_relabel` | `DISFact/Assembly/RouteClass.lean` | theorem | proved | The routing [GE.7] of a relabelled graph is the canonical one off the collinear subgraphs |
+| R.15a.3.p2.v84d | `DISFact.vertexLeftQ_seenQ` | `DISFact/Assembly/RouteClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v84 | `DISFact.vertexLeftQ_labellings_tendsto` | `DISFact/Assembly/RouteClass.lean` | theorem | proved | V6 on `vertexLeftQ a f`, class form up to `o(1)` |
+| R.15a.3.p2.v68 | `DISFact.remainderUVValueD_labellings_tendsto` | `DISFact/Assembly/RouteClassLimit.lean` | theorem | proved | (V6, class form up to `o(1)`) |
+| R.15a.3.p2.v68f | `DISFact.remainderUVValueD_labellings_tendsto_one` | `DISFact/Assembly/RouteClassLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v68a | `DISFact.tendsto_sub_of_eventuallyEq` | `DISFact/Assembly/RouteClassLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v68b | `DISFact.tendsto_sub_of_references` | `DISFact/Assembly/RouteClassLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v68c | `DISFact.tendsto_sum_sub_card_mul` | `DISFact/Assembly/RouteClassLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v68d | `DISFact.tendsto_sum_labellings_sub` | `DISFact/Assembly/RouteClassLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v68e | `DISFact.CtGraphs.tendsto_sum_keep_sub_sum_card_vertexClass` | `DISFact/Assembly/RouteClassLimit.lean` | theorem | proved | (V8 up to `o(1)`) |
+| R.15a.3.p2.v85 | `DISFact.vertexRight_isRegion_pair` | `DISFact/Assembly/RouteClassRight.lean` | theorem | proved | `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexRight` |
+| R.15a.3.p2.v85 | `DISFact.vertexRightQ_isRegion_pair` | `DISFact/Assembly/RouteClassRight.lean` | theorem | proved |  |
+| R.15a.3.p2.v86 | `DISFact.vertexRightQ_seenQ` | `DISFact/Assembly/RouteClassRight.lean` | theorem | proved |  |
+| R.15a.3.p2.v87 | `DISFact.vertexRightQ_labellings_tendsto` | `DISFact/Assembly/RouteClassRight.lean` | theorem | proved | V6 on `vertexRightQ a f`, class form up to `o(1)` |
+| R.15a.3.p2.v76 | `DISFact.LF.minusValue_flip` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77a | `DISFact.GE.LoopFlip.mom3` | `DISFact/Assembly/RouteEval.lean` | def | def |  |
+| R.15a.3.p2.v77b | `DISFact.GE.LoopFlip.s_cases` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77c | `DISFact.GE.LoopFlip.plusCoeff_eq_sum` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77d | `DISFact.GE.LoopFlip.plusCoeff_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77e | `DISFact.GE.LoopFlip.cutTargetPlus_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77f | `DISFact.GE.LoopFlip.coreHardCut_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77g | `DISFact.GE.LoopFlip.colSign` | `DISFact/Assembly/RouteEval.lean` | def | def |  |
+| R.15a.3.p2.v77h | `DISFact.GE.LoopFlip.coreMat_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77i | `DISFact.GE.LoopFlip.colSign_sq` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77j | `DISFact.GE.LoopFlip.coreMat_inv_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77k | `DISFact.GE.LoopFlip.abs_det_coreMat_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77l0 | `DISFact.GE.LoopFlip.bind_coreHardCut_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77l | `DISFact.GE.LoopFlip.coreJac_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77m | `DISFact.GE.LoopFlip.contains_map` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77n | `DISFact.GE.LoopFlip.idxOf_map` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77o | `DISFact.GE.LoopFlip.colSign_idxOf` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77p | `DISFact.GE.LoopFlip.freeOf` | `DISFact/Assembly/RouteEval.lean` | def | def |  |
+| R.15a.3.p2.v77q | `DISFact.GE.LoopFlip.coreAssemble_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved | The solved momenta |
+| R.15a.3.p2.v77r | `DISFact.GE.LoopFlip.mom_update` | `DISFact/Assembly/RouteEval.lean` | theorem | proved |  |
+| R.15a.3.p2.v77s | `DISFact.GE.LoopFlip.coreHardMap_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved | The hard map |
+| R.15a.3.p2.v77t | `DISFact.GE.LoopFlip.coreValue_term` | `DISFact/Assembly/RouteEval.lean` | theorem | proved | Cut Jacobian times virtual-loop value |
+| R.15a.3.p2.v90c | `DISFact.GE.centre_of_two_coords` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved |  |
 | R.15a.3.p2.v90d | `DISFact.GE.SeenK` | `DISFact/Assembly/RouteGluonChord.lean` | def | def |  |
 | R.15a.3.p2.v90d | `DISFact.GE.Canon.isQuarkLine_relabel` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved |  |
 | R.15a.3.p2.v90d | `DISFact.GE.SeenK.step` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved |  |
 | R.15a.3.p2.v90d | `DISFact.GE.SeenK.succ` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved |  |
 | R.15a.3.p2.v90e | `DISFact.GE.exists_coord_unrelabel_of_seenK` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved |  |
+| R.15a.3.p2.v90f | `DISFact.vertexLeftQ_seenK` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved |  |
+| R.15a.3.p2.v90f | `DISFact.vertexRightQ_seenK` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved |  |
+| R.15a.3.p2.v90 | `DISFact.vertexLeftQ_centre_one` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved | The gluon is the chord of the UV loop |
+| R.15a.3.p2.v90 | `DISFact.vertexRightQ_centre_neg_one` | `DISFact/Assembly/RouteGluonChord.lean` | theorem | proved | The gluon is the chord of the UV loop |
+| R.15a.3.p2.v75a | `DISFact.GE.LoopFlip.dirOf` | `DISFact/Assembly/RoutePreint.lean` | def | def |  |
+| R.15a.3.p2.v75b | `DISFact.GE.LoopFlip.split` | `DISFact/Assembly/RoutePreint.lean` | def | def |  |
+| R.15a.3.p2.v75c | `DISFact.GE.LoopFlip.ltCoeff_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75d | `DISFact.GE.LoopFlip.momLine_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75e | `DISFact.GE.LoopFlip.sqD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75f | `DISFact.GE.LoopFlip.quarkLineD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75g | `DISFact.GE.LoopFlip.gluonTermsD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75h | `DISFact.GE.LoopFlip.ctVertexLineD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75i | `DISFact.GE.LoopFlip.chainElemsD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75j | `DISFact.GE.LoopFlip.chainLineD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75k | `DISFact.GE.LoopFlip.chainMatTD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75l | `DISFact.GE.LoopFlip.targetFactor_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75m | `DISFact.GE.LoopFlip.preIntegrandPPT_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75n | `DISFact.GE.LoopFlip.preIntegrandPPN_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75o | `DISFact.GE.LoopFlip.preIntegrandGD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75p | `DISFact.GE.LoopFlip.preIntegrandMCD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved |  |
+| R.15a.3.p2.v75 | `DISFact.GE.LoopFlip.preIntegrandD_term` | `DISFact/Assembly/RoutePreint.lean` | theorem | proved | The pre-integrand [GE.E26] of a DIS term transports |
+| R.15a.3.p2.v72 | `DISFact.GE.LoopFlip.term` | `DISFact/Assembly/RouteTransport.lean` | def | def | Term transport |
+| R.15a.3.p2.v72a | `DISFact.GE.LoopFlip.propMom_term` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved | Propagator momenta |
+| R.15a.3.p2.v72b | `DISFact.GE.LoopFlip.vertexMom_term` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved | Vertex momenta |
+| R.15a.3.p2.v72c | `DISFact.GE.LoopFlip.s_ne_zero` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v72d | `DISFact.GE.LoopFlip.mem_inflowLoops` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v72e | `DISFact.GE.LoopFlip.sub_hardSub` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v72f | `DISFact.GE.LoopFlip.sub_comp` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v73a | `DISFact.GE.LoopFlip.momProj_term` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v73b | `DISFact.GE.LoopFlip.onShellHard_term` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v73c | `DISFact.GE.LoopFlip.addPair_kGluons_term` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v73d | `DISFact.GE.LoopFlip.approxTerm_term` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v73e | `DISFact.GE.approxTerm_route` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v73f | `DISFact.GE.targetLoop_eq_of_oneCut` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved |  |
+| R.15a.3.p2.v74 | `DISFact.remainderUVValueDAt_eq_of_loopFlip` | `DISFact/Assembly/RouteTransport.lean` | theorem | proved | Routing change of the remainder UV value within one shell centre |
 | R.15a.3.p2.v81a0 | `DISFact.GE.Canon.bfsFrom_allowed_of_init` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
 | R.15a.3.p2.v81a | `DISFact.GE.Canon.bfsFrom_allowed` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
 | R.15a.3.p2.v81b | `DISFact.GE.Canon.bfsFrom_step` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
@@ -1574,12 +1950,36 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2.v81e | `DISFact.GE.exists_coord_of_not_isTree` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
 | R.15a.3.p2.v81 | `DISFact.GE.exists_coord_at_target` | `DISFact/Assembly/RouteTree.lean` | theorem | proved | One of two target lines carries a loop coordinate |
 | R.15a.3.p2.v81f | `DISFact.GE.Canon.isRoot_photon` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
+| R.15a.3.p2.v81g | `DISFact.GE.centre_of_outer` | `DISFact/Assembly/RouteTree.lean` | theorem | proved | The centre from one coordinate on a line with `β = 0` |
 | R.15a.3.p2.v81h | `DISFact.GE.Seen` | `DISFact/Assembly/RouteTree.lean` | def | def |  |
 | R.15a.3.p2.v81h | `DISFact.GE.Seen.step` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
 | R.15a.3.p2.v81h | `DISFact.GE.Seen.succ` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
 | R.15a.3.p2.v81i0 | `DISFact.GE.exists_rootInit_photon` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
 | R.15a.3.p2.v81i | `DISFact.GE.exists_seen_photon` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
 | R.15a.3.p2.v81j | `DISFact.GE.exists_coord_at_target_unrelabel` | `DISFact/Assembly/RouteTree.lean` | theorem | proved | [R.15a.3.p2.v81] on a relabelled graph |
+| R.15a.3.p2.v81k | `DISFact.vertexLeftQ_seen` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
+| R.15a.3.p2.v81k | `DISFact.vertexRightQ_seen` | `DISFact/Assembly/RouteTree.lean` | theorem | proved |  |
+| R.15a.3.p2.v82 | `DISFact.vertexLeftQ_exists_centre` | `DISFact/Assembly/RouteTree.lean` | theorem | proved | Every canonical routing of a relabelled `vertexLeftQ a f` has one of the two shell centres |
+| R.15a.3.p2.v82 | `DISFact.vertexRightQ_exists_centre` | `DISFact/Assembly/RouteTree.lean` | theorem | proved | Every canonical routing of a relabelled `vertexRightQ a f` has one of the two shell centres |
+| R.15a.3.p2.v78a | `DISFact.GE.solveLoops_eq_of_carries` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v78b | `DISFact.GE.LoopFlip.virtB_term` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v78c | `DISFact.GE.LoopFlip.dirOf_single` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v78d | `DISFact.GE.LoopFlip.mom3_update` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v78 | `DISFact.GE.LoopFlip.uvBarPoint_term` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved | The pointwise UV input |
+| R.15a.3.p2.v78e | `DISFact.GE.LoopFlip.uvBarInput_term` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved | The input of the compensator |
+| R.15a.3.p2.v78f | `DISFact.GE.measurePreserving_signed` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v78g | `DISFact.GE.integral_signed` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v79 | `DISFact.uvSubValueD_term` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved | One UV subtraction value |
+| R.15a.3.p2.v79a | `DISFact.termUVValueD_term` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved | The UV value of one term |
+| R.15a.3.p2.v79b | `DISFact.remainderUVValueDAt_eq_of_oriented` | `DISFact/Assembly/RouteUVValue.lean` | theorem | proved | Exact `hroute` within one shell centre at one orientation of the UV loop |
+| R.15a.3.p2.v80a | `DISFact.GE.filterMap_two` | `DISFact/Assembly/RouteVertex.lean` | theorem | proved |  |
+| R.15a.3.p2.v80b | `DISFact.GE.Centre.loopCoeff_u_ne` | `DISFact/Assembly/RouteVertex.lean` | theorem | proved |  |
+| R.15a.3.p2.v80c | `DISFact.GE.Centre.loopCoeff_o_ne` | `DISFact/Assembly/RouteVertex.lean` | theorem | proved |  |
+| R.15a.3.p2.v80d | `DISFact.vertexLeftQ_uvSubsOf` | `DISFact/Assembly/RouteVertex.lean` | theorem | proved |  |
+| R.15a.3.p2.v80d | `DISFact.vertexRightQ_uvSubsOf` | `DISFact/Assembly/RouteVertex.lean` | theorem | proved |  |
+| R.15a.3.p2.v80e | `DISFact.remainderUVValueDAt_eq_of_centre` | `DISFact/Assembly/RouteVertex.lean` | theorem | proved |  |
+| R.15a.3.p2.v80 | `DISFact.vertexLeftQ_remainderUVValueDAt_eq` | `DISFact/Assembly/RouteVertex.lean` | theorem | proved | Exact routing change on `vertexLeftQ a f` |
+| R.15a.3.p2.v80 | `DISFact.vertexRightQ_remainderUVValueDAt_eq` | `DISFact/Assembly/RouteVertex.lean` | theorem | proved | Exact routing change on `vertexRightQ a f` |
 | R.15a.3.E.h2y30a | `DISFact.LF.AvgExp` | `DISFact/Assembly/ShellAverage.lean` | def | def |  |
 | R.15a.3.E.h2y30a | `DISFact.LF.AvgExp.intervalIntegrable` | `DISFact/Assembly/ShellAverage.lean` | theorem | proved |  |
 | R.15a.3.E.h2y30b | `DISFact.LF.AvgExp.const` | `DISFact/Assembly/ShellAverage.lean` | theorem | proved |  |
@@ -1688,6 +2088,58 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p2a | `DISFact.openChain_of_pairProj_ne_nil` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p2c | `DISFact.termEvalDBare_of_preIntegrandD_eq_zero` | `DISFact/Assembly/UVCancel.lean` | theorem | proved |  |
 | R.15a.3.p2g | `DISFact.tendsto_integral_mul_div_add_I` | `DISFact/Assembly/UVCancel.lean` | theorem | proved | The `iη` factor of a counterterm insertion drops out under the integral |
+| R.15a.3.p2.v150a | `DISFact.GE.region_lsub_pair` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v150b | `DISFact.GE.ltCoeff_zero_of_apply` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v150c | `DISFact.vertexLeft_gluonTermsD_kGluon` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v150d | `DISFact.antiVertexLeft_hardFrameValue` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v150e | `DISFact.GE.region_fields` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v150f | `DISFact.antiVertexLeft_hardFrameValue_target` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v150g | `DISFact.antiVertexLeft_hardFrameValue_pair` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v150 | `DISFact.antiVertexLeft_uvBarInput` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v151 | `DISFact.antiVertexLeft_integral_uvLogCoeff` | `DISFact/Assembly/UVCancelAntiLeftInput.lean` | theorem | proved | The `l⁻` integrals on `antiVertexLeft`, term by term |
+| R.15a.3.p2.v148 | `DISFact.mirrorSplit` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | def | def |  |
+| R.15a.3.p2.v148 | `DISFact.GE.flatMatD_eight_alt_zero` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v148a | `DISFact.antiVertexLeftK` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | def | def |  |
+| R.15a.3.p2.v148b | `DISFact.antiVertexLeft_cross_metric` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v148c | `DISFact.antiVertexLeft_cross_momenta` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v148d | `DISFact.antiVertexLeft_pref` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v148e | `DISFact.crossMat_neg_neg` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v148f | `DISFact.antiVertexLeft_mirror_num` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v149 | `DISFact.antiVertexLeft_preIntegrandD_none` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved | First lemma of V9.5, no projection |
+| R.15a.3.p2.v149a | `DISFact.trace_rev_three` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v149b | `DISFact.trace_rev_five` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v149c | `DISFact.antiVertexLeftS1_eq_mirror` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v149d | `DISFact.antiVertexLeft_preIntegrandD_target` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved | First lemma of V9.5, target projection |
+| R.15a.3.p2.v149e | `DISFact.antiVertexLeft_preIntegrandD_pair` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved | First lemma of V9.5, inner projection |
+| R.15a.3.p2.v149f | `DISFact.antiVertexLeft_uvBarInput_zero` | `DISFact/Assembly/UVCancelAntiLeftPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v142 | `DISFact.cjAmp` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v142a | `DISFact.cjAmp_exchange` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v142b | `DISFact.cjTarget` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v142c | `DISFact.antiMirror` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v143 | `DISFact.dualIdx` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v143a | `DISFact.dualAssign` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v143b | `DISFact.dualIdx_labels` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v143c | `DISFact.tgtSpinOnly_dualAssign` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v143d | `DISFact.su3_mul_transpose` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v143e | `DISFact.colorFactorD_dualAssign` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v144 | `DISFact.four_mul_sum_update` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v144b | `DISFact.sum_two_spins` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v144a | `DISFact.sum_spin_exchange` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v145f | `DISFact.cjBlob` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v145g | `DISFact.sum_mul_cjBlob` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v145 | `DISFact.setSpinL` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v145 | `DISFact.setSpinR` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v145a | `DISFact.setSpin_facts` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v145b | `DISFact.legMom` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v145c | `DISFact.antiBlob` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | def | def |  |
+| R.15a.3.p2.v145e | `DISFact.targetFactorOn_two` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v145d | `DISFact.targetFactor_antiMirror` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v146a | `DISFact.antiBlob_exchange` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v146b | `DISFact.antiVertexLeft_sum_dual` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v146 | `DISFact.antiVertexLeft_sum_assign` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved | The assignment sum |
+| R.15a.3.p2.v147 | `DISFact.centre_antiMirror` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v147a | `DISFact.term_eq_of_fields` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v147b | `DISFact.antiMirror_region` | `DISFact/Assembly/UVCancelAntiLeftTarget.lean` | theorem | proved |  |
 | R.15a.3.E.h2a | `DISFact.regionRemainderExpr_eq_disExpr_of_not_keep` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | No region, no subtraction |
 | R.15a.3.E.h2b | `DISFact.remainderUVValueD_eq_of_not_keep` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved |  |
 | R.15a.3.E.h2c | `DISFact.remainderUVValueD_eq_evalD_of_not_keep_hasCt` | `DISFact/Assembly/UVCancelCatEars.lean` | theorem | proved | Counterterm graphs failing `Keep` |
@@ -1802,6 +2254,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5a | `DISFact.uvSubValueD_congr` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Congruence of one UV subtraction value |
 | R.15a.3.p3.h5b | `DISFact.uvSubValueD_eq_zero_of_not_integrable` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Non-integrable `l⁺` integrand, value `0` |
 | R.15a.3.p3.h5d | `DISFact.uvSubtraction_congr_of_tendsto` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | The subtraction [G.35s.d8] sees only the UV coefficients |
+| R.15a.3.p3.h5d | `DISFact.uvSubtraction_congr_of_tendsto_re_lt_one` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | `Re ε < 1` form |
 | R.15a.3.p3.h5e | `DISFact.uvSubValueD_congr_of_tendsto` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Congruence of one UV subtraction value by UV coefficients |
 | R.15a.3.E.h3 | `DISFact.ct_oneLoop_eq_msbarDelta2` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | One-loop counterterm residues |
 | R.15a.3.p3.h4a | `DISFact.GE.exists_gVertex_pair_on_loop_of_selfEnergy` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | Both `g_s` vertices of a quark self-energy entry lie on its loop |
@@ -1822,13 +2275,86 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h4o | `DISFact.GE.uvSubsOf_loop_eq_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | At `k = 2` all UV entries share one loop |
 | R.15a.3.p3.h4p | `DISFact.GE.uvSubsOf_eq_two` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | At `k = 2` there is at most one UV entry |
 | R.15a.3.p3.h5c | `DISFact.uvSubValueD_sub_pole_tendsto_of_sum` | `DISFact/Assembly/UVCancelTwo.lean` | theorem | proved | [R.15a.3.h13] for a finite separable `ε`-dependence of `A_ε` |
+| R.15a.3.p2.v108a | `DISFact.crossBil` | `DISFact/Assembly/UVCancelVertexCross.lean` | def | def |  |
+| R.15a.3.p2.v108a | `DISFact.crossBil_apply` | `DISFact/Assembly/UVCancelVertexCross.lean` | theorem | proved |  |
+| R.15a.3.p2.v108b | `DISFact.crossMat_four` | `DISFact/Assembly/UVCancelVertexCross.lean` | theorem | proved |  |
+| R.15a.3.p2.v108b | `DISFact.crossBil_basis` | `DISFact/Assembly/UVCancelVertexCross.lean` | theorem | proved | The expansion in the light-cone basis |
+| R.15a.3.p2.v108d | `DISFact.lcBasis_clifford` | `DISFact/Assembly/UVCancelVertexCross.lean` | theorem | proved |  |
+| R.15a.3.p2.v108e | `DISFact.crossBorn` | `DISFact/Assembly/UVCancelVertexCross.lean` | def | def | The tree matrix |
+| R.15a.3.p2.v108e | `DISFact.crossBil_contract` | `DISFact/Assembly/UVCancelVertexCross.lean` | theorem | proved | The matrix identity of N1e for the crossed line |
+| R.15a.3.p2.v108f | `DISFact.crossBil_trace` | `DISFact/Assembly/UVCancelVertexCross.lean` | theorem | proved |  |
+| R.15a.3.p2.v108c | `DISFact.vertexLeftNumMat_four` | `DISFact/Assembly/UVCancelVertexCross.lean` | theorem | proved |  |
+| R.15a.3.p2.v91a | `DISFact.GE.minusValue_unique` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91b | `DISFact.GE.OneCut` | `DISFact/Assembly/UVCancelVertexFrame.lean` | structure | def | One cut line `c` that carries only the outer loop `o` |
+| R.15a.3.p2.v91c | `DISFact.GE.frameLoops` | `DISFact/Assembly/UVCancelVertexFrame.lean` | def | def | The momenta of the frame |
+| R.15a.3.p2.v91b | `DISFact.GE.OneCut.of_centre` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.sq` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.ne_zero` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.abs_eq` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.solve` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.cutLoop_eq` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.free` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.length` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.get` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.line` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.mat` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.det` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91d | `DISFact.GE.OneCut.solvePlus` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91e | `DISFact.GE.OneCut.assemble` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91f | `DISFact.GE.OneCut.minusValue` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91g | `DISFact.GE.Kin.q_perp` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91 | `DISFact.GE.uvBarPoint_exact` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved | [GE.E30b] of a term with the exact cut line |
+| R.15a.3.p2.v91h | `DISFact.GE.OneCut.hardCut_eq` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved |  |
+| R.15a.3.p2.v91i | `DISFact.GE.uvBarPoint_hard` | `DISFact/Assembly/UVCancelVertexFrame.lean` | theorem | proved | [GE.E30b] of a term with the on-shell hard kinematics |
+| R.15a.3.p2.v92a | `DISFact.GE.pairRegionTerm` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | abbrev | def | The region term |
+| R.15a.3.p2.v92b | `DISFact.GE.OneCut.region` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92b | `DISFact.GE.OneCut.region_hardPlus` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92c | `DISFact.GE.region_lsub` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92d | `DISFact.GE.OneCut.mem_inflow` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92g | `DISFact.GE.hardFrameValue` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | def | def | The hard one-cut value |
+| R.15a.3.p2.v92g | `DISFact.GE.uvBarPoint_pairRegionTerm` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92e | `DISFact.vertexLeftQ_oneCut` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92e | `DISFact.vertexRightQ_oneCut` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92f | `DISFact.vertexLeftQ_cut_outside` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92f | `DISFact.vertexRightQ_cut_outside` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved |  |
+| R.15a.3.p2.v92 | `DISFact.vertexLeftQ_uvBarPoint_regions` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved | The three region terms on `vertexLeftQ a f` |
+| R.15a.3.p2.v92 | `DISFact.vertexRightQ_uvBarPoint_regions` | `DISFact/Assembly/UVCancelVertexFrameFour.lean` | theorem | proved | The three region terms on `vertexRightQ a f` |
+| R.15a.3.p2.v96a | `DISFact.GE.plusSlope` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | def | def |  |
+| R.15a.3.p2.v96b | `DISFact.GE.Term.propMom_shift_plus` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96c | `DISFact.GE.propMom_frameLoops` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v101a | `DISFact.GE.perpSlope` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | def | def |  |
+| R.15a.3.p2.v101b | `DISFact.GE.propMom_frameLoops_perp` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v101c | `DISFact.GE.continuous_gamma_perp` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v101c | `DISFact.GE.continuous_gamma_propMom` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96d | `DISFact.GE.sqD_frameLoops` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved | A denominator in the frame is linear in `y` |
+| R.15a.3.p2.v96e | `DISFact.GE.cvec_add_plus` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96k | `DISFact.GE.targetFactor_congr_vertexMom` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96l | `DISFact.GE.lineA` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | def | def |  |
+| R.15a.3.p2.v96l | `DISFact.GE.lineB` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | def | def |  |
+| R.15a.3.p2.v101d | `DISFact.GE.lineA_frame` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v101d | `DISFact.GE.lineB_frame` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96m | `DISFact.GE.feynmanDenom_frameLoops` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96f | `DISFact.crossMat_affine` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96g | `DISFact.crossMatP_affine` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96h | `DISFact.exists_quadratic_of_matrix` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v96i | `DISFact.vertexLeftNumMat_quadratic` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved | Degree of the numerator of `b` and `T_{0} b` |
+| R.15a.3.p2.v101e | `DISFact.continuous_crossMat` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v101e | `DISFact.continuous_vertexLeftNumMat` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved |  |
+| R.15a.3.p2.v101e | `DISFact.vertexLeftNumMat_family` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved | The numerator of `b` and `T_{0} b` as a family in `v`, |
+| R.15a.3.p2.v96j | `DISFact.vertexLeft_pair_traces` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved | The scalar of `T_{0,3} b`, `T_{0} T_{0,3} b` in closed form |
+| R.15a.3.p2.v97a | `DISFact.limUnder_of_line` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved | Items 2 and 3 of V9.2, abstract |
+| R.15a.3.p2.v97b | `DISFact.vertexLeftLines` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | def | def |  |
+| R.15a.3.p2.v98e | `DISFact.vertexLeftKappa` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | def | def |  |
+| R.15a.3.p2.v97c | `DISFact.vertexLeft_cross_line` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved | Numerator over denominators for `b` and `T_{0} b` |
+| R.15a.3.p2.v97d | `DISFact.vertexLeftS1_line` | `DISFact/Assembly/UVCancelVertexFrameLine.lean` | theorem | proved | Numerator over denominators for `T_{0,3} b`, `T_{0} T_{0,3} b` |
 | R.15a.3.p3.h5f | `DISFact.GE.MomSub.comp_assoc` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Composition of momentum substitutions is associative |
 | R.15a.3.p3.h5g | `DISFact.hardSub_comp_hardSub_of_subset` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Nested hard-part substitutions |
 | R.15a.3.p3.h5h | `DISFact.uvSubValueD_congr_of_tendsto_ae` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Congruence of one UV subtraction value by UV coefficients, almost everywhere |
 | R.15a.3.p3.h5i | `DISFact.approxTerm_support_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Substitutions kept by the approximation |
 | R.15a.3.p3.h5j | `DISFact.approxTerm_nested_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Nested approximation away from `A₁` |
 | R.15a.3.p3.h5k | `DISFact.uvSubValueD_nested_congr_of_tendsto_ae` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The `T₁`/`T₀T₁` UV subtraction values agree by UV coefficients |
-| R.15a.3.p3.h5l | `DISFact.vertexLeft_nested_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₁V` and `T₀T₁V` away from `{0, 3}` |
+| R.15a.3.p3.h5l | `DISFact.vertexLeftQ_nested_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₁V` and `T₀T₁V` away from `{0, 3}` |
+| R.15a.3.p3.h5l | `DISFact.vertexLeft_nested_subs` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
 | R.15a.3.p3.h5m1 | `DISFact.cutLine_data_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The cut-line data of [GE.E14] |
 | R.15a.3.p3.h5m2 | `DISFact.cutFrame_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Solve loops, hard cut line and cut Jacobian |
 | R.15a.3.p3.h5m4 | `DISFact.cutFrameMinus_congr` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
@@ -1836,32 +2362,101 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5m | `DISFact.uvBarPoint_eq_frame` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The frame of [GE.E30a] reads the line substitutions only on the cut lines |
 | R.15a.3.p3.h5n | `DISFact.vertexLeft_cutReps_outside` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The cut line of `vertexLeft` |
 | R.15a.3.p3.h5o | `DISFact.vertexLeft_uvBarPoint_frame` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₁V` and `T₀T₁V` share the frame of [GE.E30a] |
-| R.15a.3.p3.h5p | `DISFact.vertexLeft_quarkAttach` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Quark attachments on `vertexLeft` |
-| R.15a.3.p3.h5q | `DISFact.vertexLeft_approxTerm` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The region terms of `{0}` and `{0, 3}` on `vertexLeft` |
-| R.15a.3.p3.h5r | `DISFact.vertexLeft_pairProj` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The pair projections of `T₁V` and `T₀T₁V` |
-| R.15a.3.p3.h5s | `DISFact.vertexLeft_nested_term` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₀T₁V` from `T₁V` on `vertexLeft` |
-| R.15a.3.p3.h5t | `DISFact.vertexLeft_openChain` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Unprojected chain of `vertexLeft` |
-| R.15a.3.p3.h5u | `DISFact.vertexLeft_preIntegrandD` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The two pre-integrands on `vertexLeft` |
-| R.15a.3.p3.h5v | `DISFact.vertexLeft_nested_moms` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Line and vertex momenta of `T₀T₁V` from `T₁V` |
-| R.15a.3.p3.h5w | `DISFact.vertexLeft_pairPieceLines` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The pieces of `T₁V` |
-| R.15a.3.p3.h5x | `DISFact.vertexLeft_pairHardLineD` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The hard line of `T₀T₁V` |
-| R.15a.3.p3.h5y | `DISFact.vertexLeft_common_factors` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The common factors of `T₁V` and `T₀T₁V` |
-| R.15a.3.p3.h5z1 | `DISFact.vertexLeft_scalar_factors` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Colour and target factors of `T₁V` and `T₀T₁V` agree |
+| R.15a.3.p3.h5p | `DISFact.vertexLeftQ_quarkAttach` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Quark attachments on `vertexLeftQ a f` |
+| R.15a.3.p3.h5p | `DISFact.vertexLeft_quarkAttach` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5q | `DISFact.vertexLeftQ_approxTerm` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The region terms of `{0}` and `{0, 3}` on `vertexLeftQ a f` |
+| R.15a.3.p3.h5q | `DISFact.vertexLeft_approxTerm` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5r | `DISFact.vertexLeftQ_pairProj` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The pair projections of `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5r | `DISFact.vertexLeft_pairProj` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5s | `DISFact.vertexLeftQ_nested_term` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | `T₀T₁V` from `T₁V` on `vertexLeftQ a f` |
+| R.15a.3.p3.h5s | `DISFact.vertexLeft_nested_term` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5t | `DISFact.vertexLeftQ_openChain` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Unprojected chain of `vertexLeftQ a f` |
+| R.15a.3.p3.h5t | `DISFact.vertexLeft_openChain` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5u | `DISFact.vertexLeftQ_preIntegrandD` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The two pre-integrands on `vertexLeftQ a f` |
+| R.15a.3.p3.h5u | `DISFact.vertexLeft_preIntegrandD` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5v | `DISFact.vertexLeftQ_nested_moms` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | Line and vertex momenta of `T₀T₁V` from `T₁V` |
+| R.15a.3.p3.h5v | `DISFact.vertexLeft_nested_moms` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5w | `DISFact.vertexLeftQ_pairPieceLines` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The two pieces of `T₁V` |
+| R.15a.3.p3.h5x | `DISFact.vertexLeftQ_pairHardLineD` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The hard line of `T₀T₁V` |
+| R.15a.3.p3.h5y | `DISFact.vertexLeftQ_common_factors` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved | The common factors of `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5w | `DISFact.vertexLeft_pairPieceLines` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5x | `DISFact.vertexLeft_pairHardLineD` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.h5y | `DISFact.vertexLeft_common_factors` | `DISFact/Assembly/UVCancelVertexLeft.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.residue_fin_two` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.tendsto_residue_fin_two` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.tendsto_lfPole_eta` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.twoPoleG` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | def | def |  |
+| R.15a.3.p3.A6.1 | `DISFact.twoPoleG_zero` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.3 | `DISFact.differentiableAt_twoPoleG` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.twoPole_term` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.eventually_affine_ne_zero` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.tendsto_residue_sum_twoPoleG` | `DISFact/Assembly/UVCancelVertexLeftA6Res.lean` | theorem | proved | The `η → 0⁺` limit of the two-pole residue sum, in `y = 1/tt` form |
+| R.15a.3.p3.q3 | `DISFact.lcDot_comm` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | theorem | proved |  |
+| R.15a.3.p3.q3 | `DISFact.lcDot_lcNeg_left` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | theorem | proved |  |
+| R.15a.3.p3.q3 | `DISFact.lcDot_lcNeg_right` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz23 | `DISFact.vertexLeftS1Form` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | def | def | The `T₁V` scalar shape |
+| R.15a.3.p3.h5zz26 | `DISFact.vertexLeftS2Form` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | def | def | The `T₀T₁V` scalar shape |
+| R.15a.3.p3.h5zz23 | `DISFact.vertexLeftS1_eq_form` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz23 | `DISFact.antiVertexLeftS1_eq_form` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | theorem | proved | Lean `ζ = +1`, `T₁V` |
+| R.15a.3.p3.h5zz18 | `DISFact.antiVertexLeftS2` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | def | def |  |
+| R.15a.3.p3.h5zz26 | `DISFact.vertexLeftS2_eq_form` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz26 | `DISFact.antiVertexLeftS2_eq_form` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | theorem | proved | Lean `ζ = +1`, `T₀T₁V` |
+| R.15a.3.p3.h5zz19 | `DISFact.antiVertexLeft_preIntegrandD_sub` | `DISFact/Assembly/UVCancelVertexLeftAntiS2.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz55 | `DISFact.Subtraction.remainder_eq_of_two` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | Remainder on a two-element region poset |
+| R.15a.3.p3.h5zz56 | `DISFact.vertexLeftQ_region_A` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | The collinear set of a region of `vertexLeft` |
+| R.15a.3.p3.h5zz56 | `DISFact.vertexLeft_region_A` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz57 | `DISFact.vertexLeft_isRegion_target` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | `{0}` (the target alone) is a region of `vertexLeft` |
+| R.15a.3.p3.h5zz57 | `DISFact.vertexLeftQ_isRegion_target` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz57 | `DISFact.vertexLeft_isRegion_pair` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | `{0, 3}` (target and the gluon vertex `3`) is a region of `vertexLeft` |
+| R.15a.3.p3.h5zz57 | `DISFact.vertexLeftQ_isRegion_pair` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz58 | `DISFact.vertexLeftQR₀` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | def | def | The region `{0}` of `vertexLeft` |
+| R.15a.3.p3.h5zz58 | `DISFact.vertexLeftR₀` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | def | def |  |
+| R.15a.3.p3.h5zz58 | `DISFact.vertexLeftQR₁` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | def | def | The region `{0, 3}` of `vertexLeft` |
+| R.15a.3.p3.h5zz58 | `DISFact.vertexLeftR₁` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | def | def |  |
+| R.15a.3.p3.h5zz58 | `DISFact.vertexLeftQ_regions` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | The region poset of `vertexLeft` |
+| R.15a.3.p3.h5zz58 | `DISFact.vertexLeft_regions` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz59 | `DISFact.vertexLeftQ_regionRemainderExpr` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | The remainder of `vertexLeft` |
+| R.15a.3.p3.h5zz59 | `DISFact.vertexLeft_regionRemainderExpr` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz59 | `DISFact.disExpr_eq_single_of_routing` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | The expression [GE.19] of a routed graph |
+| R.15a.3.p3.h5zz59 | `DISFact.vertexLeftQ_regionRemainderExpr_eq_terms` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | The remainder of `vertexLeft` in terms |
+| R.15a.3.p3.h5zz59 | `DISFact.vertexLeft_regionRemainderExpr_eq_terms` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz60 | `DISFact.vertexLeftQ_regionRemainderExpr_support` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | Terms of the remainder of `vertexLeftQ a f` |
+| R.15a.3.p3.h5zz60 | `DISFact.vertexLeft_regionRemainderExpr_support` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz60 | `DISFact.vertexLeftQ_chain_uvSubValueD` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | h5k on the chain of the `vertexLeft` remainder |
+| R.15a.3.p3.h5zz60 | `DISFact.vertexLeft_chain_uvSubValueD` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz61 | `DISFact.vertexLeftQ_chain_uvSubValueD_T1` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | The `T₁V`/`T₀T₁V` pair of the `vertexLeft` remainder by UV coefficients |
+| R.15a.3.p3.h5zz61 | `DISFact.vertexLeft_chain_uvSubValueD_T1` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz62 | `DISFact.hardSub_comp_hardSub_of_subset'` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | Nested hard-part substitutions, other order |
+| R.15a.3.p3.h5zz63 | `DISFact.vertexLeftQ_chain_term` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | `T_{0}(T_{0,3} b)` from `T_{0,3} b` on `vertexLeftQ a f` |
+| R.15a.3.p3.h5zz64 | `DISFact.vertexLeftQ_chain_fields` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved | Fields of `T_{0}(T_{0,3} b)` on `vertexLeftQ a f` |
+| R.15a.3.p3.h5zz63 | `DISFact.vertexLeft_chain_term` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz64 | `DISFact.vertexLeft_chain_fields` | `DISFact/Assembly/UVCancelVertexLeftChain.lean` | theorem | proved |  |
+| R.15a.3.p3.h5z1 | `DISFact.vertexLeftQ_scalar_factors` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Colour and target factors of `T₁V` and `T₀T₁V` agree |
+| R.15a.3.p3.h5z1 | `DISFact.vertexLeft_scalar_factors` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved |  |
 | R.15a.3.p3.h5z2 | `DISFact.GE.gluonTermsD_congr` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon terms [GE.E23a] read only |
-| R.15a.3.p3.h5z3 | `DISFact.vertexLeft_gluonTermsD` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon terms of `T₁V` and `T₀T₁V` off the line `3`–`4` |
+| R.15a.3.p3.h5z3 | `DISFact.vertexLeftQ_gluonTermsD` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon terms of `T₁V` and `T₀T₁V` off the line `3`–`4` |
+| R.15a.3.p3.h5z3 | `DISFact.vertexLeft_gluonTermsD` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved |  |
 | R.15a.3.p3.h5z4 | `DISFact.GE.pairNestAmpD_two` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Nested amplitude [GE.E24z4] of two pieces |
-| R.15a.3.p3.h5z5 | `DISFact.vertexLeft_pairNestAmpD` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | The amplitude of `T₁V` per gluon choice |
-| R.15a.3.p3.h5z6 | `DISFact.vertexLeft_preIntegrandD_trace` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | `T₀T₁V` as a trace |
+| R.15a.3.p3.h5z5 | `DISFact.vertexLeftQ_pairNestAmpD` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | The amplitude of `T₁V` per gluon choice |
+| R.15a.3.p3.h5z5 | `DISFact.vertexLeft_pairNestAmpD` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved |  |
+| R.15a.3.p3.h5z6 | `DISFact.vertexLeftQ_preIntegrandD_trace` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | `T₀T₁V` as a trace |
+| R.15a.3.p3.h5z6 | `DISFact.vertexLeft_preIntegrandD_trace` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved |  |
 | R.15a.3.p3.h5z7 | `DISFact.GE.gluonTermsD_kGluon_pair` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon terms of an uncut K-gluon line marked at `pair h` |
-| R.15a.3.p3.h5z8 | `DISFact.vertexLeft_gnum` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon marks of `T₁V` on the line `3`–`4` |
-| R.15a.3.p3.h5z9 | `DISFact.vertexLeft_gluonTermsD_line34` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | The gluon `3`–`4` in `T₁V` and `T₀T₁V` |
-| R.15a.3.p3.h5za | `DISFact.vertexLeft_gluonReps` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | Gluon lines of `vertexLeft` |
-| R.15a.3.p3.h5zb | `DISFact.vertexLeft_chs` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The choice list `chs` of [GE.E26d]/[GE.E26e] on `vertexLeft` |
-| R.15a.3.p3.h5zc | `DISFact.vertexLeft_pairHardMatD` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The hard matrix [GE.E24x] on `vertexLeft` |
+| R.15a.3.p3.h5z8 | `DISFact.vertexLeftQ_gnum` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | Gluon marks of `T₁V` on the line `3`–`4` |
+| R.15a.3.p3.h5z8 | `DISFact.vertexLeft_gnum` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved |  |
+| R.15a.3.p3.h5z9 | `DISFact.vertexLeftQ_gluonTermsD_line34` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved | The gluon `3`–`4` in `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5z9 | `DISFact.vertexLeft_gluonTermsD_line34` | `DISFact/Assembly/UVCancelVertexLeftFactors.lean` | theorem | proved |  |
+| R.15a.3.p3.h5za | `DISFact.vertexLeftQ_gluonReps` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | Gluon lines of `vertexLeftQ a f` |
+| R.15a.3.p3.h5za | `DISFact.vertexLeft_gluonReps` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zb | `DISFact.vertexLeftQ_chs` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The choice list `chs` of [GE.E26d]/[GE.E26e] on `vertexLeftQ a f` |
+| R.15a.3.p3.h5zb | `DISFact.vertexLeft_chs` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zc | `DISFact.vertexLeftQ_pairHardMatD` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The hard matrix [GE.E24x] on `vertexLeftQ a f` |
+| R.15a.3.p3.h5zc | `DISFact.vertexLeft_pairHardMatD` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zd | `DISFact.GE.flatMatD_vec3_lT1` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
 | R.15a.3.p3.h5ze | `DISFact.gPlus_slash_gPlus` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zf | `DISFact.vertexLeft_outer` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The outer collinear piece of `T₁V` |
 | R.15a.3.p3.h5zg | `DISFact.approxTerm_support_ins` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The approximation keeps the insertions |
+| R.15a.3.p3.h5zg | `DISFact.approxTerm_support_res` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zh | `DISFact.approxTerm_nested_ins_one` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | Trivial insertions of `T₁V` and `T₀T₁V` |
 | R.15a.3.p3.h5zi | `DISFact.vertexLeft_outer_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The outer piece of `T₀T₁V` |
 | R.15a.3.p3.h5zj | `DISFact.GE.ltCoeff_eq_zero_of_perp` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
@@ -1870,17 +2465,143 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5zm | `DISFact.GE.flatMatD_filter_congr` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zn | `DISFact.GE.flatMatD_eight_zero` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zo | `DISFact.vertexLeft_hard_T1V` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved | The hard matrix of `T₁V` in closed form |
-| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_cutLoop_eq_false_iff` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iii) The free loops of `vertexLeft` |
-| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_freeUnique_default` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iii) `FreeLoop t` is a singleton |
+| R.15a.3.p3.h5zf | `DISFact.antiVertexLeft_outer` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zf | `DISFact.vertexLeftQ_outer` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zi | `DISFact.vertexLeftQ_outer_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zk | `DISFact.vertexLeftQ_ltCoeff_hard` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zo | `DISFact.antiVertexLeft_hard_T1V` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zo | `DISFact.vertexLeftQ_hard_T1V` | `DISFact/Assembly/UVCancelVertexLeftFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v104a | `DISFact.LF.LineForm.congr` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved |  |
+| R.15a.3.p2.v104b | `DISFact.GE.ShellForm` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | structure | def | The conclusion of V9.2 c |
+| R.15a.3.p2.v104b | `DISFact.GE.ShellForm.of` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved |  |
+| R.15a.3.p2.v104c | `DISFact.vertexLeftDelta` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | def | def |  |
+| R.15a.3.p2.v104c | `DISFact.vertexLeftE` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | def | def |  |
+| R.15a.3.p2.v104d | `DISFact.VertexLeftOuter` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | def | def | The outer points of V9.2 |
+| R.15a.3.p2.v104d | `DISFact.VertexLeftInner` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | def | def | The values of `l⁻` of V9.2 |
+| R.15a.3.p2.v104d | `DISFact.ae_vertexLeftInner` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved |  |
+| R.15a.3.p2.v104d | `DISFact.ae_vertexLeftOuter` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved |  |
+| R.15a.3.p2.v104e | `DISFact.vertexLeft_shellForm_exact` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved | V9.2 c for the exact term `b` |
+| R.15a.3.p2.v104f | `DISFact.vertexLeftPairCoeff` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | def | def |  |
+| R.15a.3.p2.v104f | `DISFact.vertexLeft_pairNum_eq` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved |  |
+| R.15a.3.p2.v104g | `DISFact.vertexLeft_shellForm_regions` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved | V9.2 c for the three region terms |
+| R.15a.3.p2.v105a | `DISFact.GE.ShellForm.uvLogCoeff_pair` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved | `A₀` for three lines of which one does not see `v` |
+| R.15a.3.p2.v105b | `DISFact.GE.ShellForm.uvLogCoeff_same` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved | `A₀ = 0` |
+| R.15a.3.p2.v105 | `DISFact.vertexLeft_integral_uvLogCoeff_pair` | `DISFact/Assembly/UVCancelVertexLeftFourA0.lean` | theorem | proved | V9.3 b: `∫ dl⁻ A₀` of `T_{0,3} b` and `T_{0} (T_{0,3} b)` on `vertexLeft` |
+| R.15a.3.p2.v112a | `DISFact.vertexLeft_uvLogCoeff_point` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v112b | `DISFact.vertexLeft_uvLogCoeff_exact` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v112c | `DISFact.vertexLeftTreeMat_eq` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v112d | `DISFact.vertexLeft_integral_of_ae_exact` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved | V9.3 c for `b` |
+| R.15a.3.p2.v112e | `DISFact.vertexLeft_hard_cut_mom` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v112f | `DISFact.traceFun_basis` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v112g | `DISFact.slash_plus_minus` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v112h | `DISFact.vertexLeftTgt` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | def | def |  |
+| R.15a.3.p2.v112h | `DISFact.vertexLeftTrace_eq` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v112i | `DISFact.vertexLeftTreeHard_eq` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved | The tree value `T_{0} B` in closed form |
+| R.15a.3.p2.v112j | `DISFact.vertexLeft_integral_of_ae_target` | `DISFact/Assembly/UVCancelVertexLeftFourPoint.lean` | theorem | proved | V9.3 c for a term with the hard kinematics of `T_{0} b` |
+| R.15a.3.p2.v95a | `DISFact.GE.flatMatD_append_fsmul_zero` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v95a | `DISFact.GE.flatMatD_eight_tail_zero` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v95b | `DISFact.vertexLeft_gluonTermsD_feynman` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved | The gluon `3`–`4` in Feynman gauge |
+| R.15a.3.p2.v95c | `DISFact.vertexLeftK` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | def | def |  |
+| R.15a.3.p2.v95d | `DISFact.vertexLeft_cross_metric` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v95e | `DISFact.vertexLeft_cross_momenta` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v95f | `DISFact.vertexLeftPref` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | def | def |  |
+| R.15a.3.p2.v95g | `DISFact.vertexLeftNumMat` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | def | def |  |
+| R.15a.3.p2.v95h | `DISFact.vertexLeft_find_target` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v95i | `DISFact.vertexLeft_preIntegrandD_none` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved | The pre-integrand of `b` |
+| R.15a.3.p2.v95j | `DISFact.vertexLeft_preIntegrandD_target` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved | The pre-integrand of `T_{0} b` |
+| R.15a.3.p2.v95k | `DISFact.vertexLeft_preIntegrandD_pair` | `DISFact/Assembly/UVCancelVertexLeftFourPre.lean` | theorem | proved | The pre-integrand of `T_{0,3} b` and of `T_{0} T_{0,3} b` |
+| R.15a.3.p2.v99a | `DISFact.GE.lineMomentum_two` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved |  |
+| R.15a.3.p2.v99b | `DISFact.GE.pairRegionTerm_lsub_apply` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved |  |
+| R.15a.3.p2.v99c | `DISFact.GE.OneCut.slope_hard` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved |  |
+| R.15a.3.p2.v99d | `DISFact.GE.hardFrameValue_line` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved | The hard one-cut value [R.15a.3.p2.v92g] from the numerator over three denominators |
+| R.15a.3.p2.v99e | `DISFact.vertexLeft_pair_moms` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved | The hard momenta of `T_{0,3} b`, `T_{0} T_{0,3} b` on `vertexLeft` |
+| R.15a.3.p2.v99f1 | `DISFact.vertexLeftPairConst` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | def | def |  |
+| R.15a.3.p2.v99f1 | `DISFact.vertexLeftPairConst_update` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved |  |
+| R.15a.3.p2.v99f1 | `DISFact.vertexLeftPairNum` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | def | def |  |
+| R.15a.3.p2.v99f | `DISFact.vertexLeft_preIntegrandD_pair_line` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved | The pre-integrand of `T_{0,3} b` and `T_{0} T_{0,3} b` in the frame |
+| R.15a.3.p2.v99g | `DISFact.VertexLeftLineValue` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | def | def | The value form of a region term on `vertexLeft` |
+| R.15a.3.p2.v99g | `DISFact.vertexLeftHardFactor` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | def | def |  |
+| R.15a.3.p2.v99g | `DISFact.vertexLeftLineValue_of` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved |  |
+| R.15a.3.p2.v99h | `DISFact.vertexLeft_inflow` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved | Inflow loops at a shell centre of `vertexLeft` |
+| R.15a.3.p2.v99i | `DISFact.vertexLeft_region_marks` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved | The marks of the region terms |
+| R.15a.3.p2.v99j | `DISFact.collinearProj_ite` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved |  |
+| R.15a.3.p2.v99j | `DISFact.collinearProj_ite_plus` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved |  |
+| R.15a.3.p2.v99 | `DISFact.vertexLeft_uvBarPoint_regions_line` | `DISFact/Assembly/UVCancelVertexLeftFourReg.lean` | theorem | proved | V9.2, items 2 and 3 for the three region terms on `vertexLeft` |
+| R.15a.3.p2.v102a | `DISFact.GE.tendsto_uvBarShell_of_lineForm` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved | V9.2 c, any graph |
+| R.15a.3.p2.v102a | `DISFact.GE.uvBarInput_zero_of_lineForm` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v102a | `DISFact.GE.uvLogCoeff_of_lineForm` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v102b | `DISFact.GE.line_of_propMom` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v102c | `DISFact.LF.polesApart_three` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved | V9.2 b for `b` and `T_{0} b` |
+| R.15a.3.p2.v102d | `DISFact.LF.polesApart_pair` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved | V9.2 b for `T_{0,3} b` and `T_{0} (T_{0,3} b)` |
+| R.15a.3.p2.v102d | `DISFact.LF.pair_scaled_ne` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved |  |
+| R.15a.3.p2.v102e | `DISFact.vertexLeft_qCoeff_of_avoids` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved | The `q` coefficients of `vertexLeft` |
+| R.15a.3.p2.v102f | `DISFact.vertexLeft_routing_facts` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved | The routing facts in every labelling |
+| R.15a.3.p2.v103a | `DISFact.vertexLeft_frame_moms` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved | The momenta of the lines `4`, `2`, `5` of `vertexLeft` in the frame |
+| R.15a.3.p2.v103b | `DISFact.vertexLeft_cross_denoms` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved | The denominators of `b` (`θ = 1`) and `T_{0} b` (`θ = 0`) |
+| R.15a.3.p2.v103c | `DISFact.vertexLeft_pair_denoms` | `DISFact/Assembly/UVCancelVertexLeftFourShell.lean` | theorem | proved | The denominators of `T_{0,3} b` (`θ = 1`) and `T_{0} T_{0,3} b` (`θ = 0`) |
+| R.15a.3.p2.v109a | `DISFact.circle_line` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v109b | `DISFact.vertexLeft_cut_mom` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v109c | `DISFact.vertexLeftBil` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | def | def |  |
+| R.15a.3.p2.v109d | `DISFact.vertexLeft_num_quad` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | theorem | proved | The numerator of `b`, `T_{0} b` in the form of N1c-tt |
+| R.15a.3.p2.v238 | `DISFact.vertexLeft_tendsto_cross` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v109 | `DISFact.vertexLeft_uvLogCoeff_cross` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | theorem | proved | V9.3 a: `A₀` of `b` (`θ = 1`) and of `T_{0} b` (`θ = 0`) |
+| R.15a.3.p2.v109e | `DISFact.vertexLeft_weight_congr` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v109f | `DISFact.vertexLeftC` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | def | def |  |
+| R.15a.3.p2.v109f | `DISFact.vertexLeftTreeMat` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | def | def |  |
+| R.15a.3.p2.v109f | `DISFact.vertexLeftTree` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | def | def | The tree value `B` |
+| R.15a.3.p2.v109f | `DISFact.vertexLeftTreeHard` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | def | def | The tree value `T_{0} B` |
+| R.15a.3.p2.v110b | `DISFact.vertexLeftBil_contract` | `DISFact/Assembly/UVCancelVertexLeftFourSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v113 | `DISFact.vertexLeftT0` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | def | def |  |
+| R.15a.3.p2.v113 | `DISFact.vertexLeftT1` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | def | def |  |
+| R.15a.3.p2.v113 | `DISFact.vertexLeftT01` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | def | def |  |
+| R.15a.3.p2.v113a | `DISFact.vertexLeft_target_lsub` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved |  |
+| R.15a.3.p2.v113b | `DISFact.vertexLeft_regions_shared` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved |  |
+| R.15a.3.p2.v113c | `DISFact.GE.targetFactor_congr_term` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved |  |
+| R.15a.3.p2.v113e | `DISFact.vertexLeft_uvLogCoeff_target` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved |  |
+| R.15a.3.p2.v113f | `DISFact.vertexLeft_uvLogCoeff_pair` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved |  |
+| R.15a.3.p2.v113d | `DISFact.vertexLeftPairCoeff_eq` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved |  |
+| R.15a.3.p2.v113g | `DISFact.vertexLeft_integral_uvLogCoeff_exact` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved | V9.3 c for `b` |
+| R.15a.3.p2.v113h | `DISFact.vertexLeft_integral_uvLogCoeff_target` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved | V9.3 c for `T_{0} b` |
+| R.15a.3.p2.v113l | `DISFact.vertexLeft_pair_value` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved |  |
+| R.15a.3.p2.v113i | `DISFact.vertexLeft_integral_uvLogCoeff_regions` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved | V9.3 c for `T_{0,3} b`, `T_{0} T_{0,3} b` |
+| R.15a.3.p2.v113j | `DISFact.vertexLeft_integral_uvLogCoeff_total` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved | V9.3 c, the total on `vertexLeft` |
+| R.15a.3.p2.v113k | `DISFact.vertexLeft_integral_uvLogCoeff_total_ae` | `DISFact/Assembly/UVCancelVertexLeftFourTotal.lean` | theorem | proved |  |
+| R.15a.3.p2.v98d | `DISFact.GE.exactPlus` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | def | def |  |
+| R.15a.3.p2.v98d | `DISFact.GE.exactFactor` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | def | def |  |
+| R.15a.3.p2.v98a | `DISFact.vertexLeft_targetFactor_frame` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | theorem | proved |  |
+| R.15a.3.p2.v98b1 | `DISFact.entryFun` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | def | def |  |
+| R.15a.3.p2.v98b1 | `DISFact.entryFun_apply` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | theorem | proved |  |
+| R.15a.3.p2.v98b2 | `DISFact.tgtSum` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | def | def |  |
+| R.15a.3.p2.v98b2 | `DISFact.traceFun` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | def | def |  |
+| R.15a.3.p2.v98b2 | `DISFact.traceFun_apply` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | theorem | proved |  |
+| R.15a.3.p2.v98e | `DISFact.vertexLeftEntry` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | def | def |  |
+| R.15a.3.p2.v98f | `DISFact.vertexLeftTrace` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | def | def |  |
+| R.15a.3.p2.v98b | `DISFact.vertexLeft_preIntegrandD_line_aux` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | theorem | proved |  |
+| R.15a.3.p2.v98b | `DISFact.vertexLeft_preIntegrandD_line` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | theorem | proved | The pre-integrand of `b` in the frame |
+| R.15a.3.p2.v98b | `DISFact.vertexLeft_preIntegrandD_target_line_aux` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | theorem | proved |  |
+| R.15a.3.p2.v98b | `DISFact.vertexLeft_preIntegrandD_target_line` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | theorem | proved | The pre-integrand of `T_{0} b` in the frame |
+| R.15a.3.p2.v98c | `DISFact.vertexLeft_uvBarPoint_exact` | `DISFact/Assembly/UVCancelVertexLeftFourVal.lean` | theorem | proved | V9.2, items 2 and 3 for the term `b` on `vertexLeft` |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeftQ_cutLoop_eq_false_iff` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iii) The free loops of `vertexLeft` |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_cutLoop_eq_false_iff` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_freeUnique` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | def | def | (iii) `FreeLoop t` is a singleton |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeftQ_freeUnique_default` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_freeUnique_default` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeftQ_target_halfEdge` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_target_halfEdge` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeftQ_tgtLoop_one` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_tgtLoop_one` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_virtFree` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iii) The free loop of `vertexLeft` is virtual |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeftQ_virtFree` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iii) The free loop of `vertexLeft` is virtual |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_virtFree` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeftQ_cutReps_get` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_cutReps_get` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_hfree` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | `hfree` of h5zz31/h5zz33 on `vertexLeft` |
-| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_hlsub` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iv) `hlsub` of h5zz31/h5zz33 on `vertexLeft` |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeftQ_hfree` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | `hfree` of h5zz31/h5zz33 on `vertexLeft` |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_hfree` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeftQ_hlsub` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | (iv) `hlsub` of h5zz31/h5zz33 on `vertexLeft` |
+| R.15a.3.p3.h5zz38 | `DISFact.GE.vertexLeft_hlsub` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz39 | `DISFact.momProj_lsub_minus_offdiag` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz39 | `DISFact.approxTerm_support_lsub` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz39 | `DISFact.approxTerm_vertexLeft_fields` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | The approximated terms of `vertexLeft` keep the canonical coordinates and the `hlsub` hypothesis |
+| R.15a.3.p3.h5zz39 | `DISFact.approxTerm_vertexLeftQ_fields` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved | The approximated terms of `vertexLeft` keep the canonical coordinates and the `hlsub` hypothesis |
+| R.15a.3.p3.h5zz39 | `DISFact.approxTerm_vertexLeft_fields` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz39 | `DISFact.MomSub.id_minus_offdiag` | `DISFact/Assembly/UVCancelVertexLeftFree.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zp | `DISFact.GE.flatMatD_vec5_lT1` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zq | `DISFact.GE.flatMatD_idx7_lT2` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
@@ -1892,6 +2613,50 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5zw | `DISFact.feynmanDenom_inv_continuousAt` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zw3 | `DISFact.continuousAt_hard_shape1` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz | `DISFact.vertexLeft_hard_T1V_continuousAt` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved | The `η → 0` limit of the `T₁V` hard matrix |
+| R.15a.3.p3.h5zs | `DISFact.GE.flatMatD_sixteen_zero_rev` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zq | `DISFact.GE.flatMatD_idx7_lT2_rev` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zt | `DISFact.antiVertexLeft_hard_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zv | `DISFact.antiVertexLeft_hard_T1V_momenta` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zr | `DISFact.GE.flatMatD_vec7_lT2_rev` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zu | `DISFact.antiVertexLeft_hard_T0T1V_momenta` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz | `DISFact.vertexLeftQ_hard_T1V_continuousAt` | `DISFact/Assembly/UVCancelVertexLeftHard.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.norm_cpow_neg_one_sub_mul_le` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.norm_integral_cpow_neg_one_sub_le` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.limUnder_shell_isBigO` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.c, abstract step |
+| R.15a.3.p3.A6.1 | `DISFact.GE.abs_dirCos_le` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.sq_dirCos_le` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.integral_dirCos_neg` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.add_ne_zero_of_norm_lt` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.integral_twoPole_cross_sym` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.b, exact symmetrization |
+| R.15a.3.p3.A6.1 | `DISFact.GE.norm_sym_den_ge` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.sym_den_ne_zero` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.norm_mul_real_lt` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.sq_shift_le_half` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.continuous_sym` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.norm_sym_sub_le` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.norm_avg_twoPole_cross_sub_le` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.b, shell bound |
+| R.15a.3.p3.A6.1 | `DISFact.GE.uvBarInput_isBigO_of_shell` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.c for the compensator input |
+| R.15a.3.p3.A6.1 | `DISFact.GE.cutJac_update_perp` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.a, cut Jacobian |
+| R.15a.3.p3.A6.1 | `DISFact.GE.lineMomentum_update_of_loopCoeff` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.a, helper |
+| R.15a.3.p3.A6.1 | `DISFact.GE.freePart_update_perp` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.a, helper |
+| R.15a.3.p3.A6.1 | `DISFact.GE.cutSolve_update_perp` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.a, helper |
+| R.15a.3.p3.A6.1 | `DISFact.GE.assembleD_update_perp` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.a, helper |
+| R.15a.3.p3.A6.1 | `DISFact.GE.update_perp_update_plus` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.a, helper |
+| R.15a.3.p3.A6.1 | `DISFact.GE.hardMap_update_perp` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved | KH.a, hard map |
+| R.15a.3.p3.A6.1 | `DISFact.GE.propMom_update_perp` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.ltCoeff_single` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.sqD_update_perp` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.sqD_hardMap_update_perp` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.sqD_hardMap_shell` | `DISFact/Assembly/UVCancelVertexLeftKHAvg.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.eventually_crossQ_bounds` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.norm_crossQ_ge` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.crossQ_cond` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.continuous_crossTerm` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.sq_sqrt_shell_le` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.norm_crossAvg_sub_le` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.continuous_crossIntegrand` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved |  |
+| R.15a.3.p3.A6.1 | `DISFact.GE.limUnder_crossShell_isBigO` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved | KH.d (abstract) |
+| R.15a.3.p3.A6.1 | `DISFact.GE.twoPoleG_inv_eq_cross` | `DISFact/Assembly/UVCancelVertexLeftKHd.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz31 | `DISFact.GE.freeShift` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | def | def | The shift of the free minus components |
 | R.15a.3.p3.h5zz31 | `DISFact.GE.cutSlope_shift_minus` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz31 | `DISFact.GE.assembleD_eq_freeShift` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | Exact solve as a free shift |
@@ -1902,16 +2667,22 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5zz32 | `DISFact.GE.feynmanDenom_freeShift` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | The Feynman denominator in [LF.27j] form |
 | R.15a.3.p3.h5zz33 | `DISFact.GE.minusValue_hardMap_lfLoop` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | A5: the hard-cut `l⁻` value by residues |
 | R.15a.3.p3.h5zz34 | `DISFact.vertexLeft_loopCoeff_one_eq_zero` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved | Routing hypothesis (b) from the coordinates |
+| R.15a.3.p3.q2 | `DISFact.vertexLeftQ_loopCoeff_one_eq_zero` | `DISFact/Assembly/UVCancelVertexLeftLF.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz1 | `DISFact.continuousAt_hard_shape2` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz2 | `DISFact.vertexLeft_hard_T0T1V_continuousAt` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | The `η → 0` limit of the `T₀T₁V` hard matrix |
+| R.15a.3.p3.h5zz2 | `DISFact.vertexLeftQ_hard_T0T1V_continuousAt` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz3 | `DISFact.GE.ltCoeff_of_hardSub` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz4 | `DISFact.vertexLeft_ltCoeff_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | `ltCoeff 2 = −ltCoeff 4` on `T₀T₁V` |
-| R.15a.3.p3.h5zz5 | `DISFact.vertexLeft_ltCoeff_single` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | `ltCoeff` of the lines `3`–`1`, `3`–`4` at the `uvBarInput` direction |
+| R.15a.3.p3.h4z9 | `DISFact.CtGraphs.inflowLoops_vertexLeftQ_target` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | Inflow loops of the target on `vertexLeftQ a f` |
+| R.15a.3.p3.h5zz4 | `DISFact.vertexLeftQ_ltCoeff_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | `ltCoeff 2 = −ltCoeff 4` on `T₀T₁V` |
+| R.15a.3.p3.h5zz5 | `DISFact.vertexLeftQ_ltCoeff_single` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved | `ltCoeff` of the lines `3`–`1`, `3`–`4` at the `uvBarInput` direction |
+| R.15a.3.p3.h5zz4 | `DISFact.vertexLeft_ltCoeff_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz5 | `DISFact.vertexLeft_ltCoeff_single` | `DISFact/Assembly/UVCancelVertexLeftLimit.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz29 | `DISFact.GE.freePart_plus_perp` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | Plus and transverse parts of the cut step's input |
 | R.15a.3.p3.h5zz29 | `DISFact.GE.cutTarget_freePart` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The on-shell targets of the cut step |
 | R.15a.3.p3.h5zz29 | `DISFact.GE.cutSolve_eq_sub` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The solved minus components are affine in the free ones |
 | R.15a.3.p3.h5zz29 | `DISFact.GE.assembleD_eq_shift` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | The full loop momenta are a minus shift |
-| R.15a.3.p3.h5zz30 | `DISFact.vertexLeft_targetLoop_isSome` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | Terms on `vertexLeft` have a target loop |
+| R.15a.3.p3.h5zz30 | `DISFact.vertexLeftQ_targetLoop_isSome` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved | Terms on `vertexLeftQ a f` have a target loop |
+| R.15a.3.p3.h5zz30 | `DISFact.vertexLeft_targetLoop_isSome` | `DISFact/Assembly/UVCancelVertexLeftMinus.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz43 | `DISFact.GE.sum_lsub_freeShift` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz43 | `DISFact.GE.propMom_hardMap_minusShift` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved | Hard-cut line momenta as minus shifts |
 | R.15a.3.p3.h5zz43 | `DISFact.GE.freeSlope_eq_zero_of` | `DISFact/Assembly/UVCancelVertexLeftNum.lean` | theorem | proved |  |
@@ -1947,35 +2718,69 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5zz42 | `DISFact.lcTr8Poly_natDegree_le_two` | `DISFact/Assembly/UVCancelVertexLeftPoly.lean` | theorem | proved | Degree drop of the eight-gamma trace |
 | R.15a.3.p3.h5zz6 | `DISFact.trace_gamma_four` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | Four-gamma trace of the `4 × 4` model |
 | R.15a.3.p3.h5zz7 | `DISFact.vertexLeft_amp_T1V` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | The `T₁V` amplitude per gluon choice in closed form |
+| R.15a.3.p3.h5zz7 | `DISFact.vertexLeftQ_amp_T1V` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz8 | `DISFact.trace_T1V_hard` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | The trace of the `T₁V` hard matrix |
 | R.15a.3.p3.h5zz10 | `DISFact.vertexLeft_pairHardMatD_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | The `T₀T₁V` hard matrix with the gluon coefficient |
+| R.15a.3.p3.h5zz10 | `DISFact.antiVertexLeft_pairHardMatD_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz10 | `DISFact.vertexLeftQ_pairHardMatD_T0T1V` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz11 | `DISFact.DiracTraceRules.tr_six_expand` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | Six-gamma trace by expansion along the first vector |
 | R.15a.3.p3.h5zz9 | `DISFact.GE.Term.base_hyps` | `DISFact/Assembly/UVCancelVertexLeftProduct.lean` | theorem | proved | The base term satisfies the term hypotheses |
+| R.15a.3.p3.h5zz79 | `DISFact.vertexLeft_hasCt` | `DISFact/Assembly/UVCancelVertexLeftRem.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz79 | `DISFact.vertexLeftQ_onShellInsertion_false` | `DISFact/Assembly/UVCancelVertexLeftRem.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz79 | `DISFact.vertexLeft_T1_kin` | `DISFact/Assembly/UVCancelVertexLeftRem.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz79 | `DISFact.vertexLeft_T1_pdfCt` | `DISFact/Assembly/UVCancelVertexLeftRem.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz79 | `DISFact.vertexLeftQ_hasCt` | `DISFact/Assembly/UVCancelVertexLeftRemQ.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz78 | `DISFact.vertexLeftQ_base_chainHyps` | `DISFact/Assembly/UVCancelVertexLeftRemQ.lean` | theorem | proved |  |
+| R.15a.3.p2.v89 | `DISFact.vertexLeftQ_remainderUVValueD_eq_four` | `DISFact/Assembly/UVCancelVertexLeftRemQ.lean` | theorem | proved | The four region terms of `vertexLeftQ a f` |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.Canon.bfsStep_eq_ite` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_bfsFrom` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_bfsFrom` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_treePath` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_treePath` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_treeCoeff` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_treeCoeff` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_rootInit` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_rootInit` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_atTarget` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_atTarget` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p2.v90 | `DISFact.GE.vertexLeftQ_isQuarkLine` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_hasCutWilson` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_hasCutWilson` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_up` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_up` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ0_chords` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft0_chords` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_chords` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (i) The chords of `vertexLeft` |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_chords` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (i) The chords of `vertexLeft` |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_chords` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_qUp` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_qUp` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_qSource` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_qSource` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ_qCoeff` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft_qCoeff` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeftQ0_qCoeff_sub` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz35 | `DISFact.GE.vertexLeft0_qCoeff_sub` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeftQ_isDIS` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_isDIS` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_regionUnion_subset` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | The collinear vertices of `vertexLeft` lie in `{0, 3}` |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeftQ_regionUnion_subset` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | The collinear vertices of `vertexLeft` lie in `{0, 3}` |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_regionUnion_subset` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeftQ_loops` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_loops` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeftQ_hlen` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_hlen` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_checks` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (ii) The routing checks [GE.7o] pass on `vertexLeft` |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeftQ_checks` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (ii) The routing checks [GE.7o] pass on `vertexLeft` |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_checks` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz36 | `DISFact.GE.routing_eq_of_canonical` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeftQ_coord` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_coord` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_routing` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | The routing [GE.7] of `vertexLeft` is the canonical one |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeftQ_routing` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | The routing [GE.7] of `vertexLeft` is the canonical one |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexLeft_routing` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeftQ_cutReps` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeft_cutReps` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeftQ_loopCoeff_seven` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeft_loopCoeff_seven` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
-| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeft_solveLoops` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (iii) The cut solve on `vertexLeft` |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeftQ_solveLoops` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved | (iii) The cut solve on `vertexLeft` |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexLeft_solveLoops` | `DISFact/Assembly/UVCancelVertexLeftRouting.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz24 | `DISFact.DiracTraceRules.tr_eight_expand` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved | Eight-gamma trace by expansion along the first vector |
 | R.15a.3.p3.h5zz24 | `DISFact.lcTr8` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | def | def |  |
 | R.15a.3.p3.h5zz24 | `DISFact.trace_gamma_eight` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved | Eight-gamma trace of the `4 × 4` model |
@@ -1986,10 +2791,16 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5zz28 | `DISFact.GE.Term.dot_propMom_shift_minus` | `DISFact/Assembly/UVCancelVertexLeftS2.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz12 | `DISFact.trace_gamma_six` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | Six-gamma trace of the `4 × 4` model |
 | R.15a.3.p3.h5zz13 | `DISFact.vertexLeft_labelsPaired_T1V` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `labelsPaired` guard of [GE.E26e] for `T₁V` |
+| R.15a.3.p3.h5zz13 | `DISFact.antiVertexLeft_labelsPaired_T1V` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz13 | `DISFact.vertexLeftQ_labelsPaired_T1V` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz14 | `DISFact.vertexLeft_preIntegrandD_T1V_scalar` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `T₁V` pre-integrand per assignment |
+| R.15a.3.p3.h5zz14 | `DISFact.antiVertexLeft_preIntegrandD_T1V_scalar` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz15 | `DISFact.vertexLeft_pairHardMatD_T0T1V_momenta` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `T₀T₁V` hard matrix with the gluon coefficient, momenta photon mode |
+| R.15a.3.p3.h5zz15 | `DISFact.antiVertexLeft_pairHardMatD_T0T1V_momenta` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz16 | `DISFact.vertexLeft_preIntegrandD_T0T1V_scalar` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `T₀T₁V` pre-integrand per assignment |
+| R.15a.3.p3.h5zz16 | `DISFact.antiVertexLeft_preIntegrandD_T0T1V_scalar` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz17 | `DISFact.vertexLeftS1` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | def | def | The `T₁V` scalar per assignment |
+| R.15a.3.p3.h5zz17 | `DISFact.antiVertexLeftS1` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | def | def |  |
 | R.15a.3.p3.h5zz18 | `DISFact.vertexLeftS2` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | def | def | The `T₀T₁V` scalar per assignment |
 | R.15a.3.p3.h5zz19 | `DISFact.vertexLeft_preIntegrandD_sub` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | `F − G` per assignment |
 | R.15a.3.p3.h5zz20 | `DISFact.GE.Term.base_uvSub_hyps` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The DIS base term satisfies the term hypotheses |
@@ -1998,6 +2809,79 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h5zz22 | `DISFact.lcTr6` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | def | def |  |
 | R.15a.3.p3.h5zz22 | `DISFact.trace_gamma_four_six` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved |  |
 | R.15a.3.p3.h5zz23 | `DISFact.vertexLeftS1_eq` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved | The `T₁V` scalar in dot products |
+| R.15a.3.p3.h5zz23 | `DISFact.antiVertexLeftS1_eq` | `DISFact/Assembly/UVCancelVertexLeftScalar.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz80 | `DISFact.vertexRightQ_quarkAttach` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | Quark attachments on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz80 | `DISFact.vertexRightQ_approxTerm` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | The region terms of `{0}` and `{0, 3}` on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz80 | `DISFact.vertexRightQ_pairProj` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | The pair projections of `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5zz80 | `DISFact.vertexRightQ_nested_term` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | `T₀T₁V` from `T₁V` on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz81 | `DISFact.vertexRightQ_openChain` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | Unprojected chain of `vertexRightQ a f` |
+| R.15a.3.p3.h5zz81 | `DISFact.vertexRightQ_preIntegrandD` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | The two pre-integrands on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz82 | `DISFact.vertexRightQ_nested_moms` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | Line and vertex momenta of `T₀T₁V` from `T₁V` |
+| R.15a.3.p3.h5zz83 | `DISFact.vertexRightQ_pairPieceLines` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | The two pieces of `T₁V` |
+| R.15a.3.p3.h5zz83 | `DISFact.vertexRightQ_pairHardLineD` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | The hard line of `T₀T₁V` |
+| R.15a.3.p3.h5zz84 | `DISFact.vertexRightQ_common_factors` | `DISFact/Assembly/UVCancelVertexRight.lean` | theorem | proved | The common factors of `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5zz85 | `DISFact.vertexRightQ_scalar_factors` | `DISFact/Assembly/UVCancelVertexRightFactors.lean` | theorem | proved | Colour and target factors of `T₁V` and `T₀T₁V` agree |
+| R.15a.3.p3.h5zz85 | `DISFact.vertexRightQ_gluonTermsD` | `DISFact/Assembly/UVCancelVertexRightFactors.lean` | theorem | proved | Gluon terms of `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5zz86 | `DISFact.vertexRightQ_pairNestAmpD` | `DISFact/Assembly/UVCancelVertexRightFactors.lean` | theorem | proved | The amplitude of `T₁V` per gluon choice |
+| R.15a.3.p3.h5zz86 | `DISFact.vertexRightQ_preIntegrandD_trace` | `DISFact/Assembly/UVCancelVertexRightFactors.lean` | theorem | proved | `T₀T₁V` as a trace |
+| R.15a.3.p3.h5zz87 | `DISFact.vertexRightQ_gnum` | `DISFact/Assembly/UVCancelVertexRightFactors.lean` | theorem | proved | Gluon marks of `T₁V` on the line `3`–`4` |
+| R.15a.3.p3.h5zz87 | `DISFact.vertexRightQ_gluonTermsD_line34` | `DISFact/Assembly/UVCancelVertexRightFactors.lean` | theorem | proved | The gluon `3`–`4` in `T₁V` and `T₀T₁V` |
+| R.15a.3.p3.h5zz88 | `DISFact.vertexRightQ_gluonReps` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved | Gluon lines of `vertexRightQ a f` |
+| R.15a.3.p3.h5zz88 | `DISFact.vertexRightQ_chs` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved | The choice list `chs` |
+| R.15a.3.p3.h5zz88 | `DISFact.vertexRightQ_pairHardMatD` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved | The hard matrix [GE.E24x] on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz89 | `DISFact.vertexRight_outer` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved | The outer piece of `T₁V` on `vertexRight` |
+| R.15a.3.p3.h5zz89 | `DISFact.antiVertexRight_outer` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz89 | `DISFact.vertexRightQ_outer` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz89 | `DISFact.vertexRightQ_outer_T0T1V` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz89 | `DISFact.vertexRightQ_ltCoeff_hard` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz90 | `DISFact.vertexRight_hard_T1V` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved | The hard piece of `T₁V` on `vertexRight` |
+| R.15a.3.p3.h5zz90 | `DISFact.antiVertexRight_hard_T1V` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz90 | `DISFact.vertexRightQ_hard_T1V` | `DISFact/Assembly/UVCancelVertexRightFlat.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz91 | `DISFact.vertexRight_hard_T0T1V` | `DISFact/Assembly/UVCancelVertexRightHard.lean` | theorem | proved | The hard matrix of `T₀T₁V` on `vertexRight` |
+| R.15a.3.p3.h5zz91 | `DISFact.antiVertexRight_hard_T0T1V` | `DISFact/Assembly/UVCancelVertexRightHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz92 | `DISFact.vertexRight_hard_T0T1V_momenta` | `DISFact/Assembly/UVCancelVertexRightHard.lean` | theorem | proved | The hard matrix of `T₀T₁V` on `vertexRight`, momenta photon mode |
+| R.15a.3.p3.h5zz92 | `DISFact.antiVertexRight_hard_T0T1V_momenta` | `DISFact/Assembly/UVCancelVertexRightHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz93 | `DISFact.vertexRight_hard_T1V_momenta` | `DISFact/Assembly/UVCancelVertexRightHard.lean` | theorem | proved | The hard matrix of `T₁V` on `vertexRight`, momenta photon mode |
+| R.15a.3.p3.h5zz93 | `DISFact.antiVertexRight_hard_T1V_momenta` | `DISFact/Assembly/UVCancelVertexRightHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz94 | `DISFact.continuousAt_hard_shape1_side` | `DISFact/Assembly/UVCancelVertexRightHard.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz94 | `DISFact.vertexRightQ_hard_T1V_continuousAt` | `DISFact/Assembly/UVCancelVertexRightHard.lean` | theorem | proved | The `η → 0` limit of the `T₁V` hard matrix on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz94 | `DISFact.vertexRightQ_hard_T0T1V_continuousAt` | `DISFact/Assembly/UVCancelVertexRightLimit.lean` | theorem | proved | The `η → 0` limit of the `T₀T₁V` hard matrix on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz95 | `DISFact.CtGraphs.inflowLoops_vertexRightQ_target` | `DISFact/Assembly/UVCancelVertexRightLimit.lean` | theorem | proved | Inflow loops of the target on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz96 | `DISFact.vertexRightQ_ltCoeff_T0T1V` | `DISFact/Assembly/UVCancelVertexRightLimit.lean` | theorem | proved | `ltCoeff 3 = −ltCoeff 4` on `T₀T₁V` |
+| R.15a.3.p3.h5zz97 | `DISFact.vertexRightQ_ltCoeff_single` | `DISFact/Assembly/UVCancelVertexRightLimit.lean` | theorem | proved | `ltCoeff` of the lines `3`–`2`, `3`–`4` on `vertexRightQ` |
+| R.15a.3.p3.h5zz98 | `DISFact.vertexRightQ_amp_T1V` | `DISFact/Assembly/UVCancelVertexRightProduct.lean` | theorem | proved | The `T₁V` amplitude per gluon choice on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz99 | `DISFact.vertexRight_pairHardMatD_T0T1V` | `DISFact/Assembly/UVCancelVertexRightProduct.lean` | theorem | proved | The `T₀T₁V` hard matrix with the gluon coefficient on `vertexRight` |
+| R.15a.3.p3.h5zz99 | `DISFact.antiVertexRight_pairHardMatD_T0T1V` | `DISFact/Assembly/UVCancelVertexRightProduct.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz99 | `DISFact.vertexRightQ_pairHardMatD_T0T1V` | `DISFact/Assembly/UVCancelVertexRightProduct.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_bfsFrom` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_treePath` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_treeCoeff` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_rootInit` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_atTarget` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p2.v90 | `DISFact.GE.vertexRightQ_isQuarkLine` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_hasCutWilson` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_up` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ0_chords` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_chords` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved | (i) The chords of `vertexRight` |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_qUp` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_qSource` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ_qCoeff` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz35 | `DISFact.GE.vertexRightQ0_qCoeff_sub` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexRightQ0_qChecks` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexRightQ_isDIS` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexRightQ_regionUnion_subset` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved | The collinear vertices of `vertexRight` lie in `{0, 3}` |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexRightQ_loops` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexRightQ_hlen` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexRightQ_checks` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved | (ii) The routing checks [GE.7o] pass on `vertexRight` |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexRightQ_coord` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz36 | `DISFact.GE.vertexRightQ_routing` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved | The routing [GE.7] of `vertexRight` is the canonical one |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexRightQ_cutReps` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexRightQ_loopCoeff_five` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz37 | `DISFact.GE.vertexRightQ_solveLoops` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved | (iii) The cut solve on `vertexRight` |
+| R.15a.3.p3.h4z10 | `DISFact.CtGraphs.inflowLoops_vertexRightQ_targetVertex` | `DISFact/Assembly/UVCancelVertexRightRouting.lean` | theorem | proved | Inflow loops of target plus vertex on `vertexRightQ a f` |
+| R.15a.3.p3.h5zz100 | `DISFact.vertexRight_labelsPaired_T1V` | `DISFact/Assembly/UVCancelVertexRightScalar.lean` | theorem | proved | The `labelsPaired` guard of [GE.E26e] for `T₁V` on `vertexRight` |
+| R.15a.3.p3.h5zz100 | `DISFact.antiVertexRight_labelsPaired_T1V` | `DISFact/Assembly/UVCancelVertexRightScalar.lean` | theorem | proved |  |
+| R.15a.3.p3.h5zz100 | `DISFact.vertexRightQ_labelsPaired_T1V` | `DISFact/Assembly/UVCancelVertexRightScalar.lean` | theorem | proved |  |
 | R.15a.3.E.h2y15a | `DISFact.CauchyHolder.cauchyInt` | `DISFact/Assembly/UVCatEarsCauchyHolder.lean` | def | def | Cauchy integral |
 | R.15a.3.E.h2y15b | `DISFact.CauchyHolder.kernel_ne_zero` | `DISFact/Assembly/UVCatEarsCauchyHolder.lean` | theorem | proved |  |
 | R.15a.3.E.h2y15c | `DISFact.CauchyHolder.norm_kernel_le` | `DISFact/Assembly/UVCatEarsCauchyHolder.lean` | theorem | proved |  |
@@ -3259,20 +4143,554 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | R.15a.3.p3.h6v | `DISFact.GE.false_of_vertex_tadpole` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | No vertex-entry tadpole |
 | R.15a.3.p3.h6w | `DISFact.GE.qqg_of_entry` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Both `g_s` vertices are `qqg` |
 | R.15a.3.p3.h6x | `DISFact.GE.noCt_entry_vertices` | `DISFact/Assembly/UVClassifyTadpole.lean` | theorem | proved | Vertex set of the no-counterterm `k = 2` graphs with an entry |
+| R.15a.3.p2.v94a | `DISFact.gamma_lc_sandwich` | `DISFact/Assembly/UVCrossedFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v94b | `DISFact.gamma_lc_squares` | `DISFact/Assembly/UVCrossedFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v94b1 | `DISFact.gamma_lc_squares_mul` | `DISFact/Assembly/UVCrossedFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v94c | `DISFact.crossMat` | `DISFact/Assembly/UVCrossedFlat.lean` | def | def |  |
+| R.15a.3.p2.v94d | `DISFact.crossMatP` | `DISFact/Assembly/UVCrossedFlat.lean` | def | def |  |
+| R.15a.3.p2.v94e | `DISFact.GE.flatMatD_cross_metric` | `DISFact/Assembly/UVCrossedFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v94f | `DISFact.GE.flatMatD_cross_momenta` | `DISFact/Assembly/UVCrossedFlat.lean` | theorem | proved |  |
+| R.15a.3.p2.v140 | `DISFact.cjM` | `DISFact/Assembly/UVCrossedRev.lean` | def | def |  |
+| R.15a.3.p2.v140 | `DISFact.C_mul_C_eq` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v140a | `DISFact.cjM_slash` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v140b | `DISFact.cjM_mul` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v140c | `DISFact.trace_cjM_mul_slash` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v140d | `DISFact.cjM_three` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v140e | `DISFact.cjM_five` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v140f | `DISFact.sum_mul_cjM` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v141a | `DISFact.cjM_crossMat` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v141b | `DISFact.cjM_crossMatP` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v141c | `DISFact.GE.flatMatD_cross_metric_rev` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v141d | `DISFact.GE.flatMatD_cross_momenta_rev` | `DISFact/Assembly/UVCrossedRev.lean` | theorem | proved |  |
+| R.15a.3.p2.v120a | `DISFact.CtGraphs.chainMatTD_handbag` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v120b | `DISFact.CtGraphs.chainMatTD_antiHandbagB` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v120c | `DISFact.CtGraphs.antiHandbagB_chain` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v120d | `DISFact.CtGraphs.handbag_chain` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v120 | `DISFact.CtGraphs.preIntegrandD_handbag` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved | Pre-integrand of the bare Born quark handbag |
+| R.15a.3.p2.v120e | `DISFact.CtGraphs.preIntegrandD_antiHandbagB` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved | Pre-integrand of the bare Born antiquark handbag |
+| R.15a.3.p2.v121a | `DISFact.CtGraphs.integral_of_lfMom` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved |  |
+| R.15a.3.p2.v121 | `DISFact.CtGraphs.integral_termEvalDAt_bare` | `DISFact/Assembly/UVCtCurrentBorn.lean` | theorem | proved | Loop integral of a bare one-cut handbag |
+| R.15a.3.p2.v135a | `DISFact.CtGraphs.bornSub1` | `DISFact/Assembly/UVCtCurrentLimit.lean` | def | def |  |
+| R.15a.3.p2.v135b | `DISFact.CtGraphs.bornSub1_add` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v135c | `DISFact.CtGraphs.remainderUVValueD_ctCurrent_relabel` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v136 | `DISFact.CtGraphs.remainderUVValueD_ctCurrent_eq` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved | UV value of every labelling of the four `ctCurrent` handbags |
+| R.15a.3.p2.v137a | `DISFact.CtGraphs.card_labellings_ctCurrent` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137b | `DISFact.CtGraphs.sum_labellings_const` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137d | `DISFact.CtGraphs.sum_curIdx` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137e | `DISFact.CtGraphs.ctCurrent_flavour_algebra` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137g | `DISFact.CtGraphs.sum_repAll_curIdx` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137f | `DISFact.CtGraphs.sum_ctCurrent_flavour_aux` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137c | `DISFact.CtGraphs.sum_ctCurrent_flavour` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v137 | `DISFact.CtGraphs.eventually_sum_ctCurrent_eq` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved | The `ctCurrent` side near `ε = 0` |
+| R.15a.3.p2.v138a | `DISFact.CtGraphs.VertexSide` | `DISFact/Assembly/UVCtCurrentLimit.lean` | def | def | The vertex side of [R.15a.3.p2] at `k = 2` |
+| R.15a.3.p2.v138 | `DISFact.CtGraphs.tendsto_sum_vertexClass_of_vertexSide` | `DISFact/Assembly/UVCtCurrentLimit.lean` | theorem | proved | [R.15a.3.p2] at `k = 2` from the vertex side |
+| R.15a.3.p2.v130a | `DISFact.CtGraphs.remainderValueDExt_orderZero` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved |  |
+| R.15a.3.p2.v130 | `DISFact.CtGraphs.sum_remainderValueDExt_handbag` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | The `d`-extended remainder of the Born forward graph |
+| R.15a.3.p2.v131a | `DISFact.CtGraphs.bornSub_eq` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved |  |
+| R.15a.3.p2.v131 | `DISFact.CtGraphs.isBigO_bornSub` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | The subtracted Born value at `ε = 0` is power suppressed |
+| R.15a.3.p2.v132a | `DISFact.CtGraphs.isBigO_mul_powerScale` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved |  |
+| R.15a.3.p2.v132b | `DISFact.CtGraphs.isBigO_sq_powerScale` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved |  |
+| R.15a.3.p2.v132 | `DISFact.CtGraphs.isBigO_bornRest` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | The rest `r⁻¹ F2 − F1` is power suppressed |
+| R.15a.3.p2.v133a | `DISFact.CtGraphs.bornSub` | `DISFact/Assembly/UVCtCurrentPower.lean` | def | def | The subtracted Born value of the `ctCurrent` side |
+| R.15a.3.p2.v133b | `DISFact.CtGraphs.bornSubSlope` | `DISFact/Assembly/UVCtCurrentPower.lean` | def | def | Its slope at `ε = 0` |
+| R.15a.3.p2.v133 | `DISFact.CtGraphs.hasDerivAt_bornSub` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | Derivative at `ε = 0` of the subtracted Born value |
+| R.15a.3.p2.v134 | `DISFact.CtGraphs.isBigO_bornSubSlope` | `DISFact/Assembly/UVCtCurrentPower.lean` | theorem | proved | The slope is power suppressed |
+| R.15a.3.p2.v125a | `DISFact.CtGraphs.preIntegrandD_bareBorn_relabel` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved |  |
+| R.15a.3.p2.v125b | `DISFact.CtGraphs.onShellInsertion_antiHandbagB` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved |  |
+| R.15a.3.p2.v125 | `DISFact.CtGraphs.evalD_disExpr_antiHandbagB_relabel` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved | The bare antiquark Born handbag has the same dim-reg value on every labelling |
+| R.15a.3.p2.v126a | `DISFact.CtGraphs.swapV` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | def | def |  |
+| R.15a.3.p2.v126b | `DISFact.CtGraphs.swapH` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | def | def |  |
+| R.15a.3.p2.v126c | `DISFact.CtGraphs.handbag_swapCut_eq` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved |  |
+| R.15a.3.p2.v126 | `DISFact.CtGraphs.cutsOf_handbag` | `DISFact/Assembly/UVCtCurrentRelabel.lean` | theorem | proved | The DIS cuts of the Born handbag |
+| R.15a.3.p2.v127a | `DISFact.CtGraphs.epsSlope` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v127b | `DISFact.CtGraphs.epsSlope_zero` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v127c | `DISFact.CtGraphs.hasDerivAt_epsSlope` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v127d | `DISFact.CtGraphs.slopeWeight` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v127 | `DISFact.CtGraphs.handbagMat_eq_four` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved | The Born matrix at `d` from its values at `4` |
+| R.15a.3.p2.v128a | `DISFact.CtGraphs.ctCurrentVal_eq_four` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v128b | `DISFact.CtGraphs.antiCtCurrentVal_eq_four` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v128c | `DISFact.CtGraphs.integral_of_eq_four` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v128d | `DISFact.CtGraphs.inv_f2Ratio_disKin` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v128e | `DISFact.CtGraphs.f2Ratio_disKin_ne_zero` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v129a | `DISFact.CtGraphs.bornSum` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v129b | `DISFact.CtGraphs.bornSumT` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v129c | `DISFact.CtGraphs.bornRest` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v129 | `DISFact.CtGraphs.bornSum_eq` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved | The bare Born value at `ε` |
+| R.15a.3.p2.v129d | `DISFact.CtGraphs.bornTreeT` | `DISFact/Assembly/UVCtCurrentSlope.lean` | def | def |  |
+| R.15a.3.p2.v129e | `DISFact.CtGraphs.bornSumT_eq` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v129f | `DISFact.CtGraphs.bornRest_eq` | `DISFact/Assembly/UVCtCurrentSlope.lean` | theorem | proved |  |
+| R.15a.3.p2.v122a | `DISFact.CtGraphs.projTr_eq_trace` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122b | `DISFact.CtGraphs.bornTargetVal` | `DISFact/Assembly/UVCtCurrentValue.lean` | def | def | Integrand of the projected Born handbag |
+| R.15a.3.p2.v122c | `DISFact.CtGraphs.handbagConst` | `DISFact/Assembly/UVCtCurrentValue.lean` | def | def |  |
+| R.15a.3.p2.v122d | `DISFact.CtGraphs.legMom_target` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123a | `DISFact.CtGraphs.integral_termEvalDAt_ctCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122e | `DISFact.CtGraphs.integral_termEvalDAt_target_ctCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124a | `DISFact.CtGraphs.evalD_ctCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123b | `DISFact.CtGraphs.integral_termEvalDAt_ctCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122f | `DISFact.CtGraphs.integral_termEvalDAt_target_ctCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124b | `DISFact.CtGraphs.evalD_ctCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123c | `DISFact.CtGraphs.integral_termEvalDAt_antiCtCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122g | `DISFact.CtGraphs.integral_termEvalDAt_target_antiCtCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124c | `DISFact.CtGraphs.evalD_antiCtCurrentLeft_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123d | `DISFact.CtGraphs.integral_termEvalDAt_antiCtCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122h | `DISFact.CtGraphs.integral_termEvalDAt_target_antiCtCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124d | `DISFact.CtGraphs.evalD_antiCtCurrentRight_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123e | `DISFact.CtGraphs.integral_termEvalDAt_handbag_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122i | `DISFact.CtGraphs.integral_termEvalDAt_target_handbag_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124e | `DISFact.CtGraphs.evalD_handbag_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v123f | `DISFact.CtGraphs.integral_termEvalDAt_antiHandbagB_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v122j | `DISFact.CtGraphs.integral_termEvalDAt_target_antiHandbagB_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v124f | `DISFact.CtGraphs.evalD_antiHandbagB_eq` | `DISFact/Assembly/UVCtCurrentValue.lean` | theorem | proved |  |
 | R.15a.3.p3.h4r | `DISFact.CtGraphs.vertexLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Vertex-correction handbag on the left |
 | R.15a.3.p3.h4s | `DISFact.CtGraphs.selfEnergyLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Self-energy handbag on the left |
 | R.15a.3.p3.h4t | `DISFact.CtGraphs.vertexLeft_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4u | `DISFact.CtGraphs.selfEnergyLeft_isDISBase` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
 | R.15a.3.p3.h4v | `DISFact.CtGraphs.vertexRight` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Vertex-correction handbag on the right |
 | R.15a.3.p3.h4w | `DISFact.CtGraphs.selfEnergyRight` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Self-energy handbag on the right |
 | R.15a.3.p3.h4x | `DISFact.CtGraphs.vertexRight_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4y | `DISFact.CtGraphs.selfEnergyRight_isDISBase` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
 | R.15a.3.p3.h4z1 | `DISFact.CtGraphs.antiVertexLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Antiquark-flow `vertexLeft` |
 | R.15a.3.p3.h4z2 | `DISFact.CtGraphs.antiSelfEnergyLeft` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Antiquark-flow `selfEnergyLeft` |
 | R.15a.3.p3.h4z3 | `DISFact.CtGraphs.antiVertexRight` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Antiquark-flow `vertexRight` |
 | R.15a.3.p3.h4z4 | `DISFact.CtGraphs.antiSelfEnergyRight` | `DISFact/Assembly/UVSkeleton.lean` | abbrev | def | Antiquark-flow `selfEnergyRight` |
 | R.15a.3.p3.h4z5 | `DISFact.CtGraphs.antiVertexLeft_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4z6 | `DISFact.CtGraphs.antiSelfEnergyLeft_isDISBase` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
 | R.15a.3.p3.h4z7 | `DISFact.CtGraphs.antiVertexRight_mem_disGraphs` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
+| R.15a.3.p3.h4z8 | `DISFact.CtGraphs.antiSelfEnergyRight_isDISBase` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved |  |
 | R.15a.3.p3.h4z9 | `DISFact.CtGraphs.inflowLoops_vertexLeft_target` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved | Inflow loops of the target on `vertexLeft` |
 | R.15a.3.p3.h4z10 | `DISFact.CtGraphs.inflowLoops_vertexLeft_targetVertex` | `DISFact/Assembly/UVSkeleton.lean` | theorem | proved | Inflow loops of target plus vertex on `vertexLeft` |
+| R.15a.3.p3.q1 | `DISFact.CtGraphs.vertexLeftQ` | `DISFact/Assembly/UVSkeletonQ.lean` | abbrev | def | The quark/antiquark family of `vertexLeft` |
+| R.15a.3.p3.q1 | `DISFact.CtGraphs.vertexRightQ` | `DISFact/Assembly/UVSkeletonQ.lean` | abbrev | def | The quark/antiquark family of `vertexRight` |
+| R.15a.3.p3.q1 | `DISFact.CtGraphs.vertexLeftQ_false` | `DISFact/Assembly/UVSkeletonQ.lean` | theorem | proved |  |
+| R.15a.3.p3.q1 | `DISFact.CtGraphs.vertexLeftQ_true` | `DISFact/Assembly/UVSkeletonQ.lean` | theorem | proved |  |
+| R.15a.3.p3.q1 | `DISFact.CtGraphs.vertexRightQ_false` | `DISFact/Assembly/UVSkeletonQ.lean` | theorem | proved |  |
+| R.15a.3.p3.q1 | `DISFact.CtGraphs.vertexRightQ_true` | `DISFact/Assembly/UVSkeletonQ.lean` | theorem | proved |  |
+| R.15a.3.p3.q2 | `DISFact.CtGraphs.routingOfFieldMap` | `DISFact/Assembly/UVSkeletonQ.lean` | def | def | Routing transport along a field map |
+| R.15a.3.p3.h4z10 | `DISFact.CtGraphs.inflowLoops_vertexLeftQ_targetVertex` | `DISFact/Assembly/UVSkeletonQ.lean` | theorem | proved | Inflow loops of target plus vertex on `vertexLeftQ a f` |
+| R.15a.3.p2.v152 | `DISFact.CtGraphs.cjM_handbagMat` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
+| R.15a.3.p2.v152a | `DISFact.CtGraphs.sum_handbagAmp_cj` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
+| R.15a.3.p2.v152b | `DISFact.CtGraphs.ctCurrentVal_cj` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
+| R.15a.3.p2.v152c | `DISFact.CtGraphs.treeQuarkDensity_cj` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
+| R.15a.3.p2.v153 | `DISFact.CtGraphs.bornSub1_cj` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved | The Born-level identity |
+| R.15a.3.p2.v153a | `DISFact.CtGraphs.vtxResidue_cj` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
+| R.15a.3.p2.v154 | `DISFact.CtGraphs.vertexLeftTreeValue_uvSub` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
+| R.15a.3.p2.v155 | `DISFact.CtGraphs.antiMirror_base` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
+| R.15a.3.p2.v156 | `DISFact.CtGraphs.antiVertexLeft_routing_facts` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved |  |
+| R.15a.3.p2.v157 | `DISFact.CtGraphs.antiVertexLeft_loopInput` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved | The loop input on `antiVertexLeft` |
+| R.15a.3.p2.v158 | `DISFact.CtGraphs.vertexInput_antiVertexLeft` | `DISFact/Assembly/UVVertexAntiLeft.lean` | theorem | proved | The input on `antiVertexLeft` |
+| R.15a.3.p2.v160 | `DISFact.CtGraphs.barM` | `DISFact/Assembly/UVVertexBarTarget.lean` | def | def |  |
+| R.15a.3.p2.v160f | `DISFact.CtGraphs.γ0sign` | `DISFact/Assembly/UVVertexBarTarget.lean` | def | def |  |
+| R.15a.3.p2.v160f | `DISFact.CtGraphs.γ0_apply` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v160f | `DISFact.CtGraphs.γ0sign_conj` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v160f | `DISFact.CtGraphs.barM_apply` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v160a | `DISFact.CtGraphs.barM_add_smul` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v160a | `DISFact.CtGraphs.barM_smul` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v160b | `DISFact.CtGraphs.barM_slash` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v160c | `DISFact.CtGraphs.barM_three` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v160d | `DISFact.CtGraphs.photonSplit_conj` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v160e | `DISFact.CtGraphs.barM_handbagMat` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v161 | `DISFact.CtGraphs.barBlob` | `DISFact/Assembly/UVVertexBarTarget.lean` | def | def |  |
+| R.15a.3.p2.v161 | `DISFact.CtGraphs.barBlob_apply` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v161a | `DISFact.CtGraphs.sum_barBlob` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v162 | `DISFact.CtGraphs.barAmp` | `DISFact/Assembly/UVVertexBarTarget.lean` | def | def |  |
+| R.15a.3.p2.v162a | `DISFact.CtGraphs.barAmp_exchange` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v162b | `DISFact.CtGraphs.barTarget` | `DISFact/Assembly/UVVertexBarTarget.lean` | def | def |  |
+| R.15a.3.p2.v163 | `DISFact.CtGraphs.sum_handbagAmp_bar` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v164 | `DISFact.CtGraphs.ctCurrentVal_bar` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v164a | `DISFact.CtGraphs.flowDensity_bar` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v164b | `DISFact.CtGraphs.projTr_barM` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v164c | `DISFact.CtGraphs.bornTargetVal_conj` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v165 | `DISFact.CtGraphs.bornSub1_bar` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved | The Born-level identity of the Right side |
+| R.15a.3.p2.v165a | `DISFact.CtGraphs.vtxResidue_bar` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v166b | `DISFact.CtGraphs.isNegInvariant_outer` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v166 | `DISFact.CtGraphs.ae_integral_conj_reflect` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved | The outer step of the conjugation |
+| R.15a.3.p2.v166a | `DISFact.CtGraphs.integral_conj_reflect` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved |  |
+| R.15a.3.p2.v167 | `DISFact.CtGraphs.loopInput_of_conj` | `DISFact/Assembly/UVVertexBarTarget.lean` | theorem | proved | The loop input under conjugation |
+| R.15a.3.p2.v170 | `DISFact.vtxTerms` | `DISFact/Assembly/UVVertexInput.lean` | def | def |  |
+| R.15a.3.p2.v170a | `DISFact.vtxCoeff` | `DISFact/Assembly/UVVertexInput.lean` | def | def |  |
+| R.15a.3.p2.v171 | `DISFact.LoopInput` | `DISFact/Assembly/UVVertexInput.lean` | structure | def | The loop input of a vertex graph |
+| R.15a.3.p2.v172 | `DISFact.LoopInput.value` | `DISFact/Assembly/UVVertexInput.lean` | theorem | proved | The UV value from the loop input |
+| R.15a.3.p2.v173 | `DISFact.termUVValueD_of_entry` | `DISFact/Assembly/UVVertexInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v174 | `DISFact.remainderUVValueDAt_eq_four` | `DISFact/Assembly/UVVertexInput.lean` | theorem | proved | The UV value of a graph with two nested regions |
+| R.15a.3.p2.v175 | `DISFact.ae_outer` | `DISFact/Assembly/UVVertexInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v175a | `DISFact.withHard_eq_update` | `DISFact/Assembly/UVVertexInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v260 | `DISFact.vertexLeft_loopInput_uvSub` | `DISFact/Assembly/UVVertexInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v176 | `DISFact.vertexLeft_loopInput` | `DISFact/Assembly/UVVertexInput.lean` | theorem | proved | The loop input on `vertexLeft` |
+| R.15a.3.p2.v216 | `DISFact.barM_mul` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v216a | `DISFact.barM_add` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v216b | `DISFact.barM_crossMat` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v216c | `DISFact.feynmanDenom_conj` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v216d | `DISFact.sqD_conj` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v216e | `DISFact.trace_barM` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v217 | `DISFact.barM_num` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved | The numerators |
+| R.15a.3.p2.v217 | `DISFact.barM_cjM_num` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v218 | `DISFact.s1Fun` | `DISFact/Assembly/UVVertexRightAlg.lean` | def | def |  |
+| R.15a.3.p2.v218a | `DISFact.trace_rev_words` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v218b | `DISFact.s1Fun_swap` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v218c | `DISFact.s1Fun_conj` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v218d | `DISFact.s1Fun_neg` | `DISFact/Assembly/UVVertexRightAlg.lean` | theorem | proved |  |
+| R.15a.3.p2.v250 | `DISFact.LeftSame` | `DISFact/Assembly/UVVertexRightConj.lean` | structure | def |  |
+| R.15a.3.p2.v250 | `DISFact.AntiPre` | `DISFact/Assembly/UVVertexRightConj.lean` | def | def |  |
+| R.15a.3.p2.v250a | `DISFact.AntiPre.lim` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v250b | `DISFact.antiPre_target` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v250c | `DISFact.antiPre_pair` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v250d | `DISFact.LeftSame.of_hard` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v251 | `DISFact.antiVertexLeft_same` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v252 | `DISFact.RightBare` | `DISFact/Assembly/UVVertexRightConj.lean` | structure | def |  |
+| R.15a.3.p2.v252a | `DISFact.uvBarPoint_conj_of_hard'` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v253 | `DISFact.rightMirror_regions` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v253a | `DISFact.ltCoeff_single_zero` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v253b | `DISFact.rightMirror_hard_none` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v253c | `DISFact.idSub` | `DISFact/Assembly/UVVertexRightConj.lean` | def | def |  |
+| R.15a.3.p2.v253c | `DISFact.momSub_id_eq` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v253d | `DISFact.rightMirror_lsub_id` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v254 | `DISFact.vertexRight_point_T0` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved | Step r4 for `T_{0} b` |
+| R.15a.3.p2.v254a | `DISFact.vertexRight_point_T1` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved | Step r4 for `T_{0,3} b` |
+| R.15a.3.p2.v254b | `DISFact.vertexRight_point_T01` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved | Step r4 for `T_{0} T_{0,3} b` |
+| R.15a.3.p2.v255 | `DISFact.exactFun` | `DISFact/Assembly/UVVertexRightConj.lean` | def | def |  |
+| R.15a.3.p2.v255 | `DISFact.exactFun_neg` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v255a | `DISFact.uvBarPoint_exactL` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v255b | `DISFact.uvBarPoint_exactR` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v255c | `DISFact.preConj_none` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved |  |
+| R.15a.3.p2.v256 | `DISFact.vertexRight_point_exact` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved | Step r4 for the term `b` |
+| R.15a.3.p2.v257 | `DISFact.rightCoeff_of_point` | `DISFact/Assembly/UVVertexRightConj.lean` | theorem | proved | `A₀` on the Right from the pointwise identity |
+| R.15a.3.p2.v261 | `DISFact.LeftPartner` | `DISFact/Assembly/UVVertexRightInput.lean` | structure | def |  |
+| R.15a.3.p2.v261a | `DISFact.leftPartner_self` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v261b | `DISFact.leftPartner_anti` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v262 | `DISFact.LeftPoint` | `DISFact/Assembly/UVVertexRightInput.lean` | structure | def |  |
+| R.15a.3.p2.v263 | `DISFact.rightCoeff_exact` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v263a | `DISFact.rightCoeff_T0` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v263b | `DISFact.rightCoeff_T1` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v263c | `DISFact.rightCoeff_T01` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v263d | `DISFact.rightCoeff` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v264 | `DISFact.ae_reflect` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v264a | `DISFact.hardPt` | `DISFact/Assembly/UVVertexRightInput.lean` | def | def |  |
+| R.15a.3.p2.v264a | `DISFact.negLF_hardPt` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v264b | `DISFact.withHard_hardPt` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v264c | `DISFact.ae_leftPoint` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v265 | `DISFact.leftBare_base` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v265a | `DISFact.rightBare_base` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v265b | `DISFact.rightMirror_vsub_id` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v265c | `DISFact.rightMirror_base` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v266a | `DISFact.leftCoeffAt` | `DISFact/Assembly/UVVertexRightInput.lean` | def | def |  |
+| R.15a.3.p2.v266b | `DISFact.rightCoeff_ae` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v266c | `DISFact.leftCoeffAt_loop` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v266d | `DISFact.rightLoop_of_conj` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v266e | `DISFact.ae_leftPoint_plain` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v266 | `DISFact.vertexRight_loopInput` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v267 | `DISFact.vertexRight_partner` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v268 | `DISFact.vertexRight_graphInput` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v269 | `DISFact.CtGraphs.vertexInput_vertexRight` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved | The input on `vertexRight` |
+| R.15a.3.p2.v269a | `DISFact.CtGraphs.vertexInput_antiVertexRight` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved | The input on `antiVertexRight` |
+| R.15a.3.p2.v269b | `DISFact.CtGraphs.vertexInput_all` | `DISFact/Assembly/UVVertexRightInput.lean` | theorem | proved |  |
+| R.15a.3.p2.v240 | `DISFact.LeftBare` | `DISFact/Assembly/UVVertexRightLimit.lean` | structure | def |  |
+| R.15a.3.p2.v240a | `DISFact.LeftRouted` | `DISFact/Assembly/UVVertexRightLimit.lean` | structure | def |  |
+| R.15a.3.p2.v241 | `DISFact.frameLimit_of_line` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v241a | `DISFact.hardP` | `DISFact/Assembly/UVVertexRightLimit.lean` | def | def |  |
+| R.15a.3.p2.v241b | `DISFact.frameLimit_eventually` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v242 | `DISFact.vertexLeft_frameLimit_exact` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v242a | `DISFact.vertexLeft_hard_const` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v243 | `DISFact.vertexLeft_frameLimit_T0` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v244 | `DISFact.vertexLeft_T1_lsub` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v244a | `DISFact.vertexLeft_frameLimit_T1` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v244b | `DISFact.vertexLeft_T01_lsub` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v245 | `DISFact.vertexLeft_frameLimit_T01` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v246 | `DISFact.InputLimits` | `DISFact/Assembly/UVVertexRightLimit.lean` | structure | def |  |
+| R.15a.3.p2.v246a | `DISFact.InputLimits.of` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v246b | `DISFact.InputLimits.of_mul` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v247 | `DISFact.vertexLeft_inputLimits_exact` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v247a | `DISFact.vertexLeft_inputLimits_regions` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v248 | `DISFact.uvBarShell_conj` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved |  |
+| R.15a.3.p2.v249 | `DISFact.uvLogCoeff_conj_of_point` | `DISFact/Assembly/UVVertexRightLimit.lean` | theorem | proved | `A₀` of a term whose pointwise input is a conjugate at `−v` on large circles |
+| R.15a.3.p2.v210 | `DISFact.rightPsi` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210 | `DISFact.rightPsi_facts` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v210 | `DISFact.rightPsiEquiv` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210a | `DISFact.negLoops` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210a | `DISFact.negL` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210b | `DISFact.loopsR` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210b | `DISFact.dirR` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210b | `DISFact.lsqR` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210b | `DISFact.extraR` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210b | `DISFact.rightSplit` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210c | `DISFact.mirrorPair` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v210c | `DISFact.rightMirror` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def | The mirror |
+| R.15a.3.p2.v211 | `DISFact.momFun` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v211 | `DISFact.momFun_neg` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211 | `DISFact.ltFun` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v211 | `DISFact.coefL` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v211 | `DISFact.lsubL` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v211 | `DISFact.vsubL` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v211 | `DISFact.propMomL` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211 | `DISFact.vertexMomL` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211 | `DISFact.ltCoeffL` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211 | `DISFact.coefR` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v211 | `DISFact.lsubR` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v211 | `DISFact.vsubR` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v211 | `DISFact.propMomR` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211 | `DISFact.vertexMomR` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211 | `DISFact.ltCoeffR` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211 | `DISFact.kin_q_bar` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211 | `DISFact.rightMirror_coeffs` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211a | `DISFact.rightMirror_propMom` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211b | `DISFact.rightMirror_ltCoeff` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211c | `DISFact.rightMirror_split_mom` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211c | `DISFact.rightMirror_split_lt` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211c | `DISFact.sqD_eq` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211c | `DISFact.sqDR` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211c | `DISFact.rightSplit_lsq` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211c | `DISFact.rightMirror_split_sq` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v211d | `DISFact.rightMirror_legMom` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v212 | `DISFact.rightPsi_field` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v212 | `DISFact.castIdx` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v212 | `DISFact.castIdx_labels` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v212a | `DISFact.rightAssign` | `DISFact/Assembly/UVVertexRightMirror.lean` | def | def |  |
+| R.15a.3.p2.v212a | `DISFact.rightAssign_apply` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v212b | `DISFact.rightAssign_labels` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v212c | `DISFact.tgtSpinOnly_rightAssign` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v213 | `DISFact.su3_conj` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v213a | `DISFact.colorFactorD_rightAssign` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v214 | `DISFact.targetFactor_rightMirror` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved |  |
+| R.15a.3.p2.v215 | `DISFact.rightMirror_sum_assign` | `DISFact/Assembly/UVVertexRightMirror.lean` | theorem | proved | The assignment sum |
+| R.15a.3.p2.v235 | `DISFact.conj_dim_zero` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v235 | `DISFact.RightData` | `DISFact/Assembly/UVVertexRightPoint.lean` | structure | def |  |
+| R.15a.3.p2.v235a | `DISFact.preConj_target` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v235b | `DISFact.preConj_pair` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v236 | `DISFact.rightRegion_marks` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v236a | `DISFact.RightData.region` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v236b | `DISFact.rightRegion_perp` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v236c | `DISFact.rightRegion_perp'` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v236d | `DISFact.uvBarPoint_conj_of_hard` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v236e | `DISFact.preConj_pair_perp` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v236f | `DISFact.preConj_T0` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v236g | `DISFact.preConj_T1` | `DISFact/Assembly/UVVertexRightPoint.lean` | theorem | proved |  |
+| R.15a.3.p2.v220 | `DISFact.gluonTermsD_side` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v220a | `DISFact.rightMirror_factorTerm` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v220b | `DISFact.kin_bar_data` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v220b | `DISFact.rightMirror_kin` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v220c | `DISFact.rightMirror_ins` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v220d | `DISFact.vertexRightQ_pref` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v220e | `DISFact.ltCoeff_real` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v221 | `DISFact.vertexRightK` | `DISFact/Assembly/UVVertexRightPre.lean` | def | def |  |
+| R.15a.3.p2.v221a | `DISFact.vertexRight_cross_metric` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v221b | `DISFact.vertexRight_cross_momenta` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v221c | `DISFact.antiVertexRight_cross_metric` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v221d | `DISFact.antiVertexRight_cross_momenta` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v222 | `DISFact.rightMirror_gnum` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v222 | `DISFact.rightMirror_gluon` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v223 | `DISFact.vertexLeft_num_of_data` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v223a | `DISFact.vertexRightK_conj` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v223b | `DISFact.rightMirror_data_num` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v224 | `DISFact.vertexRight_mirror_num` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved | The matrix of `b` and `T_{0} b`, quark flow |
+| R.15a.3.p2.v223c | `DISFact.rightSplit_extra` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v223d | `DISFact.antiMirror_data_num` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v224a | `DISFact.antiVertexRight_mirror_num` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v223e | `DISFact.rightMirror_lsub` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v237 | `DISFact.antiVertexLeft_leftForm_none` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v225 | `DISFact.vertexRight_preIntegrandD_none` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved | Second lemma of V9.5, no projection, quark flow |
+| R.15a.3.p2.v225a | `DISFact.antiVertexRight_preIntegrandD_none` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved | Second lemma of V9.5, no projection, antiquark flow |
+| R.15a.3.p2.v226a | `DISFact.trace_cjM_half` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v226 | `DISFact.antiVertexLeft_leftForm_target` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v226 | `DISFact.barM_smul_gPlus` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v226b | `DISFact.vertexRight_preIntegrandD_target` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved | Second lemma of V9.5, target projection, quark flow |
+| R.15a.3.p2.v226ba | `DISFact.antiVertexRight_preIntegrandD_target` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved | Second lemma of V9.5, target projection, antiquark flow |
+| R.15a.3.p2.v227 | `DISFact.factorTerm_Qi` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v227 | `DISFact.vertexLeftS1_of_data` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v227 | `DISFact.antiVertexLeft_leftForm_pair` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v227a | `DISFact.vertexRight_mirror_S1` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v227b | `DISFact.vertexRight_preIntegrandD_pair` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved | Second lemma of V9.5, inner projection, quark flow |
+| R.15a.3.p2.v227aa | `DISFact.antiVertexRight_mirror_S1` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved |  |
+| R.15a.3.p2.v227ba | `DISFact.antiVertexRight_preIntegrandD_pair` | `DISFact/Assembly/UVVertexRightPre.lean` | theorem | proved | Second lemma of V9.5, inner projection, antiquark flow |
+| R.15a.3.p2.v230 | `DISFact.projSub` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v230 | `DISFact.inflowR` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v230 | `DISFact.inflowL` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v230a | `DISFact.inflow_mirror` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230b | `DISFact.region_subR` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230b | `DISFact.region_subL` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230c | `DISFact.region_nu` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230d | `DISFact.region_gnum_eq` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230d | `DISFact.region_gnum` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.region_same` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.hplusR` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v230e | `DISFact.hplusL` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v230e | `DISFact.hplus_mk` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.lp_mk` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.blobMap_mk` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_kin` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_route` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_ins` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_hplus` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_lp` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_none` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_pairProj` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_blobMap` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.mirror_res` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230e | `DISFact.region_mirror_kin` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230f | `DISFact.region_mirror_route` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230g | `DISFact.region_mirror_sub` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230h | `DISFact.region_mirror_ins` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230i | `DISFact.region_mirror_gnum` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230j | `DISFact.region_mirror_pairProj` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230k | `DISFact.region_mirror_blobMap` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230l | `DISFact.region_mirror_hardPlus` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v230m | `DISFact.region_mirror_rest` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v231 | `DISFact.rightMirror_region` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved | The mirror of a region term |
+| R.15a.3.p2.v232 | `DISFact.limUnder_damped_conj` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v232a | `DISFact.negLF` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v232a | `DISFact.frameFun` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v232a | `DISFact.negL_frameFun` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v232b | `DISFact.framePre` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v232b | `DISFact.FrameLimit` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v232c | `DISFact.PreConj` | `DISFact/Assembly/UVVertexRightRegion.lean` | def | def |  |
+| R.15a.3.p2.v232d | `DISFact.framePre_conj` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v233 | `DISFact.rightMirror_cut` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v233a | `DISFact.hardFrameValue_plain` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved |  |
+| R.15a.3.p2.v234 | `DISFact.hardFrameValue_conj` | `DISFact/Assembly/UVVertexRightRegion.lean` | theorem | proved | The hard one-cut value of a Right term is the conjugate of that of its mirror |
+| R.15a.3.p2.v168 | `DISFact.CtGraphs.uvLogCoeff_conj` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved | `A₀` of a conjugate input |
+| R.15a.3.p2.v169 | `DISFact.CtGraphs.rightChi` | `DISFact/Assembly/UVVertexRightRoute.lean` | def | def |  |
+| R.15a.3.p2.v169 | `DISFact.CtGraphs.rightChiInv` | `DISFact/Assembly/UVVertexRightRoute.lean` | def | def |  |
+| R.15a.3.p2.v169 | `DISFact.CtGraphs.rightNu` | `DISFact/Assembly/UVVertexRightRoute.lean` | def | def |  |
+| R.15a.3.p2.v169 | `DISFact.CtGraphs.chiVtx` | `DISFact/Assembly/UVVertexRightRoute.lean` | def | def |  |
+| R.15a.3.p2.v169 | `DISFact.CtGraphs.chiPairL` | `DISFact/Assembly/UVVertexRightRoute.lean` | def | def |  |
+| R.15a.3.p2.v169 | `DISFact.CtGraphs.chiPairR` | `DISFact/Assembly/UVVertexRightRoute.lean` | def | def |  |
+| R.15a.3.p2.v169a | `DISFact.CtGraphs.rightChi_facts` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169b | `DISFact.CtGraphs.sum_rightChi` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169b | `DISFact.CtGraphs.qSource_rightNu` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169b | `DISFact.CtGraphs.rightMirror_data` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169c | `DISFact.CtGraphs.rightMirrorRoute` | `DISFact/Assembly/UVVertexRightRoute.lean` | def | def | The mirror routing |
+| R.15a.3.p2.v169d | `DISFact.CtGraphs.centre_rightMirror_data` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169c | `DISFact.CtGraphs.rightMirrorRoute_loopCoeff` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169c | `DISFact.CtGraphs.rightMirrorRoute_apply` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169d | `DISFact.CtGraphs.centre_left_of_data` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169d | `DISFact.CtGraphs.centre_rightMirror` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169e | `DISFact.CtGraphs.mirror_q_zero` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169e | `DISFact.CtGraphs.vertexLeftQ_qCoeff_of_avoids` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169e | `DISFact.CtGraphs.vertexRightQ_q_zero` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169e | `DISFact.CtGraphs.rightMirrorRoute_q` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169f | `DISFact.CtGraphs.rightMirror_facts` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved |  |
+| R.15a.3.p2.v169f | `DISFact.CtGraphs.vertexRight_routing_facts` | `DISFact/Assembly/UVVertexRightRoute.lean` | theorem | proved | The routing facts on the Right graphs |
+| R.15a.3.p2.v177 | `DISFact.CtGraphs.LabelRoute` | `DISFact/Assembly/UVVertexSide.lean` | def | def |  |
+| R.15a.3.p2.v178 | `DISFact.CtGraphs.GraphInput` | `DISFact/Assembly/UVVertexSide.lean` | def | def | The per-graph input of V11 |
+| R.15a.3.p2.v179 | `DISFact.CtGraphs.GraphInput.labellings` | `DISFact/Assembly/UVVertexSide.lean` | theorem | proved | The UV value of every labelling from the input |
+| R.15a.3.p2.v180 | `DISFact.CtGraphs.vertexQ_qSource` | `DISFact/Assembly/UVVertexSide.lean` | theorem | proved |  |
+| R.15a.3.p2.v180 | `DISFact.CtGraphs.vertexQ_gPower` | `DISFact/Assembly/UVVertexSide.lean` | theorem | proved |  |
+| R.15a.3.p2.v181 | `DISFact.CtGraphs.vertexLeftQ_labellings_value` | `DISFact/Assembly/UVVertexSide.lean` | theorem | proved | [R.15a.3.p2.v179] on the Left graphs |
+| R.15a.3.p2.v182 | `DISFact.CtGraphs.vertexRight_isRegion_target` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved | `{0}` (the target alone) is a region of `vertexRight` |
+| R.15a.3.p2.v182 | `DISFact.CtGraphs.vertexRightQR₀` | `DISFact/Assembly/UVVertexSideSum.lean` | def | def |  |
+| R.15a.3.p2.v182 | `DISFact.CtGraphs.vertexRightQR₁` | `DISFact/Assembly/UVVertexSideSum.lean` | def | def |  |
+| R.15a.3.p2.v182 | `DISFact.CtGraphs.vertexRightQ_regions` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v183 | `DISFact.CtGraphs.vertexRightQ_labellings_value` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved | [R.15a.3.p2.v179] on the Right graphs |
+| R.15a.3.p2.v184 | `DISFact.CtGraphs.vtxResidue` | `DISFact/Assembly/UVVertexSideSum.lean` | def | def | The residue of one vertex graph |
+| R.15a.3.p2.v185 | `DISFact.CtGraphs.VertexInput` | `DISFact/Assembly/UVVertexSideSum.lean` | def | def | The input on the vertex graph `repVtx f c` |
+| R.15a.3.p2.v185a | `DISFact.CtGraphs.vtxFlow` | `DISFact/Assembly/UVVertexSideSum.lean` | def | def |  |
+| R.15a.3.p2.v185b | `DISFact.CtGraphs.VertexInput.value` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v185c | `DISFact.CtGraphs.card_repVtx` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v185d | `DISFact.CtGraphs.vertex_const` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v185e | `DISFact.CtGraphs.not_vertexClass_of_reps` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved |  |
+| R.15a.3.p2.v185 | `DISFact.CtGraphs.vertexSide_of_input` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved | V11: `VertexSide` [R.15a.3.p2.v138a] from the input on the four vertex graphs |
+| R.15a.3.p2.v186 | `DISFact.CtGraphs.VertexLeftTreeValue` | `DISFact/Assembly/UVVertexSideSum.lean` | def | def | The tree value on `vertexLeft` |
+| R.15a.3.p2.v187 | `DISFact.CtGraphs.vertexInput_vertexLeft` | `DISFact/Assembly/UVVertexSideSum.lean` | theorem | proved | The input on `vertexLeft` |
+| R.15a.3.p2.v192a | `DISFact.CtGraphs.vLExt` | `DISFact/Assembly/UVVertexTreeColor.lean` | def | def |  |
+| R.15a.3.p2.v192a | `DISFact.CtGraphs.vLRes` | `DISFact/Assembly/UVVertexTreeColor.lean` | def | def |  |
+| R.15a.3.p2.v192a | `DISFact.CtGraphs.vLEquiv` | `DISFact/Assembly/UVVertexTreeColor.lean` | def | def |  |
+| R.15a.3.p2.v192b | `DISFact.CtGraphs.tgtSpinOnly_vLExt` | `DISFact/Assembly/UVVertexTreeColor.lean` | theorem | proved |  |
+| R.15a.3.p2.v193a | `DISFact.CtGraphs.bagColorRest` | `DISFact/Assembly/UVVertexTreeColor.lean` | def | def |  |
+| R.15a.3.p2.v193a | `DISFact.CtGraphs.colorFactorD_bag` | `DISFact/Assembly/UVVertexTreeColor.lean` | theorem | proved |  |
+| R.15a.3.p2.v193b | `DISFact.CtGraphs.vL_vertexColor` | `DISFact/Assembly/UVVertexTreeColor.lean` | theorem | proved |  |
+| R.15a.3.p2.v193c | `DISFact.CtGraphs.colorFactorD_vLExt` | `DISFact/Assembly/UVVertexTreeColor.lean` | theorem | proved |  |
+| R.15a.3.p2.v194 | `DISFact.CtGraphs.vL_sum_assign` | `DISFact/Assembly/UVVertexTreeColor.lean` | theorem | proved | The label sum of `vertexLeft` over the inner half-edges |
+| R.15a.3.p2.v195a | `DISFact.CtGraphs.targetFactor_vLExt` | `DISFact/Assembly/UVVertexTreeColor.lean` | theorem | proved |  |
+| R.15a.3.p2.v195b | `DISFact.CtGraphs.exists_handbag_point` | `DISFact/Assembly/UVVertexTreeColor.lean` | theorem | proved |  |
+| R.15a.3.p2.v195 | `DISFact.CtGraphs.vL_sum_amp` | `DISFact/Assembly/UVVertexTreeColor.lean` | theorem | proved | The label sum of `vertexLeft` |
+| R.15a.3.p2.v200a | `DISFact.CtGraphs.vRExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v200a | `DISFact.CtGraphs.vRRes` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v200a | `DISFact.CtGraphs.vREquiv` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v200b | `DISFact.CtGraphs.tgtSpinOnly_vRExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v200c | `DISFact.CtGraphs.vRRest` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v200c | `DISFact.CtGraphs.colorFactorD_vRBag` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v200d | `DISFact.CtGraphs.colorFactorD_vRExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v200e | `DISFact.CtGraphs.vR_sum_assign` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v200f | `DISFact.CtGraphs.targetFactor_vRExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v200 | `DISFact.CtGraphs.vR_sum_amp` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved | The label sum of `vertexRight` |
+| R.15a.3.p2.v201a | `DISFact.CtGraphs.aLExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v201a | `DISFact.CtGraphs.aLRes` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v201a | `DISFact.CtGraphs.aLEquiv` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v201b | `DISFact.CtGraphs.tgtSpinOnly_aLExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v201c | `DISFact.CtGraphs.aLRest` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v201c | `DISFact.CtGraphs.colorFactorD_aLBag` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v201d | `DISFact.CtGraphs.colorFactorD_aLExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v201e | `DISFact.CtGraphs.aL_sum_assign` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v201f | `DISFact.CtGraphs.targetFactor_aLExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v201 | `DISFact.CtGraphs.aL_sum_amp` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved | The label sum of `antiVertexLeft` |
+| R.15a.3.p2.v202a | `DISFact.CtGraphs.aRExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v202a | `DISFact.CtGraphs.aRRes` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v202a | `DISFact.CtGraphs.aREquiv` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v202b | `DISFact.CtGraphs.tgtSpinOnly_aRExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v202c | `DISFact.CtGraphs.aRRest` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | def | def |  |
+| R.15a.3.p2.v202c | `DISFact.CtGraphs.colorFactorD_aRBag` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v202d | `DISFact.CtGraphs.colorFactorD_aRExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v202e | `DISFact.CtGraphs.aR_sum_assign` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v202f | `DISFact.CtGraphs.targetFactor_aRExt` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved |  |
+| R.15a.3.p2.v202 | `DISFact.CtGraphs.aR_sum_amp` | `DISFact/Assembly/UVVertexTreeColorRest.lean` | theorem | proved | The label sum of `antiVertexRight` |
+| R.15a.3.p2.v196a | `DISFact.CtGraphs.crossBorn_eq_handbagMat` | `DISFact/Assembly/UVVertexTreeForm.lean` | theorem | proved |  |
+| R.15a.3.p2.v196b | `DISFact.CtGraphs.cutFactor_eq_ite` | `DISFact/Assembly/UVVertexTreeForm.lean` | theorem | proved |  |
+| R.15a.3.p2.v196c | `DISFact.CtGraphs.bornAmpSum` | `DISFact/Assembly/UVVertexTreeForm.lean` | def | def |  |
+| R.15a.3.p2.v196c | `DISFact.CtGraphs.flowDensity` | `DISFact/Assembly/UVVertexTreeForm.lean` | def | def |  |
+| R.15a.3.p2.v196d | `DISFact.CtGraphs.sum_handbagAmp_gammaPlus` | `DISFact/Assembly/UVVertexTreeForm.lean` | theorem | proved |  |
+| R.15a.3.p2.v196e | `DISFact.CtGraphs.traceFun_eq_tgtSum` | `DISFact/Assembly/UVVertexTreeForm.lean` | theorem | proved |  |
+| R.15a.3.p2.v196f | `DISFact.CtGraphs.tree_const` | `DISFact/Assembly/UVVertexTreeForm.lean` | theorem | proved |  |
+| R.15a.3.p2.v196g | `DISFact.CtGraphs.vtxTreePref` | `DISFact/Assembly/UVVertexTreeForm.lean` | def | def |  |
+| R.15a.3.p2.v196h | `DISFact.CtGraphs.bornSub1_eq_forms` | `DISFact/Assembly/UVVertexTreeForm.lean` | theorem | proved |  |
+| R.15a.3.p2.v197 | `DISFact.CtGraphs.treeValue_of_forms` | `DISFact/Assembly/UVVertexTreeForm.lean` | theorem | proved | The tree value from the closed forms |
+| R.15a.3.p2.v190a | `DISFact.CtGraphs.integral_unique_affine` | `DISFact/Assembly/UVVertexTreeInt.lean` | theorem | proved |  |
+| R.15a.3.p2.v190b | `DISFact.CtGraphs.integral_cutFactor_flip` | `DISFact/Assembly/UVVertexTreeInt.lean` | theorem | proved |  |
+| R.15a.3.p2.v190c | `DISFact.CtGraphs.integral_jac_flip` | `DISFact/Assembly/UVVertexTreeInt.lean` | theorem | proved |  |
+| R.15a.3.p2.v190 | `DISFact.CtGraphs.integral_exact_cut` | `DISFact/Assembly/UVVertexTreeInt.lean` | theorem | proved | The exact cut line |
+| R.15a.3.p2.v191 | `DISFact.CtGraphs.integral_target_cut` | `DISFact/Assembly/UVVertexTreeInt.lean` | theorem | proved | The hard cut line of `T_{0}` |
+| R.15a.3.p2.v198a | `DISFact.CtGraphs.vertexLeftC_eq` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v198b | `DISFact.CtGraphs.vertexLeftPref_eq` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v198c | `DISFact.CtGraphs.vertexLeft_target_coeffs` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v198d | `DISFact.CtGraphs.vertexLeft_target_moms` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v198e | `DISFact.CtGraphs.vertexLeftTree_eq` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v198f | `DISFact.CtGraphs.vertexLeftTreeHard_density` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v199a | `DISFact.CtGraphs.withHard_other` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v199b | `DISFact.CtGraphs.vertexLeftT0_facts` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved |  |
+| R.15a.3.p2.v199 | `DISFact.CtGraphs.vertexLeftTreeValue` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved | The tree value on `vertexLeft` |
+| R.15a.3.p2.v199c | `DISFact.CtGraphs.vertexInput_vertexLeft'` | `DISFact/Assembly/UVVertexTreeValue.lean` | theorem | proved | The input on `vertexLeft` |
+| R.15a.3.p2.v1 | `DISFact.struckClass_relabel` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v2 | `DISFact.struckClass_of_mem_labellings` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v3 | `DISFact.vertex_not_struckClass` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v4 | `DISFact.antiCtCurrent_not_struckClass` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v5 | `DISFact.selfEnergyCutLeft_struckClass` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v5 | `DISFact.selfEnergyCutRight_struckClass` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v5 | `DISFact.antiSelfEnergyCutLeft_struckClass` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v5 | `DISFact.antiSelfEnergyCutRight_struckClass` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v6a | `DISFact.uvKind_cases` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v9 | `DISFact.selfEnergyLeft_not_noTargetLeg` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v9 | `DISFact.selfEnergyRight_not_noTargetLeg` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v10 | `DISFact.relabel_relabel_symm` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v11 | `DISFact.noTargetLeg_of_mem_labellings` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v11b | `DISFact.not_mem_disGraphs_of_mem_labellings` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v13 | `DISFact.selfEnergy_classes_absurd` | `DISFact/Assembly/VertexClass.lean` | theorem | proved |  |
+| R.15a.3.p2.v15 | `DISFact.vertex_classify_of_entry` | `DISFact/Assembly/VertexClass.lean` | theorem | proved | (V3) |
+| R.15a.3.p2.v14 | `DISFact.ctQuark_struckClass` | `DISFact/Assembly/VertexClass.lean` | theorem | proved | (V4) |
+| R.15a.3.p2.v16 | `DISFact.vertexClass_cases` | `DISFact/Assembly/VertexClass.lean` | theorem | proved | (V5, classification) |
+| R.15a.3.p2.v18 | `DISFact.CtGraphs.repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | def | def |  |
+| R.15a.3.p2.v18 | `DISFact.CtGraphs.vSide` | `DISFact/Assembly/VertexClassRegroup.lean` | def | def |  |
+| R.15a.3.p2.v18 | `DISFact.CtGraphs.vField` | `DISFact/Assembly/VertexClassRegroup.lean` | def | def |  |
+| R.15a.3.p2.v19 | `DISFact.CtGraphs.hasCtLeg_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v20 | `DISFact.CtGraphs.hasCtLeg_repVtx_qqg` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v21 | `DISFact.CtGraphs.not_hasCtLeg_repAll_qqg` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v22 | `DISFact.CtGraphs.hasCtLeg_of_mem_labellings` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v23 | `DISFact.CtGraphs.eq_of_mem_labellings_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v24 | `DISFact.CtGraphs.not_mem_labellings_repAll_of_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v25 | `DISFact.CtGraphs.keep_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v26 | `DISFact.CtGraphs.labellings_repVtx_subset` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v27 | `DISFact.CtGraphs.labellings_repAll_subset` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v28 | `DISFact.CtGraphs.sum_keep_eq_sum_vertexClass` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V8) Regrouping by the 8 classes per flavor |
+| R.15a.3.p2.v29 | `DISFact.CtGraphs.sum_keep_eq_sum_card_vertexClass` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V8) |
+| R.15a.3.p2.v30 | `DISFact.CtGraphs.card_labellings_of_rigid_nbr` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved |  |
+| R.15a.3.p2.v32 | `DISFact.CtGraphs.card_labellings_repVtx` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V7) |
+| R.15a.3.p2.v33 | `DISFact.CtGraphs.card_labellings_repVtx_mul_label` | `DISFact/Assembly/VertexClassRegroup.lean` | theorem | proved | (V7) |
 | P4.h8.w1 | `DISFact.wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | def | def |  |
 | P4.h8.w2 | `DISFact.continuous_wilsonCutoff` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
 | P4.h8.w3 | `DISFact.wilsonCutoff_even` | `DISFact/Assembly/WilsonPole.lean` | theorem | proved |  |
@@ -6159,6 +7577,7 @@ Whole-project axiom check: `scripts/icer/remote.sh env lean scripts/check_axioms
 | GE.15.pf5 | `DISFact.GE.sum_pairSpinFactor_update` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | The hard contraction of [GE.E26d] is a trace along the quark flow |
 | GE.15.pf7 | `DISFact.GE.sum_pairSpinFactor_pairFlow_of_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | Antiquark targets: the hard contraction of [GE.E26d] is `tr(M γ⁻/2)` |
 | GE.15.pf6 | `DISFact.GE.preIntegrandPPT_of_not_antiquark` | `DISFact/Graphs/PairFlow.lean` | theorem | proved | Quark targets: [GE.E26d] is unchanged |
+| GE.15.pf8 | `DISFact.GE.preIntegrandPPT_of_antiquark` | `DISFact/Graphs/PairFlowAnti.lean` | theorem | proved | Antiquark targets: [GE.E26d] along the quark flow |
 | GE.15.pf8.h1 | `DISFact.GE.ctQuarkLeftBar` | `DISFact/Graphs/PairFlowExamples.lean` | abbrev | def | The `ctQuark` handbag with the quark flow reversed |
 | GE.15.pf8.h2 | `DISFact.GE.ctQuarkLeftBar_quarkAttach` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | proved |  |
 | GE.15.pf8.h3 | `DISFact.GE.ctQuarkLeftBar_approxTerm` | `DISFact/Graphs/PairFlowExamples.lean` | theorem | proved |  |
