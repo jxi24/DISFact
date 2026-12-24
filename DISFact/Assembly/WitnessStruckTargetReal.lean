@@ -18,11 +18,11 @@ open Finset Filter Topology Complex
 variable {nf : ℕ} {Γ : CutGraph nf} {f : Fin nf} {T p q x y : Fin Γ.g.nV} {a b c g l r : Fin Γ.g.nH}
 
 set_option maxHeartbeats 3200000 in
-/-- **[P5.V.d2] The real cut of `T_{T}Γ` in the evaluator.** `hqg`: the gluon carries no `q`; then the exact cut
-condition of the gluon is the one of the projected momenta. -/
+/-- **[P5.V.d2] The real cut of `T_{T}Γ` in the evaluator.** It holds for
+every path of the photon momentum: the gluon's cut condition and the factors read the same `q̂` ([GE.E14u], B126 (B)). -/
 theorem tendsto_termEvalAt_target_real (S : StruckGraph Γ f T p q x y a b c g l r) (hD : Γ.IsDIS)
     (t : Term Γ) {jg jt : Fin Γ.g.loops} (E : TargetTerm t T a b c g l r jt) (hres : ∀ h, t.res h = none)
-    (B : StruckBasis t.route a g jg jt) (hqg : t.route.qCoeff g = 0) (hlen : (solveLoops t).length = 2)
+    (B : StruckBasis t.route a g jg jt) (hlen : (solveLoops t).length = 2)
     (sx : Γ.side x = true) (sp : Γ.side p = true) (sq : Γ.side q = false) (sy : Γ.side y = false)
     (ℓ : LoopMomenta Γ) :
     let L := (hardMapMinus t 0 0 ℓ 0).1
@@ -116,19 +116,24 @@ theorem tendsto_termEvalAt_target_real (S : StruckGraph Γ f T p q x y a b c g l
   obtain ⟨g1, g2, g3⟩ := comp E.lg L
   have hu2 : (univ : Finset (Fin Γ.g.loops)) = {jg, jt} := by
     ext j; simpa using two j
-  have hge : lineMomentum t.route t.kin.q g A = k := by
+  have hge : lineMomentum t.route u.kin.q g A = k := by
     refine lc_ext ?_ ?_ ?_
     · refine Eq.trans ?_ g1.symm
-      simp [lineMomentum, lcAdd, zlin, lcZsmul, hu2, sum_pair ne, B.gt, hqg, hLg]
+      simp [lineMomentum, lcAdd, zlin, lcZsmul, hu2, sum_pair ne, B.gt, hLg]
     · refine Eq.trans ?_ g2.symm
-      simp [lineMomentum, lcAdd, zlin, lcZsmul, hu2, sum_pair ne, B.gt, hqg, hLg]
+      simp [lineMomentum, lcAdd, zlin, lcZsmul, hu2, sum_pair ne, B.gt, hLg]
     · refine Eq.trans ?_ g3.symm
-      simp [lineMomentum, lcAdd, zlin, lcZsmul, hu2, sum_pair ne, B.gt, hqg, hLg]
+      simp [lineMomentum, lcAdd, zlin, lcZsmul, hu2, sum_pair ne, B.gt, hLg]
   have hgon : k.plus = ‖k.perp‖ ^ 2 / (2 * k.minus) := by
     have h := lineMomentum_assembleMinusD_plus t 0 0 ℓ 0 (hlen.trans hl2.symm) hdet0 ig (by
       rw [hhc]; exact fun e => hbg (Option.some.inj e))
-    obtain ⟨n2, n3⟩ := lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ 0 g
-    rw [hig, cutTargetPlus] at h
+    have n2 : (lineMomentum t.route u.kin.q g (assembleMinusD t 0 0 ℓ 0)).minus =
+        (lineMomentum t.route u.kin.q g (freePartMinus t ℓ 0)).minus := by
+      simp [lineMomentum, lcAdd, zlin, lcZsmul, assembleMinusD, freePartMinus]
+    have n3 : (lineMomentum t.route u.kin.q g (assembleMinusD t 0 0 ℓ 0)).perp =
+        (lineMomentum t.route u.kin.q g (freePartMinus t ℓ 0)).perp := by
+      simp [lineMomentum, lcAdd, zlin, lcZsmul, assembleMinusD, freePartMinus]
+    rw [cutTerm_of_ne t hhc (Ne.symm hbg), ← hu, hig, cutTargetPlus, show u.route = t.route from rfl] at h
     simp only [mul_zero, zero_div, sub_zero, LF.onShellMinus, ← n2, ← n3] at h
     rw [← hA, hge] at h
     exact h
@@ -188,9 +193,10 @@ theorem tendsto_termEvalAt_target_real (S : StruckGraph Γ f T p q x y a b c g l
     classical
     have huniv : (univ : Finset (Fin (cutReps (Γ := Γ)).length)) = {ib, ig} := by
       ext i; simpa using hrep i
-    have e2 : (lineMomentum t.route t.kin.q g (freePartMinus t ℓ 0)).minus = k.minus := by
-      rw [← (lineMomentum_assembleMinusD_minus_perp t 0 0 ℓ 0 g).1, ← hA, hge]
-    rw [cutJacMinus, hdet, huniv, prod_pair hbg, hhc, hib, hig, e2]
+    have e2 : (lineMomentum t.route u.kin.q g (freePartMinus t ℓ 0)).minus = k.minus := by
+      rw [← hge, hA]
+      simp [lineMomentum, lcAdd, zlin, lcZsmul, assembleMinusD, freePartMinus]
+    rw [cutJacMinus, hdet, huniv, prod_pair hbg, cutTerm_of_ne t hhc (Ne.symm hbg), ← hu, hhc, hib, hig, e2]
     simp [hbg]
   have hw : (hardMapMinus t 0 0 ℓ 0).2 = LF.cutFactor (P.minus - k.minus) := by
     rw [hM]
