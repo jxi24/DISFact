@@ -440,6 +440,12 @@ import DISFact.Assembly.UVStruckLeft
 import DISFact.Assembly.UVStruckLeftExact
 import DISFact.Assembly.UVStruckLeftHard
 import DISFact.Assembly.UVStruckPre
+import DISFact.Assembly.UVStruckCtPre
+import DISFact.Assembly.UVStruckCtGraph
+import DISFact.Assembly.UVStruckCtLoop
+import DISFact.Assembly.UVStruckCtTarget
+import DISFact.Assembly.UVStruckCtValue
+import DISFact.Assembly.UVStruckCtSide
 import DISFact.Assembly.VertexClass
 import DISFact.Assembly.VertexClassRegroup
 import DISFact.Assembly.WilsonPole
