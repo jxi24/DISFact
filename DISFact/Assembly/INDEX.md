@@ -997,10 +997,58 @@ P4.h10.a.c9 | DISFact.OrderTwo.skelOK_of_region | OrderTwoClassify.lean:574 | Th
 P4.h10.a.c10 | DISFact.OrderTwo.fin4_ext | OrderTwoClassify.lean:758 | A function on four values is fixed by its values
 P4.h10.a.c11 | DISFact.OrderTwo.flav_eq | OrderTwoClassify.lean:764 | Flavour conservation along the quark flow of a shape leaves the flavours of t...
 P4.h10.a.1 | DISFact.OrderTwo.mem_labellings_of_region_qqg | OrderTwoClassify.lean:794 | Classification without counterterms
+P4.h11.d1 | DISFact.OrderTwo.ladderParton | OrderTwoLadder.lean:27 | The parton of the ladder
+P4.h11.d2 | DISFact.OrderTwo.pdfLadder | OrderTwoLadder.lean:33 | The PDF ladder
+P4.h11.a1 | DISFact.OrderTwo.pdfLadder_incidence | OrderTwoLadder.lean:49 | The DIS ladder and the PDF ladder have the same incidence data
+P4.h11.a2 | DISFact.OrderTwo.pdfLadder_wilson_paths | OrderTwoLadder.lean:56 | Every eikonal half-edge of the PDF ladder is on an operator-to-cut path
+P4.h11.a3 | DISFact.OrderTwo.pdfLadder_isPDF | OrderTwoLadder.lean:71 | The PDF ladder is a PDF cut graph for its parton
+P4.h11.a4 | DISFact.OrderTwo.pdfLadder_mem_pdfGraphs | OrderTwoLadder.lean:149 | The PDF ladder is an order-two PDF graph
+P4.h11.a5 | DISFact.OrderTwo.card_labellings_pdfLadder | OrderTwoLadder.lean:157 | The PDF ladder has `5! · 12!` labellings
+P4.h11.a6 | DISFact.OrderTwo.card_labellings_ladder | OrderTwoLadder.lean:168 | The DIS ladder has `5! · 12!` labellings
+P4.h11.b1 | DISFact.OrderTwo.card_skelSet | OrderTwoLadder.lean:186 | The number of vertices of the content `c`
+P4.h11.b2 | DISFact.OrderTwo.sum_region_card_three | OrderTwoLadder.lean:201 | In a graph with the skeleton of the ladder, the region `{T, x, y}` is the onl...
+P4.h11.b3 | DISFact.OrderTwo.regionTermExpr_of_isMin | OrderTwoLadder.lean:224 | For a minimal region in the order [RG.8] (no region has a larger collinear pa...
+P4.h11.b4 | DISFact.OrderTwo.regionTermExpr_ladder_top | OrderTwoLadder.lean:237 | `{T, x, y}` is minimal in the ladder, so its region term is `T_R Γ`
+P4.h11.b5a | DISFact.OrderTwo.isLimCont_mul | OrderTwoLadder.lean:259 | One direction of [P4.h11.b5]
+P4.h11.b5 | DISFact.OrderTwo.limCont_eq_mul | OrderTwoLadder.lean:276 | The continued limit [P0.d41] is fixed by the values at `Re ε < 0`
+P4.h11.c1 | DISFact.OrderTwo.evalD_ladder_top_relabel | OrderTwoLadder.lean:306 | [TODO-def] Relabelling invariance of the region term `T_{T,x,y}` of the ladder
+P4.h11.c2 | DISFact.OrderTwo.pdfGraphValue_ladder_relabel | OrderTwoLadder.lean:331 | [TODO-def] Relabelling invariance of the PDF ladder
+P4.h11.c3 | DISFact.OrderTwo.evalD_ladder_top_eq_pdfLadder | OrderTwoLadder.lean:351 | [TODO-def] Matching of the representatives
+P4.h11.b6 | DISFact.OrderTwo.isDIS_of_mem_labellings | OrderTwoLadder.lean:368 | A relabelling of a representative [P4.h10.a.d6] is a DIS graph
+P4.h11.b7 | DISFact.OrderTwo.sum_eq_mul_sum_of_const | OrderTwoLadder.lean:374 | Two classes of equal size with constant values `C b` and `b`
+P4.h11.b8 | DISFact.OrderTwo.card_labellings_ladder_eq | OrderTwoLadder.lean:382 | The DIS ladder and the PDF ladder have the same number of labellings
+P4.h11.c4 | DISFact.OrderTwo.ladder_top_class | OrderTwoLadder.lean:392 | The region terms `{T, x, y}` of all labellings of the DIS ladder have the val...
+P4.h11.c | DISFact.OrderTwo.sum_ladder_top_eq_pdfLadder | OrderTwoLadder.lean:420 | Matching of the ladder class
+P4.h11.c0a | DISFact.OrderTwo.evalD_approx_disExpr_of_one | OrderTwoLadderValue.lean:31 | The value of `T_A Γ` for a routing with one hard direction `c` along the loop...
+P4.h11.c0b | DISFact.OrderTwo.pdfGraphValue_of_one | OrderTwoLadderValue.lean:65 | The value of a PDF graph for a routing with one hard direction
+P4.h11.c1a | DISFact.OrderTwo.ladder_flow | OrderTwoLadderValue.lean:95 | The quark flow of the ladder, in both orientations
+P4.h11.c1b | DISFact.OrderTwo.HasSkel.quark_partner | OrderTwoLadderValue.lean:112 | Lines of a skeleton
+P4.h11.c1c | DISFact.OrderTwo.HasSkel.quark_unique | OrderTwoLadderValue.lean:127 | Two quark half-edges at a vertex of a skeleton with the same partner vertex a...
+P4.h11.c1d | DISFact.OrderTwo.quarkOff_pair | OrderTwoLadderValue.lean:145 | The other end of a quark line off the target is again such a half-edge
+P4.h11.c1e | DISFact.OrderTwo.ladder_isTree | OrderTwoLadderValue.lean:158 | The quark lines of the ladder off the target lie on the spanning tree [GE.7d]...
+P4.h11.c1f | DISFact.OrderTwo.ladder_coord | OrderTwoLadderValue.lean:359 | Loop coordinates of the ladder
 P4.h10.a.s1a | DISFact.OrderTwo.SkelDIS | OrderTwoMembers.lean:21 | Conditions on a skeleton that make the graph a DIS graph
 P4.h10.a.s1b | DISFact.OrderTwo.skelDIS_shape | OrderTwoMembers.lean:33 | The shapes satisfy [P4.h10.a.s1a]
 P4.h10.a.s1 | DISFact.OrderTwo.isDIS_of_hasSkel | OrderTwoMembers.lean:38 | A well-formed graph whose skeleton satisfies [P4.h10.a.s1a] is a DIS graph
 P4.h10.a.s2 | DISFact.OrderTwo.OrderTwoShape.graph_mem_disGraphs | OrderTwoMembers.lean:198 | Every representative [P4.h10.a.d6] is an order-two DIS graph
+P4.h10.r.d1 | DISFact.OrderTwo.reachB | OrderTwoRegionList.lean:27 | `w` is reached from `v` in at most `k` steps along half-edges with `ok`
+P4.h10.r.h1 | DISFact.OrderTwo.reachB_sound | OrderTwoRegionList.lean:34 | [P4.h10.r.d1] gives a path
+P4.h10.r.d2 | DISFact.OrderTwo.RegionCheck | OrderTwoRegionList.lean:48 | The region clauses [RG.5] for the vertex set `A`, on the incidence data
+P4.h10.r.h2 | DISFact.OrderTwo.isRegion_of_check | OrderTwoRegionList.lean:76 | Region from the check
+P4.h10.r.d2a | (instance) | OrderTwoRegionList.lean:156 | The check [P4.h10.r.d2] is decidable
+P4.h10.r.d3 | DISFact.OrderTwo.skelPh | OrderTwoRegionList.lean:170 | The photon vertices of a skeleton
+P4.h10.r.d4 | DISFact.OrderTwo.skelTg | OrderTwoRegionList.lean:173 | The target of a skeleton
+P4.h10.r.d5 | DISFact.OrderTwo.repQl | OrderTwoRegionList.lean:176 | The quark half-edges of [P4.h10.a.d4]; `g`
+P4.h10.r.d6 | DISFact.OrderTwo.repQlW | OrderTwoRegionList.lean:180 | The quark half-edges of [P4.h10.a.d4e]
+P4.h10.r.h3 | DISFact.OrderTwo.isRegion_repGraph | OrderTwoRegionList.lean:184 | Regions of the representatives with two target legs [P4.h10.a.d4]
+P4.h10.r.h4 | DISFact.OrderTwo.isRegion_repGraphW | OrderTwoRegionList.lean:201 | Regions of the representatives with two target gluons [P4.h10.a.d4e]
+P4.h10.r.d7 | DISFact.OrderTwo.skelSet | OrderTwoRegionList.lean:215 | The vertices of the content `c` in a graph with numbering `V`
+P4.h10.r.d7a | DISFact.OrderTwo.mem_skelSet | OrderTwoRegionList.lean:219 | Membership in [P4.h10.r.d7]
+P4.h10.r.h5 | DISFact.OrderTwo.OrderTwoShape.isRegion_graph | OrderTwoRegionList.lean:227 | Every representative has a skeleton numbering for which all listed contents [...
+P4.h10.r1 | DISFact.OrderTwo.isRegion_skelSet | OrderTwoRegionList.lean:257 | Converse of [P4.h10.a.3]
+P4.h10.r2 | DISFact.OrderTwo.skelRegion | OrderTwoRegionList.lean:274 | The region with content `c`
+P4.h10.r3 | DISFact.OrderTwo.skelRegion_bijective | OrderTwoRegionList.lean:281 | The regions of a graph with the skeleton of a shape are exactly the listed co...
+P4.h10.r | DISFact.OrderTwo.sum_region_eq_contents | OrderTwoRegionList.lean:301 | Region sums of the shapes
 P4.h10.a.d11 | DISFact.OrderTwo.ctStruck | OrderTwoRegions.lean:25 | The quark line `T – cur – ctQuark – cur – T`, with the counterterm on side `l...
 P4.h10.a.c12 | DISFact.OrderTwo.ctStruck_wf | OrderTwoRegions.lean:40 | [P4.h10.a.d11] is well-formed
 P4.h10.a.2 | DISFact.OrderTwo.mem_labellings_ctStruck | OrderTwoRegions.lean:70 | Classification of the `ctQuark` graphs
@@ -1065,6 +1113,38 @@ P4.h10.a.d10 | DISFact.IsShape | OrderTwoSkeleton.lean:648 | `(n, J, sx, sy)` is
 P4.h10.a.d9a | DISFact.decSkelOK | OrderTwoSkeleton.lean:654 | [P4.h10.a.d9] is decidable
 P4.h10.a.d10a | DISFact.decIsShape | OrderTwoSkeleton.lean:670 | [P4.h10.a.d10] is decidable
 P4.h10.a.m18 | DISFact.isShape_of_skelOK | OrderTwoSkeleton.lean:678 | A skeleton with the properties [P4.h10.a.d9] is the skeleton of a shape, up t...
+P4.h10.s1 | DISFact.OrderTwo.HasSkel.map | OrderTwoSum.lean:30 | Skeletons transport along an isomorphism of cut graphs
+P4.h10.s2 | DISFact.OrderTwo.HasSkel.eq_of_same | OrderTwoSum.lean:62 | Two skeletons with the same numbering of the vertices agree
+P4.h10.s3 | DISFact.OrderTwo.HasSkel.vertices_eq | OrderTwoSum.lean:89 | Two numberings of the vertices of a graph with a skeleton agree up to the exc...
+P4.h10.s4a | DISFact.OrderTwo.next_injOn | OrderTwoSum.lean:125 | The quark flow of a shape is injective away from the target
+P4.h10.s4b | DISFact.OrderTwo.shape_eq_of_skel | OrderTwoSum.lean:131 | Shape and orientation are fixed by the skeleton, also up to the exchange of t...
+P4.h10.s4 | DISFact.OrderTwo.HasSkel.shape_unique | OrderTwoSum.lean:140 | The skeleton of a shape is unique
+P4.h10.s5 | DISFact.OrderTwo.hasSkel_of_mem_labellings | OrderTwoSum.lean:156 | A relabelling of a representative has the skeleton of its shape
+P4.h10.s6 | DISFact.OrderTwo.labellings_subset | OrderTwoSum.lean:166 | The labellings of an order-two DIS graph are order-two DIS graphs
+P4.h10.s7 | DISFact.OrderTwo.eq_of_mem_labellings_graph | OrderTwoSum.lean:174 | The labelling classes of the live shapes are disjoint
+P4.h10.s8a | DISFact.OrderTwo.ctStruck_target | OrderTwoSum.lean:194 | The vertex `0` is the target of [P4.h10.a.d11]
+P4.h10.s8 | DISFact.OrderTwo.ctStruck_isDIS | OrderTwoSum.lean:205 | The struck line with a `ctQuark` insertion [P4.h10.a.d11] is a DIS cut graph
+P4.h10.s9 | DISFact.OrderTwo.ctStruck_mem_disGraphs | OrderTwoSum.lean:233 | [P4.h10.a.d11] is an order-two DIS graph
+P4.h10.s10 | DISFact.OrderTwo.eq_of_mem_labellings_ctStruck | OrderTwoSum.lean:242 | The labelling classes of [P4.h10.a.d11] are disjoint
+P4.h10.s11 | DISFact.OrderTwo.liveShapes | OrderTwoSum.lean:271 | The live shapes [P4.h10.a.d14]
+P4.h10.s11a | DISFact.OrderTwo.mem_liveShapes | OrderTwoSum.lean:274 | Membership in [P4.h10.s11]
+P4.h10.s12 | DISFact.OrderTwo.LiveClass | OrderTwoSum.lean:279 | Index of the labelling classes that carry the order-two region sum
+P4.h10.s12a | DISFact.OrderTwo.LiveClass.graph | OrderTwoSum.lean:283 | The representative of a class [P4.h10.s12]
+P4.h10.s12c | DISFact.OrderTwo.LiveClass.graph_shape | OrderTwoSum.lean:289 | The representative of a live shape
+P4.h10.s12d | DISFact.OrderTwo.LiveClass.graph_cur | OrderTwoSum.lean:293 | The representative of a current-counterterm triangle
+P4.h10.s12e | DISFact.OrderTwo.LiveClass.graph_struck | OrderTwoSum.lean:297 | The representative of a struck line with `ctQuark`
+P4.h10.s12b | DISFact.OrderTwo.liveClasses | OrderTwoSum.lean:301 | The classes [P4.h10.s12] that occur
+P4.h10.s13 | DISFact.OrderTwo.LiveClass.graph_mem_disGraphs | OrderTwoSum.lean:305 | The representatives [P4.h10.s12a] are order-two DIS graphs
+P4.h10.s14a | DISFact.OrderTwo.nV_of_mem_labellings | OrderTwoSum.lean:315 | Relabelling keeps the number of vertices
+P4.h10.s14b | DISFact.OrderTwo.LiveClass.nV_graph | OrderTwoSum.lean:321 | Number of vertices of the representatives
+P4.h10.s14 | DISFact.OrderTwo.LiveClass.eq_of_mem_labellings | OrderTwoSum.lean:332 | The labelling classes [P4.h10.s12] are disjoint
+P4.h10.s15 | DISFact.OrderTwo.sum_disGraphs_two_eq_classes | OrderTwoSum.lean:355 | The order-two DIS sum over classes
+P4.h10.s16a | DISFact.OrderTwo.not_mem_of_not_class_shape | OrderTwoSum.lean:369 | A graph outside the classes is not a relabelling of a live shape
+P4.h10.s16b | DISFact.OrderTwo.not_mem_of_not_class_cur | OrderTwoSum.lean:386 | A graph outside the classes is not a relabelling of a current-counterterm tri...
+P4.h10.s16c | DISFact.OrderTwo.not_mem_of_not_class_struck | OrderTwoSum.lean:412 | A graph outside the classes is not a relabelling of [P4.h10.a.d11]
+P4.h10.s16 | DISFact.OrderTwo.sum_regionTerm_two_eq_zero_of_not_class | OrderTwoSum.lean:423 | Region sums outside the classes vanish ([P4.h10] in the index [P4.h10.s12])
+P4.h10.s | DISFact.OrderTwo.sum_regionTerm_two_eq_classes | OrderTwoSum.lean:437 | The order-two region sum over classes
+P4.h10.s17 | DISFact.OrderTwo.sum_regionTermValue_two_eq | OrderTwoSum.lean:458 | The order-two sum of the region values `regionTermValue` [P4.d1] is the sum o...
 P4.h10.b.1a | DISFact.OrderTwo.routing_trivalent | OrderTwoZeros.lean:17 | Conservation at a trivalent vertex without photon
 P4.h10.b.1b | DISFact.OrderTwo.routing_selfEnergy | OrderTwoZeros.lean:39 | Two trivalent vertices joined by two lines `i – i'` and `g – g'`
 P4.h10.b.1c | DISFact.OrderTwo.struckCt_eq_none | OrderTwoZeros.lean:62 | Without `ctQuark` vertices there is no residue term [GE.E27r]

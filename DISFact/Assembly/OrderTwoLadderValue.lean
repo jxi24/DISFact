@@ -45,7 +45,7 @@ theorem evalD_approx_disExpr_of_one {th : QCDTheory} (D : DimReg) (ct : CounterT
             (onShellHard (momProj A (Term.base (disKin th ct T i x Q μ) R))))) k.1) ε := by
   rw [disExpr, hR]
   simp only
-  rw [hu, base_with_uvSub_nil, Finsupp.linearCombination_single, one_smul]
+  rw [hu, CtGraphs.base_with_uvSub_nil, Finsupp.linearCombination_single, one_smul]
   unfold approxTerm
   rw [hAl, hAr]
   simp only
@@ -132,8 +132,8 @@ theorem HasSkel.quark_unique (hwf : Γ.g.WellFormed) {V : Fin 5 → Fin Γ.g.nV}
     (hp : Γ.g.vtx (Γ.g.pair h) = Γ.g.vtx (Γ.g.pair h')) : h = h' := by
   obtain ⟨sig, hs, hnd, hpd, -⟩ := skel_sig F i
   have key : Γ.g.field h = Γ.g.field h' → h = h' := fun he =>
-    halfEdge_unique hwf (v := V i.succ) (by rw [H.kind]; exact hs) hnd
-      (fun a => by rw [H.kind]; exact hpd a) hv hv' he
+    halfEdge_unique hwf (v := V i.succ) (by rw [H.kind]; exact hs)
+      (fun a => by rw [H.kind]; exact hpd a) hnd hv hv' he
   rcases H.quark_partner hwf hv hq with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
     rcases H.quark_partner hwf hv' hq' with ⟨h3, h4⟩ | ⟨h3, h4⟩
   · exact key (h1.trans h3.symm)
