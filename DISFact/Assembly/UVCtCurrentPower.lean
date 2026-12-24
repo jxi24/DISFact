@@ -1,5 +1,5 @@
 import DISFact.Assembly.UVCtCurrentSlope
-import DISFact.Assembly.Factorize
+import DISFact.Assembly.FactorizeRemainder
 
 /-!
 # [R.15a.3.p2.v130]–[R.15a.3.p2.v134] The `ctCurrent` side of [R.15a.3.p2] at `k = 2` (rung V10)

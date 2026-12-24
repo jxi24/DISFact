@@ -163,6 +163,7 @@ import DISFact.Assembly.AssemblyBornEval
 import DISFact.Assembly.AssemblyBornExplicit
 import DISFact.Assembly.AssemblyBornRelabel
 import DISFact.Assembly.Factorize
+import DISFact.Assembly.FactorizeRemainder
 import DISFact.Assembly.HardKernelLimit
 import DISFact.Assembly.HardKernelQuark
 import DISFact.Assembly.OrderOneCutRouting
@@ -413,6 +414,8 @@ import DISFact.Assembly.UVVertexInput
 import DISFact.Assembly.UVVertexSide
 import DISFact.Assembly.UVVertexSideSum
 import DISFact.Assembly.UVVertexTreeColor
+import DISFact.Assembly.UVVertexTreeColorRest
+import DISFact.Assembly.UVVertexTreeForm
 import DISFact.Assembly.UVVertexTreeInt
 import DISFact.Assembly.UVVertexTreeValue
 import DISFact.Assembly.UVSkeleton

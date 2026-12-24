@@ -390,74 +390,74 @@ R.15c.1.h274 | DISFact.isBigO_treePole_B75_residue | DimRegTreePole.lean:152 | I
 R.15c.1.h114 | DISFact.GE.splitTerm | DimRegTreeSplit.lean:28 | Integrated piece of the `ε`-split
 R.15c.1.h115 | DISFact.termEvalDAt_eq_split | DimRegTreeSplit.lean:37 | [GE.E29] of a single-chain term is a finite `ε`-split
 R.15c.1.h116 | DISFact.tendsto_term_of_remainder_tree_chain | DimRegTreeSplit.lean:56 | Single-chain remainder terms of a tree graph
-P4.d1.d3 | DISFact.partonOfField | Factorize.lean:48 | Parton of a field label (quark and antiquark keep their flavor; every other s...
-P4.d1.d4 | DISFact.partonIn | Factorize.lean:56 | Parton entering `H` from `A`
-P4.d1.d5 | DISFact.collinearOrder | Factorize.lean:64 | Order of the collinear subgraph in powers of `a_s`
-P4.d1.d6 | DISFact.CoeffFn.scale | Factorize.lean:68 | Scaled kernel `c · Z` of a coefficient function
-P4.d1.d12 | DISFact.targetSelfEnergyVertices | Factorize.lean:76 | Target-leg self-energy vertices of a cut graph
-P4.d1.d7 | DISFact.pdfCtTerm | Factorize.lean:96 | MS-bar PDF counterterm of one term for the collinear vertex set `A` at the fa...
-P4.d1.d8 | DISFact.pdfCtMap | Factorize.lean:107 | PDF-counterterm map `K_R` of region `R`
-P4.d1.d9 | DISFact.regionTermExprRen | Factorize.lean:114 | Region term with the renormalizing approximator `T_R + K_R` (Collins (2011) §...
-P4.d1.1 | DISFact.regionPdfCt | Factorize.lean:124 | MS-bar PDF counterterm of a region term at the factorization scale `μf` (Coll...
-P4.d1 | DISFact.regionTermValue | Factorize.lean:145 | Dim-reg value of a subtraction term
-P4.d1.d2 | DISFact.regionRemainderValue | Factorize.lean:152 | Dim-reg value of the remainder `DR[Γ − ∑_R C_R Γ]`
-P4.d1.4 | DISFact.regionTermValue_eq_ren | Factorize.lean:158 | The region value is the dim-reg value of the region term built with the renor...
-P4.d1.d10 | DISFact.pdfCtExprs | Factorize.lean:166 | PDF-counterterm terms
-P4.d1.5 | DISFact.approx_mem_pdfCtExprs | Factorize.lean:171 | The approximator maps PDF-counterterm terms to PDF-counterterm terms
-P4.d1.6 | DISFact.pdfCtMap_mem_pdfCtExprs | Factorize.lean:191 | The PDF-counterterm map lands in the PDF-counterterm terms
-P4.d1.19 | DISFact.pdfCtMap_eq_zero_of_order | Factorize.lean:204 | No PDF counterterm at collinear order `0`
-P4.d1.9 | DISFact.pdfCtMap_eq_zero_of_target | Factorize.lean:215 | No PDF counterterm for the all-hard region
-P4.d1.10 | DISFact.plusPart_hardSub_comp | Factorize.lean:223 | Composing with the hard-part substitution [RG.11.d4] keeps the plus part [GE....
-P4.d1.11 | DISFact.termEvalD_kGluonsExcept_momProj | Factorize.lean:240 | One approximated piece of a PDF-counterterm term has the term's value ([GE.15h])
-P4.d1.12 | DISFact.termEvalD_addPair | Factorize.lean:263 | A collinear pair projection [RG.11.d7] does not change the dim-reg value of a...
-P4.d1.13 | DISFact.evalD_approxTerm_eq | Factorize.lean:272 | `T_R` keeps the value of a PDF-counterterm term ((iii) of [P4.d1.8], per term)
-P4.d1.d11 | DISFact.pdfCtExprsAbove | Factorize.lean:299 | PDF-counterterm terms above `A`
-P4.d1.14 | DISFact.approx_mem_pdfCtExprsAbove | Factorize.lean:305 | The approximator maps PDF-counterterm terms above `A` to such terms (as [P4.d...
-P4.d1.15 | DISFact.pdfCtMap_mem_pdfCtExprsAbove | Factorize.lean:330 | The PDF-counterterm map of `R` lands in the PDF-counterterm terms above any `...
-P4.d1.16 | DISFact.regionTermExpr_sub_ren_mem_above | Factorize.lean:344 | At a top region `H`, `C_R − C_R^ren` consists of PDF-counterterm terms above...
-P4.d1.17 | DISFact.evalD_approx_eq_of_above | Factorize.lean:366 | (iii) of [P4.d1.8] from [P4.d1.13]
-P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | Factorize.lean:381 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
-P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | Factorize.lean:403 | Reduction of [P4.d1.2] to the top region (region-terms agent, 2026-12-06)
-P4.d1.18 | DISFact.sum_regionPdfCt_eq_zero_of_top_target | Factorize.lean:435 | [P4.d1.2] at a target-only top region with one parton per side
-P4.d1.20 | DISFact.regionPdfCt_eq_zero_of_pdfCtMap | Factorize.lean:447 | No PDF counterterm in any region
-P4.d1.21 | DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy | Factorize.lean:461 | A target-leg self-energy carries most of the `g_s` power
-P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | Factorize.lean:502 | PDF counterterm cancellation
-P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | Factorize.lean:525 | One-loop subtraction identity
-R.15a.1 | DISFact.tendsto_sum_remainderValueDExt_of_dimReg | Factorize.lean:548 | (c2.0) Dim-reg continuity of the remainder of one forward graph (B21 (c2.0))
-R.15a.2 | DISFact.tendsto_sum_remainderValueDExt | Factorize.lean:574 | (c2.0) summed over graphs
-R.15a.3.p2d | DISFact.two_le_of_mem_disGraphs_hasCt | Factorize.lean:597 | A counterterm graph has `gPower ≥ 2` (B54)
-R.15a.3.p2k | DISFact.regionValueD | Factorize.lean:618 | Dim-reg value of the region terms of a DIS cut graph (B61, decision (i) for [...
-R.15a.3.keep.h7 | DISFact.regionValueD_eq_zero_of_not_keep | Factorize.lean:624 | A graph failing `Keep` has no region [RG.5], so its region-term value [R.15a....
-R.15a.3.p2l | DISFact.remainderUVValueD_ct_eq | Factorize.lean:634 | The UV value of a counterterm graph's remainder (B61, decision (i) for [R.15a...
-R.15a.3.p2h | DISFact.evalD_disExpr_ct_of_not_mem_labellings | Factorize.lean:667 | Classification of the counterterm graphs at `gPower = 2` (B54, step 1)
-R.15a.3.p2i.r1 | DISFact.regionValueD_ctHandbag_relabel | Factorize.lean:707 | Relabelling invariance of the counterterm handbags' region terms (second conj...
-R.15a.3.p2i | DISFact.evalD_disExpr_ctHandbag_relabel | Factorize.lean:760 | Relabelling invariance of the counterterm handbags' values (B54, step 2)
-R.15a.3.p2j | DISFact.ctHandbag_partner_sum_eq_zero | Factorize.lean:789 | The partner identity (B53 route (i), B54 steps 3–4)
-R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | Factorize.lean:888 | The antiquark-flow partner identity (B63, decision (A), project lead 2026-12-14)
-R.15a.3.p2n | DISFact.remainderUVValueD_eq_zero_of_lowOrder | Factorize.lean:982 | At `gPower = k ≤ 1` the UV value [R.15a.d1] of every DIS cut graph is `0`
-R.15a.3.p2.v17 | DISFact.remainderUVValueD_eq_zero_of_not_vertexClass | Factorize.lean:997 | (V5) The zero lemma at `k = 2`
-R.15a.3.p2 | DISFact.tendsto_sum_vertexClass_remainderUVValueD | Factorize.lean:1037 | [TODO-def] Each vertex `uvSub` cancels its `ctCurrent` graph in the limit (B9...
-R.15a.3.p3 | DISFact.tendsto_sum_struckClass_remainderUVValueD | Factorize.lean:1070 | [TODO-def] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in t...
-R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:1100 | B21 (c2.i)–(c2.iii)
-R.15a.3.E.h1 | DISFact.sum_notKeep_remainderUVValueD_lowOrder | Factorize.lean:1125 | The low-order case of [R.15a.3.E] (B67)
-R.15a.3.E.h2n | DISFact.tendsto_sum_notKeep_remainderUVValueD_two_catEars | Factorize.lean:1153 | The order-two non-`Keep` UV values tend to a multiple of the two-flavour cat'...
-R.15a.3.E.h2 | DISFact.tendsto_sum_notKeep_remainderUVValueD_two | Factorize.lean:1177 | The order-two case of [R.15a.3.E] ((A-pw), project lead 2026-12-21, B67; rest...
-R.15a.3.E | DISFact.tendsto_sum_notKeep_remainderUVValueD | Factorize.lean:1200 | The UV values of the graphs failing `Keep` tend to a power-suppressed limit (...
-R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:1243 | B21 condition 2
-R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:1311 | Split of the structure function at one loop
-P4.h8.h2 | DISFact.regionPdfCt_eq_zero_of_gPower_lt_two | Factorize.lean:1341 | A graph below order two carries no PDF counterterm in any region, since every...
-P4.h7.h93 | DISFact.sum_regionTermValue_of_mem_bornLabellings | Factorize.lean:1354 | A Born labelling has one subtraction term, its target projection
-P4.h7 | DISFact.sum_regionTermValue_born | Factorize.lean:1375 | The weighted Born convolution equals the order-zero region sum at positive Bj...
-P4.h7.h94 | DISFact.tendsto_sum_regionTermValue_born | Factorize.lean:1421 | The Born case of P4 follows from the exact matching near zero regulator
-P4.h8.h16 | DISFact.tendsto_sum_regionTermValue_one_of_ward | Factorize.lean:1440 | Once the order-one region sum has been identified with the Born pairing with...
-P4.h8.s1.z7 | DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly | Factorize.lean:1464 | Target-only insertions vanish
-P4.h8.s1.z | DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent | Factorize.lean:1478 | Order-one DIS graphs outside the cut-adjacent classes
-P4.h8.s1 | DISFact.sum_regionTermValue_one_eq_adjacent | Factorize.lean:1495 | DIS-side classification at order one
-P4.h8.s2 | DISFact.sum_born_pdfBare_one_eq_wilson | Factorize.lean:1538 | PDF-side classification at order one
-P4.h8.s3 | DISFact.sum_regionTermValue_adjacent_eq_wilson | Factorize.lean:1562 | Family matching at order one
-P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:1610 | Labelled order-one Ward matching
-P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:1641 | [TODO-def] Assembly into `C ⊗ f`
-P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:1672 | P5.1 for one instance, from [R.15], [P4] and [P3]
+R.15a.3.p2 | DISFact.tendsto_sum_vertexClass_remainderUVValueD | Factorize.lean:37 | [TODO-def] Each vertex `uvSub` cancels its `ctCurrent` graph in the limit (B9...
+R.15a.3.p3 | DISFact.tendsto_sum_struckClass_remainderUVValueD | Factorize.lean:70 | [TODO-def] The struck-line `uvSub` cancels the cut-line `ctQuark` graphs in t...
+R.15a.3 | DISFact.tendsto_sum_remainderUVValueD | Factorize.lean:100 | B21 (c2.i)–(c2.iii)
+R.15a.3.E.h1 | DISFact.sum_notKeep_remainderUVValueD_lowOrder | Factorize.lean:125 | The low-order case of [R.15a.3.E] (B67)
+R.15a.3.E.h2n | DISFact.tendsto_sum_notKeep_remainderUVValueD_two_catEars | Factorize.lean:153 | The order-two non-`Keep` UV values tend to a multiple of the two-flavour cat'...
+R.15a.3.E.h2 | DISFact.tendsto_sum_notKeep_remainderUVValueD_two | Factorize.lean:177 | The order-two case of [R.15a.3.E] ((A-pw), project lead 2026-12-21, B67; rest...
+R.15a.3.E | DISFact.tendsto_sum_notKeep_remainderUVValueD | Factorize.lean:200 | The UV values of the graphs failing `Keep` tend to a power-suppressed limit (...
+R.15a | DISFact.tendsto_sum_regionRemainderValue | Factorize.lean:243 | B21 condition 2
+R.15 | DISFact.F_eq_remainder_add_regionTerms | Factorize.lean:311 | Split of the structure function at one loop
+P4.h8.h2 | DISFact.regionPdfCt_eq_zero_of_gPower_lt_two | Factorize.lean:341 | A graph below order two carries no PDF counterterm in any region, since every...
+P4.h7.h93 | DISFact.sum_regionTermValue_of_mem_bornLabellings | Factorize.lean:354 | A Born labelling has one subtraction term, its target projection
+P4.h7 | DISFact.sum_regionTermValue_born | Factorize.lean:375 | The weighted Born convolution equals the order-zero region sum at positive Bj...
+P4.h7.h94 | DISFact.tendsto_sum_regionTermValue_born | Factorize.lean:421 | The Born case of P4 follows from the exact matching near zero regulator
+P4.h8.h16 | DISFact.tendsto_sum_regionTermValue_one_of_ward | Factorize.lean:440 | Once the order-one region sum has been identified with the Born pairing with...
+P4.h8.s1.z7 | DISFact.sum_regionTermValue_one_eq_zero_of_targetOnly | Factorize.lean:464 | Target-only insertions vanish
+P4.h8.s1.z | DISFact.sum_regionTermValue_one_eq_zero_of_not_adjacent | Factorize.lean:478 | Order-one DIS graphs outside the cut-adjacent classes
+P4.h8.s1 | DISFact.sum_regionTermValue_one_eq_adjacent | Factorize.lean:495 | DIS-side classification at order one
+P4.h8.s2 | DISFact.sum_born_pdfBare_one_eq_wilson | Factorize.lean:538 | PDF-side classification at order one
+P4.h8.s3 | DISFact.sum_regionTermValue_adjacent_eq_wilson | Factorize.lean:562 | Family matching at order one
+P4.h8 | DISFact.sum_regionTermValue_one_ward | Factorize.lean:610 | Labelled order-one Ward matching
+P4 | DISFact.tendsto_sum_regionTermValue | Factorize.lean:641 | [TODO-def] Assembly into `C ⊗ f`
+P5.1a | DISFact.oneLoop_bound_of_R15_P4_P3 | Factorize.lean:672 | P5.1 for one instance, from [R.15], [P4] and [P3]
+P4.d1.d3 | DISFact.partonOfField | FactorizeRemainder.lean:51 | Parton of a field label (quark and antiquark keep their flavor; every other s...
+P4.d1.d4 | DISFact.partonIn | FactorizeRemainder.lean:59 | Parton entering `H` from `A`
+P4.d1.d5 | DISFact.collinearOrder | FactorizeRemainder.lean:67 | Order of the collinear subgraph in powers of `a_s`
+P4.d1.d6 | DISFact.CoeffFn.scale | FactorizeRemainder.lean:71 | Scaled kernel `c · Z` of a coefficient function
+P4.d1.d12 | DISFact.targetSelfEnergyVertices | FactorizeRemainder.lean:79 | Target-leg self-energy vertices of a cut graph
+P4.d1.d7 | DISFact.pdfCtTerm | FactorizeRemainder.lean:99 | MS-bar PDF counterterm of one term for the collinear vertex set `A` at the fa...
+P4.d1.d8 | DISFact.pdfCtMap | FactorizeRemainder.lean:110 | PDF-counterterm map `K_R` of region `R`
+P4.d1.d9 | DISFact.regionTermExprRen | FactorizeRemainder.lean:117 | Region term with the renormalizing approximator `T_R + K_R` (Collins (2011) §...
+P4.d1.1 | DISFact.regionPdfCt | FactorizeRemainder.lean:127 | MS-bar PDF counterterm of a region term at the factorization scale `μf` (Coll...
+P4.d1 | DISFact.regionTermValue | FactorizeRemainder.lean:148 | Dim-reg value of a subtraction term
+P4.d1.d2 | DISFact.regionRemainderValue | FactorizeRemainder.lean:155 | Dim-reg value of the remainder `DR[Γ − ∑_R C_R Γ]`
+P4.d1.4 | DISFact.regionTermValue_eq_ren | FactorizeRemainder.lean:161 | The region value is the dim-reg value of the region term built with the renor...
+P4.d1.d10 | DISFact.pdfCtExprs | FactorizeRemainder.lean:169 | PDF-counterterm terms
+P4.d1.5 | DISFact.approx_mem_pdfCtExprs | FactorizeRemainder.lean:174 | The approximator maps PDF-counterterm terms to PDF-counterterm terms
+P4.d1.6 | DISFact.pdfCtMap_mem_pdfCtExprs | FactorizeRemainder.lean:194 | The PDF-counterterm map lands in the PDF-counterterm terms
+P4.d1.19 | DISFact.pdfCtMap_eq_zero_of_order | FactorizeRemainder.lean:207 | No PDF counterterm at collinear order `0`
+P4.d1.9 | DISFact.pdfCtMap_eq_zero_of_target | FactorizeRemainder.lean:218 | No PDF counterterm for the all-hard region
+P4.d1.10 | DISFact.plusPart_hardSub_comp | FactorizeRemainder.lean:226 | Composing with the hard-part substitution [RG.11.d4] keeps the plus part [GE....
+P4.d1.11 | DISFact.termEvalD_kGluonsExcept_momProj | FactorizeRemainder.lean:243 | One approximated piece of a PDF-counterterm term has the term's value ([GE.15h])
+P4.d1.12 | DISFact.termEvalD_addPair | FactorizeRemainder.lean:266 | A collinear pair projection [RG.11.d7] does not change the dim-reg value of a...
+P4.d1.13 | DISFact.evalD_approxTerm_eq | FactorizeRemainder.lean:275 | `T_R` keeps the value of a PDF-counterterm term ((iii) of [P4.d1.8], per term)
+P4.d1.d11 | DISFact.pdfCtExprsAbove | FactorizeRemainder.lean:302 | PDF-counterterm terms above `A`
+P4.d1.14 | DISFact.approx_mem_pdfCtExprsAbove | FactorizeRemainder.lean:308 | The approximator maps PDF-counterterm terms above `A` to such terms (as [P4.d...
+P4.d1.15 | DISFact.pdfCtMap_mem_pdfCtExprsAbove | FactorizeRemainder.lean:333 | The PDF-counterterm map of `R` lands in the PDF-counterterm terms above any `...
+P4.d1.16 | DISFact.regionTermExpr_sub_ren_mem_above | FactorizeRemainder.lean:347 | At a top region `H`, `C_R − C_R^ren` consists of PDF-counterterm terms above...
+P4.d1.17 | DISFact.evalD_approx_eq_of_above | FactorizeRemainder.lean:369 | (iii) of [P4.d1.8] from [P4.d1.13]
+P4.d1.7 | DISFact.regionTermExpr_sub_ren_mem | FactorizeRemainder.lean:384 | The PDF counterterm of a region term is the value of PDF-counterterm terms only
+P4.d1.8 | DISFact.sum_regionPdfCt_eq_zero_of_isTop | FactorizeRemainder.lean:406 | Reduction of [P4.d1.2] to the top region (region-terms agent, 2026-12-06)
+P4.d1.18 | DISFact.sum_regionPdfCt_eq_zero_of_top_target | FactorizeRemainder.lean:438 | [P4.d1.2] at a target-only top region with one parton per side
+P4.d1.20 | DISFact.regionPdfCt_eq_zero_of_pdfCtMap | FactorizeRemainder.lean:450 | No PDF counterterm in any region
+P4.d1.21 | DISFact.pdfCtMap_eq_zero_of_targetSelfEnergy | FactorizeRemainder.lean:464 | A target-leg self-energy carries most of the `g_s` power
+P4.d1.2 | DISFact.sum_regionPdfCt_eq_zero | FactorizeRemainder.lean:505 | PDF counterterm cancellation
+P4.d1.3 | DISFact.sum_regionTermValue_add_remainderValue | FactorizeRemainder.lean:528 | One-loop subtraction identity
+R.15a.1 | DISFact.tendsto_sum_remainderValueDExt_of_dimReg | FactorizeRemainder.lean:551 | (c2.0) Dim-reg continuity of the remainder of one forward graph (B21 (c2.0))
+R.15a.2 | DISFact.tendsto_sum_remainderValueDExt | FactorizeRemainder.lean:577 | (c2.0) summed over graphs
+R.15a.3.p2d | DISFact.two_le_of_mem_disGraphs_hasCt | FactorizeRemainder.lean:600 | A counterterm graph has `gPower ≥ 2` (B54)
+R.15a.3.p2k | DISFact.regionValueD | FactorizeRemainder.lean:621 | Dim-reg value of the region terms of a DIS cut graph (B61, decision (i) for [...
+R.15a.3.keep.h7 | DISFact.regionValueD_eq_zero_of_not_keep | FactorizeRemainder.lean:627 | A graph failing `Keep` has no region [RG.5], so its region-term value [R.15a....
+R.15a.3.p2l | DISFact.remainderUVValueD_ct_eq | FactorizeRemainder.lean:637 | The UV value of a counterterm graph's remainder (B61, decision (i) for [R.15a...
+R.15a.3.p2h | DISFact.evalD_disExpr_ct_of_not_mem_labellings | FactorizeRemainder.lean:670 | Classification of the counterterm graphs at `gPower = 2` (B54, step 1)
+R.15a.3.p2i.r1 | DISFact.regionValueD_ctHandbag_relabel | FactorizeRemainder.lean:710 | Relabelling invariance of the counterterm handbags' region terms (second conj...
+R.15a.3.p2i | DISFact.evalD_disExpr_ctHandbag_relabel | FactorizeRemainder.lean:763 | Relabelling invariance of the counterterm handbags' values (B54, step 2)
+R.15a.3.p2j | DISFact.ctHandbag_partner_sum_eq_zero | FactorizeRemainder.lean:792 | The partner identity (B53 route (i), B54 steps 3–4)
+R.15a.3.p2m | DISFact.ctHandbag_partner_sum_eq_zero_anti | FactorizeRemainder.lean:891 | The antiquark-flow partner identity (B63, decision (A), project lead 2026-12-14)
+R.15a.3.p2n | DISFact.remainderUVValueD_eq_zero_of_lowOrder | FactorizeRemainder.lean:985 | At `gPower = k ≤ 1` the UV value [R.15a.d1] of every DIS cut graph is `0`
+R.15a.3.p2.v17 | DISFact.remainderUVValueD_eq_zero_of_not_vertexClass | FactorizeRemainder.lean:1000 | (V5) The zero lemma at `k = 2`
 P4.h14.a1 | DISFact.norm_plusTest_le | HardKernelLimit.lean:19 | Hölder estimate behind the plus prescription in [R.8] `conv`
 P4.h14.a2 | DISFact.tendsto_conv_of_dominated | HardKernelLimit.lean:61 | Limit of a kernel against a Hölder function
 P4.h14.c1 | DISFact.isCoeffLimit_of_dominated | HardKernelLimit.lean:161 | `IsCoeffLimit` witness from a dominated kernel
@@ -4226,28 +4226,61 @@ R.15a.3.p2.v194 | DISFact.CtGraphs.vL_sum_assign | UVVertexTreeColor.lean:146 | 
 R.15a.3.p2.v195a | DISFact.CtGraphs.targetFactor_vLExt | UVVertexTreeColor.lean:181 | The target factor of an extension
 R.15a.3.p2.v195b | DISFact.CtGraphs.exists_handbag_point | UVVertexTreeColor.lean:207 | A handbag term and loop momenta with given target-leg momenta `m`, `−m`
 R.15a.3.p2.v195 | DISFact.CtGraphs.vL_sum_amp | UVVertexTreeColor.lean:241 | The label sum of `vertexLeft` , colour times target factor times the entries...
+R.15a.3.p2.v200a | DISFact.CtGraphs.vRExt | UVVertexTreeColorRest.lean:19 | Extension of a handbag assignment to `vertexRight`
+R.15a.3.p2.v200a | DISFact.CtGraphs.vRRes | UVVertexTreeColorRest.lean:36 | Restriction to the handbag
+R.15a.3.p2.v200a | DISFact.CtGraphs.vREquiv | UVVertexTreeColorRest.lean:47 | Assignments of `vertexRight` = handbag assignments × inner labels
+R.15a.3.p2.v200b | DISFact.CtGraphs.tgtSpinOnly_vRExt | UVVertexTreeColorRest.lean:59 | The target-spin filter on an extension
+R.15a.3.p2.v200c | DISFact.CtGraphs.vRRest | UVVertexTreeColorRest.lean:71 | Colour of the handbag without the corrected photon vertex
+R.15a.3.p2.v200c | DISFact.CtGraphs.colorFactorD_vRBag | UVVertexTreeColorRest.lean:76 | Colour factor of the handbag, the corrected photon vertex separate
+R.15a.3.p2.v200d | DISFact.CtGraphs.colorFactorD_vRExt | UVVertexTreeColorRest.lean:95 | Colour factor of an extension
+R.15a.3.p2.v200e | DISFact.CtGraphs.vR_sum_assign | UVVertexTreeColorRest.lean:139 | The label sum over the inner half-edges gives `C_F` times the handbag summand
+R.15a.3.p2.v200f | DISFact.CtGraphs.targetFactor_vRExt | UVVertexTreeColorRest.lean:173 | The target factor of an extension
+R.15a.3.p2.v200 | DISFact.CtGraphs.vR_sum_amp | UVVertexTreeColorRest.lean:198 | The label sum of `vertexRight`
+R.15a.3.p2.v201a | DISFact.CtGraphs.aLExt | UVVertexTreeColorRest.lean:225 | Extension of a handbag assignment to `antiVertexLeft`
+R.15a.3.p2.v201a | DISFact.CtGraphs.aLRes | UVVertexTreeColorRest.lean:242 | Restriction to the handbag
+R.15a.3.p2.v201a | DISFact.CtGraphs.aLEquiv | UVVertexTreeColorRest.lean:253 | Assignments of `antiVertexLeft` = handbag assignments × inner labels
+R.15a.3.p2.v201b | DISFact.CtGraphs.tgtSpinOnly_aLExt | UVVertexTreeColorRest.lean:265 | The target-spin filter on an extension
+R.15a.3.p2.v201c | DISFact.CtGraphs.aLRest | UVVertexTreeColorRest.lean:277 | Colour of the handbag without the corrected photon vertex
+R.15a.3.p2.v201c | DISFact.CtGraphs.colorFactorD_aLBag | UVVertexTreeColorRest.lean:282 | Colour factor of the handbag, the corrected photon vertex separate
+R.15a.3.p2.v201d | DISFact.CtGraphs.colorFactorD_aLExt | UVVertexTreeColorRest.lean:301 | Colour factor of an extension
+R.15a.3.p2.v201e | DISFact.CtGraphs.aL_sum_assign | UVVertexTreeColorRest.lean:344 | The label sum over the inner half-edges gives `C_F` times the handbag summand
+R.15a.3.p2.v201f | DISFact.CtGraphs.targetFactor_aLExt | UVVertexTreeColorRest.lean:378 | The target factor of an extension
+R.15a.3.p2.v201 | DISFact.CtGraphs.aL_sum_amp | UVVertexTreeColorRest.lean:403 | The label sum of `antiVertexLeft`
+R.15a.3.p2.v202a | DISFact.CtGraphs.aRExt | UVVertexTreeColorRest.lean:430 | Extension of a handbag assignment to `antiVertexRight`
+R.15a.3.p2.v202a | DISFact.CtGraphs.aRRes | UVVertexTreeColorRest.lean:447 | Restriction to the handbag
+R.15a.3.p2.v202a | DISFact.CtGraphs.aREquiv | UVVertexTreeColorRest.lean:458 | Assignments of `antiVertexRight` = handbag assignments × inner labels
+R.15a.3.p2.v202b | DISFact.CtGraphs.tgtSpinOnly_aRExt | UVVertexTreeColorRest.lean:470 | The target-spin filter on an extension
+R.15a.3.p2.v202c | DISFact.CtGraphs.aRRest | UVVertexTreeColorRest.lean:482 | Colour of the handbag without the corrected photon vertex
+R.15a.3.p2.v202c | DISFact.CtGraphs.colorFactorD_aRBag | UVVertexTreeColorRest.lean:487 | Colour factor of the handbag, the corrected photon vertex separate
+R.15a.3.p2.v202d | DISFact.CtGraphs.colorFactorD_aRExt | UVVertexTreeColorRest.lean:506 | Colour factor of an extension
+R.15a.3.p2.v202e | DISFact.CtGraphs.aR_sum_assign | UVVertexTreeColorRest.lean:549 | The label sum over the inner half-edges gives `C_F` times the handbag summand
+R.15a.3.p2.v202f | DISFact.CtGraphs.targetFactor_aRExt | UVVertexTreeColorRest.lean:583 | The target factor of an extension
+R.15a.3.p2.v202 | DISFact.CtGraphs.aR_sum_amp | UVVertexTreeColorRest.lean:608 | The label sum of `antiVertexRight`
+R.15a.3.p2.v196a | DISFact.CtGraphs.crossBorn_eq_handbagMat | UVVertexTreeForm.lean:18 | The tree matrix at `d = 4` is the Born matrix of the handbag
+R.15a.3.p2.v196b | DISFact.CtGraphs.cutFactor_eq_ite | UVVertexTreeForm.lean:26 | The cut factor in the form of [R.15a.3.p2.v122b]
+R.15a.3.p2.v196c | DISFact.CtGraphs.bornAmpSum | UVVertexTreeForm.lean:33 | The handbag sum of the flow `a` at the cut momentum `p`, without the charge
+R.15a.3.p2.v196c | DISFact.CtGraphs.flowDensity | UVVertexTreeForm.lean:40 | The tree density of the flow `a`
+R.15a.3.p2.v196d | DISFact.CtGraphs.sum_handbagAmp_gammaPlus | UVVertexTreeForm.lean:46 | The handbag sum with `γ⁺/2` is the tree density, both flows
+R.15a.3.p2.v196e | DISFact.CtGraphs.traceFun_eq_tgtSum | UVVertexTreeForm.lean:63 | The projected functional [R.15a.3.p2.v98b2] is a product
+R.15a.3.p2.v196f | DISFact.CtGraphs.tree_const | UVVertexTreeForm.lean:70 | The constants
+R.15a.3.p2.v196g | DISFact.CtGraphs.vtxTreePref | UVVertexTreeForm.lean:80 | The prefactor of a two-loop vertex graph
+R.15a.3.p2.v196h | DISFact.CtGraphs.bornSub1_eq_forms | UVVertexTreeForm.lean:84 | The Born value and its `T₀` value at `ε = 0` in terms of [R.15a.3.p2.v196c]
+R.15a.3.p2.v197 | DISFact.CtGraphs.treeValue_of_forms | UVVertexTreeForm.lean:134 | The tree value from the closed forms , for a flow `a` and a one-point family...
 R.15a.3.p2.v190a | DISFact.CtGraphs.integral_unique_affine | UVVertexTreeInt.lean:16 | An integral over a one-point family of loops, after a sign and a shift
 R.15a.3.p2.v190b | DISFact.CtGraphs.integral_cutFactor_flip | UVVertexTreeInt.lean:22 | The cut factor is invariant
 R.15a.3.p2.v190c | DISFact.CtGraphs.integral_jac_flip | UVVertexTreeInt.lean:47 | The Jacobian of `m = p_T²/(2p⁺) − c`
 R.15a.3.p2.v190 | DISFact.CtGraphs.integral_exact_cut | UVVertexTreeInt.lean:67 | The exact cut line
 R.15a.3.p2.v191 | DISFact.CtGraphs.integral_target_cut | UVVertexTreeInt.lean:76 | The hard cut line of `T_{0}`
-R.15a.3.p2.v196a | DISFact.CtGraphs.crossBorn_eq_handbagMat | UVVertexTreeValue.lean:21 | The tree matrix at `d = 4` is the Born matrix of the handbag
-R.15a.3.p2.v196b | DISFact.CtGraphs.cutFactor_eq_ite | UVVertexTreeValue.lean:29 | The cut factor in the form of [R.15a.3.p2.v122b]
-R.15a.3.p2.v196c | DISFact.CtGraphs.sum_handbagAmp_gammaPlus | UVVertexTreeValue.lean:36 | The handbag sum with `γ⁺/2` is the tree density
-R.15a.3.p2.v196d | DISFact.CtGraphs.tree_const_exact | UVVertexTreeValue.lean:46 | The constants of `B`
-R.15a.3.p2.v196e | DISFact.CtGraphs.traceFun_eq_tgtSum | UVVertexTreeValue.lean:56 | The projected functional [R.15a.3.p2.v98b2] is a product
-R.15a.3.p2.v197a | DISFact.CtGraphs.vertexLeftC_eq | UVVertexTreeValue.lean:65 | `c = 16 π³ e²`
-R.15a.3.p2.v197b | DISFact.CtGraphs.vertexLeftPref_eq | UVVertexTreeValue.lean:77 | `vertexLeft` has no closed fermion loop
-R.15a.3.p2.v197c | DISFact.CtGraphs.vertexLeft_target_coeffs | UVVertexTreeValue.lean:86 | The target legs `0`, `1` of `vertexLeft` carry `p₇ − q` and its negative
-R.15a.3.p2.v197d | DISFact.CtGraphs.vertexLeft_target_moms | UVVertexTreeValue.lean:102 | The target-leg momenta at the frame point `ℓ_o⁺ = P`
-R.15a.3.p2.v198a | DISFact.CtGraphs.vertexLeftTree_eq | UVVertexTreeValue.lean:120 | `B` at an outer point
-R.15a.3.p2.v198b | DISFact.CtGraphs.vertexLeftTreeHard_density | UVVertexTreeValue.lean:162 | `T_{0} B` at an outer point
-R.15a.3.p2.v199a | DISFact.CtGraphs.withHard_other | UVVertexTreeValue.lean:194 | The outer loops of `vertexLeft` without `u`
-R.15a.3.p2.v199b | DISFact.CtGraphs.vertexLeft_integral_tree | UVVertexTreeValue.lean:199 | `c ∫B` is `π⁻¹ C_F 3!6!/(5!12!)` times the Born value
-R.15a.3.p2.v199c | DISFact.CtGraphs.vertexLeft_integral_treeHard | UVVertexTreeValue.lean:228 | `c ∫T₀B` is `π⁻¹ C_F 3!6!/(5!12!)` times the projected Born value
-R.15a.3.p2.v199d | DISFact.CtGraphs.vertexLeftT0_facts | UVVertexTreeValue.lean:274 | The structural facts of `T_{0} b` for the bare term `b`
-R.15a.3.p2.v199 | DISFact.CtGraphs.vertexLeftTreeValue | UVVertexTreeValue.lean:282 | The tree value on `vertexLeft`
-R.15a.3.p2.v199e | DISFact.CtGraphs.vertexInput_vertexLeft' | UVVertexTreeValue.lean:298 | The input on `vertexLeft` [R.15a.3.p2.v185], without a tree value hypothesis
+R.15a.3.p2.v198a | DISFact.CtGraphs.vertexLeftC_eq | UVVertexTreeValue.lean:18 | `c = 16 π³ e²`
+R.15a.3.p2.v198b | DISFact.CtGraphs.vertexLeftPref_eq | UVVertexTreeValue.lean:29 | `vertexLeft` has no closed fermion loop
+R.15a.3.p2.v198c | DISFact.CtGraphs.vertexLeft_target_coeffs | UVVertexTreeValue.lean:38 | The target legs `0`, `1` of `vertexLeft` carry `p₇ − q` and its negative
+R.15a.3.p2.v198d | DISFact.CtGraphs.vertexLeft_target_moms | UVVertexTreeValue.lean:54 | The target-leg momenta at the frame point `ℓ_o⁺ = P`
+R.15a.3.p2.v198e | DISFact.CtGraphs.vertexLeftTree_eq | UVVertexTreeValue.lean:72 | `B` at an outer point
+R.15a.3.p2.v198f | DISFact.CtGraphs.vertexLeftTreeHard_density | UVVertexTreeValue.lean:109 | `T_{0} B` at an outer point
+R.15a.3.p2.v199a | DISFact.CtGraphs.withHard_other | UVVertexTreeValue.lean:140 | The outer loops of `vertexLeft` without `u`
+R.15a.3.p2.v199b | DISFact.CtGraphs.vertexLeftT0_facts | UVVertexTreeValue.lean:145 | The structural facts of `T_{0} b` for the bare term `b`
+R.15a.3.p2.v199 | DISFact.CtGraphs.vertexLeftTreeValue | UVVertexTreeValue.lean:153 | The tree value on `vertexLeft`
+R.15a.3.p2.v199c | DISFact.CtGraphs.vertexInput_vertexLeft' | UVVertexTreeValue.lean:174 | The input on `vertexLeft` [R.15a.3.p2.v185], without a tree value hypothesis
 R.15a.3.p2.v1 | DISFact.struckClass_relabel | VertexClass.lean:16 | `StruckClass` is invariant under relabelling [GE.E33ab]
 R.15a.3.p2.v2 | DISFact.struckClass_of_mem_labellings | VertexClass.lean:29 | `StruckClass` holds on a labelling class iff it holds on the representative
 R.15a.3.p2.v3 | DISFact.vertex_not_struckClass | VertexClass.lean:37 | The four vertex skeletons are not in the struck-line class
