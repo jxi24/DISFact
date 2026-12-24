@@ -434,6 +434,12 @@ import DISFact.Assembly.UVVertexTreeForm
 import DISFact.Assembly.UVVertexTreeInt
 import DISFact.Assembly.UVVertexTreeValue
 import DISFact.Assembly.UVSkeleton
+import DISFact.Assembly.UVStruckInput
+import DISFact.Assembly.UVStruckKernel
+import DISFact.Assembly.UVStruckLeft
+import DISFact.Assembly.UVStruckLeftExact
+import DISFact.Assembly.UVStruckLeftHard
+import DISFact.Assembly.UVStruckPre
 import DISFact.Assembly.VertexClass
 import DISFact.Assembly.VertexClassRegroup
 import DISFact.Assembly.WilsonPole
