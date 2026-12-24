@@ -219,7 +219,8 @@ theorem uvBarPoint_exact {t : Term Γ} {c : Fin Γ.g.nH} {o u : Fin Γ.g.loops} 
       LF.cutFactor (t.route.loopCoeff c o * (ℓ o).1 + t.route.qCoeff c * t.kin.q.minus) := by
     haveI : Subsingleton (Fin (cutReps (Γ := Γ)).length) := by rw [h.length]; infer_instance
     rw [cutJacMinus, h.det, mul_one, Fintype.prod_subsingleton _ i]
-    simp only [hH, h.get, h.line, freePartMinus, Function.update_of_ne h.ne, reduceCtorEq, if_false]
+    simp only [cutTerm_of_none t hH, hH, h.get, h.line, freePartMinus, Function.update_of_ne h.ne,
+      reduceCtorEq, if_false]
   have hS : ∀ m, cutSolvePlus t (Pi.single u 1) lsq (Function.update ℓ u ((ℓ u).1, v)) m i =
       t.route.loopCoeff c o * (LF.onShellMinus (t.route.loopCoeff c o * (ℓ o).1 +
         t.route.qCoeff c * t.kin.q.minus) ((t.route.loopCoeff c o : ℝ) • (ℓ o).2) -
@@ -227,8 +228,8 @@ theorem uvBarPoint_exact {t : Term Γ} {c : Fin Γ.g.nH} {o u : Fin Γ.g.loops} 
     intro m
     simp only [cutSolvePlus]
     rw [h.solvePlus]
-    simp only [hH, cutTargetPlus, h.get, h.line, hlt, freePartMinus, Function.update_of_ne h.ne,
-      hco, dite_true, Kin.q_perp, smul_zero, add_zero, reduceCtorEq, if_false]
+    simp only [cutTerm_of_none t hH, hH, cutTargetPlus, h.get, h.line, hlt, freePartMinus,
+      Function.update_of_ne h.ne, hco, dite_true, Kin.q_perp, smul_zero, add_zero, reduceCtorEq, if_false]
     simp
   rw [uvBarPoint]
   simp only [hardMapMinus_of_none t hp, hJ, h.assemble _ _ _ _ _ i, hS, Complex.ofReal_one, one_mul]

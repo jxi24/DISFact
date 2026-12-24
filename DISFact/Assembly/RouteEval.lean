@@ -171,13 +171,22 @@ theorem bind_coreHardCut_term : (L.term t).hardPlus.bind (coreHardCut (L.term t)
   | none => rfl
   | some k => exact L.coreHardCut_term ht g k
 
+/-- **[R.15a.3.p2.v77l1]** The term read by a cut line [R.15a.3.p2.v56c1] transports. -/
+theorem coreCutTerm_term (i : Fin n) :
+    coreCutTerm (L.term t) g i = L.term (coreCutTerm t g i) := by
+  unfold coreCutTerm
+  rw [L.bind_coreHardCut_term ht g]
+  cases t.hardPlus.bind (coreHardCut t g) with
+  | none => rfl
+  | some i' => first | rfl | (dsimp only; split_ifs <;> rfl)
+
 /-- **[R.15a.3.p2.v77l]** The cut Jacobian [R.15a.3.p2.v56d] transports. -/
 theorem coreJac_term (S : List (Fin Γ.g.loops)) (ℓ : LoopMomenta Γ) :
     coreJac (L.term t) g (S.map L.e) ℓ = coreJac t g S (L.mom3 ℓ) := by
-  have h2 : ∀ h, lineMomentum (L.term t).route (L.term t).kin.q h
+  have h2 : ∀ q h, lineMomentum (L.term t).route q h
         (fun j => (⟨0, (ℓ j).1, (ℓ j).2⟩ : LC)) =
-      lineMomentum t.route t.kin.q h
-        (fun j => (⟨0, (L.mom3 ℓ j).1, (L.mom3 ℓ j).2⟩ : LC)) := fun h => by
+      lineMomentum t.route q h
+        (fun j => (⟨0, (L.mom3 ℓ j).1, (L.mom3 ℓ j).2⟩ : LC)) := fun q h => by
     have h3 : L.mom (fun j => (⟨0, (ℓ j).1, (ℓ j).2⟩ : LC)) =
         fun j => (⟨0, (L.mom3 ℓ j).1, (L.mom3 ℓ j).2⟩ : LC) := by
       funext j
@@ -185,8 +194,9 @@ theorem coreJac_term (S : List (Fin Γ.g.loops)) (ℓ : LoopMomenta Γ) :
     subst ht
     rw [← h3]
     exact L.lineMomentum_eq _ _ _
+  have hk : ∀ t' : Term Γ, (L.term t').kin = t'.kin := fun _ => rfl
   unfold coreJac
-  simp only [L.bind_coreHardCut_term ht g, h2, L.abs_det_coreMat_term ht g S]
+  simp only [L.bind_coreHardCut_term ht g, L.coreCutTerm_term ht g, hk, h2, L.abs_det_coreMat_term ht g S]
 
 omit ht in
 /-- **[R.15a.3.p2.v77m]** Membership in the mapped solve loops. -/
@@ -230,10 +240,14 @@ theorem coreAssemble_term (S : List (Fin Γ.g.loops)) (dir : Fin Γ.g.loops → 
       simp only [mom, lcZsmul, mom3, h, h', dite_true, mul_zero]
     · have h' : ¬ (S.map L.e).contains (L.e j) = true := by rwa [L.contains_map S j]
       simp only [mom, lcZsmul, mom3, freeOf, h, h', Bool.false_eq_true, dite_false]
-  have hlin : ∀ (h : Fin Γ.g.nH) (ℓ' : FullLoop Γ),
-      lineMomentum (L.term t).route (L.term t).kin.q h ℓ' =
-        lineMomentum t.route t.kin.q h (L.mom ℓ') := fun h ℓ' => by
+  have hlin : ∀ (q : LC) (h : Fin Γ.g.nH) (ℓ' : FullLoop Γ),
+      lineMomentum (L.term t).route q h ℓ' = lineMomentum t.route q h (L.mom ℓ') := fun q h ℓ' => by
     subst ht; exact L.lineMomentum_eq _ _ _
+  have hk : ∀ t' : Term Γ, (L.term t').kin = t'.kin := fun _ => rfl
+  have hct : ∀ (i : Fin n) (ℓ' : FullLoop Γ) (h : Fin Γ.g.nH),
+      cutTargetPlus (L.term (coreCutTerm t g i)) dir lsq ℓ' h =
+        cutTargetPlus (coreCutTerm t g i) (L.dirOf dir) lsq (L.mom ℓ') h := fun i ℓ' h =>
+    L.cutTargetPlus_term (t := coreCutTerm t g i) ht dir lsq ℓ' h
   funext j
   have hj := L.sq_real j
   by_cases h : S.contains j = true
@@ -243,7 +257,7 @@ theorem coreAssemble_term (S : List (Fin Γ.g.loops)) (dir : Fin Γ.g.loops → 
     by_cases hi : S.idxOf j < n
     · simp only [hi, dite_true]
       rw [L.coreMat_inv_term ht g S, L.colSign_idxOf ht h hi, ← mul_assoc, hj, one_mul]
-      simp only [L.bind_coreHardCut_term ht g, L.cutTargetPlus_term ht, hlin, hL0]
+      simp only [L.bind_coreHardCut_term ht g, L.coreCutTerm_term ht g, hct, hk, hlin, hL0]
     · simp only [hi, dite_false, mul_zero]
   · have h' : ¬ (S.map L.e).contains (L.e j) = true := by rwa [L.contains_map S j]
     simp only [mom, coreAssemble, lcZsmul, h, h', Bool.false_eq_true, dite_false]

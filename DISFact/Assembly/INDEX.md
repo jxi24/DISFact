@@ -1766,39 +1766,42 @@ R.15a.3.p2.v55 | DISFact.remainderUVValueDAt_unrelabel_of_term | RelabelTerm.lea
 R.15a.3.p2.v57 | DISFact.remainderUVValueD_labellings_of_transport | RelabelTerm.lean:535 | (V6, class form) The input `hvtx` of [R.15a.3.p2.v29] for `V = remainderUVVal...
 R.15a.3.p2.v56a | DISFact.GE.coreMat | RelabelTermEval.lean:27 | [GE.E14h] for given cut lines `g` and solve loops `S`
 R.15a.3.p2.v56c | DISFact.GE.coreHardCut | RelabelTermEval.lean:32 | [GE.E14n] for given cut lines `g`
-R.15a.3.p2.v56b | DISFact.GE.coreAssemble | RelabelTermEval.lean:43 | [GE.E15m4] for given cut lines `g` and solve loops `S` (old, before B99 (A)
-R.15a.3.p2.v56d | DISFact.GE.coreJac | RelabelTermEval.lean:58 | [GE.E15m5] for given cut lines `g` and solve loops `S` (old, before B99 (A)
-R.15a.3.p2.v56e | DISFact.GE.coreHardMap | RelabelTermEval.lean:66 | [GE.E15m6] for given cut lines `g` and solve loops `S` (old, before B99 (A)
-R.15a.3.p2.v56f | DISFact.GE.coreValue | RelabelTermEval.lean:91 | Cut Jacobian times virtual-loop value of a function `F` of the solved momenta...
-R.15a.3.p2.v56g | DISFact.GE.virtB | RelabelTermEval.lean:99 | The damped loops [GE.E29g] as a function on all loops
-R.15a.3.p2.v56g0 | DISFact.GE.cutMat_eq_core | RelabelTermEval.lean:102 | [GE.E14h] is [R.15a.3.p2.v56a] at the cut data of the term
-R.15a.3.p2.v56g2 | DISFact.GE.hardCut_eq_core | RelabelTermEval.lean:109 | [GE.E14n] is [R.15a.3.p2.v56c] at the cut data of the term
-R.15a.3.p2.v56g1 | DISFact.GE.assembleMinusD_eq_core | RelabelTermEval.lean:117 | [GE.E15m4] is [R.15a.3.p2.v56b] at the cut data of the term
-R.15a.3.p2.v56g3 | DISFact.GE.cutJacMinus_eq_core | RelabelTermEval.lean:126 | [GE.E15m5] is [R.15a.3.p2.v56d] at the cut data of the term
-R.15a.3.p2.v56g4 | DISFact.GE.hardMapMinus_eq_core | RelabelTermEval.lean:136 | [GE.E15m6] is [R.15a.3.p2.v56e] at the cut data of the term
-R.15a.3.p2.v56h | DISFact.GE.uvBarPoint_eq_core | RelabelTermEval.lean:151 | [GE.E30b] through [R.15a.3.p2.v56f]
-R.15a.3.p2.v56i | DISFact.GE.coreValue_of_singleton | RelabelTermEval.lean:164 | With one cut line `c`, [R.15a.3.p2.v56f] is its value at the constant family `c`
-R.15a.3.p2.v56j | DISFact.GE.solveLoops_of_singleton | RelabelTermEval.lean:177 | The solve loops [GE.E14g] with one cut line
-R.15a.3.p2.v56k | DISFact.GE.coordLoop_unrelabel | RelabelTermEval.lean:188 | The coordinate loop [GE.E14g'] of a line transports
-R.15a.3.p2.v56l1 | DISFact.GE.solveStep_unrelabel | RelabelTermEval.lean:203 | One solve step [GE.E14g''] transports
-R.15a.3.p2.v56l | DISFact.GE.solveLoops_unrelabel | RelabelTermEval.lean:228 | The solve loops [GE.E14g] transport when there is one cut line
-R.15a.3.p2.v56m | DISFact.GE.virtB_unrelabel | RelabelTermEval.lean:235 | The damped loops [R.15a.3.p2.v56g] transport
-R.15a.3.p2.v56n1 | DISFact.GE.coreMat_unrelabel | RelabelTermEval.lean:256 | The cut matrix [R.15a.3.p2.v56a] transports
-R.15a.3.p2.v56n3 | DISFact.GE.coreHardCut_unrelabel | RelabelTermEval.lean:261 | The hard cut line [R.15a.3.p2.v56c] transports
-R.15a.3.p2.v56n2 | DISFact.GE.coreAssemble_unrelabel | RelabelTermEval.lean:268 | The solved momenta [R.15a.3.p2.v56b] transport
-R.15a.3.p2.v56n4 | DISFact.GE.coreJac_unrelabel | RelabelTermEval.lean:278 | The cut Jacobian [R.15a.3.p2.v56d] transports
-R.15a.3.p2.v56n5 | DISFact.GE.coreHardMap_unrelabel | RelabelTermEval.lean:287 | The hard map [R.15a.3.p2.v56e] transports
-R.15a.3.p2.v56n | DISFact.GE.coreValue_unrelabel | RelabelTermEval.lean:305 | [R.15a.3.p2.v56f] at mapped cut lines is that of the pulled-back term
-R.15a.3.p2.v56o | DISFact.GE.uvBarPoint_unrelabel | RelabelTermEval.lean:318 | The pointwise UV input [GE.E30b] transports for a graph with one cut line, if...
-R.15a.3.p2.v56p | DISFact.GE.uvBarInput_unrelabel | RelabelTermEval.lean:335 | The input [GE.E30a] of the compensator transports (one cut line)
-R.15a.3.p2.v56q | DISFact.GE.pinPlus_unrelabel_term | RelabelTermEval.lean:350 | The pinned plus components [GE.E31] transport
-R.15a.3.p2.v56r | DISFact.uvSubValueD_unrelabel | RelabelTermEval.lean:357 | One UV subtraction value [R.15a.d1a] transports along a relabelling for a gra...
-R.15a.3.p2.v56s | DISFact.GE.ctCoeff_unrelabel | RelabelTermEval.lean:379 | The counterterm coefficient [GE.E14r] transports
-R.15a.3.p2.v56t0 | DISFact.GE.onShellInsertion_congr_route | RelabelTermEval.lean:387 | Terms with the same routing have the same on-shell insertion test
-R.15a.3.p2.v56t | DISFact.GE.onShellInsertion_unrelabel_term | RelabelTermEval.lean:393 | The on-shell insertion test [GE.E27b] reads only the routing
-R.15a.3.p2.v56u | DISFact.termUVValueD_of_generic | RelabelTermEval.lean:402 | [R.15a.d1b] outside its two special branches
-R.15a.3.p2.v56 | DISFact.termUVValueD_unrelabel_of_pre | RelabelTermEval.lean:416 | The UV value of one term [R.15a.d1b] transports along a relabelling, for a DI...
-R.15a.3.p2.v58 | DISFact.remainderUVValueDAt_unrelabel_of_pre | RelabelTermEval.lean:452 | Structural transport for graphs with one cut line, from the pre-integrand
+R.15a.3.p2.v56c1 | DISFact.GE.coreCutTerm | RelabelTermEval.lean:43 | [GE.E14u] for given cut lines `g`
+R.15a.3.p2.v56b | DISFact.GE.coreAssemble | RelabelTermEval.lean:50 | [GE.E15m4] for given cut lines `g` and solve loops `S` (old, before B99 (A)
+R.15a.3.p2.v56d | DISFact.GE.coreJac | RelabelTermEval.lean:65 | [GE.E15m5] for given cut lines `g` and solve loops `S` (old, before B99 (A)
+R.15a.3.p2.v56e | DISFact.GE.coreHardMap | RelabelTermEval.lean:73 | [GE.E15m6] for given cut lines `g` and solve loops `S` (old, before B99 (A)
+R.15a.3.p2.v56f | DISFact.GE.coreValue | RelabelTermEval.lean:98 | Cut Jacobian times virtual-loop value of a function `F` of the solved momenta...
+R.15a.3.p2.v56g | DISFact.GE.virtB | RelabelTermEval.lean:106 | The damped loops [GE.E29g] as a function on all loops
+R.15a.3.p2.v56g0 | DISFact.GE.cutMat_eq_core | RelabelTermEval.lean:109 | [GE.E14h] is [R.15a.3.p2.v56a] at the cut data of the term
+R.15a.3.p2.v56g2 | DISFact.GE.hardCut_eq_core | RelabelTermEval.lean:116 | [GE.E14n] is [R.15a.3.p2.v56c] at the cut data of the term
+R.15a.3.p2.v56g5 | DISFact.GE.hardCutOf_eq_core | RelabelTermEval.lean:124 | [GE.E14q] is the hard cut line of [R.15a.3.p2.v56c]
+R.15a.3.p2.v56g6 | DISFact.GE.cutTerm_eq_core | RelabelTermEval.lean:129 | [GE.E14u] is [R.15a.3.p2.v56c1] at the cut data of the term
+R.15a.3.p2.v56g1 | DISFact.GE.assembleMinusD_eq_core | RelabelTermEval.lean:136 | [GE.E15m4] is [R.15a.3.p2.v56b] at the cut data of the term
+R.15a.3.p2.v56g3 | DISFact.GE.cutJacMinus_eq_core | RelabelTermEval.lean:144 | [GE.E15m5] is [R.15a.3.p2.v56d] at the cut data of the term
+R.15a.3.p2.v56g4 | DISFact.GE.hardMapMinus_eq_core | RelabelTermEval.lean:153 | [GE.E15m6] is [R.15a.3.p2.v56e] at the cut data of the term
+R.15a.3.p2.v56h | DISFact.GE.uvBarPoint_eq_core | RelabelTermEval.lean:168 | [GE.E30b] through [R.15a.3.p2.v56f]
+R.15a.3.p2.v56i | DISFact.GE.coreValue_of_singleton | RelabelTermEval.lean:181 | With one cut line `c`, [R.15a.3.p2.v56f] is its value at the constant family `c`
+R.15a.3.p2.v56j | DISFact.GE.solveLoops_of_singleton | RelabelTermEval.lean:194 | The solve loops [GE.E14g] with one cut line
+R.15a.3.p2.v56k | DISFact.GE.coordLoop_unrelabel | RelabelTermEval.lean:205 | The coordinate loop [GE.E14g'] of a line transports
+R.15a.3.p2.v56l1 | DISFact.GE.solveStep_unrelabel | RelabelTermEval.lean:220 | One solve step [GE.E14g''] transports
+R.15a.3.p2.v56l | DISFact.GE.solveLoops_unrelabel | RelabelTermEval.lean:245 | The solve loops [GE.E14g] transport when there is one cut line
+R.15a.3.p2.v56m | DISFact.GE.virtB_unrelabel | RelabelTermEval.lean:252 | The damped loops [R.15a.3.p2.v56g] transport
+R.15a.3.p2.v56n1 | DISFact.GE.coreMat_unrelabel | RelabelTermEval.lean:273 | The cut matrix [R.15a.3.p2.v56a] transports
+R.15a.3.p2.v56n3 | DISFact.GE.coreHardCut_unrelabel | RelabelTermEval.lean:278 | The hard cut line [R.15a.3.p2.v56c] transports
+R.15a.3.p2.v56n2 | DISFact.GE.coreAssemble_unrelabel | RelabelTermEval.lean:285 | The solved momenta [R.15a.3.p2.v56b] transport
+R.15a.3.p2.v56n4 | DISFact.GE.coreJac_unrelabel | RelabelTermEval.lean:295 | The cut Jacobian [R.15a.3.p2.v56d] transports
+R.15a.3.p2.v56n5 | DISFact.GE.coreHardMap_unrelabel | RelabelTermEval.lean:304 | The hard map [R.15a.3.p2.v56e] transports
+R.15a.3.p2.v56n | DISFact.GE.coreValue_unrelabel | RelabelTermEval.lean:322 | [R.15a.3.p2.v56f] at mapped cut lines is that of the pulled-back term
+R.15a.3.p2.v56o | DISFact.GE.uvBarPoint_unrelabel | RelabelTermEval.lean:335 | The pointwise UV input [GE.E30b] transports for a graph with one cut line, if...
+R.15a.3.p2.v56p | DISFact.GE.uvBarInput_unrelabel | RelabelTermEval.lean:352 | The input [GE.E30a] of the compensator transports (one cut line)
+R.15a.3.p2.v56q | DISFact.GE.pinPlus_unrelabel_term | RelabelTermEval.lean:367 | The pinned plus components [GE.E31] transport
+R.15a.3.p2.v56r | DISFact.uvSubValueD_unrelabel | RelabelTermEval.lean:374 | One UV subtraction value [R.15a.d1a] transports along a relabelling for a gra...
+R.15a.3.p2.v56s | DISFact.GE.ctCoeff_unrelabel | RelabelTermEval.lean:396 | The counterterm coefficient [GE.E14r] transports
+R.15a.3.p2.v56t0 | DISFact.GE.onShellInsertion_congr_route | RelabelTermEval.lean:404 | Terms with the same routing have the same on-shell insertion test
+R.15a.3.p2.v56t | DISFact.GE.onShellInsertion_unrelabel_term | RelabelTermEval.lean:410 | The on-shell insertion test [GE.E27b] reads only the routing
+R.15a.3.p2.v56u | DISFact.termUVValueD_of_generic | RelabelTermEval.lean:419 | [R.15a.d1b] outside its two special branches
+R.15a.3.p2.v56 | DISFact.termUVValueD_unrelabel_of_pre | RelabelTermEval.lean:433 | The UV value of one term [R.15a.d1b] transports along a relabelling, for a DI...
+R.15a.3.p2.v58 | DISFact.remainderUVValueDAt_unrelabel_of_pre | RelabelTermEval.lean:469 | Structural transport for graphs with one cut line, from the pre-integrand
 R.15a.3.p2.v60a | DISFact.slots_of_nodup | RelabelVertexFacts.lean:16 | The slots of a graph whose vertices carry each species at most once
 R.15a.3.p2.v60b | DISFact.vertexLeftQ_oneGluonLine | RelabelVertexFacts.lean:25 | The gluon line of `vertexLeftQ a f`
 R.15a.3.p2.v60b | DISFact.vertexRightQ_oneGluonLine | RelabelVertexFacts.lean:40 | The gluon line of `vertexRightQ a f`
@@ -1873,15 +1876,16 @@ R.15a.3.p2.v77i | DISFact.GE.LoopFlip.colSign_sq | RouteEval.lean:138 | The colu
 R.15a.3.p2.v77j | DISFact.GE.LoopFlip.coreMat_inv_term | RouteEval.lean:146 | The inverse cut matrix changes by the signs of its rows
 R.15a.3.p2.v77k | DISFact.GE.LoopFlip.abs_det_coreMat_term | RouteEval.lean:158 | The determinant of the cut matrix changes by a sign
 R.15a.3.p2.v77l0 | DISFact.GE.LoopFlip.bind_coreHardCut_term | RouteEval.lean:167 | The hard cut line of the term transports
-R.15a.3.p2.v77l | DISFact.GE.LoopFlip.coreJac_term | RouteEval.lean:175 | The cut Jacobian [R.15a.3.p2.v56d] transports
-R.15a.3.p2.v77m | DISFact.GE.LoopFlip.contains_map | RouteEval.lean:193 | Membership in the mapped solve loops
-R.15a.3.p2.v77n | DISFact.GE.LoopFlip.idxOf_map | RouteEval.lean:199 | Positions in the mapped solve loops
-R.15a.3.p2.v77o | DISFact.GE.LoopFlip.colSign_idxOf | RouteEval.lean:206 | The column sign at the position of a solve loop is that loop's sign
-R.15a.3.p2.v77p | DISFact.GE.LoopFlip.freeOf | RouteEval.lean:213 | The free plus components of `R` from those of `R'`
-R.15a.3.p2.v77q | DISFact.GE.LoopFlip.coreAssemble_term | RouteEval.lean:219 | The solved momenta [R.15a.3.p2.v56b] transport
-R.15a.3.p2.v77r | DISFact.GE.LoopFlip.mom_update | RouteEval.lean:254 | The loop change of an updated family of momenta
-R.15a.3.p2.v77s | DISFact.GE.LoopFlip.coreHardMap_term | RouteEval.lean:263 | The hard map [R.15a.3.p2.v56e] transports
-R.15a.3.p2.v77t | DISFact.GE.LoopFlip.coreValue_term | RouteEval.lean:313 | Cut Jacobian times virtual-loop value [R.15a.3.p2.v56f] transports if the dam...
+R.15a.3.p2.v77l1 | DISFact.GE.LoopFlip.coreCutTerm_term | RouteEval.lean:175 | The term read by a cut line [R.15a.3.p2.v56c1] transports
+R.15a.3.p2.v77l | DISFact.GE.LoopFlip.coreJac_term | RouteEval.lean:184 | The cut Jacobian [R.15a.3.p2.v56d] transports
+R.15a.3.p2.v77m | DISFact.GE.LoopFlip.contains_map | RouteEval.lean:203 | Membership in the mapped solve loops
+R.15a.3.p2.v77n | DISFact.GE.LoopFlip.idxOf_map | RouteEval.lean:209 | Positions in the mapped solve loops
+R.15a.3.p2.v77o | DISFact.GE.LoopFlip.colSign_idxOf | RouteEval.lean:216 | The column sign at the position of a solve loop is that loop's sign
+R.15a.3.p2.v77p | DISFact.GE.LoopFlip.freeOf | RouteEval.lean:223 | The free plus components of `R` from those of `R'`
+R.15a.3.p2.v77q | DISFact.GE.LoopFlip.coreAssemble_term | RouteEval.lean:229 | The solved momenta [R.15a.3.p2.v56b] transport
+R.15a.3.p2.v77r | DISFact.GE.LoopFlip.mom_update | RouteEval.lean:268 | The loop change of an updated family of momenta
+R.15a.3.p2.v77s | DISFact.GE.LoopFlip.coreHardMap_term | RouteEval.lean:277 | The hard map [R.15a.3.p2.v56e] transports
+R.15a.3.p2.v77t | DISFact.GE.LoopFlip.coreValue_term | RouteEval.lean:327 | Cut Jacobian times virtual-loop value [R.15a.3.p2.v56f] transports if the dam...
 R.15a.3.p2.v90c | DISFact.GE.centre_of_two_coords | RouteGluonChord.lean:21 | [R.15a.3.p2.v69g] with two loops
 R.15a.3.p2.v90d | DISFact.GE.SeenK | RouteGluonChord.lean:40 | The quark-line pass [GE.7b7] on a relabelled graph, at an old vertex
 R.15a.3.p2.v90d | DISFact.GE.Canon.isQuarkLine_relabel | RouteGluonChord.lean:46 | The quark-line test [GE.7a8] transports
@@ -2285,8 +2289,8 @@ R.15a.3.p2.v91e | DISFact.GE.OneCut.assemble | UVCancelVertexFrame.lean:155 | Th
 R.15a.3.p2.v91f | DISFact.GE.OneCut.minusValue | UVCancelVertexFrame.lean:178 | The one-dimensional form of [LF.27a] in [GE.E30b]
 R.15a.3.p2.v91g | DISFact.GE.Kin.q_perp | UVCancelVertexFrame.lean:195 | The photon momentum has no transverse component
 R.15a.3.p2.v91 | DISFact.GE.uvBarPoint_exact | UVCancelVertexFrame.lean:201 | [GE.E30b] of a term with the exact cut line (`hardPlus = none`, no substituti...
-R.15a.3.p2.v91h | DISFact.GE.OneCut.hardCut_eq | UVCancelVertexFrame.lean:242 | The hard cut line [GE.E14n] of a term whose cut line sees `ℓ_o` through its p...
-R.15a.3.p2.v91i | DISFact.GE.uvBarPoint_hard | UVCancelVertexFrame.lean:256 | [GE.E30b] of a term with the on-shell hard kinematics [RG.11.d13] (`hardPlus...
+R.15a.3.p2.v91h | DISFact.GE.OneCut.hardCut_eq | UVCancelVertexFrame.lean:243 | The hard cut line [GE.E14n] of a term whose cut line sees `ℓ_o` through its p...
+R.15a.3.p2.v91i | DISFact.GE.uvBarPoint_hard | UVCancelVertexFrame.lean:257 | [GE.E30b] of a term with the on-shell hard kinematics [RG.11.d13] (`hardPlus...
 R.15a.3.p2.v92a | DISFact.GE.pairRegionTerm | UVCancelVertexFrameFour.lean:23 | The region term [RG.11.d8] of one quark pair
 R.15a.3.p2.v92b | DISFact.GE.OneCut.region | UVCancelVertexFrameFour.lean:27 | The one-cut frame passes to a region term
 R.15a.3.p2.v92b | DISFact.GE.OneCut.region_hardPlus | UVCancelVertexFrameFour.lean:32 | A region term is on shell at the outer loop
@@ -2623,14 +2627,14 @@ R.15a.3.p3.A6.1 | DISFact.GE.cutJac_update_perp | UVCancelVertexLeftKHAvg.lean:3
 R.15a.3.p3.A6.1 | DISFact.GE.lineMomentum_update_of_loopCoeff | UVCancelVertexLeftKHAvg.lean:362 | KH.a, helper
 R.15a.3.p3.A6.1 | DISFact.GE.freePart_update_perp | UVCancelVertexLeftKHAvg.lean:379 | KH.a, helper
 R.15a.3.p3.A6.1 | DISFact.GE.cutSolve_update_perp | UVCancelVertexLeftKHAvg.lean:391 | KH.a, helper
-R.15a.3.p3.A6.1 | DISFact.GE.assembleD_update_perp | UVCancelVertexLeftKHAvg.lean:400 | KH.a, helper
-R.15a.3.p3.A6.1 | DISFact.GE.update_perp_update_plus | UVCancelVertexLeftKHAvg.lean:414 | KH.a, helper
-R.15a.3.p3.A6.1 | DISFact.GE.hardMap_update_perp | UVCancelVertexLeftKHAvg.lean:433 | KH.a, hard map
-R.15a.3.p3.A6.1 | DISFact.GE.propMom_update_perp | UVCancelVertexLeftKHAvg.lean:464 | KH.d step 2b
-R.15a.3.p3.A6.1 | DISFact.GE.ltCoeff_single | UVCancelVertexLeftKHAvg.lean:488 | KH.d step 2b
-R.15a.3.p3.A6.1 | DISFact.GE.sqD_update_perp | UVCancelVertexLeftKHAvg.lean:498 | KH.d step 2b
-R.15a.3.p3.A6.1 | DISFact.GE.sqD_hardMap_update_perp | UVCancelVertexLeftKHAvg.lean:519 | KH.d step 2b on the hard map
-R.15a.3.p3.A6.1 | DISFact.GE.sqD_hardMap_shell | UVCancelVertexLeftKHAvg.lean:552 | KH.d step 2b, shell point [GE.E30c]
+R.15a.3.p3.A6.1 | DISFact.GE.assembleD_update_perp | UVCancelVertexLeftKHAvg.lean:402 | KH.a, helper
+R.15a.3.p3.A6.1 | DISFact.GE.update_perp_update_plus | UVCancelVertexLeftKHAvg.lean:416 | KH.a, helper
+R.15a.3.p3.A6.1 | DISFact.GE.hardMap_update_perp | UVCancelVertexLeftKHAvg.lean:435 | KH.a, hard map
+R.15a.3.p3.A6.1 | DISFact.GE.propMom_update_perp | UVCancelVertexLeftKHAvg.lean:466 | KH.d step 2b
+R.15a.3.p3.A6.1 | DISFact.GE.ltCoeff_single | UVCancelVertexLeftKHAvg.lean:490 | KH.d step 2b
+R.15a.3.p3.A6.1 | DISFact.GE.sqD_update_perp | UVCancelVertexLeftKHAvg.lean:500 | KH.d step 2b
+R.15a.3.p3.A6.1 | DISFact.GE.sqD_hardMap_update_perp | UVCancelVertexLeftKHAvg.lean:521 | KH.d step 2b on the hard map
+R.15a.3.p3.A6.1 | DISFact.GE.sqD_hardMap_shell | UVCancelVertexLeftKHAvg.lean:554 | KH.d step 2b, shell point [GE.E30c]
 R.15a.3.p3.A6.1 | DISFact.GE.eventually_crossQ_bounds | UVCancelVertexLeftKHd.lean:22 | KH.d
 R.15a.3.p3.A6.1 | DISFact.GE.norm_crossQ_ge | UVCancelVertexLeftKHd.lean:38 | KH.d
 R.15a.3.p3.A6.1 | DISFact.GE.crossQ_cond | UVCancelVertexLeftKHd.lean:44 | KH.d
