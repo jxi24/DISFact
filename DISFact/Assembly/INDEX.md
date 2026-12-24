@@ -4299,31 +4299,30 @@ R.15a.3.p3.s49 | DISFact.CtGraphs.sA_sum_assign | UVStruckColor.lean:371 | The l
 R.15a.3.p3.s49 | DISFact.CtGraphs.targetFactor_sAExt | UVStruckColor.lean:407 | The target factor of an extension
 R.15a.3.p3.s49 | DISFact.CtGraphs.sA_sum_amp | UVStruckColor.lean:432 | The label sum of `struckA` , both cuts
 R.15a.3.p3.s88a | DISFact.CtStruck.ctG | UVStruckCtGraph.lean:18 | Reducible copy of [P4.h10.a.d11] `ctStruck`, for the finite checks of this file
-R.15a.3.p3.s88b | DISFact.CtStruck.ctG_eq | UVStruckCtGraph.lean:33 | The copy is the graph
-R.15a.3.p3.s88 | DISFact.CtStruck.leg | UVStruckCtGraph.lean:36 | The five half-edges `h0, x1, x2, h3, cl` of [R.15a.3.p3.s80] on [P4.h10.a.d11]
-R.15a.3.p3.s89d | DISFact.CtStruck.filter_length_le_one | UVStruckCtGraph.lean:40 | A list whose image is duplicate-free has at most one element of each image value
-R.15a.3.p3.s89a | DISFact.CtStruck.slots_ctStruck | UVStruckCtGraph.lean:48 | Each vertex of [P4.h10.a.d11] has at most one half-edge of each field
-R.15a.3.p3.s89b | DISFact.CtStruck.acyclic_ctStruck | UVStruckCtGraph.lean:60 | No walk along the flow in [P4.h10.a.d11] returns to its start
-R.15a.3.p3.s89c | DISFact.CtStruck.closedFermionLoops_of_acyclic | UVStruckCtGraph.lean:68 | Without returning walks there is no closed fermion loop
-R.15a.3.p3.s89 | DISFact.CtStruck.ctLine_ctStruck | UVStruckCtGraph.lean:77 | The facts [R.15a.3.p3.s80] on [P4.h10.a.d11]
-R.15a.3.p3.s90a | DISFact.CtStruck.target_ctStruck | UVStruckCtGraph.lean:114 | The target vertex of [P4.h10.a.d11]
-R.15a.3.p3.s90b | DISFact.CtStruck.CtLine.relabel | UVStruckCtGraph.lean:119 | The facts [R.15a.3.p3.s80] transport along a relabelling
-R.15a.3.p3.s90 | DISFact.CtStruck.ctLine_relabel | UVStruckCtGraph.lean:159 | The facts [R.15a.3.p3.s80] on every labelling of [P4.h10.a.d11]
-R.15a.3.p3.s91 | DISFact.CtStruck.coeff_ctStruck | UVStruckCtGraph.lean:171 | Conservation around the loop of [P4.h10.a.d11], for any routing
-R.15a.3.p3.s91a | DISFact.CtStruck.loopCoeff_two_ctStruck | UVStruckCtGraph.lean:200 | The cut line of [P4.h10.a.d11] has loop coefficient `±1`
-R.15a.3.p3.s91b | DISFact.CtStruck.eikCoord_ctStruck | UVStruckCtGraph.lean:217 | No loop of [P4.h10.a.d11] is an eikonal line
-R.15a.3.p3.s92 | DISFact.CtStruck.ctStruck_isDISBase | UVStruckCtGraph.lean:224 | [P4.h10.a.d11] is a DIS cut graph with one power of `α_s`
-R.15a.3.p3.s93 | DISFact.CtStruck.isRegion_ctStruck | UVStruckCtGraph.lean:252 | `{target}` is a region of [P4.h10.a.d11]
-R.15a.3.p3.s93a | DISFact.CtStruck.region_ctStruck | UVStruckCtGraph.lean:295 | It is the only one
-R.15a.3.p3.s94 | DISFact.CtStruck.colorFactorD_ctStruck | UVStruckCtGraph.lean:315 | Colour factor [GE.E25] of [P4.h10.a.d11]
-R.15a.3.p3.s95 | DISFact.CtStruck.flowAmp | UVStruckCtGraph.lean:365 | Target amplitude of the quark (`anti = false`) or antiquark flow
-R.15a.3.p3.s95a | DISFact.CtStruck.flowEntry | UVStruckCtGraph.lean:371 | The matrix entry that goes with it (row at the end of the flow)
-R.15a.3.p3.s95b | DISFact.CtStruck.pairColorFactor_quark | UVStruckCtGraph.lean:377 | The line factor of the colour factor on a quark line
-R.15a.3.p3.s95c | DISFact.CtStruck.quarkLike_ctStruck | UVStruckCtGraph.lean:388 | Every half-edge of [P4.h10.a.d11] is a quark or antiquark one
-R.15a.3.p3.s95d | DISFact.CtStruck.treeIdx_quark | UVStruckCtGraph.lean:393 | A quark index is given by its Dirac and colour labels
-R.15a.3.p3.s96a | DISFact.CtStruck.targetFactor_ctStruck | UVStruckCtGraph.lean:398 | The target factor [GE.E11] of [P4.h10.a.d11]
-R.15a.3.p3.s96 | DISFact.CtStruck.sum_ctStruck | UVStruckCtGraph.lean:416 | Index sum of [P4.h10.a.d11] (as [R.15a.3.p2j.h45])
-R.15a.3.p3.s97 | DISFact.CtStruck.sum_ctStruck_relabel | UVStruckCtGraph.lean:484 | Index sum of every labelling of [P4.h10.a.d11]
+R.15a.3.p3.s88 | DISFact.CtStruck.leg | UVStruckCtGraph.lean:33 | The five half-edges `h0, x1, x2, h3, cl` of [R.15a.3.p3.s80] on [P4.h10.a.d11]
+R.15a.3.p3.s89d | DISFact.CtStruck.filter_length_le_one | UVStruckCtGraph.lean:37 | A list whose image is duplicate-free has at most one element of each image value
+R.15a.3.p3.s89a | DISFact.CtStruck.slots_ctStruck | UVStruckCtGraph.lean:45 | Each vertex of [P4.h10.a.d11] has at most one half-edge of each field
+R.15a.3.p3.s89b | DISFact.CtStruck.acyclic_ctStruck | UVStruckCtGraph.lean:57 | No walk along the flow in [P4.h10.a.d11] returns to its start
+R.15a.3.p3.s89c | DISFact.CtStruck.closedFermionLoops_of_acyclic | UVStruckCtGraph.lean:65 | Without returning walks there is no closed fermion loop
+R.15a.3.p3.s89 | DISFact.CtStruck.ctLine_ctStruck | UVStruckCtGraph.lean:74 | The facts [R.15a.3.p3.s80] on [P4.h10.a.d11]
+R.15a.3.p3.s90a | DISFact.CtStruck.target_ctStruck | UVStruckCtGraph.lean:111 | The target vertex of [P4.h10.a.d11]
+R.15a.3.p3.s90b | DISFact.CtStruck.CtLine.relabel | UVStruckCtGraph.lean:116 | The facts [R.15a.3.p3.s80] transport along a relabelling
+R.15a.3.p3.s90 | DISFact.CtStruck.ctLine_relabel | UVStruckCtGraph.lean:156 | The facts [R.15a.3.p3.s80] on every labelling of [P4.h10.a.d11]
+R.15a.3.p3.s91 | DISFact.CtStruck.coeff_ctStruck | UVStruckCtGraph.lean:168 | Conservation around the loop of [P4.h10.a.d11], for any routing
+R.15a.3.p3.s91a | DISFact.CtStruck.loopCoeff_two_ctStruck | UVStruckCtGraph.lean:197 | The cut line of [P4.h10.a.d11] has loop coefficient `±1`
+R.15a.3.p3.s91b | DISFact.CtStruck.eikCoord_ctStruck | UVStruckCtGraph.lean:214 | No loop of [P4.h10.a.d11] is an eikonal line
+R.15a.3.p3.s92 | DISFact.CtStruck.ctStruck_isDISBase | UVStruckCtGraph.lean:221 | [P4.h10.a.d11] is a DIS cut graph with one power of `α_s`
+R.15a.3.p3.s93 | DISFact.CtStruck.isRegion_ctStruck | UVStruckCtGraph.lean:249 | `{target}` is a region of [P4.h10.a.d11]
+R.15a.3.p3.s93a | DISFact.CtStruck.region_ctStruck | UVStruckCtGraph.lean:292 | It is the only one
+R.15a.3.p3.s94 | DISFact.CtStruck.colorFactorD_ctStruck | UVStruckCtGraph.lean:312 | Colour factor [GE.E25] of [P4.h10.a.d11]
+R.15a.3.p3.s95 | DISFact.CtStruck.flowAmp | UVStruckCtGraph.lean:362 | Target amplitude of the quark (`anti = false`) or antiquark flow
+R.15a.3.p3.s95a | DISFact.CtStruck.flowEntry | UVStruckCtGraph.lean:368 | The matrix entry that goes with it (row at the end of the flow)
+R.15a.3.p3.s95b | DISFact.CtStruck.pairColorFactor_quark | UVStruckCtGraph.lean:374 | The line factor of the colour factor on a quark line
+R.15a.3.p3.s95c | DISFact.CtStruck.quarkLike_ctStruck | UVStruckCtGraph.lean:385 | Every half-edge of [P4.h10.a.d11] is a quark or antiquark one
+R.15a.3.p3.s95d | DISFact.CtStruck.treeIdx_quark | UVStruckCtGraph.lean:390 | A quark index is given by its Dirac and colour labels
+R.15a.3.p3.s96a | DISFact.CtStruck.targetFactor_ctStruck | UVStruckCtGraph.lean:395 | The target factor [GE.E11] of [P4.h10.a.d11]
+R.15a.3.p3.s96 | DISFact.CtStruck.sum_ctStruck | UVStruckCtGraph.lean:413 | Index sum of [P4.h10.a.d11] (as [R.15a.3.p2j.h45])
+R.15a.3.p3.s97 | DISFact.CtStruck.sum_ctStruck_relabel | UVStruckCtGraph.lean:481 | Index sum of every labelling of [P4.h10.a.d11]
 R.15a.3.p3.s98a | DISFact.CtStruck.CtLine.isCut | UVStruckCtLoop.lean:17 | Which inner line is cut
 R.15a.3.p3.s98 | DISFact.CtStruck.struckCt_ctLine | UVStruckCtLoop.lean:23 | The residue term [GE.E27r] of every term of a cut-line `ctQuark` graph
 R.15a.3.p3.s99 | DISFact.CtStruck.onShellInsertion_ctLine | UVStruckCtLoop.lean:85 | Every term of a cut-line `ctQuark` graph is an on-shell insertion [GE.E27b]
@@ -4382,62 +4381,52 @@ R.15a.3.p3.s118a | DISFact.CtStruck.remainderUVValueD_ctG | UVStruckCtValue.lean
 R.15a.3.p3.s118 | DISFact.CtStruck.remainderUVValueD_ctStruck | UVStruckCtValue.lean:315 | Subtracted value of every labelling of the cut-line `ctQuark` graphs , for ev...
 R.15a.3.p3.s119 | DISFact.CtStruck.card_labellings_ctStruck | UVStruckCtValue.lean:325 | [P4.h10.a.d11] has `4! 8!` labellings
 R.15a.3.p3.s120 | DISFact.CtStruck.sum_ctStruck_flavour | UVStruckCtValue.lean:337 | The four cut-line `ctQuark` classes of one flavour at `ξ = 1` , for every `ε`
-R.15a.3.p3.s121 | DISFact.CtStruck.sum_ctStruck_eq_zero | UVStruckCtValue.lean:358 | At `ξ ≠ 1` the cut-line `ctQuark` classes vanish
-R.15a.3.p3.s122 | DISFact.CtStruck.eventually_sum_ctStruck_eq | UVStruckCtValue.lean:365 | The counterterm side of [R.15a.3.p3] near `ε = 0`
-R.15a.3.p3.s50 | DISFact.ampFun | UVStruckForm.lean:20 | The handbag amplitude of the flow `a` (`true`
-R.15a.3.p3.s50 | DISFact.ampFun_add | UVStruckForm.lean:26 | Additivity
-R.15a.3.p3.s50 | DISFact.ampFun_smul | UVStruckForm.lean:31 | Homogeneity
-R.15a.3.p3.s51 | DISFact.struckBornK | UVStruckForm.lean:37 | The Born chain for the kinematics `k`
-R.15a.3.p3.s51 | DISFact.struckBornK_slash | UVStruckForm.lean:41 | At a momentum it is the matrix of the handbag
-R.15a.3.p3.s51 | DISFact.struckFun | UVStruckForm.lean:46 | The functional of the gluon slash in the pre-integrand of the exact term
-R.15a.3.p3.s51 | DISFact.struckFunHard | UVStruckForm.lean:52 | The same for the region term
-R.15a.3.p3.s51 | DISFact.struckFun_apply | UVStruckForm.lean:61 | Value of `struckFun`
-R.15a.3.p3.s51 | DISFact.struckFunHard_apply | UVStruckForm.lean:65 | Value of `struckFunHard`
-R.15a.3.p3.s52 | DISFact.struckTree | UVStruckForm.lean:70 | `B`
-R.15a.3.p3.s52 | DISFact.struckTreeHard | UVStruckForm.lean:75 | `B₀`
-R.15a.3.p3.s53 | DISFact.StruckTgt | UVStruckForm.lean:82 | The target legs `h0`, `h1` of a struck line carry `p_e − q` and its negative;...
-R.15a.3.p3.s53 | DISFact.StruckTgt.moms | UVStruckForm.lean:90 | The target-leg momenta at a frame point
-R.15a.3.p3.s53 | DISFact.struck_exact_form | UVStruckForm.lean:103 | `∫ dl⁻ A₀` in Born form , exact term
-R.15a.3.p3.s53 | DISFact.struck_target_form | UVStruckForm.lean:143 | `∫ dl⁻ A₀` in Born form , region term
-R.15a.3.p3.s54 | DISFact.struckLeftPref_eq | UVStruckFour.lean:18 | The prefactor of [GE.E26] on `selfEnergyCutLeft`
-R.15a.3.p3.s54 | DISFact.struckLeftFactor_eq | UVStruckFour.lean:26 | The scalar factor of [R.15a.3.p3.s15] is [R.15a.3.p3.s40]
-R.15a.3.p3.s55 | DISFact.struckLeft_coeffs | UVStruckFour.lean:34 | Conservation on `selfEnergyCutLeft`, with the cut line `7` as reference
-R.15a.3.p3.s55 | DISFact.struckLeft_lines | UVStruckFour.lean:67 | The lines and target legs of `selfEnergyCutLeft` in the form of [R.15a.3.p3.s...
-R.15a.3.p3.s55 | DISFact.struckLeft_struckSE' | UVStruckFour.lean:92 | The residue term [GE.14r] of any term on `selfEnergyCutLeft`
-R.15a.3.p3.s55 | DISFact.struckLeft_hardSub' | UVStruckFour.lean:105 | The hard-part substitution of `T_{0}` on `selfEnergyCutLeft` is the target su...
-R.15a.3.p3.s55 | DISFact.struckLeft_pre_exact | UVStruckFour.lean:146 | The pre-integrand of the residue term on `selfEnergyCutLeft`, labels summed
-R.15a.3.p3.s55 | DISFact.struckLeft_pre_hard | UVStruckFour.lean:171 | The same for the region term
-R.15a.3.p3.s55 | DISFact.struckLeft_input | UVStruckFour.lean:194 | The input [R.15a.3.p3.s27] on `selfEnergyCutLeft` in Born form , for the term...
-R.15a.3.p3.s56 | DISFact.struckRight_coeffs | UVStruckFour.lean:269 | Conservation on `selfEnergyCutRight`, with the cut line `2` as reference
-R.15a.3.p3.s56 | DISFact.struckRight_lines | UVStruckFour.lean:302 | The lines and target legs of `selfEnergyCutRight` in the form of [R.15a.3.p3....
-R.15a.3.p3.s56 | DISFact.struckRight_struckSE' | UVStruckFour.lean:327 | The residue term [GE.14r] of any term on `selfEnergyCutRight`
-R.15a.3.p3.s56 | DISFact.struckRight_hardSub' | UVStruckFour.lean:340 | The hard-part substitution of `T_{0}` on `selfEnergyCutRight` is the target s...
-R.15a.3.p3.s56 | DISFact.struckRight_pre_exact | UVStruckFour.lean:381 | The pre-integrand of the residue term on `selfEnergyCutRight`, labels summed
-R.15a.3.p3.s56 | DISFact.struckRight_pre_hard | UVStruckFour.lean:404 | The same for the region term
-R.15a.3.p3.s56 | DISFact.struckRight_input | UVStruckFour.lean:425 | The input [R.15a.3.p3.s27] on `selfEnergyCutRight` in Born form , for the ter...
-R.15a.3.p3.s57 | DISFact.struckAntiLeft_coeffs | UVStruckFour.lean:500 | Conservation on `antiSelfEnergyCutLeft`, with the cut line `7` as reference
-R.15a.3.p3.s57 | DISFact.struckAntiLeft_lines | UVStruckFour.lean:533 | The lines and target legs of `antiSelfEnergyCutLeft` in the form of [R.15a.3....
-R.15a.3.p3.s57 | DISFact.struckAntiLeft_struckSE' | UVStruckFour.lean:558 | The residue term [GE.14r] of any term on `antiSelfEnergyCutLeft`
-R.15a.3.p3.s57 | DISFact.struckAntiLeft_hardSub' | UVStruckFour.lean:571 | The hard-part substitution of `T_{0}` on `antiSelfEnergyCutLeft` is the targe...
-R.15a.3.p3.s57 | DISFact.struckAntiLeft_pre_exact | UVStruckFour.lean:612 | The pre-integrand of the residue term on `antiSelfEnergyCutLeft`, labels summed
-R.15a.3.p3.s57 | DISFact.struckAntiLeft_pre_hard | UVStruckFour.lean:635 | The same for the region term
-R.15a.3.p3.s57 | DISFact.struckAntiLeft_input | UVStruckFour.lean:656 | The input [R.15a.3.p3.s27] on `antiSelfEnergyCutLeft` in Born form , for the...
-R.15a.3.p3.s58 | DISFact.struckAntiRight_coeffs | UVStruckFour.lean:731 | Conservation on `antiSelfEnergyCutRight`, with the cut line `2` as reference
-R.15a.3.p3.s58 | DISFact.struckAntiRight_lines | UVStruckFour.lean:764 | The lines and target legs of `antiSelfEnergyCutRight` in the form of [R.15a.3...
-R.15a.3.p3.s58 | DISFact.struckAntiRight_struckSE' | UVStruckFour.lean:789 | The residue term [GE.14r] of any term on `antiSelfEnergyCutRight`
-R.15a.3.p3.s58 | DISFact.struckAntiRight_hardSub' | UVStruckFour.lean:802 | The hard-part substitution of `T_{0}` on `antiSelfEnergyCutRight` is the targ...
-R.15a.3.p3.s58 | DISFact.struckAntiRight_pre_exact | UVStruckFour.lean:843 | The pre-integrand of the residue term on `antiSelfEnergyCutRight`, labels summed
-R.15a.3.p3.s58 | DISFact.struckAntiRight_pre_hard | UVStruckFour.lean:866 | The same for the region term
-R.15a.3.p3.s58 | DISFact.struckAntiRight_input | UVStruckFour.lean:887 | The input [R.15a.3.p3.s27] on `antiSelfEnergyCutRight` in Born form , for the...
-R.15a.3.p3.s27 | DISFact.StruckInput | UVStruckInput.lean:22 | The loop input of a struck-line self-energy
-R.15a.3.p3.s28 | DISFact.struckUVValueD_eventually_eq | UVStruckInput.lean:32 | The value [R.15a.d1r] of one struck-line term from its `l⁻` integral, near `ε...
-R.15a.3.p3.s29 | DISFact.StruckInput.value | UVStruckInput.lean:58 | The UV value from the loop input
-R.15a.3.p3.s30 | DISFact.struckLeft_struckSE | UVStruckInput.lean:74 | The residue term [GE.14r] of any term on `selfEnergyCutLeft`
-R.15a.3.p3.s30 | DISFact.struckLeft_oneCut | UVStruckInput.lean:87 | The cut line `7` of `selfEnergyCutLeft` carries the outer loop only
-R.15a.3.p3.s31 | DISFact.struckLeft_inflow | UVStruckInput.lean:101 | The outer loop is the only inflow loop of the target vertex
-R.15a.3.p3.s31 | DISFact.struckLeft_hardSub | UVStruckInput.lean:127 | The hard-part substitution of `T_{0}` is the target substitution [P5.V.d2]
-R.15a.3.p3.s32 | DISFact.struckLeft_targetTerm | UVStruckInput.lean:146 | `T_{0} b` with the residue rules satisfies the hypotheses [P5.V.d2] of the ta...
-R.15a.3.p3.s33 | DISFact.struckLeft_struckInput | UVStruckInput.lean:192 | The input [R.15a.3.p3.s27] on `selfEnergyCutLeft` (quark flow, loop left of t...
+R.15a.3.p3.s122 | DISFact.CtStruck.eventually_sum_ctStruck_eq | UVStruckCtValue.lean:359 | The counterterm side of [R.15a.3.p3] near `ε = 0`
+R.15a.3.p3.s50 | DISFact.ampFun | UVStruckForm.lean:21 | The handbag amplitude of the flow `a` (`true`
+R.15a.3.p3.s50 | DISFact.ampFun_add | UVStruckForm.lean:27 | Additivity
+R.15a.3.p3.s50 | DISFact.ampFun_smul | UVStruckForm.lean:32 | Homogeneity
+R.15a.3.p3.s26a | DISFact.struckBorn_eq_crossBorn | UVStruckForm.lean:38 | The Born chain [R.15a.3.p3.s14] is the tree matrix [R.15a.3.p2.v108e] of the...
+R.15a.3.p3.s26 | DISFact.struckLeftC_eq_neg_vertexLeftC | UVStruckForm.lean:45 | The constant of the struck line is `−1 ×` the one of the vertex side of [R.15...
+R.15a.3.p3.s51 | DISFact.struckBornK | UVStruckForm.lean:53 | The Born chain for the kinematics `k`
+R.15a.3.p3.s51 | DISFact.struckBornK_slash | UVStruckForm.lean:57 | At a momentum it is the matrix of the handbag
+R.15a.3.p3.s51 | DISFact.struckFun | UVStruckForm.lean:62 | The functional of the gluon slash in the pre-integrand of the exact term
+R.15a.3.p3.s51 | DISFact.struckFunHard | UVStruckForm.lean:68 | The same for the region term
+R.15a.3.p3.s51 | DISFact.struckFun_apply | UVStruckForm.lean:77 | Value of `struckFun`
+R.15a.3.p3.s51 | DISFact.struckFunHard_apply | UVStruckForm.lean:81 | Value of `struckFunHard`
+R.15a.3.p3.s52 | DISFact.struckTree | UVStruckForm.lean:86 | `B`
+R.15a.3.p3.s52 | DISFact.struckTreeHard | UVStruckForm.lean:91 | `B₀`
+R.15a.3.p3.s53 | DISFact.StruckTgt | UVStruckForm.lean:98 | The target legs `h0`, `h1` of a struck line carry `p_e − q` and its negative;...
+R.15a.3.p3.s53 | DISFact.StruckTgt.moms | UVStruckForm.lean:106 | The target-leg momenta at a frame point
+R.15a.3.p3.s53 | DISFact.struck_exact_form | UVStruckForm.lean:119 | `∫ dl⁻ A₀` in Born form , exact term
+R.15a.3.p3.s53 | DISFact.struck_target_form | UVStruckForm.lean:159 | `∫ dl⁻ A₀` in Born form , region term
+R.15a.3.p3.s54 | DISFact.seG_sum_amp | UVStruckFour.lean:18 | The label sum of the four graphs ([R.15a.3.p3.s48], [R.15a.3.p3.s49])
+R.15a.3.p3.s55 | DISFact.seG_pre_exact | UVStruckFour.lean:31 | The pre-integrand of the residue term on the four graphs, labels summed
+R.15a.3.p3.s55 | DISFact.seG_pre_hard | UVStruckFour.lean:44 | The same for the region term
+R.15a.3.p3.s55 | DISFact.seG_lines | UVStruckFour.lean:64 | The lines and target legs of the four graphs in the form of [R.15a.3.p3.s39],...
+R.15a.3.p3.s55 | DISFact.seG_struckSE | UVStruckFour.lean:89 | The residue term [GE.14r] of any term on the four graphs
+R.15a.3.p3.s55 | DISFact.seG_input | UVStruckFour.lean:104 | The input [R.15a.3.p3.s27] on the four graphs in Born form , for the term [GE...
+R.15a.3.p3.s59 | DISFact.StruckInput.value_born | UVStruckFour.lean:180 | The value from an input in Born form, for any graph and flow `a`
+R.15a.3.p3.s59 | DISFact.seG_value | UVStruckFour.lean:200 | The pole on the four graphs , `ξ = 1`
+R.15a.3.p3.s133 | DISFact.seG | UVStruckGraph.lean:23 | Common form of the four virtual cuts of the struck line
+R.15a.3.p3.s133 | DISFact.seG_isDIS | UVStruckGraph.lean:29 | The four graphs are DIS graphs
+R.15a.3.p3.s10 | DISFact.seG_struckGraph | UVStruckGraph.lean:39 | The four graphs are struck-line graphs [P5.V.d2]
+R.15a.3.p3.s55 | DISFact.seG_coeffs | UVStruckGraph.lean:70 | Conservation on the four graphs, with the line `7` as reference
+R.15a.3.p3.s55 | DISFact.seG_basis | UVStruckGraph.lean:105 | A `StruckBasis` in terms of the lines `6` and `7`
+R.15a.3.p3.s134 | DISFact.seG_chain | UVStruckGraph.lean:115 | The chain of the four graphs, with its gluon line `6`–`9` (as [R.15a.3.p2.v60])
+R.15a.3.p3.s55 | DISFact.seG_cutReps | UVStruckGraph.lean:156 | The only cut line is `7` (loop left) or `2` (loop right)
+R.15a.3.p3.s55 | DISFact.seG_noCt | UVStruckGraph.lean:161 | No counterterm vertex
+R.15a.3.p3.s135 | DISFact.seG_region | UVStruckGraph.lean:166 | `{0}` is the only region of the four graphs
+R.15a.3.p3.s60 | DISFact.selfEnergyCutLeft_noTargetSelfEnergy | UVStruckGraph.lean:190 | The clause [RG.5a] for the target, loop left
+R.15a.3.p3.s60 | DISFact.selfEnergyCutRight_noTargetSelfEnergy | UVStruckGraph.lean:194 | The clause [RG.5a] for the target, loop right
+R.15a.3.p3.s60 | DISFact.seG_noTargetSelfEnergy | UVStruckGraph.lean:198 | The clause [RG.5a] for the target
+R.15a.3.p3.s60 | DISFact.seG_hardPhoton | UVStruckGraph.lean:204 | The clause [RG.5b] for the target
+R.15a.3.p3.s60 | DISFact.seG_isRegion_target | UVStruckGraph.lean:208 | The target alone is a region of the four graphs
+R.15a.3.p3.s60 | DISFact.seG_seen | UVStruckGraph.lean:256 | Both passes of [GE.7] see the current vertices, the quark-line pass sees the...
+R.15a.3.p3.s61 | DISFact.seG_uvSubsOf | UVStruckGraph.lean:289 | The UV subtractions [GE.19a] of the four graphs on a `StruckBasis`
+R.15a.3.p3.s61 | DISFact.seG_routing_facts | UVStruckGraph.lean:319 | The routing facts of the four graphs in every labelling , in the old labels
+R.15a.3.p3.s27 | DISFact.StruckInput | UVStruckInput.lean:20 | The loop input of a struck-line self-energy
+R.15a.3.p3.s28 | DISFact.struckUVValueD_eventually_eq | UVStruckInput.lean:30 | The value [R.15a.d1r] of one struck-line term from its `l⁻` integral, near `ε...
+R.15a.3.p3.s29 | DISFact.StruckInput.value | UVStruckInput.lean:56 | The UV value from the loop input
 R.15a.3.p3.s01 | DISFact.LF.circlePt_apply | UVStruckKernel.lean:24 | The components of the point of the circle
 R.15a.3.p3.s01 | DISFact.LF.norm_sub_sq_two | UVStruckKernel.lean:29 | The square distance in components
 R.15a.3.p3.s01 | DISFact.LF.circlePt_sub_ne | UVStruckKernel.lean:34 | Points of a large circle are away from `c`
@@ -4454,10 +4443,6 @@ R.15a.3.p3.s08 | DISFact.GE.integral_uvLogCoeff_struckLoop | UVStruckKernel.lean
 R.15a.3.p3.s130 | DISFact.preIntegrandD_withRes_unrelabel | UVStruckLabelGraph.lean:20 | `hpre` for residue terms of the class [R.15a.3.p2.v64], pair projection on th...
 R.15a.3.p3.s131 | DISFact.StruckLab | UVStruckLabelGraph.lean:36 | What the value of a virtual cut of the struck line reads of a graph
 R.15a.3.p3.s132 | DISFact.StruckLab.labellings | UVStruckLabelGraph.lean:61 | The UV value of every labelling from the value on the graph itself, for the r...
-R.15a.3.p3.s133 | DISFact.seG | UVStruckLabelGraph.lean:107 | Common form of the four virtual cuts of the struck line
-R.15a.3.p3.s133 | DISFact.seStruck_eq | UVStruckLabelGraph.lean:113 | The four graphs [R.15a.3.p3.s150]
-R.15a.3.p3.s134 | DISFact.seG_chain | UVStruckLabelGraph.lean:117 | The chain of the four graphs, with its gluon line `6`–`9` (as [R.15a.3.p2.v60])
-R.15a.3.p3.s135 | DISFact.seG_region | UVStruckLabelGraph.lean:159 | `{0}` is the only region of the four graphs
 R.15a.3.p3.s65 | DISFact.GE.quarkLineD_unrelabel_res | UVStruckLabelRes.lean:18 | The quark line [GE.E22] of any term transports
 R.15a.3.p3.s66 | DISFact.GE.quarkLineMat_unrelabel_res | UVStruckLabelRes.lean:35 | The line matrix [GE.E10a] of any term transports
 R.15a.3.p3.s67 | DISFact.GE.chainElemsD_rel_res | UVStruckLabelRes.lean:49 | The chain factors [GE.E24f] transport (as [R.15a.3.p2.v59p])
@@ -4469,88 +4454,48 @@ R.15a.3.p3.s71 | DISFact.GE.preIntegrandD_unrelabel_res_pair | UVStruckLabelRes.
 R.15a.3.p3.s136 | DISFact.seenQ_succ | UVStruckLabelSide.lean:18 | One more sweep of the `q` search [GE.7], along a line or none
 R.15a.3.p3.s136 | DISFact.seG_seenQ | UVStruckLabelSide.lean:24 | The `q` search [GE.7] sees both photon vertices in every labelling
 R.15a.3.p3.s137 | DISFact.seG_lab | UVStruckLabelSide.lean:53 | The four graphs satisfy [R.15a.3.p3.s131]
-R.15a.3.p3.s138 | DISFact.seG_labellings_value | UVStruckLabelSide.lean:104 | The UV value of every labelling of the four virtual cuts near `ε = 0`, `ξ = 1`
-R.15a.3.p3.s138 | DISFact.card_labellings_seG | UVStruckLabelSide.lean:120 | Each of the four graphs has `5! · 12!` labellings
-R.15a.3.p3.s139 | DISFact.sum_seStruck | UVStruckLabelSide.lean:129 | The four virtual cuts of the struck line, summed over flavours and labellings...
-R.15a.3.p3.s140 | DISFact.struckSide | UVStruckLabelSide.lean:161 | The struck side [R.15a.3.p3.s123] at `ξ = 1`
+R.15a.3.p3.s138 | DISFact.seG_labellings_value | UVStruckLabelSide.lean:91 | The UV value of every labelling of the four virtual cuts near `ε = 0`, `ξ = 1`
+R.15a.3.p3.s133 | DISFact.seStruck_eq | UVStruckLabelSide.lean:101 | The four graphs [R.15a.3.p3.s150]
+R.15a.3.p3.s138 | DISFact.card_labellings_seG | UVStruckLabelSide.lean:105 | Each of the four graphs has `5! · 12!` labellings
+R.15a.3.p3.s139 | DISFact.sum_seStruck | UVStruckLabelSide.lean:114 | The four virtual cuts of the struck line, summed over flavours and labellings...
+R.15a.3.p3.s140 | DISFact.struckSide | UVStruckLabelSide.lean:146 | The struck side [R.15a.3.p3.s123] at `ξ = 1`
 R.15a.3.p3.s72 | DISFact.vertexLegs_relabel | UVStruckLabelTerm.lean:23 | The legs of a quark-gluon vertex in the relabelled graph
 R.15a.3.p3.s72 | DISFact.struckGraph_relabel | UVStruckLabelTerm.lean:39 | A relabelled struck-line graph is a struck-line graph [P5.V.d2]
 R.15a.3.p3.s73 | DISFact.struckSE_of_basis | UVStruckLabelTerm.lean:88 | The residue term [GE.E27s] on a `StruckBasis`, for any struck-line graph
 R.15a.3.p3.s73 | DISFact.struckSE_unrelabel | UVStruckLabelTerm.lean:101 | The residue term commutes with the pull-back
 R.15a.3.p3.s74 | DISFact.termUVValueD_unrelabel_struck | UVStruckLabelTerm.lean:133 | The UV value of a term with a residue term transports (as [R.15a.3.p2.v56], o...
 R.15a.3.p3.s75 | DISFact.remainderUVValueDAt_eq_two | UVStruckLabelTerm.lean:163 | With one region the remainder is `Γ − T₀Γ`; on an on-shell insertion both val...
-R.15a.3.p3.s18 | DISFact.slash_components | UVStruckLeft.lean:21 | The slashed momentum in light-cone components
-R.15a.3.p3.s18 | DISFact.slashCoeff | UVStruckLeft.lean:32 | The coefficients of a linear functional of `k̸` in light-cone components
-R.15a.3.p3.s18 | DISFact.slashCoeff_apply | UVStruckLeft.lean:37 | 
-R.15a.3.p3.s19 | DISFact.struckLeftEntry | UVStruckLeft.lean:46 | The linear functional that reads the numerator matrix of `t'` (as [R.15a.3.p2...
-R.15a.3.p3.s19 | DISFact.struckLeftTrace | UVStruckLeft.lean:57 | The linear functional that reads the numerator matrix of `T_{0} t'` (as [R.15...
-R.15a.3.p3.s20 | DISFact.struckLeftTree | UVStruckLeft.lean:68 | The tree value `B` of `t'` at the outer point `ℓ_o`
-R.15a.3.p3.s20 | DISFact.struckLeftTreeHard | UVStruckLeft.lean:74 | The tree value `T_{0} B`
-R.15a.3.p3.s20 | DISFact.struckLeftC | UVStruckLeft.lean:83 | The constant of the struck line
-R.15a.3.p3.s21 | DISFact.struckLeft_leg_coeff | UVStruckLeft.lean:87 | The target legs do not carry the gluon loop
-R.15a.3.p3.s21 | DISFact.struckLeft_targetFactor_frame | UVStruckLeft.lean:100 | The target factor does not see `ℓ_u` (as [R.15a.3.p2.v98a])
-R.15a.3.p3.s22 | DISFact.struckLeft_factor_eq | UVStruckLeft.lean:128 | The factor of the loop over its denominators
-R.15a.3.p3.s23 | DISFact.struckLeft_integrand | UVStruckLeft.lean:149 | The loop integrand of the residue term from the momenta of the gluon and of t...
-R.15a.3.p3.s23a | DISFact.traceFun_scale | UVStruckLeft.lean:164 | A scalar factor of the matrix comes out of the trace functional [R.15a.3.p2.v...
-R.15a.3.p3.s24a | DISFact.struckLeft_preIntegrand_entry | UVStruckLeft.lean:172 | The pre-integrand of `t'` as the functional [R.15a.3.p3.s19] of the gluon mom...
-R.15a.3.p3.s25a | DISFact.struckLeft_preIntegrand_trace | UVStruckLeft.lean:195 | The pre-integrand of `T_{0} t'` as the functional [R.15a.3.p3.s19] of the glu...
-R.15a.3.p3.s24b | DISFact.struckLeft_momenta | UVStruckLeft.lean:219 | The momenta of the cut line, the gluon and the loop quark of `t'` in the fram...
-R.15a.3.p3.s24c | DISFact.struckLeftTree_eq | UVStruckLeftExact.lean:15 | The tree value [R.15a.3.p3.s20] for a term without the on-shell kinematics
-R.15a.3.p3.s24 | DISFact.struckLeft_integral_uvLogCoeff | UVStruckLeftExact.lean:29 | `∫ dl⁻ A₀` of `t'`
-R.15a.3.p3.s25 | DISFact.struckLeft_integral_uvLogCoeff_target | UVStruckLeftHard.lean:17 | `∫ dl⁻ A₀` of `T_{0} t'`
-R.15a.3.p3.s26 | DISFact.struckLeftC_eq_neg_vertexLeftC | UVStruckLeftHard.lean:127 | The constant is `−1 ×` the one of the vertex side of [R.15a.3.p2] at equal ch...
-R.15a.3.p3.s26a | DISFact.struckBorn_eq_crossBorn | UVStruckLeftHard.lean:136 | The Born chain [R.15a.3.p3.s14] is the tree matrix [R.15a.3.p2.v108e] of the...
-R.15a.3.p3.s39 | DISFact.StruckLines | UVStruckLoop.lean:22 | The coefficients of a virtual cut of the struck line
-R.15a.3.p3.s39 | DISFact.StruckLines.momenta | UVStruckLoop.lean:31 | Momentum conservation on the lines
-R.15a.3.p3.s40 | DISFact.struckDen | UVStruckLoop.lean:45 | The scalar factor of the loop
-R.15a.3.p3.s40 | DISFact.struckDen_mul | UVStruckLoop.lean:51 | The integrand in the form of [R.15a.3.p3.s34]
-R.15a.3.p3.s40 | DISFact.sideSg_mul_self | UVStruckLoop.lean:66 | The square of the side sign
-R.15a.3.p3.s41 | DISFact.struck_integral_exact | UVStruckLoop.lean:72 | `∫ dl⁻ A₀` for exact kinematics
-R.15a.3.p3.s42 | DISFact.struck_integral_target | UVStruckLoop.lean:147 | `∫ dl⁻ A₀` for the hard kinematics of `T_{0}`
-R.15a.3.p3.s43 | DISFact.struckFac | UVStruckOther.lean:19 | The coupling and propagator factor of the loop
-R.15a.3.p3.s43 | DISFact.struckFac_eq | UVStruckOther.lean:25 | With the Feynman-gauge gluon line this is [R.15a.3.p3.s40]
-R.15a.3.p3.s43 | DISFact.struckPref | UVStruckOther.lean:54 | The label and coupling prefactor of [GE.E26] on the four graphs
-R.15a.3.p3.s43 | DISFact.slash_pair | UVStruckOther.lean:58 | The two ends of a line with the same substitution
-R.15a.3.p3.s44 | DISFact.CtGraphs.selfEnergyCutRight_struckGraph | UVStruckOther.lean:76 | `selfEnergyCutRight` is a struck-line graph
-R.15a.3.p3.s44 | DISFact.struckRight_shape | UVStruckOther.lean:106 | The gluon line, the quark chain, the target vertex and the cut line of `selfE...
-R.15a.3.p3.s44 | DISFact.struckRight_chain_metric | UVStruckOther.lean:121 | The chain with the metric gluon term, metric photon mode
-R.15a.3.p3.s44 | DISFact.struckRight_chain_momenta | UVStruckOther.lean:147 | As above, momenta photon mode
-R.15a.3.p3.s44 | DISFact.struckRight_gluonTermsD | UVStruckOther.lean:174 | The gluon line in Feynman gauge
-R.15a.3.p3.s44 | DISFact.struckRight_pref | UVStruckOther.lean:185 | The prefactor of [GE.E26] on `selfEnergyCutRight`
-R.15a.3.p3.s44 | DISFact.struckRight_pre_none | UVStruckOther.lean:191 | The pre-integrand of `t'` (no pair projection) at `d = 4` on `selfEnergyCutRi...
-R.15a.3.p3.s44 | DISFact.struckRight_pre_target | UVStruckOther.lean:235 | The pre-integrand of `T_{0} t'` at `d = 4` on `selfEnergyCutRight`
-R.15a.3.p3.s45 | DISFact.CtGraphs.antiSelfEnergyCutLeft_struckGraph | UVStruckOther.lean:306 | `antiSelfEnergyCutLeft` is a struck-line graph
-R.15a.3.p3.s45 | DISFact.struckAntiLeft_shape | UVStruckOther.lean:336 | The gluon line, the quark chain, the target vertex and the cut line of `antiS...
-R.15a.3.p3.s45 | DISFact.struckAntiLeft_chain_metric | UVStruckOther.lean:351 | The chain with the metric gluon term, metric photon mode
-R.15a.3.p3.s45 | DISFact.struckAntiLeft_chain_momenta | UVStruckOther.lean:377 | As above, momenta photon mode
-R.15a.3.p3.s45 | DISFact.struckAntiLeft_gluonTermsD | UVStruckOther.lean:404 | The gluon line in Feynman gauge
-R.15a.3.p3.s45 | DISFact.struckAntiLeft_pref | UVStruckOther.lean:415 | The prefactor of [GE.E26] on `antiSelfEnergyCutLeft`
-R.15a.3.p3.s45 | DISFact.struckAntiLeft_pre_none | UVStruckOther.lean:421 | The pre-integrand of `t'` (no pair projection) at `d = 4` on `antiSelfEnergyC...
-R.15a.3.p3.s45 | DISFact.struckAntiLeft_pre_target | UVStruckOther.lean:468 | The pre-integrand of `T_{0} t'` at `d = 4` on `antiSelfEnergyCutLeft`
-R.15a.3.p3.s46 | DISFact.CtGraphs.antiSelfEnergyCutRight_struckGraph | UVStruckOther.lean:542 | `antiSelfEnergyCutRight` is a struck-line graph
-R.15a.3.p3.s46 | DISFact.struckAntiRight_shape | UVStruckOther.lean:572 | The gluon line, the quark chain, the target vertex and the cut line of `antiS...
-R.15a.3.p3.s46 | DISFact.struckAntiRight_chain_metric | UVStruckOther.lean:587 | The chain with the metric gluon term, metric photon mode
-R.15a.3.p3.s46 | DISFact.struckAntiRight_chain_momenta | UVStruckOther.lean:613 | As above, momenta photon mode
-R.15a.3.p3.s46 | DISFact.struckAntiRight_gluonTermsD | UVStruckOther.lean:640 | The gluon line in Feynman gauge
-R.15a.3.p3.s46 | DISFact.struckAntiRight_pref | UVStruckOther.lean:651 | The prefactor of [GE.E26] on `antiSelfEnergyCutRight`
-R.15a.3.p3.s46 | DISFact.struckAntiRight_pre_none | UVStruckOther.lean:657 | The pre-integrand of `t'` (no pair projection) at `d = 4` on `antiSelfEnergyC...
-R.15a.3.p3.s46 | DISFact.struckAntiRight_pre_target | UVStruckOther.lean:704 | The pre-integrand of `T_{0} t'` at `d = 4` on `antiSelfEnergyCutRight`
-R.15a.3.p3.s10 | DISFact.CtGraphs.selfEnergyCutLeft_struckGraph | UVStruckPre.lean:21 | `selfEnergyCutLeft` is a struck-line graph [P5.V.d2]
-R.15a.3.p3.s10 | DISFact.CtGraphs.selfEnergyCutLeft_gluonReps | UVStruckPre.lean:52 | The gluon line of `selfEnergyCutLeft`
-R.15a.3.p3.s10 | DISFact.CtGraphs.selfEnergyCutLeft_openChain | UVStruckPre.lean:58 | The quark chain of `selfEnergyCutLeft`
-R.15a.3.p3.s10 | DISFact.CtGraphs.selfEnergyCutLeft_find_target | UVStruckPre.lean:64 | The target vertex of `selfEnergyCutLeft` is `0`
-R.15a.3.p3.s11 | DISFact.GE.flatMatD_nest_metric | UVStruckPre.lean:74 | [GE.E24g] of the nested line `γ^ρ γ^μ (k̸ + c l̸_T) γ_μ γ_ρ`
-R.15a.3.p3.s11 | DISFact.GE.flatMatD_nest_momenta | UVStruckPre.lean:92 | As above in the momenta photon mode
-R.15a.3.p3.s12 | DISFact.struckLeftFactor | UVStruckPre.lean:111 | The coupling and propagator factor of the loop, gluon coefficient `s`
-R.15a.3.p3.s13 | DISFact.struckLeft_chain_metric | UVStruckPre.lean:119 | The chain of `t'` with the metric gluon term, metric photon mode; the hard li...
-R.15a.3.p3.s13 | DISFact.struckLeft_chain_momenta | UVStruckPre.lean:145 | As above, momenta photon mode
-R.15a.3.p3.s14 | DISFact.struckBorn | UVStruckPre.lean:173 | The Born chain at `d = 4` for the matrix `X = p̸` of the cut line
-R.15a.3.p3.s14 | DISFact.struckBorn_apply | UVStruckPre.lean:178 | 
-R.15a.3.p3.s14 | DISFact.struckLeftBorn | UVStruckPre.lean:183 | The Born chain with the photon split and the hadron momentum of the factors o...
-R.15a.3.p3.s15 | DISFact.struckLeftPref | UVStruckPre.lean:188 | The label, colour-trace and coupling prefactor of [GE.E26] on `selfEnergyCutL...
-R.15a.3.p3.s15 | DISFact.struckLeft_gluonTermsD | UVStruckPre.lean:193 | The gluon `6`–`9` in Feynman gauge
-R.15a.3.p3.s16 | DISFact.struckLeft_preIntegrandD_none | UVStruckPre.lean:205 | The pre-integrand of `t'` (no pair projection) at `d = 4`
-R.15a.3.p3.s17 | DISFact.struckLeft_preIntegrandD_target | UVStruckPre.lean:242 | The pre-integrand of `T_{0} t'` (projection on the target lines) at `d = 4`
+R.15a.3.p3.s18 | DISFact.slash_components | UVStruckLoop.lean:21 | The slashed momentum in light-cone components
+R.15a.3.p3.s18 | DISFact.slashCoeff | UVStruckLoop.lean:32 | The coefficients of a linear functional of `k̸` in light-cone components
+R.15a.3.p3.s18 | DISFact.slashCoeff_apply | UVStruckLoop.lean:37 | 
+R.15a.3.p3.s39 | DISFact.StruckLines | UVStruckLoop.lean:47 | The coefficients of a virtual cut of the struck line
+R.15a.3.p3.s39 | DISFact.StruckLines.momenta | UVStruckLoop.lean:56 | Momentum conservation on the lines
+R.15a.3.p3.s40 | DISFact.struckDen | UVStruckLoop.lean:70 | The scalar factor of the loop
+R.15a.3.p3.s40 | DISFact.struckDen_mul | UVStruckLoop.lean:76 | The integrand in the form of [R.15a.3.p3.s34]
+R.15a.3.p3.s40 | DISFact.sideSg_mul_self | UVStruckLoop.lean:91 | The square of the side sign
+R.15a.3.p3.s41 | DISFact.struck_integral_exact | UVStruckLoop.lean:97 | `∫ dl⁻ A₀` for exact kinematics
+R.15a.3.p3.s42 | DISFact.struck_integral_target | UVStruckLoop.lean:172 | `∫ dl⁻ A₀` for the hard kinematics of `T_{0}`
+R.15a.3.p3.s11 | DISFact.GE.flatMatD_nest_metric | UVStruckPre.lean:21 | [GE.E24g] of the nested line `γ^ρ γ^μ (k̸ + c l̸_T) γ_μ γ_ρ`
+R.15a.3.p3.s11 | DISFact.GE.flatMatD_nest_momenta | UVStruckPre.lean:39 | As above in the momenta photon mode
+R.15a.3.p3.s14 | DISFact.struckBorn | UVStruckPre.lean:59 | The Born chain at `d = 4` for the matrix `X = p̸` of the cut line
+R.15a.3.p3.s14 | DISFact.struckBorn_apply | UVStruckPre.lean:64 | 
+R.15a.3.p3.s43 | DISFact.struckFac | UVStruckPre.lean:69 | The coupling and propagator factor of the loop
+R.15a.3.p3.s43 | DISFact.struckFac_eq | UVStruckPre.lean:75 | With the Feynman-gauge gluon line this is [R.15a.3.p3.s40]
+R.15a.3.p3.s43 | DISFact.struckPref | UVStruckPre.lean:104 | The label and coupling prefactor of [GE.E26] on the four graphs
+R.15a.3.p3.s43 | DISFact.slash_pair | UVStruckPre.lean:108 | The two ends of a line with the same substitution
+R.15a.3.p3.s12 | DISFact.seChain | UVStruckPre.lean:126 | The quark chain of the four graphs, along the fermion flow
+R.15a.3.p3.s12 | DISFact.seRules | UVStruckPre.lean:129 | The residue rules [GE.14r] of the four graphs
+R.15a.3.p3.s13 | DISFact.seG_chain_metric | UVStruckPre.lean:135 | The chain with the metric gluon term, metric photon mode; the hard line `E[1....
+R.15a.3.p3.s13 | DISFact.seG_chain_momenta | UVStruckPre.lean:163 | As above, momenta photon mode
+R.15a.3.p3.s15 | DISFact.seGlue | UVStruckPre.lean:191 | The coefficient of the gluon line in Feynman gauge
+R.15a.3.p3.s15 | DISFact.seG_gluonTermsD | UVStruckPre.lean:195 | The gluon `6`–`9` in Feynman gauge
+R.15a.3.p3.s15 | DISFact.seDen | UVStruckPre.lean:205 | The scalar factor of the loop at the momenta along the quark line `7`
+R.15a.3.p3.s15 | DISFact.seG_chain_four | UVStruckPre.lean:209 | The chains with the Feynman gluon at `d = 4`, in the momenta of the lines `6`...
+R.15a.3.p3.s16 | DISFact.StruckChain | UVStruckPre.lean:229 | What the expansion of the pre-integrand reads of a graph
+R.15a.3.p3.s16 | DISFact.struckBorn_split | UVStruckPre.lean:246 | The photon split of the two chains is the Born chain
+R.15a.3.p3.s16 | DISFact.StruckChain.pre_none | UVStruckPre.lean:252 | The pre-integrand of `t'` (no pair projection) at `d = 4`
+R.15a.3.p3.s17 | DISFact.StruckChain.pre_target | UVStruckPre.lean:280 | The pre-integrand of `T_{T} t'` (projection on the target lines) at `d = 4`
+R.15a.3.p3.s16 | DISFact.seG_struckChain | UVStruckPre.lean:329 | The four graphs have this form
 R.15a.3.p3.s34 | DISFact.LF.sideSg | UVStruckRight.lean:18 | The sign of `iη` left (`true`) and right of the cut
 R.15a.3.p3.s34 | DISFact.LF.struckLoopS | UVStruckRight.lean:21 | The struck-line loop integral [R.15a.3.p3.s04] on the side `left`
 R.15a.3.p3.s34 | DISFact.LF.struckLoopS_true | UVStruckRight.lean:30 | Left of the cut this is [R.15a.3.p3.s04]
@@ -4560,27 +4505,6 @@ R.15a.3.p3.s36 | DISFact.GE.uvLogCoeff_struckLoopS_false | UVStruckRight.lean:90
 R.15a.3.p3.s37 | DISFact.GE.uvLogCoeff_struckLoopS_false_outside | UVStruckRight.lean:206 | [R.15a.3.p3.s07] right of the cut
 R.15a.3.p3.s38 | DISFact.GE.integral_uvLogCoeff_affine | UVStruckRight.lean:218 | The `l⁻` integral from the value inside `(0, P⁻)` and the zero outside (the l...
 R.15a.3.p3.s38 | DISFact.GE.integral_uvLogCoeff_struckLoopS | UVStruckRight.lean:254 | The `l⁻` integral [R.15a.3.p3.s08] on either side of the cut
-R.15a.3.p3.s60 | DISFact.struckLeft_isRegion_target | UVStruckRoute.lean:17 | The target alone is a region of `selfEnergyCutLeft`
-R.15a.3.p3.s60 | DISFact.struckLeft_seen | UVStruckRoute.lean:62 | Both passes of [GE.7] see the current vertices, the quark-line pass sees the...
-R.15a.3.p3.s61 | DISFact.struckLeft_uvSubsOf | UVStruckRoute.lean:92 | The UV subtractions [GE.19a] of `selfEnergyCutLeft` on a `StruckBasis`
-R.15a.3.p3.s61 | DISFact.struckLeft_routing_facts | UVStruckRoute.lean:139 | The routing facts of `selfEnergyCutLeft` in every labelling , in the old labels
-R.15a.3.p3.s60 | DISFact.struckRight_isRegion_target | UVStruckRoute.lean:175 | The target alone is a region of `selfEnergyCutRight`
-R.15a.3.p3.s60 | DISFact.struckRight_seen | UVStruckRoute.lean:220 | Both passes of [GE.7] see the current vertices, the quark-line pass sees the...
-R.15a.3.p3.s62 | DISFact.struckRight_uvSubsOf | UVStruckRoute.lean:250 | The UV subtractions [GE.19a] of `selfEnergyCutRight` on a `StruckBasis`
-R.15a.3.p3.s62 | DISFact.struckRight_routing_facts | UVStruckRoute.lean:297 | The routing facts of `selfEnergyCutRight` in every labelling , in the old labels
-R.15a.3.p3.s60 | DISFact.struckAntiLeft_isRegion_target | UVStruckRoute.lean:333 | The target alone is a region of `antiSelfEnergyCutLeft`
-R.15a.3.p3.s60 | DISFact.struckAntiLeft_seen | UVStruckRoute.lean:378 | Both passes of [GE.7] see the current vertices, the quark-line pass sees the...
-R.15a.3.p3.s63 | DISFact.struckAntiLeft_uvSubsOf | UVStruckRoute.lean:408 | The UV subtractions [GE.19a] of `antiSelfEnergyCutLeft` on a `StruckBasis`
-R.15a.3.p3.s63 | DISFact.struckAntiLeft_routing_facts | UVStruckRoute.lean:455 | The routing facts of `antiSelfEnergyCutLeft` in every labelling , in the old...
-R.15a.3.p3.s60 | DISFact.struckAntiRight_isRegion_target | UVStruckRoute.lean:491 | The target alone is a region of `antiSelfEnergyCutRight`
-R.15a.3.p3.s60 | DISFact.struckAntiRight_seen | UVStruckRoute.lean:536 | Both passes of [GE.7] see the current vertices, the quark-line pass sees the...
-R.15a.3.p3.s64 | DISFact.struckAntiRight_uvSubsOf | UVStruckRoute.lean:566 | The UV subtractions [GE.19a] of `antiSelfEnergyCutRight` on a `StruckBasis`
-R.15a.3.p3.s64 | DISFact.struckAntiRight_routing_facts | UVStruckRoute.lean:613 | The routing facts of `antiSelfEnergyCutRight` in every labelling , in the old...
-R.15a.3.p3.s59 | DISFact.StruckInput.value_born | UVStruckValue.lean:18 | The value from an input in Born form, for any graph and flow `a`
-R.15a.3.p3.s59 | DISFact.struckLeft_value | UVStruckValue.lean:38 | The pole on `selfEnergyCutLeft` , `ξ = 1`
-R.15a.3.p3.s59 | DISFact.struckRight_value | UVStruckValue.lean:54 | The pole on `selfEnergyCutRight` , `ξ = 1`
-R.15a.3.p3.s59 | DISFact.struckAntiLeft_value | UVStruckValue.lean:70 | The pole on `antiSelfEnergyCutLeft` , `ξ = 1`
-R.15a.3.p3.s59 | DISFact.struckAntiRight_value | UVStruckValue.lean:86 | The pole on `antiSelfEnergyCutRight` , `ξ = 1`
 R.15a.3.p2.v152 | DISFact.CtGraphs.cjM_handbagMat | UVVertexAntiLeft.lean:21 | The projected Born matrix [R.15a.3.p2j.h47] is fixed by `M ↦ C Mᵀ C` [R.15a.3...
 R.15a.3.p2.v152a | DISFact.CtGraphs.sum_handbagAmp_cj | UVVertexAntiLeft.lean:26 | Quark handbag sum with the target `C T C` against `M`
 R.15a.3.p2.v152b | DISFact.CtGraphs.ctCurrentVal_cj | UVVertexAntiLeft.lean:35 | The bare Born integrands agree

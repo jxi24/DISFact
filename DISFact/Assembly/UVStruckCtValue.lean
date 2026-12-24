@@ -354,12 +354,6 @@ theorem sum_ctStruck_flavour (hξ : th.gaugeParam = 1) (ren : MSbarScheme th rad
   rw [← bornSub1_add]
   ring
 
-/-- **[R.15a.3.p3.s121]** At `ξ ≠ 1` the cut-line `ctQuark` classes vanish. -/
-theorem sum_ctStruck_eq_zero (hξ : th.gaugeParam ≠ 1) (ct : CounterTerms th.nf) (T : TargetSubgraph th.nf) (f : Fin th.nf)
-    (left anti : Bool) (i : StructFn) (x Q μr : ℝ) (ε : ℂ) :
-    ∑ Γ ∈ labellings (ctStruck f left anti), remainderUVValueD radialDimReg th ct T Γ i x Q μr ε = 0 :=
-  Finset.sum_eq_zero fun _ hΓ => (remainderUVValueD_ctStruck ct T f left anti hΓ i x Q μr ε).2 hξ
-
 /-- **[R.15a.3.p3.s122] The counterterm side of [R.15a.3.p3] near `ε = 0`**: `δ₂(ε)` times `−3! 6! Σ_f` of the subtracted Born
 values. -/
 theorem eventually_sum_ctStruck_eq (hξ : th.gaugeParam = 1) (ren : MSbarScheme th radialDimReg) (hren : ren.Valid)

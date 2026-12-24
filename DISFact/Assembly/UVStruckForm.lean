@@ -7,7 +7,7 @@ import DISFact.Assembly.UVVertexTreeValue
 # [R.15a.3.p3.s50]–[R.15a.3.p3.s53] The loop of the struck line in Born form (B95)
 
 `∫ dl⁻ A₀` of the residue term is `−16 π³ Q_f²` times the integrand of the Born handbag, in the closed form of
-[R.15a.3.p2.v197], for any graph whose pre-integrand has the form of [R.15a.3.p3.s44].
+[R.15a.3.p2.v197], for any graph whose pre-integrand has the form of [R.15a.3.p3.s16].
 -/
 
 namespace DISFact
