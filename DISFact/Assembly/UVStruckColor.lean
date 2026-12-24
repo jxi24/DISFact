@@ -1,5 +1,5 @@
 import DISFact.Assembly.UVVertexTreeColorRest
-import DISFact.Assembly.UVStruckOther
+import DISFact.Assembly.UVStruckPre
 
 /-!
 # [R.15a.3.p3.s47]–[R.15a.3.p3.s49] The label sums of the struck-line graphs (B95)

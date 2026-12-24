@@ -88,13 +88,13 @@ theorem labellings_strRep_subset (f : Fin nf) (c left anti : Bool) :
       StruckClass (strRep f c left anti) := by
     cases c
     · cases left <;> cases anti
-      · exact ⟨selfEnergyCutRight_mem_disGraphs f, keep_of_region ⟨_, struckRight_isRegion_target f⟩,
+      · exact ⟨selfEnergyCutRight_mem_disGraphs f, keep_of_region ⟨_, seG_isRegion_target f false true⟩,
           selfEnergyCutRight_struckClass f⟩
-      · exact ⟨antiSelfEnergyCutRight_mem_disGraphs f, keep_of_region ⟨_, struckAntiRight_isRegion_target f⟩,
+      · exact ⟨antiSelfEnergyCutRight_mem_disGraphs f, keep_of_region ⟨_, seG_isRegion_target f false false⟩,
           antiSelfEnergyCutRight_struckClass f⟩
-      · exact ⟨selfEnergyCutLeft_mem_disGraphs f, keep_of_region ⟨_, struckLeft_isRegion_target f⟩,
+      · exact ⟨selfEnergyCutLeft_mem_disGraphs f, keep_of_region ⟨_, seG_isRegion_target f true true⟩,
           selfEnergyCutLeft_struckClass f⟩
-      · exact ⟨antiSelfEnergyCutLeft_mem_disGraphs f, keep_of_region ⟨_, struckAntiLeft_isRegion_target f⟩,
+      · exact ⟨antiSelfEnergyCutLeft_mem_disGraphs f, keep_of_region ⟨_, seG_isRegion_target f true false⟩,
           antiSelfEnergyCutLeft_struckClass f⟩
     · have hD := ctStruck_mem_disGraphs f left anti
       have hK : Keep (ctStruck f left anti) := keep_of_region ⟨_, isRegion_ctStruck f left anti⟩

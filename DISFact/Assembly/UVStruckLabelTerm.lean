@@ -1,5 +1,5 @@
 import DISFact.Assembly.UVStruckLabelRes
-import DISFact.Assembly.UVStruckRoute
+import DISFact.Assembly.UVStruckFour
 
 /-!
 # [R.15a.3.p3.s72]–[R.15a.3.p3.s79] The value of a struck-line graph in every labelling (B95)

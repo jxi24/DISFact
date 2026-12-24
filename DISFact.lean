@@ -444,6 +444,7 @@ import DISFact.Assembly.UVStruckClassSum
 import DISFact.Assembly.UVStruckColor
 import DISFact.Assembly.UVStruckForm
 import DISFact.Assembly.UVStruckFour
+import DISFact.Assembly.UVStruckGraph
 import DISFact.Assembly.UVStruckInput
 import DISFact.Assembly.UVStruckKernel
 import DISFact.Assembly.UVStruckLabelGraph
@@ -451,7 +452,6 @@ import DISFact.Assembly.UVStruckLabelSide
 import DISFact.Assembly.UVStruckLabelRes
 import DISFact.Assembly.UVStruckLabelTerm
 import DISFact.Assembly.UVStruckLoop
-import DISFact.Assembly.UVStruckOther
 import DISFact.Assembly.UVStruckPre
 import DISFact.Assembly.UVStruckCtGraph
 import DISFact.Assembly.UVStruckCtLoop
@@ -460,8 +460,6 @@ import DISFact.Assembly.UVStruckCtSide
 import DISFact.Assembly.UVStruckCtTarget
 import DISFact.Assembly.UVStruckCtValue
 import DISFact.Assembly.UVStruckRight
-import DISFact.Assembly.UVStruckRoute
-import DISFact.Assembly.UVStruckValue
 import DISFact.Assembly.VertexClass
 import DISFact.Assembly.VertexClassRegroup
 import DISFact.Assembly.WilsonPole

@@ -56,37 +56,24 @@ theorem seG_lab {nf : ℕ} (f : Fin nf) (left a : Bool) :
       (cond a 10 3 : Fin 12) (cond left (cond a 7 11) (cond a 2 5) : Fin 12) (cond left (cond a 2 5) (cond a 7 11) : Fin 12)
       (6 : Fin 12) (cond left 7 2 : Fin 12) (0 : Fin 12) (1 : Fin 12)
       (cond a [0, 2, 4, 7, 10] [1, 11, 8, 5, 3] : List (Fin 12)) where
-  dis := by
-    have h : seG f left a ∈ disGraphs nf 2 := by
-      cases left <;> cases a
-      exacts [antiSelfEnergyCutRight_mem_disGraphs f, selfEnergyCutRight_mem_disGraphs f, antiSelfEnergyCutLeft_mem_disGraphs f,
-        selfEnergyCutLeft_mem_disGraphs f]
-    simp only [disGraphs, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at h
-    exact h.1
+  dis := seG_isDIS f left a
   nV := Nat.succ_pos 4
   src := (Fin.sum_univ_five _).trans (by cases left <;> simp [qSource, VertexKind.photonFlavor])
   seen := seG_seenQ f left a
   gP := by simp [FGraph.gPower, Fin.sum_univ_five, VertexKind.gPower]
-  noCt := by simp (config := {decide := true}) [hasCt, List.finRange_succ, VertexKind.ctOrder]
+  noCt := seG_noCt f left a
   ons := by
     cases left <;> cases a
     exacts [onShellInsertion_antiSelfEnergyCutRight f, onShellInsertion_selfEnergyCutRight f,
       onShellInsertion_antiSelfEnergyCutLeft f, onShellInsertion_selfEnergyCutLeft f]
-  S := by
-    cases left <;> cases a
-    exacts [antiSelfEnergyCutRight_struckGraph f, selfEnergyCutRight_struckGraph f, antiSelfEnergyCutLeft_struckGraph f,
-      selfEnergyCutLeft_struckGraph f]
+  S := seG_struckGraph f left a
   zw := by cases left <;> cases a <;> first | exact .inl ⟨rfl, rfl⟩ | exact .inr ⟨rfl, rfl⟩
   cz := by cases left <;> cases a <;> rfl
   cw := by cases left <;> cases a <;> rfl
   cb := by cases left <;> cases a <;> rfl
   chain := seG_chain f left a
-  reps := by
-    cases left <;> cases a <;> simp (config := {decide := true}) [cutReps, Canon.isCut, List.finRange_succ, FieldKind.dual]
-  reg := by
-    cases left <;> cases a
-    exacts [struckAntiRight_isRegion_target f, struckRight_isRegion_target f, struckAntiLeft_isRegion_target f,
-      struckLeft_isRegion_target f]
+  reps := seG_cutReps f left a
+  reg := seG_isRegion_target f left a
   uniq := seG_region f left a
   aL := by
     ext h
@@ -106,15 +93,13 @@ theorem seG_labellings_value (hξ : th.gaugeParam = 1) (ct : CounterTerms th.nf)
     ∀ Γ ∈ labellings (seG f left a), ∀ᶠ ε in 𝓝[≠] (0 : ℂ), remainderUVValueD radialDimReg th ct T Γ i x Q μr ε =
       CatEarsResidue.poleFactor ε / ε * (-(1 / 2) * vtxResidue ct T a f i x Q μr) := by
   refine (seG_lab f left a).labellings ct T i x Q μr fun σV σH R' hR => ?_
-  cases left <;> cases a
-  · obtain ⟨o, u, B, hq, hu⟩ := struckAntiRight_routing_facts f hR
-    exact ⟨o, u, B, hu ▸ struckAntiRight_value hξ ct T f i x Q hμ B hq .selfEnergy⟩
-  · obtain ⟨o, u, B, hq, hu⟩ := struckRight_routing_facts f hR
-    exact ⟨o, u, B, hu ▸ struckRight_value hξ ct T f i x Q hμ B hq .selfEnergy⟩
-  · obtain ⟨o, u, B, hq, hu⟩ := struckAntiLeft_routing_facts f hR
-    exact ⟨o, u, B, hu ▸ struckAntiLeft_value hξ ct T f i x Q hμ B hq .selfEnergy⟩
-  · obtain ⟨o, u, B, hq, hu⟩ := struckLeft_routing_facts f hR
-    exact ⟨o, u, B, hu ▸ struckLeft_value hξ ct T f i x Q hμ B hq .selfEnergy⟩
+  obtain ⟨o, u, B, hq, hu⟩ := seG_routing_facts f left a hR
+  exact ⟨o, u, B, hu ▸ seG_value hξ ct T f left a i x Q hμ B hq .selfEnergy⟩
+
+
+/-- **[R.15a.3.p3.s133]** The four graphs [R.15a.3.p3.s150]. -/
+theorem seStruck_eq {nf : ℕ} (f : Fin nf) (left anti : Bool) : CtStruck.seStruck f left anti = seG f left (!anti) := by
+  cases left <;> cases anti <;> rfl
 
 /-- **[R.15a.3.p3.s138]** Each of the four graphs has `5! · 12!` labellings. -/
 theorem card_labellings_seG {nf : ℕ} (f : Fin nf) (left a : Bool) :
